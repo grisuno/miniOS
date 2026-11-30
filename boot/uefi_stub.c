@@ -38,6 +38,8 @@ typedef u64 efi_virtual_addr;
  * efi_main itself is entered that way; without this the first table
  * call jumps wild (proven by a silent hang after the COM1 banner,
  * which needs no tables at all). */
+#include "bootdefs.h"
+
 #define EFIABI __attribute__((ms_abi))
 
 #define EFI_SUCCESS 0
@@ -168,6 +170,13 @@ typedef struct {
     void *create_event_ex;
 } efi_boot_services;
 
+/* One EFI configuration table entry: vendor GUID plus a pointer. The
+ * ACPI 2.0 and ACPI 1.0 GUIDs carry the RSDP. */
+typedef struct {
+    u8 guid[16];
+    void *table;
+} efi_config_table;
+
 typedef struct {
     efi_table_header hdr;
     u16 *fw_vendor;
@@ -180,6 +189,8 @@ typedef struct {
     efi_simple_text_output *stderr_out;
     void *runtime;
     efi_boot_services *boot;
+    u64 num_tables;
+    efi_config_table *tables;
 } efi_system_table;
 
 static efi_system_table *st;
@@ -332,7 +343,7 @@ static u8 fileinfo_guid[16] = { 0x92, 0x6E, 0x57, 0x09, 0x3F, 0x6D, 0xD2, 0x11,
 static const unsigned char tramp_template[TRAMP_LEN] = {
     0xFA,
     0x0F, 0x20, 0xE0, 0x83, 0xC8, 0x20, 0x0F, 0x22, 0xE0,
-    0xB9, 0x80, 0x00, 0xC0, 0x00, 0x0F, 0x32,
+    0xB9, 0x80, 0x00, 0x00, 0xC0, 0x0F, 0x32,
     0x0D, 0x00, 0x01, 0x00, 0x00, 0x0F, 0x30,
     0xB8, 0x00, 0x10, 0x00, 0x00, 0x0F, 0x22, 0xD8,
     0x0F, 0x20, 0xC0, 0x0D, 0x00, 0x00, 0x00, 0x80, 0x0F, 0x22, 0xC0,
@@ -340,6 +351,37 @@ static const unsigned char tramp_template[TRAMP_LEN] = {
     0x0F, 0x01, 0x15, 0x00, 0x00, 0x00, 0x00,
     0x6A, 0x08, 0xB8, 0x00, 0x00, 0x10, 0x00, 0x50, 0x48, 0xCB
 };
+
+/* ACPI RSDP GUIDs, byte order as stored (Data1..3 little-endian):
+ * ACPI 2.0 8868E871-E4F1-11D3-BC22-0080C73C8881 and
+ * ACPI 1.0 EB9D2D30-2D88-11D3-9A16-0090273FC14D. */
+static u8 acpi20_guid[16] = { 0x71, 0xE8, 0x68, 0x88, 0xF1, 0xE4, 0xD3, 0x11,
+    0xBC, 0x22, 0x00, 0x80, 0xC7, 0x3C, 0x88, 0x81 };
+static u8 acpi10_guid[16] = { 0x30, 0x2D, 0x9D, 0xEB, 0x88, 0x2D, 0xD3, 0x11,
+    0x9A, 0x16, 0x00, 0x90, 0x27, 0x3F, 0xC1, 0x4D };
+
+static u64 ursdp;
+
+/* Find the RSDP in the firmware configuration table, preferring the ACPI
+ * 2.0 entry (it carries the XSDT). The kernel validates whatever is
+ * handed over, so this is a hint, never a trusted pointer. */
+static u64 find_rsdp(void) {
+    u64 i;
+    u64 v1 = 0;
+    unsigned k;
+    if (!st->tables) return 0;
+    for (i = 0; i < st->num_tables; i++) {
+        int m20 = 1;
+        int m10 = 1;
+        for (k = 0; k < 16; k++) {
+            if (st->tables[i].guid[k] != acpi20_guid[k]) m20 = 0;
+            if (st->tables[i].guid[k] != acpi10_guid[k]) m10 = 0;
+        }
+        if (m20) return (u64)(unsigned long)st->tables[i].table;
+        if (m10 && !v1) v1 = (u64)(unsigned long)st->tables[i].table;
+    }
+    return v1;
+}
 
 static u64 ugop_fb;
 static unsigned ugop_pitch;
@@ -379,6 +421,8 @@ static void boot_kernel(unsigned long src, unsigned long len) {
     for (n = len; n < UBOOT_KERN_SPAN; n++) d[n] = 0;
     puts_both("uefi: copied\n");
     w_u32(0x7E14u, UBOOT_KERN_BASE);
+    w_u64(BOOT_RSDP_ADDR, ursdp);
+    w_u32(BOOT_RSDP_MAGIC_ADDR, ursdp ? BOOT_RSDP_MAGIC : 0u);
     if (ugop_ok) {
         w_u32(0x7E20u, (unsigned long)ugop_fb);
         w_u16(0x7E24u, ugop_pitch);
@@ -425,6 +469,8 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab) {
     bs = systab->boot;
     puts_con((u16 *)L"MiniOS UEFI stub\r\n");
     puts_both("uefi: MiniOS stub alive\n");
+    ursdp = find_rsdp();
+    puts_both(ursdp ? "uefi: ACPI RSDP found\n" : "uefi: no ACPI RSDP\n");
     rc = bs->locate_protocol(gop_guid, 0, (void **)&gop);
     if (rc == EFI_SUCCESS && gop && gop->mode && gop->mode->info) {
         puts_both("uefi: GOP ok\n");

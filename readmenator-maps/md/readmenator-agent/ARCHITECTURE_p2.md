@@ -2,6 +2,14 @@
 Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## Internal Dependencies (continued)
+- `progs/doomgeneric/doomgeneric_minios.c` -> `progs/doomgeneric/s_sound.h`
+- `progs/doomgeneric/doomgeneric_minios.c` -> `progs/minios_abi.h`
+- `progs/doomgeneric/doomgeneric_sdl.c` -> `progs/doomgeneric/doomgeneric.h`
+- `progs/doomgeneric/doomgeneric_sdl.c` -> `progs/doomgeneric/doomkeys.h`
+- `progs/doomgeneric/doomgeneric_sdl.c` -> `progs/doomgeneric/m_argv.h`
+- `progs/doomgeneric/doomgeneric_sdl.c` -> `progs/pokemon/minios_stubs/SDL.h`
+- `progs/doomgeneric/doomgeneric_soso.c` -> `kernel/string.c`
+- `progs/doomgeneric/doomgeneric_soso.c` -> `progs/doomgeneric/doomgeneric.h`
 - `progs/doomgeneric/doomgeneric_soso.c` -> `progs/doomgeneric/doomkeys.h`
 - `progs/doomgeneric/doomgeneric_soso.c` -> `progs/doomgeneric/m_argv.h`
 - `progs/doomgeneric/doomgeneric_sosox.c` -> `kernel/string.c`
@@ -488,13 +496,5 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/w_wad.h`
 - `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/z_zone.h`
 - `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/doomdef.h`
-- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_bsp.h`
-- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_data.h`
-- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_draw.h`
-- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_main.h`
-- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_plane.h`
-- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_segs.h`
-- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_things.h`
-- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/tables.h`
 
 Next: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)

@@ -3,6 +3,161 @@ Previous: [SYMBOLS_p10.md](SYMBOLS_p10.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `cursor_draw` | function | `kernel/vga_cursor.c:68` | `static void cursor_draw(int mx, int my)` |
+| `cursor_erase` | function | `kernel/vga_cursor.c:133` | `void cursor_erase(void)` |
+| `cursor_has_set_neighbour` | function | `kernel/vga_cursor.c:57` | `static int cursor_has_set_neighbour(int i, int j)` |
+| `cursor_invalidate` | function | `kernel/vga_cursor.c:141` | `void cursor_invalidate(void)` |
+| `cursor_is_set` | function | `kernel/vga_cursor.c:50` | `static int cursor_is_set(int i, int j)` |
+| `cursor_move` | function | `kernel/vga_cursor.c:116` | `void cursor_move(int mx, int my)` |
+| `cursor_note_repaint` | function | `kernel/vga_cursor.c:147` | `void cursor_note_repaint(int x0, int y0, int w, int h)` |
+| `cursor_over` | function | `kernel/vga_cursor.c:96` | `int cursor_over(int x0, int y0, int w, int h)` |
+| `cursor_place` | function | `kernel/vga_cursor.c:106` | `void cursor_place(int mx, int my)` |
+| `cursor_restore` | function | `kernel/vga_cursor.c:81` | `static void cursor_restore(int mx, int my)` |
+| `cursor_save_bg` | function | `kernel/vga_cursor.c:40` | `static void cursor_save_bg(int mx, int my)` |
+| `DOCK_GLOW_PAD` | macro | `kernel/vga_fb.c:2326` | `#define DOCK_GLOW_PAD` |
+| `FBT` | macro | `kernel/vga_fb.c:153` | `#define FBT` |
+| `FB_OFFSET` | macro | `kernel/vga_fb.c:1775` | `#define FB_OFFSET(x,y)` |
+| `GFX_CURSOR_FOLLOW_TICKS` | macro | `kernel/vga_fb.c:633` | `#define GFX_CURSOR_FOLLOW_TICKS` |
+| `GFX_CURSOR_IDLE_TICKS` | macro | `kernel/vga_fb.c:627` | `#define GFX_CURSOR_IDLE_TICKS` |
+| `GFX_KEEP_BYTES` | macro | `kernel/vga_fb.c:601` | `#define GFX_KEEP_BYTES` |
+| `GFX_PROG_LEN` | macro | `kernel/vga_fb.c:685` | `#define GFX_PROG_LEN` |
+| `GFX_SRC_IDX` | macro | `kernel/vga_fb.c:599` | `#define GFX_SRC_IDX` |
+| `GFX_SRC_RGB` | macro | `kernel/vga_fb.c:600` | `#define GFX_SRC_RGB` |
+| `JELLY_BLOCK` | macro | `kernel/vga_fb.c:3648` | `#define JELLY_BLOCK` |
+| `JELLY_ROW_MAX` | macro | `kernel/vga_fb.c:3650` | `#define JELLY_ROW_MAX` |
+| `JELLY_SUBSTEPS` | macro | `kernel/vga_fb.c:3649` | `#define JELLY_SUBSTEPS` |
+| `LG_LINE` | macro | `kernel/vga_fb.c:312` | `#define LG_LINE(a)` |
+| `PROFILE_MARGIN` | macro | `kernel/vga_fb.c:2329` | `#define PROFILE_MARGIN` |
+| `PROFILE_PAD` | macro | `kernel/vga_fb.c:2327` | `#define PROFILE_PAD` |
+| `PROFILE_RING` | macro | `kernel/vga_fb.c:2328` | `#define PROFILE_RING` |
+| `PROFILE_TEXT_COLS` | macro | `kernel/vga_fb.c:2330` | `#define PROFILE_TEXT_COLS` |
+| `TB_GFX_TITLE_MAX` | macro | `kernel/vga_fb.c:3118` | `#define TB_GFX_TITLE_MAX` |
+| `TEXT_BG_NONE` | macro | `kernel/vga_fb.c:2166` | `#define TEXT_BG_NONE` |
+| `WIN_DEF_COLS` | macro | `kernel/vga_fb.c:1018` | `#define WIN_DEF_COLS` |
+| `WIN_DEF_ROWS` | macro | `kernel/vga_fb.c:1019` | `#define WIN_DEF_ROWS` |
+| `WIN_DEF_X` | macro | `kernel/vga_fb.c:1020` | `#define WIN_DEF_X` |
+| `WIN_DEF_Y` | macro | `kernel/vga_fb.c:1021` | `#define WIN_DEF_Y` |
+| `WM_ELINE_SZ` | macro | `kernel/vga_fb.c:1051` | `#define WM_ELINE_SZ` |
+| `WM_MAX_TERMS` | macro | `kernel/vga_fb.c:1049` | `#define WM_MAX_TERMS` |
+| `act_nrows` | function | `kernel/vga_fb.c:387` | `static int act_nrows(void)` |
+| `alone` | function | `kernel/vga_fb.c:1487` | `* window alone (an unfocused graphics window minimizes to the taskbar,  * exactly like the hidden...` |
+| `app` | function | `kernel/vga_fb.c:1278` | `* a gfx child spawned from another gfx app (file -> vedit) keeps the * terminal focused, so its keys and wheel keep...` |
+| `blur_reserve` | function | `kernel/vga_fb.c:2260` | `static void blur_reserve(void)` |
+| `blur_usable` | function | `kernel/vga_fb.c:2278` | `static int blur_usable(int w, int h)` |
+| `buffer` | function | `kernel/vga_fb.c:3473` | `* owns the buffer (indices reset, render reads an empty ring). */ void term_clear(void)` |
+| `chrome_blur_counts` | function | `kernel/vga_fb.c:2252` | `void chrome_blur_counts(int *active, unsigned long *panels)` |
+| `chrome_color` | function | `kernel/vga_fb.c:2333` | `static unsigned long chrome_color(unsigned idx)` |
+| `chrome_corner_origin` | function | `kernel/vga_fb.c:2412` | `static void chrome_corner_origin(const chrome_win_t *c, int k, int *ox, int *oy)` |
+| `chrome_disc` | function | `kernel/vga_fb.c:2626` | `static void chrome_disc(int cx2, int cy2, int r2, unsigned long color, int alpha)` |
+| `chrome_frost_begin` | function | `kernel/vga_fb.c:2300` | `static const unsigned int *chrome_frost_begin(int x, int y, int w, int h)` |
+| `chrome_frost_buffer` | function | `kernel/vga_fb.c:2287` | `static void chrome_frost_buffer(unsigned int *px, int w, int h)` |
+| `chrome_frost_end` | function | `kernel/vga_fb.c:2318` | `static void chrome_frost_end(const unsigned int *frost)` |
+| `chrome_glass` | function | `kernel/vga_fb.c:2588` | `static void chrome_glass(int x, int y, int w, int h)` |
+| `chrome_glow` | function | `kernel/vga_fb.c:2664` | `static void chrome_glow(int x, int y, int w, int h)` |
+| `chrome_panel_coverage` | function | `kernel/vga_fb.c:2574` | `static int chrome_panel_coverage(int xx, int yy, int x, int y, int w, int h)` |
+| `chrome_profile_card` | function | `kernel/vga_fb.c:2684` | `static void chrome_profile_card(void)` |
+| `chrome_term_fill` | function | `kernel/vga_fb.c:2558` | `static int chrome_term_fill(void)` |
+| `chrome_tint_capture` | function | `kernel/vga_fb.c:2511` | `static void chrome_tint_capture(int idx, int x, int y, int w, int h)` |
+| `chrome_tint_live` | function | `kernel/vga_fb.c:2544` | `static const chrome_tint_t *chrome_tint_live(void)` |
+| `chrome_tint_t` | struct | `kernel/vga_fb.c:436` | `` |
+| `chrome_title_strip` | function | `kernel/vga_fb.c:2373` | `static int chrome_title_strip(int x, int y, int w, int focused)` |
+| `chrome_traffic_lights` | function | `kernel/vga_fb.c:2648` | `static int chrome_traffic_lights(int bx, int by)` |
+| `chrome_win_capture` | function | `kernel/vga_fb.c:2431` | `static void chrome_win_capture(int idx, int x, int y, int w, int h)` |
+| `chrome_win_cut` | function | `kernel/vga_fb.c:2461` | `static void chrome_win_cut(const chrome_win_t *c, int k)` |
+| `chrome_win_live` | function | `kernel/vga_fb.c:2482` | `static chrome_win_t *chrome_win_live(void)` |
+| `chrome_win_rect` | function | `kernel/vga_fb.c:2400` | `static int chrome_win_rect(int id, int *x, int *y, int *w, int *h)` |
+| `chrome_win_recut_bottom` | function | `kernel/vga_fb.c:2497` | `static void chrome_win_recut_bottom(int corner)` |
+| `chrome_win_t` | struct | `kernel/vga_fb.c:2389` | `` |
+| `chrome_wins_reset` | function | `kernel/vga_fb.c:2420` | `static void chrome_wins_reset(void)` |
+| `ci_eq` | function | `kernel/vga_fb.c:724` | `static int ci_eq(const char *a, const char *b)` |
+| `command` | function | `kernel/vga_fb.c:5185` | `* its launch command (config-driven, covers apps that never set a window * title);` |
+| `compositions` | function | `kernel/vga_fb.c:141` | `* compositions (an ISR tick composing inside a syscall composition) draw * into the same shadow and leave the...` |
+| `content` | function | `kernel/vga_fb.c:1352` | `* windows would share content (same prompt/output on both) and a park  * would alias src == dst. ...` |
+| `coordinates` | function | `kernel/vga_fb.c:864` | `* windows keep the exact historical coordinates (including outside the * window);` |
+| `desktop_shortcuts_draw` | function | `kernel/vga_fb.c:5072` | `void desktop_shortcuts_draw(void)` |
+| `desktop_shortcuts_hit_test` | function | `kernel/vga_fb.c:5211` | `const char *desktop_shortcuts_hit_test(int mx, int my)` |
+| `desktop_shortcuts_load` | function | `kernel/vga_fb.c:4747` | `void desktop_shortcuts_load(void)` |
+| `directly` | function | `kernel/vga_fb.c:2802` | `* RGB sources pack directly (quantized to the wallpaper cube in 8-bit). */ static void gfx_scale_...` |
+| `disp_clamp` | function | `kernel/vga_fb.c:398` | `static void disp_clamp(void)` |
+| `dock_bounce_counts` | function | `kernel/vga_fb.c:4869` | `void dock_bounce_counts(unsigned long *kicks, unsigned long *paints)` |
+| `dock_bounce_elapsed` | function | `kernel/vga_fb.c:4885` | `static unsigned long dock_bounce_elapsed(void)` |
+| `dock_bounce_live` | function | `kernel/vga_fb.c:4893` | `static int dock_bounce_live(void)` |
+| `dock_click_count` | function | `kernel/vga_fb.c:4879` | `void dock_click_count(unsigned long *edges)` |
+| `dock_hover_index` | function | `kernel/vga_fb.c:4842` | `static int dock_hover_index(int mx, int my)` |
+| `dock_icon_size` | function | `kernel/vga_fb.c:4982` | `static int dock_icon_size(int i, int level)` |
+| `dock_label_px` | function | `kernel/vga_fb.c:4713` | `static int dock_label_px(const struct desktop_shortcut *sc)` |
+| `dock_mag_counts` | function | `kernel/vga_fb.c:5004` | `void dock_mag_counts(int *level, unsigned long *paints)` |
+| `dock_mag_dirty` | function | `kernel/vga_fb.c:4993` | `static int dock_mag_dirty(void)` |
+| `dock_mag_level` | function | `kernel/vga_fb.c:4961` | `static int dock_mag_level(void)` |
+| `dock_mag_track` | function | `kernel/vga_fb.c:4970` | `static void dock_mag_track(int hover, int mx)` |
+| `dock_paint_backing` | function | `kernel/vga_fb.c:5065` | `static void dock_paint_backing(int x0, int y0, int dock_w, int dock_h, int with_shadow)` |
+| `dock_paint_hover` | function | `kernel/vga_fb.c:5158` | `static void dock_paint_hover(int hover)` |
+| `dock_paint_icon` | function | `kernel/vga_fb.c:5012` | `static void dock_paint_icon(int i, int hover, int size)` |
+| `dock_paint_icons` | function | `kernel/vga_fb.c:5045` | `static void dock_paint_icons(int hover)` |
+| `dock_pending_active` | function | `kernel/vga_fb.c:4943` | `int dock_pending_active(void)` |
+| `draw_scrollbar` | function | `kernel/vga_fb.c:3376` | `static void draw_scrollbar(void)` |
+| `draw_speaker_icon` | function | `kernel/vga_fb.c:3151` | `static void draw_speaker_icon(int x, int y, uint8_t color)` |
+| `draw_title_win` | function | `kernel/vga_fb.c:3087` | `static void draw_title_win(int idx, int focused)` |
+| `escapes` | function | `kernel/vga_fb.c:3542` | `* swallowing them here keeps the escapes (which the serial side needs)      * from printing as li...` |
+| `fb_bytes_per_pixel` | function | `kernel/vga_fb.c:125` | `int fb_bytes_per_pixel(void)` |
+| `fb_compose_begin` | function | `kernel/vga_fb.c:235` | `static int fb_compose_begin(void)` |
+| `fb_compose_end` | function | `kernel/vga_fb.c:248` | `static void fb_compose_end(int owner)` |
+| `fb_copy_bytes` | function | `kernel/vga_fb.c:159` | `static void fb_copy_bytes(volatile void *dst, const volatile void *src, unsigned long n)` |
+| `fb_fill_run` | function | `kernel/vga_fb.c:1970` | `static void fb_fill_run(int x, int y, int n, unsigned long px)` |
+| `fb_fill_u32` | function | `kernel/vga_fb.c:177` | `static void fb_fill_u32(volatile void *dst, unsigned int v, unsigned long n)` |
+| `fb_frame_bytes` | function | `kernel/vga_fb.c:191` | `static unsigned long fb_frame_bytes(void)` |
+| `fb_glyph` | function | `kernel/vga_fb.c:2058` | `static const uint8_t *fb_glyph(unsigned char c)` |
+| `fb_pack_idx` | function | `kernel/vga_fb.c:1853` | `static unsigned long fb_pack_idx(unsigned idx)` |
+| `fb_present_shadow` | function | `kernel/vga_fb.c:221` | `static void fb_present_shadow(void)` |
+| `fb_read_packed` | function | `kernel/vga_fb.c:1889` | `unsigned long fb_read_packed(int x, int y)` |
+| `fb_read_row_packed` | function | `kernel/vga_fb.c:1948` | `void fb_read_row_packed(int x, int y, unsigned int *dst, int n)` |
+| `fb_shadow_ready` | function | `kernel/vga_fb.c:197` | `static int fb_shadow_ready(void)` |
+| `fb_write_packed` | function | `kernel/vga_fb.c:1869` | `void fb_write_packed(int x, int y, unsigned long rgb)` |
+| `fb_write_row_packed` | function | `kernel/vga_fb.c:1918` | `void fb_write_row_packed(int x, int y, const unsigned int *src, int n)` |
+| `first` | function | `kernel/vga_fb.c:514` | `* screen ever showing it whole first (the old flash-then-melt). */ static unsigned int *fx_start_...` |
+| `flag` | function | `kernel/vga_fb.c:608` | `* is the minimized flag (the program keeps running, nothing composites);` |
+| `from` | function | `kernel/vga_fb.c:4119` | `* leaving returns to the view it came from (floating or tiled). Returns  * 0 on success, -1 witho...` |
+| `fx_plan_burn` | function | `kernel/vga_fb.c:496` | `static void fx_plan_burn(int x, int y, int w, int h)` |
+| `fx_plan_genie` | function | `kernel/vga_fb.c:502` | `static void fx_plan_genie(int x, int y, int w, int h, int tx, int ty, int reverse)` |
+| `gfx_animate` | function | `kernel/vga_fb.c:4021` | `static void gfx_animate(const wm_gfxview_rect_t *from, const wm_gfxview_rect_t *to,              ...` |
+| `gfx_compose` | function | `kernel/vga_fb.c:2940` | `static void gfx_compose(const volatile uint8_t *src, int kind, int sw, int sh,                   ...` |
+| `gfx_covers_screen` | function | `kernel/vga_fb.c:656` | `static int gfx_covers_screen(void)` |
+| `gfx_cursor_follow_idle` | function | `kernel/vga_fb.c:3024` | `static void gfx_cursor_follow_idle(void)` |
+| `gfx_drop_focus` | function | `kernel/vga_fb.c:4108` | `static void gfx_drop_focus(int source)` |
+| `gfx_float_frame` | function | `kernel/vga_fb.c:834` | `static int gfx_float_frame(wm_gfxview_rect_t *out)` |
+| `gfx_keep_save` | function | `kernel/vga_fb.c:662` | `static void gfx_keep_save(const volatile uint8_t *src, int kind, int sw, int sh)` |
+| `gfx_letterbox` | function | `kernel/vga_fb.c:2907` | `static void gfx_letterbox(const wm_gfxview_t *v)` |
+| `gfx_present` | function | `kernel/vga_fb.c:3008` | `static void gfx_present(const volatile uint8_t *bb, int kind, int sw, int sh)` |
+| `gfx_prog_icon` | function | `kernel/vga_fb.c:737` | `static const uint8_t *gfx_prog_icon(void)` |
+| `gfx_snap` | function | `kernel/vga_fb.c:4274` | `static void gfx_snap(int zone)` |
+| `gfx_task_icon` | function | `kernel/vga_fb.c:5190` | `static const uint8_t *gfx_task_icon(void)` |
+| `gfx_taskbar_rect` | function | `kernel/vga_fb.c:4071` | `static void gfx_taskbar_rect(wm_gfxview_rect_t *r)` |
+| `gfx_title` | function | `kernel/vga_fb.c:2926` | `static void gfx_title(const wm_gfxview_t *v)` |
+| `gfx_transition` | function | `kernel/vga_fb.c:1059` | `static void gfx_transition(const wm_gfxview_rect_t *from, int from_titled);` |
+| `gfx_view_cfg` | function | `kernel/vga_fb.c:647` | `static wm_gfxview_config_t gfx_view_cfg(void)` |
+| `gfx_view_for` | function | `kernel/vga_fb.c:808` | `static int gfx_view_for(int sw, int sh, wm_gfxview_t *v)` |
+| `gfx_view_in_rect` | function | `kernel/vga_fb.c:4002` | `static void gfx_view_in_rect(const wm_gfxview_rect_t *r, int titled, wm_gfxview_t *v)` |
+| `gfx_view_publish` | function | `kernel/vga_fb.c:820` | `static void gfx_view_publish(const wm_gfxview_t *v)` |
+| `icon_decode` | function | `kernel/vga_fb.c:4651` | `static const uint8_t *icon_decode(const char *path)` |
+| `icon_embedded` | function | `kernel/vga_fb.c:4631` | `static const uint8_t *icon_embedded(const char *name)` |
+| `icon_embedded_rgba` | function | `kernel/vga_fb.c:4685` | `static const uint8_t *icon_embedded_rgba(const uint8_t *idx)` |
+| `icon_nearest` | function | `kernel/vga_fb.c:4615` | `static int icon_nearest(int r, int g, int b)` |
+| `jelly_advance` | function | `kernel/vga_fb.c:3853` | `static void jelly_advance(void)` |
+| `jelly_arm` | function | `kernel/vga_fb.c:3727` | `static void jelly_arm(void)` |
+| `jelly_begin` | function | `kernel/vga_fb.c:3675` | `static void jelly_begin(int kind, int gx, int gy)` |
+| `jelly_cancel` | function | `kernel/vga_fb.c:3666` | `static void jelly_cancel(void)` |
+| `jelly_kick` | function | `kernel/vga_fb.c:3710` | `static void jelly_kick(int mx, int my)` |
+| `jelly_live` | function | `kernel/vga_fb.c:3719` | `static int jelly_live(void)` |
+| `jelly_present` | function | `kernel/vga_fb.c:3818` | `static void jelly_present(void)` |
+| `jelly_put_row` | function | `kernel/vga_fb.c:3763` | `static void jelly_put_row(int x, int y, const unsigned int *src, int n)` |
+| `jelly_rect` | function | `kernel/vga_fb.c:3687` | `static int jelly_rect(int *x, int *y, int *w, int *h)` |
+| `jelly_shadow_px` | function | `kernel/vga_fb.c:3753` | `static unsigned int jelly_shadow_px(int x, int y)` |
+| `jelly_tick` | function | `kernel/vga_fb.c:3866` | `static void jelly_tick(int held)` |
+| `jelly_try_present` | function | `kernel/vga_fb.c:3842` | `static int jelly_try_present(void)` |
+| `jelly_warp_band` | function | `kernel/vga_fb.c:3785` | `static void jelly_warp_band(void)` |
+| `letterbox` | function | `kernel/vga_fb.c:612` | `* present to repaint chrome plus letterbox (after a desktop redraw or a * view change);` |
+| `lg_alloc` | function | `kernel/vga_fb.c:349` | `static void lg_alloc(void)` |
+| `lg_get` | function | `kernel/vga_fb.c:321` | `static const char *lg_get(int i)` |
 | `lg_push` | function | `kernel/vga_fb.c:328` | `static void lg_push(const char *line, int len)` |
 | `line` | function | `kernel/vga_fb.c:3533` | `* display stale bytes left over from a longer previous line (e.g. the prompt  * would show the ta...` |
 | `line_at` | function | `kernel/vga_fb.c:416` | `static const char *line_at(int abs, int *off)` |
@@ -341,160 +496,5 @@ Previous: [SYMBOLS_p10.md](SYMBOLS_p10.md)
 | `LNX_ENOTCONN` | macro | `net/net.c:1083` | `#define LNX_ENOTCONN` |
 | `LNX_ENOTTY` | macro | `net/net.c:1667` | `#define LNX_ENOTTY` |
 | `LNX_EOPNOTSUPP` | macro | `net/net.c:1080` | `#define LNX_EOPNOTSUPP` |
-| `LNX_EPIPE` | macro | `net/net.c:1075` | `#define LNX_EPIPE` |
-| `LNX_EPROTONOSUPPORT` | macro | `net/net.c:1079` | `#define LNX_EPROTONOSUPPORT` |
-| `LNX_ETIMEDOUT` | macro | `net/net.c:1084` | `#define LNX_ETIMEDOUT` |
-| `LNX_FD_CLOEXEC` | macro | `net/net.c:1061` | `#define LNX_FD_CLOEXEC` |
-| `LNX_FIOCLEX` | macro | `net/net.c:1666` | `#define LNX_FIOCLEX` |
-| `LNX_FIONBIO` | macro | `net/net.c:1664` | `#define LNX_FIONBIO` |
-| `LNX_FIONCLEX` | macro | `net/net.c:1665` | `#define LNX_FIONCLEX` |
-| `LNX_FIONREAD` | macro | `net/net.c:1663` | `#define LNX_FIONREAD` |
-| `LNX_F_GETFD` | macro | `net/net.c:1062` | `#define LNX_F_GETFD` |
-| `LNX_F_GETFL` | macro | `net/net.c:1064` | `#define LNX_F_GETFL` |
-| `LNX_F_SETFD` | macro | `net/net.c:1063` | `#define LNX_F_SETFD` |
-| `LNX_F_SETFL` | macro | `net/net.c:1065` | `#define LNX_F_SETFL` |
-| `LNX_IPPROTO_IP` | macro | `net/net.c:1049` | `#define LNX_IPPROTO_IP` |
-| `LNX_IPPROTO_TCP` | macro | `net/net.c:1034` | `#define LNX_IPPROTO_TCP` |
-| `LNX_IPPROTO_UDP` | macro | `net/net.c:1035` | `#define LNX_IPPROTO_UDP` |
-| `LNX_IP_MTU_DISCOVER` | macro | `net/net.c:1052` | `#define LNX_IP_MTU_DISCOVER` |
-| `LNX_IP_RECVERR` | macro | `net/net.c:1053` | `#define LNX_IP_RECVERR` |
-| `LNX_IP_TOS` | macro | `net/net.c:1050` | `#define LNX_IP_TOS` |
-| `LNX_IP_TTL` | macro | `net/net.c:1051` | `#define LNX_IP_TTL` |
-| `LNX_MSG_DONTWAIT` | macro | `net/net.c:1037` | `#define LNX_MSG_DONTWAIT` |
-| `LNX_MSG_NOSIGNAL` | macro | `net/net.c:1038` | `#define LNX_MSG_NOSIGNAL` |
-| `LNX_MSG_PEEK` | macro | `net/net.c:1036` | `#define LNX_MSG_PEEK` |
-| `LNX_O_NONBLOCK` | macro | `net/net.c:1060` | `#define LNX_O_NONBLOCK` |
-| `LNX_O_RDWR` | macro | `net/net.c:1059` | `#define LNX_O_RDWR` |
-| `LNX_POLLERR` | macro | `net/net.c:1068` | `#define LNX_POLLERR` |
-| `LNX_POLLHUP` | macro | `net/net.c:1069` | `#define LNX_POLLHUP` |
-| `LNX_POLLIN` | macro | `net/net.c:1066` | `#define LNX_POLLIN` |
-| `LNX_POLLNVAL` | macro | `net/net.c:1070` | `#define LNX_POLLNVAL` |
-| `LNX_POLLOUT` | macro | `net/net.c:1067` | `#define LNX_POLLOUT` |
-| `LNX_SOCK_CLOEXEC` | macro | `net/net.c:1033` | `#define LNX_SOCK_CLOEXEC` |
-| `LNX_SOCK_DGRAM` | macro | `net/net.c:1030` | `#define LNX_SOCK_DGRAM` |
-| `LNX_SOCK_NONBLOCK` | macro | `net/net.c:1032` | `#define LNX_SOCK_NONBLOCK` |
-| `LNX_SOCK_STREAM` | macro | `net/net.c:1029` | `#define LNX_SOCK_STREAM` |
-| `LNX_SOCK_TYPE_MASK` | macro | `net/net.c:1031` | `#define LNX_SOCK_TYPE_MASK` |
-| `LNX_SOL_SOCKET` | macro | `net/net.c:1039` | `#define LNX_SOL_SOCKET` |
-| `LNX_SO_ERROR` | macro | `net/net.c:1042` | `#define LNX_SO_ERROR` |
-| `LNX_SO_KEEPALIVE` | macro | `net/net.c:1045` | `#define LNX_SO_KEEPALIVE` |
-| `LNX_SO_LINGER` | macro | `net/net.c:1046` | `#define LNX_SO_LINGER` |
-| `LNX_SO_RCVBUF` | macro | `net/net.c:1044` | `#define LNX_SO_RCVBUF` |
-| `LNX_SO_RCVTIMEO` | macro | `net/net.c:1047` | `#define LNX_SO_RCVTIMEO` |
-| `LNX_SO_REUSEADDR` | macro | `net/net.c:1040` | `#define LNX_SO_REUSEADDR` |
-| `LNX_SO_SNDBUF` | macro | `net/net.c:1043` | `#define LNX_SO_SNDBUF` |
-| `LNX_SO_SNDTIMEO` | macro | `net/net.c:1048` | `#define LNX_SO_SNDTIMEO` |
-| `LNX_SO_TYPE` | macro | `net/net.c:1041` | `#define LNX_SO_TYPE` |
-| `LNX_TCP_KEEPCNT` | macro | `net/net.c:1058` | `#define LNX_TCP_KEEPCNT` |
-| `LNX_TCP_KEEPIDLE` | macro | `net/net.c:1056` | `#define LNX_TCP_KEEPIDLE` |
-| `LNX_TCP_KEEPINTVL` | macro | `net/net.c:1057` | `#define LNX_TCP_KEEPINTVL` |
-| `LNX_TCP_NODELAY` | macro | `net/net.c:1055` | `#define LNX_TCP_NODELAY` |
-| `NET_IP_DEFAULT_TTL` | macro | `net/net.c:1054` | `#define NET_IP_DEFAULT_TTL` |
-| `NET_RECV_FLAGS_OK` | macro | `net/net.c:1089` | `#define NET_RECV_FLAGS_OK` |
-| `NET_SEND_FLAGS_OK` | macro | `net/net.c:1088` | `#define NET_SEND_FLAGS_OK` |
-| `NET_TCP_CLOSED` | macro | `net/net.c:400` | `#define NET_TCP_CLOSED` |
-| `NET_TCP_DEAD` | macro | `net/net.c:404` | `#define NET_TCP_DEAD` |
-| `NET_TCP_ESTABLISHED` | macro | `net/net.c:402` | `#define NET_TCP_ESTABLISHED` |
-| `NET_TCP_FIN_SENT` | macro | `net/net.c:403` | `#define NET_TCP_FIN_SENT` |
-| `NET_TCP_LISTEN` | macro | `net/net.c:405` | `#define NET_TCP_LISTEN` |
-| `NET_TCP_SYN_RCVD` | macro | `net/net.c:406` | `#define NET_TCP_SYN_RCVD` |
-| `NET_TCP_SYN_SENT` | macro | `net/net.c:401` | `#define NET_TCP_SYN_SENT` |
-| `net_accept_nb` | function | `net/net.c:942` | `int net_accept_nb(int fd)` |
-| `net_arp_entry` | struct | `net/net.c:95` | `` |
-| `net_arp_lookup` | function | `net/net.c:118` | `static int net_arp_lookup(const unsigned char *ip, unsigned char *mac_out)` |
-| `net_arp_request` | function | `net/net.c:129` | `static void net_arp_request(const unsigned char *ip)` |
-| `net_arp_resolve` | function | `net/net.c:147` | `static int net_arp_resolve(const unsigned char *ip, unsigned char *mac_out)` |
-| `net_arp_store` | function | `net/net.c:103` | `static void net_arp_store(const unsigned char *ip, const unsigned char *mac)` |
-| `net_checksum` | function | `net/net.c:78` | `static unsigned short net_checksum(const void *data, unsigned len)` |
-| `net_close` | function | `net/net.c:916` | `void net_close(int fd)` |
-| `net_cmd_dns` | function | `net/net.c:1842` | `void net_cmd_dns(const char *host)` |
-| `net_cmd_ping` | function | `net/net.c:1831` | `void net_cmd_ping(const char *ip_text)` |
-| `net_cmd_status` | function | `net/net.c:1803` | `void net_cmd_status(void)` |
-| `net_connect` | function | `net/net.c:892` | `int net_connect(const char *host, unsigned short port)` |
-| `net_dns_parse` | function | `net/net.c:230` | `static void net_dns_parse(const unsigned char *data, unsigned len)` |
-| `net_dns_resolve` | function | `net/net.c:268` | `static int net_dns_resolve(const char *host, unsigned char ip_out[4])` |
-| `net_dns_state` | struct | `net/net.c:221` | `` |
-| `net_drv_poll` | function | `net/net.c:43` | `static void net_drv_poll(void)` |
-| `net_drv_present` | function | `net/net.c:48` | `static int net_drv_present(void)` |
-| `net_drv_send` | function | `net/net.c:38` | `static int net_drv_send(const unsigned char *frame, unsigned len)` |
-| `net_fd_udp` | function | `net/net.c:1096` | `static int net_fd_udp(long fd)` |
-| `net_gather_msg` | function | `net/net.c:1450` | `static long net_gather_msg(long msg, unsigned char *kbuf, long cap)` |
-| `net_get16` | function | `net/net.c:69` | `static unsigned short net_get16(const unsigned char *p)` |
-| `net_get32` | function | `net/net.c:73` | `static unsigned int net_get32(const unsigned char *p)` |
-| `net_get_addrs` | function | `net/net.c:1825` | `void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4])` |
-| `net_icmp_rx` | function | `net/net.c:348` | `static void net_icmp_rx(const unsigned char *ip, unsigned len)` |
-| `net_init` | function | `net/net.c:1863` | `void net_init(void)` |
-| `net_ip_send` | function | `net/net.c:172` | `static int net_ip_send(const unsigned char *dip, unsigned char proto,                        cons...` |
-| `net_listen` | function | `net/net.c:927` | `int net_listen(unsigned short port)` |
-| `net_load_sockaddr` | function | `net/net.c:1185` | `static long net_load_sockaddr(long addr, long len, unsigned char ip[4], unsigned short *port)` |
-| `net_open` | function | `net/net.c:886` | `int net_open(void)` |
-| `net_parse_ip` | function | `net/net.c:1778` | `static int net_parse_ip(const char *text, unsigned char ip[4])` |
-| `net_ping` | function | `net/net.c:377` | `static int net_ping(const unsigned char ip[4])` |
-| `net_put16` | function | `net/net.c:57` | `static void net_put16(unsigned char *p, unsigned short v)` |
-| `net_put32` | function | `net/net.c:62` | `static void net_put32(unsigned char *p, unsigned int v)` |
-| `net_put_sockaddr` | function | `net/net.c:1158` | `static void net_put_sockaddr(unsigned char *sa, const unsigned char ip[4], unsigned short port)` |
-| `net_recv` | function | `net/net.c:906` | `int net_recv(int fd, char *buf, int len)` |
-| `net_recv_timeout` | function | `net/net.c:911` | `int net_recv_timeout(int fd, char *buf, int len, unsigned long timeout_ms)` |
-| `net_register_symbols` | function | `net/net.c:1855` | `void net_register_symbols(void)` |
-| `net_rx_handle_frame` | function | `net/net.c:822` | `void net_rx_handle_frame(const unsigned char *frame, unsigned len)` |
-| `net_send` | function | `net/net.c:901` | `int net_send(int fd, const char *buf, int len)` |
-| `net_send_bytes` | function | `net/net.c:1347` | `static long net_send_bytes(long fd, const unsigned char *buf, long len,                          ...` |
-| `net_sock_alloc` | function | `net/net.c:469` | `static struct net_tcp_sock *net_sock_alloc(void)` |
-| `net_sock_index` | function | `net/net.c:484` | `static int net_sock_index(const struct net_tcp_sock *s)` |
-| `net_sock_state` | function | `net/net.c:976` | `int net_sock_state(int fd)` |
-| `net_socket_revents` | function | `net/net.c:1707` | `static unsigned short net_socket_revents(long fd)` |
-| `net_store_sockaddr` | function | `net/net.c:1168` | `static long net_store_sockaddr(long addr, long lenp, const unsigned char ip[4],                  ...` |
-| `net_sys_accept` | function | `net/net.c:1329` | `long net_sys_accept(long fd, long sockaddr, long addrlen)` |
-| `net_sys_bind` | function | `net/net.c:1296` | `long net_sys_bind(long fd, long sockaddr, long addrlen)` |
-| `net_sys_close` | function | `net/net.c:1523` | `long net_sys_close(long fd)` |
-| `net_sys_connect` | function | `net/net.c:1249` | `long net_sys_connect(long fd, long sockaddr, long addrlen)` |
-| `net_sys_dns` | function | `net/net.c:1767` | `long net_sys_dns(long host)` |
-| `net_sys_fcntl` | function | `net/net.c:1643` | `long net_sys_fcntl(long fd, long cmd, long arg)` |
-| `net_sys_getpeername` | function | `net/net.c:1625` | `long net_sys_getpeername(long fd, long addr, long lenp)` |
-| `net_sys_getsockname` | function | `net/net.c:1616` | `long net_sys_getsockname(long fd, long addr, long lenp)` |
-| `net_sys_getsockopt` | function | `net/net.c:1569` | `long net_sys_getsockopt(long fd, long level, long name, long val, long lenp)` |
-| `net_sys_ioctl` | function | `net/net.c:1674` | `long net_sys_ioctl(long fd, long req, long arg)` |
-| `net_sys_is_socket` | function | `net/net.c:1102` | `int net_sys_is_socket(long fd)` |
-| `net_sys_listen` | function | `net/net.c:1318` | `long net_sys_listen(long fd, long backlog)` |
-| `net_sys_poll` | function | `net/net.c:1727` | `long net_sys_poll(long fds, long nfds, long timeout_ms)` |
-| `net_sys_recvfrom` | function | `net/net.c:1390` | `long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen)` |
-| `net_sys_sendmmsg` | function | `net/net.c:1498` | `long net_sys_sendmmsg(long fd, long vec, long vlen, long flags)` |
-| `net_sys_sendmsg` | function | `net/net.c:1470` | `long net_sys_sendmsg(long fd, long msg, long flags)` |
-| `net_sys_sendto` | function | `net/net.c:1375` | `long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen)` |
-| `net_sys_setsockopt` | function | `net/net.c:1534` | `long net_sys_setsockopt(long fd, long level, long name, long val, long len)` |
-| `net_sys_shutdown` | function | `net/net.c:1514` | `long net_sys_shutdown(long fd, long how)` |
-| `net_sys_socket` | function | `net/net.c:1222` | `long net_sys_socket(long a1, long a2, long a3)` |
-| `net_tcp_checksum` | function | `net/net.c:493` | `static unsigned short net_tcp_checksum(const unsigned char *src, const unsigned char *dst,       ...` |
-| `net_tcp_close` | function | `net/net.c:802` | `static void net_tcp_close(struct net_tcp_sock *s)` |
-| `net_tcp_connect_into` | function | `net/net.c:711` | `static int net_tcp_connect_into(struct net_tcp_sock *s, const unsigned char ip[4],               ...` |
-| `net_tcp_passive_open` | function | `net/net.c:687` | `static int net_tcp_passive_open(struct net_tcp_sock *ls,         const unsigned char peer[4], uns...` |
-| `net_tcp_recv` | function | `net/net.c:764` | `static int net_tcp_recv(struct net_tcp_sock *s, char *buf, int len)` |
-| `net_tcp_rx` | function | `net/net.c:559` | `static void net_tcp_rx(const unsigned char *ip, unsigned len)` |
-| `net_tcp_send` | function | `net/net.c:738` | `static int net_tcp_send(struct net_tcp_sock *s, const char *buf, int len)` |
-| `net_tcp_sock` | struct | `net/net.c:408` | `` |
-| `net_tcp_xmit` | function | `net/net.c:525` | `static int net_tcp_xmit(struct net_tcp_sock *s, unsigned flags,                         const uns...` |
-| `net_udp_alloc` | function | `net/net.c:1106` | `static struct net_udp_sock *net_udp_alloc(void)` |
-| `net_udp_checksum_ok` | function | `net/net.c:509` | `static int net_udp_checksum_ok(const unsigned char *src, const unsigned char *dst,               ...` |
-| `net_udp_deliver` | function | `net/net.c:1136` | `static int net_udp_deliver(const unsigned char sip[4], unsigned short sport,                     ...` |
-| `net_udp_dgram` | struct | `net/net.c:437` | `` |
-| `net_udp_ephemeral` | function | `net/net.c:1120` | `static unsigned short net_udp_ephemeral(void)` |
-| `net_udp_send` | function | `net/net.c:208` | `static int net_udp_send(const unsigned char *dip, unsigned short sport,                         u...` |
-| `net_udp_send` | function | `net/net.c:329` | `net_udp_send((const unsigned char[])` |
-| `net_udp_sock` | struct | `net/net.c:445` | `` |
-| `polling` | function | `net/net.c:959` | `* without polling (the peer's ACK arrives through the driver poll). */ int net_accept(int fd, uns...` |
-| `RTL_MIN_FRAME` | macro | `net/rtl8139.c:99` | `#define RTL_MIN_FRAME` |
-| `RTL_REG_9346CR` | macro | `net/rtl8139.c:52` | `#define RTL_REG_9346CR` |
-| `RTL_REG_CAPR` | macro | `net/rtl8139.c:50` | `#define RTL_REG_CAPR` |
-| `RTL_REG_CBR` | macro | `net/rtl8139.c:51` | `#define RTL_REG_CBR` |
-| `RTL_REG_CONFIG1` | macro | `net/rtl8139.c:53` | `#define RTL_REG_CONFIG1` |
-| `RTL_REG_CR` | macro | `net/rtl8139.c:46` | `#define RTL_REG_CR` |
-| `RTL_REG_RBSTART` | macro | `net/rtl8139.c:49` | `#define RTL_REG_RBSTART` |
-| `RTL_REG_TSAD0` | macro | `net/rtl8139.c:48` | `#define RTL_REG_TSAD0` |
-| `RTL_REG_TSD0` | macro | `net/rtl8139.c:47` | `#define RTL_REG_TSD0` |
-| `RTL_TX_YIELD_EVERY` | macro | `net/rtl8139.c:166` | `#define RTL_TX_YIELD_EVERY` |
-| `deleted` | function | `net/rtl8139.c:79` | `* been deleted (a second base/per-ms pair beside ktime's is a second  * clock, and drivers must n...` |
-| `inl_port` | function | `net/rtl8139.c:33` | `static unsigned int inl_port(unsigned short port)` |
-| `outl_port` | function | `net/rtl8139.c:29` | `static void outl_port(unsigned short port, unsigned int val)` |
-| `rtl_counters` | function | `net/rtl8139.c:214` | `void rtl_counters(unsigned int *tx_frames, unsigned int *rx_frames)` |
 
 Next: [SYMBOLS_p12.md](SYMBOLS_p12.md)

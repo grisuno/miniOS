@@ -8,21 +8,27 @@ graph LR
     headers_vga_fb["headers: vga_fb"]
     net["net"]
     progs_doomgeneric_net_defs["progs/doomgeneric: net_defs"]
+    headers_minifs["headers: minifs"]
     tools_doom_pwad["tools: doom_pwad"]
     headers_kernel -- "calls into" --> progs_src
     headers_kernel -- "calls into" --> progs_doomgeneric_p_spec
     headers_kernel -- "calls into" --> tools_lxabi
     headers_kernel -- "calls into" --> headers_vga_fb
     headers_kernel -- "calls into" --> net
+    headers_kernel -- "calls into" --> headers_minifs
+    tools_doom_pwad -- "calls into" --> headers_kernel
+    tools_doom_pwad -- "calls into" --> tools_lxabi
     progs_doomgeneric_d_englsh -- "calls into" --> headers_kernel
     progs_doomgeneric_d_englsh -- "calls into" --> progs_src
     progs_doomgeneric_d_englsh -- "calls into" --> progs_doomgeneric_p_spec
     progs_doomgeneric_d_englsh -- "calls into" --> progs_doomgeneric_net_defs
+    progs_doomgeneric_d_englsh -- "calls into" --> headers_minifs
     progs_src -- "calls into" --> headers_kernel
     progs_src -- "calls into" --> progs_doomgeneric_d_englsh
     progs_src -- "calls into" --> progs_doomgeneric_p_spec
     progs_src -- "calls into" --> tools_lxabi
     progs_src -- "calls into" --> headers_vga_fb
+    progs_src -- "calls into" --> headers_minifs
     progs_doomgeneric_p_spec -- "calls into" --> progs_doomgeneric_d_englsh
     progs_doomgeneric_p_spec -- "depends on" --> progs_src
     progs_doomgeneric_p_spec -- "depends on" --> progs_doomgeneric_net_defs
@@ -41,22 +47,23 @@ graph LR
     progs_doomgeneric_net_defs -- "calls into" --> progs_doomgeneric_d_englsh
     progs_doomgeneric_net_defs -- "calls into" --> progs_src
     progs_doomgeneric_net_defs -- "calls into" --> progs_doomgeneric_p_spec
-    tools_doom_pwad -- "calls into" --> headers_kernel
-    tools_doom_pwad -- "calls into" --> tools_lxabi
+    headers_minifs -- "calls into" --> headers_kernel
+    headers_minifs -- "calls into" --> progs_src
     click headers_kernel href "./headers_kernel.md" "Details"
     click progs_src href "./progs_src.md" "Details"
     click tools_lxabi href "./tools_lxabi.md" "Details"
     click headers_vga_fb href "./headers_vga_fb.md" "Details"
     click net href "./net.md" "Details"
+    click headers_minifs href "./headers_minifs.md" "Details"
 ```
 
 ## Details
 
-Static architecture map of 602 files (S, c, h, lua, py, s, sh) in 9 components: headers: kernel, progs/doomgeneric: d_englsh, progs/src, progs/doomgeneric: p_spec, tools: lxabi, headers: vga_fb, net, progs/doomgeneric: net_defs. Structure is extracted statically without LLM calls; component prose may be enriched locally.
+Static architecture map of 607 files (S, c, h, lua, py, s, sh) in 10 components: headers: kernel, progs/doomgeneric: d_englsh, progs/src, progs/doomgeneric: p_spec, tools: lxabi, headers: vga_fb, net, progs/doomgeneric: net_defs. Structure is extracted statically without LLM calls; component prose may be enriched locally.
 
 ### headers: kernel (1)
 
-headers: kernel groups 146 files (S, c, h) around SPINLOCK_H, spinlock_t, irqflags_t, SPINLOCK_INIT, spin_init. SMP application-processor bootstrap stub.
+headers: kernel groups 140 files (S, c, h) around SPINLOCK_H, spinlock_t, irqflags_t, SPINLOCK_INIT, spin_init. SMP application-processor bootstrap stub.
 
 **Related Classes/Methods**:
 
@@ -174,7 +181,22 @@ progs/doomgeneric: net_defs groups 13 files (c, h) around NET_DEFS_H, MAXNETNODE
 - <a href="../progs/doomgeneric/net_defs.h">progs/doomgeneric/net_defs.h::net_packet_t</a>
 - <a href="../progs/doomgeneric/net_defs.h">progs/doomgeneric/net_defs.h::net_addr_t</a>
 
-### tools: doom_pwad (9)
+### headers: minifs (9)
+
+headers: minifs groups 12 files (c, h) around MINIFS_H, MINIFS_MAGIC, MINIFS_VERSION, MINIFS_BLOCK_SIZE, MINIFS_MAX_FILENAME. ext_geo_t: Filesystem geometry from the superblock.
+
+**Related Classes/Methods**:
+
+- <a href="../headers/minifs.h#L2-L7">headers/minifs.h::MINIFS_H</a>
+- <a href="../headers/minifs.h">headers/minifs.h::MINIFS_MAGIC</a>
+- <a href="../headers/minifs.h">headers/minifs.h::MINIFS_VERSION</a>
+- <a href="../headers/minifs.h">headers/minifs.h::MINIFS_BLOCK_SIZE</a>
+- <a href="../headers/minifs.h">headers/minifs.h::MINIFS_MAX_FILENAME</a>
+- <a href="../headers/minifs.h">headers/minifs.h::MINIFS_ROOT_INODE</a>
+- <a href="../headers/minifs.h">headers/minifs.h::MINIFS_INODES_PER_BLOCK</a>
+- <a href="../headers/minifs.h#L14-L15">headers/minifs.h::MINIFS_DIR_ENTRIES_PER_BLOCK</a>
+
+### tools: doom_pwad (10)
 
 tools: doom_pwad groups 2 files (py) around DoomPwadConfig, PwadError, pad_tex, parse_grid, grid_extents. host contract suite for tools/doom_pwad.py.
 

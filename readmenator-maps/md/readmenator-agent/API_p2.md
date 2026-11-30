@@ -397,9 +397,29 @@ Imported by: `kernel.c`, `kernel/abi.c`, `tests/test_abi.c`
 - `abi_verify` (function) `headers/abi.h:25` `int abi_verify(const char *text, long version, unsigned long checksum);`
 - `abi_check_manifest` (function) `headers/abi.h:28` `int abi_check_manifest(void);` -- ifndef ABI_HOST_TEST
 
+## headers/acpi.h
+Imported by: `headers/acpi_hw.h`, `kernel/acpi.c`, `kernel/acpi_hw.c`, `tests/test_acpi.c`
+- `acpi_checksum` (function) `headers/acpi.h:135` `uint8_t acpi_checksum(const void *p, uint32_t len);` -- Docstring: Sum of `len` bytes modulo 256; a valid ACPI structure sums * to zero.
+- `acpi_rsdp_valid` (function) `headers/acpi.h:140` `int acpi_rsdp_valid(const void *p, uint32_t avail);` -- Docstring: Validate an RSDP at `p` (`avail` readable bytes): signature, the v1 checksum, and for revision >= 2 the...
+- `acpi_rsdp_scan` (function) `headers/acpi.h:144` `long acpi_rsdp_scan(const void *buf, uint32_t len);` -- Docstring: Scan `buf` on ACPI_RSDP_ALIGN boundaries for a valid RSDP. * Returns the byte offset, or -1 when none is...
+- `stream` (function) `headers/acpi.h:147` `* byte stream (the DSDT body). Accepts the NameOp form with or without the * root prefix, PkgLength encodings of one...`
+- `acpi_pm1_sleep_value` (function) `headers/acpi.h:156` `uint16_t acpi_pm1_sleep_value(uint16_t cur, uint8_t typ);` -- Docstring: PM1 control value that requests sleep type `typ`: `cur` with SLP_TYP replaced and SLP_EN clear.
+- `otherwise` (function) `headers/acpi.h:160` `* 0 otherwise (out->valid stays 0). Individual bad tables are rejected and * counted without failing the parse. */...`
+
+## headers/acpi_hw.h
+Depends on: `headers/acpi.h`
+Imported by: `kernel.c`, `kernel/acpi_hw.c`, `kernel/shell.c`, `smp.c`
+- `acpi_init` (function) `headers/acpi_hw.h:19` `int acpi_init(void);`
+- `acpi_platform` (function) `headers/acpi_hw.h:20` `const acpi_info_t *acpi_platform(void);`
+- `acpi_poweroff` (function) `headers/acpi_hw.h:21` `int acpi_poweroff(void);`
+- `acpi_reset` (function) `headers/acpi_hw.h:22` `int acpi_reset(void);`
+- `acpi_report` (function) `headers/acpi_hw.h:23` `void acpi_report(void);`
+- `platform_poweroff` (function) `headers/acpi_hw.h:24` `void platform_poweroff(void) __attribute__((noreturn));`
+- `platform_reboot` (function) `headers/acpi_hw.h:25` `void platform_reboot(void) __attribute__((noreturn));`
+
 ## headers/arch/x86/boot/bootdefs.h
-Imported by: `arch/x86/ap_entry.S`, `arch/x86/boot/stage1.S`, `arch/x86/boot/stage2.S`, `drivers/pcm2.c`, `headers/arch/x86/cpu_setup.h`, `kernel.c`, `kernel/exec.c`, `kernel/mm.c`, `kernel/mm/cow.c`, `kernel/mm/paging.c`, `kernel/sched.c`, `kernel/syscalls.c`, `kernel/vga_fb.c`, `smp.c`
-- `address` (function) `headers/arch/x86/boot/bootdefs.h:196` `* address (below 1 MB so a real-mode SIPI can reach it) and executed by every * AP. It reuses the page tables and...`
+Imported by: `arch/x86/ap_entry.S`, `arch/x86/boot/stage1.S`, `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/pcm2.c`, `headers/arch/x86/cpu_setup.h`, `kernel.c`, `kernel/acpi_hw.c`, `kernel/exec.c`, `kernel/mm.c`, `kernel/mm/cow.c`, `kernel/mm/paging.c`, `kernel/sched.c`, `kernel/syscalls.c`, `kernel/vga_fb.c`, `smp.c`
+- `address` (function) `headers/arch/x86/boot/bootdefs.h:217` `* address (below 1 MB so a real-mode SIPI can reach it) and executed by every * AP. It reuses the page tables and...`
 
 ## headers/arch/x86/cpu_setup.h
 Depends on: `headers/arch/x86/boot/bootdefs.h`
@@ -473,25 +493,6 @@ Imported by: `progs/pokemon/platform_minios.c`
 ## headers/batch.h
 Imported by: `kernel/batch.c`, `kernel/syscalls.c`, `tests/test_batch.c`
 - `batch_exec` (function) `headers/batch.h:62` `long batch_exec(const batch_op_t *ops, long *results, int count, int *completed, batch_handler_t dispatch);`
-
-## headers/block.h
-Imported by: `drivers/block.c`, `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/minifs.c`, `kernel.c`, `kernel/syscalls.c`
-- `block_init` (function) `headers/block.h:12` `void block_init(void);` -- Block device abstraction for MiniFS. * Maps 4096-byte logical blocks to 512-byte IDE sectors. #define BLOCK_SIZE...
-- `block_set_base` (function) `headers/block.h:15` `void block_set_base(unsigned int lba_base);` -- Block device abstraction for MiniFS. * Maps 4096-byte logical blocks to 512-byte IDE sectors. #define BLOCK_SIZE...
-- `block_read` (function) `headers/block.h:18` `int block_read(unsigned int block_num, void *buf);` -- Block device abstraction for MiniFS. * Maps 4096-byte logical blocks to 512-byte IDE sectors. #define BLOCK_SIZE...
-- `block_write` (function) `headers/block.h:19` `int block_write(unsigned int block_num, const void *buf);`
-- `block_read_multi` (function) `headers/block.h:23` `int block_read_multi(unsigned int block_num, unsigned int count, void *buf);` -- Read/write multiple contiguous blocks. * Returns 0 on success.
-- `block_write_multi` (function) `headers/block.h:24` `int block_write_multi(unsigned int block_num, unsigned int count, const void *buf);`
-- `block_flush` (function) `headers/block.h:27` `void block_flush(void);` -- Read/write multiple contiguous blocks. * Returns 0 on success. int block_read_multi(unsigned int block_num, unsigned...
-- `block_total` (function) `headers/block.h:30` `unsigned int block_total(void);` -- Read/write multiple contiguous blocks. * Returns 0 on success. int block_read_multi(unsigned int block_num, unsigned...
-- `block_read_sectors` (function) `headers/block.h:37` `int block_read_sectors(unsigned lba, unsigned count, void *buf);` -- Docstring: Backend-aware sector I/O on absolute LBAs, bypassing the block cache and the MiniFS base offset.
-- `block_disk_sectors` (function) `headers/block.h:40` `unsigned long block_disk_sectors(void);` -- Docstring: Backend-aware sector I/O on absolute LBAs, bypassing the block cache and the MiniFS base offset.
-
-## headers/desktop_shortcuts.h
-Imported by: `kernel/vga_fb.c`
-- `desktop_shortcuts_load` (function) `headers/desktop_shortcuts.h:83` `void desktop_shortcuts_load(void);` -- Load shortcuts from etc/shortcuts, decode icons, compute layout. * Called once from vga_fb_draw_desktop on first draw.
-- `desktop_shortcuts_draw` (function) `headers/desktop_shortcuts.h:86` `void desktop_shortcuts_draw(void);` -- Load shortcuts from etc/shortcuts, decode icons, compute layout. * Called once from vga_fb_draw_desktop on first...
-- `desktop_shortcuts_hit_test` (function) `headers/desktop_shortcuts.h:90` `const char *desktop_shortcuts_hit_test(int mx, int my);` -- Handle a left-click at (mx, my).
 
 
 Next: [API_p3.md](API_p3.md)

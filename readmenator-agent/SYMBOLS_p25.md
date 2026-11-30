@@ -3,6 +3,161 @@ Previous: [SYMBOLS_p24.md](SYMBOLS_p24.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `SEEK_SET` | macro | `progs/topogpt3/topogpt3.c:44` | `#define SEEK_SET` |
+| `SKIP_TENSOR` | macro | `progs/topogpt3/topogpt3.c:1300` | `#define SKIP_TENSOR()` |
+| `SKIP_TENSOR16` | macro | `progs/topogpt3/topogpt3.c:1470` | `#define SKIP_TENSOR16()` |
+| `SPECTRAL_LATENT_DIM` | macro | `progs/topogpt3/topogpt3.c:81` | `#define SPECTRAL_LATENT_DIM` |
+| `TOK_TAB_SIZE` | macro | `progs/topogpt3/topogpt3.c:97` | `#define TOK_TAB_SIZE` |
+| `TOK_VOCAB_SIZE` | macro | `progs/topogpt3/topogpt3.c:98` | `#define TOK_VOCAB_SIZE` |
+| `TORUS_GRID_H` | macro | `progs/topogpt3/topogpt3.c:83` | `#define TORUS_GRID_H` |
+| `TORUS_GRID_W` | macro | `progs/topogpt3/topogpt3.c:84` | `#define TORUS_GRID_W` |
+| `TORUS_TEMP` | macro | `progs/topogpt3/topogpt3.c:93` | `#define TORUS_TEMP` |
+| `VOCAB_SIZE` | macro | `progs/topogpt3/topogpt3.c:65` | `#define VOCAB_SIZE` |
+| `apply_repetition_penalty` | function | `progs/topogpt3/topogpt3.c:1216` | `static void apply_repetition_penalty(float *logits, int n, const int *tokens,                    ...` |
+| `apply_temperature` | function | `progs/topogpt3/topogpt3.c:1210` | `static void apply_temperature(float *logits, int n, float temp)` |
+| `apply_top_k` | function | `progs/topogpt3/topogpt3.c:1229` | `static void apply_top_k(float *logits, int n, int k)` |
+| `attention_forward` | function | `progs/topogpt3/topogpt3.c:978` | `static void attention_forward(const float *x, float *out, int layer_idx, int pos, int total_kv_co...` |
+| `build_torus_graph` | function | `progs/topogpt3/topogpt3.c:296` | `static void build_torus_graph(void)` |
+| `cmul` | function | `progs/topogpt3/topogpt3.c:664` | `static void cmul(float ar, float ai, float cr, float di, float *rr, float *ri)` |
+| `decode_token` | function | `progs/topogpt3/topogpt3.c:1614` | `static void decode_token(int tid)` |
+| `decode_token_tiktoken` | function | `progs/topogpt3/topogpt3.c:1652` | `static void decode_token_tiktoken(int tid)` |
+| `fclose` | function | `progs/topogpt3/topogpt3.c:37` | `extern int fclose(FILE *);` |
+| `fflush` | function | `progs/topogpt3/topogpt3.c:42` | `extern int fflush(FILE *);` |
+| `filter1d` | function | `progs/topogpt3/topogpt3.c:537` | `static void filter1d(const float *x, const float *kr, const float *ki,                       floa...` |
+| `fopen` | function | `progs/topogpt3/topogpt3.c:36` | `extern FILE *fopen(const char *, const char *);` |
+| `forward` | function | `progs/topogpt3/topogpt3.c:1128` | `static void forward(const int *token_ids, int seq_len, float *logits_out)` |
+| `fprintf` | function | `progs/topogpt3/topogpt3.c:29` | `extern int fprintf(FILE *, const char *, ...);` |
+| `fputc` | function | `progs/topogpt3/topogpt3.c:34` | `extern int fputc(int, FILE *);` |
+| `fputs` | function | `progs/topogpt3/topogpt3.c:35` | `extern int fputs(const char *, FILE *);` |
+| `fread` | function | `progs/topogpt3/topogpt3.c:38` | `extern unsigned long fread(void *, unsigned long, unsigned long, FILE *);` |
+| `free` | function | `progs/topogpt3/topogpt3.c:48` | `extern void free(void *);` |
+| `fseek` | function | `progs/topogpt3/topogpt3.c:40` | `extern int fseek(FILE *, long, int);` |
+| `ftell` | function | `progs/topogpt3/topogpt3.c:41` | `extern long ftell(FILE *);` |
+| `fwrite` | function | `progs/topogpt3/topogpt3.c:39` | `extern unsigned long fwrite(const void *, unsigned long, unsigned long, FILE *);` |
+| `gelu` | function | `progs/topogpt3/topogpt3.c:400` | `static void gelu(float *x, int n)` |
+| `generate` | function | `progs/topogpt3/topogpt3.c:1725` | `static void generate(const char *prompt, int max_new_tokens, float temperature,                  ...` |
+| `generate_tokens` | function | `progs/topogpt3/topogpt3.c:1661` | `static void generate_tokens(int *prompt_tokens, int n_prompt, int max_new_tokens,                ...` |
+| `ifft2d` | function | `progs/topogpt3/topogpt3.c:580` | `static void ifft2d(float *data_r, float *data_i, int h, int w)` |
+| `ifft_radix2` | function | `progs/topogpt3/topogpt3.c:505` | `static void ifft_radix2(float *real, float *imag, int n)` |
+| `interactive_mode` | function | `progs/topogpt3/topogpt3.c:1736` | `static void interactive_mode(void)` |
+| `irfft` | function | `progs/topogpt3/topogpt3.c:522` | `static void irfft(const float *Xr, const float *Xi, float *x, int n)` |
+| `irfft2d` | function | `progs/topogpt3/topogpt3.c:629` | `static void irfft2d(const float *in_r, const float *in_i, float *out,                      int h,...` |
+| `load_token_file` | function | `progs/topogpt3/topogpt3.c:1629` | `static int load_token_file(const char *path, int *out_ids, int max_ids)` |
+| `load_vocab` | function | `progs/topogpt3/topogpt3.c:255` | `static void load_vocab(const char *path)` |
+| `load_weights` | function | `progs/topogpt3/topogpt3.c:1282` | `static int load_weights(const char *path)` |
+| `load_weights_auto` | function | `progs/topogpt3/topogpt3.c:1583` | `static int load_weights_auto(const char *path)` |
+| `load_weights_fp16` | function | `progs/topogpt3/topogpt3.c:1452` | `static int load_weights_fp16(const char *path)` |
+| `main` | function | `progs/topogpt3/topogpt3.c:1885` | `int main(int argc, char **argv)` |
+| `malloc` | function | `progs/topogpt3/topogpt3.c:47` | `extern void *malloc(unsigned long);` |
+| `matvec` | function | `progs/topogpt3/topogpt3.c:359` | `static void matvec(const float *W, const float *x, float *y, int rows, int cols)` |
+| `matvec_bias` | function | `progs/topogpt3/topogpt3.c:370` | `static void matvec_bias(const float *W, const float *b, const float *x, float *y,                ...` |
+| `memcpy` | function | `progs/topogpt3/topogpt3.c:49` | `extern void *memcpy(void *, const void *, unsigned long);` |
+| `memset` | function | `progs/topogpt3/topogpt3.c:50` | `extern void *memset(void *, int, unsigned long);` |
+| `message_passing` | function | `progs/topogpt3/topogpt3.c:843` | `static void message_passing(const float *node_feat, float *out,                              cons...` |
+| `moe_forward` | function | `progs/topogpt3/topogpt3.c:1078` | `static void moe_forward(const float *x, float *out, const LayerWeights *lw)` |
+| `precompute_rope` | function | `progs/topogpt3/topogpt3.c:327` | `static void precompute_rope(void)` |
+| `print_help` | function | `progs/topogpt3/topogpt3.c:1850` | `static void print_help(void)` |
+| `printf` | function | `progs/topogpt3/topogpt3.c:28` | `extern int printf(const char *, ...);` |
+| `process_torus_grid` | function | `progs/topogpt3/topogpt3.c:800` | `static void process_torus_grid(const float *grid, float *out, const LayerWeights *lw)` |
+| `putchar` | function | `progs/topogpt3/topogpt3.c:33` | `extern int putchar(int);` |
+| `puts` | function | `progs/topogpt3/topogpt3.c:32` | `extern int puts(const char *);` |
+| `quat_hamilton` | function | `progs/topogpt3/topogpt3.c:440` | `static void quat_hamilton(const float *a, const float *b, float *c)` |
+| `quat_linear` | function | `progs/topogpt3/topogpt3.c:448` | `static void quat_linear(const float *Ww, const float *Wx, const float *Wy, const float *Wz,      ...` |
+| `quat_normalize` | function | `progs/topogpt3/topogpt3.c:435` | `static void quat_normalize(float *q)` |
+| `quat_spectral_layer_2d` | function | `progs/topogpt3/topogpt3.c:695` | `static void quat_spectral_layer_2d(     const float *x, float *y,     const float *kr_w, const fl...` |
+| `rfft` | function | `progs/topogpt3/topogpt3.c:513` | `static void rfft(const float *x, float *Xr, float *Xi, int n)` |
+| `rfft2d_real` | function | `progs/topogpt3/topogpt3.c:602` | `static void rfft2d_real(const float *data, float *out_r, float *out_i,                          i...` |
+| `rmsnorm` | function | `progs/topogpt3/topogpt3.c:382` | `static void rmsnorm(const float *x, const float *w, float *y, int d)` |
+| `sample` | function | `progs/topogpt3/topogpt3.c:1248` | `static int sample(const float *logits, int n)` |
+| `silu` | function | `progs/topogpt3/topogpt3.c:410` | `static void silu(float *x, int n)` |
+| `snprintf` | function | `progs/topogpt3/topogpt3.c:31` | `extern int snprintf(char *, unsigned long, const char *, ...);` |
+| `softmax` | function | `progs/topogpt3/topogpt3.c:391` | `static void softmax(float *x, int n)` |
+| `spectral_ae_decode` | function | `progs/topogpt3/topogpt3.c:793` | `static void spectral_ae_decode(const float *z, float *x, const LayerWeights *lw)` |
+| `spectral_ae_encode` | function | `progs/topogpt3/topogpt3.c:785` | `static void spectral_ae_encode(const float *x, float *z, const LayerWeights *lw)` |
+| `spectral_contract` | function | `progs/topogpt3/topogpt3.c:670` | `static void spectral_contract(const float *Wr, const float *Wi,                                co...` |
+| `sprintf` | function | `progs/topogpt3/topogpt3.c:30` | `extern int sprintf(char *, const char *, ...);` |
+| `stderr` | variable | `progs/topogpt3/topogpt3.c:27` | `extern FILE *stderr;` |
+| `stdin` | variable | `progs/topogpt3/topogpt3.c:25` | `extern FILE *stdin;` |
+| `stdout` | variable | `progs/topogpt3/topogpt3.c:26` | `extern FILE *stdout;` |
+| `strcmp` | function | `progs/topogpt3/topogpt3.c:51` | `extern int strcmp(const char *, const char *);` |
+| `strlen` | function | `progs/topogpt3/topogpt3.c:53` | `extern unsigned long strlen(const char *);` |
+| `strncmp` | function | `progs/topogpt3/topogpt3.c:52` | `extern int strncmp(const char *, const char *, unsigned long);` |
+| `strstr` | function | `progs/topogpt3/topogpt3.c:54` | `extern char *strstr(const char *, const char *);` |
+| `swiglu` | function | `progs/topogpt3/topogpt3.c:418` | `static void swiglu(const float *gate_w, const float *up_w, const float *down_w,                  ...` |
+| `tg_cos` | function | `progs/topogpt3/topogpt3.c:144` | `static float tg_cos(float x)` |
+| `tg_exp` | function | `progs/topogpt3/topogpt3.c:114` | `static float tg_exp(float x)` |
+| `tg_fabs` | function | `progs/topogpt3/topogpt3.c:148` | `static float tg_fabs(float x)` |
+| `tg_fmax` | function | `progs/topogpt3/topogpt3.c:164` | `static float tg_fmax(float a, float b)` |
+| `tg_fmin` | function | `progs/topogpt3/topogpt3.c:168` | `static float tg_fmin(float a, float b)` |
+| `tg_log` | function | `progs/topogpt3/topogpt3.c:152` | `static float tg_log(float x)` |
+| `tg_sin` | function | `progs/topogpt3/topogpt3.c:135` | `static float tg_sin(float x)` |
+| `tg_tanh` | function | `progs/topogpt3/topogpt3.c:128` | `static float tg_tanh(float x)` |
+| `time_now_ms` | function | `progs/topogpt3/topogpt3.c:1600` | `static double time_now_ms(void)` |
+| `tokenize_string` | function | `progs/topogpt3/topogpt3.c:1195` | `static int tokenize_string(const char *text, int *tokens, int max_tokens)` |
+| `torus_brain_forward` | function | `progs/topogpt3/topogpt3.c:888` | `static void torus_brain_forward(const float *x, float *out, float *recon_loss,                   ...` |
+| `torus_soft_assign` | function | `progs/topogpt3/topogpt3.c:821` | `static void torus_soft_assign(const float *phi1, const float *phi2,                              ...` |
+| `MINIOS_LEAKCHECK_IMPL` | macro | `progs/vedit/vedit.c:33` | `#define MINIOS_LEAKCHECK_IMPL` |
+| `MINIOS_LK_ENABLE` | macro | `progs/vedit/vedit.c:34` | `#define MINIOS_LK_ENABLE` |
+| `VEDIT_BASE_MAX` | macro | `progs/vedit/vedit.c:143` | `#define VEDIT_BASE_MAX` |
+| `VEDIT_BUILD_LOG` | macro | `progs/vedit/vedit.c:139` | `#define VEDIT_BUILD_LOG` |
+| `VEDIT_CLIP_MAX` | macro | `progs/vedit/vedit.c:3278` | `#define VEDIT_CLIP_MAX` |
+| `VEDIT_CMD_MAX` | macro | `progs/vedit/vedit.c:256` | `#define VEDIT_CMD_MAX` |
+| `VEDIT_COL_COMMENT` | macro | `progs/vedit/vedit.c:159` | `#define VEDIT_COL_COMMENT` |
+| `VEDIT_COL_DEFAULT` | macro | `progs/vedit/vedit.c:156` | `#define VEDIT_COL_DEFAULT` |
+| `VEDIT_COL_KEYWORD` | macro | `progs/vedit/vedit.c:157` | `#define VEDIT_COL_KEYWORD` |
+| `VEDIT_COL_NUMBER` | macro | `progs/vedit/vedit.c:160` | `#define VEDIT_COL_NUMBER` |
+| `VEDIT_COL_PREPROC` | macro | `progs/vedit/vedit.c:161` | `#define VEDIT_COL_PREPROC` |
+| `VEDIT_COL_STRING` | macro | `progs/vedit/vedit.c:158` | `#define VEDIT_COL_STRING` |
+| `VEDIT_DEFAULT_FILE` | macro | `progs/vedit/vedit.c:119` | `#define VEDIT_DEFAULT_FILE` |
+| `VEDIT_DIR_ASM` | macro | `progs/vedit/vedit.c:136` | `#define VEDIT_DIR_ASM` |
+| `VEDIT_DIR_BIN` | macro | `progs/vedit/vedit.c:137` | `#define VEDIT_DIR_BIN` |
+| `VEDIT_DIR_CVM` | macro | `progs/vedit/vedit.c:138` | `#define VEDIT_DIR_CVM` |
+| `VEDIT_ESC_MS` | macro | `progs/vedit/vedit.c:123` | `#define VEDIT_ESC_MS` |
+| `VEDIT_FILE_MAX` | macro | `progs/vedit/vedit.c:117` | `#define VEDIT_FILE_MAX` |
+| `VEDIT_FILL_COL` | macro | `progs/vedit/vedit.c:1612` | `#define VEDIT_FILL_COL` |
+| `VEDIT_FNAME_MAX` | macro | `progs/vedit/vedit.c:118` | `#define VEDIT_FNAME_MAX` |
+| `VEDIT_FRAME_MS` | macro | `progs/vedit/vedit.c:124` | `#define VEDIT_FRAME_MS` |
+| `VEDIT_HIST_N` | macro | `progs/vedit/vedit.c:255` | `#define VEDIT_HIST_N` |
+| `VEDIT_KEY_ARG` | macro | `progs/vedit/vedit.c:259` | `#define VEDIT_KEY_ARG` |
+| `VEDIT_KEY_BOL` | macro | `progs/vedit/vedit.c:265` | `#define VEDIT_KEY_BOL` |
+| `VEDIT_KEY_DEL` | macro | `progs/vedit/vedit.c:179` | `#define VEDIT_KEY_DEL` |
+| `VEDIT_KEY_DOWN` | macro | `progs/vedit/vedit.c:172` | `#define VEDIT_KEY_DOWN` |
+| `VEDIT_KEY_DUMP` | macro | `progs/vedit/vedit.c:128` | `#define VEDIT_KEY_DUMP` |
+| `VEDIT_KEY_END` | macro | `progs/vedit/vedit.c:176` | `#define VEDIT_KEY_END` |
+| `VEDIT_KEY_EOL` | macro | `progs/vedit/vedit.c:266` | `#define VEDIT_KEY_EOL` |
+| `VEDIT_KEY_ESC` | macro | `progs/vedit/vedit.c:180` | `#define VEDIT_KEY_ESC` |
+| `VEDIT_KEY_FENCE` | macro | `progs/vedit/vedit.c:264` | `#define VEDIT_KEY_FENCE` |
+| `VEDIT_KEY_HOME` | macro | `progs/vedit/vedit.c:175` | `#define VEDIT_KEY_HOME` |
+| `VEDIT_KEY_KILL_LINE` | macro | `progs/vedit/vedit.c:261` | `#define VEDIT_KEY_KILL_LINE` |
+| `VEDIT_KEY_LEFT` | macro | `progs/vedit/vedit.c:173` | `#define VEDIT_KEY_LEFT` |
+| `VEDIT_KEY_LINK` | macro | `progs/vedit/vedit.c:127` | `#define VEDIT_KEY_LINK` |
+| `VEDIT_KEY_MARK` | macro | `progs/vedit/vedit.c:260` | `#define VEDIT_KEY_MARK` |
+| `VEDIT_KEY_META` | macro | `progs/vedit/vedit.c:258` | `#define VEDIT_KEY_META(c)` |
+| `VEDIT_KEY_PGDN` | macro | `progs/vedit/vedit.c:178` | `#define VEDIT_KEY_PGDN` |
+| `VEDIT_KEY_PGUP` | macro | `progs/vedit/vedit.c:177` | `#define VEDIT_KEY_PGUP` |
+| `VEDIT_KEY_RIGHT` | macro | `progs/vedit/vedit.c:174` | `#define VEDIT_KEY_RIGHT` |
+| `VEDIT_KEY_RUN` | macro | `progs/vedit/vedit.c:126` | `#define VEDIT_KEY_RUN` |
+| `VEDIT_KEY_TRANSPOSE` | macro | `progs/vedit/vedit.c:263` | `#define VEDIT_KEY_TRANSPOSE` |
+| `VEDIT_KEY_UP` | macro | `progs/vedit/vedit.c:171` | `#define VEDIT_KEY_UP` |
+| `VEDIT_KEY_YANK` | macro | `progs/vedit/vedit.c:262` | `#define VEDIT_KEY_YANK` |
+| `VEDIT_KILL_MAX` | macro | `progs/vedit/vedit.c:253` | `#define VEDIT_KILL_MAX` |
+| `VEDIT_KILL_N` | macro | `progs/vedit/vedit.c:252` | `#define VEDIT_KILL_N` |
+| `VEDIT_LANG_ASM` | macro | `progs/vedit/vedit.c:152` | `#define VEDIT_LANG_ASM` |
+| `VEDIT_LANG_C` | macro | `progs/vedit/vedit.c:149` | `#define VEDIT_LANG_C` |
+| `VEDIT_LANG_LISP` | macro | `progs/vedit/vedit.c:153` | `#define VEDIT_LANG_LISP` |
+| `VEDIT_LANG_LUA` | macro | `progs/vedit/vedit.c:151` | `#define VEDIT_LANG_LUA` |
+| `VEDIT_LANG_PY` | macro | `progs/vedit/vedit.c:150` | `#define VEDIT_LANG_PY` |
+| `VEDIT_LANG_TEXT` | macro | `progs/vedit/vedit.c:148` | `#define VEDIT_LANG_TEXT` |
+| `VEDIT_LINE_MAX` | macro | `progs/vedit/vedit.c:115` | `#define VEDIT_LINE_MAX` |
+| `VEDIT_LINE_USED` | macro | `progs/vedit/vedit.c:116` | `#define VEDIT_LINE_USED` |
+| `VEDIT_LINK_CVM` | macro | `progs/vedit/vedit.c:141` | `#define VEDIT_LINK_CVM` |
+| `VEDIT_LINK_ELF` | macro | `progs/vedit/vedit.c:140` | `#define VEDIT_LINK_ELF` |
+| `VEDIT_LOG_TAIL` | macro | `progs/vedit/vedit.c:145` | `#define VEDIT_LOG_TAIL` |
+| `VEDIT_MACRO_MAX` | macro | `progs/vedit/vedit.c:254` | `#define VEDIT_MACRO_MAX` |
+| `VEDIT_MAGIC_MAX` | macro | `progs/vedit/vedit.c:257` | `#define VEDIT_MAGIC_MAX` |
+| `VEDIT_MAX_LINES` | macro | `progs/vedit/vedit.c:114` | `#define VEDIT_MAX_LINES` |
+| `VEDIT_MSG_MAX` | macro | `progs/vedit/vedit.c:120` | `#define VEDIT_MSG_MAX` |
+| `VEDIT_NBUF` | macro | `progs/vedit/vedit.c:251` | `#define VEDIT_NBUF` |
 | `VEDIT_PATH_MAX` | macro | `progs/vedit/vedit.c:144` | `#define VEDIT_PATH_MAX` |
 | `VEDIT_PROMPT_BINDCMD` | macro | `progs/vedit/vedit.c:328` | `#define VEDIT_PROMPT_BINDCMD` |
 | `VEDIT_PROMPT_BINDKEY` | macro | `progs/vedit/vedit.c:327` | `#define VEDIT_PROMPT_BINDKEY` |
@@ -341,160 +496,5 @@ Previous: [SYMBOLS_p24.md](SYMBOLS_p24.md)
 | `wpix_free` | function | `progs/wl/wl_pixbuf.h:78` | `static void wpix_free(struct wpix_store *s)` |
 | `wpix_init` | function | `progs/wl/wl_pixbuf.h:63` | `static int wpix_init(struct wpix_store *s)` |
 | `wpix_ptr` | function | `progs/wl/wl_pixbuf.h:107` | `static unsigned char *wpix_ptr(struct wpix_store *s, int idx)` |
-| `wpix_raw` | function | `progs/wl/wl_pixbuf.h:115` | `static unsigned char *wpix_raw(struct wpix_store *s)` |
-| `wpix_slot` | struct | `progs/wl/wl_pixbuf.h:48` | `` |
-| `wpix_store` | struct | `progs/wl/wl_pixbuf.h:55` | `` |
-| `wpix_tmp` | function | `progs/wl/wl_pixbuf.h:136` | `static int wpix_tmp(struct wpix_store *s, size_t need)` |
-| `wpix_used` | function | `progs/wl/wl_pixbuf.h:95` | `static size_t wpix_used(const struct wpix_store *s)` |
-| `WLCOMP_CFG_DEFAULT` | macro | `progs/wl/wlcomp.c:53` | `#define WLCOMP_CFG_DEFAULT` |
-| `WLCOMP_H` | macro | `progs/wl/wlcomp.c:40` | `#define WLCOMP_H` |
-| `WLCOMP_W` | macro | `progs/wl/wlcomp.c:39` | `#define WLCOMP_W` |
-| `forever` | function | `progs/wl/wlcomp.c:844` | `* one of the WL_MAX_SURFACES slots forever (eight bad names used to lock  * every real client out...` |
-| `main` | function | `progs/wl/wlcomp.c:1467` | `int main(int argc, char **argv)` |
-| `wlclient_find` | function | `progs/wl/wlcomp.c:1005` | `static const wlclient_pat_t *wlclient_find(const char *name)` |
-| `wlclient_pat_t` | struct | `progs/wl/wlcomp.c:995` | `` |
-| `wlcomp_cfg_t` | struct | `progs/wl/wlcomp.c:43` | `` |
-| `wlcomp_clean` | function | `progs/wl/wlcomp.c:1137` | `static int wlcomp_clean(void)` |
-| `wlcomp_client` | function | `progs/wl/wlcomp.c:1034` | `static int wlcomp_client(const char *box, const char *pat)` |
-| `wlcomp_demo` | function | `progs/wl/wlcomp.c:189` | `static int wlcomp_demo(wl_comp_t *c)` |
-| `wlcomp_demo_blit` | function | `progs/wl/wlcomp.c:214` | `static int wlcomp_demo_blit(wl_comp_t *c, unsigned char *fb)` |
-| `wlcomp_emit` | function | `progs/wl/wlcomp.c:260` | `static int wlcomp_emit(unsigned char *s, int cap, int o, unsigned int id,         unsigned int op...` |
-| `wlcomp_once` | function | `progs/wl/wlcomp.c:1165` | `static int wlcomp_once(void)` |
-| `wlcomp_palette` | function | `progs/wl/wlcomp.c:139` | `static int wlcomp_palette(void)` |
-| `wlcomp_path` | function | `progs/wl/wlcomp.c:1103` | `static int wlcomp_path(char *dst, int cap, const char *name)` |
-| `wlcomp_pattern` | function | `progs/wl/wlcomp.c:150` | `static void wlcomp_pattern(unsigned char *dst, int w, int h,         unsigned char a, unsigned ch...` |
-| `wlcomp_selftest` | function | `progs/wl/wlcomp.c:345` | `static int wlcomp_selftest(void)` |
-| `wlcomp_server` | function | `progs/wl/wlcomp.c:1197` | `static int wlcomp_server(void)` |
-| `wlcomp_session` | function | `progs/wl/wlcomp.c:272` | `static int wlcomp_session(wl_comp_t *c, wl_client_t *cl)` |
-| `wlcomp_sys_dir_list` | function | `progs/wl/wlcomp.c:129` | `static long wlcomp_sys_dir_list(const char *path, char *buf, long cap)` |
-| `wlcomp_sys_kbd` | function | `progs/wl/wlcomp.c:97` | `static long wlcomp_sys_kbd(void)` |
-| `wlcomp_sys_kbd_raw` | function | `progs/wl/wlcomp.c:105` | `static long wlcomp_sys_kbd_raw(long on)` |
-| `wlcomp_sys_mouse` | function | `progs/wl/wlcomp.c:89` | `static long wlcomp_sys_mouse(int *m)` |
-| `wlcomp_sys_palette` | function | `progs/wl/wlcomp.c:81` | `static long wlcomp_sys_palette(unsigned char *pal)` |
-| `wlcomp_sys_present` | function | `progs/wl/wlcomp.c:65` | `static long wlcomp_sys_present(long buf)` |
-| `wlcomp_sys_present_origin` | function | `progs/wl/wlcomp.c:73` | `static long wlcomp_sys_present_origin(long buf, int *origin)` |
-| `wlcomp_sys_title` | function | `progs/wl/wlcomp.c:57` | `static long wlcomp_sys_title(const char *t)` |
-| `wlcomp_sys_vga_mode` | function | `progs/wl/wlcomp.c:113` | `static long wlcomp_sys_vga_mode(long on)` |
-| `wlcomp_sys_yield` | function | `progs/wl/wlcomp.c:121` | `static long wlcomp_sys_yield(void)` |
-| `wlserv_box_known` | function | `progs/wl/wlcomp.c:830` | `static int wlserv_box_known(const wlserv_t *s, const char *box)` |
-| `wlserv_clean_ev` | function | `progs/wl/wlcomp.c:765` | `static void wlserv_clean_ev(void)` |
-| `wlserv_close` | function | `progs/wl/wlcomp.c:798` | `static int wlserv_close(wlserv_t *s, unsigned int id)` |
-| `wlserv_drain` | function | `progs/wl/wlcomp.c:933` | `static int wlserv_drain(wlserv_t *s)` |
-| `wlserv_ev_clear` | function | `progs/wl/wlcomp.c:706` | `static void wlserv_ev_clear(wlserv_t *s, int b)` |
-| `wlserv_fit` | function | `progs/wl/wlcomp.c:547` | `static void wlserv_fit(wlserv_t *s)` |
-| `wlserv_focus_box` | function | `progs/wl/wlcomp.c:664` | `static int wlserv_focus_box(const wlserv_t *s)` |
-| `wlserv_gc_strays` | function | `progs/wl/wlcomp.c:609` | `static void wlserv_gc_strays(void)` |
-| `wlserv_init` | function | `progs/wl/wlcomp.c:418` | `static void wlserv_init(wlserv_t *s)` |
-| `wlserv_key` | function | `progs/wl/wlcomp.c:686` | `static void wlserv_key(wlserv_t *s, unsigned char byte)` |
-| `wlserv_load_raw` | function | `progs/wl/wlcomp.c:502` | `static int wlserv_load_raw(wlserv_t *s, int b, int idx)` |
-| `wlserv_present` | function | `progs/wl/wlcomp.c:467` | `static int wlserv_present(wlserv_t *s)` |
-| `wlserv_push_ev` | function | `progs/wl/wlcomp.c:717` | `static void wlserv_push_ev(wlserv_t *s, int fx, int fy, int buttons)` |
-| `wlserv_recolor` | function | `progs/wl/wlcomp.c:450` | `static void wlserv_recolor(wl_comp_t *c)` |
-| `wlserv_relayout_present` | function | `progs/wl/wlcomp.c:1123` | `static int wlserv_relayout_present(wlserv_t *s)` |
-| `wlserv_slot` | function | `progs/wl/wlcomp.c:437` | `static int wlserv_slot(const wl_comp_t *c, unsigned int id)` |
-| `wlserv_t` | struct | `progs/wl/wlcomp.c:406` | `` |
-| `channel` | function | `qga.c:10` | `* * Polled channel (no interrupt controller): qga_init sets up COM2 and * qga_poll, called from raw_blocking_getc...` |
-| `qga_b64_encode` | function | `qga.c:231` | `static void qga_b64_encode(const unsigned char *in, int n)` |
-| `qga_cmd_exec` | function | `qga.c:306` | `static void qga_cmd_exec(const struct qga_pair *pairs, int n)` |
-| `qga_cmd_file_close` | function | `qga.c:384` | `static void qga_cmd_file_close(const struct qga_pair *pairs, int n)` |
-| `qga_cmd_file_open` | function | `qga.c:334` | `static void qga_cmd_file_open(const struct qga_pair *pairs, int n)` |
-| `qga_cmd_file_read` | function | `qga.c:360` | `static void qga_cmd_file_read(const struct qga_pair *pairs, int n)` |
-| `qga_cmd_get_time` | function | `qga.c:281` | `static void qga_cmd_get_time(void)` |
-| `qga_cmd_shutdown` | function | `qga.c:316` | `static void qga_cmd_shutdown(const struct qga_pair *pairs, int n)` |
-| `qga_dispatch` | function | `qga.c:401` | `static void qga_dispatch(struct qga_pair *pairs, int n)` |
-| `qga_err` | function | `qga.c:210` | `static void qga_err(const char *klass, const char *desc)` |
-| `qga_file_size` | function | `qga.c:329` | `static int qga_file_size(const KFILE *f)` |
-| `qga_get_int` | function | `qga.c:166` | `static int qga_get_int(const struct qga_pair *pairs, int n, const char *key, long *out)` |
-| `qga_get_str` | function | `qga.c:158` | `static const char *qga_get_str(const struct qga_pair *pairs, int n, const char *key)` |
-| `qga_init` | function | `qga.c:35` | `void qga_init(void)` |
-| `qga_pair` | struct | `qga.c:49` | `` |
-| `qga_parse_flat` | function | `qga.c:147` | `static int qga_parse_flat(const char *s, struct qga_pair *out, int max)` |
-| `qga_parse_object` | function | `qga.c:65` | `static int qga_parse_object(const char **pp, struct qga_pair *out, int max,                      ...` |
-| `qga_poll` | function | `qga.c:446` | `void qga_poll(void)` |
-| `qga_putc` | function | `qga.c:30` | `static void qga_putc(char c)` |
-| `qga_puts_resp` | function | `qga.c:218` | `static void qga_puts_resp(void)` |
-| `qga_resp_put_long` | function | `qga.c:201` | `static void qga_resp_put_long(long v)` |
-| `qga_resp_putc_enc` | function | `qga.c:194` | `static void qga_resp_putc_enc(char c)` |
-| `qga_resp_puts` | function | `qga.c:186` | `static void qga_resp_puts(const char *s)` |
-| `qga_resp_reset` | function | `qga.c:184` | `static void qga_resp_reset(void)` |
-| `qga_rx_ready` | function | `qga.c:28` | `static int qga_rx_ready(void)` |
-| `qga_tx_ready` | function | `qga.c:27` | `static int qga_tx_ready(void)` |
-| `qga_ws` | function | `qga.c:56` | `static int qga_ws(char c)` |
-| `BSP` | function | `smp.c:258` | `* were programmed only on the BSP (syscall_init runs in kmain), so * an AP's first sysretq loaded SS from a zeroed...` |
-| `INIT` | function | `smp.c:359` | `* INIT (edge-triggered): resets APs to wait-for-SIPI state. * QEMU 11 drops level-triggered INIT (delivery status...` |
-| `LAPIC_BASE` | macro | `smp.c:29` | `#define LAPIC_BASE` |
-| `LAPIC_EOI_OFF` | macro | `smp.c:39` | `#define LAPIC_EOI_OFF` |
-| `LAPIC_ICR_ALL_EXC` | macro | `smp.c:48` | `#define LAPIC_ICR_ALL_EXC` |
-| `LAPIC_ICR_BUSY` | macro | `smp.c:45` | `#define LAPIC_ICR_BUSY` |
-| `LAPIC_ICR_HI` | macro | `smp.c:32` | `#define LAPIC_ICR_HI` |
-| `LAPIC_ICR_IDLE_SPINS` | macro | `smp.c:53` | `#define LAPIC_ICR_IDLE_SPINS` |
-| `LAPIC_ICR_INIT` | macro | `smp.c:46` | `#define LAPIC_ICR_INIT` |
-| `LAPIC_ICR_LEVEL` | macro | `smp.c:49` | `#define LAPIC_ICR_LEVEL` |
-| `LAPIC_ICR_LO` | macro | `smp.c:33` | `#define LAPIC_ICR_LO` |
-| `LAPIC_ICR_NMI` | macro | `smp.c:51` | `#define LAPIC_ICR_NMI` |
-| `LAPIC_ICR_SIPI` | macro | `smp.c:47` | `#define LAPIC_ICR_SIPI` |
-| `LAPIC_ICR_TRIGGER` | macro | `smp.c:50` | `#define LAPIC_ICR_TRIGGER` |
-| `LAPIC_ID_OFF` | macro | `smp.c:30` | `#define LAPIC_ID_OFF` |
-| `LAPIC_LVT_EXTINT` | macro | `smp.c:38` | `#define LAPIC_LVT_EXTINT` |
-| `LAPIC_LVT_LINT0` | macro | `smp.c:35` | `#define LAPIC_LVT_LINT0` |
-| `LAPIC_LVT_LINT1` | macro | `smp.c:36` | `#define LAPIC_LVT_LINT1` |
-| `LAPIC_LVT_MASKED` | macro | `smp.c:37` | `#define LAPIC_LVT_MASKED` |
-| `LAPIC_LVT_TIMER` | macro | `smp.c:34` | `#define LAPIC_LVT_TIMER` |
-| `LAPIC_PDPT_SLOT` | macro | `smp.c:71` | `#define LAPIC_PDPT_SLOT` |
-| `LAPIC_PD_ADDR` | macro | `smp.c:70` | `#define LAPIC_PD_ADDR` |
-| `LAPIC_PD_IDX` | macro | `smp.c:72` | `#define LAPIC_PD_IDX` |
-| `LAPIC_SVR_ENABLE` | macro | `smp.c:44` | `#define LAPIC_SVR_ENABLE` |
-| `LAPIC_SVR_OFF` | macro | `smp.c:31` | `#define LAPIC_SVR_OFF` |
-| `LAPIC_TIMER_CUR` | macro | `smp.c:42` | `#define LAPIC_TIMER_CUR` |
-| `LAPIC_TIMER_DIV` | macro | `smp.c:40` | `#define LAPIC_TIMER_DIV` |
-| `LAPIC_TIMER_DIVIDE_16` | macro | `smp.c:61` | `#define LAPIC_TIMER_DIVIDE_16` |
-| `LAPIC_TIMER_INIT` | macro | `smp.c:41` | `#define LAPIC_TIMER_INIT` |
-| `LAPIC_TIMER_PERIODIC` | macro | `smp.c:62` | `#define LAPIC_TIMER_PERIODIC` |
-| `PIT_HZ` | macro | `smp.c:58` | `#define PIT_HZ` |
-| `SIPI_VECTOR` | macro | `smp.c:55` | `#define SIPI_VECTOR` |
-| `ap_delay` | function | `smp.c:141` | `static void ap_delay(void)` |
-| `ap_lapic_timer_init` | function | `smp.c:210` | `static void ap_lapic_timer_init(void)` |
-| `ap_lapic_timer_start` | function | `smp.c:204` | `static void ap_lapic_timer_start(void)` |
-| `lapic_calibrate` | function | `smp.c:170` | `static void lapic_calibrate(void)` |
-| `lapic_read` | function | `smp.c:88` | `static unsigned lapic_read(unsigned off)` |
-| `lapic_write` | function | `smp.c:91` | `static void lapic_write(unsigned off, unsigned val)` |
-| `map_lapic` | function | `smp.c:128` | `static int map_lapic(void)` |
-| `routine` | function | `smp.c:286` | `* routine (FreeDom's fetch threads, under -smp 2). */ cpu_enable_caches();` |
-| `smp_init` | function | `smp.c:341` | `void smp_init(void)` |
-| `smp_nmi_broadcast` | function | `smp.c:113` | `void smp_nmi_broadcast(void)` |
-| `syscall_entry` | function | `smp.c:86` | `extern void syscall_entry(void);` |
-| `bad` | function | `tests/host_aes.sh:24` | `` |
-| `ok` | function | `tests/host_aes.sh:23` | `` |
-| `rd` | function | `tests/host_aes.sh:25` | `` |
-| `bad` | function | `tests/host_codecs.sh:23` | `` |
-| `gen_input` | function | `tests/host_codecs.sh:27` | `` |
-| `ok` | function | `tests/host_codecs.sh:22` | `` |
-| `reject` | function | `tests/host_codecs.sh:40` | `` |
-| `roundtrip` | function | `tests/host_codecs.sh:31` | `` |
-| `PCI_MMIO_SIZE` | macro | `tests/stubs/kernel.h:22` | `#define PCI_MMIO_SIZE` |
-| `TEST_STUB_KERNEL_H` | macro | `tests/stubs/kernel.h:14` | `#define TEST_STUB_KERNEL_H` |
-| `__attribute__` | function | `tests/stubs/kernel.h:30` | `static __attribute__((unused)) void kfree(void *p)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:34` | `static __attribute__((unused)) void *kmalloc_aligned(unsigned long size, unsigned long align)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:51` | `static __attribute__((unused)) int kprintf(const char *fmt, ...)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:60` | `static __attribute__((unused)) int kmm_make_uncached(unsigned long phys, unsigned long len)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:66` | `static __attribute__((unused)) unsigned long kmm_map_device(unsigned long phys,                  ...` |
-| `__attribute__` | function | `tests/stubs/kernel.h:74` | `static __attribute__((unused)) unsigned long ktime_ms(void)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:80` | `static __attribute__((unused)) irqflags_t spin_save_irq(void)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:84` | `static __attribute__((unused)) void spin_restore_irq(irqflags_t flags)` |
-| `irqflags_t` | type_alias | `tests/stubs/kernel.h:77` | `typedef unsigned long irqflags_t;` |
-| `kmemcpy` | macro | `tests/stubs/kernel.h:49` | `#define kmemcpy` |
-| `kmemset` | macro | `tests/stubs/kernel.h:48` | `#define kmemset` |
-| `observe` | function | `tests/stubs/kernel.h:8` | `* the tests must observe (fed scancodes, queued bytes, registered devices)  * is recorded in vari...` |
-| `stub_ms_now` | variable | `tests/stubs/kernel.h:72` | `extern unsigned long stub_ms_now;` |
-| `expect` | function | `tests/test_abi.c:16` | `static void expect(const char *name, const char *manifest, int want)` |
-| `main` | function | `tests/test_abi.c:25` | `int main(void)` |
-| `CHECK` | macro | `tests/test_arena.c:14` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_arena.c:23` | `int main(void)` |
-| `CHECK` | macro | `tests/test_batch.c:17` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_batch.c:31` | `int main(void)` |
-| `stub_dispatch` | function | `tests/test_batch.c:24` | `static long stub_dispatch(uint32_t opcode)` |
-| `CHECK` | macro | `tests/test_blur.c:19` | `#define CHECK(cond, msg)` |
-| `GRID_H` | macro | `tests/test_blur.c:27` | `#define GRID_H` |
-| `GRID_W` | macro | `tests/test_blur.c:26` | `#define GRID_W` |
 
 Next: [SYMBOLS_p26.md](SYMBOLS_p26.md)

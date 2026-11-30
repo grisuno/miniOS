@@ -22,6 +22,7 @@ flowchart LR
     n_headers_arch_x86_msr_h__rdmsr["msr.rdmsr"]
     n_headers_arch_x86_msr_h__wrmsr["msr.wrmsr"]
     n_headers_abi_h__abi_check_manifest["abi.abi_check_manifest"]
+    n_headers_acpi_hw_h__acpi_init["acpi_hw.acpi_init"]
     n_headers_block_h__block_init["block.block_init"]
     n_headers_drivers_ahci_h__ahci_present["ahci.ahci_present"]
     n_headers_drivers_usbblk_h__ubk_present["usbblk.ubk_present"]
@@ -40,13 +41,12 @@ flowchart LR
     n_net_net_c__net_init["net.net_init"]
     n_progs_doomgeneric_p_local_h__d["p_local.d"]
     n_tools_update_sources_py__GitResult_ok["update_sources.GitResult.ok"]
-    n_kernel_c__tables(["tables"])
-    n_headers_drivers_usbhid_h__usbhid_init["usbhid.usbhid_init"]
     n_kernel_c____attribute__ --> n_kernel_c__bootlog_mark
     n_kernel_c____attribute__ --> n_kernel_c__syscall_init
     n_kernel_c__syscall_init -.-> n_headers_arch_x86_msr_h__rdmsr
     n_kernel_c__syscall_init -.-> n_headers_arch_x86_msr_h__wrmsr
     n_kernel_c____attribute__ -.-> n_headers_abi_h__abi_check_manifest
+    n_kernel_c____attribute__ -.-> n_headers_acpi_hw_h__acpi_init
     n_kernel_c____attribute__ -.-> n_headers_block_h__block_init
     n_kernel_c____attribute__ -.-> n_headers_drivers_ahci_h__ahci_present
     n_kernel_c____attribute__ -.-> n_headers_drivers_usbblk_h__ubk_present
@@ -65,7 +65,6 @@ flowchart LR
     n_kernel_c____attribute__ -.-> n_net_net_c__net_init
     n_kernel_c____attribute__ -.-> n_progs_doomgeneric_p_local_h__d
     n_kernel_c____attribute__ -.-> n_tools_update_sources_py__GitResult_ok
-    n_kernel_c__tables -.-> n_headers_drivers_usbhid_h__usbhid_init
 ```
 
 ## Functions
@@ -74,7 +73,7 @@ flowchart LR
 
 ### `table`
 
-`function` | [kernel.c:105](../../kernel.c#L105)
+`function` | [kernel.c:106](../../kernel.c#L106)
 
 ```c
 * Symbol table (for resolving program references) * ================================================================ */ #define KSYM_MAX 256 /* ---- SYSCALL/SYSRET setup ------------------------------
@@ -94,7 +93,7 @@ flowchart LR
 
 ### `syscall_init`
 
-`function` | [kernel.c:118](../../kernel.c#L118)
+`function` | [kernel.c:119](../../kernel.c#L119)
 
 ```c
 void syscall_init(void)
@@ -114,7 +113,7 @@ void syscall_init(void)
 
 ### `ksyscall`
 
-`function` `extern` | [kernel.c:131](../../kernel.c#L131)
+`function` `extern` | [kernel.c:132](../../kernel.c#L132)
 
 ```c
 extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);
@@ -140,7 +139,7 @@ extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a
 
 ### `kstack`
 
-`function` | [kernel.c:147](../../kernel.c#L147)
+`function` | [kernel.c:148](../../kernel.c#L148)
 
 ```c
 * Reading gs:8 instead resolves every thread to the wrong kstack (0 on * the BSP, 1 on APs): harmless while a single process runs, fatal as * soon as two threads syscall concurrently. */ _Static_asser
@@ -161,7 +160,7 @@ extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a
 
 ### `ms`
 
-`function` | [kernel.c:186](../../kernel.c#L186)
+`function` | [kernel.c:187](../../kernel.c#L187)
 
 ```c
 * 0 ms (TSC ticks since power-on divided down, still monotonic);
@@ -182,7 +181,7 @@ extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a
 
 ### `bootlog_mark`
 
-`function` | [kernel.c:193](../../kernel.c#L193)
+`function` | [kernel.c:194](../../kernel.c#L194)
 
 ```c
 void bootlog_mark(const char *name)
@@ -206,7 +205,7 @@ void bootlog_mark(const char *name)
 
 ### `bootlog_report`
 
-`function` | [kernel.c:200](../../kernel.c#L200)
+`function` | [kernel.c:201](../../kernel.c#L201)
 
 ```c
 void bootlog_report(void)
@@ -218,7 +217,7 @@ void bootlog_report(void)
 
 ### `__attribute__`
 
-`function` | [kernel.c:208](../../kernel.c#L208)
+`function` | [kernel.c:209](../../kernel.c#L209)
 
 ```c
 __attribute__((section(".init.text"))) void kmain(void)
@@ -234,7 +233,7 @@ Exported IDTR for APs to load during SMP bring-up.
 
 > **Inherited:** Documentation from [`__attribute__`](#__attribute__) (headers/sched.h:375).
 
-*Calls:* [`abi_check_manifest`](headers.abi.h.md#abi_check_manifest), [`block_init`](headers.block.h.md#block_init), [`ahci_present`](headers.drivers.ahci.h.md#ahci_present), [`ubk_present`](headers.drivers.usbblk.h.md#ubk_present), [`vblk_present`](headers.drivers.virtio_blk.h.md#vblk_present), [`ide_present`](headers.ide.h.md#ide_present), [`outb`](headers.kernel.h.md#outb), [`minifs_init`](headers.minifs.h.md#minifs_init), [`minifs_mount`](headers.minifs.h.md#minifs_mount), [`pcache_init`](headers.pcache.h.md#pcache_init), [`sb16_init`](headers.sb16.h.md#sb16_init), [`sched_init`](headers.sched.h.md#sched_init) and 9 more
+*Calls:* [`abi_check_manifest`](headers.abi.h.md#abi_check_manifest), [`acpi_init`](headers.acpi_hw.h.md#acpi_init), [`block_init`](headers.block.h.md#block_init), [`ahci_present`](headers.drivers.ahci.h.md#ahci_present), [`ubk_present`](headers.drivers.usbblk.h.md#ubk_present), [`vblk_present`](headers.drivers.virtio_blk.h.md#vblk_present), [`ide_present`](headers.ide.h.md#ide_present), [`outb`](headers.kernel.h.md#outb), [`minifs_init`](headers.minifs.h.md#minifs_init), [`minifs_mount`](headers.minifs.h.md#minifs_mount), [`pcache_init`](headers.pcache.h.md#pcache_init), [`sb16_init`](headers.sb16.h.md#sb16_init) and 10 more
 
 ---
 
@@ -242,7 +241,7 @@ Exported IDTR for APs to load during SMP bring-up.
 
 ### `size`
 
-`function` | [kernel.c:258](../../kernel.c#L258)
+`function` | [kernel.c:261](../../kernel.c#L261)
 
 ```c
 * image size (see kernel.ld);
@@ -262,7 +261,7 @@ Exported IDTR for APs to load during SMP bring-up.
 
 ### `tables`
 
-`function` | [kernel.c:280](../../kernel.c#L280)
+`function` | [kernel.c:283](../../kernel.c#L283)
 
 ```c
 * tables (already built above) for its uncached register window and the * heap for its rings...
@@ -286,7 +285,7 @@ Exported IDTR for APs to load during SMP bring-up.
 
 ### `KSYM_MAX`
 
-`macro` | [kernel.c:108](../../kernel.c#L108)
+`macro` | [kernel.c:109](../../kernel.c#L109)
 
 ```c
 #define KSYM_MAX
@@ -298,7 +297,7 @@ Exported IDTR for APs to load during SMP bring-up.
 
 ### `BOOTLOG_MAX`
 
-`macro` | [kernel.c:189](../../kernel.c#L189)
+`macro` | [kernel.c:190](../../kernel.c#L190)
 
 ```c
 #define BOOTLOG_MAX
@@ -316,7 +315,7 @@ Fixed table, no heap, no locks: marks are appended before the shell runs (single
 
 ### `syscall_kstack`
 
-`variable` `extern` | [kernel.c:116](../../kernel.c#L116)
+`variable` `extern` | [kernel.c:117](../../kernel.c#L117)
 
 ```c
 extern unsigned long syscall_kstack;
@@ -328,7 +327,7 @@ extern unsigned long syscall_kstack;
 
 ### `ramdisk_start`
 
-`variable` `extern` | [kernel.c:180](../../kernel.c#L180)
+`variable` `extern` | [kernel.c:181](../../kernel.c#L181)
 
 ```c
 extern char ramdisk_start[];
@@ -340,7 +339,7 @@ extern char ramdisk_start[];
 
 ### `ramdisk_end`
 
-`variable` `extern` | [kernel.c:181](../../kernel.c#L181)
+`variable` `extern` | [kernel.c:182](../../kernel.c#L182)
 
 ```c
 extern char ramdisk_end[];

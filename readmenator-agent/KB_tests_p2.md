@@ -1,6 +1,24 @@
 # Subsystem: tests (page 2 of 2)
 Previous: [KB_tests.md](KB_tests.md)
 
+## tests/test_modifiers.c
+- Doc: Docstring: Designated initializers, so adding a member cannot silently
+- Layer: testing
+- Language: c
+- Symbols:
+  - `main` (function, line 24) `int main(void)`
+  - `CHECK` (macro, line 17) `#define CHECK(cond, msg)`
+- Depends on: `headers/drivers/modifiers.h`
+
+## tests/test_notify.c
+- Layer: testing
+- Language: c
+- Symbols:
+  - `probe_handler` (function, line 16) `static void probe_handler(const wm_notify_event_t *e)`
+  - `main` (function, line 22) `int main(void)`
+  - `CHECK` (macro, line 9) `#define CHECK(cond, msg)`
+- Depends on: `headers/wm_notify.h`
+
 ## tests/test_paint.c
 - Doc: Docstring: host test for the paint canvas/PNG contract (make test-paint).
 - Layer: testing

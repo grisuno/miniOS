@@ -9,6 +9,11 @@ Project types nested under the project types they derive from. External bases ar
 - [`_net_module_s`](modules/progs.doomgeneric.net_defs.h.md#_net_module_s) struct in `progs/doomgeneric/net_defs.h`
 - [`_net_packet_s`](modules/progs.doomgeneric.net_defs.h.md#_net_packet_s) struct in `progs/doomgeneric/net_defs.h`
 - [`_wad_file_s`](modules/progs.doomgeneric.w_file.h.md#_wad_file_s) struct in `progs/doomgeneric/w_file.h`
+- [`acpi_cpu_t`](modules/headers.acpi.h.md#acpi_cpu_t) struct in `headers/acpi.h`
+- [`acpi_info_t`](modules/headers.acpi.h.md#acpi_info_t) struct in `headers/acpi.h`
+- [`acpi_ioapic_t`](modules/headers.acpi.h.md#acpi_ioapic_t) struct in `headers/acpi.h`
+- [`acpi_iso_t`](modules/headers.acpi.h.md#acpi_iso_t) struct in `headers/acpi.h`
+- [`acpi_window_t`](modules/kernel.acpi_hw.c.md#acpi_window_t) struct in `kernel/acpi_hw.c`
 - [`AddonError`](modules/mcp.minios_addons.py.md#addonerror) exception in `mcp.minios_addons`(Exception)
 - [`AddonState`](modules/mcp.minios_addons.py.md#addonstate) class in `mcp.minios_addons`
 - [`AllocTracker`](modules/progs.lisp.lisp.c.md#alloctracker) type_alias in `progs/lisp/lisp.c`
@@ -77,6 +82,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`efi_block_io`](modules/boot.uefi_stub.c.md#efi_block_io) struct in `boot/uefi_stub.c`
 - [`efi_block_media`](modules/boot.uefi_stub.c.md#efi_block_media) struct in `boot/uefi_stub.c`
 - [`efi_boot_services`](modules/boot.uefi_stub.c.md#efi_boot_services) struct in `boot/uefi_stub.c`
+- [`efi_config_table`](modules/boot.uefi_stub.c.md#efi_config_table) struct in `boot/uefi_stub.c`
 - [`efi_file`](modules/boot.uefi_stub.c.md#efi_file) type_alias in `boot/uefi_stub.c`
 - [`efi_file`](modules/boot.uefi_stub.c.md#efi_file) struct in `boot/uefi_stub.c`
 - [`efi_gop`](modules/boot.uefi_stub.c.md#efi_gop) type_alias in `boot/uefi_stub.c`

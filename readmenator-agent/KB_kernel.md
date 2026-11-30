@@ -1,5 +1,5 @@
-# Subsystem: kernel (page 1 of 4)
-Pages: [KB_kernel.md](KB_kernel.md), [KB_kernel_p2.md](KB_kernel_p2.md), [KB_kernel_p3.md](KB_kernel_p3.md), [KB_kernel_p4.md](KB_kernel_p4.md)
+# Subsystem: kernel (page 1 of 5)
+Pages: [KB_kernel.md](KB_kernel.md), [KB_kernel_p2.md](KB_kernel_p2.md), [KB_kernel_p3.md](KB_kernel_p3.md), [KB_kernel_p4.md](KB_kernel_p4.md), [KB_kernel_p5.md](KB_kernel_p5.md)
 
 ## kernel/abi.c
 - Doc: Docstring: kernel/abi.c -- Boot-time ABI manifest gate.
@@ -10,6 +10,128 @@ Pages: [KB_kernel.md](KB_kernel.md), [KB_kernel_p2.md](KB_kernel_p2.md), [KB_ker
   - `abi_verify` (function, line 38) `int abi_verify(const char *text, long version, unsigned long checksum)`
   - `abi_check_manifest` (function, line 74) `int abi_check_manifest(void)`
 - Depends on: `headers/abi.h`
+
+## kernel/acpi.c
+- Doc: Docstring: Pure ACPI table parser (contract in headers/acpi.h).
+- Layer: utility
+- Language: c
+- Symbols:
+  - `rd16` (function, line 69) `static uint16_t rd16(const uint8_t *p)`
+  - `rd32` (function, line 73) `static uint32_t rd32(const uint8_t *p)`
+  - `rd64` (function, line 78) `static uint64_t rd64(const uint8_t *p)`
+  - `bytes_eq` (function, line 83) `static int bytes_eq(const uint8_t *a, const char *b, uint32_t n)`
+  - `acpi_checksum` (function, line 90) `uint8_t acpi_checksum(const void *p, uint32_t len)`
+  - `acpi_rsdp_valid` (function, line 98) `int acpi_rsdp_valid(const void *p, uint32_t avail)`
+  - `acpi_rsdp_scan` (function, line 111) `long acpi_rsdp_scan(const void *buf, uint32_t len)`
+  - `aml_slp_elem` (function, line 124) `static int aml_slp_elem(const uint8_t *aml, uint32_t len, uint32_t *pos,
+                        ...`
+  - `acpi_s5_from_aml` (function, line 150) `int acpi_s5_from_aml(const uint8_t *aml, uint32_t len,
+                     uint8_t *typa, uint8_...`
+  - `acpi_pm1_sleep_value` (function, line 183) `uint16_t acpi_pm1_sleep_value(uint16_t cur, uint8_t typ)`
+  - `table_view` (function, line 193) `static const uint8_t *table_view(uint64_t phys, acpi_view_fn view, void *ctx,
+                   ...`
+  - `add_cpu` (function, line 212) `static void add_cpu(acpi_info_t *out, uint32_t apic_id, uint32_t uid,
+                    uint32_...`
+  - `parse_madt` (function, line 229) `static void parse_madt(const uint8_t *t, uint32_t len, acpi_info_t *out)`
+  - `fadt_port` (function, line 278) `static uint32_t fadt_port(const uint8_t *t, uint32_t len, uint32_t off32,
+                       ...`
+  - `parse_fadt` (function, line 290) `static void parse_fadt(const uint8_t *t, uint32_t len, acpi_info_t *out)`
+  - `note_table` (function, line 320) `static void note_table(acpi_info_t *out, const uint8_t *sig)`
+  - `acpi_parse` (function, line 329) `int acpi_parse(uint64_t rsdp_phys, acpi_view_fn view, void *ctx,
+               acpi_info_t *out)`
+  - `ACPI_RSDP_SIG` (macro, line 11) `#define ACPI_RSDP_SIG`
+  - `ACPI_RSDP_SIG_LEN` (macro, line 12) `#define ACPI_RSDP_SIG_LEN`
+  - `ACPI_RSDP_REV_OFF` (macro, line 13) `#define ACPI_RSDP_REV_OFF`
+  - `ACPI_RSDP_OEM_OFF` (macro, line 14) `#define ACPI_RSDP_OEM_OFF`
+  - `ACPI_RSDP_RSDT_OFF` (macro, line 15) `#define ACPI_RSDP_RSDT_OFF`
+  - `ACPI_RSDP_LEN_OFF` (macro, line 16) `#define ACPI_RSDP_LEN_OFF`
+  - `ACPI_RSDP_XSDT_OFF` (macro, line 17) `#define ACPI_RSDP_XSDT_OFF`
+  - `ACPI_RSDP_REV2` (macro, line 18) `#define ACPI_RSDP_REV2`
+  - `ACPI_HDR_LEN_OFF` (macro, line 20) `#define ACPI_HDR_LEN_OFF`
+  - `ACPI_RSDT_ENTRY_LEN` (macro, line 21) `#define ACPI_RSDT_ENTRY_LEN`
+  - `ACPI_XSDT_ENTRY_LEN` (macro, line 22) `#define ACPI_XSDT_ENTRY_LEN`
+  - `ACPI_MADT_LAPIC_OFF` (macro, line 24) `#define ACPI_MADT_LAPIC_OFF`
+  - `ACPI_MADT_FLAGS_OFF` (macro, line 25) `#define ACPI_MADT_FLAGS_OFF`
+  - `ACPI_MADT_ENTRIES_OFF` (macro, line 26) `#define ACPI_MADT_ENTRIES_OFF`
+  - `ACPI_MADT_ENTRY_HDR` (macro, line 27) `#define ACPI_MADT_ENTRY_HDR`
+  - `ACPI_MADT_LAPIC` (macro, line 28) `#define ACPI_MADT_LAPIC`
+  - `ACPI_MADT_IOAPIC` (macro, line 29) `#define ACPI_MADT_IOAPIC`
+  - `ACPI_MADT_ISO` (macro, line 30) `#define ACPI_MADT_ISO`
+  - `ACPI_MADT_LAPIC_OVR` (macro, line 31) `#define ACPI_MADT_LAPIC_OVR`
+  - `ACPI_MADT_X2APIC` (macro, line 32) `#define ACPI_MADT_X2APIC`
+  - `ACPI_MADT_LAPIC_LEN` (macro, line 33) `#define ACPI_MADT_LAPIC_LEN`
+  - `ACPI_MADT_IOAPIC_LEN` (macro, line 34) `#define ACPI_MADT_IOAPIC_LEN`
+  - `ACPI_MADT_ISO_LEN` (macro, line 35) `#define ACPI_MADT_ISO_LEN`
+  - `ACPI_MADT_LAPIC_OVR_LEN` (macro, line 36) `#define ACPI_MADT_LAPIC_OVR_LEN`
+  - `ACPI_MADT_X2APIC_LEN` (macro, line 37) `#define ACPI_MADT_X2APIC_LEN`
+  - `ACPI_FADT_DSDT_OFF` (macro, line 39) `#define ACPI_FADT_DSDT_OFF`
+  - `ACPI_FADT_SMI_CMD_OFF` (macro, line 40) `#define ACPI_FADT_SMI_CMD_OFF`
+  - `ACPI_FADT_ENABLE_OFF` (macro, line 41) `#define ACPI_FADT_ENABLE_OFF`
+  - `ACPI_FADT_PM1A_EVT_OFF` (macro, line 42) `#define ACPI_FADT_PM1A_EVT_OFF`
+  - `ACPI_FADT_PM1A_CNT_OFF` (macro, line 43) `#define ACPI_FADT_PM1A_CNT_OFF`
+  - `ACPI_FADT_PM1B_CNT_OFF` (macro, line 44) `#define ACPI_FADT_PM1B_CNT_OFF`
+  - `ACPI_FADT_PM1_EVT_LEN_OFF` (macro, line 45) `#define ACPI_FADT_PM1_EVT_LEN_OFF`
+  - `ACPI_FADT_BOOT_ARCH_OFF` (macro, line 46) `#define ACPI_FADT_BOOT_ARCH_OFF`
+  - `ACPI_FADT_FLAGS_OFF` (macro, line 47) `#define ACPI_FADT_FLAGS_OFF`
+  - `ACPI_FADT_RESET_REG_OFF` (macro, line 48) `#define ACPI_FADT_RESET_REG_OFF`
+  - `ACPI_FADT_RESET_VAL_OFF` (macro, line 49) `#define ACPI_FADT_RESET_VAL_OFF`
+  - `ACPI_FADT_X_DSDT_OFF` (macro, line 50) `#define ACPI_FADT_X_DSDT_OFF`
+  - `ACPI_FADT_X_PM1A_CNT_OFF` (macro, line 51) `#define ACPI_FADT_X_PM1A_CNT_OFF`
+  - `ACPI_FADT_X_PM1B_CNT_OFF` (macro, line 52) `#define ACPI_FADT_X_PM1B_CNT_OFF`
+  - `ACPI_GAS_LEN` (macro, line 53) `#define ACPI_GAS_LEN`
+  - `ACPI_GAS_ADDR_OFF` (macro, line 54) `#define ACPI_GAS_ADDR_OFF`
+  - `AML_NAME_OP` (macro, line 56) `#define AML_NAME_OP`
+  - `AML_ROOT_PREFIX` (macro, line 57) `#define AML_ROOT_PREFIX`
+  - `AML_PACKAGE_OP` (macro, line 58) `#define AML_PACKAGE_OP`
+  - `AML_ZERO_OP` (macro, line 59) `#define AML_ZERO_OP`
+  - `AML_ONE_OP` (macro, line 60) `#define AML_ONE_OP`
+  - `AML_BYTE_PREFIX` (macro, line 61) `#define AML_BYTE_PREFIX`
+  - `AML_WORD_PREFIX` (macro, line 62) `#define AML_WORD_PREFIX`
+  - `AML_DWORD_PREFIX` (macro, line 63) `#define AML_DWORD_PREFIX`
+  - `AML_PKGLEN_BYTES_SHIFT` (macro, line 64) `#define AML_PKGLEN_BYTES_SHIFT`
+  - `AML_PKGLEN_BYTES_MASK` (macro, line 65) `#define AML_PKGLEN_BYTES_MASK`
+  - `AML_S5_NAME` (macro, line 66) `#define AML_S5_NAME`
+- Depends on: `headers/acpi.h`
+
+## kernel/acpi_hw.c
+- Doc: Docstring: ACPI platform glue (contract in headers/acpi_hw.h).
+- Layer: utility
+- Language: c
+- Symbols:
+  - `acpi_window_t` (struct, line 39)
+  - `acpi_kernel_view` (function, line 51) `static const void *acpi_kernel_view(uint64_t phys, uint32_t len, void *ctx)`
+  - `acpi_scan_low` (function, line 79) `static unsigned long acpi_scan_low(unsigned long start, unsigned long end)`
+  - `acpi_locate_rsdp` (function, line 89) `static unsigned long acpi_locate_rsdp(void)`
+  - `acpi_init` (function, line 116) `int acpi_init(void)`
+  - `acpi_platform` (function, line 129) `const acpi_info_t *acpi_platform(void)`
+  - `acpi_wait_ms` (function, line 134) `static void acpi_wait_ms(unsigned long ms)`
+  - `acpi_enter_acpi_mode` (function, line 142) `static int acpi_enter_acpi_mode(const acpi_info_t *a)`
+  - `acpi_pm1_sleep` (function, line 158) `static void acpi_pm1_sleep(unsigned port, unsigned typ)`
+  - `acpi_poweroff` (function, line 164) `int acpi_poweroff(void)`
+  - `acpi_reset` (function, line 178) `int acpi_reset(void)`
+  - `platform_poweroff` (function, line 195) `void platform_poweroff(void)`
+  - `platform_reboot` (function, line 203) `void platform_reboot(void)`
+  - `__attribute__` (function, line 216) `struct __attribute__((packed))`
+  - `acpi_report` (function, line 223) `void acpi_report(void)`
+  - `map` (function, line 16) `* identity map (PDPT slot 0);`
+  - `ACPI_IDENTITY_LIMIT` (macro, line 17) `#define ACPI_IDENTITY_LIMIT`
+  - `ACPI_PAGE_MASK` (macro, line 18) `#define ACPI_PAGE_MASK`
+  - `ACPI_WINDOW_BYTES` (macro, line 19) `#define ACPI_WINDOW_BYTES`
+  - `ACPI_MAX_WINDOWS` (macro, line 20) `#define ACPI_MAX_WINDOWS`
+  - `ACPI_ENABLE_WAIT_MS` (macro, line 21) `#define ACPI_ENABLE_WAIT_MS`
+  - `ACPI_SLEEP_WAIT_MS` (macro, line 22) `#define ACPI_SLEEP_WAIT_MS`
+  - `ACPI_RESET_WAIT_MS` (macro, line 23) `#define ACPI_RESET_WAIT_MS`
+  - `ACPI_PORT_MAX` (macro, line 24) `#define ACPI_PORT_MAX`
+  - `PCI_RESET_PORT` (macro, line 26) `#define PCI_RESET_PORT`
+  - `PCI_RESET_SOFT` (macro, line 27) `#define PCI_RESET_SOFT`
+  - `PCI_RESET_HARD` (macro, line 28) `#define PCI_RESET_HARD`
+  - `KBC_STATUS_PORT` (macro, line 29) `#define KBC_STATUS_PORT`
+  - `KBC_STATUS_IBF` (macro, line 30) `#define KBC_STATUS_IBF`
+  - `KBC_CMD_PULSE_RESET` (macro, line 31) `#define KBC_CMD_PULSE_RESET`
+  - `KBC_DRAIN_SPINS` (macro, line 32) `#define KBC_DRAIN_SPINS`
+  - `QEMU_PM1A_CNT_PORT` (macro, line 33) `#define QEMU_PM1A_CNT_PORT`
+  - `QEMU_SLP_EN_S5` (macro, line 34) `#define QEMU_SLP_EN_S5`
+- Depends on: `headers/acpi.h`, `headers/acpi_hw.h`, `headers/arch/x86/boot/bootdefs.h`
 
 ## kernel/batch.c
 - Doc: Docstring: kernel/batch.c -- Ordered batch executor.
@@ -320,178 +442,6 @@ Pages: [KB_kernel.md](KB_kernel.md), [KB_kernel_p2.md](KB_kernel_p2.md), [KB_ker
   - `LDSO_HASH_HDR` (macro, line 16) `#define LDSO_HASH_HDR`
 - Depends on: `headers/ldso.h`
 - Imported by: `tests/test_ldso.c`
-
-## kernel/loader.c
-- Doc: ldso_read_file: Read a whole library file by DT_NEEDED name: exact path first, then the...
-- Layer: utility
-- Language: c
-- Symbols:
-  - `exec_range` (struct, line 104)
-  - `Elf64_Shdr` (struct, line 23)
-  - `Elf64_Sym` (struct, line 36)
-  - `Elf64_Rela` (struct, line 45)
-  - `Elf64_Phdr` (struct, line 51)
-  - `LdsoLibEnt` (struct, line 388)
-  - `elf_name_copy` (function, line 114) `static void elf_name_copy(char *out, unsigned out_cap, const char *tab,
-                         ...`
-  - `elf_load_fail` (function, line 128) `static void elf_load_fail(void *base, void **sec_addrs, const char *why)`
-  - `elf_load` (function, line 136) `void *elf_load(void *data, unsigned size, void **base_out)`
-  - `ldso_pseudo_stat` (function, line 402) `int ldso_pseudo_stat(int ino, unsigned long *size_out)`
-  - `ldso_pseudo_read` (function, line 416) `int ldso_pseudo_read(int ino, void *dst, unsigned long off, unsigned len)`
-  - `ldso_read_file` (function, line 441) `static int ldso_read_file(const char *name, unsigned char **out,
-        unsigned *size_out)`
-  - `ldso_ensure_slot` (function, line 483) `static int ldso_ensure_slot(const char *needed, int *slot_out)`
-  - `consistent` (function, line 579) `* consistent (the next exec forgets them, a dying window frees them),
- * and only reports. */
-sta...`
-  - `ldso_bind_into` (function, line 794) `int ldso_bind_into(void *data, unsigned size, unsigned long base,
-        unsigned long cr3, vma_...`
-  - `apply_exec_relocs` (function, line 984) `static void apply_exec_relocs(void *data, unsigned size, unsigned long base,
-                    ...`
-  - `elf_note_pad` (function, line 1072) `static unsigned long elf_note_pad(unsigned long n)`
-  - `elf_sign_note_span` (function, line 1083) `static int elf_sign_note_span(const unsigned char *img, unsigned long off,
-                      ...`
-  - `elf_sign_note_find` (function, line 1108) `static int elf_sign_note_find(const unsigned char *img, unsigned size,
-                          ...`
-  - `elf_sign_section_find` (function, line 1132) `static int elf_sign_section_find(const unsigned char *img, unsigned size,
-                       ...`
-  - `elf_sign_u64` (function, line 1172) `static void elf_sign_u64(ed_sha *c, unsigned long v)`
-  - `elf_sign_u32` (function, line 1181) `static void elf_sign_u32(ed_sha *c, unsigned v)`
-  - `load_exec_elf` (function, line 1262) `void *load_exec_elf(void *data, unsigned size)`
-  - `base_out` (function, line 1395) `* the link base via base_out (0 when the caller runs static images
- * only: the dynamic binder ne...`
-  - `elf_wants_process` (function, line 1432) `int elf_wants_process(const void *data, unsigned size)`
-  - `load_exec_elf_into` (function, line 1456) `void *load_exec_elf_into(void *data, unsigned size, unsigned long cr3,
-                         u...`
-  - `inodes` (function, line 381) `* Pseudo inodes (LDSO_INO_BASE + slot) keep registry pages apart from * MiniFS inodes in the shared cache. No unload...`
-  - `images` (function, line 790) `* Static images (no dynamic section, or none needed) return 0 at * once, so the legacy paths never observe a...`
-  - `process` (function, line 1288) `* atomic section: a 100 Hz tick between two segments would switch * CR3 into another process (copies landing in its...`
-  - `time` (function, line 1520) `* time (with the failing offset);`
-  - `ELF64_R_SYM` (macro, line 62) `#define ELF64_R_SYM(i)`
-  - `ELF64_R_TYPE` (macro, line 63) `#define ELF64_R_TYPE(i)`
-  - `SHN_UNDEF` (macro, line 64) `#define SHN_UNDEF`
-  - `ETREL_IMAGE_MAX` (macro, line 71) `#define ETREL_IMAGE_MAX`
-  - `SHT_SYMTAB` (macro, line 73) `#define SHT_SYMTAB`
-  - `SHT_STRTAB` (macro, line 74) `#define SHT_STRTAB`
-  - `SHT_RELA` (macro, line 75) `#define SHT_RELA`
-  - `SHT_PROGBITS` (macro, line 76) `#define SHT_PROGBITS`
-  - `SHT_NOBITS` (macro, line 77) `#define SHT_NOBITS`
-  - `SHF_ALLOC` (macro, line 78) `#define SHF_ALLOC`
-  - `SHF_EXECINSTR` (macro, line 79) `#define SHF_EXECINSTR`
-  - `EM_X86_64` (macro, line 81) `#define EM_X86_64`
-  - `PT_LOAD` (macro, line 82) `#define PT_LOAD`
-  - `PT_NOTE` (macro, line 83) `#define PT_NOTE`
-  - `ELF_NOTE_HDR` (macro, line 87) `#define ELF_NOTE_HDR`
-  - `ELF_NOTE_ALIGN` (macro, line 88) `#define ELF_NOTE_ALIGN`
-  - `R_X86_64_64` (macro, line 90) `#define R_X86_64_64`
-  - `R_X86_64_PC32` (macro, line 91) `#define R_X86_64_PC32`
-  - `R_X86_64_PLT32` (macro, line 92) `#define R_X86_64_PLT32`
-  - `R_X86_64_GLOB_DAT` (macro, line 93) `#define R_X86_64_GLOB_DAT`
-  - `R_X86_64_JUMP_SLOT` (macro, line 94) `#define R_X86_64_JUMP_SLOT`
-  - `R_X86_64_RELATIVE` (macro, line 95) `#define R_X86_64_RELATIVE`
-  - `R_X86_64_32` (macro, line 96) `#define R_X86_64_32`
-  - `R_X86_64_32S` (macro, line 97) `#define R_X86_64_32S`
-  - `R_X86_64_IRELATIVE` (macro, line 98) `#define R_X86_64_IRELATIVE`
-  - `PF_X` (macro, line 100) `#define PF_X`
-  - `ELF_MAX_SEGMENTS` (macro, line 101) `#define ELF_MAX_SEGMENTS`
-  - `ELF_NAME_MAX` (macro, line 102) `#define ELF_NAME_MAX`
-  - `SHT_NOTE` (macro, line 1067) `#define SHT_NOTE`
-  - `SIGN_NOTE_NAME` (macro, line 1069) `#define SIGN_NOTE_NAME`
-- Depends on: `headers/ldso.h`, `headers/minifs.h`, `headers/pcache.h`, `headers/sched.h`, `headers/sign.h`, `headers/vga_fb.h`
-
-## kernel/lz4_kernel.c
-- Layer: utility
-- Language: c
-- Symbols:
-  - `LZ4_read32` (function, line 7) `static inline unsigned int LZ4_read32(const unsigned char *p)`
-  - `LZ4_read16` (function, line 14) `static inline unsigned int LZ4_read16(const unsigned char *p)`
-  - `LZ4_write16` (function, line 21) `static inline void LZ4_write16(unsigned char *dst, unsigned short v)`
-  - `LZ4_hash` (function, line 26) `static unsigned int LZ4_hash(const unsigned char *p)`
-  - `LZ4_compressBound` (function, line 33) `int LZ4_compressBound(int inputSize)`
-  - `LZ4_compress_default` (function, line 40) `int LZ4_compress_default(const char *src, char *dst, int srcSize, int dstCapacity)`
-  - `LZ4_decompress_safe` (function, line 176) `int LZ4_decompress_safe(const char *src, char *dst, int compressedSize, int dstCapacity)`
-  - `slots` (function, line 43) `* runs from file writes on 16 KB proc slots (stack discipline, * CLAUDE.md). OOM returns 0 and the caller stores...`
-  - `HASH_BITS` (macro, line 4) `#define HASH_BITS`
-  - `HASH_SIZE` (macro, line 5) `#define HASH_SIZE`
-- Depends on: `headers/lz4_kernel.h`
-
-## kernel/minifetch.c
-- Doc: Docstring: kernel/minifetch.c -- neofetch-style system screen.
-- Layer: utility
-- Language: c
-- Symbols:
-  - `minifetch_cfg` (struct, line 21)
-  - `minifetch_row` (function, line 57) `static void minifetch_row(const unsigned char *img, int w, int h, int row,
-                      ...`
-  - `minifetch_logo` (function, line 81) `static void minifetch_logo(char rows[16][33])`
-  - `minifetch_specs` (function, line 101) `static int minifetch_specs(char lines[20][96])`
-  - `shell_cmd_minifetch` (function, line 156) `void shell_cmd_minifetch(void)`
-  - `frame` (function, line 159) `* frame (stack discipline, CLAUDE.md). Fail-closed on OOM. */ char (*specs)[96] = (char (*)[96])kmalloc(20 * 96);`
-- Depends on: `headers/minifetch.h`, `headers/minifs.h`, `headers/net.h`, `headers/rtc.h`, `headers/sched.h`, `headers/vga_fb.h`
-
-## kernel/mm.c
-- Doc: kheap_ram_top: RAM top from the CMOS extended-memory count (the identity map covers the first...
-- Layer: utility
-- Language: c
-- Symbols:
-  - `kheap_ram_top` (function, line 19) `static unsigned long kheap_ram_top(void)`
-  - `kallocator_init` (function, line 32) `void kallocator_init(void)`
-  - `kmalloc_report_failure` (function, line 53) `static void kmalloc_report_failure(unsigned long size)`
-  - `kmalloc` (function, line 66) `void *kmalloc(unsigned long size)`
-  - `kmalloc_page` (function, line 81) `void *kmalloc_page(void)`
-  - `kfree` (function, line 90) `void kfree(void *ptr)`
-  - `kcalloc` (function, line 111) `void *kcalloc(unsigned long nmemb, unsigned long size)`
-  - `krealloc` (function, line 115) `void *krealloc(void *ptr, unsigned long size)`
-  - `kmalloc_aligned` (function, line 127) `void *kmalloc_aligned(unsigned long size, unsigned long align)`
-  - `kfree_aligned` (function, line 143) `void kfree_aligned(void *ptr)`
-  - `KMALLOC_REPORT_EVERY` (macro, line 50) `#define KMALLOC_REPORT_EVERY`
-- Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/sched.h`
-
-## kernel/panic.c
-- Doc: Docstring: kernel/panic.c -- Kernel panic screen.
-- Layer: utility
-- Language: c
-- Symbols:
-  - `panic_hex` (function, line 23) `static void panic_hex(unsigned long v, int digits)`
-  - `panic_fb_puts` (function, line 30) `static void panic_fb_puts(const char *s)`
-  - `panic_fb_hex` (function, line 61) `static void panic_fb_hex(unsigned long v, int digits)`
-  - `panic_screen` (function, line 98) `void panic_screen(unsigned long vector, unsigned long err,
-        unsigned long rip, unsigned lo...`
-- Depends on: `headers/panic.h`, `headers/sched.h`, `headers/vga_fb.h`
-
-## kernel/percpu_rq.c
-- Doc: Docstring: kernel/percpu_rq.c -- Per-CPU runqueue hints and stealing.
-- Layer: utility
-- Language: c
-- Symbols:
-  - `rq_cpu_valid` (function, line 14) `static int rq_cpu_valid(int cpu)`
-  - `rq_init` (function, line 19) `void rq_init(void)`
-  - `rq_enqueue` (function, line 41) `void rq_enqueue(int cpu, int pid)`
-  - `rq_pop_local` (function, line 61) `int rq_pop_local(int cpu)`
-  - `rq_steal_once` (function, line 89) `int rq_steal_once(int self_cpu, int *from_cpu)`
-  - `rq_empty` (function, line 115) `int rq_empty(int cpu)`
-  - `rq_note_poll` (function, line 127) `void rq_note_poll(int cpu)`
-  - `rq_should_rescan` (function, line 137) `int rq_should_rescan(int cpu)`
-  - `rq_stats` (function, line 152) `void rq_stats(int cpu, unsigned long *hits, unsigned long *steals,
-              unsigned long *d...`
-- Depends on: `headers/percpu_rq.h`
-
-## kernel/printf.c
-- Layer: utility
-- Language: c
-- Symbols:
-  - `snctx` (struct, line 177)
-  - `putc_buf` (function, line 7) `static void putc_buf(char c, void *ctx, int *written)`
-  - `putc_file` (function, line 13) `static void putc_file(char c, void *ctx, int *written)`
-  - `putc_str` (function, line 19) `static void putc_str(char c, void *ctx, int *written)`
-  - `emit_num` (function, line 26) `static void emit_num(void (*emit)(char, void *, int *), void *ctx, int *written,
-                ...`
-  - `kformat` (function, line 44) `static void kformat(void (*emit)(char, void *, int *), void *ctx,
-                    int *writte...`
-  - `kfprintf` (function, line 157) `int kfprintf(KFILE *f, const char *fmt, ...)`
-  - `ksprintf` (function, line 166) `int ksprintf(char *buf, const char *fmt, ...)`
-  - `putc_snbuf` (function, line 178) `static void putc_snbuf(char c, void *ctx, int *written)`
-  - `ksnprintf` (function, line 184) `int ksnprintf(char *buf, unsigned long size, const char *fmt, ...)`
 
 
 Next: [KB_kernel_p2.md](KB_kernel_p2.md)

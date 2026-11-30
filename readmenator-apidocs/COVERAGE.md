@@ -1,6 +1,6 @@
 # Documentation Coverage
 
-Overall: **30.0%** (2912 of 9716 public modules, types, and callables). Data members are excluded from the ratio.
+Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data members are excluded from the ratio.
 
 [Back to index](index.md)
 
@@ -12,13 +12,13 @@ Overall: **30.0%** (2912 of 9716 public modules, types, and callables). Data mem
 | constructor | 3 | 24 | 12.5% |
 | enum | 2 | 3 | 66.7% |
 | exception | 5 | 5 | 100.0% |
-| function | 1540 | 4587 | 33.6% |
-| macro | 690 | 4006 | 17.2% |
+| function | 1550 | 4615 | 33.6% |
+| macro | 692 | 4112 | 16.8% |
 | method | 24 | 125 | 19.2% |
-| module | 432 | 520 | 83.1% |
+| module | 436 | 524 | 83.2% |
 | property | 0 | 2 | 0.0% |
 | staticmethod | 6 | 6 | 100.0% |
-| struct | 141 | 325 | 43.4% |
+| struct | 147 | 331 | 44.4% |
 | type_alias | 42 | 74 | 56.8% |
 
 ## By module (lowest first)
@@ -96,8 +96,8 @@ Overall: **30.0%** (2912 of 9716 public modules, types, and callables). Data mem
 | [`progs/doomgeneric/d_iwad.c`](modules/progs.doomgeneric.d_iwad.c.md) | 1 | 15 | 6.7% |
 | [`progs/doomgeneric/d_iwad.h`](modules/progs.doomgeneric.d_iwad.h.md) | 1 | 15 | 6.7% |
 | [`progs/doomgeneric/m_misc.h`](modules/progs.doomgeneric.m_misc.h.md) | 1 | 15 | 6.7% |
+| [`boot/uefi_stub.c`](modules/boot.uefi_stub.c.md) | 3 | 43 | 7.0% |
 | [`progs/minicraft/minicraft.c`](modules/progs.minicraft.minicraft.c.md) | 8 | 115 | 7.0% |
-| [`boot/uefi_stub.c`](modules/boot.uefi_stub.c.md) | 3 | 42 | 7.1% |
 | [`headers/percpu_rq.h`](modules/headers.percpu_rq.h.md) | 1 | 14 | 7.1% |
 | [`progs/doomgeneric/net_defs.h`](modules/progs.doomgeneric.net_defs.h.md) | 2 | 28 | 7.1% |
 | [`progs/src/apsse.c`](modules/progs.src.apsse.c.md) | 1 | 14 | 7.1% |
@@ -111,6 +111,7 @@ Overall: **30.0%** (2912 of 9716 public modules, types, and callables). Data mem
 | [`progs/doomgeneric/r_things.h`](modules/progs.doomgeneric.r_things.h.md) | 1 | 12 | 8.3% |
 | [`progs/src/opl3.c`](modules/progs.src.opl3.c.md) | 1 | 12 | 8.3% |
 | [`tools.minifs_dump`](modules/tools.minifs_dump.py.md) | 1 | 12 | 8.3% |
+| [`kernel/acpi.c`](modules/kernel.acpi.c.md) | 5 | 59 | 8.5% |
 | [`fs/vfs.c`](modules/fs.vfs.c.md) | 2 | 23 | 8.7% |
 | [`progs/nuklear/cvm_emit.c`](modules/progs.nuklear.cvm_emit.c.md) | 4 | 46 | 8.7% |
 | [`progs/topogpt3/topogpt3.c`](modules/progs.topogpt3.topogpt3.c.md) | 6 | 69 | 8.7% |
@@ -148,6 +149,7 @@ Overall: **30.0%** (2912 of 9716 public modules, types, and callables). Data mem
 | [`fs/ramdisk.c`](modules/fs.ramdisk.c.md) | 3 | 25 | 12.0% |
 | [`progs/doomgeneric/i_sound.h`](modules/progs.doomgeneric.i_sound.h.md) | 3 | 25 | 12.0% |
 | [`arch/x86/boot/stage2.S`](modules/arch.x86.boot.stage2.S.md) | 5 | 41 | 12.2% |
+| [`headers/acpi_hw.h`](modules/headers.acpi_hw.h.md) | 1 | 8 | 12.5% |
 | [`headers/driver.h`](modules/headers.driver.h.md) | 2 | 16 | 12.5% |
 | [`kernel/symtab.c`](modules/kernel.symtab.c.md) | 1 | 8 | 12.5% |
 | [`progs/doomgeneric/deh_main.h`](modules/progs.doomgeneric.deh_main.h.md) | 1 | 8 | 12.5% |
@@ -176,7 +178,7 @@ Overall: **30.0%** (2912 of 9716 public modules, types, and callables). Data mem
 | [`tools.minifs_saves`](modules/tools.minifs_saves.py.md) | 3 | 21 | 14.3% |
 | [`tools.minios_cli`](modules/tools.minios_cli.py.md) | 1 | 7 | 14.3% |
 | [`net/net.c`](modules/net.net.c.md) | 17 | 118 | 14.4% |
-| [`headers/arch/x86/boot/bootdefs.h`](modules/headers.arch.x86.boot.bootdefs.h.md) | 24 | 157 | 15.3% |
+| [`headers/arch/x86/boot/bootdefs.h`](modules/headers.arch.x86.boot.bootdefs.h.md) | 25 | 167 | 15.0% |
 | [`progs/doomgeneric/sha1.c`](modules/progs.doomgeneric.sha1.c.md) | 3 | 19 | 15.8% |
 | [`progs/doomgeneric/i_video.c`](modules/progs.doomgeneric.i_video.c.md) | 5 | 31 | 16.1% |
 | [`drivers/driver.c`](modules/drivers.driver.c.md) | 1 | 6 | 16.7% |
@@ -188,6 +190,7 @@ Overall: **30.0%** (2912 of 9716 public modules, types, and callables). Data mem
 | [`tools.mkfs.minifs`](modules/tools.mkfs.minifs.py.md) | 4 | 23 | 17.4% |
 | [`progs/doomgeneric/p_local.h`](modules/progs.doomgeneric.p_local.h.md) | 11 | 63 | 17.5% |
 | [`progs/doomgeneric/p_maputl.c`](modules/progs.doomgeneric.p_maputl.c.md) | 3 | 17 | 17.6% |
+| [`kernel/acpi_hw.c`](modules/kernel.acpi_hw.c.md) | 5 | 28 | 17.9% |
 | [`kernel/proc_sec.c`](modules/kernel.proc_sec.c.md) | 7 | 39 | 17.9% |
 | [`progs/doomgeneric/st_lib.c`](modules/progs.doomgeneric.st_lib.c.md) | 2 | 11 | 18.2% |
 | [`progs/pokemon/minios_stubs/SDL.h`](modules/progs.pokemon.minios_stubs.SDL.h.md) | 2 | 11 | 18.2% |
@@ -229,7 +232,6 @@ Overall: **30.0%** (2912 of 9716 public modules, types, and callables). Data mem
 | [`headers/ldso.h`](modules/headers.ldso.h.md) | 11 | 45 | 24.4% |
 | [`headers/drivers/kbd.h`](modules/headers.drivers.kbd.h.md) | 6 | 24 | 25.0% |
 | [`kernel/redirect.c`](modules/kernel.redirect.c.md) | 1 | 4 | 25.0% |
-| [`kernel/shell.c`](modules/kernel.shell.c.md) | 10 | 40 | 25.0% |
 | [`progs/doomgeneric/d_main.h`](modules/progs.doomgeneric.d_main.h.md) | 2 | 8 | 25.0% |
 | [`progs/doomgeneric/d_mode.h`](modules/progs.doomgeneric.d_mode.h.md) | 1 | 4 | 25.0% |
 | [`progs/doomgeneric/f_wipe.h`](modules/progs.doomgeneric.f_wipe.h.md) | 1 | 4 | 25.0% |
@@ -244,9 +246,11 @@ Overall: **30.0%** (2912 of 9716 public modules, types, and callables). Data mem
 | [`progs/src/lxsel.c`](modules/progs.src.lxsel.c.md) | 2 | 8 | 25.0% |
 | [`progs.src.shell`](modules/progs.src.shell.py.md) | 1 | 4 | 25.0% |
 | [`progs/doomgeneric/st_stuff.c`](modules/progs.doomgeneric.st_stuff.c.md) | 34 | 135 | 25.2% |
+| [`kernel/shell.c`](modules/kernel.shell.c.md) | 10 | 39 | 25.6% |
 | [`progs/doomgeneric/wi_stuff.c`](modules/progs.doomgeneric.wi_stuff.c.md) | 17 | 66 | 25.8% |
 | [`progs/doomgeneric/am_map.c`](modules/progs.doomgeneric.am_map.c.md) | 23 | 88 | 26.1% |
 | [`headers/vga_fb.h`](modules/headers.vga_fb.h.md) | 37 | 140 | 26.4% |
+| [`headers/acpi.h`](modules/headers.acpi.h.md) | 9 | 34 | 26.5% |
 | [`progs/doomgeneric/st_lib.h`](modules/progs.doomgeneric.st_lib.h.md) | 4 | 15 | 26.7% |
 | [`progs/doomgeneric/i_system.c`](modules/progs.doomgeneric.i_system.c.md) | 5 | 18 | 27.8% |
 | [`drivers/virtio_blk.c`](modules/drivers.virtio_blk.c.md) | 7 | 25 | 28.0% |
@@ -304,6 +308,7 @@ Overall: **30.0%** (2912 of 9716 public modules, types, and callables). Data mem
 | [`progs/doomgeneric/w_wad.c`](modules/progs.doomgeneric.w_wad.c.md) | 6 | 16 | 37.5% |
 | [`progs/nuklear/node_editor.c`](modules/progs.nuklear.node_editor.c.md) | 6 | 16 | 37.5% |
 | [`progs/wl/wlcomp.c`](modules/progs.wl.wlcomp.c.md) | 3 | 8 | 37.5% |
+| [`smp.c`](modules/smp.c.md) | 16 | 42 | 38.1% |
 | [`kernel.c`](modules/kernel.c.md) | 5 | 13 | 38.5% |
 | [`progs/doomgeneric/i_system.h`](modules/progs.doomgeneric.i_system.h.md) | 5 | 13 | 38.5% |
 | [`progs/nuklear/nuklear_theme.h`](modules/progs.nuklear.nuklear_theme.h.md) | 5 | 13 | 38.5% |
@@ -319,7 +324,6 @@ Overall: **30.0%** (2912 of 9716 public modules, types, and callables). Data mem
 | [`headers/tls.h`](modules/headers.tls.h.md) | 29 | 72 | 40.3% |
 | [`progs/micropython/variants/minios/mpconfigvariant.h`](modules/progs.micropython.variants.minios.mpconfigvariant.h.md) | 19 | 47 | 40.4% |
 | [`mcp.minios_mcp`](modules/mcp.minios_mcp.py.md) | 15 | 37 | 40.5% |
-| [`smp.c`](modules/smp.c.md) | 15 | 37 | 40.5% |
 | [`progs/freedomui/freedomui_minios.c`](modules/progs.freedomui.freedomui_minios.c.md) | 9 | 22 | 40.9% |
 | [`headers/wm_events.h`](modules/headers.wm_events.h.md) | 16 | 39 | 41.0% |
 | [`tools.gen_avatar`](modules/tools.gen_avatar.py.md) | 7 | 17 | 41.2% |
@@ -550,7 +554,7 @@ Overall: **30.0%** (2912 of 9716 public modules, types, and callables). Data mem
 
 DOC001 undocumented public item, DOC002 parameter not documented, DOC003 documented parameter missing from the signature (stale doc), DOC004 return value not documented, DOC005 raised exception not documented.
 
-DOC001: 6793, DOC005: 1
+DOC001: 6915, DOC005: 1
 
 - DOC001 `arch/x86/ap_entry.S:21` function ap_stub_start is not documented
 - DOC001 `arch/x86/ap_entry.S:39` function ap_pm is not documented
@@ -653,38 +657,39 @@ DOC001: 6793, DOC005: 1
 - DOC001 `boot/uefi_stub.c:31` type_alias efi_status is not documented
 - DOC001 `boot/uefi_stub.c:33` type_alias efi_physical_addr is not documented
 - DOC001 `boot/uefi_stub.c:34` type_alias efi_virtual_addr is not documented
-- DOC001 `boot/uefi_stub.c:43` macro EFI_SUCCESS is not documented
-- DOC001 `boot/uefi_stub.c:45` struct efi_table_header is not documented
-- DOC001 `boot/uefi_stub.c:53` struct efi_input_key is not documented
-- DOC001 `boot/uefi_stub.c:57` type_alias efi_simple_text_output is not documented
-- DOC001 `boot/uefi_stub.c:61` struct efi_simple_text_output is not documented
-- DOC001 `boot/uefi_stub.c:74` struct efi_pixel_bitmask is not documented
-- DOC001 `boot/uefi_stub.c:81` struct efi_gop_mode_info is not documented
-- DOC001 `boot/uefi_stub.c:90` struct efi_gop_mode is not documented
-- DOC001 `boot/uefi_stub.c:98` type_alias efi_gop is not documented
-- DOC001 `boot/uefi_stub.c:100` struct efi_gop is not documented
-- DOC001 `boot/uefi_stub.c:107` struct efi_mem_desc is not documented
-- DOC001 `boot/uefi_stub.c:115` struct efi_boot_services is not documented
-- DOC001 `boot/uefi_stub.c:171` struct efi_system_table is not documented
-- DOC001 `boot/uefi_stub.c:250` struct efi_block_media is not documented
-- DOC001 `boot/uefi_stub.c:267` macro EFI_LOADER_DATA is not documented
-- DOC001 `boot/uefi_stub.c:268` macro EFI_FILE_MODE_READ is not documented
-- DOC001 `boot/uefi_stub.c:269` macro EFI_BUFFER_TOO_SMALL is not documented
-- DOC001 `boot/uefi_stub.c:270` macro UEFI_KERNEL_MAX is not documented
-- DOC001 `boot/uefi_stub.c:272` struct efi_loaded_image is not documented
-- DOC001 `boot/uefi_stub.c:279` type_alias efi_file is not documented
-- DOC001 `boot/uefi_stub.c:288` struct efi_file is not documented
-- DOC001 `boot/uefi_stub.c:302` struct efi_sfs is not documented
-- DOC001 `boot/uefi_stub.c:316` macro UBOOT_LOW_PAGES is not documented
-- DOC001 `boot/uefi_stub.c:317` macro UBOOT_KERN_PAGES is not documented
-- DOC001 `boot/uefi_stub.c:318` macro UBOOT_KERN_SPAN is not documented
-- DOC001 `boot/uefi_stub.c:319` macro UBOOT_KERN_BASE is not documented
-- DOC001 `boot/uefi_stub.c:320` macro UBOOT_TRAMP is not documented
-- DOC001 `boot/uefi_stub.c:321` macro TRAMP_LGDT_OFF is not documented
-- DOC001 `boot/uefi_stub.c:322` macro TRAMP_LEN is not documented
-- DOC001 `boot/uefi_stub.c:323` macro UBOOT_GDT is not documented
-- DOC001 `boot/uefi_stub.c:324` macro UBOOT_GDT_DESC is not documented
-- DOC001 `boot/uefi_stub.c:416` function efi_main is not documented
+- DOC001 `boot/uefi_stub.c:43` macro EFIABI is not documented
+- DOC001 `boot/uefi_stub.c:45` macro EFI_SUCCESS is not documented
+- DOC001 `boot/uefi_stub.c:47` struct efi_table_header is not documented
+- DOC001 `boot/uefi_stub.c:55` struct efi_input_key is not documented
+- DOC001 `boot/uefi_stub.c:59` type_alias efi_simple_text_output is not documented
+- DOC001 `boot/uefi_stub.c:63` struct efi_simple_text_output is not documented
+- DOC001 `boot/uefi_stub.c:76` struct efi_pixel_bitmask is not documented
+- DOC001 `boot/uefi_stub.c:83` struct efi_gop_mode_info is not documented
+- DOC001 `boot/uefi_stub.c:92` struct efi_gop_mode is not documented
+- DOC001 `boot/uefi_stub.c:100` type_alias efi_gop is not documented
+- DOC001 `boot/uefi_stub.c:102` struct efi_gop is not documented
+- DOC001 `boot/uefi_stub.c:109` struct efi_mem_desc is not documented
+- DOC001 `boot/uefi_stub.c:117` struct efi_boot_services is not documented
+- DOC001 `boot/uefi_stub.c:180` struct efi_system_table is not documented
+- DOC001 `boot/uefi_stub.c:261` struct efi_block_media is not documented
+- DOC001 `boot/uefi_stub.c:278` macro EFI_LOADER_DATA is not documented
+- DOC001 `boot/uefi_stub.c:279` macro EFI_FILE_MODE_READ is not documented
+- DOC001 `boot/uefi_stub.c:280` macro EFI_BUFFER_TOO_SMALL is not documented
+- DOC001 `boot/uefi_stub.c:281` macro UEFI_KERNEL_MAX is not documented
+- DOC001 `boot/uefi_stub.c:283` struct efi_loaded_image is not documented
+- DOC001 `boot/uefi_stub.c:290` type_alias efi_file is not documented
+- DOC001 `boot/uefi_stub.c:299` struct efi_file is not documented
+- DOC001 `boot/uefi_stub.c:313` struct efi_sfs is not documented
+- DOC001 `boot/uefi_stub.c:327` macro UBOOT_LOW_PAGES is not documented
+- DOC001 `boot/uefi_stub.c:328` macro UBOOT_KERN_PAGES is not documented
+- DOC001 `boot/uefi_stub.c:329` macro UBOOT_KERN_SPAN is not documented
+- DOC001 `boot/uefi_stub.c:330` macro UBOOT_KERN_BASE is not documented
+- DOC001 `boot/uefi_stub.c:331` macro UBOOT_TRAMP is not documented
+- DOC001 `boot/uefi_stub.c:332` macro TRAMP_LGDT_OFF is not documented
+- DOC001 `boot/uefi_stub.c:333` macro TRAMP_LEN is not documented
+- DOC001 `boot/uefi_stub.c:334` macro UBOOT_GDT is not documented
+- DOC001 `boot/uefi_stub.c:335` macro UBOOT_GDT_DESC is not documented
+- DOC001 `boot/uefi_stub.c:460` function efi_main is not documented
 - DOC001 `bootloader.c:1` module bootloader.c is not documented
 - DOC001 `bootloader.c:21` function main is not documented
 - DOC001 `drivers/ahci.c:38` macro AHCI_CLASS_BASE is not documented
@@ -1051,5 +1056,4 @@ DOC001: 6793, DOC005: 1
 - DOC001 `drivers/xhci.c:88` macro XHC_HCC_AC64 is not documented
 - DOC001 `drivers/xhci.c:89` macro XHC_HCC_CSZ is not documented
 - DOC001 `drivers/xhci.c:93` macro XHC_CMD_RESET is not documented
-- DOC001 `drivers/xhci.c:97` macro XHC_STS_ATE is not documented
-- ... 6294 more in `api/warnings.jsonl`
+- ... 6416 more in `api/warnings.jsonl`

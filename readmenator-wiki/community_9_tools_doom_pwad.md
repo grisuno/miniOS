@@ -1,6 +1,6 @@
 # tools: doom_pwad
 
-*Community 8 | 2 files | cohesion 1.00*
+*Community 9 | 2 files | cohesion 1.00*
 
 ## Definition
 
@@ -53,7 +53,7 @@ This community groups 2 file(s) rooted at `tests` with dominant language py (coh
 
 ## Connections
 
-- No cross-community bridges recorded. This community is self-contained.
+- [INFERRED] shares_context community 0 <-> 9 (strength 0.5): Inferred shared context (layer utility) with no import path between community 0 (headers: kernel) and community 9 (tools: doom_pwad).
 
 ## Risks
 

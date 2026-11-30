@@ -2,12 +2,12 @@
  "schema_version": 1,
  "format": "jsonl",
  "meta": {
-  "modules": 520,
-  "entities": 10678,
+  "modules": 524,
+  "entities": 10822,
   "languages": {
    "S": 7,
-   "c": 240,
-   "h": 200,
+   "c": 242,
+   "h": 202,
    "py": 50,
    "s": 13,
    "sh": 10
@@ -19,25 +19,25 @@
    "constructor": 24,
    "enum": 3,
    "exception": 5,
-   "function": 4587,
-   "macro": 4006,
+   "function": 4615,
+   "macro": 4112,
    "method": 125,
-   "module": 520,
+   "module": 524,
    "property": 2,
    "staticmethod": 6,
-   "struct": 325,
+   "struct": 331,
    "type_alias": 74,
    "variable": 580
   },
   "truncated": false,
-  "skipped_files": 82,
+  "skipped_files": 83,
   "privacy_mode": false
  },
  "coverage": {
   "overall": {
-   "documented": 2912,
-   "total": 9716,
-   "percent": 30.0
+   "documented": 2934,
+   "total": 9860,
+   "percent": 29.8
   },
   "by_kind": {
    "class": {
@@ -61,14 +61,14 @@
     "percent": 100.0
    },
    "function": {
-    "documented": 1540,
-    "total": 4587,
+    "documented": 1550,
+    "total": 4615,
     "percent": 33.6
    },
    "macro": {
-    "documented": 690,
-    "total": 4006,
-    "percent": 17.2
+    "documented": 692,
+    "total": 4112,
+    "percent": 16.8
    },
    "method": {
     "documented": 24,
@@ -76,9 +76,9 @@
     "percent": 19.2
    },
    "module": {
-    "documented": 432,
-    "total": 520,
-    "percent": 83.1
+    "documented": 436,
+    "total": 524,
+    "percent": 83.2
    },
    "property": {
     "documented": 0,
@@ -91,9 +91,9 @@
     "percent": 100.0
    },
    "struct": {
-    "documented": 141,
-    "total": 325,
-    "percent": 43.4
+    "documented": 147,
+    "total": 331,
+    "percent": 44.4
    },
    "type_alias": {
     "documented": 42,
@@ -139,8 +139,8 @@
    },
    "boot/uefi_stub.c": {
     "documented": 3,
-    "total": 42,
-    "percent": 7.1
+    "total": 43,
+    "percent": 7.0
    },
    "bootloader.c": {
     "documented": 1,
@@ -277,15 +277,25 @@
     "total": 10,
     "percent": 20.0
    },
+   "headers/acpi.h": {
+    "documented": 9,
+    "total": 34,
+    "percent": 26.5
+   },
+   "headers/acpi_hw.h": {
+    "documented": 1,
+    "total": 8,
+    "percent": 12.5
+   },
    "headers/ap_stub.h": {
     "documented": 1,
     "total": 1,
     "percent": 100.0
    },
    "headers/arch/x86/boot/bootdefs.h": {
-    "documented": 24,
-    "total": 157,
-    "percent": 15.3
+    "documented": 25,
+    "total": 167,
+    "percent": 15.0
    },
    "headers/arch/x86/cpu_setup.h": {
     "documented": 2,
@@ -732,6 +742,16 @@
     "total": 3,
     "percent": 100.0
    },
+   "kernel/acpi.c": {
+    "documented": 5,
+    "total": 59,
+    "percent": 8.5
+   },
+   "kernel/acpi_hw.c": {
+    "documented": 5,
+    "total": 28,
+    "percent": 17.9
+   },
    "kernel/batch.c": {
     "documented": 2,
     "total": 2,
@@ -879,8 +899,8 @@
    },
    "kernel/shell.c": {
     "documented": 10,
-    "total": 40,
-    "percent": 25.0
+    "total": 39,
+    "percent": 25.6
    },
    "kernel/spawn.c": {
     "documented": 7,
@@ -2453,9 +2473,9 @@
     "percent": 40.0
    },
    "smp.c": {
-    "documented": 15,
-    "total": 37,
-    "percent": 40.5
+    "documented": 16,
+    "total": 42,
+    "percent": 38.1
    },
    "tools/abi_stamp.c": {
     "documented": 1,
@@ -2743,7 +2763,7 @@
   {
    "uid": "boot/uefi_stub.c",
    "path": "modules/boot.uefi_stub.c.jsonl",
-   "entities": 42
+   "entities": 43
   },
   {
    "uid": "bootloader.c",
@@ -2881,6 +2901,16 @@
    "entities": 10
   },
   {
+   "uid": "headers/acpi.h",
+   "path": "modules/headers.acpi.h.jsonl",
+   "entities": 34
+  },
+  {
+   "uid": "headers/acpi_hw.h",
+   "path": "modules/headers.acpi_hw.h.jsonl",
+   "entities": 8
+  },
+  {
    "uid": "headers/ap_stub.h",
    "path": "modules/headers.ap_stub.h.jsonl",
    "entities": 1
@@ -2888,7 +2918,7 @@
   {
    "uid": "headers/arch/x86/boot/bootdefs.h",
    "path": "modules/headers.arch.x86.boot.bootdefs.h.jsonl",
-   "entities": 157
+   "entities": 167
   },
   {
    "uid": "headers/arch/x86/cpu_setup.h",
@@ -3336,6 +3366,16 @@
    "entities": 3
   },
   {
+   "uid": "kernel/acpi.c",
+   "path": "modules/kernel.acpi.c.jsonl",
+   "entities": 59
+  },
+  {
+   "uid": "kernel/acpi_hw.c",
+   "path": "modules/kernel.acpi_hw.c.jsonl",
+   "entities": 28
+  },
+  {
    "uid": "kernel/batch.c",
    "path": "modules/kernel.batch.c.jsonl",
    "entities": 2
@@ -3483,7 +3523,7 @@
   {
    "uid": "kernel/shell.c",
    "path": "modules/kernel.shell.c.jsonl",
-   "entities": 40
+   "entities": 39
   },
   {
    "uid": "kernel/spawn.c",
@@ -5058,7 +5098,7 @@
   {
    "uid": "smp.c",
    "path": "modules/smp.c.jsonl",
-   "entities": 37
+   "entities": 42
   },
   {
    "uid": "tools/abi_stamp.c",
@@ -5308,7 +5348,7 @@
  ],
  "warnings": {
   "path": "warnings.jsonl",
-  "total": 6794
+  "total": 6916
  },
  "usage": [
   "grep -h '\"name\":\"<Name>\"' readmenator-apidocs/api/modules/*.jsonl",

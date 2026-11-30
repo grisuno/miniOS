@@ -3,6 +3,60 @@ Previous: [SYMBOLS_p4.md](SYMBOLS_p4.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `KERNEL_H` | macro | `headers/kernel.h:2` | `#define KERNEL_H` |
+| `KEVENT_MAX` | macro | `headers/kernel.h:881` | `#define KEVENT_MAX` |
+| `KEY_ARR_DOWN` | macro | `headers/kernel.h:151` | `#define KEY_ARR_DOWN` |
+| `KEY_ARR_LEFT` | macro | `headers/kernel.h:153` | `#define KEY_ARR_LEFT` |
+| `KEY_ARR_RIGHT` | macro | `headers/kernel.h:152` | `#define KEY_ARR_RIGHT` |
+| `KEY_ARR_UP` | macro | `headers/kernel.h:150` | `#define KEY_ARR_UP` |
+| `KEY_BACKSPACE` | macro | `headers/kernel.h:138` | `#define KEY_BACKSPACE` |
+| `KEY_CAPS` | macro | `headers/kernel.h:142` | `#define KEY_CAPS` |
+| `KEY_CSI` | macro | `headers/kernel.h:149` | `#define KEY_CSI` |
+| `KEY_DOWN` | macro | `headers/kernel.h:145` | `#define KEY_DOWN` |
+| `KEY_E0` | macro | `headers/kernel.h:143` | `#define KEY_E0` |
+| `KEY_END` | macro | `headers/kernel.h:168` | `#define KEY_END` |
+| `KEY_END_SEQ` | macro | `headers/kernel.h:155` | `#define KEY_END_SEQ` |
+| `KEY_ENTER` | macro | `headers/kernel.h:139` | `#define KEY_ENTER` |
+| `KEY_ESC` | macro | `headers/kernel.h:148` | `#define KEY_ESC` |
+| `KEY_F11` | macro | `headers/kernel.h:163` | `#define KEY_F11` |
+| `KEY_F5` | macro | `headers/kernel.h:162` | `#define KEY_F5` |
+| `KEY_HOME` | macro | `headers/kernel.h:167` | `#define KEY_HOME` |
+| `KEY_HOME_SEQ` | macro | `headers/kernel.h:154` | `#define KEY_HOME_SEQ` |
+| `KEY_LALT` | macro | `headers/kernel.h:165` | `#define KEY_LALT` |
+| `KEY_LCTRL` | macro | `headers/kernel.h:160` | `#define KEY_LCTRL` |
+| `KEY_LEFT` | macro | `headers/kernel.h:158` | `#define KEY_LEFT` |
+| `KEY_LSHIFT` | macro | `headers/kernel.h:140` | `#define KEY_LSHIFT` |
+| `KEY_PGDN` | macro | `headers/kernel.h:147` | `#define KEY_PGDN` |
+| `KEY_PGDN_SEQ` | macro | `headers/kernel.h:157` | `#define KEY_PGDN_SEQ` |
+| `KEY_PGUP` | macro | `headers/kernel.h:146` | `#define KEY_PGUP` |
+| `KEY_PGUP_SEQ` | macro | `headers/kernel.h:156` | `#define KEY_PGUP_SEQ` |
+| `KEY_RALT` | macro | `headers/kernel.h:166` | `#define KEY_RALT` |
+| `KEY_RCTRL` | macro | `headers/kernel.h:161` | `#define KEY_RCTRL` |
+| `KEY_RIGHT` | macro | `headers/kernel.h:159` | `#define KEY_RIGHT` |
+| `KEY_RSHIFT` | macro | `headers/kernel.h:141` | `#define KEY_RSHIFT` |
+| `KEY_SUPER_L` | macro | `headers/kernel.h:170` | `#define KEY_SUPER_L` |
+| `KEY_SUPER_R` | macro | `headers/kernel.h:171` | `#define KEY_SUPER_R` |
+| `KEY_TAB` | macro | `headers/kernel.h:169` | `#define KEY_TAB` |
+| `KEY_TILDE` | macro | `headers/kernel.h:164` | `#define KEY_TILDE` |
+| `KEY_UP` | macro | `headers/kernel.h:144` | `#define KEY_UP` |
+| `KFD_MAX` | macro | `headers/kernel.h:845` | `#define KFD_MAX` |
+| `KFILE` | struct | `headers/kernel.h:470` | `` |
+| `KMALLOC_PAGE` | macro | `headers/kernel.h:220` | `#define KMALLOC_PAGE` |
+| `KPROG_MAX` | macro | `headers/kernel.h:625` | `#define KPROG_MAX` |
+| `KProg` | struct | `headers/kernel.h:632` | `` |
+| `KSYM_MAX` | macro | `headers/kernel.h:624` | `#define KSYM_MAX` |
+| `KSym` | struct | `headers/kernel.h:627` | `` |
+| `LDSO_REGION_BASE` | macro | `headers/kernel.h:194` | `#define LDSO_REGION_BASE` |
+| `LDSO_REGION_END` | macro | `headers/kernel.h:196` | `#define LDSO_REGION_END` |
+| `LDSO_REGION_SIZE` | macro | `headers/kernel.h:195` | `#define LDSO_REGION_SIZE` |
+| `LINUX_PROT_EXEC` | macro | `headers/kernel.h:804` | `#define LINUX_PROT_EXEC` |
+| `LINUX_PROT_READ` | macro | `headers/kernel.h:802` | `#define LINUX_PROT_READ` |
+| `LINUX_PROT_WRITE` | macro | `headers/kernel.h:803` | `#define LINUX_PROT_WRITE` |
+| `PCI_MMIO_SIZE` | macro | `headers/kernel.h:211` | `#define PCI_MMIO_SIZE` |
+| `PORT_IO_DEFINED` | macro | `headers/kernel.h:22` | `#define PORT_IO_DEFINED` |
+| `PTE_DEMAND` | macro | `headers/kernel.h:798` | `#define PTE_DEMAND` |
+| `PTE_DEMAND_EXEC` | macro | `headers/kernel.h:801` | `#define PTE_DEMAND_EXEC` |
+| `PTE_DEMAND_READ` | macro | `headers/kernel.h:799` | `#define PTE_DEMAND_READ` |
 | `PTE_DEMAND_WRITE` | macro | `headers/kernel.h:800` | `#define PTE_DEMAND_WRITE` |
 | `RAMDISK_FNAME_LEN` | macro | `headers/kernel.h:279` | `#define RAMDISK_FNAME_LEN` |
 | `RAMDISK_FNAME_LEN` | function | `headers/kernel.h:295` | `* RAMDISK_FNAME_LEN (fs_resolve guarantees it);` |
@@ -442,59 +496,5 @@ Previous: [SYMBOLS_p4.md](SYMBOLS_p4.md)
 | `MINIFS_JOP_CREATE` | macro | `headers/minifs.h:80` | `#define MINIFS_JOP_CREATE` |
 | `MINIFS_JOP_DELETE` | macro | `headers/minifs.h:81` | `#define MINIFS_JOP_DELETE` |
 | `MINIFS_JOP_MKDIR` | macro | `headers/minifs.h:82` | `#define MINIFS_JOP_MKDIR` |
-| `MINIFS_JOP_RMDIR` | macro | `headers/minifs.h:83` | `#define MINIFS_JOP_RMDIR` |
-| `MINIFS_JOP_TRUNCATE` | macro | `headers/minifs.h:84` | `#define MINIFS_JOP_TRUNCATE` |
-| `MINIFS_JOP_WRITE` | macro | `headers/minifs.h:79` | `#define MINIFS_JOP_WRITE` |
-| `MINIFS_JOURNAL_BLOCKS` | macro | `headers/minifs.h:77` | `#define MINIFS_JOURNAL_BLOCKS` |
-| `MINIFS_JOURNAL_MAX_ENTRIES` | macro | `headers/minifs.h:78` | `#define MINIFS_JOURNAL_MAX_ENTRIES` |
-| `MINIFS_JSTATE_CLEAN` | macro | `headers/minifs.h:87` | `#define MINIFS_JSTATE_CLEAN` |
-| `MINIFS_JSTATE_DIRTY` | macro | `headers/minifs.h:88` | `#define MINIFS_JSTATE_DIRTY` |
-| `MINIFS_MAGIC` | macro | `headers/minifs.h:8` | `#define MINIFS_MAGIC` |
-| `MINIFS_MAX_FILENAME` | macro | `headers/minifs.h:11` | `#define MINIFS_MAX_FILENAME` |
-| `MINIFS_ROOT_INODE` | macro | `headers/minifs.h:12` | `#define MINIFS_ROOT_INODE` |
-| `MINIFS_S_IFDIR` | macro | `headers/minifs.h:18` | `#define MINIFS_S_IFDIR` |
-| `MINIFS_S_IFLNK` | macro | `headers/minifs.h:19` | `#define MINIFS_S_IFLNK` |
-| `MINIFS_S_IFMT` | macro | `headers/minifs.h:16` | `#define MINIFS_S_IFMT` |
-| `MINIFS_S_IFREG` | macro | `headers/minifs.h:17` | `#define MINIFS_S_IFREG` |
-| `MINIFS_S_IRWXG` | macro | `headers/minifs.h:21` | `#define MINIFS_S_IRWXG` |
-| `MINIFS_S_IRWXO` | macro | `headers/minifs.h:22` | `#define MINIFS_S_IRWXO` |
-| `MINIFS_S_IRWXU` | macro | `headers/minifs.h:20` | `#define MINIFS_S_IRWXU` |
-| `MINIFS_VERSION` | macro | `headers/minifs.h:9` | `#define MINIFS_VERSION` |
-| `MiniFSDirEntry` | struct | `headers/minifs.h:68` | `` |
-| `MiniFSFile` | struct | `headers/minifs.h:110` | `` |
-| `MiniFSInode` | struct | `headers/minifs.h:52` | `` |
-| `MiniFSJournalEntry` | struct | `headers/minifs.h:98` | `` |
-| `MiniFSJournalSuper` | struct | `headers/minifs.h:90` | `` |
-| `MiniFSSuper` | struct | `headers/minifs.h:33` | `` |
-| `minifs_access` | function | `headers/minifs.h:135` | `int minifs_access(const char *path);` |
-| `minifs_alloc_block` | function | `headers/minifs.h:143` | `int minifs_alloc_block(void);` |
-| `minifs_alloc_inode` | function | `headers/minifs.h:145` | `int minifs_alloc_inode(void);` |
-| `minifs_compress` | function | `headers/minifs.h:30` | `unsigned int minifs_compress(const void *src, unsigned int src_len, void *dst, unsigned int dst_cap);` |
-| `minifs_create` | function | `headers/minifs.h:122` | `int minifs_create(const char *path, unsigned short mode);` |
-| `minifs_decompress` | function | `headers/minifs.h:31` | `unsigned int minifs_decompress(const void *src, unsigned int src_len, void *dst, unsigned int dst_cap);` |
-| `minifs_dir_add_entry` | function | `headers/minifs.h:139` | `int minifs_dir_add_entry(int dir_inode, const char *name, int child_inode, unsigned char type);` |
-| `minifs_dir_lookup` | function | `headers/minifs.h:138` | `int minifs_dir_lookup(int dir_inode, const char *name);` |
-| `minifs_dir_read` | function | `headers/minifs.h:141` | `int minifs_dir_read(int dir_inode, int index, MiniFSDirEntry *out, char *name_out);` |
-| `minifs_dir_remove_entry` | function | `headers/minifs.h:140` | `int minifs_dir_remove_entry(int dir_inode, const char *name);` |
-| `minifs_file_close` | function | `headers/minifs.h:159` | `int minifs_file_close(MiniFSFile *f);` |
-| `minifs_file_open` | function | `headers/minifs.h:158` | `MiniFSFile *minifs_file_open(int inode_num, int flags);` |
-| `minifs_free_block` | function | `headers/minifs.h:144` | `void minifs_free_block(unsigned int block);` |
-| `minifs_free_inode` | function | `headers/minifs.h:146` | `void minifs_free_inode(int inode_num);` |
-| `minifs_get_lba_start` | function | `headers/minifs.h:161` | `unsigned int minifs_get_lba_start(void);` |
-| `minifs_get_total_blocks` | function | `headers/minifs.h:162` | `unsigned int minifs_get_total_blocks(void);` |
-| `minifs_init` | function | `headers/minifs.h:117` | `void minifs_init(void);` |
-| `minifs_inode_alloc_block` | function | `headers/minifs.h:148` | `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logical_block);` |
-| `minifs_inode_get_block` | function | `headers/minifs.h:147` | `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logical_block, unsigned int *phys_block);` |
-| `minifs_is_mounted` | function | `headers/minifs.h:120` | `int minifs_is_mounted(void);` |
-| `minifs_journal_abort` | function | `headers/minifs.h:155` | `void minifs_journal_abort(void);` |
-| `minifs_journal_add_block` | function | `headers/minifs.h:151` | `void minifs_journal_add_block(unsigned int block);` |
-| `minifs_journal_begin` | function | `headers/minifs.h:150` | `void minifs_journal_begin(unsigned int txn_id);` |
-| `minifs_journal_clear` | function | `headers/minifs.h:154` | `void minifs_journal_clear(void);` |
-| `minifs_journal_commit` | function | `headers/minifs.h:153` | `int minifs_journal_commit(unsigned int txn_id);` |
-| `minifs_journal_recover` | function | `headers/minifs.h:156` | `void minifs_journal_recover(void);` |
-| `minifs_journal_touch` | function | `headers/minifs.h:152` | `void minifs_journal_touch(unsigned int phys);` |
-| `minifs_mkdir` | function | `headers/minifs.h:123` | `int minifs_mkdir(const char *path, unsigned short mode);` |
-| `minifs_mount` | function | `headers/minifs.h:118` | `int minifs_mount(void);` |
-| `minifs_read` | function | `headers/minifs.h:131` | `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len);` |
 
 Next: [SYMBOLS_p6.md](SYMBOLS_p6.md)

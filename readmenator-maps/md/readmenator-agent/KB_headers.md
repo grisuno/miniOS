@@ -18,6 +18,63 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
   - `ABI_MANIFEST_MAX` (macro, line 23) `#define ABI_MANIFEST_MAX`
 - Imported by: `kernel.c`, `kernel/abi.c`, `tests/test_abi.c`
 
+## headers/acpi.h
+- Doc: Docstring: ACPI platform discovery contract.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `acpi_cpu_t` (struct, line 66)
+  - `acpi_ioapic_t` (struct, line 72)
+  - `acpi_iso_t` (struct, line 81)
+  - `acpi_info_t` (struct, line 90)
+  - `acpi_checksum` (function, line 135) `uint8_t acpi_checksum(const void *p, uint32_t len);`
+  - `acpi_rsdp_valid` (function, line 140) `int acpi_rsdp_valid(const void *p, uint32_t avail);`
+  - `acpi_rsdp_scan` (function, line 144) `long acpi_rsdp_scan(const void *buf, uint32_t len);`
+  - `stream` (function, line 147) `* byte stream (the DSDT body). Accepts the NameOp form with or without the * root prefix, PkgLength encodings of one...`
+  - `acpi_pm1_sleep_value` (function, line 156) `uint16_t acpi_pm1_sleep_value(uint16_t cur, uint8_t typ);`
+  - `otherwise` (function, line 160) `* 0 otherwise (out->valid stays 0). Individual bad tables are rejected and * counted without failing the parse. */...`
+  - `ACPI_H` (macro, line 2) `#define ACPI_H`
+  - `ACPI_SIG_LEN` (macro, line 31) `#define ACPI_SIG_LEN`
+  - `ACPI_OEM_ID_LEN` (macro, line 32) `#define ACPI_OEM_ID_LEN`
+  - `ACPI_HEADER_LEN` (macro, line 33) `#define ACPI_HEADER_LEN`
+  - `ACPI_RSDP_V1_LEN` (macro, line 34) `#define ACPI_RSDP_V1_LEN`
+  - `ACPI_RSDP_V2_LEN` (macro, line 35) `#define ACPI_RSDP_V2_LEN`
+  - `ACPI_RSDP_ALIGN` (macro, line 36) `#define ACPI_RSDP_ALIGN`
+  - `ACPI_TABLE_MAX` (macro, line 37) `#define ACPI_TABLE_MAX`
+  - `ACPI_MAX_TABLES` (macro, line 38) `#define ACPI_MAX_TABLES`
+  - `ACPI_MAX_CPUS` (macro, line 39) `#define ACPI_MAX_CPUS`
+  - `ACPI_MAX_IOAPICS` (macro, line 40) `#define ACPI_MAX_IOAPICS`
+  - `ACPI_MAX_ISOS` (macro, line 41) `#define ACPI_MAX_ISOS`
+  - `ACPI_MADT_FLAG_PCAT_COMPAT` (macro, line 43) `#define ACPI_MADT_FLAG_PCAT_COMPAT`
+  - `ACPI_LAPIC_FLAG_ENABLED` (macro, line 44) `#define ACPI_LAPIC_FLAG_ENABLED`
+  - `ACPI_LAPIC_FLAG_ONLINE_CAP` (macro, line 45) `#define ACPI_LAPIC_FLAG_ONLINE_CAP`
+  - `ACPI_GAS_SPACE_MEMORY` (macro, line 47) `#define ACPI_GAS_SPACE_MEMORY`
+  - `ACPI_GAS_SPACE_IO` (macro, line 48) `#define ACPI_GAS_SPACE_IO`
+  - `ACPI_FADT_RESET_REG_SUP` (macro, line 49) `#define ACPI_FADT_RESET_REG_SUP`
+  - `ACPI_FADT_HW_REDUCED` (macro, line 50) `#define ACPI_FADT_HW_REDUCED`
+  - `ACPI_BOOT_ARCH_8042` (macro, line 51) `#define ACPI_BOOT_ARCH_8042`
+  - `ACPI_PM1_SLP_TYP_SHIFT` (macro, line 53) `#define ACPI_PM1_SLP_TYP_SHIFT`
+  - `ACPI_PM1_SLP_TYP_MASK` (macro, line 54) `#define ACPI_PM1_SLP_TYP_MASK`
+  - `ACPI_PM1_SLP_EN` (macro, line 55) `#define ACPI_PM1_SLP_EN`
+  - `ACPI_PM1_SCI_EN` (macro, line 56) `#define ACPI_PM1_SCI_EN`
+- Imported by: `headers/acpi_hw.h`, `kernel/acpi.c`, `kernel/acpi_hw.c`, `tests/test_acpi.c`
+
+## headers/acpi_hw.h
+- Doc: Docstring: Kernel-side ACPI platform contract (kernel/acpi_hw.c).
+- Layer: utility
+- Language: h
+- Symbols:
+  - `acpi_init` (function, line 19) `int acpi_init(void);`
+  - `acpi_platform` (function, line 20) `const acpi_info_t *acpi_platform(void);`
+  - `acpi_poweroff` (function, line 21) `int acpi_poweroff(void);`
+  - `acpi_reset` (function, line 22) `int acpi_reset(void);`
+  - `acpi_report` (function, line 23) `void acpi_report(void);`
+  - `platform_poweroff` (function, line 24) `void platform_poweroff(void) __attribute__((noreturn));`
+  - `platform_reboot` (function, line 25) `void platform_reboot(void) __attribute__((noreturn));`
+  - `ACPI_HW_H` (macro, line 2) `#define ACPI_HW_H`
+- Depends on: `headers/acpi.h`
+- Imported by: `kernel.c`, `kernel/acpi_hw.c`, `kernel/shell.c`, `smp.c`
+
 ## headers/ap_stub.h
 - Doc: generated from ap_stub.bin - do not edit
 - Layer: testing

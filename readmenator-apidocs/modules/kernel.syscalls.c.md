@@ -403,6 +403,8 @@ void minfo_tick_wake(void *ctx)
 
 *Calls:* [`dlmalloc_usage`](headers.kernel.h.md#dlmalloc_usage), [`minifs_is_mounted`](headers.minifs.h.md#minifs_is_mounted), [`minifs_usage`](headers.minifs.h.md#minifs_usage), [`SANITIZE_RANGE`](headers.sanitize.h.md#sanitize_range), [`sleep_on`](headers.sync.h.md#sleep_on), [`term_clear`](headers.vga_fb.h.md#term_clear)
 
+*Called by:* [`acpi_parse`](kernel.acpi.c.md#acpi_parse)
+
 ---
 
 <a id="doom_frame"></a>

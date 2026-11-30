@@ -3,6 +3,161 @@ Previous: [SYMBOLS_p9.md](SYMBOLS_p9.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `zeroed` | function | `kernel/sched.c:3433` | `* still zeroed (kmemset happens inside idt_init) faults through a * null gate. Handlers for 32/33/44 are safe...` |
+| `SCROLLBACK_ROWS` | macro | `kernel/scrollback.c:12` | `#define SCROLLBACK_ROWS` |
+| `sb_capture_row0` | function | `kernel/scrollback.c:23` | `void sb_capture_row0(void)` |
+| `sb_get_char` | function | `kernel/scrollback.c:41` | `char sb_get_char(int row, int col)` |
+| `sb_get_count` | function | `kernel/scrollback.c:38` | `int sb_get_count(void)` |
+| `sb_get_head` | function | `kernel/scrollback.c:39` | `int sb_get_head(void)` |
+| `sb_init` | function | `kernel/scrollback.c:17` | `void sb_init(void)` |
+| `sb_reset` | function | `kernel/scrollback.c:34` | `void sb_reset(void)` |
+| `vga_scroll` | function | `kernel/scrollback.c:4` | `* Captured lazily from vga_scroll();` |
+| `SBPF_MEM_ALL` | macro | `kernel/seccomp_bpf.c:14` | `#define SBPF_MEM_ALL` |
+| `SBPF_MISC_MASK` | macro | `kernel/seccomp_bpf.c:13` | `#define SBPF_MISC_MASK` |
+| `SBPF_MODE_MASK` | macro | `kernel/seccomp_bpf.c:11` | `#define SBPF_MODE_MASK` |
+| `SBPF_OP_MASK` | macro | `kernel/seccomp_bpf.c:8` | `#define SBPF_OP_MASK` |
+| `SBPF_RVAL_MASK` | macro | `kernel/seccomp_bpf.c:12` | `#define SBPF_RVAL_MASK` |
+| `SBPF_SIZE_MASK` | macro | `kernel/seccomp_bpf.c:10` | `#define SBPF_SIZE_MASK` |
+| `SBPF_SRC_MASK` | macro | `kernel/seccomp_bpf.c:9` | `#define SBPF_SRC_MASK` |
+| `sbpf_action_rank` | function | `kernel/seccomp_bpf.c:194` | `int sbpf_action_rank(unsigned int action)` |
+| `sbpf_check` | function | `kernel/seccomp_bpf.c:69` | `int sbpf_check(const sbpf_insn *prog, unsigned len, unsigned short *scratch)` |
+| `sbpf_load_word` | function | `kernel/seccomp_bpf.c:114` | `static unsigned int sbpf_load_word(const sbpf_data *d, unsigned off)` |
+| `sbpf_opcode_ok` | function | `kernel/seccomp_bpf.c:17` | `static int sbpf_opcode_ok(const sbpf_insn *in)` |
+| `sbpf_run` | function | `kernel/seccomp_bpf.c:120` | `unsigned int sbpf_run(const sbpf_insn *prog, unsigned len, const sbpf_data *d)` |
+| `COM1` | macro | `kernel/serial.c:18` | `#define COM1` |
+| `serial_available` | function | `kernel/serial.c:42` | `int serial_available(void)` |
+| `serial_e_count` | function | `kernel/serial.c:38` | `unsigned long serial_e_count(void)` |
+| `serial_getc` | function | `kernel/serial.c:44` | `int serial_getc(void)` |
+| `serial_init` | function | `kernel/serial.c:20` | `void serial_init(void)` |
+| `serial_putc` | function | `kernel/serial.c:33` | `void serial_putc(char c)` |
+| `serial_puts` | function | `kernel/serial.c:40` | `void serial_puts(const char *s)` |
+| `serial_rx_ready` | function | `kernel/serial.c:31` | `static int serial_rx_ready(void)` |
+| `serial_tx_ready` | function | `kernel/serial.c:30` | `static int serial_tx_ready(void)` |
+| `HTTPD_IO_CHUNK` | macro | `kernel/shell.c:2578` | `#define HTTPD_IO_CHUNK` |
+| `HTTPD_REQ_CAP` | macro | `kernel/shell.c:2577` | `#define HTTPD_REQ_CAP` |
+| `PIPE_HOP_MAX` | macro | `kernel/shell.c:4187` | `#define PIPE_HOP_MAX` |
+| `SHELL_BUILTIN_COUNT` | macro | `kernel/shell.c:234` | `#define SHELL_BUILTIN_COUNT` |
+| `SHELL_CVM_INTERP` | macro | `kernel/shell.c:55` | `#define SHELL_CVM_INTERP` |
+| `SHELL_HIST_MAX` | macro | `kernel/shell.c:100` | `#define SHELL_HIST_MAX` |
+| `SHELL_LS_CAP` | macro | `kernel/shell.c:2835` | `#define SHELL_LS_CAP` |
+| `SHELL_RUN_DIRS` | macro | `kernel/shell.c:74` | `#define SHELL_RUN_DIRS` |
+| `ShellRunDir` | struct | `kernel/shell.c:63` | `` |
+| `VMA` | function | `kernel/shell.c:2222` | `* plus the live VMA (mmap) tree. The walk is bounded (64-deep explicit  * stack, 128 regions prin...` |
+| `XXH_STATIC_LINKING_ONLY` | macro | `kernel/shell.c:27` | `#define XXH_STATIC_LINKING_ONLY` |
+| `code` | function | `kernel/shell.c:1416` | `* the last exit code (130 when interrupted). */ static int shell_wait_fg(int *pids, int n, int ki...` |
+| `context` | function | `kernel/shell.c:1709` | `* ISR context (which corrupts the running program's state) or * nesting a second foreground run inside the wait. */...` |
+| `desktop_flag` | function | `kernel/shell.c:1570` | `static void desktop_flag(const char *name)` |
+| `desktop_flag_on` | function | `kernel/shell.c:1580` | `static int desktop_flag_on(const char *name)` |
+| `desktop_path` | function | `kernel/shell.c:1561` | `static void desktop_path(const char *name, char *dst, unsigned cap)` |
+| `desktop_srv_alive` | function | `kernel/shell.c:1602` | `static int desktop_srv_alive(void)` |
+| `desktop_unflag` | function | `kernel/shell.c:850` | `static void desktop_unflag(const char *name);` |
+| `driver` | function | `kernel/shell.c:3351` | `* stream through the fat: VFS driver ("img:fatpath" per open,      * registered at boot beside me...` |
+| `etrel_path_trusted` | function | `kernel/shell.c:1127` | `static int etrel_path_trusted(const char *full)` |
+| `flows` | function | `kernel/shell.c:1594` | `* and external flows (make wl) set it themselves. */ static void desktop_unflag(const char *name)` |
+| `frame` | function | `kernel/shell.c:3808` | `* not live in this frame (stack discipline, CLAUDE.md). */ struct ps_row *snap = (struct ps_row...` |
+| `gfx_parse_int` | function | `kernel/shell.c:1755` | `static int gfx_parse_int(const char *s, int *out)` |
+| `gfx_read_palette` | function | `kernel/shell.c:1775` | `static void gfx_read_palette(unsigned char pal[768])` |
+| `job_row` | struct | `kernel/shell.c:2093` | `` |
+| `line` | function | `kernel/shell.c:448` | `* to the live line (handled by the caller resetting shell_hist_idx). */ static void shell_hist_na...` |
+| `ps_row` | struct | `kernel/shell.c:3806` | `` |
+| `root` | function | `kernel/shell.c:667` | `* MiniFS root (where the big ELFs live under bare names), * and only the highest-priority non-empty tier is kept. An...` |
+| `shell_cmd_desktop` | function | `kernel/shell.c:1618` | `static void shell_cmd_desktop(int argc, char **argv)` |
+| `shell_cmd_gdb` | function | `kernel/shell.c:2416` | `static void shell_cmd_gdb(int argc, char **argv)` |
+| `shell_cmd_gfx` | function | `kernel/shell.c:1782` | `static void shell_cmd_gfx(int argc, char **argv)` |
+| `shell_cmd_hash` | function | `kernel/shell.c:2459` | `static void shell_cmd_hash(int argc, char **argv)` |
+| `shell_cmd_jobs` | function | `kernel/shell.c:2092` | `static void shell_cmd_jobs(void)` |
+| `shell_cmd_kill` | function | `kernel/shell.c:2166` | `static void shell_cmd_kill(int argc, char **argv)` |
+| `shell_cmd_mem` | function | `kernel/shell.c:2189` | `static void shell_cmd_mem(void)` |
+| `shell_cmd_mrun` | function | `kernel/shell.c:1470` | `static void shell_cmd_mrun(int argc, char **argv)` |
+| `shell_cmd_poweroff` | function | `kernel/shell.c:1033` | `static void shell_cmd_poweroff(void)` |
+| `shell_cmd_reboot` | function | `kernel/shell.c:1040` | `static void shell_cmd_reboot(void)` |
+| `shell_cmd_wait` | function | `kernel/shell.c:2131` | `static void shell_cmd_wait(int argc, char **argv)` |
+| `shell_cmd_wm` | function | `kernel/shell.c:1934` | `static void shell_cmd_wm(int argc, char **argv)` |
+| `shell_complete_minifs_arg` | function | `kernel/shell.c:273` | `static void shell_complete_minifs_arg(const char *word, unsigned long wlen,                      ...` |
+| `shell_complete_replace` | function | `kernel/shell.c:252` | `static void shell_complete_replace(char *buf, int size, int *pos,                                ...` |
+| `shell_complete_tier` | function | `kernel/shell.c:240` | `static int shell_complete_tier(const char *nm)` |
+| `shell_cross_cat` | function | `kernel/shell.c:2877` | `static void shell_cross_cat(const char *drv, const char *imgarg,                             cons...` |
+| `shell_cross_ls` | function | `kernel/shell.c:2836` | `static void shell_cross_ls(const char *drv, const char *imgarg,                            const ...` |
+| `shell_exec_builtin` | function | `kernel/shell.c:2919` | `void shell_exec_builtin(int argc, char **argv)` |
+| `shell_file_is_real` | function | `kernel/shell.c:1073` | `static int shell_file_is_real(const char *resolved)` |
+| `shell_focus_park` | function | `kernel/shell.c:118` | `void shell_focus_park(void)` |
+| `shell_focus_restore` | function | `kernel/shell.c:123` | `void shell_focus_restore(void)` |
+| `shell_has_child` | function | `kernel/shell.c:2121` | `static int shell_has_child(int pid)` |
+| `shell_hist_newest_match` | function | `kernel/shell.c:431` | `static int shell_hist_newest_match(const char *prefix, unsigned long plen)` |
+| `shell_hist_show` | function | `kernel/shell.c:348` | `static void shell_hist_show(char *buf, int size, int *pos, const char *text)` |
+| `shell_httpd_one` | function | `kernel/shell.c:2584` | `static void shell_httpd_one(int child, const char *root)` |
+| `shell_httpd_serve` | function | `kernel/shell.c:2669` | `static void shell_httpd_serve(unsigned short port, const char *root,         int max_conn)` |
+| `shell_is_pipe_tok` | function | `kernel/shell.c:4189` | `static int shell_is_pipe_tok(const char *a)` |
+| `shell_line_backspace` | function | `kernel/shell.c:392` | `static void shell_line_backspace(char *buf, int size, int *pos)` |
+| `shell_line_delete` | function | `kernel/shell.c:400` | `static void shell_line_delete(char *buf, int size, int *pos)` |
+| `shell_line_insert` | function | `kernel/shell.c:383` | `static void shell_line_insert(char *buf, int size, int *pos, char c)` |
+| `shell_line_kill_front` | function | `kernel/shell.c:407` | `static void shell_line_kill_front(char *buf, int size, int *pos)` |
+| `shell_line_kill_tail` | function | `kernel/shell.c:414` | `static void shell_line_kill_tail(char *buf, int size, int *pos)` |
+| `shell_line_kill_word` | function | `kernel/shell.c:419` | `static void shell_line_kill_word(char *buf, int size, int *pos)` |
+| `shell_line_repaint` | function | `kernel/shell.c:370` | `static void shell_line_repaint(char *buf, int size, int pos)` |
+| `shell_load` | function | `kernel/shell.c:968` | `static int shell_load(const char *fname, char *progname_out, void **entry_out)` |
+| `shell_name_base` | function | `kernel/shell.c:215` | `static const char *shell_name_base(const char *path)` |
+| `shell_parse` | function | `kernel/shell.c:828` | `int shell_parse(char *line, char **argv, int max_args)` |
+| `shell_parse_long` | function | `kernel/shell.c:2380` | `int shell_parse_long(const char *s, long *out)` |
+| `shell_parse_pid` | function | `kernel/shell.c:2401` | `int shell_parse_pid(const char *s, int min_pid, int *out)` |
+| `shell_parse_u64` | function | `kernel/shell.c:2364` | `static int shell_parse_u64(const char *s, unsigned long *out)` |
+| `shell_parse_vol` | function | `kernel/shell.c:160` | `static int shell_parse_vol(const char *s, unsigned *out)` |
+| `shell_prompt` | function | `kernel/shell.c:150` | `static void shell_prompt(void)` |
+| `shell_queue_launch` | function | `kernel/shell.c:89` | `void shell_queue_launch(const char *cmd)` |
+| `shell_read_elf_bytes` | function | `kernel/shell.c:1350` | `static int shell_read_elf_bytes(const char *name, unsigned char **out,                           ...` |
+| `shell_readline` | function | `kernel/shell.c:340` | `static void shell_readline(void)` |
+| `shell_readline_active` | function | `kernel/shell.c:117` | `int shell_readline_active(void)` |
+| `shell_readline_buf` | function | `kernel/shell.c:186` | `void shell_readline_buf(char *buf, int size)` |
+| `shell_readline_hist` | function | `kernel/shell.c:493` | `static void shell_readline_hist(char *buf, int size)` |
+| `shell_resolve_arg` | function | `kernel/shell.c:2478` | `static int shell_resolve_arg(const char *cmd, const char *arg,                              const...` |
+| `shell_resolve_run` | function | `kernel/shell.c:1085` | `static int shell_resolve_run(const char *name, char *out, unsigned cap)` |
+| `shell_run` | function | `kernel/shell.c:896` | `void shell_run(void)` |
+| `shell_run_any` | function | `kernel/shell.c:1682` | `int shell_run_any(const char *name, int argc, char **argv)` |
+| `shell_run_bg` | function | `kernel/shell.c:1518` | `static void shell_run_bg(const char *name, int argc, char **argv)` |
+| `shell_run_cvm` | function | `kernel/shell.c:1270` | `static int shell_run_cvm(const char *full, int argc, char **argv)` |
+| `shell_run_dir_for` | function | `kernel/shell.c:1055` | `static const ShellRunDir *shell_run_dir_for(const char *name)` |
+| `shell_run_elf_buf_path` | function | `kernel/shell.c:1167` | `static int shell_run_elf_buf_path(const char *data, unsigned size, int argc,                     ...` |
+| `shell_run_elf_file` | function | `kernel/shell.c:1200` | `static int shell_run_elf_file(const char *full, int argc, char **argv)` |
+| `shell_run_elf_minifs` | function | `kernel/shell.c:1213` | `static int shell_run_elf_minifs(const char *name, int argc, char **argv)` |
+| `shell_run_file` | function | `kernel/shell.c:1306` | `static int shell_run_file(const char *name, int argc, char **argv)` |
+| `shell_run_init` | function | `kernel/shell.c:857` | `static void shell_run_init(void)` |
+| `shell_run_pipeline` | function | `kernel/shell.c:153` | `static int shell_run_pipeline(char **argv, int argc, const char *redir_path, int redir_append, int redirected);` |
+| `shell_run_stage` | function | `kernel/shell.c:4228` | `static char *shell_run_stage(char **sargv, int sargc,         const char *input, unsigned long in...` |
+| `stdout` | function | `kernel/shell.c:4177` | `* the pipe exactly like stdout (`2>` is an alias of `>`). * Per-stage `exit code:` lines report to the console...` |
+| `terminal` | function | `kernel/shell.c:2994` | `* sequence clears serial consoles and is swallowed without * garbage by the framebuffer terminal (vedit pattern). */...` |
+| `text` | function | `kernel/shell.c:596` | `* swallowed the sequence as plain text ("5~" in the * line) and the history was unreachable from the * prompt. */...` |
+| `this` | function | `kernel/shell.c:1548` | `* boot into the tiled Wayland desktop: every NK app started after * this (paint, vedit, file, nuklear, doomedit...` |
+| `to` | function | `kernel/shell.c:2295` | `* actually trap to (brk/mmap/munmap/mprotect) and says so up front. */ static void shell_cmd_trac...` |
+| `tree` | function | `kernel/shell.c:2079` | `* tree (mmap-heavy jobs stay best-effort), legacy blocking `run` ignores  * Ctrl+C (it never poll...` |
+| `window` | function | `kernel/shell.c:1343` | `* window (proc_spawn_elf) and waits for all of them. The 100 Hz timer * preempts the BSP across the READY set, so...` |
+| `spawn_backup` | function | `kernel/spawn.c:11` | `int spawn_backup(spawn_ctx_t *ctx)` |
+| `spawn_copy_argv` | function | `kernel/spawn.c:99` | `char **spawn_copy_argv(int argc, const char **uargv)` |
+| `spawn_execute` | function | `kernel/spawn.c:268` | `int spawn_execute(const char *resolved, const char *redirect,                   unsigned char *da...` |
+| `spawn_free_argv` | function | `kernel/spawn.c:87` | `void spawn_free_argv(char **kargv, int argc)` |
+| `spawn_load_image` | function | `kernel/spawn.c:161` | `unsigned char *spawn_load_image(const char *resolved, unsigned *size_out)` |
+| `spawn_restore` | function | `kernel/spawn.c:38` | `void spawn_restore(spawn_ctx_t *ctx)` |
+| `spawn_run_exec` | function | `kernel/spawn.c:222` | `static int spawn_run_exec(const char *resolved, const char *redirect,                            ...` |
+| `spawn_run_rel` | function | `kernel/spawn.c:196` | `static int spawn_run_rel(const char *resolved, const char *redirect,                          uns...` |
+| `spawn_validate_argv` | function | `kernel/spawn.c:143` | `int spawn_validate_argv(int argc, const char **uargv)` |
+| `NO_LOOP_IDIOM` | macro | `kernel/string.c:68` | `#define NO_LOOP_IDIOM` |
+| `katol` | function | `kernel/string.c:120` | `long katol(const char *s)` |
+| `kmemcmp` | function | `kernel/string.c:86` | `int kmemcmp(const void *a, const void *b, unsigned long n)` |
+| `kmemcpy` | function | `kernel/string.c:73` | `NO_LOOP_IDIOM void *kmemcpy(void *dst, const void *src, unsigned long n)` |
+| `kmemmove` | function | `kernel/string.c:92` | `NO_LOOP_IDIOM void *kmemmove(void *dst, const void *src, unsigned long n)` |
+| `kmemset` | function | `kernel/string.c:80` | `NO_LOOP_IDIOM void *kmemset(void *dst, int c, unsigned long n)` |
+| `kstrchr` | function | `kernel/string.c:53` | `char *kstrchr(const char *s, int c)` |
+| `kstrcmp` | function | `kernel/string.c:43` | `int kstrcmp(const char *a, const char *b)` |
+| `kstrcpy` | function | `kernel/string.c:23` | `char *kstrcpy(char *dst, const char *src)` |
+| `kstrlen` | function | `kernel/string.c:17` | `unsigned long kstrlen(const char *s)` |
+| `kstrncat` | function | `kernel/string.c:35` | `char *kstrncat(char *dst, const char *src, unsigned long n)` |
+| `kstrncmp` | function | `kernel/string.c:48` | `int kstrncmp(const char *a, const char *b, unsigned long n)` |
+| `kstrncpy` | function | `kernel/string.c:29` | `char *kstrncpy(char *dst, const char *src, unsigned long n)` |
+| `kstrstr` | function | `kernel/string.c:58` | `char *kstrstr(const char *hay, const char *ndl)` |
+| `memcmp` | function | `kernel/string.c:116` | `int memcmp(const void *a, const void *b, unsigned long n)` |
+| `memcpy` | function | `kernel/string.c:104` | `void *memcpy(void *dst, const void *src, unsigned long n)` |
+| `memmove` | function | `kernel/string.c:108` | `void *memmove(void *dst, const void *src, unsigned long n)` |
+| `memset` | function | `kernel/string.c:112` | `void *memset(void *dst, int c, unsigned long n)` |
+| `k_register_process` | function | `kernel/symtab.c:57` | `void k_register_process(const char *name, void *proc_entry)` |
 | `k_register_program` | function | `kernel/symtab.c:49` | `void k_register_program(const char *name, prog_entry_t entry)` |
 | `k_register_symbol` | function | `kernel/symtab.c:10` | `void k_register_symbol(const char *name, void *addr)` |
 | `k_spawn` | function | `kernel/symtab.c:65` | `int k_spawn(const char *name, int argc, char **argv)` |
@@ -341,160 +496,5 @@ Previous: [SYMBOLS_p9.md](SYMBOLS_p9.md)
 | `ktime_us` | function | `kernel/time.c:41` | `unsigned long ktime_us(void)` |
 | `CURSOR_TIP_X` | macro | `kernel/vga_cursor.c:28` | `#define CURSOR_TIP_X` |
 | `CURSOR_TIP_Y` | macro | `kernel/vga_cursor.c:29` | `#define CURSOR_TIP_Y` |
-| `cursor_draw` | function | `kernel/vga_cursor.c:68` | `static void cursor_draw(int mx, int my)` |
-| `cursor_erase` | function | `kernel/vga_cursor.c:133` | `void cursor_erase(void)` |
-| `cursor_has_set_neighbour` | function | `kernel/vga_cursor.c:57` | `static int cursor_has_set_neighbour(int i, int j)` |
-| `cursor_invalidate` | function | `kernel/vga_cursor.c:141` | `void cursor_invalidate(void)` |
-| `cursor_is_set` | function | `kernel/vga_cursor.c:50` | `static int cursor_is_set(int i, int j)` |
-| `cursor_move` | function | `kernel/vga_cursor.c:116` | `void cursor_move(int mx, int my)` |
-| `cursor_note_repaint` | function | `kernel/vga_cursor.c:147` | `void cursor_note_repaint(int x0, int y0, int w, int h)` |
-| `cursor_over` | function | `kernel/vga_cursor.c:96` | `int cursor_over(int x0, int y0, int w, int h)` |
-| `cursor_place` | function | `kernel/vga_cursor.c:106` | `void cursor_place(int mx, int my)` |
-| `cursor_restore` | function | `kernel/vga_cursor.c:81` | `static void cursor_restore(int mx, int my)` |
-| `cursor_save_bg` | function | `kernel/vga_cursor.c:40` | `static void cursor_save_bg(int mx, int my)` |
-| `DOCK_GLOW_PAD` | macro | `kernel/vga_fb.c:2326` | `#define DOCK_GLOW_PAD` |
-| `FBT` | macro | `kernel/vga_fb.c:153` | `#define FBT` |
-| `FB_OFFSET` | macro | `kernel/vga_fb.c:1775` | `#define FB_OFFSET(x,y)` |
-| `GFX_CURSOR_FOLLOW_TICKS` | macro | `kernel/vga_fb.c:633` | `#define GFX_CURSOR_FOLLOW_TICKS` |
-| `GFX_CURSOR_IDLE_TICKS` | macro | `kernel/vga_fb.c:627` | `#define GFX_CURSOR_IDLE_TICKS` |
-| `GFX_KEEP_BYTES` | macro | `kernel/vga_fb.c:601` | `#define GFX_KEEP_BYTES` |
-| `GFX_PROG_LEN` | macro | `kernel/vga_fb.c:685` | `#define GFX_PROG_LEN` |
-| `GFX_SRC_IDX` | macro | `kernel/vga_fb.c:599` | `#define GFX_SRC_IDX` |
-| `GFX_SRC_RGB` | macro | `kernel/vga_fb.c:600` | `#define GFX_SRC_RGB` |
-| `JELLY_BLOCK` | macro | `kernel/vga_fb.c:3648` | `#define JELLY_BLOCK` |
-| `JELLY_ROW_MAX` | macro | `kernel/vga_fb.c:3650` | `#define JELLY_ROW_MAX` |
-| `JELLY_SUBSTEPS` | macro | `kernel/vga_fb.c:3649` | `#define JELLY_SUBSTEPS` |
-| `LG_LINE` | macro | `kernel/vga_fb.c:312` | `#define LG_LINE(a)` |
-| `PROFILE_MARGIN` | macro | `kernel/vga_fb.c:2329` | `#define PROFILE_MARGIN` |
-| `PROFILE_PAD` | macro | `kernel/vga_fb.c:2327` | `#define PROFILE_PAD` |
-| `PROFILE_RING` | macro | `kernel/vga_fb.c:2328` | `#define PROFILE_RING` |
-| `PROFILE_TEXT_COLS` | macro | `kernel/vga_fb.c:2330` | `#define PROFILE_TEXT_COLS` |
-| `TB_GFX_TITLE_MAX` | macro | `kernel/vga_fb.c:3118` | `#define TB_GFX_TITLE_MAX` |
-| `TEXT_BG_NONE` | macro | `kernel/vga_fb.c:2166` | `#define TEXT_BG_NONE` |
-| `WIN_DEF_COLS` | macro | `kernel/vga_fb.c:1018` | `#define WIN_DEF_COLS` |
-| `WIN_DEF_ROWS` | macro | `kernel/vga_fb.c:1019` | `#define WIN_DEF_ROWS` |
-| `WIN_DEF_X` | macro | `kernel/vga_fb.c:1020` | `#define WIN_DEF_X` |
-| `WIN_DEF_Y` | macro | `kernel/vga_fb.c:1021` | `#define WIN_DEF_Y` |
-| `WM_ELINE_SZ` | macro | `kernel/vga_fb.c:1051` | `#define WM_ELINE_SZ` |
-| `WM_MAX_TERMS` | macro | `kernel/vga_fb.c:1049` | `#define WM_MAX_TERMS` |
-| `act_nrows` | function | `kernel/vga_fb.c:387` | `static int act_nrows(void)` |
-| `alone` | function | `kernel/vga_fb.c:1487` | `* window alone (an unfocused graphics window minimizes to the taskbar,  * exactly like the hidden...` |
-| `app` | function | `kernel/vga_fb.c:1278` | `* a gfx child spawned from another gfx app (file -> vedit) keeps the * terminal focused, so its keys and wheel keep...` |
-| `blur_reserve` | function | `kernel/vga_fb.c:2260` | `static void blur_reserve(void)` |
-| `blur_usable` | function | `kernel/vga_fb.c:2278` | `static int blur_usable(int w, int h)` |
-| `buffer` | function | `kernel/vga_fb.c:3473` | `* owns the buffer (indices reset, render reads an empty ring). */ void term_clear(void)` |
-| `chrome_blur_counts` | function | `kernel/vga_fb.c:2252` | `void chrome_blur_counts(int *active, unsigned long *panels)` |
-| `chrome_color` | function | `kernel/vga_fb.c:2333` | `static unsigned long chrome_color(unsigned idx)` |
-| `chrome_corner_origin` | function | `kernel/vga_fb.c:2412` | `static void chrome_corner_origin(const chrome_win_t *c, int k, int *ox, int *oy)` |
-| `chrome_disc` | function | `kernel/vga_fb.c:2626` | `static void chrome_disc(int cx2, int cy2, int r2, unsigned long color, int alpha)` |
-| `chrome_frost_begin` | function | `kernel/vga_fb.c:2300` | `static const unsigned int *chrome_frost_begin(int x, int y, int w, int h)` |
-| `chrome_frost_buffer` | function | `kernel/vga_fb.c:2287` | `static void chrome_frost_buffer(unsigned int *px, int w, int h)` |
-| `chrome_frost_end` | function | `kernel/vga_fb.c:2318` | `static void chrome_frost_end(const unsigned int *frost)` |
-| `chrome_glass` | function | `kernel/vga_fb.c:2588` | `static void chrome_glass(int x, int y, int w, int h)` |
-| `chrome_glow` | function | `kernel/vga_fb.c:2664` | `static void chrome_glow(int x, int y, int w, int h)` |
-| `chrome_panel_coverage` | function | `kernel/vga_fb.c:2574` | `static int chrome_panel_coverage(int xx, int yy, int x, int y, int w, int h)` |
-| `chrome_profile_card` | function | `kernel/vga_fb.c:2684` | `static void chrome_profile_card(void)` |
-| `chrome_term_fill` | function | `kernel/vga_fb.c:2558` | `static int chrome_term_fill(void)` |
-| `chrome_tint_capture` | function | `kernel/vga_fb.c:2511` | `static void chrome_tint_capture(int idx, int x, int y, int w, int h)` |
-| `chrome_tint_live` | function | `kernel/vga_fb.c:2544` | `static const chrome_tint_t *chrome_tint_live(void)` |
-| `chrome_tint_t` | struct | `kernel/vga_fb.c:436` | `` |
-| `chrome_title_strip` | function | `kernel/vga_fb.c:2373` | `static int chrome_title_strip(int x, int y, int w, int focused)` |
-| `chrome_traffic_lights` | function | `kernel/vga_fb.c:2648` | `static int chrome_traffic_lights(int bx, int by)` |
-| `chrome_win_capture` | function | `kernel/vga_fb.c:2431` | `static void chrome_win_capture(int idx, int x, int y, int w, int h)` |
-| `chrome_win_cut` | function | `kernel/vga_fb.c:2461` | `static void chrome_win_cut(const chrome_win_t *c, int k)` |
-| `chrome_win_live` | function | `kernel/vga_fb.c:2482` | `static chrome_win_t *chrome_win_live(void)` |
-| `chrome_win_rect` | function | `kernel/vga_fb.c:2400` | `static int chrome_win_rect(int id, int *x, int *y, int *w, int *h)` |
-| `chrome_win_recut_bottom` | function | `kernel/vga_fb.c:2497` | `static void chrome_win_recut_bottom(int corner)` |
-| `chrome_win_t` | struct | `kernel/vga_fb.c:2389` | `` |
-| `chrome_wins_reset` | function | `kernel/vga_fb.c:2420` | `static void chrome_wins_reset(void)` |
-| `ci_eq` | function | `kernel/vga_fb.c:724` | `static int ci_eq(const char *a, const char *b)` |
-| `command` | function | `kernel/vga_fb.c:5185` | `* its launch command (config-driven, covers apps that never set a window * title);` |
-| `compositions` | function | `kernel/vga_fb.c:141` | `* compositions (an ISR tick composing inside a syscall composition) draw * into the same shadow and leave the...` |
-| `content` | function | `kernel/vga_fb.c:1352` | `* windows would share content (same prompt/output on both) and a park  * would alias src == dst. ...` |
-| `coordinates` | function | `kernel/vga_fb.c:864` | `* windows keep the exact historical coordinates (including outside the * window);` |
-| `desktop_shortcuts_draw` | function | `kernel/vga_fb.c:5072` | `void desktop_shortcuts_draw(void)` |
-| `desktop_shortcuts_hit_test` | function | `kernel/vga_fb.c:5211` | `const char *desktop_shortcuts_hit_test(int mx, int my)` |
-| `desktop_shortcuts_load` | function | `kernel/vga_fb.c:4747` | `void desktop_shortcuts_load(void)` |
-| `directly` | function | `kernel/vga_fb.c:2802` | `* RGB sources pack directly (quantized to the wallpaper cube in 8-bit). */ static void gfx_scale_...` |
-| `disp_clamp` | function | `kernel/vga_fb.c:398` | `static void disp_clamp(void)` |
-| `dock_bounce_counts` | function | `kernel/vga_fb.c:4869` | `void dock_bounce_counts(unsigned long *kicks, unsigned long *paints)` |
-| `dock_bounce_elapsed` | function | `kernel/vga_fb.c:4885` | `static unsigned long dock_bounce_elapsed(void)` |
-| `dock_bounce_live` | function | `kernel/vga_fb.c:4893` | `static int dock_bounce_live(void)` |
-| `dock_click_count` | function | `kernel/vga_fb.c:4879` | `void dock_click_count(unsigned long *edges)` |
-| `dock_hover_index` | function | `kernel/vga_fb.c:4842` | `static int dock_hover_index(int mx, int my)` |
-| `dock_icon_size` | function | `kernel/vga_fb.c:4982` | `static int dock_icon_size(int i, int level)` |
-| `dock_label_px` | function | `kernel/vga_fb.c:4713` | `static int dock_label_px(const struct desktop_shortcut *sc)` |
-| `dock_mag_counts` | function | `kernel/vga_fb.c:5004` | `void dock_mag_counts(int *level, unsigned long *paints)` |
-| `dock_mag_dirty` | function | `kernel/vga_fb.c:4993` | `static int dock_mag_dirty(void)` |
-| `dock_mag_level` | function | `kernel/vga_fb.c:4961` | `static int dock_mag_level(void)` |
-| `dock_mag_track` | function | `kernel/vga_fb.c:4970` | `static void dock_mag_track(int hover, int mx)` |
-| `dock_paint_backing` | function | `kernel/vga_fb.c:5065` | `static void dock_paint_backing(int x0, int y0, int dock_w, int dock_h, int with_shadow)` |
-| `dock_paint_hover` | function | `kernel/vga_fb.c:5158` | `static void dock_paint_hover(int hover)` |
-| `dock_paint_icon` | function | `kernel/vga_fb.c:5012` | `static void dock_paint_icon(int i, int hover, int size)` |
-| `dock_paint_icons` | function | `kernel/vga_fb.c:5045` | `static void dock_paint_icons(int hover)` |
-| `dock_pending_active` | function | `kernel/vga_fb.c:4943` | `int dock_pending_active(void)` |
-| `draw_scrollbar` | function | `kernel/vga_fb.c:3376` | `static void draw_scrollbar(void)` |
-| `draw_speaker_icon` | function | `kernel/vga_fb.c:3151` | `static void draw_speaker_icon(int x, int y, uint8_t color)` |
-| `draw_title_win` | function | `kernel/vga_fb.c:3087` | `static void draw_title_win(int idx, int focused)` |
-| `escapes` | function | `kernel/vga_fb.c:3542` | `* swallowing them here keeps the escapes (which the serial side needs)      * from printing as li...` |
-| `fb_bytes_per_pixel` | function | `kernel/vga_fb.c:125` | `int fb_bytes_per_pixel(void)` |
-| `fb_compose_begin` | function | `kernel/vga_fb.c:235` | `static int fb_compose_begin(void)` |
-| `fb_compose_end` | function | `kernel/vga_fb.c:248` | `static void fb_compose_end(int owner)` |
-| `fb_copy_bytes` | function | `kernel/vga_fb.c:159` | `static void fb_copy_bytes(volatile void *dst, const volatile void *src, unsigned long n)` |
-| `fb_fill_run` | function | `kernel/vga_fb.c:1970` | `static void fb_fill_run(int x, int y, int n, unsigned long px)` |
-| `fb_fill_u32` | function | `kernel/vga_fb.c:177` | `static void fb_fill_u32(volatile void *dst, unsigned int v, unsigned long n)` |
-| `fb_frame_bytes` | function | `kernel/vga_fb.c:191` | `static unsigned long fb_frame_bytes(void)` |
-| `fb_glyph` | function | `kernel/vga_fb.c:2058` | `static const uint8_t *fb_glyph(unsigned char c)` |
-| `fb_pack_idx` | function | `kernel/vga_fb.c:1853` | `static unsigned long fb_pack_idx(unsigned idx)` |
-| `fb_present_shadow` | function | `kernel/vga_fb.c:221` | `static void fb_present_shadow(void)` |
-| `fb_read_packed` | function | `kernel/vga_fb.c:1889` | `unsigned long fb_read_packed(int x, int y)` |
-| `fb_read_row_packed` | function | `kernel/vga_fb.c:1948` | `void fb_read_row_packed(int x, int y, unsigned int *dst, int n)` |
-| `fb_shadow_ready` | function | `kernel/vga_fb.c:197` | `static int fb_shadow_ready(void)` |
-| `fb_write_packed` | function | `kernel/vga_fb.c:1869` | `void fb_write_packed(int x, int y, unsigned long rgb)` |
-| `fb_write_row_packed` | function | `kernel/vga_fb.c:1918` | `void fb_write_row_packed(int x, int y, const unsigned int *src, int n)` |
-| `first` | function | `kernel/vga_fb.c:514` | `* screen ever showing it whole first (the old flash-then-melt). */ static unsigned int *fx_start_...` |
-| `flag` | function | `kernel/vga_fb.c:608` | `* is the minimized flag (the program keeps running, nothing composites);` |
-| `from` | function | `kernel/vga_fb.c:4119` | `* leaving returns to the view it came from (floating or tiled). Returns  * 0 on success, -1 witho...` |
-| `fx_plan_burn` | function | `kernel/vga_fb.c:496` | `static void fx_plan_burn(int x, int y, int w, int h)` |
-| `fx_plan_genie` | function | `kernel/vga_fb.c:502` | `static void fx_plan_genie(int x, int y, int w, int h, int tx, int ty, int reverse)` |
-| `gfx_animate` | function | `kernel/vga_fb.c:4021` | `static void gfx_animate(const wm_gfxview_rect_t *from, const wm_gfxview_rect_t *to,              ...` |
-| `gfx_compose` | function | `kernel/vga_fb.c:2940` | `static void gfx_compose(const volatile uint8_t *src, int kind, int sw, int sh,                   ...` |
-| `gfx_covers_screen` | function | `kernel/vga_fb.c:656` | `static int gfx_covers_screen(void)` |
-| `gfx_cursor_follow_idle` | function | `kernel/vga_fb.c:3024` | `static void gfx_cursor_follow_idle(void)` |
-| `gfx_drop_focus` | function | `kernel/vga_fb.c:4108` | `static void gfx_drop_focus(int source)` |
-| `gfx_float_frame` | function | `kernel/vga_fb.c:834` | `static int gfx_float_frame(wm_gfxview_rect_t *out)` |
-| `gfx_keep_save` | function | `kernel/vga_fb.c:662` | `static void gfx_keep_save(const volatile uint8_t *src, int kind, int sw, int sh)` |
-| `gfx_letterbox` | function | `kernel/vga_fb.c:2907` | `static void gfx_letterbox(const wm_gfxview_t *v)` |
-| `gfx_present` | function | `kernel/vga_fb.c:3008` | `static void gfx_present(const volatile uint8_t *bb, int kind, int sw, int sh)` |
-| `gfx_prog_icon` | function | `kernel/vga_fb.c:737` | `static const uint8_t *gfx_prog_icon(void)` |
-| `gfx_snap` | function | `kernel/vga_fb.c:4274` | `static void gfx_snap(int zone)` |
-| `gfx_task_icon` | function | `kernel/vga_fb.c:5190` | `static const uint8_t *gfx_task_icon(void)` |
-| `gfx_taskbar_rect` | function | `kernel/vga_fb.c:4071` | `static void gfx_taskbar_rect(wm_gfxview_rect_t *r)` |
-| `gfx_title` | function | `kernel/vga_fb.c:2926` | `static void gfx_title(const wm_gfxview_t *v)` |
-| `gfx_transition` | function | `kernel/vga_fb.c:1059` | `static void gfx_transition(const wm_gfxview_rect_t *from, int from_titled);` |
-| `gfx_view_cfg` | function | `kernel/vga_fb.c:647` | `static wm_gfxview_config_t gfx_view_cfg(void)` |
-| `gfx_view_for` | function | `kernel/vga_fb.c:808` | `static int gfx_view_for(int sw, int sh, wm_gfxview_t *v)` |
-| `gfx_view_in_rect` | function | `kernel/vga_fb.c:4002` | `static void gfx_view_in_rect(const wm_gfxview_rect_t *r, int titled, wm_gfxview_t *v)` |
-| `gfx_view_publish` | function | `kernel/vga_fb.c:820` | `static void gfx_view_publish(const wm_gfxview_t *v)` |
-| `icon_decode` | function | `kernel/vga_fb.c:4651` | `static const uint8_t *icon_decode(const char *path)` |
-| `icon_embedded` | function | `kernel/vga_fb.c:4631` | `static const uint8_t *icon_embedded(const char *name)` |
-| `icon_embedded_rgba` | function | `kernel/vga_fb.c:4685` | `static const uint8_t *icon_embedded_rgba(const uint8_t *idx)` |
-| `icon_nearest` | function | `kernel/vga_fb.c:4615` | `static int icon_nearest(int r, int g, int b)` |
-| `jelly_advance` | function | `kernel/vga_fb.c:3853` | `static void jelly_advance(void)` |
-| `jelly_arm` | function | `kernel/vga_fb.c:3727` | `static void jelly_arm(void)` |
-| `jelly_begin` | function | `kernel/vga_fb.c:3675` | `static void jelly_begin(int kind, int gx, int gy)` |
-| `jelly_cancel` | function | `kernel/vga_fb.c:3666` | `static void jelly_cancel(void)` |
-| `jelly_kick` | function | `kernel/vga_fb.c:3710` | `static void jelly_kick(int mx, int my)` |
-| `jelly_live` | function | `kernel/vga_fb.c:3719` | `static int jelly_live(void)` |
-| `jelly_present` | function | `kernel/vga_fb.c:3818` | `static void jelly_present(void)` |
-| `jelly_put_row` | function | `kernel/vga_fb.c:3763` | `static void jelly_put_row(int x, int y, const unsigned int *src, int n)` |
-| `jelly_rect` | function | `kernel/vga_fb.c:3687` | `static int jelly_rect(int *x, int *y, int *w, int *h)` |
-| `jelly_shadow_px` | function | `kernel/vga_fb.c:3753` | `static unsigned int jelly_shadow_px(int x, int y)` |
-| `jelly_tick` | function | `kernel/vga_fb.c:3866` | `static void jelly_tick(int held)` |
-| `jelly_try_present` | function | `kernel/vga_fb.c:3842` | `static int jelly_try_present(void)` |
-| `jelly_warp_band` | function | `kernel/vga_fb.c:3785` | `static void jelly_warp_band(void)` |
-| `letterbox` | function | `kernel/vga_fb.c:612` | `* present to repaint chrome plus letterbox (after a desktop redraw or a * view change);` |
-| `lg_alloc` | function | `kernel/vga_fb.c:349` | `static void lg_alloc(void)` |
-| `lg_get` | function | `kernel/vga_fb.c:321` | `static const char *lg_get(int i)` |
 
 Next: [SYMBOLS_p11.md](SYMBOLS_p11.md)

@@ -1,6 +1,40 @@
 # API (page 7 of 21)
 Previous: [API_p6.md](API_p6.md)
 
+## kernel/mm.c
+Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/sched.h`
+- `kheap_ram_top` (function) `kernel/mm.c:19` `static unsigned long kheap_ram_top(void)` -- RAM top from the CMOS extended-memory count (the identity map covers the first gigabyte; nothing else reports the...
+- `kallocator_init` (function) `kernel/mm.c:32` `void kallocator_init(void)` -- Build the heap over [HEAP_BASE, HEAP_BASE + kheap_size): the layout maximum, never past the installed RAM (a smaller...
+- `kmalloc_report_failure` (function) `kernel/mm.c:53` `static void kmalloc_report_failure(unsigned long size)`
+- `kmalloc` (function) `kernel/mm.c:66` `void *kmalloc(unsigned long size)`
+- `kmalloc_page` (function) `kernel/mm.c:81` `void *kmalloc_page(void)` -- One page-aligned heap page (the page-table and user-page allocator's backing). memalign keeps the cost at one page...
+- `kfree` (function) `kernel/mm.c:90` `void kfree(void *ptr)`
+- `kcalloc` (function) `kernel/mm.c:111` `void *kcalloc(unsigned long nmemb, unsigned long size)`
+- `krealloc` (function) `kernel/mm.c:115` `void *krealloc(void *ptr, unsigned long size)`
+- `kmalloc_aligned` (function) `kernel/mm.c:127` `void *kmalloc_aligned(unsigned long size, unsigned long align)` -- Docstring: Aligned allocation with a recoverable raw pointer.
+- `kfree_aligned` (function) `kernel/mm.c:143` `void kfree_aligned(void *ptr)` -- Docstring: Release a kmalloc_aligned block.
+
+## kernel/mm/cow.c
+Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/sched.h`, `headers/tlb.h`, `headers/vga_fb.h`
+- `alternative` (function) `kernel/mm/cow.c:20` `* window is one instruction wide and the alternative (no CoW) is * documented, so the trade stands. */ #include...`
+- `cow_slot` (function) `kernel/mm/cow.c:68` `static unsigned long cow_slot(unsigned long phys)`
+- `cow_find` (function) `kernel/mm/cow.c:73` `static int cow_find(unsigned long phys)` -- unsigned long phys; int ref; } cow_entry_t; static cow_entry_t *cow_tab; static unsigned long cow_live; static...
+- `cow_remove` (function) `kernel/mm/cow.c:85` `static void cow_remove(int idx)` -- Retire entry idx: a tombstone keeps later probe chains intact; an empty * table drops every tombstone at once.
+- `cow_table_ensure` (function) `kernel/mm/cow.c:98` `static void cow_table_ensure(void)` -- Create the table on first use, outside cow_lock (allocation).
+- `cow_rehash` (function) `kernel/mm/cow.c:110` `static void cow_rehash(void)` -- Reinsert the live entries in place when tombstones lengthen the probe chains: lift each live entry out and insert it...
+- `cow_page_shared` (function) `kernel/mm/cow.c:132` `int cow_page_shared(unsigned long phys)` -- Docstring: True when phys is still shared copy-on-write. mprotect consults this before setting a writable bit...
+- `cow_copy_demand` (function) `kernel/mm/cow.c:166` `static void cow_copy_demand(unsigned long pcr3, unsigned long ccr3)` -- Copy the parent's demand-paging reservations (non-present PTEs carrying PTE_DEMAND) into the child: a reserved...
+- `cow_track` (function) `kernel/mm/cow.c:191` `static int cow_track(unsigned long phys)`
+- `private` (function) `kernel/mm/cow.c:217` `* for every present page in a private (non-graphics) slot. Shared * graphics slots are never CoW: the compositor...`
+- `cow_walk` (function) `kernel/mm/cow.c:221` `static void cow_walk(unsigned long cr3, cow_walk_fn fn)`
+- `cow_fork_one` (function) `kernel/mm/cow.c:255` `static void cow_fork_one(unsigned long pcr3, unsigned long va,
+        volatile unsigned long *ppte)`
+- `CPU` (function) `kernel/mm/cow.c:287` `* address space down on every other CPU (tlb_shootdown in do_fork_ex). */
+unsigned long cow_fork_...`
+- `cow_resolve` (function) `kernel/mm/cow.c:356` `int cow_resolve(unsigned long cr3, unsigned long va)` -- Docstring: Resolve a write fault on a CoW page: last sharer gets a permission upgrade, otherwise the faulting window...
+- `cow_release_window` (function) `kernel/mm/cow.c:421` `void cow_release_window(unsigned long cr3)` -- Docstring: Drop one window's CoW shares before its pages are freed: multi-shared pages are unmapped here (phys...
+- `cow_shared` (function) `kernel/mm/cow.c:464` `int cow_shared(void)` -- idx = cow_find(phys); if (idx < 0) continue; if (cow_tab[idx].ref > 1) { cow_tab[idx].ref--; pt[k] = 0; } else {...
+
 ## kernel/mm/paging.c
 Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/msr.h`, `headers/ldso.h`, `headers/minifs.h`, `headers/pcache.h`, `headers/tlb.h`, `headers/vga_fb.h`
 - `mm_page_aligned_alloc` (function) `kernel/mm/paging.c:32` `static unsigned char *mm_page_aligned_alloc(unsigned size,
@@ -286,107 +320,107 @@ Depends on: `headers/sched.h`
 - `serial_getc` (function) `kernel/serial.c:44` `int serial_getc(void)`
 
 ## kernel/shell.c
-Depends on: `headers/drivers/ahci.h`, `headers/drivers/kbd.h`, `headers/drivers/nvme.h`, `headers/drivers/usbblk.h`, `headers/drivers/usbhid.h`, `headers/drivers/virtio_blk.h`, `headers/drivers/virtio_net.h`, `headers/drivers/xhci.h`, `headers/editor.h`, `headers/ext4.h`, `headers/fat32.h`, `headers/httpd.h`, `headers/kernel/console_in.h`, `headers/minifetch.h`, `headers/minifs.h`, `headers/net.h`, `headers/pcache.h`, `headers/pcm2.h`, `headers/pcspk.h`, `headers/percpu_rq.h`, `headers/proc_sec.h`, `headers/rtc.h`, `headers/sb16.h`, `headers/sched.h`, `headers/shell.h`, `headers/smp.h`, `headers/spawn.h`, `headers/tlb.h`, `headers/vga_fb.h`, `headers/wm_layout.h`, `headers/wm_notify.h`, `headers/zip.h`
-- `shell_queue_launch` (function) `kernel/shell.c:88` `void shell_queue_launch(const char *cmd)` -- Queue a desktop-icon command to run after the current user program exits.
-- `shell_readline_active` (function) `kernel/shell.c:116` `int shell_readline_active(void)`
-- `shell_focus_park` (function) `kernel/shell.c:117` `void shell_focus_park(void)`
-- `shell_focus_restore` (function) `kernel/shell.c:122` `void shell_focus_restore(void)`
-- `shell_prompt` (function) `kernel/shell.c:149` `static void shell_prompt(void)`
-- `shell_run_pipeline` (function) `kernel/shell.c:152` `static int shell_run_pipeline(char **argv, int argc, const char *redir_path, int redir_append, int redirected);`
-- `shell_parse_vol` (function) `kernel/shell.c:159` `static int shell_parse_vol(const char *s, unsigned *out)` -- Strict decimal parse for the `vol` builtin: delegates the digit and overflow work to shell_parse_long and clamps the...
-- `shell_readline_buf` (function) `kernel/shell.c:185` `void shell_readline_buf(char *buf, int size)` -- Read one line into buf (at most size-1 chars).
-- `shell_name_base` (function) `kernel/shell.c:214` `static const char *shell_name_base(const char *path)` -- The component of a ramdisk path after the last '/', or the whole path when * there is no '/'.
-- `shell_complete_tier` (function) `kernel/shell.c:239` `static int shell_complete_tier(const char *nm)` -- Runnable tier of a file name for first-word TAB completion: 0=.elf, 1=.cvm, 2=.o, 3=anything else.
-- `shell_complete_replace` (function) `kernel/shell.c:251` `static void shell_complete_replace(char *buf, int size, int *pos,
+Depends on: `headers/acpi_hw.h`, `headers/drivers/ahci.h`, `headers/drivers/kbd.h`, `headers/drivers/nvme.h`, `headers/drivers/usbblk.h`, `headers/drivers/usbhid.h`, `headers/drivers/virtio_blk.h`, `headers/drivers/virtio_net.h`, `headers/drivers/xhci.h`, `headers/editor.h`, `headers/ext4.h`, `headers/fat32.h`, `headers/httpd.h`, `headers/kernel/console_in.h`, `headers/minifetch.h`, `headers/minifs.h`, `headers/net.h`, `headers/pcache.h`, `headers/pcm2.h`, `headers/pcspk.h`, `headers/percpu_rq.h`, `headers/proc_sec.h`, `headers/rtc.h`, `headers/sb16.h`, `headers/sched.h`, `headers/shell.h`, `headers/smp.h`, `headers/spawn.h`, `headers/tlb.h`, `headers/vga_fb.h`, `headers/wm_layout.h`, `headers/wm_notify.h`, `headers/zip.h`
+- `shell_queue_launch` (function) `kernel/shell.c:89` `void shell_queue_launch(const char *cmd)` -- Queue a desktop-icon command to run after the current user program exits.
+- `shell_readline_active` (function) `kernel/shell.c:117` `int shell_readline_active(void)`
+- `shell_focus_park` (function) `kernel/shell.c:118` `void shell_focus_park(void)`
+- `shell_focus_restore` (function) `kernel/shell.c:123` `void shell_focus_restore(void)`
+- `shell_prompt` (function) `kernel/shell.c:150` `static void shell_prompt(void)`
+- `shell_run_pipeline` (function) `kernel/shell.c:153` `static int shell_run_pipeline(char **argv, int argc, const char *redir_path, int redir_append, int redirected);`
+- `shell_parse_vol` (function) `kernel/shell.c:160` `static int shell_parse_vol(const char *s, unsigned *out)` -- Strict decimal parse for the `vol` builtin: delegates the digit and overflow work to shell_parse_long and clamps the...
+- `shell_readline_buf` (function) `kernel/shell.c:186` `void shell_readline_buf(char *buf, int size)` -- Read one line into buf (at most size-1 chars).
+- `shell_name_base` (function) `kernel/shell.c:215` `static const char *shell_name_base(const char *path)` -- The component of a ramdisk path after the last '/', or the whole path when * there is no '/'.
+- `shell_complete_tier` (function) `kernel/shell.c:240` `static int shell_complete_tier(const char *nm)` -- Runnable tier of a file name for first-word TAB completion: 0=.elf, 1=.cvm, 2=.o, 3=anything else.
+- `shell_complete_replace` (function) `kernel/shell.c:252` `static void shell_complete_replace(char *buf, int size, int *pos,
                                ...`
-- `shell_complete_minifs_arg` (function) `kernel/shell.c:272` `static void shell_complete_minifs_arg(const char *word, unsigned long wlen,
+- `shell_complete_minifs_arg` (function) `kernel/shell.c:273` `static void shell_complete_minifs_arg(const char *word, unsigned long wlen,
                      ...` -- Complete an argument word from MiniFS (the ramdisk loop at the call site covers the ramdisk half).
-- `shell_readline` (function) `kernel/shell.c:339` `static void shell_readline(void)`
-- `shell_hist_show` (function) `kernel/shell.c:347` `static void shell_hist_show(char *buf, int size, int *pos, const char *text)` -- Redraw the edit line: erase what is shown, then write `text` into buf and onto the console, leaving the text cursor...
-- `shell_line_repaint` (function) `kernel/shell.c:369` `static void shell_line_repaint(char *buf, int size, int pos)` -- Repaint the edit line after a cursor move or mid-line edit: erase the whole visible line, rewrite buf, then back the...
-- `shell_line_insert` (function) `kernel/shell.c:382` `static void shell_line_insert(char *buf, int size, int *pos, char c)` -- Insert character c into buf at `pos`, shifting the tail right.
-- `shell_line_backspace` (function) `kernel/shell.c:391` `static void shell_line_backspace(char *buf, int size, int *pos)` -- Insert character c into buf at `pos`, shifting the tail right.
-- `shell_line_delete` (function) `kernel/shell.c:399` `static void shell_line_delete(char *buf, int size, int *pos)` -- kmemmove(buf + *pos + 1, buf + *pos, (unsigned long)(len - *pos + 1)); buf[*pos] = c; (*pos)++; } /* Delete the...
-- `shell_line_kill_front` (function) `kernel/shell.c:406` `static void shell_line_kill_front(char *buf, int size, int *pos)` -- int len = (int)kstrlen(buf); if (*pos <= 0) return; kmemmove(buf + *pos - 1, buf + *pos, (unsigned long)(len - *pos...
-- `shell_line_kill_tail` (function) `kernel/shell.c:413` `static void shell_line_kill_tail(char *buf, int size, int *pos)` -- static void shell_line_delete(char *buf, int size, int *pos) { int len = (int)kstrlen(buf); if (*pos >= len) return...
-- `shell_line_kill_word` (function) `kernel/shell.c:418` `static void shell_line_kill_word(char *buf, int size, int *pos)` -- /* Delete from the cursor to the start of the line (Ctrl+U). static void shell_line_kill_front(char *buf, int size...
-- `shell_hist_newest_match` (function) `kernel/shell.c:430` `static int shell_hist_newest_match(const char *prefix, unsigned long plen)` -- Most recent history entry starting with `prefix` (of length plen) that is strictly longer than the prefix, or -1...
-- `line` (function) `kernel/shell.c:447` `* to the live line (handled by the caller resetting shell_hist_idx). */
+- `shell_readline` (function) `kernel/shell.c:340` `static void shell_readline(void)`
+- `shell_hist_show` (function) `kernel/shell.c:348` `static void shell_hist_show(char *buf, int size, int *pos, const char *text)` -- Redraw the edit line: erase what is shown, then write `text` into buf and onto the console, leaving the text cursor...
+- `shell_line_repaint` (function) `kernel/shell.c:370` `static void shell_line_repaint(char *buf, int size, int pos)` -- Repaint the edit line after a cursor move or mid-line edit: erase the whole visible line, rewrite buf, then back the...
+- `shell_line_insert` (function) `kernel/shell.c:383` `static void shell_line_insert(char *buf, int size, int *pos, char c)` -- Insert character c into buf at `pos`, shifting the tail right.
+- `shell_line_backspace` (function) `kernel/shell.c:392` `static void shell_line_backspace(char *buf, int size, int *pos)` -- Insert character c into buf at `pos`, shifting the tail right.
+- `shell_line_delete` (function) `kernel/shell.c:400` `static void shell_line_delete(char *buf, int size, int *pos)` -- kmemmove(buf + *pos + 1, buf + *pos, (unsigned long)(len - *pos + 1)); buf[*pos] = c; (*pos)++; } /* Delete the...
+- `shell_line_kill_front` (function) `kernel/shell.c:407` `static void shell_line_kill_front(char *buf, int size, int *pos)` -- int len = (int)kstrlen(buf); if (*pos <= 0) return; kmemmove(buf + *pos - 1, buf + *pos, (unsigned long)(len - *pos...
+- `shell_line_kill_tail` (function) `kernel/shell.c:414` `static void shell_line_kill_tail(char *buf, int size, int *pos)` -- static void shell_line_delete(char *buf, int size, int *pos) { int len = (int)kstrlen(buf); if (*pos >= len) return...
+- `shell_line_kill_word` (function) `kernel/shell.c:419` `static void shell_line_kill_word(char *buf, int size, int *pos)` -- /* Delete from the cursor to the start of the line (Ctrl+U). static void shell_line_kill_front(char *buf, int size...
+- `shell_hist_newest_match` (function) `kernel/shell.c:431` `static int shell_hist_newest_match(const char *prefix, unsigned long plen)` -- Most recent history entry starting with `prefix` (of length plen) that is strictly longer than the prefix, or -1...
+- `line` (function) `kernel/shell.c:448` `* to the live line (handled by the caller resetting shell_hist_idx). */
 static void shell_hist_na...`
-- `shell_readline_hist` (function) `kernel/shell.c:492` `static void shell_readline_hist(char *buf, int size)` -- Shell prompt readline: like shell_readline_buf plus command history.
-- `text` (function) `kernel/shell.c:595` `* swallowed the sequence as plain text ("5~" in the * line) and the history was unreachable from the * prompt. */...`
-- `root` (function) `kernel/shell.c:666` `* MiniFS root (where the big ELFs live under bare names), * and only the highest-priority non-empty tier is kept. An...`
-- `shell_parse` (function) `kernel/shell.c:827` `int shell_parse(char *line, char **argv, int max_args)`
-- `desktop_unflag` (function) `kernel/shell.c:849` `static void desktop_unflag(const char *name);`
-- `shell_run_init` (function) `kernel/shell.c:856` `static void shell_run_init(void)` -- Startup commands from etc/init: one shell command per line, `#` comments and blank lines skipped.
-- `shell_run` (function) `kernel/shell.c:895` `void shell_run(void)`
-- `shell_load` (function) `kernel/shell.c:967` `static int shell_load(const char *fname, char *progname_out, void **entry_out)`
-- `outw_port` (function) `kernel/shell.c:1030` `static inline void outw_port(unsigned short port, unsigned short val)`
-- `shell_cmd_poweroff` (function) `kernel/shell.c:1036` `static void shell_cmd_poweroff(void)`
-- `shell_run_dir_for` (function) `kernel/shell.c:1052` `static const ShellRunDir *shell_run_dir_for(const char *name)` -- The toolchain directory that owns `name`, chosen by suffix.
-- `shell_file_is_real` (function) `kernel/shell.c:1070` `static int shell_file_is_real(const char *resolved)` -- Is `resolved` (already normalised against the cwd) a real ramdisk file?
-- `shell_resolve_run` (function) `kernel/shell.c:1082` `static int shell_resolve_run(const char *name, char *out, unsigned cap)` -- Resolve `name` to a full ramdisk path suitable for running.
-- `etrel_path_trusted` (function) `kernel/shell.c:1124` `static int etrel_path_trusted(const char *full)` -- ET_REL trust gate (boyscout fix for ring-0 .o without validation): relocatables execute as kernel extensions, so...
-- `shell_run_elf_buf_path` (function) `kernel/shell.c:1164` `static int shell_run_elf_buf_path(const char *data, unsigned size, int argc,
+- `shell_readline_hist` (function) `kernel/shell.c:493` `static void shell_readline_hist(char *buf, int size)` -- Shell prompt readline: like shell_readline_buf plus command history.
+- `text` (function) `kernel/shell.c:596` `* swallowed the sequence as plain text ("5~" in the * line) and the history was unreachable from the * prompt. */...`
+- `root` (function) `kernel/shell.c:667` `* MiniFS root (where the big ELFs live under bare names), * and only the highest-priority non-empty tier is kept. An...`
+- `shell_parse` (function) `kernel/shell.c:828` `int shell_parse(char *line, char **argv, int max_args)`
+- `desktop_unflag` (function) `kernel/shell.c:850` `static void desktop_unflag(const char *name);`
+- `shell_run_init` (function) `kernel/shell.c:857` `static void shell_run_init(void)` -- Startup commands from etc/init: one shell command per line, `#` comments and blank lines skipped.
+- `shell_run` (function) `kernel/shell.c:896` `void shell_run(void)`
+- `shell_load` (function) `kernel/shell.c:968` `static int shell_load(const char *fname, char *progname_out, void **entry_out)`
+- `shell_cmd_poweroff` (function) `kernel/shell.c:1033` `static void shell_cmd_poweroff(void)` -- Docstring: `poweroff`: ACPI S5 from the parsed FADT and DSDT, then the * legacy QEMU PM port; never returns.
+- `shell_cmd_reboot` (function) `kernel/shell.c:1040` `static void shell_cmd_reboot(void)` -- Docstring: `reboot`: FADT reset register, PCI reset port, keyboard * controller pulse, then a triple fault; never...
+- `shell_run_dir_for` (function) `kernel/shell.c:1055` `static const ShellRunDir *shell_run_dir_for(const char *name)` -- The toolchain directory that owns `name`, chosen by suffix.
+- `shell_file_is_real` (function) `kernel/shell.c:1073` `static int shell_file_is_real(const char *resolved)` -- Is `resolved` (already normalised against the cwd) a real ramdisk file?
+- `shell_resolve_run` (function) `kernel/shell.c:1085` `static int shell_resolve_run(const char *name, char *out, unsigned cap)` -- Resolve `name` to a full ramdisk path suitable for running.
+- `etrel_path_trusted` (function) `kernel/shell.c:1127` `static int etrel_path_trusted(const char *full)` -- ET_REL trust gate (boyscout fix for ring-0 .o without validation): relocatables execute as kernel extensions, so...
+- `shell_run_elf_buf_path` (function) `kernel/shell.c:1167` `static int shell_run_elf_buf_path(const char *data, unsigned size, int argc,
                     ...` -- Run a raw ELF image (ET_REL, ET_EXEC or ET_DYN) already read into `data`. argv[0] is the program name the program sees.
-- `shell_run_elf_file` (function) `kernel/shell.c:1197` `static int shell_run_elf_file(const char *full, int argc, char **argv)` -- Load the ramdisk file at `full` and run it as an ELF.
-- `shell_run_elf_minifs` (function) `kernel/shell.c:1210` `static int shell_run_elf_minifs(const char *name, int argc, char **argv)` -- Load a Linux ELF from the MiniFS disk and run it (preserves the historical * `run` fallback when a name is not on...
-- `shell_run_cvm` (function) `kernel/shell.c:1267` `static int shell_run_cvm(const char *full, int argc, char **argv)` -- Run a `.cvm` module at the resolved path `full`.
-- `shell_run_file` (function) `kernel/shell.c:1303` `static int shell_run_file(const char *name, int argc, char **argv)` -- Run `name` as a ramdisk/MiniFS file: `.cvm` modules through the interpreter, ELF files by content through the...
-- `window` (function) `kernel/shell.c:1340` `* window (proc_spawn_elf) and waits for all of them. The 100 Hz timer * preempts the BSP across the READY set, so...`
-- `shell_read_elf_bytes` (function) `kernel/shell.c:1347` `static int shell_read_elf_bytes(const char *name, unsigned char **out,
+- `shell_run_elf_file` (function) `kernel/shell.c:1200` `static int shell_run_elf_file(const char *full, int argc, char **argv)` -- Load the ramdisk file at `full` and run it as an ELF.
+- `shell_run_elf_minifs` (function) `kernel/shell.c:1213` `static int shell_run_elf_minifs(const char *name, int argc, char **argv)` -- Load a Linux ELF from the MiniFS disk and run it (preserves the historical * `run` fallback when a name is not on...
+- `shell_run_cvm` (function) `kernel/shell.c:1270` `static int shell_run_cvm(const char *full, int argc, char **argv)` -- Run a `.cvm` module at the resolved path `full`.
+- `shell_run_file` (function) `kernel/shell.c:1306` `static int shell_run_file(const char *name, int argc, char **argv)` -- Run `name` as a ramdisk/MiniFS file: `.cvm` modules through the interpreter, ELF files by content through the...
+- `window` (function) `kernel/shell.c:1343` `* window (proc_spawn_elf) and waits for all of them. The 100 Hz timer * preempts the BSP across the READY set, so...`
+- `shell_read_elf_bytes` (function) `kernel/shell.c:1350` `static int shell_read_elf_bytes(const char *name, unsigned char **out,
                           ...` -- --- Multitask run (mrun): concurrent isolated ELFs ----  `mrun a.elf b.elf ...` loads each ET_EXEC/ET_DYN into its...
-- `code` (function) `kernel/shell.c:1413` `* the last exit code (130 when interrupted). */
+- `code` (function) `kernel/shell.c:1416` `* the last exit code (130 when interrupted). */
 static int shell_wait_fg(int *pids, int n, int ki...`
-- `shell_cmd_mrun` (function) `kernel/shell.c:1467` `static void shell_cmd_mrun(int argc, char **argv)`
-- `shell_run_bg` (function) `kernel/shell.c:1515` `static void shell_run_bg(const char *name, int argc, char **argv)` -- `run <elf> &`: background a single isolated ELF (same spawn path as mrun).
-- `this` (function) `kernel/shell.c:1545` `* boot into the tiled Wayland desktop: every NK app started after * this (paint, vedit, file, nuklear, doomedit...`
-- `desktop_path` (function) `kernel/shell.c:1558` `static void desktop_path(const char *name, char *dst, unsigned cap)`
-- `desktop_flag` (function) `kernel/shell.c:1567` `static void desktop_flag(const char *name)`
-- `desktop_flag_on` (function) `kernel/shell.c:1577` `static int desktop_flag_on(const char *name)`
-- `flows` (function) `kernel/shell.c:1591` `* and external flows (make wl) set it themselves. */
+- `shell_cmd_mrun` (function) `kernel/shell.c:1470` `static void shell_cmd_mrun(int argc, char **argv)`
+- `shell_run_bg` (function) `kernel/shell.c:1518` `static void shell_run_bg(const char *name, int argc, char **argv)` -- `run <elf> &`: background a single isolated ELF (same spawn path as mrun).
+- `this` (function) `kernel/shell.c:1548` `* boot into the tiled Wayland desktop: every NK app started after * this (paint, vedit, file, nuklear, doomedit...`
+- `desktop_path` (function) `kernel/shell.c:1561` `static void desktop_path(const char *name, char *dst, unsigned cap)`
+- `desktop_flag` (function) `kernel/shell.c:1570` `static void desktop_flag(const char *name)`
+- `desktop_flag_on` (function) `kernel/shell.c:1580` `static int desktop_flag_on(const char *name)`
+- `flows` (function) `kernel/shell.c:1594` `* and external flows (make wl) set it themselves. */
 static void desktop_unflag(const char *name)`
-- `desktop_srv_alive` (function) `kernel/shell.c:1599` `static int desktop_srv_alive(void)`
-- `shell_cmd_desktop` (function) `kernel/shell.c:1615` `static void shell_cmd_desktop(int argc, char **argv)`
-- `shell_run_any` (function) `kernel/shell.c:1679` `int shell_run_any(const char *name, int argc, char **argv)` -- Unified dispatcher used by `run` and by bare commands: a registered program wins, then the runnable-file resolver....
-- `context` (function) `kernel/shell.c:1706` `* ISR context (which corrupts the running program's state) or * nesting a second foreground run inside the wait. */...`
-- `gfx_parse_int` (function) `kernel/shell.c:1752` `static int gfx_parse_int(const char *s, int *out)` -- --- Graphics debugging (`gfx` builtin) ----  The serial console is the observability surface the BDD suite drives...
-- `gfx_read_palette` (function) `kernel/shell.c:1772` `static void gfx_read_palette(unsigned char pal[768])` -- Read the current 256-entry VGA DAC palette (3x6-bit per entry, read at 8-bit precision by the kernel's normalisation).
-- `shell_cmd_gfx` (function) `kernel/shell.c:1779` `static void shell_cmd_gfx(int argc, char **argv)`
-- `shell_cmd_wm` (function) `kernel/shell.c:1931` `static void shell_cmd_wm(int argc, char **argv)` -- `wm <op>` — window-manager operations, exposed as a shell builtin so the tiling-WM behaviour is observable and...
-- `tree` (function) `kernel/shell.c:2076` `* tree (mmap-heavy jobs stay best-effort), legacy blocking `run` ignores
+- `desktop_srv_alive` (function) `kernel/shell.c:1602` `static int desktop_srv_alive(void)`
+- `shell_cmd_desktop` (function) `kernel/shell.c:1618` `static void shell_cmd_desktop(int argc, char **argv)`
+- `shell_run_any` (function) `kernel/shell.c:1682` `int shell_run_any(const char *name, int argc, char **argv)` -- Unified dispatcher used by `run` and by bare commands: a registered program wins, then the runnable-file resolver....
+- `context` (function) `kernel/shell.c:1709` `* ISR context (which corrupts the running program's state) or * nesting a second foreground run inside the wait. */...`
+- `gfx_parse_int` (function) `kernel/shell.c:1755` `static int gfx_parse_int(const char *s, int *out)` -- --- Graphics debugging (`gfx` builtin) ----  The serial console is the observability surface the BDD suite drives...
+- `gfx_read_palette` (function) `kernel/shell.c:1775` `static void gfx_read_palette(unsigned char pal[768])` -- Read the current 256-entry VGA DAC palette (3x6-bit per entry, read at 8-bit precision by the kernel's normalisation).
+- `shell_cmd_gfx` (function) `kernel/shell.c:1782` `static void shell_cmd_gfx(int argc, char **argv)`
+- `shell_cmd_wm` (function) `kernel/shell.c:1934` `static void shell_cmd_wm(int argc, char **argv)` -- `wm <op>` — window-manager operations, exposed as a shell builtin so the tiling-WM behaviour is observable and...
+- `tree` (function) `kernel/shell.c:2079` `* tree (mmap-heavy jobs stay best-effort), legacy blocking `run` ignores
  * Ctrl+C (it never poll...`
-- `shell_cmd_jobs` (function) `kernel/shell.c:2089` `static void shell_cmd_jobs(void)`
-- `shell_has_child` (function) `kernel/shell.c:2118` `static int shell_has_child(int pid)` -- Live-child check for one pid: a slot that is neither FREE nor reparented still belongs to this shell.
-- `shell_cmd_wait` (function) `kernel/shell.c:2128` `static void shell_cmd_wait(int argc, char **argv)`
-- `shell_cmd_kill` (function) `kernel/shell.c:2163` `static void shell_cmd_kill(int argc, char **argv)`
-- `shell_cmd_mem` (function) `kernel/shell.c:2186` `static void shell_cmd_mem(void)` -- `mem` — memory and disk pressure in one screenful: kernel heap use (dlmalloc), ramdisk use versus its cap, MiniFS...
-- `VMA` (function) `kernel/shell.c:2219` `* plus the live VMA (mmap) tree. The walk is bounded (64-deep explicit
+- `shell_cmd_jobs` (function) `kernel/shell.c:2092` `static void shell_cmd_jobs(void)`
+- `shell_has_child` (function) `kernel/shell.c:2121` `static int shell_has_child(int pid)` -- Live-child check for one pid: a slot that is neither FREE nor reparented still belongs to this shell.
+- `shell_cmd_wait` (function) `kernel/shell.c:2131` `static void shell_cmd_wait(int argc, char **argv)`
+- `shell_cmd_kill` (function) `kernel/shell.c:2166` `static void shell_cmd_kill(int argc, char **argv)`
+- `shell_cmd_mem` (function) `kernel/shell.c:2189` `static void shell_cmd_mem(void)` -- `mem` — memory and disk pressure in one screenful: kernel heap use (dlmalloc), ramdisk use versus its cap, MiniFS...
+- `VMA` (function) `kernel/shell.c:2222` `* plus the live VMA (mmap) tree. The walk is bounded (64-deep explicit
  * stack, 128 regions prin...`
-- `to` (function) `kernel/shell.c:2292` `* actually trap to (brk/mmap/munmap/mprotect) and says so up front. */
+- `to` (function) `kernel/shell.c:2295` `* actually trap to (brk/mmap/munmap/mprotect) and says so up front. */
 static void shell_cmd_trac...`
-- `shell_parse_u64` (function) `kernel/shell.c:2361` `static int shell_parse_u64(const char *s, unsigned long *out)` -- Strict unsigned parse for debugger/inspector operands: `0x`-prefixed hex or plain decimal, no signs, no trailing...
-- `shell_parse_long` (function) `kernel/shell.c:2377` `int shell_parse_long(const char *s, long *out)` -- Strict signed decimal twin of shell_parse_u64: optional sign, at least one digit, whole string consumed, overflow...
-- `shell_parse_pid` (function) `kernel/shell.c:2398` `int shell_parse_pid(const char *s, int min_pid, int *out)` -- Bounded pid parse shared by wait/kill/vmmap: one range check instead of three open-coded copies. min_pid is 1 for...
-- `shell_cmd_gdb` (function) `kernel/shell.c:2413` `static void shell_cmd_gdb(int argc, char **argv)` -- `gdb <op>` -- in-OS inspector half of the debugger story.
-- `shell_cmd_hash` (function) `kernel/shell.c:2456` `static void shell_cmd_hash(int argc, char **argv)` -- `hash <file>` — XXH64 (64-bit, seed 0) of a ramdisk/MiniFS file, streamed in bounded chunks so a large MiniFS file...
-- `shell_resolve_arg` (function) `kernel/shell.c:2475` `static int shell_resolve_arg(const char *cmd, const char *arg,
+- `shell_parse_u64` (function) `kernel/shell.c:2364` `static int shell_parse_u64(const char *s, unsigned long *out)` -- Strict unsigned parse for debugger/inspector operands: `0x`-prefixed hex or plain decimal, no signs, no trailing...
+- `shell_parse_long` (function) `kernel/shell.c:2380` `int shell_parse_long(const char *s, long *out)` -- Strict signed decimal twin of shell_parse_u64: optional sign, at least one digit, whole string consumed, overflow...
+- `shell_parse_pid` (function) `kernel/shell.c:2401` `int shell_parse_pid(const char *s, int min_pid, int *out)` -- Bounded pid parse shared by wait/kill/vmmap: one range check instead of three open-coded copies. min_pid is 1 for...
+- `shell_cmd_gdb` (function) `kernel/shell.c:2416` `static void shell_cmd_gdb(int argc, char **argv)` -- `gdb <op>` -- in-OS inspector half of the debugger story.
+- `shell_cmd_hash` (function) `kernel/shell.c:2459` `static void shell_cmd_hash(int argc, char **argv)` -- `hash <file>` — XXH64 (64-bit, seed 0) of a ramdisk/MiniFS file, streamed in bounded chunks so a large MiniFS file...
+- `shell_resolve_arg` (function) `kernel/shell.c:2478` `static int shell_resolve_arg(const char *cmd, const char *arg,
                              const...` -- Docstring: Resolve `arg` against the cwd into `out` (`RAMDISK_FNAME_LEN` bytes); on failure print `<cmd>: <arg>...
-- `shell_httpd_one` (function) `kernel/shell.c:2581` `static void shell_httpd_one(int child, const char *root)` -- Serve one accepted connection: read one request, map GET path onto the VFS mounts under root, stream head + body, close.
-- `shell_httpd_serve` (function) `kernel/shell.c:2666` `static void shell_httpd_serve(unsigned short port, const char *root,
+- `shell_httpd_one` (function) `kernel/shell.c:2584` `static void shell_httpd_one(int child, const char *root)` -- Serve one accepted connection: read one request, map GET path onto the VFS mounts under root, stream head + body, close.
+- `shell_httpd_serve` (function) `kernel/shell.c:2669` `static void shell_httpd_serve(unsigned short port, const char *root,
         int max_conn)` -- Accept loop: one connection at a time, Ctrl+C quits.
-- `shell_cross_ls` (function) `kernel/shell.c:2833` `static void shell_cross_ls(const char *drv, const char *imgarg,
+- `shell_cross_ls` (function) `kernel/shell.c:2836` `static void shell_cross_ls(const char *drv, const char *imgarg,
                            const ...` -- List one directory from a cross-filesystem VFS driver (fat:, ext4:) to the console: same "drv:/img:path" addressing...
-- `shell_cross_cat` (function) `kernel/shell.c:2874` `static void shell_cross_cat(const char *drv, const char *imgarg,
+- `shell_cross_cat` (function) `kernel/shell.c:2877` `static void shell_cross_cat(const char *drv, const char *imgarg,
                             cons...` -- Stream one file from a cross-filesystem VFS driver (fat:, ext4:) to the console: "drv:/img:path" per open (the...
-- `shell_exec_builtin` (function) `kernel/shell.c:2916` `void shell_exec_builtin(int argc, char **argv)`
-- `terminal` (function) `kernel/shell.c:2991` `* sequence clears serial consoles and is swallowed without * garbage by the framebuffer terminal (vedit pattern). */...`
-- `driver` (function) `kernel/shell.c:3342` `* stream through the fat: VFS driver ("img:fatpath" per open,
+- `shell_exec_builtin` (function) `kernel/shell.c:2919` `void shell_exec_builtin(int argc, char **argv)`
+- `terminal` (function) `kernel/shell.c:2994` `* sequence clears serial consoles and is swallowed without * garbage by the framebuffer terminal (vedit pattern). */...`
+- `driver` (function) `kernel/shell.c:3351` `* stream through the fat: VFS driver ("img:fatpath" per open,
      * registered at boot beside me...`
-- `frame` (function) `kernel/shell.c:3799` `* not live in this frame (stack discipline, CLAUDE.md). */ struct ps_row *snap = (struct ps_row...`
-- `stdout` (function) `kernel/shell.c:4168` `* the pipe exactly like stdout (`2>` is an alias of `>`). * Per-stage `exit code:` lines report to the console...`
-- `shell_is_pipe_tok` (function) `kernel/shell.c:4180` `static int shell_is_pipe_tok(const char *a)`
-- `shell_run_stage` (function) `kernel/shell.c:4219` `static char *shell_run_stage(char **sargv, int sargc,
+- `frame` (function) `kernel/shell.c:3808` `* not live in this frame (stack discipline, CLAUDE.md). */ struct ps_row *snap = (struct ps_row...`
+- `stdout` (function) `kernel/shell.c:4177` `* the pipe exactly like stdout (`2>` is an alias of `>`). * Per-stage `exit code:` lines report to the console...`
+- `shell_is_pipe_tok` (function) `kernel/shell.c:4189` `static int shell_is_pipe_tok(const char *a)`
+- `shell_run_stage` (function) `kernel/shell.c:4228` `static char *shell_run_stage(char **sargv, int sargc,
         const char *input, unsigned long in...` -- Run one pipeline stage with stdin/out doors installed. input may be 0 (first stage reads the live console).
 
 ## kernel/spawn.c
@@ -405,7 +439,7 @@ Depends on: `headers/arch/x86/msr.h`, `headers/arena.h`, `headers/minifs.h`, `he
                   unsigned char *da...` -- do_kill(pid); do_waitpid(pid); rc = 130; break; } yield(); } } if (did_redirect && redirect_commit(redirect, 0) !=...
 
 ## kernel/string.c
-Imported by: `headers/leakcheck.h`, `headers/tls_port.h`, `progs/doomedit/doomedit.c`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomgeneric_minios.c`, `progs/doomgeneric/doomgeneric_soso.c`, `progs/doomgeneric/doomgeneric_sosox.c`, `progs/doomgeneric/doomgeneric_xlib.c`, `progs/doomgeneric/f_wipe.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/gusconf.c`, `progs/doomgeneric/i_endoom.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_joystick.c`, `progs/doomgeneric/i_minios_sound.c`, `progs/doomgeneric/i_scale.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/m_argv.c`, `progs/doomgeneric/m_cheat.c`, `progs/doomgeneric/m_config.c`, `progs/doomgeneric/m_misc.c`, `progs/doomgeneric/memio.c`, `progs/doomgeneric/sha1.c`, `progs/doomgeneric/statdump.c`, `progs/doomgeneric/v_video.c`, `progs/doomgeneric/w_checksum.c`, `progs/doomgeneric/w_wad.c`, `progs/file/file.c`, `progs/file/file_assoc.h`, `progs/freedomui/freedomui_minios.c`, `progs/freedomui/media_unavailable.c`, `progs/freedomui/platform_minios.c`, `progs/freedomui/ps2_keymap.c`, `progs/lisp/lisp.c`, `progs/lua/lua_main.c`, `progs/minicraft/minicraft.c`, `progs/nuklear/cvm_emit.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_minios.c`, `progs/nuklear/nuklear_theme.c`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/pokemon/platform_minios.c`, `progs/quake2generic/q2generic_minios.c`, `progs/quake2generic/snddma_minios.c`, `progs/src/apsse.c`, `progs/src/cvmfmt.c`, `progs/src/freedom.c`, `progs/src/freedom_wl.c`, `progs/src/lxabi.c`, `progs/src/lxnet.c`, `progs/src/lxsecc.c`, `progs/src/lxtls.c`, `progs/src/opl3.c`, `progs/src/pip.c`, `progs/tls_u/tls_u_main.c`, `progs/tls_u/tls_u_port.c`, `progs/topogpt3/topogpt3.c`, `progs/vedit/vedit.c`, `progs/wl/wl_pixbuf.h`, `progs/wl/wlcomp.c`, `tests/stubs/kernel.h`, `tests/test_arena.c`, `tests/test_blur.c`, `tests/test_driver.c`, `tests/test_ext4.c`, `tests/test_fat32.c`, `tests/test_fault.c`, `tests/test_file_assoc.c`, `tests/test_freedomui.c`, `tests/test_httpd.c`, `tests/test_ldso.c`, `tests/test_leakcheck.c`, `tests/test_minios_png.c`, `tests/test_paint.c`, `tests/test_pcache.c`, `tests/test_pcm.c`, `tests/test_ps2_keymap.c`, `tests/test_sanitize.c`, `tests/test_seccomp_bpf.c`, `tests/test_select_map.c`, `tests/test_sign.c`, `tests/test_theme.c`, `tests/test_usbhid.c`, `tests/test_vedit_build.c`, `tests/test_wl.c`, `tests/test_xhci.c`, `tls_test.c`
+Imported by: `headers/leakcheck.h`, `headers/tls_port.h`, `progs/doomedit/doomedit.c`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomgeneric_minios.c`, `progs/doomgeneric/doomgeneric_soso.c`, `progs/doomgeneric/doomgeneric_sosox.c`, `progs/doomgeneric/doomgeneric_xlib.c`, `progs/doomgeneric/f_wipe.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/gusconf.c`, `progs/doomgeneric/i_endoom.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_joystick.c`, `progs/doomgeneric/i_minios_sound.c`, `progs/doomgeneric/i_scale.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/m_argv.c`, `progs/doomgeneric/m_cheat.c`, `progs/doomgeneric/m_config.c`, `progs/doomgeneric/m_misc.c`, `progs/doomgeneric/memio.c`, `progs/doomgeneric/sha1.c`, `progs/doomgeneric/statdump.c`, `progs/doomgeneric/v_video.c`, `progs/doomgeneric/w_checksum.c`, `progs/doomgeneric/w_wad.c`, `progs/file/file.c`, `progs/file/file_assoc.h`, `progs/freedomui/freedomui_minios.c`, `progs/freedomui/media_unavailable.c`, `progs/freedomui/platform_minios.c`, `progs/freedomui/ps2_keymap.c`, `progs/lisp/lisp.c`, `progs/lua/lua_main.c`, `progs/minicraft/minicraft.c`, `progs/nuklear/cvm_emit.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_minios.c`, `progs/nuklear/nuklear_theme.c`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/pokemon/platform_minios.c`, `progs/quake2generic/q2generic_minios.c`, `progs/quake2generic/snddma_minios.c`, `progs/src/apsse.c`, `progs/src/cvmfmt.c`, `progs/src/freedom.c`, `progs/src/freedom_wl.c`, `progs/src/lxabi.c`, `progs/src/lxnet.c`, `progs/src/lxsecc.c`, `progs/src/lxtls.c`, `progs/src/opl3.c`, `progs/src/pip.c`, `progs/tls_u/tls_u_main.c`, `progs/tls_u/tls_u_port.c`, `progs/topogpt3/topogpt3.c`, `progs/vedit/vedit.c`, `progs/wl/wl_pixbuf.h`, `progs/wl/wlcomp.c`, `tests/stubs/kernel.h`, `tests/test_acpi.c`, `tests/test_arena.c`, `tests/test_blur.c`, `tests/test_driver.c`, `tests/test_ext4.c`, `tests/test_fat32.c`, `tests/test_fault.c`, `tests/test_file_assoc.c`, `tests/test_freedomui.c`, `tests/test_httpd.c`, `tests/test_ldso.c`, `tests/test_leakcheck.c`, `tests/test_minios_png.c`, `tests/test_paint.c`, `tests/test_pcache.c`, `tests/test_pcm.c`, `tests/test_ps2_keymap.c`, `tests/test_sanitize.c`, `tests/test_seccomp_bpf.c`, `tests/test_select_map.c`, `tests/test_sign.c`, `tests/test_theme.c`, `tests/test_usbhid.c`, `tests/test_vedit_build.c`, `tests/test_wl.c`, `tests/test_xhci.c`, `tls_test.c`
 - `kstrlen` (function) `kernel/string.c:17` `unsigned long kstrlen(const char *s)`
 - `kstrcpy` (function) `kernel/string.c:23` `char *kstrcpy(char *dst, const char *src)`
 - `kstrncpy` (function) `kernel/string.c:29` `char *kstrncpy(char *dst, const char *src, unsigned long n)`
@@ -432,36 +466,6 @@ Imported by: `headers/leakcheck.h`, `headers/tls_port.h`, `progs/doomedit/doomed
 - `k_register_program` (function) `kernel/symtab.c:49` `void k_register_program(const char *name, prog_entry_t entry)`
 - `k_register_process` (function) `kernel/symtab.c:57` `void k_register_process(const char *name, void *proc_entry)`
 - `k_spawn` (function) `kernel/symtab.c:65` `int k_spawn(const char *name, int argc, char **argv)`
-
-## kernel/sync.c
-Depends on: `headers/sync.h`
-- `wq_init` (function) `kernel/sync.c:29` `void wq_init(wait_queue_t *q)`
-- `sleep_on` (function) `kernel/sync.c:35` `void sleep_on(wait_queue_t *q)`
-- `wake_up` (function) `kernel/sync.c:56` `int wake_up(wait_queue_t *q)`
-- `wake_up_all` (function) `kernel/sync.c:72` `int wake_up_all(wait_queue_t *q)`
-- `mutex_init` (function) `kernel/sync.c:78` `void mutex_init(mutex_t *m)`
-- `pi_valid` (function) `kernel/sync.c:95` `static int pi_valid(int pid)`
-- `pi_set_base` (function) `kernel/sync.c:101` `void pi_set_base(int pid, int prio)`
-- `pi_get_eff` (function) `kernel/sync.c:110` `int pi_get_eff(int pid)`
-- `pi_recompute` (function) `kernel/sync.c:115` `static void pi_recompute(int pid)`
-- `pi_boost` (function) `kernel/sync.c:126` `static void pi_boost(int waiter, int owner)`
-- `mutex_lock` (function) `kernel/sync.c:152` `void mutex_lock(mutex_t *m)`
-- `mutex_trylock` (function) `kernel/sync.c:172` `int mutex_trylock(mutex_t *m)`
-- `mutex_unlock` (function) `kernel/sync.c:188` `void mutex_unlock(mutex_t *m)`
-- `sem_init` (function) `kernel/sync.c:209` `void sem_init(sem_t *s, int value)`
-- `sem_wait` (function) `kernel/sync.c:215` `void sem_wait(sem_t *s)`
-- `sem_post` (function) `kernel/sync.c:229` `void sem_post(sem_t *s)`
-- `cond_init` (function) `kernel/sync.c:237` `void cond_init(cond_t *c)`
-- `cond_wait` (function) `kernel/sync.c:241` `void cond_wait(cond_t *c, mutex_t *m)`
-- `cond_signal` (function) `kernel/sync.c:247` `void cond_signal(cond_t *c)`
-- `cond_broadcast` (function) `kernel/sync.c:251` `void cond_broadcast(cond_t *c)`
-- `rwlock_init` (function) `kernel/sync.c:255` `void rwlock_init(rwlock_t *rw)`
-- `rwlock_read_trylock` (function) `kernel/sync.c:263` `int rwlock_read_trylock(rwlock_t *rw)`
-- `rwlock_write_trylock` (function) `kernel/sync.c:277` `int rwlock_write_trylock(rwlock_t *rw)`
-- `rwlock_read_lock` (function) `kernel/sync.c:289` `void rwlock_read_lock(rwlock_t *rw)`
-- `rwlock_read_unlock` (function) `kernel/sync.c:296` `void rwlock_read_unlock(rwlock_t *rw)`
-- `rwlock_write_lock` (function) `kernel/sync.c:306` `void rwlock_write_lock(rwlock_t *rw)`
-- `rwlock_write_unlock` (function) `kernel/sync.c:328` `void rwlock_write_unlock(rwlock_t *rw)`
 
 
 Next: [API_p8.md](API_p8.md)

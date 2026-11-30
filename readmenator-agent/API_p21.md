@@ -1,6 +1,10 @@
 # API (page 21 of 21)
 Previous: [API_p20.md](API_p20.md)
 
+## tools/check_addons.py
+- `load_parser` (function) `tools/check_addons.py:22` `def load_parser()`
+- `main` (function) `tools/check_addons.py:31` `def main()`
+
 ## tools/check_cohesion.py
 - `load_cpg` (function) `tools/check_cohesion.py:23` `def load_cpg(path)` -- Load and parse the CPG JSON-LD file.
 - `compute_cohesion` (function) `tools/check_cohesion.py:31` `def compute_cohesion(community_nodes, community_edges)` -- Compute cohesion as internal_edges / max_possible_edges.
@@ -286,10 +290,10 @@ Depends on: `kernel/time.c`
 
 ## tools/mutate.sh
 - `usage` (function) `tools/mutate.sh:51`
-- `restore_sources` (function) `tools/mutate.sh:139`
-- `cleanup` (function) `tools/mutate.sh:146`
-- `record` (function) `tools/mutate.sh:579`
-- `find_index` (function) `tools/mutate.sh:585` -- Locate a mutant by name.
+- `restore_sources` (function) `tools/mutate.sh:142`
+- `cleanup` (function) `tools/mutate.sh:149`
+- `record` (function) `tools/mutate.sh:600`
+- `find_index` (function) `tools/mutate.sh:606` -- Locate a mutant by name.
 
 ## tools/probe_compute_vga.py
 Depends on: `kernel/time.c`

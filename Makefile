@@ -1842,9 +1842,10 @@ test-fault: fault_test
 # kernel files (15 grandfathered, none in added lines).
 LINT_KERN_SRCS = kernel/loader.c kernel/shell.c kernel/syscalls.c \
                  kernel/syscalls_proc.c kernel/abi.c kernel/minifetch.c \
-                 kernel/sched.c kernel/mm.c smp.c fs/minifs.c net/net.c
+                 kernel/sched.c kernel/mm.c smp.c fs/minifs.c net/net.c \
+                 kernel/acpi.c kernel/acpi_hw.c
 LINT_HOST_SRCS = progs/tls_u/tls_u_port.c progs/tls_u/tls_u_main.c \
-                 tests/test_fault.c tests/test_vma_bench.c
+                 tests/test_fault.c tests/test_vma_bench.c tests/test_acpi.c
 LINT_TIDY_CHECKS = bugprone-*,-bugprone-reserved-identifier,-bugprone-easily-swappable-parameters,clang-analyzer-security*,cert-err34-c,cert-err33-c,misc-definitions-in-headers
 
 lint: | $(TOOLS_DIR)
@@ -1978,6 +1979,14 @@ pci_test: tests/test_pci.c headers/drivers/pci.h | $(TOOLS_DIR)
 
 test-pci: pci_test
 	$(TOOLS_DIR)/pci_test
+
+# ACPI table parser host test (tests/test_acpi.c + kernel/acpi.c): RSDP,
+# RSDT/XSDT, MADT, FADT and the DSDT \_S5 package from synthetic tables.
+acpi_test: tests/test_acpi.c kernel/acpi.c headers/acpi.h | $(TOOLS_DIR)
+	$(CC) $(CFLAGS_HOST) -I. -o $(TOOLS_DIR)/acpi_test tests/test_acpi.c kernel/acpi.c
+
+test-acpi: acpi_test
+	$(TOOLS_DIR)/acpi_test
 
 # USB HID host test (tests/test_usbhid.c + drivers/usbhid.c against the
 # tests/stubs kernel header, so the usage table, the report differ and the
@@ -2284,8 +2293,8 @@ stage2.bin: stage2.elf
 # entry efi_main. No gnu-efi: the stub carries its own table types.
 # uefi.img is a whole-disk FAT image (mtools superfloppy layout)
 # OVMF boots as a hard disk; the BDD uefi slice asserts the banner.
-uefi_stub.o: boot/uefi_stub.c
-	$(CC) -m64 -ffreestanding -nostdlib -nostartfiles -nodefaultlibs -Wall -Os -fshort-wchar -mno-red-zone -fno-pic -fno-ident -mcmodel=large -c $< -o $@
+uefi_stub.o: boot/uefi_stub.c headers/arch/x86/boot/bootdefs.h
+	$(CC) -m64 -ffreestanding -nostdlib -nostartfiles -nodefaultlibs -Wall -Os -fshort-wchar -mno-red-zone -fno-pic -fno-ident -mcmodel=large -Iheaders/arch/x86/boot -c $< -o $@
 
 BOOTX64.EFI: uefi_stub.o
 	$(LD) -m i386pep --subsystem 10 -e efi_main $< -o $@
@@ -2305,13 +2314,13 @@ uefi.img: BOOTX64.EFI kernel.bin tools/uefi_part.sfdisk
 uefi: uefi.img
 
 # ── Kernel ────────────────────────────────────────────────────────
-kernel.o: kernel.c kernel.h minifs.h ide.h block.h sched.h pcache.h syscall_asm.h drivers/virtio_blk.h drivers/xhci.h drivers/usbhid.h drivers/usbblk.h drivers/ahci.h arch/x86/cpu_setup.h arch/x86/boot/bootdefs.h progs/minios_abi.h
+kernel.o: kernel.c acpi_hw.h acpi.h kernel.h minifs.h ide.h block.h sched.h pcache.h syscall_asm.h drivers/virtio_blk.h drivers/xhci.h drivers/usbhid.h drivers/usbblk.h drivers/ahci.h arch/x86/cpu_setup.h arch/x86/boot/bootdefs.h progs/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 console.o: kernel/console.c kernel.h sched.h vga_fb.h xxhash.h stb_api.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-shell.o: kernel/shell.c kernel.h net.h minifs.h sched.h vga_fb.h pcspk.h \
+shell.o: kernel/shell.c acpi_hw.h acpi.h kernel.h net.h minifs.h sched.h vga_fb.h pcspk.h \
          sb16.h pcm2.h rtc.h drivers/kbd.h xxhash.h zip.h shell.h editor.h percpu_rq.h wm_notify.h minifetch.h kernel/console_in.h httpd.h drivers/virtio_blk.h drivers/virtio_net.h drivers/nvme.h drivers/ahci.h pcache.h drivers/xhci.h drivers/usbhid.h drivers/usbblk.h proc_sec.h spawn.h tlb.h $(PROGS_DIR)/minios_abi.h
 # NOTE: -Os, not the kernel-wide -O1. shell.o is the largest TU (~40 KB)
 # and the image ends just below USER_LOAD_BASE, so the check-size gate
@@ -2674,7 +2683,7 @@ headers/ap_stub.h: ap_stub.bin
 	@echo "static const unsigned int ap_stub_len = $$(stat -c%s ap_stub.bin);" >> $@
 	@echo "static const unsigned long ap_patch_off = $$(( 0x$$(nm ap_entry.elf | awk '/ap_patch_slot/{print $$1}') - 0x6000 ));" >> $@
 
-smp.o: smp.c smp.h kernel.h arch/x86/boot/bootdefs.h headers/ap_stub.h arch/x86/cpu_setup.h spinlock.h
+smp.o: smp.c smp.h acpi_hw.h acpi.h kernel.h arch/x86/boot/bootdefs.h headers/ap_stub.h arch/x86/cpu_setup.h spinlock.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 sync.o: kernel/sync.c sync.h sched.h spinlock.h
@@ -2701,14 +2710,20 @@ rcu.o: kernel/rcu.c rcu.h sched.h spinlock.h
 abi.o: kernel/abi.c abi.h kernel.h progs/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
+acpi.o: kernel/acpi.c acpi.h
+	$(CC) $(CFLAGS_KERN) -c $< -o $@
+
+acpi_hw.o: kernel/acpi_hw.c acpi.h acpi_hw.h kernel.h arch/x86/boot/bootdefs.h
+	$(CC) $(CFLAGS_KERN) -c $< -o $@
+
 minifetch.o: kernel/minifetch.c minifetch.h kernel.h net.h minifs.h sched.h stb_api.h vga_fb.h rtc.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-kernel.elf: kernel.o console.o console_in.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o rtl8139.o virtio_net.o pcache.o $(KERN_TLS_OBJS) ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o kernel.ld
+kernel.elf: kernel.o console.o console_in.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o rtl8139.o virtio_net.o pcache.o $(KERN_TLS_OBJS) ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o kernel.ld
 	$(LD) -m elf_x86_64 -T kernel.ld kernel.o console.o console_in.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o rtl8139.o virtio_net.o pcache.o $(KERN_TLS_OBJS) \
 	      ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o \
 	      sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o \
-	      stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o -o $@
+	      stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o -o $@
 
 kernel.bin: kernel.elf | check-size
 	$(OBJCOPY) -O binary $< $@

@@ -1,10 +1,10 @@
 # progs/src
 
-*Community 2 | 77 files | cohesion 0.70*
+*Community 2 | 77 files | cohesion 0.69*
 
 ## Definition
 
-This community groups 77 file(s) rooted at `progs/src` with dominant language c (cohesion 0.70). Central symbols: `ABI_BAD_FORMAT`, `ABI_CHECKSUM_MISMATCH`, `ABI_H`, `ABI_MANIFEST_MAX`, `ABI_MANIFEST_NAME`, `ABI_NO_MANIFEST`, `ABI_OK`, `ABI_VERSION_MISMATCH`. Core file: `progs/vedit/vedit.c` (245 symbols). Documented purpose: Docstring: abi.h -- Boot-time ABI manifest gate contract..
+This community groups 77 file(s) rooted at `progs/src` with dominant language c (cohesion 0.69). Central symbols: `ABI_BAD_FORMAT`, `ABI_CHECKSUM_MISMATCH`, `ABI_H`, `ABI_MANIFEST_MAX`, `ABI_MANIFEST_NAME`, `ABI_NO_MANIFEST`, `ABI_OK`, `ABI_VERSION_MISMATCH`. Core file: `progs/vedit/vedit.c` (245 symbols). Documented purpose: Docstring: abi.h -- Boot-time ABI manifest gate contract..
 
 ## Files
 
@@ -167,7 +167,7 @@ This community groups 77 file(s) rooted at `progs/src` with dominant language c 
 ## Internal vs External Edges
 
 - Internal resolved imports (EXTRACTED): 134
-- Cross-boundary resolved imports (EXTRACTED): 58
+- Cross-boundary resolved imports (EXTRACTED): 59
 
 ## Connections
 
@@ -178,6 +178,7 @@ This community groups 77 file(s) rooted at `progs/src` with dominant language c 
 - [EXTRACTED] depends_on community 3 <-> 2 (strength 0.9): Extracted import edge crosses communities: progs/doomgeneric/doomdef.h imports kernel/string.c.
 - [EXTRACTED] depends_on community 4 <-> 2 (strength 0.9): Extracted import edge crosses communities: progs/doomgeneric/doomgeneric_xlib.c imports kernel/string.c.
 - [EXTRACTED] depends_on community 5 <-> 2 (strength 0.9): Extracted import edge crosses communities: tests/test_blur.c imports kernel/string.c.
+- [EXTRACTED] depends_on community 8 <-> 2 (strength 0.9): Extracted import edge crosses communities: tests/test_ext4.c imports kernel/string.c.
 
 ## Risks
 
@@ -192,7 +193,7 @@ This community groups 77 file(s) rooted at `progs/src` with dominant language c 
 
 - Why do 7 file(s) lack file-level docs (e.g. `progs/lisp/lisp.c`)? What purpose do they serve?
 - What would break if the most connected file in progs/src changed?
-- Should progs/src be split, given cohesion 0.70?
+- Should progs/src be split, given cohesion 0.69?
 
 ## Sources
 

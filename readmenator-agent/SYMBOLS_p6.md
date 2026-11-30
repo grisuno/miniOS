@@ -3,6 +3,60 @@ Previous: [SYMBOLS_p5.md](SYMBOLS_p5.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `MINIFS_JOP_RMDIR` | macro | `headers/minifs.h:83` | `#define MINIFS_JOP_RMDIR` |
+| `MINIFS_JOP_TRUNCATE` | macro | `headers/minifs.h:84` | `#define MINIFS_JOP_TRUNCATE` |
+| `MINIFS_JOP_WRITE` | macro | `headers/minifs.h:79` | `#define MINIFS_JOP_WRITE` |
+| `MINIFS_JOURNAL_BLOCKS` | macro | `headers/minifs.h:77` | `#define MINIFS_JOURNAL_BLOCKS` |
+| `MINIFS_JOURNAL_MAX_ENTRIES` | macro | `headers/minifs.h:78` | `#define MINIFS_JOURNAL_MAX_ENTRIES` |
+| `MINIFS_JSTATE_CLEAN` | macro | `headers/minifs.h:87` | `#define MINIFS_JSTATE_CLEAN` |
+| `MINIFS_JSTATE_DIRTY` | macro | `headers/minifs.h:88` | `#define MINIFS_JSTATE_DIRTY` |
+| `MINIFS_MAGIC` | macro | `headers/minifs.h:8` | `#define MINIFS_MAGIC` |
+| `MINIFS_MAX_FILENAME` | macro | `headers/minifs.h:11` | `#define MINIFS_MAX_FILENAME` |
+| `MINIFS_ROOT_INODE` | macro | `headers/minifs.h:12` | `#define MINIFS_ROOT_INODE` |
+| `MINIFS_S_IFDIR` | macro | `headers/minifs.h:18` | `#define MINIFS_S_IFDIR` |
+| `MINIFS_S_IFLNK` | macro | `headers/minifs.h:19` | `#define MINIFS_S_IFLNK` |
+| `MINIFS_S_IFMT` | macro | `headers/minifs.h:16` | `#define MINIFS_S_IFMT` |
+| `MINIFS_S_IFREG` | macro | `headers/minifs.h:17` | `#define MINIFS_S_IFREG` |
+| `MINIFS_S_IRWXG` | macro | `headers/minifs.h:21` | `#define MINIFS_S_IRWXG` |
+| `MINIFS_S_IRWXO` | macro | `headers/minifs.h:22` | `#define MINIFS_S_IRWXO` |
+| `MINIFS_S_IRWXU` | macro | `headers/minifs.h:20` | `#define MINIFS_S_IRWXU` |
+| `MINIFS_VERSION` | macro | `headers/minifs.h:9` | `#define MINIFS_VERSION` |
+| `MiniFSDirEntry` | struct | `headers/minifs.h:68` | `` |
+| `MiniFSFile` | struct | `headers/minifs.h:110` | `` |
+| `MiniFSInode` | struct | `headers/minifs.h:52` | `` |
+| `MiniFSJournalEntry` | struct | `headers/minifs.h:98` | `` |
+| `MiniFSJournalSuper` | struct | `headers/minifs.h:90` | `` |
+| `MiniFSSuper` | struct | `headers/minifs.h:33` | `` |
+| `minifs_access` | function | `headers/minifs.h:135` | `int minifs_access(const char *path);` |
+| `minifs_alloc_block` | function | `headers/minifs.h:143` | `int minifs_alloc_block(void);` |
+| `minifs_alloc_inode` | function | `headers/minifs.h:145` | `int minifs_alloc_inode(void);` |
+| `minifs_compress` | function | `headers/minifs.h:30` | `unsigned int minifs_compress(const void *src, unsigned int src_len, void *dst, unsigned int dst_cap);` |
+| `minifs_create` | function | `headers/minifs.h:122` | `int minifs_create(const char *path, unsigned short mode);` |
+| `minifs_decompress` | function | `headers/minifs.h:31` | `unsigned int minifs_decompress(const void *src, unsigned int src_len, void *dst, unsigned int dst_cap);` |
+| `minifs_dir_add_entry` | function | `headers/minifs.h:139` | `int minifs_dir_add_entry(int dir_inode, const char *name, int child_inode, unsigned char type);` |
+| `minifs_dir_lookup` | function | `headers/minifs.h:138` | `int minifs_dir_lookup(int dir_inode, const char *name);` |
+| `minifs_dir_read` | function | `headers/minifs.h:141` | `int minifs_dir_read(int dir_inode, int index, MiniFSDirEntry *out, char *name_out);` |
+| `minifs_dir_remove_entry` | function | `headers/minifs.h:140` | `int minifs_dir_remove_entry(int dir_inode, const char *name);` |
+| `minifs_file_close` | function | `headers/minifs.h:159` | `int minifs_file_close(MiniFSFile *f);` |
+| `minifs_file_open` | function | `headers/minifs.h:158` | `MiniFSFile *minifs_file_open(int inode_num, int flags);` |
+| `minifs_free_block` | function | `headers/minifs.h:144` | `void minifs_free_block(unsigned int block);` |
+| `minifs_free_inode` | function | `headers/minifs.h:146` | `void minifs_free_inode(int inode_num);` |
+| `minifs_get_lba_start` | function | `headers/minifs.h:161` | `unsigned int minifs_get_lba_start(void);` |
+| `minifs_get_total_blocks` | function | `headers/minifs.h:162` | `unsigned int minifs_get_total_blocks(void);` |
+| `minifs_init` | function | `headers/minifs.h:117` | `void minifs_init(void);` |
+| `minifs_inode_alloc_block` | function | `headers/minifs.h:148` | `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logical_block);` |
+| `minifs_inode_get_block` | function | `headers/minifs.h:147` | `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logical_block, unsigned int *phys_block);` |
+| `minifs_is_mounted` | function | `headers/minifs.h:120` | `int minifs_is_mounted(void);` |
+| `minifs_journal_abort` | function | `headers/minifs.h:155` | `void minifs_journal_abort(void);` |
+| `minifs_journal_add_block` | function | `headers/minifs.h:151` | `void minifs_journal_add_block(unsigned int block);` |
+| `minifs_journal_begin` | function | `headers/minifs.h:150` | `void minifs_journal_begin(unsigned int txn_id);` |
+| `minifs_journal_clear` | function | `headers/minifs.h:154` | `void minifs_journal_clear(void);` |
+| `minifs_journal_commit` | function | `headers/minifs.h:153` | `int minifs_journal_commit(unsigned int txn_id);` |
+| `minifs_journal_recover` | function | `headers/minifs.h:156` | `void minifs_journal_recover(void);` |
+| `minifs_journal_touch` | function | `headers/minifs.h:152` | `void minifs_journal_touch(unsigned int phys);` |
+| `minifs_mkdir` | function | `headers/minifs.h:123` | `int minifs_mkdir(const char *path, unsigned short mode);` |
+| `minifs_mount` | function | `headers/minifs.h:118` | `int minifs_mount(void);` |
+| `minifs_read` | function | `headers/minifs.h:131` | `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len);` |
 | `minifs_rename` | function | `headers/minifs.h:130` | `int minifs_rename(const char *oldpath, const char *newpath);` |
 | `minifs_resolve_path` | function | `headers/minifs.h:137` | `int minifs_resolve_path(const char *path);` |
 | `minifs_rmdir` | function | `headers/minifs.h:125` | `int minifs_rmdir(const char *path);` |
@@ -442,59 +496,5 @@ Previous: [SYMBOLS_p5.md](SYMBOLS_p5.md)
 | `pt_clone_user` | function | `headers/sched.h:456` | `uint64_t pt_clone_user(uint64_t parent_cr3);` |
 | `pt_free_user` | function | `headers/sched.h:457` | `void pt_free_user(uint64_t cr3);` |
 | `resume_iretq` | function | `headers/sched.h:408` | `void resume_iretq(void);` |
-| `rlimit_cpu_exceeded` | function | `headers/sched.h:397` | `int rlimit_cpu_exceeded(int pid);` |
-| `rlimit_cpu_tick` | function | `headers/sched.h:398` | `void rlimit_cpu_tick(int pid);` |
-| `sched_idle_on_kernel_cr3` | function | `headers/sched.h:359` | `int sched_idle_on_kernel_cr3(int cpu);` |
-| `sched_init` | function | `headers/sched.h:379` | `void sched_init(void);` |
-| `sched_lock` | variable | `headers/sched.h:337` | `extern spinlock_t sched_lock;` |
-| `sched_ready` | variable | `headers/sched.h:338` | `extern volatile int sched_ready;` |
-| `sched_set_nice` | function | `headers/sched.h:393` | `int sched_set_nice(int pid, int nice);` |
-| `schedtop_report` | function | `headers/sched.h:381` | `void schedtop_report(void);` |
-| `schedule` | function | `headers/sched.h:392` | `void schedule(void);` |
-| `seccomp_allow_one` | function | `headers/sched.h:395` | `int seccomp_allow_one(int pid, int n);` |
-| `seccomp_denied` | function | `headers/sched.h:396` | `int seccomp_denied(int pid, int n);` |
-| `seccomp_deny_one` | function | `headers/sched.h:394` | `int seccomp_deny_one(int pid, int n);` |
-| `shell_nchildren` | function | `headers/sched.h:447` | `int shell_nchildren(void);` |
-| `shell_reap_nb` | function | `headers/sched.h:445` | `int shell_reap_nb(int *pid_out, int *code_out);` |
-| `shell_reap_one` | function | `headers/sched.h:446` | `int shell_reap_one(int pid, int *code_out);` |
-| `smp_ap_idle_loop` | function | `headers/sched.h:389` | `void smp_ap_idle_loop(void);` |
-| `smp_dbg_bad_gs` | variable | `headers/sched.h:367` | `extern volatile unsigned smp_dbg_bad_gs;` |
-| `smp_dispatches` | variable | `headers/sched.h:360` | `extern volatile unsigned long smp_dispatches[MAX_CPUS];` |
-| `smp_idle_polls` | variable | `headers/sched.h:361` | `extern volatile unsigned long smp_idle_polls[MAX_CPUS];` |
-| `switch_save_only` | function | `headers/sched.h:401` | `void switch_save_only(proc_t *prev);` |
-| `switch_to` | function | `headers/sched.h:399` | `void switch_to(proc_t *prev, proc_t *next);` |
-| `switch_to_notrap` | function | `headers/sched.h:400` | `void switch_to_notrap(proc_t *prev, proc_t *next);` |
-| `sys_ticks` | variable | `headers/sched.h:335` | `extern volatile uint64_t sys_ticks;` |
-| `syscall_frame_current` | function | `headers/sched.h:245` | `const syscall_frame_t *syscall_frame_current(void);` |
-| `syscall_frame_t` | struct | `headers/sched.h:235` | `` |
-| `timer_tick` | function | `headers/sched.h:453` | `void timer_tick(void);` |
-| `tss_init_ap` | function | `headers/sched.h:388` | `void tss_init_ap(int cpu);` |
-| `user_program_active` | variable | `headers/sched.h:336` | `extern volatile int user_program_active;` |
-| `yield` | function | `headers/sched.h:409` | `void yield(void);` |
-| `SBPF_A` | macro | `headers/seccomp_bpf.h:84` | `#define SBPF_A` |
-| `SBPF_ABS` | macro | `headers/seccomp_bpf.h:63` | `#define SBPF_ABS` |
-| `SBPF_ADD` | macro | `headers/seccomp_bpf.h:66` | `#define SBPF_ADD` |
-| `SBPF_ALU` | macro | `headers/seccomp_bpf.h:57` | `#define SBPF_ALU` |
-| `SBPF_AND` | macro | `headers/seccomp_bpf.h:71` | `#define SBPF_AND` |
-| `SBPF_AUDIT_ARCH_X86_64` | macro | `headers/seccomp_bpf.h:49` | `#define SBPF_AUDIT_ARCH_X86_64` |
-| `SBPF_CLASS` | macro | `headers/seccomp_bpf.h:52` | `#define SBPF_CLASS(c)` |
-| `SBPF_DATA_SIZE` | macro | `headers/seccomp_bpf.h:31` | `#define SBPF_DATA_SIZE` |
-| `SBPF_DIV` | macro | `headers/seccomp_bpf.h:69` | `#define SBPF_DIV` |
-| `SBPF_ERR_INVALID` | macro | `headers/seccomp_bpf.h:35` | `#define SBPF_ERR_INVALID` |
-| `SBPF_IMM` | macro | `headers/seccomp_bpf.h:62` | `#define SBPF_IMM` |
-| `SBPF_JA` | macro | `headers/seccomp_bpf.h:77` | `#define SBPF_JA` |
-| `SBPF_JEQ` | macro | `headers/seccomp_bpf.h:78` | `#define SBPF_JEQ` |
-| `SBPF_JGE` | macro | `headers/seccomp_bpf.h:80` | `#define SBPF_JGE` |
-| `SBPF_JGT` | macro | `headers/seccomp_bpf.h:79` | `#define SBPF_JGT` |
-| `SBPF_JMP` | macro | `headers/seccomp_bpf.h:58` | `#define SBPF_JMP` |
-| `SBPF_JSET` | macro | `headers/seccomp_bpf.h:81` | `#define SBPF_JSET` |
-| `SBPF_K` | macro | `headers/seccomp_bpf.h:82` | `#define SBPF_K` |
-| `SBPF_LD` | macro | `headers/seccomp_bpf.h:53` | `#define SBPF_LD` |
-| `SBPF_LDX` | macro | `headers/seccomp_bpf.h:54` | `#define SBPF_LDX` |
-| `SBPF_LEN` | macro | `headers/seccomp_bpf.h:65` | `#define SBPF_LEN` |
-| `SBPF_LSH` | macro | `headers/seccomp_bpf.h:72` | `#define SBPF_LSH` |
-| `SBPF_MAX_INSNS` | macro | `headers/seccomp_bpf.h:30` | `#define SBPF_MAX_INSNS` |
-| `SBPF_MEM` | macro | `headers/seccomp_bpf.h:64` | `#define SBPF_MEM` |
-| `SBPF_MEMWORDS` | macro | `headers/seccomp_bpf.h:32` | `#define SBPF_MEMWORDS` |
 
 Next: [SYMBOLS_p7.md](SYMBOLS_p7.md)

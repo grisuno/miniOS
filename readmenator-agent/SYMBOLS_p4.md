@@ -3,6 +3,60 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `hal_mmio_write16` | function | `headers/arch/x86/hal_io.h:144` | `static inline void hal_mmio_write16(volatile unsigned short *addr,                               ...` |
+| `hal_mmio_write32` | function | `headers/arch/x86/hal_io.h:123` | `static inline void hal_mmio_write32(volatile unsigned *addr, unsigned val)` |
+| `hal_mmio_write64` | function | `headers/arch/x86/hal_io.h:133` | `static inline void hal_mmio_write64(volatile unsigned long long *addr,                           ...` |
+| `hal_mmio_write8` | function | `headers/arch/x86/hal_io.h:155` | `static inline void hal_mmio_write8(volatile unsigned char *addr,                                 ...` |
+| `hal_outb` | function | `headers/arch/x86/hal_io.h:189` | `static inline void hal_outb(unsigned short port, unsigned char val)` |
+| `hal_outb` | function | `headers/arch/x86/hal_io.h:230` | `static inline void hal_outb(unsigned short port, unsigned char val)` |
+| `hal_outw` | function | `headers/arch/x86/hal_io.h:202` | `static inline void hal_outw(unsigned short port, unsigned short val)` |
+| `hal_outw` | function | `headers/arch/x86/hal_io.h:242` | `static inline void hal_outw(unsigned short port, unsigned short val)` |
+| `hal_pic_eoi` | function | `headers/arch/x86/hal_io.h:220` | `static inline void hal_pic_eoi(int irq)` |
+| `hal_pic_eoi` | function | `headers/arch/x86/hal_io.h:259` | `static inline void hal_pic_eoi(int irq)` |
+| `ARCH_X86_MSR_H` | macro | `headers/arch/x86/msr.h:2` | `#define ARCH_X86_MSR_H` |
+| `MSR_FSBASE` | macro | `headers/arch/x86/msr.h:22` | `#define MSR_FSBASE` |
+| `MSR_GSBASE` | macro | `headers/arch/x86/msr.h:23` | `#define MSR_GSBASE` |
+| `MSR_KERNEL_GS_BASE` | macro | `headers/arch/x86/msr.h:24` | `#define MSR_KERNEL_GS_BASE` |
+| `MSR_LSTAR` | macro | `headers/arch/x86/msr.h:20` | `#define MSR_LSTAR` |
+| `MSR_SFMASK` | macro | `headers/arch/x86/msr.h:21` | `#define MSR_SFMASK` |
+| `MSR_STAR` | macro | `headers/arch/x86/msr.h:19` | `#define MSR_STAR` |
+| `rdmsr` | function | `headers/arch/x86/msr.h:13` | `static inline unsigned long rdmsr(unsigned msr)` |
+| `wrmsr` | function | `headers/arch/x86/msr.h:8` | `static inline void wrmsr(unsigned msr, unsigned long val)` |
+| `ARENA_DEFAULT_ALIGN` | macro | `headers/arena.h:38` | `#define ARENA_DEFAULT_ALIGN` |
+| `MINIOS_ARENA_H` | macro | `headers/arena.h:33` | `#define MINIOS_ARENA_H` |
+| `arena_align_up` | function | `headers/arena.h:62` | `static inline size_t arena_align_up(size_t n, size_t align)` |
+| `arena_alloc` | function | `headers/arena.h:81` | `static inline void *arena_alloc(arena_t *a, size_t size, size_t align)` |
+| `arena_bytes_for` | function | `headers/arena.h:74` | `static inline size_t arena_bytes_for(size_t count, size_t elem_size)` |
+| `arena_checkpoint` | function | `headers/arena.h:113` | `static inline size_t arena_checkpoint(const arena_t *a)` |
+| `arena_contains` | function | `headers/arena.h:128` | `static inline int arena_contains(const arena_t *a, const void *ptr)` |
+| `arena_free_bytes` | function | `headers/arena.h:101` | `static inline size_t arena_free_bytes(const arena_t *a)` |
+| `arena_init` | function | `headers/arena.h:48` | `static inline void arena_init(arena_t *a, void *block, size_t size)` |
+| `arena_reset` | function | `headers/arena.h:107` | `static inline void arena_reset(arena_t *a)` |
+| `arena_rewind` | function | `headers/arena.h:119` | `static inline int arena_rewind(arena_t *a, size_t checkpoint)` |
+| `arena_used` | function | `headers/arena.h:95` | `static inline size_t arena_used(const arena_t *a)` |
+| `kfree` | function | `headers/arena.h:25` | `* kfree(back);` |
+| `kmalloc` | function | `headers/arena.h:3` | `* * A bump arena serves one kmalloc (kernel) or malloc (ring-3) with pointer * bumps instead of N allocator round...` |
+| `minios_arena` | struct | `headers/arena.h:41` | `` |
+| `AUDIO_CHANNELS_MONO` | macro | `headers/audio.h:16` | `#define AUDIO_CHANNELS_MONO` |
+| `AUDIO_FORMAT_S16` | macro | `headers/audio.h:18` | `#define AUDIO_FORMAT_S16` |
+| `AUDIO_FORMAT_U8` | macro | `headers/audio.h:17` | `#define AUDIO_FORMAT_U8` |
+| `AUDIO_H` | macro | `headers/audio.h:2` | `#define AUDIO_H` |
+| `AUDIO_RATE_DEFAULT` | macro | `headers/audio.h:15` | `#define AUDIO_RATE_DEFAULT` |
+| `audio_get_volume` | function | `headers/audio.h:34` | `unsigned audio_get_volume(void);` |
+| `audio_init` | function | `headers/audio.h:21` | `int audio_init(void);` |
+| `audio_pcm_close` | function | `headers/audio.h:30` | `void audio_pcm_close(void);` |
+| `audio_pcm_open` | function | `headers/audio.h:27` | `int audio_pcm_open(unsigned rate, unsigned channels, unsigned format);` |
+| `audio_pcm_pump` | function | `headers/audio.h:29` | `void audio_pcm_pump(void);` |
+| `audio_pcm_submit` | function | `headers/audio.h:28` | `int audio_pcm_submit(const void *buf, unsigned len);` |
+| `audio_sb16_present` | function | `headers/audio.h:37` | `int audio_sb16_present(void);` |
+| `audio_set_volume` | function | `headers/audio.h:33` | `void audio_set_volume(unsigned volume);` |
+| `audio_stream_close` | function | `headers/audio.h:41` | `void audio_stream_close(int id);` |
+| `audio_stream_open` | function | `headers/audio.h:40` | `int audio_stream_open(void);` |
+| `audio_stream_submit` | function | `headers/audio.h:42` | `int audio_stream_submit(int id, const void *buf, unsigned len);` |
+| `audio_stream_volume` | function | `headers/audio.h:43` | `void audio_stream_volume(int id, unsigned char vol);` |
+| `audio_tone` | function | `headers/audio.h:24` | `void audio_tone(unsigned freq);` |
+| `AVATAR_DATA_H` | macro | `headers/avatar_data.h:6` | `#define AVATAR_DATA_H` |
+| `AVATAR_SIZE` | macro | `headers/avatar_data.h:8` | `#define AVATAR_SIZE` |
 | `BATCH_ERR_COUNT` | macro | `headers/batch.h:49` | `#define BATCH_ERR_COUNT` |
 | `BATCH_ERR_OPCODE` | macro | `headers/batch.h:51` | `#define BATCH_ERR_OPCODE` |
 | `BATCH_ERR_PTR` | macro | `headers/batch.h:50` | `#define BATCH_ERR_PTR` |
@@ -442,59 +496,5 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 | `Elf64_Xword` | type_alias | `headers/kernel.h:735` | `typedef unsigned long long Elf64_Xword;` |
 | `HEAP_BASE` | macro | `headers/kernel.h:204` | `#define HEAP_BASE` |
 | `HEAP_SIZE` | macro | `headers/kernel.h:205` | `#define HEAP_SIZE` |
-| `KERNEL_H` | macro | `headers/kernel.h:2` | `#define KERNEL_H` |
-| `KEVENT_MAX` | macro | `headers/kernel.h:881` | `#define KEVENT_MAX` |
-| `KEY_ARR_DOWN` | macro | `headers/kernel.h:151` | `#define KEY_ARR_DOWN` |
-| `KEY_ARR_LEFT` | macro | `headers/kernel.h:153` | `#define KEY_ARR_LEFT` |
-| `KEY_ARR_RIGHT` | macro | `headers/kernel.h:152` | `#define KEY_ARR_RIGHT` |
-| `KEY_ARR_UP` | macro | `headers/kernel.h:150` | `#define KEY_ARR_UP` |
-| `KEY_BACKSPACE` | macro | `headers/kernel.h:138` | `#define KEY_BACKSPACE` |
-| `KEY_CAPS` | macro | `headers/kernel.h:142` | `#define KEY_CAPS` |
-| `KEY_CSI` | macro | `headers/kernel.h:149` | `#define KEY_CSI` |
-| `KEY_DOWN` | macro | `headers/kernel.h:145` | `#define KEY_DOWN` |
-| `KEY_E0` | macro | `headers/kernel.h:143` | `#define KEY_E0` |
-| `KEY_END` | macro | `headers/kernel.h:168` | `#define KEY_END` |
-| `KEY_END_SEQ` | macro | `headers/kernel.h:155` | `#define KEY_END_SEQ` |
-| `KEY_ENTER` | macro | `headers/kernel.h:139` | `#define KEY_ENTER` |
-| `KEY_ESC` | macro | `headers/kernel.h:148` | `#define KEY_ESC` |
-| `KEY_F11` | macro | `headers/kernel.h:163` | `#define KEY_F11` |
-| `KEY_F5` | macro | `headers/kernel.h:162` | `#define KEY_F5` |
-| `KEY_HOME` | macro | `headers/kernel.h:167` | `#define KEY_HOME` |
-| `KEY_HOME_SEQ` | macro | `headers/kernel.h:154` | `#define KEY_HOME_SEQ` |
-| `KEY_LALT` | macro | `headers/kernel.h:165` | `#define KEY_LALT` |
-| `KEY_LCTRL` | macro | `headers/kernel.h:160` | `#define KEY_LCTRL` |
-| `KEY_LEFT` | macro | `headers/kernel.h:158` | `#define KEY_LEFT` |
-| `KEY_LSHIFT` | macro | `headers/kernel.h:140` | `#define KEY_LSHIFT` |
-| `KEY_PGDN` | macro | `headers/kernel.h:147` | `#define KEY_PGDN` |
-| `KEY_PGDN_SEQ` | macro | `headers/kernel.h:157` | `#define KEY_PGDN_SEQ` |
-| `KEY_PGUP` | macro | `headers/kernel.h:146` | `#define KEY_PGUP` |
-| `KEY_PGUP_SEQ` | macro | `headers/kernel.h:156` | `#define KEY_PGUP_SEQ` |
-| `KEY_RALT` | macro | `headers/kernel.h:166` | `#define KEY_RALT` |
-| `KEY_RCTRL` | macro | `headers/kernel.h:161` | `#define KEY_RCTRL` |
-| `KEY_RIGHT` | macro | `headers/kernel.h:159` | `#define KEY_RIGHT` |
-| `KEY_RSHIFT` | macro | `headers/kernel.h:141` | `#define KEY_RSHIFT` |
-| `KEY_SUPER_L` | macro | `headers/kernel.h:170` | `#define KEY_SUPER_L` |
-| `KEY_SUPER_R` | macro | `headers/kernel.h:171` | `#define KEY_SUPER_R` |
-| `KEY_TAB` | macro | `headers/kernel.h:169` | `#define KEY_TAB` |
-| `KEY_TILDE` | macro | `headers/kernel.h:164` | `#define KEY_TILDE` |
-| `KEY_UP` | macro | `headers/kernel.h:144` | `#define KEY_UP` |
-| `KFD_MAX` | macro | `headers/kernel.h:845` | `#define KFD_MAX` |
-| `KFILE` | struct | `headers/kernel.h:470` | `` |
-| `KMALLOC_PAGE` | macro | `headers/kernel.h:220` | `#define KMALLOC_PAGE` |
-| `KPROG_MAX` | macro | `headers/kernel.h:625` | `#define KPROG_MAX` |
-| `KProg` | struct | `headers/kernel.h:632` | `` |
-| `KSYM_MAX` | macro | `headers/kernel.h:624` | `#define KSYM_MAX` |
-| `KSym` | struct | `headers/kernel.h:627` | `` |
-| `LDSO_REGION_BASE` | macro | `headers/kernel.h:194` | `#define LDSO_REGION_BASE` |
-| `LDSO_REGION_END` | macro | `headers/kernel.h:196` | `#define LDSO_REGION_END` |
-| `LDSO_REGION_SIZE` | macro | `headers/kernel.h:195` | `#define LDSO_REGION_SIZE` |
-| `LINUX_PROT_EXEC` | macro | `headers/kernel.h:804` | `#define LINUX_PROT_EXEC` |
-| `LINUX_PROT_READ` | macro | `headers/kernel.h:802` | `#define LINUX_PROT_READ` |
-| `LINUX_PROT_WRITE` | macro | `headers/kernel.h:803` | `#define LINUX_PROT_WRITE` |
-| `PCI_MMIO_SIZE` | macro | `headers/kernel.h:211` | `#define PCI_MMIO_SIZE` |
-| `PORT_IO_DEFINED` | macro | `headers/kernel.h:22` | `#define PORT_IO_DEFINED` |
-| `PTE_DEMAND` | macro | `headers/kernel.h:798` | `#define PTE_DEMAND` |
-| `PTE_DEMAND_EXEC` | macro | `headers/kernel.h:801` | `#define PTE_DEMAND_EXEC` |
-| `PTE_DEMAND_READ` | macro | `headers/kernel.h:799` | `#define PTE_DEMAND_READ` |
 
 Next: [SYMBOLS_p5.md](SYMBOLS_p5.md)

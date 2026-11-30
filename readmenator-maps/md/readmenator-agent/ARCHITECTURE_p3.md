@@ -2,6 +2,14 @@
 Previous: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)
 
 ## Internal Dependencies (continued)
+- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_bsp.h`
+- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_data.h`
+- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_draw.h`
+- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_main.h`
+- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_plane.h`
+- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_segs.h`
+- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_things.h`
+- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/tables.h`
 - `progs/doomgeneric/r_main.c` -> `progs/doomgeneric/d_loop.h`
 - `progs/doomgeneric/r_main.c` -> `progs/doomgeneric/doomdef.h`
 - `progs/doomgeneric/r_main.c` -> `progs/doomgeneric/m_bbox.h`
@@ -284,6 +292,7 @@ Previous: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)
 - `progs/wl/wlcomp.c` -> `progs/wl/wl_pixbuf.h`
 - `qga.c` -> `headers/qga.h`
 - `qga.c` -> `headers/rtc.h`
+- `smp.c` -> `headers/acpi_hw.h`
 - `smp.c` -> `headers/ap_stub.h`
 - `smp.c` -> `headers/arch/x86/boot/bootdefs.h`
 - `smp.c` -> `headers/arch/x86/cpu_setup.h`
@@ -293,6 +302,8 @@ Previous: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)
 - `tests/stubs/kernel.h` -> `kernel/string.c`
 - `tests/test_abi.c` -> `headers/abi.h`
 - `tests/test_abi.c` -> `progs/minios_abi.h`
+- `tests/test_acpi.c` -> `headers/acpi.h`
+- `tests/test_acpi.c` -> `kernel/string.c`
 - `tests/test_arena.c` -> `headers/arena.h`
 - `tests/test_arena.c` -> `kernel/string.c`
 - `tests/test_batch.c` -> `headers/batch.h`

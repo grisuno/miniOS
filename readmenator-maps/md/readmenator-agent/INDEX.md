@@ -10,7 +10,7 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `arch/x86/isr_stubs.S` | - | x86 | 24 | 0 |
 | `arch/x86/syscall_entry.S` | - | x86 | 4 | 0 |
 | `arch/x86/tlb_nmi.S` | - | x86 | 1 | 0 |
-| `boot/uefi_stub.c` | Docstring: boot/uefi_stub.c -- Minimal MiniOS UEFI stub (Phase 1). | misc | 50 | 0 |
+| `boot/uefi_stub.c` | Docstring: boot/uefi_stub.c -- Minimal MiniOS UEFI stub (Phase 1). | misc | 52 | 0 |
 | `bootloader.c` | - | root | 2 | 0 |
 | `drivers/ahci.c` | Docstring: drivers/ahci.c -- Polled AHCI (SATA) disk driver. | drivers | 130 | 0 |
 | `drivers/block.c` | Block device layer for MiniFS. | drivers | 19 | 0 |
@@ -38,8 +38,10 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `fs/vfs.c` | ramdisk_vfs_readdir: Docstring: List ramdisk leaves under dir ("" or "/" is root). | fs | 44 | 0 |
 | `fs/zip.c` | — the unzip/zip shell builtins over the miniz zip library. | fs | 10 | 0 |
 | `headers/abi.h` | Docstring: abi.h -- Boot-time ABI manifest gate contract. | headers | 10 | 3 |
+| `headers/acpi.h` | Docstring: ACPI platform discovery contract. | headers | 34 | 4 |
+| `headers/acpi_hw.h` | Docstring: Kernel-side ACPI platform contract (kernel/acpi_hw.c). | headers | 8 | 4 |
 | `headers/ap_stub.h` | generated from ap_stub.bin - do not edit | headers | 0 | 1 |
-| `headers/arch/x86/boot/bootdefs.h` | centralized configuration for the MiniOS two-stage boot path. | misc | 157 | 14 |
+| `headers/arch/x86/boot/bootdefs.h` | centralized configuration for the MiniOS two-stage boot path. | misc | 167 | 16 |
 | `headers/arch/x86/cpu_setup.h` | per-CPU control-register setup shared by the BSP (kmain) | headers_arch_x86 | 2 | 2 |
 | `headers/arch/x86/hal_io.h` | Docstring: x86 port I/O hardware abstraction contract. | headers_arch_x86 | 69 | 9 |
 | `headers/arch/x86/msr.h` | Model-Specific Register access for x86-64. | headers_arch_x86 | 9 | 7 |
@@ -129,6 +131,8 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `headers/zip.h` | — MiniOS integration API for the miniz zip library. | headers | 3 | 2 |
 | `kernel.c` | Mediator: boot orchestration and the syscall trampoline. | root | 15 | 0 |
 | `kernel/abi.c` | Docstring: kernel/abi.c -- Boot-time ABI manifest gate. | kernel | 3 | 0 |
+| `kernel/acpi.c` | Docstring: Pure ACPI table parser (contract in headers/acpi.h). | kernel | 69 | 0 |
+| `kernel/acpi_hw.c` | Docstring: ACPI platform glue (contract in headers/acpi_hw.h). | kernel | 33 | 0 |
 | `kernel/batch.c` | Docstring: kernel/batch.c -- Ordered batch executor. | kernel | 1 | 0 |
 | `kernel/clip.c` | Docstring: kernel/clip.c -- Shared text clipboard. | kernel | 4 | 0 |
 | `kernel/console.c` | Execution-context output: text console, capture, libc names. | kernel | 29 | 0 |
@@ -158,9 +162,9 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `kernel/scrollback.c` | Console scrollback ring buffer. | kernel | 8 | 0 |
 | `kernel/seccomp_bpf.c` | Docstring: seccomp_bpf.c -- classic BPF checker and interpreter for Linux | kernel | 12 | 0 |
 | `kernel/serial.c` | COM1 16550 UART driver. | kernel | 9 | 0 |
-| `kernel/shell.c` | ShellRunDir: Runnable-file lookup: a bare name is mapped to a toolchain directory by its suffix... | kernel | 98 | 0 |
+| `kernel/shell.c` | ShellRunDir: Runnable-file lookup: a bare name is mapped to a toolchain directory by its suffix... | kernel | 97 | 0 |
 | `kernel/spawn.c` | Docstring: Save the caller shared-window view into ctx. | kernel | 9 | 0 |
-| `kernel/string.c` | Kernel string and memory functions. | kernel | 18 | 91 |
+| `kernel/string.c` | Kernel string and memory functions. | kernel | 18 | 92 |
 | `kernel/symtab.c` | - | kernel | 7 | 0 |
 | `kernel/sync.c` | Blocking synchronization primitives (roadmap Phase 3.1). | kernel | 28 | 0 |
 | `kernel/syscalls.c` | Linux x86-64 syscall dispatcher and SYS_SPAWN. | kernel | 263 | 0 |
@@ -481,20 +485,16 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `progs/wl/wl_pixbuf.h` | Docstring: heap pixel store for the Wayland-mini server. | wl | 18 | 2 |
 | `progs/wl/wlcomp.c` | wlcomp - Wayland-mini ring-3 compositor (ADR-0024, ADR-0026). | wl | 47 | 0 |
 | `qga.c` | MiniOS QEMU guest agent (QGA). | root | 27 | 0 |
-| `smp.c` | SMP application-processor bring-up. | root | 43 | 0 |
+| `smp.c` | SMP application-processor bring-up. | root | 53 | 0 |
 | `tests/host_aes.sh` | host-side verification for the AES-256-CTR command tools. | tests | 3 | 0 |
 | `tests/host_codecs.sh` | reusable host-side verification for the in-OS codec tools. | tests | 5 | 0 |
 | `tests/stubs/kernel.h` | Docstring: Host-test stand-in for headers/kernel.h (tests/stubs first on | misc | 15 | 0 |
 | `tests/test_abi.c` | Docstring: tests/test_abi.c -- Host test for the ABI manifest gate. | tests | 2 | 0 |
+| `tests/test_acpi.c` | host suite for the pure ACPI parser in kernel/acpi.c | tests | 34 | 0 |
 | `tests/test_arena.c` | Docstring: host test for the bump arena (make test-arena). | tests | 2 | 0 |
 | `tests/test_batch.c` | Docstring: Host test for kernel/batch.c (make test-batch). | tests | 3 | 0 |
 | `tests/test_blur.c` | Docstring: Host test for headers/wm_blur.h (make test-blur). | tests | 4 | 0 |
 | `tests/test_chrome.c` | Docstring: Host test for headers/wm_chrome.h (make test-chrome). | tests | 2 | 0 |
 | `tests/test_dock.c` | Docstring: Host test for headers/wm_dock.h (make test-dock). | tests | 2 | 0 |
-| `tests/test_doom_pwad.py` | host contract suite for tools/doom_pwad.py. | tests | 44 | 0 |
-| `tests/test_driver.c` | Host test for the Strategy-pattern device registry. | tests | 5 | 0 |
-| `tests/test_ext4.c` | Docstring: Host test for the ext4 loopback driver (make test-ext4). | tests | 31 | 0 |
-| `tests/test_fat32.c` | Docstring: Host test for the FAT32 loopback driver (make test-fat). | tests | 29 | 0 |
-| `tests/test_fault.c` | fault-injection suite (boyscout gap #10). | tests | 11 | 0 |
 
 Next: [INDEX_p2.md](INDEX_p2.md)

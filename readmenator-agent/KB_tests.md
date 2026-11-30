@@ -30,6 +30,47 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `main` (function, line 25) `int main(void)`
 - Depends on: `headers/abi.h`, `progs/minios_abi.h`
 
+## tests/test_acpi.c
+- Doc: host suite for the pure ACPI parser in kernel/acpi.c
+- Layer: testing
+- Language: c
+- Symbols:
+  - `view` (function, line 30) `static const void *view(uint64_t phys, uint32_t len, void *ctx)`
+  - `put_sig` (function, line 37) `static void put_sig(unsigned char *dst, const char *src, unsigned n)`
+  - `w16` (function, line 42) `static void w16(unsigned at, unsigned v)`
+  - `w32` (function, line 43) `static void w32(unsigned at, unsigned long v)`
+  - `w64` (function, line 44) `static void w64(unsigned at, unsigned long long v)`
+  - `fix_sum` (function, line 46) `static void fix_sum(unsigned at, unsigned len, unsigned sum_off)`
+  - `sdt` (function, line 51) `static void sdt(unsigned at, const char *sig, unsigned len)`
+  - `seal` (function, line 58) `static void seal(unsigned at)`
+  - `build_madt` (function, line 70) `static void build_madt(void)`
+  - `build_fadt` (function, line 90) `static void build_fadt(void)`
+  - `build_dsdt` (function, line 108) `static void build_dsdt(const unsigned char *aml, unsigned n)`
+  - `build_roots` (function, line 115) `static void build_roots(int rev)`
+  - `build_all` (function, line 135) `static void build_all(int rev)`
+  - `test_full_parse` (function, line 144) `static void test_full_parse(void)`
+  - `test_rsdt_fallbacks` (function, line 169) `static void test_rsdt_fallbacks(void)`
+  - `test_table_rejects` (function, line 189) `static void test_table_rejects(void)`
+  - `test_madt_bounds` (function, line 210) `static void test_madt_bounds(void)`
+  - `test_fadt_variants` (function, line 250) `static void test_fadt_variants(void)`
+  - `test_aml` (function, line 278) `static void test_aml(void)`
+  - `test_pm1_value` (function, line 301) `static void test_pm1_value(void)`
+  - `test_rsdp_scan` (function, line 308) `static void test_rsdp_scan(void)`
+  - `main` (function, line 330) `int main(void)`
+  - `MEM_SIZE` (macro, line 12) `#define MEM_SIZE`
+  - `RSDP_AT` (macro, line 13) `#define RSDP_AT`
+  - `RSDT_AT` (macro, line 14) `#define RSDT_AT`
+  - `XSDT_AT` (macro, line 15) `#define XSDT_AT`
+  - `MADT_AT` (macro, line 16) `#define MADT_AT`
+  - `FADT_AT` (macro, line 17) `#define FADT_AT`
+  - `DSDT_AT` (macro, line 18) `#define DSDT_AT`
+  - `FADT_LEN` (macro, line 19) `#define FADT_LEN`
+  - `PM1A_CNT_PORT` (macro, line 20) `#define PM1A_CNT_PORT`
+  - `LAPIC_DEFAULT` (macro, line 21) `#define LAPIC_DEFAULT`
+  - `IOAPIC_ADDR` (macro, line 22) `#define IOAPIC_ADDR`
+  - `CHECK` (macro, line 28) `#define CHECK(c, m)`
+- Depends on: `headers/acpi.h`, `kernel/string.c`
+
 ## tests/test_arena.c
 - Doc: Docstring: host test for the bump arena (make test-arena).
 - Layer: testing
@@ -448,24 +489,6 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `test_install_refuses_traversal_name` (method, line 327) `def test_install_refuses_traversal_name(self)`
   - `test_install_twice_succeeds` (method, line 334) `def test_install_twice_succeeds(self)`
   - `test_cli_install` (method, line 344) `def test_cli_install(self)`
-
-## tests/test_modifiers.c
-- Doc: Docstring: Designated initializers, so adding a member cannot silently
-- Layer: testing
-- Language: c
-- Symbols:
-  - `main` (function, line 24) `int main(void)`
-  - `CHECK` (macro, line 17) `#define CHECK(cond, msg)`
-- Depends on: `headers/drivers/modifiers.h`
-
-## tests/test_notify.c
-- Layer: testing
-- Language: c
-- Symbols:
-  - `probe_handler` (function, line 16) `static void probe_handler(const wm_notify_event_t *e)`
-  - `main` (function, line 22) `int main(void)`
-  - `CHECK` (macro, line 9) `#define CHECK(cond, msg)`
-- Depends on: `headers/wm_notify.h`
 
 
 Next: [KB_tests_p2.md](KB_tests_p2.md)

@@ -7,6 +7,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `arch/x86/boot/stage1.S` -> `headers/arch/x86/boot/bootdefs.h`
 - `arch/x86/boot/stage2.S` -> `headers/arch/x86/boot/bootdefs.h`
 - `arch/x86/syscall_entry.S` -> `headers/syscall_asm.h`
+- `boot/uefi_stub.c` -> `headers/arch/x86/boot/bootdefs.h`
 - `drivers/ahci.c` -> `headers/arch/x86/hal_io.h`
 - `drivers/ahci.c` -> `headers/driver.h`
 - `drivers/ahci.c` -> `headers/drivers/ahci.h`
@@ -84,6 +85,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `fs/vfs.c` -> `headers/ext4.h`
 - `fs/vfs.c` -> `headers/fat32.h`
 - `fs/vfs.c` -> `headers/minifs.h`
+- `headers/acpi_hw.h` -> `headers/acpi.h`
 - `headers/arch/x86/cpu_setup.h` -> `headers/arch/x86/boot/bootdefs.h`
 - `headers/editor.h` -> `headers/kernel.h`
 - `headers/futex.h` -> `headers/sched.h`
@@ -121,6 +123,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `headers/wm_render.h` -> `headers/wm_window.h`
 - `headers/wm_window.h` -> `headers/wm_geom.h`
 - `kernel.c` -> `headers/abi.h`
+- `kernel.c` -> `headers/acpi_hw.h`
 - `kernel.c` -> `headers/arch/x86/boot/bootdefs.h`
 - `kernel.c` -> `headers/arch/x86/cpu_setup.h`
 - `kernel.c` -> `headers/arch/x86/msr.h`
@@ -140,6 +143,10 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `kernel.c` -> `headers/syscall_asm.h`
 - `kernel.c` -> `headers/vga_fb.h`
 - `kernel/abi.c` -> `headers/abi.h`
+- `kernel/acpi.c` -> `headers/acpi.h`
+- `kernel/acpi_hw.c` -> `headers/acpi.h`
+- `kernel/acpi_hw.c` -> `headers/acpi_hw.h`
+- `kernel/acpi_hw.c` -> `headers/arch/x86/boot/bootdefs.h`
 - `kernel/batch.c` -> `headers/batch.h`
 - `kernel/console.c` -> `headers/sched.h`
 - `kernel/console.c` -> `headers/vga_fb.h`
@@ -224,6 +231,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `kernel/sched.c` -> `headers/vga_fb.h`
 - `kernel/seccomp_bpf.c` -> `headers/seccomp_bpf.h`
 - `kernel/serial.c` -> `headers/sched.h`
+- `kernel/shell.c` -> `headers/acpi_hw.h`
 - `kernel/shell.c` -> `headers/drivers/ahci.h`
 - `kernel/shell.c` -> `headers/drivers/kbd.h`
 - `kernel/shell.c` -> `headers/drivers/nvme.h`
@@ -488,13 +496,5 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `progs/doomgeneric/doomgeneric_minios.c` -> `kernel/string.c`
 - `progs/doomgeneric/doomgeneric_minios.c` -> `progs/doomgeneric/doomgeneric.h`
 - `progs/doomgeneric/doomgeneric_minios.c` -> `progs/doomgeneric/doomkeys.h`
-- `progs/doomgeneric/doomgeneric_minios.c` -> `progs/doomgeneric/s_sound.h`
-- `progs/doomgeneric/doomgeneric_minios.c` -> `progs/minios_abi.h`
-- `progs/doomgeneric/doomgeneric_sdl.c` -> `progs/doomgeneric/doomgeneric.h`
-- `progs/doomgeneric/doomgeneric_sdl.c` -> `progs/doomgeneric/doomkeys.h`
-- `progs/doomgeneric/doomgeneric_sdl.c` -> `progs/doomgeneric/m_argv.h`
-- `progs/doomgeneric/doomgeneric_sdl.c` -> `progs/pokemon/minios_stubs/SDL.h`
-- `progs/doomgeneric/doomgeneric_soso.c` -> `kernel/string.c`
-- `progs/doomgeneric/doomgeneric_soso.c` -> `progs/doomgeneric/doomgeneric.h`
 
 Next: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)

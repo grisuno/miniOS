@@ -3,6 +3,205 @@ Previous: [SYMBOLS_p25.md](SYMBOLS_p25.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `wpix_raw` | function | `progs/wl/wl_pixbuf.h:115` | `static unsigned char *wpix_raw(struct wpix_store *s)` |
+| `wpix_slot` | struct | `progs/wl/wl_pixbuf.h:48` | `` |
+| `wpix_store` | struct | `progs/wl/wl_pixbuf.h:55` | `` |
+| `wpix_tmp` | function | `progs/wl/wl_pixbuf.h:136` | `static int wpix_tmp(struct wpix_store *s, size_t need)` |
+| `wpix_used` | function | `progs/wl/wl_pixbuf.h:95` | `static size_t wpix_used(const struct wpix_store *s)` |
+| `WLCOMP_CFG_DEFAULT` | macro | `progs/wl/wlcomp.c:53` | `#define WLCOMP_CFG_DEFAULT` |
+| `WLCOMP_H` | macro | `progs/wl/wlcomp.c:40` | `#define WLCOMP_H` |
+| `WLCOMP_W` | macro | `progs/wl/wlcomp.c:39` | `#define WLCOMP_W` |
+| `forever` | function | `progs/wl/wlcomp.c:844` | `* one of the WL_MAX_SURFACES slots forever (eight bad names used to lock  * every real client out...` |
+| `main` | function | `progs/wl/wlcomp.c:1467` | `int main(int argc, char **argv)` |
+| `wlclient_find` | function | `progs/wl/wlcomp.c:1005` | `static const wlclient_pat_t *wlclient_find(const char *name)` |
+| `wlclient_pat_t` | struct | `progs/wl/wlcomp.c:995` | `` |
+| `wlcomp_cfg_t` | struct | `progs/wl/wlcomp.c:43` | `` |
+| `wlcomp_clean` | function | `progs/wl/wlcomp.c:1137` | `static int wlcomp_clean(void)` |
+| `wlcomp_client` | function | `progs/wl/wlcomp.c:1034` | `static int wlcomp_client(const char *box, const char *pat)` |
+| `wlcomp_demo` | function | `progs/wl/wlcomp.c:189` | `static int wlcomp_demo(wl_comp_t *c)` |
+| `wlcomp_demo_blit` | function | `progs/wl/wlcomp.c:214` | `static int wlcomp_demo_blit(wl_comp_t *c, unsigned char *fb)` |
+| `wlcomp_emit` | function | `progs/wl/wlcomp.c:260` | `static int wlcomp_emit(unsigned char *s, int cap, int o, unsigned int id,         unsigned int op...` |
+| `wlcomp_once` | function | `progs/wl/wlcomp.c:1165` | `static int wlcomp_once(void)` |
+| `wlcomp_palette` | function | `progs/wl/wlcomp.c:139` | `static int wlcomp_palette(void)` |
+| `wlcomp_path` | function | `progs/wl/wlcomp.c:1103` | `static int wlcomp_path(char *dst, int cap, const char *name)` |
+| `wlcomp_pattern` | function | `progs/wl/wlcomp.c:150` | `static void wlcomp_pattern(unsigned char *dst, int w, int h,         unsigned char a, unsigned ch...` |
+| `wlcomp_selftest` | function | `progs/wl/wlcomp.c:345` | `static int wlcomp_selftest(void)` |
+| `wlcomp_server` | function | `progs/wl/wlcomp.c:1197` | `static int wlcomp_server(void)` |
+| `wlcomp_session` | function | `progs/wl/wlcomp.c:272` | `static int wlcomp_session(wl_comp_t *c, wl_client_t *cl)` |
+| `wlcomp_sys_dir_list` | function | `progs/wl/wlcomp.c:129` | `static long wlcomp_sys_dir_list(const char *path, char *buf, long cap)` |
+| `wlcomp_sys_kbd` | function | `progs/wl/wlcomp.c:97` | `static long wlcomp_sys_kbd(void)` |
+| `wlcomp_sys_kbd_raw` | function | `progs/wl/wlcomp.c:105` | `static long wlcomp_sys_kbd_raw(long on)` |
+| `wlcomp_sys_mouse` | function | `progs/wl/wlcomp.c:89` | `static long wlcomp_sys_mouse(int *m)` |
+| `wlcomp_sys_palette` | function | `progs/wl/wlcomp.c:81` | `static long wlcomp_sys_palette(unsigned char *pal)` |
+| `wlcomp_sys_present` | function | `progs/wl/wlcomp.c:65` | `static long wlcomp_sys_present(long buf)` |
+| `wlcomp_sys_present_origin` | function | `progs/wl/wlcomp.c:73` | `static long wlcomp_sys_present_origin(long buf, int *origin)` |
+| `wlcomp_sys_title` | function | `progs/wl/wlcomp.c:57` | `static long wlcomp_sys_title(const char *t)` |
+| `wlcomp_sys_vga_mode` | function | `progs/wl/wlcomp.c:113` | `static long wlcomp_sys_vga_mode(long on)` |
+| `wlcomp_sys_yield` | function | `progs/wl/wlcomp.c:121` | `static long wlcomp_sys_yield(void)` |
+| `wlserv_box_known` | function | `progs/wl/wlcomp.c:830` | `static int wlserv_box_known(const wlserv_t *s, const char *box)` |
+| `wlserv_clean_ev` | function | `progs/wl/wlcomp.c:765` | `static void wlserv_clean_ev(void)` |
+| `wlserv_close` | function | `progs/wl/wlcomp.c:798` | `static int wlserv_close(wlserv_t *s, unsigned int id)` |
+| `wlserv_drain` | function | `progs/wl/wlcomp.c:933` | `static int wlserv_drain(wlserv_t *s)` |
+| `wlserv_ev_clear` | function | `progs/wl/wlcomp.c:706` | `static void wlserv_ev_clear(wlserv_t *s, int b)` |
+| `wlserv_fit` | function | `progs/wl/wlcomp.c:547` | `static void wlserv_fit(wlserv_t *s)` |
+| `wlserv_focus_box` | function | `progs/wl/wlcomp.c:664` | `static int wlserv_focus_box(const wlserv_t *s)` |
+| `wlserv_gc_strays` | function | `progs/wl/wlcomp.c:609` | `static void wlserv_gc_strays(void)` |
+| `wlserv_init` | function | `progs/wl/wlcomp.c:418` | `static void wlserv_init(wlserv_t *s)` |
+| `wlserv_key` | function | `progs/wl/wlcomp.c:686` | `static void wlserv_key(wlserv_t *s, unsigned char byte)` |
+| `wlserv_load_raw` | function | `progs/wl/wlcomp.c:502` | `static int wlserv_load_raw(wlserv_t *s, int b, int idx)` |
+| `wlserv_present` | function | `progs/wl/wlcomp.c:467` | `static int wlserv_present(wlserv_t *s)` |
+| `wlserv_push_ev` | function | `progs/wl/wlcomp.c:717` | `static void wlserv_push_ev(wlserv_t *s, int fx, int fy, int buttons)` |
+| `wlserv_recolor` | function | `progs/wl/wlcomp.c:450` | `static void wlserv_recolor(wl_comp_t *c)` |
+| `wlserv_relayout_present` | function | `progs/wl/wlcomp.c:1123` | `static int wlserv_relayout_present(wlserv_t *s)` |
+| `wlserv_slot` | function | `progs/wl/wlcomp.c:437` | `static int wlserv_slot(const wl_comp_t *c, unsigned int id)` |
+| `wlserv_t` | struct | `progs/wl/wlcomp.c:406` | `` |
+| `channel` | function | `qga.c:10` | `* * Polled channel (no interrupt controller): qga_init sets up COM2 and * qga_poll, called from raw_blocking_getc...` |
+| `qga_b64_encode` | function | `qga.c:231` | `static void qga_b64_encode(const unsigned char *in, int n)` |
+| `qga_cmd_exec` | function | `qga.c:306` | `static void qga_cmd_exec(const struct qga_pair *pairs, int n)` |
+| `qga_cmd_file_close` | function | `qga.c:384` | `static void qga_cmd_file_close(const struct qga_pair *pairs, int n)` |
+| `qga_cmd_file_open` | function | `qga.c:334` | `static void qga_cmd_file_open(const struct qga_pair *pairs, int n)` |
+| `qga_cmd_file_read` | function | `qga.c:360` | `static void qga_cmd_file_read(const struct qga_pair *pairs, int n)` |
+| `qga_cmd_get_time` | function | `qga.c:281` | `static void qga_cmd_get_time(void)` |
+| `qga_cmd_shutdown` | function | `qga.c:316` | `static void qga_cmd_shutdown(const struct qga_pair *pairs, int n)` |
+| `qga_dispatch` | function | `qga.c:401` | `static void qga_dispatch(struct qga_pair *pairs, int n)` |
+| `qga_err` | function | `qga.c:210` | `static void qga_err(const char *klass, const char *desc)` |
+| `qga_file_size` | function | `qga.c:329` | `static int qga_file_size(const KFILE *f)` |
+| `qga_get_int` | function | `qga.c:166` | `static int qga_get_int(const struct qga_pair *pairs, int n, const char *key, long *out)` |
+| `qga_get_str` | function | `qga.c:158` | `static const char *qga_get_str(const struct qga_pair *pairs, int n, const char *key)` |
+| `qga_init` | function | `qga.c:35` | `void qga_init(void)` |
+| `qga_pair` | struct | `qga.c:49` | `` |
+| `qga_parse_flat` | function | `qga.c:147` | `static int qga_parse_flat(const char *s, struct qga_pair *out, int max)` |
+| `qga_parse_object` | function | `qga.c:65` | `static int qga_parse_object(const char **pp, struct qga_pair *out, int max,                      ...` |
+| `qga_poll` | function | `qga.c:446` | `void qga_poll(void)` |
+| `qga_putc` | function | `qga.c:30` | `static void qga_putc(char c)` |
+| `qga_puts_resp` | function | `qga.c:218` | `static void qga_puts_resp(void)` |
+| `qga_resp_put_long` | function | `qga.c:201` | `static void qga_resp_put_long(long v)` |
+| `qga_resp_putc_enc` | function | `qga.c:194` | `static void qga_resp_putc_enc(char c)` |
+| `qga_resp_puts` | function | `qga.c:186` | `static void qga_resp_puts(const char *s)` |
+| `qga_resp_reset` | function | `qga.c:184` | `static void qga_resp_reset(void)` |
+| `qga_rx_ready` | function | `qga.c:28` | `static int qga_rx_ready(void)` |
+| `qga_tx_ready` | function | `qga.c:27` | `static int qga_tx_ready(void)` |
+| `qga_ws` | function | `qga.c:56` | `static int qga_ws(char c)` |
+| `BSP` | function | `smp.c:286` | `* were programmed only on the BSP (syscall_init runs in kmain), so * an AP's first sysretq loaded SS from a zeroed...` |
+| `INIT` | function | `smp.c:474` | `* INIT (edge-triggered): resets APs to wait-for-SIPI state. * QEMU 11 drops level-triggered INIT (delivery status...` |
+| `LAPIC_BASE` | macro | `smp.c:30` | `#define LAPIC_BASE` |
+| `LAPIC_EOI_OFF` | macro | `smp.c:40` | `#define LAPIC_EOI_OFF` |
+| `LAPIC_ICR_ALL_EXC` | macro | `smp.c:49` | `#define LAPIC_ICR_ALL_EXC` |
+| `LAPIC_ICR_BUSY` | macro | `smp.c:46` | `#define LAPIC_ICR_BUSY` |
+| `LAPIC_ICR_DEST_SHIFT` | macro | `smp.c:55` | `#define LAPIC_ICR_DEST_SHIFT` |
+| `LAPIC_ICR_HI` | macro | `smp.c:33` | `#define LAPIC_ICR_HI` |
+| `LAPIC_ICR_IDLE_SPINS` | macro | `smp.c:54` | `#define LAPIC_ICR_IDLE_SPINS` |
+| `LAPIC_ICR_INIT` | macro | `smp.c:47` | `#define LAPIC_ICR_INIT` |
+| `LAPIC_ICR_LEVEL` | macro | `smp.c:50` | `#define LAPIC_ICR_LEVEL` |
+| `LAPIC_ICR_LO` | macro | `smp.c:34` | `#define LAPIC_ICR_LO` |
+| `LAPIC_ICR_NMI` | macro | `smp.c:52` | `#define LAPIC_ICR_NMI` |
+| `LAPIC_ICR_SIPI` | macro | `smp.c:48` | `#define LAPIC_ICR_SIPI` |
+| `LAPIC_ICR_TRIGGER` | macro | `smp.c:51` | `#define LAPIC_ICR_TRIGGER` |
+| `LAPIC_ID_OFF` | macro | `smp.c:31` | `#define LAPIC_ID_OFF` |
+| `LAPIC_LVT_EXTINT` | macro | `smp.c:39` | `#define LAPIC_LVT_EXTINT` |
+| `LAPIC_LVT_LINT0` | macro | `smp.c:36` | `#define LAPIC_LVT_LINT0` |
+| `LAPIC_LVT_LINT1` | macro | `smp.c:37` | `#define LAPIC_LVT_LINT1` |
+| `LAPIC_LVT_MASKED` | macro | `smp.c:38` | `#define LAPIC_LVT_MASKED` |
+| `LAPIC_LVT_TIMER` | macro | `smp.c:35` | `#define LAPIC_LVT_TIMER` |
+| `LAPIC_PDPT_SLOT` | macro | `smp.c:82` | `#define LAPIC_PDPT_SLOT` |
+| `LAPIC_PD_ADDR` | macro | `smp.c:81` | `#define LAPIC_PD_ADDR` |
+| `LAPIC_PD_IDX` | macro | `smp.c:83` | `#define LAPIC_PD_IDX` |
+| `LAPIC_SVR_ENABLE` | macro | `smp.c:45` | `#define LAPIC_SVR_ENABLE` |
+| `LAPIC_SVR_OFF` | macro | `smp.c:32` | `#define LAPIC_SVR_OFF` |
+| `LAPIC_TIMER_CUR` | macro | `smp.c:43` | `#define LAPIC_TIMER_CUR` |
+| `LAPIC_TIMER_DIV` | macro | `smp.c:41` | `#define LAPIC_TIMER_DIV` |
+| `LAPIC_TIMER_DIVIDE_16` | macro | `smp.c:72` | `#define LAPIC_TIMER_DIVIDE_16` |
+| `LAPIC_TIMER_INIT` | macro | `smp.c:42` | `#define LAPIC_TIMER_INIT` |
+| `LAPIC_TIMER_PERIODIC` | macro | `smp.c:73` | `#define LAPIC_TIMER_PERIODIC` |
+| `LAPIC_XAPIC_MAX_ID` | macro | `smp.c:56` | `#define LAPIC_XAPIC_MAX_ID` |
+| `PIT_HZ` | macro | `smp.c:69` | `#define PIT_HZ` |
+| `SIPI_VECTOR` | macro | `smp.c:66` | `#define SIPI_VECTOR` |
+| `SMP_AP_WAIT_MS` | macro | `smp.c:64` | `#define SMP_AP_WAIT_MS` |
+| `SMP_INIT_DELAY_MS` | macro | `smp.c:62` | `#define SMP_INIT_DELAY_MS` |
+| `SMP_SIPI_DELAY_MS` | macro | `smp.c:63` | `#define SMP_SIPI_DELAY_MS` |
+| `ap_delay` | function | `smp.c:160` | `static void ap_delay(void)` |
+| `ap_lapic_timer_init` | function | `smp.c:229` | `static void ap_lapic_timer_init(void)` |
+| `ap_lapic_timer_start` | function | `smp.c:223` | `static void ap_lapic_timer_start(void)` |
+| `lapic_calibrate` | function | `smp.c:189` | `static void lapic_calibrate(void)` |
+| `lapic_icr_wait` | function | `smp.c:372` | `static void lapic_icr_wait(void)` |
+| `lapic_read` | function | `smp.c:107` | `static unsigned lapic_read(unsigned off)` |
+| `lapic_send_to` | function | `smp.c:381` | `static void lapic_send_to(unsigned apic_id, unsigned icr_lo)` |
+| `lapic_write` | function | `smp.c:110` | `static void lapic_write(unsigned off, unsigned val)` |
+| `map_lapic` | function | `smp.c:147` | `static int map_lapic(void)` |
+| `routine` | function | `smp.c:314` | `* routine (FreeDom's fetch threads, under -smp 2). */ cpu_enable_caches();` |
+| `smp_init` | function | `smp.c:441` | `void smp_init(void)` |
+| `smp_nmi_broadcast` | function | `smp.c:132` | `void smp_nmi_broadcast(void)` |
+| `smp_start_ap` | function | `smp.c:396` | `static int smp_start_ap(unsigned apic_id)` |
+| `smp_start_from_madt` | function | `smp.c:419` | `static void smp_start_from_madt(const acpi_info_t *a)` |
+| `smp_wait_ms` | function | `smp.c:389` | `static void smp_wait_ms(unsigned long ms)` |
+| `syscall_entry` | function | `smp.c:105` | `extern void syscall_entry(void);` |
+| `bad` | function | `tests/host_aes.sh:24` | `` |
+| `ok` | function | `tests/host_aes.sh:23` | `` |
+| `rd` | function | `tests/host_aes.sh:25` | `` |
+| `bad` | function | `tests/host_codecs.sh:23` | `` |
+| `gen_input` | function | `tests/host_codecs.sh:27` | `` |
+| `ok` | function | `tests/host_codecs.sh:22` | `` |
+| `reject` | function | `tests/host_codecs.sh:40` | `` |
+| `roundtrip` | function | `tests/host_codecs.sh:31` | `` |
+| `PCI_MMIO_SIZE` | macro | `tests/stubs/kernel.h:22` | `#define PCI_MMIO_SIZE` |
+| `TEST_STUB_KERNEL_H` | macro | `tests/stubs/kernel.h:14` | `#define TEST_STUB_KERNEL_H` |
+| `__attribute__` | function | `tests/stubs/kernel.h:30` | `static __attribute__((unused)) void kfree(void *p)` |
+| `__attribute__` | function | `tests/stubs/kernel.h:34` | `static __attribute__((unused)) void *kmalloc_aligned(unsigned long size, unsigned long align)` |
+| `__attribute__` | function | `tests/stubs/kernel.h:51` | `static __attribute__((unused)) int kprintf(const char *fmt, ...)` |
+| `__attribute__` | function | `tests/stubs/kernel.h:60` | `static __attribute__((unused)) int kmm_make_uncached(unsigned long phys, unsigned long len)` |
+| `__attribute__` | function | `tests/stubs/kernel.h:66` | `static __attribute__((unused)) unsigned long kmm_map_device(unsigned long phys,                  ...` |
+| `__attribute__` | function | `tests/stubs/kernel.h:74` | `static __attribute__((unused)) unsigned long ktime_ms(void)` |
+| `__attribute__` | function | `tests/stubs/kernel.h:80` | `static __attribute__((unused)) irqflags_t spin_save_irq(void)` |
+| `__attribute__` | function | `tests/stubs/kernel.h:84` | `static __attribute__((unused)) void spin_restore_irq(irqflags_t flags)` |
+| `irqflags_t` | type_alias | `tests/stubs/kernel.h:77` | `typedef unsigned long irqflags_t;` |
+| `kmemcpy` | macro | `tests/stubs/kernel.h:49` | `#define kmemcpy` |
+| `kmemset` | macro | `tests/stubs/kernel.h:48` | `#define kmemset` |
+| `observe` | function | `tests/stubs/kernel.h:8` | `* the tests must observe (fed scancodes, queued bytes, registered devices)  * is recorded in vari...` |
+| `stub_ms_now` | variable | `tests/stubs/kernel.h:72` | `extern unsigned long stub_ms_now;` |
+| `expect` | function | `tests/test_abi.c:16` | `static void expect(const char *name, const char *manifest, int want)` |
+| `main` | function | `tests/test_abi.c:25` | `int main(void)` |
+| `CHECK` | macro | `tests/test_acpi.c:28` | `#define CHECK(c, m)` |
+| `DSDT_AT` | macro | `tests/test_acpi.c:18` | `#define DSDT_AT` |
+| `FADT_AT` | macro | `tests/test_acpi.c:17` | `#define FADT_AT` |
+| `FADT_LEN` | macro | `tests/test_acpi.c:19` | `#define FADT_LEN` |
+| `IOAPIC_ADDR` | macro | `tests/test_acpi.c:22` | `#define IOAPIC_ADDR` |
+| `LAPIC_DEFAULT` | macro | `tests/test_acpi.c:21` | `#define LAPIC_DEFAULT` |
+| `MADT_AT` | macro | `tests/test_acpi.c:16` | `#define MADT_AT` |
+| `MEM_SIZE` | macro | `tests/test_acpi.c:12` | `#define MEM_SIZE` |
+| `PM1A_CNT_PORT` | macro | `tests/test_acpi.c:20` | `#define PM1A_CNT_PORT` |
+| `RSDP_AT` | macro | `tests/test_acpi.c:13` | `#define RSDP_AT` |
+| `RSDT_AT` | macro | `tests/test_acpi.c:14` | `#define RSDT_AT` |
+| `XSDT_AT` | macro | `tests/test_acpi.c:15` | `#define XSDT_AT` |
+| `build_all` | function | `tests/test_acpi.c:135` | `static void build_all(int rev)` |
+| `build_dsdt` | function | `tests/test_acpi.c:108` | `static void build_dsdt(const unsigned char *aml, unsigned n)` |
+| `build_fadt` | function | `tests/test_acpi.c:90` | `static void build_fadt(void)` |
+| `build_madt` | function | `tests/test_acpi.c:70` | `static void build_madt(void)` |
+| `build_roots` | function | `tests/test_acpi.c:115` | `static void build_roots(int rev)` |
+| `fix_sum` | function | `tests/test_acpi.c:46` | `static void fix_sum(unsigned at, unsigned len, unsigned sum_off)` |
+| `main` | function | `tests/test_acpi.c:330` | `int main(void)` |
+| `put_sig` | function | `tests/test_acpi.c:37` | `static void put_sig(unsigned char *dst, const char *src, unsigned n)` |
+| `sdt` | function | `tests/test_acpi.c:51` | `static void sdt(unsigned at, const char *sig, unsigned len)` |
+| `seal` | function | `tests/test_acpi.c:58` | `static void seal(unsigned at)` |
+| `test_aml` | function | `tests/test_acpi.c:278` | `static void test_aml(void)` |
+| `test_fadt_variants` | function | `tests/test_acpi.c:250` | `static void test_fadt_variants(void)` |
+| `test_full_parse` | function | `tests/test_acpi.c:144` | `static void test_full_parse(void)` |
+| `test_madt_bounds` | function | `tests/test_acpi.c:210` | `static void test_madt_bounds(void)` |
+| `test_pm1_value` | function | `tests/test_acpi.c:301` | `static void test_pm1_value(void)` |
+| `test_rsdp_scan` | function | `tests/test_acpi.c:308` | `static void test_rsdp_scan(void)` |
+| `test_rsdt_fallbacks` | function | `tests/test_acpi.c:169` | `static void test_rsdt_fallbacks(void)` |
+| `test_table_rejects` | function | `tests/test_acpi.c:189` | `static void test_table_rejects(void)` |
+| `view` | function | `tests/test_acpi.c:30` | `static const void *view(uint64_t phys, uint32_t len, void *ctx)` |
+| `w16` | function | `tests/test_acpi.c:42` | `static void w16(unsigned at, unsigned v)` |
+| `w32` | function | `tests/test_acpi.c:43` | `static void w32(unsigned at, unsigned long v)` |
+| `w64` | function | `tests/test_acpi.c:44` | `static void w64(unsigned at, unsigned long long v)` |
+| `CHECK` | macro | `tests/test_arena.c:14` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_arena.c:23` | `int main(void)` |
+| `CHECK` | macro | `tests/test_batch.c:17` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_batch.c:31` | `int main(void)` |
+| `stub_dispatch` | function | `tests/test_batch.c:24` | `static long stub_dispatch(uint32_t opcode)` |
+| `CHECK` | macro | `tests/test_blur.c:19` | `#define CHECK(cond, msg)` |
+| `GRID_H` | macro | `tests/test_blur.c:27` | `#define GRID_H` |
+| `GRID_W` | macro | `tests/test_blur.c:26` | `#define GRID_W` |
 | `main` | function | `tests/test_blur.c:29` | `int main(void)` |
 | `CHECK` | macro | `tests/test_chrome.c:16` | `#define CHECK(cond, msg)` |
 | `main` | function | `tests/test_chrome.c:23` | `int main(void)` |
@@ -297,204 +496,5 @@ Previous: [SYMBOLS_p25.md](SYMBOLS_p25.md)
 | `t_wrap` | function | `tests/test_pcm.c:44` | `static void t_wrap(void)` |
 | `t_zero_cap` | function | `tests/test_pcm.c:91` | `static void t_zero_cap(void)` |
 | `CHECK` | macro | `tests/test_percpu_rq.c:17` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_percpu_rq.c:24` | `int main(void)` |
-| `CHECK` | macro | `tests/test_pipe.c:16` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_pipe.c:23` | `int main(void)` |
-| `check` | function | `tests/test_ps2_keymap.c:19` | `static void check(int cond, const char *name)` |
-| `feed_seq` | function | `tests/test_ps2_keymap.c:29` | `static int feed_seq(ps2_state *s, const unsigned char *seq, int n, ps2_key *out)` |
-| `main` | function | `tests/test_ps2_keymap.c:293` | `int main(void)` |
-| `press` | function | `tests/test_ps2_keymap.c:36` | `static int press(ps2_state *s, unsigned char code, ps2_key *out)` |
-| `release` | function | `tests/test_ps2_keymap.c:41` | `static int release(ps2_state *s, unsigned char code, ps2_key *out)` |
-| `test_caps_lock` | function | `tests/test_ps2_keymap.c:69` | `static void test_caps_lock(void)` |
-| `test_chords_have_no_text` | function | `tests/test_ps2_keymap.c:128` | `static void test_chords_have_no_text(void)` |
-| `test_control_key_text` | function | `tests/test_ps2_keymap.c:111` | `static void test_control_key_text(void)` |
-| `test_extended_keys` | function | `tests/test_ps2_keymap.c:150` | `static void test_extended_keys(void)` |
-| `test_fail_closed` | function | `tests/test_ps2_keymap.c:280` | `static void test_fail_closed(void)` |
-| `test_function_keys` | function | `tests/test_ps2_keymap.c:202` | `static void test_function_keys(void)` |
-| `test_keypad_num_lock` | function | `tests/test_ps2_keymap.c:218` | `static void test_keypad_num_lock(void)` |
-| `test_letters_and_shift` | function | `tests/test_ps2_keymap.c:45` | `static void test_letters_and_shift(void)` |
-| `test_prefix_sequences` | function | `tests/test_ps2_keymap.c:263` | `static void test_prefix_sequences(void)` |
-| `test_punctuation` | function | `tests/test_ps2_keymap.c:90` | `static void test_punctuation(void)` |
-| `CHECK` | macro | `tests/test_randmix.c:16` | `#define CHECK(c, m)` |
-| `main` | function | `tests/test_randmix.c:24` | `int main(void)` |
-| `popcount64` | function | `tests/test_randmix.c:18` | `static int popcount64(unsigned long x)` |
-| `CHECK` | macro | `tests/test_rcu.c:30` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_rcu.c:37` | `int main(void)` |
-| `rcu_host_cpu` | function | `tests/test_rcu.c:19` | `cpu_t *rcu_host_cpu(void)` |
-| `test_cb` | function | `tests/test_rcu.c:23` | `static void test_cb(void *arg)` |
-| `CHECK` | macro | `tests/test_rtc.c:16` | `#define CHECK(c, m)` |
-| `main` | function | `tests/test_rtc.c:18` | `int main(void)` |
-| `CHECK` | macro | `tests/test_sanitize.c:41` | `#define CHECK(cond, msg)` |
-| `EFAULT` | macro | `tests/test_sanitize.c:13` | `#define EFAULT` |
-| `copy_probe` | function | `tests/test_sanitize.c:61` | `static long copy_probe(unsigned long uptr, long count, unsigned long elemsz)` |
-| `kmemcpy` | function | `tests/test_sanitize.c:32` | `void *kmemcpy(void *dst, const void *src, unsigned long n)` |
-| `main` | function | `tests/test_sanitize.c:67` | `int main(void)` |
-| `range_probe` | function | `tests/test_sanitize.c:48` | `static long range_probe(unsigned long p, long len)` |
-| `str_probe` | function | `tests/test_sanitize.c:54` | `static long str_probe(unsigned long p)` |
-| `user_range_ok` | function | `tests/test_sanitize.c:20` | `int user_range_ok(unsigned long p, unsigned long len)` |
-| `user_str_ok` | function | `tests/test_sanitize.c:26` | `int user_str_ok(unsigned long p, unsigned long maxlen)` |
-| `ARGS2_OFF` | macro | `tests/test_seccomp_bpf.c:30` | `#define ARGS2_OFF` |
-| `CHECK` | macro | `tests/test_seccomp_bpf.c:17` | `#define CHECK(cond, msg)` |
-| `JUMP` | macro | `tests/test_seccomp_bpf.c:22` | `#define JUMP(c, k, t, f)` |
-| `NR_MMAP` | macro | `tests/test_seccomp_bpf.c:27` | `#define NR_MMAP` |
-| `NR_MPROTECT` | macro | `tests/test_seccomp_bpf.c:28` | `#define NR_MPROTECT` |
-| `NR_OPEN` | macro | `tests/test_seccomp_bpf.c:26` | `#define NR_OPEN` |
-| `NR_READ` | macro | `tests/test_seccomp_bpf.c:24` | `#define NR_READ` |
-| `NR_WRITE` | macro | `tests/test_seccomp_bpf.c:25` | `#define NR_WRITE` |
-| `PROT_EXEC` | macro | `tests/test_seccomp_bpf.c:29` | `#define PROT_EXEC` |
-| `STMT` | macro | `tests/test_seccomp_bpf.c:21` | `#define STMT(c, k)` |
-| `data_for` | function | `tests/test_seccomp_bpf.c:34` | `static sbpf_data data_for(int nr, unsigned long long a2)` |
-| `main` | function | `tests/test_seccomp_bpf.c:210` | `int main(void)` |
-| `test_action_rank` | function | `tests/test_seccomp_bpf.c:199` | `static void test_action_rank(void)` |
-| `test_alu_and_jumps` | function | `tests/test_seccomp_bpf.c:150` | `static void test_alu_and_jumps(void)` |
-| `test_check_refusals` | function | `tests/test_seccomp_bpf.c:88` | `static void test_check_refusals(void)` |
-| `test_freedom_shape` | function | `tests/test_seccomp_bpf.c:43` | `static void test_freedom_shape(void)` |
-| `test_scratch_flow` | function | `tests/test_seccomp_bpf.c:130` | `static void test_scratch_flow(void)` |
-| `CHECK` | macro | `tests/test_select_map.c:18` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_select_map.c:169` | `int main(void)` |
-| `test_badfd` | function | `tests/test_select_map.c:160` | `static void test_badfd(void)` |
-| `test_bit_ops` | function | `tests/test_select_map.c:25` | `static void test_bit_ops(void)` |
-| `test_count_and_build` | function | `tests/test_select_map.c:50` | `static void test_count_and_build(void)` |
-| `test_result_classes` | function | `tests/test_select_map.c:90` | `static void test_result_classes(void)` |
-| `test_result_hup_read_only` | function | `tests/test_select_map.c:142` | `static void test_result_hup_read_only(void)` |
-| `test_result_only_requested` | function | `tests/test_select_map.c:123` | `static void test_result_only_requested(void)` |
-| `test_union_events` | function | `tests/test_select_map.c:72` | `static void test_union_events(void)` |
-| `CHECK` | macro | `tests/test_sign.c:20` | `#define CHECK(cond, msg)` |
-| `hexval` | function | `tests/test_sign.c:27` | `static unsigned hexval(char c)` |
-| `main` | function | `tests/test_sign.c:51` | `int main(void)` |
-| `unhex` | function | `tests/test_sign.c:33` | `static void unhex(unsigned char *out, const char *in, unsigned n)` |
-| `CHECK` | macro | `tests/test_sync.c:37` | `#define CHECK(cond, msg)` |
-| `fresh_all` | function | `tests/test_sync.c:52` | `static void fresh_all(void)` |
-| `fresh_proc` | function | `tests/test_sync.c:44` | `static void fresh_proc(int pid)` |
-| `main` | function | `tests/test_sync.c:63` | `int main(void)` |
-| `proc_get` | function | `tests/test_sync.c:24` | `proc_t *proc_get(int pid)` |
-| `schedule` | function | `tests/test_sync.c:30` | `void schedule(void)` |
-| `CHECK` | macro | `tests/test_theme.c:16` | `#define CHECK(cond, msg)` |
-| `X` | macro | `tests/test_theme.c:29` | `#define X(k, i)` |
-| `check_theme_file` | function | `tests/test_theme.c:78` | `static void check_theme_file(const char *path)` |
-| `cube_exact` | function | `tests/test_theme.c:74` | `static int cube_exact(long v)` |
-| `main` | function | `tests/test_theme.c:107` | `int main(void)` |
-| `t_name_ok` | function | `tests/test_theme.c:34` | `static int t_name_ok(const char *name)` |
-| `t_parse_line` | function | `tests/test_theme.c:46` | `static int t_parse_line(const char *line, int *idx, long v[3])` |
-| `tslot` | struct | `tests/test_theme.c:23` | `` |
-| `CHECK` | macro | `tests/test_tick.c:17` | `#define CHECK(cond, msg)` |
-| `dummy` | function | `tests/test_tick.c:47` | `static void dummy(void *ctx)` |
-| `main` | function | `tests/test_tick.c:52` | `int main(void)` |
-| `rec_a` | function | `tests/test_tick.c:24` | `static void rec_a(void *ctx)` |
-| `rec_b` | function | `tests/test_tick.c:31` | `static void rec_b(void *ctx)` |
-| `rec_d` | function | `tests/test_tick.c:38` | `static void rec_d(void *ctx)` |
-| `CHECK` | macro | `tests/test_usbblk.c:36` | `#define CHECK(cond, msg)` |
-| `device_find` | function | `tests/test_usbblk.c:26` | `device_t *device_find(const char *name)` |
-| `device_register` | function | `tests/test_usbblk.c:20` | `int device_register(device_t *dev)` |
-| `main` | function | `tests/test_usbblk.c:43` | `int main(void)` |
-| `CHECK` | macro | `tests/test_usbhid.c:41` | `#define CHECK(cond, msg)` |
-| `check_usage` | function | `tests/test_usbhid.c:48` | `static void check_usage(unsigned usage, unsigned char want_sc, int want_e0,                      ...` |
-| `kbd_feed_scancode` | function | `tests/test_usbhid.c:22` | `int kbd_feed_scancode(unsigned char sc)` |
-| `kbd_q_push` | function | `tests/test_usbhid.c:30` | `void kbd_q_push(unsigned char c)` |
-| `main` | function | `tests/test_usbhid.c:59` | `int main(void)` |
-| `CHECK` | macro | `tests/test_vedit_build.c:33` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_vedit_build.c:345` | `int main(void)` |
-| `t_base_of` | function | `tests/test_vedit_build.c:51` | `static int t_base_of(const char *fname, char *dst, size_t cap)` |
-| `t_cmd` | function | `tests/test_vedit_build.c:299` | `static int t_cmd(const char *name)` |
-| `t_has_ext` | function | `tests/test_vedit_build.c:40` | `static int t_has_ext(const char *fname, const char *ext)` |
-| `t_join` | function | `tests/test_vedit_build.c:71` | `static int t_join(const char *dir, const char *base, const char *ext,                   char *dst...` |
-| `t_lang_of` | function | `tests/test_vedit_build.c:101` | `static int t_lang_of(const char *fname)` |
-| `t_link_fmt` | function | `tests/test_vedit_build.c:87` | `static int t_link_fmt(const char *s)` |
-| `t_magic` | function | `tests/test_vedit_build.c:268` | `static int t_magic(const char *text, const char *pat, int *mlen)` |
-| `t_matom` | function | `tests/test_vedit_build.c:188` | `static int t_matom(const char *pat, int c, int *atom_len)` |
-| `t_mclass` | function | `tests/test_vedit_build.c:166` | `static int t_mclass(int c, const char *cls)` |
-| `t_mhere` | function | `tests/test_vedit_build.c:211` | `static int t_mhere(const char *text, const char *pat, int *mlen)` |
-| `t_parse_key` | function | `tests/test_vedit_build.c:312` | `static int t_parse_key(const char *s)` |
-| `t_run_kind` | function | `tests/test_vedit_build.c:121` | `static int t_run_kind(const char *fname)` |
-| `t_str_case` | function | `tests/test_vedit_build.c:131` | `static void t_str_case(char *s, int mode)` |
-| `t_transpose` | function | `tests/test_vedit_build.c:157` | `static void t_transpose(char *s, int len, int pos)` |
-| `CHECK` | macro | `tests/test_vma.c:20` | `#define CHECK(cond, msg)` |
-| `black_height` | function | `tests/test_vma.c:27` | `static int black_height(const vma_node_t *n)` |
-| `count_nodes` | function | `tests/test_vma.c:75` | `static int count_nodes(const vma_node_t *root)` |
-| `main` | function | `tests/test_vma.c:231` | `int main(void)` |
-| `test_file_tags_and_containing` | function | `tests/test_vma.c:167` | `static void test_file_tags_and_containing(void)` |
-| `test_full_drain` | function | `tests/test_vma.c:153` | `static void test_full_drain(void)` |
-| `test_insert_find_delete` | function | `tests/test_vma.c:89` | `static void test_insert_find_delete(void)` |
-| `test_node_recycling` | function | `tests/test_vma.c:201` | `static void test_node_recycling(void)` |
-| `test_pool_exhaustion` | function | `tests/test_vma.c:136` | `static void test_pool_exhaustion(void)` |
-| `tree_valid` | function | `tests/test_vma.c:38` | `static int tree_valid(const vma_node_t *root)` |
-| `LIST_MAX` | macro | `tests/test_vma_bench.c:20` | `#define LIST_MAX` |
-| `bench` | function | `tests/test_vma_bench.c:34` | `static void bench(int n)` |
-| `l_find` | function | `tests/test_vma_bench.c:28` | `static int l_find(unsigned long b)` |
-| `l_insert` | function | `tests/test_vma_bench.c:23` | `static void l_insert(unsigned long b)` |
-| `main` | function | `tests/test_vma_bench.c:54` | `int main(void)` |
-| `now_us` | function | `tests/test_vma_bench.c:13` | `static long now_us(void)` |
-| `CHECK` | macro | `tests/test_wl.c:20` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_wl.c:27` | `int main(void)` |
-| `CHECK` | macro | `tests/test_wm.c:22` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_wm.c:29` | `int main(void)` |
-| `CHECK` | macro | `tests/test_xhci.c:23` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_xhci.c:30` | `int main(void)` |
-| `CHECK` | macro | `tls_test.c:62` | `#define CHECK(name, cond)` |
-| `bytes_eq` | function | `tls_test.c:80` | `static int bytes_eq(const unsigned char *a, const unsigned char *b, int n)` |
-| `hexdigit` | function | `tls_test.c:67` | `static int hexdigit(int c)` |
-| `http_over_tls` | function | `tls_test.c:265` | `static int http_over_tls(int port, const char *host)` |
-| `main` | function | `tls_test.c:349` | `int main(int argc, char **argv)` |
-| `scenario_bad_ca` | function | `tls_test.c:329` | `static int scenario_bad_ca(int port)` |
-| `scenario_bad_host` | function | `tls_test.c:319` | `static int scenario_bad_host(int port)` |
-| `scenario_expired` | function | `tls_test.c:339` | `static int scenario_expired(int port)` |
-| `scenario_good` | function | `tls_test.c:290` | `static int scenario_good(int port)` |
-| `scenario_wild_deep` | function | `tls_test.c:309` | `static int scenario_wild_deep(int port)` |
-| `scenario_wild_good` | function | `tls_test.c:295` | `static int scenario_wild_good(int port)` |
-| `scenario_wild_root` | function | `tls_test.c:299` | `static int scenario_wild_root(int port)` |
-| `tcp_connect` | function | `tls_test.c:249` | `static int tcp_connect(int port)` |
-| `test_gcm` | function | `tls_test.c:114` | `static void test_gcm(void)` |
-| `test_p256` | function | `tls_test.c:154` | `static void test_p256(void)` |
-| `test_rsa_ecdsa_vectors` | function | `tls_test.c:200` | `static void test_rsa_ecdsa_vectors(void)` |
-| `test_sha256` | function | `tls_test.c:88` | `static void test_sha256(void)` |
-| `test_sha384` | function | `tls_test.c:103` | `static void test_sha384(void)` |
-| `tls_test_close` | function | `tls_test.c:54` | `void tls_test_close(int fd)` |
-| `tls_test_recv` | function | `tls_test.c:36` | `int tls_test_recv(int fd, char *buf, int len)` |
-| `tls_test_recv_timeout` | function | `tls_test.c:41` | `int tls_test_recv_timeout(int fd, char *buf, int len, unsigned long ms)` |
-| `tls_test_send` | function | `tls_test.c:26` | `int tls_test_send(int fd, const char *buf, int len)` |
-| `unhex` | function | `tls_test.c:74` | `static void unhex(const char *hex, unsigned char *out, int n)` |
-| `main` | function | `tools/abi_stamp.c:14` | `int main(void)` |
-| `WlBoot` | class | `tools/boot_wl.py:67` | `class WlBoot` |
-| `WlBootConfig` | class | `tools/boot_wl.py:40` | `class WlBootConfig` |
-| `__init__` | method | `tools/boot_wl.py:68` | `def __init__(self, cfg)` |
-| `boot` | method | `tools/boot_wl.py:91` | `def boot(self)` |
-| `close` | method | `tools/boot_wl.py:80` | `def close(self)` |
-| `fail` | method | `tools/boot_wl.py:75` | `def fail(self, msg)` |
-| `headless` | method | `tools/boot_wl.py:182` | `def headless(self)` |
-| `main` | function | `tools/boot_wl.py:226` | `def main()` |
-| `proxy` | method | `tools/boot_wl.py:195` | `def proxy(self)` |
-| `qmp` | method | `tools/boot_wl.py:165` | `def qmp(self, obj)` |
-| `send` | method | `tools/boot_wl.py:135` | `def send(self, line)` |
-| `send_wait` | method | `tools/boot_wl.py:142` | `def send_wait(self, line, timeout)` |
-| `setup` | method | `tools/boot_wl.py:154` | `def setup(self)` |
-| `snapshot` | method | `tools/boot_wl.py:107` | `def snapshot(self, timeout)` |
-| `wait_prompt` | method | `tools/boot_wl.py:124` | `def wait_prompt(self)` |
-| `main` | function | `tools/check_abi_numbers.py:177` | `def main()` |
-| `normalize` | function | `tools/check_abi_numbers.py:142` | `def normalize(minios_name)` |
-| `parse_abi` | function | `tools/check_abi_numbers.py:146` | `def parse_abi(path)` |
-| `parse_dispatch` | function | `tools/check_abi_numbers.py:164` | `def parse_dispatch(path)` |
-| `parse_ld_stubs` | function | `tools/check_abi_numbers.py:157` | `def parse_ld_stubs(path)` |
-| `load_parser` | function | `tools/check_addons.py:22` | `def load_parser()` |
-| `main` | function | `tools/check_addons.py:31` | `def main()` |
-| `compute_cohesion` | function | `tools/check_cohesion.py:31` | `def compute_cohesion(community_nodes, community_edges)` |
-| `extract_communities` | function | `tools/check_cohesion.py:42` | `def extract_communities(cpg)` |
-| `load_cpg` | function | `tools/check_cohesion.py:23` | `def load_cpg(path)` |
-| `main` | function | `tools/check_cohesion.py:58` | `def main()` |
-| `count_symbols` | function | `tools/check_complexity.py:24` | `def count_symbols(filepath)` |
-| `load_approval` | function | `tools/check_complexity.py:46` | `def load_approval(policy_path)` |
-| `main` | function | `tools/check_complexity.py:61` | `def main()` |
-| `Config` | class | `tools/check_fork_stubs.py:18` | `class Config` |
-| `check_stubs` | function | `tools/check_fork_stubs.py:37` | `def check_stubs(text, cfg)` |
-| `handler_body` | function | `tools/check_fork_stubs.py:27` | `def handler_body(text, name)` |
-| `main` | function | `tools/check_fork_stubs.py:52` | `def main()` |
-| `main` | function | `tools/check_kb_sync.py:43` | `def main()` |
-| `regenerate_kb` | function | `tools/check_kb_sync.py:24` | `def regenerate_kb()` |
-| `Config` | class | `tools/check_mutant_anchors.py:17` | `class Config` |
-| `anchor_matches` | function | `tools/check_mutant_anchors.py:84` | `def anchor_matches(repo, target, expr)` |
-| `bash_unquote` | function | `tools/check_mutant_anchors.py:26` | `def bash_unquote(expr)` |
-| `main` | function | `tools/check_mutant_anchors.py:105` | `def main()` |
-| `parse_mutations` | function | `tools/check_mutant_anchors.py:58` | `def parse_mutations(text)` |
-| `unescaped_quote` | function | `tools/check_mutant_anchors.py:41` | `def unescaped_quote(expr)` |
-| `Config` | class | `tools/check_spin_discipline.py:23` | `class Config` |
 
 Next: [SYMBOLS_p27.md](SYMBOLS_p27.md)

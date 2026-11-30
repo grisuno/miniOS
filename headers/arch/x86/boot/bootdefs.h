@@ -19,6 +19,9 @@
  *   0x07C00 - 0x07DFF  stage 1 (boot sector)
  *   0x07E00 - 0x07E14  disk address packet, boot drive and KASLR base scratch
  *   0x07E20 - 0x07E2B  VBE framebuffer info struct handed to the kernel
+ *   0x07E30 - 0x07E3B  ACPI RSDP handoff (UEFI stub: physical address plus
+ *                      a magic word; the BIOS path leaves it unset and the
+ *                      kernel scans the EBDA and the BIOS ROM area instead)
  *   0x08000 - 0x08017  long-mode GDT handed to the kernel
  *   0x09000 - 0x0AFFF  stage 2
  *   0x10000 - 0x8FFFF  kernel staging buffer (one chunk at a time; the
@@ -70,6 +73,24 @@
 #define BOOT_DAP_OFF_LBA_HI       12
 #define BOOT_DRIVE_ADDR           0x7E10
 #define BOOT_KASLR_ADDR           0x7E14
+
+/* ACPI RSDP handoff and the legacy BIOS search areas. A UEFI firmware
+ * publishes the RSDP only through its configuration table, so the UEFI stub
+ * stores the physical address at BOOT_RSDP_ADDR and BOOT_RSDP_MAGIC at
+ * BOOT_RSDP_MAGIC_ADDR. Under BIOS the kernel searches the first KB of the
+ * EBDA (segment at BIOS_EBDA_SEG_ADDR) and then the BIOS ROM window. The
+ * handoff is a hint only: the kernel validates the RSDP signature and
+ * checksums before trusting it. */
+#define BOOT_RSDP_ADDR            0x7E30
+#define BOOT_RSDP_MAGIC_ADDR      0x7E38
+#define BOOT_RSDP_MAGIC           0x50445352u
+#define BIOS_EBDA_SEG_ADDR        0x40E
+#define BIOS_EBDA_SEG_SHIFT       4
+#define BIOS_EBDA_SCAN_BYTES      1024u
+#define BIOS_EBDA_MIN             0x80000u
+#define BIOS_EBDA_MAX             0xA0000u
+#define BIOS_ROM_SCAN_START       0xE0000u
+#define BIOS_ROM_SCAN_END         0x100000u
 
 #define BOOT_STAGE2_LBA           1
 #define BOOT_STAGE2_SECTORS       8

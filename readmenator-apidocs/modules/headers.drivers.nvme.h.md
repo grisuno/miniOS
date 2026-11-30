@@ -108,6 +108,4 @@ int nvme_read_sectors(unsigned lba, unsigned count, void *buf);
 
 **Returns:** `int`
 
-*Called by:* [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin)
-
 ---

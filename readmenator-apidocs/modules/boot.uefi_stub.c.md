@@ -1,10 +1,10 @@
 # `boot/uefi_stub.c`
 
-> Source: [boot/uefi_stub.c:1](../../boot/uefi_stub.c#L1) | language `c` | coverage 7.1% | [API index](../index.md)
+> Source: [boot/uefi_stub.c:1](../../boot/uefi_stub.c#L1) | language `c` | coverage 7.0% | [API index](../index.md)
 
 ## Contents
 
-- **Structs:** [`efi_table_header`](#efi_table_header), [`efi_input_key`](#efi_input_key), [`efi_simple_text_output`](#efi_simple_text_output), [`efi_pixel_bitmask`](#efi_pixel_bitmask), [`efi_gop_mode_info`](#efi_gop_mode_info), [`efi_gop_mode`](#efi_gop_mode), [`efi_gop`](#efi_gop), [`efi_mem_desc`](#efi_mem_desc), [`efi_boot_services`](#efi_boot_services), [`efi_system_table`](#efi_system_table), [`efi_block_io`](#efi_block_io), [`efi_block_media`](#efi_block_media), [`efi_loaded_image`](#efi_loaded_image), [`efi_file`](#efi_file), [`efi_sfs`](#efi_sfs)
+- **Structs:** [`efi_table_header`](#efi_table_header), [`efi_input_key`](#efi_input_key), [`efi_simple_text_output`](#efi_simple_text_output), [`efi_pixel_bitmask`](#efi_pixel_bitmask), [`efi_gop_mode_info`](#efi_gop_mode_info), [`efi_gop_mode`](#efi_gop_mode), [`efi_gop`](#efi_gop), [`efi_mem_desc`](#efi_mem_desc), [`efi_boot_services`](#efi_boot_services), [`efi_config_table`](#efi_config_table), [`efi_system_table`](#efi_system_table), [`efi_block_io`](#efi_block_io), [`efi_block_media`](#efi_block_media), [`efi_loaded_image`](#efi_loaded_image), [`efi_file`](#efi_file), [`efi_sfs`](#efi_sfs)
 - **Type Aliases:** [`u64`](#u64), [`u32`](#u32), [`u16`](#u16), [`u8`](#u8), [`efi_status`](#efi_status), [`efi_physical_addr`](#efi_physical_addr), [`efi_virtual_addr`](#efi_virtual_addr), [`efi_simple_text_output`](#efi_simple_text_output), [`efi_gop`](#efi_gop), [`efi_file`](#efi_file)
 - **Functions:** [`efi_main`](#efi_main)
 - **Macros:** [`EFIABI`](#efiabi), [`EFI_SUCCESS`](#efi_success), [`EFI_LOADER_DATA`](#efi_loader_data), [`EFI_FILE_MODE_READ`](#efi_file_mode_read), [`EFI_BUFFER_TOO_SMALL`](#efi_buffer_too_small), [`UEFI_KERNEL_MAX`](#uefi_kernel_max), [`UBOOT_LOW_PAGES`](#uboot_low_pages), [`UBOOT_KERN_PAGES`](#uboot_kern_pages), [`UBOOT_KERN_SPAN`](#uboot_kern_span), [`UBOOT_KERN_BASE`](#uboot_kern_base), [`UBOOT_TRAMP`](#uboot_tramp), [`TRAMP_LGDT_OFF`](#tramp_lgdt_off), [`TRAMP_LEN`](#tramp_len), [`UBOOT_GDT`](#uboot_gdt), [`UBOOT_GDT_DESC`](#uboot_gdt_desc)
@@ -50,6 +50,8 @@ classDiagram
     <<struct>> efi_mem_desc
     class efi_boot_services
     <<struct>> efi_boot_services
+    class efi_config_table
+    <<struct>> efi_config_table
     class efi_system_table
     <<struct>> efi_system_table
     class efi_block_io
@@ -60,8 +62,6 @@ classDiagram
     <<struct>> efi_loaded_image
     class efi_file
     <<type_alias>> efi_file
-    class efi_file
-    <<struct>> efi_file
 ```
 
 ## Call Graph
@@ -81,7 +81,7 @@ flowchart LR
 
 ### `efi_table_header`
 
-`struct` | [boot/uefi_stub.c:45](../../boot/uefi_stub.c#L45)
+`struct` | [boot/uefi_stub.c:47](../../boot/uefi_stub.c#L47)
 
 ```c
 typedef struct
@@ -93,7 +93,7 @@ typedef struct
 
 ### `efi_input_key`
 
-`struct` | [boot/uefi_stub.c:53](../../boot/uefi_stub.c#L53)
+`struct` | [boot/uefi_stub.c:55](../../boot/uefi_stub.c#L55)
 
 ```c
 typedef struct
@@ -105,7 +105,7 @@ typedef struct
 
 ### `efi_simple_text_output`
 
-`struct` | [boot/uefi_stub.c:61](../../boot/uefi_stub.c#L61)
+`struct` | [boot/uefi_stub.c:63](../../boot/uefi_stub.c#L63)
 
 ```c
 struct efi_simple_text_output
@@ -117,7 +117,7 @@ struct efi_simple_text_output
 
 ### `efi_pixel_bitmask`
 
-`struct` | [boot/uefi_stub.c:74](../../boot/uefi_stub.c#L74)
+`struct` | [boot/uefi_stub.c:76](../../boot/uefi_stub.c#L76)
 
 ```c
 typedef struct
@@ -129,7 +129,7 @@ typedef struct
 
 ### `efi_gop_mode_info`
 
-`struct` | [boot/uefi_stub.c:81](../../boot/uefi_stub.c#L81)
+`struct` | [boot/uefi_stub.c:83](../../boot/uefi_stub.c#L83)
 
 ```c
 typedef struct
@@ -141,7 +141,7 @@ typedef struct
 
 ### `efi_gop_mode`
 
-`struct` | [boot/uefi_stub.c:90](../../boot/uefi_stub.c#L90)
+`struct` | [boot/uefi_stub.c:92](../../boot/uefi_stub.c#L92)
 
 ```c
 typedef struct
@@ -153,7 +153,7 @@ typedef struct
 
 ### `efi_gop`
 
-`struct` | [boot/uefi_stub.c:100](../../boot/uefi_stub.c#L100)
+`struct` | [boot/uefi_stub.c:102](../../boot/uefi_stub.c#L102)
 
 ```c
 struct efi_gop
@@ -165,7 +165,7 @@ struct efi_gop
 
 ### `efi_mem_desc`
 
-`struct` | [boot/uefi_stub.c:107](../../boot/uefi_stub.c#L107)
+`struct` | [boot/uefi_stub.c:109](../../boot/uefi_stub.c#L109)
 
 ```c
 typedef struct
@@ -177,7 +177,7 @@ typedef struct
 
 ### `efi_boot_services`
 
-`struct` | [boot/uefi_stub.c:115](../../boot/uefi_stub.c#L115)
+`struct` | [boot/uefi_stub.c:117](../../boot/uefi_stub.c#L117)
 
 ```c
 typedef struct
@@ -185,11 +185,27 @@ typedef struct
 
 ---
 
+<a id="efi_config_table"></a>
+
+### `efi_config_table`
+
+`struct` | [boot/uefi_stub.c:175](../../boot/uefi_stub.c#L175)
+
+```c
+typedef struct
+```
+
+One EFI configuration table entry: vendor GUID plus a pointer.
+
+The ACPI 2.0 and ACPI 1.0 GUIDs carry the RSDP.
+
+---
+
 <a id="efi_system_table"></a>
 
 ### `efi_system_table`
 
-`struct` | [boot/uefi_stub.c:171](../../boot/uefi_stub.c#L171)
+`struct` | [boot/uefi_stub.c:180](../../boot/uefi_stub.c#L180)
 
 ```c
 typedef struct
@@ -201,7 +217,7 @@ typedef struct
 
 ### `efi_block_io`
 
-`struct` | [boot/uefi_stub.c:240](../../boot/uefi_stub.c#L240)
+`struct` | [boot/uefi_stub.c:251](../../boot/uefi_stub.c#L251)
 
 ```c
 typedef struct
@@ -217,7 +233,7 @@ Only Media->BlockSize and a one-block read are touched.
 
 ### `efi_block_media`
 
-`struct` | [boot/uefi_stub.c:250](../../boot/uefi_stub.c#L250)
+`struct` | [boot/uefi_stub.c:261](../../boot/uefi_stub.c#L261)
 
 ```c
 typedef struct
@@ -229,7 +245,7 @@ typedef struct
 
 ### `efi_loaded_image`
 
-`struct` | [boot/uefi_stub.c:272](../../boot/uefi_stub.c#L272)
+`struct` | [boot/uefi_stub.c:283](../../boot/uefi_stub.c#L283)
 
 ```c
 typedef struct
@@ -241,7 +257,7 @@ typedef struct
 
 ### `efi_file`
 
-`struct` | [boot/uefi_stub.c:288](../../boot/uefi_stub.c#L288)
+`struct` | [boot/uefi_stub.c:299](../../boot/uefi_stub.c#L299)
 
 ```c
 struct efi_file
@@ -253,7 +269,7 @@ struct efi_file
 
 ### `efi_sfs`
 
-`struct` | [boot/uefi_stub.c:302](../../boot/uefi_stub.c#L302)
+`struct` | [boot/uefi_stub.c:313](../../boot/uefi_stub.c#L313)
 
 ```c
 typedef struct
@@ -376,7 +392,7 @@ typedef u64 efi_virtual_addr;
 
 ### `efi_simple_text_output`
 
-`type_alias` | [boot/uefi_stub.c:57](../../boot/uefi_stub.c#L57)
+`type_alias` | [boot/uefi_stub.c:59](../../boot/uefi_stub.c#L59)
 
 ```c
 typedef struct efi_simple_text_output efi_simple_text_output;
@@ -388,7 +404,7 @@ typedef struct efi_simple_text_output efi_simple_text_output;
 
 ### `efi_gop`
 
-`type_alias` | [boot/uefi_stub.c:98](../../boot/uefi_stub.c#L98)
+`type_alias` | [boot/uefi_stub.c:100](../../boot/uefi_stub.c#L100)
 
 ```c
 typedef struct efi_gop efi_gop;
@@ -400,7 +416,7 @@ typedef struct efi_gop efi_gop;
 
 ### `efi_file`
 
-`type_alias` | [boot/uefi_stub.c:279](../../boot/uefi_stub.c#L279)
+`type_alias` | [boot/uefi_stub.c:290](../../boot/uefi_stub.c#L290)
 
 ```c
 typedef struct efi_file efi_file;
@@ -414,7 +430,7 @@ typedef struct efi_file efi_file;
 
 ### `efi_main`
 
-`function` | [boot/uefi_stub.c:416](../../boot/uefi_stub.c#L416)
+`function` | [boot/uefi_stub.c:460](../../boot/uefi_stub.c#L460)
 
 ```c
 efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)
@@ -439,15 +455,11 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)
 
 ### `EFIABI`
 
-`macro` | [boot/uefi_stub.c:41](../../boot/uefi_stub.c#L41)
+`macro` | [boot/uefi_stub.c:43](../../boot/uefi_stub.c#L43)
 
 ```c
 #define EFIABI
 ```
-
-UEFI firmware calls use the Microsoft x64 ABI (rcx, rdx, r8, r9), never System V.
-
-Every function pointer below carries ms_abi, and efi_main itself is entered that way; without this the first table call jumps wild (proven by a silent hang after the COM1 banner, which needs no tables at all).
 
 ---
 
@@ -455,7 +467,7 @@ Every function pointer below carries ms_abi, and efi_main itself is entered that
 
 ### `EFI_SUCCESS`
 
-`macro` | [boot/uefi_stub.c:43](../../boot/uefi_stub.c#L43)
+`macro` | [boot/uefi_stub.c:45](../../boot/uefi_stub.c#L45)
 
 ```c
 #define EFI_SUCCESS
@@ -467,7 +479,7 @@ Every function pointer below carries ms_abi, and efi_main itself is entered that
 
 ### `EFI_LOADER_DATA`
 
-`macro` | [boot/uefi_stub.c:267](../../boot/uefi_stub.c#L267)
+`macro` | [boot/uefi_stub.c:278](../../boot/uefi_stub.c#L278)
 
 ```c
 #define EFI_LOADER_DATA
@@ -479,7 +491,7 @@ Every function pointer below carries ms_abi, and efi_main itself is entered that
 
 ### `EFI_FILE_MODE_READ`
 
-`macro` | [boot/uefi_stub.c:268](../../boot/uefi_stub.c#L268)
+`macro` | [boot/uefi_stub.c:279](../../boot/uefi_stub.c#L279)
 
 ```c
 #define EFI_FILE_MODE_READ
@@ -491,7 +503,7 @@ Every function pointer below carries ms_abi, and efi_main itself is entered that
 
 ### `EFI_BUFFER_TOO_SMALL`
 
-`macro` | [boot/uefi_stub.c:269](../../boot/uefi_stub.c#L269)
+`macro` | [boot/uefi_stub.c:280](../../boot/uefi_stub.c#L280)
 
 ```c
 #define EFI_BUFFER_TOO_SMALL
@@ -503,7 +515,7 @@ Every function pointer below carries ms_abi, and efi_main itself is entered that
 
 ### `UEFI_KERNEL_MAX`
 
-`macro` | [boot/uefi_stub.c:270](../../boot/uefi_stub.c#L270)
+`macro` | [boot/uefi_stub.c:281](../../boot/uefi_stub.c#L281)
 
 ```c
 #define UEFI_KERNEL_MAX
@@ -515,7 +527,7 @@ Every function pointer below carries ms_abi, and efi_main itself is entered that
 
 ### `UBOOT_LOW_PAGES`
 
-`macro` | [boot/uefi_stub.c:316](../../boot/uefi_stub.c#L316)
+`macro` | [boot/uefi_stub.c:327](../../boot/uefi_stub.c#L327)
 
 ```c
 #define UBOOT_LOW_PAGES
@@ -527,7 +539,7 @@ Every function pointer below carries ms_abi, and efi_main itself is entered that
 
 ### `UBOOT_KERN_PAGES`
 
-`macro` | [boot/uefi_stub.c:317](../../boot/uefi_stub.c#L317)
+`macro` | [boot/uefi_stub.c:328](../../boot/uefi_stub.c#L328)
 
 ```c
 #define UBOOT_KERN_PAGES
@@ -539,7 +551,7 @@ Every function pointer below carries ms_abi, and efi_main itself is entered that
 
 ### `UBOOT_KERN_SPAN`
 
-`macro` | [boot/uefi_stub.c:318](../../boot/uefi_stub.c#L318)
+`macro` | [boot/uefi_stub.c:329](../../boot/uefi_stub.c#L329)
 
 ```c
 #define UBOOT_KERN_SPAN
@@ -551,7 +563,7 @@ Every function pointer below carries ms_abi, and efi_main itself is entered that
 
 ### `UBOOT_KERN_BASE`
 
-`macro` | [boot/uefi_stub.c:319](../../boot/uefi_stub.c#L319)
+`macro` | [boot/uefi_stub.c:330](../../boot/uefi_stub.c#L330)
 
 ```c
 #define UBOOT_KERN_BASE
@@ -563,7 +575,7 @@ Every function pointer below carries ms_abi, and efi_main itself is entered that
 
 ### `UBOOT_TRAMP`
 
-`macro` | [boot/uefi_stub.c:320](../../boot/uefi_stub.c#L320)
+`macro` | [boot/uefi_stub.c:331](../../boot/uefi_stub.c#L331)
 
 ```c
 #define UBOOT_TRAMP
@@ -575,7 +587,7 @@ Every function pointer below carries ms_abi, and efi_main itself is entered that
 
 ### `TRAMP_LGDT_OFF`
 
-`macro` | [boot/uefi_stub.c:321](../../boot/uefi_stub.c#L321)
+`macro` | [boot/uefi_stub.c:332](../../boot/uefi_stub.c#L332)
 
 ```c
 #define TRAMP_LGDT_OFF
@@ -587,7 +599,7 @@ Every function pointer below carries ms_abi, and efi_main itself is entered that
 
 ### `TRAMP_LEN`
 
-`macro` | [boot/uefi_stub.c:322](../../boot/uefi_stub.c#L322)
+`macro` | [boot/uefi_stub.c:333](../../boot/uefi_stub.c#L333)
 
 ```c
 #define TRAMP_LEN
@@ -599,7 +611,7 @@ Every function pointer below carries ms_abi, and efi_main itself is entered that
 
 ### `UBOOT_GDT`
 
-`macro` | [boot/uefi_stub.c:323](../../boot/uefi_stub.c#L323)
+`macro` | [boot/uefi_stub.c:334](../../boot/uefi_stub.c#L334)
 
 ```c
 #define UBOOT_GDT
@@ -611,7 +623,7 @@ Every function pointer below carries ms_abi, and efi_main itself is entered that
 
 ### `UBOOT_GDT_DESC`
 
-`macro` | [boot/uefi_stub.c:324](../../boot/uefi_stub.c#L324)
+`macro` | [boot/uefi_stub.c:335](../../boot/uefi_stub.c#L335)
 
 ```c
 #define UBOOT_GDT_DESC

@@ -3,6 +3,8 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `fat_clus_ok` | function | `fs/fat32.c:224` | `static int fat_clus_ok(const fat_geo_t *g, unsigned c)` |
+| `fat_dev_base` | function | `fs/fat32.c:192` | `long fat_dev_base(void)` |
 | `fat_entry` | function | `fs/fat32.c:231` | `static int fat_entry(const fsimg_t *img, const fat_geo_t *g,                      unsigned clus, ...` |
 | `fat_eoc` | function | `fs/fat32.c:248` | `static int fat_eoc(unsigned v)` |
 | `fat_geo_t` | struct | `fs/fat32.c:51` | `` |
@@ -224,163 +226,215 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `ABI_VERSION_MISMATCH` | macro | `headers/abi.h:19` | `#define ABI_VERSION_MISMATCH` |
 | `abi_check_manifest` | function | `headers/abi.h:28` | `int abi_check_manifest(void);` |
 | `abi_verify` | function | `headers/abi.h:25` | `int abi_verify(const char *text, long version, unsigned long checksum);` |
-| `A20_CONTROL_PORT` | macro | `headers/arch/x86/boot/bootdefs.h:156` | `#define A20_CONTROL_PORT` |
-| `A20_ENABLE_BIT` | macro | `headers/arch/x86/boot/bootdefs.h:157` | `#define A20_ENABLE_BIT` |
-| `A20_RESET_CLEAR_MASK` | macro | `headers/arch/x86/boot/bootdefs.h:158` | `#define A20_RESET_CLEAR_MASK` |
-| `AP_STUB_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:198` | `#define AP_STUB_ADDR` |
-| `BIOS_DISK_EXT_ACK_MAGIC` | macro | `headers/arch/x86/boot/bootdefs.h:97` | `#define BIOS_DISK_EXT_ACK_MAGIC` |
-| `BIOS_DISK_EXT_CHECK` | macro | `headers/arch/x86/boot/bootdefs.h:95` | `#define BIOS_DISK_EXT_CHECK` |
-| `BIOS_DISK_EXT_PACKET_BIT` | macro | `headers/arch/x86/boot/bootdefs.h:98` | `#define BIOS_DISK_EXT_PACKET_BIT` |
-| `BIOS_DISK_EXT_REQ_MAGIC` | macro | `headers/arch/x86/boot/bootdefs.h:96` | `#define BIOS_DISK_EXT_REQ_MAGIC` |
-| `BIOS_DISK_INT` | macro | `headers/arch/x86/boot/bootdefs.h:94` | `#define BIOS_DISK_INT` |
-| `BIOS_DISK_READ_EXT` | macro | `headers/arch/x86/boot/bootdefs.h:99` | `#define BIOS_DISK_READ_EXT` |
-| `BIOS_VBE_GET_MODE_INFO` | macro | `headers/arch/x86/boot/bootdefs.h:116` | `#define BIOS_VBE_GET_MODE_INFO` |
-| `BIOS_VBE_SET_MODE` | macro | `headers/arch/x86/boot/bootdefs.h:117` | `#define BIOS_VBE_SET_MODE` |
-| `BIOS_VIDEO_INT` | macro | `headers/arch/x86/boot/bootdefs.h:101` | `#define BIOS_VIDEO_INT` |
-| `BIOS_VIDEO_SET_MODE` | macro | `headers/arch/x86/boot/bootdefs.h:104` | `#define BIOS_VIDEO_SET_MODE` |
-| `BIOS_VIDEO_TTY_ATTR` | macro | `headers/arch/x86/boot/bootdefs.h:103` | `#define BIOS_VIDEO_TTY_ATTR` |
-| `BIOS_VIDEO_TTY_WRITE` | macro | `headers/arch/x86/boot/bootdefs.h:102` | `#define BIOS_VIDEO_TTY_WRITE` |
-| `BOOTDEFS_H` | macro | `headers/arch/x86/boot/bootdefs.h:52` | `#define BOOTDEFS_H` |
-| `BOOT_BIOS_MAX_SECTORS` | macro | `headers/arch/x86/boot/bootdefs.h:85` | `#define BOOT_BIOS_MAX_SECTORS` |
-| `BOOT_CHUNK_SECTORS` | macro | `headers/arch/x86/boot/bootdefs.h:84` | `#define BOOT_CHUNK_SECTORS` |
-| `BOOT_DAP_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:64` | `#define BOOT_DAP_ADDR` |
-| `BOOT_DAP_OFF_COUNT` | macro | `headers/arch/x86/boot/bootdefs.h:66` | `#define BOOT_DAP_OFF_COUNT` |
-| `BOOT_DAP_OFF_LBA_HI` | macro | `headers/arch/x86/boot/bootdefs.h:70` | `#define BOOT_DAP_OFF_LBA_HI` |
-| `BOOT_DAP_OFF_LBA_LO` | macro | `headers/arch/x86/boot/bootdefs.h:69` | `#define BOOT_DAP_OFF_LBA_LO` |
-| `BOOT_DAP_OFF_OFFSET` | macro | `headers/arch/x86/boot/bootdefs.h:67` | `#define BOOT_DAP_OFF_OFFSET` |
-| `BOOT_DAP_OFF_SEGMENT` | macro | `headers/arch/x86/boot/bootdefs.h:68` | `#define BOOT_DAP_OFF_SEGMENT` |
-| `BOOT_DAP_SIZE` | macro | `headers/arch/x86/boot/bootdefs.h:65` | `#define BOOT_DAP_SIZE` |
-| `BOOT_DRIVE_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:71` | `#define BOOT_DRIVE_ADDR` |
-| `BOOT_KASLR_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:72` | `#define BOOT_KASLR_ADDR` |
-| `BOOT_KERNEL_BUF_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:80` | `#define BOOT_KERNEL_BUF_ADDR` |
-| `BOOT_KERNEL_BUF_SEG` | macro | `headers/arch/x86/boot/bootdefs.h:81` | `#define BOOT_KERNEL_BUF_SEG` |
-| `BOOT_KERNEL_LBA` | macro | `headers/arch/x86/boot/bootdefs.h:79` | `#define BOOT_KERNEL_LBA` |
-| `BOOT_KERNEL_PHYS_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:82` | `#define BOOT_KERNEL_PHYS_ADDR` |
-| `BOOT_PCM2_DMA_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:91` | `#define BOOT_PCM2_DMA_ADDR` |
-| `BOOT_PCM2_DMA_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:92` | `#define BOOT_PCM2_DMA_BYTES` |
-| `BOOT_PM_STACK_TOP` | macro | `headers/arch/x86/boot/bootdefs.h:87` | `#define BOOT_PM_STACK_TOP` |
-| `BOOT_SB16_DMA_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:89` | `#define BOOT_SB16_DMA_ADDR` |
-| `BOOT_SB16_DMA_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:90` | `#define BOOT_SB16_DMA_BYTES` |
-| `BOOT_SEG_NULL` | macro | `headers/arch/x86/boot/bootdefs.h:61` | `#define BOOT_SEG_NULL` |
-| `BOOT_SIGNATURE` | macro | `headers/arch/x86/boot/bootdefs.h:58` | `#define BOOT_SIGNATURE` |
-| `BOOT_SIGNATURE_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:59` | `#define BOOT_SIGNATURE_BYTES` |
-| `BOOT_STACK_TOP` | macro | `headers/arch/x86/boot/bootdefs.h:62` | `#define BOOT_STACK_TOP` |
-| `BOOT_STAGE2_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:76` | `#define BOOT_STAGE2_ADDR` |
-| `BOOT_STAGE2_LBA` | macro | `headers/arch/x86/boot/bootdefs.h:74` | `#define BOOT_STAGE2_LBA` |
-| `BOOT_STAGE2_SECTORS` | macro | `headers/arch/x86/boot/bootdefs.h:75` | `#define BOOT_STAGE2_SECTORS` |
-| `BOOT_STAGE2_SEG` | macro | `headers/arch/x86/boot/bootdefs.h:77` | `#define BOOT_STAGE2_SEG` |
-| `CMOS_DATA_PORT` | macro | `headers/arch/x86/boot/bootdefs.h:292` | `#define CMOS_DATA_PORT` |
-| `CMOS_EXTMEM_BASE` | macro | `headers/arch/x86/boot/bootdefs.h:297` | `#define CMOS_EXTMEM_BASE` |
-| `CMOS_EXTMEM_UNIT` | macro | `headers/arch/x86/boot/bootdefs.h:298` | `#define CMOS_EXTMEM_UNIT` |
-| `CMOS_INDEX_PORT` | macro | `headers/arch/x86/boot/bootdefs.h:291` | `#define CMOS_INDEX_PORT` |
-| `CMOS_NMI_DISABLE` | macro | `headers/arch/x86/boot/bootdefs.h:293` | `#define CMOS_NMI_DISABLE` |
-| `CMOS_REG_EXTMEM_HI` | macro | `headers/arch/x86/boot/bootdefs.h:296` | `#define CMOS_REG_EXTMEM_HI` |
-| `CMOS_REG_EXTMEM_LO` | macro | `headers/arch/x86/boot/bootdefs.h:295` | `#define CMOS_REG_EXTMEM_LO` |
-| `CMOS_REG_HOURS` | macro | `headers/arch/x86/boot/bootdefs.h:301` | `#define CMOS_REG_HOURS` |
-| `CMOS_REG_MINUTES` | macro | `headers/arch/x86/boot/bootdefs.h:300` | `#define CMOS_REG_MINUTES` |
-| `CMOS_REG_SECONDS` | macro | `headers/arch/x86/boot/bootdefs.h:299` | `#define CMOS_REG_SECONDS` |
-| `CR0_CD` | macro | `headers/arch/x86/boot/bootdefs.h:168` | `#define CR0_CD` |
-| `CR0_EM` | macro | `headers/arch/x86/boot/bootdefs.h:166` | `#define CR0_EM` |
-| `CR0_MP` | macro | `headers/arch/x86/boot/bootdefs.h:165` | `#define CR0_MP` |
-| `CR0_NW` | macro | `headers/arch/x86/boot/bootdefs.h:167` | `#define CR0_NW` |
-| `CR0_PE` | macro | `headers/arch/x86/boot/bootdefs.h:160` | `#define CR0_PE` |
-| `CR0_PE_CLEAR_MASK` | macro | `headers/arch/x86/boot/bootdefs.h:161` | `#define CR0_PE_CLEAR_MASK` |
-| `CR0_PG` | macro | `headers/arch/x86/boot/bootdefs.h:162` | `#define CR0_PG` |
-| `CR0_WP` | macro | `headers/arch/x86/boot/bootdefs.h:163` | `#define CR0_WP` |
-| `CR4_OSFXSR` | macro | `headers/arch/x86/boot/bootdefs.h:169` | `#define CR4_OSFXSR` |
-| `CR4_OSXMMEXCPT` | macro | `headers/arch/x86/boot/bootdefs.h:170` | `#define CR4_OSXMMEXCPT` |
-| `CR4_PAE` | macro | `headers/arch/x86/boot/bootdefs.h:164` | `#define CR4_PAE` |
-| `EFER_LME` | macro | `headers/arch/x86/boot/bootdefs.h:173` | `#define EFER_LME` |
-| `EFER_NXE` | macro | `headers/arch/x86/boot/bootdefs.h:174` | `#define EFER_NXE` |
-| `GDT32_CODE16_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:178` | `#define GDT32_CODE16_SEL` |
-| `GDT32_CODE32_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:176` | `#define GDT32_CODE32_SEL` |
-| `GDT32_DATA16_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:179` | `#define GDT32_DATA16_SEL` |
-| `GDT32_DATA32_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:177` | `#define GDT32_DATA32_SEL` |
-| `GDT32_DESC_CODE16` | macro | `headers/arch/x86/boot/bootdefs.h:184` | `#define GDT32_DESC_CODE16` |
-| `GDT32_DESC_CODE32` | macro | `headers/arch/x86/boot/bootdefs.h:182` | `#define GDT32_DESC_CODE32` |
-| `GDT32_DESC_DATA16` | macro | `headers/arch/x86/boot/bootdefs.h:185` | `#define GDT32_DESC_DATA16` |
-| `GDT32_DESC_DATA32` | macro | `headers/arch/x86/boot/bootdefs.h:183` | `#define GDT32_DESC_DATA32` |
-| `GDT32_DESC_NULL` | macro | `headers/arch/x86/boot/bootdefs.h:181` | `#define GDT32_DESC_NULL` |
-| `GDT64_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:187` | `#define GDT64_ADDR` |
-| `GDT64_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:188` | `#define GDT64_BYTES` |
-| `GDT64_CODE_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:199` | `#define GDT64_CODE_SEL` |
-| `GDT64_DATA_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:200` | `#define GDT64_DATA_SEL` |
-| `GDT64_DESC_CODE` | macro | `headers/arch/x86/boot/bootdefs.h:204` | `#define GDT64_DESC_CODE` |
-| `GDT64_DESC_DATA` | macro | `headers/arch/x86/boot/bootdefs.h:205` | `#define GDT64_DESC_DATA` |
-| `GDT64_DESC_NULL` | macro | `headers/arch/x86/boot/bootdefs.h:203` | `#define GDT64_DESC_NULL` |
-| `GDT64_DESC_UCODE` | macro | `headers/arch/x86/boot/bootdefs.h:207` | `#define GDT64_DESC_UCODE` |
-| `GDT64_DESC_UDATA` | macro | `headers/arch/x86/boot/bootdefs.h:206` | `#define GDT64_DESC_UDATA` |
-| `GDT64_SMP_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:193` | `#define GDT64_SMP_BYTES` |
-| `GDT64_USER_CODE_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:202` | `#define GDT64_USER_CODE_SEL` |
-| `GDT64_USER_DATA_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:201` | `#define GDT64_USER_DATA_SEL` |
-| `KASLR_ALIGN_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:285` | `#define KASLR_ALIGN_SHIFT` |
-| `KASLR_IMAGE_SPAN` | macro | `headers/arch/x86/boot/bootdefs.h:289` | `#define KASLR_IMAGE_SPAN` |
-| `KASLR_IMG_OFF_1MB` | macro | `headers/arch/x86/boot/bootdefs.h:287` | `#define KASLR_IMG_OFF_1MB` |
-| `KASLR_IMG_OFF_2MB` | macro | `headers/arch/x86/boot/bootdefs.h:288` | `#define KASLR_IMG_OFF_2MB` |
-| `KASLR_MAX_UNITS` | macro | `headers/arch/x86/boot/bootdefs.h:286` | `#define KASLR_MAX_UNITS` |
-| `KASLR_MIN_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:284` | `#define KASLR_MIN_ADDR` |
-| `KMM_DEVICE_PDPT_SLOT` | macro | `headers/arch/x86/boot/bootdefs.h:244` | `#define KMM_DEVICE_PDPT_SLOT` |
-| `MSR_EFER` | macro | `headers/arch/x86/boot/bootdefs.h:172` | `#define MSR_EFER` |
-| `PT_ADDR_MASK` | macro | `headers/arch/x86/boot/bootdefs.h:222` | `#define PT_ADDR_MASK` |
-| `PT_ENTRY_PRESENT` | macro | `headers/arch/x86/boot/bootdefs.h:225` | `#define PT_ENTRY_PRESENT` |
-| `PT_ENTRY_USER` | macro | `headers/arch/x86/boot/bootdefs.h:226` | `#define PT_ENTRY_USER` |
-| `PT_FILL_ENTRIES` | macro | `headers/arch/x86/boot/bootdefs.h:251` | `#define PT_FILL_ENTRIES` |
-| `PT_FILL_START_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:250` | `#define PT_FILL_START_ADDR` |
-| `PT_FILL_START_INDEX` | macro | `headers/arch/x86/boot/bootdefs.h:249` | `#define PT_FILL_START_INDEX` |
-| `PT_FLAGS_NX` | macro | `headers/arch/x86/boot/bootdefs.h:221` | `#define PT_FLAGS_NX` |
-| `PT_FLAGS_PCD` | macro | `headers/arch/x86/boot/bootdefs.h:219` | `#define PT_FLAGS_PCD` |
-| `PT_FLAGS_PRESENT_RW` | macro | `headers/arch/x86/boot/bootdefs.h:215` | `#define PT_FLAGS_PRESENT_RW` |
-| `PT_FLAGS_PRESENT_RW_PS` | macro | `headers/arch/x86/boot/bootdefs.h:216` | `#define PT_FLAGS_PRESENT_RW_PS` |
-| `PT_FLAGS_PS` | macro | `headers/arch/x86/boot/bootdefs.h:217` | `#define PT_FLAGS_PS` |
-| `PT_FLAGS_PWT` | macro | `headers/arch/x86/boot/bootdefs.h:220` | `#define PT_FLAGS_PWT` |
-| `PT_FLAGS_UNCACHED` | macro | `headers/arch/x86/boot/bootdefs.h:238` | `#define PT_FLAGS_UNCACHED` |
-| `PT_FLAGS_USER` | macro | `headers/arch/x86/boot/bootdefs.h:218` | `#define PT_FLAGS_USER` |
-| `PT_PDPT_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:210` | `#define PT_PDPT_ADDR` |
-| `PT_PD_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:211` | `#define PT_PD_ADDR` |
-| `PT_PD_ENTRIES` | macro | `headers/arch/x86/boot/bootdefs.h:245` | `#define PT_PD_ENTRIES` |
-| `PT_PD_ENTRY_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:246` | `#define PT_PD_ENTRY_BYTES` |
-| `PT_PD_INDEX_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:248` | `#define PT_PD_INDEX_SHIFT` |
-| `PT_PD_PAGE_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:247` | `#define PT_PD_PAGE_BYTES` |
-| `PT_PML4_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:209` | `#define PT_PML4_ADDR` |
-| `PT_USER0_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:212` | `#define PT_USER0_ADDR` |
-| `PT_USER1_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:213` | `#define PT_USER1_ADDR` |
-| `PT_USER_ENTRY` | macro | `headers/arch/x86/boot/bootdefs.h:223` | `#define PT_USER_ENTRY` |
-| `PT_USER_NX_ENTRY` | macro | `headers/arch/x86/boot/bootdefs.h:224` | `#define PT_USER_NX_ENTRY` |
-| `PT_USER_TABLES_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:271` | `#define PT_USER_TABLES_ADDR` |
-| `PT_USER_TABLES_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:272` | `#define PT_USER_TABLES_BYTES` |
-| `PT_ZERO_DWORDS` | macro | `headers/arch/x86/boot/bootdefs.h:214` | `#define PT_ZERO_DWORDS` |
-| `SB16_DMA_PT_ENTRY` | macro | `headers/arch/x86/boot/bootdefs.h:232` | `#define SB16_DMA_PT_ENTRY` |
-| `SB16_DMA_PT_PAGES` | macro | `headers/arch/x86/boot/bootdefs.h:233` | `#define SB16_DMA_PT_PAGES` |
-| `SECTOR_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:54` | `#define SECTOR_BYTES` |
-| `SECTOR_DWORD_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:56` | `#define SECTOR_DWORD_SHIFT` |
-| `SECTOR_PARAGRAPH_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:55` | `#define SECTOR_PARAGRAPH_SHIFT` |
-| `VBE_ATTR_LFB` | macro | `headers/arch/x86/boot/bootdefs.h:128` | `#define VBE_ATTR_LFB` |
-| `VBE_ATTR_SUPPORTED` | macro | `headers/arch/x86/boot/bootdefs.h:127` | `#define VBE_ATTR_SUPPORTED` |
-| `VBE_BPP_24` | macro | `headers/arch/x86/boot/bootdefs.h:135` | `#define VBE_BPP_24` |
-| `VBE_BPP_32` | macro | `headers/arch/x86/boot/bootdefs.h:136` | `#define VBE_BPP_32` |
-| `VBE_BPP_8` | macro | `headers/arch/x86/boot/bootdefs.h:134` | `#define VBE_BPP_8` |
-| `VBE_INFO_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:148` | `#define VBE_INFO_ADDR` |
-| `VBE_INFO_BPP_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:154` | `#define VBE_INFO_BPP_OFF` |
-| `VBE_INFO_BPP_SRC_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:133` | `#define VBE_INFO_BPP_SRC_OFF` |
-| `VBE_INFO_BYTES_SCAN_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:131` | `#define VBE_INFO_BYTES_SCAN_OFF` |
-| `VBE_INFO_FBBASE_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:149` | `#define VBE_INFO_FBBASE_OFF` |
-| `VBE_INFO_HEIGHT_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:152` | `#define VBE_INFO_HEIGHT_OFF` |
-| `VBE_INFO_PHYSBASE_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:132` | `#define VBE_INFO_PHYSBASE_OFF` |
-| `VBE_INFO_PITCH_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:150` | `#define VBE_INFO_PITCH_OFF` |
-| `VBE_INFO_VALID_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:153` | `#define VBE_INFO_VALID_OFF` |
-| `VBE_INFO_WIDTH_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:151` | `#define VBE_INFO_WIDTH_OFF` |
-| `VBE_INFO_XRES_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:129` | `#define VBE_INFO_XRES_OFF` |
-| `VBE_INFO_YRES_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:130` | `#define VBE_INFO_YRES_OFF` |
-| `VBE_MODE_1024x768x32` | macro | `headers/arch/x86/boot/bootdefs.h:118` | `#define VBE_MODE_1024x768x32` |
-| `VBE_MODE_1024x768x8` | macro | `headers/arch/x86/boot/bootdefs.h:121` | `#define VBE_MODE_1024x768x8` |
-| `VBE_MODE_640x480x32` | macro | `headers/arch/x86/boot/bootdefs.h:120` | `#define VBE_MODE_640x480x32` |
-| `VBE_MODE_640x480x8` | macro | `headers/arch/x86/boot/bootdefs.h:123` | `#define VBE_MODE_640x480x8` |
-| `VBE_MODE_800x600x32` | macro | `headers/arch/x86/boot/bootdefs.h:119` | `#define VBE_MODE_800x600x32` |
-| `VBE_MODE_800x600x8` | macro | `headers/arch/x86/boot/bootdefs.h:122` | `#define VBE_MODE_800x600x8` |
-| `VBE_MODE_ATTR_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:126` | `#define VBE_MODE_ATTR_OFF` |
-| `VBE_MODE_INFO_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:125` | `#define VBE_MODE_INFO_ADDR` |
-| `VBE_MODE_LFB` | macro | `headers/arch/x86/boot/bootdefs.h:124` | `#define VBE_MODE_LFB` |
-| `address` | function | `headers/arch/x86/boot/bootdefs.h:196` | `* address (below 1 MB so a real-mode SIPI can reach it) and executed by every * AP. It reuses the page tables and...` |
+| `ACPI_BOOT_ARCH_8042` | macro | `headers/acpi.h:51` | `#define ACPI_BOOT_ARCH_8042` |
+| `ACPI_FADT_HW_REDUCED` | macro | `headers/acpi.h:50` | `#define ACPI_FADT_HW_REDUCED` |
+| `ACPI_FADT_RESET_REG_SUP` | macro | `headers/acpi.h:49` | `#define ACPI_FADT_RESET_REG_SUP` |
+| `ACPI_GAS_SPACE_IO` | macro | `headers/acpi.h:48` | `#define ACPI_GAS_SPACE_IO` |
+| `ACPI_GAS_SPACE_MEMORY` | macro | `headers/acpi.h:47` | `#define ACPI_GAS_SPACE_MEMORY` |
+| `ACPI_H` | macro | `headers/acpi.h:2` | `#define ACPI_H` |
+| `ACPI_HEADER_LEN` | macro | `headers/acpi.h:33` | `#define ACPI_HEADER_LEN` |
+| `ACPI_LAPIC_FLAG_ENABLED` | macro | `headers/acpi.h:44` | `#define ACPI_LAPIC_FLAG_ENABLED` |
+| `ACPI_LAPIC_FLAG_ONLINE_CAP` | macro | `headers/acpi.h:45` | `#define ACPI_LAPIC_FLAG_ONLINE_CAP` |
+| `ACPI_MADT_FLAG_PCAT_COMPAT` | macro | `headers/acpi.h:43` | `#define ACPI_MADT_FLAG_PCAT_COMPAT` |
+| `ACPI_MAX_CPUS` | macro | `headers/acpi.h:39` | `#define ACPI_MAX_CPUS` |
+| `ACPI_MAX_IOAPICS` | macro | `headers/acpi.h:40` | `#define ACPI_MAX_IOAPICS` |
+| `ACPI_MAX_ISOS` | macro | `headers/acpi.h:41` | `#define ACPI_MAX_ISOS` |
+| `ACPI_MAX_TABLES` | macro | `headers/acpi.h:38` | `#define ACPI_MAX_TABLES` |
+| `ACPI_OEM_ID_LEN` | macro | `headers/acpi.h:32` | `#define ACPI_OEM_ID_LEN` |
+| `ACPI_PM1_SCI_EN` | macro | `headers/acpi.h:56` | `#define ACPI_PM1_SCI_EN` |
+| `ACPI_PM1_SLP_EN` | macro | `headers/acpi.h:55` | `#define ACPI_PM1_SLP_EN` |
+| `ACPI_PM1_SLP_TYP_MASK` | macro | `headers/acpi.h:54` | `#define ACPI_PM1_SLP_TYP_MASK` |
+| `ACPI_PM1_SLP_TYP_SHIFT` | macro | `headers/acpi.h:53` | `#define ACPI_PM1_SLP_TYP_SHIFT` |
+| `ACPI_RSDP_ALIGN` | macro | `headers/acpi.h:36` | `#define ACPI_RSDP_ALIGN` |
+| `ACPI_RSDP_V1_LEN` | macro | `headers/acpi.h:34` | `#define ACPI_RSDP_V1_LEN` |
+| `ACPI_RSDP_V2_LEN` | macro | `headers/acpi.h:35` | `#define ACPI_RSDP_V2_LEN` |
+| `ACPI_SIG_LEN` | macro | `headers/acpi.h:31` | `#define ACPI_SIG_LEN` |
+| `ACPI_TABLE_MAX` | macro | `headers/acpi.h:37` | `#define ACPI_TABLE_MAX` |
+| `acpi_checksum` | function | `headers/acpi.h:135` | `uint8_t acpi_checksum(const void *p, uint32_t len);` |
+| `acpi_cpu_t` | struct | `headers/acpi.h:66` | `` |
+| `acpi_info_t` | struct | `headers/acpi.h:90` | `` |
+| `acpi_ioapic_t` | struct | `headers/acpi.h:72` | `` |
+| `acpi_iso_t` | struct | `headers/acpi.h:81` | `` |
+| `acpi_pm1_sleep_value` | function | `headers/acpi.h:156` | `uint16_t acpi_pm1_sleep_value(uint16_t cur, uint8_t typ);` |
+| `acpi_rsdp_scan` | function | `headers/acpi.h:144` | `long acpi_rsdp_scan(const void *buf, uint32_t len);` |
+| `acpi_rsdp_valid` | function | `headers/acpi.h:140` | `int acpi_rsdp_valid(const void *p, uint32_t avail);` |
+| `otherwise` | function | `headers/acpi.h:160` | `* 0 otherwise (out->valid stays 0). Individual bad tables are rejected and * counted without failing the parse. */...` |
+| `stream` | function | `headers/acpi.h:147` | `* byte stream (the DSDT body). Accepts the NameOp form with or without the * root prefix, PkgLength encodings of one...` |
+| `ACPI_HW_H` | macro | `headers/acpi_hw.h:2` | `#define ACPI_HW_H` |
+| `acpi_init` | function | `headers/acpi_hw.h:19` | `int acpi_init(void);` |
+| `acpi_platform` | function | `headers/acpi_hw.h:20` | `const acpi_info_t *acpi_platform(void);` |
+| `acpi_poweroff` | function | `headers/acpi_hw.h:21` | `int acpi_poweroff(void);` |
+| `acpi_report` | function | `headers/acpi_hw.h:23` | `void acpi_report(void);` |
+| `acpi_reset` | function | `headers/acpi_hw.h:22` | `int acpi_reset(void);` |
+| `platform_poweroff` | function | `headers/acpi_hw.h:24` | `void platform_poweroff(void) __attribute__((noreturn));` |
+| `platform_reboot` | function | `headers/acpi_hw.h:25` | `void platform_reboot(void) __attribute__((noreturn));` |
+| `A20_CONTROL_PORT` | macro | `headers/arch/x86/boot/bootdefs.h:177` | `#define A20_CONTROL_PORT` |
+| `A20_ENABLE_BIT` | macro | `headers/arch/x86/boot/bootdefs.h:178` | `#define A20_ENABLE_BIT` |
+| `A20_RESET_CLEAR_MASK` | macro | `headers/arch/x86/boot/bootdefs.h:179` | `#define A20_RESET_CLEAR_MASK` |
+| `AP_STUB_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:219` | `#define AP_STUB_ADDR` |
+| `BIOS_DISK_EXT_ACK_MAGIC` | macro | `headers/arch/x86/boot/bootdefs.h:118` | `#define BIOS_DISK_EXT_ACK_MAGIC` |
+| `BIOS_DISK_EXT_CHECK` | macro | `headers/arch/x86/boot/bootdefs.h:116` | `#define BIOS_DISK_EXT_CHECK` |
+| `BIOS_DISK_EXT_PACKET_BIT` | macro | `headers/arch/x86/boot/bootdefs.h:119` | `#define BIOS_DISK_EXT_PACKET_BIT` |
+| `BIOS_DISK_EXT_REQ_MAGIC` | macro | `headers/arch/x86/boot/bootdefs.h:117` | `#define BIOS_DISK_EXT_REQ_MAGIC` |
+| `BIOS_DISK_INT` | macro | `headers/arch/x86/boot/bootdefs.h:115` | `#define BIOS_DISK_INT` |
+| `BIOS_DISK_READ_EXT` | macro | `headers/arch/x86/boot/bootdefs.h:120` | `#define BIOS_DISK_READ_EXT` |
+| `BIOS_EBDA_MAX` | macro | `headers/arch/x86/boot/bootdefs.h:91` | `#define BIOS_EBDA_MAX` |
+| `BIOS_EBDA_MIN` | macro | `headers/arch/x86/boot/bootdefs.h:90` | `#define BIOS_EBDA_MIN` |
+| `BIOS_EBDA_SCAN_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:89` | `#define BIOS_EBDA_SCAN_BYTES` |
+| `BIOS_EBDA_SEG_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:87` | `#define BIOS_EBDA_SEG_ADDR` |
+| `BIOS_EBDA_SEG_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:88` | `#define BIOS_EBDA_SEG_SHIFT` |
+| `BIOS_ROM_SCAN_END` | macro | `headers/arch/x86/boot/bootdefs.h:93` | `#define BIOS_ROM_SCAN_END` |
+| `BIOS_ROM_SCAN_START` | macro | `headers/arch/x86/boot/bootdefs.h:92` | `#define BIOS_ROM_SCAN_START` |
+| `BIOS_VBE_GET_MODE_INFO` | macro | `headers/arch/x86/boot/bootdefs.h:137` | `#define BIOS_VBE_GET_MODE_INFO` |
+| `BIOS_VBE_SET_MODE` | macro | `headers/arch/x86/boot/bootdefs.h:138` | `#define BIOS_VBE_SET_MODE` |
+| `BIOS_VIDEO_INT` | macro | `headers/arch/x86/boot/bootdefs.h:122` | `#define BIOS_VIDEO_INT` |
+| `BIOS_VIDEO_SET_MODE` | macro | `headers/arch/x86/boot/bootdefs.h:125` | `#define BIOS_VIDEO_SET_MODE` |
+| `BIOS_VIDEO_TTY_ATTR` | macro | `headers/arch/x86/boot/bootdefs.h:124` | `#define BIOS_VIDEO_TTY_ATTR` |
+| `BIOS_VIDEO_TTY_WRITE` | macro | `headers/arch/x86/boot/bootdefs.h:123` | `#define BIOS_VIDEO_TTY_WRITE` |
+| `BOOTDEFS_H` | macro | `headers/arch/x86/boot/bootdefs.h:55` | `#define BOOTDEFS_H` |
+| `BOOT_BIOS_MAX_SECTORS` | macro | `headers/arch/x86/boot/bootdefs.h:106` | `#define BOOT_BIOS_MAX_SECTORS` |
+| `BOOT_CHUNK_SECTORS` | macro | `headers/arch/x86/boot/bootdefs.h:105` | `#define BOOT_CHUNK_SECTORS` |
+| `BOOT_DAP_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:67` | `#define BOOT_DAP_ADDR` |
+| `BOOT_DAP_OFF_COUNT` | macro | `headers/arch/x86/boot/bootdefs.h:69` | `#define BOOT_DAP_OFF_COUNT` |
+| `BOOT_DAP_OFF_LBA_HI` | macro | `headers/arch/x86/boot/bootdefs.h:73` | `#define BOOT_DAP_OFF_LBA_HI` |
+| `BOOT_DAP_OFF_LBA_LO` | macro | `headers/arch/x86/boot/bootdefs.h:72` | `#define BOOT_DAP_OFF_LBA_LO` |
+| `BOOT_DAP_OFF_OFFSET` | macro | `headers/arch/x86/boot/bootdefs.h:70` | `#define BOOT_DAP_OFF_OFFSET` |
+| `BOOT_DAP_OFF_SEGMENT` | macro | `headers/arch/x86/boot/bootdefs.h:71` | `#define BOOT_DAP_OFF_SEGMENT` |
+| `BOOT_DAP_SIZE` | macro | `headers/arch/x86/boot/bootdefs.h:68` | `#define BOOT_DAP_SIZE` |
+| `BOOT_DRIVE_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:74` | `#define BOOT_DRIVE_ADDR` |
+| `BOOT_KASLR_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:75` | `#define BOOT_KASLR_ADDR` |
+| `BOOT_KERNEL_BUF_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:101` | `#define BOOT_KERNEL_BUF_ADDR` |
+| `BOOT_KERNEL_BUF_SEG` | macro | `headers/arch/x86/boot/bootdefs.h:102` | `#define BOOT_KERNEL_BUF_SEG` |
+| `BOOT_KERNEL_LBA` | macro | `headers/arch/x86/boot/bootdefs.h:100` | `#define BOOT_KERNEL_LBA` |
+| `BOOT_KERNEL_PHYS_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:103` | `#define BOOT_KERNEL_PHYS_ADDR` |
+| `BOOT_PCM2_DMA_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:112` | `#define BOOT_PCM2_DMA_ADDR` |
+| `BOOT_PCM2_DMA_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:113` | `#define BOOT_PCM2_DMA_BYTES` |
+| `BOOT_PM_STACK_TOP` | macro | `headers/arch/x86/boot/bootdefs.h:108` | `#define BOOT_PM_STACK_TOP` |
+| `BOOT_RSDP_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:84` | `#define BOOT_RSDP_ADDR` |
+| `BOOT_RSDP_MAGIC` | macro | `headers/arch/x86/boot/bootdefs.h:86` | `#define BOOT_RSDP_MAGIC` |
+| `BOOT_RSDP_MAGIC_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:85` | `#define BOOT_RSDP_MAGIC_ADDR` |
+| `BOOT_SB16_DMA_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:110` | `#define BOOT_SB16_DMA_ADDR` |
+| `BOOT_SB16_DMA_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:111` | `#define BOOT_SB16_DMA_BYTES` |
+| `BOOT_SEG_NULL` | macro | `headers/arch/x86/boot/bootdefs.h:64` | `#define BOOT_SEG_NULL` |
+| `BOOT_SIGNATURE` | macro | `headers/arch/x86/boot/bootdefs.h:61` | `#define BOOT_SIGNATURE` |
+| `BOOT_SIGNATURE_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:62` | `#define BOOT_SIGNATURE_BYTES` |
+| `BOOT_STACK_TOP` | macro | `headers/arch/x86/boot/bootdefs.h:65` | `#define BOOT_STACK_TOP` |
+| `BOOT_STAGE2_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:97` | `#define BOOT_STAGE2_ADDR` |
+| `BOOT_STAGE2_LBA` | macro | `headers/arch/x86/boot/bootdefs.h:95` | `#define BOOT_STAGE2_LBA` |
+| `BOOT_STAGE2_SECTORS` | macro | `headers/arch/x86/boot/bootdefs.h:96` | `#define BOOT_STAGE2_SECTORS` |
+| `BOOT_STAGE2_SEG` | macro | `headers/arch/x86/boot/bootdefs.h:98` | `#define BOOT_STAGE2_SEG` |
+| `CMOS_DATA_PORT` | macro | `headers/arch/x86/boot/bootdefs.h:313` | `#define CMOS_DATA_PORT` |
+| `CMOS_EXTMEM_BASE` | macro | `headers/arch/x86/boot/bootdefs.h:318` | `#define CMOS_EXTMEM_BASE` |
+| `CMOS_EXTMEM_UNIT` | macro | `headers/arch/x86/boot/bootdefs.h:319` | `#define CMOS_EXTMEM_UNIT` |
+| `CMOS_INDEX_PORT` | macro | `headers/arch/x86/boot/bootdefs.h:312` | `#define CMOS_INDEX_PORT` |
+| `CMOS_NMI_DISABLE` | macro | `headers/arch/x86/boot/bootdefs.h:314` | `#define CMOS_NMI_DISABLE` |
+| `CMOS_REG_EXTMEM_HI` | macro | `headers/arch/x86/boot/bootdefs.h:317` | `#define CMOS_REG_EXTMEM_HI` |
+| `CMOS_REG_EXTMEM_LO` | macro | `headers/arch/x86/boot/bootdefs.h:316` | `#define CMOS_REG_EXTMEM_LO` |
+| `CMOS_REG_HOURS` | macro | `headers/arch/x86/boot/bootdefs.h:322` | `#define CMOS_REG_HOURS` |
+| `CMOS_REG_MINUTES` | macro | `headers/arch/x86/boot/bootdefs.h:321` | `#define CMOS_REG_MINUTES` |
+| `CMOS_REG_SECONDS` | macro | `headers/arch/x86/boot/bootdefs.h:320` | `#define CMOS_REG_SECONDS` |
+| `CR0_CD` | macro | `headers/arch/x86/boot/bootdefs.h:189` | `#define CR0_CD` |
+| `CR0_EM` | macro | `headers/arch/x86/boot/bootdefs.h:187` | `#define CR0_EM` |
+| `CR0_MP` | macro | `headers/arch/x86/boot/bootdefs.h:186` | `#define CR0_MP` |
+| `CR0_NW` | macro | `headers/arch/x86/boot/bootdefs.h:188` | `#define CR0_NW` |
+| `CR0_PE` | macro | `headers/arch/x86/boot/bootdefs.h:181` | `#define CR0_PE` |
+| `CR0_PE_CLEAR_MASK` | macro | `headers/arch/x86/boot/bootdefs.h:182` | `#define CR0_PE_CLEAR_MASK` |
+| `CR0_PG` | macro | `headers/arch/x86/boot/bootdefs.h:183` | `#define CR0_PG` |
+| `CR0_WP` | macro | `headers/arch/x86/boot/bootdefs.h:184` | `#define CR0_WP` |
+| `CR4_OSFXSR` | macro | `headers/arch/x86/boot/bootdefs.h:190` | `#define CR4_OSFXSR` |
+| `CR4_OSXMMEXCPT` | macro | `headers/arch/x86/boot/bootdefs.h:191` | `#define CR4_OSXMMEXCPT` |
+| `CR4_PAE` | macro | `headers/arch/x86/boot/bootdefs.h:185` | `#define CR4_PAE` |
+| `EFER_LME` | macro | `headers/arch/x86/boot/bootdefs.h:194` | `#define EFER_LME` |
+| `EFER_NXE` | macro | `headers/arch/x86/boot/bootdefs.h:195` | `#define EFER_NXE` |
+| `GDT32_CODE16_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:199` | `#define GDT32_CODE16_SEL` |
+| `GDT32_CODE32_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:197` | `#define GDT32_CODE32_SEL` |
+| `GDT32_DATA16_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:200` | `#define GDT32_DATA16_SEL` |
+| `GDT32_DATA32_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:198` | `#define GDT32_DATA32_SEL` |
+| `GDT32_DESC_CODE16` | macro | `headers/arch/x86/boot/bootdefs.h:205` | `#define GDT32_DESC_CODE16` |
+| `GDT32_DESC_CODE32` | macro | `headers/arch/x86/boot/bootdefs.h:203` | `#define GDT32_DESC_CODE32` |
+| `GDT32_DESC_DATA16` | macro | `headers/arch/x86/boot/bootdefs.h:206` | `#define GDT32_DESC_DATA16` |
+| `GDT32_DESC_DATA32` | macro | `headers/arch/x86/boot/bootdefs.h:204` | `#define GDT32_DESC_DATA32` |
+| `GDT32_DESC_NULL` | macro | `headers/arch/x86/boot/bootdefs.h:202` | `#define GDT32_DESC_NULL` |
+| `GDT64_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:208` | `#define GDT64_ADDR` |
+| `GDT64_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:209` | `#define GDT64_BYTES` |
+| `GDT64_CODE_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:220` | `#define GDT64_CODE_SEL` |
+| `GDT64_DATA_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:221` | `#define GDT64_DATA_SEL` |
+| `GDT64_DESC_CODE` | macro | `headers/arch/x86/boot/bootdefs.h:225` | `#define GDT64_DESC_CODE` |
+| `GDT64_DESC_DATA` | macro | `headers/arch/x86/boot/bootdefs.h:226` | `#define GDT64_DESC_DATA` |
+| `GDT64_DESC_NULL` | macro | `headers/arch/x86/boot/bootdefs.h:224` | `#define GDT64_DESC_NULL` |
+| `GDT64_DESC_UCODE` | macro | `headers/arch/x86/boot/bootdefs.h:228` | `#define GDT64_DESC_UCODE` |
+| `GDT64_DESC_UDATA` | macro | `headers/arch/x86/boot/bootdefs.h:227` | `#define GDT64_DESC_UDATA` |
+| `GDT64_SMP_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:214` | `#define GDT64_SMP_BYTES` |
+| `GDT64_USER_CODE_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:223` | `#define GDT64_USER_CODE_SEL` |
+| `GDT64_USER_DATA_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:222` | `#define GDT64_USER_DATA_SEL` |
+| `KASLR_ALIGN_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:306` | `#define KASLR_ALIGN_SHIFT` |
+| `KASLR_IMAGE_SPAN` | macro | `headers/arch/x86/boot/bootdefs.h:310` | `#define KASLR_IMAGE_SPAN` |
+| `KASLR_IMG_OFF_1MB` | macro | `headers/arch/x86/boot/bootdefs.h:308` | `#define KASLR_IMG_OFF_1MB` |
+| `KASLR_IMG_OFF_2MB` | macro | `headers/arch/x86/boot/bootdefs.h:309` | `#define KASLR_IMG_OFF_2MB` |
+| `KASLR_MAX_UNITS` | macro | `headers/arch/x86/boot/bootdefs.h:307` | `#define KASLR_MAX_UNITS` |
+| `KASLR_MIN_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:305` | `#define KASLR_MIN_ADDR` |
+| `KMM_DEVICE_PDPT_SLOT` | macro | `headers/arch/x86/boot/bootdefs.h:265` | `#define KMM_DEVICE_PDPT_SLOT` |
+| `MSR_EFER` | macro | `headers/arch/x86/boot/bootdefs.h:193` | `#define MSR_EFER` |
+| `PT_ADDR_MASK` | macro | `headers/arch/x86/boot/bootdefs.h:243` | `#define PT_ADDR_MASK` |
+| `PT_ENTRY_PRESENT` | macro | `headers/arch/x86/boot/bootdefs.h:246` | `#define PT_ENTRY_PRESENT` |
+| `PT_ENTRY_USER` | macro | `headers/arch/x86/boot/bootdefs.h:247` | `#define PT_ENTRY_USER` |
+| `PT_FILL_ENTRIES` | macro | `headers/arch/x86/boot/bootdefs.h:272` | `#define PT_FILL_ENTRIES` |
+| `PT_FILL_START_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:271` | `#define PT_FILL_START_ADDR` |
+| `PT_FILL_START_INDEX` | macro | `headers/arch/x86/boot/bootdefs.h:270` | `#define PT_FILL_START_INDEX` |
+| `PT_FLAGS_NX` | macro | `headers/arch/x86/boot/bootdefs.h:242` | `#define PT_FLAGS_NX` |
+| `PT_FLAGS_PCD` | macro | `headers/arch/x86/boot/bootdefs.h:240` | `#define PT_FLAGS_PCD` |
+| `PT_FLAGS_PRESENT_RW` | macro | `headers/arch/x86/boot/bootdefs.h:236` | `#define PT_FLAGS_PRESENT_RW` |
+| `PT_FLAGS_PRESENT_RW_PS` | macro | `headers/arch/x86/boot/bootdefs.h:237` | `#define PT_FLAGS_PRESENT_RW_PS` |
+| `PT_FLAGS_PS` | macro | `headers/arch/x86/boot/bootdefs.h:238` | `#define PT_FLAGS_PS` |
+| `PT_FLAGS_PWT` | macro | `headers/arch/x86/boot/bootdefs.h:241` | `#define PT_FLAGS_PWT` |
+| `PT_FLAGS_UNCACHED` | macro | `headers/arch/x86/boot/bootdefs.h:259` | `#define PT_FLAGS_UNCACHED` |
+| `PT_FLAGS_USER` | macro | `headers/arch/x86/boot/bootdefs.h:239` | `#define PT_FLAGS_USER` |
+| `PT_PDPT_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:231` | `#define PT_PDPT_ADDR` |
+| `PT_PD_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:232` | `#define PT_PD_ADDR` |
+| `PT_PD_ENTRIES` | macro | `headers/arch/x86/boot/bootdefs.h:266` | `#define PT_PD_ENTRIES` |
+| `PT_PD_ENTRY_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:267` | `#define PT_PD_ENTRY_BYTES` |
+| `PT_PD_INDEX_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:269` | `#define PT_PD_INDEX_SHIFT` |
+| `PT_PD_PAGE_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:268` | `#define PT_PD_PAGE_BYTES` |
+| `PT_PML4_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:230` | `#define PT_PML4_ADDR` |
+| `PT_USER0_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:233` | `#define PT_USER0_ADDR` |
+| `PT_USER1_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:234` | `#define PT_USER1_ADDR` |
+| `PT_USER_ENTRY` | macro | `headers/arch/x86/boot/bootdefs.h:244` | `#define PT_USER_ENTRY` |
+| `PT_USER_NX_ENTRY` | macro | `headers/arch/x86/boot/bootdefs.h:245` | `#define PT_USER_NX_ENTRY` |
+| `PT_USER_TABLES_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:292` | `#define PT_USER_TABLES_ADDR` |
+| `PT_USER_TABLES_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:293` | `#define PT_USER_TABLES_BYTES` |
+| `PT_ZERO_DWORDS` | macro | `headers/arch/x86/boot/bootdefs.h:235` | `#define PT_ZERO_DWORDS` |
+| `SB16_DMA_PT_ENTRY` | macro | `headers/arch/x86/boot/bootdefs.h:253` | `#define SB16_DMA_PT_ENTRY` |
+| `SB16_DMA_PT_PAGES` | macro | `headers/arch/x86/boot/bootdefs.h:254` | `#define SB16_DMA_PT_PAGES` |
+| `SECTOR_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:57` | `#define SECTOR_BYTES` |
+| `SECTOR_DWORD_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:59` | `#define SECTOR_DWORD_SHIFT` |
+| `SECTOR_PARAGRAPH_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:58` | `#define SECTOR_PARAGRAPH_SHIFT` |
+| `VBE_ATTR_LFB` | macro | `headers/arch/x86/boot/bootdefs.h:149` | `#define VBE_ATTR_LFB` |
+| `VBE_ATTR_SUPPORTED` | macro | `headers/arch/x86/boot/bootdefs.h:148` | `#define VBE_ATTR_SUPPORTED` |
+| `VBE_BPP_24` | macro | `headers/arch/x86/boot/bootdefs.h:156` | `#define VBE_BPP_24` |
+| `VBE_BPP_32` | macro | `headers/arch/x86/boot/bootdefs.h:157` | `#define VBE_BPP_32` |
+| `VBE_BPP_8` | macro | `headers/arch/x86/boot/bootdefs.h:155` | `#define VBE_BPP_8` |
+| `VBE_INFO_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:169` | `#define VBE_INFO_ADDR` |
+| `VBE_INFO_BPP_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:175` | `#define VBE_INFO_BPP_OFF` |
+| `VBE_INFO_BPP_SRC_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:154` | `#define VBE_INFO_BPP_SRC_OFF` |
+| `VBE_INFO_BYTES_SCAN_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:152` | `#define VBE_INFO_BYTES_SCAN_OFF` |
+| `VBE_INFO_FBBASE_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:170` | `#define VBE_INFO_FBBASE_OFF` |
+| `VBE_INFO_HEIGHT_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:173` | `#define VBE_INFO_HEIGHT_OFF` |
+| `VBE_INFO_PHYSBASE_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:153` | `#define VBE_INFO_PHYSBASE_OFF` |
+| `VBE_INFO_PITCH_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:171` | `#define VBE_INFO_PITCH_OFF` |
+| `VBE_INFO_VALID_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:174` | `#define VBE_INFO_VALID_OFF` |
+| `VBE_INFO_WIDTH_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:172` | `#define VBE_INFO_WIDTH_OFF` |
+| `VBE_INFO_XRES_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:150` | `#define VBE_INFO_XRES_OFF` |
+| `VBE_INFO_YRES_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:151` | `#define VBE_INFO_YRES_OFF` |
+| `VBE_MODE_1024x768x32` | macro | `headers/arch/x86/boot/bootdefs.h:139` | `#define VBE_MODE_1024x768x32` |
+| `VBE_MODE_1024x768x8` | macro | `headers/arch/x86/boot/bootdefs.h:142` | `#define VBE_MODE_1024x768x8` |
+| `VBE_MODE_640x480x32` | macro | `headers/arch/x86/boot/bootdefs.h:141` | `#define VBE_MODE_640x480x32` |
+| `VBE_MODE_640x480x8` | macro | `headers/arch/x86/boot/bootdefs.h:144` | `#define VBE_MODE_640x480x8` |
+| `VBE_MODE_800x600x32` | macro | `headers/arch/x86/boot/bootdefs.h:140` | `#define VBE_MODE_800x600x32` |
+| `VBE_MODE_800x600x8` | macro | `headers/arch/x86/boot/bootdefs.h:143` | `#define VBE_MODE_800x600x8` |
+| `VBE_MODE_ATTR_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:147` | `#define VBE_MODE_ATTR_OFF` |
+| `VBE_MODE_INFO_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:146` | `#define VBE_MODE_INFO_ADDR` |
+| `VBE_MODE_LFB` | macro | `headers/arch/x86/boot/bootdefs.h:145` | `#define VBE_MODE_LFB` |
+| `address` | function | `headers/arch/x86/boot/bootdefs.h:217` | `* address (below 1 MB so a real-mode SIPI can reach it) and executed by every * AP. It reuses the page tables and...` |
 | `ARCH_X86_CPU_SETUP_H` | macro | `headers/arch/x86/cpu_setup.h:10` | `#define ARCH_X86_CPU_SETUP_H` |
 | `cpu_enable_caches` | function | `headers/arch/x86/cpu_setup.h:30` | `static inline void cpu_enable_caches(void)` |
 | `HAL_IO_H` | macro | `headers/arch/x86/hal_io.h:13` | `#define HAL_IO_H` |
@@ -442,59 +496,5 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `hal_mmio_read8` | function | `headers/arch/x86/hal_io.h:150` | `static inline unsigned char hal_mmio_read8(const volatile unsigned char *addr)` |
 | `hal_mmio_rmb` | function | `headers/arch/x86/hal_io.h:166` | `static inline void hal_mmio_rmb(void)` |
 | `hal_mmio_wmb` | function | `headers/arch/x86/hal_io.h:161` | `static inline void hal_mmio_wmb(void)` |
-| `hal_mmio_write16` | function | `headers/arch/x86/hal_io.h:144` | `static inline void hal_mmio_write16(volatile unsigned short *addr,                               ...` |
-| `hal_mmio_write32` | function | `headers/arch/x86/hal_io.h:123` | `static inline void hal_mmio_write32(volatile unsigned *addr, unsigned val)` |
-| `hal_mmio_write64` | function | `headers/arch/x86/hal_io.h:133` | `static inline void hal_mmio_write64(volatile unsigned long long *addr,                           ...` |
-| `hal_mmio_write8` | function | `headers/arch/x86/hal_io.h:155` | `static inline void hal_mmio_write8(volatile unsigned char *addr,                                 ...` |
-| `hal_outb` | function | `headers/arch/x86/hal_io.h:189` | `static inline void hal_outb(unsigned short port, unsigned char val)` |
-| `hal_outb` | function | `headers/arch/x86/hal_io.h:230` | `static inline void hal_outb(unsigned short port, unsigned char val)` |
-| `hal_outw` | function | `headers/arch/x86/hal_io.h:202` | `static inline void hal_outw(unsigned short port, unsigned short val)` |
-| `hal_outw` | function | `headers/arch/x86/hal_io.h:242` | `static inline void hal_outw(unsigned short port, unsigned short val)` |
-| `hal_pic_eoi` | function | `headers/arch/x86/hal_io.h:220` | `static inline void hal_pic_eoi(int irq)` |
-| `hal_pic_eoi` | function | `headers/arch/x86/hal_io.h:259` | `static inline void hal_pic_eoi(int irq)` |
-| `ARCH_X86_MSR_H` | macro | `headers/arch/x86/msr.h:2` | `#define ARCH_X86_MSR_H` |
-| `MSR_FSBASE` | macro | `headers/arch/x86/msr.h:22` | `#define MSR_FSBASE` |
-| `MSR_GSBASE` | macro | `headers/arch/x86/msr.h:23` | `#define MSR_GSBASE` |
-| `MSR_KERNEL_GS_BASE` | macro | `headers/arch/x86/msr.h:24` | `#define MSR_KERNEL_GS_BASE` |
-| `MSR_LSTAR` | macro | `headers/arch/x86/msr.h:20` | `#define MSR_LSTAR` |
-| `MSR_SFMASK` | macro | `headers/arch/x86/msr.h:21` | `#define MSR_SFMASK` |
-| `MSR_STAR` | macro | `headers/arch/x86/msr.h:19` | `#define MSR_STAR` |
-| `rdmsr` | function | `headers/arch/x86/msr.h:13` | `static inline unsigned long rdmsr(unsigned msr)` |
-| `wrmsr` | function | `headers/arch/x86/msr.h:8` | `static inline void wrmsr(unsigned msr, unsigned long val)` |
-| `ARENA_DEFAULT_ALIGN` | macro | `headers/arena.h:38` | `#define ARENA_DEFAULT_ALIGN` |
-| `MINIOS_ARENA_H` | macro | `headers/arena.h:33` | `#define MINIOS_ARENA_H` |
-| `arena_align_up` | function | `headers/arena.h:62` | `static inline size_t arena_align_up(size_t n, size_t align)` |
-| `arena_alloc` | function | `headers/arena.h:81` | `static inline void *arena_alloc(arena_t *a, size_t size, size_t align)` |
-| `arena_bytes_for` | function | `headers/arena.h:74` | `static inline size_t arena_bytes_for(size_t count, size_t elem_size)` |
-| `arena_checkpoint` | function | `headers/arena.h:113` | `static inline size_t arena_checkpoint(const arena_t *a)` |
-| `arena_contains` | function | `headers/arena.h:128` | `static inline int arena_contains(const arena_t *a, const void *ptr)` |
-| `arena_free_bytes` | function | `headers/arena.h:101` | `static inline size_t arena_free_bytes(const arena_t *a)` |
-| `arena_init` | function | `headers/arena.h:48` | `static inline void arena_init(arena_t *a, void *block, size_t size)` |
-| `arena_reset` | function | `headers/arena.h:107` | `static inline void arena_reset(arena_t *a)` |
-| `arena_rewind` | function | `headers/arena.h:119` | `static inline int arena_rewind(arena_t *a, size_t checkpoint)` |
-| `arena_used` | function | `headers/arena.h:95` | `static inline size_t arena_used(const arena_t *a)` |
-| `kfree` | function | `headers/arena.h:25` | `* kfree(back);` |
-| `kmalloc` | function | `headers/arena.h:3` | `* * A bump arena serves one kmalloc (kernel) or malloc (ring-3) with pointer * bumps instead of N allocator round...` |
-| `minios_arena` | struct | `headers/arena.h:41` | `` |
-| `AUDIO_CHANNELS_MONO` | macro | `headers/audio.h:16` | `#define AUDIO_CHANNELS_MONO` |
-| `AUDIO_FORMAT_S16` | macro | `headers/audio.h:18` | `#define AUDIO_FORMAT_S16` |
-| `AUDIO_FORMAT_U8` | macro | `headers/audio.h:17` | `#define AUDIO_FORMAT_U8` |
-| `AUDIO_H` | macro | `headers/audio.h:2` | `#define AUDIO_H` |
-| `AUDIO_RATE_DEFAULT` | macro | `headers/audio.h:15` | `#define AUDIO_RATE_DEFAULT` |
-| `audio_get_volume` | function | `headers/audio.h:34` | `unsigned audio_get_volume(void);` |
-| `audio_init` | function | `headers/audio.h:21` | `int audio_init(void);` |
-| `audio_pcm_close` | function | `headers/audio.h:30` | `void audio_pcm_close(void);` |
-| `audio_pcm_open` | function | `headers/audio.h:27` | `int audio_pcm_open(unsigned rate, unsigned channels, unsigned format);` |
-| `audio_pcm_pump` | function | `headers/audio.h:29` | `void audio_pcm_pump(void);` |
-| `audio_pcm_submit` | function | `headers/audio.h:28` | `int audio_pcm_submit(const void *buf, unsigned len);` |
-| `audio_sb16_present` | function | `headers/audio.h:37` | `int audio_sb16_present(void);` |
-| `audio_set_volume` | function | `headers/audio.h:33` | `void audio_set_volume(unsigned volume);` |
-| `audio_stream_close` | function | `headers/audio.h:41` | `void audio_stream_close(int id);` |
-| `audio_stream_open` | function | `headers/audio.h:40` | `int audio_stream_open(void);` |
-| `audio_stream_submit` | function | `headers/audio.h:42` | `int audio_stream_submit(int id, const void *buf, unsigned len);` |
-| `audio_stream_volume` | function | `headers/audio.h:43` | `void audio_stream_volume(int id, unsigned char vol);` |
-| `audio_tone` | function | `headers/audio.h:24` | `void audio_tone(unsigned freq);` |
-| `AVATAR_DATA_H` | macro | `headers/avatar_data.h:6` | `#define AVATAR_DATA_H` |
-| `AVATAR_SIZE` | macro | `headers/avatar_data.h:8` | `#define AVATAR_SIZE` |
 
 Next: [SYMBOLS_p4.md](SYMBOLS_p4.md)

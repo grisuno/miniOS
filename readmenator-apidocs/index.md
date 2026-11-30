@@ -1,10 +1,10 @@
 # miniOS API Reference
 
-> Generated offline by readmenator: 520 modules, 10678 documented entities, documentation coverage 30.0% (2912/9716 public items). Deterministic, zero tokens: signatures from source, docs parsed from Google, NumPy, reST, Javadoc/JSDoc/Doxygen, C# XML, and Rustdoc comments.
+> Generated offline by readmenator: 524 modules, 10822 documented entities, documentation coverage 29.8% (2934/9860 public items). Deterministic, zero tokens: signatures from source, docs parsed from Google, NumPy, reST, Javadoc/JSDoc/Doxygen, C# XML, and Rustdoc comments.
 
 Navigate: [Interactive architecture and flows](flows.html) | [Architecture and flows (Mermaid)](architecture.md) | [Class hierarchy](classes.md) | [General index](genindex.md) | [Coverage and warnings](COVERAGE.md) | [`api/index.json`](api/index.json) | [HTML browser](index.html)
 
-Languages: S (7), c (240), h (200), py (50), s (13), sh (10)
+Languages: S (7), c (242), h (202), py (50), s (13), sh (10)
 
 ## Modules
 
@@ -15,7 +15,7 @@ Languages: S (7), c (240), h (200), py (50), s (13), sh (10)
 | [`bootloader.c`](modules/bootloader.c.md) |  | 0 | 2 | 33.3% |
 | [`kernel.c`](modules/kernel.c.md) | kernel.c -- Mediator: boot orchestration and the syscall trampoline. | 0 | 12 | 38.5% |
 | [`qga.c`](modules/qga.c.md) | MiniOS QEMU guest agent (QGA). | 1 | 3 | 40.0% |
-| [`smp.c`](modules/smp.c.md) | SMP application-processor bring-up. | 0 | 36 | 40.5% |
+| [`smp.c`](modules/smp.c.md) | SMP application-processor bring-up. | 0 | 41 | 38.1% |
 | [`vma.c`](modules/vma.c.md) |  | 0 | 10 | 9.1% |
 
 ### `arch/x86`
@@ -39,7 +39,7 @@ Languages: S (7), c (240), h (200), py (50), s (13), sh (10)
 
 | Module | Summary | Types | Callables | Coverage |
 |---|---|---|---|---|
-| [`boot/uefi_stub.c`](modules/boot.uefi_stub.c.md) |  | 25 | 16 | 7.1% |
+| [`boot/uefi_stub.c`](modules/boot.uefi_stub.c.md) |  | 26 | 16 | 7.0% |
 
 ### `drivers`
 
@@ -81,6 +81,8 @@ Languages: S (7), c (240), h (200), py (50), s (13), sh (10)
 | Module | Summary | Types | Callables | Coverage |
 |---|---|---|---|---|
 | [`headers/abi.h`](modules/headers.abi.h.md) | Docstring: abi.h -- Boot-time ABI manifest gate contract. | 0 | 9 | 20.0% |
+| [`headers/acpi.h`](modules/headers.acpi.h.md) | Docstring: ACPI platform discovery contract. | 4 | 29 | 26.5% |
+| [`headers/acpi_hw.h`](modules/headers.acpi_hw.h.md) | Docstring: Kernel-side ACPI platform contract (kernel/acpi_hw.c). | 0 | 7 | 12.5% |
 | [`headers/ap_stub.h`](modules/headers.ap_stub.h.md) | generated from ap_stub.bin - do not edit | 0 | 0 | 100.0% |
 | [`headers/arena.h`](modules/headers.arena.h.md) | Docstring: bump arena for MiniOS, kernel and ring-3 alike. | 1 | 13 | 93.3% |
 | [`headers/audio.h`](modules/headers.audio.h.md) | Unified audio API for MiniOS. | 0 | 17 | 38.9% |
@@ -165,7 +167,7 @@ Languages: S (7), c (240), h (200), py (50), s (13), sh (10)
 
 | Module | Summary | Types | Callables | Coverage |
 |---|---|---|---|---|
-| [`headers/arch/x86/boot/bootdefs.h`](modules/headers.arch.x86.boot.bootdefs.h.md) | bootdefs.h - centralized configuration for the MiniOS two-stage boot path. | 0 | 156 | 15.3% |
+| [`headers/arch/x86/boot/bootdefs.h`](modules/headers.arch.x86.boot.bootdefs.h.md) | bootdefs.h - centralized configuration for the MiniOS two-stage boot path. | 0 | 166 | 15.0% |
 
 ### `headers/drivers`
 
@@ -201,6 +203,8 @@ Languages: S (7), c (240), h (200), py (50), s (13), sh (10)
 | Module | Summary | Types | Callables | Coverage |
 |---|---|---|---|---|
 | [`kernel/abi.c`](modules/kernel.abi.c.md) | Docstring: kernel/abi.c -- Boot-time ABI manifest gate. | 0 | 2 | 100.0% |
+| [`kernel/acpi.c`](modules/kernel.acpi.c.md) | Docstring: Pure ACPI table parser (contract in headers/acpi.h). | 0 | 58 | 8.5% |
+| [`kernel/acpi_hw.c`](modules/kernel.acpi_hw.c.md) | Docstring: ACPI platform glue (contract in headers/acpi_hw.h). | 1 | 26 | 17.9% |
 | [`kernel/batch.c`](modules/kernel.batch.c.md) | Docstring: kernel/batch.c -- Ordered batch executor. | 0 | 1 | 100.0% |
 | [`kernel/clip.c`](modules/kernel.clip.c.md) | Docstring: kernel/clip.c -- Shared text clipboard. | 0 | 4 | 80.0% |
 | [`kernel/console.c`](modules/kernel.console.c.md) | console.c -- Execution-context output: text console, capture, libc names. | 0 | 24 | 28.0% |
@@ -226,7 +230,7 @@ Languages: S (7), c (240), h (200), py (50), s (13), sh (10)
 | [`kernel/scrollback.c`](modules/kernel.scrollback.c.md) | scrollback.c - Console scrollback ring buffer. | 0 | 8 | 22.2% |
 | [`kernel/seccomp_bpf.c`](modules/kernel.seccomp_bpf.c.md) | Docstring: seccomp_bpf.c -- classic BPF checker and interpreter for Linux | 0 | 10 | 36.4% |
 | [`kernel/serial.c`](modules/kernel.serial.c.md) | serial.c -- COM1 16550 UART driver. | 0 | 7 | 37.5% |
-| [`kernel/shell.c`](modules/kernel.shell.c.md) |  | 3 | 36 | 25.0% |
+| [`kernel/shell.c`](modules/kernel.shell.c.md) |  | 3 | 35 | 25.6% |
 | [`kernel/spawn.c`](modules/kernel.spawn.c.md) |  | 0 | 7 | 87.5% |
 | [`kernel/string.c`](modules/kernel.string.c.md) | string.c -- Kernel string and memory functions. | 0 | 18 | 21.1% |
 | [`kernel/symtab.c`](modules/kernel.symtab.c.md) | ================================================================ | 0 | 7 | 12.5% |

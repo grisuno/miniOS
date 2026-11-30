@@ -330,3 +330,25 @@ and the documented levers are:
   VMAs one program may hold; the pool fails closed when exhausted, and a
   node that is deleted is recycled before the pool grows
   (`vma.c:31-34`).
+
+### ACPI platform discovery (landed)
+`kernel/acpi.c` is a pure parser (host suite `make test-acpi`): RSDP
+(v1/v2 checksums), XSDT preferred over RSDT, MADT (enabled LAPIC/x2APIC
+CPUs deduplicated by APIC id, IOAPICs, ISA overrides, 64-bit LAPIC
+override), FADT (PM1a/b control, SMI enable, reset register, X_DSDT) and
+the DSDT `\_S5` package. Every table is fail-closed (signature, checksum,
+length bounds) and every array is bounded. `kernel/acpi_hw.c` finds the
+RSDP through the UEFI handoff (`BOOT_RSDP_ADDR`/`BOOT_RSDP_MAGIC`, written by
+`boot/uefi_stub.c` from the EFI configuration table), the EBDA or the BIOS
+ROM window, and reads tables above 1 GB through `kmm_map_device` windows.
+`poweroff` enters S5 through the FADT (the OVMF PM block is 0xb004, so the
+old fixed 0x604 write never powered off a UEFI machine); `reboot` uses the
+FADT reset register, then 0xCF9, the 8042 pulse and a triple fault.
+`smp_init` starts APs one at a time by APIC id from the MADT, waiting for
+each to leave the shared 0x78000 stub stack, and never past `MAX_CPUS`
+(the old broadcast SIPI put every AP on that one stack and wrote `cpus[]`
+out of bounds on machines with more than 8 threads). The broadcast path
+stays for machines without ACPI. The UEFI trampoline encoded EFER as MSR
+0x00C00080: TCG ignored it, KVM and real firmware raised #GP; fixed.
+BDD: `MATCH=acpi` (pc, -smp 4, -smp 12, -m 2G, acpi=off, q35 reboot,
+UEFI handoff). Mutants: `acpi-*`, `acpi-hw-*`, `smp-madt-*`.

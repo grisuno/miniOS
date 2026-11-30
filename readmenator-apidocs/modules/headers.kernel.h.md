@@ -367,7 +367,7 @@ static inline void outb(unsigned short port, unsigned char val)
 | `port` | `unsigned short` |  |  |
 | `val` | `unsigned char` |  |  |
 
-*Called by:* [`ide_read_sectors`](drivers.ide.c.md#ide_read_sectors), [`ide_write_sectors`](drivers.ide.c.md#ide_write_sectors), [`pcspk_init`](drivers.pcspk.c.md#pcspk_init), [`pcspk_off`](drivers.pcspk.c.md#pcspk_off), [`pcspk_tone`](drivers.pcspk.c.md#pcspk_tone), [`RTC_UPDATE_WAIT`](drivers.rtc.c.md#rtc_update_wait), [`__attribute__`](kernel.c.md#__attribute__), [`vga_cursor_enable`](kernel.console.c.md#vga_cursor_enable), [`serial_init`](kernel.serial.c.md#serial_init), [`serial_putc`](kernel.serial.c.md#serial_putc), [`vga_fb_set_gfx_palette`](kernel.vga_fb.c.md#vga_fb_set_gfx_palette), [`qga_init`](qga.c.md#qga_init)
+*Called by:* [`ide_read_sectors`](drivers.ide.c.md#ide_read_sectors), [`ide_write_sectors`](drivers.ide.c.md#ide_write_sectors), [`pcspk_init`](drivers.pcspk.c.md#pcspk_init), [`pcspk_off`](drivers.pcspk.c.md#pcspk_off), [`pcspk_tone`](drivers.pcspk.c.md#pcspk_tone), [`RTC_UPDATE_WAIT`](drivers.rtc.c.md#rtc_update_wait), [`__attribute__`](kernel.c.md#__attribute__), [`acpi_reset`](kernel.acpi_hw.c.md#acpi_reset), [`platform_reboot`](kernel.acpi_hw.c.md#platform_reboot), [`vga_cursor_enable`](kernel.console.c.md#vga_cursor_enable), [`serial_init`](kernel.serial.c.md#serial_init), [`serial_putc`](kernel.serial.c.md#serial_putc) and 2 more
 
 ---
 
@@ -389,7 +389,7 @@ static inline unsigned char inb(unsigned short port)
 
 **Returns:** `unsigned char`
 
-*Called by:* [`pcm2_irq`](drivers.pcm2.c.md#pcm2_irq), [`pcspk_init`](drivers.pcspk.c.md#pcspk_init), [`pcspk_off`](drivers.pcspk.c.md#pcspk_off), [`pcspk_tone`](drivers.pcspk.c.md#pcspk_tone), [`RTC_UPDATE_WAIT`](drivers.rtc.c.md#rtc_update_wait), [`sb16_irq`](drivers.sb16.c.md#sb16_irq), [`waits`](#waits), [`vga_cursor_enable`](kernel.console.c.md#vga_cursor_enable), [`serial_getc`](kernel.serial.c.md#serial_getc), [`qga_poll`](qga.c.md#qga_poll)
+*Called by:* [`pcm2_irq`](drivers.pcm2.c.md#pcm2_irq), [`pcspk_init`](drivers.pcspk.c.md#pcspk_init), [`pcspk_off`](drivers.pcspk.c.md#pcspk_off), [`pcspk_tone`](drivers.pcspk.c.md#pcspk_tone), [`RTC_UPDATE_WAIT`](drivers.rtc.c.md#rtc_update_wait), [`sb16_irq`](drivers.sb16.c.md#sb16_irq), [`waits`](#waits), [`platform_reboot`](kernel.acpi_hw.c.md#platform_reboot), [`vga_cursor_enable`](kernel.console.c.md#vga_cursor_enable), [`serial_getc`](kernel.serial.c.md#serial_getc), [`qga_poll`](qga.c.md#qga_poll)
 
 ---
 
@@ -409,6 +409,8 @@ static inline void outw(unsigned short port, unsigned short val)
 |---|---|---|---|
 | `port` | `unsigned short` |  |  |
 | `val` | `unsigned short` |  |  |
+
+*Called by:* [`platform_poweroff`](kernel.acpi_hw.c.md#platform_poweroff)
 
 ---
 

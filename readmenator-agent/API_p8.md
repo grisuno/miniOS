@@ -1,6 +1,36 @@
 # API (page 8 of 21)
 Previous: [API_p7.md](API_p7.md)
 
+## kernel/sync.c
+Depends on: `headers/sync.h`
+- `wq_init` (function) `kernel/sync.c:29` `void wq_init(wait_queue_t *q)`
+- `sleep_on` (function) `kernel/sync.c:35` `void sleep_on(wait_queue_t *q)`
+- `wake_up` (function) `kernel/sync.c:56` `int wake_up(wait_queue_t *q)`
+- `wake_up_all` (function) `kernel/sync.c:72` `int wake_up_all(wait_queue_t *q)`
+- `mutex_init` (function) `kernel/sync.c:78` `void mutex_init(mutex_t *m)`
+- `pi_valid` (function) `kernel/sync.c:95` `static int pi_valid(int pid)`
+- `pi_set_base` (function) `kernel/sync.c:101` `void pi_set_base(int pid, int prio)`
+- `pi_get_eff` (function) `kernel/sync.c:110` `int pi_get_eff(int pid)`
+- `pi_recompute` (function) `kernel/sync.c:115` `static void pi_recompute(int pid)`
+- `pi_boost` (function) `kernel/sync.c:126` `static void pi_boost(int waiter, int owner)`
+- `mutex_lock` (function) `kernel/sync.c:152` `void mutex_lock(mutex_t *m)`
+- `mutex_trylock` (function) `kernel/sync.c:172` `int mutex_trylock(mutex_t *m)`
+- `mutex_unlock` (function) `kernel/sync.c:188` `void mutex_unlock(mutex_t *m)`
+- `sem_init` (function) `kernel/sync.c:209` `void sem_init(sem_t *s, int value)`
+- `sem_wait` (function) `kernel/sync.c:215` `void sem_wait(sem_t *s)`
+- `sem_post` (function) `kernel/sync.c:229` `void sem_post(sem_t *s)`
+- `cond_init` (function) `kernel/sync.c:237` `void cond_init(cond_t *c)`
+- `cond_wait` (function) `kernel/sync.c:241` `void cond_wait(cond_t *c, mutex_t *m)`
+- `cond_signal` (function) `kernel/sync.c:247` `void cond_signal(cond_t *c)`
+- `cond_broadcast` (function) `kernel/sync.c:251` `void cond_broadcast(cond_t *c)`
+- `rwlock_init` (function) `kernel/sync.c:255` `void rwlock_init(rwlock_t *rw)`
+- `rwlock_read_trylock` (function) `kernel/sync.c:263` `int rwlock_read_trylock(rwlock_t *rw)`
+- `rwlock_write_trylock` (function) `kernel/sync.c:277` `int rwlock_write_trylock(rwlock_t *rw)`
+- `rwlock_read_lock` (function) `kernel/sync.c:289` `void rwlock_read_lock(rwlock_t *rw)`
+- `rwlock_read_unlock` (function) `kernel/sync.c:296` `void rwlock_read_unlock(rwlock_t *rw)`
+- `rwlock_write_lock` (function) `kernel/sync.c:306` `void rwlock_write_lock(rwlock_t *rw)`
+- `rwlock_write_unlock` (function) `kernel/sync.c:328` `void rwlock_write_unlock(rwlock_t *rw)`
+
 ## kernel/syscalls.c
 Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/hal_io.h`, `headers/arch/x86/msr.h`, `headers/batch.h`, `headers/block.h`, `headers/driver.h`, `headers/drivers/kbd.h`, `headers/futex.h`, `headers/ide.h`, `headers/ktime.h`, `headers/lz4_kernel.h`, `headers/minifs.h`, `headers/net.h`, `headers/pcache.h`, `headers/pcm2.h`, `headers/pcspk.h`, `headers/percpu_rq.h`, `headers/proc_sec.h`, `headers/randmix.h`, `headers/rcu.h`, `headers/rtc.h`, `headers/sanitize.h`, `headers/sb16.h`, `headers/sched.h`, `headers/select_map.h`, `headers/shell.h`, `headers/spawn.h`, `headers/sync.h`, `headers/syscalls_proc.h`, `headers/tlb.h`, `headers/vga_fb.h`, `headers/zip.h`
 - `kfd_view_current` (function) `kernel/syscalls.c:61` `static kfd_view_t *kfd_view_current(void)` -- Docstring: View owning the caller's fds: its own on isolated procs * and threads, the root on pid 0 and any pid...

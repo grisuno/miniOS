@@ -101,56 +101,58 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `syscall_entry` | function | `arch/x86/syscall_entry.S:65` | `` |
 | `syscall_kstack` | function | `arch/x86/syscall_entry.S:49` | `` |
 | `tlb_nmi_entry` | function | `arch/x86/tlb_nmi.S:21` | `` |
-| `EFIABI` | macro | `boot/uefi_stub.c:41` | `#define EFIABI` |
-| `EFI_BUFFER_TOO_SMALL` | macro | `boot/uefi_stub.c:269` | `#define EFI_BUFFER_TOO_SMALL` |
-| `EFI_FILE_MODE_READ` | macro | `boot/uefi_stub.c:268` | `#define EFI_FILE_MODE_READ` |
-| `EFI_LOADER_DATA` | macro | `boot/uefi_stub.c:267` | `#define EFI_LOADER_DATA` |
-| `EFI_SUCCESS` | macro | `boot/uefi_stub.c:43` | `#define EFI_SUCCESS` |
-| `TRAMP_LEN` | macro | `boot/uefi_stub.c:322` | `#define TRAMP_LEN` |
-| `TRAMP_LGDT_OFF` | macro | `boot/uefi_stub.c:321` | `#define TRAMP_LGDT_OFF` |
-| `UBOOT_GDT` | macro | `boot/uefi_stub.c:323` | `#define UBOOT_GDT` |
-| `UBOOT_GDT_DESC` | macro | `boot/uefi_stub.c:324` | `#define UBOOT_GDT_DESC` |
-| `UBOOT_KERN_BASE` | macro | `boot/uefi_stub.c:319` | `#define UBOOT_KERN_BASE` |
-| `UBOOT_KERN_PAGES` | macro | `boot/uefi_stub.c:317` | `#define UBOOT_KERN_PAGES` |
-| `UBOOT_KERN_SPAN` | macro | `boot/uefi_stub.c:318` | `#define UBOOT_KERN_SPAN` |
-| `UBOOT_LOW_PAGES` | macro | `boot/uefi_stub.c:316` | `#define UBOOT_LOW_PAGES` |
-| `UBOOT_TRAMP` | macro | `boot/uefi_stub.c:320` | `#define UBOOT_TRAMP` |
-| `UEFI_KERNEL_MAX` | macro | `boot/uefi_stub.c:270` | `#define UEFI_KERNEL_MAX` |
-| `boot_kernel` | function | `boot/uefi_stub.c:371` | `static void boot_kernel(unsigned long src, unsigned long len)` |
-| `com1_putc` | function | `boot/uefi_stub.c:188` | `static void com1_putc(char c)` |
-| `efi_block_io` | struct | `boot/uefi_stub.c:240` | `` |
-| `efi_block_media` | struct | `boot/uefi_stub.c:250` | `` |
-| `efi_boot_services` | struct | `boot/uefi_stub.c:115` | `` |
-| `efi_file` | type_alias | `boot/uefi_stub.c:279` | `typedef struct efi_file efi_file;` |
-| `efi_file` | struct | `boot/uefi_stub.c:288` | `` |
-| `efi_gop` | type_alias | `boot/uefi_stub.c:98` | `typedef struct efi_gop efi_gop;` |
-| `efi_gop` | struct | `boot/uefi_stub.c:100` | `` |
-| `efi_gop_mode` | struct | `boot/uefi_stub.c:90` | `` |
-| `efi_gop_mode_info` | struct | `boot/uefi_stub.c:81` | `` |
-| `efi_input_key` | struct | `boot/uefi_stub.c:53` | `` |
-| `efi_loaded_image` | struct | `boot/uefi_stub.c:272` | `` |
-| `efi_main` | function | `boot/uefi_stub.c:416` | `efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)` |
-| `efi_mem_desc` | struct | `boot/uefi_stub.c:107` | `` |
+| `EFIABI` | macro | `boot/uefi_stub.c:43` | `#define EFIABI` |
+| `EFI_BUFFER_TOO_SMALL` | macro | `boot/uefi_stub.c:280` | `#define EFI_BUFFER_TOO_SMALL` |
+| `EFI_FILE_MODE_READ` | macro | `boot/uefi_stub.c:279` | `#define EFI_FILE_MODE_READ` |
+| `EFI_LOADER_DATA` | macro | `boot/uefi_stub.c:278` | `#define EFI_LOADER_DATA` |
+| `EFI_SUCCESS` | macro | `boot/uefi_stub.c:45` | `#define EFI_SUCCESS` |
+| `TRAMP_LEN` | macro | `boot/uefi_stub.c:333` | `#define TRAMP_LEN` |
+| `TRAMP_LGDT_OFF` | macro | `boot/uefi_stub.c:332` | `#define TRAMP_LGDT_OFF` |
+| `UBOOT_GDT` | macro | `boot/uefi_stub.c:334` | `#define UBOOT_GDT` |
+| `UBOOT_GDT_DESC` | macro | `boot/uefi_stub.c:335` | `#define UBOOT_GDT_DESC` |
+| `UBOOT_KERN_BASE` | macro | `boot/uefi_stub.c:330` | `#define UBOOT_KERN_BASE` |
+| `UBOOT_KERN_PAGES` | macro | `boot/uefi_stub.c:328` | `#define UBOOT_KERN_PAGES` |
+| `UBOOT_KERN_SPAN` | macro | `boot/uefi_stub.c:329` | `#define UBOOT_KERN_SPAN` |
+| `UBOOT_LOW_PAGES` | macro | `boot/uefi_stub.c:327` | `#define UBOOT_LOW_PAGES` |
+| `UBOOT_TRAMP` | macro | `boot/uefi_stub.c:331` | `#define UBOOT_TRAMP` |
+| `UEFI_KERNEL_MAX` | macro | `boot/uefi_stub.c:281` | `#define UEFI_KERNEL_MAX` |
+| `boot_kernel` | function | `boot/uefi_stub.c:413` | `static void boot_kernel(unsigned long src, unsigned long len)` |
+| `com1_putc` | function | `boot/uefi_stub.c:199` | `static void com1_putc(char c)` |
+| `efi_block_io` | struct | `boot/uefi_stub.c:251` | `` |
+| `efi_block_media` | struct | `boot/uefi_stub.c:261` | `` |
+| `efi_boot_services` | struct | `boot/uefi_stub.c:117` | `` |
+| `efi_config_table` | struct | `boot/uefi_stub.c:175` | `` |
+| `efi_file` | type_alias | `boot/uefi_stub.c:290` | `typedef struct efi_file efi_file;` |
+| `efi_file` | struct | `boot/uefi_stub.c:299` | `` |
+| `efi_gop` | type_alias | `boot/uefi_stub.c:100` | `typedef struct efi_gop efi_gop;` |
+| `efi_gop` | struct | `boot/uefi_stub.c:102` | `` |
+| `efi_gop_mode` | struct | `boot/uefi_stub.c:92` | `` |
+| `efi_gop_mode_info` | struct | `boot/uefi_stub.c:83` | `` |
+| `efi_input_key` | struct | `boot/uefi_stub.c:55` | `` |
+| `efi_loaded_image` | struct | `boot/uefi_stub.c:283` | `` |
+| `efi_main` | function | `boot/uefi_stub.c:460` | `efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)` |
+| `efi_mem_desc` | struct | `boot/uefi_stub.c:109` | `` |
 | `efi_physical_addr` | type_alias | `boot/uefi_stub.c:33` | `typedef u64 efi_physical_addr;` |
-| `efi_pixel_bitmask` | struct | `boot/uefi_stub.c:74` | `` |
-| `efi_sfs` | struct | `boot/uefi_stub.c:302` | `` |
-| `efi_simple_text_output` | type_alias | `boot/uefi_stub.c:57` | `typedef struct efi_simple_text_output efi_simple_text_output;` |
-| `efi_simple_text_output` | struct | `boot/uefi_stub.c:61` | `` |
+| `efi_pixel_bitmask` | struct | `boot/uefi_stub.c:76` | `` |
+| `efi_sfs` | struct | `boot/uefi_stub.c:313` | `` |
+| `efi_simple_text_output` | type_alias | `boot/uefi_stub.c:59` | `typedef struct efi_simple_text_output efi_simple_text_output;` |
+| `efi_simple_text_output` | struct | `boot/uefi_stub.c:63` | `` |
 | `efi_status` | type_alias | `boot/uefi_stub.c:31` | `typedef u64 efi_status;` |
-| `efi_system_table` | struct | `boot/uefi_stub.c:171` | `` |
-| `efi_table_header` | struct | `boot/uefi_stub.c:45` | `` |
+| `efi_system_table` | struct | `boot/uefi_stub.c:180` | `` |
+| `efi_table_header` | struct | `boot/uefi_stub.c:47` | `` |
 | `efi_virtual_addr` | type_alias | `boot/uefi_stub.c:34` | `typedef u64 efi_virtual_addr;` |
-| `put_hex` | function | `boot/uefi_stub.c:227` | `static void put_hex(u64 v)` |
-| `put_u64` | function | `boot/uefi_stub.c:210` | `static void put_u64(u64 v)` |
-| `puts_both` | function | `boot/uefi_stub.c:197` | `static void puts_both(const char *s)` |
-| `puts_con` | function | `boot/uefi_stub.c:205` | `static void puts_con(const u16 *s)` |
+| `find_rsdp` | function | `boot/uefi_stub.c:368` | `static u64 find_rsdp(void)` |
+| `put_hex` | function | `boot/uefi_stub.c:238` | `static void put_hex(u64 v)` |
+| `put_u64` | function | `boot/uefi_stub.c:221` | `static void put_u64(u64 v)` |
+| `puts_both` | function | `boot/uefi_stub.c:208` | `static void puts_both(const char *s)` |
+| `puts_con` | function | `boot/uefi_stub.c:216` | `static void puts_con(const u16 *s)` |
 | `u16` | type_alias | `boot/uefi_stub.c:29` | `typedef unsigned short u16;` |
 | `u32` | type_alias | `boot/uefi_stub.c:28` | `typedef unsigned int u32;` |
 | `u64` | type_alias | `boot/uefi_stub.c:26` | `typedef unsigned long long u64;` |
 | `u8` | type_alias | `boot/uefi_stub.c:30` | `typedef unsigned char u8;` |
-| `w_u16` | function | `boot/uefi_stub.c:350` | `static void w_u16(unsigned long addr, unsigned v)` |
-| `w_u32` | function | `boot/uefi_stub.c:356` | `static void w_u32(unsigned long addr, unsigned long v)` |
-| `w_u64` | function | `boot/uefi_stub.c:364` | `static void w_u64(unsigned long addr, unsigned long long v)` |
+| `w_u16` | function | `boot/uefi_stub.c:392` | `static void w_u16(unsigned long addr, unsigned v)` |
+| `w_u32` | function | `boot/uefi_stub.c:398` | `static void w_u32(unsigned long addr, unsigned long v)` |
+| `w_u64` | function | `boot/uefi_stub.c:406` | `static void w_u64(unsigned long addr, unsigned long long v)` |
 | `KSECTORS` | macro | `bootloader.c:19` | `#define KSECTORS` |
 | `main` | function | `bootloader.c:21` | `void main(void)` |
 | `AHCI_ABAR_INDEX` | macro | `drivers/ahci.c:41` | `#define AHCI_ABAR_INDEX` |
@@ -494,7 +496,5 @@ Pages: [SYMBOLS.md](SYMBOLS.md), [SYMBOLS_p2.md](SYMBOLS_p2.md), [SYMBOLS_p3.md]
 | `RTC_REG_MIN` | macro | `drivers/rtc.c:13` | `#define RTC_REG_MIN` |
 | `RTC_REG_MON` | macro | `drivers/rtc.c:16` | `#define RTC_REG_MON` |
 | `RTC_REG_SEC` | macro | `drivers/rtc.c:12` | `#define RTC_REG_SEC` |
-| `RTC_REG_STATUS_A` | macro | `drivers/rtc.c:18` | `#define RTC_REG_STATUS_A` |
-| `RTC_REG_STATUS_B` | macro | `drivers/rtc.c:19` | `#define RTC_REG_STATUS_B` |
 
 Next: [SYMBOLS_p2.md](SYMBOLS_p2.md)

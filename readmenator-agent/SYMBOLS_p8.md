@@ -3,6 +3,60 @@ Previous: [SYMBOLS_p7.md](SYMBOLS_p7.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `vga_fb_init` | function | `headers/vga_fb.h:177` | `void vga_fb_init(void);` |
+| `vga_fb_is_fullscreen` | function | `headers/vga_fb.h:210` | `int vga_fb_is_fullscreen(void);` |
+| `vga_fb_is_minimized` | function | `headers/vga_fb.h:209` | `int vga_fb_is_minimized(void);` |
+| `vga_fb_layout_cycle` | function | `headers/vga_fb.h:249` | `void vga_fb_layout_cycle(void);` |
+| `vga_fb_layout_get` | function | `headers/vga_fb.h:250` | `int vga_fb_layout_get(void);` |
+| `vga_fb_layout_name` | function | `headers/vga_fb.h:251` | `const char *vga_fb_layout_name(void);` |
+| `vga_fb_layout_set` | function | `headers/vga_fb.h:248` | `int vga_fb_layout_set(int mode);` |
+| `vga_fb_list_windows` | function | `headers/vga_fb.h:252` | `void vga_fb_list_windows(void);` |
+| `vga_fb_mouse_init` | function | `headers/vga_fb.h:261` | `void vga_fb_mouse_init(void);` |
+| `vga_fb_mouse_tick` | function | `headers/vga_fb.h:256` | `void vga_fb_mouse_tick(void);` |
+| `vga_fb_move_terminal` | function | `headers/vga_fb.h:204` | `void vga_fb_move_terminal(int dx, int dy);` |
+| `vga_fb_nterms_get` | function | `headers/vga_fb.h:244` | `int vga_fb_nterms_get(void);` |
+| `vga_fb_pixel` | function | `headers/vga_fb.h:186` | `void vga_fb_pixel(int x, int y, uint8_t color);` |
+| `vga_fb_pixel_rgb` | function | `headers/vga_fb.h:189` | `void vga_fb_pixel_rgb(int x, int y, uint8_t r, uint8_t g, uint8_t b);` |
+| `vga_fb_ps2_owner` | function | `headers/vga_fb.h:243` | `int vga_fb_ps2_owner(int pid);` |
+| `vga_fb_putc_term` | function | `headers/vga_fb.h:193` | `void vga_fb_putc_term(char c);` |
+| `vga_fb_puts_term` | function | `headers/vga_fb.h:194` | `void vga_fb_puts_term(const char *s);` |
+| `vga_fb_read_rgb` | function | `headers/vga_fb.h:34` | `unsigned long vga_fb_read_rgb(int x, int y);` |
+| `vga_fb_rect` | function | `headers/vga_fb.h:187` | `void vga_fb_rect(int x, int y, int w, int h, uint8_t color);` |
+| `vga_fb_rect_rgb` | function | `headers/vga_fb.h:190` | `void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b);` |
+| `vga_fb_reset_default` | function | `headers/vga_fb.h:207` | `void vga_fb_reset_default(void);` |
+| `vga_fb_resize` | function | `headers/vga_fb.h:206` | `void vga_fb_resize(int dcols, int drows);` |
+| `vga_fb_set_gfx_mode` | function | `headers/vga_fb.h:303` | `void vga_fb_set_gfx_mode(int on);` |
+| `vga_fb_set_gfx_palette` | function | `headers/vga_fb.h:38` | `void vga_fb_set_gfx_palette(const unsigned char *pal);` |
+| `vga_fb_snap_window` | function | `headers/vga_fb.h:205` | `void vga_fb_snap_window(int zone);` |
+| `vga_fb_str` | function | `headers/vga_fb.h:192` | `void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg);` |
+| `vga_fb_term_close_focused` | function | `headers/vga_fb.h:246` | `int vga_fb_term_close_focused(void);` |
+| `vga_fb_term_feed` | function | `headers/vga_fb.h:183` | `void vga_fb_term_feed(const char *line, int len);` |
+| `vga_fb_term_ring_init` | function | `headers/vga_fb.h:182` | `void vga_fb_term_ring_init(void);` |
+| `vga_fb_term_split` | function | `headers/vga_fb.h:245` | `int vga_fb_term_split(void);` |
+| `vga_fb_text_cursor` | function | `headers/vga_fb.h:196` | `void vga_fb_text_cursor(int col);` |
+| `vga_fb_theme_name` | function | `headers/vga_fb.h:237` | `int vga_fb_theme_name(char *dst, int cap);` |
+| `vga_fb_tile_all` | function | `headers/vga_fb.h:247` | `void vga_fb_tile_all(void);` |
+| `vga_fb_toggle_fullscreen` | function | `headers/vga_fb.h:203` | `void vga_fb_toggle_fullscreen(void);` |
+| `vga_fb_toggle_minimize` | function | `headers/vga_fb.h:208` | `void vga_fb_toggle_minimize(void);` |
+| `vga_fb_wait_tick` | function | `headers/vga_fb.h:260` | `void vga_fb_wait_tick(void);` |
+| `vga_fx_burn_rect` | function | `headers/vga_fb.h:287` | `void vga_fx_burn_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb, int stride);` |
+| `vga_fx_enabled` | function | `headers/vga_fb.h:280` | `int vga_fx_enabled(void);` |
+| `vga_fx_free` | function | `headers/vga_fb.h:283` | `void vga_fx_free(unsigned int *buf);` |
+| `vga_fx_genie_rect` | function | `headers/vga_fb.h:289` | `void vga_fx_genie_rect(int wx, int wy, int ww, int wh, int tx, int ty, const unsigned int *bgb, const unsigned int...` |
+| `vga_fx_melt_from_black` | function | `headers/vga_fb.h:286` | `void vga_fx_melt_from_black(int x, int y, int w, int h, const unsigned int *newb);` |
+| `vga_fx_melt_rect` | function | `headers/vga_fb.h:284` | `void vga_fx_melt_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb);` |
+| `vga_fx_restore_rect` | function | `headers/vga_fb.h:282` | `void vga_fx_restore_rect(int x, int y, int w, int h, const unsigned int *buf);` |
+| `vga_fx_snap_rect` | function | `headers/vga_fb.h:281` | `unsigned int *vga_fx_snap_rect(int x, int y, int w, int h);` |
+| `wm_clear_close` | function | `headers/vga_fb.h:254` | `void wm_clear_close(void);` |
+| `wm_close_pending` | function | `headers/vga_fb.h:253` | `int wm_close_pending(void);` |
+| `wm_gfx_mode_active` | function | `headers/vga_fb.h:255` | `int wm_gfx_mode_active(void);` |
+| `VGA_FX_COLS_MAX` | macro | `headers/vga_fx.h:27` | `#define VGA_FX_COLS_MAX` |
+| `VGA_FX_CONFIG_DEFAULT` | macro | `headers/vga_fx.h:24` | `#define VGA_FX_CONFIG_DEFAULT` |
+| `VGA_FX_FRAME_MS` | macro | `headers/vga_fx.h:140` | `#define VGA_FX_FRAME_MS` |
+| `VGA_FX_H` | macro | `headers/vga_fx.h:13` | `#define VGA_FX_H` |
+| `VGA_FX_HEAT_MAX` | macro | `headers/vga_fx.h:146` | `#define VGA_FX_HEAT_MAX` |
+| `VGA_FX_HEAT_STEP` | macro | `headers/vga_fx.h:143` | `#define VGA_FX_HEAT_STEP` |
+| `VGA_FX_MOTION_DEFAULT` | macro | `headers/vga_fx.h:173` | `#define VGA_FX_MOTION_DEFAULT` |
 | `VGA_FX_PROG_ONE` | macro | `headers/vga_fx.h:136` | `#define VGA_FX_PROG_ONE` |
 | `longer` | function | `headers/vga_fx.h:353` | `* longer (the lag), every row follows the same smoothstep toward the  * target and narrows to gen...` |
 | `vga_fx_advance` | function | `headers/vga_fx.h:71` | `static inline int vga_fx_advance(const vga_fx_config_t *cfg, int *cols, int w, int h)` |
@@ -217,24 +271,126 @@ Previous: [SYMBOLS_p7.md](SYMBOLS_p7.md)
 | `ZIP_H` | macro | `headers/zip.h:2` | `#define ZIP_H` |
 | `miniz` | function | `headers/zip.h:6` | `* * The shell builtins over miniz (see zip.c) are declared here so kernel.c's * shell dispatcher can route the...` |
 | `shell_cmd_zip` | function | `headers/zip.h:15` | `void shell_cmd_zip(int argc, char **argv);` |
-| `BOOTLOG_MAX` | macro | `kernel.c:189` | `#define BOOTLOG_MAX` |
-| `KSYM_MAX` | macro | `kernel.c:108` | `#define KSYM_MAX` |
-| `__attribute__` | function | `kernel.c:208` | `__attribute__((section(".init.text"))) void kmain(void)` |
-| `bootlog_mark` | function | `kernel.c:193` | `void bootlog_mark(const char *name)` |
-| `bootlog_report` | function | `kernel.c:200` | `void bootlog_report(void)` |
-| `kstack` | function | `kernel.c:147` | `* Reading gs:8 instead resolves every thread to the wrong kstack (0 on * the BSP, 1 on APs): harmless while a single...` |
-| `ksyscall` | function | `kernel.c:131` | `extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);` |
-| `ms` | function | `kernel.c:186` | `* 0 ms (TSC ticks since power-on divided down, still monotonic);` |
-| `ramdisk_end` | variable | `kernel.c:181` | `extern char ramdisk_end[];` |
-| `ramdisk_start` | variable | `kernel.c:180` | `extern char ramdisk_start[];` |
-| `size` | function | `kernel.c:258` | `* image size (see kernel.ld);` |
-| `syscall_init` | function | `kernel.c:118` | `void syscall_init(void)` |
-| `syscall_kstack` | variable | `kernel.c:116` | `extern unsigned long syscall_kstack;` |
-| `table` | function | `kernel.c:105` | `* Symbol table (for resolving program references) * ================================================================...` |
-| `tables` | function | `kernel.c:280` | `* tables (already built above) for its uncached register window and the      * heap for its rings...` |
+| `BOOTLOG_MAX` | macro | `kernel.c:190` | `#define BOOTLOG_MAX` |
+| `KSYM_MAX` | macro | `kernel.c:109` | `#define KSYM_MAX` |
+| `__attribute__` | function | `kernel.c:209` | `__attribute__((section(".init.text"))) void kmain(void)` |
+| `bootlog_mark` | function | `kernel.c:194` | `void bootlog_mark(const char *name)` |
+| `bootlog_report` | function | `kernel.c:201` | `void bootlog_report(void)` |
+| `kstack` | function | `kernel.c:148` | `* Reading gs:8 instead resolves every thread to the wrong kstack (0 on * the BSP, 1 on APs): harmless while a single...` |
+| `ksyscall` | function | `kernel.c:132` | `extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);` |
+| `ms` | function | `kernel.c:187` | `* 0 ms (TSC ticks since power-on divided down, still monotonic);` |
+| `ramdisk_end` | variable | `kernel.c:182` | `extern char ramdisk_end[];` |
+| `ramdisk_start` | variable | `kernel.c:181` | `extern char ramdisk_start[];` |
+| `size` | function | `kernel.c:261` | `* image size (see kernel.ld);` |
+| `syscall_init` | function | `kernel.c:119` | `void syscall_init(void)` |
+| `syscall_kstack` | variable | `kernel.c:117` | `extern unsigned long syscall_kstack;` |
+| `table` | function | `kernel.c:106` | `* Symbol table (for resolving program references) * ================================================================...` |
+| `tables` | function | `kernel.c:283` | `* tables (already built above) for its uncached register window and the      * heap for its rings...` |
 | `abi_check_manifest` | function | `kernel/abi.c:74` | `int abi_check_manifest(void)` |
 | `abi_parse_num` | function | `kernel/abi.c:20` | `static int abi_parse_num(const char **pp, const char *end, unsigned long *out)` |
 | `abi_verify` | function | `kernel/abi.c:38` | `int abi_verify(const char *text, long version, unsigned long checksum)` |
+| `ACPI_FADT_BOOT_ARCH_OFF` | macro | `kernel/acpi.c:46` | `#define ACPI_FADT_BOOT_ARCH_OFF` |
+| `ACPI_FADT_DSDT_OFF` | macro | `kernel/acpi.c:39` | `#define ACPI_FADT_DSDT_OFF` |
+| `ACPI_FADT_ENABLE_OFF` | macro | `kernel/acpi.c:41` | `#define ACPI_FADT_ENABLE_OFF` |
+| `ACPI_FADT_FLAGS_OFF` | macro | `kernel/acpi.c:47` | `#define ACPI_FADT_FLAGS_OFF` |
+| `ACPI_FADT_PM1A_CNT_OFF` | macro | `kernel/acpi.c:43` | `#define ACPI_FADT_PM1A_CNT_OFF` |
+| `ACPI_FADT_PM1A_EVT_OFF` | macro | `kernel/acpi.c:42` | `#define ACPI_FADT_PM1A_EVT_OFF` |
+| `ACPI_FADT_PM1B_CNT_OFF` | macro | `kernel/acpi.c:44` | `#define ACPI_FADT_PM1B_CNT_OFF` |
+| `ACPI_FADT_PM1_EVT_LEN_OFF` | macro | `kernel/acpi.c:45` | `#define ACPI_FADT_PM1_EVT_LEN_OFF` |
+| `ACPI_FADT_RESET_REG_OFF` | macro | `kernel/acpi.c:48` | `#define ACPI_FADT_RESET_REG_OFF` |
+| `ACPI_FADT_RESET_VAL_OFF` | macro | `kernel/acpi.c:49` | `#define ACPI_FADT_RESET_VAL_OFF` |
+| `ACPI_FADT_SMI_CMD_OFF` | macro | `kernel/acpi.c:40` | `#define ACPI_FADT_SMI_CMD_OFF` |
+| `ACPI_FADT_X_DSDT_OFF` | macro | `kernel/acpi.c:50` | `#define ACPI_FADT_X_DSDT_OFF` |
+| `ACPI_FADT_X_PM1A_CNT_OFF` | macro | `kernel/acpi.c:51` | `#define ACPI_FADT_X_PM1A_CNT_OFF` |
+| `ACPI_FADT_X_PM1B_CNT_OFF` | macro | `kernel/acpi.c:52` | `#define ACPI_FADT_X_PM1B_CNT_OFF` |
+| `ACPI_GAS_ADDR_OFF` | macro | `kernel/acpi.c:54` | `#define ACPI_GAS_ADDR_OFF` |
+| `ACPI_GAS_LEN` | macro | `kernel/acpi.c:53` | `#define ACPI_GAS_LEN` |
+| `ACPI_HDR_LEN_OFF` | macro | `kernel/acpi.c:20` | `#define ACPI_HDR_LEN_OFF` |
+| `ACPI_MADT_ENTRIES_OFF` | macro | `kernel/acpi.c:26` | `#define ACPI_MADT_ENTRIES_OFF` |
+| `ACPI_MADT_ENTRY_HDR` | macro | `kernel/acpi.c:27` | `#define ACPI_MADT_ENTRY_HDR` |
+| `ACPI_MADT_FLAGS_OFF` | macro | `kernel/acpi.c:25` | `#define ACPI_MADT_FLAGS_OFF` |
+| `ACPI_MADT_IOAPIC` | macro | `kernel/acpi.c:29` | `#define ACPI_MADT_IOAPIC` |
+| `ACPI_MADT_IOAPIC_LEN` | macro | `kernel/acpi.c:34` | `#define ACPI_MADT_IOAPIC_LEN` |
+| `ACPI_MADT_ISO` | macro | `kernel/acpi.c:30` | `#define ACPI_MADT_ISO` |
+| `ACPI_MADT_ISO_LEN` | macro | `kernel/acpi.c:35` | `#define ACPI_MADT_ISO_LEN` |
+| `ACPI_MADT_LAPIC` | macro | `kernel/acpi.c:28` | `#define ACPI_MADT_LAPIC` |
+| `ACPI_MADT_LAPIC_LEN` | macro | `kernel/acpi.c:33` | `#define ACPI_MADT_LAPIC_LEN` |
+| `ACPI_MADT_LAPIC_OFF` | macro | `kernel/acpi.c:24` | `#define ACPI_MADT_LAPIC_OFF` |
+| `ACPI_MADT_LAPIC_OVR` | macro | `kernel/acpi.c:31` | `#define ACPI_MADT_LAPIC_OVR` |
+| `ACPI_MADT_LAPIC_OVR_LEN` | macro | `kernel/acpi.c:36` | `#define ACPI_MADT_LAPIC_OVR_LEN` |
+| `ACPI_MADT_X2APIC` | macro | `kernel/acpi.c:32` | `#define ACPI_MADT_X2APIC` |
+| `ACPI_MADT_X2APIC_LEN` | macro | `kernel/acpi.c:37` | `#define ACPI_MADT_X2APIC_LEN` |
+| `ACPI_RSDP_LEN_OFF` | macro | `kernel/acpi.c:16` | `#define ACPI_RSDP_LEN_OFF` |
+| `ACPI_RSDP_OEM_OFF` | macro | `kernel/acpi.c:14` | `#define ACPI_RSDP_OEM_OFF` |
+| `ACPI_RSDP_REV2` | macro | `kernel/acpi.c:18` | `#define ACPI_RSDP_REV2` |
+| `ACPI_RSDP_REV_OFF` | macro | `kernel/acpi.c:13` | `#define ACPI_RSDP_REV_OFF` |
+| `ACPI_RSDP_RSDT_OFF` | macro | `kernel/acpi.c:15` | `#define ACPI_RSDP_RSDT_OFF` |
+| `ACPI_RSDP_SIG` | macro | `kernel/acpi.c:11` | `#define ACPI_RSDP_SIG` |
+| `ACPI_RSDP_SIG_LEN` | macro | `kernel/acpi.c:12` | `#define ACPI_RSDP_SIG_LEN` |
+| `ACPI_RSDP_XSDT_OFF` | macro | `kernel/acpi.c:17` | `#define ACPI_RSDP_XSDT_OFF` |
+| `ACPI_RSDT_ENTRY_LEN` | macro | `kernel/acpi.c:21` | `#define ACPI_RSDT_ENTRY_LEN` |
+| `ACPI_XSDT_ENTRY_LEN` | macro | `kernel/acpi.c:22` | `#define ACPI_XSDT_ENTRY_LEN` |
+| `AML_BYTE_PREFIX` | macro | `kernel/acpi.c:61` | `#define AML_BYTE_PREFIX` |
+| `AML_DWORD_PREFIX` | macro | `kernel/acpi.c:63` | `#define AML_DWORD_PREFIX` |
+| `AML_NAME_OP` | macro | `kernel/acpi.c:56` | `#define AML_NAME_OP` |
+| `AML_ONE_OP` | macro | `kernel/acpi.c:60` | `#define AML_ONE_OP` |
+| `AML_PACKAGE_OP` | macro | `kernel/acpi.c:58` | `#define AML_PACKAGE_OP` |
+| `AML_PKGLEN_BYTES_MASK` | macro | `kernel/acpi.c:65` | `#define AML_PKGLEN_BYTES_MASK` |
+| `AML_PKGLEN_BYTES_SHIFT` | macro | `kernel/acpi.c:64` | `#define AML_PKGLEN_BYTES_SHIFT` |
+| `AML_ROOT_PREFIX` | macro | `kernel/acpi.c:57` | `#define AML_ROOT_PREFIX` |
+| `AML_S5_NAME` | macro | `kernel/acpi.c:66` | `#define AML_S5_NAME` |
+| `AML_WORD_PREFIX` | macro | `kernel/acpi.c:62` | `#define AML_WORD_PREFIX` |
+| `AML_ZERO_OP` | macro | `kernel/acpi.c:59` | `#define AML_ZERO_OP` |
+| `acpi_checksum` | function | `kernel/acpi.c:90` | `uint8_t acpi_checksum(const void *p, uint32_t len)` |
+| `acpi_parse` | function | `kernel/acpi.c:329` | `int acpi_parse(uint64_t rsdp_phys, acpi_view_fn view, void *ctx,                acpi_info_t *out)` |
+| `acpi_pm1_sleep_value` | function | `kernel/acpi.c:183` | `uint16_t acpi_pm1_sleep_value(uint16_t cur, uint8_t typ)` |
+| `acpi_rsdp_scan` | function | `kernel/acpi.c:111` | `long acpi_rsdp_scan(const void *buf, uint32_t len)` |
+| `acpi_rsdp_valid` | function | `kernel/acpi.c:98` | `int acpi_rsdp_valid(const void *p, uint32_t avail)` |
+| `acpi_s5_from_aml` | function | `kernel/acpi.c:150` | `int acpi_s5_from_aml(const uint8_t *aml, uint32_t len,                      uint8_t *typa, uint8_...` |
+| `add_cpu` | function | `kernel/acpi.c:212` | `static void add_cpu(acpi_info_t *out, uint32_t apic_id, uint32_t uid,                     uint32_...` |
+| `aml_slp_elem` | function | `kernel/acpi.c:124` | `static int aml_slp_elem(const uint8_t *aml, uint32_t len, uint32_t *pos,                         ...` |
+| `bytes_eq` | function | `kernel/acpi.c:83` | `static int bytes_eq(const uint8_t *a, const char *b, uint32_t n)` |
+| `fadt_port` | function | `kernel/acpi.c:278` | `static uint32_t fadt_port(const uint8_t *t, uint32_t len, uint32_t off32,                        ...` |
+| `note_table` | function | `kernel/acpi.c:320` | `static void note_table(acpi_info_t *out, const uint8_t *sig)` |
+| `parse_fadt` | function | `kernel/acpi.c:290` | `static void parse_fadt(const uint8_t *t, uint32_t len, acpi_info_t *out)` |
+| `parse_madt` | function | `kernel/acpi.c:229` | `static void parse_madt(const uint8_t *t, uint32_t len, acpi_info_t *out)` |
+| `rd16` | function | `kernel/acpi.c:69` | `static uint16_t rd16(const uint8_t *p)` |
+| `rd32` | function | `kernel/acpi.c:73` | `static uint32_t rd32(const uint8_t *p)` |
+| `rd64` | function | `kernel/acpi.c:78` | `static uint64_t rd64(const uint8_t *p)` |
+| `table_view` | function | `kernel/acpi.c:193` | `static const uint8_t *table_view(uint64_t phys, acpi_view_fn view, void *ctx,                    ...` |
+| `ACPI_ENABLE_WAIT_MS` | macro | `kernel/acpi_hw.c:21` | `#define ACPI_ENABLE_WAIT_MS` |
+| `ACPI_IDENTITY_LIMIT` | macro | `kernel/acpi_hw.c:17` | `#define ACPI_IDENTITY_LIMIT` |
+| `ACPI_MAX_WINDOWS` | macro | `kernel/acpi_hw.c:20` | `#define ACPI_MAX_WINDOWS` |
+| `ACPI_PAGE_MASK` | macro | `kernel/acpi_hw.c:18` | `#define ACPI_PAGE_MASK` |
+| `ACPI_PORT_MAX` | macro | `kernel/acpi_hw.c:24` | `#define ACPI_PORT_MAX` |
+| `ACPI_RESET_WAIT_MS` | macro | `kernel/acpi_hw.c:23` | `#define ACPI_RESET_WAIT_MS` |
+| `ACPI_SLEEP_WAIT_MS` | macro | `kernel/acpi_hw.c:22` | `#define ACPI_SLEEP_WAIT_MS` |
+| `ACPI_WINDOW_BYTES` | macro | `kernel/acpi_hw.c:19` | `#define ACPI_WINDOW_BYTES` |
+| `KBC_CMD_PULSE_RESET` | macro | `kernel/acpi_hw.c:31` | `#define KBC_CMD_PULSE_RESET` |
+| `KBC_DRAIN_SPINS` | macro | `kernel/acpi_hw.c:32` | `#define KBC_DRAIN_SPINS` |
+| `KBC_STATUS_IBF` | macro | `kernel/acpi_hw.c:30` | `#define KBC_STATUS_IBF` |
+| `KBC_STATUS_PORT` | macro | `kernel/acpi_hw.c:29` | `#define KBC_STATUS_PORT` |
+| `PCI_RESET_HARD` | macro | `kernel/acpi_hw.c:28` | `#define PCI_RESET_HARD` |
+| `PCI_RESET_PORT` | macro | `kernel/acpi_hw.c:26` | `#define PCI_RESET_PORT` |
+| `PCI_RESET_SOFT` | macro | `kernel/acpi_hw.c:27` | `#define PCI_RESET_SOFT` |
+| `QEMU_PM1A_CNT_PORT` | macro | `kernel/acpi_hw.c:33` | `#define QEMU_PM1A_CNT_PORT` |
+| `QEMU_SLP_EN_S5` | macro | `kernel/acpi_hw.c:34` | `#define QEMU_SLP_EN_S5` |
+| `__attribute__` | function | `kernel/acpi_hw.c:216` | `struct __attribute__((packed))` |
+| `acpi_enter_acpi_mode` | function | `kernel/acpi_hw.c:142` | `static int acpi_enter_acpi_mode(const acpi_info_t *a)` |
+| `acpi_init` | function | `kernel/acpi_hw.c:116` | `int acpi_init(void)` |
+| `acpi_kernel_view` | function | `kernel/acpi_hw.c:51` | `static const void *acpi_kernel_view(uint64_t phys, uint32_t len, void *ctx)` |
+| `acpi_locate_rsdp` | function | `kernel/acpi_hw.c:89` | `static unsigned long acpi_locate_rsdp(void)` |
+| `acpi_platform` | function | `kernel/acpi_hw.c:129` | `const acpi_info_t *acpi_platform(void)` |
+| `acpi_pm1_sleep` | function | `kernel/acpi_hw.c:158` | `static void acpi_pm1_sleep(unsigned port, unsigned typ)` |
+| `acpi_poweroff` | function | `kernel/acpi_hw.c:164` | `int acpi_poweroff(void)` |
+| `acpi_report` | function | `kernel/acpi_hw.c:223` | `void acpi_report(void)` |
+| `acpi_reset` | function | `kernel/acpi_hw.c:178` | `int acpi_reset(void)` |
+| `acpi_scan_low` | function | `kernel/acpi_hw.c:79` | `static unsigned long acpi_scan_low(unsigned long start, unsigned long end)` |
+| `acpi_wait_ms` | function | `kernel/acpi_hw.c:134` | `static void acpi_wait_ms(unsigned long ms)` |
+| `acpi_window_t` | struct | `kernel/acpi_hw.c:39` | `` |
+| `map` | function | `kernel/acpi_hw.c:16` | `* identity map (PDPT slot 0);` |
+| `platform_poweroff` | function | `kernel/acpi_hw.c:195` | `void platform_poweroff(void)` |
+| `platform_reboot` | function | `kernel/acpi_hw.c:203` | `void platform_reboot(void)` |
 | `batch_exec` | function | `kernel/batch.c:19` | `long batch_exec(const batch_op_t *ops, long *results, int count,                 int *completed, ...` |
 | `CLIP_MAX` | macro | `kernel/clip.c:17` | `#define CLIP_MAX` |
 | `clip_clear` | function | `kernel/clip.c:48` | `void clip_clear(void)` |
@@ -340,161 +496,5 @@ Previous: [SYMBOLS_p7.md](SYMBOLS_p7.md)
 | `n_strcmp` | function | `kernel/cvm_host.c:22` | `static int64_t n_strcmp(void *vm, int ac, uint64_t *av)` |
 | `n_strcpy` | function | `kernel/cvm_host.c:35` | `static int64_t n_strcpy(void *vm, int ac, uint64_t *av)` |
 | `n_strncmp` | function | `kernel/cvm_host.c:28` | `static int64_t n_strncmp(void *vm, int ac, uint64_t *av)` |
-| `n_strncpy` | function | `kernel/cvm_host.c:41` | `static int64_t n_strncpy(void *vm, int ac, uint64_t *av)` |
-| `n_strstr` | function | `kernel/cvm_host.c:81` | `static int64_t n_strstr(void *vm, int ac, uint64_t *av)` |
-| `n_strtol` | function | `kernel/cvm_host.c:249` | `static int64_t n_strtol(void *vm, int ac, uint64_t *av)` |
-| `n_ungetc` | function | `kernel/cvm_host.c:185` | `static int64_t n_ungetc(void *vm, int ac, uint64_t *av)` |
-| `n_write` | function | `kernel/cvm_host.c:204` | `static int64_t n_write(void *vm, int ac, uint64_t *av)` |
-| `register_host_natives` | function | `kernel/cvm_host.c:452` | `static void register_host_natives(CvmState *vm)` |
-| `ed25519_verify` | function | `kernel/ed25519.c:810` | `int ed25519_verify(const unsigned char sig[64], const unsigned char *msg,                    unsi...` |
-| `ed_bytes_lt_q` | function | `kernel/ed25519.c:477` | `static unsigned ed_bytes_lt_q(const unsigned char b[32])` |
-| `ed_curve_d` | function | `kernel/ed25519.c:706` | `static void ed_curve_d(ed_fe *d)` |
-| `ed_fe` | struct | `kernel/ed25519.c:28` | `` |
-| `ed_fe_add` | function | `kernel/ed25519.c:280` | `static void ed_fe_add(ed_fe *r, const ed_fe *a, const ed_fe *b)` |
-| `ed_fe_cmov` | function | `kernel/ed25519.c:238` | `static void ed_fe_cmov(ed_fe *r, const ed_fe *b, unsigned flag)` |
-| `ed_fe_copy` | function | `kernel/ed25519.c:214` | `static void ed_fe_copy(ed_fe *r, const ed_fe *a)` |
-| `ed_fe_eq` | function | `kernel/ed25519.c:470` | `static unsigned ed_fe_eq(const ed_fe *a, const ed_fe *b)` |
-| `ed_fe_fold` | function | `kernel/ed25519.c:344` | `static void ed_fe_fold(ed_fe *r, ed_u64 w[8])` |
-| `ed_fe_frombytes` | function | `kernel/ed25519.c:449` | `static void ed_fe_frombytes(ed_fe *r, const unsigned char b[32])` |
-| `ed_fe_ge` | function | `kernel/ed25519.c:247` | `static unsigned ed_fe_ge(const ed_fe *a, const ed_fe *b)` |
-| `ed_fe_inv` | function | `kernel/ed25519.c:438` | `static void ed_fe_inv(ed_fe *r, const ed_fe *a)` |
-| `ed_fe_mul` | function | `kernel/ed25519.c:387` | `static void ed_fe_mul(ed_fe *r, const ed_fe *a, const ed_fe *b)` |
-| `ed_fe_one` | function | `kernel/ed25519.c:230` | `static void ed_fe_one(ed_fe *r)` |
-| `ed_fe_pow` | function | `kernel/ed25519.c:421` | `static void ed_fe_pow(ed_fe *r, const ed_fe *a, const unsigned char *bits, unsigned nbits)` |
-| `ed_fe_rawsub` | function | `kernel/ed25519.c:258` | `static void ed_fe_rawsub(ed_fe *r, const ed_fe *a, const ed_fe *b)` |
-| `ed_fe_sq` | function | `kernel/ed25519.c:416` | `static void ed_fe_sq(ed_fe *r, const ed_fe *a)` |
-| `ed_fe_sub` | function | `kernel/ed25519.c:302` | `static void ed_fe_sub(ed_fe *r, const ed_fe *a, const ed_fe *b)` |
-| `ed_fe_tobytes` | function | `kernel/ed25519.c:461` | `static void ed_fe_tobytes(unsigned char b[32], const ed_fe *a)` |
-| `ed_fe_zero` | function | `kernel/ed25519.c:222` | `static void ed_fe_zero(ed_fe *r)` |
-| `ed_ge` | struct | `kernel/ed25519.c:32` | `` |
-| `ed_ge_add` | function | `kernel/ed25519.c:612` | `static void ed_ge_add(ed_ge *r, const ed_ge *p, const ed_ge *q, const ed_fe *d2)` |
-| `ed_ge_cmov` | function | `kernel/ed25519.c:604` | `static void ed_ge_cmov(ed_ge *r, const ed_ge *b, unsigned flag)` |
-| `ed_ge_copy` | function | `kernel/ed25519.c:596` | `static void ed_ge_copy(ed_ge *r, const ed_ge *a)` |
-| `ed_ge_double` | function | `kernel/ed25519.c:644` | `static void ed_ge_double(ed_ge *r, const ed_ge *p)` |
-| `ed_ge_scalarmult` | function | `kernel/ed25519.c:686` | `static void ed_ge_scalarmult(ed_ge *r, const ed_ge *p, const unsigned char s[32],                ...` |
-| `ed_mod_l` | function | `kernel/ed25519.c:557` | `static void ed_mod_l(ed_fe *r, const unsigned char h[64])` |
-| `ed_rem_ge` | function | `kernel/ed25519.c:545` | `static unsigned ed_rem_ge(const ed_u64 a[5], const ed_u64 b[5])` |
-| `ed_rem_sub` | function | `kernel/ed25519.c:517` | `static void ed_rem_sub(ed_u64 r[5], const ed_u64 a[5], const ed_u64 b[5])` |
-| `ed_rotr` | function | `kernel/ed25519.c:84` | `static ed_u64 ed_rotr(ed_u64 x, unsigned n)` |
-| `ed_scalar_lt_l` | function | `kernel/ed25519.c:495` | `static unsigned ed_scalar_lt_l(const unsigned char b[32])` |
-| `ed_sha512_final` | function | `kernel/ed25519.c:188` | `void ed_sha512_final(ed_sha *c, unsigned char out[64])` |
-| `ed_sha512_init` | function | `kernel/ed25519.c:147` | `void ed_sha512_init(ed_sha *c)` |
-| `ed_sha512_update` | function | `kernel/ed25519.c:162` | `void ed_sha512_update(ed_sha *c, const unsigned char *data, unsigned long len)` |
-| `ed_sha_block` | function | `kernel/ed25519.c:89` | `static void ed_sha_block(ed_sha *c, const unsigned char *p)` |
-| `ed_u64` | type_alias | `kernel/ed25519.c:23` | `typedef unsigned long long ed_u64;` |
-| `EDIT_FILE_MAX` | macro | `kernel/editor.c:22` | `#define EDIT_FILE_MAX` |
-| `EDIT_LINE_MAX` | macro | `kernel/editor.c:21` | `#define EDIT_LINE_MAX` |
-| `EDIT_MAX_LINES` | macro | `kernel/editor.c:20` | `#define EDIT_MAX_LINES` |
-| `EditBuf` | struct | `kernel/editor.c:29` | `` |
-| `EditLine` | struct | `kernel/editor.c:24` | `` |
-| `edit_alloc` | function | `kernel/editor.c:38` | `static EditBuf *edit_alloc(const char *fname)` |
-| `edit_arg_line` | function | `kernel/editor.c:213` | `static int edit_arg_line(int argc, char **argv, EditBuf *e, int *out)` |
-| `edit_delete` | function | `kernel/editor.c:154` | `static int edit_delete(EditBuf *e, int idx)` |
-| `edit_free` | function | `kernel/editor.c:55` | `static void edit_free(EditBuf *e)` |
-| `edit_insert` | function | `kernel/editor.c:144` | `static int edit_insert(EditBuf *e, int idx, const char *text)` |
-| `edit_line_cstr` | function | `kernel/editor.c:166` | `static void edit_line_cstr(EditLine *l, char *out)` |
-| `edit_list` | function | `kernel/editor.c:123` | `static void edit_list(EditBuf *e, int start, int end)` |
-| `edit_load` | function | `kernel/editor.c:61` | `static int edit_load(EditBuf *e)` |
-| `edit_loop` | function | `kernel/editor.c:224` | `static void edit_loop(EditBuf *e)` |
-| `edit_print` | function | `kernel/editor.c:113` | `static void edit_print(EditBuf *e, int idx)` |
-| `edit_refuse_save` | function | `kernel/editor.c:207` | `static int edit_refuse_save(EditBuf *e)` |
-| `edit_save` | function | `kernel/editor.c:99` | `static int edit_save(EditBuf *e)` |
-| `edit_search` | function | `kernel/editor.c:171` | `static void edit_search(EditBuf *e, const char *needle)` |
-| `edit_set_line` | function | `kernel/editor.c:135` | `static int edit_set_line(EditBuf *e, int idx, const char *text)` |
-| `edit_status` | function | `kernel/editor.c:188` | `static void edit_status(EditBuf *e)` |
-| `edit_usage` | function | `kernel/editor.c:196` | `static void edit_usage(void)` |
-| `shell_cmd_edit` | function | `kernel/editor.c:329` | `void shell_cmd_edit(int argc, char **argv)` |
-| `ETREL_CHILD_STACK_SZ` | macro | `kernel/exec.c:133` | `#define ETREL_CHILD_STACK_SZ` |
-| `EXEC_KSTACK_SZ` | macro | `kernel/exec.c:124` | `#define EXEC_KSTACK_SZ` |
-| `k_run_rel` | function | `kernel/exec.c:233` | `int k_run_rel(prog_entry_t entry, int argc, char **argv)` |
-| `k_user_fault_return` | function | `kernel/exec.c:66` | `void k_user_fault_return(void)` |
-| `kexit` | function | `kernel/exec.c:284` | `void kexit(int code)` |
-| `setup_user_stack` | function | `kernel/exec.c:83` | `unsigned long *setup_user_stack(char *sbase, unsigned long ssize,                                ...` |
-| `syscall_kstack` | variable | `kernel/exec.c:116` | `extern unsigned long syscall_kstack;` |
-| `vga_gfx_ran_set` | function | `kernel/exec.c:63` | `void vga_gfx_ran_set(int on)` |
-| `vga_mode_is_active` | function | `kernel/exec.c:62` | `int  vga_mode_is_active(void)` |
-| `vga_mode_set` | function | `kernel/exec.c:61` | `void vga_mode_set(int on)` |
-| `futex_bucket` | function | `kernel/futex.c:31` | `static futex_bucket_t *futex_bucket(unsigned long uaddr)` |
-| `futex_forget` | function | `kernel/futex.c:76` | `void futex_forget(int pid)` |
-| `futex_hash` | function | `kernel/futex.c:23` | `static unsigned long futex_hash(unsigned long uaddr)` |
-| `futex_init` | function | `kernel/futex.c:36` | `void futex_init(void)` |
-| `futex_linux_cmd` | function | `kernel/futex.c:128` | `int futex_linux_cmd(long op)` |
-| `futex_table_t` | struct | `kernel/futex.c:16` | `` |
-| `futex_timeout_remaining_us` | function | `kernel/futex.c:139` | `long futex_timeout_remaining_us(int cmd, long sec, long nsec, unsigned long now_us)` |
-| `futex_unlink_locked` | function | `kernel/futex.c:50` | `static void futex_unlink_locked(futex_bucket_t *b, int pid)` |
-| `futex_wake` | function | `kernel/futex.c:158` | `long futex_wake(unsigned long uaddr, int n)` |
-| `t_cur_pid` | variable | `kernel/futex.c:13` | `extern int t_cur_pid;` |
-| `klog` | function | `kernel/klog.c:41` | `void klog(log_level_t level, log_subsystem_t subsys,           const char *fmt, ...)` |
-| `klog_disable` | function | `kernel/klog.c:38` | `void klog_disable(void)` |
-| `klog_enable` | function | `kernel/klog.c:39` | `void klog_enable(void)` |
-| `klog_hexdump` | function | `kernel/klog.c:119` | `void klog_hexdump(log_level_t level, log_subsystem_t subsys,                   const void *data, ...` |
-| `klog_set_level` | function | `kernel/klog.c:29` | `void klog_set_level(log_level_t level)` |
-| `klog_set_subsys_level` | function | `kernel/klog.c:33` | `void klog_set_subsys_level(log_subsystem_t subsys, log_level_t level)` |
-| `LDSO_DYN_ENT` | macro | `kernel/ldso_parse.c:15` | `#define LDSO_DYN_ENT` |
-| `LDSO_EHSIZE` | macro | `kernel/ldso_parse.c:13` | `#define LDSO_EHSIZE` |
-| `LDSO_HASH_HDR` | macro | `kernel/ldso_parse.c:16` | `#define LDSO_HASH_HDR` |
-| `LDSO_PHENTSZ` | macro | `kernel/ldso_parse.c:14` | `#define LDSO_PHENTSZ` |
-| `ldso_basename` | function | `kernel/ldso_parse.c:331` | `void ldso_basename(char *out, const char *src)` |
-| `ldso_copy_str` | function | `kernel/ldso_parse.c:227` | `int ldso_copy_str(const unsigned char *file, unsigned long long fsize,         unsigned long long...` |
-| `ldso_find_dynamic` | function | `kernel/ldso_parse.c:120` | `int ldso_find_dynamic(const unsigned char *file, unsigned long long fsize,         unsigned long ...` |
-| `ldso_name_eq` | function | `kernel/ldso_parse.c:250` | `static int ldso_name_eq(const unsigned char *tab, unsigned long long strsz,         unsigned long...` |
-| `ldso_rd16` | function | `kernel/ldso_parse.c:18` | `static unsigned ldso_rd16(const unsigned char *p)` |
-| `ldso_rd32` | function | `kernel/ldso_parse.c:22` | `static unsigned long ldso_rd32(const unsigned char *p)` |
-| `ldso_rd64` | function | `kernel/ldso_parse.c:27` | `static unsigned long long ldso_rd64(const unsigned char *p)` |
-| `ldso_read_rela` | function | `kernel/ldso_parse.c:309` | `int ldso_read_rela(const unsigned char *file, unsigned long long fsize,         unsigned long lon...` |
-| `ldso_rela_count` | function | `kernel/ldso_parse.c:296` | `int ldso_rela_count(const LdsoDynInfo *info, unsigned *nrela)` |
-| `ldso_scan_dynamic` | function | `kernel/ldso_parse.c:150` | `int ldso_scan_dynamic(const unsigned char *file, unsigned long long fsize,         unsigned long ...` |
-| `ldso_segments` | function | `kernel/ldso_parse.c:86` | `int ldso_segments(const unsigned char *file, unsigned long long fsize,         LdsoSeg *segs, uns...` |
-| `ldso_slice` | function | `kernel/ldso_parse.c:32` | `static int ldso_slice(const unsigned char *file, unsigned long long fsize,         unsigned long ...` |
-| `ldso_sym_count` | function | `kernel/ldso_parse.c:213` | `int ldso_sym_count(const unsigned char *file, unsigned long long fsize,         unsigned long lon...` |
-| `ldso_sym_lookup` | function | `kernel/ldso_parse.c:263` | `int ldso_sym_lookup(const unsigned char *file, unsigned long long fsize,         unsigned long lo...` |
-| `ldso_vaddr_to_offset` | function | `kernel/ldso_parse.c:54` | `int ldso_vaddr_to_offset(const unsigned char *file,         unsigned long long fsize, unsigned lo...` |
-| `ldso_valid_ehdr` | function | `kernel/ldso_parse.c:40` | `static int ldso_valid_ehdr(const unsigned char *file,         unsigned long long fsize)` |
-| `ELF64_R_SYM` | macro | `kernel/loader.c:62` | `#define ELF64_R_SYM(i)` |
-| `ELF64_R_TYPE` | macro | `kernel/loader.c:63` | `#define ELF64_R_TYPE(i)` |
-| `ELF_MAX_SEGMENTS` | macro | `kernel/loader.c:101` | `#define ELF_MAX_SEGMENTS` |
-| `ELF_NAME_MAX` | macro | `kernel/loader.c:102` | `#define ELF_NAME_MAX` |
-| `ELF_NOTE_ALIGN` | macro | `kernel/loader.c:88` | `#define ELF_NOTE_ALIGN` |
-| `ELF_NOTE_HDR` | macro | `kernel/loader.c:87` | `#define ELF_NOTE_HDR` |
-| `EM_X86_64` | macro | `kernel/loader.c:81` | `#define EM_X86_64` |
-| `ETREL_IMAGE_MAX` | macro | `kernel/loader.c:71` | `#define ETREL_IMAGE_MAX` |
-| `Elf64_Phdr` | struct | `kernel/loader.c:51` | `` |
-| `Elf64_Rela` | struct | `kernel/loader.c:45` | `` |
-| `Elf64_Shdr` | struct | `kernel/loader.c:23` | `` |
-| `Elf64_Sym` | struct | `kernel/loader.c:36` | `` |
-| `LdsoLibEnt` | struct | `kernel/loader.c:388` | `` |
-| `PF_X` | macro | `kernel/loader.c:100` | `#define PF_X` |
-| `PT_LOAD` | macro | `kernel/loader.c:82` | `#define PT_LOAD` |
-| `PT_NOTE` | macro | `kernel/loader.c:83` | `#define PT_NOTE` |
-| `R_X86_64_32` | macro | `kernel/loader.c:96` | `#define R_X86_64_32` |
-| `R_X86_64_32S` | macro | `kernel/loader.c:97` | `#define R_X86_64_32S` |
-| `R_X86_64_64` | macro | `kernel/loader.c:90` | `#define R_X86_64_64` |
-| `R_X86_64_GLOB_DAT` | macro | `kernel/loader.c:93` | `#define R_X86_64_GLOB_DAT` |
-| `R_X86_64_IRELATIVE` | macro | `kernel/loader.c:98` | `#define R_X86_64_IRELATIVE` |
-| `R_X86_64_JUMP_SLOT` | macro | `kernel/loader.c:94` | `#define R_X86_64_JUMP_SLOT` |
-| `R_X86_64_PC32` | macro | `kernel/loader.c:91` | `#define R_X86_64_PC32` |
-| `R_X86_64_PLT32` | macro | `kernel/loader.c:92` | `#define R_X86_64_PLT32` |
-| `R_X86_64_RELATIVE` | macro | `kernel/loader.c:95` | `#define R_X86_64_RELATIVE` |
-| `SHF_ALLOC` | macro | `kernel/loader.c:78` | `#define SHF_ALLOC` |
-| `SHF_EXECINSTR` | macro | `kernel/loader.c:79` | `#define SHF_EXECINSTR` |
-| `SHN_UNDEF` | macro | `kernel/loader.c:64` | `#define SHN_UNDEF` |
-| `SHT_NOBITS` | macro | `kernel/loader.c:77` | `#define SHT_NOBITS` |
-| `SHT_NOTE` | macro | `kernel/loader.c:1067` | `#define SHT_NOTE` |
-| `SHT_PROGBITS` | macro | `kernel/loader.c:76` | `#define SHT_PROGBITS` |
-| `SHT_RELA` | macro | `kernel/loader.c:75` | `#define SHT_RELA` |
-| `SHT_STRTAB` | macro | `kernel/loader.c:74` | `#define SHT_STRTAB` |
-| `SHT_SYMTAB` | macro | `kernel/loader.c:73` | `#define SHT_SYMTAB` |
-| `SIGN_NOTE_NAME` | macro | `kernel/loader.c:1069` | `#define SIGN_NOTE_NAME` |
-| `apply_exec_relocs` | function | `kernel/loader.c:984` | `static void apply_exec_relocs(void *data, unsigned size, unsigned long base,                     ...` |
-| `base_out` | function | `kernel/loader.c:1395` | `* the link base via base_out (0 when the caller runs static images  * only: the dynamic binder ne...` |
-| `consistent` | function | `kernel/loader.c:579` | `* consistent (the next exec forgets them, a dying window frees them),  * and only reports. */ sta...` |
-| `elf_load` | function | `kernel/loader.c:136` | `void *elf_load(void *data, unsigned size, void **base_out)` |
-| `elf_load_fail` | function | `kernel/loader.c:128` | `static void elf_load_fail(void *base, void **sec_addrs, const char *why)` |
-| `elf_name_copy` | function | `kernel/loader.c:114` | `static void elf_name_copy(char *out, unsigned out_cap, const char *tab,                          ...` |
-| `elf_note_pad` | function | `kernel/loader.c:1072` | `static unsigned long elf_note_pad(unsigned long n)` |
-| `elf_sign_note_find` | function | `kernel/loader.c:1108` | `static int elf_sign_note_find(const unsigned char *img, unsigned size,                           ...` |
-| `elf_sign_note_span` | function | `kernel/loader.c:1083` | `static int elf_sign_note_span(const unsigned char *img, unsigned long off,                       ...` |
-| `elf_sign_section_find` | function | `kernel/loader.c:1132` | `static int elf_sign_section_find(const unsigned char *img, unsigned size,                        ...` |
-| `elf_sign_u32` | function | `kernel/loader.c:1181` | `static void elf_sign_u32(ed_sha *c, unsigned v)` |
 
 Next: [SYMBOLS_p9.md](SYMBOLS_p9.md)

@@ -110,6 +110,9 @@ SOURCES="$SOURCES kernel/futex.c kernel/percpu_rq.c kernel/batch.c kernel/rcu.c"
 # carries the state): both must be restored after a mutant run.
 SOURCES="$SOURCES kernel/sync.c headers/sync.h"
 SOURCES="$SOURCES kernel/cvm_host.c"
+# ACPI platform discovery: the pure parser and its header (host suite),
+# the kernel glue (acpi BDD slice, UEFI handoff included).
+SOURCES="$SOURCES kernel/acpi.c headers/acpi.h kernel/acpi_hw.c tests/test_acpi.c"
 SOURCES="$SOURCES progs/src/lxabi.c tools/mkfs.minifs.py tools/minifs_fsck.py"
 SOURCES="$SOURCES kernel/proc_sec.c kernel/seccomp_bpf.c progs/src/lxsecc.c"
 SOURCES="$SOURCES progs/lisp/lisp.c headers/httpd.h"
@@ -321,6 +324,24 @@ poll-host-order | s/kmemcpy(\&events, entry + 4, 2);/events = net_get16((const u
 rlimit-as-shell-ignored | s/if (kstrcmp(argv\[1\], \"as\") == 0) rp->rl_as_max = v;/if (kstrcmp(argv[1], \"as\") == 0) rp->rl_as_max = 0;/ | kernel/shell.c
 lapic-cal-fallback | s/lapic_cal_valid = 1;/lapic_cal_valid = 0;/ | smp.c
 ap-sse-disabled | s/^    cpu_enable_sse();$/    (void)0;/ | smp.c
+acpi-table-checksum-ignored | s/    if (acpi_checksum(body, len) != 0) return 0;/    (void)0;/ | kernel/acpi.c
+acpi-lapic-enabled-ignored | s/    if (!(flags \& ACPI_LAPIC_FLAG_ENABLED)) {/    if (0) {/ | kernel/acpi.c
+acpi-cpu-dedup-dropped | s/        if (out->cpus\[i\].apic_id == apic_id) return;/        (void)0;/ | kernel/acpi.c
+acpi-xsdt-ignored | s/    if (out->revision >= ACPI_RSDP_REV2) {/    if (0) {/ | kernel/acpi.c
+acpi-madt-entry-overrun | s/        if (elen < ACPI_MADT_ENTRY_HDR || elen > len - off) break;/        if (elen < ACPI_MADT_ENTRY_HDR) break;/ | kernel/acpi.c
+acpi-s5-name-unchecked | s/        if (!named) continue;/        (void)named;/ | kernel/acpi.c
+acpi-pkglen-ignored | s/        p += 1u + extra;/        p += 1u;/ | kernel/acpi.c
+acpi-x-dsdt-ignored | s/        if (x) out->dsdt_phys = x;/        (void)x;/ | kernel/acpi.c
+acpi-slp-typ-shift | s/#define ACPI_PM1_SLP_TYP_SHIFT  10u/#define ACPI_PM1_SLP_TYP_SHIFT  11u/ | headers/acpi.h
+acpi-rsdp-align | s/#define ACPI_RSDP_ALIGN         16u/#define ACPI_RSDP_ALIGN         32u/ | headers/acpi.h
+acpi-hw-poweroff-skipped | s/    if (!a || !a->have_fadt || !a->have_s5) return 0;/    return 0;/ | kernel/acpi_hw.c
+acpi-hw-uefi-handoff-ignored | s/== BOOT_RSDP_MAGIC) {/== 0u) {/ | kernel/acpi_hw.c
+acpi-hw-identity-unbounded | s/    if (phys + len <= ACPI_IDENTITY_LIMIT)/    if (1)/ | kernel/acpi_hw.c
+acpi-hw-reset-skipped | s/    if (!a || !a->reset_supported) return 0;/    return 0;/ | kernel/acpi_hw.c
+smp-madt-cap-ignored | s/        if (id > LAPIC_XAPIC_MAX_ID || ap_count + 1u >= MAX_CPUS) {/        if (id > LAPIC_XAPIC_MAX_ID) {/ | smp.c
+smp-madt-bsp-not-skipped | s/        if (id == bsp_id) continue;/        (void)0;/ | smp.c
+smp-madt-ignored | s/        smp_start_from_madt(acpi);/        (void)acpi;/ | smp.c
+smp-madt-dest-shift | s/#define LAPIC_ICR_DEST_SHIFT 24u/#define LAPIC_ICR_DEST_SHIFT 25u/ | smp.c
 idle-cr3-stale | s/ctx.cr3 = sched_idle_cr3;/ctx.cr3 = read_cr3();/ | kernel/sched.c
 tlb-shootdown-skipped | s/    if (!tlb_others_on(cr3)) return;/    return;/ | kernel/mm/tlb.c
 tlb-nmi-no-ack | s/        lock incl tlb_shoot_acks(%rip)/        nop/ | arch/x86/tlb_nmi.S
@@ -878,6 +899,15 @@ for (( i = START; i < ${#NAMES[@]}; i++ )); do
             make -C "$HERE" test-ext4 > "$BACKUP/suite.log" 2>&1 && \
             MATCH="ext4 " FAIL_FAST=1 "$HERE/tools/test_bdd.sh" >> "$BACKUP/suite.log" 2>&1
             ;;
+        kernel/acpi.c|headers/acpi.h|tests/test_acpi.c)
+            make -C "$HERE" test-acpi > "$BACKUP/suite.log" 2>&1
+            ;;
+        kernel/acpi_hw.c)
+            # The UEFI handoff row is observable only under OVMF, so the
+            # stub image is rebuilt from the mutant kernel first.
+            make -C "$HERE" uefi.img > "$BACKUP/suite.log" 2>&1 && \
+            MATCH="acpi" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" >> "$BACKUP/suite.log" 2>&1
+            ;;
         headers/vga_fx.h|tests/test_fx.c)
             make -C "$HERE" test-fx > "$BACKUP/suite.log" 2>&1
             ;;
@@ -1009,9 +1039,13 @@ for (( i = START; i < ${#NAMES[@]}; i++ )); do
         smp.c)
             # ap-sse-* rows break the AP's per-CPU SSE enable: glibc
             # threads doing SSE2 on the AP (the apsse scenario) die with
-            # #UD. Every other smp.c row keeps the full suite.
+            # #UD. smp-madt-* rows break the MADT-driven bring-up, which
+            # the acpi slice pins (-smp 4, -smp 12, acpi=off). Every other
+            # smp.c row keeps the full suite.
             if [[ "$name" == ap-sse-* ]]; then
                 MATCH="SSE in threads" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1
+            elif [[ "$name" == smp-madt-* ]]; then
+                MATCH="acpi" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1
             else
                 FAIL_FAST=1 MATCH="" "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1
             fi

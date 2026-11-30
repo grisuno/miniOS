@@ -6,21 +6,22 @@ Pages: [KB_misc.md](KB_misc.md), [KB_misc_p2.md](KB_misc_p2.md), [KB_misc_p3.md]
 - Layer: testing
 - Language: c
 - Symbols:
-  - `efi_simple_text_output` (struct, line 61)
-  - `efi_gop` (struct, line 100)
-  - `efi_file` (struct, line 288)
-  - `efi_table_header` (struct, line 45)
-  - `efi_input_key` (struct, line 53)
-  - `efi_pixel_bitmask` (struct, line 74)
-  - `efi_gop_mode_info` (struct, line 81)
-  - `efi_gop_mode` (struct, line 90)
-  - `efi_mem_desc` (struct, line 107)
-  - `efi_boot_services` (struct, line 115)
-  - `efi_system_table` (struct, line 171)
-  - `efi_block_io` (struct, line 240)
-  - `efi_block_media` (struct, line 250)
-  - `efi_loaded_image` (struct, line 272)
-  - `efi_sfs` (struct, line 302)
+  - `efi_simple_text_output` (struct, line 63)
+  - `efi_gop` (struct, line 102)
+  - `efi_file` (struct, line 299)
+  - `efi_table_header` (struct, line 47)
+  - `efi_input_key` (struct, line 55)
+  - `efi_pixel_bitmask` (struct, line 76)
+  - `efi_gop_mode_info` (struct, line 83)
+  - `efi_gop_mode` (struct, line 92)
+  - `efi_mem_desc` (struct, line 109)
+  - `efi_boot_services` (struct, line 117)
+  - `efi_config_table` (struct, line 175)
+  - `efi_system_table` (struct, line 180)
+  - `efi_block_io` (struct, line 251)
+  - `efi_block_media` (struct, line 261)
+  - `efi_loaded_image` (struct, line 283)
+  - `efi_sfs` (struct, line 313)
   - `u64` (type_alias, line 26) `typedef unsigned long long u64;`
   - `u32` (type_alias, line 28) `typedef unsigned int u32;`
   - `u16` (type_alias, line 29) `typedef unsigned short u16;`
@@ -28,198 +29,210 @@ Pages: [KB_misc.md](KB_misc.md), [KB_misc_p2.md](KB_misc_p2.md), [KB_misc_p3.md]
   - `efi_status` (type_alias, line 31) `typedef u64 efi_status;`
   - `efi_physical_addr` (type_alias, line 33) `typedef u64 efi_physical_addr;`
   - `efi_virtual_addr` (type_alias, line 34) `typedef u64 efi_virtual_addr;`
-  - `efi_simple_text_output` (type_alias, line 57) `typedef struct efi_simple_text_output efi_simple_text_output;`
-  - `efi_gop` (type_alias, line 98) `typedef struct efi_gop efi_gop;`
-  - `efi_file` (type_alias, line 279) `typedef struct efi_file efi_file;`
-  - `com1_putc` (function, line 188) `static void com1_putc(char c)`
-  - `puts_both` (function, line 197) `static void puts_both(const char *s)`
-  - `puts_con` (function, line 205) `static void puts_con(const u16 *s)`
-  - `put_u64` (function, line 210) `static void put_u64(u64 v)`
-  - `put_hex` (function, line 227) `static void put_hex(u64 v)`
-  - `w_u16` (function, line 350) `static void w_u16(unsigned long addr, unsigned v)`
-  - `w_u32` (function, line 356) `static void w_u32(unsigned long addr, unsigned long v)`
-  - `w_u64` (function, line 364) `static void w_u64(unsigned long addr, unsigned long long v)`
-  - `boot_kernel` (function, line 371) `static void boot_kernel(unsigned long src, unsigned long len)`
-  - `efi_main` (function, line 416) `efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)`
-  - `EFIABI` (macro, line 41) `#define EFIABI`
-  - `EFI_SUCCESS` (macro, line 43) `#define EFI_SUCCESS`
-  - `EFI_LOADER_DATA` (macro, line 267) `#define EFI_LOADER_DATA`
-  - `EFI_FILE_MODE_READ` (macro, line 268) `#define EFI_FILE_MODE_READ`
-  - `EFI_BUFFER_TOO_SMALL` (macro, line 269) `#define EFI_BUFFER_TOO_SMALL`
-  - `UEFI_KERNEL_MAX` (macro, line 270) `#define UEFI_KERNEL_MAX`
-  - `UBOOT_LOW_PAGES` (macro, line 316) `#define UBOOT_LOW_PAGES`
-  - `UBOOT_KERN_PAGES` (macro, line 317) `#define UBOOT_KERN_PAGES`
-  - `UBOOT_KERN_SPAN` (macro, line 318) `#define UBOOT_KERN_SPAN`
-  - `UBOOT_KERN_BASE` (macro, line 319) `#define UBOOT_KERN_BASE`
-  - `UBOOT_TRAMP` (macro, line 320) `#define UBOOT_TRAMP`
-  - `TRAMP_LGDT_OFF` (macro, line 321) `#define TRAMP_LGDT_OFF`
-  - `TRAMP_LEN` (macro, line 322) `#define TRAMP_LEN`
-  - `UBOOT_GDT` (macro, line 323) `#define UBOOT_GDT`
-  - `UBOOT_GDT_DESC` (macro, line 324) `#define UBOOT_GDT_DESC`
+  - `efi_simple_text_output` (type_alias, line 59) `typedef struct efi_simple_text_output efi_simple_text_output;`
+  - `efi_gop` (type_alias, line 100) `typedef struct efi_gop efi_gop;`
+  - `efi_file` (type_alias, line 290) `typedef struct efi_file efi_file;`
+  - `com1_putc` (function, line 199) `static void com1_putc(char c)`
+  - `puts_both` (function, line 208) `static void puts_both(const char *s)`
+  - `puts_con` (function, line 216) `static void puts_con(const u16 *s)`
+  - `put_u64` (function, line 221) `static void put_u64(u64 v)`
+  - `put_hex` (function, line 238) `static void put_hex(u64 v)`
+  - `find_rsdp` (function, line 368) `static u64 find_rsdp(void)`
+  - `w_u16` (function, line 392) `static void w_u16(unsigned long addr, unsigned v)`
+  - `w_u32` (function, line 398) `static void w_u32(unsigned long addr, unsigned long v)`
+  - `w_u64` (function, line 406) `static void w_u64(unsigned long addr, unsigned long long v)`
+  - `boot_kernel` (function, line 413) `static void boot_kernel(unsigned long src, unsigned long len)`
+  - `efi_main` (function, line 460) `efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)`
+  - `EFIABI` (macro, line 43) `#define EFIABI`
+  - `EFI_SUCCESS` (macro, line 45) `#define EFI_SUCCESS`
+  - `EFI_LOADER_DATA` (macro, line 278) `#define EFI_LOADER_DATA`
+  - `EFI_FILE_MODE_READ` (macro, line 279) `#define EFI_FILE_MODE_READ`
+  - `EFI_BUFFER_TOO_SMALL` (macro, line 280) `#define EFI_BUFFER_TOO_SMALL`
+  - `UEFI_KERNEL_MAX` (macro, line 281) `#define UEFI_KERNEL_MAX`
+  - `UBOOT_LOW_PAGES` (macro, line 327) `#define UBOOT_LOW_PAGES`
+  - `UBOOT_KERN_PAGES` (macro, line 328) `#define UBOOT_KERN_PAGES`
+  - `UBOOT_KERN_SPAN` (macro, line 329) `#define UBOOT_KERN_SPAN`
+  - `UBOOT_KERN_BASE` (macro, line 330) `#define UBOOT_KERN_BASE`
+  - `UBOOT_TRAMP` (macro, line 331) `#define UBOOT_TRAMP`
+  - `TRAMP_LGDT_OFF` (macro, line 332) `#define TRAMP_LGDT_OFF`
+  - `TRAMP_LEN` (macro, line 333) `#define TRAMP_LEN`
+  - `UBOOT_GDT` (macro, line 334) `#define UBOOT_GDT`
+  - `UBOOT_GDT_DESC` (macro, line 335) `#define UBOOT_GDT_DESC`
+- Depends on: `headers/arch/x86/boot/bootdefs.h`
 
 ## headers/arch/x86/boot/bootdefs.h
 - Doc: centralized configuration for the MiniOS two-stage boot path.
 - Layer: utility
 - Language: h
 - Symbols:
-  - `address` (function, line 196) `* address (below 1 MB so a real-mode SIPI can reach it) and executed by every * AP. It reuses the page tables and...`
-  - `BOOTDEFS_H` (macro, line 52) `#define BOOTDEFS_H`
-  - `SECTOR_BYTES` (macro, line 54) `#define SECTOR_BYTES`
-  - `SECTOR_PARAGRAPH_SHIFT` (macro, line 55) `#define SECTOR_PARAGRAPH_SHIFT`
-  - `SECTOR_DWORD_SHIFT` (macro, line 56) `#define SECTOR_DWORD_SHIFT`
-  - `BOOT_SIGNATURE` (macro, line 58) `#define BOOT_SIGNATURE`
-  - `BOOT_SIGNATURE_BYTES` (macro, line 59) `#define BOOT_SIGNATURE_BYTES`
-  - `BOOT_SEG_NULL` (macro, line 61) `#define BOOT_SEG_NULL`
-  - `BOOT_STACK_TOP` (macro, line 62) `#define BOOT_STACK_TOP`
-  - `BOOT_DAP_ADDR` (macro, line 64) `#define BOOT_DAP_ADDR`
-  - `BOOT_DAP_SIZE` (macro, line 65) `#define BOOT_DAP_SIZE`
-  - `BOOT_DAP_OFF_COUNT` (macro, line 66) `#define BOOT_DAP_OFF_COUNT`
-  - `BOOT_DAP_OFF_OFFSET` (macro, line 67) `#define BOOT_DAP_OFF_OFFSET`
-  - `BOOT_DAP_OFF_SEGMENT` (macro, line 68) `#define BOOT_DAP_OFF_SEGMENT`
-  - `BOOT_DAP_OFF_LBA_LO` (macro, line 69) `#define BOOT_DAP_OFF_LBA_LO`
-  - `BOOT_DAP_OFF_LBA_HI` (macro, line 70) `#define BOOT_DAP_OFF_LBA_HI`
-  - `BOOT_DRIVE_ADDR` (macro, line 71) `#define BOOT_DRIVE_ADDR`
-  - `BOOT_KASLR_ADDR` (macro, line 72) `#define BOOT_KASLR_ADDR`
-  - `BOOT_STAGE2_LBA` (macro, line 74) `#define BOOT_STAGE2_LBA`
-  - `BOOT_STAGE2_SECTORS` (macro, line 75) `#define BOOT_STAGE2_SECTORS`
-  - `BOOT_STAGE2_ADDR` (macro, line 76) `#define BOOT_STAGE2_ADDR`
-  - `BOOT_STAGE2_SEG` (macro, line 77) `#define BOOT_STAGE2_SEG`
-  - `BOOT_KERNEL_LBA` (macro, line 79) `#define BOOT_KERNEL_LBA`
-  - `BOOT_KERNEL_BUF_ADDR` (macro, line 80) `#define BOOT_KERNEL_BUF_ADDR`
-  - `BOOT_KERNEL_BUF_SEG` (macro, line 81) `#define BOOT_KERNEL_BUF_SEG`
-  - `BOOT_KERNEL_PHYS_ADDR` (macro, line 82) `#define BOOT_KERNEL_PHYS_ADDR`
-  - `BOOT_CHUNK_SECTORS` (macro, line 84) `#define BOOT_CHUNK_SECTORS`
-  - `BOOT_BIOS_MAX_SECTORS` (macro, line 85) `#define BOOT_BIOS_MAX_SECTORS`
-  - `BOOT_PM_STACK_TOP` (macro, line 87) `#define BOOT_PM_STACK_TOP`
-  - `BOOT_SB16_DMA_ADDR` (macro, line 89) `#define BOOT_SB16_DMA_ADDR`
-  - `BOOT_SB16_DMA_BYTES` (macro, line 90) `#define BOOT_SB16_DMA_BYTES`
-  - `BOOT_PCM2_DMA_ADDR` (macro, line 91) `#define BOOT_PCM2_DMA_ADDR`
-  - `BOOT_PCM2_DMA_BYTES` (macro, line 92) `#define BOOT_PCM2_DMA_BYTES`
-  - `BIOS_DISK_INT` (macro, line 94) `#define BIOS_DISK_INT`
-  - `BIOS_DISK_EXT_CHECK` (macro, line 95) `#define BIOS_DISK_EXT_CHECK`
-  - `BIOS_DISK_EXT_REQ_MAGIC` (macro, line 96) `#define BIOS_DISK_EXT_REQ_MAGIC`
-  - `BIOS_DISK_EXT_ACK_MAGIC` (macro, line 97) `#define BIOS_DISK_EXT_ACK_MAGIC`
-  - `BIOS_DISK_EXT_PACKET_BIT` (macro, line 98) `#define BIOS_DISK_EXT_PACKET_BIT`
-  - `BIOS_DISK_READ_EXT` (macro, line 99) `#define BIOS_DISK_READ_EXT`
-  - `BIOS_VIDEO_INT` (macro, line 101) `#define BIOS_VIDEO_INT`
-  - `BIOS_VIDEO_TTY_WRITE` (macro, line 102) `#define BIOS_VIDEO_TTY_WRITE`
-  - `BIOS_VIDEO_TTY_ATTR` (macro, line 103) `#define BIOS_VIDEO_TTY_ATTR`
-  - `BIOS_VIDEO_SET_MODE` (macro, line 104) `#define BIOS_VIDEO_SET_MODE`
-  - `BIOS_VBE_GET_MODE_INFO` (macro, line 116) `#define BIOS_VBE_GET_MODE_INFO`
-  - `BIOS_VBE_SET_MODE` (macro, line 117) `#define BIOS_VBE_SET_MODE`
-  - `VBE_MODE_1024x768x32` (macro, line 118) `#define VBE_MODE_1024x768x32`
-  - `VBE_MODE_800x600x32` (macro, line 119) `#define VBE_MODE_800x600x32`
-  - `VBE_MODE_640x480x32` (macro, line 120) `#define VBE_MODE_640x480x32`
-  - `VBE_MODE_1024x768x8` (macro, line 121) `#define VBE_MODE_1024x768x8`
-  - `VBE_MODE_800x600x8` (macro, line 122) `#define VBE_MODE_800x600x8`
-  - `VBE_MODE_640x480x8` (macro, line 123) `#define VBE_MODE_640x480x8`
-  - `VBE_MODE_LFB` (macro, line 124) `#define VBE_MODE_LFB`
-  - `VBE_MODE_INFO_ADDR` (macro, line 125) `#define VBE_MODE_INFO_ADDR`
-  - `VBE_MODE_ATTR_OFF` (macro, line 126) `#define VBE_MODE_ATTR_OFF`
-  - `VBE_ATTR_SUPPORTED` (macro, line 127) `#define VBE_ATTR_SUPPORTED`
-  - `VBE_ATTR_LFB` (macro, line 128) `#define VBE_ATTR_LFB`
-  - `VBE_INFO_XRES_OFF` (macro, line 129) `#define VBE_INFO_XRES_OFF`
-  - `VBE_INFO_YRES_OFF` (macro, line 130) `#define VBE_INFO_YRES_OFF`
-  - `VBE_INFO_BYTES_SCAN_OFF` (macro, line 131) `#define VBE_INFO_BYTES_SCAN_OFF`
-  - `VBE_INFO_PHYSBASE_OFF` (macro, line 132) `#define VBE_INFO_PHYSBASE_OFF`
-  - `VBE_INFO_BPP_SRC_OFF` (macro, line 133) `#define VBE_INFO_BPP_SRC_OFF`
-  - `VBE_BPP_8` (macro, line 134) `#define VBE_BPP_8`
-  - `VBE_BPP_24` (macro, line 135) `#define VBE_BPP_24`
-  - `VBE_BPP_32` (macro, line 136) `#define VBE_BPP_32`
-  - `VBE_INFO_ADDR` (macro, line 148) `#define VBE_INFO_ADDR`
-  - `VBE_INFO_FBBASE_OFF` (macro, line 149) `#define VBE_INFO_FBBASE_OFF`
-  - `VBE_INFO_PITCH_OFF` (macro, line 150) `#define VBE_INFO_PITCH_OFF`
-  - `VBE_INFO_WIDTH_OFF` (macro, line 151) `#define VBE_INFO_WIDTH_OFF`
-  - `VBE_INFO_HEIGHT_OFF` (macro, line 152) `#define VBE_INFO_HEIGHT_OFF`
-  - `VBE_INFO_VALID_OFF` (macro, line 153) `#define VBE_INFO_VALID_OFF`
-  - `VBE_INFO_BPP_OFF` (macro, line 154) `#define VBE_INFO_BPP_OFF`
-  - `A20_CONTROL_PORT` (macro, line 156) `#define A20_CONTROL_PORT`
-  - `A20_ENABLE_BIT` (macro, line 157) `#define A20_ENABLE_BIT`
-  - `A20_RESET_CLEAR_MASK` (macro, line 158) `#define A20_RESET_CLEAR_MASK`
-  - `CR0_PE` (macro, line 160) `#define CR0_PE`
-  - `CR0_PE_CLEAR_MASK` (macro, line 161) `#define CR0_PE_CLEAR_MASK`
-  - `CR0_PG` (macro, line 162) `#define CR0_PG`
-  - `CR0_WP` (macro, line 163) `#define CR0_WP`
-  - `CR4_PAE` (macro, line 164) `#define CR4_PAE`
-  - `CR0_MP` (macro, line 165) `#define CR0_MP`
-  - `CR0_EM` (macro, line 166) `#define CR0_EM`
-  - `CR0_NW` (macro, line 167) `#define CR0_NW`
-  - `CR0_CD` (macro, line 168) `#define CR0_CD`
-  - `CR4_OSFXSR` (macro, line 169) `#define CR4_OSFXSR`
-  - `CR4_OSXMMEXCPT` (macro, line 170) `#define CR4_OSXMMEXCPT`
-  - `MSR_EFER` (macro, line 172) `#define MSR_EFER`
-  - `EFER_LME` (macro, line 173) `#define EFER_LME`
-  - `EFER_NXE` (macro, line 174) `#define EFER_NXE`
-  - `GDT32_CODE32_SEL` (macro, line 176) `#define GDT32_CODE32_SEL`
-  - `GDT32_DATA32_SEL` (macro, line 177) `#define GDT32_DATA32_SEL`
-  - `GDT32_CODE16_SEL` (macro, line 178) `#define GDT32_CODE16_SEL`
-  - `GDT32_DATA16_SEL` (macro, line 179) `#define GDT32_DATA16_SEL`
-  - `GDT32_DESC_NULL` (macro, line 181) `#define GDT32_DESC_NULL`
-  - `GDT32_DESC_CODE32` (macro, line 182) `#define GDT32_DESC_CODE32`
-  - `GDT32_DESC_DATA32` (macro, line 183) `#define GDT32_DESC_DATA32`
-  - `GDT32_DESC_CODE16` (macro, line 184) `#define GDT32_DESC_CODE16`
-  - `GDT32_DESC_DATA16` (macro, line 185) `#define GDT32_DESC_DATA16`
-  - `GDT64_ADDR` (macro, line 187) `#define GDT64_ADDR`
-  - `GDT64_BYTES` (macro, line 188) `#define GDT64_BYTES`
-  - `GDT64_SMP_BYTES` (macro, line 193) `#define GDT64_SMP_BYTES`
-  - `AP_STUB_ADDR` (macro, line 198) `#define AP_STUB_ADDR`
-  - `GDT64_CODE_SEL` (macro, line 199) `#define GDT64_CODE_SEL`
-  - `GDT64_DATA_SEL` (macro, line 200) `#define GDT64_DATA_SEL`
-  - `GDT64_USER_DATA_SEL` (macro, line 201) `#define GDT64_USER_DATA_SEL`
-  - `GDT64_USER_CODE_SEL` (macro, line 202) `#define GDT64_USER_CODE_SEL`
-  - `GDT64_DESC_NULL` (macro, line 203) `#define GDT64_DESC_NULL`
-  - `GDT64_DESC_CODE` (macro, line 204) `#define GDT64_DESC_CODE`
-  - `GDT64_DESC_DATA` (macro, line 205) `#define GDT64_DESC_DATA`
-  - `GDT64_DESC_UDATA` (macro, line 206) `#define GDT64_DESC_UDATA`
-  - `GDT64_DESC_UCODE` (macro, line 207) `#define GDT64_DESC_UCODE`
-  - `PT_PML4_ADDR` (macro, line 209) `#define PT_PML4_ADDR`
-  - `PT_PDPT_ADDR` (macro, line 210) `#define PT_PDPT_ADDR`
-  - `PT_PD_ADDR` (macro, line 211) `#define PT_PD_ADDR`
-  - `PT_USER0_ADDR` (macro, line 212) `#define PT_USER0_ADDR`
-  - `PT_USER1_ADDR` (macro, line 213) `#define PT_USER1_ADDR`
-  - `PT_ZERO_DWORDS` (macro, line 214) `#define PT_ZERO_DWORDS`
-  - `PT_FLAGS_PRESENT_RW` (macro, line 215) `#define PT_FLAGS_PRESENT_RW`
-  - `PT_FLAGS_PRESENT_RW_PS` (macro, line 216) `#define PT_FLAGS_PRESENT_RW_PS`
-  - `PT_FLAGS_PS` (macro, line 217) `#define PT_FLAGS_PS`
-  - `PT_FLAGS_USER` (macro, line 218) `#define PT_FLAGS_USER`
-  - `PT_FLAGS_PCD` (macro, line 219) `#define PT_FLAGS_PCD`
-  - `PT_FLAGS_PWT` (macro, line 220) `#define PT_FLAGS_PWT`
-  - `PT_FLAGS_NX` (macro, line 221) `#define PT_FLAGS_NX`
-  - `PT_ADDR_MASK` (macro, line 222) `#define PT_ADDR_MASK`
-  - `PT_USER_ENTRY` (macro, line 223) `#define PT_USER_ENTRY`
-  - `PT_USER_NX_ENTRY` (macro, line 224) `#define PT_USER_NX_ENTRY`
-  - `PT_ENTRY_PRESENT` (macro, line 225) `#define PT_ENTRY_PRESENT`
-  - `PT_ENTRY_USER` (macro, line 226) `#define PT_ENTRY_USER`
-  - `SB16_DMA_PT_ENTRY` (macro, line 232) `#define SB16_DMA_PT_ENTRY`
-  - `SB16_DMA_PT_PAGES` (macro, line 233) `#define SB16_DMA_PT_PAGES`
-  - `PT_FLAGS_UNCACHED` (macro, line 238) `#define PT_FLAGS_UNCACHED`
-  - `KMM_DEVICE_PDPT_SLOT` (macro, line 244) `#define KMM_DEVICE_PDPT_SLOT`
-  - `PT_PD_ENTRIES` (macro, line 245) `#define PT_PD_ENTRIES`
-  - `PT_PD_ENTRY_BYTES` (macro, line 246) `#define PT_PD_ENTRY_BYTES`
-  - `PT_PD_PAGE_BYTES` (macro, line 247) `#define PT_PD_PAGE_BYTES`
-  - `PT_PD_INDEX_SHIFT` (macro, line 248) `#define PT_PD_INDEX_SHIFT`
-  - `PT_FILL_START_INDEX` (macro, line 249) `#define PT_FILL_START_INDEX`
-  - `PT_FILL_START_ADDR` (macro, line 250) `#define PT_FILL_START_ADDR`
-  - `PT_FILL_ENTRIES` (macro, line 251) `#define PT_FILL_ENTRIES`
-  - `PT_USER_TABLES_ADDR` (macro, line 271) `#define PT_USER_TABLES_ADDR`
-  - `PT_USER_TABLES_BYTES` (macro, line 272) `#define PT_USER_TABLES_BYTES`
-  - `KASLR_MIN_ADDR` (macro, line 284) `#define KASLR_MIN_ADDR`
-  - `KASLR_ALIGN_SHIFT` (macro, line 285) `#define KASLR_ALIGN_SHIFT`
-  - `KASLR_MAX_UNITS` (macro, line 286) `#define KASLR_MAX_UNITS`
-  - `KASLR_IMG_OFF_1MB` (macro, line 287) `#define KASLR_IMG_OFF_1MB`
-  - `KASLR_IMG_OFF_2MB` (macro, line 288) `#define KASLR_IMG_OFF_2MB`
-  - `KASLR_IMAGE_SPAN` (macro, line 289) `#define KASLR_IMAGE_SPAN`
-  - `CMOS_INDEX_PORT` (macro, line 291) `#define CMOS_INDEX_PORT`
-  - `CMOS_DATA_PORT` (macro, line 292) `#define CMOS_DATA_PORT`
-  - `CMOS_NMI_DISABLE` (macro, line 293) `#define CMOS_NMI_DISABLE`
-  - `CMOS_REG_EXTMEM_LO` (macro, line 295) `#define CMOS_REG_EXTMEM_LO`
-  - `CMOS_REG_EXTMEM_HI` (macro, line 296) `#define CMOS_REG_EXTMEM_HI`
-  - `CMOS_EXTMEM_BASE` (macro, line 297) `#define CMOS_EXTMEM_BASE`
-  - `CMOS_EXTMEM_UNIT` (macro, line 298) `#define CMOS_EXTMEM_UNIT`
-  - `CMOS_REG_SECONDS` (macro, line 299) `#define CMOS_REG_SECONDS`
-  - `CMOS_REG_MINUTES` (macro, line 300) `#define CMOS_REG_MINUTES`
-  - `CMOS_REG_HOURS` (macro, line 301) `#define CMOS_REG_HOURS`
-- Imported by: `arch/x86/ap_entry.S`, `arch/x86/boot/stage1.S`, `arch/x86/boot/stage2.S`, `drivers/pcm2.c`, `headers/arch/x86/cpu_setup.h`, `kernel.c`, `kernel/exec.c`, `kernel/mm.c`, `kernel/mm/cow.c`, `kernel/mm/paging.c`, `kernel/sched.c`, `kernel/syscalls.c`, `kernel/vga_fb.c`, `smp.c`
+  - `address` (function, line 217) `* address (below 1 MB so a real-mode SIPI can reach it) and executed by every * AP. It reuses the page tables and...`
+  - `BOOTDEFS_H` (macro, line 55) `#define BOOTDEFS_H`
+  - `SECTOR_BYTES` (macro, line 57) `#define SECTOR_BYTES`
+  - `SECTOR_PARAGRAPH_SHIFT` (macro, line 58) `#define SECTOR_PARAGRAPH_SHIFT`
+  - `SECTOR_DWORD_SHIFT` (macro, line 59) `#define SECTOR_DWORD_SHIFT`
+  - `BOOT_SIGNATURE` (macro, line 61) `#define BOOT_SIGNATURE`
+  - `BOOT_SIGNATURE_BYTES` (macro, line 62) `#define BOOT_SIGNATURE_BYTES`
+  - `BOOT_SEG_NULL` (macro, line 64) `#define BOOT_SEG_NULL`
+  - `BOOT_STACK_TOP` (macro, line 65) `#define BOOT_STACK_TOP`
+  - `BOOT_DAP_ADDR` (macro, line 67) `#define BOOT_DAP_ADDR`
+  - `BOOT_DAP_SIZE` (macro, line 68) `#define BOOT_DAP_SIZE`
+  - `BOOT_DAP_OFF_COUNT` (macro, line 69) `#define BOOT_DAP_OFF_COUNT`
+  - `BOOT_DAP_OFF_OFFSET` (macro, line 70) `#define BOOT_DAP_OFF_OFFSET`
+  - `BOOT_DAP_OFF_SEGMENT` (macro, line 71) `#define BOOT_DAP_OFF_SEGMENT`
+  - `BOOT_DAP_OFF_LBA_LO` (macro, line 72) `#define BOOT_DAP_OFF_LBA_LO`
+  - `BOOT_DAP_OFF_LBA_HI` (macro, line 73) `#define BOOT_DAP_OFF_LBA_HI`
+  - `BOOT_DRIVE_ADDR` (macro, line 74) `#define BOOT_DRIVE_ADDR`
+  - `BOOT_KASLR_ADDR` (macro, line 75) `#define BOOT_KASLR_ADDR`
+  - `BOOT_RSDP_ADDR` (macro, line 84) `#define BOOT_RSDP_ADDR`
+  - `BOOT_RSDP_MAGIC_ADDR` (macro, line 85) `#define BOOT_RSDP_MAGIC_ADDR`
+  - `BOOT_RSDP_MAGIC` (macro, line 86) `#define BOOT_RSDP_MAGIC`
+  - `BIOS_EBDA_SEG_ADDR` (macro, line 87) `#define BIOS_EBDA_SEG_ADDR`
+  - `BIOS_EBDA_SEG_SHIFT` (macro, line 88) `#define BIOS_EBDA_SEG_SHIFT`
+  - `BIOS_EBDA_SCAN_BYTES` (macro, line 89) `#define BIOS_EBDA_SCAN_BYTES`
+  - `BIOS_EBDA_MIN` (macro, line 90) `#define BIOS_EBDA_MIN`
+  - `BIOS_EBDA_MAX` (macro, line 91) `#define BIOS_EBDA_MAX`
+  - `BIOS_ROM_SCAN_START` (macro, line 92) `#define BIOS_ROM_SCAN_START`
+  - `BIOS_ROM_SCAN_END` (macro, line 93) `#define BIOS_ROM_SCAN_END`
+  - `BOOT_STAGE2_LBA` (macro, line 95) `#define BOOT_STAGE2_LBA`
+  - `BOOT_STAGE2_SECTORS` (macro, line 96) `#define BOOT_STAGE2_SECTORS`
+  - `BOOT_STAGE2_ADDR` (macro, line 97) `#define BOOT_STAGE2_ADDR`
+  - `BOOT_STAGE2_SEG` (macro, line 98) `#define BOOT_STAGE2_SEG`
+  - `BOOT_KERNEL_LBA` (macro, line 100) `#define BOOT_KERNEL_LBA`
+  - `BOOT_KERNEL_BUF_ADDR` (macro, line 101) `#define BOOT_KERNEL_BUF_ADDR`
+  - `BOOT_KERNEL_BUF_SEG` (macro, line 102) `#define BOOT_KERNEL_BUF_SEG`
+  - `BOOT_KERNEL_PHYS_ADDR` (macro, line 103) `#define BOOT_KERNEL_PHYS_ADDR`
+  - `BOOT_CHUNK_SECTORS` (macro, line 105) `#define BOOT_CHUNK_SECTORS`
+  - `BOOT_BIOS_MAX_SECTORS` (macro, line 106) `#define BOOT_BIOS_MAX_SECTORS`
+  - `BOOT_PM_STACK_TOP` (macro, line 108) `#define BOOT_PM_STACK_TOP`
+  - `BOOT_SB16_DMA_ADDR` (macro, line 110) `#define BOOT_SB16_DMA_ADDR`
+  - `BOOT_SB16_DMA_BYTES` (macro, line 111) `#define BOOT_SB16_DMA_BYTES`
+  - `BOOT_PCM2_DMA_ADDR` (macro, line 112) `#define BOOT_PCM2_DMA_ADDR`
+  - `BOOT_PCM2_DMA_BYTES` (macro, line 113) `#define BOOT_PCM2_DMA_BYTES`
+  - `BIOS_DISK_INT` (macro, line 115) `#define BIOS_DISK_INT`
+  - `BIOS_DISK_EXT_CHECK` (macro, line 116) `#define BIOS_DISK_EXT_CHECK`
+  - `BIOS_DISK_EXT_REQ_MAGIC` (macro, line 117) `#define BIOS_DISK_EXT_REQ_MAGIC`
+  - `BIOS_DISK_EXT_ACK_MAGIC` (macro, line 118) `#define BIOS_DISK_EXT_ACK_MAGIC`
+  - `BIOS_DISK_EXT_PACKET_BIT` (macro, line 119) `#define BIOS_DISK_EXT_PACKET_BIT`
+  - `BIOS_DISK_READ_EXT` (macro, line 120) `#define BIOS_DISK_READ_EXT`
+  - `BIOS_VIDEO_INT` (macro, line 122) `#define BIOS_VIDEO_INT`
+  - `BIOS_VIDEO_TTY_WRITE` (macro, line 123) `#define BIOS_VIDEO_TTY_WRITE`
+  - `BIOS_VIDEO_TTY_ATTR` (macro, line 124) `#define BIOS_VIDEO_TTY_ATTR`
+  - `BIOS_VIDEO_SET_MODE` (macro, line 125) `#define BIOS_VIDEO_SET_MODE`
+  - `BIOS_VBE_GET_MODE_INFO` (macro, line 137) `#define BIOS_VBE_GET_MODE_INFO`
+  - `BIOS_VBE_SET_MODE` (macro, line 138) `#define BIOS_VBE_SET_MODE`
+  - `VBE_MODE_1024x768x32` (macro, line 139) `#define VBE_MODE_1024x768x32`
+  - `VBE_MODE_800x600x32` (macro, line 140) `#define VBE_MODE_800x600x32`
+  - `VBE_MODE_640x480x32` (macro, line 141) `#define VBE_MODE_640x480x32`
+  - `VBE_MODE_1024x768x8` (macro, line 142) `#define VBE_MODE_1024x768x8`
+  - `VBE_MODE_800x600x8` (macro, line 143) `#define VBE_MODE_800x600x8`
+  - `VBE_MODE_640x480x8` (macro, line 144) `#define VBE_MODE_640x480x8`
+  - `VBE_MODE_LFB` (macro, line 145) `#define VBE_MODE_LFB`
+  - `VBE_MODE_INFO_ADDR` (macro, line 146) `#define VBE_MODE_INFO_ADDR`
+  - `VBE_MODE_ATTR_OFF` (macro, line 147) `#define VBE_MODE_ATTR_OFF`
+  - `VBE_ATTR_SUPPORTED` (macro, line 148) `#define VBE_ATTR_SUPPORTED`
+  - `VBE_ATTR_LFB` (macro, line 149) `#define VBE_ATTR_LFB`
+  - `VBE_INFO_XRES_OFF` (macro, line 150) `#define VBE_INFO_XRES_OFF`
+  - `VBE_INFO_YRES_OFF` (macro, line 151) `#define VBE_INFO_YRES_OFF`
+  - `VBE_INFO_BYTES_SCAN_OFF` (macro, line 152) `#define VBE_INFO_BYTES_SCAN_OFF`
+  - `VBE_INFO_PHYSBASE_OFF` (macro, line 153) `#define VBE_INFO_PHYSBASE_OFF`
+  - `VBE_INFO_BPP_SRC_OFF` (macro, line 154) `#define VBE_INFO_BPP_SRC_OFF`
+  - `VBE_BPP_8` (macro, line 155) `#define VBE_BPP_8`
+  - `VBE_BPP_24` (macro, line 156) `#define VBE_BPP_24`
+  - `VBE_BPP_32` (macro, line 157) `#define VBE_BPP_32`
+  - `VBE_INFO_ADDR` (macro, line 169) `#define VBE_INFO_ADDR`
+  - `VBE_INFO_FBBASE_OFF` (macro, line 170) `#define VBE_INFO_FBBASE_OFF`
+  - `VBE_INFO_PITCH_OFF` (macro, line 171) `#define VBE_INFO_PITCH_OFF`
+  - `VBE_INFO_WIDTH_OFF` (macro, line 172) `#define VBE_INFO_WIDTH_OFF`
+  - `VBE_INFO_HEIGHT_OFF` (macro, line 173) `#define VBE_INFO_HEIGHT_OFF`
+  - `VBE_INFO_VALID_OFF` (macro, line 174) `#define VBE_INFO_VALID_OFF`
+  - `VBE_INFO_BPP_OFF` (macro, line 175) `#define VBE_INFO_BPP_OFF`
+  - `A20_CONTROL_PORT` (macro, line 177) `#define A20_CONTROL_PORT`
+  - `A20_ENABLE_BIT` (macro, line 178) `#define A20_ENABLE_BIT`
+  - `A20_RESET_CLEAR_MASK` (macro, line 179) `#define A20_RESET_CLEAR_MASK`
+  - `CR0_PE` (macro, line 181) `#define CR0_PE`
+  - `CR0_PE_CLEAR_MASK` (macro, line 182) `#define CR0_PE_CLEAR_MASK`
+  - `CR0_PG` (macro, line 183) `#define CR0_PG`
+  - `CR0_WP` (macro, line 184) `#define CR0_WP`
+  - `CR4_PAE` (macro, line 185) `#define CR4_PAE`
+  - `CR0_MP` (macro, line 186) `#define CR0_MP`
+  - `CR0_EM` (macro, line 187) `#define CR0_EM`
+  - `CR0_NW` (macro, line 188) `#define CR0_NW`
+  - `CR0_CD` (macro, line 189) `#define CR0_CD`
+  - `CR4_OSFXSR` (macro, line 190) `#define CR4_OSFXSR`
+  - `CR4_OSXMMEXCPT` (macro, line 191) `#define CR4_OSXMMEXCPT`
+  - `MSR_EFER` (macro, line 193) `#define MSR_EFER`
+  - `EFER_LME` (macro, line 194) `#define EFER_LME`
+  - `EFER_NXE` (macro, line 195) `#define EFER_NXE`
+  - `GDT32_CODE32_SEL` (macro, line 197) `#define GDT32_CODE32_SEL`
+  - `GDT32_DATA32_SEL` (macro, line 198) `#define GDT32_DATA32_SEL`
+  - `GDT32_CODE16_SEL` (macro, line 199) `#define GDT32_CODE16_SEL`
+  - `GDT32_DATA16_SEL` (macro, line 200) `#define GDT32_DATA16_SEL`
+  - `GDT32_DESC_NULL` (macro, line 202) `#define GDT32_DESC_NULL`
+  - `GDT32_DESC_CODE32` (macro, line 203) `#define GDT32_DESC_CODE32`
+  - `GDT32_DESC_DATA32` (macro, line 204) `#define GDT32_DESC_DATA32`
+  - `GDT32_DESC_CODE16` (macro, line 205) `#define GDT32_DESC_CODE16`
+  - `GDT32_DESC_DATA16` (macro, line 206) `#define GDT32_DESC_DATA16`
+  - `GDT64_ADDR` (macro, line 208) `#define GDT64_ADDR`
+  - `GDT64_BYTES` (macro, line 209) `#define GDT64_BYTES`
+  - `GDT64_SMP_BYTES` (macro, line 214) `#define GDT64_SMP_BYTES`
+  - `AP_STUB_ADDR` (macro, line 219) `#define AP_STUB_ADDR`
+  - `GDT64_CODE_SEL` (macro, line 220) `#define GDT64_CODE_SEL`
+  - `GDT64_DATA_SEL` (macro, line 221) `#define GDT64_DATA_SEL`
+  - `GDT64_USER_DATA_SEL` (macro, line 222) `#define GDT64_USER_DATA_SEL`
+  - `GDT64_USER_CODE_SEL` (macro, line 223) `#define GDT64_USER_CODE_SEL`
+  - `GDT64_DESC_NULL` (macro, line 224) `#define GDT64_DESC_NULL`
+  - `GDT64_DESC_CODE` (macro, line 225) `#define GDT64_DESC_CODE`
+  - `GDT64_DESC_DATA` (macro, line 226) `#define GDT64_DESC_DATA`
+  - `GDT64_DESC_UDATA` (macro, line 227) `#define GDT64_DESC_UDATA`
+  - `GDT64_DESC_UCODE` (macro, line 228) `#define GDT64_DESC_UCODE`
+  - `PT_PML4_ADDR` (macro, line 230) `#define PT_PML4_ADDR`
+  - `PT_PDPT_ADDR` (macro, line 231) `#define PT_PDPT_ADDR`
+  - `PT_PD_ADDR` (macro, line 232) `#define PT_PD_ADDR`
+  - `PT_USER0_ADDR` (macro, line 233) `#define PT_USER0_ADDR`
+  - `PT_USER1_ADDR` (macro, line 234) `#define PT_USER1_ADDR`
+  - `PT_ZERO_DWORDS` (macro, line 235) `#define PT_ZERO_DWORDS`
+  - `PT_FLAGS_PRESENT_RW` (macro, line 236) `#define PT_FLAGS_PRESENT_RW`
+  - `PT_FLAGS_PRESENT_RW_PS` (macro, line 237) `#define PT_FLAGS_PRESENT_RW_PS`
+  - `PT_FLAGS_PS` (macro, line 238) `#define PT_FLAGS_PS`
+  - `PT_FLAGS_USER` (macro, line 239) `#define PT_FLAGS_USER`
+  - `PT_FLAGS_PCD` (macro, line 240) `#define PT_FLAGS_PCD`
+  - `PT_FLAGS_PWT` (macro, line 241) `#define PT_FLAGS_PWT`
+  - `PT_FLAGS_NX` (macro, line 242) `#define PT_FLAGS_NX`
+  - `PT_ADDR_MASK` (macro, line 243) `#define PT_ADDR_MASK`
+  - `PT_USER_ENTRY` (macro, line 244) `#define PT_USER_ENTRY`
+  - `PT_USER_NX_ENTRY` (macro, line 245) `#define PT_USER_NX_ENTRY`
+  - `PT_ENTRY_PRESENT` (macro, line 246) `#define PT_ENTRY_PRESENT`
+  - `PT_ENTRY_USER` (macro, line 247) `#define PT_ENTRY_USER`
+  - `SB16_DMA_PT_ENTRY` (macro, line 253) `#define SB16_DMA_PT_ENTRY`
+  - `SB16_DMA_PT_PAGES` (macro, line 254) `#define SB16_DMA_PT_PAGES`
+  - `PT_FLAGS_UNCACHED` (macro, line 259) `#define PT_FLAGS_UNCACHED`
+  - `KMM_DEVICE_PDPT_SLOT` (macro, line 265) `#define KMM_DEVICE_PDPT_SLOT`
+  - `PT_PD_ENTRIES` (macro, line 266) `#define PT_PD_ENTRIES`
+  - `PT_PD_ENTRY_BYTES` (macro, line 267) `#define PT_PD_ENTRY_BYTES`
+  - `PT_PD_PAGE_BYTES` (macro, line 268) `#define PT_PD_PAGE_BYTES`
+  - `PT_PD_INDEX_SHIFT` (macro, line 269) `#define PT_PD_INDEX_SHIFT`
+  - `PT_FILL_START_INDEX` (macro, line 270) `#define PT_FILL_START_INDEX`
+  - `PT_FILL_START_ADDR` (macro, line 271) `#define PT_FILL_START_ADDR`
+  - `PT_FILL_ENTRIES` (macro, line 272) `#define PT_FILL_ENTRIES`
+  - `PT_USER_TABLES_ADDR` (macro, line 292) `#define PT_USER_TABLES_ADDR`
+  - `PT_USER_TABLES_BYTES` (macro, line 293) `#define PT_USER_TABLES_BYTES`
+  - `KASLR_MIN_ADDR` (macro, line 305) `#define KASLR_MIN_ADDR`
+  - `KASLR_ALIGN_SHIFT` (macro, line 306) `#define KASLR_ALIGN_SHIFT`
+  - `KASLR_MAX_UNITS` (macro, line 307) `#define KASLR_MAX_UNITS`
+  - `KASLR_IMG_OFF_1MB` (macro, line 308) `#define KASLR_IMG_OFF_1MB`
+  - `KASLR_IMG_OFF_2MB` (macro, line 309) `#define KASLR_IMG_OFF_2MB`
+  - `KASLR_IMAGE_SPAN` (macro, line 310) `#define KASLR_IMAGE_SPAN`
+  - `CMOS_INDEX_PORT` (macro, line 312) `#define CMOS_INDEX_PORT`
+  - `CMOS_DATA_PORT` (macro, line 313) `#define CMOS_DATA_PORT`
+  - `CMOS_NMI_DISABLE` (macro, line 314) `#define CMOS_NMI_DISABLE`
+  - `CMOS_REG_EXTMEM_LO` (macro, line 316) `#define CMOS_REG_EXTMEM_LO`
+  - `CMOS_REG_EXTMEM_HI` (macro, line 317) `#define CMOS_REG_EXTMEM_HI`
+  - `CMOS_EXTMEM_BASE` (macro, line 318) `#define CMOS_EXTMEM_BASE`
+  - `CMOS_EXTMEM_UNIT` (macro, line 319) `#define CMOS_EXTMEM_UNIT`
+  - `CMOS_REG_SECONDS` (macro, line 320) `#define CMOS_REG_SECONDS`
+  - `CMOS_REG_MINUTES` (macro, line 321) `#define CMOS_REG_MINUTES`
+  - `CMOS_REG_HOURS` (macro, line 322) `#define CMOS_REG_HOURS`
+- Imported by: `arch/x86/ap_entry.S`, `arch/x86/boot/stage1.S`, `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/pcm2.c`, `headers/arch/x86/cpu_setup.h`, `kernel.c`, `kernel/acpi_hw.c`, `kernel/exec.c`, `kernel/mm.c`, `kernel/mm/cow.c`, `kernel/mm/paging.c`, `kernel/sched.c`, `kernel/syscalls.c`, `kernel/vga_fb.c`, `smp.c`
 
 ## headers/net/rtl8139.h
 - Doc: rtl_present: rtl8139 NIC driver interface.

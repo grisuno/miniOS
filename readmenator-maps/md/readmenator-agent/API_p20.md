@@ -448,20 +448,25 @@ Depends on: `headers/qga.h`, `headers/rtc.h`
 - `qga_poll` (function) `qga.c:446` `void qga_poll(void)` -- Accumulate bytes until a complete line, then parse and answer it.
 
 ## smp.c
-Depends on: `headers/ap_stub.h`, `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/cpu_setup.h`, `headers/arch/x86/msr.h`, `headers/sched.h`, `headers/smp.h`
-- `syscall_entry` (function) `smp.c:86` `extern void syscall_entry(void);` -- Per-AP kernel stack for the idle loop entry (the 2 KB stub stack is * too shallow for the loop's C frames plus...
-- `lapic_read` (function) `smp.c:88` `static unsigned lapic_read(unsigned off)`
-- `lapic_write` (function) `smp.c:91` `static void lapic_write(unsigned off, unsigned val)`
-- `smp_nmi_broadcast` (function) `smp.c:113` `void smp_nmi_broadcast(void)` -- Broadcast an NMI to every other CPU (TLB shootdown, kernel/mm/tlb.c).
-- `map_lapic` (function) `smp.c:128` `static int map_lapic(void)` -- Map the LAPIC so the BSP can program the ICR, and the APs can read their id registers.
-- `ap_delay` (function) `smp.c:141` `static void ap_delay(void)`
-- `lapic_calibrate` (function) `smp.c:170` `static void lapic_calibrate(void)`
-- `ap_lapic_timer_start` (function) `smp.c:204` `static void ap_lapic_timer_start(void)` -- ifdef MINIOS_AP_TIMER
-- `ap_lapic_timer_init` (function) `smp.c:210` `static void ap_lapic_timer_init(void)` -- endif
-- `BSP` (function) `smp.c:258` `* were programmed only on the BSP (syscall_init runs in kmain), so * an AP's first sysretq loaded SS from a zeroed...`
-- `routine` (function) `smp.c:286` `* routine (FreeDom's fetch threads, under -smp 2). */ cpu_enable_caches();`
-- `smp_init` (function) `smp.c:341` `void smp_init(void)`
-- `INIT` (function) `smp.c:359` `* INIT (edge-triggered): resets APs to wait-for-SIPI state. * QEMU 11 drops level-triggered INIT (delivery status...`
+Depends on: `headers/acpi_hw.h`, `headers/ap_stub.h`, `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/cpu_setup.h`, `headers/arch/x86/msr.h`, `headers/sched.h`, `headers/smp.h`
+- `syscall_entry` (function) `smp.c:105` `extern void syscall_entry(void);` -- Per-AP kernel stack for the idle loop entry (the 2 KB stub stack is * too shallow for the loop's C frames plus...
+- `lapic_read` (function) `smp.c:107` `static unsigned lapic_read(unsigned off)`
+- `lapic_write` (function) `smp.c:110` `static void lapic_write(unsigned off, unsigned val)`
+- `smp_nmi_broadcast` (function) `smp.c:132` `void smp_nmi_broadcast(void)` -- Broadcast an NMI to every other CPU (TLB shootdown, kernel/mm/tlb.c).
+- `map_lapic` (function) `smp.c:147` `static int map_lapic(void)` -- Map the LAPIC so the BSP can program the ICR, and the APs can read their id registers.
+- `ap_delay` (function) `smp.c:160` `static void ap_delay(void)`
+- `lapic_calibrate` (function) `smp.c:189` `static void lapic_calibrate(void)`
+- `ap_lapic_timer_start` (function) `smp.c:223` `static void ap_lapic_timer_start(void)` -- ifdef MINIOS_AP_TIMER
+- `ap_lapic_timer_init` (function) `smp.c:229` `static void ap_lapic_timer_init(void)` -- endif
+- `BSP` (function) `smp.c:286` `* were programmed only on the BSP (syscall_init runs in kmain), so * an AP's first sysretq loaded SS from a zeroed...`
+- `routine` (function) `smp.c:314` `* routine (FreeDom's fetch threads, under -smp 2). */ cpu_enable_caches();`
+- `lapic_icr_wait` (function) `smp.c:372` `static void lapic_icr_wait(void)` -- it.
+- `lapic_send_to` (function) `smp.c:381` `static void lapic_send_to(unsigned apic_id, unsigned icr_lo)` -- __asm__ volatile("sti; hlt; cli"); } } /** Docstring: Wait for the ICR delivery-status bit to clear, bounded. static...
+- `smp_wait_ms` (function) `smp.c:389` `static void smp_wait_ms(unsigned long ms)` -- __asm__ volatile("pause"); spins++; } } /** Docstring: Send one IPI to a single xAPIC destination. static void...
+- `smp_start_ap` (function) `smp.c:396` `static int smp_start_ap(unsigned apic_id)` -- Docstring: Start one AP by APIC id with INIT-SIPI-SIPI and wait until it * has left the shared stub stack.
+- `smp_start_from_madt` (function) `smp.c:419` `static void smp_start_from_madt(const acpi_info_t *a)` -- Docstring: MADT-driven bring-up: one targeted INIT-SIPI-SIPI per enabled processor, strictly one at a time (the stub...
+- `smp_init` (function) `smp.c:441` `void smp_init(void)`
+- `INIT` (function) `smp.c:474` `* INIT (edge-triggered): resets APs to wait-for-SIPI state. * QEMU 11 drops level-triggered INIT (delivery status...`
 
 ## tools/abi_stamp.c
 Depends on: `progs/minios_abi.h`
@@ -489,10 +494,6 @@ Depends on: `kernel/time.c`
 - `parse_ld_stubs` (function) `tools/check_abi_numbers.py:157` `def parse_ld_stubs(path)` -- Read the sibling ld's built-in libc stubs: symbol -> syscall number.
 - `parse_dispatch` (function) `tools/check_abi_numbers.py:164` `def parse_dispatch(path)`
 - `main` (function) `tools/check_abi_numbers.py:177` `def main()`
-
-## tools/check_addons.py
-- `load_parser` (function) `tools/check_addons.py:22` `def load_parser()`
-- `main` (function) `tools/check_addons.py:31` `def main()`
 
 
 Next: [API_p21.md](API_p21.md)

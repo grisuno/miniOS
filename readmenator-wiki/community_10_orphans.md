@@ -1,10 +1,10 @@
 # orphans
 
-*Community 9 | 118 files | cohesion 0.00*
+*Community 10 | 117 files | cohesion 0.00*
 
 ## Definition
 
-This community groups 118 file(s) rooted at `tools` with dominant language c (cohesion 0.00). Central symbols: `AES_AFFINE_C`, `AES_BLOCK`, `AES_EXIT_FAIL`, `AES_HDR_SIZE`, `AES_KEY_BYTES`, `AES_MAGIC0`, `AES_MAGIC1`, `AES_MAGIC2`. Core file: `mcp/test_minios_mcp.py` (107 symbols). Documented purpose: Docstring: boot/uefi_stub.c -- Minimal MiniOS UEFI stub (Phase 1)..
+This community groups 117 file(s) rooted at `tools` with dominant language c (cohesion 0.00). Central symbols: `AES_AFFINE_C`, `AES_BLOCK`, `AES_EXIT_FAIL`, `AES_HDR_SIZE`, `AES_KEY_BYTES`, `AES_MAGIC0`, `AES_MAGIC1`, `AES_MAGIC2`. Core file: `mcp/test_minios_mcp.py` (107 symbols). Documented purpose: — the unzip/zip shell builtins over the miniz zip library..
 
 ## Files
 
@@ -48,6 +48,7 @@ This community groups 118 file(s) rooted at `tools` with dominant language c (co
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
 | `arch/x86/ctx_sw.S` | S | utility | 9 | no |
+| `arch/x86/isr_stubs.S` | S | testing | 24 | no |
 
 ### `mcp` (3 files)
 
@@ -79,12 +80,6 @@ This community groups 118 file(s) rooted at `tools` with dominant language c (co
 |------|----------|-------|---------|-----|
 | `bootloader.c` | c | utility | 2 | no |
 
-### `boot` (1 files)
-
-| File | Language | Layer | Symbols | Doc |
-|------|----------|-------|---------|-----|
-| `boot/uefi_stub.c` | c | testing | 50 | yes |
-
 ### `progs/lisp` (1 files)
 
 | File | Language | Layer | Symbols | Doc |
@@ -103,7 +98,7 @@ This community groups 118 file(s) rooted at `tools` with dominant language c (co
 |------|----------|-------|---------|-----|
 | `progs/pokemon/fetch.sh` | sh | utility | 0 | yes |
 
-*... and 98 more files in this community.*
+*... and 97 more files in this community.*
 
 
 ## Key Symbols
@@ -146,8 +141,7 @@ This community groups 118 file(s) rooted at `tools` with dominant language c (co
 
 ## Connections
 
-- [INFERRED] shares_context community 0 <-> 9 (strength 0.5): Inferred shared context (language c and layer utility) with no import path between community 0 (headers: kernel) and community 9 (orphans).
-- [INFERRED] shares_context community 1 <-> 9 (strength 0.5): Inferred shared context (layer utility) with no import path between community 1 (progs/doomgeneric: d_englsh) and community 9 (orphans).
+- [INFERRED] shares_context community 0 <-> 10 (strength 0.5): Inferred shared context (language c and layer utility) with no import path between community 0 (headers: kernel) and community 10 (orphans).
 
 ## Risks
 
@@ -155,7 +149,6 @@ This community groups 118 file(s) rooted at `tools` with dominant language c (co
 - [taint high] `tests/test_minifs_tools.py` -> `tests/test_minifs_tools.py` via `subprocess` (0 hops)
 - [taint high] `tests/test_mip.py` -> `tests/test_mip.py` via `subprocess` (0 hops)
 - [taint high] `tools/check_kb_sync.py` -> `tools/check_kb_sync.py` via `subprocess` (0 hops)
-- [dataflow UNCHECKED_ALLOC] `boot/uefi_stub.c:518` `efi_main` `rc`: Result of allocator stored in `rc` is never checked against NULL.
 
 ## Open Questions
 
@@ -169,7 +162,6 @@ This community groups 118 file(s) rooted at `tools` with dominant language c (co
 - `arch/x86/ctx_sw.S`
 - `arch/x86/isr_stubs.S`
 - `arch/x86/tlb_nmi.S`
-- `boot/uefi_stub.c`
 - `bootloader.c`
 - `fs/ramdisk.c`
 - `fs/zip.c`
@@ -186,4 +178,5 @@ This community groups 118 file(s) rooted at `tools` with dominant language c (co
 - `progs/asm/aes.s`
 - `progs/asm/cp.s`
 - `progs/asm/cvmfmt.s`
-- *... and 98 more*
+- `progs/asm/fib.s`
+- *... and 97 more*

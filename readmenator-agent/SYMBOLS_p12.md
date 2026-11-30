@@ -3,6 +3,161 @@ Previous: [SYMBOLS_p11.md](SYMBOLS_p11.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `LNX_EPIPE` | macro | `net/net.c:1075` | `#define LNX_EPIPE` |
+| `LNX_EPROTONOSUPPORT` | macro | `net/net.c:1079` | `#define LNX_EPROTONOSUPPORT` |
+| `LNX_ETIMEDOUT` | macro | `net/net.c:1084` | `#define LNX_ETIMEDOUT` |
+| `LNX_FD_CLOEXEC` | macro | `net/net.c:1061` | `#define LNX_FD_CLOEXEC` |
+| `LNX_FIOCLEX` | macro | `net/net.c:1666` | `#define LNX_FIOCLEX` |
+| `LNX_FIONBIO` | macro | `net/net.c:1664` | `#define LNX_FIONBIO` |
+| `LNX_FIONCLEX` | macro | `net/net.c:1665` | `#define LNX_FIONCLEX` |
+| `LNX_FIONREAD` | macro | `net/net.c:1663` | `#define LNX_FIONREAD` |
+| `LNX_F_GETFD` | macro | `net/net.c:1062` | `#define LNX_F_GETFD` |
+| `LNX_F_GETFL` | macro | `net/net.c:1064` | `#define LNX_F_GETFL` |
+| `LNX_F_SETFD` | macro | `net/net.c:1063` | `#define LNX_F_SETFD` |
+| `LNX_F_SETFL` | macro | `net/net.c:1065` | `#define LNX_F_SETFL` |
+| `LNX_IPPROTO_IP` | macro | `net/net.c:1049` | `#define LNX_IPPROTO_IP` |
+| `LNX_IPPROTO_TCP` | macro | `net/net.c:1034` | `#define LNX_IPPROTO_TCP` |
+| `LNX_IPPROTO_UDP` | macro | `net/net.c:1035` | `#define LNX_IPPROTO_UDP` |
+| `LNX_IP_MTU_DISCOVER` | macro | `net/net.c:1052` | `#define LNX_IP_MTU_DISCOVER` |
+| `LNX_IP_RECVERR` | macro | `net/net.c:1053` | `#define LNX_IP_RECVERR` |
+| `LNX_IP_TOS` | macro | `net/net.c:1050` | `#define LNX_IP_TOS` |
+| `LNX_IP_TTL` | macro | `net/net.c:1051` | `#define LNX_IP_TTL` |
+| `LNX_MSG_DONTWAIT` | macro | `net/net.c:1037` | `#define LNX_MSG_DONTWAIT` |
+| `LNX_MSG_NOSIGNAL` | macro | `net/net.c:1038` | `#define LNX_MSG_NOSIGNAL` |
+| `LNX_MSG_PEEK` | macro | `net/net.c:1036` | `#define LNX_MSG_PEEK` |
+| `LNX_O_NONBLOCK` | macro | `net/net.c:1060` | `#define LNX_O_NONBLOCK` |
+| `LNX_O_RDWR` | macro | `net/net.c:1059` | `#define LNX_O_RDWR` |
+| `LNX_POLLERR` | macro | `net/net.c:1068` | `#define LNX_POLLERR` |
+| `LNX_POLLHUP` | macro | `net/net.c:1069` | `#define LNX_POLLHUP` |
+| `LNX_POLLIN` | macro | `net/net.c:1066` | `#define LNX_POLLIN` |
+| `LNX_POLLNVAL` | macro | `net/net.c:1070` | `#define LNX_POLLNVAL` |
+| `LNX_POLLOUT` | macro | `net/net.c:1067` | `#define LNX_POLLOUT` |
+| `LNX_SOCK_CLOEXEC` | macro | `net/net.c:1033` | `#define LNX_SOCK_CLOEXEC` |
+| `LNX_SOCK_DGRAM` | macro | `net/net.c:1030` | `#define LNX_SOCK_DGRAM` |
+| `LNX_SOCK_NONBLOCK` | macro | `net/net.c:1032` | `#define LNX_SOCK_NONBLOCK` |
+| `LNX_SOCK_STREAM` | macro | `net/net.c:1029` | `#define LNX_SOCK_STREAM` |
+| `LNX_SOCK_TYPE_MASK` | macro | `net/net.c:1031` | `#define LNX_SOCK_TYPE_MASK` |
+| `LNX_SOL_SOCKET` | macro | `net/net.c:1039` | `#define LNX_SOL_SOCKET` |
+| `LNX_SO_ERROR` | macro | `net/net.c:1042` | `#define LNX_SO_ERROR` |
+| `LNX_SO_KEEPALIVE` | macro | `net/net.c:1045` | `#define LNX_SO_KEEPALIVE` |
+| `LNX_SO_LINGER` | macro | `net/net.c:1046` | `#define LNX_SO_LINGER` |
+| `LNX_SO_RCVBUF` | macro | `net/net.c:1044` | `#define LNX_SO_RCVBUF` |
+| `LNX_SO_RCVTIMEO` | macro | `net/net.c:1047` | `#define LNX_SO_RCVTIMEO` |
+| `LNX_SO_REUSEADDR` | macro | `net/net.c:1040` | `#define LNX_SO_REUSEADDR` |
+| `LNX_SO_SNDBUF` | macro | `net/net.c:1043` | `#define LNX_SO_SNDBUF` |
+| `LNX_SO_SNDTIMEO` | macro | `net/net.c:1048` | `#define LNX_SO_SNDTIMEO` |
+| `LNX_SO_TYPE` | macro | `net/net.c:1041` | `#define LNX_SO_TYPE` |
+| `LNX_TCP_KEEPCNT` | macro | `net/net.c:1058` | `#define LNX_TCP_KEEPCNT` |
+| `LNX_TCP_KEEPIDLE` | macro | `net/net.c:1056` | `#define LNX_TCP_KEEPIDLE` |
+| `LNX_TCP_KEEPINTVL` | macro | `net/net.c:1057` | `#define LNX_TCP_KEEPINTVL` |
+| `LNX_TCP_NODELAY` | macro | `net/net.c:1055` | `#define LNX_TCP_NODELAY` |
+| `NET_IP_DEFAULT_TTL` | macro | `net/net.c:1054` | `#define NET_IP_DEFAULT_TTL` |
+| `NET_RECV_FLAGS_OK` | macro | `net/net.c:1089` | `#define NET_RECV_FLAGS_OK` |
+| `NET_SEND_FLAGS_OK` | macro | `net/net.c:1088` | `#define NET_SEND_FLAGS_OK` |
+| `NET_TCP_CLOSED` | macro | `net/net.c:400` | `#define NET_TCP_CLOSED` |
+| `NET_TCP_DEAD` | macro | `net/net.c:404` | `#define NET_TCP_DEAD` |
+| `NET_TCP_ESTABLISHED` | macro | `net/net.c:402` | `#define NET_TCP_ESTABLISHED` |
+| `NET_TCP_FIN_SENT` | macro | `net/net.c:403` | `#define NET_TCP_FIN_SENT` |
+| `NET_TCP_LISTEN` | macro | `net/net.c:405` | `#define NET_TCP_LISTEN` |
+| `NET_TCP_SYN_RCVD` | macro | `net/net.c:406` | `#define NET_TCP_SYN_RCVD` |
+| `NET_TCP_SYN_SENT` | macro | `net/net.c:401` | `#define NET_TCP_SYN_SENT` |
+| `net_accept_nb` | function | `net/net.c:942` | `int net_accept_nb(int fd)` |
+| `net_arp_entry` | struct | `net/net.c:95` | `` |
+| `net_arp_lookup` | function | `net/net.c:118` | `static int net_arp_lookup(const unsigned char *ip, unsigned char *mac_out)` |
+| `net_arp_request` | function | `net/net.c:129` | `static void net_arp_request(const unsigned char *ip)` |
+| `net_arp_resolve` | function | `net/net.c:147` | `static int net_arp_resolve(const unsigned char *ip, unsigned char *mac_out)` |
+| `net_arp_store` | function | `net/net.c:103` | `static void net_arp_store(const unsigned char *ip, const unsigned char *mac)` |
+| `net_checksum` | function | `net/net.c:78` | `static unsigned short net_checksum(const void *data, unsigned len)` |
+| `net_close` | function | `net/net.c:916` | `void net_close(int fd)` |
+| `net_cmd_dns` | function | `net/net.c:1842` | `void net_cmd_dns(const char *host)` |
+| `net_cmd_ping` | function | `net/net.c:1831` | `void net_cmd_ping(const char *ip_text)` |
+| `net_cmd_status` | function | `net/net.c:1803` | `void net_cmd_status(void)` |
+| `net_connect` | function | `net/net.c:892` | `int net_connect(const char *host, unsigned short port)` |
+| `net_dns_parse` | function | `net/net.c:230` | `static void net_dns_parse(const unsigned char *data, unsigned len)` |
+| `net_dns_resolve` | function | `net/net.c:268` | `static int net_dns_resolve(const char *host, unsigned char ip_out[4])` |
+| `net_dns_state` | struct | `net/net.c:221` | `` |
+| `net_drv_poll` | function | `net/net.c:43` | `static void net_drv_poll(void)` |
+| `net_drv_present` | function | `net/net.c:48` | `static int net_drv_present(void)` |
+| `net_drv_send` | function | `net/net.c:38` | `static int net_drv_send(const unsigned char *frame, unsigned len)` |
+| `net_fd_udp` | function | `net/net.c:1096` | `static int net_fd_udp(long fd)` |
+| `net_gather_msg` | function | `net/net.c:1450` | `static long net_gather_msg(long msg, unsigned char *kbuf, long cap)` |
+| `net_get16` | function | `net/net.c:69` | `static unsigned short net_get16(const unsigned char *p)` |
+| `net_get32` | function | `net/net.c:73` | `static unsigned int net_get32(const unsigned char *p)` |
+| `net_get_addrs` | function | `net/net.c:1825` | `void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4])` |
+| `net_icmp_rx` | function | `net/net.c:348` | `static void net_icmp_rx(const unsigned char *ip, unsigned len)` |
+| `net_init` | function | `net/net.c:1863` | `void net_init(void)` |
+| `net_ip_send` | function | `net/net.c:172` | `static int net_ip_send(const unsigned char *dip, unsigned char proto,                        cons...` |
+| `net_listen` | function | `net/net.c:927` | `int net_listen(unsigned short port)` |
+| `net_load_sockaddr` | function | `net/net.c:1185` | `static long net_load_sockaddr(long addr, long len, unsigned char ip[4], unsigned short *port)` |
+| `net_open` | function | `net/net.c:886` | `int net_open(void)` |
+| `net_parse_ip` | function | `net/net.c:1778` | `static int net_parse_ip(const char *text, unsigned char ip[4])` |
+| `net_ping` | function | `net/net.c:377` | `static int net_ping(const unsigned char ip[4])` |
+| `net_put16` | function | `net/net.c:57` | `static void net_put16(unsigned char *p, unsigned short v)` |
+| `net_put32` | function | `net/net.c:62` | `static void net_put32(unsigned char *p, unsigned int v)` |
+| `net_put_sockaddr` | function | `net/net.c:1158` | `static void net_put_sockaddr(unsigned char *sa, const unsigned char ip[4], unsigned short port)` |
+| `net_recv` | function | `net/net.c:906` | `int net_recv(int fd, char *buf, int len)` |
+| `net_recv_timeout` | function | `net/net.c:911` | `int net_recv_timeout(int fd, char *buf, int len, unsigned long timeout_ms)` |
+| `net_register_symbols` | function | `net/net.c:1855` | `void net_register_symbols(void)` |
+| `net_rx_handle_frame` | function | `net/net.c:822` | `void net_rx_handle_frame(const unsigned char *frame, unsigned len)` |
+| `net_send` | function | `net/net.c:901` | `int net_send(int fd, const char *buf, int len)` |
+| `net_send_bytes` | function | `net/net.c:1347` | `static long net_send_bytes(long fd, const unsigned char *buf, long len,                          ...` |
+| `net_sock_alloc` | function | `net/net.c:469` | `static struct net_tcp_sock *net_sock_alloc(void)` |
+| `net_sock_index` | function | `net/net.c:484` | `static int net_sock_index(const struct net_tcp_sock *s)` |
+| `net_sock_state` | function | `net/net.c:976` | `int net_sock_state(int fd)` |
+| `net_socket_revents` | function | `net/net.c:1707` | `static unsigned short net_socket_revents(long fd)` |
+| `net_store_sockaddr` | function | `net/net.c:1168` | `static long net_store_sockaddr(long addr, long lenp, const unsigned char ip[4],                  ...` |
+| `net_sys_accept` | function | `net/net.c:1329` | `long net_sys_accept(long fd, long sockaddr, long addrlen)` |
+| `net_sys_bind` | function | `net/net.c:1296` | `long net_sys_bind(long fd, long sockaddr, long addrlen)` |
+| `net_sys_close` | function | `net/net.c:1523` | `long net_sys_close(long fd)` |
+| `net_sys_connect` | function | `net/net.c:1249` | `long net_sys_connect(long fd, long sockaddr, long addrlen)` |
+| `net_sys_dns` | function | `net/net.c:1767` | `long net_sys_dns(long host)` |
+| `net_sys_fcntl` | function | `net/net.c:1643` | `long net_sys_fcntl(long fd, long cmd, long arg)` |
+| `net_sys_getpeername` | function | `net/net.c:1625` | `long net_sys_getpeername(long fd, long addr, long lenp)` |
+| `net_sys_getsockname` | function | `net/net.c:1616` | `long net_sys_getsockname(long fd, long addr, long lenp)` |
+| `net_sys_getsockopt` | function | `net/net.c:1569` | `long net_sys_getsockopt(long fd, long level, long name, long val, long lenp)` |
+| `net_sys_ioctl` | function | `net/net.c:1674` | `long net_sys_ioctl(long fd, long req, long arg)` |
+| `net_sys_is_socket` | function | `net/net.c:1102` | `int net_sys_is_socket(long fd)` |
+| `net_sys_listen` | function | `net/net.c:1318` | `long net_sys_listen(long fd, long backlog)` |
+| `net_sys_poll` | function | `net/net.c:1727` | `long net_sys_poll(long fds, long nfds, long timeout_ms)` |
+| `net_sys_recvfrom` | function | `net/net.c:1390` | `long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen)` |
+| `net_sys_sendmmsg` | function | `net/net.c:1498` | `long net_sys_sendmmsg(long fd, long vec, long vlen, long flags)` |
+| `net_sys_sendmsg` | function | `net/net.c:1470` | `long net_sys_sendmsg(long fd, long msg, long flags)` |
+| `net_sys_sendto` | function | `net/net.c:1375` | `long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen)` |
+| `net_sys_setsockopt` | function | `net/net.c:1534` | `long net_sys_setsockopt(long fd, long level, long name, long val, long len)` |
+| `net_sys_shutdown` | function | `net/net.c:1514` | `long net_sys_shutdown(long fd, long how)` |
+| `net_sys_socket` | function | `net/net.c:1222` | `long net_sys_socket(long a1, long a2, long a3)` |
+| `net_tcp_checksum` | function | `net/net.c:493` | `static unsigned short net_tcp_checksum(const unsigned char *src, const unsigned char *dst,       ...` |
+| `net_tcp_close` | function | `net/net.c:802` | `static void net_tcp_close(struct net_tcp_sock *s)` |
+| `net_tcp_connect_into` | function | `net/net.c:711` | `static int net_tcp_connect_into(struct net_tcp_sock *s, const unsigned char ip[4],               ...` |
+| `net_tcp_passive_open` | function | `net/net.c:687` | `static int net_tcp_passive_open(struct net_tcp_sock *ls,         const unsigned char peer[4], uns...` |
+| `net_tcp_recv` | function | `net/net.c:764` | `static int net_tcp_recv(struct net_tcp_sock *s, char *buf, int len)` |
+| `net_tcp_rx` | function | `net/net.c:559` | `static void net_tcp_rx(const unsigned char *ip, unsigned len)` |
+| `net_tcp_send` | function | `net/net.c:738` | `static int net_tcp_send(struct net_tcp_sock *s, const char *buf, int len)` |
+| `net_tcp_sock` | struct | `net/net.c:408` | `` |
+| `net_tcp_xmit` | function | `net/net.c:525` | `static int net_tcp_xmit(struct net_tcp_sock *s, unsigned flags,                         const uns...` |
+| `net_udp_alloc` | function | `net/net.c:1106` | `static struct net_udp_sock *net_udp_alloc(void)` |
+| `net_udp_checksum_ok` | function | `net/net.c:509` | `static int net_udp_checksum_ok(const unsigned char *src, const unsigned char *dst,               ...` |
+| `net_udp_deliver` | function | `net/net.c:1136` | `static int net_udp_deliver(const unsigned char sip[4], unsigned short sport,                     ...` |
+| `net_udp_dgram` | struct | `net/net.c:437` | `` |
+| `net_udp_ephemeral` | function | `net/net.c:1120` | `static unsigned short net_udp_ephemeral(void)` |
+| `net_udp_send` | function | `net/net.c:208` | `static int net_udp_send(const unsigned char *dip, unsigned short sport,                         u...` |
+| `net_udp_send` | function | `net/net.c:329` | `net_udp_send((const unsigned char[])` |
+| `net_udp_sock` | struct | `net/net.c:445` | `` |
+| `polling` | function | `net/net.c:959` | `* without polling (the peer's ACK arrives through the driver poll). */ int net_accept(int fd, uns...` |
+| `RTL_MIN_FRAME` | macro | `net/rtl8139.c:99` | `#define RTL_MIN_FRAME` |
+| `RTL_REG_9346CR` | macro | `net/rtl8139.c:52` | `#define RTL_REG_9346CR` |
+| `RTL_REG_CAPR` | macro | `net/rtl8139.c:50` | `#define RTL_REG_CAPR` |
+| `RTL_REG_CBR` | macro | `net/rtl8139.c:51` | `#define RTL_REG_CBR` |
+| `RTL_REG_CONFIG1` | macro | `net/rtl8139.c:53` | `#define RTL_REG_CONFIG1` |
+| `RTL_REG_CR` | macro | `net/rtl8139.c:46` | `#define RTL_REG_CR` |
+| `RTL_REG_RBSTART` | macro | `net/rtl8139.c:49` | `#define RTL_REG_RBSTART` |
+| `RTL_REG_TSAD0` | macro | `net/rtl8139.c:48` | `#define RTL_REG_TSAD0` |
+| `RTL_REG_TSD0` | macro | `net/rtl8139.c:47` | `#define RTL_REG_TSD0` |
+| `RTL_TX_YIELD_EVERY` | macro | `net/rtl8139.c:166` | `#define RTL_TX_YIELD_EVERY` |
+| `deleted` | function | `net/rtl8139.c:79` | `* been deleted (a second base/per-ms pair beside ktime's is a second  * clock, and drivers must n...` |
+| `inl_port` | function | `net/rtl8139.c:33` | `static unsigned int inl_port(unsigned short port)` |
+| `outl_port` | function | `net/rtl8139.c:29` | `static void outl_port(unsigned short port, unsigned int val)` |
+| `rtl_counters` | function | `net/rtl8139.c:214` | `void rtl_counters(unsigned int *tx_frames, unsigned int *rx_frames)` |
 | `rtl_find` | function | `net/rtl8139.c:58` | `static unsigned short rtl_find(void)` |
 | `rtl_get_mac` | function | `net/rtl8139.c:205` | `void rtl_get_mac(unsigned char out[NET_ETH_ALEN])` |
 | `rtl_init` | function | `net/rtl8139.c:120` | `void rtl_init(void)` |
@@ -341,160 +496,5 @@ Previous: [SYMBOLS_p11.md](SYMBOLS_p11.md)
 | `lz_next_mb` | function | `progs/asm/lzss.s:447` | `` |
 | `lz_out_literal` | function | `progs/asm/lzss.s:251` | `` |
 | `lz_out_pair` | function | `progs/asm/lzss.s:321` | `` |
-| `lz_out_put` | function | `progs/asm/lzss.s:79` | `` |
-| `lz_putbit0` | function | `progs/asm/lzss.s:174` | `` |
-| `lz_putbit1` | function | `progs/asm/lzss.s:116` | `` |
-| `lz_read_all` | function | `progs/asm/lzss.s:1935` | `` |
-| `lz_src` | function | `progs/asm/lzss.s:7` | `` |
-| `lz_srclen` | function | `progs/asm/lzss.s:11` | `` |
-| `lz_srcpos` | function | `progs/asm/lzss.s:15` | `` |
-| `lz_win` | function | `progs/asm/lzss.s:3` | `` |
-| `lz_write_all` | function | `progs/asm/lzss.s:2150` | `` |
-| `main` | function | `progs/asm/lzss.s:3178` | `` |
-| `_start` | function | `progs/asm/mtop.s:4781` | `` |
-| `disk_f` | function | `progs/asm/mtop.s:39` | `` |
-| `disk_path` | function | `progs/asm/mtop.s:43` | `` |
-| `emit` | function | `progs/asm/mtop.s:206` | `` |
-| `h_cpu` | function | `progs/asm/mtop.s:3` | `` |
-| `h_fill` | function | `progs/asm/mtop.s:11` | `` |
-| `h_mem` | function | `progs/asm/mtop.s:7` | `` |
-| `have_prev` | function | `progs/asm/mtop.s:35` | `` |
-| `last_dns` | function | `progs/asm/mtop.s:15` | `` |
-| `last_dns_ms` | function | `progs/asm/mtop.s:19` | `` |
-| `last_sock` | function | `progs/asm/mtop.s:23` | `` |
-| `main` | function | `progs/asm/mtop.s:3831` | `` |
-| `mtop_atoi` | function | `progs/asm/mtop.s:443` | `` |
-| `mtop_bar` | function | `progs/asm/mtop.s:887` | `` |
-| `mtop_clear` | function | `progs/asm/mtop.s:401` | `` |
-| `mtop_clear_ansi` | function | `progs/asm/mtop.s:317` | `` |
-| `mtop_cpu` | function | `progs/asm/mtop.s:1556` | `` |
-| `mtop_disk_open` | function | `progs/asm/mtop.s:1842` | `` |
-| `mtop_disk_read` | function | `progs/asm/mtop.s:1966` | `` |
-| `mtop_frame` | function | `progs/asm/mtop.s:2275` | `` |
-| `mtop_hist_max` | function | `progs/asm/mtop.s:1038` | `` |
-| `mtop_hist_push` | function | `progs/asm/mtop.s:1106` | `` |
-| `mtop_key` | function | `progs/asm/mtop.s:137` | `` |
-| `mtop_mem` | function | `progs/asm/mtop.s:1452` | `` |
-| `mtop_minfo` | function | `progs/asm/mtop.s:165` | `` |
-| `mtop_net_probe` | function | `progs/asm/mtop.s:2128` | `` |
-| `mtop_put2` | function | `progs/asm/mtop.s:725` | `` |
-| `mtop_put_kb` | function | `progs/asm/mtop.s:765` | `` |
-| `mtop_putu` | function | `progs/asm/mtop.s:569` | `` |
-| `mtop_quit_key` | function | `progs/asm/mtop.s:241` | `` |
-| `mtop_rtc` | function | `progs/asm/mtop.s:106` | `` |
-| `mtop_spark` | function | `progs/asm/mtop.s:1201` | `` |
-| `mtop_time` | function | `progs/asm/mtop.s:78` | `` |
-| `prev_idle` | function | `progs/asm/mtop.s:31` | `` |
-| `prev_total` | function | `progs/asm/mtop.s:27` | `` |
-| `sc3` | function | `progs/asm/mtop.s:47` | `` |
-| `_start` | function | `progs/asm/sign.s:14926` | `` |
-| `fe_add` | function | `progs/asm/sign.s:4837` | `` |
-| `fe_cmov` | function | `progs/asm/sign.s:4505` | `` |
-| `fe_copy` | function | `progs/asm/sign.s:4387` | `` |
-| `fe_curved` | function | `progs/asm/sign.s:6586` | `` |
-| `fe_foldadd` | function | `progs/asm/sign.s:5426` | `` |
-| `fe_frombytes` | function | `progs/asm/sign.s:6284` | `` |
-| `fe_ge` | function | `progs/asm/sign.s:4589` | `` |
-| `fe_inv` | function | `progs/asm/sign.s:6135` | `` |
-| `fe_mul` | function | `progs/asm/sign.s:5481` | `` |
-| `fe_off` | function | `progs/asm/sign.s:6760` | `` |
-| `fe_one` | function | `progs/asm/sign.s:4476` | `` |
-| `fe_rawsub` | function | `progs/asm/sign.s:4713` | `` |
-| `fe_rowadd` | function | `progs/asm/sign.s:5297` | `` |
-| `fe_sq` | function | `progs/asm/sign.s:6109` | `` |
-| `fe_sub` | function | `progs/asm/sign.s:5031` | `` |
-| `fe_tobytes` | function | `progs/asm/sign.s:6432` | `` |
-| `fe_zero` | function | `progs/asm/sign.s:4435` | `` |
-| `ge_add` | function | `progs/asm/sign.s:6864` | `` |
-| `ge_cmov` | function | `progs/asm/sign.s:6780` | `` |
-| `ge_copy` | function | `progs/asm/sign.s:6712` | `` |
-| `ge_double` | function | `progs/asm/sign.s:7325` | `` |
-| `ge_scalarmult` | function | `progs/asm/sign.s:7701` | `` |
-| `main` | function | `progs/asm/sign.s:14647` | `` |
-| `sc_mod_l` | function | `progs/asm/sign.s:7916` | `` |
-| `sc_mul_add` | function | `progs/asm/sign.s:8461` | `` |
-| `sign_add3` | function | `progs/asm/sign.s:1218` | `` |
-| `sign_append` | function | `progs/asm/sign.s:12154` | `` |
-| `sign_ax_hex` | function | `progs/asm/sign.s:47` | `` |
-| `sign_ay_hex` | function | `progs/asm/sign.s:51` | `` |
-| `sign_be32` | function | `progs/asm/sign.s:1292` | `` |
-| `sign_block` | function | `progs/asm/sign.s:1394` | `` |
-| `sign_borrow2` | function | `progs/asm/sign.s:1158` | `` |
-| `sign_buf` | function | `progs/asm/sign.s:79` | `` |
-| `sign_bx_hex` | function | `progs/asm/sign.s:39` | `` |
-| `sign_by_hex` | function | `progs/asm/sign.s:43` | `` |
-| `sign_byte` | function | `progs/asm/sign.s:325` | `` |
-| `sign_carry2` | function | `progs/asm/sign.s:1099` | `` |
-| `sign_copy` | function | `progs/asm/sign.s:363` | `` |
-| `sign_digest` | function | `progs/asm/sign.s:9485` | `` |
-| `sign_digest_of` | function | `progs/asm/sign.s:11374` | `` |
-| `sign_feed32` | function | `progs/asm/sign.s:3871` | `` |
-| `sign_file` | function | `progs/asm/sign.s:13433` | `` |
-| `sign_ga` | function | `progs/asm/sign.s:107` | `` |
-| `sign_gb` | function | `progs/asm/sign.s:103` | `` |
-| `sign_h` | function | `progs/asm/sign.s:71` | `` |
-| `sign_hexout` | function | `progs/asm/sign.s:688` | `` |
-| `sign_hexval` | function | `progs/asm/sign.s:111` | `` |
-| `sign_k` | function | `progs/asm/sign.s:67` | `` |
-| `sign_k0` | function | `progs/asm/sign.s:3` | `` |
-| `sign_k1` | function | `progs/asm/sign.s:7` | `` |
-| `sign_k2` | function | `progs/asm/sign.s:11` | `` |
-| `sign_k3` | function | `progs/asm/sign.s:15` | `` |
-| `sign_k4` | function | `progs/asm/sign.s:19` | `` |
-| `sign_k5` | function | `progs/asm/sign.s:23` | `` |
-| `sign_k6` | function | `progs/asm/sign.s:27` | `` |
-| `sign_k7` | function | `progs/asm/sign.s:31` | `` |
-| `sign_key_init` | function | `progs/asm/sign.s:3962` | `` |
-| `sign_l8` | function | `progs/asm/sign.s:99` | `` |
-| `sign_le16` | function | `progs/asm/sign.s:444` | `` |
-| `sign_le32` | function | `progs/asm/sign.s:494` | `` |
-| `sign_nhi` | function | `progs/asm/sign.s:91` | `` |
-| `sign_nlo` | function | `progs/asm/sign.s:87` | `` |
-| `sign_note_name` | function | `progs/asm/sign.s:59` | `` |
-| `sign_note_span` | function | `progs/asm/sign.s:11061` | `` |
-| `sign_offok` | function | `progs/asm/sign.s:866` | `` |
-| `sign_patch_notes` | function | `progs/asm/sign.s:11834` | `` |
-| `sign_points_init` | function | `progs/asm/sign.s:9084` | `` |
-| `sign_pub_hex` | function | `progs/asm/sign.s:55` | `` |
-| `sign_put32` | function | `progs/asm/sign.s:596` | `` |
-| `sign_q4` | function | `progs/asm/sign.s:95` | `` |
-| `sign_read` | function | `progs/asm/sign.s:10733` | `` |
-| `sign_rev32` | function | `progs/asm/sign.s:9013` | `` |
-| `sign_rotr` | function | `progs/asm/sign.s:927` | `` |
-| `sign_section_name` | function | `progs/asm/sign.s:63` | `` |
-| `sign_seed_hex` | function | `progs/asm/sign.s:35` | `` |
-| `sign_selftest` | function | `progs/asm/sign.s:14501` | `` |
-| `sign_sha_final` | function | `progs/asm/sign.s:3477` | `` |
-| `sign_sha_init` | function | `progs/asm/sign.s:3105` | `` |
-| `sign_sha_update` | function | `progs/asm/sign.s:3287` | `` |
-| `sign_strlen` | function | `progs/asm/sign.s:405` | `` |
-| `sign_unhex` | function | `progs/asm/sign.s:232` | `` |
-| `sign_used` | function | `progs/asm/sign.s:83` | `` |
-| `sign_w` | function | `progs/asm/sign.s:75` | `` |
-| `sign_write` | function | `progs/asm/sign.s:10972` | `` |
-| `_start` | function | `progs/asm/w1.s:37` | `` |
-| `main` | function | `progs/asm/w1.s:3` | `` |
-| `DMAP_BRUSH_COUNT` | macro | `progs/doomedit/doomedit.c:230` | `#define DMAP_BRUSH_COUNT` |
-| `DMAP_CANVAS_W` | macro | `progs/doomedit/doomedit.c:61` | `#define DMAP_CANVAS_W` |
-| `DMAP_CEIL_FLAT` | macro | `progs/doomedit/doomedit.c:97` | `#define DMAP_CEIL_FLAT` |
-| `DMAP_CEIL_H` | macro | `progs/doomedit/doomedit.c:100` | `#define DMAP_CEIL_H` |
-| `DMAP_CELL_PX` | macro | `progs/doomedit/doomedit.c:60` | `#define DMAP_CELL_PX` |
-| `DMAP_DARK_LIGHT` | macro | `progs/doomedit/doomedit.c:103` | `#define DMAP_DARK_LIGHT` |
-| `DMAP_DARK_MID` | macro | `progs/doomedit/doomedit.c:92` | `#define DMAP_DARK_MID` |
-| `DMAP_DEF_H` | macro | `progs/doomedit/doomedit.c:58` | `#define DMAP_DEF_H` |
-| `DMAP_DEF_W` | macro | `progs/doomedit/doomedit.c:57` | `#define DMAP_DEF_W` |
-| `DMAP_DOOR_CEIL` | macro | `progs/doomedit/doomedit.c:101` | `#define DMAP_DOOR_CEIL` |
-| `DMAP_DOOR_LIGHT` | macro | `progs/doomedit/doomedit.c:104` | `#define DMAP_DOOR_LIGHT` |
-| `DMAP_DOOR_SPECIAL` | macro | `progs/doomedit/doomedit.c:85` | `#define DMAP_DOOR_SPECIAL` |
-| `DMAP_DOOR_UPPER` | macro | `progs/doomedit/doomedit.c:91` | `#define DMAP_DOOR_UPPER` |
-| `DMAP_EXIT_MID` | macro | `progs/doomedit/doomedit.c:90` | `#define DMAP_EXIT_MID` |
-| `DMAP_EXIT_SPECIAL` | macro | `progs/doomedit/doomedit.c:84` | `#define DMAP_EXIT_SPECIAL` |
-| `DMAP_FLAG_BLOCKING` | macro | `progs/doomedit/doomedit.c:86` | `#define DMAP_FLAG_BLOCKING` |
-| `DMAP_FLAG_TWOSIDED` | macro | `progs/doomedit/doomedit.c:87` | `#define DMAP_FLAG_TWOSIDED` |
-| `DMAP_FLOOR_FLAT` | macro | `progs/doomedit/doomedit.c:95` | `#define DMAP_FLOOR_FLAT` |
-| `DMAP_FLOOR_H` | macro | `progs/doomedit/doomedit.c:98` | `#define DMAP_FLOOR_H` |
-| `DMAP_FNAME_MAX` | macro | `progs/doomedit/doomedit.c:67` | `#define DMAP_FNAME_MAX` |
-| `DMAP_FOV_PLANE` | macro | `progs/doomedit/doomedit.c:78` | `#define DMAP_FOV_PLANE` |
-| `DMAP_FRAME_MS` | macro | `progs/doomedit/doomedit.c:75` | `#define DMAP_FRAME_MS` |
 
 Next: [SYMBOLS_p13.md](SYMBOLS_p13.md)

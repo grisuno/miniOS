@@ -4,7 +4,7 @@
 
 ## Architecture Overview
 
-16 components stacked in 5 dependency tiers (weighted Eades-Lin-Smyth ordering: arrows point from dependent to dependency, top to bottom). Labels are import counts, thick arrows the top quartile; 6 transitively implied edges are omitted. Dashed red arrows are upward dependencies: the smallest set of imports that closes every cycle and breaks the layering. Cyan components hold entry points. Interactive version: `readmenator-apidocs/index.html#/flows`.
+17 components stacked in 5 dependency tiers (weighted Eades-Lin-Smyth ordering: arrows point from dependent to dependency, top to bottom). Labels are import counts, thick arrows the top quartile; 6 transitively implied edges are omitted. Dashed red arrows are upward dependencies: the smallest set of imports that closes every cycle and breaks the layering. Cyan components hold entry points. Interactive version: `readmenator-apidocs/index.html#/flows`.
 
 Upward dependencies to fix first: `progs/doomgeneric: p_spec` -> `progs/doomgeneric: d_englsh` (63 imports); `progs/doomgeneric: net_defs` -> `progs/doomgeneric: d_englsh` (12 imports); `net` -> `headers: kernel` (5 imports); `headers: kernel` -> `headers: vga_fb` (3 imports); `progs/src` -> `progs/doomgeneric: d_englsh` (3 imports); `tools: lxabi` -> `progs/doomgeneric: d_englsh` (2 imports); `progs/doomgeneric: net_defs` -> `progs/doomgeneric: p_spec` (2 imports); `progs/src` -> `headers: kernel` (1 imports); `progs/src` -> `progs/doomgeneric: p_spec` (1 imports); `tools: lxabi` -> `headers: kernel` (1 imports)
 
@@ -23,17 +23,18 @@ flowchart TB
         n_d_fs["fs<br/>2 files, 35 symbols<br/>Core / utility"]:::default
         n_d_arch["arch<br/>2 files, 10 symbols<br/>Core / utility"]:::default
         n_d__root_["(root)<br/>1 files, 2 symbols<br/>Core / utility"]:::default
-        n_c8["tools: doom_pwad<br/>1 files, 25 symbols<br/>Core / utility"]:::default
+        n_c9["tools: doom_pwad<br/>1 files, 25 symbols<br/>Core / utility"]:::default
     end
     subgraph lane_1["Tier 2"]
         direction LR
         n_c3["progs/doomgeneric: p_spec<br/>67 files, 1027 symbols<br/>Core / utility"]:::cycle
-        n_c0["headers: kernel<br/>118 files, 4059 symbols<br/>Core / utility"]:::cycle
+        n_c0["headers: kernel<br/>112 files, 3945 symbols<br/>Core / utility"]:::cycle
     end
     subgraph lane_2["Tier 3"]
         direction LR
         n_c7["progs/doomgeneric: net_defs<br/>13 files, 140 symbols<br/>Core / utility"]:::cycle
         n_c6["net<br/>13 files, 605 symbols<br/>Core / utility"]:::cycle
+        n_c8["headers: minifs<br/>10 files, 277 symbols<br/>Core / utility"]:::default
     end
     subgraph lane_3["Tier 4"]
         direction LR
@@ -43,7 +44,8 @@ flowchart TB
         direction LR
         n_c2["progs/src<br/>62 files, 2425 symbols<br/>Core / utility"]:::cycle
     end
-    n_c0 ==>|"5"| n_c6
+    n_c0 -->|"5"| n_c6
+    n_c0 ==>|"14"| n_c8
     n_c1 ==>|"77"| n_c3
     n_c3 -->|"4"| n_c7
     n_c4 -->|"4"| n_c2
@@ -60,7 +62,7 @@ flowchart TB
     n_c0 <-.-|"5 upward"| n_c6
     n_c1 <-.-|"12 upward"| n_c7
     n_c3 <-.-|"2 upward"| n_c7
-    linkStyle 7,8,9,10,11,12,13,14,15,16 stroke:#f87171,stroke-width:2px;
+    linkStyle 8,9,10,11,12,13,14,15,16,17 stroke:#f87171,stroke-width:2px;
     n_c1 ~~~ n_c3
     n_c3 ~~~ n_c7
     n_c7 ~~~ n_c4

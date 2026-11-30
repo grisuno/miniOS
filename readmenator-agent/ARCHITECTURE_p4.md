@@ -27,6 +27,7 @@ Previous: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)
 - `fs/ramdisk.c` -> kernel.h, miniz.h
 - `fs/vfs.c` -> kernel.h
 - `fs/zip.c` -> kernel.h, miniz.h
+- `headers/acpi.h` -> stddef.h, stdint.h
 - `headers/arena.h` -> stddef.h
 - `headers/batch.h` -> stdint.h
 - `headers/desktop_icons.h` -> stdint.h
@@ -44,6 +45,7 @@ Previous: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)
 - `headers/vga_fb.h` -> stdint.h
 - `kernel.c` -> kernel.h
 - `kernel/abi.c` -> kernel.h
+- `kernel/acpi_hw.c` -> kernel.h
 - `kernel/clip.c` -> kernel.h
 - `kernel/console.c` -> kernel.h, stb/stb_api.h, xxhash.h
 - `kernel/console_in.c` -> kernel.h
@@ -215,6 +217,7 @@ Previous: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)
 - `smp.c` -> kernel.h
 - `tests/stubs/kernel.h` -> stdarg.h, stdint.h, stdio.h, stdlib.h
 - `tests/test_abi.c` -> stdio.h
+- `tests/test_acpi.c` -> stdio.h
 - `tests/test_arena.c` -> stdio.h
 - `tests/test_batch.c` -> stdio.h
 - `tests/test_blur.c` -> stdio.h

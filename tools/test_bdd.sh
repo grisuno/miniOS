@@ -68,7 +68,8 @@ scenario() {
         -drive "file=$IMAGE,format=raw,if=ide" -m "$MEM" \
         -nic user,model=rtl8139 \
         -display none -serial stdio -no-reboot $SCENARIO_QEMU_ARGS > "$LOG" 2>&1
-    if [ $? -eq 124 ]; then
+    LAST_RC=$?
+    if [ "$LAST_RC" -eq 124 ]; then
         echo "    NOTE: timed out (guest did not power off)"
     fi
 }
@@ -168,6 +169,27 @@ expect_count() {
 }
 
 # refute <marker>: the marker must NOT appear (suppressed hostile content).
+# expect_exited: the last scenario's QEMU left on its own (guest power
+# off or a reset under -no-reboot), not through the harness timeout. This
+# is what proves a power-off or reboot path really reached the platform.
+expect_exited() {
+    if [ "$SKIP" = "1" ]; then return 0; fi
+    if [ "${LAST_RC:-124}" -ne 124 ]; then
+        echo "    PASS  guest exited (rc=$LAST_RC)"
+        PASS=$((PASS + 1))
+    else
+        echo "    FAIL  guest exited (harness timeout)"
+        FAIL=$((FAIL + 1))
+        FAILED_NAMES="$FAILED_NAMES [$SCENARIO: guest exited]"
+        if [ "$FAIL_FAST" = "1" ]; then
+            echo ""
+            echo "=== summary: $PASS passed, $FAIL failed (stopped at first failure) ==="
+            [ "$KEEP_LOG" = "1" ] || rm -f "$LOG"
+            exit 1
+        fi
+    fi
+}
+
 refute() {
     if [ "$SKIP" = "1" ]; then return 0; fi
     local what="$1"
@@ -271,6 +293,69 @@ expect "smp: 2 CPU(s)"
 expect "kstack: ok"
 refute "burn: FAIL"
 refute "OVERFLOW"
+
+scenario "acpi builtin reports MADT FADT DSDT and S5" "acpi
+poweroff"
+expect "acpi: rev 0 oem BOCHS"
+expect "via bios"
+expect "acpi: tables FACP APIC"
+expect "DSDT"
+expect "madt=1 lapic=0xfee00000 cpus=1 offline=0 ioapics=1"
+expect "ioapic id=0 addr=0xfec00000 gsi=0"
+expect "iso irq0->gsi2"
+expect "pm1a_cnt=0x604"
+expect "acpi: s5 slp_typa=0 slp_typb=0"
+expect "acpi: S5 via PM1a 0x604"
+refute "poweroff: legacy"
+expect_exited
+
+SCENARIO_QEMU_ARGS="-smp 4" scenario "acpi MADT starts 4 CPUs by APIC id one at a time" "smp
+poweroff"
+expect "SMP: MADT lists 4 CPUs, 3 APs started by APIC id, 0 skipped"
+expect "SMP: Brought up 4 CPUs"
+expect "cpu1 lapic=1 AP"
+expect "cpu3 lapic=3 AP"
+expect "bad_gs=0"
+refute "did not answer"
+
+SCENARIO_QEMU_ARGS="-smp 12" scenario "acpi MADT caps bring-up at MAX_CPUS" "smp
+poweroff"
+expect "SMP: MADT lists 12 CPUs, 7 APs started by APIC id, 4 skipped"
+expect "SMP: Brought up 8 CPUs"
+expect "smp: 8 CPU(s)"
+expect "cpu7 lapic=7 AP"
+refute "did not answer"
+refute "beyond MAX_CPUS"
+
+MEM=2G scenario "acpi tables above 1 GB are read through a device window" "acpi
+poweroff"
+expect "root RSDT@0x7ffe"
+expect "madt=1 lapic=0xfee00000"
+expect "acpi: S5 via PM1a 0x604"
+expect_exited
+
+SCENARIO_QEMU_ARGS="-machine acpi=off -smp 2" scenario "acpi absent keeps legacy SMP and poweroff" "acpi
+smp
+poweroff" 40
+expect "acpi: no RSDP found, legacy platform defaults"
+expect "acpi: absent (no valid RSDP)"
+expect "SMP: Brought up 2 CPUs"
+expect "smp: 2 CPU(s)"
+expect "poweroff: legacy QEMU PM port 0x604"
+refute "MADT lists"
+
+SCENARIO_QEMU_ARGS="-machine q35,smm=off" scenario "acpi reboot resets through the FADT reset register" "acpi
+reboot" 60
+expect "acpi: reset io 0xcf9"
+expect "rebooting"
+expect "acpi: reset via io 0xcf9"
+refute "reboot: legacy reset chain"
+expect_exited
+
+scenario "acpi reboot falls back to the legacy chain without a reset register" "reboot" 60
+expect "rebooting"
+expect "reboot: legacy reset chain"
+expect_exited
 
 scenario_smp "mthreads producer-consumer passes on both CPUs" "run thdemo
 poweroff"
@@ -1153,6 +1238,11 @@ scenario_uefi "uefi Phase2b boots the kernel to a shell prompt"
 expect "MiniOS Kernel"
 expect "kernel: physical base 0x100000"
 expect "miniOS> "
+
+scenario_uefi "uefi acpi handoff carries the RSDP from the configuration table"
+expect "uefi: ACPI RSDP found"
+expect "acpi: rev 2 oem BOCHS"
+expect "via uefi"
 
 scenario "append redirect adds instead of truncating" "cp src/fib.c log.txt
 cat src/fib.c >> log.txt

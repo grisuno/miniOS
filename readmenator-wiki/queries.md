@@ -4,7 +4,7 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 ## Suggested
 
-### Q: What does string.c depend on, and what depends on it? (91 connections)
+### Q: What does string.c depend on, and what depends on it? (92 connections)
 
 - Status: unanswered
 
@@ -16,11 +16,11 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 - Status: unanswered
 
-### Q: How are the 146 files in 'headers: kernel' related to each other?
+### Q: How are the 140 files in 'headers: kernel' related to each other?
 
 - Status: unanswered
 
-### Q: Why are qga.h and d_englsh.h connected through 9 hops across 3 communities?
+### Q: Why are qga.h and d_englsh.h connected through 9 hops across 4 communities?
 
 - Status: unanswered
 

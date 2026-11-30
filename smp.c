@@ -5,6 +5,7 @@
 #include "ap_stub.h"
 #include "arch/x86/msr.h"
 #include "arch/x86/cpu_setup.h"
+#include "acpi_hw.h"
 
 /* SMP application-processor bring-up.
  *
@@ -51,6 +52,16 @@
 #define LAPIC_ICR_NMI     0x400u    /* delivery mode 4: NMI, vector ignored (bits 10:8) */
 /* Polls of the ICR delivery-status bit before a send proceeds anyway. */
 #define LAPIC_ICR_IDLE_SPINS 100000u
+#define LAPIC_ICR_DEST_SHIFT 24u
+#define LAPIC_XAPIC_MAX_ID   0xFEu
+
+/** Docstring: Targeted AP bring-up budgets (Intel SDM INIT-SIPI-SIPI:
+ * 10 ms after INIT, 200 us after each SIPI, rounded up to the ktime_ms
+ * granularity) and how long the BSP waits for one AP to leave the shared
+ * stub stack before it gives up on the remaining APs. */
+#define SMP_INIT_DELAY_MS    10ul
+#define SMP_SIPI_DELAY_MS    1ul
+#define SMP_AP_WAIT_MS       200ul
 
 #define SIPI_VECTOR       (AP_STUB_ADDR >> 12)
 
@@ -72,6 +83,14 @@
 #define LAPIC_PD_IDX      ((LAPIC_BASE / 0x200000u) % 512u)   /* = 503 */
 
 static volatile unsigned ap_count;
+/** Docstring: Set by an AP once it runs on its own idle stack. Every AP
+ * enters through the same stub stack at a fixed low address, so the BSP
+ * starts the next AP only after this flag proves the previous one left. */
+static volatile unsigned smp_ap_stub_free;
+/** Docstring: APs that woke with no free cpus[] slot (more CPUs than
+ * MAX_CPUS answered a broadcast SIPI); they park without touching
+ * per-CPU state. */
+static volatile unsigned smp_ap_overflow;
 spinlock_t smp_lock = SPINLOCK_INIT;
 volatile unsigned smp_dbg_svr;
 volatile unsigned smp_dbg_lvt;
@@ -234,7 +253,16 @@ void smp_ap_entry(void) {
      * kstack canary). AP liveness is already observable through
      * ap_count and the "SMP: Brought up N CPUs" banner. */
     unsigned id = lapic_read(LAPIC_ID_OFF) >> 24;
-    int cpu = __sync_fetch_and_add(&ap_count, 1) + 1;
+    unsigned slot;
+    int cpu;
+    do {
+        slot = ap_count;
+        if (slot + 1u >= MAX_CPUS) {
+            __sync_fetch_and_add(&smp_ap_overflow, 1u);
+            for (;;) __asm__ volatile("cli; hlt");
+        }
+    } while (!__sync_bool_compare_and_swap(&ap_count, slot, slot + 1u));
+    cpu = (int)slot + 1;
 
     /* Initialize per-CPU cpu_t */
     cpus[cpu].self = &cpus[cpu];
@@ -330,15 +358,97 @@ void smp_ap_entry(void) {
      * it.  Move off the 2 KB stub stack first: the loop and the IPI
      * ISRs it services need real depth. */
     cpus[cpu].idle = 1;
-    __asm__ volatile("movq %0, %%rsp" ::
-                        "r"(&ap_idle_kstack[cpu][8192]) :);
+    __asm__ volatile("movq %1, %%rsp\n\tmovl $1, %0"
+                     : "=m"(smp_ap_stub_free)
+                     : "r"(&ap_idle_kstack[cpu][8192])
+                     : "memory");
     smp_ap_idle_loop();
     for (;;) {
         __asm__ volatile("sti; hlt; cli");
     }
 }
 
+/** Docstring: Wait for the ICR delivery-status bit to clear, bounded. */
+static void lapic_icr_wait(void) {
+    unsigned spins = 0;
+    while ((lapic_read(LAPIC_ICR_LO) & LAPIC_ICR_BUSY) && spins < LAPIC_ICR_IDLE_SPINS) {
+        __asm__ volatile("pause");
+        spins++;
+    }
+}
+
+/** Docstring: Send one IPI to a single xAPIC destination. */
+static void lapic_send_to(unsigned apic_id, unsigned icr_lo) {
+    lapic_icr_wait();
+    lapic_write(LAPIC_ICR_HI, apic_id << LAPIC_ICR_DEST_SHIFT);
+    lapic_write(LAPIC_ICR_LO, icr_lo);
+    lapic_icr_wait();
+}
+
+/** Docstring: Spin for `ms` milliseconds of ktime (PIT is live by now). */
+static void smp_wait_ms(unsigned long ms) {
+    unsigned long end = ktime_ms() + ms;
+    while ((long)(ktime_ms() - end) < 0) __asm__ volatile("pause");
+}
+
+/** Docstring: Start one AP by APIC id with INIT-SIPI-SIPI and wait until it
+ * has left the shared stub stack. Returns 1 when it did. */
+static int smp_start_ap(unsigned apic_id) {
+    unsigned long end;
+    unsigned sipi = LAPIC_ICR_SIPI | LAPIC_ICR_LEVEL | SIPI_VECTOR;
+    smp_ap_stub_free = 0;
+    __asm__ volatile("mfence" ::: "memory");
+    lapic_send_to(apic_id, LAPIC_ICR_INIT | LAPIC_ICR_LEVEL);
+    smp_wait_ms(SMP_INIT_DELAY_MS);
+    lapic_send_to(apic_id, sipi);
+    smp_wait_ms(SMP_SIPI_DELAY_MS);
+    lapic_send_to(apic_id, sipi);
+    end = ktime_ms() + SMP_AP_WAIT_MS;
+    while ((long)(ktime_ms() - end) < 0) {
+        if (smp_ap_stub_free) return 1;
+        __asm__ volatile("pause");
+    }
+    return smp_ap_stub_free != 0;
+}
+
+/** Docstring: MADT-driven bring-up: one targeted INIT-SIPI-SIPI per enabled
+ * processor, strictly one at a time (the stub stack is shared), skipping
+ * the BSP, ids an xAPIC cannot address, and anything past MAX_CPUS. The
+ * first AP that does not answer stops the walk, because a late riser would
+ * otherwise share the stub stack with the next one. */
+static void smp_start_from_madt(const acpi_info_t *a) {
+    unsigned bsp_id = lapic_read(LAPIC_ID_OFF) >> LAPIC_ICR_DEST_SHIFT;
+    unsigned i;
+    unsigned started = 0;
+    unsigned skipped = 0;
+    for (i = 0; i < a->cpu_count; i++) {
+        unsigned id = a->cpus[i].apic_id;
+        if (id == bsp_id) continue;
+        if (id > LAPIC_XAPIC_MAX_ID || ap_count + 1u >= MAX_CPUS) {
+            skipped++;
+            continue;
+        }
+        if (!smp_start_ap(id)) {
+            kprintf("SMP: AP apic=%u did not answer, bring-up stopped\n", id);
+            break;
+        }
+        started++;
+    }
+    kprintf("SMP: MADT lists %u CPUs, %u APs started by APIC id, %u skipped\n",
+            a->cpu_count, started, skipped);
+}
+
 void smp_init(void) {
+    const acpi_info_t *acpi = acpi_platform();
+    unsigned t0;
+    unsigned t;
+    unsigned sipi_val;
+    unsigned expected = 1u;
+    if (acpi && acpi->have_madt && acpi->lapic_addr != LAPIC_BASE) {
+        kprintf("SMP: MADT LAPIC at 0x%lx, not 0x%x; staying on 1 CPU\n",
+                (unsigned long)acpi->lapic_addr, LAPIC_BASE);
+        return;
+    }
     if (!map_lapic()) return;
     lapic_write(LAPIC_SVR_OFF, lapic_read(LAPIC_SVR_OFF) | LAPIC_SVR_ENABLE);
     lapic_calibrate();
@@ -355,16 +465,20 @@ void smp_init(void) {
     *(unsigned long *)(unsigned long)(AP_STUB_ADDR + ap_patch_off)
         = (unsigned long)smp_ap_entry;
 
+    if (acpi && acpi->have_madt) {
+        smp_start_from_madt(acpi);
+        goto report;
+    }
+
     /* INIT-SIPI-SIPI per Intel MP spec.
      * INIT (edge-triggered): resets APs to wait-for-SIPI state.
      * QEMU 11 drops level-triggered INIT (delivery status never clears),
      * so edge-triggered is used.  Two SIPIs deliver the startup vector. */
     lapic_write(LAPIC_ICR_HI, 0);
     lapic_write(LAPIC_ICR_LO, LAPIC_ICR_ALL_EXC | LAPIC_ICR_INIT);
-    unsigned t0;
     for (t0 = 0; t0 < 100000u; t0++) __asm__ volatile("pause");
 
-    unsigned sipi_val = LAPIC_ICR_SIPI | SIPI_VECTOR | LAPIC_ICR_ALL_EXC;
+    sipi_val = LAPIC_ICR_SIPI | SIPI_VECTOR | LAPIC_ICR_ALL_EXC;
     lapic_write(LAPIC_ICR_HI, 0);
     lapic_write(LAPIC_ICR_LO, sipi_val);
     ap_delay();
@@ -372,13 +486,14 @@ void smp_init(void) {
     lapic_write(LAPIC_ICR_LO, sipi_val);
     ap_delay();
 
-    unsigned expected = 1u;
-    unsigned t;
     for (t = 0; t < 500000u; t++) {
         if (ap_count >= expected) break;
         __asm__ volatile("pause");
     }
 
+report:
+    if (smp_ap_overflow)
+        kprintf("SMP: %u APs beyond MAX_CPUS parked\n", (unsigned)smp_ap_overflow);
     if (ap_count)
         kprintf("SMP: Brought up %u CPUs\n", (unsigned)ap_count + 1u);
     else

@@ -5,17 +5,17 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | Concept | Files | Mentions | Top Files |
 |---------|-------|----------|-----------|
 | `progs` | 319 | 335 | `headers/vga_fb.h`, `headers/vga_fx.h`, `progs/asm/aes.s`, `progs/asm/cp.s`, `progs/asm/cvmfmt.s` |
+| `free` | 242 | 525 | `drivers/sb16.c`, `drivers/usbhid.c`, `drivers/xhci.c`, `fs/minifs.c`, `fs/pcache.c` |
 | `any` | 242 | 478 | `arch/x86/boot/stage2.S`, `drivers/usbhid.c`, `drivers/xhci.c`, `fs/ext4.c`, `fs/kfile.c` |
-| `free` | 241 | 524 | `drivers/sb16.c`, `drivers/usbhid.c`, `drivers/xhci.c`, `fs/minifs.c`, `fs/pcache.c` |
 | `without` | 234 | 465 | `arch/x86/ctx_sw.S`, `drivers/ahci.c`, `drivers/usbblk.c`, `drivers/usbhid.c`, `drivers/xhci.c` |
 | `can` | 222 | 283 | `arch/x86/boot/stage2.S`, `drivers/ahci.c`, `drivers/sb16.c`, `drivers/usbhid.c`, `drivers/xhci.c` |
 | `program` | 221 | 447 | `drivers/pcm2.c`, `drivers/usbblk.c`, `drivers/usbhid.c`, `drivers/xhci.c`, `headers/drivers/pci.h` |
-| `under` | 217 | 242 | `drivers/pcm2.c`, `drivers/usbblk.c`, `drivers/usbhid.c`, `fs/kfile.c`, `fs/pcache.c` |
+| `under` | 217 | 243 | `drivers/pcm2.c`, `drivers/usbblk.c`, `drivers/usbhid.c`, `fs/kfile.c`, `fs/pcache.c` |
 | `see` | 192 | 201 | `drivers/xhci.c`, `fs/kfile.c`, `fs/pcache.c`, `headers/arch/x86/hal_io.h`, `headers/ext4.h` |
 | `version` | 188 | 389 | `drivers/ahci.c`, `drivers/nvme.c`, `headers/abi.h`, `headers/drivers/ahci.h`, `headers/drivers/nvme.h` |
 | `doomgeneric` | 188 | 211 | `headers/vga_fx.h`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/d_englsh.h` |
-| `but` | 186 | 198 | `drivers/usbhid.c`, `fs/ext4.c`, `headers/net.h`, `kernel/console.c`, `kernel/console_in.c` |
-| `later` | 184 | 198 | `drivers/usbblk.c`, `drivers/usbhid.c`, `fs/ext4.c`, `fs/kfile.c`, `headers/arch/x86/hal_io.h` |
+| `but` | 187 | 200 | `drivers/usbhid.c`, `fs/ext4.c`, `headers/acpi.h`, `headers/net.h`, `kernel/console.c` |
+| `later` | 185 | 199 | `drivers/usbblk.c`, `drivers/usbhid.c`, `fs/ext4.c`, `fs/kfile.c`, `headers/acpi.h` |
 | `either` | 184 | 189 | `drivers/usbhid.c`, `drivers/xhci.c`, `fs/pcache.c`, `headers/drivers/pci.h`, `headers/drivers/xhci.h` |
 | `more` | 183 | 198 | `drivers/usbblk.c`, `fs/pcache.c`, `headers/drivers/pci.h`, `headers/pcache.h`, `headers/wm_chrome.h` |
 | `public` | 179 | 355 | `headers/sign.h`, `headers/tls.h`, `headers/vga_fb.h`, `kernel/ed25519.c`, `net/tls_crypto.c` |
@@ -41,17 +41,17 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `merchantability` | 170 | 170 | `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h` |
 | `particular` | 170 | 170 | `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h` |
 | `redistribute` | 170 | 170 | `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h` |
+| `one` | 168 | 684 | `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/ahci.c`, `drivers/kbd.c`, `drivers/pcm2.c` |
 | `howard` | 168 | 168 | `headers/rtc.h`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c` |
 | `simon` | 167 | 167 | `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h` |
-| `one` | 164 | 664 | `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/ahci.c`, `drivers/kbd.c`, `drivers/pcm2.c` |
-| `description` | 159 | 169 | `fs/kfile.c`, `kernel/syscalls.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h` |
-| `kernel` | 155 | 380 | `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/sb16.c`, `drivers/xhci.c`, `fs/kfile.c` |
-| `docstring` | 151 | 1358 | `boot/uefi_stub.c`, `drivers/ahci.c`, `drivers/block.c`, `drivers/kbd.c`, `drivers/mouse.c` |
-| `read` | 151 | 476 | `arch/x86/boot/stage1.S`, `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/ahci.c`, `drivers/block.c` |
+| `kernel` | 160 | 390 | `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/sb16.c`, `drivers/xhci.c`, `fs/kfile.c` |
+| `description` | 160 | 170 | `fs/kfile.c`, `kernel/acpi_hw.c`, `kernel/syscalls.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h` |
+| `docstring` | 156 | 1398 | `boot/uefi_stub.c`, `drivers/ahci.c`, `drivers/block.c`, `drivers/kbd.c`, `drivers/mouse.c` |
+| `read` | 152 | 478 | `arch/x86/boot/stage1.S`, `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/ahci.c`, `drivers/block.c` |
 | `inc` | 146 | 147 | `headers/wm_events.h`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c` |
 | `mini` | 141 | 258 | `arch/x86/boot/stage1.S`, `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/block.c`, `drivers/ide.c` |
-| `max` | 137 | 615 | `boot/uefi_stub.c`, `drivers/ahci.c`, `drivers/nvme.c`, `drivers/pcspk.c`, `drivers/rtc.c` |
-| `when` | 136 | 453 | `drivers/ahci.c`, `drivers/block.c`, `drivers/kbd.c`, `drivers/sb16.c`, `drivers/usbblk.c` |
+| `max` | 140 | 626 | `boot/uefi_stub.c`, `drivers/ahci.c`, `drivers/nvme.c`, `drivers/pcspk.c`, `drivers/rtc.c` |
+| `when` | 140 | 459 | `drivers/ahci.c`, `drivers/block.c`, `drivers/kbd.c`, `drivers/sb16.c`, `drivers/usbblk.c` |
 | `every` | 136 | 320 | `drivers/usbblk.c`, `drivers/usbhid.c`, `drivers/virtio_blk.c`, `drivers/virtio_net.c`, `drivers/xhci.c` |
 | `int` | 131 | 1387 | `boot/uefi_stub.c`, `drivers/ahci.c`, `drivers/kbd.c`, `drivers/sb16.c`, `drivers/virtio_blk.c` |
 
@@ -66,6 +66,7 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `free` | `depends_on` | `without` | 0.97 |
 | `progs` | `depends_on` | `version` | 0.97 |
 | `any` | `depends_on` | `progs` | 0.96 |
+| `free` | `depends_on` | `program` | 0.96 |
 | `program` | `depends_on` | `progs` | 0.96 |
 | `any` | `depends_on` | `free` | 0.95 |
 | `any` | `depends_on` | `without` | 0.95 |
@@ -75,7 +76,6 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 | `free` | `depends_on` | `any` | 0.95 |
 | `free` | `depends_on` | `can` | 0.95 |
 | `free` | `depends_on` | `even` | 0.95 |
-| `free` | `depends_on` | `program` | 0.95 |
 | `program` | `depends_on` | `without` | 0.95 |
 | `progs` | `depends_on` | `doomgeneric` | 0.95 |
 | `progs` | `depends_on` | `program` | 0.95 |
@@ -112,10 +112,10 @@ Second-brain semantic layer: nouns map atomically to file sets (EXTRACTED); verb
 
 ## Dialectic Prompts
 
-- Thesis: `any` centralizes 242 files; Antithesis: `but` pulls 186 files with 181 shared (Jaccard 0.73); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `any` centralizes 242 files; Antithesis: `but` pulls 187 files with 181 shared (Jaccard 0.73); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `any` centralizes 242 files; Antithesis: `can` pulls 222 files with 196 shared (Jaccard 0.73); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
 - Thesis: `any` centralizes 242 files; Antithesis: `copyright` pulls 170 files with 170 shared (Jaccard 0.70); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `any` centralizes 242 files; Antithesis: `description` pulls 159 files with 159 shared (Jaccard 0.66); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `any` centralizes 242 files; Antithesis: `description` pulls 160 files with 159 shared (Jaccard 0.65); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `any` centralizes 242 files; Antithesis: `details` pulls 170 files with 170 shared (Jaccard 0.70); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `any` centralizes 242 files; Antithesis: `distributed` pulls 170 files with 170 shared (Jaccard 0.70); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
 - Thesis: `any` centralizes 242 files; Antithesis: `doomgeneric` pulls 188 files with 170 shared (Jaccard 0.65); Synthesis: should they merge, split by layer, or keep `bridges` explicit?

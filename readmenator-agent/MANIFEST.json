@@ -1,24 +1,24 @@
 {
   "tool": "readmenator",
   "schema_version": 2,
-  "generated_at": "2026-11-24T16:33:18Z",
+  "generated_at": "2026-11-30T12:28:48Z",
   "project_root": ".",
   "project_name": "miniOS",
-  "git_commit": "a9f8c5e4f9e061b989960360482bae046dad286a",
+  "git_commit": "abb0d975dd5891645e8254c2b0162e3cbcc3231a",
   "git_branch": "main",
-  "source_fingerprint": "3e2e432d8ebe30e9ab7601d9a3b36388aa93fbc3c80d046e9c0374f2da55f3d7",
+  "source_fingerprint": "87555508e47c0bedc647f9143784367ab35e590852fd1a285f5ac5af965ca552",
   "freshness_check": "readmenator . fresh  # exit 0 = docs match sources, exit 1 = run: readmenator . --rebuild",
-  "files": 602,
-  "symbols": 13351,
-  "imports": 2284,
+  "files": 607,
+  "symbols": 13551,
+  "imports": 2299,
   "calls": 6201,
   "inherits": 27,
-  "resolved_imports": 1413,
+  "resolved_imports": 1424,
   "security_findings": 0,
   "languages": {
     "S": 7,
-    "c": 293,
-    "h": 202,
+    "c": 296,
+    "h": 204,
     "lua": 1,
     "py": 69,
     "s": 13,
@@ -32,11 +32,11 @@
     "file": 2,
     "freedomui": 5,
     "fs": 9,
-    "headers": 72,
+    "headers": 74,
     "headers_arch_x86": 3,
     "headers_drivers": 11,
     "headers_kernel": 2,
-    "kernel": 38,
+    "kernel": 40,
     "lib": 3,
     "lisp": 2,
     "lua": 2,
@@ -51,7 +51,7 @@
     "quake2generic": 2,
     "root": 6,
     "src": 53,
-    "tests": 55,
+    "tests": 56,
     "tls_u": 2,
     "tools": 65,
     "wl": 5,
@@ -133,23 +133,23 @@
     },
     {
       "path": "API_p2.md",
-      "lines": 497,
-      "approx_tokens": 13886
+      "lines": 498,
+      "approx_tokens": 13722
     },
     {
       "path": "API_p20.md",
-      "lines": 498,
-      "approx_tokens": 14975
+      "lines": 499,
+      "approx_tokens": 15174
     },
     {
       "path": "API_p21.md",
-      "lines": 425,
-      "approx_tokens": 9431
+      "lines": 429,
+      "approx_tokens": 9471
     },
     {
       "path": "API_p3.md",
-      "lines": 241,
-      "approx_tokens": 7336
+      "lines": 260,
+      "approx_tokens": 8022
     },
     {
       "path": "API_p4.md",
@@ -163,18 +163,18 @@
     },
     {
       "path": "API_p6.md",
-      "lines": 481,
-      "approx_tokens": 14822
+      "lines": 490,
+      "approx_tokens": 15040
     },
     {
       "path": "API_p7.md",
-      "lines": 467,
-      "approx_tokens": 14586
+      "lines": 471,
+      "approx_tokens": 15162
     },
     {
       "path": "API_p8.md",
-      "lines": 258,
-      "approx_tokens": 9500
+      "lines": 288,
+      "approx_tokens": 10063
     },
     {
       "path": "API_p9.md",
@@ -184,27 +184,27 @@
     {
       "path": "ARCHITECTURE.md",
       "lines": 500,
-      "approx_tokens": 6227
+      "approx_tokens": 6172
     },
     {
       "path": "ARCHITECTURE_p2.md",
       "lines": 500,
-      "approx_tokens": 8048
+      "approx_tokens": 8066
     },
     {
       "path": "ARCHITECTURE_p3.md",
-      "lines": 428,
-      "approx_tokens": 5835
+      "lines": 439,
+      "approx_tokens": 5993
     },
     {
       "path": "ARCHITECTURE_p4.md",
-      "lines": 323,
-      "approx_tokens": 4219
+      "lines": 326,
+      "approx_tokens": 4246
     },
     {
       "path": "CONCEPTS.md",
       "lines": 120,
-      "approx_tokens": 4774
+      "approx_tokens": 4769
     },
     {
       "path": "GOTCHAS.md",
@@ -214,12 +214,12 @@
     {
       "path": "INDEX.md",
       "lines": 500,
-      "approx_tokens": 12290
+      "approx_tokens": 12291
     },
     {
       "path": "INDEX_p2.md",
-      "lines": 115,
-      "approx_tokens": 2835
+      "lines": 120,
+      "approx_tokens": 2960
     },
     {
       "path": "KB_asm.md",
@@ -323,8 +323,8 @@
     },
     {
       "path": "KB_headers.md",
-      "lines": 355,
-      "approx_tokens": 5228
+      "lines": 412,
+      "approx_tokens": 6116
     },
     {
       "path": "KB_headers_arch_x86.md",
@@ -368,21 +368,26 @@
     },
     {
       "path": "KB_kernel.md",
-      "lines": 497,
-      "approx_tokens": 8093
+      "lines": 447,
+      "approx_tokens": 7483
     },
     {
       "path": "KB_kernel_p2.md",
-      "lines": 469,
-      "approx_tokens": 9601
+      "lines": 464,
+      "approx_tokens": 7965
     },
     {
       "path": "KB_kernel_p3.md",
-      "lines": 410,
-      "approx_tokens": 9168
+      "lines": 216,
+      "approx_tokens": 4916
     },
     {
       "path": "KB_kernel_p4.md",
+      "lines": 375,
+      "approx_tokens": 8617
+    },
+    {
+      "path": "KB_kernel_p5.md",
       "lines": 311,
       "approx_tokens": 6678
     },
@@ -413,8 +418,8 @@
     },
     {
       "path": "KB_misc.md",
-      "lines": 356,
-      "approx_tokens": 5842
+      "lines": 369,
+      "approx_tokens": 6067
     },
     {
       "path": "KB_misc_p2.md",
@@ -458,8 +463,8 @@
     },
     {
       "path": "KB_root.md",
-      "lines": 172,
-      "approx_tokens": 3042
+      "lines": 182,
+      "approx_tokens": 3253
     },
     {
       "path": "KB_src.md",
@@ -478,13 +483,13 @@
     },
     {
       "path": "KB_tests.md",
-      "lines": 471,
-      "approx_tokens": 6377
+      "lines": 494,
+      "approx_tokens": 6868
     },
     {
       "path": "KB_tests_p2.md",
-      "lines": 373,
-      "approx_tokens": 4524
+      "lines": 391,
+      "approx_tokens": 4673
     },
     {
       "path": "KB_tls_u.md",
@@ -498,8 +503,8 @@
     },
     {
       "path": "KB_tools_p2.md",
-      "lines": 473,
-      "approx_tokens": 5226
+      "lines": 474,
+      "approx_tokens": 5237
     },
     {
       "path": "KB_wl.md",
@@ -513,8 +518,8 @@
     },
     {
       "path": "MEMORY.md",
-      "lines": 105,
-      "approx_tokens": 1822
+      "lines": 106,
+      "approx_tokens": 1844
     },
     {
       "path": "SECURITY.md",
@@ -524,142 +529,142 @@
     {
       "path": "SYMBOLS.md",
       "lines": 500,
-      "approx_tokens": 10468
+      "approx_tokens": 10464
     },
     {
       "path": "SYMBOLS_p10.md",
       "lines": 500,
-      "approx_tokens": 14172
+      "approx_tokens": 14386
     },
     {
       "path": "SYMBOLS_p11.md",
       "lines": 500,
-      "approx_tokens": 12010
+      "approx_tokens": 12523
     },
     {
       "path": "SYMBOLS_p12.md",
       "lines": 500,
-      "approx_tokens": 9776
+      "approx_tokens": 11064
     },
     {
       "path": "SYMBOLS_p13.md",
       "lines": 500,
-      "approx_tokens": 10860
+      "approx_tokens": 10000
     },
     {
       "path": "SYMBOLS_p14.md",
       "lines": 500,
-      "approx_tokens": 12542
+      "approx_tokens": 12243
     },
     {
       "path": "SYMBOLS_p15.md",
       "lines": 500,
-      "approx_tokens": 13310
+      "approx_tokens": 12730
     },
     {
       "path": "SYMBOLS_p16.md",
       "lines": 500,
-      "approx_tokens": 12465
+      "approx_tokens": 12553
     },
     {
       "path": "SYMBOLS_p17.md",
       "lines": 500,
-      "approx_tokens": 13625
+      "approx_tokens": 13366
     },
     {
       "path": "SYMBOLS_p18.md",
       "lines": 500,
-      "approx_tokens": 12542
+      "approx_tokens": 12953
     },
     {
       "path": "SYMBOLS_p19.md",
       "lines": 500,
-      "approx_tokens": 12417
+      "approx_tokens": 12469
     },
     {
       "path": "SYMBOLS_p2.md",
       "lines": 500,
-      "approx_tokens": 11969
+      "approx_tokens": 11963
     },
     {
       "path": "SYMBOLS_p20.md",
       "lines": 500,
-      "approx_tokens": 13175
+      "approx_tokens": 12500
     },
     {
       "path": "SYMBOLS_p21.md",
       "lines": 500,
-      "approx_tokens": 11949
+      "approx_tokens": 12795
     },
     {
       "path": "SYMBOLS_p22.md",
       "lines": 500,
-      "approx_tokens": 13322
+      "approx_tokens": 13192
     },
     {
       "path": "SYMBOLS_p23.md",
       "lines": 500,
-      "approx_tokens": 11406
+      "approx_tokens": 11796
     },
     {
       "path": "SYMBOLS_p24.md",
       "lines": 500,
-      "approx_tokens": 11697
+      "approx_tokens": 11048
     },
     {
       "path": "SYMBOLS_p25.md",
       "lines": 500,
-      "approx_tokens": 12692
+      "approx_tokens": 13139
     },
     {
       "path": "SYMBOLS_p26.md",
       "lines": 500,
-      "approx_tokens": 11735
+      "approx_tokens": 11812
     },
     {
       "path": "SYMBOLS_p27.md",
       "lines": 500,
-      "approx_tokens": 10009
+      "approx_tokens": 10401
     },
     {
       "path": "SYMBOLS_p28.md",
-      "lines": 46,
-      "approx_tokens": 965
+      "lines": 246,
+      "approx_tokens": 5090
     },
     {
       "path": "SYMBOLS_p3.md",
       "lines": 500,
-      "approx_tokens": 12826
+      "approx_tokens": 12648
     },
     {
       "path": "SYMBOLS_p4.md",
       "lines": 500,
-      "approx_tokens": 11608
+      "approx_tokens": 12057
     },
     {
       "path": "SYMBOLS_p5.md",
       "lines": 500,
-      "approx_tokens": 12423
+      "approx_tokens": 12042
     },
     {
       "path": "SYMBOLS_p6.md",
       "lines": 500,
-      "approx_tokens": 11175
+      "approx_tokens": 11368
     },
     {
       "path": "SYMBOLS_p7.md",
       "lines": 500,
-      "approx_tokens": 11982
+      "approx_tokens": 11716
     },
     {
       "path": "SYMBOLS_p8.md",
       "lines": 500,
-      "approx_tokens": 12940
+      "approx_tokens": 12690
     },
     {
       "path": "SYMBOLS_p9.md",
       "lines": 500,
-      "approx_tokens": 13364
+      "approx_tokens": 12988
     },
     {
       "path": "recipes/add-function.md",

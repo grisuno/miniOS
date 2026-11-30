@@ -24,6 +24,7 @@
 #include "vga_fb.h"
 #include "sb16.h"
 #include "smp.h"
+#include "acpi_hw.h"
 #include "arch/x86/msr.h"
 #include "arch/x86/cpu_setup.h"
 
@@ -252,6 +253,8 @@ void kmain(void) {
             *(unsigned *)BOOT_KASLR_ADDR);
     kprintf("isolation: user window %x..%x ring 3, syscall ABI on %x\n",
             USER_LOAD_BASE, USER_LOAD_END, SYS_KSTK_TOP);
+    acpi_init();
+    bootlog_mark("acpi");
     net_init();
 
     /* ramdisk_size is an absolute linker symbol whose address IS the

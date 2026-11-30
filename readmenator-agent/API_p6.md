@@ -130,16 +130,16 @@ Imported by: `kernel/shell.c`, `kernel/syscalls.c`
 - `shell_cmd_zip` (function) `headers/zip.h:15` `void shell_cmd_zip(int argc, char **argv);`
 
 ## kernel.c
-Depends on: `headers/abi.h`, `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/cpu_setup.h`, `headers/arch/x86/msr.h`, `headers/block.h`, `headers/drivers/ahci.h`, `headers/drivers/usbblk.h`, `headers/drivers/usbhid.h`, `headers/drivers/virtio_blk.h`, `headers/drivers/xhci.h`, `headers/ide.h`, `headers/minifs.h`, `headers/net.h`, `headers/pcache.h`, `headers/sb16.h`, `headers/sched.h`, `headers/smp.h`, `headers/syscall_asm.h`, `headers/vga_fb.h`
-- `table` (function) `kernel.c:105` `* Symbol table (for resolving program references) * ================================================================...`
-- `syscall_init` (function) `kernel.c:118` `void syscall_init(void)`
-- `ksyscall` (function) `kernel.c:131` `extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);`
-- `kstack` (function) `kernel.c:147` `* Reading gs:8 instead resolves every thread to the wrong kstack (0 on * the BSP, 1 on APs): harmless while a single...`
-- `ms` (function) `kernel.c:186` `* 0 ms (TSC ticks since power-on divided down, still monotonic);`
-- `bootlog_mark` (function) `kernel.c:193` `void bootlog_mark(const char *name)`
-- `bootlog_report` (function) `kernel.c:200` `void bootlog_report(void)`
-- `size` (function) `kernel.c:258` `* image size (see kernel.ld);`
-- `tables` (function) `kernel.c:280` `* tables (already built above) for its uncached register window and the
+Depends on: `headers/abi.h`, `headers/acpi_hw.h`, `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/cpu_setup.h`, `headers/arch/x86/msr.h`, `headers/block.h`, `headers/drivers/ahci.h`, `headers/drivers/usbblk.h`, `headers/drivers/usbhid.h`, `headers/drivers/virtio_blk.h`, `headers/drivers/xhci.h`, `headers/ide.h`, `headers/minifs.h`, `headers/net.h`, `headers/pcache.h`, `headers/sb16.h`, `headers/sched.h`, `headers/smp.h`, `headers/syscall_asm.h`, `headers/vga_fb.h`
+- `table` (function) `kernel.c:106` `* Symbol table (for resolving program references) * ================================================================...`
+- `syscall_init` (function) `kernel.c:119` `void syscall_init(void)`
+- `ksyscall` (function) `kernel.c:132` `extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);`
+- `kstack` (function) `kernel.c:148` `* Reading gs:8 instead resolves every thread to the wrong kstack (0 on * the BSP, 1 on APs): harmless while a single...`
+- `ms` (function) `kernel.c:187` `* 0 ms (TSC ticks since power-on divided down, still monotonic);`
+- `bootlog_mark` (function) `kernel.c:194` `void bootlog_mark(const char *name)`
+- `bootlog_report` (function) `kernel.c:201` `void bootlog_report(void)`
+- `size` (function) `kernel.c:261` `* image size (see kernel.ld);`
+- `tables` (function) `kernel.c:283` `* tables (already built above) for its uncached register window and the
      * heap for its rings...`
 
 ## kernel/abi.c
@@ -147,6 +147,49 @@ Depends on: `headers/abi.h`
 - `abi_parse_num` (function) `kernel/abi.c:20` `static int abi_parse_num(const char **pp, const char *end, unsigned long *out)` -- order, junk, overflow, missing newline) fails closed as BAD_FORMAT.
 - `abi_verify` (function) `kernel/abi.c:38` `int abi_verify(const char *text, long version, unsigned long checksum)` -- return 0; while (p < end && *p >= '0' && *p <= '9') { unsigned digit = (unsigned)(*p - '0'); if (v >...
 - `abi_check_manifest` (function) `kernel/abi.c:74` `int abi_check_manifest(void)` -- p += 2; if (!abi_parse_num(&p, end, &c)) return ABI_BAD_FORMAT; if (p + 1 != end || *p != '\n') return...
+
+## kernel/acpi.c
+Depends on: `headers/acpi.h`
+- `rd16` (function) `kernel/acpi.c:69` `static uint16_t rd16(const uint8_t *p)` -- #define AML_NAME_OP             0x08u #define AML_ROOT_PREFIX         0x5Cu #define AML_PACKAGE_OP          0x12u...
+- `rd32` (function) `kernel/acpi.c:73` `static uint32_t rd32(const uint8_t *p)`
+- `rd64` (function) `kernel/acpi.c:78` `static uint64_t rd64(const uint8_t *p)`
+- `bytes_eq` (function) `kernel/acpi.c:83` `static int bytes_eq(const uint8_t *a, const char *b, uint32_t n)` -- static uint16_t rd16(const uint8_t *p) { return (uint16_t)(p[0] | ((uint16_t)p[1] << 8)); } static uint32_t...
+- `acpi_checksum` (function) `kernel/acpi.c:90` `uint8_t acpi_checksum(const void *p, uint32_t len)`
+- `acpi_rsdp_valid` (function) `kernel/acpi.c:98` `int acpi_rsdp_valid(const void *p, uint32_t avail)`
+- `acpi_rsdp_scan` (function) `kernel/acpi.c:111` `long acpi_rsdp_scan(const void *buf, uint32_t len)`
+- `aml_slp_elem` (function) `kernel/acpi.c:124` `static int aml_slp_elem(const uint8_t *aml, uint32_t len, uint32_t *pos,
+                        ...` -- Docstring: Decode one AML integer element at aml[*pos] (bounded by `len`) into a SLP_TYP value.
+- `acpi_s5_from_aml` (function) `kernel/acpi.c:150` `int acpi_s5_from_aml(const uint8_t *aml, uint32_t len,
+                     uint8_t *typa, uint8_...`
+- `acpi_pm1_sleep_value` (function) `kernel/acpi.c:183` `uint16_t acpi_pm1_sleep_value(uint16_t cur, uint8_t typ)`
+- `table_view` (function) `kernel/acpi.c:193` `static const uint8_t *table_view(uint64_t phys, acpi_view_fn view, void *ctx,
+                   ...` -- Docstring: View and validate a whole SDT at `phys`: header readable, length within [ACPI_HEADER_LEN...
+- `add_cpu` (function) `kernel/acpi.c:212` `static void add_cpu(acpi_info_t *out, uint32_t apic_id, uint32_t uid,
+                    uint32_...` -- Docstring: Record an enabled processor once, by APIC id.
+- `parse_madt` (function) `kernel/acpi.c:229` `static void parse_madt(const uint8_t *t, uint32_t len, acpi_info_t *out)` -- Docstring: Walk the MADT entries.
+- `fadt_port` (function) `kernel/acpi.c:278` `static uint32_t fadt_port(const uint8_t *t, uint32_t len, uint32_t off32,
+                       ...` -- Docstring: Port address of a FADT PM block: the 32-bit field, or the * extended GAS when the 32-bit one is zero and...
+- `parse_fadt` (function) `kernel/acpi.c:290` `static void parse_fadt(const uint8_t *t, uint32_t len, acpi_info_t *out)` -- Docstring: Port address of a FADT PM block: the 32-bit field, or the * extended GAS when the 32-bit one is zero and...
+- `note_table` (function) `kernel/acpi.c:320` `static void note_table(acpi_info_t *out, const uint8_t *sig)` -- if (len >= ACPI_FADT_RESET_VAL_OFF + 1u && (out->fadt_flags & ACPI_FADT_RESET_REG_SUP)) { out->reset_supported = 1...
+- `acpi_parse` (function) `kernel/acpi.c:329` `int acpi_parse(uint64_t rsdp_phys, acpi_view_fn view, void *ctx,
+               acpi_info_t *out)`
+
+## kernel/acpi_hw.c
+Depends on: `headers/acpi.h`, `headers/acpi_hw.h`, `headers/arch/x86/boot/bootdefs.h`
+- `map` (function) `kernel/acpi_hw.c:16` `* identity map (PDPT slot 0);`
+- `acpi_kernel_view` (function) `kernel/acpi_hw.c:51` `static const void *acpi_kernel_view(uint64_t phys, uint32_t len, void *ctx)` -- Docstring: acpi_view_fn for the kernel: identity map below the limit, a * cached uncached device window above it, 0...
+- `acpi_scan_low` (function) `kernel/acpi_hw.c:79` `static unsigned long acpi_scan_low(unsigned long start, unsigned long end)` -- Docstring: Scan [start, end) of low memory for an RSDP; returns its * physical address or 0.
+- `acpi_locate_rsdp` (function) `kernel/acpi_hw.c:89` `static unsigned long acpi_locate_rsdp(void)` -- Docstring: The RSDP candidate in search order: UEFI handoff, the first KB of the EBDA, the BIOS ROM window.
+- `acpi_init` (function) `kernel/acpi_hw.c:116` `int acpi_init(void)`
+- `acpi_platform` (function) `kernel/acpi_hw.c:129` `const acpi_info_t *acpi_platform(void)`
+- `acpi_wait_ms` (function) `kernel/acpi_hw.c:134` `static void acpi_wait_ms(unsigned long ms)` -- kprintf("acpi: no RSDP found, legacy platform defaults\n"); return 0; } kprintf("acpi: rev %u oem %s via %s, %u...
+- `acpi_enter_acpi_mode` (function) `kernel/acpi_hw.c:142` `static int acpi_enter_acpi_mode(const acpi_info_t *a)` -- Docstring: Switch the chipset from legacy to ACPI mode through the SMI command port when SCI_EN is clear.
+- `acpi_pm1_sleep` (function) `kernel/acpi_hw.c:158` `static void acpi_pm1_sleep(unsigned port, unsigned typ)` -- Docstring: Write SLP_TYP then SLP_TYP|SLP_EN to one PM1 control block, * preserving the other bits.
+- `acpi_poweroff` (function) `kernel/acpi_hw.c:164` `int acpi_poweroff(void)`
+- `acpi_reset` (function) `kernel/acpi_hw.c:178` `int acpi_reset(void)`
+- `platform_poweroff` (function) `kernel/acpi_hw.c:195` `void platform_poweroff(void)`
+- `platform_reboot` (function) `kernel/acpi_hw.c:203` `void platform_reboot(void)`
+- `acpi_report` (function) `kernel/acpi_hw.c:223` `void acpi_report(void)` -- outb(PCI_RESET_PORT, PCI_RESET_HARD); acpi_wait_ms(ACPI_RESET_WAIT_MS); for (i = 0; i < KBC_DRAIN_SPINS &&...
 
 ## kernel/batch.c
 Depends on: `headers/batch.h`
@@ -442,40 +485,6 @@ Depends on: `headers/minifetch.h`, `headers/minifs.h`, `headers/net.h`, `headers
 - `minifetch_specs` (function) `kernel/minifetch.c:101` `static int minifetch_specs(char lines[20][96])` -- stbi_image_free(img); for (r = 0; r < mf_cfg.logo_rows; r++) { for (i = 0; i < mf_cfg.logo_cols; i++) rows[r][i] =...
 - `shell_cmd_minifetch` (function) `kernel/minifetch.c:156` `void shell_cmd_minifetch(void)` -- ksprintf(lines[n++], "Display: %dx%dx%d", fb_width, fb_height, fb_bpp); ksprintf(lines[n++], "Net...
 - `frame` (function) `kernel/minifetch.c:159` `* frame (stack discipline, CLAUDE.md). Fail-closed on OOM. */ char (*specs)[96] = (char (*)[96])kmalloc(20 * 96);`
-
-## kernel/mm.c
-Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/sched.h`
-- `kheap_ram_top` (function) `kernel/mm.c:19` `static unsigned long kheap_ram_top(void)` -- RAM top from the CMOS extended-memory count (the identity map covers the first gigabyte; nothing else reports the...
-- `kallocator_init` (function) `kernel/mm.c:32` `void kallocator_init(void)` -- Build the heap over [HEAP_BASE, HEAP_BASE + kheap_size): the layout maximum, never past the installed RAM (a smaller...
-- `kmalloc_report_failure` (function) `kernel/mm.c:53` `static void kmalloc_report_failure(unsigned long size)`
-- `kmalloc` (function) `kernel/mm.c:66` `void *kmalloc(unsigned long size)`
-- `kmalloc_page` (function) `kernel/mm.c:81` `void *kmalloc_page(void)` -- One page-aligned heap page (the page-table and user-page allocator's backing). memalign keeps the cost at one page...
-- `kfree` (function) `kernel/mm.c:90` `void kfree(void *ptr)`
-- `kcalloc` (function) `kernel/mm.c:111` `void *kcalloc(unsigned long nmemb, unsigned long size)`
-- `krealloc` (function) `kernel/mm.c:115` `void *krealloc(void *ptr, unsigned long size)`
-- `kmalloc_aligned` (function) `kernel/mm.c:127` `void *kmalloc_aligned(unsigned long size, unsigned long align)` -- Docstring: Aligned allocation with a recoverable raw pointer.
-- `kfree_aligned` (function) `kernel/mm.c:143` `void kfree_aligned(void *ptr)` -- Docstring: Release a kmalloc_aligned block.
-
-## kernel/mm/cow.c
-Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/sched.h`, `headers/tlb.h`, `headers/vga_fb.h`
-- `alternative` (function) `kernel/mm/cow.c:20` `* window is one instruction wide and the alternative (no CoW) is * documented, so the trade stands. */ #include...`
-- `cow_slot` (function) `kernel/mm/cow.c:68` `static unsigned long cow_slot(unsigned long phys)`
-- `cow_find` (function) `kernel/mm/cow.c:73` `static int cow_find(unsigned long phys)` -- unsigned long phys; int ref; } cow_entry_t; static cow_entry_t *cow_tab; static unsigned long cow_live; static...
-- `cow_remove` (function) `kernel/mm/cow.c:85` `static void cow_remove(int idx)` -- Retire entry idx: a tombstone keeps later probe chains intact; an empty * table drops every tombstone at once.
-- `cow_table_ensure` (function) `kernel/mm/cow.c:98` `static void cow_table_ensure(void)` -- Create the table on first use, outside cow_lock (allocation).
-- `cow_rehash` (function) `kernel/mm/cow.c:110` `static void cow_rehash(void)` -- Reinsert the live entries in place when tombstones lengthen the probe chains: lift each live entry out and insert it...
-- `cow_page_shared` (function) `kernel/mm/cow.c:132` `int cow_page_shared(unsigned long phys)` -- Docstring: True when phys is still shared copy-on-write. mprotect consults this before setting a writable bit...
-- `cow_copy_demand` (function) `kernel/mm/cow.c:166` `static void cow_copy_demand(unsigned long pcr3, unsigned long ccr3)` -- Copy the parent's demand-paging reservations (non-present PTEs carrying PTE_DEMAND) into the child: a reserved...
-- `cow_track` (function) `kernel/mm/cow.c:191` `static int cow_track(unsigned long phys)`
-- `private` (function) `kernel/mm/cow.c:217` `* for every present page in a private (non-graphics) slot. Shared * graphics slots are never CoW: the compositor...`
-- `cow_walk` (function) `kernel/mm/cow.c:221` `static void cow_walk(unsigned long cr3, cow_walk_fn fn)`
-- `cow_fork_one` (function) `kernel/mm/cow.c:255` `static void cow_fork_one(unsigned long pcr3, unsigned long va,
-        volatile unsigned long *ppte)`
-- `CPU` (function) `kernel/mm/cow.c:287` `* address space down on every other CPU (tlb_shootdown in do_fork_ex). */
-unsigned long cow_fork_...`
-- `cow_resolve` (function) `kernel/mm/cow.c:356` `int cow_resolve(unsigned long cr3, unsigned long va)` -- Docstring: Resolve a write fault on a CoW page: last sharer gets a permission upgrade, otherwise the faulting window...
-- `cow_release_window` (function) `kernel/mm/cow.c:421` `void cow_release_window(unsigned long cr3)` -- Docstring: Drop one window's CoW shares before its pages are freed: multi-shared pages are unmapped here (phys...
-- `cow_shared` (function) `kernel/mm/cow.c:464` `int cow_shared(void)` -- idx = cow_find(phys); if (idx < 0) continue; if (cow_tab[idx].ref > 1) { cow_tab[idx].ref--; pt[k] = 0; } else {...
 
 
 Next: [API_p7.md](API_p7.md)

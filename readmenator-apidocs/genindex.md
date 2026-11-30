@@ -176,6 +176,103 @@
 - [`ABI_VERSION_MISMATCH`](modules/headers.abi.h.md#abi_version_mismatch) macro in `headers/abi.h`
 - [`abort_reconcile`](modules/tools.update_sources.py.md#abort_reconcile) function in `tools.update_sources`
 - [`absolute_url`](modules/progs.micropython.variants.minios.lib.mip.py.md#absolute_url) function in `progs.micropython.variants.minios.lib.mip`
+- [`ACPI_BOOT_ARCH_8042`](modules/headers.acpi.h.md#acpi_boot_arch_8042) macro in `headers/acpi.h`
+- [`acpi_checksum`](modules/headers.acpi.h.md#acpi_checksum) function in `headers/acpi.h`
+- [`acpi_checksum`](modules/kernel.acpi.c.md#acpi_checksum) function in `kernel/acpi.c`
+- [`acpi_cpu_t`](modules/headers.acpi.h.md#acpi_cpu_t) struct in `headers/acpi.h`
+- [`ACPI_ENABLE_WAIT_MS`](modules/kernel.acpi_hw.c.md#acpi_enable_wait_ms) macro in `kernel/acpi_hw.c`
+- [`ACPI_FADT_BOOT_ARCH_OFF`](modules/kernel.acpi.c.md#acpi_fadt_boot_arch_off) macro in `kernel/acpi.c`
+- [`ACPI_FADT_DSDT_OFF`](modules/kernel.acpi.c.md#acpi_fadt_dsdt_off) macro in `kernel/acpi.c`
+- [`ACPI_FADT_ENABLE_OFF`](modules/kernel.acpi.c.md#acpi_fadt_enable_off) macro in `kernel/acpi.c`
+- [`ACPI_FADT_FLAGS_OFF`](modules/kernel.acpi.c.md#acpi_fadt_flags_off) macro in `kernel/acpi.c`
+- [`ACPI_FADT_HW_REDUCED`](modules/headers.acpi.h.md#acpi_fadt_hw_reduced) macro in `headers/acpi.h`
+- [`ACPI_FADT_PM1_EVT_LEN_OFF`](modules/kernel.acpi.c.md#acpi_fadt_pm1_evt_len_off) macro in `kernel/acpi.c`
+- [`ACPI_FADT_PM1A_CNT_OFF`](modules/kernel.acpi.c.md#acpi_fadt_pm1a_cnt_off) macro in `kernel/acpi.c`
+- [`ACPI_FADT_PM1A_EVT_OFF`](modules/kernel.acpi.c.md#acpi_fadt_pm1a_evt_off) macro in `kernel/acpi.c`
+- [`ACPI_FADT_PM1B_CNT_OFF`](modules/kernel.acpi.c.md#acpi_fadt_pm1b_cnt_off) macro in `kernel/acpi.c`
+- [`ACPI_FADT_RESET_REG_OFF`](modules/kernel.acpi.c.md#acpi_fadt_reset_reg_off) macro in `kernel/acpi.c`
+- [`ACPI_FADT_RESET_REG_SUP`](modules/headers.acpi.h.md#acpi_fadt_reset_reg_sup) macro in `headers/acpi.h`
+- [`ACPI_FADT_RESET_VAL_OFF`](modules/kernel.acpi.c.md#acpi_fadt_reset_val_off) macro in `kernel/acpi.c`
+- [`ACPI_FADT_SMI_CMD_OFF`](modules/kernel.acpi.c.md#acpi_fadt_smi_cmd_off) macro in `kernel/acpi.c`
+- [`ACPI_FADT_X_DSDT_OFF`](modules/kernel.acpi.c.md#acpi_fadt_x_dsdt_off) macro in `kernel/acpi.c`
+- [`ACPI_FADT_X_PM1A_CNT_OFF`](modules/kernel.acpi.c.md#acpi_fadt_x_pm1a_cnt_off) macro in `kernel/acpi.c`
+- [`ACPI_FADT_X_PM1B_CNT_OFF`](modules/kernel.acpi.c.md#acpi_fadt_x_pm1b_cnt_off) macro in `kernel/acpi.c`
+- [`ACPI_GAS_ADDR_OFF`](modules/kernel.acpi.c.md#acpi_gas_addr_off) macro in `kernel/acpi.c`
+- [`ACPI_GAS_LEN`](modules/kernel.acpi.c.md#acpi_gas_len) macro in `kernel/acpi.c`
+- [`ACPI_GAS_SPACE_IO`](modules/headers.acpi.h.md#acpi_gas_space_io) macro in `headers/acpi.h`
+- [`ACPI_GAS_SPACE_MEMORY`](modules/headers.acpi.h.md#acpi_gas_space_memory) macro in `headers/acpi.h`
+- [`ACPI_HDR_LEN_OFF`](modules/kernel.acpi.c.md#acpi_hdr_len_off) macro in `kernel/acpi.c`
+- [`ACPI_HEADER_LEN`](modules/headers.acpi.h.md#acpi_header_len) macro in `headers/acpi.h`
+- [`ACPI_IDENTITY_LIMIT`](modules/kernel.acpi_hw.c.md#acpi_identity_limit) macro in `kernel/acpi_hw.c`
+- [`acpi_info_t`](modules/headers.acpi.h.md#acpi_info_t) struct in `headers/acpi.h`
+- [`acpi_init`](modules/headers.acpi_hw.h.md#acpi_init) function in `headers/acpi_hw.h`
+- [`acpi_init`](modules/kernel.acpi_hw.c.md#acpi_init) function in `kernel/acpi_hw.c`
+- [`acpi_ioapic_t`](modules/headers.acpi.h.md#acpi_ioapic_t) struct in `headers/acpi.h`
+- [`acpi_iso_t`](modules/headers.acpi.h.md#acpi_iso_t) struct in `headers/acpi.h`
+- [`ACPI_LAPIC_FLAG_ENABLED`](modules/headers.acpi.h.md#acpi_lapic_flag_enabled) macro in `headers/acpi.h`
+- [`ACPI_LAPIC_FLAG_ONLINE_CAP`](modules/headers.acpi.h.md#acpi_lapic_flag_online_cap) macro in `headers/acpi.h`
+- [`ACPI_MADT_ENTRIES_OFF`](modules/kernel.acpi.c.md#acpi_madt_entries_off) macro in `kernel/acpi.c`
+- [`ACPI_MADT_ENTRY_HDR`](modules/kernel.acpi.c.md#acpi_madt_entry_hdr) macro in `kernel/acpi.c`
+- [`ACPI_MADT_FLAG_PCAT_COMPAT`](modules/headers.acpi.h.md#acpi_madt_flag_pcat_compat) macro in `headers/acpi.h`
+- [`ACPI_MADT_FLAGS_OFF`](modules/kernel.acpi.c.md#acpi_madt_flags_off) macro in `kernel/acpi.c`
+- [`ACPI_MADT_IOAPIC`](modules/kernel.acpi.c.md#acpi_madt_ioapic) macro in `kernel/acpi.c`
+- [`ACPI_MADT_IOAPIC_LEN`](modules/kernel.acpi.c.md#acpi_madt_ioapic_len) macro in `kernel/acpi.c`
+- [`ACPI_MADT_ISO`](modules/kernel.acpi.c.md#acpi_madt_iso) macro in `kernel/acpi.c`
+- [`ACPI_MADT_ISO_LEN`](modules/kernel.acpi.c.md#acpi_madt_iso_len) macro in `kernel/acpi.c`
+- [`ACPI_MADT_LAPIC`](modules/kernel.acpi.c.md#acpi_madt_lapic) macro in `kernel/acpi.c`
+- [`ACPI_MADT_LAPIC_LEN`](modules/kernel.acpi.c.md#acpi_madt_lapic_len) macro in `kernel/acpi.c`
+- [`ACPI_MADT_LAPIC_OFF`](modules/kernel.acpi.c.md#acpi_madt_lapic_off) macro in `kernel/acpi.c`
+- [`ACPI_MADT_LAPIC_OVR`](modules/kernel.acpi.c.md#acpi_madt_lapic_ovr) macro in `kernel/acpi.c`
+- [`ACPI_MADT_LAPIC_OVR_LEN`](modules/kernel.acpi.c.md#acpi_madt_lapic_ovr_len) macro in `kernel/acpi.c`
+- [`ACPI_MADT_X2APIC`](modules/kernel.acpi.c.md#acpi_madt_x2apic) macro in `kernel/acpi.c`
+- [`ACPI_MADT_X2APIC_LEN`](modules/kernel.acpi.c.md#acpi_madt_x2apic_len) macro in `kernel/acpi.c`
+- [`ACPI_MAX_CPUS`](modules/headers.acpi.h.md#acpi_max_cpus) macro in `headers/acpi.h`
+- [`ACPI_MAX_IOAPICS`](modules/headers.acpi.h.md#acpi_max_ioapics) macro in `headers/acpi.h`
+- [`ACPI_MAX_ISOS`](modules/headers.acpi.h.md#acpi_max_isos) macro in `headers/acpi.h`
+- [`ACPI_MAX_TABLES`](modules/headers.acpi.h.md#acpi_max_tables) macro in `headers/acpi.h`
+- [`ACPI_MAX_WINDOWS`](modules/kernel.acpi_hw.c.md#acpi_max_windows) macro in `kernel/acpi_hw.c`
+- [`ACPI_OEM_ID_LEN`](modules/headers.acpi.h.md#acpi_oem_id_len) macro in `headers/acpi.h`
+- [`ACPI_PAGE_MASK`](modules/kernel.acpi_hw.c.md#acpi_page_mask) macro in `kernel/acpi_hw.c`
+- [`acpi_parse`](modules/kernel.acpi.c.md#acpi_parse) function in `kernel/acpi.c`
+- [`acpi_platform`](modules/headers.acpi_hw.h.md#acpi_platform) function in `headers/acpi_hw.h`
+- [`acpi_platform`](modules/kernel.acpi_hw.c.md#acpi_platform) function in `kernel/acpi_hw.c`
+- [`ACPI_PM1_SCI_EN`](modules/headers.acpi.h.md#acpi_pm1_sci_en) macro in `headers/acpi.h`
+- [`acpi_pm1_sleep_value`](modules/headers.acpi.h.md#acpi_pm1_sleep_value) function in `headers/acpi.h`
+- [`acpi_pm1_sleep_value`](modules/kernel.acpi.c.md#acpi_pm1_sleep_value) function in `kernel/acpi.c`
+- [`ACPI_PM1_SLP_EN`](modules/headers.acpi.h.md#acpi_pm1_slp_en) macro in `headers/acpi.h`
+- [`ACPI_PM1_SLP_TYP_MASK`](modules/headers.acpi.h.md#acpi_pm1_slp_typ_mask) macro in `headers/acpi.h`
+- [`ACPI_PM1_SLP_TYP_SHIFT`](modules/headers.acpi.h.md#acpi_pm1_slp_typ_shift) macro in `headers/acpi.h`
+- [`ACPI_PORT_MAX`](modules/kernel.acpi_hw.c.md#acpi_port_max) macro in `kernel/acpi_hw.c`
+- [`acpi_poweroff`](modules/headers.acpi_hw.h.md#acpi_poweroff) function in `headers/acpi_hw.h`
+- [`acpi_poweroff`](modules/kernel.acpi_hw.c.md#acpi_poweroff) function in `kernel/acpi_hw.c`
+- [`acpi_report`](modules/headers.acpi_hw.h.md#acpi_report) function in `headers/acpi_hw.h`
+- [`acpi_report`](modules/kernel.acpi_hw.c.md#acpi_report) function in `kernel/acpi_hw.c`
+- [`acpi_reset`](modules/headers.acpi_hw.h.md#acpi_reset) function in `headers/acpi_hw.h`
+- [`acpi_reset`](modules/kernel.acpi_hw.c.md#acpi_reset) function in `kernel/acpi_hw.c`
+- [`ACPI_RESET_WAIT_MS`](modules/kernel.acpi_hw.c.md#acpi_reset_wait_ms) macro in `kernel/acpi_hw.c`
+- [`ACPI_RSDP_ALIGN`](modules/headers.acpi.h.md#acpi_rsdp_align) macro in `headers/acpi.h`
+- [`ACPI_RSDP_LEN_OFF`](modules/kernel.acpi.c.md#acpi_rsdp_len_off) macro in `kernel/acpi.c`
+- [`ACPI_RSDP_OEM_OFF`](modules/kernel.acpi.c.md#acpi_rsdp_oem_off) macro in `kernel/acpi.c`
+- [`ACPI_RSDP_REV2`](modules/kernel.acpi.c.md#acpi_rsdp_rev2) macro in `kernel/acpi.c`
+- [`ACPI_RSDP_REV_OFF`](modules/kernel.acpi.c.md#acpi_rsdp_rev_off) macro in `kernel/acpi.c`
+- [`ACPI_RSDP_RSDT_OFF`](modules/kernel.acpi.c.md#acpi_rsdp_rsdt_off) macro in `kernel/acpi.c`
+- [`acpi_rsdp_scan`](modules/headers.acpi.h.md#acpi_rsdp_scan) function in `headers/acpi.h`
+- [`acpi_rsdp_scan`](modules/kernel.acpi.c.md#acpi_rsdp_scan) function in `kernel/acpi.c`
+- [`ACPI_RSDP_SIG`](modules/kernel.acpi.c.md#acpi_rsdp_sig) macro in `kernel/acpi.c`
+- [`ACPI_RSDP_SIG_LEN`](modules/kernel.acpi.c.md#acpi_rsdp_sig_len) macro in `kernel/acpi.c`
+- [`ACPI_RSDP_V1_LEN`](modules/headers.acpi.h.md#acpi_rsdp_v1_len) macro in `headers/acpi.h`
+- [`ACPI_RSDP_V2_LEN`](modules/headers.acpi.h.md#acpi_rsdp_v2_len) macro in `headers/acpi.h`
+- [`acpi_rsdp_valid`](modules/headers.acpi.h.md#acpi_rsdp_valid) function in `headers/acpi.h`
+- [`acpi_rsdp_valid`](modules/kernel.acpi.c.md#acpi_rsdp_valid) function in `kernel/acpi.c`
+- [`ACPI_RSDP_XSDT_OFF`](modules/kernel.acpi.c.md#acpi_rsdp_xsdt_off) macro in `kernel/acpi.c`
+- [`ACPI_RSDT_ENTRY_LEN`](modules/kernel.acpi.c.md#acpi_rsdt_entry_len) macro in `kernel/acpi.c`
+- [`acpi_s5_from_aml`](modules/kernel.acpi.c.md#acpi_s5_from_aml) function in `kernel/acpi.c`
+- [`ACPI_SIG_LEN`](modules/headers.acpi.h.md#acpi_sig_len) macro in `headers/acpi.h`
+- [`ACPI_SLEEP_WAIT_MS`](modules/kernel.acpi_hw.c.md#acpi_sleep_wait_ms) macro in `kernel/acpi_hw.c`
+- [`ACPI_TABLE_MAX`](modules/headers.acpi.h.md#acpi_table_max) macro in `headers/acpi.h`
+- [`ACPI_WINDOW_BYTES`](modules/kernel.acpi_hw.c.md#acpi_window_bytes) macro in `kernel/acpi_hw.c`
+- [`acpi_window_t`](modules/kernel.acpi_hw.c.md#acpi_window_t) struct in `kernel/acpi_hw.c`
+- [`ACPI_XSDT_ENTRY_LEN`](modules/kernel.acpi.c.md#acpi_xsdt_entry_len) macro in `kernel/acpi.c`
 - [`add_dir_entry`](modules/tools.mkfs.minifs.py.md#minifs-add_dir_entry) method of `MiniFS` in `tools.mkfs.minifs`
 - [`adderr`](modules/progs.nuklear.node_editor.c.md#adderr) function in `progs/nuklear/node_editor.c`
 - [`ADDON_CHUNK_LINE_MAX`](modules/mcp.minios_addons.py.md#addon_chunk_line_max) constant in `mcp.minios_addons`
@@ -406,6 +503,17 @@
 - [`AM_Ticker`](modules/progs.doomgeneric.am_map.h.md#am_ticker) function in `progs/doomgeneric/am_map.h`
 - [`AM_unloadPics`](modules/progs.doomgeneric.am_map.c.md#am_unloadpics) function in `progs/doomgeneric/am_map.c`
 - [`AM_updateLightLev`](modules/progs.doomgeneric.am_map.c.md#am_updatelightlev) function in `progs/doomgeneric/am_map.c`
+- [`AML_BYTE_PREFIX`](modules/kernel.acpi.c.md#aml_byte_prefix) macro in `kernel/acpi.c`
+- [`AML_DWORD_PREFIX`](modules/kernel.acpi.c.md#aml_dword_prefix) macro in `kernel/acpi.c`
+- [`AML_NAME_OP`](modules/kernel.acpi.c.md#aml_name_op) macro in `kernel/acpi.c`
+- [`AML_ONE_OP`](modules/kernel.acpi.c.md#aml_one_op) macro in `kernel/acpi.c`
+- [`AML_PACKAGE_OP`](modules/kernel.acpi.c.md#aml_package_op) macro in `kernel/acpi.c`
+- [`AML_PKGLEN_BYTES_MASK`](modules/kernel.acpi.c.md#aml_pkglen_bytes_mask) macro in `kernel/acpi.c`
+- [`AML_PKGLEN_BYTES_SHIFT`](modules/kernel.acpi.c.md#aml_pkglen_bytes_shift) macro in `kernel/acpi.c`
+- [`AML_ROOT_PREFIX`](modules/kernel.acpi.c.md#aml_root_prefix) macro in `kernel/acpi.c`
+- [`AML_S5_NAME`](modules/kernel.acpi.c.md#aml_s5_name) macro in `kernel/acpi.c`
+- [`AML_WORD_PREFIX`](modules/kernel.acpi.c.md#aml_word_prefix) macro in `kernel/acpi.c`
+- [`AML_ZERO_OP`](modules/kernel.acpi.c.md#aml_zero_op) macro in `kernel/acpi.c`
 - [`AMSTR_FOLLOWOFF`](modules/progs.doomgeneric.d_englsh.h.md#amstr_followoff) macro in `progs/doomgeneric/d_englsh.h`
 - [`AMSTR_FOLLOWON`](modules/progs.doomgeneric.d_englsh.h.md#amstr_followon) macro in `progs/doomgeneric/d_englsh.h`
 - [`AMSTR_GRIDOFF`](modules/progs.doomgeneric.d_englsh.h.md#amstr_gridoff) macro in `progs/doomgeneric/d_englsh.h`
@@ -505,6 +613,7 @@
 - [`attackrange`](modules/progs.doomgeneric.p_mobj.c.md#attackrange) variable in `progs/doomgeneric/p_mobj.c`
 - [`__attribute__`](modules/headers.sched.h.md#__attribute__) function in `headers/sched.h`
 - [`__attribute__`](modules/kernel.c.md#__attribute__) function in `kernel.c`
+- [`__attribute__`](modules/kernel.acpi_hw.c.md#__attribute__) function in `kernel/acpi_hw.c`
 - [`__attribute__`](modules/kernel.sched.c.md#__attribute__) function in `kernel/sched.c`
 - [`__attribute__`](modules/kernel.sched.c.md#__attribute__) function in `kernel/sched.c`
 - [`audio`](modules/progs.pokemon.platform_minios.c.md#audio) function in `progs/pokemon/platform_minios.c`
@@ -600,6 +709,13 @@
 - [`BIOS_DISK_EXT_REQ_MAGIC`](modules/headers.arch.x86.boot.bootdefs.h.md#bios_disk_ext_req_magic) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`BIOS_DISK_INT`](modules/headers.arch.x86.boot.bootdefs.h.md#bios_disk_int) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`BIOS_DISK_READ_EXT`](modules/headers.arch.x86.boot.bootdefs.h.md#bios_disk_read_ext) macro in `headers/arch/x86/boot/bootdefs.h`
+- [`BIOS_EBDA_MAX`](modules/headers.arch.x86.boot.bootdefs.h.md#bios_ebda_max) macro in `headers/arch/x86/boot/bootdefs.h`
+- [`BIOS_EBDA_MIN`](modules/headers.arch.x86.boot.bootdefs.h.md#bios_ebda_min) macro in `headers/arch/x86/boot/bootdefs.h`
+- [`BIOS_EBDA_SCAN_BYTES`](modules/headers.arch.x86.boot.bootdefs.h.md#bios_ebda_scan_bytes) macro in `headers/arch/x86/boot/bootdefs.h`
+- [`BIOS_EBDA_SEG_ADDR`](modules/headers.arch.x86.boot.bootdefs.h.md#bios_ebda_seg_addr) macro in `headers/arch/x86/boot/bootdefs.h`
+- [`BIOS_EBDA_SEG_SHIFT`](modules/headers.arch.x86.boot.bootdefs.h.md#bios_ebda_seg_shift) macro in `headers/arch/x86/boot/bootdefs.h`
+- [`BIOS_ROM_SCAN_END`](modules/headers.arch.x86.boot.bootdefs.h.md#bios_rom_scan_end) macro in `headers/arch/x86/boot/bootdefs.h`
+- [`BIOS_ROM_SCAN_START`](modules/headers.arch.x86.boot.bootdefs.h.md#bios_rom_scan_start) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`BIOS_VBE_GET_MODE_INFO`](modules/headers.arch.x86.boot.bootdefs.h.md#bios_vbe_get_mode_info) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`BIOS_VBE_SET_MODE`](modules/headers.arch.x86.boot.bootdefs.h.md#bios_vbe_set_mode) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`BIOS_VIDEO_INT`](modules/headers.arch.x86.boot.bootdefs.h.md#bios_video_int) macro in `headers/arch/x86/boot/bootdefs.h`
@@ -688,6 +804,9 @@
 - [`BOOT_PCM2_DMA_ADDR`](modules/headers.arch.x86.boot.bootdefs.h.md#boot_pcm2_dma_addr) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`BOOT_PCM2_DMA_BYTES`](modules/headers.arch.x86.boot.bootdefs.h.md#boot_pcm2_dma_bytes) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`BOOT_PM_STACK_TOP`](modules/headers.arch.x86.boot.bootdefs.h.md#boot_pm_stack_top) macro in `headers/arch/x86/boot/bootdefs.h`
+- [`BOOT_RSDP_ADDR`](modules/headers.arch.x86.boot.bootdefs.h.md#boot_rsdp_addr) macro in `headers/arch/x86/boot/bootdefs.h`
+- [`BOOT_RSDP_MAGIC`](modules/headers.arch.x86.boot.bootdefs.h.md#boot_rsdp_magic) macro in `headers/arch/x86/boot/bootdefs.h`
+- [`BOOT_RSDP_MAGIC_ADDR`](modules/headers.arch.x86.boot.bootdefs.h.md#boot_rsdp_magic_addr) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`BOOT_SB16_DMA_ADDR`](modules/headers.arch.x86.boot.bootdefs.h.md#boot_sb16_dma_addr) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`BOOT_SB16_DMA_BYTES`](modules/headers.arch.x86.boot.bootdefs.h.md#boot_sb16_dma_bytes) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`BOOT_SEG_NULL`](modules/headers.arch.x86.boot.bootdefs.h.md#boot_seg_null) macro in `headers/arch/x86/boot/bootdefs.h`
@@ -1664,6 +1783,7 @@
 - [`efi_block_media`](modules/boot.uefi_stub.c.md#efi_block_media) struct in `boot/uefi_stub.c`
 - [`efi_boot_services`](modules/boot.uefi_stub.c.md#efi_boot_services) struct in `boot/uefi_stub.c`
 - [`EFI_BUFFER_TOO_SMALL`](modules/boot.uefi_stub.c.md#efi_buffer_too_small) macro in `boot/uefi_stub.c`
+- [`efi_config_table`](modules/boot.uefi_stub.c.md#efi_config_table) struct in `boot/uefi_stub.c`
 - [`efi_file`](modules/boot.uefi_stub.c.md#efi_file) type_alias in `boot/uefi_stub.c`
 - [`efi_file`](modules/boot.uefi_stub.c.md#efi_file) struct in `boot/uefi_stub.c`
 - [`EFI_FILE_MODE_READ`](modules/boot.uefi_stub.c.md#efi_file_mode_read) macro in `boot/uefi_stub.c`
@@ -3306,6 +3426,10 @@
 - [`kaslr_pick`](modules/arch.x86.boot.stage2.S.md#kaslr_pick) function in `arch/x86/boot/stage2.S`
 - [`katol`](modules/headers.kernel.h.md#katol) function in `headers/kernel.h`
 - [`katol`](modules/kernel.string.c.md#katol) function in `kernel/string.c`
+- [`KBC_CMD_PULSE_RESET`](modules/kernel.acpi_hw.c.md#kbc_cmd_pulse_reset) macro in `kernel/acpi_hw.c`
+- [`KBC_DRAIN_SPINS`](modules/kernel.acpi_hw.c.md#kbc_drain_spins) macro in `kernel/acpi_hw.c`
+- [`KBC_STATUS_IBF`](modules/kernel.acpi_hw.c.md#kbc_status_ibf) macro in `kernel/acpi_hw.c`
+- [`KBC_STATUS_PORT`](modules/kernel.acpi_hw.c.md#kbc_status_port) macro in `kernel/acpi_hw.c`
 - [`kbd_alt`](modules/drivers.kbd.c.md#kbd_alt) macro in `drivers/kbd.c`
 - [`kbd_altgr`](modules/drivers.kbd.c.md#kbd_altgr) macro in `drivers/kbd.c`
 - [`kbd_available`](modules/drivers.kbd.c.md#kbd_available) function in `drivers/kbd.c`
@@ -3779,6 +3903,7 @@
 - [`LAPIC_EOI_OFF`](modules/smp.c.md#lapic_eoi_off) macro in `smp.c`
 - [`LAPIC_ICR_ALL_EXC`](modules/smp.c.md#lapic_icr_all_exc) macro in `smp.c`
 - [`LAPIC_ICR_BUSY`](modules/smp.c.md#lapic_icr_busy) macro in `smp.c`
+- [`LAPIC_ICR_DEST_SHIFT`](modules/smp.c.md#lapic_icr_dest_shift) macro in `smp.c`
 - [`LAPIC_ICR_HI`](modules/smp.c.md#lapic_icr_hi) macro in `smp.c`
 - [`LAPIC_ICR_IDLE_SPINS`](modules/smp.c.md#lapic_icr_idle_spins) macro in `smp.c`
 - [`LAPIC_ICR_INIT`](modules/smp.c.md#lapic_icr_init) macro in `smp.c`
@@ -3803,6 +3928,7 @@
 - [`LAPIC_TIMER_DIVIDE_16`](modules/smp.c.md#lapic_timer_divide_16) macro in `smp.c`
 - [`LAPIC_TIMER_INIT`](modules/smp.c.md#lapic_timer_init) macro in `smp.c`
 - [`LAPIC_TIMER_PERIODIC`](modules/smp.c.md#lapic_timer_periodic) macro in `smp.c`
+- [`LAPIC_XAPIC_MAX_ID`](modules/smp.c.md#lapic_xapic_max_id) macro in `smp.c`
 - [`last_dns`](modules/progs.asm.mtop.s.md#last_dns) function in `progs/asm/mtop.s`
 - [`last_dns_ms`](modules/progs.asm.mtop.s.md#last_dns_ms) function in `progs/asm/mtop.s`
 - [`last_sock`](modules/progs.asm.mtop.s.md#last_sock) function in `progs/asm/mtop.s`
@@ -4550,6 +4676,7 @@
 - [`malloc`](modules/progs.src.lzss.c.md#malloc) function in `progs/src/lzss.c`
 - [`malloc`](modules/progs.src.sign.c.md#malloc) function in `progs/src/sign.c`
 - [`malloc`](modules/progs.topogpt3.topogpt3.c.md#malloc) function in `progs/topogpt3/topogpt3.c`
+- [`map`](modules/kernel.acpi_hw.c.md#map) function in `kernel/acpi_hw.c`
 - [`map_label`](modules/tools.doom_pwad.py.md#doompwadconfig-map_label) attribute of `DoomPwadConfig` in `tools.doom_pwad`
 - [`MAPBLOCKSHIFT`](modules/progs.doomgeneric.p_local.h.md#mapblockshift) macro in `progs/doomgeneric/p_local.h`
 - [`MAPBLOCKSIZE`](modules/progs.doomgeneric.p_local.h.md#mapblocksize) macro in `progs/doomgeneric/p_local.h`
@@ -5824,6 +5951,7 @@
 - [`openrange`](modules/progs.doomgeneric.p_local.h.md#openrange) variable in `progs/doomgeneric/p_local.h`
 - [`opentop`](modules/progs.doomgeneric.p_local.h.md#opentop) variable in `progs/doomgeneric/p_local.h`
 - [`opl_io_port`](modules/progs.doomgeneric.i_sound.c.md#opl_io_port) variable in `progs/doomgeneric/i_sound.c`
+- [`otherwise`](modules/headers.acpi.h.md#otherwise) function in `headers/acpi.h`
 - [`OUT`](modules/tools.gen_minifs.py.md#out) constant in `tools.gen_minifs`
 - [`OUT`](modules/tools.mkpak1.py.md#out) constant in `tools.mkpak1`
 - [`outb`](modules/headers.kernel.h.md#outb) function in `headers/kernel.h`
@@ -6186,6 +6314,9 @@
 - [`PCI_REG_COMMAND`](modules/headers.drivers.pci.h.md#pci_reg_command) macro in `headers/drivers/pci.h`
 - [`PCI_REG_HEADER_TYPE`](modules/headers.drivers.pci.h.md#pci_reg_header_type) macro in `headers/drivers/pci.h`
 - [`PCI_REG_VENDOR_ID`](modules/headers.drivers.pci.h.md#pci_reg_vendor_id) macro in `headers/drivers/pci.h`
+- [`PCI_RESET_HARD`](modules/kernel.acpi_hw.c.md#pci_reset_hard) macro in `kernel/acpi_hw.c`
+- [`PCI_RESET_PORT`](modules/kernel.acpi_hw.c.md#pci_reset_port) macro in `kernel/acpi_hw.c`
+- [`PCI_RESET_SOFT`](modules/kernel.acpi_hw.c.md#pci_reset_soft) macro in `kernel/acpi_hw.c`
 - [`PCI_SUBCLASS_PCI_BRIDGE`](modules/headers.drivers.pci.h.md#pci_subclass_pci_bridge) macro in `headers/drivers/pci.h`
 - [`PCI_SUBCLASS_XHCI`](modules/headers.drivers.pci.h.md#pci_subclass_xhci) macro in `headers/drivers/pci.h`
 - [`pcm2_active`](modules/drivers.pcm2.c.md#pcm2_active) function in `drivers/pcm2.c`
@@ -6389,6 +6520,10 @@
 - [`pixels`](modules/headers.vga_fb.h.md#pixels) function in `headers/vga_fb.h`
 - [`plain_acq`](modules/tools.check_spin_discipline.py.md#config-plain_acq) attribute of `Config` in `tools.check_spin_discipline`
 - [`plain_rel`](modules/tools.check_spin_discipline.py.md#config-plain_rel) attribute of `Config` in `tools.check_spin_discipline`
+- [`platform_poweroff`](modules/headers.acpi_hw.h.md#platform_poweroff) function in `headers/acpi_hw.h`
+- [`platform_poweroff`](modules/kernel.acpi_hw.c.md#platform_poweroff) function in `kernel/acpi_hw.c`
+- [`platform_reboot`](modules/headers.acpi_hw.h.md#platform_reboot) function in `headers/acpi_hw.h`
+- [`platform_reboot`](modules/kernel.acpi_hw.c.md#platform_reboot) function in `kernel/acpi_hw.c`
 - [`player_angle`](modules/tools.doom_pwad.py.md#doompwadconfig-player_angle) attribute of `DoomPwadConfig` in `tools.doom_pwad`
 - [`player_names`](modules/progs.doomgeneric.g_game.c.md#player_names) variable in `progs/doomgeneric/g_game.c`
 - [`player_s`](modules/progs.doomgeneric.d_player.h.md#player_s) struct in `progs/doomgeneric/d_player.h`
@@ -6623,7 +6758,8 @@
 - [`Q2SND_SILENCE`](modules/progs.quake2generic.snddma_minios.c.md#q2snd_silence) macro in `progs/quake2generic/snddma_minios.c`
 - [`qemu`](modules/tools.boot_wl.py.md#wlbootconfig-qemu) attribute of `WlBootConfig` in `tools.boot_wl`
 - [`QEMU_BIN`](modules/tools.minios_hyper.py.md#hyperconfig-qemu_bin) attribute of `HyperConfig` in `tools.minios_hyper`
-- [`QEMU_PM_PORT`](modules/kernel.shell.c.md#qemu_pm_port) macro in `kernel/shell.c`
+- [`QEMU_PM1A_CNT_PORT`](modules/kernel.acpi_hw.c.md#qemu_pm1a_cnt_port) macro in `kernel/acpi_hw.c`
+- [`QEMU_SLP_EN_S5`](modules/kernel.acpi_hw.c.md#qemu_slp_en_s5) macro in `kernel/acpi_hw.c`
 - [`QG_CaptureMouse`](modules/progs.quake2generic.q2generic_minios.c.md#qg_capturemouse) function in `progs/quake2generic/q2generic_minios.c`
 - [`QG_GetMouseDiff`](modules/progs.quake2generic.q2generic_minios.c.md#qg_getmousediff) function in `progs/quake2generic/q2generic_minios.c`
 - [`QG_Milliseconds`](modules/progs.quake2generic.q2generic_minios.c.md#qg_milliseconds) function in `progs/quake2generic/q2generic_minios.c`
@@ -7851,6 +7987,7 @@
 - [`smp_ap_entry`](modules/headers.smp.h.md#smp_ap_entry) function in `headers/smp.h`
 - [`smp_ap_idle_loop`](modules/headers.sched.h.md#smp_ap_idle_loop) function in `headers/sched.h`
 - [`smp_ap_idle_loop`](modules/kernel.sched.c.md#smp_ap_idle_loop) function in `kernel/sched.c`
+- [`SMP_AP_WAIT_MS`](modules/smp.c.md#smp_ap_wait_ms) macro in `smp.c`
 - [`smp_dbg_bad_gs`](modules/headers.sched.h.md#smp_dbg_bad_gs) variable in `headers/sched.h`
 - [`smp_dbg_ipis`](modules/headers.smp.h.md#smp_dbg_ipis) variable in `headers/smp.h`
 - [`smp_dbg_lvt`](modules/headers.smp.h.md#smp_dbg_lvt) variable in `headers/smp.h`
@@ -7860,10 +7997,12 @@
 - [`smp_idle_polls`](modules/headers.sched.h.md#smp_idle_polls) variable in `headers/sched.h`
 - [`smp_init`](modules/headers.smp.h.md#smp_init) function in `headers/smp.h`
 - [`smp_init`](modules/smp.c.md#smp_init) function in `smp.c`
+- [`SMP_INIT_DELAY_MS`](modules/smp.c.md#smp_init_delay_ms) macro in `smp.c`
 - [`smp_ipi_broadcast`](modules/headers.smp.h.md#smp_ipi_broadcast) function in `headers/smp.h`
 - [`smp_lock`](modules/headers.smp.h.md#smp_lock) variable in `headers/smp.h`
 - [`smp_nmi_broadcast`](modules/headers.smp.h.md#smp_nmi_broadcast) function in `headers/smp.h`
 - [`smp_nmi_broadcast`](modules/smp.c.md#smp_nmi_broadcast) function in `smp.c`
+- [`SMP_SIPI_DELAY_MS`](modules/smp.c.md#smp_sipi_delay_ms) macro in `smp.c`
 - [`snapshot`](modules/tools.minios_hyper.py.md#guest-snapshot) method of `Guest` in `tools.minios_hyper`
 - [`snapshot`](modules/mcp.minios_mcp.py.md#miniossession-snapshot) method of `MiniOSSession` in `mcp.minios_mcp`
 - [`snapshot`](modules/tools.boot_wl.py.md#wlboot-snapshot) method of `WlBoot` in `tools.boot_wl`
@@ -8235,6 +8374,7 @@
 - [`strcmp`](modules/progs.src.sign.c.md#strcmp) function in `progs/src/sign.c`
 - [`strcmp`](modules/progs.topogpt3.topogpt3.c.md#strcmp) function in `progs/topogpt3/topogpt3.c`
 - [`strcmp`](modules/progs.vedit.vedit.c.md#strcmp) function in `progs/vedit/vedit.c`
+- [`stream`](modules/headers.acpi.h.md#stream) function in `headers/acpi.h`
 - [`strict_name`](modules/tools.minifs_saves.py.md#strict_name) function in `tools.minifs_saves`
 - [`StringBuilder`](modules/progs.lisp.lisp.c.md#stringbuilder) struct in `progs/lisp/lisp.c`
 - [`strlen`](modules/progs.src.aes.c.md#strlen) function in `progs/src/aes.c`

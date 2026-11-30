@@ -11,6 +11,7 @@
 #include "pcache.h"
 #include "sched.h"
 #include "smp.h"
+#include "acpi_hw.h"
 #include "percpu_rq.h"
 #include "vga_fb.h"
 #include "pcspk.h"
@@ -222,10 +223,10 @@ static const char *shell_name_base(const char *path) {
  * only the shell dispatch below knows them, so they are listed once here
  * for the completer instead of hiding behind the file tiers). */
 static const char *shell_builtin_names[] = {
-    "bootlog", "cat", "catfs", "cd", "clear", "clip", "clock", "date", "desktop",
+    "acpi", "bootlog", "cat", "catfs", "cd", "clear", "clip", "clock", "date", "desktop",
     "echo", "edit", "ext4", "fat", "fx", "gdb", "gfx", "hash", "help", "httpd", "irqstat", "jobs", "kbd", "kill", "kstack",
     "load", "ls", "lsfs", "ltrace", "mem", "minifetch",     "mkdir", "mount", "mrun", "mv", "net",
-    "nice", "panic", "perf", "poweroff", "ps", "pwd", "rlimit", "rm", "rmdir", "run",
+    "nice", "panic", "perf", "poweroff", "ps", "pwd", "reboot", "rlimit", "rm", "rmdir", "run",
     "schedtop", "sclog", "seccomp", "sh", "sleep", "smp", "strace", "trace", "unmount", "unzip",
     "usb",
     "vfstest", "vmmap", "vol", "wait", "wm", "zip", "vblk", "vnet", "nvme", "ahci",
@@ -1027,16 +1028,18 @@ static int shell_load(const char *fname, char *progname_out, void **entry_out) {
     return kind;
 }
 
-static inline void outw_port(unsigned short port, unsigned short val) {
-    __asm__ volatile("outw %0, %1" : : "a"(val), "Nd"(port));
-}
-
-#define QEMU_PM_PORT 0x604
-
+/** Docstring: `poweroff`: ACPI S5 from the parsed FADT and DSDT, then the
+ * legacy QEMU PM port; never returns. */
 static void shell_cmd_poweroff(void) {
     vga_puts("powering off\n");
-    outw_port(QEMU_PM_PORT, 0x2000);
-    while (1) __asm__ volatile("hlt");
+    platform_poweroff();
+}
+
+/** Docstring: `reboot`: FADT reset register, PCI reset port, keyboard
+ * controller pulse, then a triple fault; never returns. */
+static void shell_cmd_reboot(void) {
+    vga_puts("rebooting\n");
+    platform_reboot();
 }
 
 /* ---- Runnable-file resolution (objects/ bin/ cvm/) ----
@@ -2918,7 +2921,7 @@ void shell_exec_builtin(int argc, char **argv) {
         vga_puts("Commands: help clear ls lsfs cat catfs echo edit vedit rm mkdir cd pwd ps load run sh\n");
         vga_puts("          net trace strace ltrace vmmap schedtop irqstat bootlog gdb date vol kbd gfx wm hash\n");
         vga_puts("          unzip zip smp kstack mem minifetch sb16 perf clock jobs wait kill sleep mrun\n");
-        vga_puts("          rmdir rlimit nice seccomp poweroff mount unmount vfstest httpd clip panic\n");
+        vga_puts("          rmdir rlimit nice seccomp poweroff reboot acpi mount unmount vfstest httpd clip panic\n");
         vga_puts("  ls [dir]           list files (under the cwd by default)\n");
         vga_puts("  lsfs               list files on the MiniFS disk filesystem\n");
         vga_puts("  catfs <file>       print a file from MiniFS\n");
@@ -2997,6 +3000,12 @@ void shell_exec_builtin(int argc, char **argv) {
     }
     else if (kstrcmp(argv[0], "poweroff") == 0) {
         shell_cmd_poweroff();
+    }
+    else if (kstrcmp(argv[0], "reboot") == 0) {
+        shell_cmd_reboot();
+    }
+    else if (kstrcmp(argv[0], "acpi") == 0) {
+        acpi_report();
     }
     else if (kstrcmp(argv[0], "edit") == 0) {
         shell_cmd_edit(argc, argv);

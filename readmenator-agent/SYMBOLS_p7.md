@@ -3,6 +3,60 @@ Previous: [SYMBOLS_p6.md](SYMBOLS_p6.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `rlimit_cpu_exceeded` | function | `headers/sched.h:397` | `int rlimit_cpu_exceeded(int pid);` |
+| `rlimit_cpu_tick` | function | `headers/sched.h:398` | `void rlimit_cpu_tick(int pid);` |
+| `sched_idle_on_kernel_cr3` | function | `headers/sched.h:359` | `int sched_idle_on_kernel_cr3(int cpu);` |
+| `sched_init` | function | `headers/sched.h:379` | `void sched_init(void);` |
+| `sched_lock` | variable | `headers/sched.h:337` | `extern spinlock_t sched_lock;` |
+| `sched_ready` | variable | `headers/sched.h:338` | `extern volatile int sched_ready;` |
+| `sched_set_nice` | function | `headers/sched.h:393` | `int sched_set_nice(int pid, int nice);` |
+| `schedtop_report` | function | `headers/sched.h:381` | `void schedtop_report(void);` |
+| `schedule` | function | `headers/sched.h:392` | `void schedule(void);` |
+| `seccomp_allow_one` | function | `headers/sched.h:395` | `int seccomp_allow_one(int pid, int n);` |
+| `seccomp_denied` | function | `headers/sched.h:396` | `int seccomp_denied(int pid, int n);` |
+| `seccomp_deny_one` | function | `headers/sched.h:394` | `int seccomp_deny_one(int pid, int n);` |
+| `shell_nchildren` | function | `headers/sched.h:447` | `int shell_nchildren(void);` |
+| `shell_reap_nb` | function | `headers/sched.h:445` | `int shell_reap_nb(int *pid_out, int *code_out);` |
+| `shell_reap_one` | function | `headers/sched.h:446` | `int shell_reap_one(int pid, int *code_out);` |
+| `smp_ap_idle_loop` | function | `headers/sched.h:389` | `void smp_ap_idle_loop(void);` |
+| `smp_dbg_bad_gs` | variable | `headers/sched.h:367` | `extern volatile unsigned smp_dbg_bad_gs;` |
+| `smp_dispatches` | variable | `headers/sched.h:360` | `extern volatile unsigned long smp_dispatches[MAX_CPUS];` |
+| `smp_idle_polls` | variable | `headers/sched.h:361` | `extern volatile unsigned long smp_idle_polls[MAX_CPUS];` |
+| `switch_save_only` | function | `headers/sched.h:401` | `void switch_save_only(proc_t *prev);` |
+| `switch_to` | function | `headers/sched.h:399` | `void switch_to(proc_t *prev, proc_t *next);` |
+| `switch_to_notrap` | function | `headers/sched.h:400` | `void switch_to_notrap(proc_t *prev, proc_t *next);` |
+| `sys_ticks` | variable | `headers/sched.h:335` | `extern volatile uint64_t sys_ticks;` |
+| `syscall_frame_current` | function | `headers/sched.h:245` | `const syscall_frame_t *syscall_frame_current(void);` |
+| `syscall_frame_t` | struct | `headers/sched.h:235` | `` |
+| `timer_tick` | function | `headers/sched.h:453` | `void timer_tick(void);` |
+| `tss_init_ap` | function | `headers/sched.h:388` | `void tss_init_ap(int cpu);` |
+| `user_program_active` | variable | `headers/sched.h:336` | `extern volatile int user_program_active;` |
+| `yield` | function | `headers/sched.h:409` | `void yield(void);` |
+| `SBPF_A` | macro | `headers/seccomp_bpf.h:84` | `#define SBPF_A` |
+| `SBPF_ABS` | macro | `headers/seccomp_bpf.h:63` | `#define SBPF_ABS` |
+| `SBPF_ADD` | macro | `headers/seccomp_bpf.h:66` | `#define SBPF_ADD` |
+| `SBPF_ALU` | macro | `headers/seccomp_bpf.h:57` | `#define SBPF_ALU` |
+| `SBPF_AND` | macro | `headers/seccomp_bpf.h:71` | `#define SBPF_AND` |
+| `SBPF_AUDIT_ARCH_X86_64` | macro | `headers/seccomp_bpf.h:49` | `#define SBPF_AUDIT_ARCH_X86_64` |
+| `SBPF_CLASS` | macro | `headers/seccomp_bpf.h:52` | `#define SBPF_CLASS(c)` |
+| `SBPF_DATA_SIZE` | macro | `headers/seccomp_bpf.h:31` | `#define SBPF_DATA_SIZE` |
+| `SBPF_DIV` | macro | `headers/seccomp_bpf.h:69` | `#define SBPF_DIV` |
+| `SBPF_ERR_INVALID` | macro | `headers/seccomp_bpf.h:35` | `#define SBPF_ERR_INVALID` |
+| `SBPF_IMM` | macro | `headers/seccomp_bpf.h:62` | `#define SBPF_IMM` |
+| `SBPF_JA` | macro | `headers/seccomp_bpf.h:77` | `#define SBPF_JA` |
+| `SBPF_JEQ` | macro | `headers/seccomp_bpf.h:78` | `#define SBPF_JEQ` |
+| `SBPF_JGE` | macro | `headers/seccomp_bpf.h:80` | `#define SBPF_JGE` |
+| `SBPF_JGT` | macro | `headers/seccomp_bpf.h:79` | `#define SBPF_JGT` |
+| `SBPF_JMP` | macro | `headers/seccomp_bpf.h:58` | `#define SBPF_JMP` |
+| `SBPF_JSET` | macro | `headers/seccomp_bpf.h:81` | `#define SBPF_JSET` |
+| `SBPF_K` | macro | `headers/seccomp_bpf.h:82` | `#define SBPF_K` |
+| `SBPF_LD` | macro | `headers/seccomp_bpf.h:53` | `#define SBPF_LD` |
+| `SBPF_LDX` | macro | `headers/seccomp_bpf.h:54` | `#define SBPF_LDX` |
+| `SBPF_LEN` | macro | `headers/seccomp_bpf.h:65` | `#define SBPF_LEN` |
+| `SBPF_LSH` | macro | `headers/seccomp_bpf.h:72` | `#define SBPF_LSH` |
+| `SBPF_MAX_INSNS` | macro | `headers/seccomp_bpf.h:30` | `#define SBPF_MAX_INSNS` |
+| `SBPF_MEM` | macro | `headers/seccomp_bpf.h:64` | `#define SBPF_MEM` |
+| `SBPF_MEMWORDS` | macro | `headers/seccomp_bpf.h:32` | `#define SBPF_MEMWORDS` |
 | `SBPF_MISC` | macro | `headers/seccomp_bpf.h:60` | `#define SBPF_MISC` |
 | `SBPF_MOD` | macro | `headers/seccomp_bpf.h:75` | `#define SBPF_MOD` |
 | `SBPF_MUL` | macro | `headers/seccomp_bpf.h:68` | `#define SBPF_MUL` |
@@ -442,59 +496,5 @@ Previous: [SYMBOLS_p6.md](SYMBOLS_p6.md)
 | `vga_fb_gfx_view_name` | function | `headers/vga_fb.h:220` | `const char *vga_fb_gfx_view_name(void);` |
 | `vga_fb_hide_text_cursor` | function | `headers/vga_fb.h:197` | `void vga_fb_hide_text_cursor(void);` |
 | `vga_fb_history_page` | function | `headers/vga_fb.h:184` | `void vga_fb_history_page(int dir);` |
-| `vga_fb_init` | function | `headers/vga_fb.h:177` | `void vga_fb_init(void);` |
-| `vga_fb_is_fullscreen` | function | `headers/vga_fb.h:210` | `int vga_fb_is_fullscreen(void);` |
-| `vga_fb_is_minimized` | function | `headers/vga_fb.h:209` | `int vga_fb_is_minimized(void);` |
-| `vga_fb_layout_cycle` | function | `headers/vga_fb.h:249` | `void vga_fb_layout_cycle(void);` |
-| `vga_fb_layout_get` | function | `headers/vga_fb.h:250` | `int vga_fb_layout_get(void);` |
-| `vga_fb_layout_name` | function | `headers/vga_fb.h:251` | `const char *vga_fb_layout_name(void);` |
-| `vga_fb_layout_set` | function | `headers/vga_fb.h:248` | `int vga_fb_layout_set(int mode);` |
-| `vga_fb_list_windows` | function | `headers/vga_fb.h:252` | `void vga_fb_list_windows(void);` |
-| `vga_fb_mouse_init` | function | `headers/vga_fb.h:261` | `void vga_fb_mouse_init(void);` |
-| `vga_fb_mouse_tick` | function | `headers/vga_fb.h:256` | `void vga_fb_mouse_tick(void);` |
-| `vga_fb_move_terminal` | function | `headers/vga_fb.h:204` | `void vga_fb_move_terminal(int dx, int dy);` |
-| `vga_fb_nterms_get` | function | `headers/vga_fb.h:244` | `int vga_fb_nterms_get(void);` |
-| `vga_fb_pixel` | function | `headers/vga_fb.h:186` | `void vga_fb_pixel(int x, int y, uint8_t color);` |
-| `vga_fb_pixel_rgb` | function | `headers/vga_fb.h:189` | `void vga_fb_pixel_rgb(int x, int y, uint8_t r, uint8_t g, uint8_t b);` |
-| `vga_fb_ps2_owner` | function | `headers/vga_fb.h:243` | `int vga_fb_ps2_owner(int pid);` |
-| `vga_fb_putc_term` | function | `headers/vga_fb.h:193` | `void vga_fb_putc_term(char c);` |
-| `vga_fb_puts_term` | function | `headers/vga_fb.h:194` | `void vga_fb_puts_term(const char *s);` |
-| `vga_fb_read_rgb` | function | `headers/vga_fb.h:34` | `unsigned long vga_fb_read_rgb(int x, int y);` |
-| `vga_fb_rect` | function | `headers/vga_fb.h:187` | `void vga_fb_rect(int x, int y, int w, int h, uint8_t color);` |
-| `vga_fb_rect_rgb` | function | `headers/vga_fb.h:190` | `void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b);` |
-| `vga_fb_reset_default` | function | `headers/vga_fb.h:207` | `void vga_fb_reset_default(void);` |
-| `vga_fb_resize` | function | `headers/vga_fb.h:206` | `void vga_fb_resize(int dcols, int drows);` |
-| `vga_fb_set_gfx_mode` | function | `headers/vga_fb.h:303` | `void vga_fb_set_gfx_mode(int on);` |
-| `vga_fb_set_gfx_palette` | function | `headers/vga_fb.h:38` | `void vga_fb_set_gfx_palette(const unsigned char *pal);` |
-| `vga_fb_snap_window` | function | `headers/vga_fb.h:205` | `void vga_fb_snap_window(int zone);` |
-| `vga_fb_str` | function | `headers/vga_fb.h:192` | `void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg);` |
-| `vga_fb_term_close_focused` | function | `headers/vga_fb.h:246` | `int vga_fb_term_close_focused(void);` |
-| `vga_fb_term_feed` | function | `headers/vga_fb.h:183` | `void vga_fb_term_feed(const char *line, int len);` |
-| `vga_fb_term_ring_init` | function | `headers/vga_fb.h:182` | `void vga_fb_term_ring_init(void);` |
-| `vga_fb_term_split` | function | `headers/vga_fb.h:245` | `int vga_fb_term_split(void);` |
-| `vga_fb_text_cursor` | function | `headers/vga_fb.h:196` | `void vga_fb_text_cursor(int col);` |
-| `vga_fb_theme_name` | function | `headers/vga_fb.h:237` | `int vga_fb_theme_name(char *dst, int cap);` |
-| `vga_fb_tile_all` | function | `headers/vga_fb.h:247` | `void vga_fb_tile_all(void);` |
-| `vga_fb_toggle_fullscreen` | function | `headers/vga_fb.h:203` | `void vga_fb_toggle_fullscreen(void);` |
-| `vga_fb_toggle_minimize` | function | `headers/vga_fb.h:208` | `void vga_fb_toggle_minimize(void);` |
-| `vga_fb_wait_tick` | function | `headers/vga_fb.h:260` | `void vga_fb_wait_tick(void);` |
-| `vga_fx_burn_rect` | function | `headers/vga_fb.h:287` | `void vga_fx_burn_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb, int stride);` |
-| `vga_fx_enabled` | function | `headers/vga_fb.h:280` | `int vga_fx_enabled(void);` |
-| `vga_fx_free` | function | `headers/vga_fb.h:283` | `void vga_fx_free(unsigned int *buf);` |
-| `vga_fx_genie_rect` | function | `headers/vga_fb.h:289` | `void vga_fx_genie_rect(int wx, int wy, int ww, int wh, int tx, int ty, const unsigned int *bgb, const unsigned int...` |
-| `vga_fx_melt_from_black` | function | `headers/vga_fb.h:286` | `void vga_fx_melt_from_black(int x, int y, int w, int h, const unsigned int *newb);` |
-| `vga_fx_melt_rect` | function | `headers/vga_fb.h:284` | `void vga_fx_melt_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb);` |
-| `vga_fx_restore_rect` | function | `headers/vga_fb.h:282` | `void vga_fx_restore_rect(int x, int y, int w, int h, const unsigned int *buf);` |
-| `vga_fx_snap_rect` | function | `headers/vga_fb.h:281` | `unsigned int *vga_fx_snap_rect(int x, int y, int w, int h);` |
-| `wm_clear_close` | function | `headers/vga_fb.h:254` | `void wm_clear_close(void);` |
-| `wm_close_pending` | function | `headers/vga_fb.h:253` | `int wm_close_pending(void);` |
-| `wm_gfx_mode_active` | function | `headers/vga_fb.h:255` | `int wm_gfx_mode_active(void);` |
-| `VGA_FX_COLS_MAX` | macro | `headers/vga_fx.h:27` | `#define VGA_FX_COLS_MAX` |
-| `VGA_FX_CONFIG_DEFAULT` | macro | `headers/vga_fx.h:24` | `#define VGA_FX_CONFIG_DEFAULT` |
-| `VGA_FX_FRAME_MS` | macro | `headers/vga_fx.h:140` | `#define VGA_FX_FRAME_MS` |
-| `VGA_FX_H` | macro | `headers/vga_fx.h:13` | `#define VGA_FX_H` |
-| `VGA_FX_HEAT_MAX` | macro | `headers/vga_fx.h:146` | `#define VGA_FX_HEAT_MAX` |
-| `VGA_FX_HEAT_STEP` | macro | `headers/vga_fx.h:143` | `#define VGA_FX_HEAT_STEP` |
-| `VGA_FX_MOTION_DEFAULT` | macro | `headers/vga_fx.h:173` | `#define VGA_FX_MOTION_DEFAULT` |
 
 Next: [SYMBOLS_p8.md](SYMBOLS_p8.md)
