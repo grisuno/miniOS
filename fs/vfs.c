@@ -1,5 +1,6 @@
 #include "kernel.h"
 #include "minifs.h"
+#include "perm.h"
 #include "fat32.h"
 #include "ext4.h"
 
@@ -366,6 +367,7 @@ static int minifs_vfs_open(const char *path, int mode, void **handle) {
     if (ino < 0) return -1;
     MiniFSInode st;
     if (minifs_stat(ino, &st) < 0) return -1;
+    if (minifs_access_ino(ino, want_write ? PERM_W : PERM_R) < 0) return -1;
     if (want_write && mode == 1 && st.size > 0)
         minifs_truncate(ino, 0);
     minifs_handle_t *h = kmalloc(sizeof(minifs_handle_t));
@@ -747,6 +749,15 @@ int vfs_close(vfs_file_t *f) {
     f->handle = 0;
     f->mount_idx = -1;
     return rc;
+}
+
+int vfs_owner(vfs_file_t *f, unsigned *uid, unsigned *gid) {
+    if (!f || !uid || !gid) return -1;
+    if (f->ops && f->ops->owner)
+        return f->ops->owner(f->handle, uid, gid);
+    *uid = 0;
+    *gid = 0;
+    return 0;
 }
 
 int vfs_fstat(vfs_file_t *f, unsigned long *size_out) {

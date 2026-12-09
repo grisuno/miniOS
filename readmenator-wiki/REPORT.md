@@ -1,6 +1,6 @@
 # Audit Report
 
-*Project: miniOS | 2026-11-30 | offline, deterministic*
+*Project: miniOS | 2026-12-09 | offline, deterministic*
 
 ## Confidence Trail
 
@@ -8,16 +8,16 @@ Every edge is tagged. Extracted means parsed from source; inferred means derived
 
 | Confidence | Count | Meaning |
 |------------|-------|---------|
-| EXTRACTED | 1424 | Resolved import edges parsed from source |
-| EXTRACTED | 2299 | Raw import statements (may include externals) |
+| EXTRACTED | 1455 | Resolved import edges parsed from source |
+| EXTRACTED | 2343 | Raw import statements (may include externals) |
 | INFERRED | 5 | Surprising cross-community bridges |
 | AMBIGUOUS | 0 | No uncertain edges are emitted by the static scanner |
 
 ## Coverage
 
-- Files: 607, communities: 11
-- File doc coverage: 541/607
-- Orphans (no docs at any level): 47
+- Files: 627, communities: 11
+- File doc coverage: 552/627
+- Orphans (no docs at any level): 53
 - Layers detected: 5
 - Security findings: 0
 - Large files (>256KB, maybe generated): 1 (sign.s)
@@ -31,7 +31,7 @@ Every edge is tagged. Extracted means parsed from source; inferred means derived
 
 ## Token Benchmark
 
-- Wiki index plus community pages estimate: ~250769 tokens (chars/4).
+- Wiki index plus community pages estimate: ~255625 tokens (chars/4).
 - Full re-read of every source file would cost strictly more on any non-trivial project; this wiki is the cheaper entry point.
 - Generation cost: $0, offline, no network calls.
 

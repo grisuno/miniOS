@@ -43,6 +43,7 @@ class FS:
         r['direct']=[u32(b,24+j*4) for j in range(10)]
         r['indirect']=u32(b,64); r['dindirect']=u32(b,68)
         r['flags']=u32(b,72); r['checksum']=u32(b,76)
+        r['gid']=u32(b,80)
         return r
     def read(self, ino):
         r = self.inode(ino)

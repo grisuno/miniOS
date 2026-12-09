@@ -216,22 +216,29 @@ long sys_linux_wait4(long a1, long a2, long a3, long a4, long a5, long a6) {
     int options = (int)a3;
     int pid = (int)a1;
     int found = 0;
+    int kind = WAIT_KIND_NONE;
     int code;
     (void)a4; (void)a5; (void)a6;
     if (a2 && !user_range_ok((unsigned long)a2, sizeof(int))) return EFAULT;
-    if (options & ~LINUX_WNOHANG) return LINUX_EINVAL;
+    if (options & ~(LINUX_WNOHANG | LINUX_WUNTRACED | LINUX_WCONTINUED))
+        return LINUX_EINVAL;
     if (pid == 0 || pid < -1) pid = -1;
-    code = do_waitpid_linux(pid, (options & LINUX_WNOHANG) != 0, &found);
+    code = do_waitpid_linux(pid, options, &found, &kind);
     if (code == WAITPID_NOCHILD) return LINUX_ECHILD;
     if (code == WAITPID_NONE) return 0;
-    if (status) *status = linux_wait_status(code);
+    if (code == WAITPID_EINTR) return -4;
+    if (status) {
+        if (kind == WAIT_KIND_STOPPED) *status = ((code & 0xff) << 8) | 0x7f;
+        else if (kind == WAIT_KIND_CONTINUED) *status = 0xffff;
+        else *status = linux_wait_status(code);
+    }
     return found;
 }
 
-/* Signals whose default action terminates the process. MiniOS installs
- * no user handlers (rt_sigaction is accepted and recorded nowhere), so the
- * default action is the only one: these terminate, every other signal
- * (SIGCHLD, SIGWINCH, SIGCONT, SIGURG, real-time signals) is ignored. */
+/* Signals whose default action terminates the process, for the legacy
+ * pid-0 tgkill unwind path. Processes with a pid use signal_send's
+ * default-action table (kernel/signal.c), which also covers real-time
+ * signals and user handlers. */
 int linux_signal_fatal(long sig) {
     static const long fatal[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
                                   14, 15, 24, 25, 26, 27, 29, 30, 31 };
@@ -241,19 +248,55 @@ int linux_signal_fatal(long sig) {
     return 0;
 }
 
-/* kill(pid, sig): sig 0 only probes that pid exists; a fatal signal ends
- * the target as killed by sig (wait4 reports WTERMSIG); any other signal
- * is delivered to its default action, ignore. Process groups (pid <= 0)
- * are not modelled. */
+/* kill(pid, sig): sig 0 only probes that pid exists; otherwise the
+ * signal goes through signal_send, so a user handler is queued and
+ * delivered on the target's next syscall return, a default terminating
+ * signal ends it as killed by sig (wait4 reports WTERMSIG), and an
+ * ignored default is a no-op. pid 0 signals the caller's own process
+ * group and a negative pid the group -pid. */
 long sys_linux_kill(long a1, long a2, long a3, long a4, long a5, long a6) {
     proc_t *t;
     (void)a3; (void)a4; (void)a5; (void)a6;
     if (a2 < 0 || a2 > LINUX_SIGNAL_MAX) return LINUX_EINVAL;
-    if (a1 <= 0 || a1 >= MAX_PROCS) return LINUX_ESRCH;
+    if (a1 < 0) {
+        int r = signal_send_pgrp((int)-a1, (int)a2);
+        return r == 0 ? 0 : LINUX_ESRCH;
+    }
+    if (a1 == 0) {
+        int g = do_getpgid(0);
+        if (g < 0) return LINUX_ESRCH;
+        return signal_send_pgrp(g, (int)a2) == 0 ? 0 : LINUX_ESRCH;
+    }
+    if (a1 >= MAX_PROCS) return LINUX_ESRCH;
     t = proc_get((int)a1);
     if (!t || t->state == PROC_FREE || t->state == PROC_ZOMBIE) return LINUX_ESRCH;
-    if (a2 == 0 || !linux_signal_fatal(a2)) return 0;
-    return do_kill_code((int)a1, (int)-a2) == 0 ? 0 : LINUX_ESRCH;
+    if (a2 == 0) return 0;
+    return signal_send((int)a1, (int)a2);
+}
+
+long sys_linux_setpgid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    return do_setpgid((int)a1, (int)a2);
+}
+
+long sys_linux_getpgrp(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
+    return do_getpgid(0);
+}
+
+long sys_linux_getpgid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
+    return do_getpgid((int)a1);
+}
+
+long sys_linux_setsid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
+    return do_setsid();
+}
+
+long sys_linux_getsid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
+    return do_getsid((int)a1);
 }
 
 long sys_linux_gettid(long a1, long a2, long a3, long a4, long a5, long a6) {

@@ -10,6 +10,8 @@
 #include "drivers/ahci.h"
 #include "pcache.h"
 #include "sched.h"
+#include "tty.h"
+#include "ksignal.h"
 #include "smp.h"
 #include "acpi_hw.h"
 #include "percpu_rq.h"
@@ -219,13 +221,44 @@ static const char *shell_name_base(const char *path) {
     return base;
 }
 
+/* Login session state (docs/spec/users.md): a verified account posts an
+ * identity through MINIOS_SYS_LOGIN; the shell adopts it when it regains
+ * control and keeps it until `exit`. One request and one session at a
+ * time, so a nested login cannot overwrite the saved identity. */
+static cred_t shell_login_pending;
+static int shell_login_have;
+static int shell_session_active;
+static cred_t shell_session_saved;
+
+int shell_login_post(const cred_t *c) {
+    if (!c || shell_login_have || shell_session_active) return -1;
+    shell_login_pending = *c;
+    shell_login_have = 1;
+    return 0;
+}
+
+static void shell_session_begin(void) {
+    shell_session_saved = procs[current_pid].cred;
+    procs[current_pid].cred = shell_login_pending;
+    shell_login_have = 0;
+    shell_session_active = 1;
+    kprintf("login: session uid=%u gid=%u (exit to log out)\n",
+            shell_login_pending.uid, shell_login_pending.gid);
+}
+
+static void shell_session_end(void) {
+    procs[current_pid].cred = shell_session_saved;
+    shell_session_active = 0;
+    kprintf("logout\n");
+}
+
 /* Builtin names for first-word TAB completion (zsh completes builtins;
  * only the shell dispatch below knows them, so they are listed once here
  * for the completer instead of hiding behind the file tiers). */
 static const char *shell_builtin_names[] = {
     "acpi", "bootlog", "cat", "catfs", "cd", "clear", "clip", "clock", "date", "desktop",
-    "echo", "edit", "ext4", "fat", "fx", "gdb", "gfx", "hash", "help", "httpd", "irqstat", "jobs", "kbd", "kill", "kstack",
-    "load", "ls", "lsfs", "ltrace", "mem", "minifetch",     "mkdir", "mount", "mrun", "mv", "net",
+    "echo", "edit", "exit", "ext4", "fat", "fx", "gdb", "gfx", "hash", "help", "httpd", "irqstat", "jobs", "kbd", "kill", "kstack",
+    "chmod", "load", "ls", "lsfs", "ltrace", "mem", "minifetch",     "mkdir", "mount", "mrun", "mv", "net",
     "nice", "panic", "perf", "poweroff", "ps", "pwd", "reboot", "rlimit", "rm", "rmdir", "run",
     "schedtop", "sclog", "seccomp", "sh", "sleep", "smp", "strace", "trace", "unmount", "unzip",
     "usb",
@@ -902,6 +935,7 @@ void shell_run(void) {
     desktop_unflag("quit");
     shell_run_init();
     while (1) {
+        if (shell_login_have) shell_session_begin();
         /* Reap finished background jobs before printing the prompt, so a
          * dead job never lingers past one command and pid slots cannot
          * leak. At a fresh prompt act is empty, so the report cannot
@@ -1414,12 +1448,28 @@ static int shell_read_elf_bytes(const char *name, unsigned char **out,
  * timer preempts involuntarily per OSDev's preemptive model), and on
  * Ctrl+C kills the whole foreground set like SIGINT, then reaps. Returns
  * the last exit code (130 when interrupted). */
+/* 1 when pid is alive and stopped (job control), 0 otherwise. */
+static int shell_child_stopped(int pid) {
+    int st = 0;
+    spin_lock(&sched_lock);
+    proc_t *p = proc_get(pid);
+    if (p && p->state == PROC_STOPPED) st = 1;
+    spin_unlock(&sched_lock);
+    return st;
+}
+
 static int shell_wait_fg(int *pids, int n, int kill_on_int) {
     int ndone = 0, last = 0;
     int done[8] = {0,0,0,0,0,0,0,0};
     int i;
     if (n > 8) n = 8;
     shell_fg_active = 1;
+    /* One process group per foreground job: every spawned member joins
+     * the first pid's group, which owns the console until the job ends,
+     * so ^C/^Z reach the whole pipeline and its descendants (ISIG in the
+     * tty signals the same group). */
+    for (i = 0; i < n; i++) do_setpgid(pids[i], pids[0]);
+    console_tty.fg_pgrp = pids[0];
     for (;;) {
         int alive = 0;
         for (i = 0; i < n; i++) {
@@ -1430,6 +1480,13 @@ static int shell_wait_fg(int *pids, int n, int kill_on_int) {
                 ndone++;
                 last = code;
                 kprintf("mrun: pid %d exit code: %d\n", pids[i], code);
+                continue;
+            }
+            if (shell_child_stopped(pids[i])) {
+                done[i] = 1;
+                ndone++;
+                kprintf("mrun: pid %d stopped (kill -CONT %d to resume)\n",
+                        pids[i], pids[i]);
                 continue;
             }
             /* A pid the shell no longer owns (reaped elsewhere, slot
@@ -1447,17 +1504,23 @@ static int shell_wait_fg(int *pids, int n, int kill_on_int) {
                 else { done[i] = 1; ndone++; }
             }
         }
-        if (ndone >= n) { shell_fg_active = 0; return last; }
-        if (!alive) { shell_fg_active = 0; return last; }
+        if (ndone >= n) { shell_fg_active = 0; console_tty.fg_pgrp = 0; return last; }
+        if (!alive) { shell_fg_active = 0; console_tty.fg_pgrp = 0; return last; }
+        if (console_peek() == 0x1a) {
+            console_getc();
+            kprintf("^Z\n");
+            signal_send_pgrp(pids[0], LINUX_SIGTSTP);
+            continue;
+        }
         if (console_peek() == 0x03) {
             console_getc();
             kprintf("^C\n");
             if (kill_on_int) {
-                for (i = 0; i < n; i++)
-                    if (!done[i]) do_kill(pids[i]);
+                signal_send_pgrp(pids[0], LINUX_SIGINT);
                 last = 130;
             } else {
                 shell_fg_active = 0;
+                console_tty.fg_pgrp = 0;
                 return 130;
             }
             continue;
@@ -1506,6 +1569,7 @@ static void shell_cmd_mrun(int argc, char **argv) {
         pids[npids++] = pid;
     }
     if (bg) {
+        for (i = 0; i < npids; i++) do_setpgid(pids[i], pids[i]);
         if (npids) kprintf("mrun: %d job(s) in background\n", npids);
         return;
     }
@@ -1537,6 +1601,7 @@ static void shell_run_bg(const char *name, int argc, char **argv) {
     pid = proc_spawn_elf(name, data, size, argc, argv);
     kfree(data);
     if (pid < 0) { kprintf("run: %s: spawn failed\n", name); return; }
+    do_setpgid(pid, pid);
     kprintf("run: %s started as job pid %d\n", name, pid);
 }
 
@@ -1667,6 +1732,7 @@ static void shell_cmd_desktop(int argc, char **argv) {
         pid = proc_spawn_elf("wlcomp", data, size, 2, pargv);
         kfree(data);
         if (pid < 0) { vga_puts("desktop: spawn failed\n"); return; }
+        do_setpgid(pid, pid);
         desktop_srv_pid = pid;
         kprintf("desktop: wayland up (server pid %d)\n", pid);
         vga_puts("desktop: click focuses, drag moves, rim resizes, X closes\n");
@@ -2073,8 +2139,9 @@ static void shell_cmd_wm(int argc, char **argv) {
  * preemptive model: involuntary preemption is the backstop, not the norm).
  * Exits surface three ways: the fg wait prints them, `wait` reaps on demand,
  * and the prompt auto-reaps leftovers as `job done`, so pid slots never
- * leak. Ctrl+C kills the foreground set (SIGKILL semantics; rt_sigaction
- * handlers stay a stub, so no guest handler runs). Limits: background is
+ * leak. Ctrl+C kills the foreground set (SIGKILL semantics; the tty
+ * SIGINT path that would let a guest handler run is a later increment).
+ * Limits: background is
  * ET_EXEC/DYN only (ET_REL/.cvm refuse `&`), one shared fd table and VMA
  * tree (mmap-heavy jobs stay best-effort), legacy blocking `run` ignores
  * Ctrl+C (it never polls the console). */
@@ -2083,6 +2150,7 @@ static const char *shell_proc_state(int st) {
     case PROC_READY: return "ready";
     case PROC_RUNNING: return "run";
     case PROC_BLOCKED: return "wait";
+    case PROC_STOPPED: return "stop";
     case PROC_ZOMBIE: return "done";
     case PROC_SWITCHING: return "spawn";
     default: return "?";
@@ -2917,8 +2985,13 @@ static void shell_cross_cat(const char *drv, const char *imgarg,
 }
 
 void shell_exec_builtin(int argc, char **argv) {
+    if (kstrcmp(argv[0], "exit") == 0) {
+        if (shell_session_active) shell_session_end();
+        else vga_puts("exit: no login session (use poweroff)\n");
+        return;
+    }
     if (kstrcmp(argv[0], "help") == 0) {
-        vga_puts("Commands: help clear ls lsfs cat catfs echo edit vedit rm mkdir cd pwd ps load run sh\n");
+        vga_puts("Commands: help clear ls lsfs cat catfs echo edit vedit rm mkdir cd pwd ps load run sh exit\n");
         vga_puts("          net trace strace ltrace vmmap schedtop irqstat bootlog gdb date vol kbd gfx wm hash\n");
         vga_puts("          unzip zip smp kstack mem minifetch sb16 perf clock jobs wait kill sleep mrun\n");
         vga_puts("          rmdir rlimit nice seccomp poweroff reboot acpi mount unmount vfstest httpd clip panic\n");
@@ -3056,7 +3129,11 @@ void shell_exec_builtin(int argc, char **argv) {
                 return;
             }
             KFILE *kf = kfopen(argv[fi], "r");
-            if (!kf) { kprintf("cat: %s: no such file\n", argv[fi]); return; }
+            if (!kf) {
+                if (kerrno == EACCES) kprintf("cat: %s: permission denied\n", argv[fi]);
+                else kprintf("cat: %s: no such file\n", argv[fi]);
+                return;
+            }
             char c;
             while (kfread(&c, 1, 1, kf) == 1)
                 vga_putc(c);
@@ -3135,6 +3212,36 @@ void shell_exec_builtin(int argc, char **argv) {
             return;
         }
         kprintf("rm: %s: no such file\n", argv[1]);
+    }
+    else if (kstrcmp(argv[0], "chmod") == 0) {
+        /* `chmod <octal-mode> <file>`: permission bits of one MiniFS file,
+         * through the same ownership check as the chmod syscall (owner or
+         * root).  The mode is restored into an existing inode only, so this
+         * never creates a file.
+         */
+        char resolved[RAMDISK_FNAME_LEN];
+        unsigned mode = 0;
+        const char *m = argv[1];
+        if (argc < 3) { vga_puts("usage: chmod <octal-mode> <file>\n"); return; }
+        if (*m == 0) { vga_puts("chmod: bad mode\n"); return; }
+        while (*m) {
+            if (*m < '0' || *m > '7') { vga_puts("chmod: bad mode\n"); return; }
+            mode = mode * 8 + (unsigned)(*m - '0');
+            m++;
+        }
+        if (!shell_resolve_arg("chmod", argv[2], "no such file", resolved)) return;
+        if (!minifs_is_mounted() || minifs_chmod(resolved, (unsigned short)mode) < 0) {
+            kprintf("chmod: %s: failed\n", argv[2]);
+            return;
+        }
+        {
+            char mbuf[8];
+            int mi = 7;
+            unsigned mm = mode;
+            mbuf[mi] = 0;
+            do { mbuf[--mi] = (char)('0' + (mm & 7)); mm >>= 3; } while (mm && mi > 0);
+            kprintf("chmod: %s is now %s\n", resolved, &mbuf[mi]);
+        }
     }
     else if (kstrcmp(argv[0], "mv") == 0) {
         /* `mv <src> <dst>`: one file, same filesystem, through fs_rename

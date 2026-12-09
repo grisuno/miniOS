@@ -115,6 +115,8 @@ static int ext_inode_off(const fsimg_t *img, const ext_geo_t *g,
 typedef struct {
     int isdir;
     unsigned long size;
+    unsigned uid;
+    unsigned gid;
     int use_extents;
     unsigned char iblock[60];
 } ext_ino_t;
@@ -140,6 +142,8 @@ static int ext_read_inode(const fsimg_t *img, const ext_geo_t *g,
         return -1;
     }
     out->isdir = ((mode & EXT4_S_IFMT) == EXT4_S_IFDIR) ? 1 : 0;
+    out->uid = ext_ld16(ib + 2) | ((unsigned)ext_ld16(ib + 120) << 16);
+    out->gid = ext_ld16(ib + 24) | ((unsigned)ext_ld16(ib + 122) << 16);
     sz = ext_ld32(ib + 4) | (ext_ld32(ib + 108) << 32);
     out->size = sz;
     flags = (unsigned)ext_ld32(ib + 32);
@@ -619,6 +623,15 @@ int ext4_vfs_open(const char *path, int mode, void **handle) {
     h->bs = g.bs;
     h->ino = ino;
     h->file_size = sz;
+    {
+        ext_ino_t st;
+        if (ext_read_inode(&fimg, &g, ino, &st) < 0) {
+            kfree(h);
+            return -1;
+        }
+        h->uid = st.uid;
+        h->gid = st.gid;
+    }
     *handle = h;
     return 0;
 }
@@ -684,6 +697,14 @@ int ext4_vfs_fstat(void *handle, unsigned long *size_out) {
     return 0;
 }
 
+int ext4_vfs_owner(void *handle, unsigned *uid, unsigned *gid) {
+    ext4_handle_t *h = (ext4_handle_t *)handle;
+    if (!h || !uid || !gid) return -1;
+    *uid = h->uid;
+    *gid = h->gid;
+    return 0;
+}
+
 int ext4_vfs_truncate(void *handle, unsigned long size) {
     (void)handle;
     (void)size;
@@ -737,6 +758,7 @@ const vfs_ops_t ext4_vfs_ops = {
     .fstat    = ext4_vfs_fstat,
     .truncate = ext4_vfs_truncate,
     .readdir  = ext4_vfs_readdir,
+    .owner    = ext4_vfs_owner,
 };
 
 /* First Linux-native partition: MBR 0x83 first (proven by a

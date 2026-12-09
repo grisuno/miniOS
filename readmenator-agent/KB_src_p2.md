@@ -1,5 +1,127 @@
-# Subsystem: src (page 2 of 3)
+# Subsystem: src (page 2 of 4)
 Previous: [KB_src.md](KB_src.md)
+
+## progs/src/json.c
+- Doc: command path JSON tool: validate, pretty-print and query.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `js_read_all` (function, line 58) `static char *js_read_all(const char *name, int *len)`
+  - `js_new` (function, line 76) `static int js_new(void)`
+  - `js_skip_ws` (function, line 81) `static void js_skip_ws(void)`
+  - `js_peek` (function, line 89) `static int js_peek(void)`
+  - `js_parse_string` (function, line 97) `static int js_parse_string(void)`
+  - `js_parse_number` (function, line 133) `static int js_parse_number(void)`
+  - `js_key_match` (function, line 143) `static int js_key_match(int child, const char *key)`
+  - `js_parse_object` (function, line 147) `static int js_parse_object(void)`
+  - `js_parse_array` (function, line 182) `static int js_parse_array(void)`
+  - `js_parse_value` (function, line 211) `static int js_parse_value(void)`
+  - `js_indent` (function, line 281) `static void js_indent(int n)`
+  - `js_print_str` (function, line 286) `static void js_print_str(const char *s)`
+  - `js_print_value` (function, line 303) `static void js_print_value(int node, int depth)`
+  - `js_find_member` (function, line 347) `static int js_find_member(int obj, const char *key)`
+  - `js_array_at` (function, line 357) `static int js_array_at(int arr, int idx)`
+  - `js_query` (function, line 369) `static int js_query(int root, const char *path)`
+  - `main` (function, line 401) `int main(int argc, char **argv)`
+  - `js_str` (function, line 5) `* members keep their key in js_str (the member value node) and their value * in the node itself, and object members...`
+  - `free` (function, line 14) `void free();`
+  - `printf` (function, line 15) `int printf();`
+  - `putchar` (function, line 16) `int putchar();`
+  - `puts` (function, line 17) `int puts();`
+  - `strlen` (function, line 18) `int strlen();`
+  - `strcmp` (function, line 19) `int strcmp();`
+  - `fopen` (function, line 20) `void *fopen();`
+  - `fclose` (function, line 21) `int fclose();`
+  - `fread` (function, line 22) `int fread();`
+  - `fseek` (function, line 23) `int fseek();`
+  - `ftell` (function, line 24) `int ftell();`
+  - `rewind` (function, line 25) `void rewind();`
+  - `JS_MAX_NODES` (macro, line 27) `#define JS_MAX_NODES`
+  - `JS_POOL` (macro, line 28) `#define JS_POOL`
+  - `JS_NULL` (macro, line 30) `#define JS_NULL`
+  - `JS_BOOL` (macro, line 31) `#define JS_BOOL`
+  - `JS_NUM` (macro, line 32) `#define JS_NUM`
+  - `JS_STR` (macro, line 33) `#define JS_STR`
+  - `JS_OBJ` (macro, line 34) `#define JS_OBJ`
+  - `JS_ARR` (macro, line 35) `#define JS_ARR`
+  - `JS_SEEK_END` (macro, line 37) `#define JS_SEEK_END`
+  - `JS_EXIT_OK` (macro, line 38) `#define JS_EXIT_OK`
+  - `JS_EXIT_FAIL` (macro, line 39) `#define JS_EXIT_FAIL`
+
+## progs/src/kmem.c
+- Doc: Kernel-pointer rejection probe.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `syscall3` (function, line 7) `static long syscall3(long n, long a1, long a2, long a3)`
+  - `exit_now` (function, line 14) `static void exit_now(long code)`
+  - `_start` (function, line 18) `void _start(void)`
+
+## progs/src/ldhello.c
+- Layer: utility
+- Language: c
+- Symbols:
+  - `main` (function, line 1) `int main(void)`
+
+## progs/src/login.c
+- Doc: lg_field: lg_syscall6(LG_SYS_nanosleep, 0, 0, 0, 0, 0, 0); } if (c == '\n') break; buf[n++] = c...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `lg_note` (struct, line 17)
+  - `lg_sha` (struct, line 59)
+  - `lg_syscall6` (function, line 30) `static long lg_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+  - `lg_ror` (function, line 80) `static unsigned lg_ror(unsigned x, unsigned n)`
+  - `lg_sha_block` (function, line 82) `static void lg_sha_block(struct lg_sha *c, const unsigned char *p)`
+  - `lg_sha_init` (function, line 106) `static void lg_sha_init(struct lg_sha *c)`
+  - `lg_sha_update` (function, line 113) `static void lg_sha_update(struct lg_sha *c, const void *data, unsigned long len)`
+  - `lg_sha_final` (function, line 125) `static void lg_sha_final(struct lg_sha *c, unsigned char out[32])`
+  - `lg_hmac` (function, line 143) `static void lg_hmac(const unsigned char *key, unsigned klen,
+                    const unsigned c...`
+  - `lg_pbkdf2` (function, line 167) `static void lg_pbkdf2(const char *pass, unsigned plen,
+                      const unsigned char ...`
+  - `lg_strlen` (function, line 183) `static unsigned long lg_strlen(const char *s)`
+  - `lg_write` (function, line 189) `static void lg_write(const char *s)`
+  - `lg_streq` (function, line 193) `static int lg_streq(const char *a, const char *b)`
+  - `lg_hexval` (function, line 198) `static int lg_hexval(int c)`
+  - `lg_hex2` (function, line 204) `static int lg_hex2(const char *s, unsigned char *out, unsigned cap, unsigned *len)`
+  - `lg_read_file` (function, line 216) `static int lg_read_file(const char *path, char *buf, unsigned cap)`
+  - `lg_lflag` (function, line 243) `static unsigned lg_lflag(const unsigned char *tio)`
+  - `lg_set_lflag` (function, line 248) `static void lg_set_lflag(unsigned char *tio, unsigned v)`
+  - `lg_get_tio` (function, line 255) `static int lg_get_tio(unsigned char *tio)`
+  - `lg_set_tio` (function, line 259) `static void lg_set_tio(unsigned char *tio)`
+  - `lg_read_line` (function, line 263) `static int lg_read_line(char *buf, unsigned cap, int secret)`
+  - `lg_field` (function, line 292) `static const char *lg_field(const char *line, int idx, char *out, unsigned cap)`
+  - `lg_parse_uint` (function, line 308) `static int lg_parse_uint(const char *s, unsigned *out)`
+  - `lg_find_user` (function, line 320) `static int lg_find_user(const char *user, unsigned *uid, unsigned *gid,
+                        c...`
+  - `lg_shadow_hash` (function, line 340) `static int lg_shadow_hash(const char *user, char *hash, unsigned cap)`
+  - `lg_member` (function, line 357) `static int lg_member(const char *list, const char *user)`
+  - `lg_collect_groups` (function, line 372) `static int lg_collect_groups(const char *user, unsigned primary,
+                             uns...`
+  - `lg_verify` (function, line 395) `static int lg_verify(const char *user, const char *pass)`
+  - `lg_entry` (function, line 437) `void lg_entry(long argc, char **argv)`
+  - `LG_SYS_login` (macro, line 43) `#define LG_SYS_login`
+  - `LG_SYS_ioctl` (macro, line 44) `#define LG_SYS_ioctl`
+  - `LG_SYS_read` (macro, line 45) `#define LG_SYS_read`
+  - `LG_SYS_write` (macro, line 46) `#define LG_SYS_write`
+  - `LG_SYS_open` (macro, line 47) `#define LG_SYS_open`
+  - `LG_SYS_close` (macro, line 48) `#define LG_SYS_close`
+  - `LG_SYS_execve` (macro, line 49) `#define LG_SYS_execve`
+  - `LG_SYS_nanosleep` (macro, line 50) `#define LG_SYS_nanosleep`
+  - `LG_SYS_exit` (macro, line 51) `#define LG_SYS_exit`
+  - `LG_SYS_geteuid` (macro, line 52) `#define LG_SYS_geteuid`
+  - `LG_SYS_setuid` (macro, line 53) `#define LG_SYS_setuid`
+  - `LG_SYS_setgid` (macro, line 54) `#define LG_SYS_setgid`
+  - `LG_SYS_setgroups` (macro, line 55) `#define LG_SYS_setgroups`
+  - `LG_NGROUPS` (macro, line 57) `#define LG_NGROUPS`
+  - `LG_ISIG` (macro, line 236) `#define LG_ISIG`
+  - `LG_ICANON` (macro, line 237) `#define LG_ICANON`
+  - `LG_ECHO` (macro, line 238) `#define LG_ECHO`
+  - `LG_ECHOE` (macro, line 239) `#define LG_ECHOE`
+  - `LG_ECHOK` (macro, line 240) `#define LG_ECHOK`
+  - `LG_ECHOCTL` (macro, line 241) `#define LG_ECHOCTL`
+- Depends on: `progs/minios_abi.h`
 
 ## progs/src/lxabi.c
 - Doc: Linux process, thread and descriptor ABI probe (FreeDom
@@ -68,7 +190,7 @@ Previous: [KB_src.md](KB_src.md)
   - `LXABI_CLOSE_RANGE_NR` (macro, line 59) `#define LXABI_CLOSE_RANGE_NR`
   - `LXABI_PAGE` (macro, line 60) `#define LXABI_PAGE`
   - `LXABI_COW_WORD` (macro, line 61) `#define LXABI_COW_WORD`
-- Depends on: `headers/sched.h`, `kernel/string.c`, `kernel/time.c`
+- Depends on: `headers/sched.h`, `kernel/signal.c`, `kernel/string.c`, `kernel/time.c`
 
 ## progs/src/lxhello.c
 - Doc: lmain: static void lx_write_int(long v) { char buf[24]; int i = (int)sizeof(buf); int neg = 0...
@@ -331,156 +453,6 @@ Previous: [KB_src.md](KB_src.md)
   - `MMUTEX_SPINS` (macro, line 34) `#define MMUTEX_SPINS`
 - Depends on: `progs/minios_abi.h`
 - Imported by: `progs/src/fptest.c`, `progs/src/scfuzz.c`, `progs/src/thdemo.c`
-
-## progs/src/mtop.c
-- Doc: ASCII real-time system monitor for MiniOS.
-- Layer: utility
-- Language: c
-- Symbols:
-  - `sc3` (function, line 63) `static long sc3(long n, long a1, long a2, long a3)`
-  - `mtop_time` (function, line 72) `static long mtop_time(void)`
-  - `mtop_rtc` (function, line 76) `static long mtop_rtc(int *h, int *m, int *s)`
-  - `mtop_key` (function, line 80) `static long mtop_key(void)`
-  - `mtop_minfo` (function, line 84) `static long mtop_minfo(long sel, long *o1, long *o2)`
-  - `emit` (function, line 90) `static void emit(char *s)`
-  - `mtop_quit_key` (function, line 94) `static int mtop_quit_key(long k)`
-  - `mtop_clear_ansi` (function, line 103) `static void mtop_clear_ansi(void)`
-  - `mtop_clear` (function, line 113) `static void mtop_clear(void)`
-  - `mtop_atoi` (function, line 117) `static int mtop_atoi(char *s)`
-  - `mtop_putu` (function, line 136) `static void mtop_putu(long v)`
-  - `mtop_put2` (function, line 158) `static void mtop_put2(int v)`
-  - `mtop_put_kb` (function, line 163) `static void mtop_put_kb(long kb)`
-  - `mtop_bar` (function, line 179) `static void mtop_bar(long v, long max, int w)`
-  - `mtop_hist_max` (function, line 194) `static long mtop_hist_max(long *h, int n)`
-  - `mtop_hist_push` (function, line 204) `static void mtop_hist_push(long *h, long v)`
-  - `mtop_spark` (function, line 214) `static void mtop_spark(long *h, int n)`
-  - `mtop_mem` (function, line 242) `static long mtop_mem(long *used, long *freeb, long *total)`
-  - `mtop_cpu` (function, line 253) `static long mtop_cpu(long *count, long *busy)`
-  - `mtop_disk_open` (function, line 289) `static void mtop_disk_open(void)`
-  - `mtop_disk_read` (function, line 313) `static long mtop_disk_read(long *bytes)`
-  - `mtop_net_probe` (function, line 337) `static long mtop_net_probe(long *dns_ms, long *sock_ok)`
-  - `mtop_frame` (function, line 355) `static void mtop_frame(int n)`
-  - `main` (function, line 531) `int main(int argc, char **argv)`
-  - `syscall` (function, line 12) `* * All system figures come from the MINFO syscall (251): heap used / * free, ramdisk used / cap, MiniFS free /...`
-  - `putchar` (function, line 35) `int putchar();`
-  - `strlen` (function, line 36) `int strlen();`
-  - `strcmp` (function, line 37) `int strcmp();`
-  - `fopen` (function, line 38) `void *fopen();`
-  - `fclose` (function, line 39) `int fclose();`
-  - `fread` (function, line 40) `int fread();`
-  - `rewind` (function, line 41) `void rewind();`
-  - `socket` (function, line 42) `int socket();`
-  - `close` (function, line 43) `int close();`
-  - `net_dns_resolve` (function, line 44) `int net_dns_resolve();`
-  - `MTOP_HIST` (macro, line 46) `#define MTOP_HIST`
-  - `MTOP_DISK_BUF` (macro, line 47) `#define MTOP_DISK_BUF`
-  - `MTOP_DISK_MAX` (macro, line 48) `#define MTOP_DISK_MAX`
-  - `MTOP_MINFO` (macro, line 49) `#define MTOP_MINFO`
-
-## progs/src/mvrn.c
-- Doc: mvrn -- rename(82) syscall probe.
-- Layer: utility
-- Language: c
-- Symbols:
-  - `mvrn_sc3` (function, line 9) `static long mvrn_sc3(long n, long a1, long a2, long a3)`
-  - `mvrn_write` (function, line 16) `static void mvrn_write(const char *s, unsigned long len)`
-  - `mvrn_exit` (function, line 20) `static void mvrn_exit(long code)`
-  - `mvrn_fail` (function, line 24) `static void mvrn_fail(int step)`
-  - `lmain` (function, line 32) `int lmain(void)`
-
-## progs/src/nx.c
-- Doc: NX probe.
-- Layer: utility
-- Language: c
-- Symbols:
-  - `write_str` (function, line 11) `static long write_str(const char *s, long n)`
-  - `exit_now` (function, line 19) `static void exit_now(long code)`
-  - `_start` (function, line 23) `void _start(void)`
-
-## progs/src/opl3.c
-- Doc: opl3_set_instrument: } static long sys_open(long on) { long r; __asm__...
-- Layer: utility
-- Language: c
-- Symbols:
-  - `note_t` (struct, line 102)
-  - `sys_time` (function, line 36) `static long sys_time(void)`
-  - `sys_open` (function, line 39) `static long sys_open(long on)`
-  - `sys_submit` (function, line 42) `static long sys_submit(const void *buf, long len)`
-  - `busy_ms` (function, line 46) `static void busy_ms(long ms)`
-  - `opl3_set_instrument` (function, line 52) `static void opl3_set_instrument(opl3_chip *chip)`
-  - `opl3_note` (function, line 69) `static void opl3_note(opl3_chip *chip, unsigned block, unsigned fnum, int on)`
-  - `render` (function, line 77) `static void render(opl3_chip *chip, long ms, long *fail)`
-  - `main` (function, line 107) `int main(void)`
-  - `SYS_TIME` (macro, line 21) `#define SYS_TIME`
-  - `SYS_SB16_OPEN` (macro, line 22) `#define SYS_SB16_OPEN`
-  - `SYS_SB16_SUBMIT` (macro, line 23) `#define SYS_SB16_SUBMIT`
-  - `SYS_WRITE` (macro, line 24) `#define SYS_WRITE`
-  - `SAMPLE_RATE` (macro, line 28) `#define SAMPLE_RATE`
-  - `STEREO_FRAMES` (macro, line 29) `#define STEREO_FRAMES`
-  - `MONO_BYTES` (macro, line 30) `#define MONO_BYTES`
-  - `BUF_MS` (macro, line 32) `#define BUF_MS`
-  - `F_NUM_FACTOR` (macro, line 34) `#define F_NUM_FACTOR`
-- Depends on: `kernel/string.c`, `progs/minios_abi.h`
-- Imported by: `progs/piano/piano.c`
-
-## progs/src/pcmap.c
-- Doc: pcmap probe: file-backed MAP_PRIVATE mmap shares text.
-- Layer: utility
-- Language: c
-- Symbols:
-  - `sc_open` (function, line 12) `static long sc_open(const char *p)`
-  - `sc_mmap` (function, line 21) `static long sc_mmap(long len, long prot, long flags, long fd, long off)`
-  - `sc_write` (function, line 34) `static long sc_write(long fd, const char *s, long n)`
-  - `sc_exit` (function, line 42) `static void sc_exit(long code)`
-  - `sc_fnv` (function, line 46) `static unsigned long sc_fnv(const char *p, long n)`
-  - `sc_hex8` (function, line 56) `static void sc_hex8(unsigned long v, char *out)`
-  - `sc_munmap` (function, line 65) `static long sc_munmap(long addr, long len)`
-  - `_start` (function, line 75) `void _start(void)`
-
-## progs/src/pip.c
-- Doc: pip -- launcher for `python3 -m pip`, and pip3 as a copy of this image.
-- Layer: utility
-- Language: c
-- Symbols:
-  - `pip_note` (struct, line 30)
-  - `main` (function, line 45) `int main(int argc, char **argv)`
-  - `PIP_PYTHON_PATH` (macro, line 19) `#define PIP_PYTHON_PATH`
-  - `PIP_MODULE_FLAG` (macro, line 21) `#define PIP_MODULE_FLAG`
-  - `PIP_MODULE_NAME` (macro, line 22) `#define PIP_MODULE_NAME`
-  - `PIP_PREFIX_WORDS` (macro, line 24) `#define PIP_PREFIX_WORDS`
-  - `PIP_EXEC_FAILED` (macro, line 26) `#define PIP_EXEC_FAILED`
-- Depends on: `kernel/string.c`, `progs/minios_abi.h`
-
-## progs/src/pollready.c
-- Doc: lmain: int v = 0; int digits = 0; while (*s >= '0' && *s <= '9') { v = v * 10 + (*s - '0'); s++...
-- Layer: utility
-- Language: c
-- Symbols:
-  - `p_write` (function, line 26) `static long p_write(long fd, const char *s, long n)`
-  - `p_strlen` (function, line 30) `static unsigned long p_strlen(const char *s)`
-  - `p_puts` (function, line 36) `static void p_puts(long fd, const char *s)`
-  - `p_atoi` (function, line 40) `static int p_atoi(const char *s)`
-  - `p_parse_ip` (function, line 46) `static int p_parse_ip(const char *s, unsigned char out[4])`
-  - `lmain` (function, line 63) `int lmain(long argc, char **argv)`
-
-## progs/src/sbtone.c
-- Doc: — headless SB16 diagnostic (ring-3, no GUI).
-- Layer: utility
-- Language: c
-- Symbols:
-  - `buffers` (function, line 14) `*
- * Exit code is the number of submitted buffers (0 on failure to open).
- */
-
-#include <stdio.h>...`
-  - `main` (function, line 36) `int main(void)`
-  - `SYS_SB16_OPEN` (macro, line 21) `#define SYS_SB16_OPEN`
-  - `SYS_SB16_SUBMIT` (macro, line 22) `#define SYS_SB16_SUBMIT`
-  - `SYS_TIME` (macro, line 23) `#define SYS_TIME`
-  - `RATE` (macro, line 25) `#define RATE`
-  - `BUF` (macro, line 26) `#define BUF`
-  - `WINDOW_MS` (macro, line 27) `#define WINDOW_MS`
-- Depends on: `progs/minios_abi.h`
 
 
 Next: [KB_src_p3.md](KB_src_p3.md)

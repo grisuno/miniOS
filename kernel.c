@@ -8,6 +8,7 @@
  * proc_t layout asserted by sched.c. New logic belongs in a subsystem file,
  * never here. */
 #include "kernel.h"
+#include "tty.h"
 #include "abi.h"
 #include "net.h"
 #include "bootdefs.h"
@@ -206,8 +207,23 @@ void bootlog_report(void) {
     if (!bootlog_n) kprintf("  (empty)\n");
 }
 
+/* vga_putc takes a char; the tty discipline echoes ints (^X pairs). */
+static void tty_console_putc(int c) { vga_putc((char)c); }
+
+/* ISIG hook: a signal character on the console tty goes to the
+ * foreground process group, not to the reader's queue. */
+static void tty_console_sig_pgrp(int pgid, int sig) {
+    signal_send_pgrp(pgid, sig);
+}
+
 __attribute__((section(".init.text")))
 void kmain(void) {
+    /* The bootloader hands control with IF set and no IDT installed: a
+     * pending PIT tick (INT 8) at the first instruction boundary would
+     * read the real-mode IVT through IDTR base 0 and triple-fault. Keep
+     * interrupts off until the PIC is masked and sched_init installs the
+     * IDT; irq paths re-enable them at the right time. */
+    __asm__ volatile("cli" ::: "memory");
     __asm__ volatile(
         "mov $0x10, %%ax\n"
         "mov %%ax, %%ds\n"
@@ -225,6 +241,8 @@ void kmain(void) {
 
     serial_init();
     vga_clear();
+    tty_init(&console_tty, tty_console_putc);
+    console_tty.sig_pgrp = tty_console_sig_pgrp;
     /* Mask every PIC line immediately: until sched_init's pic_init
      * remaps the 8259s and installs the IDT, the power-on vector base
      * (0x70 for the slave) delivers hardware IRQs (e.g. IDE IRQ14

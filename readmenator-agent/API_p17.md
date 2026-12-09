@@ -1,5 +1,115 @@
-# API (page 17 of 21)
+# API (page 17 of 22)
 Previous: [API_p16.md](API_p16.md)
+
+## progs/file/file.c
+Depends on: `headers/leakcheck.h`, `kernel/string.c`, `progs/file/file_assoc.h`, `progs/minios_abi.h`, `progs/minios_png.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
+- `file_sys_dir_list` (function) `progs/file/file.c:101` `static long file_sys_dir_list(const char *path, char *buf, long cap)` -- static unsigned char file_icon_mask[FILE_ICON_N][FILE_ICON_MAX * FILE_ICON_MAX]; static struct nk_minios_img...
+- `file_sys_spawn` (function) `progs/file/file.c:111` `static long file_sys_spawn(const char *path, int argc, const char **argv)` -- static int file_preview_h; static int file_preview_on; /** Raw DIR_LIST syscall (241): names land NUL-separated in...
+- `file_ext_of` (function) `progs/file/file.c:122` `static void file_ext_of(const char *fname, char *dst, unsigned cap)` -- } /** Raw SPAWN syscall (215) preserving this app across the child. static long file_sys_spawn(const char *path, int...
+- `file_icon_kind` (function) `progs/file/file.c:146` `static int file_icon_kind(const char *fname, int isdir)` -- Icon kind for an entry: folder for dirs, image for .png, object for .o/.elf/.cvm, files for the text kinds...
+- `file_icon_sz` (function) `progs/file/file.c:158` `static int file_icon_sz(void)` -- and for anything else.
+- `file_icon_decode` (function) `progs/file/file.c:165` `static int file_icon_decode(const char *path, unsigned char *px,
+                            unsi...` -- Decode one RGBA icon into indexed pixels plus an alpha mask, scaled to the live size.
+- `file_icons_load` (function) `progs/file/file.c:213` `static int file_icons_load(void)` -- Load the four kind icons; all-or-nothing so the UI never mixes icon * and text rows.
+- `file_toggle_icons` (function) `progs/file/file.c:238` `static int file_toggle_icons(void)` -- Flip the icon size and reload the four kind icons.
+- `file_join` (function) `progs/file/file.c:245` `static int file_join(const char *dir, const char *name, char *dst, unsigned cap)` -- Flip the icon size and reload the four kind icons.
+- `file_parent` (function) `progs/file/file.c:259` `static void file_parent(char *path)` -- static int file_join(const char *dir, const char *name, char *dst, unsigned cap) { unsigned a = 0; unsigned b = 0...
+- `file_assoc_line` (function) `progs/file/file.c:269` `static int file_assoc_line(const char *line, char *ext, char *prog)` -- return 0; } /** Parent of an absolute path, root stays root. static void file_parent(char *path) { unsigned n = 0...
+- `file_assoc_load` (function) `progs/file/file.c:302` `static void file_assoc_load(void)` -- } if (line[p + k] && line[p + k] != '\n' && line[p + k] != '\r') return -1; while (p > 0 && (prog[p - 1] == ' ' ||...
+- `file_assoc_lookup` (function) `progs/file/file.c:318` `static const char *file_assoc_lookup(const char *ext)` -- char line[FILE_LOG_LINE]; char ext[FILE_EXT_MAX + 1]; char prog[FILE_PROG_MAX + 1]; fassoc_clear(&file_assocs); f =...
+- `file_action_of` (function) `progs/file/file.c:323` `static int file_action_of(const char *fname, const char **prog_out)` -- if (!f) return; while (fgets(line, sizeof(line), f)) { if (file_assoc_line(line, ext, prog) != 0) continue; if...
+- `file_refresh` (function) `progs/file/file.c:336` `static void file_refresh(void)` -- /** Dispatch kind for a file name through the association table. static int file_action_of(const char *fname, const...
+- `file_preview_load` (function) `progs/file/file.c:351` `static int file_preview_load(const char *path)` -- long rc = file_sys_dir_list(file_cwd, file_entries, FILE_LIST_CAP); if (rc < 0) { file_entry_count = 0...
+- `file_preview_blit` (function) `progs/file/file.c:385` `static void file_preview_blit(int ox, int oy)` -- Blit the preview buffer into the NK back-buffer after rasterize (and its * RGB twin when the kernel maps it).
+- `file_spawn_visible` (function) `progs/file/file.c:407` `static long file_spawn_visible(const char *tool, int argc, const char **argv,
+                   ...` -- int dx = ox + x; int dy = oy + y; unsigned char r, g, b; volatile uint8_t *d; if (dx < 0 || dx >= NK_W || dy < 0 ||...
+- `file_open_text` (function) `progs/file/file.c:430` `static void file_open_text(const char *path)` -- printf("file: %s exit code: %ld\n", label, rc); fflush(stdout); nk_sys_vga_mode(1); nk_build_palette(pal768)...
+- `file_run_shell` (function) `progs/file/file.c:441` `static void file_run_shell(const char *path)` -- } /** Open a text file in vedit, preserving this browser. static void file_open_text(const char *path) { const char...
+- `file_activate` (function) `progs/file/file.c:480` `static void file_activate(const char *dir, const char *name)` -- if (strcmp(ext, "cvm") == 0) { args[0] = path; args[1] = 0; snprintf(label, sizeof(label), "run %s", path)...
+- `file_ui_build` (function) `progs/file/file.c:511` `static void file_ui_build(struct nk_context *ctx)` -- snprintf(file_preview_path, sizeof(file_preview_path), "%s", path); snprintf(file_status, sizeof(file_status)...
+- `file_selftest` (function) `progs/file/file.c:613` `static int file_selftest(void)` -- Headless selftest for BDD: assoc vectors plus a live listing.
+- `file_gui_run` (function) `progs/file/file.c:779` `static void file_gui_run(void)`
+- `main` (function) `progs/file/file.c:838` `int main(int argc, char **argv)`
+
+## progs/file/file_assoc.h
+Depends on: `kernel/string.c`
+Imported by: `progs/file/file.c`, `tests/test_file_assoc.c`, `tests/test_leakcheck.c`
+- `fassoc_ext_ok` (function) `progs/file/file_assoc.h:59` `static int fassoc_ext_ok(const char *ext)` -- /** Docstring: one validated association entry, ext without dot. struct fassoc_entry { char ext[FASSOC_EXT_MAX + 1]...
+- `fassoc_prog_ok` (function) `progs/file/file_assoc.h:73` `static int fassoc_prog_ok(const char *prog)` -- static int fassoc_ext_ok(const char *ext) { size_t n = 0; size_t k = 0; if (ext == NULL) return 0; while (ext[n] !=...
+- `fassoc_clear` (function) `progs/file/file_assoc.h:89` `static void fassoc_clear(struct fassoc_table *t)` -- size_t k = 0; if (prog == NULL) return 0; while (prog[n] != 0) n++; if (n == 0 || n > (size_t)FASSOC_PROG_MAX)...
+- `fassoc_free` (function) `progs/file/file_assoc.h:95` `static void fassoc_free(struct fassoc_table *t)` -- if (prog[0] != '/') return 0; for (k = 0; k < n; k++) { if (prog[k] == '|') return 0; } return 1; } /** Docstring...
+- `fassoc_reserve` (function) `progs/file/file_assoc.h:104` `static int fassoc_reserve(struct fassoc_table *t, size_t want)` -- if (t == NULL) return; t->cnt = 0; } /** Docstring: release backing store and reset to zero init state. static void...
+- `fassoc_push` (function) `progs/file/file_assoc.h:125` `static int fassoc_push(struct fassoc_table *t, const char *ext, const char *prog)` -- while (ncap < want) { size_t nxt = ncap * (size_t)FASSOC_GROW_NUM / (size_t)FASSOC_GROW_DEN + 1; if (nxt <= ncap)...
+- `fassoc_lookup` (function) `progs/file/file_assoc.h:140` `static const char *fassoc_lookup(const struct fassoc_table *t, const char *ext)` -- if (t == NULL) return -1; if (!fassoc_ext_ok(ext)) return -1; if (!fassoc_prog_ok(prog)) return -1; if (t->cnt >=...
+- `fassoc_count` (function) `progs/file/file_assoc.h:150` `static size_t fassoc_count(const struct fassoc_table *t)` -- return 0; } /** Docstring: program for ext in file order, empty string when unmapped. static const char...
+
+## progs/freedomui/freedomui_minios.c
+Depends on: `kernel/string.c`, `progs/minios_abi.h`, `progs/nk_palette.h`
+Imported by: `tests/test_freedomui.c`
+- `net_dns_resolve` (function) `progs/freedomui/freedomui_minios.c:44` `int net_dns_resolve(const char *host);`
+- `tls_handshake` (function) `progs/freedomui/freedomui_minios.c:45` `int tls_handshake(int fd, char *host);`
+- `tls_send` (function) `progs/freedomui/freedomui_minios.c:46` `int tls_send(int fd, char *buf, int len);`
+- `tls_recv` (function) `progs/freedomui/freedomui_minios.c:47` `int tls_recv(int fd, char *buf, int len);`
+- `tls_close` (function) `progs/freedomui/freedomui_minios.c:48` `void tls_close(int fd);`
+- `freedomui_default` (function) `progs/freedomui/freedomui_minios.c:97` `static FreedomUiConfig freedomui_default(void)` -- long path_max; long url_max; long hops_max; long font_w; long font_h; long port_http; long port_https; long ink_bg...
+- `freedomui_build_palette` (function) `progs/freedomui/freedomui_minios.c:130` `static long freedomui_build_palette(unsigned char *pal, long cap)` -- Shared hybrid palette, one table for every NK-window app (progs/nk_palette.h); this wrapper keeps the historic name...
+- `freedomui_engine_text` (function) `progs/freedomui/freedomui_minios.c:145` `static long freedomui_engine_text(char *body, long n, char **title, char **text)` -- Parse a fetched body through the real engine into owned title and text.
+- `freedomui_sys_present` (function) `progs/freedomui/freedomui_minios.c:193` `static long freedomui_sys_present(long buf, long origin)` -- static char f_path[FUI_PATH_MAX]; static char f_loc[FUI_URL_MAX]; static char f_hdr[FUI_HDR_MAX]; static char...
+- `freedomui_sys_title` (function) `progs/freedomui/freedomui_minios.c:200` `static long freedomui_sys_title(char *t)` -- static long f_nbytes; static long f_secure; static long f_port; static long f_status; static long f_truncated; /**...
+- `freedomui_sys_palette` (function) `progs/freedomui/freedomui_minios.c:207` `static long freedomui_sys_palette(unsigned char *pal)` -- static long freedomui_sys_present(long buf, long origin) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `freedomui_sys_mouse` (function) `progs/freedomui/freedomui_minios.c:214` `static long freedomui_sys_mouse(long *m)` -- static long freedomui_sys_title(char *t) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `freedomui_sys_kbd` (function) `progs/freedomui/freedomui_minios.c:221` `static long freedomui_sys_kbd(void)` -- static long freedomui_sys_palette(unsigned char *pal) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `freedomui_sys_vga_mode` (function) `progs/freedomui/freedomui_minios.c:228` `static long freedomui_sys_vga_mode(long on)` -- static long freedomui_sys_mouse(long *m) { long ret; __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_MOUSE)...
+- `freedomui_sys_kbd_raw` (function) `progs/freedomui/freedomui_minios.c:235` `static long freedomui_sys_kbd_raw(long on)` -- static long freedomui_sys_kbd(void) { long ret; __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_KBD), "D"(0)...
+- `freedomui_sys_yield` (function) `progs/freedomui/freedomui_minios.c:242` `static long freedomui_sys_yield(void)` -- static long freedomui_sys_vga_mode(long on) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `fui_append` (function) `progs/freedomui/freedomui_minios.c:249` `static long fui_append(char *dst, long pos, char *src, long cap)` -- static long freedomui_sys_kbd_raw(long on) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `fui_strlen` (function) `progs/freedomui/freedomui_minios.c:267` `static long fui_strlen(char *s, long cap)` -- } i = 0L; while (src[i] != 0) { if (pos + i + 1L >= cap) { return -1L; } dst[pos + i] = src[i]; i++; } dst[pos + i]...
+- `fui_has_scheme` (function) `progs/freedomui/freedomui_minios.c:285` `static int fui_has_scheme(const char *s, const char *scheme)` -- Nonzero when the target starts with the given scheme (case-insensitive).
+- `fui_is_http_scheme` (function) `progs/freedomui/freedomui_minios.c:309` `static int fui_is_http_scheme(const char *s)` -- Nonzero when the target starts with the explicit "http://" scheme (case-insensitive).
+- `fui_split_url` (function) `progs/freedomui/freedomui_minios.c:314` `static long fui_split_url(FreedomUiConfig *c, char *url, char *host, char *path, long *port, long...` -- Nonzero when the target starts with the explicit "http://" scheme (case-insensitive).
+- `fui_parse_headers` (function) `progs/freedomui/freedomui_minios.c:383` `static long fui_parse_headers(FreedomUiConfig *c, char *hdr, long *status, long *clen, long *hasc...` -- return 0L; } path[k] = p[hl + k]; k++; } path[k] = 0; } else { path[0] = '/'; path[1] = 0; } return 1L; } /** Parse...
+- `fui_fetch_raw` (function) `progs/freedomui/freedomui_minios.c:501` `static long fui_fetch_raw(FreedomUiConfig *c, char *host, char *path, long port, long secure)` -- } k++; } } } line++; while (hdr[i] == '\r' || hdr[i] == '\n') { i++; } } return 0L; } /** Fetch one response body...
+- `fui_render` (function) `progs/freedomui/freedomui_minios.c:729` `static long fui_render(FreedomUiConfig *c, size_t off)` -- if (got < c->body_cap) { f_body[got] = (char)ch; got++; } else { f_truncated = 1L; } } } } tls_close((int)fd)...
+- `fui_browse` (function) `progs/freedomui/freedomui_minios.c:848` `static long fui_browse(FreedomUiConfig *c)` -- long ink; if (bits & (0x80 >> px)) { ink = c->bar_fg; } else { ink = c->bar_bg; } fb[((size_t)c->text_rows *...
+- `freedomui_selftest` (function) `progs/freedomui/freedomui_minios.c:927` `static long freedomui_selftest(void)` -- } off = ui_clamp_scroll((size_t)want, f_lay.count, (size_t)c->text_rows); changed = 1L; } if (changed) { if...
+- `freedomui_host_probe` (function) `progs/freedomui/freedomui_minios.c:1015` `static long freedomui_host_probe(FreedomUiConfig *c)` -- return 1L; } if (freedomui_sys_kbd() > 0x7FFFFFFFL) { printf("freedomui: kbd out of range\n"); return 1L; }...
+- `freedomui_host_entry` (function) `progs/freedomui/freedomui_minios.c:1098` `int freedomui_host_entry(FreedomUiConfig *c)` -- if (title) { hp_free(title); } return -1L; } ui_layout_free(&lay); hp_free(text); if (title) { hp_free(title); }...
+- `main` (function) `progs/freedomui/freedomui_minios.c:1103` `int main(int argc, char **argv)` -- ui_layout_free(&lay); hp_free(text); if (title) { hp_free(title); } return 0L; } /** Host harness entry for pure...
+
+## progs/freedomui/media_unavailable.c
+Depends on: `kernel/string.c`
+- `write_all` (function) `progs/freedomui/media_unavailable.c:20` `static void write_all(int fd, const void *buf, size_t len)` -- closed: no decoder process is ever started, and a direct --media-decoder invocation answers with one MD_ERROR and...
+- `media_decoder_run` (function) `progs/freedomui/media_unavailable.c:41` `void media_decoder_run(int out_fd, int cmd_fd)` -- Refuses to start a decoder: the caller reports the failure and stays * responsive (browser_ui video_play already...
+
+## progs/freedomui/platform_minios.c
+Depends on: `kernel/string.c`, `progs/freedomui/ps2_keymap.h`, `progs/minios_abi.h`
+- `sys_fb_info_rgb` (function) `progs/freedomui/platform_minios.c:83` `static long sys_fb_info_rgb(int *rgb)`
+- `now_ms` (function) `progs/freedomui/platform_minios.c:94` `static long now_ms(void)`
+- `set_title` (function) `progs/freedomui/platform_minios.c:98` `static void set_title(const char *title)`
+- `pf_display_open` (function) `progs/freedomui/platform_minios.c:137` `pf_status pf_display_open(pf_display **out)`
+- `pf_display_close` (function) `progs/freedomui/platform_minios.c:153` `void pf_display_close(pf_display *d)`
+- `pf_display_flush` (function) `progs/freedomui/platform_minios.c:162` `void pf_display_flush(pf_display *d)`
+- `pf_display_set_cursor` (function) `progs/freedomui/platform_minios.c:166` `void pf_display_set_cursor(pf_display *d, pf_cursor c)`
+- `deliver_pending` (function) `progs/freedomui/platform_minios.c:173` `static int deliver_pending(pf_display *d)`
+- `key_event` (function) `progs/freedomui/platform_minios.c:183` `static void key_event(pf_display *d, const ps2_key *k, int kind)`
+- `pump_keyboard` (function) `progs/freedomui/platform_minios.c:210` `static int pump_keyboard(pf_display *d)`
+- `pump_mouse` (function) `progs/freedomui/platform_minios.c:224` `static int pump_mouse(pf_display *d)`
+- `pf_display_wait` (function) `progs/freedomui/platform_minios.c:268` `int pf_display_wait(pf_display *d, struct pollfd *extra, int n, int timeout_ms)`
+- `pf_clipboard_available` (function) `progs/freedomui/platform_minios.c:293` `int pf_clipboard_available(const pf_display *d)`
+- `pf_clipboard_set_text` (function) `progs/freedomui/platform_minios.c:297` `pf_status pf_clipboard_set_text(pf_display *d, const char *text)`
+- `pf_clipboard_get_text` (function) `progs/freedomui/platform_minios.c:304` `pf_status pf_clipboard_get_text(pf_display *d, char **out, size_t *out_len)`
+- `pf_window_open` (function) `progs/freedomui/platform_minios.c:320` `pf_status pf_window_open(pf_display *d, const pf_window_opts *o,
+                         const p...`
+- `pf_window_close` (function) `progs/freedomui/platform_minios.c:342` `void pf_window_close(pf_window *w)`
+- `pf_window_surface` (function) `progs/freedomui/platform_minios.c:359` `cairo_surface_t *pf_window_surface(pf_window *w, int width, int height)`
+- `pf_window_present` (function) `progs/freedomui/platform_minios.c:374` `void pf_window_present(pf_window *w)`
+- `pf_window_set_title` (function) `progs/freedomui/platform_minios.c:408` `void pf_window_set_title(pf_window *w, const char *title)`
+- `set_zoom_state` (function) `progs/freedomui/platform_minios.c:414` `static void set_zoom_state(pf_window *w, unsigned bit, int on)`
+- `pf_window_set_maximized` (function) `progs/freedomui/platform_minios.c:424` `void pf_window_set_maximized(pf_window *w, int on)`
+- `pf_window_set_fullscreen` (function) `progs/freedomui/platform_minios.c:428` `void pf_window_set_fullscreen(pf_window *w, int on)`
+- `pf_window_minimize` (function) `progs/freedomui/platform_minios.c:432` `void pf_window_minimize(pf_window *w)`
+- `pf_window_begin_move` (function) `progs/freedomui/platform_minios.c:436` `void pf_window_begin_move(pf_window *w)`
+- `pf_window_begin_resize` (function) `progs/freedomui/platform_minios.c:440` `void pf_window_begin_resize(pf_window *w, pf_edge edge)`
 
 ## progs/freedomui/ps2_keymap.c
 Depends on: `kernel/string.c`, `progs/freedomui/ps2_keymap.h`
@@ -301,9 +411,11 @@ Depends on: `kernel/string.c`, `progs/minios_abi.h`
 - `main` (function) `progs/minicraft/minicraft.c:4095` `int main(int argc, char **argv)`
 
 ## progs/minios_abi.h
-Imported by: `headers/kernel.h`, `headers/vga_fb.h`, `progs/doomedit/doomedit.c`, `progs/doomgeneric/doomgeneric_minios.c`, `progs/doomgeneric/i_minios_sound.c`, `progs/file/file.c`, `progs/freedomui/freedomui_minios.c`, `progs/freedomui/platform_minios.c`, `progs/lisp/lisp.c`, `progs/lua/minios.c`, `progs/micropython/variants/minios/minios_module.c`, `progs/minicraft/minicraft.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_minios.h`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/pokemon/platform_minios.c`, `progs/quake2generic/q2generic_minios.c`, `progs/quake2generic/snddma_minios.c`, `progs/src/audio.c`, `progs/src/fptest.c`, `progs/src/freedom_wl.c`, `progs/src/lxproc.c`, `progs/src/mthreads.h`, `progs/src/opl3.c`, `progs/src/pip.c`, `progs/src/sbtone.c`, `progs/src/thdemo.c`, `progs/wl/wlcomp.c`, `tests/test_abi.c`, `tests/test_wl.c`, `tools/abi_stamp.c`
-- `DOOM_BACKBUF_ADDR` (function) `progs/minios_abi.h:133` `* * All three sit in the reserved tail above DOOM_BACKBUF_ADDR (the brk cap), * so a growing heap or mmap region can...`
-- `range` (function) `progs/minios_abi.h:334` `* number inside the MiniOS window and outside the pcm2 range (246-248). */ #define MINIOS_SYS_LZ4_DECOMPRESS 255...`
+Imported by: `headers/kernel.h`, `headers/vga_fb.h`, `progs/doomedit/doomedit.c`, `progs/doomgeneric/doomgeneric_minios.c`, `progs/doomgeneric/i_minios_sound.c`, `progs/file/file.c`, `progs/freedomui/freedomui_minios.c`, `progs/freedomui/platform_minios.c`, `progs/lisp/lisp.c`, `progs/lua/minios.c`, `progs/micropython/variants/minios/minios_module.c`, `progs/minicraft/minicraft.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_minios.h`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/pokemon/platform_minios.c`, `progs/quake2generic/q2generic_minios.c`, `progs/quake2generic/snddma_minios.c`, `progs/src/audio.c`, `progs/src/fptest.c`, `progs/src/freedom_wl.c`, `progs/src/getty.c`, `progs/src/login.c`, `progs/src/lxproc.c`, `progs/src/mthreads.h`, `progs/src/opl3.c`, `progs/src/pip.c`, `progs/src/sbtone.c`, `progs/src/secprobe.c`, `progs/src/sh.c`, `progs/src/thdemo.c`, `progs/wl/wlcomp.c`, `tests/test_abi.c`, `tests/test_wl.c`, `tools/abi_stamp.c`
+- `DOOM_BACKBUF_ADDR` (function) `progs/minios_abi.h:161` `* * All three sit in the reserved tail above DOOM_BACKBUF_ADDR (the brk cap), * so a growing heap or mmap region can...`
+- `range` (function) `progs/minios_abi.h:362` `* number inside the MiniOS window and outside the pcm2 range (246-248). */ #define MINIOS_SYS_LZ4_DECOMPRESS 255...`
+- `ioprio` (function) `progs/minios_abi.h:423` `* MiniOS runs traps ioprio (no ionice port, glibc never calls it * implicitly), and a trapped call fails closed on...`
+- `time` (function) `progs/minios_abi.h:431` `* pending request or active session at a time (-EBUSY);`
 
 ## progs/minios_png.h
 Imported by: `progs/file/file.c`, `progs/pokemon/platform_minios.c`, `tests/test_minios_png.c`
@@ -380,101 +492,6 @@ Depends on: `kernel/string.c`, `progs/minios_abi.h`, `progs/nuklear/cvm_emit.h`,
 - `ui_build` (function) `progs/nuklear/node_editor.c:622` `static void ui_build(struct nk_context *ctx, float win_w, float win_h)`
 - `gui_run` (function) `progs/nuklear/node_editor.c:931` `static void gui_run(void)` -- circle.y = pin_y(n, k, 0) - PIN_R + oy; circle.w = PIN_DIAM; circle.h = PIN_DIAM; nk_fill_circle(canvas, circle...
 - `main` (function) `progs/nuklear/node_editor.c:983` `int main(int argc, char **argv)`
-
-## progs/nuklear/nuklear_minios.c
-Depends on: `kernel/string.c`, `progs/nk_palette.h`, `progs/nuklear/nuklear_minios.h`, `progs/wl/wl_client.h`, `progs/wl/wl_mbox.h`
-- `list` (function) `progs/nuklear/nuklear_minios.c:4` `* abstract draw command list (nk__begin/nk__next);`
-- `nk_sys_time_ms` (function) `progs/nuklear/nuklear_minios.c:33` `long nk_sys_time_ms(void)` -- #include <string.h> #include <stdio.h> #include <math.h> #include "nuklear_minios.h" /* glibc program name for the...
-- `nk_sys_kbd` (function) `progs/nuklear/nuklear_minios.c:38` `long nk_sys_kbd(void)`
-- `nk_sys_palette` (function) `progs/nuklear/nuklear_minios.c:43` `long nk_sys_palette(const unsigned char *pal)`
-- `nk_sys_kbd_raw` (function) `progs/nuklear/nuklear_minios.c:48` `long nk_sys_kbd_raw(int on)`
-- `nk_sys_getpid` (function) `progs/nuklear/nuklear_minios.c:53` `long nk_sys_getpid(void)`
-- `nk_client_probe` (function) `progs/nuklear/nuklear_minios.c:72` `static int nk_client_probe(void)`
-- `nk_sys_vga_mode` (function) `progs/nuklear/nuklear_minios.c:114` `long nk_sys_vga_mode(int on)`
-- `nk_sys_fb_info` (function) `progs/nuklear/nuklear_minios.c:121` `long nk_sys_fb_info(int *w, int *h, int *pitch)`
-- `nk_sys_fb_info_rgb` (function) `progs/nuklear/nuklear_minios.c:137` `static long nk_sys_fb_info_rgb(int *w, int *h, int *pitch, int *rgb)`
-- `nk_rgb_available` (function) `progs/nuklear/nuklear_minios.c:147` `int nk_rgb_available(void)`
-- `rgb256_prepare` (function) `progs/nuklear/nuklear_minios.c:162` `static void rgb256_prepare(void)`
-- `nk_idx_to_rgb` (function) `progs/nuklear/nuklear_minios.c:170` `void nk_idx_to_rgb(int idx, unsigned char *r, unsigned char *g,
-                   unsigned char *b)`
-- `cur_set` (function) `progs/nuklear/nuklear_minios.c:186` `static void cur_set(struct nk_color c)`
-- `cur_bg_set` (function) `progs/nuklear/nuklear_minios.c:190` `static void cur_bg_set(struct nk_color c)`
-- `nk_sys_mouse` (function) `progs/nuklear/nuklear_minios.c:193` `long nk_sys_mouse(int *xybw)`
-- `nk_sys_mouse_badptr` (function) `progs/nuklear/nuklear_minios.c:198` `long nk_sys_mouse_badptr(void)`
-- `nk_client_hash` (function) `progs/nuklear/nuklear_minios.c:216` `static unsigned nk_client_hash(const unsigned char *p, unsigned n)`
-- `nk_client_publish` (function) `progs/nuklear/nuklear_minios.c:227` `static int nk_client_publish(void)`
-- `nk_sys_nk_frame` (function) `progs/nuklear/nuklear_minios.c:280` `long nk_sys_nk_frame(int *origin)`
-- `nk_mirror_box` (function) `progs/nuklear/nuklear_minios.c:314` `static void nk_mirror_box(char *dst, int cap)`
-- `nk_mirror_emit` (function) `progs/nuklear/nuklear_minios.c:335` `static int nk_mirror_emit(const char *box, unsigned seq,
-        const unsigned char *msg, int mlen)`
-- `nk_mirror_tick` (function) `progs/nuklear/nuklear_minios.c:352` `static void nk_mirror_tick(void)`
-- `nk_sys_gfx_set_title` (function) `progs/nuklear/nuklear_minios.c:409` `long nk_sys_gfx_set_title(const char *t)`
-- `nk_build_palette` (function) `progs/nuklear/nuklear_minios.c:418` `void nk_build_palette(unsigned char *pal768)` -- The desktop-exact hybrid palette lives once in progs/nk_palette.h; * this wrapper keeps the platform signature while...
-- `pal_prepare` (function) `progs/nuklear/nuklear_minios.c:427` `static void pal_prepare(void)`
-- `col_to_idx` (function) `progs/nuklear/nuklear_minios.c:438` `static int col_to_idx(struct nk_color c)`
-- `set_clip` (function) `progs/nuklear/nuklear_minios.c:469` `static void set_clip(int x, int y, int w, int h)`
-- `px` (function) `progs/nuklear/nuklear_minios.c:479` `static void px(int x, int y, int c)`
-- `px_bg` (function) `progs/nuklear/nuklear_minios.c:492` `static void px_bg(int x, int y, int c)` -- static void px(int x, int y, int c) { volatile uint8_t *d; if (x < clip_x || x >= clip_x + clip_w) return; if (y <...
-- `px_idx` (function) `progs/nuklear/nuklear_minios.c:506` `static void px_idx(int x, int y, int c)` -- Index-owned pixels (IMAGE commands): RGB resolves through the exact * rgb256 table, so both buffers agree without a...
-- `fill_rect` (function) `progs/nuklear/nuklear_minios.c:522` `static void fill_rect(int x, int y, int w, int h, int c)`
-- `draw_line` (function) `progs/nuklear/nuklear_minios.c:529` `static void draw_line(int x0, int y0, int x1, int y1, int th, int c)`
-- `fill_circle` (function) `progs/nuklear/nuklear_minios.c:547` `static void fill_circle(int cx, int cy, int r, int c)`
-- `stroke_circle` (function) `progs/nuklear/nuklear_minios.c:553` `static void stroke_circle(int cx, int cy, int r, int th, int c)`
-- `fill_poly` (function) `progs/nuklear/nuklear_minios.c:571` `static void fill_poly(int *xs, int *ys, int n, int c)` -- draw_line(cx + x, cy - y, cx - x, cy - y, th, c); draw_line(cx - x, cy + y, cx - x, cy - y, th, c); draw_line(cx +...
-- `stroke_poly` (function) `progs/nuklear/nuklear_minios.c:594` `static void stroke_poly(int *xs, int *ys, int n, int th, int c)`
-- `draw_text` (function) `progs/nuklear/nuklear_minios.c:601` `static void draw_text(int x, int y, const char *s, int len, int fg, int bg)`
-- `draw_arc` (function) `progs/nuklear/nuklear_minios.c:615` `static void draw_arc(int cx, int cy, int r, float a0, float a1,
-                     int filled, ...`
-- `nk_rasterize` (function) `progs/nuklear/nuklear_minios.c:636` `void nk_rasterize(struct nk_context *ctx)`
-- `nk_foreach` (function) `progs/nuklear/nuklear_minios.c:641` `nk_foreach(cmd, ctx)`
-- `nk_minios_font_width` (function) `progs/nuklear/nuklear_minios.c:813` `static float nk_minios_font_width(nk_handle handle, float height,
-                               ...` -- im->px[iy * im->w + ix]); } } break; } case NK_COMMAND_CUSTOM: break; default: break; } } } /* ---- Font (8x8...
-- `nk_minios_font` (function) `progs/nuklear/nuklear_minios.c:819` `struct nk_user_font nk_minios_font(void)`
-- `feed_key` (function) `progs/nuklear/nuklear_minios.c:854` `static void feed_key(struct nk_context *ctx, enum nk_keys key, int down)`
-- `nk_set_scancode_hook` (function) `progs/nuklear/nuklear_minios.c:861` `void nk_set_scancode_hook(nk_scancode_cb cb, void *ud)`
-- `handle_scancode` (function) `progs/nuklear/nuklear_minios.c:866` `static void handle_scancode(struct nk_context *ctx, unsigned char sc)`
-- `nk_client_poll` (function) `progs/nuklear/nuklear_minios.c:914` `static void nk_client_poll(struct nk_context *ctx)` -- Client input pump: feed the pending .ev batch when its seq advanced, else hold the last state.
-- `nk_poll_input` (function) `progs/nuklear/nuklear_minios.c:961` `void nk_poll_input(struct nk_context *ctx)`
-- `nk_set_window_origin` (function) `progs/nuklear/nuklear_minios.c:1000` `void nk_set_window_origin(int x, int y)`
-- `nk_quit_requested` (function) `progs/nuklear/nuklear_minios.c:1008` `int nk_quit_requested(void)` -- WM quit gesture latch: ESC or Alt+F4 pressed since the last poll.
-
-## progs/nuklear/nuklear_minios.h
-Depends on: `progs/minios_abi.h`
-Imported by: `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/nuklear/font8x8.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_minios.c`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/vedit/vedit.c`
-- `nk_rgb_available` (function) `progs/nuklear/nuklear_minios.h:33` `int nk_rgb_available(void);` -- RGB companion buffer (R,G,B byte order, NK_W x NK_H).
-- `nk_idx_to_rgb` (function) `progs/nuklear/nuklear_minios.h:37` `void nk_idx_to_rgb(int idx, unsigned char *r, unsigned char *g, unsigned char *b);` -- Resolve one hybrid palette index to its exact RGB triple (canvas and preview mirrors that own indexed pixels reuse...
-- `nk_sys_time_ms` (function) `progs/nuklear/nuklear_minios.h:41` `long nk_sys_time_ms(void);` -- Resolve one hybrid palette index to its exact RGB triple (canvas and preview mirrors that own indexed pixels reuse...
-- `nk_sys_kbd` (function) `progs/nuklear/nuklear_minios.h:42` `long nk_sys_kbd(void);`
-- `nk_sys_palette` (function) `progs/nuklear/nuklear_minios.h:43` `long nk_sys_palette(const unsigned char *pal768);`
-- `nk_sys_kbd_raw` (function) `progs/nuklear/nuklear_minios.h:44` `long nk_sys_kbd_raw(int on);`
-- `nk_sys_vga_mode` (function) `progs/nuklear/nuklear_minios.h:45` `long nk_sys_vga_mode(int on);`
-- `nk_sys_fb_info` (function) `progs/nuklear/nuklear_minios.h:46` `long nk_sys_fb_info(int *w, int *h, int *pitch);`
-- `nk_sys_mouse` (function) `progs/nuklear/nuklear_minios.h:47` `long nk_sys_mouse(int *xybw);`
-- `nk_sys_mouse_badptr` (function) `progs/nuklear/nuklear_minios.h:51` `long nk_sys_mouse_badptr(void);` -- Call SYS_MOUSE with a pointer that is NOT in the user window; the kernel must reject it with -EFAULT.
-- `nk_sys_nk_frame` (function) `progs/nuklear/nuklear_minios.h:52` `long nk_sys_nk_frame(int *origin);`
-- `nk_sys_gfx_set_title` (function) `progs/nuklear/nuklear_minios.h:53` `long nk_sys_gfx_set_title(const char *t);` -- Call SYS_MOUSE with a pointer that is NOT in the user window; the kernel must reject it with -EFAULT.
-- `nk_build_palette` (function) `progs/nuklear/nuklear_minios.h:57` `void nk_build_palette(unsigned char *pal768);` -- Hybrid palette: indices 0-14 are the desktop colors (kept so the desktop * behind the window never recolors); 15-255...
-- `nk_minios_font` (function) `progs/nuklear/nuklear_minios.h:63` `struct nk_user_font nk_minios_font(void);` -- Hybrid palette: indices 0-14 are the desktop colors (kept so the desktop * behind the window never recolors); 15-255...
-- `nk_rasterize` (function) `progs/nuklear/nuklear_minios.h:66` `void nk_rasterize(struct nk_context *ctx);` -- Hybrid palette: indices 0-14 are the desktop colors (kept so the desktop * behind the window never recolors); 15-255...
-- `SYS_NK_FRAME` (function) `progs/nuklear/nuklear_minios.h:85` `* SYS_NK_FRAME (nk_set_window_origin). */ void nk_set_window_origin(int x, int y);`
-- `nk_poll_input` (function) `progs/nuklear/nuklear_minios.h:87` `void nk_poll_input(struct nk_context *ctx);`
-- `nk_quit_requested` (function) `progs/nuklear/nuklear_minios.h:92` `int nk_quit_requested(void);` -- WM quit gesture: ESC or Alt+F4 since the last poll (1 once, then clears).
-- `nk_set_scancode_hook` (function) `progs/nuklear/nuklear_minios.h:101` `void nk_set_scancode_hook(nk_scancode_cb cb, void *ud);`
-
-## progs/nuklear/nuklear_theme.c
-Depends on: `kernel/string.c`, `progs/nuklear/nuklear_theme.h`
-- `nk_theme_name_ok` (function) `progs/nuklear/nuklear_theme.c:37` `static int nk_theme_name_ok(const char *name)`
-- `nk_theme_active` (function) `progs/nuklear/nuklear_theme.c:49` `int nk_theme_active(char *dst, int cap)`
-- `nk_theme_parse_line` (function) `progs/nuklear/nuklear_theme.c:73` `static int nk_theme_parse_line(const char *line,
-                               unsigned char rgb...`
-- `nk_theme_probe` (function) `progs/nuklear/nuklear_theme.c:105` `int nk_theme_probe(const char *name, unsigned char rgb[NK_THEME_KEY_COUNT][3])`
-- `nk_theme_apply` (function) `progs/nuklear/nuklear_theme.c:141` `int nk_theme_apply(struct nk_context *ctx, const char *name)`
-
-## progs/nuklear/nuklear_theme.h
-Imported by: `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_theme.c`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/vedit/vedit.c`, `tests/test_theme.c`
-- `nk_theme_active` (function) `progs/nuklear/nuklear_theme.h:62` `int nk_theme_active(char *dst, int cap);` -- X(scrollbar_cursor, 24) \ X(scrollbar_cursor_hover, 25) \ X(scrollbar_cursor_active, 26) \ X(tab_header, 27) \...
-- `nk_theme_probe` (function) `progs/nuklear/nuklear_theme.h:65` `int nk_theme_probe(const char *name, unsigned char rgb[NK_THEME_KEY_COUNT][3]);` -- X(tab_header, 27) \ X(knob, 28) \ X(knob_cursor, 29) \ X(knob_cursor_hover, 30) \ X(knob_cursor_active, 31) #define...
-- `nk_theme_apply` (function) `progs/nuklear/nuklear_theme.h:68` `int nk_theme_apply(struct nk_context *ctx, const char *name);` -- X(knob_cursor_hover, 30) \ X(knob_cursor_active, 31) #define NK_THEME_KEY_COUNT 32 struct nk_context; /** Resolve...
 
 
 Next: [API_p18.md](API_p18.md)

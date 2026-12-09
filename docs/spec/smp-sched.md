@@ -813,12 +813,32 @@ and its BDD scenario.
   leader is not reaped while one of its threads is still alive or running
   (its page tables are the thread's too); a thread's exit wakes the parent
   waiting on that leader.
-- **`kill` (62).** Signal 0 only probes that the pid exists; the signals
-  whose default action terminates end the target as killed by that signal;
-  every other signal (SIGCHLD, SIGWINCH, SIGCONT, SIGURG, real-time) is
-  delivered to its default action, ignore. `-ESRCH` for a missing pid,
-  `-EINVAL` for a signal past 64. MiniOS installs no handlers
-  (`rt_sigaction` records nothing), so the default action is the only one.
+- **Signals.** `rt_sigaction` (13), `rt_sigprocmask` (14) and
+  `rt_sigreturn` (15) are real (`kernel/signal.c`, `headers/ksignal.h`): a
+  process installs a handler (SA_RESTORER required, there is no vDSO
+  trampoline; the handler and restorer must lie in the user window),
+  blocks signals (SIGKILL and SIGSTOP never block), receives them through
+  `kill`/`tgkill`/SIGCHLD, and the handler runs on the syscall return path
+  with a Linux x86-64 frame (pretcode, ucontext at +8 with mcontext gregs
+  in glibc order, siginfo after it); the restorer's `rt_sigreturn`
+  restores gregs, rflags (IF forced, IOPL/NT/TF/VM dropped), blocked mask
+  and rsp. `SA_SIGINFO`, `SA_NODEFER` and `SA_RESETHAND` are honoured.
+  The action table is shared by CLONE_SIGHAND threads; pending and
+  blocked stay per thread. Handler entry leaves rsp 8 mod 16 (the SysV
+  contract C handlers compile against). A default terminating signal ends
+  the target as killed by it (wait4 reports WTERMSIG); a default stop
+  signal parks the target in `PROC_STOPPED` and SIGCONT makes it runnable
+  again, with wait4(`WUNTRACED`/`WCONTINUED`) reporting the stop
+  (`0x7f | sig<<8`) and the resume (`0xffff`) once each, and the parent
+  receiving SIGCHLD. Default-ignored signals are consumed. Blocking
+  syscalls return -EINTR for a pending effective signal: wait4, pause,
+  nanosleep, clock_nanosleep, and pipe/eventfd reads and writes (a futex
+  wait is not interruptible yet). `rcx` and `r11` are not restorable (the
+  syscall ABI clobbers them); the 512-byte fxsave image after the siginfo
+  is restored by rt_sigreturn after validating MXCSR.
+- **`kill` (62).** Signal 0 only probes that the pid exists; any other
+  signal goes through the path above. `-ESRCH` for a missing pid,
+  `-EINVAL` for a signal past 64. Process groups are not modelled.
 - **Sleeping.** `pause` (34) waits until a fatal signal ends the caller.
   `nanosleep` (35) and `clock_nanosleep` (230) wait yielding; a relative
   interval is elapsed time on the monotonic clock whatever clock is named

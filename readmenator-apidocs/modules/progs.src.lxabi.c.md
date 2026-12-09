@@ -20,17 +20,6 @@ classDiagram
     <<struct>> thread_result
 ```
 
-## Call Graph
-
-Solid arrows stay in this module, dashed arrows leave it.
-
-```mermaid
-flowchart LR
-    n_progs_src_lxabi_c__process(["process"])
-    n_kernel_syscalls_proc_c__kill["syscalls_proc.kill"]
-    n_progs_src_lxabi_c__process -.-> n_kernel_syscalls_proc_c__kill
-```
-
 ## Structs
 
 <a id="thread_result"></a>
@@ -78,8 +67,6 @@ typedef struct thread_result { long tls_seen;
 | `panic` | `never a kernel` |  |  |
 
 **Returns:** `*`
-
-*Calls:* [`kill`](kernel.syscalls_proc.c.md#kill)
 
 ---
 

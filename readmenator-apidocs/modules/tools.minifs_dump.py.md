@@ -131,7 +131,7 @@ def inode(self, i)
 
 #### `FS.read`
 
-`method` | [tools/minifs_dump.py:47](../../tools/minifs_dump.py#L47)
+`method` | [tools/minifs_dump.py:48](../../tools/minifs_dump.py#L48)
 
 ```python
 def read(self, ino)
@@ -151,7 +151,7 @@ def read(self, ino)
 
 #### `FS.resolve`
 
-`method` | [tools/minifs_dump.py:67](../../tools/minifs_dump.py#L67)
+`method` | [tools/minifs_dump.py:68](../../tools/minifs_dump.py#L68)
 
 ```python
 def resolve(self, path)
@@ -171,7 +171,7 @@ def resolve(self, path)
 
 #### `FS.ls`
 
-`method` | [tools/minifs_dump.py:86](../../tools/minifs_dump.py#L86)
+`method` | [tools/minifs_dump.py:87](../../tools/minifs_dump.py#L87)
 
 ```python
 def ls(self, ino, prefix='')
@@ -258,7 +258,7 @@ def mode_str(m)
 
 ### `main`
 
-`function` | [tools/minifs_dump.py:105](../../tools/minifs_dump.py#L105)
+`function` | [tools/minifs_dump.py:106](../../tools/minifs_dump.py#L106)
 
 ```python
 def main()

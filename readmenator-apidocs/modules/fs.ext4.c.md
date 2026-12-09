@@ -1,13 +1,13 @@
 # `fs/ext4.c`
 
-> Source: [fs/ext4.c:1](../../fs/ext4.c#L1) | language `c` | coverage 20.0% | [API index](../index.md)
+> Source: [fs/ext4.c:1](../../fs/ext4.c#L1) | language `c` | coverage 19.2% | [API index](../index.md)
 
 ================================================================
 
 ## Contents
 
 - **Structs:** [`ext_geo_t`](#ext_geo_t), [`ext_ino_t`](#ext_ino_t)
-- **Functions:** [`only`](#only), [`ext4_list`](#ext4_list), [`ext4_vfs_open`](#ext4_vfs_open), [`ext4_vfs_read`](#ext4_vfs_read), [`ext4_vfs_write`](#ext4_vfs_write), [`ext4_vfs_close`](#ext4_vfs_close), [`ext4_vfs_fstat`](#ext4_vfs_fstat), [`ext4_vfs_truncate`](#ext4_vfs_truncate), [`ext_dev_base`](#ext_dev_base)
+- **Functions:** [`only`](#only), [`ext4_list`](#ext4_list), [`ext4_vfs_open`](#ext4_vfs_open), [`ext4_vfs_read`](#ext4_vfs_read), [`ext4_vfs_write`](#ext4_vfs_write), [`ext4_vfs_close`](#ext4_vfs_close), [`ext4_vfs_fstat`](#ext4_vfs_fstat), [`ext4_vfs_owner`](#ext4_vfs_owner), [`ext4_vfs_truncate`](#ext4_vfs_truncate), [`ext_dev_base`](#ext_dev_base)
 - **Macros:** [`EXT4_SUPER_OFF`](#ext4_super_off), [`EXT4_MAGIC`](#ext4_magic), [`EXT4_EXT_MAGIC`](#ext4_ext_magic), [`EXT4_S_IFMT`](#ext4_s_ifmt), [`EXT4_S_IFREG`](#ext4_s_ifreg), [`EXT4_S_IFDIR`](#ext4_s_ifdir), [`EXT4_S_IFLNK`](#ext4_s_iflnk), [`EXT4_EXTENTS_FL`](#ext4_extents_fl), [`EXT4_INDEX_FL`](#ext4_index_fl), [`EXT4_ENCRYPT_FL`](#ext4_encrypt_fl), [`EXT4_INLINE_FL`](#ext4_inline_fl), [`EXT4_EXT_UNINIT`](#ext4_ext_uninit), [`EXT4_MBR_LINUX`](#ext4_mbr_linux)
 
 ## Type Diagram
@@ -84,7 +84,7 @@ Decoded inode: kind (0 file, 1 dir), size, extent root or legacy block list (cop
 
 ### `only`
 
-`function` | [fs/ext4.c:352](../../fs/ext4.c#L352)
+`function` | [fs/ext4.c:356](../../fs/ext4.c#L356)
 
 ```c
 * listings only ('.' skipped, '..' refused). "" or "/" is root (2). */ static int ext_file_block(const fsimg_t *img, const ext_geo_t *g, const ext_ino_t *st, unsigned long lblk, unsigned char *blk, un
@@ -105,7 +105,7 @@ Decoded inode: kind (0 file, 1 dir), size, extent root or legacy block list (cop
 
 ### `ext4_list`
 
-`function` | [fs/ext4.c:485](../../fs/ext4.c#L485)
+`function` | [fs/ext4.c:489](../../fs/ext4.c#L489)
 
 ```c
 int ext4_list(const char *imgpath, const char *dirpath, char names[][EXT4_NAME_MAX + 1], int *isdir, int cap)
@@ -127,7 +127,7 @@ Returns the entry count, or -1 when the image, path or walk fails.
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`ext4_list`](#ext4_list) (headers/ext4.h:35).
+> **Inherited:** Documentation from [`ext4_list`](#ext4_list) (headers/ext4.h:37).
 
 *Calls:* [`ext_dev_base`](#ext_dev_base), [`block_disk_sectors`](headers.block.h.md#block_disk_sectors), [`fsimg_open_dev`](headers.fsimg.h.md#fsimg_open_dev), [`fsimg_open_file`](headers.fsimg.h.md#fsimg_open_file)
 
@@ -137,7 +137,7 @@ Returns the entry count, or -1 when the image, path or walk fails.
 
 ### `ext4_vfs_open`
 
-`function` | [fs/ext4.c:585](../../fs/ext4.c#L585)
+`function` | [fs/ext4.c:589](../../fs/ext4.c#L589)
 
 ```c
 int ext4_vfs_open(const char *path, int mode, void **handle)
@@ -157,7 +157,7 @@ Write/truncate refuse. All fail closed with -1.
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`ext4_vfs_open`](#ext4_vfs_open) (headers/ext4.h:40).
+> **Inherited:** Documentation from [`ext4_vfs_open`](#ext4_vfs_open) (headers/ext4.h:42).
 
 *Calls:* [`ext_dev_base`](#ext_dev_base), [`block_disk_sectors`](headers.block.h.md#block_disk_sectors), [`fsimg_open_dev`](headers.fsimg.h.md#fsimg_open_dev), [`fsimg_open_file`](headers.fsimg.h.md#fsimg_open_file)
 
@@ -167,7 +167,7 @@ Write/truncate refuse. All fail closed with -1.
 
 ### `ext4_vfs_read`
 
-`function` | [fs/ext4.c:626](../../fs/ext4.c#L626)
+`function` | [fs/ext4.c:639](../../fs/ext4.c#L639)
 
 ```c
 int ext4_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len)
@@ -190,7 +190,7 @@ int ext4_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len)
 
 ### `ext4_vfs_write`
 
-`function` | [fs/ext4.c:666](../../fs/ext4.c#L666)
+`function` | [fs/ext4.c:679](../../fs/ext4.c#L679)
 
 ```c
 int ext4_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len)
@@ -213,7 +213,7 @@ int ext4_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned lo
 
 ### `ext4_vfs_close`
 
-`function` | [fs/ext4.c:675](../../fs/ext4.c#L675)
+`function` | [fs/ext4.c:688](../../fs/ext4.c#L688)
 
 ```c
 int ext4_vfs_close(void *handle)
@@ -233,7 +233,7 @@ int ext4_vfs_close(void *handle)
 
 ### `ext4_vfs_fstat`
 
-`function` | [fs/ext4.c:680](../../fs/ext4.c#L680)
+`function` | [fs/ext4.c:693](../../fs/ext4.c#L693)
 
 ```c
 int ext4_vfs_fstat(void *handle, unsigned long *size_out)
@@ -250,11 +250,33 @@ int ext4_vfs_fstat(void *handle, unsigned long *size_out)
 
 ---
 
+<a id="ext4_vfs_owner"></a>
+
+### `ext4_vfs_owner`
+
+`function` | [fs/ext4.c:700](../../fs/ext4.c#L700)
+
+```c
+int ext4_vfs_owner(void *handle, unsigned *uid, unsigned *gid)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `handle` | `void *` |  |  |
+| `uid` | `unsigned *` |  |  |
+| `gid` | `unsigned *` |  |  |
+
+**Returns:** `int`
+
+---
+
 <a id="ext4_vfs_truncate"></a>
 
 ### `ext4_vfs_truncate`
 
-`function` | [fs/ext4.c:687](../../fs/ext4.c#L687)
+`function` | [fs/ext4.c:708](../../fs/ext4.c#L708)
 
 ```c
 int ext4_vfs_truncate(void *handle, unsigned long size)
@@ -275,7 +297,7 @@ int ext4_vfs_truncate(void *handle, unsigned long size)
 
 ### `ext_dev_base`
 
-`function` | [fs/ext4.c:791](../../fs/ext4.c#L791)
+`function` | [fs/ext4.c:813](../../fs/ext4.c#L813)
 
 ```c
 long ext_dev_base(void)

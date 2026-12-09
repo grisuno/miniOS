@@ -76,15 +76,19 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `fs/fsimg.c` -> `headers/fsimg.h`
 - `fs/fsimg.c` -> `headers/minifs.h`
 - `fs/kfile.c` -> `headers/minifs.h`
+- `fs/kfile.c` -> `headers/perm.h`
 - `fs/minifs.c` -> `headers/block.h`
 - `fs/minifs.c` -> `headers/ide.h`
 - `fs/minifs.c` -> `headers/lz4_kernel.h`
 - `fs/minifs.c` -> `headers/minifs.h`
 - `fs/minifs.c` -> `headers/pcache.h`
+- `fs/minifs.c` -> `headers/perm.h`
+- `fs/minifs.c` -> `headers/sched.h`
 - `fs/pcache.c` -> `headers/pcache.h`
 - `fs/vfs.c` -> `headers/ext4.h`
 - `fs/vfs.c` -> `headers/fat32.h`
 - `fs/vfs.c` -> `headers/minifs.h`
+- `fs/vfs.c` -> `headers/perm.h`
 - `headers/acpi_hw.h` -> `headers/acpi.h`
 - `headers/arch/x86/cpu_setup.h` -> `headers/arch/x86/boot/bootdefs.h`
 - `headers/editor.h` -> `headers/kernel.h`
@@ -102,8 +106,10 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `headers/percpu_rq.h` -> `headers/spinlock.h`
 - `headers/rcu.h` -> `headers/sched.h`
 - `headers/rcu.h` -> `headers/spinlock.h`
+- `headers/sched.h` -> `headers/cred.h`
 - `headers/sched.h` -> `headers/spinlock.h`
 - `headers/sched.h` -> `headers/vma.h`
+- `headers/shell.h` -> `headers/cred.h`
 - `headers/shell.h` -> `headers/kernel.h`
 - `headers/shell.h` -> `headers/kernel/console_in.h`
 - `headers/smp.h` -> `headers/spinlock.h`
@@ -141,6 +147,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `kernel.c` -> `headers/sched.h`
 - `kernel.c` -> `headers/smp.h`
 - `kernel.c` -> `headers/syscall_asm.h`
+- `kernel.c` -> `headers/tty.h`
 - `kernel.c` -> `headers/vga_fb.h`
 - `kernel/abi.c` -> `headers/abi.h`
 - `kernel/acpi.c` -> `headers/acpi.h`
@@ -155,7 +162,9 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `kernel/console_in.c` -> `headers/drivers/xhci.h`
 - `kernel/console_in.c` -> `headers/kernel/console_in.h`
 - `kernel/console_in.c` -> `headers/pipe.h`
+- `kernel/console_in.c` -> `headers/tty.h`
 - `kernel/console_in.c` -> `headers/vga_fb.h`
+- `kernel/cred.c` -> `headers/cred.h`
 - `kernel/ed25519.c` -> `headers/sign.h`
 - `kernel/editor.c` -> `headers/editor.h`
 - `kernel/editor.c` -> `headers/shell.h`
@@ -204,6 +213,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `kernel/panic.c` -> `headers/sched.h`
 - `kernel/panic.c` -> `headers/vga_fb.h`
 - `kernel/percpu_rq.c` -> `headers/percpu_rq.h`
+- `kernel/perm.c` -> `headers/perm.h`
 - `kernel/proc_sec.c` -> `headers/proc_sec.h`
 - `kernel/proc_sec.c` -> `headers/sanitize.h`
 - `kernel/proc_sec.c` -> `headers/sched.h`
@@ -216,6 +226,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `kernel/sched.c` -> `headers/drivers/mouse.h`
 - `kernel/sched.c` -> `headers/drivers/xhci.h`
 - `kernel/sched.c` -> `headers/futex.h`
+- `kernel/sched.c` -> `headers/ksignal.h`
 - `kernel/sched.c` -> `headers/pcache.h`
 - `kernel/sched.c` -> `headers/pcm2.h`
 - `kernel/sched.c` -> `headers/percpu_rq.h`
@@ -245,6 +256,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `kernel/shell.c` -> `headers/fat32.h`
 - `kernel/shell.c` -> `headers/httpd.h`
 - `kernel/shell.c` -> `headers/kernel/console_in.h`
+- `kernel/shell.c` -> `headers/ksignal.h`
 - `kernel/shell.c` -> `headers/minifetch.h`
 - `kernel/shell.c` -> `headers/minifs.h`
 - `kernel/shell.c` -> `headers/net.h`
@@ -260,13 +272,18 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `kernel/shell.c` -> `headers/smp.h`
 - `kernel/shell.c` -> `headers/spawn.h`
 - `kernel/shell.c` -> `headers/tlb.h`
+- `kernel/shell.c` -> `headers/tty.h`
 - `kernel/shell.c` -> `headers/vga_fb.h`
 - `kernel/shell.c` -> `headers/wm_layout.h`
 - `kernel/shell.c` -> `headers/wm_notify.h`
 - `kernel/shell.c` -> `headers/zip.h`
+- `kernel/signal.c` -> `headers/ksignal.h`
+- `kernel/signal.c` -> `headers/sanitize.h`
+- `kernel/signal.c` -> `headers/sched.h`
 - `kernel/spawn.c` -> `headers/arch/x86/msr.h`
 - `kernel/spawn.c` -> `headers/arena.h`
 - `kernel/spawn.c` -> `headers/minifs.h`
+- `kernel/spawn.c` -> `headers/perm.h`
 - `kernel/spawn.c` -> `headers/sched.h`
 - `kernel/spawn.c` -> `headers/spawn.h`
 - `kernel/spawn.c` -> `headers/vga_fb.h`
@@ -289,6 +306,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `kernel/syscalls.c` -> `headers/pcm2.h`
 - `kernel/syscalls.c` -> `headers/pcspk.h`
 - `kernel/syscalls.c` -> `headers/percpu_rq.h`
+- `kernel/syscalls.c` -> `headers/perm.h`
 - `kernel/syscalls.c` -> `headers/proc_sec.h`
 - `kernel/syscalls.c` -> `headers/randmix.h`
 - `kernel/syscalls.c` -> `headers/rcu.h`
@@ -302,6 +320,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `kernel/syscalls.c` -> `headers/sync.h`
 - `kernel/syscalls.c` -> `headers/syscalls_proc.h`
 - `kernel/syscalls.c` -> `headers/tlb.h`
+- `kernel/syscalls.c` -> `headers/tty.h`
 - `kernel/syscalls.c` -> `headers/vga_fb.h`
 - `kernel/syscalls.c` -> `headers/zip.h`
 - `kernel/syscalls_proc.c` -> `headers/proc_sec.h`
@@ -310,6 +329,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `kernel/syscalls_proc.c` -> `headers/syscalls_proc.h`
 - `kernel/tick.c` -> `headers/tick.h`
 - `kernel/time.c` -> `headers/ktime.h`
+- `kernel/tty.c` -> `headers/tty.h`
 - `kernel/vga_cursor.c` -> `headers/kernel/vga_cursor.h`
 - `kernel/vga_cursor.c` -> `headers/vga_fb.h`
 - `kernel/vga_fb.c` -> `headers/arch/x86/boot/bootdefs.h`
@@ -339,6 +359,7 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `mcp/mcp_dbg_driver.py` -> `kernel/time.c`
 - `mcp/mcp_dogfood.py` -> `kernel/time.c`
 - `mcp/minios_addons.py` -> `kernel/time.c`
+- `mcp/minios_mcp.py` -> `kernel/signal.c`
 - `mcp/minios_mcp.py` -> `kernel/time.c`
 - `mcp/minios_mcp.py` -> `mcp/minios_addons.py`
 - `net/net.c` -> `headers/drivers/virtio_net.h`
@@ -475,26 +496,5 @@ Pages: [ARCHITECTURE.md](ARCHITECTURE.md), [ARCHITECTURE_p2.md](ARCHITECTURE_p2.
 - `progs/doomgeneric/d_player.h` -> `progs/doomgeneric/d_items.h`
 - `progs/doomgeneric/d_player.h` -> `progs/doomgeneric/d_ticcmd.h`
 - `progs/doomgeneric/d_player.h` -> `progs/doomgeneric/net_defs.h`
-- `progs/doomgeneric/d_player.h` -> `progs/doomgeneric/p_mobj.h`
-- `progs/doomgeneric/d_player.h` -> `progs/doomgeneric/p_pspr.h`
-- `progs/doomgeneric/d_textur.h` -> `progs/doomgeneric/doomtype.h`
-- `progs/doomgeneric/d_ticcmd.h` -> `progs/doomgeneric/doomtype.h`
-- `progs/doomgeneric/deh_main.h` -> `progs/doomgeneric/deh_str.h`
-- `progs/doomgeneric/deh_main.h` -> `progs/doomgeneric/doomfeatures.h`
-- `progs/doomgeneric/deh_main.h` -> `progs/doomgeneric/doomtype.h`
-- `progs/doomgeneric/deh_main.h` -> `progs/doomgeneric/sha1.h`
-- `progs/doomgeneric/deh_misc.h` -> `progs/doomgeneric/doomfeatures.h`
-- `progs/doomgeneric/deh_str.h` -> `progs/doomgeneric/doomfeatures.h`
-- `progs/doomgeneric/doomdata.h` -> `progs/doomgeneric/doomdef.h`
-- `progs/doomgeneric/doomdata.h` -> `progs/doomgeneric/doomtype.h`
-- `progs/doomgeneric/doomdef.c` -> `progs/doomgeneric/doomdef.h`
-- `progs/doomgeneric/doomdef.h` -> `kernel/string.c`
-- `progs/doomgeneric/doomdef.h` -> `progs/doomgeneric/d_mode.h`
-- `progs/doomgeneric/doomdef.h` -> `progs/doomgeneric/doomtype.h`
-- `progs/doomgeneric/doomdef.h` -> `progs/doomgeneric/i_timer.h`
-- `progs/doomgeneric/doomgeneric.c` -> `progs/doomgeneric/doomgeneric.h`
-- `progs/doomgeneric/doomgeneric_minios.c` -> `kernel/string.c`
-- `progs/doomgeneric/doomgeneric_minios.c` -> `progs/doomgeneric/doomgeneric.h`
-- `progs/doomgeneric/doomgeneric_minios.c` -> `progs/doomgeneric/doomkeys.h`
 
 Next: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)

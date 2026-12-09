@@ -1,6 +1,6 @@
 # miniOS
 
-> Static analysis knowledge base for miniOS: 10 communities, 607 files, 2299 imports, 7 languages, 13551 symbols.
+> Static analysis knowledge base for miniOS: 10 communities, 627 files, 2343 imports, 7 languages, 14104 symbols.
 
 Generated offline by readmenator (zero LLM tokens). Start with the wiki index for the big picture, then the agent INDEX for file lookup.
 
@@ -9,29 +9,30 @@ Generated offline by readmenator (zero LLM tokens). Start with the wiki index fo
 - [readmenator-agent/INDEX.md](md/readmenator-agent/INDEX.md)
 - [readmenator-agent/GOTCHAS.md](md/readmenator-agent/GOTCHAS.md): These files have the most connections. Changes here have high blast radius.
 - [readmenator-agent/API.md](md/readmenator-agent/API.md): Depends on: headers/arch/x86/boot/bootdefs.h
-- [readmenator-agent/API_p10.md](md/readmenator-agent/API_p10.md): Depends on: headers/tls.h, headers/tlsport.h
-- [readmenator-agent/API_p11.md](md/readmenator-agent/API_p11.md): Depends on: kernel/string.c, progs/miniosabi.h, progs/nuklear/nuklearminios.h, progs/nuklear/nukleartheme.h
-- [readmenator-agent/API_p12.md](md/readmenator-agent/API_p12.md): Depends on: kernel/string.c, progs/doomgeneric/ammap.h, progs/doomgeneric/dmain.h, progs/doomgeneric/dehmain.h, progs/doomgeneric/dehmisc.h...
-- [readmenator-agent/API_p13.md](md/readmenator-agent/API_p13.md): Depends on: progs/doomgeneric/doomtype.h
-- [readmenator-agent/API_p14.md](md/readmenator-agent/API_p14.md): Depends on: progs/doomgeneric/doomdef.h, progs/doomgeneric/doomstat.h, progs/doomgeneric/ggame.h, progs/doomgeneric/isystem.h, progs/doomgeneric/mrandom.h...
-- [readmenator-agent/API_p15.md](md/readmenator-agent/API_p15.md): Depends on: progs/doomgeneric/dehmain.h, progs/doomgeneric/doomstat.h, progs/doomgeneric/dstrings.h, progs/doomgeneric/ggame.h, progs/doomgeneric/isystem.h...
-- [readmenator-agent/API_p16.md](md/readmenator-agent/API_p16.md): Depends on: progs/doomgeneric/dehmain.h, progs/doomgeneric/doomdef.h, progs/doomgeneric/iswap.h, progs/doomgeneric/isystem.h, progs/doomgeneric/rlocal.h...
-- [readmenator-agent/API_p17.md](md/readmenator-agent/API_p17.md): Depends on: kernel/string.c, progs/freedomui/ps2keymap.h
-- [readmenator-agent/API_p18.md](md/readmenator-agent/API_p18.md): Depends on: kernel/string.c, progs/miniosabi.h, progs/nuklear/nuklearminios.h, progs/nuklear/nukleartheme.h
-- [readmenator-agent/API_p19.md](md/readmenator-agent/API_p19.md): jsstr (function) progs/src/json.c:5 members keep their key in jsstr (the member value node) and their value in the node itself, and object members...
+- [readmenator-agent/API_p10.md](md/readmenator-agent/API_p10.md): Depends on: headers/tls.h, headers/tlsport.h, headers/tlsroots.h
+- [readmenator-agent/API_p11.md](md/readmenator-agent/API_p11.md): signk0 (function) progs/asm/sign.s:3
+- [readmenator-agent/API_p12.md](md/readmenator-agent/API_p12.md): Depends on: progs/doomgeneric/devent.h, progs/doomgeneric/doomtype.h
+- [readmenator-agent/API_p13.md](md/readmenator-agent/API_p13.md): Depends on: progs/doomgeneric/devent.h, progs/doomgeneric/dticcmd.h
+- [readmenator-agent/API_p14.md](md/readmenator-agent/API_p14.md): Depends on: progs/doomgeneric/netdefs.h
+- [readmenator-agent/API_p15.md](md/readmenator-agent/API_p15.md): Depends on: progs/doomgeneric/devent.h, progs/doomgeneric/dehmisc.h, progs/doomgeneric/doomdef.h, progs/doomgeneric/doomstat.h, progs/doomgeneric/mrandom.h...
+- [readmenator-agent/API_p16.md](md/readmenator-agent/API_p16.md): Depends on: progs/doomgeneric/dehmain.h, progs/doomgeneric/doomdef.h, progs/doomgeneric/doomstat.h, progs/doomgeneric/iswap.h, progs/doomgeneric/isystem.h...
+- [readmenator-agent/API_p17.md](md/readmenator-agent/API_p17.md): Depends on: headers/leakcheck.h, kernel/string.c, progs/file/fileassoc.h, progs/miniosabi.h, progs/miniospng.h, progs/nuklear/nuklearminios.h...
+- [readmenator-agent/API_p18.md](md/readmenator-agent/API_p18.md): Depends on: kernel/string.c, progs/nkpalette.h, progs/nuklear/nuklearminios.h, progs/wl/wlclient.h, progs/wl/wlmbox.h
+- [readmenator-agent/API_p19.md](md/readmenator-agent/API_p19.md): Depends on: kernel/string.c
 - [readmenator-agent/API_p2.md](md/readmenator-agent/API_p2.md): Depends on: headers/arch/x86/halio.h, headers/drivers/pci.h, headers/drivers/xhci.h
-- [readmenator-agent/API_p20.md](md/readmenator-agent/API_p20.md): Depends on: kernel/string.c
-- [readmenator-agent/API_p21.md](md/readmenator-agent/API_p21.md): loadparser (function) tools/checkaddons.py:22 def loadparser()
-- [readmenator-agent/API_p3.md](md/readmenator-agent/API_p3.md): Imported by: drivers/block.c, fs/ext4.c, fs/fat32.c, fs/fsimg.c, fs/minifs.c, kernel.c, kernel/syscalls.c
+- [readmenator-agent/API_p20.md](md/readmenator-agent/API_p20.md): Depends on: progs/miniosabi.h
+- [readmenator-agent/API_p21.md](md/readmenator-agent/API_p21.md): Imported by: progs/src/freedomwl.c, progs/wl/wlmbox.h, progs/wl/wlcomp.c, tests/testwl.c
+- [readmenator-agent/API_p22.md](md/readmenator-agent/API_p22.md): roundup4 (function) tools/mkfs.minifs.py:28 def roundup4(v)
+- [readmenator-agent/API_p3.md](md/readmenator-agent/API_p3.md): Imported by: progs/pokemon/platformminios.c
 - [readmenator-agent/API_p4.md](md/readmenator-agent/API_p4.md): Depends on: headers/ldso.h, headers/pipe.h, headers/spinlock.h, headers/vma.h, progs/miniosabi.h
-- [readmenator-agent/API_p5.md](md/readmenator-agent/API_p5.md): Imported by: drivers/pcspk.c, kernel/shell.c, kernel/syscalls.c
-- [readmenator-agent/API_p6.md](md/readmenator-agent/API_p6.md): Imported by: kernel/vgafb.c, tests/testchrome.c
-- [readmenator-agent/API_p7.md](md/readmenator-agent/API_p7.md): Depends on: headers/arch/x86/boot/bootdefs.h, headers/sched.h
-- [readmenator-agent/API_p8.md](md/readmenator-agent/API_p8.md): Depends on: headers/sync.h
-- [readmenator-agent/API_p9.md](md/readmenator-agent/API_p9.md): Depends on: headers/arch/x86/boot/bootdefs.h, headers/avatardata.h, headers/desktopicons.h, headers/desktopshortcuts.h, headers/drivers/kbd.h...
+- [readmenator-agent/API_p5.md](md/readmenator-agent/API_p5.md): Imported by: drivers/pcm2.c, drivers/sb16.c, kernel/sched.c, kernel/shell.c, kernel/syscalls.c
+- [readmenator-agent/API_p6.md](md/readmenator-agent/API_p6.md): Depends on: headers/wmnotify.h, progs/miniosabi.h
+- [readmenator-agent/API_p7.md](md/readmenator-agent/API_p7.md): Depends on: headers/editor.h, headers/shell.h
+- [readmenator-agent/API_p8.md](md/readmenator-agent/API_p8.md): Depends on: headers/acpihw.h, headers/drivers/ahci.h, headers/drivers/kbd.h, headers/drivers/nvme.h, headers/drivers/usbblk.h, headers/drivers/usbhid.h...
+- [readmenator-agent/API_p9.md](md/readmenator-agent/API_p9.md): Depends on: headers/kernel/vgacursor.h, headers/vgafb.h
 - [readmenator-agent/ARCHITECTURE.md](md/readmenator-agent/ARCHITECTURE.md): arch/x86/apentry.S -> headers/arch/x86/boot/bootdefs.h
-- [readmenator-agent/ARCHITECTURE_p2.md](md/readmenator-agent/ARCHITECTURE_p2.md): progs/doomgeneric/doomgenericminios.c -> progs/doomgeneric/ssound.h
-- [readmenator-agent/ARCHITECTURE_p3.md](md/readmenator-agent/ARCHITECTURE_p3.md): progs/doomgeneric/rlocal.h -> progs/doomgeneric/rbsp.h
+- [readmenator-agent/ARCHITECTURE_p2.md](md/readmenator-agent/ARCHITECTURE_p2.md): progs/doomgeneric/dplayer.h -> progs/doomgeneric/pmobj.h
+- [readmenator-agent/ARCHITECTURE_p3.md](md/readmenator-agent/ARCHITECTURE_p3.md): progs/doomgeneric/rdata.c -> progs/doomgeneric/rlocal.h
 - [readmenator-agent/ARCHITECTURE_p4.md](md/readmenator-agent/ARCHITECTURE_p4.md): drivers/ahci.c -> kernel.h
 - [readmenator-agent/CONCEPTS.md](md/readmenator-agent/CONCEPTS.md): Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
 - [readmenator-agent/INDEX_p2.md](md/readmenator-agent/INDEX_p2.md)
@@ -60,9 +61,8 @@ Generated offline by readmenator (zero LLM tokens). Start with the wiki index fo
 - [readmenator-agent/KB_headers_drivers.md](md/readmenator-agent/KB_headers_drivers.md): Doc: Docstring: drivers/ahci.h -- AHCI (SATA) host controller, polled.
 - [readmenator-agent/KB_headers_kernel.md](md/readmenator-agent/KB_headers_kernel.md): Doc: Docstring: consolein.h -- boundary of the console input device
 - [readmenator-agent/KB_headers_p2.md](md/readmenator-agent/KB_headers_p2.md): Doc: The user-window memory layout (load base, stack, brk cap, graphics
-- [readmenator-agent/KB_headers_p3.md](md/readmenator-agent/KB_headers_p3.md): Doc: Docstring: allocation tracker for MiniOS, STB leakcheck lineage.
-- [readmenator-agent/KB_headers_p4.md](md/readmenator-agent/KB_headers_p4.md): Doc: Docstring: sanitize.h -- Single choke point for syscall argument checks.
-- [readmenator-agent/KB_headers_p5.md](md/readmenator-agent/KB_headers_p5.md): Doc: process-management syscall handlers shared with the
+- [readmenator-agent/KB_headers_p3.md](md/readmenator-agent/KB_headers_p3.md): Doc: Docstring: ksignal.h -- Linux x86-64 signal ABI and pure helpers.
+- [readmenator-agent/KB_headers_p4.md](md/readmenator-agent/KB_headers_p4.md): Doc: low-latency PCM audio path over SB16 single-cycle DMA.
 
 ## Project Docs
 

@@ -1,5 +1,69 @@
-# API (page 14 of 21)
+# API (page 14 of 22)
 Previous: [API_p13.md](API_p13.md)
+
+## progs/doomgeneric/net_query.h
+Depends on: `progs/doomgeneric/net_defs.h`
+Imported by: `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/d_main.c`
+- `NET_StartLANQuery` (function) `progs/doomgeneric/net_query.h:28` `extern int NET_StartLANQuery(void);`
+- `NET_StartMasterQuery` (function) `progs/doomgeneric/net_query.h:29` `extern int NET_StartMasterQuery(void);`
+- `NET_LANQuery` (function) `progs/doomgeneric/net_query.h:31` `extern void NET_LANQuery(void);`
+- `NET_MasterQuery` (function) `progs/doomgeneric/net_query.h:32` `extern void NET_MasterQuery(void);`
+- `NET_QueryAddress` (function) `progs/doomgeneric/net_query.h:33` `extern void NET_QueryAddress(char *addr);`
+- `NET_FindLANServer` (function) `progs/doomgeneric/net_query.h:34` `extern net_addr_t *NET_FindLANServer(void);`
+- `NET_Query_Poll` (function) `progs/doomgeneric/net_query.h:36` `extern int NET_Query_Poll(net_query_callback_t callback, void *user_data);`
+- `NET_Query_ResolveMaster` (function) `progs/doomgeneric/net_query.h:38` `extern net_addr_t *NET_Query_ResolveMaster(net_context_t *context);`
+- `NET_Query_AddToMaster` (function) `progs/doomgeneric/net_query.h:39` `extern void NET_Query_AddToMaster(net_addr_t *master_addr);`
+- `NET_Query_CheckAddedToMaster` (function) `progs/doomgeneric/net_query.h:40` `extern boolean NET_Query_CheckAddedToMaster(boolean *result);`
+- `NET_Query_MasterResponse` (function) `progs/doomgeneric/net_query.h:41` `extern void NET_Query_MasterResponse(net_packet_t *packet);`
+
+## progs/doomgeneric/net_server.h
+Imported by: `progs/doomgeneric/d_loop.c`
+- `NET_SV_Init` (function) `progs/doomgeneric/net_server.h:22` `void NET_SV_Init(void);`
+- `NET_SV_Run` (function) `progs/doomgeneric/net_server.h:26` `void NET_SV_Run(void);`
+- `NET_SV_Shutdown` (function) `progs/doomgeneric/net_server.h:31` `void NET_SV_Shutdown(void);`
+- `NET_SV_AddModule` (function) `progs/doomgeneric/net_server.h:35` `void NET_SV_AddModule(net_module_t *module);`
+- `NET_SV_RegisterWithMaster` (function) `progs/doomgeneric/net_server.h:39` `void NET_SV_RegisterWithMaster(void);`
+
+## progs/doomgeneric/p_ceilng.c
+Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/z_zone.h`
+- `T_MoveCeiling` (function) `progs/doomgeneric/p_ceilng.c:45` `void T_MoveCeiling (ceiling_t* ceiling)`
+- `EV_DoCeiling` (function) `progs/doomgeneric/p_ceilng.c:161` `int
+EV_DoCeiling
+( line_t*	line,
+  ceiling_e	type )`
+- `P_AddActiveCeiling` (function) `progs/doomgeneric/p_ceilng.c:240` `void P_AddActiveCeiling(ceiling_t* c)` -- Add an active ceiling
+- `P_RemoveActiveCeiling` (function) `progs/doomgeneric/p_ceilng.c:259` `void P_RemoveActiveCeiling(ceiling_t* c)` -- Remove a ceiling's thinker
+- `P_ActivateInStasisCeiling` (function) `progs/doomgeneric/p_ceilng.c:280` `void P_ActivateInStasisCeiling(line_t* line)` -- Restart a ceiling that's in-stasis
+- `EV_CeilingCrushStop` (function) `progs/doomgeneric/p_ceilng.c:303` `int	EV_CeilingCrushStop(line_t	*line)` -- EV_CeilingCrushStop Stop a ceiling from crushing!
+
+## progs/doomgeneric/p_doors.c
+Depends on: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/z_zone.h`
+- `T_VerticalDoor` (function) `progs/doomgeneric/p_doors.c:57` `void T_VerticalDoor (vldoor_t* door)` -- T_VerticalDoor
+- `EV_DoLockedDoor` (function) `progs/doomgeneric/p_doors.c:195` `int
+EV_DoLockedDoor
+( line_t*	line,
+  vldoor_e	type,
+  mobj_t*	thing )`
+- `EV_DoDoor` (function) `progs/doomgeneric/p_doors.c:252` `int
+EV_DoDoor
+( line_t*	line,
+  vldoor_e	type )`
+- `EV_VerticalDoor` (function) `progs/doomgeneric/p_doors.c:337` `void
+EV_VerticalDoor
+( line_t*	line,
+  mobj_t*	thing )`
+- `P_SpawnDoorCloseIn30` (function) `progs/doomgeneric/p_doors.c:519` `void P_SpawnDoorCloseIn30 (sector_t* sec)` -- Spawn a door that closes after 30 seconds
+- `P_SpawnDoorRaiseIn5Mins` (function) `progs/doomgeneric/p_doors.c:542` `void
+P_SpawnDoorRaiseIn5Mins
+( sector_t*	sec,
+  int		secnum )`
+- `P_InitSlidingDoorFrames` (function) `progs/doomgeneric/p_doors.c:580` `void P_InitSlidingDoorFrames(void)`
+- `P_FindSlidingDoorType` (function) `progs/doomgeneric/p_doors.c:624` `int P_FindSlidingDoorType(line_t*	line)` -- Return index into "slideFrames" array for which door type to use
+- `T_SlidingDoor` (function) `progs/doomgeneric/p_doors.c:639` `void T_SlidingDoor (slidedoor_t*	door)`
+- `EV_SlidingDoor` (function) `progs/doomgeneric/p_doors.c:727` `void
+EV_SlidingDoor
+( line_t*	line,
+  mobj_t*	thing )`
 
 ## progs/doomgeneric/p_enemy.c
 Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`
@@ -382,94 +446,6 @@ EV_DoPlat
 - `EV_StopPlat` (function) `progs/doomgeneric/p_plats.c:263` `void EV_StopPlat(line_t* line)`
 - `P_AddActivePlat` (function) `progs/doomgeneric/p_plats.c:278` `void P_AddActivePlat(plat_t* plat)`
 - `P_RemoveActivePlat` (function) `progs/doomgeneric/p_plats.c:291` `void P_RemoveActivePlat(plat_t* plat)`
-
-## progs/doomgeneric/p_pspr.c
-Depends on: `progs/doomgeneric/d_event.h`, `progs/doomgeneric/deh_misc.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/p_pspr.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`
-- `P_SetPsprite` (function) `progs/doomgeneric/p_pspr.c:50` `void
-P_SetPsprite
-( player_t*	player,
-  int		position,
-  statenum_t	stnum )`
-- `P_CalcSwing` (function) `progs/doomgeneric/p_pspr.c:103` `void P_CalcSwing (player_t*	player)`
-- `P_BringUpWeapon` (function) `progs/doomgeneric/p_pspr.c:129` `void P_BringUpWeapon (player_t* player)` -- P_BringUpWeapon Starts bringing the pending weapon up from the bottom of the screen.
-- `P_CheckAmmo` (function) `progs/doomgeneric/p_pspr.c:152` `boolean P_CheckAmmo (player_t* player)` -- P_CheckAmmo Returns true if there is enough ammo to shoot.
-- `P_FireWeapon` (function) `progs/doomgeneric/p_pspr.c:237` `void P_FireWeapon (player_t* player)` -- P_FireWeapon.
-- `P_DropWeapon` (function) `progs/doomgeneric/p_pspr.c:256` `void P_DropWeapon (player_t* player)` -- P_DropWeapon Player died, so put the weapon away.
-- `A_WeaponReady` (function) `progs/doomgeneric/p_pspr.c:273` `void
-A_WeaponReady
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_ReFire` (function) `progs/doomgeneric/p_pspr.c:334` `void A_ReFire
-( player_t*	player,
-  pspdef_t*	psp )` -- A_ReFire The player can re-fire the weapon without lowering it entirely.
-- `A_CheckReload` (function) `progs/doomgeneric/p_pspr.c:357` `void
-A_CheckReload
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_Lower` (function) `progs/doomgeneric/p_pspr.c:376` `void
-A_Lower
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_Raise` (function) `progs/doomgeneric/p_pspr.c:414` `void
-A_Raise
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_GunFlash` (function) `progs/doomgeneric/p_pspr.c:440` `void
-A_GunFlash
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_Punch` (function) `progs/doomgeneric/p_pspr.c:459` `void
-A_Punch
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_Saw` (function) `progs/doomgeneric/p_pspr.c:493` `void
-A_Saw
-( player_t*	player,
-  pspdef_t*	psp )`
-- `DecreaseAmmo` (function) `progs/doomgeneric/p_pspr.c:542` `static void DecreaseAmmo(player_t *player, int ammonum, int amount)`
-- `A_FireMissile` (function) `progs/doomgeneric/p_pspr.c:559` `void
-A_FireMissile
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_FireBFG` (function) `progs/doomgeneric/p_pspr.c:572` `void
-A_FireBFG
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_FirePlasma` (function) `progs/doomgeneric/p_pspr.c:587` `void
-A_FirePlasma
-( player_t*	player,
-  pspdef_t*	psp )`
-- `P_BulletSlope` (function) `progs/doomgeneric/p_pspr.c:610` `void P_BulletSlope (mobj_t*	mo)`
-- `P_GunShot` (function) `progs/doomgeneric/p_pspr.c:635` `void
-P_GunShot
-( mobj_t*	mo,
-  boolean	accurate )`
-- `A_FirePistol` (function) `progs/doomgeneric/p_pspr.c:656` `void
-A_FirePistol
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_FireShotgun` (function) `progs/doomgeneric/p_pspr.c:678` `void
-A_FireShotgun
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_FireShotgun2` (function) `progs/doomgeneric/p_pspr.c:705` `void
-A_FireShotgun2
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_FireCGun` (function) `progs/doomgeneric/p_pspr.c:742` `void
-A_FireCGun
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_Light0` (function) `progs/doomgeneric/p_pspr.c:770` `void A_Light0 (player_t *player, pspdef_t *psp)`
-- `A_Light1` (function) `progs/doomgeneric/p_pspr.c:775` `void A_Light1 (player_t *player, pspdef_t *psp)`
-- `A_Light2` (function) `progs/doomgeneric/p_pspr.c:780` `void A_Light2 (player_t *player, pspdef_t *psp)`
-- `A_BFGSpray` (function) `progs/doomgeneric/p_pspr.c:790` `void A_BFGSpray (mobj_t* mo)` -- A_BFGSpray Spawn a BFG explosion on every monster in view
-- `A_BFGsound` (function) `progs/doomgeneric/p_pspr.c:827` `void
-A_BFGsound
-( player_t*	player,
-  pspdef_t*	psp )`
-- `P_SetupPsprites` (function) `progs/doomgeneric/p_pspr.c:840` `void P_SetupPsprites (player_t* player)` -- P_SetupPsprites Called at start of level for each player.
-- `P_MovePsprites` (function) `progs/doomgeneric/p_pspr.c:860` `void P_MovePsprites (player_t* player)` -- P_MovePsprites Called every tic by player thinking routine.
 
 
 Next: [API_p15.md](API_p15.md)

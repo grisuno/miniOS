@@ -2,6 +2,27 @@
 Previous: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)
 
 ## Internal Dependencies (continued)
+- `progs/doomgeneric/r_data.c` -> `progs/doomgeneric/r_local.h`
+- `progs/doomgeneric/r_data.c` -> `progs/doomgeneric/r_sky.h`
+- `progs/doomgeneric/r_data.c` -> `progs/doomgeneric/w_wad.h`
+- `progs/doomgeneric/r_data.c` -> `progs/doomgeneric/z_zone.h`
+- `progs/doomgeneric/r_data.h` -> `progs/doomgeneric/r_defs.h`
+- `progs/doomgeneric/r_data.h` -> `progs/doomgeneric/r_state.h`
+- `progs/doomgeneric/r_defs.h` -> `progs/doomgeneric/d_think.h`
+- `progs/doomgeneric/r_defs.h` -> `progs/doomgeneric/doomdef.h`
+- `progs/doomgeneric/r_defs.h` -> `progs/doomgeneric/i_video.h`
+- `progs/doomgeneric/r_defs.h` -> `progs/doomgeneric/m_fixed.h`
+- `progs/doomgeneric/r_defs.h` -> `progs/doomgeneric/p_mobj.h`
+- `progs/doomgeneric/r_defs.h` -> `progs/doomgeneric/v_patch.h`
+- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/deh_main.h`
+- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/doomdef.h`
+- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/doomstat.h`
+- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/i_system.h`
+- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/r_local.h`
+- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/v_video.h`
+- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/w_wad.h`
+- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/z_zone.h`
+- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/doomdef.h`
 - `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_bsp.h`
 - `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_data.h`
 - `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/r_draw.h`
@@ -249,7 +270,10 @@ Previous: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)
 - `progs/src/freedom_wl.c` -> `progs/minios_abi.h`
 - `progs/src/freedom_wl.c` -> `progs/nk_palette.h`
 - `progs/src/freedom_wl.c` -> `progs/wl/wl_mini.h`
+- `progs/src/getty.c` -> `progs/minios_abi.h`
+- `progs/src/login.c` -> `progs/minios_abi.h`
 - `progs/src/lxabi.c` -> `headers/sched.h`
+- `progs/src/lxabi.c` -> `kernel/signal.c`
 - `progs/src/lxabi.c` -> `kernel/string.c`
 - `progs/src/lxabi.c` -> `kernel/time.c`
 - `progs/src/lxnet.c` -> `kernel/string.c`
@@ -264,6 +288,8 @@ Previous: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)
 - `progs/src/pip.c` -> `progs/minios_abi.h`
 - `progs/src/sbtone.c` -> `progs/minios_abi.h`
 - `progs/src/scfuzz.c` -> `progs/src/mthreads.h`
+- `progs/src/secprobe.c` -> `progs/minios_abi.h`
+- `progs/src/sh.c` -> `progs/minios_abi.h`
 - `progs/src/shell.py` -> `progs/lua/minios.c`
 - `progs/src/test.py` -> `progs/lua/minios.c`
 - `progs/src/test_py.py` -> `kernel/time.c`
@@ -310,6 +336,7 @@ Previous: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)
 - `tests/test_blur.c` -> `headers/wm_blur.h`
 - `tests/test_blur.c` -> `kernel/string.c`
 - `tests/test_chrome.c` -> `headers/wm_chrome.h`
+- `tests/test_cred.c` -> `headers/cred.h`
 - `tests/test_dock.c` -> `headers/wm_dock.h`
 - `tests/test_doom_pwad.py` -> `tools/doom_pwad.py`
 - `tests/test_driver.c` -> `headers/driver.h`
@@ -359,6 +386,7 @@ Previous: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)
 - `tests/test_pcm.c` -> `headers/pcm_ring.h`
 - `tests/test_pcm.c` -> `kernel/string.c`
 - `tests/test_percpu_rq.c` -> `headers/percpu_rq.h`
+- `tests/test_perm.c` -> `headers/perm.h`
 - `tests/test_pipe.c` -> `headers/pipe.h`
 - `tests/test_ps2_keymap.c` -> `kernel/string.c`
 - `tests/test_ps2_keymap.c` -> `progs/freedomui/ps2_keymap.h`
@@ -373,10 +401,13 @@ Previous: [ARCHITECTURE_p2.md](ARCHITECTURE_p2.md)
 - `tests/test_select_map.c` -> `kernel/string.c`
 - `tests/test_sign.c` -> `headers/sign.h`
 - `tests/test_sign.c` -> `kernel/string.c`
+- `tests/test_signal.c` -> `headers/ksignal.h`
 - `tests/test_sync.c` -> `headers/sync.h`
 - `tests/test_theme.c` -> `kernel/string.c`
 - `tests/test_theme.c` -> `progs/nuklear/nuklear_theme.h`
 - `tests/test_tick.c` -> `headers/tick.h`
+- `tests/test_tty.c` -> `headers/tty.h`
+- `tests/test_tty.c` -> `kernel/string.c`
 - `tests/test_usbblk.c` -> `drivers/usbblk.c`
 - `tests/test_usbblk.c` -> `drivers/xhci.c`
 - `tests/test_usbblk.c` -> `headers/driver.h`

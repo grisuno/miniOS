@@ -56,7 +56,7 @@ unsigned long kstrlen(const char *s)
 
 **Returns:** `unsigned long`
 
-> **Inherited:** Documentation from [`kstrlen`](#kstrlen) (headers/kernel.h:545).
+> **Inherited:** Documentation from [`kstrlen`](#kstrlen) (headers/kernel.h:552).
 
 *Called by:* [`kstrstr`](#kstrstr)
 

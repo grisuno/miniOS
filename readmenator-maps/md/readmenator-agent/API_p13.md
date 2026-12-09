@@ -1,5 +1,62 @@
-# API (page 13 of 21)
+# API (page 13 of 22)
 Previous: [API_p12.md](API_p12.md)
+
+## progs/doomgeneric/i_system.h
+Depends on: `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_ticcmd.h`
+Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/f_finale.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_joystick.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/m_argv.c`, `progs/doomgeneric/m_config.c`, `progs/doomgeneric/m_fixed.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/m_misc.c`, `progs/doomgeneric/p_enemy.c`, `progs/doomgeneric/p_inter.c`, `progs/doomgeneric/p_map.c`, `progs/doomgeneric/p_mobj.c`, `progs/doomgeneric/p_plats.c`, `progs/doomgeneric/p_saveg.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/p_sight.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/p_switch.c`, `progs/doomgeneric/r_bsp.c`, `progs/doomgeneric/r_data.c`, `progs/doomgeneric/r_draw.c`, `progs/doomgeneric/r_plane.c`, `progs/doomgeneric/r_segs.c`, `progs/doomgeneric/r_things.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/st_lib.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/v_video.c`, `progs/doomgeneric/w_wad.c`, `progs/doomgeneric/wi_stuff.c`, `progs/doomgeneric/z_zone.c`
+- `I_Init` (function) `progs/doomgeneric/i_system.h:30` `void I_Init (void);` -- Called by DoomMain.
+- `I_ZoneBase` (function) `progs/doomgeneric/i_system.h:35` `byte* I_ZoneBase (int *size);` -- Called by startup code to get the ammount of memory to malloc for the zone management.
+- `I_BaseTiccmd` (function) `progs/doomgeneric/i_system.h:48` `ticcmd_t* I_BaseTiccmd (void);` -- Either returns a null ticcmd, or calls a loadable driver to build it.
+- `I_Quit` (function) `progs/doomgeneric/i_system.h:53` `void I_Quit (void);` -- Called by M_Responder when quit is selected.
+- `I_Error` (function) `progs/doomgeneric/i_system.h:55` `void I_Error (char *error, ...);`
+- `I_Tactile` (function) `progs/doomgeneric/i_system.h:57` `void I_Tactile (int on, int off, int total);`
+- `I_AtExit` (function) `progs/doomgeneric/i_system.h:65` `void I_AtExit(atexit_func_t func, boolean run_if_error);`
+- `I_BindVariables` (function) `progs/doomgeneric/i_system.h:69` `void I_BindVariables(void);`
+- `I_PrintStartupBanner` (function) `progs/doomgeneric/i_system.h:73` `void I_PrintStartupBanner(char *gamedescription);`
+- `I_PrintBanner` (function) `progs/doomgeneric/i_system.h:77` `void I_PrintBanner(char *text);`
+- `I_PrintDivider` (function) `progs/doomgeneric/i_system.h:81` `void I_PrintDivider(void);`
+
+## progs/doomgeneric/i_timer.c
+Depends on: `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_timer.h`
+- `I_GetTicks` (function) `progs/doomgeneric/i_timer.c:37` `int I_GetTicks(void)`
+- `I_GetTime` (function) `progs/doomgeneric/i_timer.c:42` `int  I_GetTime (void)`
+- `I_GetTimeMS` (function) `progs/doomgeneric/i_timer.c:61` `int I_GetTimeMS(void)`
+- `I_Sleep` (function) `progs/doomgeneric/i_timer.c:75` `void I_Sleep(int ms)`
+- `I_WaitVBL` (function) `progs/doomgeneric/i_timer.c:83` `void I_WaitVBL(int count)`
+- `I_InitTimer` (function) `progs/doomgeneric/i_timer.c:89` `void I_InitTimer(void)`
+
+## progs/doomgeneric/i_timer.h
+Imported by: `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/i_timer.c`, `progs/doomgeneric/m_menu.c`
+- `I_GetTime` (function) `progs/doomgeneric/i_timer.h:27` `int I_GetTime (void);` -- Called by D_DoomLoop, returns current time in tics.
+- `I_GetTimeMS` (function) `progs/doomgeneric/i_timer.h:30` `int I_GetTimeMS (void);` -- returns current time in ms
+- `I_Sleep` (function) `progs/doomgeneric/i_timer.h:33` `void I_Sleep(int ms);` -- Pause for a specified number of ms
+- `I_InitTimer` (function) `progs/doomgeneric/i_timer.h:36` `void I_InitTimer(void);` -- Initialize timer
+- `I_WaitVBL` (function) `progs/doomgeneric/i_timer.h:39` `void I_WaitVBL(int count);` -- Wait for vertical retrace or pause a bit.
+
+## progs/doomgeneric/i_video.c
+Depends on: `progs/doomgeneric/config.h`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/tables.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/z_zone.h`
+- `I_GetEvent` (function) `progs/doomgeneric/i_video.c:89` `void I_GetEvent(void);`
+- `cmap_to_rgb565` (function) `progs/doomgeneric/i_video.c:131` `void cmap_to_rgb565(uint16_t * out, uint8_t * in, int in_pixels)`
+- `cmap_to_fb` (function) `progs/doomgeneric/i_video.c:152` `void cmap_to_fb(uint8_t * out, uint8_t * in, int in_pixels)`
+- `I_InitGraphics` (function) `progs/doomgeneric/i_video.c:179` `void I_InitGraphics (void)`
+- `I_InitInput` (function) `progs/doomgeneric/i_video.c:228` `extern int I_InitInput(void);`
+- `I_ShutdownGraphics` (function) `progs/doomgeneric/i_video.c:232` `void I_ShutdownGraphics (void)`
+- `I_StartFrame` (function) `progs/doomgeneric/i_video.c:237` `void I_StartFrame (void)`
+- `I_StartTic` (function) `progs/doomgeneric/i_video.c:242` `void I_StartTic (void)`
+- `I_UpdateNoBlit` (function) `progs/doomgeneric/i_video.c:247` `void I_UpdateNoBlit (void)`
+- `I_FinishUpdate` (function) `progs/doomgeneric/i_video.c:255` `void I_FinishUpdate (void)`
+- `I_ReadScreen` (function) `progs/doomgeneric/i_video.c:302` `void I_ReadScreen (byte* scr)` -- I_ReadScreen
+- `I_SetPalette` (function) `progs/doomgeneric/i_video.c:315` `void I_SetPalette (byte* palette)`
+- `I_GetPaletteIndex` (function) `progs/doomgeneric/i_video.c:333` `int I_GetPaletteIndex (int r, int g, int b)`
+- `I_BeginRead` (function) `progs/doomgeneric/i_video.c:369` `void I_BeginRead (void)`
+- `I_EndRead` (function) `progs/doomgeneric/i_video.c:373` `void I_EndRead (void)`
+- `I_SetWindowTitle` (function) `progs/doomgeneric/i_video.c:377` `void I_SetWindowTitle (char *title)`
+- `I_GraphicsCheckCommandLine` (function) `progs/doomgeneric/i_video.c:382` `void I_GraphicsCheckCommandLine (void)`
+- `I_SetGrabMouseCallback` (function) `progs/doomgeneric/i_video.c:386` `void I_SetGrabMouseCallback (grabmouse_callback_t func)`
+- `I_EnableLoadingDisk` (function) `progs/doomgeneric/i_video.c:390` `void I_EnableLoadingDisk(void)`
+- `I_BindVideoVariables` (function) `progs/doomgeneric/i_video.c:394` `void I_BindVideoVariables (void)`
+- `I_DisplayFPSDots` (function) `progs/doomgeneric/i_video.c:398` `void I_DisplayFPSDots (boolean dots_on)`
+- `I_CheckIsScreensaver` (function) `progs/doomgeneric/i_video.c:402` `void I_CheckIsScreensaver (void)`
 
 ## progs/doomgeneric/i_video.h
 Depends on: `progs/doomgeneric/doomtype.h`
@@ -427,70 +484,6 @@ Depends on: `progs/doomgeneric/net_defs.h`
 - `NET_WriteInt16` (function) `progs/doomgeneric/net_packet.h:38` `void NET_WriteInt16(net_packet_t *packet, unsigned int i);`
 - `NET_WriteInt32` (function) `progs/doomgeneric/net_packet.h:39` `void NET_WriteInt32(net_packet_t *packet, unsigned int i);`
 - `NET_WriteString` (function) `progs/doomgeneric/net_packet.h:41` `void NET_WriteString(net_packet_t *packet, char *string);`
-
-## progs/doomgeneric/net_query.h
-Depends on: `progs/doomgeneric/net_defs.h`
-Imported by: `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/d_main.c`
-- `NET_StartLANQuery` (function) `progs/doomgeneric/net_query.h:28` `extern int NET_StartLANQuery(void);`
-- `NET_StartMasterQuery` (function) `progs/doomgeneric/net_query.h:29` `extern int NET_StartMasterQuery(void);`
-- `NET_LANQuery` (function) `progs/doomgeneric/net_query.h:31` `extern void NET_LANQuery(void);`
-- `NET_MasterQuery` (function) `progs/doomgeneric/net_query.h:32` `extern void NET_MasterQuery(void);`
-- `NET_QueryAddress` (function) `progs/doomgeneric/net_query.h:33` `extern void NET_QueryAddress(char *addr);`
-- `NET_FindLANServer` (function) `progs/doomgeneric/net_query.h:34` `extern net_addr_t *NET_FindLANServer(void);`
-- `NET_Query_Poll` (function) `progs/doomgeneric/net_query.h:36` `extern int NET_Query_Poll(net_query_callback_t callback, void *user_data);`
-- `NET_Query_ResolveMaster` (function) `progs/doomgeneric/net_query.h:38` `extern net_addr_t *NET_Query_ResolveMaster(net_context_t *context);`
-- `NET_Query_AddToMaster` (function) `progs/doomgeneric/net_query.h:39` `extern void NET_Query_AddToMaster(net_addr_t *master_addr);`
-- `NET_Query_CheckAddedToMaster` (function) `progs/doomgeneric/net_query.h:40` `extern boolean NET_Query_CheckAddedToMaster(boolean *result);`
-- `NET_Query_MasterResponse` (function) `progs/doomgeneric/net_query.h:41` `extern void NET_Query_MasterResponse(net_packet_t *packet);`
-
-## progs/doomgeneric/net_server.h
-Imported by: `progs/doomgeneric/d_loop.c`
-- `NET_SV_Init` (function) `progs/doomgeneric/net_server.h:22` `void NET_SV_Init(void);`
-- `NET_SV_Run` (function) `progs/doomgeneric/net_server.h:26` `void NET_SV_Run(void);`
-- `NET_SV_Shutdown` (function) `progs/doomgeneric/net_server.h:31` `void NET_SV_Shutdown(void);`
-- `NET_SV_AddModule` (function) `progs/doomgeneric/net_server.h:35` `void NET_SV_AddModule(net_module_t *module);`
-- `NET_SV_RegisterWithMaster` (function) `progs/doomgeneric/net_server.h:39` `void NET_SV_RegisterWithMaster(void);`
-
-## progs/doomgeneric/p_ceilng.c
-Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/z_zone.h`
-- `T_MoveCeiling` (function) `progs/doomgeneric/p_ceilng.c:45` `void T_MoveCeiling (ceiling_t* ceiling)`
-- `EV_DoCeiling` (function) `progs/doomgeneric/p_ceilng.c:161` `int
-EV_DoCeiling
-( line_t*	line,
-  ceiling_e	type )`
-- `P_AddActiveCeiling` (function) `progs/doomgeneric/p_ceilng.c:240` `void P_AddActiveCeiling(ceiling_t* c)` -- Add an active ceiling
-- `P_RemoveActiveCeiling` (function) `progs/doomgeneric/p_ceilng.c:259` `void P_RemoveActiveCeiling(ceiling_t* c)` -- Remove a ceiling's thinker
-- `P_ActivateInStasisCeiling` (function) `progs/doomgeneric/p_ceilng.c:280` `void P_ActivateInStasisCeiling(line_t* line)` -- Restart a ceiling that's in-stasis
-- `EV_CeilingCrushStop` (function) `progs/doomgeneric/p_ceilng.c:303` `int	EV_CeilingCrushStop(line_t	*line)` -- EV_CeilingCrushStop Stop a ceiling from crushing!
-
-## progs/doomgeneric/p_doors.c
-Depends on: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/z_zone.h`
-- `T_VerticalDoor` (function) `progs/doomgeneric/p_doors.c:57` `void T_VerticalDoor (vldoor_t* door)` -- T_VerticalDoor
-- `EV_DoLockedDoor` (function) `progs/doomgeneric/p_doors.c:195` `int
-EV_DoLockedDoor
-( line_t*	line,
-  vldoor_e	type,
-  mobj_t*	thing )`
-- `EV_DoDoor` (function) `progs/doomgeneric/p_doors.c:252` `int
-EV_DoDoor
-( line_t*	line,
-  vldoor_e	type )`
-- `EV_VerticalDoor` (function) `progs/doomgeneric/p_doors.c:337` `void
-EV_VerticalDoor
-( line_t*	line,
-  mobj_t*	thing )`
-- `P_SpawnDoorCloseIn30` (function) `progs/doomgeneric/p_doors.c:519` `void P_SpawnDoorCloseIn30 (sector_t* sec)` -- Spawn a door that closes after 30 seconds
-- `P_SpawnDoorRaiseIn5Mins` (function) `progs/doomgeneric/p_doors.c:542` `void
-P_SpawnDoorRaiseIn5Mins
-( sector_t*	sec,
-  int		secnum )`
-- `P_InitSlidingDoorFrames` (function) `progs/doomgeneric/p_doors.c:580` `void P_InitSlidingDoorFrames(void)`
-- `P_FindSlidingDoorType` (function) `progs/doomgeneric/p_doors.c:624` `int P_FindSlidingDoorType(line_t*	line)` -- Return index into "slideFrames" array for which door type to use
-- `T_SlidingDoor` (function) `progs/doomgeneric/p_doors.c:639` `void T_SlidingDoor (slidedoor_t*	door)`
-- `EV_SlidingDoor` (function) `progs/doomgeneric/p_doors.c:727` `void
-EV_SlidingDoor
-( line_t*	line,
-  mobj_t*	thing )`
 
 
 Next: [API_p14.md](API_p14.md)

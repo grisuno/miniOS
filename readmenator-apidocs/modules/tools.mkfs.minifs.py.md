@@ -1,6 +1,6 @@
 # `tools.mkfs.minifs`
 
-> Source: [tools/mkfs.minifs.py:1](../../tools/mkfs.minifs.py#L1) | language `py` | coverage 17.4% | [API index](../index.md)
+> Source: [tools/mkfs.minifs.py:1](../../tools/mkfs.minifs.py#L1) | language `py` | coverage 20.8% | [API index](../index.md)
 
 mkfs.minifs.py - Create a MiniFS filesystem image for MiniOS.
 
@@ -11,7 +11,7 @@ Usage: python3 mkfs.minifs.py <output_file> <total_blocks> [files...]
 ## Contents
 
 - **Classes:** [`MiniFS`](#minifs)
-- **Functions:** [`roundup4`](#roundup4), [`div_round_up`](#div_round_up), [`crc16`](#crc16), [`crc32`](#crc32), [`count_free`](#count_free), [`main`](#main)
+- **Functions:** [`roundup4`](#roundup4), [`div_round_up`](#div_round_up), [`crc16`](#crc16), [`crc32`](#crc32), [`count_free`](#count_free), [`file_mode`](#file_mode), [`main`](#main)
 - **Constants:** [`MAGIC`](#magic), [`VERSION`](#version), [`BLOCK_SIZE`](#block_size), [`ROOT_INODE`](#root_inode), [`INODE_TABLE_BLOCKS`](#inode_table_blocks), [`S_IFREG`](#s_ifreg), [`S_IFDIR`](#s_ifdir), [`FT_FILE`](#ft_file), [`FT_DIR`](#ft_dir), [`DIR_ENTRY_HDR_SIZE`](#dir_entry_hdr_size)
 
 ## Call Graph
@@ -338,7 +338,7 @@ Returns the inode of an existing directory when a directory of the same name is 
 `method` | [tools/mkfs.minifs.py:205](../../tools/mkfs.minifs.py#L205)
 
 ```python
-def write_file(self, parent_ino, name, data)
+def write_file(self, parent_ino, name, data, mode=420)
 ```
 
 **Parameters**
@@ -348,6 +348,7 @@ def write_file(self, parent_ino, name, data)
 | `parent_ino` |  |  |  |
 | `name` |  |  |  |
 | `data` |  |  |  |
+| `mode` |  | `420` |  |
 
 *Calls:* [`MiniFS.add_dir_entry`](#minifs-add_dir_entry), [`MiniFS.alloc_block`](#minifs-alloc_block), [`MiniFS.claim_name`](#minifs-claim_name), [`MiniFS.create_inode`](#minifs-create_inode), [`MiniFS.inode_set_block`](#minifs-inode_set_block), [`MiniFS.inode_set_size`](#minifs-inode_set_size)
 
@@ -496,17 +497,44 @@ Clear bits among the first count bits of bitmap: the superblock free counters mu
 
 ---
 
+<a id="file_mode"></a>
+
+### `file_mode`
+
+`function` | [tools/mkfs.minifs.py:280](../../tools/mkfs.minifs.py#L280)
+
+```python
+def file_mode(data)
+```
+
+Image mode for a packed file: ELF programs are executable.
+
+The host mode of the shipped binaries is not a reliable signal (many
+committed executables are 0644), so the ELF magic decides. Data
+files, scripts and CVM modules stay 0644: the shell and cvm read
+them, they are never execve targets.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `data` |  |  |  |
+
+*Called by:* [`main`](#main)
+
+---
+
 <a id="main"></a>
 
 ### `main`
 
-`function` | [tools/mkfs.minifs.py:280](../../tools/mkfs.minifs.py#L280)
+`function` | [tools/mkfs.minifs.py:289](../../tools/mkfs.minifs.py#L289)
 
 ```python
 def main()
 ```
 
-*Calls:* [`MiniFS.__init__`](#minifs-__init__), [`MiniFS.serialize`](#minifs-serialize), [`MiniFS.write_dir`](#minifs-write_dir), [`MiniFS.write_file`](#minifs-write_file)
+*Calls:* [`MiniFS.__init__`](#minifs-__init__), [`MiniFS.serialize`](#minifs-serialize), [`MiniFS.write_dir`](#minifs-write_dir), [`MiniFS.write_file`](#minifs-write_file), [`file_mode`](#file_mode)
 
 ---
 

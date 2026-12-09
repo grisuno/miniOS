@@ -43,6 +43,8 @@ void spawn_free_argv(char **kargv, int argc);
 
 /** Docstring: Snapshot a resolved path into a kernel buffer. */
 unsigned char *spawn_load_image(const char *resolved, unsigned *size_out);
+int spawn_image_owner(const char *resolved, uint32_t *uid, uint32_t *gid,
+                      uint32_t *mode);
 
 /** Docstring: Run a loaded image by ELF type, return child status. */
 int spawn_execute(const char *resolved, const char *redirect,

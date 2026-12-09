@@ -9,17 +9,6 @@ Portability shim between the MiniOS kernel and the host-side test
 - **Functions:** [`these`](#these), [`tls_test_recv`](#tls_test_recv), [`tls_test_recv_timeout`](#tls_test_recv_timeout), [`tls_test_close`](#tls_test_close), [`tls_now_days`](#tls_now_days), [`tls_random`](#tls_random), [`sockets`](#sockets), [`gettimeofday`](#gettimeofday), [`tls_u_recv`](#tls_u_recv), [`tls_u_recv_timeout`](#tls_u_recv_timeout), [`tls_u_close`](#tls_u_close), [`syscall`](#syscall)
 - **Macros:** [`TLS_FD_MAX`](#tls_fd_max), [`TLS_PRINTF`](#tls_printf), [`TLS_MALLOC`](#tls_malloc), [`TLS_FREE`](#tls_free), [`TLS_MEMCPY`](#tls_memcpy), [`TLS_MEMSET`](#tls_memset), [`TLS_MEMCMP`](#tls_memcmp), [`TLS_STRLEN`](#tls_strlen), [`TLS_SEND`](#tls_send), [`TLS_RECV`](#tls_recv), [`TLS_RECV_TIMEOUT`](#tls_recv_timeout), [`TLS_CLOSE`](#tls_close), [`TLS_FD_MAX`](#tls_fd_max), [`TLS_PRINTF`](#tls_printf), [`TLS_MALLOC`](#tls_malloc), [`TLS_FREE`](#tls_free), [`TLS_MEMCPY`](#tls_memcpy), [`TLS_MEMSET`](#tls_memset), [`TLS_MEMCMP`](#tls_memcmp), [`TLS_STRLEN`](#tls_strlen), [`TLS_SEND`](#tls_send), [`TLS_RECV`](#tls_recv), [`TLS_RECV_TIMEOUT`](#tls_recv_timeout), [`TLS_CLOSE`](#tls_close), [`TLS_PRINTF`](#tls_printf), [`TLS_MALLOC`](#tls_malloc), [`TLS_FREE`](#tls_free), [`TLS_MEMCPY`](#tls_memcpy), [`TLS_MEMSET`](#tls_memset), [`TLS_MEMCMP`](#tls_memcmp), [`TLS_STRLEN`](#tls_strlen), [`TLS_SEND`](#tls_send), [`TLS_RECV`](#tls_recv), [`TLS_RECV_TIMEOUT`](#tls_recv_timeout), [`TLS_CLOSE`](#tls_close), [`TLS_FD_MAX`](#tls_fd_max)
 
-## Call Graph
-
-Solid arrows stay in this module, dashed arrows leave it.
-
-```mermaid
-flowchart LR
-    n_headers_tls_port_h__tls_now_days(["tls_now_days"])
-    n_kernel_loader_c__time["loader.time"]
-    n_headers_tls_port_h__tls_now_days -.-> n_kernel_loader_c__time
-```
-
 ## Functions
 
 <a id="these"></a>
@@ -116,8 +105,6 @@ static inline long tls_now_days(void)
 ```
 
 **Returns:** `long`
-
-*Calls:* [`time`](kernel.loader.c.md#time)
 
 ---
 

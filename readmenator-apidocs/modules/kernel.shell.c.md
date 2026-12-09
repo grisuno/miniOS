@@ -1,11 +1,11 @@
 # `kernel/shell.c`
 
-> Source: [kernel/shell.c:1](../../kernel/shell.c#L1) | language `c` | coverage 25.6% | [API index](../index.md)
+> Source: [kernel/shell.c:1](../../kernel/shell.c#L1) | language `c` | coverage 27.5% | [API index](../index.md)
 
 ## Contents
 
 - **Structs:** [`ShellRunDir`](#shellrundir), [`job_row`](#job_row), [`ps_row`](#ps_row)
-- **Functions:** [`shell_queue_launch`](#shell_queue_launch), [`shell_readline_active`](#shell_readline_active), [`shell_focus_park`](#shell_focus_park), [`shell_focus_restore`](#shell_focus_restore), [`shell_readline_buf`](#shell_readline_buf), [`line`](#line), [`text`](#text), [`root`](#root), [`shell_parse`](#shell_parse), [`shell_run`](#shell_run), [`window`](#window), [`code`](#code), [`this`](#this), [`flows`](#flows), [`shell_run_any`](#shell_run_any), [`context`](#context), [`tree`](#tree), [`VMA`](#vma), [`to`](#to), [`shell_parse_long`](#shell_parse_long), [`shell_parse_pid`](#shell_parse_pid), [`shell_exec_builtin`](#shell_exec_builtin), [`terminal`](#terminal), [`driver`](#driver), [`frame`](#frame), [`stdout`](#stdout)
+- **Functions:** [`shell_queue_launch`](#shell_queue_launch), [`shell_readline_active`](#shell_readline_active), [`shell_focus_park`](#shell_focus_park), [`shell_focus_restore`](#shell_focus_restore), [`shell_readline_buf`](#shell_readline_buf), [`shell_login_post`](#shell_login_post), [`line`](#line), [`text`](#text), [`root`](#root), [`shell_parse`](#shell_parse), [`shell_run`](#shell_run), [`window`](#window), [`code`](#code), [`this`](#this), [`flows`](#flows), [`shell_run_any`](#shell_run_any), [`context`](#context), [`tree`](#tree), [`VMA`](#vma), [`to`](#to), [`shell_parse_long`](#shell_parse_long), [`shell_parse_pid`](#shell_parse_pid), [`shell_exec_builtin`](#shell_exec_builtin), [`terminal`](#terminal), [`driver`](#driver), [`frame`](#frame), [`stdout`](#stdout)
 - **Macros:** [`XXH_STATIC_LINKING_ONLY`](#xxh_static_linking_only), [`SHELL_CVM_INTERP`](#shell_cvm_interp), [`SHELL_RUN_DIRS`](#shell_run_dirs), [`SHELL_HIST_MAX`](#shell_hist_max), [`SHELL_BUILTIN_COUNT`](#shell_builtin_count), [`HTTPD_REQ_CAP`](#httpd_req_cap), [`HTTPD_IO_CHUNK`](#httpd_io_chunk), [`SHELL_LS_CAP`](#shell_ls_cap), [`PIPE_HOP_MAX`](#pipe_hop_max)
 
 ## Type Diagram
@@ -44,17 +44,18 @@ flowchart LR
     n_headers_minifs_h__minifs_resolve_path["minifs.minifs_resolve_path"]
     n_headers_minifs_h__minifs_stat["minifs.minifs_stat"]
     n_kernel_shell_c__code(["code"])
-    n_headers_kernel_console_in_h__console_peek["console_in.console_peek"]
-    n_headers_sched_h__do_kill["sched.do_kill"]
-    n_headers_sched_h__shell_reap_one["sched.shell_reap_one"]
-    n_headers_sched_h__yield["sched.yield"]
+    n_headers_sched_h__proc_get["sched.proc_get"]
     n_headers_spinlock_h__spin_lock["spinlock.spin_lock"]
     n_headers_spinlock_h__spin_unlock["spinlock.spin_unlock"]
-    n_headers_vga_fb_h__vga_fb_wait_tick["vga_fb.vga_fb_wait_tick"]
     n_kernel_shell_c__flows(["flows"])
     n_headers_minifs_h__minifs_unlink["minifs.minifs_unlink"]
     n_kernel_shell_c__shell_run_any(["shell_run_any"])
     n_headers_kernel_h__k_exec_user["kernel.k_exec_user"]
+    n_progs_doomgeneric_p_local_h__d["p_local.d"]
+    n_kernel_shell_c__HTTPD_IO_CHUNK(["HTTPD_IO_CHUNK"])
+    n_headers_httpd_h__httpd_ctype["httpd.httpd_ctype"]
+    n_headers_httpd_h__httpd_header["httpd.httpd_header"]
+    n_headers_net_h__net_recv_timeout["net.net_recv_timeout"]
     n_kernel_shell_c__shell_run --> n_kernel_shell_c__shell_exec_builtin
     n_kernel_shell_c__shell_run --> n_kernel_shell_c__shell_parse
     n_kernel_shell_c__VMA --> n_kernel_shell_c__shell_parse_pid
@@ -67,18 +68,18 @@ flowchart LR
     n_kernel_shell_c__window -.-> n_headers_minifs_h__minifs_read
     n_kernel_shell_c__window -.-> n_headers_minifs_h__minifs_resolve_path
     n_kernel_shell_c__window -.-> n_headers_minifs_h__minifs_stat
-    n_kernel_shell_c__code -.-> n_headers_kernel_console_in_h__console_peek
-    n_kernel_shell_c__code -.-> n_headers_sched_h__do_kill
-    n_kernel_shell_c__code -.-> n_headers_sched_h__shell_reap_one
-    n_kernel_shell_c__code -.-> n_headers_sched_h__yield
+    n_kernel_shell_c__code -.-> n_headers_sched_h__proc_get
     n_kernel_shell_c__code -.-> n_headers_spinlock_h__spin_lock
     n_kernel_shell_c__code -.-> n_headers_spinlock_h__spin_unlock
-    n_kernel_shell_c__code -.-> n_headers_vga_fb_h__vga_fb_wait_tick
     n_kernel_shell_c__flows -.-> n_headers_minifs_h__minifs_is_mounted
     n_kernel_shell_c__flows -.-> n_headers_minifs_h__minifs_unlink
     n_kernel_shell_c__shell_run_any -.-> n_headers_kernel_h__k_exec_user
     n_kernel_shell_c__VMA -.-> n_headers_spinlock_h__spin_lock
     n_kernel_shell_c__VMA -.-> n_headers_spinlock_h__spin_unlock
+    n_kernel_shell_c__VMA -.-> n_progs_doomgeneric_p_local_h__d
+    n_kernel_shell_c__HTTPD_IO_CHUNK -.-> n_headers_httpd_h__httpd_ctype
+    n_kernel_shell_c__HTTPD_IO_CHUNK -.-> n_headers_httpd_h__httpd_header
+    n_kernel_shell_c__HTTPD_IO_CHUNK -.-> n_headers_net_h__net_recv_timeout
 ```
 
 ## Structs
@@ -87,7 +88,7 @@ flowchart LR
 
 ### `ShellRunDir`
 
-`struct` | [kernel/shell.c:63](../../kernel/shell.c#L63)
+`struct` | [kernel/shell.c:65](../../kernel/shell.c#L65)
 
 ```c
 typedef struct
@@ -103,7 +104,7 @@ A bare name with no recognised suffix (cp, freedom, ...) resolves through bin/, 
 
 ### `job_row`
 
-`struct` | [kernel/shell.c:2093](../../kernel/shell.c#L2093)
+`struct` | [kernel/shell.c:2161](../../kernel/shell.c#L2161)
 
 ```c
 struct job_row { int pid; int state; char name[32]; };
@@ -115,7 +116,7 @@ struct job_row { int pid; int state; char name[32]; };
 
 ### `ps_row`
 
-`struct` | [kernel/shell.c:3806](../../kernel/shell.c#L3806)
+`struct` | [kernel/shell.c:3913](../../kernel/shell.c#L3913)
 
 ```c
 struct ps_row { int pid; int ppid; int state; int code; char name[32]; };
@@ -129,7 +130,7 @@ struct ps_row { int pid; int ppid; int state; int code; char name[32]; };
 
 ### `shell_queue_launch`
 
-`function` | [kernel/shell.c:89](../../kernel/shell.c#L89)
+`function` | [kernel/shell.c:91](../../kernel/shell.c#L91)
 
 ```c
 void shell_queue_launch(const char *cmd)
@@ -151,7 +152,7 @@ Overwrites any earlier pending launch; safe to call from the ISR (it only copies
 
 ### `shell_readline_active`
 
-`function` | [kernel/shell.c:117](../../kernel/shell.c#L117)
+`function` | [kernel/shell.c:119](../../kernel/shell.c#L119)
 
 ```c
 int shell_readline_active(void)
@@ -163,7 +164,7 @@ Implemented in shell.c, called from vga_fb.c.
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`shell_readline_active`](#shell_readline_active) (headers/kernel.h:701).
+> **Inherited:** Documentation from [`shell_readline_active`](#shell_readline_active) (headers/kernel.h:709).
 
 ---
 
@@ -171,7 +172,7 @@ Implemented in shell.c, called from vga_fb.c.
 
 ### `shell_focus_park`
 
-`function` | [kernel/shell.c:118](../../kernel/shell.c#L118)
+`function` | [kernel/shell.c:120](../../kernel/shell.c#L120)
 
 ```c
 void shell_focus_park(void)
@@ -183,7 +184,7 @@ void shell_focus_park(void)
 
 ### `shell_focus_restore`
 
-`function` | [kernel/shell.c:123](../../kernel/shell.c#L123)
+`function` | [kernel/shell.c:125](../../kernel/shell.c#L125)
 
 ```c
 void shell_focus_restore(void)
@@ -197,7 +198,7 @@ void shell_focus_restore(void)
 
 ### `shell_readline_buf`
 
-`function` | [kernel/shell.c:186](../../kernel/shell.c#L186)
+`function` | [kernel/shell.c:188](../../kernel/shell.c#L188)
 
 ```c
 void shell_readline_buf(char *buf, int size)
@@ -216,11 +217,37 @@ Echoes input and honours backspace. Shared by the shell prompt and the editor.
 
 ---
 
+<a id="shell_login_post"></a>
+
+### `shell_login_post`
+
+`function` | [kernel/shell.c:233](../../kernel/shell.c#L233)
+
+```c
+int shell_login_post(const cred_t *c)
+```
+
+Post a login-session request the native shell picks up when it regains control: it swaps in c's identity until [`exit`](progs.src.ftest.c.md#exit).
+
+0 accepted, -1 when a request is pending or a session is already active.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `c` | `cred_t *` |  |  |
+
+**Returns:** `int`
+
+> **Inherited:** Documentation from [`shell_login_post`](#shell_login_post) (headers/shell.h:40).
+
+---
+
 <a id="line"></a>
 
 ### `line`
 
-`function` | [kernel/shell.c:448](../../kernel/shell.c#L448)
+`function` | [kernel/shell.c:481](../../kernel/shell.c#L481)
 
 ```c
 * to the live line (handled by the caller resetting shell_hist_idx). */ static void shell_hist_na...
@@ -240,7 +267,7 @@ Echoes input and honours backspace. Shared by the shell prompt and the editor.
 
 ### `text`
 
-`function` | [kernel/shell.c:596](../../kernel/shell.c#L596)
+`function` | [kernel/shell.c:629](../../kernel/shell.c#L629)
 
 ```c
 * swallowed the sequence as plain text ("5~" in the * line) and the history was unreachable from the * prompt. */ console_getc();
@@ -260,7 +287,7 @@ Echoes input and honours backspace. Shared by the shell prompt and the editor.
 
 ### `root`
 
-`function` | [kernel/shell.c:667](../../kernel/shell.c#L667)
+`function` | [kernel/shell.c:700](../../kernel/shell.c#L700)
 
 ```c
 * MiniFS root (where the big ELFs live under bare names), * and only the highest-priority non-empty tier is kept. An * explicit path or an argument word keeps every match, so * navigating to data file
@@ -280,7 +307,7 @@ Echoes input and honours backspace. Shared by the shell prompt and the editor.
 
 ### `shell_parse`
 
-`function` | [kernel/shell.c:828](../../kernel/shell.c#L828)
+`function` | [kernel/shell.c:861](../../kernel/shell.c#L861)
 
 ```c
 int shell_parse(char *line, char **argv, int max_args)
@@ -298,7 +325,7 @@ Tokenize [`line`](#line) into up to `max_args` argv entries; returns argc.
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`shell_parse`](#shell_parse) (headers/shell.h:21).
+> **Inherited:** Documentation from [`shell_parse`](#shell_parse) (headers/shell.h:22).
 
 *Called by:* [`shell_run`](#shell_run)
 
@@ -308,7 +335,7 @@ Tokenize [`line`](#line) into up to `max_args` argv entries; returns argc.
 
 ### `shell_run`
 
-`function` | [kernel/shell.c:896](../../kernel/shell.c#L896)
+`function` | [kernel/shell.c:929](../../kernel/shell.c#L929)
 
 ```c
 void shell_run(void)
@@ -322,7 +349,7 @@ void shell_run(void)
 
 ### `window`
 
-`function` | [kernel/shell.c:1343](../../kernel/shell.c#L1343)
+`function` | [kernel/shell.c:1377](../../kernel/shell.c#L1377)
 
 ```c
 * window (proc_spawn_elf) and waits for all of them. The 100 Hz timer * preempts the BSP across the READY set, so small programs overlap in * time instead of running one after another. ET_REL is refus
@@ -338,10 +365,10 @@ void shell_run(void)
 
 ### `code`
 
-`function` | [kernel/shell.c:1416](../../kernel/shell.c#L1416)
+`function` | [kernel/shell.c:1450](../../kernel/shell.c#L1450)
 
 ```c
-* the last exit code (130 when interrupted). */ static int shell_wait_fg(int *pids, int n, int ki...
+* the last exit code (130 when interrupted). */ /* 1 when pid is alive and stopped (job control),...
 ```
 
 **Parameters**
@@ -352,7 +379,7 @@ void shell_run(void)
 
 **Returns:** `* the last exit`
 
-*Calls:* [`console_peek`](headers.kernel.console_in.h.md#console_peek), [`do_kill`](headers.sched.h.md#do_kill), [`shell_reap_one`](headers.sched.h.md#shell_reap_one), [`yield`](headers.sched.h.md#yield), [`spin_lock`](headers.spinlock.h.md#spin_lock), [`spin_unlock`](headers.spinlock.h.md#spin_unlock), [`vga_fb_wait_tick`](headers.vga_fb.h.md#vga_fb_wait_tick)
+*Calls:* [`proc_get`](headers.sched.h.md#proc_get), [`spin_lock`](headers.spinlock.h.md#spin_lock), [`spin_unlock`](headers.spinlock.h.md#spin_unlock)
 
 ---
 
@@ -360,7 +387,7 @@ void shell_run(void)
 
 ### `this`
 
-`function` | [kernel/shell.c:1548](../../kernel/shell.c#L1548)
+`function` | [kernel/shell.c:1613](../../kernel/shell.c#L1613)
 
 ```c
 * boot into the tiled Wayland desktop: every NK app started after * this (paint, vedit, file, nuklear, doomedit, piano) runs as a * Wayland client (pixels to its pid-unique mailbox, input from its * .
@@ -374,7 +401,7 @@ void shell_run(void)
 
 ### `flows`
 
-`function` | [kernel/shell.c:1594](../../kernel/shell.c#L1594)
+`function` | [kernel/shell.c:1659](../../kernel/shell.c#L1659)
 
 ```c
 * and external flows (make wl) set it themselves. */ static void desktop_unflag(const char *name)
@@ -396,7 +423,7 @@ void shell_run(void)
 
 ### `shell_run_any`
 
-`function` | [kernel/shell.c:1682](../../kernel/shell.c#L1682)
+`function` | [kernel/shell.c:1748](../../kernel/shell.c#L1748)
 
 ```c
 int shell_run_any(const char *name, int argc, char **argv)
@@ -424,7 +451,7 @@ Returns the exit code, or -1 when the name cannot be run.
 
 ### `context`
 
-`function` | [kernel/shell.c:1709](../../kernel/shell.c#L1709)
+`function` | [kernel/shell.c:1775](../../kernel/shell.c#L1775)
 
 ```c
 * ISR context (which corrupts the running program's state) or * nesting a second foreground run inside the wait. */ shell_queue_launch(cmd);
@@ -444,7 +471,7 @@ Returns the exit code, or -1 when the name cannot be run.
 
 ### `tree`
 
-`function` | [kernel/shell.c:2079](../../kernel/shell.c#L2079)
+`function` | [kernel/shell.c:2146](../../kernel/shell.c#L2146)
 
 ```c
 * tree (mmap-heavy jobs stay best-effort), legacy blocking `run` ignores * Ctrl+C (it never poll...
@@ -464,7 +491,7 @@ Returns the exit code, or -1 when the name cannot be run.
 
 ### `VMA`
 
-`function` | [kernel/shell.c:2222](../../kernel/shell.c#L2222)
+`function` | [kernel/shell.c:2290](../../kernel/shell.c#L2290)
 
 ```c
 * plus the live VMA (mmap) tree. The walk is bounded (64-deep explicit * stack, 128 regions prin...
@@ -480,7 +507,7 @@ Returns the exit code, or -1 when the name cannot be run.
 
 ### `to`
 
-`function` | [kernel/shell.c:2295](../../kernel/shell.c#L2295)
+`function` | [kernel/shell.c:2363](../../kernel/shell.c#L2363)
 
 ```c
 * actually trap to (brk/mmap/munmap/mprotect) and says so up front. */ static void shell_cmd_trac...
@@ -502,7 +529,7 @@ Returns the exit code, or -1 when the name cannot be run.
 
 ### `shell_parse_long`
 
-`function` | [kernel/shell.c:2380](../../kernel/shell.c#L2380)
+`function` | [kernel/shell.c:2448](../../kernel/shell.c#L2448)
 
 ```c
 int shell_parse_long(const char *s, long *out)
@@ -529,7 +556,7 @@ The bound comes from the compiler's __LONG_MAX__ (freestanding-safe, no libc hea
 
 ### `shell_parse_pid`
 
-`function` | [kernel/shell.c:2401](../../kernel/shell.c#L2401)
+`function` | [kernel/shell.c:2469](../../kernel/shell.c#L2469)
 
 ```c
 int shell_parse_pid(const char *s, int min_pid, int *out)
@@ -557,7 +584,7 @@ Bounded pid parse shared by wait/kill/vmmap: one range check instead of three op
 
 ### `shell_exec_builtin`
 
-`function` | [kernel/shell.c:2919](../../kernel/shell.c#L2919)
+`function` | [kernel/shell.c:2987](../../kernel/shell.c#L2987)
 
 ```c
 void shell_exec_builtin(int argc, char **argv)
@@ -570,7 +597,7 @@ void shell_exec_builtin(int argc, char **argv)
 | `argc` | `int` |  |  |
 | `argv` | `char **` |  |  |
 
-*Calls:* [`acpi_report`](headers.acpi_hw.h.md#acpi_report), [`nvme_init`](headers.drivers.nvme.h.md#nvme_init), [`nvme_note`](headers.drivers.nvme.h.md#nvme_note), [`nvme_present`](headers.drivers.nvme.h.md#nvme_present), [`nvme_sectors`](headers.drivers.nvme.h.md#nvme_sectors), [`nvme_version`](headers.drivers.nvme.h.md#nvme_version), [`vblk_init`](headers.drivers.virtio_blk.h.md#vblk_init), [`vblk_read_sectors`](headers.drivers.virtio_blk.h.md#vblk_read_sectors), [`vblk_sectors`](headers.drivers.virtio_blk.h.md#vblk_sectors), [`shell_cmd_edit`](headers.editor.h.md#shell_cmd_edit), [`clip_get`](headers.kernel.h.md#clip_get), [`fs_rename`](headers.kernel.h.md#fs_rename) and 15 more
+*Calls:* [`acpi_report`](headers.acpi_hw.h.md#acpi_report), [`shell_cmd_edit`](headers.editor.h.md#shell_cmd_edit), [`clip_get`](headers.kernel.h.md#clip_get), [`fs_rename`](headers.kernel.h.md#fs_rename), [`name`](headers.kernel.h.md#name), [`vfs_list`](headers.kernel.h.md#vfs_list), [`vfs_mount_driver`](headers.kernel.h.md#vfs_mount_driver), [`vfs_readdir`](headers.kernel.h.md#vfs_readdir), [`console_stdin_active`](headers.kernel.console_in.h.md#console_stdin_active), [`minifs_chmod`](headers.minifs.h.md#minifs_chmod), [`minifs_dir_read`](headers.minifs.h.md#minifs_dir_read), [`minifs_is_mounted`](headers.minifs.h.md#minifs_is_mounted) and 8 more
 
 *Called by:* [`shell_run`](#shell_run), [`to`](#to)
 
@@ -580,7 +607,7 @@ void shell_exec_builtin(int argc, char **argv)
 
 ### `terminal`
 
-`function` | [kernel/shell.c:2994](../../kernel/shell.c#L2994)
+`function` | [kernel/shell.c:3067](../../kernel/shell.c#L3067)
 
 ```c
 * sequence clears serial consoles and is swallowed without * garbage by the framebuffer terminal (vedit pattern). */ if (vga_fb_active) term_clear();
@@ -600,7 +627,7 @@ void shell_exec_builtin(int argc, char **argv)
 
 ### `driver`
 
-`function` | [kernel/shell.c:3351](../../kernel/shell.c#L3351)
+`function` | [kernel/shell.c:3458](../../kernel/shell.c#L3458)
 
 ```c
 * stream through the fat: VFS driver ("img:fatpath" per open, * registered at boot beside mem:), 4 KB heap chunks so a hostile * size can never drive an oversized alloc. Bad magic, missing files * and overlong names are diagnostics. */ else if (kstrcmp(argv[0], "fat") == 0)
@@ -621,7 +648,7 @@ void shell_exec_builtin(int argc, char **argv)
 
 ### `frame`
 
-`function` | [kernel/shell.c:3808](../../kernel/shell.c#L3808)
+`function` | [kernel/shell.c:3915](../../kernel/shell.c#L3915)
 
 ```c
 * not live in this frame (stack discipline, CLAUDE.md). */ struct ps_row *snap = (struct ps_row *)kmalloc(sizeof(struct ps_row) * MAX_PROCS);
@@ -642,7 +669,7 @@ void shell_exec_builtin(int argc, char **argv)
 
 ### `stdout`
 
-`function` | [kernel/shell.c:4177](../../kernel/shell.c#L4177)
+`function` | [kernel/shell.c:4284](../../kernel/shell.c#L4284)
 
 ```c
 * the pipe exactly like stdout (`2>` is an alias of `>`). * Per-stage `exit code:` lines report to the console, never into the * pipe (shell_report suspends the capture), so `run x | cat` shows the *
@@ -664,7 +691,7 @@ void shell_exec_builtin(int argc, char **argv)
 
 ### `XXH_STATIC_LINKING_ONLY`
 
-`macro` | [kernel/shell.c:27](../../kernel/shell.c#L27)
+`macro` | [kernel/shell.c:29](../../kernel/shell.c#L29)
 
 ```c
 #define XXH_STATIC_LINKING_ONLY
@@ -676,7 +703,7 @@ void shell_exec_builtin(int argc, char **argv)
 
 ### `SHELL_CVM_INTERP`
 
-`macro` | [kernel/shell.c:55](../../kernel/shell.c#L55)
+`macro` | [kernel/shell.c:57](../../kernel/shell.c#L57)
 
 ```c
 #define SHELL_CVM_INTERP
@@ -690,7 +717,7 @@ The CVM interpreter ships on the ramdisk as objects/cvm.o and is loaded on deman
 
 ### `SHELL_RUN_DIRS`
 
-`macro` | [kernel/shell.c:74](../../kernel/shell.c#L74)
+`macro` | [kernel/shell.c:76](../../kernel/shell.c#L76)
 
 ```c
 #define SHELL_RUN_DIRS
@@ -702,7 +729,7 @@ The CVM interpreter ships on the ramdisk as objects/cvm.o and is loaded on deman
 
 ### `SHELL_HIST_MAX`
 
-`macro` | [kernel/shell.c:100](../../kernel/shell.c#L100)
+`macro` | [kernel/shell.c:102](../../kernel/shell.c#L102)
 
 ```c
 #define SHELL_HIST_MAX
@@ -714,7 +741,7 @@ The CVM interpreter ships on the ramdisk as objects/cvm.o and is loaded on deman
 
 ### `SHELL_BUILTIN_COUNT`
 
-`macro` | [kernel/shell.c:234](../../kernel/shell.c#L234)
+`macro` | [kernel/shell.c:267](../../kernel/shell.c#L267)
 
 ```c
 #define SHELL_BUILTIN_COUNT
@@ -726,7 +753,7 @@ The CVM interpreter ships on the ramdisk as objects/cvm.o and is loaded on deman
 
 ### `HTTPD_REQ_CAP`
 
-`macro` | [kernel/shell.c:2577](../../kernel/shell.c#L2577)
+`macro` | [kernel/shell.c:2645](../../kernel/shell.c#L2645)
 
 ```c
 #define HTTPD_REQ_CAP
@@ -738,7 +765,7 @@ The CVM interpreter ships on the ramdisk as objects/cvm.o and is loaded on deman
 
 ### `HTTPD_IO_CHUNK`
 
-`macro` | [kernel/shell.c:2578](../../kernel/shell.c#L2578)
+`macro` | [kernel/shell.c:2646](../../kernel/shell.c#L2646)
 
 ```c
 #define HTTPD_IO_CHUNK
@@ -752,7 +779,7 @@ The CVM interpreter ships on the ramdisk as objects/cvm.o and is loaded on deman
 
 ### `SHELL_LS_CAP`
 
-`macro` | [kernel/shell.c:2835](../../kernel/shell.c#L2835)
+`macro` | [kernel/shell.c:2903](../../kernel/shell.c#L2903)
 
 ```c
 #define SHELL_LS_CAP
@@ -770,7 +797,7 @@ Shared by the fat and ext4 builtins.
 
 ### `PIPE_HOP_MAX`
 
-`macro` | [kernel/shell.c:4187](../../kernel/shell.c#L4187)
+`macro` | [kernel/shell.c:4294](../../kernel/shell.c#L4294)
 
 ```c
 #define PIPE_HOP_MAX

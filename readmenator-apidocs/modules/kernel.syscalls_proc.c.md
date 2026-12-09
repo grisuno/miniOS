@@ -1,12 +1,12 @@
 # `kernel/syscalls_proc.c`
 
-> Source: [kernel/syscalls_proc.c:1](../../kernel/syscalls_proc.c#L1) | language `c` | coverage 28.0% | [API index](../index.md)
+> Source: [kernel/syscalls_proc.c:1](../../kernel/syscalls_proc.c#L1) | language `c` | coverage 23.3% | [API index](../index.md)
 
 syscalls_proc.c - Process-management syscall handlers.
 
 ## Contents
 
-- **Functions:** [`state`](#state), [`sys_minios_clone`](#sys_minios_clone), [`sys_minios_thread_spawn`](#sys_minios_thread_spawn), [`sys_minios_seccomp`](#sys_minios_seccomp), [`sys_minios_nice`](#sys_minios_nice), [`sys_linux_yield`](#sys_linux_yield), [`sys_linux_getpid`](#sys_linux_getpid), [`sys_linux_clone`](#sys_linux_clone), [`sys_linux_fork`](#sys_linux_fork), [`sys_linux_vfork`](#sys_linux_vfork), [`sys_linux_execve`](#sys_linux_execve), [`sys_linux_exit`](#sys_linux_exit), [`kill`](#kill), [`groups`](#groups), [`sig`](#sig), [`sys_linux_kill`](#sys_linux_kill), [`sys_linux_gettid`](#sys_linux_gettid)
+- **Functions:** [`state`](#state), [`sys_minios_clone`](#sys_minios_clone), [`sys_minios_thread_spawn`](#sys_minios_thread_spawn), [`sys_minios_seccomp`](#sys_minios_seccomp), [`sys_minios_nice`](#sys_minios_nice), [`sys_linux_yield`](#sys_linux_yield), [`sys_linux_getpid`](#sys_linux_getpid), [`sys_linux_clone`](#sys_linux_clone), [`sys_linux_fork`](#sys_linux_fork), [`sys_linux_vfork`](#sys_linux_vfork), [`sys_linux_execve`](#sys_linux_execve), [`sys_linux_exit`](#sys_linux_exit), [`kill`](#kill), [`groups`](#groups), [`linux_signal_fatal`](#linux_signal_fatal), [`sig`](#sig), [`sys_linux_setpgid`](#sys_linux_setpgid), [`sys_linux_getpgrp`](#sys_linux_getpgrp), [`sys_linux_getpgid`](#sys_linux_getpgid), [`sys_linux_setsid`](#sys_linux_setsid), [`sys_linux_getsid`](#sys_linux_getsid), [`sys_linux_gettid`](#sys_linux_gettid)
 - **Macros:** [`LINUX_WNOHANG`](#linux_wnohang), [`LINUX_SIGKILL`](#linux_sigkill), [`LINUX_STATUS_SHIFT`](#linux_status_shift), [`LINUX_STATUS_CODE`](#linux_status_code), [`LINUX_ECHILD`](#linux_echild), [`LINUX_EINVAL`](#linux_einval), [`LINUX_ESRCH`](#linux_esrch)
 
 ## Call Graph
@@ -40,9 +40,17 @@ flowchart LR
     n_kernel_syscalls_proc_c__groups(["groups"])
     n_headers_sched_h__do_waitpid_linux["sched.do_waitpid_linux"]
     n_headers_syscalls_proc_h__sys_linux_wait4["syscalls_proc.sys_linux_wait4"]
-    n_kernel_syscalls_proc_c__sys_linux_kill(["sys_linux_kill"])
-    n_headers_sched_h__do_kill_code["sched.do_kill_code"]
-    n_headers_syscalls_proc_h__linux_signal_fatal["syscalls_proc.linux_signal_fatal"]
+    n_kernel_syscalls_proc_c__sig(["sig"])
+    n_headers_sched_h__do_getpgid["sched.do_getpgid"]
+    n_headers_sched_h__signal_send["sched.signal_send"]
+    n_headers_sched_h__signal_send_pgrp["sched.signal_send_pgrp"]
+    n_headers_syscalls_proc_h__sys_linux_kill["syscalls_proc.sys_linux_kill"]
+    n_kernel_syscalls_proc_c__sys_linux_setpgid(["sys_linux_setpgid"])
+    n_headers_sched_h__do_setpgid["sched.do_setpgid"]
+    n_kernel_syscalls_proc_c__sys_linux_getpgrp(["sys_linux_getpgrp"])
+    n_kernel_syscalls_proc_c__sys_linux_getpgid(["sys_linux_getpgid"])
+    n_kernel_syscalls_proc_c__sys_linux_setsid(["sys_linux_setsid"])
+    n_headers_sched_h__do_setsid["sched.do_setsid"]
     n_kernel_syscalls_proc_c__sys_minios_clone -.-> n_headers_sched_h__do_clone
     n_kernel_syscalls_proc_c__sys_minios_thread_spawn -.-> n_headers_sched_h__do_thread_spawn
     n_kernel_syscalls_proc_c__sys_minios_seccomp -.-> n_headers_sched_h__SECCOMP_BIT
@@ -58,9 +66,15 @@ flowchart LR
     n_kernel_syscalls_proc_c__sys_linux_exit -.-> n_headers_syscalls_proc_h__do_proc_exit
     n_kernel_syscalls_proc_c__groups -.-> n_headers_sched_h__do_waitpid_linux
     n_kernel_syscalls_proc_c__groups -.-> n_headers_syscalls_proc_h__sys_linux_wait4
-    n_kernel_syscalls_proc_c__sys_linux_kill -.-> n_headers_sched_h__do_kill_code
-    n_kernel_syscalls_proc_c__sys_linux_kill -.-> n_headers_sched_h__proc_get
-    n_kernel_syscalls_proc_c__sys_linux_kill -.-> n_headers_syscalls_proc_h__linux_signal_fatal
+    n_kernel_syscalls_proc_c__sig -.-> n_headers_sched_h__do_getpgid
+    n_kernel_syscalls_proc_c__sig -.-> n_headers_sched_h__proc_get
+    n_kernel_syscalls_proc_c__sig -.-> n_headers_sched_h__signal_send
+    n_kernel_syscalls_proc_c__sig -.-> n_headers_sched_h__signal_send_pgrp
+    n_kernel_syscalls_proc_c__sig -.-> n_headers_syscalls_proc_h__sys_linux_kill
+    n_kernel_syscalls_proc_c__sys_linux_setpgid -.-> n_headers_sched_h__do_setpgid
+    n_kernel_syscalls_proc_c__sys_linux_getpgrp -.-> n_headers_sched_h__do_getpgid
+    n_kernel_syscalls_proc_c__sys_linux_getpgid -.-> n_headers_sched_h__do_getpgid
+    n_kernel_syscalls_proc_c__sys_linux_setsid -.-> n_headers_sched_h__do_setsid
 ```
 
 ## Functions
@@ -405,8 +419,6 @@ long sys_linux_exit(long a1, long a2, long a3, long a4, long a5, long a6)
 
 **Returns:** `* historic`
 
-*Called by:* [`process`](progs.src.lxabi.c.md#process)
-
 ---
 
 <a id="groups"></a>
@@ -431,14 +443,38 @@ long sys_linux_exit(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ---
 
+<a id="linux_signal_fatal"></a>
+
+### `linux_signal_fatal`
+
+`function` | [kernel/syscalls_proc.c:242](../../kernel/syscalls_proc.c#L242)
+
+```c
+int linux_signal_fatal(long sig)
+```
+
+Signals whose default action terminates the process, for the legacy pid-0 tgkill unwind path.
+
+Processes with a pid use signal_send's default-action table (kernel/signal.c), which also covers real-time signals and user handlers.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `sig` | `long` |  |  |
+
+**Returns:** `int`
+
+---
+
 <a id="sig"></a>
 
 ### `sig`
 
-`function` | [kernel/syscalls_proc.c:245](../../kernel/syscalls_proc.c#L245)
+`function` | [kernel/syscalls_proc.c:254](../../kernel/syscalls_proc.c#L254)
 
 ```c
-* the target as killed by sig (wait4 reports WTERMSIG);
+* signal ends it as killed by sig (wait4 reports WTERMSIG), and an * ignored default is a no-op....
 ```
 
 **Parameters**
@@ -447,23 +483,21 @@ long sys_linux_exit(long a1, long a2, long a3, long a4, long a5, long a6)
 |---|---|---|---|
 | `WTERMSIG` | `wait4 reports` |  |  |
 
-**Returns:** `* the target as killed by`
+**Returns:** `*`
+
+*Calls:* [`do_getpgid`](headers.sched.h.md#do_getpgid), [`proc_get`](headers.sched.h.md#proc_get), [`signal_send`](headers.sched.h.md#signal_send), [`signal_send_pgrp`](headers.sched.h.md#signal_send_pgrp), [`sys_linux_kill`](headers.syscalls_proc.h.md#sys_linux_kill)
 
 ---
 
-<a id="sys_linux_kill"></a>
+<a id="sys_linux_setpgid"></a>
 
-### `sys_linux_kill`
+### `sys_linux_setpgid`
 
-`function` | [kernel/syscalls_proc.c:248](../../kernel/syscalls_proc.c#L248)
+`function` | [kernel/syscalls_proc.c:277](../../kernel/syscalls_proc.c#L277)
 
 ```c
-long sys_linux_kill(long a1, long a2, long a3, long a4, long a5, long a6)
+long sys_linux_setpgid(long a1, long a2, long a3, long a4, long a5, long a6)
 ```
-
-kill(pid, sig): sig 0 only probes that pid exists; a fatal signal ends the target as killed by sig (wait4 reports WTERMSIG); any other signal is delivered to its default action, ignore.
-
-Process groups (pid <= 0) are not modelled.
 
 **Parameters**
 
@@ -478,7 +512,115 @@ Process groups (pid <= 0) are not modelled.
 
 **Returns:** `long`
 
-*Calls:* [`do_kill_code`](headers.sched.h.md#do_kill_code), [`proc_get`](headers.sched.h.md#proc_get), [`linux_signal_fatal`](headers.syscalls_proc.h.md#linux_signal_fatal)
+*Calls:* [`do_setpgid`](headers.sched.h.md#do_setpgid)
+
+---
+
+<a id="sys_linux_getpgrp"></a>
+
+### `sys_linux_getpgrp`
+
+`function` | [kernel/syscalls_proc.c:282](../../kernel/syscalls_proc.c#L282)
+
+```c
+long sys_linux_getpgrp(long a1, long a2, long a3, long a4, long a5, long a6)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `a1` | `long` |  |  |
+| `a2` | `long` |  |  |
+| `a3` | `long` |  |  |
+| `a4` | `long` |  |  |
+| `a5` | `long` |  |  |
+| `a6` | `long` |  |  |
+
+**Returns:** `long`
+
+*Calls:* [`do_getpgid`](headers.sched.h.md#do_getpgid)
+
+---
+
+<a id="sys_linux_getpgid"></a>
+
+### `sys_linux_getpgid`
+
+`function` | [kernel/syscalls_proc.c:287](../../kernel/syscalls_proc.c#L287)
+
+```c
+long sys_linux_getpgid(long a1, long a2, long a3, long a4, long a5, long a6)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `a1` | `long` |  |  |
+| `a2` | `long` |  |  |
+| `a3` | `long` |  |  |
+| `a4` | `long` |  |  |
+| `a5` | `long` |  |  |
+| `a6` | `long` |  |  |
+
+**Returns:** `long`
+
+*Calls:* [`do_getpgid`](headers.sched.h.md#do_getpgid)
+
+---
+
+<a id="sys_linux_setsid"></a>
+
+### `sys_linux_setsid`
+
+`function` | [kernel/syscalls_proc.c:292](../../kernel/syscalls_proc.c#L292)
+
+```c
+long sys_linux_setsid(long a1, long a2, long a3, long a4, long a5, long a6)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `a1` | `long` |  |  |
+| `a2` | `long` |  |  |
+| `a3` | `long` |  |  |
+| `a4` | `long` |  |  |
+| `a5` | `long` |  |  |
+| `a6` | `long` |  |  |
+
+**Returns:** `long`
+
+*Calls:* [`do_setsid`](headers.sched.h.md#do_setsid)
+
+---
+
+<a id="sys_linux_getsid"></a>
+
+### `sys_linux_getsid`
+
+`function` | [kernel/syscalls_proc.c:297](../../kernel/syscalls_proc.c#L297)
+
+```c
+long sys_linux_getsid(long a1, long a2, long a3, long a4, long a5, long a6)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `a1` | `long` |  |  |
+| `a2` | `long` |  |  |
+| `a3` | `long` |  |  |
+| `a4` | `long` |  |  |
+| `a5` | `long` |  |  |
+| `a6` | `long` |  |  |
+
+**Returns:** `long`
+
+*Calls:* [`do_getsid`](headers.sched.h.md#do_getsid)
 
 ---
 
@@ -486,7 +628,7 @@ Process groups (pid <= 0) are not modelled.
 
 ### `sys_linux_gettid`
 
-`function` | [kernel/syscalls_proc.c:259](../../kernel/syscalls_proc.c#L259)
+`function` | [kernel/syscalls_proc.c:302](../../kernel/syscalls_proc.c#L302)
 
 ```c
 long sys_linux_gettid(long a1, long a2, long a3, long a4, long a5, long a6)

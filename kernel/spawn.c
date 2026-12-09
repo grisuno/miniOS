@@ -4,6 +4,7 @@
 #include "spawn.h"
 #include "arena.h"
 #include "minifs.h"
+#include "perm.h"
 #include "vga_fb.h"
 #include "arch/x86/msr.h"
 
@@ -180,6 +181,7 @@ unsigned char *spawn_load_image(const char *resolved, unsigned *size_out)
         }
         if (ino >= 0) {
             MiniFSInode mi;
+            if (minifs_access_ino(ino, PERM_X) < 0) return 0;
             if (minifs_stat(ino, &mi) >= 0 && mi.size > 0) {
                 data_size = mi.size;
                 data = (unsigned char *)kmalloc(data_size);
@@ -190,6 +192,39 @@ unsigned char *spawn_load_image(const char *resolved, unsigned *size_out)
     if (!data) return 0;
     *size_out = data_size;
     return data;
+}
+
+/** Docstring: Owner and mode of an executable image. MiniFS reports the
+ * recorded uid/gid/mode (the setid bits live there); a ramdisk-packed
+ * image has no owner record and answers root 0755. Returns 1 when the
+ * stat answered and 0 when the path carries no owner information. */
+int spawn_image_owner(const char *resolved, uint32_t *uid, uint32_t *gid,
+                      uint32_t *mode)
+{
+    *uid = 0;
+    *gid = 0;
+    *mode = 0755;
+    if (ramdisk_open(resolved)) return 0;
+    if (minifs_is_mounted()) {
+        int ino = minifs_resolve_path(resolved);
+        if (ino < 0) {
+            const char *base = resolved;
+            const char *p;
+            for (p = resolved; *p; p++)
+                if (*p == '/') base = p + 1;
+            ino = minifs_resolve_path(base);
+        }
+        if (ino >= 0) {
+            MiniFSInode mi;
+            if (minifs_stat(ino, &mi) >= 0) {
+                *uid = mi.uid;
+                *gid = mi.gid;
+                *mode = mi.mode;
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
 
 /** Docstring: Run one ET_REL child through the ring-0 loader. */

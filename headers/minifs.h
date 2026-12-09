@@ -20,6 +20,8 @@
 #define MINIFS_S_IRWXU      00700
 #define MINIFS_S_IRWXG      00070
 #define MINIFS_S_IRWXO      00007
+#define MINIFS_S_ISVTX      01000
+#define MINIFS_PERM_MASK    07777
 
 #define MINIFS_FT_FILE      1
 #define MINIFS_FT_DIR       2
@@ -62,7 +64,8 @@ typedef struct {
     unsigned int dindirect;
     unsigned int flags;
     unsigned int checksum;
-    unsigned char __pad[48];  /* pad to 128 bytes for on-disk slot */
+    unsigned int gid;         /* owner group; inside the sealed crc range */
+    unsigned char __pad[44];  /* pad to 128 bytes for on-disk slot */
 } MiniFSInode;
 
 typedef struct {
@@ -133,6 +136,11 @@ int  minifs_write(int inode_num, const void *buf, unsigned int offset, unsigned 
 int  minifs_truncate(int inode_num, unsigned int new_size);
 int  minifs_stat(int inode_num, MiniFSInode *out);
 int  minifs_access(const char *path);
+int  minifs_access_ino(int inode_num, int want);
+int  minifs_chmod(const char *path, unsigned short mode);
+int  minifs_chown(const char *path, unsigned int uid, unsigned int gid);
+int  minifs_chmod_ino(int ino, unsigned short mode);
+int  minifs_chown_ino(int ino, unsigned int uid, unsigned int gid);
 
 int  minifs_resolve_path(const char *path);
 int  minifs_dir_lookup(int dir_inode, const char *name);

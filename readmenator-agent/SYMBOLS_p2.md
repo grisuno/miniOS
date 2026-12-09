@@ -1,4 +1,4 @@
-# Symbols (page 2 of 28)
+# Symbols (page 2 of 29)
 Previous: [SYMBOLS.md](SYMBOLS.md)
 
 | Symbol | Kind | File:Line | Signature |
@@ -455,31 +455,32 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `EXT4_S_IFLNK` | macro | `fs/ext4.c:24` | `#define EXT4_S_IFLNK` |
 | `EXT4_S_IFMT` | macro | `fs/ext4.c:21` | `#define EXT4_S_IFMT` |
 | `EXT4_S_IFREG` | macro | `fs/ext4.c:22` | `#define EXT4_S_IFREG` |
-| `ext4_list` | function | `fs/ext4.c:485` | `int ext4_list(const char *imgpath, const char *dirpath,               char names[][EXT4_NAME_MAX ...` |
-| `ext4_vfs_close` | function | `fs/ext4.c:675` | `int ext4_vfs_close(void *handle)` |
-| `ext4_vfs_fstat` | function | `fs/ext4.c:680` | `int ext4_vfs_fstat(void *handle, unsigned long *size_out)` |
-| `ext4_vfs_open` | function | `fs/ext4.c:585` | `int ext4_vfs_open(const char *path, int mode, void **handle)` |
-| `ext4_vfs_read` | function | `fs/ext4.c:626` | `int ext4_vfs_read(void *handle, void *buf, unsigned long pos,                   unsigned long len)` |
-| `ext4_vfs_readdir` | function | `fs/ext4.c:696` | `static int ext4_vfs_readdir(const char *path, vfs_dirent_t *ents,         int cap)` |
-| `ext4_vfs_truncate` | function | `fs/ext4.c:687` | `int ext4_vfs_truncate(void *handle, unsigned long size)` |
-| `ext4_vfs_write` | function | `fs/ext4.c:666` | `int ext4_vfs_write(void *handle, const void *buf, unsigned long pos,                    unsigned ...` |
-| `ext_dev_base` | function | `fs/ext4.c:791` | `long ext_dev_base(void)` |
-| `ext_file_block` | function | `fs/ext4.c:464` | `static int ext_file_block(const fsimg_t *img, const ext_geo_t *g,                           const...` |
+| `ext4_list` | function | `fs/ext4.c:489` | `int ext4_list(const char *imgpath, const char *dirpath,               char names[][EXT4_NAME_MAX ...` |
+| `ext4_vfs_close` | function | `fs/ext4.c:688` | `int ext4_vfs_close(void *handle)` |
+| `ext4_vfs_fstat` | function | `fs/ext4.c:693` | `int ext4_vfs_fstat(void *handle, unsigned long *size_out)` |
+| `ext4_vfs_open` | function | `fs/ext4.c:589` | `int ext4_vfs_open(const char *path, int mode, void **handle)` |
+| `ext4_vfs_owner` | function | `fs/ext4.c:700` | `int ext4_vfs_owner(void *handle, unsigned *uid, unsigned *gid)` |
+| `ext4_vfs_read` | function | `fs/ext4.c:639` | `int ext4_vfs_read(void *handle, void *buf, unsigned long pos,                   unsigned long len)` |
+| `ext4_vfs_readdir` | function | `fs/ext4.c:717` | `static int ext4_vfs_readdir(const char *path, vfs_dirent_t *ents,         int cap)` |
+| `ext4_vfs_truncate` | function | `fs/ext4.c:708` | `int ext4_vfs_truncate(void *handle, unsigned long size)` |
+| `ext4_vfs_write` | function | `fs/ext4.c:679` | `int ext4_vfs_write(void *handle, const void *buf, unsigned long pos,                    unsigned ...` |
+| `ext_dev_base` | function | `fs/ext4.c:813` | `long ext_dev_base(void)` |
+| `ext_file_block` | function | `fs/ext4.c:468` | `static int ext_file_block(const fsimg_t *img, const ext_geo_t *g,                           const...` |
 | `ext_geo_t` | struct | `fs/ext4.c:44` | `` |
 | `ext_ino_t` | struct | `fs/ext4.c:115` | `` |
 | `ext_inode_off` | function | `fs/ext4.c:92` | `static int ext_inode_off(const fsimg_t *img, const ext_geo_t *g,                          unsigne...` |
 | `ext_ld16` | function | `fs/ext4.c:32` | `static unsigned ext_ld16(const unsigned char *p)` |
 | `ext_ld32` | function | `fs/ext4.c:36` | `static unsigned long ext_ld32(const unsigned char *p)` |
-| `ext_map` | function | `fs/ext4.c:171` | `static int ext_map(const fsimg_t *img, const ext_geo_t *g,                    const unsigned char...` |
-| `ext_map_down` | function | `fs/ext4.c:168` | `static int ext_map_down(const fsimg_t *img, const ext_geo_t *g, const unsigned char *root, unsigned nent, unsigned...` |
-| `ext_map_leaf` | function | `fs/ext4.c:211` | `static int ext_map_leaf(const fsimg_t *img, const ext_geo_t *g,                         const uns...` |
-| `ext_mbr_entry` | function | `fs/ext4.c:745` | `static int ext_mbr_entry(const unsigned char *mbr, int idx,                          unsigned lon...` |
+| `ext_map` | function | `fs/ext4.c:175` | `static int ext_map(const fsimg_t *img, const ext_geo_t *g,                    const unsigned char...` |
+| `ext_map_down` | function | `fs/ext4.c:172` | `static int ext_map_down(const fsimg_t *img, const ext_geo_t *g, const unsigned char *root, unsigned nent, unsigned...` |
+| `ext_map_leaf` | function | `fs/ext4.c:215` | `static int ext_map_leaf(const fsimg_t *img, const ext_geo_t *g,                         const uns...` |
+| `ext_mbr_entry` | function | `fs/ext4.c:767` | `static int ext_mbr_entry(const unsigned char *mbr, int idx,                          unsigned lon...` |
 | `ext_parse_sb` | function | `fs/ext4.c:55` | `static int ext_parse_sb(const fsimg_t *img, ext_geo_t *g)` |
-| `ext_read_inode` | function | `fs/ext4.c:122` | `static int ext_read_inode(const fsimg_t *img, const ext_geo_t *g,                           unsig...` |
-| `ext_resolve` | function | `fs/ext4.c:356` | `static int ext_resolve(const fsimg_t *img, const ext_geo_t *g,                        const char ...` |
-| `ext_scan_dev` | function | `fs/ext4.c:770` | `static int ext_scan_dev(unsigned long total_sec,                         unsigned long *base_out)` |
-| `ext_split` | function | `fs/ext4.c:580` | `static int ext_split(const char *path, char *img, char *extp)` |
-| `only` | function | `fs/ext4.c:352` | `* listings only ('.' skipped, '..' refused). "" or "/" is root (2). */ static int ext_file_block(const fsimg_t *img...` |
+| `ext_read_inode` | function | `fs/ext4.c:124` | `static int ext_read_inode(const fsimg_t *img, const ext_geo_t *g,                           unsig...` |
+| `ext_resolve` | function | `fs/ext4.c:360` | `static int ext_resolve(const fsimg_t *img, const ext_geo_t *g,                        const char ...` |
+| `ext_scan_dev` | function | `fs/ext4.c:792` | `static int ext_scan_dev(unsigned long total_sec,                         unsigned long *base_out)` |
+| `ext_split` | function | `fs/ext4.c:584` | `static int ext_split(const char *path, char *img, char *extp)` |
+| `only` | function | `fs/ext4.c:356` | `* listings only ('.' skipped, '..' refused). "" or "/" is root (2). */ static int ext_file_block(const fsimg_t *img...` |
 | `FAT_MBR_COUNT_OFF` | macro | `fs/fat32.c:117` | `#define FAT_MBR_COUNT_OFF` |
 | `FAT_MBR_ENTRY_SZ` | macro | `fs/fat32.c:113` | `#define FAT_MBR_ENTRY_SZ` |
 | `FAT_MBR_GPT_PROT` | macro | `fs/fat32.c:118` | `#define FAT_MBR_GPT_PROT` |
@@ -495,6 +496,5 @@ Previous: [SYMBOLS.md](SYMBOLS.md)
 | `fat32_vfs_read` | function | `fs/fat32.c:581` | `int fat32_vfs_read(void *handle, void *buf, unsigned long pos,                    unsigned long len)` |
 | `fat32_vfs_truncate` | function | `fs/fat32.c:642` | `int fat32_vfs_truncate(void *handle, unsigned long size)` |
 | `fat32_vfs_write` | function | `fs/fat32.c:621` | `int fat32_vfs_write(void *handle, const void *buf, unsigned long pos,                     unsigne...` |
-| `fat_badch` | function | `fs/fat32.c:262` | `static int fat_badch(char c)` |
 
 Next: [SYMBOLS_p3.md](SYMBOLS_p3.md)

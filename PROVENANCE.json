@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "policy": {
+    "allowed_origins": [
+      "first-party",
+      "permissive",
+      "copyleft",
+      "public-domain"
+    ]
+  },
+  "scan": [
+    "third_party/*",
+    "progs/cpython",
+    "progs/doomgeneric",
+    "progs/lua",
+    "progs/micropython",
+    "progs/nuklear",
+    "progs/quake2generic"
+  ],
+  "entries": {
+    "third_party/dlmalloc": {
+      "origin": "public-domain",
+      "license": "CC0-1.0",
+      "upstream": "Doug Lea, dlmalloc"
+    },
+    "third_party/miniz": {
+      "origin": "permissive",
+      "license": "MIT",
+      "upstream": "Rich Geldreich and contributors, miniz"
+    },
+    "third_party/stb": {
+      "origin": "permissive",
+      "license": "MIT-or-public-domain",
+      "upstream": "Sean Barrett, stb"
+    },
+    "third_party/tinyexpr": {
+      "origin": "permissive",
+      "license": "Zlib",
+      "upstream": "tinyexpr contributors"
+    },
+    "third_party/xxhash": {
+      "origin": "permissive",
+      "license": "BSD-2-Clause",
+      "upstream": "Yann Collet, xxHash"
+    },
+    "progs/cpython": {
+      "origin": "permissive",
+      "license": "PSF-2.0",
+      "upstream": "Python Software Foundation, CPython 3.12"
+    },
+    "progs/doomgeneric": {
+      "origin": "copyleft",
+      "license": "GPL-2.0",
+      "upstream": "id Software, DOOM; doomgeneric port"
+    },
+    "progs/lua": {
+      "origin": "permissive",
+      "license": "MIT",
+      "upstream": "Lua team, Lua"
+    },
+    "progs/micropython": {
+      "origin": "permissive",
+      "license": "MIT",
+      "upstream": "MicroPython contributors"
+    },
+    "progs/nuklear": {
+      "origin": "permissive",
+      "license": "MIT-or-public-domain",
+      "upstream": "Vladimir Nuklear, Nuklear"
+    },
+    "progs/quake2generic": {
+      "origin": "copyleft",
+      "license": "GPL-2.0",
+      "upstream": "id Software, Quake II; quake2generic port"
+    }
+  }
+}

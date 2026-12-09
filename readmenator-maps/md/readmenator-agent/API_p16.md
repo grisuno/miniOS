@@ -1,5 +1,99 @@
-# API (page 16 of 21)
+# API (page 16 of 22)
 Previous: [API_p15.md](API_p15.md)
+
+## progs/doomgeneric/r_things.c
+Depends on: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- `R_InstallSpriteLump` (function) `progs/doomgeneric/r_things.c:100` `void
+R_InstallSpriteLump
+( int		lump,
+  unsigned	frame,
+  unsigned	rotation,
+  boolean	flipped )`
+- `R_InitSpriteDefs` (function) `progs/doomgeneric/r_things.c:171` `void R_InitSpriteDefs (char** namelist)` -- R_InitSpriteDefs Pass a null terminated list of sprite names (4 chars exactly) to be used.
+- `R_InitSprites` (function) `progs/doomgeneric/r_things.c:291` `void R_InitSprites (char** namelist)` -- R_InitSprites Called at program start.
+- `R_ClearSprites` (function) `progs/doomgeneric/r_things.c:309` `void R_ClearSprites (void)` -- R_ClearSprites Called at frame start.
+- `R_NewVisSprite` (function) `progs/doomgeneric/r_things.c:320` `vissprite_t* R_NewVisSprite (void)`
+- `R_DrawMaskedColumn` (function) `progs/doomgeneric/r_things.c:343` `void R_DrawMaskedColumn (column_t* column)`
+- `R_DrawVisSprite` (function) `progs/doomgeneric/r_things.c:389` `void
+R_DrawVisSprite
+( vissprite_t*		vis,
+  int			x1,
+  int			x2 )`
+- `R_ProjectSprite` (function) `progs/doomgeneric/r_things.c:444` `void R_ProjectSprite (mobj_t* thing)` -- R_ProjectSprite Generates a vissprite for a thing if it might be visible.
+- `R_AddSprites` (function) `progs/doomgeneric/r_things.c:605` `void R_AddSprites (sector_t* sec)` -- R_AddSprites During BSP traversal, this adds sprites by sector.
+- `R_DrawPSprite` (function) `progs/doomgeneric/r_things.c:638` `void R_DrawPSprite (pspdef_t* psp)` -- R_DrawPSprite
+- `R_DrawPlayerSprites` (function) `progs/doomgeneric/r_things.c:738` `void R_DrawPlayerSprites (void)` -- R_DrawPlayerSprites
+- `R_SortVisSprites` (function) `progs/doomgeneric/r_things.c:779` `void R_SortVisSprites (void)`
+- `R_DrawSprite` (function) `progs/doomgeneric/r_things.c:837` `void R_DrawSprite (vissprite_t* spr)`
+- `R_DrawMasked` (function) `progs/doomgeneric/r_things.c:951` `void R_DrawMasked (void)` -- R_DrawMasked
+
+## progs/doomgeneric/r_things.h
+Imported by: `progs/doomgeneric/r_bsp.c`, `progs/doomgeneric/r_local.h`
+- `R_DrawMaskedColumn` (function) `progs/doomgeneric/r_things.h:46` `void R_DrawMaskedColumn (column_t* column);`
+- `R_SortVisSprites` (function) `progs/doomgeneric/r_things.h:49` `void R_SortVisSprites (void);`
+- `R_AddSprites` (function) `progs/doomgeneric/r_things.h:51` `void R_AddSprites (sector_t* sec);`
+- `R_AddPSprites` (function) `progs/doomgeneric/r_things.h:52` `void R_AddPSprites (void);`
+- `R_DrawSprites` (function) `progs/doomgeneric/r_things.h:53` `void R_DrawSprites (void);`
+- `R_InitSprites` (function) `progs/doomgeneric/r_things.h:54` `void R_InitSprites (char** namelist);`
+- `R_ClearSprites` (function) `progs/doomgeneric/r_things.h:55` `void R_ClearSprites (void);`
+- `R_DrawMasked` (function) `progs/doomgeneric/r_things.h:56` `void R_DrawMasked (void);`
+- `R_ClipVisSprite` (function) `progs/doomgeneric/r_things.h:59` `void R_ClipVisSprite ( vissprite_t* vis, int xl, int xh );`
+
+## progs/doomgeneric/s_sound.c
+Depends on: `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- `S_Init` (function) `progs/doomgeneric/s_sound.c:114` `void S_Init(int sfxVolume, int musicVolume)`
+- `S_Shutdown` (function) `progs/doomgeneric/s_sound.c:146` `void S_Shutdown(void)`
+- `S_StopChannel` (function) `progs/doomgeneric/s_sound.c:152` `static void S_StopChannel(int cnum)`
+- `S_Start` (function) `progs/doomgeneric/s_sound.c:191` `void S_Start(void)`
+- `S_StopSound` (function) `progs/doomgeneric/s_sound.c:243` `void S_StopSound(mobj_t *origin)`
+- `S_GetChannel` (function) `progs/doomgeneric/s_sound.c:262` `static int S_GetChannel(mobj_t *origin, sfxinfo_t *sfxinfo)`
+- `S_AdjustSoundParams` (function) `progs/doomgeneric/s_sound.c:323` `static int S_AdjustSoundParams(mobj_t *listener, mobj_t *source,
+                               i...`
+- `S_StartSound` (function) `progs/doomgeneric/s_sound.c:391` `void S_StartSound(void *origin_p, int sfx_id)`
+- `S_PauseSound` (function) `progs/doomgeneric/s_sound.c:482` `void S_PauseSound(void)`
+- `S_ResumeSound` (function) `progs/doomgeneric/s_sound.c:491` `void S_ResumeSound(void)`
+- `S_UpdateSounds` (function) `progs/doomgeneric/s_sound.c:504` `void S_UpdateSounds(mobj_t *listener)`
+- `S_SetMusicVolume` (function) `progs/doomgeneric/s_sound.c:571` `void S_SetMusicVolume(int volume)`
+- `S_SetSfxVolume` (function) `progs/doomgeneric/s_sound.c:582` `void S_SetSfxVolume(int volume)`
+- `S_StartMusic` (function) `progs/doomgeneric/s_sound.c:596` `void S_StartMusic(int m_id)`
+- `S_ChangeMusic` (function) `progs/doomgeneric/s_sound.c:601` `void S_ChangeMusic(int musicnum, int looping)`
+- `S_MusicPlaying` (function) `progs/doomgeneric/s_sound.c:649` `boolean S_MusicPlaying(void)`
+- `S_StopMusic` (function) `progs/doomgeneric/s_sound.c:654` `void S_StopMusic(void)`
+
+## progs/doomgeneric/s_sound.h
+Depends on: `progs/doomgeneric/p_mobj.h`, `progs/doomgeneric/sounds.h`
+Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/doomgeneric_minios.c`, `progs/doomgeneric/f_finale.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/hu_stuff.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/p_ceilng.c`, `progs/doomgeneric/p_doors.c`, `progs/doomgeneric/p_enemy.c`, `progs/doomgeneric/p_floor.c`, `progs/doomgeneric/p_inter.c`, `progs/doomgeneric/p_map.c`, `progs/doomgeneric/p_mobj.c`, `progs/doomgeneric/p_plats.c`, `progs/doomgeneric/p_pspr.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/p_switch.c`, `progs/doomgeneric/p_telept.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/wi_stuff.c`
+- `S_Init` (function) `progs/doomgeneric/s_sound.h:32` `void S_Init(int sfxVolume, int musicVolume);`
+- `S_Shutdown` (function) `progs/doomgeneric/s_sound.h:37` `void S_Shutdown(void);`
+- `S_Start` (function) `progs/doomgeneric/s_sound.h:47` `void S_Start(void);`
+- `S_StartSound` (function) `progs/doomgeneric/s_sound.h:54` `void S_StartSound(void *origin, int sound_id);`
+- `S_StopSound` (function) `progs/doomgeneric/s_sound.h:57` `void S_StopSound(mobj_t *origin);` -- Stop sound for thing at <origin>
+- `S_StartMusic` (function) `progs/doomgeneric/s_sound.h:61` `void S_StartMusic(int music_id);` -- Start music using <music_id> from sounds.h
+- `S_ChangeMusic` (function) `progs/doomgeneric/s_sound.h:65` `void S_ChangeMusic(int music_id, int looping);` -- Start music using <music_id> from sounds.h, and set whether looping
+- `S_StopMusic` (function) `progs/doomgeneric/s_sound.h:71` `void S_StopMusic(void);` -- Stops the music fer sure.
+- `S_PauseSound` (function) `progs/doomgeneric/s_sound.h:74` `void S_PauseSound(void);` -- Stop and resume music, during game PAUSE.
+- `S_ResumeSound` (function) `progs/doomgeneric/s_sound.h:75` `void S_ResumeSound(void);`
+- `S_UpdateSounds` (function) `progs/doomgeneric/s_sound.h:81` `void S_UpdateSounds(mobj_t *listener);` -- Updates music & sounds
+- `S_SetMusicVolume` (function) `progs/doomgeneric/s_sound.h:83` `void S_SetMusicVolume(int volume);`
+- `S_SetSfxVolume` (function) `progs/doomgeneric/s_sound.h:84` `void S_SetSfxVolume(int volume);`
+
+## progs/doomgeneric/sha1.c
+Depends on: `kernel/string.c`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/sha1.h`
+- `SHA1_Init` (function) `progs/doomgeneric/sha1.c:40` `void SHA1_Init(sha1_context_t *hd)`
+- `Transform` (function) `progs/doomgeneric/sha1.c:55` `static void Transform(sha1_context_t *hd, byte *data)` -- Transform the message X which consists of 16 32-bit-words
+- `SHA1_Update` (function) `progs/doomgeneric/sha1.c:198` `void SHA1_Update(sha1_context_t *hd, byte *inbuf, size_t inlen)` -- Update the message digest with the contents of INBUF with length INLEN.
+- `SHA1_Final` (function) `progs/doomgeneric/sha1.c:238` `void SHA1_Final(sha1_digest_t digest, sha1_context_t *hd)`
+- `SHA1_UpdateInt32` (function) `progs/doomgeneric/sha1.c:303` `void SHA1_UpdateInt32(sha1_context_t *context, unsigned int val)`
+- `SHA1_UpdateString` (function) `progs/doomgeneric/sha1.c:315` `void SHA1_UpdateString(sha1_context_t *context, char *str)`
+
+## progs/doomgeneric/sha1.h
+Depends on: `progs/doomgeneric/doomtype.h`
+Imported by: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/net_client.h`, `progs/doomgeneric/net_defs.h`, `progs/doomgeneric/sha1.c`, `progs/doomgeneric/w_checksum.c`
+- `SHA1_Init` (function) `progs/doomgeneric/sha1.h:33` `void SHA1_Init(sha1_context_t *context);`
+- `SHA1_Update` (function) `progs/doomgeneric/sha1.h:34` `void SHA1_Update(sha1_context_t *context, byte *buf, size_t len);`
+- `SHA1_Final` (function) `progs/doomgeneric/sha1.h:35` `void SHA1_Final(sha1_digest_t digest, sha1_context_t *context);`
+- `SHA1_UpdateInt32` (function) `progs/doomgeneric/sha1.h:36` `void SHA1_UpdateInt32(sha1_context_t *context, unsigned int val);`
+- `SHA1_UpdateString` (function) `progs/doomgeneric/sha1.h:37` `void SHA1_UpdateString(sha1_context_t *context, char *str);`
 
 ## progs/doomgeneric/st_lib.c
 Depends on: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/st_lib.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
@@ -376,116 +470,6 @@ Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/d_iwad.c`, `progs/
 - `Z_ChangeUser` (function) `progs/doomgeneric/z_zone.h:61` `void Z_ChangeUser(void *ptr, void **user);`
 - `Z_FreeMemory` (function) `progs/doomgeneric/z_zone.h:62` `int Z_FreeMemory (void);`
 - `Z_ZoneSize` (function) `progs/doomgeneric/z_zone.h:63` `unsigned int Z_ZoneSize(void);`
-
-## progs/file/file.c
-Depends on: `headers/leakcheck.h`, `kernel/string.c`, `progs/file/file_assoc.h`, `progs/minios_abi.h`, `progs/minios_png.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
-- `file_sys_dir_list` (function) `progs/file/file.c:101` `static long file_sys_dir_list(const char *path, char *buf, long cap)` -- static unsigned char file_icon_mask[FILE_ICON_N][FILE_ICON_MAX * FILE_ICON_MAX]; static struct nk_minios_img...
-- `file_sys_spawn` (function) `progs/file/file.c:111` `static long file_sys_spawn(const char *path, int argc, const char **argv)` -- static int file_preview_h; static int file_preview_on; /** Raw DIR_LIST syscall (241): names land NUL-separated in...
-- `file_ext_of` (function) `progs/file/file.c:122` `static void file_ext_of(const char *fname, char *dst, unsigned cap)` -- } /** Raw SPAWN syscall (215) preserving this app across the child. static long file_sys_spawn(const char *path, int...
-- `file_icon_kind` (function) `progs/file/file.c:146` `static int file_icon_kind(const char *fname, int isdir)` -- Icon kind for an entry: folder for dirs, image for .png, object for .o/.elf/.cvm, files for the text kinds...
-- `file_icon_sz` (function) `progs/file/file.c:158` `static int file_icon_sz(void)` -- and for anything else.
-- `file_icon_decode` (function) `progs/file/file.c:165` `static int file_icon_decode(const char *path, unsigned char *px,
-                            unsi...` -- Decode one RGBA icon into indexed pixels plus an alpha mask, scaled to the live size.
-- `file_icons_load` (function) `progs/file/file.c:213` `static int file_icons_load(void)` -- Load the four kind icons; all-or-nothing so the UI never mixes icon * and text rows.
-- `file_toggle_icons` (function) `progs/file/file.c:238` `static int file_toggle_icons(void)` -- Flip the icon size and reload the four kind icons.
-- `file_join` (function) `progs/file/file.c:245` `static int file_join(const char *dir, const char *name, char *dst, unsigned cap)` -- Flip the icon size and reload the four kind icons.
-- `file_parent` (function) `progs/file/file.c:259` `static void file_parent(char *path)` -- static int file_join(const char *dir, const char *name, char *dst, unsigned cap) { unsigned a = 0; unsigned b = 0...
-- `file_assoc_line` (function) `progs/file/file.c:269` `static int file_assoc_line(const char *line, char *ext, char *prog)` -- return 0; } /** Parent of an absolute path, root stays root. static void file_parent(char *path) { unsigned n = 0...
-- `file_assoc_load` (function) `progs/file/file.c:302` `static void file_assoc_load(void)` -- } if (line[p + k] && line[p + k] != '\n' && line[p + k] != '\r') return -1; while (p > 0 && (prog[p - 1] == ' ' ||...
-- `file_assoc_lookup` (function) `progs/file/file.c:318` `static const char *file_assoc_lookup(const char *ext)` -- char line[FILE_LOG_LINE]; char ext[FILE_EXT_MAX + 1]; char prog[FILE_PROG_MAX + 1]; fassoc_clear(&file_assocs); f =...
-- `file_action_of` (function) `progs/file/file.c:323` `static int file_action_of(const char *fname, const char **prog_out)` -- if (!f) return; while (fgets(line, sizeof(line), f)) { if (file_assoc_line(line, ext, prog) != 0) continue; if...
-- `file_refresh` (function) `progs/file/file.c:336` `static void file_refresh(void)` -- /** Dispatch kind for a file name through the association table. static int file_action_of(const char *fname, const...
-- `file_preview_load` (function) `progs/file/file.c:351` `static int file_preview_load(const char *path)` -- long rc = file_sys_dir_list(file_cwd, file_entries, FILE_LIST_CAP); if (rc < 0) { file_entry_count = 0...
-- `file_preview_blit` (function) `progs/file/file.c:385` `static void file_preview_blit(int ox, int oy)` -- Blit the preview buffer into the NK back-buffer after rasterize (and its * RGB twin when the kernel maps it).
-- `file_spawn_visible` (function) `progs/file/file.c:407` `static long file_spawn_visible(const char *tool, int argc, const char **argv,
-                   ...` -- int dx = ox + x; int dy = oy + y; unsigned char r, g, b; volatile uint8_t *d; if (dx < 0 || dx >= NK_W || dy < 0 ||...
-- `file_open_text` (function) `progs/file/file.c:430` `static void file_open_text(const char *path)` -- printf("file: %s exit code: %ld\n", label, rc); fflush(stdout); nk_sys_vga_mode(1); nk_build_palette(pal768)...
-- `file_run_shell` (function) `progs/file/file.c:441` `static void file_run_shell(const char *path)` -- } /** Open a text file in vedit, preserving this browser. static void file_open_text(const char *path) { const char...
-- `file_activate` (function) `progs/file/file.c:480` `static void file_activate(const char *dir, const char *name)` -- if (strcmp(ext, "cvm") == 0) { args[0] = path; args[1] = 0; snprintf(label, sizeof(label), "run %s", path)...
-- `file_ui_build` (function) `progs/file/file.c:511` `static void file_ui_build(struct nk_context *ctx)` -- snprintf(file_preview_path, sizeof(file_preview_path), "%s", path); snprintf(file_status, sizeof(file_status)...
-- `file_selftest` (function) `progs/file/file.c:613` `static int file_selftest(void)` -- Headless selftest for BDD: assoc vectors plus a live listing.
-- `file_gui_run` (function) `progs/file/file.c:779` `static void file_gui_run(void)`
-- `main` (function) `progs/file/file.c:838` `int main(int argc, char **argv)`
-
-## progs/file/file_assoc.h
-Depends on: `kernel/string.c`
-Imported by: `progs/file/file.c`, `tests/test_file_assoc.c`, `tests/test_leakcheck.c`
-- `fassoc_ext_ok` (function) `progs/file/file_assoc.h:59` `static int fassoc_ext_ok(const char *ext)` -- /** Docstring: one validated association entry, ext without dot. struct fassoc_entry { char ext[FASSOC_EXT_MAX + 1]...
-- `fassoc_prog_ok` (function) `progs/file/file_assoc.h:73` `static int fassoc_prog_ok(const char *prog)` -- static int fassoc_ext_ok(const char *ext) { size_t n = 0; size_t k = 0; if (ext == NULL) return 0; while (ext[n] !=...
-- `fassoc_clear` (function) `progs/file/file_assoc.h:89` `static void fassoc_clear(struct fassoc_table *t)` -- size_t k = 0; if (prog == NULL) return 0; while (prog[n] != 0) n++; if (n == 0 || n > (size_t)FASSOC_PROG_MAX)...
-- `fassoc_free` (function) `progs/file/file_assoc.h:95` `static void fassoc_free(struct fassoc_table *t)` -- if (prog[0] != '/') return 0; for (k = 0; k < n; k++) { if (prog[k] == '|') return 0; } return 1; } /** Docstring...
-- `fassoc_reserve` (function) `progs/file/file_assoc.h:104` `static int fassoc_reserve(struct fassoc_table *t, size_t want)` -- if (t == NULL) return; t->cnt = 0; } /** Docstring: release backing store and reset to zero init state. static void...
-- `fassoc_push` (function) `progs/file/file_assoc.h:125` `static int fassoc_push(struct fassoc_table *t, const char *ext, const char *prog)` -- while (ncap < want) { size_t nxt = ncap * (size_t)FASSOC_GROW_NUM / (size_t)FASSOC_GROW_DEN + 1; if (nxt <= ncap)...
-- `fassoc_lookup` (function) `progs/file/file_assoc.h:140` `static const char *fassoc_lookup(const struct fassoc_table *t, const char *ext)` -- if (t == NULL) return -1; if (!fassoc_ext_ok(ext)) return -1; if (!fassoc_prog_ok(prog)) return -1; if (t->cnt >=...
-- `fassoc_count` (function) `progs/file/file_assoc.h:150` `static size_t fassoc_count(const struct fassoc_table *t)` -- return 0; } /** Docstring: program for ext in file order, empty string when unmapped. static const char...
-
-## progs/freedomui/freedomui_minios.c
-Depends on: `kernel/string.c`, `progs/minios_abi.h`, `progs/nk_palette.h`
-Imported by: `tests/test_freedomui.c`
-- `net_dns_resolve` (function) `progs/freedomui/freedomui_minios.c:44` `int net_dns_resolve(const char *host);`
-- `tls_handshake` (function) `progs/freedomui/freedomui_minios.c:45` `int tls_handshake(int fd, char *host);`
-- `tls_send` (function) `progs/freedomui/freedomui_minios.c:46` `int tls_send(int fd, char *buf, int len);`
-- `tls_recv` (function) `progs/freedomui/freedomui_minios.c:47` `int tls_recv(int fd, char *buf, int len);`
-- `tls_close` (function) `progs/freedomui/freedomui_minios.c:48` `void tls_close(int fd);`
-- `freedomui_default` (function) `progs/freedomui/freedomui_minios.c:97` `static FreedomUiConfig freedomui_default(void)` -- long path_max; long url_max; long hops_max; long font_w; long font_h; long port_http; long port_https; long ink_bg...
-- `freedomui_build_palette` (function) `progs/freedomui/freedomui_minios.c:130` `static long freedomui_build_palette(unsigned char *pal, long cap)` -- Shared hybrid palette, one table for every NK-window app (progs/nk_palette.h); this wrapper keeps the historic name...
-- `freedomui_engine_text` (function) `progs/freedomui/freedomui_minios.c:145` `static long freedomui_engine_text(char *body, long n, char **title, char **text)` -- Parse a fetched body through the real engine into owned title and text.
-- `freedomui_sys_present` (function) `progs/freedomui/freedomui_minios.c:193` `static long freedomui_sys_present(long buf, long origin)` -- static char f_path[FUI_PATH_MAX]; static char f_loc[FUI_URL_MAX]; static char f_hdr[FUI_HDR_MAX]; static char...
-- `freedomui_sys_title` (function) `progs/freedomui/freedomui_minios.c:200` `static long freedomui_sys_title(char *t)` -- static long f_nbytes; static long f_secure; static long f_port; static long f_status; static long f_truncated; /**...
-- `freedomui_sys_palette` (function) `progs/freedomui/freedomui_minios.c:207` `static long freedomui_sys_palette(unsigned char *pal)` -- static long freedomui_sys_present(long buf, long origin) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
-- `freedomui_sys_mouse` (function) `progs/freedomui/freedomui_minios.c:214` `static long freedomui_sys_mouse(long *m)` -- static long freedomui_sys_title(char *t) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
-- `freedomui_sys_kbd` (function) `progs/freedomui/freedomui_minios.c:221` `static long freedomui_sys_kbd(void)` -- static long freedomui_sys_palette(unsigned char *pal) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
-- `freedomui_sys_vga_mode` (function) `progs/freedomui/freedomui_minios.c:228` `static long freedomui_sys_vga_mode(long on)` -- static long freedomui_sys_mouse(long *m) { long ret; __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_MOUSE)...
-- `freedomui_sys_kbd_raw` (function) `progs/freedomui/freedomui_minios.c:235` `static long freedomui_sys_kbd_raw(long on)` -- static long freedomui_sys_kbd(void) { long ret; __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_KBD), "D"(0)...
-- `freedomui_sys_yield` (function) `progs/freedomui/freedomui_minios.c:242` `static long freedomui_sys_yield(void)` -- static long freedomui_sys_vga_mode(long on) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
-- `fui_append` (function) `progs/freedomui/freedomui_minios.c:249` `static long fui_append(char *dst, long pos, char *src, long cap)` -- static long freedomui_sys_kbd_raw(long on) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
-- `fui_strlen` (function) `progs/freedomui/freedomui_minios.c:267` `static long fui_strlen(char *s, long cap)` -- } i = 0L; while (src[i] != 0) { if (pos + i + 1L >= cap) { return -1L; } dst[pos + i] = src[i]; i++; } dst[pos + i]...
-- `fui_has_scheme` (function) `progs/freedomui/freedomui_minios.c:285` `static int fui_has_scheme(const char *s, const char *scheme)` -- Nonzero when the target starts with the given scheme (case-insensitive).
-- `fui_is_http_scheme` (function) `progs/freedomui/freedomui_minios.c:309` `static int fui_is_http_scheme(const char *s)` -- Nonzero when the target starts with the explicit "http://" scheme (case-insensitive).
-- `fui_split_url` (function) `progs/freedomui/freedomui_minios.c:314` `static long fui_split_url(FreedomUiConfig *c, char *url, char *host, char *path, long *port, long...` -- Nonzero when the target starts with the explicit "http://" scheme (case-insensitive).
-- `fui_parse_headers` (function) `progs/freedomui/freedomui_minios.c:383` `static long fui_parse_headers(FreedomUiConfig *c, char *hdr, long *status, long *clen, long *hasc...` -- return 0L; } path[k] = p[hl + k]; k++; } path[k] = 0; } else { path[0] = '/'; path[1] = 0; } return 1L; } /** Parse...
-- `fui_fetch_raw` (function) `progs/freedomui/freedomui_minios.c:501` `static long fui_fetch_raw(FreedomUiConfig *c, char *host, char *path, long port, long secure)` -- } k++; } } } line++; while (hdr[i] == '\r' || hdr[i] == '\n') { i++; } } return 0L; } /** Fetch one response body...
-- `fui_render` (function) `progs/freedomui/freedomui_minios.c:729` `static long fui_render(FreedomUiConfig *c, size_t off)` -- if (got < c->body_cap) { f_body[got] = (char)ch; got++; } else { f_truncated = 1L; } } } } tls_close((int)fd)...
-- `fui_browse` (function) `progs/freedomui/freedomui_minios.c:848` `static long fui_browse(FreedomUiConfig *c)` -- long ink; if (bits & (0x80 >> px)) { ink = c->bar_fg; } else { ink = c->bar_bg; } fb[((size_t)c->text_rows *...
-- `freedomui_selftest` (function) `progs/freedomui/freedomui_minios.c:927` `static long freedomui_selftest(void)` -- } off = ui_clamp_scroll((size_t)want, f_lay.count, (size_t)c->text_rows); changed = 1L; } if (changed) { if...
-- `freedomui_host_probe` (function) `progs/freedomui/freedomui_minios.c:1015` `static long freedomui_host_probe(FreedomUiConfig *c)` -- return 1L; } if (freedomui_sys_kbd() > 0x7FFFFFFFL) { printf("freedomui: kbd out of range\n"); return 1L; }...
-- `freedomui_host_entry` (function) `progs/freedomui/freedomui_minios.c:1098` `int freedomui_host_entry(FreedomUiConfig *c)` -- if (title) { hp_free(title); } return -1L; } ui_layout_free(&lay); hp_free(text); if (title) { hp_free(title); }...
-- `main` (function) `progs/freedomui/freedomui_minios.c:1103` `int main(int argc, char **argv)` -- ui_layout_free(&lay); hp_free(text); if (title) { hp_free(title); } return 0L; } /** Host harness entry for pure...
-
-## progs/freedomui/media_unavailable.c
-Depends on: `kernel/string.c`
-- `write_all` (function) `progs/freedomui/media_unavailable.c:20` `static void write_all(int fd, const void *buf, size_t len)` -- closed: no decoder process is ever started, and a direct --media-decoder invocation answers with one MD_ERROR and...
-- `media_decoder_run` (function) `progs/freedomui/media_unavailable.c:41` `void media_decoder_run(int out_fd, int cmd_fd)` -- Refuses to start a decoder: the caller reports the failure and stays * responsive (browser_ui video_play already...
-
-## progs/freedomui/platform_minios.c
-Depends on: `kernel/string.c`, `progs/freedomui/ps2_keymap.h`, `progs/minios_abi.h`
-- `sys_fb_info_rgb` (function) `progs/freedomui/platform_minios.c:83` `static long sys_fb_info_rgb(int *rgb)`
-- `now_ms` (function) `progs/freedomui/platform_minios.c:94` `static long now_ms(void)`
-- `set_title` (function) `progs/freedomui/platform_minios.c:98` `static void set_title(const char *title)`
-- `pf_display_open` (function) `progs/freedomui/platform_minios.c:137` `pf_status pf_display_open(pf_display **out)`
-- `pf_display_close` (function) `progs/freedomui/platform_minios.c:153` `void pf_display_close(pf_display *d)`
-- `pf_display_flush` (function) `progs/freedomui/platform_minios.c:162` `void pf_display_flush(pf_display *d)`
-- `pf_display_set_cursor` (function) `progs/freedomui/platform_minios.c:166` `void pf_display_set_cursor(pf_display *d, pf_cursor c)`
-- `deliver_pending` (function) `progs/freedomui/platform_minios.c:173` `static int deliver_pending(pf_display *d)`
-- `key_event` (function) `progs/freedomui/platform_minios.c:183` `static void key_event(pf_display *d, const ps2_key *k, int kind)`
-- `pump_keyboard` (function) `progs/freedomui/platform_minios.c:210` `static int pump_keyboard(pf_display *d)`
-- `pump_mouse` (function) `progs/freedomui/platform_minios.c:224` `static int pump_mouse(pf_display *d)`
-- `pf_display_wait` (function) `progs/freedomui/platform_minios.c:268` `int pf_display_wait(pf_display *d, struct pollfd *extra, int n, int timeout_ms)`
-- `pf_clipboard_available` (function) `progs/freedomui/platform_minios.c:293` `int pf_clipboard_available(const pf_display *d)`
-- `pf_clipboard_set_text` (function) `progs/freedomui/platform_minios.c:297` `pf_status pf_clipboard_set_text(pf_display *d, const char *text)`
-- `pf_clipboard_get_text` (function) `progs/freedomui/platform_minios.c:304` `pf_status pf_clipboard_get_text(pf_display *d, char **out, size_t *out_len)`
-- `pf_window_open` (function) `progs/freedomui/platform_minios.c:320` `pf_status pf_window_open(pf_display *d, const pf_window_opts *o,
-                         const p...`
-- `pf_window_close` (function) `progs/freedomui/platform_minios.c:342` `void pf_window_close(pf_window *w)`
-- `pf_window_surface` (function) `progs/freedomui/platform_minios.c:359` `cairo_surface_t *pf_window_surface(pf_window *w, int width, int height)`
-- `pf_window_present` (function) `progs/freedomui/platform_minios.c:374` `void pf_window_present(pf_window *w)`
-- `pf_window_set_title` (function) `progs/freedomui/platform_minios.c:408` `void pf_window_set_title(pf_window *w, const char *title)`
-- `set_zoom_state` (function) `progs/freedomui/platform_minios.c:414` `static void set_zoom_state(pf_window *w, unsigned bit, int on)`
-- `pf_window_set_maximized` (function) `progs/freedomui/platform_minios.c:424` `void pf_window_set_maximized(pf_window *w, int on)`
-- `pf_window_set_fullscreen` (function) `progs/freedomui/platform_minios.c:428` `void pf_window_set_fullscreen(pf_window *w, int on)`
-- `pf_window_minimize` (function) `progs/freedomui/platform_minios.c:432` `void pf_window_minimize(pf_window *w)`
-- `pf_window_begin_move` (function) `progs/freedomui/platform_minios.c:436` `void pf_window_begin_move(pf_window *w)`
-- `pf_window_begin_resize` (function) `progs/freedomui/platform_minios.c:440` `void pf_window_begin_resize(pf_window *w, pf_edge edge)`
 
 
 Next: [API_p17.md](API_p17.md)

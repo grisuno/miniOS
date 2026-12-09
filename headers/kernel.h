@@ -393,6 +393,7 @@ typedef struct vfs_ops {
     int      (*fstat)(void *handle, unsigned long *size_out);
     int      (*truncate)(void *handle, unsigned long size);
     int      (*readdir)(const char *path, vfs_dirent_t *ents, int cap);
+    int      (*owner)(void *handle, unsigned *uid, unsigned *gid);
 } vfs_ops_t;
 
 typedef struct vfs_file {
@@ -427,6 +428,7 @@ int  vfs_read(vfs_file_t *f, void *buf, unsigned long len);
 int  vfs_write(vfs_file_t *f, const void *buf, unsigned long len);
 int  vfs_close(vfs_file_t *f);
 int  vfs_fstat(vfs_file_t *f, unsigned long *size_out);
+int  vfs_owner(vfs_file_t *f, unsigned *uid, unsigned *gid);
 int  vfs_readdir(const char *path, vfs_dirent_t *ents, int cap);
 void vfs_init(void);
 void vfs_register_builtins(void);
@@ -506,10 +508,15 @@ int    kfclose(KFILE *f);
  * threads); per-thread moves with miniGCC threads, never before.
  * Guarded: host test TUs include system headers beside kernel.h. */
 #ifndef ENOENT
+#define EPERM 1
 #define ENOENT 2
+#define ESRCH 3
 #define EIO 5
 #define EBADF 9
 #define ENOMEM 12
+#define EACCES 13
+#define EEXIST 17
+#define EBUSY 16
 #define ENOTDIR 20
 #define EISDIR 21
 #define EINVAL 22
@@ -588,6 +595,7 @@ void klog_enable(void);
 void shell_init(void);
 void shell_run(void);
 int  console_getc(void);
+long console_tty_read(char *buf, unsigned cnt);
 int  console_peek(void);
 int  redirect_suspend(void);
 void redirect_resume(int was);

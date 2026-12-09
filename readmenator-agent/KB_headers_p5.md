@@ -1,5 +1,265 @@
-# Subsystem: headers (page 5 of 6)
+# Subsystem: headers (page 5 of 7)
 Previous: [KB_headers_p4.md](KB_headers_p4.md)
+
+## headers/seccomp_bpf.h
+- Doc: Docstring: seccomp_bpf.h -- classic BPF checker and interpreter for
+- Layer: utility
+- Language: h
+- Symbols:
+  - `sbpf_insn` (struct, line 15)
+  - `sbpf_data` (struct, line 23)
+  - `sbpf_check` (function, line 95) `int sbpf_check(const sbpf_insn *prog, unsigned len, unsigned short *scratch);`
+  - `sbpf_run` (function, line 100) `unsigned int sbpf_run(const sbpf_insn *prog, unsigned len, const sbpf_data *d);`
+  - `sbpf_action_rank` (function, line 104) `int sbpf_action_rank(unsigned int action);`
+  - `SECCOMP_BPF_H` (macro, line 12) `#define SECCOMP_BPF_H`
+  - `SBPF_MAX_INSNS` (macro, line 30) `#define SBPF_MAX_INSNS`
+  - `SBPF_DATA_SIZE` (macro, line 31) `#define SBPF_DATA_SIZE`
+  - `SBPF_MEMWORDS` (macro, line 32) `#define SBPF_MEMWORDS`
+  - `SBPF_WORD` (macro, line 33) `#define SBPF_WORD`
+  - `SBPF_SHIFT_MAX` (macro, line 34) `#define SBPF_SHIFT_MAX`
+  - `SBPF_ERR_INVALID` (macro, line 35) `#define SBPF_ERR_INVALID`
+  - `SBPF_RET_KILL_PROCESS` (macro, line 38) `#define SBPF_RET_KILL_PROCESS`
+  - `SBPF_RET_KILL_THREAD` (macro, line 39) `#define SBPF_RET_KILL_THREAD`
+  - `SBPF_RET_TRAP` (macro, line 40) `#define SBPF_RET_TRAP`
+  - `SBPF_RET_ERRNO` (macro, line 41) `#define SBPF_RET_ERRNO`
+  - `SBPF_RET_USER_NOTIF` (macro, line 42) `#define SBPF_RET_USER_NOTIF`
+  - `SBPF_RET_TRACE` (macro, line 43) `#define SBPF_RET_TRACE`
+  - `SBPF_RET_LOG` (macro, line 44) `#define SBPF_RET_LOG`
+  - `SBPF_RET_ALLOW` (macro, line 45) `#define SBPF_RET_ALLOW`
+  - `SBPF_RET_ACTION_FULL` (macro, line 46) `#define SBPF_RET_ACTION_FULL`
+  - `SBPF_RET_DATA` (macro, line 47) `#define SBPF_RET_DATA`
+  - `SBPF_AUDIT_ARCH_X86_64` (macro, line 49) `#define SBPF_AUDIT_ARCH_X86_64`
+  - `SBPF_CLASS` (macro, line 52) `#define SBPF_CLASS(c)`
+  - `SBPF_LD` (macro, line 53) `#define SBPF_LD`
+  - `SBPF_LDX` (macro, line 54) `#define SBPF_LDX`
+  - `SBPF_ST` (macro, line 55) `#define SBPF_ST`
+  - `SBPF_STX` (macro, line 56) `#define SBPF_STX`
+  - `SBPF_ALU` (macro, line 57) `#define SBPF_ALU`
+  - `SBPF_JMP` (macro, line 58) `#define SBPF_JMP`
+  - `SBPF_RET` (macro, line 59) `#define SBPF_RET`
+  - `SBPF_MISC` (macro, line 60) `#define SBPF_MISC`
+  - `SBPF_W` (macro, line 61) `#define SBPF_W`
+  - `SBPF_IMM` (macro, line 62) `#define SBPF_IMM`
+  - `SBPF_ABS` (macro, line 63) `#define SBPF_ABS`
+  - `SBPF_MEM` (macro, line 64) `#define SBPF_MEM`
+  - `SBPF_LEN` (macro, line 65) `#define SBPF_LEN`
+  - `SBPF_ADD` (macro, line 66) `#define SBPF_ADD`
+  - `SBPF_SUB` (macro, line 67) `#define SBPF_SUB`
+  - `SBPF_MUL` (macro, line 68) `#define SBPF_MUL`
+  - `SBPF_DIV` (macro, line 69) `#define SBPF_DIV`
+  - `SBPF_OR` (macro, line 70) `#define SBPF_OR`
+  - `SBPF_AND` (macro, line 71) `#define SBPF_AND`
+  - `SBPF_LSH` (macro, line 72) `#define SBPF_LSH`
+  - `SBPF_RSH` (macro, line 73) `#define SBPF_RSH`
+  - `SBPF_NEG` (macro, line 74) `#define SBPF_NEG`
+  - `SBPF_MOD` (macro, line 75) `#define SBPF_MOD`
+  - `SBPF_XOR` (macro, line 76) `#define SBPF_XOR`
+  - `SBPF_JA` (macro, line 77) `#define SBPF_JA`
+  - `SBPF_JEQ` (macro, line 78) `#define SBPF_JEQ`
+  - `SBPF_JGT` (macro, line 79) `#define SBPF_JGT`
+  - `SBPF_JGE` (macro, line 80) `#define SBPF_JGE`
+  - `SBPF_JSET` (macro, line 81) `#define SBPF_JSET`
+  - `SBPF_K` (macro, line 82) `#define SBPF_K`
+  - `SBPF_X` (macro, line 83) `#define SBPF_X`
+  - `SBPF_A` (macro, line 84) `#define SBPF_A`
+  - `SBPF_TAX` (macro, line 85) `#define SBPF_TAX`
+  - `SBPF_TXA` (macro, line 86) `#define SBPF_TXA`
+- Imported by: `kernel/proc_sec.c`, `kernel/seccomp_bpf.c`, `tests/test_seccomp_bpf.c`
+
+## headers/select_map.h
+- Doc: Docstring: select_map.h -- fd_set <-> pollfd translation for select(2).
+- Layer: utility
+- Language: h
+- Symbols:
+  - `select_pollfd_t` (struct, line 31)
+  - `select_fd_isset` (function, line 37) `static inline int select_fd_isset(const unsigned char *set, int fd)`
+  - `select_fd_put` (function, line 41) `static inline void select_fd_put(unsigned char *set, int fd)`
+  - `select_poll_count` (function, line 46) `static inline unsigned select_poll_count(const unsigned char *r,
+                                ...`
+  - `select_poll_build` (function, line 66) `static inline unsigned select_poll_build(select_pollfd_t *pfd,
+                                  ...`
+  - `select_poll_result` (function, line 95) `static inline unsigned select_poll_result(unsigned char *rout,
+                                  ...`
+  - `select_poll_badfd` (function, line 131) `static inline int select_poll_badfd(const select_pollfd_t *pfd,
+                                 ...`
+  - `SELECT_MAP_H` (macro, line 2) `#define SELECT_MAP_H`
+  - `SELECT_FD_SETSIZE` (macro, line 20) `#define SELECT_FD_SETSIZE`
+  - `SELECT_FD_SET_BYTES` (macro, line 21) `#define SELECT_FD_SET_BYTES`
+  - `SELECT_POLLIN` (macro, line 24) `#define SELECT_POLLIN`
+  - `SELECT_POLLPRI` (macro, line 25) `#define SELECT_POLLPRI`
+  - `SELECT_POLLOUT` (macro, line 26) `#define SELECT_POLLOUT`
+  - `SELECT_POLLERR` (macro, line 27) `#define SELECT_POLLERR`
+  - `SELECT_POLLHUP` (macro, line 28) `#define SELECT_POLLHUP`
+  - `SELECT_POLLNVAL` (macro, line 29) `#define SELECT_POLLNVAL`
+- Imported by: `kernel/syscalls.c`, `tests/test_select_map.c`
+
+## headers/shell.h
+- Doc: shared shell constants and the line reader/parser reused by
+- Layer: utility
+- Language: h
+- Symbols:
+  - `shell_readline_buf` (function, line 19) `void shell_readline_buf(char *buf, int size);`
+  - `shell_parse` (function, line 22) `int shell_parse(char *line, char **argv, int max_args);`
+  - `shell_parse_long` (function, line 30) `int shell_parse_long(const char *s, long *out);`
+  - `shell_parse_pid` (function, line 35) `int shell_parse_pid(const char *s, int min_pid, int *out);`
+  - `shell_login_post` (function, line 40) `int shell_login_post(const cred_t *c);`
+  - `shell_cmd_sh` (function, line 45) `int shell_cmd_sh(int argc, char **argv);`
+  - `SHELL_H` (macro, line 2) `#define SHELL_H`
+  - `CMD_BUF_SZ` (macro, line 14) `#define CMD_BUF_SZ`
+  - `MAX_ARGS` (macro, line 15) `#define MAX_ARGS`
+- Depends on: `headers/cred.h`, `headers/kernel.h`, `headers/kernel/console_in.h`
+- Imported by: `kernel/editor.c`, `kernel/shell.c`, `kernel/syscalls.c`
+
+## headers/sign.h
+- Doc: Docstring: sign.h -- MiniOS binary signing contract.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `ed_sha` (struct, line 61)
+  - `sign_pubkey` (function, line 47) `static inline const unsigned char *sign_pubkey(unsigned id)`
+  - `ed_sha512_init` (function, line 69) `void ed_sha512_init(ed_sha *c);`
+  - `ed_sha512_update` (function, line 70) `void ed_sha512_update(ed_sha *c, const unsigned char *data, unsigned long len);`
+  - `ed_sha512_final` (function, line 71) `void ed_sha512_final(ed_sha *c, unsigned char out[64]);`
+  - `ed25519_verify` (function, line 75) `int ed25519_verify(const unsigned char sig[64], const unsigned char *msg, unsigned long msglen, const unsigned char...`
+  - `SIGN_H` (macro, line 17) `#define SIGN_H`
+  - `SIGN_KEY_DEV` (macro, line 19) `#define SIGN_KEY_DEV`
+  - `SIGN_KEY_PROD` (macro, line 20) `#define SIGN_KEY_PROD`
+  - `SIGN_KEYS` (macro, line 21) `#define SIGN_KEYS`
+  - `SIGN_PUB_BYTES` (macro, line 22) `#define SIGN_PUB_BYTES`
+  - `SIGN_SIG_BYTES` (macro, line 23) `#define SIGN_SIG_BYTES`
+  - `SIGN_DESC_BYTES` (macro, line 24) `#define SIGN_DESC_BYTES`
+  - `SIGN_NOTE_TYPE` (macro, line 25) `#define SIGN_NOTE_TYPE`
+- Imported by: `kernel/ed25519.c`, `kernel/loader.c`, `tests/test_sign.c`
+
+## headers/smp.h
+- Doc: SMP bring-up: wake the application processors (APs) via the LAPIC INIT/SIPI
+- Layer: utility
+- Language: h
+- Symbols:
+  - `smp_init` (function, line 41) `void smp_init(void);`
+  - `smp_ap_entry` (function, line 42) `void smp_ap_entry(void);`
+  - `smp_ipi_broadcast` (function, line 43) `void smp_ipi_broadcast(int vector);`
+  - `smp_nmi_broadcast` (function, line 44) `void smp_nmi_broadcast(void);`
+  - `smp_lock` (variable, line 25) `extern spinlock_t smp_lock;`
+  - `smp_dbg_svr` (variable, line 30) `extern volatile unsigned smp_dbg_svr;`
+  - `smp_dbg_lvt` (variable, line 31) `extern volatile unsigned smp_dbg_lvt;`
+  - `smp_dbg_ipis` (variable, line 32) `extern volatile unsigned smp_dbg_ipis;`
+  - `smp_dbg_sent` (variable, line 33) `extern volatile unsigned smp_dbg_sent;`
+  - `lapic_cal_10ms` (variable, line 38) `extern unsigned lapic_cal_10ms;`
+  - `lapic_cal_valid` (variable, line 39) `extern int lapic_cal_valid;`
+  - `SMP_H` (macro, line 2) `#define SMP_H`
+- Depends on: `headers/spinlock.h`
+- Imported by: `kernel.c`, `kernel/mm/tlb.c`, `kernel/sched.c`, `kernel/shell.c`, `smp.c`
+
+## headers/spawn.h
+- Doc: Docstring: Scalar shared-window view saved across a child run.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `spawn_ctx_t` (struct, line 9)
+  - `spawn_backup` (function, line 28) `int spawn_backup(spawn_ctx_t *ctx);`
+  - `spawn_restore` (function, line 31) `void spawn_restore(spawn_ctx_t *ctx);`
+  - `spawn_validate_argv` (function, line 34) `int spawn_validate_argv(int argc, const char **uargv);`
+  - `spawn_copy_argv` (function, line 39) `char **spawn_copy_argv(int argc, const char **uargv);`
+  - `spawn_free_argv` (function, line 42) `void spawn_free_argv(char **kargv, int argc);`
+  - `spawn_load_image` (function, line 45) `unsigned char *spawn_load_image(const char *resolved, unsigned *size_out);`
+  - `spawn_image_owner` (function, line 46) `int spawn_image_owner(const char *resolved, uint32_t *uid, uint32_t *gid, uint32_t *mode);`
+  - `spawn_execute` (function, line 50) `int spawn_execute(const char *resolved, const char *redirect, unsigned char *data, unsigned data_size, int argc...`
+  - `SPAWN_H` (macro, line 2) `#define SPAWN_H`
+- Depends on: `headers/kernel.h`, `headers/sched.h`, `headers/vma.h`
+- Imported by: `kernel/sched.c`, `kernel/shell.c`, `kernel/spawn.c`, `kernel/syscalls.c`
+
+## headers/spinlock.h
+- Doc: Lightweight spinlock for MiniOS kernel.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `spinlock_t` (struct, line 38)
+  - `irqflags_t` (type_alias, line 41) `typedef unsigned long irqflags_t;`
+  - `spin_init` (function, line 46) `static inline void spin_init(spinlock_t *lock)`
+  - `spin_save_irq` (function, line 56) `static inline irqflags_t spin_save_irq(void)`
+  - `spin_restore_irq` (function, line 57) `static inline void spin_restore_irq(irqflags_t flags)`
+  - `spin_lock` (function, line 58) `static inline void spin_lock(spinlock_t *lock)`
+  - `spin_unlock` (function, line 64) `static inline void spin_unlock(spinlock_t *lock)`
+  - `spin_lock_irqsave` (function, line 68) `static inline void spin_lock_irqsave(spinlock_t *lock, irqflags_t *flags)`
+  - `spin_unlock_irqrestore` (function, line 75) `static inline void spin_unlock_irqrestore(spinlock_t *lock, irqflags_t flags)`
+  - `spin_unlock_keep_irq` (function, line 80) `static inline void spin_unlock_keep_irq(spinlock_t *lock)`
+  - `spin_trylock` (function, line 84) `static inline int spin_trylock(spinlock_t *lock)`
+  - `spin_save_irq` (function, line 92) `static inline irqflags_t spin_save_irq(void)`
+  - `spin_restore_irq` (function, line 99) `static inline void spin_restore_irq(irqflags_t flags)`
+  - `spin_lock` (function, line 107) `static inline void spin_lock(spinlock_t *lock)`
+  - `spin_unlock` (function, line 118) `static inline void spin_unlock(spinlock_t *lock)`
+  - `spin_unlock_keep_irq` (function, line 130) `static inline void spin_unlock_keep_irq(spinlock_t *lock)`
+  - `spin_unlock_irqrestore` (function, line 150) `static inline void spin_unlock_irqrestore(spinlock_t *lock, irqflags_t flags)`
+  - `SPINLOCK_H` (macro, line 2) `#define SPINLOCK_H`
+  - `SPINLOCK_INIT` (macro, line 44) `#define SPINLOCK_INIT`
+- Imported by: `drivers/pcm2.c`, `headers/futex.h`, `headers/kernel.h`, `headers/percpu_rq.h`, `headers/rcu.h`, `headers/sched.h`, `headers/smp.h`, `headers/sync.h`, `kernel/mm/tlb.c`
+
+## headers/sync.h
+- Doc: Blocking synchronization primitives (roadmap Phase 3.1).
+- Layer: utility
+- Language: h
+- Symbols:
+  - `wait_queue_t` (struct, line 42)
+  - `mutex_t` (struct, line 63)
+  - `sem_t` (struct, line 81)
+  - `cond_t` (struct, line 97)
+  - `rwlock_t` (struct, line 114)
+  - `wq_init` (function, line 50) `void wq_init(wait_queue_t *q);`
+  - `sleep_on` (function, line 51) `void sleep_on(wait_queue_t *q);`
+  - `wake_up` (function, line 52) `int wake_up(wait_queue_t *q);`
+  - `wake_up_all` (function, line 53) `int wake_up_all(wait_queue_t *q);`
+  - `inheritance` (function, line 56) `* Priority inheritance (thesis correction 3): a low-priority holder that * blocks a high-priority waiter is boosted...`
+  - `mutex_init` (function, line 72) `void mutex_init(mutex_t *m);`
+  - `mutex_lock` (function, line 73) `void mutex_lock(mutex_t *m);`
+  - `mutex_unlock` (function, line 74) `void mutex_unlock(mutex_t *m);`
+  - `mutex_trylock` (function, line 75) `int mutex_trylock(mutex_t *m);`
+  - `mutex_note_waiter` (function, line 76) `void mutex_note_waiter(mutex_t *m, int waiter);`
+  - `pi_set_base` (function, line 77) `void pi_set_base(int pid, int prio);`
+  - `pi_get_eff` (function, line 78) `int pi_get_eff(int pid);`
+  - `sem_init` (function, line 89) `void sem_init(sem_t *s, int value);`
+  - `sem_wait` (function, line 90) `void sem_wait(sem_t *s);`
+  - `sem_post` (function, line 91) `void sem_post(sem_t *s);`
+  - `cond_init` (function, line 103) `void cond_init(cond_t *c);`
+  - `cond_wait` (function, line 104) `void cond_wait(cond_t *c, mutex_t *m);`
+  - `cond_signal` (function, line 105) `void cond_signal(cond_t *c);`
+  - `cond_broadcast` (function, line 106) `void cond_broadcast(cond_t *c);`
+  - `rwlock_init` (function, line 124) `void rwlock_init(rwlock_t *rw);`
+  - `rwlock_read_lock` (function, line 125) `void rwlock_read_lock(rwlock_t *rw);`
+  - `rwlock_read_unlock` (function, line 126) `void rwlock_read_unlock(rwlock_t *rw);`
+  - `rwlock_write_lock` (function, line 127) `void rwlock_write_lock(rwlock_t *rw);`
+  - `rwlock_write_unlock` (function, line 128) `void rwlock_write_unlock(rwlock_t *rw);`
+  - `now` (function, line 130) `* available right now (a reader never takes it while a writer waits). */ int rwlock_read_trylock(rwlock_t *rw);`
+  - `rwlock_write_trylock` (function, line 132) `int rwlock_write_trylock(rwlock_t *rw);`
+  - `SYNC_H` (macro, line 2) `#define SYNC_H`
+  - `WQ_NONE` (macro, line 39) `#define WQ_NONE`
+  - `WAIT_QUEUE_INIT` (macro, line 48) `#define WAIT_QUEUE_INIT`
+  - `MUTEX_INIT` (macro, line 70) `#define MUTEX_INIT`
+  - `SEM_INIT` (macro, line 87) `#define SEM_INIT(n)`
+  - `COND_INIT` (macro, line 101) `#define COND_INIT`
+  - `RWLOCK_INIT` (macro, line 122) `#define RWLOCK_INIT`
+- Depends on: `headers/sched.h`, `headers/spinlock.h`
+- Imported by: `drivers/sb16.c`, `headers/futex.h`, `kernel/futex.c`, `kernel/sched.c`, `kernel/sync.c`, `kernel/syscalls.c`, `tests/test_sync.c`
+
+## headers/syscall_asm.h
+- Doc: numeric contract for arch/x86/syscall_entry.S.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `SYSCALL_ASM_H` (macro, line 2) `#define SYSCALL_ASM_H`
+  - `SYSCALL_USER_WIN_LO` (macro, line 15) `#define SYSCALL_USER_WIN_LO`
+  - `SYSCALL_USER_WIN_HI` (macro, line 16) `#define SYSCALL_USER_WIN_HI`
+  - `SYSCALL_PROC_T_SIZE` (macro, line 17) `#define SYSCALL_PROC_T_SIZE`
+  - `SYSCALL_PROC_KSTACK_OFF` (macro, line 18) `#define SYSCALL_PROC_KSTACK_OFF`
+  - `SYSCALL_MAX_PROCS` (macro, line 19) `#define SYSCALL_MAX_PROCS`
+  - `SYSCALL_CPU_CUR_PID_OFF` (macro, line 20) `#define SYSCALL_CPU_CUR_PID_OFF`
+  - `SYSCALL_CPU_SC_N_OFF` (macro, line 21) `#define SYSCALL_CPU_SC_N_OFF`
+  - `SYSCALL_CPU_SC_RIP_OFF` (macro, line 22) `#define SYSCALL_CPU_SC_RIP_OFF`
+  - `SYSCALL_CPU_SC_PID_OFF` (macro, line 23) `#define SYSCALL_CPU_SC_PID_OFF`
+  - `SYSCALL_CPU_SC_RET_OFF` (macro, line 24) `#define SYSCALL_CPU_SC_RET_OFF`
+  - `SYSCALL_CPU_SC_TMP_OFF` (macro, line 25) `#define SYSCALL_CPU_SC_TMP_OFF`
+  - `SYSCALL_FRAME_WORDS` (macro, line 29) `#define SYSCALL_FRAME_WORDS`
+- Imported by: `arch/x86/syscall_entry.S`, `kernel.c`
 
 ## headers/syscalls_proc.h
 - Doc: process-management syscall handlers shared with the
@@ -20,12 +280,17 @@ Previous: [KB_headers_p4.md](KB_headers_p4.md)
   - `sys_linux_exit` (function, line 22) `long sys_linux_exit(long a1, long a2, long a3, long a4, long a5, long a6);`
   - `sys_linux_wait4` (function, line 23) `long sys_linux_wait4(long a1, long a2, long a3, long a4, long a5, long a6);`
   - `sys_linux_kill` (function, line 24) `long sys_linux_kill(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `linux_signal_fatal` (function, line 31) `int linux_signal_fatal(long sig);`
-  - `do_proc_exit` (function, line 34) `long do_proc_exit(long code);`
+  - `sys_linux_setpgid` (function, line 25) `long sys_linux_setpgid(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_linux_getpgrp` (function, line 26) `long sys_linux_getpgrp(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_linux_getpgid` (function, line 27) `long sys_linux_getpgid(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_linux_setsid` (function, line 28) `long sys_linux_setsid(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_linux_getsid` (function, line 29) `long sys_linux_getsid(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `linux_signal_fatal` (function, line 36) `int linux_signal_fatal(long sig);`
+  - `do_proc_exit` (function, line 39) `long do_proc_exit(long code);`
   - `SYSCALLS_PROC_H` (macro, line 2) `#define SYSCALLS_PROC_H`
-  - `LINUX_SIGNAL_MAX` (macro, line 28) `#define LINUX_SIGNAL_MAX`
-  - `LINUX_SIGNAL_EXIT_BASE` (macro, line 29) `#define LINUX_SIGNAL_EXIT_BASE`
-  - `LINUX_EXIT_STATUS_MASK` (macro, line 30) `#define LINUX_EXIT_STATUS_MASK`
+  - `LINUX_SIGNAL_MAX` (macro, line 33) `#define LINUX_SIGNAL_MAX`
+  - `LINUX_SIGNAL_EXIT_BASE` (macro, line 34) `#define LINUX_SIGNAL_EXIT_BASE`
+  - `LINUX_EXIT_STATUS_MASK` (macro, line 35) `#define LINUX_EXIT_STATUS_MASK`
 - Imported by: `kernel/proc_sec.c`, `kernel/syscalls.c`, `kernel/syscalls_proc.c`
 
 ## headers/tick.h
@@ -207,283 +472,6 @@ Previous: [KB_headers_p4.md](KB_headers_p4.md)
 - Layer: utility
 - Language: h
 - Imported by: `net/tls.c`
-
-## headers/vga_fb.h
-- Doc: Framebuffer geometry.
-- Layer: utility
-- Language: h
-- Symbols:
-  - `mouse_state_t` (struct, line 159)
-  - `fb_bytes_per_pixel` (function, line 30) `int fb_bytes_per_pixel(void);`
-  - `vga_fb_read_rgb` (function, line 34) `unsigned long vga_fb_read_rgb(int x, int y);`
-  - `vga_fb_set_gfx_palette` (function, line 38) `void vga_fb_set_gfx_palette(const unsigned char *pal);`
-  - `vga_fb_boot_config` (function, line 40) `void vga_fb_boot_config(void);`
-  - `SYS_DOOM_FRAME` (function, line 44) `* and calls SYS_DOOM_FRAME (211) to have the kernel composite it onto the * desktop at its native resolution, so the...`
-  - `SYS_NK_FRAME` (function, line 63) `* SYS_NK_FRAME (220);`
-  - `vga_fb_blit_nk_window` (function, line 75) `void vga_fb_blit_nk_window(void);`
-  - `vga_fb_blit_nk_rgb_window` (function, line 76) `void vga_fb_blit_nk_rgb_window(void);`
-  - `below` (function, line 99) `* file below (800x600 RGB PNG on the ramdisk, produced by * tools/gen_desktop_pngs.py) is decoded once per boot via...`
-  - `vga_fb_init` (function, line 177) `void vga_fb_init(void);`
-  - `vga_fb_term_ring_init` (function, line 182) `void vga_fb_term_ring_init(void);`
-  - `vga_fb_term_feed` (function, line 183) `void vga_fb_term_feed(const char *line, int len);`
-  - `vga_fb_history_page` (function, line 184) `void vga_fb_history_page(int dir);`
-  - `vga_fb_clear` (function, line 185) `void vga_fb_clear(void);`
-  - `vga_fb_pixel` (function, line 186) `void vga_fb_pixel(int x, int y, uint8_t color);`
-  - `vga_fb_rect` (function, line 187) `void vga_fb_rect(int x, int y, int w, int h, uint8_t color);`
-  - `vga_fb_pixel_rgb` (function, line 189) `void vga_fb_pixel_rgb(int x, int y, uint8_t r, uint8_t g, uint8_t b);`
-  - `vga_fb_rect_rgb` (function, line 190) `void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b);`
-  - `vga_fb_char` (function, line 191) `void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg);`
-  - `vga_fb_str` (function, line 192) `void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg);`
-  - `vga_fb_putc_term` (function, line 193) `void vga_fb_putc_term(char c);`
-  - `vga_fb_puts_term` (function, line 194) `void vga_fb_puts_term(const char *s);`
-  - `term_clear` (function, line 195) `void term_clear(void);`
-  - `vga_fb_text_cursor` (function, line 196) `void vga_fb_text_cursor(int col);`
-  - `vga_fb_hide_text_cursor` (function, line 197) `void vga_fb_hide_text_cursor(void);`
-  - `fb_read_packed` (function, line 200) `unsigned long fb_read_packed(int x, int y);`
-  - `fb_write_packed` (function, line 201) `void fb_write_packed(int x, int y, unsigned long rgb);`
-  - `vga_fb_draw_desktop` (function, line 202) `void vga_fb_draw_desktop(void);`
-  - `vga_fb_toggle_fullscreen` (function, line 203) `void vga_fb_toggle_fullscreen(void);`
-  - `vga_fb_move_terminal` (function, line 204) `void vga_fb_move_terminal(int dx, int dy);`
-  - `vga_fb_snap_window` (function, line 205) `void vga_fb_snap_window(int zone);`
-  - `vga_fb_resize` (function, line 206) `void vga_fb_resize(int dcols, int drows);`
-  - `vga_fb_reset_default` (function, line 207) `void vga_fb_reset_default(void);`
-  - `vga_fb_toggle_minimize` (function, line 208) `void vga_fb_toggle_minimize(void);`
-  - `vga_fb_is_minimized` (function, line 209) `int vga_fb_is_minimized(void);`
-  - `vga_fb_is_fullscreen` (function, line 210) `int vga_fb_is_fullscreen(void);`
-  - `vga_fb_gfx_set_fullscreen` (function, line 218) `int vga_fb_gfx_set_fullscreen(int on);`
-  - `vga_fb_gfx_set_hidden` (function, line 219) `int vga_fb_gfx_set_hidden(int hide);`
-  - `vga_fb_gfx_view_name` (function, line 220) `const char *vga_fb_gfx_view_name(void);`
-  - `vga_fb_gfx_origin` (function, line 221) `void vga_fb_gfx_origin(int *x, int *y);`
-  - `vga_fb_gfx_map_mouse` (function, line 222) `void vga_fb_gfx_map_mouse(int *x, int *y);`
-  - `fb_write_row_packed` (function, line 224) `void fb_write_row_packed(int x, int y, const unsigned int *src, int n);`
-  - `fb_read_row_packed` (function, line 225) `void fb_read_row_packed(int x, int y, unsigned int *dst, int n);`
-  - `vga_fb_close_active` (function, line 226) `int vga_fb_close_active(void);`
-  - `vga_fb_focus_next` (function, line 230) `void vga_fb_focus_next(void);`
-  - `vga_fb_focus_id` (function, line 231) `int vga_fb_focus_id(int id);`
-  - `vga_fb_focus_get` (function, line 232) `int vga_fb_focus_get(void);`
-  - `vga_fb_focus_event` (function, line 235) `const wm_notify_event_t *vga_fb_focus_event(void);`
-  - `vga_fb_focus_report` (function, line 236) `void vga_fb_focus_report(int before, int source);`
-  - `vga_fb_theme_name` (function, line 237) `int vga_fb_theme_name(char *dst, int cap);`
-  - `vga_fb_ps2_owner` (function, line 243) `int vga_fb_ps2_owner(int pid);`
-  - `vga_fb_nterms_get` (function, line 244) `int vga_fb_nterms_get(void);`
-  - `vga_fb_term_split` (function, line 245) `int vga_fb_term_split(void);`
-  - `vga_fb_term_close_focused` (function, line 246) `int vga_fb_term_close_focused(void);`
-  - `vga_fb_tile_all` (function, line 247) `void vga_fb_tile_all(void);`
-  - `vga_fb_layout_set` (function, line 248) `int vga_fb_layout_set(int mode);`
-  - `vga_fb_layout_cycle` (function, line 249) `void vga_fb_layout_cycle(void);`
-  - `vga_fb_layout_get` (function, line 250) `int vga_fb_layout_get(void);`
-  - `vga_fb_layout_name` (function, line 251) `const char *vga_fb_layout_name(void);`
-  - `vga_fb_list_windows` (function, line 252) `void vga_fb_list_windows(void);`
-  - `wm_close_pending` (function, line 253) `int wm_close_pending(void);`
-  - `wm_clear_close` (function, line 254) `void wm_clear_close(void);`
-  - `wm_gfx_mode_active` (function, line 255) `int wm_gfx_mode_active(void);`
-  - `vga_fb_mouse_tick` (function, line 256) `void vga_fb_mouse_tick(void);`
-  - `vga_fb_wait_tick` (function, line 260) `void vga_fb_wait_tick(void);`
-  - `vga_fb_mouse_init` (function, line 261) `void vga_fb_mouse_init(void);`
-  - `dock_bounce_counts` (function, line 264) `void dock_bounce_counts(unsigned long *kicks, unsigned long *paints);`
-  - `dock_click_count` (function, line 265) `void dock_click_count(unsigned long *edges);`
-  - `dock_pending_active` (function, line 266) `int dock_pending_active(void);`
-  - `dock_mag_counts` (function, line 269) `void dock_mag_counts(int *level, unsigned long *paints);`
-  - `chrome_blur_counts` (function, line 272) `void chrome_blur_counts(int *active, unsigned long *panels);`
-  - `pixels` (function, line 276) `* are heap buffers of packed pixels (fb_read_packed order), 0 on OOM or a * degenerate rect. A disabled effect or a...`
-  - `vga_fx_enabled` (function, line 280) `int vga_fx_enabled(void);`
-  - `vga_fx_snap_rect` (function, line 281) `unsigned int *vga_fx_snap_rect(int x, int y, int w, int h);`
-  - `vga_fx_restore_rect` (function, line 282) `void vga_fx_restore_rect(int x, int y, int w, int h, const unsigned int *buf);`
-  - `vga_fx_free` (function, line 283) `void vga_fx_free(unsigned int *buf);`
-  - `vga_fx_melt_rect` (function, line 284) `void vga_fx_melt_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb);`
-  - `vga_fx_melt_from_black` (function, line 286) `void vga_fx_melt_from_black(int x, int y, int w, int h, const unsigned int *newb);`
-  - `vga_fx_burn_rect` (function, line 287) `void vga_fx_burn_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb, int stride);`
-  - `vga_fx_genie_rect` (function, line 289) `void vga_fx_genie_rect(int wx, int wy, int ww, int wh, int tx, int ty, const unsigned int *bgb, const unsigned int...`
-  - `vga_fb_set_gfx_mode` (function, line 303) `void vga_fb_set_gfx_mode(int on);`
-  - `fb_width` (variable, line 23) `extern int fb_width;`
-  - `fb_height` (variable, line 24) `extern int fb_height;`
-  - `fb_pitch` (variable, line 25) `extern int fb_pitch;`
-  - `fb_bpp` (variable, line 26) `extern int fb_bpp;`
-  - `fb_phys_base` (variable, line 27) `extern unsigned long fb_phys_base;`
-  - `gfx_win_title` (variable, line 50) `extern const char *gfx_win_title;`
-  - `gfx_frames_composited` (variable, line 59) `extern unsigned long gfx_frames_composited;`
-  - `nk_win_y` (variable, line 79) `extern int nk_win_x, nk_win_y;`
-  - `term_rows` (variable, line 156) `extern int term_x, term_y, term_cols, term_rows;`
-  - `mouse_state` (variable, line 167) `extern mouse_state_t mouse_state;`
-  - `fx_melts_completed` (variable, line 294) `extern unsigned long fx_melts_completed;`
-  - `fx_burns_completed` (variable, line 295) `extern unsigned long fx_burns_completed;`
-  - `fx_genies_completed` (variable, line 296) `extern unsigned long fx_genies_completed;`
-  - `vga_fb_active` (variable, line 305) `extern int vga_fb_active;`
-  - `VGA_FB_H` (macro, line 2) `#define VGA_FB_H`
-  - `FB_ADDR` (macro, line 22) `#define FB_ADDR`
-  - `DOOM_W` (macro, line 46) `#define DOOM_W`
-  - `DOOM_H` (macro, line 47) `#define DOOM_H`
-  - `DOOM_BACKBUF_ADDR` (macro, line 48) `#define DOOM_BACKBUF_ADDR`
-  - `GFX_TITLE_DEFAULT` (macro, line 52) `#define GFX_TITLE_DEFAULT`
-  - `NK_W` (macro, line 67) `#define NK_W`
-  - `NK_H` (macro, line 68) `#define NK_H`
-  - `NK_BACKBUF_ADDR` (macro, line 69) `#define NK_BACKBUF_ADDR`
-  - `NK_RGB_ADDR` (macro, line 73) `#define NK_RGB_ADDR`
-  - `NK_RGB_BYTES` (macro, line 74) `#define NK_RGB_BYTES`
-  - `COL_BLACK` (macro, line 82) `#define COL_BLACK`
-  - `COL_BG` (macro, line 83) `#define COL_BG`
-  - `COL_TASKBAR` (macro, line 84) `#define COL_TASKBAR`
-  - `COL_TASKBAR_TXT` (macro, line 85) `#define COL_TASKBAR_TXT`
-  - `COL_TITLEBAR` (macro, line 86) `#define COL_TITLEBAR`
-  - `COL_TITLE_TXT` (macro, line 87) `#define COL_TITLE_TXT`
-  - `COL_TERMINAL` (macro, line 88) `#define COL_TERMINAL`
-  - `COL_TERM_TXT` (macro, line 89) `#define COL_TERM_TXT`
-  - `COL_TERM_CUR` (macro, line 90) `#define COL_TERM_CUR`
-  - `COL_BORDER` (macro, line 91) `#define COL_BORDER`
-  - `COL_WHITE` (macro, line 92) `#define COL_WHITE`
-  - `COL_SHADOW` (macro, line 93) `#define COL_SHADOW`
-  - `COL_HIGHLIGHT` (macro, line 94) `#define COL_HIGHLIGHT`
-  - `COL_SCROLLBAR` (macro, line 95) `#define COL_SCROLLBAR`
-  - `COL_SCROLL_THUMB` (macro, line 96) `#define COL_SCROLL_THUMB`
-  - `WALLPAPER_PATH` (macro, line 103) `#define WALLPAPER_PATH`
-  - `WALL_PAL_BASE` (macro, line 104) `#define WALL_PAL_BASE`
-  - `WALL_PAL_SIZE` (macro, line 105) `#define WALL_PAL_SIZE`
-  - `FONT_W` (macro, line 107) `#define FONT_W`
-  - `FONT_H` (macro, line 108) `#define FONT_H`
-  - `TERM_MAX_COLS` (macro, line 113) `#define TERM_MAX_COLS`
-  - `TERM_MAX_ROWS` (macro, line 114) `#define TERM_MAX_ROWS`
-  - `TASKBAR_H` (macro, line 117) `#define TASKBAR_H`
-  - `TASKBAR_PAD` (macro, line 118) `#define TASKBAR_PAD`
-  - `TASKBAR_CLOCK_CH` (macro, line 119) `#define TASKBAR_CLOCK_CH`
-  - `TASKBAR_VOL_CH` (macro, line 120) `#define TASKBAR_VOL_CH`
-  - `TASKBAR_VOL_STEP` (macro, line 121) `#define TASKBAR_VOL_STEP`
-  - `TASKBAR_ICON_W` (macro, line 122) `#define TASKBAR_ICON_W`
-  - `TASKBAR_BTN_W` (macro, line 123) `#define TASKBAR_BTN_W`
-  - `TASKBAR_KBD_CH` (macro, line 125) `#define TASKBAR_KBD_CH`
-  - `TASKBAR_KBD_W` (macro, line 126) `#define TASKBAR_KBD_W`
-  - `TASKBAR_THEME_CH` (macro, line 128) `#define TASKBAR_THEME_CH`
-  - `TASKBAR_THEME_W` (macro, line 129) `#define TASKBAR_THEME_W`
-  - `TILING_LEFT` (macro, line 132) `#define TILING_LEFT`
-  - `TILING_RIGHT` (macro, line 133) `#define TILING_RIGHT`
-  - `TILING_TOP` (macro, line 134) `#define TILING_TOP`
-  - `TILING_BOTTOM` (macro, line 135) `#define TILING_BOTTOM`
-  - `TILING_TOP_LEFT` (macro, line 136) `#define TILING_TOP_LEFT`
-  - `TILING_TOP_RIGHT` (macro, line 137) `#define TILING_TOP_RIGHT`
-  - `TILING_BOTTOM_LEFT` (macro, line 138) `#define TILING_BOTTOM_LEFT`
-  - `TILING_BOTTOM_RIGHT` (macro, line 139) `#define TILING_BOTTOM_RIGHT`
-  - `SCROLLBAR_W` (macro, line 142) `#define SCROLLBAR_W`
-  - `SCROLLBAR_PAD` (macro, line 143) `#define SCROLLBAR_PAD`
-  - `WM_BTN_W` (macro, line 148) `#define WM_BTN_W`
-  - `WM_BTN_H` (macro, line 149) `#define WM_BTN_H`
-  - `WM_BTN_PAD` (macro, line 150) `#define WM_BTN_PAD`
-  - `WM_BTN_MIN` (macro, line 151) `#define WM_BTN_MIN`
-  - `WM_BTN_MAX` (macro, line 152) `#define WM_BTN_MAX`
-  - `WM_BTN_CLOSE` (macro, line 153) `#define WM_BTN_CLOSE`
-  - `SB_MAX_LINES` (macro, line 173) `#define SB_MAX_LINES`
-  - `SB_LINE_MAX` (macro, line 174) `#define SB_LINE_MAX`
-  - `WM_FOCUS_GFX` (macro, line 229) `#define WM_FOCUS_GFX`
-- Depends on: `headers/wm_notify.h`, `progs/minios_abi.h`
-- Imported by: `drivers/kbd.c`, `drivers/usbhid.c`, `kernel.c`, `kernel/console.c`, `kernel/console_in.c`, `kernel/exec.c`, `kernel/loader.c`, `kernel/minifetch.c`, `kernel/mm/cow.c`, `kernel/mm/paging.c`, `kernel/panic.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `kernel/vga_cursor.c`, `kernel/vga_fb.c`, `kernel/vga_fx.c`, `progs/src/freedom_wl.c`
-
-## headers/vga_fx.h
-- Doc: Docstring: DOOM-melt desktop effect contract for MiniOS.
-- Layer: utility
-- Language: h
-- Symbols:
-  - `vga_fx_config_t` (struct, line 16)
-  - `vga_fx_motion_t` (struct, line 155)
-  - `vga_fx_rand` (function, line 30) `static inline unsigned long vga_fx_rand(unsigned long *s)`
-  - `vga_fx_init_cols` (function, line 47) `static inline int vga_fx_init_cols(const vga_fx_config_t *cfg, int *cols, int w)`
-  - `vga_fx_advance` (function, line 71) `static inline int vga_fx_advance(const vga_fx_config_t *cfg, int *cols, int w, int h)`
-  - `vga_fx_front` (function, line 97) `static inline int vga_fx_front(int col_y, int h)`
-  - `vga_fx_clamp_rect` (function, line 109) `static inline int vga_fx_clamp_rect(int *x, int *y, int *w, int *h, int fb_w, int fb_h)`
-  - `vga_fx_smooth` (function, line 177) `static inline int vga_fx_smooth(int q)`
-  - `vga_fx_hash2` (function, line 191) `static inline unsigned long vga_fx_hash2(int x, int y, unsigned long seed)`
-  - `vga_fx_noise` (function, line 204) `static inline int vga_fx_noise(int x, int y, int cell, unsigned long seed)`
-  - `vga_fx_burn_span` (function, line 230) `static inline int vga_fx_burn_span(const vga_fx_motion_t *cfg)`
-  - `vga_fx_burn_threshold` (function, line 241) `static inline int vga_fx_burn_threshold(const vga_fx_motion_t *cfg, int lx, int ly, int w, int h)`
-  - `vga_fx_burn_pixel` (function, line 260) `static inline int vga_fx_burn_pixel(const vga_fx_motion_t *cfg, int thr, int prog, int *heat)`
-  - `vga_fx_fire_color` (function, line 289) `static inline unsigned int vga_fx_fire_color(int heat)`
-  - `vga_fx_mix` (function, line 319) `static inline unsigned int vga_fx_mix(unsigned int a, unsigned int b, int alpha)`
-  - `vga_fx_burn_compose` (function, line 340) `static inline unsigned int vga_fx_burn_compose(unsigned int base, int heat)`
-  - `longer` (function, line 353) `* longer (the lag), every row follows the same smoothstep toward the
- * target and narrows to gen...`
-  - `VGA_FX_H` (macro, line 13) `#define VGA_FX_H`
-  - `VGA_FX_CONFIG_DEFAULT` (macro, line 24) `#define VGA_FX_CONFIG_DEFAULT`
-  - `VGA_FX_COLS_MAX` (macro, line 27) `#define VGA_FX_COLS_MAX`
-  - `VGA_FX_PROG_ONE` (macro, line 136) `#define VGA_FX_PROG_ONE`
-  - `VGA_FX_FRAME_MS` (macro, line 140) `#define VGA_FX_FRAME_MS`
-  - `VGA_FX_HEAT_STEP` (macro, line 143) `#define VGA_FX_HEAT_STEP`
-  - `VGA_FX_HEAT_MAX` (macro, line 146) `#define VGA_FX_HEAT_MAX`
-  - `VGA_FX_MOTION_DEFAULT` (macro, line 173) `#define VGA_FX_MOTION_DEFAULT`
-- Imported by: `kernel/vga_fb.c`, `kernel/vga_fx.c`, `tests/test_fx.c`
-
-## headers/vma.h
-- Doc: vma_ctx_t: Per-process VMA context (multitask foundation): every non-CLONE_VM process owns its...
-- Layer: utility
-- Language: h
-- Symbols:
-  - `vma_node` (struct, line 21)
-  - `vma_ctx_t` (struct, line 44)
-  - `vma_view_t` (struct, line 76)
-  - `base` (type_alias, line 20) `typedef struct vma_node { unsigned long base;`
-  - `vma_tree_init` (function, line 64) `void vma_tree_init(void);`
-  - `vma_tree_insert` (function, line 65) `vma_node_t *vma_tree_insert(vma_node_t **root, unsigned long base, unsigned long len);`
-  - `vma_tree_find` (function, line 66) `vma_node_t *vma_tree_find(vma_node_t *root, unsigned long base);`
-  - `vma_tree_find_containing` (function, line 67) `vma_node_t *vma_tree_find_containing(vma_node_t *root, unsigned long va);`
-  - `vma_tree_delete` (function, line 68) `int vma_tree_delete(vma_node_t **root, unsigned long base);`
-  - `vma_ctx_init` (function, line 69) `void vma_ctx_init(vma_ctx_t *c, vma_node_t *pool);`
-  - `vma_ctx_bind` (function, line 70) `void vma_ctx_bind(vma_ctx_t *c);`
-  - `vma_ctx_save` (function, line 71) `void vma_ctx_save(vma_ctx_t *c);`
-  - `vma_view_save` (function, line 86) `void vma_view_save(vma_view_t *v);`
-  - `vma_view_load` (function, line 87) `void vma_view_load(const vma_view_t *v);`
-  - `vma_ctx_alloc` (function, line 90) `vma_ctx_t *vma_ctx_alloc(void);`
-  - `vma_ctx_free` (function, line 91) `void vma_ctx_free(vma_ctx_t *c);`
-  - `VMA_NIL` (variable, line 55) `extern vma_node_t *VMA_NIL;`
-  - `vma_live_root` (variable, line 56) `extern vma_node_t *vma_live_root;`
-  - `vma_free_root` (variable, line 57) `extern vma_node_t *vma_free_root;`
-  - `vma_pool` (variable, line 58) `extern vma_node_t vma_pool[VMA_MAX];`
-  - `vma_pool_n` (variable, line 59) `extern int vma_pool_n;`
-  - `vma_spare` (variable, line 60) `extern vma_node_t *vma_spare;`
-  - `vma_pool_ptr` (variable, line 61) `extern vma_node_t *vma_pool_ptr;`
-  - `vma_legacy` (variable, line 62) `extern vma_ctx_t vma_legacy;`
-  - `VMA_H` (macro, line 2) `#define VMA_H`
-  - `VMA_MAX` (macro, line 31) `#define VMA_MAX`
-- Imported by: `headers/kernel.h`, `headers/sched.h`, `headers/spawn.h`, `kernel/spawn.c`, `tests/test_fault.c`, `tests/test_vma.c`, `tests/test_vma_bench.c`, `vma.c`
-
-## headers/wm_blur.h
-- Doc: Docstring: Frosted-glass box blur for the MiniOS desktop.
-- Layer: utility
-- Language: h
-- Symbols:
-  - `wm_blur_config_t` (struct, line 39)
-  - `wm_blur_config_valid` (function, line 50) `static inline int wm_blur_config_valid(const wm_blur_config_t *cfg)`
-  - `wm_blur_line_len` (function, line 58) `static inline unsigned long wm_blur_line_len(int w, int h)`
-  - `wm_blur_recip` (function, line 68) `static inline unsigned long wm_blur_recip(int win)`
-  - `wm_blur_edge` (function, line 84) `static inline int wm_blur_edge(int i, int n)`
-  - `wm_blur_line` (function, line 93) `static inline void wm_blur_line(unsigned int *px, long stride, int n, int radius,
-               ...`
-  - `WM_BLUR_H` (macro, line 21) `#define WM_BLUR_H`
-  - `WM_BLUR_RADIUS_MAX` (macro, line 25) `#define WM_BLUR_RADIUS_MAX`
-  - `WM_BLUR_PASSES_MAX` (macro, line 28) `#define WM_BLUR_PASSES_MAX`
-  - `WM_BLUR_RECIP_SHIFT` (macro, line 33) `#define WM_BLUR_RECIP_SHIFT`
-  - `WM_BLUR_CHANNEL_MASK` (macro, line 36) `#define WM_BLUR_CHANNEL_MASK`
-  - `WM_BLUR_CONFIG_DEFAULT` (macro, line 47) `#define WM_BLUR_CONFIG_DEFAULT`
-- Imported by: `kernel/vga_fb.c`, `tests/test_blur.c`
-
-## headers/wm_chrome.h
-- Doc: Docstring: Window chrome pixel math for the MiniOS desktop.
-- Layer: utility
-- Language: h
-- Symbols:
-  - `wm_chrome_config_t` (struct, line 18)
-  - `wm_chrome_isqrt` (function, line 41) `static inline unsigned long wm_chrome_isqrt(unsigned long v)`
-  - `wm_chrome_clamp` (function, line 61) `static inline int wm_chrome_clamp(int v)`
-  - `wm_chrome_blend_channel` (function, line 67) `static inline int wm_chrome_blend_channel(int dst, int src, int alpha)`
-  - `wm_chrome_blend` (function, line 76) `static inline unsigned long wm_chrome_blend(unsigned long dst, unsigned long src, int alpha)`
-  - `wm_chrome_shift` (function, line 85) `static inline unsigned long wm_chrome_shift(unsigned long px, int delta)`
-  - `wm_chrome_gradient` (function, line 95) `static inline unsigned long wm_chrome_gradient(unsigned long base, int row, int span,
-           ...`
-  - `wm_chrome_shadow_alpha` (function, line 110) `static inline int wm_chrome_shadow_alpha(const wm_chrome_config_t *cfg, int px, int py,
-         ...`
-  - `wm_chrome_corner_coverage` (function, line 141) `static inline int wm_chrome_corner_coverage(int radius, int x, int y)`
-  - `wm_chrome_disc_coverage` (function, line 162) `static inline int wm_chrome_disc_coverage(int radius, int x, int y)`
-  - `by` (function, line 107) `* The shadow is the window rect shifted by (dx,dy);`
-  - `WM_CHROME_H` (macro, line 12) `#define WM_CHROME_H`
-  - `WM_CHROME_ALPHA_OPAQUE` (macro, line 15) `#define WM_CHROME_ALPHA_OPAQUE`
-  - `WM_CHROME_CONFIG_DEFAULT` (macro, line 35) `#define WM_CHROME_CONFIG_DEFAULT`
-  - `WM_CHROME_RADIUS_MAX` (macro, line 38) `#define WM_CHROME_RADIUS_MAX`
-- Imported by: `kernel/vga_fb.c`, `tests/test_chrome.c`
 
 
 Next: [KB_headers_p6.md](KB_headers_p6.md)

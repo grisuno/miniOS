@@ -1,5 +1,93 @@
-# API (page 15 of 21)
+# API (page 15 of 22)
 Previous: [API_p14.md](API_p14.md)
+
+## progs/doomgeneric/p_pspr.c
+Depends on: `progs/doomgeneric/d_event.h`, `progs/doomgeneric/deh_misc.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/p_pspr.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`
+- `P_SetPsprite` (function) `progs/doomgeneric/p_pspr.c:50` `void
+P_SetPsprite
+( player_t*	player,
+  int		position,
+  statenum_t	stnum )`
+- `P_CalcSwing` (function) `progs/doomgeneric/p_pspr.c:103` `void P_CalcSwing (player_t*	player)`
+- `P_BringUpWeapon` (function) `progs/doomgeneric/p_pspr.c:129` `void P_BringUpWeapon (player_t* player)` -- P_BringUpWeapon Starts bringing the pending weapon up from the bottom of the screen.
+- `P_CheckAmmo` (function) `progs/doomgeneric/p_pspr.c:152` `boolean P_CheckAmmo (player_t* player)` -- P_CheckAmmo Returns true if there is enough ammo to shoot.
+- `P_FireWeapon` (function) `progs/doomgeneric/p_pspr.c:237` `void P_FireWeapon (player_t* player)` -- P_FireWeapon.
+- `P_DropWeapon` (function) `progs/doomgeneric/p_pspr.c:256` `void P_DropWeapon (player_t* player)` -- P_DropWeapon Player died, so put the weapon away.
+- `A_WeaponReady` (function) `progs/doomgeneric/p_pspr.c:273` `void
+A_WeaponReady
+( player_t*	player,
+  pspdef_t*	psp )`
+- `A_ReFire` (function) `progs/doomgeneric/p_pspr.c:334` `void A_ReFire
+( player_t*	player,
+  pspdef_t*	psp )` -- A_ReFire The player can re-fire the weapon without lowering it entirely.
+- `A_CheckReload` (function) `progs/doomgeneric/p_pspr.c:357` `void
+A_CheckReload
+( player_t*	player,
+  pspdef_t*	psp )`
+- `A_Lower` (function) `progs/doomgeneric/p_pspr.c:376` `void
+A_Lower
+( player_t*	player,
+  pspdef_t*	psp )`
+- `A_Raise` (function) `progs/doomgeneric/p_pspr.c:414` `void
+A_Raise
+( player_t*	player,
+  pspdef_t*	psp )`
+- `A_GunFlash` (function) `progs/doomgeneric/p_pspr.c:440` `void
+A_GunFlash
+( player_t*	player,
+  pspdef_t*	psp )`
+- `A_Punch` (function) `progs/doomgeneric/p_pspr.c:459` `void
+A_Punch
+( player_t*	player,
+  pspdef_t*	psp )`
+- `A_Saw` (function) `progs/doomgeneric/p_pspr.c:493` `void
+A_Saw
+( player_t*	player,
+  pspdef_t*	psp )`
+- `DecreaseAmmo` (function) `progs/doomgeneric/p_pspr.c:542` `static void DecreaseAmmo(player_t *player, int ammonum, int amount)`
+- `A_FireMissile` (function) `progs/doomgeneric/p_pspr.c:559` `void
+A_FireMissile
+( player_t*	player,
+  pspdef_t*	psp )`
+- `A_FireBFG` (function) `progs/doomgeneric/p_pspr.c:572` `void
+A_FireBFG
+( player_t*	player,
+  pspdef_t*	psp )`
+- `A_FirePlasma` (function) `progs/doomgeneric/p_pspr.c:587` `void
+A_FirePlasma
+( player_t*	player,
+  pspdef_t*	psp )`
+- `P_BulletSlope` (function) `progs/doomgeneric/p_pspr.c:610` `void P_BulletSlope (mobj_t*	mo)`
+- `P_GunShot` (function) `progs/doomgeneric/p_pspr.c:635` `void
+P_GunShot
+( mobj_t*	mo,
+  boolean	accurate )`
+- `A_FirePistol` (function) `progs/doomgeneric/p_pspr.c:656` `void
+A_FirePistol
+( player_t*	player,
+  pspdef_t*	psp )`
+- `A_FireShotgun` (function) `progs/doomgeneric/p_pspr.c:678` `void
+A_FireShotgun
+( player_t*	player,
+  pspdef_t*	psp )`
+- `A_FireShotgun2` (function) `progs/doomgeneric/p_pspr.c:705` `void
+A_FireShotgun2
+( player_t*	player,
+  pspdef_t*	psp )`
+- `A_FireCGun` (function) `progs/doomgeneric/p_pspr.c:742` `void
+A_FireCGun
+( player_t*	player,
+  pspdef_t*	psp )`
+- `A_Light0` (function) `progs/doomgeneric/p_pspr.c:770` `void A_Light0 (player_t *player, pspdef_t *psp)`
+- `A_Light1` (function) `progs/doomgeneric/p_pspr.c:775` `void A_Light1 (player_t *player, pspdef_t *psp)`
+- `A_Light2` (function) `progs/doomgeneric/p_pspr.c:780` `void A_Light2 (player_t *player, pspdef_t *psp)`
+- `A_BFGSpray` (function) `progs/doomgeneric/p_pspr.c:790` `void A_BFGSpray (mobj_t* mo)` -- A_BFGSpray Spawn a BFG explosion on every monster in view
+- `A_BFGsound` (function) `progs/doomgeneric/p_pspr.c:827` `void
+A_BFGsound
+( player_t*	player,
+  pspdef_t*	psp )`
+- `P_SetupPsprites` (function) `progs/doomgeneric/p_pspr.c:840` `void P_SetupPsprites (player_t* player)` -- P_SetupPsprites Called at start of level for each player.
+- `P_MovePsprites` (function) `progs/doomgeneric/p_pspr.c:860` `void P_MovePsprites (player_t* player)` -- P_MovePsprites Called every tic by player thinking routine.
 
 ## progs/doomgeneric/p_saveg.c
 Depends on: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/p_saveg.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/z_zone.h`
@@ -397,100 +485,6 @@ Depends on: `progs/doomgeneric/m_fixed.h`, `progs/doomgeneric/r_data.h`, `progs/
 ## progs/doomgeneric/r_sky.h
 Imported by: `progs/doomgeneric/g_game.c`, `progs/doomgeneric/r_data.c`, `progs/doomgeneric/r_main.c`, `progs/doomgeneric/r_plane.c`, `progs/doomgeneric/r_segs.c`, `progs/doomgeneric/r_sky.c`
 - `R_InitSkyMap` (function) `progs/doomgeneric/r_sky.h:35` `void R_InitSkyMap (void);` -- Called whenever the view size changes.
-
-## progs/doomgeneric/r_things.c
-Depends on: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
-- `R_InstallSpriteLump` (function) `progs/doomgeneric/r_things.c:100` `void
-R_InstallSpriteLump
-( int		lump,
-  unsigned	frame,
-  unsigned	rotation,
-  boolean	flipped )`
-- `R_InitSpriteDefs` (function) `progs/doomgeneric/r_things.c:171` `void R_InitSpriteDefs (char** namelist)` -- R_InitSpriteDefs Pass a null terminated list of sprite names (4 chars exactly) to be used.
-- `R_InitSprites` (function) `progs/doomgeneric/r_things.c:291` `void R_InitSprites (char** namelist)` -- R_InitSprites Called at program start.
-- `R_ClearSprites` (function) `progs/doomgeneric/r_things.c:309` `void R_ClearSprites (void)` -- R_ClearSprites Called at frame start.
-- `R_NewVisSprite` (function) `progs/doomgeneric/r_things.c:320` `vissprite_t* R_NewVisSprite (void)`
-- `R_DrawMaskedColumn` (function) `progs/doomgeneric/r_things.c:343` `void R_DrawMaskedColumn (column_t* column)`
-- `R_DrawVisSprite` (function) `progs/doomgeneric/r_things.c:389` `void
-R_DrawVisSprite
-( vissprite_t*		vis,
-  int			x1,
-  int			x2 )`
-- `R_ProjectSprite` (function) `progs/doomgeneric/r_things.c:444` `void R_ProjectSprite (mobj_t* thing)` -- R_ProjectSprite Generates a vissprite for a thing if it might be visible.
-- `R_AddSprites` (function) `progs/doomgeneric/r_things.c:605` `void R_AddSprites (sector_t* sec)` -- R_AddSprites During BSP traversal, this adds sprites by sector.
-- `R_DrawPSprite` (function) `progs/doomgeneric/r_things.c:638` `void R_DrawPSprite (pspdef_t* psp)` -- R_DrawPSprite
-- `R_DrawPlayerSprites` (function) `progs/doomgeneric/r_things.c:738` `void R_DrawPlayerSprites (void)` -- R_DrawPlayerSprites
-- `R_SortVisSprites` (function) `progs/doomgeneric/r_things.c:779` `void R_SortVisSprites (void)`
-- `R_DrawSprite` (function) `progs/doomgeneric/r_things.c:837` `void R_DrawSprite (vissprite_t* spr)`
-- `R_DrawMasked` (function) `progs/doomgeneric/r_things.c:951` `void R_DrawMasked (void)` -- R_DrawMasked
-
-## progs/doomgeneric/r_things.h
-Imported by: `progs/doomgeneric/r_bsp.c`, `progs/doomgeneric/r_local.h`
-- `R_DrawMaskedColumn` (function) `progs/doomgeneric/r_things.h:46` `void R_DrawMaskedColumn (column_t* column);`
-- `R_SortVisSprites` (function) `progs/doomgeneric/r_things.h:49` `void R_SortVisSprites (void);`
-- `R_AddSprites` (function) `progs/doomgeneric/r_things.h:51` `void R_AddSprites (sector_t* sec);`
-- `R_AddPSprites` (function) `progs/doomgeneric/r_things.h:52` `void R_AddPSprites (void);`
-- `R_DrawSprites` (function) `progs/doomgeneric/r_things.h:53` `void R_DrawSprites (void);`
-- `R_InitSprites` (function) `progs/doomgeneric/r_things.h:54` `void R_InitSprites (char** namelist);`
-- `R_ClearSprites` (function) `progs/doomgeneric/r_things.h:55` `void R_ClearSprites (void);`
-- `R_DrawMasked` (function) `progs/doomgeneric/r_things.h:56` `void R_DrawMasked (void);`
-- `R_ClipVisSprite` (function) `progs/doomgeneric/r_things.h:59` `void R_ClipVisSprite ( vissprite_t* vis, int xl, int xh );`
-
-## progs/doomgeneric/s_sound.c
-Depends on: `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
-- `S_Init` (function) `progs/doomgeneric/s_sound.c:114` `void S_Init(int sfxVolume, int musicVolume)`
-- `S_Shutdown` (function) `progs/doomgeneric/s_sound.c:146` `void S_Shutdown(void)`
-- `S_StopChannel` (function) `progs/doomgeneric/s_sound.c:152` `static void S_StopChannel(int cnum)`
-- `S_Start` (function) `progs/doomgeneric/s_sound.c:191` `void S_Start(void)`
-- `S_StopSound` (function) `progs/doomgeneric/s_sound.c:243` `void S_StopSound(mobj_t *origin)`
-- `S_GetChannel` (function) `progs/doomgeneric/s_sound.c:262` `static int S_GetChannel(mobj_t *origin, sfxinfo_t *sfxinfo)`
-- `S_AdjustSoundParams` (function) `progs/doomgeneric/s_sound.c:323` `static int S_AdjustSoundParams(mobj_t *listener, mobj_t *source,
-                               i...`
-- `S_StartSound` (function) `progs/doomgeneric/s_sound.c:391` `void S_StartSound(void *origin_p, int sfx_id)`
-- `S_PauseSound` (function) `progs/doomgeneric/s_sound.c:482` `void S_PauseSound(void)`
-- `S_ResumeSound` (function) `progs/doomgeneric/s_sound.c:491` `void S_ResumeSound(void)`
-- `S_UpdateSounds` (function) `progs/doomgeneric/s_sound.c:504` `void S_UpdateSounds(mobj_t *listener)`
-- `S_SetMusicVolume` (function) `progs/doomgeneric/s_sound.c:571` `void S_SetMusicVolume(int volume)`
-- `S_SetSfxVolume` (function) `progs/doomgeneric/s_sound.c:582` `void S_SetSfxVolume(int volume)`
-- `S_StartMusic` (function) `progs/doomgeneric/s_sound.c:596` `void S_StartMusic(int m_id)`
-- `S_ChangeMusic` (function) `progs/doomgeneric/s_sound.c:601` `void S_ChangeMusic(int musicnum, int looping)`
-- `S_MusicPlaying` (function) `progs/doomgeneric/s_sound.c:649` `boolean S_MusicPlaying(void)`
-- `S_StopMusic` (function) `progs/doomgeneric/s_sound.c:654` `void S_StopMusic(void)`
-
-## progs/doomgeneric/s_sound.h
-Depends on: `progs/doomgeneric/p_mobj.h`, `progs/doomgeneric/sounds.h`
-Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/doomgeneric_minios.c`, `progs/doomgeneric/f_finale.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/hu_stuff.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/p_ceilng.c`, `progs/doomgeneric/p_doors.c`, `progs/doomgeneric/p_enemy.c`, `progs/doomgeneric/p_floor.c`, `progs/doomgeneric/p_inter.c`, `progs/doomgeneric/p_map.c`, `progs/doomgeneric/p_mobj.c`, `progs/doomgeneric/p_plats.c`, `progs/doomgeneric/p_pspr.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/p_switch.c`, `progs/doomgeneric/p_telept.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/wi_stuff.c`
-- `S_Init` (function) `progs/doomgeneric/s_sound.h:32` `void S_Init(int sfxVolume, int musicVolume);`
-- `S_Shutdown` (function) `progs/doomgeneric/s_sound.h:37` `void S_Shutdown(void);`
-- `S_Start` (function) `progs/doomgeneric/s_sound.h:47` `void S_Start(void);`
-- `S_StartSound` (function) `progs/doomgeneric/s_sound.h:54` `void S_StartSound(void *origin, int sound_id);`
-- `S_StopSound` (function) `progs/doomgeneric/s_sound.h:57` `void S_StopSound(mobj_t *origin);` -- Stop sound for thing at <origin>
-- `S_StartMusic` (function) `progs/doomgeneric/s_sound.h:61` `void S_StartMusic(int music_id);` -- Start music using <music_id> from sounds.h
-- `S_ChangeMusic` (function) `progs/doomgeneric/s_sound.h:65` `void S_ChangeMusic(int music_id, int looping);` -- Start music using <music_id> from sounds.h, and set whether looping
-- `S_StopMusic` (function) `progs/doomgeneric/s_sound.h:71` `void S_StopMusic(void);` -- Stops the music fer sure.
-- `S_PauseSound` (function) `progs/doomgeneric/s_sound.h:74` `void S_PauseSound(void);` -- Stop and resume music, during game PAUSE.
-- `S_ResumeSound` (function) `progs/doomgeneric/s_sound.h:75` `void S_ResumeSound(void);`
-- `S_UpdateSounds` (function) `progs/doomgeneric/s_sound.h:81` `void S_UpdateSounds(mobj_t *listener);` -- Updates music & sounds
-- `S_SetMusicVolume` (function) `progs/doomgeneric/s_sound.h:83` `void S_SetMusicVolume(int volume);`
-- `S_SetSfxVolume` (function) `progs/doomgeneric/s_sound.h:84` `void S_SetSfxVolume(int volume);`
-
-## progs/doomgeneric/sha1.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/sha1.h`
-- `SHA1_Init` (function) `progs/doomgeneric/sha1.c:40` `void SHA1_Init(sha1_context_t *hd)`
-- `Transform` (function) `progs/doomgeneric/sha1.c:55` `static void Transform(sha1_context_t *hd, byte *data)` -- Transform the message X which consists of 16 32-bit-words
-- `SHA1_Update` (function) `progs/doomgeneric/sha1.c:198` `void SHA1_Update(sha1_context_t *hd, byte *inbuf, size_t inlen)` -- Update the message digest with the contents of INBUF with length INLEN.
-- `SHA1_Final` (function) `progs/doomgeneric/sha1.c:238` `void SHA1_Final(sha1_digest_t digest, sha1_context_t *hd)`
-- `SHA1_UpdateInt32` (function) `progs/doomgeneric/sha1.c:303` `void SHA1_UpdateInt32(sha1_context_t *context, unsigned int val)`
-- `SHA1_UpdateString` (function) `progs/doomgeneric/sha1.c:315` `void SHA1_UpdateString(sha1_context_t *context, char *str)`
-
-## progs/doomgeneric/sha1.h
-Depends on: `progs/doomgeneric/doomtype.h`
-Imported by: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/net_client.h`, `progs/doomgeneric/net_defs.h`, `progs/doomgeneric/sha1.c`, `progs/doomgeneric/w_checksum.c`
-- `SHA1_Init` (function) `progs/doomgeneric/sha1.h:33` `void SHA1_Init(sha1_context_t *context);`
-- `SHA1_Update` (function) `progs/doomgeneric/sha1.h:34` `void SHA1_Update(sha1_context_t *context, byte *buf, size_t len);`
-- `SHA1_Final` (function) `progs/doomgeneric/sha1.h:35` `void SHA1_Final(sha1_digest_t digest, sha1_context_t *context);`
-- `SHA1_UpdateInt32` (function) `progs/doomgeneric/sha1.h:36` `void SHA1_UpdateInt32(sha1_context_t *context, unsigned int val);`
-- `SHA1_UpdateString` (function) `progs/doomgeneric/sha1.h:37` `void SHA1_UpdateString(sha1_context_t *context, char *str);`
 
 
 Next: [API_p16.md](API_p16.md)

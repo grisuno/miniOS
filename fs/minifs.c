@@ -6,6 +6,8 @@
 
 #include "kernel.h"
 #include "minifs.h"
+#include "perm.h"
+#include "sched.h"
 #include "block.h"
 #include "ide.h"
 #include "lz4_kernel.h"
@@ -23,6 +25,8 @@ static unsigned char *blk_new(void);
 static void blk_free(unsigned char *b);
 static unsigned int minifs_crc32(const void *data, unsigned int len);
 int minifs_resolve_path(const char *path);
+static int minifs_split_parent(const char *path, char *parent_out,
+                               char *name_out);
 
 static MiniFSSuper fs_sb;
 static unsigned char *fs_ibitmap;
@@ -969,6 +973,42 @@ int minifs_resolve_path(const char *path) {
     return ino;
 }
 
+/* ---- Ownership and permission checks ----
+ *
+ * Every path operation asks the same question: may the caller touch this
+ * inode, or add entries to this directory? The answer is perm_check
+ * (headers/perm.h) with the caller's filesystem ids, as docs/spec/users.md
+ * specifies. The sticky bit additionally restricts deletion inside shared
+ * directories: only the file owner, the directory owner or root may
+ * remove an entry. */
+static uint32_t fs_uid(void) { return procs[current_pid].cred.fsuid; }
+static uint32_t fs_gid(void) { return procs[current_pid].cred.fsgid; }
+static int fs_root(void) { return procs[current_pid].cred.euid == 0; }
+
+static int fs_access(const MiniFSInode *in, int want) {
+    cred_t c = procs[current_pid].cred;
+    return perm_check_groups(in->mode, in->uid, in->gid, fs_uid(), fs_gid(),
+                             c.groups, c.ngroups, want);
+}
+
+static int fs_dir_perm(int pin, const MiniFSInode *child, int want) {
+    MiniFSInode dir;
+    if (pin < 0) return -1;
+    if (fs_read_inode((unsigned int)pin, &dir) < 0) return -1;
+    if (fs_access(&dir, want) < 0) return -1;
+    if ((dir.mode & MINIFS_S_ISVTX) && !fs_root() &&
+        fs_uid() != dir.uid && (!child || fs_uid() != child->uid))
+        return -1;
+    return 0;
+}
+
+static int fs_path_parent(const char *path, int *pin, char *name) {
+    char parent[RAMDISK_FNAME_LEN];
+    if (minifs_split_parent(path, parent, name) < 0) return -1;
+    *pin = parent[0] ? minifs_resolve_path(parent) : MINIFS_ROOT_INODE;
+    return *pin < 0 ? -1 : 0;
+}
+
 /* ---- File operations ---- */
 
 int minifs_create(const char *path, unsigned short mode) {
@@ -996,14 +1036,17 @@ int minifs_create(const char *path, unsigned short mode) {
         parent_ino = MINIFS_ROOT_INODE;
     }
     if (parent_ino < 0) return -1;
+    if (fs_dir_perm(parent_ino, 0, PERM_W | PERM_X) < 0) return -1;
 
     child_ino = minifs_alloc_inode();
     if (child_ino < 0) return -1;
 
     kmemset(&inode, 0, sizeof(MiniFSInode));
-    inode.mode = MINIFS_S_IFREG | (mode & 0777);
+    inode.mode = MINIFS_S_IFREG | (mode & 0777 & ~procs[current_pid].umask);
     inode.link_count = 1;
     inode.size = 0;
+    inode.uid = fs_uid();
+    inode.gid = fs_gid();
 
     /* Transaction: DIRTY barrier first, then mutations (each auto-touch
      * snapshots its old block), then CLEAN; errors undo via abort. */
@@ -1049,14 +1092,17 @@ int minifs_mkdir(const char *path, unsigned short mode) {
         parent_ino = MINIFS_ROOT_INODE;
     }
     if (parent_ino < 0) return -1;
+    if (fs_dir_perm(parent_ino, 0, PERM_W | PERM_X) < 0) return -1;
 
     child_ino = minifs_alloc_inode();
     if (child_ino < 0) return -1;
 
     kmemset(&inode, 0, sizeof(MiniFSInode));
-    inode.mode = MINIFS_S_IFDIR | (mode & 0777);
+    inode.mode = MINIFS_S_IFDIR | (mode & 0777 & ~procs[current_pid].umask);
     inode.link_count = 2;
     inode.size = 0;
+    inode.uid = fs_uid();
+    inode.gid = fs_gid();
     minifs_journal_begin(0);
     minifs_journal_commit(0);
     if (fs_write_inode((unsigned int)child_ino, &inode) < 0) {
@@ -1076,9 +1122,13 @@ int minifs_mkdir(const char *path, unsigned short mode) {
 int minifs_unlink(const char *path) {
     int ino = minifs_resolve_path(path);
     MiniFSInode inode;
+    int pin;
+    char pname[MINIFS_MAX_FILENAME + 1];
     if (ino < 0) return -1;
     if (fs_read_inode((unsigned int)ino, &inode) < 0) return -1;
     if (inode.mode & MINIFS_S_IFDIR) return -1;
+    if (fs_path_parent(path, &pin, pname) < 0) return -1;
+    if (fs_dir_perm(pin, &inode, PERM_W | PERM_X) < 0) return -1;
     minifs_journal_begin(0);
     minifs_journal_commit(0);
     fs_inode_free_all_blocks(&inode);
@@ -1187,6 +1237,8 @@ int minifs_rename(const char *oldpath, const char *newpath) {
     child = minifs_dir_lookup(old_pin, old_name);
     if (child < 0) return -1;
     if (fs_read_inode((unsigned)child, &st) < 0) return -1;
+    if (fs_dir_perm(old_pin, &st, PERM_W | PERM_X) < 0) return -1;
+    if (fs_dir_perm(new_pin, 0, PERM_W | PERM_X) < 0) return -1;
     {
         int dst = minifs_dir_lookup(new_pin, new_name);
         if (dst == child) return 0;
@@ -1225,10 +1277,14 @@ int minifs_rename(const char *oldpath, const char *newpath) {
 int minifs_rmdir(const char *path) {
     int ino = minifs_resolve_path(path);
     MiniFSInode inode;
+    int pin;
+    char pname[MINIFS_MAX_FILENAME + 1];
     if (ino < 0) return -1;
     if (ino == MINIFS_ROOT_INODE) return -1;
     if (fs_read_inode((unsigned int)ino, &inode) < 0) return -1;
     if (!(inode.mode & MINIFS_S_IFDIR)) return -1;
+    if (fs_path_parent(path, &pin, pname) < 0) return -1;
+    if (fs_dir_perm(pin, &inode, PERM_W | PERM_X) < 0) return -1;
     if (!minifs_dir_is_empty(ino)) return -1;
     minifs_journal_begin(0);
     minifs_journal_commit(0);
@@ -1444,6 +1500,40 @@ int minifs_stat(int inode_num, MiniFSInode *out) {
 
 int minifs_access(const char *path) {
     return minifs_resolve_path(path) >= 0 ? 0 : -1;
+}
+
+int minifs_access_ino(int inode_num, int want) {
+    MiniFSInode in;
+    if (fs_read_inode((unsigned int)inode_num, &in) < 0) return -1;
+    return fs_access(&in, want);
+}
+
+int minifs_chmod_ino(int ino, unsigned short mode) {
+    MiniFSInode in;
+    if (ino < 0) return -1;
+    if (fs_read_inode((unsigned int)ino, &in) < 0) return -1;
+    if (!fs_root() && fs_uid() != in.uid) return -1;
+    in.mode = (unsigned short)((in.mode & MINIFS_S_IFMT) |
+                               (mode & MINIFS_PERM_MASK));
+    return fs_write_inode((unsigned int)ino, &in);
+}
+
+int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid) {
+    MiniFSInode in;
+    if (ino < 0) return -1;
+    if (fs_read_inode((unsigned int)ino, &in) < 0) return -1;
+    if (!fs_root()) return -1;
+    if (uid != (unsigned int)-1) in.uid = uid;
+    if (gid != (unsigned int)-1) in.gid = gid;
+    return fs_write_inode((unsigned int)ino, &in);
+}
+
+int minifs_chmod(const char *path, unsigned short mode) {
+    return minifs_chmod_ino(minifs_resolve_path(path), mode);
+}
+
+int minifs_chown(const char *path, unsigned int uid, unsigned int gid) {
+    return minifs_chown_ino(minifs_resolve_path(path), uid, gid);
 }
 
 /* ---- Init / mount / mkfs ---- */

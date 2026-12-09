@@ -1,5 +1,5 @@
-# Subsystem: tools (page 1 of 2)
-Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md)
+# Subsystem: tools (page 1 of 3)
+Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md), [KB_tools_p3.md](KB_tools_p3.md)
 
 ## tools/abi_stamp.c
 - Doc: Docstring: tools/abi_stamp.c -- Build-time ABI manifest generator.
@@ -13,6 +13,8 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md)
 - Doc: boot the MiniOS image in QEMU and drive the shell over the serial console with a list of...
 - Layer: utility
 - Language: sh
+- Symbols:
+  - `wait_for` (function, line 31)
 
 ## tools/boot_wl.py
 - Doc: boot the miniOS Wayland-mini desktop in one step.
@@ -103,6 +105,18 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md)
   - `parse_mutations` (function, line 58) `def parse_mutations(text)`
   - `anchor_matches` (function, line 84) `def anchor_matches(repo, target, expr)`
   - `main` (function, line 105) `def main()`
+
+## tools/check_provenance.py
+- Doc: Provenance gate for vendored dependencies.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `Config` (class, line 22) `class Config`
+  - `load_manifest` (function, line 35) `def load_manifest(cfg)`
+  - `expand_scan` (function, line 41) `def expand_scan(patterns)`
+  - `check_entry` (function, line 49) `def check_entry(path, entry, allowed, cfg)`
+  - `check_manifest` (function, line 63) `def check_manifest(manifest, cfg)`
+  - `main` (function, line 86) `def main()`
 
 ## tools/check_spin_discipline.py
 - Doc: Check spinlock call-site discipline across kernel C sources.
@@ -301,14 +315,14 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md)
   - `u32` (function, line 14) `def u32(d, o)`
   - `mode_str` (function, line 16) `def mode_str(m)`
   - `FS` (class, line 25) `class FS`
-  - `main` (function, line 105) `def main()`
+  - `main` (function, line 106) `def main()`
   - `__init__` (method, line 26) `def __init__(self, fn)`
   - `blk` (method, line 29) `def blk(self, n)`
   - `_sb` (method, line 30) `def _sb(self)`
   - `inode` (method, line 38) `def inode(self, i)`
-  - `read` (method, line 47) `def read(self, ino)`
-  - `resolve` (method, line 67) `def resolve(self, path)`
-  - `ls` (method, line 86) `def ls(self, ino, prefix)`
+  - `read` (method, line 48) `def read(self, ino)`
+  - `resolve` (method, line 68) `def resolve(self, path)`
+  - `ls` (method, line 87) `def ls(self, ino, prefix)`
 
 ## tools/minifs_fsck.py
 - Doc: Check MiniFS filesystem consistency.
@@ -456,42 +470,6 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md)
 - Symbols:
   - `build_zip` (function, line 22) `def build_zip(lib_dir, out_zip, skip)`
   - `main` (function, line 41) `def main()`
-
-## tools/mkfs.minifs.py
-- Doc: Create a MiniFS filesystem image for MiniOS.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `roundup4` (function, line 28) `def roundup4(v)`
-  - `div_round_up` (function, line 31) `def div_round_up(n, d)`
-  - `crc16` (function, line 34) `def crc16(data)`
-  - `crc32` (function, line 42) `def crc32(data)`
-  - `count_free` (function, line 50) `def count_free(bitmap, count)`
-  - `MiniFS` (class, line 56) `class MiniFS`
-  - `main` (function, line 280) `def main()`
-  - `__init__` (method, line 57) `def __init__(self, total_blocks)`
-  - `mark_inodes_used` (method, line 80) `def mark_inodes_used(self, start, count)`
-  - `mark_blocks_used` (method, line 84) `def mark_blocks_used(self, start, count)`
-  - `alloc_inode` (method, line 88) `def alloc_inode(self)`
-  - `alloc_block` (method, line 94) `def alloc_block(self)`
-  - `create_root` (method, line 100) `def create_root(self)`
-  - `seal_inode` (method, line 108) `def seal_inode(self, ino)`
-  - `create_inode` (method, line 113) `def create_inode(self, mode, links)`
-  - `inode_set_size` (method, line 120) `def inode_set_size(self, ino, size)`
-  - `inode_set_block` (method, line 124) `def inode_set_block(self, ino, logblk, phys)`
-  - `add_dir_entry` (method, line 154) `def add_dir_entry(self, dir_ino, name, child_ino, ftype)`
-  - `claim_name` (method, line 192) `def claim_name(self, parent_ino, name, is_dir)`
-  - `write_file` (method, line 205) `def write_file(self, parent_ino, name, data)`
-  - `write_dir` (method, line 224) `def write_dir(self, parent_ino, name)`
-  - `serialize` (method, line 236) `def serialize(self)`
-  - `pack_tree` (function, line 310) `def pack_tree(parent_ino, path, rel)`
-
-## tools/mkpak1.py
-- Doc: Build baseq2/pak1.pak carrying the player model.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `main` (function, line 29) `def main()`
 
 
 Next: [KB_tools_p2.md](KB_tools_p2.md)

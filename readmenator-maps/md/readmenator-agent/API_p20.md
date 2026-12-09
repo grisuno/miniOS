@@ -1,5 +1,184 @@
-# API (page 20 of 21)
+# API (page 20 of 22)
 Previous: [API_p19.md](API_p19.md)
+
+## progs/src/sbtone.c
+Depends on: `progs/minios_abi.h`
+- `buffers` (function) `progs/src/sbtone.c:14` `*
+ * Exit code is the number of submitted buffers (0 on failure to open).
+ */
+
+#include <stdio.h>...`
+- `main` (function) `progs/src/sbtone.c:36` `int main(void)`
+
+## progs/src/scfuzz.c
+Depends on: `progs/src/mthreads.h`
+- `guest` (function) `progs/src/scfuzz.c:7` `* the guest (the BDD timeout then talks). All fuzz maps stay inside
+ * one private 4 MB arena (pa...`
+- `sc_mprotect` (function) `progs/src/scfuzz.c:38` `static long sc_mprotect(long addr, long len, long prot)`
+- `sc_munmap` (function) `progs/src/scfuzz.c:49` `static long sc_munmap(long addr, long len)`
+- `sc_write` (function) `progs/src/scfuzz.c:53` `static long sc_write(long fd, const char *s, long n)`
+- `sc_exit` (function) `progs/src/scfuzz.c:61` `static void sc_exit(long code)`
+- `sc_rng` (function) `progs/src/scfuzz.c:67` `static unsigned long sc_rng(unsigned long *s)`
+- `sc_fold` (function) `progs/src/scfuzz.c:76` `static unsigned long sc_fold(unsigned long h, unsigned long v)`
+- `sc_hex8` (function) `progs/src/scfuzz.c:88` `static void sc_hex8(unsigned long v, char *out)`
+- `sc_worker` (function) `progs/src/scfuzz.c:97` `static unsigned long sc_worker(int me, unsigned long seed)`
+- `sc_thread1` (function) `progs/src/scfuzz.c:161` `static void *sc_thread1(void *arg)`
+
+## progs/src/secprobe.c
+Depends on: `progs/minios_abi.h`
+- `sp_syscall6` (function) `progs/src/secprobe.c:10` `static long sp_syscall6(long n, long a, long b, long c, long d, long e, long f)`
+- `sp_write` (function) `progs/src/secprobe.c:22` `static void sp_write(const char *s)`
+- `sp_num` (function) `progs/src/secprobe.c:28` `static void sp_num(long v)`
+- `sp_entry` (function) `progs/src/secprobe.c:51` `void sp_entry(long argc, long argv)`
+
+## progs/src/sh.c
+Depends on: `progs/minios_abi.h`
+- `in` (function) `progs/src/sh.c:6` `* Unix shell to land in (docs/spec/users.md);`
+- `sh_syscall6` (function) `progs/src/sh.c:27` `static long sh_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+- `sh_strlen` (function) `progs/src/sh.c:51` `static unsigned long sh_strlen(const char *s)`
+- `sh_write` (function) `progs/src/sh.c:57` `static void sh_write(const char *s)`
+- `sh_streq` (function) `progs/src/sh.c:61` `static int sh_streq(const char *a, const char *b)`
+- `sh_line_mode` (function) `progs/src/sh.c:68` `static void sh_line_mode(void)` -- Canonical terminal mode: the kernel line discipline owns echo, * erase, kill and word erase (docs/spec/users.md).
+- `sh_read_line` (function) `progs/src/sh.c:82` `static void sh_read_line(char *buf, unsigned cap)`
+- `sh_tokenize` (function) `progs/src/sh.c:99` `static int sh_tokenize(char *line, char **argv, int cap)`
+- `sh_entry` (function) `progs/src/sh.c:114` `void sh_entry(long argc, char **argv)`
+
+## progs/src/shell.py
+Depends on: `progs/lua/minios.c`
+- `run_capture` (function) `progs/src/shell.py:20` `def run_capture(cmd, args)`
+- `expand` (function) `progs/src/shell.py:30` `def expand(line, env)`
+- `main` (function) `progs/src/shell.py:36` `def main()`
+
+## progs/src/sign.c
+- `printf` (function) `progs/src/sign.c:28` `int printf();`
+- `strcmp` (function) `progs/src/sign.c:29` `int strcmp();`
+- `fopen` (function) `progs/src/sign.c:30` `void *fopen();`
+- `fclose` (function) `progs/src/sign.c:31` `int fclose();`
+- `fread` (function) `progs/src/sign.c:32` `int fread();`
+- `fwrite` (function) `progs/src/sign.c:33` `int fwrite();`
+- `fseek` (function) `progs/src/sign.c:34` `int fseek();`
+- `ftell` (function) `progs/src/sign.c:35` `int ftell();`
+- `malloc` (function) `progs/src/sign.c:36` `void *malloc();`
+- `free` (function) `progs/src/sign.c:37` `void free();`
+- `sign_hexval` (function) `progs/src/sign.c:89` `static unsigned int sign_hexval(char c)` -- static unsigned int sign_k[160]; static unsigned int sign_h[16]; static unsigned int sign_w[160]; static char...
+- `sign_unhex` (function) `progs/src/sign.c:100` `static void sign_unhex(char *out, char *in, int n)` -- static unsigned int sign_ga[32]; /** Docstring: Hex digit value, 0 outside hex. static unsigned int sign_hexval(char...
+- `sign_byte` (function) `progs/src/sign.c:111` `static unsigned int sign_byte(char *p, int i)` -- } /** Docstring: Decode 2*n hex chars into n bytes. static void sign_unhex(char *out, char *in, int n) { int i = 0...
+- `sign_copy` (function) `progs/src/sign.c:119` `static void sign_copy(char *dst, char *src, int n)` -- out[i] = (char)((hi << 4) | lo); i++; } } /** Docstring: Unsigned byte at index, the aes.c masking idiom. static...
+- `sign_strlen` (function) `progs/src/sign.c:128` `static int sign_strlen(char *s)` -- v = v + 256; return (unsigned int)v; } /** Docstring: Copy n bytes. static void sign_copy(char *dst, char *src, int...
+- `sign_le16` (function) `progs/src/sign.c:136` `static unsigned int sign_le16(char *p, int off)` -- dst[i] = src[i]; i++; } } /** Docstring: String length. static int sign_strlen(char *s) { int n = 0; while (s[n] !=...
+- `sign_le32` (function) `progs/src/sign.c:141` `static unsigned int sign_le32(char *p, int off)` -- /** Docstring: String length. static int sign_strlen(char *s) { int n = 0; while (s[n] != 0) n = n + 1; return n; }...
+- `sign_put32` (function) `progs/src/sign.c:147` `static void sign_put32(char *p, int off, unsigned int v)` -- } /** Docstring: Little-endian u16 at offset. static unsigned int sign_le16(char *p, int off) { return sign_byte(p...
+- `sign_offok` (function) `progs/src/sign.c:180` `static int sign_offok(char *p, int off, int *lo)` -- if (hi < 10) out[2 * i] = (char)(48 + hi); else out[2 * i] = (char)(87 + hi); if (lo < 10) out[2 * i + 1] =...
+- `below` (function) `progs/src/sign.c:195` `* every other op below (`|`, `<<`) is low-32 exact. */
+static void sign_rotr(unsigned int *lo, un...`
+- `sign_borrow2` (function) `progs/src/sign.c:230` `static unsigned int sign_borrow2(unsigned int x, unsigned int y, unsigned int s)` -- Docstring: Borrow out of x minus y into s, without comparisons. * Same miniGCC rationale as sign_carry2: sanitize...
+- `sign_add3` (function) `progs/src/sign.c:237` `static unsigned int sign_add3(unsigned int *s, unsigned int a, unsigned int b, unsigned int c)` -- Docstring: Borrow out of x minus y into s, without comparisons. * Same miniGCC rationale as sign_carry2: sanitize...
+- `sign_be32` (function) `progs/src/sign.c:247` `static unsigned int sign_be32(char *p, int off)` -- return (t >> 31) & 1; } /** Docstring: Add three words with carry, returning the new carry. static unsigned int...
+- `sign_block` (function) `progs/src/sign.c:253` `static void sign_block(void)` -- unsigned int cy = sign_carry2(a, b, t); unsigned int u = t + c; cy = cy + sign_carry2(t, c, u); s = u; return cy; }...
+- `sign_sha_init` (function) `progs/src/sign.c:387` `static void sign_sha_init(void)` -- i = 0; while (i < 16) { unsigned int n = sign_h[i] + st[i]; unsigned int cy = 0; cy = sign_carry2(sign_h[i], st[i]...
+- `sign_sha_update` (function) `progs/src/sign.c:410` `static void sign_sha_update(char *data, int len)` -- sign_h[8] = 0xade682d1; sign_h[9] = 0x510e527f; sign_h[10] = 0x2b3e6c1f; sign_h[11] = 0x9b05688c; sign_h[12] =...
+- `sign_sha_final` (function) `progs/src/sign.c:442` `static void sign_sha_final(char *out)` -- Docstring: Finish the digest into 64 bytes.
+- `sign_feed32` (function) `progs/src/sign.c:490` `static void sign_feed32(unsigned int v)` -- while (s < 8) { int ww = 0; if (s < 4) ww = (int)((sign_h[2 * i + 1] >> (24 - 8 * s)) & 255); else ww =...
+- `sign_key_init` (function) `progs/src/sign.c:500` `static void sign_key_init(void)` -- } } /** Docstring: Feed a u32 into the digest little-endian. static void sign_feed32(unsigned int v) { char b[4]...
+- `fe_copy` (function) `progs/src/sign.c:549` `static void fe_copy(unsigned int *r, unsigned int *a)` -- sign_q4[5] = 4294967295; sign_q4[6] = 4294967295; sign_q4[7] = 2147483647; sign_l8[0] = 1559614445; sign_l8[1] =...
+- `fe_zero` (function) `progs/src/sign.c:558` `static void fe_zero(unsigned int *r)` -- sign_l8[6] = 0; sign_l8[7] = 268435456; } /** Docstring: Copy eight limbs. static void fe_copy(unsigned int *r...
+- `fe_one` (function) `progs/src/sign.c:567` `static void fe_one(unsigned int *r)` -- i = i + 1; } } /** Docstring: Zero eight limbs. static void fe_zero(unsigned int *r) { int i = 0; while (i < 8) {...
+- `fe_cmov` (function) `progs/src/sign.c:573` `static void fe_cmov(unsigned int *r, unsigned int *b, unsigned int flag)` -- int i = 0; while (i < 8) { r[i] = 0; i = i + 1; } } /** Docstring: One as eight limbs. static void fe_one(unsigned...
+- `fe_ge` (function) `progs/src/sign.c:586` `static unsigned int fe_ge(unsigned int *a, unsigned int *b)` -- Docstring: 1 when a holds at least b, else 0.
+- `fe_rawsub` (function) `progs/src/sign.c:601` `static void fe_rawsub(unsigned int *r, unsigned int *a, unsigned int *b)` -- unsigned int borrow = 0; int i = 0; while (i < 8) { unsigned int t1 = a[i] - borrow; unsigned int c0 =...
+- `fe_add` (function) `progs/src/sign.c:617` `static void fe_add(unsigned int *r, unsigned int *a, unsigned int *b)` -- int i = 0; while (i < 8) { unsigned int ai = a[i]; unsigned int t1 = ai - borrow; unsigned int c0 = sign_borrow2(ai...
+- `fe_sub` (function) `progs/src/sign.c:636` `static void fe_sub(unsigned int *r, unsigned int *a, unsigned int *b)` -- unsigned int s1 = a[i] + b[i]; unsigned int c0 = sign_carry2(a[i], b[i], s1); unsigned int s2 = s1 + carry; unsigned...
+- `bits` (function) `progs/src/sign.c:672` `* values here always fit 32 bits (limbs below 2^16, carries and
+ * products below 2^32), so the s...`
+- `fe_foldadd` (function) `progs/src/sign.c:690` `static void fe_foldadd(unsigned int *row, int at, unsigned int x)` -- unsigned int carry = 0; carry = (v << 32) >> 32; while (i < 32 && carry != 0) { unsigned int rv = 0; unsigned int s...
+- `fe_mul` (function) `progs/src/sign.c:696` `static void fe_mul(unsigned int *r, unsigned int *a, unsigned int *b)` -- s = rv + carry; row[i] = s & 65535; carry = s >> 16; i = i + 1; } } /** Docstring: Fold 38 times a sub-2^16 limb...
+- `fe_sq` (function) `progs/src/sign.c:766` `static void fe_sq(unsigned int *r, unsigned int *a)` -- fe_zero(back); back[0] = acc[16] * 38; fe_add(t, t, back); k = 0; while (k < 3) { if (fe_ge(t, sign_q4) == 1)...
+- `fe_inv` (function) `progs/src/sign.c:771` `static void fe_inv(unsigned int *r, unsigned int *a)` -- if (fe_ge(t, sign_q4) == 1) fe_rawsub(t, t, sign_q4); k = k + 1; } fe_copy(r, t); } } /** Docstring: Square mod q....
+- `fe_frombytes` (function) `progs/src/sign.c:790` `static void fe_frombytes(unsigned int *r, char *b)` -- while (i < 255) { unsigned int bit = 1; if (i == 252 || i == 250) bit = 0; fe_sq(tmp, acc); fe_copy(acc, tmp)...
+- `fe_tobytes` (function) `progs/src/sign.c:800` `static void fe_tobytes(char *b, unsigned int *a)` -- fe_copy(r, acc); } /** Docstring: Load 32 bytes into eight limbs. static void fe_frombytes(unsigned int *r, char *b)...
+- `fe_curved` (function) `progs/src/sign.c:812` `static void fe_curved(unsigned int *d, unsigned int *d2)` -- /** Docstring: Store eight limbs as 32 bytes. static void fe_tobytes(char *b, unsigned int *a) { int i = 0; while (i...
+- `ge_copy` (function) `progs/src/sign.c:829` `static void ge_copy(unsigned int *r, unsigned int *a)` -- unsigned int inv[8]; unsigned int zero[8]; fe_zero(num); fe_zero(den); num[0] = 121665; den[0] = 121666; fe_inv(inv...
+- `fe_off` (function) `progs/src/sign.c:845` `static unsigned int *fe_off(unsigned int *p, int n)` -- Docstring: Address of limb n from a limb base.  miniGCC scales `a[i]` by 8 (its `unsigned int` slot) but adds raw...
+- `ge_cmov` (function) `progs/src/sign.c:850` `static void ge_cmov(unsigned int *r, unsigned int *b, unsigned int flag)` -- Docstring: Address of limb n from a limb base.  miniGCC scales `a[i]` by 8 (its `unsigned int` slot) but adds raw...
+- `ge_add` (function) `progs/src/sign.c:860` `static void ge_add(unsigned int *r, unsigned int *p, unsigned int *q, unsigned int *d2)` -- return p + n * 8; } /** Docstring: Masked point select, no secret branches. static void ge_cmov(unsigned int *r...
+- `ge_double` (function) `progs/src/sign.c:892` `static void ge_double(unsigned int *r, unsigned int *p)` -- fe_mul(c, t0, d2); fe_add(t0, fe_off(p, 16), fe_off(p, 16)); fe_mul(d, t0, fe_off(q, 16)); fe_sub(e, b, a)...
+- `ge_scalarmult` (function) `progs/src/sign.c:926` `static void ge_scalarmult(unsigned int *r, unsigned int *p, char *s, unsigned int *d2)` -- fe_zero(na); fe_sub(na, na, a); fe_add(g, na, b); fe_sub(f, g, c); fe_zero(nb); fe_sub(nb, nb, b); fe_add(h, na...
+- `sc_mod_l` (function) `progs/src/sign.c:951` `static void sc_mod_l(unsigned int *r, unsigned int *t16)` -- while (i >= 0) { unsigned int bit = 0; if (((sign_byte(s, i >> 3) >> (i & 7)) & 1) == 1) bit = 1; ge_double(dbl...
+- `sc_mul_add` (function) `progs/src/sign.c:1013` `static void sc_mul_add(unsigned int *r, unsigned int *a, unsigned int *b, unsigned int *c)` -- rem[8] = rem[8] - borrow; } s = s + 1; } b = b + 1; } k = 0; while (k < 8) { r[k] = rem[k]; k = k + 1; } } /**...
+- `sign_rev32` (function) `progs/src/sign.c:1070` `static void sign_rev32(char *b)` -- carry = c0 | c1; i = i + 1; } while (i < 16) { unsigned int s = t16[i] + carry; carry = sign_carry2(t16[i], carry...
+- `sign_points_init` (function) `progs/src/sign.c:1081` `static void sign_points_init(void)` -- } /** Docstring: Reverse 32 bytes in place, big-endian hex to limbs. static void sign_rev32(char *b) { int i = 0...
+- `sign_digest` (function) `progs/src/sign.c:1112` `static void sign_digest(char *sig, char *digest)` -- fe_copy(fe_off(sign_gb, 8), t); fe_one(fe_off(sign_gb, 16)); fe_mul(t, sign_gb, fe_off(sign_gb, 8))...
+- `sign_read` (function) `progs/src/sign.c:1232` `static char *sign_read(char *name, int *len)` -- while (i < 16) { t16[i] = sign_byte(hrambytes, 4 * i) | (sign_byte(hrambytes, 4 * i + 1) << 8) |...
+- `sign_write` (function) `progs/src/sign.c:1260` `static int sign_write(char *name, char *data, int len)` -- len = 1; buf = malloc(*len); if (buf == 0) { fclose(f); return 0; } got = fread(buf, 1, *len, f); fclose(f); if (got...
+- `sign_note_span` (function) `progs/src/sign.c:1273` `static int sign_note_span(char *img, int off, int len, int *desc)` -- /** Docstring: Write a whole file, 0 on success. static int sign_write(char *name, char *data, int len) { void *f =...
+- `sign_digest_of` (function) `progs/src/sign.c:1307` `static int sign_digest_of(char *img, int size, int entry, char *ph, int phnum, char *digest)` -- Docstring: Build the canonical digest over entry plus PT_LOADs.
+- `sign_patch_notes` (function) `progs/src/sign.c:1356` `static int sign_patch_notes(char *img, int size, char *ph, int phnum, char *desc)` -- sign_feed32(0); start = poff; if (start < SIGN_EHDR_SIZE) start = SIGN_EHDR_SIZE; end = poff + pfilesz; if (start <...
+- `sign_append` (function) `progs/src/sign.c:1393` `static int sign_append(char *name, char *img, int size, int shoff, int shnum, int shentsize,
+    ...` -- rc = sign_note_span(img, poff, pfilesz, &slot); if (rc == 1 && img[slot] == SIGN_KEY_ID) { while (k <...
+- `sign_file` (function) `progs/src/sign.c:1529` `static int sign_file(char *name)` -- int sn = shnum + 1; out[60] = (char)(sn & 255); out[61] = (char)((sn >> 8) & 255); } } if (sign_write(name, out...
+- `sign_selftest` (function) `progs/src/sign.c:1637` `static int sign_selftest(void)` -- Docstring: In-OS differential selftest, pinned by BDD.
+- `main` (function) `progs/src/sign.c:1657` `int main(int argc, char **argv)`
+
+## progs/src/sigtest.c
+- `sg_restorer` (function) `progs/src/sigtest.c:57` `static void sg_restorer(void)`
+- `sg_handler` (function) `progs/src/sigtest.c:61` `static void sg_handler(int sig)`
+- `sg_strlen` (function) `progs/src/sigtest.c:65` `static unsigned long sg_strlen(const char *s)`
+- `sg_write` (function) `progs/src/sigtest.c:71` `static void sg_write(const char *s)`
+- `sg_exit` (function) `progs/src/sigtest.c:75` `static void sg_exit(long code)`
+
+## progs/src/spin.c
+- `lx_syscall3` (function) `progs/src/spin.c:11` `static long lx_syscall3(long n, long a1, long a2, long a3)`
+- `lx_strlen` (function) `progs/src/spin.c:20` `static unsigned long lx_strlen(const char *s)`
+- `lx_write` (function) `progs/src/spin.c:26` `static void lx_write(const char *s)`
+- `lx_write_int` (function) `progs/src/spin.c:30` `static void lx_write_int(long v)`
+- `lx_atoi` (function) `progs/src/spin.c:42` `static long lx_atoi(const char *s)`
+- `spin_u32` (function) `progs/src/spin.c:66` `static void spin_u32(unsigned char *d, unsigned long v)`
+- `spin_hdr` (function) `progs/src/spin.c:73` `static void spin_hdr(unsigned char *d, unsigned long id, unsigned long op,
+        unsigned long ...`
+- `spin_box_ok` (function) `progs/src/spin.c:82` `static int spin_box_ok(const char *box)`
+- `spin_hex8` (function) `progs/src/spin.c:95` `static void spin_hex8(unsigned int v, char *dst)`
+- `spin_write_all` (function) `progs/src/spin.c:104` `static long spin_write_all(long fd, const unsigned char *buf, long len)`
+- `spin_emit` (function) `progs/src/spin.c:114` `static int spin_emit(const char *box, unsigned int seq,
+        const unsigned char *msg, long mlen)`
+- `spin_raw_file` (function) `progs/src/spin.c:145` `static int spin_raw_file(const char *box)`
+- `spin_pixels` (function) `progs/src/spin.c:169` `static void spin_pixels(long off)`
+- `spin_wl` (function) `progs/src/spin.c:181` `static int spin_wl(const char *box, const char *narg)`
+- `lmain` (function) `progs/src/spin.c:225` `int lmain(long argc, char **argv)`
+
+## progs/src/thdemo.c
+Depends on: `progs/minios_abi.h`, `progs/src/mthreads.h`
+- `threads` (function) `progs/src/thdemo.c:3` `* * Ten threads (1 main + 5 producers + 4 consumers) share one address * space through thread_spawn (MiniOS syscall...`
+- `producer` (function) `progs/src/thdemo.c:36` `static void *producer(void *p)`
+- `consumer` (function) `progs/src/thdemo.c:57` `static void *consumer(void *p)`
+- `main` (function) `progs/src/thdemo.c:82` `int main(void)`
+
+## progs/src/w1.c
+- `write` (function) `progs/src/w1.c:1` `int write(int fd, char *buf, int n);`
+- `main` (function) `progs/src/w1.c:3` `int main(void)`
+
+## progs/tls_u/tls_u_main.c
+Depends on: `headers/tls.h`, `headers/tls_port.h`, `kernel/string.c`
+- `syscall` (function) `progs/tls_u/tls_u_main.c:10` `* the MiniOS DNS syscall (200, sig 0: error-check only, sends nothing).
+ * The kernel keeps servi...`
+- `parse_port` (function) `progs/tls_u/tls_u_main.c:47` `static int parse_port(const char *s)` -- Strict port parser (clang-tidy cert-err34-c: atoi reports no errors, so "abc" and overflow both become 0 and fail...
+- `main` (function) `progs/tls_u/tls_u_main.c:61` `int main(int argc, char **argv)`
+
+## progs/tls_u/tls_u_port.c
+Depends on: `kernel/string.c`, `kernel/time.c`
+- `sockets` (function) `progs/tls_u/tls_u_port.c:5` `* sockets: on the host they are host sockets (used by the
+ * openssl-s_server interop test), insi...`
+- `tls_u_recv` (function) `progs/tls_u/tls_u_port.c:39` `int tls_u_recv(int fd, char *buf, int len)`
+- `tls_u_recv_timeout` (function) `progs/tls_u/tls_u_port.c:44` `int tls_u_recv_timeout(int fd, char *buf, int len, unsigned long ms)`
+- `tls_u_close` (function) `progs/tls_u/tls_u_port.c:55` `void tls_u_close(int fd)`
+- `tls_free_fd` (function) `progs/tls_u/tls_u_port.c:66` `void tls_free_fd(int fd);` -- Session-aware close for multi-fetch processes (freedom follows redirects and linked stylesheets, reusing the lowest...
+- `tls_close` (function) `progs/tls_u/tls_u_port.c:67` `void tls_close(int fd)` -- Session-aware close for multi-fetch processes (freedom follows redirects and linked stylesheets, reusing the lowest...
+- `tls_now_days` (function) `progs/tls_u/tls_u_port.c:72` `long tls_now_days(void)`
+- `tls_random` (function) `progs/tls_u/tls_u_port.c:78` `void tls_random(unsigned char *out, unsigned len)`
+- `u_raw_syscall3` (function) `progs/tls_u/tls_u_port.c:99` `static long u_raw_syscall3(long n, long a1, long a2, long a3)`
+- `parse_quad` (function) `progs/tls_u/tls_u_port.c:122` `static int parse_quad(const char *s, unsigned *ip_out)` -- Strict dotted-quad parser (clang-tidy cert-err34-c: sscanf %u has undefined overflow and accepts whitespace/sign, so...
+- `tls_u_resolve` (function) `progs/tls_u/tls_u_port.c:147` `int tls_u_resolve(const char *host, unsigned *ip_out)`
+- `answer` (function) `progs/tls_u/tls_u_port.c:163` `* answer (some resolvers go IPv6-only on the first query). */ memset(&hints, 0, sizeof(hints));`
+- `net_dns_resolve` (function) `progs/tls_u/tls_u_port.c:183` `int net_dns_resolve(const char *host)` -- freedom's resolver name: kernel DNS value semantics (u32 host order, * -1 on failure).
 
 ## progs/topogpt3/topogpt3.c
 Depends on: `kernel/string.c`
@@ -282,218 +461,6 @@ Imported by: `progs/nuklear/nuklear_minios.c`, `progs/wl/wl_client.h`, `progs/wl
         unsigned int seq)` -- Freshness of an arriving sequence: a repeat of the last accepted one is a duplicate the server already consumed...
 - `wl_mbox_route` (function) `progs/wl/wl_mbox.h:409` `static inline int wl_mbox_route(wl_comp_t *c, wl_mbox_box_t *boxes,
         const char *box, unsi...` -- Route one mailbox message to the compositor state.
-
-## progs/wl/wl_mini.h
-Imported by: `progs/src/freedom_wl.c`, `progs/wl/wl_mbox.h`, `progs/wl/wlcomp.c`, `tests/test_wl.c`
-- `wl_hdr_encode` (function) `progs/wl/wl_mini.h:71` `static inline int wl_hdr_encode(unsigned char *dst, int cap,
-        unsigned int id, unsigned in...`
-- `wl_hdr_decode` (function) `progs/wl/wl_mini.h:99` `static inline int wl_hdr_decode(const unsigned char *src, int len,
-        wl_hdr_t *out)`
-- `wl_u32_encode` (function) `progs/wl/wl_mini.h:128` `static inline int wl_u32_encode(unsigned char *dst, int cap, int off,
-        unsigned int v)`
-- `wl_u32_decode` (function) `progs/wl/wl_mini.h:139` `static inline int wl_u32_decode(const unsigned char *src, int len, int off,
-        unsigned int *v)`
-- `wl_strlen_bounded` (function) `progs/wl/wl_mini.h:150` `static inline int wl_strlen_bounded(const char *s)`
-- `wl_str_encode` (function) `progs/wl/wl_mini.h:163` `static inline int wl_str_encode(unsigned char *dst, int cap, int off,
-        const char *s)` -- static inline int wl_strlen_bounded(const char *s) { int n = 0; if (!s) return WL_ERR_STR; while (s[n] != '\0') {...
-- `wl_str_decode` (function) `progs/wl/wl_mini.h:188` `static inline int wl_str_decode(const unsigned char *src, int len, int off,
-        char *dst, in...`
-- `wl_surface_id_valid` (function) `progs/wl/wl_mini.h:214` `static inline int wl_surface_id_valid(unsigned int id)`
-- `wl_pool_id_valid` (function) `progs/wl/wl_mini.h:219` `static inline int wl_pool_id_valid(unsigned int id)`
-- `wl_pool_fit` (function) `progs/wl/wl_mini.h:223` `static inline int wl_pool_fit(int w, int h)`
-- `wl_comp_init` (function) `progs/wl/wl_mini.h:271` `static inline void wl_comp_init(wl_comp_t *c)`
-- `wl_comp_refresh_active` (function) `progs/wl/wl_mini.h:289` `static inline void wl_comp_refresh_active(wl_comp_t *c)` -- Refresh the active flag from z-order: only the top-most mapped, non-minimized surface reads active.
-- `wl_comp_add` (function) `progs/wl/wl_mini.h:309` `static inline int wl_comp_add(wl_comp_t *c, unsigned int id, int w, int h)`
-- `wl_comp_remove` (function) `progs/wl/wl_mini.h:345` `static inline int wl_comp_remove(wl_comp_t *c, unsigned int id)`
-- `wl_comp_focus` (function) `progs/wl/wl_mini.h:372` `static inline int wl_comp_focus(wl_comp_t *c, unsigned int id)`
-- `wl_comp_hit` (function) `progs/wl/wl_mini.h:397` `static inline int wl_comp_hit(const wl_comp_t *c, int x, int y)`
-- `wl_surface_hit_zone` (function) `progs/wl/wl_mini.h:415` `static inline int wl_surface_hit_zone(const wl_surface_t *s, int x, int y)` -- Classify a point inside one surface: close button first, then title drag strip, then the resize rim, else body.
-- `wl_comp_top_visible` (function) `progs/wl/wl_mini.h:441` `static inline int wl_comp_top_visible(const wl_comp_t *c)` -- Slot of the top-most mapped, non-minimized surface, or -1.
-- `wl_comp_set_minimized` (function) `progs/wl/wl_mini.h:460` `static inline int wl_comp_set_minimized(wl_comp_t *c, unsigned int id,
-        int minimized)` -- Minimize/restore one surface.
-- `wl_comp_set_color` (function) `progs/wl/wl_mini.h:487` `static inline int wl_comp_set_color(wl_comp_t *c, unsigned int id, int color)`
-- `wlcomp_render` (function) `progs/wl/wl_mini.h:512` `static inline int wlcomp_render(const wl_comp_t *c, unsigned char *fb,
-        int fb_w, int fb_h)`
-- `wl_comp_set_rect` (function) `progs/wl/wl_mini.h:550` `static inline int wl_comp_set_rect(wl_comp_t *c, unsigned int id,
-        int x, int y, int w, in...` -- Move and resize a mapped surface.
-- `wl_comp_layout_tile` (function) `progs/wl/wl_mini.h:577` `static inline int wl_comp_layout_tile(wl_comp_t *c, int fb_w, int fb_h)` -- Tile every mapped surface over the frame in z-order.
-- `wlcomp_blit` (function) `progs/wl/wl_mini.h:637` `static inline int wlcomp_blit(const wl_comp_t *c, unsigned char *fb,
-        int fb_w, int fb_h, ...` -- Composite the surface stack with real client pixels. px, pw and ph are slot-indexed tables over items[]; a null slot...
-- `body` (function) `progs/wl/wl_mini.h:698` `* resampled into the body (inside the 1 px border, below the title),
- * the exact rect wl_ev_map ...`
-- `wl_scale_nearest` (function) `progs/wl/wl_mini.h:793` `static inline int wl_scale_nearest(unsigned char *dst, int dw, int dh,
-        const unsigned cha...` -- Nearest-neighbour scale of an indexed frame, the compositor side of a client buffer meeting a layout cell of another...
-- `wl_attach_encode` (function) `progs/wl/wl_mini.h:823` `static inline int wl_attach_encode(unsigned char *dst, int cap,
-        unsigned int pool, int w,...` -- Attach payload: u32 pool id, u32 width, u32 height.
-- `wl_attach_decode` (function) `progs/wl/wl_mini.h:842` `static inline int wl_attach_decode(const unsigned char *src, int len,
-        unsigned int *pool,...`
-- `wl_commit_encode` (function) `progs/wl/wl_mini.h:870` `static inline int wl_commit_encode(unsigned char *dst, int cap,
-        unsigned int id)` -- Commit payload: u32 surface id naming the surface whose attached * buffer becomes visible.
-- `wl_commit_decode` (function) `progs/wl/wl_mini.h:883` `static inline int wl_commit_decode(const unsigned char *src, int len,
-        unsigned int *id)`
-- `wl_clip_encode` (function) `progs/wl/wl_mini.h:907` `static inline int wl_clip_encode(unsigned char *dst, int cap,
-        const unsigned char *text, ...`
-- `wl_clip_decode` (function) `progs/wl/wl_mini.h:930` `static inline int wl_clip_decode(const unsigned char *src, int len,
-        unsigned char *dst, i...`
-- `coords` (function) `progs/wl/wl_mini.h:959` `* coords (mapped by wl_ev_map, -1 when outside), wheel is a * monotonic total the client diffs, scancodes are raw...`
-- `wl_ev_encode` (function) `progs/wl/wl_mini.h:978` `static inline int wl_ev_encode(unsigned char *dst, int cap,
-        const wl_ev_t *ev)`
-- `wl_ev_decode` (function) `progs/wl/wl_mini.h:1008` `static inline int wl_ev_decode(const unsigned char *src, int len,
-        wl_ev_t *ev)`
-- `wl_ev_map` (function) `progs/wl/wl_mini.h:1051` `static inline int wl_ev_map(int fx, int fy, int sx, int sy, int sw,
-        int sh, int rw, int r...` -- Map a frame point into a client's raw buffer coords.
-- `wl_client_init` (function) `progs/wl/wl_mini.h:1092` `static inline void wl_client_init(wl_client_t *cl)`
-- `wl_client_surface` (function) `progs/wl/wl_mini.h:1100` `static inline int wl_client_surface(wl_client_t *cl, unsigned int *id)`
-- `wl_client_pool` (function) `progs/wl/wl_mini.h:1109` `static inline int wl_client_pool(wl_client_t *cl, unsigned int *id)`
-- `wl_stream_init` (function) `progs/wl/wl_mini.h:1129` `static inline void wl_stream_init(wl_stream_t *s)`
-- `wl_stream_feed` (function) `progs/wl/wl_mini.h:1135` `static inline int wl_stream_feed(wl_stream_t *s, const unsigned char *src,
-        int n)`
-- `wl_stream_next` (function) `progs/wl/wl_mini.h:1150` `static inline int wl_stream_next(wl_stream_t *s, int *size)`
-- `wl_stream_consume` (function) `progs/wl/wl_mini.h:1166` `static inline int wl_stream_consume(wl_stream_t *s, int n)`
-- `wl_iface_find` (function) `progs/wl/wl_mini.h:1187` `static inline int wl_iface_find(const char *name)`
-- `wl_comp_attach_buf` (function) `progs/wl/wl_mini.h:1218` `static inline int wl_comp_attach_buf(wl_comp_t *c, unsigned int id,
-        unsigned int pool, in...` -- Bind an attached buffer to a surface, keeping its position.
-- `wl_dispatch` (function) `progs/wl/wl_mini.h:1245` `static inline int wl_dispatch(wl_comp_t *c, wl_client_t *cl,
-        unsigned int id, unsigned in...` -- Route one framed request to the compositor state, the protocol.c plus server.c shape collapsed into one pure function.
-
-## progs/wl/wl_pixbuf.h
-Depends on: `kernel/string.c`
-Imported by: `progs/wl/wlcomp.c`, `tests/test_wl.c`
-- `wpix_init` (function) `progs/wl/wl_pixbuf.h:63` `static int wpix_init(struct wpix_store *s)` -- unsigned char *p; int w; int h; }; /** Docstring: slot caches plus one reusable raw/decode scratch pair. struct...
-- `wpix_free` (function) `progs/wl/wl_pixbuf.h:78` `static void wpix_free(struct wpix_store *s)` -- size_t k = 0; if (s == NULL) return -1; for (k = 0; k < (size_t)WPIX_MAX_SLOTS; k++) { s->slots[k].p = NULL...
-- `wpix_used` (function) `progs/wl/wl_pixbuf.h:95` `static size_t wpix_used(const struct wpix_store *s)` -- for (k = 0; k < (size_t)WPIX_MAX_SLOTS; k++) { free(s->slots[k].p); s->slots[k].p = NULL; s->slots[k].w = 0...
-- `wpix_ptr` (function) `progs/wl/wl_pixbuf.h:107` `static unsigned char *wpix_ptr(struct wpix_store *s, int idx)` -- /** Docstring: live pixel bytes held across all slots. static size_t wpix_used(const struct wpix_store *s) { size_t...
-- `wpix_raw` (function) `progs/wl/wl_pixbuf.h:115` `static unsigned char *wpix_raw(struct wpix_store *s)` -- n += (size_t)s->slots[k].w * (size_t)s->slots[k].h; } return n; } /** Docstring: readable pixels for slot idx, null...
-- `wpix_dst` (function) `progs/wl/wl_pixbuf.h:121` `static unsigned char *wpix_dst(struct wpix_store *s)` -- static unsigned char *wpix_ptr(struct wpix_store *s, int idx) { if (s == NULL || idx < 0 || idx >= WPIX_MAX_SLOTS)...
-- `wpix_drop` (function) `progs/wl/wl_pixbuf.h:127` `static void wpix_drop(struct wpix_store *s, int idx)` -- /** Docstring: raw scratch for mailbox file reads, null below capacity. static unsigned char *wpix_raw(struct...
-- `wpix_tmp` (function) `progs/wl/wl_pixbuf.h:136` `static int wpix_tmp(struct wpix_store *s, size_t need)` -- if (s == NULL) return NULL; return s->tmp_dst; } /** Docstring: drop slot pixels and release its memory to the...
-- `wpix_ensure` (function) `progs/wl/wl_pixbuf.h:153` `static int wpix_ensure(struct wpix_store *s, int idx, int w, int h)` -- if (s == NULL) return -1; if (need == 0 || need > (size_t)WPIX_SLOT_MAX) return -1; if (s->tmp_cap >= need) return...
-- `wpix_commit` (function) `progs/wl/wl_pixbuf.h:175` `static int wpix_commit(struct wpix_store *s, int idx, const unsigned char *src, int w, int h)` -- if (s->slots[idx].p != NULL && s->slots[idx].w == w && s->slots[idx].h == h) return 0; if (s->slots[idx].p != NULL...
-
-## progs/wl/wlcomp.c
-Depends on: `kernel/string.c`, `progs/minios_abi.h`, `progs/nk_palette.h`, `progs/wl/wl_client.h`, `progs/wl/wl_mbox.h`, `progs/wl/wl_mini.h`, `progs/wl/wl_pixbuf.h`
-- `wlcomp_sys_title` (function) `progs/wl/wlcomp.c:57` `static long wlcomp_sys_title(const char *t)`
-- `wlcomp_sys_present` (function) `progs/wl/wlcomp.c:65` `static long wlcomp_sys_present(long buf)`
-- `wlcomp_sys_present_origin` (function) `progs/wl/wlcomp.c:73` `static long wlcomp_sys_present_origin(long buf, int *origin)`
-- `wlcomp_sys_palette` (function) `progs/wl/wlcomp.c:81` `static long wlcomp_sys_palette(unsigned char *pal)`
-- `wlcomp_sys_mouse` (function) `progs/wl/wlcomp.c:89` `static long wlcomp_sys_mouse(int *m)`
-- `wlcomp_sys_kbd` (function) `progs/wl/wlcomp.c:97` `static long wlcomp_sys_kbd(void)`
-- `wlcomp_sys_kbd_raw` (function) `progs/wl/wlcomp.c:105` `static long wlcomp_sys_kbd_raw(long on)`
-- `wlcomp_sys_vga_mode` (function) `progs/wl/wlcomp.c:113` `static long wlcomp_sys_vga_mode(long on)`
-- `wlcomp_sys_yield` (function) `progs/wl/wlcomp.c:121` `static long wlcomp_sys_yield(void)`
-- `wlcomp_sys_dir_list` (function) `progs/wl/wlcomp.c:129` `static long wlcomp_sys_dir_list(const char *path, char *buf, long cap)`
-- `wlcomp_palette` (function) `progs/wl/wlcomp.c:139` `static int wlcomp_palette(void)` -- Upload the shared hybrid palette so indexed pixels expand through * desktop-exact colors on every VBE mode instead...
-- `wlcomp_pattern` (function) `progs/wl/wlcomp.c:150` `static void wlcomp_pattern(unsigned char *dst, int w, int h,
-        unsigned char a, unsigned ch...` -- Paint a deterministic test pattern so the demo proves real pixels * travelled the blit path instead of solid fills.
-- `wlcomp_demo` (function) `progs/wl/wlcomp.c:189` `static int wlcomp_demo(wl_comp_t *c)`
-- `wlcomp_demo_blit` (function) `progs/wl/wlcomp.c:214` `static int wlcomp_demo_blit(wl_comp_t *c, unsigned char *fb)` -- if (wl_comp_add(c, s1, 320, 200) != WL_ERR_OK) return 1; if (wl_comp_set_color(c, s0, 4) != WL_ERR_OK) return 1; if...
-- `wlcomp_emit` (function) `progs/wl/wlcomp.c:260` `static int wlcomp_emit(unsigned char *s, int cap, int o, unsigned int id,
-        unsigned int op...` -- wlcomp_pattern(p1, w1, h1, cfg.check_a, cfg.check_b, 1); px[c->order[0]] = p0; pw[c->order[0]] = w0; ph[c->order[0]]...
-- `wlcomp_session` (function) `progs/wl/wlcomp.c:272` `static int wlcomp_session(wl_comp_t *c, wl_client_t *cl)` -- Drive a full client session through stream plus dispatch.
-- `wlcomp_selftest` (function) `progs/wl/wlcomp.c:345` `static int wlcomp_selftest(void)`
-- `wlserv_init` (function) `progs/wl/wlcomp.c:418` `static void wlserv_init(wlserv_t *s)`
-- `wlserv_slot` (function) `progs/wl/wlcomp.c:437` `static int wlserv_slot(const wl_comp_t *c, unsigned int id)` -- wpix_init(&wlserv_raw); for (i = 0; i < WL_MAX_SURFACES; i++) { s->pw[i] = 0; s->ph[i] = 0; s->rw[i] = 0; s->rh[i] =...
-- `wlserv_recolor` (function) `progs/wl/wlcomp.c:450` `static void wlserv_recolor(wl_comp_t *c)` -- Paint every mapped slot a distinct desktop-exact ink so clients * without pixels still read as separate windows.
-- `wlserv_present` (function) `progs/wl/wlcomp.c:467` `static int wlserv_present(wlserv_t *s)` -- Composite the cached pixels and present with palette uploaded, capturing the content origin for pointer translation.
-- `wlserv_load_raw` (function) `progs/wl/wlcomp.c:502` `static int wlserv_load_raw(wlserv_t *s, int b, int idx)` -- Reload the raw copy of one slot from its box .raw file.
-- `wlserv_fit` (function) `progs/wl/wlcomp.c:547` `static void wlserv_fit(wlserv_t *s)` -- Fit every mapped surface to its laid-out size: reload the box raw copy only when the client published since the last...
-- `wlserv_gc_strays` (function) `progs/wl/wlcomp.c:609` `static void wlserv_gc_strays(void)` -- Unlink stray .msg files no client owns: names that fail the exact mailbox parse can never dispatch, so they are dead...
-- `wlserv_focus_box` (function) `progs/wl/wlcomp.c:664` `static int wlserv_focus_box(const wlserv_t *s)` -- Server-to-client input delivery (ADR-0026 live step).
-- `wlserv_key` (function) `progs/wl/wlcomp.c:686` `static void wlserv_key(wlserv_t *s, unsigned char byte)` -- Queue one raw byte for the focused client.
-- `wlserv_ev_clear` (function) `progs/wl/wlcomp.c:706` `static void wlserv_ev_clear(wlserv_t *s, int b)` -- b = wlserv_focus_box(s); if (b < 0) return; n = wlserv_ev_npend[b]; if (n >= WL_EV_SC_MAX) { for (i = 0; i + 1 <...
-- `wlserv_push_ev` (function) `progs/wl/wlcomp.c:717` `static void wlserv_push_ev(wlserv_t *s, int fx, int fy, int buttons)` -- Push the current input state to the focused box.
-- `wlserv_clean_ev` (function) `progs/wl/wlcomp.c:765` `static void wlserv_clean_ev(void)` -- Unlink every stale .ev file so no dead input replays after a restart.
-- `wlserv_close` (function) `progs/wl/wlcomp.c:798` `static int wlserv_close(wlserv_t *s, unsigned int id)` -- Close one surface by id: remove it, free its box slot for the next client, drop its cache and unlink its raw pixels.
-- `wlserv_box_known` (function) `progs/wl/wlcomp.c:830` `static int wlserv_box_known(const wlserv_t *s, const char *box)` -- if (s->boxes[b].used) { if (wl_mbox_raw_name(path, sizeof path, s->boxes[b].box) > 0) unlink(path); if...
-- `forever` (function) `progs/wl/wlcomp.c:844` `* one of the WL_MAX_SURFACES slots forever (eight bad names used to lock
- * every real client out...`
-- `wlserv_drain` (function) `progs/wl/wlcomp.c:933` `static int wlserv_drain(wlserv_t *s)` -- Drain at most WL_MBOX_POLL_MAX mailbox files: validate every frame before dispatch, unlink what was consumed, and...
-- `wlclient_find` (function) `progs/wl/wlcomp.c:1005` `static const wlclient_pat_t *wlclient_find(const char *name)`
-- `wlcomp_client` (function) `progs/wl/wlcomp.c:1034` `static int wlcomp_client(const char *box, const char *pat)` -- Attach one client surface from a second process through the shared wl_client.h transport: pixels first so the server...
-- `wlcomp_path` (function) `progs/wl/wlcomp.c:1103` `static int wlcomp_path(char *dst, int cap, const char *name)` -- Join WL_MBOX_DIR + '/' + name into dst.
-- `wlserv_relayout_present` (function) `progs/wl/wlcomp.c:1123` `static int wlserv_relayout_present(wlserv_t *s)` -- Tile, refit pixels and present.
-- `wlcomp_clean` (function) `progs/wl/wlcomp.c:1137` `static int wlcomp_clean(void)` -- static int wlserv_relayout_present(wlserv_t *s) { if (!s) return 1; if (wl_comp_layout_tile(&s->comp, WLCOMP_W...
-- `wlcomp_once` (function) `progs/wl/wlcomp.c:1165` `static int wlcomp_once(void)` -- Drain once and exit so scripts prove multiprocess composition * through the gfx frames counter without an...
-- `wlcomp_server` (function) `progs/wl/wlcomp.c:1197` `static int wlcomp_server(void)` -- Interactive desktop: click focuses, title drag moves, rim drag resizes, close box closes, pure pointer motion...
-- `main` (function) `progs/wl/wlcomp.c:1467` `int main(int argc, char **argv)`
-
-## qga.c
-Depends on: `headers/qga.h`, `headers/rtc.h`
-- `channel` (function) `qga.c:10` `* * Polled channel (no interrupt controller): qga_init sets up COM2 and * qga_poll, called from raw_blocking_getc...`
-- `qga_tx_ready` (function) `qga.c:27` `static int qga_tx_ready(void)`
-- `qga_rx_ready` (function) `qga.c:28` `static int qga_rx_ready(void)`
-- `qga_putc` (function) `qga.c:30` `static void qga_putc(char c)`
-- `qga_init` (function) `qga.c:35` `void qga_init(void)`
-- `qga_ws` (function) `qga.c:56` `static int qga_ws(char c)`
-- `qga_parse_object` (function) `qga.c:65` `static int qga_parse_object(const char **pp, struct qga_pair *out, int max,
-                     ...` -- Parse a JSON object whose members are stored flat into out[*count..]: a nested object's members keep the parent key...
-- `qga_parse_flat` (function) `qga.c:147` `static int qga_parse_flat(const char *s, struct qga_pair *out, int max)` -- Parse a request line into the flat pair table.
-- `qga_get_str` (function) `qga.c:158` `static const char *qga_get_str(const struct qga_pair *pairs, int n, const char *key)`
-- `qga_get_int` (function) `qga.c:166` `static int qga_get_int(const struct qga_pair *pairs, int n, const char *key, long *out)`
-- `qga_resp_reset` (function) `qga.c:184` `static void qga_resp_reset(void)`
-- `qga_resp_puts` (function) `qga.c:186` `static void qga_resp_puts(const char *s)`
-- `qga_resp_putc_enc` (function) `qga.c:194` `static void qga_resp_putc_enc(char c)`
-- `qga_resp_put_long` (function) `qga.c:201` `static void qga_resp_put_long(long v)` -- Append the decimal form of v (a separate helper so no varargs forwarding is * needed; the kernel formatter is not...
-- `qga_err` (function) `qga.c:210` `static void qga_err(const char *klass, const char *desc)`
-- `qga_puts_resp` (function) `qga.c:218` `static void qga_puts_resp(void)`
-- `qga_b64_encode` (function) `qga.c:231` `static void qga_b64_encode(const unsigned char *in, int n)`
-- `qga_cmd_get_time` (function) `qga.c:281` `static void qga_cmd_get_time(void)`
-- `qga_cmd_exec` (function) `qga.c:306` `static void qga_cmd_exec(const struct qga_pair *pairs, int n)` -- guest-exec runs a shell command line; output goes to the console (the `>` redirect still captures it).
-- `qga_cmd_shutdown` (function) `qga.c:316` `static void qga_cmd_shutdown(const struct qga_pair *pairs, int n)`
-- `qga_file_size` (function) `qga.c:329` `static int qga_file_size(const KFILE *f)`
-- `qga_cmd_file_open` (function) `qga.c:334` `static void qga_cmd_file_open(const struct qga_pair *pairs, int n)`
-- `qga_cmd_file_read` (function) `qga.c:360` `static void qga_cmd_file_read(const struct qga_pair *pairs, int n)`
-- `qga_cmd_file_close` (function) `qga.c:384` `static void qga_cmd_file_close(const struct qga_pair *pairs, int n)`
-- `qga_dispatch` (function) `qga.c:401` `static void qga_dispatch(struct qga_pair *pairs, int n)`
-- `qga_poll` (function) `qga.c:446` `void qga_poll(void)` -- Accumulate bytes until a complete line, then parse and answer it.
-
-## smp.c
-Depends on: `headers/acpi_hw.h`, `headers/ap_stub.h`, `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/cpu_setup.h`, `headers/arch/x86/msr.h`, `headers/sched.h`, `headers/smp.h`
-- `syscall_entry` (function) `smp.c:105` `extern void syscall_entry(void);` -- Per-AP kernel stack for the idle loop entry (the 2 KB stub stack is * too shallow for the loop's C frames plus...
-- `lapic_read` (function) `smp.c:107` `static unsigned lapic_read(unsigned off)`
-- `lapic_write` (function) `smp.c:110` `static void lapic_write(unsigned off, unsigned val)`
-- `smp_nmi_broadcast` (function) `smp.c:132` `void smp_nmi_broadcast(void)` -- Broadcast an NMI to every other CPU (TLB shootdown, kernel/mm/tlb.c).
-- `map_lapic` (function) `smp.c:147` `static int map_lapic(void)` -- Map the LAPIC so the BSP can program the ICR, and the APs can read their id registers.
-- `ap_delay` (function) `smp.c:160` `static void ap_delay(void)`
-- `lapic_calibrate` (function) `smp.c:189` `static void lapic_calibrate(void)`
-- `ap_lapic_timer_start` (function) `smp.c:223` `static void ap_lapic_timer_start(void)` -- ifdef MINIOS_AP_TIMER
-- `ap_lapic_timer_init` (function) `smp.c:229` `static void ap_lapic_timer_init(void)` -- endif
-- `BSP` (function) `smp.c:286` `* were programmed only on the BSP (syscall_init runs in kmain), so * an AP's first sysretq loaded SS from a zeroed...`
-- `routine` (function) `smp.c:314` `* routine (FreeDom's fetch threads, under -smp 2). */ cpu_enable_caches();`
-- `lapic_icr_wait` (function) `smp.c:372` `static void lapic_icr_wait(void)` -- it.
-- `lapic_send_to` (function) `smp.c:381` `static void lapic_send_to(unsigned apic_id, unsigned icr_lo)` -- __asm__ volatile("sti; hlt; cli"); } } /** Docstring: Wait for the ICR delivery-status bit to clear, bounded. static...
-- `smp_wait_ms` (function) `smp.c:389` `static void smp_wait_ms(unsigned long ms)` -- __asm__ volatile("pause"); spins++; } } /** Docstring: Send one IPI to a single xAPIC destination. static void...
-- `smp_start_ap` (function) `smp.c:396` `static int smp_start_ap(unsigned apic_id)` -- Docstring: Start one AP by APIC id with INIT-SIPI-SIPI and wait until it * has left the shared stub stack.
-- `smp_start_from_madt` (function) `smp.c:419` `static void smp_start_from_madt(const acpi_info_t *a)` -- Docstring: MADT-driven bring-up: one targeted INIT-SIPI-SIPI per enabled processor, strictly one at a time (the stub...
-- `smp_init` (function) `smp.c:441` `void smp_init(void)`
-- `INIT` (function) `smp.c:474` `* INIT (edge-triggered): resets APs to wait-for-SIPI state. * QEMU 11 drops level-triggered INIT (delivery status...`
-
-## tools/abi_stamp.c
-Depends on: `progs/minios_abi.h`
-- `main` (function) `tools/abi_stamp.c:14` `int main(void)`
-
-## tools/boot_wl.py
-Depends on: `kernel/time.c`
-- `WlBoot.__init__` (method) `tools/boot_wl.py:68` `def __init__(self, cfg)`
-- `WlBoot.fail` (method) `tools/boot_wl.py:75` `def fail(self, msg)`
-- `WlBoot.close` (method) `tools/boot_wl.py:80` `def close(self)`
-- `WlBoot.boot` (method) `tools/boot_wl.py:91` `def boot(self)`
-- `WlBoot.snapshot` (method) `tools/boot_wl.py:107` `def snapshot(self, timeout)`
-- `WlBoot.wait_prompt` (method) `tools/boot_wl.py:124` `def wait_prompt(self)`
-- `WlBoot.send` (method) `tools/boot_wl.py:135` `def send(self, line)`
-- `WlBoot.send_wait` (method) `tools/boot_wl.py:142` `def send_wait(self, line, timeout)`
-- `WlBoot.setup` (method) `tools/boot_wl.py:154` `def setup(self)`
-- `WlBoot.qmp` (method) `tools/boot_wl.py:165` `def qmp(self, obj)`
-- `WlBoot.headless` (method) `tools/boot_wl.py:182` `def headless(self)`
-- `WlBoot.proxy` (method) `tools/boot_wl.py:195` `def proxy(self)`
-- `main` (function) `tools/boot_wl.py:226` `def main()`
-
-## tools/check_abi_numbers.py
-- `normalize` (function) `tools/check_abi_numbers.py:142` `def normalize(minios_name)`
-- `parse_abi` (function) `tools/check_abi_numbers.py:146` `def parse_abi(path)`
-- `parse_ld_stubs` (function) `tools/check_abi_numbers.py:157` `def parse_ld_stubs(path)` -- Read the sibling ld's built-in libc stubs: symbol -> syscall number.
-- `parse_dispatch` (function) `tools/check_abi_numbers.py:164` `def parse_dispatch(path)`
-- `main` (function) `tools/check_abi_numbers.py:177` `def main()`
 
 
 Next: [API_p21.md](API_p21.md)

@@ -1,13 +1,13 @@
 # `fs/vfs.c`
 
-> Source: [fs/vfs.c:1](../../fs/vfs.c#L1) | language `c` | coverage 8.7% | [API index](../index.md)
+> Source: [fs/vfs.c:1](../../fs/vfs.c#L1) | language `c` | coverage 8.3% | [API index](../index.md)
 
 ================================================================
 
 ## Contents
 
 - **Structs:** [`vfs_mount_t`](#vfs_mount_t), [`ramdisk_handle_t`](#ramdisk_handle_t), [`minifs_handle_t`](#minifs_handle_t), [`mem_file_t`](#mem_file_t)
-- **Functions:** [`vfs_init`](#vfs_init), [`vfs_register`](#vfs_register), [`vfs_unregister`](#vfs_unregister), [`vfs_open`](#vfs_open), [`taken`](#taken), [`fs_resolve`](#fs_resolve), [`fs_dir_exists`](#fs_dir_exists), [`fs_is_dir`](#fs_is_dir), [`minifs_mkdir_p`](#minifs_mkdir_p), [`vfs_register_builtins`](#vfs_register_builtins), [`open`](#open), [`vfs_read`](#vfs_read), [`vfs_write`](#vfs_write), [`vfs_close`](#vfs_close), [`vfs_fstat`](#vfs_fstat)
+- **Functions:** [`vfs_init`](#vfs_init), [`vfs_register`](#vfs_register), [`vfs_unregister`](#vfs_unregister), [`vfs_open`](#vfs_open), [`taken`](#taken), [`fs_resolve`](#fs_resolve), [`fs_dir_exists`](#fs_dir_exists), [`fs_is_dir`](#fs_is_dir), [`minifs_mkdir_p`](#minifs_mkdir_p), [`vfs_register_builtins`](#vfs_register_builtins), [`open`](#open), [`vfs_read`](#vfs_read), [`vfs_write`](#vfs_write), [`vfs_close`](#vfs_close), [`vfs_owner`](#vfs_owner), [`vfs_fstat`](#vfs_fstat)
 - **Macros:** [`MEM_FILES`](#mem_files), [`MEM_FNAME`](#mem_fname), [`MEM_FSIZE`](#mem_fsize)
 
 ## Type Diagram
@@ -79,7 +79,7 @@ flowchart LR
 
 ### `vfs_mount_t`
 
-`struct` | [fs/vfs.c:10](../../fs/vfs.c#L10)
+`struct` | [fs/vfs.c:11](../../fs/vfs.c#L11)
 
 ```c
 typedef struct
@@ -91,7 +91,7 @@ typedef struct
 
 ### `ramdisk_handle_t`
 
-`struct` | [fs/vfs.c:196](../../fs/vfs.c#L196)
+`struct` | [fs/vfs.c:197](../../fs/vfs.c#L197)
 
 ```c
 typedef struct
@@ -103,7 +103,7 @@ typedef struct
 
 ### `minifs_handle_t`
 
-`struct` | [fs/vfs.c:346](../../fs/vfs.c#L346)
+`struct` | [fs/vfs.c:347](../../fs/vfs.c#L347)
 
 ```c
 typedef struct
@@ -115,7 +115,7 @@ typedef struct
 
 ### `mem_file_t`
 
-`struct` | [fs/vfs.c:461](../../fs/vfs.c#L461)
+`struct` | [fs/vfs.c:463](../../fs/vfs.c#L463)
 
 ```c
 typedef struct
@@ -129,7 +129,7 @@ typedef struct
 
 ### `vfs_init`
 
-`function` | [fs/vfs.c:22](../../fs/vfs.c#L22)
+`function` | [fs/vfs.c:23](../../fs/vfs.c#L23)
 
 ```c
 void vfs_init(void)
@@ -143,7 +143,7 @@ void vfs_init(void)
 
 ### `vfs_register`
 
-`function` | [fs/vfs.c:27](../../fs/vfs.c#L27)
+`function` | [fs/vfs.c:28](../../fs/vfs.c#L28)
 
 ```c
 int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver)
@@ -169,7 +169,7 @@ int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver)
 
 ### `vfs_unregister`
 
-`function` | [fs/vfs.c:62](../../fs/vfs.c#L62)
+`function` | [fs/vfs.c:63](../../fs/vfs.c#L63)
 
 ```c
 int vfs_unregister(const char *prefix)
@@ -191,7 +191,7 @@ int vfs_unregister(const char *prefix)
 
 ### `vfs_open`
 
-`function` | [fs/vfs.c:106](../../fs/vfs.c#L106)
+`function` | [fs/vfs.c:107](../../fs/vfs.c#L107)
 
 ```c
 int vfs_open(const char *path, int mode, vfs_file_t *f)
@@ -215,7 +215,7 @@ int vfs_open(const char *path, int mode, vfs_file_t *f)
 
 ### `taken`
 
-`function` | [fs/vfs.c:160](../../fs/vfs.c#L160)
+`function` | [fs/vfs.c:161](../../fs/vfs.c#L161)
 
 ```c
 * refcount is taken (ops tables are static, never freed), so a * listing can never pin an unmoun...
@@ -238,7 +238,7 @@ int vfs_open(const char *path, int mode, vfs_file_t *f)
 
 ### `fs_resolve`
 
-`function` | [fs/vfs.c:580](../../fs/vfs.c#L580)
+`function` | [fs/vfs.c:582](../../fs/vfs.c#L582)
 
 ```c
 int fs_resolve(const char *path, char *out, unsigned cap)
@@ -264,7 +264,7 @@ Path resolution choke point shared by the shell builtins and the zip builtins. f
 
 ### `fs_dir_exists`
 
-`function` | [fs/vfs.c:613](../../fs/vfs.c#L613)
+`function` | [fs/vfs.c:615](../../fs/vfs.c#L615)
 
 ```c
 int fs_dir_exists(const char *dir)
@@ -288,7 +288,7 @@ int fs_dir_exists(const char *dir)
 
 ### `fs_is_dir`
 
-`function` | [fs/vfs.c:638](../../fs/vfs.c#L638)
+`function` | [fs/vfs.c:640](../../fs/vfs.c#L640)
 
 ```c
 int fs_is_dir(const char *resolved)
@@ -310,7 +310,7 @@ int fs_is_dir(const char *resolved)
 
 ### `minifs_mkdir_p`
 
-`function` | [fs/vfs.c:651](../../fs/vfs.c#L651)
+`function` | [fs/vfs.c:653](../../fs/vfs.c#L653)
 
 ```c
 int minifs_mkdir_p(const char *resolved)
@@ -332,7 +332,7 @@ int minifs_mkdir_p(const char *resolved)
 
 ### `vfs_register_builtins`
 
-`function` | [fs/vfs.c:674](../../fs/vfs.c#L674)
+`function` | [fs/vfs.c:676](../../fs/vfs.c#L676)
 
 ```c
 void vfs_register_builtins(void)
@@ -346,7 +346,7 @@ void vfs_register_builtins(void)
 
 ### `open`
 
-`function` | [fs/vfs.c:688](../../fs/vfs.c#L688)
+`function` | [fs/vfs.c:690](../../fs/vfs.c#L690)
 
 ```c
 * open (loopback image file plus in-image path), so one registration * serves every image. */ in...
@@ -368,7 +368,7 @@ void vfs_register_builtins(void)
 
 ### `vfs_read`
 
-`function` | [fs/vfs.c:709](../../fs/vfs.c#L709)
+`function` | [fs/vfs.c:711](../../fs/vfs.c#L711)
 
 ```c
 int vfs_read(vfs_file_t *f, void *buf, unsigned long len)
@@ -390,7 +390,7 @@ int vfs_read(vfs_file_t *f, void *buf, unsigned long len)
 
 ### `vfs_write`
 
-`function` | [fs/vfs.c:718](../../fs/vfs.c#L718)
+`function` | [fs/vfs.c:720](../../fs/vfs.c#L720)
 
 ```c
 int vfs_write(vfs_file_t *f, const void *buf, unsigned long len)
@@ -412,7 +412,7 @@ int vfs_write(vfs_file_t *f, const void *buf, unsigned long len)
 
 ### `vfs_close`
 
-`function` | [fs/vfs.c:734](../../fs/vfs.c#L734)
+`function` | [fs/vfs.c:736](../../fs/vfs.c#L736)
 
 ```c
 int vfs_close(vfs_file_t *f)
@@ -430,11 +430,33 @@ int vfs_close(vfs_file_t *f)
 
 ---
 
+<a id="vfs_owner"></a>
+
+### `vfs_owner`
+
+`function` | [fs/vfs.c:754](../../fs/vfs.c#L754)
+
+```c
+int vfs_owner(vfs_file_t *f, unsigned *uid, unsigned *gid)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `f` | `vfs_file_t *` |  |  |
+| `uid` | `unsigned *` |  |  |
+| `gid` | `unsigned *` |  |  |
+
+**Returns:** `int`
+
+---
+
 <a id="vfs_fstat"></a>
 
 ### `vfs_fstat`
 
-`function` | [fs/vfs.c:752](../../fs/vfs.c#L752)
+`function` | [fs/vfs.c:763](../../fs/vfs.c#L763)
 
 ```c
 int vfs_fstat(vfs_file_t *f, unsigned long *size_out)
@@ -457,7 +479,7 @@ int vfs_fstat(vfs_file_t *f, unsigned long *size_out)
 
 ### `MEM_FILES`
 
-`macro` | [fs/vfs.c:457](../../fs/vfs.c#L457)
+`macro` | [fs/vfs.c:459](../../fs/vfs.c#L459)
 
 ```c
 #define MEM_FILES
@@ -469,7 +491,7 @@ int vfs_fstat(vfs_file_t *f, unsigned long *size_out)
 
 ### `MEM_FNAME`
 
-`macro` | [fs/vfs.c:458](../../fs/vfs.c#L458)
+`macro` | [fs/vfs.c:460](../../fs/vfs.c#L460)
 
 ```c
 #define MEM_FNAME
@@ -481,7 +503,7 @@ int vfs_fstat(vfs_file_t *f, unsigned long *size_out)
 
 ### `MEM_FSIZE`
 
-`macro` | [fs/vfs.c:459](../../fs/vfs.c#L459)
+`macro` | [fs/vfs.c:461](../../fs/vfs.c#L461)
 
 ```c
 #define MEM_FSIZE

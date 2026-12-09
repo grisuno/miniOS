@@ -1171,8 +1171,6 @@ void vga_fb_wait_tick(void);
 
 Desktop tick for a kernel wait loop (foreground process wait, mrun): runs vga_fb_mouse_tick at DESKTOP_TICK_INTERVAL unless the exec frame's timer ISR already owns it.
 
-*Called by:* [`code`](kernel.shell.c.md#code)
-
 ---
 
 <a id="vga_fb_mouse_init"></a>

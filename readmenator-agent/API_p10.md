@@ -1,5 +1,41 @@
-# API (page 10 of 21)
+# API (page 10 of 22)
 Previous: [API_p9.md](API_p9.md)
+
+## net/tls.c
+Depends on: `headers/tls.h`, `headers/tls_port.h`, `headers/tls_roots.h`
+- `tls_fail` (function) `net/tls.c:25` `static void tls_fail(struct tls_session *s, const char *stage, const char *reason)`
+- `tls_fd_of` (function) `net/tls.c:33` `static int tls_fd_of(const struct tls_session *s)`
+- `tls_free_fd` (function) `net/tls.c:40` `void tls_free_fd(int fd)`
+- `tls_aad` (function) `net/tls.c:52` `static void tls_aad(unsigned char aad[13], int type, unsigned long long seq,
+                    ...` -- Build the TLS 1.2 AEAD additional data: seq(8) || type || 0303 || * TLSCompressed.length (the plaintext length, RFC...
+- `number` (function) `net/tls.c:64` `* The nonce_explicit is the sequence number (RFC 5288 allows it and * OpenSSL uses it);`
+- `tls_send_record` (function) `net/tls.c:66` `static int tls_send_record(struct tls_session *s, int type,
+                           const unsi...` -- Send one record: header || nonce_explicit(8) || ciphertext || tag.
+- `tls_send_raw_record` (function) `net/tls.c:95` `static int tls_send_raw_record(struct tls_session *s, int type,
+                               co...` -- for (i = 0; i < 8; i++) buf[5 + i] = (unsigned char)(s->cli_seq >> (56 - i * 8)); TLS_MEMCPY(nonce, s->cli_salt, 4)...
+- `tls_read_record` (function) `net/tls.c:114` `static int tls_read_record(struct tls_session *s, int fd, int deadline_ms)` -- Read one record: header into s->rec_hdr, payload into s->rec.
+- `exchange` (function) `net/tls.c:173` `* key exchange (ClientHello, ClientKeyExchange) go out in plaintext
+ * records, as TLS 1.2 requir...`
+- `build_client_hello` (function) `net/tls.c:190` `static int build_client_hello(struct tls_session *s, unsigned char *out)` -- const unsigned char *body, int len) { if (len < 0 || len > 1024) return -1; s->pt[0] = (unsigned char)type; s->pt[1]...
+- `client_finish_flight` (function) `net/tls.c:244` `static int client_finish_flight(struct tls_session *s)` -- out[pos++] = 0x00; out[pos++] = 0x06; out[pos++] = 0x04; out[pos++] = 0x01;   /* rsa_pkcs1_sha256 out[pos++] = 0x04...
+- `parse_server_hello` (function) `net/tls.c:340` `static int parse_server_hello(struct tls_session *s,
+                              const unsigned...`
+- `parse_certificate` (function) `net/tls.c:370` `static int parse_certificate(struct tls_session *s,
+                             const unsigned c...`
+- `parse_server_key_exchange` (function) `net/tls.c:401` `static int parse_server_key_exchange(struct tls_session *s,
+                                     ...`
+- `tls_handshake` (function) `net/tls.c:466` `int tls_handshake(int fd, const char *host)`
+- `tls_send` (function) `net/tls.c:687` `int tls_send(int fd, const char *buf, int len)`
+- `tls_recv` (function) `net/tls.c:696` `int tls_recv(int fd, char *buf, int len)`
+- `tls_sys_handshake` (function) `net/tls.c:772` `long tls_sys_handshake(long fd, long host)` -- if !defined(TLS_TEST) && !defined(TLS_RING3)
+- `tls_sys_send` (function) `net/tls.c:777` `long tls_sys_send(long fd, long buf, long len)`
+- `tls_sys_recv` (function) `net/tls.c:782` `long tls_sys_recv(long fd, long buf, long len)`
+- `tls_rdtsc` (function) `net/tls.c:789` `static inline unsigned long long tls_rdtsc(void)`
+- `tls_random` (function) `net/tls.c:795` `void tls_random(unsigned char *out, unsigned len)`
+- `outb` (function) `net/tls.c:810` `static inline void outb(unsigned short port, unsigned char v)` -- unsigned long long seed = tls_rdtsc() ^ ((unsigned long long)net_time_ms() << 33); unsigned i; static unsigned long...
+- `inb` (function) `net/tls.c:813` `static inline unsigned char inb(unsigned short port)`
+- `cmos_read` (function) `net/tls.c:821` `static inline unsigned char cmos_read(unsigned char reg)` -- /* The port helpers in net.c are static; these live here for the RTC. #ifndef PORT_IO_DEFINED #define...
+- `tls_now_days` (function) `net/tls.c:826` `long tls_now_days(void)`
 
 ## net/tls_crypto.c
 Depends on: `headers/tls.h`, `headers/tls_port.h`
@@ -397,95 +433,6 @@ Depends on: `headers/tls.h`, `headers/tls_port.h`
 - `mtop_net_probe` (function) `progs/asm/mtop.s:2128`
 - `mtop_frame` (function) `progs/asm/mtop.s:2275`
 - `main` (function) `progs/asm/mtop.s:3831`
-
-## progs/asm/sign.s
-- `sign_k0` (function) `progs/asm/sign.s:3`
-- `sign_k1` (function) `progs/asm/sign.s:7`
-- `sign_k2` (function) `progs/asm/sign.s:11`
-- `sign_k3` (function) `progs/asm/sign.s:15`
-- `sign_k4` (function) `progs/asm/sign.s:19`
-- `sign_k5` (function) `progs/asm/sign.s:23`
-- `sign_k6` (function) `progs/asm/sign.s:27`
-- `sign_k7` (function) `progs/asm/sign.s:31`
-- `sign_seed_hex` (function) `progs/asm/sign.s:35`
-- `sign_bx_hex` (function) `progs/asm/sign.s:39`
-- `sign_by_hex` (function) `progs/asm/sign.s:43`
-- `sign_ax_hex` (function) `progs/asm/sign.s:47`
-- `sign_ay_hex` (function) `progs/asm/sign.s:51`
-- `sign_pub_hex` (function) `progs/asm/sign.s:55`
-- `sign_note_name` (function) `progs/asm/sign.s:59`
-- `sign_section_name` (function) `progs/asm/sign.s:63`
-- `sign_k` (function) `progs/asm/sign.s:67`
-- `sign_h` (function) `progs/asm/sign.s:71`
-- `sign_w` (function) `progs/asm/sign.s:75`
-- `sign_buf` (function) `progs/asm/sign.s:79`
-- `sign_used` (function) `progs/asm/sign.s:83`
-- `sign_nlo` (function) `progs/asm/sign.s:87`
-- `sign_nhi` (function) `progs/asm/sign.s:91`
-- `sign_q4` (function) `progs/asm/sign.s:95`
-- `sign_l8` (function) `progs/asm/sign.s:99`
-- `sign_gb` (function) `progs/asm/sign.s:103`
-- `sign_ga` (function) `progs/asm/sign.s:107`
-- `sign_hexval` (function) `progs/asm/sign.s:111`
-- `sign_unhex` (function) `progs/asm/sign.s:232`
-- `sign_byte` (function) `progs/asm/sign.s:325`
-- `sign_copy` (function) `progs/asm/sign.s:363`
-- `sign_strlen` (function) `progs/asm/sign.s:405`
-- `sign_le16` (function) `progs/asm/sign.s:444`
-- `sign_le32` (function) `progs/asm/sign.s:494`
-- `sign_put32` (function) `progs/asm/sign.s:596`
-- `sign_hexout` (function) `progs/asm/sign.s:688`
-- `sign_offok` (function) `progs/asm/sign.s:866`
-- `sign_rotr` (function) `progs/asm/sign.s:927`
-- `sign_carry2` (function) `progs/asm/sign.s:1099`
-- `sign_borrow2` (function) `progs/asm/sign.s:1158`
-- `sign_add3` (function) `progs/asm/sign.s:1218`
-- `sign_be32` (function) `progs/asm/sign.s:1292`
-- `sign_block` (function) `progs/asm/sign.s:1394`
-- `sign_sha_init` (function) `progs/asm/sign.s:3105`
-- `sign_sha_update` (function) `progs/asm/sign.s:3287`
-- `sign_sha_final` (function) `progs/asm/sign.s:3477`
-- `sign_feed32` (function) `progs/asm/sign.s:3871`
-- `sign_key_init` (function) `progs/asm/sign.s:3962`
-- `fe_copy` (function) `progs/asm/sign.s:4387`
-- `fe_zero` (function) `progs/asm/sign.s:4435`
-- `fe_one` (function) `progs/asm/sign.s:4476`
-- `fe_cmov` (function) `progs/asm/sign.s:4505`
-- `fe_ge` (function) `progs/asm/sign.s:4589`
-- `fe_rawsub` (function) `progs/asm/sign.s:4713`
-- `fe_add` (function) `progs/asm/sign.s:4837`
-- `fe_sub` (function) `progs/asm/sign.s:5031`
-- `fe_rowadd` (function) `progs/asm/sign.s:5297`
-- `fe_foldadd` (function) `progs/asm/sign.s:5426`
-- `fe_mul` (function) `progs/asm/sign.s:5481`
-- `fe_sq` (function) `progs/asm/sign.s:6109`
-- `fe_inv` (function) `progs/asm/sign.s:6135`
-- `fe_frombytes` (function) `progs/asm/sign.s:6284`
-- `fe_tobytes` (function) `progs/asm/sign.s:6432`
-- `fe_curved` (function) `progs/asm/sign.s:6586`
-- `ge_copy` (function) `progs/asm/sign.s:6712`
-- `fe_off` (function) `progs/asm/sign.s:6760`
-- `ge_cmov` (function) `progs/asm/sign.s:6780`
-- `ge_add` (function) `progs/asm/sign.s:6864`
-- `ge_double` (function) `progs/asm/sign.s:7325`
-- `ge_scalarmult` (function) `progs/asm/sign.s:7701`
-- `sc_mod_l` (function) `progs/asm/sign.s:7916`
-- `sc_mul_add` (function) `progs/asm/sign.s:8461`
-- `sign_rev32` (function) `progs/asm/sign.s:9013`
-- `sign_points_init` (function) `progs/asm/sign.s:9084`
-- `sign_digest` (function) `progs/asm/sign.s:9485`
-- `sign_read` (function) `progs/asm/sign.s:10733`
-- `sign_write` (function) `progs/asm/sign.s:10972`
-- `sign_note_span` (function) `progs/asm/sign.s:11061`
-- `sign_digest_of` (function) `progs/asm/sign.s:11374`
-- `sign_patch_notes` (function) `progs/asm/sign.s:11834`
-- `sign_append` (function) `progs/asm/sign.s:12154`
-- `sign_file` (function) `progs/asm/sign.s:13433`
-- `sign_selftest` (function) `progs/asm/sign.s:14501`
-- `main` (function) `progs/asm/sign.s:14647`
-
-## progs/asm/w1.s
-- `main` (function) `progs/asm/w1.s:3`
 
 
 Next: [API_p11.md](API_p11.md)

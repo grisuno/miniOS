@@ -12,24 +12,26 @@
 - Layer: utility
 - Language: c
 - Symbols:
-  - `syscall_init` (function, line 119) `void syscall_init(void)`
-  - `bootlog_mark` (function, line 194) `void bootlog_mark(const char *name)`
-  - `bootlog_report` (function, line 201) `void bootlog_report(void)`
-  - `__attribute__` (function, line 209) `__attribute__((section(".init.text")))
+  - `syscall_init` (function, line 120) `void syscall_init(void)`
+  - `bootlog_mark` (function, line 195) `void bootlog_mark(const char *name)`
+  - `bootlog_report` (function, line 202) `void bootlog_report(void)`
+  - `tty_console_putc` (function, line 211) `static void tty_console_putc(int c)`
+  - `tty_console_sig_pgrp` (function, line 215) `static void tty_console_sig_pgrp(int pgid, int sig)`
+  - `__attribute__` (function, line 219) `__attribute__((section(".init.text")))
 void kmain(void)`
-  - `tables` (function, line 283) `* tables (already built above) for its uncached register window and the
+  - `tables` (function, line 301) `* tables (already built above) for its uncached register window and the
      * heap for its rings...`
-  - `table` (function, line 106) `* Symbol table (for resolving program references) * ================================================================...`
-  - `ksyscall` (function, line 132) `extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `kstack` (function, line 148) `* Reading gs:8 instead resolves every thread to the wrong kstack (0 on * the BSP, 1 on APs): harmless while a single...`
-  - `ms` (function, line 187) `* 0 ms (TSC ticks since power-on divided down, still monotonic);`
-  - `size` (function, line 261) `* image size (see kernel.ld);`
-  - `syscall_kstack` (variable, line 117) `extern unsigned long syscall_kstack;`
-  - `ramdisk_start` (variable, line 181) `extern char ramdisk_start[];`
-  - `ramdisk_end` (variable, line 182) `extern char ramdisk_end[];`
-  - `KSYM_MAX` (macro, line 109) `#define KSYM_MAX`
-  - `BOOTLOG_MAX` (macro, line 190) `#define BOOTLOG_MAX`
-- Depends on: `headers/abi.h`, `headers/acpi_hw.h`, `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/cpu_setup.h`, `headers/arch/x86/msr.h`, `headers/block.h`, `headers/drivers/ahci.h`, `headers/drivers/usbblk.h`, `headers/drivers/usbhid.h`, `headers/drivers/virtio_blk.h`, `headers/drivers/xhci.h`, `headers/ide.h`, `headers/minifs.h`, `headers/net.h`, `headers/pcache.h`, `headers/sb16.h`, `headers/sched.h`, `headers/smp.h`, `headers/syscall_asm.h`, `headers/vga_fb.h`
+  - `table` (function, line 107) `* Symbol table (for resolving program references) * ================================================================...`
+  - `ksyscall` (function, line 133) `extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `kstack` (function, line 149) `* Reading gs:8 instead resolves every thread to the wrong kstack (0 on * the BSP, 1 on APs): harmless while a single...`
+  - `ms` (function, line 188) `* 0 ms (TSC ticks since power-on divided down, still monotonic);`
+  - `size` (function, line 279) `* image size (see kernel.ld);`
+  - `syscall_kstack` (variable, line 118) `extern unsigned long syscall_kstack;`
+  - `ramdisk_start` (variable, line 182) `extern char ramdisk_start[];`
+  - `ramdisk_end` (variable, line 183) `extern char ramdisk_end[];`
+  - `KSYM_MAX` (macro, line 110) `#define KSYM_MAX`
+  - `BOOTLOG_MAX` (macro, line 191) `#define BOOTLOG_MAX`
+- Depends on: `headers/abi.h`, `headers/acpi_hw.h`, `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/cpu_setup.h`, `headers/arch/x86/msr.h`, `headers/block.h`, `headers/drivers/ahci.h`, `headers/drivers/usbblk.h`, `headers/drivers/usbhid.h`, `headers/drivers/virtio_blk.h`, `headers/drivers/xhci.h`, `headers/ide.h`, `headers/minifs.h`, `headers/net.h`, `headers/pcache.h`, `headers/sb16.h`, `headers/sched.h`, `headers/smp.h`, `headers/syscall_asm.h`, `headers/tty.h`, `headers/vga_fb.h`
 
 ## qga.c
 - Doc: MiniOS QEMU guest agent (QGA).

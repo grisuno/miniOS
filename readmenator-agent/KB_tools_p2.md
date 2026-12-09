@@ -1,5 +1,42 @@
-# Subsystem: tools (page 2 of 2)
+# Subsystem: tools (page 2 of 3)
 Previous: [KB_tools.md](KB_tools.md)
+
+## tools/mkfs.minifs.py
+- Doc: Create a MiniFS filesystem image for MiniOS.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `roundup4` (function, line 28) `def roundup4(v)`
+  - `div_round_up` (function, line 31) `def div_round_up(n, d)`
+  - `crc16` (function, line 34) `def crc16(data)`
+  - `crc32` (function, line 42) `def crc32(data)`
+  - `count_free` (function, line 50) `def count_free(bitmap, count)`
+  - `MiniFS` (class, line 56) `class MiniFS`
+  - `file_mode` (function, line 280) `def file_mode(data)`
+  - `main` (function, line 289) `def main()`
+  - `__init__` (method, line 57) `def __init__(self, total_blocks)`
+  - `mark_inodes_used` (method, line 80) `def mark_inodes_used(self, start, count)`
+  - `mark_blocks_used` (method, line 84) `def mark_blocks_used(self, start, count)`
+  - `alloc_inode` (method, line 88) `def alloc_inode(self)`
+  - `alloc_block` (method, line 94) `def alloc_block(self)`
+  - `create_root` (method, line 100) `def create_root(self)`
+  - `seal_inode` (method, line 108) `def seal_inode(self, ino)`
+  - `create_inode` (method, line 113) `def create_inode(self, mode, links)`
+  - `inode_set_size` (method, line 120) `def inode_set_size(self, ino, size)`
+  - `inode_set_block` (method, line 124) `def inode_set_block(self, ino, logblk, phys)`
+  - `add_dir_entry` (method, line 154) `def add_dir_entry(self, dir_ino, name, child_ino, ftype)`
+  - `claim_name` (method, line 192) `def claim_name(self, parent_ino, name, is_dir)`
+  - `write_file` (method, line 205) `def write_file(self, parent_ino, name, data, mode)`
+  - `write_dir` (method, line 224) `def write_dir(self, parent_ino, name)`
+  - `serialize` (method, line 236) `def serialize(self)`
+  - `pack_tree` (function, line 319) `def pack_tree(parent_ino, path, rel)`
+
+## tools/mkpak1.py
+- Doc: Build baseq2/pak1.pak carrying the player model.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `main` (function, line 29) `def main()`
 
 ## tools/mkramdisk.py
 - Doc: Build a MiniOS ramdisk image from files in a directory tree.
@@ -29,10 +66,10 @@ Previous: [KB_tools.md](KB_tools.md)
 - Language: sh
 - Symbols:
   - `usage` (function, line 51)
-  - `restore_sources` (function, line 142)
-  - `cleanup` (function, line 149)
-  - `record` (function, line 600)
-  - `find_index` (function, line 606)
+  - `restore_sources` (function, line 144)
+  - `cleanup` (function, line 151)
+  - `record` (function, line 616)
+  - `find_index` (function, line 622)
 
 ## tools/probe_compute_vga.py
 - Doc: Docstring: VGA liveness probe during CPU-bound ring-3 compute.
@@ -132,22 +169,23 @@ Previous: [KB_tools.md](KB_tools.md)
 - Language: sh
 - Symbols:
   - `should_run` (function, line 35)
-  - `cleanup_stale_qemu` (function, line 43)
-  - `scenario` (function, line 56)
-  - `scenario_smp` (function, line 78)
-  - `expect` (function, line 101)
-  - `expect_min` (function, line 124)
-  - `expect_count` (function, line 149)
-  - `expect_exited` (function, line 175)
-  - `refute` (function, line 193)
-  - `scenario_uefi` (function, line 218)
-  - `usb_stick_ready` (function, line 757)
-  - `http_server_start` (function, line 1612)
-  - `http_server_stop` (function, line 1619)
-  - `http_fixture_start` (function, line 1624)
-  - `http_fixture_stop` (function, line 1631)
-  - `net_fixture_start` (function, line 1636)
-  - `net_fixture_stop` (function, line 1643)
+  - `wait_for` (function, line 44)
+  - `cleanup_stale_qemu` (function, line 53)
+  - `scenario` (function, line 66)
+  - `scenario_smp` (function, line 89)
+  - `expect` (function, line 113)
+  - `expect_min` (function, line 136)
+  - `expect_count` (function, line 161)
+  - `expect_exited` (function, line 187)
+  - `refute` (function, line 205)
+  - `scenario_uefi` (function, line 230)
+  - `usb_stick_ready` (function, line 769)
+  - `http_server_start` (function, line 1674)
+  - `http_server_stop` (function, line 1681)
+  - `http_fixture_start` (function, line 1686)
+  - `http_fixture_stop` (function, line 1693)
+  - `net_fixture_start` (function, line 1698)
+  - `net_fixture_stop` (function, line 1705)
 
 ## tools/test_call_align.py
 - Doc: verify stack alignment at call sites, both parities.
@@ -441,34 +479,5 @@ Previous: [KB_tools.md](KB_tools.md)
   - `mut` (function, line 77)
   - `mutm` (function, line 84)
 
-## tools/wm_layout_sync.py
-- Doc: Docstring: Synchronize the WM layout manifest from source truth.
-- Layer: presentation
-- Language: py
-- Symbols:
-  - `WmLayoutSyncConfig` (class, line 17) `class WmLayoutSyncConfig`
-  - `WmLayoutSyncResult` (class, line 36) `class WmLayoutSyncResult`
-  - `WmLayoutSync` (class, line 46) `class WmLayoutSync`
-  - `parse_args` (function, line 151) `def parse_args(argv)`
-  - `main` (function, line 159) `def main(argv)`
-  - `__init__` (method, line 20) `def __init__(self, root)`
-  - `__init__` (method, line 39) `def __init__(self, modes, symbols, checks)`
-  - `__init__` (method, line 49) `def __init__(self, config)`
-  - `discover` (method, line 53) `def discover(self)`
-  - `render` (method, line 66) `def render(self, result)`
-  - `synchronize` (method, line 101) `def synchronize(self, write)`
-  - `_read_text` (method, line 110) `def _read_text(self, path)`
-  - `_extract_modes` (method, line 116) `def _extract_modes(self, header_text)`
-  - `_extract_symbols` (method, line 125) `def _extract_symbols(self, header_text)`
-  - `_count_layout_checks` (method, line 133) `def _count_layout_checks(self, tests_text)`
-  - `_require_modes` (method, line 138) `def _require_modes(self, modes)`
-  - `_require_symbols` (method, line 144) `def _require_symbols(self, symbols)`
 
-## tools/wm_scoped.sh
-- Doc: Docstring: Scoped WM validation for Alt-Tab and tile across all windows.
-- Layer: utility
-- Language: sh
-- Symbols:
-  - `say` (function, line 8)
-  - `die` (function, line 9)
-
+Next: [KB_tools_p3.md](KB_tools_p3.md)

@@ -31,6 +31,7 @@ flowchart LR
     n_headers_pipe_h__pipe_ring_ropen["pipe.pipe_ring_ropen"]
     n_headers_pipe_h__pipe_ring_space["pipe.pipe_ring_space"]
     n_fs_kfile_c__kfopen(["kfopen"])
+    n_headers_minifs_h__minifs_access_ino["minifs.minifs_access_ino"]
     n_headers_minifs_h__minifs_create["minifs.minifs_create"]
     n_headers_minifs_h__minifs_is_mounted["minifs.minifs_is_mounted"]
     n_headers_minifs_h__minifs_resolve_path["minifs.minifs_resolve_path"]
@@ -42,7 +43,6 @@ flowchart LR
     n_headers_minifs_h__minifs_sync["minifs.minifs_sync"]
     n_headers_pipe_h__pipe_ring_close_reader["pipe.pipe_ring_close_reader"]
     n_headers_pipe_h__pipe_ring_close_writer["pipe.pipe_ring_close_writer"]
-    n_headers_minifs_h__minifs_read["minifs.minifs_read"]
     n_fs_kfile_c__kfclose --> n_fs_kfile_c__kfflush
     n_fs_kfile_c__kfgets --> n_fs_kfile_c__kfgetc
     n_fs_kfile_c__kfread --> n_fs_kfile_c__kfgetc
@@ -53,6 +53,7 @@ flowchart LR
     n_fs_kfile_c__kpipe_state -.-> n_headers_pipe_h__pipe_ring_avail
     n_fs_kfile_c__kpipe_state -.-> n_headers_pipe_h__pipe_ring_ropen
     n_fs_kfile_c__kpipe_state -.-> n_headers_pipe_h__pipe_ring_space
+    n_fs_kfile_c__kfopen -.-> n_headers_minifs_h__minifs_access_ino
     n_fs_kfile_c__kfopen -.-> n_headers_minifs_h__minifs_create
     n_fs_kfile_c__kfopen -.-> n_headers_minifs_h__minifs_is_mounted
     n_fs_kfile_c__kfopen -.-> n_headers_minifs_h__minifs_resolve_path
@@ -66,7 +67,6 @@ flowchart LR
     n_fs_kfile_c__kfclose -.-> n_headers_minifs_h__minifs_sync
     n_fs_kfile_c__kfclose -.-> n_headers_pipe_h__pipe_ring_close_reader
     n_fs_kfile_c__kfclose -.-> n_headers_pipe_h__pipe_ring_close_writer
-    n_fs_kfile_c__kfgetc -.-> n_headers_minifs_h__minifs_read
 ```
 
 ## Functions
@@ -75,7 +75,7 @@ flowchart LR
 
 ### `kfile_stdin`
 
-`function` | [fs/kfile.c:15](../../fs/kfile.c#L15)
+`function` | [fs/kfile.c:16](../../fs/kfile.c#L16)
 
 ```c
 KFILE *kfile_stdin(void)
@@ -89,7 +89,7 @@ KFILE *kfile_stdin(void)
 
 ### `kfile_stdout`
 
-`function` | [fs/kfile.c:16](../../fs/kfile.c#L16)
+`function` | [fs/kfile.c:17](../../fs/kfile.c#L17)
 
 ```c
 KFILE *kfile_stdout(void)
@@ -103,7 +103,7 @@ KFILE *kfile_stdout(void)
 
 ### `kfile_stderr`
 
-`function` | [fs/kfile.c:17](../../fs/kfile.c#L17)
+`function` | [fs/kfile.c:18](../../fs/kfile.c#L18)
 
 ```c
 KFILE *kfile_stderr(void)
@@ -117,7 +117,7 @@ KFILE *kfile_stderr(void)
 
 ### `recovery`
 
-`function` | [fs/kfile.c:28](../../fs/kfile.c#L28)
+`function` | [fs/kfile.c:29](../../fs/kfile.c#L29)
 
 ```c
 * halts the machine with no recovery (the DOOM ABI-drift black screen), * so every public KFILE ...
@@ -137,7 +137,7 @@ KFILE *kfile_stderr(void)
 
 ### `kpipe_pair`
 
-`function` | [fs/kfile.c:78](../../fs/kfile.c#L78)
+`function` | [fs/kfile.c:79](../../fs/kfile.c#L79)
 
 ```c
 int kpipe_pair(KFILE **rend_out, KFILE **wend_out)
@@ -164,7 +164,7 @@ The read end drains, the write end appends; the ring (and its refcount) dies wit
 
 ### `kpipe_state`
 
-`function` | [fs/kfile.c:130](../../fs/kfile.c#L130)
+`function` | [fs/kfile.c:131](../../fs/kfile.c#L131)
 
 ```c
 int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen)
@@ -192,7 +192,7 @@ Docstring: Snapshot a pipe's ring under fs_lock (see kernel.h).
 
 ### `kevent_create`
 
-`function` | [fs/kfile.c:148](../../fs/kfile.c#L148)
+`function` | [fs/kfile.c:149](../../fs/kfile.c#L149)
 
 ```c
 KFILE *kevent_create(unsigned long long initval, int semaphore)
@@ -217,7 +217,7 @@ NULL on OOM or an initial value past KEVENT_MAX.
 
 ### `kevent_read`
 
-`function` | [fs/kfile.c:163](../../fs/kfile.c#L163)
+`function` | [fs/kfile.c:164](../../fs/kfile.c#L164)
 
 ```c
 long kevent_read(KFILE *f, unsigned long long *out)
@@ -240,7 +240,7 @@ Docstring: Take the counter (or 1 in semaphore mode). -EAGAIN at 0.
 
 ### `kevent_readable`
 
-`function` | [fs/kfile.c:199](../../fs/kfile.c#L199)
+`function` | [fs/kfile.c:200](../../fs/kfile.c#L200)
 
 ```c
 int kevent_readable(KFILE *f)
@@ -262,7 +262,7 @@ Docstring: 1 when a read would not block.
 
 ### `kevent_writable`
 
-`function` | [fs/kfile.c:204](../../fs/kfile.c#L204)
+`function` | [fs/kfile.c:205](../../fs/kfile.c#L205)
 
 ```c
 int kevent_writable(KFILE *f)
@@ -284,7 +284,7 @@ Docstring: 1 when a write of 1 would not block.
 
 ### `kpipe_is_write_end`
 
-`function` | [fs/kfile.c:209](../../fs/kfile.c#L209)
+`function` | [fs/kfile.c:210](../../fs/kfile.c#L210)
 
 ```c
 int kpipe_is_write_end(KFILE *f)
@@ -306,7 +306,7 @@ Docstring: True when f is the write end of a pipe.
 
 ### `kfopen_dir`
 
-`function` | [fs/kfile.c:243](../../fs/kfile.c#L243)
+`function` | [fs/kfile.c:244](../../fs/kfile.c#L244)
 
 ```c
 KFILE *kfopen_dir(const char *resolved)
@@ -330,7 +330,7 @@ The handle stores the resolved path (with the trailing slash the listing walks) 
 
 ### `kfopen`
 
-`function` | [fs/kfile.c:264](../../fs/kfile.c#L264)
+`function` | [fs/kfile.c:265](../../fs/kfile.c#L265)
 
 ```c
 KFILE *kfopen(const char *path, const char *mode)
@@ -345,7 +345,7 @@ KFILE *kfopen(const char *path, const char *mode)
 
 **Returns:** `KFILE *`
 
-*Calls:* [`minifs_create`](headers.minifs.h.md#minifs_create), [`minifs_is_mounted`](headers.minifs.h.md#minifs_is_mounted), [`minifs_resolve_path`](headers.minifs.h.md#minifs_resolve_path), [`minifs_stat`](headers.minifs.h.md#minifs_stat), [`minifs_truncate`](headers.minifs.h.md#minifs_truncate)
+*Calls:* [`minifs_access_ino`](headers.minifs.h.md#minifs_access_ino), [`minifs_create`](headers.minifs.h.md#minifs_create), [`minifs_is_mounted`](headers.minifs.h.md#minifs_is_mounted), [`minifs_resolve_path`](headers.minifs.h.md#minifs_resolve_path), [`minifs_stat`](headers.minifs.h.md#minifs_stat), [`minifs_truncate`](headers.minifs.h.md#minifs_truncate)
 
 ---
 
@@ -353,7 +353,7 @@ KFILE *kfopen(const char *path, const char *mode)
 
 ### `directory`
 
-`function` | [fs/kfile.c:379](../../fs/kfile.c#L379)
+`function` | [fs/kfile.c:387](../../fs/kfile.c#L387)
 
 ```c
 * empty directory by a directory (-20/-21 for a kind mismatch, -39 for a * non-empty directory)....
@@ -376,7 +376,7 @@ KFILE *kfopen(const char *path, const char *mode)
 
 ### `kfclose`
 
-`function` | [fs/kfile.c:432](../../fs/kfile.c#L432)
+`function` | [fs/kfile.c:440](../../fs/kfile.c#L440)
 
 ```c
 int kfclose(KFILE *f)
@@ -398,7 +398,7 @@ int kfclose(KFILE *f)
 
 ### `kfgetc`
 
-`function` | [fs/kfile.c:477](../../fs/kfile.c#L477)
+`function` | [fs/kfile.c:485](../../fs/kfile.c#L485)
 
 ```c
 int kfgetc(KFILE *f)
@@ -422,7 +422,7 @@ int kfgetc(KFILE *f)
 
 ### `kfgets`
 
-`function` | [fs/kfile.c:518](../../fs/kfile.c#L518)
+`function` | [fs/kfile.c:526](../../fs/kfile.c#L526)
 
 ```c
 char *kfgets(char *buf, int size, KFILE *f)
@@ -446,7 +446,7 @@ char *kfgets(char *buf, int size, KFILE *f)
 
 ### `kfungetc`
 
-`function` | [fs/kfile.c:532](../../fs/kfile.c#L532)
+`function` | [fs/kfile.c:540](../../fs/kfile.c#L540)
 
 ```c
 int kfungetc(int c, KFILE *f)
@@ -467,7 +467,7 @@ int kfungetc(int c, KFILE *f)
 
 ### `kfread`
 
-`function` | [fs/kfile.c:539](../../fs/kfile.c#L539)
+`function` | [fs/kfile.c:547](../../fs/kfile.c#L547)
 
 ```c
 unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f)
@@ -492,7 +492,7 @@ unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f)
 
 ### `kfwrite`
 
-`function` | [fs/kfile.c:585](../../fs/kfile.c#L585)
+`function` | [fs/kfile.c:593](../../fs/kfile.c#L593)
 
 ```c
 unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFILE *f)
@@ -519,7 +519,7 @@ unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFIL
 
 ### `kfseek`
 
-`function` | [fs/kfile.c:651](../../fs/kfile.c#L651)
+`function` | [fs/kfile.c:659](../../fs/kfile.c#L659)
 
 ```c
 int kfseek(KFILE *f, long offset, int whence)
@@ -543,7 +543,7 @@ int kfseek(KFILE *f, long offset, int whence)
 
 ### `kftell`
 
-`function` | [fs/kfile.c:672](../../fs/kfile.c#L672)
+`function` | [fs/kfile.c:680](../../fs/kfile.c#L680)
 
 ```c
 long kftell(KFILE *f)
@@ -563,7 +563,7 @@ long kftell(KFILE *f)
 
 ### `kfflush`
 
-`function` | [fs/kfile.c:676](../../fs/kfile.c#L676)
+`function` | [fs/kfile.c:684](../../fs/kfile.c#L684)
 
 ```c
 int kfflush(KFILE *f)
@@ -587,7 +587,7 @@ int kfflush(KFILE *f)
 
 ### `kfputs`
 
-`function` | [fs/kfile.c:702](../../fs/kfile.c#L702)
+`function` | [fs/kfile.c:710](../../fs/kfile.c#L710)
 
 ```c
 int kfputs(const char *s, KFILE *f)
@@ -610,7 +610,7 @@ int kfputs(const char *s, KFILE *f)
 
 ### `kfputc`
 
-`function` | [fs/kfile.c:708](../../fs/kfile.c#L708)
+`function` | [fs/kfile.c:716](../../fs/kfile.c#L716)
 
 ```c
 int kfputc(int c, KFILE *f)
@@ -633,7 +633,7 @@ int kfputc(int c, KFILE *f)
 
 ### `krewind`
 
-`function` | [fs/kfile.c:713](../../fs/kfile.c#L713)
+`function` | [fs/kfile.c:721](../../fs/kfile.c#L721)
 
 ```c
 void krewind(KFILE *f)

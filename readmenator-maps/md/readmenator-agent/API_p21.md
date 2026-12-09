@@ -1,5 +1,220 @@
-# API (page 21 of 21)
+# API (page 21 of 22)
 Previous: [API_p20.md](API_p20.md)
+
+## progs/wl/wl_mini.h
+Imported by: `progs/src/freedom_wl.c`, `progs/wl/wl_mbox.h`, `progs/wl/wlcomp.c`, `tests/test_wl.c`
+- `wl_hdr_encode` (function) `progs/wl/wl_mini.h:71` `static inline int wl_hdr_encode(unsigned char *dst, int cap,
+        unsigned int id, unsigned in...`
+- `wl_hdr_decode` (function) `progs/wl/wl_mini.h:99` `static inline int wl_hdr_decode(const unsigned char *src, int len,
+        wl_hdr_t *out)`
+- `wl_u32_encode` (function) `progs/wl/wl_mini.h:128` `static inline int wl_u32_encode(unsigned char *dst, int cap, int off,
+        unsigned int v)`
+- `wl_u32_decode` (function) `progs/wl/wl_mini.h:139` `static inline int wl_u32_decode(const unsigned char *src, int len, int off,
+        unsigned int *v)`
+- `wl_strlen_bounded` (function) `progs/wl/wl_mini.h:150` `static inline int wl_strlen_bounded(const char *s)`
+- `wl_str_encode` (function) `progs/wl/wl_mini.h:163` `static inline int wl_str_encode(unsigned char *dst, int cap, int off,
+        const char *s)` -- static inline int wl_strlen_bounded(const char *s) { int n = 0; if (!s) return WL_ERR_STR; while (s[n] != '\0') {...
+- `wl_str_decode` (function) `progs/wl/wl_mini.h:188` `static inline int wl_str_decode(const unsigned char *src, int len, int off,
+        char *dst, in...`
+- `wl_surface_id_valid` (function) `progs/wl/wl_mini.h:214` `static inline int wl_surface_id_valid(unsigned int id)`
+- `wl_pool_id_valid` (function) `progs/wl/wl_mini.h:219` `static inline int wl_pool_id_valid(unsigned int id)`
+- `wl_pool_fit` (function) `progs/wl/wl_mini.h:223` `static inline int wl_pool_fit(int w, int h)`
+- `wl_comp_init` (function) `progs/wl/wl_mini.h:271` `static inline void wl_comp_init(wl_comp_t *c)`
+- `wl_comp_refresh_active` (function) `progs/wl/wl_mini.h:289` `static inline void wl_comp_refresh_active(wl_comp_t *c)` -- Refresh the active flag from z-order: only the top-most mapped, non-minimized surface reads active.
+- `wl_comp_add` (function) `progs/wl/wl_mini.h:309` `static inline int wl_comp_add(wl_comp_t *c, unsigned int id, int w, int h)`
+- `wl_comp_remove` (function) `progs/wl/wl_mini.h:345` `static inline int wl_comp_remove(wl_comp_t *c, unsigned int id)`
+- `wl_comp_focus` (function) `progs/wl/wl_mini.h:372` `static inline int wl_comp_focus(wl_comp_t *c, unsigned int id)`
+- `wl_comp_hit` (function) `progs/wl/wl_mini.h:397` `static inline int wl_comp_hit(const wl_comp_t *c, int x, int y)`
+- `wl_surface_hit_zone` (function) `progs/wl/wl_mini.h:415` `static inline int wl_surface_hit_zone(const wl_surface_t *s, int x, int y)` -- Classify a point inside one surface: close button first, then title drag strip, then the resize rim, else body.
+- `wl_comp_top_visible` (function) `progs/wl/wl_mini.h:441` `static inline int wl_comp_top_visible(const wl_comp_t *c)` -- Slot of the top-most mapped, non-minimized surface, or -1.
+- `wl_comp_set_minimized` (function) `progs/wl/wl_mini.h:460` `static inline int wl_comp_set_minimized(wl_comp_t *c, unsigned int id,
+        int minimized)` -- Minimize/restore one surface.
+- `wl_comp_set_color` (function) `progs/wl/wl_mini.h:487` `static inline int wl_comp_set_color(wl_comp_t *c, unsigned int id, int color)`
+- `wlcomp_render` (function) `progs/wl/wl_mini.h:512` `static inline int wlcomp_render(const wl_comp_t *c, unsigned char *fb,
+        int fb_w, int fb_h)`
+- `wl_comp_set_rect` (function) `progs/wl/wl_mini.h:550` `static inline int wl_comp_set_rect(wl_comp_t *c, unsigned int id,
+        int x, int y, int w, in...` -- Move and resize a mapped surface.
+- `wl_comp_layout_tile` (function) `progs/wl/wl_mini.h:577` `static inline int wl_comp_layout_tile(wl_comp_t *c, int fb_w, int fb_h)` -- Tile every mapped surface over the frame in z-order.
+- `wlcomp_blit` (function) `progs/wl/wl_mini.h:637` `static inline int wlcomp_blit(const wl_comp_t *c, unsigned char *fb,
+        int fb_w, int fb_h, ...` -- Composite the surface stack with real client pixels. px, pw and ph are slot-indexed tables over items[]; a null slot...
+- `body` (function) `progs/wl/wl_mini.h:698` `* resampled into the body (inside the 1 px border, below the title),
+ * the exact rect wl_ev_map ...`
+- `wl_scale_nearest` (function) `progs/wl/wl_mini.h:793` `static inline int wl_scale_nearest(unsigned char *dst, int dw, int dh,
+        const unsigned cha...` -- Nearest-neighbour scale of an indexed frame, the compositor side of a client buffer meeting a layout cell of another...
+- `wl_attach_encode` (function) `progs/wl/wl_mini.h:823` `static inline int wl_attach_encode(unsigned char *dst, int cap,
+        unsigned int pool, int w,...` -- Attach payload: u32 pool id, u32 width, u32 height.
+- `wl_attach_decode` (function) `progs/wl/wl_mini.h:842` `static inline int wl_attach_decode(const unsigned char *src, int len,
+        unsigned int *pool,...`
+- `wl_commit_encode` (function) `progs/wl/wl_mini.h:870` `static inline int wl_commit_encode(unsigned char *dst, int cap,
+        unsigned int id)` -- Commit payload: u32 surface id naming the surface whose attached * buffer becomes visible.
+- `wl_commit_decode` (function) `progs/wl/wl_mini.h:883` `static inline int wl_commit_decode(const unsigned char *src, int len,
+        unsigned int *id)`
+- `wl_clip_encode` (function) `progs/wl/wl_mini.h:907` `static inline int wl_clip_encode(unsigned char *dst, int cap,
+        const unsigned char *text, ...`
+- `wl_clip_decode` (function) `progs/wl/wl_mini.h:930` `static inline int wl_clip_decode(const unsigned char *src, int len,
+        unsigned char *dst, i...`
+- `coords` (function) `progs/wl/wl_mini.h:959` `* coords (mapped by wl_ev_map, -1 when outside), wheel is a * monotonic total the client diffs, scancodes are raw...`
+- `wl_ev_encode` (function) `progs/wl/wl_mini.h:978` `static inline int wl_ev_encode(unsigned char *dst, int cap,
+        const wl_ev_t *ev)`
+- `wl_ev_decode` (function) `progs/wl/wl_mini.h:1008` `static inline int wl_ev_decode(const unsigned char *src, int len,
+        wl_ev_t *ev)`
+- `wl_ev_map` (function) `progs/wl/wl_mini.h:1051` `static inline int wl_ev_map(int fx, int fy, int sx, int sy, int sw,
+        int sh, int rw, int r...` -- Map a frame point into a client's raw buffer coords.
+- `wl_client_init` (function) `progs/wl/wl_mini.h:1092` `static inline void wl_client_init(wl_client_t *cl)`
+- `wl_client_surface` (function) `progs/wl/wl_mini.h:1100` `static inline int wl_client_surface(wl_client_t *cl, unsigned int *id)`
+- `wl_client_pool` (function) `progs/wl/wl_mini.h:1109` `static inline int wl_client_pool(wl_client_t *cl, unsigned int *id)`
+- `wl_stream_init` (function) `progs/wl/wl_mini.h:1129` `static inline void wl_stream_init(wl_stream_t *s)`
+- `wl_stream_feed` (function) `progs/wl/wl_mini.h:1135` `static inline int wl_stream_feed(wl_stream_t *s, const unsigned char *src,
+        int n)`
+- `wl_stream_next` (function) `progs/wl/wl_mini.h:1150` `static inline int wl_stream_next(wl_stream_t *s, int *size)`
+- `wl_stream_consume` (function) `progs/wl/wl_mini.h:1166` `static inline int wl_stream_consume(wl_stream_t *s, int n)`
+- `wl_iface_find` (function) `progs/wl/wl_mini.h:1187` `static inline int wl_iface_find(const char *name)`
+- `wl_comp_attach_buf` (function) `progs/wl/wl_mini.h:1218` `static inline int wl_comp_attach_buf(wl_comp_t *c, unsigned int id,
+        unsigned int pool, in...` -- Bind an attached buffer to a surface, keeping its position.
+- `wl_dispatch` (function) `progs/wl/wl_mini.h:1245` `static inline int wl_dispatch(wl_comp_t *c, wl_client_t *cl,
+        unsigned int id, unsigned in...` -- Route one framed request to the compositor state, the protocol.c plus server.c shape collapsed into one pure function.
+
+## progs/wl/wl_pixbuf.h
+Depends on: `kernel/string.c`
+Imported by: `progs/wl/wlcomp.c`, `tests/test_wl.c`
+- `wpix_init` (function) `progs/wl/wl_pixbuf.h:63` `static int wpix_init(struct wpix_store *s)` -- unsigned char *p; int w; int h; }; /** Docstring: slot caches plus one reusable raw/decode scratch pair. struct...
+- `wpix_free` (function) `progs/wl/wl_pixbuf.h:78` `static void wpix_free(struct wpix_store *s)` -- size_t k = 0; if (s == NULL) return -1; for (k = 0; k < (size_t)WPIX_MAX_SLOTS; k++) { s->slots[k].p = NULL...
+- `wpix_used` (function) `progs/wl/wl_pixbuf.h:95` `static size_t wpix_used(const struct wpix_store *s)` -- for (k = 0; k < (size_t)WPIX_MAX_SLOTS; k++) { free(s->slots[k].p); s->slots[k].p = NULL; s->slots[k].w = 0...
+- `wpix_ptr` (function) `progs/wl/wl_pixbuf.h:107` `static unsigned char *wpix_ptr(struct wpix_store *s, int idx)` -- /** Docstring: live pixel bytes held across all slots. static size_t wpix_used(const struct wpix_store *s) { size_t...
+- `wpix_raw` (function) `progs/wl/wl_pixbuf.h:115` `static unsigned char *wpix_raw(struct wpix_store *s)` -- n += (size_t)s->slots[k].w * (size_t)s->slots[k].h; } return n; } /** Docstring: readable pixels for slot idx, null...
+- `wpix_dst` (function) `progs/wl/wl_pixbuf.h:121` `static unsigned char *wpix_dst(struct wpix_store *s)` -- static unsigned char *wpix_ptr(struct wpix_store *s, int idx) { if (s == NULL || idx < 0 || idx >= WPIX_MAX_SLOTS)...
+- `wpix_drop` (function) `progs/wl/wl_pixbuf.h:127` `static void wpix_drop(struct wpix_store *s, int idx)` -- /** Docstring: raw scratch for mailbox file reads, null below capacity. static unsigned char *wpix_raw(struct...
+- `wpix_tmp` (function) `progs/wl/wl_pixbuf.h:136` `static int wpix_tmp(struct wpix_store *s, size_t need)` -- if (s == NULL) return NULL; return s->tmp_dst; } /** Docstring: drop slot pixels and release its memory to the...
+- `wpix_ensure` (function) `progs/wl/wl_pixbuf.h:153` `static int wpix_ensure(struct wpix_store *s, int idx, int w, int h)` -- if (s == NULL) return -1; if (need == 0 || need > (size_t)WPIX_SLOT_MAX) return -1; if (s->tmp_cap >= need) return...
+- `wpix_commit` (function) `progs/wl/wl_pixbuf.h:175` `static int wpix_commit(struct wpix_store *s, int idx, const unsigned char *src, int w, int h)` -- if (s->slots[idx].p != NULL && s->slots[idx].w == w && s->slots[idx].h == h) return 0; if (s->slots[idx].p != NULL...
+
+## progs/wl/wlcomp.c
+Depends on: `kernel/string.c`, `progs/minios_abi.h`, `progs/nk_palette.h`, `progs/wl/wl_client.h`, `progs/wl/wl_mbox.h`, `progs/wl/wl_mini.h`, `progs/wl/wl_pixbuf.h`
+- `wlcomp_sys_title` (function) `progs/wl/wlcomp.c:57` `static long wlcomp_sys_title(const char *t)`
+- `wlcomp_sys_present` (function) `progs/wl/wlcomp.c:65` `static long wlcomp_sys_present(long buf)`
+- `wlcomp_sys_present_origin` (function) `progs/wl/wlcomp.c:73` `static long wlcomp_sys_present_origin(long buf, int *origin)`
+- `wlcomp_sys_palette` (function) `progs/wl/wlcomp.c:81` `static long wlcomp_sys_palette(unsigned char *pal)`
+- `wlcomp_sys_mouse` (function) `progs/wl/wlcomp.c:89` `static long wlcomp_sys_mouse(int *m)`
+- `wlcomp_sys_kbd` (function) `progs/wl/wlcomp.c:97` `static long wlcomp_sys_kbd(void)`
+- `wlcomp_sys_kbd_raw` (function) `progs/wl/wlcomp.c:105` `static long wlcomp_sys_kbd_raw(long on)`
+- `wlcomp_sys_vga_mode` (function) `progs/wl/wlcomp.c:113` `static long wlcomp_sys_vga_mode(long on)`
+- `wlcomp_sys_yield` (function) `progs/wl/wlcomp.c:121` `static long wlcomp_sys_yield(void)`
+- `wlcomp_sys_dir_list` (function) `progs/wl/wlcomp.c:129` `static long wlcomp_sys_dir_list(const char *path, char *buf, long cap)`
+- `wlcomp_palette` (function) `progs/wl/wlcomp.c:139` `static int wlcomp_palette(void)` -- Upload the shared hybrid palette so indexed pixels expand through * desktop-exact colors on every VBE mode instead...
+- `wlcomp_pattern` (function) `progs/wl/wlcomp.c:150` `static void wlcomp_pattern(unsigned char *dst, int w, int h,
+        unsigned char a, unsigned ch...` -- Paint a deterministic test pattern so the demo proves real pixels * travelled the blit path instead of solid fills.
+- `wlcomp_demo` (function) `progs/wl/wlcomp.c:189` `static int wlcomp_demo(wl_comp_t *c)`
+- `wlcomp_demo_blit` (function) `progs/wl/wlcomp.c:214` `static int wlcomp_demo_blit(wl_comp_t *c, unsigned char *fb)` -- if (wl_comp_add(c, s1, 320, 200) != WL_ERR_OK) return 1; if (wl_comp_set_color(c, s0, 4) != WL_ERR_OK) return 1; if...
+- `wlcomp_emit` (function) `progs/wl/wlcomp.c:260` `static int wlcomp_emit(unsigned char *s, int cap, int o, unsigned int id,
+        unsigned int op...` -- wlcomp_pattern(p1, w1, h1, cfg.check_a, cfg.check_b, 1); px[c->order[0]] = p0; pw[c->order[0]] = w0; ph[c->order[0]]...
+- `wlcomp_session` (function) `progs/wl/wlcomp.c:272` `static int wlcomp_session(wl_comp_t *c, wl_client_t *cl)` -- Drive a full client session through stream plus dispatch.
+- `wlcomp_selftest` (function) `progs/wl/wlcomp.c:345` `static int wlcomp_selftest(void)`
+- `wlserv_init` (function) `progs/wl/wlcomp.c:418` `static void wlserv_init(wlserv_t *s)`
+- `wlserv_slot` (function) `progs/wl/wlcomp.c:437` `static int wlserv_slot(const wl_comp_t *c, unsigned int id)` -- wpix_init(&wlserv_raw); for (i = 0; i < WL_MAX_SURFACES; i++) { s->pw[i] = 0; s->ph[i] = 0; s->rw[i] = 0; s->rh[i] =...
+- `wlserv_recolor` (function) `progs/wl/wlcomp.c:450` `static void wlserv_recolor(wl_comp_t *c)` -- Paint every mapped slot a distinct desktop-exact ink so clients * without pixels still read as separate windows.
+- `wlserv_present` (function) `progs/wl/wlcomp.c:467` `static int wlserv_present(wlserv_t *s)` -- Composite the cached pixels and present with palette uploaded, capturing the content origin for pointer translation.
+- `wlserv_load_raw` (function) `progs/wl/wlcomp.c:502` `static int wlserv_load_raw(wlserv_t *s, int b, int idx)` -- Reload the raw copy of one slot from its box .raw file.
+- `wlserv_fit` (function) `progs/wl/wlcomp.c:547` `static void wlserv_fit(wlserv_t *s)` -- Fit every mapped surface to its laid-out size: reload the box raw copy only when the client published since the last...
+- `wlserv_gc_strays` (function) `progs/wl/wlcomp.c:609` `static void wlserv_gc_strays(void)` -- Unlink stray .msg files no client owns: names that fail the exact mailbox parse can never dispatch, so they are dead...
+- `wlserv_focus_box` (function) `progs/wl/wlcomp.c:664` `static int wlserv_focus_box(const wlserv_t *s)` -- Server-to-client input delivery (ADR-0026 live step).
+- `wlserv_key` (function) `progs/wl/wlcomp.c:686` `static void wlserv_key(wlserv_t *s, unsigned char byte)` -- Queue one raw byte for the focused client.
+- `wlserv_ev_clear` (function) `progs/wl/wlcomp.c:706` `static void wlserv_ev_clear(wlserv_t *s, int b)` -- b = wlserv_focus_box(s); if (b < 0) return; n = wlserv_ev_npend[b]; if (n >= WL_EV_SC_MAX) { for (i = 0; i + 1 <...
+- `wlserv_push_ev` (function) `progs/wl/wlcomp.c:717` `static void wlserv_push_ev(wlserv_t *s, int fx, int fy, int buttons)` -- Push the current input state to the focused box.
+- `wlserv_clean_ev` (function) `progs/wl/wlcomp.c:765` `static void wlserv_clean_ev(void)` -- Unlink every stale .ev file so no dead input replays after a restart.
+- `wlserv_close` (function) `progs/wl/wlcomp.c:798` `static int wlserv_close(wlserv_t *s, unsigned int id)` -- Close one surface by id: remove it, free its box slot for the next client, drop its cache and unlink its raw pixels.
+- `wlserv_box_known` (function) `progs/wl/wlcomp.c:830` `static int wlserv_box_known(const wlserv_t *s, const char *box)` -- if (s->boxes[b].used) { if (wl_mbox_raw_name(path, sizeof path, s->boxes[b].box) > 0) unlink(path); if...
+- `forever` (function) `progs/wl/wlcomp.c:844` `* one of the WL_MAX_SURFACES slots forever (eight bad names used to lock
+ * every real client out...`
+- `wlserv_drain` (function) `progs/wl/wlcomp.c:933` `static int wlserv_drain(wlserv_t *s)` -- Drain at most WL_MBOX_POLL_MAX mailbox files: validate every frame before dispatch, unlink what was consumed, and...
+- `wlclient_find` (function) `progs/wl/wlcomp.c:1005` `static const wlclient_pat_t *wlclient_find(const char *name)`
+- `wlcomp_client` (function) `progs/wl/wlcomp.c:1034` `static int wlcomp_client(const char *box, const char *pat)` -- Attach one client surface from a second process through the shared wl_client.h transport: pixels first so the server...
+- `wlcomp_path` (function) `progs/wl/wlcomp.c:1103` `static int wlcomp_path(char *dst, int cap, const char *name)` -- Join WL_MBOX_DIR + '/' + name into dst.
+- `wlserv_relayout_present` (function) `progs/wl/wlcomp.c:1123` `static int wlserv_relayout_present(wlserv_t *s)` -- Tile, refit pixels and present.
+- `wlcomp_clean` (function) `progs/wl/wlcomp.c:1137` `static int wlcomp_clean(void)` -- static int wlserv_relayout_present(wlserv_t *s) { if (!s) return 1; if (wl_comp_layout_tile(&s->comp, WLCOMP_W...
+- `wlcomp_once` (function) `progs/wl/wlcomp.c:1165` `static int wlcomp_once(void)` -- Drain once and exit so scripts prove multiprocess composition * through the gfx frames counter without an...
+- `wlcomp_server` (function) `progs/wl/wlcomp.c:1197` `static int wlcomp_server(void)` -- Interactive desktop: click focuses, title drag moves, rim drag resizes, close box closes, pure pointer motion...
+- `main` (function) `progs/wl/wlcomp.c:1467` `int main(int argc, char **argv)`
+
+## qga.c
+Depends on: `headers/qga.h`, `headers/rtc.h`
+- `channel` (function) `qga.c:10` `* * Polled channel (no interrupt controller): qga_init sets up COM2 and * qga_poll, called from raw_blocking_getc...`
+- `qga_tx_ready` (function) `qga.c:27` `static int qga_tx_ready(void)`
+- `qga_rx_ready` (function) `qga.c:28` `static int qga_rx_ready(void)`
+- `qga_putc` (function) `qga.c:30` `static void qga_putc(char c)`
+- `qga_init` (function) `qga.c:35` `void qga_init(void)`
+- `qga_ws` (function) `qga.c:56` `static int qga_ws(char c)`
+- `qga_parse_object` (function) `qga.c:65` `static int qga_parse_object(const char **pp, struct qga_pair *out, int max,
+                     ...` -- Parse a JSON object whose members are stored flat into out[*count..]: a nested object's members keep the parent key...
+- `qga_parse_flat` (function) `qga.c:147` `static int qga_parse_flat(const char *s, struct qga_pair *out, int max)` -- Parse a request line into the flat pair table.
+- `qga_get_str` (function) `qga.c:158` `static const char *qga_get_str(const struct qga_pair *pairs, int n, const char *key)`
+- `qga_get_int` (function) `qga.c:166` `static int qga_get_int(const struct qga_pair *pairs, int n, const char *key, long *out)`
+- `qga_resp_reset` (function) `qga.c:184` `static void qga_resp_reset(void)`
+- `qga_resp_puts` (function) `qga.c:186` `static void qga_resp_puts(const char *s)`
+- `qga_resp_putc_enc` (function) `qga.c:194` `static void qga_resp_putc_enc(char c)`
+- `qga_resp_put_long` (function) `qga.c:201` `static void qga_resp_put_long(long v)` -- Append the decimal form of v (a separate helper so no varargs forwarding is * needed; the kernel formatter is not...
+- `qga_err` (function) `qga.c:210` `static void qga_err(const char *klass, const char *desc)`
+- `qga_puts_resp` (function) `qga.c:218` `static void qga_puts_resp(void)`
+- `qga_b64_encode` (function) `qga.c:231` `static void qga_b64_encode(const unsigned char *in, int n)`
+- `qga_cmd_get_time` (function) `qga.c:281` `static void qga_cmd_get_time(void)`
+- `qga_cmd_exec` (function) `qga.c:306` `static void qga_cmd_exec(const struct qga_pair *pairs, int n)` -- guest-exec runs a shell command line; output goes to the console (the `>` redirect still captures it).
+- `qga_cmd_shutdown` (function) `qga.c:316` `static void qga_cmd_shutdown(const struct qga_pair *pairs, int n)`
+- `qga_file_size` (function) `qga.c:329` `static int qga_file_size(const KFILE *f)`
+- `qga_cmd_file_open` (function) `qga.c:334` `static void qga_cmd_file_open(const struct qga_pair *pairs, int n)`
+- `qga_cmd_file_read` (function) `qga.c:360` `static void qga_cmd_file_read(const struct qga_pair *pairs, int n)`
+- `qga_cmd_file_close` (function) `qga.c:384` `static void qga_cmd_file_close(const struct qga_pair *pairs, int n)`
+- `qga_dispatch` (function) `qga.c:401` `static void qga_dispatch(struct qga_pair *pairs, int n)`
+- `qga_poll` (function) `qga.c:446` `void qga_poll(void)` -- Accumulate bytes until a complete line, then parse and answer it.
+
+## smp.c
+Depends on: `headers/acpi_hw.h`, `headers/ap_stub.h`, `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/cpu_setup.h`, `headers/arch/x86/msr.h`, `headers/sched.h`, `headers/smp.h`
+- `syscall_entry` (function) `smp.c:105` `extern void syscall_entry(void);` -- Per-AP kernel stack for the idle loop entry (the 2 KB stub stack is * too shallow for the loop's C frames plus...
+- `lapic_read` (function) `smp.c:107` `static unsigned lapic_read(unsigned off)`
+- `lapic_write` (function) `smp.c:110` `static void lapic_write(unsigned off, unsigned val)`
+- `smp_nmi_broadcast` (function) `smp.c:132` `void smp_nmi_broadcast(void)` -- Broadcast an NMI to every other CPU (TLB shootdown, kernel/mm/tlb.c).
+- `map_lapic` (function) `smp.c:147` `static int map_lapic(void)` -- Map the LAPIC so the BSP can program the ICR, and the APs can read their id registers.
+- `ap_delay` (function) `smp.c:160` `static void ap_delay(void)`
+- `lapic_calibrate` (function) `smp.c:189` `static void lapic_calibrate(void)`
+- `ap_lapic_timer_start` (function) `smp.c:223` `static void ap_lapic_timer_start(void)` -- ifdef MINIOS_AP_TIMER
+- `ap_lapic_timer_init` (function) `smp.c:229` `static void ap_lapic_timer_init(void)` -- endif
+- `BSP` (function) `smp.c:286` `* were programmed only on the BSP (syscall_init runs in kmain), so * an AP's first sysretq loaded SS from a zeroed...`
+- `routine` (function) `smp.c:314` `* routine (FreeDom's fetch threads, under -smp 2). */ cpu_enable_caches();`
+- `lapic_icr_wait` (function) `smp.c:372` `static void lapic_icr_wait(void)` -- it.
+- `lapic_send_to` (function) `smp.c:381` `static void lapic_send_to(unsigned apic_id, unsigned icr_lo)` -- __asm__ volatile("sti; hlt; cli"); } } /** Docstring: Wait for the ICR delivery-status bit to clear, bounded. static...
+- `smp_wait_ms` (function) `smp.c:389` `static void smp_wait_ms(unsigned long ms)` -- __asm__ volatile("pause"); spins++; } } /** Docstring: Send one IPI to a single xAPIC destination. static void...
+- `smp_start_ap` (function) `smp.c:396` `static int smp_start_ap(unsigned apic_id)` -- Docstring: Start one AP by APIC id with INIT-SIPI-SIPI and wait until it * has left the shared stub stack.
+- `smp_start_from_madt` (function) `smp.c:419` `static void smp_start_from_madt(const acpi_info_t *a)` -- Docstring: MADT-driven bring-up: one targeted INIT-SIPI-SIPI per enabled processor, strictly one at a time (the stub...
+- `smp_init` (function) `smp.c:441` `void smp_init(void)`
+- `INIT` (function) `smp.c:474` `* INIT (edge-triggered): resets APs to wait-for-SIPI state. * QEMU 11 drops level-triggered INIT (delivery status...`
+
+## tools/abi_stamp.c
+Depends on: `progs/minios_abi.h`
+- `main` (function) `tools/abi_stamp.c:14` `int main(void)`
+
+## tools/boot_run.sh
+- `wait_for` (function) `tools/boot_run.sh:31` -- wait_for <fixed string> <seconds>: block until the guest output shows it.
+
+## tools/boot_wl.py
+Depends on: `kernel/time.c`
+- `WlBoot.__init__` (method) `tools/boot_wl.py:68` `def __init__(self, cfg)`
+- `WlBoot.fail` (method) `tools/boot_wl.py:75` `def fail(self, msg)`
+- `WlBoot.close` (method) `tools/boot_wl.py:80` `def close(self)`
+- `WlBoot.boot` (method) `tools/boot_wl.py:91` `def boot(self)`
+- `WlBoot.snapshot` (method) `tools/boot_wl.py:107` `def snapshot(self, timeout)`
+- `WlBoot.wait_prompt` (method) `tools/boot_wl.py:124` `def wait_prompt(self)`
+- `WlBoot.send` (method) `tools/boot_wl.py:135` `def send(self, line)`
+- `WlBoot.send_wait` (method) `tools/boot_wl.py:142` `def send_wait(self, line, timeout)`
+- `WlBoot.setup` (method) `tools/boot_wl.py:154` `def setup(self)`
+- `WlBoot.qmp` (method) `tools/boot_wl.py:165` `def qmp(self, obj)`
+- `WlBoot.headless` (method) `tools/boot_wl.py:182` `def headless(self)`
+- `WlBoot.proxy` (method) `tools/boot_wl.py:195` `def proxy(self)`
+- `main` (function) `tools/boot_wl.py:226` `def main()`
+
+## tools/check_abi_numbers.py
+- `normalize` (function) `tools/check_abi_numbers.py:142` `def normalize(minios_name)`
+- `parse_abi` (function) `tools/check_abi_numbers.py:146` `def parse_abi(path)`
+- `parse_ld_stubs` (function) `tools/check_abi_numbers.py:157` `def parse_ld_stubs(path)` -- Read the sibling ld's built-in libc stubs: symbol -> syscall number.
+- `parse_dispatch` (function) `tools/check_abi_numbers.py:164` `def parse_dispatch(path)`
+- `main` (function) `tools/check_abi_numbers.py:177` `def main()`
 
 ## tools/check_addons.py
 - `load_parser` (function) `tools/check_addons.py:22` `def load_parser()`
@@ -26,6 +241,13 @@ Previous: [API_p20.md](API_p20.md)
 - `parse_mutations` (function) `tools/check_mutant_anchors.py:58` `def parse_mutations(text)` -- Extract (name, expression, target) triples from the MUTATIONS block.
 - `anchor_matches` (function) `tools/check_mutant_anchors.py:84` `def anchor_matches(repo, target, expr)` -- Apply the sed expression to a scratch copy; True when it changes it.
 - `main` (function) `tools/check_mutant_anchors.py:105` `def main()` -- Entry point: report anchors that change nothing and exit nonzero.
+
+## tools/check_provenance.py
+- `load_manifest` (function) `tools/check_provenance.py:35` `def load_manifest(cfg)` -- Read and return the manifest object, raising on unreadable JSON.
+- `expand_scan` (function) `tools/check_provenance.py:41` `def expand_scan(patterns)` -- Expand scan patterns to a sorted, deduplicated list of paths.
+- `check_entry` (function) `tools/check_provenance.py:49` `def check_entry(path, entry, allowed, cfg)` -- Return failure strings for one manifest entry.
+- `check_manifest` (function) `tools/check_provenance.py:63` `def check_manifest(manifest, cfg)` -- Return failure strings for the whole manifest.
+- `main` (function) `tools/check_provenance.py:86` `def main()` -- Entry point used by lint and CI.
 
 ## tools/check_spin_discipline.py
 - `iter_functions` (function) `tools/check_spin_discipline.py:38` `def iter_functions(path)` -- Yield (name, first_line, body_lines) with a brace-depth split.
@@ -145,10 +367,10 @@ Depends on: `kernel/time.c`
 - `FS.__init__` (method) `tools/minifs_dump.py:26` `def __init__(self, fn)`
 - `FS.blk` (method) `tools/minifs_dump.py:29` `def blk(self, n)`
 - `FS.inode` (method) `tools/minifs_dump.py:38` `def inode(self, i)`
-- `FS.read` (method) `tools/minifs_dump.py:47` `def read(self, ino)`
-- `FS.resolve` (method) `tools/minifs_dump.py:67` `def resolve(self, path)`
-- `FS.ls` (method) `tools/minifs_dump.py:86` `def ls(self, ino, prefix)`
-- `main` (function) `tools/minifs_dump.py:105` `def main()`
+- `FS.read` (method) `tools/minifs_dump.py:48` `def read(self, ino)`
+- `FS.resolve` (method) `tools/minifs_dump.py:68` `def resolve(self, path)`
+- `FS.ls` (method) `tools/minifs_dump.py:87` `def ls(self, ino, prefix)`
+- `main` (function) `tools/minifs_dump.py:106` `def main()`
 
 ## tools/minifs_fsck.py
 - `u16` (function) `tools/minifs_fsck.py:13` `def u16(d, o)`
@@ -252,178 +474,5 @@ Depends on: `kernel/time.c`
 - `build_zip` (function) `tools/mkcpyzip.py:22` `def build_zip(lib_dir, out_zip, skip)` -- Write out_zip with the Lib tree minus skip dirs; return file count.
 - `main` (function) `tools/mkcpyzip.py:41` `def main()`
 
-## tools/mkfs.minifs.py
-- `roundup4` (function) `tools/mkfs.minifs.py:28` `def roundup4(v)`
-- `div_round_up` (function) `tools/mkfs.minifs.py:31` `def div_round_up(n, d)`
-- `crc16` (function) `tools/mkfs.minifs.py:34` `def crc16(data)`
-- `crc32` (function) `tools/mkfs.minifs.py:42` `def crc32(data)`
-- `count_free` (function) `tools/mkfs.minifs.py:50` `def count_free(bitmap, count)` -- Clear bits among the first count bits of bitmap: the superblock free counters must equal what the kernel allocator...
-- `MiniFS.__init__` (method) `tools/mkfs.minifs.py:57` `def __init__(self, total_blocks)`
-- `MiniFS.mark_inodes_used` (method) `tools/mkfs.minifs.py:80` `def mark_inodes_used(self, start, count)`
-- `MiniFS.mark_blocks_used` (method) `tools/mkfs.minifs.py:84` `def mark_blocks_used(self, start, count)`
-- `MiniFS.alloc_inode` (method) `tools/mkfs.minifs.py:88` `def alloc_inode(self)`
-- `MiniFS.alloc_block` (method) `tools/mkfs.minifs.py:94` `def alloc_block(self)`
-- `MiniFS.create_root` (method) `tools/mkfs.minifs.py:100` `def create_root(self)`
-- `MiniFS.seal_inode` (method) `tools/mkfs.minifs.py:108` `def seal_inode(self, ino)` -- Store the inode checksum over its first 124 bytes; every mutation reseals, or the kernel rejects the inode on read.
-- `MiniFS.create_inode` (method) `tools/mkfs.minifs.py:113` `def create_inode(self, mode, links)`
-- `MiniFS.inode_set_size` (method) `tools/mkfs.minifs.py:120` `def inode_set_size(self, ino, size)`
-- `MiniFS.inode_set_block` (method) `tools/mkfs.minifs.py:124` `def inode_set_block(self, ino, logblk, phys)`
-- `MiniFS.add_dir_entry` (method) `tools/mkfs.minifs.py:154` `def add_dir_entry(self, dir_ino, name, child_ino, ftype)`
-- `MiniFS.claim_name` (method) `tools/mkfs.minifs.py:192` `def claim_name(self, parent_ino, name, is_dir)` -- Record name in parent_ino.
-- `MiniFS.write_file` (method) `tools/mkfs.minifs.py:205` `def write_file(self, parent_ino, name, data)`
-- `MiniFS.write_dir` (method) `tools/mkfs.minifs.py:224` `def write_dir(self, parent_ino, name)`
-- `MiniFS.serialize` (method) `tools/mkfs.minifs.py:236` `def serialize(self)`
-- `main` (function) `tools/mkfs.minifs.py:280` `def main()`
-- `pack_tree` (function) `tools/mkfs.minifs.py:310` `def pack_tree(parent_ino, path, rel)`
 
-## tools/mkpak1.py
-- `main` (function) `tools/mkpak1.py:29` `def main()`
-
-## tools/mkramdisk.py
-- `read_fname_bytes` (function) `tools/mkramdisk.py:41` `def read_fname_bytes(kernel_h_path)` -- Parse RAMDISK_FNAME_LEN from headers/kernel.h; fail closed.
-- `pack_name` (function) `tools/mkramdisk.py:64` `def pack_name(path, common)`
-- `main` (function) `tools/mkramdisk.py:74` `def main()`
-
-## tools/mkvocab.py
-- `bytes_to_unicode` (function) `tools/mkvocab.py:18` `def bytes_to_unicode()` -- Reversible byte to unicode map used by the GPT-2 encoder.
-- `main` (function) `tools/mkvocab.py:35` `def main(encoder_path, vocab_path)` -- Convert encoder.json to the VOCB binary vocabulary.
-
-## tools/mutate.sh
-- `usage` (function) `tools/mutate.sh:51`
-- `restore_sources` (function) `tools/mutate.sh:142`
-- `cleanup` (function) `tools/mutate.sh:149`
-- `record` (function) `tools/mutate.sh:600`
-- `find_index` (function) `tools/mutate.sh:606` -- Locate a mutant by name.
-
-## tools/probe_compute_vga.py
-Depends on: `kernel/time.c`
-- `main` (function) `tools/probe_compute_vga.py:22` `def main()`
-- `send` (function) `tools/probe_compute_vga.py:55` `def send(line)`
-- `poll` (function) `tools/probe_compute_vga.py:61` `def poll(timeout)`
-- `qmp` (function) `tools/probe_compute_vga.py:88` `def qmp(obj)`
-- `rel` (function) `tools/probe_compute_vga.py:97` `def rel(dx, dy)`
-- `dump` (function) `tools/probe_compute_vga.py:104` `def dump(name)`
-
-## tools/probe_minicraft.py
-Depends on: `kernel/time.c`
-- `main` (function) `tools/probe_minicraft.py:34` `def main()`
-- `send` (function) `tools/probe_minicraft.py:68` `def send(line)`
-- `poll` (function) `tools/probe_minicraft.py:74` `def poll(timeout)`
-- `grab` (function) `tools/probe_minicraft.py:85` `def grab(pat, timeout)`
-- `qkey` (function) `tools/probe_minicraft.py:143` `def qkey(qcode, down)`
-- `pos` (function) `tools/probe_minicraft.py:154` `def pos(tag)`
-
-## tools/qga_client.py
-Depends on: `kernel/time.c`
-- `send_command` (function) `tools/qga_client.py:33` `def send_command(sock, cmd, args)`
-- `read_reply` (function) `tools/qga_client.py:41` `def read_reply(sock, timeout)` -- Read one newline-terminated JSON object from the agent.
-- `connect` (function) `tools/qga_client.py:57` `def connect(path)`
-- `main` (function) `tools/qga_client.py:74` `def main(argv)`
-
-## tools/repro_gui.py
-Depends on: `kernel/time.c`
-- `read_serial` (function) `tools/repro_gui.py:30` `def read_serial(master, timeout)`
-- `QMP.__init__` (method) `tools/repro_gui.py:47` `def __init__(self, path)`
-- `QMP.cmd` (method) `tools/repro_gui.py:59` `def cmd(self, obj)`
-- `QMP.mouse` (method) `tools/repro_gui.py:78` `def mouse(self, dx, dy, left)`
-- `QMP.key` (method) `tools/repro_gui.py:87` `def key(self, qcode, down)`
-- `main` (function) `tools/repro_gui.py:92` `def main()`
-- `send` (function) `tools/repro_gui.py:113` `def send(line)`
-- `mouse_state` (function) `tools/repro_gui.py:118` `def mouse_state()`
-
-## tools/sign_elf.py
-- `sha512` (function) `tools/sign_elf.py:61` `def sha512(data)` -- One-shot SHA-512.
-- `encodepoint_raw` (function) `tools/sign_elf.py:66` `def encodepoint_raw(x, y)` -- Encode affine (x, y) to 32 bytes.
-- `edwards_add` (function) `tools/sign_elf.py:71` `def edwards_add(p, q)` -- Add two extended points, all math mod field_p.
-- `scalarmult` (function) `tools/sign_elf.py:88` `def scalarmult(p, e)` -- Multiply extended point p by scalar e.
-- `base_point` (function) `tools/sign_elf.py:99` `def base_point()` -- Recompute the base point from y = 4/5.
-- `publickey` (function) `tools/sign_elf.py:112` `def publickey(seed)` -- Derive the 32-byte public key from a 32-byte seed.
-- `sign_digest` (function) `tools/sign_elf.py:121` `def sign_digest(digest, seed)` -- Sign a 64-byte canonical digest, returning 64 signature bytes.
-- `pad_to` (function) `tools/sign_elf.py:135` `def pad_to(blob, alignment)` -- Pad blob with zero bytes up to alignment.
-- `parse_ehdr` (function) `tools/sign_elf.py:143` `def parse_ehdr(data)` -- Unpack the ELF header, raising ValueError when truncated.
-- `parse_phdrs` (function) `tools/sign_elf.py:158` `def parse_phdrs(data, ehdr)` -- Unpack the program headers, raising ValueError when out of range.
-- `canonical_digest` (function) `tools/sign_elf.py:172` `def canonical_digest(data, ehdr, phdrs)` -- Build the kernel-agreed digest: entry plus PT_LOAD segments.
-- `find_note_slots` (function) `tools/sign_elf.py:199` `def find_note_slots(data, ehdr, phdrs)` -- Locate patchable signature slots, returning file offsets of descs.
-- `find_section_slot` (function) `tools/sign_elf.py:222` `def find_section_slot(data, ehdr)` -- Locate the .note.minios.sign section descriptor, else -1.
-- `append_section` (function) `tools/sign_elf.py:257` `def append_section(data, ehdr, desc)` -- Append a .note.minios.sign section, returning the new image.
-- `pub_for_key` (function) `tools/sign_elf.py:305` `def pub_for_key(key_id)` -- Resolve the trusted public key for checking without secrets.
-- `key_material` (function) `tools/sign_elf.py:321` `def key_material(key_id)` -- Resolve the signing seed and public key for a key id.
-- `process` (function) `tools/sign_elf.py:341` `def process(path, key_id, check_only)` -- Sign or verify one file, returning (action, detail).
-- `verify_external` (function) `tools/sign_elf.py:395` `def verify_external(sig, digest, pub)` -- Verify with PyNaCl when present, else the local fallback.
-- `fallback_verify` (function) `tools/sign_elf.py:408` `def fallback_verify(sig, digest, pub)` -- Pure-python Ed25519 verify for hosts without PyNaCl.
-- `decode_point` (function) `tools/sign_elf.py:429` `def decode_point(raw)` -- Decode a point encoding to extended coordinates.
-- `points_equal` (function) `tools/sign_elf.py:447` `def points_equal(p, q)` -- Compare extended points by cross-multiplied coordinates.
-- `main` (function) `tools/sign_elf.py:454` `def main(argv)` -- Drive signing or checking over files and directory walks.
-
-## tools/update_sources.py
-- `GitResult.ok` (method) `tools/update_sources.py:211` `def ok(self)`
-- `Outcome.changed` (method) `tools/update_sources.py:228` `def changed(self)`
-- `run_git` (function) `tools/update_sources.py:236` `def run_git(git, cwd)` -- Run git in a directory and capture its output.
-- `git_out` (function) `tools/update_sources.py:253` `def git_out(git, cwd)` -- Run git and return stdout, or the empty string on failure.
-- `head_sha` (function) `tools/update_sources.py:261` `def head_sha(git, path)` -- Return the checked-out revision, or the empty string.
-- `short_sha` (function) `tools/update_sources.py:266` `def short_sha(sha)` -- Shorten a revision for display.
-- `current_branch` (function) `tools/update_sources.py:271` `def current_branch(git, path)` -- Return the checked-out branch name, empty when detached.
-- `is_dirty` (function) `tools/update_sources.py:276` `def is_dirty(git, path)` -- Report whether the worktree carries uncommitted changes.
-- `is_shallow` (function) `tools/update_sources.py:281` `def is_shallow(git, path)` -- Report whether the checkout is a shallow clone.
-- `resolve_path` (function) `tools/update_sources.py:286` `def resolve_path(directory)` -- Resolve a checkout directory against the repository root.
-- `fetch_upstream` (function) `tools/update_sources.py:294` `def fetch_upstream(git, path, branch, shallow_depth)` -- Fetch the upstream branch, optionally with a bounded depth.
-- `deepen_upstream` (function) `tools/update_sources.py:306` `def deepen_upstream(git, path, branch, commits)` -- Deepen a shallow checkout so a fast-forward becomes provable.
-- `upstream_target` (function) `tools/update_sources.py:316` `def upstream_target(git, path, branch)` -- Return the revision the upstream branch points at.
-- `ahead_behind` (function) `tools/update_sources.py:325` `def ahead_behind(git, path, branch)` -- Return the (ahead, behind) commit counts against the upstream branch.
-- `fast_forward` (function) `tools/update_sources.py:339` `def fast_forward(git, path, target)` -- Merge an upstream revision, refusing anything but a fast-forward.
-- `reconcile` (function) `tools/update_sources.py:344` `def reconcile(git, path, target, strategy)` -- Integrate an upstream revision into a branch that carries local commits.
-- `abort_reconcile` (function) `tools/update_sources.py:351` `def abort_reconcile(git, path, strategy)` -- Undo a failed reconciliation so the checkout stays clean.
-- `conflicted_files` (function) `tools/update_sources.py:359` `def conflicted_files(git, path)` -- List the files a failed reconciliation left unmerged.
-- `update_submodules` (function) `tools/update_sources.py:365` `def update_submodules(git, path, submodules)` -- Initialize and refresh the submodules of a checkout.
-- `handle_tracked` (function) `tools/update_sources.py:375` `def handle_tracked(git, repo, path, dry_run, fetch_enabled, strategy)` -- Bring a tracked checkout to the upstream tip, keeping local commits.
-- `handle_pinned` (function) `tools/update_sources.py:446` `def handle_pinned(git, repo, path, dry_run, fetch_enabled)` -- Hold a checkout at the release tag it is pinned to.
-- `handle_repo` (function) `tools/update_sources.py:493` `def handle_repo(git, repo, directory, dry_run, fetch_enabled, strategy)` -- Dispatch one checkout to the handler its mode asks for.
-- `write_snapshot` (function) `tools/update_sources.py:513` `def write_snapshot(path, outcomes)` -- Record the pre-update revision of every checkout that moved.
-- `rollback` (function) `tools/update_sources.py:535` `def rollback(git, snapshot_path, directories)` -- Restore the revisions recorded by the last update.
-- `print_status` (function) `tools/update_sources.py:572` `def print_status(git, selected, directories)` -- Print the revision of every managed checkout.
-- `print_outcome` (function) `tools/update_sources.py:594` `def print_outcome(outcome)` -- Print one checkout result.
-- `select_repos` (function) `tools/update_sources.py:599` `def select_repos(names)` -- Resolve the requested repository names, failing on unknown ones.
-- `parse_overrides` (function) `tools/update_sources.py:614` `def parse_overrides(pairs)` -- Split the --repo overrides into directory and URL maps.
-- `main` (function) `tools/update_sources.py:634` `def main(argv)` -- Run the updater and report what happened.
-
-## tools/wl_scoped.sh
-- `say` (function) `tools/wl_scoped.sh:8`
-- `die` (function) `tools/wl_scoped.sh:9`
-- `mut` (function) `tools/wl_scoped.sh:77`
-- `mutm` (function) `tools/wl_scoped.sh:84`
-
-## tools/wm_layout_sync.py
-- `WmLayoutSyncConfig.__init__` (method) `tools/wm_layout_sync.py:20` `def __init__(self, root)` -- Docstring: Bind all paths to one repository root.
-- `WmLayoutSyncResult.__init__` (method) `tools/wm_layout_sync.py:39` `def __init__(self, modes, symbols, checks)` -- Docstring: Store discovered modes, symbols and check count.
-- `WmLayoutSync.__init__` (method) `tools/wm_layout_sync.py:49` `def __init__(self, config)` -- Docstring: Hold config as the sole tunable source.
-- `WmLayoutSync.discover` (method) `tools/wm_layout_sync.py:53` `def discover(self)` -- Docstring: Extract modes, symbols and test checks from sources.
-- `WmLayoutSync.render` (method) `tools/wm_layout_sync.py:66` `def render(self, result)` -- Docstring: Build manifest markdown from discovery result.
-- `WmLayoutSync.synchronize` (method) `tools/wm_layout_sync.py:101` `def synchronize(self, write)` -- Docstring: Discover, render and optionally write the manifest.
-- `parse_args` (function) `tools/wm_layout_sync.py:151` `def parse_args(argv)` -- Docstring: Parse CLI flags for check or write modes.
-- `main` (function) `tools/wm_layout_sync.py:159` `def main(argv)` -- Docstring: Run discovery and write or verify the manifest.
-
-## tools/wm_scoped.sh
-- `say` (function) `tools/wm_scoped.sh:8`
-- `die` (function) `tools/wm_scoped.sh:9`
-
-## vma.c
-Depends on: `headers/vma.h`
-- `vma_ctx_init` (function) `vma.c:37` `void vma_ctx_init(vma_ctx_t *c, vma_node_t *pool)`
-- `vma_ctx_bind` (function) `vma.c:52` `void vma_ctx_bind(vma_ctx_t *c)`
-- `vma_ctx_save` (function) `vma.c:64` `void vma_ctx_save(vma_ctx_t *c)`
-- `vma_view_save` (function) `vma.c:74` `void vma_view_save(vma_view_t *v)`
-- `vma_view_load` (function) `vma.c:86` `void vma_view_load(const vma_view_t *v)`
-- `vma_tree_init` (function) `vma.c:98` `void vma_tree_init(void)`
-- `vma_alloc_node` (function) `vma.c:113` `static vma_node_t *vma_alloc_node(void)`
-- `vma_rotate_left` (function) `vma.c:124` `static void vma_rotate_left(vma_node_t **root, vma_node_t *x)`
-- `vma_rotate_right` (function) `vma.c:136` `static void vma_rotate_right(vma_node_t **root, vma_node_t *x)`
-- `vma_insert_fixup` (function) `vma.c:148` `static void vma_insert_fixup(vma_node_t **root, vma_node_t *z)`
-- `vma_tree_insert` (function) `vma.c:187` `vma_node_t *vma_tree_insert(vma_node_t **root, unsigned long base, unsigned long len)`
-- `vma_node_in_tree` (function) `vma.c:215` `static int vma_node_in_tree(vma_node_t *root, vma_node_t *n)` -- 1 when node n hangs in the tree rooted at root (live and free trees * share one pool and one cache, so a cached node...
-- `vma_tree_find` (function) `vma.c:220` `vma_node_t *vma_tree_find(vma_node_t *root, unsigned long base)`
-- `vma_tree_find_containing` (function) `vma.c:238` `vma_node_t *vma_tree_find_containing(vma_node_t *root, unsigned long va)` -- Docstring: Find the live node containing va (base <= va < base+len), or VMA_NIL.
-- `vma_transplant` (function) `vma.c:252` `static void vma_transplant(vma_node_t **root, vma_node_t *u, vma_node_t *v)`
-- `vma_tree_minimum` (function) `vma.c:259` `static vma_node_t *vma_tree_minimum(vma_node_t *x)`
-- `vma_delete_fixup` (function) `vma.c:264` `static void vma_delete_fixup(vma_node_t **root, vma_node_t *x)`
-- `vma_tree_delete` (function) `vma.c:319` `int vma_tree_delete(vma_node_t **root, unsigned long base)`
-
+Next: [API_p22.md](API_p22.md)

@@ -14,6 +14,7 @@
 #include "vga_fb.h"
 #include "kernel/console_in.h"
 #include "pipe.h"
+#include "tty.h"
 
 #define PB_LEN 8
 static unsigned char pb_buf[PB_LEN];
@@ -237,6 +238,41 @@ int console_getc(void) {
         return KEY_ESC;
     }
     return KEY_ESC;
+}
+
+/** Docstring: fd-0 console read through the terminal line discipline.
+ * Raw mode (ICANON clear, the default) keeps the historical contract:
+ * fill up to cnt bytes, echo per the termios flags, stop after a
+ * newline. Canonical mode blocks until the discipline completes a line
+ * (erase/kill/word-erase/eof editing), then delivers it; a ^D on an
+ * empty line reports EOF as a zero-length read. */
+long console_tty_read(char *buf, unsigned cnt) {
+    tty_t *t = &console_tty;
+    unsigned i = 0;
+    if (!(t->lflag & TTY_ICANON)) {
+        while (i < cnt) {
+            int c = console_getc();
+            if (c < 0) {
+                if (console_stdin_active()) break;
+                continue;
+            }
+            tty_feed(t, c);
+            i += tty_take(t, buf + i, cnt - i);
+            if (i && buf[i - 1] == '\n') break;
+        }
+        return (long)i;
+    }
+    for (;;) {
+        int c;
+        if (tty_ready(t)) return (long)tty_take(t, buf, cnt);
+        if (tty_eof(t)) return 0;
+        c = console_getc();
+        if (c < 0) {
+            if (console_stdin_active()) return 0;
+            continue;
+        }
+        tty_feed(t, c);
+    }
 }
 
 /** Docstring: Next buffered byte without consuming it, or -1 when nothing

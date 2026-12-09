@@ -27,6 +27,16 @@ HERE="$(cd "$(dirname "$0")/.." && pwd)"
 QEMU="${QEMU:-qemu-system-x86_64}"
 MEM="${MEM:-1G}"
 SMP="${SMP:-}"
+# wait_for <fixed string> <seconds>: block until the guest output shows it.
+wait_for() {
+    local n=0
+    while [ "$n" -lt "$2" ]; do
+        if grep -qF -- "$1" "$LOG" 2>/dev/null; then return 0; fi
+        sleep 1; n=$((n + 1))
+    done
+    return 1
+}
+
 TMO=200
 LOG="$HERE/boot_run.log"
 CMDS=()
@@ -50,7 +60,8 @@ pkill -9 -f "$QEMU" 2>/dev/null || true
 sleep 0.5
 
 {
-    sleep 4
+    sleep 2
+    wait_for "miniOS> " "${PROMPT_WAIT:-120}"
     printf '%s\n' "${CMDS[@]}"
     printf '%s\n' "poweroff"
 } | timeout "$TMO" "$QEMU" \

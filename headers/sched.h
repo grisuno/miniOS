@@ -3,12 +3,16 @@
 
 #include <stdint.h>
 #include "spinlock.h"
+#include "cred.h"
 #include "vma.h"
 
 /* Forward: full view lives in kernel.h (needs KFILE first); the PCB
  * only carries a pointer, so the incomplete type suffices here and
  * sched.h stays includable without kernel.h. */
 typedef struct kfd_view kfd_view_t;
+/* Signal state (kernel/signal.c, headers/ksignal.h): opaque here so the
+ * PCB carries one pointer; the definition stays in the signal contract. */
+struct sigstate;
 
 /* ---- Process states ---- */
 #define PROC_FREE       0
@@ -20,9 +24,14 @@ typedef struct kfd_view kfd_view_t;
  * "context fully saved".  Never claimable: a steal here would resume a
  * stale context.  schedule() turns it into READY only after the save. */
 #define PROC_SWITCHING  5
+/* Job control: stopped by SIGSTOP/SIGTSTP (or a default stop signal),
+ * resumed by SIGCONT. A stopped process is not runnable and not a
+ * zombie; wait4(WUNTRACED) reports the stop. */
+#define PROC_STOPPED    6
 
 /* ---- Limits ---- */
 #define MAX_PROCS       64
+#define PROC_UMASK_DEFAULT 0022u
 #define PROC_KSTACK_SZ  (16UL * 1024)
 
 /* ---- SMP limits ---- */
@@ -119,6 +128,29 @@ typedef struct {
     /* CLONE_CHILD_CLEARTID: user address zeroed and futex-woken when the
      * thread exits (pthread_join sleeps on it). 0 = none. */
     uint64_t    clear_child_tid;
+    /* Unix credentials (docs/spec/users.md): one copy per slot, inherited
+     * by fork/clone/exec and updated for the whole thread group under
+     * sched_lock, so threads never hold divergent ids. */
+    cred_t      cred;
+    /* Creation mask for new files and directories (umask(2)); inherited
+     * by fork/clone/exec, default 0022. */
+    uint32_t    umask;
+    /* Signal state (kernel/signal.c, headers/ksignal.h): pending and
+     * blocked masks plus the action table, the latter shared by
+     * CLONE_SIGHAND threads. Allocated on first use, copied on fork,
+     * reset for handled signals on exec, released at reap. */
+    struct sigstate *sigs;
+    /* Job-control status for the parent's wait4: WAIT_KIND_STOPPED while
+     * stopped (wait_sig is the stop signal), WAIT_KIND_CONTINUED after a
+     * continue, cleared when reported. */
+    int         wait_kind;
+    int         wait_sig;
+    /* Process group and session (POSIX job control): fork, clone and
+     * spawn inherit both; setpgid moves a job into its own group and
+     * setsid starts a new session. The console tty delivers ISIG
+     * signals to the foreground group. */
+    int         pgid;
+    int         sid;
 } proc_t;
 /* Single source of truth for the PCB footprint (review fix for the
  * 0a92118 imulq drift): the syscall_entry trampoline in
@@ -127,9 +159,9 @@ typedef struct {
  * headers/syscall_asm.h; the _Static_asserts in kernel.c and
  * kernel/sched.c prove header == struct. Adding a field changes the
  * macros' values automatically on rebuild -- no asm hunt. procs[] itself
- * is a static 64-entry .bss array (~21 KB at 336 B/entry), far below the
+ * is a static 64-entry .bss array (~25 KB at 400 B/entry), far below the
  * USER_LOAD_BASE budget enforced by `make check-size`. */
-#define PROC_T_SIZE 360
+#define PROC_T_SIZE 488
 /* Per-process fd-view lifecycle (owned by kernel/syscalls.c, where
  * fd_lock lives): share bumps the view ref for a thread, copy forks a
  * private view with one KFILE ref per live entry (0 on OOM), release
@@ -137,6 +169,14 @@ typedef struct {
 void kfd_view_share(proc_t *child);
 int  kfd_view_copy(proc_t *child, proc_t *parent);
 void kfd_view_release(proc_t *p);
+/* Thread-group credentials: a transition is applied to every live slot
+ * of the caller's group under sched_lock (0 or CRED_EPERM; the setfs*
+ * operations report the previous id through old_id). The snapshot is
+ * consistent for handlers that return several ids at once. */
+int  cred_group_apply(cred_op_t op, uint32_t a, uint32_t b, uint32_t c,
+                      uint32_t *old_id);
+int  cred_group_setgroups(uint32_t n, const uint32_t *list);
+void cred_group_get(cred_t *out);
 void kfd_view_cloexec(void);
 kfd_view_t *kfd_view_root(void);
 #define PROC_KSTACK_OFF 168
@@ -416,6 +456,20 @@ long     do_linux_clone(unsigned long flags, unsigned long newsp, unsigned long 
 void     do_group_exit(int code);
 void     mm_view_claim_current(void);
 int      do_kill_code(int pid, int code);
+/* Signals (kernel/signal.c): lifecycle of the per-process state and the
+ * delivery hook the syscall return path calls. */
+struct sigstate *sigstate_fork(struct sigstate *parent);
+struct sigstate *sigstate_share(struct sigstate *parent);
+void     sigstate_release(struct sigstate *st);
+void     sigstate_exec(struct sigstate *st);
+int      signal_send(int pid, int sig);
+int      signal_send_pgrp(int pgid, int sig);
+int      signal_pending_current(void);
+void     signal_notify_locked(proc_t *parent, int sig);
+void     signal_deliver_at_return(void);
+long     sys_linux_sigaction(long a1, long a2, long a3, long a4, long a5, long a6);
+long     sys_linux_sigprocmask(long a1, long a2, long a3, long a4, long a5, long a6);
+long     sys_linux_sigreturn(long a1, long a2, long a3, long a4, long a5, long a6);
 /* Signal a ring-3 fault reports through wait4 (SIGSEGV). */
 #define USER_FAULT_SIGNAL 11
 void     fork_child_settid(void);
@@ -447,9 +501,25 @@ int      shell_reap_one(int pid, int *code_out);
 int      shell_nchildren(void);
 #define WAITPID_NONE (-0x7FFF)
 /* do_waitpid_linux: the caller has no matching child at all (-ECHILD). */
+/* Job-control report kinds and the wait4 option bits that request them. */
+#define LINUX_WNOHANG       1
+#define WAITPID_EINTR       (-0x7FFD)
+#define WAIT_KIND_NONE      0
+#define WAIT_KIND_STOPPED   1
+#define WAIT_KIND_CONTINUED 2
+#define LINUX_WUNTRACED     2
+#define LINUX_WCONTINUED    8
 #define WAITPID_NOCHILD (-0x7FFE)
-int do_waitpid_linux(int pid, int nohang, int *found);
+int do_waitpid_linux(int pid, int options, int *found, int *kind);
 int      do_kill(int pid);
+/* Process groups and sessions (POSIX job control): 0 means the caller
+ * for the pid argument and "the target's own pid" for a new group. The
+ * do_* helpers return the id or a negative errno; only the syscall
+ * layer touches user pointers. */
+int      do_getpgid(int pid);
+int      do_setpgid(int pid, int pgid);
+int      do_setsid(void);
+int      do_getsid(int pid);
 void     timer_tick(void);
 
 /* ---- Per-process page tables ---- */

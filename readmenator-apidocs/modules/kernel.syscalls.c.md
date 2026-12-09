@@ -1,14 +1,14 @@
 # `kernel/syscalls.c`
 
-> Source: [kernel/syscalls.c:1](../../kernel/syscalls.c#L1) | language `c` | coverage 18.4% | [API index](../index.md)
+> Source: [kernel/syscalls.c:1](../../kernel/syscalls.c#L1) | language `c` | coverage 17.5% | [API index](../index.md)
 
 syscalls.c - Linux x86-64 syscall dispatcher and SYS_SPAWN.
 
 ## Contents
 
 - **Structs:** [`minios_syscall_entry_t`](#minios_syscall_entry_t), [`kiovec`](#kiovec), [`sc_extra_name`](#sc_extra_name), [`sc_record`](#sc_record), [`sc_log`](#sc_log)
-- **Functions:** [`kfd_view_root`](#kfd_view_root), [`kfd_get`](#kfd_get), [`kfd_put`](#kfd_put), [`untouched`](#untouched), [`NULL`](#null), [`kfd_view_cloexec`](#kfd_view_cloexec), [`by`](#by), [`wall_us_now`](#wall_us_now), [`boot`](#boot), [`minfo_sleep_init`](#minfo_sleep_init), [`minfo_tick_wake`](#minfo_tick_wake), [`view`](#view), [`DOOM_FRAME`](#doom_frame), [`syscall_trace_enabled`](#syscall_trace_enabled), [`syscall_trace_set`](#syscall_trace_set), [`syscall_trace_verbose_enabled`](#syscall_trace_verbose_enabled), [`syscall_trace_verbose_set`](#syscall_trace_verbose_set), [`syscall_trace_shown`](#syscall_trace_shown), [`unchanged`](#unchanged), [`EAGAIN`](#eagain), [`EOF`](#eof), [`cwd`](#cwd), [`kfd_poll_revents`](#kfd_poll_revents), [`split`](#split), [`first`](#first), [`node`](#node), [`FIONREAD`](#fionread), [`clock`](#clock), [`clock_gettime`](#clock_gettime), [`long`](#long), [`answer`](#answer), [`syscall_name`](#syscall_name), [`sc_record_dump`](#sc_record_dump), [`ksyscall`](#ksyscall), [`user_range_ok`](#user_range_ok), [`Discipline`](#discipline), [`products`](#products), [`readlink`](#readlink), [`proc_spawn_elf`](#proc_spawn_elf)
-- **Macros:** [`KFD_MAX`](#kfd_max), [`MINIOS_SYSCALL_BASE`](#minios_syscall_base), [`MINIOS_SYSCALL_COUNT`](#minios_syscall_count), [`LINUX_DT_DIR`](#linux_dt_dir), [`LINUX_DT_REG`](#linux_dt_reg), [`GETDENTS64_NAME_OFF`](#getdents64_name_off), [`GETDENTS64_ALIGN`](#getdents64_align), [`SYSCALL_TRACE`](#syscall_trace), [`SYS_NOISY_TIME`](#sys_noisy_time), [`SYS_NOISY_KBD`](#sys_noisy_kbd), [`SYS_NOISY_MOUSE`](#sys_noisy_mouse), [`SYS_NOISY_GETC_RAW`](#sys_noisy_getc_raw), [`LINUX_AT_FDCWD`](#linux_at_fdcwd), [`LINUX_O_RDONLY`](#linux_o_rdonly), [`LINUX_O_WRONLY`](#linux_o_wronly), [`LINUX_O_RDWR`](#linux_o_rdwr), [`LINUX_O_APPEND`](#linux_o_append), [`LINUX_O_NONBLOCK`](#linux_o_nonblock), [`LINUX_O_DIRECT`](#linux_o_direct), [`LINUX_O_CLOEXEC`](#linux_o_cloexec), [`LINUX_FD_CLOEXEC`](#linux_fd_cloexec), [`LINUX_F_DUPFD`](#linux_f_dupfd), [`LINUX_F_GETFD`](#linux_f_getfd), [`LINUX_F_SETFD`](#linux_f_setfd), [`LINUX_F_GETFL`](#linux_f_getfl), [`LINUX_F_SETFL`](#linux_f_setfl), [`LINUX_F_DUPFD_CLOEXEC`](#linux_f_dupfd_cloexec), [`LINUX_CLOSE_RANGE_UNSHARE`](#linux_close_range_unshare), [`LINUX_CLOSE_RANGE_CLOEXEC`](#linux_close_range_cloexec), [`LINUX_EFD_SEMAPHORE`](#linux_efd_semaphore), [`LINUX_EFD_NONBLOCK`](#linux_efd_nonblock), [`LINUX_EFD_CLOEXEC`](#linux_efd_cloexec), [`LINUX_EVENTFD_WORD`](#linux_eventfd_word), [`FD_STD_COUNT`](#fd_std_count), [`LINUX_MAP_SHARED`](#linux_map_shared), [`LINUX_MAP_PRIVATE`](#linux_map_private), [`LINUX_MAP_FIXED`](#linux_map_fixed), [`LINUX_MAP_ANONYMOUS`](#linux_map_anonymous), [`LINUX_MREMAP_MAYMOVE`](#linux_mremap_maymove), [`LINUX_MREMAP_FIXED`](#linux_mremap_fixed), [`LINUX_TCGETS`](#linux_tcgets), [`LINUX_TIOCGWINSZ`](#linux_tiocgwinsz), [`LINUX_FIONREAD`](#linux_fionread), [`LINUX_FIONBIO`](#linux_fionbio), [`LINUX_FIONCLEX`](#linux_fionclex), [`LINUX_FIOCLEX`](#linux_fioclex), [`LINUX_TCGETS2`](#linux_tcgets2), [`LINUX_ENOTTY`](#linux_enotty), [`LINUX_WINSIZE_LEN`](#linux_winsize_len), [`LINUX_TERMIOS_LEN`](#linux_termios_len), [`LINUX_TERMIOS2_LEN`](#linux_termios2_len), [`LINUX_IOCTL_INT`](#linux_ioctl_int), [`LINUX_RLIMIT_CPU`](#linux_rlimit_cpu), [`LINUX_RLIMIT_STACK`](#linux_rlimit_stack), [`LINUX_RLIMIT_NOFILE`](#linux_rlimit_nofile), [`LINUX_RLIMIT_AS`](#linux_rlimit_as), [`LINUX_RLIMIT_NLIMITS`](#linux_rlimit_nlimits), [`LINUX_RLIM_INFINITY`](#linux_rlim_infinity), [`LINUX_RLIMIT_PAIR`](#linux_rlimit_pair), [`LINUX_RLIMIT_TICKS_PER_S`](#linux_rlimit_ticks_per_s), [`LINUX_CPUMASK_BYTES`](#linux_cpumask_bytes), [`LINUX_CLOCK_REALTIME`](#linux_clock_realtime), [`LINUX_CLOCK_MONOTONIC`](#linux_clock_monotonic), [`LINUX_CLOCK_BOOTTIME`](#linux_clock_boottime), [`LINUX_TIMER_ABSTIME`](#linux_timer_abstime), [`LINUX_NS_PER_US`](#linux_ns_per_us), [`LINUX_US_PER_S`](#linux_us_per_s), [`LINUX_NS_PER_S`](#linux_ns_per_s), [`LINUX_SLEEP_MAX_S`](#linux_sleep_max_s), [`SELECT_NFDS_MAX`](#select_nfds_max), [`SELECT_TIMEVAL_BYTES`](#select_timeval_bytes), [`SELECT_TIMESPEC_BYTES`](#select_timespec_bytes), [`SELECT_TIMEOUT_MS_MAX`](#select_timeout_ms_max), [`PROC_SELF_EXE`](#proc_self_exe), [`LINUX_UID_GID_ROOT`](#linux_uid_gid_root), [`LINUX_SYSCALL_COUNT`](#linux_syscall_count), [`SC_EXTRA_COUNT`](#sc_extra_count), [`TRACE_HINT_NONE`](#trace_hint_none), [`TRACE_HINT_PATH`](#trace_hint_path), [`SC_RECORD_LEN`](#sc_record_len)
+- **Functions:** [`kfd_view_root`](#kfd_view_root), [`kfd_get`](#kfd_get), [`kfd_put`](#kfd_put), [`untouched`](#untouched), [`NULL`](#null), [`kfd_view_cloexec`](#kfd_view_cloexec), [`by`](#by), [`wall_us_now`](#wall_us_now), [`boot`](#boot), [`minfo_sleep_init`](#minfo_sleep_init), [`minfo_tick_wake`](#minfo_tick_wake), [`view`](#view), [`DOOM_FRAME`](#doom_frame), [`syscall_trace_enabled`](#syscall_trace_enabled), [`syscall_trace_set`](#syscall_trace_set), [`syscall_trace_verbose_enabled`](#syscall_trace_verbose_enabled), [`syscall_trace_verbose_set`](#syscall_trace_verbose_set), [`syscall_trace_shown`](#syscall_trace_shown), [`unchanged`](#unchanged), [`EAGAIN`](#eagain), [`EOF`](#eof), [`cwd`](#cwd), [`kfd_poll_revents`](#kfd_poll_revents), [`split`](#split), [`first`](#first), [`node`](#node), [`FIONREAD`](#fionread), [`clock`](#clock), [`clock_gettime`](#clock_gettime), [`long`](#long), [`syscall_name`](#syscall_name), [`sc_record_dump`](#sc_record_dump), [`ksyscall`](#ksyscall), [`user_range_ok`](#user_range_ok), [`Discipline`](#discipline), [`products`](#products), [`readlink`](#readlink), [`proc_spawn_elf`](#proc_spawn_elf)
+- **Macros:** [`KFD_MAX`](#kfd_max), [`MINIOS_SYSCALL_BASE`](#minios_syscall_base), [`MINIOS_SYSCALL_COUNT`](#minios_syscall_count), [`LINUX_DT_DIR`](#linux_dt_dir), [`LINUX_DT_REG`](#linux_dt_reg), [`GETDENTS64_NAME_OFF`](#getdents64_name_off), [`GETDENTS64_ALIGN`](#getdents64_align), [`SYSCALL_TRACE`](#syscall_trace), [`SYS_NOISY_TIME`](#sys_noisy_time), [`SYS_NOISY_KBD`](#sys_noisy_kbd), [`SYS_NOISY_MOUSE`](#sys_noisy_mouse), [`SYS_NOISY_GETC_RAW`](#sys_noisy_getc_raw), [`LINUX_AT_FDCWD`](#linux_at_fdcwd), [`LINUX_O_RDONLY`](#linux_o_rdonly), [`LINUX_O_WRONLY`](#linux_o_wronly), [`LINUX_O_RDWR`](#linux_o_rdwr), [`LINUX_O_APPEND`](#linux_o_append), [`LINUX_O_NONBLOCK`](#linux_o_nonblock), [`LINUX_O_DIRECT`](#linux_o_direct), [`LINUX_O_CLOEXEC`](#linux_o_cloexec), [`LINUX_FD_CLOEXEC`](#linux_fd_cloexec), [`LINUX_F_DUPFD`](#linux_f_dupfd), [`LINUX_F_GETFD`](#linux_f_getfd), [`LINUX_F_SETFD`](#linux_f_setfd), [`LINUX_F_GETFL`](#linux_f_getfl), [`LINUX_F_SETFL`](#linux_f_setfl), [`LINUX_F_DUPFD_CLOEXEC`](#linux_f_dupfd_cloexec), [`LINUX_CLOSE_RANGE_UNSHARE`](#linux_close_range_unshare), [`LINUX_CLOSE_RANGE_CLOEXEC`](#linux_close_range_cloexec), [`LINUX_EFD_SEMAPHORE`](#linux_efd_semaphore), [`LINUX_EFD_NONBLOCK`](#linux_efd_nonblock), [`LINUX_EFD_CLOEXEC`](#linux_efd_cloexec), [`LINUX_EVENTFD_WORD`](#linux_eventfd_word), [`FD_STD_COUNT`](#fd_std_count), [`LINUX_MAP_SHARED`](#linux_map_shared), [`LINUX_MAP_PRIVATE`](#linux_map_private), [`LINUX_MAP_FIXED`](#linux_map_fixed), [`LINUX_MAP_ANONYMOUS`](#linux_map_anonymous), [`LINUX_MREMAP_MAYMOVE`](#linux_mremap_maymove), [`LINUX_MREMAP_FIXED`](#linux_mremap_fixed), [`LINUX_TCGETS`](#linux_tcgets), [`LINUX_TCSETS`](#linux_tcsets), [`LINUX_TCSETSW`](#linux_tcsetsw), [`LINUX_TCSETSF`](#linux_tcsetsf), [`LINUX_TIOCGWINSZ`](#linux_tiocgwinsz), [`LINUX_FIONREAD`](#linux_fionread), [`LINUX_FIONBIO`](#linux_fionbio), [`LINUX_FIONCLEX`](#linux_fionclex), [`LINUX_FIOCLEX`](#linux_fioclex), [`LINUX_TCGETS2`](#linux_tcgets2), [`LINUX_ENOTTY`](#linux_enotty), [`LINUX_WINSIZE_LEN`](#linux_winsize_len), [`LINUX_TERMIOS_LEN`](#linux_termios_len), [`LINUX_TERMIOS2_LEN`](#linux_termios2_len), [`LINUX_IOCTL_INT`](#linux_ioctl_int), [`LINUX_RLIMIT_CPU`](#linux_rlimit_cpu), [`LINUX_RLIMIT_STACK`](#linux_rlimit_stack), [`LINUX_RLIMIT_NOFILE`](#linux_rlimit_nofile), [`LINUX_RLIMIT_AS`](#linux_rlimit_as), [`LINUX_RLIMIT_NLIMITS`](#linux_rlimit_nlimits), [`LINUX_RLIM_INFINITY`](#linux_rlim_infinity), [`LINUX_RLIMIT_PAIR`](#linux_rlimit_pair), [`LINUX_RLIMIT_TICKS_PER_S`](#linux_rlimit_ticks_per_s), [`LINUX_CPUMASK_BYTES`](#linux_cpumask_bytes), [`LINUX_CLOCK_REALTIME`](#linux_clock_realtime), [`LINUX_CLOCK_MONOTONIC`](#linux_clock_monotonic), [`LINUX_CLOCK_BOOTTIME`](#linux_clock_boottime), [`LINUX_TIMER_ABSTIME`](#linux_timer_abstime), [`LINUX_NS_PER_US`](#linux_ns_per_us), [`LINUX_US_PER_S`](#linux_us_per_s), [`LINUX_NS_PER_S`](#linux_ns_per_s), [`LINUX_SLEEP_MAX_S`](#linux_sleep_max_s), [`SELECT_NFDS_MAX`](#select_nfds_max), [`SELECT_TIMEVAL_BYTES`](#select_timeval_bytes), [`SELECT_TIMESPEC_BYTES`](#select_timespec_bytes), [`SELECT_TIMEOUT_MS_MAX`](#select_timeout_ms_max), [`PROC_SELF_EXE`](#proc_self_exe), [`LINUX_SYSCALL_COUNT`](#linux_syscall_count), [`SC_EXTRA_COUNT`](#sc_extra_count), [`TRACE_HINT_NONE`](#trace_hint_none), [`TRACE_HINT_PATH`](#trace_hint_path), [`SC_RECORD_LEN`](#sc_record_len)
 - **Variables:** [`gfx_zoom_2x`](#gfx_zoom_2x), [`gfx_win_title`](#gfx_win_title)
 
 ## Type Diagram
@@ -87,7 +87,7 @@ flowchart LR
 
 ### `minios_syscall_entry_t`
 
-`struct` | [kernel/syscalls.c:238](../../kernel/syscalls.c#L238)
+`struct` | [kernel/syscalls.c:240](../../kernel/syscalls.c#L240)
 
 ```c
 typedef struct
@@ -99,7 +99,7 @@ typedef struct
 
 ### `kiovec`
 
-`struct` `const` | [kernel/syscalls.c:1229](../../kernel/syscalls.c#L1229)
+`struct` `const` | [kernel/syscalls.c:1255](../../kernel/syscalls.c#L1255)
 
 ```c
 struct kiovec { const char *iov_base; unsigned long iov_len; };
@@ -111,7 +111,7 @@ struct kiovec { const char *iov_base; unsigned long iov_len; };
 
 ### `sc_extra_name`
 
-`struct` `const` | [kernel/syscalls.c:3455](../../kernel/syscalls.c#L3455)
+`struct` `const` | [kernel/syscalls.c:3687](../../kernel/syscalls.c#L3687)
 
 ```c
 struct sc_extra_name { long n; const char *name; };
@@ -127,7 +127,7 @@ The tail is a data table, not a switch: a `case N:` ladder would trip tools/chec
 
 ### `sc_record`
 
-`struct` | [kernel/syscalls.c:3533](../../kernel/syscalls.c#L3533)
+`struct` | [kernel/syscalls.c:3765](../../kernel/syscalls.c#L3765)
 
 ```c
 struct sc_record { long n, a1, a2, a3, ret; };
@@ -143,7 +143,7 @@ Per process, so a busy poll loop elsewhere cannot flush a dying worker's history
 
 ### `sc_log`
 
-`struct` | [kernel/syscalls.c:3534](../../kernel/syscalls.c#L3534)
+`struct` | [kernel/syscalls.c:3766](../../kernel/syscalls.c#L3766)
 
 ```c
 struct sc_log { unsigned long next; struct sc_record r[SC_RECORD_LEN]; };
@@ -157,7 +157,7 @@ struct sc_log { unsigned long next; struct sc_record r[SC_RECORD_LEN]; };
 
 ### `kfd_view_root`
 
-`function` | [kernel/syscalls.c:71](../../kernel/syscalls.c#L71)
+`function` | [kernel/syscalls.c:73](../../kernel/syscalls.c#L73)
 
 ```c
 kfd_view_t *kfd_view_root(void)
@@ -175,7 +175,7 @@ Docstring: Static root view (shell pid 0, pids without their own): entries are t
 
 ### `kfd_get`
 
-`function` | [kernel/syscalls.c:90](../../kernel/syscalls.c#L90)
+`function` | [kernel/syscalls.c:92](../../kernel/syscalls.c#L92)
 
 ```c
 KFILE *kfd_get(int fd)
@@ -199,7 +199,7 @@ KFILE *kfd_get(int fd)
 
 ### `kfd_put`
 
-`function` | [kernel/syscalls.c:103](../../kernel/syscalls.c#L103)
+`function` | [kernel/syscalls.c:105](../../kernel/syscalls.c#L105)
 
 ```c
 void kfd_put(KFILE *f)
@@ -221,7 +221,7 @@ void kfd_put(KFILE *f)
 
 ### `untouched`
 
-`function` | [kernel/syscalls.c:139](../../kernel/syscalls.c#L139)
+`function` | [kernel/syscalls.c:141](../../kernel/syscalls.c#L141)
 
 ```c
 * child untouched (caller refuses fail-closed). */ int kfd_view_copy(proc_t *child, proc_t *parent)
@@ -243,7 +243,7 @@ void kfd_put(KFILE *f)
 
 ### `NULL`
 
-`function` | [kernel/syscalls.c:166](../../kernel/syscalls.c#L166)
+`function` | [kernel/syscalls.c:168](../../kernel/syscalls.c#L168)
 
 ```c
 * on NULL (already released or never owned). */ void kfd_view_release(proc_t *p)
@@ -265,7 +265,7 @@ void kfd_put(KFILE *f)
 
 ### `kfd_view_cloexec`
 
-`function` | [kernel/syscalls.c:197](../../kernel/syscalls.c#L197)
+`function` | [kernel/syscalls.c:199](../../kernel/syscalls.c#L199)
 
 ```c
 void kfd_view_cloexec(void)
@@ -283,7 +283,7 @@ Runs on the live view entries with the same ref discipline as close.
 
 ### `by`
 
-`function` | [kernel/syscalls.c:225](../../kernel/syscalls.c#L225)
+`function` | [kernel/syscalls.c:227](../../kernel/syscalls.c#L227)
 
 ```c
 * is indexed by (syscall_number - 200). New syscalls are added by: * 1. Adding a MINIOS_SYS_* constant to progs/minios_abi.h * 2. Implementing a static long sys_*(long a1, ..., long a6) function here
@@ -303,7 +303,7 @@ Runs on the live view entries with the same ref discipline as close.
 
 ### `wall_us_now`
 
-`function` | [kernel/syscalls.c:256](../../kernel/syscalls.c#L256)
+`function` | [kernel/syscalls.c:258](../../kernel/syscalls.c#L258)
 
 ```c
 unsigned long wall_us_now(void)
@@ -323,7 +323,7 @@ The RTC gives whole seconds; the fraction is the free-running ktime_us rebased a
 
 ### `boot`
 
-`function` | [kernel/syscalls.c:479](../../kernel/syscalls.c#L479)
+`function` | [kernel/syscalls.c:481](../../kernel/syscalls.c#L481)
 
 ```c
 * boot (minfo_sleep_init from sched_init);
@@ -343,7 +343,7 @@ The RTC gives whole seconds; the fraction is the free-running ktime_us rebased a
 
 ### `minfo_sleep_init`
 
-`function` | [kernel/syscalls.c:486](../../kernel/syscalls.c#L486)
+`function` | [kernel/syscalls.c:488](../../kernel/syscalls.c#L488)
 
 ```c
 void minfo_sleep_init(int tick_ok)
@@ -367,7 +367,7 @@ MINFO sleep support (kernel/syscalls.c): timed park for ring-3 monitors. sched_i
 
 ### `minfo_tick_wake`
 
-`function` | [kernel/syscalls.c:491](../../kernel/syscalls.c#L491)
+`function` | [kernel/syscalls.c:493](../../kernel/syscalls.c#L493)
 
 ```c
 void minfo_tick_wake(void *ctx)
@@ -387,7 +387,7 @@ void minfo_tick_wake(void *ctx)
 
 ### `view`
 
-`function` | [kernel/syscalls.c:503](../../kernel/syscalls.c#L503)
+`function` | [kernel/syscalls.c:505](../../kernel/syscalls.c#L505)
 
 ```c
 * view (same as the `clear` builtin). Anything else is -EINVAL. Each * out-word is range-checked...
@@ -411,7 +411,7 @@ void minfo_tick_wake(void *ctx)
 
 ### `DOOM_FRAME`
 
-`function` | [kernel/syscalls.c:829](../../kernel/syscalls.c#L829)
+`function` | [kernel/syscalls.c:831](../../kernel/syscalls.c#L831)
 
 ```c
 * DOOM_FRAME (211) and NK_FRAME (220) stay as compat aliases. */ static long sys_minios_gfx_prese...
@@ -433,7 +433,7 @@ void minfo_tick_wake(void *ctx)
 
 ### `syscall_trace_enabled`
 
-`function` | [kernel/syscalls.c:1241](../../kernel/syscalls.c#L1241)
+`function` | [kernel/syscalls.c:1267](../../kernel/syscalls.c#L1267)
 
 ```c
 long syscall_trace_enabled(void)
@@ -447,7 +447,7 @@ long syscall_trace_enabled(void)
 
 ### `syscall_trace_set`
 
-`function` | [kernel/syscalls.c:1242](../../kernel/syscalls.c#L1242)
+`function` | [kernel/syscalls.c:1268](../../kernel/syscalls.c#L1268)
 
 ```c
 void syscall_trace_set(int on)
@@ -465,7 +465,7 @@ void syscall_trace_set(int on)
 
 ### `syscall_trace_verbose_enabled`
 
-`function` | [kernel/syscalls.c:1243](../../kernel/syscalls.c#L1243)
+`function` | [kernel/syscalls.c:1269](../../kernel/syscalls.c#L1269)
 
 ```c
 long syscall_trace_verbose_enabled(void)
@@ -479,7 +479,7 @@ long syscall_trace_verbose_enabled(void)
 
 ### `syscall_trace_verbose_set`
 
-`function` | [kernel/syscalls.c:1244](../../kernel/syscalls.c#L1244)
+`function` | [kernel/syscalls.c:1270](../../kernel/syscalls.c#L1270)
 
 ```c
 void syscall_trace_verbose_set(int on)
@@ -497,7 +497,7 @@ void syscall_trace_verbose_set(int on)
 
 ### `syscall_trace_shown`
 
-`function` | [kernel/syscalls.c:1245](../../kernel/syscalls.c#L1245)
+`function` | [kernel/syscalls.c:1271](../../kernel/syscalls.c#L1271)
 
 ```c
 unsigned long syscall_trace_shown(void)
@@ -511,7 +511,7 @@ unsigned long syscall_trace_shown(void)
 
 ### `unchanged`
 
-`function` | [kernel/syscalls.c:1260](../../kernel/syscalls.c#L1260)
+`function` | [kernel/syscalls.c:1286](../../kernel/syscalls.c#L1286)
 
 ```c
 * unchanged (same code, same order of checks). Numbers >= 200 that * overlap real Linux ABIs stay in the switch as documented * fall-throughs, as do out-of-range numbers (e.g. 334) and the * default E
@@ -532,7 +532,7 @@ unsigned long syscall_trace_shown(void)
 
 ### `EAGAIN`
 
-`function` | [kernel/syscalls.c:1287](../../kernel/syscalls.c#L1287)
+`function` | [kernel/syscalls.c:1313](../../kernel/syscalls.c#L1313)
 
 ```c
 * writer open is EAGAIN (-11, retry);
@@ -552,7 +552,7 @@ unsigned long syscall_trace_shown(void)
 
 ### `EOF`
 
-`function` | [kernel/syscalls.c:1288](../../kernel/syscalls.c#L1288)
+`function` | [kernel/syscalls.c:1314](../../kernel/syscalls.c#L1314)
 
 ```c
 * is EOF (0). */ KFILE *o = kfd_get(0);
@@ -596,7 +596,7 @@ Invariants:
 
 **Returns:** `* is`
 
-> **Inherited:** Documentation from [`EOF`](#eof) (headers/kernel.h:468).
+> **Inherited:** Documentation from [`EOF`](#eof) (headers/kernel.h:470).
 
 ---
 
@@ -604,7 +604,7 @@ Invariants:
 
 ### `cwd`
 
-`function` | [kernel/syscalls.c:1466](../../kernel/syscalls.c#L1466)
+`function` | [kernel/syscalls.c:1487](../../kernel/syscalls.c#L1487)
 
 ```c
 * ENAMETOOLONG instead of silently resolving against the cwd (the bug * that broke shutil.rmtree's fd-based walks). */ #define LINUX_AT_FDCWD (-100) static int resolve_at_path(long dirfd, const char *path, char *out, unsigned out_sz)
@@ -624,7 +624,7 @@ Invariants:
 
 ### `kfd_poll_revents`
 
-`function` | [kernel/syscalls.c:1739](../../kernel/syscalls.c#L1739)
+`function` | [kernel/syscalls.c:1760](../../kernel/syscalls.c#L1760)
 
 ```c
 int kfd_poll_revents(int fd)
@@ -650,7 +650,7 @@ POLLNVAL for a closed fd.
 
 ### `split`
 
-`function` | [kernel/syscalls.c:2126](../../kernel/syscalls.c#L2126)
+`function` | [kernel/syscalls.c:2151](../../kernel/syscalls.c#L2151)
 
 ```c
 * hold a split (the mapping is restored untouched). */ static long sys_linux_munmap(long a1, long...
@@ -672,7 +672,7 @@ POLLNVAL for a closed fd.
 
 ### `first`
 
-`function` | [kernel/syscalls.c:2200](../../kernel/syscalls.c#L2200)
+`function` | [kernel/syscalls.c:2225](../../kernel/syscalls.c#L2225)
 
 ```c
 * passes under mm_lock: validate every page first (present, user, * private), then apply, so a h...
@@ -692,7 +692,7 @@ POLLNVAL for a closed fd.
 
 ### `node`
 
-`function` | [kernel/syscalls.c:2322](../../kernel/syscalls.c#L2322)
+`function` | [kernel/syscalls.c:2347](../../kernel/syscalls.c#L2347)
 
 ```c
 * mapping is one exact live VMA node (what mmap inserts);
@@ -714,7 +714,7 @@ POLLNVAL for a closed fd.
 
 ### `FIONREAD`
 
-`function` | [kernel/syscalls.c:2633](../../kernel/syscalls.c#L2633)
+`function` | [kernel/syscalls.c:2651](../../kernel/syscalls.c#L2651)
 
 ```c
 * descriptor answers FIONREAD (bytes readable now), FIONBIO (O_NONBLOCK), * FIOCLEX/FIONCLEX (FD...
@@ -728,7 +728,7 @@ POLLNVAL for a closed fd.
 
 **Returns:** `* descriptor answers`
 
-*Calls:* [`net_sys_ioctl`](headers.net.h.md#net_sys_ioctl), [`net_sys_is_socket`](headers.net.h.md#net_sys_is_socket), [`SANITIZE_RANGE`](headers.sanitize.h.md#sanitize_range), [`kfd_get`](#kfd_get), [`kfd_put`](#kfd_put)
+*Calls:* [`net_sys_ioctl`](headers.net.h.md#net_sys_ioctl), [`net_sys_is_socket`](headers.net.h.md#net_sys_is_socket), [`SANITIZE_RANGE`](headers.sanitize.h.md#sanitize_range), [`tty_get_attrs`](headers.tty.h.md#tty_get_attrs), [`tty_reset_input`](headers.tty.h.md#tty_reset_input), [`tty_set_attrs`](headers.tty.h.md#tty_set_attrs), [`kfd_get`](#kfd_get), [`kfd_put`](#kfd_put)
 
 ---
 
@@ -736,7 +736,7 @@ POLLNVAL for a closed fd.
 
 ### `clock`
 
-`function` | [kernel/syscalls.c:2859](../../kernel/syscalls.c#L2859)
+`function` | [kernel/syscalls.c:2915](../../kernel/syscalls.c#L2915)
 
 ```c
 * clock (the monotonic TSC clock times it, as Linux does: glibc sends * every nanosleep here as a relative CLOCK_REALTIME sleep);
@@ -759,7 +759,7 @@ POLLNVAL for a closed fd.
 
 ### `clock_gettime`
 
-`function` | [kernel/syscalls.c:2863](../../kernel/syscalls.c#L2863)
+`function` | [kernel/syscalls.c:2919](../../kernel/syscalls.c#L2919)
 
 ```c
 * clock_gettime(1) reads. */ static long sys_linux_clock_nanosleep(long a1, long a2, long a3, lon...
@@ -783,7 +783,7 @@ POLLNVAL for a closed fd.
 
 ### `long`
 
-`function` | [kernel/syscalls.c:2865](../../kernel/syscalls.c#L2865)
+`function` | [kernel/syscalls.c:2921](../../kernel/syscalls.c#L2921)
 
 ```c
 unsigned long (*now)(void);
@@ -799,25 +799,11 @@ unsigned long (*now)(void);
 
 ---
 
-<a id="answer"></a>
-
-### `answer`
-
-`function` | [kernel/syscalls.c:3230](../../kernel/syscalls.c#L3230)
-
-```c
-* made glibc answer (uid_t)-1, which CPython's startup reads. */ #define LINUX_UID_GID_ROOT 0 st...
-```
-
-**Returns:** `* made glibc`
-
----
-
 <a id="syscall_name"></a>
 
 ### `syscall_name`
 
-`function` `const` | [kernel/syscalls.c:3472](../../kernel/syscalls.c#L3472)
+`function` `const` | [kernel/syscalls.c:3704](../../kernel/syscalls.c#L3704)
 
 ```c
 const char *syscall_name(long n)
@@ -841,7 +827,7 @@ define SC_EXTRA_COUNT (sizeof(sc_extra_names) / sizeof(sc_extra_names[0]))
 
 ### `sc_record_dump`
 
-`function` | [kernel/syscalls.c:3567](../../kernel/syscalls.c#L3567)
+`function` | [kernel/syscalls.c:3799](../../kernel/syscalls.c#L3799)
 
 ```c
 void sc_record_dump(int pid)
@@ -861,7 +847,7 @@ Serial-only, safe from the exception path: pid's log, oldest first.
 
 ### `ksyscall`
 
-`function` | [kernel/syscalls.c:3585](../../kernel/syscalls.c#L3585)
+`function` | [kernel/syscalls.c:3817](../../kernel/syscalls.c#L3817)
 
 ```c
 long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6)
@@ -881,7 +867,7 @@ long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6)
 
 **Returns:** `long`
 
-*Calls:* [`sc_record`](#sc_record), [`syscall_name`](#syscall_name), [`d`](progs.doomgeneric.p_local.h.md#d)
+*Calls:* [`signal_deliver_at_return`](headers.sched.h.md#signal_deliver_at_return), [`sc_record`](#sc_record), [`syscall_name`](#syscall_name), [`d`](progs.doomgeneric.p_local.h.md#d)
 
 ---
 
@@ -889,7 +875,7 @@ long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `user_range_ok`
 
-`function` | [kernel/syscalls.c:3624](../../kernel/syscalls.c#L3624)
+`function` | [kernel/syscalls.c:3860](../../kernel/syscalls.c#L3860)
 
 ```c
 int user_range_ok(unsigned long p, unsigned long len)
@@ -906,7 +892,7 @@ int user_range_ok(unsigned long p, unsigned long len)
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`user_range_ok`](#user_range_ok) (headers/kernel.h:708).
+> **Inherited:** Documentation from [`user_range_ok`](#user_range_ok) (headers/kernel.h:716).
 
 ---
 
@@ -914,7 +900,7 @@ int user_range_ok(unsigned long p, unsigned long len)
 
 ### `Discipline`
 
-`function` | [kernel/syscalls.c:3637](../../kernel/syscalls.c#L3637)
+`function` | [kernel/syscalls.c:3873](../../kernel/syscalls.c#L3873)
 
 ```c
 * * Discipline (audit 2026-09, kept as comment, not a deprecation: both * primitives are legitimate): user_range_ok is ONLY for exact-size * buffers (sizeof(int), 144-byte stat, fixed PCM length);
@@ -936,7 +922,7 @@ int user_range_ok(unsigned long p, unsigned long len)
 
 ### `products`
 
-`function` | [kernel/syscalls.c:3641](../../kernel/syscalls.c#L3641)
+`function` | [kernel/syscalls.c:3877](../../kernel/syscalls.c#L3877)
 
 ```c
 * products (writev cnt*sizeof, poll a2*8, spawn (argc+1)*sizeof) are * pre-bounded against (END-...
@@ -960,7 +946,7 @@ int user_range_ok(unsigned long p, unsigned long len)
 
 ### `readlink`
 
-`function` | [kernel/syscalls.c:3801](../../kernel/syscalls.c#L3801)
+`function` | [kernel/syscalls.c:4039](../../kernel/syscalls.c#L4039)
 
 ```c
 * readlink (89). */ return readlink_path((const char *)a2, (char *)a3, a4);
@@ -980,7 +966,7 @@ int user_range_ok(unsigned long p, unsigned long len)
 
 ### `proc_spawn_elf`
 
-`function` | [kernel/syscalls.c:3923](../../kernel/syscalls.c#L3923)
+`function` | [kernel/syscalls.c:4165](../../kernel/syscalls.c#L4165)
 
 ```c
 * proc_spawn_elf (the same path mrun uses) and the caller blocks in * do_waitpid, so the parent address space is left intact. */ #include "spawn.h" static int k_syscall_spawn(const char *path, const c
@@ -1002,7 +988,7 @@ int user_range_ok(unsigned long p, unsigned long len)
 
 ### `KFD_MAX`
 
-`macro` | [kernel/syscalls.c:52](../../kernel/syscalls.c#L52)
+`macro` | [kernel/syscalls.c:54](../../kernel/syscalls.c#L54)
 
 ```c
 #define KFD_MAX
@@ -1014,7 +1000,7 @@ int user_range_ok(unsigned long p, unsigned long len)
 
 ### `MINIOS_SYSCALL_BASE`
 
-`macro` | [kernel/syscalls.c:243](../../kernel/syscalls.c#L243)
+`macro` | [kernel/syscalls.c:245](../../kernel/syscalls.c#L245)
 
 ```c
 #define MINIOS_SYSCALL_BASE
@@ -1026,7 +1012,7 @@ int user_range_ok(unsigned long p, unsigned long len)
 
 ### `MINIOS_SYSCALL_COUNT`
 
-`macro` | [kernel/syscalls.c:244](../../kernel/syscalls.c#L244)
+`macro` | [kernel/syscalls.c:246](../../kernel/syscalls.c#L246)
 
 ```c
 #define MINIOS_SYSCALL_COUNT
@@ -1038,7 +1024,7 @@ int user_range_ok(unsigned long p, unsigned long len)
 
 ### `LINUX_DT_DIR`
 
-`macro` | [kernel/syscalls.c:947](../../kernel/syscalls.c#L947)
+`macro` | [kernel/syscalls.c:949](../../kernel/syscalls.c#L949)
 
 ```c
 #define LINUX_DT_DIR
@@ -1054,7 +1040,7 @@ Directory enumeration for readdir(3)/os.scandir: the fd must be a directory hand
 
 ### `LINUX_DT_REG`
 
-`macro` | [kernel/syscalls.c:948](../../kernel/syscalls.c#L948)
+`macro` | [kernel/syscalls.c:950](../../kernel/syscalls.c#L950)
 
 ```c
 #define LINUX_DT_REG
@@ -1066,7 +1052,7 @@ Directory enumeration for readdir(3)/os.scandir: the fd must be a directory hand
 
 ### `GETDENTS64_NAME_OFF`
 
-`macro` | [kernel/syscalls.c:949](../../kernel/syscalls.c#L949)
+`macro` | [kernel/syscalls.c:951](../../kernel/syscalls.c#L951)
 
 ```c
 #define GETDENTS64_NAME_OFF
@@ -1078,7 +1064,7 @@ Directory enumeration for readdir(3)/os.scandir: the fd must be a directory hand
 
 ### `GETDENTS64_ALIGN`
 
-`macro` | [kernel/syscalls.c:950](../../kernel/syscalls.c#L950)
+`macro` | [kernel/syscalls.c:952](../../kernel/syscalls.c#L952)
 
 ```c
 #define GETDENTS64_ALIGN
@@ -1090,7 +1076,7 @@ Directory enumeration for readdir(3)/os.scandir: the fd must be a directory hand
 
 ### `SYSCALL_TRACE`
 
-`macro` | [kernel/syscalls.c:1231](../../kernel/syscalls.c#L1231)
+`macro` | [kernel/syscalls.c:1257](../../kernel/syscalls.c#L1257)
 
 ```c
 #define SYSCALL_TRACE
@@ -1102,7 +1088,7 @@ Directory enumeration for readdir(3)/os.scandir: the fd must be a directory hand
 
 ### `SYS_NOISY_TIME`
 
-`macro` | [kernel/syscalls.c:1251](../../kernel/syscalls.c#L1251)
+`macro` | [kernel/syscalls.c:1277](../../kernel/syscalls.c#L1277)
 
 ```c
 #define SYS_NOISY_TIME
@@ -1118,7 +1104,7 @@ Other syscalls are traced one-to-one so a short program's full dialogue stays vi
 
 ### `SYS_NOISY_KBD`
 
-`macro` | [kernel/syscalls.c:1252](../../kernel/syscalls.c#L1252)
+`macro` | [kernel/syscalls.c:1278](../../kernel/syscalls.c#L1278)
 
 ```c
 #define SYS_NOISY_KBD
@@ -1130,7 +1116,7 @@ Other syscalls are traced one-to-one so a short program's full dialogue stays vi
 
 ### `SYS_NOISY_MOUSE`
 
-`macro` | [kernel/syscalls.c:1253](../../kernel/syscalls.c#L1253)
+`macro` | [kernel/syscalls.c:1279](../../kernel/syscalls.c#L1279)
 
 ```c
 #define SYS_NOISY_MOUSE
@@ -1142,7 +1128,7 @@ Other syscalls are traced one-to-one so a short program's full dialogue stays vi
 
 ### `SYS_NOISY_GETC_RAW`
 
-`macro` | [kernel/syscalls.c:1254](../../kernel/syscalls.c#L1254)
+`macro` | [kernel/syscalls.c:1280](../../kernel/syscalls.c#L1280)
 
 ```c
 #define SYS_NOISY_GETC_RAW
@@ -1154,7 +1140,7 @@ Other syscalls are traced one-to-one so a short program's full dialogue stays vi
 
 ### `LINUX_AT_FDCWD`
 
-`macro` | [kernel/syscalls.c:1468](../../kernel/syscalls.c#L1468)
+`macro` | [kernel/syscalls.c:1489](../../kernel/syscalls.c#L1489)
 
 ```c
 #define LINUX_AT_FDCWD
@@ -1172,7 +1158,7 @@ Absolute paths and AT_FDCWD pass through; a relative name with a directory fd be
 
 ### `LINUX_O_RDONLY`
 
-`macro` | [kernel/syscalls.c:1503](../../kernel/syscalls.c#L1503)
+`macro` | [kernel/syscalls.c:1524](../../kernel/syscalls.c#L1524)
 
 ```c
 #define LINUX_O_RDONLY
@@ -1188,7 +1174,7 @@ Named, never bare.
 
 ### `LINUX_O_WRONLY`
 
-`macro` | [kernel/syscalls.c:1504](../../kernel/syscalls.c#L1504)
+`macro` | [kernel/syscalls.c:1525](../../kernel/syscalls.c#L1525)
 
 ```c
 #define LINUX_O_WRONLY
@@ -1200,7 +1186,7 @@ Named, never bare.
 
 ### `LINUX_O_RDWR`
 
-`macro` | [kernel/syscalls.c:1505](../../kernel/syscalls.c#L1505)
+`macro` | [kernel/syscalls.c:1526](../../kernel/syscalls.c#L1526)
 
 ```c
 #define LINUX_O_RDWR
@@ -1212,7 +1198,7 @@ Named, never bare.
 
 ### `LINUX_O_APPEND`
 
-`macro` | [kernel/syscalls.c:1506](../../kernel/syscalls.c#L1506)
+`macro` | [kernel/syscalls.c:1527](../../kernel/syscalls.c#L1527)
 
 ```c
 #define LINUX_O_APPEND
@@ -1224,7 +1210,7 @@ Named, never bare.
 
 ### `LINUX_O_NONBLOCK`
 
-`macro` | [kernel/syscalls.c:1507](../../kernel/syscalls.c#L1507)
+`macro` | [kernel/syscalls.c:1528](../../kernel/syscalls.c#L1528)
 
 ```c
 #define LINUX_O_NONBLOCK
@@ -1236,7 +1222,7 @@ Named, never bare.
 
 ### `LINUX_O_DIRECT`
 
-`macro` | [kernel/syscalls.c:1508](../../kernel/syscalls.c#L1508)
+`macro` | [kernel/syscalls.c:1529](../../kernel/syscalls.c#L1529)
 
 ```c
 #define LINUX_O_DIRECT
@@ -1248,7 +1234,7 @@ Named, never bare.
 
 ### `LINUX_O_CLOEXEC`
 
-`macro` | [kernel/syscalls.c:1509](../../kernel/syscalls.c#L1509)
+`macro` | [kernel/syscalls.c:1530](../../kernel/syscalls.c#L1530)
 
 ```c
 #define LINUX_O_CLOEXEC
@@ -1260,7 +1246,7 @@ Named, never bare.
 
 ### `LINUX_FD_CLOEXEC`
 
-`macro` | [kernel/syscalls.c:1510](../../kernel/syscalls.c#L1510)
+`macro` | [kernel/syscalls.c:1531](../../kernel/syscalls.c#L1531)
 
 ```c
 #define LINUX_FD_CLOEXEC
@@ -1272,7 +1258,7 @@ Named, never bare.
 
 ### `LINUX_F_DUPFD`
 
-`macro` | [kernel/syscalls.c:1511](../../kernel/syscalls.c#L1511)
+`macro` | [kernel/syscalls.c:1532](../../kernel/syscalls.c#L1532)
 
 ```c
 #define LINUX_F_DUPFD
@@ -1284,7 +1270,7 @@ Named, never bare.
 
 ### `LINUX_F_GETFD`
 
-`macro` | [kernel/syscalls.c:1512](../../kernel/syscalls.c#L1512)
+`macro` | [kernel/syscalls.c:1533](../../kernel/syscalls.c#L1533)
 
 ```c
 #define LINUX_F_GETFD
@@ -1296,7 +1282,7 @@ Named, never bare.
 
 ### `LINUX_F_SETFD`
 
-`macro` | [kernel/syscalls.c:1513](../../kernel/syscalls.c#L1513)
+`macro` | [kernel/syscalls.c:1534](../../kernel/syscalls.c#L1534)
 
 ```c
 #define LINUX_F_SETFD
@@ -1308,7 +1294,7 @@ Named, never bare.
 
 ### `LINUX_F_GETFL`
 
-`macro` | [kernel/syscalls.c:1514](../../kernel/syscalls.c#L1514)
+`macro` | [kernel/syscalls.c:1535](../../kernel/syscalls.c#L1535)
 
 ```c
 #define LINUX_F_GETFL
@@ -1320,7 +1306,7 @@ Named, never bare.
 
 ### `LINUX_F_SETFL`
 
-`macro` | [kernel/syscalls.c:1515](../../kernel/syscalls.c#L1515)
+`macro` | [kernel/syscalls.c:1536](../../kernel/syscalls.c#L1536)
 
 ```c
 #define LINUX_F_SETFL
@@ -1332,7 +1318,7 @@ Named, never bare.
 
 ### `LINUX_F_DUPFD_CLOEXEC`
 
-`macro` | [kernel/syscalls.c:1516](../../kernel/syscalls.c#L1516)
+`macro` | [kernel/syscalls.c:1537](../../kernel/syscalls.c#L1537)
 
 ```c
 #define LINUX_F_DUPFD_CLOEXEC
@@ -1344,7 +1330,7 @@ Named, never bare.
 
 ### `LINUX_CLOSE_RANGE_UNSHARE`
 
-`macro` | [kernel/syscalls.c:1517](../../kernel/syscalls.c#L1517)
+`macro` | [kernel/syscalls.c:1538](../../kernel/syscalls.c#L1538)
 
 ```c
 #define LINUX_CLOSE_RANGE_UNSHARE
@@ -1356,7 +1342,7 @@ Named, never bare.
 
 ### `LINUX_CLOSE_RANGE_CLOEXEC`
 
-`macro` | [kernel/syscalls.c:1518](../../kernel/syscalls.c#L1518)
+`macro` | [kernel/syscalls.c:1539](../../kernel/syscalls.c#L1539)
 
 ```c
 #define LINUX_CLOSE_RANGE_CLOEXEC
@@ -1368,7 +1354,7 @@ Named, never bare.
 
 ### `LINUX_EFD_SEMAPHORE`
 
-`macro` | [kernel/syscalls.c:1519](../../kernel/syscalls.c#L1519)
+`macro` | [kernel/syscalls.c:1540](../../kernel/syscalls.c#L1540)
 
 ```c
 #define LINUX_EFD_SEMAPHORE
@@ -1380,7 +1366,7 @@ Named, never bare.
 
 ### `LINUX_EFD_NONBLOCK`
 
-`macro` | [kernel/syscalls.c:1520](../../kernel/syscalls.c#L1520)
+`macro` | [kernel/syscalls.c:1541](../../kernel/syscalls.c#L1541)
 
 ```c
 #define LINUX_EFD_NONBLOCK
@@ -1392,7 +1378,7 @@ Named, never bare.
 
 ### `LINUX_EFD_CLOEXEC`
 
-`macro` | [kernel/syscalls.c:1521](../../kernel/syscalls.c#L1521)
+`macro` | [kernel/syscalls.c:1542](../../kernel/syscalls.c#L1542)
 
 ```c
 #define LINUX_EFD_CLOEXEC
@@ -1404,7 +1390,7 @@ Named, never bare.
 
 ### `LINUX_EVENTFD_WORD`
 
-`macro` | [kernel/syscalls.c:1522](../../kernel/syscalls.c#L1522)
+`macro` | [kernel/syscalls.c:1543](../../kernel/syscalls.c#L1543)
 
 ```c
 #define LINUX_EVENTFD_WORD
@@ -1416,7 +1402,7 @@ Named, never bare.
 
 ### `FD_STD_COUNT`
 
-`macro` | [kernel/syscalls.c:1523](../../kernel/syscalls.c#L1523)
+`macro` | [kernel/syscalls.c:1544](../../kernel/syscalls.c#L1544)
 
 ```c
 #define FD_STD_COUNT
@@ -1430,7 +1416,7 @@ Named, never bare.
 
 ### `LINUX_MAP_SHARED`
 
-`macro` | [kernel/syscalls.c:1965](../../kernel/syscalls.c#L1965)
+`macro` | [kernel/syscalls.c:1990](../../kernel/syscalls.c#L1990)
 
 ```c
 #define LINUX_MAP_SHARED
@@ -1446,7 +1432,7 @@ Named, never bare. File-backed mappings are MAP_PRIVATE over a MiniFS file at a 
 
 ### `LINUX_MAP_PRIVATE`
 
-`macro` | [kernel/syscalls.c:1966](../../kernel/syscalls.c#L1966)
+`macro` | [kernel/syscalls.c:1991](../../kernel/syscalls.c#L1991)
 
 ```c
 #define LINUX_MAP_PRIVATE
@@ -1458,7 +1444,7 @@ Named, never bare. File-backed mappings are MAP_PRIVATE over a MiniFS file at a 
 
 ### `LINUX_MAP_FIXED`
 
-`macro` | [kernel/syscalls.c:1967](../../kernel/syscalls.c#L1967)
+`macro` | [kernel/syscalls.c:1992](../../kernel/syscalls.c#L1992)
 
 ```c
 #define LINUX_MAP_FIXED
@@ -1470,7 +1456,7 @@ Named, never bare. File-backed mappings are MAP_PRIVATE over a MiniFS file at a 
 
 ### `LINUX_MAP_ANONYMOUS`
 
-`macro` | [kernel/syscalls.c:1968](../../kernel/syscalls.c#L1968)
+`macro` | [kernel/syscalls.c:1993](../../kernel/syscalls.c#L1993)
 
 ```c
 #define LINUX_MAP_ANONYMOUS
@@ -1482,7 +1468,7 @@ Named, never bare. File-backed mappings are MAP_PRIVATE over a MiniFS file at a 
 
 ### `LINUX_MREMAP_MAYMOVE`
 
-`macro` | [kernel/syscalls.c:2276](../../kernel/syscalls.c#L2276)
+`macro` | [kernel/syscalls.c:2301](../../kernel/syscalls.c#L2301)
 
 ```c
 #define LINUX_MREMAP_MAYMOVE
@@ -1498,7 +1484,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_MREMAP_FIXED`
 
-`macro` | [kernel/syscalls.c:2277](../../kernel/syscalls.c#L2277)
+`macro` | [kernel/syscalls.c:2302](../../kernel/syscalls.c#L2302)
 
 ```c
 #define LINUX_MREMAP_FIXED
@@ -1510,10 +1496,46 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_TCGETS`
 
-`macro` | [kernel/syscalls.c:2603](../../kernel/syscalls.c#L2603)
+`macro` | [kernel/syscalls.c:2618](../../kernel/syscalls.c#L2618)
 
 ```c
 #define LINUX_TCGETS
+```
+
+---
+
+<a id="linux_tcsets"></a>
+
+### `LINUX_TCSETS`
+
+`macro` | [kernel/syscalls.c:2619](../../kernel/syscalls.c#L2619)
+
+```c
+#define LINUX_TCSETS
+```
+
+---
+
+<a id="linux_tcsetsw"></a>
+
+### `LINUX_TCSETSW`
+
+`macro` | [kernel/syscalls.c:2620](../../kernel/syscalls.c#L2620)
+
+```c
+#define LINUX_TCSETSW
+```
+
+---
+
+<a id="linux_tcsetsf"></a>
+
+### `LINUX_TCSETSF`
+
+`macro` | [kernel/syscalls.c:2621](../../kernel/syscalls.c#L2621)
+
+```c
+#define LINUX_TCSETSF
 ```
 
 ---
@@ -1522,7 +1544,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_TIOCGWINSZ`
 
-`macro` | [kernel/syscalls.c:2604](../../kernel/syscalls.c#L2604)
+`macro` | [kernel/syscalls.c:2622](../../kernel/syscalls.c#L2622)
 
 ```c
 #define LINUX_TIOCGWINSZ
@@ -1534,7 +1556,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_FIONREAD`
 
-`macro` | [kernel/syscalls.c:2605](../../kernel/syscalls.c#L2605)
+`macro` | [kernel/syscalls.c:2623](../../kernel/syscalls.c#L2623)
 
 ```c
 #define LINUX_FIONREAD
@@ -1546,7 +1568,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_FIONBIO`
 
-`macro` | [kernel/syscalls.c:2606](../../kernel/syscalls.c#L2606)
+`macro` | [kernel/syscalls.c:2624](../../kernel/syscalls.c#L2624)
 
 ```c
 #define LINUX_FIONBIO
@@ -1558,7 +1580,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_FIONCLEX`
 
-`macro` | [kernel/syscalls.c:2607](../../kernel/syscalls.c#L2607)
+`macro` | [kernel/syscalls.c:2625](../../kernel/syscalls.c#L2625)
 
 ```c
 #define LINUX_FIONCLEX
@@ -1570,7 +1592,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_FIOCLEX`
 
-`macro` | [kernel/syscalls.c:2608](../../kernel/syscalls.c#L2608)
+`macro` | [kernel/syscalls.c:2626](../../kernel/syscalls.c#L2626)
 
 ```c
 #define LINUX_FIOCLEX
@@ -1582,7 +1604,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_TCGETS2`
 
-`macro` | [kernel/syscalls.c:2609](../../kernel/syscalls.c#L2609)
+`macro` | [kernel/syscalls.c:2627](../../kernel/syscalls.c#L2627)
 
 ```c
 #define LINUX_TCGETS2
@@ -1594,7 +1616,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_ENOTTY`
 
-`macro` | [kernel/syscalls.c:2610](../../kernel/syscalls.c#L2610)
+`macro` | [kernel/syscalls.c:2628](../../kernel/syscalls.c#L2628)
 
 ```c
 #define LINUX_ENOTTY
@@ -1606,7 +1628,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_WINSIZE_LEN`
 
-`macro` | [kernel/syscalls.c:2611](../../kernel/syscalls.c#L2611)
+`macro` | [kernel/syscalls.c:2629](../../kernel/syscalls.c#L2629)
 
 ```c
 #define LINUX_WINSIZE_LEN
@@ -1618,7 +1640,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_TERMIOS_LEN`
 
-`macro` | [kernel/syscalls.c:2612](../../kernel/syscalls.c#L2612)
+`macro` | [kernel/syscalls.c:2630](../../kernel/syscalls.c#L2630)
 
 ```c
 #define LINUX_TERMIOS_LEN
@@ -1630,7 +1652,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_TERMIOS2_LEN`
 
-`macro` | [kernel/syscalls.c:2613](../../kernel/syscalls.c#L2613)
+`macro` | [kernel/syscalls.c:2631](../../kernel/syscalls.c#L2631)
 
 ```c
 #define LINUX_TERMIOS2_LEN
@@ -1642,7 +1664,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_IOCTL_INT`
 
-`macro` | [kernel/syscalls.c:2614](../../kernel/syscalls.c#L2614)
+`macro` | [kernel/syscalls.c:2632](../../kernel/syscalls.c#L2632)
 
 ```c
 #define LINUX_IOCTL_INT
@@ -1654,7 +1676,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_RLIMIT_CPU`
 
-`macro` | [kernel/syscalls.c:2738](../../kernel/syscalls.c#L2738)
+`macro` | [kernel/syscalls.c:2786](../../kernel/syscalls.c#L2786)
 
 ```c
 #define LINUX_RLIMIT_CPU
@@ -1666,7 +1688,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_RLIMIT_STACK`
 
-`macro` | [kernel/syscalls.c:2739](../../kernel/syscalls.c#L2739)
+`macro` | [kernel/syscalls.c:2787](../../kernel/syscalls.c#L2787)
 
 ```c
 #define LINUX_RLIMIT_STACK
@@ -1678,7 +1700,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_RLIMIT_NOFILE`
 
-`macro` | [kernel/syscalls.c:2740](../../kernel/syscalls.c#L2740)
+`macro` | [kernel/syscalls.c:2788](../../kernel/syscalls.c#L2788)
 
 ```c
 #define LINUX_RLIMIT_NOFILE
@@ -1690,7 +1712,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_RLIMIT_AS`
 
-`macro` | [kernel/syscalls.c:2741](../../kernel/syscalls.c#L2741)
+`macro` | [kernel/syscalls.c:2789](../../kernel/syscalls.c#L2789)
 
 ```c
 #define LINUX_RLIMIT_AS
@@ -1702,7 +1724,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_RLIMIT_NLIMITS`
 
-`macro` | [kernel/syscalls.c:2742](../../kernel/syscalls.c#L2742)
+`macro` | [kernel/syscalls.c:2790](../../kernel/syscalls.c#L2790)
 
 ```c
 #define LINUX_RLIMIT_NLIMITS
@@ -1714,7 +1736,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_RLIM_INFINITY`
 
-`macro` | [kernel/syscalls.c:2743](../../kernel/syscalls.c#L2743)
+`macro` | [kernel/syscalls.c:2791](../../kernel/syscalls.c#L2791)
 
 ```c
 #define LINUX_RLIM_INFINITY
@@ -1726,7 +1748,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_RLIMIT_PAIR`
 
-`macro` | [kernel/syscalls.c:2744](../../kernel/syscalls.c#L2744)
+`macro` | [kernel/syscalls.c:2792](../../kernel/syscalls.c#L2792)
 
 ```c
 #define LINUX_RLIMIT_PAIR
@@ -1738,7 +1760,7 @@ Named, never bare: FIXED needs MAYMOVE plus the 5th-arg target, anything outside
 
 ### `LINUX_RLIMIT_TICKS_PER_S`
 
-`macro` | [kernel/syscalls.c:2746](../../kernel/syscalls.c#L2746)
+`macro` | [kernel/syscalls.c:2794](../../kernel/syscalls.c#L2794)
 
 ```c
 #define LINUX_RLIMIT_TICKS_PER_S
@@ -1752,7 +1774,7 @@ RLIMIT_CPU is counted in scheduler ticks (the 100 Hz PIT).
 
 ### `LINUX_CPUMASK_BYTES`
 
-`macro` | [kernel/syscalls.c:2747](../../kernel/syscalls.c#L2747)
+`macro` | [kernel/syscalls.c:2795](../../kernel/syscalls.c#L2795)
 
 ```c
 #define LINUX_CPUMASK_BYTES
@@ -1764,7 +1786,7 @@ RLIMIT_CPU is counted in scheduler ticks (the 100 Hz PIT).
 
 ### `LINUX_CLOCK_REALTIME`
 
-`macro` | [kernel/syscalls.c:2812](../../kernel/syscalls.c#L2812)
+`macro` | [kernel/syscalls.c:2860](../../kernel/syscalls.c#L2860)
 
 ```c
 #define LINUX_CLOCK_REALTIME
@@ -1776,7 +1798,7 @@ RLIMIT_CPU is counted in scheduler ticks (the 100 Hz PIT).
 
 ### `LINUX_CLOCK_MONOTONIC`
 
-`macro` | [kernel/syscalls.c:2813](../../kernel/syscalls.c#L2813)
+`macro` | [kernel/syscalls.c:2861](../../kernel/syscalls.c#L2861)
 
 ```c
 #define LINUX_CLOCK_MONOTONIC
@@ -1788,7 +1810,7 @@ RLIMIT_CPU is counted in scheduler ticks (the 100 Hz PIT).
 
 ### `LINUX_CLOCK_BOOTTIME`
 
-`macro` | [kernel/syscalls.c:2814](../../kernel/syscalls.c#L2814)
+`macro` | [kernel/syscalls.c:2862](../../kernel/syscalls.c#L2862)
 
 ```c
 #define LINUX_CLOCK_BOOTTIME
@@ -1800,7 +1822,7 @@ RLIMIT_CPU is counted in scheduler ticks (the 100 Hz PIT).
 
 ### `LINUX_TIMER_ABSTIME`
 
-`macro` | [kernel/syscalls.c:2815](../../kernel/syscalls.c#L2815)
+`macro` | [kernel/syscalls.c:2863](../../kernel/syscalls.c#L2863)
 
 ```c
 #define LINUX_TIMER_ABSTIME
@@ -1812,7 +1834,7 @@ RLIMIT_CPU is counted in scheduler ticks (the 100 Hz PIT).
 
 ### `LINUX_NS_PER_US`
 
-`macro` | [kernel/syscalls.c:2816](../../kernel/syscalls.c#L2816)
+`macro` | [kernel/syscalls.c:2864](../../kernel/syscalls.c#L2864)
 
 ```c
 #define LINUX_NS_PER_US
@@ -1824,7 +1846,7 @@ RLIMIT_CPU is counted in scheduler ticks (the 100 Hz PIT).
 
 ### `LINUX_US_PER_S`
 
-`macro` | [kernel/syscalls.c:2817](../../kernel/syscalls.c#L2817)
+`macro` | [kernel/syscalls.c:2865](../../kernel/syscalls.c#L2865)
 
 ```c
 #define LINUX_US_PER_S
@@ -1836,7 +1858,7 @@ RLIMIT_CPU is counted in scheduler ticks (the 100 Hz PIT).
 
 ### `LINUX_NS_PER_S`
 
-`macro` | [kernel/syscalls.c:2818](../../kernel/syscalls.c#L2818)
+`macro` | [kernel/syscalls.c:2866](../../kernel/syscalls.c#L2866)
 
 ```c
 #define LINUX_NS_PER_S
@@ -1848,7 +1870,7 @@ RLIMIT_CPU is counted in scheduler ticks (the 100 Hz PIT).
 
 ### `LINUX_SLEEP_MAX_S`
 
-`macro` | [kernel/syscalls.c:2819](../../kernel/syscalls.c#L2819)
+`macro` | [kernel/syscalls.c:2867](../../kernel/syscalls.c#L2867)
 
 ```c
 #define LINUX_SLEEP_MAX_S
@@ -1860,7 +1882,7 @@ RLIMIT_CPU is counted in scheduler ticks (the 100 Hz PIT).
 
 ### `SELECT_NFDS_MAX`
 
-`macro` | [kernel/syscalls.c:2935](../../kernel/syscalls.c#L2935)
+`macro` | [kernel/syscalls.c:2994](../../kernel/syscalls.c#L2994)
 
 ```c
 #define SELECT_NFDS_MAX
@@ -1872,7 +1894,7 @@ RLIMIT_CPU is counted in scheduler ticks (the 100 Hz PIT).
 
 ### `SELECT_TIMEVAL_BYTES`
 
-`macro` | [kernel/syscalls.c:2936](../../kernel/syscalls.c#L2936)
+`macro` | [kernel/syscalls.c:2995](../../kernel/syscalls.c#L2995)
 
 ```c
 #define SELECT_TIMEVAL_BYTES
@@ -1884,7 +1906,7 @@ RLIMIT_CPU is counted in scheduler ticks (the 100 Hz PIT).
 
 ### `SELECT_TIMESPEC_BYTES`
 
-`macro` | [kernel/syscalls.c:2937](../../kernel/syscalls.c#L2937)
+`macro` | [kernel/syscalls.c:2996](../../kernel/syscalls.c#L2996)
 
 ```c
 #define SELECT_TIMESPEC_BYTES
@@ -1896,7 +1918,7 @@ RLIMIT_CPU is counted in scheduler ticks (the 100 Hz PIT).
 
 ### `SELECT_TIMEOUT_MS_MAX`
 
-`macro` | [kernel/syscalls.c:2940](../../kernel/syscalls.c#L2940)
+`macro` | [kernel/syscalls.c:2999](../../kernel/syscalls.c#L2999)
 
 ```c
 #define SELECT_TIMEOUT_MS_MAX
@@ -1910,7 +1932,7 @@ One day in milliseconds: Linux caps a select timeout to ~24 days; the exact ceil
 
 ### `PROC_SELF_EXE`
 
-`macro` | [kernel/syscalls.c:3096](../../kernel/syscalls.c#L3096)
+`macro` | [kernel/syscalls.c:3155](../../kernel/syscalls.c#L3155)
 
 ```c
 #define PROC_SELF_EXE
@@ -1920,27 +1942,11 @@ One day in milliseconds: Linux caps a select timeout to ~24 days; the exact ceil
 
 ---
 
-<a id="linux_uid_gid_root"></a>
-
-### `LINUX_UID_GID_ROOT`
-
-`macro` | [kernel/syscalls.c:3231](../../kernel/syscalls.c#L3231)
-
-```c
-#define LINUX_UID_GID_ROOT
-```
-
-getuid/getgid/geteuid/getegid (102/104/107/108).
-
-MiniOS has no user database and the file modes already assume a single root owner, so every process answers 0; those are the truthful values, and -ENOSYS made glibc answer (uid_t)-1, which CPython's startup reads.
-
----
-
 <a id="linux_syscall_count"></a>
 
 ### `LINUX_SYSCALL_COUNT`
 
-`macro` | [kernel/syscalls.c:3368](../../kernel/syscalls.c#L3368)
+`macro` | [kernel/syscalls.c:3579](../../kernel/syscalls.c#L3579)
 
 ```c
 #define LINUX_SYSCALL_COUNT
@@ -1952,7 +1958,7 @@ MiniOS has no user database and the file modes already assume a single root owne
 
 ### `SC_EXTRA_COUNT`
 
-`macro` | [kernel/syscalls.c:3471](../../kernel/syscalls.c#L3471)
+`macro` | [kernel/syscalls.c:3703](../../kernel/syscalls.c#L3703)
 
 ```c
 #define SC_EXTRA_COUNT
@@ -1964,7 +1970,7 @@ MiniOS has no user database and the file modes already assume a single root owne
 
 ### `TRACE_HINT_NONE`
 
-`macro` | [kernel/syscalls.c:3493](../../kernel/syscalls.c#L3493)
+`macro` | [kernel/syscalls.c:3725](../../kernel/syscalls.c#L3725)
 
 ```c
 #define TRACE_HINT_NONE
@@ -1980,7 +1986,7 @@ The snapshot runs BEFORE dispatch (the only moment user memory may be read: a pa
 
 ### `TRACE_HINT_PATH`
 
-`macro` | [kernel/syscalls.c:3494](../../kernel/syscalls.c#L3494)
+`macro` | [kernel/syscalls.c:3726](../../kernel/syscalls.c#L3726)
 
 ```c
 #define TRACE_HINT_PATH
@@ -1994,7 +2000,7 @@ The snapshot runs BEFORE dispatch (the only moment user memory may be read: a pa
 
 ### `SC_RECORD_LEN`
 
-`macro` | [kernel/syscalls.c:3532](../../kernel/syscalls.c#L3532)
+`macro` | [kernel/syscalls.c:3764](../../kernel/syscalls.c#L3764)
 
 ```c
 #define SC_RECORD_LEN
@@ -2012,7 +2018,7 @@ Per process, so a busy poll loop elsewhere cannot flush a dying worker's history
 
 ### `gfx_zoom_2x`
 
-`variable` `extern` | [kernel/syscalls.c:422](../../kernel/syscalls.c#L422)
+`variable` `extern` | [kernel/syscalls.c:424](../../kernel/syscalls.c#L424)
 
 ```c
 extern int gfx_zoom_2x;
@@ -2024,7 +2030,7 @@ extern int gfx_zoom_2x;
 
 ### `gfx_win_title`
 
-`variable` `const` `extern` | [kernel/syscalls.c:703](../../kernel/syscalls.c#L703)
+`variable` `const` `extern` | [kernel/syscalls.c:705](../../kernel/syscalls.c#L705)
 
 ```c
 extern const char *gfx_win_title;
