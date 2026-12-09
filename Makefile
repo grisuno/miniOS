@@ -556,25 +556,28 @@ $(OBJ_DIR)/dlmalloc.o: third_party/dlmalloc/dlmalloc_selftest.c | $(OBJ_DIR)
 	$(CC) -c -ffreestanding -nostdlib -m64 -mno-red-zone -fno-pic -fno-stack-protector -O2 -o $@ $<
 
 # ── CVM modules (assembled from miniGCC output with 'ld') ────────
-$(CVMOD_DIR)/fib.cvm: $(ASM_DIR)/fib.s $(LD_TOOL)
+$(CVMOD_DIR):
+	mkdir -p $@
+
+$(CVMOD_DIR)/fib.cvm: $(ASM_DIR)/fib.s $(LD_TOOL) | $(CVMOD_DIR)
 	$(LD_TOOL) -f cvm -o $@ $<
 
-$(CVMOD_DIR)/w1.cvm: $(ASM_DIR)/w1.s $(LD_TOOL)
+$(CVMOD_DIR)/w1.cvm: $(ASM_DIR)/w1.s $(LD_TOOL) | $(CVMOD_DIR)
 	$(LD_TOOL) -f cvm -o $@ $<
 
 # Formatting probe: a CVM module that prints numbers through the host
 # natives (sprintf/snprintf/printf). It pins the guest's CVM formatter,
 # which used to ship stub natives that wrote an empty string.
-$(CVMOD_DIR)/cvmfmt.cvm: $(ASM_DIR)/cvmfmt.s $(LD_TOOL)
+$(CVMOD_DIR)/cvmfmt.cvm: $(ASM_DIR)/cvmfmt.s $(LD_TOOL) | $(CVMOD_DIR)
 	$(LD_TOOL) -f cvm -o $@ $<
 
-$(CVMOD_DIR)/minigcc.cvm: $(TOOLS_DIR)/g2.s $(LD_TOOL)
+$(CVMOD_DIR)/minigcc.cvm: $(TOOLS_DIR)/g2.s $(LD_TOOL) | $(CVMOD_DIR)
 	$(LD_TOOL) -f cvm -o $@ $<
 
 $(TOOLS_DIR)/ld.s: $(LD_DIR)/ld.c $(MINIGCC_BIN)
 	$(MINIGCC_BIN) $< > $@.tmp && mv $@.tmp $@
 
-$(CVMOD_DIR)/ld.cvm: $(TOOLS_DIR)/ld.s $(LD_TOOL)
+$(CVMOD_DIR)/ld.cvm: $(TOOLS_DIR)/ld.s $(LD_TOOL) | $(CVMOD_DIR)
 	$(LD_TOOL) -f cvm -o $@ $<
 
 $(BIN_DIR)/http.elf: $(ASM_DIR)/http.s $(LD_TOOL)
