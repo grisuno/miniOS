@@ -11,6 +11,7 @@
 #include "percpu_rq.h"
 #include "rcu.h"
 #include "proc_sec.h"
+#include "ksignal.h"
 #include "bootdefs.h"
 #include "vga_fb.h"
 #include "sb16.h"
@@ -69,6 +70,19 @@ extern void fork_trampoline(void);
 extern unsigned long sc_top_save[];
 static int alloc_pid_locked(void);
 static void kill_group_threads_locked(int tgid, int except);
+
+/* New slots inherit the parent's process group and session like fork
+ * does; a parentless slot (the pid-0 shell) leads its own session.
+ * Every creation path calls this right after setting parent_pid. */
+static void proc_inherit_ids(proc_t *child, const proc_t *parent) {
+    if (parent) {
+        child->pgid = parent->pgid;
+        child->sid = parent->sid;
+    } else {
+        child->pgid = child->pid;
+        child->sid = child->pid;
+    }
+}
 extern void exec_enter(unsigned long frame);
 
 static inline unsigned long read_cr3(void) {
@@ -1851,16 +1865,22 @@ int proc_create(const char *name, int parent_pid) {
     p->clone_flags = 0;
     kstrncpy(p->name, name, sizeof(p->name) - 1);
 
-    /* Inherit brk/mmap defaults from parent */
+    /* Inherit brk/mmap defaults and credentials from parent */
     proc_t *parent = proc_get(parent_pid);
     if (parent) {
         p->brk = parent->brk;
         p->brk_limit = parent->brk_limit;
         p->mmap_cur = parent->mmap_cur;
+        p->cred = parent->cred;
+        p->umask = parent->umask;
+        proc_inherit_ids(p, parent);
     } else {
         p->brk = 0;
         p->brk_limit = USER_HEAP_CEIL;
         p->mmap_cur = USER_HEAP_CEIL;
+        cred_root(&p->cred);
+        p->umask = PROC_UMASK_DEFAULT;
+        proc_inherit_ids(p, 0);
     }
 
     uint64_t kstack_top = alloc_kstack();
@@ -1917,6 +1937,50 @@ int proc_create(const char *name, int parent_pid) {
     p->state = PROC_READY;
     spin_unlock(&sched_lock);
     return pid;
+}
+
+int cred_group_apply(cred_op_t op, uint32_t a, uint32_t b, uint32_t c,
+                     uint32_t *old_id) {
+    unsigned long flags;
+    cred_t next;
+    int rc;
+    int i;
+    int tgid;
+    spin_lock_irqsave(&sched_lock, &flags);
+    tgid = procs[current_pid].tgid;
+    next = procs[current_pid].cred;
+    rc = cred_apply(&next, op, a, b, c, old_id);
+    if (rc == 0)
+        for (i = 0; i < MAX_PROCS; i++)
+            if (procs[i].state != PROC_FREE && procs[i].tgid == tgid)
+                procs[i].cred = next;
+    spin_unlock_irqrestore(&sched_lock, flags);
+    return rc;
+}
+
+int cred_group_setgroups(uint32_t n, const uint32_t *list) {
+    unsigned long flags;
+    cred_t next;
+    int rc;
+    int i;
+    int tgid;
+    spin_lock_irqsave(&sched_lock, &flags);
+    tgid = procs[current_pid].tgid;
+    next = procs[current_pid].cred;
+    rc = cred_setgroups(&next, n, list);
+    if (rc == 0)
+        for (i = 0; i < MAX_PROCS; i++)
+            if (procs[i].state != PROC_FREE && procs[i].tgid == tgid)
+                procs[i].cred = next;
+    spin_unlock_irqrestore(&sched_lock, flags);
+    return rc;
+}
+
+void cred_group_get(cred_t *out) {
+    unsigned long flags;
+    spin_lock_irqsave(&sched_lock, &flags);
+    *out = procs[current_pid].cred;
+    spin_unlock_irqrestore(&sched_lock, flags);
 }
 
 /* proc_spawn_elf(name, data, size, argc, argv) - multitask spawn.
@@ -1999,6 +2063,17 @@ static int proc_spawn_elf_inner(const char *name, void *data, unsigned size,
      * child is reaped by nobody. Shell spawns keep parent 0 exactly
      * as before, so jobs/wait/kill are untouched. */
     child->parent_pid = current_pid;
+    /* Same inheritance rule as fork/clone: a spawned image starts with
+     * the caller's identity, never the zeroed (root) default - a login
+     * session spawning a program must not hand it root. */
+    child->cred = procs[current_pid].cred;
+    child->umask = procs[current_pid].umask;
+    proc_inherit_ids(child, proc_get(current_pid));
+    /* Shell jobs (spawned from pid 0) start in their own group at
+     * creation, before the child can run: assigning it later races a
+     * short program that exits first. Pipelines are merged into the
+     * first member's group by the shell before it waits. */
+    if (current_pid == 0) child->pgid = child->pid;
     child->clone_flags = 0;
     child->brk = brk;
     child->brk_limit = USER_HEAP_CEIL;
@@ -2278,6 +2353,7 @@ void do_exit(int code) {
     cur->exited = 1;
     if (cur->parent_pid >= 0) {
         proc_t *parent = proc_get(cur->parent_pid);
+        signal_notify_locked(parent, LINUX_SIGCHLD);
         if (parent && parent->state == PROC_BLOCKED)
             parent->state = PROC_READY;
     }
@@ -2288,6 +2364,7 @@ void do_exit(int code) {
         proc_t *lead = proc_get(cur->tgid);
         if (lead && lead->state == PROC_ZOMBIE && lead->parent_pid >= 0) {
             proc_t *lp = proc_get(lead->parent_pid);
+            signal_notify_locked(lp, LINUX_SIGCHLD);
             if (lp && lp->state == PROC_BLOCKED) lp->state = PROC_READY;
         }
     }
@@ -2328,8 +2405,15 @@ long do_thread_spawn(unsigned long fn, unsigned long stack,
     child->pid = pid;
     child->state = PROC_SWITCHING;
     child->parent_pid = current_pid;
+    proc_inherit_ids(child, cur);
     child->clone_flags = CLONE_VM;
     child->wq_next = WQ_NONE;
+    child->sigs = sigstate_share(cur->sigs);
+    if (cur->sigs && !child->sigs) {
+        child->state = PROC_FREE;
+        spin_unlock(&sched_lock);
+        return -1;
+    }
     child->rl_as_max = cur->rl_as_max;
     child->rl_cpu_max = cur->rl_cpu_max;
     child->rl_nofile_max = cur->rl_nofile_max;
@@ -2412,6 +2496,7 @@ long do_clone(long flags, long newsp) {
     child->pid = pid;
     child->state = PROC_SWITCHING;
     child->parent_pid = current_pid;
+    proc_inherit_ids(child, cur);
     child->clone_flags = cflags;
     child->rl_as_max = cur->rl_as_max;
     child->rl_cpu_max = cur->rl_cpu_max;
@@ -2455,6 +2540,25 @@ long do_clone(long flags, long newsp) {
     if (cflags & CLONE_FILES)
         kfd_view_share(child);
     else if (!kfd_view_copy(child, cur)) {
+        if (!(cflags & CLONE_VM)) {
+            if (child->ctx.cr3 != cur->ctx.cr3)
+                pt_free_user(child->ctx.cr3);
+            if (child->vma && child->vma != cur->vma
+                && child->vma != &vma_legacy)
+                vma_ctx_free(child->vma);
+            child->vma = 0;
+        }
+        fpu_free_proc(child);
+        free_kstack(kstack_top);
+        child->kstack = 0;
+        child->state = PROC_FREE;
+        spin_unlock(&sched_lock);
+        return -12;
+    }
+    child->sigs = (cflags & LINUX_CLONE_SIGHAND) ? sigstate_share(cur->sigs)
+                                                  : sigstate_fork(cur->sigs);
+    if (cur->sigs && !child->sigs) {
+        kfd_view_release(child);
         if (!(cflags & CLONE_VM)) {
             if (child->ctx.cr3 != cur->ctx.cr3)
                 pt_free_user(child->ctx.cr3);
@@ -2619,6 +2723,7 @@ long do_fork_ex(uint64_t set_tid, uint64_t clear_tid) {
     child->pid = pid;
     child->state = PROC_SWITCHING;
     child->parent_pid = current_pid;
+    proc_inherit_ids(child, cur);
     child->clone_flags = 0;
     child->rl_as_max = cur->rl_as_max;
     child->rl_cpu_max = cur->rl_cpu_max;
@@ -2629,6 +2734,8 @@ long do_fork_ex(uint64_t set_tid, uint64_t clear_tid) {
     child->brk = cur->brk;
     child->brk_limit = cur->brk_limit;
     child->mmap_cur = cur->mmap_cur;
+    child->cred = cur->cred;
+    child->umask = cur->umask;
     /* Live bases, not PCB shadows: the running parent's FSBASE lives
      * in the MSR (the PCB field refreshes on switch-out) and its FPU
      * regs live in the CPU (the PCB image refreshes on switch-out).
@@ -2690,6 +2797,22 @@ long do_fork_ex(uint64_t set_tid, uint64_t clear_tid) {
         fork_report("descriptor view");
         return -12;
     }
+    child->sigs = sigstate_fork(cur->sigs);
+    if (cur->sigs && !child->sigs) {
+        kfd_view_release(child);
+        vma_ctx_free(child->vma);
+        child->vma = 0;
+        fpu_free_proc(child);
+        free_kstack(kstack_top);
+        child->kstack = 0;
+        child->state = PROC_FREE;
+        spin_unlock_irqrestore(&sched_lock, sflags);
+        cow_release_window(new_cr3);
+        pt_free_user(new_cr3);
+        spin_restore_irq(fflags);
+        fork_report("signal state");
+        return -12;
+    }
     {
         unsigned long *frame = (unsigned long *)(kstack_top - 40);
         frame[0] = urip;
@@ -2747,12 +2870,15 @@ static long do_clone_thread(unsigned long flags, unsigned long newsp,
     child->pid = pid;
     child->state = PROC_SWITCHING;
     child->parent_pid = current_pid;
+    proc_inherit_ids(child, cur);
     child->clone_flags = CLONE_VM | CLONE_FILES;
     child->tgid = cur->autoreap ? cur->tgid : current_pid;
     child->autoreap = 1;
     child->rl_as_max = cur->rl_as_max;
     child->rl_cpu_max = cur->rl_cpu_max;
     child->rl_nofile_max = cur->rl_nofile_max;
+    child->cred = cur->cred;
+    child->umask = cur->umask;
     kstrncpy(child->name, cur->name, sizeof(child->name) - 1);
     kstack_top = alloc_kstack();
     if (!kstack_top) {
@@ -2772,6 +2898,16 @@ static long do_clone_thread(unsigned long flags, unsigned long newsp,
     child->ctx.cr3 = read_cr3();
     child->vma = cur->vma ? cur->vma : &vma_legacy;
     kfd_view_share(child);
+    child->sigs = sigstate_share(cur->sigs);
+    if (cur->sigs && !child->sigs) {
+        kfd_view_release(child);
+        fpu_free_proc(child);
+        free_kstack(kstack_top);
+        child->kstack = 0;
+        child->state = PROC_FREE;
+        spin_unlock_irqrestore(&sched_lock, sflags);
+        return -12;
+    }
     proc_sec_inherit(child->pid, current_pid);
     child->brk = cur->brk;
     child->brk_limit = cur->brk_limit;
@@ -2870,6 +3006,7 @@ void do_group_exit(int code) {
             lead->exited = 1;
             if (lead->parent_pid >= 0) {
                 proc_t *par = proc_get(lead->parent_pid);
+                signal_notify_locked(par, LINUX_SIGCHLD);
                 if (par && par->state == PROC_BLOCKED) par->state = PROC_READY;
             }
         }
@@ -2939,6 +3076,8 @@ long do_execve(char *kpath, int kargc, char **kargv) {
     unsigned long brk = 0;
     unsigned long imgbase = 0;
     irqflags_t sflags, mflags;
+    uint32_t img_uid = 0, img_gid = 0, img_mode = 0;
+    int img_owned = 0;
     int i;
     if (!cur) return -38;
     if (current_pid == 0) return -38;
@@ -2948,6 +3087,7 @@ long do_execve(char *kpath, int kargc, char **kargv) {
     if (kargc < 0 || kargc > EXECVE_MAX_ARGS) return -7;
     data = spawn_load_image(kpath, &data_size);
     if (!data) return -2;
+    img_owned = spawn_image_owner(kpath, &img_uid, &img_gid, &img_mode);
     if (data_size < 4 ||
         !(data[0] == 0x7F && data[1] == 'E' &&
           data[2] == 'L' && data[3] == 'F')) {
@@ -3066,6 +3206,8 @@ long do_execve(char *kpath, int kargc, char **kargv) {
     cur->name[sizeof(cur->name) - 1] = 0;
     proc_sec_exec(current_pid);
     proc_sec_set_exe(current_pid, kpath);
+    cred_exec(&cur->cred, img_uid, img_gid,
+              img_owned && (img_mode & 04000), img_owned && (img_mode & 02000));
     /* Linux drops both tid words on exec: they point into the old image,
      * and writing them later would land in the new one. */
     cur->set_child_tid = 0;
@@ -3103,6 +3245,7 @@ long do_execve(char *kpath, int kargc, char **kargv) {
     sched_rearm_kgs();
     wrmsr(MSR_FSBASE, 0);
     fpu_restore_from(new_fpu);
+    sigstate_exec(cur->sigs);
     exec_enter(fresh_top - 40);
     __builtin_unreachable();
 }
@@ -3141,6 +3284,10 @@ static void proc_reap_slot_locked(int i) {
     if (vma_owned(&procs[i])) vma_ctx_free(procs[i].vma);
     procs[i].vma = 0;
     kfd_view_release(&procs[i]);
+    if (procs[i].sigs) {
+        sigstate_release(procs[i].sigs);
+        procs[i].sigs = 0;
+    }
     proc_sec_release(i);
     /* A proc that died inside a syscall (exit, exit_group) still has its
      * user rsp parked in PCB.kstack by the entry xchg; the stack top the
@@ -3252,16 +3399,56 @@ static int waitpid_has_child(int pid) {
  * report its pid through *found and its raw exit code as the result;
  * WAITPID_NOCHILD when there is nothing to wait for, WAITPID_NONE when
  * nohang and nothing has exited yet. */
-int do_waitpid_linux(int pid, int nohang, int *found) {
+/* wait4 core with job-control reports: a zombie is reaped (kind NONE, the
+ * raw exit code returned), a stopped child is reported once when WUNTRACED
+ * is set (kind STOPPED, the stop signal returned), a continued one when
+ * WCONTINUED is set (kind CONTINUED). Caller holds sched_lock. */
+static int waitpid_scan_event(int pid, int options, int *found, int *kind) {
+    int i;
+    for (i = 0; i < MAX_PROCS; i++) {
+        proc_t *p = &procs[i];
+        if (p->state == PROC_FREE || p->autoreap) continue;
+        if (p->parent_pid != current_pid) continue;
+        if (pid != -1 && pid != p->pid) continue;
+        if (p->state == PROC_ZOMBIE && !proc_running_anywhere(i)
+            && !group_threads_live_locked(p->pid)) {
+            int code = p->exit_code;
+            if (found) *found = p->pid;
+            if (kind) *kind = WAIT_KIND_NONE;
+            reap_autoreap_locked(p->pid);
+            proc_reap_slot_locked(i);
+            return code;
+        }
+        if ((options & LINUX_WUNTRACED) && p->state == PROC_STOPPED
+            && p->wait_kind == WAIT_KIND_STOPPED) {
+            int sig = p->wait_sig;
+            if (found) *found = p->pid;
+            if (kind) *kind = WAIT_KIND_STOPPED;
+            p->wait_kind = WAIT_KIND_NONE;
+            return sig;
+        }
+        if ((options & LINUX_WCONTINUED) && p->wait_kind == WAIT_KIND_CONTINUED) {
+            if (found) *found = p->pid;
+            if (kind) *kind = WAIT_KIND_CONTINUED;
+            p->wait_kind = WAIT_KIND_NONE;
+            return LINUX_SIGCONT;
+        }
+    }
+    return WAITPID_NONE;
+}
+
+int do_waitpid_linux(int pid, int options, int *found, int *kind) {
     proc_t *cur = proc_get(current_pid);
     if (!cur) return WAITPID_NOCHILD;
     for (;;) {
         int rc;
         spin_lock(&sched_lock);
-        rc = waitpid_scan(pid, found);
+        rc = waitpid_scan_event(pid, options, found, kind);
         if (rc == WAITPID_NONE && !waitpid_has_child(pid)) rc = WAITPID_NOCHILD;
         spin_unlock(&sched_lock);
-        if (rc != WAITPID_NONE || nohang) return rc;
+        if (rc != WAITPID_NONE) return rc;
+        if (options & LINUX_WNOHANG) return WAITPID_NONE;
+        if (signal_pending_current()) return WAITPID_EINTR;
         cur->state = PROC_BLOCKED;
         schedule();
     }
@@ -3347,11 +3534,96 @@ int do_kill_code(int pid, int code) {
     if (!tgt->autoreap) kill_group_threads_locked(pid, pid);
     if (tgt->parent_pid >= 0) {
         proc_t *par = proc_get(tgt->parent_pid);
+        signal_notify_locked(par, LINUX_SIGCHLD);
         if (par && par->state == PROC_BLOCKED)
             par->state = PROC_READY;
     }
     spin_unlock(&sched_lock);
     return 0;
+}
+
+/* Process group and session helpers (docs/spec/users.md): the syscall
+ * layer passes raw Linux arguments here, so 0 means the caller for pid
+ * and the target's own pid for a new group. Errors are negative errno
+ * values, ready to return to ring 3. */
+int do_getpgid(int pid) {
+    proc_t *p;
+    int pg;
+    if (pid == 0) pid = current_pid;
+    if (pid < 0) return -EINVAL;
+    spin_lock(&sched_lock);
+    p = proc_get(pid);
+    if (!p || p->state == PROC_FREE) {
+        spin_unlock(&sched_lock);
+        return -ESRCH;
+    }
+    pg = p->pgid;
+    spin_unlock(&sched_lock);
+    return pg;
+}
+
+int do_getsid(int pid) {
+    proc_t *p;
+    int sid;
+    if (pid == 0) pid = current_pid;
+    if (pid < 0) return -EINVAL;
+    spin_lock(&sched_lock);
+    p = proc_get(pid);
+    if (!p || p->state == PROC_FREE) {
+        spin_unlock(&sched_lock);
+        return -ESRCH;
+    }
+    sid = p->sid;
+    spin_unlock(&sched_lock);
+    return sid;
+}
+
+int do_setpgid(int pid, int pgid) {
+    proc_t *t, *caller;
+    int i, found;
+    if (pid == 0) pid = current_pid;
+    if (pid < 0 || pgid < 0) return -EINVAL;
+    spin_lock(&sched_lock);
+    t = proc_get(pid);
+    if (!t || t->state == PROC_FREE || t->state == PROC_ZOMBIE) {
+        spin_unlock(&sched_lock);
+        return -ESRCH;
+    }
+    caller = proc_get(current_pid);
+    if (!caller || t->sid != caller->sid || t->sid == t->pid
+        || (pid != current_pid && t->parent_pid != current_pid)) {
+        spin_unlock(&sched_lock);
+        return -EPERM;
+    }
+    if (pgid == 0) pgid = pid;
+    found = pgid == pid;
+    for (i = 1; !found && i < MAX_PROCS; i++)
+        if (procs[i].state != PROC_FREE && procs[i].pgid == pgid
+            && procs[i].sid == t->sid)
+            found = 1;
+    if (!found) {
+        spin_unlock(&sched_lock);
+        return -EPERM;
+    }
+    t->pgid = pgid;
+    spin_unlock(&sched_lock);
+    return 0;
+}
+
+int do_setsid(void) {
+    proc_t *cur;
+    int id;
+    spin_lock(&sched_lock);
+    cur = proc_get(current_pid);
+    if (!cur || cur->pgid == cur->pid) {
+        spin_unlock(&sched_lock);
+        return -EPERM;
+    }
+    cur->sid = cur->pid;
+    cur->pgid = cur->pid;
+    id = cur->pid;
+    spin_unlock(&sched_lock);
+    return id;
 }
 
 void timer_tick(void) { __sync_fetch_and_add(&sys_ticks, 1); }
@@ -3365,6 +3637,8 @@ void sched_init(void) {
     kmemset(cpus, 0, sizeof(cpus));
     kmemset(ap_idle_proc, 0, sizeof(ap_idle_proc));
     proc_count = 1;
+    procs[0].pgid = 0;
+    procs[0].sid = 0;
 
     /* Paint the legacy 32 KB syscall stack before anything can run on
      * it (SPAWN/exec point proc 0 here transiently); the pool slots
@@ -3411,6 +3685,7 @@ void sched_init(void) {
     procs[0].pid = 0;
     procs[0].state = PROC_RUNNING;
     procs[0].parent_pid = -1;
+    procs[0].umask = PROC_UMASK_DEFAULT;
     kstrcpy(procs[0].name, "kernel");
     procs[0].ctx.cr3 = read_cr3();
     /* Every live proc owns a kernel stack for syscall entry (see

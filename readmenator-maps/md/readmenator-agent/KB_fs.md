@@ -12,36 +12,37 @@
   - `ext_parse_sb` (function, line 55) `static int ext_parse_sb(const fsimg_t *img, ext_geo_t *g)`
   - `ext_inode_off` (function, line 92) `static int ext_inode_off(const fsimg_t *img, const ext_geo_t *g,
                          unsigne...`
-  - `ext_read_inode` (function, line 122) `static int ext_read_inode(const fsimg_t *img, const ext_geo_t *g,
+  - `ext_read_inode` (function, line 124) `static int ext_read_inode(const fsimg_t *img, const ext_geo_t *g,
                           unsig...`
-  - `ext_map` (function, line 171) `static int ext_map(const fsimg_t *img, const ext_geo_t *g,
+  - `ext_map` (function, line 175) `static int ext_map(const fsimg_t *img, const ext_geo_t *g,
                    const unsigned char...`
-  - `ext_map_leaf` (function, line 211) `static int ext_map_leaf(const fsimg_t *img, const ext_geo_t *g,
+  - `ext_map_leaf` (function, line 215) `static int ext_map_leaf(const fsimg_t *img, const ext_geo_t *g,
                         const uns...`
-  - `ext_resolve` (function, line 356) `static int ext_resolve(const fsimg_t *img, const ext_geo_t *g,
+  - `ext_resolve` (function, line 360) `static int ext_resolve(const fsimg_t *img, const ext_geo_t *g,
                        const char ...`
-  - `ext_file_block` (function, line 464) `static int ext_file_block(const fsimg_t *img, const ext_geo_t *g,
+  - `ext_file_block` (function, line 468) `static int ext_file_block(const fsimg_t *img, const ext_geo_t *g,
                           const...`
-  - `ext4_list` (function, line 485) `int ext4_list(const char *imgpath, const char *dirpath,
+  - `ext4_list` (function, line 489) `int ext4_list(const char *imgpath, const char *dirpath,
               char names[][EXT4_NAME_MAX ...`
-  - `ext_split` (function, line 580) `static int ext_split(const char *path, char *img, char *extp)`
-  - `ext4_vfs_open` (function, line 585) `int ext4_vfs_open(const char *path, int mode, void **handle)`
-  - `ext4_vfs_read` (function, line 626) `int ext4_vfs_read(void *handle, void *buf, unsigned long pos,
+  - `ext_split` (function, line 584) `static int ext_split(const char *path, char *img, char *extp)`
+  - `ext4_vfs_open` (function, line 589) `int ext4_vfs_open(const char *path, int mode, void **handle)`
+  - `ext4_vfs_read` (function, line 639) `int ext4_vfs_read(void *handle, void *buf, unsigned long pos,
                   unsigned long len)`
-  - `ext4_vfs_write` (function, line 666) `int ext4_vfs_write(void *handle, const void *buf, unsigned long pos,
+  - `ext4_vfs_write` (function, line 679) `int ext4_vfs_write(void *handle, const void *buf, unsigned long pos,
                    unsigned ...`
-  - `ext4_vfs_close` (function, line 675) `int ext4_vfs_close(void *handle)`
-  - `ext4_vfs_fstat` (function, line 680) `int ext4_vfs_fstat(void *handle, unsigned long *size_out)`
-  - `ext4_vfs_truncate` (function, line 687) `int ext4_vfs_truncate(void *handle, unsigned long size)`
-  - `ext4_vfs_readdir` (function, line 696) `static int ext4_vfs_readdir(const char *path, vfs_dirent_t *ents,
+  - `ext4_vfs_close` (function, line 688) `int ext4_vfs_close(void *handle)`
+  - `ext4_vfs_fstat` (function, line 693) `int ext4_vfs_fstat(void *handle, unsigned long *size_out)`
+  - `ext4_vfs_owner` (function, line 700) `int ext4_vfs_owner(void *handle, unsigned *uid, unsigned *gid)`
+  - `ext4_vfs_truncate` (function, line 708) `int ext4_vfs_truncate(void *handle, unsigned long size)`
+  - `ext4_vfs_readdir` (function, line 717) `static int ext4_vfs_readdir(const char *path, vfs_dirent_t *ents,
         int cap)`
-  - `ext_mbr_entry` (function, line 745) `static int ext_mbr_entry(const unsigned char *mbr, int idx,
+  - `ext_mbr_entry` (function, line 767) `static int ext_mbr_entry(const unsigned char *mbr, int idx,
                          unsigned lon...`
-  - `ext_scan_dev` (function, line 770) `static int ext_scan_dev(unsigned long total_sec,
+  - `ext_scan_dev` (function, line 792) `static int ext_scan_dev(unsigned long total_sec,
                         unsigned long *base_out)`
-  - `ext_dev_base` (function, line 791) `long ext_dev_base(void)`
-  - `ext_map_down` (function, line 168) `static int ext_map_down(const fsimg_t *img, const ext_geo_t *g, const unsigned char *root, unsigned nent, unsigned...`
-  - `only` (function, line 352) `* listings only ('.' skipped, '..' refused). "" or "/" is root (2). */ static int ext_file_block(const fsimg_t *img...`
+  - `ext_dev_base` (function, line 813) `long ext_dev_base(void)`
+  - `ext_map_down` (function, line 172) `static int ext_map_down(const fsimg_t *img, const ext_geo_t *g, const unsigned char *root, unsigned nent, unsigned...`
+  - `only` (function, line 356) `* listings only ('.' skipped, '..' refused). "" or "/" is root (2). */ static int ext_file_block(const fsimg_t *img...`
   - `EXT4_SUPER_OFF` (macro, line 18) `#define EXT4_SUPER_OFF`
   - `EXT4_MAGIC` (macro, line 19) `#define EXT4_MAGIC`
   - `EXT4_EXT_MAGIC` (macro, line 20) `#define EXT4_EXT_MAGIC`
@@ -128,125 +129,136 @@
 - Layer: utility
 - Language: c
 - Symbols:
-  - `kfile_stdin` (function, line 15) `KFILE *kfile_stdin(void)`
-  - `kfile_stdout` (function, line 16) `KFILE *kfile_stdout(void)`
-  - `kfile_stderr` (function, line 17) `KFILE *kfile_stderr(void)`
-  - `recovery` (function, line 28) `* halts the machine with no recovery (the DOOM ABI-drift black screen),
+  - `kfile_stdin` (function, line 16) `KFILE *kfile_stdin(void)`
+  - `kfile_stdout` (function, line 17) `KFILE *kfile_stdout(void)`
+  - `kfile_stderr` (function, line 18) `KFILE *kfile_stderr(void)`
+  - `recovery` (function, line 29) `* halts the machine with no recovery (the DOOM ABI-drift black screen),
  * so every public KFILE ...`
-  - `kfile_corrupt` (function, line 33) `static int kfile_corrupt(const KFILE *f)`
-  - `fs_take` (function, line 66) `static inline void fs_take(irqflags_t *flags)`
-  - `fs_drop` (function, line 70) `static inline void fs_drop(irqflags_t flags)`
-  - `kpipe_pair` (function, line 78) `int kpipe_pair(KFILE **rend_out, KFILE **wend_out)`
-  - `kpipe_state` (function, line 130) `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen)`
-  - `kevent_create` (function, line 148) `KFILE *kevent_create(unsigned long long initval, int semaphore)`
-  - `kevent_read` (function, line 163) `long kevent_read(KFILE *f, unsigned long long *out)`
-  - `kevent_readable` (function, line 199) `int kevent_readable(KFILE *f)`
-  - `kevent_writable` (function, line 204) `int kevent_writable(KFILE *f)`
-  - `kpipe_is_write_end` (function, line 209) `int kpipe_is_write_end(KFILE *f)`
-  - `kpipe_grow` (function, line 216) `static int kpipe_grow(pipe_ring_t *ring)`
-  - `kfopen_dir` (function, line 243) `KFILE *kfopen_dir(const char *resolved)`
-  - `kfopen` (function, line 264) `KFILE *kfopen(const char *path, const char *mode)`
-  - `fs_rename_on_minifs` (function, line 361) `static int fs_rename_on_minifs(const char *dst)`
-  - `directory` (function, line 379) `* empty directory by a directory (-20/-21 for a kind mismatch, -39 for a
+  - `kfile_corrupt` (function, line 34) `static int kfile_corrupt(const KFILE *f)`
+  - `fs_take` (function, line 67) `static inline void fs_take(irqflags_t *flags)`
+  - `fs_drop` (function, line 71) `static inline void fs_drop(irqflags_t flags)`
+  - `kpipe_pair` (function, line 79) `int kpipe_pair(KFILE **rend_out, KFILE **wend_out)`
+  - `kpipe_state` (function, line 131) `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen)`
+  - `kevent_create` (function, line 149) `KFILE *kevent_create(unsigned long long initval, int semaphore)`
+  - `kevent_read` (function, line 164) `long kevent_read(KFILE *f, unsigned long long *out)`
+  - `kevent_readable` (function, line 200) `int kevent_readable(KFILE *f)`
+  - `kevent_writable` (function, line 205) `int kevent_writable(KFILE *f)`
+  - `kpipe_is_write_end` (function, line 210) `int kpipe_is_write_end(KFILE *f)`
+  - `kpipe_grow` (function, line 217) `static int kpipe_grow(pipe_ring_t *ring)`
+  - `kfopen_dir` (function, line 244) `KFILE *kfopen_dir(const char *resolved)`
+  - `kfopen` (function, line 265) `KFILE *kfopen(const char *path, const char *mode)`
+  - `fs_rename_on_minifs` (function, line 369) `static int fs_rename_on_minifs(const char *dst)`
+  - `directory` (function, line 387) `* empty directory by a directory (-20/-21 for a kind mismatch, -39 for a
  * non-empty directory)....`
-  - `kfclose` (function, line 432) `int kfclose(KFILE *f)`
-  - `kfgetc` (function, line 477) `int kfgetc(KFILE *f)`
-  - `kfgets` (function, line 518) `char *kfgets(char *buf, int size, KFILE *f)`
-  - `kfungetc` (function, line 532) `int kfungetc(int c, KFILE *f)`
-  - `kfread` (function, line 539) `unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f)`
-  - `kfwrite` (function, line 585) `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFILE *f)`
-  - `kfseek` (function, line 651) `int kfseek(KFILE *f, long offset, int whence)`
-  - `kftell` (function, line 672) `long kftell(KFILE *f)`
-  - `kfflush` (function, line 676) `int kfflush(KFILE *f)`
-  - `kfputs` (function, line 702) `int kfputs(const char *s, KFILE *f)`
-  - `kfputc` (function, line 708) `int kfputc(int c, KFILE *f)`
-  - `krewind` (function, line 713) `void krewind(KFILE *f)`
-- Depends on: `headers/minifs.h`
+  - `kfclose` (function, line 440) `int kfclose(KFILE *f)`
+  - `kfgetc` (function, line 485) `int kfgetc(KFILE *f)`
+  - `kfgets` (function, line 526) `char *kfgets(char *buf, int size, KFILE *f)`
+  - `kfungetc` (function, line 540) `int kfungetc(int c, KFILE *f)`
+  - `kfread` (function, line 547) `unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f)`
+  - `kfwrite` (function, line 593) `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFILE *f)`
+  - `kfseek` (function, line 659) `int kfseek(KFILE *f, long offset, int whence)`
+  - `kftell` (function, line 680) `long kftell(KFILE *f)`
+  - `kfflush` (function, line 684) `int kfflush(KFILE *f)`
+  - `kfputs` (function, line 710) `int kfputs(const char *s, KFILE *f)`
+  - `kfputc` (function, line 716) `int kfputc(int c, KFILE *f)`
+  - `krewind` (function, line 721) `void krewind(KFILE *f)`
+- Depends on: `headers/minifs.h`, `headers/perm.h`
 
 ## fs/minifs.c
 - Doc: MiniFS: minimal Unix-like filesystem for MiniOS.
 - Layer: utility
 - Language: c
 - Symbols:
-  - `minifs_compress` (function, line 35) `unsigned int minifs_compress(const void *src, unsigned int src_len,
+  - `minifs_compress` (function, line 39) `unsigned int minifs_compress(const void *src, unsigned int src_len,
                              ...`
-  - `minifs_decompress` (function, line 46) `unsigned int minifs_decompress(const void *src, unsigned int src_len,
+  - `minifs_decompress` (function, line 50) `unsigned int minifs_decompress(const void *src, unsigned int src_len,
                            ...`
-  - `minifs_crc16` (function, line 57) `static unsigned short minifs_crc16(const void *data, unsigned int len)`
-  - `minifs_crc32` (function, line 69) `static unsigned int minifs_crc32(const void *data, unsigned int len)`
-  - `roundup4` (function, line 81) `static unsigned int roundup4(unsigned int v)`
-  - `div_round_up` (function, line 83) `static unsigned int div_round_up(unsigned int n, unsigned int d)`
-  - `returns` (function, line 92) `* overflowed the slot and smashed returns (measured ring-0 #UD on
+  - `minifs_crc16` (function, line 61) `static unsigned short minifs_crc16(const void *data, unsigned int len)`
+  - `minifs_crc32` (function, line 73) `static unsigned int minifs_crc32(const void *data, unsigned int len)`
+  - `roundup4` (function, line 85) `static unsigned int roundup4(unsigned int v)`
+  - `div_round_up` (function, line 87) `static unsigned int div_round_up(unsigned int n, unsigned int d)`
+  - `returns` (function, line 96) `* overflowed the slot and smashed returns (measured ring-0 #UD on
  * lua->lua->cp). Every scratch...`
-  - `blk_free` (function, line 100) `static void blk_free(unsigned char *b)`
-  - `fs_write_super` (function, line 107) `static int fs_write_super(void)`
-  - `instead` (function, line 127) `* kernel stored the same crc at offset 76 instead (byte order the old
+  - `blk_free` (function, line 104) `static void blk_free(unsigned char *b)`
+  - `fs_write_super` (function, line 111) `static int fs_write_super(void)`
+  - `instead` (function, line 131) `* kernel stored the same crc at offset 76 instead (byte order the old
  * write path used), so a r...`
-  - `fs_inode_check` (function, line 142) `static int fs_inode_check(const MiniFSInode *in)`
-  - `fs_read_inode` (function, line 167) `static int fs_read_inode(unsigned int num, MiniFSInode *out)`
-  - `fs_write_inode` (function, line 179) `static int fs_write_inode(unsigned int num, const MiniFSInode *in)`
-  - `bm_test` (function, line 201) `static int bm_test(unsigned char *bm, unsigned int bit)`
-  - `bm_set` (function, line 205) `static void bm_set(unsigned char *bm, unsigned int bit)`
-  - `bm_clear` (function, line 209) `static void bm_clear(unsigned char *bm, unsigned int bit)`
-  - `minifs_alloc_block` (function, line 215) `int minifs_alloc_block(void)`
-  - `minifs_free_block` (function, line 232) `void minifs_free_block(unsigned int block)`
-  - `minifs_alloc_inode` (function, line 240) `int minifs_alloc_inode(void)`
-  - `minifs_free_inode` (function, line 252) `void minifs_free_inode(int num)`
-  - `minifs_inode_get_block` (function, line 260) `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logblk,
+  - `fs_inode_check` (function, line 146) `static int fs_inode_check(const MiniFSInode *in)`
+  - `fs_read_inode` (function, line 171) `static int fs_read_inode(unsigned int num, MiniFSInode *out)`
+  - `fs_write_inode` (function, line 183) `static int fs_write_inode(unsigned int num, const MiniFSInode *in)`
+  - `bm_test` (function, line 205) `static int bm_test(unsigned char *bm, unsigned int bit)`
+  - `bm_set` (function, line 209) `static void bm_set(unsigned char *bm, unsigned int bit)`
+  - `bm_clear` (function, line 213) `static void bm_clear(unsigned char *bm, unsigned int bit)`
+  - `minifs_alloc_block` (function, line 219) `int minifs_alloc_block(void)`
+  - `minifs_free_block` (function, line 236) `void minifs_free_block(unsigned int block)`
+  - `minifs_alloc_inode` (function, line 244) `int minifs_alloc_inode(void)`
+  - `minifs_free_inode` (function, line 256) `void minifs_free_inode(int num)`
+  - `minifs_inode_get_block` (function, line 264) `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logblk,
                            un...`
-  - `fs_inode_set_block` (function, line 289) `static int fs_inode_set_block(MiniFSInode *inode, unsigned int logblk,
+  - `fs_inode_set_block` (function, line 293) `static int fs_inode_set_block(MiniFSInode *inode, unsigned int logblk,
                           ...`
-  - `minifs_inode_alloc_block` (function, line 343) `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logblk)`
-  - `fs_inode_free_all_blocks` (function, line 364) `static void fs_inode_free_all_blocks(MiniFSInode *inode)`
-  - `journal_load_super` (function, line 446) `static void journal_load_super(void)`
-  - `journal_save_super` (function, line 464) `static void journal_save_super(unsigned int state)`
-  - `journal_save_entries` (function, line 478) `static void journal_save_entries(void)`
-  - `minifs_journal_begin` (function, line 495) `void minifs_journal_begin(unsigned int txn_id)`
-  - `minifs_journal_add_block` (function, line 504) `void minifs_journal_add_block(unsigned int block)`
-  - `minifs_journal_commit` (function, line 511) `int minifs_journal_commit(unsigned int txn_id)`
-  - `minifs_journal_clear` (function, line 521) `void minifs_journal_clear(void)`
-  - `minifs_journal_abort` (function, line 531) `void minifs_journal_abort(void)`
-  - `first` (function, line 556) `* keep the first (oldest) snapshot. */
+  - `minifs_inode_alloc_block` (function, line 347) `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logblk)`
+  - `fs_inode_free_all_blocks` (function, line 368) `static void fs_inode_free_all_blocks(MiniFSInode *inode)`
+  - `journal_load_super` (function, line 450) `static void journal_load_super(void)`
+  - `journal_save_super` (function, line 468) `static void journal_save_super(unsigned int state)`
+  - `journal_save_entries` (function, line 482) `static void journal_save_entries(void)`
+  - `minifs_journal_begin` (function, line 499) `void minifs_journal_begin(unsigned int txn_id)`
+  - `minifs_journal_add_block` (function, line 508) `void minifs_journal_add_block(unsigned int block)`
+  - `minifs_journal_commit` (function, line 515) `int minifs_journal_commit(unsigned int txn_id)`
+  - `minifs_journal_clear` (function, line 525) `void minifs_journal_clear(void)`
+  - `minifs_journal_abort` (function, line 535) `void minifs_journal_abort(void)`
+  - `first` (function, line 560) `* keep the first (oldest) snapshot. */
 void minifs_journal_touch(unsigned int phys)`
-  - `minifs_journal_recover` (function, line 597) `void minifs_journal_recover(void)`
-  - `fs_namecmp` (function, line 683) `static int fs_namecmp(const char *a, unsigned char alen, const char *b)`
-  - `minifs_dir_lookup` (function, line 692) `int minifs_dir_lookup(int dir_ino, const char *name)`
-  - `minifs_dir_add_entry` (function, line 722) `int minifs_dir_add_entry(int dir_ino, const char *name, int child_ino,
+  - `minifs_journal_recover` (function, line 601) `void minifs_journal_recover(void)`
+  - `fs_namecmp` (function, line 687) `static int fs_namecmp(const char *a, unsigned char alen, const char *b)`
+  - `minifs_dir_lookup` (function, line 696) `int minifs_dir_lookup(int dir_ino, const char *name)`
+  - `minifs_dir_add_entry` (function, line 726) `int minifs_dir_add_entry(int dir_ino, const char *name, int child_ino,
                           ...`
-  - `minifs_dir_remove_entry` (function, line 860) `int minifs_dir_remove_entry(int dir_ino, const char *name)`
-  - `minifs_dir_read` (function, line 891) `int minifs_dir_read(int dir_ino, int index, MiniFSDirEntry *out, char *name_out)`
-  - `minifs_resolve_path` (function, line 941) `int minifs_resolve_path(const char *path)`
-  - `minifs_create` (function, line 974) `int minifs_create(const char *path, unsigned short mode)`
-  - `minifs_mkdir` (function, line 1027) `int minifs_mkdir(const char *path, unsigned short mode)`
-  - `minifs_unlink` (function, line 1076) `int minifs_unlink(const char *path)`
-  - `minifs_split_parent` (function, line 1119) `static int minifs_split_parent(const char *path, char *parent_out,
+  - `minifs_dir_remove_entry` (function, line 864) `int minifs_dir_remove_entry(int dir_ino, const char *name)`
+  - `minifs_dir_read` (function, line 895) `int minifs_dir_read(int dir_ino, int index, MiniFSDirEntry *out, char *name_out)`
+  - `minifs_resolve_path` (function, line 945) `int minifs_resolve_path(const char *path)`
+  - `fs_uid` (function, line 984) `static uint32_t fs_uid(void)`
+  - `fs_gid` (function, line 985) `static uint32_t fs_gid(void)`
+  - `fs_root` (function, line 986) `static int fs_root(void)`
+  - `fs_access` (function, line 988) `static int fs_access(const MiniFSInode *in, int want)`
+  - `fs_dir_perm` (function, line 994) `static int fs_dir_perm(int pin, const MiniFSInode *child, int want)`
+  - `fs_path_parent` (function, line 1005) `static int fs_path_parent(const char *path, int *pin, char *name)`
+  - `minifs_create` (function, line 1014) `int minifs_create(const char *path, unsigned short mode)`
+  - `minifs_mkdir` (function, line 1070) `int minifs_mkdir(const char *path, unsigned short mode)`
+  - `minifs_unlink` (function, line 1122) `int minifs_unlink(const char *path)`
+  - `minifs_split_parent` (function, line 1169) `static int minifs_split_parent(const char *path, char *parent_out,
                               ...`
-  - `minifs_dir_is_empty` (function, line 1148) `static int minifs_dir_is_empty(int dir_ino)`
-  - `minifs_rename` (function, line 1175) `int minifs_rename(const char *oldpath, const char *newpath)`
-  - `minifs_rmdir` (function, line 1225) `int minifs_rmdir(const char *path)`
-  - `minifs_read` (function, line 1266) `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)`
-  - `minifs_write` (function, line 1337) `int minifs_write(int inode_num, const void *buf, unsigned int offset,
+  - `minifs_dir_is_empty` (function, line 1198) `static int minifs_dir_is_empty(int dir_ino)`
+  - `minifs_rename` (function, line 1225) `int minifs_rename(const char *oldpath, const char *newpath)`
+  - `minifs_rmdir` (function, line 1277) `int minifs_rmdir(const char *path)`
+  - `minifs_read` (function, line 1322) `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)`
+  - `minifs_write` (function, line 1393) `int minifs_write(int inode_num, const void *buf, unsigned int offset,
                  unsigned i...`
-  - `minifs_truncate` (function, line 1424) `int minifs_truncate(int inode_num, unsigned int new_size)`
-  - `minifs_stat` (function, line 1441) `int minifs_stat(int inode_num, MiniFSInode *out)`
-  - `minifs_access` (function, line 1445) `int minifs_access(const char *path)`
-  - `minifs_init` (function, line 1451) `void minifs_init(void)`
-  - `minifs_get_lba_start` (function, line 1459) `unsigned int minifs_get_lba_start(void)`
-  - `minifs_is_mounted` (function, line 1460) `int minifs_is_mounted(void)`
-  - `minifs_mount` (function, line 1468) `int minifs_mount(void)`
-  - `minifs_sync` (function, line 1618) `int minifs_sync(void)`
-  - `minifs_file_open` (function, line 1633) `MiniFSFile *minifs_file_open(int inode_num, int flags)`
-  - `minifs_file_close` (function, line 1647) `int minifs_file_close(MiniFSFile *f)`
-  - `minifs_get_total_blocks` (function, line 1654) `unsigned int minifs_get_total_blocks(void)`
-  - `minifs_usage` (function, line 1659) `void minifs_usage(unsigned int *free_b, unsigned int *total_b,
+  - `minifs_truncate` (function, line 1480) `int minifs_truncate(int inode_num, unsigned int new_size)`
+  - `minifs_stat` (function, line 1497) `int minifs_stat(int inode_num, MiniFSInode *out)`
+  - `minifs_access` (function, line 1501) `int minifs_access(const char *path)`
+  - `minifs_access_ino` (function, line 1505) `int minifs_access_ino(int inode_num, int want)`
+  - `minifs_chmod_ino` (function, line 1511) `int minifs_chmod_ino(int ino, unsigned short mode)`
+  - `minifs_chown_ino` (function, line 1521) `int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid)`
+  - `minifs_chmod` (function, line 1531) `int minifs_chmod(const char *path, unsigned short mode)`
+  - `minifs_chown` (function, line 1535) `int minifs_chown(const char *path, unsigned int uid, unsigned int gid)`
+  - `minifs_init` (function, line 1541) `void minifs_init(void)`
+  - `minifs_get_lba_start` (function, line 1549) `unsigned int minifs_get_lba_start(void)`
+  - `minifs_is_mounted` (function, line 1550) `int minifs_is_mounted(void)`
+  - `minifs_mount` (function, line 1558) `int minifs_mount(void)`
+  - `minifs_sync` (function, line 1708) `int minifs_sync(void)`
+  - `minifs_file_open` (function, line 1723) `MiniFSFile *minifs_file_open(int inode_num, int flags)`
+  - `minifs_file_close` (function, line 1737) `int minifs_file_close(MiniFSFile *f)`
+  - `minifs_get_total_blocks` (function, line 1744) `unsigned int minifs_get_total_blocks(void)`
+  - `minifs_usage` (function, line 1749) `void minifs_usage(unsigned int *free_b, unsigned int *total_b,
                   unsigned int *fr...`
-  - `minifs_journal_touch` (function, line 16) `void minifs_journal_touch(unsigned int phys);`
-  - `blk_new` (function, line 22) `static unsigned char *blk_new(void);`
-  - `blocks` (function, line 555) `* blocks (self-protection);`
-  - `DE_NAME` (macro, line 13) `#define DE_NAME(de)`
-  - `DE_NAME_W` (macro, line 14) `#define DE_NAME_W(de)`
-  - `MINIFS_INODE_CRC_OFF` (macro, line 130) `#define MINIFS_INODE_CRC_OFF`
-- Depends on: `headers/block.h`, `headers/ide.h`, `headers/lz4_kernel.h`, `headers/minifs.h`, `headers/pcache.h`
+  - `minifs_journal_touch` (function, line 18) `void minifs_journal_touch(unsigned int phys);`
+  - `blk_new` (function, line 24) `static unsigned char *blk_new(void);`
+  - `blocks` (function, line 559) `* blocks (self-protection);`
+  - `DE_NAME` (macro, line 15) `#define DE_NAME(de)`
+  - `DE_NAME_W` (macro, line 16) `#define DE_NAME_W(de)`
+  - `MINIFS_INODE_CRC_OFF` (macro, line 134) `#define MINIFS_INODE_CRC_OFF`
+- Depends on: `headers/block.h`, `headers/ide.h`, `headers/lz4_kernel.h`, `headers/minifs.h`, `headers/pcache.h`, `headers/perm.h`, `headers/sched.h`
 
 ## fs/pcache.c
 - Doc: Docstring: fs/pcache.c -- page cache store for MiniFS (T5 slice 1).
@@ -311,55 +323,56 @@ int pcache_put_if(int...`
 - Layer: utility
 - Language: c
 - Symbols:
-  - `vfs_mount_t` (struct, line 10)
-  - `ramdisk_handle_t` (struct, line 196)
-  - `minifs_handle_t` (struct, line 346)
-  - `mem_file_t` (struct, line 461)
-  - `vfs_init` (function, line 22) `void vfs_init(void)`
-  - `vfs_register` (function, line 27) `int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver)`
-  - `vfs_unregister` (function, line 62) `int vfs_unregister(const char *prefix)`
-  - `vfs_open` (function, line 106) `int vfs_open(const char *path, int mode, vfs_file_t *f)`
-  - `taken` (function, line 160) `* refcount is taken (ops tables are static, never freed), so a
+  - `vfs_mount_t` (struct, line 11)
+  - `ramdisk_handle_t` (struct, line 197)
+  - `minifs_handle_t` (struct, line 347)
+  - `mem_file_t` (struct, line 463)
+  - `vfs_init` (function, line 23) `void vfs_init(void)`
+  - `vfs_register` (function, line 28) `int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver)`
+  - `vfs_unregister` (function, line 63) `int vfs_unregister(const char *prefix)`
+  - `vfs_open` (function, line 107) `int vfs_open(const char *path, int mode, vfs_file_t *f)`
+  - `taken` (function, line 161) `* refcount is taken (ops tables are static, never freed), so a
  * listing can never pin an unmoun...`
-  - `ramdisk_vfs_open` (function, line 212) `static int ramdisk_vfs_open(const char *path, int mode, void **handle)`
-  - `ramdisk_vfs_read` (function, line 238) `static int ramdisk_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len)`
-  - `ramdisk_vfs_write` (function, line 247) `static int ramdisk_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len)`
-  - `ramdisk_vfs_close` (function, line 255) `static int ramdisk_vfs_close(void *handle)`
-  - `ramdisk_vfs_fstat` (function, line 261) `static int ramdisk_vfs_fstat(void *handle, unsigned long *size_out)`
-  - `ramdisk_vfs_truncate` (function, line 268) `static int ramdisk_vfs_truncate(void *handle, unsigned long size)`
-  - `ramdisk_vfs_readdir` (function, line 278) `static int ramdisk_vfs_readdir(const char *path, vfs_dirent_t *ents,
+  - `ramdisk_vfs_open` (function, line 213) `static int ramdisk_vfs_open(const char *path, int mode, void **handle)`
+  - `ramdisk_vfs_read` (function, line 239) `static int ramdisk_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len)`
+  - `ramdisk_vfs_write` (function, line 248) `static int ramdisk_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len)`
+  - `ramdisk_vfs_close` (function, line 256) `static int ramdisk_vfs_close(void *handle)`
+  - `ramdisk_vfs_fstat` (function, line 262) `static int ramdisk_vfs_fstat(void *handle, unsigned long *size_out)`
+  - `ramdisk_vfs_truncate` (function, line 269) `static int ramdisk_vfs_truncate(void *handle, unsigned long size)`
+  - `ramdisk_vfs_readdir` (function, line 279) `static int ramdisk_vfs_readdir(const char *path, vfs_dirent_t *ents,
         int cap)`
-  - `minifs_vfs_open` (function, line 351) `static int minifs_vfs_open(const char *path, int mode, void **handle)`
-  - `minifs_vfs_read` (function, line 379) `static int minifs_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len)`
-  - `minifs_vfs_write` (function, line 388) `static int minifs_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len)`
-  - `minifs_vfs_close` (function, line 396) `static int minifs_vfs_close(void *handle)`
-  - `minifs_vfs_fstat` (function, line 402) `static int minifs_vfs_fstat(void *handle, unsigned long *size_out)`
-  - `minifs_vfs_truncate` (function, line 409) `static int minifs_vfs_truncate(void *handle, unsigned long size)`
-  - `mem_lookup` (function, line 470) `static int mem_lookup(const char *path)`
-  - `mem_open` (function, line 478) `static int mem_open(const char *path, int mode, void **handle)`
-  - `mem_slot` (function, line 498) `static int mem_slot(void *handle)`
-  - `mem_read` (function, line 505) `static int mem_read(void *handle, void *buf, unsigned long pos, unsigned long len)`
-  - `mem_write` (function, line 515) `static int mem_write(void *handle, const void *buf, unsigned long pos, unsigned long len)`
-  - `mem_close` (function, line 526) `static int mem_close(void *handle)`
-  - `mem_fstat` (function, line 530) `static int mem_fstat(void *handle, unsigned long *size_out)`
-  - `mem_truncate` (function, line 537) `static int mem_truncate(void *handle, unsigned long size)`
-  - `mem_readdir` (function, line 548) `static int mem_readdir(const char *path, vfs_dirent_t *ents, int cap)`
-  - `fs_resolve` (function, line 580) `int fs_resolve(const char *path, char *out, unsigned cap)`
-  - `fs_dir_exists` (function, line 613) `int fs_dir_exists(const char *dir)`
-  - `fs_is_dir` (function, line 638) `int fs_is_dir(const char *resolved)`
-  - `minifs_mkdir_p` (function, line 651) `int minifs_mkdir_p(const char *resolved)`
-  - `vfs_register_builtins` (function, line 674) `void vfs_register_builtins(void)`
-  - `open` (function, line 688) `* open (loopback image file plus in-image path), so one registration
+  - `minifs_vfs_open` (function, line 352) `static int minifs_vfs_open(const char *path, int mode, void **handle)`
+  - `minifs_vfs_read` (function, line 381) `static int minifs_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len)`
+  - `minifs_vfs_write` (function, line 390) `static int minifs_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len)`
+  - `minifs_vfs_close` (function, line 398) `static int minifs_vfs_close(void *handle)`
+  - `minifs_vfs_fstat` (function, line 404) `static int minifs_vfs_fstat(void *handle, unsigned long *size_out)`
+  - `minifs_vfs_truncate` (function, line 411) `static int minifs_vfs_truncate(void *handle, unsigned long size)`
+  - `mem_lookup` (function, line 472) `static int mem_lookup(const char *path)`
+  - `mem_open` (function, line 480) `static int mem_open(const char *path, int mode, void **handle)`
+  - `mem_slot` (function, line 500) `static int mem_slot(void *handle)`
+  - `mem_read` (function, line 507) `static int mem_read(void *handle, void *buf, unsigned long pos, unsigned long len)`
+  - `mem_write` (function, line 517) `static int mem_write(void *handle, const void *buf, unsigned long pos, unsigned long len)`
+  - `mem_close` (function, line 528) `static int mem_close(void *handle)`
+  - `mem_fstat` (function, line 532) `static int mem_fstat(void *handle, unsigned long *size_out)`
+  - `mem_truncate` (function, line 539) `static int mem_truncate(void *handle, unsigned long size)`
+  - `mem_readdir` (function, line 550) `static int mem_readdir(const char *path, vfs_dirent_t *ents, int cap)`
+  - `fs_resolve` (function, line 582) `int fs_resolve(const char *path, char *out, unsigned cap)`
+  - `fs_dir_exists` (function, line 615) `int fs_dir_exists(const char *dir)`
+  - `fs_is_dir` (function, line 640) `int fs_is_dir(const char *resolved)`
+  - `minifs_mkdir_p` (function, line 653) `int minifs_mkdir_p(const char *resolved)`
+  - `vfs_register_builtins` (function, line 676) `void vfs_register_builtins(void)`
+  - `open` (function, line 690) `* open (loopback image file plus in-image path), so one registration
  * serves every image. */
 in...`
-  - `vfs_read` (function, line 709) `int vfs_read(vfs_file_t *f, void *buf, unsigned long len)`
-  - `vfs_write` (function, line 718) `int vfs_write(vfs_file_t *f, const void *buf, unsigned long len)`
-  - `vfs_close` (function, line 734) `int vfs_close(vfs_file_t *f)`
-  - `vfs_fstat` (function, line 752) `int vfs_fstat(vfs_file_t *f, unsigned long *size_out)`
-  - `MEM_FILES` (macro, line 457) `#define MEM_FILES`
-  - `MEM_FNAME` (macro, line 458) `#define MEM_FNAME`
-  - `MEM_FSIZE` (macro, line 459) `#define MEM_FSIZE`
-- Depends on: `headers/ext4.h`, `headers/fat32.h`, `headers/minifs.h`
+  - `vfs_read` (function, line 711) `int vfs_read(vfs_file_t *f, void *buf, unsigned long len)`
+  - `vfs_write` (function, line 720) `int vfs_write(vfs_file_t *f, const void *buf, unsigned long len)`
+  - `vfs_close` (function, line 736) `int vfs_close(vfs_file_t *f)`
+  - `vfs_owner` (function, line 754) `int vfs_owner(vfs_file_t *f, unsigned *uid, unsigned *gid)`
+  - `vfs_fstat` (function, line 763) `int vfs_fstat(vfs_file_t *f, unsigned long *size_out)`
+  - `MEM_FILES` (macro, line 459) `#define MEM_FILES`
+  - `MEM_FNAME` (macro, line 460) `#define MEM_FNAME`
+  - `MEM_FSIZE` (macro, line 461) `#define MEM_FSIZE`
+- Depends on: `headers/ext4.h`, `headers/fat32.h`, `headers/minifs.h`, `headers/perm.h`
 
 ## fs/zip.c
 - Doc: — the unzip/zip shell builtins over the miniz zip library.

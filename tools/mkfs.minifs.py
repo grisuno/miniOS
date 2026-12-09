@@ -202,9 +202,9 @@ class MiniFS:
             return prev[0]
         raise SystemExit(f"mkfs.minifs: duplicate name '{name}' in directory inode {parent_ino}")
 
-    def write_file(self, parent_ino, name, data):
+    def write_file(self, parent_ino, name, data, mode=0o644):
         self.claim_name(parent_ino, name, False)
-        ino = self.create_inode(S_IFREG | 0o644)
+        ino = self.create_inode(S_IFREG | (mode & 0o777))
         self.inode_set_size(ino, len(data))
 
         offset = 0
@@ -277,6 +277,15 @@ class MiniFS:
         return bytes(image)
 
 
+def file_mode(data):
+    """Image mode for a packed file: ELF programs are executable.
+
+    The host mode of the shipped binaries is not a reliable signal (many
+    committed executables are 0644), so the ELF magic decides. Data
+    files, scripts and CVM modules stay 0644: the shell and cvm read
+    them, they are never execve targets."""
+    return 0o755 if data[:4] == b"\x7fELF" else 0o644
+
 def main():
     if len(sys.argv) < 3:
         print("Usage: mkfs.minifs.py <output> <total_blocks> [files...]")
@@ -295,7 +304,7 @@ def main():
             if os.path.isfile(path):
                 with open(path, 'rb') as f:
                     data = f.read()
-                fs.write_file(ROOT_INODE, entry, data)
+                fs.write_file(ROOT_INODE, entry, data, file_mode(data))
                 print(f"  + {entry} ({len(data)} bytes)")
             elif os.path.isdir(path):
                 ino = fs.write_dir(ROOT_INODE, entry)
@@ -304,7 +313,7 @@ def main():
                     if os.path.isfile(sub_path):
                         with open(sub_path, 'rb') as f:
                             data = f.read()
-                        fs.write_file(ino, sub, data)
+                        fs.write_file(ino, sub, data, file_mode(data))
                         print(f"  + {entry}/{sub} ({len(data)} bytes)")
     else:
         def pack_tree(parent_ino, path, rel):
@@ -313,7 +322,7 @@ def main():
                 if os.path.isfile(sub_path):
                     with open(sub_path, 'rb') as f:
                         data = f.read()
-                    fs.write_file(parent_ino, sub, data)
+                    fs.write_file(parent_ino, sub, data, file_mode(data))
                     print(f"  + {rel}/{sub} ({len(data)} bytes)" if rel else f"  + {sub} ({len(data)} bytes)")
                 elif os.path.isdir(sub_path):
                     ino = fs.write_dir(parent_ino, sub)
@@ -325,7 +334,7 @@ def main():
             if os.path.isfile(path):
                 with open(path, 'rb') as f:
                     data = f.read()
-                fs.write_file(ROOT_INODE, name, data)
+                fs.write_file(ROOT_INODE, name, data, file_mode(data))
                 print(f"  + {name} ({len(data)} bytes)")
             elif os.path.isdir(path):
                 ino = fs.write_dir(ROOT_INODE, name)

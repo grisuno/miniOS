@@ -1,5 +1,5 @@
-# Subsystem: src (page 1 of 3)
-Pages: [KB_src.md](KB_src.md), [KB_src_p2.md](KB_src_p2.md), [KB_src_p3.md](KB_src_p3.md)
+# Subsystem: src (page 1 of 4)
+Pages: [KB_src.md](KB_src.md), [KB_src_p2.md](KB_src_p2.md), [KB_src_p3.md](KB_src_p3.md), [KB_src_p4.md](KB_src_p4.md)
 
 ## progs/src/aes.c
 - Doc: command path AES-256-CTR encryption tools: aes and unaes.
@@ -384,6 +384,27 @@ Pages: [KB_src.md](KB_src.md), [KB_src_p2.md](KB_src_p2.md), [KB_src_p3.md](KB_s
   - `stderr` (variable, line 9) `extern void *stderr;`
   - `errno` (variable, line 10) `extern int errno;`
 
+## progs/src/getty.c
+- Doc: gt_line_mode: Canonical terminal mode: the kernel line discipline owns echo, * erase, kill and...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `gt_note` (struct, line 15)
+  - `gt_syscall6` (function, line 28) `static long gt_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+  - `gt_strlen` (function, line 48) `static unsigned long gt_strlen(const char *s)`
+  - `gt_write` (function, line 54) `static void gt_write(const char *s)`
+  - `gt_line_mode` (function, line 60) `static void gt_line_mode(void)`
+  - `gt_read_line` (function, line 74) `static void gt_read_line(char *buf, unsigned cap)`
+  - `gt_entry` (function, line 91) `void gt_entry(long argc, char **argv)`
+  - `root` (function, line 4) `* * The serial console starts as root (docs/spec/users.md);`
+  - `GT_SYS_ioctl` (macro, line 41) `#define GT_SYS_ioctl`
+  - `GT_SYS_read` (macro, line 42) `#define GT_SYS_read`
+  - `GT_SYS_write` (macro, line 43) `#define GT_SYS_write`
+  - `GT_SYS_execve` (macro, line 44) `#define GT_SYS_execve`
+  - `GT_SYS_nanosleep` (macro, line 45) `#define GT_SYS_nanosleep`
+  - `GT_SYS_exit` (macro, line 46) `#define GT_SYS_exit`
+- Depends on: `progs/minios_abi.h`
+
 ## progs/src/hello.c
 - Doc: MiniOS test program — compiled as relocatable .o, loaded by kernel ELF loader
 - Layer: utility
@@ -415,67 +436,36 @@ Pages: [KB_src.md](KB_src.md), [KB_src_p2.md](KB_src_p2.md), [KB_src_p3.md](KB_s
   - `strlen` (function, line 14) `int strlen(char *s);`
   - `putchar` (function, line 15) `int putchar(int c);`
 
-## progs/src/json.c
-- Doc: command path JSON tool: validate, pretty-print and query.
+## progs/src/idtest.c
 - Layer: utility
 - Language: c
 - Symbols:
-  - `js_read_all` (function, line 58) `static char *js_read_all(const char *name, int *len)`
-  - `js_new` (function, line 76) `static int js_new(void)`
-  - `js_skip_ws` (function, line 81) `static void js_skip_ws(void)`
-  - `js_peek` (function, line 89) `static int js_peek(void)`
-  - `js_parse_string` (function, line 97) `static int js_parse_string(void)`
-  - `js_parse_number` (function, line 133) `static int js_parse_number(void)`
-  - `js_key_match` (function, line 143) `static int js_key_match(int child, const char *key)`
-  - `js_parse_object` (function, line 147) `static int js_parse_object(void)`
-  - `js_parse_array` (function, line 182) `static int js_parse_array(void)`
-  - `js_parse_value` (function, line 211) `static int js_parse_value(void)`
-  - `js_indent` (function, line 281) `static void js_indent(int n)`
-  - `js_print_str` (function, line 286) `static void js_print_str(const char *s)`
-  - `js_print_value` (function, line 303) `static void js_print_value(int node, int depth)`
-  - `js_find_member` (function, line 347) `static int js_find_member(int obj, const char *key)`
-  - `js_array_at` (function, line 357) `static int js_array_at(int arr, int idx)`
-  - `js_query` (function, line 369) `static int js_query(int root, const char *path)`
-  - `main` (function, line 401) `int main(int argc, char **argv)`
-  - `js_str` (function, line 5) `* members keep their key in js_str (the member value node) and their value * in the node itself, and object members...`
-  - `free` (function, line 14) `void free();`
-  - `printf` (function, line 15) `int printf();`
-  - `putchar` (function, line 16) `int putchar();`
-  - `puts` (function, line 17) `int puts();`
-  - `strlen` (function, line 18) `int strlen();`
-  - `strcmp` (function, line 19) `int strcmp();`
-  - `fopen` (function, line 20) `void *fopen();`
-  - `fclose` (function, line 21) `int fclose();`
-  - `fread` (function, line 22) `int fread();`
-  - `fseek` (function, line 23) `int fseek();`
-  - `ftell` (function, line 24) `int ftell();`
-  - `rewind` (function, line 25) `void rewind();`
-  - `JS_MAX_NODES` (macro, line 27) `#define JS_MAX_NODES`
-  - `JS_POOL` (macro, line 28) `#define JS_POOL`
-  - `JS_NULL` (macro, line 30) `#define JS_NULL`
-  - `JS_BOOL` (macro, line 31) `#define JS_BOOL`
-  - `JS_NUM` (macro, line 32) `#define JS_NUM`
-  - `JS_STR` (macro, line 33) `#define JS_STR`
-  - `JS_OBJ` (macro, line 34) `#define JS_OBJ`
-  - `JS_ARR` (macro, line 35) `#define JS_ARR`
-  - `JS_SEEK_END` (macro, line 37) `#define JS_SEEK_END`
-  - `JS_EXIT_OK` (macro, line 38) `#define JS_EXIT_OK`
-  - `JS_EXIT_FAIL` (macro, line 39) `#define JS_EXIT_FAIL`
-
-## progs/src/kmem.c
-- Doc: Kernel-pointer rejection probe.
-- Layer: utility
-- Language: c
-- Symbols:
-  - `syscall3` (function, line 7) `static long syscall3(long n, long a1, long a2, long a3)`
-  - `exit_now` (function, line 14) `static void exit_now(long code)`
-  - `_start` (function, line 18) `void _start(void)`
-
-## progs/src/ldhello.c
-- Layer: utility
-- Language: c
-- Symbols:
-  - `main` (function, line 1) `int main(void)`
+  - `id_syscall6` (function, line 11) `static long id_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+  - `id_strlen` (function, line 41) `static unsigned long id_strlen(const char *s)`
+  - `id_write` (function, line 47) `static void id_write(const char *s)`
+  - `id_putnum` (function, line 51) `static void id_putnum(unsigned long v)`
+  - `id_kv` (function, line 65) `static void id_kv(const char *k, long v)`
+  - `id_fail` (function, line 76) `static void id_fail(const char *msg, long rc)`
+  - `id_show` (function, line 84) `static void id_show(void)`
+  - `id_base` (function, line 111) `static const char *id_base(const char *p)`
+  - `id_prep` (function, line 120) `static void id_prep(const char *self)`
+  - `id_entry` (function, line 134) `void id_entry(long argc, char **argv)`
+  - `__attribute__` (function, line 141) `__attribute__((naked)) void _start(void)`
+  - `ID_SYS_write` (macro, line 24) `#define ID_SYS_write`
+  - `ID_SYS_getpid` (macro, line 25) `#define ID_SYS_getpid`
+  - `ID_SYS_fork` (macro, line 26) `#define ID_SYS_fork`
+  - `ID_SYS_execve` (macro, line 27) `#define ID_SYS_execve`
+  - `ID_SYS_exit` (macro, line 28) `#define ID_SYS_exit`
+  - `ID_SYS_wait4` (macro, line 29) `#define ID_SYS_wait4`
+  - `ID_SYS_chmod` (macro, line 30) `#define ID_SYS_chmod`
+  - `ID_SYS_chown` (macro, line 31) `#define ID_SYS_chown`
+  - `ID_SYS_getuid` (macro, line 32) `#define ID_SYS_getuid`
+  - `ID_SYS_getgid` (macro, line 33) `#define ID_SYS_getgid`
+  - `ID_SYS_setuid` (macro, line 34) `#define ID_SYS_setuid`
+  - `ID_SYS_geteuid` (macro, line 35) `#define ID_SYS_geteuid`
+  - `ID_SYS_getegid` (macro, line 36) `#define ID_SYS_getegid`
+  - `ID_SYS_setresuid` (macro, line 37) `#define ID_SYS_setresuid`
+  - `ID_TEST_ID` (macro, line 39) `#define ID_TEST_ID`
 
 
 Next: [KB_src_p2.md](KB_src_p2.md)

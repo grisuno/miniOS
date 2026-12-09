@@ -110,7 +110,7 @@
   - `_addons_list` (method, line 842) `def _addons_list(self)`
   - `_addon_install` (method, line 863) `def _addon_install(self, args)`
   - `_reply` (method, line 884) `def _reply(self, msg)`
-- Depends on: `kernel/time.c`, `mcp/minios_addons.py`
+- Depends on: `kernel/signal.c`, `kernel/time.c`, `mcp/minios_addons.py`
 
 ## mcp/mutate_mcp.sh
 - Doc: Mutation testing for the MiniOS MCP bridge.

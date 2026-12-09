@@ -22,6 +22,11 @@ long sys_linux_execve(long a1, long a2, long a3, long a4, long a5, long a6);
 long sys_linux_exit(long a1, long a2, long a3, long a4, long a5, long a6);
 long sys_linux_wait4(long a1, long a2, long a3, long a4, long a5, long a6);
 long sys_linux_kill(long a1, long a2, long a3, long a4, long a5, long a6);
+long sys_linux_setpgid(long a1, long a2, long a3, long a4, long a5, long a6);
+long sys_linux_getpgrp(long a1, long a2, long a3, long a4, long a5, long a6);
+long sys_linux_getpgid(long a1, long a2, long a3, long a4, long a5, long a6);
+long sys_linux_setsid(long a1, long a2, long a3, long a4, long a5, long a6);
+long sys_linux_getsid(long a1, long a2, long a3, long a4, long a5, long a6);
 
 /* Linux signal numbers 1..LINUX_SIGNAL_MAX; a fatal one ends its target.
  * The foreground shell reports a signal death as exit code 128 + sig. */

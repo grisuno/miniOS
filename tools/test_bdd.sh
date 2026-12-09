@@ -40,6 +40,16 @@ should_run() {
     esac
 }
 
+# wait_for <fixed string> <seconds>: block until the guest output shows it.
+wait_for() {
+    local n=0
+    while [ "$n" -lt "$2" ]; do
+        if grep -qF -- "$1" "$LOG" 2>/dev/null; then return 0; fi
+        sleep 1; n=$((n + 1))
+    done
+    return 1
+}
+
 cleanup_stale_qemu() {
     # pkill -x matches against the process name, which the kernel truncates
     # to 15 chars (qemu-system-x86), so -x never matches a real qemu and a
@@ -63,6 +73,7 @@ scenario() {
     cleanup_stale_qemu
     {
         sleep "$BOOT_WAIT"
+        wait_for "miniOS> " "${PROMPT_WAIT:-120}"
         printf '%s\n' "$cmds"
     } | timeout "$tmo" "$QEMU" \
         -drive "file=$IMAGE,format=raw,if=ide" -m "$MEM" \
@@ -84,6 +95,7 @@ scenario_smp() {
     cleanup_stale_qemu
     {
         sleep "$BOOT_WAIT"
+        wait_for "miniOS> " "${PROMPT_WAIT:-120}"
         printf '%s\n' "$cmds"
     } | timeout "$TMO" "$QEMU" \
         -drive "file=$IMAGE,format=raw,if=ide" -m "$MEM" \
@@ -797,8 +809,49 @@ jobs
 poweroff"
 expect "started as pid 1"
 expect "\\^C"
-expect "exit code: -1"
+expect "exit code: -2"
 expect "jobs: none"
+expect "powering off"
+
+scenario "set-user-ID exec raises euid and cannot regain root" "mrun bin/idtest.elf
+poweroff"
+expect "idtest: uid=0 euid=1000 gid=0 egid=1000"
+expect "idtest: regain=-1"
+expect "idtest: child euid=1000"
+expect "^idtest: ok$"
+expect "exit code: 0"
+
+scenario "login hands the native shell a session as the account" "mrun getty
+demo
+demo
+mrun idtest.elf
+exit
+poweroff"
+expect "login: session uid=1000 gid=1000"
+expect "idtest: uid=1000 euid=1000 gid=1000 egid=1000"
+expect "idtest: regain=-1"
+expect "^logout$"
+
+scenario "login session Ctrl+C interrupts the foreground job" "mrun getty
+demo
+demo
+mrun doomgeneric.elf
+$(printf '\003')
+jobs
+poweroff"
+expect "login: session uid=1000 gid=1000"
+expect "\\^C"
+expect "jobs: none"
+expect "powering off"
+
+scenario "Ctrl+Z stops the foreground job and jobs reports it" "mrun doomgeneric.elf
+$(printf '\032')
+jobs
+kill 1
+poweroff"
+expect "\\^Z"
+expect "stopped"
+expect "job pid 1 stop"
 expect "powering off"
 
 scenario "wm split opens a second terminal tiled beside the first" "wm split
@@ -1129,6 +1182,15 @@ poweroff"
 expect "fork: child ok"
 expect "fork: fd ok"
 expect "^fork: ok$"
+expect "exit code: 0"
+
+scenario "signal handler, blocking and default action" "mrun bin/sigtest.elf
+poweroff"
+expect "signal: handler ok"
+expect "signal: blocked ok"
+expect "signal: default ok"
+expect "signal: job ok"
+expect "^signal: ok$"
 expect "exit code: 0"
 
 scenario "fork plus execve replaces the child image" "mrun bin/execho.elf

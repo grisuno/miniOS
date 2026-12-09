@@ -1,11 +1,11 @@
 # `headers/spawn.h`
 
-> Source: [headers/spawn.h:1](../../headers/spawn.h#L1) | language `h` | coverage 88.9% | [API index](../index.md)
+> Source: [headers/spawn.h:1](../../headers/spawn.h#L1) | language `h` | coverage 80.0% | [API index](../index.md)
 
 ## Contents
 
 - **Structs:** [`spawn_ctx_t`](#spawn_ctx_t)
-- **Functions:** [`spawn_backup`](#spawn_backup), [`spawn_restore`](#spawn_restore), [`spawn_validate_argv`](#spawn_validate_argv), [`spawn_copy_argv`](#spawn_copy_argv), [`spawn_free_argv`](#spawn_free_argv), [`spawn_load_image`](#spawn_load_image), [`spawn_execute`](#spawn_execute)
+- **Functions:** [`spawn_backup`](#spawn_backup), [`spawn_restore`](#spawn_restore), [`spawn_validate_argv`](#spawn_validate_argv), [`spawn_copy_argv`](#spawn_copy_argv), [`spawn_free_argv`](#spawn_free_argv), [`spawn_load_image`](#spawn_load_image), [`spawn_image_owner`](#spawn_image_owner), [`spawn_execute`](#spawn_execute)
 
 ## Structs
 
@@ -163,11 +163,36 @@ Docstring: Snapshot a resolved path into a kernel buffer.
 
 ---
 
+<a id="spawn_image_owner"></a>
+
+### `spawn_image_owner`
+
+`function` | [headers/spawn.h:46](../../headers/spawn.h#L46)
+
+```c
+int spawn_image_owner(const char *resolved, uint32_t *uid, uint32_t *gid, uint32_t *mode);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `resolved` | `char *` |  |  |
+| `uid` | `uint32_t *` |  |  |
+| `gid` | `uint32_t *` |  |  |
+| `mode` | `uint32_t *` |  |  |
+
+**Returns:** `int`
+
+*Called by:* [`do_execve`](kernel.sched.c.md#do_execve)
+
+---
+
 <a id="spawn_execute"></a>
 
 ### `spawn_execute`
 
-`function` | [headers/spawn.h:48](../../headers/spawn.h#L48)
+`function` | [headers/spawn.h:50](../../headers/spawn.h#L50)
 
 ```c
 int spawn_execute(const char *resolved, const char *redirect, unsigned char *data, unsigned data_size, int argc, char **kargv, const char **uargv_fallback);

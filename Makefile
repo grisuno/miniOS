@@ -428,6 +428,39 @@ $(BIN_DIR)/cpl.elf: $(SRC_DIR)/cpl.c
 $(BIN_DIR)/forktest.elf: $(SRC_DIR)/forktest.c
 	$(CC) -static -no-pie -nostdlib -ffreestanding -fno-pic -mno-red-zone -O2 -o $@ $<
 
+$(BIN_DIR)/sigtest.elf: $(SRC_DIR)/sigtest.c
+	$(CC) -static -no-pie -nostdlib -ffreestanding -fno-pic -mno-red-zone -O2 -o $@ $<
+
+$(BIN_DIR)/idtest.elf: $(SRC_DIR)/idtest.c
+	$(CC) -static -no-pie -nostdlib -ffreestanding -fno-pic -mno-red-zone -O2 -o $@ $<
+
+$(BIN_DIR)/pgrptest.elf: $(SRC_DIR)/pgrptest.c
+	$(CC) -static -no-pie -nostdlib -ffreestanding -fno-pic -mno-red-zone -O2 -o $@ $<
+
+$(BIN_DIR)/secprobe.elf: $(SRC_DIR)/secprobe.c
+	$(CC) -static -no-pie -nostdlib -ffreestanding -fno-pic -mno-red-zone -O2 -mstackrealign -I$(PROGS_DIR) -Wl,-e,_start -o $@ $<
+
+# login/getty (docs/spec/users.md): the account database on /etc and the
+# identity switch. Both carry the MiniOS process note (they execve), and
+# the bare-name alias is what the shell and execve resolve on MiniFS.
+$(BIN_DIR)/login.elf: $(SRC_DIR)/login.c $(PROGS_DIR)/minios_abi.h
+	$(CC) -static -no-pie -nostdlib -ffreestanding -fno-pic -mno-red-zone -O2 -mstackrealign -I$(PROGS_DIR) -Wl,-e,_start -o $@ $<
+
+$(BIN_DIR)/login: $(BIN_DIR)/login.elf
+	cp $< $@
+
+$(BIN_DIR)/getty.elf: $(SRC_DIR)/getty.c $(PROGS_DIR)/minios_abi.h
+	$(CC) -static -no-pie -nostdlib -ffreestanding -fno-pic -mno-red-zone -O2 -mstackrealign -I$(PROGS_DIR) -Wl,-e,_start -o $@ $<
+
+$(BIN_DIR)/getty: $(BIN_DIR)/getty.elf
+	cp $< $@
+
+$(BIN_DIR)/sh.elf: $(SRC_DIR)/sh.c $(PROGS_DIR)/minios_abi.h
+	$(CC) -static -no-pie -nostdlib -ffreestanding -fno-pic -mno-red-zone -O2 -mstackrealign -I$(PROGS_DIR) -Wl,-e,_start -o $@ $<
+
+$(BIN_DIR)/sh: $(BIN_DIR)/sh.elf
+	cp $< $@
+
 $(BIN_DIR)/kmem.elf: $(SRC_DIR)/kmem.c
 	$(CC) -static -no-pie -nostdlib -ffreestanding -fno-pic -mno-red-zone -O2 -o $@ $<
 
@@ -1672,11 +1705,15 @@ $(BIN_DIR)/topogpt3: $(BIN_DIR)/topogpt3.elf
 # /etc/resolv.conf names the slirp resolver, /etc/hosts serves localhost,
 # /etc/nsswitch.conf orders files before dns.
 MINIFS_NET_ETC = $(PROGS_DIR)/netroot/etc
+# Account database (docs/spec/users.md): passwd/group/shadow merge into
+# the same /etc directory the netroot files create (mkfs.minifs.py
+# merges same-named directories).
+MINIFS_AUTH_ETC = $(PROGS_DIR)/auth/etc
 MINIFS_TMP_DIR = $(TOOLS_DIR)/minifs-root/tmp
 $(MINIFS_TMP_DIR):
 	mkdir -p $@
 
-MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) $(MINIFS_FREEDOM_GUI_FILES) $(MINIFS_TMP_DIR) $(MINIFS_NET_ETC) $(BIN_DIR)/micropython.elf $(BIN_DIR)/micropython \
+MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) $(MINIFS_FREEDOM_GUI_FILES) $(MINIFS_TMP_DIR) $(MINIFS_NET_ETC) $(MINIFS_AUTH_ETC) $(BIN_DIR)/micropython.elf $(BIN_DIR)/micropython \
                $(CPYTHON_FILES) \
                $(BIN_DIR)/lua.elf $(BIN_DIR)/lua \
                $(PROGS_DIR)/lua/minios.c $(PROGS_DIR)/lua/lua_main.c \
@@ -1731,7 +1768,8 @@ MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) 
                $(BIN_DIR)/lz4 $(BIN_DIR)/unlz4 $(SRC_DIR)/lz4.c $(ASM_DIR)/lz4.s \
                $(BIN_DIR)/lxhello.elf $(BIN_DIR)/ldhello.elf $(BIN_DIR)/w1.elf \
                $(BIN_DIR)/fib.elf $(BIN_DIR)/http.elf $(BIN_DIR)/mtop.elf \
-               $(BIN_DIR)/cpl.elf $(BIN_DIR)/kmem.elf $(BIN_DIR)/nx.elf $(BIN_DIR)/mprot.elf $(BIN_DIR)/pcmap.elf $(BIN_DIR)/forktest.elf \
+               $(BIN_DIR)/cpl.elf $(BIN_DIR)/kmem.elf $(BIN_DIR)/nx.elf $(BIN_DIR)/mprot.elf $(BIN_DIR)/pcmap.elf $(BIN_DIR)/forktest.elf $(BIN_DIR)/sigtest.elf $(BIN_DIR)/idtest.elf $(BIN_DIR)/pgrptest.elf \
+               $(BIN_DIR)/login $(BIN_DIR)/getty $(BIN_DIR)/sh $(BIN_DIR)/secprobe.elf \
                $(BIN_DIR)/mvrn.elf $(BIN_DIR)/execho.elf $(BIN_DIR)/aslr.elf $(BIN_DIR)/burn.elf $(BIN_DIR)/execthr.elf \
                $(BIN_DIR)/mmreuse.elf $(BIN_DIR)/mmreuse \
                $(BIN_DIR)/scfuzz.elf \
@@ -1746,7 +1784,7 @@ MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) 
                $(SRC_DIR)/fib.c $(SRC_DIR)/ldhello.c $(SRC_DIR)/w1.c \
                $(SRC_DIR)/lxhello.c $(SRC_DIR)/cpl.c $(SRC_DIR)/kmem.c \
                $(SRC_DIR)/mvrn.c $(SRC_DIR)/execho.c $(SRC_DIR)/aslr.c $(SRC_DIR)/burn.c $(SRC_DIR)/execthr.c \
-               $(SRC_DIR)/nx.c $(SRC_DIR)/mprot.c $(SRC_DIR)/pcmap.c $(SRC_DIR)/scfuzz.c $(SRC_DIR)/forktest.c $(SRC_DIR)/http.c $(SRC_DIR)/cp.c $(SRC_DIR)/mtop.c \
+               $(SRC_DIR)/nx.c $(SRC_DIR)/mprot.c $(SRC_DIR)/pcmap.c $(SRC_DIR)/scfuzz.c $(SRC_DIR)/forktest.c $(SRC_DIR)/sigtest.c $(SRC_DIR)/idtest.c $(SRC_DIR)/pgrptest.c $(SRC_DIR)/login.c $(SRC_DIR)/getty.c $(SRC_DIR)/sh.c $(SRC_DIR)/http.c $(SRC_DIR)/cp.c $(SRC_DIR)/mtop.c \
                $(SRC_DIR)/hello.py \
                $(SRC_DIR)/test.lua \
                $(SRC_DIR)/test.lisp \
@@ -1812,8 +1850,22 @@ test-tls: tls_test
 vma_test: tests/test_vma.c vma.c vma.h
 	$(CC) $(CFLAGS_HOST) -I. -o $(TOOLS_DIR)/vma_test tests/test_vma.c vma.c
 
+# Terminal line discipline host test (tests/test_tty.c + kernel/tty.c)
+tty_test: tests/test_tty.c kernel/tty.c headers/tty.h | $(TOOLS_DIR)
+	$(CC) $(CFLAGS_HOST) -I. -o $(TOOLS_DIR)/tty_test tests/test_tty.c kernel/tty.c
+
+test-tty: tty_test
+	$(TOOLS_DIR)/tty_test
+
 test-vma: vma_test
 	$(TOOLS_DIR)/vma_test
+
+# Signal ABI and helper host test (tests/test_signal.c + headers/ksignal.h)
+signal_test: tests/test_signal.c headers/ksignal.h | $(TOOLS_DIR)
+	$(CC) $(CFLAGS_HOST) -Iheaders -o $(TOOLS_DIR)/signal_test tests/test_signal.c
+
+test-signal: signal_test
+	$(TOOLS_DIR)/signal_test
 
 # PCM ring buffer host test (tests/test_pcm.c + headers/pcm_ring.h)
 pcm_test: tests/test_pcm.c headers/pcm_ring.h | $(TOOLS_DIR)
@@ -1843,7 +1895,7 @@ test-fault: fault_test
 LINT_KERN_SRCS = kernel/loader.c kernel/shell.c kernel/syscalls.c \
                  kernel/syscalls_proc.c kernel/abi.c kernel/minifetch.c \
                  kernel/sched.c kernel/mm.c smp.c fs/minifs.c net/net.c \
-                 kernel/acpi.c kernel/acpi_hw.c
+                 kernel/acpi.c kernel/acpi_hw.c kernel/cred.c kernel/signal.c
 LINT_HOST_SRCS = progs/tls_u/tls_u_port.c progs/tls_u/tls_u_main.c \
                  tests/test_fault.c tests/test_vma_bench.c tests/test_acpi.c
 LINT_TIDY_CHECKS = bugprone-*,-bugprone-reserved-identifier,-bugprone-easily-swappable-parameters,clang-analyzer-security*,cert-err34-c,cert-err33-c,misc-definitions-in-headers
@@ -1861,6 +1913,7 @@ lint: | $(TOOLS_DIR)
 	python3 tools/check_syscall_sanitize.py
 	python3 tools/check_spin_discipline.py
 	python3 tools/check_addons.py
+	python3 tools/check_provenance.py
 	python3 tools/check_mutant_anchors.py
 	python3 -m py_compile $(UPDATE_TOOL)
 	bash -n tools/mutate.sh && bash -n tools/test_bdd.sh && echo "lint: ok"
@@ -1885,6 +1938,20 @@ futex_test: tests/test_futex.c kernel/futex.c futex.h sync.h sched.h spinlock.h 
 
 test-futex: futex_test
 	$(TOOLS_DIR)/futex_test
+
+# Credential transition host test (tests/test_cred.c + kernel/cred.c).
+cred_test: tests/test_cred.c kernel/cred.c cred.h | $(TOOLS_DIR)
+	$(CC) $(CFLAGS_HOST) -o $(TOOLS_DIR)/cred_test tests/test_cred.c kernel/cred.c
+
+test-cred: cred_test
+	$(TOOLS_DIR)/cred_test
+
+# Permission decision host test (tests/test_perm.c + kernel/perm.c).
+perm_test: tests/test_perm.c kernel/perm.c perm.h | $(TOOLS_DIR)
+	$(CC) $(CFLAGS_HOST) -o $(TOOLS_DIR)/perm_test tests/test_perm.c kernel/perm.c
+
+test-perm: perm_test
+	$(TOOLS_DIR)/perm_test
 
 # Classic BPF checker/interpreter behind Linux seccomp (docs/spec/kernel.md):
 # pure, so it links straight into the host test.
@@ -2197,8 +2264,10 @@ wl: os.img
 
 # Fast host unit suites, one command for CI (excludes test-tls, which
 # drives openssl servers, and the QEMU-backed BDD/MCP suites).
-test-host: sync_test vma_test futex_test percpu_rq_test batch_test rcu_test sanitize_test tick_test pipe_test panic_test pci_test httpd_test sign_test hal_test driver_test ktime_test randmix_test wm_test fx_test jelly_test chrome_test blur_test dock_test modifiers_test notify_test abi_test wl_test fat_test ext4_test lisp-host
+test-host: sync_test cred_test perm_test vma_test futex_test percpu_rq_test batch_test rcu_test sanitize_test tick_test pipe_test panic_test pci_test httpd_test sign_test hal_test driver_test ktime_test randmix_test wm_test fx_test jelly_test chrome_test blur_test dock_test modifiers_test notify_test abi_test wl_test fat_test ext4_test lisp-host
 	$(TOOLS_DIR)/sync_test
+	$(TOOLS_DIR)/cred_test
+	$(TOOLS_DIR)/perm_test
 	$(TOOLS_DIR)/vma_test
 	$(TOOLS_DIR)/futex_test
 	$(TOOLS_DIR)/percpu_rq_test
@@ -2314,7 +2383,7 @@ uefi.img: BOOTX64.EFI kernel.bin tools/uefi_part.sfdisk
 uefi: uefi.img
 
 # ── Kernel ────────────────────────────────────────────────────────
-kernel.o: kernel.c acpi_hw.h acpi.h kernel.h minifs.h ide.h block.h sched.h pcache.h syscall_asm.h drivers/virtio_blk.h drivers/xhci.h drivers/usbhid.h drivers/usbblk.h drivers/ahci.h arch/x86/cpu_setup.h arch/x86/boot/bootdefs.h progs/minios_abi.h
+kernel.o: kernel.c acpi_hw.h acpi.h tty.h kernel.h minifs.h ide.h block.h sched.h pcache.h syscall_asm.h drivers/virtio_blk.h drivers/xhci.h drivers/usbhid.h drivers/usbblk.h drivers/ahci.h arch/x86/cpu_setup.h arch/x86/boot/bootdefs.h progs/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 console.o: kernel/console.c kernel.h sched.h vga_fb.h xxhash.h stb_api.h $(PROGS_DIR)/minios_abi.h
@@ -2331,7 +2400,9 @@ shell.o: kernel/shell.c acpi_hw.h acpi.h kernel.h net.h minifs.h sched.h vga_fb.
 editor.o: kernel/editor.c kernel.h shell.h editor.h vga_fb.h kernel/console_in.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-console_in.o: kernel/console_in.c kernel.h drivers/kbd.h drivers/xhci.h drivers/usbhid.h vga_fb.h kernel/console_in.h $(PROGS_DIR)/minios_abi.h
+console_in.o: kernel/console_in.c kernel.h drivers/kbd.h drivers/xhci.h drivers/usbhid.h vga_fb.h kernel/console_in.h tty.h $(PROGS_DIR)/minios_abi.h
+	$(CC) $(CFLAGS_KERN) -c $< -o $@
+tty.o: kernel/tty.c tty.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 vga_cursor.o: kernel/vga_cursor.c kernel.h vga_fb.h kernel/vga_cursor.h $(PROGS_DIR)/minios_abi.h
@@ -2394,7 +2465,7 @@ klog.o: kernel/klog.c kernel.h $(PROGS_DIR)/minios_abi.h
 exec.o: kernel/exec.c kernel.h $(BOOTDEFS) arch/x86/msr.h vga_fb.h sched.h drivers/kbd.h proc_sec.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-syscalls.o: kernel/syscalls.c kernel.h net.h tls.h $(BOOTDEFS) minifs.h ide.h block.h sched.h vga_fb.h pcspk.h sb16.h pcm2.h rtc.h lz4_kernel.h drivers/kbd.h arch/x86/hal_io.h arch/x86/msr.h zip.h futex.h batch.h rcu.h percpu_rq.h sanitize.h select_map.h syscalls_proc.h shell.h spawn.h driver.h pipe.h ktime.h randmix.h proc_sec.h tlb.h $(PROGS_DIR)/minios_abi.h
+syscalls.o: kernel/syscalls.c kernel.h tty.h net.h tls.h $(BOOTDEFS) minifs.h ide.h block.h sched.h vga_fb.h pcspk.h sb16.h pcm2.h rtc.h lz4_kernel.h drivers/kbd.h arch/x86/hal_io.h arch/x86/msr.h zip.h futex.h batch.h rcu.h percpu_rq.h sanitize.h select_map.h syscalls_proc.h shell.h spawn.h driver.h pipe.h ktime.h randmix.h proc_sec.h tlb.h $(PROGS_DIR)/minios_abi.h
 # NOTE: -Os, same pattern as shell.o (measured -3.5 KB vs -O1). The
 # dispatcher is a large switch, cold paths dominate; revalidate with
 # test_all.sh plus the syscall-heavy BDD scenarios after any change here.
@@ -2620,7 +2691,7 @@ $(PROGS_DIR)/etc/ext4.img:
 # the caller's set survives every voluntary switch by construction.
 # Removing a flag reopens the lost-waitpid-pid hang; check_abi_numbers
 # does not cover it, the thdemo/fptest BDD scenarios do.
-sched.o: kernel/sched.c sched.h kernel.h $(BOOTDEFS) arch/x86/hal_io.h drivers/mouse.h tick.h vga_fb.h sb16.h pcm2.h pcspk.h futex.h percpu_rq.h rcu.h proc_sec.h tlb.h $(PROGS_DIR)/minios_abi.h
+sched.o: kernel/sched.c sched.h ksignal.h kernel.h $(BOOTDEFS) arch/x86/hal_io.h drivers/mouse.h tick.h vga_fb.h sb16.h pcm2.h pcspk.h futex.h percpu_rq.h rcu.h proc_sec.h tlb.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -ffixed-rbx -ffixed-r12 -ffixed-r13 -ffixed-r14 -ffixed-r15 -c $< -o $@
 
 tick.o: kernel/tick.c tick.h drivers/xhci.h drivers/usbhid.h
@@ -2689,6 +2760,12 @@ smp.o: smp.c smp.h acpi_hw.h acpi.h kernel.h arch/x86/boot/bootdefs.h headers/ap
 sync.o: kernel/sync.c sync.h sched.h spinlock.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
+cred.o: kernel/cred.c cred.h
+	$(CC) $(CFLAGS_KERN) -c $< -o $@
+
+perm.o: kernel/perm.c perm.h
+	$(CC) $(CFLAGS_KERN) -c $< -o $@
+
 futex.o: kernel/futex.c futex.h sync.h sched.h spinlock.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
@@ -2696,6 +2773,9 @@ seccomp_bpf.o: kernel/seccomp_bpf.c seccomp_bpf.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 proc_sec.o: kernel/proc_sec.c proc_sec.h seccomp_bpf.h kernel.h sched.h sanitize.h syscalls_proc.h $(PROGS_DIR)/minios_abi.h
+	$(CC) $(CFLAGS_KERN) -c $< -o $@
+
+signal.o: kernel/signal.c ksignal.h kernel.h sched.h sanitize.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 percpu_rq.o: kernel/percpu_rq.c percpu_rq.h sched.h spinlock.h
@@ -2719,11 +2799,11 @@ acpi_hw.o: kernel/acpi_hw.c acpi.h acpi_hw.h kernel.h arch/x86/boot/bootdefs.h
 minifetch.o: kernel/minifetch.c minifetch.h kernel.h net.h minifs.h sched.h stb_api.h vga_fb.h rtc.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-kernel.elf: kernel.o console.o console_in.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o rtl8139.o virtio_net.o pcache.o $(KERN_TLS_OBJS) ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o kernel.ld
-	$(LD) -m elf_x86_64 -T kernel.ld kernel.o console.o console_in.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o rtl8139.o virtio_net.o pcache.o $(KERN_TLS_OBJS) \
+kernel.elf: kernel.o cred.o perm.o console.o console_in.o tty.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o rtl8139.o virtio_net.o pcache.o $(KERN_TLS_OBJS) ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o signal.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o kernel.ld
+	$(LD) -m elf_x86_64 -T kernel.ld kernel.o cred.o perm.o console.o console_in.o tty.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o rtl8139.o virtio_net.o pcache.o $(KERN_TLS_OBJS) \
 	      ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o \
 	      sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o \
-	      stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o -o $@
+	      stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o signal.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o -o $@
 
 kernel.bin: kernel.elf | check-size
 	$(OBJCOPY) -O binary $< $@
@@ -3075,7 +3155,7 @@ clean: saves-backup
 	rm -f $(OBJ_DIR)/*.o
 	rm -f $(BIN_DIR)/lxhello.elf $(BIN_DIR)/ldhello.elf \
 	      $(BIN_DIR)/w1.elf $(BIN_DIR)/fib.elf $(BIN_DIR)/minigcc.elf \
-	      $(BIN_DIR)/cpl.elf $(BIN_DIR)/kmem.elf $(BIN_DIR)/nx.elf $(BIN_DIR)/mprot.elf $(BIN_DIR)/pcmap.elf $(BIN_DIR)/scfuzz.elf $(BIN_DIR)/forktest.elf \
+	      $(BIN_DIR)/cpl.elf $(BIN_DIR)/kmem.elf $(BIN_DIR)/nx.elf $(BIN_DIR)/mprot.elf $(BIN_DIR)/pcmap.elf $(BIN_DIR)/scfuzz.elf $(BIN_DIR)/forktest.elf $(BIN_DIR)/sigtest.elf $(BIN_DIR)/idtest.elf $(BIN_DIR)/pgrptest.elf \
 	      $(BIN_DIR)/mvrn.elf $(BIN_DIR)/execho.elf $(BIN_DIR)/aslr.elf $(BIN_DIR)/burn.elf $(BIN_DIR)/execthr.elf $(BIN_DIR)/mtop.elf \
 	      $(BIN_DIR)/cp $(BIN_DIR)/mtop $(BIN_DIR)/freedom $(BIN_DIR)/freedom3 $(BIN_DIR)/freedom-mini \
 	      $(BIN_DIR)/vedit.elf $(BIN_DIR)/vedit \

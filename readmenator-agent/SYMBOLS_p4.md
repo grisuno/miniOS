@@ -1,8 +1,21 @@
-# Symbols (page 4 of 28)
+# Symbols (page 4 of 29)
 Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `hal_io_stub_lapic_eois` | variable | `headers/arch/x86/hal_io.h:184` | `extern unsigned hal_io_stub_lapic_eois;` |
+| `hal_io_stub_last_port` | variable | `headers/arch/x86/hal_io.h:180` | `extern unsigned hal_io_stub_last_port;` |
+| `hal_io_stub_last_val` | variable | `headers/arch/x86/hal_io.h:182` | `extern unsigned hal_io_stub_last_val;` |
+| `hal_io_stub_read_val` | variable | `headers/arch/x86/hal_io.h:186` | `extern unsigned char hal_io_stub_read_val;` |
+| `hal_io_stub_writes` | variable | `headers/arch/x86/hal_io.h:178` | `extern unsigned hal_io_stub_writes;` |
+| `hal_lapic_eoi` | function | `headers/arch/x86/hal_io.h:215` | `static inline void hal_lapic_eoi(void)` |
+| `hal_lapic_eoi` | function | `headers/arch/x86/hal_io.h:254` | `static inline void hal_lapic_eoi(void)` |
+| `hal_mmio_mb` | function | `headers/arch/x86/hal_io.h:171` | `static inline void hal_mmio_mb(void)` |
+| `hal_mmio_read16` | function | `headers/arch/x86/hal_io.h:139` | `static inline unsigned short hal_mmio_read16(const volatile unsigned short *addr)` |
+| `hal_mmio_read64` | function | `headers/arch/x86/hal_io.h:128` | `static inline unsigned long long hal_mmio_read64(const volatile unsigned long long *addr)` |
+| `hal_mmio_read8` | function | `headers/arch/x86/hal_io.h:150` | `static inline unsigned char hal_mmio_read8(const volatile unsigned char *addr)` |
+| `hal_mmio_rmb` | function | `headers/arch/x86/hal_io.h:166` | `static inline void hal_mmio_rmb(void)` |
+| `hal_mmio_wmb` | function | `headers/arch/x86/hal_io.h:161` | `static inline void hal_mmio_wmb(void)` |
 | `hal_mmio_write16` | function | `headers/arch/x86/hal_io.h:144` | `static inline void hal_mmio_write16(volatile unsigned short *addr,                               ...` |
 | `hal_mmio_write32` | function | `headers/arch/x86/hal_io.h:123` | `static inline void hal_mmio_write32(volatile unsigned *addr, unsigned val)` |
 | `hal_mmio_write64` | function | `headers/arch/x86/hal_io.h:133` | `static inline void hal_mmio_write64(volatile unsigned long long *addr,                           ...` |
@@ -83,6 +96,27 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 | `block_total` | function | `headers/block.h:30` | `unsigned int block_total(void);` |
 | `block_write` | function | `headers/block.h:19` | `int block_write(unsigned int block_num, const void *buf);` |
 | `block_write_multi` | function | `headers/block.h:24` | `int block_write_multi(unsigned int block_num, unsigned int count, const void *buf);` |
+| `CRED_EINVAL` | macro | `headers/cred.h:17` | `#define CRED_EINVAL` |
+| `CRED_EPERM` | macro | `headers/cred.h:16` | `#define CRED_EPERM` |
+| `CRED_H` | macro | `headers/cred.h:2` | `#define CRED_H` |
+| `CRED_ID_NONE` | macro | `headers/cred.h:15` | `#define CRED_ID_NONE` |
+| `CRED_NGROUPS_MAX` | macro | `headers/cred.h:18` | `#define CRED_NGROUPS_MAX` |
+| `CRED_ROOT` | macro | `headers/cred.h:14` | `#define CRED_ROOT` |
+| `cred_apply` | function | `headers/cred.h:56` | `int cred_apply(cred_t *c, cred_op_t op, uint32_t a, uint32_t b, uint32_t d, uint32_t *old_id);` |
+| `cred_exec` | function | `headers/cred.h:58` | `void cred_exec(cred_t *c, uint32_t file_uid, uint32_t file_gid, int setuid_bit, int setgid_bit);` |
+| `cred_in_group` | function | `headers/cred.h:55` | `int cred_in_group(const cred_t *c, uint32_t gid);` |
+| `cred_is_root` | function | `headers/cred.h:45` | `int cred_is_root(const cred_t *c);` |
+| `cred_root` | function | `headers/cred.h:44` | `void cred_root(cred_t *c);` |
+| `cred_setfsgid` | function | `headers/cred.h:53` | `uint32_t cred_setfsgid(cred_t *c, uint32_t gid);` |
+| `cred_setfsuid` | function | `headers/cred.h:52` | `uint32_t cred_setfsuid(cred_t *c, uint32_t uid);` |
+| `cred_setgid` | function | `headers/cred.h:47` | `int cred_setgid(cred_t *c, uint32_t gid);` |
+| `cred_setgroups` | function | `headers/cred.h:54` | `int cred_setgroups(cred_t *c, uint32_t n, const uint32_t *list);` |
+| `cred_setregid` | function | `headers/cred.h:49` | `int cred_setregid(cred_t *c, uint32_t rgid, uint32_t egid);` |
+| `cred_setresgid` | function | `headers/cred.h:51` | `int cred_setresgid(cred_t *c, uint32_t rgid, uint32_t egid, uint32_t sgid);` |
+| `cred_setresuid` | function | `headers/cred.h:50` | `int cred_setresuid(cred_t *c, uint32_t ruid, uint32_t euid, uint32_t suid);` |
+| `cred_setreuid` | function | `headers/cred.h:48` | `int cred_setreuid(cred_t *c, uint32_t ruid, uint32_t euid);` |
+| `cred_setuid` | function | `headers/cred.h:46` | `int cred_setuid(cred_t *c, uint32_t uid);` |
+| `cred_t` | struct | `headers/cred.h:20` | `` |
 | `DESKTOP_ICONS_H` | macro | `headers/desktop_icons.h:8` | `#define DESKTOP_ICONS_H` |
 | `ICON_EMBEDDED_H` | macro | `headers/desktop_icons.h:13` | `#define ICON_EMBEDDED_H` |
 | `ICON_EMBEDDED_W` | macro | `headers/desktop_icons.h:12` | `#define ICON_EMBEDDED_W` |
@@ -361,15 +395,16 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 | `EXT4_NAME_MAX` | macro | `headers/ext4.h:16` | `#define EXT4_NAME_MAX` |
 | `EXT4_PATH_MAX` | macro | `headers/ext4.h:19` | `#define EXT4_PATH_MAX` |
 | `ext4_handle_t` | struct | `headers/ext4.h:22` | `` |
-| `ext4_list` | function | `headers/ext4.h:35` | `int ext4_list(const char *imgpath, const char *dirpath, char names[][EXT4_NAME_MAX + 1], int *isdir, int cap);` |
-| `ext4_vfs_close` | function | `headers/ext4.h:45` | `int ext4_vfs_close(void *handle);` |
-| `ext4_vfs_fstat` | function | `headers/ext4.h:46` | `int ext4_vfs_fstat(void *handle, unsigned long *size_out);` |
-| `ext4_vfs_open` | function | `headers/ext4.h:40` | `int ext4_vfs_open(const char *path, int mode, void **handle);` |
-| `ext4_vfs_ops` | variable | `headers/ext4.h:55` | `extern const vfs_ops_t ext4_vfs_ops;` |
-| `ext4_vfs_read` | function | `headers/ext4.h:41` | `int ext4_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len);` |
-| `ext4_vfs_truncate` | function | `headers/ext4.h:47` | `int ext4_vfs_truncate(void *handle, unsigned long size);` |
-| `ext4_vfs_write` | function | `headers/ext4.h:43` | `int ext4_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len);` |
-| `first` | function | `headers/ext4.h:50` | `* MBR 0x83 entry first (proven by a superblock read), then a magic * scan over 2048-aligned LBAs for superfloppy...` |
+| `ext4_list` | function | `headers/ext4.h:37` | `int ext4_list(const char *imgpath, const char *dirpath, char names[][EXT4_NAME_MAX + 1], int *isdir, int cap);` |
+| `ext4_vfs_close` | function | `headers/ext4.h:47` | `int ext4_vfs_close(void *handle);` |
+| `ext4_vfs_fstat` | function | `headers/ext4.h:48` | `int ext4_vfs_fstat(void *handle, unsigned long *size_out);` |
+| `ext4_vfs_open` | function | `headers/ext4.h:42` | `int ext4_vfs_open(const char *path, int mode, void **handle);` |
+| `ext4_vfs_ops` | variable | `headers/ext4.h:58` | `extern const vfs_ops_t ext4_vfs_ops;` |
+| `ext4_vfs_owner` | function | `headers/ext4.h:49` | `int ext4_vfs_owner(void *handle, unsigned *uid, unsigned *gid);` |
+| `ext4_vfs_read` | function | `headers/ext4.h:43` | `int ext4_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len);` |
+| `ext4_vfs_truncate` | function | `headers/ext4.h:50` | `int ext4_vfs_truncate(void *handle, unsigned long size);` |
+| `ext4_vfs_write` | function | `headers/ext4.h:45` | `int ext4_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len);` |
+| `first` | function | `headers/ext4.h:53` | `* MBR 0x83 entry first (proven by a superblock read), then a magic * scan over 2048-aligned LBAs for superfloppy...` |
 | `FAT32_CLUS_MAX` | macro | `headers/fat32.h:19` | `#define FAT32_CLUS_MAX` |
 | `FAT32_H` | macro | `headers/fat32.h:2` | `#define FAT32_H` |
 | `FAT32_LIST_CAP` | macro | `headers/fat32.h:18` | `#define FAT32_LIST_CAP` |
@@ -461,40 +496,5 @@ Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 | `ide_present` | function | `headers/ide.h:64` | `int ide_present(void);` |
 | `ide_read_sector` | function | `headers/ide.h:57` | `int ide_read_sector(unsigned int lba, void *buf);` |
 | `ide_read_sectors` | function | `headers/ide.h:53` | `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf);` |
-| `ide_register_device` | function | `headers/ide.h:68` | `void ide_register_device(void);` |
-| `ide_total_sectors` | function | `headers/ide.h:61` | `unsigned int ide_total_sectors(void);` |
-| `ide_write_sector` | function | `headers/ide.h:58` | `int ide_write_sector(unsigned int lba, const void *buf);` |
-| `ide_write_sectors` | function | `headers/ide.h:54` | `int ide_write_sectors(unsigned int lba, unsigned int count, const void *buf);` |
-| `ALIGN_UP` | macro | `headers/kernel.h:20` | `#define ALIGN_UP(x, a)` |
-| `C` | function | `headers/kernel.h:903` | `* it with pointer subtraction in C (undefined behaviour). The value is  * a link-time difference,...` |
-| `DEV_MMIO_VBASE` | macro | `headers/kernel.h:210` | `#define DEV_MMIO_VBASE` |
-| `EBADF` | macro | `headers/kernel.h:511` | `#define EBADF` |
-| `EFAULT` | macro | `headers/kernel.h:4` | `#define EFAULT` |
-| `EFBIG` | macro | `headers/kernel.h:516` | `#define EFBIG` |
-| `EINVAL` | macro | `headers/kernel.h:515` | `#define EINVAL` |
-| `EIO` | macro | `headers/kernel.h:510` | `#define EIO` |
-| `EISDIR` | macro | `headers/kernel.h:514` | `#define EISDIR` |
-| `EI_NIDENT` | macro | `headers/kernel.h:730` | `#define EI_NIDENT` |
-| `ENAMETOOLONG` | macro | `headers/kernel.h:519` | `#define ENAMETOOLONG` |
-| `ENOENT` | macro | `headers/kernel.h:509` | `#define ENOENT` |
-| `ENOMEM` | macro | `headers/kernel.h:512` | `#define ENOMEM` |
-| `ENOSPC` | macro | `headers/kernel.h:517` | `#define ENOSPC` |
-| `ENOTDIR` | macro | `headers/kernel.h:513` | `#define ENOTDIR` |
-| `EOF` | macro | `headers/kernel.h:468` | `#define EOF` |
-| `ESPIPE` | macro | `headers/kernel.h:518` | `#define ESPIPE` |
-| `ETREL_TRUSTED_DIR` | macro | `headers/kernel.h:322` | `#define ETREL_TRUSTED_DIR` |
-| `ETREL_TRUSTED_LEN` | macro | `headers/kernel.h:323` | `#define ETREL_TRUSTED_LEN` |
-| `ET_DYN` | macro | `headers/kernel.h:757` | `#define ET_DYN` |
-| `ET_EXEC` | macro | `headers/kernel.h:756` | `#define ET_EXEC` |
-| `ET_REL` | macro | `headers/kernel.h:755` | `#define ET_REL` |
-| `Elf64_Addr` | type_alias | `headers/kernel.h:731` | `typedef unsigned long long Elf64_Addr;` |
-| `Elf64_Ehdr` | struct | `headers/kernel.h:738` | `` |
-| `Elf64_Half` | type_alias | `headers/kernel.h:734` | `typedef unsigned short Elf64_Half;` |
-| `Elf64_Off` | type_alias | `headers/kernel.h:732` | `typedef unsigned long long Elf64_Off;` |
-| `Elf64_Sxword` | type_alias | `headers/kernel.h:736` | `typedef long long Elf64_Sxword;` |
-| `Elf64_Word` | type_alias | `headers/kernel.h:733` | `typedef unsigned int Elf64_Word;` |
-| `Elf64_Xword` | type_alias | `headers/kernel.h:735` | `typedef unsigned long long Elf64_Xword;` |
-| `HEAP_BASE` | macro | `headers/kernel.h:204` | `#define HEAP_BASE` |
-| `HEAP_SIZE` | macro | `headers/kernel.h:205` | `#define HEAP_SIZE` |
 
 Next: [SYMBOLS_p5.md](SYMBOLS_p5.md)

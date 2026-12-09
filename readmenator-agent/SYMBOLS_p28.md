@@ -1,246 +1,500 @@
-# Symbols (page 28 of 28)
+# Symbols (page 28 of 29)
 Previous: [SYMBOLS_p27.md](SYMBOLS_p27.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `publickey` | function | `tools/sign_elf.py:112` | `def publickey(seed)` |
-| `scalarmult` | function | `tools/sign_elf.py:88` | `def scalarmult(p, e)` |
-| `sha512` | function | `tools/sign_elf.py:61` | `def sha512(data)` |
-| `sign_digest` | function | `tools/sign_elf.py:121` | `def sign_digest(digest, seed)` |
-| `verify_external` | function | `tools/sign_elf.py:395` | `def verify_external(sig, digest, pub)` |
-| `cleanup_stale_qemu` | function | `tools/test_bdd.sh:43` | `` |
-| `expect` | function | `tools/test_bdd.sh:101` | `` |
-| `expect_count` | function | `tools/test_bdd.sh:149` | `` |
-| `expect_exited` | function | `tools/test_bdd.sh:175` | `` |
-| `expect_min` | function | `tools/test_bdd.sh:124` | `` |
-| `http_fixture_start` | function | `tools/test_bdd.sh:1624` | `` |
-| `http_fixture_stop` | function | `tools/test_bdd.sh:1631` | `` |
-| `http_server_start` | function | `tools/test_bdd.sh:1612` | `` |
-| `http_server_stop` | function | `tools/test_bdd.sh:1619` | `` |
-| `net_fixture_start` | function | `tools/test_bdd.sh:1636` | `` |
-| `net_fixture_stop` | function | `tools/test_bdd.sh:1643` | `` |
-| `refute` | function | `tools/test_bdd.sh:193` | `` |
-| `scenario` | function | `tools/test_bdd.sh:56` | `` |
-| `scenario_smp` | function | `tools/test_bdd.sh:78` | `` |
-| `scenario_uefi` | function | `tools/test_bdd.sh:218` | `` |
-| `should_run` | function | `tools/test_bdd.sh:35` | `` |
-| `usb_stick_ready` | function | `tools/test_bdd.sh:757` | `` |
-| `AlignConfig` | class | `tools/test_call_align.py:24` | `class AlignConfig` |
-| `find_minigcc` | function | `tools/test_call_align.py:59` | `def find_minigcc(explicit)` |
-| `main` | function | `tools/test_call_align.py:79` | `def main(argv)` |
-| `run` | function | `tools/test_call_align.py:74` | `def run(argv)` |
-| `Guest` | class | `tools/test_gui_fashion.py:45` | `class Guest` |
-| `__init__` | method | `tools/test_gui_fashion.py:46` | `def __init__(self)` |
-| `_qmp` | method | `tools/test_gui_fashion.py:141` | `def _qmp(self, obj)` |
-| `_reader` | method | `tools/test_gui_fashion.py:82` | `def _reader(self)` |
-| `_ser` | method | `tools/test_gui_fashion.py:70` | `def _ser(self)` |
-| `count_arrows` | function | `tools/test_gui_fashion.py:206` | `def count_arrows(shot_path)` |
-| `dump` | method | `tools/test_gui_fashion.py:168` | `def dump(self, name)` |
-| `key` | method | `tools/test_gui_fashion.py:149` | `def key(self, qcode, down, up)` |
-| `main` | function | `tools/test_gui_fashion.py:239` | `def main()` |
-| `meandiff` | function | `tools/test_gui_fashion.py:190` | `def meandiff(a_path, b_path)` |
-| `note` | function | `tools/test_gui_fashion.py:39` | `def note(ok, msg)` |
-| `qmp_cmd` | method | `tools/test_gui_fashion.py:128` | `def qmp_cmd(self, obj)` |
-| `rel` | method | `tools/test_gui_fashion.py:161` | `def rel(self, dx, dy)` |
-| `send` | method | `tools/test_gui_fashion.py:118` | `def send(self, line, settle)` |
-| `snapshot` | method | `tools/test_gui_fashion.py:98` | `def snapshot(self)` |
-| `stop` | method | `tools/test_gui_fashion.py:175` | `def stop(self)` |
-| `wait_for` | method | `tools/test_gui_fashion.py:110` | `def wait_for(self, marker, timeout)` |
-| `wait_prompt` | method | `tools/test_gui_fashion.py:102` | `def wait_prompt(self, timeout)` |
-| `Config` | class | `tools/test_gui_freedom.py:45` | `class Config` |
-| `Guest` | class | `tools/test_gui_freedom.py:105` | `class Guest` |
-| `__init__` | method | `tools/test_gui_freedom.py:108` | `def __init__(self, work)` |
-| `_connect` | method | `tools/test_gui_freedom.py:132` | `def _connect(self, path)` |
-| `_qmp` | method | `tools/test_gui_freedom.py:188` | `def _qmp(self, obj)` |
-| `_reader` | method | `tools/test_gui_freedom.py:146` | `def _reader(self)` |
-| `_serial` | method | `tools/test_gui_freedom.py:141` | `def _serial(self)` |
-| `around` | function | `tools/test_gui_freedom.py:283` | `def around(point)` |
-| `button` | method | `tools/test_gui_freedom.py:215` | `def button(self, down)` |
-| `changed_pixels` | function | `tools/test_gui_freedom.py:273` | `def changed_pixels(a_path, b_path, box)` |
-| `chord` | method | `tools/test_gui_freedom.py:207` | `def chord(self, mod, qcode)` |
-| `content_origin` | function | `tools/test_gui_freedom.py:264` | `def content_origin(listing)` |
-| `dump` | method | `tools/test_gui_freedom.py:231` | `def dump(self, name)` |
-| `fb_move` | function | `tools/test_gui_freedom.py:343` | `def fb_move(g, pos, target)` |
-| `foreground_phase` | function | `tools/test_gui_freedom.py:300` | `def foreground_phase(g)` |
-| `keys` | method | `tools/test_gui_freedom.py:196` | `def keys(self, events)` |
-| `main` | function | `tools/test_gui_freedom.py:350` | `def main()` |
-| `move_to` | function | `tools/test_gui_freedom.py:337` | `def move_to(g, frame_size, target)` |
-| `note` | function | `tools/test_gui_freedom.py:98` | `def note(ok, msg)` |
-| `qmp_cmd` | method | `tools/test_gui_freedom.py:181` | `def qmp_cmd(self, obj)` |
-| `region_diff` | function | `tools/test_gui_freedom.py:256` | `def region_diff(a_path, b_path, box)` |
-| `rel` | method | `tools/test_gui_freedom.py:210` | `def rel(self, dx, dy)` |
-| `screen_box` | function | `tools/test_gui_freedom.py:332` | `def screen_box(origin, box)` |
-| `send` | method | `tools/test_gui_freedom.py:170` | `def send(self, line, settle)` |
-| `snapshot` | method | `tools/test_gui_freedom.py:157` | `def snapshot(self)` |
-| `stop` | method | `tools/test_gui_freedom.py:237` | `def stop(self)` |
-| `tap` | method | `tools/test_gui_freedom.py:204` | `def tap(self, qcode)` |
-| `wait_for` | method | `tools/test_gui_freedom.py:161` | `def wait_for(self, text, timeout, since)` |
-| `walk` | function | `tools/test_gui_freedom.py:289` | `def walk(g, delta)` |
-| `wheel` | method | `tools/test_gui_freedom.py:221` | `def wheel(self, up)` |
-| `Config` | class | `tools/test_gui_gfxview.py:39` | `class Config` |
-| `dark_share` | function | `tools/test_gui_gfxview.py:85` | `def dark_share(img, box)` |
-| `gfx_row` | function | `tools/test_gui_gfxview.py:73` | `def gfx_row(g)` |
-| `last_line` | function | `tools/test_gui_gfxview.py:63` | `def last_line(g, prefix)` |
-| `main` | function | `tools/test_gui_gfxview.py:110` | `def main()` |
-| `note` | function | `tools/test_gui_gfxview.py:56` | `def note(ok, msg)` |
-| `wait_frames` | function | `tools/test_gui_gfxview.py:95` | `def wait_frames(g, want)` |
-| `Guest` | class | `tools/test_gui_icon_cwd.py:42` | `class Guest` |
-| `__init__` | method | `tools/test_gui_icon_cwd.py:43` | `def __init__(self)` |
-| `_qmp` | method | `tools/test_gui_icon_cwd.py:130` | `def _qmp(self, obj)` |
-| `_reader` | method | `tools/test_gui_icon_cwd.py:79` | `def _reader(self)` |
-| `_ser` | method | `tools/test_gui_icon_cwd.py:67` | `def _ser(self)` |
-| `click` | method | `tools/test_gui_icon_cwd.py:145` | `def click(self)` |
-| `dump` | method | `tools/test_gui_icon_cwd.py:155` | `def dump(self, name)` |
-| `find_icon` | function | `tools/test_gui_icon_cwd.py:180` | `def find_icon(shot_path, icon_path)` |
-| `main` | function | `tools/test_gui_icon_cwd.py:228` | `def main()` |
-| `note` | function | `tools/test_gui_icon_cwd.py:36` | `def note(ok, msg)` |
-| `qmp_cmd` | method | `tools/test_gui_icon_cwd.py:117` | `def qmp_cmd(self, obj)` |
-| `rel` | method | `tools/test_gui_icon_cwd.py:138` | `def rel(self, dx, dy)` |
-| `send` | method | `tools/test_gui_icon_cwd.py:107` | `def send(self, line, settle)` |
-| `snapshot` | method | `tools/test_gui_icon_cwd.py:95` | `def snapshot(self)` |
-| `stop` | method | `tools/test_gui_icon_cwd.py:162` | `def stop(self)` |
-| `wait_prompt` | method | `tools/test_gui_icon_cwd.py:99` | `def wait_prompt(self, timeout)` |
-| `walk` | function | `tools/test_gui_icon_cwd.py:213` | `def walk(g, tx, ty, fw, fh)` |
-| `main` | function | `tools/test_gui_menu.py:20` | `def main()` |
-| `Guest` | class | `tools/test_gui_wm.py:46` | `class Guest` |
-| `__init__` | method | `tools/test_gui_wm.py:47` | `def __init__(self)` |
-| `_qmp` | method | `tools/test_gui_wm.py:143` | `def _qmp(self, obj)` |
-| `_reader` | method | `tools/test_gui_wm.py:87` | `def _reader(self)` |
-| `_ser` | method | `tools/test_gui_wm.py:75` | `def _ser(self)` |
-| `btn` | method | `tools/test_gui_wm.py:170` | `def btn(self, down)` |
-| `dump` | method | `tools/test_gui_wm.py:176` | `def dump(self, name)` |
-| `key` | method | `tools/test_gui_wm.py:151` | `def key(self, qcode, down, up)` |
-| `main` | function | `tools/test_gui_wm.py:214` | `def main()` |
-| `meandiff` | function | `tools/test_gui_wm.py:204` | `def meandiff(a_path, b_path)` |
-| `note` | function | `tools/test_gui_wm.py:40` | `def note(ok, msg)` |
-| `qmp_cmd` | method | `tools/test_gui_wm.py:130` | `def qmp_cmd(self, obj)` |
-| `rel` | method | `tools/test_gui_wm.py:163` | `def rel(self, dx, dy)` |
-| `send` | method | `tools/test_gui_wm.py:115` | `def send(self, line, settle)` |
-| `snapshot` | method | `tools/test_gui_wm.py:103` | `def snapshot(self)` |
-| `stop` | method | `tools/test_gui_wm.py:183` | `def stop(self)` |
-| `wait_prompt` | method | `tools/test_gui_wm.py:107` | `def wait_prompt(self, timeout)` |
-| `main` | function | `tools/test_gui_zoom.py:22` | `def main()` |
-| `Handler` | class | `tools/test_http_server.py:21` | `class Handler(BaseHTTPRequestHandler)` |
-| `do_GET` | method | `tools/test_http_server.py:24` | `def do_GET(self)` |
-| `log_message` | method | `tools/test_http_server.py:114` | `def log_message(self, fmt)` |
-| `LispConfig` | class | `tools/test_lisp.py:28` | `class LispConfig` |
-| `LispTest` | class | `tools/test_lisp.py:37` | `class LispTest` |
-| `__init__` | method | `tools/test_lisp.py:40` | `def __init__(self, binary, suite)` |
-| `build_binary` | function | `tools/test_lisp.py:308` | `def build_binary(source, output)` |
-| `check` | method | `tools/test_lisp.py:47` | `def check(self, name, actual, expected)` |
-| `check_cli` | method | `tools/test_lisp.py:142` | `def check_cli(self)` |
-| `check_error` | method | `tools/test_lisp.py:70` | `def check_error(self, name, code, fragment)` |
-| `check_eval` | method | `tools/test_lisp.py:65` | `def check_eval(self, name, code, stdout)` |
-| `check_exit_code` | method | `tools/test_lisp.py:135` | `def check_exit_code(self)` |
-| `check_file_roundtrip` | method | `tools/test_lisp.py:121` | `def check_file_roundtrip(self)` |
-| `check_minigcc_subset` | method | `tools/test_lisp.py:177` | `def check_minigcc_subset(self)` |
-| `check_suite_language_only` | method | `tools/test_lisp.py:159` | `def check_suite_language_only(self)` |
-| `main` | function | `tools/test_lisp.py:321` | `def main()` |
-| `report` | method | `tools/test_lisp.py:300` | `def report(self)` |
-| `run_all` | method | `tools/test_lisp.py:76` | `def run_all(self)` |
-| `run_expr` | method | `tools/test_lisp.py:58` | `def run_expr(self, code)` |
-| `Config` | class | `tools/test_net_fixture.py:26` | `class Config` |
-| `echo_stream` | function | `tools/test_net_fixture.py:43` | `def echo_stream(conn)` |
-| `main` | function | `tools/test_net_fixture.py:64` | `def main()` |
-| `serve_tcp` | function | `tools/test_net_fixture.py:53` | `def serve_tcp(port)` |
-| `serve_udp` | function | `tools/test_net_fixture.py:34` | `def serve_udp(port)` |
-| `Config` | class | `tools/test_readme_shot.py:43` | `class Config` |
-| `check_frame` | function | `tools/test_readme_shot.py:84` | `def check_frame(img)` |
-| `count_pixels` | function | `tools/test_readme_shot.py:79` | `def count_pixels(img, box, predicate)` |
-| `crop_box` | function | `tools/test_readme_shot.py:66` | `def crop_box(size, fractions)` |
-| `main` | function | `tools/test_readme_shot.py:140` | `def main(argv)` |
-| `pixels` | function | `tools/test_readme_shot.py:73` | `def pixels(img)` |
-| `stage_scene` | function | `tools/test_readme_shot.py:131` | `def stage_scene(guest)` |
-| `write_atomic` | function | `tools/test_readme_shot.py:115` | `def write_atomic(img, path)` |
-| `fail_msg` | function | `tools/test_sb16.sh:45` | `` |
-| `Server` | class | `tools/tls_test.py:247` | `class Server(Thread)` |
-| `__init__` | method | `tools/tls_test.py:248` | `def __init__(self, cert, key, tls13_ok)` |
-| `c_bytes` | function | `tools/tls_test.py:189` | `def c_bytes(data, name)` |
-| `check` | function | `tools/tls_test.py:36` | `def check(cmd)` |
-| `der_bytes` | function | `tools/tls_test.py:160` | `def der_bytes(pem_path)` |
-| `ec_pub` | function | `tools/tls_test.py:178` | `def ec_pub(key_path)` |
-| `expect` | function | `tools/tls_test.py:312` | `def expect(bin_path, args, want_zero, marker)` |
-| `gen_certs` | function | `tools/tls_test.py:43` | `def gen_certs()` |
-| `gen_header` | function | `tools/tls_test.py:197` | `def gen_header(p)` |
-| `main` | function | `tools/tls_test.py:325` | `def main()` |
-| `rsa_params` | function | `tools/tls_test.py:168` | `def rsa_params(key_path)` |
-| `run` | function | `tools/tls_test.py:32` | `def run(cmd)` |
-| `run` | method | `tools/tls_test.py:254` | `def run(self)` |
-| `serve` | function | `tools/tls_test.py:286` | `def serve(cert, key)` |
-| `serve_openssl` | function | `tools/tls_test.py:294` | `def serve_openssl(cert, key, chain)` |
-| `server_cert` | function | `tools/tls_test.py:67` | `def server_cert(name, algo, curve, ca_name, ca_algo, curve_ca, extra, subj)` |
-| `GitError` | class | `tools/update_sources.py:232` | `class GitError(RuntimeError)` |
-| `GitResult` | class | `tools/update_sources.py:203` | `class GitResult` |
-| `Outcome` | class | `tools/update_sources.py:216` | `class Outcome` |
-| `Repo` | class | `tools/update_sources.py:96` | `class Repo` |
-| `abort_reconcile` | function | `tools/update_sources.py:351` | `def abort_reconcile(git, path, strategy)` |
-| `ahead_behind` | function | `tools/update_sources.py:325` | `def ahead_behind(git, path, branch)` |
-| `changed` | method | `tools/update_sources.py:228` | `def changed(self)` |
-| `conflicted_files` | function | `tools/update_sources.py:359` | `def conflicted_files(git, path)` |
-| `current_branch` | function | `tools/update_sources.py:271` | `def current_branch(git, path)` |
-| `deepen_upstream` | function | `tools/update_sources.py:306` | `def deepen_upstream(git, path, branch, commits)` |
-| `fast_forward` | function | `tools/update_sources.py:339` | `def fast_forward(git, path, target)` |
-| `fetch_upstream` | function | `tools/update_sources.py:294` | `def fetch_upstream(git, path, branch, shallow_depth)` |
-| `git_out` | function | `tools/update_sources.py:253` | `def git_out(git, cwd)` |
-| `handle_pinned` | function | `tools/update_sources.py:446` | `def handle_pinned(git, repo, path, dry_run, fetch_enabled)` |
-| `handle_repo` | function | `tools/update_sources.py:493` | `def handle_repo(git, repo, directory, dry_run, fetch_enabled, strategy)` |
-| `handle_tracked` | function | `tools/update_sources.py:375` | `def handle_tracked(git, repo, path, dry_run, fetch_enabled, strategy)` |
-| `head_sha` | function | `tools/update_sources.py:261` | `def head_sha(git, path)` |
-| `is_dirty` | function | `tools/update_sources.py:276` | `def is_dirty(git, path)` |
-| `is_shallow` | function | `tools/update_sources.py:281` | `def is_shallow(git, path)` |
-| `main` | function | `tools/update_sources.py:634` | `def main(argv)` |
-| `ok` | method | `tools/update_sources.py:211` | `def ok(self)` |
-| `parse_overrides` | function | `tools/update_sources.py:614` | `def parse_overrides(pairs)` |
-| `print_outcome` | function | `tools/update_sources.py:594` | `def print_outcome(outcome)` |
-| `print_status` | function | `tools/update_sources.py:572` | `def print_status(git, selected, directories)` |
-| `reconcile` | function | `tools/update_sources.py:344` | `def reconcile(git, path, target, strategy)` |
-| `resolve_path` | function | `tools/update_sources.py:286` | `def resolve_path(directory)` |
-| `rollback` | function | `tools/update_sources.py:535` | `def rollback(git, snapshot_path, directories)` |
-| `run_git` | function | `tools/update_sources.py:236` | `def run_git(git, cwd)` |
-| `select_repos` | function | `tools/update_sources.py:599` | `def select_repos(names)` |
-| `short_sha` | function | `tools/update_sources.py:266` | `def short_sha(sha)` |
-| `update_submodules` | function | `tools/update_sources.py:365` | `def update_submodules(git, path, submodules)` |
-| `upstream_target` | function | `tools/update_sources.py:316` | `def upstream_target(git, path, branch)` |
-| `write_snapshot` | function | `tools/update_sources.py:513` | `def write_snapshot(path, outcomes)` |
-| `die` | function | `tools/wl_scoped.sh:9` | `` |
-| `mut` | function | `tools/wl_scoped.sh:77` | `` |
-| `mutm` | function | `tools/wl_scoped.sh:84` | `` |
-| `say` | function | `tools/wl_scoped.sh:8` | `` |
-| `WmLayoutSync` | class | `tools/wm_layout_sync.py:46` | `class WmLayoutSync` |
-| `WmLayoutSyncConfig` | class | `tools/wm_layout_sync.py:17` | `class WmLayoutSyncConfig` |
-| `WmLayoutSyncResult` | class | `tools/wm_layout_sync.py:36` | `class WmLayoutSyncResult` |
-| `__init__` | method | `tools/wm_layout_sync.py:20` | `def __init__(self, root)` |
-| `__init__` | method | `tools/wm_layout_sync.py:39` | `def __init__(self, modes, symbols, checks)` |
-| `__init__` | method | `tools/wm_layout_sync.py:49` | `def __init__(self, config)` |
-| `_count_layout_checks` | method | `tools/wm_layout_sync.py:133` | `def _count_layout_checks(self, tests_text)` |
-| `_extract_modes` | method | `tools/wm_layout_sync.py:116` | `def _extract_modes(self, header_text)` |
-| `_extract_symbols` | method | `tools/wm_layout_sync.py:125` | `def _extract_symbols(self, header_text)` |
-| `_read_text` | method | `tools/wm_layout_sync.py:110` | `def _read_text(self, path)` |
-| `_require_modes` | method | `tools/wm_layout_sync.py:138` | `def _require_modes(self, modes)` |
-| `_require_symbols` | method | `tools/wm_layout_sync.py:144` | `def _require_symbols(self, symbols)` |
-| `discover` | method | `tools/wm_layout_sync.py:53` | `def discover(self)` |
-| `main` | function | `tools/wm_layout_sync.py:159` | `def main(argv)` |
-| `parse_args` | function | `tools/wm_layout_sync.py:151` | `def parse_args(argv)` |
-| `render` | method | `tools/wm_layout_sync.py:66` | `def render(self, result)` |
-| `synchronize` | method | `tools/wm_layout_sync.py:101` | `def synchronize(self, write)` |
-| `die` | function | `tools/wm_scoped.sh:9` | `` |
-| `say` | function | `tools/wm_scoped.sh:8` | `` |
-| `vma_alloc_node` | function | `vma.c:113` | `static vma_node_t *vma_alloc_node(void)` |
-| `vma_ctx_bind` | function | `vma.c:52` | `void vma_ctx_bind(vma_ctx_t *c)` |
-| `vma_ctx_init` | function | `vma.c:37` | `void vma_ctx_init(vma_ctx_t *c, vma_node_t *pool)` |
-| `vma_ctx_save` | function | `vma.c:64` | `void vma_ctx_save(vma_ctx_t *c)` |
-| `vma_delete_fixup` | function | `vma.c:264` | `static void vma_delete_fixup(vma_node_t **root, vma_node_t *x)` |
-| `vma_insert_fixup` | function | `vma.c:148` | `static void vma_insert_fixup(vma_node_t **root, vma_node_t *z)` |
-| `vma_node_in_tree` | function | `vma.c:215` | `static int vma_node_in_tree(vma_node_t *root, vma_node_t *n)` |
-| `vma_rotate_left` | function | `vma.c:124` | `static void vma_rotate_left(vma_node_t **root, vma_node_t *x)` |
-| `vma_rotate_right` | function | `vma.c:136` | `static void vma_rotate_right(vma_node_t **root, vma_node_t *x)` |
-| `vma_transplant` | function | `vma.c:252` | `static void vma_transplant(vma_node_t **root, vma_node_t *u, vma_node_t *v)` |
-| `vma_tree_delete` | function | `vma.c:319` | `int vma_tree_delete(vma_node_t **root, unsigned long base)` |
-| `vma_tree_find` | function | `vma.c:220` | `vma_node_t *vma_tree_find(vma_node_t *root, unsigned long base)` |
-| `vma_tree_find_containing` | function | `vma.c:238` | `vma_node_t *vma_tree_find_containing(vma_node_t *root, unsigned long va)` |
-| `vma_tree_init` | function | `vma.c:98` | `void vma_tree_init(void)` |
-| `vma_tree_insert` | function | `vma.c:187` | `vma_node_t *vma_tree_insert(vma_node_t **root, unsigned long base, unsigned long len)` |
-| `vma_tree_minimum` | function | `vma.c:259` | `static vma_node_t *vma_tree_minimum(vma_node_t *x)` |
-| `vma_view_load` | function | `vma.c:86` | `void vma_view_load(const vma_view_t *v)` |
-| `vma_view_save` | function | `vma.c:74` | `void vma_view_save(vma_view_t *v)` |
+| `test_nearest` | function | `tests/test_paint.c:287` | `static void test_nearest(void)` |
+| `test_path` | function | `tests/test_paint.c:273` | `static void test_path(void)` |
+| `test_plot` | function | `tests/test_paint.c:171` | `static void test_plot(void)` |
+| `test_png_codec` | function | `tests/test_paint.c:228` | `static void test_png_codec(void)` |
+| `test_png_layout` | function | `tests/test_paint.c:259` | `static void test_png_layout(void)` |
+| `CHECK` | macro | `tests/test_panic.c:16` | `#define CHECK(cond, msg)` |
+| `always_valid` | function | `tests/test_panic.c:23` | `static int always_valid(unsigned long addr)` |
+| `deny_valid` | function | `tests/test_panic.c:35` | `static int deny_valid(unsigned long addr)` |
+| `main` | function | `tests/test_panic.c:39` | `int main(void)` |
+| `never_valid` | function | `tests/test_panic.c:28` | `static int never_valid(unsigned long addr)` |
+| `CHECK` | macro | `tests/test_pcache.c:36` | `#define CHECK(cond, msg)` |
+| `kfree` | function | `tests/test_pcache.c:23` | `void kfree(void *ptr)` |
+| `kmalloc` | function | `tests/test_pcache.c:19` | `void *kmalloc(unsigned long size)` |
+| `kprintf` | function | `tests/test_pcache.c:27` | `int kprintf(const char *fmt, ...)` |
+| `main` | function | `tests/test_pcache.c:43` | `int main(void)` |
+| `CHECK` | macro | `tests/test_pci.c:26` | `#define CHECK(cond, msg)` |
+| `FAKE_BUSES` | macro | `tests/test_pci.c:33` | `#define FAKE_BUSES` |
+| `FAKE_REGS` | macro | `tests/test_pci.c:34` | `#define FAKE_REGS` |
+| `fake_inl` | function | `tests/test_pci.c:60` | `static unsigned fake_inl(unsigned short port)` |
+| `fake_outl` | function | `tests/test_pci.c:39` | `static void fake_outl(unsigned short port, unsigned val)` |
+| `main` | function | `tests/test_pci.c:79` | `int main(void)` |
+| `set_dev` | function | `tests/test_pci.c:73` | `static void set_dev(unsigned bus, unsigned dev, unsigned func,                     unsigned id, u...` |
+| `CHECK` | macro | `tests/test_pcm.c:21` | `#define CHECK(cond, msg)` |
+| `lcg_next` | function | `tests/test_pcm.c:104` | `static unsigned lcg_next(void)` |
+| `main` | function | `tests/test_pcm.c:144` | `int main(void)` |
+| `t_model` | function | `tests/test_pcm.c:109` | `static void t_model(void)` |
+| `t_overrun` | function | `tests/test_pcm.c:61` | `static void t_overrun(void)` |
+| `t_roundtrip` | function | `tests/test_pcm.c:28` | `static void t_roundtrip(void)` |
+| `t_underrun` | function | `tests/test_pcm.c:75` | `static void t_underrun(void)` |
+| `t_wrap` | function | `tests/test_pcm.c:44` | `static void t_wrap(void)` |
+| `t_zero_cap` | function | `tests/test_pcm.c:91` | `static void t_zero_cap(void)` |
+| `CHECK` | macro | `tests/test_percpu_rq.c:17` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_percpu_rq.c:24` | `int main(void)` |
+| `CHECK` | macro | `tests/test_perm.c:16` | `#define CHECK(cond, msg)` |
+| `GROUP` | macro | `tests/test_perm.c:24` | `#define GROUP` |
+| `OTHER` | macro | `tests/test_perm.c:25` | `#define OTHER` |
+| `OWNER` | macro | `tests/test_perm.c:23` | `#define OWNER` |
+| `main` | function | `tests/test_perm.c:80` | `int main(void)` |
+| `test_group` | function | `tests/test_perm.c:36` | `static void test_group(void)` |
+| `test_groups` | function | `tests/test_perm.c:66` | `static void test_groups(void)` |
+| `test_other` | function | `tests/test_perm.c:43` | `static void test_other(void)` |
+| `test_owner` | function | `tests/test_perm.c:27` | `static void test_owner(void)` |
+| `test_owner_precedence` | function | `tests/test_perm.c:51` | `static void test_owner_precedence(void)` |
+| `test_root` | function | `tests/test_perm.c:57` | `static void test_root(void)` |
+| `CHECK` | macro | `tests/test_pipe.c:16` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_pipe.c:23` | `int main(void)` |
+| `check` | function | `tests/test_ps2_keymap.c:19` | `static void check(int cond, const char *name)` |
+| `feed_seq` | function | `tests/test_ps2_keymap.c:29` | `static int feed_seq(ps2_state *s, const unsigned char *seq, int n, ps2_key *out)` |
+| `main` | function | `tests/test_ps2_keymap.c:293` | `int main(void)` |
+| `press` | function | `tests/test_ps2_keymap.c:36` | `static int press(ps2_state *s, unsigned char code, ps2_key *out)` |
+| `release` | function | `tests/test_ps2_keymap.c:41` | `static int release(ps2_state *s, unsigned char code, ps2_key *out)` |
+| `test_caps_lock` | function | `tests/test_ps2_keymap.c:69` | `static void test_caps_lock(void)` |
+| `test_chords_have_no_text` | function | `tests/test_ps2_keymap.c:128` | `static void test_chords_have_no_text(void)` |
+| `test_control_key_text` | function | `tests/test_ps2_keymap.c:111` | `static void test_control_key_text(void)` |
+| `test_extended_keys` | function | `tests/test_ps2_keymap.c:150` | `static void test_extended_keys(void)` |
+| `test_fail_closed` | function | `tests/test_ps2_keymap.c:280` | `static void test_fail_closed(void)` |
+| `test_function_keys` | function | `tests/test_ps2_keymap.c:202` | `static void test_function_keys(void)` |
+| `test_keypad_num_lock` | function | `tests/test_ps2_keymap.c:218` | `static void test_keypad_num_lock(void)` |
+| `test_letters_and_shift` | function | `tests/test_ps2_keymap.c:45` | `static void test_letters_and_shift(void)` |
+| `test_prefix_sequences` | function | `tests/test_ps2_keymap.c:263` | `static void test_prefix_sequences(void)` |
+| `test_punctuation` | function | `tests/test_ps2_keymap.c:90` | `static void test_punctuation(void)` |
+| `CHECK` | macro | `tests/test_randmix.c:16` | `#define CHECK(c, m)` |
+| `main` | function | `tests/test_randmix.c:24` | `int main(void)` |
+| `popcount64` | function | `tests/test_randmix.c:18` | `static int popcount64(unsigned long x)` |
+| `CHECK` | macro | `tests/test_rcu.c:30` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_rcu.c:37` | `int main(void)` |
+| `rcu_host_cpu` | function | `tests/test_rcu.c:19` | `cpu_t *rcu_host_cpu(void)` |
+| `test_cb` | function | `tests/test_rcu.c:23` | `static void test_cb(void *arg)` |
+| `CHECK` | macro | `tests/test_rtc.c:16` | `#define CHECK(c, m)` |
+| `main` | function | `tests/test_rtc.c:18` | `int main(void)` |
+| `CHECK` | macro | `tests/test_sanitize.c:41` | `#define CHECK(cond, msg)` |
+| `EFAULT` | macro | `tests/test_sanitize.c:13` | `#define EFAULT` |
+| `copy_probe` | function | `tests/test_sanitize.c:61` | `static long copy_probe(unsigned long uptr, long count, unsigned long elemsz)` |
+| `kmemcpy` | function | `tests/test_sanitize.c:32` | `void *kmemcpy(void *dst, const void *src, unsigned long n)` |
+| `main` | function | `tests/test_sanitize.c:67` | `int main(void)` |
+| `range_probe` | function | `tests/test_sanitize.c:48` | `static long range_probe(unsigned long p, long len)` |
+| `str_probe` | function | `tests/test_sanitize.c:54` | `static long str_probe(unsigned long p)` |
+| `user_range_ok` | function | `tests/test_sanitize.c:20` | `int user_range_ok(unsigned long p, unsigned long len)` |
+| `user_str_ok` | function | `tests/test_sanitize.c:26` | `int user_str_ok(unsigned long p, unsigned long maxlen)` |
+| `ARGS2_OFF` | macro | `tests/test_seccomp_bpf.c:30` | `#define ARGS2_OFF` |
+| `CHECK` | macro | `tests/test_seccomp_bpf.c:17` | `#define CHECK(cond, msg)` |
+| `JUMP` | macro | `tests/test_seccomp_bpf.c:22` | `#define JUMP(c, k, t, f)` |
+| `NR_MMAP` | macro | `tests/test_seccomp_bpf.c:27` | `#define NR_MMAP` |
+| `NR_MPROTECT` | macro | `tests/test_seccomp_bpf.c:28` | `#define NR_MPROTECT` |
+| `NR_OPEN` | macro | `tests/test_seccomp_bpf.c:26` | `#define NR_OPEN` |
+| `NR_READ` | macro | `tests/test_seccomp_bpf.c:24` | `#define NR_READ` |
+| `NR_WRITE` | macro | `tests/test_seccomp_bpf.c:25` | `#define NR_WRITE` |
+| `PROT_EXEC` | macro | `tests/test_seccomp_bpf.c:29` | `#define PROT_EXEC` |
+| `STMT` | macro | `tests/test_seccomp_bpf.c:21` | `#define STMT(c, k)` |
+| `data_for` | function | `tests/test_seccomp_bpf.c:34` | `static sbpf_data data_for(int nr, unsigned long long a2)` |
+| `main` | function | `tests/test_seccomp_bpf.c:210` | `int main(void)` |
+| `test_action_rank` | function | `tests/test_seccomp_bpf.c:199` | `static void test_action_rank(void)` |
+| `test_alu_and_jumps` | function | `tests/test_seccomp_bpf.c:150` | `static void test_alu_and_jumps(void)` |
+| `test_check_refusals` | function | `tests/test_seccomp_bpf.c:88` | `static void test_check_refusals(void)` |
+| `test_freedom_shape` | function | `tests/test_seccomp_bpf.c:43` | `static void test_freedom_shape(void)` |
+| `test_scratch_flow` | function | `tests/test_seccomp_bpf.c:130` | `static void test_scratch_flow(void)` |
+| `CHECK` | macro | `tests/test_select_map.c:18` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_select_map.c:169` | `int main(void)` |
+| `test_badfd` | function | `tests/test_select_map.c:160` | `static void test_badfd(void)` |
+| `test_bit_ops` | function | `tests/test_select_map.c:25` | `static void test_bit_ops(void)` |
+| `test_count_and_build` | function | `tests/test_select_map.c:50` | `static void test_count_and_build(void)` |
+| `test_result_classes` | function | `tests/test_select_map.c:90` | `static void test_result_classes(void)` |
+| `test_result_hup_read_only` | function | `tests/test_select_map.c:142` | `static void test_result_hup_read_only(void)` |
+| `test_result_only_requested` | function | `tests/test_select_map.c:123` | `static void test_result_only_requested(void)` |
+| `test_union_events` | function | `tests/test_select_map.c:72` | `static void test_union_events(void)` |
+| `CHECK` | macro | `tests/test_sign.c:20` | `#define CHECK(cond, msg)` |
+| `hexval` | function | `tests/test_sign.c:27` | `static unsigned hexval(char c)` |
+| `main` | function | `tests/test_sign.c:51` | `int main(void)` |
+| `unhex` | function | `tests/test_sign.c:33` | `static void unhex(unsigned char *out, const char *in, unsigned n)` |
+| `CHECK` | macro | `tests/test_signal.c:17` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_signal.c:48` | `int main(void)` |
+| `CHECK` | macro | `tests/test_sync.c:37` | `#define CHECK(cond, msg)` |
+| `fresh_all` | function | `tests/test_sync.c:52` | `static void fresh_all(void)` |
+| `fresh_proc` | function | `tests/test_sync.c:44` | `static void fresh_proc(int pid)` |
+| `main` | function | `tests/test_sync.c:63` | `int main(void)` |
+| `proc_get` | function | `tests/test_sync.c:24` | `proc_t *proc_get(int pid)` |
+| `schedule` | function | `tests/test_sync.c:30` | `void schedule(void)` |
+| `CHECK` | macro | `tests/test_theme.c:16` | `#define CHECK(cond, msg)` |
+| `X` | macro | `tests/test_theme.c:29` | `#define X(k, i)` |
+| `check_theme_file` | function | `tests/test_theme.c:78` | `static void check_theme_file(const char *path)` |
+| `cube_exact` | function | `tests/test_theme.c:74` | `static int cube_exact(long v)` |
+| `main` | function | `tests/test_theme.c:107` | `int main(void)` |
+| `t_name_ok` | function | `tests/test_theme.c:34` | `static int t_name_ok(const char *name)` |
+| `t_parse_line` | function | `tests/test_theme.c:46` | `static int t_parse_line(const char *line, int *idx, long v[3])` |
+| `tslot` | struct | `tests/test_theme.c:23` | `` |
+| `CHECK` | macro | `tests/test_tick.c:17` | `#define CHECK(cond, msg)` |
+| `dummy` | function | `tests/test_tick.c:47` | `static void dummy(void *ctx)` |
+| `main` | function | `tests/test_tick.c:52` | `int main(void)` |
+| `rec_a` | function | `tests/test_tick.c:24` | `static void rec_a(void *ctx)` |
+| `rec_b` | function | `tests/test_tick.c:31` | `static void rec_b(void *ctx)` |
+| `rec_d` | function | `tests/test_tick.c:38` | `static void rec_d(void *ctx)` |
+| `check` | function | `tests/test_tty.c:32` | `static void check(int cond, const char *what)` |
+| `check_ready` | function | `tests/test_tty.c:41` | `static void check_ready(tty_t *t, const char *want, const char *what)` |
+| `collect` | function | `tests/test_tty.c:17` | `static void collect(int c)` |
+| `collect_sig` | function | `tests/test_tty.c:25` | `static void collect_sig(int pgid, int sig)` |
+| `feed_str` | function | `tests/test_tty.c:49` | `static void feed_str(tty_t *t, const char *s)` |
+| `main` | function | `tests/test_tty.c:53` | `int main(void)` |
+| `CHECK` | macro | `tests/test_usbblk.c:36` | `#define CHECK(cond, msg)` |
+| `device_find` | function | `tests/test_usbblk.c:26` | `device_t *device_find(const char *name)` |
+| `device_register` | function | `tests/test_usbblk.c:20` | `int device_register(device_t *dev)` |
+| `main` | function | `tests/test_usbblk.c:43` | `int main(void)` |
+| `CHECK` | macro | `tests/test_usbhid.c:41` | `#define CHECK(cond, msg)` |
+| `check_usage` | function | `tests/test_usbhid.c:48` | `static void check_usage(unsigned usage, unsigned char want_sc, int want_e0,                      ...` |
+| `kbd_feed_scancode` | function | `tests/test_usbhid.c:22` | `int kbd_feed_scancode(unsigned char sc)` |
+| `kbd_q_push` | function | `tests/test_usbhid.c:30` | `void kbd_q_push(unsigned char c)` |
+| `main` | function | `tests/test_usbhid.c:59` | `int main(void)` |
+| `CHECK` | macro | `tests/test_vedit_build.c:33` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_vedit_build.c:345` | `int main(void)` |
+| `t_base_of` | function | `tests/test_vedit_build.c:51` | `static int t_base_of(const char *fname, char *dst, size_t cap)` |
+| `t_cmd` | function | `tests/test_vedit_build.c:299` | `static int t_cmd(const char *name)` |
+| `t_has_ext` | function | `tests/test_vedit_build.c:40` | `static int t_has_ext(const char *fname, const char *ext)` |
+| `t_join` | function | `tests/test_vedit_build.c:71` | `static int t_join(const char *dir, const char *base, const char *ext,                   char *dst...` |
+| `t_lang_of` | function | `tests/test_vedit_build.c:101` | `static int t_lang_of(const char *fname)` |
+| `t_link_fmt` | function | `tests/test_vedit_build.c:87` | `static int t_link_fmt(const char *s)` |
+| `t_magic` | function | `tests/test_vedit_build.c:268` | `static int t_magic(const char *text, const char *pat, int *mlen)` |
+| `t_matom` | function | `tests/test_vedit_build.c:188` | `static int t_matom(const char *pat, int c, int *atom_len)` |
+| `t_mclass` | function | `tests/test_vedit_build.c:166` | `static int t_mclass(int c, const char *cls)` |
+| `t_mhere` | function | `tests/test_vedit_build.c:211` | `static int t_mhere(const char *text, const char *pat, int *mlen)` |
+| `t_parse_key` | function | `tests/test_vedit_build.c:312` | `static int t_parse_key(const char *s)` |
+| `t_run_kind` | function | `tests/test_vedit_build.c:121` | `static int t_run_kind(const char *fname)` |
+| `t_str_case` | function | `tests/test_vedit_build.c:131` | `static void t_str_case(char *s, int mode)` |
+| `t_transpose` | function | `tests/test_vedit_build.c:157` | `static void t_transpose(char *s, int len, int pos)` |
+| `CHECK` | macro | `tests/test_vma.c:20` | `#define CHECK(cond, msg)` |
+| `black_height` | function | `tests/test_vma.c:27` | `static int black_height(const vma_node_t *n)` |
+| `count_nodes` | function | `tests/test_vma.c:75` | `static int count_nodes(const vma_node_t *root)` |
+| `main` | function | `tests/test_vma.c:231` | `int main(void)` |
+| `test_file_tags_and_containing` | function | `tests/test_vma.c:167` | `static void test_file_tags_and_containing(void)` |
+| `test_full_drain` | function | `tests/test_vma.c:153` | `static void test_full_drain(void)` |
+| `test_insert_find_delete` | function | `tests/test_vma.c:89` | `static void test_insert_find_delete(void)` |
+| `test_node_recycling` | function | `tests/test_vma.c:201` | `static void test_node_recycling(void)` |
+| `test_pool_exhaustion` | function | `tests/test_vma.c:136` | `static void test_pool_exhaustion(void)` |
+| `tree_valid` | function | `tests/test_vma.c:38` | `static int tree_valid(const vma_node_t *root)` |
+| `LIST_MAX` | macro | `tests/test_vma_bench.c:20` | `#define LIST_MAX` |
+| `bench` | function | `tests/test_vma_bench.c:34` | `static void bench(int n)` |
+| `l_find` | function | `tests/test_vma_bench.c:28` | `static int l_find(unsigned long b)` |
+| `l_insert` | function | `tests/test_vma_bench.c:23` | `static void l_insert(unsigned long b)` |
+| `main` | function | `tests/test_vma_bench.c:54` | `int main(void)` |
+| `now_us` | function | `tests/test_vma_bench.c:13` | `static long now_us(void)` |
+| `CHECK` | macro | `tests/test_wl.c:20` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_wl.c:27` | `int main(void)` |
+| `CHECK` | macro | `tests/test_wm.c:22` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_wm.c:29` | `int main(void)` |
+| `CHECK` | macro | `tests/test_xhci.c:23` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_xhci.c:30` | `int main(void)` |
+| `CHECK` | macro | `tls_test.c:62` | `#define CHECK(name, cond)` |
+| `bytes_eq` | function | `tls_test.c:80` | `static int bytes_eq(const unsigned char *a, const unsigned char *b, int n)` |
+| `hexdigit` | function | `tls_test.c:67` | `static int hexdigit(int c)` |
+| `http_over_tls` | function | `tls_test.c:265` | `static int http_over_tls(int port, const char *host)` |
+| `main` | function | `tls_test.c:349` | `int main(int argc, char **argv)` |
+| `scenario_bad_ca` | function | `tls_test.c:329` | `static int scenario_bad_ca(int port)` |
+| `scenario_bad_host` | function | `tls_test.c:319` | `static int scenario_bad_host(int port)` |
+| `scenario_expired` | function | `tls_test.c:339` | `static int scenario_expired(int port)` |
+| `scenario_good` | function | `tls_test.c:290` | `static int scenario_good(int port)` |
+| `scenario_wild_deep` | function | `tls_test.c:309` | `static int scenario_wild_deep(int port)` |
+| `scenario_wild_good` | function | `tls_test.c:295` | `static int scenario_wild_good(int port)` |
+| `scenario_wild_root` | function | `tls_test.c:299` | `static int scenario_wild_root(int port)` |
+| `tcp_connect` | function | `tls_test.c:249` | `static int tcp_connect(int port)` |
+| `test_gcm` | function | `tls_test.c:114` | `static void test_gcm(void)` |
+| `test_p256` | function | `tls_test.c:154` | `static void test_p256(void)` |
+| `test_rsa_ecdsa_vectors` | function | `tls_test.c:200` | `static void test_rsa_ecdsa_vectors(void)` |
+| `test_sha256` | function | `tls_test.c:88` | `static void test_sha256(void)` |
+| `test_sha384` | function | `tls_test.c:103` | `static void test_sha384(void)` |
+| `tls_test_close` | function | `tls_test.c:54` | `void tls_test_close(int fd)` |
+| `tls_test_recv` | function | `tls_test.c:36` | `int tls_test_recv(int fd, char *buf, int len)` |
+| `tls_test_recv_timeout` | function | `tls_test.c:41` | `int tls_test_recv_timeout(int fd, char *buf, int len, unsigned long ms)` |
+| `tls_test_send` | function | `tls_test.c:26` | `int tls_test_send(int fd, const char *buf, int len)` |
+| `unhex` | function | `tls_test.c:74` | `static void unhex(const char *hex, unsigned char *out, int n)` |
+| `main` | function | `tools/abi_stamp.c:14` | `int main(void)` |
+| `wait_for` | function | `tools/boot_run.sh:31` | `` |
+| `WlBoot` | class | `tools/boot_wl.py:67` | `class WlBoot` |
+| `WlBootConfig` | class | `tools/boot_wl.py:40` | `class WlBootConfig` |
+| `__init__` | method | `tools/boot_wl.py:68` | `def __init__(self, cfg)` |
+| `boot` | method | `tools/boot_wl.py:91` | `def boot(self)` |
+| `close` | method | `tools/boot_wl.py:80` | `def close(self)` |
+| `fail` | method | `tools/boot_wl.py:75` | `def fail(self, msg)` |
+| `headless` | method | `tools/boot_wl.py:182` | `def headless(self)` |
+| `main` | function | `tools/boot_wl.py:226` | `def main()` |
+| `proxy` | method | `tools/boot_wl.py:195` | `def proxy(self)` |
+| `qmp` | method | `tools/boot_wl.py:165` | `def qmp(self, obj)` |
+| `send` | method | `tools/boot_wl.py:135` | `def send(self, line)` |
+| `send_wait` | method | `tools/boot_wl.py:142` | `def send_wait(self, line, timeout)` |
+| `setup` | method | `tools/boot_wl.py:154` | `def setup(self)` |
+| `snapshot` | method | `tools/boot_wl.py:107` | `def snapshot(self, timeout)` |
+| `wait_prompt` | method | `tools/boot_wl.py:124` | `def wait_prompt(self)` |
+| `main` | function | `tools/check_abi_numbers.py:177` | `def main()` |
+| `normalize` | function | `tools/check_abi_numbers.py:142` | `def normalize(minios_name)` |
+| `parse_abi` | function | `tools/check_abi_numbers.py:146` | `def parse_abi(path)` |
+| `parse_dispatch` | function | `tools/check_abi_numbers.py:164` | `def parse_dispatch(path)` |
+| `parse_ld_stubs` | function | `tools/check_abi_numbers.py:157` | `def parse_ld_stubs(path)` |
+| `load_parser` | function | `tools/check_addons.py:22` | `def load_parser()` |
+| `main` | function | `tools/check_addons.py:31` | `def main()` |
+| `compute_cohesion` | function | `tools/check_cohesion.py:31` | `def compute_cohesion(community_nodes, community_edges)` |
+| `extract_communities` | function | `tools/check_cohesion.py:42` | `def extract_communities(cpg)` |
+| `load_cpg` | function | `tools/check_cohesion.py:23` | `def load_cpg(path)` |
+| `main` | function | `tools/check_cohesion.py:58` | `def main()` |
+| `count_symbols` | function | `tools/check_complexity.py:24` | `def count_symbols(filepath)` |
+| `load_approval` | function | `tools/check_complexity.py:46` | `def load_approval(policy_path)` |
+| `main` | function | `tools/check_complexity.py:61` | `def main()` |
+| `Config` | class | `tools/check_fork_stubs.py:18` | `class Config` |
+| `check_stubs` | function | `tools/check_fork_stubs.py:37` | `def check_stubs(text, cfg)` |
+| `handler_body` | function | `tools/check_fork_stubs.py:27` | `def handler_body(text, name)` |
+| `main` | function | `tools/check_fork_stubs.py:52` | `def main()` |
+| `main` | function | `tools/check_kb_sync.py:43` | `def main()` |
+| `regenerate_kb` | function | `tools/check_kb_sync.py:24` | `def regenerate_kb()` |
+| `Config` | class | `tools/check_mutant_anchors.py:17` | `class Config` |
+| `anchor_matches` | function | `tools/check_mutant_anchors.py:84` | `def anchor_matches(repo, target, expr)` |
+| `bash_unquote` | function | `tools/check_mutant_anchors.py:26` | `def bash_unquote(expr)` |
+| `main` | function | `tools/check_mutant_anchors.py:105` | `def main()` |
+| `parse_mutations` | function | `tools/check_mutant_anchors.py:58` | `def parse_mutations(text)` |
+| `unescaped_quote` | function | `tools/check_mutant_anchors.py:41` | `def unescaped_quote(expr)` |
+| `Config` | class | `tools/check_provenance.py:22` | `class Config` |
+| `check_entry` | function | `tools/check_provenance.py:49` | `def check_entry(path, entry, allowed, cfg)` |
+| `check_manifest` | function | `tools/check_provenance.py:63` | `def check_manifest(manifest, cfg)` |
+| `expand_scan` | function | `tools/check_provenance.py:41` | `def expand_scan(patterns)` |
+| `load_manifest` | function | `tools/check_provenance.py:35` | `def load_manifest(cfg)` |
+| `main` | function | `tools/check_provenance.py:86` | `def main()` |
+| `Config` | class | `tools/check_spin_discipline.py:23` | `class Config` |
+| `check_file` | function | `tools/check_spin_discipline.py:64` | `def check_file(path)` |
+| `iter_functions` | function | `tools/check_spin_discipline.py:38` | `def iter_functions(path)` |
+| `main` | function | `tools/check_spin_discipline.py:99` | `def main(argv)` |
+| `bfs_min_hops` | function | `tools/check_surprising.py:56` | `def bfs_min_hops(nodes, edges, source, target_community, max_hops)` |
+| `build_graph` | function | `tools/check_surprising.py:33` | `def build_graph(cpg)` |
+| `find_surprising_connections` | function | `tools/check_surprising.py:87` | `def find_surprising_connections(nodes, edges, min_hops)` |
+| `load_cpg` | function | `tools/check_surprising.py:25` | `def load_cpg(path)` |
+| `main` | function | `tools/check_surprising.py:118` | `def main()` |
+| `Config` | class | `tools/check_syscall_sanitize.py:18` | `class Config` |
+| `audit_body` | function | `tools/check_syscall_sanitize.py:163` | `def audit_body(name, body)` |
+| `audit_file` | function | `tools/check_syscall_sanitize.py:218` | `def audit_file(path)` |
+| `checked_names` | function | `tools/check_syscall_sanitize.py:113` | `def checked_names(body)` |
+| `delegated_only` | function | `tools/check_syscall_sanitize.py:123` | `def delegated_only(body, alias)` |
+| `main` | function | `tools/check_syscall_sanitize.py:229` | `def main()` |
+| `split_functions` | function | `tools/check_syscall_sanitize.py:70` | `def split_functions(lines)` |
+| `split_top_args` | function | `tools/check_syscall_sanitize.py:144` | `def split_top_args(argtext)` |
+| `ClipBridgeConfig` | class | `tools/clip_bridge.py:30` | `class ClipBridgeConfig` |
+| `build_plan` | function | `tools/clip_bridge.py:59` | `def build_plan(text, dst, cfg)` |
+| `main` | function | `tools/clip_bridge.py:84` | `def main(argv)` |
+| `printable_line` | function | `tools/clip_bridge.py:52` | `def printable_line(line, cfg)` |
+| `valid_dst` | function | `tools/clip_bridge.py:41` | `def valid_dst(name, cfg)` |
+| `DoomPwadConfig` | class | `tools/doom_pwad.py:52` | `class DoomPwadConfig` |
+| `PwadError` | class | `tools/doom_pwad.py:161` | `class PwadError(Exception)` |
+| `build_lumps` | function | `tools/doom_pwad.py:516` | `def build_lumps(rows)` |
+| `build_pwad` | function | `tools/doom_pwad.py:597` | `def build_pwad(rows)` |
+| `cell_class` | function | `tools/doom_pwad.py:279` | `def cell_class(cell)` |
+| `cell_corners` | function | `tools/doom_pwad.py:269` | `def cell_corners(row, col)` |
+| `check_multiple` | function | `tools/doom_pwad.py:655` | `def check_multiple(name, fmt)` |
+| `check_pwad` | function | `tools/doom_pwad.py:639` | `def check_pwad(data)` |
+| `cmd_build` | function | `tools/doom_pwad.py:816` | `def cmd_build(grid_path, out_path)` |
+| `cmd_check` | function | `tools/doom_pwad.py:826` | `def cmd_check(path)` |
+| `compile_geometry` | function | `tools/doom_pwad.py:371` | `def compile_geometry(rows, exit_pos, wall_side)` |
+| `compile_things` | function | `tools/doom_pwad.py:485` | `def compile_things(rows)` |
+| `flood_reachable` | function | `tools/doom_pwad.py:210` | `def flood_reachable(rows)` |
+| `grid_extents` | function | `tools/doom_pwad.py:195` | `def grid_extents(rows)` |
+| `is_wall` | function | `tools/doom_pwad.py:203` | `def is_wall(rows, row, col)` |
+| `label_regions` | function | `tools/doom_pwad.py:291` | `def label_regions(rows)` |
+| `main` | function | `tools/doom_pwad.py:834` | `def main(argv)` |
+| `pad_tex` | function | `tools/doom_pwad.py:165` | `def pad_tex(raw)` |
+| `parse_grid` | function | `tools/doom_pwad.py:172` | `def parse_grid(text)` |
+| `payload` | function | `tools/doom_pwad.py:650` | `def payload(name)` |
+| `read_pwad` | function | `tools/doom_pwad.py:616` | `def read_pwad(data)` |
+| `region_sector` | function | `tools/doom_pwad.py:326` | `def region_sector(region, door_tag)` |
+| `seg_angle` | function | `tools/doom_pwad.py:506` | `def seg_angle(dx, dy)` |
+| `validate_grid` | function | `tools/doom_pwad.py:240` | `def validate_grid(rows)` |
+| `vertex` | function | `tools/doom_pwad.py:386` | `def vertex(x, y)` |
+| `main` | function | `tools/gdb_repro.py:27` | `def main()` |
+| `quit_doom` | function | `tools/gdb_repro.py:70` | `def quit_doom()` |
+| `rs` | function | `tools/gdb_repro.py:23` | `def rs(m, t)` |
+| `send` | function | `tools/gdb_repro.py:65` | `def send(line)` |
+| `AvatarConfig` | class | `tools/gen_avatar.py:38` | `class AvatarConfig` |
+| `AvatarPainter` | class | `tools/gen_avatar.py:61` | `class AvatarPainter` |
+| `__init__` | method | `tools/gen_avatar.py:64` | `def __init__(self, cfg)` |
+| `_box` | method | `tools/gen_avatar.py:73` | `def _box(self, cx, cy, rx, ry)` |
+| `_gradient` | method | `tools/gen_avatar.py:77` | `def _gradient(self, top, bottom, y0, y1, box_fn)` |
+| `_pt` | method | `tools/gen_avatar.py:70` | `def _pt(self, p)` |
+| `background` | method | `tools/gen_avatar.py:83` | `def background(self)` |
+| `bangs` | method | `tools/gen_avatar.py:134` | `def bangs(self)` |
+| `eye` | method | `tools/gen_avatar.py:103` | `def eye(self, cx, cy)` |
+| `eyes` | method | `tools/gen_avatar.py:123` | `def eyes(self)` |
+| `face` | method | `tools/gen_avatar.py:96` | `def face(self)` |
+| `hair_back` | method | `tools/gen_avatar.py:86` | `def hair_back(self)` |
+| `load_portrait` | function | `tools/gen_avatar.py:169` | `def load_portrait(path, crop)` |
+| `main` | function | `tools/gen_avatar.py:225` | `def main(argv)` |
+| `nose_mouth` | method | `tools/gen_avatar.py:127` | `def nose_mouth(self)` |
+| `parse_crop` | function | `tools/gen_avatar.py:180` | `def parse_crop(text)` |
+| `render` | method | `tools/gen_avatar.py:157` | `def render(self)` |
+| `ribbon` | method | `tools/gen_avatar.py:149` | `def ribbon(self)` |
+| `write_header` | function | `tools/gen_avatar.py:191` | `def write_header(image, path)` |
+| `fit_wallpaper` | function | `tools/gen_desktop_pngs.py:81` | `def fit_wallpaper(im)` |
+| `main` | function | `tools/gen_desktop_pngs.py:99` | `def main()` |
+| `scaled` | function | `tools/gen_desktop_pngs.py:75` | `def scaled(im, scale)` |
+| `write_atomic` | function | `tools/gen_desktop_pngs.py:93` | `def write_atomic(img, path)` |
+| `main` | function | `tools/gen_icons.py:214` | `def main()` |
+| `make_chunk` | function | `tools/gen_icons.py:209` | `def make_chunk(chunk_type, data)` |
+| `make_png` | function | `tools/gen_icons.py:179` | `def make_png(pixels, palette, width, height)` |
+| `main` | function | `tools/gen_zip_fixtures.py:42` | `def main()` |
+| `write_zip` | function | `tools/gen_zip_fixtures.py:28` | `def write_zip(path, entries)` |
+| `SurveyConfig` | class | `tools/kernel_feature_survey.py:18` | `class SurveyConfig` |
+| `count_params` | function | `tools/kernel_feature_survey.py:59` | `def count_params(params)` |
+| `find_asm_constraints` | function | `tools/kernel_feature_survey.py:49` | `def find_asm_constraints(path, text)` |
+| `find_fnptr_hits` | function | `tools/kernel_feature_survey.py:43` | `def find_fnptr_hits(path, text)` |
+| `iter_sources` | function | `tools/kernel_feature_survey.py:34` | `def iter_sources(root)` |
+| `main` | function | `tools/kernel_feature_survey.py:122` | `def main(argv)` |
+| `render_text` | function | `tools/kernel_feature_survey.py:103` | `def render_text(findings)` |
+| `survey` | function | `tools/kernel_feature_survey.py:67` | `def survey(root)` |
+| `die` | function | `tools/lisp_scoped.sh:9` | `` |
+| `lisp_mut` | function | `tools/lisp_scoped.sh:41` | `` |
+| `mut_usage` | function | `tools/lisp_scoped.sh:63` | `` |
+| `mutant` | function | `tools/lisp_scoped.sh:20` | `` |
+| `say` | function | `tools/lisp_scoped.sh:8` | `` |
+| `usage` | function | `tools/make_usb.sh:40` | `` |
+| `wizard` | function | `tools/make_usb.sh:56` | `` |
+| `FS` | class | `tools/minifs_dump.py:25` | `class FS` |
+| `__init__` | method | `tools/minifs_dump.py:26` | `def __init__(self, fn)` |
+| `_sb` | method | `tools/minifs_dump.py:30` | `def _sb(self)` |
+| `blk` | method | `tools/minifs_dump.py:29` | `def blk(self, n)` |
+| `inode` | method | `tools/minifs_dump.py:38` | `def inode(self, i)` |
+| `ls` | method | `tools/minifs_dump.py:87` | `def ls(self, ino, prefix)` |
+| `main` | function | `tools/minifs_dump.py:106` | `def main()` |
+| `mode_str` | function | `tools/minifs_dump.py:16` | `def mode_str(m)` |
+| `read` | method | `tools/minifs_dump.py:48` | `def read(self, ino)` |
+| `resolve` | method | `tools/minifs_dump.py:68` | `def resolve(self, path)` |
+| `u16` | function | `tools/minifs_dump.py:13` | `def u16(d, o)` |
+| `u32` | function | `tools/minifs_dump.py:14` | `def u32(d, o)` |
+| `FSCK` | class | `tools/minifs_fsck.py:23` | `class FSCK` |
+| `__init__` | method | `tools/minifs_fsck.py:24` | `def __init__(self, fn)` |
+| `_find_base` | method | `tools/minifs_fsck.py:31` | `def _find_base(self)` |
+| `_sb` | method | `tools/minifs_fsck.py:52` | `def _sb(self)` |
+| `bitmap_free` | method | `tools/minifs_fsck.py:137` | `def bitmap_free(self, start, count)` |
+| `blk` | method | `tools/minifs_fsck.py:49` | `def blk(self, n)` |
+| `check_counters` | method | `tools/minifs_fsck.py:146` | `def check_counters(self)` |
+| `crc32` | function | `tools/minifs_fsck.py:15` | `def crc32(data)` |
+| `err` | method | `tools/minifs_fsck.py:86` | `def err(self, msg)` |
+| `inode` | method | `tools/minifs_fsck.py:58` | `def inode(self, i)` |
+| `inode_crc_ok` | method | `tools/minifs_fsck.py:65` | `def inode_crc_ok(self, i)` |
+| `main` | function | `tools/minifs_fsck.py:173` | `def main()` |
+| `mark_block` | method | `tools/minifs_fsck.py:88` | `def mark_block(self, n)` |
+| `read` | method | `tools/minifs_fsck.py:71` | `def read(self, ino)` |
+| `run` | method | `tools/minifs_fsck.py:161` | `def run(self)` |
+| `scan_dir` | method | `tools/minifs_fsck.py:105` | `def scan_dir(self, ino)` |
+| `scan_inode` | method | `tools/minifs_fsck.py:93` | `def scan_inode(self, i)` |
+| `u16` | function | `tools/minifs_fsck.py:13` | `def u16(d, o)` |
+| `u32` | function | `tools/minifs_fsck.py:14` | `def u32(d, o)` |
+| `FS` | class | `tools/minifs_saves.py:85` | `class FS` |
+| `Image` | class | `tools/minifs_saves.py:61` | `class Image` |
+| `__init__` | method | `tools/minifs_saves.py:64` | `def __init__(self, fn, base)` |
+| `__init__` | method | `tools/minifs_saves.py:86` | `def __init__(self, img)` |
+| `blk` | method | `tools/minifs_saves.py:75` | `def blk(self, n)` |
+| `close` | method | `tools/minifs_saves.py:72` | `def close(self)` |
+| `cmd_backup` | function | `tools/minifs_saves.py:271` | `def cmd_backup(img_path, stage)` |
+| `find_partition_base` | function | `tools/minifs_saves.py:233` | `def find_partition_base(fn)` |
+| `inode` | method | `tools/minifs_saves.py:95` | `def inode(self, i)` |
+| `is_dir` | method | `tools/minifs_saves.py:110` | `def is_dir(self, st)` |
+| `listdir` | method | `tools/minifs_saves.py:146` | `def listdir(self, ino)` |
+| `main` | function | `tools/minifs_saves.py:343` | `def main(argv)` |
+| `read_file` | method | `tools/minifs_saves.py:113` | `def read_file(self, ino)` |
+| `read_file_dir` | method | `tools/minifs_saves.py:165` | `def read_file_dir(self, ino)` |
+| `read_file_raw` | method | `tools/minifs_saves.py:173` | `def read_file_raw(self, st)` |
+| `resolve` | method | `tools/minifs_saves.py:197` | `def resolve(self, path)` |
+| `strict_name` | function | `tools/minifs_saves.py:224` | `def strict_name(nm)` |
+| `u16` | function | `tools/minifs_saves.py:53` | `def u16(d, o)` |
+| `u32` | function | `tools/minifs_saves.py:57` | `def u32(d, o)` |
+| `valid_name` | function | `tools/minifs_saves.py:216` | `def valid_name(nm)` |
+| `walk` | function | `tools/minifs_saves.py:293` | `def walk(dir_ino, rel)` |
+| `Client` | class | `tools/minios_cli.py:38` | `class Client` |
+| `__init__` | method | `tools/minios_cli.py:39` | `def __init__(self)` |
+| `close` | method | `tools/minios_cli.py:87` | `def close(self)` |
+| `main` | function | `tools/minios_cli.py:100` | `def main()` |
+| `request` | method | `tools/minios_cli.py:56` | `def request(self, method, params)` |
+| `tool` | method | `tools/minios_cli.py:77` | `def tool(self, name, params)` |
+| `QMP` | class | `tools/minios_gui.py:66` | `class QMP` |
+| `__init__` | method | `tools/minios_gui.py:67` | `def __init__(self, path)` |
+| `_recv` | method | `tools/minios_gui.py:83` | `def _recv(self)` |
+| `cmd` | method | `tools/minios_gui.py:79` | `def cmd(self, obj)` |
+| `key` | method | `tools/minios_gui.py:108` | `def key(self, qcode, up)` |
+| `main` | function | `tools/minios_gui.py:118` | `def main()` |
+| `mouse` | method | `tools/minios_gui.py:98` | `def mouse(self, dx, dy, click)` |
+| `read_serial` | function | `tools/minios_gui.py:50` | `def read_serial(master, timeout)` |
+| `screendump` | method | `tools/minios_gui.py:114` | `def screendump(self, path)` |
+| `FrameDiff` | class | `tools/minios_hyper.py:339` | `class FrameDiff` |
+| `GdbChannel` | class | `tools/minios_hyper.py:152` | `class GdbChannel` |
+| `Guest` | class | `tools/minios_hyper.py:211` | `class Guest` |
+| `HyperChecks` | class | `tools/minios_hyper.py:409` | `class HyperChecks` |
+| `HyperConfig` | class | `tools/minios_hyper.py:50` | `class HyperConfig` |
+| `QmpChannel` | class | `tools/minios_hyper.py:96` | `class QmpChannel` |
+| `RspCodec` | class | `tools/minios_hyper.py:73` | `class RspCodec` |
+| `__init__` | method | `tools/minios_hyper.py:99` | `def __init__(self, path)` |
+| `__init__` | method | `tools/minios_hyper.py:155` | `def __init__(self, port)` |
+| `__init__` | method | `tools/minios_hyper.py:214` | `def __init__(self, with_gdb)` |
+| `__init__` | method | `tools/minios_hyper.py:412` | `def __init__(self, guest)` |
+| `_cmd` | method | `tools/minios_hyper.py:168` | `def _cmd(self, payload)` |
+| `_drain` | method | `tools/minios_hyper.py:162` | `def _drain(self)` |
+| `_last_frames` | method | `tools/minios_hyper.py:476` | `def _last_frames(self)` |
+| `_reader` | method | `tools/minios_hyper.py:260` | `def _reader(self)` |
+| `_roundtrip` | method | `tools/minios_hyper.py:109` | `def _roundtrip(self, obj)` |
+| `_ser` | method | `tools/minios_hyper.py:248` | `def _ser(self)` |
+| `check` | function | `tools/minios_hyper.py:495` | `def check(ok, msg)` |
+| `close` | method | `tools/minios_hyper.py:145` | `def close(self)` |
+| `close` | method | `tools/minios_hyper.py:204` | `def close(self)` |
+| `cont` | method | `tools/minios_hyper.py:201` | `def cont(self)` |
+| `count_cursors` | method | `tools/minios_hyper.py:394` | `def count_cursors(shot_path)` |
+| `cursor_positions` | method | `tools/minios_hyper.py:356` | `def cursor_positions(shot_path)` |
+| `decode` | method | `tools/minios_hyper.py:85` | `def decode(frame)` |
+| `dump` | method | `tools/minios_hyper.py:308` | `def dump(self, name)` |
+| `encode` | method | `tools/minios_hyper.py:77` | `def encode(payload)` |
+| `gdb_chan` | method | `tools/minios_hyper.py:303` | `def gdb_chan(self)` |
+| `gfx_frames` | method | `tools/minios_hyper.py:439` | `def gfx_frames(self)` |
+| `halt` | method | `tools/minios_hyper.py:195` | `def halt(self)` |
+| `key` | method | `tools/minios_hyper.py:132` | `def key(self, qcode)` |
+| `main` | function | `tools/minios_hyper.py:591` | `def main(argv)` |
+| `mean_diff` | method | `tools/minios_hyper.py:343` | `def mean_diff(a_path, b_path)` |
+| `moved_cursors` | method | `tools/minios_hyper.py:399` | `def moved_cursors(before_path, after_path)` |
+| `pixel_oob` | method | `tools/minios_hyper.py:452` | `def pixel_oob(self)` |
+| `qmp_chan` | method | `tools/minios_hyper.py:298` | `def qmp_chan(self)` |
+| `raw` | method | `tools/minios_hyper.py:117` | `def raw(self, obj)` |
+| `read_mem` | method | `tools/minios_hyper.py:185` | `def read_mem(self, addr, length)` |
+| `regs` | method | `tools/minios_hyper.py:181` | `def regs(self)` |
+| `rel` | method | `tools/minios_hyper.py:126` | `def rel(self, dx, dy)` |
+| `repl` | function | `tools/minios_hyper.py:561` | `def repl(guest)` |
+| `run_boot` | function | `tools/minios_hyper.py:523` | `def run_boot(checks, extra_shell, interactive)` |
+| `run_selftest` | function | `tools/minios_hyper.py:491` | `def run_selftest()` |
+| `screendump` | method | `tools/minios_hyper.py:121` | `def screendump(self, path)` |
+| `send` | method | `tools/minios_hyper.py:288` | `def send(self, line, settle)` |
+| `snapshot` | method | `tools/minios_hyper.py:276` | `def snapshot(self)` |
+| `status` | method | `tools/minios_hyper.py:141` | `def status(self)` |
+| `stop` | method | `tools/minios_hyper.py:314` | `def stop(self)` |
+| `sys_trace` | method | `tools/minios_hyper.py:465` | `def sys_trace(self)` |
+| `vga_cursor` | method | `tools/minios_hyper.py:427` | `def vga_cursor(self)` |
+| `vga_idle` | method | `tools/minios_hyper.py:415` | `def vga_idle(self)` |
+| `wait_for` | method | `tools/minios_hyper.py:280` | `def wait_for(self, marker, timeout)` |
+| `build_zip` | function | `tools/mkcpyzip.py:22` | `def build_zip(lib_dir, out_zip, skip)` |
+| `main` | function | `tools/mkcpyzip.py:41` | `def main()` |
+| `MiniFS` | class | `tools/mkfs.minifs.py:56` | `class MiniFS` |
+| `__init__` | method | `tools/mkfs.minifs.py:57` | `def __init__(self, total_blocks)` |
+| `add_dir_entry` | method | `tools/mkfs.minifs.py:154` | `def add_dir_entry(self, dir_ino, name, child_ino, ftype)` |
+| `alloc_block` | method | `tools/mkfs.minifs.py:94` | `def alloc_block(self)` |
+| `alloc_inode` | method | `tools/mkfs.minifs.py:88` | `def alloc_inode(self)` |
+| `claim_name` | method | `tools/mkfs.minifs.py:192` | `def claim_name(self, parent_ino, name, is_dir)` |
+| `count_free` | function | `tools/mkfs.minifs.py:50` | `def count_free(bitmap, count)` |
+| `crc16` | function | `tools/mkfs.minifs.py:34` | `def crc16(data)` |
+| `crc32` | function | `tools/mkfs.minifs.py:42` | `def crc32(data)` |
+| `create_inode` | method | `tools/mkfs.minifs.py:113` | `def create_inode(self, mode, links)` |
+| `create_root` | method | `tools/mkfs.minifs.py:100` | `def create_root(self)` |
+| `div_round_up` | function | `tools/mkfs.minifs.py:31` | `def div_round_up(n, d)` |
+| `file_mode` | function | `tools/mkfs.minifs.py:280` | `def file_mode(data)` |
+| `inode_set_block` | method | `tools/mkfs.minifs.py:124` | `def inode_set_block(self, ino, logblk, phys)` |
+| `inode_set_size` | method | `tools/mkfs.minifs.py:120` | `def inode_set_size(self, ino, size)` |
+| `main` | function | `tools/mkfs.minifs.py:289` | `def main()` |
+| `mark_blocks_used` | method | `tools/mkfs.minifs.py:84` | `def mark_blocks_used(self, start, count)` |
+| `mark_inodes_used` | method | `tools/mkfs.minifs.py:80` | `def mark_inodes_used(self, start, count)` |
+| `pack_tree` | function | `tools/mkfs.minifs.py:319` | `def pack_tree(parent_ino, path, rel)` |
+| `roundup4` | function | `tools/mkfs.minifs.py:28` | `def roundup4(v)` |
+| `seal_inode` | method | `tools/mkfs.minifs.py:108` | `def seal_inode(self, ino)` |
+| `serialize` | method | `tools/mkfs.minifs.py:236` | `def serialize(self)` |
+| `write_dir` | method | `tools/mkfs.minifs.py:224` | `def write_dir(self, parent_ino, name)` |
 
+Next: [SYMBOLS_p29.md](SYMBOLS_p29.md)

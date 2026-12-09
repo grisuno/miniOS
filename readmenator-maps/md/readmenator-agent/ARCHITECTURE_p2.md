@@ -2,6 +2,27 @@
 Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 
 ## Internal Dependencies (continued)
+- `progs/doomgeneric/d_player.h` -> `progs/doomgeneric/p_mobj.h`
+- `progs/doomgeneric/d_player.h` -> `progs/doomgeneric/p_pspr.h`
+- `progs/doomgeneric/d_textur.h` -> `progs/doomgeneric/doomtype.h`
+- `progs/doomgeneric/d_ticcmd.h` -> `progs/doomgeneric/doomtype.h`
+- `progs/doomgeneric/deh_main.h` -> `progs/doomgeneric/deh_str.h`
+- `progs/doomgeneric/deh_main.h` -> `progs/doomgeneric/doomfeatures.h`
+- `progs/doomgeneric/deh_main.h` -> `progs/doomgeneric/doomtype.h`
+- `progs/doomgeneric/deh_main.h` -> `progs/doomgeneric/sha1.h`
+- `progs/doomgeneric/deh_misc.h` -> `progs/doomgeneric/doomfeatures.h`
+- `progs/doomgeneric/deh_str.h` -> `progs/doomgeneric/doomfeatures.h`
+- `progs/doomgeneric/doomdata.h` -> `progs/doomgeneric/doomdef.h`
+- `progs/doomgeneric/doomdata.h` -> `progs/doomgeneric/doomtype.h`
+- `progs/doomgeneric/doomdef.c` -> `progs/doomgeneric/doomdef.h`
+- `progs/doomgeneric/doomdef.h` -> `kernel/string.c`
+- `progs/doomgeneric/doomdef.h` -> `progs/doomgeneric/d_mode.h`
+- `progs/doomgeneric/doomdef.h` -> `progs/doomgeneric/doomtype.h`
+- `progs/doomgeneric/doomdef.h` -> `progs/doomgeneric/i_timer.h`
+- `progs/doomgeneric/doomgeneric.c` -> `progs/doomgeneric/doomgeneric.h`
+- `progs/doomgeneric/doomgeneric_minios.c` -> `kernel/string.c`
+- `progs/doomgeneric/doomgeneric_minios.c` -> `progs/doomgeneric/doomgeneric.h`
+- `progs/doomgeneric/doomgeneric_minios.c` -> `progs/doomgeneric/doomkeys.h`
 - `progs/doomgeneric/doomgeneric_minios.c` -> `progs/doomgeneric/s_sound.h`
 - `progs/doomgeneric/doomgeneric_minios.c` -> `progs/minios_abi.h`
 - `progs/doomgeneric/doomgeneric_sdl.c` -> `progs/doomgeneric/doomgeneric.h`
@@ -475,26 +496,5 @@ Previous: [ARCHITECTURE.md](ARCHITECTURE.md)
 - `progs/doomgeneric/r_data.c` -> `progs/doomgeneric/m_misc.h`
 - `progs/doomgeneric/r_data.c` -> `progs/doomgeneric/p_local.h`
 - `progs/doomgeneric/r_data.c` -> `progs/doomgeneric/r_data.h`
-- `progs/doomgeneric/r_data.c` -> `progs/doomgeneric/r_local.h`
-- `progs/doomgeneric/r_data.c` -> `progs/doomgeneric/r_sky.h`
-- `progs/doomgeneric/r_data.c` -> `progs/doomgeneric/w_wad.h`
-- `progs/doomgeneric/r_data.c` -> `progs/doomgeneric/z_zone.h`
-- `progs/doomgeneric/r_data.h` -> `progs/doomgeneric/r_defs.h`
-- `progs/doomgeneric/r_data.h` -> `progs/doomgeneric/r_state.h`
-- `progs/doomgeneric/r_defs.h` -> `progs/doomgeneric/d_think.h`
-- `progs/doomgeneric/r_defs.h` -> `progs/doomgeneric/doomdef.h`
-- `progs/doomgeneric/r_defs.h` -> `progs/doomgeneric/i_video.h`
-- `progs/doomgeneric/r_defs.h` -> `progs/doomgeneric/m_fixed.h`
-- `progs/doomgeneric/r_defs.h` -> `progs/doomgeneric/p_mobj.h`
-- `progs/doomgeneric/r_defs.h` -> `progs/doomgeneric/v_patch.h`
-- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/deh_main.h`
-- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/doomdef.h`
-- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/doomstat.h`
-- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/i_system.h`
-- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/r_local.h`
-- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/v_video.h`
-- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/w_wad.h`
-- `progs/doomgeneric/r_draw.c` -> `progs/doomgeneric/z_zone.h`
-- `progs/doomgeneric/r_local.h` -> `progs/doomgeneric/doomdef.h`
 
 Next: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)

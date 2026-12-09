@@ -156,6 +156,18 @@ sta...`
               unsigned long *d...`
 - Depends on: `headers/percpu_rq.h`
 
+## kernel/perm.c
+- Doc: Docstring: perm.c -- Unix permission decision shared by the VFS and the
+- Layer: utility
+- Language: c
+- Symbols:
+  - `in_list` (function, line 10) `static int in_list(uint32_t gid, const uint32_t *groups, uint32_t n)`
+  - `perm_check_groups` (function, line 17) `int perm_check_groups(unsigned short mode, uint32_t file_uid,
+                      uint32_t file...`
+  - `perm_check` (function, line 33) `int perm_check(unsigned short mode, uint32_t file_uid, uint32_t file_gid,
+               uint32_t...`
+- Depends on: `headers/perm.h`
+
 ## kernel/printf.c
 - Layer: utility
 - Language: c
@@ -258,158 +270,167 @@ sta...`
 - Layer: utility
 - Language: c
 - Symbols:
-  - `stop_row` (struct, line 564)
-  - `trap_frame_t` (struct, line 729)
-  - `res0` (type_alias, line 109) `typedef struct __attribute__((packed)) { uint32_t res0;`
-  - `off_lo` (type_alias, line 143) `typedef struct __attribute__((packed)) { uint16_t off_lo;`
-  - `sched_tick_audio` (function, line 26) `static void sched_tick_audio(void *ctx)`
-  - `sched_tick_desktop` (function, line 32) `static void sched_tick_desktop(void *ctx)`
-  - `sched_tick_usb` (function, line 43) `static void sched_tick_usb(void *ctx)`
-  - `read_cr3` (function, line 74) `static inline unsigned long read_cr3(void)`
-  - `__attribute__` (function, line 109) `typedef struct __attribute__((packed))`
-  - `__attribute__` (function, line 143) `typedef struct __attribute__((packed))`
-  - `kstack_paint` (function, line 171) `static void kstack_paint(uint64_t top, unsigned long size)`
-  - `kstack_usage` (function, line 180) `static int kstack_usage(uint64_t top, unsigned long size,
+  - `stop_row` (struct, line 578)
+  - `trap_frame_t` (struct, line 743)
+  - `res0` (type_alias, line 123) `typedef struct __attribute__((packed)) { uint32_t res0;`
+  - `off_lo` (type_alias, line 157) `typedef struct __attribute__((packed)) { uint16_t off_lo;`
+  - `sched_tick_audio` (function, line 27) `static void sched_tick_audio(void *ctx)`
+  - `sched_tick_desktop` (function, line 33) `static void sched_tick_desktop(void *ctx)`
+  - `sched_tick_usb` (function, line 44) `static void sched_tick_usb(void *ctx)`
+  - `proc_inherit_ids` (function, line 77) `static void proc_inherit_ids(proc_t *child, const proc_t *parent)`
+  - `read_cr3` (function, line 88) `static inline unsigned long read_cr3(void)`
+  - `__attribute__` (function, line 123) `typedef struct __attribute__((packed))`
+  - `__attribute__` (function, line 157) `typedef struct __attribute__((packed))`
+  - `kstack_paint` (function, line 185) `static void kstack_paint(uint64_t top, unsigned long size)`
+  - `kstack_usage` (function, line 194) `static int kstack_usage(uint64_t top, unsigned long size,
                         unsigned long *...`
-  - `kstack_is_slot_end` (function, line 199) `static int kstack_is_slot_end(uint64_t v)`
-  - `kstack_of` (function, line 209) `static uint64_t kstack_of(int j)`
-  - `kstack_owner` (function, line 216) `static int kstack_owner(uint64_t top)`
-  - `kstack_scan_serial` (function, line 231) `static void kstack_scan_serial(void)`
-  - `alloc_kstack` (function, line 262) `static uint64_t alloc_kstack(void)`
-  - `live` (function, line 286) `* every reap leaked its own stack and released a neighbour that could
+  - `kstack_is_slot_end` (function, line 213) `static int kstack_is_slot_end(uint64_t v)`
+  - `kstack_of` (function, line 223) `static uint64_t kstack_of(int j)`
+  - `kstack_owner` (function, line 230) `static int kstack_owner(uint64_t top)`
+  - `kstack_scan_serial` (function, line 245) `static void kstack_scan_serial(void)`
+  - `alloc_kstack` (function, line 276) `static uint64_t alloc_kstack(void)`
+  - `live` (function, line 300) `* every reap leaked its own stack and released a neighbour that could
  * still be live (two procs...`
-  - `MXCSR` (function, line 306) `* A fresh image is explicit zeros plus the default MXCSR (0x1F80, all
+  - `MXCSR` (function, line 320) `* A fresh image is explicit zeros plus the default MXCSR (0x1F80, all
  * exceptions masked): fxsa...`
-  - `fpu_restore_from` (function, line 314) `static inline void fpu_restore_from(void *area)`
-  - `fpu_alloc_clean` (function, line 318) `static void *fpu_alloc_clean(void)`
-  - `fpu_free_proc` (function, line 336) `static void fpu_free_proc(proc_t *p)`
-  - `vma_ctx_alloc` (function, line 342) `vma_ctx_t *vma_ctx_alloc(void)`
-  - `vma_ctx_free` (function, line 352) `void vma_ctx_free(vma_ctx_t *c)`
-  - `copy` (function, line 362) `* copy (fail closed, fork refuses) instead of forging pointers. */
+  - `fpu_restore_from` (function, line 328) `static inline void fpu_restore_from(void *area)`
+  - `fpu_alloc_clean` (function, line 332) `static void *fpu_alloc_clean(void)`
+  - `fpu_free_proc` (function, line 350) `static void fpu_free_proc(proc_t *p)`
+  - `vma_ctx_alloc` (function, line 356) `vma_ctx_t *vma_ctx_alloc(void)`
+  - `vma_ctx_free` (function, line 366) `void vma_ctx_free(vma_ctx_t *c)`
+  - `copy` (function, line 376) `* copy (fail closed, fork refuses) instead of forging pointers. */
 /* Name the link a fork could ...`
-  - `vma_ctx_copy` (function, line 371) `static vma_ctx_t *vma_ctx_copy(vma_ctx_t *src)`
-  - `vma_owned` (function, line 446) `static int vma_owned(proc_t *p)`
-  - `vma_save_proc` (function, line 454) `static void vma_save_proc(proc_t *p)`
-  - `vma_load_proc` (function, line 458) `static void vma_load_proc(proc_t *p)`
-  - `mm_owner` (function, line 472) `static proc_t *mm_owner(proc_t *p)`
-  - `mm_view_enter` (function, line 494) `static void mm_view_enter(proc_t *nxt)`
-  - `mm_view_claim_current` (function, line 513) `void mm_view_claim_current(void)`
-  - `kstack_report` (function, line 520) `void kstack_report(void)`
-  - `schedtop_report` (function, line 563) `void schedtop_report(void)`
-  - `irqstat_report` (function, line 631) `void irqstat_report(void)`
-  - `stub` (function, line 650) `* gdb stub (`make gdb`, then `target remote :1234` from the host). These
+  - `vma_ctx_copy` (function, line 385) `static vma_ctx_t *vma_ctx_copy(vma_ctx_t *src)`
+  - `vma_owned` (function, line 460) `static int vma_owned(proc_t *p)`
+  - `vma_save_proc` (function, line 468) `static void vma_save_proc(proc_t *p)`
+  - `vma_load_proc` (function, line 472) `static void vma_load_proc(proc_t *p)`
+  - `mm_owner` (function, line 486) `static proc_t *mm_owner(proc_t *p)`
+  - `mm_view_enter` (function, line 508) `static void mm_view_enter(proc_t *nxt)`
+  - `mm_view_claim_current` (function, line 527) `void mm_view_claim_current(void)`
+  - `kstack_report` (function, line 534) `void kstack_report(void)`
+  - `schedtop_report` (function, line 577) `void schedtop_report(void)`
+  - `irqstat_report` (function, line 645) `void irqstat_report(void)`
+  - `stub` (function, line 664) `* gdb stub (`make gdb`, then `target remote :1234` from the host). These
  * helpers are the seria...`
-  - `gdb_dump_report` (function, line 697) `void gdb_dump_report(unsigned long addr, unsigned long len)`
-  - `sched_idle_on_kernel_cr3` (function, line 723) `int sched_idle_on_kernel_cr3(int cpu)`
-  - `idt_set` (function, line 745) `static void idt_set(int vec, void (*h)(void))`
-  - `idt_init` (function, line 756) `static void idt_init(void)`
-  - `pic_init` (function, line 772) `static void pic_init(void)`
-  - `pit_init` (function, line 807) `static void pit_init(void)`
-  - `pic_eoi` (function, line 814) `static void pic_eoi(int irq)`
-  - `tss_write_desc` (function, line 821) `static void tss_write_desc(int cpu)`
-  - `tss_init` (function, line 838) `static void tss_init(void)`
-  - `tss_init_ap` (function, line 870) `void tss_init_ap(int cpu)`
-  - `context` (function, line 888) `* context (anything entered via k_exec_user) is inside a syscall
+  - `gdb_dump_report` (function, line 711) `void gdb_dump_report(unsigned long addr, unsigned long len)`
+  - `sched_idle_on_kernel_cr3` (function, line 737) `int sched_idle_on_kernel_cr3(int cpu)`
+  - `idt_set` (function, line 759) `static void idt_set(int vec, void (*h)(void))`
+  - `idt_init` (function, line 770) `static void idt_init(void)`
+  - `pic_init` (function, line 786) `static void pic_init(void)`
+  - `pit_init` (function, line 821) `static void pit_init(void)`
+  - `pic_eoi` (function, line 828) `static void pic_eoi(int irq)`
+  - `tss_write_desc` (function, line 835) `static void tss_write_desc(int cpu)`
+  - `tss_init` (function, line 852) `static void tss_init(void)`
+  - `tss_init_ap` (function, line 884) `void tss_init_ap(int cpu)`
+  - `context` (function, line 902) `* context (anything entered via k_exec_user) is inside a syscall
  * (entry swapped 0 in), and a c...`
-  - `point` (function, line 901) `* return address as the resume point ("continue the ISR"), which
+  - `point` (function, line 915) `* return address as the resume point ("continue the ISR"), which
  * required the stranded ISR fra...`
-  - `sched_next_locked` (function, line 930) `static int sched_next_locked(int start, int vm_only)`
-  - `sched_set_nice` (function, line 948) `int sched_set_nice(int pid, int nice)`
-  - `seccomp_deny_one` (function, line 957) `int seccomp_deny_one(int pid, int n)`
-  - `seccomp_allow_one` (function, line 964) `int seccomp_allow_one(int pid, int n)`
-  - `seccomp_denied` (function, line 971) `int seccomp_denied(int pid, int n)`
-  - `smp_try_claim_hint` (function, line 980) `static int smp_try_claim_hint(int pid, int vm_only)`
-  - `smp_claim_thread_v` (function, line 996) `static int smp_claim_thread_v(int vm_only)`
-  - `smp_ap_idle_loop` (function, line 1042) `void smp_ap_idle_loop(void)`
-  - `sched_ap_preempt` (function, line 1076) `static void sched_ap_preempt(trap_frame_t *frame)`
-  - `smp_any_ap_idle` (function, line 1146) `static int smp_any_ap_idle(void)`
-  - `rlimit_cpu_exceeded` (function, line 1182) `int rlimit_cpu_exceeded(int pid)`
-  - `isr_dispatch` (function, line 1203) `void isr_dispatch(int vector, trap_frame_t *frame)`
-  - `BSP` (function, line 1780) `* CPU believe it is the BSP (wrong per-CPU identity, two CPUs
+  - `sched_next_locked` (function, line 944) `static int sched_next_locked(int start, int vm_only)`
+  - `sched_set_nice` (function, line 962) `int sched_set_nice(int pid, int nice)`
+  - `seccomp_deny_one` (function, line 971) `int seccomp_deny_one(int pid, int n)`
+  - `seccomp_allow_one` (function, line 978) `int seccomp_allow_one(int pid, int n)`
+  - `seccomp_denied` (function, line 985) `int seccomp_denied(int pid, int n)`
+  - `smp_try_claim_hint` (function, line 994) `static int smp_try_claim_hint(int pid, int vm_only)`
+  - `smp_claim_thread_v` (function, line 1010) `static int smp_claim_thread_v(int vm_only)`
+  - `smp_ap_idle_loop` (function, line 1056) `void smp_ap_idle_loop(void)`
+  - `sched_ap_preempt` (function, line 1090) `static void sched_ap_preempt(trap_frame_t *frame)`
+  - `smp_any_ap_idle` (function, line 1160) `static int smp_any_ap_idle(void)`
+  - `rlimit_cpu_exceeded` (function, line 1196) `int rlimit_cpu_exceeded(int pid)`
+  - `isr_dispatch` (function, line 1217) `void isr_dispatch(int vector, trap_frame_t *frame)`
+  - `BSP` (function, line 1794) `* CPU believe it is the BSP (wrong per-CPU identity, two CPUs
          * running the shell contex...`
-  - `proc_get` (function, line 1821) `proc_t *proc_get(int pid)`
-  - `proc_create` (function, line 1827) `int proc_create(const char *name, int parent_pid)`
-  - `proc_spawn_elf_inner` (function, line 1945) `static int proc_spawn_elf_inner(const char *name, void *data, unsigned size,
+  - `proc_get` (function, line 1835) `proc_t *proc_get(int pid)`
+  - `proc_create` (function, line 1841) `int proc_create(const char *name, int parent_pid)`
+  - `cred_group_apply` (function, line 1942) `int cred_group_apply(cred_op_t op, uint32_t a, uint32_t b, uint32_t c,
+                     uint3...`
+  - `cred_group_setgroups` (function, line 1961) `int cred_group_setgroups(uint32_t n, const uint32_t *list)`
+  - `cred_group_get` (function, line 1979) `void cred_group_get(cred_t *out)`
+  - `proc_spawn_elf_inner` (function, line 2009) `static int proc_spawn_elf_inner(const char *name, void *data, unsigned size,
                    i...`
-  - `proc_spawn_elf` (function, line 2105) `int proc_spawn_elf(const char *name, void *data, unsigned size,
+  - `proc_spawn_elf` (function, line 2180) `int proc_spawn_elf(const char *name, void *data, unsigned size,
                    int argc, char...`
-  - `schedule` (function, line 2147) `* that keeps schedule()'s own rbp runs the caller's frame accesses
+  - `schedule` (function, line 2222) `* that keeps schedule()'s own rbp runs the caller's frame accesses
  * (locals, leave/ret) on the ...`
-  - `schedule` (function, line 2154) `void schedule(void)`
-  - `yield` (function, line 2235) `void yield(void)`
-  - `do_exit` (function, line 2250) `void do_exit(int code)`
-  - `do_thread_spawn` (function, line 2314) `long do_thread_spawn(unsigned long fn, unsigned long stack,
+  - `schedule` (function, line 2229) `void schedule(void)`
+  - `yield` (function, line 2310) `void yield(void)`
+  - `do_exit` (function, line 2325) `void do_exit(int code)`
+  - `do_thread_spawn` (function, line 2391) `long do_thread_spawn(unsigned long fn, unsigned long stack,
                      unsigned long arg)`
-  - `itself` (function, line 2514) `* the shell itself (use mrun first), and a CLONE_VM thread forking
+  - `itself` (function, line 2618) `* the shell itself (use mrun first), and a CLONE_VM thread forking
  * would duplicate shared stat...`
-  - `ctx_from_frame` (function, line 2537) `static void ctx_from_frame(ctx_regs_t *c, const syscall_frame_t *f)`
-  - `fork_child_settid` (function, line 2555) `void fork_child_settid(void)`
-  - `do_fork` (function, line 2564) `long do_fork(void)`
-  - `fork_report` (function, line 2570) `static void fork_report(const char *what)`
-  - `do_fork_ex` (function, line 2577) `long do_fork_ex(uint64_t set_tid, uint64_t clear_tid)`
-  - `do_clone_thread` (function, line 2724) `static long do_clone_thread(unsigned long flags, unsigned long newsp,
+  - `ctx_from_frame` (function, line 2641) `static void ctx_from_frame(ctx_regs_t *c, const syscall_frame_t *f)`
+  - `fork_child_settid` (function, line 2659) `void fork_child_settid(void)`
+  - `do_fork` (function, line 2668) `long do_fork(void)`
+  - `fork_report` (function, line 2674) `static void fork_report(const char *what)`
+  - `do_fork_ex` (function, line 2681) `long do_fork_ex(uint64_t set_tid, uint64_t clear_tid)`
+  - `do_clone_thread` (function, line 2847) `static long do_clone_thread(unsigned long flags, unsigned long newsp,
                            ...`
-  - `kill_group_threads_locked` (function, line 2838) `static void kill_group_threads_locked(int tgid, int except)`
-  - `do_group_exit` (function, line 2859) `void do_group_exit(int code)`
-  - `aslr_mix` (function, line 2887) `static unsigned long aslr_mix(unsigned long salt)`
-  - `aslr_stack_bytes` (function, line 2896) `unsigned long aslr_stack_bytes(void)`
-  - `aslr_brk_pages` (function, line 2897) `unsigned long aslr_brk_pages(void)`
-  - `aslr_mmap_pages` (function, line 2898) `unsigned long aslr_mmap_pages(void)`
-  - `aslr_dyn_base` (function, line 2899) `unsigned long aslr_dyn_base(void)`
-  - `do_execve` (function, line 2926) `long do_execve(char *kpath, int kargc, char **kargv)`
-  - `proc_running_anywhere` (function, line 3159) `static int proc_running_anywhere(int pid)`
-  - `reap_autoreap_locked` (function, line 3168) `static void reap_autoreap_locked(int tgid)`
-  - `alloc_pid_locked` (function, line 3180) `static int alloc_pid_locked(void)`
-  - `group_threads_live_locked` (function, line 3192) `static int group_threads_live_locked(int tgid)`
-  - `waitpid_scan` (function, line 3203) `static int waitpid_scan(int pid, int *found)`
-  - `do_waitpid` (function, line 3224) `int do_waitpid(int pid)`
-  - `waitpid_has_child` (function, line 3241) `static int waitpid_has_child(int pid)`
-  - `do_waitpid_linux` (function, line 3255) `int do_waitpid_linux(int pid, int nohang, int *found)`
-  - `shell_reap_nb` (function, line 3272) `int shell_reap_nb(int *pid_out, int *code_out)`
-  - `shell_reap_one` (function, line 3286) `int shell_reap_one(int pid, int *code_out)`
-  - `shell_nchildren` (function, line 3298) `int shell_nchildren(void)`
-  - `do_kill` (function, line 3324) `int do_kill(int pid)`
-  - `do_kill_code` (function, line 3330) `int do_kill_code(int pid, int code)`
-  - `timer_tick` (function, line 3357) `void timer_tick(void)`
-  - `sched_init` (function, line 3362) `void sched_init(void)`
-  - `user_trampoline` (function, line 66) `extern void user_trampoline(void);`
-  - `fork_trampoline` (function, line 67) `extern void fork_trampoline(void);`
-  - `exec_enter` (function, line 72) `extern void exec_enter(unsigned long frame);`
-  - `PROC_KSTACK_OFF` (function, line 82) `* PROC_KSTACK_OFF (it cannot use C here). The asm derives both * immediates from headers/syscall_asm.h, so this...`
-  - `descriptor` (function, line 97) `* descriptor (two slots) per CPU past the 5 stage-2 entries. */ _Static_assert((5 + 2 * MAX_CPUS) * 8 ==...`
-  - `here` (function, line 128) `* smp_ap_idle_loop here (idle_proc ctx.rsp points at the top). */ static char ap_idle_stack[MAX_CPUS][4096]...`
-  - `sched_lock` (function, line 452) `* hold sched_lock (+mm_lock at the swap sites);`
-  - `slot` (function, line 567) `* must not eat a quarter of a 16 KB slot (see the stack discipline * contract in CLAUDE.md). Fail-closed on OOM. */...`
-  - `sys_ticks` (function, line 627) `* sys_ticks (PIT 100 Hz on the BSP, broadcast as IPIs to APs);`
-  - `rtl_counters` (function, line 634) `extern void rtl_counters(unsigned int *tx_frames, unsigned int *rx_frames);`
-  - `rtl_present` (function, line 636) `extern int rtl_present(void);`
-  - `IRQ4` (function, line 796) `* IRQ4 (COM1, UART IER stays 0 so it never fires) + * IRQ5 (Sound Blaster 16 DMA done). In the mask register a bit...`
-  - `FSBASE` (function, line 913) `* for FSBASE (per-proc TLS): a thread preempted after arch_prctl * would otherwise resume with whatever base the...`
-  - `syscall` (function, line 1320) `* outgoing syscall (see sched_rearm_kgs). Without * this the next entry swapgs puts garbage under GS * and the pid...`
-  - `PROC_SWITCHING` (function, line 2180) `* while the thread is still PROC_SWITCHING (never claimable), * then set the resume point and publish. A...`
-  - `returns` (function, line 2243) `* that returns (and the resumed thread returns with IF=1). */ __asm__ volatile("cli");`
-  - `registers` (function, line 2345) `* registers (float args would need XMM inheritance, which the * arg-passing contract does not carry: fn takes one...`
-  - `shares` (function, line 2595) `* thread on another CPU kept its writable translation and wrote straight * into frames the child now shares (the...`
-  - `MSR` (function, line 2633) `* in the MSR (the PCB field refreshes on switch-out) and its FPU * regs live in the CPU (the PCB image refreshes on...`
-  - `cli` (function, line 2908) `* cli (disk PIO must never run with the timer held off);`
-  - `adopt` (function, line 2922) `* adopt (armed by Linux O_CLOEXEC on open);`
-  - `it` (function, line 3370) `* it (SPAWN/exec point proc 0 here transiently);`
-  - `park` (function, line 3422) `* an image its live FPU registers would be dropped by the preempt * park (the save path skips a null area). */...`
-  - `zeroed` (function, line 3433) `* still zeroed (kmemset happens inside idt_init) faults through a * null gate. Handlers for 32/33/44 are safe...`
-  - `sc_top_save` (variable, line 69) `extern unsigned long sc_top_save[];`
-  - `isr_stub_table` (variable, line 152) `extern void *isr_stub_table[];`
-  - `net_rx_dropped` (variable, line 635) `extern unsigned int net_rx_dropped;`
-  - `mm_lock` (variable, line 882) `extern spinlock_t mm_lock;`
-  - `MY_SYS_KSTK_TOP` (macro, line 53) `#define MY_SYS_KSTK_TOP`
-  - `MY_USER_STACK_TOP` (macro, line 54) `#define MY_USER_STACK_TOP`
-  - `MY_USER_LOAD_BASE` (macro, line 55) `#define MY_USER_LOAD_BASE`
-  - `NMI_IST_STACK_SZ` (macro, line 123) `#define NMI_IST_STACK_SZ`
-  - `NMI_VECTOR` (macro, line 124) `#define NMI_VECTOR`
-  - `NMI_IST_SLOT` (macro, line 125) `#define NMI_IST_SLOT`
-  - `KSTACK_SZ` (macro, line 155) `#define KSTACK_SZ`
-  - `KSTACK_PAINT` (macro, line 168) `#define KSTACK_PAINT`
-  - `KSTACK_CANARY` (macro, line 169) `#define KSTACK_CANARY`
-- Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/hal_io.h`, `headers/arch/x86/msr.h`, `headers/drivers/mouse.h`, `headers/drivers/xhci.h`, `headers/futex.h`, `headers/pcache.h`, `headers/pcm2.h`, `headers/percpu_rq.h`, `headers/proc_sec.h`, `headers/rcu.h`, `headers/sb16.h`, `headers/sched.h`, `headers/smp.h`, `headers/spawn.h`, `headers/sync.h`, `headers/tick.h`, `headers/tlb.h`, `headers/vga_fb.h`
+  - `kill_group_threads_locked` (function, line 2974) `static void kill_group_threads_locked(int tgid, int except)`
+  - `do_group_exit` (function, line 2995) `void do_group_exit(int code)`
+  - `aslr_mix` (function, line 3024) `static unsigned long aslr_mix(unsigned long salt)`
+  - `aslr_stack_bytes` (function, line 3033) `unsigned long aslr_stack_bytes(void)`
+  - `aslr_brk_pages` (function, line 3034) `unsigned long aslr_brk_pages(void)`
+  - `aslr_mmap_pages` (function, line 3035) `unsigned long aslr_mmap_pages(void)`
+  - `aslr_dyn_base` (function, line 3036) `unsigned long aslr_dyn_base(void)`
+  - `do_execve` (function, line 3063) `long do_execve(char *kpath, int kargc, char **kargv)`
+  - `proc_running_anywhere` (function, line 3306) `static int proc_running_anywhere(int pid)`
+  - `reap_autoreap_locked` (function, line 3315) `static void reap_autoreap_locked(int tgid)`
+  - `alloc_pid_locked` (function, line 3327) `static int alloc_pid_locked(void)`
+  - `group_threads_live_locked` (function, line 3339) `static int group_threads_live_locked(int tgid)`
+  - `waitpid_scan` (function, line 3350) `static int waitpid_scan(int pid, int *found)`
+  - `do_waitpid` (function, line 3371) `int do_waitpid(int pid)`
+  - `waitpid_has_child` (function, line 3388) `static int waitpid_has_child(int pid)`
+  - `do_waitpid_linux` (function, line 3440) `int do_waitpid_linux(int pid, int options, int *found, int *kind)`
+  - `shell_reap_nb` (function, line 3459) `int shell_reap_nb(int *pid_out, int *code_out)`
+  - `shell_reap_one` (function, line 3473) `int shell_reap_one(int pid, int *code_out)`
+  - `shell_nchildren` (function, line 3485) `int shell_nchildren(void)`
+  - `do_kill` (function, line 3511) `int do_kill(int pid)`
+  - `do_kill_code` (function, line 3517) `int do_kill_code(int pid, int code)`
+  - `do_getpgid` (function, line 3549) `int do_getpgid(int pid)`
+  - `do_getsid` (function, line 3565) `int do_getsid(int pid)`
+  - `do_setpgid` (function, line 3581) `int do_setpgid(int pid, int pgid)`
+  - `do_setsid` (function, line 3613) `int do_setsid(void)`
+  - `timer_tick` (function, line 3629) `void timer_tick(void)`
+  - `sched_init` (function, line 3634) `void sched_init(void)`
+  - `user_trampoline` (function, line 67) `extern void user_trampoline(void);`
+  - `fork_trampoline` (function, line 68) `extern void fork_trampoline(void);`
+  - `exec_enter` (function, line 86) `extern void exec_enter(unsigned long frame);`
+  - `PROC_KSTACK_OFF` (function, line 96) `* PROC_KSTACK_OFF (it cannot use C here). The asm derives both * immediates from headers/syscall_asm.h, so this...`
+  - `descriptor` (function, line 111) `* descriptor (two slots) per CPU past the 5 stage-2 entries. */ _Static_assert((5 + 2 * MAX_CPUS) * 8 ==...`
+  - `here` (function, line 142) `* smp_ap_idle_loop here (idle_proc ctx.rsp points at the top). */ static char ap_idle_stack[MAX_CPUS][4096]...`
+  - `sched_lock` (function, line 466) `* hold sched_lock (+mm_lock at the swap sites);`
+  - `slot` (function, line 581) `* must not eat a quarter of a 16 KB slot (see the stack discipline * contract in CLAUDE.md). Fail-closed on OOM. */...`
+  - `sys_ticks` (function, line 641) `* sys_ticks (PIT 100 Hz on the BSP, broadcast as IPIs to APs);`
+  - `rtl_counters` (function, line 648) `extern void rtl_counters(unsigned int *tx_frames, unsigned int *rx_frames);`
+  - `rtl_present` (function, line 650) `extern int rtl_present(void);`
+  - `IRQ4` (function, line 810) `* IRQ4 (COM1, UART IER stays 0 so it never fires) + * IRQ5 (Sound Blaster 16 DMA done). In the mask register a bit...`
+  - `FSBASE` (function, line 927) `* for FSBASE (per-proc TLS): a thread preempted after arch_prctl * would otherwise resume with whatever base the...`
+  - `syscall` (function, line 1334) `* outgoing syscall (see sched_rearm_kgs). Without * this the next entry swapgs puts garbage under GS * and the pid...`
+  - `PROC_SWITCHING` (function, line 2255) `* while the thread is still PROC_SWITCHING (never claimable), * then set the resume point and publish. A...`
+  - `returns` (function, line 2318) `* that returns (and the resumed thread returns with IF=1). */ __asm__ volatile("cli");`
+  - `registers` (function, line 2429) `* registers (float args would need XMM inheritance, which the * arg-passing contract does not carry: fn takes one...`
+  - `shares` (function, line 2699) `* thread on another CPU kept its writable translation and wrote straight * into frames the child now shares (the...`
+  - `MSR` (function, line 2740) `* in the MSR (the PCB field refreshes on switch-out) and its FPU * regs live in the CPU (the PCB image refreshes on...`
+  - `cli` (function, line 3045) `* cli (disk PIO must never run with the timer held off);`
+  - `adopt` (function, line 3059) `* adopt (armed by Linux O_CLOEXEC on open);`
+  - `it` (function, line 3644) `* it (SPAWN/exec point proc 0 here transiently);`
+  - `park` (function, line 3697) `* an image its live FPU registers would be dropped by the preempt * park (the save path skips a null area). */...`
+  - `zeroed` (function, line 3708) `* still zeroed (kmemset happens inside idt_init) faults through a * null gate. Handlers for 32/33/44 are safe...`
+  - `sc_top_save` (variable, line 70) `extern unsigned long sc_top_save[];`
+  - `isr_stub_table` (variable, line 166) `extern void *isr_stub_table[];`
+  - `net_rx_dropped` (variable, line 649) `extern unsigned int net_rx_dropped;`
+  - `mm_lock` (variable, line 896) `extern spinlock_t mm_lock;`
+  - `MY_SYS_KSTK_TOP` (macro, line 54) `#define MY_SYS_KSTK_TOP`
+  - `MY_USER_STACK_TOP` (macro, line 55) `#define MY_USER_STACK_TOP`
+  - `MY_USER_LOAD_BASE` (macro, line 56) `#define MY_USER_LOAD_BASE`
+  - `NMI_IST_STACK_SZ` (macro, line 137) `#define NMI_IST_STACK_SZ`
+  - `NMI_VECTOR` (macro, line 138) `#define NMI_VECTOR`
+  - `NMI_IST_SLOT` (macro, line 139) `#define NMI_IST_SLOT`
+  - `KSTACK_SZ` (macro, line 169) `#define KSTACK_SZ`
+  - `KSTACK_PAINT` (macro, line 182) `#define KSTACK_PAINT`
+  - `KSTACK_CANARY` (macro, line 183) `#define KSTACK_CANARY`
+- Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/hal_io.h`, `headers/arch/x86/msr.h`, `headers/drivers/mouse.h`, `headers/drivers/xhci.h`, `headers/futex.h`, `headers/ksignal.h`, `headers/pcache.h`, `headers/pcm2.h`, `headers/percpu_rq.h`, `headers/proc_sec.h`, `headers/rcu.h`, `headers/sb16.h`, `headers/sched.h`, `headers/smp.h`, `headers/spawn.h`, `headers/sync.h`, `headers/tick.h`, `headers/tlb.h`, `headers/vga_fb.h`
 
 ## kernel/scrollback.c
 - Doc: Console scrollback ring buffer.

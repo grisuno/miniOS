@@ -1,5 +1,26 @@
-# API (page 5 of 21)
+# API (page 5 of 22)
 Previous: [API_p4.md](API_p4.md)
+
+## headers/pcm2.h
+Imported by: `drivers/pcm2.c`, `drivers/sb16.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/syscalls.c`
+- `pcm2_active` (function) `headers/pcm2.h:77` `int pcm2_active(void);`
+- `pcm2_open` (function) `headers/pcm2.h:78` `int pcm2_open(unsigned flags, int owner);`
+- `pcm2_write` (function) `headers/pcm2.h:79` `int pcm2_write(const unsigned char *user, unsigned len, int owner);`
+- `pcm2_close` (function) `headers/pcm2.h:80` `void pcm2_close(int owner);`
+- `pcm2_irq` (function) `headers/pcm2.h:81` `void pcm2_irq(void);`
+- `pcm2_poll` (function) `headers/pcm2.h:82` `void pcm2_poll(void);`
+- `pcm2_counters` (function) `headers/pcm2.h:83` `void pcm2_counters(pcm2_counters_t *out);`
+
+## headers/pcm_ring.h
+Imported by: `drivers/pcm2.c`, `tests/test_pcm.c`
+- `pcm_ring_init` (function) `headers/pcm_ring.h:36` `static inline void pcm_ring_init(pcm_ring_t *r, unsigned char *buf,
+                             ...`
+- `pcm_ring_used` (function) `headers/pcm_ring.h:47` `static inline unsigned pcm_ring_used(const pcm_ring_t *r)`
+- `pcm_ring_free` (function) `headers/pcm_ring.h:51` `static inline unsigned pcm_ring_free(const pcm_ring_t *r)`
+- `pcm_ring_write` (function) `headers/pcm_ring.h:55` `static inline unsigned pcm_ring_write(pcm_ring_t *r, const unsigned char *src,
+                  ...`
+- `pcm_ring_read` (function) `headers/pcm_ring.h:76` `static inline unsigned pcm_ring_read(pcm_ring_t *r, unsigned char *dst,
+                         ...`
 
 ## headers/pcspk.h
 Imported by: `drivers/pcspk.c`, `kernel/shell.c`, `kernel/syscalls.c`
@@ -20,6 +41,11 @@ Imported by: `kernel/percpu_rq.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/s
 - `rq_should_rescan` (function) `headers/percpu_rq.h:66` `int rq_should_rescan(int cpu);`
 - `rq_note_poll` (function) `headers/percpu_rq.h:67` `void rq_note_poll(int cpu);`
 - `rq_stats` (function) `headers/percpu_rq.h:68` `void rq_stats(int cpu, unsigned long *hits, unsigned long *steals, unsigned long *drops);`
+
+## headers/perm.h
+Imported by: `fs/kfile.c`, `fs/minifs.c`, `fs/vfs.c`, `kernel/perm.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `tests/test_perm.c`
+- `decision` (function) `headers/perm.h:6` `* * The VFS and the syscall handlers share this decision (docs/spec/ * users.md): owner, group, other, root bypass...`
+- `perm_check_groups` (function) `headers/perm.h:29` `int perm_check_groups(unsigned short mode, uint32_t file_uid, uint32_t file_gid, uint32_t uid, uint32_t gid, const...`
 
 ## headers/pipe.h
 Imported by: `headers/kernel.h`, `kernel/console_in.c`, `tests/test_pipe.c`
@@ -102,67 +128,86 @@ Imported by: `drivers/pcm2.c`, `drivers/sb16.c`, `kernel.c`, `kernel/sched.c`, `
 - `sb16_counters` (function) `headers/sb16.h:93` `void sb16_counters(sb16_counters_t *out);`
 
 ## headers/sched.h
-Depends on: `headers/spinlock.h`, `headers/vma.h`
-Imported by: `drivers/kbd.c`, `drivers/pcm2.c`, `headers/futex.h`, `headers/percpu_rq.h`, `headers/rcu.h`, `headers/spawn.h`, `headers/sync.h`, `kernel.c`, `kernel/console.c`, `kernel/exec.c`, `kernel/loader.c`, `kernel/minifetch.c`, `kernel/mm.c`, `kernel/mm/cow.c`, `kernel/mm/tlb.c`, `kernel/panic.c`, `kernel/proc_sec.c`, `kernel/sched.c`, `kernel/serial.c`, `kernel/shell.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `kernel/syscalls_proc.c`, `kernel/vga_fb.c`, `net/net.c`, `net/rtl8139.c`, `progs/src/lxabi.c`, `smp.c`
-- `group` (function) `headers/sched.h:108` `* process is its own group (tgid == pid);`
-- `entry` (function) `headers/sched.h:135` `* private view with one KFILE ref per live entry (0 on OOM), release * drops the view at reap, cloexec closes marked...`
-- `kfd_view_copy` (function) `headers/sched.h:138` `int kfd_view_copy(proc_t *child, proc_t *parent);`
-- `kfd_view_release` (function) `headers/sched.h:139` `void kfd_view_release(proc_t *p);`
-- `kfd_view_cloexec` (function) `headers/sched.h:140` `void kfd_view_cloexec(void);`
-- `kfd_view_root` (function) `headers/sched.h:141` `kfd_view_t *kfd_view_root(void);`
-- `bytes` (function) `headers/sched.h:173` `* RLIM_AS total user bytes (brk growth + mmap) beyond the load base * RLIM_CPU timer ticks of CPU time, then...`
-- `first` (function) `headers/sched.h:232` `* address first (SYSCALL_FRAME_WORDS in syscall_asm.h). It ends exactly at * the saved top (sc_top_save[pid]);`
-- `syscall_frame_current` (function) `headers/sched.h:245` `const syscall_frame_t *syscall_frame_current(void);` -- The frame syscall_entry.S builds on the per-proc kernel stack, lowest address first (SYSCALL_FRAME_WORDS in...
-- `sched_idle_on_kernel_cr3` (function) `headers/sched.h:359` `int sched_idle_on_kernel_cr3(int cpu);` -- 1 when cpu's idle context is parked on the kernel page tables, never on * a process's (whose tables are freed when...
-- `sched_init` (function) `headers/sched.h:379` `void sched_init(void);` -- Per-CPU TSS selectors: slot 5 + 2*cpu in the runtime GDT (each TSS descriptor occupies two 8-byte slots).
-- `kstack_report` (function) `headers/sched.h:380` `void kstack_report(void);`
-- `schedtop_report` (function) `headers/sched.h:381` `void schedtop_report(void);`
-- `irqstat_report` (function) `headers/sched.h:382` `void irqstat_report(void);`
-- `gdb_regs_report` (function) `headers/sched.h:383` `void gdb_regs_report(int pid);`
-- `gdb_dump_report` (function) `headers/sched.h:384` `void gdb_dump_report(unsigned long addr, unsigned long len);`
-- `tss_init_ap` (function) `headers/sched.h:388` `void tss_init_ap(int cpu);`
-- `smp_ap_idle_loop` (function) `headers/sched.h:389` `void smp_ap_idle_loop(void);`
-- `proc_create` (function) `headers/sched.h:390` `int proc_create(const char *name, int parent_pid);`
-- `proc_get` (function) `headers/sched.h:391` `proc_t *proc_get(int pid);`
-- `schedule` (function) `headers/sched.h:392` `void schedule(void);`
-- `sched_set_nice` (function) `headers/sched.h:393` `int sched_set_nice(int pid, int nice);`
-- `seccomp_deny_one` (function) `headers/sched.h:394` `int seccomp_deny_one(int pid, int n);`
-- `seccomp_allow_one` (function) `headers/sched.h:395` `int seccomp_allow_one(int pid, int n);`
-- `seccomp_denied` (function) `headers/sched.h:396` `int seccomp_denied(int pid, int n);`
-- `rlimit_cpu_exceeded` (function) `headers/sched.h:397` `int rlimit_cpu_exceeded(int pid);`
-- `rlimit_cpu_tick` (function) `headers/sched.h:398` `void rlimit_cpu_tick(int pid);`
-- `switch_to` (function) `headers/sched.h:399` `void switch_to(proc_t *prev, proc_t *next);`
-- `switch_to_notrap` (function) `headers/sched.h:400` `void switch_to_notrap(proc_t *prev, proc_t *next);`
-- `switch_save_only` (function) `headers/sched.h:401` `void switch_save_only(proc_t *prev);`
-- `resume_iretq` (function) `headers/sched.h:408` `void resume_iretq(void);`
-- `yield` (function) `headers/sched.h:409` `void yield(void);`
-- `do_exit` (function) `headers/sched.h:410` `void do_exit(int code);`
-- `do_clone` (function) `headers/sched.h:411` `long do_clone(long flags, long newsp);`
-- `do_fork` (function) `headers/sched.h:412` `long do_fork(void);`
-- `do_fork_ex` (function) `headers/sched.h:413` `long do_fork_ex(uint64_t set_tid, uint64_t clear_tid);`
-- `do_linux_clone` (function) `headers/sched.h:414` `long do_linux_clone(unsigned long flags, unsigned long newsp, unsigned long ptid, unsigned long ctid, unsigned long...`
-- `do_group_exit` (function) `headers/sched.h:416` `void do_group_exit(int code);`
-- `mm_view_claim_current` (function) `headers/sched.h:417` `void mm_view_claim_current(void);`
-- `do_kill_code` (function) `headers/sched.h:418` `int do_kill_code(int pid, int code);`
-- `fork_child_settid` (function) `headers/sched.h:421` `void fork_child_settid(void);` -- void     sched_park_capture(proc_t *cur); void     resume_iretq(void); void     yield(void); void     do_exit(int...
-- `aslr_stack_bytes` (function) `headers/sched.h:431` `unsigned long aslr_stack_bytes(void);` -- ASLR jitter, fresh per exec (TSC + ticks + per-exec counter, never zero for stack/brk so consecutive execs differ...
-- `aslr_brk_pages` (function) `headers/sched.h:432` `unsigned long aslr_brk_pages(void);`
-- `aslr_mmap_pages` (function) `headers/sched.h:433` `unsigned long aslr_mmap_pages(void);`
-- `aslr_dyn_base` (function) `headers/sched.h:434` `unsigned long aslr_dyn_base(void);`
-- `failure` (function) `headers/sched.h:439` `* failure (negative errno);`
-- `do_execve` (function) `headers/sched.h:440` `long do_execve(char *kpath, int kargc, char **kargv);` -- do_execve() - replace the caller's image with a fresh ET_EXEC/ET_DYN program (kernel/sched.c).
-- `do_thread_spawn` (function) `headers/sched.h:441` `long do_thread_spawn(unsigned long fn, unsigned long stack, unsigned long arg);`
-- `do_waitpid` (function) `headers/sched.h:443` `int do_waitpid(int pid);`
-- `do_waitpid_nb` (function) `headers/sched.h:444` `int do_waitpid_nb(int pid);`
-- `shell_reap_nb` (function) `headers/sched.h:445` `int shell_reap_nb(int *pid_out, int *code_out);`
-- `shell_reap_one` (function) `headers/sched.h:446` `int shell_reap_one(int pid, int *code_out);`
-- `shell_nchildren` (function) `headers/sched.h:447` `int shell_nchildren(void);`
-- `do_waitpid_linux` (function) `headers/sched.h:451` `int do_waitpid_linux(int pid, int nohang, int *found);` -- kstack slot family, fd table and limits; everything else (window, VMA, brk view, stack, FPU, FSBASE, name) is rebuilt.
-- `do_kill` (function) `headers/sched.h:452` `int do_kill(int pid);`
-- `timer_tick` (function) `headers/sched.h:453` `void timer_tick(void);`
-- `pt_clone_user` (function) `headers/sched.h:456` `uint64_t pt_clone_user(uint64_t parent_cr3);` -- unsigned long arg); int      do_waitpid(int pid); int      do_waitpid_nb(int pid); int      shell_reap_nb(int...
-- `pt_free_user` (function) `headers/sched.h:457` `void pt_free_user(uint64_t cr3);`
-- `caller` (function) `headers/sched.h:462` `* caller (shell mrun) reaps it with do_waitpid. Returns pid or -1. * Programs using mmap/VMA or expecting a shared...`
+Depends on: `headers/cred.h`, `headers/spinlock.h`, `headers/vma.h`
+Imported by: `drivers/kbd.c`, `drivers/pcm2.c`, `fs/minifs.c`, `headers/futex.h`, `headers/percpu_rq.h`, `headers/rcu.h`, `headers/spawn.h`, `headers/sync.h`, `kernel.c`, `kernel/console.c`, `kernel/exec.c`, `kernel/loader.c`, `kernel/minifetch.c`, `kernel/mm.c`, `kernel/mm/cow.c`, `kernel/mm/tlb.c`, `kernel/panic.c`, `kernel/proc_sec.c`, `kernel/sched.c`, `kernel/serial.c`, `kernel/shell.c`, `kernel/signal.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `kernel/syscalls_proc.c`, `kernel/vga_fb.c`, `net/net.c`, `net/rtl8139.c`, `progs/src/lxabi.c`, `smp.c`
+- `group` (function) `headers/sched.h:117` `* process is its own group (tgid == pid);`
+- `entry` (function) `headers/sched.h:167` `* private view with one KFILE ref per live entry (0 on OOM), release * drops the view at reap, cloexec closes marked...`
+- `kfd_view_copy` (function) `headers/sched.h:170` `int kfd_view_copy(proc_t *child, proc_t *parent);`
+- `kfd_view_release` (function) `headers/sched.h:171` `void kfd_view_release(proc_t *p);`
+- `cred_group_apply` (function) `headers/sched.h:176` `int cred_group_apply(cred_op_t op, uint32_t a, uint32_t b, uint32_t c, uint32_t *old_id);` -- Thread-group credentials: a transition is applied to every live slot of the caller's group under sched_lock (0 or...
+- `cred_group_setgroups` (function) `headers/sched.h:178` `int cred_group_setgroups(uint32_t n, const uint32_t *list);`
+- `cred_group_get` (function) `headers/sched.h:179` `void cred_group_get(cred_t *out);`
+- `kfd_view_cloexec` (function) `headers/sched.h:180` `void kfd_view_cloexec(void);`
+- `kfd_view_root` (function) `headers/sched.h:181` `kfd_view_t *kfd_view_root(void);`
+- `bytes` (function) `headers/sched.h:213` `* RLIM_AS total user bytes (brk growth + mmap) beyond the load base * RLIM_CPU timer ticks of CPU time, then...`
+- `first` (function) `headers/sched.h:272` `* address first (SYSCALL_FRAME_WORDS in syscall_asm.h). It ends exactly at * the saved top (sc_top_save[pid]);`
+- `syscall_frame_current` (function) `headers/sched.h:285` `const syscall_frame_t *syscall_frame_current(void);` -- The frame syscall_entry.S builds on the per-proc kernel stack, lowest address first (SYSCALL_FRAME_WORDS in...
+- `sched_idle_on_kernel_cr3` (function) `headers/sched.h:399` `int sched_idle_on_kernel_cr3(int cpu);` -- 1 when cpu's idle context is parked on the kernel page tables, never on * a process's (whose tables are freed when...
+- `sched_init` (function) `headers/sched.h:419` `void sched_init(void);` -- Per-CPU TSS selectors: slot 5 + 2*cpu in the runtime GDT (each TSS descriptor occupies two 8-byte slots).
+- `kstack_report` (function) `headers/sched.h:420` `void kstack_report(void);`
+- `schedtop_report` (function) `headers/sched.h:421` `void schedtop_report(void);`
+- `irqstat_report` (function) `headers/sched.h:422` `void irqstat_report(void);`
+- `gdb_regs_report` (function) `headers/sched.h:423` `void gdb_regs_report(int pid);`
+- `gdb_dump_report` (function) `headers/sched.h:424` `void gdb_dump_report(unsigned long addr, unsigned long len);`
+- `tss_init_ap` (function) `headers/sched.h:428` `void tss_init_ap(int cpu);`
+- `smp_ap_idle_loop` (function) `headers/sched.h:429` `void smp_ap_idle_loop(void);`
+- `proc_create` (function) `headers/sched.h:430` `int proc_create(const char *name, int parent_pid);`
+- `proc_get` (function) `headers/sched.h:431` `proc_t *proc_get(int pid);`
+- `schedule` (function) `headers/sched.h:432` `void schedule(void);`
+- `sched_set_nice` (function) `headers/sched.h:433` `int sched_set_nice(int pid, int nice);`
+- `seccomp_deny_one` (function) `headers/sched.h:434` `int seccomp_deny_one(int pid, int n);`
+- `seccomp_allow_one` (function) `headers/sched.h:435` `int seccomp_allow_one(int pid, int n);`
+- `seccomp_denied` (function) `headers/sched.h:436` `int seccomp_denied(int pid, int n);`
+- `rlimit_cpu_exceeded` (function) `headers/sched.h:437` `int rlimit_cpu_exceeded(int pid);`
+- `rlimit_cpu_tick` (function) `headers/sched.h:438` `void rlimit_cpu_tick(int pid);`
+- `switch_to` (function) `headers/sched.h:439` `void switch_to(proc_t *prev, proc_t *next);`
+- `switch_to_notrap` (function) `headers/sched.h:440` `void switch_to_notrap(proc_t *prev, proc_t *next);`
+- `switch_save_only` (function) `headers/sched.h:441` `void switch_save_only(proc_t *prev);`
+- `resume_iretq` (function) `headers/sched.h:448` `void resume_iretq(void);`
+- `yield` (function) `headers/sched.h:449` `void yield(void);`
+- `do_exit` (function) `headers/sched.h:450` `void do_exit(int code);`
+- `do_clone` (function) `headers/sched.h:451` `long do_clone(long flags, long newsp);`
+- `do_fork` (function) `headers/sched.h:452` `long do_fork(void);`
+- `do_fork_ex` (function) `headers/sched.h:453` `long do_fork_ex(uint64_t set_tid, uint64_t clear_tid);`
+- `do_linux_clone` (function) `headers/sched.h:454` `long do_linux_clone(unsigned long flags, unsigned long newsp, unsigned long ptid, unsigned long ctid, unsigned long...`
+- `do_group_exit` (function) `headers/sched.h:456` `void do_group_exit(int code);`
+- `mm_view_claim_current` (function) `headers/sched.h:457` `void mm_view_claim_current(void);`
+- `do_kill_code` (function) `headers/sched.h:458` `int do_kill_code(int pid, int code);`
+- `sigstate_fork` (function) `headers/sched.h:461` `struct sigstate *sigstate_fork(struct sigstate *parent);` -- Signals (kernel/signal.c): lifecycle of the per-process state and the * delivery hook the syscall return path calls.
+- `sigstate_share` (function) `headers/sched.h:462` `struct sigstate *sigstate_share(struct sigstate *parent);`
+- `sigstate_release` (function) `headers/sched.h:463` `void sigstate_release(struct sigstate *st);`
+- `sigstate_exec` (function) `headers/sched.h:464` `void sigstate_exec(struct sigstate *st);`
+- `signal_send` (function) `headers/sched.h:465` `int signal_send(int pid, int sig);`
+- `signal_send_pgrp` (function) `headers/sched.h:466` `int signal_send_pgrp(int pgid, int sig);`
+- `signal_pending_current` (function) `headers/sched.h:467` `int signal_pending_current(void);`
+- `signal_notify_locked` (function) `headers/sched.h:468` `void signal_notify_locked(proc_t *parent, int sig);`
+- `signal_deliver_at_return` (function) `headers/sched.h:469` `void signal_deliver_at_return(void);`
+- `sys_linux_sigaction` (function) `headers/sched.h:470` `long sys_linux_sigaction(long a1, long a2, long a3, long a4, long a5, long a6);`
+- `sys_linux_sigprocmask` (function) `headers/sched.h:471` `long sys_linux_sigprocmask(long a1, long a2, long a3, long a4, long a5, long a6);`
+- `sys_linux_sigreturn` (function) `headers/sched.h:472` `long sys_linux_sigreturn(long a1, long a2, long a3, long a4, long a5, long a6);`
+- `fork_child_settid` (function) `headers/sched.h:475` `void fork_child_settid(void);` -- struct sigstate *sigstate_fork(struct sigstate *parent); struct sigstate *sigstate_share(struct sigstate *parent)...
+- `aslr_stack_bytes` (function) `headers/sched.h:485` `unsigned long aslr_stack_bytes(void);` -- ASLR jitter, fresh per exec (TSC + ticks + per-exec counter, never zero for stack/brk so consecutive execs differ...
+- `aslr_brk_pages` (function) `headers/sched.h:486` `unsigned long aslr_brk_pages(void);`
+- `aslr_mmap_pages` (function) `headers/sched.h:487` `unsigned long aslr_mmap_pages(void);`
+- `aslr_dyn_base` (function) `headers/sched.h:488` `unsigned long aslr_dyn_base(void);`
+- `failure` (function) `headers/sched.h:493` `* failure (negative errno);`
+- `do_execve` (function) `headers/sched.h:494` `long do_execve(char *kpath, int kargc, char **kargv);` -- do_execve() - replace the caller's image with a fresh ET_EXEC/ET_DYN program (kernel/sched.c).
+- `do_thread_spawn` (function) `headers/sched.h:495` `long do_thread_spawn(unsigned long fn, unsigned long stack, unsigned long arg);`
+- `do_waitpid` (function) `headers/sched.h:497` `int do_waitpid(int pid);`
+- `do_waitpid_nb` (function) `headers/sched.h:498` `int do_waitpid_nb(int pid);`
+- `shell_reap_nb` (function) `headers/sched.h:499` `int shell_reap_nb(int *pid_out, int *code_out);`
+- `shell_reap_one` (function) `headers/sched.h:500` `int shell_reap_one(int pid, int *code_out);`
+- `shell_nchildren` (function) `headers/sched.h:501` `int shell_nchildren(void);`
+- `do_waitpid_linux` (function) `headers/sched.h:513` `int do_waitpid_linux(int pid, int options, int *found, int *kind);` -- int      shell_reap_nb(int *pid_out, int *code_out); int      shell_reap_one(int pid, int *code_out); int...
+- `do_kill` (function) `headers/sched.h:514` `int do_kill(int pid);`
+- `do_getpgid` (function) `headers/sched.h:519` `int do_getpgid(int pid);` -- Process groups and sessions (POSIX job control): 0 means the caller for the pid argument and "the target's own pid"...
+- `do_setpgid` (function) `headers/sched.h:520` `int do_setpgid(int pid, int pgid);`
+- `do_setsid` (function) `headers/sched.h:521` `int do_setsid(void);`
+- `do_getsid` (function) `headers/sched.h:522` `int do_getsid(int pid);`
+- `timer_tick` (function) `headers/sched.h:523` `void timer_tick(void);`
+- `pt_clone_user` (function) `headers/sched.h:526` `uint64_t pt_clone_user(uint64_t parent_cr3);` -- Process groups and sessions (POSIX job control): 0 means the caller for the pid argument and "the target's own pid"...
+- `pt_free_user` (function) `headers/sched.h:527` `void pt_free_user(uint64_t cr3);`
+- `caller` (function) `headers/sched.h:532` `* caller (shell mrun) reaps it with do_waitpid. Returns pid or -1. * Programs using mmap/VMA or expecting a shared...`
 
 ## headers/seccomp_bpf.h
 Imported by: `kernel/proc_sec.c`, `kernel/seccomp_bpf.c`, `tests/test_seccomp_bpf.c`
@@ -184,13 +229,14 @@ Imported by: `kernel/syscalls.c`, `tests/test_select_map.c`
                                  ...` -- (rv & (SELECT_POLLOUT | SELECT_POLLERR))) { select_fd_put(wout, fd); any = 1; } if (eout && select_fd_isset(ein, fd)...
 
 ## headers/shell.h
-Depends on: `headers/kernel.h`, `headers/kernel/console_in.h`
+Depends on: `headers/cred.h`, `headers/kernel.h`, `headers/kernel/console_in.h`
 Imported by: `kernel/editor.c`, `kernel/shell.c`, `kernel/syscalls.c`
-- `shell_readline_buf` (function) `headers/shell.h:18` `void shell_readline_buf(char *buf, int size);` -- Read one line into buf with arrow-key editing; used by the built-in * editor to edit file text.
-- `shell_parse` (function) `headers/shell.h:21` `int shell_parse(char *line, char **argv, int max_args);` -- Read one line into buf with arrow-key editing; used by the built-in * editor to edit file text. void...
-- `shell_parse_long` (function) `headers/shell.h:29` `int shell_parse_long(const char *s, long *out);` -- Strict signed decimal parse for numeric shell/editor operands: an optional sign followed by at least one digit...
-- `shell_parse_pid` (function) `headers/shell.h:34` `int shell_parse_pid(const char *s, int min_pid, int *out);` -- Bounded pid parse: strict shell_parse_long plus min_pid <= pid < MAX_PROCS.
-- `shell_cmd_sh` (function) `headers/shell.h:39` `int shell_cmd_sh(int argc, char **argv);` -- Execute a shell script: read `path` line by line, skip blanks and `#` comments, parse each line and dispatch it...
+- `shell_readline_buf` (function) `headers/shell.h:19` `void shell_readline_buf(char *buf, int size);` -- Read one line into buf with arrow-key editing; used by the built-in * editor to edit file text.
+- `shell_parse` (function) `headers/shell.h:22` `int shell_parse(char *line, char **argv, int max_args);` -- Read one line into buf with arrow-key editing; used by the built-in * editor to edit file text. void...
+- `shell_parse_long` (function) `headers/shell.h:30` `int shell_parse_long(const char *s, long *out);` -- Strict signed decimal parse for numeric shell/editor operands: an optional sign followed by at least one digit...
+- `shell_parse_pid` (function) `headers/shell.h:35` `int shell_parse_pid(const char *s, int min_pid, int *out);` -- Bounded pid parse: strict shell_parse_long plus min_pid <= pid < MAX_PROCS.
+- `shell_login_post` (function) `headers/shell.h:40` `int shell_login_post(const cred_t *c);` -- Post a login-session request the native shell picks up when it regains control: it swaps in c's identity until `exit`.
+- `shell_cmd_sh` (function) `headers/shell.h:45` `int shell_cmd_sh(int argc, char **argv);` -- Execute a shell script: read `path` line by line, skip blanks and `#` comments, parse each line and dispatch it...
 
 ## headers/sign.h
 Imported by: `kernel/ed25519.c`, `kernel/loader.c`, `tests/test_sign.c`
@@ -217,7 +263,8 @@ Imported by: `kernel/sched.c`, `kernel/shell.c`, `kernel/spawn.c`, `kernel/sysca
 - `spawn_copy_argv` (function) `headers/spawn.h:39` `char **spawn_copy_argv(int argc, const char **uargv);` -- Docstring: Copy user argv into kernel memory, zero terminated.
 - `spawn_free_argv` (function) `headers/spawn.h:42` `void spawn_free_argv(char **kargv, int argc);` -- Docstring: Copy user argv into kernel memory, zero terminated.
 - `spawn_load_image` (function) `headers/spawn.h:45` `unsigned char *spawn_load_image(const char *resolved, unsigned *size_out);` -- Docstring: Copy user argv into kernel memory, zero terminated.
-- `spawn_execute` (function) `headers/spawn.h:48` `int spawn_execute(const char *resolved, const char *redirect, unsigned char *data, unsigned data_size, int argc...` -- Docstring: Copy user argv into kernel memory, zero terminated.
+- `spawn_image_owner` (function) `headers/spawn.h:46` `int spawn_image_owner(const char *resolved, uint32_t *uid, uint32_t *gid, uint32_t *mode);`
+- `spawn_execute` (function) `headers/spawn.h:50` `int spawn_execute(const char *resolved, const char *redirect, unsigned char *data, unsigned data_size, int argc...` -- Docstring: Copy user argv into kernel memory, zero terminated.
 
 ## headers/spinlock.h
 Imported by: `drivers/pcm2.c`, `headers/futex.h`, `headers/kernel.h`, `headers/percpu_rq.h`, `headers/rcu.h`, `headers/sched.h`, `headers/smp.h`, `headers/sync.h`, `kernel/mm/tlb.c`
@@ -283,8 +330,13 @@ Imported by: `kernel/proc_sec.c`, `kernel/syscalls.c`, `kernel/syscalls_proc.c`
 - `sys_linux_exit` (function) `headers/syscalls_proc.h:22` `long sys_linux_exit(long a1, long a2, long a3, long a4, long a5, long a6);`
 - `sys_linux_wait4` (function) `headers/syscalls_proc.h:23` `long sys_linux_wait4(long a1, long a2, long a3, long a4, long a5, long a6);`
 - `sys_linux_kill` (function) `headers/syscalls_proc.h:24` `long sys_linux_kill(long a1, long a2, long a3, long a4, long a5, long a6);`
-- `linux_signal_fatal` (function) `headers/syscalls_proc.h:31` `int linux_signal_fatal(long sig);` -- Linux signal numbers 1..LINUX_SIGNAL_MAX; a fatal one ends its target. * The foreground shell reports a signal death...
-- `do_proc_exit` (function) `headers/syscalls_proc.h:34` `long do_proc_exit(long code);` -- Linux signal numbers 1..LINUX_SIGNAL_MAX; a fatal one ends its target. * The foreground shell reports a signal death...
+- `sys_linux_setpgid` (function) `headers/syscalls_proc.h:25` `long sys_linux_setpgid(long a1, long a2, long a3, long a4, long a5, long a6);`
+- `sys_linux_getpgrp` (function) `headers/syscalls_proc.h:26` `long sys_linux_getpgrp(long a1, long a2, long a3, long a4, long a5, long a6);`
+- `sys_linux_getpgid` (function) `headers/syscalls_proc.h:27` `long sys_linux_getpgid(long a1, long a2, long a3, long a4, long a5, long a6);`
+- `sys_linux_setsid` (function) `headers/syscalls_proc.h:28` `long sys_linux_setsid(long a1, long a2, long a3, long a4, long a5, long a6);`
+- `sys_linux_getsid` (function) `headers/syscalls_proc.h:29` `long sys_linux_getsid(long a1, long a2, long a3, long a4, long a5, long a6);`
+- `linux_signal_fatal` (function) `headers/syscalls_proc.h:36` `int linux_signal_fatal(long sig);` -- Linux signal numbers 1..LINUX_SIGNAL_MAX; a fatal one ends its target. * The foreground shell reports a signal death...
+- `do_proc_exit` (function) `headers/syscalls_proc.h:39` `long do_proc_exit(long code);` -- Linux signal numbers 1..LINUX_SIGNAL_MAX; a fatal one ends its target. * The foreground shell reports a signal death...
 
 ## headers/tick.h
 Imported by: `kernel/sched.c`, `kernel/tick.c`, `tests/test_tick.c`
@@ -355,133 +407,17 @@ Imported by: `net/tls.c`, `net/tls_crypto.c`, `net/tls_x509.c`, `progs/tls_u/tls
 - `tls_u_close` (function) `headers/tls_port.h:84` `void tls_u_close(int fd);`
 - `syscall` (function) `headers/tls_port.h:95` `* the MiniOS DNS syscall (200, invoked sig-0-safe). 0 on success. */ int tls_u_resolve(const char *host, unsigned...`
 
-## headers/vga_fb.h
-Depends on: `headers/wm_notify.h`, `progs/minios_abi.h`
-Imported by: `drivers/kbd.c`, `drivers/usbhid.c`, `kernel.c`, `kernel/console.c`, `kernel/console_in.c`, `kernel/exec.c`, `kernel/loader.c`, `kernel/minifetch.c`, `kernel/mm/cow.c`, `kernel/mm/paging.c`, `kernel/panic.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `kernel/vga_cursor.c`, `kernel/vga_fb.c`, `kernel/vga_fx.c`, `progs/src/freedom_wl.c`
-- `fb_bytes_per_pixel` (function) `headers/vga_fb.h:30` `int fb_bytes_per_pixel(void);` -- Bytes per framebuffer pixel derived from fb_bpp (1 for 8-bit, 3 for 24, * 4 for 32).
-- `vga_fb_read_rgb` (function) `headers/vga_fb.h:34` `unsigned long vga_fb_read_rgb(int x, int y);` -- Read one desktop pixel as packed 0x00RRGGBB (palette-resolved in 8-bit mode, native in true color).
-- `vga_fb_set_gfx_palette` (function) `headers/vga_fb.h:38` `void vga_fb_set_gfx_palette(const unsigned char *pal);` -- Store the graphics program's 768-byte palette (SYS_PALETTE).
-- `vga_fb_boot_config` (function) `headers/vga_fb.h:40` `void vga_fb_boot_config(void);`
-- `SYS_DOOM_FRAME` (function) `headers/vga_fb.h:44` `* and calls SYS_DOOM_FRAME (211) to have the kernel composite it onto the * desktop at its native resolution, so the...`
-- `SYS_NK_FRAME` (function) `headers/vga_fb.h:63` `* SYS_NK_FRAME (220);`
-- `vga_fb_blit_nk_window` (function) `headers/vga_fb.h:75` `void vga_fb_blit_nk_window(void);` -- RGB companion buffer (3 bytes per pixel, R,G,B order, NK_W x NK_H).
-- `vga_fb_blit_nk_rgb_window` (function) `headers/vga_fb.h:76` `void vga_fb_blit_nk_rgb_window(void);`
-- `below` (function) `headers/vga_fb.h:99` `* file below (800x600 RGB PNG on the ramdisk, produced by * tools/gen_desktop_pngs.py) is decoded once per boot via...`
-- `vga_fb_init` (function) `headers/vga_fb.h:177` `void vga_fb_init(void);` -- A scrollback line can be up to the widest terminal (TERM_MAX_COLS), and a long logical line that wrapped across...
-- `vga_fb_term_ring_init` (function) `headers/vga_fb.h:182` `void vga_fb_term_ring_init(void);` -- Feed one completed console line into the terminal history (the text-mode console has no other history) and page that...
-- `vga_fb_term_feed` (function) `headers/vga_fb.h:183` `void vga_fb_term_feed(const char *line, int len);`
-- `vga_fb_history_page` (function) `headers/vga_fb.h:184` `void vga_fb_history_page(int dir);`
-- `vga_fb_clear` (function) `headers/vga_fb.h:185` `void vga_fb_clear(void);`
-- `vga_fb_pixel` (function) `headers/vga_fb.h:186` `void vga_fb_pixel(int x, int y, uint8_t color);`
-- `vga_fb_rect` (function) `headers/vga_fb.h:187` `void vga_fb_rect(int x, int y, int w, int h, uint8_t color);`
-- `vga_fb_pixel_rgb` (function) `headers/vga_fb.h:189` `void vga_fb_pixel_rgb(int x, int y, uint8_t r, uint8_t g, uint8_t b);` -- Feed one completed console line into the terminal history (the text-mode console has no other history) and page that...
-- `vga_fb_rect_rgb` (function) `headers/vga_fb.h:190` `void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b);`
-- `vga_fb_char` (function) `headers/vga_fb.h:191` `void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg);`
-- `vga_fb_str` (function) `headers/vga_fb.h:192` `void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg);`
-- `vga_fb_putc_term` (function) `headers/vga_fb.h:193` `void vga_fb_putc_term(char c);`
-- `vga_fb_puts_term` (function) `headers/vga_fb.h:194` `void vga_fb_puts_term(const char *s);`
-- `term_clear` (function) `headers/vga_fb.h:195` `void term_clear(void);`
-- `vga_fb_text_cursor` (function) `headers/vga_fb.h:196` `void vga_fb_text_cursor(int col);`
-- `vga_fb_hide_text_cursor` (function) `headers/vga_fb.h:197` `void vga_fb_hide_text_cursor(void);`
-- `fb_read_packed` (function) `headers/vga_fb.h:200` `unsigned long fb_read_packed(int x, int y);` -- Packed-pixel primitives (0x00RRGGBB): the cursor layer draws through * these so it never touches raw framebuffer...
-- `fb_write_packed` (function) `headers/vga_fb.h:201` `void fb_write_packed(int x, int y, unsigned long rgb);`
-- `vga_fb_draw_desktop` (function) `headers/vga_fb.h:202` `void vga_fb_draw_desktop(void);`
-- `vga_fb_toggle_fullscreen` (function) `headers/vga_fb.h:203` `void vga_fb_toggle_fullscreen(void);`
-- `vga_fb_move_terminal` (function) `headers/vga_fb.h:204` `void vga_fb_move_terminal(int dx, int dy);`
-- `vga_fb_snap_window` (function) `headers/vga_fb.h:205` `void vga_fb_snap_window(int zone);`
-- `vga_fb_resize` (function) `headers/vga_fb.h:206` `void vga_fb_resize(int dcols, int drows);`
-- `vga_fb_reset_default` (function) `headers/vga_fb.h:207` `void vga_fb_reset_default(void);`
-- `vga_fb_toggle_minimize` (function) `headers/vga_fb.h:208` `void vga_fb_toggle_minimize(void);`
-- `vga_fb_is_minimized` (function) `headers/vga_fb.h:209` `int vga_fb_is_minimized(void);`
-- `vga_fb_is_fullscreen` (function) `headers/vga_fb.h:210` `int vga_fb_is_fullscreen(void);`
-- `vga_fb_gfx_set_fullscreen` (function) `headers/vga_fb.h:218` `int vga_fb_gfx_set_fullscreen(int on);` -- Graphics window view (headers/wm_gfxview.h owns the math).
-- `vga_fb_gfx_set_hidden` (function) `headers/vga_fb.h:219` `int vga_fb_gfx_set_hidden(int hide);`
-- `vga_fb_gfx_view_name` (function) `headers/vga_fb.h:220` `const char *vga_fb_gfx_view_name(void);`
-- `vga_fb_gfx_origin` (function) `headers/vga_fb.h:221` `void vga_fb_gfx_origin(int *x, int *y);`
-- `vga_fb_gfx_map_mouse` (function) `headers/vga_fb.h:222` `void vga_fb_gfx_map_mouse(int *x, int *y);`
-- `fb_write_row_packed` (function) `headers/vga_fb.h:224` `void fb_write_row_packed(int x, int y, const unsigned int *src, int n);` -- Graphics window view (headers/wm_gfxview.h owns the math).
-- `fb_read_row_packed` (function) `headers/vga_fb.h:225` `void fb_read_row_packed(int x, int y, unsigned int *dst, int n);`
-- `vga_fb_close_active` (function) `headers/vga_fb.h:226` `int vga_fb_close_active(void);`
-- `vga_fb_focus_next` (function) `headers/vga_fb.h:230` `void vga_fb_focus_next(void);` -- Multi-window manager: Alt-Tab focus cycle, Super-Tab tiling, second * terminal.
-- `vga_fb_focus_id` (function) `headers/vga_fb.h:231` `int vga_fb_focus_id(int id);`
-- `vga_fb_focus_get` (function) `headers/vga_fb.h:232` `int vga_fb_focus_get(void);`
-- `vga_fb_focus_event` (function) `headers/vga_fb.h:235` `const wm_notify_event_t *vga_fb_focus_event(void);` -- Focus event bus (wm_notify.h): last move for serial-observable state, * plus programmatic reporting for focus moves...
-- `vga_fb_focus_report` (function) `headers/vga_fb.h:236` `void vga_fb_focus_report(int before, int source);`
-- `vga_fb_theme_name` (function) `headers/vga_fb.h:237` `int vga_fb_theme_name(char *dst, int cap);`
-- `vga_fb_ps2_owner` (function) `headers/vga_fb.h:243` `int vga_fb_ps2_owner(int pid);` -- PS/2 ownership for pid: 1 when pid may consume the keyboard port.
-- `vga_fb_nterms_get` (function) `headers/vga_fb.h:244` `int vga_fb_nterms_get(void);`
-- `vga_fb_term_split` (function) `headers/vga_fb.h:245` `int vga_fb_term_split(void);`
-- `vga_fb_term_close_focused` (function) `headers/vga_fb.h:246` `int vga_fb_term_close_focused(void);`
-- `vga_fb_tile_all` (function) `headers/vga_fb.h:247` `void vga_fb_tile_all(void);`
-- `vga_fb_layout_set` (function) `headers/vga_fb.h:248` `int vga_fb_layout_set(int mode);`
-- `vga_fb_layout_cycle` (function) `headers/vga_fb.h:249` `void vga_fb_layout_cycle(void);`
-- `vga_fb_layout_get` (function) `headers/vga_fb.h:250` `int vga_fb_layout_get(void);`
-- `vga_fb_layout_name` (function) `headers/vga_fb.h:251` `const char *vga_fb_layout_name(void);`
-- `vga_fb_list_windows` (function) `headers/vga_fb.h:252` `void vga_fb_list_windows(void);`
-- `wm_close_pending` (function) `headers/vga_fb.h:253` `int wm_close_pending(void);`
-- `wm_clear_close` (function) `headers/vga_fb.h:254` `void wm_clear_close(void);`
-- `wm_gfx_mode_active` (function) `headers/vga_fb.h:255` `int wm_gfx_mode_active(void);`
-- `vga_fb_mouse_tick` (function) `headers/vga_fb.h:256` `void vga_fb_mouse_tick(void);`
-- `vga_fb_wait_tick` (function) `headers/vga_fb.h:260` `void vga_fb_wait_tick(void);` -- Desktop tick for a kernel wait loop (foreground process wait, mrun): runs vga_fb_mouse_tick at DESKTOP_TICK_INTERVAL...
-- `vga_fb_mouse_init` (function) `headers/vga_fb.h:261` `void vga_fb_mouse_init(void);`
-- `dock_bounce_counts` (function) `headers/vga_fb.h:264` `void dock_bounce_counts(unsigned long *kicks, unsigned long *paints);` -- Dock click bounce (Mac style): arm count and strip repaints while live, * for the serial-observable proof (`wm...
-- `dock_click_count` (function) `headers/vga_fb.h:265` `void dock_click_count(unsigned long *edges);`
-- `dock_pending_active` (function) `headers/vga_fb.h:266` `int dock_pending_active(void);`
-- `dock_mag_counts` (function) `headers/vga_fb.h:269` `void dock_mag_counts(int *level, unsigned long *paints);` -- Fluid dock magnification (headers/wm_dock.h): live bell level * (0..WM_DOCK_LEVEL_ONE) and the strip repaints that...
-- `chrome_blur_counts` (function) `headers/vga_fb.h:272` `void chrome_blur_counts(int *active, unsigned long *panels);` -- Frosted glass (headers/wm_blur.h): whether translucent panels blur their * backdrop right now and how many have...
-- `pixels` (function) `headers/vga_fb.h:276` `* are heap buffers of packed pixels (fb_read_packed order), 0 on OOM or a * degenerate rect. A disabled effect or a...`
-- `vga_fx_enabled` (function) `headers/vga_fb.h:280` `int vga_fx_enabled(void);`
-- `vga_fx_snap_rect` (function) `headers/vga_fb.h:281` `unsigned int *vga_fx_snap_rect(int x, int y, int w, int h);`
-- `vga_fx_restore_rect` (function) `headers/vga_fb.h:282` `void vga_fx_restore_rect(int x, int y, int w, int h, const unsigned int *buf);`
-- `vga_fx_free` (function) `headers/vga_fb.h:283` `void vga_fx_free(unsigned int *buf);`
-- `vga_fx_melt_rect` (function) `headers/vga_fb.h:284` `void vga_fx_melt_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb);`
-- `vga_fx_melt_from_black` (function) `headers/vga_fb.h:286` `void vga_fx_melt_from_black(int x, int y, int w, int h, const unsigned int *newb);`
-- `vga_fx_burn_rect` (function) `headers/vga_fb.h:287` `void vga_fx_burn_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb, int stride);`
-- `vga_fx_genie_rect` (function) `headers/vga_fb.h:289` `void vga_fx_genie_rect(int wx, int wy, int ww, int wh, int tx, int ty, const unsigned int *bgb, const unsigned int...`
-- `vga_fb_set_gfx_mode` (function) `headers/vga_fb.h:303` `void vga_fb_set_gfx_mode(int on);` -- Graphics-mode pointer.
-
-## headers/vga_fx.h
-Imported by: `kernel/vga_fb.c`, `kernel/vga_fx.c`, `tests/test_fx.c`
-- `vga_fx_rand` (function) `headers/vga_fx.h:30` `static inline unsigned long vga_fx_rand(unsigned long *s)` -- typedef struct { int step_px; int frame_ms; int max_delay; unsigned long seed; } vga_fx_config_t; /** Docstring...
-- `vga_fx_init_cols` (function) `headers/vga_fx.h:47` `static inline int vga_fx_init_cols(const vga_fx_config_t *cfg, int *cols, int w)` -- Docstring: Seed consecutive column fronts with staggered delays.
-- `vga_fx_advance` (function) `headers/vga_fx.h:71` `static inline int vga_fx_advance(const vga_fx_config_t *cfg, int *cols, int w, int h)` -- Docstring: Advance every column front one melt frame. * Returns 1 when every front reached the rect bottom, 0 otherwise.
-- `vga_fx_front` (function) `headers/vga_fx.h:97` `static inline int vga_fx_front(int col_y, int h)` -- done = 0; } else if (cols[i] < h) { int dy = (cols[i] < 16) ? cols[i] + 1 : step; cols[i] += dy; if (cols[i] > h) {...
-- `vga_fx_clamp_rect` (function) `headers/vga_fx.h:109` `static inline int vga_fx_clamp_rect(int *x, int *y, int *w, int *h, int fb_w, int fb_h)` -- /** Docstring: Rows [0, front) of one column already show the new frame. static inline int vga_fx_front(int col_y...
-- `vga_fx_smooth` (function) `headers/vga_fx.h:177` `static inline int vga_fx_smooth(int q)` -- Docstring: Integer smoothstep of q in [0, PROG_ONE]: slow start, slow * end, the ease every genie row follows.
-- `vga_fx_hash2` (function) `headers/vga_fx.h:191` `static inline unsigned long vga_fx_hash2(int x, int y, unsigned long seed)` -- static inline int vga_fx_smooth(int q) { long v; if (q <= 0) { return 0; } if (q >= VGA_FX_PROG_ONE) { return...
-- `vga_fx_noise` (function) `headers/vga_fx.h:204` `static inline int vga_fx_noise(int x, int y, int cell, unsigned long seed)` -- Docstring: Bilinear value noise in [0, 255] over cells of `cell` pixels * (x and y non-negative).
-- `vga_fx_burn_span` (function) `headers/vga_fx.h:230` `static inline int vga_fx_burn_span(const vga_fx_motion_t *cfg)` -- Docstring: Total progress the burn runs over: the climb, the noise * spread and the flame thickness.
-- `vga_fx_burn_threshold` (function) `headers/vga_fx.h:241` `static inline int vga_fx_burn_threshold(const vga_fx_motion_t *cfg, int lx, int ly, int w, int h)` -- Docstring: Ignition time of window pixel (lx, ly) of a w x h window: the bottom ignites first and the front climbs...
-- `vga_fx_burn_pixel` (function) `headers/vga_fx.h:260` `static inline int vga_fx_burn_pixel(const vga_fx_motion_t *cfg, int thr, int prog, int *heat)` -- Docstring: What one pixel shows at progress `prog` given its ignition time: *heat is the flame overlay strength (0...
-- `vga_fx_fire_color` (function) `headers/vga_fx.h:289` `static inline unsigned int vga_fx_fire_color(int heat)` -- Docstring: Flame colour (0x00RRGGBB) of a heat: dark red embers up * through red, orange and yellow to a white-hot core.
-- `vga_fx_mix` (function) `headers/vga_fx.h:319` `static inline unsigned int vga_fx_mix(unsigned int a, unsigned int b, int alpha)` -- } t = ((heat - seg * VGA_FX_HEAT_STEP) * 256) / VGA_FX_HEAT_STEP; if (t > 256) { t = 256; } for (i = 0; i < 3; i++)...
-- `vga_fx_burn_compose` (function) `headers/vga_fx.h:340` `static inline unsigned int vga_fx_burn_compose(unsigned int base, int heat)` -- Docstring: Final pixel of a burn: the base frame pixel under the flame overlay, whose opacity grows with the square...
-- `longer` (function) `headers/vga_fx.h:353` `* longer (the lag), every row follows the same smoothstep toward the
- * target and narrows to gen...`
-
-## headers/vma.h
-Imported by: `headers/kernel.h`, `headers/sched.h`, `headers/spawn.h`, `kernel/spawn.c`, `tests/test_fault.c`, `tests/test_vma.c`, `tests/test_vma_bench.c`, `vma.c`
-- `vma_tree_init` (function) `headers/vma.h:64` `void vma_tree_init(void);`
-- `vma_tree_insert` (function) `headers/vma.h:65` `vma_node_t *vma_tree_insert(vma_node_t **root, unsigned long base, unsigned long len);`
-- `vma_tree_find` (function) `headers/vma.h:66` `vma_node_t *vma_tree_find(vma_node_t *root, unsigned long base);`
-- `vma_tree_find_containing` (function) `headers/vma.h:67` `vma_node_t *vma_tree_find_containing(vma_node_t *root, unsigned long va);`
-- `vma_tree_delete` (function) `headers/vma.h:68` `int vma_tree_delete(vma_node_t **root, unsigned long base);`
-- `vma_ctx_init` (function) `headers/vma.h:69` `void vma_ctx_init(vma_ctx_t *c, vma_node_t *pool);`
-- `vma_ctx_bind` (function) `headers/vma.h:70` `void vma_ctx_bind(vma_ctx_t *c);`
-- `vma_ctx_save` (function) `headers/vma.h:71` `void vma_ctx_save(vma_ctx_t *c);`
-- `vma_view_save` (function) `headers/vma.h:86` `void vma_view_save(vma_view_t *v);`
-- `vma_view_load` (function) `headers/vma.h:87` `void vma_view_load(const vma_view_t *v);`
-- `vma_ctx_alloc` (function) `headers/vma.h:90` `vma_ctx_t *vma_ctx_alloc(void);` -- Heap-backed contexts live in sched.c (vma.c stays host-testable): * alloc returns a fresh context with a private...
-- `vma_ctx_free` (function) `headers/vma.h:91` `void vma_ctx_free(vma_ctx_t *c);`
-
-## headers/wm_blur.h
-Imported by: `kernel/vga_fb.c`, `tests/test_blur.c`
-- `wm_blur_config_valid` (function) `headers/wm_blur.h:50` `static inline int wm_blur_config_valid(const wm_blur_config_t *cfg)` -- Docstring: Default frost: two passes of a 9-pixel box (radius 4), a triangle kernel 17 pixels wide that hides text...
-- `wm_blur_line_len` (function) `headers/wm_blur.h:58` `static inline unsigned long wm_blur_line_len(int w, int h)` -- Docstring: Scratch entries wm_blur_rect needs for a w by h rect: one * full line in either direction.
-- `wm_blur_recip` (function) `headers/wm_blur.h:68` `static inline unsigned long wm_blur_recip(int win)` -- Docstring: Reciprocal of a window of win pixels, rounded up, in * WM_BLUR_RECIP_SHIFT fixed point.
-- `wm_blur_edge` (function) `headers/wm_blur.h:84` `static inline int wm_blur_edge(int i, int n)` -- Docstring: Rounded average of a channel sum over win pixels through * the reciprocal: equals (sum + win / 2) / win...
-- `wm_blur_line` (function) `headers/wm_blur.h:93` `static inline void wm_blur_line(unsigned int *px, long stride, int n, int radius,
-               ...` -- Docstring: Box-blur one line of n pixels spaced stride entries apart, in place. line is a scratch of at least n...
+## headers/tty.h
+Imported by: `kernel.c`, `kernel/console_in.c`, `kernel/shell.c`, `kernel/syscalls.c`, `kernel/tty.c`, `tests/test_tty.c`
+- `programs` (function) `headers/tty.h:6` `* programs (glibc, libc-less ones with raw syscalls) share one ABI: * [0..3] c_iflag [4..7] c_oflag [8..11] c_cflag...`
+- `tty_init` (function) `headers/tty.h:66` `void tty_init(tty_t *t, void (*putc)(int));`
+- `tty_reset_input` (function) `headers/tty.h:67` `void tty_reset_input(tty_t *t);`
+- `tty_feed` (function) `headers/tty.h:68` `void tty_feed(tty_t *t, int c);`
+- `tty_ready` (function) `headers/tty.h:69` `unsigned tty_ready(const tty_t *t);`
+- `tty_take` (function) `headers/tty.h:70` `unsigned tty_take(tty_t *t, char *buf, unsigned n);`
+- `tty_eof` (function) `headers/tty.h:71` `int tty_eof(tty_t *t);`
+- `tty_get_attrs` (function) `headers/tty.h:72` `int tty_get_attrs(const tty_t *t, unsigned char *out);`
+- `tty_set_attrs` (function) `headers/tty.h:73` `int tty_set_attrs(tty_t *t, const unsigned char *in);`
 
 
 Next: [API_p6.md](API_p6.md)

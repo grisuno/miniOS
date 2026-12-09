@@ -1,5 +1,177 @@
-# Subsystem: src (page 3 of 3)
+# Subsystem: src (page 3 of 4)
 Previous: [KB_src_p2.md](KB_src_p2.md)
+
+## progs/src/mtop.c
+- Doc: ASCII real-time system monitor for MiniOS.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `sc3` (function, line 63) `static long sc3(long n, long a1, long a2, long a3)`
+  - `mtop_time` (function, line 72) `static long mtop_time(void)`
+  - `mtop_rtc` (function, line 76) `static long mtop_rtc(int *h, int *m, int *s)`
+  - `mtop_key` (function, line 80) `static long mtop_key(void)`
+  - `mtop_minfo` (function, line 84) `static long mtop_minfo(long sel, long *o1, long *o2)`
+  - `emit` (function, line 90) `static void emit(char *s)`
+  - `mtop_quit_key` (function, line 94) `static int mtop_quit_key(long k)`
+  - `mtop_clear_ansi` (function, line 103) `static void mtop_clear_ansi(void)`
+  - `mtop_clear` (function, line 113) `static void mtop_clear(void)`
+  - `mtop_atoi` (function, line 117) `static int mtop_atoi(char *s)`
+  - `mtop_putu` (function, line 136) `static void mtop_putu(long v)`
+  - `mtop_put2` (function, line 158) `static void mtop_put2(int v)`
+  - `mtop_put_kb` (function, line 163) `static void mtop_put_kb(long kb)`
+  - `mtop_bar` (function, line 179) `static void mtop_bar(long v, long max, int w)`
+  - `mtop_hist_max` (function, line 194) `static long mtop_hist_max(long *h, int n)`
+  - `mtop_hist_push` (function, line 204) `static void mtop_hist_push(long *h, long v)`
+  - `mtop_spark` (function, line 214) `static void mtop_spark(long *h, int n)`
+  - `mtop_mem` (function, line 242) `static long mtop_mem(long *used, long *freeb, long *total)`
+  - `mtop_cpu` (function, line 253) `static long mtop_cpu(long *count, long *busy)`
+  - `mtop_disk_open` (function, line 289) `static void mtop_disk_open(void)`
+  - `mtop_disk_read` (function, line 313) `static long mtop_disk_read(long *bytes)`
+  - `mtop_net_probe` (function, line 337) `static long mtop_net_probe(long *dns_ms, long *sock_ok)`
+  - `mtop_frame` (function, line 355) `static void mtop_frame(int n)`
+  - `main` (function, line 531) `int main(int argc, char **argv)`
+  - `syscall` (function, line 12) `* * All system figures come from the MINFO syscall (251): heap used / * free, ramdisk used / cap, MiniFS free /...`
+  - `putchar` (function, line 35) `int putchar();`
+  - `strlen` (function, line 36) `int strlen();`
+  - `strcmp` (function, line 37) `int strcmp();`
+  - `fopen` (function, line 38) `void *fopen();`
+  - `fclose` (function, line 39) `int fclose();`
+  - `fread` (function, line 40) `int fread();`
+  - `rewind` (function, line 41) `void rewind();`
+  - `socket` (function, line 42) `int socket();`
+  - `close` (function, line 43) `int close();`
+  - `net_dns_resolve` (function, line 44) `int net_dns_resolve();`
+  - `MTOP_HIST` (macro, line 46) `#define MTOP_HIST`
+  - `MTOP_DISK_BUF` (macro, line 47) `#define MTOP_DISK_BUF`
+  - `MTOP_DISK_MAX` (macro, line 48) `#define MTOP_DISK_MAX`
+  - `MTOP_MINFO` (macro, line 49) `#define MTOP_MINFO`
+
+## progs/src/mvrn.c
+- Doc: mvrn -- rename(82) syscall probe.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `mvrn_sc3` (function, line 9) `static long mvrn_sc3(long n, long a1, long a2, long a3)`
+  - `mvrn_write` (function, line 16) `static void mvrn_write(const char *s, unsigned long len)`
+  - `mvrn_exit` (function, line 20) `static void mvrn_exit(long code)`
+  - `mvrn_fail` (function, line 24) `static void mvrn_fail(int step)`
+  - `lmain` (function, line 32) `int lmain(void)`
+
+## progs/src/nx.c
+- Doc: NX probe.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `write_str` (function, line 11) `static long write_str(const char *s, long n)`
+  - `exit_now` (function, line 19) `static void exit_now(long code)`
+  - `_start` (function, line 23) `void _start(void)`
+
+## progs/src/opl3.c
+- Doc: opl3_set_instrument: } static long sys_open(long on) { long r; __asm__...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `note_t` (struct, line 102)
+  - `sys_time` (function, line 36) `static long sys_time(void)`
+  - `sys_open` (function, line 39) `static long sys_open(long on)`
+  - `sys_submit` (function, line 42) `static long sys_submit(const void *buf, long len)`
+  - `busy_ms` (function, line 46) `static void busy_ms(long ms)`
+  - `opl3_set_instrument` (function, line 52) `static void opl3_set_instrument(opl3_chip *chip)`
+  - `opl3_note` (function, line 69) `static void opl3_note(opl3_chip *chip, unsigned block, unsigned fnum, int on)`
+  - `render` (function, line 77) `static void render(opl3_chip *chip, long ms, long *fail)`
+  - `main` (function, line 107) `int main(void)`
+  - `SYS_TIME` (macro, line 21) `#define SYS_TIME`
+  - `SYS_SB16_OPEN` (macro, line 22) `#define SYS_SB16_OPEN`
+  - `SYS_SB16_SUBMIT` (macro, line 23) `#define SYS_SB16_SUBMIT`
+  - `SYS_WRITE` (macro, line 24) `#define SYS_WRITE`
+  - `SAMPLE_RATE` (macro, line 28) `#define SAMPLE_RATE`
+  - `STEREO_FRAMES` (macro, line 29) `#define STEREO_FRAMES`
+  - `MONO_BYTES` (macro, line 30) `#define MONO_BYTES`
+  - `BUF_MS` (macro, line 32) `#define BUF_MS`
+  - `F_NUM_FACTOR` (macro, line 34) `#define F_NUM_FACTOR`
+- Depends on: `kernel/string.c`, `progs/minios_abi.h`
+- Imported by: `progs/piano/piano.c`
+
+## progs/src/pcmap.c
+- Doc: pcmap probe: file-backed MAP_PRIVATE mmap shares text.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `sc_open` (function, line 12) `static long sc_open(const char *p)`
+  - `sc_mmap` (function, line 21) `static long sc_mmap(long len, long prot, long flags, long fd, long off)`
+  - `sc_write` (function, line 34) `static long sc_write(long fd, const char *s, long n)`
+  - `sc_exit` (function, line 42) `static void sc_exit(long code)`
+  - `sc_fnv` (function, line 46) `static unsigned long sc_fnv(const char *p, long n)`
+  - `sc_hex8` (function, line 56) `static void sc_hex8(unsigned long v, char *out)`
+  - `sc_munmap` (function, line 65) `static long sc_munmap(long addr, long len)`
+  - `_start` (function, line 75) `void _start(void)`
+
+## progs/src/pgrptest.c
+- Layer: utility
+- Language: c
+- Symbols:
+  - `kill` (function, line 9) `* its own group with kill(-pgrp, 0), a dead group with -ESRCH and rejects
+ * a negative pgid with...`
+  - `px_strlen` (function, line 39) `static unsigned long px_strlen(const char *s)`
+  - `px_write` (function, line 45) `static void px_write(const char *s)`
+  - `px_exit` (function, line 49) `static void px_exit(long code)`
+  - `_start` (function, line 54) `void _start(void)`
+  - `SYS_write` (macro, line 27) `#define SYS_write`
+  - `SYS_getpid` (macro, line 28) `#define SYS_getpid`
+  - `SYS_fork` (macro, line 29) `#define SYS_fork`
+  - `SYS_exit` (macro, line 30) `#define SYS_exit`
+  - `SYS_wait4` (macro, line 31) `#define SYS_wait4`
+  - `SYS_kill` (macro, line 32) `#define SYS_kill`
+  - `SYS_setpgid` (macro, line 33) `#define SYS_setpgid`
+  - `SYS_getpgrp` (macro, line 34) `#define SYS_getpgrp`
+  - `SYS_setsid` (macro, line 35) `#define SYS_setsid`
+  - `SYS_getpgid` (macro, line 36) `#define SYS_getpgid`
+  - `SYS_getsid` (macro, line 37) `#define SYS_getsid`
+
+## progs/src/pip.c
+- Doc: pip -- launcher for `python3 -m pip`, and pip3 as a copy of this image.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `pip_note` (struct, line 30)
+  - `main` (function, line 45) `int main(int argc, char **argv)`
+  - `PIP_PYTHON_PATH` (macro, line 19) `#define PIP_PYTHON_PATH`
+  - `PIP_MODULE_FLAG` (macro, line 21) `#define PIP_MODULE_FLAG`
+  - `PIP_MODULE_NAME` (macro, line 22) `#define PIP_MODULE_NAME`
+  - `PIP_PREFIX_WORDS` (macro, line 24) `#define PIP_PREFIX_WORDS`
+  - `PIP_EXEC_FAILED` (macro, line 26) `#define PIP_EXEC_FAILED`
+- Depends on: `kernel/string.c`, `progs/minios_abi.h`
+
+## progs/src/pollready.c
+- Doc: lmain: int v = 0; int digits = 0; while (*s >= '0' && *s <= '9') { v = v * 10 + (*s - '0'); s++...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `p_write` (function, line 26) `static long p_write(long fd, const char *s, long n)`
+  - `p_strlen` (function, line 30) `static unsigned long p_strlen(const char *s)`
+  - `p_puts` (function, line 36) `static void p_puts(long fd, const char *s)`
+  - `p_atoi` (function, line 40) `static int p_atoi(const char *s)`
+  - `p_parse_ip` (function, line 46) `static int p_parse_ip(const char *s, unsigned char out[4])`
+  - `lmain` (function, line 63) `int lmain(long argc, char **argv)`
+
+## progs/src/sbtone.c
+- Doc: — headless SB16 diagnostic (ring-3, no GUI).
+- Layer: utility
+- Language: c
+- Symbols:
+  - `buffers` (function, line 14) `*
+ * Exit code is the number of submitted buffers (0 on failure to open).
+ */
+
+#include <stdio.h>...`
+  - `main` (function, line 36) `int main(void)`
+  - `SYS_SB16_OPEN` (macro, line 21) `#define SYS_SB16_OPEN`
+  - `SYS_SB16_SUBMIT` (macro, line 22) `#define SYS_SB16_SUBMIT`
+  - `SYS_TIME` (macro, line 23) `#define SYS_TIME`
+  - `RATE` (macro, line 25) `#define RATE`
+  - `BUF` (macro, line 26) `#define BUF`
+  - `WINDOW_MS` (macro, line 27) `#define WINDOW_MS`
+- Depends on: `progs/minios_abi.h`
 
 ## progs/src/scfuzz.c
 - Doc: scfuzz: deterministic syscall fuzzer (syzkaller spirit, BDD scale).
@@ -27,6 +199,49 @@ Previous: [KB_src_p2.md](KB_src_p2.md)
   - `SC_T1_BASE` (macro, line 21) `#define SC_T1_BASE`
   - `SC_T1_N` (macro, line 22) `#define SC_T1_N`
 - Depends on: `progs/src/mthreads.h`
+
+## progs/src/secprobe.c
+- Layer: utility
+- Language: c
+- Symbols:
+  - `sp_note` (struct, line 38)
+  - `sp_syscall6` (function, line 10) `static long sp_syscall6(long n, long a, long b, long c, long d, long e, long f)`
+  - `sp_write` (function, line 22) `static void sp_write(const char *s)`
+  - `sp_num` (function, line 28) `static void sp_num(long v)`
+  - `sp_entry` (function, line 51) `void sp_entry(long argc, long argv)`
+  - `SP_SYS_read` (macro, line 3) `#define SP_SYS_read`
+  - `SP_SYS_write` (macro, line 4) `#define SP_SYS_write`
+  - `SP_SYS_open` (macro, line 5) `#define SP_SYS_open`
+  - `SP_SYS_close` (macro, line 6) `#define SP_SYS_close`
+  - `SP_SYS_fstat` (macro, line 7) `#define SP_SYS_fstat`
+  - `SP_SYS_exit` (macro, line 8) `#define SP_SYS_exit`
+- Depends on: `progs/minios_abi.h`
+
+## progs/src/sh.c
+- Doc: sh_line_mode: Canonical terminal mode: the kernel line discipline owns echo, * erase, kill and...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `sh_note` (struct, line 14)
+  - `sh_syscall6` (function, line 27) `static long sh_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+  - `sh_strlen` (function, line 51) `static unsigned long sh_strlen(const char *s)`
+  - `sh_write` (function, line 57) `static void sh_write(const char *s)`
+  - `sh_streq` (function, line 61) `static int sh_streq(const char *a, const char *b)`
+  - `sh_line_mode` (function, line 68) `static void sh_line_mode(void)`
+  - `sh_read_line` (function, line 82) `static void sh_read_line(char *buf, unsigned cap)`
+  - `sh_tokenize` (function, line 99) `static int sh_tokenize(char *line, char **argv, int cap)`
+  - `sh_entry` (function, line 114) `void sh_entry(long argc, char **argv)`
+  - `in` (function, line 6) `* Unix shell to land in (docs/spec/users.md);`
+  - `SH_SYS_ioctl` (macro, line 40) `#define SH_SYS_ioctl`
+  - `SH_SYS_read` (macro, line 41) `#define SH_SYS_read`
+  - `SH_SYS_write` (macro, line 42) `#define SH_SYS_write`
+  - `SH_SYS_fork` (macro, line 43) `#define SH_SYS_fork`
+  - `SH_SYS_execve` (macro, line 44) `#define SH_SYS_execve`
+  - `SH_SYS_nanosleep` (macro, line 45) `#define SH_SYS_nanosleep`
+  - `SH_SYS_exit` (macro, line 46) `#define SH_SYS_exit`
+  - `SH_SYS_wait4` (macro, line 47) `#define SH_SYS_wait4`
+  - `SH_MAX_ARGS` (macro, line 49) `#define SH_MAX_ARGS`
+- Depends on: `progs/minios_abi.h`
 
 ## progs/src/shell.py
 - Doc: pybash: a Python shell layer on top of MiniOS's C shell.
@@ -129,6 +344,38 @@ static void sign_rotr(unsigned int *lo, un...`
   - `SIGN_NOTE_TYPE` (macro, line 55) `#define SIGN_NOTE_TYPE`
   - `SIGN_MAX_FILE` (macro, line 56) `#define SIGN_MAX_FILE`
   - `SIGN_SEEK_END` (macro, line 57) `#define SIGN_SEEK_END`
+
+## progs/src/sigtest.c
+- Layer: utility
+- Language: c
+- Symbols:
+  - `sg_ksa` (struct, line 48)
+  - `sg_restorer` (function, line 57) `static void sg_restorer(void)`
+  - `sg_handler` (function, line 61) `static void sg_handler(int sig)`
+  - `sg_strlen` (function, line 65) `static unsigned long sg_strlen(const char *s)`
+  - `sg_write` (function, line 71) `static void sg_write(const char *s)`
+  - `sg_exit` (function, line 75) `static void sg_exit(long code)`
+  - `_start` (function, line 80) `void _start(void)`
+  - `SG_SYS_read` (macro, line 27) `#define SG_SYS_read`
+  - `SG_SYS_write` (macro, line 28) `#define SG_SYS_write`
+  - `SG_SYS_rt_sigaction` (macro, line 29) `#define SG_SYS_rt_sigaction`
+  - `SG_SYS_rt_sigprocmask` (macro, line 30) `#define SG_SYS_rt_sigprocmask`
+  - `SG_SYS_yield` (macro, line 31) `#define SG_SYS_yield`
+  - `SG_SYS_getpid` (macro, line 32) `#define SG_SYS_getpid`
+  - `SG_SYS_fork` (macro, line 33) `#define SG_SYS_fork`
+  - `SG_SYS_exit` (macro, line 34) `#define SG_SYS_exit`
+  - `SG_SYS_wait4` (macro, line 35) `#define SG_SYS_wait4`
+  - `SG_SYS_kill` (macro, line 36) `#define SG_SYS_kill`
+  - `SG_SIGUSR1` (macro, line 37) `#define SG_SIGUSR1`
+  - `SG_SIGTERM` (macro, line 38) `#define SG_SIGTERM`
+  - `SG_SIGCONT` (macro, line 39) `#define SG_SIGCONT`
+  - `SG_SIGSTOP` (macro, line 40) `#define SG_SIGSTOP`
+  - `SG_SIGKILL` (macro, line 41) `#define SG_SIGKILL`
+  - `SG_WUNTRACED` (macro, line 42) `#define SG_WUNTRACED`
+  - `SG_WCONTINUED` (macro, line 43) `#define SG_WCONTINUED`
+  - `SG_SIG_BLOCK` (macro, line 44) `#define SG_SIG_BLOCK`
+  - `SG_SIG_UNBLOCK` (macro, line 45) `#define SG_SIG_UNBLOCK`
+  - `SG_SA_RESTORER` (macro, line 46) `#define SG_SA_RESTORER`
 
 ## progs/src/spin.c
 - Layer: utility
@@ -249,10 +496,5 @@ static void sign_rotr(unsigned int *lo, un...`
   - `EXPECTED_SUM` (macro, line 27) `#define EXPECTED_SUM`
 - Depends on: `progs/minios_abi.h`, `progs/src/mthreads.h`
 
-## progs/src/w1.c
-- Layer: utility
-- Language: c
-- Symbols:
-  - `main` (function, line 3) `int main(void)`
-  - `write` (function, line 1) `int write(int fd, char *buf, int n);`
 
+Next: [KB_src_p4.md](KB_src_p4.md)

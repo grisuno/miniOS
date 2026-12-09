@@ -9,6 +9,7 @@
 
 #include "kernel.h"
 #include "kernel/console_in.h"
+#include "cred.h"
 
 #define CMD_BUF_SZ 256
 #define MAX_ARGS   16
@@ -32,6 +33,11 @@ int shell_parse_long(const char *s, long *out);
  * Unifies the wait/kill/vmmap range checks so the bound cannot drift per
  * call site. Returns 1 and sets *out on success, 0 otherwise. */
 int shell_parse_pid(const char *s, int min_pid, int *out);
+
+/* Post a login-session request the native shell picks up when it
+ * regains control: it swaps in c's identity until `exit`. 0 accepted,
+ * -1 when a request is pending or a session is already active. */
+int shell_login_post(const cred_t *c);
 
 /* Execute a shell script: read `path` line by line, skip blanks and `#`
  * comments, parse each line and dispatch it through the normal builtin/

@@ -82,7 +82,7 @@ void mm_setup_protections(void)
 
 ========== Page table helpers (kernel/mm/paging.c) ==========
 
-> **Inherited:** Documentation from [`mm_setup_protections`](#mm_setup_protections) (headers/kernel.h:712).
+> **Inherited:** Documentation from [`mm_setup_protections`](#mm_setup_protections) (headers/kernel.h:720).
 
 *Calls:* [`rdmsr`](headers.arch.x86.msr.h.md#rdmsr), [`wrmsr`](headers.arch.x86.msr.h.md#wrmsr)
 
@@ -234,7 +234,7 @@ uint64_t pt_clone_user(uint64_t parent_cr3)
 
 **Returns:** `uint64_t`
 
-> **Inherited:** Documentation from [`pt_clone_user`](#pt_clone_user) (headers/sched.h:456).
+> **Inherited:** Documentation from [`pt_clone_user`](#pt_clone_user) (headers/sched.h:526).
 
 *Calls:* [`pt_page_alloc`](#pt_page_alloc), [`pt_page_free`](#pt_page_free)
 

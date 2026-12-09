@@ -20,7 +20,7 @@ int nvme_init(void);
 
 **Returns:** `int`
 
-*Called by:* [`block_init`](drivers.block.c.md#block_init), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin)
+*Called by:* [`block_init`](drivers.block.c.md#block_init)
 
 ---
 
@@ -36,8 +36,6 @@ int nvme_present(void);
 
 **Returns:** `int`
 
-*Called by:* [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin)
-
 ---
 
 <a id="nvme_version"></a>
@@ -52,7 +50,7 @@ unsigned nvme_version(void);
 
 **Returns:** `unsigned`
 
-*Called by:* [`block_init`](drivers.block.c.md#block_init), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin)
+*Called by:* [`block_init`](drivers.block.c.md#block_init)
 
 ---
 
@@ -68,7 +66,7 @@ const char *nvme_note(void);
 
 **Returns:** `char *`
 
-*Called by:* [`block_init`](drivers.block.c.md#block_init), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin)
+*Called by:* [`block_init`](drivers.block.c.md#block_init)
 
 ---
 
@@ -84,7 +82,7 @@ unsigned long nvme_sectors(void);
 
 **Returns:** `unsigned long`
 
-*Called by:* [`block_init`](drivers.block.c.md#block_init), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin)
+*Called by:* [`block_init`](drivers.block.c.md#block_init)
 
 ---
 

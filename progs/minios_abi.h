@@ -40,8 +40,10 @@
  * ========================================================================= */
 /* v13: lz4_decompress moved 217 -> 255 (217 is Linux getdents64; 248 was
  * already the pcm2 close number, so the two MiniOS numbers collided and
- * only the last table entry survived). */
-#define MINIOS_ABI_VERSION 13
+ * only the last table entry survived).
+ * v14: MINIOS_SYS_LOGIN (256) hands a verified account identity to the
+ * native shell. */
+#define MINIOS_ABI_VERSION 14
 
 /* Compile-time checksum: XOR-fold of all layout constants.
  * Recomputed by the kernel at load time for verification. */
@@ -87,8 +89,34 @@
     MINIOS_SYS_CLIP_SET          ^ \
     MINIOS_SYS_CLIP_GET          ^ \
     MINIOS_SYS_MINFO               ^ \
+    MINIOS_SYS_LOGIN               ^ \
     MINIOS_SYS_RENAME              \
 )
+
+/* =========================================================================
+ * Process entry contract
+ *
+ * The loader enters an ELF image at e_entry with rsp pointing at the SysV
+ * initial stack: [argc][argv0..argvN][NULL][envp NULL][auxv...], 16-byte
+ * aligned (the Linux x86-64 convention, so a static glibc _start works
+ * unchanged).  A freestanding C entry function is NOT that _start: it
+ * expects the post-call convention (rsp % 16 == 8) and argc/argv in
+ * rdi/rsi.  MINIOS_ENTRY bridges the two in the one naked trampoline:
+ * read argc/argv off the stack, realign, call the C entry, and park in a
+ * hlt loop if it ever returns.  Link with -Wl,-e,_start, never -e,<fn>:
+ * the default entry is .text start, which the function reordering of a
+ * rebuild can silently change.
+ * ========================================================================= */
+#define MINIOS_ENTRY(fn) \
+    __attribute__((naked)) void _start(void) { \
+        __asm__ volatile( \
+            "lea 8(%rsp), %rsi\n" \
+            "mov (%rsp), %rdi\n" \
+            "and $-16, %rsp\n" \
+            "call " #fn "\n" \
+            "1: hlt\n" \
+            "jmp 1b\n"); \
+    }
 
 /* =========================================================================
  * User window geometry
@@ -397,6 +425,13 @@
  * the same class as the CLIP reuse of 249/250. Listed in
  * tools/check_abi_numbers.py DEVIATIONS. */
 #define MINIOS_SYS_MINFO         251
+/* Login session (docs/spec/users.md): args uid, gid, groups pointer,
+ * group count. Root-only (-EPERM otherwise); posts the identity the
+ * native shell adopts when it regains control, until `exit`. One
+ * pending request or active session at a time (-EBUSY); a bad groups
+ * range is -EFAULT and more than MINIOS group slots -EINVAL. 256 is
+ * unassigned in Linux x86-64, so no DEVIATION is needed. */
+#define MINIOS_SYS_LOGIN         256
 #define MINIOS_PCM2_NONBLOCK     1
 /* pcm2 geometry: 8-bit mono at MINIOS_PCM2_RATE, DMA fragments of
  * MINIOS_PCM2_FRAG bytes (~11.6 ms). A writer produces whole

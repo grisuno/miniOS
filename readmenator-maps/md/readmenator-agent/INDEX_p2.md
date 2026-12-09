@@ -3,6 +3,22 @@ Previous: [INDEX.md](INDEX.md)
 
 | File | Purpose | Subsystem | Symbols | Used by |
 |------|---------|-----------|---------|---------|
+| `progs/wl/wl_mini.h` | Wayland-mini subset contract (header-only, ADR-0024). | wl | 111 | 4 |
+| `progs/wl/wl_pixbuf.h` | Docstring: heap pixel store for the Wayland-mini server. | wl | 18 | 2 |
+| `progs/wl/wlcomp.c` | wlcomp - Wayland-mini ring-3 compositor (ADR-0024, ADR-0026). | wl | 47 | 0 |
+| `qga.c` | MiniOS QEMU guest agent (QGA). | root | 27 | 0 |
+| `smp.c` | SMP application-processor bring-up. | root | 53 | 0 |
+| `tests/host_aes.sh` | host-side verification for the AES-256-CTR command tools. | tests | 3 | 0 |
+| `tests/host_codecs.sh` | reusable host-side verification for the in-OS codec tools. | tests | 5 | 0 |
+| `tests/stubs/kernel.h` | Docstring: Host-test stand-in for headers/kernel.h (tests/stubs first on | misc | 15 | 0 |
+| `tests/test_abi.c` | Docstring: tests/test_abi.c -- Host test for the ABI manifest gate. | tests | 2 | 0 |
+| `tests/test_acpi.c` | host suite for the pure ACPI parser in kernel/acpi.c | tests | 34 | 0 |
+| `tests/test_arena.c` | Docstring: host test for the bump arena (make test-arena). | tests | 2 | 0 |
+| `tests/test_batch.c` | Docstring: Host test for kernel/batch.c (make test-batch). | tests | 3 | 0 |
+| `tests/test_blur.c` | Docstring: Host test for headers/wm_blur.h (make test-blur). | tests | 4 | 0 |
+| `tests/test_chrome.c` | Docstring: Host test for headers/wm_chrome.h (make test-chrome). | tests | 2 | 0 |
+| `tests/test_cred.c` | Docstring: Host test for kernel/cred.c (make test-cred). | tests | 13 | 0 |
+| `tests/test_dock.c` | Docstring: Host test for headers/wm_dock.h (make test-dock). | tests | 2 | 0 |
 | `tests/test_doom_pwad.py` | host contract suite for tools/doom_pwad.py. | tests | 44 | 0 |
 | `tests/test_driver.c` | Host test for the Strategy-pattern device registry. | tests | 5 | 0 |
 | `tests/test_ext4.c` | Docstring: Host test for the ext4 loopback driver (make test-ext4). | tests | 31 | 0 |
@@ -30,6 +46,7 @@ Previous: [INDEX.md](INDEX.md)
 | `tests/test_pci.c` | Docstring: Host test for headers/drivers/pci.h (make test-pci). | tests | 7 | 0 |
 | `tests/test_pcm.c` | Host-side unit test for the PCM ring buffer (headers/pcm_ring.h). | tests | 9 | 0 |
 | `tests/test_percpu_rq.c` | Docstring: Host test for kernel/percpu_rq.c (make test-percpu-rq). | tests | 2 | 0 |
+| `tests/test_perm.c` | Docstring: Host test for kernel/perm.c (make test-perm). | tests | 11 | 0 |
 | `tests/test_pipe.c` | Docstring: Host test for headers/pipe.h (make test-pipe). | tests | 2 | 0 |
 | `tests/test_ps2_keymap.c` | test_ps2_keymap - host suite for the PS/2 set 1 to keysym translator. | tests | 15 | 0 |
 | `tests/test_randmix.c` | host test for the getrandom mixer in randmix.h | tests | 3 | 0 |
@@ -39,9 +56,11 @@ Previous: [INDEX.md](INDEX.md)
 | `tests/test_seccomp_bpf.c` | Docstring: Host test for kernel/seccomp_bpf.c (make test-seccomp-bpf). | tests | 17 | 0 |
 | `tests/test_select_map.c` | Docstring: Host test for headers/select_map.h (make test-select-map). | tests | 9 | 0 |
 | `tests/test_sign.c` | Docstring: Host test for kernel/ed25519.c plus headers/sign.h. | tests | 4 | 0 |
+| `tests/test_signal.c` | Docstring: Host test for the signal ABI and pure helpers | tests | 2 | 0 |
 | `tests/test_sync.c` | Host-side unit test for the blocking sync primitives (kernel/sync.c). | tests | 6 | 0 |
 | `tests/test_theme.c` | Docstring: host test for the shared Nuklear theme contract. | tests | 8 | 0 |
 | `tests/test_tick.c` | Docstring: Host test for kernel/tick.c (make test-tick). | tests | 6 | 0 |
+| `tests/test_tty.c` | - | tests | 6 | 0 |
 | `tests/test_usbblk.c` | Docstring: Host test for the USB mass-storage driver (make test-usbblk). | tests | 4 | 0 |
 | `tests/test_usbhid.c` | Docstring: Host test for the USB HID driver (make test-usbhid). | tests | 5 | 0 |
 | `tests/test_vedit_build.c` | Docstring: Host test for the vedit IDE build contract (make test-vedit). | tests | 16 | 0 |
@@ -52,7 +71,7 @@ Previous: [INDEX.md](INDEX.md)
 | `tests/test_xhci.c` | Docstring: Host test for the xHCI controller driver (make test-xhci). | tests | 2 | 0 |
 | `tls_test.c` | host-side tests for the kernel TLS stack. | root | 23 | 0 |
 | `tools/abi_stamp.c` | Docstring: tools/abi_stamp.c -- Build-time ABI manifest generator. | tools | 1 | 0 |
-| `tools/boot_run.sh` | boot the MiniOS image in QEMU and drive the shell over the serial console with a list of... | tools | 0 | 0 |
+| `tools/boot_run.sh` | boot the MiniOS image in QEMU and drive the shell over the serial console with a list of... | tools | 1 | 0 |
 | `tools/boot_wl.py` | boot the miniOS Wayland-mini desktop in one step. | tools | 15 | 0 |
 | `tools/check_abi_numbers.py` | MiniOS syscall numbers vs Linux x86-64 truth. | tools | 5 | 0 |
 | `tools/check_addons.py` | validate the MiniOS addon marketplace index. | tools | 2 | 0 |
@@ -61,6 +80,7 @@ Previous: [INDEX.md](INDEX.md)
 | `tools/check_fork_stubs.py` | Fail-closed stub gate for unimplemented process syscalls.  vfork has no implementation in this... | tools | 4 | 0 |
 | `tools/check_kb_sync.py` | Verify KNOWLEDGE_BASE.md is in sync with code. | tools | 2 | 0 |
 | `tools/check_mutant_anchors.py` | Verify every mutate.sh mutant anchor matches its target file. | tools | 6 | 0 |
+| `tools/check_provenance.py` | Provenance gate for vendored dependencies. | tools | 6 | 0 |
 | `tools/check_spin_discipline.py` | Check spinlock call-site discipline across kernel C sources. | tools | 4 | 0 |
 | `tools/check_surprising.py` | Detect surprising architectural connections. | tools | 5 | 0 |
 | `tools/check_syscall_sanitize.py` | Scoped audit gate for syscall user-pointer sanitization. | tools | 8 | 0 |
@@ -84,7 +104,7 @@ Previous: [INDEX.md](INDEX.md)
 | `tools/minios_gui.py` | — inject VGA-mode input and capture the framebuffer. | tools | 9 | 0 |
 | `tools/minios_hyper.py` | host-side ring-minus-one debugger for MiniOS. | tools | 51 | 0 |
 | `tools/mkcpyzip.py` | pack a CPython Lib tree into a zipimport stdlib. | tools | 2 | 0 |
-| `tools/mkfs.minifs.py` | Create a MiniFS filesystem image for MiniOS. | tools | 23 | 0 |
+| `tools/mkfs.minifs.py` | Create a MiniFS filesystem image for MiniOS. | tools | 24 | 0 |
 | `tools/mkpak1.py` | Build baseq2/pak1.pak carrying the player model. | tools | 1 | 0 |
 | `tools/mkramdisk.py` | Build a MiniOS ramdisk image from files in a directory tree. | tools | 3 | 0 |
 | `tools/mkroots.sh` | regenerate tls_roots.h from the DER files in tls_roots_src/. | tools | 0 | 0 |
@@ -96,7 +116,7 @@ Previous: [INDEX.md](INDEX.md)
 | `tools/qga_test.sh` | Quick standalone smoke test for the QEMU guest agent: boots os.img once with the agent socket... | tools | 3 | 0 |
 | `tools/repro_gui.py` | — reproduce the VGA/mouse state bug after ring-3 programs. | tools | 10 | 0 |
 | `tools/sign_elf.py` | Sign MiniOS user binaries with Ed25519 (development key). . | tools | 23 | 0 |
-| `tools/test_bdd.sh` | BDD suite for MiniOS: boots the disk image in QEMU and drives the shell over the serial console... | tools | 17 | 0 |
+| `tools/test_bdd.sh` | BDD suite for MiniOS: boots the disk image in QEMU and drives the shell over the serial console... | tools | 18 | 0 |
 | `tools/test_call_align.py` | verify stack alignment at call sites, both parities. | tools | 4 | 0 |
 | `tools/test_codecs.sh` | exercise the lzss/lz4/aes command-pair tools inside the OS. | tools | 0 | 0 |
 | `tools/test_gui_fashion.py` | GUI proof for the cursor/flicker/quit fixes. | tools | 18 | 0 |

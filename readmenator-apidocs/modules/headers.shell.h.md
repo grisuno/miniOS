@@ -1,12 +1,12 @@
 # `headers/shell.h`
 
-> Source: [headers/shell.h:1](../../headers/shell.h#L1) | language `h` | coverage 75.0% | [API index](../index.md)
+> Source: [headers/shell.h:1](../../headers/shell.h#L1) | language `h` | coverage 77.8% | [API index](../index.md)
 
 shell.h -- shared shell constants and the line reader/parser reused by
 
 ## Contents
 
-- **Functions:** [`shell_readline_buf`](#shell_readline_buf), [`shell_parse`](#shell_parse), [`shell_parse_long`](#shell_parse_long), [`shell_parse_pid`](#shell_parse_pid), [`shell_cmd_sh`](#shell_cmd_sh)
+- **Functions:** [`shell_readline_buf`](#shell_readline_buf), [`shell_parse`](#shell_parse), [`shell_parse_long`](#shell_parse_long), [`shell_parse_pid`](#shell_parse_pid), [`shell_login_post`](#shell_login_post), [`shell_cmd_sh`](#shell_cmd_sh)
 - **Macros:** [`CMD_BUF_SZ`](#cmd_buf_sz), [`MAX_ARGS`](#max_args)
 
 ## Functions
@@ -15,7 +15,7 @@ shell.h -- shared shell constants and the line reader/parser reused by
 
 ### `shell_readline_buf`
 
-`function` | [headers/shell.h:18](../../headers/shell.h#L18)
+`function` | [headers/shell.h:19](../../headers/shell.h#L19)
 
 ```c
 void shell_readline_buf(char *buf, int size);
@@ -36,7 +36,7 @@ Read one line into buf with arrow-key editing; used by the built-in editor to ed
 
 ### `shell_parse`
 
-`function` | [headers/shell.h:21](../../headers/shell.h#L21)
+`function` | [headers/shell.h:22](../../headers/shell.h#L22)
 
 ```c
 int shell_parse(char *line, char **argv, int max_args);
@@ -60,7 +60,7 @@ Tokenize `line` into up to `max_args` argv entries; returns argc.
 
 ### `shell_parse_long`
 
-`function` | [headers/shell.h:29](../../headers/shell.h#L29)
+`function` | [headers/shell.h:30](../../headers/shell.h#L30)
 
 ```c
 int shell_parse_long(const char *s, long *out);
@@ -85,7 +85,7 @@ Returns 1 and sets *out on success, 0 otherwise. Replaces katol (which stops at 
 
 ### `shell_parse_pid`
 
-`function` | [headers/shell.h:34](../../headers/shell.h#L34)
+`function` | [headers/shell.h:35](../../headers/shell.h#L35)
 
 ```c
 int shell_parse_pid(const char *s, int min_pid, int *out);
@@ -107,11 +107,35 @@ Unifies the wait/kill/vmmap range checks so the bound cannot drift per call site
 
 ---
 
+<a id="shell_login_post"></a>
+
+### `shell_login_post`
+
+`function` | [headers/shell.h:40](../../headers/shell.h#L40)
+
+```c
+int shell_login_post(const cred_t *c);
+```
+
+Post a login-session request the native shell picks up when it regains control: it swaps in c's identity until [`exit`](progs.src.ftest.c.md#exit).
+
+0 accepted, -1 when a request is pending or a session is already active.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `c` | `cred_t *` |  |  |
+
+**Returns:** `int`
+
+---
+
 <a id="shell_cmd_sh"></a>
 
 ### `shell_cmd_sh`
 
-`function` | [headers/shell.h:39](../../headers/shell.h#L39)
+`function` | [headers/shell.h:45](../../headers/shell.h#L45)
 
 ```c
 int shell_cmd_sh(int argc, char **argv);
@@ -138,7 +162,7 @@ Returns 0 on success, 1 on file error.
 
 ### `CMD_BUF_SZ`
 
-`macro` | [headers/shell.h:13](../../headers/shell.h#L13)
+`macro` | [headers/shell.h:14](../../headers/shell.h#L14)
 
 ```c
 #define CMD_BUF_SZ
@@ -150,7 +174,7 @@ Returns 0 on success, 1 on file error.
 
 ### `MAX_ARGS`
 
-`macro` | [headers/shell.h:14](../../headers/shell.h#L14)
+`macro` | [headers/shell.h:15](../../headers/shell.h#L15)
 
 ```c
 #define MAX_ARGS

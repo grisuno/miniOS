@@ -1,8 +1,9 @@
-# Symbols (page 3 of 28)
+# Symbols (page 3 of 29)
 Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `fat_badch` | function | `fs/fat32.c:262` | `static int fat_badch(char c)` |
 | `fat_clus_ok` | function | `fs/fat32.c:224` | `static int fat_clus_ok(const fat_geo_t *g, unsigned c)` |
 | `fat_dev_base` | function | `fs/fat32.c:192` | `long fat_dev_base(void)` |
 | `fat_entry` | function | `fs/fat32.c:231` | `static int fat_entry(const fsimg_t *img, const fat_geo_t *g,                      unsigned clus, ...` |
@@ -23,104 +24,115 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `fsimg_open_file` | function | `fs/fsimg.c:15` | `int fsimg_open_file(const char *resolved, fsimg_t *img)` |
 | `fsimg_read` | function | `fs/fsimg.c:96` | `int fsimg_read(const fsimg_t *img, unsigned long off, void *buf,                unsigned long len)` |
 | `fsimg_split` | function | `fs/fsimg.c:112` | `int fsimg_split(const char *path, char *left, unsigned llen,                 char *right, unsigne...` |
-| `directory` | function | `fs/kfile.c:379` | `* empty directory by a directory (-20/-21 for a kind mismatch, -39 for a  * non-empty directory)....` |
-| `fs_drop` | function | `fs/kfile.c:70` | `static inline void fs_drop(irqflags_t flags)` |
-| `fs_rename_on_minifs` | function | `fs/kfile.c:361` | `static int fs_rename_on_minifs(const char *dst)` |
-| `fs_take` | function | `fs/kfile.c:66` | `static inline void fs_take(irqflags_t *flags)` |
-| `kevent_create` | function | `fs/kfile.c:148` | `KFILE *kevent_create(unsigned long long initval, int semaphore)` |
-| `kevent_read` | function | `fs/kfile.c:163` | `long kevent_read(KFILE *f, unsigned long long *out)` |
-| `kevent_readable` | function | `fs/kfile.c:199` | `int kevent_readable(KFILE *f)` |
-| `kevent_writable` | function | `fs/kfile.c:204` | `int kevent_writable(KFILE *f)` |
-| `kfclose` | function | `fs/kfile.c:432` | `int kfclose(KFILE *f)` |
-| `kfflush` | function | `fs/kfile.c:676` | `int kfflush(KFILE *f)` |
-| `kfgetc` | function | `fs/kfile.c:477` | `int kfgetc(KFILE *f)` |
-| `kfgets` | function | `fs/kfile.c:518` | `char *kfgets(char *buf, int size, KFILE *f)` |
-| `kfile_corrupt` | function | `fs/kfile.c:33` | `static int kfile_corrupt(const KFILE *f)` |
-| `kfile_stderr` | function | `fs/kfile.c:17` | `KFILE *kfile_stderr(void)` |
-| `kfile_stdin` | function | `fs/kfile.c:15` | `KFILE *kfile_stdin(void)` |
-| `kfile_stdout` | function | `fs/kfile.c:16` | `KFILE *kfile_stdout(void)` |
-| `kfopen` | function | `fs/kfile.c:264` | `KFILE *kfopen(const char *path, const char *mode)` |
-| `kfopen_dir` | function | `fs/kfile.c:243` | `KFILE *kfopen_dir(const char *resolved)` |
-| `kfputc` | function | `fs/kfile.c:708` | `int kfputc(int c, KFILE *f)` |
-| `kfputs` | function | `fs/kfile.c:702` | `int kfputs(const char *s, KFILE *f)` |
-| `kfread` | function | `fs/kfile.c:539` | `unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f)` |
-| `kfseek` | function | `fs/kfile.c:651` | `int kfseek(KFILE *f, long offset, int whence)` |
-| `kftell` | function | `fs/kfile.c:672` | `long kftell(KFILE *f)` |
-| `kfungetc` | function | `fs/kfile.c:532` | `int kfungetc(int c, KFILE *f)` |
-| `kfwrite` | function | `fs/kfile.c:585` | `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFILE *f)` |
-| `kpipe_grow` | function | `fs/kfile.c:216` | `static int kpipe_grow(pipe_ring_t *ring)` |
-| `kpipe_is_write_end` | function | `fs/kfile.c:209` | `int kpipe_is_write_end(KFILE *f)` |
-| `kpipe_pair` | function | `fs/kfile.c:78` | `int kpipe_pair(KFILE **rend_out, KFILE **wend_out)` |
-| `kpipe_state` | function | `fs/kfile.c:130` | `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen)` |
-| `krewind` | function | `fs/kfile.c:713` | `void krewind(KFILE *f)` |
-| `recovery` | function | `fs/kfile.c:28` | `* halts the machine with no recovery (the DOOM ABI-drift black screen),  * so every public KFILE ...` |
-| `DE_NAME` | macro | `fs/minifs.c:13` | `#define DE_NAME(de)` |
-| `DE_NAME_W` | macro | `fs/minifs.c:14` | `#define DE_NAME_W(de)` |
-| `MINIFS_INODE_CRC_OFF` | macro | `fs/minifs.c:130` | `#define MINIFS_INODE_CRC_OFF` |
-| `blk_free` | function | `fs/minifs.c:100` | `static void blk_free(unsigned char *b)` |
-| `blk_new` | function | `fs/minifs.c:22` | `static unsigned char *blk_new(void);` |
-| `blocks` | function | `fs/minifs.c:555` | `* blocks (self-protection);` |
-| `bm_clear` | function | `fs/minifs.c:209` | `static void bm_clear(unsigned char *bm, unsigned int bit)` |
-| `bm_set` | function | `fs/minifs.c:205` | `static void bm_set(unsigned char *bm, unsigned int bit)` |
-| `bm_test` | function | `fs/minifs.c:201` | `static int bm_test(unsigned char *bm, unsigned int bit)` |
-| `div_round_up` | function | `fs/minifs.c:83` | `static unsigned int div_round_up(unsigned int n, unsigned int d)` |
-| `first` | function | `fs/minifs.c:556` | `* keep the first (oldest) snapshot. */ void minifs_journal_touch(unsigned int phys)` |
-| `fs_inode_check` | function | `fs/minifs.c:142` | `static int fs_inode_check(const MiniFSInode *in)` |
-| `fs_inode_free_all_blocks` | function | `fs/minifs.c:364` | `static void fs_inode_free_all_blocks(MiniFSInode *inode)` |
-| `fs_inode_set_block` | function | `fs/minifs.c:289` | `static int fs_inode_set_block(MiniFSInode *inode, unsigned int logblk,                           ...` |
-| `fs_namecmp` | function | `fs/minifs.c:683` | `static int fs_namecmp(const char *a, unsigned char alen, const char *b)` |
-| `fs_read_inode` | function | `fs/minifs.c:167` | `static int fs_read_inode(unsigned int num, MiniFSInode *out)` |
-| `fs_write_inode` | function | `fs/minifs.c:179` | `static int fs_write_inode(unsigned int num, const MiniFSInode *in)` |
-| `fs_write_super` | function | `fs/minifs.c:107` | `static int fs_write_super(void)` |
-| `instead` | function | `fs/minifs.c:127` | `* kernel stored the same crc at offset 76 instead (byte order the old  * write path used), so a r...` |
-| `journal_load_super` | function | `fs/minifs.c:446` | `static void journal_load_super(void)` |
-| `journal_save_entries` | function | `fs/minifs.c:478` | `static void journal_save_entries(void)` |
-| `journal_save_super` | function | `fs/minifs.c:464` | `static void journal_save_super(unsigned int state)` |
-| `minifs_access` | function | `fs/minifs.c:1445` | `int minifs_access(const char *path)` |
-| `minifs_alloc_block` | function | `fs/minifs.c:215` | `int minifs_alloc_block(void)` |
-| `minifs_alloc_inode` | function | `fs/minifs.c:240` | `int minifs_alloc_inode(void)` |
-| `minifs_compress` | function | `fs/minifs.c:35` | `unsigned int minifs_compress(const void *src, unsigned int src_len,                              ...` |
-| `minifs_crc16` | function | `fs/minifs.c:57` | `static unsigned short minifs_crc16(const void *data, unsigned int len)` |
-| `minifs_crc32` | function | `fs/minifs.c:69` | `static unsigned int minifs_crc32(const void *data, unsigned int len)` |
-| `minifs_create` | function | `fs/minifs.c:974` | `int minifs_create(const char *path, unsigned short mode)` |
-| `minifs_decompress` | function | `fs/minifs.c:46` | `unsigned int minifs_decompress(const void *src, unsigned int src_len,                            ...` |
-| `minifs_dir_add_entry` | function | `fs/minifs.c:722` | `int minifs_dir_add_entry(int dir_ino, const char *name, int child_ino,                           ...` |
-| `minifs_dir_is_empty` | function | `fs/minifs.c:1148` | `static int minifs_dir_is_empty(int dir_ino)` |
-| `minifs_dir_lookup` | function | `fs/minifs.c:692` | `int minifs_dir_lookup(int dir_ino, const char *name)` |
-| `minifs_dir_read` | function | `fs/minifs.c:891` | `int minifs_dir_read(int dir_ino, int index, MiniFSDirEntry *out, char *name_out)` |
-| `minifs_dir_remove_entry` | function | `fs/minifs.c:860` | `int minifs_dir_remove_entry(int dir_ino, const char *name)` |
-| `minifs_file_close` | function | `fs/minifs.c:1647` | `int minifs_file_close(MiniFSFile *f)` |
-| `minifs_file_open` | function | `fs/minifs.c:1633` | `MiniFSFile *minifs_file_open(int inode_num, int flags)` |
-| `minifs_free_block` | function | `fs/minifs.c:232` | `void minifs_free_block(unsigned int block)` |
-| `minifs_free_inode` | function | `fs/minifs.c:252` | `void minifs_free_inode(int num)` |
-| `minifs_get_lba_start` | function | `fs/minifs.c:1459` | `unsigned int minifs_get_lba_start(void)` |
-| `minifs_get_total_blocks` | function | `fs/minifs.c:1654` | `unsigned int minifs_get_total_blocks(void)` |
-| `minifs_init` | function | `fs/minifs.c:1451` | `void minifs_init(void)` |
-| `minifs_inode_alloc_block` | function | `fs/minifs.c:343` | `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logblk)` |
-| `minifs_inode_get_block` | function | `fs/minifs.c:260` | `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logblk,                            un...` |
-| `minifs_is_mounted` | function | `fs/minifs.c:1460` | `int minifs_is_mounted(void)` |
-| `minifs_journal_abort` | function | `fs/minifs.c:531` | `void minifs_journal_abort(void)` |
-| `minifs_journal_add_block` | function | `fs/minifs.c:504` | `void minifs_journal_add_block(unsigned int block)` |
-| `minifs_journal_begin` | function | `fs/minifs.c:495` | `void minifs_journal_begin(unsigned int txn_id)` |
-| `minifs_journal_clear` | function | `fs/minifs.c:521` | `void minifs_journal_clear(void)` |
-| `minifs_journal_commit` | function | `fs/minifs.c:511` | `int minifs_journal_commit(unsigned int txn_id)` |
-| `minifs_journal_recover` | function | `fs/minifs.c:597` | `void minifs_journal_recover(void)` |
-| `minifs_journal_touch` | function | `fs/minifs.c:16` | `void minifs_journal_touch(unsigned int phys);` |
-| `minifs_mkdir` | function | `fs/minifs.c:1027` | `int minifs_mkdir(const char *path, unsigned short mode)` |
-| `minifs_mount` | function | `fs/minifs.c:1468` | `int minifs_mount(void)` |
-| `minifs_read` | function | `fs/minifs.c:1266` | `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)` |
-| `minifs_rename` | function | `fs/minifs.c:1175` | `int minifs_rename(const char *oldpath, const char *newpath)` |
-| `minifs_resolve_path` | function | `fs/minifs.c:941` | `int minifs_resolve_path(const char *path)` |
-| `minifs_rmdir` | function | `fs/minifs.c:1225` | `int minifs_rmdir(const char *path)` |
-| `minifs_split_parent` | function | `fs/minifs.c:1119` | `static int minifs_split_parent(const char *path, char *parent_out,                               ...` |
-| `minifs_stat` | function | `fs/minifs.c:1441` | `int minifs_stat(int inode_num, MiniFSInode *out)` |
-| `minifs_sync` | function | `fs/minifs.c:1618` | `int minifs_sync(void)` |
-| `minifs_truncate` | function | `fs/minifs.c:1424` | `int minifs_truncate(int inode_num, unsigned int new_size)` |
-| `minifs_unlink` | function | `fs/minifs.c:1076` | `int minifs_unlink(const char *path)` |
-| `minifs_usage` | function | `fs/minifs.c:1659` | `void minifs_usage(unsigned int *free_b, unsigned int *total_b,                   unsigned int *fr...` |
-| `minifs_write` | function | `fs/minifs.c:1337` | `int minifs_write(int inode_num, const void *buf, unsigned int offset,                  unsigned i...` |
-| `returns` | function | `fs/minifs.c:92` | `* overflowed the slot and smashed returns (measured ring-0 #UD on  * lua->lua->cp). Every scratch...` |
-| `roundup4` | function | `fs/minifs.c:81` | `static unsigned int roundup4(unsigned int v)` |
+| `directory` | function | `fs/kfile.c:387` | `* empty directory by a directory (-20/-21 for a kind mismatch, -39 for a  * non-empty directory)....` |
+| `fs_drop` | function | `fs/kfile.c:71` | `static inline void fs_drop(irqflags_t flags)` |
+| `fs_rename_on_minifs` | function | `fs/kfile.c:369` | `static int fs_rename_on_minifs(const char *dst)` |
+| `fs_take` | function | `fs/kfile.c:67` | `static inline void fs_take(irqflags_t *flags)` |
+| `kevent_create` | function | `fs/kfile.c:149` | `KFILE *kevent_create(unsigned long long initval, int semaphore)` |
+| `kevent_read` | function | `fs/kfile.c:164` | `long kevent_read(KFILE *f, unsigned long long *out)` |
+| `kevent_readable` | function | `fs/kfile.c:200` | `int kevent_readable(KFILE *f)` |
+| `kevent_writable` | function | `fs/kfile.c:205` | `int kevent_writable(KFILE *f)` |
+| `kfclose` | function | `fs/kfile.c:440` | `int kfclose(KFILE *f)` |
+| `kfflush` | function | `fs/kfile.c:684` | `int kfflush(KFILE *f)` |
+| `kfgetc` | function | `fs/kfile.c:485` | `int kfgetc(KFILE *f)` |
+| `kfgets` | function | `fs/kfile.c:526` | `char *kfgets(char *buf, int size, KFILE *f)` |
+| `kfile_corrupt` | function | `fs/kfile.c:34` | `static int kfile_corrupt(const KFILE *f)` |
+| `kfile_stderr` | function | `fs/kfile.c:18` | `KFILE *kfile_stderr(void)` |
+| `kfile_stdin` | function | `fs/kfile.c:16` | `KFILE *kfile_stdin(void)` |
+| `kfile_stdout` | function | `fs/kfile.c:17` | `KFILE *kfile_stdout(void)` |
+| `kfopen` | function | `fs/kfile.c:265` | `KFILE *kfopen(const char *path, const char *mode)` |
+| `kfopen_dir` | function | `fs/kfile.c:244` | `KFILE *kfopen_dir(const char *resolved)` |
+| `kfputc` | function | `fs/kfile.c:716` | `int kfputc(int c, KFILE *f)` |
+| `kfputs` | function | `fs/kfile.c:710` | `int kfputs(const char *s, KFILE *f)` |
+| `kfread` | function | `fs/kfile.c:547` | `unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f)` |
+| `kfseek` | function | `fs/kfile.c:659` | `int kfseek(KFILE *f, long offset, int whence)` |
+| `kftell` | function | `fs/kfile.c:680` | `long kftell(KFILE *f)` |
+| `kfungetc` | function | `fs/kfile.c:540` | `int kfungetc(int c, KFILE *f)` |
+| `kfwrite` | function | `fs/kfile.c:593` | `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFILE *f)` |
+| `kpipe_grow` | function | `fs/kfile.c:217` | `static int kpipe_grow(pipe_ring_t *ring)` |
+| `kpipe_is_write_end` | function | `fs/kfile.c:210` | `int kpipe_is_write_end(KFILE *f)` |
+| `kpipe_pair` | function | `fs/kfile.c:79` | `int kpipe_pair(KFILE **rend_out, KFILE **wend_out)` |
+| `kpipe_state` | function | `fs/kfile.c:131` | `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen)` |
+| `krewind` | function | `fs/kfile.c:721` | `void krewind(KFILE *f)` |
+| `recovery` | function | `fs/kfile.c:29` | `* halts the machine with no recovery (the DOOM ABI-drift black screen),  * so every public KFILE ...` |
+| `DE_NAME` | macro | `fs/minifs.c:15` | `#define DE_NAME(de)` |
+| `DE_NAME_W` | macro | `fs/minifs.c:16` | `#define DE_NAME_W(de)` |
+| `MINIFS_INODE_CRC_OFF` | macro | `fs/minifs.c:134` | `#define MINIFS_INODE_CRC_OFF` |
+| `blk_free` | function | `fs/minifs.c:104` | `static void blk_free(unsigned char *b)` |
+| `blk_new` | function | `fs/minifs.c:24` | `static unsigned char *blk_new(void);` |
+| `blocks` | function | `fs/minifs.c:559` | `* blocks (self-protection);` |
+| `bm_clear` | function | `fs/minifs.c:213` | `static void bm_clear(unsigned char *bm, unsigned int bit)` |
+| `bm_set` | function | `fs/minifs.c:209` | `static void bm_set(unsigned char *bm, unsigned int bit)` |
+| `bm_test` | function | `fs/minifs.c:205` | `static int bm_test(unsigned char *bm, unsigned int bit)` |
+| `div_round_up` | function | `fs/minifs.c:87` | `static unsigned int div_round_up(unsigned int n, unsigned int d)` |
+| `first` | function | `fs/minifs.c:560` | `* keep the first (oldest) snapshot. */ void minifs_journal_touch(unsigned int phys)` |
+| `fs_access` | function | `fs/minifs.c:988` | `static int fs_access(const MiniFSInode *in, int want)` |
+| `fs_dir_perm` | function | `fs/minifs.c:994` | `static int fs_dir_perm(int pin, const MiniFSInode *child, int want)` |
+| `fs_gid` | function | `fs/minifs.c:985` | `static uint32_t fs_gid(void)` |
+| `fs_inode_check` | function | `fs/minifs.c:146` | `static int fs_inode_check(const MiniFSInode *in)` |
+| `fs_inode_free_all_blocks` | function | `fs/minifs.c:368` | `static void fs_inode_free_all_blocks(MiniFSInode *inode)` |
+| `fs_inode_set_block` | function | `fs/minifs.c:293` | `static int fs_inode_set_block(MiniFSInode *inode, unsigned int logblk,                           ...` |
+| `fs_namecmp` | function | `fs/minifs.c:687` | `static int fs_namecmp(const char *a, unsigned char alen, const char *b)` |
+| `fs_path_parent` | function | `fs/minifs.c:1005` | `static int fs_path_parent(const char *path, int *pin, char *name)` |
+| `fs_read_inode` | function | `fs/minifs.c:171` | `static int fs_read_inode(unsigned int num, MiniFSInode *out)` |
+| `fs_root` | function | `fs/minifs.c:986` | `static int fs_root(void)` |
+| `fs_uid` | function | `fs/minifs.c:984` | `static uint32_t fs_uid(void)` |
+| `fs_write_inode` | function | `fs/minifs.c:183` | `static int fs_write_inode(unsigned int num, const MiniFSInode *in)` |
+| `fs_write_super` | function | `fs/minifs.c:111` | `static int fs_write_super(void)` |
+| `instead` | function | `fs/minifs.c:131` | `* kernel stored the same crc at offset 76 instead (byte order the old  * write path used), so a r...` |
+| `journal_load_super` | function | `fs/minifs.c:450` | `static void journal_load_super(void)` |
+| `journal_save_entries` | function | `fs/minifs.c:482` | `static void journal_save_entries(void)` |
+| `journal_save_super` | function | `fs/minifs.c:468` | `static void journal_save_super(unsigned int state)` |
+| `minifs_access` | function | `fs/minifs.c:1501` | `int minifs_access(const char *path)` |
+| `minifs_access_ino` | function | `fs/minifs.c:1505` | `int minifs_access_ino(int inode_num, int want)` |
+| `minifs_alloc_block` | function | `fs/minifs.c:219` | `int minifs_alloc_block(void)` |
+| `minifs_alloc_inode` | function | `fs/minifs.c:244` | `int minifs_alloc_inode(void)` |
+| `minifs_chmod` | function | `fs/minifs.c:1531` | `int minifs_chmod(const char *path, unsigned short mode)` |
+| `minifs_chmod_ino` | function | `fs/minifs.c:1511` | `int minifs_chmod_ino(int ino, unsigned short mode)` |
+| `minifs_chown` | function | `fs/minifs.c:1535` | `int minifs_chown(const char *path, unsigned int uid, unsigned int gid)` |
+| `minifs_chown_ino` | function | `fs/minifs.c:1521` | `int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid)` |
+| `minifs_compress` | function | `fs/minifs.c:39` | `unsigned int minifs_compress(const void *src, unsigned int src_len,                              ...` |
+| `minifs_crc16` | function | `fs/minifs.c:61` | `static unsigned short minifs_crc16(const void *data, unsigned int len)` |
+| `minifs_crc32` | function | `fs/minifs.c:73` | `static unsigned int minifs_crc32(const void *data, unsigned int len)` |
+| `minifs_create` | function | `fs/minifs.c:1014` | `int minifs_create(const char *path, unsigned short mode)` |
+| `minifs_decompress` | function | `fs/minifs.c:50` | `unsigned int minifs_decompress(const void *src, unsigned int src_len,                            ...` |
+| `minifs_dir_add_entry` | function | `fs/minifs.c:726` | `int minifs_dir_add_entry(int dir_ino, const char *name, int child_ino,                           ...` |
+| `minifs_dir_is_empty` | function | `fs/minifs.c:1198` | `static int minifs_dir_is_empty(int dir_ino)` |
+| `minifs_dir_lookup` | function | `fs/minifs.c:696` | `int minifs_dir_lookup(int dir_ino, const char *name)` |
+| `minifs_dir_read` | function | `fs/minifs.c:895` | `int minifs_dir_read(int dir_ino, int index, MiniFSDirEntry *out, char *name_out)` |
+| `minifs_dir_remove_entry` | function | `fs/minifs.c:864` | `int minifs_dir_remove_entry(int dir_ino, const char *name)` |
+| `minifs_file_close` | function | `fs/minifs.c:1737` | `int minifs_file_close(MiniFSFile *f)` |
+| `minifs_file_open` | function | `fs/minifs.c:1723` | `MiniFSFile *minifs_file_open(int inode_num, int flags)` |
+| `minifs_free_block` | function | `fs/minifs.c:236` | `void minifs_free_block(unsigned int block)` |
+| `minifs_free_inode` | function | `fs/minifs.c:256` | `void minifs_free_inode(int num)` |
+| `minifs_get_lba_start` | function | `fs/minifs.c:1549` | `unsigned int minifs_get_lba_start(void)` |
+| `minifs_get_total_blocks` | function | `fs/minifs.c:1744` | `unsigned int minifs_get_total_blocks(void)` |
+| `minifs_init` | function | `fs/minifs.c:1541` | `void minifs_init(void)` |
+| `minifs_inode_alloc_block` | function | `fs/minifs.c:347` | `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logblk)` |
+| `minifs_inode_get_block` | function | `fs/minifs.c:264` | `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logblk,                            un...` |
+| `minifs_is_mounted` | function | `fs/minifs.c:1550` | `int minifs_is_mounted(void)` |
+| `minifs_journal_abort` | function | `fs/minifs.c:535` | `void minifs_journal_abort(void)` |
+| `minifs_journal_add_block` | function | `fs/minifs.c:508` | `void minifs_journal_add_block(unsigned int block)` |
+| `minifs_journal_begin` | function | `fs/minifs.c:499` | `void minifs_journal_begin(unsigned int txn_id)` |
+| `minifs_journal_clear` | function | `fs/minifs.c:525` | `void minifs_journal_clear(void)` |
+| `minifs_journal_commit` | function | `fs/minifs.c:515` | `int minifs_journal_commit(unsigned int txn_id)` |
+| `minifs_journal_recover` | function | `fs/minifs.c:601` | `void minifs_journal_recover(void)` |
+| `minifs_journal_touch` | function | `fs/minifs.c:18` | `void minifs_journal_touch(unsigned int phys);` |
+| `minifs_mkdir` | function | `fs/minifs.c:1070` | `int minifs_mkdir(const char *path, unsigned short mode)` |
+| `minifs_mount` | function | `fs/minifs.c:1558` | `int minifs_mount(void)` |
+| `minifs_read` | function | `fs/minifs.c:1322` | `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)` |
+| `minifs_rename` | function | `fs/minifs.c:1225` | `int minifs_rename(const char *oldpath, const char *newpath)` |
+| `minifs_resolve_path` | function | `fs/minifs.c:945` | `int minifs_resolve_path(const char *path)` |
+| `minifs_rmdir` | function | `fs/minifs.c:1277` | `int minifs_rmdir(const char *path)` |
+| `minifs_split_parent` | function | `fs/minifs.c:1169` | `static int minifs_split_parent(const char *path, char *parent_out,                               ...` |
+| `minifs_stat` | function | `fs/minifs.c:1497` | `int minifs_stat(int inode_num, MiniFSInode *out)` |
+| `minifs_sync` | function | `fs/minifs.c:1708` | `int minifs_sync(void)` |
+| `minifs_truncate` | function | `fs/minifs.c:1480` | `int minifs_truncate(int inode_num, unsigned int new_size)` |
+| `minifs_unlink` | function | `fs/minifs.c:1122` | `int minifs_unlink(const char *path)` |
+| `minifs_usage` | function | `fs/minifs.c:1749` | `void minifs_usage(unsigned int *free_b, unsigned int *total_b,                   unsigned int *fr...` |
+| `minifs_write` | function | `fs/minifs.c:1393` | `int minifs_write(int inode_num, const void *buf, unsigned int offset,                  unsigned i...` |
+| `returns` | function | `fs/minifs.c:96` | `* overflowed the slot and smashed returns (measured ring-0 #UD on  * lua->lua->cp). Every scratch...` |
+| `roundup4` | function | `fs/minifs.c:85` | `static unsigned int roundup4(unsigned int v)` |
 | `match` | function | `fs/pcache.c:230` | `* a phys match (owned, ref dropped unless already zero), 0  * otherwise. */ int pcache_put_if(int...` |
 | `pcache_data` | function | `fs/pcache.c:285` | `unsigned char *pcache_data(int slot)` |
 | `pcache_get` | function | `fs/pcache.c:71` | `int pcache_get(int ino, unsigned index, int *is_new)` |
@@ -162,50 +174,51 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `ramdisk_setup_from` | function | `fs/ramdisk.c:55` | `void ramdisk_setup_from(void *data, unsigned size)` |
 | `ramdisk_usage` | function | `fs/ramdisk.c:236` | `void ramdisk_usage(unsigned *used, unsigned *cap, unsigned *max)` |
 | `ramdisk_write` | function | `fs/ramdisk.c:163` | `int ramdisk_write(RDFile *f, const void *buf, unsigned offset, unsigned len)` |
-| `MEM_FILES` | macro | `fs/vfs.c:457` | `#define MEM_FILES` |
-| `MEM_FNAME` | macro | `fs/vfs.c:458` | `#define MEM_FNAME` |
-| `MEM_FSIZE` | macro | `fs/vfs.c:459` | `#define MEM_FSIZE` |
-| `fs_dir_exists` | function | `fs/vfs.c:613` | `int fs_dir_exists(const char *dir)` |
-| `fs_is_dir` | function | `fs/vfs.c:638` | `int fs_is_dir(const char *resolved)` |
-| `fs_resolve` | function | `fs/vfs.c:580` | `int fs_resolve(const char *path, char *out, unsigned cap)` |
-| `mem_close` | function | `fs/vfs.c:526` | `static int mem_close(void *handle)` |
-| `mem_file_t` | struct | `fs/vfs.c:461` | `` |
-| `mem_fstat` | function | `fs/vfs.c:530` | `static int mem_fstat(void *handle, unsigned long *size_out)` |
-| `mem_lookup` | function | `fs/vfs.c:470` | `static int mem_lookup(const char *path)` |
-| `mem_open` | function | `fs/vfs.c:478` | `static int mem_open(const char *path, int mode, void **handle)` |
-| `mem_read` | function | `fs/vfs.c:505` | `static int mem_read(void *handle, void *buf, unsigned long pos, unsigned long len)` |
-| `mem_readdir` | function | `fs/vfs.c:548` | `static int mem_readdir(const char *path, vfs_dirent_t *ents, int cap)` |
-| `mem_slot` | function | `fs/vfs.c:498` | `static int mem_slot(void *handle)` |
-| `mem_truncate` | function | `fs/vfs.c:537` | `static int mem_truncate(void *handle, unsigned long size)` |
-| `mem_write` | function | `fs/vfs.c:515` | `static int mem_write(void *handle, const void *buf, unsigned long pos, unsigned long len)` |
-| `minifs_handle_t` | struct | `fs/vfs.c:346` | `` |
-| `minifs_mkdir_p` | function | `fs/vfs.c:651` | `int minifs_mkdir_p(const char *resolved)` |
-| `minifs_vfs_close` | function | `fs/vfs.c:396` | `static int minifs_vfs_close(void *handle)` |
-| `minifs_vfs_fstat` | function | `fs/vfs.c:402` | `static int minifs_vfs_fstat(void *handle, unsigned long *size_out)` |
-| `minifs_vfs_open` | function | `fs/vfs.c:351` | `static int minifs_vfs_open(const char *path, int mode, void **handle)` |
-| `minifs_vfs_read` | function | `fs/vfs.c:379` | `static int minifs_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len)` |
-| `minifs_vfs_truncate` | function | `fs/vfs.c:409` | `static int minifs_vfs_truncate(void *handle, unsigned long size)` |
-| `minifs_vfs_write` | function | `fs/vfs.c:388` | `static int minifs_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len)` |
-| `open` | function | `fs/vfs.c:688` | `* open (loopback image file plus in-image path), so one registration  * serves every image. */ in...` |
-| `ramdisk_handle_t` | struct | `fs/vfs.c:196` | `` |
-| `ramdisk_vfs_close` | function | `fs/vfs.c:255` | `static int ramdisk_vfs_close(void *handle)` |
-| `ramdisk_vfs_fstat` | function | `fs/vfs.c:261` | `static int ramdisk_vfs_fstat(void *handle, unsigned long *size_out)` |
-| `ramdisk_vfs_open` | function | `fs/vfs.c:212` | `static int ramdisk_vfs_open(const char *path, int mode, void **handle)` |
-| `ramdisk_vfs_read` | function | `fs/vfs.c:238` | `static int ramdisk_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len)` |
-| `ramdisk_vfs_readdir` | function | `fs/vfs.c:278` | `static int ramdisk_vfs_readdir(const char *path, vfs_dirent_t *ents,         int cap)` |
-| `ramdisk_vfs_truncate` | function | `fs/vfs.c:268` | `static int ramdisk_vfs_truncate(void *handle, unsigned long size)` |
-| `ramdisk_vfs_write` | function | `fs/vfs.c:247` | `static int ramdisk_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len)` |
-| `taken` | function | `fs/vfs.c:160` | `* refcount is taken (ops tables are static, never freed), so a  * listing can never pin an unmoun...` |
-| `vfs_close` | function | `fs/vfs.c:734` | `int vfs_close(vfs_file_t *f)` |
-| `vfs_fstat` | function | `fs/vfs.c:752` | `int vfs_fstat(vfs_file_t *f, unsigned long *size_out)` |
-| `vfs_init` | function | `fs/vfs.c:22` | `void vfs_init(void)` |
-| `vfs_mount_t` | struct | `fs/vfs.c:10` | `` |
-| `vfs_open` | function | `fs/vfs.c:106` | `int vfs_open(const char *path, int mode, vfs_file_t *f)` |
-| `vfs_read` | function | `fs/vfs.c:709` | `int vfs_read(vfs_file_t *f, void *buf, unsigned long len)` |
-| `vfs_register` | function | `fs/vfs.c:27` | `int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver)` |
-| `vfs_register_builtins` | function | `fs/vfs.c:674` | `void vfs_register_builtins(void)` |
-| `vfs_unregister` | function | `fs/vfs.c:62` | `int vfs_unregister(const char *prefix)` |
-| `vfs_write` | function | `fs/vfs.c:718` | `int vfs_write(vfs_file_t *f, const void *buf, unsigned long len)` |
+| `MEM_FILES` | macro | `fs/vfs.c:459` | `#define MEM_FILES` |
+| `MEM_FNAME` | macro | `fs/vfs.c:460` | `#define MEM_FNAME` |
+| `MEM_FSIZE` | macro | `fs/vfs.c:461` | `#define MEM_FSIZE` |
+| `fs_dir_exists` | function | `fs/vfs.c:615` | `int fs_dir_exists(const char *dir)` |
+| `fs_is_dir` | function | `fs/vfs.c:640` | `int fs_is_dir(const char *resolved)` |
+| `fs_resolve` | function | `fs/vfs.c:582` | `int fs_resolve(const char *path, char *out, unsigned cap)` |
+| `mem_close` | function | `fs/vfs.c:528` | `static int mem_close(void *handle)` |
+| `mem_file_t` | struct | `fs/vfs.c:463` | `` |
+| `mem_fstat` | function | `fs/vfs.c:532` | `static int mem_fstat(void *handle, unsigned long *size_out)` |
+| `mem_lookup` | function | `fs/vfs.c:472` | `static int mem_lookup(const char *path)` |
+| `mem_open` | function | `fs/vfs.c:480` | `static int mem_open(const char *path, int mode, void **handle)` |
+| `mem_read` | function | `fs/vfs.c:507` | `static int mem_read(void *handle, void *buf, unsigned long pos, unsigned long len)` |
+| `mem_readdir` | function | `fs/vfs.c:550` | `static int mem_readdir(const char *path, vfs_dirent_t *ents, int cap)` |
+| `mem_slot` | function | `fs/vfs.c:500` | `static int mem_slot(void *handle)` |
+| `mem_truncate` | function | `fs/vfs.c:539` | `static int mem_truncate(void *handle, unsigned long size)` |
+| `mem_write` | function | `fs/vfs.c:517` | `static int mem_write(void *handle, const void *buf, unsigned long pos, unsigned long len)` |
+| `minifs_handle_t` | struct | `fs/vfs.c:347` | `` |
+| `minifs_mkdir_p` | function | `fs/vfs.c:653` | `int minifs_mkdir_p(const char *resolved)` |
+| `minifs_vfs_close` | function | `fs/vfs.c:398` | `static int minifs_vfs_close(void *handle)` |
+| `minifs_vfs_fstat` | function | `fs/vfs.c:404` | `static int minifs_vfs_fstat(void *handle, unsigned long *size_out)` |
+| `minifs_vfs_open` | function | `fs/vfs.c:352` | `static int minifs_vfs_open(const char *path, int mode, void **handle)` |
+| `minifs_vfs_read` | function | `fs/vfs.c:381` | `static int minifs_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len)` |
+| `minifs_vfs_truncate` | function | `fs/vfs.c:411` | `static int minifs_vfs_truncate(void *handle, unsigned long size)` |
+| `minifs_vfs_write` | function | `fs/vfs.c:390` | `static int minifs_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len)` |
+| `open` | function | `fs/vfs.c:690` | `* open (loopback image file plus in-image path), so one registration  * serves every image. */ in...` |
+| `ramdisk_handle_t` | struct | `fs/vfs.c:197` | `` |
+| `ramdisk_vfs_close` | function | `fs/vfs.c:256` | `static int ramdisk_vfs_close(void *handle)` |
+| `ramdisk_vfs_fstat` | function | `fs/vfs.c:262` | `static int ramdisk_vfs_fstat(void *handle, unsigned long *size_out)` |
+| `ramdisk_vfs_open` | function | `fs/vfs.c:213` | `static int ramdisk_vfs_open(const char *path, int mode, void **handle)` |
+| `ramdisk_vfs_read` | function | `fs/vfs.c:239` | `static int ramdisk_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len)` |
+| `ramdisk_vfs_readdir` | function | `fs/vfs.c:279` | `static int ramdisk_vfs_readdir(const char *path, vfs_dirent_t *ents,         int cap)` |
+| `ramdisk_vfs_truncate` | function | `fs/vfs.c:269` | `static int ramdisk_vfs_truncate(void *handle, unsigned long size)` |
+| `ramdisk_vfs_write` | function | `fs/vfs.c:248` | `static int ramdisk_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len)` |
+| `taken` | function | `fs/vfs.c:161` | `* refcount is taken (ops tables are static, never freed), so a  * listing can never pin an unmoun...` |
+| `vfs_close` | function | `fs/vfs.c:736` | `int vfs_close(vfs_file_t *f)` |
+| `vfs_fstat` | function | `fs/vfs.c:763` | `int vfs_fstat(vfs_file_t *f, unsigned long *size_out)` |
+| `vfs_init` | function | `fs/vfs.c:23` | `void vfs_init(void)` |
+| `vfs_mount_t` | struct | `fs/vfs.c:11` | `` |
+| `vfs_open` | function | `fs/vfs.c:107` | `int vfs_open(const char *path, int mode, vfs_file_t *f)` |
+| `vfs_owner` | function | `fs/vfs.c:754` | `int vfs_owner(vfs_file_t *f, unsigned *uid, unsigned *gid)` |
+| `vfs_read` | function | `fs/vfs.c:711` | `int vfs_read(vfs_file_t *f, void *buf, unsigned long len)` |
+| `vfs_register` | function | `fs/vfs.c:28` | `int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver)` |
+| `vfs_register_builtins` | function | `fs/vfs.c:676` | `void vfs_register_builtins(void)` |
+| `vfs_unregister` | function | `fs/vfs.c:63` | `int vfs_unregister(const char *prefix)` |
+| `vfs_write` | function | `fs/vfs.c:720` | `int vfs_write(vfs_file_t *f, const void *buf, unsigned long len)` |
 | `marker` | function | `fs/zip.c:50` | `* marker (trailing '/') is preserved by the caller, not here. */ static int zip_sanitize_name(con...` |
 | `mz_zip_writer_mem_ptr` | function | `fs/zip.c:18` | `void *mz_zip_writer_mem_ptr(mz_zip_archive *pZip);` |
 | `mz_zip_writer_mem_size` | function | `fs/zip.c:19` | `size_t mz_zip_writer_mem_size(mz_zip_archive *pZip);` |
@@ -483,18 +496,5 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `hal_inb` | function | `headers/arch/x86/hal_io.h:235` | `static inline unsigned char hal_inb(unsigned short port)` |
 | `hal_inw` | function | `headers/arch/x86/hal_io.h:209` | `static inline unsigned short hal_inw(unsigned short port)` |
 | `hal_inw` | function | `headers/arch/x86/hal_io.h:247` | `static inline unsigned short hal_inw(unsigned short port)` |
-| `hal_io_stub_lapic_eois` | variable | `headers/arch/x86/hal_io.h:184` | `extern unsigned hal_io_stub_lapic_eois;` |
-| `hal_io_stub_last_port` | variable | `headers/arch/x86/hal_io.h:180` | `extern unsigned hal_io_stub_last_port;` |
-| `hal_io_stub_last_val` | variable | `headers/arch/x86/hal_io.h:182` | `extern unsigned hal_io_stub_last_val;` |
-| `hal_io_stub_read_val` | variable | `headers/arch/x86/hal_io.h:186` | `extern unsigned char hal_io_stub_read_val;` |
-| `hal_io_stub_writes` | variable | `headers/arch/x86/hal_io.h:178` | `extern unsigned hal_io_stub_writes;` |
-| `hal_lapic_eoi` | function | `headers/arch/x86/hal_io.h:215` | `static inline void hal_lapic_eoi(void)` |
-| `hal_lapic_eoi` | function | `headers/arch/x86/hal_io.h:254` | `static inline void hal_lapic_eoi(void)` |
-| `hal_mmio_mb` | function | `headers/arch/x86/hal_io.h:171` | `static inline void hal_mmio_mb(void)` |
-| `hal_mmio_read16` | function | `headers/arch/x86/hal_io.h:139` | `static inline unsigned short hal_mmio_read16(const volatile unsigned short *addr)` |
-| `hal_mmio_read64` | function | `headers/arch/x86/hal_io.h:128` | `static inline unsigned long long hal_mmio_read64(const volatile unsigned long long *addr)` |
-| `hal_mmio_read8` | function | `headers/arch/x86/hal_io.h:150` | `static inline unsigned char hal_mmio_read8(const volatile unsigned char *addr)` |
-| `hal_mmio_rmb` | function | `headers/arch/x86/hal_io.h:166` | `static inline void hal_mmio_rmb(void)` |
-| `hal_mmio_wmb` | function | `headers/arch/x86/hal_io.h:161` | `static inline void hal_mmio_wmb(void)` |
 
 Next: [SYMBOLS_p4.md](SYMBOLS_p4.md)

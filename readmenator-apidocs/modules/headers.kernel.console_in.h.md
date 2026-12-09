@@ -68,8 +68,6 @@ Docstring: Next buffered byte without consuming it, or -1.
 
 **Returns:** `int`
 
-*Called by:* [`code`](kernel.shell.c.md#code)
-
 ---
 
 <a id="console_raw_try"></a>

@@ -22,7 +22,7 @@ int vblk_init(void);
 
 **Returns:** `int`
 
-*Called by:* [`block_init`](drivers.block.c.md#block_init), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin)
+*Called by:* [`block_init`](drivers.block.c.md#block_init)
 
 ---
 
@@ -54,7 +54,7 @@ unsigned long vblk_sectors(void);
 
 **Returns:** `unsigned long`
 
-*Called by:* [`block_init`](drivers.block.c.md#block_init), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin)
+*Called by:* [`block_init`](drivers.block.c.md#block_init)
 
 ---
 
@@ -77,8 +77,6 @@ int vblk_read_sectors(unsigned lba, unsigned count, void *buf);
 | `buf` | `void *` |  |  |
 
 **Returns:** `int`
-
-*Called by:* [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin)
 
 ---
 

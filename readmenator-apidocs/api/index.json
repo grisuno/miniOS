@@ -2,48 +2,48 @@
  "schema_version": 1,
  "format": "jsonl",
  "meta": {
-  "modules": 524,
-  "entities": 10822,
+  "modules": 540,
+  "entities": 11259,
   "languages": {
    "S": 7,
-   "c": 242,
-   "h": 202,
-   "py": 50,
+   "c": 253,
+   "h": 206,
+   "py": 51,
    "s": 13,
    "sh": 10
   },
   "kinds": {
-   "attribute": 193,
-   "class": 39,
+   "attribute": 201,
+   "class": 40,
    "constant": 189,
    "constructor": 24,
    "enum": 3,
    "exception": 5,
-   "function": 4615,
-   "macro": 4112,
+   "function": 4759,
+   "macro": 4361,
    "method": 125,
-   "module": 524,
+   "module": 540,
    "property": 2,
    "staticmethod": 6,
-   "struct": 331,
-   "type_alias": 74,
-   "variable": 580
+   "struct": 347,
+   "type_alias": 76,
+   "variable": 581
   },
   "truncated": false,
-  "skipped_files": 83,
+  "skipped_files": 87,
   "privacy_mode": false
  },
  "coverage": {
   "overall": {
-   "documented": 2934,
-   "total": 9860,
-   "percent": 29.8
+   "documented": 2990,
+   "total": 10288,
+   "percent": 29.1
   },
   "by_kind": {
    "class": {
-    "documented": 27,
-    "total": 39,
-    "percent": 69.2
+    "documented": 28,
+    "total": 40,
+    "percent": 70.0
    },
    "constructor": {
     "documented": 3,
@@ -61,14 +61,14 @@
     "percent": 100.0
    },
    "function": {
-    "documented": 1550,
-    "total": 4615,
-    "percent": 33.6
+    "documented": 1583,
+    "total": 4759,
+    "percent": 33.3
    },
    "macro": {
-    "documented": 692,
-    "total": 4112,
-    "percent": 16.8
+    "documented": 702,
+    "total": 4361,
+    "percent": 16.1
    },
    "method": {
     "documented": 24,
@@ -76,9 +76,9 @@
     "percent": 19.2
    },
    "module": {
-    "documented": 436,
-    "total": 524,
-    "percent": 83.2
+    "documented": 444,
+    "total": 540,
+    "percent": 82.2
    },
    "property": {
     "documented": 0,
@@ -91,14 +91,14 @@
     "percent": 100.0
    },
    "struct": {
-    "documented": 147,
-    "total": 331,
-    "percent": 44.4
+    "documented": 149,
+    "total": 347,
+    "percent": 42.9
    },
    "type_alias": {
-    "documented": 42,
-    "total": 74,
-    "percent": 56.8
+    "documented": 44,
+    "total": 76,
+    "percent": 57.9
    }
   },
   "by_module": {
@@ -229,8 +229,8 @@
    },
    "fs/ext4.c": {
     "documented": 5,
-    "total": 25,
-    "percent": 20.0
+    "total": 26,
+    "percent": 19.2
    },
    "fs/fat32.c": {
     "documented": 6,
@@ -249,8 +249,8 @@
    },
    "fs/minifs.c": {
     "documented": 11,
-    "total": 47,
-    "percent": 23.4
+    "total": 52,
+    "percent": 21.2
    },
    "fs/pcache.c": {
     "documented": 14,
@@ -264,8 +264,8 @@
    },
    "fs/vfs.c": {
     "documented": 2,
-    "total": 23,
-    "percent": 8.7
+    "total": 24,
+    "percent": 8.3
    },
    "fs/zip.c": {
     "documented": 3,
@@ -336,6 +336,11 @@
     "documented": 9,
     "total": 14,
     "percent": 64.3
+   },
+   "headers/cred.h": {
+    "documented": 1,
+    "total": 21,
+    "percent": 4.8
    },
    "headers/desktop_icons.h": {
     "documented": 1,
@@ -414,8 +419,8 @@
    },
    "headers/ext4.h": {
     "documented": 4,
-    "total": 14,
-    "percent": 28.6
+    "total": 15,
+    "percent": 26.7
    },
    "headers/fat32.h": {
     "documented": 5,
@@ -444,8 +449,8 @@
    },
    "headers/kernel.h": {
     "documented": 79,
-    "total": 386,
-    "percent": 20.5
+    "total": 393,
+    "percent": 20.1
    },
    "headers/kernel/console_in.h": {
     "documented": 7,
@@ -456,6 +461,11 @@
     "documented": 8,
     "total": 8,
     "percent": 100.0
+   },
+   "headers/ksignal.h": {
+    "documented": 13,
+    "total": 114,
+    "percent": 11.4
    },
    "headers/ktime.h": {
     "documented": 2,
@@ -484,8 +494,8 @@
    },
    "headers/minifs.h": {
     "documented": 3,
-    "total": 77,
-    "percent": 3.9
+    "total": 84,
+    "percent": 3.6
    },
    "headers/net.h": {
     "documented": 22,
@@ -526,6 +536,11 @@
     "documented": 1,
     "total": 14,
     "percent": 7.1
+   },
+   "headers/perm.h": {
+    "documented": 1,
+    "total": 11,
+    "percent": 9.1
    },
    "headers/pipe.h": {
     "documented": 9,
@@ -568,9 +583,9 @@
     "percent": 35.7
    },
    "headers/sched.h": {
-    "documented": 41,
-    "total": 140,
-    "percent": 29.3
+    "documented": 46,
+    "total": 169,
+    "percent": 27.2
    },
    "headers/seccomp_bpf.h": {
     "documented": 8,
@@ -583,9 +598,9 @@
     "percent": 37.5
    },
    "headers/shell.h": {
-    "documented": 6,
-    "total": 8,
-    "percent": 75.0
+    "documented": 7,
+    "total": 9,
+    "percent": 77.8
    },
    "headers/sign.h": {
     "documented": 3,
@@ -599,8 +614,8 @@
    },
    "headers/spawn.h": {
     "documented": 8,
-    "total": 9,
-    "percent": 88.9
+    "total": 10,
+    "percent": 80.0
    },
    "headers/spinlock.h": {
     "documented": 13,
@@ -619,8 +634,8 @@
    },
    "headers/syscalls_proc.h": {
     "documented": 4,
-    "total": 20,
-    "percent": 20.0
+    "total": 25,
+    "percent": 16.0
    },
    "headers/tick.h": {
     "documented": 16,
@@ -646,6 +661,11 @@
     "documented": 1,
     "total": 1,
     "percent": 100.0
+   },
+   "headers/tty.h": {
+    "documented": 3,
+    "total": 38,
+    "percent": 7.9
    },
    "headers/vga_fb.h": {
     "documented": 37,
@@ -768,9 +788,14 @@
     "percent": 28.0
    },
    "kernel/console_in.c": {
-    "documented": 13,
-    "total": 19,
-    "percent": 68.4
+    "documented": 14,
+    "total": 20,
+    "percent": 70.0
+   },
+   "kernel/cred.c": {
+    "documented": 2,
+    "total": 15,
+    "percent": 13.3
    },
    "kernel/cvm_host.c": {
     "documented": 1,
@@ -857,6 +882,11 @@
     "total": 9,
     "percent": 100.0
    },
+   "kernel/perm.c": {
+    "documented": 1,
+    "total": 3,
+    "percent": 33.3
+   },
    "kernel/printf.c": {
     "documented": 1,
     "total": 5,
@@ -878,9 +908,9 @@
     "percent": 25.0
    },
    "kernel/sched.c": {
-    "documented": 35,
-    "total": 90,
-    "percent": 38.9
+    "documented": 37,
+    "total": 97,
+    "percent": 38.1
    },
    "kernel/scrollback.c": {
     "documented": 2,
@@ -898,14 +928,19 @@
     "percent": 37.5
    },
    "kernel/shell.c": {
-    "documented": 10,
-    "total": 39,
-    "percent": 25.6
+    "documented": 11,
+    "total": 40,
+    "percent": 27.5
+   },
+   "kernel/signal.c": {
+    "documented": 12,
+    "total": 19,
+    "percent": 63.2
    },
    "kernel/spawn.c": {
-    "documented": 7,
-    "total": 8,
-    "percent": 87.5
+    "documented": 8,
+    "total": 9,
+    "percent": 88.9
    },
    "kernel/string.c": {
     "documented": 4,
@@ -923,14 +958,14 @@
     "percent": 4.0
    },
    "kernel/syscalls.c": {
-    "documented": 23,
-    "total": 125,
-    "percent": 18.4
+    "documented": 22,
+    "total": 126,
+    "percent": 17.5
    },
    "kernel/syscalls_proc.c": {
     "documented": 7,
-    "total": 25,
-    "percent": 28.0
+    "total": 30,
+    "percent": 23.3
    },
    "kernel/tick.c": {
     "documented": 12,
@@ -941,6 +976,11 @@
     "documented": 3,
     "total": 3,
     "percent": 100.0
+   },
+   "kernel/tty.c": {
+    "documented": 0,
+    "total": 9,
+    "percent": 0.0
    },
    "kernel/vga_cursor.c": {
     "documented": 8,
@@ -2093,9 +2133,9 @@
     "percent": 7.0
    },
    "progs/minios_abi.h": {
-    "documented": 32,
-    "total": 154,
-    "percent": 20.8
+    "documented": 34,
+    "total": 158,
+    "percent": 21.5
    },
    "progs/minios_png.h": {
     "documented": 11,
@@ -2262,6 +2302,11 @@
     "total": 7,
     "percent": 14.3
    },
+   "progs/src/getty.c": {
+    "documented": 0,
+    "total": 10,
+    "percent": 0.0
+   },
    "progs/src/hello.c": {
     "documented": 1,
     "total": 3,
@@ -2277,6 +2322,11 @@
     "total": 14,
     "percent": 14.3
    },
+   "progs/src/idtest.c": {
+    "documented": 1,
+    "total": 18,
+    "percent": 5.6
+   },
    "progs/src/json.c": {
     "documented": 1,
     "total": 26,
@@ -2291,6 +2341,11 @@
     "documented": 0,
     "total": 2,
     "percent": 0.0
+   },
+   "progs/src/login.c": {
+    "documented": 1,
+    "total": 24,
+    "percent": 4.2
    },
    "progs/src/lxabi.c": {
     "documented": 1,
@@ -2377,6 +2432,11 @@
     "total": 2,
     "percent": 0.0
    },
+   "progs/src/pgrptest.c": {
+    "documented": 0,
+    "total": 14,
+    "percent": 0.0
+   },
    "progs/src/pip.c": {
     "documented": 7,
     "total": 8,
@@ -2397,6 +2457,16 @@
     "total": 11,
     "percent": 9.1
    },
+   "progs/src/secprobe.c": {
+    "documented": 0,
+    "total": 9,
+    "percent": 0.0
+   },
+   "progs/src/sh.c": {
+    "documented": 0,
+    "total": 13,
+    "percent": 0.0
+   },
    "progs/src/shell.py": {
     "documented": 1,
     "total": 4,
@@ -2406,6 +2476,11 @@
     "documented": 1,
     "total": 32,
     "percent": 3.1
+   },
+   "progs/src/sigtest.c": {
+    "documented": 0,
+    "total": 23,
+    "percent": 0.0
    },
    "progs/src/spin.c": {
     "documented": 1,
@@ -2483,8 +2558,8 @@
     "percent": 50.0
    },
    "tools/boot_run.sh": {
-    "documented": 1,
-    "total": 1,
+    "documented": 2,
+    "total": 2,
     "percent": 100.0
    },
    "tools/boot_wl.py": {
@@ -2523,6 +2598,11 @@
     "percent": 66.7
    },
    "tools/check_mutant_anchors.py": {
+    "documented": 7,
+    "total": 7,
+    "percent": 100.0
+   },
+   "tools/check_provenance.py": {
     "documented": 7,
     "total": 7,
     "percent": 100.0
@@ -2643,9 +2723,9 @@
     "percent": 66.7
    },
    "tools/mkfs.minifs.py": {
-    "documented": 4,
-    "total": 23,
-    "percent": 17.4
+    "documented": 5,
+    "total": 24,
+    "percent": 20.8
    },
    "tools/mkpak1.py": {
     "documented": 1,
@@ -2853,7 +2933,7 @@
   {
    "uid": "fs/ext4.c",
    "path": "modules/fs.ext4.c.jsonl",
-   "entities": 25
+   "entities": 26
   },
   {
    "uid": "fs/fat32.c",
@@ -2873,7 +2953,7 @@
   {
    "uid": "fs/minifs.c",
    "path": "modules/fs.minifs.c.jsonl",
-   "entities": 47
+   "entities": 52
   },
   {
    "uid": "fs/pcache.c",
@@ -2888,7 +2968,7 @@
   {
    "uid": "fs/vfs.c",
    "path": "modules/fs.vfs.c.jsonl",
-   "entities": 23
+   "entities": 24
   },
   {
    "uid": "fs/zip.c",
@@ -2959,6 +3039,11 @@
    "uid": "headers/block.h",
    "path": "modules/headers.block.h.jsonl",
    "entities": 14
+  },
+  {
+   "uid": "headers/cred.h",
+   "path": "modules/headers.cred.h.jsonl",
+   "entities": 21
   },
   {
    "uid": "headers/desktop_icons.h",
@@ -3038,7 +3123,7 @@
   {
    "uid": "headers/ext4.h",
    "path": "modules/headers.ext4.h.jsonl",
-   "entities": 15
+   "entities": 16
   },
   {
    "uid": "headers/fat32.h",
@@ -3068,7 +3153,7 @@
   {
    "uid": "headers/kernel.h",
    "path": "modules/headers.kernel.h.jsonl",
-   "entities": 411
+   "entities": 418
   },
   {
    "uid": "headers/kernel/console_in.h",
@@ -3079,6 +3164,11 @@
    "uid": "headers/kernel/vga_cursor.h",
    "path": "modules/headers.kernel.vga_cursor.h.jsonl",
    "entities": 8
+  },
+  {
+   "uid": "headers/ksignal.h",
+   "path": "modules/headers.ksignal.h.jsonl",
+   "entities": 114
   },
   {
    "uid": "headers/ktime.h",
@@ -3108,7 +3198,7 @@
   {
    "uid": "headers/minifs.h",
    "path": "modules/headers.minifs.h.jsonl",
-   "entities": 77
+   "entities": 84
   },
   {
    "uid": "headers/net.h",
@@ -3149,6 +3239,11 @@
    "uid": "headers/percpu_rq.h",
    "path": "modules/headers.percpu_rq.h.jsonl",
    "entities": 14
+  },
+  {
+   "uid": "headers/perm.h",
+   "path": "modules/headers.perm.h.jsonl",
+   "entities": 11
   },
   {
    "uid": "headers/pipe.h",
@@ -3193,7 +3288,7 @@
   {
    "uid": "headers/sched.h",
    "path": "modules/headers.sched.h.jsonl",
-   "entities": 157
+   "entities": 186
   },
   {
    "uid": "headers/seccomp_bpf.h",
@@ -3208,7 +3303,7 @@
   {
    "uid": "headers/shell.h",
    "path": "modules/headers.shell.h.jsonl",
-   "entities": 8
+   "entities": 9
   },
   {
    "uid": "headers/sign.h",
@@ -3223,7 +3318,7 @@
   {
    "uid": "headers/spawn.h",
    "path": "modules/headers.spawn.h.jsonl",
-   "entities": 9
+   "entities": 10
   },
   {
    "uid": "headers/spinlock.h",
@@ -3243,7 +3338,7 @@
   {
    "uid": "headers/syscalls_proc.h",
    "path": "modules/headers.syscalls_proc.h.jsonl",
-   "entities": 20
+   "entities": 25
   },
   {
    "uid": "headers/tick.h",
@@ -3269,6 +3364,11 @@
    "uid": "headers/tls_roots.h",
    "path": "modules/headers.tls_roots.h.jsonl",
    "entities": 1
+  },
+  {
+   "uid": "headers/tty.h",
+   "path": "modules/headers.tty.h.jsonl",
+   "entities": 39
   },
   {
    "uid": "headers/vga_fb.h",
@@ -3393,7 +3493,12 @@
   {
    "uid": "kernel/console_in.c",
    "path": "modules/kernel.console_in.c.jsonl",
-   "entities": 19
+   "entities": 20
+  },
+  {
+   "uid": "kernel/cred.c",
+   "path": "modules/kernel.cred.c.jsonl",
+   "entities": 15
   },
   {
    "uid": "kernel/cvm_host.c",
@@ -3481,6 +3586,11 @@
    "entities": 9
   },
   {
+   "uid": "kernel/perm.c",
+   "path": "modules/kernel.perm.c.jsonl",
+   "entities": 3
+  },
+  {
    "uid": "kernel/printf.c",
    "path": "modules/kernel.printf.c.jsonl",
    "entities": 5
@@ -3503,7 +3613,7 @@
   {
    "uid": "kernel/sched.c",
    "path": "modules/kernel.sched.c.jsonl",
-   "entities": 94
+   "entities": 101
   },
   {
    "uid": "kernel/scrollback.c",
@@ -3523,12 +3633,17 @@
   {
    "uid": "kernel/shell.c",
    "path": "modules/kernel.shell.c.jsonl",
-   "entities": 39
+   "entities": 40
+  },
+  {
+   "uid": "kernel/signal.c",
+   "path": "modules/kernel.signal.c.jsonl",
+   "entities": 19
   },
   {
    "uid": "kernel/spawn.c",
    "path": "modules/kernel.spawn.c.jsonl",
-   "entities": 8
+   "entities": 9
   },
   {
    "uid": "kernel/string.c",
@@ -3548,12 +3663,12 @@
   {
    "uid": "kernel/syscalls.c",
    "path": "modules/kernel.syscalls.c.jsonl",
-   "entities": 127
+   "entities": 128
   },
   {
    "uid": "kernel/syscalls_proc.c",
    "path": "modules/kernel.syscalls_proc.c.jsonl",
-   "entities": 25
+   "entities": 30
   },
   {
    "uid": "kernel/tick.c",
@@ -3564,6 +3679,11 @@
    "uid": "kernel/time.c",
    "path": "modules/kernel.time.c.jsonl",
    "entities": 3
+  },
+  {
+   "uid": "kernel/tty.c",
+   "path": "modules/kernel.tty.c.jsonl",
+   "entities": 9
   },
   {
    "uid": "kernel/vga_cursor.c",
@@ -4718,7 +4838,7 @@
   {
    "uid": "progs/minios_abi.h",
    "path": "modules/progs.minios_abi.h.jsonl",
-   "entities": 154
+   "entities": 158
   },
   {
    "uid": "progs/minios_png.h",
@@ -4886,6 +5006,11 @@
    "entities": 10
   },
   {
+   "uid": "progs/src/getty.c",
+   "path": "modules/progs.src.getty.c.jsonl",
+   "entities": 10
+  },
+  {
    "uid": "progs/src/hello.c",
    "path": "modules/progs.src.hello.c.jsonl",
    "entities": 3
@@ -4901,6 +5026,11 @@
    "entities": 14
   },
   {
+   "uid": "progs/src/idtest.c",
+   "path": "modules/progs.src.idtest.c.jsonl",
+   "entities": 18
+  },
+  {
    "uid": "progs/src/json.c",
    "path": "modules/progs.src.json.c.jsonl",
    "entities": 26
@@ -4914,6 +5044,11 @@
    "uid": "progs/src/ldhello.c",
    "path": "modules/progs.src.ldhello.c.jsonl",
    "entities": 2
+  },
+  {
+   "uid": "progs/src/login.c",
+   "path": "modules/progs.src.login.c.jsonl",
+   "entities": 24
   },
   {
    "uid": "progs/src/lxabi.c",
@@ -5001,6 +5136,11 @@
    "entities": 2
   },
   {
+   "uid": "progs/src/pgrptest.c",
+   "path": "modules/progs.src.pgrptest.c.jsonl",
+   "entities": 14
+  },
+  {
    "uid": "progs/src/pip.c",
    "path": "modules/progs.src.pip.c.jsonl",
    "entities": 8
@@ -5021,6 +5161,16 @@
    "entities": 11
   },
   {
+   "uid": "progs/src/secprobe.c",
+   "path": "modules/progs.src.secprobe.c.jsonl",
+   "entities": 9
+  },
+  {
+   "uid": "progs/src/sh.c",
+   "path": "modules/progs.src.sh.c.jsonl",
+   "entities": 13
+  },
+  {
    "uid": "progs/src/shell.py",
    "path": "modules/progs.src.shell.py.jsonl",
    "entities": 5
@@ -5029,6 +5179,11 @@
    "uid": "progs/src/sign.c",
    "path": "modules/progs.src.sign.c.jsonl",
    "entities": 32
+  },
+  {
+   "uid": "progs/src/sigtest.c",
+   "path": "modules/progs.src.sigtest.c.jsonl",
+   "entities": 23
   },
   {
    "uid": "progs/src/spin.c",
@@ -5108,7 +5263,7 @@
   {
    "uid": "tools/boot_run.sh",
    "path": "modules/tools.boot_run.sh.jsonl",
-   "entities": 1
+   "entities": 2
   },
   {
    "uid": "tools/boot_wl.py",
@@ -5149,6 +5304,11 @@
    "uid": "tools/check_mutant_anchors.py",
    "path": "modules/tools.check_mutant_anchors.py.jsonl",
    "entities": 11
+  },
+  {
+   "uid": "tools/check_provenance.py",
+   "path": "modules/tools.check_provenance.py.jsonl",
+   "entities": 15
   },
   {
    "uid": "tools/check_spin_discipline.py",
@@ -5268,7 +5428,7 @@
   {
    "uid": "tools/mkfs.minifs.py",
    "path": "modules/tools.mkfs.minifs.py.jsonl",
-   "entities": 33
+   "entities": 34
   },
   {
    "uid": "tools/mkpak1.py",
@@ -5348,7 +5508,7 @@
  ],
  "warnings": {
   "path": "warnings.jsonl",
-  "total": 6916
+  "total": 7288
  },
  "usage": [
   "grep -h '\"name\":\"<Name>\"' readmenator-apidocs/api/modules/*.jsonl",

@@ -1,5 +1,6 @@
 #include "kernel.h"
 #include "minifs.h"
+#include "perm.h"
 
 /* ================================================================
  *  KFILE — Buffered file I/O over ramdisk and MiniFS
@@ -313,6 +314,13 @@ KFILE *kfopen(const char *path, const char *mode) {
         }
         if (ino >= 0) {
             MiniFSInode st;
+            /* The open path every ring-3 process takes: enforce the
+             * inode's permission bits against the caller's filesystem
+             * ids before handing out a handle (the VFS mount path does
+             * the same; this path bypasses it). */
+            if (minifs_access_ino(ino, want_write ? PERM_W : PERM_R) < 0) {
+                kfree(f); fs_drop(flags); kerrno = EACCES; return 0;
+            }
             if (minifs_stat(ino, &st) >= 0) {
                 f->minifs_ino = ino;
                 f->minifs_size = st.size;

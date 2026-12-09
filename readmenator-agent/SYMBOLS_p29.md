@@ -1,0 +1,306 @@
+# Symbols (page 29 of 29)
+Previous: [SYMBOLS_p28.md](SYMBOLS_p28.md)
+
+| Symbol | Kind | File:Line | Signature |
+|--------|------|-----------|-----------|
+| `write_file` | method | `tools/mkfs.minifs.py:205` | `def write_file(self, parent_ino, name, data, mode)` |
+| `main` | function | `tools/mkpak1.py:29` | `def main()` |
+| `main` | function | `tools/mkramdisk.py:74` | `def main()` |
+| `pack_name` | function | `tools/mkramdisk.py:64` | `def pack_name(path, common)` |
+| `read_fname_bytes` | function | `tools/mkramdisk.py:41` | `def read_fname_bytes(kernel_h_path)` |
+| `bytes_to_unicode` | function | `tools/mkvocab.py:18` | `def bytes_to_unicode()` |
+| `main` | function | `tools/mkvocab.py:35` | `def main(encoder_path, vocab_path)` |
+| `cleanup` | function | `tools/mutate.sh:151` | `` |
+| `find_index` | function | `tools/mutate.sh:622` | `` |
+| `record` | function | `tools/mutate.sh:616` | `` |
+| `restore_sources` | function | `tools/mutate.sh:144` | `` |
+| `usage` | function | `tools/mutate.sh:51` | `` |
+| `dump` | function | `tools/probe_compute_vga.py:104` | `def dump(name)` |
+| `main` | function | `tools/probe_compute_vga.py:22` | `def main()` |
+| `poll` | function | `tools/probe_compute_vga.py:61` | `def poll(timeout)` |
+| `qmp` | function | `tools/probe_compute_vga.py:88` | `def qmp(obj)` |
+| `rel` | function | `tools/probe_compute_vga.py:97` | `def rel(dx, dy)` |
+| `send` | function | `tools/probe_compute_vga.py:55` | `def send(line)` |
+| `grab` | function | `tools/probe_minicraft.py:85` | `def grab(pat, timeout)` |
+| `main` | function | `tools/probe_minicraft.py:34` | `def main()` |
+| `poll` | function | `tools/probe_minicraft.py:74` | `def poll(timeout)` |
+| `pos` | function | `tools/probe_minicraft.py:154` | `def pos(tag)` |
+| `qkey` | function | `tools/probe_minicraft.py:143` | `def qkey(qcode, down)` |
+| `send` | function | `tools/probe_minicraft.py:68` | `def send(line)` |
+| `connect` | function | `tools/qga_client.py:57` | `def connect(path)` |
+| `main` | function | `tools/qga_client.py:74` | `def main(argv)` |
+| `read_reply` | function | `tools/qga_client.py:41` | `def read_reply(sock, timeout)` |
+| `send_command` | function | `tools/qga_client.py:33` | `def send_command(sock, cmd, args)` |
+| `check` | function | `tools/qga_test.sh:31` | `` |
+| `cleanup` | function | `tools/qga_test.sh:25` | `` |
+| `expect_in` | function | `tools/qga_test.sh:43` | `` |
+| `QMP` | class | `tools/repro_gui.py:46` | `class QMP` |
+| `__init__` | method | `tools/repro_gui.py:47` | `def __init__(self, path)` |
+| `_recv` | method | `tools/repro_gui.py:63` | `def _recv(self)` |
+| `cmd` | method | `tools/repro_gui.py:59` | `def cmd(self, obj)` |
+| `key` | method | `tools/repro_gui.py:87` | `def key(self, qcode, down)` |
+| `main` | function | `tools/repro_gui.py:92` | `def main()` |
+| `mouse` | method | `tools/repro_gui.py:78` | `def mouse(self, dx, dy, left)` |
+| `mouse_state` | function | `tools/repro_gui.py:118` | `def mouse_state()` |
+| `read_serial` | function | `tools/repro_gui.py:30` | `def read_serial(master, timeout)` |
+| `send` | function | `tools/repro_gui.py:113` | `def send(line)` |
+| `Config` | class | `tools/sign_elf.py:31` | `class Config` |
+| `append_section` | function | `tools/sign_elf.py:257` | `def append_section(data, ehdr, desc)` |
+| `base_point` | function | `tools/sign_elf.py:99` | `def base_point()` |
+| `canonical_digest` | function | `tools/sign_elf.py:172` | `def canonical_digest(data, ehdr, phdrs)` |
+| `decode_point` | function | `tools/sign_elf.py:429` | `def decode_point(raw)` |
+| `edwards_add` | function | `tools/sign_elf.py:71` | `def edwards_add(p, q)` |
+| `encodepoint_raw` | function | `tools/sign_elf.py:66` | `def encodepoint_raw(x, y)` |
+| `fallback_verify` | function | `tools/sign_elf.py:408` | `def fallback_verify(sig, digest, pub)` |
+| `find_note_slots` | function | `tools/sign_elf.py:199` | `def find_note_slots(data, ehdr, phdrs)` |
+| `find_section_slot` | function | `tools/sign_elf.py:222` | `def find_section_slot(data, ehdr)` |
+| `key_material` | function | `tools/sign_elf.py:321` | `def key_material(key_id)` |
+| `main` | function | `tools/sign_elf.py:454` | `def main(argv)` |
+| `pad_to` | function | `tools/sign_elf.py:135` | `def pad_to(blob, alignment)` |
+| `parse_ehdr` | function | `tools/sign_elf.py:143` | `def parse_ehdr(data)` |
+| `parse_phdrs` | function | `tools/sign_elf.py:158` | `def parse_phdrs(data, ehdr)` |
+| `points_equal` | function | `tools/sign_elf.py:447` | `def points_equal(p, q)` |
+| `process` | function | `tools/sign_elf.py:341` | `def process(path, key_id, check_only)` |
+| `pub_for_key` | function | `tools/sign_elf.py:305` | `def pub_for_key(key_id)` |
+| `publickey` | function | `tools/sign_elf.py:112` | `def publickey(seed)` |
+| `scalarmult` | function | `tools/sign_elf.py:88` | `def scalarmult(p, e)` |
+| `sha512` | function | `tools/sign_elf.py:61` | `def sha512(data)` |
+| `sign_digest` | function | `tools/sign_elf.py:121` | `def sign_digest(digest, seed)` |
+| `verify_external` | function | `tools/sign_elf.py:395` | `def verify_external(sig, digest, pub)` |
+| `cleanup_stale_qemu` | function | `tools/test_bdd.sh:53` | `` |
+| `expect` | function | `tools/test_bdd.sh:113` | `` |
+| `expect_count` | function | `tools/test_bdd.sh:161` | `` |
+| `expect_exited` | function | `tools/test_bdd.sh:187` | `` |
+| `expect_min` | function | `tools/test_bdd.sh:136` | `` |
+| `http_fixture_start` | function | `tools/test_bdd.sh:1686` | `` |
+| `http_fixture_stop` | function | `tools/test_bdd.sh:1693` | `` |
+| `http_server_start` | function | `tools/test_bdd.sh:1674` | `` |
+| `http_server_stop` | function | `tools/test_bdd.sh:1681` | `` |
+| `net_fixture_start` | function | `tools/test_bdd.sh:1698` | `` |
+| `net_fixture_stop` | function | `tools/test_bdd.sh:1705` | `` |
+| `refute` | function | `tools/test_bdd.sh:205` | `` |
+| `scenario` | function | `tools/test_bdd.sh:66` | `` |
+| `scenario_smp` | function | `tools/test_bdd.sh:89` | `` |
+| `scenario_uefi` | function | `tools/test_bdd.sh:230` | `` |
+| `should_run` | function | `tools/test_bdd.sh:35` | `` |
+| `usb_stick_ready` | function | `tools/test_bdd.sh:769` | `` |
+| `wait_for` | function | `tools/test_bdd.sh:44` | `` |
+| `AlignConfig` | class | `tools/test_call_align.py:24` | `class AlignConfig` |
+| `find_minigcc` | function | `tools/test_call_align.py:59` | `def find_minigcc(explicit)` |
+| `main` | function | `tools/test_call_align.py:79` | `def main(argv)` |
+| `run` | function | `tools/test_call_align.py:74` | `def run(argv)` |
+| `Guest` | class | `tools/test_gui_fashion.py:45` | `class Guest` |
+| `__init__` | method | `tools/test_gui_fashion.py:46` | `def __init__(self)` |
+| `_qmp` | method | `tools/test_gui_fashion.py:141` | `def _qmp(self, obj)` |
+| `_reader` | method | `tools/test_gui_fashion.py:82` | `def _reader(self)` |
+| `_ser` | method | `tools/test_gui_fashion.py:70` | `def _ser(self)` |
+| `count_arrows` | function | `tools/test_gui_fashion.py:206` | `def count_arrows(shot_path)` |
+| `dump` | method | `tools/test_gui_fashion.py:168` | `def dump(self, name)` |
+| `key` | method | `tools/test_gui_fashion.py:149` | `def key(self, qcode, down, up)` |
+| `main` | function | `tools/test_gui_fashion.py:239` | `def main()` |
+| `meandiff` | function | `tools/test_gui_fashion.py:190` | `def meandiff(a_path, b_path)` |
+| `note` | function | `tools/test_gui_fashion.py:39` | `def note(ok, msg)` |
+| `qmp_cmd` | method | `tools/test_gui_fashion.py:128` | `def qmp_cmd(self, obj)` |
+| `rel` | method | `tools/test_gui_fashion.py:161` | `def rel(self, dx, dy)` |
+| `send` | method | `tools/test_gui_fashion.py:118` | `def send(self, line, settle)` |
+| `snapshot` | method | `tools/test_gui_fashion.py:98` | `def snapshot(self)` |
+| `stop` | method | `tools/test_gui_fashion.py:175` | `def stop(self)` |
+| `wait_for` | method | `tools/test_gui_fashion.py:110` | `def wait_for(self, marker, timeout)` |
+| `wait_prompt` | method | `tools/test_gui_fashion.py:102` | `def wait_prompt(self, timeout)` |
+| `Config` | class | `tools/test_gui_freedom.py:45` | `class Config` |
+| `Guest` | class | `tools/test_gui_freedom.py:105` | `class Guest` |
+| `__init__` | method | `tools/test_gui_freedom.py:108` | `def __init__(self, work)` |
+| `_connect` | method | `tools/test_gui_freedom.py:132` | `def _connect(self, path)` |
+| `_qmp` | method | `tools/test_gui_freedom.py:188` | `def _qmp(self, obj)` |
+| `_reader` | method | `tools/test_gui_freedom.py:146` | `def _reader(self)` |
+| `_serial` | method | `tools/test_gui_freedom.py:141` | `def _serial(self)` |
+| `around` | function | `tools/test_gui_freedom.py:283` | `def around(point)` |
+| `button` | method | `tools/test_gui_freedom.py:215` | `def button(self, down)` |
+| `changed_pixels` | function | `tools/test_gui_freedom.py:273` | `def changed_pixels(a_path, b_path, box)` |
+| `chord` | method | `tools/test_gui_freedom.py:207` | `def chord(self, mod, qcode)` |
+| `content_origin` | function | `tools/test_gui_freedom.py:264` | `def content_origin(listing)` |
+| `dump` | method | `tools/test_gui_freedom.py:231` | `def dump(self, name)` |
+| `fb_move` | function | `tools/test_gui_freedom.py:343` | `def fb_move(g, pos, target)` |
+| `foreground_phase` | function | `tools/test_gui_freedom.py:300` | `def foreground_phase(g)` |
+| `keys` | method | `tools/test_gui_freedom.py:196` | `def keys(self, events)` |
+| `main` | function | `tools/test_gui_freedom.py:350` | `def main()` |
+| `move_to` | function | `tools/test_gui_freedom.py:337` | `def move_to(g, frame_size, target)` |
+| `note` | function | `tools/test_gui_freedom.py:98` | `def note(ok, msg)` |
+| `qmp_cmd` | method | `tools/test_gui_freedom.py:181` | `def qmp_cmd(self, obj)` |
+| `region_diff` | function | `tools/test_gui_freedom.py:256` | `def region_diff(a_path, b_path, box)` |
+| `rel` | method | `tools/test_gui_freedom.py:210` | `def rel(self, dx, dy)` |
+| `screen_box` | function | `tools/test_gui_freedom.py:332` | `def screen_box(origin, box)` |
+| `send` | method | `tools/test_gui_freedom.py:170` | `def send(self, line, settle)` |
+| `snapshot` | method | `tools/test_gui_freedom.py:157` | `def snapshot(self)` |
+| `stop` | method | `tools/test_gui_freedom.py:237` | `def stop(self)` |
+| `tap` | method | `tools/test_gui_freedom.py:204` | `def tap(self, qcode)` |
+| `wait_for` | method | `tools/test_gui_freedom.py:161` | `def wait_for(self, text, timeout, since)` |
+| `walk` | function | `tools/test_gui_freedom.py:289` | `def walk(g, delta)` |
+| `wheel` | method | `tools/test_gui_freedom.py:221` | `def wheel(self, up)` |
+| `Config` | class | `tools/test_gui_gfxview.py:39` | `class Config` |
+| `dark_share` | function | `tools/test_gui_gfxview.py:85` | `def dark_share(img, box)` |
+| `gfx_row` | function | `tools/test_gui_gfxview.py:73` | `def gfx_row(g)` |
+| `last_line` | function | `tools/test_gui_gfxview.py:63` | `def last_line(g, prefix)` |
+| `main` | function | `tools/test_gui_gfxview.py:110` | `def main()` |
+| `note` | function | `tools/test_gui_gfxview.py:56` | `def note(ok, msg)` |
+| `wait_frames` | function | `tools/test_gui_gfxview.py:95` | `def wait_frames(g, want)` |
+| `Guest` | class | `tools/test_gui_icon_cwd.py:42` | `class Guest` |
+| `__init__` | method | `tools/test_gui_icon_cwd.py:43` | `def __init__(self)` |
+| `_qmp` | method | `tools/test_gui_icon_cwd.py:130` | `def _qmp(self, obj)` |
+| `_reader` | method | `tools/test_gui_icon_cwd.py:79` | `def _reader(self)` |
+| `_ser` | method | `tools/test_gui_icon_cwd.py:67` | `def _ser(self)` |
+| `click` | method | `tools/test_gui_icon_cwd.py:145` | `def click(self)` |
+| `dump` | method | `tools/test_gui_icon_cwd.py:155` | `def dump(self, name)` |
+| `find_icon` | function | `tools/test_gui_icon_cwd.py:180` | `def find_icon(shot_path, icon_path)` |
+| `main` | function | `tools/test_gui_icon_cwd.py:228` | `def main()` |
+| `note` | function | `tools/test_gui_icon_cwd.py:36` | `def note(ok, msg)` |
+| `qmp_cmd` | method | `tools/test_gui_icon_cwd.py:117` | `def qmp_cmd(self, obj)` |
+| `rel` | method | `tools/test_gui_icon_cwd.py:138` | `def rel(self, dx, dy)` |
+| `send` | method | `tools/test_gui_icon_cwd.py:107` | `def send(self, line, settle)` |
+| `snapshot` | method | `tools/test_gui_icon_cwd.py:95` | `def snapshot(self)` |
+| `stop` | method | `tools/test_gui_icon_cwd.py:162` | `def stop(self)` |
+| `wait_prompt` | method | `tools/test_gui_icon_cwd.py:99` | `def wait_prompt(self, timeout)` |
+| `walk` | function | `tools/test_gui_icon_cwd.py:213` | `def walk(g, tx, ty, fw, fh)` |
+| `main` | function | `tools/test_gui_menu.py:20` | `def main()` |
+| `Guest` | class | `tools/test_gui_wm.py:46` | `class Guest` |
+| `__init__` | method | `tools/test_gui_wm.py:47` | `def __init__(self)` |
+| `_qmp` | method | `tools/test_gui_wm.py:143` | `def _qmp(self, obj)` |
+| `_reader` | method | `tools/test_gui_wm.py:87` | `def _reader(self)` |
+| `_ser` | method | `tools/test_gui_wm.py:75` | `def _ser(self)` |
+| `btn` | method | `tools/test_gui_wm.py:170` | `def btn(self, down)` |
+| `dump` | method | `tools/test_gui_wm.py:176` | `def dump(self, name)` |
+| `key` | method | `tools/test_gui_wm.py:151` | `def key(self, qcode, down, up)` |
+| `main` | function | `tools/test_gui_wm.py:214` | `def main()` |
+| `meandiff` | function | `tools/test_gui_wm.py:204` | `def meandiff(a_path, b_path)` |
+| `note` | function | `tools/test_gui_wm.py:40` | `def note(ok, msg)` |
+| `qmp_cmd` | method | `tools/test_gui_wm.py:130` | `def qmp_cmd(self, obj)` |
+| `rel` | method | `tools/test_gui_wm.py:163` | `def rel(self, dx, dy)` |
+| `send` | method | `tools/test_gui_wm.py:115` | `def send(self, line, settle)` |
+| `snapshot` | method | `tools/test_gui_wm.py:103` | `def snapshot(self)` |
+| `stop` | method | `tools/test_gui_wm.py:183` | `def stop(self)` |
+| `wait_prompt` | method | `tools/test_gui_wm.py:107` | `def wait_prompt(self, timeout)` |
+| `main` | function | `tools/test_gui_zoom.py:22` | `def main()` |
+| `Handler` | class | `tools/test_http_server.py:21` | `class Handler(BaseHTTPRequestHandler)` |
+| `do_GET` | method | `tools/test_http_server.py:24` | `def do_GET(self)` |
+| `log_message` | method | `tools/test_http_server.py:114` | `def log_message(self, fmt)` |
+| `LispConfig` | class | `tools/test_lisp.py:28` | `class LispConfig` |
+| `LispTest` | class | `tools/test_lisp.py:37` | `class LispTest` |
+| `__init__` | method | `tools/test_lisp.py:40` | `def __init__(self, binary, suite)` |
+| `build_binary` | function | `tools/test_lisp.py:308` | `def build_binary(source, output)` |
+| `check` | method | `tools/test_lisp.py:47` | `def check(self, name, actual, expected)` |
+| `check_cli` | method | `tools/test_lisp.py:142` | `def check_cli(self)` |
+| `check_error` | method | `tools/test_lisp.py:70` | `def check_error(self, name, code, fragment)` |
+| `check_eval` | method | `tools/test_lisp.py:65` | `def check_eval(self, name, code, stdout)` |
+| `check_exit_code` | method | `tools/test_lisp.py:135` | `def check_exit_code(self)` |
+| `check_file_roundtrip` | method | `tools/test_lisp.py:121` | `def check_file_roundtrip(self)` |
+| `check_minigcc_subset` | method | `tools/test_lisp.py:177` | `def check_minigcc_subset(self)` |
+| `check_suite_language_only` | method | `tools/test_lisp.py:159` | `def check_suite_language_only(self)` |
+| `main` | function | `tools/test_lisp.py:321` | `def main()` |
+| `report` | method | `tools/test_lisp.py:300` | `def report(self)` |
+| `run_all` | method | `tools/test_lisp.py:76` | `def run_all(self)` |
+| `run_expr` | method | `tools/test_lisp.py:58` | `def run_expr(self, code)` |
+| `Config` | class | `tools/test_net_fixture.py:26` | `class Config` |
+| `echo_stream` | function | `tools/test_net_fixture.py:43` | `def echo_stream(conn)` |
+| `main` | function | `tools/test_net_fixture.py:64` | `def main()` |
+| `serve_tcp` | function | `tools/test_net_fixture.py:53` | `def serve_tcp(port)` |
+| `serve_udp` | function | `tools/test_net_fixture.py:34` | `def serve_udp(port)` |
+| `Config` | class | `tools/test_readme_shot.py:43` | `class Config` |
+| `check_frame` | function | `tools/test_readme_shot.py:84` | `def check_frame(img)` |
+| `count_pixels` | function | `tools/test_readme_shot.py:79` | `def count_pixels(img, box, predicate)` |
+| `crop_box` | function | `tools/test_readme_shot.py:66` | `def crop_box(size, fractions)` |
+| `main` | function | `tools/test_readme_shot.py:140` | `def main(argv)` |
+| `pixels` | function | `tools/test_readme_shot.py:73` | `def pixels(img)` |
+| `stage_scene` | function | `tools/test_readme_shot.py:131` | `def stage_scene(guest)` |
+| `write_atomic` | function | `tools/test_readme_shot.py:115` | `def write_atomic(img, path)` |
+| `fail_msg` | function | `tools/test_sb16.sh:45` | `` |
+| `Server` | class | `tools/tls_test.py:247` | `class Server(Thread)` |
+| `__init__` | method | `tools/tls_test.py:248` | `def __init__(self, cert, key, tls13_ok)` |
+| `c_bytes` | function | `tools/tls_test.py:189` | `def c_bytes(data, name)` |
+| `check` | function | `tools/tls_test.py:36` | `def check(cmd)` |
+| `der_bytes` | function | `tools/tls_test.py:160` | `def der_bytes(pem_path)` |
+| `ec_pub` | function | `tools/tls_test.py:178` | `def ec_pub(key_path)` |
+| `expect` | function | `tools/tls_test.py:312` | `def expect(bin_path, args, want_zero, marker)` |
+| `gen_certs` | function | `tools/tls_test.py:43` | `def gen_certs()` |
+| `gen_header` | function | `tools/tls_test.py:197` | `def gen_header(p)` |
+| `main` | function | `tools/tls_test.py:325` | `def main()` |
+| `rsa_params` | function | `tools/tls_test.py:168` | `def rsa_params(key_path)` |
+| `run` | function | `tools/tls_test.py:32` | `def run(cmd)` |
+| `run` | method | `tools/tls_test.py:254` | `def run(self)` |
+| `serve` | function | `tools/tls_test.py:286` | `def serve(cert, key)` |
+| `serve_openssl` | function | `tools/tls_test.py:294` | `def serve_openssl(cert, key, chain)` |
+| `server_cert` | function | `tools/tls_test.py:67` | `def server_cert(name, algo, curve, ca_name, ca_algo, curve_ca, extra, subj)` |
+| `GitError` | class | `tools/update_sources.py:232` | `class GitError(RuntimeError)` |
+| `GitResult` | class | `tools/update_sources.py:203` | `class GitResult` |
+| `Outcome` | class | `tools/update_sources.py:216` | `class Outcome` |
+| `Repo` | class | `tools/update_sources.py:96` | `class Repo` |
+| `abort_reconcile` | function | `tools/update_sources.py:351` | `def abort_reconcile(git, path, strategy)` |
+| `ahead_behind` | function | `tools/update_sources.py:325` | `def ahead_behind(git, path, branch)` |
+| `changed` | method | `tools/update_sources.py:228` | `def changed(self)` |
+| `conflicted_files` | function | `tools/update_sources.py:359` | `def conflicted_files(git, path)` |
+| `current_branch` | function | `tools/update_sources.py:271` | `def current_branch(git, path)` |
+| `deepen_upstream` | function | `tools/update_sources.py:306` | `def deepen_upstream(git, path, branch, commits)` |
+| `fast_forward` | function | `tools/update_sources.py:339` | `def fast_forward(git, path, target)` |
+| `fetch_upstream` | function | `tools/update_sources.py:294` | `def fetch_upstream(git, path, branch, shallow_depth)` |
+| `git_out` | function | `tools/update_sources.py:253` | `def git_out(git, cwd)` |
+| `handle_pinned` | function | `tools/update_sources.py:446` | `def handle_pinned(git, repo, path, dry_run, fetch_enabled)` |
+| `handle_repo` | function | `tools/update_sources.py:493` | `def handle_repo(git, repo, directory, dry_run, fetch_enabled, strategy)` |
+| `handle_tracked` | function | `tools/update_sources.py:375` | `def handle_tracked(git, repo, path, dry_run, fetch_enabled, strategy)` |
+| `head_sha` | function | `tools/update_sources.py:261` | `def head_sha(git, path)` |
+| `is_dirty` | function | `tools/update_sources.py:276` | `def is_dirty(git, path)` |
+| `is_shallow` | function | `tools/update_sources.py:281` | `def is_shallow(git, path)` |
+| `main` | function | `tools/update_sources.py:634` | `def main(argv)` |
+| `ok` | method | `tools/update_sources.py:211` | `def ok(self)` |
+| `parse_overrides` | function | `tools/update_sources.py:614` | `def parse_overrides(pairs)` |
+| `print_outcome` | function | `tools/update_sources.py:594` | `def print_outcome(outcome)` |
+| `print_status` | function | `tools/update_sources.py:572` | `def print_status(git, selected, directories)` |
+| `reconcile` | function | `tools/update_sources.py:344` | `def reconcile(git, path, target, strategy)` |
+| `resolve_path` | function | `tools/update_sources.py:286` | `def resolve_path(directory)` |
+| `rollback` | function | `tools/update_sources.py:535` | `def rollback(git, snapshot_path, directories)` |
+| `run_git` | function | `tools/update_sources.py:236` | `def run_git(git, cwd)` |
+| `select_repos` | function | `tools/update_sources.py:599` | `def select_repos(names)` |
+| `short_sha` | function | `tools/update_sources.py:266` | `def short_sha(sha)` |
+| `update_submodules` | function | `tools/update_sources.py:365` | `def update_submodules(git, path, submodules)` |
+| `upstream_target` | function | `tools/update_sources.py:316` | `def upstream_target(git, path, branch)` |
+| `write_snapshot` | function | `tools/update_sources.py:513` | `def write_snapshot(path, outcomes)` |
+| `die` | function | `tools/wl_scoped.sh:9` | `` |
+| `mut` | function | `tools/wl_scoped.sh:77` | `` |
+| `mutm` | function | `tools/wl_scoped.sh:84` | `` |
+| `say` | function | `tools/wl_scoped.sh:8` | `` |
+| `WmLayoutSync` | class | `tools/wm_layout_sync.py:46` | `class WmLayoutSync` |
+| `WmLayoutSyncConfig` | class | `tools/wm_layout_sync.py:17` | `class WmLayoutSyncConfig` |
+| `WmLayoutSyncResult` | class | `tools/wm_layout_sync.py:36` | `class WmLayoutSyncResult` |
+| `__init__` | method | `tools/wm_layout_sync.py:20` | `def __init__(self, root)` |
+| `__init__` | method | `tools/wm_layout_sync.py:39` | `def __init__(self, modes, symbols, checks)` |
+| `__init__` | method | `tools/wm_layout_sync.py:49` | `def __init__(self, config)` |
+| `_count_layout_checks` | method | `tools/wm_layout_sync.py:133` | `def _count_layout_checks(self, tests_text)` |
+| `_extract_modes` | method | `tools/wm_layout_sync.py:116` | `def _extract_modes(self, header_text)` |
+| `_extract_symbols` | method | `tools/wm_layout_sync.py:125` | `def _extract_symbols(self, header_text)` |
+| `_read_text` | method | `tools/wm_layout_sync.py:110` | `def _read_text(self, path)` |
+| `_require_modes` | method | `tools/wm_layout_sync.py:138` | `def _require_modes(self, modes)` |
+| `_require_symbols` | method | `tools/wm_layout_sync.py:144` | `def _require_symbols(self, symbols)` |
+| `discover` | method | `tools/wm_layout_sync.py:53` | `def discover(self)` |
+| `main` | function | `tools/wm_layout_sync.py:159` | `def main(argv)` |
+| `parse_args` | function | `tools/wm_layout_sync.py:151` | `def parse_args(argv)` |
+| `render` | method | `tools/wm_layout_sync.py:66` | `def render(self, result)` |
+| `synchronize` | method | `tools/wm_layout_sync.py:101` | `def synchronize(self, write)` |
+| `die` | function | `tools/wm_scoped.sh:9` | `` |
+| `say` | function | `tools/wm_scoped.sh:8` | `` |
+| `vma_alloc_node` | function | `vma.c:113` | `static vma_node_t *vma_alloc_node(void)` |
+| `vma_ctx_bind` | function | `vma.c:52` | `void vma_ctx_bind(vma_ctx_t *c)` |
+| `vma_ctx_init` | function | `vma.c:37` | `void vma_ctx_init(vma_ctx_t *c, vma_node_t *pool)` |
+| `vma_ctx_save` | function | `vma.c:64` | `void vma_ctx_save(vma_ctx_t *c)` |
+| `vma_delete_fixup` | function | `vma.c:264` | `static void vma_delete_fixup(vma_node_t **root, vma_node_t *x)` |
+| `vma_insert_fixup` | function | `vma.c:148` | `static void vma_insert_fixup(vma_node_t **root, vma_node_t *z)` |
+| `vma_node_in_tree` | function | `vma.c:215` | `static int vma_node_in_tree(vma_node_t *root, vma_node_t *n)` |
+| `vma_rotate_left` | function | `vma.c:124` | `static void vma_rotate_left(vma_node_t **root, vma_node_t *x)` |
+| `vma_rotate_right` | function | `vma.c:136` | `static void vma_rotate_right(vma_node_t **root, vma_node_t *x)` |
+| `vma_transplant` | function | `vma.c:252` | `static void vma_transplant(vma_node_t **root, vma_node_t *u, vma_node_t *v)` |
+| `vma_tree_delete` | function | `vma.c:319` | `int vma_tree_delete(vma_node_t **root, unsigned long base)` |
+| `vma_tree_find` | function | `vma.c:220` | `vma_node_t *vma_tree_find(vma_node_t *root, unsigned long base)` |
+| `vma_tree_find_containing` | function | `vma.c:238` | `vma_node_t *vma_tree_find_containing(vma_node_t *root, unsigned long va)` |
+| `vma_tree_init` | function | `vma.c:98` | `void vma_tree_init(void)` |
+| `vma_tree_insert` | function | `vma.c:187` | `vma_node_t *vma_tree_insert(vma_node_t **root, unsigned long base, unsigned long len)` |
+| `vma_tree_minimum` | function | `vma.c:259` | `static vma_node_t *vma_tree_minimum(vma_node_t *x)` |
+| `vma_view_load` | function | `vma.c:86` | `void vma_view_load(const vma_view_t *v)` |
+| `vma_view_save` | function | `vma.c:74` | `void vma_view_save(vma_view_t *v)` |
+

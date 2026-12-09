@@ -15,6 +15,7 @@
  */
 
 #include "kernel.h"
+#include "tty.h"
 #include "net.h"
 #include "bootdefs.h"
 #include "minifs.h"
@@ -38,6 +39,7 @@
 #include "sync.h"
 #include "percpu_rq.h"
 #include "sanitize.h"
+#include "perm.h"
 #include "select_map.h"
 #include "driver.h"
 #include "syscalls_proc.h"
@@ -1177,6 +1179,29 @@ static long sys_minios_dir_list(long a1, long a2, long a3, long a4, long a5, lon
     return count;
 }
 
+/* Login session (MINIOS_SYS_LOGIN, docs/spec/users.md): a root caller
+ * hands the native shell a verified identity to adopt. Builds the cred
+ * from the arguments (all six ids plus the fs ids take uid/gid, groups
+ * copied from the caller) and refuses without side effects otherwise. */
+static long sys_minios_login(long a1, long a2, long a3, long a4, long a5, long a6) {
+    cred_t c;
+    unsigned ng = (unsigned)a4;
+    unsigned i;
+    (void)a5; (void)a6;
+    if (procs[current_pid].cred.euid != CRED_ROOT) return -EPERM;
+    if (ng > CRED_NGROUPS_MAX) return -EINVAL;
+    cred_root(&c);
+    c.uid = c.euid = c.suid = c.fsuid = (unsigned)a1;
+    c.gid = c.egid = c.sgid = c.fsgid = (unsigned)a2;
+    c.ngroups = ng;
+    if (ng) {
+        if (!a3 || !user_range_ok((unsigned long)a3, ng * sizeof(unsigned))) return -EFAULT;
+        for (i = 0; i < ng; i++) c.groups[i] = ((const unsigned *)a3)[i];
+    }
+    if (shell_login_post(&c) != 0) return -EBUSY;
+    return 0;
+}
+
 static const minios_syscall_entry_t minios_syscall_table[MINIOS_SYSCALL_COUNT] = {
     [MINIOS_SYS_DNS - MINIOS_SYSCALL_BASE]         = { sys_minios_dns,         "dns" },
     [MINIOS_SYS_TLS_HANDSHAKE - MINIOS_SYSCALL_BASE] = { sys_linux_time, "time" },
@@ -1224,6 +1249,7 @@ static const minios_syscall_entry_t minios_syscall_table[MINIOS_SYSCALL_COUNT] =
     [MINIOS_SYS_CLIP_SET - MINIOS_SYSCALL_BASE] = { sys_minios_clip_set, "clip_set" },
     [MINIOS_SYS_CLIP_GET - MINIOS_SYSCALL_BASE] = { sys_minios_clip_get, "clip_get" },
     [MINIOS_SYS_MINFO - MINIOS_SYSCALL_BASE] = { sys_minios_minfo, "minfo" },
+    [MINIOS_SYS_LOGIN - MINIOS_SYSCALL_BASE] = { sys_minios_login, "login" },
 };
 
 struct kiovec { const char *iov_base; unsigned long iov_len; };
@@ -1295,18 +1321,8 @@ static long sys_linux_read(long a1, long a2, long a3, long a4, long a5, long a6)
                 return r;
             }
         }
-        while (i < cnt) {
-            int c = console_getc();
-            if (c < 0) {
-                if (console_stdin_active()) break;
-                continue;
-            }
-            if (c == '\r') c = '\n';
-            vga_putc((char)c);
-            buf[i++] = (char)c;
-            if (c == '\n') break;
-        }
-        return i;
+        (void)i;
+        return console_tty_read(buf, (unsigned)cnt);
     }
     {
         KFILE *f = kfd_get((int)a1);
@@ -1444,7 +1460,12 @@ static long do_open_kpath(const char *path, long flags) {
     {
         const char *mode = ((flags & 1) || (flags & 0x40)) ? "w" : "r";
         KFILE *f = kfopen(path, mode);
-        if (!f) return -2;
+        if (!f) {
+            if (kerrno == EACCES) return -13;
+            if (kerrno == EISDIR) return -21;
+            if (kerrno == ENOMEM) return -12;
+            return -2;
+        }
         return kfd_install(f, cloexec);
     }
 }
@@ -1781,6 +1802,7 @@ static long kfile_user_read(KFILE *f, char *buf, long cnt) {
                 return LINUX_EVENTFD_WORD;
             }
             if (f->nonblock) return -11;
+            if (signal_pending_current()) return -4;
             yield();
         }
     }
@@ -1791,6 +1813,7 @@ static long kfile_user_read(KFILE *f, char *buf, long cnt) {
             if (r > 0) return r;
             if (!kpipe_empty_wopen(f)) return 0;
             if (f->nonblock) return -11;
+            if (signal_pending_current()) return -4;
             yield();
         }
     }
@@ -1811,6 +1834,7 @@ static long kfile_user_write(KFILE *f, const char *buf, long cnt) {
             rc = kevent_write(f, v);
             if (rc == 0) return LINUX_EVENTFD_WORD;
             if (rc != -11 || f->nonblock) return rc;
+            if (signal_pending_current()) return -4;
             yield();
         }
     }
@@ -1824,6 +1848,7 @@ static long kfile_user_write(KFILE *f, const char *buf, long cnt) {
             done += (long)kfwrite(buf + done, 1, (unsigned long)(cnt - done), f);
             if (done >= cnt) return done;
             if (f->nonblock) return done > 0 ? done : -11;
+            if (signal_pending_current()) return done > 0 ? done : -4;
             yield();
         }
     }
@@ -2590,17 +2615,10 @@ mremap_out:
     return ret;
 }
 
-static long sys_linux_sigaction(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    return 0;
-}
-
-static long sys_linux_sigprocmask(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    return 0;
-}
-
 #define LINUX_TCGETS     0x5401
+#define LINUX_TCSETS     0x5402
+#define LINUX_TCSETSW    0x5403
+#define LINUX_TCSETSF    0x5404
 #define LINUX_TIOCGWINSZ 0x5413
 #define LINUX_FIONREAD   0x541B
 #define LINUX_FIONBIO    0x5421
@@ -2648,6 +2666,12 @@ static long sys_linux_ioctl(long a1, long a2, long a3, long a4, long a5, long a6
             unsigned long len = a2 == LINUX_TCGETS ? LINUX_TERMIOS_LEN : LINUX_TERMIOS2_LEN;
             SANITIZE_RANGE(a3, len);
             kmemset((void *)a3, 0, len);
+            tty_get_attrs(&console_tty, (unsigned char *)a3);
+        }
+        if (a2 == LINUX_TCSETS || a2 == LINUX_TCSETSW || a2 == LINUX_TCSETSF) {
+            SANITIZE_RANGE(a3, LINUX_TERMIOS_LEN);
+            tty_set_attrs(&console_tty, (const unsigned char *)a3);
+            if (a2 == LINUX_TCSETSF) tty_reset_input(&console_tty);
         }
         if (a2 == LINUX_TIOCGWINSZ) {
             unsigned short *ws = (unsigned short *)a3;
@@ -2670,14 +2694,14 @@ static long sys_linux_ioctl(long a1, long a2, long a3, long a4, long a5, long a6
     return r;
 }
 
-static long sys_linux_access(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    const char *path = (const char *)a1;
-    SANITIZE_STR(path, RAMDISK_FNAME_LEN);
+/* access (21): existence for F_OK, real-id permission otherwise
+ * (docs/spec/users.md). The ramdisk is a read-only root-owned carrier,
+ * so read and exec succeed there and write is refused; MiniFS answers
+ * from the recorded owner and mode. */
+static long access_kpath(const char *path, long want) {
     char resolved[RAMDISK_FNAME_LEN];
     if (!fs_resolve(path, resolved, sizeof(resolved))) return -2;
-    RDFile *f = ramdisk_open(resolved);
-    if (f) return 0;
+    if (ramdisk_open(resolved)) return (want & PERM_W) ? -1 : 0;
     if (minifs_is_mounted()) {
         int ino = minifs_resolve_path(resolved);
         if (ino < 0 && kstrchr(resolved, '/')) {
@@ -2687,9 +2711,33 @@ static long sys_linux_access(long a1, long a2, long a3, long a4, long a5, long a
                 if (*p == '/') base = p + 1;
             ino = minifs_resolve_path(base);
         }
-        if (ino >= 0) return 0;
+        if (ino >= 0) {
+            MiniFSInode mi;
+            cred_t c = procs[current_pid].cred;
+            if ((want & ~(PERM_R | PERM_W | PERM_X)) != 0) return -22;
+            if (minifs_stat(ino, &mi) < 0) return -2;
+            return perm_check_groups(mi.mode, mi.uid, mi.gid,
+                                     c.uid, c.gid, c.groups, c.ngroups,
+                                     (int)want) == 0 ? 0 : -1;
+        }
     }
+    if (fs_is_dir(resolved)) return (want & PERM_W) ? -1 : 0;
     return -2;
+}
+
+static long sys_linux_access(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    SANITIZE_STR((const char *)a1, RAMDISK_FNAME_LEN);
+    return access_kpath((const char *)a1, a2);
+}
+
+static long sys_linux_faccessat(long a1, long a2, long a3, long a4, long a5, long a6) {
+    char at_path[RAMDISK_FNAME_LEN];
+    const char *name = (const char *)a2;
+    (void)a4; (void)a5; (void)a6;
+    SANITIZE_STR(name, RAMDISK_FNAME_LEN);
+    if (!resolve_at_path(a1, name, at_path, sizeof(at_path))) return -20;
+    return access_kpath(at_path, a3);
 }
 
 static long sys_linux_socket(long a1, long a2, long a3, long a4, long a5, long a6) {
@@ -2831,16 +2879,24 @@ static long linux_timespec_us(long ts) {
 /* Wait, yielding, until the clock read by now() reaches deadline_us. No
  * signal handlers exist, so nothing interrupts the wait: rem is never
  * written (Linux writes it only on EINTR). */
-static void linux_sleep_until(unsigned long (*now)(void), unsigned long deadline_us) {
-    while (now() < deadline_us) yield();
+/* Sleep until the deadline; 1 when a pending signal cut it short. */
+static int linux_sleep_until(unsigned long (*now)(void), unsigned long deadline_us) {
+    while (now() < deadline_us) {
+        if (signal_pending_current()) return 1;
+        yield();
+    }
+    return 0;
 }
 
-/* pause(34): wait for a signal. MiniOS installs no handlers, so the only
- * signal that ends the wait is a fatal one, which ends the caller. */
+/* pause(34): wait until a signal arrives. A default terminating one ends the
+ * caller inside the yield return; a handled one makes pause answer -EINTR so
+ * the handler runs at the syscall return (docs/spec/smp-sched.md). */
 static long sys_linux_pause(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    for (;;) yield();
-    return 0;
+    for (;;) {
+        if (signal_pending_current()) return -4;
+        yield();
+    }
 }
 
 /* nanosleep(35): sleep the relative interval at *req on the monotonic
@@ -2851,7 +2907,7 @@ static long sys_linux_nanosleep(long a1, long a2, long a3, long a4, long a5, lon
     SANITIZE_RANGE(a1, 2 * sizeof(long));
     us = linux_timespec_us(a1);
     if (us < 0) return us;
-    linux_sleep_until(ktime_us, ktime_us() + (unsigned long)us);
+    if (linux_sleep_until(ktime_us, ktime_us() + (unsigned long)us)) return -4;
     return 0;
 }
 
@@ -2872,8 +2928,11 @@ static long sys_linux_clock_nanosleep(long a1, long a2, long a3, long a4, long a
     SANITIZE_RANGE(a3, 2 * sizeof(long));
     us = linux_timespec_us(a3);
     if (us < 0) return us;
-    if (a2 & LINUX_TIMER_ABSTIME) linux_sleep_until(now, (unsigned long)us);
-    else linux_sleep_until(ktime_us, ktime_us() + (unsigned long)us);
+    if (a2 & LINUX_TIMER_ABSTIME) {
+        if (linux_sleep_until(now, (unsigned long)us)) return -4;
+    } else if (linux_sleep_until(ktime_us, ktime_us() + (unsigned long)us)) {
+        return -4;
+    }
     return 0;
 }
 
@@ -3159,8 +3218,23 @@ static long sys_linux_fstat(long a1, long a2, long a3, long a4, long a5, long a6
                     ((unsigned int *)(unsigned long)a2)[6] = 0040755;
                 else if (kf->rf)
                     ((unsigned long *)(unsigned long)a2)[6] = (unsigned long)kf->rf->size;
-                else if (kf->minifs_ino >= 0)
+                else if (kf->vfs) {
+                    unsigned ouid = 0, ogid = 0;
+                    ((unsigned long *)(unsigned long)a2)[6] = (unsigned long)0;
+                    if (vfs_owner(kf->vfs, &ouid, &ogid) == 0) {
+                        ((unsigned int *)(unsigned long)a2)[7] = ouid;
+                        ((unsigned int *)(unsigned long)a2)[8] = ogid;
+                    }
+                }
+                else if (kf->minifs_ino >= 0) {
+                    MiniFSInode mi;
                     ((unsigned long *)(unsigned long)a2)[6] = (unsigned long)kf->minifs_size;
+                    if (minifs_stat(kf->minifs_ino, &mi) >= 0) {
+                        ((unsigned int *)(unsigned long)a2)[6] = mi.mode;
+                        ((unsigned int *)(unsigned long)a2)[7] = mi.uid;
+                        ((unsigned int *)(unsigned long)a2)[8] = mi.gid;
+                    }
+                }
                 kfd_put(kf);
             }
         }
@@ -3224,30 +3298,131 @@ static long sys_linux_uname(long a1, long a2, long a3, long a4, long a5, long a6
     return 0;
 }
 
-/* getuid/getgid/geteuid/getegid (102/104/107/108). MiniOS has no user
- * database and the file modes already assume a single root owner, so
- * every process answers 0; those are the truthful values, and -ENOSYS
- * made glibc answer (uid_t)-1, which CPython's startup reads. */
-#define LINUX_UID_GID_ROOT 0
+/* Credentials (docs/spec/users.md): get* report the caller's ids,
+ * set* go through the locked thread-group transition, and the setfs*
+ * pair answers the previous filesystem id like Linux. */
+static long cred_syscall(cred_op_t op, long a1, long a2, long a3) {
+    uint32_t old_id = 0;
+    int rc = cred_group_apply(op, (uint32_t)a1, (uint32_t)a2, (uint32_t)a3,
+                              &old_id);
+    if (op == CRED_OP_SETFSUID || op == CRED_OP_SETFSGID) return (long)old_id;
+    return rc;
+}
 
 static long sys_linux_getuid(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    return LINUX_UID_GID_ROOT;
+    return (long)procs[current_pid].cred.uid;
 }
 
 static long sys_linux_getgid(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    return LINUX_UID_GID_ROOT;
+    return (long)procs[current_pid].cred.gid;
 }
 
 static long sys_linux_geteuid(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    return LINUX_UID_GID_ROOT;
+    return (long)procs[current_pid].cred.euid;
 }
 
 static long sys_linux_getegid(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    return LINUX_UID_GID_ROOT;
+    return (long)procs[current_pid].cred.egid;
+}
+
+static long sys_linux_setuid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
+    return cred_syscall(CRED_OP_SETUID, a1, 0, 0);
+}
+
+static long sys_linux_setgid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
+    return cred_syscall(CRED_OP_SETGID, a1, 0, 0);
+}
+
+static long sys_linux_setreuid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    return cred_syscall(CRED_OP_SETREUID, a1, a2, 0);
+}
+
+static long sys_linux_setregid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    return cred_syscall(CRED_OP_SETREGID, a1, a2, 0);
+}
+
+static long sys_linux_setresuid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a4; (void)a5; (void)a6;
+    return cred_syscall(CRED_OP_SETRESUID, a1, a2, a3);
+}
+
+static long sys_linux_setresgid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a4; (void)a5; (void)a6;
+    return cred_syscall(CRED_OP_SETRESGID, a1, a2, a3);
+}
+
+static long sys_linux_getgroups(long a1, long a2, long a3, long a4, long a5, long a6) {
+    cred_t c;
+    uint32_t i;
+    int size = (int)a1;
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    cred_group_get(&c);
+    if (size == 0) return (long)c.ngroups;
+    if (size < 0 || (uint32_t)size < c.ngroups) return -22;
+    if (c.ngroups != 0) {
+        SANITIZE_RANGE(a2, c.ngroups * sizeof(uint32_t));
+        for (i = 0; i < c.ngroups; i++)
+            *(uint32_t *)(unsigned long)(a2 + i * (long)sizeof(uint32_t)) = c.groups[i];
+    }
+    return (long)c.ngroups;
+}
+
+static long sys_linux_setgroups(long a1, long a2, long a3, long a4, long a5, long a6) {
+    uint32_t list[CRED_NGROUPS_MAX] = {0};
+    uint32_t i;
+    long n = a1;
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    if (n < 0 || n > CRED_NGROUPS_MAX) return -22;
+    if (n != 0) {
+        SANITIZE_RANGE(a2, (unsigned long)n * sizeof(uint32_t));
+        for (i = 0; i < (uint32_t)n; i++)
+            list[i] = *(const uint32_t *)(unsigned long)(a2 + i * (long)sizeof(uint32_t));
+    }
+    return cred_group_setgroups((uint32_t)n, list);
+}
+
+static long sys_linux_getresuid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    cred_t c;
+    (void)a4; (void)a5; (void)a6;
+    SANITIZE_RANGE(a1, sizeof(uint32_t));
+    SANITIZE_RANGE(a2, sizeof(uint32_t));
+    SANITIZE_RANGE(a3, sizeof(uint32_t));
+    cred_group_get(&c);
+    *(uint32_t *)(unsigned long)a1 = c.uid;
+    *(uint32_t *)(unsigned long)a2 = c.euid;
+    *(uint32_t *)(unsigned long)a3 = c.suid;
+    return 0;
+}
+
+static long sys_linux_getresgid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    cred_t c;
+    (void)a4; (void)a5; (void)a6;
+    SANITIZE_RANGE(a1, sizeof(uint32_t));
+    SANITIZE_RANGE(a2, sizeof(uint32_t));
+    SANITIZE_RANGE(a3, sizeof(uint32_t));
+    cred_group_get(&c);
+    *(uint32_t *)(unsigned long)a1 = c.gid;
+    *(uint32_t *)(unsigned long)a2 = c.egid;
+    *(uint32_t *)(unsigned long)a3 = c.sgid;
+    return 0;
+}
+
+static long sys_linux_setfsuid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
+    return cred_syscall(CRED_OP_SETFSUID, a1, 0, 0);
+}
+
+static long sys_linux_setfsgid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
+    return cred_syscall(CRED_OP_SETFSGID, a1, 0, 0);
 }
 
 /* madvise (28): advice only; glibc frees thread stacks with it and
@@ -3324,45 +3499,81 @@ static long sys_linux_rmdir(long a1, long a2, long a3, long a4, long a5, long a6
     return rmdir_kpath(path);
 }
 
-/* umask (95): MiniFS modes are fixed at creation (0644 files, 0755
- * directories) and never masked, so the kernel only keeps the customary
- * process-wide value for the return interface; changing it does not
- * alter any mode written to disk. pip and CPython query it during
- * tempdir/venv setup. */
-static unsigned linux_umask = 0022;
-
+/* umask (95): per-process creation mask, inherited by fork/clone/exec
+ * and applied by MiniFS when it creates a file or directory. pip and
+ * CPython query it during tempdir/venv setup. */
 static long sys_linux_umask(long a1, long a2, long a3, long a4, long a5, long a6) {
-    long previous = (long)linux_umask;
+    long previous = (long)procs[current_pid].umask;
     (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    linux_umask = (unsigned)(a1 & 0777);
+    procs[current_pid].umask = (unsigned)(a1 & 0777);
     return previous;
 }
 
-/* chmod (90) and fchmod (91): MiniFS modes are fixed at creation and no
- * boot-image operation is permission-checked, so the kernel validates the
- * target (ENOENT/EBADF) and reports success. Refusing would break pip's
- * console-script installation, which chmods every wrapper to 0755. */
-static long sys_linux_chmod(long a1, long a2, long a3, long a4, long a5, long a6) {
-    const char *path = (const char *)a1;
+/* chmod (90) and chown (92): real on MiniFS (owner or root, docs/spec/
+ * users.md), a silent no-op on the read-only ramdisk and directories the
+ * image cannot change. pip's console-script installation chmods every
+ * wrapper to 0755, so refusing a read-only target would break it. */
+static long fs_meta_kpath(const char *path, int op, unsigned int a, unsigned int b) {
     char resolved[RAMDISK_FNAME_LEN];
-    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    SANITIZE_STR(path, RAMDISK_FNAME_LEN);
+    irqflags_t flags;
+    int r;
     if (!fs_resolve(path, resolved, sizeof(resolved))) return -36;
-    if (fs_is_dir(resolved) || ramdisk_open(resolved) ||
-        (minifs_is_mounted() && minifs_resolve_path(resolved) >= 0))
-        return 0;
+    if (!minifs_is_mounted()) return -30;
+    if (minifs_resolve_path(resolved) >= 0) {
+        spin_lock_irqsave(&fs_lock, &flags);
+        r = op == 0 ? minifs_chmod(resolved, (unsigned short)(a & 07777))
+                    : minifs_chown(resolved, a, b);
+        if (r == 0) minifs_sync();
+        spin_unlock_irqrestore(&fs_lock, flags);
+        return r == 0 ? 0 : -1;
+    }
+    if (fs_is_dir(resolved) || ramdisk_open(resolved)) return 0;
     return -2;
 }
 
+static long sys_linux_chmod(long a1, long a2, long a3, long a4, long a5, long a6) {
+    const char *path = (const char *)a1;
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    SANITIZE_STR(path, RAMDISK_FNAME_LEN);
+    return fs_meta_kpath(path, 0, (unsigned int)a2, 0);
+}
+
+static long sys_linux_chown(long a1, long a2, long a3, long a4, long a5, long a6) {
+    const char *path = (const char *)a1;
+    (void)a4; (void)a5; (void)a6;
+    SANITIZE_STR(path, RAMDISK_FNAME_LEN);
+    return fs_meta_kpath(path, 1, (unsigned int)a2, (unsigned int)a3);
+}
+
+/* fchmod (91), fchown (93) and lchown (94, no symlink distinction here):
+ * fd-based metadata changes reach the MiniFS inode behind the descriptor;
+ * console and ramdisk descriptors are read-only and answer success like
+ * the path-based calls. */
+static long fd_meta(long fd, int op, unsigned int a, unsigned int b) {
+    irqflags_t flags;
+    KFILE *f;
+    int r;
+    if (fd >= 0 && fd <= 2) return 0;
+    f = kfd_get((int)fd);
+    if (!f) return -9;
+    if (f->minifs_ino < 0) { kfd_put(f); return 0; }
+    spin_lock_irqsave(&fs_lock, &flags);
+    r = op == 0 ? minifs_chmod_ino(f->minifs_ino, (unsigned short)(a & 07777))
+                : minifs_chown_ino(f->minifs_ino, a, b);
+    if (r == 0) minifs_sync();
+    spin_unlock_irqrestore(&fs_lock, flags);
+    kfd_put(f);
+    return r == 0 ? 0 : -1;
+}
+
 static long sys_linux_fchmod(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    if (a1 >= 0 && a1 <= 2) return 0;
-    {
-        KFILE *f = kfd_get((int)a1);
-        if (!f) return -9;
-        kfd_put(f);
-    }
-    return 0;
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    return fd_meta(a1, 0, (unsigned int)a2, 0);
+}
+
+static long sys_linux_fchown(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a4; (void)a5; (void)a6;
+    return fd_meta(a1, 1, (unsigned int)a2, (unsigned int)a3);
 }
 
 #define LINUX_SYSCALL_COUNT 200
@@ -3381,6 +3592,7 @@ static const minios_syscall_entry_t linux_syscall_table[LINUX_SYSCALL_COUNT] = {
     [12]  = { sys_linux_brk,          "brk" },
     [13]  = { sys_linux_sigaction,    "sigaction" },
     [14]  = { sys_linux_sigprocmask,  "sigprocmask" },
+    [15]  = { sys_linux_sigreturn,    "rt_sigreturn" },
     [16]  = { sys_linux_ioctl,        "ioctl" },
     [20]  = { sys_linux_writev,       "writev" },
     [21]  = { sys_linux_access,       "access" },
@@ -3427,12 +3639,32 @@ static const minios_syscall_entry_t linux_syscall_table[LINUX_SYSCALL_COUNT] = {
     [89]  = { sys_linux_readlink,     "readlink" },
     [90]  = { sys_linux_chmod,        "chmod" },
     [91]  = { sys_linux_fchmod,       "fchmod" },
+    [92]  = { sys_linux_chown,        "chown" },
+    [93]  = { sys_linux_fchown,       "fchown" },
+    [94]  = { sys_linux_chown,        "lchown" },
     [95]  = { sys_linux_umask,        "umask" },
     [96]  = { sys_linux_gettimeofday, "gettimeofday" },
     [102] = { sys_linux_getuid,       "getuid" },
     [104] = { sys_linux_getgid,       "getgid" },
+    [105] = { sys_linux_setuid,       "setuid" },
+    [106] = { sys_linux_setgid,       "setgid" },
     [107] = { sys_linux_geteuid,      "geteuid" },
     [108] = { sys_linux_getegid,      "getegid" },
+    [109] = { sys_linux_setpgid,      "setpgid" },
+    [111] = { sys_linux_getpgrp,      "getpgrp" },
+    [112] = { sys_linux_setsid,       "setsid" },
+    [113] = { sys_linux_setreuid,     "setreuid" },
+    [114] = { sys_linux_setregid,     "setregid" },
+    [115] = { sys_linux_getgroups,    "getgroups" },
+    [116] = { sys_linux_setgroups,    "setgroups" },
+    [117] = { sys_linux_setresuid,    "setresuid" },
+    [118] = { sys_linux_getresuid,    "getresuid" },
+    [119] = { sys_linux_setresgid,    "setresgid" },
+    [120] = { sys_linux_getresgid,    "getresgid" },
+    [121] = { sys_linux_getpgid,      "getpgid" },
+    [122] = { sys_linux_setfsuid,     "setfsuid" },
+    [123] = { sys_linux_setfsgid,     "setfsgid" },
+    [124] = { sys_linux_getsid,       "getsid" },
     [157] = { sys_linux_prctl,        "prctl" },
     [158] = { sys_linux_arch_prctl,   "arch_prctl" },
     [186] = { sys_linux_gettid,       "gettid" },
@@ -3610,6 +3842,10 @@ long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6) {
         }
         kprintf(" = %ld\n", ret);
     }
+    /* A pending handled signal runs before this syscall returns to ring
+     * 3 (kernel/signal.c); a default terminating one ends the caller
+     * here and never returns. */
+    signal_deliver_at_return();
     return ret;
 }
 
@@ -3783,18 +4019,20 @@ static long ksyscall_dispatch(long n, long a1, long a2, long a3, long a4, long a
         return -38;
     case 138: /* fstatfs */
         return -38;
-    case 234: /* tgkill: a fatal signal ends the whole group */
+    case 234: /* tgkill: queue to the target thread (defaults apply at
+        * delivery); the legacy pid-0 shell context still unwinds its
+        * exec frame on a fatal signal */
         if (a3 < 0 || a3 > LINUX_SIGNAL_MAX) return -22;
-        if (a3 == 0 || !linux_signal_fatal(a3)) return 0;
-        if (current_pid != 0) {
+        if (a3 == 0) return 0;
+        if (current_pid == 0) {
+            if (!linux_signal_fatal(a3)) return 0;
             do_group_exit((int)-a3);
-            do_exit((int)-a3);
+            exec_exit_code = LINUX_SIGNAL_EXIT_BASE + (int)a3;
+            klongjmp(&exec_return, 1);
             return 0;
         }
-        do_group_exit((int)-a3);
-        exec_exit_code = LINUX_SIGNAL_EXIT_BASE + (int)a3;
-        klongjmp(&exec_return, 1);
-        return 0;
+        if (a2 <= 0 || a2 >= MAX_PROCS) return -3;
+        return signal_send((int)a2, (int)a3);
     /* 87, 73, 74, 75, 21, 89, 96 now live in linux_syscall_table. */
     case 267: /* readlinkat: MiniOS has no symlinks; the only link is
         * /proc/self/exe (absolute, so dirfd is irrelevant), served like
@@ -3885,7 +4123,9 @@ static long ksyscall_dispatch(long n, long a1, long a2, long a3, long a4, long a
                     int ino = minifs_resolve_path(resolved);
                     MiniFSInode mi;
                     if (ino >= 0 && minifs_stat(ino, &mi) >= 0) {
-                        ((unsigned int *)(unsigned long)st)[6] = 0100666;
+                        ((unsigned int *)(unsigned long)st)[6] = mi.mode;
+                        ((unsigned int *)(unsigned long)st)[7] = mi.uid;
+                        ((unsigned int *)(unsigned long)st)[8] = mi.gid;
                         ((unsigned long *)(unsigned long)st)[6] = (unsigned long)mi.size;
                         return 0;
                     }
@@ -3909,6 +4149,8 @@ static long ksyscall_dispatch(long n, long a1, long a2, long a3, long a4, long a
             return rmdir_kpath(at_path);
         return unlink_kpath(at_path);
     }
+    case 269: /* faccessat: dirfd-relative access() */
+        return sys_linux_faccessat(a1, a2, a3, a4, a5, a6);
     default:
         kprintf("UNIMPL SYSCALL %ld\n", n);
         return -38;

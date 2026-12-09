@@ -1,6 +1,6 @@
 # Documentation Coverage
 
-Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data members are excluded from the ratio.
+Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data members are excluded from the ratio.
 
 [Back to index](index.md)
 
@@ -8,18 +8,18 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 
 | Kind | Documented | Total | Coverage |
 |---|---|---|---|
-| class | 27 | 39 | 69.2% |
+| class | 28 | 40 | 70.0% |
 | constructor | 3 | 24 | 12.5% |
 | enum | 2 | 3 | 66.7% |
 | exception | 5 | 5 | 100.0% |
-| function | 1550 | 4615 | 33.6% |
-| macro | 692 | 4112 | 16.8% |
+| function | 1583 | 4759 | 33.3% |
+| macro | 702 | 4361 | 16.1% |
 | method | 24 | 125 | 19.2% |
-| module | 436 | 524 | 83.2% |
+| module | 444 | 540 | 82.2% |
 | property | 0 | 2 | 0.0% |
 | staticmethod | 6 | 6 | 100.0% |
-| struct | 147 | 331 | 44.4% |
-| type_alias | 42 | 74 | 56.8% |
+| struct | 149 | 347 | 42.9% |
+| type_alias | 44 | 76 | 57.9% |
 
 ## By module (lowest first)
 
@@ -31,6 +31,7 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`headers/drivers/nvme.h`](modules/headers.drivers.nvme.h.md) | 0 | 7 | 0.0% |
 | [`headers/lz4_kernel.h`](modules/headers.lz4_kernel.h.md) | 0 | 4 | 0.0% |
 | [`kernel/lz4_kernel.c`](modules/kernel.lz4_kernel.c.md) | 0 | 7 | 0.0% |
+| [`kernel/tty.c`](modules/kernel.tty.c.md) | 0 | 9 | 0.0% |
 | [`mcp`](modules/mcp.__init__.py.md) | 0 | 1 | 0.0% |
 | [`progs/asm/aes.s`](modules/progs.asm.aes.s.md) | 0 | 31 | 0.0% |
 | [`progs/asm/cp.s`](modules/progs.asm.cp.s.md) | 0 | 3 | 0.0% |
@@ -63,11 +64,16 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`progs/src/execthr.c`](modules/progs.src.execthr.c.md) | 0 | 2 | 0.0% |
 | [`progs/src/fib.c`](modules/progs.src.fib.c.md) | 0 | 3 | 0.0% |
 | [`progs/src/forktest.c`](modules/progs.src.forktest.c.md) | 0 | 11 | 0.0% |
+| [`progs/src/getty.c`](modules/progs.src.getty.c.md) | 0 | 10 | 0.0% |
 | [`progs.src.hello`](modules/progs.src.hello.py.md) | 0 | 1 | 0.0% |
 | [`progs/src/kmem.c`](modules/progs.src.kmem.c.md) | 0 | 2 | 0.0% |
 | [`progs/src/ldhello.c`](modules/progs.src.ldhello.c.md) | 0 | 2 | 0.0% |
 | [`progs/src/mvrn.c`](modules/progs.src.mvrn.c.md) | 0 | 2 | 0.0% |
 | [`progs/src/pcmap.c`](modules/progs.src.pcmap.c.md) | 0 | 2 | 0.0% |
+| [`progs/src/pgrptest.c`](modules/progs.src.pgrptest.c.md) | 0 | 14 | 0.0% |
+| [`progs/src/secprobe.c`](modules/progs.src.secprobe.c.md) | 0 | 9 | 0.0% |
+| [`progs/src/sh.c`](modules/progs.src.sh.c.md) | 0 | 13 | 0.0% |
+| [`progs/src/sigtest.c`](modules/progs.src.sigtest.c.md) | 0 | 23 | 0.0% |
 | [`progs/src/w1.c`](modules/progs.src.w1.c.md) | 0 | 3 | 0.0% |
 | [`tools/install.sh`](modules/tools.install.sh.md) | 0 | 1 | 0.0% |
 | [`headers/tls_port.h`](modules/headers.tls_port.h.md) | 1 | 49 | 2.0% |
@@ -78,17 +84,20 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`progs/src/lzss.c`](modules/progs.src.lzss.c.md) | 1 | 32 | 3.1% |
 | [`progs/src/sign.c`](modules/progs.src.sign.c.md) | 1 | 32 | 3.1% |
 | [`progs/doomedit/doomedit.c`](modules/progs.doomedit.doomedit.c.md) | 2 | 59 | 3.4% |
+| [`headers/minifs.h`](modules/headers.minifs.h.md) | 3 | 84 | 3.6% |
 | [`progs/src/lxabi.c`](modules/progs.src.lxabi.c.md) | 1 | 27 | 3.7% |
 | [`progs/src/json.c`](modules/progs.src.json.c.md) | 1 | 26 | 3.8% |
-| [`headers/minifs.h`](modules/headers.minifs.h.md) | 3 | 77 | 3.9% |
 | [`kernel/sync.c`](modules/kernel.sync.c.md) | 1 | 25 | 4.0% |
+| [`progs/src/login.c`](modules/progs.src.login.c.md) | 1 | 24 | 4.2% |
 | [`progs/doomgeneric/i_sound.c`](modules/progs.doomgeneric.i_sound.c.md) | 1 | 22 | 4.5% |
 | [`progs/src/lz4.c`](modules/progs.src.lz4.c.md) | 1 | 22 | 4.5% |
+| [`headers/cred.h`](modules/headers.cred.h.md) | 1 | 21 | 4.8% |
 | [`headers/pcm2.h`](modules/headers.pcm2.h.md) | 1 | 21 | 4.8% |
 | [`progs/doomgeneric/doomkeys.h`](modules/progs.doomgeneric.doomkeys.h.md) | 3 | 60 | 5.0% |
 | [`progs/doomgeneric/m_config.c`](modules/progs.doomgeneric.m_config.c.md) | 1 | 20 | 5.0% |
 | [`progs/freedomui/ps2_keymap.c`](modules/progs.freedomui.ps2_keymap.c.md) | 4 | 77 | 5.2% |
 | [`progs/doomgeneric/i_cdmus.h`](modules/progs.doomgeneric.i_cdmus.h.md) | 1 | 18 | 5.6% |
+| [`progs/src/idtest.c`](modules/progs.src.idtest.c.md) | 1 | 18 | 5.6% |
 | [`headers/rcu.h`](modules/headers.rcu.h.md) | 1 | 17 | 5.9% |
 | [`progs/src/mtop.c`](modules/progs.src.mtop.c.md) | 1 | 17 | 5.9% |
 | [`progs/src/lxsecc.c`](modules/progs.src.lxsecc.c.md) | 1 | 16 | 6.2% |
@@ -103,7 +112,9 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`progs/src/apsse.c`](modules/progs.src.apsse.c.md) | 1 | 14 | 7.1% |
 | [`progs/doomgeneric/v_video.h`](modules/progs.doomgeneric.v_video.h.md) | 2 | 26 | 7.7% |
 | [`progs/vedit/vedit.c`](modules/progs.vedit.vedit.c.md) | 9 | 117 | 7.7% |
+| [`headers/tty.h`](modules/headers.tty.h.md) | 3 | 38 | 7.9% |
 | [`arch/x86/boot/stage1.S`](modules/arch.x86.boot.stage1.S.md) | 1 | 12 | 8.3% |
+| [`fs/vfs.c`](modules/fs.vfs.c.md) | 2 | 24 | 8.3% |
 | [`headers/batch.h`](modules/headers.batch.h.md) | 1 | 12 | 8.3% |
 | [`progs/doomgeneric/hu_stuff.c`](modules/progs.doomgeneric.hu_stuff.c.md) | 2 | 24 | 8.3% |
 | [`progs/doomgeneric/m_config.h`](modules/progs.doomgeneric.m_config.h.md) | 1 | 12 | 8.3% |
@@ -112,10 +123,10 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`progs/src/opl3.c`](modules/progs.src.opl3.c.md) | 1 | 12 | 8.3% |
 | [`tools.minifs_dump`](modules/tools.minifs_dump.py.md) | 1 | 12 | 8.3% |
 | [`kernel/acpi.c`](modules/kernel.acpi.c.md) | 5 | 59 | 8.5% |
-| [`fs/vfs.c`](modules/fs.vfs.c.md) | 2 | 23 | 8.7% |
 | [`progs/nuklear/cvm_emit.c`](modules/progs.nuklear.cvm_emit.c.md) | 4 | 46 | 8.7% |
 | [`progs/topogpt3/topogpt3.c`](modules/progs.topogpt3.topogpt3.c.md) | 6 | 69 | 8.7% |
 | [`drivers/pcm2.c`](modules/drivers.pcm2.c.md) | 3 | 34 | 8.8% |
+| [`headers/perm.h`](modules/headers.perm.h.md) | 1 | 11 | 9.1% |
 | [`progs/doomgeneric/deh_str.h`](modules/progs.doomgeneric.deh_str.h.md) | 1 | 11 | 9.1% |
 | [`progs/doomgeneric/doomgeneric_soso.c`](modules/progs.doomgeneric.doomgeneric_soso.c.md) | 1 | 11 | 9.1% |
 | [`progs/doomgeneric/f_wipe.c`](modules/progs.doomgeneric.f_wipe.c.md) | 1 | 11 | 9.1% |
@@ -145,6 +156,7 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`progs/src/sbtone.c`](modules/progs.src.sbtone.c.md) | 1 | 9 | 11.1% |
 | [`progs/src/thdemo.c`](modules/progs.src.thdemo.c.md) | 1 | 9 | 11.1% |
 | [`tools.minios_gui`](modules/tools.minios_gui.py.md) | 1 | 9 | 11.1% |
+| [`headers/ksignal.h`](modules/headers.ksignal.h.md) | 13 | 114 | 11.4% |
 | [`progs/pokemon/platform_minios.c`](modules/progs.pokemon.platform_minios.c.md) | 7 | 59 | 11.9% |
 | [`fs/ramdisk.c`](modules/fs.ramdisk.c.md) | 3 | 25 | 12.0% |
 | [`progs/doomgeneric/i_sound.h`](modules/progs.doomgeneric.i_sound.h.md) | 3 | 25 | 12.0% |
@@ -160,6 +172,7 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`progs/doomgeneric/w_wad.h`](modules/progs.doomgeneric.w_wad.h.md) | 2 | 16 | 12.5% |
 | [`tools.repro_gui`](modules/tools.repro_gui.py.md) | 1 | 8 | 12.5% |
 | [`drivers/pcspk.c`](modules/drivers.pcspk.c.md) | 2 | 15 | 13.3% |
+| [`kernel/cred.c`](modules/kernel.cred.c.md) | 2 | 15 | 13.3% |
 | [`progs/doomgeneric/i_minios_sound.c`](modules/progs.doomgeneric.i_minios_sound.c.md) | 2 | 15 | 13.3% |
 | [`progs/doomgeneric/p_saveg.h`](modules/progs.doomgeneric.p_saveg.h.md) | 2 | 15 | 13.3% |
 | [`headers/seccomp_bpf.h`](modules/headers.seccomp_bpf.h.md) | 8 | 58 | 13.8% |
@@ -180,6 +193,7 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`net/net.c`](modules/net.net.c.md) | 17 | 118 | 14.4% |
 | [`headers/arch/x86/boot/bootdefs.h`](modules/headers.arch.x86.boot.bootdefs.h.md) | 25 | 167 | 15.0% |
 | [`progs/doomgeneric/sha1.c`](modules/progs.doomgeneric.sha1.c.md) | 3 | 19 | 15.8% |
+| [`headers/syscalls_proc.h`](modules/headers.syscalls_proc.h.md) | 4 | 25 | 16.0% |
 | [`progs/doomgeneric/i_video.c`](modules/progs.doomgeneric.i_video.c.md) | 5 | 31 | 16.1% |
 | [`drivers/driver.c`](modules/drivers.driver.c.md) | 1 | 6 | 16.7% |
 | [`progs/doomgeneric/net_server.h`](modules/progs.doomgeneric.net_server.h.md) | 1 | 6 | 16.7% |
@@ -187,7 +201,7 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`tools/lisp_scoped.sh`](modules/tools.lisp_scoped.sh.md) | 1 | 6 | 16.7% |
 | [`tools.minifs_fsck`](modules/tools.minifs_fsck.py.md) | 3 | 18 | 16.7% |
 | [`progs/doomgeneric/m_misc.c`](modules/progs.doomgeneric.m_misc.c.md) | 4 | 23 | 17.4% |
-| [`tools.mkfs.minifs`](modules/tools.mkfs.minifs.py.md) | 4 | 23 | 17.4% |
+| [`kernel/syscalls.c`](modules/kernel.syscalls.c.md) | 22 | 126 | 17.5% |
 | [`progs/doomgeneric/p_local.h`](modules/progs.doomgeneric.p_local.h.md) | 11 | 63 | 17.5% |
 | [`progs/doomgeneric/p_maputl.c`](modules/progs.doomgeneric.p_maputl.c.md) | 3 | 17 | 17.6% |
 | [`kernel/acpi_hw.c`](modules/kernel.acpi_hw.c.md) | 5 | 28 | 17.9% |
@@ -196,16 +210,14 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`progs/pokemon/minios_stubs/SDL.h`](modules/progs.pokemon.minios_stubs.SDL.h.md) | 2 | 11 | 18.2% |
 | [`progs/wl/wl_mini.h`](modules/progs.wl.wl_mini.h.md) | 20 | 109 | 18.3% |
 | [`headers/sync.h`](modules/headers.sync.h.md) | 7 | 38 | 18.4% |
-| [`kernel/syscalls.c`](modules/kernel.syscalls.c.md) | 23 | 125 | 18.4% |
 | [`drivers/kbd.c`](modules/drivers.kbd.c.md) | 6 | 32 | 18.8% |
 | [`progs/doomgeneric/hu_stuff.h`](modules/progs.doomgeneric.hu_stuff.h.md) | 3 | 16 | 18.8% |
+| [`fs/ext4.c`](modules/fs.ext4.c.md) | 5 | 26 | 19.2% |
 | [`arch/x86/ap_entry.S`](modules/arch.x86.ap_entry.S.md) | 2 | 10 | 20.0% |
 | [`arch/x86/ctx_sw.S`](modules/arch.x86.ctx_sw.S.md) | 2 | 10 | 20.0% |
 | [`drivers/virtio_net.c`](modules/drivers.virtio_net.c.md) | 7 | 35 | 20.0% |
-| [`fs/ext4.c`](modules/fs.ext4.c.md) | 5 | 25 | 20.0% |
 | [`headers/abi.h`](modules/headers.abi.h.md) | 2 | 10 | 20.0% |
 | [`headers/sanitize.h`](modules/headers.sanitize.h.md) | 1 | 5 | 20.0% |
-| [`headers/syscalls_proc.h`](modules/headers.syscalls_proc.h.md) | 4 | 20 | 20.0% |
 | [`kernel/mm/swap.c`](modules/kernel.mm.swap.c.md) | 2 | 10 | 20.0% |
 | [`kernel/printf.c`](modules/kernel.printf.c.md) | 1 | 5 | 20.0% |
 | [`progs/doomgeneric/doomtype.h`](modules/progs.doomgeneric.doomtype.h.md) | 3 | 15 | 20.0% |
@@ -216,19 +228,21 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`progs/src/mthreads.h`](modules/progs.src.mthreads.h.md) | 4 | 20 | 20.0% |
 | [`progs/tls_u/tls_u_main.c`](modules/progs.tls_u.tls_u_main.c.md) | 1 | 5 | 20.0% |
 | [`tools/wl_scoped.sh`](modules/tools.wl_scoped.sh.md) | 1 | 5 | 20.0% |
-| [`headers/kernel.h`](modules/headers.kernel.h.md) | 79 | 386 | 20.5% |
+| [`headers/kernel.h`](modules/headers.kernel.h.md) | 79 | 393 | 20.1% |
 | [`progs/doomgeneric/v_video.c`](modules/progs.doomgeneric.v_video.c.md) | 6 | 29 | 20.7% |
-| [`progs/minios_abi.h`](modules/progs.minios_abi.h.md) | 32 | 154 | 20.8% |
+| [`tools.mkfs.minifs`](modules/tools.mkfs.minifs.py.md) | 5 | 24 | 20.8% |
 | [`kernel/string.c`](modules/kernel.string.c.md) | 4 | 19 | 21.1% |
+| [`fs/minifs.c`](modules/fs.minifs.c.md) | 11 | 52 | 21.2% |
 | [`headers/futex.h`](modules/headers.futex.h.md) | 6 | 28 | 21.4% |
 | [`headers/sign.h`](modules/headers.sign.h.md) | 3 | 14 | 21.4% |
+| [`progs/minios_abi.h`](modules/progs.minios_abi.h.md) | 34 | 158 | 21.5% |
 | [`drivers/rtc.c`](modules/drivers.rtc.c.md) | 5 | 23 | 21.7% |
 | [`headers/net.h`](modules/headers.net.h.md) | 22 | 101 | 21.8% |
 | [`headers/vma.h`](modules/headers.vma.h.md) | 4 | 18 | 22.2% |
 | [`kernel/scrollback.c`](modules/kernel.scrollback.c.md) | 2 | 9 | 22.2% |
 | [`progs/doomgeneric/sha1.h`](modules/progs.doomgeneric.sha1.h.md) | 2 | 9 | 22.2% |
 | [`progs/doomgeneric/tables.h`](modules/progs.doomgeneric.tables.h.md) | 4 | 18 | 22.2% |
-| [`fs/minifs.c`](modules/fs.minifs.c.md) | 11 | 47 | 23.4% |
+| [`kernel/syscalls_proc.c`](modules/kernel.syscalls_proc.c.md) | 7 | 30 | 23.3% |
 | [`headers/ldso.h`](modules/headers.ldso.h.md) | 11 | 45 | 24.4% |
 | [`headers/drivers/kbd.h`](modules/headers.drivers.kbd.h.md) | 6 | 24 | 25.0% |
 | [`kernel/redirect.c`](modules/kernel.redirect.c.md) | 1 | 4 | 25.0% |
@@ -246,24 +260,23 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`progs/src/lxsel.c`](modules/progs.src.lxsel.c.md) | 2 | 8 | 25.0% |
 | [`progs.src.shell`](modules/progs.src.shell.py.md) | 1 | 4 | 25.0% |
 | [`progs/doomgeneric/st_stuff.c`](modules/progs.doomgeneric.st_stuff.c.md) | 34 | 135 | 25.2% |
-| [`kernel/shell.c`](modules/kernel.shell.c.md) | 10 | 39 | 25.6% |
 | [`progs/doomgeneric/wi_stuff.c`](modules/progs.doomgeneric.wi_stuff.c.md) | 17 | 66 | 25.8% |
 | [`progs/doomgeneric/am_map.c`](modules/progs.doomgeneric.am_map.c.md) | 23 | 88 | 26.1% |
 | [`headers/vga_fb.h`](modules/headers.vga_fb.h.md) | 37 | 140 | 26.4% |
 | [`headers/acpi.h`](modules/headers.acpi.h.md) | 9 | 34 | 26.5% |
+| [`headers/ext4.h`](modules/headers.ext4.h.md) | 4 | 15 | 26.7% |
 | [`progs/doomgeneric/st_lib.h`](modules/progs.doomgeneric.st_lib.h.md) | 4 | 15 | 26.7% |
+| [`headers/sched.h`](modules/headers.sched.h.md) | 46 | 169 | 27.2% |
+| [`kernel/shell.c`](modules/kernel.shell.c.md) | 11 | 40 | 27.5% |
 | [`progs/doomgeneric/i_system.c`](modules/progs.doomgeneric.i_system.c.md) | 5 | 18 | 27.8% |
 | [`drivers/virtio_blk.c`](modules/drivers.virtio_blk.c.md) | 7 | 25 | 28.0% |
 | [`kernel/console.c`](modules/kernel.console.c.md) | 7 | 25 | 28.0% |
-| [`kernel/syscalls_proc.c`](modules/kernel.syscalls_proc.c.md) | 7 | 25 | 28.0% |
 | [`headers/drivers/virtio_blk.h`](modules/headers.drivers.virtio_blk.h.md) | 2 | 7 | 28.6% |
-| [`headers/ext4.h`](modules/headers.ext4.h.md) | 4 | 14 | 28.6% |
 | [`progs/doomgeneric/g_game.h`](modules/progs.doomgeneric.g_game.h.md) | 6 | 21 | 28.6% |
 | [`progs/doomgeneric/p_plats.c`](modules/progs.doomgeneric.p_plats.c.md) | 2 | 7 | 28.6% |
 | [`progs/doomgeneric/p_pspr.c`](modules/progs.doomgeneric.p_pspr.c.md) | 10 | 35 | 28.6% |
 | [`progs/quake2generic/q2generic_minios.c`](modules/progs.quake2generic.q2generic_minios.c.md) | 6 | 21 | 28.6% |
 | [`progs/tls_u/tls_u_port.c`](modules/progs.tls_u.tls_u_port.c.md) | 4 | 14 | 28.6% |
-| [`headers/sched.h`](modules/headers.sched.h.md) | 41 | 140 | 29.3% |
 | [`headers/httpd.h`](modules/headers.httpd.h.md) | 3 | 10 | 30.0% |
 | [`progs/piano/piano.c`](modules/progs.piano.piano.c.md) | 9 | 30 | 30.0% |
 | [`progs/doomgeneric/s_sound.c`](modules/progs.doomgeneric.s_sound.c.md) | 7 | 23 | 30.4% |
@@ -277,6 +290,7 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`headers/fat32.h`](modules/headers.fat32.h.md) | 5 | 15 | 33.3% |
 | [`headers/zip.h`](modules/headers.zip.h.md) | 1 | 3 | 33.3% |
 | [`kernel/cvm_host.c`](modules/kernel.cvm_host.c.md) | 1 | 3 | 33.3% |
+| [`kernel/perm.c`](modules/kernel.perm.c.md) | 1 | 3 | 33.3% |
 | [`kernel/vga_fx.c`](modules/kernel.vga_fx.c.md) | 3 | 9 | 33.3% |
 | [`progs/doomgeneric/d_ticcmd.h`](modules/progs.doomgeneric.d_ticcmd.h.md) | 1 | 3 | 33.3% |
 | [`progs/doomgeneric/i_endoom.c`](modules/progs.doomgeneric.i_endoom.c.md) | 1 | 3 | 33.3% |
@@ -308,12 +322,12 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`progs/doomgeneric/w_wad.c`](modules/progs.doomgeneric.w_wad.c.md) | 6 | 16 | 37.5% |
 | [`progs/nuklear/node_editor.c`](modules/progs.nuklear.node_editor.c.md) | 6 | 16 | 37.5% |
 | [`progs/wl/wlcomp.c`](modules/progs.wl.wlcomp.c.md) | 3 | 8 | 37.5% |
+| [`kernel/sched.c`](modules/kernel.sched.c.md) | 37 | 97 | 38.1% |
 | [`smp.c`](modules/smp.c.md) | 16 | 42 | 38.1% |
 | [`kernel.c`](modules/kernel.c.md) | 5 | 13 | 38.5% |
 | [`progs/doomgeneric/i_system.h`](modules/progs.doomgeneric.i_system.h.md) | 5 | 13 | 38.5% |
 | [`progs/nuklear/nuklear_theme.h`](modules/progs.nuklear.nuklear_theme.h.md) | 5 | 13 | 38.5% |
 | [`headers/audio.h`](modules/headers.audio.h.md) | 7 | 18 | 38.9% |
-| [`kernel/sched.c`](modules/kernel.sched.c.md) | 35 | 90 | 38.9% |
 | [`kernel/exec.c`](modules/kernel.exec.c.md) | 4 | 10 | 40.0% |
 | [`progs/doomgeneric/p_floor.c`](modules/progs.doomgeneric.p_floor.c.md) | 2 | 5 | 40.0% |
 | [`progs/doomgeneric/p_pspr.h`](modules/progs.doomgeneric.p_pspr.h.md) | 2 | 5 | 40.0% |
@@ -411,6 +425,7 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`kernel/mm/paging.c`](modules/kernel.mm.paging.c.md) | 16 | 26 | 61.5% |
 | [`progs/freedomui/ps2_keymap.h`](modules/progs.freedomui.ps2_keymap.h.md) | 8 | 13 | 61.5% |
 | [`kernel/ed25519.c`](modules/kernel.ed25519.c.md) | 5 | 8 | 62.5% |
+| [`kernel/signal.c`](modules/kernel.signal.c.md) | 12 | 19 | 63.2% |
 | [`progs/doomgeneric/hu_lib.h`](modules/progs.doomgeneric.hu_lib.h.md) | 16 | 25 | 64.0% |
 | [`headers/block.h`](modules/headers.block.h.md) | 9 | 14 | 64.3% |
 | [`progs/file/file_assoc.h`](modules/progs.file.file_assoc.h.md) | 11 | 17 | 64.7% |
@@ -433,9 +448,9 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`tools.minios_hyper`](modules/tools.minios_hyper.py.md) | 30 | 45 | 66.7% |
 | [`tools.mkcpyzip`](modules/tools.mkcpyzip.py.md) | 2 | 3 | 66.7% |
 | [`headers/spinlock.h`](modules/headers.spinlock.h.md) | 13 | 19 | 68.4% |
-| [`kernel/console_in.c`](modules/kernel.console_in.c.md) | 13 | 19 | 68.4% |
 | [`progs/doomgeneric/r_defs.h`](modules/progs.doomgeneric.r_defs.h.md) | 18 | 26 | 69.2% |
 | [`headers/desktop_shortcuts.h`](modules/headers.desktop_shortcuts.h.md) | 16 | 23 | 69.6% |
+| [`kernel/console_in.c`](modules/kernel.console_in.c.md) | 14 | 20 | 70.0% |
 | [`kernel/mm.c`](modules/kernel.mm.c.md) | 7 | 10 | 70.0% |
 | [`progs/doomgeneric/doomdef.h`](modules/progs.doomgeneric.doomdef.h.md) | 7 | 10 | 70.0% |
 | [`mcp.minios_addons`](modules/mcp.minios_addons.py.md) | 10 | 14 | 71.4% |
@@ -444,7 +459,6 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`headers/qga.h`](modules/headers.qga.h.md) | 21 | 29 | 72.4% |
 | [`headers/drivers/xhci.h`](modules/headers.drivers.xhci.h.md) | 37 | 51 | 72.5% |
 | [`kernel/ldso_parse.c`](modules/kernel.ldso_parse.c.md) | 11 | 15 | 73.3% |
-| [`headers/shell.h`](modules/headers.shell.h.md) | 6 | 8 | 75.0% |
 | [`kernel/rcu.c`](modules/kernel.rcu.c.md) | 9 | 12 | 75.0% |
 | [`progs/doomgeneric/dstrings.h`](modules/progs.doomgeneric.dstrings.h.md) | 3 | 4 | 75.0% |
 | [`progs/doomgeneric/i_timer.h`](modules/progs.doomgeneric.i_timer.h.md) | 6 | 8 | 75.0% |
@@ -456,9 +470,11 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`headers/drivers/usbblk.h`](modules/headers.drivers.usbblk.h.md) | 10 | 13 | 76.9% |
 | [`headers/ide.h`](modules/headers.ide.h.md) | 27 | 35 | 77.1% |
 | [`drivers/ide.c`](modules/drivers.ide.c.md) | 7 | 9 | 77.8% |
+| [`headers/shell.h`](modules/headers.shell.h.md) | 7 | 9 | 77.8% |
 | [`progs/doomgeneric/p_user.c`](modules/progs.doomgeneric.p_user.c.md) | 7 | 9 | 77.8% |
 | [`drivers/mouse.c`](modules/drivers.mouse.c.md) | 4 | 5 | 80.0% |
 | [`headers/panic.h`](modules/headers.panic.h.md) | 4 | 5 | 80.0% |
+| [`headers/spawn.h`](modules/headers.spawn.h.md) | 8 | 10 | 80.0% |
 | [`kernel/clip.c`](modules/kernel.clip.c.md) | 4 | 5 | 80.0% |
 | [`progs/doomgeneric/d_think.h`](modules/progs.doomgeneric.d_think.h.md) | 4 | 5 | 80.0% |
 | [`progs/doomgeneric/m_random.h`](modules/progs.doomgeneric.m_random.h.md) | 4 | 5 | 80.0% |
@@ -474,12 +490,11 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`progs/doomgeneric/i_timer.c`](modules/progs.doomgeneric.i_timer.c.md) | 6 | 7 | 85.7% |
 | [`fs/pcache.c`](modules/fs.pcache.c.md) | 14 | 16 | 87.5% |
 | [`headers/net/rtl8139.h`](modules/headers.net.rtl8139.h.md) | 7 | 8 | 87.5% |
-| [`kernel/spawn.c`](modules/kernel.spawn.c.md) | 7 | 8 | 87.5% |
 | [`progs/doomgeneric/p_setup.c`](modules/progs.doomgeneric.p_setup.c.md) | 14 | 16 | 87.5% |
 | [`progs/src/pip.c`](modules/progs.src.pip.c.md) | 7 | 8 | 87.5% |
 | [`headers/drivers/virtio_net.h`](modules/headers.drivers.virtio_net.h.md) | 8 | 9 | 88.9% |
-| [`headers/spawn.h`](modules/headers.spawn.h.md) | 8 | 9 | 88.9% |
 | [`headers/wm_notify.h`](modules/headers.wm_notify.h.md) | 8 | 9 | 88.9% |
+| [`kernel/spawn.c`](modules/kernel.spawn.c.md) | 8 | 9 | 88.9% |
 | [`kernel/vga_cursor.c`](modules/kernel.vga_cursor.c.md) | 8 | 9 | 88.9% |
 | [`progs/doomgeneric/doomdata.h`](modules/progs.doomgeneric.doomdata.h.md) | 11 | 12 | 91.7% |
 | [`headers/syscall_asm.h`](modules/headers.syscall_asm.h.md) | 12 | 13 | 92.3% |
@@ -536,9 +551,10 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 | [`progs.micropython.variants.minios.manifest`](modules/progs.micropython.variants.minios.manifest.py.md) | 1 | 1 | 100.0% |
 | [`progs/nuklear/font8x8.c`](modules/progs.nuklear.font8x8.c.md) | 1 | 1 | 100.0% |
 | [`progs/pokemon/fetch.sh`](modules/progs.pokemon.fetch.sh.md) | 1 | 1 | 100.0% |
-| [`tools/boot_run.sh`](modules/tools.boot_run.sh.md) | 1 | 1 | 100.0% |
+| [`tools/boot_run.sh`](modules/tools.boot_run.sh.md) | 2 | 2 | 100.0% |
 | [`tools.check_fork_stubs`](modules/tools.check_fork_stubs.py.md) | 5 | 5 | 100.0% |
 | [`tools.check_mutant_anchors`](modules/tools.check_mutant_anchors.py.md) | 7 | 7 | 100.0% |
+| [`tools.check_provenance`](modules/tools.check_provenance.py.md) | 7 | 7 | 100.0% |
 | [`tools.check_syscall_sanitize`](modules/tools.check_syscall_sanitize.py.md) | 9 | 9 | 100.0% |
 | [`tools.clip_bridge`](modules/tools.clip_bridge.py.md) | 6 | 6 | 100.0% |
 | [`tools.doom_pwad`](modules/tools.doom_pwad.py.md) | 23 | 23 | 100.0% |
@@ -554,7 +570,7 @@ Overall: **29.8%** (2934 of 9860 public modules, types, and callables). Data mem
 
 DOC001 undocumented public item, DOC002 parameter not documented, DOC003 documented parameter missing from the signature (stale doc), DOC004 return value not documented, DOC005 raised exception not documented.
 
-DOC001: 6915, DOC005: 1
+DOC001: 7287, DOC005: 1
 
 - DOC001 `arch/x86/ap_entry.S:21` function ap_stub_start is not documented
 - DOC001 `arch/x86/ap_entry.S:39` function ap_pm is not documented
@@ -1056,4 +1072,4 @@ DOC001: 6915, DOC005: 1
 - DOC001 `drivers/xhci.c:88` macro XHC_HCC_AC64 is not documented
 - DOC001 `drivers/xhci.c:89` macro XHC_HCC_CSZ is not documented
 - DOC001 `drivers/xhci.c:93` macro XHC_CMD_RESET is not documented
-- ... 6416 more in `api/warnings.jsonl`
+- ... 6788 more in `api/warnings.jsonl`

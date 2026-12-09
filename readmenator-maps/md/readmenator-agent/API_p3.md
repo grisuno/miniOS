@@ -1,5 +1,25 @@
-# API (page 3 of 21)
+# API (page 3 of 22)
 Previous: [API_p2.md](API_p2.md)
+
+## headers/audio.h
+Imported by: `progs/pokemon/platform_minios.c`
+- `audio_init` (function) `headers/audio.h:21` `int audio_init(void);` -- PC speaker (square wave, syscalls 209/210/214) - Sound Blaster 16 (8-bit mono PCM DMA, syscalls 221/222/224) - SB16...
+- `audio_tone` (function) `headers/audio.h:24` `void audio_tone(unsigned freq);` -- Ring-3 programs use these wrappers instead of calling raw syscalls.
+- `audio_pcm_open` (function) `headers/audio.h:27` `int audio_pcm_open(unsigned rate, unsigned channels, unsigned format);` -- #define AUDIO_RATE_DEFAULT  22050 #define AUDIO_CHANNELS_MONO 1 #define AUDIO_FORMAT_U8     0 #define...
+- `audio_pcm_submit` (function) `headers/audio.h:28` `int audio_pcm_submit(const void *buf, unsigned len);`
+- `audio_pcm_pump` (function) `headers/audio.h:29` `void audio_pcm_pump(void);`
+- `audio_pcm_close` (function) `headers/audio.h:30` `void audio_pcm_close(void);`
+- `audio_set_volume` (function) `headers/audio.h:33` `void audio_set_volume(unsigned volume);` -- /* Initialize the audio subsystem.
+- `audio_get_volume` (function) `headers/audio.h:34` `unsigned audio_get_volume(void);`
+- `audio_sb16_present` (function) `headers/audio.h:37` `int audio_sb16_present(void);` -- /* Tone mode: play a square wave at `freq` Hz.
+- `audio_stream_open` (function) `headers/audio.h:40` `int audio_stream_open(void);` -- /* PCM streaming mode (SB16). int  audio_pcm_open(unsigned rate, unsigned channels, unsigned format); int...
+- `audio_stream_close` (function) `headers/audio.h:41` `void audio_stream_close(int id);`
+- `audio_stream_submit` (function) `headers/audio.h:42` `int audio_stream_submit(int id, const void *buf, unsigned len);`
+- `audio_stream_volume` (function) `headers/audio.h:43` `void audio_stream_volume(int id, unsigned char vol);`
+
+## headers/batch.h
+Imported by: `kernel/batch.c`, `kernel/syscalls.c`, `tests/test_batch.c`
+- `batch_exec` (function) `headers/batch.h:62` `long batch_exec(const batch_op_t *ops, long *results, int count, int *completed, batch_handler_t dispatch);`
 
 ## headers/block.h
 Imported by: `drivers/block.c`, `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/minifs.c`, `kernel.c`, `kernel/syscalls.c`
@@ -13,6 +33,23 @@ Imported by: `drivers/block.c`, `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/min
 - `block_total` (function) `headers/block.h:30` `unsigned int block_total(void);` -- Read/write multiple contiguous blocks. * Returns 0 on success. int block_read_multi(unsigned int block_num, unsigned...
 - `block_read_sectors` (function) `headers/block.h:37` `int block_read_sectors(unsigned lba, unsigned count, void *buf);` -- Docstring: Backend-aware sector I/O on absolute LBAs, bypassing the block cache and the MiniFS base offset.
 - `block_disk_sectors` (function) `headers/block.h:40` `unsigned long block_disk_sectors(void);` -- Docstring: Backend-aware sector I/O on absolute LBAs, bypassing the block cache and the MiniFS base offset.
+
+## headers/cred.h
+Imported by: `headers/sched.h`, `headers/shell.h`, `kernel/cred.c`, `tests/test_cred.c`
+- `cred_root` (function) `headers/cred.h:44` `void cred_root(cred_t *c);`
+- `cred_is_root` (function) `headers/cred.h:45` `int cred_is_root(const cred_t *c);`
+- `cred_setuid` (function) `headers/cred.h:46` `int cred_setuid(cred_t *c, uint32_t uid);`
+- `cred_setgid` (function) `headers/cred.h:47` `int cred_setgid(cred_t *c, uint32_t gid);`
+- `cred_setreuid` (function) `headers/cred.h:48` `int cred_setreuid(cred_t *c, uint32_t ruid, uint32_t euid);`
+- `cred_setregid` (function) `headers/cred.h:49` `int cred_setregid(cred_t *c, uint32_t rgid, uint32_t egid);`
+- `cred_setresuid` (function) `headers/cred.h:50` `int cred_setresuid(cred_t *c, uint32_t ruid, uint32_t euid, uint32_t suid);`
+- `cred_setresgid` (function) `headers/cred.h:51` `int cred_setresgid(cred_t *c, uint32_t rgid, uint32_t egid, uint32_t sgid);`
+- `cred_setfsuid` (function) `headers/cred.h:52` `uint32_t cred_setfsuid(cred_t *c, uint32_t uid);`
+- `cred_setfsgid` (function) `headers/cred.h:53` `uint32_t cred_setfsgid(cred_t *c, uint32_t gid);`
+- `cred_setgroups` (function) `headers/cred.h:54` `int cred_setgroups(cred_t *c, uint32_t n, const uint32_t *list);`
+- `cred_in_group` (function) `headers/cred.h:55` `int cred_in_group(const cred_t *c, uint32_t gid);`
+- `cred_apply` (function) `headers/cred.h:56` `int cred_apply(cred_t *c, cred_op_t op, uint32_t a, uint32_t b, uint32_t d, uint32_t *old_id);`
+- `cred_exec` (function) `headers/cred.h:58` `void cred_exec(cred_t *c, uint32_t file_uid, uint32_t file_gid, int setuid_bit, int setgid_bit);`
 
 ## headers/desktop_shortcuts.h
 Imported by: `kernel/vga_fb.c`
@@ -200,14 +237,15 @@ Imported by: `kernel/editor.c`, `kernel/shell.c`
 
 ## headers/ext4.h
 Imported by: `fs/ext4.c`, `fs/vfs.c`, `kernel/shell.c`, `tests/test_ext4.c`
-- `ext4_list` (function) `headers/ext4.h:35` `int ext4_list(const char *imgpath, const char *dirpath, char names[][EXT4_NAME_MAX + 1], int *isdir, int cap);` -- List one directory: names (dirs with trailing '/') up to cap. * Returns the entry count, or -1 when the image, path...
-- `ext4_vfs_open` (function) `headers/ext4.h:40` `int ext4_vfs_open(const char *path, int mode, void **handle);` -- VFS verbs: open "imgpath:extpath" (first ':' splits), read, close, * fstat.
-- `ext4_vfs_read` (function) `headers/ext4.h:41` `int ext4_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len);`
-- `ext4_vfs_write` (function) `headers/ext4.h:43` `int ext4_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len);`
-- `ext4_vfs_close` (function) `headers/ext4.h:45` `int ext4_vfs_close(void *handle);`
-- `ext4_vfs_fstat` (function) `headers/ext4.h:46` `int ext4_vfs_fstat(void *handle, unsigned long *size_out);`
-- `ext4_vfs_truncate` (function) `headers/ext4.h:47` `int ext4_vfs_truncate(void *handle, unsigned long size);`
-- `first` (function) `headers/ext4.h:50` `* MBR 0x83 entry first (proven by a superblock read), then a magic * scan over 2048-aligned LBAs for superfloppy...`
+- `ext4_list` (function) `headers/ext4.h:37` `int ext4_list(const char *imgpath, const char *dirpath, char names[][EXT4_NAME_MAX + 1], int *isdir, int cap);` -- List one directory: names (dirs with trailing '/') up to cap. * Returns the entry count, or -1 when the image, path...
+- `ext4_vfs_open` (function) `headers/ext4.h:42` `int ext4_vfs_open(const char *path, int mode, void **handle);` -- VFS verbs: open "imgpath:extpath" (first ':' splits), read, close, * fstat.
+- `ext4_vfs_read` (function) `headers/ext4.h:43` `int ext4_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len);`
+- `ext4_vfs_write` (function) `headers/ext4.h:45` `int ext4_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len);`
+- `ext4_vfs_close` (function) `headers/ext4.h:47` `int ext4_vfs_close(void *handle);`
+- `ext4_vfs_fstat` (function) `headers/ext4.h:48` `int ext4_vfs_fstat(void *handle, unsigned long *size_out);`
+- `ext4_vfs_owner` (function) `headers/ext4.h:49` `int ext4_vfs_owner(void *handle, unsigned *uid, unsigned *gid);`
+- `ext4_vfs_truncate` (function) `headers/ext4.h:50` `int ext4_vfs_truncate(void *handle, unsigned long size);`
+- `first` (function) `headers/ext4.h:53` `* MBR 0x83 entry first (proven by a superblock read), then a magic * scan over 2048-aligned LBAs for superfloppy...`
 
 ## headers/fat32.h
 Imported by: `fs/fat32.c`, `fs/vfs.c`, `kernel/shell.c`, `tests/test_fat32.c`

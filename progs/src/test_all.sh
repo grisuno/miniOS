@@ -99,6 +99,10 @@ echo PASS: clip-ok
 mrun bin/forktest.elf
 echo PASS: fork-ok
 
+# === PROCESS GROUPS & SESSIONS ===
+mrun bin/pgrptest.elf
+echo PASS: pgrp-ok
+
 # === VIRTIO-BLK (absent on IDE-only boots, proved with a virtio drive) ===
 vblk
 echo PASS: vblk-ok

@@ -3,3 +3,4 @@
 # Executed once at boot before the first prompt. A missing file
 # means a plain boot with no startup commands.
 minifetch
+chmod 600 etc/shadow

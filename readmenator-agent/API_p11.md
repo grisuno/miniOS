@@ -1,5 +1,94 @@
-# API (page 11 of 21)
+# API (page 11 of 22)
 Previous: [API_p10.md](API_p10.md)
+
+## progs/asm/sign.s
+- `sign_k0` (function) `progs/asm/sign.s:3`
+- `sign_k1` (function) `progs/asm/sign.s:7`
+- `sign_k2` (function) `progs/asm/sign.s:11`
+- `sign_k3` (function) `progs/asm/sign.s:15`
+- `sign_k4` (function) `progs/asm/sign.s:19`
+- `sign_k5` (function) `progs/asm/sign.s:23`
+- `sign_k6` (function) `progs/asm/sign.s:27`
+- `sign_k7` (function) `progs/asm/sign.s:31`
+- `sign_seed_hex` (function) `progs/asm/sign.s:35`
+- `sign_bx_hex` (function) `progs/asm/sign.s:39`
+- `sign_by_hex` (function) `progs/asm/sign.s:43`
+- `sign_ax_hex` (function) `progs/asm/sign.s:47`
+- `sign_ay_hex` (function) `progs/asm/sign.s:51`
+- `sign_pub_hex` (function) `progs/asm/sign.s:55`
+- `sign_note_name` (function) `progs/asm/sign.s:59`
+- `sign_section_name` (function) `progs/asm/sign.s:63`
+- `sign_k` (function) `progs/asm/sign.s:67`
+- `sign_h` (function) `progs/asm/sign.s:71`
+- `sign_w` (function) `progs/asm/sign.s:75`
+- `sign_buf` (function) `progs/asm/sign.s:79`
+- `sign_used` (function) `progs/asm/sign.s:83`
+- `sign_nlo` (function) `progs/asm/sign.s:87`
+- `sign_nhi` (function) `progs/asm/sign.s:91`
+- `sign_q4` (function) `progs/asm/sign.s:95`
+- `sign_l8` (function) `progs/asm/sign.s:99`
+- `sign_gb` (function) `progs/asm/sign.s:103`
+- `sign_ga` (function) `progs/asm/sign.s:107`
+- `sign_hexval` (function) `progs/asm/sign.s:111`
+- `sign_unhex` (function) `progs/asm/sign.s:232`
+- `sign_byte` (function) `progs/asm/sign.s:325`
+- `sign_copy` (function) `progs/asm/sign.s:363`
+- `sign_strlen` (function) `progs/asm/sign.s:405`
+- `sign_le16` (function) `progs/asm/sign.s:444`
+- `sign_le32` (function) `progs/asm/sign.s:494`
+- `sign_put32` (function) `progs/asm/sign.s:596`
+- `sign_hexout` (function) `progs/asm/sign.s:688`
+- `sign_offok` (function) `progs/asm/sign.s:866`
+- `sign_rotr` (function) `progs/asm/sign.s:927`
+- `sign_carry2` (function) `progs/asm/sign.s:1099`
+- `sign_borrow2` (function) `progs/asm/sign.s:1158`
+- `sign_add3` (function) `progs/asm/sign.s:1218`
+- `sign_be32` (function) `progs/asm/sign.s:1292`
+- `sign_block` (function) `progs/asm/sign.s:1394`
+- `sign_sha_init` (function) `progs/asm/sign.s:3105`
+- `sign_sha_update` (function) `progs/asm/sign.s:3287`
+- `sign_sha_final` (function) `progs/asm/sign.s:3477`
+- `sign_feed32` (function) `progs/asm/sign.s:3871`
+- `sign_key_init` (function) `progs/asm/sign.s:3962`
+- `fe_copy` (function) `progs/asm/sign.s:4387`
+- `fe_zero` (function) `progs/asm/sign.s:4435`
+- `fe_one` (function) `progs/asm/sign.s:4476`
+- `fe_cmov` (function) `progs/asm/sign.s:4505`
+- `fe_ge` (function) `progs/asm/sign.s:4589`
+- `fe_rawsub` (function) `progs/asm/sign.s:4713`
+- `fe_add` (function) `progs/asm/sign.s:4837`
+- `fe_sub` (function) `progs/asm/sign.s:5031`
+- `fe_rowadd` (function) `progs/asm/sign.s:5297`
+- `fe_foldadd` (function) `progs/asm/sign.s:5426`
+- `fe_mul` (function) `progs/asm/sign.s:5481`
+- `fe_sq` (function) `progs/asm/sign.s:6109`
+- `fe_inv` (function) `progs/asm/sign.s:6135`
+- `fe_frombytes` (function) `progs/asm/sign.s:6284`
+- `fe_tobytes` (function) `progs/asm/sign.s:6432`
+- `fe_curved` (function) `progs/asm/sign.s:6586`
+- `ge_copy` (function) `progs/asm/sign.s:6712`
+- `fe_off` (function) `progs/asm/sign.s:6760`
+- `ge_cmov` (function) `progs/asm/sign.s:6780`
+- `ge_add` (function) `progs/asm/sign.s:6864`
+- `ge_double` (function) `progs/asm/sign.s:7325`
+- `ge_scalarmult` (function) `progs/asm/sign.s:7701`
+- `sc_mod_l` (function) `progs/asm/sign.s:7916`
+- `sc_mul_add` (function) `progs/asm/sign.s:8461`
+- `sign_rev32` (function) `progs/asm/sign.s:9013`
+- `sign_points_init` (function) `progs/asm/sign.s:9084`
+- `sign_digest` (function) `progs/asm/sign.s:9485`
+- `sign_read` (function) `progs/asm/sign.s:10733`
+- `sign_write` (function) `progs/asm/sign.s:10972`
+- `sign_note_span` (function) `progs/asm/sign.s:11061`
+- `sign_digest_of` (function) `progs/asm/sign.s:11374`
+- `sign_patch_notes` (function) `progs/asm/sign.s:11834`
+- `sign_append` (function) `progs/asm/sign.s:12154`
+- `sign_file` (function) `progs/asm/sign.s:13433`
+- `sign_selftest` (function) `progs/asm/sign.s:14501`
+- `main` (function) `progs/asm/sign.s:14647`
+
+## progs/asm/w1.s
+- `main` (function) `progs/asm/w1.s:3`
 
 ## progs/doomedit/doomedit.c
 Depends on: `kernel/string.c`, `progs/minios_abi.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
@@ -404,77 +493,6 @@ F_DrawPatchCol
 - `F_BunnyScroll` (function) `progs/doomgeneric/f_finale.c:606` `void F_BunnyScroll (void)` -- F_BunnyScroll
 - `F_ArtScreenDrawer` (function) `progs/doomgeneric/f_finale.c:661` `static void F_ArtScreenDrawer(void)`
 - `F_Drawer` (function) `progs/doomgeneric/f_finale.c:702` `void F_Drawer (void)` -- F_Drawer
-
-## progs/doomgeneric/f_finale.h
-Depends on: `progs/doomgeneric/d_event.h`, `progs/doomgeneric/doomtype.h`
-Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/g_game.c`
-- `F_Ticker` (function) `progs/doomgeneric/f_finale.h:34` `void F_Ticker (void);` -- Called by main loop.
-- `F_Drawer` (function) `progs/doomgeneric/f_finale.h:37` `void F_Drawer (void);` -- Called by main loop.
-- `F_StartFinale` (function) `progs/doomgeneric/f_finale.h:40` `void F_StartFinale (void);`
-
-## progs/doomgeneric/f_wipe.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/f_wipe.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/z_zone.h`
-- `wipe_shittyColMajorXform` (function) `progs/doomgeneric/f_wipe.c:43` `void
-wipe_shittyColMajorXform
-( short*	array,
-  int		width,
-  int		height )`
-- `wipe_initColorXForm` (function) `progs/doomgeneric/f_wipe.c:65` `int
-wipe_initColorXForm
-( int	width,
-  int	height,
-  int	ticks )`
-- `wipe_doColorXForm` (function) `progs/doomgeneric/f_wipe.c:75` `int
-wipe_doColorXForm
-( int	width,
-  int	height,
-  int	ticks )`
-- `wipe_exitColorXForm` (function) `progs/doomgeneric/f_wipe.c:121` `int
-wipe_exitColorXForm
-( int	width,
-  int	height,
-  int	ticks )`
-- `wipe_initMelt` (function) `progs/doomgeneric/f_wipe.c:133` `int
-wipe_initMelt
-( int	width,
-  int	height,
-  int	ticks )`
-- `wipe_doMelt` (function) `progs/doomgeneric/f_wipe.c:164` `int
-wipe_doMelt
-( int	width,
-  int	height,
-  int	ticks )`
-- `wipe_exitMelt` (function) `progs/doomgeneric/f_wipe.c:219` `int
-wipe_exitMelt
-( int	width,
-  int	height,
-  int	ticks )`
-- `wipe_StartScreen` (function) `progs/doomgeneric/f_wipe.c:231` `int
-wipe_StartScreen
-( int	x,
-  int	y,
-  int	width,
-  int	height )`
-- `wipe_EndScreen` (function) `progs/doomgeneric/f_wipe.c:243` `int
-wipe_EndScreen
-( int	x,
-  int	y,
-  int	width,
-  int	height )`
-- `wipe_ScreenWipe` (function) `progs/doomgeneric/f_wipe.c:256` `int
-wipe_ScreenWipe
-( int	wipeno,
-  int	x,
-  int	y,
-  int	width,
-  int	height,
-  int	ticks )`
-
-## progs/doomgeneric/f_wipe.h
-Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/f_wipe.c`
-- `wipe_StartScreen` (function) `progs/doomgeneric/f_wipe.h:39` `int wipe_StartScreen ( int x, int y, int width, int height );`
-- `wipe_EndScreen` (function) `progs/doomgeneric/f_wipe.h:47` `int wipe_EndScreen ( int x, int y, int width, int height );`
-- `wipe_ScreenWipe` (function) `progs/doomgeneric/f_wipe.h:55` `int wipe_ScreenWipe ( int wipeno, int x, int y, int width, int height, int ticks );`
 
 
 Next: [API_p12.md](API_p12.md)

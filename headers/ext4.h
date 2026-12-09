@@ -28,6 +28,8 @@ typedef struct {
     unsigned bs;
     unsigned ino;
     unsigned long file_size;
+    unsigned uid;
+    unsigned gid;
 } ext4_handle_t;
 
 /* List one directory: names (dirs with trailing '/') up to cap.
@@ -44,6 +46,7 @@ int ext4_vfs_write(void *handle, const void *buf, unsigned long pos,
                    unsigned long len);
 int ext4_vfs_close(void *handle);
 int ext4_vfs_fstat(void *handle, unsigned long *size_out);
+int ext4_vfs_owner(void *handle, unsigned *uid, unsigned *gid);
 int ext4_vfs_truncate(void *handle, unsigned long size);
 
 /* First Linux-native partition on the primary IDE master: a real

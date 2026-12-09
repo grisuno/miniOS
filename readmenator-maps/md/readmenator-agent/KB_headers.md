@@ -1,5 +1,5 @@
-# Subsystem: headers (page 1 of 6)
-Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB_headers_p3.md](KB_headers_p3.md), [KB_headers_p4.md](KB_headers_p4.md), [KB_headers_p5.md](KB_headers_p5.md), [KB_headers_p6.md](KB_headers_p6.md)
+# Subsystem: headers (page 1 of 7)
+Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB_headers_p3.md](KB_headers_p3.md), [KB_headers_p4.md](KB_headers_p4.md), [KB_headers_p5.md](KB_headers_p5.md), [KB_headers_p6.md](KB_headers_p6.md), [KB_headers_p7.md](KB_headers_p7.md)
 
 ## headers/abi.h
 - Doc: Docstring: abi.h -- Boot-time ABI manifest gate contract.
@@ -177,6 +177,34 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
   - `SECTORS_PER_BLOCK` (macro, line 9) `#define SECTORS_PER_BLOCK`
 - Imported by: `drivers/block.c`, `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/minifs.c`, `kernel.c`, `kernel/syscalls.c`
 
+## headers/cred.h
+- Doc: Docstring: cred.h -- Unix credentials and their transition rules.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `cred_t` (struct, line 20)
+  - `cred_root` (function, line 44) `void cred_root(cred_t *c);`
+  - `cred_is_root` (function, line 45) `int cred_is_root(const cred_t *c);`
+  - `cred_setuid` (function, line 46) `int cred_setuid(cred_t *c, uint32_t uid);`
+  - `cred_setgid` (function, line 47) `int cred_setgid(cred_t *c, uint32_t gid);`
+  - `cred_setreuid` (function, line 48) `int cred_setreuid(cred_t *c, uint32_t ruid, uint32_t euid);`
+  - `cred_setregid` (function, line 49) `int cred_setregid(cred_t *c, uint32_t rgid, uint32_t egid);`
+  - `cred_setresuid` (function, line 50) `int cred_setresuid(cred_t *c, uint32_t ruid, uint32_t euid, uint32_t suid);`
+  - `cred_setresgid` (function, line 51) `int cred_setresgid(cred_t *c, uint32_t rgid, uint32_t egid, uint32_t sgid);`
+  - `cred_setfsuid` (function, line 52) `uint32_t cred_setfsuid(cred_t *c, uint32_t uid);`
+  - `cred_setfsgid` (function, line 53) `uint32_t cred_setfsgid(cred_t *c, uint32_t gid);`
+  - `cred_setgroups` (function, line 54) `int cred_setgroups(cred_t *c, uint32_t n, const uint32_t *list);`
+  - `cred_in_group` (function, line 55) `int cred_in_group(const cred_t *c, uint32_t gid);`
+  - `cred_apply` (function, line 56) `int cred_apply(cred_t *c, cred_op_t op, uint32_t a, uint32_t b, uint32_t d, uint32_t *old_id);`
+  - `cred_exec` (function, line 58) `void cred_exec(cred_t *c, uint32_t file_uid, uint32_t file_gid, int setuid_bit, int setgid_bit);`
+  - `CRED_H` (macro, line 2) `#define CRED_H`
+  - `CRED_ROOT` (macro, line 14) `#define CRED_ROOT`
+  - `CRED_ID_NONE` (macro, line 15) `#define CRED_ID_NONE`
+  - `CRED_EPERM` (macro, line 16) `#define CRED_EPERM`
+  - `CRED_EINVAL` (macro, line 17) `#define CRED_EINVAL`
+  - `CRED_NGROUPS_MAX` (macro, line 18) `#define CRED_NGROUPS_MAX`
+- Imported by: `headers/sched.h`, `headers/shell.h`, `kernel/cred.c`, `tests/test_cred.c`
+
 ## headers/desktop_icons.h
 - Doc: embedded icon pixel data for desktop shortcuts.
 - Layer: utility
@@ -260,15 +288,16 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
 - Language: h
 - Symbols:
   - `ext4_handle_t` (struct, line 22)
-  - `ext4_list` (function, line 35) `int ext4_list(const char *imgpath, const char *dirpath, char names[][EXT4_NAME_MAX + 1], int *isdir, int cap);`
-  - `ext4_vfs_open` (function, line 40) `int ext4_vfs_open(const char *path, int mode, void **handle);`
-  - `ext4_vfs_read` (function, line 41) `int ext4_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len);`
-  - `ext4_vfs_write` (function, line 43) `int ext4_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len);`
-  - `ext4_vfs_close` (function, line 45) `int ext4_vfs_close(void *handle);`
-  - `ext4_vfs_fstat` (function, line 46) `int ext4_vfs_fstat(void *handle, unsigned long *size_out);`
-  - `ext4_vfs_truncate` (function, line 47) `int ext4_vfs_truncate(void *handle, unsigned long size);`
-  - `first` (function, line 50) `* MBR 0x83 entry first (proven by a superblock read), then a magic * scan over 2048-aligned LBAs for superfloppy...`
-  - `ext4_vfs_ops` (variable, line 55) `extern const vfs_ops_t ext4_vfs_ops;`
+  - `ext4_list` (function, line 37) `int ext4_list(const char *imgpath, const char *dirpath, char names[][EXT4_NAME_MAX + 1], int *isdir, int cap);`
+  - `ext4_vfs_open` (function, line 42) `int ext4_vfs_open(const char *path, int mode, void **handle);`
+  - `ext4_vfs_read` (function, line 43) `int ext4_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len);`
+  - `ext4_vfs_write` (function, line 45) `int ext4_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len);`
+  - `ext4_vfs_close` (function, line 47) `int ext4_vfs_close(void *handle);`
+  - `ext4_vfs_fstat` (function, line 48) `int ext4_vfs_fstat(void *handle, unsigned long *size_out);`
+  - `ext4_vfs_owner` (function, line 49) `int ext4_vfs_owner(void *handle, unsigned *uid, unsigned *gid);`
+  - `ext4_vfs_truncate` (function, line 50) `int ext4_vfs_truncate(void *handle, unsigned long size);`
+  - `first` (function, line 53) `* MBR 0x83 entry first (proven by a superblock read), then a magic * scan over 2048-aligned LBAs for superfloppy...`
+  - `ext4_vfs_ops` (variable, line 58) `extern const vfs_ops_t ext4_vfs_ops;`
   - `EXT4_H` (macro, line 2) `#define EXT4_H`
   - `EXT4_NAME_MAX` (macro, line 16) `#define EXT4_NAME_MAX`
   - `EXT4_MAX_DEPTH` (macro, line 17) `#define EXT4_MAX_DEPTH`

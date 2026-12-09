@@ -84,6 +84,8 @@ fi
 
 SOURCES="kernel.c headers/arch/x86/boot/bootdefs.h net/net.c net/tls.c net/tls_x509.c net/rtl8139.c drivers/virtio_net.c drivers/pcspk.c drivers/rtc.c fs/zip.c fs/ramdisk.c fs/vfs.c fs/kfile.c kernel/redirect.c kernel/syscalls.c kernel/mm/paging.c kernel/shell.c kernel/editor.c vma.c headers/pipe.h headers/panic.h kernel/clip.c kernel/mm/cow.c arch/x86/ctx_sw.S drivers/virtio_blk.c drivers/nvme.c drivers/ahci.c drivers/block.c headers/drivers/pci.h boot/uefi_stub.c"
 SOURCES="$SOURCES smp.c kernel/sched.c fs/minifs.c kernel/console.c headers/rtc.h headers/sanitize.h"
+SOURCES="$SOURCES kernel/tty.c tests/test_tty.c"
+SOURCES="$SOURCES headers/ksignal.h kernel/signal.c tests/test_signal.c kernel/cred.c kernel/perm.c"
 # Every file a MUTATIONS entry touches MUST be listed here: restore_sources
 # backs these up before the run and restores after each mutant. A file
 # missing here keeps its mutation (the fpu-no-save residue disabled
@@ -158,6 +160,20 @@ for f in $SOURCES; do
 done
 
 MUTATIONS="
+signal-block-kill-stop | s/return set \& ~(signal_bit(LINUX_SIGKILL) | signal_bit(LINUX_SIGSTOP));/return set;/ | headers/ksignal.h
+signal-next-pending-ignores-block | s/uint64_t d = pending \& ~signal_set_normalize(blocked);/uint64_t d = pending \& blocked;/ | headers/ksignal.h
+signal-handler-mask-noder | s/if (!(sa_flags \& LINUX_SA_NODEFER)) m |= signal_bit(sig);/if (0) m |= signal_bit(sig);/ | headers/ksignal.h
+signal-rflags-if-dropped | s/return (saved \& KSIGNAL_RFLAGS_KEEP) | KSIGNAL_RFLAGS_FORCE;/return (saved \& KSIGNAL_RFLAGS_KEEP);/ | headers/ksignal.h
+signal-chld-not-ignored | s/        return SIGDEF_IGNORE;/        return SIGDEF_TERM;/ | headers/ksignal.h
+signal-frame-rsp-not-set | s/    cur->kstack = base;/    cur->kstack = cur->kstack;/ | kernel/signal.c
+signal-kill-not-queued | s/            st->pending |= signal_bit(sig);/            st->pending = 0;/ | kernel/signal.c
+signal-fpstate-offset | s/#define KSIGNAL_FPSTATE_OFF      (KSIGNAL_INFO_OFF + KSIGNAL_SIGINFO_BYTES)/#define KSIGNAL_FPSTATE_OFF      (KSIGNAL_INFO_OFF + KSIGNAL_SIGINFO_BYTES - 8)/ | headers/ksignal.h
+signal-frame-bytes | s/#define KSIGNAL_FRAME_BYTES      952/#define KSIGNAL_FRAME_BYTES      944/ | headers/ksignal.h
+tty-isig-ignored | s/    if (t->lflag \& TTY_ISIG) {/    if (0) {/ | kernel/tty.c
+tty-isig-no-signal | s/            if (t->sig_pgrp) t->sig_pgrp(t->fg_pgrp, sig);/            if (0) t->sig_pgrp(t->fg_pgrp, sig);/ | kernel/tty.c
+tty-isig-suspend-as-int | s/else if (t->cc\[TTY_VSUSP\] \&\& c == t->cc\[TTY_VSUSP\]) sig = TTY_SIGTSTP;/else if (t->cc[TTY_VSUSP] \&\& c == t->cc[TTY_VSUSP]) sig = TTY_SIGINT;/ | kernel/tty.c
+cred-exec-setid-ignored | s/    if (setuid_bit) {/    if (0) {/ | kernel/cred.c
+cred-setgroups-any-user | s/    if (!cred_is_root(c)) return CRED_EPERM;/    if (0) return CRED_EPERM;/ | kernel/cred.c
 pd-drop-page-size | s/#define PT_FLAGS_PRESENT_RW_PS    0x083/#define PT_FLAGS_PRESENT_RW_PS    0x003/ | headers/arch/x86/boot/bootdefs.h
 gdt64-code-to-data | s/#define GDT64_DESC_CODE           0x00209A0000000000/#define GDT64_DESC_CODE           0x0000920000000000/ | headers/arch/x86/boot/bootdefs.h
 kernel-buffer-seg | s/#define BOOT_KERNEL_BUF_SEG       0x1000/#define BOOT_KERNEL_BUF_SEG       0x1001/ | headers/arch/x86/boot/bootdefs.h
@@ -420,7 +436,7 @@ lxsel-result-unmapped | s/            ready = select_poll_result(rout, rset, wou
 lxsel-writeback-dropped | s/    if (tp \&\& !pselect \&\& timeout_ms > 0) {/    if (0) {/ | kernel/syscalls.c
 lxabi-stat-file-mode-offset | s/((unsigned int \*)(unsigned long)st)\[6\] = 0100666;/((unsigned int *)(unsigned long)st)[5] = 0100666;/ | kernel/syscalls.c
 lxabi-stat-dir-mode-offset | s/((unsigned int \*)(unsigned long)st)\[6\] = 0040755;/((unsigned int *)(unsigned long)st)[5] = 0040755;/ | kernel/syscalls.c
-lxabi-uid-nonzero | s/return LINUX_UID_GID_ROOT;/return 1;/ | kernel/syscalls.c
+lxabi-uid-nonzero | s/return (long)procs\[current_pid\]\.cred\.uid;/return 1;/ | kernel/syscalls.c
 lxabi-getdents-no-resume | s/        f->dir_off++;/        (void)0;/ | kernel/syscalls.c
 lxabi-getdents-enotdir-lost | s/    if (!f->is_dir) {/    if (0) {/ | kernel/syscalls.c
 lxabi-rmdir-notempty-lost | s/    return r >= 0 ? 0 : -39;               \/\* only empty-dir refusals here \*\//    return 0;/ | kernel/syscalls.c
@@ -462,8 +478,8 @@ minifs-fsck-counters-unchecked | s/^        self.check_counters()$/        pass/
 lxnet-ip-recverr-refused | s/        case LNX_IP_RECVERR:/        case 0x7fe:/ | net/net.c
 lxabi-group-exit-code-lost | s/            lead->exit_code = code;/            lead->exit_code = 0;/ | kernel/sched.c
 lxabi-sigterm-not-fatal | s/14, 15, 24, 25,/14, 24, 25,/ | kernel/syscalls_proc.c
-lxabi-relative-sleep-skipped | s/    else linux_sleep_until(ktime_us, ktime_us() + (unsigned long)us);/    else (void)us;/ | kernel/syscalls.c
-lxabi-abstime-ignored | s/    if (a2 \& LINUX_TIMER_ABSTIME) linux_sleep_until(now, (unsigned long)us);/    if (a2 \& LINUX_TIMER_ABSTIME) (void)now;/ | kernel/syscalls.c
+lxabi-relative-sleep-skipped | s/    } else if (linux_sleep_until(ktime_us, ktime_us() + (unsigned long)us)) {/    } else if (0) {/ | kernel/syscalls.c
+lxabi-abstime-ignored | s/        if (linux_sleep_until(now, (unsigned long)us)) return -4;/        if (0) return -4;/ | kernel/syscalls.c
 lxabi-timespec-unchecked | s/    if (sec < 0 || nsec < 0 || nsec >= LINUX_NS_PER_S) return -22;/    if (sec < 0) return -22;/ | kernel/syscalls.c
 lxabi-getres-coarse | s/            ((long \*)a2)\[1\] = LINUX_NS_PER_US;/            ((long *)a2)[1] = LINUX_NS_PER_S;/ | kernel/syscalls.c
 lxabi-rlimit-stack-unlimited | s/    if (res == LINUX_RLIMIT_STACK) v = MINIOS_USER_STACK_SIZE;/    if (res == LINUX_RLIMIT_STACK) v = LINUX_RLIM_INFINITY;/ | kernel/syscalls.c
@@ -746,6 +762,15 @@ for (( i = START; i < ${#NAMES[@]}; i++ )); do
             ;;
         kernel/rcu.c)
             make -C "$HERE" test-rcu > "$BACKUP/suite.log" 2>&1
+            ;;
+        headers/ksignal.h)
+            make -C "$HERE" test-signal > "$BACKUP/suite.log" 2>&1
+            ;;
+        kernel/tty.c)
+            make -C "$HERE" test-tty > "$BACKUP/suite.log" 2>&1
+            ;;
+        kernel/signal.c)
+            MATCH="signal handler" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1
             ;;
         headers/sanitize.h)
             make -C "$HERE" test-sanitize > "$BACKUP/suite.log" 2>&1

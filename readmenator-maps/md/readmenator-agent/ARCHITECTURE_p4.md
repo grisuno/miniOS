@@ -30,14 +30,17 @@ Previous: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)
 - `headers/acpi.h` -> stddef.h, stdint.h
 - `headers/arena.h` -> stddef.h
 - `headers/batch.h` -> stdint.h
+- `headers/cred.h` -> stdint.h
 - `headers/desktop_icons.h` -> stdint.h
 - `headers/desktop_shortcuts.h` -> stdint.h
 - `headers/drivers/mouse.h` -> kernel.h
 - `headers/futex.h` -> stdint.h
 - `headers/kernel/console_in.h` -> kernel.h
 - `headers/kernel/vga_cursor.h` -> kernel.h
+- `headers/ksignal.h` -> stdint.h
 - `headers/leakcheck.h` -> stddef.h, stdio.h, stdlib.h
 - `headers/percpu_rq.h` -> stdint.h
+- `headers/perm.h` -> stdint.h
 - `headers/rcu.h` -> stdint.h
 - `headers/sched.h` -> stdint.h
 - `headers/sync.h` -> stdint.h
@@ -69,6 +72,7 @@ Previous: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)
 - `kernel/scrollback.c` -> kernel.h
 - `kernel/serial.c` -> kernel.h
 - `kernel/shell.c` -> kernel.h, xxhash.h
+- `kernel/signal.c` -> kernel.h
 - `kernel/spawn.c` -> kernel.h
 - `kernel/string.c` -> kernel.h
 - `kernel/symtab.c` -> kernel.h
@@ -82,7 +86,7 @@ Previous: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)
 - `mcp/mcp_dbg_driver.py` -> json, os, select, subprocess, sys, tempfile
 - `mcp/mcp_dogfood.py` -> json, os, select, subprocess, sys, tempfile
 - `mcp/minios_addons.py` -> json, os, re, shutil, subprocess, tempfile
-- `mcp/minios_mcp.py` -> atexit, json, os, signal, subprocess, sys, tempfile, threading, tty
+- `mcp/minios_mcp.py` -> atexit, json, os, subprocess, sys, tempfile, threading, tty
 - `mcp/test_minios_mcp.py` -> importlib.util, json, os, select, shutil, subprocess, sys, tempfile, unittest
 - `net/net.c` -> kernel.h
 - `net/rtl8139.c` -> kernel.h
@@ -194,7 +198,9 @@ Previous: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)
 - `progs/src/fptest.c` -> stdio.h
 - `progs/src/freedom.c` -> stdio.h, sys/socket.h, unistd.h
 - `progs/src/freedom_wl.c` -> stdint.h, stdio.h, sys/socket.h, unistd.h
-- `progs/src/lxabi.c` -> dirent.h, errno.h, fcntl.h, poll.h, pthread.h, signal.h, stdint.h, stdio.h, stdlib.h, sys/eventfd.h, sys/ioctl.h, sys/resource.h, sys/stat.h, sys/syscall.h, sys/sysinfo.h, sys/uio.h, sys/wait.h, unistd.h
+- `progs/src/getty.c` -> stdint.h
+- `progs/src/login.c` -> stdint.h
+- `progs/src/lxabi.c` -> dirent.h, errno.h, fcntl.h, poll.h, pthread.h, stdint.h, stdio.h, stdlib.h, sys/eventfd.h, sys/ioctl.h, sys/resource.h, sys/stat.h, sys/syscall.h, sys/sysinfo.h, sys/uio.h, sys/wait.h, unistd.h
 - `progs/src/lxnet.c` -> arpa/inet.h, errno.h, fcntl.h, netdb.h, netinet/in.h, netinet/tcp.h, poll.h, stdio.h, stdlib.h, sys/ioctl.h, sys/socket.h, sys/uio.h, unistd.h
 - `progs/src/lxproc.c` -> errno.h, stdint.h, stdio.h, sys/wait.h, unistd.h
 - `progs/src/lxsecc.c` -> errno.h, linux/audit.h, linux/filter.h, linux/seccomp.h, stddef.h, stdio.h, stdlib.h, sys/mman.h, sys/prctl.h, sys/syscall.h, sys/wait.h, unistd.h
@@ -203,6 +209,7 @@ Previous: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)
 - `progs/src/opl3.c` -> stdint.h, stdio.h
 - `progs/src/pip.c` -> errno.h, stdint.h, stdio.h, stdlib.h, unistd.h
 - `progs/src/sbtone.c` -> math.h, stdio.h
+- `progs/src/sh.c` -> stdint.h
 - `progs/src/shell.py` -> os, sys
 - `progs/src/test.py` -> sys
 - `progs/src/test_py.py` -> asyncio, os, select, socket, sys
@@ -222,6 +229,7 @@ Previous: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)
 - `tests/test_batch.c` -> stdio.h
 - `tests/test_blur.c` -> stdio.h
 - `tests/test_chrome.c` -> stdio.h
+- `tests/test_cred.c` -> stdio.h
 - `tests/test_dock.c` -> stdio.h
 - `tests/test_doom_pwad.py` -> os, struct, sys, unittest
 - `tests/test_driver.c` -> assert.h, stdio.h
@@ -250,6 +258,7 @@ Previous: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)
 - `tests/test_pci.c` -> stdio.h
 - `tests/test_pcm.c` -> stdio.h, stdlib.h
 - `tests/test_percpu_rq.c` -> stdio.h
+- `tests/test_perm.c` -> stdio.h
 - `tests/test_pipe.c` -> stdio.h
 - `tests/test_ps2_keymap.c` -> stdio.h, xkbcommon/xkbcommon-keysyms.h
 - `tests/test_randmix.c` -> stdio.h
@@ -259,9 +268,11 @@ Previous: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)
 - `tests/test_seccomp_bpf.c` -> stddef.h, stdio.h
 - `tests/test_select_map.c` -> stdio.h
 - `tests/test_sign.c` -> stdio.h
+- `tests/test_signal.c` -> stddef.h, stdio.h
 - `tests/test_sync.c` -> stdio.h
 - `tests/test_theme.c` -> stdio.h
 - `tests/test_tick.c` -> stdio.h
+- `tests/test_tty.c` -> stdio.h
 - `tests/test_usbblk.c` -> stdio.h
 - `tests/test_usbhid.c` -> stdio.h
 - `tests/test_vedit_build.c` -> stdio.h
@@ -280,6 +291,7 @@ Previous: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)
 - `tools/check_fork_stubs.py` -> re, sys
 - `tools/check_kb_sync.py` -> argparse, os, subprocess, sys
 - `tools/check_mutant_anchors.py` -> pathlib, subprocess, sys, tempfile
+- `tools/check_provenance.py` -> glob, json, sys
 - `tools/check_spin_discipline.py` -> os, re, sys
 - `tools/check_surprising.py` -> argparse, collections, json, os, sys
 - `tools/check_syscall_sanitize.py` -> re, sys
