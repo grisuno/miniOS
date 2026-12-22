@@ -286,6 +286,27 @@ def file_mode(data):
     them, they are never execve targets."""
     return 0o755 if data[:4] == b"\x7fELF" else 0o644
 
+SPARSE_CHUNK = 65536
+
+
+def write_sparse(output, image):
+    """Write image to output, leaving all-zero chunks as holes in the file.
+
+    The result is byte-identical to a plain write; on a filesystem with
+    sparse-file support the empty tail of the volume takes no disk space.
+    """
+    view = memoryview(image)
+    zero = bytes(SPARSE_CHUNK)
+    with open(output, 'wb') as f:
+        for off in range(0, len(view), SPARSE_CHUNK):
+            chunk = view[off:off + SPARSE_CHUNK]
+            if chunk == zero[:len(chunk)]:
+                f.seek(len(chunk), os.SEEK_CUR)
+            else:
+                f.write(chunk)
+        f.truncate(len(view))
+
+
 def main():
     if len(sys.argv) < 3:
         print("Usage: mkfs.minifs.py <output> <total_blocks> [files...]")
@@ -342,8 +363,7 @@ def main():
                 pack_tree(ino, path, name)
 
     image = fs.serialize()
-    with open(output, 'wb') as f:
-        f.write(image)
+    write_sparse(output, image)
 
     print(f"mkfs.minifs: {output} ({total_blocks} blocks, {total_blocks * 4} KB)")
 

@@ -185,3 +185,23 @@ a count calibrated against the PIT (`lapic_cal_10ms`, 625,000 ticks per
 10 ms by default), so scheduling no longer depends on the BSP broadcast
 alone (`smp.c:156-209`).
 
+
+### Boot without a PS/2 mouse (`drivers/mouse.c`)
+
+`mouse_hw_init` issues a reset and a dozen further reads, each bounded by a
+100 ms deadline. With no aux device attached (QEMU without a mouse, many
+laptops with only a touchpad on another bus) none of them is answered, so the
+handshake cost 13 full timeouts: the `sched` phase of `bootlog` read 1333 ms
+and the prompt appeared after 3.04 s. A silent reset does not mean a dead
+mouse: QEMU's PS/2 mouse stays quiet through the whole handshake yet streams
+packets once the later commands arrive (an early return left the pointer dead in
+`tools/test_gui_freedom.py`). The handshake therefore always sends every command
+and only shortens the wait for each reply to 2 ms once the reset went
+unanswered (`MOUSE_SILENT_REPLY_BUDGET_MS`). The `sched` phase drops to
+~130-160 ms and the prompt to ~1.85 s; the remaining second is the desktop melt
+intro in `vga_fb_init` (`fx` toggles it). The BDD scenario "boot does not wait
+on an absent PS/2 mouse" holds the `sched` mark under 1000 ms, the mutant
+`mouse-silent-handshake-waits-full` is killed by it, and the pointer-follows
+phase of `test_gui_freedom.py` guards the other direction.
+`bootlog` also marks `minifs-mounted`, `fb-init` and `sb16` now, so the next
+slow phase shows up by name.

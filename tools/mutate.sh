@@ -215,6 +215,7 @@ rx-frame-truncated | s/    for (k = 0; k < n; k++) {/    for (k = 0; k < n - 128
 
 nk-frame-not-composited | s/        vga_fb_blit_nk_window();/        if (0) vga_fb_blit_nk_window();/ | kernel/syscalls.c
 nk-origin-not-reported | s/            vga_fb_gfx_origin(\&o\\[0\\], \&o\\[1\\]);/            o[0] = 0; o[1] = 0;/ | kernel/syscalls.c
+mouse-silent-handshake-waits-full | s/MOUSE_SILENT_REPLY_BUDGET_MS;/MOUSE_REPLY_BUDGET_MS;/ | drivers/mouse.c
 nk-mouse-bounds-unchecked | s/    SANITIZE_RANGE(a1, 4 \\* sizeof(int));/    (void)a1;/ | kernel/syscalls.c
 nk-backbuf-not-mapped | s/        buf = mm_page_aligned_alloc(NK_W \\* NK_H, \\&phys);/        buf = 0;/ | kernel/mm/paging.c
 

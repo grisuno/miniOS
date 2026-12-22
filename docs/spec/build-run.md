@@ -74,6 +74,29 @@ default, so `make run` runs TCG; `make run-kvm` passes `-accel kvm` instead
 splits the value). The USB targets attach their own drives (see
 `docs/spec/usb.md`).
 
+### Sparse images
+
+`minifs.bin` (`tools/mkfs.minifs.py`, `write_sparse`) and `os.img` are written
+sparse: all-zero 64 KB chunks of the volume are holes, never data. Content is
+byte-identical to a dense write, so the apparent size and every LBA are
+unchanged while the allocated size drops (os.img 930 MB -> 574 MB on disk).
+`os.img` is created with `truncate` and filled with `dd conv=notrunc,sparse`.
+Copy it with `cp --sparse=always` or `rsync -S`; flashing a device with `dd`
+still writes every sector, as it must.
+
+### Stripped image copies
+
+The static glibc ports (CPython, Pokemon, freedom-gui) are built with their
+full symbol tables, which dominate their size (`python3` 44 MB, 11 MB
+stripped, and it ships twice as `python3` and `python3.elf`). The Makefile
+installs them through `stripped_copy` (`strip --strip-unneeded`); `make
+STRIP_BINS=0` keeps the symbols for a debugging session. Stripping runs
+before `tools/sign_elf.py`, because strip drops the non-allocated signature
+note. Together with the sparse images, `os.img` went from 930 MB to ~510 MB on
+disk (537 MB with freedom-gui shipped). freedom-gui keeps shipping its prebuilt
+binary while the FreeDom checkout is not on the `gui/platform.h` seam: the
+Makefile only refuses to rebuild it (`FREEDOM_GUI_SEAM`), never to ship it.
+
 ### Choosing KVM vs TCG
 
 The default `make run` uses **no acceleration (TCG)**. Use `make run-kvm` for

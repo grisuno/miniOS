@@ -1411,6 +1411,81 @@ expect "cannot open missing.txt"
 expect "exit code: 1"
 expect "usage: cp <src> <dst>"
 
+scenario "boot does not wait on an absent PS/2 mouse" "bootlog
+poweroff"
+expect "+ *[0-9]\{1,3\}ms sched"
+expect "ms minifs-mounted"
+expect "ms fb-init"
+
+scenario "wc counts lines words and bytes like the host" "wc src/cp.c
+wc -l src/cp.c src/wc.c
+wc nope
+cat src/cp.c | wc -l
+cat src/cp.c | grep -c int
+cat src/cp.c | head -n 1
+cat src/cp.c | tail -n 1
+poweroff"
+expect "42 113 956 src/cp.c"
+expect "42 src/cp.c"
+expect "total"
+expect "wc: cannot open nope"
+expect "^43 $"
+expect "^11$"
+expect "^int printf();"
+
+scenario "head and tail select lines from either end" "head -n 2 src/cp.c
+tail -n 2 src/cp.c
+head -n x src/cp.c
+tail -n 1 missing.txt
+poweroff"
+expect "^void \*fopen();"
+expect "^int printf();"
+expect "^    return 0;"
+expect "head: bad line count x"
+expect "tail: cannot open missing.txt"
+
+scenario "grep finds fixed strings with options and exit codes" "grep -n usage src/cp.c
+grep -c i src/cp.c src/head.c
+grep -i USAGE src/cp.c
+grep zzzzzz src/cp.c
+grep -v -c int src/cp.c
+grep
+poweroff"
+expect "12:        printf(\"usage: cp"
+expect "src/cp.c:25"
+expect "src/head.c:51"
+expect "exit code: 1"
+expect "usage: grep"
+
+scenario "sort orders lines bytewise with reverse numeric and unique options" "grep int src/cp.c | sort | head -n 1
+grep int src/cp.c | sort -r | head -n 1
+sort -u src/cp.c | wc -l
+sort -z src/cp.c
+sort missing.txt
+poweroff"
+expect "^            printf"
+expect "^int printf();"
+expect "^34 $"
+expect "sort: unknown option -z"
+expect "sort: cannot open missing.txt"
+
+scenario "uniq collapses adjacent duplicates with count and duplicate-only modes" "sort src/cp.c | uniq -d | grep -c }
+sort src/cp.c | uniq -c | head -n 2
+uniq -q src/cp.c
+uniq missing.txt
+poweroff"
+expect "^1$"
+expect "^      2 $"
+expect "^      1             fclose(in);"
+expect "uniq: unknown option -q"
+expect "uniq: cannot open missing.txt"
+
+scenario "tee copies input to the screen and to files" "head -n 2 src/cp.c | tee out1.txt
+wc -l out1.txt
+poweroff"
+expect "^2 out1.txt$"
+expect "^void \\*fopen();"
+
 scenario "bin path entries are skipped for unknown commands" "nosuchcmd
 poweroff"
 expect "command not found: nosuchcmd"

@@ -1,6 +1,8 @@
 #ifndef SPINLOCK_H
 #define SPINLOCK_H
 
+#include "arch/x86/cpu_ops.h"
+
 /* spinlock.h -- Lightweight spinlock for MiniOS kernel.
  *
  * A spinlock is the simplest mutual exclusion primitive for a uniprocessor
@@ -57,7 +59,7 @@ static inline irqflags_t spin_save_irq(void) { return 0; }
 static inline void spin_restore_irq(irqflags_t flags) { (void)flags; }
 static inline void spin_lock(spinlock_t *lock) {
     while (__sync_lock_test_and_set(&lock->locked, 1)) {
-        __asm__ volatile("pause" ::: "memory");
+        arch_cpu_relax();
     }
     __sync_synchronize();
 }
@@ -68,7 +70,7 @@ static inline void spin_unlock(spinlock_t *lock) {
 static inline void spin_lock_irqsave(spinlock_t *lock, irqflags_t *flags) {
     (void)flags;
     while (__sync_lock_test_and_set(&lock->locked, 1)) {
-        __asm__ volatile("pause" ::: "memory");
+        arch_cpu_relax();
     }
     __sync_synchronize();
 }
@@ -90,14 +92,12 @@ static inline int spin_trylock(spinlock_t *lock) {
 
 /* Read RFLAGS and disable interrupts. */
 static inline irqflags_t spin_save_irq(void) {
-    irqflags_t flags;
-    __asm__ volatile("pushfq; pop %0; cli" : "=r"(flags));
-    return flags;
+    return (irqflags_t)arch_irq_save();
 }
 
 /* Restore RFLAGS (including IF) from a saved value. */
 static inline void spin_restore_irq(irqflags_t flags) {
-    __asm__ volatile("push %0; popfq" : : "r"(flags) : "memory");
+    arch_irq_restore((unsigned long)flags);
 }
 
 /* Acquire the lock and disable interrupts.
@@ -105,9 +105,9 @@ static inline void spin_restore_irq(irqflags_t flags) {
  * The memory clobber ensures the compiler does not reorder across the lock.
  * Use this from ISR context or when a single-level lock is sufficient. */
 static inline void spin_lock(spinlock_t *lock) {
-    __asm__ volatile("cli");
+    arch_irq_disable();
     while (__sync_lock_test_and_set(&lock->locked, 1)) {
-        __asm__ volatile("pause" ::: "memory");
+        arch_cpu_relax();
     }
     __sync_synchronize();
 }
@@ -118,7 +118,7 @@ static inline void spin_lock(spinlock_t *lock) {
 static inline void spin_unlock(spinlock_t *lock) {
     __sync_synchronize();
     __sync_lock_release(&lock->locked);
-    __asm__ volatile("sti");
+    arch_irq_enable();
 }
 
 /* Release the lock WITHOUT touching interrupts (IF stays as-is).
@@ -139,7 +139,7 @@ static inline void spin_unlock_keep_irq(spinlock_t *lock) {
 static inline void spin_lock_irqsave(spinlock_t *lock, irqflags_t *flags) {
     *flags = spin_save_irq();
     while (__sync_lock_test_and_set(&lock->locked, 1)) {
-        __asm__ volatile("pause" ::: "memory");
+        arch_cpu_relax();
     }
     __sync_synchronize();
 }

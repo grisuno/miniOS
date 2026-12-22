@@ -70,6 +70,8 @@ struct pf_display {
     ps2_state  kbd;
     uint8_t    held[PS2_CODE_LIMIT];       /* key currently down */
     uint8_t    repeat_ok[PS2_CODE_LIMIT];  /* handler asked to repeat it */
+    pf_key     down[PS2_CODE_LIMIT];       /* the press of each held key, replayed on its release */
+    unsigned   mods;                       /* KE_MOD_* as of the last key event */
     int        origin[2];                  /* content origin from GFX_PRESENT */
     int        ptr_inside;
     int        ptr_x, ptr_y;
@@ -159,6 +161,10 @@ void pf_display_close(pf_display *d) {
     free(d);
 }
 
+unsigned pf_display_mods(const pf_display *d) {
+    return d != NULL ? d->mods : 0;
+}
+
 void pf_display_flush(pf_display *d) {
     (void)d;
 }
@@ -182,9 +188,13 @@ static int deliver_pending(pf_display *d) {
 
 static void key_event(pf_display *d, const ps2_key *k, int kind) {
     if (k->code >= PS2_CODE_LIMIT) return;
+    d->mods = k->mods;
     if (kind == PS2_EV_RELEASE) {
+        int was_held = d->held[k->code];
         d->held[k->code] = 0;
         d->repeat_ok[k->code] = 0;
+        pf_window *top = d->top;
+        if (was_held && top != NULL && top->h.key_up != NULL) top->h.key_up(top->ud, &d->down[k->code]);
         return;
     }
     pf_window *w = d->top;
@@ -204,6 +214,9 @@ static void key_event(pf_display *d, const ps2_key *k, int kind) {
     pk.text_len = k->text_len;
     pk.mods = k->mods;
     pk.repeat = repeat;
+    pk.code = k->code;
+    d->down[k->code] = pk;
+    d->down[k->code].repeat = 0;
     d->repeat_ok[k->code] = (uint8_t)(w->h.key(w->ud, &pk) != 0);
 }
 
@@ -259,7 +272,7 @@ static int pump_mouse(pf_display *d) {
     int wheel = m[FREEDOM_GUI_MOUSE_WHEEL];
     if (wheel != 0 && inside && d->top == w) {
         /* kernel stores one up tick as -1 (PS/2 Intelli bytes, HID mirrored) */
-        if (w->h.pointer_axis) w->h.pointer_axis(w->ud, (double)wheel);
+        if (w->h.pointer_axis) w->h.pointer_axis(w->ud, (double)wheel, 0);
         handled = 1;
     }
     return handled;
@@ -369,6 +382,11 @@ cairo_surface_t *pf_window_surface(pf_window *w, int width, int height) {
     }
     w->cairo = s;
     return s;
+}
+
+int pf_window_busy(const pf_window *w) {
+    (void)w;
+    return 0;
 }
 
 void pf_window_present(pf_window *w) {

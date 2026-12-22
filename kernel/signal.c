@@ -299,7 +299,7 @@ static int signal_build_frame(syscall_frame_t *f, int sig, uint64_t handler,
     fr->uc.uc_sigmask = oldmask;
     fr->info.si_signo = sig;
     fr->info.si_code = LINUX_SI_USER;
-    __asm__ volatile("fxsave (%0)" :: "r"(fr->fpstate) : "memory");
+    arch_fpu_save(fr->fpstate);
     mc->fpregs = (uint64_t)(unsigned long)fr->fpstate;
     /* The handler is entered on the frame itself: pretcode is its return
      * address, so the syscall exit must restore this rsp, not the
@@ -496,7 +496,7 @@ long sys_linux_sigreturn(long a1, long a2, long a3, long a4, long a5, long a6) {
             signal_terminate_self(LINUX_SIGSEGV);
             return 0;
         }
-        __asm__ volatile("fxrstor (%0)" :: "r"(fr->fpstate) : "memory");
+        arch_fpu_restore(fr->fpstate);
     }
     return (long)g[SIGREG_RAX];
 }

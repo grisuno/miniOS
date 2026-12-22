@@ -97,13 +97,12 @@ void kfree(void *ptr) {
     p = (unsigned long)ptr;
     if (p < (unsigned long)HEAP_BASE ||
         p >= (unsigned long)HEAP_BASE + (unsigned long)HEAP_SIZE) {
-        unsigned long rsp_now;
-        __asm__ volatile("mov %%rsp, %0" : "=r"(rsp_now));
+        unsigned long rsp_now = arch_stack_pointer();
         panic_screen(13, p,
                 (unsigned long)__builtin_return_address(0),
                 rsp_now,
                 (unsigned long)__builtin_frame_address(0), 1);
-        for (;;) __asm__ volatile("hlt");
+        for (;;) arch_halt();
     }
     dlmalloc_free(ptr);
 }

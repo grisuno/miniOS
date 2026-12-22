@@ -114,3 +114,13 @@ first, failing test, implementation, mutants, validation gate.
 - Binary-compatible Linux kernel internals: only the user-visible ABI is
   emulated.
 - Any security policy that lives outside the process it constrains.
+
+## No telemetry
+
+MiniOS reports to nobody. No kernel path and no shipped program opens a
+connection on its own: every network action is a command the user typed
+(`freedom <url>`, `mip install`, `tlsget`). `tools/check_no_telemetry.py`
+enforces it in `make lint`: the first-party runtime sources may not contain
+a URL literal outside a short placeholder allowlist, nor telemetry
+vocabulary. A new host is a reviewed change to `Config.allowed_hosts`, with
+the reason recorded next to it.

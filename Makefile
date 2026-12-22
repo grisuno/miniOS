@@ -195,7 +195,7 @@ PROGS     = $(OBJ_DIR)/minigcc.o \
             $(OBJ_DIR)/ld.o $(OBJ_DIR)/cvm.o \
             $(OBJ_DIR)/stb.o $(OBJ_DIR)/xxhash.o $(OBJ_DIR)/dlmalloc.o \
             $(OBJ_DIR)/hello.o $(OBJ_DIR)/ftest.o \
-            $(BIN_DIR)/cp $(BIN_DIR)/mtop \
+            $(BIN_DIR)/cp $(BIN_DIR)/mtop $(CMDPATH_BINS) $(CMDPATH_SRCS) \
             $(SRC_DIR)/build.py $(SRC_DIR)/shell.py $(SRC_DIR)/test.py \
             $(SRC_DIR)/test_py.py \
             $(SRC_DIR)/test.lua $(SRC_DIR)/test.lisp $(SRC_DIR)/test_all.sh \
@@ -640,6 +640,21 @@ $(ASM_DIR)/cp.s: $(SRC_DIR)/cp.c $(MINIGCC_BIN)
 $(BIN_DIR)/cp: $(ASM_DIR)/cp.s $(LD_TOOL)
 	$(LD_TOOL) -f elf -o $@ $<
 
+# ── Command path text utilities (bin/<cmd>, compiled by the toolchain) ──
+# wc, head, tail and grep: one C source each in progs/src, compiled through
+# miniGCC and linked by ld exactly like bin/cp, shipped as bin/<cmd> with the
+# source beside them at src/<cmd>.c.
+CMDPATH_UTILS = wc head tail grep sort uniq tee
+CMDPATH_BINS  = $(addprefix $(BIN_DIR)/,$(CMDPATH_UTILS))
+CMDPATH_SRCS  = $(addprefix $(SRC_DIR)/,$(addsuffix .c,$(CMDPATH_UTILS)))
+CMDPATH_ASMS  = $(addprefix $(ASM_DIR)/,$(addsuffix .s,$(CMDPATH_UTILS)))
+
+$(ASM_DIR)/%.s: $(SRC_DIR)/%.c $(MINIGCC_BIN)
+	$(MINIGCC_BIN) $< > $@.tmp && mv $@.tmp $@
+
+$(CMDPATH_BINS): $(BIN_DIR)/%: $(ASM_DIR)/%.s $(LD_TOOL)
+	$(LD_TOOL) -f elf -o $@ $<
+
 # ── lzss / unlzss: one source, two command-path binaries.  The same asm is
 # linked under both names; the program selects its mode from argv[0] (-d
 # forces decode).  See progs/src/lzss.c and the CLAUDE.md spec.
@@ -1051,9 +1066,18 @@ POKEMON_DIR ?= $(POKEMON_PORT_DIR)/game
 POKEMON_AVAILABLE := $(if $(wildcard $(POKEMON_DIR)/runtime/include/gbrt.h),1,0)
 
 ifeq ($(POKEMON_AVAILABLE),1)
+# Static glibc ports keep their full symbol table when built. The image copy
+# drops what execution never reads (CPython 44 MB -> 11 MB); `make
+# STRIP_BINS=0` keeps the symbols for a debugging session.
+STRIP       ?= strip
+STRIP_FLAGS ?= --strip-unneeded
+STRIP_BINS  ?= 1
+# stripped_copy <src> <dst>: install an image copy, stripped unless STRIP_BINS=0.
+stripped_copy = $(if $(filter 1,$(STRIP_BINS)),$(STRIP) $(STRIP_FLAGS) -o $(2) $(1),cp $(1) $(2))
+
 $(BIN_DIR)/pokemon.elf: $(POKEMON_PORT_DIR)/platform_minios.c $(POKEMON_PORT_DIR)/Makefile.minios $(PROGS_DIR)/minios_abi.h
 	$(MAKE) -C $(POKEMON_PORT_DIR) -f Makefile.minios -j$$(nproc 2>/dev/null || echo 4) GAME_DIR=$(abspath $(POKEMON_DIR)) MINIOS_DIR=$(CURDIR)
-	cp $(POKEMON_PORT_DIR)/build/pokemon.elf $@
+	$(call stripped_copy,$(POKEMON_PORT_DIR)/build/pokemon.elf,$@)
 	chmod +x $@
 else
 $(BIN_DIR)/pokemon.elf:
@@ -1128,7 +1152,7 @@ $(CPYTHON_DIR)/python:
 	@exit 1
 
 $(BIN_DIR)/python3.elf: $(CPYTHON_DIR)/python
-	cp $< $@
+	$(call stripped_copy,$<,$@)
 
 $(BIN_DIR)/python3: $(BIN_DIR)/python3.elf
 	cp $< $@
@@ -1591,33 +1615,39 @@ FREEDOM_GUI_FSROOT   = $(FREEDOMUI_DIR)/fsroot
 FREEDOM_GUI_FONTS    = $(FREEDOM_GUI_FSROOT)/usr/share/fonts/dejavu
 FREEDOM_GUI_PLATFORM = $(CURDIR)/$(FREEDOMUI_DIR)/platform_minios.c \
                        $(CURDIR)/$(FREEDOMUI_DIR)/ps2_keymap.c \
-                       $(CURDIR)/$(FREEDOMUI_DIR)/media_unavailable.c
+                       $(CURDIR)/$(FREEDOMUI_DIR)/media_unavailable.c \
+                       $(CURDIR)/$(FREEDOMUI_DIR)/gpu_unavailable.c \
+                       $(CURDIR)/$(FREEDOMUI_DIR)/big_stack.c
+# SEAM: the checkout's browser_ui.c is ported to gui/platform.h, so freedom-gui can be
+# rebuilt from it. AVAILABLE: the build inputs exist, so the binary ships in the image
+# (the prebuilt one when the checkout is not on the seam).
+FREEDOM_GUI_SEAM := $(shell grep -qs 'include "platform.h"' $(FREEDOM_DIR)/gui/browser_ui.c $(FREEDOM_DIR)/gui/bui_window.h && echo 1)
 FREEDOM_GUI_AVAILABLE := $(if $(wildcard $(FREEDOM_DIR)/gui/platform.h),$(if $(wildcard $(FREEDOM_GUI_DEPS)/lib/libcairo.a),$(if $(wildcard $(FREEDOMUI_LEXBOR)),1,0),0),0)
 FREEDOM_GUI_PKG      = PKG_CONFIG_PATH=$(CURDIR)/$(FREEDOM_GUI_DEPS)/lib/pkgconfig pkg-config
 
 freedom-deps:
 	tools/build_freedom_deps.sh
 
-ifeq ($(FREEDOM_GUI_AVAILABLE),1)
+ifeq ($(if $(FREEDOM_GUI_SEAM),$(FREEDOM_GUI_AVAILABLE),0),1)
 $(BIN_DIR)/freedom-gui: $(FREEDOM_GUI_PLATFORM) $(FREEDOMUI_DIR)/ps2_keymap.h \
                         $(PROGS_DIR)/minios_abi.h $(FREEDOM_DIR)/gui/platform.h \
-                        $(FREEDOM_DIR)/gui/browser_ui.c Makefile
+                        $(wildcard $(FREEDOM_DIR)/gui/*.c $(FREEDOM_DIR)/gui/*.h) Makefile
 	rm -f $(FREEDOM_GUI_BUILD)/freedom
 	$(MAKE) -C $(FREEDOM_DIR) CC=gcc BUILD_DIR=$(FREEDOM_GUI_BUILD) \
-	  LDHARDEN="-static -no-pie -Wl,-z,relro,-z,now,-z,noexecstack -Wl,--start-group" \
+	  LDHARDEN="-static -no-pie -Wl,-z,relro,-z,now,-z,noexecstack -Wl,--wrap=ui_run_browser -Wl,--start-group" \
 	  PLATFORM_SRCS="$(FREEDOM_GUI_PLATFORM)" PLATFORM_PREREQS= PLATFORM_LIBS= \
 	  PLATFORM_CFLAGS="-Igui -I$(CURDIR)/$(PROGS_DIR) -I$(CURDIR)/$(FREEDOMUI_DIR)" \
-	  MEDIA_OBJ= AV_CFLAGS= AV_LIBS= \
+	  MEDIA_OBJ= AV_CFLAGS= AV_LIBS= GPU_OBJ= GPU_LIBS= \
 	  LEXBOR_LIBS="$(FREEDOMUI_LEXBOR)" \
 	  SF_LIBS="$$($(FREEDOM_GUI_PKG) --static --libs libcurl)" \
 	  IMG_LIBS="$$($(FREEDOM_GUI_PKG) --static --libs libpng libjpeg libwebp)" \
 	  TSH_CFLAGS="-I$(CURDIR)/$(FREEDOM_GUI_DEPS)/include $$($(FREEDOM_GUI_PKG) --cflags cairo harfbuzz freetype2 fontconfig)" \
 	  TSH_LIBS="$$($(FREEDOM_GUI_PKG) --static --libs cairo harfbuzz freetype2 fontconfig) -lstdc++ -Wl,--end-group" \
 	  $(FREEDOM_GUI_BUILD)/freedom
-	cp $(FREEDOM_GUI_BUILD)/freedom $@
+	$(call stripped_copy,$(FREEDOM_GUI_BUILD)/freedom,$@)
 else
 $(BIN_DIR)/freedom-gui:
-	@echo "SKIP $@ (need $(FREEDOM_DIR)/gui/platform.h, make freedom-deps and $(FREEDOMUI_LEXBOR))"
+	@test -f $@ && echo "keeping prebuilt $@ ($(FREEDOM_DIR)/gui/browser_ui.c is not on the gui/platform.h seam yet)" || { echo "missing $@: need browser_ui.c on the gui/platform.h seam in $(FREEDOM_DIR), make freedom-deps and $(FREEDOMUI_LEXBOR)"; exit 1; }
 endif
 
 $(FREEDOM_GUI_FONTS): $(wildcard $(FREEDOM_GUI_DEPS)/share/fonts/dejavu/*.ttf)
@@ -1925,6 +1955,8 @@ lint: | $(TOOLS_DIR)
 	python3 tools/check_spin_discipline.py
 	python3 tools/check_addons.py
 	python3 tools/check_provenance.py
+	python3 tools/check_no_telemetry.py
+	python3 tools/check_arch_coupling.py
 	python3 tools/check_mutant_anchors.py
 	python3 -m py_compile $(UPDATE_TOOL)
 	bash -n tools/mutate.sh && bash -n tools/test_bdd.sh && echo "lint: ok"
@@ -2349,6 +2381,9 @@ $(PROGS_DIR)/etc/abi: tools/abi_stamp.c progs/minios_abi.h | $(TOOLS_DIR)
 	$(CC) $(CFLAGS_HOST) -I. -o $(TOOLS_DIR)/abi_stamp tools/abi_stamp.c
 	$(TOOLS_DIR)/abi_stamp > $@
 
+# Defined before its first use: prerequisite lists expand when the line is read,
+# so a later definition leaves ramdisk.bin packing the files before they are signed.
+SIGNED_STAMP = $(TOOLS_DIR)/signed-stamp
 ramdisk.bin: $(PROGS) $(DESKTOP_ART) $(SIGNED_STAMP) tools/mkramdisk.py Makefile
 	python3 tools/mkramdisk.py $@ $(PROGS)
 
@@ -2890,7 +2925,6 @@ SAVES_STAGE = .minifs-saves-stage
 # The stamp also covers the ramdisk payload: its user ELFs (cp, mtop)
 # execute under the same gate, and ramdisk.bin is ordered after the
 # stamp so it embeds the signed bytes, never stale unsigned ones.
-SIGNED_STAMP = $(TOOLS_DIR)/signed-stamp
 $(SIGNED_STAMP): $(MINIFS_FILES) $(PROGS) tools/sign_elf.py | $(TOOLS_DIR)
 	python3 tools/sign_elf.py $(MINIFS_FILES) $(PROGS)
 	python3 tools/sign_elf.py --check $(MINIFS_FILES) $(PROGS)
@@ -2930,11 +2964,11 @@ os.img: stage1.bin stage2.bin kernel.bin minifs.bin $(PROGS_DIR)/etc/fat.img $(P
 	 fatsec=$$(( ($$(stat -c%s $(PROGS_DIR)/etc/fat.img) + $(SECTOR_BYTES) - 1) / $(SECTOR_BYTES) )); \
 	 extsec=$$(( ($$(stat -c%s $(PROGS_DIR)/etc/ext4.img) + $(SECTOR_BYTES) - 1) / $(SECTOR_BYTES) )); \
 	 final=$$(( img + fsec + swap + fatsec + extsec )); \
-	 dd if=/dev/zero of=$@ bs=$(SECTOR_BYTES) count=$$final status=none; \
+	 : > $@; truncate -s $$(( final * $(SECTOR_BYTES) )) $@; \
 	 dd if=stage1.bin of=$@ conv=notrunc status=none; \
 	 dd if=stage2.bin of=$@ bs=$(SECTOR_BYTES) seek=$(STAGE2_LBA) conv=notrunc status=none; \
 	 dd if=kernel.bin of=$@ bs=$(SECTOR_BYTES) seek=$(KERNEL_LBA) conv=notrunc status=none; \
-	 dd if=minifs.bin of=$@ bs=$(SECTOR_BYTES) seek=$$img conv=notrunc status=none; \
+	 dd if=minifs.bin of=$@ bs=$(SECTOR_BYTES) seek=$$img conv=notrunc,sparse status=none; \
 	 dd if=$(PROGS_DIR)/etc/fat.img of=$@ bs=$(SECTOR_BYTES) seek=$$(( img + fsec + swap )) conv=notrunc status=none; \
 	 dd if=$(PROGS_DIR)/etc/ext4.img of=$@ bs=$(SECTOR_BYTES) seek=$$(( img + fsec + swap + fatsec )) conv=notrunc status=none; \
 	 echo "=== os.img built ==="; \

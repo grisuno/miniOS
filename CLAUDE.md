@@ -47,6 +47,7 @@ copying it onto the ramdisk, with no translation.
 | `docs/spec/architecture.md` | VFS, mounts/pipes/fork/httpd, mutation-harness record, VMA, ABI versioning, decomposition |
 | `docs/spec/philosophy.md` | BSD-first native design vs Linux compatibility, security lineage, provenance policy, Unix roadmap |
 | `docs/spec/users.md` | Credential state and transitions, thread-group sharing, VFS permission model, login plan |
+| `docs/spec/portability.md` | x86 coupling ratchet (`check_arch_coupling.py`), HAL rule, RISC-V roadmap |
 
 ## Hard rules and hazards (always in force)
 - **Sibling sources**: `make update` (or `make update <repo>`) refreshes the

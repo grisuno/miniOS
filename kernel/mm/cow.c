@@ -20,6 +20,7 @@
  * window is one instruction wide and the alternative (no CoW) is
  * documented, so the trade stands. */
 
+#include "arch/x86/mmu_ops.h"
 #include "kernel.h"
 #include "bootdefs.h"
 #include "vga_fb.h"
@@ -296,14 +297,14 @@ unsigned long cow_fork_window(unsigned long parent_cr3) {
     cow_fork_parent = parent_cr3;
     cow_fork_child = child;
     cow_fork_failed = 0;
-    __asm__ volatile("mov %%cr3, %0" : "=r"(saved));
+    saved = arch_mmu_root();
     /* The walk switches CR3, so interrupts stay off across it; the
      * caller's interrupt state comes back afterwards (do_fork runs this
      * with interrupts already off and must not have them re-enabled). */
     spin_lock_irqsave(&cow_lock, &cow_irq);
     cow_walk(parent_cr3, cow_fork_one);
     if (!cow_fork_failed) cow_copy_demand(parent_cr3, child);
-    __asm__ volatile("mov %0, %%cr3" :: "r"(saved) : "memory");
+    arch_mmu_set_root(saved);
     spin_unlock_irqrestore(&cow_lock, cow_irq);
     if (cow_fork_failed) {
         cow_release_window(child);
@@ -387,7 +388,7 @@ int cow_resolve(unsigned long cr3, unsigned long va) {
     if (cow_tab[idx].ref <= 1) {
         cow_remove(idx);
         pt[(va >> 12) & 0x1FF] = phys | PT_USER_RW_ENTRY | nx;
-        __asm__ volatile("invlpg (%0)" :: "r"(va) : "memory");
+        arch_tlb_flush_page((unsigned long)(va));
         spin_unlock_irqrestore(&cow_lock, cow_irq);
         return 0;
     }
@@ -401,14 +402,14 @@ int cow_resolve(unsigned long cr3, unsigned long va) {
         /* Lost the race with a releaser: keep the private copy
          * (bytes are right), just no ref to drop. */
         pt[(va >> 12) & 0x1FF] = ((unsigned long)pg) | PT_USER_RW_ENTRY | nx;
-        __asm__ volatile("invlpg (%0)" :: "r"(va) : "memory");
+        arch_tlb_flush_page((unsigned long)(va));
         spin_unlock_irqrestore(&cow_lock, cow_irq);
         tlb_shootdown(cr3);
         return 0;
     }
     pt[(va >> 12) & 0x1FF] = ((unsigned long)pg) | PT_USER_RW_ENTRY | nx;
     cow_tab[idx].ref--;
-    __asm__ volatile("invlpg (%0)" :: "r"(va) : "memory");
+    arch_tlb_flush_page((unsigned long)(va));
     spin_unlock_irqrestore(&cow_lock, cow_irq);
     tlb_shootdown(cr3);
     return 0;

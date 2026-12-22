@@ -12,7 +12,23 @@ This is what makes `run objects/minigcc.o p.c > asm/p.s` produce assembly a link
 consume.
 
 The per-command lookup table lives in `docs/cheatsheet.md` (one line per
-builtin, plus the prompt-key and editor-key tables); `### Command surface`
+builtin, plus the prompt-key and editor-key tables); `### Text utilities on the command path
+
+`wc`, `head`, `tail`, `grep`, `sort`, `uniq` and `tee` ship as `bin/<cmd>` with their sources at
+`src/<cmd>.c`, built through miniGCC and `ld -f elf` exactly like `cp`
+(`CMDPATH_UTILS` in the Makefile; add a name there and a source in
+`progs/src/` to ship another). With no file argument they read standard input, so they
+work in pipelines (`cat f | grep x`, `ls | wc -l`); `tail` buffers stdin up to
+`TAIL_MAX_BYTES`, the same bound as a pipe hop. They stay inside the
+command-path libc (no `fgets`): `wc [-l] [-w] [-c]`, `head`/`tail [-n N]`
+(whole-file buffer capped at `TAIL_MAX_BYTES`, larger files are rejected
+rather than truncated), `grep [-n] [-c] [-v] [-i] pattern file...` (fixed
+string, exit 0/1/2 like grep), `sort [-r] [-u] [-n]` (one buffer of
+`SORT_MAX_BYTES` and `SORT_MAX_LINES` lines; larger input is rejected with exit 2,
+never truncated), `uniq [-c] [-d]` (adjacent runs, streaming) and `tee file...` (stdin to stdout and files; no append mode on the ramdisk, `-a` is ignored). BDD scenarios compare `wc` and `grep -c` to
+the host's numbers for the same file.
+
+### Command surface`
 below keeps the semantics the table cannot carry.
 
 The prompt keeps a bounded command history (`SHELL_HIST_MAX` entries).

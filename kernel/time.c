@@ -11,9 +11,7 @@ static unsigned long tsc_per_ms;
 static unsigned long tsc_base_ms;
 
 static unsigned long ktime_rdtsc(void) {
-    unsigned int lo, hi;
-    __asm__ volatile("rdtsc" : "=a"(lo), "=d"(hi));
-    return ((unsigned long)hi << 32) | lo;
+    return arch_cycle_counter();
 }
 
 static void ktime_init(void) {

@@ -339,9 +339,7 @@ extern int   cpu_count;
  * smp_ap_entry (APs).  The first qword of cpu_t is a self-pointer
  * so that gs:0 yields the cpu_t address directly. */
 static inline cpu_t *this_cpu(void) {
-    unsigned long val;
-    __asm__ volatile("mov %%gs:0, %0" : "=r"(val));
-    return (cpu_t *)val;
+    return (cpu_t *)arch_percpu_self();
 }
 
 /* current_pid is a macro that resolves to the current CPU's PID.

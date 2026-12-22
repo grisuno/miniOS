@@ -100,7 +100,7 @@ void panic_screen(unsigned long vector, unsigned long err,
     unsigned long bt[PANIC_BT_MAX];
     int nbt, i;
     if (panic_entered) {
-        for (;;) __asm__ volatile("hlt");
+        for (;;) arch_halt();
     }
     panic_entered = 1;
     nbt = panic_backtrace(rbp, panic_frame_valid, bt, PANIC_BT_MAX);
@@ -138,6 +138,6 @@ void panic_screen(unsigned long vector, unsigned long err,
     panic_fb_puts("\nsystem halted\n");
     panic_entered = 0;
     if (halt) {
-        for (;;) __asm__ volatile("hlt");
+        for (;;) arch_halt();
     }
 }

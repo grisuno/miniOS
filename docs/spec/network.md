@@ -474,6 +474,33 @@ that seam, nothing else in FreeDom changes.
   in the FreeDom readiness plan (`clone`/`clone3`, `fcntl`, `pipe2`,
   `getdents64`, `prctl` seccomp, `/proc/self/exe`).
 
+#### freedom-gui on the decomposed FreeDom GUI
+FreeDom upstream split `gui/browser_ui.c` into the `gui/bui_*.c` units. The
+`gui/platform.h` seam is ported onto them: every display, input, clipboard and
+surface call goes through `pf_*`, and `gui/platform_wayland.c` owns all Wayland,
+xdg-shell, xkbcommon and `wl_data_device` objects (double buffering through
+`shm_slots`). The seam gained `key_up` (with the hardware `code` in `pf_key`),
+`redraw` (a buffer came back after `pf_window_busy`), the `finger` flag on
+`pointer_axis` and `pf_display_mods`, all implemented in
+`progs/freedomui/platform_minios.c` from the PS/2 state.
+
+Three build facts follow from the newer upstream:
+- Layout frames are hundreds of kilobytes (`layout_for_frame` reserves about
+  360 KB), far past the 1 MB MiniOS user stack. `progs/freedomui/big_stack.c`
+  wraps `ui_run_browser` (`-Wl,--wrap=ui_run_browser`) and runs it on a thread
+  with a 16 MB stack; the kernel layout is untouched.
+- WebGL links EGL and GLES, which MiniOS does not have.
+  `progs/freedomui/gpu_unavailable.c` replaces `gpu_exec.c` (`GPU_OBJ=`), so
+  `gpu_exec_open` returns NULL and the GPU fails closed, as video does.
+- The options menu compresses its rows on a short window (`am_compute` with
+  `max_h`) instead of scrolling, so `tools/test_gui_freedom.py` checks that
+  Esc dismisses it; F11 and Alt+Enter toggle fullscreen.
+
+`FREEDOM_GUI_SEAM` is detected from `gui/browser_ui.c` or `gui/bui_window.h`
+including `platform.h`; the stale `progs/freedomui/build` objects of a
+pre-split checkout must be removed once, because upstream renamed units
+(`css.o`, `page_view.o`, `tab.o`).
+
 ### Linux socket ABI (FreeDom readiness, step 6)
 The full FreeDom GUI fetches through libcurl over OpenSSL (TLS 1.3, hybrid
 post-quantum key exchange, FreeDom `spec/secure_fetch.md`), resolving names

@@ -13,12 +13,17 @@
  * the old bare 100k-spin polls burned ~200 ms of KVM VM-exits per wait
  * and mouse_hw_init issues dozens of them (measured 5 s of boot).
  * 100 ms is generous: a real controller answers in microseconds. */
+#define MOUSE_REPLY_BUDGET_MS        100
+#define MOUSE_SILENT_REPLY_BUDGET_MS 2
+
+static unsigned long mouse_reply_budget_ms = MOUSE_REPLY_BUDGET_MS;
+
 static void mouse_wait_cmd(void) {
     port_wait_mask(HAL_PS2_STATUS, HAL_PS2_IBF_EMPTY, 0, 100);
 }
 
-static void mouse_wait_data(void) {
-    port_wait_mask(HAL_PS2_STATUS, HAL_PS2_OBF_FULL, 1, 100);
+static int mouse_wait_data(void) {
+    return port_wait_mask(HAL_PS2_STATUS, HAL_PS2_OBF_FULL, 1, mouse_reply_budget_ms);
 }
 
 static void mouse_write(unsigned char data) {
@@ -83,6 +88,13 @@ void mouse_hw_init(void) {
      * later packet is framed wrong (a left press reads back as bit 1,
      * motion warps), permanently. */
     mouse_write(HAL_MOUSE_CMD_RESET);
+    /* A silent reset does not mean a dead mouse: QEMU's PS/2 mouse stays
+     * quiet through the whole handshake yet streams packets once the later
+     * commands arrive, so every command is still sent. Only the wait for
+     * each reply is shortened, which turns a dozen full timeouts (over a
+     * second of boot with no aux device) into a few milliseconds. */
+    mouse_reply_budget_ms = mouse_wait_data() ? MOUSE_REPLY_BUDGET_MS
+                                              : MOUSE_SILENT_REPLY_BUDGET_MS;
     mouse_read();
     mouse_read();
     mouse_read();

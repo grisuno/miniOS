@@ -65,16 +65,6 @@ class Config:
     # display; Esc hands the desktop back. The top strip carries the change.
     FS_SETTLE_S = 3.0
     DIFF_FS_MIN = 8.0
-    # Menu scroll phase: the gear panel is taller than an 800x360 window
-    # (18 items + the User-Agent box), so the clamped panel scrolls by
-    # wheel. Two ticks reveal item 10 ("Tor routing") 154 px into the
-    # panel; clicking it paints the check mark there.
-    WHEEL_ROW_INDEX = 9
-    WHEEL_TICKS = 2
-    WHEEL_POINT = (700, 200)
-    ROW_BOX = (458, 148, 792, 186)
-    DIFF_SCROLL_MIN = 2.0
-    ROW_CHANGED_MIN = 8
     # Content-local geometry of FreeDom's chrome at 800x360 without CSD:
     # the URL bar band and the menu button sit in the toolbar row below the
     # tab strip; the menu panel opens under the button's right edge.
@@ -413,31 +403,13 @@ def main():
         d = region_diff(typed, menu, screen_box(origin, Config.MENU_PANEL_BOX))
         note(d > Config.DIFF_MENU_MIN, "click opens the toolbar menu (diff %.2f)" % d)
 
-        # The panel is clamped to the window and scrolls: wheel down into
-        # it, verify the rows moved, then click a row that an unclamped
-        # panel drew below the window (item 10 "Tor routing"). The click
-        # paints the check mark the fix made reachable.
-        fb_move(g, pointer, (origin[0] + Config.WHEEL_POINT[0],
-                             origin[1] + Config.WHEEL_POINT[1]))
-        mark = len(g.snapshot())
-        for _ in range(Config.WHEEL_TICKS):
-            g.wheel(False)
+        # The panel compresses its rows on a short window instead of
+        # scrolling (app_menu am_compute), and Esc dismisses it.
+        g.tap("esc")
         time.sleep(Config.INPUT_SETTLE_S)
-        tail = [ln.strip() for ln in g.snapshot()[mark:].splitlines()
-                if ln.strip().startswith(("DBGW", "DBGP", "DBGAX"))]
-        sys.stderr.write("WHEEL RAIL: %s\n" % (" | ".join(tail[:16])))
-        scrolled = g.dump("scrolled")
-        d = region_diff(menu, scrolled, screen_box(origin, Config.MENU_PANEL_BOX))
-        note(d > Config.DIFF_SCROLL_MIN, "wheel scrolls the clamped menu panel (diff %.2f)" % d)
-        fb_move(g, pointer, (origin[0] + (Config.ROW_BOX[0] + Config.ROW_BOX[2]) // 2,
-                             origin[1] + (Config.ROW_BOX[1] + Config.ROW_BOX[3]) // 2))
-        g.button(True)
-        g.button(False)
-        time.sleep(Config.INPUT_SETTLE_S)
-        clicked = g.dump("clicked")
-        n = changed_pixels(scrolled, clicked, screen_box(origin, Config.ROW_BOX))
-        note(n >= Config.ROW_CHANGED_MIN,
-             "clipped menu row toggles after scroll (%d px)" % n)
+        closed = g.dump("menu_closed")
+        d = region_diff(menu, closed, screen_box(origin, Config.MENU_PANEL_BOX))
+        note(d > Config.DIFF_MENU_MIN, "Esc closes the toolbar menu (diff %.2f)" % d)
 
         g.send("kill 1", settle=1.5)
         g.send("wait", settle=1.5)

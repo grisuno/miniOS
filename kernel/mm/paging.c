@@ -9,6 +9,7 @@
  *   pt_free_user          - release per-process page-table pages
  */
 
+#include "arch/x86/mmu_ops.h"
 #include "kernel.h"
 #include "bootdefs.h"
 #include "ldso.h"
@@ -79,7 +80,7 @@ void mm_setup_protections(void) {
             pt[k] = (phys + k * 0x1000) | PT_USER_NX_ENTRY;
         pd[i] = ((unsigned long)pt) | PT_USER_ENTRY;
     }
-    __asm__ volatile("mov %%cr3, %%rax; mov %%rax, %%cr3" ::: "rax", "memory");
+    arch_tlb_flush_all();
 
     /* The framebuffer can span two 2 MB PD slots (1024x768x32 needs 3 MB),
      * so pages are mapped slot by slot instead of being capped at the end
@@ -273,9 +274,9 @@ int kmm_make_uncached(unsigned long phys, unsigned long len) {
             (volatile unsigned long *)(pd[pd_idx] & PT_ADDR_MASK);
         pt[pt_off] = page | KMM_DEVICE_FLAGS;
     }
-    __asm__ volatile("mfence" ::: "memory");
+    arch_mem_fence();
     for (page = phys & ~0xFFFUL; page < end; page += 0x1000UL)
-        __asm__ volatile("invlpg (%0)" :: "r"(page) : "memory");
+        arch_tlb_flush_page((unsigned long)(page));
     return 1;
 }
 
@@ -349,7 +350,7 @@ unsigned long kmm_map_device(unsigned long phys, unsigned long len) {
             pt_page_free((void *)pt);
             return 0;
         }
-        __asm__ volatile("mfence" ::: "memory");
+        arch_mem_fence();
         pdpt[KMM_DEVICE_PDPT_SLOT] =
             ((unsigned long)pd & PT_ADDR_MASK) | PT_FLAGS_PRESENT_RW;
         kmm_dev_pd = pd;
@@ -360,9 +361,9 @@ unsigned long kmm_map_device(unsigned long phys, unsigned long len) {
         return 0;
     }
     slot = kmm_dev_next++;
-    __asm__ volatile("mfence" ::: "memory");
+    arch_mem_fence();
     kmm_dev_pd[slot] = ((unsigned long)pt & PT_ADDR_MASK) | PT_FLAGS_PRESENT_RW;
-    __asm__ volatile("mfence" ::: "memory");
+    arch_mem_fence();
     spin_unlock_irqrestore(&kmm_dev_lock, flags);
 
     vbase = DEV_MMIO_VBASE + (unsigned long)slot * PT_PD_PAGE_BYTES;
@@ -398,7 +399,7 @@ void mm_user_set_exec(unsigned long start, unsigned long end, unsigned long cr3)
     start &= ~0xFFFUL;
     end = ALIGN_UP(end, 0x1000);
     for (p = start; p < end; p += 0x1000) mm_user_pte_update(p, 1, cr3);
-    __asm__ volatile("mov %%cr3, %%rax; mov %%rax, %%cr3" ::: "rax", "memory");
+    arch_tlb_flush_all();
 }
 
 /* ---- Per-process page tables (KPTI) ---- */
@@ -729,7 +730,7 @@ int mm_user_map_page(unsigned long cr3, unsigned long va,
     if (write) pte |= 0x002UL;
     if (!exec) pte |= (unsigned long)PT_FLAGS_NX;
     pt[pte_idx] = pte;
-    __asm__ volatile("invlpg (%0)" :: "r"(va) : "memory");
+    arch_tlb_flush_page((unsigned long)(va));
     return 0;
 }
 
@@ -770,7 +771,7 @@ int mm_anon_reserve(unsigned long cr3, unsigned long base, unsigned long len,
     unsigned long va;
     unsigned long marker = mm_demand_pte(prot);
     if (cr3 == 0)
-        __asm__ volatile("mov %%cr3, %0" : "=r"(cr3));
+        cr3 = arch_mmu_root();
     if (base & 0xFFFUL || base + len < base) return -1;
     for (va = base; va < base + len; va += 0x1000) {
         volatile unsigned long *pp;
@@ -796,7 +797,7 @@ int mm_anon_reserve(unsigned long cr3, unsigned long base, unsigned long len,
                 *pp = pte;
             }
         }
-        __asm__ volatile("invlpg (%0)" :: "r"(va) : "memory");
+        arch_tlb_flush_page((unsigned long)(va));
     }
     return 0;
 }
@@ -830,7 +831,7 @@ int mm_anon_fault(unsigned long cr3, unsigned long va, int write) {
     spin_lock_irqsave(&mm_fault_lock, &flags);
     pte = *pp;
     if ((pte & 0x001UL) && (pte & PT_FLAGS_USER) && (!write || (pte & 0x002UL))) {
-        __asm__ volatile("invlpg (%0)" :: "r"(va) : "memory");
+        arch_tlb_flush_page((unsigned long)(va));
         rc = 0;
     } else if (!(pte & 0x001UL) && (pte & PTE_DEMAND) && (pte & PTE_DEMAND_READ) &&
                (!write || (pte & PTE_DEMAND_WRITE))) {
@@ -839,7 +840,7 @@ int mm_anon_fault(unsigned long cr3, unsigned long va, int write) {
             *pp = ((unsigned long)pg) | 0x001UL | PT_FLAGS_USER |
                   ((pte & PTE_DEMAND_WRITE) ? 0x002UL : 0) |
                   ((pte & PTE_DEMAND_EXEC) ? 0 : (unsigned long)PT_FLAGS_NX);
-            __asm__ volatile("invlpg (%0)" :: "r"(va) : "memory");
+            arch_tlb_flush_page((unsigned long)(va));
             rc = 0;
         }
     }
@@ -868,7 +869,7 @@ void mm_anon_release(unsigned long cr3, unsigned long base, unsigned long len) {
     irqflags_t flags;
     unsigned long va;
     if (cr3 == 0)
-        __asm__ volatile("mov %%cr3, %0" : "=r"(cr3));
+        cr3 = arch_mmu_root();
     if (base & 0xFFFUL || base + len < base) return;
     spin_lock_irqsave(&mm_fault_lock, &flags);
     for (va = base; va < base + len; va += 0x1000) {
@@ -886,7 +887,7 @@ void mm_anon_release(unsigned long cr3, unsigned long base, unsigned long len) {
         phys = pte & PT_ADDR_MASK;
         if (!mm_anon_frame(phys)) continue;
         *pp = 0;
-        __asm__ volatile("invlpg (%0)" :: "r"(va) : "memory");
+        arch_tlb_flush_page((unsigned long)(va));
         if (cow_drop_ref(phys)) continue;
         frames[nframes++] = phys;
         if (nframes == TLB_RELEASE_BATCH) mm_release_batch(cr3, frames, &nframes);
@@ -903,7 +904,7 @@ unsigned long mm_file_page_phys(unsigned long cr3, unsigned long va) {
     unsigned long pte;
     unsigned long phys;
     if (cr3 == 0)
-        __asm__ volatile("mov %%cr3, %0" : "=r"(cr3));
+        cr3 = arch_mmu_root();
     va &= ~0xFFFUL;
     pp = mm_file_pte(cr3, va);
     if (!pp) return 0;
@@ -1065,7 +1066,7 @@ void mm_file_range_release(unsigned long cr3, unsigned long base,
     int cleared = 0;
     irqflags_t flags;
     if (cr3 == 0)
-        __asm__ volatile("mov %%cr3, %0" : "=r"(cr3));
+        cr3 = arch_mmu_root();
     end = base + len;
     spin_lock_irqsave(&mm_fault_lock, &flags);
     for (va = base; va < end; va += 0x1000) {
@@ -1084,13 +1085,13 @@ void mm_file_range_release(unsigned long cr3, unsigned long base,
         if (cow_page_shared(phys)) continue;
         if (pcache_owns_phys(phys)) {
             *pp = 0;
-            __asm__ volatile("invlpg (%0)" :: "r"(va) : "memory");
+            arch_tlb_flush_page((unsigned long)(va));
             cleared = 1;
             continue;
         }
         if (!pt_page_owned(phys)) continue;
         *pp = 0;
-        __asm__ volatile("invlpg (%0)" :: "r"(va) : "memory");
+        arch_tlb_flush_page((unsigned long)(va));
         cleared = 1;
         frames[nframes++] = phys;
         if (nframes == TLB_RELEASE_BATCH) mm_release_batch(cr3, frames, &nframes);
@@ -1215,14 +1216,14 @@ int mm_copy_user_page(unsigned long dst_cr3, unsigned long src_cr3, unsigned lon
     if (!dst_phys) return -1;
     if (!(src_pte & PT_FLAGS_NX))
         dpt[(va >> 12) & 0x1FF] &= ~(unsigned long)PT_FLAGS_NX;
-    __asm__ volatile("mov %%cr3, %0" : "=r"(saved_cr3));
+    saved_cr3 = arch_mmu_root();
     /* Interrupts off for the copy, then the caller's state back: an
      * unconditional sti here re-enabled them inside callers that run
      * with interrupts off on purpose. */
     {
         irqflags_t irq = spin_save_irq();
         kmemcpy((void *)dst_phys, (void *)src_phys, 0x1000);
-        __asm__ volatile("mov %0, %%cr3" :: "r"(saved_cr3) : "memory");
+        arch_mmu_set_root(saved_cr3);
         spin_restore_irq(irq);
     }
     return 0;

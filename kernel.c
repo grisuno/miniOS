@@ -189,7 +189,7 @@ extern char ramdisk_end[];
  * 0 ms (TSC ticks since power-on divided down, still monotonic); later
  * marks are wall milliseconds. Fixed table, no heap, no locks: marks are
  * appended before the shell runs (single CPU), reads are shell-time. */
-#define BOOTLOG_MAX 12
+#define BOOTLOG_MAX 20
 static const char *bootlog_name[BOOTLOG_MAX];
 static unsigned long bootlog_ms[BOOTLOG_MAX];
 static int bootlog_n;
@@ -328,6 +328,8 @@ void kmain(void) {
         }
     }
 
+    bootlog_mark("minifs-mounted");
+
     /* Register VFS drivers.  Ramdisk is always available; MiniFS is
      * registered only when the IDE disk was found and mounted. */
     vfs_register_builtins();
@@ -342,6 +344,7 @@ void kmain(void) {
     bootlog_mark("sched");
 
     vga_fb_init();
+    bootlog_mark("fb-init");
 
     /* Probe the Sound Blaster 16 for real audio; fall back to the PC speaker
      * when none is present. */
@@ -349,6 +352,7 @@ void kmain(void) {
         kprintf("sb16: DSP probed, 8-bit %d Hz DMA channel 1\n", 22050);
     else
         kprintf("sb16: not present, PC speaker stays the audio sink\n");
+    bootlog_mark("sb16");
 
     /* Wake the application processors; fail-safe, APs idle, system unchanged. */
     smp_init();
