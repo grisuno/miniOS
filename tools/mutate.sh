@@ -101,7 +101,7 @@ SOURCES="$SOURCES progs/freedomui/ps2_keymap.c tests/test_ps2_keymap.c progs/fre
 # when progs/paint/paint.c shipped mutants without a SOURCES entry.
 SOURCES="$SOURCES progs/paint/paint.c tests/test_paint.c"
 SOURCES="$SOURCES drivers/pcm2.c headers/pcm2.h headers/pcm_ring.h tests/test_pcm.c progs/quake2generic/snddma_minios.c"
-SOURCES="$SOURCES progs/nk_palette.h progs/wl/wl_mini.h progs/wl/wl_mbox.h progs/wl/wlcomp.c"
+SOURCES="$SOURCES progs/utf8.h progs/font_ext.h progs/nk_palette.h progs/wl/wl_mini.h progs/wl/wl_mbox.h progs/wl/wlcomp.c"
 SOURCES="$SOURCES progs/minicraft/minicraft.c"
 # Backup/restore completeness (2026-09 audit): every mutation-target
 # file must appear here or its mutants leak and stack. futex/batch/
@@ -329,6 +329,9 @@ uefi-lba-sig-ignored | s/sec\[510\] == 0x55/sec[510] != 0x55/ | boot/uefi_stub.c
 uefi-mmap-unchecked | s/puts_both(\"uefi: mmap entries=\");/;/ | boot/uefi_stub.c
 wl-clip-size-unbounded | s/|| n > (unsigned)WL_CLIP_MAX)/|| n > 999999u)/ | progs/wl/wl_mini.h
 wl-clip-trunc-unchecked | s/    if (len < 0 || (unsigned)len < total)/    if (0)/ | progs/wl/wl_mini.h
+wl-bilinear-y-weight-lost | s/(top \* (256 - wy) + bot \* wy)/(top * 256)/ | progs/wl/wl_mini.h
+utf8-cont-check-bypassed | s/(s\[i\] \& UTF8_CONT_MASK) != UTF8_CONT_BITS/0/ | progs/utf8.h
+utf8-overlong-accepted | s/(need == 2 \&\& v < UTF8_3_MIN) ||/0 ||/ | progs/utf8.h
 
 smp-icr-shorthand-broken | s/LAPIC_ICR_ALL_EXC 0xC0000u/LAPIC_ICR_ALL_EXC 0x30000u/ | smp.c
 smp-init-missing | s/LAPIC_ICR_INIT);/0);/ | smp.c
@@ -819,6 +822,9 @@ for (( i = START; i < ${#NAMES[@]}; i++ )); do
             ;;
         progs/nk_palette.h|progs/wl/wl_mini.h|progs/wl/wl_mbox.h|progs/wl/wlcomp.c)
             make -C "$HERE" test-wl > "$BACKUP/suite.log" 2>&1
+            ;;
+        progs/utf8.h|progs/font_ext.h)
+            make -C "$HERE" test-utf8 > "$BACKUP/suite.log" 2>&1
             ;;
         tests/test_paint.c)
             make -C "$HERE" test-paint > "$BACKUP/suite.log" 2>&1

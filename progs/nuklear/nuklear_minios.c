@@ -26,6 +26,7 @@
 /* glibc program name for the mailbox box (GNU extension). */
 extern char *program_invocation_short_name;
 #include "nk_palette.h"
+#include "utf8.h"
 #include "wl/wl_mbox.h"
 #include "wl/wl_client.h"
 
@@ -599,16 +600,21 @@ static void stroke_poly(int *xs, int *ys, int n, int th, int c) {
 }
 
 static void draw_text(int x, int y, const char *s, int len, int fg, int bg) {
-    for (int k = 0; k < len; k++) {
-        unsigned char ch = (unsigned char)s[k];
-        if (ch < 32 || ch > 127) ch = '?';
-        const uint8_t *glyph = nk_font8x8[ch - 32];
+    int k = 0, cell = 0;
+    while (k < len) {
+        unsigned long cp = 0;
+        int used = utf8_next((const unsigned char *)s + k, len - k, &cp);
+        const uint8_t *glyph;
+        if (used <= 0) break;
+        glyph = nk_glyph_cp(cp);
         for (int j = 0; j < 8; j++) {
             uint8_t bits = glyph[j];
             for (int i = 0; i < 8; i++)
-                if (bits & (0x80 >> i)) px(x + k*8 + i, y + j, fg);
-                else if (bg >= 0) px_bg(x + k*8 + i, y + j, bg);
+                if (bits & (0x80 >> i)) px(x + cell*8 + i, y + j, fg);
+                else if (bg >= 0) px_bg(x + cell*8 + i, y + j, bg);
         }
+        k += used;
+        cell++;
     }
 }
 

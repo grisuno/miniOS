@@ -588,7 +588,7 @@ static void wlserv_fit(wlserv_t *s) {
             wlserv_drop(s, idx);
             continue;
         }
-        if (wl_scale_nearest(wpix_dst(&wlserv_pix), w, h, raw, s->rw[idx],
+        if (wl_scale_bilinear(wpix_dst(&wlserv_pix), w, h, raw, s->rw[idx],
                 s->rh[idx]) != WL_ERR_OK) {
             wlserv_drop(s, idx);
             continue;

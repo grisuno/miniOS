@@ -420,6 +420,12 @@ $(OBJ_DIR)/ftest.o: $(SRC_DIR)/ftest.c | $(OBJ_DIR)
 $(BIN_DIR)/lxhello.elf: $(SRC_DIR)/lxhello.c
 	$(CC) -static -no-pie -nostdlib -ffreestanding -fno-pic -mno-red-zone -O2 -o $@ $<
 
+$(BIN_DIR)/lxpair.elf: $(SRC_DIR)/lxpair.c
+	$(CC) -static -no-pie -std=gnu11 -O2 -Wall -Wextra -Werror -o $@ $(SRC_DIR)/lxpair.c
+
+$(BIN_DIR)/lxpty.elf: $(SRC_DIR)/lxpty.c
+	$(CC) -static -no-pie -std=gnu11 -O2 -Wall -Wextra -Werror -o $@ $(SRC_DIR)/lxpty.c
+
 # ── Isolation probes: report the runtime CPL and test that kernel-space
 #    pointers are rejected by the syscall boundary (same build recipe). ──
 $(BIN_DIR)/cpl.elf: $(SRC_DIR)/cpl.c
@@ -1246,7 +1252,7 @@ $(NUKLEAR_DIR)/nuklear.h:
 	@echo "run 'make sources' to clone the Nuklear repository"
 	@exit 1
 
-$(BIN_DIR)/nuklear.elf: $(NUKLEAR_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/minios_abi.h
+$(BIN_DIR)/nuklear.elf: $(NUKLEAR_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/minios_abi.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear -I$(PROGS_DIR) \
 	      -o $@ $(NUKLEAR_SRCS) -lm
@@ -1267,7 +1273,7 @@ $(BIN_DIR)/nuklear: $(BIN_DIR)/nuklear.elf
 DOOMEDIT_SRCS = $(NUKLEAR_PLATFORM) \
                 $(PROGS_DIR)/doomedit/doomedit.c
 
-$(BIN_DIR)/doomedit.elf: $(DOOMEDIT_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/minios_abi.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/wl/wl_mbox.h
+$(BIN_DIR)/doomedit.elf: $(DOOMEDIT_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/minios_abi.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear -I$(PROGS_DIR) \
 	      -o $@ $(DOOMEDIT_SRCS) -lm
@@ -1280,7 +1286,7 @@ $(BIN_DIR)/doomedit: $(BIN_DIR)/doomedit.elf
 # ── wlcomp (Wayland-mini ring-3 compositor, ADR-0024) ────────────────
 # Header-only wl_mini.h plus thin wlcomp.c: max 8 surfaces, focus
 # z-order, presents through GFX_PRESENT BUF_NK. Static ring-3, MiniFS.
-$(BIN_DIR)/wlcomp.elf: $(PROGS_DIR)/wl/wlcomp.c $(PROGS_DIR)/wl/wl_mini.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/wl/wl_client.h $(PROGS_DIR)/wl/wl_pixbuf.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/minios_abi.h
+$(BIN_DIR)/wlcomp.elf: $(PROGS_DIR)/wl/wlcomp.c $(PROGS_DIR)/wl/wl_mini.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/wl/wl_client.h $(PROGS_DIR)/wl/wl_pixbuf.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/minios_abi.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wno-unused-result \
 	      -I$(PROGS_DIR) \
 	      -o $@ $(PROGS_DIR)/wl/wlcomp.c
@@ -1302,7 +1308,7 @@ $(BIN_DIR)/wlcomp: $(BIN_DIR)/wlcomp.elf
 PIANO_SRCS = $(PROGS_DIR)/piano/piano.c \
              $(NUKLEAR_PLATFORM)
 
-$(BIN_DIR)/piano.elf: $(PIANO_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/minios_abi.h \
+$(BIN_DIR)/piano.elf: $(PIANO_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/minios_abi.h \
                       $(NUKED_OPL3_DIR)/opl3.c $(NUKED_OPL3_DIR)/opl3.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear -I$(NUKED_OPL3_DIR) \
@@ -1324,7 +1330,7 @@ $(BIN_DIR)/piano: $(BIN_DIR)/piano.elf
 VEDIT_SRCS = $(PROGS_DIR)/vedit/vedit.c \
              $(NUKLEAR_PLATFORM)
 
-$(BIN_DIR)/vedit.elf: $(VEDIT_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/wl/wl_mbox.h headers/leakcheck.h headers/arena.h $(PROGS_DIR)/minios_abi.h
+$(BIN_DIR)/vedit.elf: $(VEDIT_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h headers/leakcheck.h headers/arena.h $(PROGS_DIR)/minios_abi.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear \
 	      -I$(PROGS_DIR) -Iheaders \
@@ -1343,7 +1349,7 @@ $(BIN_DIR)/vedit: $(BIN_DIR)/vedit.elf
 FILE_SRCS = $(PROGS_DIR)/file/file.c \
             $(NUKLEAR_PLATFORM)
 
-$(BIN_DIR)/file.elf: $(FILE_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/file/file_assoc.h headers/leakcheck.h headers/arena.h
+$(BIN_DIR)/file.elf: $(FILE_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/file/file_assoc.h headers/leakcheck.h headers/arena.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear \
 	      -I$(PROGS_DIR) -Ithird_party/stb -Iheaders \
@@ -1362,7 +1368,7 @@ $(BIN_DIR)/file: $(BIN_DIR)/file.elf
 PAINT_SRCS = $(PROGS_DIR)/paint/paint.c \
              $(NUKLEAR_PLATFORM)
 
-$(BIN_DIR)/paint.elf: $(PAINT_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/wl/wl_mbox.h
+$(BIN_DIR)/paint.elf: $(PAINT_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear \
 	      -I$(PROGS_DIR) -Ithird_party/stb \
@@ -1514,12 +1520,12 @@ FREEDOM_WL_SRCS = $(SRC_DIR)/freedom_wl.c \
                   $(PROGS_DIR)/tls_u/tls_u_port.c \
                   net/tls.c net/tls_crypto.c net/tls_x509.c
 
-$(BIN_DIR)/freedom_wl: $(FREEDOM_WL_SRCS) tls_port.h tls.h tls_roots.h $(PROGS_DIR)/nuklear/nuklear_minios.h $(PROGS_DIR)/nk_palette.h
+$(BIN_DIR)/freedom_wl: $(FREEDOM_WL_SRCS) tls_port.h tls.h tls_roots.h $(PROGS_DIR)/nuklear/nuklear_minios.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wall -DFREEDOM_RING3_LIBC -DTLS_RING3 \
 	      -I. -Iheaders -I$(PROGS_DIR) -I$(PROGS_DIR)/nuklear -o $@ $(FREEDOM_WL_SRCS)
 	chmod +x $@
 
-freedom_wl_test: tests/test_freedom_wl.c $(SRC_DIR)/freedom_wl.c | $(TOOLS_DIR)
+freedom_wl_test: tests/test_freedom_wl.c $(SRC_DIR)/freedom_wl.c $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h | $(TOOLS_DIR)
 	$(CC) $(CFLAGS_HOST) -I. -Iheaders -I$(PROGS_DIR) -o $(TOOLS_DIR)/freedom_wl_test tests/test_freedom_wl.c
 
 test-freedom-wl: freedom_wl_test
@@ -1546,7 +1552,7 @@ FREEDOMUI_SRCS = $(FREEDOMUI_DIR)/freedomui_minios.c \
                  $(FREEDOM_DIR)/src/ui_layout.c
 
 ifeq ($(FREEDOMUI_AVAILABLE),1)
-$(BIN_DIR)/freedomui: $(FREEDOMUI_SRCS) tls_port.h tls.h tls_roots.h $(PROGS_DIR)/nk_palette.h
+$(BIN_DIR)/freedomui: $(FREEDOMUI_SRCS) tls_port.h tls.h tls_roots.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h
 	$(CC) -static -no-pie -std=c11 -O2 -Wall -DFREEDOM_RING3_LIBC -DTLS_RING3 \
 	      -D_POSIX_C_SOURCE=200809L \
 	      -I. -Iheaders -I$(PROGS_DIR) -I$(PROGS_DIR)/nuklear -I$(FREEDOM_DIR)/include \
@@ -1751,6 +1757,8 @@ MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) 
                  $(PROGS_DIR)/etc/themes/current $(PROGS_DIR)/etc/themes/dark \
                  $(PROGS_DIR)/etc/themes/light $(PROGS_DIR)/etc/themes/amber \
                  $(PROGS_DIR)/etc/themes/forest $(PROGS_DIR)/etc/themes/slate \
+                 $(PROGS_DIR)/etc/themes/basalt $(PROGS_DIR)/etc/themes/paper \
+                 $(PROGS_DIR)/etc/themes/glass \
                $(BIN_DIR)/vedit.elf $(BIN_DIR)/vedit \
                $(PROGS_DIR)/vedit/vedit.c \
                $(BIN_DIR)/doomedit.elf $(BIN_DIR)/doomedit \
@@ -1762,14 +1770,14 @@ MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) 
                  $(BIN_DIR)/wlcomp.elf $(BIN_DIR)/wlcomp \
                  $(PROGS_DIR)/wl/wlcomp.c $(PROGS_DIR)/wl/wl_mini.h \
                  $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/wl/wl_client.h \
-                 $(PROGS_DIR)/nk_palette.h \
+                 $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h \
                  $(BIN_DIR)/minicraft.elf $(BIN_DIR)/minicraft \
                  $(PROGS_DIR)/minicraft/minicraft.c \
                 $(PROGS_DIR)/etc/association \
                $(PROGS_DIR)/etc/shortcuts \
                $(BIN_DIR)/lzss $(BIN_DIR)/unlzss $(SRC_DIR)/lzss.c $(ASM_DIR)/lzss.s \
                $(BIN_DIR)/lz4 $(BIN_DIR)/unlz4 $(SRC_DIR)/lz4.c $(ASM_DIR)/lz4.s \
-               $(BIN_DIR)/lxhello.elf $(BIN_DIR)/ldhello.elf $(BIN_DIR)/w1.elf \
+               $(BIN_DIR)/lxhello.elf $(BIN_DIR)/lxpair.elf $(BIN_DIR)/lxpty.elf $(BIN_DIR)/ldhello.elf $(BIN_DIR)/w1.elf \
                $(BIN_DIR)/fib.elf $(BIN_DIR)/http.elf $(BIN_DIR)/mtop.elf \
                $(BIN_DIR)/cpl.elf $(BIN_DIR)/kmem.elf $(BIN_DIR)/nx.elf $(BIN_DIR)/mprot.elf $(BIN_DIR)/pcmap.elf $(BIN_DIR)/forktest.elf $(BIN_DIR)/sigtest.elf $(BIN_DIR)/idtest.elf $(BIN_DIR)/pgrptest.elf \
                $(BIN_DIR)/login $(BIN_DIR)/getty $(BIN_DIR)/sh $(BIN_DIR)/secprobe.elf \
@@ -1785,7 +1793,7 @@ MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) 
                 $(CVMOD_DIR)/fib.cvm $(CVMOD_DIR)/w1.cvm $(CVMOD_DIR)/minigcc.cvm $(CVMOD_DIR)/cvmfmt.cvm \
                $(SRC_DIR)/hello.c $(SRC_DIR)/ftest.c $(SRC_DIR)/test.c $(SRC_DIR)/cvmfmt.c \
                $(SRC_DIR)/fib.c $(SRC_DIR)/ldhello.c $(SRC_DIR)/w1.c \
-               $(SRC_DIR)/lxhello.c $(SRC_DIR)/cpl.c $(SRC_DIR)/kmem.c \
+               $(SRC_DIR)/lxhello.c $(SRC_DIR)/lxpair.c $(SRC_DIR)/lxpty.c $(SRC_DIR)/cpl.c $(SRC_DIR)/kmem.c \
                $(SRC_DIR)/mvrn.c $(SRC_DIR)/execho.c $(SRC_DIR)/aslr.c $(SRC_DIR)/burn.c $(SRC_DIR)/execthr.c \
                $(SRC_DIR)/nx.c $(SRC_DIR)/mprot.c $(SRC_DIR)/pcmap.c $(SRC_DIR)/scfuzz.c $(SRC_DIR)/forktest.c $(SRC_DIR)/sigtest.c $(SRC_DIR)/idtest.c $(SRC_DIR)/pgrptest.c $(SRC_DIR)/login.c $(SRC_DIR)/getty.c $(SRC_DIR)/sh.c $(SRC_DIR)/http.c $(SRC_DIR)/cp.c $(SRC_DIR)/mtop.c \
                $(SRC_DIR)/hello.py \
@@ -2231,6 +2239,13 @@ blur_test: tests/test_blur.c wm_blur.h | $(TOOLS_DIR)
 test-blur: blur_test
 	$(TOOLS_DIR)/blur_test
 
+# UTF-8 decoder host test (headers/utf8.h: valid forms, Latin-1 fallback).
+utf8_test: tests/test_utf8.c $(PROGS_DIR)/utf8.h | $(TOOLS_DIR)
+	$(CC) $(CFLAGS_HOST) -I. -o $(TOOLS_DIR)/utf8_test tests/test_utf8.c
+
+test-utf8: utf8_test
+	$(TOOLS_DIR)/utf8_test
+
 # Fluid dock magnification host test (headers/wm_dock.h: bell, ramp, sampler).
 dock_test: tests/test_dock.c wm_dock.h | $(TOOLS_DIR)
 	$(CC) $(CFLAGS_HOST) -I. -o $(TOOLS_DIR)/dock_test tests/test_dock.c
@@ -2267,7 +2282,7 @@ wl: os.img
 
 # Fast host unit suites, one command for CI (excludes test-tls, which
 # drives openssl servers, and the QEMU-backed BDD/MCP suites).
-test-host: sync_test cred_test perm_test vma_test futex_test percpu_rq_test batch_test rcu_test sanitize_test tick_test pipe_test panic_test pci_test httpd_test sign_test hal_test driver_test ktime_test randmix_test wm_test fx_test jelly_test chrome_test blur_test dock_test modifiers_test notify_test abi_test wl_test fat_test ext4_test lisp-host
+test-host: sync_test cred_test perm_test vma_test futex_test percpu_rq_test batch_test rcu_test sanitize_test tick_test pipe_test panic_test pci_test httpd_test sign_test hal_test driver_test ktime_test randmix_test wm_test fx_test jelly_test chrome_test blur_test dock_test utf8_test modifiers_test notify_test abi_test wl_test fat_test ext4_test lisp-host
 	$(TOOLS_DIR)/sync_test
 	$(TOOLS_DIR)/cred_test
 	$(TOOLS_DIR)/perm_test
@@ -2288,6 +2303,7 @@ test-host: sync_test cred_test perm_test vma_test futex_test percpu_rq_test batc
 	$(TOOLS_DIR)/chrome_test
 	$(TOOLS_DIR)/blur_test
 	$(TOOLS_DIR)/dock_test
+	$(TOOLS_DIR)/utf8_test
 	$(TOOLS_DIR)/modifiers_test
 	$(TOOLS_DIR)/notify_test
 	$(TOOLS_DIR)/abi_test
@@ -2405,6 +2421,9 @@ editor.o: kernel/editor.c kernel.h shell.h editor.h vga_fb.h kernel/console_in.h
 
 console_in.o: kernel/console_in.c kernel.h drivers/kbd.h drivers/xhci.h drivers/usbhid.h vga_fb.h kernel/console_in.h tty.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
+pty.o: kernel/pty.c kernel.h pty.h tty.h pipe.h
+	$(CC) $(CFLAGS_KERN) -c $< -o $@
+
 tty.o: kernel/tty.c tty.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
@@ -2468,7 +2487,7 @@ klog.o: kernel/klog.c kernel.h $(PROGS_DIR)/minios_abi.h
 exec.o: kernel/exec.c kernel.h $(BOOTDEFS) arch/x86/msr.h vga_fb.h sched.h drivers/kbd.h proc_sec.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-syscalls.o: kernel/syscalls.c kernel.h tty.h net.h tls.h $(BOOTDEFS) minifs.h ide.h block.h sched.h vga_fb.h pcspk.h sb16.h pcm2.h rtc.h lz4_kernel.h drivers/kbd.h arch/x86/hal_io.h arch/x86/msr.h zip.h futex.h batch.h rcu.h percpu_rq.h sanitize.h select_map.h syscalls_proc.h shell.h spawn.h driver.h pipe.h ktime.h randmix.h proc_sec.h tlb.h $(PROGS_DIR)/minios_abi.h
+syscalls.o: kernel/syscalls.c kernel.h tty.h pty.h net.h tls.h $(BOOTDEFS) minifs.h ide.h block.h sched.h vga_fb.h pcspk.h sb16.h pcm2.h rtc.h lz4_kernel.h drivers/kbd.h arch/x86/hal_io.h arch/x86/msr.h zip.h futex.h batch.h rcu.h percpu_rq.h sanitize.h select_map.h syscalls_proc.h shell.h spawn.h driver.h pipe.h ktime.h randmix.h proc_sec.h tlb.h $(PROGS_DIR)/minios_abi.h
 # NOTE: -Os, same pattern as shell.o (measured -3.5 KB vs -O1). The
 # dispatcher is a large switch, cold paths dominate; revalidate with
 # test_all.sh plus the syscall-heavy BDD scenarios after any change here.
@@ -2492,7 +2511,7 @@ ext4.o: fs/ext4.c kernel.h minifs.h ext4.h fsimg.h block.h
 fsimg.o: fs/fsimg.c kernel.h minifs.h fsimg.h block.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-kfile.o: fs/kfile.c kernel.h pipe.h
+kfile.o: fs/kfile.c kernel.h pipe.h pty.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 pcache.o: fs/pcache.c kernel.h pcache.h
@@ -2701,7 +2720,7 @@ tick.o: kernel/tick.c tick.h drivers/xhci.h drivers/usbhid.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 vga_fb.o: kernel/vga_fb.c vga_fb.h kernel.h rtc.h pcspk.h desktop_shortcuts.h \
-           third_party/stb/stb_api.h wm_geom.h wm_events.h wm_window.h wm_render.h wm_tiling.h wm_focus.h wm_notify.h wm_chrome.h wm_blur.h wm_dock.h avatar_data.h vga_fx.h wm_jelly.h kernel/vga_cursor.h $(PROGS_DIR)/minios_abi.h
+           third_party/stb/stb_api.h wm_geom.h wm_events.h wm_window.h wm_render.h wm_tiling.h wm_focus.h wm_notify.h wm_chrome.h wm_blur.h wm_dock.h avatar_data.h vga_fx.h wm_jelly.h kernel/vga_cursor.h $(PROGS_DIR)/minios_abi.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h
 # NOTE: -Os, same pattern as shell.o (measured -6.2 KB vs -O1). Revalidate
 # with test_gui_wm.py + test_gui_fashion.py (pixel proof) after any change.
 	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
@@ -2802,8 +2821,8 @@ acpi_hw.o: kernel/acpi_hw.c acpi.h acpi_hw.h kernel.h arch/x86/boot/bootdefs.h
 minifetch.o: kernel/minifetch.c minifetch.h kernel.h net.h minifs.h sched.h stb_api.h vga_fb.h rtc.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-kernel.elf: kernel.o cred.o perm.o console.o console_in.o tty.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o rtl8139.o virtio_net.o pcache.o $(KERN_TLS_OBJS) ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o signal.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o kernel.ld
-	$(LD) -m elf_x86_64 -T kernel.ld kernel.o cred.o perm.o console.o console_in.o tty.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o rtl8139.o virtio_net.o pcache.o $(KERN_TLS_OBJS) \
+kernel.elf: kernel.o cred.o perm.o console.o console_in.o tty.o pty.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o rtl8139.o virtio_net.o pcache.o $(KERN_TLS_OBJS) ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o signal.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o kernel.ld
+	$(LD) -m elf_x86_64 -T kernel.ld kernel.o cred.o perm.o console.o console_in.o tty.o pty.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o rtl8139.o virtio_net.o pcache.o $(KERN_TLS_OBJS) \
 	      ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o \
 	      sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o \
 	      stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o signal.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o -o $@
@@ -3156,7 +3175,7 @@ clean: saves-backup
 	rm -f .kaslrflag .kaslrflag-* .mutate-state Makefile.bak
 	rm -f *.log qemu.log qemu_trace.log qemu_trace2.log test_bdd.log
 	rm -f $(OBJ_DIR)/*.o
-	rm -f $(BIN_DIR)/lxhello.elf $(BIN_DIR)/ldhello.elf \
+	rm -f $(BIN_DIR)/lxhello.elf $(BIN_DIR)/lxpair.elf $(BIN_DIR)/lxpty.elf $(BIN_DIR)/ldhello.elf \
 	      $(BIN_DIR)/w1.elf $(BIN_DIR)/fib.elf $(BIN_DIR)/minigcc.elf \
 	      $(BIN_DIR)/cpl.elf $(BIN_DIR)/kmem.elf $(BIN_DIR)/nx.elf $(BIN_DIR)/mprot.elf $(BIN_DIR)/pcmap.elf $(BIN_DIR)/scfuzz.elf $(BIN_DIR)/forktest.elf $(BIN_DIR)/sigtest.elf $(BIN_DIR)/idtest.elf $(BIN_DIR)/pgrptest.elf \
 	      $(BIN_DIR)/mvrn.elf $(BIN_DIR)/execho.elf $(BIN_DIR)/aslr.elf $(BIN_DIR)/burn.elf $(BIN_DIR)/execthr.elf $(BIN_DIR)/mtop.elf \

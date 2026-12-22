@@ -82,7 +82,7 @@ QEMU boot.  Every command prints a `PASS:` marker; the host runner greps the
 serial log for these markers.  The script ships on the ramdisk (`progs/src/`)
 and is added to both `PROGS` and `MINIFS_FILES` in the Makefile.
 
-Categories tested (112 PASS):
+Categories tested (117 PASS):
 - **Boot/help**: boot banner, help, clear
 - **Filesystem**: ls (root, objects, bin), mkdir, cd, pwd, rm, cp
 - **Movements**: `mv` on the ramdisk, `mv` on MiniFS, missing source, existing destination
@@ -359,7 +359,7 @@ beat repair (a future per-CPU allocator starts from `kmalloc_aligned`).
 ```bash
 make                # zero warnings
 make lint           # cppcheck + -Wextra (ring-3) + clang-tidy curated + bash -n + abi-numbers + fork-stubs + sanitize-audit + addons, all green
-sh src/test_all.sh  # one-boot comprehensive non-interactive suite (112 PASS)
+sh src/test_all.sh  # one-boot comprehensive non-interactive suite (117 PASS)
 ./tools/test_bdd.sh  # all scenarios green (full interactive suite)
 python3 tools/test_gui_wm.py  # QMP pixel proof: gfx survives Alt+Tab/tile, taskbar button refocuses
 python3 tools/test_gui_icon_cwd.py  # QMP pixel proof: dock launch ignores shell cwd
@@ -424,7 +424,7 @@ one shot (`Makefile:2052`); it excludes `test-tls` (it drives OpenSSL
 servers) and the QEMU-backed BDD/MCP suites.
 
 The order is part of the contract: `make` (zero warnings) first, then the
-one-boot suite (`sh src/test_all.sh`, 112 PASS), then the full interactive
+one-boot suite (`sh src/test_all.sh`, 117 PASS), then the full interactive
 suite (`./tools/test_bdd.sh`), then the host suites and the mutation gate.
 The methodology behind that order (SDD, TDD, BDD, mutation testing, Boy
 Scout) lives in `CLAUDE.md` ("Development Methodology"); this file is the

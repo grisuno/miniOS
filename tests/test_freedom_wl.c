@@ -132,6 +132,41 @@ int main(void) {
         nl = wl_filter_wrap(&c, fb, wl_strlen(fb, 256L), (char *)fl, 4L, 32L);
         fails += check_host(nl == 1L && fl[0][0] == 's', "filter comment dropped");
     }
+    {
+        char fb[64];
+        char fl[8][10];
+        long nl;
+        wl_copy(fb, "aaa bbb ccc", 64L);
+        nl = wl_filter_wrap(&c, fb, wl_strlen(fb, 64L), (char *)fl, 8L, 10L);
+        fails += check_host(nl == 2L, "wrap lines");
+        fails += check_host(fl[0][0] == 'a' && fl[0][6] == 'b' && fl[0][7] == 0,
+            "wrap breaks at the space");
+        fails += check_host(fl[1][0] == 'c' && fl[1][2] == 'c' && fl[1][3] == 0,
+            "wrap keeps the word whole");
+    }
+    {
+        char fb[64];
+        char fl[8][16];
+        long nl;
+        wl_copy(fb, "&ntilde;&mdash;&deg;", 64L);
+        nl = wl_filter_wrap(&c, fb, wl_strlen(fb, 64L), (char *)fl, 8L, 16L);
+        fails += check_host(nl == 1L && (unsigned char)fl[0][0] == 0xF1 &&
+            fl[0][1] == '-' && (unsigned char)fl[0][2] == 0xB0,
+            "named entities render");
+        wl_copy(fb, "\xC3\xA9x", 64L);
+        nl = wl_filter_wrap(&c, fb, wl_strlen(fb, 64L), (char *)fl, 8L, 16L);
+        fails += check_host(nl == 1L && (unsigned char)fl[0][0] == 0xE9 &&
+            fl[0][1] == 'x', "utf8 folds to latin-1");
+        wl_copy(fb, "<ul><li>a<li>b</ul>", 64L);
+        nl = wl_filter_wrap(&c, fb, wl_strlen(fb, 64L), (char *)fl, 8L, 16L);
+        fails += check_host(nl == 3L && fl[1][0] == '-' && fl[1][1] == ' ' &&
+            fl[1][2] == 'a' && fl[2][0] == '-' && fl[2][2] == 'b',
+            "list items marked");
+        wl_copy(fb, "<blockquote>q</blockquote>", 64L);
+        nl = wl_filter_wrap(&c, fb, wl_strlen(fb, 64L), (char *)fl, 8L, 16L);
+        fails += check_host(fl[1][0] == '>' && fl[1][1] == ' ' && fl[1][2] == 'q',
+            "quote marked");
+    }
     fails += check_host(wl_scroll_clamp(&c, -5L, 100L) == 0L, "scroll negative");
     fails += check_host(wl_scroll_clamp(&c, 9999L, 100L) == 100L - 44L, "scroll top");
     fails += check_host(wl_scroll_clamp(&c, 7L, 10L) == 0L, "scroll short page");

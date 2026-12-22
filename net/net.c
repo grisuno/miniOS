@@ -454,11 +454,30 @@ struct net_udp_sock {
     struct net_udp_dgram q[NET_UDP_QUEUE];
 };
 
+/** Docstring: One anonymous AF_UNIX socket pair (socketpair(2)): two ends,
+ * each direction carried by a pipe ring (end d writes ring[d], end 1-d
+ * reads it), per-end nonblock/cloexec flags, and a datagram mode that keeps
+ * message boundaries with a two-byte length prefix. Buffers are heap-owned
+ * and released with the last end so .bss stays flat. */
+struct net_unix_pair {
+    int in_use;
+    int dgram;
+    int ends;
+    int open_end[2];
+    int nonblock[2];
+    int cloexec[2];
+    unsigned char *buf[2];
+    pipe_ring_t ring[2];
+};
+
 /** Docstring: Socket table, heap-owned since the .bss diet: 16 x 18 KB.
  * Null means the allocation failed and the stack stays down; every entry
  * point fails closed (alloc returns 0, fd checks refuse, the demux drops). */
 static struct net_tcp_sock *net_sockets = 0;
 static struct net_udp_sock *net_udp_sockets = 0;
+static struct net_unix_pair *net_unix_pairs = 0;
+static int net_fd_unix(long fd);
+static long net_unix_close(long fd);
 static int net_udp_deliver(const unsigned char sip[4], unsigned short sport,
                            unsigned short dport, const unsigned char *data,
                            unsigned len);
@@ -1025,6 +1044,7 @@ int net_test_inject_tcp(const unsigned char peer[4], unsigned short pport,
  *  Linux syscall ABI (docs/spec/network.md, "Linux socket ABI")
  * ================================================================ */
 
+#define LNX_AF_UNIX          1
 #define LNX_AF_INET          2
 #define LNX_SOCK_STREAM      1
 #define LNX_SOCK_DGRAM       2
@@ -1069,6 +1089,7 @@ int net_test_inject_tcp(const unsigned char peer[4], unsigned short pport,
 #define LNX_POLLHUP          0x010
 #define LNX_POLLNVAL         0x020
 #define LNX_EBADF            9
+#define LNX_EMFILE           24
 #define LNX_EAGAIN           11
 #define LNX_EFAULT           14
 #define LNX_EINVAL           22
@@ -1086,6 +1107,7 @@ int net_test_inject_tcp(const unsigned char peer[4], unsigned short pport,
 #define LNX_EALREADY         114
 #define LNX_EINPROGRESS      115
 #define NET_SEND_FLAGS_OK    (LNX_MSG_DONTWAIT | LNX_MSG_NOSIGNAL)
+#define NET_UNIX_FLAGS_OK    (LNX_MSG_DONTWAIT | LNX_MSG_PEEK)
 #define NET_RECV_FLAGS_OK    (LNX_MSG_PEEK | LNX_MSG_DONTWAIT | LNX_MSG_NOSIGNAL)
 
 static int net_fd_tcp(long fd) {
@@ -1375,6 +1397,7 @@ static long net_send_bytes(long fd, const unsigned char *buf, long len,
 long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen) {
     unsigned char ip[4];
     unsigned short port = 0;
+    if (net_fd_unix(fd)) return net_sys_unix_send(fd, buf, len, flags);
     if (!net_sys_is_socket(fd)) return -LNX_EBADF;
     if (flags & ~(long)NET_SEND_FLAGS_OK) return -LNX_EOPNOTSUPP;
     if (len < 0) return -LNX_EINVAL;
@@ -1389,6 +1412,10 @@ long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen
 
 long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen) {
     int nonblock;
+    if (net_fd_unix(fd)) {
+        if (from) return -LNX_EOPNOTSUPP;
+        return net_sys_unix_recv(fd, buf, len, flags);
+    }
     if (!net_sys_is_socket(fd)) return -LNX_EBADF;
     if (flags & ~(long)NET_RECV_FLAGS_OK) return -LNX_EOPNOTSUPP;
     if (len < 0) return -LNX_EINVAL;
@@ -1513,6 +1540,7 @@ long net_sys_sendmmsg(long fd, long vec, long vlen, long flags) {
 
 long net_sys_shutdown(long fd, long how) {
     (void)how;
+    if (net_fd_unix(fd)) return 0;
     if (net_fd_udp(fd)) return 0;
     if (!net_fd_tcp(fd)) return -LNX_EBADF;
     net_tcp_close(&net_sockets[fd - NET_FD_BASE]);
@@ -1521,6 +1549,7 @@ long net_sys_shutdown(long fd, long how) {
 }
 
 long net_sys_close(long fd) {
+    if (net_fd_unix(fd)) return net_unix_close(fd);
     if (net_fd_udp(fd)) {
         net_udp_sockets[fd - NET_UDP_FD_BASE].in_use = 0;
         return 0;
@@ -1642,6 +1671,7 @@ long net_sys_getpeername(long fd, long addr, long lenp) {
  * fork, so execve keeps them; docs/spec/network.md). */
 long net_sys_fcntl(long fd, long cmd, long arg) {
     int *nb, *ce;
+    if (net_fd_unix(fd)) return net_sys_unix_fcntl(fd, cmd, arg);
     if (net_fd_udp(fd)) {
         nb = &net_udp_sockets[fd - NET_UDP_FD_BASE].nonblock;
         ce = &net_udp_sockets[fd - NET_UDP_FD_BASE].cloexec;
@@ -1673,6 +1703,7 @@ long net_sys_fcntl(long fd, long cmd, long arg) {
  * as Linux answers it for a socket. arg is validated by the caller. */
 long net_sys_ioctl(long fd, long req, long arg) {
     int *nb, *ce;
+    if (net_fd_unix(fd)) return net_sys_unix_ioctl(fd, req, arg);
     if (net_fd_udp(fd)) {
         struct net_udp_sock *u = &net_udp_sockets[fd - NET_UDP_FD_BASE];
         nb = &u->nonblock;
@@ -1724,6 +1755,232 @@ static unsigned short net_socket_revents(long fd) {
     }
 }
 
+/* ================================================================
+ *  AF_UNIX socket pairs (socketpair(2), docs/spec/network.md)
+ * ================================================================ */
+
+/** Docstring: 1 when fd names a live end of an anonymous socket pair. */
+static int net_fd_unix(long fd) {
+    if (!net_unix_pairs || fd < NET_UNIX_FD_BASE ||
+        fd >= NET_UNIX_FD_BASE + 2 * NET_UNIX_PAIRS)
+        return 0;
+    return net_unix_pairs[(fd - NET_UNIX_FD_BASE) / 2]
+               .open_end[(fd - NET_UNIX_FD_BASE) & 1];
+}
+
+int net_sys_is_unix(long fd) {
+    return net_fd_unix(fd);
+}
+
+/** Docstring: The pair owning fd, or null. */
+static struct net_unix_pair *net_unix_of(long fd) {
+    if (!net_fd_unix(fd)) return 0;
+    return &net_unix_pairs[(fd - NET_UNIX_FD_BASE) / 2];
+}
+
+/** Docstring: Which end of its pair fd is (0 or 1). */
+static int net_unix_end(long fd) {
+    return (int)((fd - NET_UNIX_FD_BASE) & 1);
+}
+
+long net_sys_unix_socketpair(long family, long type, long protocol, long sv) {
+    struct net_unix_pair *p = 0;
+    int base = (int)(type & LNX_SOCK_TYPE_MASK);
+    int nonblock = (type & LNX_SOCK_NONBLOCK) != 0;
+    int cloexec = (type & LNX_SOCK_CLOEXEC) != 0;
+    int i, idx = -1;
+    if (family != LNX_AF_UNIX) return -LNX_EOPNOTSUPP;
+    if (type & ~(long)(LNX_SOCK_TYPE_MASK | LNX_SOCK_NONBLOCK | LNX_SOCK_CLOEXEC))
+        return -LNX_EINVAL;
+    if (protocol != 0) return -LNX_EPROTONOSUPPORT;
+    if (base != LNX_SOCK_STREAM && base != LNX_SOCK_DGRAM)
+        return -LNX_EPROTONOSUPPORT;
+    if (!sv) return -LNX_EFAULT;
+    if (!user_range_ok((unsigned long)sv, 2 * sizeof(int))) return -LNX_EFAULT;
+    if (!net_unix_pairs) return -12;
+    for (i = 0; i < NET_UNIX_PAIRS; i++)
+        if (!net_unix_pairs[i].in_use) { idx = i; break; }
+    if (idx < 0) return -LNX_EMFILE;
+    p = &net_unix_pairs[idx];
+    kmemset(p, 0, sizeof(*p));
+    p->buf[0] = (unsigned char *)kmalloc(NET_UNIX_BUF);
+    p->buf[1] = (unsigned char *)kmalloc(NET_UNIX_BUF);
+    if (!p->buf[0] || !p->buf[1]) {
+        kfree(p->buf[0]);
+        kfree(p->buf[1]);
+        p->buf[0] = p->buf[1] = 0;
+        return -12;
+    }
+    pipe_ring_init(&p->ring[0], p->buf[0], NET_UNIX_BUF);
+    pipe_ring_init(&p->ring[1], p->buf[1], NET_UNIX_BUF);
+    p->dgram = base == LNX_SOCK_DGRAM;
+    p->ends = 2;
+    p->open_end[0] = 1;
+    p->open_end[1] = 1;
+    p->nonblock[0] = nonblock;
+    p->nonblock[1] = nonblock;
+    p->cloexec[0] = cloexec;
+    p->cloexec[1] = cloexec;
+    p->in_use = 1;
+    ((int *)sv)[0] = (int)(NET_UNIX_FD_BASE + idx * 2);
+    ((int *)sv)[1] = (int)(NET_UNIX_FD_BASE + idx * 2 + 1);
+    return 0;
+}
+
+/** Docstring: Copy up to take bytes out of ring r into dst, restoring the
+ * ring afterwards when consume is 0 (MSG_PEEK). Caller holds the bytes.
+ */
+static unsigned net_unix_take(pipe_ring_t *r, unsigned char *dst,
+                              unsigned take, int consume) {
+    unsigned save_head = 0, save_count = 0, n;
+    if (!consume) { save_head = r->head; save_count = r->count; }
+    n = (unsigned)pipe_ring_read(r, dst, take);
+    if (!consume) { r->head = save_head; r->count = save_count; }
+    return n;
+}
+
+long net_sys_unix_recv(long fd, long buf, long len, long flags) {
+    struct net_unix_pair *p = net_unix_of(fd);
+    pipe_ring_t *r;
+    unsigned char *dst = (unsigned char *)buf;
+    int end, nonblock;
+    if (!p) return -LNX_EBADF;
+    if (flags & ~(long)NET_UNIX_FLAGS_OK) return -LNX_EOPNOTSUPP;
+    if (len < 0) return -LNX_EINVAL;
+    if (len > 0 && !user_range_ok((unsigned long)buf, (unsigned long)len))
+        return -LNX_EFAULT;
+    end = net_unix_end(fd);
+    r = &p->ring[end ^ 1];
+    nonblock = p->nonblock[end] || (flags & LNX_MSG_DONTWAIT);
+    for (;;) {
+        if (r->count > 0 || !r->wopen) break;
+        if (nonblock) return -LNX_EAGAIN;
+        yield();
+    }
+    if (r->count == 0) return 0;
+    if (p->dgram) {
+        unsigned char two[2] = { 0, 0 };
+        unsigned mlen, take, i;
+        net_unix_take(r, two, 2, 1);
+        mlen = (unsigned)two[0] | ((unsigned)two[1] << 8);
+        take = mlen < (unsigned)len ? mlen : (unsigned)len;
+        if (take && net_unix_take(r, dst, take, !(flags & LNX_MSG_PEEK)) != take)
+            return -LNX_EINVAL;
+        if (!(flags & LNX_MSG_PEEK))
+            for (i = take; i < mlen; i++)
+                net_unix_take(r, two, 1, 1);
+        return (long)take;
+    }
+    return (long)net_unix_take(r, dst, (unsigned)len, !(flags & LNX_MSG_PEEK));
+}
+
+long net_sys_unix_send(long fd, long buf, long len, long flags) {
+    struct net_unix_pair *p = net_unix_of(fd);
+    pipe_ring_t *r;
+    int end, nonblock;
+    if (!p) return -LNX_EBADF;
+    if (flags & ~(long)NET_SEND_FLAGS_OK) return -LNX_EOPNOTSUPP;
+    if (len < 0) return -LNX_EINVAL;
+    if (len > 0 && !user_range_ok((unsigned long)buf, (unsigned long)len))
+        return -LNX_EFAULT;
+    end = net_unix_end(fd);
+    r = &p->ring[end];
+    nonblock = p->nonblock[end] || (flags & LNX_MSG_DONTWAIT);
+    if (len == 0) return 0;
+    if (!r->ropen) return -LNX_EPIPE;
+    if (p->dgram) {
+        unsigned char two[2];
+        if (len + 2 > (long)r->cap) return -LNX_EMSGSIZE;
+        for (;;) {
+            if (!r->ropen) return -LNX_EPIPE;
+            if ((long)pipe_ring_space(r) >= len + 2) break;
+            if (nonblock) return -LNX_EAGAIN;
+            yield();
+        }
+        two[0] = (unsigned char)(len & 0xFF);
+        two[1] = (unsigned char)((len >> 8) & 0xFF);
+        pipe_ring_write(r, two, 2);
+        pipe_ring_write(r, (const unsigned char *)buf, (unsigned)len);
+        return len;
+    }
+    for (;;) {
+        unsigned n;
+        if (!r->ropen) return -LNX_EPIPE;
+        n = pipe_ring_write(r, (const unsigned char *)buf, (unsigned)len);
+        if (n > 0) return (long)n;
+        if (nonblock) return -LNX_EAGAIN;
+        yield();
+    }
+}
+
+int net_sys_unix_revents(long fd) {
+    struct net_unix_pair *p = net_unix_of(fd);
+    int end, rev = 0;
+    if (!p) return LNX_POLLNVAL;
+    end = net_unix_end(fd);
+    if (p->ring[end ^ 1].count > 0 || !p->ring[end ^ 1].wopen)
+        rev |= LNX_POLLIN;
+    if (p->ring[end].ropen && pipe_ring_space(&p->ring[end]) > 0)
+        rev |= LNX_POLLOUT;
+    if (!p->open_end[end ^ 1])
+        rev |= LNX_POLLHUP;
+    return rev;
+}
+
+/** Docstring: Release one end: the peer sees EOF on its read side and
+ * EPIPE on its write side; the last end frees the pair and its buffers. */
+static long net_unix_close(long fd) {
+    struct net_unix_pair *p = net_unix_of(fd);
+    int end;
+    if (!p) return -LNX_EBADF;
+    end = net_unix_end(fd);
+    p->open_end[end] = 0;
+    p->ends--;
+    pipe_ring_close_writer(&p->ring[end]);
+    pipe_ring_close_reader(&p->ring[end ^ 1]);
+    if (p->ends <= 0) {
+        kfree(p->buf[0]);
+        kfree(p->buf[1]);
+        p->buf[0] = p->buf[1] = 0;
+        p->in_use = 0;
+    }
+    return 0;
+}
+
+long net_sys_unix_fcntl(long fd, long cmd, long arg) {
+    struct net_unix_pair *p = net_unix_of(fd);
+    int end;
+    if (!p) return -LNX_EBADF;
+    end = net_unix_end(fd);
+    switch (cmd) {
+    case LNX_F_GETFL: return LNX_O_RDWR | (p->nonblock[end] ? LNX_O_NONBLOCK : 0);
+    case LNX_F_SETFL: p->nonblock[end] = (arg & LNX_O_NONBLOCK) != 0; return 0;
+    case LNX_F_GETFD: return p->cloexec[end] ? LNX_FD_CLOEXEC : 0;
+    case LNX_F_SETFD: p->cloexec[end] = (arg & LNX_FD_CLOEXEC) != 0; return 0;
+    default: return -LNX_EINVAL;
+    }
+}
+
+long net_sys_unix_ioctl(long fd, long req, long arg) {
+    struct net_unix_pair *p = net_unix_of(fd);
+    int end;
+    if (!p) return -LNX_EBADF;
+    end = net_unix_end(fd);
+    if (req == LNX_FIONREAD) {
+        if (!user_range_ok((unsigned long)arg, sizeof(int))) return -LNX_EFAULT;
+        *(int *)arg = (int)p->ring[end ^ 1].count;
+        return 0;
+    }
+    if (req == LNX_FIONBIO) {
+        if (!user_range_ok((unsigned long)arg, sizeof(int))) return -LNX_EFAULT;
+        p->nonblock[end] = *(const int *)arg != 0;
+        return 0;
+    }
+    if (req == LNX_FIOCLEX) { p->cloexec[end] = 1; return 0; }
+    if (req == LNX_FIONCLEX) { p->cloexec[end] = 0; return 0; }
+    return -LNX_ENOTTY;
+}
+
 long net_sys_poll(long fds, long nfds, long timeout_ms) {
     /* Linux pollfd: int fd; short events; short revents. Every entry's
      * revents is written (zero when not ready), a negative fd is skipped,
@@ -1744,8 +2001,10 @@ long net_sys_poll(long fds, long nfds, long timeout_ms) {
             unsigned short revents = 0;
             kmemcpy(&fd, entry, 4);
             kmemcpy(&events, entry + 4, 2);
-            if (fd >= NET_FD_BASE && fd < NET_UDP_FD_BASE + NET_UDP_SOCKETS) {
-                revents = (unsigned short)(net_socket_revents(fd) &
+            if (fd >= NET_FD_BASE && fd < NET_UNIX_FD_BASE + 2 * NET_UNIX_PAIRS) {
+                int rev = net_fd_unix(fd) ? net_sys_unix_revents(fd)
+                                         : net_socket_revents(fd);
+                revents = (unsigned short)(rev &
                     (events | LNX_POLLERR | LNX_POLLHUP | LNX_POLLNVAL));
             } else if (fd >= 0) {
                 revents = (unsigned short)(kfd_poll_revents(fd) &
@@ -1878,5 +2137,11 @@ void net_init(void) {
         kmemset(net_udp_sockets, 0, NET_UDP_SOCKETS * sizeof(*net_udp_sockets));
     else
         kprintf("net: no datagram socket table (out of memory)\n");
+    net_unix_pairs = (struct net_unix_pair *)kmalloc(NET_UNIX_PAIRS *
+                                                     sizeof(*net_unix_pairs));
+    if (net_unix_pairs)
+        kmemset(net_unix_pairs, 0, NET_UNIX_PAIRS * sizeof(*net_unix_pairs));
+    else
+        kprintf("net: no socket-pair table (out of memory)\n");
     net_register_symbols();
 }

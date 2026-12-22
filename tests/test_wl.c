@@ -531,6 +531,42 @@ int main(void) {
     }
 
     {
+        unsigned char src4[4] = {0, 100, 200, 255};
+        unsigned char dst4[4];
+        unsigned char dst16[16];
+        unsigned char uni4[4] = {42, 42, 42, 42};
+        unsigned char uni16[16];
+        unsigned char big[8 * 8];
+        unsigned char small[4 * 4];
+        int i;
+        CHECK(wl_scale_bilinear(dst4, 2, 2, src4, 2, 2) == WL_ERR_OK,
+            "bilinear identity ok");
+        CHECK(dst4[0] == 0 && dst4[1] == 100 && dst4[2] == 200
+            && dst4[3] == 255, "bilinear identity exact");
+        CHECK(wl_scale_bilinear(dst16, 4, 4, src4, 2, 2) == WL_ERR_OK,
+            "bilinear upscale ok");
+        CHECK(dst16[0] == 0 && dst16[3] == 100 && dst16[12] == 200
+            && dst16[15] == 255, "bilinear corners exact");
+        CHECK(dst16[1] > 0 && dst16[1] < 100, "bilinear interpolates x");
+        CHECK(dst16[4] > 0 && dst16[4] < 100, "bilinear interpolates y");
+        CHECK(wl_scale_bilinear(uni16, 4, 4, uni4, 2, 2) == WL_ERR_OK,
+            "bilinear uniform ok");
+        for (i = 0; i < 16; i++)
+            if (uni16[i] != 42) break;
+        CHECK(i == 16, "bilinear uniform stays uniform");
+        for (i = 0; i < 64; i++) big[i] = (unsigned char)(i * 4);
+        CHECK(wl_scale_bilinear(small, 4, 4, big, 8, 8) == WL_ERR_OK,
+            "bilinear downscale ok");
+        CHECK(small[0] == 18, "bilinear downscale averages the first quadrant");
+        CHECK(wl_scale_bilinear(0, 4, 4, src4, 2, 2) == WL_ERR_BOUND,
+            "bilinear null refused");
+        CHECK(wl_scale_bilinear(dst16, 0, 4, src4, 2, 2) == WL_ERR_BOUND,
+            "bilinear zero refused");
+        CHECK(wl_scale_bilinear(dst16, 801, 4, src4, 2, 2) == WL_ERR_BOUND,
+            "bilinear oversize refused");
+    }
+
+    {
         wl_comp_t w;
         wl_client_t wc;
         unsigned int a = 0;

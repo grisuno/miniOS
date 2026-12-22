@@ -469,7 +469,7 @@ extern char fs_cwd[];
  * ========================================================================= */
 #define EOF (-1)
 
-typedef struct {
+typedef struct kfile {
     RDFile  *rf;
     unsigned pos;
     char    *wbuf;    /* write buffer for created files */
@@ -492,6 +492,9 @@ typedef struct {
     int      is_dir;      /* 1 = directory handle read by getdents64(217) */
     unsigned dir_off;     /* next entry index in the directory listing */
     char     dir_path[RAMDISK_FNAME_LEN]; /* resolved dir path, trailing '/' */
+    int      is_pty;      /* 1 = end of a pty pair (kernel/pty.c) */
+    int      pty_idx;     /* pair index when is_pty */
+    int      pty_master;  /* 1 = master end, 0 = slave (tty) end */
 } KFILE;
 
 KFILE *kfopen(const char *path, const char *mode);
@@ -522,7 +525,12 @@ int    kfclose(KFILE *f);
 #define EINVAL 22
 #define EFBIG 27
 #define ENOSPC 28
+#define EAGAIN 11
+#define ENODEV 19
+#define EMFILE 24
+#define ENOTTY 25
 #define ESPIPE 29
+#define EPIPE 32
 #define ENAMETOOLONG 36
 #endif
 extern int kerrno;

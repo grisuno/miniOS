@@ -59,6 +59,10 @@ void nk_build_palette(unsigned char *pal768);
 /* 8x8 bitmap font (ASCII 32..127), shared with the rasterizer. */
 extern const uint8_t nk_font8x8[96][8];
 
+/* Resolve one code point to its 8-row glyph: ASCII from nk_font8x8, the
+ * extended set (font_ext.h) for UTF-8 text, '?' for the rest. */
+const uint8_t *nk_glyph_cp(unsigned long cp);
+
 /* The nk_user_font for this backend: 8x8 monospace. */
 struct nk_user_font nk_minios_font(void);
 

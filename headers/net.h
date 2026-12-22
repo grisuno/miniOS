@@ -80,6 +80,12 @@
 #define NET_UDP_FD_BASE       (NET_FD_BASE + NET_SOCKETS)
 #define NET_UDP_EPHEMERAL_MIN 50000
 #define NET_UDP_EPHEMERAL_MAX 59999
+/* AF_UNIX socket pairs (socketpair(2)): a third descriptor range after the
+ * datagram table, two ends per pair, each direction carried by a pipe ring
+ * (pipe.h) so a stream read/write reuses the kernel-tested ring arithmetic. */
+#define NET_UNIX_PAIRS        8
+#define NET_UNIX_FD_BASE      (NET_UDP_FD_BASE + NET_UDP_SOCKETS)
+#define NET_UNIX_BUF          4096
 #define NET_SOCKADDR_IN_LEN   16
 /* struct msghdr / struct mmsghdr layout on x86-64. */
 #define NET_MSGHDR_LEN        56
@@ -107,6 +113,16 @@ long net_sys_sendmsg(long fd, long msg, long flags);
 long net_sys_sendmmsg(long fd, long vec, long vlen, long flags);
 long net_sys_fcntl(long fd, long cmd, long arg);
 long net_sys_ioctl(long fd, long req, long arg);
+/* AF_UNIX socket pairs: socketpair(2) plus the per-end read/write/poll
+ * verbs the fd dispatch routes to. No pathname namespace yet: only
+ * anonymous pairs, no SCM_RIGHTS ancillary data. */
+int  net_sys_is_unix(long fd);
+long net_sys_unix_socketpair(long family, long type, long protocol, long sv);
+long net_sys_unix_recv(long fd, long buf, long len, long flags);
+long net_sys_unix_send(long fd, long buf, long len, long flags);
+int  net_sys_unix_revents(long fd);
+long net_sys_unix_fcntl(long fd, long cmd, long arg);
+long net_sys_unix_ioctl(long fd, long req, long arg);
 void net_register_symbols(void);
 
 /* Shell commands */

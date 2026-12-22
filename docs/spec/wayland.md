@@ -52,10 +52,11 @@ header-only pattern as the `wm_*.h` contracts.
   a nine-message synthetic session fed in two chunks split mid-header.
   Either future carrier (kernel `pipe()` as new nr 22 handler, or
   MiniFS mailbox files as a zero-kernel interim) feeds the stream
-  unchanged. The kernel audit behind this stands: no `pipe()`
-  handler exists, sockets serve TCP only, and there is no `AF_UNIX`,
-  `socketpair`, `SCM_RIGHTS` or `dup`, so live multi-process bytes
-  are Phase 3, never assumed here.
+  unchanged. Since then the kernel grew `AF_UNIX` socket pairs
+  (`socketpair(2)`, docs/spec/network.md): the compositor transport can
+  move to them, but `wlcomp` still speaks the mailbox, so live
+  multi-process bytes over a real socket are a planned step, never
+  assumed here. `SCM_RIGHTS` ancillary data is still absent.
 - I carry live multiprocess bytes on mailbox files (ADR-0026):
   one wire message per file under `/shm/wl/<box>-<seq>.msg`
   (`WLMB` magic plus sequence), pixels beside it as `<box>.raw`

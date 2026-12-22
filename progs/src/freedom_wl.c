@@ -31,6 +31,7 @@
 #include "minios_abi.h"
 #include "vga_fb.h"
 #include "nk_palette.h"
+#include "utf8.h"
 #include "wl/wl_mini.h"
 
 #include <stdio.h>
@@ -40,6 +41,7 @@
 #include <sys/socket.h>
 
 int net_dns_resolve(const char *host);
+const unsigned char *nk_glyph_cp(unsigned long cp);
 int tls_handshake(int fd, char *host);
 int tls_send(int fd, char *buf, int len);
 int tls_recv(int fd, char *buf, int len);
@@ -705,6 +707,38 @@ static long wl_scroll_clamp(FreedomWlConfig *c, long off, long nlines) {
 }
 
 /** HTML to wrapped text lines over a flat line array. */
+/** Named HTML entity to the byte it renders as: Latin-1 for the glyphs the
+ * 8x8 font carries (accents, punctuation), an ASCII stand-in for the rest.
+ * Unknown names report -1 and render as '?'. */
+static long wl_entity_named(const char *ent) {
+    static const struct { const char *name; long ch; } ents[] = {
+        { "nbsp", 0xA0 }, { "iexcl", 0xA1 }, { "uml", 0xA8 },
+        { "ordf", 0xAA }, { "not", 0xAC }, { "deg", 0xB0 },
+        { "plusmn", 0xB1 }, { "acute", 0xB4 }, { "middot", 0xB7 },
+        { "ordm", 0xBA }, { "iquest", 0xBF }, { "Ccedil", 0xC7 },
+        { "Ntilde", 0xD1 }, { "times", 0xD7 }, { "aacute", 0xE1 },
+        { "eacute", 0xE9 }, { "iacute", 0xED }, { "ntilde", 0xF1 },
+        { "oacute", 0xF3 }, { "uacute", 0xFA }, { "uuml", 0xFC },
+        { "ccedil", 0xE7 },
+        { "laquo", '<' }, { "raquo", '>' }, { "mdash", '-' },
+        { "ndash", '-' }, { "minus", '-' }, { "hellip", '.' },
+        { "bull", '*' }, { "divide", '/' }, { "euro", 'E' },
+        { "pound", '#' }, { "cent", 'c' }, { "copy", 'c' },
+        { "reg", 'r' }, { "trade", 't' }, { "micro", 'u' },
+        { "Agrave", 'A' }, { "Aacute", 'A' }, { "Atilde", 'A' },
+        { "Egrave", 'E' }, { "Eacute", 'E' }, { "Iacute", 'I' },
+        { "Oacute", 'O' }, { "Uacute", 'U' }, { "Uuml", 'U' },
+        { "agrave", 'a' }, { "egrave", 'e' }, { "igrave", 'i' },
+        { "ograve", 'o' }, { "ugrave", 'u' },
+        { "frac12", '/' }, { "sup2", '2' }, { "sup3", '3' },
+    };
+    unsigned i;
+    for (i = 0; i < sizeof(ents) / sizeof(ents[0]); i++)
+        if (strcmp(ents[i].name, ent) == 0)
+            return ents[i].ch;
+    return -1L;
+}
+
 static long wl_filter_wrap(FreedomWlConfig *c, char *body, long n, char *lines, long maxlines, long linelen) {
     long li;
     long co;
@@ -720,6 +754,8 @@ static long wl_filter_wrap(FreedomWlConfig *c, char *body, long n, char *lines, 
     long k;
     long v;
     long d;
+    long brk;
+    const char *prefix;
     char tag[WL_TAG_MAX];
     char ent[WL_ENT_MAX];
     char name[WL_TAG_MAX];
@@ -736,10 +772,20 @@ static long wl_filter_wrap(FreedomWlConfig *c, char *body, long n, char *lines, 
     closing = 0L;
     tagnlen = 0L;
     entlen = -1L;
+    brk = -1L;
+    prefix = "";
     while (i < n) {
         long ch;
-        ch = (unsigned char)body[i];
-        i++;
+        if ((unsigned char)body[i] >= 0x80) {
+            unsigned long cp = 0;
+            int used = utf8_next((const unsigned char *)body + i, (int)(n - i), &cp);
+            if (used <= 0) used = 1;
+            i += used;
+            ch = (cp <= 0xFFUL) ? (long)cp : '?';
+        } else {
+            ch = (unsigned char)body[i];
+            i++;
+        }
         entdone = 0L;
         if (incomment) {
             if (ch == '>' && i >= 3L && body[i - 2L] == '-' && body[i - 3L] == '-') {
@@ -785,6 +831,11 @@ static long wl_filter_wrap(FreedomWlConfig *c, char *body, long n, char *lines, 
                 } else if (name[0] == 'd' && name[1] == 'i' && name[2] == 'v') {
                     goto wl_newline;
                 } else if (name[0] == 'l' && name[1] == 'i' && name[2] == 0) {
+                    if (!closing) prefix = "- ";
+                    goto wl_newline;
+                } else if (name[0] == 'b' && name[1] == 'l' && name[2] == 'o' &&
+                           name[3] == 'c' && name[4] == 'k' && name[5] == 'q') {
+                    if (!closing) prefix = "> ";
                     goto wl_newline;
                 } else if (name[0] == 't' && name[1] == 'r' && name[2] == 0) {
                     goto wl_newline;
@@ -793,6 +844,10 @@ static long wl_filter_wrap(FreedomWlConfig *c, char *body, long n, char *lines, 
                 }
                 continue;
 wl_newline:
+                while (co > 0L && lines[li * linelen + co - 1L] == ' ') {
+                    co--;
+                    lines[li * linelen + co] = 0;
+                }
                 if (co > 0L || li == 0L) {
                     li++;
                     if (li >= maxlines) {
@@ -803,6 +858,13 @@ wl_newline:
                     co = 0L;
                     lines[li * linelen] = 0;
                 }
+                brk = -1L;
+                for (k = 0L; prefix[k] && co + 1L < linelen; k++) {
+                    lines[li * linelen + co] = prefix[k];
+                    co++;
+                    lines[li * linelen + co] = 0;
+                }
+                prefix = "";
                 continue;
             }
             if (tagnlen + 1L < WL_TAG_MAX) {
@@ -858,9 +920,13 @@ wl_newline:
                         }
                     }
                 }
+                if (entemit < 0L) {
+                    entemit = wl_entity_named(ent);
+                }
                 entlen = -1L;
                 entdone = 1L;
-                if (entemit < 32L || entemit > 126L) {
+                if (entemit < 32L || (entemit > 126L && entemit < 160L) ||
+                    entemit > 255L) {
                     entemit = '?';
                 }
                 ch = entemit;
@@ -902,7 +968,7 @@ wl_newline:
             ch = (ch == '\n') ? -2L : 32L;
         } else if (ch == 32L) {
             ch = 32L;
-        } else if (ch < 32L || ch > 126L) {
+        } else if (ch < 32L || (ch > 126L && ch < 160L)) {
             ch = '?';
         }
         if (ch == -2L) {
@@ -922,17 +988,46 @@ wl_newline:
             continue;
         }
         if (co + 1L >= linelen) {
-            li++;
-            if (li >= maxlines) {
-                li = maxlines - 1L;
+            if (brk > 0L) {
+                long tail = co - (brk + 1L);
+                li++;
+                if (li >= maxlines) {
+                    li = maxlines - 1L;
+                    lines[li * linelen] = 0;
+                    return li + 1L;
+                }
+                for (k = 0L; k < tail; k++) {
+                    lines[li * linelen + k] = lines[(li - 1L) * linelen + brk + 1L + k];
+                }
+                lines[(li - 1L) * linelen + brk] = 0;
+                co = tail;
+                while (co > 0L && lines[li * linelen + co - 1L] == ' ') {
+                    co--;
+                }
+                lines[li * linelen + co] = 0;
+            } else {
+                li++;
+                if (li >= maxlines) {
+                    li = maxlines - 1L;
+                    lines[li * linelen] = 0;
+                    return li + 1L;
+                }
+                co = 0L;
                 lines[li * linelen] = 0;
-                return li + 1L;
             }
-            co = 0L;
-            lines[li * linelen] = 0;
+            brk = -1L;
+            for (k = co - 1L; k >= 0L; k--) {
+                if (lines[li * linelen + k] == ' ') {
+                    brk = k;
+                    break;
+                }
+            }
             if (ch == 32L) {
                 continue;
             }
+        }
+        if (ch == 32L) {
+            brk = co;
         }
         lines[li * linelen + co] = (char)ch;
         co++;
@@ -1474,13 +1569,15 @@ static long wl_render(FreedomWlConfig *c, long off) {
                     ch = 32L;
                 }
             }
-            if (ch < 32L || ch > 126L) {
+            if (ch < 32L || (ch > 126L && ch < 160L)) {
                 ch = '?';
             }
+            {
+            const unsigned char *gl = nk_glyph_cp((unsigned long)ch);
             for (row = 0L; row < c->font_h; row++) {
                 unsigned char bits;
                 long px;
-                bits = nk_font8x8[ch - 32L][row];
+                bits = gl[row];
                 for (px = 0L; px < c->font_w; px++) {
                     long ink;
                     if (bits & (0x80 >> px)) {
@@ -1490,6 +1587,7 @@ static long wl_render(FreedomWlConfig *c, long off) {
                     }
                     fb[(r * c->font_h + row) * c->surface_w + col * c->font_w + px] = (unsigned char)ink;
                 }
+            }
             }
         }
     }
@@ -1507,13 +1605,15 @@ static long wl_render(FreedomWlConfig *c, long off) {
         if (ch == 0L) {
             break;
         }
-        if (ch < 32L || ch > 126L) {
+        if (ch < 32L || (ch > 126L && ch < 160L)) {
             ch = '?';
         }
+        {
+        const unsigned char *gl = nk_glyph_cp((unsigned long)ch);
         for (row = 0L; row < c->font_h; row++) {
             unsigned char bits;
             long px;
-            bits = nk_font8x8[ch - 32L][row];
+            bits = gl[row];
             for (px = 0L; px < c->font_w; px++) {
                 long ink;
                 if (bits & (0x80 >> px)) {
@@ -1523,6 +1623,7 @@ static long wl_render(FreedomWlConfig *c, long off) {
                 }
                 fb[(c->text_rows * c->font_h + row) * c->surface_w + col * c->font_w + px] = (unsigned char)ink;
             }
+        }
         }
     }
     return freedom_wl_sys_present(c->present_buf, 0L);

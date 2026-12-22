@@ -129,6 +129,9 @@ int main(void) {
     check_theme_file("progs/etc/themes/amber");
     check_theme_file("progs/etc/themes/forest");
     check_theme_file("progs/etc/themes/slate");
+    check_theme_file("progs/etc/themes/basalt");
+    check_theme_file("progs/etc/themes/paper");
+    check_theme_file("progs/etc/themes/glass");
 
     f = fopen("progs/etc/themes/current", "r");
     CHECK(f != 0, "current opens");

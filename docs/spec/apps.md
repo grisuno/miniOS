@@ -315,9 +315,9 @@ click cycles `etc/themes/` in ramdisk order with wraparound, writing
 the choice back; `wm state` reports it as `wm: theme <name>` (BDD-pinned)
 so the widget is serial-observable. Proof: `file --selftest` prints
 the active theme name (BDD pins `theme dark`), `make test-theme` pins
-the contract plus all five shipped files (`dark light amber forest
-slate`, 32 keys each, unique, palette-exact, `current` naming an
-existing file). Build: `make progs/bin/nuklear.elf` (or just `make` to
+the contract plus all eight shipped files (`dark light amber forest
+slate basalt paper glass`, 32 keys each, unique, palette-exact, `current`
+naming an existing file). Build: `make progs/bin/nuklear.elf` (or just `make` to
 rebuild everything).
 
 ### Lua (`lua.elf`)

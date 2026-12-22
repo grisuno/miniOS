@@ -41,6 +41,7 @@
 #include "sanitize.h"
 #include "perm.h"
 #include "select_map.h"
+#include "pty.h"
 #include "driver.h"
 #include "syscalls_proc.h"
 #include "shell.h"
@@ -1301,6 +1302,7 @@ static long sys_linux_read(long a1, long a2, long a3, long a4, long a5, long a6)
         kprintf("READ: EFAULT fd=%ld buf=%lx cnt=%ld\n", a1, a2, a3);
         return EFAULT;
     }
+    if (net_sys_is_unix(a1)) return net_sys_unix_recv(a1, a2, a3, 0);
     if (net_sys_is_socket(a1)) {
         if (a3 > 0) { SANITIZE_RANGE(a2, (unsigned long)a3); }
         return net_sys_recvfrom(a1, a2, a3, 0, 0, 0);
@@ -1315,7 +1317,8 @@ static long sys_linux_read(long a1, long a2, long a3, long a4, long a5, long a6)
             KFILE *o = kfd_get(0);
             if (o) {
                 long r = (long)kfread(buf, 1, (unsigned long)cnt, o);
-                int retry = (r == 0 && kpipe_empty_wopen(o)) ? 1 : 0;
+                int retry = (r == 0 && (kpipe_empty_wopen(o) ||
+                    (o->is_pty && o->nonblock && !pty_at_eof(o)))) ? 1 : 0;
                 kfd_put(o);
                 if (retry) return -11;
                 return r;
@@ -1328,7 +1331,9 @@ static long sys_linux_read(long a1, long a2, long a3, long a4, long a5, long a6)
         KFILE *f = kfd_get((int)a1);
         if (f) {
             long r = kfile_user_read(f, buf, cnt);
+            int again = (r == 0 && f->is_pty && f->nonblock && !pty_at_eof(f));
             kfd_put(f);
+            if (again) return -11;
             return r;
         }
     }
@@ -1342,6 +1347,7 @@ static long sys_linux_read(long a1, long a2, long a3, long a4, long a5, long a6)
  * description goes through kfile_user_write. */
 static long fd_write(long fd, const char *buf, long cnt) {
     long i;
+    if (net_sys_is_unix(fd)) return net_sys_unix_send(fd, (long)buf, cnt, 0);
     if (net_sys_is_socket(fd)) return net_sys_sendto(fd, (long)buf, cnt, 0, 0, 0);
     if (fd == 1 || fd == 2) {
         KFILE *o = kfd_get((int)fd);
@@ -1357,7 +1363,10 @@ static long fd_write(long fd, const char *buf, long cnt) {
         KFILE *f = kfd_get((int)fd);
         if (f) {
             long r = kfile_user_write(f, buf, cnt);
+            int pty = f->is_pty;
+            int nb = f->nonblock;
             kfd_put(f);
+            if (pty && r == 0 && nb) return -11;
             return r;
         }
     }
@@ -1668,7 +1677,7 @@ static long sys_linux_fcntl(long a1, long a2, long a3, long a4, long a5, long a6
     KFILE *f;
     long r;
     (void)a4; (void)a5; (void)a6;
-    if (net_sys_is_socket(a1)) return net_sys_fcntl(a1, a2, a3);
+    if (net_sys_is_socket(a1) || net_sys_is_unix(a1)) return net_sys_fcntl(a1, a2, a3);
     if (a1 < 0 || a1 >= KFD_MAX) return -9;
     f = kfd_get((int)a1);
     if (!f && a1 >= FD_STD_COUNT) return -9;
@@ -1730,8 +1739,10 @@ static long sys_linux_close_range(long a1, long a2, long a3, long a4, long a5, l
     }
     for (fd = lo; fd <= hi && fd < KFD_MAX; fd++)
         if (fd >= FD_STD_COUNT) sys_linux_close((long)fd, 0, 0, 0, 0, 0);
-    for (fd = NET_FD_BASE; fd < (unsigned long)(NET_UDP_FD_BASE + NET_UDP_SOCKETS); fd++)
-        if (fd >= lo && fd <= hi && net_sys_is_socket((long)fd)) net_sys_close((long)fd);
+    for (fd = NET_FD_BASE; fd < (unsigned long)(NET_UNIX_FD_BASE + 2 * NET_UNIX_PAIRS); fd++)
+        if (fd >= lo && fd <= hi &&
+            (net_sys_is_socket((long)fd) || net_sys_is_unix((long)fd)))
+            net_sys_close((long)fd);
     return 0;
 }
 
@@ -1766,7 +1777,9 @@ int kfd_poll_revents(int fd) {
         if (fd >= FD_STD_COUNT) return NET_POLLNVAL;
         return fd == 0 ? 0 : NET_POLLOUT;
     }
-    if (f->is_eventfd) {
+    if (f->is_pty) {
+        rev = pty_poll(f);
+    } else if (f->is_eventfd) {
         if (kevent_readable(f)) rev |= NET_POLLIN;
         if (kevent_writable(f)) rev |= NET_POLLOUT;
     } else if (f->is_pipe) {
@@ -2634,6 +2647,7 @@ mremap_out:
 /* Bytes a read of f would return now (FIONREAD). */
 static int kfile_readable_bytes(KFILE *f) {
     unsigned avail = 0;
+    if (f->is_pty) return pty_readable(f);
     if (f->is_eventfd) return f->efd_count ? (int)sizeof(f->efd_count) : 0;
     if (f->is_pipe) {
         if (kpipe_state(f, &avail, 0, 0, 0) != 0) return 0;
@@ -2657,7 +2671,7 @@ static long sys_linux_ioctl(long a1, long a2, long a3, long a4, long a5, long a6
     long r;
     (void)a4; (void)a5; (void)a6;
     if (a2 == LINUX_FIONREAD || a2 == LINUX_FIONBIO) { SANITIZE_RANGE(a3, LINUX_IOCTL_INT); }
-    if (net_sys_is_socket(a1)) return net_sys_ioctl(a1, a2, a3);
+    if (net_sys_is_socket(a1) || net_sys_is_unix(a1)) return net_sys_ioctl(a1, a2, a3);
     if (a1 < 0 || a1 >= KFD_MAX) return -9;
     f = kfd_get((int)a1);
     if (!f) {
@@ -2682,6 +2696,10 @@ static long sys_linux_ioctl(long a1, long a2, long a3, long a4, long a5, long a6
             ws[3] = 0;
         }
         return 0;
+    }
+    if (f->is_pty) {
+        r = pty_ioctl(f, a2, a3);
+        if (r != -LINUX_ENOTTY) { kfd_put(f); return r; }
     }
     switch (a2) {
     case LINUX_FIONREAD: *(int *)a3 = kfile_readable_bytes(f); r = 0; break;
@@ -2743,6 +2761,12 @@ static long sys_linux_faccessat(long a1, long a2, long a3, long a4, long a5, lon
 static long sys_linux_socket(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a4; (void)a5; (void)a6;
     return net_sys_socket(a1, a2, a3);
+}
+
+static long sys_linux_socketpair(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a5; (void)a6;
+    if (a4) { SANITIZE_RANGE(a4, 2 * sizeof(int)); }
+    return net_sys_unix_socketpair(a1, a2, a3, a4);
 }
 
 static long sys_linux_connect(long a1, long a2, long a3, long a4, long a5, long a6) {
@@ -3617,6 +3641,7 @@ static const minios_syscall_entry_t linux_syscall_table[LINUX_SYSCALL_COUNT] = {
     [50]  = { sys_linux_listen,       "listen" },
     [51]  = { sys_linux_getsockname,  "getsockname" },
     [52]  = { sys_linux_getpeername,  "getpeername" },
+    [53]  = { sys_linux_socketpair,   "socketpair" },
     [54]  = { sys_linux_setsockopt,   "setsockopt" },
     [55]  = { sys_linux_getsockopt,   "getsockopt" },
     [56]  = { sys_linux_clone,        "clone" },

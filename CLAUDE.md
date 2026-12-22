@@ -132,7 +132,7 @@ mutants to touched files (`tools/wm_scoped.sh`, `tools/wl_scoped.sh`,
 ```bash
 make                        # zero warnings
 make lint                   # cppcheck, -Wextra ring-3, clang-tidy, bash -n, abi-numbers, fork-stubs, sanitize, addons, anchors
-sh src/test_all.sh          # one-boot non-interactive suite (112 PASS)
+sh src/test_all.sh          # one-boot non-interactive suite (117 PASS)
 ./tools/test_bdd.sh         # full interactive suite
 python3 tools/test_gui_wm.py        # gfx survives Alt+Tab/tile, taskbar refocus
 python3 tools/test_gui_icon_cwd.py  # dock launch ignores shell cwd

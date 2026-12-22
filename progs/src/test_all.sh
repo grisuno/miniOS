@@ -156,6 +156,10 @@ wm state
 echo PASS: wm-state-ok
 fx
 echo PASS: fx-ok
+wm fx modern
+echo PASS: wm-fx-modern-ok
+wm fx nostalgia
+echo PASS: wm-fx-nostalgia-ok
 wm minimize
 wm minimize
 fx
@@ -266,6 +270,8 @@ echo PASS: host-zip-ok
 # === ELF PROGRAMS ===
 run bin/lxhello.elf
 echo PASS: lxhello-ok
+run bin/lxpair.elf
+run bin/lxpty.elf
 run bin/cpl.elf
 echo PASS: cpl-ok
 run bin/kmem.elf

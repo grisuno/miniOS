@@ -1,6 +1,7 @@
 #include "kernel.h"
 #include "minifs.h"
 #include "perm.h"
+#include "pty.h"
 
 /* ================================================================
  *  KFILE — Buffered file I/O over ramdisk and MiniFS
@@ -268,6 +269,8 @@ KFILE *kfopen(const char *path, const char *mode) {
     irqflags_t flags;
     KFILE *f = 0;
     if (!path || !mode || !mode[0]) { kerrno = EINVAL; return 0; }
+    if (pty_kfopen(path, &f))
+        return f;
     if (kstrlen(path) >= RAMDISK_FNAME_LEN) { kerrno = ENAMETOOLONG; return 0; }
     if (!fs_resolve(path, resolved, sizeof(resolved))) { kerrno = ENOENT; return 0; }
     if (fs_is_dir(resolved)) { kerrno = EISDIR; return 0; }
@@ -450,6 +453,11 @@ int kfclose(KFILE *f) {
         kfree(f);
         return 0;
     }
+    if (f->is_pty) {
+        pty_release(f);
+        kfree(f);
+        return 0;
+    }
     if (f->is_pipe) {
         int drop = 0;
         fs_take(&flags);
@@ -488,6 +496,10 @@ int kfgetc(KFILE *f) {
         int c = console_getc();
         if (c == '\r') c = '\n';
         return c;
+    }
+    if (f->is_pty) {
+        unsigned char c = 0;
+        return pty_read(f, &c, 1) == 1 ? (int)c : EOF;
     }
     if (f->is_pipe) {
         irqflags_t flags;
@@ -556,6 +568,8 @@ unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f) {
         while (got < total) { int c = kfgetc(f); if (c == EOF) break; b[got++] = (char)c; }
         return got / size;
     }
+    if (f->is_pty)
+        return pty_read(f, ptr, total) / size;
     if (f->is_pipe) {
         /* Read end drains, write end reads nothing. Empty with the
          * writer open is EAGAIN-style (0 items, not EOF): the caller
@@ -601,6 +615,8 @@ unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFIL
         for (i = 0; i < bytes; i++) vga_putc(b[i]);
         return n;
     }
+    if (f->is_pty)
+        return pty_write(f, ptr, bytes) / size;
     if (f->is_pipe) {
         /* Write end appends (growing to PIPE_CAP_MAX, partial past
          * it); read end writes nothing. Never blocks: a full ring

@@ -37,6 +37,8 @@
 #include "wm_jelly.h"
 #include "wm_gfxview.h"
 #include "vga_fx.h"
+#include "utf8.h"
+#include "font_ext.h"
 
 /** Docstring: Focus ids share one space across terminals and graphics. */
 _Static_assert(WM_FOCUS_GFX == WM_WINDOW_GFX_ID,
@@ -2035,44 +2037,31 @@ static void vga_fb_set_palette(void) {
     }
 }
 
-/* ---- Latin-1 Spanish glyphs (8x8, same style as font8x8) ----
- * The ES keyboard layout emits these single-byte Latin-1 codes; without
- * glyphs they would render as blanks. Approximations of the base letter
- * with the Spanish diacritic, recognizable at 8x8. */
-static const uint8_t glyph_inv_excl[8] = {0x18,0x00,0x18,0x18,0x18,0x18,0x18,0x00};
-static const uint8_t glyph_diaeresis[8]= {0x66,0x66,0x00,0x00,0x00,0x00,0x00,0x00};
-static const uint8_t glyph_ord_fem[8]  = {0x78,0x0C,0x7C,0xCC,0x7C,0x00,0x00,0x00};
-static const uint8_t glyph_notsign[8]  = {0x7C,0x04,0x04,0x04,0x00,0x00,0x00,0x00};static const uint8_t glyph_acute[8]    = {0x0C,0x0C,0x18,0x00,0x00,0x00,0x00,0x00};
-static const uint8_t glyph_middot[8]   = {0x00,0x00,0x00,0x18,0x18,0x00,0x00,0x00};
-static const uint8_t glyph_ord_masc[8] = {0x38,0x44,0x44,0x38,0x00,0x00,0x00,0x00};
-static const uint8_t glyph_inv_quest[8]= {0x00,0x18,0x00,0x18,0x18,0x30,0x66,0x3C};
-static const uint8_t glyph_Ccedil[8]   = {0x3C,0x66,0xC0,0xC0,0xC0,0x66,0x3C,0x30};
-static const uint8_t glyph_Ntilde[8]   = {0x76,0xDC,0xE6,0xF6,0xDE,0xCE,0xC6,0x00};
-static const uint8_t glyph_ccedil[8]   = {0x00,0x00,0x7C,0xC6,0xC0,0xC6,0x7C,0x30};
-static const uint8_t glyph_ntilde[8]   = {0x76,0xDC,0xDC,0x66,0x66,0x66,0x66,0x00};
-
-/* Resolve one byte to its 8-row glyph: ASCII through font8x8, Spanish
- * Latin-1 through the table above, anything else (including control codes)
- * as a blank. Takes an unsigned value so Latin-1 bytes above 127 survive a
- * signed-char parameter. */
+/* Resolve one byte to its 8-row glyph: ASCII through font8x8, anything
+ * else as a blank. Takes an unsigned value so bytes above 127 survive a
+ * signed-char parameter; the Latin-1 and extended sets are reached
+ * through fb_glyph_cp below, which consults font_ext.h first. */
 static const uint8_t *fb_glyph(unsigned char c) {
     if (c < 32) return font8x8[0];
     if (c <= 127) return font8x8[c - 32];
-    switch (c) {
-    case 0xA1: return glyph_inv_excl;
-    case 0xA8: return glyph_diaeresis;
-    case 0xAA: return glyph_ord_fem;
-    case 0xAC: return glyph_notsign;
-    case 0xB4: return glyph_acute;
-    case 0xB7: return glyph_middot;
-    case 0xBA: return glyph_ord_masc;
-    case 0xBF: return glyph_inv_quest;
-    case 0xC7: return glyph_Ccedil;
-    case 0xD1: return glyph_Ntilde;
-    case 0xE7: return glyph_ccedil;
-    case 0xF1: return glyph_ntilde;
-    default: return font8x8[0];
-    }
+    return font8x8[0];
+}
+
+/* ---- Extended Unicode glyphs ----
+ * UTF-8 text from ring-3 programs carries box drawing, blocks, arrows and
+ * accented letters the Latin-1 table does not cover. The shared set lives in
+ * font_ext.h so the NK backend draws the same shapes. */
+
+/** Docstring: Resolve one code point to its 8-row glyph: ASCII and the
+ * Latin-1 set through fb_glyph, the shared extended set first for anything
+ * it carries, and '?' for an unknown code point above Latin-1. */
+static const uint8_t *fb_glyph_cp(unsigned long cp) {
+    const unsigned char *ext;
+    if (cp < 0x80) return fb_glyph((unsigned char)cp);
+    ext = font_ext_lookup(cp);
+    if (ext) return ext;
+    if (cp <= 0xFF) return fb_glyph((unsigned char)cp);
+    return font8x8['?' - 32];
 }
 
 /* ---- Drawing primitives ---- */
@@ -2127,12 +2116,15 @@ void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b
             vga_fb_pixel_rgb(i, j, r, g, b);
 }
 
-void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg) {
+/** Docstring: Draw one code point at a terminal cell. The byte entry point
+ * and the UTF-8 renderer share it, so a glyph looks the same however it was
+ * addressed. */
+static void vga_fb_cp(int col, int row, unsigned long cp, uint8_t fg, uint8_t bg) {
     int px, py, i, j;
     uint8_t bits;
     const uint8_t *glyph;
     const chrome_tint_t *tint = (bg == COL_TERMINAL && fb_bpp != 8) ? chrome_tint_live() : 0;
-    glyph = fb_glyph((unsigned char)c);
+    glyph = fb_glyph_cp(cp);
     px = term_px_x + col * FONT_W;
     py = term_content_y() + row * FONT_H;
     if (tint && (px < tint->x || py < tint->y || px + FONT_W > tint->x + tint->w ||
@@ -2153,11 +2145,22 @@ void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg) {
         chrome_win_recut_bottom(CHROME_BL);
 }
 
+void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg) {
+    vga_fb_cp(col, row, (unsigned char)c, fg, bg);
+}
+
+/** Docstring: Draw a UTF-8 string a code point per cell, stopping at the
+ * right edge. Invalid bytes render as their Latin-1 glyph (utf8.h). */
 void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg) {
-    int i = 0;
-    while (s[i] && col + i < term_cols) {
-        vga_fb_char(col + i, row, s[i], fg, bg);
-        i++;
+    int k = 0, n = 0;
+    int len = (int)kstrlen(s);
+    while (k < len && col + n < term_cols) {
+        unsigned long cp = 0;
+        int used = utf8_next((const unsigned char *)s + k, len - k, &cp);
+        if (used <= 0) break;
+        vga_fb_cp(col + n, row, cp, fg, bg);
+        k += used;
+        n++;
     }
 }
 
@@ -2169,21 +2172,26 @@ void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg) {
  * (title bar, taskbar) which lives outside the content-relative coordinate
  * space that vga_fb_char/str operate in. */
 static void text_px(int px, int py, const char *s, uint8_t fg, uint8_t bg) {
-    int k, i, j;
+    int k = 0, n = 0, i, j;
+    int len = (int)kstrlen(s);
     uint8_t bits;
     const uint8_t *glyph;
-    for (k = 0; s[k]; k++) {
-        unsigned char c = (unsigned char)s[k];
-        glyph = fb_glyph(c);
+    while (k < len) {
+        unsigned long cp = 0;
+        int used = utf8_next((const unsigned char *)s + k, len - k, &cp);
+        if (used <= 0) break;
+        glyph = fb_glyph_cp(cp);
         for (j = 0; j < FONT_H; j++) {
             bits = glyph[j];
             for (i = 0; i < FONT_W; i++) {
                 int lit = (bits & (0x80 >> i)) != 0;
                 if (!lit && bg == TEXT_BG_NONE)
                     continue;
-                vga_fb_pixel(px + k * FONT_W + i, py + j, lit ? fg : bg);
+                vga_fb_pixel(px + n * FONT_W + i, py + j, lit ? fg : bg);
             }
         }
+        k += used;
+        n++;
     }
 }
 
@@ -3429,18 +3437,24 @@ static void render_row(int vrow, int abs) {
     if (!line) { render_blank_row(vrow); return; }
     len = (int)kstrlen(line);
     for (c = 0; c < term_cols; c++) {
+        unsigned long cp = ' ';
+        int used = 1;
         src = off + c;
+        if (src < len) {
+            used = utf8_next((const unsigned char *)line + src, len - src, &cp);
+            if (used <= 0) { used = 1; cp = (unsigned char)line[src]; }
+        }
         if (is_active && term_cursor_col >= 0) {
             int cl = term_cursor_col % term_cols;
             int crow = (term_cursor_col / term_cols);
             if (abs == active_start + crow && c == cl) {
-                vga_fb_char(c, vrow, src < len ? line[src] : ' ',
-                            COL_TERMINAL, COL_TERM_CUR);
+                vga_fb_cp(c, vrow, cp, COL_TERMINAL, COL_TERM_CUR);
+                c += used - 1;
                 continue;
             }
         }
-        vga_fb_char(c, vrow, src < len ? line[src] : ' ',
-                    COL_TERM_TXT, COL_TERMINAL);
+        vga_fb_cp(c, vrow, cp, COL_TERM_TXT, COL_TERMINAL);
+        c += used - 1;
     }
 }
 

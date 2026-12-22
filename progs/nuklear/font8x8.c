@@ -7,6 +7,7 @@
 #include <stdint.h>
 
 #include "nuklear_minios.h"
+#include "font_ext.h"
 
 const uint8_t nk_font8x8[96][8] = {
     {0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00},
@@ -106,3 +107,14 @@ const uint8_t nk_font8x8[96][8] = {
     {0x76,0xDC,0x00,0x00,0x00,0x00,0x00,0x00},
     {0x00,0x10,0x38,0x6C,0xC6,0xC6,0xFE,0x00}
 };
+
+/** Docstring: Resolve one code point to its 8-row glyph: ASCII through the
+ * shared 8x8 table, the extended set (font_ext.h) for box drawing, blocks,
+ * arrows and accented letters, and '?' for anything else. */
+const uint8_t *nk_glyph_cp(unsigned long cp) {
+    const unsigned char *ext;
+    if (cp >= 32 && cp < 128) return nk_font8x8[cp - 32];
+    ext = font_ext_lookup(cp);
+    if (ext) return ext;
+    return nk_font8x8['?' - 32];
+}

@@ -92,7 +92,7 @@ first, failing test, implementation, mutants, validation gate.
 | F0 | This spec, ADR, provenance manifest and gate | done |
 | F1 | Credentials (uid/gid/euid/egid/suid/sgid/fsuid/fsgid, groups) and VFS permission enforcement | partial: credentials, MiniFS ownership/permissions, chmod/chown, umask, exec-x, fd metadata and access landed (`users.md`); setuid exec bits, groups and login next |
 | F2 | Native BSD security: pledge, unveil, Capsicum, chroot | planned |
-| F3 | Unix completeness: ring-3 signals, procfs/devfs, AF_UNIX, socketpair, SCM_RIGHTS, epoll, signalfd, timerfd, sessions, controlling tty | partial: ring-3 signal core (sigaction/sigprocmask/sigreturn, handlers, blocking, SIGCHLD, default actions, FPU in the frame) and job control (SIGINT/SIGTSTP from the tty, SIGSTOP/SIGTSTP/SIGCONT, wait4 WUNTRACED/WCONTINUED, -EINTR on blocking calls; `ksignal.h`); procfs/devfs, AF_UNIX, epoll, sessions, signalfd/timerfd next |
+| F3 | Unix completeness: ring-3 signals, procfs/devfs, AF_UNIX, socketpair, SCM_RIGHTS, epoll, signalfd, timerfd, sessions, controlling tty | partial: ring-3 signal core (sigaction/sigprocmask/sigreturn, handlers, blocking, SIGCHLD, default actions, FPU in the frame) and job control (SIGINT/SIGTSTP from the tty, SIGSTOP/SIGTSTP/SIGCONT, wait4 WUNTRACED/WCONTINUED, -EINTR on blocking calls; `ksignal.h`); AF_UNIX socket pairs and ptmx/devpts landed; procfs/devfs, epoll, sessions, signalfd/timerfd next |
 | F4 | Persistence: swap wiring, writable data filesystem, fsck, mounts, automount | planned |
 | F5 | Networking: UDP, server sockets, IPv6, TCP retransmission and windowing, TLS 1.3 | planned |
 | F6 | Init as pid 1, rc.d services, getty/login, signed package manager, base userland | planned |

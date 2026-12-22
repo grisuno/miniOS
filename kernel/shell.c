@@ -2044,6 +2044,17 @@ static void shell_cmd_wm(int argc, char **argv) {
             kprintf("wm: layout %s\n", vga_fb_layout_name());
             return;
         }
+        if (kstrcmp(argv[1], "fx") == 0) {
+            if (argc > 2) {
+                if (kstrcmp(argv[2], "modern") == 0 || kstrcmp(argv[2], "off") == 0)
+                    vga_fx_set_enabled(0);
+                else if (kstrcmp(argv[2], "nostalgia") == 0 || kstrcmp(argv[2], "on") == 0)
+                    vga_fx_set_enabled(1);
+                else { vga_puts("usage: wm fx [modern|nostalgia]\n"); return; }
+            }
+            kprintf("wm: fx %s\n", vga_fx_enabled() ? "nostalgia" : "modern");
+            return;
+        }
         if (kstrcmp(argv[1], "snap") == 0) {
             int z = -1;
             if (argc < 3) { vga_puts("usage: wm snap left|right|top|bottom|tl|tr|bl|br\n"); return; }
@@ -2080,7 +2091,7 @@ static void shell_cmd_wm(int argc, char **argv) {
         }
         if (kstrcmp(argv[1], "state") == 0) { /* fall through to report */ }
         else if (kstrcmp(argv[1], "focus") != 0) {
-            vga_puts("usage: wm [minimize|maximize|close|split|list|tile|layout|focus|state]\n");
+            vga_puts("usage: wm [minimize|maximize|close|split|list|tile|layout|fx|focus|state]\n");
             return;
         }
     }

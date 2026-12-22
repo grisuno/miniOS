@@ -26,6 +26,7 @@
 #include "sb16.h"
 #include "smp.h"
 #include "acpi_hw.h"
+#include "pty.h"
 #include "arch/x86/msr.h"
 #include "arch/x86/cpu_setup.h"
 
@@ -274,6 +275,7 @@ void kmain(void) {
     acpi_init();
     bootlog_mark("acpi");
     net_init();
+    pty_init();
 
     /* ramdisk_size is an absolute linker symbol whose address IS the
      * image size (see kernel.ld); no pointer subtraction involved. */

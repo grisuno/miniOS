@@ -816,6 +816,55 @@ static inline int wl_scale_nearest(unsigned char *dst, int dw, int dh,
     return WL_ERR_OK;
 }
 
+/** Bilinear scale of an indexed frame: the filtered sibling of
+ * wl_scale_nearest, used when a client buffer meets a layout cell of
+ * another size and the blocky nearest steps would show. Integer 8.8
+ * weights sample pixel centres, edges clamp to the border, and the
+ * result is rounded (v + 128) >> 8 per stage. Same fail-closed bounds
+ * as the nearest path: null or degenerate geometry and arithmetic the
+ * frame cannot hold are refused before a pixel is written. */
+static inline int wl_scale_bilinear(unsigned char *dst, int dw, int dh,
+        const unsigned char *src, int sw, int sh) {
+    int y;
+    int x;
+    long n;
+    if (!dst || !src)
+        return WL_ERR_BOUND;
+    if (dw <= 0 || dh <= 0 || sw <= 0 || sh <= 0)
+        return WL_ERR_BOUND;
+    if (dw > WL_SURF_MAX_W || dh > WL_SURF_MAX_H)
+        return WL_ERR_BOUND;
+    if (sw > WL_SURF_MAX_W || sh > WL_SURF_MAX_H)
+        return WL_ERR_BOUND;
+    n = (long)dw * (long)dh;
+    if (n > (long)WL_POOL_MAX)
+        return WL_ERR_BOUND;
+    for (y = 0; y < dh; y++) {
+        long fy = ((long)(2 * y + 1) * (long)sh * 256L) / (long)(2 * dh) - 128L;
+        int y0 = (int)(fy >> 8);
+        int wy = (int)(fy & 255L);
+        int y1;
+        if (y0 < 0) { y0 = 0; wy = 0; }
+        if (y0 >= sh) { y0 = sh - 1; wy = 0; }
+        y1 = y0 + 1 < sh ? y0 + 1 : y0;
+        for (x = 0; x < dw; x++) {
+            long fx = ((long)(2 * x + 1) * (long)sw * 256L) / (long)(2 * dw) - 128L;
+            int x0 = (int)(fx >> 8);
+            int wx = (int)(fx & 255L);
+            int x1;
+            int top;
+            int bot;
+            if (x0 < 0) { x0 = 0; wx = 0; }
+            if (x0 >= sw) { x0 = sw - 1; wx = 0; }
+            x1 = x0 + 1 < sw ? x0 + 1 : x0;
+            top = (int)src[y0 * sw + x0] * (256 - wx) + (int)src[y0 * sw + x1] * wx;
+            bot = (int)src[y1 * sw + x0] * (256 - wx) + (int)src[y1 * sw + x1] * wx;
+            dst[y * dw + x] = (unsigned char)(((top * (256 - wy) + bot * wy) + 32768) >> 16);
+        }
+    }
+    return WL_ERR_OK;
+}
+
 /** Attach payload: u32 pool id, u32 width, u32 height. The client speaks
  * it over the mailbox transport; the compositor decodes it before
  * touching any pixel, so a wild pool or an oversized frame never

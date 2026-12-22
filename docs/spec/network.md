@@ -505,6 +505,22 @@ point and `lxnet: all ok`.
   (MiniOS delivers no SIGPIPE); any other flag is `-EOPNOTSUPP`.
 - **`read`/`write` (0/1) and `readv`/`writev`** on a socket descriptor map to
   recv/send (OpenSSL's socket BIO uses them).
+- **`socketpair` (53).** `AF_UNIX` with `SOCK_STREAM` or `SOCK_DGRAM`
+  (`SOCK_NONBLOCK`/`SOCK_CLOEXEC` honoured), protocol 0, writing two fds to
+  the user array; any other family is `-EOPNOTSUPP`, any other type or a
+  non-zero protocol `-EPROTONOSUPPORT`, a bad array `-EFAULT` and a full
+  table `-EMFILE`. `NET_UNIX_PAIRS` anonymous pairs, each direction a pipe
+  ring (`pipe.h`), heap-owned and freed with the last end. Stream reads
+  block yielding while empty with the peer open, return 0 at EOF once it
+  closes, and writes answer `-EPIPE` to a closed peer; datagram ends keep
+  message boundaries with a two-byte length prefix (a message larger than
+  the buffer is `-EMSGSIZE`, reads truncate like Linux). `read`/`write`,
+  `send`/`recv`, `poll` (`POLLIN`/`POLLOUT`/`POLLHUP`), `fcntl`
+  (`O_NONBLOCK`, `FD_CLOEXEC`) and `ioctl` (`FIONREAD`, `FIONBIO`,
+  `FIOCLEX`/`FIONCLEX`) all serve pair fds. No pathname namespace
+  (`bind`/`connect` on a path) and no `SCM_RIGHTS` ancillary data yet:
+  `socket(41)` with `AF_UNIX` stays `-EAFNOSUPPORT`. Pinned by
+  `progs/src/lxpair.c` in the one-boot suite (`PASS: lxpair-ok`).
 - **`setsockopt` (54) / `getsockopt` (55).** `SO_ERROR` (pending connect
   error, cleared on read), `SO_TYPE`, `SO_KEEPALIVE`, `SO_REUSEADDR`,
   `SO_RCVBUF`, `SO_SNDBUF`, `SO_RCVTIMEO`, `SO_SNDTIMEO`, `SO_LINGER`,

@@ -138,6 +138,27 @@ Session entry:
   post-processing (OPOST), one console (no per-terminal session or
   controlling-terminal assignment, no TIOCSCTTY or /dev/tty).
 
+## Pseudo-terminals (/dev/ptmx, /dev/pts/N)
+
+`headers/pty.h` + `kernel/pty.c` add `PTY_PAIRS` (4) pseudo-terminal
+pairs: `open("/dev/ptmx")` takes a master end and makes
+`/dev/pts/<index>` (one digit) its slave while the master is open; the
+slave is a full tty running the same line discipline as the console
+(canonical editing, echo flags, ISIG). The master is a plain byte
+channel: what it writes enters the slave's input, and the slave's
+output plus echo queues back for it to read. `ptsname`, `grantpt`,
+`unlockpt`, `isatty`, `tcgetattr`/`tcsetattr` (both the classic and the
+termios2 variants glibc prefers), `TIOCGWINSZ`/`TIOCSWINSZ`,
+`TIOCGPGRP`/`TIOCSPGRP` (ISIG signals go to that group through
+`signal_send_pgrp`) and `TIOCGPTN`/`TIOCSPTLCK` work through the
+ordinary libc path. Closing the master gives the slave EOF; closing the
+slave gives the master EOF and the slave's writer EPIPE. Pair reads and
+writes block yielding, honour `O_NONBLOCK` (EAGAIN) and integrate with
+`poll` (POLLIN/POLLOUT/POLLHUP). There is no `/dev` filesystem: the two
+paths are synthetic names `kfopen` routes to the pty table before any
+VFS lookup. Pinned by `progs/src/lxpty.c` in the one-boot suite
+(`PASS: lxpty-ok`).
+
 ## Process groups and sessions
 
 - Every process slot carries `pgid` and `sid` (`proc_t`,
