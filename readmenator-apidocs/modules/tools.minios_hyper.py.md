@@ -671,7 +671,7 @@ def stop(self)
 
 *Calls:* [`GdbChannel.close`](#gdbchannel-close), [`QmpChannel.close`](#qmpchannel-close)
 
-*Called by:* [`run_boot`](#run_boot)
+*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`run_boot`](#run_boot)
 
 ---
 

@@ -25,7 +25,7 @@ classDiagram
 
 ### `pcspk_channel_t`
 
-`struct` | [progs/doomgeneric/i_minios_sound.c:17](../../progs/doomgeneric/i_minios_sound.c#L17)
+`struct` | [progs/doomgeneric/i_minios_sound.c:18](../../progs/doomgeneric/i_minios_sound.c#L18)
 
 ```c
 typedef struct
@@ -37,7 +37,7 @@ typedef struct
 
 ### `mus_player_t`
 
-`struct` | [progs/doomgeneric/i_minios_sound.c:146](../../progs/doomgeneric/i_minios_sound.c#L146)
+`struct` | [progs/doomgeneric/i_minios_sound.c:147](../../progs/doomgeneric/i_minios_sound.c#L147)
 
 ```c
 typedef struct
@@ -51,7 +51,7 @@ typedef struct
 
 ### `muted`
 
-`function` | [progs/doomgeneric/i_minios_sound.c:51](../../progs/doomgeneric/i_minios_sound.c#L51)
+`function` | [progs/doomgeneric/i_minios_sound.c:52](../../progs/doomgeneric/i_minios_sound.c#L52)
 
 ```c
 * pcm2 while sfx stay muted (effect tones ruined the melody);
@@ -73,7 +73,7 @@ typedef struct
 
 ### `PCSPK_CHANNELS`
 
-`macro` | [progs/doomgeneric/i_minios_sound.c:12](../../progs/doomgeneric/i_minios_sound.c#L12)
+`macro` | [progs/doomgeneric/i_minios_sound.c:13](../../progs/doomgeneric/i_minios_sound.c#L13)
 
 ```c
 #define PCSPK_CHANNELS
@@ -85,7 +85,7 @@ typedef struct
 
 ### `PCSPK_TICK_MS`
 
-`macro` | [progs/doomgeneric/i_minios_sound.c:13](../../progs/doomgeneric/i_minios_sound.c#L13)
+`macro` | [progs/doomgeneric/i_minios_sound.c:14](../../progs/doomgeneric/i_minios_sound.c#L14)
 
 ```c
 #define PCSPK_TICK_MS
@@ -97,7 +97,7 @@ typedef struct
 
 ### `DOOM_PCM_RATE`
 
-`macro` | [progs/doomgeneric/i_minios_sound.c:55](../../progs/doomgeneric/i_minios_sound.c#L55)
+`macro` | [progs/doomgeneric/i_minios_sound.c:56](../../progs/doomgeneric/i_minios_sound.c#L56)
 
 ```c
 #define DOOM_PCM_RATE
@@ -117,7 +117,7 @@ NONBLOCK and short counts are dropped (a gap beats a stalled game).
 
 ### `DOOM_PCM_VOL`
 
-`macro` | [progs/doomgeneric/i_minios_sound.c:56](../../progs/doomgeneric/i_minios_sound.c#L56)
+`macro` | [progs/doomgeneric/i_minios_sound.c:57](../../progs/doomgeneric/i_minios_sound.c#L57)
 
 ```c
 #define DOOM_PCM_VOL
@@ -129,7 +129,7 @@ NONBLOCK and short counts are dropped (a gap beats a stalled game).
 
 ### `MUS_TICKS_PER_SEC`
 
-`macro` | [progs/doomgeneric/i_minios_sound.c:118](../../progs/doomgeneric/i_minios_sound.c#L118)
+`macro` | [progs/doomgeneric/i_minios_sound.c:119](../../progs/doomgeneric/i_minios_sound.c#L119)
 
 ```c
 #define MUS_TICKS_PER_SEC
@@ -141,7 +141,7 @@ NONBLOCK and short counts are dropped (a gap beats a stalled game).
 
 ### `MUS_PERCUSSION_CHAN`
 
-`macro` | [progs/doomgeneric/i_minios_sound.c:119](../../progs/doomgeneric/i_minios_sound.c#L119)
+`macro` | [progs/doomgeneric/i_minios_sound.c:120](../../progs/doomgeneric/i_minios_sound.c#L120)
 
 ```c
 #define MUS_PERCUSSION_CHAN
@@ -153,7 +153,7 @@ NONBLOCK and short counts are dropped (a gap beats a stalled game).
 
 ### `MUS_ARP_SLOT_MS`
 
-`macro` | [progs/doomgeneric/i_minios_sound.c:120](../../progs/doomgeneric/i_minios_sound.c#L120)
+`macro` | [progs/doomgeneric/i_minios_sound.c:121](../../progs/doomgeneric/i_minios_sound.c#L121)
 
 ```c
 #define MUS_ARP_SLOT_MS
@@ -165,7 +165,7 @@ NONBLOCK and short counts are dropped (a gap beats a stalled game).
 
 ### `MUS_BASS_HOLD_MS`
 
-`macro` | [progs/doomgeneric/i_minios_sound.c:121](../../progs/doomgeneric/i_minios_sound.c#L121)
+`macro` | [progs/doomgeneric/i_minios_sound.c:122](../../progs/doomgeneric/i_minios_sound.c#L122)
 
 ```c
 #define MUS_BASS_HOLD_MS
@@ -177,7 +177,7 @@ NONBLOCK and short counts are dropped (a gap beats a stalled game).
 
 ### `MUS_BASS_LINE_MIDI`
 
-`macro` | [progs/doomgeneric/i_minios_sound.c:122](../../progs/doomgeneric/i_minios_sound.c#L122)
+`macro` | [progs/doomgeneric/i_minios_sound.c:123](../../progs/doomgeneric/i_minios_sound.c#L123)
 
 ```c
 #define MUS_BASS_LINE_MIDI
@@ -189,7 +189,7 @@ NONBLOCK and short counts are dropped (a gap beats a stalled game).
 
 ### `MUS_ARP_MAX`
 
-`macro` | [progs/doomgeneric/i_minios_sound.c:123](../../progs/doomgeneric/i_minios_sound.c#L123)
+`macro` | [progs/doomgeneric/i_minios_sound.c:124](../../progs/doomgeneric/i_minios_sound.c#L124)
 
 ```c
 #define MUS_ARP_MAX
@@ -201,7 +201,7 @@ NONBLOCK and short counts are dropped (a gap beats a stalled game).
 
 ### `DOOM_PCM_DRUM_SMP`
 
-`macro` | [progs/doomgeneric/i_minios_sound.c:125](../../progs/doomgeneric/i_minios_sound.c#L125)
+`macro` | [progs/doomgeneric/i_minios_sound.c:126](../../progs/doomgeneric/i_minios_sound.c#L126)
 
 ```c
 #define DOOM_PCM_DRUM_SMP

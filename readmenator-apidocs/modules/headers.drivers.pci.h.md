@@ -1,13 +1,13 @@
 # `headers/drivers/pci.h`
 
-> Source: [headers/drivers/pci.h:1](../../headers/drivers/pci.h#L1) | language `h` | coverage 46.3% | [API index](../index.md)
+> Source: [headers/drivers/pci.h:1](../../headers/drivers/pci.h#L1) | language `h` | coverage 47.3% | [API index](../index.md)
 
 Docstring: drivers/pci.h -- PCI configuration-space access.
 
 ## Contents
 
 - **Structs:** [`pci_bdf_t`](#pci_bdf_t)
-- **Functions:** [`pci_cfg_read`](#pci_cfg_read), [`pci_cfg_write`](#pci_cfg_write), [`pci_cfg_read8`](#pci_cfg_read8), [`pci_cfg_write8`](#pci_cfg_write8), [`pci_present`](#pci_present), [`xHCI`](#xhci), [`pci_is_multifunction`](#pci_is_multifunction), [`pci_find`](#pci_find), [`number`](#number), [`pci_bar_count`](#pci_bar_count), [`pci_bar_is_io`](#pci_bar_is_io), [`pci_bar_is_64bit`](#pci_bar_is_64bit), [`pci_bar_ctz32`](#pci_bar_ctz32), [`pci_bar_size_from_mask`](#pci_bar_size_from_mask), [`pci_bar_size`](#pci_bar_size), [`pci_bar_relocate`](#pci_bar_relocate), [`pci_bar_base`](#pci_bar_base), [`pci_bar_restore`](#pci_bar_restore)
+- **Functions:** [`pci_cfg_read`](#pci_cfg_read), [`pci_cfg_write`](#pci_cfg_write), [`pci_cfg_read8`](#pci_cfg_read8), [`pci_cfg_write8`](#pci_cfg_write8), [`pci_present`](#pci_present), [`xHCI`](#xhci), [`pci_is_multifunction`](#pci_is_multifunction), [`pci_find`](#pci_find), [`number`](#number), [`pci_find_class`](#pci_find_class), [`pci_bar_count`](#pci_bar_count), [`pci_bar_is_io`](#pci_bar_is_io), [`pci_bar_is_64bit`](#pci_bar_is_64bit), [`pci_bar_ctz32`](#pci_bar_ctz32), [`pci_bar_size_from_mask`](#pci_bar_size_from_mask), [`pci_bar_size`](#pci_bar_size), [`pci_bar_relocate`](#pci_bar_relocate), [`pci_bar_base`](#pci_bar_base), [`pci_bar_restore`](#pci_bar_restore)
 - **Macros:** [`PCI_CFG_ADDR`](#pci_cfg_addr), [`PCI_CFG_DATA`](#pci_cfg_data), [`PCI_MAX_BUS`](#pci_max_bus), [`PCI_MAX_DEV`](#pci_max_dev), [`PCI_MAX_FUNC`](#pci_max_func), [`PCI_REG_VENDOR_ID`](#pci_reg_vendor_id), [`PCI_REG_COMMAND`](#pci_reg_command), [`PCI_REG_CLASS_REV`](#pci_reg_class_rev), [`PCI_REG_CLASS_PROGIF`](#pci_reg_class_progif), [`PCI_REG_HEADER_TYPE`](#pci_reg_header_type), [`PCI_REG_BAR0`](#pci_reg_bar0), [`PCI_REG_CARD_BUS`](#pci_reg_card_bus), [`PCI_REG_BRIDGE_SECONDARY`](#pci_reg_bridge_secondary), [`PCI_REG_CAP_PTR`](#pci_reg_cap_ptr), [`PCI_REG_BAR_COUNT`](#pci_reg_bar_count), [`PCI_COMMAND_IO`](#pci_command_io), [`PCI_COMMAND_MEMORY`](#pci_command_memory), [`PCI_COMMAND_BUS_MASTER`](#pci_command_bus_master), [`PCI_BAR_TYPE_MASK`](#pci_bar_type_mask), [`PCI_BAR_IO`](#pci_bar_io), [`PCI_BAR_64BIT`](#pci_bar_64bit), [`PCI_BAR_PREFETCH`](#pci_bar_prefetch), [`PCI_BAR_ADDR_MASK`](#pci_bar_addr_mask), [`PCI_ABSENT_ID`](#pci_absent_id), [`PCI_HEADER_MULTIFUNC`](#pci_header_multifunc), [`PCI_HEADER_TYPE_MASK`](#pci_header_type_mask), [`PCI_HDR_TYPE_BRIDGE`](#pci_hdr_type_bridge), [`PCI_CLASS_BRIDGE`](#pci_class_bridge), [`PCI_SUBCLASS_PCI_BRIDGE`](#pci_subclass_pci_bridge), [`PCI_CLASS_XHCI`](#pci_class_xhci), [`PCI_SUBCLASS_XHCI`](#pci_subclass_xhci), [`PCI_PROGIF_XHCI`](#pci_progif_xhci), [`PCI_CLASS_ANY`](#pci_class_any), [`PCI_CLASS_MAX_PASSES`](#pci_class_max_passes)
 
 ## Call Graph
@@ -107,7 +107,7 @@ Docstring: Read one config dword.
 
 *Calls:* [`void`](progs.doomgeneric.r_main.h.md#void)
 
-*Called by:* [`ahci_init`](drivers.ahci.c.md#ahci_init), [`nvme_init`](drivers.nvme.c.md#nvme_init), [`vblk_init`](drivers.virtio_blk.c.md#vblk_init), [`unusable`](drivers.virtio_net.c.md#unusable), [`xhc_init`](drivers.xhci.c.md#xhc_init), [`pci_bar_base`](#pci_bar_base), [`pci_bar_count`](#pci_bar_count), [`pci_bar_is_64bit`](#pci_bar_is_64bit), [`pci_bar_is_io`](#pci_bar_is_io), [`pci_bar_relocate`](#pci_bar_relocate), [`pci_bar_size`](#pci_bar_size), [`pci_cfg_read8`](#pci_cfg_read8) and 5 more
+*Called by:* [`ahci_init`](drivers.ahci.c.md#ahci_init), [`intel_nic_init`](drivers.intel_nic.c.md#intel_nic_init), [`nvme_init`](drivers.nvme.c.md#nvme_init), [`vblk_init`](drivers.virtio_blk.c.md#vblk_init), [`unusable`](drivers.virtio_net.c.md#unusable), [`xhc_init`](drivers.xhci.c.md#xhc_init), [`pci_bar_base`](#pci_bar_base), [`pci_bar_count`](#pci_bar_count), [`pci_bar_is_64bit`](#pci_bar_is_64bit), [`pci_bar_is_io`](#pci_bar_is_io), [`pci_bar_relocate`](#pci_bar_relocate), [`pci_bar_size`](#pci_bar_size) and 6 more
 
 ---
 
@@ -336,11 +336,42 @@ devices needed. A device that must also be found behind a chipset bridge
 
 ---
 
+<a id="pci_find_class"></a>
+
+### `pci_find_class`
+
+`function` `inline` `static` | [headers/drivers/pci.h:255](../../headers/drivers/pci.h#L255)
+
+```c
+static inline int pci_find_class(pci_bdf_t *out, unsigned cls, unsigned subclass, unsigned prog_if, void (*outl)(unsigned short, unsigned), unsigned (*inl)(unsigned short))
+```
+
+Docstring: The first match of pci_find_class_nth.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `out` | `pci_bdf_t *` |  |  |
+| `cls` | `unsigned` |  |  |
+| `subclass` | `unsigned` |  |  |
+| `prog_if` | `unsigned` |  |  |
+| `unsigned` | `void (*outl)(unsigned short, )` |  |  |
+| `short` | `unsigned (*inl)(unsigned )` |  |  |
+
+**Returns:** `int`
+
+*Calls:* [`void`](progs.doomgeneric.r_main.h.md#void)
+
+*Called by:* [`ahci_init`](drivers.ahci.c.md#ahci_init), [`nvme_init`](drivers.nvme.c.md#nvme_init), [`xhc_init`](drivers.xhci.c.md#xhc_init)
+
+---
+
 <a id="pci_bar_count"></a>
 
 ### `pci_bar_count`
 
-`function` `inline` `static` | [headers/drivers/pci.h:254](../../headers/drivers/pci.h#L254)
+`function` `inline` `static` | [headers/drivers/pci.h:263](../../headers/drivers/pci.h#L263)
 
 ```c
 static inline unsigned pci_bar_count(unsigned bus, unsigned dev, unsigned func, void (*outl)(unsigned short, unsigned), unsigned (*inl)(unsigned short))
@@ -368,7 +399,7 @@ Docstring: Number of 64-bit BARs in the bar/6 dword.
 
 ### `pci_bar_is_io`
 
-`function` `inline` `static` | [headers/drivers/pci.h:269](../../headers/drivers/pci.h#L269)
+`function` `inline` `static` | [headers/drivers/pci.h:278](../../headers/drivers/pci.h#L278)
 
 ```c
 static inline int pci_bar_is_io(unsigned bus, unsigned dev, unsigned func, unsigned bar, void (*outl)(unsigned short, unsigned), unsigned (*inl)(unsigned short))
@@ -399,7 +430,7 @@ Docstring: True when a BAR is an I/O port range rather than memory.
 
 ### `pci_bar_is_64bit`
 
-`function` `inline` `static` | [headers/drivers/pci.h:280](../../headers/drivers/pci.h#L280)
+`function` `inline` `static` | [headers/drivers/pci.h:289](../../headers/drivers/pci.h#L289)
 
 ```c
 static inline int pci_bar_is_64bit(unsigned bus, unsigned dev, unsigned func, unsigned bar, void (*outl)(unsigned short, unsigned), unsigned (*inl)(unsigned short))
@@ -428,7 +459,7 @@ Docstring: True when a BAR is a 64-bit memory BAR, so its high dword is the next
 
 ### `pci_bar_ctz32`
 
-`function` `inline` `static` | [headers/drivers/pci.h:290](../../headers/drivers/pci.h#L290)
+`function` `inline` `static` | [headers/drivers/pci.h:299](../../headers/drivers/pci.h#L299)
 
 ```c
 static inline unsigned pci_bar_ctz32(unsigned val)
@@ -452,7 +483,7 @@ Docstring: Count of trailing zero bits in a 32-bit word, 32 for zero.
 
 ### `pci_bar_size_from_mask`
 
-`function` `inline` `static` | [headers/drivers/pci.h:321](../../headers/drivers/pci.h#L321)
+`function` `inline` `static` | [headers/drivers/pci.h:330](../../headers/drivers/pci.h#L330)
 
 ```c
 static inline unsigned long long pci_bar_size_from_mask(unsigned long long mask)
@@ -498,7 +529,7 @@ caller must refuse on.
 
 ### `pci_bar_size`
 
-`function` `inline` `static` | [headers/drivers/pci.h:352](../../headers/drivers/pci.h#L352)
+`function` `inline` `static` | [headers/drivers/pci.h:361](../../headers/drivers/pci.h#L361)
 
 ```c
 static inline unsigned long long pci_bar_size(unsigned bus, unsigned dev, unsigned func, unsigned bar, void (*outl)(unsigned short, unsigned), unsigned (*inl)(unsigned short))
@@ -544,7 +575,7 @@ authorizes, and a device that is still decoding sees its own probe.
 
 ### `pci_bar_relocate`
 
-`function` `inline` `static` | [headers/drivers/pci.h:388](../../headers/drivers/pci.h#L388)
+`function` `inline` `static` | [headers/drivers/pci.h:397](../../headers/drivers/pci.h#L397)
 
 ```c
 static inline int pci_bar_relocate(unsigned bus, unsigned dev, unsigned func, unsigned bar, unsigned long long base, void (*outl)(unsigned short, unsigned), unsigned (*inl)(unsigned short))
@@ -581,7 +612,7 @@ is absent or the BAR is an I/O range.
 
 ### `pci_bar_base`
 
-`function` `inline` `static` | [headers/drivers/pci.h:412](../../headers/drivers/pci.h#L412)
+`function` `inline` `static` | [headers/drivers/pci.h:421](../../headers/drivers/pci.h#L421)
 
 ```c
 static inline unsigned long long pci_bar_base(unsigned bus, unsigned dev, unsigned func, unsigned bar, void (*outl)(unsigned short, unsigned), unsigned (*inl)(unsigned short))
@@ -619,7 +650,7 @@ holds whatever the next BAR or a bridge window put there.
 
 ### `pci_bar_restore`
 
-`function` `inline` `static` | [headers/drivers/pci.h:430](../../headers/drivers/pci.h#L430)
+`function` `inline` `static` | [headers/drivers/pci.h:439](../../headers/drivers/pci.h#L439)
 
 ```c
 static inline void pci_bar_restore(unsigned bus, unsigned dev, unsigned func, unsigned bar, unsigned orig, unsigned orig_hi, void (*outl)(unsigned short, unsigned))

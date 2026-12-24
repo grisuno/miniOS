@@ -39,6 +39,57 @@ static unsigned char *mm_page_aligned_alloc(unsigned size,
     return buf;
 }
 
+/** Docstring: Back and map the caller-sized XRGB surface (GFX_PRESENT id 3).
+ *
+ * One screenful of zeroed heap pages, mapped page by page because the
+ * surface spans several page-table slots. Unlike the fixed buffers the
+ * whole ABI window is accounted for: pages past the backed size are
+ * unmapped, so a write beyond the capacity faults instead of reaching the
+ * identity-mapped physical page behind the address. On failure
+ * gfx_xrgb_bytes stays 0 and the present path refuses the buffer. */
+static void mm_map_xrgb_surface(unsigned long lo, unsigned long hi) {
+    unsigned long bytes = vga_fb_xrgb_want();
+    unsigned long phys = 0;
+    unsigned long off;
+    unsigned char *buf;
+    if ((GFX_XRGB_ADDR >> PT_PD_INDEX_SHIFT) < lo ||
+        ((GFX_XRGB_ADDR + GFX_XRGB_MAX_BYTES - 1) >> PT_PD_INDEX_SHIFT) > hi)
+        return;
+    buf = bytes ? mm_page_aligned_alloc((unsigned)bytes, &phys) : 0;
+    if (buf) kmemset(buf, 0, bytes);
+    for (off = 0; off < GFX_XRGB_MAX_BYTES; off += 0x1000) {
+        unsigned long va = GFX_XRGB_ADDR + off;
+        unsigned long *pt = (unsigned long *)PT_USER_TABLES_ADDR +
+                            ((va >> PT_PD_INDEX_SHIFT) - lo) * 0x1000 /
+                            sizeof(unsigned long);
+        pt[(va & 0x1FFFFF) >> 12] =
+            (buf && off < bytes) ? ((phys + off) | PT_USER_NX_ENTRY) : 0;
+    }
+    if (buf) gfx_xrgb_bytes = bytes;
+    else kprintf("mm: no memory for the XRGB surface (%lu bytes)\n", bytes);
+}
+
+/** Docstring: Map the whole framebuffer for the kernel in its own gigabyte.
+ *
+ * The user window has room for 4 MB of it, which a 1024x768 screen fits and
+ * a full HD one does not. The view here covers every mode up to
+ * KMM_FB_MAX_BYTES and is mapped at that size even when the current mode is
+ * smaller, so switching modes needs no new mapping. On a failure fb_va stays
+ * on the user window and vga_fb_clamp_mode shrinks the desktop to it. */
+static void mm_map_kernel_fb(volatile unsigned long *pdpt) {
+    volatile unsigned long *pd;
+    unsigned long base = fb_phys_base & ~(PT_PD_PAGE_BYTES - 1);
+    unsigned long i;
+    if (pdpt[KMM_FB_PDPT_SLOT] != 0) return;
+    pd = (volatile unsigned long *)pt_page_alloc();
+    if (!pd) return;
+    for (i = 0; i <= KMM_FB_MAX_BYTES >> PT_PD_INDEX_SHIFT; i++)
+        pd[i] = (base + i * PT_PD_PAGE_BYTES) | PT_FLAGS_PRESENT_RW_PS | PT_FLAGS_WC | PT_FLAGS_NX;
+    arch_mem_fence();
+    pdpt[KMM_FB_PDPT_SLOT] = ((unsigned long)pd & PT_ADDR_MASK) | PT_FLAGS_PRESENT_RW;
+    fb_va = (volatile unsigned char *)(((unsigned long)KMM_FB_PDPT_SLOT << 30) + (fb_phys_base - base));
+}
+
 void mm_setup_protections(void) {
     volatile unsigned long *pml4 = (volatile unsigned long *)PT_PML4_ADDR;
     volatile unsigned long *pdpt = (volatile unsigned long *)PT_PDPT_ADDR;
@@ -82,6 +133,9 @@ void mm_setup_protections(void) {
     }
     arch_tlb_flush_all();
 
+    mm_map_kernel_fb(pdpt);
+    vga_fb_clamp_mode();
+
     /* The framebuffer can span two 2 MB PD slots (1024x768x32 needs 3 MB),
      * so pages are mapped slot by slot instead of being capped at the end
      * of the first slot's page table; a cap would leave the bottom of a
@@ -89,8 +143,8 @@ void mm_setup_protections(void) {
      * framebuffer lives in its reserved tail), whose tables are allocated
      * above. */
     {
-        unsigned long fb_vaddr   = (unsigned long)FB_ADDR;
-        unsigned long fb_bytes  = (unsigned long)fb_pitch * (unsigned long)fb_height;
+        unsigned long fb_vaddr   = MINIOS_FB_ADDR;
+        unsigned long fb_bytes  = fb_user_bytes();
         unsigned long fb_pages  = (fb_bytes + 0xFFF) >> 12;
         unsigned long p;
         if (fb_pages == 0) fb_pages = 1;
@@ -168,6 +222,7 @@ void mm_setup_protections(void) {
         for (k = 0; k < (NK_RGB_BYTES + 0xFFF) >> 12; k++)
             bb_pt[bb_pt_off + k] = (phys + k * 0x1000) | PT_USER_NX_ENTRY;
     }
+    mm_map_xrgb_surface(lo, hi);
 }
 
 /* ================================================================
@@ -516,13 +571,10 @@ uint64_t pt_clone_user(uint64_t parent_cr3) {
         /* The framebuffer can span two PD slots (see mm_setup_protections),
          * so every slot it touches is copied, not just its first page. */
         unsigned long fb_bytes =
-            (unsigned long)fb_pitch * (unsigned long)fb_height;
+            fb_user_bytes();
         unsigned long fb_last =
-            ((unsigned long)FB_ADDR + fb_bytes - 1) >> PT_PD_INDEX_SHIFT;
-        unsigned long fb_pd_idx = (unsigned long)FB_ADDR >> PT_PD_INDEX_SHIFT;
-        unsigned long bb_pd_idx = (unsigned long)DOOM_BACKBUF_ADDR >> PT_PD_INDEX_SHIFT;
-        unsigned long nk_pd_idx = (unsigned long)NK_BACKBUF_ADDR >> PT_PD_INDEX_SHIFT;
-        unsigned long nrgb_pd_idx = (unsigned long)NK_RGB_ADDR >> PT_PD_INDEX_SHIFT;
+            (MINIOS_FB_ADDR + fb_bytes - 1) >> PT_PD_INDEX_SHIFT;
+        unsigned long fb_pd_idx = MINIOS_FB_ADDR >> PT_PD_INDEX_SHIFT;
         unsigned long idx;
         for (idx = fb_pd_idx; idx <= fb_last; idx++) {
             volatile unsigned long *boot_pt =
@@ -545,11 +597,10 @@ uint64_t pt_clone_user(uint64_t parent_cr3) {
             pd[idx] = ((unsigned long)our_pt) | (boot_pd[idx] & 0x7);
         }
         {
-            unsigned long indices[] = { bb_pd_idx, nk_pd_idx, nrgb_pd_idx };
-            unsigned long nidx = sizeof(indices) / sizeof(indices[0]);
-            unsigned long j;
-            for (j = 0; j < nidx; j++) {
-                unsigned long bidx = indices[j];
+            unsigned long bidx;
+            for (bidx = USER_LOAD_BASE >> PT_PD_INDEX_SHIFT;
+                 bidx <= (USER_LOAD_END - 1) >> PT_PD_INDEX_SHIFT; bidx++) {
+                if (!gfx_buf_slot(bidx, PT_PD_INDEX_SHIFT)) continue;
                 volatile unsigned long *boot_pt =
                     (volatile unsigned long *)(boot_pd[bidx] & PT_ADDR_MASK);
                 volatile unsigned long *our_pt =
@@ -589,18 +640,12 @@ uint64_t pt_clone_user(uint64_t parent_cr3) {
 /* 1 when this PD slot holds kernel-shared graphics mappings. */
 static int mt_shared_slot(unsigned long pd_idx) {
     unsigned long fb_bytes =
-        (unsigned long)fb_pitch * (unsigned long)fb_height;
-    unsigned long fb_first = (unsigned long)FB_ADDR >> PT_PD_INDEX_SHIFT;
+        fb_user_bytes();
+    unsigned long fb_first = MINIOS_FB_ADDR >> PT_PD_INDEX_SHIFT;
     unsigned long fb_last =
-        ((unsigned long)FB_ADDR + fb_bytes - 1) >> PT_PD_INDEX_SHIFT;
-    unsigned long bb = (unsigned long)DOOM_BACKBUF_ADDR >> PT_PD_INDEX_SHIFT;
-    unsigned long nk = (unsigned long)NK_BACKBUF_ADDR >> PT_PD_INDEX_SHIFT;
-    unsigned long nrgb = (unsigned long)NK_RGB_ADDR >> PT_PD_INDEX_SHIFT;
+        (MINIOS_FB_ADDR + fb_bytes - 1) >> PT_PD_INDEX_SHIFT;
     if (pd_idx >= fb_first && pd_idx <= fb_last) return 1;
-    if (pd_idx == bb) return 1;
-    if (pd_idx == nk) return 1;
-    if (pd_idx == nrgb) return 1;
-    return 0;
+    return gfx_buf_slot(pd_idx, PT_PD_INDEX_SHIFT);
 }
 
 /* Fresh user window: kernel mappings copied, every user PT zeroed,
@@ -1284,27 +1329,13 @@ void pt_free_user(uint64_t cr3) {
                 if (pt_addr) pt_page_free((void *)pt_addr);
             }
         }
-        unsigned long fb_idx = (unsigned long)FB_ADDR >> PT_PD_INDEX_SHIFT;
+        unsigned long fb_idx = MINIOS_FB_ADDR >> PT_PD_INDEX_SHIFT;
         unsigned long fb_bytes =
-            (unsigned long)fb_pitch * (unsigned long)fb_height;
+            fb_user_bytes();
         unsigned long fb_last =
-            ((unsigned long)FB_ADDR + fb_bytes - 1) >> PT_PD_INDEX_SHIFT;
-        unsigned long bb_idx = (unsigned long)DOOM_BACKBUF_ADDR >> PT_PD_INDEX_SHIFT;
-        unsigned long nk_idx = (unsigned long)NK_BACKBUF_ADDR >> PT_PD_INDEX_SHIFT;
-        unsigned long nrgb_idx = (unsigned long)NK_RGB_ADDR >> PT_PD_INDEX_SHIFT;
-        unsigned long extra[] = { bb_idx, nk_idx, nrgb_idx };
-        unsigned long ne = sizeof(extra) / sizeof(extra[0]);
-        unsigned long j;
+            (MINIOS_FB_ADDR + fb_bytes - 1) >> PT_PD_INDEX_SHIFT;
         unsigned long idx;
         for (idx = fb_idx; idx <= fb_last; idx++) {
-            if (idx >= lo && idx <= hi) continue;
-            if ((pd[idx] & PT_FLAGS_PRESENT_RW) && !(pd[idx] & PT_FLAGS_PS)) {
-                unsigned long pt_addr = pd[idx] & PT_ADDR_MASK;
-                if (pt_addr) pt_page_free((void *)pt_addr);
-            }
-        }
-        for (j = 0; j < ne; j++) {
-            idx = extra[j];
             if (idx >= lo && idx <= hi) continue;
             if ((pd[idx] & PT_FLAGS_PRESENT_RW) && !(pd[idx] & PT_FLAGS_PS)) {
                 unsigned long pt_addr = pd[idx] & PT_ADDR_MASK;

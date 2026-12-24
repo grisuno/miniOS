@@ -1,12 +1,12 @@
 # `headers/kernel/vga_cursor.h`
 
-> Source: [headers/kernel/vga_cursor.h:1](../../headers/kernel/vga_cursor.h#L1) | language `h` | coverage 100.0% | [API index](../index.md)
+> Source: [headers/kernel/vga_cursor.h:1](../../headers/kernel/vga_cursor.h#L1) | language `h` | coverage 88.9% | [API index](../index.md)
 
 Docstring: vga_cursor.h -- boundary of the pointer sprite layer
 
 ## Contents
 
-- **Functions:** [`cursor_over`](#cursor_over), [`cursor_place`](#cursor_place), [`cursor_move`](#cursor_move), [`cursor_erase`](#cursor_erase), [`cursor_invalidate`](#cursor_invalidate), [`cursor_note_repaint`](#cursor_note_repaint)
+- **Functions:** [`cursor_over`](#cursor_over), [`cursor_place`](#cursor_place), [`cursor_move`](#cursor_move), [`cursor_erase`](#cursor_erase), [`cursor_on_screen`](#cursor_on_screen), [`cursor_invalidate`](#cursor_invalidate), [`cursor_note_repaint`](#cursor_note_repaint)
 - **Macros:** [`CURSOR_W`](#cursor_w)
 
 ## Functions
@@ -76,8 +76,6 @@ Docstring: Desktop-tick update: repaint only when the position moved.
 | `mx` | `int` |  |  |
 | `my` | `int` |  |  |
 
-*Called by:* [`vga_fb_mouse_tick`](kernel.vga_fb.c.md#vga_fb_mouse_tick)
-
 ---
 
 <a id="cursor_erase"></a>
@@ -92,7 +90,28 @@ void cursor_erase(void);
 
 Docstring: Restore the saved background and mark the pointer hidden.
 
-*Called by:* [`first`](kernel.vga_fb.c.md#first), [`vga_fb_draw_desktop`](kernel.vga_fb.c.md#vga_fb_draw_desktop), [`vga_fb_set_gfx_mode`](kernel.vga_fb.c.md#vga_fb_set_gfx_mode)
+*Called by:* [`first`](kernel.vga_fb.c.md#first), [`vga_fb_draw_desktop`](kernel.vga_fb.c.md#vga_fb_draw_desktop), [`vga_fb_overlay_paint`](kernel.vga_fb.c.md#vga_fb_overlay_paint), [`vga_fb_set_gfx_mode`](kernel.vga_fb.c.md#vga_fb_set_gfx_mode)
+
+---
+
+<a id="cursor_on_screen"></a>
+
+### `cursor_on_screen`
+
+`function` | [headers/kernel/vga_cursor.h:26](../../headers/kernel/vga_cursor.h#L26)
+
+```c
+int cursor_on_screen(int *x, int *y);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `x` | `int *` |  |  |
+| `y` | `int *` |  |  |
+
+**Returns:** `int`
 
 ---
 
@@ -100,7 +119,7 @@ Docstring: Restore the saved background and mark the pointer hidden.
 
 ### `cursor_invalidate`
 
-`function` | [headers/kernel/vga_cursor.h:28](../../headers/kernel/vga_cursor.h#L28)
+`function` | [headers/kernel/vga_cursor.h:29](../../headers/kernel/vga_cursor.h#L29)
 
 ```c
 void cursor_invalidate(void);
@@ -108,7 +127,7 @@ void cursor_invalidate(void);
 
 Docstring: Mark the pointer hidden without touching the framebuffer.
 
-*Called by:* [`vga_fb_draw_desktop`](kernel.vga_fb.c.md#vga_fb_draw_desktop), [`vga_fb_init`](kernel.vga_fb.c.md#vga_fb_init), [`vga_fb_mouse_init`](kernel.vga_fb.c.md#vga_fb_mouse_init), [`vga_fb_mouse_tick`](kernel.vga_fb.c.md#vga_fb_mouse_tick), [`vga_fb_set_gfx_mode`](kernel.vga_fb.c.md#vga_fb_set_gfx_mode)
+*Called by:* [`vga_fb_draw_desktop`](kernel.vga_fb.c.md#vga_fb_draw_desktop), [`vga_fb_set_gfx_mode`](kernel.vga_fb.c.md#vga_fb_set_gfx_mode)
 
 ---
 
@@ -116,7 +135,7 @@ Docstring: Mark the pointer hidden without touching the framebuffer.
 
 ### `cursor_note_repaint`
 
-`function` | [headers/kernel/vga_cursor.h:31](../../headers/kernel/vga_cursor.h#L31)
+`function` | [headers/kernel/vga_cursor.h:32](../../headers/kernel/vga_cursor.h#L32)
 
 ```c
 void cursor_note_repaint(int x0, int y0, int w, int h);

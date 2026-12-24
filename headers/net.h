@@ -53,10 +53,13 @@
 
 /* ========== Protocol bounds ========== */
 #define NET_TCP_MSS       536
-#define NET_TCP_WINDOW    16384
-/* The receive window and each socket's receive buffer match: the NIC
- * ring (below) is the rtl8139's 8 KB hardware ring, unrelated. */
-#define NET_SOCK_RX_BUF   16384
+/** Docstring: Segment size announced to the other side: a full Ethernet frame. */
+#define NET_TCP_MSS_RX    1460
+/** Docstring: Receive buffer of a stream socket, the most a 16-bit window can
+ * announce. The window is always the free part of it (network.md, "Receive
+ * window"); the free part that must appear before it is announced again. */
+#define NET_SOCK_RX_BUF   65520
+#define NET_WINDOW_STEP   (NET_SOCK_RX_BUF / 4)
 #define NET_RX_RING_SIZE  8192
 #define NET_SOCKETS       16
 #define NET_DNS_PORT      53
@@ -103,6 +106,8 @@
  * 0..NET_SOCKETS-1 for the libc-style symbols. */
 
 void net_init(void);
+/** Docstring: Frames sent and received by the card in use. */
+void net_counters(unsigned int *tx_frames, unsigned int *rx_frames);
 /* Linux socket ABI entry points (kernel/syscalls.c routes to them). */
 int  net_sys_is_socket(long fd);
 long net_sys_setsockopt(long fd, long level, long name, long val, long len);

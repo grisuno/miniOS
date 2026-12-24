@@ -22,6 +22,30 @@ performs one delay per call (`drivers/ide.c:53-57`).
 *Measured result:* DOOM's load dropped to about 30 s under KVM, and TCG
 stayed fast because the fix removes work instead of moving it.
 
+### IDE bus-master DMA and one command at a time (`drivers/ide.c`, `drivers/block.c`)
+Transfers use the PCI bus-master engine when the controller has one and the
+firmware left the drive in a DMA mode; PIO remains the fallback for any error.
+`block_cmd_lock` admits one command (32 KB at most) on the backend at a time.
+Before it, a process preempted inside a command and a second one starting its
+own produced short reads: a 22 MB program image lost its tail. Contiguous
+MiniFS blocks are read as runs. FreeDom starts in about 2 s, from 12 s.
+
+An empty IDE channel is recognized by its status (`0xFF` floating bus, `0`
+after IDENTIFY) instead of by timeout, which saved 5.8 s on every machine that
+boots from SATA, NVMe or USB.
+
+### Console turns (`kernel/console.c`)
+A `kprintf` or a program's write of up to 96 bytes holds the console for its
+whole length, so CPUs printing at once no longer mix letters. The wait is
+bounded: a fault while printing can still report.
+`vga_putc` leaves the interrupt state as it found it; when its unlock turned
+interrupts on, another process could still print inside a turn.
+
+### Bulk copies (`headers/arch/*/platform.h`, `kernel/string.c`)
+`kmemcpy` and `kmemset` hand blocks of 64 bytes or more to
+`arch_copy_bytes`/`arch_fill_quads` (string engine on x86, register pairs on
+arm64). The framebuffer is mapped write-combining through the PAT.
+
 ### Block cache (`drivers/block.c`)
 
 *Symptom:* `lsfs` was O(entries x blocks) in disk reads.
@@ -59,6 +83,23 @@ the edit changes the number of display rows (wrap or newline).
 
 *Measured result:* a single cell draw is about 100x cheaper than a full row
 redraw, so `ls` and every other console output path are fast.
+
+### Scrolling console output (`kernel/vga_fb.c`, `kernel/console.c`)
+
+*Symptom:* `cat` of a 120 KB file took 11.4 s on the desktop (x86-64, KVM) and
+34 s on emulated arm64.
+
+*Root cause:* every new line repaints the whole terminal window, far more often
+than a screen can show.
+
+*Fix:* output is recorded at once; a repaint within `TERM_SCROLL_TICKS` of the
+previous one is left for later (`term_stale`). `console_flush` paints what is
+left: at once when the shell is about to wait for a key, otherwise from the
+desktop tick and the foreground wait. A panic paints before it halts.
+
+*Measured result:* 6.6 s and 10.7 s for the same file. `tools/test_gui_term.py`
+proves the last lines of a program that prints and never calls the kernel again
+still appear.
 
 ### SB16 DMA ring mapping (`drivers/sb16.c`, `arch/x86/boot/stage2.S`,
 `headers/arch/x86/boot/bootdefs.h`)

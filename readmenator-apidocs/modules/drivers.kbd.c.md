@@ -1,13 +1,13 @@
 # `drivers/kbd.c`
 
-> Source: [drivers/kbd.c:1](../../drivers/kbd.c#L1) | language `c` | coverage 18.8% | [API index](../index.md)
+> Source: [drivers/kbd.c:1](../../drivers/kbd.c#L1) | language `c` | coverage 18.2% | [API index](../index.md)
 
 ================================================================
 
 ## Contents
 
 - **Functions:** [`kbd_get_layout`](#kbd_get_layout), [`kbd_set_layout`](#kbd_set_layout), [`kbd_toggle_layout`](#kbd_toggle_layout), [`kbd_drop_counts`](#kbd_drop_counts), [`kbd_q_push`](#kbd_q_push), [`kbd_q_empty`](#kbd_q_empty), [`kbd_q_pop`](#kbd_q_pop), [`kbd_available`](#kbd_available), [`kbd_raw_mode_get`](#kbd_raw_mode_get), [`kbd_raw_mode_set`](#kbd_raw_mode_set), [`kbd_raw_empty`](#kbd_raw_empty), [`kbd_raw_pop`](#kbd_raw_pop), [`kbd_raw_push_byte`](#kbd_raw_push_byte), [`kbd_e0_get`](#kbd_e0_get), [`kbd_e0_set`](#kbd_e0_set), [`kbd_flush_all`](#kbd_flush_all), [`kbd_raw_flush`](#kbd_raw_flush), [`paths`](#paths), [`too`](#too), [`bare`](#bare), [`key`](#key), [`kbd_read`](#kbd_read), [`kbd_reset_for_shell`](#kbd_reset_for_shell)
-- **Macros:** [`kbd_shift`](#kbd_shift), [`kbd_ctrl`](#kbd_ctrl), [`kbd_alt`](#kbd_alt), [`kbd_super`](#kbd_super), [`kbd_altgr`](#kbd_altgr), [`KBD_QUEUE_LEN`](#kbd_queue_len), [`KBD_SCAN_DEL`](#kbd_scan_del), [`KBD_RAW_LEN`](#kbd_raw_len)
+- **Macros:** [`kbd_shift`](#kbd_shift), [`kbd_ctrl`](#kbd_ctrl), [`kbd_alt`](#kbd_alt), [`kbd_super`](#kbd_super), [`kbd_altgr`](#kbd_altgr), [`KBD_QUEUE_LEN`](#kbd_queue_len), [`KBD_SCAN_ESC`](#kbd_scan_esc), [`KBD_SCAN_DEL`](#kbd_scan_del), [`KBD_RAW_LEN`](#kbd_raw_len)
 
 ## Call Graph
 
@@ -21,14 +21,15 @@ flowchart LR
     n_drivers_kbd_c__kbd_q_push(["kbd_q_push"])
     n_drivers_kbd_c__kbd_read(["kbd_read"])
     n_drivers_kbd_c__kbd_available(["kbd_available"])
-    n_headers_arch_x86_hal_io_h__hal_inb["hal_io.hal_inb"]
     n_drivers_kbd_c__bare(["bare"])
     n_headers_drivers_kbd_h__kbd_sys_raw_filter["kbd.kbd_sys_raw_filter"]
+    n_headers_startmenu_h__startmenu_is_open["startmenu.startmenu_is_open"]
     n_headers_drivers_kbd_h__kbd_feed_scancode["kbd.kbd_feed_scancode"]
     n_headers_drivers_modifiers_h__modifiers_update["modifiers.modifiers_update"]
     n_headers_vga_fb_h__vga_fb_move_terminal["vga_fb.vga_fb_move_terminal"]
     n_headers_vga_fb_h__vga_fb_toggle_fullscreen["vga_fb.vga_fb_toggle_fullscreen"]
     n_headers_wm_events_h__wm_combo_lookup_mods["wm_events.wm_combo_lookup_mods"]
+    n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax["cpu_ops.arch_cpu_relax"]
     n_headers_vga_fb_h__vga_fb_ps2_owner["vga_fb.vga_fb_ps2_owner"]
     n_drivers_kbd_c__kbd_reset_for_shell(["kbd_reset_for_shell"])
     n_headers_drivers_modifiers_h__modifiers_init["modifiers.modifiers_init"]
@@ -37,14 +38,14 @@ flowchart LR
     n_drivers_kbd_c__kbd_read --> n_drivers_kbd_c__kbd_available
     n_drivers_kbd_c__kbd_read --> n_drivers_kbd_c__kbd_q_empty
     n_drivers_kbd_c__kbd_read --> n_drivers_kbd_c__kbd_q_pop
-    n_drivers_kbd_c__kbd_available -.-> n_headers_arch_x86_hal_io_h__hal_inb
     n_drivers_kbd_c__bare -.-> n_headers_drivers_kbd_h__kbd_sys_raw_filter
+    n_drivers_kbd_c__bare -.-> n_headers_startmenu_h__startmenu_is_open
     n_drivers_kbd_c__key -.-> n_headers_drivers_kbd_h__kbd_feed_scancode
     n_drivers_kbd_c__key -.-> n_headers_drivers_modifiers_h__modifiers_update
     n_drivers_kbd_c__key -.-> n_headers_vga_fb_h__vga_fb_move_terminal
     n_drivers_kbd_c__key -.-> n_headers_vga_fb_h__vga_fb_toggle_fullscreen
     n_drivers_kbd_c__key -.-> n_headers_wm_events_h__wm_combo_lookup_mods
-    n_drivers_kbd_c__kbd_read -.-> n_headers_arch_x86_hal_io_h__hal_inb
+    n_drivers_kbd_c__kbd_read -.-> n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax
     n_drivers_kbd_c__kbd_read -.-> n_headers_drivers_kbd_h__kbd_feed_scancode
     n_drivers_kbd_c__kbd_read -.-> n_headers_vga_fb_h__vga_fb_ps2_owner
     n_drivers_kbd_c__kbd_reset_for_shell -.-> n_headers_drivers_modifiers_h__modifiers_init
@@ -56,7 +57,7 @@ flowchart LR
 
 ### `kbd_get_layout`
 
-`function` | [drivers/kbd.c:100](../../drivers/kbd.c#L100)
+`function` | [drivers/kbd.c:101](../../drivers/kbd.c#L101)
 
 ```c
 int kbd_get_layout(void)
@@ -74,7 +75,7 @@ Layout selection
 
 ### `kbd_set_layout`
 
-`function` | [drivers/kbd.c:101](../../drivers/kbd.c#L101)
+`function` | [drivers/kbd.c:102](../../drivers/kbd.c#L102)
 
 ```c
 void kbd_set_layout(int layout)
@@ -92,7 +93,7 @@ void kbd_set_layout(int layout)
 
 ### `kbd_toggle_layout`
 
-`function` | [drivers/kbd.c:105](../../drivers/kbd.c#L105)
+`function` | [drivers/kbd.c:106](../../drivers/kbd.c#L106)
 
 ```c
 void kbd_toggle_layout(void)
@@ -104,7 +105,7 @@ void kbd_toggle_layout(void)
 
 ### `kbd_drop_counts`
 
-`function` | [drivers/kbd.c:132](../../drivers/kbd.c#L132)
+`function` | [drivers/kbd.c:134](../../drivers/kbd.c#L134)
 
 ```c
 void kbd_drop_counts(unsigned long *cooked, unsigned long *raw)
@@ -125,7 +126,7 @@ Docstring: Report cooked and raw queue drop counters.
 
 ### `kbd_q_push`
 
-`function` | [drivers/kbd.c:146](../../drivers/kbd.c#L146)
+`function` | [drivers/kbd.c:148](../../drivers/kbd.c#L148)
 
 ```c
 void kbd_q_push(unsigned char c)
@@ -145,7 +146,7 @@ void kbd_q_push(unsigned char c)
 
 ### `kbd_q_empty`
 
-`function` | [drivers/kbd.c:166](../../drivers/kbd.c#L166)
+`function` | [drivers/kbd.c:168](../../drivers/kbd.c#L168)
 
 ```c
 int kbd_q_empty(void)
@@ -165,7 +166,7 @@ Translated queue (shell input)
 
 ### `kbd_q_pop`
 
-`function` | [drivers/kbd.c:168](../../drivers/kbd.c#L168)
+`function` | [drivers/kbd.c:170](../../drivers/kbd.c#L170)
 
 ```c
 int kbd_q_pop(void)
@@ -183,15 +184,13 @@ int kbd_q_pop(void)
 
 ### `kbd_available`
 
-`function` | [drivers/kbd.c:175](../../drivers/kbd.c#L175)
+`function` | [drivers/kbd.c:177](../../drivers/kbd.c#L177)
 
 ```c
 int kbd_available(void)
 ```
 
 **Returns:** `int`
-
-*Calls:* [`hal_inb`](headers.arch.x86.hal_io.h.md#hal_inb)
 
 *Called by:* [`kbd_read`](#kbd_read)
 
@@ -201,7 +200,7 @@ int kbd_available(void)
 
 ### `kbd_raw_mode_get`
 
-`function` | [drivers/kbd.c:181](../../drivers/kbd.c#L181)
+`function` | [drivers/kbd.c:183](../../drivers/kbd.c#L183)
 
 ```c
 int kbd_raw_mode_get(void)
@@ -219,7 +218,7 @@ Raw queue (DOOM / SYS_KBD)
 
 ### `kbd_raw_mode_set`
 
-`function` | [drivers/kbd.c:182](../../drivers/kbd.c#L182)
+`function` | [drivers/kbd.c:184](../../drivers/kbd.c#L184)
 
 ```c
 void kbd_raw_mode_set(int on)
@@ -237,7 +236,7 @@ void kbd_raw_mode_set(int on)
 
 ### `kbd_raw_empty`
 
-`function` | [drivers/kbd.c:183](../../drivers/kbd.c#L183)
+`function` | [drivers/kbd.c:185](../../drivers/kbd.c#L185)
 
 ```c
 int kbd_raw_empty(void)
@@ -251,7 +250,7 @@ int kbd_raw_empty(void)
 
 ### `kbd_raw_pop`
 
-`function` | [drivers/kbd.c:184](../../drivers/kbd.c#L184)
+`function` | [drivers/kbd.c:186](../../drivers/kbd.c#L186)
 
 ```c
 int kbd_raw_pop(void)
@@ -265,7 +264,7 @@ int kbd_raw_pop(void)
 
 ### `kbd_raw_push_byte`
 
-`function` | [drivers/kbd.c:190](../../drivers/kbd.c#L190)
+`function` | [drivers/kbd.c:192](../../drivers/kbd.c#L192)
 
 ```c
 void kbd_raw_push_byte(unsigned char c)
@@ -283,7 +282,7 @@ void kbd_raw_push_byte(unsigned char c)
 
 ### `kbd_e0_get`
 
-`function` | [drivers/kbd.c:191](../../drivers/kbd.c#L191)
+`function` | [drivers/kbd.c:193](../../drivers/kbd.c#L193)
 
 ```c
 int kbd_e0_get(void)
@@ -297,7 +296,7 @@ int kbd_e0_get(void)
 
 ### `kbd_e0_set`
 
-`function` | [drivers/kbd.c:192](../../drivers/kbd.c#L192)
+`function` | [drivers/kbd.c:194](../../drivers/kbd.c#L194)
 
 ```c
 void kbd_e0_set(int v)
@@ -315,7 +314,7 @@ void kbd_e0_set(int v)
 
 ### `kbd_flush_all`
 
-`function` | [drivers/kbd.c:193](../../drivers/kbd.c#L193)
+`function` | [drivers/kbd.c:195](../../drivers/kbd.c#L195)
 
 ```c
 void kbd_flush_all(void)
@@ -327,7 +326,7 @@ void kbd_flush_all(void)
 
 ### `kbd_raw_flush`
 
-`function` | [drivers/kbd.c:200](../../drivers/kbd.c#L200)
+`function` | [drivers/kbd.c:202](../../drivers/kbd.c#L202)
 
 ```c
 void kbd_raw_flush(void)
@@ -343,7 +342,7 @@ Cooked shell keys stay.
 
 ### `paths`
 
-`function` | [drivers/kbd.c:210](../../drivers/kbd.c#L210)
+`function` | [drivers/kbd.c:212](../../drivers/kbd.c#L212)
 
 ```c
 * keeps the modifier state in sync on both paths (the old raw branch never * tracked Alt/Super, so a modifier held across raw mode stuck forever);
@@ -364,7 +363,7 @@ Cooked shell keys stay.
 
 ### `too`
 
-`function` | [drivers/kbd.c:215](../../drivers/kbd.c#L215)
+`function` | [drivers/kbd.c:217](../../drivers/kbd.c#L217)
 
 ```c
 * too (DOOM strafes with Alt+arrows);
@@ -384,7 +383,7 @@ Cooked shell keys stay.
 
 ### `bare`
 
-`function` | [drivers/kbd.c:297](../../drivers/kbd.c#L297)
+`function` | [drivers/kbd.c:344](../../drivers/kbd.c#L344)
 
 ```c
 * second byte is not a WM combo is delivered bare (keypad alias): games map * both, so play surv...
@@ -398,7 +397,7 @@ Cooked shell keys stay.
 
 **Returns:** `games map * both, so play surv...`
 
-*Calls:* [`kbd_sys_raw_filter`](headers.drivers.kbd.h.md#kbd_sys_raw_filter)
+*Calls:* [`kbd_sys_raw_filter`](headers.drivers.kbd.h.md#kbd_sys_raw_filter), [`startmenu_is_open`](headers.startmenu.h.md#startmenu_is_open)
 
 ---
 
@@ -406,7 +405,7 @@ Cooked shell keys stay.
 
 ### `key`
 
-`function` | [drivers/kbd.c:333](../../drivers/kbd.c#L333)
+`function` | [drivers/kbd.c:381](../../drivers/kbd.c#L381)
 
 ```c
 * navigation key (which is pushed to the cooked queue as an escape sequence * instead) or a key ...
@@ -428,7 +427,7 @@ Cooked shell keys stay.
 
 ### `kbd_read`
 
-`function` | [drivers/kbd.c:449](../../drivers/kbd.c#L449)
+`function` | [drivers/kbd.c:501](../../drivers/kbd.c#L501)
 
 ```c
 int kbd_read(void)
@@ -436,7 +435,7 @@ int kbd_read(void)
 
 **Returns:** `int`
 
-*Calls:* [`kbd_available`](#kbd_available), [`kbd_q_empty`](#kbd_q_empty), [`kbd_q_pop`](#kbd_q_pop), [`hal_inb`](headers.arch.x86.hal_io.h.md#hal_inb), [`kbd_feed_scancode`](headers.drivers.kbd.h.md#kbd_feed_scancode), [`vga_fb_ps2_owner`](headers.vga_fb.h.md#vga_fb_ps2_owner)
+*Calls:* [`kbd_available`](#kbd_available), [`kbd_q_empty`](#kbd_q_empty), [`kbd_q_pop`](#kbd_q_pop), [`arch_cpu_relax`](headers.arch.arm64.cpu_ops.h.md#arch_cpu_relax), [`kbd_feed_scancode`](headers.drivers.kbd.h.md#kbd_feed_scancode), [`vga_fb_ps2_owner`](headers.vga_fb.h.md#vga_fb_ps2_owner)
 
 ---
 
@@ -444,7 +443,7 @@ int kbd_read(void)
 
 ### `kbd_reset_for_shell`
 
-`function` | [drivers/kbd.c:463](../../drivers/kbd.c#L463)
+`function` | [drivers/kbd.c:515](../../drivers/kbd.c#L515)
 
 ```c
 void kbd_reset_for_shell(void)
@@ -460,7 +459,7 @@ void kbd_reset_for_shell(void)
 
 ### `kbd_shift`
 
-`macro` | [drivers/kbd.c:115](../../drivers/kbd.c#L115)
+`macro` | [drivers/kbd.c:116](../../drivers/kbd.c#L116)
 
 ```c
 #define kbd_shift
@@ -472,7 +471,7 @@ void kbd_reset_for_shell(void)
 
 ### `kbd_ctrl`
 
-`macro` | [drivers/kbd.c:116](../../drivers/kbd.c#L116)
+`macro` | [drivers/kbd.c:117](../../drivers/kbd.c#L117)
 
 ```c
 #define kbd_ctrl
@@ -484,7 +483,7 @@ void kbd_reset_for_shell(void)
 
 ### `kbd_alt`
 
-`macro` | [drivers/kbd.c:117](../../drivers/kbd.c#L117)
+`macro` | [drivers/kbd.c:118](../../drivers/kbd.c#L118)
 
 ```c
 #define kbd_alt
@@ -496,7 +495,7 @@ void kbd_reset_for_shell(void)
 
 ### `kbd_super`
 
-`macro` | [drivers/kbd.c:118](../../drivers/kbd.c#L118)
+`macro` | [drivers/kbd.c:119](../../drivers/kbd.c#L119)
 
 ```c
 #define kbd_super
@@ -508,7 +507,7 @@ void kbd_reset_for_shell(void)
 
 ### `kbd_altgr`
 
-`macro` | [drivers/kbd.c:119](../../drivers/kbd.c#L119)
+`macro` | [drivers/kbd.c:120](../../drivers/kbd.c#L120)
 
 ```c
 #define kbd_altgr
@@ -520,10 +519,22 @@ void kbd_reset_for_shell(void)
 
 ### `KBD_QUEUE_LEN`
 
-`macro` | [drivers/kbd.c:121](../../drivers/kbd.c#L121)
+`macro` | [drivers/kbd.c:122](../../drivers/kbd.c#L122)
 
 ```c
 #define KBD_QUEUE_LEN
+```
+
+---
+
+<a id="kbd_scan_esc"></a>
+
+### `KBD_SCAN_ESC`
+
+`macro` | [drivers/kbd.c:123](../../drivers/kbd.c#L123)
+
+```c
+#define KBD_SCAN_ESC
 ```
 
 ---
@@ -532,7 +543,7 @@ void kbd_reset_for_shell(void)
 
 ### `KBD_SCAN_DEL`
 
-`macro` | [drivers/kbd.c:122](../../drivers/kbd.c#L122)
+`macro` | [drivers/kbd.c:124](../../drivers/kbd.c#L124)
 
 ```c
 #define KBD_SCAN_DEL
@@ -544,7 +555,7 @@ void kbd_reset_for_shell(void)
 
 ### `KBD_RAW_LEN`
 
-`macro` | [drivers/kbd.c:141](../../drivers/kbd.c#L141)
+`macro` | [drivers/kbd.c:143](../../drivers/kbd.c#L143)
 
 ```c
 #define KBD_RAW_LEN

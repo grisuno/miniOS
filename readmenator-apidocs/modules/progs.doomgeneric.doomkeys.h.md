@@ -316,7 +316,7 @@ This is the stuff configured by Setup.Exe. Most key data are simple ascii (upper
 
 ========== Keyboard (PS/2) ==========
 
-> **Inherited:** Documentation from [`KEY_BACKSPACE`](#key_backspace) (headers/kernel.h:138).
+> **Inherited:** Documentation from [`KEY_BACKSPACE`](#key_backspace) (headers/kernel.h:87).
 
 ---
 

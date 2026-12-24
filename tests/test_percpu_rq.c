@@ -79,6 +79,13 @@ int main(void) {
         CHECK(rq_empty(9), "invalid cpu reads empty");
         CHECK(rq_should_rescan(9), "invalid cpu rescans safe");
     }
+    CHECK(sched_pick_allows(SCHED_PICK_ANY, 0) && sched_pick_allows(SCHED_PICK_ANY, 1),
+          "any admits both kinds");
+    CHECK(sched_pick_allows(SCHED_PICK_VM, 1) && !sched_pick_allows(SCHED_PICK_VM, 0),
+          "vm admits threads only");
+    CHECK(sched_pick_allows(SCHED_PICK_ISOLATED, 0) && !sched_pick_allows(SCHED_PICK_ISOLATED, 1),
+          "isolated leaves threads to the APs");
+    CHECK(!sched_pick_allows(7, 0) && !sched_pick_allows(7, 1), "unknown filter admits nothing");
     if (failures == 0)
         printf("percpu_rq: ok\n");
     else

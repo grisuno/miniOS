@@ -84,6 +84,8 @@ Docstring: Raw console multiplexer backing GETC_RAW: same sources, no line buffe
 
 **Returns:** `int`
 
+*Called by:* [`sys_minios_getc_raw`](kernel.syscalls_desktop.c.md#sys_minios_getc_raw)
+
 ---
 
 <a id="console_raw_get"></a>
@@ -97,6 +99,8 @@ int console_raw_get(void);
 ```
 
 **Returns:** `int`
+
+*Called by:* [`sys_minios_getc_raw`](kernel.syscalls_desktop.c.md#sys_minios_getc_raw)
 
 ---
 
@@ -114,6 +118,8 @@ Docstring: PS/2-only GETC_RAW source for background jobs.
 
 **Returns:** `int`
 
+*Called by:* [`sys_minios_getc_raw`](kernel.syscalls_desktop.c.md#sys_minios_getc_raw)
+
 ---
 
 <a id="console_job_get"></a>
@@ -127,6 +133,8 @@ int console_job_get(void);
 ```
 
 **Returns:** `int`
+
+*Called by:* [`sys_minios_getc_raw`](kernel.syscalls_desktop.c.md#sys_minios_getc_raw)
 
 ---
 

@@ -2,6 +2,7 @@
  * sched.c  --  Process scheduler, IDT, TSS, PIC, PIT
  */
 #include "kernel.h"
+#include "settings.h"
 #include "sched.h"
 #include "spawn.h"
 #include "pcache.h"
@@ -336,12 +337,12 @@ static void *fpu_alloc_clean(void) {
     for (i = 0; i < FPU_SAVE_SZ; i++) a[i] = 0;
     /* Architectural default state (what fninit establishes): x87
      * control 0x037F (extended precision, all exceptions masked),
-     * abridged tag 0xFF (all eight registers empty), MXCSR 0x1F80.
-     * An all-zero image would run new threads at single precision
-     * with unmasked x87 exceptions and a "full" register stack, so
-     * the first long double op would fault or misround. */
+     * MXCSR 0x1F80, and an empty register stack. In the fxsave image
+     * the tag byte has one bit per register, set when it is in use, so
+     * empty is the zero already there. 0xFF marks all eight full: a
+     * real processor then answers the first long double load with NaN
+     * (stack overflow), which plain emulation does not check. */
     a[0] = 0x7F; a[1] = 0x03;
-    a[4] = 0xFF;
     a[FPU_MXCSR_OFF] = (unsigned char)(FPU_MXCSR_DEFAULT & 0xFF);
     a[FPU_MXCSR_OFF + 1] = (unsigned char)((FPU_MXCSR_DEFAULT >> 8) & 0xFF);
     return a;
@@ -640,15 +641,14 @@ void schedtop_report(void) {
 /* `irqstat` -- interrupt arrivals per source. Timer ticks come from
  * sys_ticks (PIT 100 Hz on the BSP, broadcast as IPIs to APs); kbd/mouse/
  * sb16 are counted at the top of their isr_dispatch arms. NIC and audio
- * queue health ride along from rtl/sb16 counters so one screen answers
+ * queue health ride along from net/sb16 counters so one screen answers
  * "is the hardware talking and is the guest keeping up". */
 void irqstat_report(void) {
     unsigned int txf = 0, rxf = 0;
     sb16_counters_t sc;
-    extern void rtl_counters(unsigned int *tx_frames, unsigned int *rx_frames);
+    extern void net_counters(unsigned int *tx_frames, unsigned int *rx_frames);
     extern unsigned int net_rx_dropped;
-    extern int rtl_present(void);
-    if (rtl_present()) rtl_counters(&txf, &rxf);
+    net_counters(&txf, &rxf);
     sb16_counters(&sc);
     kprintf("irqstat: timer=%lu kbd=%lu mouse=%lu sb16=%lu bad_gs=%u\n",
             (unsigned long)sys_ticks,
@@ -934,14 +934,17 @@ static void sched_save_preempt(proc_t *cur, trap_frame_t *frame,
 }
 
 /* Fair-share scan with sched_lock HELD.  Returns a claimed (PROC_RUNNING)
- * pid or -1.  vm_only restricts the pick to CLONE_VM threads, which is
- * what APs run: same CR3, no brk/mmap view switch, no TLB work.
+ * pid or -1.  The filter restricts the pick: SCHED_PICK_VM is what APs run
+ * (same CR3, no brk/mmap view switch, no TLB work), SCHED_PICK_ISOLATED is
+ * what the BSP tick runs while an AP is idle, leaving the VM threads to it.
+ * The two are opposites: the tick once asked for VM threads there, so on
+ * any machine with an idle second CPU a background process never ran.
  * Boyscout fix for static round-robin starvation: every READY candidate is
  * compared by vruntime (plus nice bias), the minimum wins, and the winner
  * is charged one quantum weighted by its nice. A CPU-bound nice-0 task can
  * no longer starve an interactive nice--10 task; equal nice degrades to
  * round-robin order via the rotating start. */
-static int sched_next_locked(int start, int vm_only) {
+static int sched_next_locked(int start, int filter) {
     int best = -1;
     unsigned long best_key = 0;
     int t;
@@ -949,7 +952,7 @@ static int sched_next_locked(int start, int vm_only) {
         int cand = (start + 1 + t) % MAX_PROCS;
         unsigned long key;
         if (procs[cand].state != PROC_READY) continue;
-        if (vm_only && !(procs[cand].clone_flags & CLONE_VM)) continue;
+        if (!sched_pick_allows(filter, (procs[cand].clone_flags & CLONE_VM) != 0)) continue;
         key = procs[cand].vruntime + (unsigned long)(procs[cand].nice + SCHED_NICE_OFFSET) * SCHED_NICE_MULT_KEY;
         if (best < 0 || key < best_key) { best = cand; best_key = key; }
     }
@@ -1029,7 +1032,7 @@ static int smp_claim_thread_v(int vm_only) {
             return -1;
     }
     spin_lock_irqsave(&sched_lock, &flags);
-    int next = sched_next_locked(this_cpu()->cur_pid, vm_only);
+    int next = sched_next_locked(this_cpu()->cur_pid, vm_only ? SCHED_PICK_VM : SCHED_PICK_ANY);
     if (next >= 0) {
         if (!vm_only) {
             irqflags_t mflags;
@@ -1127,7 +1130,7 @@ static void sched_ap_preempt(trap_frame_t *frame) {
                 par->state = PROC_READY;
         }
     }
-    int next = sched_next_locked(current_pid, 1);
+    int next = sched_next_locked(current_pid, SCHED_PICK_VM);
     if (next < 0 || next == current_pid) {
         if (cur->state == PROC_ZOMBIE) {
             int me = this_cpu()->cpu_id;
@@ -1216,10 +1219,11 @@ static cpu_t *cpu_or_null(void) {
 
 void isr_dispatch(int vector, trap_frame_t *frame) {
     if (vector == 32) {
-        /* Atomic: the BSP's PIT and every AP's LAPIC timer all run this
-         * path, so a plain increment would lose ticks under SMP. */
-        __sync_fetch_and_add(&sys_ticks, 1);
         cpu_t *cpu = cpu_or_null();
+        /* The BSP alone keeps time: it forwards each tick to the APs, and
+         * counting it again there made the clock run once per processor
+         * (docs/spec/smp-sched.md, "One clock"). */
+        if (!cpu || cpu->is_bsp) __sync_fetch_and_add(&sys_ticks, 1);
         if (!cpu) {
             /* Fail safe, never fail silent: EOI both controllers
              * best-effort (a PIC EOI with nothing pending is harmless;
@@ -1312,7 +1316,8 @@ void isr_dispatch(int vector, trap_frame_t *frame) {
                  * APs; the claim race otherwise always goes to the
                  * BSP's tick ISR). */
                 int next = sched_next_locked(current_pid,
-                                             smp_any_ap_idle());
+                                             smp_any_ap_idle() ? SCHED_PICK_ISOLATED
+                                                               : SCHED_PICK_ANY);
                 if (next >= 0 && next != current_pid) {
                     proc_t *nxt = proc_get(next);
                     /* Save per-process brk/mmap from outgoing, load into incoming.
@@ -1405,13 +1410,13 @@ void isr_dispatch(int vector, trap_frame_t *frame) {
             /* Byte 4: Intellimouse wheel data */
             mouse_packet[3] = data;
             mouse_phase = 0;
-            mouse_state.buttons = mouse_packet[0] & HAL_MOUSE_BUTTON_MASK;
+            mouse_state.buttons = settings_pointer_buttons(mouse_packet[0] & HAL_MOUSE_BUTTON_MASK);
             int dx = (int)(signed char)mouse_packet[1];
             int dy = (int)(signed char)mouse_packet[2];
-            mouse_state.x += dx * HAL_MOUSE_SCALE;
-            mouse_state.y -= dy * HAL_MOUSE_SCALE;
+            mouse_state.x += settings_pointer_scale(0, dx);
+            mouse_state.y -= settings_pointer_scale(1, dy);
             int wheel = (int)(signed char)(mouse_packet[3] << 4) >> 4;
-            mouse_state.wheel += wheel;
+            mouse_state.wheel += settings_pointer_wheel(wheel);
             mouse_state.present = 1;
         }
         pic_eoi(12);
@@ -2238,7 +2243,7 @@ void schedule(void) {
     cpu_t *me = this_cpu();
     int vm_only = !me->is_bsp;
     spin_lock(&sched_lock);
-    int next = sched_next_locked(current_pid, vm_only);
+    int next = sched_next_locked(current_pid, vm_only ? SCHED_PICK_VM : SCHED_PICK_ANY);
     if (next < 0) {
         /* No work: park into this CPU's idle context.  The idle loop
          * claims again on the next tick/wake (the BSP idle claims
@@ -2250,14 +2255,21 @@ void schedule(void) {
             spin_unlock(&sched_lock);
             return;
         }
+        /* A plain yield with nobody else to run keeps the CPU: parking it
+         * cost an AP thread the wait for the next tick, or for the next
+         * full scan, on every sched_yield. A blocked or dead context
+         * still parks. */
+        if (cur->state == PROC_SWITCHING) {
+            cur->state = PROC_RUNNING;
+            spin_unlock(&sched_lock);
+            return;
+        }
         int cpu = me->cpu_id;
         /* Publish only with a complete context: save under the lock
-         * while the thread is still PROC_SWITCHING (never claimable),
-         * then set the resume point and publish.  A BLOCKED/ZOMBIE
-         * thread keeps its state (no one claims it until a wake). */
+         * (a BLOCKED or ZOMBIE thread keeps its state, and no one claims
+         * it until a wake), then set the resume point and publish. */
         switch_save_only(cur);
         sched_park_as_returned(cur);
-        if (cur->state == PROC_SWITCHING) cur->state = PROC_READY;
         current_pid = -1;
         spin_unlock_keep_irq(&sched_lock);
         sched_rearm_kgs();

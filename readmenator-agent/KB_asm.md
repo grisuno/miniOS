@@ -156,6 +156,25 @@
   - `main` (function, line 10291)
   - `_start` (function, line 11761)
 
+## progs/asm/grep.s
+- Layer: utility
+- Language: s
+- Symbols:
+  - `grep_lower` (function, line 3)
+  - `grep_contains` (function, line 47)
+  - `grep_line` (function, line 225)
+  - `main` (function, line 351)
+  - `_start` (function, line 1204)
+
+## progs/asm/head.s
+- Layer: utility
+- Language: s
+- Symbols:
+  - `head_parse` (function, line 3)
+  - `head_file` (function, line 142)
+  - `main` (function, line 410)
+  - `_start` (function, line 681)
+
 ## progs/asm/http.s
 - Layer: presentation
 - Language: s
@@ -386,9 +405,53 @@
   - `main` (function, line 14647)
   - `_start` (function, line 14926)
 
+## progs/asm/sort.s
+- Layer: utility
+- Language: s
+- Symbols:
+  - `sort_num` (function, line 3)
+  - `sort_cmp` (function, line 138)
+  - `sort_load` (function, line 218)
+  - `main` (function, line 433)
+  - `_start` (function, line 1342)
+
+## progs/asm/tail.s
+- Layer: utility
+- Language: s
+- Symbols:
+  - `tail_parse` (function, line 3)
+  - `tail_file` (function, line 142)
+  - `main` (function, line 808)
+  - `_start` (function, line 1091)
+
+## progs/asm/tee.s
+- Layer: utility
+- Language: s
+- Symbols:
+  - `main` (function, line 3)
+  - `_start` (function, line 391)
+
+## progs/asm/uniq.s
+- Layer: utility
+- Language: s
+- Symbols:
+  - `uniq_emit` (function, line 3)
+  - `main` (function, line 66)
+  - `_start` (function, line 831)
+
 ## progs/asm/w1.s
 - Layer: utility
 - Language: s
 - Symbols:
   - `main` (function, line 3)
   - `_start` (function, line 37)
+
+## progs/asm/wc.s
+- Layer: utility
+- Language: s
+- Symbols:
+  - `wc_is_space` (function, line 3)
+  - `wc_flag` (function, line 68)
+  - `wc_print` (function, line 154)
+  - `main` (function, line 242)
+  - `_start` (function, line 803)

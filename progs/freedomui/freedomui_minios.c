@@ -27,7 +27,9 @@
  * loop drives scroll until q or ESC quits.
  */
 #include "minios_abi.h"
+#include "minios_call.h"
 #include "nk_palette.h"
+#include "ps2_keymap.h"
 
 #include "url.h"
 #include "link_nav.h"
@@ -40,6 +42,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <sys/socket.h>
+#include <time.h>
 
 int net_dns_resolve(const char *host);
 int tls_handshake(int fd, char *host);
@@ -61,6 +64,24 @@ void tls_close(int fd);
 #define FUI_FONT_W 8L
 #define FUI_FONT_H 8L
 #define FUI_TITLE_MAX 31L
+#define FUI_NOTE_MAX 100L
+#define FUI_IDLE_NS 10000000L
+#define FUI_SYM_BACKSPACE 0xff08u
+#define FUI_SYM_ENTER 0xff0du
+#define FUI_SYM_ESCAPE 0xff1bu
+#define FUI_SYM_HOME 0xff50u
+#define FUI_SYM_UP 0xff52u
+#define FUI_SYM_DOWN 0xff54u
+#define FUI_SYM_PAGE_UP 0xff55u
+#define FUI_SYM_PAGE_DOWN 0xff56u
+#define FUI_SYM_END 0xff57u
+#define FUI_SYM_KP_ENTER 0xff8du
+
+/** Page shown without an address. */
+#define FUI_HOME_HTML \
+    "<title>FreeDom Lite</title><p>FreeDom Lite: the FreeDom engine in a text window.</p>" \
+    "<p>Press Enter and type an address, for example https://example.com</p>" \
+    "<p>Arrows, Page Up, Page Down and the wheel scroll. Esc or Q closes.</p>"
 
 /** Shared 8x8 bitmap font, one copy in progs/nuklear/font8x8.c. */
 extern const uint8_t nk_font8x8[96][8];
@@ -171,16 +192,124 @@ static long freedomui_engine_text(char *body, long n, char **title, char **text)
     return elems;
 }
 
+/** Make extracted text fit for a plain window, in place: tabs and other blanks
+ * become spaces, indentation goes, and runs of empty lines shrink to one. */
+static void fui_tidy(char *text) {
+    char *out = text;
+    const char *in = text;
+    int newlines = 2;
+    if (!text) return;
+    while (*in) {
+        char ch = *in++;
+        if (ch == '\n') {
+            while (out > text && out[-1] == ' ') out--;
+            if (newlines < 2) *out++ = '\n';
+            if (newlines < 2) newlines++;
+        } else if (ch == '\t' || ch == '\r' || ch == '\v' || ch == '\f' || ch == ' ') {
+            if (newlines == 0 && out[-1] != ' ') *out++ = ' ';
+        } else {
+            *out++ = ch;
+            newlines = 0;
+        }
+    }
+    while (out > text && (out[-1] == '\n' || out[-1] == ' ')) out--;
+    *out = 0;
+}
+
+/** Target of the last redirect, empty when there was none. */
+static char f_loc[FUI_URL_MAX];
+
+/** Value of a header line when its name is exactly the lower-case name, past
+ * the colon and blanks; NULL for another header. Names match in any case. */
+static const char *fui_header_value(const char *line, const char *name) {
+    size_t k;
+    for (k = 0; name[k]; k++) {
+        char ch = line[k];
+        if (ch >= 'A' && ch <= 'Z') ch = (char)(ch + ('a' - 'A'));
+        if (ch != name[k]) return NULL;
+    }
+    if (line[k] != ':') return NULL;
+    k++;
+    while (line[k] == ' ' || line[k] == '\t') k++;
+    return line + k;
+}
+
+/** Parse response headers into status, length, encoding and routing. */
+static long fui_parse_headers(FreedomUiConfig *c, char *hdr, long *status, long *clen, long *hasclen, long *chunked, long *redir, long *istext) {
+    long i;
+    long line;
+    long v;
+    if (!c || !hdr || !status || !clen || !hasclen || !chunked || !redir || !istext) {
+        return -1L;
+    }
+    *status = 0L;
+    *clen = 0L;
+    *hasclen = 0L;
+    *chunked = 0L;
+    *redir = 0L;
+    *istext = 1L;
+    if (hdr[0] != 'H' || hdr[1] != 'T' || hdr[2] != 'T' || hdr[3] != 'P' || hdr[4] != '/') {
+        return -1L;
+    }
+    i = 0L;
+    while (hdr[i] && hdr[i] != ' ' && hdr[i] != '\r') {
+        i++;
+    }
+    if (hdr[i] != ' ') {
+        return -1L;
+    }
+    i++;
+    if (hdr[i] < '0' || hdr[i] > '9' || hdr[i + 1L] < '0' || hdr[i + 1L] > '9' || hdr[i + 2L] < '0' || hdr[i + 2L] > '9') {
+        return -1L;
+    }
+    *status = (hdr[i] - '0') * 100L + (hdr[i + 1L] - '0') * 10L + (hdr[i + 2L] - '0');
+    line = 0L;
+    i = 0L;
+    while (hdr[i]) {
+        long ls;
+        ls = i;
+        while (hdr[i] && hdr[i] != '\r' && hdr[i] != '\n') {
+            i++;
+        }
+        if (line > 0L) {
+            const char *val;
+            if ((val = fui_header_value(hdr + ls, "location")) != NULL) {
+                long o = 0L;
+                while (*val && *val != '\r' && *val != '\n' && o + 1L < c->url_max) f_loc[o++] = *val++;
+                f_loc[o] = 0;
+                *redir = 1L;
+            } else if ((val = fui_header_value(hdr + ls, "content-length")) != NULL) {
+                if (*val >= '0' && *val <= '9') {
+                    v = 0L;
+                    while (*val >= '0' && *val <= '9' && v <= c->body_cap) v = v * 10L + (*val++ - '0');
+                    *clen = v > c->body_cap ? c->body_cap : v;
+                    *hasclen = 1L;
+                }
+            } else if ((val = fui_header_value(hdr + ls, "content-type")) != NULL) {
+                if (*val != 't' && *val != 'T') *istext = 0L;
+            } else if ((val = fui_header_value(hdr + ls, "transfer-encoding")) != NULL) {
+                if (*val == 'c' || *val == 'C') *chunked = 1L;
+            }
+        }
+        line++;
+        while (hdr[i] == '\r' || hdr[i] == '\n') {
+            i++;
+        }
+    }
+    return 0L;
+}
+
 /** Host harness probe lives in the FREEDOMUI_HOST_TEST block below. */
 
 #ifndef FREEDOMUI_HOST_TEST
 /** Runtime page state. */
 static char f_host[FUI_HOST_MAX];
 static char f_path[FUI_PATH_MAX];
-static char f_loc[FUI_URL_MAX];
 static char f_hdr[FUI_HDR_MAX];
 static char f_body[FUI_BODY_CAP];
 static char *f_text;
+/** Status bar text in place of the host and size: a prompt or an error. */
+static char f_note[FUI_NOTE_MAX];
 static ui_layout f_lay;
 static long f_elems;
 static long f_nbytes;
@@ -192,56 +321,49 @@ static long f_truncated;
 /** Present syscall wrapper for the NK buffer path. */
 static long freedomui_sys_present(long buf, long origin) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_GFX_PRESENT), "D"(buf), "S"(origin) : "rcx", "r11", "memory");
+    ret = minios_call2(MINIOS_SYS_GFX_PRESENT, buf, origin);
     return ret;
 }
 
 /** Set window title through the generic title syscall. */
 static long freedomui_sys_title(char *t) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_GFX_SET_TITLE), "D"(t) : "rcx", "r11", "memory");
+    ret = minios_call1(MINIOS_SYS_GFX_SET_TITLE, t);
     return ret;
 }
 
 /** Upload the 768-byte graphics palette before presenting indexed pixels. */
 static long freedomui_sys_palette(unsigned char *pal) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_PALETTE), "D"(pal) : "rcx", "r11", "memory");
+    ret = minios_call1(MINIOS_SYS_PALETTE, pal);
     return ret;
 }
 
 /** Read desktop mouse state into a four word buffer. */
 static long freedomui_sys_mouse(long *m) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_MOUSE), "D"(m) : "rcx", "r11", "memory");
+    ret = minios_call1(MINIOS_SYS_MOUSE, m);
     return ret;
 }
 
 /** Poll one raw keyboard scancode, negative when idle. */
 static long freedomui_sys_kbd(void) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_KBD), "D"(0) : "rcx", "r11", "memory");
+    ret = minios_call1(MINIOS_SYS_KBD, 0);
     return ret;
 }
 
 /** Tell the kernel a graphics program owns the display. */
 static long freedomui_sys_vga_mode(long on) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_VGA_MODE), "D"(on) : "rcx", "r11", "memory");
+    ret = minios_call1(MINIOS_SYS_VGA_MODE, on);
     return ret;
 }
 
 /** Switch the console into raw scancode mode. */
 static long freedomui_sys_kbd_raw(long on) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_KBD_RAW), "D"(on) : "rcx", "r11", "memory");
-    return ret;
-}
-
-/** Voluntary yield to the scheduler. */
-static long freedomui_sys_yield(void) {
-    long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_SCHED_YIELD), "D"(0) : "rcx", "r11", "memory");
+    ret = minios_call1(MINIOS_SYS_KBD_RAW, on);
     return ret;
 }
 
@@ -379,123 +501,6 @@ static long fui_split_url(FreedomUiConfig *c, char *url, char *host, char *path,
     return 1L;
 }
 
-/** Parse response headers into status, length, encoding and routing. */
-static long fui_parse_headers(FreedomUiConfig *c, char *hdr, long *status, long *clen, long *hasclen, long *chunked, long *redir, long *istext) {
-    long i;
-    long line;
-    long v;
-    if (!c || !hdr || !status || !clen || !hasclen || !chunked || !redir || !istext) {
-        return -1L;
-    }
-    *status = 0L;
-    *clen = 0L;
-    *hasclen = 0L;
-    *chunked = 0L;
-    *redir = 0L;
-    *istext = 1L;
-    if (hdr[0] != 'H' || hdr[1] != 'T' || hdr[2] != 'T' || hdr[3] != 'P' || hdr[4] != '/') {
-        return -1L;
-    }
-    i = 0L;
-    while (hdr[i] && hdr[i] != ' ' && hdr[i] != '\r') {
-        i++;
-    }
-    if (hdr[i] != ' ') {
-        return -1L;
-    }
-    i++;
-    if (hdr[i] < '0' || hdr[i] > '9' || hdr[i + 1L] < '0' || hdr[i + 1L] > '9' || hdr[i + 2L] < '0' || hdr[i + 2L] > '9') {
-        return -1L;
-    }
-    *status = (hdr[i] - '0') * 100L + (hdr[i + 1L] - '0') * 10L + (hdr[i + 2L] - '0');
-    line = 0L;
-    i = 0L;
-    while (hdr[i]) {
-        long ls;
-        ls = i;
-        while (hdr[i] && hdr[i] != '\r' && hdr[i] != '\n') {
-            i++;
-        }
-        if (line > 0L) {
-            long is_loc;
-            long is_len;
-            long is_te;
-            long is_ct;
-            is_loc = hdr[ls] == 'L' || hdr[ls] == 'l';
-            is_len = hdr[ls] == 'C' || hdr[ls] == 'c';
-            is_te = hdr[ls] == 'T' || hdr[ls] == 't';
-            is_ct = is_len;
-            if (is_loc) {
-                long k;
-                long o;
-                k = ls;
-                while (hdr[k] && hdr[k] != ':') {
-                    k++;
-                }
-                if (hdr[k] == ':') {
-                    k++;
-                    while (hdr[k] == ' ' || hdr[k] == '\t') {
-                        k++;
-                    }
-                    o = 0L;
-                    while (hdr[k] && hdr[k] != '\r' && hdr[k] != '\n' && o + 1L < c->url_max) {
-                        f_loc[o] = hdr[k];
-                        o++;
-                        k++;
-                    }
-                    f_loc[o] = 0;
-                    *redir = 1L;
-                }
-            } else if (is_len) {
-                long k;
-                k = ls;
-                while (hdr[k] && hdr[k] != ':') {
-                    k++;
-                }
-                if (hdr[k] == ':') {
-                    k++;
-                    while (hdr[k] == ' ' || hdr[k] == '\t') {
-                        k++;
-                    }
-                    if ((hdr[k] >= '0' && hdr[k] <= '9')) {
-                        v = 0L;
-                        while (hdr[k] >= '0' && hdr[k] <= '9') {
-                            v = v * 10L + (hdr[k] - '0');
-                            k++;
-                            if (v > c->body_cap) {
-                                break;
-                            }
-                        }
-                        *clen = v > c->body_cap ? c->body_cap : v;
-                        *hasclen = 1L;
-                    } else if (is_ct) {
-                        while (hdr[k] == ' ' || hdr[k] == '\t') {
-                            k++;
-                        }
-                        if (!(hdr[k] == 't' || hdr[k] == 'T')) {
-                            *istext = 0L;
-                        }
-                    }
-                }
-            } else if (is_te) {
-                long k;
-                k = ls;
-                while (hdr[k] && hdr[k + 1L] && hdr[k + 2L] && hdr[k + 3L] && hdr[k + 4L] && hdr[k + 5L] && hdr[k + 6L]) {
-                    if ((hdr[k] == 'c' || hdr[k] == 'C') && (hdr[k + 1L] == 'h' || hdr[k + 1L] == 'H')) {
-                        *chunked = 1L;
-                        break;
-                    }
-                    k++;
-                }
-            }
-        }
-        line++;
-        while (hdr[i] == '\r' || hdr[i] == '\n') {
-            i++;
-        }
-    }
-    return 0L;
-}
 
 /** Fetch one response body into the page buffer. */
 static long fui_fetch_raw(FreedomUiConfig *c, char *host, char *path, long port, long secure) {
@@ -788,9 +793,9 @@ static long fui_render(FreedomUiConfig *c, size_t off) {
         }
     }
     sp = 0L;
-    sp = fui_append(status, sp, f_host, 128L);
-    sp = fui_append(status, sp, " (", 128L);
-    {
+    sp = fui_append(status, sp, f_note[0] ? f_note : f_host, 128L);
+    if (!f_note[0]) {
+        sp = fui_append(status, sp, " (", 128L);
         char num[24];
         long v;
         long div;
@@ -815,8 +820,8 @@ static long fui_render(FreedomUiConfig *c, size_t off) {
         }
         num[ni] = 0;
         sp = fui_append(status, sp, num, 128L);
+        sp = fui_append(status, sp, " bytes)", 128L);
     }
-    sp = fui_append(status, sp, " bytes)", 128L);
     if (sp < 0L) {
         return -1L;
     }
@@ -844,82 +849,149 @@ static long fui_render(FreedomUiConfig *c, size_t off) {
     return freedomui_sys_present(c->present_buf, 0L);
 }
 
-/** Interactive scroll loop until q or ESC quits. */
-static long fui_browse(FreedomUiConfig *c) {
-    size_t off;
-    int m[4];
-    long e0;
-    if (!c) {
-        return 1L;
+/** Take a parsed page as the one on screen. Returns 0, or -1 and keeps the
+ * page before it. */
+static int fui_show(FreedomUiConfig *c, char *body, long n, const char *name) {
+    char title[FUI_TITLE_MAX + 1L];
+    char *ti = 0;
+    char *tx = 0;
+    ui_layout lay;
+    long elems = freedomui_engine_text(body, n, &ti, &tx);
+    if (elems < 0L || !tx) {
+        if (ti) hp_free(ti);
+        return -1;
     }
-    off = 0;
+    fui_tidy(tx);
+    if (ui_wrap_text(tx, strlen(tx), (size_t)c->cols, &lay) != 0) {
+        if (ti) hp_free(ti);
+        hp_free(tx);
+        return -1;
+    }
+    snprintf(title, sizeof(title), "%s", ti && ti[0] ? ti : name);
+    if (ti) hp_free(ti);
+    if (f_text) {
+        ui_layout_free(&f_lay);
+        hp_free(f_text);
+    }
+    f_text = tx;
+    f_lay = lay;
+    f_elems = elems;
+    f_nbytes = n;
+    freedomui_sys_title(title);
+    return 0;
+}
+
+/** Record why an address did not open: on the terminal and in the window. */
+static int fui_fail(int code, const char *why, const char *what) {
+    printf("freedomui: %s %s\n", why, what);
+    snprintf(f_note, sizeof(f_note), "%.40s %.56s", why, what);
+    return code;
+}
+
+/** Fetch and show an address typed by the user. Returns 0 or the exit code
+ * of a run that was given it on the command line.
+ *
+ * The MiniOS contract keeps an explicit http:// target on http (the host dev
+ * loop serves the BDD fixtures over plain HTTP), so the FreeDom omnibox HTTPS
+ * upgrade is bypassed for that scheme only: a bare host is fetched as https
+ * and anything else would be a search. */
+static int fui_open(FreedomUiConfig *c, const char *input) {
+    char nav[FUI_URL_MAX];
+    url_omni_kind kind;
+    long hops = 0L;
+    long n;
+    f_note[0] = 0;
+    if (fui_is_http_scheme(input)) {
+        snprintf(nav, sizeof(nav), "%s", input);
+    } else {
+        if (url_omnibox(input, &kind, nav, sizeof(nav)) != 0) return fui_fail(3, "cannot parse", input);
+        if (kind == 1) return fui_fail(3, "search not yet in v1:", input);
+    }
+    if (!fui_split_url(c, nav, f_host, f_path, &f_port, &f_secure)) return fui_fail(3, "cannot parse", nav);
     for (;;) {
-        long sc;
-        long changed;
-        changed = 0L;
-        e0 = 0L;
-        sc = freedomui_sys_kbd();
-        while (sc >= 0L) {
-            if (sc == 0xE0L) {
-                e0 = 1L;
-                sc = freedomui_sys_kbd();
-                if (sc < 0L) {
-                    break;
+        n = fui_fetch_raw(c, f_host, f_path, f_port, f_secure);
+        if (n < 0L) return fui_fail(1, "could not load", f_host);
+        if (f_status < 300L || f_status >= 400L || f_loc[0] == 0) break;
+        if (hops >= c->hops_max) return fui_fail(1, "too many redirects from", f_host);
+        hops++;
+        if (f_loc[0] == '/' && f_loc[1] != '/') snprintf(f_path, sizeof(f_path), "%s", f_loc);
+        else if (!fui_split_url(c, f_loc, f_host, f_path, &f_port, &f_secure))
+            return fui_fail(1, "redirect refused", f_loc);
+    }
+    if (fui_show(c, f_body, n, f_host) != 0) return fui_fail(1, "engine parse failed for", f_host);
+    printf("freedomui: %s (%ld bytes, %ld elems)%s\n", f_host, n, f_elems, f_truncated ? " (truncated)" : "");
+    return 0;
+}
+
+/** Edit the address line with one key press. Returns 1 when it is complete,
+ * -1 when it was given up, 0 to go on. */
+static int fui_address_key(char *address, size_t cap, const ps2_key *k) {
+    size_t len = strlen(address);
+    if (k->sym == FUI_SYM_ESCAPE) return -1;
+    if (k->sym == FUI_SYM_ENTER || k->sym == FUI_SYM_KP_ENTER) return len ? 1 : -1;
+    if (k->sym == FUI_SYM_BACKSPACE) {
+        if (len) address[len - 1] = 0;
+    } else if (k->text_len == 1 && k->text[0] > ' ' && k->text[0] <= '~' && len + 1 < cap) {
+        address[len] = k->text[0];
+        address[len + 1] = 0;
+    }
+    return 0;
+}
+
+/** Interactive loop: scroll, Enter for an address, q or ESC to quit. */
+static long fui_browse(FreedomUiConfig *c) {
+    static char address[FUI_URL_MAX];
+    const struct timespec idle = { 0, FUI_IDLE_NS };
+    ps2_state keys;
+    ps2_key k;
+    long off = 0L;
+    int typing = 0;
+    int m[4];
+    if (!c) return 1L;
+    ps2_init(&keys);
+    for (;;) {
+        long sc, was = off;
+        int changed = 0;
+        while ((sc = freedomui_sys_kbd()) >= 0L) {
+            if (ps2_feed(&keys, (uint8_t)sc, &k) != PS2_EV_PRESS) continue;
+            if (typing) {
+                int done = fui_address_key(address, sizeof(address), &k);
+                size_t len = strlen(address), room = sizeof(f_note) - 12;
+                snprintf(f_note, sizeof(f_note), "Address: %.*s_", (int)room, address + (len > room ? len - room : 0));
+                changed = 1;
+                if (done < 0) f_note[0] = 0;
+                if (done > 0) {
+                    snprintf(f_note, sizeof(f_note), "Loading...");
+                    if (fui_render(c, (size_t)off) < 0L) return 1L;
+                    if (fui_open(c, address) == 0) off = 0L;
                 }
+                if (done) typing = 0;
+                continue;
             }
-            if (!(sc & 0x80L)) {
-                long code;
-                code = sc & 0x7FL;
-                if (e0) {
-                    if (code == 0x48L) {
-                        off = off > 0 ? off - 1 : 0;
-                        changed = 1L;
-                    } else if (code == 0x50L) {
-                        off = ui_clamp_scroll(off + 1, f_lay.count, (size_t)c->text_rows);
-                        changed = 1L;
-                    } else if (code == 0x49L) {
-                        off = off > (size_t)c->text_rows ? off - (size_t)c->text_rows : 0;
-                        changed = 1L;
-                    } else if (code == 0x51L) {
-                        off = ui_clamp_scroll(off + (size_t)c->text_rows, f_lay.count, (size_t)c->text_rows);
-                        changed = 1L;
-                    } else if (code == 0x47L) {
-                        off = 0;
-                        changed = 1L;
-                    } else if (code == 0x4FL) {
-                        off = ui_clamp_scroll(f_lay.count, f_lay.count, (size_t)c->text_rows);
-                        changed = 1L;
-                    }
-                } else if (code == 0x01L) {
-                    return 0L;
-                } else if (code == 0x10L) {
-                    return 0L;
-                } else if (code == 0x48L) {
-                    off = off > 0 ? off - 1 : 0;
-                    changed = 1L;
-                } else if (code == 0x50L) {
-                    off = ui_clamp_scroll(off + 1, f_lay.count, (size_t)c->text_rows);
-                    changed = 1L;
-                }
-            }
-            e0 = 0L;
-            sc = freedomui_sys_kbd();
-        }
-        if (freedomui_sys_mouse((long *)m) == 0L && m[3] != 0L) {
-            long want;
-            want = (long)off + (long)m[3] * c->scroll_step;
-            if (want < 0L) {
-                want = 0L;
-            }
-            off = ui_clamp_scroll((size_t)want, f_lay.count, (size_t)c->text_rows);
-            changed = 1L;
-        }
-        if (changed) {
-            if (fui_render(c, off) < 0L) {
-                return 1L;
+            switch (k.sym) {
+            case FUI_SYM_UP: off--; break;
+            case FUI_SYM_DOWN: off++; break;
+            case FUI_SYM_PAGE_UP: off -= c->text_rows; break;
+            case FUI_SYM_PAGE_DOWN: off += c->text_rows; break;
+            case FUI_SYM_HOME: off = 0L; break;
+            case FUI_SYM_END: off = (long)f_lay.count; break;
+            case FUI_SYM_ESCAPE:
+            case 'q': return 0L;
+            case FUI_SYM_ENTER:
+            case FUI_SYM_KP_ENTER:
+                typing = 1;
+                address[0] = 0;
+                snprintf(f_note, sizeof(f_note), "Address: _");
+                changed = 1;
+                break;
+            default: break;
             }
         }
-        freedomui_sys_yield();
+        if (freedomui_sys_mouse((long *)m) == 0L) off += (long)m[3] * c->scroll_step;
+        if (off < 0L) off = 0L;
+        off = (long)ui_clamp_scroll((size_t)off, f_lay.count, (size_t)c->text_rows);
+        if ((changed || off != was) && fui_render(c, (size_t)off) < 0L) return 1L;
+        nanosleep(&idle, NULL);
     }
 }
 
@@ -1101,157 +1173,34 @@ int freedomui_host_entry(FreedomUiConfig *c) {
 #else
 /** Guest entry point shared by the MiniFS binary. */
 int main(int argc, char **argv) {
-    FreedomUiConfig c;
-    char nav[512];
-    char url[512];
-    char title[32];
-    url_omni_kind kind;
-    long once;
-    long qi;
-    long hops;
-    long n;
-    long tl;
-    long k;
-    c = freedomui_default();
-    if (argc == 2 && strcmp(argv[1], "--selftest") == 0) {
-        return (int)freedomui_selftest();
-    }
-    once = 0L;
-    qi = 1L;
+    static char home[] = FUI_HOME_HTML;
+    FreedomUiConfig c = freedomui_default();
+    int once = 0;
+    int qi = 1;
+    int rc;
+    if (argc == 2 && strcmp(argv[1], "--selftest") == 0) return (int)freedomui_selftest();
     if (argc > 2 && strcmp(argv[1], "--once") == 0) {
-        once = 1L;
-        qi = 2L;
+        once = 1;
+        qi = 2;
     }
-    if (argc <= qi) {
-        printf("usage: freedomui [--once] <url-or-query>\n");
-        return 2;
-    }
-    if (argv[qi][0] == '-' && argv[qi][1] == '-') {
-        printf("freedomui: unknown flag %s\n", argv[qi]);
-        printf("usage: freedomui [--once] <url-or-query>\n");
+    if (argc > qi && argv[qi][0] == '-' && argv[qi][1] == '-') {
+        printf("freedomui: unknown flag %s\nusage: freedomui [--once] [address]\n", argv[qi]);
         return 2;
     }
     freedomui_sys_vga_mode(1L);
     freedomui_sys_kbd_raw(1L);
-    /* The MiniOS contract keeps an explicit http:// target on http (the
-     * host dev loop serves the BDD fixtures over plain HTTP), so the
-     * FreeDom omnibox HTTPS upgrade is bypassed for that scheme only.
-     * Every other input keeps the omnibox policy: a bare host is fetched
-     * as https and anything else becomes a search. */
-    if (fui_is_http_scheme(argv[qi])) {
-        k = 0L;
-        while (argv[qi][k] && k + 1L < (long)sizeof(url)) {
-            url[k] = argv[qi][k];
-            k++;
-        }
-        url[k] = 0;
+    if (argc > qi) {
+        rc = fui_open(&c, argv[qi]);
+        if (rc != 0) return rc;
+    } else if (fui_show(&c, home, (long)sizeof(home) - 1L, "FreeDom Lite") != 0) {
+        return 1;
     } else {
-        if (url_omnibox(argv[qi], &kind, nav, sizeof(nav)) != 0) {
-            printf("freedomui: cannot parse %s\n", argv[qi]);
-            return 3;
-        }
-        if (kind == 1) {
-            printf("freedomui: search not yet in v1: %s\n", argv[qi]);
-            return 3;
-        }
-        k = 0L;
-        while (nav[k] && k + 1L < (long)sizeof(url)) {
-            url[k] = nav[k];
-            k++;
-        }
-        url[k] = 0;
+        snprintf(f_note, sizeof(f_note), "Enter: address   Esc: close");
     }
-    if (!fui_split_url(&c, url, f_host, f_path, &f_port, &f_secure)) {
-        printf("freedomui: cannot parse %s\n", url);
-        return 3;
-    }
-    hops = 0L;
-    for (;;) {
-        n = fui_fetch_raw(&c, f_host, f_path, f_port, f_secure);
-        if (n < 0L) {
-            return 1;
-        }
-        if (f_status >= 300L && f_status < 400L && f_loc[0] != 0) {
-            if (hops >= c.hops_max) {
-                printf("freedomui: too many redirects\n");
-                return 1;
-            }
-            hops++;
-            if (!fui_split_url(&c, f_loc, f_host, f_path, &f_port, &f_secure)) {
-                if (f_loc[0] == '/') {
-                    k = 0L;
-                    while (f_loc[k] && k + 1L < c.path_max) {
-                        f_path[k] = f_loc[k];
-                        k++;
-                    }
-                    f_path[k] = 0;
-                } else {
-                    printf("freedomui: redirect refused %s\n", f_loc);
-                    return 1;
-                }
-            }
-            continue;
-        }
-        break;
-    }
-    f_nbytes = n;
-    {
-        char *ti;
-        char *tx;
-        ti = 0;
-        tx = 0;
-        f_elems = freedomui_engine_text(f_body, n, &ti, &tx);
-        if (f_elems < 0L || !tx) {
-            printf("freedomui: engine parse failed\n");
-            if (ti) {
-                hp_free(ti);
-            }
-            return 1;
-        }
-        if (ti) {
-            tl = fui_strlen(ti, c.title_max + 1L);
-            if (tl < 0L) {
-                tl = c.title_max;
-            }
-            if (tl > c.title_max) {
-                tl = c.title_max;
-            }
-            k = 0L;
-            while (k < tl) {
-                title[k] = ti[k];
-                k++;
-            }
-            title[tl] = 0;
-            hp_free(ti);
-        } else {
-            tl = fui_strlen(f_host, c.host_max);
-            if (tl < 0L || tl > c.title_max) {
-                tl = c.title_max;
-            }
-            k = 0L;
-            while (k < tl) {
-                title[k] = f_host[k];
-                k++;
-            }
-            title[tl] = 0;
-        }
-        f_text = tx;
-        if (ui_wrap_text(f_text, strlen(f_text), (size_t)c.cols, &f_lay) != 0) {
-            printf("freedomui: layout failed\n");
-            hp_free(f_text);
-            f_text = 0;
-            return 1;
-        }
-    }
-    freedomui_sys_title(title);
     if (fui_render(&c, 0) < 0L) {
         printf("freedomui: render failed\n");
         return 1;
     }
-    printf("freedomui: %s (%ld bytes, %ld elems)%s\n", f_host, n, f_elems, f_truncated ? " (truncated)" : "");
-    if (once) {
-        return 0;
-    }
-    return (int)fui_browse(&c);
+    return once ? 0 : (int)fui_browse(&c);
 }
 #endif

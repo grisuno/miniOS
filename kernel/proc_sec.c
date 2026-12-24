@@ -29,10 +29,20 @@
 #define LINUX_SECCOMP_SET_MODE_STRICT  0
 #define LINUX_SECCOMP_SET_MODE_FILTER  1
 #define LINUX_SECCOMP_GET_ACTION_AVAIL 2
+/* The system call table programs use, for filters and strict mode. */
+#if defined(__aarch64__)
+#define SEC_AUDIT_ARCH         SBPF_AUDIT_ARCH_AARCH64
+#define LINUX_NR_READ          63
+#define LINUX_NR_WRITE         64
+#define LINUX_NR_RT_SIGRETURN  139
+#define LINUX_NR_EXIT          93
+#else
+#define SEC_AUDIT_ARCH         SBPF_AUDIT_ARCH_X86_64
 #define LINUX_NR_READ          0
 #define LINUX_NR_WRITE         1
 #define LINUX_NR_RT_SIGRETURN  15
 #define LINUX_NR_EXIT          60
+#endif
 #define LINUX_ERRNO_MAX        4095
 #define LINUX_TASK_COMM_LEN    16
 /* struct sock_fprog: u16 len, 6 bytes padding, struct sock_filter *. */
@@ -144,7 +154,7 @@ int proc_sec_filter(long n, long a1, long a2, long a3, long a4, long a5, long a6
     f = sec_chain[pid];
     if (!f) return 0;
     d.nr = (int)n;
-    d.arch = SBPF_AUDIT_ARCH_X86_64;
+    d.arch = SEC_AUDIT_ARCH;
     sf = syscall_frame_current();
     d.instruction_pointer = sf ? sf->rip : 0;
     d.args[0] = (unsigned long long)a1;

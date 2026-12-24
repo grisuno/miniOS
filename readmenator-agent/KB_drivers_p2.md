@@ -1,6 +1,195 @@
 # Subsystem: drivers (page 2 of 3)
 Previous: [KB_drivers.md](KB_drivers.md)
 
+## drivers/nvme.c
+- Doc: Docstring: Staging pages: one 32 KB command, the block layer's largest.
+- Layer: infrastructure
+- Language: c
+- Symbols:
+  - `xnv_outl` (function, line 63) `static void xnv_outl(unsigned short port, unsigned val)`
+  - `xnv_inl` (function, line 67) `static unsigned xnv_inl(unsigned short port)`
+  - `nvme_present` (function, line 73) `int nvme_present(void)`
+  - `nvme_version` (function, line 77) `unsigned nvme_version(void)`
+  - `nvme_note` (function, line 81) `const char *nvme_note(void)`
+  - `xnv_r32` (function, line 109) `static unsigned xnv_r32(unsigned off)`
+  - `xnv_w32` (function, line 113) `static void xnv_w32(unsigned off, unsigned val)`
+  - `xnv_r64` (function, line 117) `static unsigned long long xnv_r64(unsigned off)`
+  - `xnv_w64` (function, line 122) `static void xnv_w64(unsigned off, unsigned long long val)`
+  - `xnv_put16` (function, line 126) `static void xnv_put16(unsigned char *p, unsigned short v)`
+  - `xnv_put32` (function, line 131) `static void xnv_put32(unsigned char *p, unsigned long v)`
+  - `xnv_put64` (function, line 138) `static void xnv_put64(unsigned char *p, unsigned long long v)`
+  - `xnv_get32` (function, line 147) `static unsigned long xnv_get32(const unsigned char *p)`
+  - `xnv_wait_rdy` (function, line 151) `static int xnv_wait_rdy(unsigned want)`
+  - `xnv_next_cid` (function, line 161) `static unsigned short xnv_next_cid(void)`
+  - `xnv_poll` (function, line 167) `static int xnv_poll(unsigned char *cq, unsigned cq_db, unsigned short *head,
+        unsigned sho...`
+  - `xnv_cmd` (function, line 191) `static int xnv_cmd(unsigned char *sq, unsigned sq_db, unsigned char *cq,
+        unsigned cq_db, ...`
+  - `xnv_queues` (function, line 218) `static int xnv_queues(void)`
+  - `nvme_sectors` (function, line 327) `unsigned long nvme_sectors(void)`
+  - `xnv_io` (function, line 332) `static int xnv_io(unsigned opc, unsigned lba, unsigned cdw12,
+                  unsigned long lon...`
+  - `xnv_rw` (function, line 342) `static int xnv_rw(unsigned opc, unsigned lba, unsigned count)`
+  - `xnv_range_ok` (function, line 353) `static int xnv_range_ok(unsigned lba, unsigned count, const void *buf)`
+  - `nvme_read_sectors` (function, line 357) `int nvme_read_sectors(unsigned lba, unsigned count, void *buf)`
+  - `nvme_write_sectors` (function, line 376) `int nvme_write_sectors(unsigned lba, unsigned count, const void *buf)`
+  - `xnv_ops_read` (function, line 399) `static int xnv_ops_read(device_t *dev, unsigned lba, unsigned count,
+                        void...`
+  - `xnv_ops_write` (function, line 406) `static int xnv_ops_write(device_t *dev, unsigned lba, unsigned count,
+                         co...`
+  - `xnv_ops_total` (function, line 413) `static unsigned xnv_ops_total(device_t *dev)`
+  - `xnv_ops_present` (function, line 419) `static int xnv_ops_present(device_t *dev)`
+  - `nvme_register_device` (function, line 441) `void nvme_register_device(void)`
+  - `nvme_init` (function, line 445) `int nvme_init(void)`
+  - `NVME_CLASS_BASE` (macro, line 7) `#define NVME_CLASS_BASE`
+  - `NVME_CLASS_SUB` (macro, line 8) `#define NVME_CLASS_SUB`
+  - `NVME_CLASS_PI` (macro, line 9) `#define NVME_CLASS_PI`
+  - `NVME_REG_VS` (macro, line 11) `#define NVME_REG_VS`
+  - `NVME_REG_CAP` (macro, line 12) `#define NVME_REG_CAP`
+  - `NVME_REG_CC` (macro, line 13) `#define NVME_REG_CC`
+  - `NVME_REG_CSTS` (macro, line 14) `#define NVME_REG_CSTS`
+  - `NVME_REG_AQA` (macro, line 15) `#define NVME_REG_AQA`
+  - `NVME_REG_ASQ` (macro, line 16) `#define NVME_REG_ASQ`
+  - `NVME_REG_ACQ` (macro, line 17) `#define NVME_REG_ACQ`
+  - `NVME_DB_BASE` (macro, line 18) `#define NVME_DB_BASE`
+  - `NVME_CC_EN` (macro, line 20) `#define NVME_CC_EN`
+  - `NVME_CC_IOSQES` (macro, line 21) `#define NVME_CC_IOSQES`
+  - `NVME_CC_IOCQES` (macro, line 22) `#define NVME_CC_IOCQES`
+  - `NVME_CSTS_RDY` (macro, line 23) `#define NVME_CSTS_RDY`
+  - `NVME_QSIZE` (macro, line 25) `#define NVME_QSIZE`
+  - `NVME_SQE_LEN` (macro, line 26) `#define NVME_SQE_LEN`
+  - `NVME_CQE_LEN` (macro, line 27) `#define NVME_CQE_LEN`
+  - `NVME_PAGE` (macro, line 28) `#define NVME_PAGE`
+  - `NVME_STAGE_PAGES` (macro, line 30) `#define NVME_STAGE_PAGES`
+  - `NVME_QPAGES` (macro, line 32) `#define NVME_QPAGES`
+  - `NVME_OPC_CREATE_IOSQ` (macro, line 34) `#define NVME_OPC_CREATE_IOSQ`
+  - `NVME_OPC_FLUSH` (macro, line 35) `#define NVME_OPC_FLUSH`
+  - `NVME_OPC_WRITE` (macro, line 36) `#define NVME_OPC_WRITE`
+  - `NVME_OPC_READ` (macro, line 37) `#define NVME_OPC_READ`
+  - `NVME_OPC_CREATE_IOCQ` (macro, line 38) `#define NVME_OPC_CREATE_IOCQ`
+  - `NVME_OPC_IDENTIFY` (macro, line 39) `#define NVME_OPC_IDENTIFY`
+  - `NVME_NSID` (macro, line 40) `#define NVME_NSID`
+  - `NVME_CNS_NS` (macro, line 41) `#define NVME_CNS_NS`
+  - `NVME_CNS_CTRL` (macro, line 42) `#define NVME_CNS_CTRL`
+  - `NVME_ID_MDTS` (macro, line 45) `#define NVME_ID_MDTS`
+  - `NVME_CAP_TO_SHIFT` (macro, line 46) `#define NVME_CAP_TO_SHIFT`
+  - `NVME_CAP_TO_UNIT_MS` (macro, line 47) `#define NVME_CAP_TO_UNIT_MS`
+  - `NVME_CAP_MPSMIN_SHIFT` (macro, line 48) `#define NVME_CAP_MPSMIN_SHIFT`
+  - `NVME_ALL_ONES` (macro, line 49) `#define NVME_ALL_ONES`
+  - `NVME_LBADS_512` (macro, line 50) `#define NVME_LBADS_512`
+  - `NVME_SECTOR` (macro, line 52) `#define NVME_SECTOR`
+  - `NVME_PAGE_SECTORS` (macro, line 53) `#define NVME_PAGE_SECTORS`
+  - `NVME_TMO_MS` (macro, line 54) `#define NVME_TMO_MS`
+- Depends on: `headers/arch/hal_io.h`, `headers/driver.h`, `headers/drivers/nvme.h`, `headers/drivers/pci.h`
+
+## drivers/pcm2.c
+- Doc: drivers/pcm2.c -- low-latency PCM audio over SB16 single-cycle DMA.
+- Layer: infrastructure
+- Language: c
+- Symbols:
+  - `pcm2_dma` (function, line 79) `static unsigned char *pcm2_dma(void)`
+  - `pcm2_wait_write` (function, line 83) `static int pcm2_wait_write(void)`
+  - `pcm2_cmd` (function, line 90) `static void pcm2_cmd(unsigned char c)`
+  - `pcm2_dma_program` (function, line 95) `static void pcm2_dma_program(void)`
+  - `pcm2_dma_stop` (function, line 108) `static void pcm2_dma_stop(void)`
+  - `pcm2_dsp_play` (function, line 112) `static void pcm2_dsp_play(void)`
+  - `pcm2_wake_owner` (function, line 122) `static void pcm2_wake_owner(void)`
+  - `pcm2_arm_block` (function, line 135) `static void pcm2_arm_block(void)`
+  - `loop` (function, line 150) `* loop (the auto-init livelock is structurally impossible here). The IRQ
+ * path rejects a stray ...`
+  - `pcm2_active` (function, line 179) `int pcm2_active(void)`
+  - `pcm2_open` (function, line 183) `int pcm2_open(unsigned flags, int owner)`
+  - `pcm2_owner_live` (function, line 221) `static int pcm2_owner_live(void)`
+  - `pcm2_release_locked` (function, line 226) `static void pcm2_release_locked(void)`
+  - `pcm2_write` (function, line 235) `int pcm2_write(const unsigned char *user, unsigned len, int owner)`
+  - `pcm2_close` (function, line 282) `void pcm2_close(int owner)`
+  - `pcm2_irq` (function, line 293) `void pcm2_irq(void)`
+  - `pcm2_poll` (function, line 306) `void pcm2_poll(void)`
+  - `pcm2_counters` (function, line 318) `void pcm2_counters(pcm2_counters_t *out)`
+  - `PCM2_BASE_PORT` (macro, line 26) `#define PCM2_BASE_PORT`
+  - `PCM2_DSP_RESET` (macro, line 27) `#define PCM2_DSP_RESET`
+  - `PCM2_DSP_WRITE_DATA` (macro, line 28) `#define PCM2_DSP_WRITE_DATA`
+  - `PCM2_DSP_STATUS` (macro, line 29) `#define PCM2_DSP_STATUS`
+  - `PCM2_IRQ_ACK` (macro, line 30) `#define PCM2_IRQ_ACK`
+  - `PCM2_CMD_SET_FREQ` (macro, line 32) `#define PCM2_CMD_SET_FREQ`
+  - `PCM2_CMD_SPK_ON` (macro, line 33) `#define PCM2_CMD_SPK_ON`
+  - `PCM2_CMD_PLAY8` (macro, line 34) `#define PCM2_CMD_PLAY8`
+  - `PCM2_CMD_STOP_NOW` (macro, line 35) `#define PCM2_CMD_STOP_NOW`
+  - `PCM2_DMA_MODE_PORT` (macro, line 42) `#define PCM2_DMA_MODE_PORT`
+  - `PCM2_DMA_CH1_SINGLE` (macro, line 43) `#define PCM2_DMA_CH1_SINGLE`
+  - `PCM2_DMA_CH1_ADDR` (macro, line 44) `#define PCM2_DMA_CH1_ADDR`
+  - `PCM2_DMA_CH1_CNT` (macro, line 45) `#define PCM2_DMA_CH1_CNT`
+  - `PCM2_DMA_CH1_PAGE` (macro, line 46) `#define PCM2_DMA_CH1_PAGE`
+  - `PCM2_DMA_MASK` (macro, line 47) `#define PCM2_DMA_MASK`
+  - `PCM2_DMA_FF_CLR` (macro, line 48) `#define PCM2_DMA_FF_CLR`
+  - `PCM2_DMA_CH1_MASK` (macro, line 49) `#define PCM2_DMA_CH1_MASK`
+  - `PCM2_DMA_CH1_UNMASK` (macro, line 50) `#define PCM2_DMA_CH1_UNMASK`
+  - `PCM2_DMA_ADDR` (macro, line 52) `#define PCM2_DMA_ADDR`
+  - `PCM2_DMA_COUNT` (macro, line 53) `#define PCM2_DMA_COUNT`
+  - `PCM2_READY_MASK` (macro, line 54) `#define PCM2_READY_MASK`
+  - `PCM2_PROBE_WAIT` (macro, line 55) `#define PCM2_PROBE_WAIT`
+  - `PCM2_SILENCE` (macro, line 56) `#define PCM2_SILENCE`
+  - `PCM2_BLOCK_MS` (macro, line 59) `#define PCM2_BLOCK_MS`
+  - `PCM2_BLOCK_SLACK_MS` (macro, line 60) `#define PCM2_BLOCK_SLACK_MS`
+- Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/pcm2.h`, `headers/pcm_ring.h`, `headers/sb16.h`, `headers/sched.h`, `headers/spinlock.h`
+
+## drivers/pcspk.c
+- Doc: PC speaker driver with a software master volume.
+- Layer: infrastructure
+- Language: c
+- Symbols:
+  - `pcspk_ops_tone` (function, line 33) `static void pcspk_ops_tone(device_t *dev, unsigned freq)`
+  - `pcspk_ops_off` (function, line 38) `static void pcspk_ops_off(device_t *dev)`
+  - `pcspk_ops_set_volume` (function, line 43) `static void pcspk_ops_set_volume(device_t *dev, unsigned vol)`
+  - `pcspk_ops_get_volume` (function, line 48) `static unsigned pcspk_ops_get_volume(device_t *dev)`
+  - `pcspk_init` (function, line 72) `void pcspk_init(void)`
+  - `pcspk_set_volume` (function, line 78) `void pcspk_set_volume(unsigned volume)`
+  - `pcspk_get_volume` (function, line 82) `unsigned pcspk_get_volume(void)`
+  - `pcspk_tone` (function, line 86) `void pcspk_tone(unsigned freq)`
+  - `pcspk_off` (function, line 104) `void pcspk_off(void)`
+  - `PIT_CH2_DATA` (macro, line 14) `#define PIT_CH2_DATA`
+  - `PIT_CH2_CMD` (macro, line 15) `#define PIT_CH2_CMD`
+  - `SPEAKER_PORT` (macro, line 16) `#define SPEAKER_PORT`
+  - `PIT_FREQ` (macro, line 17) `#define PIT_FREQ`
+  - `PCSPK_MIN_FREQ` (macro, line 19) `#define PCSPK_MIN_FREQ`
+  - `PCSPK_MAX_FREQ` (macro, line 20) `#define PCSPK_MAX_FREQ`
+  - `SPEAKER_DATA_BIT` (macro, line 22) `#define SPEAKER_DATA_BIT`
+  - `SPEAKER_GATE_BIT` (macro, line 23) `#define SPEAKER_GATE_BIT`
+  - `SPEAKER_ENABLE_BITS` (macro, line 24) `#define SPEAKER_ENABLE_BITS`
+- Depends on: `headers/driver.h`, `headers/pcspk.h`
+
+## drivers/rtc.c
+- Doc: CMOS RTC time-of-day reader.
+- Layer: infrastructure
+- Language: c
+- Symbols:
+  - `rtc_cmos_read` (function, line 35) `static inline unsigned char rtc_cmos_read(unsigned char reg)`
+  - `rtc_from_bcd` (function, line 40) `static int rtc_from_bcd(unsigned char v)`
+  - `rtc_read_tod` (function, line 44) `int rtc_read_tod(int *hour, int *min, int *sec)`
+  - `rtc_month_len` (function, line 68) `static int rtc_month_len(long full_year, long mon)`
+  - `rtc_read_date` (function, line 78) `int rtc_read_date(int *year, int *mon, int *day)`
+  - `rtc_wall_seconds` (function, line 102) `int rtc_wall_seconds(unsigned long *out)`
+  - `RTC_CMOS_ADDR` (macro, line 9) `#define RTC_CMOS_ADDR`
+  - `RTC_CMOS_DATA` (macro, line 10) `#define RTC_CMOS_DATA`
+  - `RTC_REG_SEC` (macro, line 12) `#define RTC_REG_SEC`
+  - `RTC_REG_MIN` (macro, line 13) `#define RTC_REG_MIN`
+  - `RTC_REG_HOUR` (macro, line 14) `#define RTC_REG_HOUR`
+  - `RTC_REG_DAY` (macro, line 15) `#define RTC_REG_DAY`
+  - `RTC_REG_MON` (macro, line 16) `#define RTC_REG_MON`
+  - `RTC_REG_YEAR` (macro, line 17) `#define RTC_REG_YEAR`
+  - `RTC_REG_STATUS_A` (macro, line 18) `#define RTC_REG_STATUS_A`
+  - `RTC_REG_STATUS_B` (macro, line 19) `#define RTC_REG_STATUS_B`
+  - `RTC_UPDATE_IN_PROGRESS` (macro, line 21) `#define RTC_UPDATE_IN_PROGRESS`
+  - `RTC_BCD_FLAG` (macro, line 22) `#define RTC_BCD_FLAG`
+  - `RTC_HOUR_MIN` (macro, line 24) `#define RTC_HOUR_MIN`
+  - `RTC_HOUR_MAX` (macro, line 25) `#define RTC_HOUR_MAX`
+  - `RTC_MIN_MIN` (macro, line 26) `#define RTC_MIN_MIN`
+  - `RTC_MIN_MAX` (macro, line 27) `#define RTC_MIN_MAX`
+  - `RTC_SEC_MIN` (macro, line 28) `#define RTC_SEC_MIN`
+  - `RTC_SEC_MAX` (macro, line 29) `#define RTC_SEC_MAX`
+  - `RTC_UPDATE_WAIT` (macro, line 33) `#define RTC_UPDATE_WAIT`
+- Depends on: `headers/rtc.h`
+
 ## drivers/sb16.c
 - Doc: Sound Blaster 16 DMA audio driver.
 - Layer: infrastructure
@@ -135,39 +324,39 @@ Previous: [KB_drivers.md](KB_drivers.md)
 - Layer: infrastructure
 - Language: c
 - Symbols:
-  - `usbhid_dev_t` (struct, line 40)
-  - `usbhid_set1_from_usage` (function, line 117) `int usbhid_set1_from_usage(unsigned usage, unsigned char *sc, int *e0)`
-  - `usbhid_usage_make` (function, line 128) `static int usbhid_usage_make(unsigned usage, unsigned char *sc, int *e0)`
-  - `usbhid_report_has` (function, line 138) `static int usbhid_report_has(const unsigned char report[HID_KBD_REPORT_LEN],
+  - `usbhid_dev_t` (struct, line 41)
+  - `usbhid_set1_from_usage` (function, line 118) `int usbhid_set1_from_usage(unsigned usage, unsigned char *sc, int *e0)`
+  - `usbhid_usage_make` (function, line 129) `static int usbhid_usage_make(unsigned usage, unsigned char *sc, int *e0)`
+  - `usbhid_report_has` (function, line 139) `static int usbhid_report_has(const unsigned char report[HID_KBD_REPORT_LEN],
                     ...`
-  - `usbhid_put` (function, line 153) `static int usbhid_put(unsigned char *out, int max, int n, unsigned char sc)`
-  - `usbhid_emit_mod` (function, line 165) `static int usbhid_emit_mod(unsigned char *out, int max, int n, unsigned bit,
+  - `usbhid_put` (function, line 154) `static int usbhid_put(unsigned char *out, int max, int n, unsigned char sc)`
+  - `usbhid_emit_mod` (function, line 166) `static int usbhid_emit_mod(unsigned char *out, int max, int n, unsigned bit,
                     ...`
-  - `usbhid_emit_usage` (function, line 183) `static int usbhid_emit_usage(unsigned char *out, int max, int n,
+  - `usbhid_emit_usage` (function, line 184) `static int usbhid_emit_usage(unsigned char *out, int max, int n,
                              uns...`
-  - `usbhid_kbd_scancodes` (function, line 206) `int usbhid_kbd_scancodes(const unsigned char prev[HID_KBD_REPORT_LEN],
+  - `usbhid_kbd_scancodes` (function, line 207) `int usbhid_kbd_scancodes(const unsigned char prev[HID_KBD_REPORT_LEN],
                          c...`
-  - `usbhid_mouse_decode` (function, line 241) `void usbhid_mouse_decode(const unsigned char prev[HID_MOUSE_REPORT_LEN],
+  - `usbhid_mouse_decode` (function, line 242) `void usbhid_mouse_decode(const unsigned char prev[HID_MOUSE_REPORT_LEN],
                         ...`
-  - `usbhid_keyboard_present` (function, line 256) `int usbhid_keyboard_present(void)`
-  - `usbhid_mouse_present` (function, line 263) `int usbhid_mouse_present(void)`
-  - `usbhid_counters` (function, line 270) `void usbhid_counters(usbhid_counters_t *out)`
-  - `usbhid_press_kbd_report` (function, line 274) `int usbhid_press_kbd_report(const unsigned char report[HID_KBD_REPORT_LEN])`
-  - `usbhid_set_boot_protocol` (function, line 295) `static int usbhid_set_boot_protocol(int device, int iface)`
-  - `usbhid_ep_taken` (function, line 312) `static int usbhid_ep_taken(int ep_index)`
-  - `usbhid_take_ep` (function, line 325) `static int usbhid_take_ep(int device, const xhc_iface_t *iface,
+  - `usbhid_keyboard_present` (function, line 257) `int usbhid_keyboard_present(void)`
+  - `usbhid_mouse_present` (function, line 264) `int usbhid_mouse_present(void)`
+  - `usbhid_counters` (function, line 271) `void usbhid_counters(usbhid_counters_t *out)`
+  - `usbhid_press_kbd_report` (function, line 275) `int usbhid_press_kbd_report(const unsigned char report[HID_KBD_REPORT_LEN])`
+  - `usbhid_set_boot_protocol` (function, line 296) `static int usbhid_set_boot_protocol(int device, int iface)`
+  - `usbhid_ep_taken` (function, line 313) `static int usbhid_ep_taken(int ep_index)`
+  - `usbhid_take_ep` (function, line 326) `static int usbhid_take_ep(int device, const xhc_iface_t *iface,
                           int *maxp)`
-  - `usbhid_claim` (function, line 353) `static int usbhid_claim(int device, const xhc_iface_t *iface, int is_mouse)`
-  - `usbhid_is_mouse_maxp` (function, line 380) `static int usbhid_is_mouse_maxp(int maxp)`
-  - `usbhid_init` (function, line 384) `int usbhid_init(void)`
-  - `usbhid_poll_one` (function, line 422) `static int usbhid_poll_one(usbhid_dev_t *d)`
-  - `usbhid_poll_keyboard` (function, line 485) `int usbhid_poll_keyboard(void)`
-  - `usbhid_poll_mouse` (function, line 493) `int usbhid_poll_mouse(void)`
-  - `usbhid_poll` (function, line 501) `int usbhid_poll(void)`
-  - `USBHID_MAX_DEVS` (macro, line 35) `#define USBHID_MAX_DEVS`
-  - `USBHID_INTERVAL` (macro, line 55) `#define USBHID_INTERVAL`
-  - `USBHID_MAX_SCANCODES` (macro, line 204) `#define USBHID_MAX_SCANCODES`
-- Depends on: `headers/arch/x86/hal_io.h`, `headers/drivers/kbd.h`, `headers/drivers/modifiers.h`, `headers/drivers/usbhid.h`, `headers/drivers/xhci.h`, `headers/vga_fb.h`
+  - `usbhid_claim` (function, line 354) `static int usbhid_claim(int device, const xhc_iface_t *iface, int is_mouse)`
+  - `usbhid_is_mouse_maxp` (function, line 381) `static int usbhid_is_mouse_maxp(int maxp)`
+  - `usbhid_init` (function, line 385) `int usbhid_init(void)`
+  - `usbhid_poll_one` (function, line 423) `static int usbhid_poll_one(usbhid_dev_t *d)`
+  - `usbhid_poll_keyboard` (function, line 486) `int usbhid_poll_keyboard(void)`
+  - `usbhid_poll_mouse` (function, line 494) `int usbhid_poll_mouse(void)`
+  - `usbhid_poll` (function, line 502) `int usbhid_poll(void)`
+  - `USBHID_MAX_DEVS` (macro, line 36) `#define USBHID_MAX_DEVS`
+  - `USBHID_INTERVAL` (macro, line 56) `#define USBHID_INTERVAL`
+  - `USBHID_MAX_SCANCODES` (macro, line 205) `#define USBHID_MAX_SCANCODES`
+- Depends on: `headers/arch/hal_io.h`, `headers/drivers/kbd.h`, `headers/drivers/modifiers.h`, `headers/drivers/usbhid.h`, `headers/drivers/xhci.h`, `headers/settings.h`, `headers/vga_fb.h`
 - Imported by: `tests/test_usbhid.c`
 
 ## drivers/virtio_blk.c
@@ -220,59 +409,53 @@ Previous: [KB_drivers.md](KB_drivers.md)
   - `VBLK_SECTOR` (macro, line 54) `#define VBLK_SECTOR`
 - Depends on: `headers/driver.h`, `headers/drivers/pci.h`, `headers/drivers/virtio_blk.h`
 
-## drivers/virtio_net.c
-- Doc: Docstring: drivers/virtio_net.c -- Polled legacy virtio-net driver.
+## drivers/virtio_mmio.c
+- Doc: Docstring: Polled virtio-mmio transport; see drivers/virtio_mmio.h.
 - Layer: infrastructure
 - Language: c
 - Symbols:
-  - `vnet_outb` (function, line 81) `static void vnet_outb(unsigned short port, unsigned char v)`
-  - `vnet_outw` (function, line 85) `static void vnet_outw(unsigned short port, unsigned short v)`
-  - `vnet_outl` (function, line 89) `static void vnet_outl(unsigned short port, unsigned v)`
-  - `vnet_inb` (function, line 93) `static unsigned char vnet_inb(unsigned short port)`
-  - `vnet_inw` (function, line 99) `static unsigned short vnet_inw(unsigned short port)`
-  - `vnet_inl` (function, line 105) `static unsigned vnet_inl(unsigned short port)`
-  - `vnet_queue_up` (function, line 114) `static unsigned vnet_queue_up(unsigned qsel)`
-  - `vnet_desc` (function, line 144) `static void vnet_desc(unsigned char *page, unsigned idx, unsigned long addr,
-        unsigned len...`
-  - `vnet_avail_push` (function, line 161) `static void vnet_avail_push(unsigned char *page, unsigned qnum,
-        unsigned short head)`
-  - `vnet_used_idx` (function, line 174) `static unsigned short vnet_used_idx(unsigned char *used)`
-  - `unusable` (function, line 181) `* unusable (fail-closed, rtl8139 stays). */
-int vnet_init(void)`
-  - `vnet_present` (function, line 223) `int vnet_present(void)`
-  - `vnet_get_mac` (function, line 228) `void vnet_get_mac(unsigned char out[6])`
-  - `vnet_iobase` (function, line 234) `unsigned short vnet_iobase(void)`
-  - `vnet_counters` (function, line 239) `void vnet_counters(unsigned int *tx_frames, unsigned int *rx_frames)`
-  - `vnet_link_up` (function, line 277) `int vnet_link_up(void)`
-  - `vnet_poll` (function, line 287) `void vnet_poll(void)`
-  - `VNET_VENDOR` (macro, line 29) `#define VNET_VENDOR`
-  - `VNET_DEV_LEGACY` (macro, line 30) `#define VNET_DEV_LEGACY`
-  - `VNET_DEV_TRANS` (macro, line 31) `#define VNET_DEV_TRANS`
-  - `VNET_F_ACK` (macro, line 33) `#define VNET_F_ACK`
-  - `VNET_F_DRIVER` (macro, line 34) `#define VNET_F_DRIVER`
-  - `VNET_F_OK` (macro, line 35) `#define VNET_F_OK`
-  - `VNET_F_DRIVER_OK` (macro, line 36) `#define VNET_F_DRIVER_OK`
-  - `VNET_QNUM` (macro, line 38) `#define VNET_QNUM`
-  - `VNET_DESC_SZ` (macro, line 39) `#define VNET_DESC_SZ`
-  - `VNET_AVAIL_OFF` (macro, line 40) `#define VNET_AVAIL_OFF`
-  - `VNET_USED_OFF` (macro, line 41) `#define VNET_USED_OFF`
-  - `VNET_QAREA` (macro, line 42) `#define VNET_QAREA`
-  - `VNET_DESC_NEXT` (macro, line 44) `#define VNET_DESC_NEXT`
-  - `VNET_DESC_WRITE` (macro, line 45) `#define VNET_DESC_WRITE`
-  - `VNET_Q_RX` (macro, line 47) `#define VNET_Q_RX`
-  - `VNET_Q_TX` (macro, line 48) `#define VNET_Q_TX`
-  - `VNET_HDR_LEN` (macro, line 50) `#define VNET_HDR_LEN`
-  - `VNET_RX_BUFS` (macro, line 51) `#define VNET_RX_BUFS`
-  - `VNET_RX_SIZE` (macro, line 52) `#define VNET_RX_SIZE`
-  - `VNET_TX_SIZE` (macro, line 53) `#define VNET_TX_SIZE`
-  - `VNET_MIN_FRAME` (macro, line 54) `#define VNET_MIN_FRAME`
-  - `VNET_MAX_FRAME` (macro, line 55) `#define VNET_MAX_FRAME`
-  - `VNET_TMO_MS` (macro, line 56) `#define VNET_TMO_MS`
-  - `VNET_POLL_MAX` (macro, line 57) `#define VNET_POLL_MAX`
-  - `VNET_CFG_MAC` (macro, line 59) `#define VNET_CFG_MAC`
-  - `VNET_CFG_STATUS` (macro, line 60) `#define VNET_CFG_STATUS`
-  - `VNET_ST_LINK_UP` (macro, line 61) `#define VNET_ST_LINK_UP`
-- Depends on: `headers/drivers/pci.h`, `headers/drivers/virtio_net.h`, `headers/net.h`
+  - `vm_rd` (function, line 42) `static unsigned vm_rd(const vmmio_t *v, unsigned off)`
+  - `vm_wr` (function, line 46) `static void vm_wr(const vmmio_t *v, unsigned off, unsigned val)`
+  - `vm_wr_addr` (function, line 50) `static void vm_wr_addr(const vmmio_t *v, unsigned off, unsigned long addr)`
+  - `vmmio_config32` (function, line 55) `unsigned vmmio_config32(const vmmio_t *v, unsigned off)`
+  - `vm_fail` (function, line 60) `static int vm_fail(const vmmio_t *v)`
+  - `vmmio_open` (function, line 65) `int vmmio_open(vmmio_t *v, unsigned long base, unsigned device_id, unsigned want, unsigned num)`
+  - `vmmio_queue` (function, line 90) `int vmmio_queue(vmmio_t *v, unsigned index, unsigned num)`
+  - `vmmio_start` (function, line 120) `void vmmio_start(const vmmio_t *v)`
+  - `vmmio_submit` (function, line 124) `void vmmio_submit(vmmio_t *v, unsigned short head)`
+  - `vmmio_take` (function, line 133) `int vmmio_take(vmmio_t *v, unsigned *head, unsigned *len)`
+  - `VM_MAGIC` (macro, line 6) `#define VM_MAGIC`
+  - `VM_VERSION` (macro, line 7) `#define VM_VERSION`
+  - `VM_DEVICE_ID` (macro, line 8) `#define VM_DEVICE_ID`
+  - `VM_DEV_FEATURES` (macro, line 9) `#define VM_DEV_FEATURES`
+  - `VM_DEV_FEATURES_SEL` (macro, line 10) `#define VM_DEV_FEATURES_SEL`
+  - `VM_DRV_FEATURES` (macro, line 11) `#define VM_DRV_FEATURES`
+  - `VM_DRV_FEATURES_SEL` (macro, line 12) `#define VM_DRV_FEATURES_SEL`
+  - `VM_GUEST_PAGE_SIZE` (macro, line 13) `#define VM_GUEST_PAGE_SIZE`
+  - `VM_QUEUE_SEL` (macro, line 14) `#define VM_QUEUE_SEL`
+  - `VM_QUEUE_NUM_MAX` (macro, line 15) `#define VM_QUEUE_NUM_MAX`
+  - `VM_QUEUE_NUM` (macro, line 16) `#define VM_QUEUE_NUM`
+  - `VM_QUEUE_ALIGN` (macro, line 17) `#define VM_QUEUE_ALIGN`
+  - `VM_QUEUE_PFN` (macro, line 18) `#define VM_QUEUE_PFN`
+  - `VM_QUEUE_READY` (macro, line 19) `#define VM_QUEUE_READY`
+  - `VM_QUEUE_NOTIFY` (macro, line 20) `#define VM_QUEUE_NOTIFY`
+  - `VM_STATUS` (macro, line 21) `#define VM_STATUS`
+  - `VM_QUEUE_DESC` (macro, line 22) `#define VM_QUEUE_DESC`
+  - `VM_QUEUE_AVAIL` (macro, line 23) `#define VM_QUEUE_AVAIL`
+  - `VM_QUEUE_USED` (macro, line 24) `#define VM_QUEUE_USED`
+  - `VM_CONFIG` (macro, line 25) `#define VM_CONFIG`
+  - `VM_MAGIC_VALUE` (macro, line 27) `#define VM_MAGIC_VALUE`
+  - `VM_LEGACY` (macro, line 28) `#define VM_LEGACY`
+  - `VM_MODERN` (macro, line 29) `#define VM_MODERN`
+  - `ST_ACK` (macro, line 30) `#define ST_ACK`
+  - `ST_DRIVER` (macro, line 31) `#define ST_DRIVER`
+  - `ST_DRIVER_OK` (macro, line 32) `#define ST_DRIVER_OK`
+  - `ST_FEATURES_OK` (macro, line 33) `#define ST_FEATURES_OK`
+  - `ST_FAILED` (macro, line 34) `#define ST_FAILED`
+  - `VM_F_VERSION_1_HI` (macro, line 36) `#define VM_F_VERSION_1_HI`
+  - `VM_PAGE` (macro, line 37) `#define VM_PAGE`
+  - `VM_RING_PAGES` (macro, line 40) `#define VM_RING_PAGES`
+- Depends on: `headers/arch/hal_io.h`, `headers/drivers/virtio_mmio.h`
 
 
 Next: [KB_drivers_p3.md](KB_drivers_p3.md)

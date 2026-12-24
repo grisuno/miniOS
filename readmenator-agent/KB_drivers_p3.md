@@ -1,6 +1,60 @@
 # Subsystem: drivers (page 3 of 3)
 Previous: [KB_drivers_p2.md](KB_drivers_p2.md)
 
+## drivers/virtio_net.c
+- Doc: Docstring: drivers/virtio_net.c -- Polled legacy virtio-net driver.
+- Layer: infrastructure
+- Language: c
+- Symbols:
+  - `vnet_outb` (function, line 81) `static void vnet_outb(unsigned short port, unsigned char v)`
+  - `vnet_outw` (function, line 85) `static void vnet_outw(unsigned short port, unsigned short v)`
+  - `vnet_outl` (function, line 89) `static void vnet_outl(unsigned short port, unsigned v)`
+  - `vnet_inb` (function, line 93) `static unsigned char vnet_inb(unsigned short port)`
+  - `vnet_inw` (function, line 99) `static unsigned short vnet_inw(unsigned short port)`
+  - `vnet_inl` (function, line 105) `static unsigned vnet_inl(unsigned short port)`
+  - `vnet_queue_up` (function, line 114) `static unsigned vnet_queue_up(unsigned qsel)`
+  - `vnet_desc` (function, line 144) `static void vnet_desc(unsigned char *page, unsigned idx, unsigned long addr,
+        unsigned len...`
+  - `vnet_avail_push` (function, line 161) `static void vnet_avail_push(unsigned char *page, unsigned qnum,
+        unsigned short head)`
+  - `vnet_used_idx` (function, line 174) `static unsigned short vnet_used_idx(unsigned char *used)`
+  - `unusable` (function, line 181) `* unusable (fail-closed, rtl8139 stays). */
+int vnet_init(void)`
+  - `vnet_present` (function, line 223) `int vnet_present(void)`
+  - `vnet_get_mac` (function, line 228) `void vnet_get_mac(unsigned char out[6])`
+  - `vnet_iobase` (function, line 234) `unsigned short vnet_iobase(void)`
+  - `vnet_counters` (function, line 239) `void vnet_counters(unsigned int *tx_frames, unsigned int *rx_frames)`
+  - `vnet_link_up` (function, line 277) `int vnet_link_up(void)`
+  - `vnet_poll` (function, line 287) `void vnet_poll(void)`
+  - `VNET_VENDOR` (macro, line 29) `#define VNET_VENDOR`
+  - `VNET_DEV_LEGACY` (macro, line 30) `#define VNET_DEV_LEGACY`
+  - `VNET_DEV_TRANS` (macro, line 31) `#define VNET_DEV_TRANS`
+  - `VNET_F_ACK` (macro, line 33) `#define VNET_F_ACK`
+  - `VNET_F_DRIVER` (macro, line 34) `#define VNET_F_DRIVER`
+  - `VNET_F_OK` (macro, line 35) `#define VNET_F_OK`
+  - `VNET_F_DRIVER_OK` (macro, line 36) `#define VNET_F_DRIVER_OK`
+  - `VNET_QNUM` (macro, line 38) `#define VNET_QNUM`
+  - `VNET_DESC_SZ` (macro, line 39) `#define VNET_DESC_SZ`
+  - `VNET_AVAIL_OFF` (macro, line 40) `#define VNET_AVAIL_OFF`
+  - `VNET_USED_OFF` (macro, line 41) `#define VNET_USED_OFF`
+  - `VNET_QAREA` (macro, line 42) `#define VNET_QAREA`
+  - `VNET_DESC_NEXT` (macro, line 44) `#define VNET_DESC_NEXT`
+  - `VNET_DESC_WRITE` (macro, line 45) `#define VNET_DESC_WRITE`
+  - `VNET_Q_RX` (macro, line 47) `#define VNET_Q_RX`
+  - `VNET_Q_TX` (macro, line 48) `#define VNET_Q_TX`
+  - `VNET_HDR_LEN` (macro, line 50) `#define VNET_HDR_LEN`
+  - `VNET_RX_BUFS` (macro, line 51) `#define VNET_RX_BUFS`
+  - `VNET_RX_SIZE` (macro, line 52) `#define VNET_RX_SIZE`
+  - `VNET_TX_SIZE` (macro, line 53) `#define VNET_TX_SIZE`
+  - `VNET_MIN_FRAME` (macro, line 54) `#define VNET_MIN_FRAME`
+  - `VNET_MAX_FRAME` (macro, line 55) `#define VNET_MAX_FRAME`
+  - `VNET_TMO_MS` (macro, line 56) `#define VNET_TMO_MS`
+  - `VNET_POLL_MAX` (macro, line 57) `#define VNET_POLL_MAX`
+  - `VNET_CFG_MAC` (macro, line 59) `#define VNET_CFG_MAC`
+  - `VNET_CFG_STATUS` (macro, line 60) `#define VNET_CFG_STATUS`
+  - `VNET_ST_LINK_UP` (macro, line 61) `#define VNET_ST_LINK_UP`
+- Depends on: `headers/drivers/pci.h`, `headers/drivers/virtio_net.h`, `headers/net.h`
+
 ## drivers/xhci.c
 - Doc: xHCI host controller driver, polled event ring.
 - Layer: infrastructure
@@ -228,6 +282,6 @@ Previous: [KB_drivers_p2.md](KB_drivers_p2.md)
   - `XHC_TRT_OUT` (macro, line 927) `#define XHC_TRT_OUT`
   - `XHC_TRT_IN` (macro, line 928) `#define XHC_TRT_IN`
   - `XHC_CONTROL_TRIES` (macro, line 1047) `#define XHC_CONTROL_TRIES`
-- Depends on: `headers/arch/x86/hal_io.h`, `headers/drivers/pci.h`, `headers/drivers/xhci.h`
+- Depends on: `headers/arch/hal_io.h`, `headers/drivers/pci.h`, `headers/drivers/xhci.h`
 - Imported by: `tests/test_usbblk.c`, `tests/test_usbhid.c`, `tests/test_xhci.c`
 

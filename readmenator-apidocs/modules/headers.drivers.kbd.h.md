@@ -21,6 +21,8 @@ int kbd_available(void);
 
 **Returns:** `int`
 
+*Called by:* [`sys_minios_kbd`](kernel.syscalls_desktop.c.md#sys_minios_kbd)
+
 ---
 
 <a id="kbd_read"></a>
@@ -135,6 +137,8 @@ Translated queue (shell input)
 
 **Returns:** `int`
 
+*Called by:* [`sys_minios_kbd`](kernel.syscalls_desktop.c.md#sys_minios_kbd)
+
 ---
 
 <a id="kbd_q_pop"></a>
@@ -148,6 +152,8 @@ int kbd_q_pop(void);
 ```
 
 **Returns:** `int`
+
+*Called by:* [`sys_minios_kbd`](kernel.syscalls_desktop.c.md#sys_minios_kbd)
 
 ---
 
@@ -206,6 +212,8 @@ Raw queue (DOOM / SYS_KBD)
 
 **Returns:** `int`
 
+*Called by:* [`sys_minios_kbd`](kernel.syscalls_desktop.c.md#sys_minios_kbd)
+
 ---
 
 <a id="kbd_raw_mode_set"></a>
@@ -224,6 +232,8 @@ void kbd_raw_mode_set(int on);
 |---|---|---|---|
 | `on` | `int` |  |  |
 
+*Called by:* [`arm64_graphics_release`](arch.arm64.task.c.md#arm64_graphics_release), [`sys_minios_kbd_raw`](kernel.syscalls_desktop.c.md#sys_minios_kbd_raw)
+
 ---
 
 <a id="kbd_raw_empty"></a>
@@ -238,6 +248,8 @@ int kbd_raw_empty(void);
 
 **Returns:** `int`
 
+*Called by:* [`sys_minios_kbd`](kernel.syscalls_desktop.c.md#sys_minios_kbd)
+
 ---
 
 <a id="kbd_raw_pop"></a>
@@ -251,6 +263,8 @@ int kbd_raw_pop(void);
 ```
 
 **Returns:** `int`
+
+*Called by:* [`sys_minios_kbd`](kernel.syscalls_desktop.c.md#sys_minios_kbd)
 
 ---
 
@@ -314,6 +328,8 @@ void kbd_e0_set(int v);
 void kbd_flush_all(void);
 ```
 
+*Called by:* [`arm64_graphics_release`](arch.arm64.task.c.md#arm64_graphics_release), [`sys_minios_kbd_raw`](kernel.syscalls_desktop.c.md#sys_minios_kbd_raw)
+
 ---
 
 <a id="kbd_raw_flush"></a>
@@ -352,7 +368,7 @@ Returns 1 when sc must not reach the app. Declared here so kernel/syscalls.c sha
 
 **Returns:** `int`
 
-*Called by:* [`bare`](drivers.kbd.c.md#bare)
+*Called by:* [`bare`](drivers.kbd.c.md#bare), [`sys_minios_kbd`](kernel.syscalls_desktop.c.md#sys_minios_kbd)
 
 ---
 

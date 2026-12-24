@@ -1,500 +1,500 @@
-# Symbols (page 26 of 29)
+# Symbols (page 26 of 33)
 Previous: [SYMBOLS_p25.md](SYMBOLS_p25.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `MOE_TOP_K` | macro | `progs/topogpt3/topogpt3.c:75` | `#define MOE_TOP_K` |
-| `ModelWeights` | struct | `progs/topogpt3/topogpt3.c:224` | `` |
-| `NULL` | macro | `progs/topogpt3/topogpt3.c:43` | `#define NULL` |
-| `N_ANGULAR` | macro | `progs/topogpt3/topogpt3.c:78` | `#define N_ANGULAR` |
-| `N_EDGES` | macro | `progs/topogpt3/topogpt3.c:80` | `#define N_EDGES` |
-| `N_EDGE_TYPES` | macro | `progs/topogpt3/topogpt3.c:79` | `#define N_EDGE_TYPES` |
-| `N_EXPERTS` | macro | `progs/topogpt3/topogpt3.c:74` | `#define N_EXPERTS` |
-| `N_HEADS` | macro | `progs/topogpt3/topogpt3.c:67` | `#define N_HEADS` |
-| `N_KV_HEADS` | macro | `progs/topogpt3/topogpt3.c:68` | `#define N_KV_HEADS` |
-| `N_LAYERS` | macro | `progs/topogpt3/topogpt3.c:72` | `#define N_LAYERS` |
-| `N_NODES` | macro | `progs/topogpt3/topogpt3.c:76` | `#define N_NODES` |
-| `N_RADIAL` | macro | `progs/topogpt3/topogpt3.c:77` | `#define N_RADIAL` |
-| `N_SPECTRAL_LAYERS` | macro | `progs/topogpt3/topogpt3.c:86` | `#define N_SPECTRAL_LAYERS` |
-| `PI` | macro | `progs/topogpt3/topogpt3.c:91` | `#define PI` |
-| `READOUT_INNER` | macro | `progs/topogpt3/topogpt3.c:88` | `#define READOUT_INNER` |
-| `READ_TENSOR` | macro | `progs/topogpt3/topogpt3.c:1310` | `#define READ_TENSOR(dest, count)` |
-| `READ_TENSOR16` | macro | `progs/topogpt3/topogpt3.c:1480` | `#define READ_TENSOR16(dest, count)` |
-| `SEEK_CUR` | macro | `progs/topogpt3/topogpt3.c:45` | `#define SEEK_CUR` |
-| `SEEK_END` | macro | `progs/topogpt3/topogpt3.c:46` | `#define SEEK_END` |
-| `SEEK_SET` | macro | `progs/topogpt3/topogpt3.c:44` | `#define SEEK_SET` |
-| `SKIP_TENSOR` | macro | `progs/topogpt3/topogpt3.c:1300` | `#define SKIP_TENSOR()` |
-| `SKIP_TENSOR16` | macro | `progs/topogpt3/topogpt3.c:1470` | `#define SKIP_TENSOR16()` |
-| `SPECTRAL_LATENT_DIM` | macro | `progs/topogpt3/topogpt3.c:81` | `#define SPECTRAL_LATENT_DIM` |
-| `TOK_TAB_SIZE` | macro | `progs/topogpt3/topogpt3.c:97` | `#define TOK_TAB_SIZE` |
-| `TOK_VOCAB_SIZE` | macro | `progs/topogpt3/topogpt3.c:98` | `#define TOK_VOCAB_SIZE` |
-| `TORUS_GRID_H` | macro | `progs/topogpt3/topogpt3.c:83` | `#define TORUS_GRID_H` |
-| `TORUS_GRID_W` | macro | `progs/topogpt3/topogpt3.c:84` | `#define TORUS_GRID_W` |
-| `TORUS_TEMP` | macro | `progs/topogpt3/topogpt3.c:93` | `#define TORUS_TEMP` |
-| `VOCAB_SIZE` | macro | `progs/topogpt3/topogpt3.c:65` | `#define VOCAB_SIZE` |
-| `apply_repetition_penalty` | function | `progs/topogpt3/topogpt3.c:1216` | `static void apply_repetition_penalty(float *logits, int n, const int *tokens,                    ...` |
-| `apply_temperature` | function | `progs/topogpt3/topogpt3.c:1210` | `static void apply_temperature(float *logits, int n, float temp)` |
-| `apply_top_k` | function | `progs/topogpt3/topogpt3.c:1229` | `static void apply_top_k(float *logits, int n, int k)` |
-| `attention_forward` | function | `progs/topogpt3/topogpt3.c:978` | `static void attention_forward(const float *x, float *out, int layer_idx, int pos, int total_kv_co...` |
-| `build_torus_graph` | function | `progs/topogpt3/topogpt3.c:296` | `static void build_torus_graph(void)` |
-| `cmul` | function | `progs/topogpt3/topogpt3.c:664` | `static void cmul(float ar, float ai, float cr, float di, float *rr, float *ri)` |
-| `decode_token` | function | `progs/topogpt3/topogpt3.c:1614` | `static void decode_token(int tid)` |
-| `decode_token_tiktoken` | function | `progs/topogpt3/topogpt3.c:1652` | `static void decode_token_tiktoken(int tid)` |
-| `fclose` | function | `progs/topogpt3/topogpt3.c:37` | `extern int fclose(FILE *);` |
-| `fflush` | function | `progs/topogpt3/topogpt3.c:42` | `extern int fflush(FILE *);` |
-| `filter1d` | function | `progs/topogpt3/topogpt3.c:537` | `static void filter1d(const float *x, const float *kr, const float *ki,                       floa...` |
-| `fopen` | function | `progs/topogpt3/topogpt3.c:36` | `extern FILE *fopen(const char *, const char *);` |
-| `forward` | function | `progs/topogpt3/topogpt3.c:1128` | `static void forward(const int *token_ids, int seq_len, float *logits_out)` |
-| `fprintf` | function | `progs/topogpt3/topogpt3.c:29` | `extern int fprintf(FILE *, const char *, ...);` |
-| `fputc` | function | `progs/topogpt3/topogpt3.c:34` | `extern int fputc(int, FILE *);` |
-| `fputs` | function | `progs/topogpt3/topogpt3.c:35` | `extern int fputs(const char *, FILE *);` |
-| `fread` | function | `progs/topogpt3/topogpt3.c:38` | `extern unsigned long fread(void *, unsigned long, unsigned long, FILE *);` |
-| `free` | function | `progs/topogpt3/topogpt3.c:48` | `extern void free(void *);` |
-| `fseek` | function | `progs/topogpt3/topogpt3.c:40` | `extern int fseek(FILE *, long, int);` |
-| `ftell` | function | `progs/topogpt3/topogpt3.c:41` | `extern long ftell(FILE *);` |
-| `fwrite` | function | `progs/topogpt3/topogpt3.c:39` | `extern unsigned long fwrite(const void *, unsigned long, unsigned long, FILE *);` |
-| `gelu` | function | `progs/topogpt3/topogpt3.c:400` | `static void gelu(float *x, int n)` |
-| `generate` | function | `progs/topogpt3/topogpt3.c:1725` | `static void generate(const char *prompt, int max_new_tokens, float temperature,                  ...` |
-| `generate_tokens` | function | `progs/topogpt3/topogpt3.c:1661` | `static void generate_tokens(int *prompt_tokens, int n_prompt, int max_new_tokens,                ...` |
-| `ifft2d` | function | `progs/topogpt3/topogpt3.c:580` | `static void ifft2d(float *data_r, float *data_i, int h, int w)` |
-| `ifft_radix2` | function | `progs/topogpt3/topogpt3.c:505` | `static void ifft_radix2(float *real, float *imag, int n)` |
-| `interactive_mode` | function | `progs/topogpt3/topogpt3.c:1736` | `static void interactive_mode(void)` |
-| `irfft` | function | `progs/topogpt3/topogpt3.c:522` | `static void irfft(const float *Xr, const float *Xi, float *x, int n)` |
-| `irfft2d` | function | `progs/topogpt3/topogpt3.c:629` | `static void irfft2d(const float *in_r, const float *in_i, float *out,                      int h,...` |
-| `load_token_file` | function | `progs/topogpt3/topogpt3.c:1629` | `static int load_token_file(const char *path, int *out_ids, int max_ids)` |
-| `load_vocab` | function | `progs/topogpt3/topogpt3.c:255` | `static void load_vocab(const char *path)` |
-| `load_weights` | function | `progs/topogpt3/topogpt3.c:1282` | `static int load_weights(const char *path)` |
-| `load_weights_auto` | function | `progs/topogpt3/topogpt3.c:1583` | `static int load_weights_auto(const char *path)` |
-| `load_weights_fp16` | function | `progs/topogpt3/topogpt3.c:1452` | `static int load_weights_fp16(const char *path)` |
-| `main` | function | `progs/topogpt3/topogpt3.c:1885` | `int main(int argc, char **argv)` |
-| `malloc` | function | `progs/topogpt3/topogpt3.c:47` | `extern void *malloc(unsigned long);` |
-| `matvec` | function | `progs/topogpt3/topogpt3.c:359` | `static void matvec(const float *W, const float *x, float *y, int rows, int cols)` |
-| `matvec_bias` | function | `progs/topogpt3/topogpt3.c:370` | `static void matvec_bias(const float *W, const float *b, const float *x, float *y,                ...` |
-| `memcpy` | function | `progs/topogpt3/topogpt3.c:49` | `extern void *memcpy(void *, const void *, unsigned long);` |
-| `memset` | function | `progs/topogpt3/topogpt3.c:50` | `extern void *memset(void *, int, unsigned long);` |
-| `message_passing` | function | `progs/topogpt3/topogpt3.c:843` | `static void message_passing(const float *node_feat, float *out,                              cons...` |
-| `moe_forward` | function | `progs/topogpt3/topogpt3.c:1078` | `static void moe_forward(const float *x, float *out, const LayerWeights *lw)` |
-| `precompute_rope` | function | `progs/topogpt3/topogpt3.c:327` | `static void precompute_rope(void)` |
-| `print_help` | function | `progs/topogpt3/topogpt3.c:1850` | `static void print_help(void)` |
-| `printf` | function | `progs/topogpt3/topogpt3.c:28` | `extern int printf(const char *, ...);` |
-| `process_torus_grid` | function | `progs/topogpt3/topogpt3.c:800` | `static void process_torus_grid(const float *grid, float *out, const LayerWeights *lw)` |
-| `putchar` | function | `progs/topogpt3/topogpt3.c:33` | `extern int putchar(int);` |
-| `puts` | function | `progs/topogpt3/topogpt3.c:32` | `extern int puts(const char *);` |
-| `quat_hamilton` | function | `progs/topogpt3/topogpt3.c:440` | `static void quat_hamilton(const float *a, const float *b, float *c)` |
-| `quat_linear` | function | `progs/topogpt3/topogpt3.c:448` | `static void quat_linear(const float *Ww, const float *Wx, const float *Wy, const float *Wz,      ...` |
-| `quat_normalize` | function | `progs/topogpt3/topogpt3.c:435` | `static void quat_normalize(float *q)` |
-| `quat_spectral_layer_2d` | function | `progs/topogpt3/topogpt3.c:695` | `static void quat_spectral_layer_2d(     const float *x, float *y,     const float *kr_w, const fl...` |
-| `rfft` | function | `progs/topogpt3/topogpt3.c:513` | `static void rfft(const float *x, float *Xr, float *Xi, int n)` |
-| `rfft2d_real` | function | `progs/topogpt3/topogpt3.c:602` | `static void rfft2d_real(const float *data, float *out_r, float *out_i,                          i...` |
-| `rmsnorm` | function | `progs/topogpt3/topogpt3.c:382` | `static void rmsnorm(const float *x, const float *w, float *y, int d)` |
-| `sample` | function | `progs/topogpt3/topogpt3.c:1248` | `static int sample(const float *logits, int n)` |
-| `silu` | function | `progs/topogpt3/topogpt3.c:410` | `static void silu(float *x, int n)` |
-| `snprintf` | function | `progs/topogpt3/topogpt3.c:31` | `extern int snprintf(char *, unsigned long, const char *, ...);` |
-| `softmax` | function | `progs/topogpt3/topogpt3.c:391` | `static void softmax(float *x, int n)` |
-| `spectral_ae_decode` | function | `progs/topogpt3/topogpt3.c:793` | `static void spectral_ae_decode(const float *z, float *x, const LayerWeights *lw)` |
-| `spectral_ae_encode` | function | `progs/topogpt3/topogpt3.c:785` | `static void spectral_ae_encode(const float *x, float *z, const LayerWeights *lw)` |
-| `spectral_contract` | function | `progs/topogpt3/topogpt3.c:670` | `static void spectral_contract(const float *Wr, const float *Wi,                                co...` |
-| `sprintf` | function | `progs/topogpt3/topogpt3.c:30` | `extern int sprintf(char *, const char *, ...);` |
-| `stderr` | variable | `progs/topogpt3/topogpt3.c:27` | `extern FILE *stderr;` |
-| `stdin` | variable | `progs/topogpt3/topogpt3.c:25` | `extern FILE *stdin;` |
-| `stdout` | variable | `progs/topogpt3/topogpt3.c:26` | `extern FILE *stdout;` |
-| `strcmp` | function | `progs/topogpt3/topogpt3.c:51` | `extern int strcmp(const char *, const char *);` |
-| `strlen` | function | `progs/topogpt3/topogpt3.c:53` | `extern unsigned long strlen(const char *);` |
-| `strncmp` | function | `progs/topogpt3/topogpt3.c:52` | `extern int strncmp(const char *, const char *, unsigned long);` |
-| `strstr` | function | `progs/topogpt3/topogpt3.c:54` | `extern char *strstr(const char *, const char *);` |
-| `swiglu` | function | `progs/topogpt3/topogpt3.c:418` | `static void swiglu(const float *gate_w, const float *up_w, const float *down_w,                  ...` |
-| `tg_cos` | function | `progs/topogpt3/topogpt3.c:144` | `static float tg_cos(float x)` |
-| `tg_exp` | function | `progs/topogpt3/topogpt3.c:114` | `static float tg_exp(float x)` |
-| `tg_fabs` | function | `progs/topogpt3/topogpt3.c:148` | `static float tg_fabs(float x)` |
-| `tg_fmax` | function | `progs/topogpt3/topogpt3.c:164` | `static float tg_fmax(float a, float b)` |
-| `tg_fmin` | function | `progs/topogpt3/topogpt3.c:168` | `static float tg_fmin(float a, float b)` |
-| `tg_log` | function | `progs/topogpt3/topogpt3.c:152` | `static float tg_log(float x)` |
-| `tg_sin` | function | `progs/topogpt3/topogpt3.c:135` | `static float tg_sin(float x)` |
-| `tg_tanh` | function | `progs/topogpt3/topogpt3.c:128` | `static float tg_tanh(float x)` |
-| `time_now_ms` | function | `progs/topogpt3/topogpt3.c:1600` | `static double time_now_ms(void)` |
-| `tokenize_string` | function | `progs/topogpt3/topogpt3.c:1195` | `static int tokenize_string(const char *text, int *tokens, int max_tokens)` |
-| `torus_brain_forward` | function | `progs/topogpt3/topogpt3.c:888` | `static void torus_brain_forward(const float *x, float *out, float *recon_loss,                   ...` |
-| `torus_soft_assign` | function | `progs/topogpt3/topogpt3.c:821` | `static void torus_soft_assign(const float *phi1, const float *phi2,                              ...` |
-| `MINIOS_LEAKCHECK_IMPL` | macro | `progs/vedit/vedit.c:33` | `#define MINIOS_LEAKCHECK_IMPL` |
-| `MINIOS_LK_ENABLE` | macro | `progs/vedit/vedit.c:34` | `#define MINIOS_LK_ENABLE` |
-| `VEDIT_BASE_MAX` | macro | `progs/vedit/vedit.c:143` | `#define VEDIT_BASE_MAX` |
-| `VEDIT_BUILD_LOG` | macro | `progs/vedit/vedit.c:139` | `#define VEDIT_BUILD_LOG` |
-| `VEDIT_CLIP_MAX` | macro | `progs/vedit/vedit.c:3278` | `#define VEDIT_CLIP_MAX` |
-| `VEDIT_CMD_MAX` | macro | `progs/vedit/vedit.c:256` | `#define VEDIT_CMD_MAX` |
-| `VEDIT_COL_COMMENT` | macro | `progs/vedit/vedit.c:159` | `#define VEDIT_COL_COMMENT` |
-| `VEDIT_COL_DEFAULT` | macro | `progs/vedit/vedit.c:156` | `#define VEDIT_COL_DEFAULT` |
-| `VEDIT_COL_KEYWORD` | macro | `progs/vedit/vedit.c:157` | `#define VEDIT_COL_KEYWORD` |
-| `VEDIT_COL_NUMBER` | macro | `progs/vedit/vedit.c:160` | `#define VEDIT_COL_NUMBER` |
-| `VEDIT_COL_PREPROC` | macro | `progs/vedit/vedit.c:161` | `#define VEDIT_COL_PREPROC` |
-| `VEDIT_COL_STRING` | macro | `progs/vedit/vedit.c:158` | `#define VEDIT_COL_STRING` |
-| `VEDIT_DEFAULT_FILE` | macro | `progs/vedit/vedit.c:119` | `#define VEDIT_DEFAULT_FILE` |
-| `VEDIT_DIR_ASM` | macro | `progs/vedit/vedit.c:136` | `#define VEDIT_DIR_ASM` |
-| `VEDIT_DIR_BIN` | macro | `progs/vedit/vedit.c:137` | `#define VEDIT_DIR_BIN` |
-| `VEDIT_DIR_CVM` | macro | `progs/vedit/vedit.c:138` | `#define VEDIT_DIR_CVM` |
-| `VEDIT_ESC_MS` | macro | `progs/vedit/vedit.c:123` | `#define VEDIT_ESC_MS` |
-| `VEDIT_FILE_MAX` | macro | `progs/vedit/vedit.c:117` | `#define VEDIT_FILE_MAX` |
-| `VEDIT_FILL_COL` | macro | `progs/vedit/vedit.c:1612` | `#define VEDIT_FILL_COL` |
-| `VEDIT_FNAME_MAX` | macro | `progs/vedit/vedit.c:118` | `#define VEDIT_FNAME_MAX` |
-| `VEDIT_FRAME_MS` | macro | `progs/vedit/vedit.c:124` | `#define VEDIT_FRAME_MS` |
-| `VEDIT_HIST_N` | macro | `progs/vedit/vedit.c:255` | `#define VEDIT_HIST_N` |
-| `VEDIT_KEY_ARG` | macro | `progs/vedit/vedit.c:259` | `#define VEDIT_KEY_ARG` |
-| `VEDIT_KEY_BOL` | macro | `progs/vedit/vedit.c:265` | `#define VEDIT_KEY_BOL` |
-| `VEDIT_KEY_DEL` | macro | `progs/vedit/vedit.c:179` | `#define VEDIT_KEY_DEL` |
-| `VEDIT_KEY_DOWN` | macro | `progs/vedit/vedit.c:172` | `#define VEDIT_KEY_DOWN` |
-| `VEDIT_KEY_DUMP` | macro | `progs/vedit/vedit.c:128` | `#define VEDIT_KEY_DUMP` |
-| `VEDIT_KEY_END` | macro | `progs/vedit/vedit.c:176` | `#define VEDIT_KEY_END` |
-| `VEDIT_KEY_EOL` | macro | `progs/vedit/vedit.c:266` | `#define VEDIT_KEY_EOL` |
-| `VEDIT_KEY_ESC` | macro | `progs/vedit/vedit.c:180` | `#define VEDIT_KEY_ESC` |
-| `VEDIT_KEY_FENCE` | macro | `progs/vedit/vedit.c:264` | `#define VEDIT_KEY_FENCE` |
-| `VEDIT_KEY_HOME` | macro | `progs/vedit/vedit.c:175` | `#define VEDIT_KEY_HOME` |
-| `VEDIT_KEY_KILL_LINE` | macro | `progs/vedit/vedit.c:261` | `#define VEDIT_KEY_KILL_LINE` |
-| `VEDIT_KEY_LEFT` | macro | `progs/vedit/vedit.c:173` | `#define VEDIT_KEY_LEFT` |
-| `VEDIT_KEY_LINK` | macro | `progs/vedit/vedit.c:127` | `#define VEDIT_KEY_LINK` |
-| `VEDIT_KEY_MARK` | macro | `progs/vedit/vedit.c:260` | `#define VEDIT_KEY_MARK` |
-| `VEDIT_KEY_META` | macro | `progs/vedit/vedit.c:258` | `#define VEDIT_KEY_META(c)` |
-| `VEDIT_KEY_PGDN` | macro | `progs/vedit/vedit.c:178` | `#define VEDIT_KEY_PGDN` |
-| `VEDIT_KEY_PGUP` | macro | `progs/vedit/vedit.c:177` | `#define VEDIT_KEY_PGUP` |
-| `VEDIT_KEY_RIGHT` | macro | `progs/vedit/vedit.c:174` | `#define VEDIT_KEY_RIGHT` |
-| `VEDIT_KEY_RUN` | macro | `progs/vedit/vedit.c:126` | `#define VEDIT_KEY_RUN` |
-| `VEDIT_KEY_TRANSPOSE` | macro | `progs/vedit/vedit.c:263` | `#define VEDIT_KEY_TRANSPOSE` |
-| `VEDIT_KEY_UP` | macro | `progs/vedit/vedit.c:171` | `#define VEDIT_KEY_UP` |
-| `VEDIT_KEY_YANK` | macro | `progs/vedit/vedit.c:262` | `#define VEDIT_KEY_YANK` |
-| `VEDIT_KILL_MAX` | macro | `progs/vedit/vedit.c:253` | `#define VEDIT_KILL_MAX` |
-| `VEDIT_KILL_N` | macro | `progs/vedit/vedit.c:252` | `#define VEDIT_KILL_N` |
-| `VEDIT_LANG_ASM` | macro | `progs/vedit/vedit.c:152` | `#define VEDIT_LANG_ASM` |
-| `VEDIT_LANG_C` | macro | `progs/vedit/vedit.c:149` | `#define VEDIT_LANG_C` |
-| `VEDIT_LANG_LISP` | macro | `progs/vedit/vedit.c:153` | `#define VEDIT_LANG_LISP` |
-| `VEDIT_LANG_LUA` | macro | `progs/vedit/vedit.c:151` | `#define VEDIT_LANG_LUA` |
-| `VEDIT_LANG_PY` | macro | `progs/vedit/vedit.c:150` | `#define VEDIT_LANG_PY` |
-| `VEDIT_LANG_TEXT` | macro | `progs/vedit/vedit.c:148` | `#define VEDIT_LANG_TEXT` |
-| `VEDIT_LINE_MAX` | macro | `progs/vedit/vedit.c:115` | `#define VEDIT_LINE_MAX` |
-| `VEDIT_LINE_USED` | macro | `progs/vedit/vedit.c:116` | `#define VEDIT_LINE_USED` |
-| `VEDIT_LINK_CVM` | macro | `progs/vedit/vedit.c:141` | `#define VEDIT_LINK_CVM` |
-| `VEDIT_LINK_ELF` | macro | `progs/vedit/vedit.c:140` | `#define VEDIT_LINK_ELF` |
-| `VEDIT_LOG_TAIL` | macro | `progs/vedit/vedit.c:145` | `#define VEDIT_LOG_TAIL` |
-| `VEDIT_MACRO_MAX` | macro | `progs/vedit/vedit.c:254` | `#define VEDIT_MACRO_MAX` |
-| `VEDIT_MAGIC_MAX` | macro | `progs/vedit/vedit.c:257` | `#define VEDIT_MAGIC_MAX` |
-| `VEDIT_MAX_LINES` | macro | `progs/vedit/vedit.c:114` | `#define VEDIT_MAX_LINES` |
-| `VEDIT_MSG_MAX` | macro | `progs/vedit/vedit.c:120` | `#define VEDIT_MSG_MAX` |
-| `VEDIT_NBUF` | macro | `progs/vedit/vedit.c:251` | `#define VEDIT_NBUF` |
-| `VEDIT_PATH_MAX` | macro | `progs/vedit/vedit.c:144` | `#define VEDIT_PATH_MAX` |
-| `VEDIT_PROMPT_BINDCMD` | macro | `progs/vedit/vedit.c:328` | `#define VEDIT_PROMPT_BINDCMD` |
-| `VEDIT_PROMPT_BINDKEY` | macro | `progs/vedit/vedit.c:327` | `#define VEDIT_PROMPT_BINDKEY` |
-| `VEDIT_PROMPT_CMD` | macro | `progs/vedit/vedit.c:317` | `#define VEDIT_PROMPT_CMD` |
-| `VEDIT_PROMPT_FILTER` | macro | `progs/vedit/vedit.c:324` | `#define VEDIT_PROMPT_FILTER` |
-| `VEDIT_PROMPT_FIND` | macro | `progs/vedit/vedit.c:313` | `#define VEDIT_PROMPT_FIND` |
-| `VEDIT_PROMPT_GOTO` | macro | `progs/vedit/vedit.c:314` | `#define VEDIT_PROMPT_GOTO` |
-| `VEDIT_PROMPT_GREP` | macro | `progs/vedit/vedit.c:326` | `#define VEDIT_PROMPT_GREP` |
-| `VEDIT_PROMPT_ISEARCH_F` | macro | `progs/vedit/vedit.c:318` | `#define VEDIT_PROMPT_ISEARCH_F` |
-| `VEDIT_PROMPT_ISEARCH_R` | macro | `progs/vedit/vedit.c:319` | `#define VEDIT_PROMPT_ISEARCH_R` |
-| `VEDIT_PROMPT_LINK` | macro | `progs/vedit/vedit.c:316` | `#define VEDIT_PROMPT_LINK` |
-| `VEDIT_PROMPT_NAME` | macro | `progs/vedit/vedit.c:315` | `#define VEDIT_PROMPT_NAME` |
-| `VEDIT_PROMPT_QREP` | macro | `progs/vedit/vedit.c:322` | `#define VEDIT_PROMPT_QREP` |
-| `VEDIT_PROMPT_REP_NEW` | macro | `progs/vedit/vedit.c:321` | `#define VEDIT_PROMPT_REP_NEW` |
-| `VEDIT_PROMPT_REP_OLD` | macro | `progs/vedit/vedit.c:320` | `#define VEDIT_PROMPT_REP_OLD` |
-| `VEDIT_PROMPT_SELECT` | macro | `progs/vedit/vedit.c:325` | `#define VEDIT_PROMPT_SELECT` |
-| `VEDIT_PROMPT_SHELLCMD` | macro | `progs/vedit/vedit.c:323` | `#define VEDIT_PROMPT_SHELLCMD` |
-| `VEDIT_SH_ARGS` | macro | `progs/vedit/vedit.c:3276` | `#define VEDIT_SH_ARGS` |
-| `VEDIT_SH_LINE` | macro | `progs/vedit/vedit.c:3277` | `#define VEDIT_SH_LINE` |
-| `VEDIT_STATUS_MAX` | macro | `progs/vedit/vedit.c:142` | `#define VEDIT_STATUS_MAX` |
-| `VEDIT_ST_BLOCK` | macro | `progs/vedit/vedit.c:164` | `#define VEDIT_ST_BLOCK` |
-| `VEDIT_ST_LUABLK` | macro | `progs/vedit/vedit.c:167` | `#define VEDIT_ST_LUABLK` |
-| `VEDIT_ST_LUASTR` | macro | `progs/vedit/vedit.c:168` | `#define VEDIT_ST_LUASTR` |
-| `VEDIT_ST_PY3D` | macro | `progs/vedit/vedit.c:166` | `#define VEDIT_ST_PY3D` |
-| `VEDIT_ST_PY3S` | macro | `progs/vedit/vedit.c:165` | `#define VEDIT_ST_PY3S` |
-| `VEDIT_TAB_W` | macro | `progs/vedit/vedit.c:122` | `#define VEDIT_TAB_W` |
-| `VEDIT_TMP_F` | macro | `progs/vedit/vedit.c:3275` | `#define VEDIT_TMP_F` |
-| `VEDIT_TMP_IN` | macro | `progs/vedit/vedit.c:3274` | `#define VEDIT_TMP_IN` |
-| `VEDIT_TMP_OUT` | macro | `progs/vedit/vedit.c:3273` | `#define VEDIT_TMP_OUT` |
-| `VEDIT_TOOL_CVM` | macro | `progs/vedit/vedit.c:132` | `#define VEDIT_TOOL_CVM` |
-| `VEDIT_TOOL_LD` | macro | `progs/vedit/vedit.c:130` | `#define VEDIT_TOOL_LD` |
-| `VEDIT_TOOL_LISP` | macro | `progs/vedit/vedit.c:135` | `#define VEDIT_TOOL_LISP` |
-| `VEDIT_TOOL_LUA` | macro | `progs/vedit/vedit.c:133` | `#define VEDIT_TOOL_LUA` |
-| `VEDIT_TOOL_MINIGCC` | macro | `progs/vedit/vedit.c:129` | `#define VEDIT_TOOL_MINIGCC` |
-| `VEDIT_TOOL_PY` | macro | `progs/vedit/vedit.c:134` | `#define VEDIT_TOOL_PY` |
-| `VEDIT_TOOL_SIGN` | macro | `progs/vedit/vedit.c:131` | `#define VEDIT_TOOL_SIGN` |
-| `VEDIT_UI_MEMORY` | macro | `progs/vedit/vedit.c:125` | `#define VEDIT_UI_MEMORY` |
-| `VEDIT_WORD_MAX` | macro | `progs/vedit/vedit.c:121` | `#define VEDIT_WORD_MAX` |
-| `definitions` | function | `progs/vedit/vedit.c:268` | `* definitions (C99, one file, no headers). */ static void vedit_str_case(char *s, int mode);` |
-| `main` | function | `progs/vedit/vedit.c:4839` | `int main(int argc, char **argv)` |
-| `separators` | function | `progs/vedit/vedit.c:403` | `* allow_quote exists because C digit separators (1'000'000) are not  * valid in Python/Lua number...` |
-| `strcmp` | function | `progs/vedit/vedit.c:3196` | `strcmp(name, "describe-bindings") == 0)` |
-| `vedit_ansi_for` | function | `progs/vedit/vedit.c:3746` | `static void vedit_ansi_for(int col)` |
-| `vedit_backspace` | function | `progs/vedit/vedit.c:847` | `static void vedit_backspace(void)` |
-| `vedit_base_of` | function | `progs/vedit/vedit.c:2269` | `static int vedit_base_of(const char *fname, char *dst, size_t cap)` |
-| `vedit_buf_alloc` | function | `progs/vedit/vedit.c:1179` | `static int vedit_buf_alloc(int idx)` |
-| `vedit_c_bg` | function | `progs/vedit/vedit.c:183` | `static struct nk_color vedit_c_bg(void)` |
-| `vedit_c_comment` | function | `progs/vedit/vedit.c:188` | `static struct nk_color vedit_c_comment(void)` |
-| `vedit_c_cursor` | function | `progs/vedit/vedit.c:194` | `static struct nk_color vedit_c_cursor(void)` |
-| `vedit_c_default` | function | `progs/vedit/vedit.c:185` | `static struct nk_color vedit_c_default(void)` |
-| `vedit_c_gutter` | function | `progs/vedit/vedit.c:184` | `static struct nk_color vedit_c_gutter(void)` |
-| `vedit_c_header` | function | `progs/vedit/vedit.c:191` | `static struct nk_color vedit_c_header(void)` |
-| `vedit_c_headtxt` | function | `progs/vedit/vedit.c:192` | `static struct nk_color vedit_c_headtxt(void)` |
-| `vedit_c_keyword` | function | `progs/vedit/vedit.c:186` | `static struct nk_color vedit_c_keyword(void)` |
-| `vedit_c_number` | function | `progs/vedit/vedit.c:189` | `static struct nk_color vedit_c_number(void)` |
-| `vedit_c_preproc` | function | `progs/vedit/vedit.c:190` | `static struct nk_color vedit_c_preproc(void)` |
-| `vedit_c_status` | function | `progs/vedit/vedit.c:193` | `static struct nk_color vedit_c_status(void)` |
-| `vedit_c_string` | function | `progs/vedit/vedit.c:187` | `static struct nk_color vedit_c_string(void)` |
-| `vedit_case_word` | function | `progs/vedit/vedit.c:1451` | `static int vedit_case_word(int mode)` |
-| `vedit_clamp` | function | `progs/vedit/vedit.c:773` | `static void vedit_clamp(void)` |
-| `vedit_clip_get` | function | `progs/vedit/vedit.c:105` | `static long vedit_clip_get(char *out, long cap)` |
-| `vedit_clip_paste` | function | `progs/vedit/vedit.c:3353` | `static int vedit_clip_paste(void)` |
-| `vedit_clip_set` | function | `progs/vedit/vedit.c:97` | `static long vedit_clip_set(const char *s, long len)` |
-| `vedit_cmd_bind` | function | `progs/vedit/vedit.c:2941` | `static int vedit_cmd_bind(int key, int cmd)` |
-| `vedit_cmd_bound` | function | `progs/vedit/vedit.c:2957` | `static int vedit_cmd_bound(int key)` |
-| `vedit_cmd_exec` | function | `progs/vedit/vedit.c:2377` | `static void vedit_cmd_exec(const char *out, int kind)` |
-| `vedit_cmd_exec_id` | function | `progs/vedit/vedit.c:3008` | `static void vedit_cmd_exec_id(int id, const char *arg, int *quit,                               i...` |
-| `vedit_cmd_link` | function | `progs/vedit/vedit.c:2478` | `static void vedit_cmd_link(const char *fmt)` |
-| `vedit_cmd_lookup` | function | `progs/vedit/vedit.c:2873` | `static int vedit_cmd_lookup(const char *name)` |
-| `vedit_cmd_run` | function | `progs/vedit/vedit.c:2400` | `static void vedit_cmd_run(void)` |
-| `vedit_console_dump` | function | `progs/vedit/vedit.c:3754` | `static void vedit_console_dump(void)` |
-| `vedit_copy_region` | function | `progs/vedit/vedit.c:1269` | `static int vedit_copy_region(void)` |
-| `vedit_count` | macro | `progs/vedit/vedit.c:295` | `#define vedit_count` |
-| `vedit_count_open` | function | `progs/vedit/vedit.c:2813` | `static int vedit_count_open(void)` |
-| `vedit_count_words` | function | `progs/vedit/vedit.c:1579` | `static void vedit_count_words(void)` |
-| `vedit_cx` | macro | `progs/vedit/vedit.c:296` | `#define vedit_cx` |
-| `vedit_cy` | macro | `progs/vedit/vedit.c:297` | `#define vedit_cy` |
-| `vedit_delete_char` | function | `progs/vedit/vedit.c:883` | `static void vedit_delete_char(void)` |
-| `vedit_delete_line_at` | function | `progs/vedit/vedit.c:836` | `static void vedit_delete_line_at(int idx)` |
-| `vedit_dirty` | macro | `progs/vedit/vedit.c:300` | `#define vedit_dirty` |
-| `vedit_draw_row` | function | `progs/vedit/vedit.c:3870` | `static void vedit_draw_row(struct nk_command_buffer *canvas,                            struct nk...` |
-| `vedit_draw_ui` | function | `progs/vedit/vedit.c:3968` | `static void vedit_draw_ui(struct nk_context *ctx, struct nk_user_font *font,                     ...` |
-| `vedit_fill_paragraph` | function | `progs/vedit/vedit.c:1814` | `static int vedit_fill_paragraph(void)` |
-| `vedit_filter_buffer` | function | `progs/vedit/vedit.c:3521` | `static void vedit_filter_buffer(const char *prog)` |
-| `vedit_find` | function | `progs/vedit/vedit.c:1898` | `static void vedit_find(const char *needle)` |
-| `vedit_first_open` | function | `progs/vedit/vedit.c:2793` | `static int vedit_first_open(void)` |
-| `vedit_fname` | macro | `progs/vedit/vedit.c:303` | `#define vedit_fname` |
-| `vedit_follow` | function | `progs/vedit/vedit.c:785` | `static void vedit_follow(void)` |
-| `vedit_getc_raw` | function | `progs/vedit/vedit.c:38` | `static long vedit_getc_raw(long blocking)` |
-| `vedit_goto_fence` | function | `progs/vedit/vedit.c:1513` | `static int vedit_goto_fence(void)` |
-| `vedit_grep` | function | `progs/vedit/vedit.c:3581` | `static void vedit_grep(const char *pat)` |
-| `vedit_gui_run` | function | `progs/vedit/vedit.c:4672` | `static void vedit_gui_run(void)` |
-| `vedit_has_ext` | function | `progs/vedit/vedit.c:2257` | `static int vedit_has_ext(const char *fname, const char *ext)` |
-| `vedit_help_text` | function | `progs/vedit/vedit.c:2992` | `static void vedit_help_text(void)` |
-| `vedit_hist_push` | function | `progs/vedit/vedit.c:1221` | `static void vedit_hist_push(const char *fname)` |
-| `vedit_hist_show` | function | `progs/vedit/vedit.c:2984` | `static void vedit_hist_show(void)` |
-| `vedit_hoff` | macro | `progs/vedit/vedit.c:299` | `#define vedit_hoff` |
-| `vedit_ink` | function | `progs/vedit/vedit.c:196` | `static struct nk_color vedit_ink(int col)` |
-| `vedit_insert_buf` | function | `progs/vedit/vedit.c:2183` | `static char *vedit_insert_buf(long size)` |
-| `vedit_insert_char` | function | `progs/vedit/vedit.c:798` | `static void vedit_insert_char(int c)` |
-| `vedit_insert_file` | function | `progs/vedit/vedit.c:2196` | `static int vedit_insert_file(const char *fname)` |
-| `vedit_is_alpha` | function | `progs/vedit/vedit.c:368` | `static int vedit_is_alpha(int c)` |
-| `vedit_is_digit` | function | `progs/vedit/vedit.c:372` | `static int vedit_is_digit(int c)` |
-| `vedit_is_kw` | function | `progs/vedit/vedit.c:380` | `static int vedit_is_kw(const char *table, const char *word, int wlen)` |
-| `vedit_is_wordc` | function | `progs/vedit/vedit.c:376` | `static int vedit_is_wordc(int c)` |
-| `vedit_isearch_step` | function | `progs/vedit/vedit.c:1714` | `static void vedit_isearch_step(void)` |
-| `vedit_join` | function | `progs/vedit/vedit.c:2290` | `static int vedit_join(const char *dir, const char *base, const char *ext,                       c...` |
-| `vedit_kbd_raw` | function | `progs/vedit/vedit.c:80` | `static long vedit_kbd_raw(int on)` |
-| `vedit_key` | function | `progs/vedit/vedit.c:4422` | `static void vedit_key(int key, int *quit, int *save_and_quit)` |
-| `vedit_kill_line` | function | `progs/vedit/vedit.c:1345` | `static int vedit_kill_line(void)` |
-| `vedit_kill_region` | function | `progs/vedit/vedit.c:1299` | `static int vedit_kill_region(void)` |
-| `vedit_lang` | macro | `progs/vedit/vedit.c:302` | `#define vedit_lang` |
-| `vedit_lang_name` | function | `progs/vedit/vedit.c:479` | `static const char *vedit_lang_name(int lang)` |
-| `vedit_lang_of` | function | `progs/vedit/vedit.c:458` | `static int vedit_lang_of(const char *fname)` |
-| `vedit_link_fmt` | function | `progs/vedit/vedit.c:2307` | `static int vedit_link_fmt(const char *s)` |
-| `vedit_list_buffers` | function | `progs/vedit/vedit.c:2965` | `static void vedit_list_buffers(void)` |
-| `vedit_load` | function | `progs/vedit/vedit.c:2051` | `static int vedit_load(void)` |
-| `vedit_magic_atom` | function | `progs/vedit/vedit.c:1066` | `static int vedit_magic_atom(const char *pat, int c, int *atom_len)` |
-| `vedit_magic_class` | function | `progs/vedit/vedit.c:1044` | `static int vedit_magic_class(int c, const char *cls)` |
-| `vedit_magic_here` | function | `progs/vedit/vedit.c:1089` | `static int vedit_magic_here(const char *text, const char *pat, int *mlen)` |
-| `vedit_magic_match` | function | `progs/vedit/vedit.c:1150` | `static int vedit_magic_match(const char *text, const char *pat, int *mlen)` |
-| `vedit_match_at` | function | `progs/vedit/vedit.c:1622` | `static int vedit_match_at(int row, int col, const char *needle, int magic,                       ...` |
-| `vedit_msg` | macro | `progs/vedit/vedit.c:304` | `#define vedit_msg` |
-| `vedit_next_buffer` | function | `progs/vedit/vedit.c:1207` | `static int vedit_next_buffer(void)` |
-| `vedit_next_error` | function | `progs/vedit/vedit.c:3644` | `static void vedit_next_error(void)` |
-| `vedit_next_pane` | function | `progs/vedit/vedit.c:2841` | `static void vedit_next_pane(void)` |
-| `vedit_open_in_buffer` | function | `progs/vedit/vedit.c:2122` | `static int vedit_open_in_buffer(const char *fname, int ro)` |
-| `vedit_pane_load` | function | `progs/vedit/vedit.c:2801` | `static void vedit_pane_load(int p)` |
-| `vedit_pane_save` | function | `progs/vedit/vedit.c:2785` | `static void vedit_pane_save(int p)` |
-| `vedit_parse_key` | function | `progs/vedit/vedit.c:2889` | `static int vedit_parse_key(const char *s)` |
-| `vedit_parse_keyword` | function | `progs/vedit/vedit.c:441` | `static int vedit_parse_keyword(const char *t, int len, int i,                                cons...` |
-| `vedit_parse_number` | function | `progs/vedit/vedit.c:426` | `static int vedit_parse_number(const char *t, int len, int i, int allow_quote)` |
-| `vedit_pool` | macro | `progs/vedit/vedit.c:293` | `#define vedit_pool` |
-| `vedit_print_log` | function | `progs/vedit/vedit.c:2320` | `static void vedit_print_log(const char *path)` |
-| `vedit_prompt_find` | function | `progs/vedit/vedit.c:3795` | `static void vedit_prompt_find(void)` |
-| `vedit_prompt_isearch` | function | `progs/vedit/vedit.c:3799` | `static void vedit_prompt_isearch(int dir)` |
-| `vedit_prompt_key` | function | `progs/vedit/vedit.c:4248` | `static void vedit_prompt_key(int key)` |
-| `vedit_prompt_open` | function | `progs/vedit/vedit.c:3784` | `static void vedit_prompt_open(const char *label, int mode)` |
-| `vedit_prompt_saveas` | function | `progs/vedit/vedit.c:3860` | `static void vedit_prompt_saveas(void)` |
-| `vedit_qrep_answer` | function | `progs/vedit/vedit.c:3821` | `static void vedit_qrep_answer(int key)` |
-| `vedit_qrep_next` | function | `progs/vedit/vedit.c:3809` | `static void vedit_qrep_next(int r, int c)` |
-| `vedit_read_key_poll` | function | `progs/vedit/vedit.c:3692` | `static int vedit_read_key_poll(void)` |
-| `vedit_region` | function | `progs/vedit/vedit.c:1248` | `static int vedit_region(int *y0, int *x0, int *y1, int *x1)` |
-| `vedit_region_to_clip` | function | `progs/vedit/vedit.c:3383` | `static int vedit_region_to_clip(void)` |
-| `vedit_replace_all` | function | `progs/vedit/vedit.c:1761` | `static int vedit_replace_all(const char *old_s, const char *new_s,                              i...` |
-| `vedit_replace_at` | function | `progs/vedit/vedit.c:1741` | `static int vedit_replace_at(int row, int col, const char *old_s,                             cons...` |
-| `vedit_row_ptr` | function | `progs/vedit/vedit.c:769` | `static char *vedit_row_ptr(int idx)` |
-| `vedit_run_kind` | function | `progs/vedit/vedit.c:2390` | `static int vedit_run_kind(const char *fname)` |
-| `vedit_run_rc` | function | `progs/vedit/vedit.c:3214` | `static void vedit_run_rc(const char *path)` |
-| `vedit_save` | function | `progs/vedit/vedit.c:1988` | `static int vedit_save(void)` |
-| `vedit_scan_line` | function | `progs/vedit/vedit.c:489` | `static int vedit_scan_line(const char *t, int len, int st)` |
-| `vedit_search_fwd` | function | `progs/vedit/vedit.c:1659` | `static int vedit_search_fwd(int row, int col, const char *needle, int magic,                     ...` |
-| `vedit_search_rev` | function | `progs/vedit/vedit.c:1691` | `static int vedit_search_rev(int row, int col, const char *needle, int magic)` |
-| `vedit_sel_clear` | function | `progs/vedit/vedit.c:3292` | `static void vedit_sel_clear(void)` |
-| `vedit_sel_copy` | function | `progs/vedit/vedit.c:3310` | `static int vedit_sel_copy(void)` |
-| `vedit_sel_norm` | function | `progs/vedit/vedit.c:3297` | `static void vedit_sel_norm(void)` |
-| `vedit_selftest` | function | `progs/vedit/vedit.c:4763` | `static int vedit_selftest(void)` |
-| `vedit_selftest_build` | function | `progs/vedit/vedit.c:2532` | `static int vedit_selftest_build(void)` |
-| `vedit_selftest_leak` | function | `progs/vedit/vedit.c:2725` | `static int vedit_selftest_leak(void)` |
-| `vedit_set_mark` | function | `progs/vedit/vedit.c:1240` | `static void vedit_set_mark(void)` |
-| `vedit_set_msg` | function | `progs/vedit/vedit.c:361` | `static void vedit_set_msg(const char *s)` |
-| `vedit_set_title` | function | `progs/vedit/vedit.c:47` | `static long vedit_set_title(const char *t)` |
-| `vedit_sh_split` | function | `progs/vedit/vedit.c:3428` | `static int vedit_sh_split(const char *line, char *buf, const char **argv)` |
-| `vedit_shell_command` | function | `progs/vedit/vedit.c:3448` | `static void vedit_shell_command(const char *line)` |
-| `vedit_sign_elf` | function | `progs/vedit/vedit.c:2366` | `static void vedit_sign_elf(const char *out)` |
-| `vedit_spawn` | function | `progs/vedit/vedit.c:56` | `static long vedit_spawn(const char *path, const char *redir, int argc,                         co...` |
-| `vedit_spawn_visible` | function | `progs/vedit/vedit.c:2337` | `static long vedit_spawn_visible(const char *tool, const char *redir, int argc,                   ...` |
-| `vedit_split` | function | `progs/vedit/vedit.c:916` | `static void vedit_split(void)` |
-| `vedit_split_set` | function | `progs/vedit/vedit.c:2822` | `static void vedit_split_set(int on)` |
-| `vedit_state_at` | function | `progs/vedit/vedit.c:760` | `static int vedit_state_at(int row)` |
-| `vedit_str_case` | function | `progs/vedit/vedit.c:1005` | `static void vedit_str_case(char *s, int mode)` |
-| `vedit_str_transpose` | function | `progs/vedit/vedit.c:1032` | `static void vedit_str_transpose(char *s, int len, int pos)` |
-| `vedit_sync_title` | function | `progs/vedit/vedit.c:4662` | `static void vedit_sync_title(void)` |
-| `vedit_tab` | function | `progs/vedit/vedit.c:969` | `static void vedit_tab(void)` |
-| `vedit_time_ms` | function | `progs/vedit/vedit.c:89` | `static unsigned long vedit_time_ms(void)` |
-| `vedit_top` | macro | `progs/vedit/vedit.c:298` | `#define vedit_top` |
-| `vedit_transpose` | function | `progs/vedit/vedit.c:1490` | `static int vedit_transpose(void)` |
-| `vedit_trunc` | macro | `progs/vedit/vedit.c:301` | `#define vedit_trunc` |
-| `vedit_used` | macro | `progs/vedit/vedit.c:294` | `#define vedit_used` |
-| `vedit_vga` | function | `progs/vedit/vedit.c:68` | `static long vedit_vga(int on)` |
-| `vedit_word_move` | function | `progs/vedit/vedit.c:1416` | `static int vedit_word_move(int dir)` |
-| `vedit_write_region` | function | `progs/vedit/vedit.c:3477` | `static int vedit_write_region(const char *path, int *y0o, int *x0o, int *y1o,                    ...` |
-| `vedit_yank` | function | `progs/vedit/vedit.c:1383` | `static int vedit_yank(void)` |
-| `WL_CLIENT_H` | macro | `progs/wl/wl_client.h:14` | `#define WL_CLIENT_H` |
-| `WL_CLIENT_MSGS` | macro | `progs/wl/wl_client.h:18` | `#define WL_CLIENT_MSGS` |
-| `wl_client_attach` | function | `progs/wl/wl_client.h:75` | `static inline int wl_client_attach(const char *box, unsigned int seq0,         const unsigned cha...` |
-| `wl_client_emit_file` | function | `progs/wl/wl_client.h:21` | `static inline int wl_client_emit_file(const char *box, unsigned int seq,         const unsigned c...` |
-| `wl_client_raw_file` | function | `progs/wl/wl_client.h:48` | `static inline int wl_client_raw_file(const char *box,         const unsigned char *px, int w, int h)` |
-| `WL_MBOX_BOX_MAX` | macro | `progs/wl/wl_mbox.h:23` | `#define WL_MBOX_BOX_MAX` |
-| `WL_MBOX_DIR` | macro | `progs/wl/wl_mbox.h:19` | `#define WL_MBOX_DIR` |
-| `WL_MBOX_EV_SUFFIX` | macro | `progs/wl/wl_mbox.h:22` | `#define WL_MBOX_EV_SUFFIX` |
-| `WL_MBOX_FRAME_HEAD` | macro | `progs/wl/wl_mbox.h:26` | `#define WL_MBOX_FRAME_HEAD` |
-| `WL_MBOX_H` | macro | `progs/wl/wl_mbox.h:15` | `#define WL_MBOX_H` |
-| `WL_MBOX_MAGIC` | macro | `progs/wl/wl_mbox.h:25` | `#define WL_MBOX_MAGIC` |
-| `WL_MBOX_NAME_MAX` | macro | `progs/wl/wl_mbox.h:24` | `#define WL_MBOX_NAME_MAX` |
-| `WL_MBOX_POLL_MAX` | macro | `progs/wl/wl_mbox.h:27` | `#define WL_MBOX_POLL_MAX` |
-| `WL_MBOX_RAW_SUFFIX` | macro | `progs/wl/wl_mbox.h:21` | `#define WL_MBOX_RAW_SUFFIX` |
-| `WL_MBOX_SEQ_HEX` | macro | `progs/wl/wl_mbox.h:28` | `#define WL_MBOX_SEQ_HEX` |
-| `WL_MBOX_SUFFIX` | macro | `progs/wl/wl_mbox.h:20` | `#define WL_MBOX_SUFFIX` |
-| `wl_client_box` | function | `progs/wl/wl_mbox.h:257` | `static inline int wl_client_box(const char *prog, long pid, char *dst,         int cap)` |
-| `wl_mbox_assign` | function | `progs/wl/wl_mbox.h:358` | `static inline int wl_mbox_assign(wl_mbox_box_t *boxes, const char *box)` |
-| `wl_mbox_box_ok` | function | `progs/wl/wl_mbox.h:51` | `static inline int wl_mbox_box_ok(const char *box)` |
-| `wl_mbox_box_t` | struct | `progs/wl/wl_mbox.h:30` | `` |
-| `wl_mbox_ev_name` | function | `progs/wl/wl_mbox.h:225` | `static inline int wl_mbox_ev_name(char *dst, int cap, const char *box)` |
-| `wl_mbox_frame_decode` | function | `progs/wl/wl_mbox.h:332` | `static inline int wl_mbox_frame_decode(const unsigned char *src, int len,         unsigned int *s...` |
-| `wl_mbox_frame_encode` | function | `progs/wl/wl_mbox.h:310` | `static inline int wl_mbox_frame_encode(unsigned char *dst, int cap,         unsigned int seq, con...` |
-| `wl_mbox_fresh` | function | `progs/wl/wl_mbox.h:394` | `static inline int wl_mbox_fresh(const wl_mbox_box_t *boxes, int slot,         unsigned int seq)` |
-| `wl_mbox_hex` | function | `progs/wl/wl_mbox.h:74` | `static inline int wl_mbox_hex(unsigned int v, char *dst)` |
-| `wl_mbox_init` | function | `progs/wl/wl_mbox.h:36` | `static inline void wl_mbox_init(wl_mbox_box_t *boxes)` |
-| `wl_mbox_name` | function | `progs/wl/wl_mbox.h:103` | `static inline int wl_mbox_name(char *dst, int cap, const char *box,         unsigned int seq)` |
-| `wl_mbox_parse` | function | `progs/wl/wl_mbox.h:147` | `static inline int wl_mbox_parse(const char *path, char *box, int boxcap,         unsigned int *seq)` |
-| `wl_mbox_raw_name` | function | `progs/wl/wl_mbox.h:194` | `static inline int wl_mbox_raw_name(char *dst, int cap, const char *box)` |
-| `wl_mbox_route` | function | `progs/wl/wl_mbox.h:409` | `static inline int wl_mbox_route(wl_comp_t *c, wl_mbox_box_t *boxes,         const char *box, unsi...` |
-| `wl_mbox_unhex` | function | `progs/wl/wl_mbox.h:87` | `static inline int wl_mbox_unhex(char ch, unsigned int *v)` |
-| `WLCOMP_BG` | macro | `progs/wl/wl_mini.h:509` | `#define WLCOMP_BG` |
-| `WLCOMP_BORDER` | macro | `progs/wl/wl_mini.h:510` | `#define WLCOMP_BORDER` |
-| `WL_ATTACH_SZ` | macro | `progs/wl/wl_mini.h:28` | `#define WL_ATTACH_SZ` |
-| `WL_CFG_DEFAULT` | macro | `progs/wl/wl_mini.h:69` | `#define WL_CFG_DEFAULT` |
-| `WL_CLIP_MAX` | macro | `progs/wl/wl_mini.h:905` | `#define WL_CLIP_MAX` |
-| `WL_CLOSE_INK` | macro | `progs/wl/wl_mini.h:243` | `#define WL_CLOSE_INK` |
-| `WL_CLOSE_W` | macro | `progs/wl/wl_mini.h:239` | `#define WL_CLOSE_W` |
-| `WL_COMMIT_SZ` | macro | `progs/wl/wl_mini.h:29` | `#define WL_COMMIT_SZ` |
-| `WL_ERR_BOUND` | macro | `progs/wl/wl_mini.h:32` | `#define WL_ERR_BOUND` |
-| `WL_ERR_ID` | macro | `progs/wl/wl_mini.h:35` | `#define WL_ERR_ID` |
-| `WL_ERR_MORE` | macro | `progs/wl/wl_mini.h:37` | `#define WL_ERR_MORE` |
-| `WL_ERR_OK` | macro | `progs/wl/wl_mini.h:31` | `#define WL_ERR_OK` |
-| `WL_ERR_SIZE` | macro | `progs/wl/wl_mini.h:34` | `#define WL_ERR_SIZE` |
-| `WL_ERR_STR` | macro | `progs/wl/wl_mini.h:36` | `#define WL_ERR_STR` |
-| `WL_ERR_TRUNC` | macro | `progs/wl/wl_mini.h:33` | `#define WL_ERR_TRUNC` |
-| `WL_EV_MAGIC` | macro | `progs/wl/wl_mini.h:964` | `#define WL_EV_MAGIC` |
-| `WL_EV_SC_MAX` | macro | `progs/wl/wl_mini.h:965` | `#define WL_EV_SC_MAX` |
-| `WL_EV_SZ` | macro | `progs/wl/wl_mini.h:966` | `#define WL_EV_SZ` |
-| `WL_HDR_SZ` | macro | `progs/wl/wl_mini.h:27` | `#define WL_HDR_SZ` |
-| `WL_HIT_BODY` | macro | `progs/wl/wl_mini.h:246` | `#define WL_HIT_BODY` |
-| `WL_HIT_CLOSE` | macro | `progs/wl/wl_mini.h:248` | `#define WL_HIT_CLOSE` |
-| `WL_HIT_NONE` | macro | `progs/wl/wl_mini.h:245` | `#define WL_HIT_NONE` |
-| `WL_HIT_RESIZE` | macro | `progs/wl/wl_mini.h:249` | `#define WL_HIT_RESIZE` |
-| `WL_HIT_TITLE` | macro | `progs/wl/wl_mini.h:247` | `#define WL_HIT_TITLE` |
-| `WL_ID_BUFFER_BASE` | macro | `progs/wl/wl_mini.h:46` | `#define WL_ID_BUFFER_BASE` |
-| `WL_ID_CLIPBOARD` | macro | `progs/wl/wl_mini.h:902` | `#define WL_ID_CLIPBOARD` |
-| `WL_ID_COMPOSITOR` | macro | `progs/wl/wl_mini.h:41` | `#define WL_ID_COMPOSITOR` |
-| `WL_ID_DISPLAY` | macro | `progs/wl/wl_mini.h:39` | `#define WL_ID_DISPLAY` |
-| `WL_ID_POOL_BASE` | macro | `progs/wl/wl_mini.h:45` | `#define WL_ID_POOL_BASE` |
-| `WL_ID_REGISTRY` | macro | `progs/wl/wl_mini.h:40` | `#define WL_ID_REGISTRY` |
-| `WL_ID_SHM` | macro | `progs/wl/wl_mini.h:42` | `#define WL_ID_SHM` |
-| `WL_ID_SURFACE_BASE` | macro | `progs/wl/wl_mini.h:44` | `#define WL_ID_SURFACE_BASE` |
-| `WL_ID_XDG_BASE` | macro | `progs/wl/wl_mini.h:43` | `#define WL_ID_XDG_BASE` |
-| `WL_IFACE_COUNT` | macro | `progs/wl/wl_mini.h:1185` | `#define WL_IFACE_COUNT` |
-| `WL_MAX_MSG` | macro | `progs/wl/wl_mini.h:20` | `#define WL_MAX_MSG` |
-| `WL_MAX_POOLS` | macro | `progs/wl/wl_mini.h:23` | `#define WL_MAX_POOLS` |
-| `WL_MAX_STR` | macro | `progs/wl/wl_mini.h:21` | `#define WL_MAX_STR` |
-| `WL_MAX_SURFACES` | macro | `progs/wl/wl_mini.h:22` | `#define WL_MAX_SURFACES` |
-| `WL_MINI_H` | macro | `progs/wl/wl_mini.h:18` | `#define WL_MINI_H` |
-| `WL_OP_CLIPBOARD_GET` | macro | `progs/wl/wl_mini.h:904` | `#define WL_OP_CLIPBOARD_GET` |
-| `WL_OP_CLIPBOARD_SET` | macro | `progs/wl/wl_mini.h:903` | `#define WL_OP_CLIPBOARD_SET` |
-| `WL_OP_COMPOSITOR_CREATE_SURFACE` | macro | `progs/wl/wl_mini.h:50` | `#define WL_OP_COMPOSITOR_CREATE_SURFACE` |
-| `WL_OP_DISPLAY_GET_REGISTRY` | macro | `progs/wl/wl_mini.h:48` | `#define WL_OP_DISPLAY_GET_REGISTRY` |
-| `WL_OP_POOL_CREATE_BUFFER` | macro | `progs/wl/wl_mini.h:52` | `#define WL_OP_POOL_CREATE_BUFFER` |
-| `WL_OP_REGISTRY_BIND` | macro | `progs/wl/wl_mini.h:49` | `#define WL_OP_REGISTRY_BIND` |
-| `WL_OP_SHM_CREATE_POOL` | macro | `progs/wl/wl_mini.h:51` | `#define WL_OP_SHM_CREATE_POOL` |
-| `WL_OP_SURFACE_ATTACH` | macro | `progs/wl/wl_mini.h:53` | `#define WL_OP_SURFACE_ATTACH` |
-| `WL_OP_SURFACE_COMMIT` | macro | `progs/wl/wl_mini.h:54` | `#define WL_OP_SURFACE_COMMIT` |
-| `WL_OP_XDG_GET_TOPLEVEL` | macro | `progs/wl/wl_mini.h:55` | `#define WL_OP_XDG_GET_TOPLEVEL` |
-| `WL_POOL_MAX` | macro | `progs/wl/wl_mini.h:26` | `#define WL_POOL_MAX` |
-| `WL_RESIZE_EDGE` | macro | `progs/wl/wl_mini.h:240` | `#define WL_RESIZE_EDGE` |
-| `WL_STREAM_CAP` | macro | `progs/wl/wl_mini.h:1122` | `#define WL_STREAM_CAP` |
-| `WL_SURF_MAX_H` | macro | `progs/wl/wl_mini.h:25` | `#define WL_SURF_MAX_H` |
-| `WL_SURF_MAX_W` | macro | `progs/wl/wl_mini.h:24` | `#define WL_SURF_MAX_W` |
-| `WL_TITLE_ACTIVE` | macro | `progs/wl/wl_mini.h:241` | `#define WL_TITLE_ACTIVE` |
-| `WL_TITLE_H` | macro | `progs/wl/wl_mini.h:238` | `#define WL_TITLE_H` |
-| `WL_TITLE_INACTIVE` | macro | `progs/wl/wl_mini.h:242` | `#define WL_TITLE_INACTIVE` |
-| `body` | function | `progs/wl/wl_mini.h:698` | `* resampled into the body (inside the 1 px border, below the title),  * the exact rect wl_ev_map ...` |
-| `coords` | function | `progs/wl/wl_mini.h:959` | `* coords (mapped by wl_ev_map, -1 when outside), wheel is a * monotonic total the client diffs, scancodes are raw...` |
-| `wl_attach_decode` | function | `progs/wl/wl_mini.h:842` | `static inline int wl_attach_decode(const unsigned char *src, int len,         unsigned int *pool,...` |
-| `wl_attach_encode` | function | `progs/wl/wl_mini.h:823` | `static inline int wl_attach_encode(unsigned char *dst, int cap,         unsigned int pool, int w,...` |
-| `wl_cfg_t` | struct | `progs/wl/wl_mini.h:63` | `` |
-| `wl_client_init` | function | `progs/wl/wl_mini.h:1092` | `static inline void wl_client_init(wl_client_t *cl)` |
-| `wl_client_pool` | function | `progs/wl/wl_mini.h:1109` | `static inline int wl_client_pool(wl_client_t *cl, unsigned int *id)` |
-| `wl_client_surface` | function | `progs/wl/wl_mini.h:1100` | `static inline int wl_client_surface(wl_client_t *cl, unsigned int *id)` |
-| `wl_client_t` | struct | `progs/wl/wl_mini.h:1086` | `` |
-| `wl_clip_decode` | function | `progs/wl/wl_mini.h:930` | `static inline int wl_clip_decode(const unsigned char *src, int len,         unsigned char *dst, i...` |
-| `wl_clip_encode` | function | `progs/wl/wl_mini.h:907` | `static inline int wl_clip_encode(unsigned char *dst, int cap,         const unsigned char *text, ...` |
-| `wl_commit_decode` | function | `progs/wl/wl_mini.h:883` | `static inline int wl_commit_decode(const unsigned char *src, int len,         unsigned int *id)` |
-| `wl_commit_encode` | function | `progs/wl/wl_mini.h:870` | `static inline int wl_commit_encode(unsigned char *dst, int cap,         unsigned int id)` |
-| `wl_comp_add` | function | `progs/wl/wl_mini.h:309` | `static inline int wl_comp_add(wl_comp_t *c, unsigned int id, int w, int h)` |
-| `wl_comp_attach_buf` | function | `progs/wl/wl_mini.h:1218` | `static inline int wl_comp_attach_buf(wl_comp_t *c, unsigned int id,         unsigned int pool, in...` |
-| `wl_comp_focus` | function | `progs/wl/wl_mini.h:372` | `static inline int wl_comp_focus(wl_comp_t *c, unsigned int id)` |
-| `wl_comp_hit` | function | `progs/wl/wl_mini.h:397` | `static inline int wl_comp_hit(const wl_comp_t *c, int x, int y)` |
-| `wl_comp_init` | function | `progs/wl/wl_mini.h:271` | `static inline void wl_comp_init(wl_comp_t *c)` |
-| `wl_comp_layout_tile` | function | `progs/wl/wl_mini.h:577` | `static inline int wl_comp_layout_tile(wl_comp_t *c, int fb_w, int fb_h)` |
-| `wl_comp_refresh_active` | function | `progs/wl/wl_mini.h:289` | `static inline void wl_comp_refresh_active(wl_comp_t *c)` |
-| `wl_comp_remove` | function | `progs/wl/wl_mini.h:345` | `static inline int wl_comp_remove(wl_comp_t *c, unsigned int id)` |
-| `wl_comp_set_color` | function | `progs/wl/wl_mini.h:487` | `static inline int wl_comp_set_color(wl_comp_t *c, unsigned int id, int color)` |
-| `wl_comp_set_minimized` | function | `progs/wl/wl_mini.h:460` | `static inline int wl_comp_set_minimized(wl_comp_t *c, unsigned int id,         int minimized)` |
-| `wl_comp_set_rect` | function | `progs/wl/wl_mini.h:550` | `static inline int wl_comp_set_rect(wl_comp_t *c, unsigned int id,         int x, int y, int w, in...` |
-| `wl_comp_t` | struct | `progs/wl/wl_mini.h:264` | `` |
-| `wl_comp_top_visible` | function | `progs/wl/wl_mini.h:441` | `static inline int wl_comp_top_visible(const wl_comp_t *c)` |
-| `wl_dispatch` | function | `progs/wl/wl_mini.h:1245` | `static inline int wl_dispatch(wl_comp_t *c, wl_client_t *cl,         unsigned int id, unsigned in...` |
-| `wl_ev_decode` | function | `progs/wl/wl_mini.h:1008` | `static inline int wl_ev_decode(const unsigned char *src, int len,         wl_ev_t *ev)` |
-| `wl_ev_encode` | function | `progs/wl/wl_mini.h:978` | `static inline int wl_ev_encode(unsigned char *dst, int cap,         const wl_ev_t *ev)` |
-| `wl_ev_map` | function | `progs/wl/wl_mini.h:1051` | `static inline int wl_ev_map(int fx, int fy, int sx, int sy, int sw,         int sh, int rw, int r...` |
-| `wl_ev_t` | struct | `progs/wl/wl_mini.h:968` | `` |
-| `wl_hdr_decode` | function | `progs/wl/wl_mini.h:99` | `static inline int wl_hdr_decode(const unsigned char *src, int len,         wl_hdr_t *out)` |
-| `wl_hdr_encode` | function | `progs/wl/wl_mini.h:71` | `static inline int wl_hdr_encode(unsigned char *dst, int cap,         unsigned int id, unsigned in...` |
-| `wl_hdr_t` | struct | `progs/wl/wl_mini.h:57` | `` |
-| `wl_iface_find` | function | `progs/wl/wl_mini.h:1187` | `static inline int wl_iface_find(const char *name)` |
-| `wl_iface_t` | struct | `progs/wl/wl_mini.h:1179` | `` |
-| `wl_pool_fit` | function | `progs/wl/wl_mini.h:223` | `static inline int wl_pool_fit(int w, int h)` |
-| `wl_pool_id_valid` | function | `progs/wl/wl_mini.h:219` | `static inline int wl_pool_id_valid(unsigned int id)` |
-| `wl_scale_nearest` | function | `progs/wl/wl_mini.h:793` | `static inline int wl_scale_nearest(unsigned char *dst, int dw, int dh,         const unsigned cha...` |
-| `wl_str_decode` | function | `progs/wl/wl_mini.h:188` | `static inline int wl_str_decode(const unsigned char *src, int len, int off,         char *dst, in...` |
-| `wl_str_encode` | function | `progs/wl/wl_mini.h:163` | `static inline int wl_str_encode(unsigned char *dst, int cap, int off,         const char *s)` |
-| `wl_stream_consume` | function | `progs/wl/wl_mini.h:1166` | `static inline int wl_stream_consume(wl_stream_t *s, int n)` |
-| `wl_stream_feed` | function | `progs/wl/wl_mini.h:1135` | `static inline int wl_stream_feed(wl_stream_t *s, const unsigned char *src,         int n)` |
-| `wl_stream_init` | function | `progs/wl/wl_mini.h:1129` | `static inline void wl_stream_init(wl_stream_t *s)` |
-| `wl_stream_next` | function | `progs/wl/wl_mini.h:1150` | `static inline int wl_stream_next(wl_stream_t *s, int *size)` |
-| `wl_stream_t` | struct | `progs/wl/wl_mini.h:1124` | `` |
-| `wl_strlen_bounded` | function | `progs/wl/wl_mini.h:150` | `static inline int wl_strlen_bounded(const char *s)` |
-| `wl_surface_hit_zone` | function | `progs/wl/wl_mini.h:415` | `static inline int wl_surface_hit_zone(const wl_surface_t *s, int x, int y)` |
+| `hash2_seed` | function | `progs/minicraft/minicraft.c:831` | `static unsigned int hash2_seed(int x, int y, unsigned int seed)` |
+| `hurt` | function | `progs/minicraft/minicraft.c:2425` | `static void hurt(int dmg, const char *why)` |
+| `in_water_at` | function | `progs/minicraft/minicraft.c:815` | `static int in_water_at(float x, float y, float z)` |
+| `in_world` | function | `progs/minicraft/minicraft.c:563` | `static int in_world(int x, int y, int z)` |
+| `inv_add` | function | `progs/minicraft/minicraft.c:932` | `static int inv_add(int b, int n)` |
+| `inv_remove` | function | `progs/minicraft/minicraft.c:946` | `static int inv_remove(int b, int n)` |
+| `is_cave` | function | `progs/minicraft/minicraft.c:902` | `static int is_cave(int x, int y, int z, unsigned int seed)` |
+| `is_solid` | function | `progs/minicraft/minicraft.c:812` | `static int is_solid(unsigned char b)` |
+| `is_visible` | function | `progs/minicraft/minicraft.c:820` | `static int is_visible(unsigned char b)` |
+| `kbd_drain` | function | `progs/minicraft/minicraft.c:429` | `static void kbd_drain(void)` |
+| `light_recompute_col` | function | `progs/minicraft/minicraft.c:736` | `static void light_recompute_col(int x, int y)` |
+| `load_apply_player` | function | `progs/minicraft/minicraft.c:3176` | `static void load_apply_player(const SaveHeader *hd)` |
+| `load_chunk_file` | function | `progs/minicraft/minicraft.c:2975` | `static int load_chunk_file(int slot, int cx, int cy)` |
+| `load_reset_runtime` | function | `progs/minicraft/minicraft.c:3076` | `static void load_reset_runtime(void)` |
+| `load_world` | function | `progs/minicraft/minicraft.c:3272` | `static int load_world(void)` |
+| `load_world_legacy` | function | `progs/minicraft/minicraft.c:3138` | `static int load_world_legacy(FILE *f)` |
+| `load_world_v2` | function | `progs/minicraft/minicraft.c:3235` | `static int load_world_v2(FILE *f, SaveHeader *hd)` |
+| `load_world_v3` | function | `progs/minicraft/minicraft.c:3195` | `static int load_world_v3(FILE *f, SaveHeader *hd)` |
+| `main` | function | `progs/minicraft/minicraft.c:4096` | `int main(int argc, char **argv)` |
+| `mc_block_name` | function | `progs/minicraft/minicraft.c:1858` | `static const char *mc_block_name(unsigned char b)` |
+| `mc_crc32` | function | `progs/minicraft/minicraft.c:2920` | `static uint32_t mc_crc32(const void *data, size_t len, uint32_t crc)` |
+| `mc_facing` | function | `progs/minicraft/minicraft.c:1878` | `static char mc_facing(void)` |
+| `mc_glyph` | function | `progs/minicraft/minicraft.c:1818` | `static int mc_glyph(char ch)` |
+| `mc_pixel` | function | `progs/minicraft/minicraft.c:1826` | `static void mc_pixel(int x, int y, unsigned char c)` |
+| `mc_smoothstep` | function | `progs/minicraft/minicraft.c:840` | `static float mc_smoothstep(float t)` |
+| `mc_text` | function | `progs/minicraft/minicraft.c:1832` | `static void mc_text(int x, int y, const char *s, unsigned char fg)` |
+| `mc_text_bg` | function | `progs/minicraft/minicraft.c:1845` | `static void mc_text_bg(int x, int y, const char *s, unsigned char fg, unsigned char bg)` |
+| `mc_toggle_zoom` | function | `progs/minicraft/minicraft.c:317` | `static void mc_toggle_zoom(void)` |
+| `menu_ser_key` | function | `progs/minicraft/minicraft.c:392` | `static long menu_ser_key(long b)` |
+| `mob_pixel` | function | `progs/minicraft/minicraft.c:1946` | `static unsigned char mob_pixel(Pig *m, int id, int px, int py, int x0, int x1, int y0, int y1)` |
+| `mob_spawn_one` | function | `progs/minicraft/minicraft.c:1192` | `static void mob_spawn_one(Pig *m, int id, int hp, long now)` |
+| `move_x` | function | `progs/minicraft/minicraft.c:2380` | `static void move_x(float nx)` |
+| `move_y` | function | `progs/minicraft/minicraft.c:2385` | `static void move_y(float ny)` |
+| `move_z_abs` | function | `progs/minicraft/minicraft.c:2390` | `static MoveResult move_z_abs(float nz)` |
+| `new_world` | function | `progs/minicraft/minicraft.c:1096` | `static void new_world(unsigned int seed)` |
+| `pal_set` | function | `progs/minicraft/minicraft.c:498` | `static void pal_set(int i, int r, int g, int b)` |
+| `pause_menu` | function | `progs/minicraft/minicraft.c:3923` | `static int pause_menu(int *seed_io)` |
+| `pig_collides` | function | `progs/minicraft/minicraft.c:1244` | `static int pig_collides(float x, float y, float z)` |
+| `player_collides` | function | `progs/minicraft/minicraft.c:2356` | `static int player_collides(float x, float y, float z)` |
+| `poll_kbd` | function | `progs/minicraft/minicraft.c:2163` | `static void poll_kbd(void)` |
+| `render_frame` | function | `progs/minicraft/minicraft.c:2039` | `static void render_frame(void)` |
+| `render_mob_array` | function | `progs/minicraft/minicraft.c:1980` | `static void render_mob_array(Pig *arr, int n, float fx, float fy, float fz,     float rx, float r...` |
+| `render_pigs` | function | `progs/minicraft/minicraft.c:2031` | `static void render_pigs(float cyaw, float syaw, float cpit, float spit, float ez)` |
+| `render_terrain` | function | `progs/minicraft/minicraft.c:1911` | `static void render_terrain(RayHit tgt, float cyaw, float syaw, float cpit,                       ...` |
+| `s_getc_raw` | function | `progs/minicraft/minicraft.c:360` | `static long s_getc_raw(void)` |
+| `s_kbd` | function | `progs/minicraft/minicraft.c:343` | `static long s_kbd(void)` |
+| `s_kbd_raw` | function | `progs/minicraft/minicraft.c:348` | `static long s_kbd_raw(long on)` |
+| `s_mouse` | function | `progs/minicraft/minicraft.c:454` | `static long s_mouse(int *m)` |
+| `s_pal` | function | `progs/minicraft/minicraft.c:439` | `static long s_pal(const unsigned char *p)` |
+| `s_pcspk_init` | function | `progs/minicraft/minicraft.c:469` | `static long s_pcspk_init(void)` |
+| `s_present` | function | `progs/minicraft/minicraft.c:444` | `static long s_present(void)` |
+| `s_time_ms` | function | `progs/minicraft/minicraft.c:338` | `static long s_time_ms(void)` |
+| `s_title` | function | `progs/minicraft/minicraft.c:449` | `static long s_title(const char *t)` |
+| `s_vga` | function | `progs/minicraft/minicraft.c:434` | `static long s_vga(long on)` |
+| `s_yield` | function | `progs/minicraft/minicraft.c:464` | `static void s_yield(void)` |
+| `s_zoom` | function | `progs/minicraft/minicraft.c:459` | `static long s_zoom(long on)` |
+| `save_chunk_file` | function | `progs/minicraft/minicraft.c:2943` | `static int save_chunk_file(int slot)` |
+| `save_compute_crc` | function | `progs/minicraft/minicraft.c:2933` | `static uint32_t save_compute_crc(const SaveHeader *hd)` |
+| `save_validate_loaded` | function | `progs/minicraft/minicraft.c:3057` | `static int save_validate_loaded(void)` |
+| `save_world` | function | `progs/minicraft/minicraft.c:331` | `static int save_world(void);` |
+| `sc_hist_push` | function | `progs/minicraft/minicraft.c:2152` | `static void sc_hist_push(unsigned char b)` |
+| `selftest` | function | `progs/minicraft/minicraft.c:3346` | `static int selftest(void)` |
+| `ser_get` | function | `progs/minicraft/minicraft.c:374` | `static long ser_get(void)` |
+| `ser_unget` | function | `progs/minicraft/minicraft.c:387` | `static void ser_unget(unsigned char b)` |
+| `set_b` | function | `progs/minicraft/minicraft.c:775` | `static void set_b(int x, int y, int z, unsigned char b)` |
+| `set_b_raw` | function | `progs/minicraft/minicraft.c:791` | `static void set_b_raw(int x, int y, int z, unsigned char b)` |
+| `shade_block` | function | `progs/minicraft/minicraft.c:1603` | `static unsigned char shade_block(unsigned char b, int face, int bx, int by, int bz,              ...` |
+| `sky_color` | function | `progs/minicraft/minicraft.c:1570` | `static unsigned char sky_color(float dz, float sun_dot, int x, int y, float tsec)` |
+| `sky_light` | function | `progs/minicraft/minicraft.c:802` | `static float sky_light(int x, int y, int z)` |
+| `tick_discover` | function | `progs/minicraft/minicraft.c:2631` | `static void tick_discover(long now)` |
+| `tick_goals` | function | `progs/minicraft/minicraft.c:2620` | `static void tick_goals(void)` |
+| `tick_hunger` | function | `progs/minicraft/minicraft.c:2597` | `static void tick_hunger(long now)` |
+| `tick_interact` | function | `progs/minicraft/minicraft.c:2669` | `static void tick_interact(void)` |
+| `tick_mob` | function | `progs/minicraft/minicraft.c:1387` | `static void tick_mob(Pig *p, int id, float dt, long now)` |
+| `tick_pigs` | function | `progs/minicraft/minicraft.c:1513` | `static void tick_pigs(float dt, long now)` |
+| `tick_player` | function | `progs/minicraft/minicraft.c:2450` | `static void tick_player(float dt)` |
+| `tick_water` | function | `progs/minicraft/minicraft.c:2549` | `static void tick_water(long now)` |
+| `title_menu` | function | `progs/minicraft/minicraft.c:3755` | `static int title_menu(int have_save, int *seed_io)` |
+| `try_autostep` | function | `progs/minicraft/minicraft.c:2414` | `static void try_autostep(float tx, float ty)` |
+| `voro_site` | function | `progs/minicraft/minicraft.c:862` | `static void voro_site(int cx, int cy, unsigned int seed, int cell,     int *sx, int *sy)` |
+| `world_max_recompute` | function | `progs/minicraft/minicraft.c:607` | `static void world_max_recompute(void)` |
+| `DOOM_BACKBUF_ADDR` | function | `progs/minios_abi.h:167` | `* * All three sit in the reserved tail above DOOM_BACKBUF_ADDR (the brk cap), * so a growing heap or mmap region can...` |
+| `MINIOS_ABI_CHECKSUM` | macro | `progs/minios_abi.h:53` | `#define MINIOS_ABI_CHECKSUM` |
+| `MINIOS_ABI_H` | macro | `progs/minios_abi.h:2` | `#define MINIOS_ABI_H` |
+| `MINIOS_ABI_VERSION` | macro | `progs/minios_abi.h:49` | `#define MINIOS_ABI_VERSION` |
+| `MINIOS_ARM64_CALL_BASE` | macro | `progs/minios_abi.h:289` | `#define MINIOS_ARM64_CALL_BASE` |
+| `MINIOS_DEV_MMIO_VBASE` | macro | `progs/minios_abi.h:264` | `#define MINIOS_DEV_MMIO_VBASE` |
+| `MINIOS_DOOM_BACKBUF_ADDR` | macro | `progs/minios_abi.h:174` | `#define MINIOS_DOOM_BACKBUF_ADDR` |
+| `MINIOS_DOOM_H` | macro | `progs/minios_abi.h:176` | `#define MINIOS_DOOM_H` |
+| `MINIOS_DOOM_W` | macro | `progs/minios_abi.h:175` | `#define MINIOS_DOOM_W` |
+| `MINIOS_EABI_MISMATCH` | macro | `progs/minios_abi.h:530` | `#define MINIOS_EABI_MISMATCH` |
+| `MINIOS_ENTRY` | macro | `progs/minios_abi.h:116` | `#define MINIOS_ENTRY(fn)` |
+| `MINIOS_FB_ADDR` | macro | `progs/minios_abi.h:177` | `#define MINIOS_FB_ADDR` |
+| `MINIOS_FB_HEIGHT_MAX` | macro | `progs/minios_abi.h:270` | `#define MINIOS_FB_HEIGHT_MAX` |
+| `MINIOS_FB_WIDTH_MAX` | macro | `progs/minios_abi.h:269` | `#define MINIOS_FB_WIDTH_MAX` |
+| `MINIOS_GFX_BUF_GAME` | macro | `progs/minios_abi.h:481` | `#define MINIOS_GFX_BUF_GAME` |
+| `MINIOS_GFX_BUF_NK` | macro | `progs/minios_abi.h:482` | `#define MINIOS_GFX_BUF_NK` |
+| `MINIOS_GFX_BUF_NK_RGB` | macro | `progs/minios_abi.h:483` | `#define MINIOS_GFX_BUF_NK_RGB` |
+| `MINIOS_GFX_BUF_XRGB` | macro | `progs/minios_abi.h:493` | `#define MINIOS_GFX_BUF_XRGB` |
+| `MINIOS_GFX_VIEW_H` | macro | `progs/minios_abi.h:498` | `#define MINIOS_GFX_VIEW_H` |
+| `MINIOS_GFX_VIEW_W` | macro | `progs/minios_abi.h:497` | `#define MINIOS_GFX_VIEW_W` |
+| `MINIOS_GFX_VIEW_WORDS` | macro | `progs/minios_abi.h:494` | `#define MINIOS_GFX_VIEW_WORDS` |
+| `MINIOS_GFX_VIEW_X` | macro | `progs/minios_abi.h:495` | `#define MINIOS_GFX_VIEW_X` |
+| `MINIOS_GFX_VIEW_Y` | macro | `progs/minios_abi.h:496` | `#define MINIOS_GFX_VIEW_Y` |
+| `MINIOS_GFX_XRGB_ADDR` | macro | `progs/minios_abi.h:215` | `#define MINIOS_GFX_XRGB_ADDR` |
+| `MINIOS_GFX_XRGB_BPP` | macro | `progs/minios_abi.h:217` | `#define MINIOS_GFX_XRGB_BPP` |
+| `MINIOS_GFX_XRGB_MAX_BYTES` | macro | `progs/minios_abi.h:216` | `#define MINIOS_GFX_XRGB_MAX_BYTES` |
+| `MINIOS_GFX_ZOOM_2X` | macro | `progs/minios_abi.h:509` | `#define MINIOS_GFX_ZOOM_2X` |
+| `MINIOS_GFX_ZOOM_FULLSCREEN` | macro | `progs/minios_abi.h:510` | `#define MINIOS_GFX_ZOOM_FULLSCREEN` |
+| `MINIOS_GFX_ZOOM_NATIVE` | macro | `progs/minios_abi.h:508` | `#define MINIOS_GFX_ZOOM_NATIVE` |
+| `MINIOS_GFX_ZOOM_WINDOWED` | macro | `progs/minios_abi.h:511` | `#define MINIOS_GFX_ZOOM_WINDOWED` |
+| `MINIOS_HEAP_BASE` | macro | `progs/minios_abi.h:222` | `#define MINIOS_HEAP_BASE` |
+| `MINIOS_HEAP_SIZE` | macro | `progs/minios_abi.h:228` | `#define MINIOS_HEAP_SIZE` |
+| `MINIOS_LDSO_BASE` | macro | `progs/minios_abi.h:195` | `#define MINIOS_LDSO_BASE` |
+| `MINIOS_LDSO_END` | macro | `progs/minios_abi.h:197` | `#define MINIOS_LDSO_END` |
+| `MINIOS_LDSO_SIZE` | macro | `progs/minios_abi.h:196` | `#define MINIOS_LDSO_SIZE` |
+| `MINIOS_NK_BACKBUF_ADDR` | macro | `progs/minios_abi.h:178` | `#define MINIOS_NK_BACKBUF_ADDR` |
+| `MINIOS_NK_H` | macro | `progs/minios_abi.h:180` | `#define MINIOS_NK_H` |
+| `MINIOS_NK_RGB_ADDR` | macro | `progs/minios_abi.h:205` | `#define MINIOS_NK_RGB_ADDR` |
+| `MINIOS_NK_RGB_BYTES` | macro | `progs/minios_abi.h:206` | `#define MINIOS_NK_RGB_BYTES` |
+| `MINIOS_NK_W` | macro | `progs/minios_abi.h:179` | `#define MINIOS_NK_W` |
+| `MINIOS_NOTE_NAME` | macro | `progs/minios_abi.h:543` | `#define MINIOS_NOTE_NAME` |
+| `MINIOS_NOTE_PROCESS` | macro | `progs/minios_abi.h:544` | `#define MINIOS_NOTE_PROCESS` |
+| `MINIOS_NOTE_SIGN` | macro | `progs/minios_abi.h:545` | `#define MINIOS_NOTE_SIGN` |
+| `MINIOS_PCI_MMIO_SIZE` | macro | `progs/minios_abi.h:252` | `#define MINIOS_PCI_MMIO_SIZE` |
+| `MINIOS_PCM2_FRAG` | macro | `progs/minios_abi.h:470` | `#define MINIOS_PCM2_FRAG` |
+| `MINIOS_PCM2_NONBLOCK` | macro | `progs/minios_abi.h:465` | `#define MINIOS_PCM2_NONBLOCK` |
+| `MINIOS_PCM2_RATE` | macro | `progs/minios_abi.h:469` | `#define MINIOS_PCM2_RATE` |
+| `MINIOS_SETTING_ROW` | macro | `progs/minios_abi.h:456` | `#define MINIOS_SETTING_ROW` |
+| `MINIOS_SETTING_SET` | macro | `progs/minios_abi.h:457` | `#define MINIOS_SETTING_SET` |
+| `MINIOS_SYS_ACCESS` | macro | `progs/minios_abi.h:307` | `#define MINIOS_SYS_ACCESS` |
+| `MINIOS_SYS_ARCH_PRCTL` | macro | `progs/minios_abi.h:334` | `#define MINIOS_SYS_ARCH_PRCTL` |
+| `MINIOS_SYS_BRK` | macro | `progs/minios_abi.h:302` | `#define MINIOS_SYS_BRK` |
+| `MINIOS_SYS_CLIP_GET` | macro | `progs/minios_abi.h:431` | `#define MINIOS_SYS_CLIP_GET` |
+| `MINIOS_SYS_CLIP_SET` | macro | `progs/minios_abi.h:430` | `#define MINIOS_SYS_CLIP_SET` |
+| `MINIOS_SYS_CLOCK_GETTIME` | macro | `progs/minios_abi.h:352` | `#define MINIOS_SYS_CLOCK_GETTIME` |
+| `MINIOS_SYS_CLONE` | macro | `progs/minios_abi.h:472` | `#define MINIOS_SYS_CLONE` |
+| `MINIOS_SYS_CLOSE` | macro | `progs/minios_abi.h:295` | `#define MINIOS_SYS_CLOSE` |
+| `MINIOS_SYS_CONNECT` | macro | `progs/minios_abi.h:311` | `#define MINIOS_SYS_CONNECT` |
+| `MINIOS_SYS_DIR_LIST` | macro | `progs/minios_abi.h:406` | `#define MINIOS_SYS_DIR_LIST` |
+| `MINIOS_SYS_DNS` | macro | `progs/minios_abi.h:356` | `#define MINIOS_SYS_DNS` |
+| `MINIOS_SYS_DOOM_FRAME` | macro | `progs/minios_abi.h:374` | `#define MINIOS_SYS_DOOM_FRAME` |
+| `MINIOS_SYS_EXECVE` | macro | `progs/minios_abi.h:317` | `#define MINIOS_SYS_EXECVE` |
+| `MINIOS_SYS_EXIT` | macro | `progs/minios_abi.h:318` | `#define MINIOS_SYS_EXIT` |
+| `MINIOS_SYS_EXIT_GROUP` | macro | `progs/minios_abi.h:350` | `#define MINIOS_SYS_EXIT_GROUP` |
+| `MINIOS_SYS_FB_INFO` | macro | `progs/minios_abi.h:376` | `#define MINIOS_SYS_FB_INFO` |
+| `MINIOS_SYS_FDATASYNC` | macro | `progs/minios_abi.h:331` | `#define MINIOS_SYS_FDATASYNC` |
+| `MINIOS_SYS_FLOCK` | macro | `progs/minios_abi.h:329` | `#define MINIOS_SYS_FLOCK` |
+| `MINIOS_SYS_FORK` | macro | `progs/minios_abi.h:315` | `#define MINIOS_SYS_FORK` |
+| `MINIOS_SYS_FRAMEBUFFER_COMMIT` | macro | `progs/minios_abi.h:499` | `#define MINIOS_SYS_FRAMEBUFFER_COMMIT` |
+| `MINIOS_SYS_FSTAT` | macro | `progs/minios_abi.h:296` | `#define MINIOS_SYS_FSTAT` |
+| `MINIOS_SYS_FSYNC` | macro | `progs/minios_abi.h:330` | `#define MINIOS_SYS_FSYNC` |
+| `MINIOS_SYS_FUTEX_WAIT` | macro | `progs/minios_abi.h:398` | `#define MINIOS_SYS_FUTEX_WAIT` |
+| `MINIOS_SYS_FUTEX_WAKE` | macro | `progs/minios_abi.h:399` | `#define MINIOS_SYS_FUTEX_WAKE` |
+| `MINIOS_SYS_GETCWD` | macro | `progs/minios_abi.h:332` | `#define MINIOS_SYS_GETCWD` |
+| `MINIOS_SYS_GETC_RAW` | macro | `progs/minios_abi.h:401` | `#define MINIOS_SYS_GETC_RAW` |
+| `MINIOS_SYS_GETPID` | macro | `progs/minios_abi.h:309` | `#define MINIOS_SYS_GETPID` |
+| `MINIOS_SYS_GETRANDOM` | macro | `progs/minios_abi.h:348` | `#define MINIOS_SYS_GETRANDOM` |
+| `MINIOS_SYS_GETTID` | macro | `progs/minios_abi.h:325` | `#define MINIOS_SYS_GETTID` |
+| `MINIOS_SYS_GETTIMEOFDAY` | macro | `progs/minios_abi.h:333` | `#define MINIOS_SYS_GETTIMEOFDAY` |
+| `MINIOS_SYS_GFX_PRESENT` | macro | `progs/minios_abi.h:402` | `#define MINIOS_SYS_GFX_PRESENT` |
+| `MINIOS_SYS_GFX_SET_TITLE` | macro | `progs/minios_abi.h:389` | `#define MINIOS_SYS_GFX_SET_TITLE` |
+| `MINIOS_SYS_GFX_ZOOM` | macro | `progs/minios_abi.h:407` | `#define MINIOS_SYS_GFX_ZOOM` |
+| `MINIOS_SYS_IOCTL` | macro | `progs/minios_abi.h:305` | `#define MINIOS_SYS_IOCTL` |
+| `MINIOS_SYS_KBD` | macro | `progs/minios_abi.h:368` | `#define MINIOS_SYS_KBD` |
+| `MINIOS_SYS_KBD_RAW` | macro | `progs/minios_abi.h:370` | `#define MINIOS_SYS_KBD_RAW` |
+| `MINIOS_SYS_KILL` | macro | `progs/minios_abi.h:320` | `#define MINIOS_SYS_KILL` |
+| `MINIOS_SYS_LOGIN` | macro | `progs/minios_abi.h:464` | `#define MINIOS_SYS_LOGIN` |
+| `MINIOS_SYS_LSEEK` | macro | `progs/minios_abi.h:298` | `#define MINIOS_SYS_LSEEK` |
+| `MINIOS_SYS_LZ4_COMPRESS` | macro | `progs/minios_abi.h:379` | `#define MINIOS_SYS_LZ4_COMPRESS` |
+| `MINIOS_SYS_LZ4_DECOMPRESS` | macro | `progs/minios_abi.h:384` | `#define MINIOS_SYS_LZ4_DECOMPRESS` |
+| `MINIOS_SYS_MINFO` | macro | `progs/minios_abi.h:448` | `#define MINIOS_SYS_MINFO` |
+| `MINIOS_SYS_MMAP` | macro | `progs/minios_abi.h:299` | `#define MINIOS_SYS_MMAP` |
+| `MINIOS_SYS_MOUSE` | macro | `progs/minios_abi.h:385` | `#define MINIOS_SYS_MOUSE` |
+| `MINIOS_SYS_MPROTECT` | macro | `progs/minios_abi.h:300` | `#define MINIOS_SYS_MPROTECT` |
+| `MINIOS_SYS_MUNMAP` | macro | `progs/minios_abi.h:301` | `#define MINIOS_SYS_MUNMAP` |
+| `MINIOS_SYS_NEWFSTATAT` | macro | `progs/minios_abi.h:336` | `#define MINIOS_SYS_NEWFSTATAT` |
+| `MINIOS_SYS_NICE` | macro | `progs/minios_abi.h:404` | `#define MINIOS_SYS_NICE` |
+| `MINIOS_SYS_NK_FRAME` | macro | `progs/minios_abi.h:386` | `#define MINIOS_SYS_NK_FRAME` |
+| `MINIOS_SYS_OPEN` | macro | `progs/minios_abi.h:294` | `#define MINIOS_SYS_OPEN` |
+| `MINIOS_SYS_OPENAT` | macro | `progs/minios_abi.h:335` | `#define MINIOS_SYS_OPENAT` |
+| `MINIOS_SYS_PALETTE` | macro | `progs/minios_abi.h:369` | `#define MINIOS_SYS_PALETTE` |
+| `MINIOS_SYS_PCM2_CLOSE` | macro | `progs/minios_abi.h:422` | `#define MINIOS_SYS_PCM2_CLOSE` |
+| `MINIOS_SYS_PCM2_OPEN` | macro | `progs/minios_abi.h:420` | `#define MINIOS_SYS_PCM2_OPEN` |
+| `MINIOS_SYS_PCM2_WRITE` | macro | `progs/minios_abi.h:421` | `#define MINIOS_SYS_PCM2_WRITE` |
+| `MINIOS_SYS_PCSPK_INIT` | macro | `progs/minios_abi.h:372` | `#define MINIOS_SYS_PCSPK_INIT` |
+| `MINIOS_SYS_PCSPK_TONE` | macro | `progs/minios_abi.h:373` | `#define MINIOS_SYS_PCSPK_TONE` |
+| `MINIOS_SYS_PCSPK_VOL` | macro | `progs/minios_abi.h:377` | `#define MINIOS_SYS_PCSPK_VOL` |
+| `MINIOS_SYS_POLL` | macro | `progs/minios_abi.h:297` | `#define MINIOS_SYS_POLL` |
+| `MINIOS_SYS_PRLIMIT64` | macro | `progs/minios_abi.h:347` | `#define MINIOS_SYS_PRLIMIT64` |
+| `MINIOS_SYS_READ` | macro | `progs/minios_abi.h:292` | `#define MINIOS_SYS_READ` |
+| `MINIOS_SYS_READLINK` | macro | `progs/minios_abi.h:324` | `#define MINIOS_SYS_READLINK` |
+| `MINIOS_SYS_RECVFROM` | macro | `progs/minios_abi.h:313` | `#define MINIOS_SYS_RECVFROM` |
+| `MINIOS_SYS_RENAME` | macro | `progs/minios_abi.h:323` | `#define MINIOS_SYS_RENAME` |
+| `MINIOS_SYS_RLIMIT` | macro | `progs/minios_abi.h:405` | `#define MINIOS_SYS_RLIMIT` |
+| `MINIOS_SYS_RSEQ` | macro | `progs/minios_abi.h:349` | `#define MINIOS_SYS_RSEQ` |
+| `MINIOS_SYS_RTC` | macro | `progs/minios_abi.h:375` | `#define MINIOS_SYS_RTC` |
+| `MINIOS_SYS_RT_SIGACTION` | macro | `progs/minios_abi.h:303` | `#define MINIOS_SYS_RT_SIGACTION` |
+| `MINIOS_SYS_RT_SIGPROCMASK` | macro | `progs/minios_abi.h:304` | `#define MINIOS_SYS_RT_SIGPROCMASK` |
+| `MINIOS_SYS_SB16_OPEN` | macro | `progs/minios_abi.h:387` | `#define MINIOS_SYS_SB16_OPEN` |
+| `MINIOS_SYS_SB16_PUMP` | macro | `progs/minios_abi.h:390` | `#define MINIOS_SYS_SB16_PUMP` |
+| `MINIOS_SYS_SB16_STREAM_CLOSE` | macro | `progs/minios_abi.h:394` | `#define MINIOS_SYS_SB16_STREAM_CLOSE` |
+| `MINIOS_SYS_SB16_STREAM_OPEN` | macro | `progs/minios_abi.h:393` | `#define MINIOS_SYS_SB16_STREAM_OPEN` |
+| `MINIOS_SYS_SB16_STREAM_SUBMIT` | macro | `progs/minios_abi.h:395` | `#define MINIOS_SYS_SB16_STREAM_SUBMIT` |
+| `MINIOS_SYS_SB16_STREAM_VOLUME` | macro | `progs/minios_abi.h:396` | `#define MINIOS_SYS_SB16_STREAM_VOLUME` |
+| `MINIOS_SYS_SB16_SUBMIT` | macro | `progs/minios_abi.h:388` | `#define MINIOS_SYS_SB16_SUBMIT` |
+| `MINIOS_SYS_SCHED_YIELD` | macro | `progs/minios_abi.h:308` | `#define MINIOS_SYS_SCHED_YIELD` |
+| `MINIOS_SYS_SECCOMP` | macro | `progs/minios_abi.h:403` | `#define MINIOS_SYS_SECCOMP` |
+| `MINIOS_SYS_SENDTO` | macro | `progs/minios_abi.h:312` | `#define MINIOS_SYS_SENDTO` |
+| `MINIOS_SYS_SETTING` | function | `progs/minios_abi.h:48` | `* v16: MINIOS_SYS_SETTING (340), the system settings call. */ #define MINIOS_ABI_VERSION 16  /* C...` |
+| `MINIOS_SYS_SETTING` | macro | `progs/minios_abi.h:455` | `#define MINIOS_SYS_SETTING` |
+| `MINIOS_SYS_SET_ROBUST_LIST` | macro | `progs/minios_abi.h:343` | `#define MINIOS_SYS_SET_ROBUST_LIST` |
+| `MINIOS_SYS_SET_TID_ADDRESS` | macro | `progs/minios_abi.h:351` | `#define MINIOS_SYS_SET_TID_ADDRESS` |
+| `MINIOS_SYS_SHUTDOWN` | macro | `progs/minios_abi.h:314` | `#define MINIOS_SYS_SHUTDOWN` |
+| `MINIOS_SYS_SOCKET` | macro | `progs/minios_abi.h:310` | `#define MINIOS_SYS_SOCKET` |
+| `MINIOS_SYS_SPAWN` | macro | `progs/minios_abi.h:378` | `#define MINIOS_SYS_SPAWN` |
+| `MINIOS_SYS_STATX` | macro | `progs/minios_abi.h:339` | `#define MINIOS_SYS_STATX` |
+| `MINIOS_SYS_SUBMIT_BATCH` | macro | `progs/minios_abi.h:400` | `#define MINIOS_SYS_SUBMIT_BATCH` |
+| `MINIOS_SYS_TGKILL` | macro | `progs/minios_abi.h:353` | `#define MINIOS_SYS_TGKILL` |
+| `MINIOS_SYS_THREAD_SPAWN` | macro | `progs/minios_abi.h:397` | `#define MINIOS_SYS_THREAD_SPAWN` |
+| `MINIOS_SYS_TIME` | macro | `progs/minios_abi.h:367` | `#define MINIOS_SYS_TIME` |
+| `MINIOS_SYS_TLS_HANDSHAKE` | macro | `progs/minios_abi.h:362` | `#define MINIOS_SYS_TLS_HANDSHAKE` |
+| `MINIOS_SYS_TLS_RECV` | macro | `progs/minios_abi.h:364` | `#define MINIOS_SYS_TLS_RECV` |
+| `MINIOS_SYS_TLS_SEND` | macro | `progs/minios_abi.h:363` | `#define MINIOS_SYS_TLS_SEND` |
+| `MINIOS_SYS_UNAME` | macro | `progs/minios_abi.h:321` | `#define MINIOS_SYS_UNAME` |
+| `MINIOS_SYS_UNLINK` | macro | `progs/minios_abi.h:322` | `#define MINIOS_SYS_UNLINK` |
+| `MINIOS_SYS_VFORK` | macro | `progs/minios_abi.h:316` | `#define MINIOS_SYS_VFORK` |
+| `MINIOS_SYS_VGA_MODE` | macro | `progs/minios_abi.h:371` | `#define MINIOS_SYS_VGA_MODE` |
+| `MINIOS_SYS_WAIT4` | macro | `progs/minios_abi.h:319` | `#define MINIOS_SYS_WAIT4` |
+| `MINIOS_SYS_WINDOW_PRESENT` | macro | `progs/minios_abi.h:500` | `#define MINIOS_SYS_WINDOW_PRESENT` |
+| `MINIOS_SYS_WINDOW_TITLE` | macro | `progs/minios_abi.h:501` | `#define MINIOS_SYS_WINDOW_TITLE` |
+| `MINIOS_SYS_WL_ATTACH` | macro | `progs/minios_abi.h:412` | `#define MINIOS_SYS_WL_ATTACH` |
+| `MINIOS_SYS_WL_COMMIT` | macro | `progs/minios_abi.h:413` | `#define MINIOS_SYS_WL_COMMIT` |
+| `MINIOS_SYS_WL_INPUT` | macro | `progs/minios_abi.h:414` | `#define MINIOS_SYS_WL_INPUT` |
+| `MINIOS_SYS_WRITE` | macro | `progs/minios_abi.h:293` | `#define MINIOS_SYS_WRITE` |
+| `MINIOS_SYS_WRITEV` | macro | `progs/minios_abi.h:306` | `#define MINIOS_SYS_WRITEV` |
+| `MINIOS_USER_BRK_END` | macro | `progs/minios_abi.h:157` | `#define MINIOS_USER_BRK_END` |
+| `MINIOS_USER_LOAD_BASE` | macro | `progs/minios_abi.h:152` | `#define MINIOS_USER_LOAD_BASE` |
+| `MINIOS_USER_LOAD_END` | macro | `progs/minios_abi.h:153` | `#define MINIOS_USER_LOAD_END` |
+| `MINIOS_USER_STACK_BASE` | macro | `progs/minios_abi.h:156` | `#define MINIOS_USER_STACK_BASE` |
+| `MINIOS_USER_STACK_SIZE` | macro | `progs/minios_abi.h:154` | `#define MINIOS_USER_STACK_SIZE` |
+| `MINIOS_USER_STACK_TOP` | macro | `progs/minios_abi.h:155` | `#define MINIOS_USER_STACK_TOP` |
+| `SYS_FB_INFO` | macro | `progs/minios_abi.h:519` | `#define SYS_FB_INFO` |
+| `SYS_PALETTE` | macro | `progs/minios_abi.h:515` | `#define SYS_PALETTE` |
+| `SYS_PCSPK_INIT` | macro | `progs/minios_abi.h:516` | `#define SYS_PCSPK_INIT` |
+| `SYS_PCSPK_TONE` | macro | `progs/minios_abi.h:517` | `#define SYS_PCSPK_TONE` |
+| `SYS_PCSPK_VOL` | macro | `progs/minios_abi.h:520` | `#define SYS_PCSPK_VOL` |
+| `SYS_RTC` | macro | `progs/minios_abi.h:518` | `#define SYS_RTC` |
+| `SYS_SPAWN` | macro | `progs/minios_abi.h:521` | `#define SYS_SPAWN` |
+| `SYS_TIME` | macro | `progs/minios_abi.h:522` | `#define SYS_TIME` |
+| `SYS_TIME_MS` | macro | `progs/minios_abi.h:514` | `#define SYS_TIME_MS` |
+| `SYS_WRITE` | macro | `progs/minios_abi.h:523` | `#define SYS_WRITE` |
+| `ioprio` | function | `progs/minios_abi.h:444` | `* MiniOS runs traps ioprio (no ionice port, glibc never calls it * implicitly), and a trapped call fails closed on...` |
+| `range` | function | `progs/minios_abi.h:383` | `* number inside the MiniOS window and outside the pcm2 range (246-248). */ #define MINIOS_SYS_LZ4_DECOMPRESS 255...` |
+| `time` | function | `progs/minios_abi.h:461` | `* pending request or active session at a time (-EBUSY);` |
+| `MINIOS_CALL_H` | macro | `progs/minios_call.h:10` | `#define MINIOS_CALL_H` |
+| `minios_call0` | macro | `progs/minios_call.h:36` | `#define minios_call0(nr)` |
+| `minios_call1` | macro | `progs/minios_call.h:37` | `#define minios_call1(nr, a)` |
+| `minios_call2` | macro | `progs/minios_call.h:38` | `#define minios_call2(nr, a, b)` |
+| `minios_call3` | macro | `progs/minios_call.h:39` | `#define minios_call3(nr, a, b, c)` |
+| `minios_call4` | macro | `progs/minios_call.h:40` | `#define minios_call4(nr, a, b, c, d)` |
+| `minios_call5` | function | `progs/minios_call.h:15` | `static inline long minios_call5(long nr, long a, long b, long c, long d, long e)` |
+| `minios_call5` | function | `progs/minios_call.h:23` | `static inline long minios_call5(long nr, long a, long b, long c, long d, long e)` |
+| `MINIOS_PNG_H` | macro | `progs/minios_png.h:22` | `#define MINIOS_PNG_H` |
+| `MPNG_BIG_DIM` | macro | `progs/minios_png.h:33` | `#define MPNG_BIG_DIM` |
+| `MPNG_ERR_BOUND` | macro | `progs/minios_png.h:40` | `#define MPNG_ERR_BOUND` |
+| `MPNG_ERR_EMPTY` | macro | `progs/minios_png.h:41` | `#define MPNG_ERR_EMPTY` |
+| `MPNG_ERR_OK` | macro | `progs/minios_png.h:39` | `#define MPNG_ERR_OK` |
+| `MPNG_FILE_MAX` | macro | `progs/minios_png.h:28` | `#define MPNG_FILE_MAX` |
+| `MPNG_LEFT_N` | macro | `progs/minios_png.h:38` | `#define MPNG_LEFT_N` |
+| `MPNG_MAX_DIM` | macro | `progs/minios_png.h:29` | `#define MPNG_MAX_DIM` |
+| `MPNG_PAL_BYTES` | macro | `progs/minios_png.h:35` | `#define MPNG_PAL_BYTES` |
+| `MPNG_PAL_N` | macro | `progs/minios_png.h:34` | `#define MPNG_PAL_N` |
+| `MPNG_PATH_MAX` | macro | `progs/minios_png.h:36` | `#define MPNG_PATH_MAX` |
+| `MPNG_RIGHT_PATH` | macro | `progs/minios_png.h:37` | `#define MPNG_RIGHT_PATH` |
+| `bound` | function | `progs/minios_png.h:140` | `* its 512 source bound (pinned by the host suite), so icon and policy  * art never grow through t...` |
+| `mpng_332_idx` | function | `progs/minios_png.h:58` | `static int mpng_332_idx(unsigned r, unsigned g, unsigned b)` |
+| `mpng_blit_idx` | function | `progs/minios_png.h:196` | `static int mpng_blit_idx(unsigned char *fb, int fw, int fh,                          const unsign...` |
+| `mpng_center` | function | `progs/minios_png.h:84` | `static int mpng_center(int outer, int inner)` |
+| `mpng_fit_scale` | function | `progs/minios_png.h:93` | `static int mpng_fit_scale(int sw, int sh, int boxw, int boxh)` |
+| `mpng_load_file` | function | `progs/minios_png.h:222` | `static int mpng_load_file(const char *path, unsigned char **out, long *out_n,                    ...` |
+| `mpng_nearest` | function | `progs/minios_png.h:63` | `static int mpng_nearest(const unsigned char *pal, long pal_n, unsigned r,                        ...` |
+| `mpng_rgb_to_332_scaled` | function | `progs/minios_png.h:172` | `static int mpng_rgb_to_332_scaled(const unsigned char *rgb, int sw, int sh,                      ...` |
+| `mpng_rgb_to_idx_scaled` | function | `progs/minios_png.h:108` | `static int mpng_rgb_to_idx_scaled(const unsigned char *rgb, int sw, int sh,                      ...` |
+| `NK_PALETTE_H` | macro | `progs/nk_palette.h:12` | `#define NK_PALETTE_H` |
+| `NK_PAL_ACCENTS` | macro | `progs/nk_palette.h:18` | `#define NK_PAL_ACCENTS` |
+| `NK_PAL_BYTES` | macro | `progs/nk_palette.h:14` | `#define NK_PAL_BYTES` |
+| `NK_PAL_CUBE` | macro | `progs/nk_palette.h:16` | `#define NK_PAL_CUBE` |
+| `NK_PAL_DESK` | macro | `progs/nk_palette.h:15` | `#define NK_PAL_DESK` |
+| `NK_PAL_ERR_BOUND` | macro | `progs/nk_palette.h:20` | `#define NK_PAL_ERR_BOUND` |
+| `NK_PAL_ERR_OK` | macro | `progs/nk_palette.h:19` | `#define NK_PAL_ERR_OK` |
+| `NK_PAL_GRAYS` | macro | `progs/nk_palette.h:17` | `#define NK_PAL_GRAYS` |
+| `nk_palette_build` | function | `progs/nk_palette.h:22` | `static int nk_palette_build(unsigned char *pal, long cap)` |
+| `CVM_FUNC_ENTRY_SIZE` | macro | `progs/nuklear/cvm_emit.c:35` | `#define CVM_FUNC_ENTRY_SIZE` |
+| `CVM_GLOBAL_ENTRY_SIZE` | macro | `progs/nuklear/cvm_emit.c:36` | `#define CVM_GLOBAL_ENTRY_SIZE` |
+| `CVM_MAGIC_0` | macro | `progs/nuklear/cvm_emit.c:29` | `#define CVM_MAGIC_0` |
+| `CVM_MAGIC_1` | macro | `progs/nuklear/cvm_emit.c:30` | `#define CVM_MAGIC_1` |
+| `CVM_MAGIC_2` | macro | `progs/nuklear/cvm_emit.c:31` | `#define CVM_MAGIC_2` |
+| `CVM_MAGIC_3` | macro | `progs/nuklear/cvm_emit.c:32` | `#define CVM_MAGIC_3` |
+| `CVM_MAX_NODES` | macro | `progs/nuklear/cvm_emit.c:71` | `#define CVM_MAX_NODES` |
+| `CVM_MODULE_HEADER_SIZE` | macro | `progs/nuklear/cvm_emit.c:34` | `#define CVM_MODULE_HEADER_SIZE` |
+| `CVM_NATIVE_ENTRY_SIZE` | macro | `progs/nuklear/cvm_emit.c:37` | `#define CVM_NATIVE_ENTRY_SIZE` |
+| `CVM_VERSION_MAJOR` | macro | `progs/nuklear/cvm_emit.c:33` | `#define CVM_VERSION_MAJOR` |
+| `OP_ADD` | macro | `progs/nuklear/cvm_emit.c:46` | `#define OP_ADD` |
+| `OP_AND` | macro | `progs/nuklear/cvm_emit.c:52` | `#define OP_AND` |
+| `OP_CALL_NATIVE` | macro | `progs/nuklear/cvm_emit.c:67` | `#define OP_CALL_NATIVE` |
+| `OP_CMP_EQ` | macro | `progs/nuklear/cvm_emit.c:58` | `#define OP_CMP_EQ` |
+| `OP_CMP_GE` | macro | `progs/nuklear/cvm_emit.c:63` | `#define OP_CMP_GE` |
+| `OP_CMP_GT` | macro | `progs/nuklear/cvm_emit.c:62` | `#define OP_CMP_GT` |
+| `OP_CMP_LE` | macro | `progs/nuklear/cvm_emit.c:61` | `#define OP_CMP_LE` |
+| `OP_CMP_LT` | macro | `progs/nuklear/cvm_emit.c:60` | `#define OP_CMP_LT` |
+| `OP_CMP_NE` | macro | `progs/nuklear/cvm_emit.c:59` | `#define OP_CMP_NE` |
+| `OP_DIV` | macro | `progs/nuklear/cvm_emit.c:49` | `#define OP_DIV` |
+| `OP_HALT` | macro | `progs/nuklear/cvm_emit.c:69` | `#define OP_HALT` |
+| `OP_JMP` | macro | `progs/nuklear/cvm_emit.c:65` | `#define OP_JMP` |
+| `OP_JZ` | macro | `progs/nuklear/cvm_emit.c:66` | `#define OP_JZ` |
+| `OP_LEA_DATA` | macro | `progs/nuklear/cvm_emit.c:68` | `#define OP_LEA_DATA` |
+| `OP_LNOT` | macro | `progs/nuklear/cvm_emit.c:64` | `#define OP_LNOT` |
+| `OP_MOD` | macro | `progs/nuklear/cvm_emit.c:50` | `#define OP_MOD` |
+| `OP_MUL` | macro | `progs/nuklear/cvm_emit.c:48` | `#define OP_MUL` |
+| `OP_NEG` | macro | `progs/nuklear/cvm_emit.c:51` | `#define OP_NEG` |
+| `OP_NOT` | macro | `progs/nuklear/cvm_emit.c:55` | `#define OP_NOT` |
+| `OP_OR` | macro | `progs/nuklear/cvm_emit.c:53` | `#define OP_OR` |
+| `OP_PUSH_IMM32` | macro | `progs/nuklear/cvm_emit.c:41` | `#define OP_PUSH_IMM32` |
+| `OP_PUSH_IMM64` | macro | `progs/nuklear/cvm_emit.c:40` | `#define OP_PUSH_IMM64` |
+| `OP_PUSH_IMM8` | macro | `progs/nuklear/cvm_emit.c:42` | `#define OP_PUSH_IMM8` |
+| `OP_PUSH_LOCAL` | macro | `progs/nuklear/cvm_emit.c:44` | `#define OP_PUSH_LOCAL` |
+| `OP_PUSH_ZERO` | macro | `progs/nuklear/cvm_emit.c:43` | `#define OP_PUSH_ZERO` |
+| `OP_SHL` | macro | `progs/nuklear/cvm_emit.c:56` | `#define OP_SHL` |
+| `OP_SHR` | macro | `progs/nuklear/cvm_emit.c:57` | `#define OP_SHR` |
+| `OP_STORE_LOCAL` | macro | `progs/nuklear/cvm_emit.c:45` | `#define OP_STORE_LOCAL` |
+| `OP_SUB` | macro | `progs/nuklear/cvm_emit.c:47` | `#define OP_SUB` |
+| `OP_XOR` | macro | `progs/nuklear/cvm_emit.c:54` | `#define OP_XOR` |
+| `cb_i64` | function | `progs/nuklear/cvm_emit.c:97` | `static int cb_i64(struct codebuf *cb, long long v)` |
+| `cb_imm` | function | `progs/nuklear/cvm_emit.c:111` | `static int cb_imm(struct codebuf *cb, long long v)` |
+| `cb_patch_u32` | function | `progs/nuklear/cvm_emit.c:103` | `static void cb_patch_u32(struct codebuf *cb, size_t pos, unsigned long v)` |
+| `cb_push` | function | `progs/nuklear/cvm_emit.c:79` | `static int cb_push(struct codebuf *cb, unsigned char c)` |
+| `cb_u32` | function | `progs/nuklear/cvm_emit.c:91` | `static int cb_u32(struct codebuf *cb, unsigned long v)` |
+| `code` | function | `progs/nuklear/cvm_emit.c:8` | `* exit code (OP_HALT leaves the operand-stack top as the exit status, which  * the shell reports ...` |
+| `codebuf` | struct | `progs/nuklear/cvm_emit.c:73` | `` |
+| `cvm_compile` | function | `progs/nuklear/cvm_emit.c:236` | `int cvm_compile(const struct cvm_node *nodes, int n,                 unsigned char **out, size_t ...` |
+| `emit_jmp` | function | `progs/nuklear/cvm_emit.c:230` | `static int emit_jmp(struct codebuf *code, size_t *rel_pos)` |
+| `emit_jz` | function | `progs/nuklear/cvm_emit.c:224` | `static int emit_jz(struct codebuf *code, size_t *rel_pos)` |
+| `emit_operand` | function | `progs/nuklear/cvm_emit.c:213` | `static int emit_operand(struct codebuf *code, const struct cvm_node *nodes,                      ...` |
+| `is_sink` | function | `progs/nuklear/cvm_emit.c:145` | `static int is_sink(enum cvm_node_type t)` |
+| `module` | function | `progs/nuklear/cvm_emit.c:3` | `* * Emits a cvm2 module (format v2) from a dataflow graph. Nodes are * topologically sorted (a true DAG order, so...` |
+| `req_inputs` | function | `progs/nuklear/cvm_emit.c:126` | `static int req_inputs(enum cvm_node_type t)` |
+| `topo_sort` | function | `progs/nuklear/cvm_emit.c:150` | `static int topo_sort(const struct cvm_node *nodes, int n,                      int *order, char *...` |
+| `w32` | function | `progs/nuklear/cvm_emit.c:491` | `void w32(void *p, unsigned v)` |
+| `CVM_EMIT_H` | macro | `progs/nuklear/cvm_emit.h:2` | `#define CVM_EMIT_H` |
+| `CVM_NODE_STR_MAX` | macro | `progs/nuklear/cvm_emit.h:19` | `#define CVM_NODE_STR_MAX` |
+| `cvm_node` | struct | `progs/nuklear/cvm_emit.h:56` | `` |
+| `cvm_node_type` | enum | `progs/nuklear/cvm_emit.h:22` | `` |
+| `err` | function | `progs/nuklear/cvm_emit.h:67` | `* err (err_cap bytes). The module is heap-allocated and owned by the caller * (free it). */ int cvm_compile(const...` |
+| `graph` | function | `progs/nuklear/cvm_emit.h:6` | `* * A node graph (constants, arithmetic, bitwise, comparisons, a conditional * select, and string constants feeding...` |
+| `nk_glyph_cp` | function | `progs/nuklear/font8x8.c:114` | `const uint8_t *nk_glyph_cp(unsigned long cp)` |
+| `BEZIER_PAD` | macro | `progs/nuklear/node_editor.c:518` | `#define BEZIER_PAD` |
+| `GRID_SIZE` | macro | `progs/nuklear/node_editor.c:519` | `#define GRID_SIZE` |
+| `MAX_NODES` | macro | `progs/nuklear/node_editor.c:33` | `#define MAX_NODES` |
+| `NODE_W` | macro | `progs/nuklear/node_editor.c:514` | `#define NODE_W` |
+| `PIN_DIAM` | macro | `progs/nuklear/node_editor.c:517` | `#define PIN_DIAM` |
+| `PIN_R` | macro | `progs/nuklear/node_editor.c:516` | `#define PIN_R` |
+| `STR_MAX` | macro | `progs/nuklear/node_editor.c:34` | `#define STR_MAX` |
+| `TITLE_H` | macro | `progs/nuklear/node_editor.c:515` | `#define TITLE_H` |
+| `UI_MEMORY` | macro | `progs/nuklear/node_editor.c:500` | `#define UI_MEMORY` |
+| `adderr` | function | `progs/nuklear/node_editor.c:193` | `void adderr(const char *s)` |
+| `addrep` | function | `progs/nuklear/node_editor.c:183` | `void addrep(const char *s)` |
+| `compile_to` | function | `progs/nuklear/node_editor.c:283` | `static int compile_to(const char *path)` |
+| `gnode` | struct | `progs/nuklear/node_editor.c:44` | `` |
+| `graph_add` | function | `progs/nuklear/node_editor.c:122` | `static int graph_add(int kind)` |
+| `graph_clear` | function | `progs/nuklear/node_editor.c:116` | `static void graph_clear(void)` |
+| `graph_del` | function | `progs/nuklear/node_editor.c:136` | `static void graph_del(int idx)` |
+| `graph_to_compiler` | function | `progs/nuklear/node_editor.c:154` | `static int graph_to_compiler(struct cvm_node *out, int cap)` |
+| `gui_run` | function | `progs/nuklear/node_editor.c:931` | `static void gui_run(void)` |
+| `kind_color` | function | `progs/nuklear/node_editor.c:111` | `static struct nk_color kind_color(int k)` |
+| `kind_name` | function | `progs/nuklear/node_editor.c:106` | `static const char *kind_name(int k)` |
+| `main` | function | `progs/nuklear/node_editor.c:983` | `int main(int argc, char **argv)` |
+| `node_h` | function | `progs/nuklear/node_editor.c:534` | `static float node_h(struct gnode *n)` |
+| `node_inputs` | function | `progs/nuklear/node_editor.c:96` | `static int node_inputs(int k)` |
+| `node_outputs` | function | `progs/nuklear/node_editor.c:101` | `static int node_outputs(int k)` |
+| `nodedef` | struct | `progs/nuklear/node_editor.c:55` | `` |
+| `parse_graph_file` | function | `progs/nuklear/node_editor.c:430` | `static int parse_graph_file(const char *path)` |
+| `parse_input` | function | `progs/nuklear/node_editor.c:443` | `int parse_input(const char *tok, int idx, int k)` |
+| `pin_y` | function | `progs/nuklear/node_editor.c:522` | `static float pin_y(struct gnode *n, int slot, int is_output)` |
+| `repair_graph` | function | `progs/nuklear/node_editor.c:176` | `static int repair_graph(char *rep, size_t repcap, char *herr, size_t herrcap,                    ...` |
+| `resolve` | function | `progs/nuklear/node_editor.c:437` | `int resolve(const char *nme, int upto)` |
+| `save_graph_file` | function | `progs/nuklear/node_editor.c:392` | `static int save_graph_file(const char *path)` |
+| `ui_build` | function | `progs/nuklear/node_editor.c:622` | `static void ui_build(struct nk_context *ctx, float win_w, float win_h)` |
+| `ui_inspector` | function | `progs/nuklear/node_editor.c:542` | `static void ui_inspector(struct nk_context *ctx)` |
+| `write_quoted` | function | `progs/nuklear/node_editor.c:339` | `static void write_quoted(FILE *f, const char *s)` |
+| `NK_IMPLEMENTATION` | macro | `progs/nuklear/nuklear_minios.c:17` | `#define NK_IMPLEMENTATION` |
+| `col_to_idx` | function | `progs/nuklear/nuklear_minios.c:434` | `static int col_to_idx(struct nk_color c)` |
+| `cur_bg_set` | function | `progs/nuklear/nuklear_minios.c:187` | `static void cur_bg_set(struct nk_color c)` |
+| `cur_set` | function | `progs/nuklear/nuklear_minios.c:183` | `static void cur_set(struct nk_color c)` |
+| `draw_arc` | function | `progs/nuklear/nuklear_minios.c:658` | `static void draw_arc(int cx, int cy, int r, float a0, float a1,                      int filled, ...` |
+| `draw_line` | function | `progs/nuklear/nuklear_minios.c:525` | `static void draw_line(int x0, int y0, int x1, int y1, int th, int c)` |
+| `draw_text` | function | `progs/nuklear/nuklear_minios.c:602` | `static void draw_text(int x, int y, const char *s, int len, int fg, int bg)` |
+| `draw_ui_text` | function | `progs/nuklear/nuklear_minios.c:640` | `static void draw_ui_text(int x, int y, const char *s, int len, int fg)` |
+| `feed_key` | function | `progs/nuklear/nuklear_minios.c:931` | `static void feed_key(struct nk_context *ctx, enum nk_keys key, int down)` |
+| `fill_circle` | function | `progs/nuklear/nuklear_minios.c:543` | `static void fill_circle(int cx, int cy, int r, int c)` |
+| `fill_poly` | function | `progs/nuklear/nuklear_minios.c:567` | `static void fill_poly(int *xs, int *ys, int n, int c)` |
+| `fill_rect` | function | `progs/nuklear/nuklear_minios.c:518` | `static void fill_rect(int x, int y, int w, int h, int c)` |
+| `handle_scancode` | function | `progs/nuklear/nuklear_minios.c:943` | `static void handle_scancode(struct nk_context *ctx, unsigned char sc)` |
+| `list` | function | `progs/nuklear/nuklear_minios.c:4` | `* abstract draw command list (nk__begin/nk__next);` |
+| `nk_build_palette` | function | `progs/nuklear/nuklear_minios.c:414` | `void nk_build_palette(unsigned char *pal768)` |
+| `nk_client_hash` | function | `progs/nuklear/nuklear_minios.c:212` | `static unsigned nk_client_hash(const unsigned char *p, unsigned n)` |
+| `nk_client_poll` | function | `progs/nuklear/nuklear_minios.c:991` | `static void nk_client_poll(struct nk_context *ctx)` |
+| `nk_client_probe` | function | `progs/nuklear/nuklear_minios.c:75` | `static int nk_client_probe(void)` |
+| `nk_client_publish` | function | `progs/nuklear/nuklear_minios.c:223` | `static int nk_client_publish(void)` |
+| `nk_foreach` | function | `progs/nuklear/nuklear_minios.c:684` | `nk_foreach(cmd, ctx)` |
+| `nk_idx_to_rgb` | function | `progs/nuklear/nuklear_minios.c:167` | `void nk_idx_to_rgb(int idx, unsigned char *r, unsigned char *g,                    unsigned char *b)` |
+| `nk_minios_font` | function | `progs/nuklear/nuklear_minios.c:865` | `struct nk_user_font nk_minios_font(void)` |
+| `nk_minios_font_width` | function | `progs/nuklear/nuklear_minios.c:859` | `static float nk_minios_font_width(nk_handle handle, float height,                                ...` |
+| `nk_mirror_box` | function | `progs/nuklear/nuklear_minios.c:310` | `static void nk_mirror_box(char *dst, int cap)` |
+| `nk_mirror_emit` | function | `progs/nuklear/nuklear_minios.c:331` | `static int nk_mirror_emit(const char *box, unsigned seq,         const unsigned char *msg, int mlen)` |
+| `nk_mirror_tick` | function | `progs/nuklear/nuklear_minios.c:348` | `static void nk_mirror_tick(void)` |
+| `nk_poll_input` | function | `progs/nuklear/nuklear_minios.c:1038` | `void nk_poll_input(struct nk_context *ctx)` |
+| `nk_quit_requested` | function | `progs/nuklear/nuklear_minios.c:1085` | `int nk_quit_requested(void)` |
+| `nk_rasterize` | function | `progs/nuklear/nuklear_minios.c:679` | `void nk_rasterize(struct nk_context *ctx)` |
+| `nk_rgb_available` | function | `progs/nuklear/nuklear_minios.c:144` | `int nk_rgb_available(void)` |
+| `nk_set_scancode_hook` | function | `progs/nuklear/nuklear_minios.c:938` | `void nk_set_scancode_hook(nk_scancode_cb cb, void *ud)` |
+| `nk_set_window_origin` | function | `progs/nuklear/nuklear_minios.c:1077` | `void nk_set_window_origin(int x, int y)` |
+| `nk_sys_fb_info` | function | `progs/nuklear/nuklear_minios.c:124` | `long nk_sys_fb_info(int *w, int *h, int *pitch)` |
+| `nk_sys_fb_info_rgb` | function | `progs/nuklear/nuklear_minios.c:138` | `static long nk_sys_fb_info_rgb(int *w, int *h, int *pitch, int *rgb)` |
+| `nk_sys_getpid` | function | `progs/nuklear/nuklear_minios.c:56` | `long nk_sys_getpid(void)` |
+| `nk_sys_gfx_set_title` | function | `progs/nuklear/nuklear_minios.c:405` | `long nk_sys_gfx_set_title(const char *t)` |
+| `nk_sys_kbd` | function | `progs/nuklear/nuklear_minios.c:41` | `long nk_sys_kbd(void)` |
+| `nk_sys_kbd_raw` | function | `progs/nuklear/nuklear_minios.c:51` | `long nk_sys_kbd_raw(int on)` |
+| `nk_sys_mouse` | function | `progs/nuklear/nuklear_minios.c:190` | `long nk_sys_mouse(int *xybw)` |
+| `nk_sys_mouse_badptr` | function | `progs/nuklear/nuklear_minios.c:195` | `long nk_sys_mouse_badptr(void)` |
+| `nk_sys_nk_frame` | function | `progs/nuklear/nuklear_minios.c:276` | `long nk_sys_nk_frame(int *origin)` |
+| `nk_sys_palette` | function | `progs/nuklear/nuklear_minios.c:46` | `long nk_sys_palette(const unsigned char *pal)` |
+| `nk_sys_time_ms` | function | `progs/nuklear/nuklear_minios.c:36` | `long nk_sys_time_ms(void)` |
+| `nk_sys_vga_mode` | function | `progs/nuklear/nuklear_minios.c:117` | `long nk_sys_vga_mode(int on)` |
+| `nk_ui_font` | function | `progs/nuklear/nuklear_minios.c:887` | `struct nk_user_font nk_ui_font(void)` |
+| `nk_ui_font_width` | function | `progs/nuklear/nuklear_minios.c:873` | `static float nk_ui_font_width(nk_handle handle, float height, const char *text, int len)` |
+| `pal_prepare` | function | `progs/nuklear/nuklear_minios.c:423` | `static void pal_prepare(void)` |
+| `program_invocation_short_name` | variable | `progs/nuklear/nuklear_minios.c:28` | `extern char *program_invocation_short_name;` |
+| `px` | function | `progs/nuklear/nuklear_minios.c:475` | `static void px(int x, int y, int c)` |
+| `px_bg` | function | `progs/nuklear/nuklear_minios.c:488` | `static void px_bg(int x, int y, int c)` |
+| `px_cover` | function | `progs/nuklear/nuklear_minios.c:628` | `static void px_cover(int x, int y, int c, unsigned a)` |
+| `px_idx` | function | `progs/nuklear/nuklear_minios.c:502` | `static void px_idx(int x, int y, int c)` |
+| `rgb256_prepare` | function | `progs/nuklear/nuklear_minios.c:159` | `static void rgb256_prepare(void)` |
+| `set_clip` | function | `progs/nuklear/nuklear_minios.c:465` | `static void set_clip(int x, int y, int w, int h)` |
+| `stroke_circle` | function | `progs/nuklear/nuklear_minios.c:549` | `static void stroke_circle(int cx, int cy, int r, int th, int c)` |
+| `stroke_poly` | function | `progs/nuklear/nuklear_minios.c:595` | `static void stroke_poly(int *xs, int *ys, int n, int th, int c)` |
+| `NK_BACKBUF` | macro | `progs/nuklear/nuklear_minios.h:26` | `#define NK_BACKBUF` |
+| `NK_H` | macro | `progs/nuklear/nuklear_minios.h:25` | `#define NK_H` |
+| `NK_MINIOS_IMG_MAX` | macro | `progs/nuklear/nuklear_minios.h:85` | `#define NK_MINIOS_IMG_MAX` |
+| `NK_MINIOS_MEMORY` | macro | `progs/nuklear/nuklear_minios.h:43` | `#define NK_MINIOS_MEMORY` |
+| `NK_RGB_BUF` | macro | `progs/nuklear/nuklear_minios.h:30` | `#define NK_RGB_BUF` |
+| `NK_W` | macro | `progs/nuklear/nuklear_minios.h:24` | `#define NK_W` |
+| `NUKLEAR_MINIOS_H` | macro | `progs/nuklear/nuklear_minios.h:2` | `#define NUKLEAR_MINIOS_H` |
+| `SYS_NK_FRAME` | function | `progs/nuklear/nuklear_minios.h:97` | `* SYS_NK_FRAME (nk_set_window_origin). */ void nk_set_window_origin(int x, int y);` |
+| `nk_build_palette` | function | `progs/nuklear/nuklear_minios.h:62` | `void nk_build_palette(unsigned char *pal768);` |
+| `nk_command_buffer` | struct | `progs/nuklear/nuklear_minios.h:22` | `` |
+| `nk_context` | struct | `progs/nuklear/nuklear_minios.h:20` | `` |
+| `nk_idx_to_rgb` | function | `progs/nuklear/nuklear_minios.h:37` | `void nk_idx_to_rgb(int idx, unsigned char *r, unsigned char *g, unsigned char *b);` |
+| `nk_minios_font` | function | `progs/nuklear/nuklear_minios.h:72` | `struct nk_user_font nk_minios_font(void);` |
+| `nk_minios_img` | struct | `progs/nuklear/nuklear_minios.h:86` | `` |
+| `nk_poll_input` | function | `progs/nuklear/nuklear_minios.h:99` | `void nk_poll_input(struct nk_context *ctx);` |
+| `nk_quit_requested` | function | `progs/nuklear/nuklear_minios.h:104` | `int nk_quit_requested(void);` |
+| `nk_rasterize` | function | `progs/nuklear/nuklear_minios.h:78` | `void nk_rasterize(struct nk_context *ctx);` |
+| `nk_rgb_available` | function | `progs/nuklear/nuklear_minios.h:33` | `int nk_rgb_available(void);` |
+| `nk_set_scancode_hook` | function | `progs/nuklear/nuklear_minios.h:113` | `void nk_set_scancode_hook(nk_scancode_cb cb, void *ud);` |
+| `nk_sys_fb_info` | function | `progs/nuklear/nuklear_minios.h:51` | `long nk_sys_fb_info(int *w, int *h, int *pitch);` |
+| `nk_sys_gfx_set_title` | function | `progs/nuklear/nuklear_minios.h:58` | `long nk_sys_gfx_set_title(const char *t);` |
+| `nk_sys_kbd` | function | `progs/nuklear/nuklear_minios.h:47` | `long nk_sys_kbd(void);` |
+| `nk_sys_kbd_raw` | function | `progs/nuklear/nuklear_minios.h:49` | `long nk_sys_kbd_raw(int on);` |
+| `nk_sys_mouse` | function | `progs/nuklear/nuklear_minios.h:52` | `long nk_sys_mouse(int *xybw);` |
+| `nk_sys_mouse_badptr` | function | `progs/nuklear/nuklear_minios.h:56` | `long nk_sys_mouse_badptr(void);` |
+| `nk_sys_nk_frame` | function | `progs/nuklear/nuklear_minios.h:57` | `long nk_sys_nk_frame(int *origin);` |
+| `nk_sys_palette` | function | `progs/nuklear/nuklear_minios.h:48` | `long nk_sys_palette(const unsigned char *pal768);` |
+| `nk_sys_time_ms` | function | `progs/nuklear/nuklear_minios.h:46` | `long nk_sys_time_ms(void);` |
+| `nk_sys_vga_mode` | function | `progs/nuklear/nuklear_minios.h:50` | `long nk_sys_vga_mode(int on);` |
+| `nk_ui_font` | function | `progs/nuklear/nuklear_minios.h:75` | `struct nk_user_font nk_ui_font(void);` |
+| `nk_user_font` | struct | `progs/nuklear/nuklear_minios.h:21` | `` |
+| `set` | function | `progs/nuklear/nuklear_minios.h:68` | `* extended set (font_ext.h) for UTF-8 text, '?' for the rest. */ const uint8_t *nk_glyph_cp(unsigned long cp);` |
+| `X` | macro | `progs/nuklear/nuklear_theme.c:21` | `#define X(k, i)` |
+| `nk_theme_active` | function | `progs/nuklear/nuklear_theme.c:49` | `int nk_theme_active(char *dst, int cap)` |
+| `nk_theme_apply` | function | `progs/nuklear/nuklear_theme.c:141` | `int nk_theme_apply(struct nk_context *ctx, const char *name)` |
+| `nk_theme_name_ok` | function | `progs/nuklear/nuklear_theme.c:37` | `static int nk_theme_name_ok(const char *name)` |
+| `nk_theme_parse_line` | function | `progs/nuklear/nuklear_theme.c:73` | `static int nk_theme_parse_line(const char *line,                                unsigned char rgb...` |
+| `nk_theme_probe` | function | `progs/nuklear/nuklear_theme.c:105` | `int nk_theme_probe(const char *name, unsigned char rgb[NK_THEME_KEY_COUNT][3])` |
+| `nk_theme_slot` | struct | `progs/nuklear/nuklear_theme.c:15` | `` |
+| `NK_THEME_DEFAULT` | macro | `progs/nuklear/nuklear_theme.h:20` | `#define NK_THEME_DEFAULT` |
+| `NK_THEME_KEY_COUNT` | macro | `progs/nuklear/nuklear_theme.h:57` | `#define NK_THEME_KEY_COUNT` |
+| `NK_THEME_KEY_LIST` | macro | `progs/nuklear/nuklear_theme.h:23` | `#define NK_THEME_KEY_LIST` |
+| `NK_THEME_KEY_MAX` | macro | `progs/nuklear/nuklear_theme.h:16` | `#define NK_THEME_KEY_MAX` |
+| `NK_THEME_LINE_MAX` | macro | `progs/nuklear/nuklear_theme.h:17` | `#define NK_THEME_LINE_MAX` |
+| `NK_THEME_NAME_MAX` | macro | `progs/nuklear/nuklear_theme.h:15` | `#define NK_THEME_NAME_MAX` |
+| `NK_THEME_PATH_CURRENT` | macro | `progs/nuklear/nuklear_theme.h:19` | `#define NK_THEME_PATH_CURRENT` |
+| `NK_THEME_PATH_DIR` | macro | `progs/nuklear/nuklear_theme.h:18` | `#define NK_THEME_PATH_DIR` |
 
 Next: [SYMBOLS_p27.md](SYMBOLS_p27.md)

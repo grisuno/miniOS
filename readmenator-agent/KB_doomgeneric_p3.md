@@ -18,7 +18,7 @@ Previous: [KB_doomgeneric_p2.md](KB_doomgeneric_p2.md)
   - `DG_GetKey` (function, line 235) `int DG_GetKey(int* pressed, unsigned char* doomKey)`
   - `DG_SetWindowTitle` (function, line 256) `void DG_SetWindowTitle(const char * title)`
   - `KEYQUEUE_SIZE` (macro, line 24) `#define KEYQUEUE_SIZE`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/m_argv.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/m_argv.h`
 
 ## progs/doomgeneric/doomgeneric_win.c
 - Layer: utility
@@ -34,7 +34,7 @@ Previous: [KB_doomgeneric_p2.md](KB_doomgeneric_p2.md)
   - `DG_GetKey` (function, line 172) `int DG_GetKey(int* pressed, unsigned char* doomKey)`
   - `DG_SetWindowTitle` (function, line 193) `void DG_SetWindowTitle(const char * title)`
   - `KEYQUEUE_SIZE` (macro, line 14) `#define KEYQUEUE_SIZE`
-- Depends on: `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`
 
 ## progs/doomgeneric/doomgeneric_xlib.c
 - Layer: utility
@@ -49,7 +49,7 @@ Previous: [KB_doomgeneric_p2.md](KB_doomgeneric_p2.md)
   - `DG_GetKey` (function, line 187) `int DG_GetKey(int* pressed, unsigned char* doomKey)`
   - `DG_SetWindowTitle` (function, line 208) `void DG_SetWindowTitle(const char * title)`
   - `KEYQUEUE_SIZE` (macro, line 21) `#define KEYQUEUE_SIZE`
-- Depends on: `kernel/string.c`, `kernel/time.c`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/time.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`
 
 ## progs/doomgeneric/doomkeys.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -121,7 +121,7 @@ Previous: [KB_doomgeneric_p2.md](KB_doomgeneric_p2.md)
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
 - Layer: utility
 - Language: c
-- Depends on: `progs/doomgeneric/doomstat.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomstat.h`
 
 ## progs/doomgeneric/doomstat.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -218,6 +218,7 @@ Previous: [KB_doomgeneric_p2.md](KB_doomgeneric_p2.md)
   - `DIR_SEPARATOR_S` (macro, line 95) `#define DIR_SEPARATOR_S`
   - `PATH_SEPARATOR` (macro, line 96) `#define PATH_SEPARATOR`
   - `arrlen` (macro, line 100) `#define arrlen(array)`
+- Depends on: `arch/arm64/libc/strings.h`
 - Imported by: `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_mode.c`, `progs/doomgeneric/d_mode.h`, `progs/doomgeneric/d_textur.h`, `progs/doomgeneric/d_ticcmd.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdata.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/dummy.c`, `progs/doomgeneric/f_finale.h`, `progs/doomgeneric/f_wipe.c`, `progs/doomgeneric/gusconf.h`, `progs/doomgeneric/i_cdmus.c`, `progs/doomgeneric/i_endoom.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_joystick.c`, `progs/doomgeneric/i_minios_sound.c`, `progs/doomgeneric/i_scale.c`, `progs/doomgeneric/i_scale.h`, `progs/doomgeneric/i_sound.c`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/i_timer.c`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.c`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_cheat.c`, `progs/doomgeneric/m_config.c`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_controls.c`, `progs/doomgeneric/m_fixed.c`, `progs/doomgeneric/m_misc.c`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/net_client.h`, `progs/doomgeneric/net_defs.h`, `progs/doomgeneric/net_gui.h`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/sha1.h`, `progs/doomgeneric/sounds.c`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/tables.h`, `progs/doomgeneric/v_video.c`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_checksum.h`, `progs/doomgeneric/w_file.c`, `progs/doomgeneric/w_file.h`, `progs/doomgeneric/w_wad.c`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.c`
 
 ## progs/doomgeneric/dstrings.c
@@ -273,7 +274,7 @@ F_DrawPatchCol
   - `hu_font` (variable, line 224) `extern patch_t *hu_font[HU_FONTSIZE];`
   - `TEXTSPEED` (macro, line 57) `#define	TEXTSPEED`
   - `TEXTWAIT` (macro, line 58) `#define	TEXTWAIT`
-- Depends on: `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/f_finale.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -347,7 +348,7 @@ wipe_ScreenWipe
   int	width,
   int	height,
   int	ticks )`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/f_wipe.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/string.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/f_wipe.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/f_wipe.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -433,7 +434,7 @@ G_InitNew
   - `BODYQUESIZE` (macro, line 225) `#define	BODYQUESIZE`
   - `VERSIONSIZE` (macro, line 1545) `#define VERSIONSIZE`
   - `DEMOMARKER` (macro, line 1895) `#define DEMOMARKER`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/deh_misc.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/f_finale.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/p_saveg.h`, `progs/doomgeneric/p_setup.h`, `progs/doomgeneric/p_tick.h`, `progs/doomgeneric/r_data.h`, `progs/doomgeneric/r_sky.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/statdump.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/wi_stuff.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/deh_misc.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/f_finale.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/p_saveg.h`, `progs/doomgeneric/p_setup.h`, `progs/doomgeneric/p_tick.h`, `progs/doomgeneric/r_data.h`, `progs/doomgeneric/r_sky.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/statdump.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/wi_stuff.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/g_game.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -480,7 +481,7 @@ G_InitNew
   - `WriteTimidityConfig` (function, line 197) `static boolean WriteTimidityConfig(char *path, gus_config_t *config)`
   - `GUS_WriteConfig` (function, line 244) `boolean GUS_WriteConfig(char *path)`
   - `MAX_INSTRUMENTS` (macro, line 32) `#define MAX_INSTRUMENTS`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/gusconf.h
 - Doc: Copyright(C) 2005-2014 Simon Howard  This program is free software; you can redistribute it...

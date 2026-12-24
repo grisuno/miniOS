@@ -123,7 +123,7 @@ Docstring: True on the rising edge of the left button.
 
 **Returns:** `int`
 
-*Called by:* [`wm_translate_event`](#wm_translate_event), [`vga_fb_mouse_tick`](kernel.vga_fb.c.md#vga_fb_mouse_tick)
+*Called by:* [`wm_translate_event`](#wm_translate_event)
 
 ---
 

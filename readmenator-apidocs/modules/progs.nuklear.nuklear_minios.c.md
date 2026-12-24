@@ -1,12 +1,12 @@
 # `progs/nuklear/nuklear_minios.c`
 
-> Source: [progs/nuklear/nuklear_minios.c:1](../../progs/nuklear/nuklear_minios.c#L1) | language `c` | coverage 41.7% | [API index](../index.md)
+> Source: [progs/nuklear/nuklear_minios.c:1](../../progs/nuklear/nuklear_minios.c#L1) | language `c` | coverage 44.0% | [API index](../index.md)
 
 nuklear_minios.c — MiniOS platform layer for Nuklear.
 
 ## Contents
 
-- **Functions:** [`list`](#list), [`nk_sys_time_ms`](#nk_sys_time_ms), [`nk_sys_kbd`](#nk_sys_kbd), [`nk_sys_palette`](#nk_sys_palette), [`nk_sys_kbd_raw`](#nk_sys_kbd_raw), [`nk_sys_getpid`](#nk_sys_getpid), [`nk_sys_vga_mode`](#nk_sys_vga_mode), [`nk_sys_fb_info`](#nk_sys_fb_info), [`nk_rgb_available`](#nk_rgb_available), [`nk_idx_to_rgb`](#nk_idx_to_rgb), [`nk_sys_mouse`](#nk_sys_mouse), [`nk_sys_mouse_badptr`](#nk_sys_mouse_badptr), [`nk_sys_nk_frame`](#nk_sys_nk_frame), [`nk_sys_gfx_set_title`](#nk_sys_gfx_set_title), [`nk_build_palette`](#nk_build_palette), [`nk_rasterize`](#nk_rasterize), [`nk_foreach`](#nk_foreach), [`nk_minios_font`](#nk_minios_font), [`nk_set_scancode_hook`](#nk_set_scancode_hook), [`nk_poll_input`](#nk_poll_input), [`nk_set_window_origin`](#nk_set_window_origin), [`nk_quit_requested`](#nk_quit_requested)
+- **Functions:** [`list`](#list), [`nk_sys_time_ms`](#nk_sys_time_ms), [`nk_sys_kbd`](#nk_sys_kbd), [`nk_sys_palette`](#nk_sys_palette), [`nk_sys_kbd_raw`](#nk_sys_kbd_raw), [`nk_sys_getpid`](#nk_sys_getpid), [`nk_sys_vga_mode`](#nk_sys_vga_mode), [`nk_sys_fb_info`](#nk_sys_fb_info), [`nk_rgb_available`](#nk_rgb_available), [`nk_idx_to_rgb`](#nk_idx_to_rgb), [`nk_sys_mouse`](#nk_sys_mouse), [`nk_sys_mouse_badptr`](#nk_sys_mouse_badptr), [`nk_sys_nk_frame`](#nk_sys_nk_frame), [`nk_sys_gfx_set_title`](#nk_sys_gfx_set_title), [`nk_build_palette`](#nk_build_palette), [`nk_rasterize`](#nk_rasterize), [`nk_foreach`](#nk_foreach), [`nk_minios_font`](#nk_minios_font), [`nk_ui_font`](#nk_ui_font), [`nk_set_scancode_hook`](#nk_set_scancode_hook), [`nk_poll_input`](#nk_poll_input), [`nk_set_window_origin`](#nk_set_window_origin), [`nk_quit_requested`](#nk_quit_requested)
 - **Macros:** [`NK_IMPLEMENTATION`](#nk_implementation)
 - **Variables:** [`program_invocation_short_name`](#program_invocation_short_name)
 
@@ -19,16 +19,44 @@ flowchart LR
     n_progs_nuklear_nuklear_minios_c__nk_sys_nk_frame(["nk_sys_nk_frame"])
     n_progs_nuklear_nuklear_minios_c__nk_rgb_available(["nk_rgb_available"])
     n_progs_nuklear_nuklear_minios_c__nk_rasterize(["nk_rasterize"])
+    n_progs_nuklear_nuklear_minios_c__nk_ui_font(["nk_ui_font"])
+    n_progs_nuklear_nuklear_minios_c__nk_minios_font(["nk_minios_font"])
     n_progs_nuklear_nuklear_minios_c__nk_poll_input(["nk_poll_input"])
     n_progs_nuklear_nuklear_minios_c__nk_sys_kbd(["nk_sys_kbd"])
     n_progs_nuklear_nuklear_minios_c__nk_sys_mouse(["nk_sys_mouse"])
+    n_progs_nuklear_nuklear_minios_c__nk_sys_time_ms(["nk_sys_time_ms"])
+    n_progs_minios_call_h__minios_call1["minios_call.minios_call1"]
+    n_progs_nuklear_nuklear_minios_c__nk_sys_palette(["nk_sys_palette"])
+    n_progs_nuklear_nuklear_minios_c__nk_sys_kbd_raw(["nk_sys_kbd_raw"])
+    n_progs_nuklear_nuklear_minios_c__nk_sys_getpid(["nk_sys_getpid"])
+    n_progs_minios_call_h__minios_call0["minios_call.minios_call0"]
+    n_progs_nuklear_nuklear_minios_c__nk_sys_vga_mode(["nk_sys_vga_mode"])
+    n_progs_nuklear_nuklear_minios_c__nk_sys_fb_info(["nk_sys_fb_info"])
+    n_progs_minios_call_h__minios_call4["minios_call.minios_call4"]
+    n_progs_nuklear_nuklear_minios_c__nk_sys_mouse_badptr(["nk_sys_mouse_badptr"])
+    n_progs_minios_call_h__minios_call2["minios_call.minios_call2"]
+    n_progs_nuklear_nuklear_minios_c__nk_sys_gfx_set_title(["nk_sys_gfx_set_title"])
     n_progs_nuklear_nuklear_minios_c__nk_build_palette(["nk_build_palette"])
     n_progs_nk_palette_h__nk_palette_build["nk_palette.nk_palette_build"]
+    n_headers_ui_font_h__ui_font_parse["ui_font.ui_font_parse"]
     n_progs_nuklear_nuklear_minios_c__nk_sys_nk_frame --> n_progs_nuklear_nuklear_minios_c__nk_rgb_available
     n_progs_nuklear_nuklear_minios_c__nk_rasterize --> n_progs_nuklear_nuklear_minios_c__nk_rgb_available
+    n_progs_nuklear_nuklear_minios_c__nk_ui_font --> n_progs_nuklear_nuklear_minios_c__nk_minios_font
     n_progs_nuklear_nuklear_minios_c__nk_poll_input --> n_progs_nuklear_nuklear_minios_c__nk_sys_kbd
     n_progs_nuklear_nuklear_minios_c__nk_poll_input --> n_progs_nuklear_nuklear_minios_c__nk_sys_mouse
+    n_progs_nuklear_nuklear_minios_c__nk_sys_time_ms -.-> n_progs_minios_call_h__minios_call1
+    n_progs_nuklear_nuklear_minios_c__nk_sys_kbd -.-> n_progs_minios_call_h__minios_call1
+    n_progs_nuklear_nuklear_minios_c__nk_sys_palette -.-> n_progs_minios_call_h__minios_call1
+    n_progs_nuklear_nuklear_minios_c__nk_sys_kbd_raw -.-> n_progs_minios_call_h__minios_call1
+    n_progs_nuklear_nuklear_minios_c__nk_sys_getpid -.-> n_progs_minios_call_h__minios_call0
+    n_progs_nuklear_nuklear_minios_c__nk_sys_vga_mode -.-> n_progs_minios_call_h__minios_call1
+    n_progs_nuklear_nuklear_minios_c__nk_sys_fb_info -.-> n_progs_minios_call_h__minios_call4
+    n_progs_nuklear_nuklear_minios_c__nk_sys_mouse -.-> n_progs_minios_call_h__minios_call1
+    n_progs_nuklear_nuklear_minios_c__nk_sys_mouse_badptr -.-> n_progs_minios_call_h__minios_call1
+    n_progs_nuklear_nuklear_minios_c__nk_sys_nk_frame -.-> n_progs_minios_call_h__minios_call2
+    n_progs_nuklear_nuklear_minios_c__nk_sys_gfx_set_title -.-> n_progs_minios_call_h__minios_call1
     n_progs_nuklear_nuklear_minios_c__nk_build_palette -.-> n_progs_nk_palette_h__nk_palette_build
+    n_progs_nuklear_nuklear_minios_c__nk_ui_font -.-> n_headers_ui_font_h__ui_font_parse
 ```
 
 ## Functions
@@ -57,7 +85,7 @@ flowchart LR
 
 ### `nk_sys_time_ms`
 
-`function` | [progs/nuklear/nuklear_minios.c:33](../../progs/nuklear/nuklear_minios.c#L33)
+`function` | [progs/nuklear/nuklear_minios.c:36](../../progs/nuklear/nuklear_minios.c#L36)
 
 ```c
 long nk_sys_time_ms(void)
@@ -67,19 +95,23 @@ long nk_sys_time_ms(void)
 
 **Returns:** `long`
 
+*Calls:* [`minios_call1`](progs.minios_call.h.md#minios_call1)
+
 ---
 
 <a id="nk_sys_kbd"></a>
 
 ### `nk_sys_kbd`
 
-`function` | [progs/nuklear/nuklear_minios.c:38](../../progs/nuklear/nuklear_minios.c#L38)
+`function` | [progs/nuklear/nuklear_minios.c:41](../../progs/nuklear/nuklear_minios.c#L41)
 
 ```c
 long nk_sys_kbd(void)
 ```
 
 **Returns:** `long`
+
+*Calls:* [`minios_call1`](progs.minios_call.h.md#minios_call1)
 
 *Called by:* [`nk_poll_input`](#nk_poll_input)
 
@@ -89,7 +121,7 @@ long nk_sys_kbd(void)
 
 ### `nk_sys_palette`
 
-`function` | [progs/nuklear/nuklear_minios.c:43](../../progs/nuklear/nuklear_minios.c#L43)
+`function` | [progs/nuklear/nuklear_minios.c:46](../../progs/nuklear/nuklear_minios.c#L46)
 
 ```c
 long nk_sys_palette(const unsigned char *pal)
@@ -103,13 +135,15 @@ long nk_sys_palette(const unsigned char *pal)
 
 **Returns:** `long`
 
+*Calls:* [`minios_call1`](progs.minios_call.h.md#minios_call1)
+
 ---
 
 <a id="nk_sys_kbd_raw"></a>
 
 ### `nk_sys_kbd_raw`
 
-`function` | [progs/nuklear/nuklear_minios.c:48](../../progs/nuklear/nuklear_minios.c#L48)
+`function` | [progs/nuklear/nuklear_minios.c:51](../../progs/nuklear/nuklear_minios.c#L51)
 
 ```c
 long nk_sys_kbd_raw(int on)
@@ -123,13 +157,15 @@ long nk_sys_kbd_raw(int on)
 
 **Returns:** `long`
 
+*Calls:* [`minios_call1`](progs.minios_call.h.md#minios_call1)
+
 ---
 
 <a id="nk_sys_getpid"></a>
 
 ### `nk_sys_getpid`
 
-`function` | [progs/nuklear/nuklear_minios.c:53](../../progs/nuklear/nuklear_minios.c#L53)
+`function` | [progs/nuklear/nuklear_minios.c:56](../../progs/nuklear/nuklear_minios.c#L56)
 
 ```c
 long nk_sys_getpid(void)
@@ -137,13 +173,15 @@ long nk_sys_getpid(void)
 
 **Returns:** `long`
 
+*Calls:* [`minios_call0`](progs.minios_call.h.md#minios_call0)
+
 ---
 
 <a id="nk_sys_vga_mode"></a>
 
 ### `nk_sys_vga_mode`
 
-`function` | [progs/nuklear/nuklear_minios.c:114](../../progs/nuklear/nuklear_minios.c#L114)
+`function` | [progs/nuklear/nuklear_minios.c:117](../../progs/nuklear/nuklear_minios.c#L117)
 
 ```c
 long nk_sys_vga_mode(int on)
@@ -157,13 +195,15 @@ long nk_sys_vga_mode(int on)
 
 **Returns:** `long`
 
+*Calls:* [`minios_call1`](progs.minios_call.h.md#minios_call1)
+
 ---
 
 <a id="nk_sys_fb_info"></a>
 
 ### `nk_sys_fb_info`
 
-`function` | [progs/nuklear/nuklear_minios.c:121](../../progs/nuklear/nuklear_minios.c#L121)
+`function` | [progs/nuklear/nuklear_minios.c:124](../../progs/nuklear/nuklear_minios.c#L124)
 
 ```c
 long nk_sys_fb_info(int *w, int *h, int *pitch)
@@ -179,13 +219,15 @@ long nk_sys_fb_info(int *w, int *h, int *pitch)
 
 **Returns:** `long`
 
+*Calls:* [`minios_call4`](progs.minios_call.h.md#minios_call4)
+
 ---
 
 <a id="nk_rgb_available"></a>
 
 ### `nk_rgb_available`
 
-`function` | [progs/nuklear/nuklear_minios.c:147](../../progs/nuklear/nuklear_minios.c#L147)
+`function` | [progs/nuklear/nuklear_minios.c:144](../../progs/nuklear/nuklear_minios.c#L144)
 
 ```c
 int nk_rgb_available(void)
@@ -205,7 +247,7 @@ int nk_rgb_available(void)
 
 ### `nk_idx_to_rgb`
 
-`function` | [progs/nuklear/nuklear_minios.c:170](../../progs/nuklear/nuklear_minios.c#L170)
+`function` | [progs/nuklear/nuklear_minios.c:167](../../progs/nuklear/nuklear_minios.c#L167)
 
 ```c
 void nk_idx_to_rgb(int idx, unsigned char *r, unsigned char *g, unsigned char *b)
@@ -230,7 +272,7 @@ Resolve one hybrid palette index to its exact RGB triple (canvas and preview mir
 
 ### `nk_sys_mouse`
 
-`function` | [progs/nuklear/nuklear_minios.c:193](../../progs/nuklear/nuklear_minios.c#L193)
+`function` | [progs/nuklear/nuklear_minios.c:190](../../progs/nuklear/nuklear_minios.c#L190)
 
 ```c
 long nk_sys_mouse(int *xybw)
@@ -244,6 +286,8 @@ long nk_sys_mouse(int *xybw)
 
 **Returns:** `long`
 
+*Calls:* [`minios_call1`](progs.minios_call.h.md#minios_call1)
+
 *Called by:* [`nk_poll_input`](#nk_poll_input)
 
 ---
@@ -252,7 +296,7 @@ long nk_sys_mouse(int *xybw)
 
 ### `nk_sys_mouse_badptr`
 
-`function` | [progs/nuklear/nuklear_minios.c:198](../../progs/nuklear/nuklear_minios.c#L198)
+`function` | [progs/nuklear/nuklear_minios.c:195](../../progs/nuklear/nuklear_minios.c#L195)
 
 ```c
 long nk_sys_mouse_badptr(void)
@@ -264,7 +308,9 @@ Used by --selftest to prove the pointer validation, so a mutant that drops the b
 
 **Returns:** `long`
 
-> **Inherited:** Documentation from [`nk_sys_mouse_badptr`](#nk_sys_mouse_badptr) (progs/nuklear/nuklear_minios.h:51).
+> **Inherited:** Documentation from [`nk_sys_mouse_badptr`](#nk_sys_mouse_badptr) (progs/nuklear/nuklear_minios.h:56).
+
+*Calls:* [`minios_call1`](progs.minios_call.h.md#minios_call1)
 
 ---
 
@@ -272,7 +318,7 @@ Used by --selftest to prove the pointer validation, so a mutant that drops the b
 
 ### `nk_sys_nk_frame`
 
-`function` | [progs/nuklear/nuklear_minios.c:280](../../progs/nuklear/nuklear_minios.c#L280)
+`function` | [progs/nuklear/nuklear_minios.c:276](../../progs/nuklear/nuklear_minios.c#L276)
 
 ```c
 long nk_sys_nk_frame(int *origin)
@@ -286,7 +332,7 @@ long nk_sys_nk_frame(int *origin)
 
 **Returns:** `long`
 
-*Calls:* [`nk_rgb_available`](#nk_rgb_available)
+*Calls:* [`minios_call2`](progs.minios_call.h.md#minios_call2), [`nk_rgb_available`](#nk_rgb_available)
 
 ---
 
@@ -294,7 +340,7 @@ long nk_sys_nk_frame(int *origin)
 
 ### `nk_sys_gfx_set_title`
 
-`function` | [progs/nuklear/nuklear_minios.c:409](../../progs/nuklear/nuklear_minios.c#L409)
+`function` | [progs/nuklear/nuklear_minios.c:405](../../progs/nuklear/nuklear_minios.c#L405)
 
 ```c
 long nk_sys_gfx_set_title(const char *t)
@@ -310,7 +356,9 @@ int[2]: window content origin
 
 **Returns:** `long`
 
-> **Inherited:** Documentation from [`nk_sys_gfx_set_title`](#nk_sys_gfx_set_title) (progs/nuklear/nuklear_minios.h:53).
+> **Inherited:** Documentation from [`nk_sys_gfx_set_title`](#nk_sys_gfx_set_title) (progs/nuklear/nuklear_minios.h:58).
+
+*Calls:* [`minios_call1`](progs.minios_call.h.md#minios_call1)
 
 ---
 
@@ -318,7 +366,7 @@ int[2]: window content origin
 
 ### `nk_build_palette`
 
-`function` | [progs/nuklear/nuklear_minios.c:418](../../progs/nuklear/nuklear_minios.c#L418)
+`function` | [progs/nuklear/nuklear_minios.c:414](../../progs/nuklear/nuklear_minios.c#L414)
 
 ```c
 void nk_build_palette(unsigned char *pal768)
@@ -340,7 +388,7 @@ The desktop-exact hybrid palette lives once in progs/nk_palette.h; this wrapper 
 
 ### `nk_rasterize`
 
-`function` | [progs/nuklear/nuklear_minios.c:636](../../progs/nuklear/nuklear_minios.c#L636)
+`function` | [progs/nuklear/nuklear_minios.c:679](../../progs/nuklear/nuklear_minios.c#L679)
 
 ```c
 void nk_rasterize(struct nk_context *ctx)
@@ -354,7 +402,7 @@ Rasterize the Nuklear command list into the back-buffer.
 |---|---|---|---|
 | `ctx` | `struct nk_context *` |  |  |
 
-> **Inherited:** Documentation from [`nk_rasterize`](#nk_rasterize) (progs/nuklear/nuklear_minios.h:66).
+> **Inherited:** Documentation from [`nk_rasterize`](#nk_rasterize) (progs/nuklear/nuklear_minios.h:78).
 
 *Calls:* [`nk_rgb_available`](#nk_rgb_available)
 
@@ -364,7 +412,7 @@ Rasterize the Nuklear command list into the back-buffer.
 
 ### `nk_foreach`
 
-`function` | [progs/nuklear/nuklear_minios.c:641](../../progs/nuklear/nuklear_minios.c#L641)
+`function` | [progs/nuklear/nuklear_minios.c:684](../../progs/nuklear/nuklear_minios.c#L684)
 
 ```c
 nk_foreach(cmd, ctx)
@@ -376,7 +424,7 @@ nk_foreach(cmd, ctx)
 
 ### `nk_minios_font`
 
-`function` | [progs/nuklear/nuklear_minios.c:819](../../progs/nuklear/nuklear_minios.c#L819)
+`function` | [progs/nuklear/nuklear_minios.c:865](../../progs/nuklear/nuklear_minios.c#L865)
 
 ```c
 struct nk_user_font nk_minios_font(void)
@@ -386,7 +434,31 @@ The nk_user_font for this backend: 8x8 monospace.
 
 **Returns:** `nk_user_font`
 
-> **Inherited:** Documentation from [`nk_minios_font`](#nk_minios_font) (progs/nuklear/nuklear_minios.h:63).
+> **Inherited:** Documentation from [`nk_minios_font`](#nk_minios_font) (progs/nuklear/nuklear_minios.h:72).
+
+*Called by:* [`nk_ui_font`](#nk_ui_font)
+
+---
+
+<a id="nk_ui_font"></a>
+
+### `nk_ui_font`
+
+`function` | [progs/nuklear/nuklear_minios.c:887](../../progs/nuklear/nuklear_minios.c#L887)
+
+```c
+struct nk_user_font nk_ui_font(void)
+```
+
+The desktop's antialiased proportional face (etc/ui.fnt), or the 8x8 one when the file is missing or damaged.
+
+For apps with no character grid.
+
+**Returns:** `nk_user_font`
+
+> **Inherited:** Documentation from [`nk_ui_font`](#nk_ui_font) (progs/nuklear/nuklear_minios.h:75).
+
+*Calls:* [`ui_font_parse`](headers.ui_font.h.md#ui_font_parse), [`nk_minios_font`](#nk_minios_font)
 
 ---
 
@@ -394,7 +466,7 @@ The nk_user_font for this backend: 8x8 monospace.
 
 ### `nk_set_scancode_hook`
 
-`function` | [progs/nuklear/nuklear_minios.c:861](../../progs/nuklear/nuklear_minios.c#L861)
+`function` | [progs/nuklear/nuklear_minios.c:938](../../progs/nuklear/nuklear_minios.c#L938)
 
 ```c
 void nk_set_scancode_hook(nk_scancode_cb cb, void *ud)
@@ -413,7 +485,7 @@ void nk_set_scancode_hook(nk_scancode_cb cb, void *ud)
 
 ### `nk_poll_input`
 
-`function` | [progs/nuklear/nuklear_minios.c:961](../../progs/nuklear/nuklear_minios.c#L961)
+`function` | [progs/nuklear/nuklear_minios.c:1038](../../progs/nuklear/nuklear_minios.c#L1038)
 
 ```c
 void nk_poll_input(struct nk_context *ctx)
@@ -433,7 +505,7 @@ void nk_poll_input(struct nk_context *ctx)
 
 ### `nk_set_window_origin`
 
-`function` | [progs/nuklear/nuklear_minios.c:1000](../../progs/nuklear/nuklear_minios.c#L1000)
+`function` | [progs/nuklear/nuklear_minios.c:1077](../../progs/nuklear/nuklear_minios.c#L1077)
 
 ```c
 void nk_set_window_origin(int x, int y)
@@ -446,13 +518,15 @@ void nk_set_window_origin(int x, int y)
 | `x` | `int` |  |  |
 | `y` | `int` |  |  |
 
+*Called by:* [`main`](progs.settings.settings.c.md#main)
+
 ---
 
 <a id="nk_quit_requested"></a>
 
 ### `nk_quit_requested`
 
-`function` | [progs/nuklear/nuklear_minios.c:1008](../../progs/nuklear/nuklear_minios.c#L1008)
+`function` | [progs/nuklear/nuklear_minios.c:1085](../../progs/nuklear/nuklear_minios.c#L1085)
 
 ```c
 int nk_quit_requested(void)
@@ -486,7 +560,7 @@ Returns 1 once per gesture, then clears. Every NK app polls this per frame so no
 
 ### `program_invocation_short_name`
 
-`variable` `extern` | [progs/nuklear/nuklear_minios.c:27](../../progs/nuklear/nuklear_minios.c#L27)
+`variable` `extern` | [progs/nuklear/nuklear_minios.c:28](../../progs/nuklear/nuklear_minios.c#L28)
 
 ```c
 extern char *program_invocation_short_name;

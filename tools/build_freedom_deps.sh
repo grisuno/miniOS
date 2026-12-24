@@ -26,12 +26,14 @@
 # hash is skipped, so the script is idempotent and cheap to rerun.
 #
 # Usage:
-#   tools/build_freedom_deps.sh [--prefix DIR] [--cache DIR] [--jobs N]
+#   tools/build_freedom_deps.sh [--prefix DIR] [--cache DIR] [--jobs N] [--cross DIR]
 #
 # Inputs:
 #   --prefix DIR  install prefix (default: progs/freedomui/deps/prefix).
 #   --cache DIR   download and build area (default: progs/freedomui/deps/cache).
 #   --jobs N      parallel build jobs (default: online CPU count).
+#   --cross DIR   build for arm64 with the compiler tools/arm64_deps.sh put in
+#                 DIR (default: build for this machine).
 #   --help        print this help and exit.
 #
 # Outputs:
@@ -84,6 +86,7 @@ readonly REQUIRED_TOOLS="curl meson ninja pkg-config tar sha256sum make"
 PREFIX="${REPO_DIR}/progs/freedomui/deps/prefix"
 CACHE="${REPO_DIR}/progs/freedomui/deps/cache"
 JOBS="$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 1)"
+CROSS=""
 
 usage() {
     sed -n '2,/^set -euo pipefail/p' "$0" | sed '$d' | sed 's/^# \?//'
@@ -99,6 +102,7 @@ while [ $# -gt 0 ]; do
         --prefix)  PREFIX="${2:?--prefix needs an argument}"; shift 2 ;;
         --cache)   CACHE="${2:?--cache needs an argument}"; shift 2 ;;
         --jobs)    JOBS="${2:?--jobs needs an argument}"; shift 2 ;;
+        --cross)   CROSS="${2:?--cross needs an argument}"; shift 2 ;;
         --help|-h) usage; exit 0 ;;
         *)         echo "build_freedom_deps: unknown argument: $1" >&2; usage >&2; exit 2 ;;
     esac
@@ -120,6 +124,14 @@ CACHE="$(cd "${CACHE}" && pwd)"
 export PKG_CONFIG_PATH="${PREFIX}/lib/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}"
 export CFLAGS="-O2 -fno-plt"
 export CXXFLAGS="-O2 -fno-plt"
+MESON_CROSS=()
+CURL_CROSS=()
+if [ -n "${CROSS}" ]; then
+    [ -f "${CROSS}/cross.ini" ] || die "no cross.ini in ${CROSS}: run tools/arm64_deps.sh"
+    MESON_CROSS=(--cross-file "${CROSS}/cross.ini")
+    CURL_CROSS=(--host=aarch64-linux-gnu "CC=${CROSS}/cc" AR=llvm-ar RANLIB=llvm-ranlib
+                "PKG_CONFIG=${CROSS}/pkg-config")
+fi
 
 # fetch NAME URL SHA256: download into the cache once and verify the hash.
 fetch() {
@@ -163,7 +175,7 @@ meson_static() {
     meson setup "${build}" "${src}" \
         --prefix "${PREFIX}" --libdir lib \
         --default-library=static --buildtype=release \
-        -Dwrap_mode=nodownload "$@"
+        -Dwrap_mode=nodownload "${MESON_CROSS[@]}" "$@"
     ninja -C "${build}" -j "${JOBS}" install
 }
 
@@ -222,7 +234,7 @@ build_curl() {
             --without-libidn2 --without-libssh2 --without-libssh \
             --without-nghttp2 --without-nghttp3 --without-ngtcp2 \
             --without-gssapi --without-librtmp --without-libgsasl \
-            --with-ca-bundle="${CURL_CA_BUNDLE}" --without-ca-path
+            --with-ca-bundle="${CURL_CA_BUNDLE}" --without-ca-path "${CURL_CROSS[@]}"
         make -j "${JOBS}"
         make install
     )

@@ -25,7 +25,7 @@ flowchart LR
 
 ### `ktime_ms`
 
-`function` | [kernel/time.c:33](../../kernel/time.c#L33)
+`function` | [kernel/time.c:31](../../kernel/time.c#L31)
 
 ```c
 unsigned long ktime_ms(void)
@@ -37,7 +37,7 @@ Used only by the deadline polls below.
 
 **Returns:** `unsigned long`
 
-> **Inherited:** Documentation from [`ktime_ms`](#ktime_ms) (headers/kernel.h:25).
+> **Inherited:** Documentation from [`ktime_ms`](#ktime_ms) (headers/arch/x86/port_io.h:13).
 
 ---
 
@@ -45,7 +45,7 @@ Used only by the deadline polls below.
 
 ### `ktime_us`
 
-`function` | [kernel/time.c:41](../../kernel/time.c#L41)
+`function` | [kernel/time.c:39](../../kernel/time.c#L39)
 
 ```c
 unsigned long ktime_us(void)

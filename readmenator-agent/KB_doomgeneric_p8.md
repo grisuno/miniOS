@@ -64,7 +64,7 @@ P_PathTraverse
   fixed_t		y2,
   int			flags,...`
   - `bulletslope` (variable, line 731) `extern fixed_t bulletslope;`
-- Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/m_bbox.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`
+- Depends on: `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/m_bbox.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`
 
 ## progs/doomgeneric/p_mobj.c
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -117,7 +117,7 @@ P_SpawnPlayerMissile
   - `attackrange` (variable, line 848) `extern fixed_t attackrange;`
   - `STOPSPEED` (macro, line 105) `#define STOPSPEED`
   - `FRICTION` (macro, line 106) `#define FRICTION`
-- Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/p_mobj.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -145,7 +145,7 @@ EV_DoPlat
   - `EV_StopPlat` (function, line 263) `void EV_StopPlat(line_t* line)`
   - `P_AddActivePlat` (function, line 278) `void P_AddActivePlat(plat_t* plat)`
   - `P_RemoveActivePlat` (function, line 291) `void P_RemoveActivePlat(plat_t* plat)`
-- Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/p_pspr.c
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -318,7 +318,7 @@ A_BFGsound
   - `saveg_write_enum` (macro, line 198) `#define saveg_write_enum`
   - `saveg_read_think_t` (macro, line 266) `#define saveg_read_think_t`
   - `saveg_write_think_t` (macro, line 267) `#define saveg_write_think_t`
-- Depends on: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/p_saveg.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/p_saveg.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/p_saveg.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -341,6 +341,7 @@ A_BFGsound
   - `savegame_error` (variable, line 59) `extern boolean savegame_error;`
   - `__P_SAVEG__` (macro, line 21) `#define __P_SAVEG__`
   - `SAVESTRINGSIZE` (macro, line 27) `#define SAVESTRINGSIZE`
+- Depends on: `arch/arm64/libc/stdio.h`
 - Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/p_saveg.c`
 
 ## progs/doomgeneric/p_setup.c
@@ -472,7 +473,7 @@ P_ShootSpecialLine
   - `MAX_ADJOINING_SECTORS` (macro, line 327) `#define MAX_ADJOINING_SECTORS`
   - `DONUT_FLOORHEIGHT_DEFAULT` (macro, line 1175) `#define DONUT_FLOORHEIGHT_DEFAULT`
   - `DONUT_FLOORPIC_DEFAULT` (macro, line 1176) `#define DONUT_FLOORPIC_DEFAULT`
-- Depends on: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 
 Next: [KB_doomgeneric_p9.md](KB_doomgeneric_p9.md)

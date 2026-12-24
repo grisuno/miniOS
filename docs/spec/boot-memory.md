@@ -79,16 +79,45 @@ identity region for the loaded image, built by the entry, not by
 firmware), and INT 13h code paths stay untouched: one image boots
 both ways, selected by firmware, never by build flag.
 
+### UEFI loader contract (`boot/uefi_stub.c`)
+- Messages go to the firmware console and to COM1 until boot services end, then
+  to COM1 only; a fatal condition stays on the screen.
+- Graphics come from GOP. A mode between 1024x768 and 1920x1200 is kept;
+  outside that range the largest BGR mode inside it is set. The framebuffer
+  base is handed over as 64 bits (`VBE_INFO_VALID_64`). Known limit: a firmware
+  that only offers RGB order shows red and blue exchanged.
+- The kernel's range must be RAM the firmware releases, and the loader itself
+  must lie above it, or the boot stops with a message. Reserved pages in the
+  low zone only produce a warning: common laptops keep one there.
+- The same source is built twice: `BOOTX64.EFI`, and `BOOTIA32.EFI` for the
+  32-bit firmware some machines with a 64-bit processor carry. `uintn` is the
+  firmware's word. The last step, `uefi_tramp`, enters 64-bit mode from 32-bit
+  protected mode in the second. A processor without 64-bit mode is refused with
+  a message. Test: the "32-bit UEFI firmware" scenario, with Debian's
+  `ovmf-ia32` or `OVMF32_CODE=<path>`; without it the scenario is skipped.
+- `ExitBootServices` is retried with a fresh memory map while the key is stale.
+
+### Processor check
+Stage 2 verifies CPUID, long mode and NX and prints `MiniOS needs a 64-bit
+processor (long mode and NX)` instead of resetting. 32-bit x86 processors are
+not a target.
+
 ### Disk layout
 ```
 LBA 0        stage 1
 LBA 1 .. 8   stage 2
 LBA 9 ..     kernel image (kernel.bin, ramdisk embedded)
 2048-aligned MiniFS partition (minifs.bin), found by superblock probe
-64 MB swap hole (131072 sectors), reserved, no writer today
-FAT32 reference image (etc/fat.img), superfloppy, no MBR entry
-ext4 reference image (etc/ext4.img), superfloppy, no MBR entry
+64 MB swap partition (131072 sectors, type 0x82), unwired today
+FAT32 reference image (etc/fat.img), no MBR entry
+ext4 reference image (etc/ext4.img), type 0x83
+EFI system partition (34 MB FAT16, type 0xEF): EFI/BOOT/BOOTX64.EFI,
+             EFI/BOOT/BOOTIA32.EFI, kernel.bin
 ```
+The same `os.img` boots on a BIOS (stage 1 is in sector 0) and on UEFI (the
+firmware finds the system partition). `tools/mbr_table.py` writes the four
+partition entries and refuses overlaps, entries past the disk, and boot code
+that reaches the table.
 `KERNEL_SECTORS` is supplied by the build from the size of `kernel.bin`; the
 LBA constants come from `bootdefs.h` so the Makefile and the assembly cannot
 disagree.
@@ -106,11 +135,9 @@ and every part of it is located by a PROBE, never by a computed offset:
   ramdisk-size fallback, which underestimates the kernel image and lands
   before the real partition. See `docs/spec/shell-fs.md` ("MiniFS mount is a
   superblock probe").
-- The 64 MB hole after MiniFS is the reserved swap area (131072 sectors,
-  the same size as `SWAP_MAX_SECTORS` in `kernel/mm/swap.c:21`). Nothing
-  writes it today: the swap-out path is unwired (the isolated-window spawn
-  path superseded it) and, when it does run, it addresses the LAST 131072
-  sectors of the disk (`kernel/mm/swap.c:41-45`), not this hole.
+- The 64 MB after MiniFS are the swap partition. The swap path is unwired; when
+  it runs it writes only to a type 0x82 entry that lies inside the disk and is
+  large enough, never to an assumed offset.
 - The FAT32 and ext4 reference images are appended past the swap hole as
   superfloppies: `os.img` carries no partition table for them, so the
   drivers find them exactly as they find a filesystem on real hardware —
@@ -118,8 +145,7 @@ and every part of it is located by a PROBE, never by a computed offset:
   2048-aligned magic scan for superfloppy layouts (GPT protective degrades
   to the scan). That is what lets `fat ls hd0` and `ext4 ls hd0` exercise
   the device path end to end against `os.img` (`docs/spec/shell-fs.md`).
-  The USB image (`os.usb.img`) adds one MBR partition over the whole tail
-  for `fdisk`/`parted`; the bootloader reads raw LBAs and ignores it.
+  `os.usb.img` is a copy of `os.img` kept for the USB workflow.
 
 ### VESA/VBE probe (before long mode kills BIOS video)
 Stage 2 probes VESA BIOS Extensions while the BIOS video services are still

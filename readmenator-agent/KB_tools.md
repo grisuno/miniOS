@@ -7,14 +7,24 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md), [KB_tools_p
 - Language: c
 - Symbols:
   - `main` (function, line 14) `int main(void)`
-- Depends on: `progs/minios_abi.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/minios_abi.h`
+
+## tools/arm64_deps.sh
+- Doc: Libraries for the arm64 programs that need more than the cross C library: the full FreeDom, the...
+- Layer: utility
+- Language: sh
+- Symbols:
+  - `usage` (function, line 62)
+  - `die` (function, line 66)
+  - `unpack_package` (function, line 93)
+  - `write_driver` (function, line 122)
 
 ## tools/boot_run.sh
 - Doc: boot the MiniOS image in QEMU and drive the shell over the serial console with a list of...
 - Layer: utility
 - Language: sh
 - Symbols:
-  - `wait_for` (function, line 31)
+  - `wait_for` (function, line 32)
 
 ## tools/boot_wl.py
 - Doc: boot the miniOS Wayland-mini desktop in one step.
@@ -36,7 +46,7 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md), [KB_tools_p
   - `qmp` (method, line 165) `def qmp(self, obj)`
   - `headless` (method, line 182) `def headless(self)`
   - `proxy` (method, line 195) `def proxy(self)`
-- Depends on: `kernel/time.c`
+- Depends on: `kernel/select.c`
 
 ## tools/check_abi_numbers.py
 - Doc: MiniOS syscall numbers vs Linux x86-64 truth.
@@ -56,6 +66,16 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md), [KB_tools_p
 - Symbols:
   - `load_parser` (function, line 22) `def load_parser()`
   - `main` (function, line 31) `def main()`
+
+## tools/check_arch_coupling.py
+- Doc: gate on x86 coupling outside the architecture layer.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `Config` (class, line 29) `class Config`
+  - `scan` (function, line 47) `def scan(root)`
+  - `load_baseline` (function, line 65) `def load_baseline()`
+  - `main` (function, line 76) `def main(argv)`
 
 ## tools/check_cohesion.py
 - Doc: Architectural cohesion gate for MiniOS CI.
@@ -105,6 +125,26 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md), [KB_tools_p
   - `parse_mutations` (function, line 58) `def parse_mutations(text)`
   - `anchor_matches` (function, line 84) `def anchor_matches(repo, target, expr)`
   - `main` (function, line 105) `def main()`
+
+## tools/check_no_telemetry.py
+- Doc: No-telemetry gate for the first-party runtime sources.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `Config` (class, line 23) `class Config`
+  - `scan_files` (function, line 47) `def scan_files(cfg)`
+  - `check_file` (function, line 55) `def check_file(path, cfg)`
+  - `main` (function, line 72) `def main()`
+
+## tools/check_one_boot.py
+- Doc: judge a transcript of `sh src/test_all.sh`.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `Config` (class, line 22) `class Config`
+  - `judge` (function, line 47) `def judge(text)`
+  - `selftest` (function, line 73) `def selftest()`
+  - `main` (function, line 84) `def main(argv)`
 
 ## tools/check_provenance.py
 - Doc: Provenance gate for vendored dependencies.
@@ -201,6 +241,16 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md), [KB_tools_p
 - Layer: utility
 - Language: py
 
+## tools/filter_menu.py
+- Doc: Keep only the dock and start-menu entries an image can run.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `Config` (class, line 18) `class Config`
+  - `rewrite_command` (function, line 27) `def rewrite_command(command, present, alias)`
+  - `filter_lines` (function, line 41) `def filter_lines(lines, present, alias)`
+  - `main` (function, line 55) `def main(argv)`
+
 ## tools/gdb_repro.py
 - Doc: — drive a graphics-program sequence under the GDB stub.
 - Layer: utility
@@ -210,7 +260,7 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md), [KB_tools_p
   - `main` (function, line 27) `def main()`
   - `send` (function, line 65) `def send(line)`
   - `quit_doom` (function, line 70) `def quit_doom()`
-- Depends on: `kernel/time.c`
+- Depends on: `kernel/select.c`
 
 ## tools/gen_avatar.py
 - Doc: Generate the desktop profile avatar as a C header.
@@ -306,6 +356,17 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md), [KB_tools_p
   - `usage` (function, line 40)
   - `wizard` (function, line 56)
 
+## tools/mbr_table.py
+- Doc: write the four primary entries of a disk image's MBR.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `Config` (class, line 20) `class Config`
+  - `parse` (function, line 33) `def parse(text)`
+  - `check_layout` (function, line 44) `def check_layout(entries, total)`
+  - `write_table` (function, line 55) `def write_table(path, entries)`
+  - `main` (function, line 74) `def main(argv)`
+
 ## tools/minifs_dump.py
 - Doc: Dump/inspect a MiniFS filesystem image.
 - Layer: utility
@@ -387,7 +448,7 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md), [KB_tools_p
   - `request` (method, line 56) `def request(self, method, params)`
   - `tool` (method, line 77) `def tool(self, name, params)`
   - `close` (method, line 87) `def close(self)`
-- Depends on: `kernel/time.c`
+- Depends on: `kernel/select.c`
 
 ## tools/minios_gui.py
 - Doc: — inject VGA-mode input and capture the framebuffer.
@@ -403,73 +464,7 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md), [KB_tools_p
   - `mouse` (method, line 98) `def mouse(self, dx, dy, click)`
   - `key` (method, line 108) `def key(self, qcode, up)`
   - `screendump` (method, line 114) `def screendump(self, path)`
-- Depends on: `kernel/time.c`
-
-## tools/minios_hyper.py
-- Doc: host-side ring-minus-one debugger for MiniOS.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `HyperConfig` (class, line 50) `class HyperConfig`
-  - `RspCodec` (class, line 73) `class RspCodec`
-  - `QmpChannel` (class, line 96) `class QmpChannel`
-  - `GdbChannel` (class, line 152) `class GdbChannel`
-  - `Guest` (class, line 211) `class Guest`
-  - `FrameDiff` (class, line 339) `class FrameDiff`
-  - `HyperChecks` (class, line 409) `class HyperChecks`
-  - `run_selftest` (function, line 491) `def run_selftest()`
-  - `run_boot` (function, line 523) `def run_boot(checks, extra_shell, interactive)`
-  - `repl` (function, line 561) `def repl(guest)`
-  - `main` (function, line 591) `def main(argv)`
-  - `encode` (method, line 77) `def encode(payload)`
-  - `decode` (method, line 85) `def decode(frame)`
-  - `__init__` (method, line 99) `def __init__(self, path)`
-  - `_roundtrip` (method, line 109) `def _roundtrip(self, obj)`
-  - `raw` (method, line 117) `def raw(self, obj)`
-  - `screendump` (method, line 121) `def screendump(self, path)`
-  - `rel` (method, line 126) `def rel(self, dx, dy)`
-  - `key` (method, line 132) `def key(self, qcode)`
-  - `status` (method, line 141) `def status(self)`
-  - `close` (method, line 145) `def close(self)`
-  - `__init__` (method, line 155) `def __init__(self, port)`
-  - `_drain` (method, line 162) `def _drain(self)`
-  - `_cmd` (method, line 168) `def _cmd(self, payload)`
-  - `regs` (method, line 181) `def regs(self)`
-  - `read_mem` (method, line 185) `def read_mem(self, addr, length)`
-  - `halt` (method, line 195) `def halt(self)`
-  - `cont` (method, line 201) `def cont(self)`
-  - `close` (method, line 204) `def close(self)`
-  - `__init__` (method, line 214) `def __init__(self, with_gdb)`
-  - `_ser` (method, line 248) `def _ser(self)`
-  - `_reader` (method, line 260) `def _reader(self)`
-  - `snapshot` (method, line 276) `def snapshot(self)`
-  - `wait_for` (method, line 280) `def wait_for(self, marker, timeout)`
-  - `send` (method, line 288) `def send(self, line, settle)`
-  - `qmp_chan` (method, line 298) `def qmp_chan(self)`
-  - `gdb_chan` (method, line 303) `def gdb_chan(self)`
-  - `dump` (method, line 308) `def dump(self, name)`
-  - `stop` (method, line 314) `def stop(self)`
-  - `mean_diff` (method, line 343) `def mean_diff(a_path, b_path)`
-  - `cursor_positions` (method, line 356) `def cursor_positions(shot_path)`
-  - `count_cursors` (method, line 394) `def count_cursors(shot_path)`
-  - `moved_cursors` (method, line 399) `def moved_cursors(before_path, after_path)`
-  - `__init__` (method, line 412) `def __init__(self, guest)`
-  - `vga_idle` (method, line 415) `def vga_idle(self)`
-  - `vga_cursor` (method, line 427) `def vga_cursor(self)`
-  - `gfx_frames` (method, line 439) `def gfx_frames(self)`
-  - `pixel_oob` (method, line 452) `def pixel_oob(self)`
-  - `sys_trace` (method, line 465) `def sys_trace(self)`
-  - `_last_frames` (method, line 476) `def _last_frames(self)`
-  - `check` (function, line 495) `def check(ok, msg)`
-- Depends on: `kernel/time.c`
-
-## tools/mkcpyzip.py
-- Doc: pack a CPython Lib tree into a zipimport stdlib.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `build_zip` (function, line 22) `def build_zip(lib_dir, out_zip, skip)`
-  - `main` (function, line 41) `def main()`
+- Depends on: `kernel/select.c`
 
 
 Next: [KB_tools_p2.md](KB_tools_p2.md)

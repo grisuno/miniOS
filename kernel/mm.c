@@ -13,24 +13,11 @@
 
 unsigned long kheap_size;
 
-/* RAM top from the CMOS extended-memory count (the identity map covers
- * the first gigabyte; nothing else reports the installed size). 0 when
- * the firmware left the count empty. */
-static unsigned long kheap_ram_top(void) {
-    unsigned long units;
-    outb(CMOS_INDEX_PORT, CMOS_REG_EXTMEM_LO);
-    units = inb(CMOS_DATA_PORT);
-    outb(CMOS_INDEX_PORT, CMOS_REG_EXTMEM_HI);
-    units |= (unsigned long)inb(CMOS_DATA_PORT) << 8;
-    if (units == 0) return 0;
-    return CMOS_EXTMEM_BASE + units * CMOS_EXTMEM_UNIT;
-}
-
 /* Build the heap over [HEAP_BASE, HEAP_BASE + kheap_size): the layout
  * maximum, never past the installed RAM (a smaller machine must not be
  * handed memory that does not exist). */
 void kallocator_init(void) {
-    unsigned long top = kheap_ram_top();
+    unsigned long top = arch_ram_top();
     kheap_size = HEAP_SIZE;
     if (top > HEAP_BASE && top - HEAP_BASE < kheap_size)
         kheap_size = (top - HEAP_BASE) & ~(KMALLOC_PAGE - 1UL);

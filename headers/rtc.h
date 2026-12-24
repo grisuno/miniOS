@@ -26,6 +26,16 @@ static inline long rtc_days_from_civil(long y, long m, long d) {
     return era * 146097 + doe - 719468;
 }
 
+/** Docstring: The inverse for days since 1970-01-01, 0 or later. */
+static inline void rtc_civil_from_days(long days, int *y, int *m, int *d) {
+    long z = days + 719468, era = z / 146097, doe = z - era * 146097;
+    long yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    long doy = doe - (365 * yoe + yoe / 4 - yoe / 100), mp = (5 * doy + 2) / 153;
+    *d = (int)(doy - (153 * mp + 2) / 5 + 1);
+    *m = (int)(mp < 10 ? mp + 3 : mp - 9);
+    *y = (int)(yoe + era * 400 + (*m <= 2));
+}
+
 /* Wall-clock seconds since the Unix epoch from one RTC snapshot.
  * Returns 1 and stores the value, or 0 on any RTC failure (caller
  * decides the fallback; TLS treats 0 as "no clock" and fails the

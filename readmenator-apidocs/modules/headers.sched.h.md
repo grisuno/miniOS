@@ -150,7 +150,7 @@ Forward: full view lives in kernel.h (needs KFILE first); the PCB only carries a
 
 ### `limit`
 
-`type_alias` | [headers/sched.h:415](../../headers/sched.h#L415)
+`type_alias` | [headers/sched.h:413](../../headers/sched.h#L413)
 
 ```c
 typedef struct __attribute__((packed)) { uint16_t limit;
@@ -320,7 +320,7 @@ kfd_view_t *kfd_view_root(void);
 
 **Returns:** `* RLIM_AS total user`
 
-*Called by:* [`LogBuffer.bytes_from`](mcp.minios_mcp.py.md#logbuffer-bytes_from), [`SNDDMA_Shutdown`](progs.quake2generic.snddma_minios.c.md#snddma_shutdown), [`make_png`](tools.gen_icons.py.md#make_png), [`FS.read`](tools.minifs_dump.py.md#fs-read), [`FSCK.inode_crc_ok`](tools.minifs_fsck.py.md#fsck-inode_crc_ok), [`FSCK.read`](tools.minifs_fsck.py.md#fsck-read), [`FS.read_file`](tools.minifs_saves.py.md#fs-read_file), [`FS.read_file_raw`](tools.minifs_saves.py.md#fs-read_file_raw), [`MiniFS.add_dir_entry`](tools.mkfs.minifs.py.md#minifs-add_dir_entry), [`MiniFS.create_root`](tools.mkfs.minifs.py.md#minifs-create_root), [`MiniFS.inode_set_block`](tools.mkfs.minifs.py.md#minifs-inode_set_block), [`MiniFS.inode_set_size`](tools.mkfs.minifs.py.md#minifs-inode_set_size) and 6 more
+*Called by:* [`LogBuffer.bytes_from`](mcp.minios_mcp.py.md#logbuffer-bytes_from), [`SNDDMA_Shutdown`](progs.quake2generic.snddma_minios.c.md#snddma_shutdown), [`make_png`](tools.gen_icons.py.md#make_png), [`write_table`](tools.mbr_table.py.md#write_table), [`FS.read`](tools.minifs_dump.py.md#fs-read), [`FSCK.inode_crc_ok`](tools.minifs_fsck.py.md#fsck-inode_crc_ok), [`FSCK.read`](tools.minifs_fsck.py.md#fsck-read), [`FS.read_file`](tools.minifs_saves.py.md#fs-read_file), [`FS.read_file_raw`](tools.minifs_saves.py.md#fs-read_file_raw), [`MiniFS.add_dir_entry`](tools.mkfs.minifs.py.md#minifs-add_dir_entry), [`MiniFS.create_root`](tools.mkfs.minifs.py.md#minifs-create_root), [`MiniFS.inode_set_block`](tools.mkfs.minifs.py.md#minifs-inode_set_block) and 8 more
 
 ---
 
@@ -366,7 +366,7 @@ The current pid's frame, or 0 outside a ring-3 syscall.
 
 ### `sched_idle_on_kernel_cr3`
 
-`function` | [headers/sched.h:399](../../headers/sched.h#L399)
+`function` | [headers/sched.h:397](../../headers/sched.h#L397)
 
 ```c
 int sched_idle_on_kernel_cr3(int cpu);
@@ -388,7 +388,7 @@ int sched_idle_on_kernel_cr3(int cpu);
 
 ### `__attribute__`
 
-`function` | [headers/sched.h:415](../../headers/sched.h#L415)
+`function` | [headers/sched.h:413](../../headers/sched.h#L413)
 
 ```c
 typedef struct __attribute__((packed))
@@ -404,13 +404,15 @@ Exported IDTR for APs to load during SMP bring-up.
 
 **Returns:** `typedef`
 
+*Called by:* [`REGIONS_MAX`](arch.arm64.user.c.md#regions_max)
+
 ---
 
 <a id="sched_init"></a>
 
 ### `sched_init`
 
-`function` | [headers/sched.h:419](../../headers/sched.h#L419)
+`function` | [headers/sched.h:417](../../headers/sched.h#L417)
 
 ```c
 void sched_init(void);
@@ -426,7 +428,7 @@ void sched_init(void);
 
 ### `kstack_report`
 
-`function` | [headers/sched.h:420](../../headers/sched.h#L420)
+`function` | [headers/sched.h:418](../../headers/sched.h#L418)
 
 ```c
 void kstack_report(void);
@@ -438,7 +440,7 @@ void kstack_report(void);
 
 ### `schedtop_report`
 
-`function` | [headers/sched.h:421](../../headers/sched.h#L421)
+`function` | [headers/sched.h:419](../../headers/sched.h#L419)
 
 ```c
 void schedtop_report(void);
@@ -450,7 +452,7 @@ void schedtop_report(void);
 
 ### `irqstat_report`
 
-`function` | [headers/sched.h:422](../../headers/sched.h#L422)
+`function` | [headers/sched.h:420](../../headers/sched.h#L420)
 
 ```c
 void irqstat_report(void);
@@ -462,7 +464,7 @@ void irqstat_report(void);
 
 ### `gdb_regs_report`
 
-`function` | [headers/sched.h:423](../../headers/sched.h#L423)
+`function` | [headers/sched.h:421](../../headers/sched.h#L421)
 
 ```c
 void gdb_regs_report(int pid);
@@ -482,7 +484,7 @@ void gdb_regs_report(int pid);
 
 ### `gdb_dump_report`
 
-`function` | [headers/sched.h:424](../../headers/sched.h#L424)
+`function` | [headers/sched.h:422](../../headers/sched.h#L422)
 
 ```c
 void gdb_dump_report(unsigned long addr, unsigned long len);
@@ -501,7 +503,7 @@ void gdb_dump_report(unsigned long addr, unsigned long len);
 
 ### `tss_init_ap`
 
-`function` | [headers/sched.h:428](../../headers/sched.h#L428)
+`function` | [headers/sched.h:426](../../headers/sched.h#L426)
 
 ```c
 void tss_init_ap(int cpu);
@@ -519,7 +521,7 @@ void tss_init_ap(int cpu);
 
 ### `smp_ap_idle_loop`
 
-`function` | [headers/sched.h:429](../../headers/sched.h#L429)
+`function` | [headers/sched.h:427](../../headers/sched.h#L427)
 
 ```c
 void smp_ap_idle_loop(void);
@@ -531,7 +533,7 @@ void smp_ap_idle_loop(void);
 
 ### `proc_create`
 
-`function` | [headers/sched.h:430](../../headers/sched.h#L430)
+`function` | [headers/sched.h:428](../../headers/sched.h#L428)
 
 ```c
 int proc_create(const char *name, int parent_pid);
@@ -552,7 +554,7 @@ int proc_create(const char *name, int parent_pid);
 
 ### `proc_get`
 
-`function` | [headers/sched.h:431](../../headers/sched.h#L431)
+`function` | [headers/sched.h:429](../../headers/sched.h#L429)
 
 ```c
 proc_t *proc_get(int pid);
@@ -574,7 +576,7 @@ proc_t *proc_get(int pid);
 
 ### `schedule`
 
-`function` | [headers/sched.h:432](../../headers/sched.h#L432)
+`function` | [headers/sched.h:430](../../headers/sched.h#L430)
 
 ```c
 void schedule(void);
@@ -588,7 +590,7 @@ void schedule(void);
 
 ### `sched_set_nice`
 
-`function` | [headers/sched.h:433](../../headers/sched.h#L433)
+`function` | [headers/sched.h:431](../../headers/sched.h#L431)
 
 ```c
 int sched_set_nice(int pid, int nice);
@@ -609,7 +611,7 @@ int sched_set_nice(int pid, int nice);
 
 ### `seccomp_deny_one`
 
-`function` | [headers/sched.h:434](../../headers/sched.h#L434)
+`function` | [headers/sched.h:432](../../headers/sched.h#L432)
 
 ```c
 int seccomp_deny_one(int pid, int n);
@@ -632,7 +634,7 @@ int seccomp_deny_one(int pid, int n);
 
 ### `seccomp_allow_one`
 
-`function` | [headers/sched.h:435](../../headers/sched.h#L435)
+`function` | [headers/sched.h:433](../../headers/sched.h#L433)
 
 ```c
 int seccomp_allow_one(int pid, int n);
@@ -655,7 +657,7 @@ int seccomp_allow_one(int pid, int n);
 
 ### `seccomp_denied`
 
-`function` | [headers/sched.h:436](../../headers/sched.h#L436)
+`function` | [headers/sched.h:434](../../headers/sched.h#L434)
 
 ```c
 int seccomp_denied(int pid, int n);
@@ -676,7 +678,7 @@ int seccomp_denied(int pid, int n);
 
 ### `rlimit_cpu_exceeded`
 
-`function` | [headers/sched.h:437](../../headers/sched.h#L437)
+`function` | [headers/sched.h:435](../../headers/sched.h#L435)
 
 ```c
 int rlimit_cpu_exceeded(int pid);
@@ -696,7 +698,7 @@ int rlimit_cpu_exceeded(int pid);
 
 ### `rlimit_cpu_tick`
 
-`function` | [headers/sched.h:438](../../headers/sched.h#L438)
+`function` | [headers/sched.h:436](../../headers/sched.h#L436)
 
 ```c
 void rlimit_cpu_tick(int pid);
@@ -716,7 +718,7 @@ void rlimit_cpu_tick(int pid);
 
 ### `switch_to`
 
-`function` | [headers/sched.h:439](../../headers/sched.h#L439)
+`function` | [headers/sched.h:437](../../headers/sched.h#L437)
 
 ```c
 void switch_to(proc_t *prev, proc_t *next);
@@ -737,7 +739,7 @@ void switch_to(proc_t *prev, proc_t *next);
 
 ### `switch_to_notrap`
 
-`function` | [headers/sched.h:440](../../headers/sched.h#L440)
+`function` | [headers/sched.h:438](../../headers/sched.h#L438)
 
 ```c
 void switch_to_notrap(proc_t *prev, proc_t *next);
@@ -758,7 +760,7 @@ void switch_to_notrap(proc_t *prev, proc_t *next);
 
 ### `switch_save_only`
 
-`function` | [headers/sched.h:441](../../headers/sched.h#L441)
+`function` | [headers/sched.h:439](../../headers/sched.h#L439)
 
 ```c
 void switch_save_only(proc_t *prev);
@@ -778,7 +780,7 @@ void switch_save_only(proc_t *prev);
 
 ### `resume_iretq`
 
-`function` | [headers/sched.h:448](../../headers/sched.h#L448)
+`function` | [headers/sched.h:446](../../headers/sched.h#L446)
 
 ```c
 void resume_iretq(void);
@@ -790,13 +792,13 @@ void resume_iretq(void);
 
 ### `yield`
 
-`function` | [headers/sched.h:449](../../headers/sched.h#L449)
+`function` | [headers/sched.h:447](../../headers/sched.h#L447)
 
 ```c
 void yield(void);
 ```
 
-*Called by:* [`sys_linux_yield`](kernel.syscalls_proc.c.md#sys_linux_yield), [`net_sys_poll`](net.net.c.md#net_sys_poll), [`net_sys_recvfrom`](net.net.c.md#net_sys_recvfrom), [`RTL_TX_YIELD_EVERY`](net.rtl8139.c.md#rtl_tx_yield_every)
+*Called by:* [`arm64_syscall`](arch.arm64.linux_sys.c.md#arm64_syscall), [`arm64_user_irq`](arch.arm64.user.c.md#arm64_user_irq), [`intel_nic_send`](drivers.intel_nic.c.md#intel_nic_send), [`kfile_user_read`](kernel.kfd_io.c.md#kfile_user_read), [`kfile_user_write`](kernel.kfd_io.c.md#kfile_user_write), [`pty_read`](kernel.pty.c.md#pty_read), [`pty_write`](kernel.pty.c.md#pty_write), [`sys_linux_yield`](kernel.syscalls_proc.c.md#sys_linux_yield), [`net_sys_poll`](net.net.c.md#net_sys_poll), [`net_sys_recvfrom`](net.net.c.md#net_sys_recvfrom), [`net_sys_unix_recv`](net.net.c.md#net_sys_unix_recv), [`net_sys_unix_send`](net.net.c.md#net_sys_unix_send) and 1 more
 
 ---
 
@@ -804,7 +806,7 @@ void yield(void);
 
 ### `do_exit`
 
-`function` | [headers/sched.h:450](../../headers/sched.h#L450)
+`function` | [headers/sched.h:448](../../headers/sched.h#L448)
 
 ```c
 void do_exit(int code);
@@ -822,7 +824,7 @@ void do_exit(int code);
 
 ### `do_clone`
 
-`function` | [headers/sched.h:451](../../headers/sched.h#L451)
+`function` | [headers/sched.h:449](../../headers/sched.h#L449)
 
 ```c
 long do_clone(long flags, long newsp);
@@ -845,7 +847,7 @@ long do_clone(long flags, long newsp);
 
 ### `do_fork`
 
-`function` | [headers/sched.h:452](../../headers/sched.h#L452)
+`function` | [headers/sched.h:450](../../headers/sched.h#L450)
 
 ```c
 long do_fork(void);
@@ -861,7 +863,7 @@ long do_fork(void);
 
 ### `do_fork_ex`
 
-`function` | [headers/sched.h:453](../../headers/sched.h#L453)
+`function` | [headers/sched.h:451](../../headers/sched.h#L451)
 
 ```c
 long do_fork_ex(uint64_t set_tid, uint64_t clear_tid);
@@ -882,7 +884,7 @@ long do_fork_ex(uint64_t set_tid, uint64_t clear_tid);
 
 ### `do_linux_clone`
 
-`function` | [headers/sched.h:454](../../headers/sched.h#L454)
+`function` | [headers/sched.h:452](../../headers/sched.h#L452)
 
 ```c
 long do_linux_clone(unsigned long flags, unsigned long newsp, unsigned long ptid, unsigned long ctid, unsigned long tls);
@@ -908,7 +910,7 @@ long do_linux_clone(unsigned long flags, unsigned long newsp, unsigned long ptid
 
 ### `do_group_exit`
 
-`function` | [headers/sched.h:456](../../headers/sched.h#L456)
+`function` | [headers/sched.h:454](../../headers/sched.h#L454)
 
 ```c
 void do_group_exit(int code);
@@ -926,7 +928,7 @@ void do_group_exit(int code);
 
 ### `mm_view_claim_current`
 
-`function` | [headers/sched.h:457](../../headers/sched.h#L457)
+`function` | [headers/sched.h:455](../../headers/sched.h#L455)
 
 ```c
 void mm_view_claim_current(void);
@@ -940,7 +942,7 @@ void mm_view_claim_current(void);
 
 ### `do_kill_code`
 
-`function` | [headers/sched.h:458](../../headers/sched.h#L458)
+`function` | [headers/sched.h:456](../../headers/sched.h#L456)
 
 ```c
 int do_kill_code(int pid, int code);
@@ -963,7 +965,7 @@ int do_kill_code(int pid, int code);
 
 ### `sigstate_fork`
 
-`function` | [headers/sched.h:461](../../headers/sched.h#L461)
+`function` | [headers/sched.h:459](../../headers/sched.h#L459)
 
 ```c
 struct sigstate *sigstate_fork(struct sigstate *parent);
@@ -987,7 +989,7 @@ Signals (kernel/signal.c): lifecycle of the per-process state and the delivery h
 
 ### `sigstate_share`
 
-`function` | [headers/sched.h:462](../../headers/sched.h#L462)
+`function` | [headers/sched.h:460](../../headers/sched.h#L460)
 
 ```c
 struct sigstate *sigstate_share(struct sigstate *parent);
@@ -1009,7 +1011,7 @@ struct sigstate *sigstate_share(struct sigstate *parent);
 
 ### `sigstate_release`
 
-`function` | [headers/sched.h:463](../../headers/sched.h#L463)
+`function` | [headers/sched.h:461](../../headers/sched.h#L461)
 
 ```c
 void sigstate_release(struct sigstate *st);
@@ -1027,7 +1029,7 @@ void sigstate_release(struct sigstate *st);
 
 ### `sigstate_exec`
 
-`function` | [headers/sched.h:464](../../headers/sched.h#L464)
+`function` | [headers/sched.h:462](../../headers/sched.h#L462)
 
 ```c
 void sigstate_exec(struct sigstate *st);
@@ -1047,7 +1049,7 @@ void sigstate_exec(struct sigstate *st);
 
 ### `signal_send`
 
-`function` | [headers/sched.h:465](../../headers/sched.h#L465)
+`function` | [headers/sched.h:463](../../headers/sched.h#L463)
 
 ```c
 int signal_send(int pid, int sig);
@@ -1070,7 +1072,7 @@ int signal_send(int pid, int sig);
 
 ### `signal_send_pgrp`
 
-`function` | [headers/sched.h:466](../../headers/sched.h#L466)
+`function` | [headers/sched.h:464](../../headers/sched.h#L464)
 
 ```c
 int signal_send_pgrp(int pgid, int sig);
@@ -1093,7 +1095,7 @@ int signal_send_pgrp(int pgid, int sig);
 
 ### `signal_pending_current`
 
-`function` | [headers/sched.h:467](../../headers/sched.h#L467)
+`function` | [headers/sched.h:465](../../headers/sched.h#L465)
 
 ```c
 int signal_pending_current(void);
@@ -1101,7 +1103,7 @@ int signal_pending_current(void);
 
 **Returns:** `int`
 
-*Called by:* [`do_waitpid_linux`](kernel.sched.c.md#do_waitpid_linux)
+*Called by:* [`kfile_user_read`](kernel.kfd_io.c.md#kfile_user_read), [`kfile_user_write`](kernel.kfd_io.c.md#kfile_user_write), [`do_waitpid_linux`](kernel.sched.c.md#do_waitpid_linux)
 
 ---
 
@@ -1109,7 +1111,7 @@ int signal_pending_current(void);
 
 ### `signal_notify_locked`
 
-`function` | [headers/sched.h:468](../../headers/sched.h#L468)
+`function` | [headers/sched.h:466](../../headers/sched.h#L466)
 
 ```c
 void signal_notify_locked(proc_t *parent, int sig);
@@ -1130,7 +1132,7 @@ void signal_notify_locked(proc_t *parent, int sig);
 
 ### `signal_deliver_at_return`
 
-`function` | [headers/sched.h:469](../../headers/sched.h#L469)
+`function` | [headers/sched.h:467](../../headers/sched.h#L467)
 
 ```c
 void signal_deliver_at_return(void);
@@ -1144,7 +1146,7 @@ void signal_deliver_at_return(void);
 
 ### `sys_linux_sigaction`
 
-`function` | [headers/sched.h:470](../../headers/sched.h#L470)
+`function` | [headers/sched.h:468](../../headers/sched.h#L468)
 
 ```c
 long sys_linux_sigaction(long a1, long a2, long a3, long a4, long a5, long a6);
@@ -1169,7 +1171,7 @@ long sys_linux_sigaction(long a1, long a2, long a3, long a4, long a5, long a6);
 
 ### `sys_linux_sigprocmask`
 
-`function` | [headers/sched.h:471](../../headers/sched.h#L471)
+`function` | [headers/sched.h:469](../../headers/sched.h#L469)
 
 ```c
 long sys_linux_sigprocmask(long a1, long a2, long a3, long a4, long a5, long a6);
@@ -1194,7 +1196,7 @@ long sys_linux_sigprocmask(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `sys_linux_sigreturn`
 
-`function` | [headers/sched.h:472](../../headers/sched.h#L472)
+`function` | [headers/sched.h:470](../../headers/sched.h#L470)
 
 ```c
 long sys_linux_sigreturn(long a1, long a2, long a3, long a4, long a5, long a6);
@@ -1219,7 +1221,7 @@ long sys_linux_sigreturn(long a1, long a2, long a3, long a4, long a5, long a6);
 
 ### `fork_child_settid`
 
-`function` | [headers/sched.h:475](../../headers/sched.h#L475)
+`function` | [headers/sched.h:473](../../headers/sched.h#L473)
 
 ```c
 void fork_child_settid(void);
@@ -1233,7 +1235,7 @@ struct sigstate *sigstate_fork(struct sigstate *parent); struct sigstate *sigsta
 
 ### `aslr_stack_bytes`
 
-`function` | [headers/sched.h:485](../../headers/sched.h#L485)
+`function` | [headers/sched.h:483](../../headers/sched.h#L483)
 
 ```c
 unsigned long aslr_stack_bytes(void);
@@ -1251,7 +1253,7 @@ ASLR jitter, fresh per exec (TSC + ticks + per-exec counter, never zero for stac
 
 ### `aslr_brk_pages`
 
-`function` | [headers/sched.h:486](../../headers/sched.h#L486)
+`function` | [headers/sched.h:484](../../headers/sched.h#L484)
 
 ```c
 unsigned long aslr_brk_pages(void);
@@ -1267,7 +1269,7 @@ unsigned long aslr_brk_pages(void);
 
 ### `aslr_mmap_pages`
 
-`function` | [headers/sched.h:487](../../headers/sched.h#L487)
+`function` | [headers/sched.h:485](../../headers/sched.h#L485)
 
 ```c
 unsigned long aslr_mmap_pages(void);
@@ -1283,7 +1285,7 @@ unsigned long aslr_mmap_pages(void);
 
 ### `aslr_dyn_base`
 
-`function` | [headers/sched.h:488](../../headers/sched.h#L488)
+`function` | [headers/sched.h:486](../../headers/sched.h#L486)
 
 ```c
 unsigned long aslr_dyn_base(void);
@@ -1299,7 +1301,7 @@ unsigned long aslr_dyn_base(void);
 
 ### `failure`
 
-`function` | [headers/sched.h:493](../../headers/sched.h#L493)
+`function` | [headers/sched.h:491](../../headers/sched.h#L491)
 
 ```c
 * failure (negative errno);
@@ -1319,7 +1321,7 @@ unsigned long aslr_dyn_base(void);
 
 ### `do_execve`
 
-`function` | [headers/sched.h:494](../../headers/sched.h#L494)
+`function` | [headers/sched.h:492](../../headers/sched.h#L492)
 
 ```c
 long do_execve(char *kpath, int kargc, char **kargv);
@@ -1347,7 +1349,7 @@ The caller keeps pid, parent, children, kstack slot family, fd table and limits;
 
 ### `do_thread_spawn`
 
-`function` | [headers/sched.h:495](../../headers/sched.h#L495)
+`function` | [headers/sched.h:493](../../headers/sched.h#L493)
 
 ```c
 long do_thread_spawn(unsigned long fn, unsigned long stack, unsigned long arg);
@@ -1371,7 +1373,7 @@ long do_thread_spawn(unsigned long fn, unsigned long stack, unsigned long arg);
 
 ### `do_waitpid`
 
-`function` | [headers/sched.h:497](../../headers/sched.h#L497)
+`function` | [headers/sched.h:495](../../headers/sched.h#L495)
 
 ```c
 int do_waitpid(int pid);
@@ -1391,7 +1393,7 @@ int do_waitpid(int pid);
 
 ### `do_waitpid_nb`
 
-`function` | [headers/sched.h:498](../../headers/sched.h#L498)
+`function` | [headers/sched.h:496](../../headers/sched.h#L496)
 
 ```c
 int do_waitpid_nb(int pid);
@@ -1411,7 +1413,7 @@ int do_waitpid_nb(int pid);
 
 ### `shell_reap_nb`
 
-`function` | [headers/sched.h:499](../../headers/sched.h#L499)
+`function` | [headers/sched.h:497](../../headers/sched.h#L497)
 
 ```c
 int shell_reap_nb(int *pid_out, int *code_out);
@@ -1434,7 +1436,7 @@ int shell_reap_nb(int *pid_out, int *code_out);
 
 ### `shell_reap_one`
 
-`function` | [headers/sched.h:500](../../headers/sched.h#L500)
+`function` | [headers/sched.h:498](../../headers/sched.h#L498)
 
 ```c
 int shell_reap_one(int pid, int *code_out);
@@ -1455,7 +1457,7 @@ int shell_reap_one(int pid, int *code_out);
 
 ### `shell_nchildren`
 
-`function` | [headers/sched.h:501](../../headers/sched.h#L501)
+`function` | [headers/sched.h:499](../../headers/sched.h#L499)
 
 ```c
 int shell_nchildren(void);
@@ -1469,7 +1471,7 @@ int shell_nchildren(void);
 
 ### `do_waitpid_linux`
 
-`function` | [headers/sched.h:513](../../headers/sched.h#L513)
+`function` | [headers/sched.h:511](../../headers/sched.h#L511)
 
 ```c
 int do_waitpid_linux(int pid, int options, int *found, int *kind);
@@ -1496,7 +1498,7 @@ int      shell_reap_nb(int *pid_out, int *code_out); int      shell_reap_one(int
 
 ### `do_kill`
 
-`function` | [headers/sched.h:514](../../headers/sched.h#L514)
+`function` | [headers/sched.h:512](../../headers/sched.h#L512)
 
 ```c
 int do_kill(int pid);
@@ -1516,7 +1518,7 @@ int do_kill(int pid);
 
 ### `do_getpgid`
 
-`function` | [headers/sched.h:519](../../headers/sched.h#L519)
+`function` | [headers/sched.h:517](../../headers/sched.h#L517)
 
 ```c
 int do_getpgid(int pid);
@@ -1542,7 +1544,7 @@ The do_* helpers return the id or a negative errno; only the syscall layer touch
 
 ### `do_setpgid`
 
-`function` | [headers/sched.h:520](../../headers/sched.h#L520)
+`function` | [headers/sched.h:518](../../headers/sched.h#L518)
 
 ```c
 int do_setpgid(int pid, int pgid);
@@ -1557,7 +1559,7 @@ int do_setpgid(int pid, int pgid);
 
 **Returns:** `int`
 
-*Called by:* [`sys_linux_setpgid`](kernel.syscalls_proc.c.md#sys_linux_setpgid)
+*Called by:* [`arm64_syscall`](arch.arm64.linux_sys.c.md#arm64_syscall), [`sys_linux_setpgid`](kernel.syscalls_proc.c.md#sys_linux_setpgid)
 
 ---
 
@@ -1565,7 +1567,7 @@ int do_setpgid(int pid, int pgid);
 
 ### `do_setsid`
 
-`function` | [headers/sched.h:521](../../headers/sched.h#L521)
+`function` | [headers/sched.h:519](../../headers/sched.h#L519)
 
 ```c
 int do_setsid(void);
@@ -1581,7 +1583,7 @@ int do_setsid(void);
 
 ### `do_getsid`
 
-`function` | [headers/sched.h:522](../../headers/sched.h#L522)
+`function` | [headers/sched.h:520](../../headers/sched.h#L520)
 
 ```c
 int do_getsid(int pid);
@@ -1603,7 +1605,7 @@ int do_getsid(int pid);
 
 ### `timer_tick`
 
-`function` | [headers/sched.h:523](../../headers/sched.h#L523)
+`function` | [headers/sched.h:521](../../headers/sched.h#L521)
 
 ```c
 void timer_tick(void);
@@ -1615,7 +1617,7 @@ void timer_tick(void);
 
 ### `pt_clone_user`
 
-`function` | [headers/sched.h:526](../../headers/sched.h#L526)
+`function` | [headers/sched.h:524](../../headers/sched.h#L524)
 
 ```c
 uint64_t pt_clone_user(uint64_t parent_cr3);
@@ -1639,7 +1641,7 @@ uint64_t pt_clone_user(uint64_t parent_cr3);
 
 ### `pt_free_user`
 
-`function` | [headers/sched.h:527](../../headers/sched.h#L527)
+`function` | [headers/sched.h:525](../../headers/sched.h#L525)
 
 ```c
 void pt_free_user(uint64_t cr3);
@@ -1659,7 +1661,7 @@ void pt_free_user(uint64_t cr3);
 
 ### `caller`
 
-`function` | [headers/sched.h:532](../../headers/sched.h#L532)
+`function` | [headers/sched.h:530](../../headers/sched.h#L530)
 
 ```c
 * caller (shell mrun) reaps it with do_waitpid. Returns pid or -1. * Programs using mmap/VMA or expecting a shared fd table beyond * O_RDONLY stdin-style use are best-effort in this revision. */ int p
@@ -2559,7 +2561,7 @@ Flags a fork-shaped clone may carry besides the exit signal.
 
 ### `current_pid`
 
-`macro` | [headers/sched.h:352](../../headers/sched.h#L352)
+`macro` | [headers/sched.h:350](../../headers/sched.h#L350)
 
 ```c
 #define current_pid
@@ -2571,7 +2573,7 @@ Flags a fork-shaped clone may carry besides the exit signal.
 
 ### `DESKTOP_TICK_INTERVAL`
 
-`macro` | [headers/sched.h:356](../../headers/sched.h#L356)
+`macro` | [headers/sched.h:354](../../headers/sched.h#L354)
 
 ```c
 #define DESKTOP_TICK_INTERVAL
@@ -2585,7 +2587,7 @@ Flags a fork-shaped clone may carry besides the exit signal.
 
 ### `TSS_SEL`
 
-`macro` | [headers/sched.h:412](../../headers/sched.h#L412)
+`macro` | [headers/sched.h:410](../../headers/sched.h#L410)
 
 ```c
 #define TSS_SEL(cpu)
@@ -2603,7 +2605,7 @@ CPU 0 keeps selector 0x28, exactly as before.
 
 ### `USER_FAULT_SIGNAL`
 
-`macro` | [headers/sched.h:474](../../headers/sched.h#L474)
+`macro` | [headers/sched.h:472](../../headers/sched.h#L472)
 
 ```c
 #define USER_FAULT_SIGNAL
@@ -2617,7 +2619,7 @@ Signal a ring-3 fault reports through wait4 (SIGSEGV).
 
 ### `EXECVE_MAX_ARGS`
 
-`macro` | [headers/sched.h:478](../../headers/sched.h#L478)
+`macro` | [headers/sched.h:476](../../headers/sched.h#L476)
 
 ```c
 #define EXECVE_MAX_ARGS
@@ -2633,7 +2635,7 @@ Past either bound the call refuses with -E2BIG, never truncates.
 
 ### `EXECVE_MAX_ARG`
 
-`macro` | [headers/sched.h:479](../../headers/sched.h#L479)
+`macro` | [headers/sched.h:477](../../headers/sched.h#L477)
 
 ```c
 #define EXECVE_MAX_ARG
@@ -2645,7 +2647,7 @@ Past either bound the call refuses with -E2BIG, never truncates.
 
 ### `WAITPID_NONE`
 
-`macro` | [headers/sched.h:502](../../headers/sched.h#L502)
+`macro` | [headers/sched.h:500](../../headers/sched.h#L500)
 
 ```c
 #define WAITPID_NONE
@@ -2657,7 +2659,7 @@ Past either bound the call refuses with -E2BIG, never truncates.
 
 ### `LINUX_WNOHANG`
 
-`macro` | [headers/sched.h:505](../../headers/sched.h#L505)
+`macro` | [headers/sched.h:503](../../headers/sched.h#L503)
 
 ```c
 #define LINUX_WNOHANG
@@ -2671,7 +2673,7 @@ Job-control report kinds and the wait4 option bits that request them.
 
 ### `WAITPID_EINTR`
 
-`macro` | [headers/sched.h:506](../../headers/sched.h#L506)
+`macro` | [headers/sched.h:504](../../headers/sched.h#L504)
 
 ```c
 #define WAITPID_EINTR
@@ -2683,7 +2685,7 @@ Job-control report kinds and the wait4 option bits that request them.
 
 ### `WAIT_KIND_NONE`
 
-`macro` | [headers/sched.h:507](../../headers/sched.h#L507)
+`macro` | [headers/sched.h:505](../../headers/sched.h#L505)
 
 ```c
 #define WAIT_KIND_NONE
@@ -2695,7 +2697,7 @@ Job-control report kinds and the wait4 option bits that request them.
 
 ### `WAIT_KIND_STOPPED`
 
-`macro` | [headers/sched.h:508](../../headers/sched.h#L508)
+`macro` | [headers/sched.h:506](../../headers/sched.h#L506)
 
 ```c
 #define WAIT_KIND_STOPPED
@@ -2707,7 +2709,7 @@ Job-control report kinds and the wait4 option bits that request them.
 
 ### `WAIT_KIND_CONTINUED`
 
-`macro` | [headers/sched.h:509](../../headers/sched.h#L509)
+`macro` | [headers/sched.h:507](../../headers/sched.h#L507)
 
 ```c
 #define WAIT_KIND_CONTINUED
@@ -2719,7 +2721,7 @@ Job-control report kinds and the wait4 option bits that request them.
 
 ### `LINUX_WUNTRACED`
 
-`macro` | [headers/sched.h:510](../../headers/sched.h#L510)
+`macro` | [headers/sched.h:508](../../headers/sched.h#L508)
 
 ```c
 #define LINUX_WUNTRACED
@@ -2731,7 +2733,7 @@ Job-control report kinds and the wait4 option bits that request them.
 
 ### `LINUX_WCONTINUED`
 
-`macro` | [headers/sched.h:511](../../headers/sched.h#L511)
+`macro` | [headers/sched.h:509](../../headers/sched.h#L509)
 
 ```c
 #define LINUX_WCONTINUED
@@ -2743,7 +2745,7 @@ Job-control report kinds and the wait4 option bits that request them.
 
 ### `WAITPID_NOCHILD`
 
-`macro` | [headers/sched.h:512](../../headers/sched.h#L512)
+`macro` | [headers/sched.h:510](../../headers/sched.h#L510)
 
 ```c
 #define WAITPID_NOCHILD
@@ -2781,7 +2783,7 @@ extern int cpu_count;
 
 ### `procs`
 
-`variable` `extern` | [headers/sched.h:373](../../headers/sched.h#L373)
+`variable` `extern` | [headers/sched.h:371](../../headers/sched.h#L371)
 
 ```c
 extern proc_t procs[MAX_PROCS];
@@ -2808,7 +2810,7 @@ Shared data (protected by sched_lock):
 
 ### `proc_count`
 
-`variable` `extern` | [headers/sched.h:374](../../headers/sched.h#L374)
+`variable` `extern` | [headers/sched.h:372](../../headers/sched.h#L372)
 
 ```c
 extern int proc_count;
@@ -2820,7 +2822,7 @@ extern int proc_count;
 
 ### `sys_ticks`
 
-`variable` `extern` | [headers/sched.h:375](../../headers/sched.h#L375)
+`variable` `extern` | [headers/sched.h:373](../../headers/sched.h#L373)
 
 ```c
 extern volatile uint64_t sys_ticks;
@@ -2832,7 +2834,7 @@ extern volatile uint64_t sys_ticks;
 
 ### `user_program_active`
 
-`variable` `extern` | [headers/sched.h:376](../../headers/sched.h#L376)
+`variable` `extern` | [headers/sched.h:374](../../headers/sched.h#L374)
 
 ```c
 extern volatile int user_program_active;
@@ -2844,7 +2846,7 @@ extern volatile int user_program_active;
 
 ### `sched_lock`
 
-`variable` `extern` | [headers/sched.h:377](../../headers/sched.h#L377)
+`variable` `extern` | [headers/sched.h:375](../../headers/sched.h#L375)
 
 ```c
 extern spinlock_t sched_lock;
@@ -2856,7 +2858,7 @@ extern spinlock_t sched_lock;
 
 ### `sched_ready`
 
-`variable` `extern` | [headers/sched.h:378](../../headers/sched.h#L378)
+`variable` `extern` | [headers/sched.h:376](../../headers/sched.h#L376)
 
 ```c
 extern volatile int sched_ready;
@@ -2868,7 +2870,7 @@ extern volatile int sched_ready;
 
 ### `ap_idle_proc`
 
-`variable` `extern` | [headers/sched.h:396](../../headers/sched.h#L396)
+`variable` `extern` | [headers/sched.h:394](../../headers/sched.h#L394)
 
 ```c
 extern proc_t ap_idle_proc[MAX_CPUS];
@@ -2897,7 +2899,7 @@ over the serial console without a framebuffer.
 
 ### `smp_dispatches`
 
-`variable` `extern` | [headers/sched.h:400](../../headers/sched.h#L400)
+`variable` `extern` | [headers/sched.h:398](../../headers/sched.h#L398)
 
 ```c
 extern volatile unsigned long smp_dispatches[MAX_CPUS];
@@ -2909,7 +2911,7 @@ extern volatile unsigned long smp_dispatches[MAX_CPUS];
 
 ### `smp_idle_polls`
 
-`variable` `extern` | [headers/sched.h:401](../../headers/sched.h#L401)
+`variable` `extern` | [headers/sched.h:399](../../headers/sched.h#L399)
 
 ```c
 extern volatile unsigned long smp_idle_polls[MAX_CPUS];
@@ -2921,7 +2923,7 @@ extern volatile unsigned long smp_idle_polls[MAX_CPUS];
 
 ### `cpu_idle_ticks`
 
-`variable` `extern` | [headers/sched.h:404](../../headers/sched.h#L404)
+`variable` `extern` | [headers/sched.h:402](../../headers/sched.h#L402)
 
 ```c
 extern volatile unsigned long cpu_idle_ticks[MAX_CPUS];
@@ -2935,7 +2937,7 @@ Per-CPU idle ticks at 100 Hz for the MINFO cpu selector (see the sibling definit
 
 ### `smp_dbg_bad_gs`
 
-`variable` `extern` | [headers/sched.h:407](../../headers/sched.h#L407)
+`variable` `extern` | [headers/sched.h:405](../../headers/sched.h#L405)
 
 ```c
 extern volatile unsigned smp_dbg_bad_gs;
@@ -2951,7 +2953,7 @@ Zero in a healthy boot.
 
 ### `bsp_idtr`
 
-`variable` `extern` | [headers/sched.h:416](../../headers/sched.h#L416)
+`variable` `extern` | [headers/sched.h:414](../../headers/sched.h#L414)
 
 ```c
 extern idtr_t bsp_idtr;
@@ -2963,7 +2965,7 @@ extern idtr_t bsp_idtr;
 
 ### `isr_cnt_kbd`
 
-`variable` `extern` | [headers/sched.h:425](../../headers/sched.h#L425)
+`variable` `extern` | [headers/sched.h:423](../../headers/sched.h#L423)
 
 ```c
 extern volatile unsigned long isr_cnt_kbd;
@@ -2975,7 +2977,7 @@ extern volatile unsigned long isr_cnt_kbd;
 
 ### `isr_cnt_mouse`
 
-`variable` `extern` | [headers/sched.h:426](../../headers/sched.h#L426)
+`variable` `extern` | [headers/sched.h:424](../../headers/sched.h#L424)
 
 ```c
 extern volatile unsigned long isr_cnt_mouse;
@@ -2987,7 +2989,7 @@ extern volatile unsigned long isr_cnt_mouse;
 
 ### `isr_cnt_sb16`
 
-`variable` `extern` | [headers/sched.h:427](../../headers/sched.h#L427)
+`variable` `extern` | [headers/sched.h:425](../../headers/sched.h#L425)
 
 ```c
 extern volatile unsigned long isr_cnt_sb16;

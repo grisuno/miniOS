@@ -101,6 +101,8 @@ STAGE2_LBA          = $(call bootdef,BOOT_STAGE2_LBA)
 STAGE2_SECTORS      = $(call bootdef,BOOT_STAGE2_SECTORS)
 KERNEL_LBA          = $(shell expr $(STAGE2_LBA) + $(STAGE2_SECTORS))
 DISK_ALIGN_SECTORS  = 2048
+# 34 MB: above the FAT16 cluster minimum every firmware accepts.
+ESP_SECTORS         = 69632
 
 QEMU_DRIVE = -drive file=os.img,format=raw,if=ide
 QEMU_MEM   = -m 1G
@@ -202,6 +204,7 @@ PROGS     = $(OBJ_DIR)/minigcc.o \
             $(PROGS_DIR)/etc/alias \
             $(PROGS_DIR)/etc/init \
             $(PROGS_DIR)/etc/shortcuts \
+            $(PROGS_DIR)/etc/startmenu $(PROGS_DIR)/etc/ui.fnt $(PROGS_DIR)/etc/term.fnt \
             $(PROGS_DIR)/etc/association \
             $(PROGS_DIR)/etc/abi \
             $(DOC_DIR)/test.png
@@ -755,7 +758,7 @@ $(DOOM_DIR)/build/%.o: $(DOOM_DIR)/%.c | $(DOOM_DIR)/build
 
 # The MiniOS platform objects compile syscall numbers out of minios_abi.h:
 # an ABI renumbering must recompile them, not just relink stale objects.
-$(DOOM_DIR)/build/doomgeneric_minios.o $(DOOM_DIR)/build/i_minios_sound.o: $(PROGS_DIR)/minios_abi.h
+$(DOOM_DIR)/build/doomgeneric_minios.o $(DOOM_DIR)/build/i_minios_sound.o: $(PROGS_DIR)/minios_abi.h $(PROGS_DIR)/minios_call.h
 
 $(BIN_DIR)/doomgeneric.elf: $(DOOM_OBJS) $(PROGS_DIR)/minios_abi.h
 	$(CC) -static -no-pie -o $@ $(DOOM_OBJS) -lm
@@ -1114,7 +1117,7 @@ $(BIN_DIR)/micropython.elf: $(MICROPYTHON_DIR)/ports/unix/main.c \
                            $(PROGS_DIR)/micropython/variants/minios/mpconfigvariant.h \
                            $(PROGS_DIR)/micropython/variants/minios/mpconfigvariant.mk \
                            $(PROGS_DIR)/micropython/variants/minios/minios_module.c \
-                           $(PROGS_DIR)/minios_abi.h \
+                           $(PROGS_DIR)/minios_abi.h $(PROGS_DIR)/minios_call.h \
                            $(PROGS_DIR)/micropython/variants/minios/manifest.py \
                            $(PROGS_DIR)/micropython/variants/minios/lib/__init__.py \
                            $(PROGS_DIR)/micropython/variants/minios/lib/hello.py \
@@ -1204,7 +1207,7 @@ $(LUA_DIR)/lua.h:
 	@echo "run 'make sources' to clone the Lua repository"
 	@exit 1
 
-$(BIN_DIR)/lua.elf: $(addprefix $(LUA_DIR)/,$(LUA_LIB_SRCS)) $(LUA_APP_SRCS) $(LUA_DIR)/lua.h $(PROGS_DIR)/minios_abi.h
+$(BIN_DIR)/lua.elf: $(addprefix $(LUA_DIR)/,$(LUA_LIB_SRCS)) $(LUA_APP_SRCS) $(LUA_DIR)/lua.h $(PROGS_DIR)/minios_abi.h $(PROGS_DIR)/minios_call.h
 	$(CC) -static -no-pie -std=gnu99 -O2 -Wall -DLUA_USE_LINUX -I$(LUA_DIR) \
 	      -I$(PROGS_DIR) \
 	      -o $@ $(addprefix $(LUA_DIR)/,$(LUA_LIB_SRCS)) $(LUA_APP_SRCS) -lm -ldl
@@ -1224,7 +1227,7 @@ $(BIN_DIR)/lua: $(BIN_DIR)/lua.elf
 # CLI: lisp [-e expr] [script [args]] with an interactive REPL on stdin.
 LISP_SRCS = $(PROGS_DIR)/lisp/lisp.c
 
-$(BIN_DIR)/lisp.elf: $(LISP_SRCS) $(PROGS_DIR)/minios_abi.h
+$(BIN_DIR)/lisp.elf: $(LISP_SRCS) $(PROGS_DIR)/minios_abi.h $(PROGS_DIR)/minios_call.h
 	$(CC) -static -no-pie -std=c17 -O2 -Wall -Wextra -Wpedantic \
 	      -I$(PROGS_DIR) \
 	      -o $@ $(LISP_SRCS)
@@ -1276,7 +1279,7 @@ $(NUKLEAR_DIR)/nuklear.h:
 	@echo "run 'make sources' to clone the Nuklear repository"
 	@exit 1
 
-$(BIN_DIR)/nuklear.elf: $(NUKLEAR_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/minios_abi.h
+$(BIN_DIR)/nuklear.elf: $(NUKLEAR_SRCS) $(PROGS_DIR)/minios_call.h $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/minios_abi.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear -I$(PROGS_DIR) \
 	      -o $@ $(NUKLEAR_SRCS) -lm
@@ -1297,7 +1300,7 @@ $(BIN_DIR)/nuklear: $(BIN_DIR)/nuklear.elf
 DOOMEDIT_SRCS = $(NUKLEAR_PLATFORM) \
                 $(PROGS_DIR)/doomedit/doomedit.c
 
-$(BIN_DIR)/doomedit.elf: $(DOOMEDIT_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/minios_abi.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h
+$(BIN_DIR)/doomedit.elf: $(DOOMEDIT_SRCS) $(PROGS_DIR)/minios_call.h $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/minios_abi.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear -I$(PROGS_DIR) \
 	      -o $@ $(DOOMEDIT_SRCS) -lm
@@ -1332,7 +1335,7 @@ $(BIN_DIR)/wlcomp: $(BIN_DIR)/wlcomp.elf
 PIANO_SRCS = $(PROGS_DIR)/piano/piano.c \
              $(NUKLEAR_PLATFORM)
 
-$(BIN_DIR)/piano.elf: $(PIANO_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/minios_abi.h \
+$(BIN_DIR)/piano.elf: $(PIANO_SRCS) $(PROGS_DIR)/minios_call.h $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/minios_abi.h \
                       $(NUKED_OPL3_DIR)/opl3.c $(NUKED_OPL3_DIR)/opl3.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear -I$(NUKED_OPL3_DIR) \
@@ -1354,8 +1357,8 @@ $(BIN_DIR)/piano: $(BIN_DIR)/piano.elf
 VEDIT_SRCS = $(PROGS_DIR)/vedit/vedit.c \
              $(NUKLEAR_PLATFORM)
 
-$(BIN_DIR)/vedit.elf: $(VEDIT_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h headers/leakcheck.h headers/arena.h $(PROGS_DIR)/minios_abi.h
-	$(CC) -static -no-pie -std=c99 -O2 -Wno-unused-result \
+$(BIN_DIR)/vedit.elf: $(VEDIT_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h headers/leakcheck.h headers/arena.h $(PROGS_DIR)/minios_abi.h
+	$(CC) -static -no-pie -std=c99 -D_DEFAULT_SOURCE -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear \
 	      -I$(PROGS_DIR) -Iheaders \
 	      -o $@ $(VEDIT_SRCS) -lm
@@ -1373,8 +1376,8 @@ $(BIN_DIR)/vedit: $(BIN_DIR)/vedit.elf
 FILE_SRCS = $(PROGS_DIR)/file/file.c \
             $(NUKLEAR_PLATFORM)
 
-$(BIN_DIR)/file.elf: $(FILE_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/file/file_assoc.h headers/leakcheck.h headers/arena.h
-	$(CC) -static -no-pie -std=c99 -O2 -Wno-unused-result \
+$(BIN_DIR)/file.elf: $(FILE_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/file/file_assoc.h headers/leakcheck.h headers/arena.h
+	$(CC) -static -no-pie -std=c99 -D_DEFAULT_SOURCE -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear \
 	      -I$(PROGS_DIR) -Ithird_party/stb -Iheaders \
 	      -o $@ $(FILE_SRCS) -lm
@@ -1382,6 +1385,15 @@ $(BIN_DIR)/file.elf: $(FILE_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palet
 
 $(BIN_DIR)/file: $(BIN_DIR)/file.elf
 	cp $< $@
+
+# ── settings (system settings over MINIOS_SYS_SETTING, ring 3) ────
+SETTINGS_SRCS = $(PROGS_DIR)/settings/settings.c $(NUKLEAR_PLATFORM)
+
+$(BIN_DIR)/settings: $(SETTINGS_SRCS) $(PROGS_DIR)/minios_call.h $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/minios_abi.h headers/ui_font.h
+	$(CC) -static -no-pie -std=c99 -D_DEFAULT_SOURCE -O2 -Wall -Wno-unused-result -Wno-unused-function \
+	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear -I$(PROGS_DIR) \
+	      -o $@ $(SETTINGS_SRCS) -lm
+	chmod +x $@
 
 # ── paint (Nuklear canvas paint: PNG save/load, ring 3) ──────────
 # A Nuklear paint program over the unified filesystem: toolbar (brush,
@@ -1392,8 +1404,8 @@ $(BIN_DIR)/file: $(BIN_DIR)/file.elf
 PAINT_SRCS = $(PROGS_DIR)/paint/paint.c \
              $(NUKLEAR_PLATFORM)
 
-$(BIN_DIR)/paint.elf: $(PAINT_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h
-	$(CC) -static -no-pie -std=c99 -O2 -Wno-unused-result \
+$(BIN_DIR)/paint.elf: $(PAINT_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h
+	$(CC) -static -no-pie -std=c99 -D_DEFAULT_SOURCE -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear \
 	      -I$(PROGS_DIR) -Ithird_party/stb \
 	      -o $@ $(PAINT_SRCS) -lm
@@ -1408,7 +1420,7 @@ $(BIN_DIR)/paint: $(BIN_DIR)/paint.elf
 # World 64x64x32, break/place, saves/minicraft.map. Ships on MiniFS.
 MINICRAFT_SRCS = $(PROGS_DIR)/minicraft/minicraft.c
 
-$(BIN_DIR)/minicraft.elf: $(MINICRAFT_SRCS) $(PROGS_DIR)/minios_abi.h
+$(BIN_DIR)/minicraft.elf: $(MINICRAFT_SRCS) $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/minios_abi.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wall \
 	      -I$(PROGS_DIR) -o $@ $(MINICRAFT_SRCS) -lm
 	chmod +x $@
@@ -1567,6 +1579,7 @@ FREEDOMUI_LEXBOR ?= $(shell pkg-config --variable=libdir lexbor 2>/dev/null)/lib
 FREEDOMUI_AVAILABLE := $(if $(wildcard $(FREEDOM_DIR)/src/url.c),$(if $(wildcard $(FREEDOMUI_LEXBOR)),1,0),0)
 
 FREEDOMUI_SRCS = $(FREEDOMUI_DIR)/freedomui_minios.c \
+                 $(FREEDOMUI_DIR)/ps2_keymap.c \
                  $(PROGS_DIR)/nuklear/font8x8.c \
                  $(PROGS_DIR)/tls_u/tls_u_port.c \
                  net/tls.c net/tls_crypto.c net/tls_x509.c \
@@ -1576,7 +1589,7 @@ FREEDOMUI_SRCS = $(FREEDOMUI_DIR)/freedomui_minios.c \
                  $(FREEDOM_DIR)/src/ui_layout.c
 
 ifeq ($(FREEDOMUI_AVAILABLE),1)
-$(BIN_DIR)/freedomui: $(FREEDOMUI_SRCS) tls_port.h tls.h tls_roots.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h
+$(BIN_DIR)/freedomui: $(FREEDOMUI_SRCS) $(PROGS_DIR)/minios_call.h tls_port.h tls.h tls_roots.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h
 	$(CC) -static -no-pie -std=c11 -O2 -Wall -DFREEDOM_RING3_LIBC -DTLS_RING3 \
 	      -D_POSIX_C_SOURCE=200809L \
 	      -I. -Iheaders -I$(PROGS_DIR) -I$(PROGS_DIR)/nuklear -I$(FREEDOM_DIR)/include \
@@ -1625,24 +1638,30 @@ FREEDOM_GUI_SEAM := $(shell grep -qs 'include "platform.h"' $(FREEDOM_DIR)/gui/b
 FREEDOM_GUI_AVAILABLE := $(if $(wildcard $(FREEDOM_DIR)/gui/platform.h),$(if $(wildcard $(FREEDOM_GUI_DEPS)/lib/libcairo.a),$(if $(wildcard $(FREEDOMUI_LEXBOR)),1,0),0),0)
 FREEDOM_GUI_PKG      = PKG_CONFIG_PATH=$(CURDIR)/$(FREEDOM_GUI_DEPS)/lib/pkgconfig pkg-config
 
+# Variables of FreeDom's Makefile that both ports of the browser set:
+# $(1) build directory, $(2) pkg-config command, $(3) lexbor archive,
+# $(4) extra include options.
+freedom_gui_vars = BUILD_DIR=$(1) \
+	  LDHARDEN="-static -no-pie -Wl,-z,relro,-z,now,-z,noexecstack -Wl,--wrap=ui_run_browser -Wl,--start-group" \
+	  PLATFORM_SRCS="$(FREEDOM_GUI_PLATFORM)" PLATFORM_PREREQS= PLATFORM_LIBS= \
+	  PLATFORM_CFLAGS="-Igui -I$(CURDIR)/$(PROGS_DIR) -I$(CURDIR)/$(FREEDOMUI_DIR)" \
+	  MEDIA_OBJ= AV_CFLAGS= AV_LIBS= GPU_OBJ= GPU_LIBS= \
+	  LEXBOR_LIBS="$(3)" \
+	  SF_LIBS="$$($(2) --static --libs libcurl)" \
+	  IMG_LIBS="$$($(2) --static --libs libpng libjpeg libwebp)" \
+	  TSH_CFLAGS="$(4) $$($(2) --cflags cairo harfbuzz freetype2 fontconfig)" \
+	  TSH_LIBS="$$($(2) --static --libs cairo harfbuzz freetype2 fontconfig) -lstdc++ -Wl,--end-group"
+
 freedom-deps:
 	tools/build_freedom_deps.sh
 
 ifeq ($(if $(FREEDOM_GUI_SEAM),$(FREEDOM_GUI_AVAILABLE),0),1)
 $(BIN_DIR)/freedom-gui: $(FREEDOM_GUI_PLATFORM) $(FREEDOMUI_DIR)/ps2_keymap.h \
-                        $(PROGS_DIR)/minios_abi.h $(FREEDOM_DIR)/gui/platform.h \
+                        $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/minios_abi.h $(FREEDOM_DIR)/gui/platform.h \
                         $(wildcard $(FREEDOM_DIR)/gui/*.c $(FREEDOM_DIR)/gui/*.h) Makefile
 	rm -f $(FREEDOM_GUI_BUILD)/freedom
-	$(MAKE) -C $(FREEDOM_DIR) CC=gcc BUILD_DIR=$(FREEDOM_GUI_BUILD) \
-	  LDHARDEN="-static -no-pie -Wl,-z,relro,-z,now,-z,noexecstack -Wl,--wrap=ui_run_browser -Wl,--start-group" \
-	  PLATFORM_SRCS="$(FREEDOM_GUI_PLATFORM)" PLATFORM_PREREQS= PLATFORM_LIBS= \
-	  PLATFORM_CFLAGS="-Igui -I$(CURDIR)/$(PROGS_DIR) -I$(CURDIR)/$(FREEDOMUI_DIR)" \
-	  MEDIA_OBJ= AV_CFLAGS= AV_LIBS= GPU_OBJ= GPU_LIBS= \
-	  LEXBOR_LIBS="$(FREEDOMUI_LEXBOR)" \
-	  SF_LIBS="$$($(FREEDOM_GUI_PKG) --static --libs libcurl)" \
-	  IMG_LIBS="$$($(FREEDOM_GUI_PKG) --static --libs libpng libjpeg libwebp)" \
-	  TSH_CFLAGS="-I$(CURDIR)/$(FREEDOM_GUI_DEPS)/include $$($(FREEDOM_GUI_PKG) --cflags cairo harfbuzz freetype2 fontconfig)" \
-	  TSH_LIBS="$$($(FREEDOM_GUI_PKG) --static --libs cairo harfbuzz freetype2 fontconfig) -lstdc++ -Wl,--end-group" \
+	$(MAKE) -C $(FREEDOM_DIR) CC=gcc \
+	  $(call freedom_gui_vars,$(FREEDOM_GUI_BUILD),$(FREEDOM_GUI_PKG),$(FREEDOMUI_LEXBOR),-I$(CURDIR)/$(FREEDOM_GUI_DEPS)/include) \
 	  $(FREEDOM_GUI_BUILD)/freedom
 	$(call stripped_copy,$(FREEDOM_GUI_BUILD)/freedom,$@)
 else
@@ -1795,7 +1814,7 @@ MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) 
                $(PROGS_DIR)/doomedit/doomedit.c \
                 $(BIN_DIR)/file.elf $(BIN_DIR)/file \
                 $(PROGS_DIR)/file/file.c \
-                 $(BIN_DIR)/paint.elf $(BIN_DIR)/paint \
+                 $(BIN_DIR)/paint.elf $(BIN_DIR)/paint $(BIN_DIR)/settings \
                  $(PROGS_DIR)/paint/paint.c \
                  $(BIN_DIR)/wlcomp.elf $(BIN_DIR)/wlcomp \
                  $(PROGS_DIR)/wl/wlcomp.c $(PROGS_DIR)/wl/wl_mini.h \
@@ -1933,9 +1952,9 @@ test-fault: fault_test
 # gcc -Wextra clean on new ring-3 files, clang-tidy curated checks clean.
 # Advisory: flawfinder (triaged in LINT_TRIAGE.md), -Wextra on pre-existing
 # kernel files (15 grandfathered, none in added lines).
-LINT_KERN_SRCS = kernel/loader.c kernel/shell.c kernel/syscalls.c \
+LINT_KERN_SRCS = kernel/loader.c kernel/shell.c kernel/syscalls.c kernel/syscalls_desktop.c kernel/select.c kernel/kfd_io.c \
                  kernel/syscalls_proc.c kernel/abi.c kernel/minifetch.c \
-                 kernel/sched.c kernel/mm.c smp.c fs/minifs.c net/net.c \
+                 kernel/sched.c kernel/mm.c smp.c fs/minifs.c net/net.c net/net_config.c drivers/intel_nic.c \
                  kernel/acpi.c kernel/acpi_hw.c kernel/cred.c kernel/signal.c
 LINT_HOST_SRCS = progs/tls_u/tls_u_port.c progs/tls_u/tls_u_main.c \
                  tests/test_fault.c tests/test_vma_bench.c tests/test_acpi.c
@@ -2295,6 +2314,27 @@ readme-shot: os.img
 wm_test: tests/test_wm.c wm_geom.h wm_events.h wm_window.h wm_render.h wm_tiling.h wm_focus.h wm_layout.h wm_gfxview.h | $(TOOLS_DIR)
 	$(CC) $(CFLAGS_HOST) -I. -o $(TOOLS_DIR)/wm_test tests/test_wm.c
 
+# Start menu decisions and the interface font (docs/spec/desktop.md).
+startmenu_test: tests/test_startmenu.c startmenu_model.h ui_font.h $(PROGS_DIR)/etc/ui.fnt $(PROGS_DIR)/etc/term.fnt | $(TOOLS_DIR)
+	$(CC) $(CFLAGS_HOST) -I. -o $(TOOLS_DIR)/startmenu_test tests/test_startmenu.c
+
+test-startmenu: startmenu_test
+	$(TOOLS_DIR)/startmenu_test $(PROGS_DIR)/etc/ui.fnt $(PROGS_DIR)/etc/term.fnt
+
+# System settings rules (docs/spec/desktop.md, "Settings").
+settings_test: tests/test_settings.c settings_model.h | $(TOOLS_DIR)
+	$(CC) $(CFLAGS_HOST) -I. -o $(TOOLS_DIR)/settings_test tests/test_settings.c
+
+# DHCP messages against damaged and hostile replies (docs/spec/network.md).
+dhcp_test: tests/test_dhcp.c headers/dhcp_msg.h | $(TOOLS_DIR)
+	$(CC) $(CFLAGS_HOST) -fsanitize=address,undefined -Iheaders -o $(TOOLS_DIR)/dhcp_test tests/test_dhcp.c
+
+test-dhcp: dhcp_test
+	$(TOOLS_DIR)/dhcp_test
+
+test-settings: settings_test
+	$(TOOLS_DIR)/settings_test
+
 test-wm: wm_test
 	$(TOOLS_DIR)/wm_test
 
@@ -2416,11 +2456,20 @@ stage2.bin: stage2.elf
 # entry efi_main. No gnu-efi: the stub carries its own table types.
 # uefi.img is a whole-disk FAT image (mtools superfloppy layout)
 # OVMF boots as a hard disk; the BDD uefi slice asserts the banner.
-uefi_stub.o: boot/uefi_stub.c headers/arch/x86/boot/bootdefs.h
+uefi_stub.o: boot/uefi_stub.c headers/arch/x86/boot/bootdefs.h headers/arch/x86/boot/uefi_tramp.h
 	$(CC) -m64 -ffreestanding -nostdlib -nostartfiles -nodefaultlibs -Wall -Os -fshort-wchar -mno-red-zone -fno-pic -fno-ident -mcmodel=large -Iheaders/arch/x86/boot -c $< -o $@
 
 BOOTX64.EFI: uefi_stub.o
 	$(LD) -m i386pep --subsystem 10 -e efi_main $< -o $@
+
+# The same loader for 32-bit firmware on a 64-bit processor. The firmware
+# aligns 64-bit fields to 8 bytes, which 32-bit GCC does only when told to, and
+# ld loses the offsets into merged strings when it writes this format.
+uefi_stub32.o: boot/uefi_stub.c headers/arch/x86/boot/bootdefs.h headers/arch/x86/boot/uefi_tramp.h
+	$(CC) -m32 -malign-double -fno-merge-constants -ffreestanding -nostdlib -Wall -Os -fshort-wchar -fno-pic -fno-ident -fno-stack-protector -fcf-protection=none -mno-sse -Iheaders/arch/x86/boot -c $< -o $@
+
+BOOTIA32.EFI: uefi_stub32.o
+	$(LD) -m i386pe --subsystem 10 -e efi_main $< -o $@
 
 uefi.img: BOOTX64.EFI kernel.bin tools/uefi_part.sfdisk
 	rm -f $@
@@ -2437,13 +2486,13 @@ uefi.img: BOOTX64.EFI kernel.bin tools/uefi_part.sfdisk
 uefi: uefi.img
 
 # ── Kernel ────────────────────────────────────────────────────────
-kernel.o: kernel.c acpi_hw.h acpi.h tty.h kernel.h minifs.h ide.h block.h sched.h pcache.h syscall_asm.h drivers/virtio_blk.h drivers/xhci.h drivers/usbhid.h drivers/usbblk.h drivers/ahci.h arch/x86/cpu_setup.h arch/x86/boot/bootdefs.h progs/minios_abi.h
+kernel.o: kernel.c net.h net/net_config.h settings.h acpi_hw.h acpi.h tty.h kernel.h minifs.h ide.h block.h sched.h pcache.h syscall_asm.h drivers/virtio_blk.h drivers/xhci.h drivers/usbhid.h drivers/usbblk.h drivers/ahci.h arch/x86/cpu_setup.h arch/x86/boot/bootdefs.h progs/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 console.o: kernel/console.c kernel.h sched.h vga_fb.h xxhash.h stb_api.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-shell.o: kernel/shell.c acpi_hw.h acpi.h kernel.h net.h minifs.h sched.h vga_fb.h pcspk.h \
+shell.o: kernel/shell.c net/net_config.h settings.h startmenu.h acpi_hw.h acpi.h kernel.h net.h minifs.h sched.h vga_fb.h pcspk.h \
          sb16.h pcm2.h rtc.h drivers/kbd.h xxhash.h zip.h shell.h editor.h percpu_rq.h wm_notify.h minifetch.h kernel/console_in.h httpd.h drivers/virtio_blk.h drivers/virtio_net.h drivers/nvme.h drivers/ahci.h pcache.h drivers/xhci.h drivers/usbhid.h drivers/usbblk.h proc_sec.h spawn.h tlb.h $(PROGS_DIR)/minios_abi.h
 # NOTE: -Os, not the kernel-wide -O1. shell.o is the largest TU (~40 KB)
 # and the image ends just below USER_LOAD_BASE, so the check-size gate
@@ -2454,7 +2503,7 @@ shell.o: kernel/shell.c acpi_hw.h acpi.h kernel.h net.h minifs.h sched.h vga_fb.
 editor.o: kernel/editor.c kernel.h shell.h editor.h vga_fb.h kernel/console_in.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-console_in.o: kernel/console_in.c kernel.h drivers/kbd.h drivers/xhci.h drivers/usbhid.h vga_fb.h kernel/console_in.h tty.h $(PROGS_DIR)/minios_abi.h
+console_in.o: kernel/console_in.c settings.h kernel.h drivers/kbd.h drivers/xhci.h drivers/usbhid.h vga_fb.h kernel/console_in.h tty.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 pty.o: kernel/pty.c kernel.h pty.h tty.h pipe.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
@@ -2497,7 +2546,7 @@ paging.o: kernel/mm/paging.c kernel.h headers/ldso.h $(BOOTDEFS) vga_fb.h arch/x
 cow.o: kernel/mm/cow.c kernel.h $(BOOTDEFS) vga_fb.h tlb.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-swap.o: kernel/mm/swap.c kernel.h ide.h lz4_kernel.h $(PROGS_DIR)/minios_abi.h
+swap.o: kernel/mm/swap.c kernel.h ide.h block.h lz4_kernel.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 ramdisk.o: fs/ramdisk.c kernel.h third_party/miniz/miniz.h
@@ -2506,7 +2555,7 @@ ramdisk.o: fs/ramdisk.c kernel.h third_party/miniz/miniz.h
 time.o: kernel/time.c kernel.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-kbd.o: drivers/kbd.c kernel.h vga_fb.h drivers/kbd.h drivers/modifiers.h arch/x86/hal_io.h
+kbd.o: drivers/kbd.c kernel.h startmenu.h vga_fb.h drivers/kbd.h drivers/modifiers.h arch/x86/hal_io.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 mouse.o: drivers/mouse.c kernel.h arch/x86/hal_io.h drivers/mouse.h
@@ -2522,7 +2571,16 @@ klog.o: kernel/klog.c kernel.h $(PROGS_DIR)/minios_abi.h
 exec.o: kernel/exec.c kernel.h $(BOOTDEFS) arch/x86/msr.h vga_fb.h sched.h drivers/kbd.h proc_sec.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-syscalls.o: kernel/syscalls.c kernel.h tty.h pty.h net.h tls.h $(BOOTDEFS) minifs.h ide.h block.h sched.h vga_fb.h pcspk.h sb16.h pcm2.h rtc.h lz4_kernel.h drivers/kbd.h arch/x86/hal_io.h arch/x86/msr.h zip.h futex.h batch.h rcu.h percpu_rq.h sanitize.h select_map.h syscalls_proc.h shell.h spawn.h driver.h pipe.h ktime.h randmix.h proc_sec.h tlb.h $(PROGS_DIR)/minios_abi.h
+kfd_io.o: kernel/kfd_io.c kernel.h sched.h ksignal.h net.h pty.h
+	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
+
+select.o: kernel/select.c kernel.h sanitize.h net.h select_map.h syscalls_desktop.h $(PROGS_DIR)/minios_abi.h
+	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
+
+syscalls_desktop.o: kernel/syscalls_desktop.c kernel/console_in.h syscalls_desktop.h settings.h settings_model.h kernel.h sched.h minifs.h net.h vga_fb.h drivers/kbd.h arch/x86/hal_io.h sanitize.h sync.h ktime.h $(PROGS_DIR)/minios_abi.h
+	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
+
+syscalls.o: kernel/syscalls.c syscalls_desktop.h kernel.h tty.h pty.h net.h tls.h $(BOOTDEFS) minifs.h ide.h block.h sched.h vga_fb.h pcspk.h sb16.h pcm2.h rtc.h lz4_kernel.h drivers/kbd.h arch/x86/hal_io.h arch/x86/msr.h zip.h futex.h batch.h rcu.h percpu_rq.h sanitize.h select_map.h syscalls_proc.h shell.h spawn.h driver.h pipe.h ktime.h randmix.h proc_sec.h tlb.h $(PROGS_DIR)/minios_abi.h
 # NOTE: -Os, same pattern as shell.o (measured -3.5 KB vs -O1). The
 # dispatcher is a large switch, cold paths dominate; revalidate with
 # test_all.sh plus the syscall-heavy BDD scenarios after any change here.
@@ -2564,13 +2622,19 @@ clip.o: kernel/clip.c kernel.h $(PROGS_DIR)/minios_abi.h
 symtab.o: kernel/symtab.c kernel.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-net.o: net/net.c net.h kernel.h sched.h net/rtl8139.h drivers/virtio_net.h
+net.o: net/net.c net.h kernel.h sched.h net/rtl8139.h drivers/virtio_net.h drivers/intel_nic.h net/net_config.h dhcp_msg.h
 # NOTE: -Os, same pattern as shell.o (measured -1.8 KB vs -O1). Revalidate
 # with the net/freedom/tls BDD scenarios after any change here.
 	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
 
+net_config.o: net/net_config.c net/net_config.h dhcp_msg.h net.h kernel.h randmix.h
+	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
+
 rtl8139.o: net/rtl8139.c net.h net/rtl8139.h kernel.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
+
+intel_nic.o: drivers/intel_nic.c kernel.h net.h sched.h drivers/pci.h drivers/intel_nic.h arch/x86/hal_io.h
+	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
 
 virtio_net.o: drivers/virtio_net.c kernel.h net.h drivers/pci.h drivers/virtio_net.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
@@ -2587,13 +2651,13 @@ tls_x509.o: net/tls_x509.c tls.h tls_port.h
 ramdisk_data.o: ramdisk_data.c
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-ide.o: drivers/ide.c ide.h driver.h kernel.h
+ide.o: drivers/ide.c ide.h driver.h kernel.h drivers/pci.h arch/x86/hal_io.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 virtio_blk.o: drivers/virtio_blk.c kernel.h driver.h drivers/pci.h drivers/virtio_blk.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-nvme.o: drivers/nvme.c kernel.h drivers/pci.h drivers/nvme.h arch/x86/hal_io.h
+nvme.o: drivers/nvme.c kernel.h driver.h drivers/pci.h drivers/nvme.h arch/x86/hal_io.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 ahci.o: drivers/ahci.c kernel.h driver.h drivers/pci.h drivers/ahci.h arch/x86/hal_io.h
@@ -2602,13 +2666,13 @@ ahci.o: drivers/ahci.c kernel.h driver.h drivers/pci.h drivers/ahci.h arch/x86/h
 xhci.o: drivers/xhci.c kernel.h drivers/pci.h drivers/xhci.h arch/x86/hal_io.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-usbhid.o: drivers/usbhid.c kernel.h drivers/xhci.h drivers/kbd.h vga_fb.h drivers/modifiers.h arch/x86/hal_io.h
+usbhid.o: drivers/usbhid.c settings.h kernel.h drivers/xhci.h drivers/kbd.h vga_fb.h drivers/modifiers.h arch/x86/hal_io.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 usbblk.o: drivers/usbblk.c kernel.h driver.h drivers/xhci.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-block.o: drivers/block.c block.h ide.h driver.h kernel.h drivers/virtio_blk.h drivers/nvme.h drivers/ahci.h drivers/usbblk.h
+block.o: drivers/block.c block.h minifs.h ide.h driver.h kernel.h drivers/virtio_blk.h drivers/nvme.h drivers/ahci.h drivers/usbblk.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 driver.o: drivers/driver.c driver.h
@@ -2688,7 +2752,7 @@ DESKTOP_ART = $(PROGS_DIR)/icons/doom.png $(PROGS_DIR)/icons/doomedit.png \
               $(PROGS_DIR)/icons/paint.png $(PROGS_DIR)/icons/minicraft.png \
               $(PROGS_DIR)/icons/freedom.png \
               $(PROGS_DIR)/icons/folder.png $(PROGS_DIR)/icons/files.png \
-              $(PROGS_DIR)/icons/image.png $(PROGS_DIR)/icons/object.png \
+              $(PROGS_DIR)/icons/image.png $(PROGS_DIR)/icons/settings.png $(PROGS_DIR)/icons/object.png \
               $(PROGS_DIR)/wall/wallpaper.png
 $(DESKTOP_ART) &: tools/gen_desktop_pngs.py $(DESKTOP_SRCS)
 	python3 tools/gen_desktop_pngs.py --src-dir $(DESKTOP_SRC_DIR) --repo .
@@ -2748,13 +2812,25 @@ $(PROGS_DIR)/etc/ext4.img:
 # the caller's set survives every voluntary switch by construction.
 # Removing a flag reopens the lost-waitpid-pid hang; check_abi_numbers
 # does not cover it, the thdemo/fptest BDD scenarios do.
-sched.o: kernel/sched.c sched.h ksignal.h kernel.h $(BOOTDEFS) arch/x86/hal_io.h drivers/mouse.h tick.h vga_fb.h sb16.h pcm2.h pcspk.h futex.h percpu_rq.h rcu.h proc_sec.h tlb.h $(PROGS_DIR)/minios_abi.h
+sched.o: kernel/sched.c settings.h sched.h ksignal.h kernel.h $(BOOTDEFS) arch/x86/hal_io.h drivers/mouse.h tick.h vga_fb.h sb16.h pcm2.h pcspk.h futex.h percpu_rq.h rcu.h proc_sec.h tlb.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -ffixed-rbx -ffixed-r12 -ffixed-r13 -ffixed-r14 -ffixed-r15 -c $< -o $@
 
 tick.o: kernel/tick.c tick.h drivers/xhci.h drivers/usbhid.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-vga_fb.o: kernel/vga_fb.c vga_fb.h kernel.h rtc.h pcspk.h desktop_shortcuts.h \
+ui_font.o: kernel/ui_font.c ui_font.h vga_fb.h kernel.h wm_chrome.h $(PROGS_DIR)/utf8.h
+	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
+
+bochs_vbe.o: arch/x86/bochs_vbe.c drivers/bochs_vbe.h arch/x86/hal_io.h
+	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
+
+settings.o: kernel/settings.c net/net_config.h rtc.h sched.h settings.h settings_model.h kernel.h vga_fb.h minifs.h wm_layout.h pcspk.h drivers/kbd.h
+	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
+
+startmenu.o: kernel/startmenu.c startmenu.h startmenu_model.h ui_font.h vga_fb.h kernel.h
+	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
+
+vga_fb.o: kernel/vga_fb.c settings.h settings_model.h ui_font.h startmenu.h vga_fb.h kernel.h rtc.h pcspk.h desktop_shortcuts.h \
            third_party/stb/stb_api.h wm_geom.h wm_events.h wm_window.h wm_render.h wm_tiling.h wm_focus.h wm_notify.h wm_chrome.h wm_blur.h wm_dock.h avatar_data.h vga_fx.h wm_jelly.h kernel/vga_cursor.h $(PROGS_DIR)/minios_abi.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h
 # NOTE: -Os, same pattern as shell.o (measured -6.2 KB vs -O1). Revalidate
 # with test_gui_wm.py + test_gui_fashion.py (pixel proof) after any change.
@@ -2856,10 +2932,10 @@ acpi_hw.o: kernel/acpi_hw.c acpi.h acpi_hw.h kernel.h arch/x86/boot/bootdefs.h
 minifetch.o: kernel/minifetch.c minifetch.h kernel.h net.h minifs.h sched.h stb_api.h vga_fb.h rtc.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-kernel.elf: kernel.o cred.o perm.o console.o console_in.o tty.o pty.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o rtl8139.o virtio_net.o pcache.o $(KERN_TLS_OBJS) ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o signal.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o kernel.ld
-	$(LD) -m elf_x86_64 -T kernel.ld kernel.o cred.o perm.o console.o console_in.o tty.o pty.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o rtl8139.o virtio_net.o pcache.o $(KERN_TLS_OBJS) \
+kernel.elf: kernel.o cred.o perm.o console.o console_in.o tty.o pty.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o syscalls_desktop.o select.o kfd_io.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o net_config.o rtl8139.o virtio_net.o intel_nic.o pcache.o $(KERN_TLS_OBJS) ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o ui_font.o startmenu.o settings.o bochs_vbe.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o signal.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o kernel.ld
+	$(LD) -m elf_x86_64 -T kernel.ld kernel.o cred.o perm.o console.o console_in.o tty.o pty.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o syscalls_desktop.o select.o kfd_io.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o net_config.o rtl8139.o virtio_net.o intel_nic.o pcache.o $(KERN_TLS_OBJS) \
 	      ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o \
-	      sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o \
+	      sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o ui_font.o startmenu.o settings.o bochs_vbe.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o \
 	      stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o signal.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o -o $@
 
 kernel.bin: kernel.elf | check-size
@@ -2944,7 +3020,16 @@ minifs.bin: $(MINIGCC_BIN) $(LD_TOOL) $(SIGNED_STAMP) $(MINIFS_FILES) $(DESKTOP_
 	  || { rm -rf "$$STAGE"; rm -f $@; echo "minifs.bin: mkfs or fsck failed"; exit 1; }; \
 	rm -rf "$$STAGE"
 
-os.img: stage1.bin stage2.bin kernel.bin minifs.bin $(PROGS_DIR)/etc/fat.img $(PROGS_DIR)/etc/ext4.img
+# UEFI system partition: the loader and the same kernel the BIOS path reads.
+# mformat writes a fresh filesystem over any earlier one.
+esp.img: BOOTX64.EFI BOOTIA32.EFI kernel.bin
+	truncate -s $$(( $(ESP_SECTORS) * $(SECTOR_BYTES) )) $@
+	MTOOLS_SKIP_CHECK=1 mformat -i $@ -v MINIOSBOOT ::
+	MTOOLS_SKIP_CHECK=1 mmd -i $@ ::/EFI ::/EFI/BOOT
+	MTOOLS_SKIP_CHECK=1 mcopy -i $@ BOOTX64.EFI BOOTIA32.EFI ::/EFI/BOOT/
+	MTOOLS_SKIP_CHECK=1 mcopy -i $@ kernel.bin ::/kernel.bin
+
+os.img: stage1.bin stage2.bin kernel.bin minifs.bin esp.img tools/mbr_table.py $(PROGS_DIR)/etc/fat.img $(PROGS_DIR)/etc/ext4.img
 	@STAGE="$(SAVES_STAGE)"; \
 	rm -rf "$$STAGE"; \
 	if [ -f os.img ]; then python3 tools/minifs_saves.py backup os.img "$$STAGE"; fi; \
@@ -2963,7 +3048,8 @@ os.img: stage1.bin stage2.bin kernel.bin minifs.bin $(PROGS_DIR)/etc/fat.img $(P
 	 swap=131072; \
 	 fatsec=$$(( ($$(stat -c%s $(PROGS_DIR)/etc/fat.img) + $(SECTOR_BYTES) - 1) / $(SECTOR_BYTES) )); \
 	 extsec=$$(( ($$(stat -c%s $(PROGS_DIR)/etc/ext4.img) + $(SECTOR_BYTES) - 1) / $(SECTOR_BYTES) )); \
-	 final=$$(( img + fsec + swap + fatsec + extsec )); \
+	 esp=$$(( (img + fsec + swap + fatsec + extsec + $(DISK_ALIGN_SECTORS) - 1) / $(DISK_ALIGN_SECTORS) * $(DISK_ALIGN_SECTORS) )); \
+	 final=$$(( esp + $(ESP_SECTORS) )); \
 	 : > $@; truncate -s $$(( final * $(SECTOR_BYTES) )) $@; \
 	 dd if=stage1.bin of=$@ conv=notrunc status=none; \
 	 dd if=stage2.bin of=$@ bs=$(SECTOR_BYTES) seek=$(STAGE2_LBA) conv=notrunc status=none; \
@@ -2971,6 +3057,9 @@ os.img: stage1.bin stage2.bin kernel.bin minifs.bin $(PROGS_DIR)/etc/fat.img $(P
 	 dd if=minifs.bin of=$@ bs=$(SECTOR_BYTES) seek=$$img conv=notrunc,sparse status=none; \
 	 dd if=$(PROGS_DIR)/etc/fat.img of=$@ bs=$(SECTOR_BYTES) seek=$$(( img + fsec + swap )) conv=notrunc status=none; \
 	 dd if=$(PROGS_DIR)/etc/ext4.img of=$@ bs=$(SECTOR_BYTES) seek=$$(( img + fsec + swap + fatsec )) conv=notrunc status=none; \
+	 dd if=esp.img of=$@ bs=$(SECTOR_BYTES) seek=$$esp conv=notrunc,sparse status=none; \
+	 python3 tools/mbr_table.py $@ 7f:$$img:$$fsec:boot 82:$$(( img + fsec )):$$swap \
+	   83:$$(( img + fsec + swap + fatsec )):$$extsec ef:$$esp:$(ESP_SECTORS) || exit 1; \
 	 echo "=== os.img built ==="; \
 	 echo "stage1:  $$(stat -c%s stage1.bin) bytes at LBA 0"; \
 	 echo "stage2:  $$(stat -c%s stage2.bin) bytes at LBA $(STAGE2_LBA)"; \
@@ -2982,25 +3071,11 @@ os.img: stage1.bin stage2.bin kernel.bin minifs.bin $(PROGS_DIR)/etc/fat.img $(P
 	 echo "image:   $$final sectors"
 
 # ── USB bootable image (MBR partition table + boot chain) ───────────
-# Adds a partition table to os.img so fdisk/parted see a valid disk.
-# The bootloader (stage1+stage2) reads raw LBAs and ignores the
-# partition table, so booting is unchanged.  Tools like Rufus write
+# os.img already carries a partition table (tools/mbr_table.py) and a
+# UEFI system partition; this name is kept for the USB workflow.  Tools like Rufus write
 # this image to USB in DD mode and the BIOS boots it via INT 13h LBA.
 os.usb.img: os.img
-	@python3 -c " \
-	import struct; \
-	img = bytearray(open('$<','rb').read()); \
-	assert img[510]==0x55 and img[511]==0xAA, 'no MBR signature'; \
-	total = len(img)//512; \
-	start = 2048; size = total - start; \
-	e = struct.pack('<BBBBBBBBBBBBBBBB', \
-	  0x80, 0x00,0x01,0x00, 0x83, 0xFE,0xFF,0xFF, \
-	  start&0xFF,(start>>8)&0xFF,(start>>16)&0xFF,(start>>24)&0xFF, \
-	  size&0xFF,(size>>8)&0xFF,(size>>16)&0xFF,(size>>24)&0xFF); \
-	img[0x1BE:0x1CE] = e; \
-	img[0x1CE:0x1FE] = b'\\x00'*(0x1FE-0x1CE); \
-	open('$@','wb').write(img); \
-	print('os.usb.img: %d sectors, partition LBA %d (%d sectors)' % (total,start,size))"
+	cp --reflink=auto $< $@
 
 # ── ISO image (distribution + USB bootable via DD) ──────────────────
 # The kernel reads the ramdisk from absolute LBAs (LBA 2048+), which
@@ -3263,3 +3338,5 @@ minifs-fsck:
         sources sources-update sources-status addons toolchain selfhost \
         update update-status update-list update-rollback \
         minifs-mkfs minifs-dump minifs-fsck saves-backup os.iso usb usb-list vdi os.usb.img pendrive.img
+
+include arch/arm64/arm64.mk

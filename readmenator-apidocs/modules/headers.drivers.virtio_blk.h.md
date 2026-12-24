@@ -38,8 +38,6 @@ int vblk_present(void);
 
 **Returns:** `int`
 
-*Called by:* [`__attribute__`](kernel.c.md#__attribute__)
-
 ---
 
 <a id="vblk_sectors"></a>

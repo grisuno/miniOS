@@ -16,9 +16,12 @@ Solid arrows stay in this module, dashed arrows leave it.
 
 ```mermaid
 flowchart LR
+    n_progs_doomgeneric_m_cheat_c__cht_CheckCheat(["cht_CheckCheat"])
+    n_arch_arm64_libc_string_h__strlen["string.strlen"]
     n_progs_doomgeneric_m_cheat_c__cht_GetParam(["cht_GetParam"])
-    n_kernel_string_c__memcpy["string.memcpy"]
-    n_progs_doomgeneric_m_cheat_c__cht_GetParam -.-> n_kernel_string_c__memcpy
+    n_arch_arm64_libc_string_h__memcpy["string.memcpy"]
+    n_progs_doomgeneric_m_cheat_c__cht_CheckCheat -.-> n_arch_arm64_libc_string_h__strlen
+    n_progs_doomgeneric_m_cheat_c__cht_GetParam -.-> n_arch_arm64_libc_string_h__memcpy
 ```
 
 ## Functions
@@ -42,6 +45,8 @@ int cht_CheckCheat ( cheatseq_t* cht, char key )
 
 **Returns:** `int`
 
+*Calls:* [`strlen`](arch.arm64.libc.string.h.md#strlen)
+
 ---
 
 <a id="cht_getparam"></a>
@@ -61,6 +66,6 @@ void cht_GetParam ( cheatseq_t* cht, char* buffer )
 | `cht` | `cheatseq_t*` |  |  |
 | `buffer` | `char*` |  |  |
 
-*Calls:* [`memcpy`](kernel.string.c.md#memcpy)
+*Calls:* [`memcpy`](arch.arm64.libc.string.h.md#memcpy)
 
 ---

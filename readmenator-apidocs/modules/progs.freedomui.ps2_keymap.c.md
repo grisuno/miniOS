@@ -29,10 +29,10 @@ Solid arrows stay in this module, dashed arrows leave it.
 ```mermaid
 flowchart LR
     n_progs_freedomui_ps2_keymap_c__ps2_init(["ps2_init"])
-    n_kernel_string_c__memset["string.memset"]
+    n_arch_arm64_libc_string_h__memset["string.memset"]
     n_progs_freedomui_ps2_keymap_c__ps2_feed(["ps2_feed"])
-    n_progs_freedomui_ps2_keymap_c__ps2_init -.-> n_kernel_string_c__memset
-    n_progs_freedomui_ps2_keymap_c__ps2_feed -.-> n_kernel_string_c__memset
+    n_progs_freedomui_ps2_keymap_c__ps2_init -.-> n_arch_arm64_libc_string_h__memset
+    n_progs_freedomui_ps2_keymap_c__ps2_feed -.-> n_arch_arm64_libc_string_h__memset
 ```
 
 ## Structs
@@ -89,7 +89,7 @@ Resets the state: nothing held, Caps Lock off, Num Lock on.
 
 > **Inherited:** Documentation from [`ps2_init`](#ps2_init) (progs/freedomui/ps2_keymap.h:47).
 
-*Calls:* [`memset`](kernel.string.c.md#memset)
+*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset)
 
 ---
 
@@ -113,7 +113,7 @@ int ps2_feed(ps2_state *s, uint8_t byte, ps2_key *out)
 
 **Returns:** `int`
 
-*Calls:* [`memset`](kernel.string.c.md#memset)
+*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset)
 
 ---
 

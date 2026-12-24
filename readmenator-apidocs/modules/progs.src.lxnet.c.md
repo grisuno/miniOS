@@ -14,8 +14,8 @@ Solid arrows stay in this module, dashed arrows leave it.
 ```mermaid
 flowchart LR
     n_progs_src_lxnet_c__main(["main"])
-    n_kernel_string_c__memset["string.memset"]
-    n_progs_src_lxnet_c__main -.-> n_kernel_string_c__memset
+    n_arch_arm64_libc_string_h__memset["string.memset"]
+    n_progs_src_lxnet_c__main -.-> n_arch_arm64_libc_string_h__memset
 ```
 
 ## Functions
@@ -39,7 +39,7 @@ int main(int argc, char **argv)
 
 **Returns:** `int`
 
-*Calls:* [`memset`](kernel.string.c.md#memset)
+*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset)
 
 ---
 

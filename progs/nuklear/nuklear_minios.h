@@ -37,6 +37,11 @@ int nk_rgb_available(void);
 void nk_idx_to_rgb(int idx, unsigned char *r, unsigned char *g,
                    unsigned char *b);
 
+/* Alignment of the memory handed to nk_init_fixed. Nuklear places its
+ * commands at aligned addresses but walks them by offset from the start of
+ * the block, so an unaligned block draws an empty window. */
+#define NK_MINIOS_MEMORY __attribute__((aligned(16)))
+
 /* MiniOS syscalls used by the platform. */
 long nk_sys_time_ms(void);
 long nk_sys_kbd(void);
@@ -65,6 +70,9 @@ const uint8_t *nk_glyph_cp(unsigned long cp);
 
 /* The nk_user_font for this backend: 8x8 monospace. */
 struct nk_user_font nk_minios_font(void);
+/* The desktop's antialiased proportional face (etc/ui.fnt), or the 8x8 one
+ * when the file is missing or damaged. For apps with no character grid. */
+struct nk_user_font nk_ui_font(void);
 
 /* Rasterize the Nuklear command list into the back-buffer. */
 void nk_rasterize(struct nk_context *ctx);

@@ -21,13 +21,13 @@ flowchart LR
     n_drivers_rtc_c__rtc_read_date(["rtc_read_date"])
     n_drivers_rtc_c__rtc_read_tod(["rtc_read_tod"])
     n_drivers_rtc_c__RTC_UPDATE_WAIT(["RTC_UPDATE_WAIT"])
-    n_headers_kernel_h__inb["kernel.inb"]
-    n_headers_kernel_h__outb["kernel.outb"]
+    n_headers_arch_x86_port_io_h__inb["port_io.inb"]
+    n_headers_arch_x86_port_io_h__outb["port_io.outb"]
     n_headers_rtc_h__rtc_days_from_civil["rtc.rtc_days_from_civil"]
     n_drivers_rtc_c__rtc_wall_seconds --> n_drivers_rtc_c__rtc_read_date
     n_drivers_rtc_c__rtc_wall_seconds --> n_drivers_rtc_c__rtc_read_tod
-    n_drivers_rtc_c__RTC_UPDATE_WAIT -.-> n_headers_kernel_h__inb
-    n_drivers_rtc_c__RTC_UPDATE_WAIT -.-> n_headers_kernel_h__outb
+    n_drivers_rtc_c__RTC_UPDATE_WAIT -.-> n_headers_arch_x86_port_io_h__inb
+    n_drivers_rtc_c__RTC_UPDATE_WAIT -.-> n_headers_arch_x86_port_io_h__outb
     n_drivers_rtc_c__rtc_wall_seconds -.-> n_headers_rtc_h__rtc_days_from_civil
 ```
 
@@ -55,7 +55,7 @@ int rtc_read_tod(int *hour, int *min, int *sec)
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`rtc_read_tod`](#rtc_read_tod) (headers/kernel.h:936).
+> **Inherited:** Documentation from [`rtc_read_tod`](#rtc_read_tod) (headers/kernel.h:906).
 
 *Called by:* [`rtc_wall_seconds`](#rtc_wall_seconds)
 
@@ -113,7 +113,7 @@ Returns 1 and stores the value, or 0 on any RTC failure (caller decides the fall
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`rtc_wall_seconds`](#rtc_wall_seconds) (headers/rtc.h:33).
+> **Inherited:** Documentation from [`rtc_wall_seconds`](#rtc_wall_seconds) (headers/rtc.h:43).
 
 *Calls:* [`rtc_read_date`](#rtc_read_date), [`rtc_read_tod`](#rtc_read_tod), [`rtc_days_from_civil`](headers.rtc.h.md#rtc_days_from_civil)
 
@@ -349,6 +349,6 @@ Returns 1 and stores the value, or 0 on any RTC failure (caller decides the fall
 
 The RTC reports a time-of-day that is mid-update; waiting out this flag before reading the three fields makes the snapshot consistent.
 
-*Calls:* [`inb`](headers.kernel.h.md#inb), [`outb`](headers.kernel.h.md#outb)
+*Calls:* [`inb`](headers.arch.x86.port_io.h.md#inb), [`outb`](headers.arch.x86.port_io.h.md#outb)
 
 ---

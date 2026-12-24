@@ -35,6 +35,7 @@ unsigned int block_total(void);
  * not from IDE. buf must be DMA-safe (heap): the USB backend hands it to
  * the controller as a physical address. Returns 0 on success. */
 int block_read_sectors(unsigned lba, unsigned count, void *buf);
+int block_write_sectors(unsigned lba, unsigned count, const void *buf);
 
 /** Docstring: Backend-aware disk size in 512-byte sectors, 0 if no disk. */
 unsigned long block_disk_sectors(void);

@@ -17,6 +17,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include <stdint.h>
 #include "minios_abi.h"
 #include "nuklear.h"
@@ -762,7 +763,7 @@ static int paint_selftest(void) {
     int fp;
     struct nk_user_font font = nk_minios_font();
     struct nk_context ctx;
-    static unsigned char ui_mem[PAINT_UI_MEMORY];
+    static unsigned char ui_mem[PAINT_UI_MEMORY] NK_MINIOS_MEMORY;
     int origin[2] = {0, 0};
     int mouse[4] = {0, 0, 0, 0};
     int ox = 0;
@@ -936,7 +937,7 @@ static int paint_selftest(void) {
     return 0;
 }
 
-static unsigned char paint_ui_memory[PAINT_UI_MEMORY];
+static unsigned char paint_ui_memory[PAINT_UI_MEMORY] NK_MINIOS_MEMORY;
 
 /** Interactive GUI loop: toolbar, canvas strokes, blit, present. */
 static void paint_gui_run(void) {
@@ -980,7 +981,7 @@ static void paint_gui_run(void) {
         {
             unsigned t0 = (unsigned)nk_sys_time_ms();
             while ((unsigned)nk_sys_time_ms() - t0 < PAINT_FRAME_MS) {
-                __asm__ volatile("pause");
+                usleep(1000);
             }
         }
     }

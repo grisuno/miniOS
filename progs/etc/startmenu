@@ -1,0 +1,21 @@
+# Start menu catalogue: group|name|icon|command
+# Order is display order. Limits: group 13, name 27, icon 39, command 63
+# characters; at most 64 entries. A malformed line is skipped.
+Internet|FreeDom Browser|icons/freedom.png|freedom-gui
+System|Files|icons/file.png|file
+System|New Terminal|icons/shell.png|wm split
+System|Settings|icons/settings.png|settings
+System|Task Manager|icons/terminal.png|mtop
+Office|Text Editor|icons/vedit.png|vedit
+Graphics|Paint|icons/paint.png|paint
+Music|Piano|icons/piano.png|piano
+Games|DOOM|icons/doom.png|doomgeneric.elf
+Games|Quake 2|icons/quake2.png|run quake2generic.elf +set basedir .
+Games|Pokemon|icons/pokemon.png|pokemon.elf
+Games|Minicraft|icons/minicraft.png|minicraft
+Develop|DOOM Level Editor|icons/doomedit.png|doomedit
+Develop|Nuklear Demo|icons/nuklear.png|nuklear
+Develop|Python|icons/terminal.png|python3
+Develop|MicroPython|icons/terminal.png|micropython
+Develop|Lua|icons/terminal.png|lua
+Develop|Lisp|icons/terminal.png|lisp

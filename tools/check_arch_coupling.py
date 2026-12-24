@@ -32,7 +32,7 @@ class Config:
     ROOT = Path(__file__).resolve().parent.parent
     BASELINE = Path(__file__).resolve().parent / "arch_coupling_baseline.json"
     SUFFIXES = (".c", ".h", ".S")
-    EXCLUDED_PREFIXES = ("progs/", "third_party/", "tools/", "arch/", "headers/arch/", "docs/", "mcp/")
+    EXCLUDED_PREFIXES = ("progs/", "third_party/", "tools/", "arch/", "headers/arch/", "docs/", "mcp/", "build/")
     PATTERNS = (
         re.compile(r"__asm__|asm\s+volatile|\basm\s*\("),
         re.compile(r"\b(?:hal_)?(?:inb|outb|inw|outw|inl|outl)\s*\("),

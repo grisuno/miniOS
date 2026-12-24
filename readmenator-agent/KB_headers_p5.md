@@ -1,5 +1,200 @@
-# Subsystem: headers (page 5 of 7)
+# Subsystem: headers (page 5 of 8)
 Previous: [KB_headers_p4.md](KB_headers_p4.md)
+
+## headers/sched.h
+- Doc: Forward: full view lives in kernel.h (needs KFILE first); the PCB
+- Layer: utility
+- Language: h
+- Symbols:
+  - `sigstate` (struct, line 15)
+  - `cpu` (struct, line 308)
+  - `ctx_regs_t` (struct, line 42)
+  - `proc_t` (struct, line 59)
+  - `syscall_frame_t` (struct, line 275)
+  - `kfd_view_t` (type_alias, line 12) `typedef struct kfd_view kfd_view_t;`
+  - `limit` (type_alias, line 413) `typedef struct __attribute__((packed)) { uint16_t limit;`
+  - `__attribute__` (function, line 413) `typedef struct __attribute__((packed))`
+  - `group` (function, line 117) `* process is its own group (tgid == pid);`
+  - `entry` (function, line 167) `* private view with one KFILE ref per live entry (0 on OOM), release * drops the view at reap, cloexec closes marked...`
+  - `kfd_view_copy` (function, line 170) `int kfd_view_copy(proc_t *child, proc_t *parent);`
+  - `kfd_view_release` (function, line 171) `void kfd_view_release(proc_t *p);`
+  - `cred_group_apply` (function, line 176) `int cred_group_apply(cred_op_t op, uint32_t a, uint32_t b, uint32_t c, uint32_t *old_id);`
+  - `cred_group_setgroups` (function, line 178) `int cred_group_setgroups(uint32_t n, const uint32_t *list);`
+  - `cred_group_get` (function, line 179) `void cred_group_get(cred_t *out);`
+  - `kfd_view_cloexec` (function, line 180) `void kfd_view_cloexec(void);`
+  - `kfd_view_root` (function, line 181) `kfd_view_t *kfd_view_root(void);`
+  - `bytes` (function, line 213) `* RLIM_AS total user bytes (brk growth + mmap) beyond the load base * RLIM_CPU timer ticks of CPU time, then...`
+  - `first` (function, line 272) `* address first (SYSCALL_FRAME_WORDS in syscall_asm.h). It ends exactly at * the saved top (sc_top_save[pid]);`
+  - `syscall_frame_current` (function, line 285) `const syscall_frame_t *syscall_frame_current(void);`
+  - `sched_idle_on_kernel_cr3` (function, line 397) `int sched_idle_on_kernel_cr3(int cpu);`
+  - `sched_init` (function, line 417) `void sched_init(void);`
+  - `kstack_report` (function, line 418) `void kstack_report(void);`
+  - `schedtop_report` (function, line 419) `void schedtop_report(void);`
+  - `irqstat_report` (function, line 420) `void irqstat_report(void);`
+  - `gdb_regs_report` (function, line 421) `void gdb_regs_report(int pid);`
+  - `gdb_dump_report` (function, line 422) `void gdb_dump_report(unsigned long addr, unsigned long len);`
+  - `tss_init_ap` (function, line 426) `void tss_init_ap(int cpu);`
+  - `smp_ap_idle_loop` (function, line 427) `void smp_ap_idle_loop(void);`
+  - `proc_create` (function, line 428) `int proc_create(const char *name, int parent_pid);`
+  - `proc_get` (function, line 429) `proc_t *proc_get(int pid);`
+  - `schedule` (function, line 430) `void schedule(void);`
+  - `sched_set_nice` (function, line 431) `int sched_set_nice(int pid, int nice);`
+  - `seccomp_deny_one` (function, line 432) `int seccomp_deny_one(int pid, int n);`
+  - `seccomp_allow_one` (function, line 433) `int seccomp_allow_one(int pid, int n);`
+  - `seccomp_denied` (function, line 434) `int seccomp_denied(int pid, int n);`
+  - `rlimit_cpu_exceeded` (function, line 435) `int rlimit_cpu_exceeded(int pid);`
+  - `rlimit_cpu_tick` (function, line 436) `void rlimit_cpu_tick(int pid);`
+  - `switch_to` (function, line 437) `void switch_to(proc_t *prev, proc_t *next);`
+  - `switch_to_notrap` (function, line 438) `void switch_to_notrap(proc_t *prev, proc_t *next);`
+  - `switch_save_only` (function, line 439) `void switch_save_only(proc_t *prev);`
+  - `resume_iretq` (function, line 446) `void resume_iretq(void);`
+  - `yield` (function, line 447) `void yield(void);`
+  - `do_exit` (function, line 448) `void do_exit(int code);`
+  - `do_clone` (function, line 449) `long do_clone(long flags, long newsp);`
+  - `do_fork` (function, line 450) `long do_fork(void);`
+  - `do_fork_ex` (function, line 451) `long do_fork_ex(uint64_t set_tid, uint64_t clear_tid);`
+  - `do_linux_clone` (function, line 452) `long do_linux_clone(unsigned long flags, unsigned long newsp, unsigned long ptid, unsigned long ctid, unsigned long...`
+  - `do_group_exit` (function, line 454) `void do_group_exit(int code);`
+  - `mm_view_claim_current` (function, line 455) `void mm_view_claim_current(void);`
+  - `do_kill_code` (function, line 456) `int do_kill_code(int pid, int code);`
+  - `sigstate_fork` (function, line 459) `struct sigstate *sigstate_fork(struct sigstate *parent);`
+  - `sigstate_share` (function, line 460) `struct sigstate *sigstate_share(struct sigstate *parent);`
+  - `sigstate_release` (function, line 461) `void sigstate_release(struct sigstate *st);`
+  - `sigstate_exec` (function, line 462) `void sigstate_exec(struct sigstate *st);`
+  - `signal_send` (function, line 463) `int signal_send(int pid, int sig);`
+  - `signal_send_pgrp` (function, line 464) `int signal_send_pgrp(int pgid, int sig);`
+  - `signal_pending_current` (function, line 465) `int signal_pending_current(void);`
+  - `signal_notify_locked` (function, line 466) `void signal_notify_locked(proc_t *parent, int sig);`
+  - `signal_deliver_at_return` (function, line 467) `void signal_deliver_at_return(void);`
+  - `sys_linux_sigaction` (function, line 468) `long sys_linux_sigaction(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_linux_sigprocmask` (function, line 469) `long sys_linux_sigprocmask(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_linux_sigreturn` (function, line 470) `long sys_linux_sigreturn(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `fork_child_settid` (function, line 473) `void fork_child_settid(void);`
+  - `aslr_stack_bytes` (function, line 483) `unsigned long aslr_stack_bytes(void);`
+  - `aslr_brk_pages` (function, line 484) `unsigned long aslr_brk_pages(void);`
+  - `aslr_mmap_pages` (function, line 485) `unsigned long aslr_mmap_pages(void);`
+  - `aslr_dyn_base` (function, line 486) `unsigned long aslr_dyn_base(void);`
+  - `failure` (function, line 491) `* failure (negative errno);`
+  - `do_execve` (function, line 492) `long do_execve(char *kpath, int kargc, char **kargv);`
+  - `do_thread_spawn` (function, line 493) `long do_thread_spawn(unsigned long fn, unsigned long stack, unsigned long arg);`
+  - `do_waitpid` (function, line 495) `int do_waitpid(int pid);`
+  - `do_waitpid_nb` (function, line 496) `int do_waitpid_nb(int pid);`
+  - `shell_reap_nb` (function, line 497) `int shell_reap_nb(int *pid_out, int *code_out);`
+  - `shell_reap_one` (function, line 498) `int shell_reap_one(int pid, int *code_out);`
+  - `shell_nchildren` (function, line 499) `int shell_nchildren(void);`
+  - `do_waitpid_linux` (function, line 511) `int do_waitpid_linux(int pid, int options, int *found, int *kind);`
+  - `do_kill` (function, line 512) `int do_kill(int pid);`
+  - `do_getpgid` (function, line 517) `int do_getpgid(int pid);`
+  - `do_setpgid` (function, line 518) `int do_setpgid(int pid, int pgid);`
+  - `do_setsid` (function, line 519) `int do_setsid(void);`
+  - `do_getsid` (function, line 520) `int do_getsid(int pid);`
+  - `timer_tick` (function, line 521) `void timer_tick(void);`
+  - `pt_clone_user` (function, line 524) `uint64_t pt_clone_user(uint64_t parent_cr3);`
+  - `pt_free_user` (function, line 525) `void pt_free_user(uint64_t cr3);`
+  - `caller` (function, line 530) `* caller (shell mrun) reaps it with do_waitpid. Returns pid or -1. * Programs using mmap/VMA or expecting a shared...`
+  - `cpus` (variable, line 334) `extern cpu_t cpus[MAX_CPUS];`
+  - `cpu_count` (variable, line 335) `extern int cpu_count;`
+  - `procs` (variable, line 371) `extern proc_t procs[MAX_PROCS];`
+  - `proc_count` (variable, line 372) `extern int proc_count;`
+  - `sys_ticks` (variable, line 373) `extern volatile uint64_t sys_ticks;`
+  - `user_program_active` (variable, line 374) `extern volatile int user_program_active;`
+  - `sched_lock` (variable, line 375) `extern spinlock_t sched_lock;`
+  - `sched_ready` (variable, line 376) `extern volatile int sched_ready;`
+  - `ap_idle_proc` (variable, line 394) `extern proc_t ap_idle_proc[MAX_CPUS];`
+  - `smp_dispatches` (variable, line 398) `extern volatile unsigned long smp_dispatches[MAX_CPUS];`
+  - `smp_idle_polls` (variable, line 399) `extern volatile unsigned long smp_idle_polls[MAX_CPUS];`
+  - `cpu_idle_ticks` (variable, line 402) `extern volatile unsigned long cpu_idle_ticks[MAX_CPUS];`
+  - `smp_dbg_bad_gs` (variable, line 405) `extern volatile unsigned smp_dbg_bad_gs;`
+  - `bsp_idtr` (variable, line 414) `extern idtr_t bsp_idtr;`
+  - `isr_cnt_kbd` (variable, line 423) `extern volatile unsigned long isr_cnt_kbd;`
+  - `isr_cnt_mouse` (variable, line 424) `extern volatile unsigned long isr_cnt_mouse;`
+  - `isr_cnt_sb16` (variable, line 425) `extern volatile unsigned long isr_cnt_sb16;`
+  - `SCHED_H` (macro, line 2) `#define SCHED_H`
+  - `PROC_FREE` (macro, line 18) `#define PROC_FREE`
+  - `PROC_READY` (macro, line 19) `#define PROC_READY`
+  - `PROC_RUNNING` (macro, line 20) `#define PROC_RUNNING`
+  - `PROC_BLOCKED` (macro, line 21) `#define PROC_BLOCKED`
+  - `PROC_ZOMBIE` (macro, line 22) `#define PROC_ZOMBIE`
+  - `PROC_SWITCHING` (macro, line 26) `#define PROC_SWITCHING`
+  - `PROC_STOPPED` (macro, line 30) `#define PROC_STOPPED`
+  - `MAX_PROCS` (macro, line 33) `#define MAX_PROCS`
+  - `PROC_UMASK_DEFAULT` (macro, line 34) `#define PROC_UMASK_DEFAULT`
+  - `PROC_KSTACK_SZ` (macro, line 35) `#define PROC_KSTACK_SZ`
+  - `MAX_CPUS` (macro, line 38) `#define MAX_CPUS`
+  - `BOOT_CPU` (macro, line 39) `#define BOOT_CPU`
+  - `CTX_RBP_OFF` (macro, line 53) `#define CTX_RBP_OFF`
+  - `CTX_RIP_OFF` (macro, line 54) `#define CTX_RIP_OFF`
+  - `CTX_RSP_OFF` (macro, line 55) `#define CTX_RSP_OFF`
+  - `CTX_RFLAGS_OFF` (macro, line 56) `#define CTX_RFLAGS_OFF`
+  - `PROC_T_SIZE` (macro, line 164) `#define PROC_T_SIZE`
+  - `PROC_KSTACK_OFF` (macro, line 182) `#define PROC_KSTACK_OFF`
+  - `PROC_FPU_OFF` (macro, line 187) `#define PROC_FPU_OFF`
+  - `PROC_PID_OFF` (macro, line 194) `#define PROC_PID_OFF`
+  - `PROC_FSBASE_OFF` (macro, line 195) `#define PROC_FSBASE_OFF`
+  - `FPU_SAVE_SZ` (macro, line 197) `#define FPU_SAVE_SZ`
+  - `FPU_MXCSR_OFF` (macro, line 198) `#define FPU_MXCSR_OFF`
+  - `FPU_MXCSR_DEFAULT` (macro, line 199) `#define FPU_MXCSR_DEFAULT`
+  - `SECCOMP_MIN` (macro, line 203) `#define SECCOMP_MIN`
+  - `SECCOMP_MAX` (macro, line 204) `#define SECCOMP_MAX`
+  - `SECCOMP_BIT` (macro, line 205) `#define SECCOMP_BIT(n)`
+  - `SECCOMP_OP_DENY_ONE` (macro, line 208) `#define SECCOMP_OP_DENY_ONE`
+  - `SECCOMP_OP_ALLOW_ONE` (macro, line 209) `#define SECCOMP_OP_ALLOW_ONE`
+  - `SECCOMP_OP_DENY_ALL` (macro, line 210) `#define SECCOMP_OP_DENY_ALL`
+  - `RLIM_OP_SET` (macro, line 217) `#define RLIM_OP_SET`
+  - `RLIM_OP_GET` (macro, line 218) `#define RLIM_OP_GET`
+  - `RLIM_AS` (macro, line 219) `#define RLIM_AS`
+  - `RLIM_CPU` (macro, line 220) `#define RLIM_CPU`
+  - `RLIM_NOFILE` (macro, line 221) `#define RLIM_NOFILE`
+  - `RLIM_EXIT_CPU` (macro, line 222) `#define RLIM_EXIT_CPU`
+  - `NICE_MIN` (macro, line 224) `#define NICE_MIN`
+  - `NICE_MAX` (macro, line 225) `#define NICE_MAX`
+  - `NICE_DEFAULT` (macro, line 226) `#define NICE_DEFAULT`
+  - `SCHED_BASE_QUANTUM` (macro, line 231) `#define SCHED_BASE_QUANTUM`
+  - `SCHED_NICE_MULT_KEY` (macro, line 232) `#define SCHED_NICE_MULT_KEY`
+  - `SCHED_NICE_MULT_CHARGE` (macro, line 233) `#define SCHED_NICE_MULT_CHARGE`
+  - `SCHED_NICE_OFFSET` (macro, line 234) `#define SCHED_NICE_OFFSET`
+  - `CLONE_VM` (macro, line 237) `#define CLONE_VM`
+  - `CLONE_FILES` (macro, line 238) `#define CLONE_FILES`
+  - `LINUX_CLONE_SIGNAL_MASK` (macro, line 240) `#define LINUX_CLONE_SIGNAL_MASK`
+  - `LINUX_CLONE_VM` (macro, line 241) `#define LINUX_CLONE_VM`
+  - `LINUX_CLONE_FS` (macro, line 242) `#define LINUX_CLONE_FS`
+  - `LINUX_CLONE_FILES` (macro, line 243) `#define LINUX_CLONE_FILES`
+  - `LINUX_CLONE_SIGHAND` (macro, line 244) `#define LINUX_CLONE_SIGHAND`
+  - `LINUX_CLONE_PIDFD` (macro, line 245) `#define LINUX_CLONE_PIDFD`
+  - `LINUX_CLONE_PTRACE` (macro, line 246) `#define LINUX_CLONE_PTRACE`
+  - `LINUX_CLONE_VFORK` (macro, line 247) `#define LINUX_CLONE_VFORK`
+  - `LINUX_CLONE_PARENT` (macro, line 248) `#define LINUX_CLONE_PARENT`
+  - `LINUX_CLONE_THREAD` (macro, line 249) `#define LINUX_CLONE_THREAD`
+  - `LINUX_CLONE_NEWNS` (macro, line 250) `#define LINUX_CLONE_NEWNS`
+  - `LINUX_CLONE_SYSVSEM` (macro, line 251) `#define LINUX_CLONE_SYSVSEM`
+  - `LINUX_CLONE_SETTLS` (macro, line 252) `#define LINUX_CLONE_SETTLS`
+  - `LINUX_CLONE_PARENT_SETTID` (macro, line 253) `#define LINUX_CLONE_PARENT_SETTID`
+  - `LINUX_CLONE_CHILD_CLEARTID` (macro, line 254) `#define LINUX_CLONE_CHILD_CLEARTID`
+  - `LINUX_CLONE_DETACHED` (macro, line 255) `#define LINUX_CLONE_DETACHED`
+  - `LINUX_CLONE_UNTRACED` (macro, line 256) `#define LINUX_CLONE_UNTRACED`
+  - `LINUX_CLONE_CHILD_SETTID` (macro, line 257) `#define LINUX_CLONE_CHILD_SETTID`
+  - `LINUX_CLONE_NEWNS_MASK` (macro, line 258) `#define LINUX_CLONE_NEWNS_MASK`
+  - `LINUX_CLONE_IO` (macro, line 259) `#define LINUX_CLONE_IO`
+  - `LINUX_SIGCHLD` (macro, line 260) `#define LINUX_SIGCHLD`
+  - `LINUX_CLONE_THREAD_OK` (macro, line 263) `#define LINUX_CLONE_THREAD_OK`
+  - `LINUX_CLONE_FORK_OK` (macro, line 268) `#define LINUX_CLONE_FORK_OK`
+  - `current_pid` (macro, line 350) `#define current_pid`
+  - `DESKTOP_TICK_INTERVAL` (macro, line 354) `#define DESKTOP_TICK_INTERVAL`
+  - `TSS_SEL` (macro, line 410) `#define TSS_SEL(cpu)`
+  - `USER_FAULT_SIGNAL` (macro, line 472) `#define USER_FAULT_SIGNAL`
+  - `EXECVE_MAX_ARGS` (macro, line 476) `#define EXECVE_MAX_ARGS`
+  - `EXECVE_MAX_ARG` (macro, line 477) `#define EXECVE_MAX_ARG`
+  - `WAITPID_NONE` (macro, line 500) `#define WAITPID_NONE`
+  - `LINUX_WNOHANG` (macro, line 503) `#define LINUX_WNOHANG`
+  - `WAITPID_EINTR` (macro, line 504) `#define WAITPID_EINTR`
+  - `WAIT_KIND_NONE` (macro, line 505) `#define WAIT_KIND_NONE`
+  - `WAIT_KIND_STOPPED` (macro, line 506) `#define WAIT_KIND_STOPPED`
+  - `WAIT_KIND_CONTINUED` (macro, line 507) `#define WAIT_KIND_CONTINUED`
+  - `LINUX_WUNTRACED` (macro, line 508) `#define LINUX_WUNTRACED`
+  - `LINUX_WCONTINUED` (macro, line 509) `#define LINUX_WCONTINUED`
+  - `WAITPID_NOCHILD` (macro, line 510) `#define WAITPID_NOCHILD`
+- Depends on: `headers/cred.h`, `headers/spinlock.h`, `headers/vma.h`
+- Imported by: `arch/arm64/linux_sys.c`, `arch/arm64/main.c`, `arch/arm64/platform.c`, `arch/arm64/process.c`, `arch/arm64/task.h`, `arch/arm64/user.c`, `drivers/intel_nic.c`, `drivers/kbd.c`, `drivers/pcm2.c`, `fs/minifs.c`, `headers/futex.h`, `headers/percpu_rq.h`, `headers/rcu.h`, `headers/spawn.h`, `headers/sync.h`, `kernel.c`, `kernel/console.c`, `kernel/exec.c`, `kernel/kfd_io.c`, `kernel/loader.c`, `kernel/minifetch.c`, `kernel/mm.c`, `kernel/mm/cow.c`, `kernel/mm/tlb.c`, `kernel/panic.c`, `kernel/proc_sec.c`, `kernel/pty.c`, `kernel/sched.c`, `kernel/serial.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/signal.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `kernel/syscalls_proc.c`, `kernel/vga_fb.c`, `net/net.c`, `net/rtl8139.c`, `progs/src/lxabi.c`, `smp.c`
 
 ## headers/seccomp_bpf.h
 - Doc: Docstring: seccomp_bpf.h -- classic BPF checker and interpreter for
@@ -8,9 +203,9 @@ Previous: [KB_headers_p4.md](KB_headers_p4.md)
 - Symbols:
   - `sbpf_insn` (struct, line 15)
   - `sbpf_data` (struct, line 23)
-  - `sbpf_check` (function, line 95) `int sbpf_check(const sbpf_insn *prog, unsigned len, unsigned short *scratch);`
-  - `sbpf_run` (function, line 100) `unsigned int sbpf_run(const sbpf_insn *prog, unsigned len, const sbpf_data *d);`
-  - `sbpf_action_rank` (function, line 104) `int sbpf_action_rank(unsigned int action);`
+  - `sbpf_check` (function, line 96) `int sbpf_check(const sbpf_insn *prog, unsigned len, unsigned short *scratch);`
+  - `sbpf_run` (function, line 101) `unsigned int sbpf_run(const sbpf_insn *prog, unsigned len, const sbpf_data *d);`
+  - `sbpf_action_rank` (function, line 105) `int sbpf_action_rank(unsigned int action);`
   - `SECCOMP_BPF_H` (macro, line 12) `#define SECCOMP_BPF_H`
   - `SBPF_MAX_INSNS` (macro, line 30) `#define SBPF_MAX_INSNS`
   - `SBPF_DATA_SIZE` (macro, line 31) `#define SBPF_DATA_SIZE`
@@ -29,41 +224,42 @@ Previous: [KB_headers_p4.md](KB_headers_p4.md)
   - `SBPF_RET_ACTION_FULL` (macro, line 46) `#define SBPF_RET_ACTION_FULL`
   - `SBPF_RET_DATA` (macro, line 47) `#define SBPF_RET_DATA`
   - `SBPF_AUDIT_ARCH_X86_64` (macro, line 49) `#define SBPF_AUDIT_ARCH_X86_64`
-  - `SBPF_CLASS` (macro, line 52) `#define SBPF_CLASS(c)`
-  - `SBPF_LD` (macro, line 53) `#define SBPF_LD`
-  - `SBPF_LDX` (macro, line 54) `#define SBPF_LDX`
-  - `SBPF_ST` (macro, line 55) `#define SBPF_ST`
-  - `SBPF_STX` (macro, line 56) `#define SBPF_STX`
-  - `SBPF_ALU` (macro, line 57) `#define SBPF_ALU`
-  - `SBPF_JMP` (macro, line 58) `#define SBPF_JMP`
-  - `SBPF_RET` (macro, line 59) `#define SBPF_RET`
-  - `SBPF_MISC` (macro, line 60) `#define SBPF_MISC`
-  - `SBPF_W` (macro, line 61) `#define SBPF_W`
-  - `SBPF_IMM` (macro, line 62) `#define SBPF_IMM`
-  - `SBPF_ABS` (macro, line 63) `#define SBPF_ABS`
-  - `SBPF_MEM` (macro, line 64) `#define SBPF_MEM`
-  - `SBPF_LEN` (macro, line 65) `#define SBPF_LEN`
-  - `SBPF_ADD` (macro, line 66) `#define SBPF_ADD`
-  - `SBPF_SUB` (macro, line 67) `#define SBPF_SUB`
-  - `SBPF_MUL` (macro, line 68) `#define SBPF_MUL`
-  - `SBPF_DIV` (macro, line 69) `#define SBPF_DIV`
-  - `SBPF_OR` (macro, line 70) `#define SBPF_OR`
-  - `SBPF_AND` (macro, line 71) `#define SBPF_AND`
-  - `SBPF_LSH` (macro, line 72) `#define SBPF_LSH`
-  - `SBPF_RSH` (macro, line 73) `#define SBPF_RSH`
-  - `SBPF_NEG` (macro, line 74) `#define SBPF_NEG`
-  - `SBPF_MOD` (macro, line 75) `#define SBPF_MOD`
-  - `SBPF_XOR` (macro, line 76) `#define SBPF_XOR`
-  - `SBPF_JA` (macro, line 77) `#define SBPF_JA`
-  - `SBPF_JEQ` (macro, line 78) `#define SBPF_JEQ`
-  - `SBPF_JGT` (macro, line 79) `#define SBPF_JGT`
-  - `SBPF_JGE` (macro, line 80) `#define SBPF_JGE`
-  - `SBPF_JSET` (macro, line 81) `#define SBPF_JSET`
-  - `SBPF_K` (macro, line 82) `#define SBPF_K`
-  - `SBPF_X` (macro, line 83) `#define SBPF_X`
-  - `SBPF_A` (macro, line 84) `#define SBPF_A`
-  - `SBPF_TAX` (macro, line 85) `#define SBPF_TAX`
-  - `SBPF_TXA` (macro, line 86) `#define SBPF_TXA`
+  - `SBPF_AUDIT_ARCH_AARCH64` (macro, line 50) `#define SBPF_AUDIT_ARCH_AARCH64`
+  - `SBPF_CLASS` (macro, line 53) `#define SBPF_CLASS(c)`
+  - `SBPF_LD` (macro, line 54) `#define SBPF_LD`
+  - `SBPF_LDX` (macro, line 55) `#define SBPF_LDX`
+  - `SBPF_ST` (macro, line 56) `#define SBPF_ST`
+  - `SBPF_STX` (macro, line 57) `#define SBPF_STX`
+  - `SBPF_ALU` (macro, line 58) `#define SBPF_ALU`
+  - `SBPF_JMP` (macro, line 59) `#define SBPF_JMP`
+  - `SBPF_RET` (macro, line 60) `#define SBPF_RET`
+  - `SBPF_MISC` (macro, line 61) `#define SBPF_MISC`
+  - `SBPF_W` (macro, line 62) `#define SBPF_W`
+  - `SBPF_IMM` (macro, line 63) `#define SBPF_IMM`
+  - `SBPF_ABS` (macro, line 64) `#define SBPF_ABS`
+  - `SBPF_MEM` (macro, line 65) `#define SBPF_MEM`
+  - `SBPF_LEN` (macro, line 66) `#define SBPF_LEN`
+  - `SBPF_ADD` (macro, line 67) `#define SBPF_ADD`
+  - `SBPF_SUB` (macro, line 68) `#define SBPF_SUB`
+  - `SBPF_MUL` (macro, line 69) `#define SBPF_MUL`
+  - `SBPF_DIV` (macro, line 70) `#define SBPF_DIV`
+  - `SBPF_OR` (macro, line 71) `#define SBPF_OR`
+  - `SBPF_AND` (macro, line 72) `#define SBPF_AND`
+  - `SBPF_LSH` (macro, line 73) `#define SBPF_LSH`
+  - `SBPF_RSH` (macro, line 74) `#define SBPF_RSH`
+  - `SBPF_NEG` (macro, line 75) `#define SBPF_NEG`
+  - `SBPF_MOD` (macro, line 76) `#define SBPF_MOD`
+  - `SBPF_XOR` (macro, line 77) `#define SBPF_XOR`
+  - `SBPF_JA` (macro, line 78) `#define SBPF_JA`
+  - `SBPF_JEQ` (macro, line 79) `#define SBPF_JEQ`
+  - `SBPF_JGT` (macro, line 80) `#define SBPF_JGT`
+  - `SBPF_JGE` (macro, line 81) `#define SBPF_JGE`
+  - `SBPF_JSET` (macro, line 82) `#define SBPF_JSET`
+  - `SBPF_K` (macro, line 83) `#define SBPF_K`
+  - `SBPF_X` (macro, line 84) `#define SBPF_X`
+  - `SBPF_A` (macro, line 85) `#define SBPF_A`
+  - `SBPF_TAX` (macro, line 86) `#define SBPF_TAX`
+  - `SBPF_TXA` (macro, line 87) `#define SBPF_TXA`
 - Imported by: `kernel/proc_sec.c`, `kernel/seccomp_bpf.c`, `tests/test_seccomp_bpf.c`
 
 ## headers/select_map.h
@@ -91,7 +287,58 @@ Previous: [KB_headers_p4.md](KB_headers_p4.md)
   - `SELECT_POLLERR` (macro, line 27) `#define SELECT_POLLERR`
   - `SELECT_POLLHUP` (macro, line 28) `#define SELECT_POLLHUP`
   - `SELECT_POLLNVAL` (macro, line 29) `#define SELECT_POLLNVAL`
-- Imported by: `kernel/syscalls.c`, `tests/test_select_map.c`
+- Imported by: `arch/arm64/linux_sys.c`, `kernel/select.c`, `tests/test_select_map.c`
+
+## headers/settings.h
+- Doc: Docstring: settings.h - system settings, live and persistent.
+- Layer: infrastructure
+- Language: h
+- Symbols:
+  - `settings_init` (function, line 16) `void settings_init(void);`
+  - `settings_set` (function, line 19) `int settings_set(const char *key, const char *value);`
+  - `settings_get` (function, line 21) `int settings_get(int id, char *value);`
+  - `settings_poll` (function, line 25) `void settings_poll(int now);`
+  - `settings_clock_text` (function, line 30) `int settings_clock_text(char *out);`
+  - `settings_clock_chars` (function, line 31) `int settings_clock_chars(void);`
+  - `settings_pointer_buttons` (function, line 34) `int settings_pointer_buttons(int buttons);`
+  - `settings_pointer_wheel` (function, line 35) `int settings_pointer_wheel(int ticks);`
+  - `settings_pointer_scale` (function, line 38) `int settings_pointer_scale(int axis, int delta);`
+  - `spec` (function, line 40) `* spec ("-" when empty), min, max, step, value. out holds SETTINGS_ROW_MAX * bytes. Returns the length, -2 past the...`
+  - `SETTINGS_H` (macro, line 8) `#define SETTINGS_H`
+  - `SETTINGS_PATH` (macro, line 11) `#define SETTINGS_PATH`
+  - `SETTINGS_PATH_TMP` (macro, line 12) `#define SETTINGS_PATH_TMP`
+  - `SETTINGS_CLOCK_MAX` (macro, line 29) `#define SETTINGS_CLOCK_MAX`
+  - `SETTINGS_ROW_MAX` (macro, line 42) `#define SETTINGS_ROW_MAX`
+- Imported by: `arch/arm64/devices.c`, `arch/arm64/main.c`, `drivers/usbhid.c`, `kernel.c`, `kernel/console_in.c`, `kernel/sched.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `kernel/vga_fb.c`
+
+## headers/settings_model.h
+- Doc: Docstring: settings_model.h - pure rules of the system settings.
+- Layer: business_logic
+- Language: h
+- Symbols:
+  - `set_def_t` (struct, line 23)
+  - `set_streq` (function, line 66) `static inline int set_streq(const char *a, const char *b)`
+  - `set_find` (function, line 72) `static inline int set_find(const char *key)`
+  - `set_parse_int` (function, line 81) `static inline int set_parse_int(const char *s, int *out)`
+  - `set_enum_word` (function, line 95) `static inline int set_enum_word(const char *spec, int idx, char *out, int cap)`
+  - `set_parse_size` (function, line 108) `static inline int set_parse_size(const char *s, int *w, int *h)`
+  - `set_name_ok` (function, line 125) `static inline int set_name_ok(const char *s)`
+  - `set_parse_value` (function, line 139) `static inline int set_parse_value(int id, const char *text, int *out)`
+  - `set_format_value` (function, line 165) `static inline void set_format_value(int id, int v, char *out)`
+  - `set_split_line` (function, line 189) `static inline int set_split_line(char *line, char **key, char **value)`
+  - `set_shift_clock` (function, line 206) `static inline int set_shift_clock(int *h, int *m, int offset)`
+  - `set_month_days` (function, line 215) `static inline int set_month_days(int year, int month)`
+  - `set_shift_date` (function, line 222) `static inline void set_shift_date(int *year, int *month, int *day, int days)`
+  - `set_parse_address` (function, line 234) `static inline int set_parse_address(const char *s, unsigned char out[4])`
+  - `SETTINGS_MODEL_H` (macro, line 9) `#define SETTINGS_MODEL_H`
+  - `SET_KEY_MAX` (macro, line 11) `#define SET_KEY_MAX`
+  - `SET_VALUE_MAX` (macro, line 12) `#define SET_VALUE_MAX`
+  - `SET_LINE_MAX` (macro, line 13) `#define SET_LINE_MAX`
+  - `SET_BOOL` (macro, line 18) `#define SET_BOOL`
+  - `SET_ENUM` (macro, line 19) `#define SET_ENUM`
+  - `SET_INT` (macro, line 20) `#define SET_INT`
+  - `SET_NAME` (macro, line 21) `#define SET_NAME`
+- Imported by: `arch/arm64/main.c`, `kernel/settings.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `kernel/vga_fb.c`, `tests/test_settings.c`
 
 ## headers/shell.h
 - Doc: shared shell constants and the line reader/parser reused by
@@ -167,311 +414,86 @@ Previous: [KB_headers_p4.md](KB_headers_p4.md)
   - `spawn_execute` (function, line 50) `int spawn_execute(const char *resolved, const char *redirect, unsigned char *data, unsigned data_size, int argc...`
   - `SPAWN_H` (macro, line 2) `#define SPAWN_H`
 - Depends on: `headers/kernel.h`, `headers/sched.h`, `headers/vma.h`
-- Imported by: `kernel/sched.c`, `kernel/shell.c`, `kernel/spawn.c`, `kernel/syscalls.c`
+- Imported by: `arch/arm64/process.c`, `arch/arm64/task.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `progs/arm64/a64proc.c`
 
 ## headers/spinlock.h
 - Doc: Lightweight spinlock for MiniOS kernel.
 - Layer: utility
 - Language: h
 - Symbols:
-  - `spinlock_t` (struct, line 38)
-  - `irqflags_t` (type_alias, line 41) `typedef unsigned long irqflags_t;`
-  - `spin_init` (function, line 46) `static inline void spin_init(spinlock_t *lock)`
-  - `spin_save_irq` (function, line 56) `static inline irqflags_t spin_save_irq(void)`
-  - `spin_restore_irq` (function, line 57) `static inline void spin_restore_irq(irqflags_t flags)`
-  - `spin_lock` (function, line 58) `static inline void spin_lock(spinlock_t *lock)`
-  - `spin_unlock` (function, line 64) `static inline void spin_unlock(spinlock_t *lock)`
-  - `spin_lock_irqsave` (function, line 68) `static inline void spin_lock_irqsave(spinlock_t *lock, irqflags_t *flags)`
-  - `spin_unlock_irqrestore` (function, line 75) `static inline void spin_unlock_irqrestore(spinlock_t *lock, irqflags_t flags)`
-  - `spin_unlock_keep_irq` (function, line 80) `static inline void spin_unlock_keep_irq(spinlock_t *lock)`
-  - `spin_trylock` (function, line 84) `static inline int spin_trylock(spinlock_t *lock)`
-  - `spin_save_irq` (function, line 92) `static inline irqflags_t spin_save_irq(void)`
+  - `spinlock_t` (struct, line 40)
+  - `irqflags_t` (type_alias, line 43) `typedef unsigned long irqflags_t;`
+  - `spin_init` (function, line 48) `static inline void spin_init(spinlock_t *lock)`
+  - `spin_save_irq` (function, line 58) `static inline irqflags_t spin_save_irq(void)`
+  - `spin_restore_irq` (function, line 59) `static inline void spin_restore_irq(irqflags_t flags)`
+  - `spin_lock` (function, line 60) `static inline void spin_lock(spinlock_t *lock)`
+  - `spin_unlock` (function, line 66) `static inline void spin_unlock(spinlock_t *lock)`
+  - `spin_lock_irqsave` (function, line 70) `static inline void spin_lock_irqsave(spinlock_t *lock, irqflags_t *flags)`
+  - `spin_unlock_irqrestore` (function, line 77) `static inline void spin_unlock_irqrestore(spinlock_t *lock, irqflags_t flags)`
+  - `spin_unlock_keep_irq` (function, line 82) `static inline void spin_unlock_keep_irq(spinlock_t *lock)`
+  - `spin_trylock` (function, line 86) `static inline int spin_trylock(spinlock_t *lock)`
+  - `spin_save_irq` (function, line 94) `static inline irqflags_t spin_save_irq(void)`
   - `spin_restore_irq` (function, line 99) `static inline void spin_restore_irq(irqflags_t flags)`
   - `spin_lock` (function, line 107) `static inline void spin_lock(spinlock_t *lock)`
   - `spin_unlock` (function, line 118) `static inline void spin_unlock(spinlock_t *lock)`
   - `spin_unlock_keep_irq` (function, line 130) `static inline void spin_unlock_keep_irq(spinlock_t *lock)`
   - `spin_unlock_irqrestore` (function, line 150) `static inline void spin_unlock_irqrestore(spinlock_t *lock, irqflags_t flags)`
   - `SPINLOCK_H` (macro, line 2) `#define SPINLOCK_H`
-  - `SPINLOCK_INIT` (macro, line 44) `#define SPINLOCK_INIT`
+  - `SPINLOCK_INIT` (macro, line 46) `#define SPINLOCK_INIT`
+- Depends on: `headers/arch/cpu_ops.h`
 - Imported by: `drivers/pcm2.c`, `headers/futex.h`, `headers/kernel.h`, `headers/percpu_rq.h`, `headers/rcu.h`, `headers/sched.h`, `headers/smp.h`, `headers/sync.h`, `kernel/mm/tlb.c`
 
-## headers/sync.h
-- Doc: Blocking synchronization primitives (roadmap Phase 3.1).
+## headers/startmenu.h
+- Doc: Docstring: startmenu.h -- the desktop's start menu (docs/spec/desktop.md, "Start menu").
 - Layer: utility
 - Language: h
 - Symbols:
-  - `wait_queue_t` (struct, line 42)
-  - `mutex_t` (struct, line 63)
-  - `sem_t` (struct, line 81)
-  - `cond_t` (struct, line 97)
-  - `rwlock_t` (struct, line 114)
-  - `wq_init` (function, line 50) `void wq_init(wait_queue_t *q);`
-  - `sleep_on` (function, line 51) `void sleep_on(wait_queue_t *q);`
-  - `wake_up` (function, line 52) `int wake_up(wait_queue_t *q);`
-  - `wake_up_all` (function, line 53) `int wake_up_all(wait_queue_t *q);`
-  - `inheritance` (function, line 56) `* Priority inheritance (thesis correction 3): a low-priority holder that * blocks a high-priority waiter is boosted...`
-  - `mutex_init` (function, line 72) `void mutex_init(mutex_t *m);`
-  - `mutex_lock` (function, line 73) `void mutex_lock(mutex_t *m);`
-  - `mutex_unlock` (function, line 74) `void mutex_unlock(mutex_t *m);`
-  - `mutex_trylock` (function, line 75) `int mutex_trylock(mutex_t *m);`
-  - `mutex_note_waiter` (function, line 76) `void mutex_note_waiter(mutex_t *m, int waiter);`
-  - `pi_set_base` (function, line 77) `void pi_set_base(int pid, int prio);`
-  - `pi_get_eff` (function, line 78) `int pi_get_eff(int pid);`
-  - `sem_init` (function, line 89) `void sem_init(sem_t *s, int value);`
-  - `sem_wait` (function, line 90) `void sem_wait(sem_t *s);`
-  - `sem_post` (function, line 91) `void sem_post(sem_t *s);`
-  - `cond_init` (function, line 103) `void cond_init(cond_t *c);`
-  - `cond_wait` (function, line 104) `void cond_wait(cond_t *c, mutex_t *m);`
-  - `cond_signal` (function, line 105) `void cond_signal(cond_t *c);`
-  - `cond_broadcast` (function, line 106) `void cond_broadcast(cond_t *c);`
-  - `rwlock_init` (function, line 124) `void rwlock_init(rwlock_t *rw);`
-  - `rwlock_read_lock` (function, line 125) `void rwlock_read_lock(rwlock_t *rw);`
-  - `rwlock_read_unlock` (function, line 126) `void rwlock_read_unlock(rwlock_t *rw);`
-  - `rwlock_write_lock` (function, line 127) `void rwlock_write_lock(rwlock_t *rw);`
-  - `rwlock_write_unlock` (function, line 128) `void rwlock_write_unlock(rwlock_t *rw);`
-  - `now` (function, line 130) `* available right now (a reader never takes it while a writer waits). */ int rwlock_read_trylock(rwlock_t *rw);`
-  - `rwlock_write_trylock` (function, line 132) `int rwlock_write_trylock(rwlock_t *rw);`
-  - `SYNC_H` (macro, line 2) `#define SYNC_H`
-  - `WQ_NONE` (macro, line 39) `#define WQ_NONE`
-  - `WAIT_QUEUE_INIT` (macro, line 48) `#define WAIT_QUEUE_INIT`
-  - `MUTEX_INIT` (macro, line 70) `#define MUTEX_INIT`
-  - `SEM_INIT` (macro, line 87) `#define SEM_INIT(n)`
-  - `COND_INIT` (macro, line 101) `#define COND_INIT`
-  - `RWLOCK_INIT` (macro, line 122) `#define RWLOCK_INIT`
-- Depends on: `headers/sched.h`, `headers/spinlock.h`
-- Imported by: `drivers/sb16.c`, `headers/futex.h`, `kernel/futex.c`, `kernel/sched.c`, `kernel/sync.c`, `kernel/syscalls.c`, `tests/test_sync.c`
+  - `startmenu_init` (function, line 21) `void startmenu_init(void);`
+  - `startmenu_icon` (function, line 23) `const unsigned char *startmenu_icon(const char *name);`
+  - `startmenu_is_open` (function, line 25) `int startmenu_is_open(void);`
+  - `startmenu_toggle` (function, line 27) `void startmenu_toggle(void);`
+  - `startmenu_close` (function, line 29) `void startmenu_close(void);`
+  - `startmenu_key` (function, line 31) `void startmenu_key(int key);`
+  - `startmenu_pointer` (function, line 33) `void startmenu_pointer(int x, int y, int wheel, int click);`
+  - `startmenu_draw` (function, line 35) `void startmenu_draw(void);`
+  - `startmenu_take` (function, line 38) `int startmenu_take(char *out, int cap);`
+  - `startmenu_report` (function, line 40) `void startmenu_report(void);`
+  - `STARTMENU_H` (macro, line 4) `#define STARTMENU_H`
+  - `STARTMENU_CMD_MAX` (macro, line 7) `#define STARTMENU_CMD_MAX`
+- Imported by: `drivers/kbd.c`, `kernel/shell.c`, `kernel/startmenu.c`, `kernel/vga_fb.c`
 
-## headers/syscall_asm.h
-- Doc: numeric contract for arch/x86/syscall_entry.S.
-- Layer: utility
+## headers/startmenu_model.h
+- Doc: Docstring: startmenu_model.h -- the start menu without pixels
+- Layer: business_logic
 - Language: h
 - Symbols:
-  - `SYSCALL_ASM_H` (macro, line 2) `#define SYSCALL_ASM_H`
-  - `SYSCALL_USER_WIN_LO` (macro, line 15) `#define SYSCALL_USER_WIN_LO`
-  - `SYSCALL_USER_WIN_HI` (macro, line 16) `#define SYSCALL_USER_WIN_HI`
-  - `SYSCALL_PROC_T_SIZE` (macro, line 17) `#define SYSCALL_PROC_T_SIZE`
-  - `SYSCALL_PROC_KSTACK_OFF` (macro, line 18) `#define SYSCALL_PROC_KSTACK_OFF`
-  - `SYSCALL_MAX_PROCS` (macro, line 19) `#define SYSCALL_MAX_PROCS`
-  - `SYSCALL_CPU_CUR_PID_OFF` (macro, line 20) `#define SYSCALL_CPU_CUR_PID_OFF`
-  - `SYSCALL_CPU_SC_N_OFF` (macro, line 21) `#define SYSCALL_CPU_SC_N_OFF`
-  - `SYSCALL_CPU_SC_RIP_OFF` (macro, line 22) `#define SYSCALL_CPU_SC_RIP_OFF`
-  - `SYSCALL_CPU_SC_PID_OFF` (macro, line 23) `#define SYSCALL_CPU_SC_PID_OFF`
-  - `SYSCALL_CPU_SC_RET_OFF` (macro, line 24) `#define SYSCALL_CPU_SC_RET_OFF`
-  - `SYSCALL_CPU_SC_TMP_OFF` (macro, line 25) `#define SYSCALL_CPU_SC_TMP_OFF`
-  - `SYSCALL_FRAME_WORDS` (macro, line 29) `#define SYSCALL_FRAME_WORDS`
-- Imported by: `arch/x86/syscall_entry.S`, `kernel.c`
-
-## headers/syscalls_proc.h
-- Doc: process-management syscall handlers shared with the
-- Layer: utility
-- Language: h
-- Symbols:
-  - `dispatcher` (function, line 5) `* dispatcher (kernel/syscalls.c). These handlers touch only scheduler * state (current_pid, procs[], do_* /...`
-  - `sys_minios_nice` (function, line 12) `long sys_minios_nice(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_minios_clone` (function, line 13) `long sys_minios_clone(long flags, long newsp, long a3, long a4, long a5, long a6);`
-  - `sys_minios_thread_spawn` (function, line 14) `long sys_minios_thread_spawn(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_yield` (function, line 15) `long sys_linux_yield(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_getpid` (function, line 16) `long sys_linux_getpid(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_gettid` (function, line 17) `long sys_linux_gettid(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_fork` (function, line 18) `long sys_linux_fork(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_clone` (function, line 19) `long sys_linux_clone(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_vfork` (function, line 20) `long sys_linux_vfork(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_execve` (function, line 21) `long sys_linux_execve(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_exit` (function, line 22) `long sys_linux_exit(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_wait4` (function, line 23) `long sys_linux_wait4(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_kill` (function, line 24) `long sys_linux_kill(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_setpgid` (function, line 25) `long sys_linux_setpgid(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_getpgrp` (function, line 26) `long sys_linux_getpgrp(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_getpgid` (function, line 27) `long sys_linux_getpgid(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_setsid` (function, line 28) `long sys_linux_setsid(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `sys_linux_getsid` (function, line 29) `long sys_linux_getsid(long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `linux_signal_fatal` (function, line 36) `int linux_signal_fatal(long sig);`
-  - `do_proc_exit` (function, line 39) `long do_proc_exit(long code);`
-  - `SYSCALLS_PROC_H` (macro, line 2) `#define SYSCALLS_PROC_H`
-  - `LINUX_SIGNAL_MAX` (macro, line 33) `#define LINUX_SIGNAL_MAX`
-  - `LINUX_SIGNAL_EXIT_BASE` (macro, line 34) `#define LINUX_SIGNAL_EXIT_BASE`
-  - `LINUX_EXIT_STATUS_MASK` (macro, line 35) `#define LINUX_EXIT_STATUS_MASK`
-- Imported by: `kernel/proc_sec.c`, `kernel/syscalls.c`, `kernel/syscalls_proc.c`
-
-## headers/tick.h
-- Doc: Docstring: Tick listener bus contract.
-- Layer: utility
-- Language: h
-- Symbols:
-  - `tick_config_t` (struct, line 22)
-  - `tick_reset` (function, line 47) `void tick_reset(void);`
-  - `tick_register_audio` (function, line 54) `int tick_register_audio(tick_fn_t fn, void *ctx);`
-  - `tick_register_desktop` (function, line 61) `int tick_register_desktop(tick_fn_t fn, void *ctx);`
-  - `tick_register_usb` (function, line 69) `int tick_register_usb(tick_fn_t fn, void *ctx);`
-  - `tick_run_usb` (function, line 72) `void tick_run_usb(void);`
-  - `tick_run_audio` (function, line 75) `void tick_run_audio(void);`
-  - `tick_run_desktop` (function, line 78) `void tick_run_desktop(void);`
-  - `tick_audio_count` (function, line 81) `int tick_audio_count(void);`
-  - `tick_desktop_count` (function, line 84) `int tick_desktop_count(void);`
-  - `tick_desktop_due` (function, line 92) `int tick_desktop_due(unsigned long long ticks, unsigned interval);`
-  - `TICK_H` (macro, line 19) `#define TICK_H`
-  - `TICK_MAX_AUDIO_LISTENERS` (macro, line 29) `#define TICK_MAX_AUDIO_LISTENERS`
-  - `TICK_MAX_DESKTOP_LISTENERS` (macro, line 31) `#define TICK_MAX_DESKTOP_LISTENERS`
-  - `TICK_MAX_USB_LISTENERS` (macro, line 34) `#define TICK_MAX_USB_LISTENERS`
-  - `TICK_CONFIG_DEFAULT` (macro, line 37) `#define TICK_CONFIG_DEFAULT`
-- Imported by: `kernel/sched.c`, `kernel/tick.c`, `tests/test_tick.c`
-
-## headers/tlb.h
-- Doc: cross-CPU TLB shootdown (docs/spec/smp-sched.md, "TLB shootdown").
-- Layer: utility
-- Language: h
-- Symbols:
-  - `space` (function, line 4) `* while that CPU keeps running the same address space (CLONE_VM threads on * an AP). Callers clear the PTEs, flush...`
-  - `tlb_shootdown_count` (function, line 22) `unsigned long tlb_shootdown_count(void);`
-  - `tlb_shootdown_timeouts` (function, line 23) `unsigned long tlb_shootdown_timeouts(void);`
-  - `tlb_nmi_entry` (function, line 26) `void tlb_nmi_entry(void);`
-  - `tlb_shoot_acks` (variable, line 27) `extern volatile unsigned int tlb_shoot_acks;`
-  - `TLB_H` (macro, line 10) `#define TLB_H`
-  - `TLB_RELEASE_BATCH` (macro, line 13) `#define TLB_RELEASE_BATCH`
-- Imported by: `kernel/mm/cow.c`, `kernel/mm/paging.c`, `kernel/mm/tlb.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/syscalls.c`
-
-## headers/tls.h
-- Doc: tls_free_fd: Kernel built without the TLS engine (net/tls*.c unlinked): no session can ever...
-- Layer: utility
-- Language: h
-- Symbols:
-  - `tls_root` (struct, line 70)
-  - `sha256_ctx` (struct, line 79)
-  - `tls_pubkey` (struct, line 85)
-  - `tls_session` (struct, line 95)
-  - `tls_free_fd` (function, line 293) `static inline void tls_free_fd(int fd)`
-  - `sha256_init` (function, line 168) `void sha256_init(struct sha256_ctx *c);`
-  - `sha256_update` (function, line 169) `void sha256_update(struct sha256_ctx *c, const unsigned char *data, unsigned len);`
-  - `sha256_final` (function, line 170) `void sha256_final(struct sha256_ctx *c, unsigned char out[32]);`
-  - `sha256` (function, line 171) `void sha256(const unsigned char *data, unsigned len, unsigned char out[32]);`
-  - `sha384` (function, line 172) `void sha384(const unsigned char *data, unsigned len, unsigned char out[48]);`
-  - `hmac_sha256` (function, line 174) `void hmac_sha256(const unsigned char *key, unsigned klen, const unsigned char *data, unsigned dlen, unsigned char...`
-  - `tls_prf` (function, line 179) `void tls_prf(const unsigned char *secret, unsigned secret_len, const char *label, const unsigned char *seed...`
-  - `aes128_encrypt_block` (function, line 184) `void aes128_encrypt_block(const unsigned char key[16], const unsigned char in[16], unsigned char out[16]);`
-  - `aes128_gcm_seal` (function, line 189) `int aes128_gcm_seal(const unsigned char key[16], const unsigned char salt[4], unsigned long long seq, const unsigned...`
-  - `aes128_gcm_open` (function, line 197) `int aes128_gcm_open(const unsigned char key[16], const unsigned char salt[4], unsigned long long seq, const unsigned...`
-  - `aes128_gcm_seal_core` (function, line 208) `int aes128_gcm_seal_core(const unsigned char key[16], const unsigned char nonce[12], const unsigned char *aad...`
-  - `aes128_gcm_open_core` (function, line 213) `int aes128_gcm_open_core(const unsigned char key[16], const unsigned char nonce[12], const unsigned char *aad...`
-  - `p256_scalar_mult` (function, line 222) `int p256_scalar_mult(const unsigned char scalar[32], const unsigned char qx[32], const unsigned char qy[32]...`
-  - `p384_scalar_mult` (function, line 225) `int p384_scalar_mult(const unsigned char scalar[48], const unsigned char qx[48], const unsigned char qy[48]...`
-  - `p256_ecdh` (function, line 231) `int p256_ecdh(const unsigned char priv[32], const unsigned char peer_x[32], const unsigned char peer_y[32], unsigned...`
-  - `p256_point_valid` (function, line 236) `int p256_point_valid(const unsigned char x[32], const unsigned char y[32]);`
-  - `p256_pub` (function, line 237) `int p256_pub(const unsigned char priv[32], unsigned char x[32], unsigned char y[32]);`
-  - `p256_scalar_valid` (function, line 239) `int p256_scalar_valid(const unsigned char scalar[32]);`
-  - `ecdsa_verify` (function, line 243) `int ecdsa_verify(int curve, const unsigned char pub_x[], const unsigned char pub_y[], const unsigned char digest[]...`
-  - `rsa_pkcs1_verify_sha256` (function, line 249) `int rsa_pkcs1_verify_sha256(const unsigned char *n, unsigned n_len, const unsigned char *e, unsigned e_len, const...`
-  - `rsa_pkcs1_verify_sha384` (function, line 253) `int rsa_pkcs1_verify_sha384(const unsigned char *n, unsigned n_len, const unsigned char *e, unsigned e_len, const...`
-  - `tls_x509_parse_pubkey` (function, line 261) `int tls_x509_parse_pubkey(const unsigned char *der, unsigned len, struct tls_pubkey *pk);`
-  - `now` (function, line 267) `* window against now (days since epoch). Returns 0 on success. */ int tls_x509_verify_chain(const unsigned char...`
-  - `tls_handshake` (function, line 277) `int tls_handshake(int fd, const char *host);`
-  - `tls_send` (function, line 280) `int tls_send(int fd, const char *buf, int len);`
-  - `tls_recv` (function, line 284) `int tls_recv(int fd, char *buf, int len);`
-  - `tls_sys_handshake` (function, line 297) `long tls_sys_handshake(long fd, long host);`
-  - `tls_sys_send` (function, line 298) `long tls_sys_send(long fd, long buf, long len);`
-  - `tls_sys_recv` (function, line 299) `long tls_sys_recv(long fd, long buf, long len);`
-  - `tls_roots` (variable, line 75) `extern const struct tls_root tls_roots[TLS_ROOT_COUNT];`
-  - `TLS_H` (macro, line 2) `#define TLS_H`
-  - `TLS_CT_CCS` (macro, line 7) `#define TLS_CT_CCS`
-  - `TLS_CT_ALERT` (macro, line 8) `#define TLS_CT_ALERT`
-  - `TLS_CT_HANDSHAKE` (macro, line 9) `#define TLS_CT_HANDSHAKE`
-  - `TLS_CT_APPDATA` (macro, line 10) `#define TLS_CT_APPDATA`
-  - `TLS_REC_HEADER` (macro, line 11) `#define TLS_REC_HEADER`
-  - `TLS_REC_MAX` (macro, line 12) `#define TLS_REC_MAX`
-  - `TLS_MSG_MAX` (macro, line 13) `#define TLS_MSG_MAX`
-  - `TLS_PLAIN_MAX` (macro, line 14) `#define TLS_PLAIN_MAX`
-  - `TLS_VERSION_TLS12` (macro, line 15) `#define TLS_VERSION_TLS12`
-  - `TLS_VERSION_TLS10` (macro, line 16) `#define TLS_VERSION_TLS10`
-  - `TLS_HS_CLIENT_HELLO` (macro, line 19) `#define TLS_HS_CLIENT_HELLO`
-  - `TLS_HS_SERVER_HELLO` (macro, line 20) `#define TLS_HS_SERVER_HELLO`
-  - `TLS_HS_CERTIFICATE` (macro, line 21) `#define TLS_HS_CERTIFICATE`
-  - `TLS_HS_SERVER_KEY_EXCHANGE` (macro, line 22) `#define TLS_HS_SERVER_KEY_EXCHANGE`
-  - `TLS_HS_SERVER_HELLO_DONE` (macro, line 23) `#define TLS_HS_SERVER_HELLO_DONE`
-  - `TLS_HS_CLIENT_KEY_EXCHANGE` (macro, line 24) `#define TLS_HS_CLIENT_KEY_EXCHANGE`
-  - `TLS_HS_FINISHED` (macro, line 25) `#define TLS_HS_FINISHED`
-  - `TLS_CSUITE_ECDHE_RSA_AES128GCM` (macro, line 28) `#define TLS_CSUITE_ECDHE_RSA_AES128GCM`
-  - `TLS_CSUITE_ECDHE_ECDSA_AES128GCM` (macro, line 29) `#define TLS_CSUITE_ECDHE_ECDSA_AES128GCM`
-  - `TLS_SIG_RSA_PKCS1_SHA256` (macro, line 32) `#define TLS_SIG_RSA_PKCS1_SHA256`
-  - `TLS_SIG_ECDSA_P256_SHA256` (macro, line 33) `#define TLS_SIG_ECDSA_P256_SHA256`
-  - `TLS_SIG_ECDSA_P384_SHA384` (macro, line 34) `#define TLS_SIG_ECDSA_P384_SHA384`
-  - `TLS_GROUP_SECP256R1` (macro, line 37) `#define TLS_GROUP_SECP256R1`
-  - `TLS_EXT_SERVER_NAME` (macro, line 40) `#define TLS_EXT_SERVER_NAME`
-  - `TLS_EXT_SUPPORTED_GROUPS` (macro, line 41) `#define TLS_EXT_SUPPORTED_GROUPS`
-  - `TLS_EXT_EC_POINT_FORMATS` (macro, line 42) `#define TLS_EXT_EC_POINT_FORMATS`
-  - `TLS_EXT_SIGNATURE_ALGS` (macro, line 43) `#define TLS_EXT_SIGNATURE_ALGS`
-  - `TLS_ALERT_LEVEL_WARNING` (macro, line 46) `#define TLS_ALERT_LEVEL_WARNING`
-  - `TLS_ALERT_LEVEL_FATAL` (macro, line 47) `#define TLS_ALERT_LEVEL_FATAL`
-  - `TLS_HS_TIMEOUT_MS` (macro, line 50) `#define TLS_HS_TIMEOUT_MS`
-  - `TLS_READ_TIMEOUT_MS` (macro, line 51) `#define TLS_READ_TIMEOUT_MS`
-  - `TLS_HOST_MAX` (macro, line 54) `#define TLS_HOST_MAX`
-  - `TLS_CHAIN_MAX` (macro, line 57) `#define TLS_CHAIN_MAX`
-  - `TLS_CERT_MAX` (macro, line 58) `#define TLS_CERT_MAX`
-  - `TLS_BN_4096_WORDS` (macro, line 62) `#define TLS_BN_4096_WORDS`
-  - `TLS_BN_384_WORDS` (macro, line 63) `#define TLS_BN_384_WORDS`
-  - `TLS_ROOT_COUNT` (macro, line 68) `#define TLS_ROOT_COUNT`
-- Imported by: `net/net.c`, `net/tls.c`, `net/tls_crypto.c`, `net/tls_x509.c`, `progs/tls_u/tls_u_main.c`, `tls_test.c`
-
-## headers/tls_port.h
-- Doc: Portability shim between the MiniOS kernel and the host-side test
-- Layer: utility
-- Language: h
-- Symbols:
-  - `tls_now_days` (function, line 40) `static inline long tls_now_days(void)`
-  - `tls_random` (function, line 44) `static inline void tls_random(unsigned char *out, unsigned len)`
-  - `these` (function, line 29) `* of these (tls_test.c). */ extern int tls_test_send(int fd, const char *buf, int len);`
-  - `tls_test_recv` (function, line 31) `extern int tls_test_recv(int fd, char *buf, int len);`
-  - `tls_test_recv_timeout` (function, line 32) `extern int tls_test_recv_timeout(int fd, char *buf, int len, unsigned long ms);`
-  - `tls_test_close` (function, line 33) `extern void tls_test_close(int fd);`
-  - `sockets` (function, line 62) `* sockets (glibc maps socket/connect/send/recv/poll onto the MiniOS * Linux ABI numbers the kernel implements);`
-  - `gettimeofday` (function, line 64) `* gettimeofday(96) and entropy from /dev/urandom with a time/pid * fallback. Session slots are indexed by raw OS fd...`
-  - `tls_u_recv` (function, line 82) `int tls_u_recv(int fd, char *buf, int len);`
-  - `tls_u_recv_timeout` (function, line 83) `int tls_u_recv_timeout(int fd, char *buf, int len, unsigned long ms);`
-  - `tls_u_close` (function, line 84) `void tls_u_close(int fd);`
-  - `syscall` (function, line 95) `* the MiniOS DNS syscall (200, invoked sig-0-safe). 0 on success. */ int tls_u_resolve(const char *host, unsigned...`
-  - `TLS_PORT_H` (macro, line 2) `#define TLS_PORT_H`
-  - `TLS_FD_MAX` (macro, line 18) `#define TLS_FD_MAX`
-  - `TLS_PRINTF` (macro, line 20) `#define TLS_PRINTF`
-  - `TLS_MALLOC` (macro, line 21) `#define TLS_MALLOC(n)`
-  - `TLS_FREE` (macro, line 22) `#define TLS_FREE(p)`
-  - `TLS_MEMCPY` (macro, line 23) `#define TLS_MEMCPY`
-  - `TLS_MEMSET` (macro, line 24) `#define TLS_MEMSET`
-  - `TLS_MEMCMP` (macro, line 25) `#define TLS_MEMCMP`
-  - `TLS_STRLEN` (macro, line 26) `#define TLS_STRLEN`
-  - `TLS_SEND` (macro, line 35) `#define TLS_SEND`
-  - `TLS_RECV` (macro, line 36) `#define TLS_RECV`
-  - `TLS_RECV_TIMEOUT` (macro, line 37) `#define TLS_RECV_TIMEOUT`
-  - `TLS_CLOSE` (macro, line 38) `#define TLS_CLOSE`
-  - `TLS_FD_MAX` (macro, line 71) `#define TLS_FD_MAX`
-  - `TLS_PRINTF` (macro, line 73) `#define TLS_PRINTF`
-  - `TLS_MALLOC` (macro, line 74) `#define TLS_MALLOC(n)`
-  - `TLS_FREE` (macro, line 75) `#define TLS_FREE(p)`
-  - `TLS_MEMCPY` (macro, line 76) `#define TLS_MEMCPY`
-  - `TLS_MEMSET` (macro, line 77) `#define TLS_MEMSET`
-  - `TLS_MEMCMP` (macro, line 78) `#define TLS_MEMCMP`
-  - `TLS_STRLEN` (macro, line 79) `#define TLS_STRLEN`
-  - `TLS_SEND` (macro, line 86) `#define TLS_SEND`
-  - `TLS_RECV` (macro, line 87) `#define TLS_RECV`
-  - `TLS_RECV_TIMEOUT` (macro, line 88) `#define TLS_RECV_TIMEOUT`
-  - `TLS_CLOSE` (macro, line 89) `#define TLS_CLOSE`
-  - `TLS_PRINTF` (macro, line 103) `#define TLS_PRINTF`
-  - `TLS_MALLOC` (macro, line 104) `#define TLS_MALLOC(n)`
-  - `TLS_FREE` (macro, line 105) `#define TLS_FREE(p)`
-  - `TLS_MEMCPY` (macro, line 106) `#define TLS_MEMCPY`
-  - `TLS_MEMSET` (macro, line 107) `#define TLS_MEMSET`
-  - `TLS_MEMCMP` (macro, line 108) `#define TLS_MEMCMP`
-  - `TLS_STRLEN` (macro, line 109) `#define TLS_STRLEN`
-  - `TLS_SEND` (macro, line 111) `#define TLS_SEND`
-  - `TLS_RECV` (macro, line 112) `#define TLS_RECV`
-  - `TLS_RECV_TIMEOUT` (macro, line 113) `#define TLS_RECV_TIMEOUT`
-  - `TLS_CLOSE` (macro, line 114) `#define TLS_CLOSE`
-  - `TLS_FD_MAX` (macro, line 115) `#define TLS_FD_MAX`
-- Depends on: `headers/kernel.h`, `headers/net.h`, `kernel/string.c`, `kernel/time.c`
-- Imported by: `net/tls.c`, `net/tls_crypto.c`, `net/tls_x509.c`, `progs/tls_u/tls_u_main.c`, `tls_test.c`
-
-## headers/tls_roots.h
-- Doc: embedded CA roots (DER), generated by mkroots.sh.
-- Layer: utility
-- Language: h
-- Imported by: `net/tls.c`
+  - `sm_entry_t` (struct, line 18)
+  - `sm_layout_t` (struct, line 44)
+  - `sm_field` (function, line 52) `static inline const char *sm_field(const char *s, char *dst, int cap, int last)`
+  - `sm_parse` (function, line 69) `static inline int sm_parse(const char *line, sm_entry_t *e)`
+  - `sm_lower` (function, line 79) `static inline char sm_lower(char c)`
+  - `sm_contains` (function, line 84) `static inline int sm_contains(const char *hay, const char *needle)`
+  - `sm_filter` (function, line 96) `static inline int sm_filter(const sm_entry_t *all, int n, const char *query, unsigned char *out)`
+  - `sm_layout` (function, line 107) `static inline int sm_layout(int w, int h, int bar, sm_layout_t *l)`
+  - `sm_rows_y` (function, line 121) `static inline int sm_rows_y(const sm_layout_t *l)`
+  - `sm_hit` (function, line 127) `static inline int sm_hit(const sm_layout_t *l, int px, int py, int *idx)`
+  - `sm_clamp` (function, line 143) `static inline void sm_clamp(int count, int rows, int *sel, int *top)`
+  - `STARTMENU_MODEL_H` (macro, line 8) `#define STARTMENU_MODEL_H`
+  - `SM_MAX_ENTRIES` (macro, line 10) `#define SM_MAX_ENTRIES`
+  - `SM_GROUP_LEN` (macro, line 11) `#define SM_GROUP_LEN`
+  - `SM_NAME_LEN` (macro, line 12) `#define SM_NAME_LEN`
+  - `SM_ICON_LEN` (macro, line 13) `#define SM_ICON_LEN`
+  - `SM_CMD_LEN` (macro, line 14) `#define SM_CMD_LEN`
+  - `SM_QUERY_LEN` (macro, line 15) `#define SM_QUERY_LEN`
+  - `SM_W` (macro, line 26) `#define SM_W`
+  - `SM_PAD` (macro, line 27) `#define SM_PAD`
+  - `SM_SEARCH_H` (macro, line 28) `#define SM_SEARCH_H`
+  - `SM_ROW_H` (macro, line 29) `#define SM_ROW_H`
+  - `SM_FOOTER_H` (macro, line 30) `#define SM_FOOTER_H`
+  - `SM_MARGIN` (macro, line 31) `#define SM_MARGIN`
+  - `SM_MAX_ROWS` (macro, line 32) `#define SM_MAX_ROWS`
+  - `SM_FOOTER_BTNS` (macro, line 33) `#define SM_FOOTER_BTNS`
+- Imported by: `kernel/startmenu.c`, `tests/test_startmenu.c`
 
 
 Next: [KB_headers_p6.md](KB_headers_p6.md)

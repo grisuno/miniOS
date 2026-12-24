@@ -8,17 +8,6 @@ Docstring: sanitize.h -- Single choke point for syscall argument checks.
 
 - **Macros:** [`SANITIZE_LEN_NEG`](#sanitize_len_neg), [`SANITIZE_RANGE`](#sanitize_range), [`SANITIZE_STR`](#sanitize_str), [`SANITIZE_COPY_IN`](#sanitize_copy_in)
 
-## Call Graph
-
-Solid arrows stay in this module, dashed arrows leave it.
-
-```mermaid
-flowchart LR
-    n_headers_sanitize_h__SANITIZE_STR(["SANITIZE_STR"])
-    n_headers_kernel_h__user_str_ok["kernel.user_str_ok"]
-    n_headers_sanitize_h__SANITIZE_STR -.-> n_headers_kernel_h__user_str_ok
-```
-
 ## Macros
 
 <a id="sanitize_len_neg"></a>
@@ -30,6 +19,8 @@ flowchart LR
 ```c
 #define SANITIZE_LEN_NEG(var)
 ```
+
+*Called by:* [`sys_minios_clip_get`](kernel.syscalls_desktop.c.md#sys_minios_clip_get), [`sys_minios_clip_set`](kernel.syscalls_desktop.c.md#sys_minios_clip_set), [`sys_minios_setting`](kernel.syscalls_desktop.c.md#sys_minios_setting)
 
 ---
 
@@ -43,7 +34,7 @@ flowchart LR
 #define SANITIZE_RANGE(ptr, len)
 ```
 
-*Called by:* [`proc_sec_prctl`](kernel.proc_sec.c.md#proc_sec_prctl), [`proc_sec_seccomp`](kernel.proc_sec.c.md#proc_sec_seccomp), [`DOOM_FRAME`](kernel.syscalls.c.md#doom_frame), [`FIONREAD`](kernel.syscalls.c.md#fionread), [`PROC_SELF_EXE`](kernel.syscalls.c.md#proc_self_exe), [`clock_gettime`](kernel.syscalls.c.md#clock_gettime), [`node`](kernel.syscalls.c.md#node), [`view`](kernel.syscalls.c.md#view)
+*Called by:* [`proc_sec_prctl`](kernel.proc_sec.c.md#proc_sec_prctl), [`proc_sec_seccomp`](kernel.proc_sec.c.md#proc_sec_seccomp), [`FIONREAD`](kernel.syscalls.c.md#fionread), [`PROC_SELF_EXE`](kernel.syscalls.c.md#proc_self_exe), [`clock_gettime`](kernel.syscalls.c.md#clock_gettime), [`node`](kernel.syscalls.c.md#node), [`DOOM_FRAME`](kernel.syscalls_desktop.c.md#doom_frame), [`sys_minios_clip_get`](kernel.syscalls_desktop.c.md#sys_minios_clip_get), [`sys_minios_clip_set`](kernel.syscalls_desktop.c.md#sys_minios_clip_set), [`sys_minios_dir_list`](kernel.syscalls_desktop.c.md#sys_minios_dir_list), [`sys_minios_fb_info`](kernel.syscalls_desktop.c.md#sys_minios_fb_info), [`sys_minios_mouse`](kernel.syscalls_desktop.c.md#sys_minios_mouse) and 5 more
 
 ---
 
@@ -57,9 +48,7 @@ flowchart LR
 #define SANITIZE_STR(ptr, maxlen)
 ```
 
-*Calls:* [`user_str_ok`](headers.kernel.h.md#user_str_ok)
-
-*Called by:* [`PROC_SELF_EXE`](kernel.syscalls.c.md#proc_self_exe), [`sys_linux_execve`](kernel.syscalls_proc.c.md#sys_linux_execve)
+*Called by:* [`PROC_SELF_EXE`](kernel.syscalls.c.md#proc_self_exe), [`sys_minios_dir_list`](kernel.syscalls_desktop.c.md#sys_minios_dir_list), [`sys_minios_dns`](kernel.syscalls_desktop.c.md#sys_minios_dns), [`sys_minios_gfx_title`](kernel.syscalls_desktop.c.md#sys_minios_gfx_title), [`sys_minios_setting`](kernel.syscalls_desktop.c.md#sys_minios_setting), [`sys_linux_execve`](kernel.syscalls_proc.c.md#sys_linux_execve)
 
 ---
 

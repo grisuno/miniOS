@@ -18,13 +18,13 @@ flowchart LR
     n_kernel_serial_c__serial_puts(["serial_puts"])
     n_kernel_serial_c__serial_putc(["serial_putc"])
     n_kernel_serial_c__serial_init(["serial_init"])
-    n_headers_kernel_h__outb["kernel.outb"]
+    n_headers_arch_x86_port_io_h__outb["port_io.outb"]
     n_kernel_serial_c__serial_getc(["serial_getc"])
-    n_headers_kernel_h__inb["kernel.inb"]
+    n_headers_arch_x86_port_io_h__inb["port_io.inb"]
     n_kernel_serial_c__serial_puts --> n_kernel_serial_c__serial_putc
-    n_kernel_serial_c__serial_init -.-> n_headers_kernel_h__outb
-    n_kernel_serial_c__serial_putc -.-> n_headers_kernel_h__outb
-    n_kernel_serial_c__serial_getc -.-> n_headers_kernel_h__inb
+    n_kernel_serial_c__serial_init -.-> n_headers_arch_x86_port_io_h__outb
+    n_kernel_serial_c__serial_putc -.-> n_headers_arch_x86_port_io_h__outb
+    n_kernel_serial_c__serial_getc -.-> n_headers_arch_x86_port_io_h__inb
 ```
 
 ## Functions
@@ -41,9 +41,9 @@ void serial_init(void)
 
 ========== Serial console (COM1) ==========
 
-> **Inherited:** Documentation from [`serial_init`](#serial_init) (headers/kernel.h:128).
+> **Inherited:** Documentation from [`serial_init`](#serial_init) (headers/kernel.h:77).
 
-*Calls:* [`outb`](headers.kernel.h.md#outb)
+*Calls:* [`outb`](headers.arch.x86.port_io.h.md#outb)
 
 ---
 
@@ -63,7 +63,7 @@ void serial_putc(char c)
 |---|---|---|---|
 | `c` | `char` |  |  |
 
-*Calls:* [`outb`](headers.kernel.h.md#outb)
+*Calls:* [`outb`](headers.arch.x86.port_io.h.md#outb)
 
 *Called by:* [`serial_puts`](#serial_puts)
 
@@ -117,7 +117,7 @@ first 'E' writer's RA/CPU
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`serial_available`](#serial_available) (headers/kernel.h:134).
+> **Inherited:** Documentation from [`serial_available`](#serial_available) (headers/kernel.h:83).
 
 ---
 
@@ -133,7 +133,7 @@ int serial_getc(void)
 
 **Returns:** `int`
 
-*Calls:* [`inb`](headers.kernel.h.md#inb)
+*Calls:* [`inb`](headers.arch.x86.port_io.h.md#inb)
 
 ---
 

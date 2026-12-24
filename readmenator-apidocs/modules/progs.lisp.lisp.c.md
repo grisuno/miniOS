@@ -55,8 +55,10 @@ flowchart LR
     n_progs_lisp_lisp_c__arity(["arity"])
     n_tools_mutate_sh__cleanup["mutate.cleanup"]
     n_progs_lisp_lisp_c__main(["main"])
+    n_arch_arm64_libc_stdlib_h__free["stdlib.free"]
     n_tools_minios_hyper_py__repl["minios_hyper.repl"]
     n_progs_lisp_lisp_c__arity -.-> n_tools_mutate_sh__cleanup
+    n_progs_lisp_lisp_c__main -.-> n_arch_arm64_libc_stdlib_h__free
     n_progs_lisp_lisp_c__main -.-> n_tools_minios_hyper_py__repl
     n_progs_lisp_lisp_c__main -.-> n_tools_mutate_sh__cleanup
 ```
@@ -179,7 +181,7 @@ Growable byte buffer for tokens and strings.
 
 ### `PrimEntry`
 
-`struct` | [progs/lisp/lisp.c:1960](../../progs/lisp/lisp.c#L1960)
+`struct` | [progs/lisp/lisp.c:1946](../../progs/lisp/lisp.c#L1946)
 
 ```c
 typedef struct
@@ -295,7 +297,7 @@ typedef struct AllocTracker AllocTracker;
 
 ### `arity`
 
-`function` | [progs/lisp/lisp.c:1300](../../progs/lisp/lisp.c#L1300)
+`function` | [progs/lisp/lisp.c:1286](../../progs/lisp/lisp.c#L1286)
 
 ```c
 * * Variable arity (0 or 1);
@@ -317,7 +319,7 @@ typedef struct AllocTracker AllocTracker;
 
 ### `main`
 
-`function` | [progs/lisp/lisp.c:2190](../../progs/lisp/lisp.c#L2190)
+`function` | [progs/lisp/lisp.c:2176](../../progs/lisp/lisp.c#L2176)
 
 ```c
 int main(int argc, char **argv)
@@ -334,6 +336,6 @@ Entry point with -e, script and REPL modes plus bounded arguments.
 
 **Returns:** `int`
 
-*Calls:* [`repl`](tools.minios_hyper.py.md#repl), [`cleanup`](tools.mutate.sh.md#cleanup)
+*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free), [`repl`](tools.minios_hyper.py.md#repl), [`cleanup`](tools.mutate.sh.md#cleanup)
 
 ---

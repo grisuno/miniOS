@@ -137,4 +137,4 @@
   - `MENU_OSD_BG` (macro, line 599) `#define MENU_OSD_BG`
   - `MINIOS_AUTOSAVE_MS` (macro, line 1194) `#define MINIOS_AUTOSAVE_MS`
   - `MINIOS_FF_FRAMESKIP` (macro, line 1206) `#define MINIOS_FF_FRAMESKIP`
-- Depends on: `headers/audio.h`, `kernel/string.c`, `progs/minios_abi.h`, `progs/minios_png.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `headers/audio.h`, `progs/minios_abi.h`, `progs/minios_png.h`

@@ -30,7 +30,14 @@ Solid arrows stay in this module, dashed arrows leave it.
 flowchart LR
     n_headers_spinlock_h__spin_unlock_irqrestore_150(["spin_unlock_irqrestore"])
     n_headers_spinlock_h__spin_restore_irq(["spin_restore_irq"])
+    n_headers_spinlock_h__spin_lock(["spin_lock"])
+    n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax["cpu_ops.arch_cpu_relax"]
+    n_headers_spinlock_h__spin_lock_irqsave(["spin_lock_irqsave"])
+    n_headers_spinlock_h__spin_lock_107(["spin_lock"])
     n_headers_spinlock_h__spin_unlock_irqrestore_150 --> n_headers_spinlock_h__spin_restore_irq
+    n_headers_spinlock_h__spin_lock -.-> n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax
+    n_headers_spinlock_h__spin_lock_irqsave -.-> n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax
+    n_headers_spinlock_h__spin_lock_107 -.-> n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax
 ```
 
 ## Structs
@@ -39,7 +46,7 @@ flowchart LR
 
 ### `spinlock_t`
 
-`struct` | [headers/spinlock.h:38](../../headers/spinlock.h#L38)
+`struct` | [headers/spinlock.h:40](../../headers/spinlock.h#L40)
 
 ```c
 typedef struct
@@ -53,7 +60,7 @@ typedef struct
 
 ### `irqflags_t`
 
-`type_alias` | [headers/spinlock.h:41](../../headers/spinlock.h#L41)
+`type_alias` | [headers/spinlock.h:43](../../headers/spinlock.h#L43)
 
 ```c
 typedef unsigned long irqflags_t;
@@ -67,7 +74,7 @@ typedef unsigned long irqflags_t;
 
 ### `spin_init`
 
-`function` `inline` `static` | [headers/spinlock.h:46](../../headers/spinlock.h#L46)
+`function` `inline` `static` | [headers/spinlock.h:48](../../headers/spinlock.h#L48)
 
 ```c
 static inline void spin_init(spinlock_t *lock)
@@ -87,7 +94,7 @@ static inline void spin_init(spinlock_t *lock)
 
 ### `spin_save_irq`
 
-`function` `inline` `static` | [headers/spinlock.h:56](../../headers/spinlock.h#L56)
+`function` `inline` `static` | [headers/spinlock.h:58](../../headers/spinlock.h#L58)
 
 ```c
 static inline irqflags_t spin_save_irq(void)
@@ -99,7 +106,7 @@ Kernel builds never define SYNC_HOST_TEST and always take the real path in the #
 
 **Returns:** `irqflags_t`
 
-*Called by:* [`ldso_bind_into`](kernel.loader.c.md#ldso_bind_into), [`load_exec_elf`](kernel.loader.c.md#load_exec_elf), [`load_exec_elf_into`](kernel.loader.c.md#load_exec_elf_into), [`time`](kernel.loader.c.md#time), [`mm_copy_user_page`](kernel.mm.paging.c.md#mm_copy_user_page), [`do_execve`](kernel.sched.c.md#do_execve), [`do_fork_ex`](kernel.sched.c.md#do_fork_ex), [`isr_dispatch`](kernel.sched.c.md#isr_dispatch), [`proc_spawn_elf`](kernel.sched.c.md#proc_spawn_elf), [`state`](kernel.vga_fb.c.md#state), [`vga_fb_mouse_tick`](kernel.vga_fb.c.md#vga_fb_mouse_tick), [`smp_nmi_broadcast`](smp.c.md#smp_nmi_broadcast)
+*Called by:* [`vnet_send`](arch.arm64.net_mmio.c.md#vnet_send), [`console_turn_begin`](kernel.console.c.md#console_turn_begin), [`ldso_bind_into`](kernel.loader.c.md#ldso_bind_into), [`load_exec_elf`](kernel.loader.c.md#load_exec_elf), [`load_exec_elf_into`](kernel.loader.c.md#load_exec_elf_into), [`time`](kernel.loader.c.md#time), [`mm_copy_user_page`](kernel.mm.paging.c.md#mm_copy_user_page), [`do_execve`](kernel.sched.c.md#do_execve), [`do_fork_ex`](kernel.sched.c.md#do_fork_ex), [`isr_dispatch`](kernel.sched.c.md#isr_dispatch), [`proc_spawn_elf`](kernel.sched.c.md#proc_spawn_elf), [`sys_minios_mouse`](kernel.syscalls_desktop.c.md#sys_minios_mouse) and 2 more
 
 ---
 
@@ -107,7 +114,7 @@ Kernel builds never define SYNC_HOST_TEST and always take the real path in the #
 
 ### `spin_restore_irq`
 
-`function` `inline` `static` | [headers/spinlock.h:57](../../headers/spinlock.h#L57)
+`function` `inline` `static` | [headers/spinlock.h:59](../../headers/spinlock.h#L59)
 
 ```c
 static inline void spin_restore_irq(irqflags_t flags)
@@ -123,7 +130,7 @@ Restore RFLAGS (including IF) from a saved value.
 
 > **Inherited:** Documentation from [`spin_restore_irq`](#spin_restore_irq) (headers/spinlock.h:99).
 
-*Called by:* [`spin_unlock_irqrestore`](#spin_unlock_irqrestore), [`ldso_bind_into`](kernel.loader.c.md#ldso_bind_into), [`load_exec_elf`](kernel.loader.c.md#load_exec_elf), [`load_exec_elf_into`](kernel.loader.c.md#load_exec_elf_into), [`time`](kernel.loader.c.md#time), [`mm_copy_user_page`](kernel.mm.paging.c.md#mm_copy_user_page), [`do_execve`](kernel.sched.c.md#do_execve), [`do_fork_ex`](kernel.sched.c.md#do_fork_ex), [`isr_dispatch`](kernel.sched.c.md#isr_dispatch), [`proc_spawn_elf`](kernel.sched.c.md#proc_spawn_elf), [`state`](kernel.vga_fb.c.md#state), [`vga_fb_mouse_tick`](kernel.vga_fb.c.md#vga_fb_mouse_tick) and 1 more
+*Called by:* [`vnet_send`](arch.arm64.net_mmio.c.md#vnet_send), [`spin_unlock_irqrestore`](#spin_unlock_irqrestore), [`console_turn_end`](kernel.console.c.md#console_turn_end), [`ldso_bind_into`](kernel.loader.c.md#ldso_bind_into), [`load_exec_elf`](kernel.loader.c.md#load_exec_elf), [`load_exec_elf_into`](kernel.loader.c.md#load_exec_elf_into), [`time`](kernel.loader.c.md#time), [`mm_copy_user_page`](kernel.mm.paging.c.md#mm_copy_user_page), [`do_execve`](kernel.sched.c.md#do_execve), [`do_fork_ex`](kernel.sched.c.md#do_fork_ex), [`isr_dispatch`](kernel.sched.c.md#isr_dispatch), [`proc_spawn_elf`](kernel.sched.c.md#proc_spawn_elf) and 3 more
 
 ---
 
@@ -131,7 +138,7 @@ Restore RFLAGS (including IF) from a saved value.
 
 ### `spin_lock`
 
-`function` `inline` `static` | [headers/spinlock.h:58](../../headers/spinlock.h#L58)
+`function` `inline` `static` | [headers/spinlock.h:60](../../headers/spinlock.h#L60)
 
 ```c
 static inline void spin_lock(spinlock_t *lock)
@@ -149,7 +156,9 @@ Interrupts are disabled before the CAS loop to prevent ISR re-entry. The memory 
 
 > **Inherited:** Documentation from [`spin_lock`](#spin_lock) (headers/spinlock.h:107).
 
-*Called by:* [`do_exit`](kernel.sched.c.md#do_exit), [`do_getpgid`](kernel.sched.c.md#do_getpgid), [`do_getsid`](kernel.sched.c.md#do_getsid), [`do_kill_code`](kernel.sched.c.md#do_kill_code), [`do_setpgid`](kernel.sched.c.md#do_setpgid), [`do_setsid`](kernel.sched.c.md#do_setsid), [`do_thread_spawn`](kernel.sched.c.md#do_thread_spawn), [`do_waitpid`](kernel.sched.c.md#do_waitpid), [`do_waitpid_linux`](kernel.sched.c.md#do_waitpid_linux), [`proc_create`](kernel.sched.c.md#proc_create), [`schedtop_report`](kernel.sched.c.md#schedtop_report), [`schedule`](kernel.sched.c.md#schedule) and 11 more
+*Calls:* [`arch_cpu_relax`](headers.arch.arm64.cpu_ops.h.md#arch_cpu_relax)
+
+*Called by:* [`PTY_TERMIOS2_LEN`](kernel.pty.c.md#pty_termios2_len), [`pty_at_eof`](kernel.pty.c.md#pty_at_eof), [`pty_poll`](kernel.pty.c.md#pty_poll), [`pty_read`](kernel.pty.c.md#pty_read), [`pty_readable`](kernel.pty.c.md#pty_readable), [`pty_release`](kernel.pty.c.md#pty_release), [`pty_write`](kernel.pty.c.md#pty_write), [`do_exit`](kernel.sched.c.md#do_exit), [`do_getpgid`](kernel.sched.c.md#do_getpgid), [`do_getsid`](kernel.sched.c.md#do_getsid), [`do_kill_code`](kernel.sched.c.md#do_kill_code), [`do_setpgid`](kernel.sched.c.md#do_setpgid) and 18 more
 
 ---
 
@@ -157,7 +166,7 @@ Interrupts are disabled before the CAS loop to prevent ISR re-entry. The memory 
 
 ### `spin_unlock`
 
-`function` `inline` `static` | [headers/spinlock.h:64](../../headers/spinlock.h#L64)
+`function` `inline` `static` | [headers/spinlock.h:66](../../headers/spinlock.h#L66)
 
 ```c
 static inline void spin_unlock(spinlock_t *lock)
@@ -175,7 +184,7 @@ The release uses __sync_lock_release which is a store-release with the correct m
 
 > **Inherited:** Documentation from [`spin_unlock`](#spin_unlock) (headers/spinlock.h:118).
 
-*Called by:* [`vga_putc`](kernel.console.c.md#vga_putc), [`rq_steal_once`](kernel.percpu_rq.c.md#rq_steal_once), [`do_exit`](kernel.sched.c.md#do_exit), [`do_getpgid`](kernel.sched.c.md#do_getpgid), [`do_getsid`](kernel.sched.c.md#do_getsid), [`do_kill_code`](kernel.sched.c.md#do_kill_code), [`do_setpgid`](kernel.sched.c.md#do_setpgid), [`do_setsid`](kernel.sched.c.md#do_setsid), [`do_thread_spawn`](kernel.sched.c.md#do_thread_spawn), [`do_waitpid`](kernel.sched.c.md#do_waitpid), [`do_waitpid_linux`](kernel.sched.c.md#do_waitpid_linux), [`proc_create`](kernel.sched.c.md#proc_create) and 13 more
+*Called by:* [`rq_steal_once`](kernel.percpu_rq.c.md#rq_steal_once), [`PTY_TERMIOS2_LEN`](kernel.pty.c.md#pty_termios2_len), [`pty_at_eof`](kernel.pty.c.md#pty_at_eof), [`pty_poll`](kernel.pty.c.md#pty_poll), [`pty_read`](kernel.pty.c.md#pty_read), [`pty_readable`](kernel.pty.c.md#pty_readable), [`pty_release`](kernel.pty.c.md#pty_release), [`pty_write`](kernel.pty.c.md#pty_write), [`do_exit`](kernel.sched.c.md#do_exit), [`do_getpgid`](kernel.sched.c.md#do_getpgid), [`do_getsid`](kernel.sched.c.md#do_getsid), [`do_kill_code`](kernel.sched.c.md#do_kill_code) and 19 more
 
 ---
 
@@ -183,7 +192,7 @@ The release uses __sync_lock_release which is a store-release with the correct m
 
 ### `spin_lock_irqsave`
 
-`function` `inline` `static` | [headers/spinlock.h:68](../../headers/spinlock.h#L68)
+`function` `inline` `static` | [headers/spinlock.h:70](../../headers/spinlock.h#L70)
 
 ```c
 static inline void spin_lock_irqsave(spinlock_t *lock, irqflags_t *flags)
@@ -196,7 +205,9 @@ static inline void spin_lock_irqsave(spinlock_t *lock, irqflags_t *flags)
 | `lock` | `spinlock_t *` |  |  |
 | `flags` | `irqflags_t *` |  |  |
 
-*Called by:* [`ahci_read_sectors`](drivers.ahci.c.md#ahci_read_sectors), [`ahci_write_sectors`](drivers.ahci.c.md#ahci_write_sectors), [`block_read`](drivers.block.c.md#block_read), [`block_write_multi`](drivers.block.c.md#block_write_multi), [`pcm2_close`](drivers.pcm2.c.md#pcm2_close), [`pcm2_irq`](drivers.pcm2.c.md#pcm2_irq), [`pcm2_open`](drivers.pcm2.c.md#pcm2_open), [`pcm2_poll`](drivers.pcm2.c.md#pcm2_poll), [`pcm2_write`](drivers.pcm2.c.md#pcm2_write), [`match`](fs.pcache.c.md#match), [`pcache_get`](fs.pcache.c.md#pcache_get), [`pcache_invalidate_ino`](fs.pcache.c.md#pcache_invalidate_ino) and 62 more
+*Calls:* [`arch_cpu_relax`](headers.arch.arm64.cpu_ops.h.md#arch_cpu_relax)
+
+*Called by:* [`ahci_read_sectors`](drivers.ahci.c.md#ahci_read_sectors), [`ahci_write_sectors`](drivers.ahci.c.md#ahci_write_sectors), [`BLOCK_CMD_SECTORS`](drivers.block.c.md#block_cmd_sectors), [`block_read`](drivers.block.c.md#block_read), [`block_write_multi`](drivers.block.c.md#block_write_multi), [`nvme_read_sectors`](drivers.nvme.c.md#nvme_read_sectors), [`nvme_write_sectors`](drivers.nvme.c.md#nvme_write_sectors), [`pcm2_close`](drivers.pcm2.c.md#pcm2_close), [`pcm2_irq`](drivers.pcm2.c.md#pcm2_irq), [`pcm2_open`](drivers.pcm2.c.md#pcm2_open), [`pcm2_poll`](drivers.pcm2.c.md#pcm2_poll), [`pcm2_write`](drivers.pcm2.c.md#pcm2_write) and 67 more
 
 ---
 
@@ -204,7 +215,7 @@ static inline void spin_lock_irqsave(spinlock_t *lock, irqflags_t *flags)
 
 ### `spin_unlock_irqrestore`
 
-`function` `inline` `static` | [headers/spinlock.h:75](../../headers/spinlock.h#L75)
+`function` `inline` `static` | [headers/spinlock.h:77](../../headers/spinlock.h#L77)
 
 ```c
 static inline void spin_unlock_irqrestore(spinlock_t *lock, irqflags_t flags)
@@ -223,7 +234,7 @@ If the caller's interrupts were enabled before spin_lock_irqsave, they are re-en
 
 > **Inherited:** Documentation from [`spin_unlock_irqrestore`](#spin_unlock_irqrestore) (headers/spinlock.h:150).
 
-*Called by:* [`ahci_read_sectors`](drivers.ahci.c.md#ahci_read_sectors), [`ahci_write_sectors`](drivers.ahci.c.md#ahci_write_sectors), [`block_read`](drivers.block.c.md#block_read), [`block_write_multi`](drivers.block.c.md#block_write_multi), [`pcm2_close`](drivers.pcm2.c.md#pcm2_close), [`pcm2_irq`](drivers.pcm2.c.md#pcm2_irq), [`pcm2_open`](drivers.pcm2.c.md#pcm2_open), [`pcm2_poll`](drivers.pcm2.c.md#pcm2_poll), [`pcm2_write`](drivers.pcm2.c.md#pcm2_write), [`match`](fs.pcache.c.md#match), [`pcache_get`](fs.pcache.c.md#pcache_get), [`pcache_invalidate_ino`](fs.pcache.c.md#pcache_invalidate_ino) and 62 more
+*Called by:* [`ahci_read_sectors`](drivers.ahci.c.md#ahci_read_sectors), [`ahci_write_sectors`](drivers.ahci.c.md#ahci_write_sectors), [`BLOCK_CMD_SECTORS`](drivers.block.c.md#block_cmd_sectors), [`block_read`](drivers.block.c.md#block_read), [`block_write_multi`](drivers.block.c.md#block_write_multi), [`nvme_read_sectors`](drivers.nvme.c.md#nvme_read_sectors), [`nvme_write_sectors`](drivers.nvme.c.md#nvme_write_sectors), [`pcm2_close`](drivers.pcm2.c.md#pcm2_close), [`pcm2_irq`](drivers.pcm2.c.md#pcm2_irq), [`pcm2_open`](drivers.pcm2.c.md#pcm2_open), [`pcm2_poll`](drivers.pcm2.c.md#pcm2_poll), [`pcm2_write`](drivers.pcm2.c.md#pcm2_write) and 67 more
 
 ---
 
@@ -231,7 +242,7 @@ If the caller's interrupts were enabled before spin_lock_irqsave, they are re-en
 
 ### `spin_unlock_keep_irq`
 
-`function` `inline` `static` | [headers/spinlock.h:80](../../headers/spinlock.h#L80)
+`function` `inline` `static` | [headers/spinlock.h:82](../../headers/spinlock.h#L82)
 
 ```c
 static inline void spin_unlock_keep_irq(spinlock_t *lock)
@@ -249,7 +260,7 @@ For context-switch paths: the lock was acquired with interrupts off and they mus
 
 > **Inherited:** Documentation from [`spin_unlock_keep_irq`](#spin_unlock_keep_irq) (headers/spinlock.h:130).
 
-*Called by:* [`schedule`](kernel.sched.c.md#schedule)
+*Called by:* [`console_flush`](kernel.console.c.md#console_flush), [`console_turn_end`](kernel.console.c.md#console_turn_end), [`vga_putc`](kernel.console.c.md#vga_putc), [`schedule`](kernel.sched.c.md#schedule)
 
 ---
 
@@ -257,7 +268,7 @@ For context-switch paths: the lock was acquired with interrupts off and they mus
 
 ### `spin_trylock`
 
-`function` `inline` `static` | [headers/spinlock.h:84](../../headers/spinlock.h#L84)
+`function` `inline` `static` | [headers/spinlock.h:86](../../headers/spinlock.h#L86)
 
 ```c
 static inline int spin_trylock(spinlock_t *lock)
@@ -271,7 +282,7 @@ static inline int spin_trylock(spinlock_t *lock)
 
 **Returns:** `int`
 
-*Called by:* [`vga_putc`](kernel.console.c.md#vga_putc), [`rq_steal_once`](kernel.percpu_rq.c.md#rq_steal_once)
+*Called by:* [`console_flush`](kernel.console.c.md#console_flush), [`console_turn_begin`](kernel.console.c.md#console_turn_begin), [`vga_putc`](kernel.console.c.md#vga_putc), [`rq_steal_once`](kernel.percpu_rq.c.md#rq_steal_once)
 
 ---
 
@@ -279,7 +290,7 @@ static inline int spin_trylock(spinlock_t *lock)
 
 ### `spin_save_irq`
 
-`function` `inline` `static` | [headers/spinlock.h:92](../../headers/spinlock.h#L92)
+`function` `inline` `static` | [headers/spinlock.h:94](../../headers/spinlock.h#L94)
 
 ```c
 static inline irqflags_t spin_save_irq(void)
@@ -330,6 +341,8 @@ Interrupts are disabled before the CAS loop to prevent ISR re-entry. The memory 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `lock` | `spinlock_t *` |  |  |
+
+*Calls:* [`arch_cpu_relax`](headers.arch.arm64.cpu_ops.h.md#arch_cpu_relax)
 
 ---
 
@@ -408,7 +421,7 @@ If the caller's interrupts were enabled before spin_lock_irqsave, they are re-en
 
 ### `SPINLOCK_INIT`
 
-`macro` | [headers/spinlock.h:44](../../headers/spinlock.h#L44)
+`macro` | [headers/spinlock.h:46](../../headers/spinlock.h#L46)
 
 ```c
 #define SPINLOCK_INIT

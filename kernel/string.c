@@ -65,7 +65,18 @@ char *kstrstr(const char *hay, const char *ndl) {
     return 0;
 }
 
+#if defined(__clang__)
+#define NO_LOOP_IDIOM __attribute__((no_builtin))
+#else
 #define NO_LOOP_IDIOM __attribute__((optimize("no-tree-loop-distribute-patterns")))
+#endif
+
+/** Docstring: Size from which a copy or fill goes through the architecture's
+ * bulk primitive; below it the start-up cost of the string engine loses to
+ * the plain loop. */
+#define BULK_MIN 64UL
+/** Docstring: One in every byte: multiplying spreads a byte over a quadword. */
+#define BYTE_LANES 0x0101010101010101UL
 
 /** Docstring: Byte copy. Immune to loop-idiom recognition, which would turn
  * the loop back into a call to memcpy and recurse through the wrappers
@@ -73,12 +84,20 @@ char *kstrstr(const char *hay, const char *ndl) {
 NO_LOOP_IDIOM void *kmemcpy(void *dst, const void *src, unsigned long n) {
     char *d = dst;
     const char *s = src;
+    if (n >= BULK_MIN) {
+        arch_copy_bytes(dst, src, n);
+        return dst;
+    }
     while (n--) *d++ = *s++;
     return dst;
 }
 
 NO_LOOP_IDIOM void *kmemset(void *dst, int c, unsigned long n) {
     char *d = dst;
+    if (n >= BULK_MIN) {
+        d = arch_fill_quads(d, (unsigned char)c * BYTE_LANES, n >> 3);
+        n &= 7UL;
+    }
     while (n--) *d++ = (char)c;
     return dst;
 }

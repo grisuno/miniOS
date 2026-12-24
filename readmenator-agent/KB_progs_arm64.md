@@ -1,0 +1,82 @@
+# Subsystem: progs_arm64
+
+## progs/arm64/a64proc.c
+- Doc: Docstring: Self test of processes and threads for the AArch64 port, built
+- Layer: utility
+- Language: c
+- Symbols:
+  - `check` (function, line 42) `static void check(int ok, const char *what)`
+  - `wait_for` (function, line 48) `static int wait_for(pid_t pid)`
+  - `forks` (function, line 53) `static void forks(void)`
+  - `big_pipe` (function, line 97) `static void big_pipe(void)`
+  - `execs` (function, line 123) `static void execs(const char *self)`
+  - `count` (function, line 167) `static void *count(void *arg)`
+  - `late_write` (function, line 182) `static void *late_write(void *arg)`
+  - `leave_program` (function, line 188) `static void *leave_program(void *arg)`
+  - `work_memory` (function, line 194) `static void *work_memory(void *arg)`
+  - `threads` (function, line 206) `static void threads(void)`
+  - `confine` (function, line 267) `static int confine(void)`
+  - `limits` (function, line 284) `static void limits(void)`
+  - `forever` (function, line 310) `static void *forever(void *arg)`
+  - `main` (function, line 316) `int main(int argc, char **argv)`
+  - `environ` (variable, line 38) `extern char **environ;`
+  - `_GNU_SOURCE` (macro, line 8) `#define _GNU_SOURCE`
+  - `THREADS` (macro, line 31) `#define THREADS`
+  - `ROUNDS` (macro, line 32) `#define ROUNDS`
+  - `BIG_BYTES` (macro, line 33) `#define BIG_BYTES`
+  - `FORK_ROUNDS` (macro, line 34) `#define FORK_ROUNDS`
+  - `EXIT_CHILD` (macro, line 35) `#define EXIT_CHILD`
+  - `SHORT_MS` (macro, line 36) `#define SHORT_MS`
+- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/time.h`, `headers/spawn.h`, `kernel/signal.c`
+
+## progs/arm64/a64test.c
+- Doc: Docstring: a64test -- checks the arm64 program environment from inside
+- Layer: utility
+- Language: c
+- Symbols:
+  - `call6` (function, line 47) `static long call6(long n, long a, long b, long c, long d, long e, long f)`
+  - `length` (function, line 64) `static long length(const char *s)`
+  - `print` (function, line 70) `static void print(const char *s)`
+  - `check` (function, line 74) `static void check(int ok, const char *what)`
+  - `same` (function, line 81) `static int same(const char *a, const char *b)`
+  - `files` (function, line 86) `static void files(void)`
+  - `memory` (function, line 111) `static void memory(void)`
+  - `registers` (function, line 131) `static void registers(void)`
+  - `keep` (function, line 144) `static int keep(long n)`
+  - `child` (function, line 160) `static int child(char *self)`
+  - `run` (function, line 178) `static long run(long argc, char **argv)`
+  - `__attribute__` (function, line 216) `__attribute__((used)) static void start(long *sp)`
+  - `SYS_getcwd` (macro, line 14) `#define SYS_getcwd`
+  - `SYS_mkdirat` (macro, line 15) `#define SYS_mkdirat`
+  - `SYS_unlinkat` (macro, line 16) `#define SYS_unlinkat`
+  - `SYS_openat` (macro, line 17) `#define SYS_openat`
+  - `SYS_close` (macro, line 18) `#define SYS_close`
+  - `SYS_lseek` (macro, line 19) `#define SYS_lseek`
+  - `SYS_read` (macro, line 20) `#define SYS_read`
+  - `SYS_write` (macro, line 21) `#define SYS_write`
+  - `SYS_exit` (macro, line 22) `#define SYS_exit`
+  - `SYS_clock_gettime` (macro, line 23) `#define SYS_clock_gettime`
+  - `SYS_uname` (macro, line 24) `#define SYS_uname`
+  - `SYS_brk` (macro, line 25) `#define SYS_brk`
+  - `SYS_munmap` (macro, line 26) `#define SYS_munmap`
+  - `SYS_mmap` (macro, line 27) `#define SYS_mmap`
+  - `SYS_mprotect` (macro, line 28) `#define SYS_mprotect`
+  - `SYS_getrandom` (macro, line 29) `#define SYS_getrandom`
+  - `SYS_nanosleep` (macro, line 30) `#define SYS_nanosleep`
+  - `SYS_getpid` (macro, line 31) `#define SYS_getpid`
+  - `SYS_nosuch` (macro, line 32) `#define SYS_nosuch`
+  - `KEEP_ROUNDS` (macro, line 33) `#define KEEP_ROUNDS`
+  - `KEEP_WORDS` (macro, line 34) `#define KEEP_WORDS`
+  - `CHILD_OUTPUT` (macro, line 35) `#define CHILD_OUTPUT`
+  - `CALL_SPAWN` (macro, line 36) `#define CALL_SPAWN`
+  - `AT_FDCWD` (macro, line 37) `#define AT_FDCWD`
+  - `EFAULT` (macro, line 38) `#define EFAULT`
+  - `EACCES` (macro, line 39) `#define EACCES`
+  - `ENOSYS` (macro, line 40) `#define ENOSYS`
+  - `KERNEL_ADDRESS` (macro, line 41) `#define KERNEL_ADDRESS`
+  - `PAGE` (macro, line 42) `#define PAGE`
+  - `BIG` (macro, line 43) `#define BIG`
+  - `TEST_FILE` (macro, line 44) `#define TEST_FILE`
+  - `TEST_FILE_DIGITS` (macro, line 45) `#define TEST_FILE_DIGITS`
+  - `call3` (macro, line 58) `#define call3(n, a, b, c)`
+- Depends on: `progs/minios_abi.h`

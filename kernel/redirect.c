@@ -14,6 +14,16 @@ void shell_report_exit(int code) {
     redirect_resume(was);
 }
 
+/** Docstring: Exit code Unix shells give a program killed by SIGSEGV. */
+#define SHELL_CODE_MEMORY_FAULT 139
+
+void shell_report_crash(const char *name) {
+    int was = redirect_suspend();
+    kprintf("%s: stopped by a memory fault\n", name);
+    redirect_resume(was);
+    shell_report_exit(SHELL_CODE_MEMORY_FAULT);
+}
+
 void shell_report(const char *what, const char *detail) {
     int was = redirect_suspend();
     vga_puts(what);

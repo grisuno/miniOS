@@ -4,7 +4,8 @@
 #include "drivers/kbd.h"
 #include "drivers/modifiers.h"
 #include "wm_events.h"
-#include "arch/x86/hal_io.h"
+#include "startmenu.h"
+#include "arch/hal_io.h"
 
 /* ================================================================
  *  Keyboard driver — PS/2 scancode set 1 (US qwerty)
@@ -119,6 +120,7 @@ static const modifier_keys_t kbd_keys = {
 #define kbd_altgr (kbd_mods.altgr)
 
 #define KBD_QUEUE_LEN 8
+#define KBD_SCAN_ESC 0x01
 #define KBD_SCAN_DEL 0x53
 static unsigned char kbd_queue[KBD_QUEUE_LEN];
 static int kbd_q_head, kbd_q_tail;
@@ -289,6 +291,51 @@ static int wm_raw_combo(int code, int e0) {
     return wm_combo_dispatch(action, zone);
 }
 
+/** Docstring: Set-1 codes the start menu reads by position. */
+static int start_menu_key(int code, int e0)
+{
+    const unsigned char *tab = (kbd_layout == KBD_LAYOUT_ES) ? kbd_es : kbd_us;
+    const unsigned char *stab = (kbd_layout == KBD_LAYOUT_ES) ? kbd_es_shift : kbd_us_shift;
+    if (code == KEY_UP) return SM_KEY_UP;
+    if (code == KEY_DOWN) return SM_KEY_DOWN;
+    if (code == KEY_PGUP) return SM_KEY_PGUP;
+    if (code == KEY_PGDN) return SM_KEY_PGDN;
+    if (code == KEY_ENTER) return SM_KEY_ENTER;
+    if (e0) return 0;
+    if (code == KBD_SCAN_ESC) return SM_KEY_ESC;
+    if (code == KEY_BACKSPACE) return SM_KEY_BACKSPACE;
+    return kbd_shift ? stab[code] : tab[code];
+}
+
+/** Docstring: Start-menu stage of the keyboard, ahead of every consumer.
+ *
+ * A Super key pressed and released with nothing in between toggles the
+ * menu; any other key in between makes it a modifier again. While the menu
+ * is open it takes every key press. Modifiers and all releases still pass:
+ * an app that saw a key go down must see it come up. Returns 1 when the
+ * press was consumed. */
+static int start_menu_stage(int code, int brk, int e0)
+{
+    static int super_down, super_tap;
+    if (e0 && (code == KEY_SUPER_L || code == KEY_SUPER_R)) {
+        if (!brk) {
+            if (!super_down) super_tap = 1;
+            super_down = 1;
+        } else {
+            super_down = 0;
+            if (super_tap && vga_fb_active) startmenu_toggle();
+            super_tap = 0;
+        }
+        return 0;
+    }
+    if (brk) return 0;
+    super_tap = 0;
+    if (!startmenu_is_open() || kbd_super) return 0;
+    if (code == KEY_LSHIFT || code == KEY_RSHIFT || code == KEY_LCTRL || code == KEY_LALT) return 0;
+    startmenu_key(start_menu_key(code, e0));
+    return 1;
+}
+
 /* SYS_KBD raw-path filter (one byte per syscall). Owns the E0 flag on this
  * path: the 0xE0 prefix was already delivered to the app on the previous
  * call, so when Alt/Super is held the prefix is held back (e0 == 2) instead
@@ -299,7 +346,7 @@ static int wm_raw_combo(int code, int e0) {
 int kbd_sys_raw_filter(unsigned char sc) {
     int brk, code, e0;
     if (sc == KEY_E0) {
-        if (kbd_alt || kbd_super) { kbd_e0 = 2; return 1; }
+        if (kbd_alt || kbd_super || startmenu_is_open()) { kbd_e0 = 2; return 1; }
         kbd_e0 = 1;
         return 0;
     }
@@ -307,6 +354,7 @@ int kbd_sys_raw_filter(unsigned char sc) {
     code = sc & 0x7F;
     e0 = kbd_e0;
     kbd_e0 = 0;
+    if (start_menu_stage(code, brk, e0 != 0)) return 1;
     if (raw_track_mods(code, brk, e0 != 0)) return 0;
     if (brk) {
         if (e0 == 0 && code == KEY_TAB && wm_raw_swallow_tab_break) {
@@ -335,6 +383,10 @@ int kbd_sys_raw_filter(unsigned char sc) {
  * wants a byte must therefore also drain kbd_q_pop, which is what kbd_read
  * does for the PS/2 port. */
 int kbd_feed_scancode(unsigned char sc) {
+    if (sc != KEY_E0 && start_menu_stage(sc & 0x7F, (sc & 0x80) != 0, kbd_e0 != 0)) {
+        kbd_e0 = 0;
+        return -1;
+    }
     /* Raw fill only for non-shell owners (a bg/fg proc reading through
      * GETC_RAW with raw mode on). The shell itself (pid 0, alive) always
      * takes the cooked translation below, so a background raw game can
@@ -456,7 +508,7 @@ int kbd_read(void) {
         return -1;
     }
     if (!kbd_q_empty()) return kbd_q_pop();
-    while (!kbd_available()) __asm__ volatile("pause");
+    while (!kbd_available()) arch_cpu_relax();
     return kbd_feed_scancode(hal_inb(HAL_PS2_DATA));
 }
 

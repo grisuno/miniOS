@@ -119,7 +119,7 @@ AM_drawThings
   - `R` (macro, line 184) `#define R`
   - `DOOUTCODE` (macro, line 869) `#define DOOUTCODE(oc, mx, my)`
   - `PUTDOT` (macro, line 1010) `#define PUTDOT(xx,yy,cc)`
-- Depends on: `progs/doomgeneric/am_map.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_cheat.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_cheat.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/am_map.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -461,7 +461,7 @@ AM_drawThings
   - `D_PostEvent` (function, line 35) `void D_PostEvent (event_t* ev)`
   - `D_PopEvent` (function, line 43) `event_t *D_PopEvent(void)`
   - `MAXEVENTS` (macro, line 25) `#define MAXEVENTS`
-- Depends on: `progs/doomgeneric/d_event.h`
+- Depends on: `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/d_event.h`
 
 ## progs/doomgeneric/d_event.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.

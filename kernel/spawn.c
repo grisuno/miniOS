@@ -185,7 +185,11 @@ unsigned char *spawn_load_image(const char *resolved, unsigned *size_out)
             if (minifs_stat(ino, &mi) >= 0 && mi.size > 0) {
                 data_size = mi.size;
                 data = (unsigned char *)kmalloc(data_size);
-                if (data) minifs_read(ino, data, 0, data_size);
+                if (data && minifs_read(ino, data, 0, data_size) != (int)data_size) {
+                    kprintf("exec: short read of %s\n", resolved);
+                    kfree(data);
+                    data = 0;
+                }
             }
         }
     }

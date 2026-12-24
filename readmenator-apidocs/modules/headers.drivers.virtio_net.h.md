@@ -26,7 +26,7 @@ Idempotent: a second call reuses the live queues. Returns 1 when the device is r
 
 **Returns:** `int`
 
-*Called by:* [`unusable`](drivers.virtio_net.c.md#unusable), [`net_init`](net.net.c.md#net_init)
+*Called by:* [`unusable`](drivers.virtio_net.c.md#unusable)
 
 ---
 
@@ -101,8 +101,6 @@ Docstring: Copy the NIC MAC into out (NET_ETH_ALEN bytes).
 |---|---|---|---|
 | `out` | `unsigned char [6]` |  |  |
 
-*Called by:* [`net_init`](net.net.c.md#net_init)
-
 ---
 
 <a id="vnet_iobase"></a>
@@ -118,8 +116,6 @@ unsigned short vnet_iobase(void);
 Docstring: The NIC I/O base, or 0 when the device is absent.
 
 **Returns:** `unsigned short`
-
-*Called by:* [`net_cmd_status`](net.net.c.md#net_cmd_status)
 
 ---
 
@@ -141,8 +137,6 @@ Docstring: Frame-level TX/RX counters.
 |---|---|---|---|
 | `tx_frames` | `unsigned int *` |  |  |
 | `rx_frames` | `unsigned int *` |  |  |
-
-*Called by:* [`net_cmd_status`](net.net.c.md#net_cmd_status)
 
 ---
 

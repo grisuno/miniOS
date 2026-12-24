@@ -23,6 +23,7 @@ void cursor_move(int mx, int my);
 
 /** Docstring: Restore the saved background and mark the pointer hidden. */
 void cursor_erase(void);
+int  cursor_on_screen(int *x, int *y);
 
 /** Docstring: Mark the pointer hidden without touching the framebuffer. */
 void cursor_invalidate(void);

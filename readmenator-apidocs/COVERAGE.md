@@ -1,6 +1,6 @@
 # Documentation Coverage
 
-Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data members are excluded from the ratio.
+Overall: **30.4%** (3673 of 12073 public modules, types, and callables). Data members are excluded from the ratio.
 
 [Back to index](index.md)
 
@@ -8,18 +8,18 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 
 | Kind | Documented | Total | Coverage |
 |---|---|---|---|
-| class | 28 | 40 | 70.0% |
+| class | 34 | 46 | 73.9% |
 | constructor | 3 | 24 | 12.5% |
 | enum | 2 | 3 | 66.7% |
 | exception | 5 | 5 | 100.0% |
-| function | 1583 | 4759 | 33.3% |
-| macro | 702 | 4361 | 16.1% |
+| function | 2038 | 5593 | 36.4% |
+| macro | 812 | 5176 | 15.7% |
 | method | 24 | 125 | 19.2% |
-| module | 444 | 540 | 82.2% |
+| module | 530 | 635 | 83.5% |
 | property | 0 | 2 | 0.0% |
 | staticmethod | 6 | 6 | 100.0% |
-| struct | 149 | 347 | 42.9% |
-| type_alias | 44 | 76 | 57.9% |
+| struct | 170 | 377 | 45.1% |
+| type_alias | 49 | 81 | 60.5% |
 
 ## By module (lowest first)
 
@@ -27,8 +27,6 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 |---|---|---|---|
 | [`arch/x86/isr_stubs.S`](modules/arch.x86.isr_stubs.S.md) | 0 | 25 | 0.0% |
 | [`arch/x86/syscall_entry.S`](modules/arch.x86.syscall_entry.S.md) | 0 | 5 | 0.0% |
-| [`drivers/nvme.c`](modules/drivers.nvme.c.md) | 0 | 36 | 0.0% |
-| [`headers/drivers/nvme.h`](modules/headers.drivers.nvme.h.md) | 0 | 7 | 0.0% |
 | [`headers/lz4_kernel.h`](modules/headers.lz4_kernel.h.md) | 0 | 4 | 0.0% |
 | [`kernel/lz4_kernel.c`](modules/kernel.lz4_kernel.c.md) | 0 | 7 | 0.0% |
 | [`kernel/tty.c`](modules/kernel.tty.c.md) | 0 | 9 | 0.0% |
@@ -38,6 +36,8 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/asm/cvmfmt.s`](modules/progs.asm.cvmfmt.s.md) | 0 | 5 | 0.0% |
 | [`progs/asm/fib.s`](modules/progs.asm.fib.s.md) | 0 | 4 | 0.0% |
 | [`progs/asm/freedom.s`](modules/progs.asm.freedom.s.md) | 0 | 93 | 0.0% |
+| [`progs/asm/grep.s`](modules/progs.asm.grep.s.md) | 0 | 6 | 0.0% |
+| [`progs/asm/head.s`](modules/progs.asm.head.s.md) | 0 | 5 | 0.0% |
 | [`progs/asm/http.s`](modules/progs.asm.http.s.md) | 0 | 4 | 0.0% |
 | [`progs/asm/json.s`](modules/progs.asm.json.s.md) | 0 | 33 | 0.0% |
 | [`progs/asm/ldhello.s`](modules/progs.asm.ldhello.s.md) | 0 | 3 | 0.0% |
@@ -45,7 +45,12 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/asm/lzss.s`](modules/progs.asm.lzss.s.md) | 0 | 31 | 0.0% |
 | [`progs/asm/mtop.s`](modules/progs.asm.mtop.s.md) | 0 | 37 | 0.0% |
 | [`progs/asm/sign.s`](modules/progs.asm.sign.s.md) | 0 | 86 | 0.0% |
+| [`progs/asm/sort.s`](modules/progs.asm.sort.s.md) | 0 | 6 | 0.0% |
+| [`progs/asm/tail.s`](modules/progs.asm.tail.s.md) | 0 | 5 | 0.0% |
+| [`progs/asm/tee.s`](modules/progs.asm.tee.s.md) | 0 | 3 | 0.0% |
+| [`progs/asm/uniq.s`](modules/progs.asm.uniq.s.md) | 0 | 4 | 0.0% |
 | [`progs/asm/w1.s`](modules/progs.asm.w1.s.md) | 0 | 3 | 0.0% |
+| [`progs/asm/wc.s`](modules/progs.asm.wc.s.md) | 0 | 6 | 0.0% |
 | [`progs/doomgeneric/doom.h`](modules/progs.doomgeneric.doom.h.md) | 0 | 2 | 0.0% |
 | [`progs/doomgeneric/doomgeneric.c`](modules/progs.doomgeneric.doomgeneric.c.md) | 0 | 2 | 0.0% |
 | [`progs/doomgeneric/doomgeneric.h`](modules/progs.doomgeneric.doomgeneric.h.md) | 0 | 10 | 0.0% |
@@ -78,11 +83,8 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`tools/install.sh`](modules/tools.install.sh.md) | 0 | 1 | 0.0% |
 | [`headers/tls_port.h`](modules/headers.tls_port.h.md) | 1 | 49 | 2.0% |
 | [`progs/doomgeneric/info.c`](modules/progs.doomgeneric.info.c.md) | 2 | 75 | 2.7% |
-| [`progs/src/aes.c`](modules/progs.src.aes.c.md) | 1 | 34 | 2.9% |
 | [`progs/doomgeneric/deh_misc.h`](modules/progs.doomgeneric.deh_misc.h.md) | 1 | 33 | 3.0% |
 | [`progs/doomgeneric/d_englsh.h`](modules/progs.doomgeneric.d_englsh.h.md) | 9 | 287 | 3.1% |
-| [`progs/src/lzss.c`](modules/progs.src.lzss.c.md) | 1 | 32 | 3.1% |
-| [`progs/src/sign.c`](modules/progs.src.sign.c.md) | 1 | 32 | 3.1% |
 | [`progs/doomedit/doomedit.c`](modules/progs.doomedit.doomedit.c.md) | 2 | 59 | 3.4% |
 | [`headers/minifs.h`](modules/headers.minifs.h.md) | 3 | 84 | 3.6% |
 | [`progs/src/lxabi.c`](modules/progs.src.lxabi.c.md) | 1 | 27 | 3.7% |
@@ -90,26 +92,33 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`kernel/sync.c`](modules/kernel.sync.c.md) | 1 | 25 | 4.0% |
 | [`progs/src/login.c`](modules/progs.src.login.c.md) | 1 | 24 | 4.2% |
 | [`progs/doomgeneric/i_sound.c`](modules/progs.doomgeneric.i_sound.c.md) | 1 | 22 | 4.5% |
+| [`progs/src/grep.c`](modules/progs.src.grep.c.md) | 1 | 22 | 4.5% |
 | [`progs/src/lz4.c`](modules/progs.src.lz4.c.md) | 1 | 22 | 4.5% |
 | [`headers/cred.h`](modules/headers.cred.h.md) | 1 | 21 | 4.8% |
 | [`headers/pcm2.h`](modules/headers.pcm2.h.md) | 1 | 21 | 4.8% |
+| [`progs/src/tail.c`](modules/progs.src.tail.c.md) | 1 | 21 | 4.8% |
 | [`progs/doomgeneric/doomkeys.h`](modules/progs.doomgeneric.doomkeys.h.md) | 3 | 60 | 5.0% |
 | [`progs/doomgeneric/m_config.c`](modules/progs.doomgeneric.m_config.c.md) | 1 | 20 | 5.0% |
 | [`progs/freedomui/ps2_keymap.c`](modules/progs.freedomui.ps2_keymap.c.md) | 4 | 77 | 5.2% |
 | [`progs/doomgeneric/i_cdmus.h`](modules/progs.doomgeneric.i_cdmus.h.md) | 1 | 18 | 5.6% |
 | [`progs/src/idtest.c`](modules/progs.src.idtest.c.md) | 1 | 18 | 5.6% |
+| [`progs/arm64/a64test.c`](modules/progs.arm64.a64test.c.md) | 2 | 35 | 5.7% |
 | [`headers/rcu.h`](modules/headers.rcu.h.md) | 1 | 17 | 5.9% |
+| [`progs/src/aes.c`](modules/progs.src.aes.c.md) | 2 | 34 | 5.9% |
 | [`progs/src/mtop.c`](modules/progs.src.mtop.c.md) | 1 | 17 | 5.9% |
 | [`progs/src/lxsecc.c`](modules/progs.src.lxsecc.c.md) | 1 | 16 | 6.2% |
+| [`progs/src/lzss.c`](modules/progs.src.lzss.c.md) | 2 | 32 | 6.2% |
+| [`progs/src/sign.c`](modules/progs.src.sign.c.md) | 2 | 32 | 6.2% |
+| [`progs/src/wc.c`](modules/progs.src.wc.c.md) | 1 | 16 | 6.2% |
 | [`tools.boot_wl`](modules/tools.boot_wl.py.md) | 1 | 16 | 6.2% |
 | [`progs/doomgeneric/d_iwad.c`](modules/progs.doomgeneric.d_iwad.c.md) | 1 | 15 | 6.7% |
 | [`progs/doomgeneric/d_iwad.h`](modules/progs.doomgeneric.d_iwad.h.md) | 1 | 15 | 6.7% |
 | [`progs/doomgeneric/m_misc.h`](modules/progs.doomgeneric.m_misc.h.md) | 1 | 15 | 6.7% |
-| [`boot/uefi_stub.c`](modules/boot.uefi_stub.c.md) | 3 | 43 | 7.0% |
+| [`progs/src/head.c`](modules/progs.src.head.c.md) | 1 | 15 | 6.7% |
 | [`progs/minicraft/minicraft.c`](modules/progs.minicraft.minicraft.c.md) | 8 | 115 | 7.0% |
-| [`headers/percpu_rq.h`](modules/headers.percpu_rq.h.md) | 1 | 14 | 7.1% |
 | [`progs/doomgeneric/net_defs.h`](modules/progs.doomgeneric.net_defs.h.md) | 2 | 28 | 7.1% |
 | [`progs/src/apsse.c`](modules/progs.src.apsse.c.md) | 1 | 14 | 7.1% |
+| [`progs/src/uniq.c`](modules/progs.src.uniq.c.md) | 1 | 14 | 7.1% |
 | [`progs/doomgeneric/v_video.h`](modules/progs.doomgeneric.v_video.h.md) | 2 | 26 | 7.7% |
 | [`progs/vedit/vedit.c`](modules/progs.vedit.vedit.c.md) | 9 | 117 | 7.7% |
 | [`headers/tty.h`](modules/headers.tty.h.md) | 3 | 38 | 7.9% |
@@ -120,11 +129,12 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/doomgeneric/m_config.h`](modules/progs.doomgeneric.m_config.h.md) | 1 | 12 | 8.3% |
 | [`progs/doomgeneric/net_query.h`](modules/progs.doomgeneric.net_query.h.md) | 1 | 12 | 8.3% |
 | [`progs/doomgeneric/r_things.h`](modules/progs.doomgeneric.r_things.h.md) | 1 | 12 | 8.3% |
+| [`progs/settings/settings.c`](modules/progs.settings.settings.c.md) | 2 | 24 | 8.3% |
 | [`progs/src/opl3.c`](modules/progs.src.opl3.c.md) | 1 | 12 | 8.3% |
 | [`tools.minifs_dump`](modules/tools.minifs_dump.py.md) | 1 | 12 | 8.3% |
 | [`kernel/acpi.c`](modules/kernel.acpi.c.md) | 5 | 59 | 8.5% |
+| [`headers/syscalls_desktop.h`](modules/headers.syscalls_desktop.h.md) | 2 | 23 | 8.7% |
 | [`progs/nuklear/cvm_emit.c`](modules/progs.nuklear.cvm_emit.c.md) | 4 | 46 | 8.7% |
-| [`progs/topogpt3/topogpt3.c`](modules/progs.topogpt3.topogpt3.c.md) | 6 | 69 | 8.7% |
 | [`drivers/pcm2.c`](modules/drivers.pcm2.c.md) | 3 | 34 | 8.8% |
 | [`headers/perm.h`](modules/headers.perm.h.md) | 1 | 11 | 9.1% |
 | [`progs/doomgeneric/deh_str.h`](modules/progs.doomgeneric.deh_str.h.md) | 1 | 11 | 9.1% |
@@ -132,6 +142,7 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/doomgeneric/f_wipe.c`](modules/progs.doomgeneric.f_wipe.c.md) | 1 | 11 | 9.1% |
 | [`progs/doomgeneric/p_inter.c`](modules/progs.doomgeneric.p_inter.c.md) | 1 | 11 | 9.1% |
 | [`progs/src/scfuzz.c`](modules/progs.src.scfuzz.c.md) | 1 | 11 | 9.1% |
+| [`progs/src/tee.c`](modules/progs.src.tee.c.md) | 1 | 11 | 9.1% |
 | [`vma.c`](modules/vma.c.md) | 1 | 11 | 9.1% |
 | [`drivers/sb16.c`](modules/drivers.sb16.c.md) | 5 | 51 | 9.8% |
 | [`progs/doomgeneric/doomgeneric_sosox.c`](modules/progs.doomgeneric.doomgeneric_sosox.c.md) | 1 | 10 | 10.0% |
@@ -141,10 +152,14 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/doomgeneric/memio.c`](modules/progs.doomgeneric.memio.c.md) | 1 | 10 | 10.0% |
 | [`progs/file/file.c`](modules/progs.file.file.c.md) | 4 | 40 | 10.0% |
 | [`progs/lua/minios.c`](modules/progs.lua.minios.c.md) | 1 | 10 | 10.0% |
+| [`progs/topogpt3/topogpt3.c`](modules/progs.topogpt3.topogpt3.c.md) | 7 | 69 | 10.1% |
 | [`drivers/ahci.c`](modules/drivers.ahci.c.md) | 11 | 108 | 10.2% |
+| [`progs/pokemon/platform_minios.c`](modules/progs.pokemon.platform_minios.c.md) | 6 | 59 | 10.2% |
 | [`progs/paint/paint.c`](modules/progs.paint.paint.c.md) | 3 | 28 | 10.7% |
 | [`headers/arch/x86/msr.h`](modules/headers.arch.x86.msr.h.md) | 1 | 9 | 11.1% |
 | [`headers/pcspk.h`](modules/headers.pcspk.h.md) | 1 | 9 | 11.1% |
+| [`kernel/mm/swap.c`](modules/kernel.mm.swap.c.md) | 2 | 18 | 11.1% |
+| [`progs/arm64/a64proc.c`](modules/progs.arm64.a64proc.c.md) | 1 | 9 | 11.1% |
 | [`progs/doomgeneric/i_swap.h`](modules/progs.doomgeneric.i_swap.h.md) | 1 | 9 | 11.1% |
 | [`progs/doomgeneric/i_video.h`](modules/progs.doomgeneric.i_video.h.md) | 3 | 27 | 11.1% |
 | [`progs/doomgeneric/net_client.h`](modules/progs.doomgeneric.net_client.h.md) | 1 | 9 | 11.1% |
@@ -154,13 +169,13 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/nk_palette.h`](modules/progs.nk_palette.h.md) | 1 | 9 | 11.1% |
 | [`progs/src/lxnet.c`](modules/progs.src.lxnet.c.md) | 1 | 9 | 11.1% |
 | [`progs/src/sbtone.c`](modules/progs.src.sbtone.c.md) | 1 | 9 | 11.1% |
+| [`progs/src/sort.c`](modules/progs.src.sort.c.md) | 2 | 18 | 11.1% |
 | [`progs/src/thdemo.c`](modules/progs.src.thdemo.c.md) | 1 | 9 | 11.1% |
 | [`tools.minios_gui`](modules/tools.minios_gui.py.md) | 1 | 9 | 11.1% |
 | [`headers/ksignal.h`](modules/headers.ksignal.h.md) | 13 | 114 | 11.4% |
-| [`progs/pokemon/platform_minios.c`](modules/progs.pokemon.platform_minios.c.md) | 7 | 59 | 11.9% |
+| [`arch/x86/boot/stage2.S`](modules/arch.x86.boot.stage2.S.md) | 5 | 43 | 11.6% |
 | [`fs/ramdisk.c`](modules/fs.ramdisk.c.md) | 3 | 25 | 12.0% |
 | [`progs/doomgeneric/i_sound.h`](modules/progs.doomgeneric.i_sound.h.md) | 3 | 25 | 12.0% |
-| [`arch/x86/boot/stage2.S`](modules/arch.x86.boot.stage2.S.md) | 5 | 41 | 12.2% |
 | [`headers/acpi_hw.h`](modules/headers.acpi_hw.h.md) | 1 | 8 | 12.5% |
 | [`headers/driver.h`](modules/headers.driver.h.md) | 2 | 16 | 12.5% |
 | [`kernel/symtab.c`](modules/kernel.symtab.c.md) | 1 | 8 | 12.5% |
@@ -171,11 +186,16 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/doomgeneric/net_io.h`](modules/progs.doomgeneric.net_io.h.md) | 1 | 8 | 12.5% |
 | [`progs/doomgeneric/w_wad.h`](modules/progs.doomgeneric.w_wad.h.md) | 2 | 16 | 12.5% |
 | [`tools.repro_gui`](modules/tools.repro_gui.py.md) | 1 | 8 | 12.5% |
+| [`arch/arm64/linux_sys.c`](modules/arch.arm64.linux_sys.c.md) | 12 | 93 | 12.9% |
+| [`drivers/intel_nic.c`](modules/drivers.intel_nic.c.md) | 9 | 70 | 12.9% |
+| [`boot/uefi_stub.c`](modules/boot.uefi_stub.c.md) | 6 | 45 | 13.3% |
 | [`drivers/pcspk.c`](modules/drivers.pcspk.c.md) | 2 | 15 | 13.3% |
+| [`headers/percpu_rq.h`](modules/headers.percpu_rq.h.md) | 2 | 15 | 13.3% |
 | [`kernel/cred.c`](modules/kernel.cred.c.md) | 2 | 15 | 13.3% |
 | [`progs/doomgeneric/i_minios_sound.c`](modules/progs.doomgeneric.i_minios_sound.c.md) | 2 | 15 | 13.3% |
 | [`progs/doomgeneric/p_saveg.h`](modules/progs.doomgeneric.p_saveg.h.md) | 2 | 15 | 13.3% |
-| [`headers/seccomp_bpf.h`](modules/headers.seccomp_bpf.h.md) | 8 | 58 | 13.8% |
+| [`arch/arm64/clone.c`](modules/arch.arm64.clone.c.md) | 6 | 44 | 13.6% |
+| [`headers/seccomp_bpf.h`](modules/headers.seccomp_bpf.h.md) | 8 | 59 | 13.6% |
 | [`kernel/loader.c`](modules/kernel.loader.c.md) | 7 | 50 | 14.0% |
 | [`headers/pcm_ring.h`](modules/headers.pcm_ring.h.md) | 1 | 7 | 14.3% |
 | [`kernel/editor.c`](modules/kernel.editor.c.md) | 1 | 7 | 14.3% |
@@ -190,62 +210,67 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/src/lxtls.c`](modules/progs.src.lxtls.c.md) | 1 | 7 | 14.3% |
 | [`tools.minifs_saves`](modules/tools.minifs_saves.py.md) | 3 | 21 | 14.3% |
 | [`tools.minios_cli`](modules/tools.minios_cli.py.md) | 1 | 7 | 14.3% |
-| [`net/net.c`](modules/net.net.c.md) | 17 | 118 | 14.4% |
-| [`headers/arch/x86/boot/bootdefs.h`](modules/headers.arch.x86.boot.bootdefs.h.md) | 25 | 167 | 15.0% |
+| [`drivers/nvme.c`](modules/drivers.nvme.c.md) | 7 | 48 | 14.6% |
+| [`kernel/proc_sec.c`](modules/kernel.proc_sec.c.md) | 7 | 45 | 15.6% |
 | [`progs/doomgeneric/sha1.c`](modules/progs.doomgeneric.sha1.c.md) | 3 | 19 | 15.8% |
 | [`headers/syscalls_proc.h`](modules/headers.syscalls_proc.h.md) | 4 | 25 | 16.0% |
+| [`headers/arch/x86/boot/bootdefs.h`](modules/headers.arch.x86.boot.bootdefs.h.md) | 29 | 180 | 16.1% |
 | [`progs/doomgeneric/i_video.c`](modules/progs.doomgeneric.i_video.c.md) | 5 | 31 | 16.1% |
 | [`drivers/driver.c`](modules/drivers.driver.c.md) | 1 | 6 | 16.7% |
 | [`progs/doomgeneric/net_server.h`](modules/progs.doomgeneric.net_server.h.md) | 1 | 6 | 16.7% |
 | [`progs/src/spin.c`](modules/progs.src.spin.c.md) | 1 | 6 | 16.7% |
 | [`tools/lisp_scoped.sh`](modules/tools.lisp_scoped.sh.md) | 1 | 6 | 16.7% |
 | [`tools.minifs_fsck`](modules/tools.minifs_fsck.py.md) | 3 | 18 | 16.7% |
+| [`net/net.c`](modules/net.net.c.md) | 23 | 136 | 16.9% |
+| [`kernel/syscalls.c`](modules/kernel.syscalls.c.md) | 20 | 116 | 17.2% |
+| [`arch/arm64/devices.c`](modules/arch.arm64.devices.c.md) | 9 | 52 | 17.3% |
 | [`progs/doomgeneric/m_misc.c`](modules/progs.doomgeneric.m_misc.c.md) | 4 | 23 | 17.4% |
-| [`kernel/syscalls.c`](modules/kernel.syscalls.c.md) | 22 | 126 | 17.5% |
 | [`progs/doomgeneric/p_local.h`](modules/progs.doomgeneric.p_local.h.md) | 11 | 63 | 17.5% |
 | [`progs/doomgeneric/p_maputl.c`](modules/progs.doomgeneric.p_maputl.c.md) | 3 | 17 | 17.6% |
 | [`kernel/acpi_hw.c`](modules/kernel.acpi_hw.c.md) | 5 | 28 | 17.9% |
-| [`kernel/proc_sec.c`](modules/kernel.proc_sec.c.md) | 7 | 39 | 17.9% |
+| [`drivers/kbd.c`](modules/drivers.kbd.c.md) | 6 | 33 | 18.2% |
 | [`progs/doomgeneric/st_lib.c`](modules/progs.doomgeneric.st_lib.c.md) | 2 | 11 | 18.2% |
 | [`progs/pokemon/minios_stubs/SDL.h`](modules/progs.pokemon.minios_stubs.SDL.h.md) | 2 | 11 | 18.2% |
-| [`progs/wl/wl_mini.h`](modules/progs.wl.wl_mini.h.md) | 20 | 109 | 18.3% |
+| [`progs/wl/wl_mini.h`](modules/progs.wl.wl_mini.h.md) | 20 | 110 | 18.2% |
 | [`headers/sync.h`](modules/headers.sync.h.md) | 7 | 38 | 18.4% |
-| [`drivers/kbd.c`](modules/drivers.kbd.c.md) | 6 | 32 | 18.8% |
+| [`arch/x86/bochs_vbe.c`](modules/arch.x86.bochs_vbe.c.md) | 3 | 16 | 18.8% |
 | [`progs/doomgeneric/hu_stuff.h`](modules/progs.doomgeneric.hu_stuff.h.md) | 3 | 16 | 18.8% |
 | [`fs/ext4.c`](modules/fs.ext4.c.md) | 5 | 26 | 19.2% |
+| [`arch/arm64/start.S`](modules/arch.arm64.start.S.md) | 3 | 15 | 20.0% |
 | [`arch/x86/ap_entry.S`](modules/arch.x86.ap_entry.S.md) | 2 | 10 | 20.0% |
 | [`arch/x86/ctx_sw.S`](modules/arch.x86.ctx_sw.S.md) | 2 | 10 | 20.0% |
 | [`drivers/virtio_net.c`](modules/drivers.virtio_net.c.md) | 7 | 35 | 20.0% |
 | [`headers/abi.h`](modules/headers.abi.h.md) | 2 | 10 | 20.0% |
 | [`headers/sanitize.h`](modules/headers.sanitize.h.md) | 1 | 5 | 20.0% |
-| [`kernel/mm/swap.c`](modules/kernel.mm.swap.c.md) | 2 | 10 | 20.0% |
 | [`kernel/printf.c`](modules/kernel.printf.c.md) | 1 | 5 | 20.0% |
 | [`progs/doomgeneric/doomtype.h`](modules/progs.doomgeneric.doomtype.h.md) | 3 | 15 | 20.0% |
 | [`progs/doomgeneric/i_main.c`](modules/progs.doomgeneric.i_main.c.md) | 1 | 5 | 20.0% |
 | [`progs/doomgeneric/memio.h`](modules/progs.doomgeneric.memio.h.md) | 2 | 10 | 20.0% |
 | [`progs/src/fptest.c`](modules/progs.src.fptest.c.md) | 1 | 5 | 20.0% |
-| [`progs/src/freedom.c`](modules/progs.src.freedom.c.md) | 6 | 30 | 20.0% |
 | [`progs/src/mthreads.h`](modules/progs.src.mthreads.h.md) | 4 | 20 | 20.0% |
 | [`progs/tls_u/tls_u_main.c`](modules/progs.tls_u.tls_u_main.c.md) | 1 | 5 | 20.0% |
 | [`tools/wl_scoped.sh`](modules/tools.wl_scoped.sh.md) | 1 | 5 | 20.0% |
-| [`headers/kernel.h`](modules/headers.kernel.h.md) | 79 | 393 | 20.1% |
+| [`headers/kernel.h`](modules/headers.kernel.h.md) | 82 | 403 | 20.3% |
 | [`progs/doomgeneric/v_video.c`](modules/progs.doomgeneric.v_video.c.md) | 6 | 29 | 20.7% |
-| [`tools.mkfs.minifs`](modules/tools.mkfs.minifs.py.md) | 5 | 24 | 20.8% |
-| [`kernel/string.c`](modules/kernel.string.c.md) | 4 | 19 | 21.1% |
-| [`fs/minifs.c`](modules/fs.minifs.c.md) | 11 | 52 | 21.2% |
+| [`arch/arm64/process.c`](modules/arch.arm64.process.c.md) | 7 | 33 | 21.2% |
 | [`headers/futex.h`](modules/headers.futex.h.md) | 6 | 28 | 21.4% |
 | [`headers/sign.h`](modules/headers.sign.h.md) | 3 | 14 | 21.4% |
-| [`progs/minios_abi.h`](modules/progs.minios_abi.h.md) | 34 | 158 | 21.5% |
 | [`drivers/rtc.c`](modules/drivers.rtc.c.md) | 5 | 23 | 21.7% |
-| [`headers/net.h`](modules/headers.net.h.md) | 22 | 101 | 21.8% |
 | [`headers/vma.h`](modules/headers.vma.h.md) | 4 | 18 | 22.2% |
 | [`kernel/scrollback.c`](modules/kernel.scrollback.c.md) | 2 | 9 | 22.2% |
 | [`progs/doomgeneric/sha1.h`](modules/progs.doomgeneric.sha1.h.md) | 2 | 9 | 22.2% |
 | [`progs/doomgeneric/tables.h`](modules/progs.doomgeneric.tables.h.md) | 4 | 18 | 22.2% |
+| [`fs/minifs.c`](modules/fs.minifs.c.md) | 12 | 53 | 22.6% |
+| [`progs/minios_abi.h`](modules/progs.minios_abi.h.md) | 39 | 171 | 22.8% |
+| [`headers/net.h`](modules/headers.net.h.md) | 26 | 113 | 23.0% |
 | [`kernel/syscalls_proc.c`](modules/kernel.syscalls_proc.c.md) | 7 | 30 | 23.3% |
+| [`progs/src/freedom.c`](modules/progs.src.freedom.c.md) | 7 | 30 | 23.3% |
+| [`drivers/virtio_mmio.c`](modules/drivers.virtio_mmio.c.md) | 9 | 38 | 23.7% |
+| [`kernel/syscalls_desktop.c`](modules/kernel.syscalls_desktop.c.md) | 6 | 25 | 24.0% |
+| [`tools.mkfs.minifs`](modules/tools.mkfs.minifs.py.md) | 6 | 25 | 24.0% |
 | [`headers/ldso.h`](modules/headers.ldso.h.md) | 11 | 45 | 24.4% |
 | [`headers/drivers/kbd.h`](modules/headers.drivers.kbd.h.md) | 6 | 24 | 25.0% |
-| [`kernel/redirect.c`](modules/kernel.redirect.c.md) | 1 | 4 | 25.0% |
+| [`kernel/select.c`](modules/kernel.select.c.md) | 2 | 8 | 25.0% |
 | [`progs/doomgeneric/d_main.h`](modules/progs.doomgeneric.d_main.h.md) | 2 | 8 | 25.0% |
 | [`progs/doomgeneric/d_mode.h`](modules/progs.doomgeneric.d_mode.h.md) | 1 | 4 | 25.0% |
 | [`progs/doomgeneric/f_wipe.h`](modules/progs.doomgeneric.f_wipe.h.md) | 1 | 4 | 25.0% |
@@ -257,40 +282,54 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/doomgeneric/w_file.h`](modules/progs.doomgeneric.w_file.h.md) | 2 | 8 | 25.0% |
 | [`progs/src/execho.c`](modules/progs.src.execho.c.md) | 1 | 4 | 25.0% |
 | [`progs/src/lxhello.c`](modules/progs.src.lxhello.c.md) | 1 | 4 | 25.0% |
+| [`progs/src/lxpair.c`](modules/progs.src.lxpair.c.md) | 1 | 4 | 25.0% |
+| [`progs/src/lxpty.c`](modules/progs.src.lxpty.c.md) | 1 | 4 | 25.0% |
 | [`progs/src/lxsel.c`](modules/progs.src.lxsel.c.md) | 2 | 8 | 25.0% |
 | [`progs.src.shell`](modules/progs.src.shell.py.md) | 1 | 4 | 25.0% |
 | [`progs/doomgeneric/st_stuff.c`](modules/progs.doomgeneric.st_stuff.c.md) | 34 | 135 | 25.2% |
 | [`progs/doomgeneric/wi_stuff.c`](modules/progs.doomgeneric.wi_stuff.c.md) | 17 | 66 | 25.8% |
 | [`progs/doomgeneric/am_map.c`](modules/progs.doomgeneric.am_map.c.md) | 23 | 88 | 26.1% |
-| [`headers/vga_fb.h`](modules/headers.vga_fb.h.md) | 37 | 140 | 26.4% |
 | [`headers/acpi.h`](modules/headers.acpi.h.md) | 9 | 34 | 26.5% |
+| [`headers/dhcp_msg.h`](modules/headers.dhcp_msg.h.md) | 8 | 30 | 26.7% |
 | [`headers/ext4.h`](modules/headers.ext4.h.md) | 4 | 15 | 26.7% |
 | [`progs/doomgeneric/st_lib.h`](modules/progs.doomgeneric.st_lib.h.md) | 4 | 15 | 26.7% |
 | [`headers/sched.h`](modules/headers.sched.h.md) | 46 | 169 | 27.2% |
-| [`kernel/shell.c`](modules/kernel.shell.c.md) | 11 | 40 | 27.5% |
+| [`kernel/string.c`](modules/kernel.string.c.md) | 6 | 22 | 27.3% |
+| [`drivers/ide.c`](modules/drivers.ide.c.md) | 10 | 36 | 27.8% |
 | [`progs/doomgeneric/i_system.c`](modules/progs.doomgeneric.i_system.c.md) | 5 | 18 | 27.8% |
 | [`drivers/virtio_blk.c`](modules/drivers.virtio_blk.c.md) | 7 | 25 | 28.0% |
-| [`kernel/console.c`](modules/kernel.console.c.md) | 7 | 25 | 28.0% |
+| [`arch/arm64/libc/stdlib.h`](modules/arch.arm64.libc.stdlib.h.md) | 2 | 7 | 28.6% |
 | [`headers/drivers/virtio_blk.h`](modules/headers.drivers.virtio_blk.h.md) | 2 | 7 | 28.6% |
 | [`progs/doomgeneric/g_game.h`](modules/progs.doomgeneric.g_game.h.md) | 6 | 21 | 28.6% |
 | [`progs/doomgeneric/p_plats.c`](modules/progs.doomgeneric.p_plats.c.md) | 2 | 7 | 28.6% |
 | [`progs/doomgeneric/p_pspr.c`](modules/progs.doomgeneric.p_pspr.c.md) | 10 | 35 | 28.6% |
+| [`progs/freedomui/freedomui_minios.c`](modules/progs.freedomui.freedomui_minios.c.md) | 10 | 35 | 28.6% |
 | [`progs/quake2generic/q2generic_minios.c`](modules/progs.quake2generic.q2generic_minios.c.md) | 6 | 21 | 28.6% |
 | [`progs/tls_u/tls_u_port.c`](modules/progs.tls_u.tls_u_port.c.md) | 4 | 14 | 28.6% |
+| [`headers/vga_fb.h`](modules/headers.vga_fb.h.md) | 51 | 177 | 28.8% |
+| [`kernel/shell.c`](modules/kernel.shell.c.md) | 13 | 44 | 29.5% |
 | [`headers/httpd.h`](modules/headers.httpd.h.md) | 3 | 10 | 30.0% |
 | [`progs/piano/piano.c`](modules/progs.piano.piano.c.md) | 9 | 30 | 30.0% |
 | [`progs/doomgeneric/s_sound.c`](modules/progs.doomgeneric.s_sound.c.md) | 7 | 23 | 30.4% |
 | [`progs/doomgeneric/doomgeneric_minios.c`](modules/progs.doomgeneric.doomgeneric_minios.c.md) | 4 | 13 | 30.8% |
+| [`progs/freedomui/platform_minios.c`](modules/progs.freedomui.platform_minios.c.md) | 13 | 42 | 31.0% |
+| [`drivers/fdt.c`](modules/drivers.fdt.c.md) | 6 | 19 | 31.6% |
+| [`arch/arm64/platform.c`](modules/arch.arm64.platform.c.md) | 19 | 60 | 31.7% |
 | [`drivers/xhci.c`](modules/drivers.xhci.c.md) | 49 | 152 | 32.2% |
 | [`progs/doomgeneric/p_enemy.c`](modules/progs.doomgeneric.p_enemy.c.md) | 22 | 68 | 32.4% |
-| [`progs/freedomui/platform_minios.c`](modules/progs.freedomui.platform_minios.c.md) | 12 | 37 | 32.4% |
+| [`arch/arm64/libc/errno.h`](modules/arch.arm64.libc.errno.h.md) | 1 | 3 | 33.3% |
+| [`arch/arm64/libc/string.h`](modules/arch.arm64.libc.string.h.md) | 2 | 6 | 33.3% |
+| [`arch/arm64/main.c`](modules/arch.arm64.main.c.md) | 1 | 3 | 33.3% |
+| [`arch/arm64/ramdisk.S`](modules/arch.arm64.ramdisk.S.md) | 1 | 3 | 33.3% |
 | [`bootloader.c`](modules/bootloader.c.md) | 1 | 3 | 33.3% |
 | [`fs/fat32.c`](modules/fs.fat32.c.md) | 6 | 18 | 33.3% |
-| [`fs/kfile.c`](modules/fs.kfile.c.md) | 9 | 27 | 33.3% |
+| [`headers/arch/x86/port_io.h`](modules/headers.arch.x86.port_io.h.md) | 3 | 9 | 33.3% |
+| [`headers/drivers/nvme.h`](modules/headers.drivers.nvme.h.md) | 3 | 9 | 33.3% |
 | [`headers/fat32.h`](modules/headers.fat32.h.md) | 5 | 15 | 33.3% |
 | [`headers/zip.h`](modules/headers.zip.h.md) | 1 | 3 | 33.3% |
 | [`kernel/cvm_host.c`](modules/kernel.cvm_host.c.md) | 1 | 3 | 33.3% |
 | [`kernel/perm.c`](modules/kernel.perm.c.md) | 1 | 3 | 33.3% |
+| [`kernel/redirect.c`](modules/kernel.redirect.c.md) | 2 | 6 | 33.3% |
 | [`kernel/vga_fx.c`](modules/kernel.vga_fx.c.md) | 3 | 9 | 33.3% |
 | [`progs/doomgeneric/d_ticcmd.h`](modules/progs.doomgeneric.d_ticcmd.h.md) | 1 | 3 | 33.3% |
 | [`progs/doomgeneric/i_endoom.c`](modules/progs.doomgeneric.i_endoom.c.md) | 1 | 3 | 33.3% |
@@ -303,6 +342,7 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/doomgeneric/r_segs.c`](modules/progs.doomgeneric.r_segs.c.md) | 2 | 6 | 33.3% |
 | [`progs/doomgeneric/r_segs.h`](modules/progs.doomgeneric.r_segs.h.md) | 1 | 3 | 33.3% |
 | [`progs/doomgeneric/w_file_stdc.c`](modules/progs.doomgeneric.w_file_stdc.c.md) | 1 | 3 | 33.3% |
+| [`progs/src/freedom_wl.c`](modules/progs.src.freedom_wl.c.md) | 9 | 27 | 33.3% |
 | [`progs/src/hello.c`](modules/progs.src.hello.c.md) | 1 | 3 | 33.3% |
 | [`progs/src/mmreuse.c`](modules/progs.src.mmreuse.c.md) | 1 | 3 | 33.3% |
 | [`tools.check_abi_numbers`](modules/tools.check_abi_numbers.py.md) | 2 | 6 | 33.3% |
@@ -311,19 +351,23 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`tools/make_usb.sh`](modules/tools.make_usb.sh.md) | 1 | 3 | 33.3% |
 | [`tools/mutate.sh`](modules/tools.mutate.sh.md) | 2 | 6 | 33.3% |
 | [`tools/wm_scoped.sh`](modules/tools.wm_scoped.sh.md) | 1 | 3 | 33.3% |
-| [`progs/src/freedom_wl.c`](modules/progs.src.freedom_wl.c.md) | 9 | 26 | 34.6% |
+| [`kernel/console.c`](modules/kernel.console.c.md) | 10 | 29 | 34.5% |
+| [`arch/arm64/user.c`](modules/arch.arm64.user.c.md) | 26 | 75 | 34.7% |
 | [`headers/sb16.h`](modules/headers.sb16.h.md) | 10 | 28 | 35.7% |
 | [`kernel/seccomp_bpf.c`](modules/kernel.seccomp_bpf.c.md) | 4 | 11 | 36.4% |
 | [`progs/doomgeneric/p_doors.c`](modules/progs.doomgeneric.p_doors.c.md) | 4 | 11 | 36.4% |
 | [`kernel/mm/cow.c`](modules/kernel.mm.cow.c.md) | 7 | 19 | 36.8% |
+| [`kernel/sched.c`](modules/kernel.sched.c.md) | 35 | 95 | 36.8% |
 | [`headers/select_map.h`](modules/headers.select_map.h.md) | 6 | 16 | 37.5% |
 | [`kernel/serial.c`](modules/kernel.serial.c.md) | 3 | 8 | 37.5% |
 | [`net/tls_x509.c`](modules/net.tls_x509.c.md) | 3 | 8 | 37.5% |
 | [`progs/doomgeneric/w_wad.c`](modules/progs.doomgeneric.w_wad.c.md) | 6 | 16 | 37.5% |
+| [`progs/minios_call.h`](modules/progs.minios_call.h.md) | 3 | 8 | 37.5% |
 | [`progs/nuklear/node_editor.c`](modules/progs.nuklear.node_editor.c.md) | 6 | 16 | 37.5% |
 | [`progs/wl/wlcomp.c`](modules/progs.wl.wlcomp.c.md) | 3 | 8 | 37.5% |
-| [`kernel/sched.c`](modules/kernel.sched.c.md) | 37 | 97 | 38.1% |
+| [`net/net_config.c`](modules/net.net_config.c.md) | 8 | 21 | 38.1% |
 | [`smp.c`](modules/smp.c.md) | 16 | 42 | 38.1% |
+| [`fs/kfile.c`](modules/fs.kfile.c.md) | 13 | 34 | 38.2% |
 | [`kernel.c`](modules/kernel.c.md) | 5 | 13 | 38.5% |
 | [`progs/doomgeneric/i_system.h`](modules/progs.doomgeneric.i_system.h.md) | 5 | 13 | 38.5% |
 | [`progs/nuklear/nuklear_theme.h`](modules/progs.nuklear.nuklear_theme.h.md) | 5 | 13 | 38.5% |
@@ -333,18 +377,21 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/doomgeneric/p_pspr.h`](modules/progs.doomgeneric.p_pspr.h.md) | 2 | 5 | 40.0% |
 | [`progs/doomgeneric/p_switch.c`](modules/progs.doomgeneric.p_switch.c.md) | 2 | 5 | 40.0% |
 | [`progs/doomgeneric/r_bsp.h`](modules/progs.doomgeneric.r_bsp.h.md) | 2 | 5 | 40.0% |
+| [`progs/freedomui/big_stack.c`](modules/progs.freedomui.big_stack.c.md) | 2 | 5 | 40.0% |
 | [`qga.c`](modules/qga.c.md) | 2 | 5 | 40.0% |
 | [`tools.qga_client`](modules/tools.qga_client.py.md) | 2 | 5 | 40.0% |
 | [`headers/tls.h`](modules/headers.tls.h.md) | 29 | 72 | 40.3% |
 | [`progs/micropython/variants/minios/mpconfigvariant.h`](modules/progs.micropython.variants.minios.mpconfigvariant.h.md) | 19 | 47 | 40.4% |
 | [`mcp.minios_mcp`](modules/mcp.minios_mcp.py.md) | 15 | 37 | 40.5% |
-| [`progs/freedomui/freedomui_minios.c`](modules/progs.freedomui.freedomui_minios.c.md) | 9 | 22 | 40.9% |
 | [`headers/wm_events.h`](modules/headers.wm_events.h.md) | 16 | 39 | 41.0% |
+| [`headers/drivers/virtio_mmio.h`](modules/headers.drivers.virtio_mmio.h.md) | 7 | 17 | 41.2% |
 | [`tools.gen_avatar`](modules/tools.gen_avatar.py.md) | 7 | 17 | 41.2% |
-| [`progs/nuklear/nuklear_minios.c`](modules/progs.nuklear.nuklear_minios.c.md) | 10 | 24 | 41.7% |
+| [`arch/arm64/net_mmio.c`](modules/arch.arm64.net_mmio.c.md) | 10 | 24 | 41.7% |
 | [`progs/quake2generic/snddma_minios.c`](modules/progs.quake2generic.snddma_minios.c.md) | 5 | 12 | 41.7% |
 | [`net/rtl8139.c`](modules/net.rtl8139.c.md) | 8 | 19 | 42.1% |
 | [`fs/zip.c`](modules/fs.zip.c.md) | 3 | 7 | 42.9% |
+| [`headers/arch/x86/boot/uefi_tramp.h`](modules/headers.arch.x86.boot.uefi_tramp.h.md) | 3 | 7 | 42.9% |
+| [`kernel/settings.c`](modules/kernel.settings.c.md) | 9 | 21 | 42.9% |
 | [`net/tls_crypto.c`](modules/net.tls_crypto.c.md) | 12 | 28 | 42.9% |
 | [`progs/doomgeneric/m_argv.c`](modules/progs.doomgeneric.m_argv.c.md) | 3 | 7 | 42.9% |
 | [`progs/doomgeneric/m_fixed.h`](modules/progs.doomgeneric.m_fixed.h.md) | 3 | 7 | 42.9% |
@@ -352,14 +399,18 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/doomgeneric/p_saveg.c`](modules/progs.doomgeneric.p_saveg.c.md) | 9 | 21 | 42.9% |
 | [`progs/src/audio.c`](modules/progs.src.audio.c.md) | 6 | 14 | 42.9% |
 | [`progs/doomgeneric/g_game.c`](modules/progs.doomgeneric.g_game.c.md) | 20 | 46 | 43.5% |
+| [`progs/nuklear/nuklear_minios.c`](modules/progs.nuklear.nuklear_minios.c.md) | 11 | 25 | 44.0% |
 | [`headers/drivers/modifiers.h`](modules/headers.drivers.modifiers.h.md) | 5 | 11 | 45.5% |
+| [`arch/arm64/user.h`](modules/arch.arm64.user.h.md) | 32 | 70 | 45.7% |
 | [`progs/wl/wl_mbox.h`](modules/progs.wl.wl_mbox.h.md) | 12 | 26 | 46.2% |
-| [`headers/drivers/pci.h`](modules/headers.drivers.pci.h.md) | 25 | 54 | 46.3% |
 | [`progs/doomgeneric/s_sound.h`](modules/progs.doomgeneric.s_sound.h.md) | 7 | 15 | 46.7% |
 | [`progs/doomgeneric/m_menu.c`](modules/progs.doomgeneric.m_menu.c.md) | 29 | 62 | 46.8% |
 | [`progs/doomgeneric/f_finale.c`](modules/progs.doomgeneric.f_finale.c.md) | 8 | 17 | 47.1% |
+| [`headers/drivers/pci.h`](modules/headers.drivers.pci.h.md) | 26 | 55 | 47.3% |
 | [`progs/doomgeneric/d_main.c`](modules/progs.doomgeneric.d_main.c.md) | 9 | 19 | 47.4% |
 | [`progs/doomgeneric/i_joystick.h`](modules/progs.doomgeneric.i_joystick.h.md) | 9 | 19 | 47.4% |
+| [`arch/arm64/task.c`](modules/arch.arm64.task.c.md) | 23 | 48 | 47.9% |
+| [`arch/arm64/libc/assert.h`](modules/arch.arm64.libc.assert.h.md) | 1 | 2 | 50.0% |
 | [`arch/x86/tlb_nmi.S`](modules/arch.x86.tlb_nmi.S.md) | 1 | 2 | 50.0% |
 | [`headers/avatar_data.h`](modules/headers.avatar_data.h.md) | 1 | 2 | 50.0% |
 | [`headers/desktop_icons.h`](modules/headers.desktop_icons.h.md) | 1 | 2 | 50.0% |
@@ -368,6 +419,7 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`headers/proc_sec.h`](modules/headers.proc_sec.h.md) | 6 | 12 | 50.0% |
 | [`headers/randmix.h`](modules/headers.randmix.h.md) | 1 | 2 | 50.0% |
 | [`kernel/minifetch.c`](modules/kernel.minifetch.c.md) | 2 | 4 | 50.0% |
+| [`kernel/startmenu.c`](modules/kernel.startmenu.c.md) | 11 | 22 | 50.0% |
 | [`net/tls.c`](modules/net.tls.c.md) | 6 | 12 | 50.0% |
 | [`progs/doomgeneric/d_event.c`](modules/progs.doomgeneric.d_event.c.md) | 2 | 4 | 50.0% |
 | [`progs/doomgeneric/doomfeatures.h`](modules/progs.doomgeneric.doomfeatures.h.md) | 1 | 2 | 50.0% |
@@ -388,6 +440,7 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/doomgeneric/w_checksum.c`](modules/progs.doomgeneric.w_checksum.c.md) | 1 | 2 | 50.0% |
 | [`progs/doomgeneric/w_checksum.h`](modules/progs.doomgeneric.w_checksum.h.md) | 1 | 2 | 50.0% |
 | [`progs/doomgeneric/w_main.c`](modules/progs.doomgeneric.w_main.c.md) | 1 | 2 | 50.0% |
+| [`progs/freedomui/wasm_call_arm64.S`](modules/progs.freedomui.wasm_call_arm64.S.md) | 1 | 2 | 50.0% |
 | [`progs/src/cvmfmt.c`](modules/progs.src.cvmfmt.c.md) | 1 | 2 | 50.0% |
 | [`progs/src/lxproc.c`](modules/progs.src.lxproc.c.md) | 4 | 8 | 50.0% |
 | [`progs/src/mprot.c`](modules/progs.src.mprot.c.md) | 1 | 2 | 50.0% |
@@ -399,19 +452,27 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`tools.mkramdisk`](modules/tools.mkramdisk.py.md) | 2 | 4 | 50.0% |
 | [`tools.probe_compute_vga`](modules/tools.probe_compute_vga.py.md) | 1 | 2 | 50.0% |
 | [`tools.probe_minicraft`](modules/tools.probe_minicraft.py.md) | 1 | 2 | 50.0% |
-| [`kernel/vga_fb.c`](modules/kernel.vga_fb.c.md) | 64 | 123 | 52.0% |
+| [`headers/arch/arm64/regs.h`](modules/headers.arch.arm64.regs.h.md) | 12 | 23 | 52.2% |
+| [`headers/arch/x86/platform.h`](modules/headers.arch.x86.platform.h.md) | 11 | 21 | 52.4% |
 | [`progs/minios_png.h`](modules/progs.minios_png.h.md) | 11 | 21 | 52.4% |
 | [`progs/doomgeneric/z_zone.c`](modules/progs.doomgeneric.z_zone.c.md) | 10 | 19 | 52.6% |
+| [`kernel/vga_fb.c`](modules/kernel.vga_fb.c.md) | 79 | 150 | 52.7% |
 | [`headers/pipe.h`](modules/headers.pipe.h.md) | 9 | 17 | 52.9% |
-| [`progs/nuklear/nuklear_minios.h`](modules/progs.nuklear.nuklear_minios.h.md) | 15 | 28 | 53.6% |
-| [`headers/leakcheck.h`](modules/headers.leakcheck.h.md) | 13 | 24 | 54.2% |
+| [`headers/net/net_config.h`](modules/headers.net.net_config.h.md) | 8 | 15 | 53.3% |
 | [`progs/doomgeneric/p_map.c`](modules/progs.doomgeneric.p_map.c.md) | 12 | 22 | 54.5% |
+| [`progs/nuklear/nuklear_minios.h`](modules/progs.nuklear.nuklear_minios.h.md) | 17 | 31 | 54.8% |
+| [`headers/ui_font.h`](modules/headers.ui_font.h.md) | 11 | 20 | 55.0% |
+| [`headers/startmenu_model.h`](modules/headers.startmenu_model.h.md) | 13 | 23 | 56.5% |
+| [`kernel/pty.c`](modules/kernel.pty.c.md) | 13 | 23 | 56.5% |
 | [`drivers/usbblk.c`](modules/drivers.usbblk.c.md) | 19 | 33 | 57.6% |
 | [`progs/lisp/lisp.c`](modules/progs.lisp.lisp.c.md) | 11 | 19 | 57.9% |
 | [`headers/kernel/console_in.h`](modules/headers.kernel.console_in.h.md) | 7 | 12 | 58.3% |
+| [`headers/leakcheck.h`](modules/headers.leakcheck.h.md) | 14 | 24 | 58.3% |
 | [`progs/doomgeneric/r_bsp.c`](modules/progs.doomgeneric.r_bsp.c.md) | 7 | 12 | 58.3% |
+| [`headers/settings_model.h`](modules/headers.settings_model.h.md) | 13 | 22 | 59.1% |
 | [`progs/doomgeneric/hu_lib.c`](modules/progs.doomgeneric.hu_lib.c.md) | 13 | 22 | 59.1% |
-| [`drivers/block.c`](modules/drivers.block.c.md) | 9 | 15 | 60.0% |
+| [`arch/arm64/task.h`](modules/arch.arm64.task.h.md) | 9 | 15 | 60.0% |
+| [`headers/block.h`](modules/headers.block.h.md) | 9 | 15 | 60.0% |
 | [`headers/smp.h`](modules/headers.smp.h.md) | 3 | 5 | 60.0% |
 | [`kernel/mm/tlb.c`](modules/kernel.mm.tlb.c.md) | 3 | 5 | 60.0% |
 | [`progs/doomgeneric/d_event.h`](modules/progs.doomgeneric.d_event.h.md) | 3 | 5 | 60.0% |
@@ -420,17 +481,19 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/doomgeneric/r_draw.h`](modules/progs.doomgeneric.r_draw.h.md) | 9 | 15 | 60.0% |
 | [`progs/doomgeneric/r_main.c`](modules/progs.doomgeneric.r_main.c.md) | 12 | 20 | 60.0% |
 | [`progs/doomgeneric/r_plane.c`](modules/progs.doomgeneric.r_plane.c.md) | 6 | 10 | 60.0% |
+| [`tools/arm64_deps.sh`](modules/tools.arm64_deps.sh.md) | 3 | 5 | 60.0% |
 | [`tools.gen_desktop_pngs`](modules/tools.gen_desktop_pngs.py.md) | 3 | 5 | 60.0% |
 | [`headers/drivers/usbhid.h`](modules/headers.drivers.usbhid.h.md) | 20 | 33 | 60.6% |
 | [`kernel/mm/paging.c`](modules/kernel.mm.paging.c.md) | 16 | 26 | 61.5% |
 | [`progs/freedomui/ps2_keymap.h`](modules/progs.freedomui.ps2_keymap.h.md) | 8 | 13 | 61.5% |
+| [`headers/drivers/intel_nic.h`](modules/headers.drivers.intel_nic.h.md) | 5 | 8 | 62.5% |
 | [`kernel/ed25519.c`](modules/kernel.ed25519.c.md) | 5 | 8 | 62.5% |
+| [`kernel/ui_font.c`](modules/kernel.ui_font.c.md) | 5 | 8 | 62.5% |
 | [`kernel/signal.c`](modules/kernel.signal.c.md) | 12 | 19 | 63.2% |
 | [`progs/doomgeneric/hu_lib.h`](modules/progs.doomgeneric.hu_lib.h.md) | 16 | 25 | 64.0% |
-| [`headers/block.h`](modules/headers.block.h.md) | 9 | 14 | 64.3% |
+| [`drivers/block.c`](modules/drivers.block.c.md) | 11 | 17 | 64.7% |
 | [`progs/file/file_assoc.h`](modules/progs.file.file_assoc.h.md) | 11 | 17 | 64.7% |
 | [`headers/ktime.h`](modules/headers.ktime.h.md) | 2 | 3 | 66.7% |
-| [`headers/rtc.h`](modules/headers.rtc.h.md) | 4 | 6 | 66.7% |
 | [`headers/tlb.h`](modules/headers.tlb.h.md) | 4 | 6 | 66.7% |
 | [`progs/doomgeneric/d_items.h`](modules/progs.doomgeneric.d_items.h.md) | 2 | 3 | 66.7% |
 | [`progs/doomgeneric/d_loop.h`](modules/progs.doomgeneric.d_loop.h.md) | 6 | 9 | 66.7% |
@@ -449,15 +512,19 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`tools.mkcpyzip`](modules/tools.mkcpyzip.py.md) | 2 | 3 | 66.7% |
 | [`headers/spinlock.h`](modules/headers.spinlock.h.md) | 13 | 19 | 68.4% |
 | [`progs/doomgeneric/r_defs.h`](modules/progs.doomgeneric.r_defs.h.md) | 18 | 26 | 69.2% |
+| [`arch/arm64/absent.c`](modules/arch.arm64.absent.c.md) | 43 | 62 | 69.4% |
 | [`headers/desktop_shortcuts.h`](modules/headers.desktop_shortcuts.h.md) | 16 | 23 | 69.6% |
 | [`kernel/console_in.c`](modules/kernel.console_in.c.md) | 14 | 20 | 70.0% |
 | [`kernel/mm.c`](modules/kernel.mm.c.md) | 7 | 10 | 70.0% |
 | [`progs/doomgeneric/doomdef.h`](modules/progs.doomgeneric.doomdef.h.md) | 7 | 10 | 70.0% |
+| [`drivers/mouse.c`](modules/drivers.mouse.c.md) | 5 | 7 | 71.4% |
+| [`headers/rtc.h`](modules/headers.rtc.h.md) | 5 | 7 | 71.4% |
 | [`mcp.minios_addons`](modules/mcp.minios_addons.py.md) | 10 | 14 | 71.4% |
 | [`progs/doomgeneric/am_map.h`](modules/progs.doomgeneric.am_map.h.md) | 5 | 7 | 71.4% |
 | [`progs/doomgeneric/p_ceilng.c`](modules/progs.doomgeneric.p_ceilng.c.md) | 5 | 7 | 71.4% |
 | [`headers/qga.h`](modules/headers.qga.h.md) | 21 | 29 | 72.4% |
 | [`headers/drivers/xhci.h`](modules/headers.drivers.xhci.h.md) | 37 | 51 | 72.5% |
+| [`headers/settings.h`](modules/headers.settings.h.md) | 11 | 15 | 73.3% |
 | [`kernel/ldso_parse.c`](modules/kernel.ldso_parse.c.md) | 11 | 15 | 73.3% |
 | [`kernel/rcu.c`](modules/kernel.rcu.c.md) | 9 | 12 | 75.0% |
 | [`progs/doomgeneric/dstrings.h`](modules/progs.doomgeneric.dstrings.h.md) | 3 | 4 | 75.0% |
@@ -469,23 +536,27 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/wl/wl_pixbuf.h`](modules/progs.wl.wl_pixbuf.h.md) | 13 | 17 | 76.5% |
 | [`headers/drivers/usbblk.h`](modules/headers.drivers.usbblk.h.md) | 10 | 13 | 76.9% |
 | [`headers/ide.h`](modules/headers.ide.h.md) | 27 | 35 | 77.1% |
-| [`drivers/ide.c`](modules/drivers.ide.c.md) | 7 | 9 | 77.8% |
 | [`headers/shell.h`](modules/headers.shell.h.md) | 7 | 9 | 77.8% |
 | [`progs/doomgeneric/p_user.c`](modules/progs.doomgeneric.p_user.c.md) | 7 | 9 | 77.8% |
-| [`drivers/mouse.c`](modules/drivers.mouse.c.md) | 4 | 5 | 80.0% |
+| [`arch/arm64/arm64.h`](modules/arch.arm64.arm64.h.md) | 12 | 15 | 80.0% |
 | [`headers/panic.h`](modules/headers.panic.h.md) | 4 | 5 | 80.0% |
 | [`headers/spawn.h`](modules/headers.spawn.h.md) | 8 | 10 | 80.0% |
 | [`kernel/clip.c`](modules/kernel.clip.c.md) | 4 | 5 | 80.0% |
+| [`kernel/kfd_io.c`](modules/kernel.kfd_io.c.md) | 4 | 5 | 80.0% |
 | [`progs/doomgeneric/d_think.h`](modules/progs.doomgeneric.d_think.h.md) | 4 | 5 | 80.0% |
 | [`progs/doomgeneric/m_random.h`](modules/progs.doomgeneric.m_random.h.md) | 4 | 5 | 80.0% |
 | [`progs/doomgeneric/r_sky.h`](modules/progs.doomgeneric.r_sky.h.md) | 4 | 5 | 80.0% |
 | [`progs/wl/wl_client.h`](modules/progs.wl.wl_client.h.md) | 4 | 5 | 80.0% |
 | [`tools.check_cohesion`](modules/tools.check_cohesion.py.md) | 4 | 5 | 80.0% |
 | [`tools.check_spin_discipline`](modules/tools.check_spin_discipline.py.md) | 4 | 5 | 80.0% |
+| [`progs/utf8.h`](modules/progs.utf8.h.md) | 9 | 11 | 81.8% |
+| [`headers/fdt.h`](modules/headers.fdt.h.md) | 5 | 6 | 83.3% |
 | [`headers/fsimg.h`](modules/headers.fsimg.h.md) | 5 | 6 | 83.3% |
 | [`progs/doomgeneric/m_menu.h`](modules/progs.doomgeneric.m_menu.h.md) | 5 | 6 | 83.3% |
 | [`progs/doomgeneric/wi_stuff.h`](modules/progs.doomgeneric.wi_stuff.h.md) | 5 | 6 | 83.3% |
 | [`tools.check_surprising`](modules/tools.check_surprising.py.md) | 5 | 6 | 83.3% |
+| [`tools.mk_ui_font`](modules/tools.mk_ui_font.py.md) | 5 | 6 | 83.3% |
+| [`headers/pty.h`](modules/headers.pty.h.md) | 17 | 20 | 85.0% |
 | [`kernel/futex.c`](modules/kernel.futex.c.md) | 6 | 7 | 85.7% |
 | [`progs/doomgeneric/i_timer.c`](modules/progs.doomgeneric.i_timer.c.md) | 6 | 7 | 85.7% |
 | [`fs/pcache.c`](modules/fs.pcache.c.md) | 14 | 16 | 87.5% |
@@ -493,31 +564,48 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/doomgeneric/p_setup.c`](modules/progs.doomgeneric.p_setup.c.md) | 14 | 16 | 87.5% |
 | [`progs/src/pip.c`](modules/progs.src.pip.c.md) | 7 | 8 | 87.5% |
 | [`headers/drivers/virtio_net.h`](modules/headers.drivers.virtio_net.h.md) | 8 | 9 | 88.9% |
+| [`headers/kernel/vga_cursor.h`](modules/headers.kernel.vga_cursor.h.md) | 8 | 9 | 88.9% |
 | [`headers/wm_notify.h`](modules/headers.wm_notify.h.md) | 8 | 9 | 88.9% |
 | [`kernel/spawn.c`](modules/kernel.spawn.c.md) | 8 | 9 | 88.9% |
-| [`kernel/vga_cursor.c`](modules/kernel.vga_cursor.c.md) | 8 | 9 | 88.9% |
+| [`kernel/vga_cursor.c`](modules/kernel.vga_cursor.c.md) | 9 | 10 | 90.0% |
+| [`headers/arch/arm64/platform.h`](modules/headers.arch.arm64.platform.h.md) | 11 | 12 | 91.7% |
 | [`progs/doomgeneric/doomdata.h`](modules/progs.doomgeneric.doomdata.h.md) | 11 | 12 | 91.7% |
 | [`headers/syscall_asm.h`](modules/headers.syscall_asm.h.md) | 12 | 13 | 92.3% |
+| [`headers/arch/x86/cpu_ops.h`](modules/headers.arch.x86.cpu_ops.h.md) | 14 | 15 | 93.3% |
 | [`headers/arena.h`](modules/headers.arena.h.md) | 14 | 15 | 93.3% |
 | [`headers/wm_chrome.h`](modules/headers.wm_chrome.h.md) | 14 | 15 | 93.3% |
-| [`headers/wm_gfxview.h`](modules/headers.wm_gfxview.h.md) | 14 | 15 | 93.3% |
+| [`headers/wm_gfxview.h`](modules/headers.wm_gfxview.h.md) | 15 | 16 | 93.8% |
 | [`headers/pcache.h`](modules/headers.pcache.h.md) | 16 | 17 | 94.1% |
 | [`tools.update_sources`](modules/tools.update_sources.py.md) | 32 | 34 | 94.1% |
 | [`headers/vga_fx.h`](modules/headers.vga_fx.h.md) | 24 | 25 | 96.0% |
+| [`arch/arm64/libc/stdio.h`](modules/arch.arm64.libc.stdio.h.md) | 2 | 2 | 100.0% |
+| [`arch/arm64/libc/strings.h`](modules/arch.arm64.libc.strings.h.md) | 1 | 1 | 100.0% |
+| [`arch/arm64/libc/sys/types.h`](modules/arch.arm64.libc.sys.types.h.md) | 1 | 1 | 100.0% |
+| [`arch/arm64/libc/time.h`](modules/arch.arm64.libc.time.h.md) | 2 | 2 | 100.0% |
 | [`drivers/usbhid.c`](modules/drivers.usbhid.c.md) | 16 | 16 | 100.0% |
 | [`fs/fsimg.c`](modules/fs.fsimg.c.md) | 5 | 5 | 100.0% |
 | [`headers/ap_stub.h`](modules/headers.ap_stub.h.md) | 1 | 1 | 100.0% |
-| [`headers/arch/x86/cpu_setup.h`](modules/headers.arch.x86.cpu_setup.h.md) | 2 | 2 | 100.0% |
-| [`headers/arch/x86/hal_io.h`](modules/headers.arch.x86.hal_io.h.md) | 64 | 64 | 100.0% |
+| [`headers/arch/arm64/cpu_ops.h`](modules/headers.arch.arm64.cpu_ops.h.md) | 13 | 13 | 100.0% |
+| [`headers/arch/arm64/hal_io.h`](modules/headers.arch.arm64.hal_io.h.md) | 6 | 6 | 100.0% |
+| [`headers/arch/cpu_ops.h`](modules/headers.arch.cpu_ops.h.md) | 1 | 1 | 100.0% |
+| [`headers/arch/hal_io.h`](modules/headers.arch.hal_io.h.md) | 1 | 1 | 100.0% |
+| [`headers/arch/mmio.h`](modules/headers.arch.mmio.h.md) | 9 | 9 | 100.0% |
+| [`headers/arch/platform.h`](modules/headers.arch.platform.h.md) | 1 | 1 | 100.0% |
+| [`headers/arch/port_io.h`](modules/headers.arch.port_io.h.md) | 1 | 1 | 100.0% |
+| [`headers/arch/x86/cpu_setup.h`](modules/headers.arch.x86.cpu_setup.h.md) | 3 | 3 | 100.0% |
+| [`headers/arch/x86/hal_io.h`](modules/headers.arch.x86.hal_io.h.md) | 25 | 25 | 100.0% |
+| [`headers/arch/x86/mmu_ops.h`](modules/headers.arch.x86.mmu_ops.h.md) | 6 | 6 | 100.0% |
 | [`headers/drivers/ahci.h`](modules/headers.drivers.ahci.h.md) | 11 | 11 | 100.0% |
+| [`headers/drivers/bochs_vbe.h`](modules/headers.drivers.bochs_vbe.h.md) | 3 | 3 | 100.0% |
 | [`headers/drivers/mouse.h`](modules/headers.drivers.mouse.h.md) | 4 | 4 | 100.0% |
-| [`headers/kernel/vga_cursor.h`](modules/headers.kernel.vga_cursor.h.md) | 8 | 8 | 100.0% |
+| [`headers/drivers/ps2_regs.h`](modules/headers.drivers.ps2_regs.h.md) | 34 | 34 | 100.0% |
+| [`headers/startmenu.h`](modules/headers.startmenu.h.md) | 12 | 12 | 100.0% |
 | [`headers/tick.h`](modules/headers.tick.h.md) | 16 | 16 | 100.0% |
 | [`headers/tls_roots.h`](modules/headers.tls_roots.h.md) | 1 | 1 | 100.0% |
 | [`headers/wm_blur.h`](modules/headers.wm_blur.h.md) | 12 | 12 | 100.0% |
 | [`headers/wm_dock.h`](modules/headers.wm_dock.h.md) | 13 | 13 | 100.0% |
 | [`headers/wm_focus.h`](modules/headers.wm_focus.h.md) | 5 | 5 | 100.0% |
-| [`headers/wm_geom.h`](modules/headers.wm_geom.h.md) | 11 | 11 | 100.0% |
+| [`headers/wm_geom.h`](modules/headers.wm_geom.h.md) | 15 | 15 | 100.0% |
 | [`headers/wm_jelly.h`](modules/headers.wm_jelly.h.md) | 14 | 14 | 100.0% |
 | [`headers/wm_layout.h`](modules/headers.wm_layout.h.md) | 16 | 16 | 100.0% |
 | [`headers/wm_render.h`](modules/headers.wm_render.h.md) | 5 | 5 | 100.0% |
@@ -544,23 +632,30 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 | [`progs/doomgeneric/tables.c`](modules/progs.doomgeneric.tables.c.md) | 2 | 2 | 100.0% |
 | [`progs/doomgeneric/v_patch.h`](modules/progs.doomgeneric.v_patch.h.md) | 2 | 2 | 100.0% |
 | [`progs/doomgeneric/w_main.h`](modules/progs.doomgeneric.w_main.h.md) | 1 | 1 | 100.0% |
+| [`progs/font_ext.h`](modules/progs.font_ext.h.md) | 3 | 3 | 100.0% |
+| [`progs/freedomui/gpu_unavailable.c`](modules/progs.freedomui.gpu_unavailable.c.md) | 3 | 3 | 100.0% |
 | [`progs/freedomui/media_unavailable.c`](modules/progs.freedomui.media_unavailable.c.md) | 2 | 2 | 100.0% |
 | [`progs.micropython.variants.minios.lib`](modules/progs.micropython.variants.minios.lib.__init__.py.md) | 1 | 1 | 100.0% |
 | [`progs.micropython.variants.minios.lib.hello`](modules/progs.micropython.variants.minios.lib.hello.py.md) | 1 | 1 | 100.0% |
 | [`progs.micropython.variants.minios.lib.mip`](modules/progs.micropython.variants.minios.lib.mip.py.md) | 12 | 12 | 100.0% |
 | [`progs.micropython.variants.minios.manifest`](modules/progs.micropython.variants.minios.manifest.py.md) | 1 | 1 | 100.0% |
-| [`progs/nuklear/font8x8.c`](modules/progs.nuklear.font8x8.c.md) | 1 | 1 | 100.0% |
+| [`progs/nuklear/font8x8.c`](modules/progs.nuklear.font8x8.c.md) | 2 | 2 | 100.0% |
 | [`progs/pokemon/fetch.sh`](modules/progs.pokemon.fetch.sh.md) | 1 | 1 | 100.0% |
 | [`tools/boot_run.sh`](modules/tools.boot_run.sh.md) | 2 | 2 | 100.0% |
+| [`tools.check_arch_coupling`](modules/tools.check_arch_coupling.py.md) | 5 | 5 | 100.0% |
 | [`tools.check_fork_stubs`](modules/tools.check_fork_stubs.py.md) | 5 | 5 | 100.0% |
 | [`tools.check_mutant_anchors`](modules/tools.check_mutant_anchors.py.md) | 7 | 7 | 100.0% |
+| [`tools.check_no_telemetry`](modules/tools.check_no_telemetry.py.md) | 5 | 5 | 100.0% |
+| [`tools.check_one_boot`](modules/tools.check_one_boot.py.md) | 5 | 5 | 100.0% |
 | [`tools.check_provenance`](modules/tools.check_provenance.py.md) | 7 | 7 | 100.0% |
 | [`tools.check_syscall_sanitize`](modules/tools.check_syscall_sanitize.py.md) | 9 | 9 | 100.0% |
 | [`tools.clip_bridge`](modules/tools.clip_bridge.py.md) | 6 | 6 | 100.0% |
 | [`tools.doom_pwad`](modules/tools.doom_pwad.py.md) | 23 | 23 | 100.0% |
 | [`tools.extract_shell`](modules/tools.extract_shell.py.md) | 1 | 1 | 100.0% |
+| [`tools.filter_menu`](modules/tools.filter_menu.py.md) | 5 | 5 | 100.0% |
 | [`tools.gen_minifs`](modules/tools.gen_minifs.py.md) | 1 | 1 | 100.0% |
 | [`tools.kernel_feature_survey`](modules/tools.kernel_feature_survey.py.md) | 9 | 9 | 100.0% |
+| [`tools.mbr_table`](modules/tools.mbr_table.py.md) | 6 | 6 | 100.0% |
 | [`tools/mkroots.sh`](modules/tools.mkroots.sh.md) | 1 | 1 | 100.0% |
 | [`tools.mkvocab`](modules/tools.mkvocab.py.md) | 3 | 3 | 100.0% |
 | [`tools.sign_elf`](modules/tools.sign_elf.py.md) | 24 | 24 | 100.0% |
@@ -570,8 +665,419 @@ Overall: **29.1%** (2990 of 10288 public modules, types, and callables). Data me
 
 DOC001 undocumented public item, DOC002 parameter not documented, DOC003 documented parameter missing from the signature (stale doc), DOC004 return value not documented, DOC005 raised exception not documented.
 
-DOC001: 7287, DOC005: 1
+DOC001: 8389, DOC005: 1
 
+- DOC001 `arch/arm64/absent.c:28` function ide_write_sectors is not documented
+- DOC001 `arch/arm64/absent.c:50` function nvme_init is not documented
+- DOC001 `arch/arm64/absent.c:51` function nvme_present is not documented
+- DOC001 `arch/arm64/absent.c:52` function nvme_version is not documented
+- DOC001 `arch/arm64/absent.c:53` function nvme_note is not documented
+- DOC001 `arch/arm64/absent.c:54` function nvme_sectors is not documented
+- DOC001 `arch/arm64/absent.c:91` function pcm2_active is not documented
+- DOC001 `arch/arm64/absent.c:92` function pcm2_counters is not documented
+- DOC001 `arch/arm64/absent.c:93` function sb16_present is not documented
+- DOC001 `arch/arm64/absent.c:94` function sb16_mode_active is not documented
+- DOC001 `arch/arm64/absent.c:95` function sb16_stream_count is not documented
+- DOC001 `arch/arm64/absent.c:96` function sb16_ring_free is not documented
+- DOC001 `arch/arm64/absent.c:97` function sb16_counters is not documented
+- DOC001 `arch/arm64/absent.c:100` function pcspk_get_volume is not documented
+- DOC001 `arch/arm64/absent.c:101` function pcspk_set_volume is not documented
+- DOC001 `arch/arm64/absent.c:105` function intel_nic_poll is not documented
+- DOC001 `arch/arm64/absent.c:106` function intel_nic_get_mac is not documented
+- DOC001 `arch/arm64/absent.c:107` function intel_nic_counters is not documented
+- DOC001 `arch/arm64/absent.c:113` function rtl_poll is not documented
+- DOC001 `arch/arm64/arm64.h:25` function arm64_mmu_on is not documented
+- DOC001 `arch/arm64/arm64.h:50` macro PSCI_SYSTEM_OFF is not documented
+- DOC001 `arch/arm64/arm64.h:51` macro PSCI_SYSTEM_RESET is not documented
+- DOC001 `arch/arm64/clone.c:15` macro E_NOENT is not documented
+- DOC001 `arch/arm64/clone.c:16` macro E_SRCH is not documented
+- DOC001 `arch/arm64/clone.c:17` macro E_NOEXEC is not documented
+- DOC001 `arch/arm64/clone.c:18` macro E_CHILD is not documented
+- DOC001 `arch/arm64/clone.c:19` macro E_AGAIN is not documented
+- DOC001 `arch/arm64/clone.c:20` macro E_NOMEM is not documented
+- DOC001 `arch/arm64/clone.c:21` macro E_INVAL is not documented
+- DOC001 `arch/arm64/clone.c:22` macro E_NOSYS is not documented
+- DOC001 `arch/arm64/clone.c:23` macro E_TIMEDOUT is not documented
+- DOC001 `arch/arm64/clone.c:25` macro CLONE_SIGNAL_MASK is not documented
+- DOC001 `arch/arm64/clone.c:26` macro CLONE_FS is not documented
+- DOC001 `arch/arm64/clone.c:27` macro CLONE_SIGHAND is not documented
+- DOC001 `arch/arm64/clone.c:28` macro CLONE_VFORK is not documented
+- DOC001 `arch/arm64/clone.c:29` macro CLONE_THREAD is not documented
+- DOC001 `arch/arm64/clone.c:30` macro CLONE_SYSVSEM is not documented
+- DOC001 `arch/arm64/clone.c:31` macro CLONE_SETTLS is not documented
+- DOC001 `arch/arm64/clone.c:32` macro CLONE_PARENT_SETTID is not documented
+- DOC001 `arch/arm64/clone.c:33` macro CLONE_CHILD_CLEARTID is not documented
+- DOC001 `arch/arm64/clone.c:34` macro CLONE_DETACHED is not documented
+- DOC001 `arch/arm64/clone.c:35` macro CLONE_CHILD_SETTID is not documented
+- DOC001 `arch/arm64/clone.c:36` macro CLONE_KNOWN is not documented
+- DOC001 `arch/arm64/clone.c:39` macro CLONE_THREAD_NEEDS is not documented
+- DOC001 `arch/arm64/clone.c:41` macro WNOHANG is not documented
+- DOC001 `arch/arm64/clone.c:42` macro WUNTRACED is not documented
+- DOC001 `arch/arm64/clone.c:43` macro SIG_CHLD is not documented
+- DOC001 `arch/arm64/clone.c:44` macro SIG_CONT is not documented
+- DOC001 `arch/arm64/clone.c:45` macro SIG_URG is not documented
+- DOC001 `arch/arm64/clone.c:46` macro SIG_WINCH is not documented
+- DOC001 `arch/arm64/clone.c:47` macro SIG_MAX is not documented
+- DOC001 `arch/arm64/clone.c:48` macro TICK_US is not documented
+- DOC001 `arch/arm64/clone.c:49` macro NO_DEADLINE is not documented
+- DOC001 `arch/arm64/clone.c:50` macro PROC_SELF_EXE is not documented
+- DOC001 `arch/arm64/clone.c:60` function arm64_thread_id is not documented
+- DOC001 `arch/arm64/clone.c:64` function arm64_parent_pid is not documented
+- DOC001 `arch/arm64/clone.c:70` function arm64_clear_tid is not documented
+- DOC001 `arch/arm64/clone.c:191` function arm64_exec is not documented
+- DOC001 `arch/arm64/clone.c:241` function arm64_wait4 is not documented
+- DOC001 `arch/arm64/clone.c:256` function arm64_kill is not documented
+- DOC001 `arch/arm64/devices.c:14` macro SECTOR is not documented
+- DOC001 `arch/arm64/devices.c:15` macro BLK_F_FLUSH is not documented
+- DOC001 `arch/arm64/devices.c:16` macro BLK_T_IN is not documented
+- DOC001 `arch/arm64/devices.c:17` macro BLK_T_OUT is not documented
+- DOC001 `arch/arm64/devices.c:18` macro BLK_T_FLUSH is not documented
+- DOC001 `arch/arm64/devices.c:19` macro BLK_QUEUE is not documented
+- DOC001 `arch/arm64/devices.c:20` macro BLK_TMO_MS is not documented
+- DOC001 `arch/arm64/devices.c:21` macro BLK_STATUS_NONE is not documented
+- DOC001 `arch/arm64/devices.c:37` function vblk_init is not documented
+- DOC001 `arch/arm64/devices.c:57` function vblk_present is not documented
+- DOC001 `arch/arm64/devices.c:61` function vblk_sectors is not documented
+- DOC001 `arch/arm64/devices.c:112` function vblk_read_sectors is not documented
+- DOC001 `arch/arm64/devices.c:117` function vblk_write_sectors is not documented
+- DOC001 `arch/arm64/devices.c:151` macro INPUT_MAX is not documented
+- DOC001 `arch/arm64/devices.c:152` macro INPUT_EVENTS is not documented
+- DOC001 `arch/arm64/devices.c:153` macro EV_KEY is not documented
+- DOC001 `arch/arm64/devices.c:154` macro EV_REL is not documented
+- DOC001 `arch/arm64/devices.c:155` macro EV_ABS is not documented
+- DOC001 `arch/arm64/devices.c:156` macro REL_WHEEL is not documented
+- DOC001 `arch/arm64/devices.c:157` macro BTN_LEFT is not documented
+- DOC001 `arch/arm64/devices.c:158` macro BTN_MIDDLE is not documented
+- DOC001 `arch/arm64/devices.c:159` macro KEY_PC_LAST is not documented
+- DOC001 `arch/arm64/devices.c:160` macro ABS_RANGE is not documented
+- DOC001 `arch/arm64/devices.c:161` macro SCAN_EXTENDED is not documented
+- DOC001 `arch/arm64/devices.c:162` macro SCAN_RELEASE is not documented
+- DOC001 `arch/arm64/devices.c:252` macro FWCFG_DMA is not documented
+- DOC001 `arch/arm64/devices.c:253` macro FWCFG_FILE_DIR is not documented
+- DOC001 `arch/arm64/devices.c:254` macro FWCFG_DMA_ERROR is not documented
+- DOC001 `arch/arm64/devices.c:255` macro FWCFG_DMA_READ is not documented
+- DOC001 `arch/arm64/devices.c:256` macro FWCFG_DMA_SELECT is not documented
+- DOC001 `arch/arm64/devices.c:257` macro FWCFG_DMA_WRITE is not documented
+- DOC001 `arch/arm64/devices.c:258` macro FWCFG_NAME_LEN is not documented
+- DOC001 `arch/arm64/devices.c:259` macro FWCFG_MAX_FILES is not documented
+- DOC001 `arch/arm64/devices.c:260` macro FWCFG_TMO_MS is not documented
+- DOC001 `arch/arm64/devices.c:261` macro FOURCC_XR24 is not documented
+- DOC001 `arch/arm64/devices.c:262` macro FB_ALIGN is not documented
+- DOC001 `arch/arm64/devices.c:263` macro FB_BPP_BYTES is not documented
+- DOC001 `arch/arm64/devices.c:272` struct fwcfg_file_t is not documented
+- DOC001 `arch/arm64/devices.c:357` macro RNG_BYTES is not documented
+- DOC001 `arch/arm64/devices.c:358` macro RNG_TMO_MS is not documented
+- DOC001 `arch/arm64/devices.c:359` macro RNG_TRIES is not documented
+- DOC001 `arch/arm64/devices.c:360` macro ISAR0_RNDR_SHIFT is not documented
+- DOC001 `arch/arm64/devices.c:361` macro ISAR0_FIELD is not documented
+- DOC001 `arch/arm64/libc/assert.h:5` macro assert is not documented
+- DOC001 `arch/arm64/libc/errno.h:4` macro ENOMEM is not documented
+- DOC001 `arch/arm64/libc/errno.h:5` macro EINVAL is not documented
+- DOC001 `arch/arm64/libc/stdlib.h:6` function calloc is not documented
+- DOC001 `arch/arm64/libc/stdlib.h:7` function realloc is not documented
+- DOC001 `arch/arm64/libc/stdlib.h:8` function free is not documented
+- DOC001 `arch/arm64/libc/stdlib.h:9` function abort is not documented
+- DOC001 `arch/arm64/libc/stdlib.h:10` function abs is not documented
+- DOC001 `arch/arm64/libc/string.h:6` function memmove is not documented
+- DOC001 `arch/arm64/libc/string.h:7` function memset is not documented
+- DOC001 `arch/arm64/libc/string.h:8` function memcmp is not documented
+- DOC001 `arch/arm64/libc/string.h:9` function strlen is not documented
+- DOC001 `arch/arm64/linux_sys.c:23` macro E_NOENT is not documented
+- DOC001 `arch/arm64/linux_sys.c:24` macro E_BADF is not documented
+- DOC001 `arch/arm64/linux_sys.c:25` macro E_AGAIN is not documented
+- DOC001 `arch/arm64/linux_sys.c:26` macro E_NOMEM is not documented
+- DOC001 `arch/arm64/linux_sys.c:27` macro E_ACCES is not documented
+- DOC001 `arch/arm64/linux_sys.c:28` macro E_NOTDIR is not documented
+- DOC001 `arch/arm64/linux_sys.c:29` macro E_ISDIR is not documented
+- DOC001 `arch/arm64/linux_sys.c:30` macro E_INVAL is not documented
+- DOC001 `arch/arm64/linux_sys.c:31` macro E_MFILE is not documented
+- DOC001 `arch/arm64/linux_sys.c:32` macro E_NOTTY is not documented
+- DOC001 `arch/arm64/linux_sys.c:33` macro E_SPIPE is not documented
+- DOC001 `arch/arm64/linux_sys.c:34` macro E_ROFS is not documented
+- DOC001 `arch/arm64/linux_sys.c:35` macro E_RANGE is not documented
+- DOC001 `arch/arm64/linux_sys.c:36` macro E_NAMETOOLONG is not documented
+- DOC001 `arch/arm64/linux_sys.c:37` macro E_NOSYS is not documented
+- DOC001 `arch/arm64/linux_sys.c:38` macro E_NOTEMPTY is not documented
+- DOC001 `arch/arm64/linux_sys.c:40` macro AT_FDCWD is not documented
+- DOC001 `arch/arm64/linux_sys.c:41` macro AT_REMOVEDIR is not documented
+- DOC001 `arch/arm64/linux_sys.c:42` macro AT_EMPTY_PATH is not documented
+- DOC001 `arch/arm64/linux_sys.c:43` macro O_WRONLY is not documented
+- DOC001 `arch/arm64/linux_sys.c:44` macro O_RDWR is not documented
+- DOC001 `arch/arm64/linux_sys.c:45` macro O_CREAT is not documented
+- DOC001 `arch/arm64/linux_sys.c:46` macro O_APPEND is not documented
+- DOC001 `arch/arm64/linux_sys.c:50` macro SOCKETS is not documented
+- DOC001 `arch/arm64/linux_sys.c:51` macro POLL_MAX is not documented
+- DOC001 `arch/arm64/linux_sys.c:52` macro O_CLOEXEC is not documented
+- DOC001 `arch/arm64/linux_sys.c:53` macro O_NONBLOCK is not documented
+- DOC001 `arch/arm64/linux_sys.c:54` macro FD_CLOEXEC is not documented
+- DOC001 `arch/arm64/linux_sys.c:55` macro EFD_SEMAPHORE is not documented
+- DOC001 `arch/arm64/linux_sys.c:56` macro IOV_MAX is not documented
+- DOC001 `arch/arm64/linux_sys.c:57` macro DENTS_MAX is not documented
+- DOC001 `arch/arm64/linux_sys.c:58` macro STAT_BYTES is not documented
+- DOC001 `arch/arm64/linux_sys.c:59` macro STAT_BLOCK is not documented
+- DOC001 `arch/arm64/linux_sys.c:60` macro S_IFCHR_TTY is not documented
+- DOC001 `arch/arm64/linux_sys.c:61` macro S_IFIFO_PIPE is not documented
+- DOC001 `arch/arm64/linux_sys.c:62` macro S_IFREG_DEFAULT is not documented
+- DOC001 `arch/arm64/linux_sys.c:63` macro S_IFREG_EXEC is not documented
+- DOC001 `arch/arm64/linux_sys.c:64` macro S_IFDIR_DEFAULT is not documented
+- DOC001 `arch/arm64/linux_sys.c:65` macro UTS_FIELD is not documented
+- DOC001 `arch/arm64/linux_sys.c:66` macro TERMIOS_BYTES is not documented
+- DOC001 `arch/arm64/linux_sys.c:67` macro TCGETS is not documented
+- DOC001 `arch/arm64/linux_sys.c:68` macro TCSETS is not documented
+- DOC001 `arch/arm64/linux_sys.c:69` macro TCSETSF is not documented
+- DOC001 `arch/arm64/linux_sys.c:72` macro TCSETS2 is not documented
+- DOC001 `arch/arm64/linux_sys.c:73` macro TCSETSF2 is not documented
+- DOC001 `arch/arm64/linux_sys.c:74` macro TERMIOS2_BYTES is not documented
+- DOC001 `arch/arm64/linux_sys.c:75` macro TERMIOS2_SPEED_AT is not documented
+- DOC001 `arch/arm64/linux_sys.c:76` macro TERMINAL_SPEED is not documented
+- DOC001 `arch/arm64/linux_sys.c:77` macro TIOCGWINSZ is not documented
+- DOC001 `arch/arm64/linux_sys.c:78` macro F_DUPFD is not documented
+- DOC001 `arch/arm64/linux_sys.c:79` macro F_GETFD is not documented
+- DOC001 `arch/arm64/linux_sys.c:80` macro F_SETFD is not documented
+- DOC001 `arch/arm64/linux_sys.c:81` macro F_GETFL is not documented
+- DOC001 `arch/arm64/linux_sys.c:82` macro F_SETFL is not documented
+- DOC001 `arch/arm64/linux_sys.c:83` macro F_DUPFD_CLOEXEC is not documented
+- DOC001 `arch/arm64/linux_sys.c:84` macro MAP_FIXED is not documented
+- DOC001 `arch/arm64/linux_sys.c:85` macro MAP_ANONYMOUS is not documented
+- DOC001 `arch/arm64/linux_sys.c:86` macro CLOCK_REALTIME is not documented
+- DOC001 `arch/arm64/linux_sys.c:87` macro CLOCK_REALTIME_COARSE is not documented
+- DOC001 `arch/arm64/linux_sys.c:88` macro CLOCK_MAX is not documented
+- DOC001 `arch/arm64/linux_sys.c:89` macro NS_PER_US is not documented
+- DOC001 `arch/arm64/linux_sys.c:90` macro US_PER_S is not documented
+- DOC001 `arch/arm64/linux_sys.c:91` macro RLIMIT_DATA is not documented
+- DOC001 `arch/arm64/linux_sys.c:92` macro RLIMIT_STACK is not documented
+- DOC001 `arch/arm64/linux_sys.c:93` macro RLIMIT_CORE is not documented
+- DOC001 `arch/arm64/linux_sys.c:94` macro MADV_DONTNEED is not documented
+- DOC001 `arch/arm64/linux_sys.c:95` macro CLOSE_RANGE_CLOEXEC is not documented
+- DOC001 `arch/arm64/linux_sys.c:96` macro RLIMIT_NOFILE is not documented
+- DOC001 `arch/arm64/linux_sys.c:97` macro RLIMIT_STACK_BYTES is not documented
+- DOC001 `arch/arm64/linux_sys.c:98` macro POLL_IN is not documented
+- DOC001 `arch/arm64/linux_sys.c:99` macro POLL_OUT is not documented
+- DOC001 `arch/arm64/linux_sys.c:100` macro POLL_NVAL is not documented
+- DOC001 `arch/arm64/linux_sys.c:103` macro CLONE_CHILD_TID is not documented
+- DOC001 `arch/arm64/linux_sys.c:104` macro SPAWN_ARGS_MAX is not documented
+- DOC001 `arch/arm64/linux_sys.c:105` macro SPAWN_TEXT_MAX is not documented
+- DOC001 `arch/arm64/linux_sys.c:106` macro GAME_BUFFER_BYTES is not documented
+- DOC001 `arch/arm64/linux_sys.c:124` macro ufd is not documented
+- DOC001 `arch/arm64/linux_sys.c:203` function arm64_files_fork is not documented
+- DOC001 `arch/arm64/linux_sys.c:218` function arm64_files_share is not documented
+- DOC001 `arch/arm64/linux_sys.c:223` function arm64_files_drop is not documented
+- DOC001 `arch/arm64/linux_sys.c:278` function arm64_syscall_finish is not documented
+- DOC001 `arch/arm64/main.c:21` macro DISPLAY_W is not documented
+- DOC001 `arch/arm64/main.c:39` function arm64_main is not documented
+- DOC001 `arch/arm64/net_mmio.c:11` macro NET_F_MAC is not documented
+- DOC001 `arch/arm64/net_mmio.c:12` macro NET_F_STATUS is not documented
+- DOC001 `arch/arm64/net_mmio.c:13` macro NET_LINK_UP is not documented
+- DOC001 `arch/arm64/net_mmio.c:14` macro NET_RX_BUFS is not documented
+- DOC001 `arch/arm64/net_mmio.c:15` macro NET_TX_BUFS is not documented
+- DOC001 `arch/arm64/net_mmio.c:16` macro NET_BUF_BYTES is not documented
+- DOC001 `arch/arm64/net_mmio.c:17` macro NET_FRAME_MIN is not documented
+- DOC001 `arch/arm64/net_mmio.c:18` macro NET_FRAME_MAX is not documented
+- DOC001 `arch/arm64/net_mmio.c:19` macro NET_TX_TMO_MS is not documented
+- DOC001 `arch/arm64/net_mmio.c:20` macro NET_QUEUE_RX is not documented
+- DOC001 `arch/arm64/net_mmio.c:21` macro NET_QUEUE_TX is not documented
+- DOC001 `arch/arm64/net_mmio.c:22` macro VERSION_LEGACY is not documented
+- DOC001 `arch/arm64/net_mmio.c:25` macro NET_HDR_MODERN is not documented
+- DOC001 `arch/arm64/net_mmio.c:72` function vnet_send is not documented
+- DOC001 `arch/arm64/platform.c:12` macro GB is not documented
+- DOC001 `arch/arm64/platform.c:13` macro MB2 is not documented
+- DOC001 `arch/arm64/platform.c:14` macro TABLE_ENTRIES is not documented
+- DOC001 `arch/arm64/platform.c:18` macro PTE_BLOCK is not documented
+- DOC001 `arch/arm64/platform.c:19` macro PTE_TABLE is not documented
+- DOC001 `arch/arm64/platform.c:20` macro PTE_ATTR is not documented
+- DOC001 `arch/arm64/platform.c:21` macro PTE_RO is not documented
+- DOC001 `arch/arm64/platform.c:22` macro PTE_INNER_SHARED is not documented
+- DOC001 `arch/arm64/platform.c:23` macro PTE_ACCESSED is not documented
+- DOC001 `arch/arm64/platform.c:24` macro PTE_NOEXEC is not documented
+- DOC001 `arch/arm64/platform.c:25` macro PTE_NORMAL is not documented
+- DOC001 `arch/arm64/platform.c:26` macro PTE_DEVICE is not documented
+- DOC001 `arch/arm64/platform.c:28` macro UART_DR is not documented
+- DOC001 `arch/arm64/platform.c:29` macro UART_FR is not documented
+- DOC001 `arch/arm64/platform.c:30` macro UART_FR_RXFE is not documented
+- DOC001 `arch/arm64/platform.c:31` macro UART_FR_TXFF is not documented
+- DOC001 `arch/arm64/platform.c:35` macro GICD_CTLR is not documented
+- DOC001 `arch/arm64/platform.c:36` macro GICD_ISENABLER is not documented
+- DOC001 `arch/arm64/platform.c:37` macro GICD_IPRIORITYR is not documented
+- DOC001 `arch/arm64/platform.c:38` macro GICC_CTLR is not documented
+- DOC001 `arch/arm64/platform.c:39` macro GICC_PMR is not documented
+- DOC001 `arch/arm64/platform.c:40` macro GICC_IAR is not documented
+- DOC001 `arch/arm64/platform.c:41` macro GICC_EOIR is not documented
+- DOC001 `arch/arm64/platform.c:42` macro GICD_V3_ENABLE_G1NS is not documented
+- DOC001 `arch/arm64/platform.c:43` macro GICR_WAKER is not documented
+- DOC001 `arch/arm64/platform.c:44` macro GICR_WAKER_SLEEP is not documented
+- DOC001 `arch/arm64/platform.c:45` macro GICR_WAKER_ASLEEP is not documented
+- DOC001 `arch/arm64/platform.c:48` macro GICR_IGROUPR0 is not documented
+- DOC001 `arch/arm64/platform.c:49` macro GICR_ISENABLER0 is not documented
+- DOC001 `arch/arm64/platform.c:50` macro GICR_IPRIORITYR is not documented
+- DOC001 `arch/arm64/platform.c:51` macro GIC_WAKE_TMO_MS is not documented
+- DOC001 `arch/arm64/platform.c:52` macro GIC_SPURIOUS is not documented
+- DOC001 `arch/arm64/platform.c:53` macro GIC_PRIORITY is not documented
+- DOC001 `arch/arm64/platform.c:57` macro TICK_HZ is not documented
+- DOC001 `arch/arm64/platform.c:132` function serial_putc is not documented
+- DOC001 `arch/arm64/platform.c:139` function serial_puts is not documented
+- DOC001 `arch/arm64/platform.c:147` function serial_getc is not documented
+- DOC001 `arch/arm64/platform.c:261` function ktime_us is not documented
+- DOC001 `arch/arm64/platform.c:297` function wall_us_now is not documented
+- DOC001 `arch/arm64/platform.c:303` function platform_poweroff is not documented
+- DOC001 `arch/arm64/platform.c:308` function platform_reboot is not documented
+- DOC001 `arch/arm64/process.c:13` macro EPERM_NOPROC is not documented
+- DOC001 `arch/arm64/process.c:14` macro ESRCH_NOPROC is not documented
+- DOC001 `arch/arm64/process.c:20` function vga_gfx_ran_set is not documented
+- DOC001 `arch/arm64/process.c:42` function elf_load is not documented
+- DOC001 `arch/arm64/process.c:54` function k_run_rel is not documented
+- DOC001 `arch/arm64/process.c:59` function signal_pending_current is not documented
+- DOC001 `arch/arm64/process.c:63` function kexit is not documented
+- DOC001 `arch/arm64/process.c:73` function do_group_exit is not documented
+- DOC001 `arch/arm64/process.c:77` function seccomp_allow_one is not documented
+- DOC001 `arch/arm64/process.c:82` function seccomp_deny_one is not documented
+- DOC001 `arch/arm64/process.c:87` function kfd_override is not documented
+- DOC001 `arch/arm64/process.c:92` function kfd_put is not documented
+- DOC001 `arch/arm64/process.c:96` function syscall_trace_set is not documented
+- DOC001 `arch/arm64/process.c:97` function syscall_trace_verbose_set is not documented
+- DOC001 `arch/arm64/process.c:98` function syscall_trace_enabled is not documented
+- DOC001 `arch/arm64/process.c:99` function syscall_trace_verbose_enabled is not documented
+- DOC001 `arch/arm64/process.c:100` function syscall_trace_shown is not documented
+- DOC001 `arch/arm64/process.c:102` function tlb_shootdown_timeouts is not documented
+- DOC001 `arch/arm64/process.c:108` function sc_record_dump is not documented
+- DOC001 `arch/arm64/process.c:109` function schedtop_report is not documented
+- DOC001 `arch/arm64/process.c:110` function kstack_report is not documented
+- DOC001 `arch/arm64/process.c:111` function irqstat_report is not documented
+- DOC001 `arch/arm64/process.c:112` function gdb_regs_report is not documented
+- DOC001 `arch/arm64/process.c:113` function gdb_dump_report is not documented
+- DOC001 `arch/arm64/process.c:114` function bootlog_report is not documented
+- DOC001 `arch/arm64/process.c:115` function acpi_report is not documented
+- DOC001 `arch/arm64/ramdisk.S:7` function arm64_ramdisk is not documented
+- DOC001 `arch/arm64/ramdisk.S:9` function arm64_ramdisk_end is not documented
+- DOC001 `arch/arm64/start.S:12` function _start is not documented
+- DOC001 `arch/arm64/start.S:57` function at_el1 is not documented
+- DOC001 `arch/arm64/start.S:78` function park is not documented
+- DOC001 `arch/arm64/start.S:85` function arm64_mmu_on is not documented
+- DOC001 `arch/arm64/start.S:153` function irq_entry is not documented
+- DOC001 `arch/arm64/start.S:202` function user_sync_entry is not documented
+- DOC001 `arch/arm64/start.S:211` function user_irq_entry is not documented
+- DOC001 `arch/arm64/start.S:250` function arm64_user_resume is not documented
+- DOC001 `arch/arm64/start.S:276` function arm64_user_leave is not documented
+- DOC001 `arch/arm64/start.S:329` function arm64_user_ksp is not documented
+- DOC001 `arch/arm64/start.S:333` function fault_entry is not documented
+- DOC001 `arch/arm64/start.S:348` function arm64_vectors is not documented
+- DOC001 `arch/arm64/task.c:21` macro KSTACK_ALIGN is not documented
+- DOC001 `arch/arm64/task.c:25` macro EXIT_KILLED is not documented
+- DOC001 `arch/arm64/task.c:26` macro E_PERM is not documented
+- DOC001 `arch/arm64/task.c:27` macro E_SRCH is not documented
+- DOC001 `arch/arm64/task.c:28` macro E_AGAIN is not documented
+- DOC001 `arch/arm64/task.c:29` macro E_NOMEM is not documented
+- DOC001 `arch/arm64/task.c:30` macro KEY_CTRL_C is not documented
+- DOC001 `arch/arm64/task.c:31` macro SHELL_NAME is not documented
+- DOC001 `arch/arm64/task.c:34` macro tasks is not documented
+- DOC001 `arch/arm64/task.c:37` function vga_mode_set is not documented
+- DOC001 `arch/arm64/task.c:38` function vga_mode_is_active is not documented
+- DOC001 `arch/arm64/task.c:49` function arm64_graphics_claim is not documented
+- DOC001 `arch/arm64/task.c:61` function arm64_graphics_release is not documented
+- DOC001 `arch/arm64/task.c:88` function proc_get is not documented
+- DOC001 `arch/arm64/task.c:114` function arm64_task_alone is not documented
+- DOC001 `arch/arm64/task.c:150` function schedule is not documented
+- DOC001 `arch/arm64/task.c:287` function arm64_program_end is not documented
+- DOC001 `arch/arm64/task.c:382` function arm64_slot_cancel is not documented
+- DOC001 `arch/arm64/task.c:388` function arm64_slot_start is not documented
+- DOC001 `arch/arm64/task.c:392` function proc_spawn_elf is not documented
+- DOC001 `arch/arm64/task.c:432` function shell_nchildren is not documented
+- DOC001 `arch/arm64/task.c:441` function shell_reap_nb is not documented
+- DOC001 `arch/arm64/task.c:449` function shell_reap_one is not documented
+- DOC001 `arch/arm64/task.c:464` function do_kill is not documented
+- DOC001 `arch/arm64/task.c:468` function do_setpgid is not documented
+- DOC001 `arch/arm64/task.h:12` macro KSTACK_BYTES is not documented
+- DOC001 `arch/arm64/task.h:15` macro KILL_CODE is not documented
+- DOC001 `arch/arm64/task.h:17` struct task_t is not documented
+- DOC001 `arch/arm64/task.h:56` function task_group is not documented
+- DOC001 `arch/arm64/task.h:66` function arm64_slot_cancel is not documented
+- DOC001 `arch/arm64/task.h:67` function arm64_slot_start is not documented
+- DOC001 `arch/arm64/user.c:20` macro TABLE_ENTRIES is not documented
+- DOC001 `arch/arm64/user.c:21` macro GB is not documented
+- DOC001 `arch/arm64/user.c:22` macro MB2 is not documented
+- DOC001 `arch/arm64/user.c:24` macro LOW_START is not documented
+- DOC001 `arch/arm64/user.c:25` macro LOW_END is not documented
+- DOC001 `arch/arm64/user.c:33` macro SURFACE_END is not documented
+- DOC001 `arch/arm64/user.c:34` macro HIGH_START is not documented
+- DOC001 `arch/arm64/user.c:35` macro HIGH_END is not documented
+- DOC001 `arch/arm64/user.c:36` macro STACK_BYTES is not documented
+- DOC001 `arch/arm64/user.c:37` macro STACK_TOP is not documented
+- DOC001 `arch/arm64/user.c:45` macro DESC_TABLE is not documented
+- DOC001 `arch/arm64/user.c:46` macro DESC_PAGE is not documented
+- DOC001 `arch/arm64/user.c:47` macro DESC_BLOCK is not documented
+- DOC001 `arch/arm64/user.c:48` macro DESC_ADDR is not documented
+- DOC001 `arch/arm64/user.c:49` macro DESC_ATTR is not documented
+- DOC001 `arch/arm64/user.c:50` macro DESC_EL0 is not documented
+- DOC001 `arch/arm64/user.c:51` macro DESC_RO is not documented
+- DOC001 `arch/arm64/user.c:52` macro DESC_INNER is not documented
+- DOC001 `arch/arm64/user.c:53` macro DESC_AF is not documented
+- DOC001 `arch/arm64/user.c:54` macro DESC_PXN is not documented
+- DOC001 `arch/arm64/user.c:55` macro DESC_UXN is not documented
+- DOC001 `arch/arm64/user.c:60` macro EC_ILLEGAL is not documented
+- DOC001 `arch/arm64/user.c:61` macro EC_SVC is not documented
+- DOC001 `arch/arm64/user.c:62` macro EC_INSN_ABORT is not documented
+- DOC001 `arch/arm64/user.c:63` macro EC_DATA_ABORT is not documented
+- DOC001 `arch/arm64/user.c:64` macro ESR_WNR is not documented
+- DOC001 `arch/arm64/user.c:66` macro EM_AARCH64 is not documented
+- DOC001 `arch/arm64/user.c:67` macro PT_LOAD is not documented
+- DOC001 `arch/arm64/user.c:68` macro PT_INTERP is not documented
+- DOC001 `arch/arm64/user.c:69` macro PF_X is not documented
+- DOC001 `arch/arm64/user.c:70` macro PF_W is not documented
+- DOC001 `arch/arm64/user.c:71` macro PF_R is not documented
+- DOC001 `arch/arm64/user.c:72` macro ARGV_BYTES_MAX is not documented
+- DOC001 `arch/arm64/user.c:73` macro ARGV_COUNT_MAX is not documented
+- DOC001 `arch/arm64/user.c:74` macro AUX_PAIRS is not documented
+- DOC001 `arch/arm64/user.c:76` macro E_NOMEM is not documented
+- DOC001 `arch/arm64/user.c:77` macro E_ACCES is not documented
+- DOC001 `arch/arm64/user.c:78` macro E_INVAL is not documented
+- DOC001 `arch/arm64/user.c:96` macro REGIONS_MAX is not documented
+- DOC001 `arch/arm64/user.c:140` function arm64_space_shell is not documented
+- DOC001 `arch/arm64/user.c:144` function arm64_space_new is not documented
+- DOC001 `arch/arm64/user.c:159` function arm64_space_current is not documented
+- DOC001 `arch/arm64/user.c:277` function arm64_user_data_max is not documented
+- DOC001 `arch/arm64/user.c:288` function arm64_user_unmap is not documented
+- DOC001 `arch/arm64/user.c:304` function arm64_user_map is not documented
+- DOC001 `arch/arm64/user.c:327` function arm64_user_protect is not documented
+- DOC001 `arch/arm64/user.c:351` function arm64_user_mark_file is not documented
+- DOC001 `arch/arm64/user.c:423` function user_str_ok is not documented
+- DOC001 `arch/arm64/user.c:509` function arm64_space_delete is not documented
+- DOC001 `arch/arm64/user.h:9` macro UPAGE is not documented
+- DOC001 `arch/arm64/user.h:10` macro UPAGE_UP is not documented
+- DOC001 `arch/arm64/user.h:12` macro UPROT_READ is not documented
+- DOC001 `arch/arm64/user.h:13` macro UPROT_WRITE is not documented
+- DOC001 `arch/arm64/user.h:14` macro UPROT_EXEC is not documented
+- DOC001 `arch/arm64/user.h:19` macro UEXIT_ILLEGAL is not documented
+- DOC001 `arch/arm64/user.h:20` macro UEXIT_NO_MEMORY is not documented
+- DOC001 `arch/arm64/user.h:21` macro UEXIT_FAULT is not documented
+- DOC001 `arch/arm64/user.h:30` function arm64_space_shell is not documented
+- DOC001 `arch/arm64/user.h:31` function arm64_space_new is not documented
+- DOC001 `arch/arm64/user.h:32` function arm64_space_current is not documented
+- DOC001 `arch/arm64/user.h:33` function arm64_space_use is not documented
+- DOC001 `arch/arm64/user.h:36` function arm64_space_delete is not documented
+- DOC001 `arch/arm64/user.h:48` function arm64_user_map is not documented
+- DOC001 `arch/arm64/user.h:49` function arm64_user_unmap is not documented
+- DOC001 `arch/arm64/user.h:50` function arm64_user_protect is not documented
+- DOC001 `arch/arm64/user.h:52` function memory is not documented
+- DOC001 `arch/arm64/user.h:54` function arm64_user_mark_file is not documented
+- DOC001 `arch/arm64/user.h:55` function arm64_user_data_max is not documented
+- DOC001 `arch/arm64/user.h:80` function arm64_program_end is not documented
+- DOC001 `arch/arm64/user.h:92` function arm64_syscall_finish is not documented
+- DOC001 `arch/arm64/user.h:96` function arm64_files_fork is not documented
+- DOC001 `arch/arm64/user.h:97` function arm64_files_share is not documented
+- DOC001 `arch/arm64/user.h:98` function arm64_files_drop is not documented
+- DOC001 `arch/arm64/user.h:108` function arm64_task_alone is not documented
+- DOC001 `arch/arm64/user.h:114` function it is not documented
+- DOC001 `arch/arm64/user.h:116` function arm64_graphics_claim is not documented
+- DOC001 `arch/arm64/user.h:117` function arm64_graphics_release is not documented
+- DOC001 `arch/arm64/user.h:120` function arm64_task_first is not documented
+- DOC001 `arch/arm64/user.h:127` function arm64_exec is not documented
+- DOC001 `arch/arm64/user.h:128` function arm64_wait4 is not documented
+- DOC001 `arch/arm64/user.h:129` function arm64_futex is not documented
+- DOC001 `arch/arm64/user.h:130` function arm64_kill is not documented
+- DOC001 `arch/arm64/user.h:133` function arm64_thread_id is not documented
+- DOC001 `arch/arm64/user.h:134` function arm64_parent_pid is not documented
+- DOC001 `arch/arm64/user.h:135` function arm64_clear_tid is not documented
+- DOC001 `arch/arm64/user.h:143` function arm64_user_resume is not documented
+- DOC001 `arch/arm64/user.h:144` function arm64_user_leave is not documented
 - DOC001 `arch/x86/ap_entry.S:21` function ap_stub_start is not documented
 - DOC001 `arch/x86/ap_entry.S:39` function ap_pm is not documented
 - DOC001 `arch/x86/ap_entry.S:62` function ap_lm is not documented
@@ -580,6 +1086,19 @@ DOC001: 7287, DOC005: 1
 - DOC001 `arch/x86/ap_entry.S:91` function ap_gdt32_end is not documented
 - DOC001 `arch/x86/ap_entry.S:93` function ap_gdt64_ptr is not documented
 - DOC001 `arch/x86/ap_entry.S:98` function ap_stub_end is not documented
+- DOC001 `arch/x86/bochs_vbe.c:10` macro DISPI_INDEX_PORT is not documented
+- DOC001 `arch/x86/bochs_vbe.c:11` macro DISPI_DATA_PORT is not documented
+- DOC001 `arch/x86/bochs_vbe.c:12` macro DISPI_REG_ID is not documented
+- DOC001 `arch/x86/bochs_vbe.c:13` macro DISPI_REG_XRES is not documented
+- DOC001 `arch/x86/bochs_vbe.c:14` macro DISPI_REG_YRES is not documented
+- DOC001 `arch/x86/bochs_vbe.c:15` macro DISPI_REG_BPP is not documented
+- DOC001 `arch/x86/bochs_vbe.c:16` macro DISPI_REG_ENABLE is not documented
+- DOC001 `arch/x86/bochs_vbe.c:17` macro DISPI_REG_VIRT_W is not documented
+- DOC001 `arch/x86/bochs_vbe.c:18` macro DISPI_ID_BASE is not documented
+- DOC001 `arch/x86/bochs_vbe.c:19` macro DISPI_ID_MASK is not documented
+- DOC001 `arch/x86/bochs_vbe.c:20` macro DISPI_OFF is not documented
+- DOC001 `arch/x86/bochs_vbe.c:21` macro DISPI_ON_LINEAR is not documented
+- DOC001 `arch/x86/bochs_vbe.c:22` macro DISPI_BPP is not documented
 - DOC001 `arch/x86/boot/stage1.S:28` function main is not documented
 - DOC001 `arch/x86/boot/stage1.S:32` function normalize is not documented
 - DOC001 `arch/x86/boot/stage1.S:78` function no_extensions is not documented
@@ -593,40 +1112,42 @@ DOC001: 7287, DOC005: 1
 - DOC001 `arch/x86/boot/stage1.S:109` function msg_read is not documented
 - DOC001 `arch/x86/boot/stage2.S:39` function stage2_main is not documented
 - DOC001 `arch/x86/boot/stage2.S:54` function a20_ready is not documented
-- DOC001 `arch/x86/boot/stage2.S:69` function load_chunk is not documented
-- DOC001 `arch/x86/boot/stage2.S:74` function chunk_size_ready is not documented
-- DOC001 `arch/x86/boot/stage2.S:81` function read_piece is not documented
-- DOC001 `arch/x86/boot/stage2.S:86` function piece_size_ready is not documented
-- DOC001 `arch/x86/boot/stage2.S:118` function chunk_copy is not documented
-- DOC001 `arch/x86/boot/stage2.S:131` function chunk_leave_pm is not documented
-- DOC001 `arch/x86/boot/stage2.S:141` function chunk_resume is not documented
-- DOC001 `arch/x86/boot/stage2.S:162` function enter_long_mode is not documented
-- DOC001 `arch/x86/boot/stage2.S:190` function fill_pt0_low is not documented
-- DOC001 `arch/x86/boot/stage2.S:208` function dma_uncache is not documented
-- DOC001 `arch/x86/boot/stage2.S:216` function fill_pt0_kernel is not documented
-- DOC001 `arch/x86/boot/stage2.S:235` function fill_pt1_kernel is not documented
-- DOC001 `arch/x86/boot/stage2.S:244` function fill_pt1_bss is not documented
-- DOC001 `arch/x86/boot/stage2.S:289` function read_failed is not documented
-- DOC001 `arch/x86/boot/stage2.S:293` function halt is not documented
-- DOC001 `arch/x86/boot/stage2.S:298` function puts is not documented
-- DOC001 `arch/x86/boot/stage2.S:302` function puts_next is not documented
-- DOC001 `arch/x86/boot/stage2.S:308` function puts_done is not documented
-- DOC001 `arch/x86/boot/stage2.S:312` function msg_read is not documented
-- DOC001 `arch/x86/boot/stage2.S:395` function vbe_try_bpp_ok is not documented
-- DOC001 `arch/x86/boot/stage2.S:420` function vbe_set_fail is not documented
-- DOC001 `arch/x86/boot/stage2.S:423` function vbe_try_fail is not documented
-- DOC001 `arch/x86/boot/stage2.S:429` function vbe_ok is not documented
-- DOC001 `arch/x86/boot/stage2.S:475` function gdt32_start is not documented
-- DOC001 `arch/x86/boot/stage2.S:481` function gdt32_end is not documented
-- DOC001 `arch/x86/boot/stage2.S:482` function gdt32_ptr is not documented
-- DOC001 `arch/x86/boot/stage2.S:487` function gdt64_image is not documented
-- DOC001 `arch/x86/boot/stage2.S:493` function gdt64_ptr is not documented
-- DOC001 `arch/x86/boot/stage2.S:497` function saved_gdtr is not documented
-- DOC001 `arch/x86/boot/stage2.S:500` function sectors_left is not documented
-- DOC001 `arch/x86/boot/stage2.S:502` function chunk_sectors is not documented
-- DOC001 `arch/x86/boot/stage2.S:504` function next_lba is not documented
-- DOC001 `arch/x86/boot/stage2.S:506` function dest_addr is not documented
-- DOC001 `arch/x86/boot/stage2.S:508` function kaslr_dest is not documented
+- DOC001 `arch/x86/boot/stage2.S:90` function load_chunk is not documented
+- DOC001 `arch/x86/boot/stage2.S:95` function chunk_size_ready is not documented
+- DOC001 `arch/x86/boot/stage2.S:102` function read_piece is not documented
+- DOC001 `arch/x86/boot/stage2.S:107` function piece_size_ready is not documented
+- DOC001 `arch/x86/boot/stage2.S:139` function chunk_copy is not documented
+- DOC001 `arch/x86/boot/stage2.S:152` function chunk_leave_pm is not documented
+- DOC001 `arch/x86/boot/stage2.S:162` function chunk_resume is not documented
+- DOC001 `arch/x86/boot/stage2.S:183` function enter_long_mode is not documented
+- DOC001 `arch/x86/boot/stage2.S:211` function fill_pt0_low is not documented
+- DOC001 `arch/x86/boot/stage2.S:229` function dma_uncache is not documented
+- DOC001 `arch/x86/boot/stage2.S:237` function fill_pt0_kernel is not documented
+- DOC001 `arch/x86/boot/stage2.S:256` function fill_pt1_kernel is not documented
+- DOC001 `arch/x86/boot/stage2.S:265` function fill_pt1_bss is not documented
+- DOC001 `arch/x86/boot/stage2.S:310` function cpu_too_old is not documented
+- DOC001 `arch/x86/boot/stage2.S:315` function read_failed is not documented
+- DOC001 `arch/x86/boot/stage2.S:319` function halt is not documented
+- DOC001 `arch/x86/boot/stage2.S:324` function puts is not documented
+- DOC001 `arch/x86/boot/stage2.S:328` function puts_next is not documented
+- DOC001 `arch/x86/boot/stage2.S:334` function puts_done is not documented
+- DOC001 `arch/x86/boot/stage2.S:338` function msg_read is not documented
+- DOC001 `arch/x86/boot/stage2.S:340` function msg_cpu is not documented
+- DOC001 `arch/x86/boot/stage2.S:423` function vbe_try_bpp_ok is not documented
+- DOC001 `arch/x86/boot/stage2.S:448` function vbe_set_fail is not documented
+- DOC001 `arch/x86/boot/stage2.S:451` function vbe_try_fail is not documented
+- DOC001 `arch/x86/boot/stage2.S:457` function vbe_ok is not documented
+- DOC001 `arch/x86/boot/stage2.S:503` function gdt32_start is not documented
+- DOC001 `arch/x86/boot/stage2.S:509` function gdt32_end is not documented
+- DOC001 `arch/x86/boot/stage2.S:510` function gdt32_ptr is not documented
+- DOC001 `arch/x86/boot/stage2.S:515` function gdt64_image is not documented
+- DOC001 `arch/x86/boot/stage2.S:521` function gdt64_ptr is not documented
+- DOC001 `arch/x86/boot/stage2.S:525` function saved_gdtr is not documented
+- DOC001 `arch/x86/boot/stage2.S:528` function sectors_left is not documented
+- DOC001 `arch/x86/boot/stage2.S:530` function chunk_sectors is not documented
+- DOC001 `arch/x86/boot/stage2.S:532` function next_lba is not documented
+- DOC001 `arch/x86/boot/stage2.S:534` function dest_addr is not documented
+- DOC001 `arch/x86/boot/stage2.S:536` function kaslr_dest is not documented
 - DOC001 `arch/x86/ctx_sw.S:1` module arch/x86/ctx_sw.S is not documented
 - DOC001 `arch/x86/ctx_sw.S:82` function switch_save_only is not documented
 - DOC001 `arch/x86/ctx_sw.S:91` function switch_to is not documented
@@ -646,430 +1167,4 @@ DOC001: 7287, DOC005: 1
 - DOC001 `arch/x86/isr_stubs.S:74` function tf_r8 is not documented
 - DOC001 `arch/x86/isr_stubs.S:75` function tf_r9 is not documented
 - DOC001 `arch/x86/isr_stubs.S:76` function tf_r10 is not documented
-- DOC001 `arch/x86/isr_stubs.S:77` function tf_r11 is not documented
-- DOC001 `arch/x86/isr_stubs.S:78` function tf_r12 is not documented
-- DOC001 `arch/x86/isr_stubs.S:79` function tf_r13 is not documented
-- DOC001 `arch/x86/isr_stubs.S:80` function tf_r14 is not documented
-- DOC001 `arch/x86/isr_stubs.S:81` function tf_r15 is not documented
-- DOC001 `arch/x86/isr_stubs.S:82` function tf_rip is not documented
-- DOC001 `arch/x86/isr_stubs.S:83` function tf_cs is not documented
-- DOC001 `arch/x86/isr_stubs.S:84` function tf_rflags is not documented
-- DOC001 `arch/x86/isr_stubs.S:85` function tf_rsp is not documented
-- DOC001 `arch/x86/isr_stubs.S:86` function tf_ss is not documented
-- DOC001 `arch/x86/isr_stubs.S:87` function tf_vector is not documented
-- DOC001 `arch/x86/isr_stubs.S:88` function tf_errcode is not documented
-- DOC001 `arch/x86/isr_stubs.S:96` function isr_common is not documented
-- DOC001 `arch/x86/isr_stubs.S:195` function isr_stub_table is not documented
-- DOC001 `arch/x86/syscall_entry.S:1` module arch/x86/syscall_entry.S is not documented
-- DOC001 `arch/x86/syscall_entry.S:49` function syscall_kstack is not documented
-- DOC001 `arch/x86/syscall_entry.S:52` function kstack_base is not documented
-- DOC001 `arch/x86/syscall_entry.S:55` function sc_top_save_addr is not documented
-- DOC001 `arch/x86/syscall_entry.S:65` function syscall_entry is not documented
-- DOC001 `arch/x86/tlb_nmi.S:1` module arch/x86/tlb_nmi.S is not documented
-- DOC001 `boot/uefi_stub.c:1` module boot/uefi_stub.c is not documented
-- DOC001 `boot/uefi_stub.c:28` type_alias u32 is not documented
-- DOC001 `boot/uefi_stub.c:29` type_alias u16 is not documented
-- DOC001 `boot/uefi_stub.c:30` type_alias u8 is not documented
-- DOC001 `boot/uefi_stub.c:31` type_alias efi_status is not documented
-- DOC001 `boot/uefi_stub.c:33` type_alias efi_physical_addr is not documented
-- DOC001 `boot/uefi_stub.c:34` type_alias efi_virtual_addr is not documented
-- DOC001 `boot/uefi_stub.c:43` macro EFIABI is not documented
-- DOC001 `boot/uefi_stub.c:45` macro EFI_SUCCESS is not documented
-- DOC001 `boot/uefi_stub.c:47` struct efi_table_header is not documented
-- DOC001 `boot/uefi_stub.c:55` struct efi_input_key is not documented
-- DOC001 `boot/uefi_stub.c:59` type_alias efi_simple_text_output is not documented
-- DOC001 `boot/uefi_stub.c:63` struct efi_simple_text_output is not documented
-- DOC001 `boot/uefi_stub.c:76` struct efi_pixel_bitmask is not documented
-- DOC001 `boot/uefi_stub.c:83` struct efi_gop_mode_info is not documented
-- DOC001 `boot/uefi_stub.c:92` struct efi_gop_mode is not documented
-- DOC001 `boot/uefi_stub.c:100` type_alias efi_gop is not documented
-- DOC001 `boot/uefi_stub.c:102` struct efi_gop is not documented
-- DOC001 `boot/uefi_stub.c:109` struct efi_mem_desc is not documented
-- DOC001 `boot/uefi_stub.c:117` struct efi_boot_services is not documented
-- DOC001 `boot/uefi_stub.c:180` struct efi_system_table is not documented
-- DOC001 `boot/uefi_stub.c:261` struct efi_block_media is not documented
-- DOC001 `boot/uefi_stub.c:278` macro EFI_LOADER_DATA is not documented
-- DOC001 `boot/uefi_stub.c:279` macro EFI_FILE_MODE_READ is not documented
-- DOC001 `boot/uefi_stub.c:280` macro EFI_BUFFER_TOO_SMALL is not documented
-- DOC001 `boot/uefi_stub.c:281` macro UEFI_KERNEL_MAX is not documented
-- DOC001 `boot/uefi_stub.c:283` struct efi_loaded_image is not documented
-- DOC001 `boot/uefi_stub.c:290` type_alias efi_file is not documented
-- DOC001 `boot/uefi_stub.c:299` struct efi_file is not documented
-- DOC001 `boot/uefi_stub.c:313` struct efi_sfs is not documented
-- DOC001 `boot/uefi_stub.c:327` macro UBOOT_LOW_PAGES is not documented
-- DOC001 `boot/uefi_stub.c:328` macro UBOOT_KERN_PAGES is not documented
-- DOC001 `boot/uefi_stub.c:329` macro UBOOT_KERN_SPAN is not documented
-- DOC001 `boot/uefi_stub.c:330` macro UBOOT_KERN_BASE is not documented
-- DOC001 `boot/uefi_stub.c:331` macro UBOOT_TRAMP is not documented
-- DOC001 `boot/uefi_stub.c:332` macro TRAMP_LGDT_OFF is not documented
-- DOC001 `boot/uefi_stub.c:333` macro TRAMP_LEN is not documented
-- DOC001 `boot/uefi_stub.c:334` macro UBOOT_GDT is not documented
-- DOC001 `boot/uefi_stub.c:335` macro UBOOT_GDT_DESC is not documented
-- DOC001 `boot/uefi_stub.c:460` function efi_main is not documented
-- DOC001 `bootloader.c:1` module bootloader.c is not documented
-- DOC001 `bootloader.c:21` function main is not documented
-- DOC001 `drivers/ahci.c:38` macro AHCI_CLASS_BASE is not documented
-- DOC001 `drivers/ahci.c:39` macro AHCI_CLASS_SUB is not documented
-- DOC001 `drivers/ahci.c:40` macro AHCI_CLASS_PI is not documented
-- DOC001 `drivers/ahci.c:41` macro AHCI_ABAR_INDEX is not documented
-- DOC001 `drivers/ahci.c:43` macro AHCI_REG_CAP is not documented
-- DOC001 `drivers/ahci.c:44` macro AHCI_REG_GHC is not documented
-- DOC001 `drivers/ahci.c:45` macro AHCI_REG_IS is not documented
-- DOC001 `drivers/ahci.c:46` macro AHCI_REG_PI is not documented
-- DOC001 `drivers/ahci.c:47` macro AHCI_REG_VS is not documented
-- DOC001 `drivers/ahci.c:48` macro AHCI_REG_CAP2 is not documented
-- DOC001 `drivers/ahci.c:49` macro AHCI_REG_BOHC is not documented
-- DOC001 `drivers/ahci.c:51` macro AHCI_CAP_S64A is not documented
-- DOC001 `drivers/ahci.c:52` macro AHCI_CAP_SSS is not documented
-- DOC001 `drivers/ahci.c:53` macro AHCI_GHC_AE is not documented
-- DOC001 `drivers/ahci.c:54` macro AHCI_GHC_IE is not documented
-- DOC001 `drivers/ahci.c:55` macro AHCI_CAP2_BOH is not documented
-- DOC001 `drivers/ahci.c:56` macro AHCI_BOHC_BOS is not documented
-- DOC001 `drivers/ahci.c:57` macro AHCI_BOHC_OOS is not documented
-- DOC001 `drivers/ahci.c:58` macro AHCI_BOHC_BB is not documented
-- DOC001 `drivers/ahci.c:60` macro AHCI_MAX_PORTS is not documented
-- DOC001 `drivers/ahci.c:61` macro AHCI_PORT_BASE is not documented
-- DOC001 `drivers/ahci.c:62` macro AHCI_PORT_STRIDE is not documented
-- DOC001 `drivers/ahci.c:63` macro AHCI_PX_CLB is not documented
-- DOC001 `drivers/ahci.c:64` macro AHCI_PX_CLBU is not documented
-- DOC001 `drivers/ahci.c:65` macro AHCI_PX_FB is not documented
-- DOC001 `drivers/ahci.c:66` macro AHCI_PX_FBU is not documented
-- DOC001 `drivers/ahci.c:67` macro AHCI_PX_IS is not documented
-- DOC001 `drivers/ahci.c:68` macro AHCI_PX_IE is not documented
-- DOC001 `drivers/ahci.c:69` macro AHCI_PX_CMD is not documented
-- DOC001 `drivers/ahci.c:70` macro AHCI_PX_TFD is not documented
-- DOC001 `drivers/ahci.c:71` macro AHCI_PX_SIG is not documented
-- DOC001 `drivers/ahci.c:72` macro AHCI_PX_SSTS is not documented
-- DOC001 `drivers/ahci.c:73` macro AHCI_PX_SCTL is not documented
-- DOC001 `drivers/ahci.c:74` macro AHCI_PX_SERR is not documented
-- DOC001 `drivers/ahci.c:75` macro AHCI_PX_CI is not documented
-- DOC001 `drivers/ahci.c:77` macro AHCI_CMD_ST is not documented
-- DOC001 `drivers/ahci.c:78` macro AHCI_CMD_SUD is not documented
-- DOC001 `drivers/ahci.c:79` macro AHCI_CMD_POD is not documented
-- DOC001 `drivers/ahci.c:80` macro AHCI_CMD_FRE is not documented
-- DOC001 `drivers/ahci.c:81` macro AHCI_CMD_FR is not documented
-- DOC001 `drivers/ahci.c:82` macro AHCI_CMD_CR is not documented
-- DOC001 `drivers/ahci.c:83` macro AHCI_CMD_ICC_MASK is not documented
-- DOC001 `drivers/ahci.c:84` macro AHCI_CMD_ICC_ACTIVE is not documented
-- DOC001 `drivers/ahci.c:86` macro AHCI_TFD_ERR is not documented
-- DOC001 `drivers/ahci.c:87` macro AHCI_TFD_DRQ is not documented
-- DOC001 `drivers/ahci.c:88` macro AHCI_TFD_BSY is not documented
-- DOC001 `drivers/ahci.c:89` macro AHCI_IS_TFES is not documented
-- DOC001 `drivers/ahci.c:90` macro AHCI_ALL_ONES is not documented
-- DOC001 `drivers/ahci.c:92` macro AHCI_SSTS_DET_MASK is not documented
-- DOC001 `drivers/ahci.c:93` macro AHCI_SSTS_DET_PRESENT is not documented
-- DOC001 `drivers/ahci.c:94` macro AHCI_SSTS_DET_ONLINE is not documented
-- DOC001 `drivers/ahci.c:95` macro AHCI_SSTS_IPM_SHIFT is not documented
-- DOC001 `drivers/ahci.c:96` macro AHCI_SSTS_IPM_MASK is not documented
-- DOC001 `drivers/ahci.c:97` macro AHCI_SSTS_IPM_ACTIVE is not documented
-- DOC001 `drivers/ahci.c:98` macro AHCI_SCTL_DET_MASK is not documented
-- DOC001 `drivers/ahci.c:99` macro AHCI_SCTL_DET_COMRESET is not documented
-- DOC001 `drivers/ahci.c:101` macro AHCI_SIG_ATA is not documented
-- DOC001 `drivers/ahci.c:103` macro AHCI_CL_BYTES is not documented
-- DOC001 `drivers/ahci.c:104` macro AHCI_CL_ALIGN is not documented
-- DOC001 `drivers/ahci.c:105` macro AHCI_FIS_BYTES is not documented
-- DOC001 `drivers/ahci.c:106` macro AHCI_FIS_ALIGN is not documented
-- DOC001 `drivers/ahci.c:107` macro AHCI_CT_BYTES is not documented
-- DOC001 `drivers/ahci.c:108` macro AHCI_CT_ALIGN is not documented
-- DOC001 `drivers/ahci.c:109` macro AHCI_CT_PRDT_OFF is not documented
-- DOC001 `drivers/ahci.c:110` macro AHCI_PRD_BYTES is not documented
-- DOC001 `drivers/ahci.c:111` macro AHCI_CH_BYTES is not documented
-- DOC001 `drivers/ahci.c:113` macro AHCI_CH_CFL_H2D is not documented
-- DOC001 `drivers/ahci.c:114` macro AHCI_CH_WRITE is not documented
-- DOC001 `drivers/ahci.c:115` macro AHCI_CH_PRDTL_SHIFT is not documented
-- DOC001 `drivers/ahci.c:116` macro AHCI_PRD_DBC_MASK is not documented
-- DOC001 `drivers/ahci.c:118` macro AHCI_FIS_TYPE_H2D is not documented
-- DOC001 `drivers/ahci.c:119` macro AHCI_FIS_H2D_CMD is not documented
-- DOC001 `drivers/ahci.c:120` macro AHCI_FIS_DEV_LBA is not documented
-- DOC001 `drivers/ahci.c:121` macro AHCI_FIS_BYTES_H2D is not documented
-- DOC001 `drivers/ahci.c:123` macro ATA_CMD_IDENTIFY is not documented
-- DOC001 `drivers/ahci.c:124` macro ATA_CMD_READ_DMA_EXT is not documented
-- DOC001 `drivers/ahci.c:125` macro ATA_CMD_WRITE_DMA_EXT is not documented
-- DOC001 `drivers/ahci.c:126` macro ATA_CMD_FLUSH_EXT is not documented
-- DOC001 `drivers/ahci.c:128` macro ATA_ID_WORDS is not documented
-- DOC001 `drivers/ahci.c:129` macro ATA_ID_CMDSET2 is not documented
-- DOC001 `drivers/ahci.c:130` macro ATA_ID_LBA48_BIT is not documented
-- DOC001 `drivers/ahci.c:131` macro ATA_ID_LBA48_SECTORS is not documented
-- DOC001 `drivers/ahci.c:132` macro ATA_ID_SECTOR_SIZE is not documented
-- DOC001 `drivers/ahci.c:133` macro ATA_ID_SS_VALID_MASK is not documented
-- DOC001 `drivers/ahci.c:134` macro ATA_ID_SS_VALID is not documented
-- DOC001 `drivers/ahci.c:135` macro ATA_ID_SS_LONG is not documented
-- DOC001 `drivers/ahci.c:137` macro AHCI_SECTOR is not documented
-- DOC001 `drivers/ahci.c:138` macro AHCI_MAX_SECTORS is not documented
-- DOC001 `drivers/ahci.c:139` macro AHCI_STAGE_BYTES is not documented
-- DOC001 `drivers/ahci.c:140` macro AHCI_STAGE_ALIGN is not documented
-- DOC001 `drivers/ahci.c:141` macro AHCI_LBA48_LIMIT is not documented
-- DOC001 `drivers/ahci.c:142` macro AHCI_DMA_LIMIT_32 is not documented
-- DOC001 `drivers/ahci.c:144` macro AHCI_TMO_HANDOFF_MS is not documented
-- DOC001 `drivers/ahci.c:145` macro AHCI_TMO_ENGINE_MS is not documented
-- DOC001 `drivers/ahci.c:146` macro AHCI_TMO_LINK_MS is not documented
-- DOC001 `drivers/ahci.c:147` macro AHCI_TMO_COMRESET_HOLD_MS is not documented
-- DOC001 `drivers/ahci.c:148` macro AHCI_TMO_CMD_MS is not documented
-- DOC001 `drivers/block.c:59` macro BC_WAYS is not documented
-- DOC001 `drivers/block.c:60` macro BC_MASK is not documented
-- DOC001 `drivers/block.c:68` macro BC_LINE is not documented
-- DOC001 `drivers/block.c:141` function table is not documented
-- DOC001 `drivers/block.c:234` function block_write is not documented
-- DOC001 `drivers/block.c:248` function block_write_multi is not documented
-- DOC001 `drivers/driver.c:32` function device_reset is not documented
-- DOC001 `drivers/driver.c:44` function device_register is not documented
-- DOC001 `drivers/driver.c:66` function device_find is not documented
-- DOC001 `drivers/driver.c:76` function device_find_by_type is not documented
-- DOC001 `drivers/driver.c:85` function device_count is not documented
-- DOC001 `drivers/ide.c:184` function ide_write_sectors is not documented
-- DOC001 `drivers/ide.c:218` function ide_write_sector is not documented
-- DOC001 `drivers/kbd.c:101` function kbd_set_layout is not documented
-- DOC001 `drivers/kbd.c:105` function kbd_toggle_layout is not documented
-- DOC001 `drivers/kbd.c:115` macro kbd_shift is not documented
-- DOC001 `drivers/kbd.c:116` macro kbd_ctrl is not documented
-- DOC001 `drivers/kbd.c:117` macro kbd_alt is not documented
-- DOC001 `drivers/kbd.c:118` macro kbd_super is not documented
-- DOC001 `drivers/kbd.c:119` macro kbd_altgr is not documented
-- DOC001 `drivers/kbd.c:121` macro KBD_QUEUE_LEN is not documented
-- DOC001 `drivers/kbd.c:122` macro KBD_SCAN_DEL is not documented
-- DOC001 `drivers/kbd.c:141` macro KBD_RAW_LEN is not documented
-- DOC001 `drivers/kbd.c:146` function kbd_q_push is not documented
-- DOC001 `drivers/kbd.c:168` function kbd_q_pop is not documented
-- DOC001 `drivers/kbd.c:175` function kbd_available is not documented
-- DOC001 `drivers/kbd.c:182` function kbd_raw_mode_set is not documented
-- DOC001 `drivers/kbd.c:183` function kbd_raw_empty is not documented
-- DOC001 `drivers/kbd.c:184` function kbd_raw_pop is not documented
-- DOC001 `drivers/kbd.c:190` function kbd_raw_push_byte is not documented
-- DOC001 `drivers/kbd.c:191` function kbd_e0_get is not documented
-- DOC001 `drivers/kbd.c:192` function kbd_e0_set is not documented
-- DOC001 `drivers/kbd.c:193` function kbd_flush_all is not documented
-- DOC001 `drivers/kbd.c:210` function paths is not documented
-- DOC001 `drivers/kbd.c:215` function too is not documented
-- DOC001 `drivers/kbd.c:297` function bare is not documented
-- DOC001 `drivers/kbd.c:333` function key is not documented
-- DOC001 `drivers/kbd.c:449` function kbd_read is not documented
-- DOC001 `drivers/kbd.c:463` function kbd_reset_for_shell is not documented
-- DOC001 `drivers/mouse.c:83` function wrong is not documented
-- DOC001 `drivers/nvme.c:1` module drivers/nvme.c is not documented
-- DOC001 `drivers/nvme.c:6` macro NVME_CLASS_BASE is not documented
-- DOC001 `drivers/nvme.c:7` macro NVME_CLASS_SUB is not documented
-- DOC001 `drivers/nvme.c:8` macro NVME_CLASS_PI is not documented
-- DOC001 `drivers/nvme.c:10` macro NVME_REG_VS is not documented
-- DOC001 `drivers/nvme.c:11` macro NVME_REG_CAP is not documented
-- DOC001 `drivers/nvme.c:12` macro NVME_REG_CC is not documented
-- DOC001 `drivers/nvme.c:13` macro NVME_REG_CSTS is not documented
-- DOC001 `drivers/nvme.c:14` macro NVME_REG_AQA is not documented
-- DOC001 `drivers/nvme.c:15` macro NVME_REG_ASQ is not documented
-- DOC001 `drivers/nvme.c:16` macro NVME_REG_ACQ is not documented
-- DOC001 `drivers/nvme.c:17` macro NVME_DB_BASE is not documented
-- DOC001 `drivers/nvme.c:19` macro NVME_CC_EN is not documented
-- DOC001 `drivers/nvme.c:20` macro NVME_CC_IOSQES is not documented
-- DOC001 `drivers/nvme.c:21` macro NVME_CC_IOCQES is not documented
-- DOC001 `drivers/nvme.c:22` macro NVME_CSTS_RDY is not documented
-- DOC001 `drivers/nvme.c:24` macro NVME_QSIZE is not documented
-- DOC001 `drivers/nvme.c:25` macro NVME_SQE_LEN is not documented
-- DOC001 `drivers/nvme.c:26` macro NVME_CQE_LEN is not documented
-- DOC001 `drivers/nvme.c:27` macro NVME_QPAGES is not documented
-- DOC001 `drivers/nvme.c:29` macro NVME_OPC_CREATE_IOSQ is not documented
-- DOC001 `drivers/nvme.c:30` macro NVME_OPC_READ is not documented
-- DOC001 `drivers/nvme.c:31` macro NVME_OPC_CREATE_IOCQ is not documented
-- DOC001 `drivers/nvme.c:32` macro NVME_OPC_IDENTIFY is not documented
-- DOC001 `drivers/nvme.c:33` macro NVME_NSID is not documented
-- DOC001 `drivers/nvme.c:34` macro NVME_CNS_NS is not documented
-- DOC001 `drivers/nvme.c:35` macro NVME_LBADS_512 is not documented
-- DOC001 `drivers/nvme.c:37` macro NVME_MAX_SECTORS is not documented
-- DOC001 `drivers/nvme.c:38` macro NVME_SECTOR is not documented
-- DOC001 `drivers/nvme.c:39` macro NVME_TMO_MS is not documented
-- DOC001 `drivers/nvme.c:58` function nvme_present is not documented
-- DOC001 `drivers/nvme.c:62` function nvme_version is not documented
-- DOC001 `drivers/nvme.c:66` function nvme_note is not documented
-- DOC001 `drivers/nvme.c:286` function nvme_sectors is not documented
-- DOC001 `drivers/nvme.c:290` function nvme_read_sectors is not documented
-- DOC001 `drivers/nvme.c:310` function nvme_init is not documented
-- DOC001 `drivers/pcm2.c:26` macro PCM2_BASE_PORT is not documented
-- DOC001 `drivers/pcm2.c:27` macro PCM2_DSP_RESET is not documented
-- DOC001 `drivers/pcm2.c:28` macro PCM2_DSP_WRITE_DATA is not documented
-- DOC001 `drivers/pcm2.c:29` macro PCM2_DSP_STATUS is not documented
-- DOC001 `drivers/pcm2.c:30` macro PCM2_IRQ_ACK is not documented
-- DOC001 `drivers/pcm2.c:32` macro PCM2_CMD_SET_FREQ is not documented
-- DOC001 `drivers/pcm2.c:33` macro PCM2_CMD_SPK_ON is not documented
-- DOC001 `drivers/pcm2.c:34` macro PCM2_CMD_PLAY8 is not documented
-- DOC001 `drivers/pcm2.c:35` macro PCM2_CMD_STOP_NOW is not documented
-- DOC001 `drivers/pcm2.c:43` macro PCM2_DMA_CH1_SINGLE is not documented
-- DOC001 `drivers/pcm2.c:44` macro PCM2_DMA_CH1_ADDR is not documented
-- DOC001 `drivers/pcm2.c:45` macro PCM2_DMA_CH1_CNT is not documented
-- DOC001 `drivers/pcm2.c:46` macro PCM2_DMA_CH1_PAGE is not documented
-- DOC001 `drivers/pcm2.c:47` macro PCM2_DMA_MASK is not documented
-- DOC001 `drivers/pcm2.c:48` macro PCM2_DMA_FF_CLR is not documented
-- DOC001 `drivers/pcm2.c:49` macro PCM2_DMA_CH1_MASK is not documented
-- DOC001 `drivers/pcm2.c:50` macro PCM2_DMA_CH1_UNMASK is not documented
-- DOC001 `drivers/pcm2.c:52` macro PCM2_DMA_ADDR is not documented
-- DOC001 `drivers/pcm2.c:53` macro PCM2_DMA_COUNT is not documented
-- DOC001 `drivers/pcm2.c:54` macro PCM2_READY_MASK is not documented
-- DOC001 `drivers/pcm2.c:55` macro PCM2_PROBE_WAIT is not documented
-- DOC001 `drivers/pcm2.c:56` macro PCM2_SILENCE is not documented
-- DOC001 `drivers/pcm2.c:60` macro PCM2_BLOCK_SLACK_MS is not documented
-- DOC001 `drivers/pcm2.c:150` function loop is not documented
-- DOC001 `drivers/pcm2.c:179` function pcm2_active is not documented
-- DOC001 `drivers/pcm2.c:183` function pcm2_open is not documented
-- DOC001 `drivers/pcm2.c:235` function pcm2_write is not documented
-- DOC001 `drivers/pcm2.c:282` function pcm2_close is not documented
-- DOC001 `drivers/pcm2.c:293` function pcm2_irq is not documented
-- DOC001 `drivers/pcm2.c:306` function pcm2_poll is not documented
-- DOC001 `drivers/pcm2.c:318` function pcm2_counters is not documented
-- DOC001 `drivers/pcspk.c:14` macro PIT_CH2_DATA is not documented
-- DOC001 `drivers/pcspk.c:15` macro PIT_CH2_CMD is not documented
-- DOC001 `drivers/pcspk.c:16` macro SPEAKER_PORT is not documented
-- DOC001 `drivers/pcspk.c:17` macro PIT_FREQ is not documented
-- DOC001 `drivers/pcspk.c:19` macro PCSPK_MIN_FREQ is not documented
-- DOC001 `drivers/pcspk.c:20` macro PCSPK_MAX_FREQ is not documented
-- DOC001 `drivers/pcspk.c:22` macro SPEAKER_DATA_BIT is not documented
-- DOC001 `drivers/pcspk.c:23` macro SPEAKER_GATE_BIT is not documented
-- DOC001 `drivers/pcspk.c:24` macro SPEAKER_ENABLE_BITS is not documented
-- DOC001 `drivers/pcspk.c:78` function pcspk_set_volume is not documented
-- DOC001 `drivers/pcspk.c:82` function pcspk_get_volume is not documented
-- DOC001 `drivers/pcspk.c:86` function pcspk_tone is not documented
-- DOC001 `drivers/pcspk.c:104` function pcspk_off is not documented
-- DOC001 `drivers/rtc.c:9` macro RTC_CMOS_ADDR is not documented
-- DOC001 `drivers/rtc.c:10` macro RTC_CMOS_DATA is not documented
-- DOC001 `drivers/rtc.c:12` macro RTC_REG_SEC is not documented
-- DOC001 `drivers/rtc.c:13` macro RTC_REG_MIN is not documented
-- DOC001 `drivers/rtc.c:14` macro RTC_REG_HOUR is not documented
-- DOC001 `drivers/rtc.c:15` macro RTC_REG_DAY is not documented
-- DOC001 `drivers/rtc.c:16` macro RTC_REG_MON is not documented
-- DOC001 `drivers/rtc.c:17` macro RTC_REG_YEAR is not documented
-- DOC001 `drivers/rtc.c:18` macro RTC_REG_STATUS_A is not documented
-- DOC001 `drivers/rtc.c:19` macro RTC_REG_STATUS_B is not documented
-- DOC001 `drivers/rtc.c:21` macro RTC_UPDATE_IN_PROGRESS is not documented
-- DOC001 `drivers/rtc.c:22` macro RTC_BCD_FLAG is not documented
-- DOC001 `drivers/rtc.c:24` macro RTC_HOUR_MIN is not documented
-- DOC001 `drivers/rtc.c:25` macro RTC_HOUR_MAX is not documented
-- DOC001 `drivers/rtc.c:26` macro RTC_MIN_MIN is not documented
-- DOC001 `drivers/rtc.c:27` macro RTC_MIN_MAX is not documented
-- DOC001 `drivers/rtc.c:28` macro RTC_SEC_MIN is not documented
-- DOC001 `drivers/rtc.c:29` macro RTC_SEC_MAX is not documented
-- DOC001 `drivers/sb16.c:22` function IRQ is not documented
-- DOC001 `drivers/sb16.c:48` macro SB16_BASE_PORT is not documented
-- DOC001 `drivers/sb16.c:49` macro SB16_DSP_RESET is not documented
-- DOC001 `drivers/sb16.c:50` macro SB16_DSP_READ_DATA is not documented
-- DOC001 `drivers/sb16.c:51` macro SB16_DSP_WRITE_DATA is not documented
-- DOC001 `drivers/sb16.c:52` macro SB16_DSP_STATUS is not documented
-- DOC001 `drivers/sb16.c:53` macro SB16_IRQ_ACK is not documented
-- DOC001 `drivers/sb16.c:55` macro SB16_CMD_READ_VER is not documented
-- DOC001 `drivers/sb16.c:56` macro SB16_CMD_SET_FREQ is not documented
-- DOC001 `drivers/sb16.c:57` macro SB16_CMD_PLAY8 is not documented
-- DOC001 `drivers/sb16.c:58` macro SB16_CMD_SPK_ON is not documented
-- DOC001 `drivers/sb16.c:59` macro SB16_CMD_SPK_OFF is not documented
-- DOC001 `drivers/sb16.c:61` macro SB16_DSP_RDSTATUS is not documented
-- DOC001 `drivers/sb16.c:68` macro DMA_CH1_SINGLE_READ is not documented
-- DOC001 `drivers/sb16.c:70` macro SB16_FREQ_LO is not documented
-- DOC001 `drivers/sb16.c:71` macro SB16_FREQ_HI is not documented
-- DOC001 `drivers/sb16.c:73` macro SB16_DSP_READY_MASK is not documented
-- DOC001 `drivers/sb16.c:75` macro DMA_CH1_ADDR is not documented
-- DOC001 `drivers/sb16.c:76` macro DMA_CH1_CNT is not documented
-- DOC001 `drivers/sb16.c:77` macro DMA_CH1_PAGE is not documented
-- DOC001 `drivers/sb16.c:78` macro DMA_MASK is not documented
-- DOC001 `drivers/sb16.c:79` macro DMA_FF_CLR is not documented
-- DOC001 `drivers/sb16.c:80` macro DMA_CH1_UNMASK is not documented
-- DOC001 `drivers/sb16.c:81` macro DMA_CH1_MASK is not documented
-- DOC001 `drivers/sb16.c:83` macro SB16_DMA_BUF0 is not documented
-- DOC001 `drivers/sb16.c:84` macro SB16_SILENCE_SLOT is not documented
-- DOC001 `drivers/sb16.c:85` macro SB16_BUF is not documented
-- DOC001 `drivers/sb16.c:88` macro SB16_MODE_TONE is not documented
-- DOC001 `drivers/sb16.c:89` macro SB16_MODE_PCM is not documented
-- DOC001 `drivers/sb16.c:91` macro SB16_SQ_CYCLE is not documented
-- DOC001 `drivers/sb16.c:154` function sb16_stream_close is not documented
-- DOC001 `drivers/sb16.c:162` function sb16_stream_submit is not documented
-- DOC001 `drivers/sb16.c:177` function sb16_stream_volume is not documented
-- DOC001 `drivers/sb16.c:183` function sb16_stream_count is not documented
-- DOC001 `drivers/sb16.c:236` function sb16_pump is not documented
-- DOC001 `drivers/sb16.c:380` function sb16_present is not documented
-- DOC001 `drivers/sb16.c:382` function sb16_tone is not documented
-- DOC001 `drivers/sb16.c:422` function sb16_pcm_close is not documented
-- DOC001 `drivers/sb16.c:431` function sb16_pcm_submit is not documented
-- DOC001 `drivers/sb16.c:449` function sb16_irq is not documented
-- DOC001 `drivers/sb16.c:457` function sb16_poll is not documented
-- DOC001 `drivers/sb16.c:466` function sb16_ring_free is not documented
-- DOC001 `drivers/sb16.c:467` function sb16_mode_active is not documented
-- DOC001 `drivers/sb16.c:479` function sb16_counters is not documented
-- DOC001 `drivers/sb16.c:530` function sb16_init is not documented
-- DOC001 `drivers/sb16.c:535` function pending is not documented
-- DOC001 `drivers/usbblk.c:23` macro UBK_CBW_SIG is not documented
-- DOC001 `drivers/usbblk.c:24` macro UBK_CBW_FLAG_IN is not documented
-- DOC001 `drivers/usbblk.c:28` macro UBK_CSW_SIG is not documented
-- DOC001 `drivers/usbblk.c:29` macro UBK_CSW_STATUS_PASSED is not documented
-- DOC001 `drivers/usbblk.c:30` macro UBK_CSW_STATUS_FAILED is not documented
-- DOC001 `drivers/usbblk.c:34` macro UBK_SCSI_REQUEST_SENSE is not documented
-- DOC001 `drivers/usbblk.c:35` macro UBK_SCSI_INQUIRY is not documented
-- DOC001 `drivers/usbblk.c:36` macro UBK_SCSI_READ_CAPACITY is not documented
-- DOC001 `drivers/usbblk.c:37` macro UBK_SCSI_READ10 is not documented
-- DOC001 `drivers/usbblk.c:38` macro UBK_SCSI_WRITE10 is not documented
-- DOC001 `drivers/usbblk.c:64` macro UBK_BULK_BURST is not documented
-- DOC001 `drivers/usbblk.c:149` macro UBK_CLEAR_FEATURE is not documented
-- DOC001 `drivers/usbblk.c:150` macro UBK_ENDP_HALT is not documented
-- DOC001 `drivers/usbblk.c:370` function ubk_write_sectors is not documented
-- DOC001 `drivers/virtio_blk.c:28` macro VBLK_VENDOR is not documented
-- DOC001 `drivers/virtio_blk.c:29` macro VBLK_DEV_LEGACY is not documented
-- DOC001 `drivers/virtio_blk.c:30` macro VBLK_DEV_TRANS is not documented
-- DOC001 `drivers/virtio_blk.c:32` macro VBLK_F_ACK is not documented
-- DOC001 `drivers/virtio_blk.c:33` macro VBLK_F_DRIVER is not documented
-- DOC001 `drivers/virtio_blk.c:34` macro VBLK_F_OK is not documented
-- DOC001 `drivers/virtio_blk.c:35` macro VBLK_F_DRIVER_OK is not documented
-- DOC001 `drivers/virtio_blk.c:37` macro VBLK_QNUM is not documented
-- DOC001 `drivers/virtio_blk.c:38` macro VBLK_DESC_SZ is not documented
-- DOC001 `drivers/virtio_blk.c:44` macro VBLK_USED_OFF is not documented
-- DOC001 `drivers/virtio_blk.c:45` macro VBLK_QAREA is not documented
-- DOC001 `drivers/virtio_blk.c:47` macro VBLK_DESC_NEXT is not documented
-- DOC001 `drivers/virtio_blk.c:48` macro VBLK_DESC_WRITE is not documented
-- DOC001 `drivers/virtio_blk.c:50` macro VBLK_REQ_IN is not documented
-- DOC001 `drivers/virtio_blk.c:51` macro VBLK_REQ_OUT is not documented
-- DOC001 `drivers/virtio_blk.c:53` macro VBLK_TMO_MS is not documented
-- DOC001 `drivers/virtio_blk.c:54` macro VBLK_SECTOR is not documented
-- DOC001 `drivers/virtio_blk.c:56` struct vblk_req_t is not documented
-- DOC001 `drivers/virtio_net.c:29` macro VNET_VENDOR is not documented
-- DOC001 `drivers/virtio_net.c:30` macro VNET_DEV_LEGACY is not documented
-- DOC001 `drivers/virtio_net.c:31` macro VNET_DEV_TRANS is not documented
-- DOC001 `drivers/virtio_net.c:33` macro VNET_F_ACK is not documented
-- DOC001 `drivers/virtio_net.c:34` macro VNET_F_DRIVER is not documented
-- DOC001 `drivers/virtio_net.c:35` macro VNET_F_OK is not documented
-- DOC001 `drivers/virtio_net.c:36` macro VNET_F_DRIVER_OK is not documented
-- DOC001 `drivers/virtio_net.c:38` macro VNET_QNUM is not documented
-- DOC001 `drivers/virtio_net.c:39` macro VNET_DESC_SZ is not documented
-- DOC001 `drivers/virtio_net.c:40` macro VNET_AVAIL_OFF is not documented
-- DOC001 `drivers/virtio_net.c:41` macro VNET_USED_OFF is not documented
-- DOC001 `drivers/virtio_net.c:42` macro VNET_QAREA is not documented
-- DOC001 `drivers/virtio_net.c:44` macro VNET_DESC_NEXT is not documented
-- DOC001 `drivers/virtio_net.c:45` macro VNET_DESC_WRITE is not documented
-- DOC001 `drivers/virtio_net.c:47` macro VNET_Q_RX is not documented
-- DOC001 `drivers/virtio_net.c:48` macro VNET_Q_TX is not documented
-- DOC001 `drivers/virtio_net.c:50` macro VNET_HDR_LEN is not documented
-- DOC001 `drivers/virtio_net.c:51` macro VNET_RX_BUFS is not documented
-- DOC001 `drivers/virtio_net.c:52` macro VNET_RX_SIZE is not documented
-- DOC001 `drivers/virtio_net.c:53` macro VNET_TX_SIZE is not documented
-- DOC001 `drivers/virtio_net.c:54` macro VNET_MIN_FRAME is not documented
-- DOC001 `drivers/virtio_net.c:55` macro VNET_MAX_FRAME is not documented
-- DOC001 `drivers/virtio_net.c:56` macro VNET_TMO_MS is not documented
-- DOC001 `drivers/virtio_net.c:57` macro VNET_POLL_MAX is not documented
-- DOC001 `drivers/virtio_net.c:59` macro VNET_CFG_MAC is not documented
-- DOC001 `drivers/virtio_net.c:60` macro VNET_CFG_STATUS is not documented
-- DOC001 `drivers/virtio_net.c:61` macro VNET_ST_LINK_UP is not documented
-- DOC001 `drivers/virtio_net.c:181` function unusable is not documented
-- DOC001 `drivers/xhci.c:59` macro XHC_OP_USBSTS is not documented
-- DOC001 `drivers/xhci.c:60` macro XHC_OP_PAGESIZE is not documented
-- DOC001 `drivers/xhci.c:61` macro XHC_OP_CRCR is not documented
-- DOC001 `drivers/xhci.c:62` macro XHC_OP_DCBAAP is not documented
-- DOC001 `drivers/xhci.c:63` macro XHC_OP_CONFIG is not documented
-- DOC001 `drivers/xhci.c:64` macro XHC_OP_PORTSC is not documented
-- DOC001 `drivers/xhci.c:65` macro XHC_PORT_STRIDE is not documented
-- DOC001 `drivers/xhci.c:72` macro XHC_RUN_IMAN is not documented
-- DOC001 `drivers/xhci.c:73` macro XHC_RUN_IMOD is not documented
-- DOC001 `drivers/xhci.c:74` macro XHC_RUN_ERSTSZ is not documented
-- DOC001 `drivers/xhci.c:75` macro XHC_RUN_ERSTBA is not documented
-- DOC001 `drivers/xhci.c:76` macro XHC_RUN_ERDP is not documented
-- DOC001 `drivers/xhci.c:77` macro XHC_IMAN_IP is not documented
-- DOC001 `drivers/xhci.c:78` macro XHC_IMAN_IE is not documented
-- DOC001 `drivers/xhci.c:79` macro XHC_ERDP_EHB is not documented
-- DOC001 `drivers/xhci.c:83` macro XHC_CAP_HCSP2 is not documented
-- DOC001 `drivers/xhci.c:84` macro XHC_CAP_HCSP3 is not documented
-- DOC001 `drivers/xhci.c:85` macro XHC_CAP_HCCP1 is not documented
-- DOC001 `drivers/xhci.c:86` macro XHC_CAP_DBOFF is not documented
-- DOC001 `drivers/xhci.c:87` macro XHC_CAP_RTSOFF is not documented
-- DOC001 `drivers/xhci.c:88` macro XHC_HCC_AC64 is not documented
-- DOC001 `drivers/xhci.c:89` macro XHC_HCC_CSZ is not documented
-- DOC001 `drivers/xhci.c:93` macro XHC_CMD_RESET is not documented
-- ... 6788 more in `api/warnings.jsonl`
+- ... 7890 more in `api/warnings.jsonl`

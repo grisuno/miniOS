@@ -23,13 +23,15 @@
  * anything else. Lossy hints therefore degrade to the old global scan,
  * never to incorrect dispatch. To bound staleness, idle CPUs perform a
  * global-scan fallback every RQ_RESCAN_PERIOD unsuccessful polls, so a
- * READY thread with no live hint waits at most that many polls.
+ * READY thread with no live hint waits at most that many polls. The
+ * period is one poll: an idle CPU polls once per 100 Hz tick, so the scan
+ * of MAX_PROCS slots costs nothing measurable, while 64 polls made every
+ * preempted or futex-woken thread wait up to 640 ms to run again.
  *
  * Locking discipline:
  * Ring locks are leaves: they never nest inside sched_lock nor inside
  * another ring lock. Stealing pops a hint under the remote ring lock,
- * releases it, then validates under sched_lock. The fast idle path (all
- * rings empty) touches no sched_lock at all.
+ * releases it, then validates under sched_lock.
  *
  * Scope:
  * Only CLONE_VM threads migrate; a non-VM process keeps its address
@@ -43,7 +45,7 @@
 #include "sched.h"
 
 #define RQ_DEPTH 16
-#define RQ_RESCAN_PERIOD 64
+#define RQ_RESCAN_PERIOD 1
 #define RQ_VALIDATE_ATTEMPTS 4
 #define WQ_NONE_HINT (-1)
 
@@ -67,5 +69,22 @@ int rq_should_rescan(int cpu);
 void rq_note_poll(int cpu);
 void rq_stats(int cpu, unsigned long *hits, unsigned long *steals,
               unsigned long *drops);
+
+/** Docstring: Which READY entities a pick may claim. */
+enum {
+    SCHED_PICK_ANY = 0,
+    SCHED_PICK_VM = 1,
+    SCHED_PICK_ISOLATED = 2
+};
+
+/** Docstring: 1 when a filter admits an entity; is_vm is nonzero for a
+ * CLONE_VM thread. An unknown filter admits nothing. */
+static inline int sched_pick_allows(int filter, int is_vm)
+{
+    if (filter == SCHED_PICK_ANY) return 1;
+    if (filter == SCHED_PICK_VM) return is_vm != 0;
+    if (filter == SCHED_PICK_ISOLATED) return is_vm == 0;
+    return 0;
+}
 
 #endif

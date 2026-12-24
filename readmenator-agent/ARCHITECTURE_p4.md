@@ -1,338 +1,453 @@
-# Architecture (page 4 of 4)
+# Architecture (page 4 of 5)
 Previous: [ARCHITECTURE_p3.md](ARCHITECTURE_p3.md)
 
-## External Imports
+## Internal Dependencies (continued)
+- `progs/doomgeneric/wi_stuff.c` -> `progs/doomgeneric/z_zone.h`
+- `progs/doomgeneric/wi_stuff.h` -> `progs/doomgeneric/doomdef.h`
+- `progs/doomgeneric/z_zone.c` -> `progs/doomgeneric/doomtype.h`
+- `progs/doomgeneric/z_zone.c` -> `progs/doomgeneric/i_system.h`
+- `progs/doomgeneric/z_zone.c` -> `progs/doomgeneric/z_zone.h`
+- `progs/doomgeneric/z_zone.h` -> `arch/arm64/libc/stdio.h`
+- `progs/file/file.c` -> `arch/arm64/libc/stdio.h`
+- `progs/file/file.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/file/file.c` -> `arch/arm64/libc/string.h`
+- `progs/file/file.c` -> `headers/leakcheck.h`
+- `progs/file/file.c` -> `progs/file/file_assoc.h`
+- `progs/file/file.c` -> `progs/minios_abi.h`
+- `progs/file/file.c` -> `progs/minios_call.h`
+- `progs/file/file.c` -> `progs/minios_png.h`
+- `progs/file/file.c` -> `progs/nuklear/nuklear_minios.h`
+- `progs/file/file.c` -> `progs/nuklear/nuklear_theme.h`
+- `progs/file/file_assoc.h` -> `arch/arm64/libc/stdlib.h`
+- `progs/file/file_assoc.h` -> `arch/arm64/libc/string.h`
+- `progs/freedomui/freedomui_minios.c` -> `arch/arm64/libc/stdio.h`
+- `progs/freedomui/freedomui_minios.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/freedomui/freedomui_minios.c` -> `arch/arm64/libc/string.h`
+- `progs/freedomui/freedomui_minios.c` -> `arch/arm64/libc/time.h`
+- `progs/freedomui/freedomui_minios.c` -> `progs/freedomui/ps2_keymap.h`
+- `progs/freedomui/freedomui_minios.c` -> `progs/minios_abi.h`
+- `progs/freedomui/freedomui_minios.c` -> `progs/minios_call.h`
+- `progs/freedomui/freedomui_minios.c` -> `progs/nk_palette.h`
+- `progs/freedomui/media_unavailable.c` -> `arch/arm64/libc/errno.h`
+- `progs/freedomui/media_unavailable.c` -> `arch/arm64/libc/string.h`
+- `progs/freedomui/media_unavailable.c` -> `arch/arm64/libc/sys/types.h`
+- `progs/freedomui/platform_minios.c` -> `arch/arm64/libc/errno.h`
+- `progs/freedomui/platform_minios.c` -> `arch/arm64/libc/stdio.h`
+- `progs/freedomui/platform_minios.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/freedomui/platform_minios.c` -> `arch/arm64/libc/string.h`
+- `progs/freedomui/platform_minios.c` -> `progs/freedomui/ps2_keymap.h`
+- `progs/freedomui/platform_minios.c` -> `progs/minios_call.h`
+- `progs/freedomui/ps2_keymap.c` -> `arch/arm64/libc/string.h`
+- `progs/freedomui/ps2_keymap.c` -> `progs/freedomui/ps2_keymap.h`
+- `progs/lisp/lisp.c` -> `arch/arm64/libc/errno.h`
+- `progs/lisp/lisp.c` -> `arch/arm64/libc/stdio.h`
+- `progs/lisp/lisp.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/lisp/lisp.c` -> `arch/arm64/libc/string.h`
+- `progs/lisp/lisp.c` -> `progs/minios_call.h`
+- `progs/lua/lua_main.c` -> `arch/arm64/libc/stdio.h`
+- `progs/lua/lua_main.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/lua/lua_main.c` -> `arch/arm64/libc/string.h`
+- `progs/lua/minios.c` -> `progs/minios_call.h`
+- `progs/micropython/variants/minios/lib/hello.py` -> `progs/lua/minios.c`
+- `progs/micropython/variants/minios/lib/mip.py` -> `progs/lua/minios.c`
+- `progs/micropython/variants/minios/minios_module.c` -> `progs/minios_call.h`
+- `progs/minicraft/minicraft.c` -> `arch/arm64/libc/stdio.h`
+- `progs/minicraft/minicraft.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/minicraft/minicraft.c` -> `arch/arm64/libc/string.h`
+- `progs/minicraft/minicraft.c` -> `progs/minios_abi.h`
+- `progs/minicraft/minicraft.c` -> `progs/minios_call.h`
+- `progs/minios_call.h` -> `progs/minios_abi.h`
+- `progs/minios_png.h` -> `arch/arm64/libc/stdio.h`
+- `progs/minios_png.h` -> `arch/arm64/libc/stdlib.h`
+- `progs/nuklear/cvm_emit.c` -> `arch/arm64/libc/stdio.h`
+- `progs/nuklear/cvm_emit.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/nuklear/cvm_emit.c` -> `arch/arm64/libc/string.h`
+- `progs/nuklear/cvm_emit.c` -> `progs/nuklear/cvm_emit.h`
+- `progs/nuklear/font8x8.c` -> `progs/font_ext.h`
+- `progs/nuklear/font8x8.c` -> `progs/nuklear/nuklear_minios.h`
+- `progs/nuklear/node_editor.c` -> `arch/arm64/libc/stdio.h`
+- `progs/nuklear/node_editor.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/nuklear/node_editor.c` -> `arch/arm64/libc/string.h`
+- `progs/nuklear/node_editor.c` -> `arch/arm64/libc/sys/types.h`
+- `progs/nuklear/node_editor.c` -> `progs/minios_abi.h`
+- `progs/nuklear/node_editor.c` -> `progs/nuklear/cvm_emit.h`
+- `progs/nuklear/node_editor.c` -> `progs/nuklear/nuklear_minios.h`
+- `progs/nuklear/node_editor.c` -> `progs/nuklear/nuklear_theme.h`
+- `progs/nuklear/nuklear_minios.c` -> `arch/arm64/libc/stdio.h`
+- `progs/nuklear/nuklear_minios.c` -> `arch/arm64/libc/string.h`
+- `progs/nuklear/nuklear_minios.c` -> `headers/ui_font.h`
+- `progs/nuklear/nuklear_minios.c` -> `progs/minios_call.h`
+- `progs/nuklear/nuklear_minios.c` -> `progs/nk_palette.h`
+- `progs/nuklear/nuklear_minios.c` -> `progs/nuklear/nuklear_minios.h`
+- `progs/nuklear/nuklear_minios.c` -> `progs/utf8.h`
+- `progs/nuklear/nuklear_minios.c` -> `progs/wl/wl_client.h`
+- `progs/nuklear/nuklear_minios.c` -> `progs/wl/wl_mbox.h`
+- `progs/nuklear/nuklear_minios.h` -> `progs/minios_abi.h`
+- `progs/nuklear/nuklear_theme.c` -> `arch/arm64/libc/stdio.h`
+- `progs/nuklear/nuklear_theme.c` -> `arch/arm64/libc/string.h`
+- `progs/nuklear/nuklear_theme.c` -> `progs/nuklear/nuklear_theme.h`
+- `progs/paint/paint.c` -> `arch/arm64/libc/stdio.h`
+- `progs/paint/paint.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/paint/paint.c` -> `arch/arm64/libc/string.h`
+- `progs/paint/paint.c` -> `progs/minios_abi.h`
+- `progs/paint/paint.c` -> `progs/nuklear/nuklear_minios.h`
+- `progs/paint/paint.c` -> `progs/nuklear/nuklear_theme.h`
+- `progs/piano/piano.c` -> `arch/arm64/libc/stdio.h`
+- `progs/piano/piano.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/piano/piano.c` -> `arch/arm64/libc/string.h`
+- `progs/piano/piano.c` -> `progs/minios_abi.h`
+- `progs/piano/piano.c` -> `progs/nuklear/nuklear_minios.h`
+- `progs/piano/piano.c` -> `progs/nuklear/nuklear_theme.h`
+- `progs/piano/piano.c` -> `progs/src/opl3.c`
+- `progs/pokemon/platform_minios.c` -> `arch/arm64/libc/stdio.h`
+- `progs/pokemon/platform_minios.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/pokemon/platform_minios.c` -> `arch/arm64/libc/string.h`
+- `progs/pokemon/platform_minios.c` -> `headers/audio.h`
+- `progs/pokemon/platform_minios.c` -> `progs/minios_abi.h`
+- `progs/pokemon/platform_minios.c` -> `progs/minios_png.h`
+- `progs/quake2generic/q2generic_minios.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/quake2generic/q2generic_minios.c` -> `arch/arm64/libc/string.h`
+- `progs/quake2generic/q2generic_minios.c` -> `progs/doomgeneric/r_local.h`
+- `progs/quake2generic/q2generic_minios.c` -> `progs/minios_abi.h`
+- `progs/quake2generic/snddma_minios.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/quake2generic/snddma_minios.c` -> `arch/arm64/libc/string.h`
+- `progs/quake2generic/snddma_minios.c` -> `progs/minios_abi.h`
+- `progs/settings/settings.c` -> `arch/arm64/libc/stdio.h`
+- `progs/settings/settings.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/settings/settings.c` -> `arch/arm64/libc/string.h`
+- `progs/settings/settings.c` -> `progs/minios_abi.h`
+- `progs/settings/settings.c` -> `progs/minios_call.h`
+- `progs/settings/settings.c` -> `progs/nuklear/nuklear_minios.h`
+- `progs/settings/settings.c` -> `progs/nuklear/nuklear_theme.h`
+- `progs/src/apsse.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/apsse.c` -> `arch/arm64/libc/string.h`
+- `progs/src/audio.c` -> `progs/minios_abi.h`
+- `progs/src/cvmfmt.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/cvmfmt.c` -> `arch/arm64/libc/string.h`
+- `progs/src/fptest.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/fptest.c` -> `progs/minios_abi.h`
+- `progs/src/fptest.c` -> `progs/src/mthreads.h`
+- `progs/src/freedom.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/freedom.c` -> `arch/arm64/libc/string.h`
+- `progs/src/freedom_wl.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/freedom_wl.c` -> `arch/arm64/libc/string.h`
+- `progs/src/freedom_wl.c` -> `headers/vga_fb.h`
+- `progs/src/freedom_wl.c` -> `progs/minios_abi.h`
+- `progs/src/freedom_wl.c` -> `progs/nk_palette.h`
+- `progs/src/freedom_wl.c` -> `progs/utf8.h`
+- `progs/src/freedom_wl.c` -> `progs/wl/wl_mini.h`
+- `progs/src/getty.c` -> `progs/minios_abi.h`
+- `progs/src/login.c` -> `progs/minios_abi.h`
+- `progs/src/lxabi.c` -> `arch/arm64/libc/errno.h`
+- `progs/src/lxabi.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/lxabi.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/src/lxabi.c` -> `arch/arm64/libc/string.h`
+- `progs/src/lxabi.c` -> `arch/arm64/libc/time.h`
+- `progs/src/lxabi.c` -> `headers/sched.h`
+- `progs/src/lxabi.c` -> `kernel/signal.c`
+- `progs/src/lxnet.c` -> `arch/arm64/libc/errno.h`
+- `progs/src/lxnet.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/lxnet.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/src/lxnet.c` -> `arch/arm64/libc/string.h`
+- `progs/src/lxpair.c` -> `arch/arm64/libc/errno.h`
+- `progs/src/lxpair.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/lxpair.c` -> `arch/arm64/libc/string.h`
+- `progs/src/lxproc.c` -> `arch/arm64/libc/errno.h`
+- `progs/src/lxproc.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/lxproc.c` -> `progs/minios_abi.h`
+- `progs/src/lxpty.c` -> `arch/arm64/libc/errno.h`
+- `progs/src/lxpty.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/lxpty.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/src/lxpty.c` -> `arch/arm64/libc/string.h`
+- `progs/src/lxsecc.c` -> `arch/arm64/libc/errno.h`
+- `progs/src/lxsecc.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/lxsecc.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/src/lxsecc.c` -> `arch/arm64/libc/string.h`
+- `progs/src/lxsel.c` -> `arch/arm64/libc/errno.h`
+- `progs/src/lxsel.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/lxsel.c` -> `arch/arm64/libc/time.h`
+- `progs/src/lxsel.c` -> `kernel/select.c`
+- `progs/src/lxtls.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/lxtls.c` -> `arch/arm64/libc/string.h`
+- `progs/src/mthreads.h` -> `progs/minios_abi.h`
+- `progs/src/opl3.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/opl3.c` -> `arch/arm64/libc/string.h`
+- `progs/src/opl3.c` -> `progs/minios_abi.h`
+- `progs/src/pip.c` -> `arch/arm64/libc/errno.h`
+- `progs/src/pip.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/pip.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/src/pip.c` -> `arch/arm64/libc/string.h`
+- `progs/src/pip.c` -> `progs/minios_abi.h`
+- `progs/src/sbtone.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/sbtone.c` -> `progs/minios_abi.h`
+- `progs/src/scfuzz.c` -> `progs/src/mthreads.h`
+- `progs/src/secprobe.c` -> `progs/minios_abi.h`
+- `progs/src/sh.c` -> `progs/minios_abi.h`
+- `progs/src/shell.py` -> `progs/lua/minios.c`
+- `progs/src/test.py` -> `progs/lua/minios.c`
+- `progs/src/test_py.py` -> `kernel/select.c`
+- `progs/src/test_py.py` -> `progs/micropython/variants/minios/lib/mip.py`
+- `progs/src/thdemo.c` -> `arch/arm64/libc/stdio.h`
+- `progs/src/thdemo.c` -> `progs/minios_abi.h`
+- `progs/src/thdemo.c` -> `progs/src/mthreads.h`
+- `progs/tls_u/tls_u_main.c` -> `arch/arm64/libc/stdio.h`
+- `progs/tls_u/tls_u_main.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/tls_u/tls_u_main.c` -> `arch/arm64/libc/string.h`
+- `progs/tls_u/tls_u_main.c` -> `arch/arm64/libc/sys/types.h`
+- `progs/tls_u/tls_u_main.c` -> `headers/tls.h`
+- `progs/tls_u/tls_u_main.c` -> `headers/tls_port.h`
+- `progs/tls_u/tls_u_port.c` -> `arch/arm64/libc/stdio.h`
+- `progs/tls_u/tls_u_port.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/tls_u/tls_u_port.c` -> `arch/arm64/libc/string.h`
+- `progs/tls_u/tls_u_port.c` -> `arch/arm64/libc/sys/types.h`
+- `progs/tls_u/tls_u_port.c` -> `arch/arm64/libc/time.h`
+- `progs/tls_u/tls_u_port.c` -> `progs/minios_call.h`
+- `progs/topogpt3/topogpt3.c` -> `arch/arm64/libc/stdio.h`
+- `progs/topogpt3/topogpt3.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/topogpt3/topogpt3.c` -> `arch/arm64/libc/string.h`
+- `progs/vedit/vedit.c` -> `arch/arm64/libc/stdio.h`
+- `progs/vedit/vedit.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/vedit/vedit.c` -> `arch/arm64/libc/string.h`
+- `progs/vedit/vedit.c` -> `headers/leakcheck.h`
+- `progs/vedit/vedit.c` -> `progs/minios_call.h`
+- `progs/vedit/vedit.c` -> `progs/nuklear/nuklear_minios.h`
+- `progs/vedit/vedit.c` -> `progs/nuklear/nuklear_theme.h`
+- `progs/wl/wl_client.h` -> `progs/wl/wl_mbox.h`
+- `progs/wl/wl_mbox.h` -> `progs/wl/wl_mini.h`
+- `progs/wl/wl_pixbuf.h` -> `arch/arm64/libc/stdlib.h`
+- `progs/wl/wl_pixbuf.h` -> `arch/arm64/libc/string.h`
+- `progs/wl/wlcomp.c` -> `arch/arm64/libc/stdio.h`
+- `progs/wl/wlcomp.c` -> `arch/arm64/libc/stdlib.h`
+- `progs/wl/wlcomp.c` -> `arch/arm64/libc/string.h`
+- `progs/wl/wlcomp.c` -> `progs/minios_abi.h`
+- `progs/wl/wlcomp.c` -> `progs/nk_palette.h`
+- `progs/wl/wlcomp.c` -> `progs/wl/wl_client.h`
+- `progs/wl/wlcomp.c` -> `progs/wl/wl_mbox.h`
+- `progs/wl/wlcomp.c` -> `progs/wl/wl_mini.h`
+- `progs/wl/wlcomp.c` -> `progs/wl/wl_pixbuf.h`
+- `qga.c` -> `headers/qga.h`
+- `qga.c` -> `headers/rtc.h`
+- `smp.c` -> `headers/acpi_hw.h`
+- `smp.c` -> `headers/ap_stub.h`
+- `smp.c` -> `headers/arch/x86/boot/bootdefs.h`
+- `smp.c` -> `headers/arch/x86/cpu_setup.h`
+- `smp.c` -> `headers/arch/x86/msr.h`
+- `smp.c` -> `headers/sched.h`
+- `smp.c` -> `headers/smp.h`
+- `tests/stubs/kernel.h` -> `arch/arm64/libc/stdio.h`
+- `tests/stubs/kernel.h` -> `arch/arm64/libc/stdlib.h`
+- `tests/stubs/kernel.h` -> `arch/arm64/libc/string.h`
+- `tests/test_abi.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_abi.c` -> `headers/abi.h`
+- `tests/test_abi.c` -> `progs/minios_abi.h`
+- `tests/test_acpi.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_acpi.c` -> `arch/arm64/libc/string.h`
+- `tests/test_acpi.c` -> `headers/acpi.h`
+- `tests/test_arena.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_arena.c` -> `arch/arm64/libc/string.h`
+- `tests/test_arena.c` -> `headers/arena.h`
+- `tests/test_batch.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_batch.c` -> `headers/batch.h`
+- `tests/test_blur.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_blur.c` -> `arch/arm64/libc/string.h`
+- `tests/test_blur.c` -> `headers/wm_blur.h`
+- `tests/test_chrome.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_chrome.c` -> `headers/wm_chrome.h`
+- `tests/test_cred.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_cred.c` -> `headers/cred.h`
+- `tests/test_dhcp.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_dhcp.c` -> `arch/arm64/libc/stdlib.h`
+- `tests/test_dhcp.c` -> `arch/arm64/libc/string.h`
+- `tests/test_dhcp.c` -> `headers/dhcp_msg.h`
+- `tests/test_dock.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_dock.c` -> `headers/wm_dock.h`
+- `tests/test_doom_pwad.py` -> `tools/doom_pwad.py`
+- `tests/test_driver.c` -> `arch/arm64/libc/assert.h`
+- `tests/test_driver.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_driver.c` -> `arch/arm64/libc/string.h`
+- `tests/test_driver.c` -> `headers/driver.h`
+- `tests/test_ext4.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_ext4.c` -> `arch/arm64/libc/stdlib.h`
+- `tests/test_ext4.c` -> `arch/arm64/libc/string.h`
+- `tests/test_ext4.c` -> `fs/ext4.c`
+- `tests/test_ext4.c` -> `fs/fsimg.c`
+- `tests/test_ext4.c` -> `headers/ext4.h`
+- `tests/test_ext4.c` -> `headers/fsimg.h`
+- `tests/test_ext4.c` -> `headers/minifs.h`
+- `tests/test_fat32.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_fat32.c` -> `arch/arm64/libc/stdlib.h`
+- `tests/test_fat32.c` -> `arch/arm64/libc/string.h`
+- `tests/test_fat32.c` -> `fs/fat32.c`
+- `tests/test_fat32.c` -> `fs/fsimg.c`
+- `tests/test_fat32.c` -> `headers/fat32.h`
+- `tests/test_fat32.c` -> `headers/fsimg.h`
+- `tests/test_fat32.c` -> `headers/minifs.h`
+- `tests/test_fault.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_fault.c` -> `arch/arm64/libc/string.h`
+- `tests/test_fault.c` -> `headers/vma.h`
+- `tests/test_fdt.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_fdt.c` -> `arch/arm64/libc/stdlib.h`
+- `tests/test_fdt.c` -> `arch/arm64/libc/string.h`
+- `tests/test_fdt.c` -> `headers/fdt.h`
+- `tests/test_file_assoc.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_file_assoc.c` -> `arch/arm64/libc/string.h`
+- `tests/test_file_assoc.c` -> `progs/file/file_assoc.h`
+- `tests/test_freedom_wl.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_freedom_wl.c` -> `progs/src/freedom_wl.c`
+- `tests/test_freedomui.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_freedomui.c` -> `arch/arm64/libc/string.h`
+- `tests/test_freedomui.c` -> `progs/freedomui/freedomui_minios.c`
+- `tests/test_futex.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_futex.c` -> `headers/futex.h`
+- `tests/test_fx.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_fx.c` -> `headers/vga_fx.h`
+- `tests/test_hal_io.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_hal_io.c` -> `headers/arch/x86/hal_io.h`
+- `tests/test_httpd.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_httpd.c` -> `arch/arm64/libc/string.h`
+- `tests/test_httpd.c` -> `headers/httpd.h`
+- `tests/test_jelly.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_jelly.c` -> `headers/wm_jelly.h`
+- `tests/test_ktime.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_ktime.c` -> `headers/ktime.h`
+- `tests/test_ldso.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_ldso.c` -> `arch/arm64/libc/string.h`
+- `tests/test_ldso.c` -> `headers/ldso.h`
+- `tests/test_ldso.c` -> `kernel/ldso_parse.c`
+- `tests/test_leakcheck.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_leakcheck.c` -> `arch/arm64/libc/string.h`
+- `tests/test_leakcheck.c` -> `headers/leakcheck.h`
+- `tests/test_leakcheck.c` -> `progs/file/file_assoc.h`
+- `tests/test_minios_png.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_minios_png.c` -> `arch/arm64/libc/stdlib.h`
+- `tests/test_minios_png.c` -> `arch/arm64/libc/string.h`
+- `tests/test_minios_png.c` -> `progs/minios_png.h`
+- `tests/test_modifiers.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_modifiers.c` -> `headers/drivers/modifiers.h`
+- `tests/test_notify.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_notify.c` -> `headers/wm_notify.h`
+- `tests/test_paint.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_paint.c` -> `arch/arm64/libc/string.h`
+- `tests/test_panic.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_panic.c` -> `headers/panic.h`
+- `tests/test_pcache.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_pcache.c` -> `arch/arm64/libc/stdlib.h`
+- `tests/test_pcache.c` -> `arch/arm64/libc/string.h`
+- `tests/test_pcache.c` -> `fs/pcache.c`
+- `tests/test_pcache.c` -> `headers/pcache.h`
+- `tests/test_pci.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_pci.c` -> `headers/drivers/pci.h`
+- `tests/test_pcm.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_pcm.c` -> `arch/arm64/libc/stdlib.h`
+- `tests/test_pcm.c` -> `arch/arm64/libc/string.h`
+- `tests/test_pcm.c` -> `headers/pcm_ring.h`
+- `tests/test_percpu_rq.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_percpu_rq.c` -> `headers/percpu_rq.h`
+- `tests/test_perm.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_perm.c` -> `headers/perm.h`
+- `tests/test_pipe.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_pipe.c` -> `headers/pipe.h`
+- `tests/test_ps2_keymap.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_ps2_keymap.c` -> `arch/arm64/libc/string.h`
+- `tests/test_ps2_keymap.c` -> `progs/freedomui/ps2_keymap.h`
+- `tests/test_randmix.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_randmix.c` -> `headers/randmix.h`
+- `tests/test_rcu.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_rcu.c` -> `headers/rcu.h`
+- `tests/test_rtc.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_rtc.c` -> `headers/rtc.h`
+- `tests/test_sanitize.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_sanitize.c` -> `arch/arm64/libc/string.h`
+- `tests/test_sanitize.c` -> `headers/sanitize.h`
+- `tests/test_seccomp_bpf.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_seccomp_bpf.c` -> `arch/arm64/libc/string.h`
+- `tests/test_seccomp_bpf.c` -> `headers/seccomp_bpf.h`
+- `tests/test_select_map.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_select_map.c` -> `arch/arm64/libc/string.h`
+- `tests/test_select_map.c` -> `headers/select_map.h`
+- `tests/test_settings.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_settings.c` -> `arch/arm64/libc/string.h`
+- `tests/test_settings.c` -> `headers/settings_model.h`
+- `tests/test_sign.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_sign.c` -> `arch/arm64/libc/string.h`
+- `tests/test_sign.c` -> `headers/sign.h`
+- `tests/test_signal.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_signal.c` -> `headers/ksignal.h`
+- `tests/test_startmenu.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_startmenu.c` -> `arch/arm64/libc/string.h`
+- `tests/test_startmenu.c` -> `headers/startmenu_model.h`
+- `tests/test_startmenu.c` -> `headers/ui_font.h`
+- `tests/test_sync.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_sync.c` -> `headers/sync.h`
+- `tests/test_theme.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_theme.c` -> `arch/arm64/libc/string.h`
+- `tests/test_theme.c` -> `progs/nuklear/nuklear_theme.h`
+- `tests/test_tick.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_tick.c` -> `headers/tick.h`
+- `tests/test_tty.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_tty.c` -> `arch/arm64/libc/string.h`
+- `tests/test_tty.c` -> `headers/tty.h`
+- `tests/test_usbblk.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_usbblk.c` -> `drivers/usbblk.c`
+- `tests/test_usbblk.c` -> `drivers/xhci.c`
+- `tests/test_usbblk.c` -> `headers/driver.h`
+- `tests/test_usbblk.c` -> `headers/drivers/usbblk.h`
+- `tests/test_usbhid.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_usbhid.c` -> `arch/arm64/libc/string.h`
+- `tests/test_usbhid.c` -> `drivers/usbhid.c`
+- `tests/test_usbhid.c` -> `drivers/xhci.c`
+- `tests/test_usbhid.c` -> `headers/drivers/usbhid.h`
+- `tests/test_utf8.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_utf8.c` -> `progs/utf8.h`
+- `tests/test_vedit_build.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_vedit_build.c` -> `arch/arm64/libc/string.h`
+- `tests/test_vma.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_vma.c` -> `arch/arm64/libc/stdlib.h`
+- `tests/test_vma.c` -> `headers/vma.h`
+- `tests/test_vma_bench.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_vma_bench.c` -> `arch/arm64/libc/time.h`
+- `tests/test_vma_bench.c` -> `headers/vma.h`
+- `tests/test_wl.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_wl.c` -> `arch/arm64/libc/string.h`
+- `tests/test_wl.c` -> `progs/minios_abi.h`
+- `tests/test_wl.c` -> `progs/nk_palette.h`
+- `tests/test_wl.c` -> `progs/wl/wl_mbox.h`
+- `tests/test_wl.c` -> `progs/wl/wl_mini.h`
+- `tests/test_wl.c` -> `progs/wl/wl_pixbuf.h`
+- `tests/test_wm.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_wm.c` -> `headers/wm_events.h`
+- `tests/test_wm.c` -> `headers/wm_focus.h`
+- `tests/test_wm.c` -> `headers/wm_geom.h`
+- `tests/test_wm.c` -> `headers/wm_gfxview.h`
+- `tests/test_wm.c` -> `headers/wm_layout.h`
+- `tests/test_wm.c` -> `headers/wm_render.h`
+- `tests/test_wm.c` -> `headers/wm_tiling.h`
+- `tests/test_wm.c` -> `headers/wm_window.h`
+- `tests/test_xhci.c` -> `arch/arm64/libc/stdio.h`
+- `tests/test_xhci.c` -> `arch/arm64/libc/stdlib.h`
+- `tests/test_xhci.c` -> `arch/arm64/libc/string.h`
+- `tests/test_xhci.c` -> `drivers/xhci.c`
+- `tests/test_xhci.c` -> `headers/drivers/xhci.h`
+- `tls_test.c` -> `arch/arm64/libc/stdio.h`
+- `tls_test.c` -> `arch/arm64/libc/stdlib.h`
+- `tls_test.c` -> `arch/arm64/libc/string.h`
+- `tls_test.c` -> `headers/tls.h`
+- `tls_test.c` -> `headers/tls_port.h`
+- `tls_test.c` -> `kernel/select.c`
+- `tools/abi_stamp.c` -> `arch/arm64/libc/stdio.h`
+- `tools/abi_stamp.c` -> `progs/minios_abi.h`
+- `tools/boot_wl.py` -> `kernel/select.c`
+- `tools/gdb_repro.py` -> `kernel/select.c`
+- `tools/minios_cli.py` -> `kernel/select.c`
+- `tools/minios_gui.py` -> `kernel/select.c`
+- `tools/repro_gui.py` -> `kernel/select.c`
+- `tools/test_gui_gfxview.py` -> `tools/test_gui_wm.py`
+- `tools/test_gui_menu.py` -> `tools/test_gui_wm.py`
+- `tools/test_gui_pointer.py` -> `tools/test_gui_wm.py`
+- `tools/test_gui_term.py` -> `tools/test_gui_wm.py`
+- `tools/test_gui_zoom.py` -> `tools/test_gui_wm.py`
+- `tools/test_readme_shot.py` -> `tools/test_gui_wm.py`
+- `vma.c` -> `headers/vma.h`
 
-- `drivers/ahci.c` -> kernel.h
-- `drivers/block.c` -> kernel.h
-- `drivers/ide.c` -> kernel.h
-- `drivers/kbd.c` -> kernel.h
-- `drivers/mouse.c` -> kernel.h
-- `drivers/nvme.c` -> kernel.h
-- `drivers/pcm2.c` -> kernel.h
-- `drivers/pcspk.c` -> kernel.h
-- `drivers/rtc.c` -> kernel.h
-- `drivers/sb16.c` -> kernel.h
-- `drivers/usbblk.c` -> kernel.h
-- `drivers/usbhid.c` -> kernel.h
-- `drivers/virtio_blk.c` -> kernel.h
-- `drivers/virtio_net.c` -> kernel.h
-- `drivers/xhci.c` -> kernel.h
-- `fs/ext4.c` -> kernel.h
-- `fs/fat32.c` -> kernel.h
-- `fs/fsimg.c` -> kernel.h
-- `fs/kfile.c` -> kernel.h
-- `fs/minifs.c` -> kernel.h
-- `fs/pcache.c` -> kernel.h
-- `fs/ramdisk.c` -> kernel.h, miniz.h
-- `fs/vfs.c` -> kernel.h
-- `fs/zip.c` -> kernel.h, miniz.h
-- `headers/acpi.h` -> stddef.h, stdint.h
-- `headers/arena.h` -> stddef.h
-- `headers/batch.h` -> stdint.h
-- `headers/cred.h` -> stdint.h
-- `headers/desktop_icons.h` -> stdint.h
-- `headers/desktop_shortcuts.h` -> stdint.h
-- `headers/drivers/mouse.h` -> kernel.h
-- `headers/futex.h` -> stdint.h
-- `headers/kernel/console_in.h` -> kernel.h
-- `headers/kernel/vga_cursor.h` -> kernel.h
-- `headers/ksignal.h` -> stdint.h
-- `headers/leakcheck.h` -> stddef.h, stdio.h, stdlib.h
-- `headers/percpu_rq.h` -> stdint.h
-- `headers/perm.h` -> stdint.h
-- `headers/rcu.h` -> stdint.h
-- `headers/sched.h` -> stdint.h
-- `headers/sync.h` -> stdint.h
-- `headers/tls_port.h` -> fcntl.h, stdio.h, stdlib.h, unistd.h
-- `headers/vga_fb.h` -> stdint.h
-- `kernel.c` -> kernel.h
-- `kernel/abi.c` -> kernel.h
-- `kernel/acpi_hw.c` -> kernel.h
-- `kernel/clip.c` -> kernel.h
-- `kernel/console.c` -> kernel.h, stb/stb_api.h, xxhash.h
-- `kernel/console_in.c` -> kernel.h
-- `kernel/cvm_host.c` -> cvm.h, cvm_jit.h
-- `kernel/editor.c` -> kernel.h
-- `kernel/exec.c` -> kernel.h
-- `kernel/klog.c` -> kernel.h
-- `kernel/loader.c` -> kernel.h
-- `kernel/lz4_kernel.c` -> kernel.h
-- `kernel/minifetch.c` -> kernel.h, stb_api.h
-- `kernel/mm.c` -> kernel.h
-- `kernel/mm/cow.c` -> kernel.h
-- `kernel/mm/paging.c` -> kernel.h
-- `kernel/mm/swap.c` -> kernel.h
-- `kernel/mm/tlb.c` -> kernel.h
-- `kernel/panic.c` -> kernel.h
-- `kernel/printf.c` -> kernel.h
-- `kernel/proc_sec.c` -> kernel.h
-- `kernel/redirect.c` -> kernel.h
-- `kernel/sched.c` -> kernel.h
-- `kernel/scrollback.c` -> kernel.h
-- `kernel/serial.c` -> kernel.h
-- `kernel/shell.c` -> kernel.h, xxhash.h
-- `kernel/signal.c` -> kernel.h
-- `kernel/spawn.c` -> kernel.h
-- `kernel/string.c` -> kernel.h
-- `kernel/symtab.c` -> kernel.h
-- `kernel/syscalls.c` -> kernel.h
-- `kernel/syscalls_proc.c` -> kernel.h
-- `kernel/tick.c` -> stddef.h
-- `kernel/time.c` -> kernel.h
-- `kernel/vga_cursor.c` -> kernel.h
-- `kernel/vga_fb.c` -> kernel.h, stb_api.h
-- `kernel/vga_fx.c` -> kernel.h
-- `mcp/mcp_dbg_driver.py` -> json, os, select, subprocess, sys, tempfile
-- `mcp/mcp_dogfood.py` -> json, os, select, subprocess, sys, tempfile
-- `mcp/minios_addons.py` -> json, os, re, shutil, subprocess, tempfile
-- `mcp/minios_mcp.py` -> atexit, json, os, subprocess, sys, tempfile, threading, tty
-- `mcp/test_minios_mcp.py` -> importlib.util, json, os, select, shutil, subprocess, sys, tempfile, unittest
-- `net/net.c` -> kernel.h
-- `net/rtl8139.c` -> kernel.h
-- `progs/doomedit/doomedit.c` -> math.h, nuklear.h, stdio.h, stdlib.h
-- `progs/doomgeneric/am_map.c` -> stdio.h
-- `progs/doomgeneric/d_event.c` -> stdlib.h
-- `progs/doomgeneric/d_iwad.c` -> ctype.h, stdio.h, stdlib.h, windows.h
-- `progs/doomgeneric/d_loop.c` -> stdlib.h
-- `progs/doomgeneric/d_main.c` -> ctype.h, stdio.h, stdlib.h
-- `progs/doomgeneric/d_net.c` -> stdlib.h
-- `progs/doomgeneric/deh_str.h` -> stdio.h
-- `progs/doomgeneric/doomdef.h` -> stdio.h
-- `progs/doomgeneric/doomgeneric.h` -> stdint.h, stdlib.h
-- `progs/doomgeneric/doomgeneric_minios.c` -> stdint.h, stdio.h, stdlib.h
-- `progs/doomgeneric/doomgeneric_sdl.c` -> stdbool.h, stdio.h, unistd.h
-- `progs/doomgeneric/doomgeneric_soso.c` -> fcntl.h, soso.h, stdio.h, sys/ioctl.h, sys/mman.h, termios.h, unistd.h
-- `progs/doomgeneric/doomgeneric_sosox.c` -> fcntl.h, nano-X.h, soso.h, stdio.h, sys/ioctl.h, termios.h, unistd.h
-- `progs/doomgeneric/doomgeneric_win.c` -> Windows.h, stdio.h
-- `progs/doomgeneric/doomgeneric_xlib.c` -> X11/Xatom.h, X11/Xlib.h, X11/Xutil.h, ctype.h, stdio.h, unistd.h
-- `progs/doomgeneric/doomstat.c` -> stdio.h
-- `progs/doomgeneric/doomtype.h` -> inttypes.h, limits.h, strings.h
-- `progs/doomgeneric/f_finale.c` -> ctype.h, stdio.h
-- `progs/doomgeneric/g_game.c` -> math.h, stdlib.h
-- `progs/doomgeneric/gusconf.c` -> ctype.h, stdio.h, stdlib.h
-- `progs/doomgeneric/hu_lib.c` -> ctype.h
-- `progs/doomgeneric/hu_stuff.c` -> ctype.h
-- `progs/doomgeneric/i_cdmus.c` -> SDL_cdrom.h, stdio.h
-- `progs/doomgeneric/i_endoom.c` -> stdio.h, txt_main.h
-- `progs/doomgeneric/i_input.c` -> ctype.h, fcntl.h, math.h, stdio.h, stdlib.h
-- `progs/doomgeneric/i_joystick.c` -> SDL_joystick.h, stdio.h, stdlib.h
-- `progs/doomgeneric/i_main.c` -> stdio.h
-- `progs/doomgeneric/i_minios_sound.c` -> stdio.h, stdlib.h
-- `progs/doomgeneric/i_scale.c` -> stdio.h, stdlib.h
-- `progs/doomgeneric/i_sound.c` -> SDL_mixer.h, stdio.h, stdlib.h
-- `progs/doomgeneric/i_swap.h` -> SDL_endian.h
-- `progs/doomgeneric/i_system.c` -> CoreFoundation/CFUserNotification.h, stdarg.h, stdio.h, stdlib.h, unistd.h, windows.h
-- `progs/doomgeneric/i_timer.c` -> stdarg.h
-- `progs/doomgeneric/i_video.c` -> fcntl.h, stdarg.h, stdbool.h, stdlib.h, sys/types.h
-- `progs/doomgeneric/info.c` -> stdio.h, stdlib.h
-- `progs/doomgeneric/m_argv.c` -> ctype.h, stdio.h, stdlib.h
-- `progs/doomgeneric/m_bbox.h` -> limits.h
-- `progs/doomgeneric/m_config.c` -> ctype.h, errno.h, stdio.h, stdlib.h
-- `progs/doomgeneric/m_controls.c` -> stdio.h
-- `progs/doomgeneric/m_fixed.c` -> stdlib.h
-- `progs/doomgeneric/m_menu.c` -> ctype.h, stdlib.h
-- `progs/doomgeneric/m_misc.c` -> ctype.h, direct.h, errno.h, io.h, stdio.h, stdlib.h, sys/stat.h, sys/types.h, windows.h
-- `progs/doomgeneric/m_misc.h` -> stdarg.h, stdio.h
-- `progs/doomgeneric/memio.c` -> stdio.h, stdlib.h
-- `progs/doomgeneric/net_defs.h` -> stdio.h
-- `progs/doomgeneric/p_enemy.c` -> stdio.h, stdlib.h
-- `progs/doomgeneric/p_map.c` -> stdio.h, stdlib.h
-- `progs/doomgeneric/p_maputl.c` -> stdlib.h
-- `progs/doomgeneric/p_mobj.c` -> stdio.h
-- `progs/doomgeneric/p_plats.c` -> stdio.h
-- `progs/doomgeneric/p_saveg.c` -> stdio.h, stdlib.h
-- `progs/doomgeneric/p_saveg.h` -> stdio.h
-- `progs/doomgeneric/p_setup.c` -> math.h
-- `progs/doomgeneric/p_spec.c` -> stdlib.h
-- `progs/doomgeneric/p_switch.c` -> stdio.h
-- `progs/doomgeneric/r_data.c` -> stdio.h
-- `progs/doomgeneric/r_main.c` -> math.h, stdlib.h
-- `progs/doomgeneric/r_plane.c` -> stdio.h, stdlib.h
-- `progs/doomgeneric/r_segs.c` -> stdio.h, stdlib.h
-- `progs/doomgeneric/r_things.c` -> stdio.h, stdlib.h
-- `progs/doomgeneric/s_sound.c` -> stdio.h, stdlib.h
-- `progs/doomgeneric/sha1.c` -> assert.h, stdio.h, stdlib.h
-- `progs/doomgeneric/sounds.c` -> stdlib.h
-- `progs/doomgeneric/st_lib.c` -> ctype.h, stdio.h
-- `progs/doomgeneric/st_stuff.c` -> stdio.h
-- `progs/doomgeneric/statdump.c` -> stdio.h, stdlib.h
-- `progs/doomgeneric/v_video.c` -> math.h, png.h, stdio.h
-- `progs/doomgeneric/w_checksum.c` -> stdio.h, stdlib.h
-- `progs/doomgeneric/w_file.c` -> stdio.h
-- `progs/doomgeneric/w_file.h` -> stdio.h
-- `progs/doomgeneric/w_file_stdc.c` -> stdio.h
-- `progs/doomgeneric/w_wad.c` -> ctype.h, stdio.h, stdlib.h
-- `progs/doomgeneric/w_wad.h` -> stdio.h
-- `progs/doomgeneric/wi_stuff.c` -> stdio.h
-- `progs/doomgeneric/z_zone.h` -> stdio.h
-- `progs/file/file.c` -> nuklear.h, stb_image.h, stdint.h, stdio.h, stdlib.h
-- `progs/file/file_assoc.h` -> stddef.h, stdlib.h
-- `progs/freedomui/freedomui_minios.c` -> html_parse.h, link_nav.h, stdint.h, stdio.h, stdlib.h, sys/socket.h, ui.h, unistd.h, url.h
-- `progs/freedomui/media_unavailable.c` -> errno.h, media_decoder.h, stdint.h, sys/types.h, unistd.h
-- `progs/freedomui/platform_minios.c` -> errno.h, malloc.h, platform.h, stdio.h, stdlib.h, sys/syscall.h, unistd.h
-- `progs/freedomui/ps2_keymap.c` -> stddef.h
-- `progs/freedomui/ps2_keymap.h` -> key_event.h, stdint.h
-- `progs/lisp/lisp.c` -> ctype.h, errno.h, inttypes.h, limits.h, stdbool.h, stddef.h, stdint.h, stdio.h, stdlib.h
-- `progs/lua/lua_main.c` -> lauxlib.h, lua.h, lualib.h, stdio.h, stdlib.h
-- `progs/lua/minios.c` -> lauxlib.h, lua.h, stdint.h
-- `progs/micropython/variants/minios/lib/mip.py` -> os, socket, sys
-- `progs/micropython/variants/minios/minios_module.c` -> py/runtime.h, stdint.h
-- `progs/minicraft/minicraft.c` -> math.h, stdint.h, stdio.h, stdlib.h, unistd.h
-- `progs/minios_png.h` -> stdio.h, stdlib.h
-- `progs/nuklear/cvm_emit.c` -> stdio.h, stdlib.h
-- `progs/nuklear/cvm_emit.h` -> stddef.h
-- `progs/nuklear/font8x8.c` -> stdint.h
-- `progs/nuklear/node_editor.c` -> fcntl.h, math.h, nuklear.h, stdio.h, stdlib.h, sys/stat.h, sys/types.h, unistd.h
-- `progs/nuklear/nuklear_minios.c` -> math.h, nuklear.h, stdio.h
-- `progs/nuklear/nuklear_minios.h` -> stdint.h
-- `progs/nuklear/nuklear_theme.c` -> nuklear.h, stdio.h
-- `progs/paint/paint.c` -> nuklear.h, stb_image.h, stdint.h, stdio.h, stdlib.h
-- `progs/piano/piano.c` -> math.h, nuklear.h, stdio.h, stdlib.h
-- `progs/pokemon/minios_stubs/SDL.h` -> stdint.h
-- `progs/pokemon/platform_minios.c` -> gbrt.h, platform_sdl.h, ppu.h, stb_image.h, stdint.h, stdio.h, stdlib.h
-- `progs/quake2generic/q2generic_minios.c` -> client/keys.h, quake2.h, quakegeneric.h, stdint.h, stdlib.h
-- `progs/quake2generic/snddma_minios.c` -> client/client.h, client/snd_loc.h, stdlib.h
-- `progs/src/apsse.c` -> emmintrin.h, pthread.h, stdint.h, stdio.h, sys/mman.h
-- `progs/src/cvmfmt.c` -> stdio.h
-- `progs/src/fptest.c` -> stdio.h
-- `progs/src/freedom.c` -> stdio.h, sys/socket.h, unistd.h
-- `progs/src/freedom_wl.c` -> stdint.h, stdio.h, sys/socket.h, unistd.h
-- `progs/src/getty.c` -> stdint.h
-- `progs/src/login.c` -> stdint.h
-- `progs/src/lxabi.c` -> dirent.h, errno.h, fcntl.h, poll.h, pthread.h, stdint.h, stdio.h, stdlib.h, sys/eventfd.h, sys/ioctl.h, sys/resource.h, sys/stat.h, sys/syscall.h, sys/sysinfo.h, sys/uio.h, sys/wait.h, unistd.h
-- `progs/src/lxnet.c` -> arpa/inet.h, errno.h, fcntl.h, netdb.h, netinet/in.h, netinet/tcp.h, poll.h, stdio.h, stdlib.h, sys/ioctl.h, sys/socket.h, sys/uio.h, unistd.h
-- `progs/src/lxproc.c` -> errno.h, stdint.h, stdio.h, sys/wait.h, unistd.h
-- `progs/src/lxsecc.c` -> errno.h, linux/audit.h, linux/filter.h, linux/seccomp.h, stddef.h, stdio.h, stdlib.h, sys/mman.h, sys/prctl.h, sys/syscall.h, sys/wait.h, unistd.h
-- `progs/src/lxsel.c` -> errno.h, stdio.h, sys/select.h, sys/syscall.h, unistd.h
-- `progs/src/lxtls.c` -> curl/curl.h, openssl/err.h, openssl/evp.h, openssl/rand.h, stdio.h
-- `progs/src/opl3.c` -> stdint.h, stdio.h
-- `progs/src/pip.c` -> errno.h, stdint.h, stdio.h, stdlib.h, unistd.h
-- `progs/src/sbtone.c` -> math.h, stdio.h
-- `progs/src/sh.c` -> stdint.h
-- `progs/src/shell.py` -> os, sys
-- `progs/src/test.py` -> sys
-- `progs/src/test_py.py` -> asyncio, os, select, socket, sys
-- `progs/src/thdemo.c` -> stdio.h
-- `progs/tls_u/tls_u_main.c` -> arpa/inet.h, netdb.h, netinet/in.h, stdarg.h, stdio.h, stdlib.h, sys/socket.h, sys/types.h, unistd.h
-- `progs/tls_u/tls_u_port.c` -> arpa/inet.h, fcntl.h, netdb.h, netinet/in.h, poll.h, stdio.h, stdlib.h, sys/socket.h, sys/types.h, unistd.h
-- `progs/topogpt3/topogpt3.c` -> stdio.h, stdlib.h
-- `progs/vedit/vedit.c` -> nuklear.h, stdint.h, stdio.h, stdlib.h, sys/stat.h
-- `progs/wl/wl_pixbuf.h` -> stddef.h, stdlib.h
-- `progs/wl/wlcomp.c` -> stdio.h, stdlib.h, unistd.h
-- `qga.c` -> kernel.h
-- `smp.c` -> kernel.h
-- `tests/stubs/kernel.h` -> stdarg.h, stdint.h, stdio.h, stdlib.h
-- `tests/test_abi.c` -> stdio.h
-- `tests/test_acpi.c` -> stdio.h
-- `tests/test_arena.c` -> stdio.h
-- `tests/test_batch.c` -> stdio.h
-- `tests/test_blur.c` -> stdio.h
-- `tests/test_chrome.c` -> stdio.h
-- `tests/test_cred.c` -> stdio.h
-- `tests/test_dock.c` -> stdio.h
-- `tests/test_doom_pwad.py` -> os, struct, sys, unittest
-- `tests/test_driver.c` -> assert.h, stdio.h
-- `tests/test_ext4.c` -> kernel.h, stdio.h, stdlib.h
-- `tests/test_fat32.c` -> kernel.h, stdio.h, stdlib.h
-- `tests/test_fault.c` -> stdio.h
-- `tests/test_file_assoc.c` -> stdio.h
-- `tests/test_freedom_wl.c` -> stdio.h
-- `tests/test_freedomui.c` -> stdio.h
-- `tests/test_futex.c` -> stdio.h
-- `tests/test_fx.c` -> stdio.h
-- `tests/test_hal_io.c` -> stdio.h
-- `tests/test_httpd.c` -> stdio.h
-- `tests/test_jelly.c` -> stdio.h
-- `tests/test_ktime.c` -> stdio.h
-- `tests/test_ldso.c` -> stdio.h
-- `tests/test_leakcheck.c` -> stdio.h
-- `tests/test_minifs_tools.py` -> os, struct, subprocess, sys, tempfile, unittest
-- `tests/test_minios_png.c` -> stdio.h, stdlib.h
-- `tests/test_mip.py` -> http.server, importlib.util, os, subprocess, tempfile, threading, unittest
-- `tests/test_modifiers.c` -> stdio.h
-- `tests/test_notify.c` -> stdio.h
-- `tests/test_paint.c` -> stdio.h
-- `tests/test_panic.c` -> stdio.h
-- `tests/test_pcache.c` -> kernel.h, stdio.h, stdlib.h
-- `tests/test_pci.c` -> stdio.h
-- `tests/test_pcm.c` -> stdio.h, stdlib.h
-- `tests/test_percpu_rq.c` -> stdio.h
-- `tests/test_perm.c` -> stdio.h
-- `tests/test_pipe.c` -> stdio.h
-- `tests/test_ps2_keymap.c` -> stdio.h, xkbcommon/xkbcommon-keysyms.h
-- `tests/test_randmix.c` -> stdio.h
-- `tests/test_rcu.c` -> stdio.h
-- `tests/test_rtc.c` -> stdio.h
-- `tests/test_sanitize.c` -> stdio.h
-- `tests/test_seccomp_bpf.c` -> stddef.h, stdio.h
-- `tests/test_select_map.c` -> stdio.h
-- `tests/test_sign.c` -> stdio.h
-- `tests/test_signal.c` -> stddef.h, stdio.h
-- `tests/test_sync.c` -> stdio.h
-- `tests/test_theme.c` -> stdio.h
-- `tests/test_tick.c` -> stdio.h
-- `tests/test_tty.c` -> stdio.h
-- `tests/test_usbblk.c` -> stdio.h
-- `tests/test_usbhid.c` -> stdio.h
-- `tests/test_vedit_build.c` -> stdio.h
-- `tests/test_vma.c` -> stdio.h, stdlib.h
-- `tests/test_vma_bench.c` -> stdio.h
-- `tests/test_wl.c` -> malloc.h, stdio.h
-- `tests/test_wm.c` -> stdio.h
-- `tests/test_xhci.c` -> stdio.h, stdlib.h
-- `tls_test.c` -> arpa/inet.h, netinet/in.h, stdio.h, stdlib.h, sys/select.h, sys/socket.h, tls_test_roots.h, unistd.h
-- `tools/abi_stamp.c` -> stdio.h
-- `tools/boot_wl.py` -> json, os, pty, select, socket, subprocess, sys, tempfile, termios, tty
-- `tools/check_abi_numbers.py` -> os, re, sys
-- `tools/check_addons.py` -> argparse, importlib.util, os, sys
-- `tools/check_cohesion.py` -> argparse, json, os, sys
-- `tools/check_complexity.py` -> argparse, os, re, sys
-- `tools/check_fork_stubs.py` -> re, sys
-- `tools/check_kb_sync.py` -> argparse, os, subprocess, sys
-- `tools/check_mutant_anchors.py` -> pathlib, subprocess, sys, tempfile
-- `tools/check_provenance.py` -> glob, json, sys
-- `tools/check_spin_discipline.py` -> os, re, sys
-- `tools/check_surprising.py` -> argparse, collections, json, os, sys
-- `tools/check_syscall_sanitize.py` -> re, sys
-- `tools/clip_bridge.py` -> re, sys
-- `tools/doom_pwad.py` -> math, struct, sys
-- `tools/gdb_repro.py` -> importlib.util, os, pty, select, socket, subprocess
-- `tools/gen_avatar.py` -> PIL, argparse, os, sys, tempfile
-- `tools/gen_desktop_pngs.py` -> PIL, argparse, os, sys
-- `tools/gen_icons.py` -> os, struct, sys, zlib
-- `tools/gen_minifs.py` -> os
-- `tools/gen_zip_fixtures.py` -> os, sys, zipfile
-- `tools/kernel_feature_survey.py` -> os, re, sys
-- `tools/minifs_dump.py` -> struct, sys
-- `tools/minifs_fsck.py` -> os, struct, sys
-- `tools/minifs_saves.py` -> os, struct, sys
-- `tools/minios_cli.py` -> json, os, select, subprocess, sys, tempfile
-- `tools/minios_gui.py` -> json, os, pty, select, socket, subprocess, sys, tempfile
-- `tools/minios_hyper.py` -> PIL, json, os, socket, struct, subprocess, sys, tempfile, threading
-- `tools/mkcpyzip.py` -> os, sys, zipfile
-- `tools/mkfs.minifs.py` -> os, struct, sys
-- `tools/mkpak1.py` -> os, struct, sys
-- `tools/mkramdisk.py` -> os, re, struct, sys, zlib
-- `tools/mkvocab.py` -> json, struct, sys
-- `tools/probe_compute_vga.py` -> PIL, json, os, socket, subprocess, sys, tempfile
-- `tools/probe_minicraft.py` -> json, os, re, socket, subprocess, sys, tempfile
-- `tools/qga_client.py` -> json, os, socket, sys
-- `tools/repro_gui.py` -> json, os, pty, select, socket, subprocess, sys, tempfile
-- `tools/sign_elf.py` -> hashlib, nacl.bindings, os, struct, sys
-- `tools/test_call_align.py` -> os, shutil, subprocess, sys, tempfile
-- `tools/test_gui_fashion.py` -> PIL, json, os, socket, subprocess, sys, tempfile, threading
-- `tools/test_gui_freedom.py` -> PIL, json, os, socket, subprocess, sys, tempfile, threading
-- `tools/test_gui_gfxview.py` -> PIL, os, sys
-- `tools/test_gui_icon_cwd.py` -> PIL, json, os, socket, subprocess, sys, tempfile, threading
-- `tools/test_gui_menu.py` -> os, sys
-- `tools/test_gui_wm.py` -> PIL, json, os, socket, subprocess, sys, tempfile, threading
-- `tools/test_gui_zoom.py` -> PIL, os, sys
-- `tools/test_http_server.py` -> fcntl, http.server, struct, sys
-- `tools/test_lisp.py` -> argparse, os, shutil, subprocess, sys, tempfile
-- `tools/test_net_fixture.py` -> socket, sys, threading
-- `tools/test_readme_shot.py` -> PIL, argparse, os, shutil, sys, tempfile
-- `tools/tls_test.py` -> datetime, os, re, shlex, socket, ssl, subprocess, sys, threading
-- `tools/update_sources.py` -> __future__, argparse, dataclasses, datetime, json, pathlib, subprocess, sys
-- `tools/wm_layout_sync.py` -> __future__, argparse, pathlib, re, sys
 
+Next: [ARCHITECTURE_p5.md](ARCHITECTURE_p5.md)

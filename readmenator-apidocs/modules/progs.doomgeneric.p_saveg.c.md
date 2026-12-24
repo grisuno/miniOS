@@ -22,6 +22,7 @@ flowchart LR
     n_progs_doomgeneric_p_saveg_c__P_TempSaveGameFile(["P_TempSaveGameFile"])
     n_progs_doomgeneric_m_misc_h__M_StringJoin["m_misc.M_StringJoin"]
     n_progs_doomgeneric_p_saveg_c__P_SaveGameFile(["P_SaveGameFile"])
+    n_arch_arm64_libc_stdlib_h__malloc["stdlib.malloc"]
     n_progs_doomgeneric_deh_str_h__DEH_snprintf["deh_str.DEH_snprintf"]
     n_progs_doomgeneric_m_misc_h__M_snprintf["m_misc.M_snprintf"]
     n_progs_doomgeneric_p_saveg_c__P_WriteSaveGameHeader(["P_WriteSaveGameHeader"])
@@ -40,6 +41,7 @@ flowchart LR
     n_progs_doomgeneric_p_plats_c__P_AddActivePlat["p_plats.P_AddActivePlat"]
     n_progs_doomgeneric_p_saveg_c__saveg_write_think_t --> n_progs_doomgeneric_p_saveg_c__saveg_read_think_t
     n_progs_doomgeneric_p_saveg_c__P_TempSaveGameFile -.-> n_progs_doomgeneric_m_misc_h__M_StringJoin
+    n_progs_doomgeneric_p_saveg_c__P_SaveGameFile -.-> n_arch_arm64_libc_stdlib_h__malloc
     n_progs_doomgeneric_p_saveg_c__P_SaveGameFile -.-> n_progs_doomgeneric_deh_str_h__DEH_snprintf
     n_progs_doomgeneric_p_saveg_c__P_SaveGameFile -.-> n_progs_doomgeneric_m_misc_h__M_snprintf
     n_progs_doomgeneric_p_saveg_c__P_WriteSaveGameHeader -.-> n_progs_doomgeneric_g_game_h__G_VanillaVersionCode
@@ -96,7 +98,7 @@ char *P_SaveGameFile(int slot)
 
 **Returns:** `char *`
 
-*Calls:* [`DEH_snprintf`](progs.doomgeneric.deh_str.h.md#deh_snprintf), [`M_snprintf`](progs.doomgeneric.m_misc.h.md#m_snprintf)
+*Calls:* [`malloc`](arch.arm64.libc.stdlib.h.md#malloc), [`DEH_snprintf`](progs.doomgeneric.deh_str.h.md#deh_snprintf), [`M_snprintf`](progs.doomgeneric.m_misc.h.md#m_snprintf)
 
 ---
 

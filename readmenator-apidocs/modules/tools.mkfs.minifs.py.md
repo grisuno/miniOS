@@ -1,6 +1,6 @@
 # `tools.mkfs.minifs`
 
-> Source: [tools/mkfs.minifs.py:1](../../tools/mkfs.minifs.py#L1) | language `py` | coverage 20.8% | [API index](../index.md)
+> Source: [tools/mkfs.minifs.py:1](../../tools/mkfs.minifs.py#L1) | language `py` | coverage 24.0% | [API index](../index.md)
 
 mkfs.minifs.py - Create a MiniFS filesystem image for MiniOS.
 
@@ -11,8 +11,8 @@ Usage: python3 mkfs.minifs.py <output_file> <total_blocks> [files...]
 ## Contents
 
 - **Classes:** [`MiniFS`](#minifs)
-- **Functions:** [`roundup4`](#roundup4), [`div_round_up`](#div_round_up), [`crc16`](#crc16), [`crc32`](#crc32), [`count_free`](#count_free), [`file_mode`](#file_mode), [`main`](#main)
-- **Constants:** [`MAGIC`](#magic), [`VERSION`](#version), [`BLOCK_SIZE`](#block_size), [`ROOT_INODE`](#root_inode), [`INODE_TABLE_BLOCKS`](#inode_table_blocks), [`S_IFREG`](#s_ifreg), [`S_IFDIR`](#s_ifdir), [`FT_FILE`](#ft_file), [`FT_DIR`](#ft_dir), [`DIR_ENTRY_HDR_SIZE`](#dir_entry_hdr_size)
+- **Functions:** [`roundup4`](#roundup4), [`div_round_up`](#div_round_up), [`crc16`](#crc16), [`crc32`](#crc32), [`count_free`](#count_free), [`file_mode`](#file_mode), [`write_sparse`](#write_sparse), [`main`](#main)
+- **Constants:** [`MAGIC`](#magic), [`VERSION`](#version), [`BLOCK_SIZE`](#block_size), [`ROOT_INODE`](#root_inode), [`INODE_TABLE_BLOCKS`](#inode_table_blocks), [`S_IFREG`](#s_ifreg), [`S_IFDIR`](#s_ifdir), [`FT_FILE`](#ft_file), [`FT_DIR`](#ft_dir), [`DIR_ENTRY_HDR_SIZE`](#dir_entry_hdr_size), [`SPARSE_CHUNK`](#sparse_chunk)
 
 ## Call Graph
 
@@ -524,17 +524,45 @@ them, they are never execve targets.
 
 ---
 
+<a id="write_sparse"></a>
+
+### `write_sparse`
+
+`function` | [tools/mkfs.minifs.py:292](../../tools/mkfs.minifs.py#L292)
+
+```python
+def write_sparse(output, image)
+```
+
+Write image to output, leaving all-zero chunks as holes in the file.
+
+The result is byte-identical to a plain write; on a filesystem with
+sparse-file support the empty tail of the volume takes no disk space.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `output` |  |  |  |
+| `image` |  |  |  |
+
+*Calls:* [`bytes`](headers.sched.h.md#bytes)
+
+*Called by:* [`main`](#main)
+
+---
+
 <a id="main"></a>
 
 ### `main`
 
-`function` | [tools/mkfs.minifs.py:289](../../tools/mkfs.minifs.py#L289)
+`function` | [tools/mkfs.minifs.py:310](../../tools/mkfs.minifs.py#L310)
 
 ```python
 def main()
 ```
 
-*Calls:* [`MiniFS.__init__`](#minifs-__init__), [`MiniFS.serialize`](#minifs-serialize), [`MiniFS.write_dir`](#minifs-write_dir), [`MiniFS.write_file`](#minifs-write_file), [`file_mode`](#file_mode)
+*Calls:* [`MiniFS.__init__`](#minifs-__init__), [`MiniFS.serialize`](#minifs-serialize), [`MiniFS.write_dir`](#minifs-write_dir), [`MiniFS.write_file`](#minifs-write_file), [`file_mode`](#file_mode), [`write_sparse`](#write_sparse)
 
 ---
 
@@ -656,6 +684,18 @@ FT_DIR = 2
 
 ```python
 DIR_ENTRY_HDR_SIZE = 8
+```
+
+---
+
+<a id="sparse_chunk"></a>
+
+### `SPARSE_CHUNK`
+
+`constant` | [tools/mkfs.minifs.py:289](../../tools/mkfs.minifs.py#L289)
+
+```python
+SPARSE_CHUNK = 65536
 ```
 
 ---

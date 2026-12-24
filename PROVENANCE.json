@@ -15,7 +15,9 @@
     "progs/lua",
     "progs/micropython",
     "progs/nuklear",
-    "progs/quake2generic"
+    "progs/quake2generic",
+    "progs/etc/ui.fnt",
+    "progs/etc/term.fnt"
   ],
   "entries": {
     "third_party/dlmalloc": {
@@ -72,6 +74,16 @@
       "origin": "copyleft",
       "license": "GPL-2.0",
       "upstream": "id Software, Quake II; quake2generic port"
+    },
+    "progs/etc/ui.fnt": {
+      "origin": "permissive",
+      "license": "Bitstream-Vera (DejaVu)",
+      "upstream": "DejaVu Sans, dejavu-fonts.github.io; rasterized by tools/mk_ui_font.py"
+    },
+    "progs/etc/term.fnt": {
+      "origin": "permissive",
+      "license": "Bitstream-Vera (DejaVu)",
+      "upstream": "DejaVu Sans Mono, dejavu-fonts.github.io; rasterized by tools/mk_ui_font.py"
     }
   }
 }

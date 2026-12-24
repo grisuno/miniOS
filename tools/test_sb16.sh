@@ -24,7 +24,7 @@ IMAGE="$ROOT/os.img"
 LOG="${TMPDIR:-/tmp}/test_sb16.log"
 MIN_BUFFERS="${MIN_BUFFERS:-30}"
 
-pkill -9 -f "$QEMU" 2>/dev/null || true
+pkill -9 -f "$QEMU.*$ROOT/" 2>/dev/null || true
 sleep 0.5
 
 {

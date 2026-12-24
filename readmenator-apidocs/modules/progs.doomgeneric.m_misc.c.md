@@ -30,11 +30,15 @@ flowchart LR
     n_progs_doomgeneric_i_system_h__I_Error["i_system.I_Error"]
     n_progs_doomgeneric_z_zone_h__Z_Malloc["z_zone.Z_Malloc"]
     n_progs_doomgeneric_m_misc_c__M_ExtractFileBase(["M_ExtractFileBase"])
-    n_kernel_string_c__memset["string.memset"]
+    n_arch_arm64_libc_string_h__memset["string.memset"]
+    n_arch_arm64_libc_string_h__strlen["string.strlen"]
     n_progs_doomgeneric_m_misc_c__M_StrCaseStr(["M_StrCaseStr"])
     n_progs_doomgeneric_doomtype_h__strncasecmp["doomtype.strncasecmp"]
     n_progs_doomgeneric_m_misc_c__M_StringDuplicate(["M_StringDuplicate"])
+    n_arch_arm64_libc_stdlib_h__malloc["stdlib.malloc"]
     n_progs_topogpt3_topogpt3_c__strstr["topogpt3.strstr"]
+    n_progs_doomgeneric_m_misc_c__M_StringStartsWith(["M_StringStartsWith"])
+    n_progs_doomgeneric_m_misc_c__M_StringEndsWith(["M_StringEndsWith"])
     n_progs_doomgeneric_m_misc_c__M_ReadFile --> n_progs_doomgeneric_m_misc_c__M_FileLength
     n_progs_doomgeneric_m_misc_c__M_TempFile --> n_progs_doomgeneric_m_misc_c__M_StringJoin
     n_progs_doomgeneric_m_misc_c__M_StringReplace --> n_progs_doomgeneric_m_misc_c__M_StringCopy
@@ -45,12 +49,20 @@ flowchart LR
     n_progs_doomgeneric_m_misc_c__M_snprintf --> n_progs_doomgeneric_m_misc_c__M_vsnprintf
     n_progs_doomgeneric_m_misc_c__M_ReadFile -.-> n_progs_doomgeneric_i_system_h__I_Error
     n_progs_doomgeneric_m_misc_c__M_ReadFile -.-> n_progs_doomgeneric_z_zone_h__Z_Malloc
-    n_progs_doomgeneric_m_misc_c__M_ExtractFileBase -.-> n_kernel_string_c__memset
+    n_progs_doomgeneric_m_misc_c__M_ExtractFileBase -.-> n_arch_arm64_libc_string_h__memset
+    n_progs_doomgeneric_m_misc_c__M_ExtractFileBase -.-> n_arch_arm64_libc_string_h__strlen
+    n_progs_doomgeneric_m_misc_c__M_StrCaseStr -.-> n_arch_arm64_libc_string_h__strlen
     n_progs_doomgeneric_m_misc_c__M_StrCaseStr -.-> n_progs_doomgeneric_doomtype_h__strncasecmp
+    n_progs_doomgeneric_m_misc_c__M_StringDuplicate -.-> n_arch_arm64_libc_string_h__strlen
     n_progs_doomgeneric_m_misc_c__M_StringDuplicate -.-> n_progs_doomgeneric_i_system_h__I_Error
+    n_progs_doomgeneric_m_misc_c__M_StringReplace -.-> n_arch_arm64_libc_stdlib_h__malloc
+    n_progs_doomgeneric_m_misc_c__M_StringReplace -.-> n_arch_arm64_libc_string_h__strlen
     n_progs_doomgeneric_m_misc_c__M_StringReplace -.-> n_progs_doomgeneric_i_system_h__I_Error
     n_progs_doomgeneric_m_misc_c__M_StringReplace -.-> n_progs_topogpt3_topogpt3_c__strstr
-    n_progs_doomgeneric_m_misc_c__M_StringJoin -.-> n_progs_doomgeneric_i_system_h__I_Error
+    n_progs_doomgeneric_m_misc_c__M_StringCopy -.-> n_arch_arm64_libc_string_h__strlen
+    n_progs_doomgeneric_m_misc_c__M_StringConcat -.-> n_arch_arm64_libc_string_h__strlen
+    n_progs_doomgeneric_m_misc_c__M_StringStartsWith -.-> n_arch_arm64_libc_string_h__strlen
+    n_progs_doomgeneric_m_misc_c__M_StringEndsWith -.-> n_arch_arm64_libc_string_h__strlen
 ```
 
 ## Functions
@@ -226,7 +238,7 @@ void M_ExtractFileBase(char *path, char *dest)
 | `path` | `char *` |  |  |
 | `dest` | `char *` |  |  |
 
-*Calls:* [`memset`](kernel.string.c.md#memset)
+*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset), [`strlen`](arch.arm64.libc.string.h.md#strlen)
 
 ---
 
@@ -267,7 +279,7 @@ char *M_StrCaseStr(char *haystack, char *needle)
 
 **Returns:** `char *`
 
-*Calls:* [`strncasecmp`](progs.doomgeneric.doomtype.h.md#strncasecmp)
+*Calls:* [`strlen`](arch.arm64.libc.string.h.md#strlen), [`strncasecmp`](progs.doomgeneric.doomtype.h.md#strncasecmp)
 
 ---
 
@@ -289,7 +301,7 @@ char *M_StringDuplicate(const char *orig)
 
 **Returns:** `char *`
 
-*Calls:* [`I_Error`](progs.doomgeneric.i_system.h.md#i_error)
+*Calls:* [`strlen`](arch.arm64.libc.string.h.md#strlen), [`I_Error`](progs.doomgeneric.i_system.h.md#i_error)
 
 ---
 
@@ -313,7 +325,7 @@ char *M_StringReplace(const char *haystack, const char *needle, const char *repl
 
 **Returns:** `char *`
 
-*Calls:* [`I_Error`](progs.doomgeneric.i_system.h.md#i_error), [`M_StringCopy`](#m_stringcopy), [`strstr`](progs.topogpt3.topogpt3.c.md#strstr)
+*Calls:* [`malloc`](arch.arm64.libc.stdlib.h.md#malloc), [`strlen`](arch.arm64.libc.string.h.md#strlen), [`I_Error`](progs.doomgeneric.i_system.h.md#i_error), [`M_StringCopy`](#m_stringcopy), [`strstr`](progs.topogpt3.topogpt3.c.md#strstr)
 
 ---
 
@@ -336,6 +348,8 @@ boolean M_StringCopy(char *dest, const char *src, size_t dest_size)
 | `dest_size` | `size_t` |  |  |
 
 **Returns:** `boolean`
+
+*Calls:* [`strlen`](arch.arm64.libc.string.h.md#strlen)
 
 *Called by:* [`D_DoomMain`](progs.doomgeneric.d_main.c.md#d_doommain), [`G_DoSaveGame`](progs.doomgeneric.g_game.c.md#g_dosavegame), [`G_LoadGame`](progs.doomgeneric.g_game.c.md#g_loadgame), [`G_SaveGame`](progs.doomgeneric.g_game.c.md#g_savegame), [`G_Ticker`](progs.doomgeneric.g_game.c.md#g_ticker), [`HU_Responder`](progs.doomgeneric.hu_stuff.c.md#hu_responder), [`M_Drawer`](progs.doomgeneric.m_menu.c.md#m_drawer), [`M_LoadSelect`](progs.doomgeneric.m_menu.c.md#m_loadselect), [`M_ReadSaveStrings`](progs.doomgeneric.m_menu.c.md#m_readsavestrings), [`M_Responder`](progs.doomgeneric.m_menu.c.md#m_responder), [`M_SaveSelect`](progs.doomgeneric.m_menu.c.md#m_saveselect), [`M_StringConcat`](#m_stringconcat) and 3 more
 
@@ -361,7 +375,7 @@ boolean M_StringConcat(char *dest, const char *src, size_t dest_size)
 
 **Returns:** `boolean`
 
-*Calls:* [`M_StringCopy`](#m_stringcopy)
+*Calls:* [`strlen`](arch.arm64.libc.string.h.md#strlen), [`M_StringCopy`](#m_stringcopy)
 
 *Called by:* [`M_StringJoin`](#m_stringjoin)
 
@@ -386,6 +400,8 @@ boolean M_StringStartsWith(const char *s, const char *prefix)
 
 **Returns:** `boolean`
 
+*Calls:* [`strlen`](arch.arm64.libc.string.h.md#strlen)
+
 ---
 
 <a id="m_stringendswith"></a>
@@ -406,6 +422,8 @@ boolean M_StringEndsWith(const char *s, const char *suffix)
 | `suffix` | `char *` |  |  |
 
 **Returns:** `boolean`
+
+*Calls:* [`strlen`](arch.arm64.libc.string.h.md#strlen)
 
 *Called by:* [`D_DoomMain`](progs.doomgeneric.d_main.c.md#d_doommain)
 
@@ -430,7 +448,7 @@ char *M_StringJoin(const char *s, ...)
 
 **Returns:** `char *`
 
-*Calls:* [`I_Error`](progs.doomgeneric.i_system.h.md#i_error), [`M_StringConcat`](#m_stringconcat), [`M_StringCopy`](#m_stringcopy)
+*Calls:* [`malloc`](arch.arm64.libc.stdlib.h.md#malloc), [`strlen`](arch.arm64.libc.string.h.md#strlen), [`I_Error`](progs.doomgeneric.i_system.h.md#i_error), [`M_StringConcat`](#m_stringconcat), [`M_StringCopy`](#m_stringcopy)
 
 *Called by:* [`M_TempFile`](#m_tempfile)
 
@@ -509,6 +527,8 @@ char *M_OEMToUTF8(const char *oem)
 | `oem` | `char *` |  |  |
 
 **Returns:** `char *`
+
+*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free), [`malloc`](arch.arm64.libc.stdlib.h.md#malloc), [`strlen`](arch.arm64.libc.string.h.md#strlen)
 
 ---
 

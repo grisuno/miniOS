@@ -56,7 +56,7 @@ cleanup_stale_qemu() {
     # stale guest would survive holding the image lock. Match the command
     # line instead; at this point no qemu of ours is running, so the only
     # matches are stale ones.
-    pkill -9 -f "$QEMU" 2>/dev/null || true
+    pkill -9 -f "$QEMU.*$HERE/" 2>/dev/null || true
     sleep 0.5
 }
 
@@ -77,7 +77,7 @@ scenario() {
         printf '%s\n' "$cmds"
     } | timeout "$tmo" "$QEMU" \
         -drive "file=$IMAGE,format=raw,if=ide" -m "$MEM" \
-        -nic user,model=rtl8139 \
+        -nic "${SCENARIO_NIC:-user,model=rtl8139}" \
         -display none -serial stdio -no-reboot $SCENARIO_QEMU_ARGS > "$LOG" 2>&1
     LAST_RC=$?
     if [ "$LAST_RC" -eq 124 ]; then
@@ -278,6 +278,11 @@ expect "smp: 2 CPU(s)"
 expect "cpu0 lapic=0 BSP"
 expect "cpu1 lapic=1 AP"
 expect "bad_gs=0"
+
+scenario_smp "the tick counter counts one processor" "clock
+poweroff"
+expect "ticks per second steady"
+refute "WRONG"
 
 scenario_smp "LAPIC timer is PIT-calibrated per boot" "smp
 poweroff"
@@ -522,6 +527,9 @@ poweroff"
 expect "nx: jumping to stack"
 expect "EXCEPTION 0000000e err=00000015"
 refute "exit code: 0"
+expect "bin/nx.elf: stopped by a memory fault"
+expect "exit code: 139"
+refute "not found"
 
 scenario "mprotect guards pages and faults on violation" "run bin/mprot.elf
 poweroff"
@@ -659,6 +667,10 @@ refute "UNIMPL"
 # Static CPython and the pip launcher (docs/spec/python.md): the bare
 # `pip`/`pip3` commands forward their arguments to `python3 -m pip`
 # through the process-note launcher, and an offline wheel install works.
+scenario "a program turns terminal echo off" "python3 -c 'import termios as t; a=t.tcgetattr(0); b=list(a); b[3]&=~t.ECHO; t.tcsetattr(0,0,b); print(\"echo-off\", not t.tcgetattr(0)[3]&t.ECHO); t.tcsetattr(0,0,a)'
+poweroff" 400
+expect "echo-off True"
+
 scenario "cpython runs and pip installs a wheel by command name" "pip --version
 pip3 --version
 python3 -c \"print('cpython-ok', 6 * 7)\"
@@ -1098,7 +1110,7 @@ scenario "vedit kill-line without yank deletes" $'vedit kd.txt\nworld\x01\x0bWID
 expect "^WIDE$"
 refute "^world$"
 
-scenario "nested spawn from a background interpreter reaps its child" $'echo import minios > /tmp/mbg.py\necho print(\'M\'+\'BG\') >> /tmp/mbg.py\necho print(minios.run(\'/bin/cp\',[\'/src/hello.c\',\'/tmp/mbg_out.c\'])) >> /tmp/mbg.py\necho print(\'M\'+\'BGEND\') >> /tmp/mbg.py\nrun micropython.elf /tmp/mbg.py &\nsleep 25\npoweroff'
+scenario "nested spawn from a background interpreter reaps its child" $'echo import minios > /tmp/mbg.py\necho "print(\'M\'+\'BG\')" >> /tmp/mbg.py\necho "print(minios.run(\'/bin/cp\',[\'/src/hello.c\',\'/tmp/mbg_out.c\']))" >> /tmp/mbg.py\necho "print(\'M\'+\'BGEND\')" >> /tmp/mbg.py\nrun micropython.elf /tmp/mbg.py &\nsleep 25\npoweroff'
 expect "MBG"
 expect "MBGEND"
 
@@ -1285,6 +1297,136 @@ expect "ahci-persist-7"
 SCENARIO_QEMU_ARGS=""
 IMAGE="$AHCI_SAVED_IMAGE"
 rm -f "$HERE/build/ahci-bdd.img"
+
+# Real-hardware boot paths: the stock os.img, no IDE disk, written to and
+# read back by the next boot. The hybrid image carries a system partition, so
+# the same file boots under UEFI (docs/spec/build-run.md, "Boot matrix").
+# smm=off for the reason given above for AHCI.
+hybrid_boot() {
+    SCENARIO="$1"
+    local firmware="$2" cmds="$3"
+    if ! should_run; then echo "--- $SCENARIO (SKIP)"; SKIP=1; return 0; fi
+    if [ "$firmware" = "uefi" ] && [ ! -f "$OVMF_CODE" ]; then
+        echo "--- $SCENARIO (SKIP: no OVMF)"
+        SKIP=1
+        return 0
+    fi
+    SKIP=0
+    echo "--- $SCENARIO"
+    cleanup_stale_qemu
+    local fw=()
+    if [ "$firmware" = "uefi" ]; then
+        local vars="$HERE/build/ovmf_vars.fd"
+        cp "${OVMF_CODE/CODE/VARS}" "$vars"
+        fw=(-drive "if=pflash,format=raw,readonly=on,file=$OVMF_CODE"
+            -drive "if=pflash,format=raw,file=$vars")
+    fi
+    {
+        sleep "$BOOT_WAIT"
+        wait_for "miniOS> " "${PROMPT_WAIT:-120}"
+        printf '%s\n' "$cmds"
+    } | timeout "$TMO" "$QEMU" "${fw[@]}" \
+        -drive "file=$HERE/build/hybrid-bdd.img,format=raw,if=none,id=d0" \
+        -machine pc,smm=off -device nvme,serial=bdd,drive=d0,bootindex=1 -m "$MEM" -nic none \
+        -display none -serial stdio -no-reboot > "$LOG" 2>&1
+    if [ $? -eq 124 ]; then
+        echo "    NOTE: timed out (guest did not power off)"
+    fi
+}
+cp "$IMAGE" "$HERE/build/hybrid-bdd.img"
+hybrid_boot "hybrid nvme-only machine boots under BIOS and writes MiniFS" bios "echo nvme-persist-7 > sata/n.txt
+poweroff"
+expect "block: backend=nvme"
+expect "minifs: mounted"
+expect "powering off"
+hybrid_boot "hybrid nvme-only machine boots the same image under UEFI" uefi "cat sata/n.txt
+poweroff"
+expect "uefi: exited boot services"
+expect "block: backend=nvme"
+expect "nvme-persist-7"
+# 32-bit firmware on a 64-bit processor (Debian package ovmf-ia32).
+OVMF_SAVED_CODE="$OVMF_CODE"
+OVMF_CODE="${OVMF32_CODE:-/usr/share/OVMF/OVMF32_CODE_4M.fd}"
+hybrid_boot "hybrid image boots under 32-bit UEFI firmware" uefi "cat sata/n.txt
+poweroff"
+expect "uefi: exited boot services"
+expect "block: backend=nvme"
+expect "nvme-persist-7"
+expect "powering off"
+OVMF_CODE="$OVMF_SAVED_CODE"
+rm -f "$HERE/build/hybrid-bdd.img"
+
+# Settings: validated on entry, kept across a restart.
+cp "$IMAGE" "$HERE/build/settings-bdd.img"
+SETTINGS_SAVED_IMAGE="$IMAGE"
+IMAGE="$HERE/build/settings-bdd.img"
+scenario "settings validate every value before it is applied" "set volume 101
+set nosuchkey 1
+set terminal_color pink
+set terminal_color amber
+set terminal_font small
+set terminal_size 100x32
+set left_handed on
+set natural_scroll on
+set profile_card off
+set clock_date on
+set clock_seconds off
+set name_server 9.9.9.9
+cat etc/resolv.conf
+set wallpaper ../shadow
+set volume 35
+set clock_24h off
+set
+poweroff"
+expect "volume refuses 101"
+expect "terminal_color refuses pink"
+expect "^nameserver 9.9.9.9$"
+expect "unknown setting nosuchkey"
+expect "wallpaper refuses ../shadow"
+expect "^volume=35$"
+expect "clock_24h=off"
+scenario "settings survive a restart" "set
+net
+poweroff"
+for line in terminal_color=amber terminal_font=small terminal_size=100x32 left_handed=on natural_scroll=on \
+    profile_card=off clock_date=on clock_seconds=off name_server=9.9.9.9; do
+    expect "^$line$"
+done
+expect "dns 9.9.9.9"
+expect "^volume=35$"
+expect "^clock_24h=off$"
+IMAGE="$SETTINGS_SAVED_IMAGE"
+rm -f "$HERE/build/settings-bdd.img"
+
+# The address comes from the network, not from the source code.
+SCENARIO_NIC="user,model=rtl8139,net=192.168.77.0/24,host=192.168.77.1,dns=192.168.77.9,dhcpstart=192.168.77.50"
+scenario "the network gives the machine its address" "net
+cat etc/resolv.conf
+net ping 192.168.77.1
+net dhcp
+poweroff"
+expect "^ip       192.168.77.50/24 dhcp"
+expect "^gateway  192.168.77.1  dns 192.168.77.9"
+expect "^nameserver 192.168.77.9$"
+expect "reply from 192.168.77.1"
+SCENARIO_NIC="socket,model=rtl8139,listen=127.0.0.1:0"
+scenario "a network without DHCP does not stop the machine" "net
+poweroff"
+expect "net: no DHCP answer, using 10.0.2.15"
+expect "^ip       10.0.2.15/24 default"
+expect "powering off"
+SCENARIO_NIC=""
+
+scenario "console write longer than one turn arrives whole" "echo \"print('a'*150+'b'*150+'END')\" > /tmp/w.py
+run micropython.elf /tmp/w.py
+poweroff"
+expect "^a\{150\}b\{150\}END$"
+
+scenario "start menu opens with its catalogue and closes" "wm menu toggle
+wm menu toggle
+poweroff"
+expect "^menu open entries=18"
+expect "^menu closed"
 
 scenario_uefi "uefi stub proves firmware handshake and disk read"
 expect "uefi: MiniOS stub alive"
@@ -2372,7 +2514,7 @@ wait
 jobs
 poweroff"
 expect "run: freedom-gui started as job pid 1"
-expect "freedom: frame ok (800x360)"
+expect "freedom: frame ok (992x696)"
 expect "gfx: frames composited 1"
 expect "kill: pid 1 terminated"
 expect "jobs: none"
@@ -2466,11 +2608,36 @@ scenario "dlmalloc allocator selftest exercises malloc/calloc/realloc/free" "run
 poweroff"
 expect "dlmalloc: ok"
 
+scenario "lua -e runs the code and exits" "lua -e 'print(6 * 7)'
+poweroff"
+expect "^42"
+expect "exit code: 0"
+refute "to quit"
+
+scenario "quotes keep blanks and may sit inside a word" "echo 'a  b' x\"c  d\"y it's
+lisp -e '(+ 40 2)'
+poweroff"
+expect "a  b xc  dy it's"
+expect "^42"
+refute "parse error"
+
 scenario "fpu context survives preemptive switches" "run fptest
 poweroff"
 expect "fptest: ok"
 expect "exit code: 0"
 refute "fptest: FAIL"
+
+# Only a real processor checks the x87 register stack: a wrong initial FPU
+# image passes under emulation and fails here. Repeats cover a reused slot.
+if [ -w /dev/kvm ]; then
+    SCENARIO_QEMU_ARGS="-accel kvm"
+    scenario "fpu context is right on a real processor" "run fptest
+run fptest
+poweroff"
+    expect "fptest: ok"
+    refute "fptest: FAIL"
+    SCENARIO_QEMU_ARGS=""
+fi
 
 scenario_smp "fpu context survives switches on both CPUs" "run fptest
 poweroff"

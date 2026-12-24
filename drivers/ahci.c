@@ -33,7 +33,7 @@
 #include "driver.h"
 #include "drivers/pci.h"
 #include "drivers/ahci.h"
-#include "arch/x86/hal_io.h"
+#include "arch/hal_io.h"
 
 #define AHCI_CLASS_BASE 0x01u
 #define AHCI_CLASS_SUB 0x06u

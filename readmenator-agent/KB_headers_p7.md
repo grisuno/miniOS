@@ -1,73 +1,499 @@
-# Subsystem: headers (page 7 of 7)
+# Subsystem: headers (page 7 of 8)
 Previous: [KB_headers_p6.md](KB_headers_p6.md)
 
-## headers/wm_notify.h
-- Doc: Docstring: Focus event bus for the MiniOS desktop.
+## headers/vga_fb.h
+- Doc: Framebuffer geometry.
 - Layer: utility
 - Language: h
 - Symbols:
-  - `wm_notify_event_t` (struct, line 30)
-  - `wm_notify_bus_t` (struct, line 43)
-  - `wm_notify_reset` (function, line 51) `static inline void wm_notify_reset(wm_notify_bus_t *bus)`
-  - `wm_notify_subscribe` (function, line 66) `static inline int wm_notify_subscribe(wm_notify_bus_t *bus,
-                                     ...`
-  - `wm_notify_emit` (function, line 76) `static inline void wm_notify_emit(wm_notify_bus_t *bus,
-                                  const w...`
-  - `wm_notify_last` (function, line 90) `static inline const wm_notify_event_t *wm_notify_last(
-    const wm_notify_bus_t *bus)`
-  - `wm_notify_src_name` (function, line 98) `static inline const char *wm_notify_src_name(int source)`
-  - `WM_NOTIFY_H` (macro, line 2) `#define WM_NOTIFY_H`
-  - `WM_NOTIFY_MAX_HANDLERS` (macro, line 41) `#define WM_NOTIFY_MAX_HANDLERS`
-- Imported by: `headers/vga_fb.h`, `kernel/shell.c`, `kernel/vga_fb.c`, `tests/test_notify.c`
+  - `mouse_state_t` (struct, line 214)
+  - `fb_user_bytes` (function, line 31) `unsigned long fb_user_bytes(void);`
+  - `vga_fb_set_resolution` (function, line 34) `int vga_fb_set_resolution(int w, int h);`
+  - `vga_fb_clamp_mode` (function, line 37) `void vga_fb_clamp_mode(void);`
+  - `fb_bytes_per_pixel` (function, line 45) `int fb_bytes_per_pixel(void);`
+  - `vga_fb_read_rgb` (function, line 49) `unsigned long vga_fb_read_rgb(int x, int y);`
+  - `vga_fb_set_gfx_palette` (function, line 53) `void vga_fb_set_gfx_palette(const unsigned char *pal);`
+  - `vga_fb_boot_config` (function, line 55) `void vga_fb_boot_config(void);`
+  - `SYS_DOOM_FRAME` (function, line 59) `* and calls SYS_DOOM_FRAME (211) to have the kernel composite it onto the * desktop at its native resolution, so the...`
+  - `SYS_NK_FRAME` (function, line 78) `* SYS_NK_FRAME (220);`
+  - `vga_fb_xrgb_want` (function, line 98) `unsigned long vga_fb_xrgb_want(void);`
+  - `vga_fb_blit_xrgb_window` (function, line 101) `int vga_fb_blit_xrgb_window(long w, long h);`
+  - `vga_fb_gfx_area` (function, line 104) `void vga_fb_gfx_area(int *w, int *h);`
+  - `vga_fb_blit_nk_window` (function, line 117) `void vga_fb_blit_nk_window(void);`
+  - `vga_fb_blit_nk_rgb_window` (function, line 118) `void vga_fb_blit_nk_rgb_window(void);`
+  - `below` (function, line 141) `* file below (800x600 RGB PNG on the ramdisk, produced by * tools/gen_desktop_pngs.py) is decoded once per boot via...`
+  - `vga_fb_init` (function, line 232) `void vga_fb_init(void);`
+  - `vga_fb_term_ring_init` (function, line 237) `void vga_fb_term_ring_init(void);`
+  - `vga_fb_term_feed` (function, line 238) `void vga_fb_term_feed(const char *line, int len);`
+  - `vga_fb_history_page` (function, line 239) `void vga_fb_history_page(int dir);`
+  - `vga_fb_clear` (function, line 240) `void vga_fb_clear(void);`
+  - `vga_fb_pixel` (function, line 241) `void vga_fb_pixel(int x, int y, uint8_t color);`
+  - `vga_fb_rect` (function, line 242) `void vga_fb_rect(int x, int y, int w, int h, uint8_t color);`
+  - `vga_fb_pixel_rgb` (function, line 244) `void vga_fb_pixel_rgb(int x, int y, uint8_t r, uint8_t g, uint8_t b);`
+  - `vga_fb_rect_rgb` (function, line 245) `void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b);`
+  - `vga_fb_char` (function, line 246) `void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg);`
+  - `vga_fb_str` (function, line 247) `void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg);`
+  - `vga_fb_putc_term` (function, line 248) `void vga_fb_putc_term(char c);`
+  - `painted` (function, line 250) `* waiting to be painted (now 0: and it is time to). flush: paint it. Outside * vga_fb.c use console_flush, which...`
+  - `vga_fb_term_flush` (function, line 253) `void vga_fb_term_flush(void);`
+  - `vga_fb_puts_term` (function, line 254) `void vga_fb_puts_term(const char *s);`
+  - `term_clear` (function, line 255) `void term_clear(void);`
+  - `vga_fb_text_cursor` (function, line 256) `void vga_fb_text_cursor(int col);`
+  - `vga_fb_hide_text_cursor` (function, line 257) `void vga_fb_hide_text_cursor(void);`
+  - `fb_read_packed` (function, line 260) `unsigned long fb_read_packed(int x, int y);`
+  - `fb_write_packed` (function, line 261) `void fb_write_packed(int x, int y, unsigned long rgb);`
+  - `vga_fb_draw_desktop` (function, line 262) `void vga_fb_draw_desktop(void);`
+  - `vga_fb_toggle_fullscreen` (function, line 263) `void vga_fb_toggle_fullscreen(void);`
+  - `vga_fb_move_terminal` (function, line 264) `void vga_fb_move_terminal(int dx, int dy);`
+  - `vga_fb_snap_window` (function, line 265) `void vga_fb_snap_window(int zone);`
+  - `vga_fb_resize` (function, line 266) `void vga_fb_resize(int dcols, int drows);`
+  - `vga_fb_reset_default` (function, line 267) `void vga_fb_reset_default(void);`
+  - `vga_fb_toggle_minimize` (function, line 268) `void vga_fb_toggle_minimize(void);`
+  - `vga_fb_is_minimized` (function, line 269) `int vga_fb_is_minimized(void);`
+  - `vga_fb_is_fullscreen` (function, line 270) `int vga_fb_is_fullscreen(void);`
+  - `vga_fb_gfx_set_fullscreen` (function, line 278) `int vga_fb_gfx_set_fullscreen(int on);`
+  - `vga_fb_gfx_set_hidden` (function, line 279) `int vga_fb_gfx_set_hidden(int hide);`
+  - `vga_fb_gfx_view_name` (function, line 280) `const char *vga_fb_gfx_view_name(void);`
+  - `vga_fb_gfx_origin` (function, line 281) `void vga_fb_gfx_origin(int *x, int *y);`
+  - `vga_fb_gfx_map_mouse` (function, line 282) `void vga_fb_gfx_map_mouse(int *x, int *y);`
+  - `fb_write_row_packed` (function, line 284) `void fb_write_row_packed(int x, int y, const unsigned int *src, int n);`
+  - `fb_read_row_packed` (function, line 285) `void fb_read_row_packed(int x, int y, unsigned int *dst, int n);`
+  - `vga_fb_close_active` (function, line 286) `int vga_fb_close_active(void);`
+  - `vga_fb_focus_next` (function, line 290) `void vga_fb_focus_next(void);`
+  - `vga_fb_focus_id` (function, line 291) `int vga_fb_focus_id(int id);`
+  - `vga_fb_focus_get` (function, line 292) `int vga_fb_focus_get(void);`
+  - `vga_fb_focus_event` (function, line 295) `const wm_notify_event_t *vga_fb_focus_event(void);`
+  - `vga_fb_focus_report` (function, line 296) `void vga_fb_focus_report(int before, int source);`
+  - `vga_fb_theme_name` (function, line 297) `int vga_fb_theme_name(char *dst, int cap);`
+  - `vga_fb_ps2_owner` (function, line 303) `int vga_fb_ps2_owner(int pid);`
+  - `vga_fb_nterms_get` (function, line 304) `int vga_fb_nterms_get(void);`
+  - `vga_fb_term_split` (function, line 305) `int vga_fb_term_split(void);`
+  - `vga_fb_term_close_focused` (function, line 306) `int vga_fb_term_close_focused(void);`
+  - `vga_fb_tile_all` (function, line 307) `void vga_fb_tile_all(void);`
+  - `vga_fb_layout_set` (function, line 308) `int vga_fb_layout_set(int mode);`
+  - `vga_fb_layout_cycle` (function, line 309) `void vga_fb_layout_cycle(void);`
+  - `vga_fb_layout_get` (function, line 310) `int vga_fb_layout_get(void);`
+  - `vga_fb_layout_name` (function, line 311) `const char *vga_fb_layout_name(void);`
+  - `vga_fb_list_windows` (function, line 312) `void vga_fb_list_windows(void);`
+  - `wm_close_pending` (function, line 313) `int wm_close_pending(void);`
+  - `wm_clear_close` (function, line 314) `void wm_clear_close(void);`
+  - `wm_gfx_mode_active` (function, line 315) `int wm_gfx_mode_active(void);`
+  - `vga_fb_mouse_tick` (function, line 316) `void vga_fb_mouse_tick(void);`
+  - `vga_fb_wait_tick` (function, line 320) `void vga_fb_wait_tick(void);`
+  - `vga_fb_poll_tick` (function, line 323) `void vga_fb_poll_tick(void);`
+  - `vga_fb_mouse_init` (function, line 324) `void vga_fb_mouse_init(void);`
+  - `dock_bounce_counts` (function, line 327) `void dock_bounce_counts(unsigned long *kicks, unsigned long *paints);`
+  - `dock_click_count` (function, line 328) `void dock_click_count(unsigned long *edges);`
+  - `dock_pending_active` (function, line 329) `int dock_pending_active(void);`
+  - `dock_mag_counts` (function, line 332) `void dock_mag_counts(int *level, unsigned long *paints);`
+  - `chrome_blur_counts` (function, line 335) `void chrome_blur_counts(int *active, unsigned long *panels);`
+  - `pixels` (function, line 339) `* are heap buffers of packed pixels (fb_read_packed order), 0 on OOM or a * degenerate rect. A disabled effect or a...`
+  - `vga_fx_enabled` (function, line 343) `int vga_fx_enabled(void);`
+  - `vga_fx_snap_rect` (function, line 344) `unsigned int *vga_fx_snap_rect(int x, int y, int w, int h);`
+  - `vga_fx_restore_rect` (function, line 345) `void vga_fx_restore_rect(int x, int y, int w, int h, const unsigned int *buf);`
+  - `vga_fx_free` (function, line 346) `void vga_fx_free(unsigned int *buf);`
+  - `vga_fx_melt_rect` (function, line 347) `void vga_fx_melt_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb);`
+  - `vga_fx_melt_from_black` (function, line 349) `void vga_fx_melt_from_black(int x, int y, int w, int h, const unsigned int *newb);`
+  - `vga_fx_burn_rect` (function, line 350) `void vga_fx_burn_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb, int stride);`
+  - `vga_fx_genie_rect` (function, line 352) `void vga_fx_genie_rect(int wx, int wy, int ww, int wh, int tx, int ty, const unsigned int *bgb, const unsigned int...`
+  - `vga_fb_set_gfx_mode` (function, line 366) `void vga_fb_set_gfx_mode(int on);`
+  - `vga_fb_glyph` (function, line 371) `const unsigned char *vga_fb_glyph(unsigned long cp);`
+  - `vga_fb_icon` (function, line 374) `const unsigned char *vga_fb_icon(const char *path);`
+  - `vga_fb_overlay_paint` (function, line 377) `void vga_fb_overlay_paint(int x, int y, int w, int h, void (*paint)(void));`
+  - `vga_fb_dock_shown` (function, line 382) `int vga_fb_dock_shown(void);`
+  - `vga_fb_dock_show` (function, line 383) `void vga_fb_dock_show(int on);`
+  - `vga_fb_card_shown` (function, line 386) `int vga_fb_card_shown(void);`
+  - `vga_fb_card_show` (function, line 387) `void vga_fb_card_show(int on);`
+  - `vga_fb_term_color_get` (function, line 388) `int vga_fb_term_color_get(void);`
+  - `vga_fb_term_color` (function, line 389) `void vga_fb_term_color(int choice);`
+  - `vga_fb_term_default` (function, line 390) `void vga_fb_term_default(int cols, int rows);`
+  - `vga_fb_term_font_get` (function, line 391) `int vga_fb_term_font_get(void);`
+  - `vga_fb_term_font` (function, line 392) `void vga_fb_term_font(int small);`
+  - `vga_fb_wallpaper_name` (function, line 393) `const char *vga_fb_wallpaper_name(void);`
+  - `vga_fb_wallpaper_set` (function, line 394) `int vga_fb_wallpaper_set(const char *name);`
+  - `vga_fb_theme_set` (function, line 395) `int vga_fb_theme_set(const char *name);`
+  - `fb_va` (variable, line 22) `extern volatile uint8_t *fb_va;`
+  - `fb_width` (variable, line 38) `extern int fb_width;`
+  - `fb_height` (variable, line 39) `extern int fb_height;`
+  - `fb_pitch` (variable, line 40) `extern int fb_pitch;`
+  - `fb_bpp` (variable, line 41) `extern int fb_bpp;`
+  - `fb_phys_base` (variable, line 42) `extern unsigned long fb_phys_base;`
+  - `gfx_win_title` (variable, line 65) `extern const char *gfx_win_title;`
+  - `gfx_frames_composited` (variable, line 74) `extern unsigned long gfx_frames_composited;`
+  - `gfx_xrgb_bytes` (variable, line 95) `extern unsigned long gfx_xrgb_bytes;`
+  - `nk_win_y` (variable, line 121) `extern int nk_win_x, nk_win_y;`
+  - `term_rows` (variable, line 211) `extern int term_x, term_y, term_cols, term_rows;`
+  - `mouse_state` (variable, line 222) `extern mouse_state_t mouse_state;`
+  - `fx_melts_completed` (variable, line 357) `extern unsigned long fx_melts_completed;`
+  - `fx_burns_completed` (variable, line 358) `extern unsigned long fx_burns_completed;`
+  - `fx_genies_completed` (variable, line 359) `extern unsigned long fx_genies_completed;`
+  - `vga_fb_active` (variable, line 368) `extern int vga_fb_active;`
+  - `VGA_FB_H` (macro, line 2) `#define VGA_FB_H`
+  - `FB_ADDR` (macro, line 23) `#define FB_ADDR`
+  - `FB_USER_MAX_BYTES` (macro, line 26) `#define FB_USER_MAX_BYTES`
+  - `FB_LEGACY_END` (macro, line 29) `#define FB_LEGACY_END`
+  - `FB_LEGACY_BYTES` (macro, line 30) `#define FB_LEGACY_BYTES`
+  - `DOOM_W` (macro, line 61) `#define DOOM_W`
+  - `DOOM_H` (macro, line 62) `#define DOOM_H`
+  - `DOOM_BACKBUF_ADDR` (macro, line 63) `#define DOOM_BACKBUF_ADDR`
+  - `GFX_TITLE_DEFAULT` (macro, line 67) `#define GFX_TITLE_DEFAULT`
+  - `NK_W` (macro, line 82) `#define NK_W`
+  - `NK_H` (macro, line 83) `#define NK_H`
+  - `NK_BACKBUF_ADDR` (macro, line 84) `#define NK_BACKBUF_ADDR`
+  - `NK_RGB_ADDR` (macro, line 88) `#define NK_RGB_ADDR`
+  - `NK_RGB_BYTES` (macro, line 89) `#define NK_RGB_BYTES`
+  - `GFX_XRGB_ADDR` (macro, line 93) `#define GFX_XRGB_ADDR`
+  - `GFX_XRGB_MAX_BYTES` (macro, line 94) `#define GFX_XRGB_MAX_BYTES`
+  - `COL_BLACK` (macro, line 124) `#define COL_BLACK`
+  - `COL_BG` (macro, line 125) `#define COL_BG`
+  - `COL_TASKBAR` (macro, line 126) `#define COL_TASKBAR`
+  - `COL_TASKBAR_TXT` (macro, line 127) `#define COL_TASKBAR_TXT`
+  - `COL_TITLEBAR` (macro, line 128) `#define COL_TITLEBAR`
+  - `COL_TITLE_TXT` (macro, line 129) `#define COL_TITLE_TXT`
+  - `COL_TERMINAL` (macro, line 130) `#define COL_TERMINAL`
+  - `COL_TERM_TXT` (macro, line 131) `#define COL_TERM_TXT`
+  - `COL_TERM_CUR` (macro, line 132) `#define COL_TERM_CUR`
+  - `COL_BORDER` (macro, line 133) `#define COL_BORDER`
+  - `COL_WHITE` (macro, line 134) `#define COL_WHITE`
+  - `COL_SHADOW` (macro, line 135) `#define COL_SHADOW`
+  - `COL_HIGHLIGHT` (macro, line 136) `#define COL_HIGHLIGHT`
+  - `COL_SCROLLBAR` (macro, line 137) `#define COL_SCROLLBAR`
+  - `COL_SCROLL_THUMB` (macro, line 138) `#define COL_SCROLL_THUMB`
+  - `WALLPAPER_DIR` (macro, line 145) `#define WALLPAPER_DIR`
+  - `WALLPAPER_NAME` (macro, line 146) `#define WALLPAPER_NAME`
+  - `THEME_DIR` (macro, line 147) `#define THEME_DIR`
+  - `WALL_PAL_BASE` (macro, line 148) `#define WALL_PAL_BASE`
+  - `WALL_PAL_SIZE` (macro, line 149) `#define WALL_PAL_SIZE`
+  - `FONT_W` (macro, line 151) `#define FONT_W`
+  - `FONT_H` (macro, line 152) `#define FONT_H`
+  - `TITLE_H` (macro, line 154) `#define TITLE_H`
+  - `TITLE_PAD` (macro, line 155) `#define TITLE_PAD`
+  - `TERM_MAX_COLS` (macro, line 160) `#define TERM_MAX_COLS`
+  - `TERM_MAX_ROWS` (macro, line 161) `#define TERM_MAX_ROWS`
+  - `TASKBAR_H` (macro, line 164) `#define TASKBAR_H`
+  - `DESK_RESERVED_H` (macro, line 166) `#define DESK_RESERVED_H`
+  - `TASKBAR_LOGO` (macro, line 167) `#define TASKBAR_LOGO`
+  - `TASKBAR_START_PAD` (macro, line 168) `#define TASKBAR_START_PAD`
+  - `TASKBAR_START_TEXT` (macro, line 169) `#define TASKBAR_START_TEXT`
+  - `TASKBAR_PAD` (macro, line 170) `#define TASKBAR_PAD`
+  - `TASKBAR_CLOCK_CH` (macro, line 171) `#define TASKBAR_CLOCK_CH`
+  - `TASKBAR_VOL_CH` (macro, line 172) `#define TASKBAR_VOL_CH`
+  - `TASKBAR_VOL_STEP` (macro, line 173) `#define TASKBAR_VOL_STEP`
+  - `TASKBAR_ICON_W` (macro, line 174) `#define TASKBAR_ICON_W`
+  - `TASKBAR_BTN_W` (macro, line 175) `#define TASKBAR_BTN_W`
+  - `TASKBAR_KBD_CH` (macro, line 177) `#define TASKBAR_KBD_CH`
+  - `TASKBAR_KBD_W` (macro, line 178) `#define TASKBAR_KBD_W`
+  - `TASKBAR_THEME_CH` (macro, line 180) `#define TASKBAR_THEME_CH`
+  - `TASKBAR_THEME_W` (macro, line 181) `#define TASKBAR_THEME_W`
+  - `TILING_LEFT` (macro, line 184) `#define TILING_LEFT`
+  - `TILING_RIGHT` (macro, line 185) `#define TILING_RIGHT`
+  - `TILING_TOP` (macro, line 186) `#define TILING_TOP`
+  - `TILING_BOTTOM` (macro, line 187) `#define TILING_BOTTOM`
+  - `TILING_TOP_LEFT` (macro, line 188) `#define TILING_TOP_LEFT`
+  - `TILING_TOP_RIGHT` (macro, line 189) `#define TILING_TOP_RIGHT`
+  - `TILING_BOTTOM_LEFT` (macro, line 190) `#define TILING_BOTTOM_LEFT`
+  - `TILING_BOTTOM_RIGHT` (macro, line 191) `#define TILING_BOTTOM_RIGHT`
+  - `SCROLLBAR_W` (macro, line 194) `#define SCROLLBAR_W`
+  - `SCROLLBAR_PAD` (macro, line 195) `#define SCROLLBAR_PAD`
+  - `WM_BTN_W` (macro, line 200) `#define WM_BTN_W`
+  - `WM_BTN_H` (macro, line 201) `#define WM_BTN_H`
+  - `WM_BTN_PAD` (macro, line 202) `#define WM_BTN_PAD`
+  - `WM_BTN_DOT` (macro, line 204) `#define WM_BTN_DOT`
+  - `WM_BTN_GLYPH` (macro, line 205) `#define WM_BTN_GLYPH`
+  - `WM_BTN_MIN` (macro, line 206) `#define WM_BTN_MIN`
+  - `WM_BTN_MAX` (macro, line 207) `#define WM_BTN_MAX`
+  - `WM_BTN_CLOSE` (macro, line 208) `#define WM_BTN_CLOSE`
+  - `SB_MAX_LINES` (macro, line 228) `#define SB_MAX_LINES`
+  - `SB_LINE_MAX` (macro, line 229) `#define SB_LINE_MAX`
+  - `WM_FOCUS_GFX` (macro, line 289) `#define WM_FOCUS_GFX`
+- Depends on: `headers/wm_notify.h`, `progs/minios_abi.h`
+- Imported by: `arch/arm64/devices.c`, `arch/arm64/linux_sys.c`, `arch/arm64/main.c`, `arch/arm64/task.c`, `arch/arm64/user.c`, `drivers/kbd.c`, `drivers/usbhid.c`, `kernel.c`, `kernel/console.c`, `kernel/console_in.c`, `kernel/exec.c`, `kernel/loader.c`, `kernel/minifetch.c`, `kernel/mm/cow.c`, `kernel/mm/paging.c`, `kernel/panic.c`, `kernel/sched.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/spawn.c`, `kernel/startmenu.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `kernel/ui_font.c`, `kernel/vga_cursor.c`, `kernel/vga_fb.c`, `kernel/vga_fx.c`, `progs/src/freedom_wl.c`
 
-## headers/wm_render.h
-- Doc: Docstring: Render pipeline contract for the MiniOS desktop.
-- Layer: presentation
+## headers/vga_fx.h
+- Doc: Docstring: DOOM-melt desktop effect contract for MiniOS.
+- Layer: utility
 - Language: h
 - Symbols:
-  - `wm_render_item_t` (struct, line 25)
-  - `wm_render_config_t` (struct, line 31)
-  - `wm_build_render_plan` (function, line 39) `static inline int wm_build_render_plan(const wm_render_config_t *cfg, const int *present, int nte...`
-  - `WM_RENDER_H` (macro, line 11) `#define WM_RENDER_H`
-  - `WM_RENDER_CONFIG_DEFAULT` (macro, line 36) `#define WM_RENDER_CONFIG_DEFAULT`
+  - `vga_fx_config_t` (struct, line 16)
+  - `vga_fx_motion_t` (struct, line 155)
+  - `vga_fx_rand` (function, line 30) `static inline unsigned long vga_fx_rand(unsigned long *s)`
+  - `vga_fx_init_cols` (function, line 47) `static inline int vga_fx_init_cols(const vga_fx_config_t *cfg, int *cols, int w)`
+  - `vga_fx_advance` (function, line 71) `static inline int vga_fx_advance(const vga_fx_config_t *cfg, int *cols, int w, int h)`
+  - `vga_fx_front` (function, line 97) `static inline int vga_fx_front(int col_y, int h)`
+  - `vga_fx_clamp_rect` (function, line 109) `static inline int vga_fx_clamp_rect(int *x, int *y, int *w, int *h, int fb_w, int fb_h)`
+  - `vga_fx_smooth` (function, line 177) `static inline int vga_fx_smooth(int q)`
+  - `vga_fx_hash2` (function, line 191) `static inline unsigned long vga_fx_hash2(int x, int y, unsigned long seed)`
+  - `vga_fx_noise` (function, line 204) `static inline int vga_fx_noise(int x, int y, int cell, unsigned long seed)`
+  - `vga_fx_burn_span` (function, line 230) `static inline int vga_fx_burn_span(const vga_fx_motion_t *cfg)`
+  - `vga_fx_burn_threshold` (function, line 241) `static inline int vga_fx_burn_threshold(const vga_fx_motion_t *cfg, int lx, int ly, int w, int h)`
+  - `vga_fx_burn_pixel` (function, line 260) `static inline int vga_fx_burn_pixel(const vga_fx_motion_t *cfg, int thr, int prog, int *heat)`
+  - `vga_fx_fire_color` (function, line 289) `static inline unsigned int vga_fx_fire_color(int heat)`
+  - `vga_fx_mix` (function, line 319) `static inline unsigned int vga_fx_mix(unsigned int a, unsigned int b, int alpha)`
+  - `vga_fx_burn_compose` (function, line 340) `static inline unsigned int vga_fx_burn_compose(unsigned int base, int heat)`
+  - `longer` (function, line 353) `* longer (the lag), every row follows the same smoothstep toward the
+ * target and narrows to gen...`
+  - `VGA_FX_H` (macro, line 13) `#define VGA_FX_H`
+  - `VGA_FX_CONFIG_DEFAULT` (macro, line 24) `#define VGA_FX_CONFIG_DEFAULT`
+  - `VGA_FX_COLS_MAX` (macro, line 27) `#define VGA_FX_COLS_MAX`
+  - `VGA_FX_PROG_ONE` (macro, line 136) `#define VGA_FX_PROG_ONE`
+  - `VGA_FX_FRAME_MS` (macro, line 140) `#define VGA_FX_FRAME_MS`
+  - `VGA_FX_HEAT_STEP` (macro, line 143) `#define VGA_FX_HEAT_STEP`
+  - `VGA_FX_HEAT_MAX` (macro, line 146) `#define VGA_FX_HEAT_MAX`
+  - `VGA_FX_MOTION_DEFAULT` (macro, line 173) `#define VGA_FX_MOTION_DEFAULT`
+- Imported by: `kernel/vga_fb.c`, `kernel/vga_fx.c`, `tests/test_fx.c`
+
+## headers/vma.h
+- Doc: vma_ctx_t: Per-process VMA context (multitask foundation): every non-CLONE_VM process owns its...
+- Layer: utility
+- Language: h
+- Symbols:
+  - `vma_node` (struct, line 21)
+  - `vma_ctx_t` (struct, line 44)
+  - `vma_view_t` (struct, line 76)
+  - `base` (type_alias, line 20) `typedef struct vma_node { unsigned long base;`
+  - `vma_tree_init` (function, line 64) `void vma_tree_init(void);`
+  - `vma_tree_insert` (function, line 65) `vma_node_t *vma_tree_insert(vma_node_t **root, unsigned long base, unsigned long len);`
+  - `vma_tree_find` (function, line 66) `vma_node_t *vma_tree_find(vma_node_t *root, unsigned long base);`
+  - `vma_tree_find_containing` (function, line 67) `vma_node_t *vma_tree_find_containing(vma_node_t *root, unsigned long va);`
+  - `vma_tree_delete` (function, line 68) `int vma_tree_delete(vma_node_t **root, unsigned long base);`
+  - `vma_ctx_init` (function, line 69) `void vma_ctx_init(vma_ctx_t *c, vma_node_t *pool);`
+  - `vma_ctx_bind` (function, line 70) `void vma_ctx_bind(vma_ctx_t *c);`
+  - `vma_ctx_save` (function, line 71) `void vma_ctx_save(vma_ctx_t *c);`
+  - `vma_view_save` (function, line 86) `void vma_view_save(vma_view_t *v);`
+  - `vma_view_load` (function, line 87) `void vma_view_load(const vma_view_t *v);`
+  - `vma_ctx_alloc` (function, line 90) `vma_ctx_t *vma_ctx_alloc(void);`
+  - `vma_ctx_free` (function, line 91) `void vma_ctx_free(vma_ctx_t *c);`
+  - `VMA_NIL` (variable, line 55) `extern vma_node_t *VMA_NIL;`
+  - `vma_live_root` (variable, line 56) `extern vma_node_t *vma_live_root;`
+  - `vma_free_root` (variable, line 57) `extern vma_node_t *vma_free_root;`
+  - `vma_pool` (variable, line 58) `extern vma_node_t vma_pool[VMA_MAX];`
+  - `vma_pool_n` (variable, line 59) `extern int vma_pool_n;`
+  - `vma_spare` (variable, line 60) `extern vma_node_t *vma_spare;`
+  - `vma_pool_ptr` (variable, line 61) `extern vma_node_t *vma_pool_ptr;`
+  - `vma_legacy` (variable, line 62) `extern vma_ctx_t vma_legacy;`
+  - `VMA_H` (macro, line 2) `#define VMA_H`
+  - `VMA_MAX` (macro, line 31) `#define VMA_MAX`
+- Imported by: `headers/kernel.h`, `headers/sched.h`, `headers/spawn.h`, `kernel/spawn.c`, `tests/test_fault.c`, `tests/test_vma.c`, `tests/test_vma_bench.c`, `vma.c`
+
+## headers/wm_blur.h
+- Doc: Docstring: Frosted-glass box blur for the MiniOS desktop.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `wm_blur_config_t` (struct, line 39)
+  - `wm_blur_config_valid` (function, line 50) `static inline int wm_blur_config_valid(const wm_blur_config_t *cfg)`
+  - `wm_blur_line_len` (function, line 58) `static inline unsigned long wm_blur_line_len(int w, int h)`
+  - `wm_blur_recip` (function, line 68) `static inline unsigned long wm_blur_recip(int win)`
+  - `wm_blur_edge` (function, line 84) `static inline int wm_blur_edge(int i, int n)`
+  - `wm_blur_line` (function, line 93) `static inline void wm_blur_line(unsigned int *px, long stride, int n, int radius,
+               ...`
+  - `WM_BLUR_H` (macro, line 21) `#define WM_BLUR_H`
+  - `WM_BLUR_RADIUS_MAX` (macro, line 25) `#define WM_BLUR_RADIUS_MAX`
+  - `WM_BLUR_PASSES_MAX` (macro, line 28) `#define WM_BLUR_PASSES_MAX`
+  - `WM_BLUR_RECIP_SHIFT` (macro, line 33) `#define WM_BLUR_RECIP_SHIFT`
+  - `WM_BLUR_CHANNEL_MASK` (macro, line 36) `#define WM_BLUR_CHANNEL_MASK`
+  - `WM_BLUR_CONFIG_DEFAULT` (macro, line 47) `#define WM_BLUR_CONFIG_DEFAULT`
+- Imported by: `kernel/vga_fb.c`, `tests/test_blur.c`
+
+## headers/wm_chrome.h
+- Doc: Docstring: Window chrome pixel math for the MiniOS desktop.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `wm_chrome_config_t` (struct, line 18)
+  - `wm_chrome_isqrt` (function, line 41) `static inline unsigned long wm_chrome_isqrt(unsigned long v)`
+  - `wm_chrome_clamp` (function, line 61) `static inline int wm_chrome_clamp(int v)`
+  - `wm_chrome_blend_channel` (function, line 67) `static inline int wm_chrome_blend_channel(int dst, int src, int alpha)`
+  - `wm_chrome_blend` (function, line 76) `static inline unsigned long wm_chrome_blend(unsigned long dst, unsigned long src, int alpha)`
+  - `wm_chrome_shift` (function, line 85) `static inline unsigned long wm_chrome_shift(unsigned long px, int delta)`
+  - `wm_chrome_gradient` (function, line 95) `static inline unsigned long wm_chrome_gradient(unsigned long base, int row, int span,
+           ...`
+  - `wm_chrome_shadow_alpha` (function, line 110) `static inline int wm_chrome_shadow_alpha(const wm_chrome_config_t *cfg, int px, int py,
+         ...`
+  - `wm_chrome_corner_coverage` (function, line 141) `static inline int wm_chrome_corner_coverage(int radius, int x, int y)`
+  - `wm_chrome_disc_coverage` (function, line 162) `static inline int wm_chrome_disc_coverage(int radius, int x, int y)`
+  - `by` (function, line 107) `* The shadow is the window rect shifted by (dx,dy);`
+  - `WM_CHROME_H` (macro, line 12) `#define WM_CHROME_H`
+  - `WM_CHROME_ALPHA_OPAQUE` (macro, line 15) `#define WM_CHROME_ALPHA_OPAQUE`
+  - `WM_CHROME_CONFIG_DEFAULT` (macro, line 35) `#define WM_CHROME_CONFIG_DEFAULT`
+  - `WM_CHROME_RADIUS_MAX` (macro, line 38) `#define WM_CHROME_RADIUS_MAX`
+- Imported by: `kernel/ui_font.c`, `kernel/vga_fb.c`, `tests/test_chrome.c`
+
+## headers/wm_dock.h
+- Doc: Docstring: Dock magnification math for the MiniOS desktop.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `wm_dock_config_t` (struct, line 39)
+  - `wm_dock_abs` (function, line 46) `static inline long wm_dock_abs(long v)`
+  - `wm_dock_level_clamp` (function, line 52) `static inline int wm_dock_level_clamp(long level)`
+  - `wm_dock_level` (function, line 61) `static inline int wm_dock_level(int from, int rising, unsigned long elapsed,
+                    ...`
+  - `wm_dock_mag_size` (function, line 78) `static inline int wm_dock_mag_size(const wm_dock_config_t *cfg, long dist, int level)`
+  - `wm_dock_src_coord` (function, line 104) `static inline long wm_dock_src_coord(int o, int d, int s)`
+  - `wm_dock_sample` (function, line 120) `static inline unsigned long wm_dock_sample(const unsigned char *rgba, int sw, int sh,
+           ...`
+  - `WM_DOCK_H` (macro, line 18) `#define WM_DOCK_H`
+  - `WM_DOCK_LEVEL_ONE` (macro, line 21) `#define WM_DOCK_LEVEL_ONE`
+  - `WM_DOCK_REACH_MAX` (macro, line 25) `#define WM_DOCK_REACH_MAX`
+  - `WM_DOCK_SIZE_MAX` (macro, line 28) `#define WM_DOCK_SIZE_MAX`
+  - `WM_DOCK_FRAC_ONE` (macro, line 31) `#define WM_DOCK_FRAC_ONE`
+  - `WM_DOCK_ALPHA_OPAQUE` (macro, line 34) `#define WM_DOCK_ALPHA_OPAQUE`
+- Imported by: `kernel/vga_fb.c`, `tests/test_dock.c`
+
+## headers/wm_events.h
+- Doc: Docstring: Window event contract for the MiniOS desktop.
+- Layer: infrastructure
+- Language: h
+- Symbols:
+  - `wm_mouse_t` (struct, line 25)
+  - `wm_event_t` (struct, line 34)
+  - `wm_event_config_t` (struct, line 43)
+  - `wm_combo_t` (struct, line 158)
+  - `wm_is_click_edge` (function, line 52) `static inline int wm_is_click_edge(const wm_event_config_t *cfg, int prev_buttons, int curr_buttons)`
+  - `wm_is_release_edge` (function, line 59) `static inline int wm_is_release_edge(const wm_event_config_t *cfg, int prev_buttons, int curr_but...`
+  - `wm_translate_event` (function, line 66) `static inline wm_event_t wm_translate_event(const wm_event_config_t *cfg, const wm_mouse_t *prev,...`
+  - `wm_event_suppresses_drag` (function, line 104) `static inline int wm_event_suppresses_drag(const wm_event_t *evt)`
+  - `wm_combo_lookup` (function, line 201) `static inline int wm_combo_lookup(int alt, int altgr, int sup, int e0, int sc, int path, int *zon...`
+  - `wm_combo_lookup_mods` (function, line 238) `static inline int wm_combo_lookup_mods(const modifier_state_t *st, int e0, int sc, int path, int ...`
+  - `WM_EVENTS_H` (macro, line 11) `#define WM_EVENTS_H`
+  - `WM_EVENT_CONFIG_DEFAULT` (macro, line 49) `#define WM_EVENT_CONFIG_DEFAULT`
+  - `WM_SC_TAB` (macro, line 110) `#define WM_SC_TAB`
+  - `WM_SC_ENTER` (macro, line 111) `#define WM_SC_ENTER`
+  - `WM_SC_MINUS` (macro, line 112) `#define WM_SC_MINUS`
+  - `WM_SC_EQUAL` (macro, line 113) `#define WM_SC_EQUAL`
+  - `WM_SC_ZERO` (macro, line 114) `#define WM_SC_ZERO`
+  - `WM_SC_Q` (macro, line 115) `#define WM_SC_Q`
+  - `WM_SC_LBRACKET` (macro, line 116) `#define WM_SC_LBRACKET`
+  - `WM_SC_RBRACKET` (macro, line 117) `#define WM_SC_RBRACKET`
+  - `WM_SC_M` (macro, line 118) `#define WM_SC_M`
+  - `WM_SC_X` (macro, line 119) `#define WM_SC_X`
+  - `WM_SC_UP` (macro, line 120) `#define WM_SC_UP`
+  - `WM_SC_DOWN` (macro, line 121) `#define WM_SC_DOWN`
+  - `WM_SC_LEFT` (macro, line 122) `#define WM_SC_LEFT`
+  - `WM_SC_RIGHT` (macro, line 123) `#define WM_SC_RIGHT`
+  - `WM_SC_HOME` (macro, line 124) `#define WM_SC_HOME`
+  - `WM_SC_END` (macro, line 125) `#define WM_SC_END`
+  - `WM_SNAP_LEFT` (macro, line 128) `#define WM_SNAP_LEFT`
+  - `WM_SNAP_RIGHT` (macro, line 129) `#define WM_SNAP_RIGHT`
+  - `WM_SNAP_TOP` (macro, line 130) `#define WM_SNAP_TOP`
+  - `WM_SNAP_BOTTOM` (macro, line 131) `#define WM_SNAP_BOTTOM`
+  - `WM_SNAP_TOP_LEFT` (macro, line 132) `#define WM_SNAP_TOP_LEFT`
+  - `WM_SNAP_TOP_RIGHT` (macro, line 133) `#define WM_SNAP_TOP_RIGHT`
+  - `WM_SNAP_BOTTOM_LEFT` (macro, line 134) `#define WM_SNAP_BOTTOM_LEFT`
+  - `WM_SNAP_BOTTOM_RIGHT` (macro, line 135) `#define WM_SNAP_BOTTOM_RIGHT`
+  - `WM_PATH_COOKED` (macro, line 138) `#define WM_PATH_COOKED`
+  - `WM_PATH_RAW` (macro, line 139) `#define WM_PATH_RAW`
+  - `WM_COMBOS_N` (macro, line 198) `#define WM_COMBOS_N`
+- Depends on: `headers/drivers/modifiers.h`
+- Imported by: `drivers/kbd.c`, `kernel/vga_fb.c`, `tests/test_wm.c`
+
+## headers/wm_focus.h
+- Doc: Docstring: Focus manager contract for the MiniOS desktop.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `wm_focus_state_t` (struct, line 15)
+  - `wm_focus_selectable` (function, line 23) `static inline int wm_focus_selectable(const wm_focus_state_t *st, int id)`
+  - `wm_focus_next` (function, line 38) `static inline int wm_focus_next(const wm_focus_state_t *st)`
+  - `wm_focus_set` (function, line 55) `static inline int wm_focus_set(const wm_focus_state_t *st, int id)`
+  - `WM_FOCUS_H` (macro, line 10) `#define WM_FOCUS_H`
 - Depends on: `headers/wm_window.h`
 - Imported by: `kernel/vga_fb.c`, `tests/test_wm.c`
 
-## headers/wm_tiling.h
-- Doc: Docstring: Tiling layout contract for the MiniOS desktop.
+## headers/wm_geom.h
+- Doc: Docstring: Window geometry contract for the MiniOS desktop.
 - Layer: utility
 - Language: h
 - Symbols:
-  - `wm_tile_cell_t` (struct, line 13)
-  - `wm_tile_layout` (function, line 22) `static inline int wm_tile_layout(const int *present, int nterms, int gfx_active, int max_cols, in...`
-  - `WM_TILING_H` (macro, line 10) `#define WM_TILING_H`
+  - `wm_geom_config_t` (struct, line 14)
+  - `wm_rect_t` (struct, line 25)
+  - `wm_rect_valid` (function, line 33) `static inline int wm_rect_valid(const wm_rect_t *r)`
+  - `wm_rect_contains` (function, line 39) `static inline int wm_rect_contains(const wm_rect_t *r, int px, int py)`
+  - `wm_title_bar_rect` (function, line 48) `static inline wm_rect_t wm_title_bar_rect(const wm_geom_config_t *cfg, int px, int py, int w)`
+  - `wm_content_rect` (function, line 59) `static inline wm_rect_t wm_content_rect(const wm_geom_config_t *cfg, int px, int py, int w, int h)`
+  - `wm_scrollbar_rect` (function, line 71) `static inline wm_rect_t wm_scrollbar_rect(const wm_geom_config_t *cfg, int px, int py, int conten...`
+  - `wm_hit_title_bar` (function, line 84) `static inline int wm_hit_title_bar(const wm_geom_config_t *cfg, int wx, int wy, int w, int px, in...`
+  - `wm_clamp_point` (function, line 91) `static inline void wm_clamp_point(int *px, int *py, int fb_w, int fb_h)`
+  - `wm_rect_overlap` (function, line 117) `static inline int wm_rect_overlap(const wm_rect_t *a, const wm_rect_t *b)`
+  - `wm_rect_emit` (function, line 127) `static inline int wm_rect_emit(wm_rect_t *out, int n, int x0, int y0, int x1, int y1)`
+  - `wm_rect_subtract` (function, line 141) `static inline int wm_rect_subtract(const wm_rect_t *a, const wm_rect_t *b, wm_rect_t *out)`
+  - `WM_GEOM_H` (macro, line 11) `#define WM_GEOM_H`
+  - `WM_GEOM_CONFIG_DEFAULT` (macro, line 22) `#define WM_GEOM_CONFIG_DEFAULT`
+  - `WM_RECT_SUB_MAX` (macro, line 114) `#define WM_RECT_SUB_MAX`
+- Imported by: `headers/wm_window.h`, `kernel/vga_fb.c`, `tests/test_wm.c`
+
+## headers/wm_gfxview.h
+- Doc: Docstring: Graphics-window view contract for the MiniOS desktop.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `wm_gfxview_config_t` (struct, line 31)
+  - `wm_gfxview_rect_t` (struct, line 47)
+  - `wm_gfxview_t` (struct, line 56)
+  - `wm_gfxview_mode_name` (function, line 64) `static inline const char *wm_gfxview_mode_name(int mode)`
+  - `wm_gfxview_dims_ok` (function, line 79) `static inline int wm_gfxview_dims_ok(int w, int h)`
+  - `Downscale` (function, line 88) `* Downscale (fit below 1x) always takes the exact fit. Returns 1 on
+ * success, 0 on degenerate i...`
+  - `wm_gfxview_covers` (function, line 133) `static inline int wm_gfxview_covers(const wm_gfxview_rect_t *outer, const wm_gfxview_rect_t *inner)`
+  - `wm_gfxview_clamp` (function, line 142) `static inline void wm_gfxview_clamp(wm_gfxview_rect_t *r, int fb_w, int fb_h)`
+  - `wm_gfxview_place_content` (function, line 168) `static inline int wm_gfxview_place_content(const wm_gfxview_config_t *cfg, int sw, int sh,
+      ...`
+  - `wm_gfxview_map_point` (function, line 294) `static inline int wm_gfxview_map_point(const wm_gfxview_t *v, int sw, int sh,
+                   ...`
+  - `wm_gfxview_ease` (function, line 330) `static inline long wm_gfxview_ease(int t, int n, long den)`
+  - `wm_gfxview_lerp_rect` (function, line 352) `static inline int wm_gfxview_lerp_rect(const wm_gfxview_rect_t *a, const wm_gfxview_rect_t *b,
+  ...`
+  - `wm_gfxview_rect_same` (function, line 375) `static inline int wm_gfxview_rect_same(const wm_gfxview_rect_t *a, const wm_gfxview_rect_t *b)`
+  - `WM_GFXVIEW_H` (macro, line 21) `#define WM_GFXVIEW_H`
+  - `WM_GFXVIEW_CONFIG_DEFAULT` (macro, line 41) `#define WM_GFXVIEW_CONFIG_DEFAULT`
+  - `WM_GFXVIEW_DIM_MAX` (macro, line 44) `#define WM_GFXVIEW_DIM_MAX`
 - Imported by: `kernel/vga_fb.c`, `tests/test_wm.c`
 
-## headers/wm_window.h
-- Doc: Docstring: Unified window contract for the MiniOS desktop.
+## headers/wm_jelly.h
+- Doc: Docstring: Wobbly-window spring mesh contract for the MiniOS desktop.
 - Layer: utility
 - Language: h
 - Symbols:
-  - `wm_window_t` (struct, line 29)
-  - `wm_window_active` (function, line 41) `static inline int wm_window_active(const wm_window_t *w)`
-  - `wm_window_rect` (function, line 47) `static inline wm_rect_t wm_window_rect(const wm_window_t *w)`
-  - `wm_window_contains` (function, line 58) `static inline int wm_window_contains(const wm_window_t *w, int px, int py)`
-  - `wm_window_title_hits` (function, line 68) `static inline int wm_window_title_hits(const wm_geom_config_t *cfg, const wm_window_t *w, int px,...`
-  - `wm_focus_next_id` (function, line 77) `static inline int wm_focus_next_id(const int *present, int nterms, int gfx_active, int focus)`
-  - `wm_paint_order` (function, line 114) `static inline int wm_paint_order(const int *present, int nterms, int focus, int *order, int cap)`
-  - `WM_WINDOW_H` (macro, line 11) `#define WM_WINDOW_H`
-  - `WM_WINDOW_GFX_ID` (macro, line 23) `#define WM_WINDOW_GFX_ID`
-  - `WM_WINDOW_MAX_TERMS` (macro, line 26) `#define WM_WINDOW_MAX_TERMS`
-- Depends on: `headers/wm_geom.h`
-- Imported by: `headers/wm_focus.h`, `headers/wm_render.h`, `kernel/vga_fb.c`, `tests/test_wm.c`
+  - `wm_jelly_config_t` (struct, line 33)
+  - `wm_jelly_t` (struct, line 51)
+  - `wm_jelly_clamp` (function, line 59) `static inline int wm_jelly_clamp(int v, int lim)`
+  - `wm_jelly_abs` (function, line 71) `static inline int wm_jelly_abs(int v)`
+  - `wm_jelly_reset` (function, line 77) `static inline void wm_jelly_reset(wm_jelly_t *j)`
+  - `wm_jelly_neighbours` (function, line 130) `static inline int wm_jelly_neighbours(const int *d, int r, int c)`
+  - `wm_jelly_step` (function, line 155) `static inline void wm_jelly_step(const wm_jelly_config_t *cfg, wm_jelly_t *j)`
+  - `wm_jelly_at_rest` (function, line 186) `static inline int wm_jelly_at_rest(const wm_jelly_config_t *cfg, const wm_jelly_t *j)`
+  - `wm_jelly_sample` (function, line 203) `static inline void wm_jelly_sample(const wm_jelly_t *j, int x, int y, int w, int h,
+             ...`
+  - `WM_JELLY_H` (macro, line 16) `#define WM_JELLY_H`
+  - `WM_JELLY_GRID` (macro, line 19) `#define WM_JELLY_GRID`
+  - `WM_JELLY_FP` (macro, line 22) `#define WM_JELLY_FP`
+  - `WM_JELLY_WEIGHT_ONE` (macro, line 25) `#define WM_JELLY_WEIGHT_ONE`
+  - `WM_JELLY_CONFIG_DEFAULT` (macro, line 48) `#define WM_JELLY_CONFIG_DEFAULT`
+- Imported by: `kernel/vga_fb.c`, `tests/test_jelly.c`
 
-## headers/zip.h
-- Doc: — MiniOS integration API for the miniz zip library.
-- Layer: utility
+## headers/wm_layout.h
+- Doc: Docstring: Unified layout contract for the MiniOS desktop.
+- Layer: presentation
 - Language: h
 - Symbols:
-  - `miniz` (function, line 6) `* * The shell builtins over miniz (see zip.c) are declared here so kernel.c's * shell dispatcher can route the...`
-  - `shell_cmd_zip` (function, line 15) `void shell_cmd_zip(int argc, char **argv);`
-  - `ZIP_H` (macro, line 2) `#define ZIP_H`
-- Imported by: `kernel/shell.c`, `kernel/syscalls.c`
+  - `wm_layout_window_t` (struct, line 27)
+  - `wm_layout_config_t` (struct, line 36)
+  - `wm_layout_cell_t` (struct, line 48)
+  - `wm_layout_mode_name` (function, line 57) `static inline const char *wm_layout_mode_name(int mode)`
+  - `wm_layout_mode_valid` (function, line 76) `static inline int wm_layout_mode_valid(int mode)`
+  - `wm_layout_clamp_cell` (function, line 82) `static inline int wm_layout_clamp_cell(wm_layout_cell_t *cell, int max_cols, int max_rows)`
+  - `wm_layout_fullscreen_cell` (function, line 118) `static inline int wm_layout_fullscreen_cell(int max_cols, int max_rows, wm_layout_cell_t *out)`
+  - `wm_layout_compute_tile` (function, line 135) `static inline int wm_layout_compute_tile(const wm_layout_window_t *wins, int nwin, int max_cols, ...`
+  - `wm_layout_compute_bsp` (function, line 182) `static inline int wm_layout_compute_bsp(const wm_layout_window_t *wins, int nwin, int max_cols, i...`
+  - `wm_layout_compute_cascade` (function, line 250) `static inline int wm_layout_compute_cascade(const wm_layout_config_t *cfg, const wm_layout_window...`
+  - `wm_layout_compute_fibonacci` (function, line 285) `static inline int wm_layout_compute_fibonacci(const wm_layout_config_t *cfg, const wm_layout_wind...`
+  - `wm_layout_compute` (function, line 361) `static inline int wm_layout_compute(const wm_layout_config_t *cfg, const wm_layout_window_t *wins...`
+  - `wm_layout_same` (function, line 443) `static inline int wm_layout_same(const wm_layout_cell_t *a, const wm_layout_cell_t *b, int n)`
+  - `WM_LAYOUT_H` (macro, line 12) `#define WM_LAYOUT_H`
+  - `WM_LAYOUT_MODE_COUNT` (macro, line 24) `#define WM_LAYOUT_MODE_COUNT`
+  - `WM_LAYOUT_CONFIG_DEFAULT` (macro, line 45) `#define WM_LAYOUT_CONFIG_DEFAULT`
+- Imported by: `kernel/settings.c`, `kernel/shell.c`, `kernel/vga_fb.c`, `tests/test_wm.c`
 
+
+Next: [KB_headers_p8.md](KB_headers_p8.md)

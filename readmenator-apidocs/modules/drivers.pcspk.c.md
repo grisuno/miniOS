@@ -20,17 +20,17 @@ flowchart LR
     n_drivers_pcspk_c__pcspk_tone(["pcspk_tone"])
     n_drivers_pcspk_c__pcspk_off(["pcspk_off"])
     n_drivers_pcspk_c__pcspk_init(["pcspk_init"])
+    n_headers_arch_x86_port_io_h__inb["port_io.inb"]
+    n_headers_arch_x86_port_io_h__outb["port_io.outb"]
     n_headers_driver_h__device_register["driver.device_register"]
-    n_headers_kernel_h__inb["kernel.inb"]
-    n_headers_kernel_h__outb["kernel.outb"]
     n_drivers_pcspk_c__pcspk_tone --> n_drivers_pcspk_c__pcspk_off
+    n_drivers_pcspk_c__pcspk_init -.-> n_headers_arch_x86_port_io_h__inb
+    n_drivers_pcspk_c__pcspk_init -.-> n_headers_arch_x86_port_io_h__outb
     n_drivers_pcspk_c__pcspk_init -.-> n_headers_driver_h__device_register
-    n_drivers_pcspk_c__pcspk_init -.-> n_headers_kernel_h__inb
-    n_drivers_pcspk_c__pcspk_init -.-> n_headers_kernel_h__outb
-    n_drivers_pcspk_c__pcspk_tone -.-> n_headers_kernel_h__inb
-    n_drivers_pcspk_c__pcspk_tone -.-> n_headers_kernel_h__outb
-    n_drivers_pcspk_c__pcspk_off -.-> n_headers_kernel_h__inb
-    n_drivers_pcspk_c__pcspk_off -.-> n_headers_kernel_h__outb
+    n_drivers_pcspk_c__pcspk_tone -.-> n_headers_arch_x86_port_io_h__inb
+    n_drivers_pcspk_c__pcspk_tone -.-> n_headers_arch_x86_port_io_h__outb
+    n_drivers_pcspk_c__pcspk_off -.-> n_headers_arch_x86_port_io_h__inb
+    n_drivers_pcspk_c__pcspk_off -.-> n_headers_arch_x86_port_io_h__outb
 ```
 
 ## Functions
@@ -47,9 +47,9 @@ void pcspk_init(void)
 
 ========== PC speaker ==========
 
-> **Inherited:** Documentation from [`pcspk_init`](#pcspk_init) (headers/kernel.h:929).
+> **Inherited:** Documentation from [`pcspk_init`](#pcspk_init) (headers/kernel.h:899).
 
-*Calls:* [`device_register`](headers.driver.h.md#device_register), [`inb`](headers.kernel.h.md#inb), [`outb`](headers.kernel.h.md#outb)
+*Calls:* [`inb`](headers.arch.x86.port_io.h.md#inb), [`outb`](headers.arch.x86.port_io.h.md#outb), [`device_register`](headers.driver.h.md#device_register)
 
 ---
 
@@ -101,7 +101,7 @@ void pcspk_tone(unsigned freq)
 |---|---|---|---|
 | `freq` | `unsigned` |  |  |
 
-*Calls:* [`pcspk_off`](#pcspk_off), [`inb`](headers.kernel.h.md#inb), [`outb`](headers.kernel.h.md#outb)
+*Calls:* [`pcspk_off`](#pcspk_off), [`inb`](headers.arch.x86.port_io.h.md#inb), [`outb`](headers.arch.x86.port_io.h.md#outb)
 
 ---
 
@@ -115,7 +115,7 @@ void pcspk_tone(unsigned freq)
 void pcspk_off(void)
 ```
 
-*Calls:* [`inb`](headers.kernel.h.md#inb), [`outb`](headers.kernel.h.md#outb)
+*Calls:* [`inb`](headers.arch.x86.port_io.h.md#inb), [`outb`](headers.arch.x86.port_io.h.md#outb)
 
 *Called by:* [`pcspk_tone`](#pcspk_tone)
 

@@ -657,6 +657,17 @@ returns `-EFAULT`. `arch_prctl` accepts only canonical bases. Faulting user
 code still resets the machine (no IDT): interrupt delivery, fault handlers
 and a scheduler are the preemption track, not part of this contract.
 
+### ABI versions 15 and 16
+- **15**: `SYS_GFX_PRESENT` accepts `MINIOS_GFX_BUF_XRGB`, a surface of up to
+  6 MB of 32-bit pixels with the size chosen by the program. The call returns
+  the content origin and area of the window and the capacity in bytes, so a
+  program sizes itself from the answers and never from a constant.
+- **16**: syscall 340 `MINIOS_SYS_SETTING`. `MINIOS_SETTING_ROW` copies the
+  description of one setting (key, type, value, range) into a user buffer;
+  `MINIOS_SETTING_SET` validates, applies and saves one (`desktop.md`).
+- `link` and `symlink` answer `-EPERM`: MiniFS cannot create links, and a
+  pretended success made programs lose files.
+
 ### Linux seccomp-bpf, prctl and `/proc/self/exe` (FreeDom readiness, step 5)
 The full FreeDom GUI re-execs itself as a tab worker
 (`execve("/proc/self/exe", ["freedom", "--tab-worker", r, w])`) and the

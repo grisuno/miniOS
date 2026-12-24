@@ -1,6 +1,37 @@
 # Subsystem: src (page 2 of 4)
 Previous: [KB_src.md](KB_src.md)
 
+## progs/src/idtest.c
+- Layer: utility
+- Language: c
+- Symbols:
+  - `id_syscall6` (function, line 11) `static long id_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+  - `id_strlen` (function, line 41) `static unsigned long id_strlen(const char *s)`
+  - `id_write` (function, line 47) `static void id_write(const char *s)`
+  - `id_putnum` (function, line 51) `static void id_putnum(unsigned long v)`
+  - `id_kv` (function, line 65) `static void id_kv(const char *k, long v)`
+  - `id_fail` (function, line 76) `static void id_fail(const char *msg, long rc)`
+  - `id_show` (function, line 84) `static void id_show(void)`
+  - `id_base` (function, line 111) `static const char *id_base(const char *p)`
+  - `id_prep` (function, line 120) `static void id_prep(const char *self)`
+  - `id_entry` (function, line 134) `void id_entry(long argc, char **argv)`
+  - `__attribute__` (function, line 141) `__attribute__((naked)) void _start(void)`
+  - `ID_SYS_write` (macro, line 24) `#define ID_SYS_write`
+  - `ID_SYS_getpid` (macro, line 25) `#define ID_SYS_getpid`
+  - `ID_SYS_fork` (macro, line 26) `#define ID_SYS_fork`
+  - `ID_SYS_execve` (macro, line 27) `#define ID_SYS_execve`
+  - `ID_SYS_exit` (macro, line 28) `#define ID_SYS_exit`
+  - `ID_SYS_wait4` (macro, line 29) `#define ID_SYS_wait4`
+  - `ID_SYS_chmod` (macro, line 30) `#define ID_SYS_chmod`
+  - `ID_SYS_chown` (macro, line 31) `#define ID_SYS_chown`
+  - `ID_SYS_getuid` (macro, line 32) `#define ID_SYS_getuid`
+  - `ID_SYS_getgid` (macro, line 33) `#define ID_SYS_getgid`
+  - `ID_SYS_setuid` (macro, line 34) `#define ID_SYS_setuid`
+  - `ID_SYS_geteuid` (macro, line 35) `#define ID_SYS_geteuid`
+  - `ID_SYS_getegid` (macro, line 36) `#define ID_SYS_getegid`
+  - `ID_SYS_setresuid` (macro, line 37) `#define ID_SYS_setresuid`
+  - `ID_TEST_ID` (macro, line 39) `#define ID_TEST_ID`
+
 ## progs/src/json.c
 - Doc: command path JSON tool: validate, pretty-print and query.
 - Layer: utility
@@ -190,7 +221,7 @@ Previous: [KB_src.md](KB_src.md)
   - `LXABI_CLOSE_RANGE_NR` (macro, line 59) `#define LXABI_CLOSE_RANGE_NR`
   - `LXABI_PAGE` (macro, line 60) `#define LXABI_PAGE`
   - `LXABI_COW_WORD` (macro, line 61) `#define LXABI_COW_WORD`
-- Depends on: `headers/sched.h`, `kernel/signal.c`, `kernel/string.c`, `kernel/time.c`
+- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/time.h`, `headers/sched.h`, `kernel/signal.c`
 
 ## progs/src/lxhello.c
 - Doc: lmain: static void lx_write_int(long v) { char buf[24]; int i = (int)sizeof(buf); int neg = 0...
@@ -226,7 +257,17 @@ Previous: [KB_src.md](KB_src.md)
   - `LXNET_TCP_MSG` (macro, line 43) `#define LXNET_TCP_MSG`
   - `LXNET_LOOPBACK` (macro, line 44) `#define LXNET_LOOPBACK`
   - `LXNET_IP_UNKNOWN` (macro, line 45) `#define LXNET_IP_UNKNOWN`
-- Depends on: `kernel/string.c`
+- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
+
+## progs/src/lxpair.c
+- Doc: AF_UNIX socket pair probe (docs/spec/network.md,
+- Layer: utility
+- Language: c
+- Symbols:
+  - `main` (function, line 35) `int main(void)`
+  - `_GNU_SOURCE` (macro, line 15) `#define _GNU_SOURCE`
+  - `CHECK` (macro, line 26) `#define CHECK(cond, what)`
+- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`
 
 ## progs/src/lxproc.c
 - Doc: foreground process-note probe (docs/spec/shell-fs.md, "Process
@@ -242,7 +283,17 @@ Previous: [KB_src.md](KB_src.md)
   - `LXPROC_CHILD_CODE` (macro, line 29) `#define LXPROC_CHILD_CODE`
   - `LXPROC_OK` (macro, line 30) `#define LXPROC_OK`
   - `LXPROC_BAD` (macro, line 31) `#define LXPROC_BAD`
-- Depends on: `progs/minios_abi.h`
+- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `progs/minios_abi.h`
+
+## progs/src/lxpty.c
+- Doc: pseudo-terminal probe (docs/spec/users.md, "Pseudo-terminals").
+- Layer: utility
+- Language: c
+- Symbols:
+  - `main` (function, line 32) `int main(void)`
+  - `_GNU_SOURCE` (macro, line 10) `#define _GNU_SOURCE`
+  - `CHECK` (macro, line 23) `#define CHECK(cond, what)`
+- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
 
 ## progs/src/lxsecc.c
 - Doc: Linux seccomp-bpf, prctl and /proc/self/exe probe (FreeDom
@@ -279,7 +330,7 @@ Previous: [KB_src.md](KB_src.md)
   - `LXSECC_STATUS_MASK` (macro, line 38) `#define LXSECC_STATUS_MASK`
   - `LXSECC_STATUS_SHIFT` (macro, line 39) `#define LXSECC_STATUS_SHIFT`
   - `LXSECC_STATUS_BYTE` (macro, line 40) `#define LXSECC_STATUS_BYTE`
-- Depends on: `kernel/string.c`
+- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
 
 ## progs/src/lxsel.c
 - Doc: select(2)/pselect6(2) ABI probe (docs/spec/python.md).
@@ -299,7 +350,7 @@ Previous: [KB_src.md](KB_src.md)
   - `LXSEL_TIMEOUT_US` (macro, line 30) `#define LXSEL_TIMEOUT_US`
   - `LXSEL_TIMEOUT_MS_MIN` (macro, line 31) `#define LXSEL_TIMEOUT_MS_MIN`
   - `LXSEL_PSELECT_TIMEOUT_NS` (macro, line 32) `#define LXSEL_PSELECT_TIMEOUT_NS`
-- Depends on: `kernel/time.c`
+- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/time.h`, `kernel/select.c`
 
 ## progs/src/lxtls.c
 - Doc: libcurl/OpenSSL fetch probe (FreeDom readiness step 6,
@@ -316,7 +367,7 @@ Previous: [KB_src.md](KB_src.md)
   - `LXTLS_MAX_REDIRECTS` (macro, line 33) `#define LXTLS_MAX_REDIRECTS`
   - `LXTLS_CA_BUNDLE` (macro, line 34) `#define LXTLS_CA_BUNDLE`
   - `LXTLS_RAND_BYTES` (macro, line 35) `#define LXTLS_RAND_BYTES`
-- Depends on: `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`
 
 ## progs/src/lz4.c
 - Doc: command path LZ4 (de)compression tools: lz4 and unlz4.
@@ -425,34 +476,6 @@ Previous: [KB_src.md](KB_src.md)
   - `write_str` (function, line 36) `static long write_str(const char *s, long n)`
   - `exit_now` (function, line 44) `static void exit_now(long code)`
   - `_start` (function, line 48) `void _start(void)`
-
-## progs/src/mthreads.h
-- Doc: Minimal pthread-like threads for MiniOS ELFs (roadmap
-- Layer: utility
-- Language: h
-- Symbols:
-  - `mmutex_t` (struct, line 38)
-  - `mthread_slot_t` (struct, line 42)
-  - `mthread_t` (type_alias, line 35) `typedef int mthread_t;`
-  - `m_syscall6` (function, line 50) `static inline long m_syscall6(long n, long a, long b, long c)`
-  - `myield` (function, line 59) `static inline void myield(void)`
-  - `mfutex_wait` (function, line 63) `static inline long mfutex_wait(volatile int *addr, int val)`
-  - `mfutex_wake` (function, line 67) `static inline long mfutex_wake(volatile int *addr, int n)`
-  - `mmutex_init` (function, line 71) `static inline void mmutex_init(mmutex_t *m)`
-  - `mmutex_lock` (function, line 75) `static inline void mmutex_lock(mmutex_t *m)`
-  - `mmutex_unlock` (function, line 90) `static inline void mmutex_unlock(mmutex_t *m)`
-  - `mthread_entry` (function, line 98) `static void mthread_entry(void *p)`
-  - `mthread_create` (function, line 117) `static int mthread_create(mthread_t *t, void *(*fn)(void *), void *arg)`
-  - `mthread_join` (function, line 144) `static int mthread_join(mthread_t t, void **retval)`
-  - `MTHREADS_H` (macro, line 24) `#define MTHREADS_H`
-  - `MTHREAD_STACK_SZ` (macro, line 28) `#define MTHREAD_STACK_SZ`
-  - `MTHREAD_MAX` (macro, line 29) `#define MTHREAD_MAX`
-  - `MMUTEX_FREE` (macro, line 31) `#define MMUTEX_FREE`
-  - `MMUTEX_HELD` (macro, line 32) `#define MMUTEX_HELD`
-  - `MMUTEX_CONTENDED` (macro, line 33) `#define MMUTEX_CONTENDED`
-  - `MMUTEX_SPINS` (macro, line 34) `#define MMUTEX_SPINS`
-- Depends on: `progs/minios_abi.h`
-- Imported by: `progs/src/fptest.c`, `progs/src/scfuzz.c`, `progs/src/thdemo.c`
 
 
 Next: [KB_src_p3.md](KB_src_p3.md)

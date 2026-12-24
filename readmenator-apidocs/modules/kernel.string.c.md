@@ -1,13 +1,13 @@
 # `kernel/string.c`
 
-> Source: [kernel/string.c:1](../../kernel/string.c#L1) | language `c` | coverage 21.1% | [API index](../index.md)
+> Source: [kernel/string.c:1](../../kernel/string.c#L1) | language `c` | coverage 27.3% | [API index](../index.md)
 
 string.c -- Kernel string and memory functions.
 
 ## Contents
 
 - **Functions:** [`kstrlen`](#kstrlen), [`kstrcpy`](#kstrcpy), [`kstrncpy`](#kstrncpy), [`kstrncat`](#kstrncat), [`kstrcmp`](#kstrcmp), [`kstrncmp`](#kstrncmp), [`kstrchr`](#kstrchr), [`kstrstr`](#kstrstr), [`kmemcpy`](#kmemcpy), [`kmemset`](#kmemset), [`kmemcmp`](#kmemcmp), [`kmemmove`](#kmemmove), [`memcpy`](#memcpy), [`memmove`](#memmove), [`memset`](#memset), [`memcmp`](#memcmp), [`katol`](#katol)
-- **Macros:** [`NO_LOOP_IDIOM`](#no_loop_idiom)
+- **Macros:** [`NO_LOOP_IDIOM`](#no_loop_idiom), [`NO_LOOP_IDIOM`](#no_loop_idiom), [`BULK_MIN`](#bulk_min), [`BYTE_LANES`](#byte_lanes)
 
 ## Call Graph
 
@@ -56,7 +56,7 @@ unsigned long kstrlen(const char *s)
 
 **Returns:** `unsigned long`
 
-> **Inherited:** Documentation from [`kstrlen`](#kstrlen) (headers/kernel.h:552).
+> **Inherited:** Documentation from [`kstrlen`](#kstrlen) (headers/kernel.h:515).
 
 *Called by:* [`kstrstr`](#kstrstr)
 
@@ -220,7 +220,7 @@ char *kstrstr(const char *hay, const char *ndl)
 
 ### `kmemcpy`
 
-`function` | [kernel/string.c:73](../../kernel/string.c#L73)
+`function` | [kernel/string.c:84](../../kernel/string.c#L84)
 
 ```c
 NO_LOOP_IDIOM void *kmemcpy(void *dst, const void *src, unsigned long n)
@@ -248,7 +248,7 @@ Immune to loop-idiom recognition, which would turn the loop back into a call to 
 
 ### `kmemset`
 
-`function` | [kernel/string.c:80](../../kernel/string.c#L80)
+`function` | [kernel/string.c:95](../../kernel/string.c#L95)
 
 ```c
 NO_LOOP_IDIOM void *kmemset(void *dst, int c, unsigned long n)
@@ -272,7 +272,7 @@ NO_LOOP_IDIOM void *kmemset(void *dst, int c, unsigned long n)
 
 ### `kmemcmp`
 
-`function` | [kernel/string.c:86](../../kernel/string.c#L86)
+`function` | [kernel/string.c:105](../../kernel/string.c#L105)
 
 ```c
 int kmemcmp(const void *a, const void *b, unsigned long n)
@@ -296,7 +296,7 @@ int kmemcmp(const void *a, const void *b, unsigned long n)
 
 ### `kmemmove`
 
-`function` | [kernel/string.c:92](../../kernel/string.c#L92)
+`function` | [kernel/string.c:111](../../kernel/string.c#L111)
 
 ```c
 NO_LOOP_IDIOM void *kmemmove(void *dst, const void *src, unsigned long n)
@@ -320,7 +320,7 @@ NO_LOOP_IDIOM void *kmemmove(void *dst, const void *src, unsigned long n)
 
 ### `memcpy`
 
-`function` | [kernel/string.c:104](../../kernel/string.c#L104)
+`function` | [kernel/string.c:123](../../kernel/string.c#L123)
 
 ```c
 void *memcpy(void *dst, const void *src, unsigned long n)
@@ -342,15 +342,13 @@ Thin wrappers over the kernel primitives so the link never depends on the optimi
 
 *Calls:* [`kmemcpy`](#kmemcpy)
 
-*Called by:* [`TryRunTics`](progs.doomgeneric.d_loop.c.md#tryruntics), [`DG_DrawFrame`](progs.doomgeneric.doomgeneric_soso.c.md#dg_drawframe), [`DG_DrawFrame`](progs.doomgeneric.doomgeneric_sosox.c.md#dg_drawframe), [`wipe_initColorXForm`](progs.doomgeneric.f_wipe.c.md#wipe_initcolorxform), [`wipe_initMelt`](progs.doomgeneric.f_wipe.c.md#wipe_initmelt), [`wipe_shittyColMajorXform`](progs.doomgeneric.f_wipe.c.md#wipe_shittycolmajorxform), [`G_DoCompleted`](progs.doomgeneric.g_game.c.md#g_docompleted), [`G_PlayerReborn`](progs.doomgeneric.g_game.c.md#g_playerreborn), [`G_Ticker`](progs.doomgeneric.g_game.c.md#g_ticker), [`I_Endoom`](progs.doomgeneric.i_endoom.c.md#i_endoom), [`cht_GetParam`](progs.doomgeneric.m_cheat.c.md#cht_getparam), [`mem_fread`](progs.doomgeneric.memio.c.md#mem_fread) and 11 more
-
 ---
 
 <a id="memmove"></a>
 
 ### `memmove`
 
-`function` | [kernel/string.c:108](../../kernel/string.c#L108)
+`function` | [kernel/string.c:127](../../kernel/string.c#L127)
 
 ```c
 void *memmove(void *dst, const void *src, unsigned long n)
@@ -374,7 +372,7 @@ void *memmove(void *dst, const void *src, unsigned long n)
 
 ### `memset`
 
-`function` | [kernel/string.c:112](../../kernel/string.c#L112)
+`function` | [kernel/string.c:131](../../kernel/string.c#L131)
 
 ```c
 void *memset(void *dst, int c, unsigned long n)
@@ -392,15 +390,13 @@ void *memset(void *dst, int c, unsigned long n)
 
 *Calls:* [`kmemset`](#kmemset)
 
-*Called by:* [`DG_Init`](progs.doomgeneric.doomgeneric_xlib.c.md#dg_init), [`G_BuildTiccmd`](progs.doomgeneric.g_game.c.md#g_buildticcmd), [`G_DoLoadLevel`](progs.doomgeneric.g_game.c.md#g_doloadlevel), [`G_PlayerFinishLevel`](progs.doomgeneric.g_game.c.md#g_playerfinishlevel), [`G_PlayerReborn`](progs.doomgeneric.g_game.c.md#g_playerreborn), [`I_Error`](progs.doomgeneric.i_system.c.md#i_error), [`MAXARGVS`](progs.doomgeneric.m_argv.c.md#maxargvs), [`M_ExtractFileBase`](progs.doomgeneric.m_misc.c.md#m_extractfilebase), [`SHA1_Final`](progs.doomgeneric.sha1.c.md#sha1_final), [`WritePCXfile`](progs.doomgeneric.v_video.c.md#writepcxfile), [`W_GenerateHashTable`](progs.doomgeneric.w_wad.c.md#w_generatehashtable), [`pf_window_close`](progs.freedomui.platform_minios.c.md#pf_window_close) and 12 more
-
 ---
 
 <a id="memcmp"></a>
 
 ### `memcmp`
 
-`function` | [kernel/string.c:116](../../kernel/string.c#L116)
+`function` | [kernel/string.c:135](../../kernel/string.c#L135)
 
 ```c
 int memcmp(const void *a, const void *b, unsigned long n)
@@ -418,15 +414,13 @@ int memcmp(const void *a, const void *b, unsigned long n)
 
 *Calls:* [`kmemcmp`](#kmemcmp)
 
-*Called by:* [`frames`](progs.pokemon.platform_minios.c.md#frames), [`gb_platform_present_framebuffer`](progs.pokemon.platform_minios.c.md#gb_platform_present_framebuffer)
-
 ---
 
 <a id="katol"></a>
 
 ### `katol`
 
-`function` | [kernel/string.c:120](../../kernel/string.c#L120)
+`function` | [kernel/string.c:139](../../kernel/string.c#L139)
 
 ```c
 long katol(const char *s)
@@ -448,10 +442,50 @@ long katol(const char *s)
 
 ### `NO_LOOP_IDIOM`
 
-`macro` | [kernel/string.c:68](../../kernel/string.c#L68)
+`macro` | [kernel/string.c:69](../../kernel/string.c#L69)
 
 ```c
 #define NO_LOOP_IDIOM
 ```
+
+---
+
+<a id="no_loop_idiom"></a>
+
+### `NO_LOOP_IDIOM`
+
+`macro` | [kernel/string.c:71](../../kernel/string.c#L71)
+
+```c
+#define NO_LOOP_IDIOM
+```
+
+---
+
+<a id="bulk_min"></a>
+
+### `BULK_MIN`
+
+`macro` | [kernel/string.c:77](../../kernel/string.c#L77)
+
+```c
+#define BULK_MIN
+```
+
+Docstring: Size from which a copy or fill goes through the architecture's bulk primitive; below it the start-up cost of the string engine loses to the plain loop.
+
+---
+
+<a id="byte_lanes"></a>
+
+### `BYTE_LANES`
+
+`macro` | [kernel/string.c:79](../../kernel/string.c#L79)
+
+```c
+#define BYTE_LANES
+```
+
+Docstring: One in every byte: multiplying spreads a byte over a quadword.
 
 ---

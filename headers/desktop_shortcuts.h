@@ -25,7 +25,7 @@
 #define ICON_H  32
 #define ICON_PAD_X  8          /* horizontal gap between icons */
 #define ICON_PAD_Y  12         /* vertical gap (icon + label) */
-#define ICON_LABEL_H 10        /* text row below icon */
+#define ICON_LABEL_H 16        /* text row below icon */
 
 /* Dock geometry: icons sit in a centered bar just above the taskbar,
  * Mac OS X style, so they float over the wallpaper with a dark backing

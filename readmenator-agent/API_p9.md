@@ -1,475 +1,482 @@
-# API (page 9 of 22)
+# API (page 9 of 25)
 Previous: [API_p8.md](API_p8.md)
 
-## kernel/vga_cursor.c
-Depends on: `headers/kernel/vga_cursor.h`, `headers/vga_fb.h`
-- `cursor_save_bg` (function) `kernel/vga_cursor.c:40` `static void cursor_save_bg(int mx, int my)` -- The cursor is drawn with its top-left corner at (mx, my), so the sprite spans down-right of the pointer.
-- `cursor_is_set` (function) `kernel/vga_cursor.c:50` `static int cursor_is_set(int i, int j)` -- spans down-right of the pointer.
-- `cursor_has_set_neighbour` (function) `kernel/vga_cursor.c:57` `static int cursor_has_set_neighbour(int i, int j)` -- int y0 = my - CURSOR_TIP_Y; for (j = 0; j < 8; j++) for (i = 0; i < 8; i++) cursor_save[j][i] = fb_read_packed(x0 +...
-- `cursor_draw` (function) `kernel/vga_cursor.c:68` `static void cursor_draw(int mx, int my)`
-- `cursor_restore` (function) `kernel/vga_cursor.c:81` `static void cursor_restore(int mx, int my)`
-- `cursor_over` (function) `kernel/vga_cursor.c:96` `int cursor_over(int x0, int y0, int w, int h)` -- Docstring: True when the cursor sprite overlaps the given screen rectangle.
-- `cursor_place` (function) `kernel/vga_cursor.c:106` `void cursor_place(int mx, int my)` -- Docstring: Paint the pointer at mx/my unconditionally: save the * background, draw the sprite, record the position.
-- `cursor_move` (function) `kernel/vga_cursor.c:116` `void cursor_move(int mx, int my)` -- Docstring: Desktop-tick pointer update: repaint only when the position * moved since the last paint, otherwise keep...
-- `cursor_erase` (function) `kernel/vga_cursor.c:133` `void cursor_erase(void)` -- Docstring: Restore the saved background when the pointer is up, then mark it hidden.
-- `cursor_invalidate` (function) `kernel/vga_cursor.c:141` `void cursor_invalidate(void)` -- Docstring: Mark the pointer hidden without touching the framebuffer. * Used after any repaint that may have covered...
-- `cursor_note_repaint` (function) `kernel/vga_cursor.c:147` `void cursor_note_repaint(int x0, int y0, int w, int h)` -- Docstring: Invalidate the pointer when it overlaps a repainted screen * rectangle, so the next move re-saves a fresh...
+## kernel/proc_sec.c
+Depends on: `headers/proc_sec.h`, `headers/sanitize.h`, `headers/sched.h`, `headers/seccomp_bpf.h`, `headers/syscalls_proc.h`
+- `pid_ok` (function) `kernel/proc_sec.c:84` `static int pid_ok(int pid)`
+- `chain_put` (function) `kernel/proc_sec.c:88` `static void chain_put(sec_filter_t *f)`
+- `proc_sec_inherit` (function) `kernel/proc_sec.c:97` `void proc_sec_inherit(int child, int parent)`
+- `proc_sec_release` (function) `kernel/proc_sec.c:111` `void proc_sec_release(int pid)`
+- `proc_sec_exec` (function) `kernel/proc_sec.c:125` `void proc_sec_exec(int pid)` -- execve keeps the filters and no_new_privs (Linux) and makes the fresh * image dumpable again.
+- `proc_sec_set_exe` (function) `kernel/proc_sec.c:129` `void proc_sec_set_exe(int pid, const char *resolved)`
+- `proc_sec_exe` (function) `kernel/proc_sec.c:135` `const char *proc_sec_exe(int pid)`
+- `sec_kill` (function) `kernel/proc_sec.c:140` `static void sec_kill(long n, int whole_group)` -- if (pid_ok(pid)) sec_undumpable[pid] = 0; } void proc_sec_set_exe(int pid, const char *resolved) { if (!pid_ok(pid)...
+- `proc_sec_filter` (function) `kernel/proc_sec.c:146` `int proc_sec_filter(long n, long a1, long a2, long a3, long a4, long a5, long a6, long *ret)`
+- `sec_install` (function) `kernel/proc_sec.c:201` `static long sec_install(const sbpf_insn *prog, unsigned len, int strict)` -- Validate and push one program onto the caller's chain. strict skips the * no_new_privs requirement, as Linux strict...
+- `sec_install_user` (function) `kernel/proc_sec.c:234` `static long sec_install_user(long ufprog)` -- return ERR_EINVAL; } kfree(scratch); node->ref = 1; node->len = len; node->depth = depth; node->prev = head...
+- `proc_sec_prctl` (function) `kernel/proc_sec.c:245` `long proc_sec_prctl(long option, long a2, long a3, long a4, long a5)`
+- `proc_sec_seccomp` (function) `kernel/proc_sec.c:300` `long proc_sec_seccomp(long op, long flags, long uargs)`
 
-## kernel/vga_fb.c
-Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/avatar_data.h`, `headers/desktop_icons.h`, `headers/desktop_shortcuts.h`, `headers/drivers/kbd.h`, `headers/kernel/vga_cursor.h`, `headers/sched.h`, `headers/vga_fb.h`, `headers/vga_fx.h`, `headers/wm_blur.h`, `headers/wm_chrome.h`, `headers/wm_dock.h`, `headers/wm_events.h`, `headers/wm_focus.h`, `headers/wm_geom.h`, `headers/wm_gfxview.h`, `headers/wm_jelly.h`, `headers/wm_layout.h`, `headers/wm_notify.h`, `headers/wm_render.h`, `headers/wm_tiling.h`, `headers/wm_window.h`
-- `wm_geom_cfg` (function) `kernel/vga_fb.c:56` `static wm_geom_config_t wm_geom_cfg(void)` -- _Static_assert(WM_FOCUS_GFX == WM_WINDOW_GFX_ID, "gfx focus id drifted from unified window contract"); static void...
-- `wm_event_cfg` (function) `kernel/vga_fb.c:67` `static wm_event_config_t wm_event_cfg(void)` -- static int wm_ggy; /** Docstring: Geometry config derived once from the font layout. static wm_geom_config_t...
-- `wm_drag_reset` (function) `kernel/vga_fb.c:76` `static void wm_drag_reset(void)` -- cfg.title_h = FONT_H; return cfg; } /** Docstring: Event config for the PS/2 mouse button mask. static...
-- `vga_fb_boot_config` (function) `kernel/vga_fb.c:98` `void vga_fb_boot_config(void)`
-- `fb_bytes_per_pixel` (function) `kernel/vga_fb.c:125` `int fb_bytes_per_pixel(void)`
-- `compositions` (function) `kernel/vga_fb.c:141` `* compositions (an ISR tick composing inside a syscall composition) draw * into the same shadow and leave the...`
-- `fb_copy_bytes` (function) `kernel/vga_fb.c:159` `static void fb_copy_bytes(volatile void *dst, const volatile void *src, unsigned long n)` -- Docstring: Bulk copy through the string engine: quadwords first (rep movsq, an eighth of the iterations, which is...
-- `fb_fill_u32` (function) `kernel/vga_fb.c:177` `static void fb_fill_u32(volatile void *dst, unsigned int v, unsigned long n)` -- Docstring: Fill n 32-bit words with one value: pairs as quadwords * (rep stosq), then the odd word.
-- `fb_frame_bytes` (function) `kernel/vga_fb.c:191` `static unsigned long fb_frame_bytes(void)` -- static void fb_fill_u32(volatile void *dst, unsigned int v, unsigned long n) { void *d = (void *)dst; unsigned long...
-- `fb_shadow_ready` (function) `kernel/vga_fb.c:197` `static int fb_shadow_ready(void)` -- : "+D"(d), "+c"(q) : "a"(pat) : "memory"); if (n & 1UL) (volatile unsigned int *)d = v; } /** Docstring: Bytes one...
-- `fb_present_shadow` (function) `kernel/vga_fb.c:221` `static void fb_present_shadow(void)` -- Docstring: Copy the whole shadow onto the visible framebuffer; an * armed wobble band is presented through its mesh...
-- `fb_compose_begin` (function) `kernel/vga_fb.c:235` `static int fb_compose_begin(void)` -- Docstring: Enter a composition.
-- `fb_compose_end` (function) `kernel/vga_fb.c:248` `static void fb_compose_end(int owner)` -- entry that must not present. static int fb_compose_begin(void) { if (fb_compose_depth++ > 0) { return 0; } if...
-- `lg_get` (function) `kernel/vga_fb.c:321` `static const char *lg_get(int i)` -- Docstring: Completed-logical-lines ring, heap-owned since the .bss diet (256 x TERM_MAX_COLS).
-- `lg_push` (function) `kernel/vga_fb.c:328` `static void lg_push(const char *line, int len)` -- Append a completed logical line to the ring.
-- `lg_alloc` (function) `kernel/vga_fb.c:349` `static void lg_alloc(void)`
-- `vga_fb_term_ring_init` (function) `kernel/vga_fb.c:365` `void vga_fb_term_ring_init(void)` -- Docstring: Create the terminal history ring.
-- `vga_fb_term_feed` (function) `kernel/vga_fb.c:373` `void vga_fb_term_feed(const char *line, int len)` -- Docstring: Feed one completed console line into the terminal history.
-- `line_nrows` (function) `kernel/vga_fb.c:380` `static int line_nrows(int len)` -- Docstring: Feed one completed console line into the terminal history.
-- `act_nrows` (function) `kernel/vga_fb.c:387` `static int act_nrows(void)`
-- `total_rows` (function) `kernel/vga_fb.c:390` `static int total_rows(void)` -- lg_push(line, len); } /* Display rows a logical line of `len` characters occupies at term_cols. static int...
-- `disp_clamp` (function) `kernel/vga_fb.c:398` `static void disp_clamp(void)` -- return n; } static int act_nrows(void) { return line_nrows(act_len); } /* Total display rows of the whole history...
-- `line_at` (function) `kernel/vga_fb.c:416` `static const char *line_at(int abs, int *off)` -- Locate the logical line contributing the display row `abs`, and set *off to the character offset where that display...
-- `fx_plan_burn` (function) `kernel/vga_fb.c:496` `static void fx_plan_burn(int x, int y, int w, int h)`
-- `fx_plan_genie` (function) `kernel/vga_fb.c:502` `static void fx_plan_genie(int x, int y, int w, int h, int tx, int ty, int reverse)`
-- `first` (function) `kernel/vga_fb.c:514` `* screen ever showing it whole first (the old flash-then-melt). */
-static unsigned int *fx_start_...`
-- `flag` (function) `kernel/vga_fb.c:608` `* is the minimized flag (the program keeps running, nothing composites);`
-- `letterbox` (function) `kernel/vga_fb.c:612` `* present to repaint chrome plus letterbox (after a desktop redraw or a * view change);`
-- `gfx_view_cfg` (function) `kernel/vga_fb.c:647` `static wm_gfxview_config_t gfx_view_cfg(void)` -- Handshake between the present path and the desktop tick, the two painters of the graphics-mode pointer.
-- `gfx_covers_screen` (function) `kernel/vga_fb.c:656` `static int gfx_covers_screen(void)` -- Docstring: 1 while a visible fullscreen graphics window owns every * pixel: the terminals, taskbar and dock must not...
-- `gfx_keep_save` (function) `kernel/vga_fb.c:662` `static void gfx_keep_save(const volatile uint8_t *src, int kind, int sw, int sh)` -- Docstring: 1 while a visible fullscreen graphics window owns every * pixel: the terminals, taskbar and dock must not...
-- `vga_fb_set_gfx_program` (function) `kernel/vga_fb.c:688` `void vga_fb_set_gfx_program(const char *name)`
-- `shcmd_base` (function) `kernel/vga_fb.c:707` `static void shcmd_base(const char *cmd, char *out, unsigned long cap)` -- Basename of a shortcut command's program: first token after an optional `run`, then past the last '/'. "run...
-- `ci_eq` (function) `kernel/vga_fb.c:724` `static int ci_eq(const char *a, const char *b)`
-- `gfx_prog_icon` (function) `kernel/vga_fb.c:737` `static const uint8_t *gfx_prog_icon(void)` -- Icon of the running program via the shortcuts config: whoever composited * last, resolved through its launch command.
-- `vga_fb_set_gfx_mode` (function) `kernel/vga_fb.c:750` `void vga_fb_set_gfx_mode(int on)`
-- `gfx_view_for` (function) `kernel/vga_fb.c:808` `static int gfx_view_for(int sw, int sh, wm_gfxview_t *v)` -- Docstring: Compute the view for a sw x sh source under the current mode.
-- `gfx_view_publish` (function) `kernel/vga_fb.c:820` `static void gfx_view_publish(const wm_gfxview_t *v)` -- mode.
-- `gfx_float_frame` (function) `kernel/vga_fb.c:834` `static int gfx_float_frame(wm_gfxview_rect_t *out)` -- Docstring: Floating-mode frame of the current source, used by the * snap and drag math, which move the native...
-- `vga_fb_gfx_origin` (function) `kernel/vga_fb.c:850` `void vga_fb_gfx_origin(int *x, int *y)` -- Docstring: Content origin of the graphics window (the point an app * subtracts from SYS_MOUSE coordinates), for the...
-- `coordinates` (function) `kernel/vga_fb.c:864` `* windows keep the exact historical coordinates (including outside the * window);`
-- `vga_fb_gfx_map_mouse` (function) `kernel/vga_fb.c:867` `void vga_fb_gfx_map_mouse(int *x, int *y)` -- Docstring: Map a desktop pointer into the graphics app's back-buffer space when its view is scaled.
-- `vga_fb_gfx_cursor_erase` (function) `kernel/vga_fb.c:882` `static void vga_fb_gfx_cursor_erase(void)` -- Restore the last composite's pointer before the new frame covers it.
-- `vga_fb_gfx_cursor_draw` (function) `kernel/vga_fb.c:892` `static void vga_fb_gfx_cursor_draw(void)` -- Clamp the mouse into the framebuffer (the idle loop that normally clamps never runs in graphics mode) and draw the...
-- `gfx_transition` (function) `kernel/vga_fb.c:1059` `static void gfx_transition(const wm_gfxview_rect_t *from, int from_titled);`
-- `wm_focus_cursor_sync` (function) `kernel/vga_fb.c:1084` `static void wm_focus_cursor_sync(const wm_notify_event_t *e)` -- char eline[WM_ELINE_SZ]; int epos, has_line; int prompted; } termwin_t; static termwin_t twins[WM_MAX_TERMS]; static...
-- `wm_emit_focus_moved` (function) `kernel/vga_fb.c:1091` `static void wm_emit_focus_moved(int before, int source)` -- static int wm_term; static int wm_inited; /** Docstring: Single focus event bus owned by the desktop. static...
-- `vga_fb_focus_event` (function) `kernel/vga_fb.c:1103` `const wm_notify_event_t *vga_fb_focus_event(void)` -- /** Docstring: Emit one focus event when the id actually moved. static void wm_emit_focus_moved(int before, int...
-- `vga_fb_focus_report` (function) `kernel/vga_fb.c:1109` `void vga_fb_focus_report(int before, int source)` -- e.type = WM_NOTIFY_FOCUS; e.old_focus = before; e.new_focus = wm_focus; e.source = source; wm_notify_emit(&wm_bus...
-- `tw_park` (function) `kernel/vga_fb.c:1118` `static void tw_park(int i)`
-- `tw_unpark` (function) `kernel/vga_fb.c:1148` `static void tw_unpark(int i)`
-- `wm_init_once` (function) `kernel/vga_fb.c:1183` `static void wm_init_once(void)`
-- `tw_select` (function) `kernel/vga_fb.c:1208` `static void tw_select(int i)` -- twins[k].has_line = 0; twins[k].eline[0] = '\0'; twins[k].epos = 0; twins[k].prompted = 0; } twins[0].lg = lg; if...
-- `vga_fb_focus_get` (function) `kernel/vga_fb.c:1220` `int vga_fb_focus_get(void)`
-- `vga_fb_nterms_get` (function) `kernel/vga_fb.c:1221` `int vga_fb_nterms_get(void)`
-- `wm_snapshot_state` (function) `kernel/vga_fb.c:1224` `static void wm_snapshot_state(wm_focus_state_t *st)` -- if (!twins[i].present) return; if (shell_readline_active()) shell_focus_park(); tw_park(wm_term); wm_focus = i...
-- `vga_fb_focus_next` (function) `kernel/vga_fb.c:1237` `void vga_fb_focus_next(void)` -- /** Docstring: Single snapshot of every window for focus decisions. static void wm_snapshot_state(wm_focus_state_t...
-- `app` (function) `kernel/vga_fb.c:1278` `* a gfx child spawned from another gfx app (file -> vedit) keeps the * terminal focused, so its keys and wheel keep...`
-- `wm_gfx_focus_sync` (function) `kernel/vga_fb.c:1283` `static void wm_gfx_focus_sync(int on)` -- Docstring: Route WM focus with the graphics mode switch.
-- `vga_fb_focus_id` (function) `kernel/vga_fb.c:1302` `int vga_fb_focus_id(int id)` -- tw_park(wm_term); wm_focus = WM_FOCUS_GFX; kbd_raw_flush(); wm_emit_focus_moved(before, WM_FOCUS_SRC_MODE); } } else...
-- `vga_fb_boot_history_to_active` (function) `kernel/vga_fb.c:1337` `static void vga_fb_boot_history_to_active(void)` -- Docstring: Copy the boot-time history into the terminal that owns the screen after the desktop comes up.
-- `content` (function) `kernel/vga_fb.c:1352` `* windows would share content (same prompt/output on both) and a park
- * would alias src == dst. ...`
-- `vga_fb_layout_set` (function) `kernel/vga_fb.c:1442` `int vga_fb_layout_set(int mode)` -- twins[1].lg = 0; twins[1].present = 0; twins[1].has_line = 0; twins[1].eline[0] = '\0'; twins[1].epos = 0...
-- `vga_fb_layout_cycle` (function) `kernel/vga_fb.c:1453` `void vga_fb_layout_cycle(void)` -- /** Docstring: Tile terminals through the tiling contract, graphics right. /** Docstring: Set active layout mode...
-- `vga_fb_layout_get` (function) `kernel/vga_fb.c:1469` `int vga_fb_layout_get(void)` -- if (wm_layout_mode == WM_LAYOUT_TILE) { wm_layout_mode = WM_LAYOUT_BSP; } else if (wm_layout_mode == WM_LAYOUT_BSP)...
-- `vga_fb_layout_name` (function) `kernel/vga_fb.c:1475` `const char *vga_fb_layout_name(void)` -- } else { wm_layout_mode = WM_LAYOUT_TILE; } wm_last_n = -1; vga_fb_tile_all(); } /** Docstring: Active layout mode...
-- `alone` (function) `kernel/vga_fb.c:1487` `* window alone (an unfocused graphics window minimizes to the taskbar,
- * exactly like the hidden...`
-- `vga_fb_list_windows` (function) `kernel/vga_fb.c:1614` `void vga_fb_list_windows(void)`
-- `vga_fb_act_empty` (function) `kernel/vga_fb.c:1672` `int vga_fb_act_empty(void)` -- vn ? vn : "floating", gfx_view_valid ? gfx_view.content.x : gfx_win_x, gfx_view_valid ? gfx_view.content.y...
-- `vga_fb_note_prompt` (function) `kernel/vga_fb.c:1676` `void vga_fb_note_prompt(void)` -- The shell loop calls note after printing a prompt (it is live in the * focused window) and clear once the line is...
-- `vga_fb_clear_prompt` (function) `kernel/vga_fb.c:1681` `void vga_fb_clear_prompt(void)`
-- `vga_fb_prompted` (function) `kernel/vga_fb.c:1686` `int vga_fb_prompted(void)`
-- `vga_fb_prompt_live` (function) `kernel/vga_fb.c:1695` `int vga_fb_prompt_live(void)` -- 1 when the active line is empty or holds exactly a fresh prompt, so printing another one would stack duplicate...
-- `vga_fb_park_line` (function) `kernel/vga_fb.c:1702` `void vga_fb_park_line(const char *b, int p)` -- 1 when the active line is empty or holds exactly a fresh prompt, so printing another one would stack duplicate...
-- `vga_fb_unpark_line` (function) `kernel/vga_fb.c:1717` `int vga_fb_unpark_line(char *b, int *p)` -- A fresh prompt parks empty: record no line, so `wm list` does not * claim a half-typed command that never existed....
-- `tw_hit` (function) `kernel/vga_fb.c:1732` `static int tw_hit(int i, int mx, int my)` -- termwin_t *t; int k; wm_init_once(); if (wm_focus < 0 || wm_focus >= WM_MAX_TERMS) return 0; t = &twins[wm_focus]...
-- `vga_fb_set_gfx_palette` (function) `kernel/vga_fb.c:1838` `void vga_fb_set_gfx_palette(const unsigned char *pal)`
-- `fb_pack_idx` (function) `kernel/vga_fb.c:1853` `static unsigned long fb_pack_idx(unsigned idx)` -- --- True-color pixel layer ---- VBE true-color framebuffers store pixels natively as B,G,R(,X) bytes, so the DAC is...
-- `fb_write_packed` (function) `kernel/vga_fb.c:1869` `void fb_write_packed(int x, int y, unsigned long rgb)`
-- `fb_read_packed` (function) `kernel/vga_fb.c:1889` `unsigned long fb_read_packed(int x, int y)`
-- `vga_fb_read_rgb` (function) `kernel/vga_fb.c:1913` `unsigned long vga_fb_read_rgb(int x, int y)`
-- `fb_write_row_packed` (function) `kernel/vga_fb.c:1918` `void fb_write_row_packed(int x, int y, const unsigned int *src, int n)` -- Docstring: Write n packed pixels (0x00RRGGBB, or raw indices in 8-bit mode) to row y from column x, clipped once.
-- `fb_read_row_packed` (function) `kernel/vga_fb.c:1948` `void fb_read_row_packed(int x, int y, unsigned int *dst, int n)` -- Docstring: Read n packed pixels of row y from column x into dst, * clipped once; pixels outside the screen read as 0.
-- `fb_fill_run` (function) `kernel/vga_fb.c:1970` `static void fb_fill_run(int x, int y, int n, unsigned long px)` -- int xx = x + i; if (xx < 0 || xx >= fb_width) continue; if (fb_bpp == 32) { dst[i] = *(volatile unsigned int *)(p +...
-- `wall_level` (function) `kernel/vga_fb.c:1996` `static int wall_level(int v)` -- for (i = 0; i < n; i++) { q[0] = (uint8_t)(px & 0xFF); q[1] = (uint8_t)((px >> 8) & 0xFF); q[2] = (uint8_t)((px >>...
-- `vga_fb_set_palette` (function) `kernel/vga_fb.c:2005` `static void vga_fb_set_palette(void)`
-- `fb_glyph` (function) `kernel/vga_fb.c:2058` `static const uint8_t *fb_glyph(unsigned char c)` -- Resolve one byte to its 8-row glyph: ASCII through font8x8, Spanish Latin-1 through the table above, anything else...
-- `vga_fb_pixel` (function) `kernel/vga_fb.c:2079` `void vga_fb_pixel(int x, int y, uint8_t color)` -- case 0xAC: return glyph_notsign; case 0xB4: return glyph_acute; case 0xB7: return glyph_middot; case 0xBA: return...
-- `vga_fb_clear` (function) `kernel/vga_fb.c:2089` `void vga_fb_clear(void)` -- } } /* ---- Drawing primitives ---- void vga_fb_pixel(int x, int y, uint8_t color) { if (fb_bpp == 8) { if (x >= 0...
-- `vga_fb_rect` (function) `kernel/vga_fb.c:2099` `void vga_fb_rect(int x, int y, int w, int h, uint8_t color)` -- Docstring: Solid rectangle: the color resolves once, every row is one * clipped run fill instead of a per-pixel...
-- `vga_fb_pixel_rgb` (function) `kernel/vga_fb.c:2114` `void vga_fb_pixel_rgb(int x, int y, uint8_t r, uint8_t g, uint8_t b)` -- Direct RGB pixel: full color depth in true-color modes, best-effort quantization in 8-bit mode.
-- `vga_fb_rect_rgb` (function) `kernel/vga_fb.c:2123` `void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b)`
-- `vga_fb_char` (function) `kernel/vga_fb.c:2130` `void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg)`
-- `vga_fb_str` (function) `kernel/vga_fb.c:2156` `void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg)`
-- `text_px` (function) `kernel/vga_fb.c:2171` `static void text_px(int px, int py, const char *s, uint8_t fg, uint8_t bg)` -- Blit a text string at an absolute pixel position.
-- `wm_draw_buttons` (function) `kernel/vga_fb.c:2200` `static void wm_draw_buttons(int px, int py, int win_w, uint8_t fg, uint8_t bg)` -- --- Window controls ---- Three glyph buttons at the right end of a window's title bar: minimize (_), maximize...
-- `chrome_blur_counts` (function) `kernel/vga_fb.c:2252` `void chrome_blur_counts(int *active, unsigned long *panels)` -- Docstring: Serial-observable frost proof for `wm state`: whether panels * are frosted right now and how many have...
-- `blur_reserve` (function) `kernel/vga_fb.c:2260` `static void blur_reserve(void)` -- Docstring: Reserve the frost scratch once.
-- `blur_usable` (function) `kernel/vga_fb.c:2278` `static int blur_usable(int w, int h)` -- return; px_cap = (unsigned long)fb_width * (unsigned long)fb_height; line_cap = wm_blur_line_len(fb_width...
-- `chrome_frost_buffer` (function) `kernel/vga_fb.c:2287` `static void chrome_frost_buffer(unsigned int *px, int w, int h)` -- Docstring: Frost a caller-owned w by h backdrop in place; untouched * when frost is unavailable.
-- `chrome_frost_begin` (function) `kernel/vga_fb.c:2300` `static const unsigned int *chrome_frost_begin(int x, int y, int w, int h)` -- Docstring: Frosted copy of the on-screen rect, w pixels per row, or null when frost is unavailable or the rect...
-- `chrome_frost_end` (function) `kernel/vga_fb.c:2318` `static void chrome_frost_end(const unsigned int *frost)` -- (unsigned long)w * (unsigned long)h > blur_px_cap) return 0; blur_busy = 1; for (r = 0; r < h; r++)...
-- `chrome_color` (function) `kernel/vga_fb.c:2333` `static unsigned long chrome_color(unsigned idx)` -- Docstring: Profile card geometry: padding, avatar ring width, margin * from the screen corner and the name column...
-- `chrome_title_strip` (function) `kernel/vga_fb.c:2373` `static int chrome_title_strip(int x, int y, int w, int focused)` -- Docstring: Gradient title strip for a window of width w.
-- `chrome_win_rect` (function) `kernel/vga_fb.c:2400` `static int chrome_win_rect(int id, int *x, int *y, int *w, int *h)` -- Docstring: Last composed rect of terminal window id; 0 when the window * was never composed or id is out of range.
-- `chrome_corner_origin` (function) `kernel/vga_fb.c:2412` `static void chrome_corner_origin(const chrome_win_t *c, int k, int *ox, int *oy)` -- Docstring: Last composed rect of terminal window id; 0 when the window * was never composed or id is out of range....
-- `chrome_wins_reset` (function) `kernel/vga_fb.c:2420` `static void chrome_wins_reset(void)` -- w = chrome_wins[id].w; h = chrome_wins[id].h; return 1; } /** Docstring: Outer pixel of corner k of a window rect....
-- `chrome_win_capture` (function) `kernel/vga_fb.c:2431` `static void chrome_win_capture(int idx, int x, int y, int w, int h)` -- Docstring: Save the pixels under the corners of window slot idx before * it paints.
-- `chrome_win_cut` (function) `kernel/vga_fb.c:2461` `static void chrome_win_cut(const chrome_win_t *c, int k)` -- Docstring: Cut corner k of a slot with the anti-aliased arc, blending the painted window pixel over the saved...
-- `chrome_win_live` (function) `kernel/vga_fb.c:2482` `static chrome_win_t *chrome_win_live(void)` -- Docstring: Slot whose window origin and width match the live terminal, * or null when the window was not captured by...
-- `chrome_win_recut_bottom` (function) `kernel/vga_fb.c:2497` `static void chrome_win_recut_bottom(int corner)` -- Docstring: Re-cut a bottom corner after its pixels were repainted by an incremental update: the last-row first cell...
-- `chrome_tint_capture` (function) `kernel/vga_fb.c:2511` `static void chrome_tint_capture(int idx, int x, int y, int w, int h)` -- Docstring: Build the tinted backdrop of window slot idx over its content rect, from what the composition has painted...
-- `chrome_tint_live` (function) `kernel/vga_fb.c:2544` `static const chrome_tint_t *chrome_tint_live(void)` -- Docstring: Tinted backdrop whose rect is exactly the live terminal's * content rect, or null when the last...
-- `chrome_term_fill` (function) `kernel/vga_fb.c:2558` `static int chrome_term_fill(void)` -- Docstring: Paint the live terminal's content rect from its tinted * backdrop.
-- `chrome_panel_coverage` (function) `kernel/vga_fb.c:2574` `static int chrome_panel_coverage(int xx, int yy, int x, int y, int w, int h)` -- Docstring: Coverage of pixel (xx,yy) of a w by h panel at (x,y) with all * four corners rounded by the chrome radius.
-- `chrome_glass` (function) `kernel/vga_fb.c:2588` `static void chrome_glass(int x, int y, int w, int h)` -- Docstring: Translucent rounded glass panel over whatever is already painted: the backdrop is frosted when the...
-- `chrome_disc` (function) `kernel/vga_fb.c:2626` `static void chrome_disc(int cx2, int cy2, int r2, unsigned long color, int alpha)` -- Docstring: Anti-aliased filled disc of radius r (in 1/2 pixel units * of the pixel centre) blended over the target...
-- `chrome_traffic_lights` (function) `kernel/vga_fb.c:2648` `static int chrome_traffic_lights(int bx, int by)` -- Docstring: macOS-style window buttons in the existing three 8x8 hit cells: minimize amber, maximize green, close red.
-- `chrome_glow` (function) `kernel/vga_fb.c:2664` `static void chrome_glow(int x, int y, int w, int h)` -- static const unsigned long lights[3] = { 0xFFBD2EUL, 0x27C93FUL, 0xFF5F56UL }; int i; if (fb_bpp == 8) return 0; for...
-- `chrome_profile_card` (function) `kernel/vga_fb.c:2684` `static void chrome_profile_card(void)` -- Docstring: Profile card in the top-right corner: glass panel with a soft shadow, the circular avatar with a bright...
-- `wm_buttons_hit` (function) `kernel/vga_fb.c:2714` `static int wm_buttons_hit(int mx, int my, int win_x, int win_y, int win_w)` -- for (j = 0; j < AVATAR_SIZE; j++) for (i = 0; i < AVATAR_SIZE; i++) { int cov = wm_chrome_disc_coverage(AVATAR_SIZE...
-- `wm_close_pending` (function) `kernel/vga_fb.c:2729` `int wm_close_pending(void)` -- Close request bridge: the syscall dispatcher polls this so a graphics * program's next syscall exits it on the...
-- `wm_clear_close` (function) `kernel/vga_fb.c:2730` `void wm_clear_close(void)`
-- `wm_gfx_mode_active` (function) `kernel/vga_fb.c:2731` `int wm_gfx_mode_active(void)`
-- `vga_fb_ps2_owner` (function) `kernel/vga_fb.c:2734` `int vga_fb_ps2_owner(int pid)` -- Close request bridge: the syscall dispatcher polls this so a graphics * program's next syscall exits it on the...
-- `taskbar` (function) `kernel/vga_fb.c:2754` `* minimize hides the app to the taskbar (it never closes it), maximize
- * toggles true fullscreen...`
-- `directly` (function) `kernel/vga_fb.c:2802` `* RGB sources pack directly (quantized to the wallpaper cube in 8-bit). */
-static void gfx_scale_...`
-- `gfx_letterbox` (function) `kernel/vga_fb.c:2907` `static void gfx_letterbox(const wm_gfxview_t *v)` -- Docstring: Clear the frame area the content does not cover (the * letterbox bars of a tiled or fullscreen view) to...
-- `gfx_title` (function) `kernel/vga_fb.c:2926` `static void gfx_title(const wm_gfxview_t *v)` -- int ah = v->frame.h - v->title_h; const wm_gfxview_rect_t *c = &v->content; if (aw <= 0 || ah <= 0) return; if (c->y...
-- `gfx_compose` (function) `kernel/vga_fb.c:2940` `static void gfx_compose(const volatile uint8_t *src, int kind, int sw, int sh,
-                  ...` -- Docstring: Compose one graphics frame at a view into the render target: * title, letterbox (when full is set) and...
-- `gfx_present` (function) `kernel/vga_fb.c:3008` `static void gfx_present(const volatile uint8_t *bb, int kind, int sw, int sh)` -- Docstring: Present under the pointer handshake: wait out a desktop tick that is moving the sprite, composite, then...
-- `gfx_cursor_follow_idle` (function) `kernel/vga_fb.c:3024` `static void gfx_cursor_follow_idle(void)` -- Docstring: Move the graphics-mode pointer from the desktop tick while the app is idle.
-- `vga_fb_blit_gfx_window` (function) `kernel/vga_fb.c:3037` `void vga_fb_blit_gfx_window(void)`
-- `vga_fb_blit_nk_window` (function) `kernel/vga_fb.c:3046` `void vga_fb_blit_nk_window(void)`
-- `vga_fb_blit_nk_rgb_window` (function) `kernel/vga_fb.c:3052` `void vga_fb_blit_nk_rgb_window(void)` -- Composite the Nuklear RGB back-buffer (NK_RGB_ADDR, NK_W x NK_H x 3 bytes) * through the same present path as the...
-- `term_recalc` (function) `kernel/vga_fb.c:3061` `static void term_recalc(void)`
-- `draw_title_win` (function) `kernel/vga_fb.c:3087` `static void draw_title_win(int idx, int focused)` -- Preserve the current window position, clamping it into range so a * drag or Ctrl+arrow move is not undone by the...
-- `taskbar_layout` (function) `kernel/vga_fb.c:3120` `static void taskbar_layout(void)`
-- `draw_speaker_icon` (function) `kernel/vga_fb.c:3151` `static void draw_speaker_icon(int x, int y, uint8_t color)` -- Running-app button right after it: mini icon + title while a graphics program owns the display.
-- `taskbar_render` (function) `kernel/vga_fb.c:3160` `static void taskbar_render(void)`
-- `title` (function) `kernel/vga_fb.c:3170` `* 8px row plus its title (bright when focused). The hint line * starts after it instead of underneath. */ const...`
-- `taskbar_tick` (function) `kernel/vga_fb.c:3239` `static void taskbar_tick(void)` -- Redraw the clock only when the wall-clock second changes.
-- `vga_fb_theme_name` (function) `kernel/vga_fb.c:3255` `int vga_fb_theme_name(char *dst, int cap)` -- Docstring: Active Nuklear theme name for the taskbar widget.
-- `taskbar_theme_cycle` (function) `kernel/vga_fb.c:3276` `static void taskbar_theme_cycle(void)` -- Cycle the active theme to the next etc/themes/ entry (ramdisk).
-- `taskbar_handle_click` (function) `kernel/vga_fb.c:3316` `static void taskbar_handle_click(int mx, int my)` -- Click handling for the keyboard widget, the speaker icon and -/+ buttons, plus the restore button that reappears...
-- `draw_scrollbar` (function) `kernel/vga_fb.c:3376` `static void draw_scrollbar(void)` -- return; } if (mx >= tb_minus_x && mx < tb_minus_x + TASKBAR_BTN_W) { v = pcspk_get_volume(); pcspk_set_volume(v >...
-- `render_blank_row` (function) `kernel/vga_fb.c:3412` `static void render_blank_row(int vrow)` -- Blank one viewport row: every cell is repainted with the terminal background. vga_fb_str with an empty string would...
-- `render_row` (function) `kernel/vga_fb.c:3422` `static void render_row(int vrow, int abs)` -- Render one display row at viewport row `vrow` for the absolute display row `abs`.
-- `term_render` (function) `kernel/vga_fb.c:3457` `static void term_render(void)`
-- `buffer` (function) `kernel/vga_fb.c:3473` `* owns the buffer (indices reset, render reads an empty ring). */
-void term_clear(void)`
-- `term_render_active` (function) `kernel/vga_fb.c:3490` `static void term_render_active(void)` -- Repaint only the bottom region that a live edit touches: from the active line's first visible display row to the...
-- `line` (function) `kernel/vga_fb.c:3533` `* display stale bytes left over from a longer previous line (e.g. the prompt
- * would show the ta...`
-- `escapes` (function) `kernel/vga_fb.c:3542` `* swallowing them here keeps the escapes (which the serial side needs)
-     * from printing as li...`
-- `vga_fb_puts_term` (function) `kernel/vga_fb.c:3599` `void vga_fb_puts_term(const char *s)`
-- `vga_fb_text_cursor` (function) `kernel/vga_fb.c:3605` `void vga_fb_text_cursor(int col)` -- Show the text cursor at character column `col` of the active line, or hide * it with a negative column.
-- `vga_fb_hide_text_cursor` (function) `kernel/vga_fb.c:3613` `void vga_fb_hide_text_cursor(void)` -- Show the text cursor at character column `col` of the active line, or hide * it with a negative column.
-- `jelly_cancel` (function) `kernel/vga_fb.c:3666` `static void jelly_cancel(void)` -- enum { JELLY_NONE = 0, JELLY_TERM = 1, JELLY_GFX = 2 }; static wm_jelly_config_t jelly_cfg =...
-- `jelly_begin` (function) `kernel/vga_fb.c:3675` `static void jelly_begin(int kind, int gx, int gy)` -- Docstring: Start wobbling the dragged window (kind, grab point inside * the window).
-- `jelly_rect` (function) `kernel/vga_fb.c:3687` `static int jelly_rect(int *x, int *y, int *w, int *h)` -- Docstring: Start wobbling the dragged window (kind, grab point inside * the window).
-- `jelly_kick` (function) `kernel/vga_fb.c:3710` `static void jelly_kick(int mx, int my)` -- return 1; } if (jelly_kind == JELLY_GFX && vga_fb_gfx_mode && !gfx_hidden && gfx_view_valid && gfx_view_mode !=...
-- `jelly_live` (function) `kernel/vga_fb.c:3719` `static int jelly_live(void)` -- } return 0; } /** Docstring: The pointer moved the window by (mx, my): shove the mesh. static void jelly_kick(int...
-- `jelly_arm` (function) `kernel/vga_fb.c:3727` `static void jelly_arm(void)` -- Docstring: Record the wobble band of a finished outermost composition so the present can warp it.
-- `jelly_shadow_px` (function) `kernel/vga_fb.c:3753` `static unsigned int jelly_shadow_px(int x, int y)` -- jelly_bx1 = jelly_rx + jelly_rw + reach; jelly_by0 = jelly_ry - reach; jelly_by1 = jelly_ry + jelly_rh + reach; if...
-- `jelly_put_row` (function) `kernel/vga_fb.c:3763` `static void jelly_put_row(int x, int y, const unsigned int *src, int n)` -- jelly_armed = 1; } /** Docstring: Packed pixel of the shadow at (x, y), 24 and 32-bit only. static unsigned int...
-- `jelly_warp_band` (function) `kernel/vga_fb.c:3785` `static void jelly_warp_band(void)` -- Docstring: Write the wobble band to the framebuffer: every pixel takes the shadow pixel the mesh displaces onto it...
-- `jelly_present` (function) `kernel/vga_fb.c:3818` `static void jelly_present(void)` -- Docstring: Present the shadow, warping the armed band.
-- `jelly_try_present` (function) `kernel/vga_fb.c:3842` `static int jelly_try_present(void)` -- Docstring: Present through the mesh when a band is armed; 1 when the * frame was presented here.
-- `jelly_advance` (function) `kernel/vga_fb.c:3853` `static void jelly_advance(void)` -- Docstring: Advance the spring at most once per desktop tick, in * JELLY_SUBSTEPS finer steps so the wobble stays...
-- `jelly_tick` (function) `kernel/vga_fb.c:3866` `static void jelly_tick(int held)` -- Docstring: Desktop-tick driver.
-- `vga_fb_draw_desktop` (function) `kernel/vga_fb.c:3889` `void vga_fb_draw_desktop(void)` -- Docstring: Repaint the desktop through the shared render plan.
-- `gfx_view_in_rect` (function) `kernel/vga_fb.c:4002` `static void gfx_view_in_rect(const wm_gfxview_rect_t *r, int titled, wm_gfxview_t *v)` -- Docstring: View of the persistent source inside an arbitrary frame, * titled when the frame is tall enough to carry...
-- `gfx_animate` (function) `kernel/vga_fb.c:4021` `static void gfx_animate(const wm_gfxview_rect_t *from, const wm_gfxview_rect_t *to,
-             ...` -- Docstring: Glide the persistent source frame from one rect to * another over the desktop, then settle with a plain...
-- `gfx_taskbar_rect` (function) `kernel/vga_fb.c:4071` `static void gfx_taskbar_rect(wm_gfxview_rect_t *r)` -- fb_tgt = fb_shadow; gfx_compose(gfx_keep, gfx_keep_kind, gfx_keep_sw, gfx_keep_sh, &v, 0); fb_tgt = 0...
-- `gfx_drop_focus` (function) `kernel/vga_fb.c:4108` `static void gfx_drop_focus(int source)` -- Docstring: Hand keyboard focus to the graphics window without a * redraw (callers repaint once afterwards). static...
-- `from` (function) `kernel/vga_fb.c:4119` `* leaving returns to the view it came from (floating or tiled). Returns
- * 0 on success, -1 witho...`
-- `vga_fb_gfx_set_hidden` (function) `kernel/vga_fb.c:4153` `int vga_fb_gfx_set_hidden(int hide)` -- Docstring: Minimize (hide) or restore the graphics window.
-- `vga_fb_gfx_view_name` (function) `kernel/vga_fb.c:4203` `const char *vga_fb_gfx_view_name(void)` -- gfx_hidden = 0; gfx_take_focus(WM_FOCUS_SRC_TASKBAR); wm_last_n = -1; if (fx_old) { gfx_frame_dirty = 1...
-- `term_toggle_fullscreen` (function) `kernel/vga_fb.c:4215` `static void term_toggle_fullscreen(void)` -- /** Docstring: Graphics view state for `wm state`/`wm list`. const char *vga_fb_gfx_view_name(void) { const char *n...
-- `vga_fb_toggle_fullscreen` (function) `kernel/vga_fb.c:4227` `void vga_fb_toggle_fullscreen(void)` -- Docstring: Toggle fullscreen on the focused window: the graphics * window scales to the whole display, a terminal...
-- `term_toggle_minimize` (function) `kernel/vga_fb.c:4238` `static void term_toggle_minimize(void)` -- Minimize/restore the terminal window.
-- `vga_fb_toggle_minimize` (function) `kernel/vga_fb.c:4260` `void vga_fb_toggle_minimize(void)` -- fx_plan_genie(term_px_x, term_px_y, term_px_w + SCROLLBAR_W, term_px_h + FONT_H, tx, ty, 0); fx_old =...
-- `vga_fb_is_minimized` (function) `kernel/vga_fb.c:4268` `int vga_fb_is_minimized(void)`
-- `vga_fb_is_fullscreen` (function) `kernel/vga_fb.c:4269` `int vga_fb_is_fullscreen(void)`
-- `gfx_snap` (function) `kernel/vga_fb.c:4274` `static void gfx_snap(int zone)` -- Snap the focused graphics window into a screen region (halves place it against that edge, quadrants into that...
-- `term_close_default` (function) `kernel/vga_fb.c:4307` `static void term_close_default(void)` -- Docstring: Terminal close button: restore the default geometry (the * shell cannot be closed).
-- `vga_fb_close_active` (function) `kernel/vga_fb.c:4323` `int vga_fb_close_active(void)` -- Close the focused window.
-- `vga_fb_move_terminal` (function) `kernel/vga_fb.c:4337` `void vga_fb_move_terminal(int dx, int dy)`
-- `term_max_cols` (function) `kernel/vga_fb.c:4382` `static int term_max_cols(void)` -- --- Tiling window operations (Alt = WM modifier) ---- Snap places the window in a screen half or quadrant and sizes...
-- `term_max_rows` (function) `kernel/vga_fb.c:4386` `static int term_max_rows(void)`
-- `term_finish_layout` (function) `kernel/vga_fb.c:4391` `static void term_finish_layout(void)`
-- `vga_fb_snap_window` (function) `kernel/vga_fb.c:4397` `void vga_fb_snap_window(int zone)`
-- `vga_fb_resize` (function) `kernel/vga_fb.c:4425` `void vga_fb_resize(int dcols, int drows)`
-- `vga_fb_reset_default` (function) `kernel/vga_fb.c:4445` `void vga_fb_reset_default(void)` -- int ncol = term_sz_cols + dcols; int nrow = term_sz_rows + drows; if (ncol < 1) ncol = 1; if (nrow < 1) nrow = 1; if...
-- `wallpaper_ensure` (function) `kernel/vga_fb.c:4502` `static void wallpaper_ensure(void)`
-- `wallpaper_usable` (function) `kernel/vga_fb.c:4554` `static int wallpaper_usable(void)` -- d[2] = px[0]; if (bpx == 4) d[3] = 0; } } } stbi_image_free(img); wall_native = cache; wall_cw = fb_width; wall_ch =...
-- `wallpaper_draw` (function) `kernel/vga_fb.c:4559` `static void wallpaper_draw(void)`
-- `wallpaper_packed` (function) `kernel/vga_fb.c:4575` `static int wallpaper_packed(int x, int y, unsigned int *out)` -- Docstring: Packed 0x00RRGGBB wallpaper pixel at (x, y); 0 when the * cache is unusable, the coordinate is off screen...
-- `pipe_field` (function) `kernel/vga_fb.c:4597` `static const char *pipe_field(const char *line, int idx, char *buf, int buflen)` -- --- Desktop shortcut icons ---- Shortcuts are defined in etc/shortcuts on the ramdisk, one per line...
-- `icon_nearest` (function) `kernel/vga_fb.c:4615` `static int icon_nearest(int r, int g, int b)` -- Nearest entry in the 16-colour icon palette (squared RGB distance, * integer-only: at most 3*255*255 per entry, far...
-- `icon_embedded` (function) `kernel/vga_fb.c:4631` `static const uint8_t *icon_embedded(const char *name)` -- for (i = 0; i < ICON_PAL_SIZE; i++) { int dr = r - icon_pal[i][0]; int dg = g - icon_pal[i][1]; int db = b...
-- `icon_decode` (function) `kernel/vga_fb.c:4651` `static const uint8_t *icon_decode(const char *path)` -- Decode a shortcut's PNG to raw 32x32 RGBA pixels.
-- `icon_embedded_rgba` (function) `kernel/vga_fb.c:4685` `static const uint8_t *icon_embedded_rgba(const uint8_t *idx)` -- Expand an embedded index icon (desktop_icons.h, transparent 0) to RGBA through the icon palette, so fallback art...
-- `dock_label_px` (function) `kernel/vga_fb.c:4713` `static int dock_label_px(const struct desktop_shortcut *sc)` -- Width of the longest shortcut label in pixels (cached after load).
-- `shortcuts_layout` (function) `kernel/vga_fb.c:4722` `static void shortcuts_layout(void)` -- Dock layout: one centred row just above the taskbar.
-- `shortcut_cell_left` (function) `kernel/vga_fb.c:4740` `static int shortcut_cell_left(int i)` -- dock_h = ICON_H + DOCK_LABEL_GAP + ICON_LABEL_H + 2 * DOCK_PAD_Y; x0 = (fb_width - dock_w) / 2; if (x0 < 0) x0 = 0...
-- `desktop_shortcuts_load` (function) `kernel/vga_fb.c:4747` `void desktop_shortcuts_load(void)`
-- `shortcut_draw_scaled` (function) `kernel/vga_fb.c:4803` `static void shortcut_draw_scaled(const struct desktop_shortcut *sc,
-                             ...` -- Blit one shortcut icon scaled to dw x dh at (dx, dy), nearest neighbour from the cached 32x32 RGBA source.
-- `dock_hover_index` (function) `kernel/vga_fb.c:4842` `static int dock_hover_index(int mx, int my)` -- Index of the shortcut column under (mx, my), or -1.
-- `dock_bounce_counts` (function) `kernel/vga_fb.c:4869` `void dock_bounce_counts(unsigned long *kicks, unsigned long *paints)`
-- `dock_click_count` (function) `kernel/vga_fb.c:4879` `void dock_click_count(unsigned long *edges)`
-- `dock_bounce_elapsed` (function) `kernel/vga_fb.c:4885` `static unsigned long dock_bounce_elapsed(void)` -- Ticks elapsed since the bounce click, capped so the subtraction can * never wrap on a late read.
-- `dock_bounce_live` (function) `kernel/vga_fb.c:4893` `static int dock_bounce_live(void)` -- Ticks elapsed since the bounce click, capped so the subtraction can * never wrap on a late read. static unsigned...
-- `dock_pending_active` (function) `kernel/vga_fb.c:4943` `int dock_pending_active(void)`
-- `dock_mag_level` (function) `kernel/vga_fb.c:4961` `static int dock_mag_level(void)` -- Docstring: Fluid magnification state (wm_dock.h).
-- `dock_mag_track` (function) `kernel/vga_fb.c:4970` `static void dock_mag_track(int hover, int mx)` -- Docstring: Follow the pointer: recentre the bell while it is over the dock and restart the ramp from the current...
-- `dock_icon_size` (function) `kernel/vga_fb.c:4982` `static int dock_icon_size(int i, int level)` -- dock and restart the ramp from the current level when it enters or * leaves. static void dock_mag_track(int hover...
-- `dock_mag_dirty` (function) `kernel/vga_fb.c:4993` `static int dock_mag_dirty(void)` -- Docstring: 1 when some icon would paint at a size other than the one * on screen.
-- `dock_mag_counts` (function) `kernel/vga_fb.c:5004` `void dock_mag_counts(int *level, unsigned long *paints)` -- Docstring: Serial-observable magnification proof for `wm state`: the * live level and the strip repaints that drew a...
-- `dock_paint_icon` (function) `kernel/vga_fb.c:5012` `static void dock_paint_icon(int i, int hover, int size)` -- Docstring: Paint shortcut i and its label at the given side.
-- `dock_paint_icons` (function) `kernel/vga_fb.c:5045` `static void dock_paint_icons(int hover)` -- Docstring: Paint every shortcut at its magnified size and record the sizes drawn.
-- `dock_paint_backing` (function) `kernel/vga_fb.c:5065` `static void dock_paint_backing(int x0, int y0, int dock_w, int dock_h, int with_shadow)` -- Docstring: Paint the dock backing: soft shadow first when requested (the hover repaint skips it, it lies outside the...
-- `desktop_shortcuts_draw` (function) `kernel/vga_fb.c:5072` `void desktop_shortcuts_draw(void)`
-- `wallpaper_rect` (function) `kernel/vga_fb.c:5093` `static void wallpaper_rect(int x0, int y0, int w, int h)` -- Paint one wallpaper rectangle from the cache (solid fill when the cache * is absent or stale): the strip-erase...
-- `strip_compose_begin` (function) `kernel/vga_fb.c:5120` `static int strip_compose_begin(void)` -- Docstring: Redirect drawing into the composition shadow for a strip repaint, so the erase-then-draw never reaches...
-- `strip_compose_end` (function) `kernel/vga_fb.c:5131` `static void strip_compose_end(int owner, int x, int y, int w, int h)` -- Docstring: Leave a strip composition: the owner copies the finished * rect, clipped to the screen, from the shadow...
-- `dock_paint_hover` (function) `kernel/vga_fb.c:5158` `static void dock_paint_hover(int hover)` -- Hover repaint without the fullscreen flash: erase only the dock strip (bar plus the overflow the magnified icons...
-- `command` (function) `kernel/vga_fb.c:5185` `* its launch command (config-driven, covers apps that never set a window * title);`
-- `gfx_task_icon` (function) `kernel/vga_fb.c:5190` `static const uint8_t *gfx_task_icon(void)` -- Icon for the taskbar running-app button.
-- `desktop_shortcuts_hit_test` (function) `kernel/vga_fb.c:5211` `const char *desktop_shortcuts_hit_test(int mx, int my)`
-- `mouse_focus_topmost` (function) `kernel/vga_fb.c:5225` `static int mouse_focus_topmost(int mx, int my)` -- const char *desktop_shortcuts_hit_test(int mx, int my) { shortcuts_layout(); for (int i = 0; i < shortcut_count...
-- `mouse_apply_wheel` (function) `kernel/vga_fb.c:5251` `static void mouse_apply_wheel(int wheel, int step)` -- if (!twins[f].present) continue; if (tw_hit(f, mx, my)) { if (f == wm_focus) return 0; before = wm_focus...
-- `pointer` (function) `kernel/vga_fb.c:5272` `* tiled window floats it at native size under the pointer (the grab point * keeps its relative position along the...`
-- `mouse_drag_gfx` (function) `kernel/vga_fb.c:5275` `static void mouse_drag_gfx(const wm_geom_config_t *gcfg, int mx, int my)` -- Docstring: Title-bar drag of the graphics window.
-- `mouse_drag_term` (function) `kernel/vga_fb.c:5332` `static void mouse_drag_term(const wm_geom_config_t *gcfg, int win_w, int mx, int my, int gfx_cursor)` -- Docstring: Title-bar drag of the focused terminal window.
-- `mouse_scrollbar` (function) `kernel/vga_fb.c:5355` `static void mouse_scrollbar(const wm_geom_config_t *gcfg, int mx, int my)` -- wm_grab_cx = (mx - term_px_x) / FONT_W; } } else { wm_dragging = 0; } if (wm_dragging) { vga_fb_drag_terminal(mx...
-- `vga_fb_wait_tick` (function) `kernel/vga_fb.c:5384` `void vga_fb_wait_tick(void)` -- Docstring: Drive the desktop from a kernel wait loop.
-- `vga_fb_mouse_tick` (function) `kernel/vga_fb.c:5393` `void vga_fb_mouse_tick(void)` -- timer ISR drives it only for the pid-0 exec frame (user_program_active) and the shell's input loop is not running...
-- `path` (function) `kernel/vga_fb.c:5404` `* present path (blit_gfx_buf) is the sole cursor painter. The tick * used to share the sprite state with it and...`
-- `state` (function) `kernel/vga_fb.c:5518` `* ignores the button state (the arming press is consumed) and settles
-     * once on expiry, so t...`
-- `vga_fb_mouse_init` (function) `kernel/vga_fb.c:5599` `void vga_fb_mouse_init(void)`
-- `vga_fb_history_page` (function) `kernel/vga_fb.c:5658` `void vga_fb_history_page(int dir)` -- Docstring: Page the terminal history by one screen (dir -1 up, +1 down).
-- `vga_fb_init` (function) `kernel/vga_fb.c:5670` `void vga_fb_init(void)`
+## kernel/pty.c
+Depends on: `headers/pipe.h`, `headers/pty.h`, `headers/sched.h`, `headers/tty.h`
+- `pty_pair_of` (function) `kernel/pty.c:39` `static pty_pair_t *pty_pair_of(const struct kfile *f)` -- Docstring: Pair table, heap-owned so .bss stays flat; null when the * allocation failed and every entry point fails...
+- `pointer` (function) `kernel/pty.c:52` `* context pointer (the console installs its own single sink the same way). */
+static void pty_put...`
+- `pty_putc0` (function) `kernel/pty.c:58` `static void pty_putc0(int c)`
+- `pty_putc1` (function) `kernel/pty.c:59` `static void pty_putc1(int c)`
+- `pty_putc2` (function) `kernel/pty.c:60` `static void pty_putc2(int c)`
+- `pty_putc3` (function) `kernel/pty.c:61` `static void pty_putc3(int c)`
+- `pty_sig_pgrp` (function) `kernel/pty.c:68` `static void pty_sig_pgrp(int pgid, int sig)` -- Docstring: ISIG hook of a pty slave: the signal character goes to the * slave's foreground group, never to the...
+- `pty_init` (function) `kernel/pty.c:74` `void pty_init(void)`
+- `pty_kfile` (function) `kernel/pty.c:87` `static KFILE *pty_kfile(pty_pair_t *p, int master)` -- void pty_init(void) { if (ptys != 0) return; ptys = (pty_pair_t *)kmalloc(PTY_PAIRS * sizeof(*ptys)); if (ptys == 0)...
+- `pty_slave_index` (function) `kernel/pty.c:104` `static int pty_slave_index(const char *path)` -- Docstring: Parse "/dev/pts/<d>" into its index; -1 when the name is not * exactly the prefix plus one decimal digit.
+- `pty_kfopen` (function) `kernel/pty.c:114` `int pty_kfopen(const char *path, struct kfile **out)`
+- `pty_is_pty` (function) `kernel/pty.c:170` `int pty_is_pty(const struct kfile *f)`
+- `pty_is_master` (function) `kernel/pty.c:175` `int pty_is_master(const struct kfile *f)`
+- `pty_read` (function) `kernel/pty.c:180` `unsigned long pty_read(struct kfile *f, void *buf, unsigned long n)`
+- `pty_write` (function) `kernel/pty.c:230` `unsigned long pty_write(struct kfile *f, const void *buf, unsigned long n)`
+- `pty_poll` (function) `kernel/pty.c:275` `int pty_poll(struct kfile *f)`
+- `pty_readable` (function) `kernel/pty.c:298` `int pty_readable(const struct kfile *f)`
+- `pty_at_eof` (function) `kernel/pty.c:310` `int pty_at_eof(const struct kfile *f)`
+- `pty_release` (function) `kernel/pty.c:409` `void pty_release(struct kfile *f)`
 
-## kernel/vga_fx.c
-Depends on: `headers/vga_fb.h`, `headers/vga_fx.h`
-- `vga_fx_set_enabled` (function) `kernel/vga_fx.c:27` `void vga_fx_set_enabled(int on)`
-- `vga_fx_enabled` (function) `kernel/vga_fx.c:32` `int vga_fx_enabled(void)`
-- `fx_wait_until` (function) `kernel/vga_fx.c:40` `static void fx_wait_until(unsigned long deadline)` -- Deadline pacing over the PIT-calibrated TSC clock.
-- `vga_fx_snap_rect` (function) `kernel/vga_fx.c:46` `unsigned int *vga_fx_snap_rect(int x, int y, int w, int h)`
-- `vga_fx_restore_rect` (function) `kernel/vga_fx.c:68` `void vga_fx_restore_rect(int x, int y, int w, int h, const unsigned int *buf)`
-- `vga_fx_free` (function) `kernel/vga_fx.c:82` `void vga_fx_free(unsigned int *buf)`
-- `once` (function) `kernel/vga_fx.c:95` `* once (prev[] tracks the revealed frontier per column), then the final
- * restore guarantees the...`
-- `vga_fx_melt_rect` (function) `kernel/vga_fx.c:155` `void vga_fx_melt_rect(int x, int y, int w, int h,
-    const unsigned int *oldb, const unsigned in...` -- Drive one old->new melt.
-- `vga_fx_melt_from_black` (function) `kernel/vga_fx.c:164` `void vga_fx_melt_from_black(int x, int y, int w, int h, const unsigned int *newb)` -- Boot melt: the framebuffer is already cleared to black on entry, so no * old snapshot is needed; the new frame...
+## kernel/rcu.c
+Depends on: `headers/rcu.h`
+- `rcu_me` (function) `kernel/rcu.c:13` `static cpu_t *rcu_me(void)`
+- `rcu_me` (function) `kernel/rcu.c:17` `static cpu_t *rcu_me(void)` -- else
+- `rcu_cpu_valid` (function) `kernel/rcu.c:40` `static int rcu_cpu_valid(int cpu)`
+- `rcu_init` (function) `kernel/rcu.c:45` `void rcu_init(void)` -- unsigned long qs[MAX_CPUS]; unsigned long depth[MAX_CPUS]; rcu_slot_t pending[RCU_CB_MAX]; int pending_count...
+- `rcu_read_lock` (function) `kernel/rcu.c:63` `void rcu_read_lock(void)` -- for (i = 0; i < MAX_CPUS; i++) { rcu_state.qs[i] = 0; rcu_state.depth[i] = 0; } for (i = 0; i < RCU_CB_MAX; i++) {...
+- `rcu_read_unlock` (function) `kernel/rcu.c:75` `void rcu_read_unlock(void)` -- /** Docstring: Enter a read section on the current CPU.
+- `rcu_deref` (function) `kernel/rcu.c:88` `void *rcu_deref(void *volatile *pp)` -- /** Docstring: Leave a read section.
+- `rcu_publish` (function) `kernel/rcu.c:94` `void rcu_publish(void *volatile *pp, void *v)` -- return; spin_lock_irqsave(&rcu_state.lock, &flags); if (rcu_state.depth[cpu] > 0) rcu_state.depth[cpu]...
+- `rcu_note_tick` (function) `kernel/rcu.c:126` `void rcu_note_tick(int cpu)` -- if (rcu_state.pending_count >= RCU_CB_MAX) { r = RCU_ERR_FULL; } else { rcu_slot_t *s =...
+- `rcu_note_idle` (function) `kernel/rcu.c:137` `void rcu_note_idle(int cpu)` -- } /** Docstring: Record a quiescent state for cpu at the current epoch. void rcu_note_tick(int cpu) { irqflags_t...
+- `rcu_poll` (function) `kernel/rcu.c:152` `void rcu_poll(void)` -- Docstring: Advance the epoch and run due callbacks.
+- `expires` (function) `kernel/rcu.c:193` `* expires (ticks stalled, never a hang). No completion assert is
+ * possible here by design: a re...`
 
-## mcp/mcp_dbg_driver.py
-Depends on: `kernel/time.c`
-- `Client.__init__` (method) `mcp/mcp_dbg_driver.py:16` `def __init__(self)`
-- `Client.request` (method) `mcp/mcp_dbg_driver.py:28` `def request(self, method, params)`
-- `Client.tool` (method) `mcp/mcp_dbg_driver.py:46` `def tool(self, name, params)`
-- `Client.close` (method) `mcp/mcp_dbg_driver.py:54` `def close(self)`
-- `main` (function) `mcp/mcp_dbg_driver.py:64` `def main()`
+## kernel/redirect.c
+- `shell_report_exit` (function) `kernel/redirect.c:11` `void shell_report_exit(int code)`
+- `shell_report_crash` (function) `kernel/redirect.c:20` `void shell_report_crash(const char *name)`
+- `shell_report` (function) `kernel/redirect.c:27` `void shell_report(const char *what, const char *detail)`
+- `shell_take_redirect` (function) `kernel/redirect.c:35` `int shell_take_redirect(int *argc, char **argv, char **path, int *append_mode)`
 
-## mcp/mcp_dogfood.py
-Depends on: `kernel/time.c`
-- `Client.__init__` (method) `mcp/mcp_dogfood.py:20` `def __init__(self, addons_dir)`
-- `Client.request` (method) `mcp/mcp_dogfood.py:40` `def request(self, method, params)`
-- `Client.tool` (method) `mcp/mcp_dogfood.py:58` `def tool(self, name, params)`
-- `Client.close` (method) `mcp/mcp_dogfood.py:68` `def close(self)`
-- `main` (function) `mcp/mcp_dogfood.py:78` `def main()`
+## kernel/sched.c
+Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/hal_io.h`, `headers/arch/x86/msr.h`, `headers/drivers/mouse.h`, `headers/drivers/xhci.h`, `headers/futex.h`, `headers/ksignal.h`, `headers/pcache.h`, `headers/pcm2.h`, `headers/percpu_rq.h`, `headers/proc_sec.h`, `headers/rcu.h`, `headers/sb16.h`, `headers/sched.h`, `headers/settings.h`, `headers/smp.h`, `headers/spawn.h`, `headers/sync.h`, `headers/tick.h`, `headers/tlb.h`, `headers/vga_fb.h`
+- `sched_tick_audio` (function) `kernel/sched.c:28` `static void sched_tick_audio(void *ctx)` -- #include "proc_sec.h" #include "ksignal.h" #include "bootdefs.h" #include "vga_fb.h" #include "sb16.h" #include...
+- `sched_tick_desktop` (function) `kernel/sched.c:34` `static void sched_tick_desktop(void *ctx)` -- #include "tick.h" #include "arch/x86/hal_io.h" #include "arch/x86/msr.h" #include "drivers/mouse.h" #include...
+- `sched_tick_usb` (function) `kernel/sched.c:45` `static void sched_tick_usb(void *ctx)` -- Docstring: USB tick adapter.
+- `user_trampoline` (function) `kernel/sched.c:68` `extern void user_trampoline(void);`
+- `fork_trampoline` (function) `kernel/sched.c:69` `extern void fork_trampoline(void);`
+- `proc_inherit_ids` (function) `kernel/sched.c:78` `static void proc_inherit_ids(proc_t *child, const proc_t *parent)` -- New slots inherit the parent's process group and session like fork does; a parentless slot (the pid-0 shell) leads...
+- `exec_enter` (function) `kernel/sched.c:87` `extern void exec_enter(unsigned long frame);`
+- `read_cr3` (function) `kernel/sched.c:89` `static inline unsigned long read_cr3(void)`
+- `PROC_KSTACK_OFF` (function) `kernel/sched.c:97` `* PROC_KSTACK_OFF (it cannot use C here). The asm derives both * immediates from headers/syscall_asm.h, so this...`
+- `descriptor` (function) `kernel/sched.c:112` `* descriptor (two slots) per CPU past the 5 stage-2 entries. */ _Static_assert((5 + 2 * MAX_CPUS) * 8 ==...`
+- `here` (function) `kernel/sched.c:143` `* smp_ap_idle_loop here (idle_proc ctx.rsp points at the top). */ static char ap_idle_stack[MAX_CPUS][4096]...`
+- `kstack_paint` (function) `kernel/sched.c:186` `static void kstack_paint(uint64_t top, unsigned long size)`
+- `kstack_usage` (function) `kernel/sched.c:195` `static int kstack_usage(uint64_t top, unsigned long size,
+                        unsigned long *...` -- allocation rate only, never in the ISR path; the report is fail-closed * (a dead canary prints OVERFLOW, never a...
+- `kstack_is_slot_end` (function) `kernel/sched.c:214` `static int kstack_is_slot_end(uint64_t v)` -- pid of a live process still standing on the stack slot ending at top (its kernel stack, or the stack its open...
+- `kstack_of` (function) `kernel/sched.c:224` `static uint64_t kstack_of(int j)` -- The stack slot process j stands on: PCB.kstack between syscalls, the entry's saved top while a syscall is open (the...
+- `kstack_owner` (function) `kernel/sched.c:231` `static int kstack_owner(uint64_t top)`
+- `kstack_scan_serial` (function) `kernel/sched.c:246` `static void kstack_scan_serial(void)` -- Serial-only stack census for the exception dump: every pool slot in use, its owner and high-water mark, and "CANARY...
+- `alloc_kstack` (function) `kernel/sched.c:277` `static uint64_t alloc_kstack(void)`
+- `live` (function) `kernel/sched.c:301` `* every reap leaked its own stack and released a neighbour that could
+ * still be live (two procs...`
+- `MXCSR` (function) `kernel/sched.c:321` `* A fresh image is explicit zeros plus the default MXCSR (0x1F80, all
+ * exceptions masked): fxsa...`
+- `fpu_restore_from` (function) `kernel/sched.c:329` `static inline void fpu_restore_from(void *area)`
+- `fpu_alloc_clean` (function) `kernel/sched.c:333` `static void *fpu_alloc_clean(void)`
+- `fpu_free_proc` (function) `kernel/sched.c:351` `static void fpu_free_proc(proc_t *p)`
+- `vma_ctx_alloc` (function) `kernel/sched.c:357` `vma_ctx_t *vma_ctx_alloc(void)` -- Per-process VMA contexts (vma.h contract; defined here so vma.c stays * host-testable).
+- `vma_ctx_free` (function) `kernel/sched.c:367` `void vma_ctx_free(vma_ctx_t *c)`
+- `copy` (function) `kernel/sched.c:377` `* copy (fail closed, fork refuses) instead of forging pointers. */
+/* Name the link a fork could ...`
+- `vma_ctx_copy` (function) `kernel/sched.c:386` `static vma_ctx_t *vma_ctx_copy(vma_ctx_t *src)`
+- `vma_owned` (function) `kernel/sched.c:461` `static int vma_owned(proc_t *p)`
+- `sched_lock` (function) `kernel/sched.c:467` `* hold sched_lock (+mm_lock at the swap sites);`
+- `vma_save_proc` (function) `kernel/sched.c:469` `static void vma_save_proc(proc_t *p)` -- Rebind the global VMA view alongside the brk/mmap view.
+- `vma_load_proc` (function) `kernel/sched.c:473` `static void vma_load_proc(proc_t *p)`
+- `mm_owner` (function) `kernel/sched.c:487` `static proc_t *mm_owner(proc_t *p)` -- The process whose brk/mmap/VMA view an address space lives in: p itself unless p is a CLONE_VM thread, then the...
+- `mm_view_enter` (function) `kernel/sched.c:509` `static void mm_view_enter(proc_t *nxt)` -- Make the globals describe nxt's address space before nxt runs, from any entry path (a switch, the timer, or the idle...
+- `mm_view_claim_current` (function) `kernel/sched.c:528` `void mm_view_claim_current(void)` -- The running process installed a fresh view itself (execve, spawn * restore): it is the holder from now on.
+- `kstack_report` (function) `kernel/sched.c:535` `void kstack_report(void)` -- Serial-observable stack health: per-proc high-water marks plus the legacy 32 KB syscall stack, ending in `kstack...
+- `schedtop_report` (function) `kernel/sched.c:578` `void schedtop_report(void)` -- `schedtop` -- one screenful of scheduler state: uptime from the 100 Hz tick, per-CPU current pid, then one row per...
+- `slot` (function) `kernel/sched.c:582` `* must not eat a quarter of a 16 KB slot (see the stack discipline * contract in CLAUDE.md). Fail-closed on OOM. */...`
+- `sys_ticks` (function) `kernel/sched.c:642` `* sys_ticks (PIT 100 Hz on the BSP, broadcast as IPIs to APs);`
+- `irqstat_report` (function) `kernel/sched.c:646` `void irqstat_report(void)` -- `irqstat` -- interrupt arrivals per source.
+- `net_counters` (function) `kernel/sched.c:649` `extern void net_counters(unsigned int *tx_frames, unsigned int *rx_frames);`
+- `stub` (function) `kernel/sched.c:664` `* gdb stub (`make gdb`, then `target remote :1234` from the host). These
+ * helpers are the seria...`
+- `gdb_dump_report` (function) `kernel/sched.c:711` `void gdb_dump_report(unsigned long addr, unsigned long len)`
+- `sched_idle_on_kernel_cr3` (function) `kernel/sched.c:737` `int sched_idle_on_kernel_cr3(int cpu)` -- 1 when cpu's idle context runs on the kernel tables (the `smp` builtin * reports it as idle_cr3=kernel|stale).
+- `idt_set` (function) `kernel/sched.c:759` `static void idt_set(int vec, void (*h)(void))` -- Parked trap frames for preempted ring-3 contexts, one slot per pid.
+- `idt_init` (function) `kernel/sched.c:770` `static void idt_init(void)`
+- `pic_init` (function) `kernel/sched.c:786` `static void pic_init(void)` -- NMI is the TLB shootdown (kernel/mm/tlb.c): its own gate, its own * IST stack, never the trap-frame path....
+- `IRQ4` (function) `kernel/sched.c:810` `* IRQ4 (COM1, UART IER stays 0 so it never fires) + * IRQ5 (Sound Blaster 16 DMA done). In the mask register a bit...`
+- `pit_init` (function) `kernel/sched.c:821` `static void pit_init(void)` -- Master: unmask IRQ0 (timer) + IRQ1 (keyboard) + IRQ2 (cascade) + IRQ4 (COM1, UART IER stays 0 so it never fires) +...
+- `pic_eoi` (function) `kernel/sched.c:828` `static void pic_eoi(int irq)`
+- `tss_write_desc` (function) `kernel/sched.c:835` `static void tss_write_desc(int cpu)`
+- `tss_init` (function) `kernel/sched.c:852` `static void tss_init(void)`
+- `tss_init_ap` (function) `kernel/sched.c:884` `void tss_init_ap(int cpu)` -- Load this AP's task register.
+- `context` (function) `kernel/sched.c:902` `* context (anything entered via k_exec_user) is inside a syscall
+ * (entry swapped 0 in), and a c...`
+- `point` (function) `kernel/sched.c:915` `* return address as the resume point ("continue the ISR"), which
+ * required the stranded ISR fra...`
+- `FSBASE` (function) `kernel/sched.c:927` `* for FSBASE (per-proc TLS): a thread preempted after arch_prctl * would otherwise resume with whatever base the...`
+- `sched_next_locked` (function) `kernel/sched.c:947` `static int sched_next_locked(int start, int filter)` -- Fair-share scan with sched_lock HELD.
+- `sched_set_nice` (function) `kernel/sched.c:965` `int sched_set_nice(int pid, int nice)` -- for (t = 0; t < MAX_PROCS; t++) { int cand = (start + 1 + t) % MAX_PROCS; unsigned long key; if (procs[cand].state...
+- `seccomp_deny_one` (function) `kernel/sched.c:974` `int seccomp_deny_one(int pid, int n)` -- procs[best].state = PROC_RUNNING; procs[best].vruntime += SCHED_BASE_QUANTUM + (unsigned long)(procs[best].nice +...
+- `seccomp_allow_one` (function) `kernel/sched.c:981` `int seccomp_allow_one(int pid, int n)`
+- `seccomp_denied` (function) `kernel/sched.c:988` `int seccomp_denied(int pid, int n)`
+- `smp_try_claim_hint` (function) `kernel/sched.c:997` `static int smp_try_claim_hint(int pid, int vm_only)` -- Claim one READY thread for this CPU's idle loop (the AP only claims CLONE_VM threads): marks it RUNNING under lock...
+- `smp_claim_thread_v` (function) `kernel/sched.c:1013` `static int smp_claim_thread_v(int vm_only)`
+- `smp_ap_idle_loop` (function) `kernel/sched.c:1059` `void smp_ap_idle_loop(void)` -- AP idle loop: hlt until a CLONE_VM thread is ready, run it, repeat.
+- `sched_ap_preempt` (function) `kernel/sched.c:1093` `static void sched_ap_preempt(trap_frame_t *frame)` -- AP timer preemption: time-slice the AP's current CLONE_VM thread with the next READY one.
+- `smp_any_ap_idle` (function) `kernel/sched.c:1163` `static int smp_any_ap_idle(void)` -- True when some AP is idle.
+- `rlimit_cpu_exceeded` (function) `kernel/sched.c:1199` `int rlimit_cpu_exceeded(int pid)`
+- `isr_dispatch` (function) `kernel/sched.c:1220` `void isr_dispatch(int vector, trap_frame_t *frame)`
+- `syscall` (function) `kernel/sched.c:1339` `* outgoing syscall (see sched_rearm_kgs). Without * this the next entry swapgs puts garbage under GS * and the pid...`
+- `BSP` (function) `kernel/sched.c:1799` `* CPU believe it is the BSP (wrong per-CPU identity, two CPUs
+         * running the shell contex...`
+- `proc_get` (function) `kernel/sched.c:1840` `proc_t *proc_get(int pid)`
+- `proc_create` (function) `kernel/sched.c:1846` `int proc_create(const char *name, int parent_pid)`
+- `cred_group_apply` (function) `kernel/sched.c:1947` `int cred_group_apply(cred_op_t op, uint32_t a, uint32_t b, uint32_t c,
+                     uint3...`
+- `cred_group_setgroups` (function) `kernel/sched.c:1966` `int cred_group_setgroups(uint32_t n, const uint32_t *list)`
+- `cred_group_get` (function) `kernel/sched.c:1984` `void cred_group_get(cred_t *out)`
+- `proc_spawn_elf_inner` (function) `kernel/sched.c:2014` `static int proc_spawn_elf_inner(const char *name, void *data, unsigned size,
+                   i...` -- Spawn body: runs with the timer held off by the wrapper below, so page-table construction, heap allocation and the...
+- `proc_spawn_elf` (function) `kernel/sched.c:2185` `int proc_spawn_elf(const char *name, void *data, unsigned size,
+                   int argc, char...` -- Atomic spawn wrapper: the whole construction (page tables, image copy, stack, publish) runs with the timer held off...
+- `schedule` (function) `kernel/sched.c:2227` `* that keeps schedule()'s own rbp runs the caller's frame accesses
+ * (locals, leave/ret) on the ...`
+- `schedule` (function) `kernel/sched.c:2234` `void schedule(void)`
+- `yield` (function) `kernel/sched.c:2322` `void yield(void)`
+- `returns` (function) `kernel/sched.c:2330` `* that returns (and the resumed thread returns with IF=1). */ __asm__ volatile("cli");`
+- `do_exit` (function) `kernel/sched.c:2337` `void do_exit(int code)`
+- `do_thread_spawn` (function) `kernel/sched.c:2403` `long do_thread_spawn(unsigned long fn, unsigned long stack,
+                     unsigned long arg)` -- frame is ambiguous, this one starts cleanly at fn(arg) on the given stack:  child RIP = fn, child RSP = stack, child...
+- `registers` (function) `kernel/sched.c:2441` `* registers (float args would need XMM inheritance, which the * arg-passing contract does not carry: fn takes one...`
+- `itself` (function) `kernel/sched.c:2630` `* the shell itself (use mrun first), and a CLONE_VM thread forking
+ * would duplicate shared stat...`
+- `ctx_from_frame` (function) `kernel/sched.c:2653` `static void ctx_from_frame(ctx_regs_t *c, const syscall_frame_t *f)` -- Every register Linux preserves across a syscall, copied into a child's * PCB so it resumes after the syscall exactly...
+- `fork_child_settid` (function) `kernel/sched.c:2671` `void fork_child_settid(void)` -- First code a fork or clone child runs (fork_trampoline, its own window live): store its tid at the...
+- `do_fork` (function) `kernel/sched.c:2680` `long do_fork(void)`
+- `fork_report` (function) `kernel/sched.c:2686` `static void fork_report(const char *what)` -- A fork that fails names the resource that ran out (failure paths * report): -ENOMEM alone cannot tell a heap leak...
+- `do_fork_ex` (function) `kernel/sched.c:2693` `long do_fork_ex(uint64_t set_tid, uint64_t clear_tid)`
+- `shares` (function) `kernel/sched.c:2711` `* thread on another CPU kept its writable translation and wrote straight * into frames the child now shares (the...`
+- `MSR` (function) `kernel/sched.c:2752` `* in the MSR (the PCB field refreshes on switch-out) and its FPU * regs live in the CPU (the PCB image refreshes on...`
+- `do_clone_thread` (function) `kernel/sched.c:2859` `static long do_clone_thread(unsigned long flags, unsigned long newsp,
+                           ...` -- NPTL thread (clone with CLONE_VM|CLONE_SIGHAND|CLONE_THREAD): same window and fd view, resumes after the syscall on...
+- `kill_group_threads_locked` (function) `kernel/sched.c:2986` `static void kill_group_threads_locked(int tgid, int except)` -- Zombify every live CLONE_THREAD member of a group except one pid.
+- `do_group_exit` (function) `kernel/sched.c:3007` `void do_group_exit(int code)` -- Linux exit_group(2) and fatal-signal semantics, minus the caller's own exit (the caller follows with do_exit or...
+- `aslr_mix` (function) `kernel/sched.c:3036` `static unsigned long aslr_mix(unsigned long salt)`
+- `aslr_stack_bytes` (function) `kernel/sched.c:3045` `unsigned long aslr_stack_bytes(void)`
+- `aslr_brk_pages` (function) `kernel/sched.c:3046` `unsigned long aslr_brk_pages(void)`
+- `aslr_mmap_pages` (function) `kernel/sched.c:3047` `unsigned long aslr_mmap_pages(void)`
+- `aslr_dyn_base` (function) `kernel/sched.c:3048` `unsigned long aslr_dyn_base(void)`
+- `cli` (function) `kernel/sched.c:3057` `* cli (disk PIO must never run with the timer held off);`
+- `adopt` (function) `kernel/sched.c:3071` `* adopt (armed by Linux O_CLOEXEC on open);`
+- `do_execve` (function) `kernel/sched.c:3075` `long do_execve(char *kpath, int kargc, char **kargv)` -- Scope, fail-closed: the caller must be an isolated non-CLONE_VM ring-3 proc (pid 0 has no own window; a thread...
+- `proc_running_anywhere` (function) `kernel/sched.c:3318` `static int proc_running_anywhere(int pid)` -- A zombie may still be finishing its exit tail (schedule()'s save and switch) on its own kernel stack on some CPU...
+- `reap_autoreap_locked` (function) `kernel/sched.c:3327` `static void reap_autoreap_locked(int tgid)` -- Reclaim every auto-reaped (CLONE_THREAD) zombie, or only those of one * thread group when tgid >= 0.
+- `alloc_pid_locked` (function) `kernel/sched.c:3339` `static int alloc_pid_locked(void)` -- First free pid slot after reclaiming finished threads, or -1.
+- `group_threads_live_locked` (function) `kernel/sched.c:3351` `static int group_threads_live_locked(int tgid)` -- 1 while a thread of group tgid has not finished exiting: still alive, or a zombie some CPU is still running on.
+- `waitpid_scan` (function) `kernel/sched.c:3362` `static int waitpid_scan(int pid, int *found)`
+- `do_waitpid` (function) `kernel/sched.c:3383` `int do_waitpid(int pid)`
+- `waitpid_has_child` (function) `kernel/sched.c:3400` `static int waitpid_has_child(int pid)` -- 1 when the caller has a waitable child matching pid (-1 = any): one that is not an auto-reaped thread, in any state...
+- `do_waitpid_linux` (function) `kernel/sched.c:3452` `int do_waitpid_linux(int pid, int options, int *found, int *kind)`
+- `shell_reap_nb` (function) `kernel/sched.c:3471` `int shell_reap_nb(int *pid_out, int *code_out)` -- Reap one zombie child for `jobs`/auto-reap messages: returns 1 with * pid+code, or 0 when none is ready.
+- `shell_reap_one` (function) `kernel/sched.c:3485` `int shell_reap_one(int pid, int *code_out)` -- Reap one specific zombie child (foreground wait).
+- `shell_nchildren` (function) `kernel/sched.c:3497` `int shell_nchildren(void)` -- Reap one specific zombie child (foreground wait).
+- `do_kill` (function) `kernel/sched.c:3523` `int do_kill(int pid)` -- True kill: the TARGET becomes a zombie for its parent to reap (its stack/tables free in do_waitpid, never here).
+- `do_kill_code` (function) `kernel/sched.c:3529` `int do_kill_code(int pid, int code)` -- End pid with exit code (negative: killed by signal -code, as wait4 * reports it).
+- `do_getpgid` (function) `kernel/sched.c:3561` `int do_getpgid(int pid)` -- Process group and session helpers (docs/spec/users.md): the syscall layer passes raw Linux arguments here, so 0...
+- `do_getsid` (function) `kernel/sched.c:3577` `int do_getsid(int pid)`
+- `do_setpgid` (function) `kernel/sched.c:3593` `int do_setpgid(int pid, int pgid)`
+- `do_setsid` (function) `kernel/sched.c:3625` `int do_setsid(void)`
+- `timer_tick` (function) `kernel/sched.c:3641` `void timer_tick(void)`
+- `sched_init` (function) `kernel/sched.c:3646` `void sched_init(void)`
+- `it` (function) `kernel/sched.c:3656` `* it (SPAWN/exec point proc 0 here transiently);`
+- `park` (function) `kernel/sched.c:3709` `* an image its live FPU registers would be dropped by the preempt * park (the save path skips a null area). */...`
+- `zeroed` (function) `kernel/sched.c:3720` `* still zeroed (kmemset happens inside idt_init) faults through a * null gate. Handlers for 32/33/44 are safe...`
 
-## mcp/minios_addons.py
-Depends on: `kernel/time.c`
-Imported by: `mcp/minios_mcp.py`
-- `parse_addon_yaml` (function) `mcp/minios_addons.py:73` `def parse_addon_yaml(text)` -- Parse the strict YAML subset.
-- `fail` (function) `mcp/minios_addons.py:85` `def fail(lineno, why)`
-- `validate_addon` (function) `mcp/minios_addons.py:205` `def validate_addon(addon, source)` -- Check bounds and character sets.
-- `validate_addon_path` (function) `mcp/minios_addons.py:295` `def validate_addon_path(path)` -- dst paths live on the ramdisk: relative, no '..', bounded charset.
-- `validate_shell_line` (function) `mcp/minios_addons.py:309` `def validate_shell_line(line)` -- Build/verify lines are single printable-ASCII shell commands.
-- `load_addons_dir` (function) `mcp/minios_addons.py:323` `def load_addons_dir(addons_dir)` -- Load every addon yaml; each entry is a dict or an error string.
-- `split_for_editor` (function) `mcp/minios_addons.py:347` `def split_for_editor(text)` -- Split a source into editor-sized chunks.
-- `exit_code_of` (function) `mcp/minios_addons.py:372` `def exit_code_of(text)`
-- `AddonState.__init__` (method) `mcp/minios_addons.py:380` `def __init__(self, path)`
-- `AddonState.load` (method) `mcp/minios_addons.py:383` `def load(self)`
-- `AddonState.save` (method) `mcp/minios_addons.py:393` `def save(self, addons)`
-- `install_addon` (function) `mcp/minios_addons.py:401` `def install_addon(session, addon, cfg)` -- Install one validated addon into the booted MiniOS session.
+## kernel/scrollback.c
+- `vga_scroll` (function) `kernel/scrollback.c:4` `* Captured lazily from vga_scroll();`
+- `sb_init` (function) `kernel/scrollback.c:17` `void sb_init(void)`
+- `sb_capture_row0` (function) `kernel/scrollback.c:23` `void sb_capture_row0(void)`
+- `sb_reset` (function) `kernel/scrollback.c:34` `void sb_reset(void)`
+- `sb_get_count` (function) `kernel/scrollback.c:38` `int sb_get_count(void)`
+- `sb_get_head` (function) `kernel/scrollback.c:39` `int sb_get_head(void)`
+- `sb_get_char` (function) `kernel/scrollback.c:41` `char sb_get_char(int row, int col)`
 
-## mcp/minios_mcp.py
-Depends on: `kernel/signal.c`, `kernel/time.c`, `mcp/minios_addons.py`
-- `env_config` (function) `mcp/minios_mcp.py:71` `def env_config()` -- Resolve the configuration: defaults overridden by the environment.
-- `clamp_timeout` (function) `mcp/minios_mcp.py:89` `def clamp_timeout(ms)` -- Clamp a requested wait to the bounded timeout range.
-- `validate_path` (function) `mcp/minios_mcp.py:102` `def validate_path(name)` -- Reject file names the ramdisk or the shell would mishandle.
-- `validate_content` (function) `mcp/minios_mcp.py:118` `def validate_content(text)` -- Reject lines the kernel readline cannot carry (printable ASCII).
-- `RPCError.__init__` (method) `mcp/minios_mcp.py:140` `def __init__(self, code, message)`
-- `LogBuffer.__init__` (method) `mcp/minios_mcp.py:149` `def __init__(self, cap)`
-- `LogBuffer.append` (method) `mcp/minios_mcp.py:155` `def append(self, data)`
-- `LogBuffer.bytes_from` (method) `mcp/minios_mcp.py:163` `def bytes_from(self, pos)`
-- `LogBuffer.text_from` (method) `mcp/minios_mcp.py:168` `def text_from(self, pos, end)`
-- `LogBuffer.find` (method) `mcp/minios_mcp.py:175` `def find(self, marker, start)`
-- `LogBuffer.wait_for` (method) `mcp/minios_mcp.py:179` `def wait_for(self, marker, start, timeout_ms)` -- Block until marker appears at or after start; return position.
-- `LogBuffer.wait_for_any` (method) `mcp/minios_mcp.py:192` `def wait_for_any(self, markers, start, timeout_ms)` -- Block until any of markers appears at or after start; return the earliest position found, or -1 when the timeout...
-- `MiniOSSession.__init__` (method) `mcp/minios_mcp.py:219` `def __init__(self, cfg)`
-- `MiniOSSession.booted` (method) `mcp/minios_mcp.py:230` `def booted(self)`
-- `MiniOSSession.status` (method) `mcp/minios_mcp.py:233` `def status(self)`
-- `MiniOSSession.boot` (method) `mcp/minios_mcp.py:284` `def boot(self, timeout_ms)`
-- `MiniOSSession.send` (method) `mcp/minios_mcp.py:356` `def send(self, line, timeout_ms)`
-- `MiniOSSession.expect` (method) `mcp/minios_mcp.py:367` `def expect(self, marker, timeout_ms)`
-- `MiniOSSession.snapshot` (method) `mcp/minios_mcp.py:381` `def snapshot(self, max_bytes)`
-- `MiniOSSession.run_test` (method) `mcp/minios_mcp.py:391` `def run_test(self, commands, expect, refute, timeout_ms)` -- Run a generic scenario: send a list of shell commands, then assert that each expected marker appears (and each...
-- `MiniOSSession.cat` (method) `mcp/minios_mcp.py:447` `def cat(self, path)`
-- `MiniOSSession.run_python` (method) `mcp/minios_mcp.py:453` `def run_python(self, script, args, timeout_ms)` -- Run a MicroPython script (or `-c` code) inside MiniOS and return its output, including the `exit code: N` line.
-- `MiniOSSession.cat_body` (method) `mcp/minios_mcp.py:464` `def cat_body(self, path, missing_ok)` -- Read a ramdisk file and return exactly its bytes.
-- `MiniOSSession.write` (method) `mcp/minios_mcp.py:500` `def write(self, path, content)`
-- `MiniOSSession.poweroff` (method) `mcp/minios_mcp.py:537` `def poweroff(self, timeout_ms)`
-- `MiniOSSession.terminate` (method) `mcp/minios_mcp.py:557` `def terminate(self)`
-- `MiniOSSession.close` (method) `mcp/minios_mcp.py:576` `def close(self)`
-- `subprocess_launch` (function) `mcp/minios_mcp.py:580` `def subprocess_launch(cfg, slave_fd)`
-- `MCPServer.__init__` (method) `mcp/minios_mcp.py:734` `def __init__(self, cfg)`
-- `MCPServer.run` (method) `mcp/minios_mcp.py:738` `def run(self)`
-- `main` (function) `mcp/minios_mcp.py:888` `def main()`
+## kernel/seccomp_bpf.c
+Depends on: `headers/seccomp_bpf.h`
+- `sbpf_opcode_ok` (function) `kernel/seccomp_bpf.c:17` `static int sbpf_opcode_ok(const sbpf_insn *in)` -- Freestanding: no libc, no kernel state; the same object links into the kernel and into the host test.  #include...
+- `sbpf_check` (function) `kernel/seccomp_bpf.c:69` `int sbpf_check(const sbpf_insn *prog, unsigned len, unsigned short *scratch)`
+- `sbpf_load_word` (function) `kernel/seccomp_bpf.c:114` `static unsigned int sbpf_load_word(const sbpf_data *d, unsigned off)` -- scratch[pc + 1u + in->k] &= (unsigned short)memvalid; } else { scratch[pc + 1u + in->jt] &= (unsigned...
+- `sbpf_run` (function) `kernel/seccomp_bpf.c:120` `unsigned int sbpf_run(const sbpf_insn *prog, unsigned len, const sbpf_data *d)`
+- `sbpf_action_rank` (function) `kernel/seccomp_bpf.c:194` `int sbpf_action_rank(unsigned int action)`
 
-## mcp/mutate_mcp.sh
-- `run_one` (function) `mcp/mutate_mcp.sh:116` -- Each mutant runs the suite in its own directory with its own pid file and addon state, so the runs are independent...
+## kernel/select.c
+Depends on: `headers/net.h`, `headers/sanitize.h`, `headers/select_map.h`, `headers/syscalls_desktop.h`
+Imported by: `mcp/mcp_dbg_driver.py`, `mcp/mcp_dogfood.py`, `mcp/test_minios_mcp.py`, `progs/src/lxsel.c`, `progs/src/test_py.py`, `tls_test.c`, `tools/boot_wl.py`, `tools/gdb_repro.py`, `tools/minios_cli.py`, `tools/minios_gui.py`, `tools/repro_gui.py`
+- `select_timeout_ms` (function) `kernel/select.c:35` `static int select_timeout_ms(const long *t, int pselect, long *out)` -- Convert a sanitized timeval/timespec to a net_sys_poll budget: 0 polls once, -1 waits forever (net_sys_poll's...
 
-## net/net.c
-Depends on: `headers/drivers/virtio_net.h`, `headers/net.h`, `headers/net/rtl8139.h`, `headers/sched.h`, `headers/tls.h`
-- `net_drv_send` (function) `net/net.c:38` `static int net_drv_send(const unsigned char *frame, unsigned len)`
-- `net_drv_poll` (function) `net/net.c:43` `static void net_drv_poll(void)`
-- `net_drv_present` (function) `net/net.c:48` `static int net_drv_present(void)`
-- `net_put16` (function) `net/net.c:57` `static void net_put16(unsigned char *p, unsigned short v)`
-- `net_put32` (function) `net/net.c:62` `static void net_put32(unsigned char *p, unsigned int v)`
-- `net_get16` (function) `net/net.c:69` `static unsigned short net_get16(const unsigned char *p)`
-- `net_get32` (function) `net/net.c:73` `static unsigned int net_get32(const unsigned char *p)`
-- `net_checksum` (function) `net/net.c:78` `static unsigned short net_checksum(const void *data, unsigned len)`
-- `net_arp_store` (function) `net/net.c:103` `static void net_arp_store(const unsigned char *ip, const unsigned char *mac)`
-- `net_arp_lookup` (function) `net/net.c:118` `static int net_arp_lookup(const unsigned char *ip, unsigned char *mac_out)`
-- `net_arp_request` (function) `net/net.c:129` `static void net_arp_request(const unsigned char *ip)`
-- `net_arp_resolve` (function) `net/net.c:147` `static int net_arp_resolve(const unsigned char *ip, unsigned char *mac_out)` -- kmemcpy(frame + 6, net_mac, NET_ETH_ALEN); net_put16(frame + 12, NET_ETHERTYPE_ARP); net_put16(frame + 14, 1)...
-- `net_ip_send` (function) `net/net.c:172` `static int net_ip_send(const unsigned char *dip, unsigned char proto,
-                       cons...`
-- `net_udp_send` (function) `net/net.c:208` `static int net_udp_send(const unsigned char *dip, unsigned short sport,
-                        u...`
-- `net_dns_parse` (function) `net/net.c:230` `static void net_dns_parse(const unsigned char *data, unsigned len)` -- net_put16(pkt + 6, 0);                    /* checksum optional for UDP kmemcpy(pkt + 8, data, len); return...
-- `net_dns_resolve` (function) `net/net.c:268` `static int net_dns_resolve(const char *host, unsigned char ip_out[4])` -- rtype = net_get16(data + pos); rdlen = net_get16(data + pos + 8); pos += 10; if (pos + rdlen > len) return; if...
-- `net_udp_send` (function) `net/net.c:329` `net_udp_send((const unsigned char[])`
-- `net_icmp_rx` (function) `net/net.c:348` `static void net_icmp_rx(const unsigned char *ip, unsigned len)`
-- `net_ping` (function) `net/net.c:377` `static int net_ping(const unsigned char ip[4])`
-- `net_sock_alloc` (function) `net/net.c:469` `static struct net_tcp_sock *net_sock_alloc(void)`
-- `net_sock_index` (function) `net/net.c:484` `static int net_sock_index(const struct net_tcp_sock *s)`
-- `net_tcp_checksum` (function) `net/net.c:493` `static unsigned short net_tcp_checksum(const unsigned char *src, const unsigned char *dst,
-      ...` -- } } return 0; } static int net_sock_index(const struct net_tcp_sock *s) { int i; if (!net_sockets) return -1; for (i...
-- `net_udp_checksum_ok` (function) `net/net.c:509` `static int net_udp_checksum_ok(const unsigned char *src, const unsigned char *dst,
-              ...` -- const unsigned char *seg, unsigned len) { unsigned char buf[NET_TX_MAX + 12]; unsigned total = 12 + len...
-- `net_tcp_xmit` (function) `net/net.c:525` `static int net_tcp_xmit(struct net_tcp_sock *s, unsigned flags,
-                        const uns...`
-- `net_tcp_rx` (function) `net/net.c:559` `static void net_tcp_rx(const unsigned char *ip, unsigned len)`
-- `net_tcp_passive_open` (function) `net/net.c:687` `static int net_tcp_passive_open(struct net_tcp_sock *ls,
-        const unsigned char peer[4], uns...` -- Passive open: park a SYN_RCVD child on a LISTEN socket and answer SYN-ACK.
-- `net_tcp_connect_into` (function) `net/net.c:711` `static int net_tcp_connect_into(struct net_tcp_sock *s, const unsigned char ip[4],
-              ...` -- kmemcpy(c->dip, peer, 4); c->dport = pport; c->sport = lport; c->seq = net_tcp_seq; net_tcp_seq += 0x1000...
-- `net_tcp_send` (function) `net/net.c:738` `static int net_tcp_send(struct net_tcp_sock *s, const char *buf, int len)` -- unsigned long retry = net_time_ms() + NET_RETRY_MS; while (net_time_ms() < retry && s->state == NET_TCP_SYN_SENT)...
-- `net_tcp_recv` (function) `net/net.c:764` `static int net_tcp_recv(struct net_tcp_sock *s, char *buf, int len)` -- net_time_ms() < deadline) { unsigned long retry = net_time_ms() + NET_RETRY_MS; while (net_time_ms() < retry &&...
-- `net_tcp_close` (function) `net/net.c:802` `static void net_tcp_close(struct net_tcp_sock *s)`
-- `net_rx_handle_frame` (function) `net/net.c:822` `void net_rx_handle_frame(const unsigned char *frame, unsigned len)`
-- `net_open` (function) `net/net.c:886` `int net_open(void)`
-- `net_connect` (function) `net/net.c:892` `int net_connect(const char *host, unsigned short port)`
-- `net_send` (function) `net/net.c:901` `int net_send(int fd, const char *buf, int len)`
-- `net_recv` (function) `net/net.c:906` `int net_recv(int fd, char *buf, int len)`
-- `net_recv_timeout` (function) `net/net.c:911` `int net_recv_timeout(int fd, char *buf, int len, unsigned long timeout_ms)`
-- `net_close` (function) `net/net.c:916` `void net_close(int fd)`
-- `net_listen` (function) `net/net.c:927` `int net_listen(unsigned short port)` -- Docstring: Allocate a socket bound to a local port and listening. * Returns the socket index, or -1 when the table...
-- `net_accept_nb` (function) `net/net.c:942` `int net_accept_nb(int fd)` -- Docstring: Take a pending child off a LISTEN socket without waiting.
-- `polling` (function) `net/net.c:959` `* without polling (the peer's ACK arrives through the driver poll). */
-int net_accept(int fd, uns...`
-- `net_sock_state` (function) `net/net.c:976` `int net_sock_state(int fd)` -- Docstring: Socket state for diagnostics (the `net` builtin and the * httpd selftest). -1 on a wild fd.
-- `net_fd_udp` (function) `net/net.c:1096` `static int net_fd_udp(long fd)`
-- `net_sys_is_socket` (function) `net/net.c:1102` `int net_sys_is_socket(long fd)`
-- `net_udp_alloc` (function) `net/net.c:1106` `static struct net_udp_sock *net_udp_alloc(void)`
-- `net_udp_ephemeral` (function) `net/net.c:1120` `static unsigned short net_udp_ephemeral(void)` -- static struct net_udp_sock *net_udp_alloc(void) { int i; if (!net_udp_sockets) return 0; for (i = 0; i <...
-- `net_udp_deliver` (function) `net/net.c:1136` `static int net_udp_deliver(const unsigned char sip[4], unsigned short sport,
-                    ...` -- Queue a received datagram on the user socket bound to dport (and, when connected, from that peer only).
-- `net_put_sockaddr` (function) `net/net.c:1158` `static void net_put_sockaddr(unsigned char *sa, const unsigned char ip[4], unsigned short port)`
-- `net_store_sockaddr` (function) `net/net.c:1168` `static long net_store_sockaddr(long addr, long lenp, const unsigned char ip[4],
-                 ...` -- Store a sockaddr_in at a user address with a user socklen_t length * pointer, truncating like Linux and reporting...
-- `net_load_sockaddr` (function) `net/net.c:1185` `static long net_load_sockaddr(long addr, long len, unsigned char ip[4], unsigned short *port)` -- int len; if (!addr || !lenp) return 0; if (!user_range_ok((unsigned long)lenp, sizeof(int))) return -LNX_EFAULT; len...
-- `net_sys_socket` (function) `net/net.c:1222` `long net_sys_socket(long a1, long a2, long a3)`
-- `net_sys_connect` (function) `net/net.c:1249` `long net_sys_connect(long fd, long sockaddr, long addrlen)`
-- `net_sys_bind` (function) `net/net.c:1296` `long net_sys_bind(long fd, long sockaddr, long addrlen)`
-- `net_sys_listen` (function) `net/net.c:1318` `long net_sys_listen(long fd, long backlog)`
-- `net_sys_accept` (function) `net/net.c:1329` `long net_sys_accept(long fd, long sockaddr, long addrlen)`
-- `net_send_bytes` (function) `net/net.c:1347` `static long net_send_bytes(long fd, const unsigned char *buf, long len,
-                         ...` -- Send len validated bytes: a stream sends synchronously (stop-and-wait), * a datagram goes out as one UDP datagram to...
-- `net_sys_sendto` (function) `net/net.c:1375` `long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen)`
-- `net_sys_recvfrom` (function) `net/net.c:1390` `long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen)`
-- `net_gather_msg` (function) `net/net.c:1450` `static long net_gather_msg(long msg, unsigned char *kbuf, long cap)` -- long rc = net_store_sockaddr(from, fromlen, s->dip, s->dport); if (rc) return rc; } return (long)take; } if...
-- `net_sys_sendmsg` (function) `net/net.c:1470` `long net_sys_sendmsg(long fd, long msg, long flags)`
-- `net_sys_sendmmsg` (function) `net/net.c:1498` `long net_sys_sendmmsg(long fd, long vec, long vlen, long flags)` -- sendmmsg (307): glibc's resolver sends its A and AAAA queries together and treats ENOSYS as a failed lookup.
-- `net_sys_shutdown` (function) `net/net.c:1514` `long net_sys_shutdown(long fd, long how)`
-- `net_sys_close` (function) `net/net.c:1523` `long net_sys_close(long fd)`
-- `net_sys_setsockopt` (function) `net/net.c:1534` `long net_sys_setsockopt(long fd, long level, long name, long val, long len)`
-- `net_sys_getsockopt` (function) `net/net.c:1569` `long net_sys_getsockopt(long fd, long level, long name, long val, long lenp)`
-- `net_sys_getsockname` (function) `net/net.c:1616` `long net_sys_getsockname(long fd, long addr, long lenp)`
-- `net_sys_getpeername` (function) `net/net.c:1625` `long net_sys_getpeername(long fd, long addr, long lenp)`
-- `net_sys_fcntl` (function) `net/net.c:1643` `long net_sys_fcntl(long fd, long cmd, long arg)` -- fcntl on a socket: O_NONBLOCK through F_GETFL/F_SETFL, FD_CLOEXEC recorded through F_GETFD/F_SETFD (sockets live in...
-- `net_sys_ioctl` (function) `net/net.c:1674` `long net_sys_ioctl(long fd, long req, long arg)` -- ioctl on a socket: FIONREAD answers the bytes a read would return now (a stream's buffered bytes, the size of a...
-- `net_socket_revents` (function) `net/net.c:1707` `static unsigned short net_socket_revents(long fd)` -- return 0; } } else { return -LNX_EBADF; } switch (req) { case LNX_FIONBIO: *nb = *(const int *)arg != 0; return 0...
-- `net_sys_poll` (function) `net/net.c:1727` `long net_sys_poll(long fds, long nfds, long timeout_ms)`
-- `net_sys_dns` (function) `net/net.c:1767` `long net_sys_dns(long host)` -- MiniOS syscall 200: resolve a hostname, returned as a network-order * 32-bit address (like inet_addr), or -1 on failure.
-- `net_parse_ip` (function) `net/net.c:1778` `static int net_parse_ip(const char *text, unsigned char ip[4])`
-- `net_cmd_status` (function) `net/net.c:1803` `void net_cmd_status(void)`
-- `net_get_addrs` (function) `net/net.c:1825` `void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4])` -- kprintf("virtio-net iobase 0x%x\n", vnet_iobase()); } else { rtl_counters(&tx_frames, &rx_frames); kprintf("rtl8139...
-- `net_cmd_ping` (function) `net/net.c:1831` `void net_cmd_ping(const char *ip_text)`
-- `net_cmd_dns` (function) `net/net.c:1842` `void net_cmd_dns(const char *host)`
-- `net_register_symbols` (function) `net/net.c:1855` `void net_register_symbols(void)`
-- `net_init` (function) `net/net.c:1863` `void net_init(void)`
+## kernel/serial.c
+Depends on: `headers/sched.h`
+- `serial_init` (function) `kernel/serial.c:20` `void serial_init(void)`
+- `serial_tx_ready` (function) `kernel/serial.c:30` `static int serial_tx_ready(void)`
+- `serial_rx_ready` (function) `kernel/serial.c:31` `static int serial_rx_ready(void)`
+- `serial_putc` (function) `kernel/serial.c:33` `void serial_putc(char c)`
+- `serial_e_count` (function) `kernel/serial.c:38` `unsigned long serial_e_count(void)`
+- `serial_puts` (function) `kernel/serial.c:40` `void serial_puts(const char *s)`
+- `serial_available` (function) `kernel/serial.c:42` `int serial_available(void)`
+- `serial_getc` (function) `kernel/serial.c:44` `int serial_getc(void)`
 
-## net/rtl8139.c
-Depends on: `headers/drivers/pci.h`, `headers/net.h`, `headers/net/rtl8139.h`, `headers/sched.h`
-- `outl_port` (function) `net/rtl8139.c:29` `static void outl_port(unsigned short port, unsigned int val)` -- Byte/word port I/O comes from kernel.h (outb/inb/outw/inw, same asm). * Only the dword pair stays local: the shared...
-- `inl_port` (function) `net/rtl8139.c:33` `static unsigned int inl_port(unsigned short port)`
-- `rtl_reg8` (function) `net/rtl8139.c:39` `static unsigned char rtl_reg8(unsigned short off)`
-- `rtl_reg8_w` (function) `net/rtl8139.c:40` `static void rtl_reg8_w(unsigned short off, unsigned char v)`
-- `rtl_reg16` (function) `net/rtl8139.c:41` `static unsigned short rtl_reg16(unsigned short off)`
-- `rtl_reg16_w` (function) `net/rtl8139.c:42` `static void rtl_reg16_w(unsigned short off, unsigned short v)`
-- `rtl_reg32` (function) `net/rtl8139.c:43` `static unsigned int rtl_reg32(unsigned short off)`
-- `rtl_reg32_w` (function) `net/rtl8139.c:44` `static void rtl_reg32_w(unsigned short off, unsigned int v)`
-- `rtl_find` (function) `net/rtl8139.c:58` `static unsigned short rtl_find(void)` -- PCI config space lives in drivers/pci.h now (shared with virtio-blk and future devices); only the dword port pair...
-- `deleted` (function) `net/rtl8139.c:79` `* been deleted (a second base/per-ms pair beside ktime's is a second
- * clock, and drivers must n...`
-- `rtl_present` (function) `net/rtl8139.c:107` `int rtl_present(void)`
-- `rtl_reset` (function) `net/rtl8139.c:111` `static void rtl_reset(void)`
-- `rtl_init` (function) `net/rtl8139.c:120` `void rtl_init(void)`
-- `rtl_tx_wait` (function) `net/rtl8139.c:168` `static int rtl_tx_wait(unsigned slot, unsigned long deadline)`
-- `rtl_send` (function) `net/rtl8139.c:177` `int rtl_send(const unsigned char *frame, unsigned len)`
-- `rtl_get_mac` (function) `net/rtl8139.c:205` `void rtl_get_mac(unsigned char out[NET_ETH_ALEN])`
-- `rtl_iobase` (function) `net/rtl8139.c:210` `unsigned short rtl_iobase(void)`
-- `rtl_counters` (function) `net/rtl8139.c:214` `void rtl_counters(unsigned int *tx_frames, unsigned int *rx_frames)`
-- `rtl_poll` (function) `net/rtl8139.c:238` `void rtl_poll(void)`
+## kernel/settings.c
+Depends on: `headers/drivers/kbd.h`, `headers/minifs.h`, `headers/net/net_config.h`, `headers/pcspk.h`, `headers/rtc.h`, `headers/sched.h`, `headers/settings.h`, `headers/settings_model.h`, `headers/vga_fb.h`, `headers/wm_layout.h`
+- `get_resolution` (function) `kernel/settings.c:39` `static int get_resolution(void)`
+- `set_resolution` (function) `kernel/settings.c:40` `static void set_resolution(int v)`
+- `get_effects` (function) `kernel/settings.c:42` `static int get_effects(void)`
+- `get_volume` (function) `kernel/settings.c:43` `static int get_volume(void)`
+- `set_volume` (function) `kernel/settings.c:44` `static void set_volume(int v)`
+- `get_clock` (function) `kernel/settings.c:45` `static int get_clock(void)`
+- `set_clock` (function) `kernel/settings.c:46` `static void set_clock(int v)`
+- `get_offset` (function) `kernel/settings.c:47` `static int get_offset(void)`
+- `set_offset` (function) `kernel/settings.c:48` `static void set_offset(int v)`
+- `get_speed` (function) `kernel/settings.c:49` `static int get_speed(void)`
+- `set_speed` (function) `kernel/settings.c:50` `static void set_speed(int v)`
+- `get_keyboard` (function) `kernel/settings.c:51` `static int get_keyboard(void)`
+- `set_keyboard` (function) `kernel/settings.c:52` `static void set_keyboard(int v)`
+- `set_layout` (function) `kernel/settings.c:53` `static void set_layout(int v)`
+- `get_layout` (function) `kernel/settings.c:55` `static int get_layout(void)` -- static int get_effects(void) { return vga_fx_enabled(); } static int get_volume(void) { return...
+- `get_seconds` (function) `kernel/settings.c:60` `static int get_seconds(void)`
+- `set_seconds` (function) `kernel/settings.c:61` `static void set_seconds(int v)`
+- `get_date` (function) `kernel/settings.c:62` `static int get_date(void)`
+- `set_date` (function) `kernel/settings.c:63` `static void set_date(int v)`
+- `get_left` (function) `kernel/settings.c:64` `static int get_left(void)`
+- `set_left` (function) `kernel/settings.c:65` `static void set_left(int v)`
+- `get_natural` (function) `kernel/settings.c:66` `static int get_natural(void)`
+- `set_natural` (function) `kernel/settings.c:67` `static void set_natural(int v)`
+- `get_terminal_size` (function) `kernel/settings.c:68` `static int get_terminal_size(void)`
+- `set_terminal_size` (function) `kernel/settings.c:69` `static void set_terminal_size(int v)`
+- `get_name_server` (function) `kernel/settings.c:77` `static int get_name_server(void)`
+- `set_name_server` (function) `kernel/settings.c:79` `static void set_name_server(int v)` -- static void set_left(int v) { left_handed = v; } static int get_natural(void) { return natural_scroll; } static void...
+- `settings_clock_chars` (function) `kernel/settings.c:113` `int settings_clock_chars(void)`
+- `settings_clock_text` (function) `kernel/settings.c:118` `int settings_clock_text(char *out)`
+- `settings_pointer_buttons` (function) `kernel/settings.c:137` `int settings_pointer_buttons(int buttons)`
+- `settings_pointer_wheel` (function) `kernel/settings.c:143` `int settings_pointer_wheel(int ticks)`
+- `settings_pointer_scale` (function) `kernel/settings.c:147` `int settings_pointer_scale(int axis, int delta)`
+- `settings_describe` (function) `kernel/settings.c:154` `int settings_describe(int id, char *out)`
+- `settings_get` (function) `kernel/settings.c:164` `int settings_get(int id, char *value)`
+- `settings_set` (function) `kernel/settings.c:172` `int settings_set(const char *key, const char *value)`
+- `settings_render` (function) `kernel/settings.c:186` `static unsigned settings_render(char *out)` -- int settings_set(const char *key, const char *value) { int id = set_find(key); int v = 0; if (id < 0) return -2; if...
+- `settings_init` (function) `kernel/settings.c:198` `void settings_init(void)`
+- `settings_poll` (function) `kernel/settings.c:228` `void settings_poll(int now)`
+
+## kernel/shell.c
+Depends on: `headers/acpi_hw.h`, `headers/drivers/ahci.h`, `headers/drivers/kbd.h`, `headers/drivers/nvme.h`, `headers/drivers/usbblk.h`, `headers/drivers/usbhid.h`, `headers/drivers/virtio_blk.h`, `headers/drivers/virtio_net.h`, `headers/drivers/xhci.h`, `headers/editor.h`, `headers/ext4.h`, `headers/fat32.h`, `headers/httpd.h`, `headers/kernel/console_in.h`, `headers/ksignal.h`, `headers/minifetch.h`, `headers/minifs.h`, `headers/net.h`, `headers/net/net_config.h`, `headers/pcache.h`, `headers/pcm2.h`, `headers/pcspk.h`, `headers/percpu_rq.h`, `headers/proc_sec.h`, `headers/rtc.h`, `headers/sb16.h`, `headers/sched.h`, `headers/settings.h`, `headers/shell.h`, `headers/smp.h`, `headers/spawn.h`, `headers/startmenu.h`, `headers/tlb.h`, `headers/tty.h`, `headers/vga_fb.h`, `headers/wm_layout.h`, `headers/wm_notify.h`, `headers/zip.h`
+- `shell_queue_launch` (function) `kernel/shell.c:99` `void shell_queue_launch(const char *cmd)` -- Queue a desktop-icon command to run after the current user program exits.
+- `shell_readline_active` (function) `kernel/shell.c:127` `int shell_readline_active(void)`
+- `shell_focus_park` (function) `kernel/shell.c:128` `void shell_focus_park(void)`
+- `shell_focus_restore` (function) `kernel/shell.c:133` `void shell_focus_restore(void)`
+- `shell_prompt` (function) `kernel/shell.c:160` `static void shell_prompt(void)`
+- `shell_run_pipeline` (function) `kernel/shell.c:163` `static int shell_run_pipeline(char **argv, int argc, const char *redir_path, int redir_append, int redirected);`
+- `shell_parse_vol` (function) `kernel/shell.c:170` `static int shell_parse_vol(const char *s, unsigned *out)` -- Strict decimal parse for the `vol` builtin: delegates the digit and overflow work to shell_parse_long and clamps the...
+- `shell_readline_buf` (function) `kernel/shell.c:196` `void shell_readline_buf(char *buf, int size)` -- Read one line into buf (at most size-1 chars).
+- `shell_name_base` (function) `kernel/shell.c:225` `static const char *shell_name_base(const char *path)` -- The component of a ramdisk path after the last '/', or the whole path when * there is no '/'.
+- `shell_login_post` (function) `kernel/shell.c:241` `int shell_login_post(const cred_t *c)`
+- `shell_session_begin` (function) `kernel/shell.c:248` `static void shell_session_begin(void)`
+- `shell_session_end` (function) `kernel/shell.c:257` `static void shell_session_end(void)`
+- `shell_complete_tier` (function) `kernel/shell.c:281` `static int shell_complete_tier(const char *nm)` -- Runnable tier of a file name for first-word TAB completion: 0=.elf, 1=.cvm, 2=.o, 3=anything else.
+- `shell_complete_replace` (function) `kernel/shell.c:293` `static void shell_complete_replace(char *buf, int size, int *pos,
+                               ...`
+- `shell_complete_minifs_arg` (function) `kernel/shell.c:314` `static void shell_complete_minifs_arg(const char *word, unsigned long wlen,
+                     ...` -- Complete an argument word from MiniFS (the ramdisk loop at the call site covers the ramdisk half).
+- `shell_readline` (function) `kernel/shell.c:381` `static void shell_readline(void)`
+- `shell_hist_show` (function) `kernel/shell.c:389` `static void shell_hist_show(char *buf, int size, int *pos, const char *text)` -- Redraw the edit line: erase what is shown, then write `text` into buf and onto the console, leaving the text cursor...
+- `shell_line_repaint` (function) `kernel/shell.c:411` `static void shell_line_repaint(char *buf, int size, int pos)` -- Repaint the edit line after a cursor move or mid-line edit: erase the whole visible line, rewrite buf, then back the...
+- `shell_line_insert` (function) `kernel/shell.c:424` `static void shell_line_insert(char *buf, int size, int *pos, char c)` -- Insert character c into buf at `pos`, shifting the tail right.
+- `shell_line_backspace` (function) `kernel/shell.c:433` `static void shell_line_backspace(char *buf, int size, int *pos)` -- Insert character c into buf at `pos`, shifting the tail right.
+- `shell_line_delete` (function) `kernel/shell.c:441` `static void shell_line_delete(char *buf, int size, int *pos)` -- kmemmove(buf + *pos + 1, buf + *pos, (unsigned long)(len - *pos + 1)); buf[*pos] = c; (*pos)++; } /* Delete the...
+- `shell_line_kill_front` (function) `kernel/shell.c:448` `static void shell_line_kill_front(char *buf, int size, int *pos)` -- int len = (int)kstrlen(buf); if (*pos <= 0) return; kmemmove(buf + *pos - 1, buf + *pos, (unsigned long)(len - *pos...
+- `shell_line_kill_tail` (function) `kernel/shell.c:455` `static void shell_line_kill_tail(char *buf, int size, int *pos)` -- static void shell_line_delete(char *buf, int size, int *pos) { int len = (int)kstrlen(buf); if (*pos >= len) return...
+- `shell_line_kill_word` (function) `kernel/shell.c:460` `static void shell_line_kill_word(char *buf, int size, int *pos)` -- /* Delete from the cursor to the start of the line (Ctrl+U). static void shell_line_kill_front(char *buf, int size...
+- `shell_hist_newest_match` (function) `kernel/shell.c:472` `static int shell_hist_newest_match(const char *prefix, unsigned long plen)` -- Most recent history entry starting with `prefix` (of length plen) that is strictly longer than the prefix, or -1...
+- `line` (function) `kernel/shell.c:489` `* to the live line (handled by the caller resetting shell_hist_idx). */
+static void shell_hist_na...`
+- `shell_readline_hist` (function) `kernel/shell.c:534` `static void shell_readline_hist(char *buf, int size)` -- Shell prompt readline: like shell_readline_buf plus command history.
+- `text` (function) `kernel/shell.c:637` `* swallowed the sequence as plain text ("5~" in the * line) and the history was unreachable from the * prompt. */...`
+- `root` (function) `kernel/shell.c:708` `* MiniFS root (where the big ELFs live under bare names), * and only the highest-priority non-empty tier is kept. An...`
+- `shell_parse` (function) `kernel/shell.c:874` `int shell_parse(char *line, char **argv, int max_args)` -- Docstring: Splits a line into words in place and returns how many.
+- `desktop_unflag` (function) `kernel/shell.c:908` `static void desktop_unflag(const char *name);`
+- `shell_run_init` (function) `kernel/shell.c:915` `static void shell_run_init(void)` -- Startup commands from etc/init: one shell command per line, `#` comments and blank lines skipped.
+- `shell_run` (function) `kernel/shell.c:954` `void shell_run(void)`
+- `shell_load` (function) `kernel/shell.c:1027` `static int shell_load(const char *fname, char *progname_out, void **entry_out)`
+- `shell_cmd_set` (function) `kernel/shell.c:1091` `static void shell_cmd_set(int argc, char **argv)` -- entry = elf_load(data, data_size, 0); if (entry) { k_register_program(progname_out, (prog_entry_t)entry); kind = 1...
+- `shell_cmd_poweroff` (function) `kernel/shell.c:1115` `static void shell_cmd_poweroff(void)` -- Docstring: `poweroff`: ACPI S5 from the parsed FADT and DSDT, then the * legacy QEMU PM port; never returns.
+- `shell_cmd_reboot` (function) `kernel/shell.c:1123` `static void shell_cmd_reboot(void)` -- Docstring: `reboot`: FADT reset register, PCI reset port, keyboard * controller pulse, then a triple fault; never...
+- `shell_run_dir_for` (function) `kernel/shell.c:1139` `static const ShellRunDir *shell_run_dir_for(const char *name)` -- The toolchain directory that owns `name`, chosen by suffix.
+- `shell_file_is_real` (function) `kernel/shell.c:1157` `static int shell_file_is_real(const char *resolved)` -- Is `resolved` (already normalised against the cwd) a real ramdisk file?
+- `shell_resolve_run` (function) `kernel/shell.c:1169` `static int shell_resolve_run(const char *name, char *out, unsigned cap)` -- Resolve `name` to a full ramdisk path suitable for running.
+- `etrel_path_trusted` (function) `kernel/shell.c:1211` `static int etrel_path_trusted(const char *full)` -- ET_REL trust gate (boyscout fix for ring-0 .o without validation): relocatables execute as kernel extensions, so...
+- `shell_run_elf_buf_path` (function) `kernel/shell.c:1251` `static int shell_run_elf_buf_path(const char *data, unsigned size, int argc,
+                    ...` -- Run a raw ELF image (ET_REL, ET_EXEC or ET_DYN) already read into `data`. argv[0] is the program name the program sees.
+- `shell_run_elf_file` (function) `kernel/shell.c:1284` `static int shell_run_elf_file(const char *full, int argc, char **argv)` -- Load the ramdisk file at `full` and run it as an ELF.
+- `shell_run_elf_minifs` (function) `kernel/shell.c:1297` `static int shell_run_elf_minifs(const char *name, int argc, char **argv)` -- Load a Linux ELF from the MiniFS disk and run it (preserves the historical * `run` fallback when a name is not on...
+- `shell_run_cvm` (function) `kernel/shell.c:1354` `static int shell_run_cvm(const char *full, int argc, char **argv)` -- Run a `.cvm` module at the resolved path `full`.
+- `shell_run_file` (function) `kernel/shell.c:1390` `static int shell_run_file(const char *name, int argc, char **argv)` -- Run `name` as a ramdisk/MiniFS file: `.cvm` modules through the interpreter, ELF files by content through the...
+- `window` (function) `kernel/shell.c:1427` `* window (proc_spawn_elf) and waits for all of them. The 100 Hz timer * preempts the BSP across the READY set, so...`
+- `shell_read_elf_bytes` (function) `kernel/shell.c:1434` `int shell_read_elf_bytes(const char *name, unsigned char **out, unsigned *out_size)` -- --- Multitask run (mrun): concurrent isolated ELFs ----  `mrun a.elf b.elf ...` loads each ET_EXEC/ET_DYN into its...
+- `code` (function) `kernel/shell.c:1499` `* the last exit code (130 when interrupted). */
+/* 1 when pid is alive and stopped (job control),...`
+- `shell_wait_fg` (function) `kernel/shell.c:1510` `static int shell_wait_fg(int *pids, int n, int kill_on_int)`
+- `shell_cmd_mrun` (function) `kernel/shell.c:1582` `static void shell_cmd_mrun(int argc, char **argv)`
+- `shell_run_bg` (function) `kernel/shell.c:1631` `static void shell_run_bg(const char *name, int argc, char **argv)` -- `run <elf> &`: background a single isolated ELF (same spawn path as mrun).
+- `this` (function) `kernel/shell.c:1662` `* boot into the tiled Wayland desktop: every NK app started after * this (paint, vedit, file, nuklear, doomedit...`
+- `desktop_path` (function) `kernel/shell.c:1675` `static void desktop_path(const char *name, char *dst, unsigned cap)`
+- `desktop_flag` (function) `kernel/shell.c:1684` `static void desktop_flag(const char *name)`
+- `desktop_flag_on` (function) `kernel/shell.c:1694` `static int desktop_flag_on(const char *name)`
+- `flows` (function) `kernel/shell.c:1708` `* and external flows (make wl) set it themselves. */
+static void desktop_unflag(const char *name)`
+- `desktop_srv_alive` (function) `kernel/shell.c:1716` `static int desktop_srv_alive(void)`
+- `shell_cmd_desktop` (function) `kernel/shell.c:1732` `static void shell_cmd_desktop(int argc, char **argv)`
+- `shell_run_any` (function) `kernel/shell.c:1797` `int shell_run_any(const char *name, int argc, char **argv)` -- Unified dispatcher used by `run` and by bare commands: a registered program wins, then the runnable-file resolver....
+- `context` (function) `kernel/shell.c:1824` `* ISR context (which corrupts the running program's state) or * nesting a second foreground run inside the wait. */...`
+- `gfx_parse_int` (function) `kernel/shell.c:1870` `static int gfx_parse_int(const char *s, int *out)` -- --- Graphics debugging (`gfx` builtin) ----  The serial console is the observability surface the BDD suite drives...
+- `shell_cmd_gfx` (function) `kernel/shell.c:1887` `static void shell_cmd_gfx(int argc, char **argv)`
+- `shell_cmd_wm` (function) `kernel/shell.c:2039` `static void shell_cmd_wm(int argc, char **argv)` -- `wm <op>` — window-manager operations, exposed as a shell builtin so the tiling-WM behaviour is observable and...
+- `tree` (function) `kernel/shell.c:2201` `* tree (mmap-heavy jobs stay best-effort), legacy blocking `run` ignores
+ * Ctrl+C (it never poll...`
+- `shell_cmd_jobs` (function) `kernel/shell.c:2215` `static void shell_cmd_jobs(void)`
+- `shell_has_child` (function) `kernel/shell.c:2244` `static int shell_has_child(int pid)` -- Live-child check for one pid: a slot that is neither FREE nor reparented still belongs to this shell.
+- `shell_cmd_wait` (function) `kernel/shell.c:2254` `static void shell_cmd_wait(int argc, char **argv)`
+- `shell_cmd_kill` (function) `kernel/shell.c:2289` `static void shell_cmd_kill(int argc, char **argv)`
+- `shell_cmd_mem` (function) `kernel/shell.c:2312` `static void shell_cmd_mem(void)` -- `mem` — memory and disk pressure in one screenful: kernel heap use (dlmalloc), ramdisk use versus its cap, MiniFS...
+- `VMA` (function) `kernel/shell.c:2345` `* plus the live VMA (mmap) tree. The walk is bounded (64-deep explicit
+ * stack, 128 regions prin...`
+- `to` (function) `kernel/shell.c:2419` `* actually trap to (brk/mmap/munmap/mprotect) and says so up front. */
+static void shell_cmd_trac...`
+- `shell_parse_u64` (function) `kernel/shell.c:2488` `static int shell_parse_u64(const char *s, unsigned long *out)` -- Strict unsigned parse for debugger/inspector operands: `0x`-prefixed hex or plain decimal, no signs, no trailing...
+- `shell_parse_long` (function) `kernel/shell.c:2504` `int shell_parse_long(const char *s, long *out)` -- Strict signed decimal twin of shell_parse_u64: optional sign, at least one digit, whole string consumed, overflow...
+- `shell_parse_pid` (function) `kernel/shell.c:2525` `int shell_parse_pid(const char *s, int min_pid, int *out)` -- Bounded pid parse shared by wait/kill/vmmap: one range check instead of three open-coded copies. min_pid is 1 for...
+- `shell_cmd_gdb` (function) `kernel/shell.c:2540` `static void shell_cmd_gdb(int argc, char **argv)` -- `gdb <op>` -- in-OS inspector half of the debugger story.
+- `shell_cmd_hash` (function) `kernel/shell.c:2583` `static void shell_cmd_hash(int argc, char **argv)` -- `hash <file>` — XXH64 (64-bit, seed 0) of a ramdisk/MiniFS file, streamed in bounded chunks so a large MiniFS file...
+- `shell_resolve_arg` (function) `kernel/shell.c:2602` `static int shell_resolve_arg(const char *cmd, const char *arg,
+                             const...` -- Docstring: Resolve `arg` against the cwd into `out` (`RAMDISK_FNAME_LEN` bytes); on failure print `<cmd>: <arg>...
+- `shell_httpd_one` (function) `kernel/shell.c:2708` `static void shell_httpd_one(int child, const char *root)` -- Serve one accepted connection: read one request, map GET path onto the VFS mounts under root, stream head + body, close.
+- `shell_httpd_serve` (function) `kernel/shell.c:2793` `static void shell_httpd_serve(unsigned short port, const char *root,
+        int max_conn)` -- Accept loop: one connection at a time, Ctrl+C quits.
+- `shell_cross_ls` (function) `kernel/shell.c:2960` `static void shell_cross_ls(const char *drv, const char *imgarg,
+                           const ...` -- List one directory from a cross-filesystem VFS driver (fat:, ext4:) to the console: same "drv:/img:path" addressing...
+- `shell_cross_cat` (function) `kernel/shell.c:3001` `static void shell_cross_cat(const char *drv, const char *imgarg,
+                            cons...` -- Stream one file from a cross-filesystem VFS driver (fat:, ext4:) to the console: "drv:/img:path" per open (the...
+- `shell_exec_builtin` (function) `kernel/shell.c:3043` `void shell_exec_builtin(int argc, char **argv)`
+- `terminal` (function) `kernel/shell.c:3123` `* sequence clears serial consoles and is swallowed without * garbage by the framebuffer terminal (vedit pattern). */...`
+- `driver` (function) `kernel/shell.c:3514` `* stream through the fat: VFS driver ("img:fatpath" per open,
+     * registered at boot beside me...`
+- `frame` (function) `kernel/shell.c:3972` `* not live in this frame (stack discipline, CLAUDE.md). */ struct ps_row *snap = (struct ps_row...`
+- `stdout` (function) `kernel/shell.c:4348` `* the pipe exactly like stdout (`2>` is an alias of `>`). * Per-stage `exit code:` lines report to the console...`
+- `shell_is_pipe_tok` (function) `kernel/shell.c:4360` `static int shell_is_pipe_tok(const char *a)`
+- `shell_run_stage` (function) `kernel/shell.c:4399` `static char *shell_run_stage(char **sargv, int sargc,
+        const char *input, unsigned long in...` -- Run one pipeline stage with stdin/out doors installed. input may be 0 (first stage reads the live console).
+
+## kernel/signal.c
+Depends on: `headers/ksignal.h`, `headers/sanitize.h`, `headers/sched.h`
+Imported by: `mcp/minios_mcp.py`, `progs/arm64/a64proc.c`, `progs/src/lxabi.c`
+- `sig_shared_alloc` (function) `kernel/signal.c:44` `static sig_shared_t *sig_shared_alloc(void)`
+- `sigstate_alloc` (function) `kernel/signal.c:52` `static struct sigstate *sigstate_alloc(void)`
+- `sig_shared_release` (function) `kernel/signal.c:65` `static void sig_shared_release(sig_shared_t *sh)`
+- `sigstate_release` (function) `kernel/signal.c:69` `void sigstate_release(struct sigstate *st)`
+- `sigstate_fork` (function) `kernel/signal.c:76` `struct sigstate *sigstate_fork(struct sigstate *parent)` -- return st; } static void sig_shared_release(sig_shared_t *sh) { if (sh && --sh->refcount == 0) kfree(sh); } void...
+- `sigstate_share` (function) `kernel/signal.c:95` `struct sigstate *sigstate_share(struct sigstate *parent)` -- CLONE_SIGHAND thread: the action table is shared, pending and * blocked start as the creator's copy and diverge per...
+- `sigstate_exec` (function) `kernel/signal.c:109` `void sigstate_exec(struct sigstate *st)` -- execve: handled dispositions reset to default, ignored ones stay * ignored; the blocked mask and pending set survive...
+- `sigstate_ensure_locked` (function) `kernel/signal.c:122` `static struct sigstate *sigstate_ensure_locked(proc_t *p)` -- ignored; the blocked mask and pending set survive (POSIX/Linux). void sigstate_exec(struct sigstate *st) { int s; if...
+- `signal_terminate_self` (function) `kernel/signal.c:138` `static void signal_terminate_self(int sig)` -- Terminate the caller by sig through the normal exit path, so wait4 * reports WTERMSIG.
+- `signal_stop_self` (function) `kernel/signal.c:146` `static void signal_stop_self(int sig)` -- Stop the caller: publish the stop for wait4(WUNTRACED), tell the parent, then sleep until SIGCONT makes the slot...
+- `signal_send` (function) `kernel/signal.c:174` `int signal_send(int pid, int sig)` -- Send sig to pid.
+- `signal_send_pgrp` (function) `kernel/signal.c:222` `int signal_send_pgrp(int pgid, int sig)` -- Send sig to every live member of process group pgid (kill(-pgid)).
+- `signal_pending_current` (function) `kernel/signal.c:243` `int signal_pending_current(void)` -- The signal a blocking syscall should return -EINTR for: the lowest pending, unblocked one that will have an effect...
+- `signal_build_frame` (function) `kernel/signal.c:263` `static int signal_build_frame(syscall_frame_t *f, int sig, uint64_t handler,
+                    ...` -- Build the Linux x86-64 signal frame below the parked user rsp and redirect the returning syscall frame to the handler.
+- `signal_deliver_at_return` (function) `kernel/signal.c:319` `void signal_deliver_at_return(void)` -- Deliver one pending signal to the caller before it returns to ring 3.
+- `sys_linux_sigaction` (function) `kernel/signal.c:367` `long sys_linux_sigaction(long a1, long a2, long a3, long a4,
+                         long a5, lo...` -- rt_sigaction (13): install or read one disposition. sigsetsize must be 8 (one 64-bit word).
+- `sys_linux_sigprocmask` (function) `kernel/signal.c:413` `long sys_linux_sigprocmask(long a1, long a2, long a3, long a4,
+                           long a5...` -- rt_sigprocmask (14): how is BLOCK/UNBLOCK/SETMASK over the caller's * blocked set; KILL and STOP never block....
+- `sys_linux_sigreturn` (function) `kernel/signal.c:451` `long sys_linux_sigreturn(long a1, long a2, long a3, long a4, long a5, long a6)` -- rt_sigreturn (15): the restorer calls it with rsp just past the pretcode word, so the frame starts at rsp - 8.
+
+## kernel/spawn.c
+Depends on: `headers/arch/x86/msr.h`, `headers/arena.h`, `headers/minifs.h`, `headers/perm.h`, `headers/sched.h`, `headers/spawn.h`, `headers/vga_fb.h`, `headers/vma.h`
+- `spawn_backup` (function) `kernel/spawn.c:12` `int spawn_backup(spawn_ctx_t *ctx)` -- #include "kernel.h" #include "sched.h" #include "vma.h" #include "spawn.h" #include "arena.h" #include "minifs.h"...
+- `spawn_restore` (function) `kernel/spawn.c:39` `void spawn_restore(spawn_ctx_t *ctx)` -- if (!ctx->pool_copy) return 0; for (i = 0; i < vma_pool_n; i++) ctx->pool_copy[i] = vma_pool[i]; } ctx->live_root =...
+- `spawn_free_argv` (function) `kernel/spawn.c:88` `void spawn_free_argv(char **kargv, int argc)` -- Docstring: Release a copy produced by spawn_copy_argv.
+- `spawn_copy_argv` (function) `kernel/spawn.c:100` `char **spawn_copy_argv(int argc, const char **uargv)` -- Docstring: Copy user argv into kernel memory, zero terminated.
+- `spawn_validate_argv` (function) `kernel/spawn.c:144` `int spawn_validate_argv(int argc, const char **uargv)` -- slen = (unsigned long)kstrlen(uargv[i]) + 1; dst = (char *)arena_alloc(&a, (size_t)slen, 1); if (!dst) {...
+- `spawn_load_image` (function) `kernel/spawn.c:162` `unsigned char *spawn_load_image(const char *resolved, unsigned *size_out)` -- if (!user_range_ok((unsigned long)uargv, (unsigned long)(argc + 1) * sizeof(char *))) return 0; for (i = 0; i <...
+- `spawn_image_owner` (function) `kernel/spawn.c:205` `int spawn_image_owner(const char *resolved, uint32_t *uid, uint32_t *gid,
+                      u...` -- Docstring: Owner and mode of an executable image.
+- `spawn_run_rel` (function) `kernel/spawn.c:235` `static int spawn_run_rel(const char *resolved, const char *redirect,
+                         uns...` -- if (ino >= 0) { MiniFSInode mi; if (minifs_stat(ino, &mi) >= 0) { uid = mi.uid; gid = mi.gid; mode = mi.mode; return...
+- `spawn_run_exec` (function) `kernel/spawn.c:261` `static int spawn_run_exec(const char *resolved, const char *redirect,
+                           ...` -- return EFAULT; } entry = elf_load((void *)data, data_size, &base); if (redirect && redirect[0]) did_redirect =...
+- `spawn_execute` (function) `kernel/spawn.c:307` `int spawn_execute(const char *resolved, const char *redirect,
+                  unsigned char *da...` -- do_kill(pid); do_waitpid(pid); rc = 130; break; } yield(); } } if (did_redirect && redirect_commit(redirect, 0) !=...
+
+## kernel/startmenu.c
+Depends on: `headers/startmenu.h`, `headers/startmenu_model.h`, `headers/ui_font.h`, `headers/vga_fb.h`
+- `startmenu_is_open` (function) `kernel/startmenu.c:47` `int startmenu_is_open(void)`
+- `startmenu_init` (function) `kernel/startmenu.c:51` `void startmenu_init(void)` -- Docstring: Read the catalogue once.
+- `startmenu_icon` (function) `kernel/startmenu.c:74` `const unsigned char *startmenu_icon(const char *name)`
+- `sm_refilter` (function) `kernel/startmenu.c:81` `static void sm_refilter(void)`
+- `sm_place` (function) `kernel/startmenu.c:87` `static int sm_place(sm_layout_t *l)`
+- `sm_fill` (function) `kernel/startmenu.c:92` `static void sm_fill(int x, int y, int w, int h, unsigned long rgb)` -- return 0; } static void sm_refilter(void) { sm_nvis = sm_all ? sm_filter(sm_all, sm_count, sm_query, sm_vis) : 0...
+- `sm_icon` (function) `kernel/startmenu.c:98` `static void sm_icon(int x, int y, const unsigned char *px)` -- Docstring: Draw a 32x32 RGBA icon at SM_ICON_PX, nearest neighbour, cut * at half alpha.
+- `sm_draw_search` (function) `kernel/startmenu.c:112` `static void sm_draw_search(const sm_layout_t *l, int th)`
+- `sm_draw_rows` (function) `kernel/startmenu.c:125` `static void sm_draw_rows(const sm_layout_t *l, int th)`
+- `sm_draw_footer` (function) `kernel/startmenu.c:149` `static void sm_draw_footer(const sm_layout_t *l, int th)`
+- `startmenu_draw` (function) `kernel/startmenu.c:162` `void startmenu_draw(void)`
+- `sm_repaint` (function) `kernel/startmenu.c:174` `static void sm_repaint(void)` -- } void startmenu_draw(void) { sm_layout_t l; int th = ui_text_height(); if (!sm_open || !sm_place(&l)) return...
+- `startmenu_close` (function) `kernel/startmenu.c:180` `void startmenu_close(void)`
+- `startmenu_toggle` (function) `kernel/startmenu.c:186` `void startmenu_toggle(void)`
+- `sm_choose` (function) `kernel/startmenu.c:204` `static void sm_choose(const char *cmd)` -- startmenu_close(); return; } if (!sm_place(&l)) return; sm_query[0] = '\0'; sm_qlen = 0; sm_foot = -1; sm_px = -1...
+- `startmenu_take` (function) `kernel/startmenu.c:215` `int startmenu_take(char *out, int cap)`
+- `sm_move` (function) `kernel/startmenu.c:223` `static void sm_move(int delta, int rows)`
+- `startmenu_key` (function) `kernel/startmenu.c:228` `void startmenu_key(int key)`
+- `startmenu_pointer` (function) `kernel/startmenu.c:256` `void startmenu_pointer(int x, int y, int wheel, int click)`
+- `startmenu_report` (function) `kernel/startmenu.c:290` `void startmenu_report(void)`
+
+## kernel/string.c
+- `kstrlen` (function) `kernel/string.c:17` `unsigned long kstrlen(const char *s)`
+- `kstrcpy` (function) `kernel/string.c:23` `char *kstrcpy(char *dst, const char *src)`
+- `kstrncpy` (function) `kernel/string.c:29` `char *kstrncpy(char *dst, const char *src, unsigned long n)`
+- `kstrncat` (function) `kernel/string.c:35` `char *kstrncat(char *dst, const char *src, unsigned long n)`
+- `kstrcmp` (function) `kernel/string.c:43` `int kstrcmp(const char *a, const char *b)`
+- `kstrncmp` (function) `kernel/string.c:48` `int kstrncmp(const char *a, const char *b, unsigned long n)`
+- `kstrchr` (function) `kernel/string.c:53` `char *kstrchr(const char *s, int c)`
+- `kstrstr` (function) `kernel/string.c:58` `char *kstrstr(const char *hay, const char *ndl)`
+- `kmemcpy` (function) `kernel/string.c:84` `NO_LOOP_IDIOM void *kmemcpy(void *dst, const void *src, unsigned long n)` -- Docstring: Byte copy.
+- `kmemset` (function) `kernel/string.c:95` `NO_LOOP_IDIOM void *kmemset(void *dst, int c, unsigned long n)`
+- `kmemcmp` (function) `kernel/string.c:105` `int kmemcmp(const void *a, const void *b, unsigned long n)`
+- `kmemmove` (function) `kernel/string.c:111` `NO_LOOP_IDIOM void *kmemmove(void *dst, const void *src, unsigned long n)`
+- `memcpy` (function) `kernel/string.c:123` `void *memcpy(void *dst, const void *src, unsigned long n)` -- Docstring: ISO C entry points the compiler itself emits calls to for struct copies and large initializers, even...
+- `memmove` (function) `kernel/string.c:127` `void *memmove(void *dst, const void *src, unsigned long n)`
+- `memset` (function) `kernel/string.c:131` `void *memset(void *dst, int c, unsigned long n)`
+- `memcmp` (function) `kernel/string.c:135` `int memcmp(const void *a, const void *b, unsigned long n)`
+- `katol` (function) `kernel/string.c:139` `long katol(const char *s)`
+
+## kernel/symtab.c
+- `k_register_symbol` (function) `kernel/symtab.c:10` `void k_register_symbol(const char *name, void *addr)`
+- `ksym_resolve` (function) `kernel/symtab.c:18` `void *ksym_resolve(const char *name)`
+- `kprog_slot` (function) `kernel/symtab.c:34` `KProg *kprog_slot(const char *name)`
+- `kprog_lookup` (function) `kernel/symtab.c:42` `KProg *kprog_lookup(const char *name)`
+- `k_register_program` (function) `kernel/symtab.c:49` `void k_register_program(const char *name, prog_entry_t entry)`
+- `k_register_process` (function) `kernel/symtab.c:57` `void k_register_process(const char *name, void *proc_entry)`
+- `k_spawn` (function) `kernel/symtab.c:65` `int k_spawn(const char *name, int argc, char **argv)`
 
 
 Next: [API_p10.md](API_p10.md)

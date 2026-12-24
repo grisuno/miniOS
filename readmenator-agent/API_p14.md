@@ -1,451 +1,480 @@
-# API (page 14 of 22)
+# API (page 14 of 25)
 Previous: [API_p13.md](API_p13.md)
 
-## progs/doomgeneric/net_query.h
+## progs/doomgeneric/d_iwad.h
+Depends on: `progs/doomgeneric/d_mode.h`
+Imported by: `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/w_main.c`, `progs/doomgeneric/w_wad.c`
+- `D_FindWADByName` (function) `progs/doomgeneric/d_iwad.h:42` `char *D_FindWADByName(char *filename);`
+- `D_TryFindWADByName` (function) `progs/doomgeneric/d_iwad.h:43` `char *D_TryFindWADByName(char *filename);`
+- `D_FindIWAD` (function) `progs/doomgeneric/d_iwad.h:44` `char *D_FindIWAD(int mask, GameMission_t *mission);`
+- `D_FindAllIWADs` (function) `progs/doomgeneric/d_iwad.h:45` `const iwad_t **D_FindAllIWADs(int mask);`
+- `D_SaveGameIWADName` (function) `progs/doomgeneric/d_iwad.h:46` `char *D_SaveGameIWADName(GameMission_t gamemission);`
+- `D_SuggestIWADName` (function) `progs/doomgeneric/d_iwad.h:47` `char *D_SuggestIWADName(GameMission_t mission, GameMode_t mode);`
+- `D_SuggestGameName` (function) `progs/doomgeneric/d_iwad.h:48` `char *D_SuggestGameName(GameMission_t mission, GameMode_t mode);`
+- `D_CheckCorrectIWAD` (function) `progs/doomgeneric/d_iwad.h:49` `void D_CheckCorrectIWAD(GameMission_t mission);`
+
+## progs/doomgeneric/d_loop.c
+Depends on: `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_loop.h`, `progs/doomgeneric/d_ticcmd.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_fixed.h`, `progs/doomgeneric/net_client.h`, `progs/doomgeneric/net_gui.h`, `progs/doomgeneric/net_io.h`, `progs/doomgeneric/net_loop.h`, `progs/doomgeneric/net_query.h`, `progs/doomgeneric/net_sdl.h`, `progs/doomgeneric/net_server.h`
+- `GetAdjustedTime` (function) `progs/doomgeneric/d_loop.c:119` `static int GetAdjustedTime(void)`
+- `BuildNewTic` (function) `progs/doomgeneric/d_loop.c:136` `static boolean BuildNewTic(void)`
+- `NetUpdate` (function) `progs/doomgeneric/d_loop.c:203` `void NetUpdate (void)`
+- `D_Disconnected` (function) `progs/doomgeneric/d_loop.c:252` `static void D_Disconnected(void)`
+- `D_ReceiveTic` (function) `progs/doomgeneric/d_loop.c:271` `void D_ReceiveTic(ticcmd_t *ticcmds, boolean *players_mask)`
+- `D_StartGameLoop` (function) `progs/doomgeneric/d_loop.c:305` `void D_StartGameLoop(void)`
+- `BlockUntilStart` (function) `progs/doomgeneric/d_loop.c:315` `static void BlockUntilStart(net_gamesettings_t *settings,
+                            netgame_sta...`
+- `D_StartNetGame` (function) `progs/doomgeneric/d_loop.c:340` `void D_StartNetGame(net_gamesettings_t *settings,
+                    netgame_startup_callback_t ...`
+- `D_InitNetGame` (function) `progs/doomgeneric/d_loop.c:452` `boolean D_InitNetGame(net_connect_data_t *connect_data)`
+- `D_QuitNetGame` (function) `progs/doomgeneric/d_loop.c:560` `void D_QuitNetGame (void)` -- D_QuitNetGame Called before quitting to leave a net game without hanging the other players
+- `GetLowTic` (function) `progs/doomgeneric/d_loop.c:568` `static int GetLowTic(void)`
+- `OldNetSync` (function) `progs/doomgeneric/d_loop.c:591` `static void OldNetSync(void)`
+- `PlayersInGame` (function) `progs/doomgeneric/d_loop.c:642` `static boolean PlayersInGame(void)`
+- `TicdupSquash` (function) `progs/doomgeneric/d_loop.c:672` `static void TicdupSquash(ticcmd_set_t *set)`
+- `SinglePlayerClear` (function) `progs/doomgeneric/d_loop.c:689` `static void SinglePlayerClear(ticcmd_set_t *set)`
+- `TryRunTics` (function) `progs/doomgeneric/d_loop.c:706` `void TryRunTics (void)`
+- `D_RegisterLoopCallbacks` (function) `progs/doomgeneric/d_loop.c:822` `void D_RegisterLoopCallbacks(loop_interface_t *i)`
+
+## progs/doomgeneric/d_loop.h
 Depends on: `progs/doomgeneric/net_defs.h`
-Imported by: `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/d_main.c`
-- `NET_StartLANQuery` (function) `progs/doomgeneric/net_query.h:28` `extern int NET_StartLANQuery(void);`
-- `NET_StartMasterQuery` (function) `progs/doomgeneric/net_query.h:29` `extern int NET_StartMasterQuery(void);`
-- `NET_LANQuery` (function) `progs/doomgeneric/net_query.h:31` `extern void NET_LANQuery(void);`
-- `NET_MasterQuery` (function) `progs/doomgeneric/net_query.h:32` `extern void NET_MasterQuery(void);`
-- `NET_QueryAddress` (function) `progs/doomgeneric/net_query.h:33` `extern void NET_QueryAddress(char *addr);`
-- `NET_FindLANServer` (function) `progs/doomgeneric/net_query.h:34` `extern net_addr_t *NET_FindLANServer(void);`
-- `NET_Query_Poll` (function) `progs/doomgeneric/net_query.h:36` `extern int NET_Query_Poll(net_query_callback_t callback, void *user_data);`
-- `NET_Query_ResolveMaster` (function) `progs/doomgeneric/net_query.h:38` `extern net_addr_t *NET_Query_ResolveMaster(net_context_t *context);`
-- `NET_Query_AddToMaster` (function) `progs/doomgeneric/net_query.h:39` `extern void NET_Query_AddToMaster(net_addr_t *master_addr);`
-- `NET_Query_CheckAddedToMaster` (function) `progs/doomgeneric/net_query.h:40` `extern boolean NET_Query_CheckAddedToMaster(boolean *result);`
-- `NET_Query_MasterResponse` (function) `progs/doomgeneric/net_query.h:41` `extern void NET_Query_MasterResponse(net_packet_t *packet);`
+Imported by: `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/r_main.c`
+- `D_RegisterLoopCallbacks` (function) `progs/doomgeneric/d_loop.h:52` `void D_RegisterLoopCallbacks(loop_interface_t *i);` -- Register callback functions for the main loop code to use.
+- `NetUpdate` (function) `progs/doomgeneric/d_loop.h:55` `void NetUpdate (void);` -- Create any new ticcmds and broadcast to other players.
+- `D_QuitNetGame` (function) `progs/doomgeneric/d_loop.h:59` `void D_QuitNetGame (void);` -- Broadcasts special packets to other players to notify of game exit
+- `TryRunTics` (function) `progs/doomgeneric/d_loop.h:62` `void TryRunTics (void);` -- ? how many ticks to run?
+- `D_StartGameLoop` (function) `progs/doomgeneric/d_loop.h:65` `void D_StartGameLoop(void);` -- Called at start of game loop to initialize timers
+- `D_StartNetGame` (function) `progs/doomgeneric/d_loop.h:74` `void D_StartNetGame(net_gamesettings_t *settings, netgame_startup_callback_t callback);`
 
-## progs/doomgeneric/net_server.h
-Imported by: `progs/doomgeneric/d_loop.c`
-- `NET_SV_Init` (function) `progs/doomgeneric/net_server.h:22` `void NET_SV_Init(void);`
-- `NET_SV_Run` (function) `progs/doomgeneric/net_server.h:26` `void NET_SV_Run(void);`
-- `NET_SV_Shutdown` (function) `progs/doomgeneric/net_server.h:31` `void NET_SV_Shutdown(void);`
-- `NET_SV_AddModule` (function) `progs/doomgeneric/net_server.h:35` `void NET_SV_AddModule(net_module_t *module);`
-- `NET_SV_RegisterWithMaster` (function) `progs/doomgeneric/net_server.h:39` `void NET_SV_RegisterWithMaster(void);`
+## progs/doomgeneric/d_main.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/f_finale.h`, `progs/doomgeneric/f_wipe.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_endoom.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/net_client.h`, `progs/doomgeneric/net_dedicated.h`, `progs/doomgeneric/net_query.h`, `progs/doomgeneric/p_saveg.h`, `progs/doomgeneric/p_setup.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/statdump.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_main.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/wi_stuff.h`, `progs/doomgeneric/z_zone.h`
+- `D_ConnectNetGame` (function) `progs/doomgeneric/d_main.c:131` `void D_ConnectNetGame(void);`
+- `D_CheckNetGame` (function) `progs/doomgeneric/d_main.c:132` `void D_CheckNetGame(void);`
+- `D_ProcessEvents` (function) `progs/doomgeneric/d_main.c:139` `void D_ProcessEvents (void)` -- D_ProcessEvents Send all the events of the given timestamp down the responder chain
+- `R_ExecuteSetViewSize` (function) `progs/doomgeneric/d_main.c:167` `void R_ExecuteSetViewSize (void);`
+- `D_Display` (function) `progs/doomgeneric/d_main.c:169` `void D_Display (void)`
+- `D_BindVariables` (function) `progs/doomgeneric/d_main.c:335` `void D_BindVariables(void)`
+- `D_GrabMouseCallback` (function) `progs/doomgeneric/d_main.c:388` `boolean D_GrabMouseCallback(void)`
+- `D_DoomLoop` (function) `progs/doomgeneric/d_main.c:408` `void D_DoomLoop (void)` -- D_DoomLoop
+- `D_PageTicker` (function) `progs/doomgeneric/d_main.c:490` `void D_PageTicker (void)` -- D_PageTicker Handles timing for warped projection
+- `D_PageDrawer` (function) `progs/doomgeneric/d_main.c:501` `void D_PageDrawer (void)` -- D_PageDrawer
+- `D_AdvanceDemo` (function) `progs/doomgeneric/d_main.c:511` `void D_AdvanceDemo (void)` -- D_AdvanceDemo Called after each demo or intro demosequence finishes
+- `D_DoAdvanceDemo` (function) `progs/doomgeneric/d_main.c:521` `void D_DoAdvanceDemo (void)` -- This cycles through the demo sequences.
+- `D_StartTitle` (function) `progs/doomgeneric/d_main.c:609` `void D_StartTitle (void)` -- D_StartTitle
+- `GetGameName` (function) `progs/doomgeneric/d_main.c:658` `static char *GetGameName(char *gamename)`
+- `SetMissionForPackName` (function) `progs/doomgeneric/d_main.c:701` `static void SetMissionForPackName(char *pack_name)`
+- `D_IdentifyVersion` (function) `progs/doomgeneric/d_main.c:737` `void D_IdentifyVersion(void)`
+- `D_SetGameDescription` (function) `progs/doomgeneric/d_main.c:820` `void D_SetGameDescription(void)`
+- `D_AddFile` (function) `progs/doomgeneric/d_main.c:883` `static boolean D_AddFile(char *filename)`
+- `PrintDehackedBanners` (function) `progs/doomgeneric/d_main.c:918` `void PrintDehackedBanners(void)`
+- `InitGameVersion` (function) `progs/doomgeneric/d_main.c:963` `static void InitGameVersion(void)`
+- `PrintGameVersion` (function) `progs/doomgeneric/d_main.c:1065` `void PrintGameVersion(void)`
+- `D_Endoom` (function) `progs/doomgeneric/d_main.c:1082` `static void D_Endoom(void)`
+- `LoadIwadDeh` (function) `progs/doomgeneric/d_main.c:1105` `static void LoadIwadDeh(void)` -- if ORIGCODE Load dehacked patches needed for certain IWADs.
+- `D_DoomMain` (function) `progs/doomgeneric/d_main.c:1178` `void D_DoomMain (void)` -- D_DoomMain
 
-## progs/doomgeneric/p_ceilng.c
-Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/z_zone.h`
-- `T_MoveCeiling` (function) `progs/doomgeneric/p_ceilng.c:45` `void T_MoveCeiling (ceiling_t* ceiling)`
-- `EV_DoCeiling` (function) `progs/doomgeneric/p_ceilng.c:161` `int
-EV_DoCeiling
-( line_t*	line,
-  ceiling_e	type )`
-- `P_AddActiveCeiling` (function) `progs/doomgeneric/p_ceilng.c:240` `void P_AddActiveCeiling(ceiling_t* c)` -- Add an active ceiling
-- `P_RemoveActiveCeiling` (function) `progs/doomgeneric/p_ceilng.c:259` `void P_RemoveActiveCeiling(ceiling_t* c)` -- Remove a ceiling's thinker
-- `P_ActivateInStasisCeiling` (function) `progs/doomgeneric/p_ceilng.c:280` `void P_ActivateInStasisCeiling(line_t* line)` -- Restart a ceiling that's in-stasis
-- `EV_CeilingCrushStop` (function) `progs/doomgeneric/p_ceilng.c:303` `int	EV_CeilingCrushStop(line_t	*line)` -- EV_CeilingCrushStop Stop a ceiling from crushing!
+## progs/doomgeneric/d_main.h
+Depends on: `progs/doomgeneric/doomdef.h`
+Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/f_finale.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/i_video.c`, `progs/doomgeneric/m_menu.c`
+- `D_ProcessEvents` (function) `progs/doomgeneric/d_main.h:30` `void D_ProcessEvents (void);`
+- `D_PageTicker` (function) `progs/doomgeneric/d_main.h:36` `void D_PageTicker (void);` -- BASE LEVEL
+- `D_PageDrawer` (function) `progs/doomgeneric/d_main.h:37` `void D_PageDrawer (void);`
+- `D_AdvanceDemo` (function) `progs/doomgeneric/d_main.h:38` `void D_AdvanceDemo (void);`
+- `D_DoAdvanceDemo` (function) `progs/doomgeneric/d_main.h:39` `void D_DoAdvanceDemo (void);`
+- `D_StartTitle` (function) `progs/doomgeneric/d_main.h:40` `void D_StartTitle (void);`
 
-## progs/doomgeneric/p_doors.c
-Depends on: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/z_zone.h`
-- `T_VerticalDoor` (function) `progs/doomgeneric/p_doors.c:57` `void T_VerticalDoor (vldoor_t* door)` -- T_VerticalDoor
-- `EV_DoLockedDoor` (function) `progs/doomgeneric/p_doors.c:195` `int
-EV_DoLockedDoor
-( line_t*	line,
-  vldoor_e	type,
-  mobj_t*	thing )`
-- `EV_DoDoor` (function) `progs/doomgeneric/p_doors.c:252` `int
-EV_DoDoor
-( line_t*	line,
-  vldoor_e	type )`
-- `EV_VerticalDoor` (function) `progs/doomgeneric/p_doors.c:337` `void
-EV_VerticalDoor
-( line_t*	line,
-  mobj_t*	thing )`
-- `P_SpawnDoorCloseIn30` (function) `progs/doomgeneric/p_doors.c:519` `void P_SpawnDoorCloseIn30 (sector_t* sec)` -- Spawn a door that closes after 30 seconds
-- `P_SpawnDoorRaiseIn5Mins` (function) `progs/doomgeneric/p_doors.c:542` `void
-P_SpawnDoorRaiseIn5Mins
-( sector_t*	sec,
-  int		secnum )`
-- `P_InitSlidingDoorFrames` (function) `progs/doomgeneric/p_doors.c:580` `void P_InitSlidingDoorFrames(void)`
-- `P_FindSlidingDoorType` (function) `progs/doomgeneric/p_doors.c:624` `int P_FindSlidingDoorType(line_t*	line)` -- Return index into "slideFrames" array for which door type to use
-- `T_SlidingDoor` (function) `progs/doomgeneric/p_doors.c:639` `void T_SlidingDoor (slidedoor_t*	door)`
-- `EV_SlidingDoor` (function) `progs/doomgeneric/p_doors.c:727` `void
-EV_SlidingDoor
-( line_t*	line,
-  mobj_t*	thing )`
+## progs/doomgeneric/d_mode.c
+Depends on: `progs/doomgeneric/d_mode.h`, `progs/doomgeneric/doomtype.h`
+- `D_ValidGameMode` (function) `progs/doomgeneric/d_mode.c:50` `boolean D_ValidGameMode(GameMission_t mission, GameMode_t mode)`
+- `D_ValidEpisodeMap` (function) `progs/doomgeneric/d_mode.c:65` `boolean D_ValidEpisodeMap(GameMission_t mission, GameMode_t mode,
+                          int e...`
+- `D_GetNumEpisodes` (function) `progs/doomgeneric/d_mode.c:103` `int D_GetNumEpisodes(GameMission_t mission, GameMode_t mode)`
+- `D_ValidGameVersion` (function) `progs/doomgeneric/d_mode.c:135` `boolean D_ValidGameVersion(GameMission_t mission, GameVersion_t version)`
+- `D_IsEpisodeMap` (function) `progs/doomgeneric/d_mode.c:161` `boolean D_IsEpisodeMap(GameMission_t mission)`
+- `D_GameMissionString` (function) `progs/doomgeneric/d_mode.c:182` `char *D_GameMissionString(GameMission_t mission)`
 
-## progs/doomgeneric/p_enemy.c
-Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`
-- `P_RecursiveSound` (function) `progs/doomgeneric/p_enemy.c:99` `void
-P_RecursiveSound
-( sector_t*	sec,
-  int		soundblocks )`
-- `P_NoiseAlert` (function) `progs/doomgeneric/p_enemy.c:152` `void
-P_NoiseAlert
-( mobj_t*	target,
-  mobj_t*	emmiter )`
-- `P_CheckMeleeRange` (function) `progs/doomgeneric/p_enemy.c:167` `boolean P_CheckMeleeRange (mobj_t*	actor)` -- P_CheckMeleeRange
-- `P_CheckMissileRange` (function) `progs/doomgeneric/p_enemy.c:190` `boolean P_CheckMissileRange (mobj_t* actor)` -- P_CheckMissileRange
-- `P_Move` (function) `progs/doomgeneric/p_enemy.c:260` `boolean P_Move (mobj_t*	actor)`
-- `P_TryWalk` (function) `progs/doomgeneric/p_enemy.c:337` `boolean P_TryWalk (mobj_t* actor)` -- TryWalk Attempts to move actor on in its current (ob->moveangle) direction.
-- `P_NewChaseDir` (function) `progs/doomgeneric/p_enemy.c:351` `void P_NewChaseDir (mobj_t*	actor)`
-- `P_LookForPlayers` (function) `progs/doomgeneric/p_enemy.c:487` `boolean
-P_LookForPlayers
-( mobj_t*	actor,
-  boolean	allaround )`
-- `A_KeenDie` (function) `progs/doomgeneric/p_enemy.c:551` `void A_KeenDie (mobj_t* mo)` -- A_KeenDie DOOM II special, map 32.
-- `A_Look` (function) `progs/doomgeneric/p_enemy.c:589` `void A_Look (mobj_t* actor)` -- A_Look Stay in state until a player is sighted.
-- `A_Chase` (function) `progs/doomgeneric/p_enemy.c:657` `void A_Chase (mobj_t*	actor)` -- A_Chase Actor has a melee attack, so it tries to close as fast as possible
-- `A_FaceTarget` (function) `progs/doomgeneric/p_enemy.c:767` `void A_FaceTarget (mobj_t* actor)` -- A_FaceTarget
-- `A_PosAttack` (function) `progs/doomgeneric/p_enemy.c:787` `void A_PosAttack (mobj_t* actor)` -- A_PosAttack
-- `A_SPosAttack` (function) `progs/doomgeneric/p_enemy.c:806` `void A_SPosAttack (mobj_t* actor)`
-- `A_CPosAttack` (function) `progs/doomgeneric/p_enemy.c:830` `void A_CPosAttack (mobj_t* actor)`
-- `A_CPosRefire` (function) `progs/doomgeneric/p_enemy.c:850` `void A_CPosRefire (mobj_t* actor)`
-- `A_SpidRefire` (function) `progs/doomgeneric/p_enemy.c:867` `void A_SpidRefire (mobj_t* actor)`
-- `A_BspiAttack` (function) `progs/doomgeneric/p_enemy.c:883` `void A_BspiAttack (mobj_t *actor)`
-- `A_TroopAttack` (function) `progs/doomgeneric/p_enemy.c:898` `void A_TroopAttack (mobj_t* actor)` -- A_TroopAttack
-- `A_SargAttack` (function) `progs/doomgeneric/p_enemy.c:920` `void A_SargAttack (mobj_t* actor)`
-- `A_HeadAttack` (function) `progs/doomgeneric/p_enemy.c:935` `void A_HeadAttack (mobj_t* actor)`
-- `A_CyberAttack` (function) `progs/doomgeneric/p_enemy.c:954` `void A_CyberAttack (mobj_t* actor)`
-- `A_BruisAttack` (function) `progs/doomgeneric/p_enemy.c:964` `void A_BruisAttack (mobj_t* actor)`
-- `A_SkelMissile` (function) `progs/doomgeneric/p_enemy.c:987` `void A_SkelMissile (mobj_t* actor)` -- A_SkelMissile
-- `A_Tracer` (function) `progs/doomgeneric/p_enemy.c:1006` `void A_Tracer (mobj_t* actor)`
-- `A_SkelWhoosh` (function) `progs/doomgeneric/p_enemy.c:1078` `void A_SkelWhoosh (mobj_t*	actor)`
-- `A_SkelFist` (function) `progs/doomgeneric/p_enemy.c:1086` `void A_SkelFist (mobj_t*	actor)`
-- `PIT_VileCheck` (function) `progs/doomgeneric/p_enemy.c:1114` `boolean PIT_VileCheck (mobj_t*	thing)`
-- `A_VileChase` (function) `progs/doomgeneric/p_enemy.c:1152` `void A_VileChase (mobj_t* actor)` -- A_VileChase Check for ressurecting a body
-- `A_VileStart` (function) `progs/doomgeneric/p_enemy.c:1218` `void A_VileStart (mobj_t* actor)` -- A_VileStart
-- `A_StartFire` (function) `progs/doomgeneric/p_enemy.c:1230` `void A_StartFire (mobj_t* actor)`
-- `A_FireCrackle` (function) `progs/doomgeneric/p_enemy.c:1236` `void A_FireCrackle (mobj_t* actor)`
-- `A_Fire` (function) `progs/doomgeneric/p_enemy.c:1242` `void A_Fire (mobj_t* actor)`
-- `A_VileTarget` (function) `progs/doomgeneric/p_enemy.c:1273` `void A_VileTarget (mobj_t*	actor)` -- A_VileTarget Spawn the hellfire
-- `A_VileAttack` (function) `progs/doomgeneric/p_enemy.c:1298` `void A_VileAttack (mobj_t* actor)` -- A_VileAttack
-- `A_FatRaise` (function) `progs/doomgeneric/p_enemy.c:1339` `void A_FatRaise (mobj_t *actor)`
-- `A_FatAttack1` (function) `progs/doomgeneric/p_enemy.c:1346` `void A_FatAttack1 (mobj_t* actor)`
-- `A_FatAttack2` (function) `progs/doomgeneric/p_enemy.c:1366` `void A_FatAttack2 (mobj_t* actor)`
-- `A_FatAttack3` (function) `progs/doomgeneric/p_enemy.c:1385` `void A_FatAttack3 (mobj_t*	actor)`
-- `A_SkullAttack` (function) `progs/doomgeneric/p_enemy.c:1415` `void A_SkullAttack (mobj_t* actor)`
-- `A_PainShootSkull` (function) `progs/doomgeneric/p_enemy.c:1446` `void
-A_PainShootSkull
-( mobj_t*	actor,
-  angle_t	angle )`
-- `A_PainAttack` (function) `progs/doomgeneric/p_enemy.c:1508` `void A_PainAttack (mobj_t* actor)` -- A_PainAttack Spawn a lost soul and launch it at the target
-- `A_PainDie` (function) `progs/doomgeneric/p_enemy.c:1518` `void A_PainDie (mobj_t* actor)`
-- `A_Scream` (function) `progs/doomgeneric/p_enemy.c:1531` `void A_Scream (mobj_t* actor)`
-- `A_XScream` (function) `progs/doomgeneric/p_enemy.c:1568` `void A_XScream (mobj_t* actor)`
-- `A_Pain` (function) `progs/doomgeneric/p_enemy.c:1573` `void A_Pain (mobj_t* actor)`
-- `A_Fall` (function) `progs/doomgeneric/p_enemy.c:1581` `void A_Fall (mobj_t *actor)`
-- `A_Explode` (function) `progs/doomgeneric/p_enemy.c:1594` `void A_Explode (mobj_t* thingy)` -- A_Explode
-- `CheckBossEnd` (function) `progs/doomgeneric/p_enemy.c:1605` `static boolean CheckBossEnd(mobjtype_t motype)`
-- `A_BossDeath` (function) `progs/doomgeneric/p_enemy.c:1656` `void A_BossDeath (mobj_t* mo)` -- A_BossDeath Possibly trigger special effects if on first boss level
-- `A_Hoof` (function) `progs/doomgeneric/p_enemy.c:1757` `void A_Hoof (mobj_t* mo)`
-- `A_Metal` (function) `progs/doomgeneric/p_enemy.c:1763` `void A_Metal (mobj_t* mo)`
-- `A_BabyMetal` (function) `progs/doomgeneric/p_enemy.c:1769` `void A_BabyMetal (mobj_t* mo)`
-- `A_OpenShotgun2` (function) `progs/doomgeneric/p_enemy.c:1776` `void
-A_OpenShotgun2
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_LoadShotgun2` (function) `progs/doomgeneric/p_enemy.c:1784` `void
-A_LoadShotgun2
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_ReFire` (function) `progs/doomgeneric/p_enemy.c:1792` `void A_ReFire ( player_t* player, pspdef_t* psp );`
-- `A_CloseShotgun2` (function) `progs/doomgeneric/p_enemy.c:1797` `void
-A_CloseShotgun2
-( player_t*	player,
-  pspdef_t*	psp )`
-- `A_BrainAwake` (function) `progs/doomgeneric/p_enemy.c:1811` `void A_BrainAwake (mobj_t* mo)`
-- `A_BrainPain` (function) `progs/doomgeneric/p_enemy.c:1841` `void A_BrainPain (mobj_t*	mo)`
-- `A_BrainScream` (function) `progs/doomgeneric/p_enemy.c:1847` `void A_BrainScream (mobj_t*	mo)`
-- `A_BrainExplode` (function) `progs/doomgeneric/p_enemy.c:1873` `void A_BrainExplode (mobj_t* mo)`
-- `A_BrainDie` (function) `progs/doomgeneric/p_enemy.c:1894` `void A_BrainDie (mobj_t*	mo)`
-- `A_BrainSpit` (function) `progs/doomgeneric/p_enemy.c:1899` `void A_BrainSpit (mobj_t*	mo)`
-- `A_SpawnSound` (function) `progs/doomgeneric/p_enemy.c:1928` `void A_SpawnSound (mobj_t* mo)` -- travelling cube sound
-- `A_SpawnFly` (function) `progs/doomgeneric/p_enemy.c:1934` `void A_SpawnFly (mobj_t* mo)`
-- `A_PlayerScream` (function) `progs/doomgeneric/p_enemy.c:1992` `void A_PlayerScream (mobj_t* mo)`
+## progs/doomgeneric/d_mode.h
+Depends on: `progs/doomgeneric/doomtype.h`
+Imported by: `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_mode.c`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/statdump.c`, `progs/doomgeneric/w_wad.h`
+- `D_GetNumEpisodes` (function) `progs/doomgeneric/d_mode.h:93` `int D_GetNumEpisodes(GameMission_t mission, GameMode_t mode);`
+- `D_GameMissionString` (function) `progs/doomgeneric/d_mode.h:95` `char *D_GameMissionString(GameMission_t mission);`
 
-## progs/doomgeneric/p_floor.c
-Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/z_zone.h`
-- `T_MovePlane` (function) `progs/doomgeneric/p_floor.c:42` `result_e
-T_MovePlane
-( sector_t*	sector,
-  fixed_t	speed,
-  fixed_t	dest,
-  boolean	crush,
-  int	...`
-- `T_MoveFloor` (function) `progs/doomgeneric/p_floor.c:202` `void T_MoveFloor(floormove_t* floor)` -- MOVE A FLOOR TO IT'S DESTINATION (UP OR DOWN)
-- `EV_DoFloor` (function) `progs/doomgeneric/p_floor.c:251` `int
-EV_DoFloor
-( line_t*	line,
-  floor_e	floortype )`
-- `EV_BuildStairs` (function) `progs/doomgeneric/p_floor.c:444` `int
-EV_BuildStairs
-( line_t*	line,
-  stair_e	type )`
+## progs/doomgeneric/d_net.c
+Depends on: `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/d_loop.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_checksum.h`, `progs/doomgeneric/w_wad.h`
+- `PlayerQuitGame` (function) `progs/doomgeneric/d_net.c:45` `static void PlayerQuitGame(player_t *player)`
+- `RunTic` (function) `progs/doomgeneric/d_net.c:71` `static void RunTic(ticcmd_t *cmds, boolean *ingame)`
+- `LoadGameSettings` (function) `progs/doomgeneric/d_net.c:108` `static void LoadGameSettings(net_gamesettings_t *settings)`
+- `SaveGameSettings` (function) `progs/doomgeneric/d_net.c:139` `static void SaveGameSettings(net_gamesettings_t *settings)`
+- `InitConnectData` (function) `progs/doomgeneric/d_net.c:159` `static void InitConnectData(net_connect_data_t *connect_data)`
+- `D_ConnectNetGame` (function) `progs/doomgeneric/d_net.c:215` `void D_ConnectNetGame(void)`
+- `D_CheckNetGame` (function) `progs/doomgeneric/d_net.c:240` `void D_CheckNetGame (void)` -- D_CheckNetGame Works out player numbers among the net participants
 
-## progs/doomgeneric/p_inter.c
-Depends on: `progs/doomgeneric/am_map.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/deh_misc.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_inter.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`
-- `P_GiveAmmo` (function) `progs/doomgeneric/p_inter.c:66` `boolean
-P_GiveAmmo
-( player_t*	player,
-  ammotype_t	ammo,
-  int		num )`
-- `P_GiveWeapon` (function) `progs/doomgeneric/p_inter.c:160` `boolean
-P_GiveWeapon
-( player_t*	player,
-  weapontype_t	weapon,
-  boolean	dropped )`
-- `P_GiveBody` (function) `progs/doomgeneric/p_inter.c:223` `boolean
-P_GiveBody
-( player_t*	player,
-  int		num )`
-- `P_GiveArmor` (function) `progs/doomgeneric/p_inter.c:246` `boolean
-P_GiveArmor
-( player_t*	player,
-  int		armortype )`
-- `P_GiveCard` (function) `progs/doomgeneric/p_inter.c:268` `void
-P_GiveCard
-( player_t*	player,
-  card_t	card )`
-- `P_GivePower` (function) `progs/doomgeneric/p_inter.c:284` `boolean
-P_GivePower
-( player_t*	player,
-  int /*powertype_t*/	power )`
-- `P_TouchSpecialThing` (function) `progs/doomgeneric/p_inter.c:333` `void
-P_TouchSpecialThing
-( mobj_t*	special,
-  mobj_t*	toucher )`
-- `P_KillMobj` (function) `progs/doomgeneric/p_inter.c:666` `void
-P_KillMobj
-( mobj_t*	source,
-  mobj_t*	target )`
-- `P_DamageMobj` (function) `progs/doomgeneric/p_inter.c:779` `void
-P_DamageMobj
-( mobj_t*	target,
-  mobj_t*	inflictor,
-  mobj_t*	source,
-  int 		damage )`
+## progs/doomgeneric/deh_main.h
+Depends on: `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/sha1.h`
+Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/f_finale.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/hu_stuff.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/p_doors.c`, `progs/doomgeneric/p_inter.c`, `progs/doomgeneric/p_saveg.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/p_switch.c`, `progs/doomgeneric/r_data.c`, `progs/doomgeneric/r_draw.c`, `progs/doomgeneric/r_things.c`, `progs/doomgeneric/st_lib.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/wi_stuff.c`
+- `DEH_ParseCommandLine` (function) `progs/doomgeneric/deh_main.h:33` `void DEH_ParseCommandLine(void);`
+- `DEH_LoadFile` (function) `progs/doomgeneric/deh_main.h:34` `int DEH_LoadFile(char *filename);`
+- `DEH_LoadLump` (function) `progs/doomgeneric/deh_main.h:35` `int DEH_LoadLump(int lumpnum, boolean allow_long, boolean allow_error);`
+- `DEH_LoadLumpByName` (function) `progs/doomgeneric/deh_main.h:36` `int DEH_LoadLumpByName(char *name, boolean allow_long, boolean allow_error);`
+- `DEH_Checksum` (function) `progs/doomgeneric/deh_main.h:40` `void DEH_Checksum(sha1_digest_t digest);`
 
-## progs/doomgeneric/p_lights.c
-Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/z_zone.h`
-- `T_FireFlicker` (function) `progs/doomgeneric/p_lights.c:39` `void T_FireFlicker (fireflicker_t* flick)` -- T_FireFlicker
-- `P_SpawnFireFlicker` (function) `progs/doomgeneric/p_lights.c:61` `void P_SpawnFireFlicker (sector_t*	sector)` -- P_SpawnFireFlicker
-- `T_LightFlash` (function) `progs/doomgeneric/p_lights.c:91` `void T_LightFlash (lightflash_t* flash)` -- T_LightFlash Do flashing lights.
-- `P_SpawnLightFlash` (function) `progs/doomgeneric/p_lights.c:117` `void P_SpawnLightFlash (sector_t*	sector)` -- P_SpawnLightFlash After the map has been loaded, scan each sector for specials that spawn thinkers
-- `T_StrobeFlash` (function) `progs/doomgeneric/p_lights.c:148` `void T_StrobeFlash (strobe_t*		flash)` -- T_StrobeFlash
-- `P_SpawnStrobeFlash` (function) `progs/doomgeneric/p_lights.c:174` `void
-P_SpawnStrobeFlash
-( sector_t*	sector,
-  int		fastOrSlow,
-  int		inSync )`
-- `EV_StartLightStrobing` (function) `progs/doomgeneric/p_lights.c:208` `void EV_StartLightStrobing(line_t*	line)` -- Start strobing lights (usually from a trigger)
-- `EV_TurnTagLightsOff` (function) `progs/doomgeneric/p_lights.c:229` `void EV_TurnTagLightsOff(line_t* line)` -- TURN LINE'S TAG LIGHTS OFF
-- `EV_LightTurnOn` (function) `progs/doomgeneric/p_lights.c:264` `void
-EV_LightTurnOn
-( line_t*	line,
-  int		bright )`
-- `T_Glow` (function) `progs/doomgeneric/p_lights.c:307` `void T_Glow(glow_t*	g)`
-- `P_SpawnGlowingLight` (function) `progs/doomgeneric/p_lights.c:334` `void P_SpawnGlowingLight(sector_t*	sector)`
+## progs/doomgeneric/deh_str.h
+Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomfeatures.h`
+Imported by: `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/m_misc.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/v_video.c`
+- `DEH_String` (function) `progs/doomgeneric/deh_str.h:29` `char *DEH_String(char *s);`
+- `DEH_printf` (function) `progs/doomgeneric/deh_str.h:30` `void DEH_printf(char *fmt, ...);`
+- `DEH_fprintf` (function) `progs/doomgeneric/deh_str.h:31` `void DEH_fprintf(FILE *fstream, char *fmt, ...);`
+- `DEH_snprintf` (function) `progs/doomgeneric/deh_str.h:32` `void DEH_snprintf(char *buffer, size_t len, char *fmt, ...);`
+- `DEH_AddStringReplacement` (function) `progs/doomgeneric/deh_str.h:33` `void DEH_AddStringReplacement(char *from_text, char *to_text);`
 
-## progs/doomgeneric/p_local.h
-Depends on: `progs/doomgeneric/p_spec.h`, `progs/doomgeneric/r_local.h`
-Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/p_ceilng.c`, `progs/doomgeneric/p_doors.c`, `progs/doomgeneric/p_enemy.c`, `progs/doomgeneric/p_floor.c`, `progs/doomgeneric/p_inter.c`, `progs/doomgeneric/p_lights.c`, `progs/doomgeneric/p_map.c`, `progs/doomgeneric/p_maputl.c`, `progs/doomgeneric/p_mobj.c`, `progs/doomgeneric/p_plats.c`, `progs/doomgeneric/p_pspr.c`, `progs/doomgeneric/p_saveg.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/p_sight.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/p_switch.c`, `progs/doomgeneric/p_telept.c`, `progs/doomgeneric/p_tick.c`, `progs/doomgeneric/p_user.c`, `progs/doomgeneric/r_data.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/st_stuff.c`
-- `P_InitThinkers` (function) `progs/doomgeneric/p_local.h:70` `void P_InitThinkers (void);`
-- `P_AddThinker` (function) `progs/doomgeneric/p_local.h:71` `void P_AddThinker (thinker_t* thinker);`
-- `P_RemoveThinker` (function) `progs/doomgeneric/p_local.h:72` `void P_RemoveThinker (thinker_t* thinker);`
-- `P_SetupPsprites` (function) `progs/doomgeneric/p_local.h:78` `void P_SetupPsprites (player_t* curplayer);` -- P_PSPR
-- `P_MovePsprites` (function) `progs/doomgeneric/p_local.h:79` `void P_MovePsprites (player_t* curplayer);`
-- `P_DropWeapon` (function) `progs/doomgeneric/p_local.h:80` `void P_DropWeapon (player_t* player);`
-- `P_PlayerThink` (function) `progs/doomgeneric/p_local.h:86` `void P_PlayerThink (player_t* player);` -- P_USER
-- `P_RespawnSpecials` (function) `progs/doomgeneric/p_local.h:104` `void P_RespawnSpecials (void);`
-- `P_SpawnMobj` (function) `progs/doomgeneric/p_local.h:107` `mobj_t* P_SpawnMobj ( fixed_t x, fixed_t y, fixed_t z, mobjtype_t type );`
-- `P_RemoveMobj` (function) `progs/doomgeneric/p_local.h:113` `void P_RemoveMobj (mobj_t* th);`
-- `P_SubstNullMobj` (function) `progs/doomgeneric/p_local.h:114` `mobj_t* P_SubstNullMobj (mobj_t* th);`
-- `P_MobjThinker` (function) `progs/doomgeneric/p_local.h:116` `void P_MobjThinker (mobj_t* mobj);`
-- `P_SpawnPuff` (function) `progs/doomgeneric/p_local.h:118` `void P_SpawnPuff (fixed_t x, fixed_t y, fixed_t z);`
-- `P_SpawnBlood` (function) `progs/doomgeneric/p_local.h:119` `void P_SpawnBlood (fixed_t x, fixed_t y, fixed_t z, int damage);`
-- `P_SpawnMissile` (function) `progs/doomgeneric/p_local.h:120` `mobj_t* P_SpawnMissile (mobj_t* source, mobj_t* dest, mobjtype_t type);`
-- `P_SpawnPlayerMissile` (function) `progs/doomgeneric/p_local.h:121` `void P_SpawnPlayerMissile (mobj_t* source, mobjtype_t type);`
-- `P_NoiseAlert` (function) `progs/doomgeneric/p_local.h:127` `void P_NoiseAlert (mobj_t* target, mobj_t* emmiter);` -- P_ENEMY
-- `P_AproxDistance` (function) `progs/doomgeneric/p_local.h:162` `fixed_t P_AproxDistance (fixed_t dx, fixed_t dy);`
-- `P_PointOnLineSide` (function) `progs/doomgeneric/p_local.h:163` `int P_PointOnLineSide (fixed_t x, fixed_t y, line_t* line);`
-- `P_PointOnDivlineSide` (function) `progs/doomgeneric/p_local.h:164` `int P_PointOnDivlineSide (fixed_t x, fixed_t y, divline_t* line);`
-- `P_MakeDivline` (function) `progs/doomgeneric/p_local.h:165` `void P_MakeDivline (line_t* li, divline_t* dl);`
-- `P_InterceptVector` (function) `progs/doomgeneric/p_local.h:166` `fixed_t P_InterceptVector (divline_t* v2, divline_t* v1);`
-- `P_BoxOnLineSide` (function) `progs/doomgeneric/p_local.h:167` `int P_BoxOnLineSide (fixed_t* tmbox, line_t* ld);`
-- `P_LineOpening` (function) `progs/doomgeneric/p_local.h:174` `void P_LineOpening (line_t* linedef);`
-- `P_UnsetThingPosition` (function) `progs/doomgeneric/p_local.h:194` `void P_UnsetThingPosition (mobj_t* thing);`
-- `P_SetThingPosition` (function) `progs/doomgeneric/p_local.h:195` `void P_SetThingPosition (mobj_t* thing);`
-- `P_SlideMove` (function) `progs/doomgeneric/p_local.h:228` `void P_SlideMove (mobj_t* mo);`
-- `P_UseLines` (function) `progs/doomgeneric/p_local.h:230` `void P_UseLines (player_t* player);`
-- `P_AimLineAttack` (function) `progs/doomgeneric/p_local.h:237` `fixed_t P_AimLineAttack ( mobj_t* t1, angle_t angle, fixed_t distance );`
-- `P_LineAttack` (function) `progs/doomgeneric/p_local.h:243` `void P_LineAttack ( mobj_t* t1, angle_t angle, fixed_t distance, fixed_t slope, int damage );`
-- `P_RadiusAttack` (function) `progs/doomgeneric/p_local.h:251` `void P_RadiusAttack ( mobj_t* spot, mobj_t* source, int damage );`
-- `P_TouchSpecialThing` (function) `progs/doomgeneric/p_local.h:279` `void P_TouchSpecialThing ( mobj_t* special, mobj_t* toucher );`
-- `P_DamageMobj` (function) `progs/doomgeneric/p_local.h:284` `void P_DamageMobj ( mobj_t* target, mobj_t* inflictor, mobj_t* source, int damage );`
+## progs/doomgeneric/doom.h
+- `D_DoomMain` (function) `progs/doomgeneric/doom.h:28` `void D_DoomMain (void);`
 
-## progs/doomgeneric/p_map.c
-Depends on: `progs/doomgeneric/deh_misc.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_bbox.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`
-- `PIT_StompThing` (function) `progs/doomgeneric/p_map.c:97` `boolean PIT_StompThing (mobj_t* thing)` -- PIT_StompThing
-- `P_TeleportMove` (function) `progs/doomgeneric/p_map.c:131` `boolean
-P_TeleportMove
-( mobj_t*	thing,
-  fixed_t	x,
-  fixed_t	y )`
-- `PIT_CheckLine` (function) `progs/doomgeneric/p_map.c:206` `boolean PIT_CheckLine (line_t* ld)` -- PIT_CheckLine Adjusts tmfloorz and tmceilingz as lines are contacted
-- `PIT_CheckThing` (function) `progs/doomgeneric/p_map.c:275` `boolean PIT_CheckThing (mobj_t* thing)` -- PIT_CheckThing
-- `P_CheckPosition` (function) `progs/doomgeneric/p_map.c:402` `boolean
-P_CheckPosition
-( mobj_t*	thing,
-  fixed_t	x,
-  fixed_t	y )`
-- `P_TryMove` (function) `progs/doomgeneric/p_map.c:478` `boolean
-P_TryMove
-( mobj_t*	thing,
-  fixed_t	x,
-  fixed_t	y )`
-- `P_ThingHeightClip` (function) `progs/doomgeneric/p_map.c:557` `boolean P_ThingHeightClip (mobj_t* thing)` -- P_ThingHeightClip Takes a valid thing and adjusts the thing->floorz, thing->ceilingz, and possibly thing->z.
-- `P_HitSlideLine` (function) `progs/doomgeneric/p_map.c:611` `void P_HitSlideLine (line_t* ld)` -- P_HitSlideLine Adjusts the xmove / ymove so that the next move will slide along the wall.
-- `PTR_SlideTraverse` (function) `progs/doomgeneric/p_map.c:663` `boolean PTR_SlideTraverse (intercept_t* in)` -- PTR_SlideTraverse
-- `P_SlideMove` (function) `progs/doomgeneric/p_map.c:722` `void P_SlideMove (mobj_t* mo)` -- P_SlideMove The momx / momy move is bad, so try to slide along a wall.
-- `PTR_AimTraverse` (function) `progs/doomgeneric/p_map.c:843` `boolean
-PTR_AimTraverse (intercept_t* in)`
-- `PTR_ShootTraverse` (function) `progs/doomgeneric/p_map.c:928` `boolean PTR_ShootTraverse (intercept_t* in)` -- PTR_ShootTraverse
-- `P_AimLineAttack` (function) `progs/doomgeneric/p_map.c:1068` `fixed_t
-P_AimLineAttack
-( mobj_t*	t1,
-  angle_t	angle,
-  fixed_t	distance )`
-- `P_LineAttack` (function) `progs/doomgeneric/p_map.c:1110` `void
-P_LineAttack
-( mobj_t*	t1,
-  angle_t	angle,
-  fixed_t	distance,
-  fixed_t	slope,
-  int		dama...`
-- `PTR_UseTraverse` (function) `progs/doomgeneric/p_map.c:1142` `boolean	PTR_UseTraverse (intercept_t* in)`
-- `P_UseLines` (function) `progs/doomgeneric/p_map.c:1177` `void P_UseLines (player_t*	player)` -- P_UseLines Looks for special lines in front of the player to activate.
-- `PIT_RadiusAttack` (function) `progs/doomgeneric/p_map.c:1211` `boolean PIT_RadiusAttack (mobj_t* thing)` -- PIT_RadiusAttack "bombsource" is the creature that caused the explosion at "bombspot".
-- `P_RadiusAttack` (function) `progs/doomgeneric/p_map.c:1253` `void
-P_RadiusAttack
-( mobj_t*	spot,
-  mobj_t*	source,
-  int		damage )`
-- `PIT_ChangeSector` (function) `progs/doomgeneric/p_map.c:1304` `boolean PIT_ChangeSector (mobj_t*	thing)` -- PIT_ChangeSector
-- `P_ChangeSector` (function) `progs/doomgeneric/p_map.c:1368` `boolean
-P_ChangeSector
-( sector_t*	sector,
-  boolean	crunch )`
-- `SpechitOverrun` (function) `progs/doomgeneric/p_map.c:1391` `static void SpechitOverrun(line_t *ld)`
+## progs/doomgeneric/doomgeneric.c
+Depends on: `progs/doomgeneric/doomgeneric.h`
+- `dg_Create` (function) `progs/doomgeneric/doomgeneric.c:6` `void dg_Create()`
 
-## progs/doomgeneric/p_maputl.c
-Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/m_bbox.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`
-- `P_AproxDistance` (function) `progs/doomgeneric/p_maputl.c:44` `fixed_t
-P_AproxDistance
-( fixed_t	dx,
-  fixed_t	dy )`
-- `P_PointOnLineSide` (function) `progs/doomgeneric/p_maputl.c:61` `int
-P_PointOnLineSide
-( fixed_t	x,
-  fixed_t	y,
-  line_t*	line )`
-- `P_BoxOnLineSide` (function) `progs/doomgeneric/p_maputl.c:105` `int
-P_BoxOnLineSide
-( fixed_t*	tmbox,
-  line_t*	ld )`
-- `P_PointOnDivlineSide` (function) `progs/doomgeneric/p_maputl.c:156` `int
-P_PointOnDivlineSide
-( fixed_t	x,
-  fixed_t	y,
-  divline_t*	line )`
-- `P_MakeDivline` (function) `progs/doomgeneric/p_maputl.c:206` `void
-P_MakeDivline
-( line_t*	li,
-  divline_t*	dl )`
-- `P_InterceptVector` (function) `progs/doomgeneric/p_maputl.c:226` `fixed_t
-P_InterceptVector
-( divline_t*	v2,
-  divline_t*	v1 )`
-- `P_LineOpening` (function) `progs/doomgeneric/p_maputl.c:295` `void P_LineOpening (line_t* linedef)`
-- `P_UnsetThingPosition` (function) `progs/doomgeneric/p_maputl.c:342` `void P_UnsetThingPosition (mobj_t* thing)` -- P_UnsetThingPosition Unlinks a thing from block map and sectors.
-- `P_SetThingPosition` (function) `progs/doomgeneric/p_maputl.c:391` `void
-P_SetThingPosition (mobj_t* thing)`
-- `P_BlockLinesIterator` (function) `progs/doomgeneric/p_maputl.c:467` `boolean
-P_BlockLinesIterator
-( int			x,
+## progs/doomgeneric/doomgeneric.h
+Depends on: `arch/arm64/libc/stdlib.h`
+Imported by: `progs/doomgeneric/doomgeneric.c`, `progs/doomgeneric/doomgeneric_minios.c`, `progs/doomgeneric/doomgeneric_sdl.c`, `progs/doomgeneric/doomgeneric_soso.c`, `progs/doomgeneric/doomgeneric_sosox.c`, `progs/doomgeneric/doomgeneric_win.c`, `progs/doomgeneric/doomgeneric_xlib.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_minios_sound.c`, `progs/doomgeneric/i_timer.c`, `progs/doomgeneric/i_video.c`
+- `DG_Init` (function) `progs/doomgeneric/doomgeneric.h:14` `void DG_Init();`
+- `DG_DrawFrame` (function) `progs/doomgeneric/doomgeneric.h:15` `void DG_DrawFrame();`
+- `DG_SleepMs` (function) `progs/doomgeneric/doomgeneric.h:16` `void DG_SleepMs(uint32_t ms);`
+- `DG_GetTicksMs` (function) `progs/doomgeneric/doomgeneric.h:17` `uint32_t DG_GetTicksMs();`
+- `DG_GetKey` (function) `progs/doomgeneric/doomgeneric.h:18` `int DG_GetKey(int* pressed, unsigned char* key);`
+- `DG_SetWindowTitle` (function) `progs/doomgeneric/doomgeneric.h:19` `void DG_SetWindowTitle(const char * title);`
+
+## progs/doomgeneric/doomgeneric_minios.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/s_sound.h`, `progs/minios_call.h`
+- `MINIOS_DOOM_BACKBUF_ADDR` (function) `progs/doomgeneric/doomgeneric_minios.c:4` `* MINIOS_DOOM_BACKBUF_ADDR (minios_abi.h);`
+- `mini_parse_autoframes` (function) `progs/doomgeneric/doomgeneric_minios.c:25` `static void mini_parse_autoframes(int argc, char **argv)`
+- `mini_parse_windowed` (function) `progs/doomgeneric/doomgeneric_minios.c:44` `static void mini_parse_windowed(int argc, char **argv)`
+- `sys_time_ms` (function) `progs/doomgeneric/doomgeneric_minios.c:57` `static long sys_time_ms(void)`
+- `sys_kbd` (function) `progs/doomgeneric/doomgeneric_minios.c:60` `static long sys_kbd(void)`
+- `sys_palette` (function) `progs/doomgeneric/doomgeneric_minios.c:63` `static long sys_palette(const unsigned char *pal)`
+- `sys_kbd_raw` (function) `progs/doomgeneric/doomgeneric_minios.c:66` `static long sys_kbd_raw(int on)`
+- `sys_vga_mode` (function) `progs/doomgeneric/doomgeneric_minios.c:69` `static long sys_vga_mode(int on)`
+- `sys_gfx_zoom` (function) `progs/doomgeneric/doomgeneric_minios.c:72` `static long sys_gfx_zoom(long mode)`
+- `sys_doom_frame` (function) `progs/doomgeneric/doomgeneric_minios.c:75` `static long sys_doom_frame(void)`
+- `load_vga_palette` (function) `progs/doomgeneric/doomgeneric_minios.c:97` `static void load_vga_palette(void)`
+- `scancode_to_doom` (function) `progs/doomgeneric/doomgeneric_minios.c:110` `static unsigned char scancode_to_doom(unsigned char raw)`
+- `kbd_enqueue` (function) `progs/doomgeneric/doomgeneric_minios.c:169` `static void kbd_enqueue(unsigned char doom_key, int pressed)`
+- `kbd_poll` (function) `progs/doomgeneric/doomgeneric_minios.c:176` `static void kbd_poll(void)`
+- `DG_Init` (function) `progs/doomgeneric/doomgeneric_minios.c:219` `void DG_Init(void)`
+- `DG_DrawFrame` (function) `progs/doomgeneric/doomgeneric_minios.c:230` `void DG_DrawFrame(void)`
+- `DG_SleepMs` (function) `progs/doomgeneric/doomgeneric_minios.c:261` `void DG_SleepMs(uint32_t ms)`
+- `DG_GetTicksMs` (function) `progs/doomgeneric/doomgeneric_minios.c:267` `uint32_t DG_GetTicksMs(void)`
+- `DG_GetKey` (function) `progs/doomgeneric/doomgeneric_minios.c:271` `int DG_GetKey(int *pressed, unsigned char *key)`
+- `DG_SetWindowTitle` (function) `progs/doomgeneric/doomgeneric_minios.c:282` `void DG_SetWindowTitle(const char *title)`
+
+## progs/doomgeneric/doomgeneric_sdl.c
+Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/m_argv.h`, `progs/pokemon/minios_stubs/SDL.h`
+- `convertToDoomKey` (function) `progs/doomgeneric/doomgeneric_sdl.c:23` `static unsigned char convertToDoomKey(unsigned int key)`
+- `addKeyToQueue` (function) `progs/doomgeneric/doomgeneric_sdl.c:63` `static void addKeyToQueue(int pressed, unsigned int keyCode)`
+- `handleKeyInput` (function) `progs/doomgeneric/doomgeneric_sdl.c:72` `static void handleKeyInput()`
+- `DG_Init` (function) `progs/doomgeneric/doomgeneric_sdl.c:93` `void DG_Init()`
+- `DG_DrawFrame` (function) `progs/doomgeneric/doomgeneric_sdl.c:112` `void DG_DrawFrame()`
+- `DG_SleepMs` (function) `progs/doomgeneric/doomgeneric_sdl.c:123` `void DG_SleepMs(uint32_t ms)`
+- `DG_GetTicksMs` (function) `progs/doomgeneric/doomgeneric_sdl.c:128` `uint32_t DG_GetTicksMs()`
+- `DG_GetKey` (function) `progs/doomgeneric/doomgeneric_sdl.c:133` `int DG_GetKey(int* pressed, unsigned char* doomKey)`
+- `DG_SetWindowTitle` (function) `progs/doomgeneric/doomgeneric_sdl.c:152` `void DG_SetWindowTitle(const char * title)`
+
+## progs/doomgeneric/doomgeneric_soso.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/m_argv.h`
+- `convertToDoomKey` (function) `progs/doomgeneric/doomgeneric_soso.c:43` `static unsigned char convertToDoomKey(unsigned char scancode)`
+- `addKeyToQueue` (function) `progs/doomgeneric/doomgeneric_soso.c:92` `static void addKeyToQueue(int pressed, unsigned char keyCode)`
+- `disableRawMode` (function) `progs/doomgeneric/doomgeneric_soso.c:108` `void disableRawMode()`
+- `enableRawMode` (function) `progs/doomgeneric/doomgeneric_soso.c:114` `void enableRawMode()`
+- `DG_Init` (function) `progs/doomgeneric/doomgeneric_soso.c:124` `void DG_Init()`
+- `handleKeyInput` (function) `progs/doomgeneric/doomgeneric_soso.c:186` `static void handleKeyInput()`
+- `DG_DrawFrame` (function) `progs/doomgeneric/doomgeneric_soso.c:214` `void DG_DrawFrame()`
+- `DG_SleepMs` (function) `progs/doomgeneric/doomgeneric_soso.c:227` `void DG_SleepMs(uint32_t ms)`
+- `DG_GetTicksMs` (function) `progs/doomgeneric/doomgeneric_soso.c:232` `uint32_t DG_GetTicksMs()`
+- `DG_GetKey` (function) `progs/doomgeneric/doomgeneric_soso.c:237` `int DG_GetKey(int* pressed, unsigned char* doomKey)`
+- `DG_SetWindowTitle` (function) `progs/doomgeneric/doomgeneric_soso.c:258` `void DG_SetWindowTitle(const char * title)`
+
+## progs/doomgeneric/doomgeneric_sosox.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/m_argv.h`
+- `convert_to_doom_key` (function) `progs/doomgeneric/doomgeneric_sosox.c:39` `static unsigned char convert_to_doom_key(unsigned char scancode)`
+- `add_key_to_queue` (function) `progs/doomgeneric/doomgeneric_sosox.c:88` `static void add_key_to_queue(int pressed, unsigned char key_code)`
+- `disable_raw_mode` (function) `progs/doomgeneric/doomgeneric_sosox.c:102` `void disable_raw_mode()`
+- `enable_raw_mode` (function) `progs/doomgeneric/doomgeneric_sosox.c:107` `void enable_raw_mode()`
+- `DG_Init` (function) `progs/doomgeneric/doomgeneric_sosox.c:117` `void DG_Init()`
+- `handle_key_input` (function) `progs/doomgeneric/doomgeneric_sosox.c:159` `static void handle_key_input()`
+- `DG_DrawFrame` (function) `progs/doomgeneric/doomgeneric_sosox.c:187` `void DG_DrawFrame()`
+- `DG_SleepMs` (function) `progs/doomgeneric/doomgeneric_sosox.c:225` `void DG_SleepMs(uint32_t ms)`
+- `DG_GetTicksMs` (function) `progs/doomgeneric/doomgeneric_sosox.c:230` `uint32_t DG_GetTicksMs()`
+- `DG_GetKey` (function) `progs/doomgeneric/doomgeneric_sosox.c:235` `int DG_GetKey(int* pressed, unsigned char* doomKey)`
+- `DG_SetWindowTitle` (function) `progs/doomgeneric/doomgeneric_sosox.c:256` `void DG_SetWindowTitle(const char * title)`
+
+## progs/doomgeneric/doomgeneric_win.c
+Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`
+- `convertToDoomKey` (function) `progs/doomgeneric/doomgeneric_win.c:20` `static unsigned char convertToDoomKey(unsigned char key)`
+- `addKeyToQueue` (function) `progs/doomgeneric/doomgeneric_win.c:59` `static void addKeyToQueue(int pressed, unsigned char keyCode)`
+- `wndProc` (function) `progs/doomgeneric/doomgeneric_win.c:70` `static LRESULT CALLBACK wndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)`
+- `DG_Init` (function) `progs/doomgeneric/doomgeneric_win.c:95` `void DG_Init()`
+- `DG_DrawFrame` (function) `progs/doomgeneric/doomgeneric_win.c:146` `void DG_DrawFrame()`
+- `DG_SleepMs` (function) `progs/doomgeneric/doomgeneric_win.c:162` `void DG_SleepMs(uint32_t ms)`
+- `DG_GetTicksMs` (function) `progs/doomgeneric/doomgeneric_win.c:167` `uint32_t DG_GetTicksMs()`
+- `DG_GetKey` (function) `progs/doomgeneric/doomgeneric_win.c:172` `int DG_GetKey(int* pressed, unsigned char* doomKey)`
+- `DG_SetWindowTitle` (function) `progs/doomgeneric/doomgeneric_win.c:193` `void DG_SetWindowTitle(const char * title)`
+
+## progs/doomgeneric/doomgeneric_xlib.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/time.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`
+- `convertToDoomKey` (function) `progs/doomgeneric/doomgeneric_xlib.c:27` `static unsigned char convertToDoomKey(unsigned int key)`
+- `addKeyToQueue` (function) `progs/doomgeneric/doomgeneric_xlib.c:68` `static void addKeyToQueue(int pressed, unsigned int keyCode)`
+- `DG_Init` (function) `progs/doomgeneric/doomgeneric_xlib.c:79` `void DG_Init()`
+- `DG_DrawFrame` (function) `progs/doomgeneric/doomgeneric_xlib.c:127` `void DG_DrawFrame()`
+- `DG_SleepMs` (function) `progs/doomgeneric/doomgeneric_xlib.c:172` `void DG_SleepMs(uint32_t ms)`
+- `DG_GetTicksMs` (function) `progs/doomgeneric/doomgeneric_xlib.c:177` `uint32_t DG_GetTicksMs()`
+- `DG_GetKey` (function) `progs/doomgeneric/doomgeneric_xlib.c:187` `int DG_GetKey(int* pressed, unsigned char* doomKey)`
+- `DG_SetWindowTitle` (function) `progs/doomgeneric/doomgeneric_xlib.c:208` `void DG_SetWindowTitle(const char * title)`
+
+## progs/doomgeneric/dummy.c
+Depends on: `progs/doomgeneric/doomtype.h`
+- `I_InitTimidityConfig` (function) `progs/doomgeneric/dummy.c:43` `void I_InitTimidityConfig(void)`
+
+## progs/doomgeneric/f_finale.c
+Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- `F_StartFinale` (function) `progs/doomgeneric/f_finale.c:108` `void F_StartFinale (void)` -- F_StartFinale
+- `F_Responder` (function) `progs/doomgeneric/f_finale.c:160` `boolean F_Responder (event_t *event)`
+- `F_Ticker` (function) `progs/doomgeneric/f_finale.c:172` `void F_Ticker (void)` -- F_Ticker
+- `F_TextWrite` (function) `progs/doomgeneric/f_finale.c:227` `void F_TextWrite (void)`
+- `F_StartCast` (function) `progs/doomgeneric/f_finale.c:340` `void F_StartCast (void)` -- F_StartCast
+- `F_CastTicker` (function) `progs/doomgeneric/f_finale.c:358` `void F_CastTicker (void)` -- F_CastTicker
+- `F_CastResponder` (function) `progs/doomgeneric/f_finale.c:465` `boolean F_CastResponder (event_t* ev)`
+- `F_CastPrint` (function) `progs/doomgeneric/f_finale.c:486` `void F_CastPrint (char* text)`
+- `F_CastDrawer` (function) `progs/doomgeneric/f_finale.c:541` `void F_CastDrawer (void)`
+- `F_DrawPatchCol` (function) `progs/doomgeneric/f_finale.c:572` `void
+F_DrawPatchCol
+( int		x,
+  patch_t*	patch,
+  int		col )`
+- `F_BunnyScroll` (function) `progs/doomgeneric/f_finale.c:606` `void F_BunnyScroll (void)` -- F_BunnyScroll
+- `F_ArtScreenDrawer` (function) `progs/doomgeneric/f_finale.c:661` `static void F_ArtScreenDrawer(void)`
+- `F_Drawer` (function) `progs/doomgeneric/f_finale.c:702` `void F_Drawer (void)` -- F_Drawer
+
+## progs/doomgeneric/f_finale.h
+Depends on: `progs/doomgeneric/d_event.h`, `progs/doomgeneric/doomtype.h`
+Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/g_game.c`
+- `F_Ticker` (function) `progs/doomgeneric/f_finale.h:34` `void F_Ticker (void);` -- Called by main loop.
+- `F_Drawer` (function) `progs/doomgeneric/f_finale.h:37` `void F_Drawer (void);` -- Called by main loop.
+- `F_StartFinale` (function) `progs/doomgeneric/f_finale.h:40` `void F_StartFinale (void);`
+
+## progs/doomgeneric/f_wipe.c
+Depends on: `arch/arm64/libc/string.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/f_wipe.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/z_zone.h`
+- `wipe_shittyColMajorXform` (function) `progs/doomgeneric/f_wipe.c:43` `void
+wipe_shittyColMajorXform
+( short*	array,
+  int		width,
+  int		height )`
+- `wipe_initColorXForm` (function) `progs/doomgeneric/f_wipe.c:65` `int
+wipe_initColorXForm
+( int	width,
+  int	height,
+  int	ticks )`
+- `wipe_doColorXForm` (function) `progs/doomgeneric/f_wipe.c:75` `int
+wipe_doColorXForm
+( int	width,
+  int	height,
+  int	ticks )`
+- `wipe_exitColorXForm` (function) `progs/doomgeneric/f_wipe.c:121` `int
+wipe_exitColorXForm
+( int	width,
+  int	height,
+  int	ticks )`
+- `wipe_initMelt` (function) `progs/doomgeneric/f_wipe.c:133` `int
+wipe_initMelt
+( int	width,
+  int	height,
+  int	ticks )`
+- `wipe_doMelt` (function) `progs/doomgeneric/f_wipe.c:164` `int
+wipe_doMelt
+( int	width,
+  int	height,
+  int	ticks )`
+- `wipe_exitMelt` (function) `progs/doomgeneric/f_wipe.c:219` `int
+wipe_exitMelt
+( int	width,
+  int	height,
+  int	ticks )`
+- `wipe_StartScreen` (function) `progs/doomgeneric/f_wipe.c:231` `int
+wipe_StartScreen
+( int	x,
+  int	y,
+  int	width,
+  int	height )`
+- `wipe_EndScreen` (function) `progs/doomgeneric/f_wipe.c:243` `int
+wipe_EndScreen
+( int	x,
+  int	y,
+  int	width,
+  int	height )`
+- `wipe_ScreenWipe` (function) `progs/doomgeneric/f_wipe.c:256` `int
+wipe_ScreenWipe
+( int	wipeno,
+  int	x,
+  int	y,
+  int	width,
+  int	height,
+  int	ticks )`
+
+## progs/doomgeneric/f_wipe.h
+Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/f_wipe.c`
+- `wipe_StartScreen` (function) `progs/doomgeneric/f_wipe.h:39` `int wipe_StartScreen ( int x, int y, int width, int height );`
+- `wipe_EndScreen` (function) `progs/doomgeneric/f_wipe.h:47` `int wipe_EndScreen ( int x, int y, int width, int height );`
+- `wipe_ScreenWipe` (function) `progs/doomgeneric/f_wipe.h:55` `int wipe_ScreenWipe ( int wipeno, int x, int y, int width, int height, int ticks );`
+
+## progs/doomgeneric/g_game.c
+Depends on: `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/deh_misc.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/f_finale.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/p_saveg.h`, `progs/doomgeneric/p_setup.h`, `progs/doomgeneric/p_tick.h`, `progs/doomgeneric/r_data.h`, `progs/doomgeneric/r_sky.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/statdump.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/wi_stuff.h`, `progs/doomgeneric/z_zone.h`
+- `G_DoVictory` (function) `progs/doomgeneric/g_game.c:88` `void G_DoVictory (void);`
+- `G_CmdChecksum` (function) `progs/doomgeneric/g_game.c:233` `int G_CmdChecksum (ticcmd_t* cmd)`
+- `WeaponSelectable` (function) `progs/doomgeneric/g_game.c:244` `static boolean WeaponSelectable(weapontype_t weapon)`
+- `G_NextWeapon` (function) `progs/doomgeneric/g_game.c:281` `static int G_NextWeapon(int direction)`
+- `G_BuildTiccmd` (function) `progs/doomgeneric/g_game.c:322` `void G_BuildTiccmd (ticcmd_t* cmd, int maketic)` -- G_BuildTiccmd Builds a ticcmd from all of the available inputs or reads it from the demo buffer.
+- `G_DoLoadLevel` (function) `progs/doomgeneric/g_game.c:603` `void G_DoLoadLevel (void)` -- G_DoLoadLevel
+- `SetJoyButtons` (function) `progs/doomgeneric/g_game.c:675` `static void SetJoyButtons(unsigned int buttons_mask)`
+- `SetMouseButtons` (function) `progs/doomgeneric/g_game.c:703` `static void SetMouseButtons(unsigned int buttons_mask)`
+- `G_Responder` (function) `progs/doomgeneric/g_game.c:733` `boolean G_Responder (event_t* ev)` -- G_Responder Get info needed to make ticcmd_ts for the players.
+- `G_Ticker` (function) `progs/doomgeneric/g_game.c:854` `void G_Ticker (void)` -- G_Ticker Make ticcmd_ts for the players.
+- `G_InitPlayer` (function) `progs/doomgeneric/g_game.c:1039` `void G_InitPlayer (int player)` -- G_InitPlayer Called at the start.
+- `G_PlayerFinishLevel` (function) `progs/doomgeneric/g_game.c:1051` `void G_PlayerFinishLevel (int player)` -- G_PlayerFinishLevel Can when a player completes a level.
+- `G_PlayerReborn` (function) `progs/doomgeneric/g_game.c:1072` `void G_PlayerReborn (int player)` -- G_PlayerReborn Called after a player dies almost everything is cleared and initialized
+- `P_SpawnPlayer` (function) `progs/doomgeneric/g_game.c:1113` `void P_SpawnPlayer (mapthing_t* mthing);` -- G_CheckSpot Returns false if the player cannot be respawned at the given mapthing_t spot because something is...
+- `G_CheckSpot` (function) `progs/doomgeneric/g_game.c:1116` `boolean
+G_CheckSpot
+( int		playernum,
+  mapthing_t*	mthing )`
+- `G_DeathMatchSpawnPlayer` (function) `progs/doomgeneric/g_game.c:1223` `void G_DeathMatchSpawnPlayer (int playernum)` -- G_DeathMatchSpawnPlayer Spawns a player at one of the random death match spots called at level load and each death
+- `G_DoReborn` (function) `progs/doomgeneric/g_game.c:1250` `void G_DoReborn (int playernum)` -- G_DoReborn
+- `G_ScreenShot` (function) `progs/doomgeneric/g_game.c:1296` `void G_ScreenShot (void)`
+- `G_ExitLevel` (function) `progs/doomgeneric/g_game.c:1328` `void G_ExitLevel (void)`
+- `G_SecretExitLevel` (function) `progs/doomgeneric/g_game.c:1335` `void G_SecretExitLevel (void)` -- Here's for the german edition.
+- `G_DoCompleted` (function) `progs/doomgeneric/g_game.c:1346` `void G_DoCompleted (void)`
+- `G_WorldDone` (function) `progs/doomgeneric/g_game.c:1494` `void G_WorldDone (void)` -- G_WorldDone
+- `G_DoWorldDone` (function) `progs/doomgeneric/g_game.c:1519` `void G_DoWorldDone (void)`
+- `R_ExecuteSetViewSize` (function) `progs/doomgeneric/g_game.c:1535` `void R_ExecuteSetViewSize (void);`
+- `G_LoadGame` (function) `progs/doomgeneric/g_game.c:1539` `void G_LoadGame (char* name)`
+- `G_DoLoadGame` (function) `progs/doomgeneric/g_game.c:1548` `void G_DoLoadGame (void)`
+- `G_SaveGame` (function) `progs/doomgeneric/g_game.c:1601` `void
+G_SaveGame
+( int	slot,
+  char*	description )`
+- `G_DoSaveGame` (function) `progs/doomgeneric/g_game.c:1610` `void G_DoSaveGame (void)`
+- `G_DeferedInitNew` (function) `progs/doomgeneric/g_game.c:1698` `void
+G_DeferedInitNew
+( skill_t	skill,
+  int		episode,
+  int		map)`
+- `G_DoNewGame` (function) `progs/doomgeneric/g_game.c:1710` `void G_DoNewGame (void)`
+- `G_InitNew` (function) `progs/doomgeneric/g_game.c:1727` `void
+G_InitNew
+( skill_t	skill,
+  int		episode,
+  int		map )`
+- `G_ReadDemoTiccmd` (function) `progs/doomgeneric/g_game.c:1898` `void G_ReadDemoTiccmd (ticcmd_t* cmd)`
+- `IncreaseDemoBuffer` (function) `progs/doomgeneric/g_game.c:1926` `static void IncreaseDemoBuffer(void)`
+- `G_WriteDemoTiccmd` (function) `progs/doomgeneric/g_game.c:1956` `void G_WriteDemoTiccmd (ticcmd_t* cmd)`
+- `G_RecordDemo` (function) `progs/doomgeneric/g_game.c:2010` `void G_RecordDemo (char *name)` -- G_RecordDemo
+- `G_VanillaVersionCode` (function) `progs/doomgeneric/g_game.c:2040` `int G_VanillaVersionCode(void)` -- Get the demo version code appropriate for the version set in gameversion.
+- `G_BeginRecording` (function) `progs/doomgeneric/g_game.c:2058` `void G_BeginRecording (void)`
+- `G_DeferedPlayDemo` (function) `progs/doomgeneric/g_game.c:2107` `void G_DeferedPlayDemo (char* name)`
+- `DemoVersionDescription` (function) `progs/doomgeneric/g_game.c:2115` `static char *DemoVersionDescription(int version)`
+- `G_DoPlayDemo` (function) `progs/doomgeneric/g_game.c:2152` `void G_DoPlayDemo (void)`
+- `G_TimeDemo` (function) `progs/doomgeneric/g_game.c:2215` `void G_TimeDemo (char* name)` -- G_TimeDemo
+- `G_CheckDemoStatus` (function) `progs/doomgeneric/g_game.c:2243` `boolean G_CheckDemoStatus (void)`
+
+## progs/doomgeneric/g_game.h
+Depends on: `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_ticcmd.h`, `progs/doomgeneric/doomdef.h`
+Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/p_enemy.c`, `progs/doomgeneric/p_saveg.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/p_switch.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/wi_stuff.c`
+- `G_DeathMatchSpawnPlayer` (function) `progs/doomgeneric/g_game.h:31` `void G_DeathMatchSpawnPlayer (int playernum);` -- GAME
+- `G_InitNew` (function) `progs/doomgeneric/g_game.h:33` `void G_InitNew (skill_t skill, int episode, int map);`
+- `G_DeferedInitNew` (function) `progs/doomgeneric/g_game.h:38` `void G_DeferedInitNew (skill_t skill, int episode, int map);` -- Can be called by the startup code or M_Responder.
+- `G_DeferedPlayDemo` (function) `progs/doomgeneric/g_game.h:40` `void G_DeferedPlayDemo (char* demo);`
+- `G_LoadGame` (function) `progs/doomgeneric/g_game.h:44` `void G_LoadGame (char* name);` -- Can be called by the startup code or M_Responder, calls P_SetupLevel or W_EnterWorld.
+- `G_DoLoadGame` (function) `progs/doomgeneric/g_game.h:46` `void G_DoLoadGame (void);`
+- `G_SaveGame` (function) `progs/doomgeneric/g_game.h:49` `void G_SaveGame (int slot, char* description);` -- Called by M_Responder.
+- `G_RecordDemo` (function) `progs/doomgeneric/g_game.h:52` `void G_RecordDemo (char* name);` -- Only called by startup code.
+- `G_BeginRecording` (function) `progs/doomgeneric/g_game.h:54` `void G_BeginRecording (void);`
+- `G_PlayDemo` (function) `progs/doomgeneric/g_game.h:56` `void G_PlayDemo (char* name);`
+- `G_TimeDemo` (function) `progs/doomgeneric/g_game.h:57` `void G_TimeDemo (char* name);`
+- `G_ExitLevel` (function) `progs/doomgeneric/g_game.h:60` `void G_ExitLevel (void);`
+- `G_SecretExitLevel` (function) `progs/doomgeneric/g_game.h:61` `void G_SecretExitLevel (void);`
+- `G_WorldDone` (function) `progs/doomgeneric/g_game.h:63` `void G_WorldDone (void);`
+- `G_BuildTiccmd` (function) `progs/doomgeneric/g_game.h:67` `void G_BuildTiccmd (ticcmd_t *cmd, int maketic);`
+- `G_Ticker` (function) `progs/doomgeneric/g_game.h:69` `void G_Ticker (void);`
+- `G_ScreenShot` (function) `progs/doomgeneric/g_game.h:72` `void G_ScreenShot (void);`
+- `G_DrawMouseSpeedBox` (function) `progs/doomgeneric/g_game.h:74` `void G_DrawMouseSpeedBox(void);`
+- `G_VanillaVersionCode` (function) `progs/doomgeneric/g_game.h:75` `int G_VanillaVersionCode(void);`
+
+## progs/doomgeneric/gusconf.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- `MappingIndex` (function) `progs/doomgeneric/gusconf.c:43` `static unsigned int MappingIndex(void)`
+- `SplitLine` (function) `progs/doomgeneric/gusconf.c:61` `static int SplitLine(char *line, char **fields, unsigned int max_fields)`
+- `ParseLine` (function) `progs/doomgeneric/gusconf.c:108` `static void ParseLine(gus_config_t *config, char *line)`
+- `ParseDMXConfig` (function) `progs/doomgeneric/gusconf.c:129` `static void ParseDMXConfig(char *dmxconf, gus_config_t *config)`
+- `FreeDMXConfig` (function) `progs/doomgeneric/gusconf.c:165` `static void FreeDMXConfig(gus_config_t *config)`
+- `ReadDMXConfig` (function) `progs/doomgeneric/gusconf.c:175` `static char *ReadDMXConfig(void)`
+- `WriteTimidityConfig` (function) `progs/doomgeneric/gusconf.c:197` `static boolean WriteTimidityConfig(char *path, gus_config_t *config)`
+- `GUS_WriteConfig` (function) `progs/doomgeneric/gusconf.c:244` `boolean GUS_WriteConfig(char *path)`
+
+## progs/doomgeneric/hu_lib.c
+Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/hu_lib.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/r_draw.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/v_video.h`
+- `HUlib_init` (function) `progs/doomgeneric/hu_lib.c:36` `void HUlib_init(void)`
+- `HUlib_clearTextLine` (function) `progs/doomgeneric/hu_lib.c:40` `void HUlib_clearTextLine(hu_textline_t* t)`
+- `HUlib_initTextLine` (function) `progs/doomgeneric/hu_lib.c:48` `void
+HUlib_initTextLine
+( hu_textline_t*	t,
+  int			x,
   int			y,
-  boolean(*func)(line_t*) )`
-- `P_BlockThingsIterator` (function) `progs/doomgeneric/p_maputl.c:508` `boolean
-P_BlockThingsIterator
-( int			x,
-  int			y,
-  boolean(*func)(mobj_t*) )`
-- `PIT_AddLineIntercepts` (function) `progs/doomgeneric/p_maputl.c:559` `boolean
-PIT_AddLineIntercepts (line_t* ld)`
-- `PIT_AddThingIntercepts` (function) `progs/doomgeneric/p_maputl.c:614` `boolean PIT_AddThingIntercepts (mobj_t* thing)` -- PIT_AddThingIntercepts
-- `P_TraverseIntercepts` (function) `progs/doomgeneric/p_maputl.c:682` `boolean
-P_TraverseIntercepts
-( traverser_t	func,
-  fixed_t	maxfrac )`
-- `InterceptsMemoryOverrun` (function) `progs/doomgeneric/p_maputl.c:782` `static void InterceptsMemoryOverrun(int location, int value)`
-- `InterceptsOverrun` (function) `progs/doomgeneric/p_maputl.c:827` `static void InterceptsOverrun(int num_intercepts, intercept_t *intercept)`
-- `P_PathTraverse` (function) `progs/doomgeneric/p_maputl.c:861` `boolean
-P_PathTraverse
-( fixed_t		x1,
-  fixed_t		y1,
-  fixed_t		x2,
-  fixed_t		y2,
-  int			flags,...`
-
-## progs/doomgeneric/p_mobj.c
-Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/z_zone.h`
-- `G_PlayerReborn` (function) `progs/doomgeneric/p_mobj.c:37` `void G_PlayerReborn (int player);`
-- `P_SetMobjState` (function) `progs/doomgeneric/p_mobj.c:48` `boolean
-P_SetMobjState
-( mobj_t*	mobj,
-  statenum_t	state )`
-- `P_ExplodeMissile` (function) `progs/doomgeneric/p_mobj.c:84` `void P_ExplodeMissile (mobj_t* mo)` -- P_ExplodeMissile
-- `P_XYMovement` (function) `progs/doomgeneric/p_mobj.c:108` `void P_XYMovement (mobj_t* mo)`
-- `P_ZMovement` (function) `progs/doomgeneric/p_mobj.c:240` `void P_ZMovement (mobj_t* mo)` -- P_ZMovement
-- `P_NightmareRespawn` (function) `progs/doomgeneric/p_mobj.c:383` `void
-P_NightmareRespawn (mobj_t* mobj)`
-- `P_MobjThinker` (function) `progs/doomgeneric/p_mobj.c:441` `void P_MobjThinker (mobj_t* mobj)` -- P_MobjThinker
-- `P_SpawnMobj` (function) `progs/doomgeneric/p_mobj.c:506` `mobj_t*
-P_SpawnMobj
-( fixed_t	x,
-  fixed_t	y,
-  fixed_t	z,
-  mobjtype_t	type )`
-- `P_RemoveMobj` (function) `progs/doomgeneric/p_mobj.c:572` `void P_RemoveMobj (mobj_t* mobj)`
-- `P_RespawnSpecials` (function) `progs/doomgeneric/p_mobj.c:604` `void P_RespawnSpecials (void)` -- P_RespawnSpecials
-- `P_SpawnPlayer` (function) `progs/doomgeneric/p_mobj.c:668` `void P_SpawnPlayer (mapthing_t* mthing)` -- P_SpawnPlayer Called when a player is spawned on the level.
-- `P_SpawnMapThing` (function) `progs/doomgeneric/p_mobj.c:739` `void P_SpawnMapThing (mapthing_t* mthing)` -- P_SpawnMapThing The fields of the mapthing should already be in host byte order.
-- `P_SpawnPuff` (function) `progs/doomgeneric/p_mobj.c:851` `void
-P_SpawnPuff
-( fixed_t	x,
-  fixed_t	y,
-  fixed_t	z )`
-- `P_SpawnBlood` (function) `progs/doomgeneric/p_mobj.c:878` `void
-P_SpawnBlood
-( fixed_t	x,
-  fixed_t	y,
-  fixed_t	z,
-  int		damage )`
-- `P_CheckMissileSpawn` (function) `progs/doomgeneric/p_mobj.c:907` `void P_CheckMissileSpawn (mobj_t* th)` -- P_CheckMissileSpawn Moves the missile forward a bit and possibly explodes it right there.
-- `P_SubstNullMobj` (function) `progs/doomgeneric/p_mobj.c:929` `mobj_t *P_SubstNullMobj(mobj_t *mobj)`
-- `P_SpawnMissile` (function) `progs/doomgeneric/p_mobj.c:950` `mobj_t*
-P_SpawnMissile
-( mobj_t*	source,
-  mobj_t*	dest,
-  mobjtype_t	type )`
-- `P_SpawnPlayerMissile` (function) `progs/doomgeneric/p_mobj.c:996` `void
-P_SpawnPlayerMissile
-( mobj_t*	source,
-  mobjtype_t	type )`
-
-## progs/doomgeneric/p_plats.c
-Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/z_zone.h`
-- `T_PlatRaise` (function) `progs/doomgeneric/p_plats.c:45` `void T_PlatRaise(plat_t* plat)` -- Move a plat up and down
-- `EV_DoPlat` (function) `progs/doomgeneric/p_plats.c:129` `int
-EV_DoPlat
-( line_t*	line,
-  plattype_e	type,
-  int		amount )`
-- `P_ActivateInStasis` (function) `progs/doomgeneric/p_plats.c:248` `void P_ActivateInStasis(int tag)`
-- `EV_StopPlat` (function) `progs/doomgeneric/p_plats.c:263` `void EV_StopPlat(line_t* line)`
-- `P_AddActivePlat` (function) `progs/doomgeneric/p_plats.c:278` `void P_AddActivePlat(plat_t* plat)`
-- `P_RemoveActivePlat` (function) `progs/doomgeneric/p_plats.c:291` `void P_RemoveActivePlat(plat_t* plat)`
+  patch_t**		f,
+  int			sc )`
+- `HUlib_addCharToTextLine` (function) `progs/doomgeneric/hu_lib.c:63` `boolean
+HUlib_addCharToTextLine
+( hu_textline_t*	t,
+  char			ch )`
+- `HUlib_delCharFromTextLine` (function) `progs/doomgeneric/hu_lib.c:80` `boolean HUlib_delCharFromTextLine(hu_textline_t* t)`
+- `HUlib_drawTextLine` (function) `progs/doomgeneric/hu_lib.c:94` `void
+HUlib_drawTextLine
+( hu_textline_t*	l,
+  boolean		drawcursor )`
+- `HUlib_eraseTextLine` (function) `progs/doomgeneric/hu_lib.c:137` `void HUlib_eraseTextLine(hu_textline_t* l)` -- sorta called by HU_Erase and just better darn get things straight
+- `HUlib_initSText` (function) `progs/doomgeneric/hu_lib.c:169` `void
+HUlib_initSText
+( hu_stext_t*	s,
+  int		x,
+  int		y,
+  int		h,
+  patch_t**	font,
+  int		star...`
+- `HUlib_addLineToSText` (function) `progs/doomgeneric/hu_lib.c:192` `void HUlib_addLineToSText(hu_stext_t* s)`
+- `HUlib_addMessageToSText` (function) `progs/doomgeneric/hu_lib.c:209` `void
+HUlib_addMessageToSText
+( hu_stext_t*	s,
+  char*		prefix,
+  char*		msg )`
+- `HUlib_drawSText` (function) `progs/doomgeneric/hu_lib.c:223` `void HUlib_drawSText(hu_stext_t* s)`
+- `HUlib_eraseSText` (function) `progs/doomgeneric/hu_lib.c:246` `void HUlib_eraseSText(hu_stext_t* s)`
+- `HUlib_initIText` (function) `progs/doomgeneric/hu_lib.c:262` `void
+HUlib_initIText
+( hu_itext_t*	it,
+  int		x,
+  int		y,
+  patch_t**	font,
+  int		startchar,
+  ...`
+- `HUlib_delCharFromIText` (function) `progs/doomgeneric/hu_lib.c:278` `void HUlib_delCharFromIText(hu_itext_t* it)` -- The following deletion routines adhere to the left margin restriction
+- `HUlib_eraseLineFromIText` (function) `progs/doomgeneric/hu_lib.c:284` `void HUlib_eraseLineFromIText(hu_itext_t* it)`
+- `HUlib_resetIText` (function) `progs/doomgeneric/hu_lib.c:291` `void HUlib_resetIText(hu_itext_t* it)` -- Resets left margin as well
+- `HUlib_addPrefixToIText` (function) `progs/doomgeneric/hu_lib.c:298` `void
+HUlib_addPrefixToIText
+( hu_itext_t*	it,
+  char*		str )`
+- `HUlib_keyInIText` (function) `progs/doomgeneric/hu_lib.c:310` `boolean
+HUlib_keyInIText
+( hu_itext_t*	it,
+  unsigned char ch )`
+- `HUlib_drawIText` (function) `progs/doomgeneric/hu_lib.c:329` `void HUlib_drawIText(hu_itext_t* it)`
+- `HUlib_eraseIText` (function) `progs/doomgeneric/hu_lib.c:340` `void HUlib_eraseIText(hu_itext_t* it)`
 
 
 Next: [API_p15.md](API_p15.md)

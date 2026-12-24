@@ -47,7 +47,7 @@ flowchart LR
 
 ### `kallocator_init`
 
-`function` | [kernel/mm.c:32](../../kernel/mm.c#L32)
+`function` | [kernel/mm.c:19](../../kernel/mm.c#L19)
 
 ```c
 void kallocator_init(void)
@@ -63,7 +63,7 @@ Build the heap over [HEAP_BASE, HEAP_BASE + kheap_size): the layout maximum, nev
 
 ### `kmalloc`
 
-`function` | [kernel/mm.c:66](../../kernel/mm.c#L66)
+`function` | [kernel/mm.c:53](../../kernel/mm.c#L53)
 
 ```c
 void *kmalloc(unsigned long size)
@@ -91,7 +91,7 @@ ifdef MINIOS_LK_KERNEL
 
 ### `kmalloc_page`
 
-`function` | [kernel/mm.c:81](../../kernel/mm.c#L81)
+`function` | [kernel/mm.c:68](../../kernel/mm.c#L68)
 
 ```c
 void *kmalloc_page(void)
@@ -111,7 +111,7 @@ Same fault injection and reporting as kmalloc.
 
 ### `kfree`
 
-`function` | [kernel/mm.c:90](../../kernel/mm.c#L90)
+`function` | [kernel/mm.c:77](../../kernel/mm.c#L77)
 
 ```c
 void kfree(void *ptr)
@@ -133,7 +133,7 @@ void kfree(void *ptr)
 
 ### `kcalloc`
 
-`function` | [kernel/mm.c:111](../../kernel/mm.c#L111)
+`function` | [kernel/mm.c:97](../../kernel/mm.c#L97)
 
 ```c
 void *kcalloc(unsigned long nmemb, unsigned long size)
@@ -156,7 +156,7 @@ void *kcalloc(unsigned long nmemb, unsigned long size)
 
 ### `krealloc`
 
-`function` | [kernel/mm.c:115](../../kernel/mm.c#L115)
+`function` | [kernel/mm.c:101](../../kernel/mm.c#L101)
 
 ```c
 void *krealloc(void *ptr, unsigned long size)
@@ -179,7 +179,7 @@ void *krealloc(void *ptr, unsigned long size)
 
 ### `kmalloc_aligned`
 
-`function` | [kernel/mm.c:127](../../kernel/mm.c#L127)
+`function` | [kernel/mm.c:113](../../kernel/mm.c#L113)
 
 ```c
 void *kmalloc_aligned(unsigned long size, unsigned long align)
@@ -209,7 +209,7 @@ on zero size, non-power-of-two alignment and size arithmetic overflow.
 
 ### `kfree_aligned`
 
-`function` | [kernel/mm.c:143](../../kernel/mm.c#L143)
+`function` | [kernel/mm.c:129](../../kernel/mm.c#L129)
 
 ```c
 void kfree_aligned(void *ptr)
@@ -235,7 +235,7 @@ A null pointer is a no-op; a pointer outside the heap halts through kfree, never
 
 ### `KMALLOC_REPORT_EVERY`
 
-`macro` | [kernel/mm.c:50](../../kernel/mm.c#L50)
+`macro` | [kernel/mm.c:37](../../kernel/mm.c#L37)
 
 ```c
 #define KMALLOC_REPORT_EVERY

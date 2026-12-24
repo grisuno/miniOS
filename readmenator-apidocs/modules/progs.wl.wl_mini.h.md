@@ -1,13 +1,13 @@
 # `progs/wl/wl_mini.h`
 
-> Source: [progs/wl/wl_mini.h:1](../../progs/wl/wl_mini.h#L1) | language `h` | coverage 18.3% | [API index](../index.md)
+> Source: [progs/wl/wl_mini.h:1](../../progs/wl/wl_mini.h#L1) | language `h` | coverage 18.2% | [API index](../index.md)
 
 wl_mini.h - Wayland-mini subset contract (header-only, ADR-0024).
 
 ## Contents
 
 - **Structs:** [`wl_hdr_t`](#wl_hdr_t), [`wl_cfg_t`](#wl_cfg_t), [`wl_surface_t`](#wl_surface_t), [`wl_comp_t`](#wl_comp_t), [`wl_ev_t`](#wl_ev_t), [`wl_client_t`](#wl_client_t), [`wl_stream_t`](#wl_stream_t), [`wl_iface_t`](#wl_iface_t)
-- **Functions:** [`wl_hdr_encode`](#wl_hdr_encode), [`wl_hdr_decode`](#wl_hdr_decode), [`wl_u32_encode`](#wl_u32_encode), [`wl_u32_decode`](#wl_u32_decode), [`wl_strlen_bounded`](#wl_strlen_bounded), [`wl_str_encode`](#wl_str_encode), [`wl_str_decode`](#wl_str_decode), [`wl_surface_id_valid`](#wl_surface_id_valid), [`wl_pool_id_valid`](#wl_pool_id_valid), [`wl_pool_fit`](#wl_pool_fit), [`wl_comp_init`](#wl_comp_init), [`wl_comp_refresh_active`](#wl_comp_refresh_active), [`wl_comp_add`](#wl_comp_add), [`wl_comp_remove`](#wl_comp_remove), [`wl_comp_focus`](#wl_comp_focus), [`wl_comp_hit`](#wl_comp_hit), [`wl_surface_hit_zone`](#wl_surface_hit_zone), [`wl_comp_top_visible`](#wl_comp_top_visible), [`wl_comp_set_minimized`](#wl_comp_set_minimized), [`wl_comp_set_color`](#wl_comp_set_color), [`wlcomp_render`](#wlcomp_render), [`wl_comp_set_rect`](#wl_comp_set_rect), [`wl_comp_layout_tile`](#wl_comp_layout_tile), [`wlcomp_blit`](#wlcomp_blit), [`body`](#body), [`wl_scale_nearest`](#wl_scale_nearest), [`wl_attach_encode`](#wl_attach_encode), [`wl_attach_decode`](#wl_attach_decode), [`wl_commit_encode`](#wl_commit_encode), [`wl_commit_decode`](#wl_commit_decode), [`wl_clip_encode`](#wl_clip_encode), [`wl_clip_decode`](#wl_clip_decode), [`coords`](#coords), [`wl_ev_encode`](#wl_ev_encode), [`wl_ev_decode`](#wl_ev_decode), [`wl_ev_map`](#wl_ev_map), [`wl_client_init`](#wl_client_init), [`wl_client_surface`](#wl_client_surface), [`wl_client_pool`](#wl_client_pool), [`wl_stream_init`](#wl_stream_init), [`wl_stream_feed`](#wl_stream_feed), [`wl_stream_next`](#wl_stream_next), [`wl_stream_consume`](#wl_stream_consume), [`wl_iface_find`](#wl_iface_find), [`wl_comp_attach_buf`](#wl_comp_attach_buf), [`wl_dispatch`](#wl_dispatch)
+- **Functions:** [`wl_hdr_encode`](#wl_hdr_encode), [`wl_hdr_decode`](#wl_hdr_decode), [`wl_u32_encode`](#wl_u32_encode), [`wl_u32_decode`](#wl_u32_decode), [`wl_strlen_bounded`](#wl_strlen_bounded), [`wl_str_encode`](#wl_str_encode), [`wl_str_decode`](#wl_str_decode), [`wl_surface_id_valid`](#wl_surface_id_valid), [`wl_pool_id_valid`](#wl_pool_id_valid), [`wl_pool_fit`](#wl_pool_fit), [`wl_comp_init`](#wl_comp_init), [`wl_comp_refresh_active`](#wl_comp_refresh_active), [`wl_comp_add`](#wl_comp_add), [`wl_comp_remove`](#wl_comp_remove), [`wl_comp_focus`](#wl_comp_focus), [`wl_comp_hit`](#wl_comp_hit), [`wl_surface_hit_zone`](#wl_surface_hit_zone), [`wl_comp_top_visible`](#wl_comp_top_visible), [`wl_comp_set_minimized`](#wl_comp_set_minimized), [`wl_comp_set_color`](#wl_comp_set_color), [`wlcomp_render`](#wlcomp_render), [`wl_comp_set_rect`](#wl_comp_set_rect), [`wl_comp_layout_tile`](#wl_comp_layout_tile), [`wlcomp_blit`](#wlcomp_blit), [`body`](#body), [`wl_scale_nearest`](#wl_scale_nearest), [`rounded`](#rounded), [`wl_attach_encode`](#wl_attach_encode), [`wl_attach_decode`](#wl_attach_decode), [`wl_commit_encode`](#wl_commit_encode), [`wl_commit_decode`](#wl_commit_decode), [`wl_clip_encode`](#wl_clip_encode), [`wl_clip_decode`](#wl_clip_decode), [`coords`](#coords), [`wl_ev_encode`](#wl_ev_encode), [`wl_ev_decode`](#wl_ev_decode), [`wl_ev_map`](#wl_ev_map), [`wl_client_init`](#wl_client_init), [`wl_client_surface`](#wl_client_surface), [`wl_client_pool`](#wl_client_pool), [`wl_stream_init`](#wl_stream_init), [`wl_stream_feed`](#wl_stream_feed), [`wl_stream_next`](#wl_stream_next), [`wl_stream_consume`](#wl_stream_consume), [`wl_iface_find`](#wl_iface_find), [`wl_comp_attach_buf`](#wl_comp_attach_buf), [`wl_dispatch`](#wl_dispatch)
 - **Macros:** [`WL_MAX_MSG`](#wl_max_msg), [`WL_MAX_STR`](#wl_max_str), [`WL_MAX_SURFACES`](#wl_max_surfaces), [`WL_MAX_POOLS`](#wl_max_pools), [`WL_SURF_MAX_W`](#wl_surf_max_w), [`WL_POOL_MAX`](#wl_pool_max), [`WL_HDR_SZ`](#wl_hdr_sz), [`WL_ATTACH_SZ`](#wl_attach_sz), [`WL_COMMIT_SZ`](#wl_commit_sz), [`WL_ERR_OK`](#wl_err_ok), [`WL_ERR_BOUND`](#wl_err_bound), [`WL_ERR_TRUNC`](#wl_err_trunc), [`WL_ERR_SIZE`](#wl_err_size), [`WL_ERR_ID`](#wl_err_id), [`WL_ERR_STR`](#wl_err_str), [`WL_ERR_MORE`](#wl_err_more), [`WL_ID_DISPLAY`](#wl_id_display), [`WL_ID_REGISTRY`](#wl_id_registry), [`WL_ID_COMPOSITOR`](#wl_id_compositor), [`WL_ID_SHM`](#wl_id_shm), [`WL_ID_XDG_BASE`](#wl_id_xdg_base), [`WL_ID_SURFACE_BASE`](#wl_id_surface_base), [`WL_ID_POOL_BASE`](#wl_id_pool_base), [`WL_ID_BUFFER_BASE`](#wl_id_buffer_base), [`WL_OP_DISPLAY_GET_REGISTRY`](#wl_op_display_get_registry), [`WL_OP_REGISTRY_BIND`](#wl_op_registry_bind), [`WL_OP_COMPOSITOR_CREATE_SURFACE`](#wl_op_compositor_create_surface), [`WL_OP_SHM_CREATE_POOL`](#wl_op_shm_create_pool), [`WL_OP_POOL_CREATE_BUFFER`](#wl_op_pool_create_buffer), [`WL_OP_SURFACE_ATTACH`](#wl_op_surface_attach), [`WL_OP_SURFACE_COMMIT`](#wl_op_surface_commit), [`WL_OP_XDG_GET_TOPLEVEL`](#wl_op_xdg_get_toplevel), [`WL_CFG_DEFAULT`](#wl_cfg_default), [`WL_CLOSE_W`](#wl_close_w), [`WL_RESIZE_EDGE`](#wl_resize_edge), [`WL_TITLE_ACTIVE`](#wl_title_active), [`WL_TITLE_INACTIVE`](#wl_title_inactive), [`WL_CLOSE_INK`](#wl_close_ink), [`WL_HIT_NONE`](#wl_hit_none), [`WL_HIT_BODY`](#wl_hit_body), [`WL_HIT_TITLE`](#wl_hit_title), [`WL_HIT_CLOSE`](#wl_hit_close), [`WL_HIT_RESIZE`](#wl_hit_resize), [`WLCOMP_BG`](#wlcomp_bg), [`WLCOMP_BORDER`](#wlcomp_border), [`WL_ID_CLIPBOARD`](#wl_id_clipboard), [`WL_OP_CLIPBOARD_SET`](#wl_op_clipboard_set), [`WL_OP_CLIPBOARD_GET`](#wl_op_clipboard_get), [`WL_CLIP_MAX`](#wl_clip_max), [`WL_EV_MAGIC`](#wl_ev_magic), [`WL_EV_SC_MAX`](#wl_ev_sc_max), [`WL_EV_SZ`](#wl_ev_sz), [`WL_STREAM_CAP`](#wl_stream_cap), [`WL_IFACE_COUNT`](#wl_iface_count)
 
 ## Type Diagram
@@ -142,7 +142,7 @@ typedef struct
 
 ### `wl_ev_t`
 
-`struct` | [progs/wl/wl_mini.h:968](../../progs/wl/wl_mini.h#L968)
+`struct` | [progs/wl/wl_mini.h:1017](../../progs/wl/wl_mini.h#L1017)
 
 ```c
 typedef struct
@@ -154,7 +154,7 @@ typedef struct
 
 ### `wl_client_t`
 
-`struct` | [progs/wl/wl_mini.h:1086](../../progs/wl/wl_mini.h#L1086)
+`struct` | [progs/wl/wl_mini.h:1135](../../progs/wl/wl_mini.h#L1135)
 
 ```c
 typedef struct
@@ -166,7 +166,7 @@ typedef struct
 
 ### `wl_stream_t`
 
-`struct` | [progs/wl/wl_mini.h:1124](../../progs/wl/wl_mini.h#L1124)
+`struct` | [progs/wl/wl_mini.h:1173](../../progs/wl/wl_mini.h#L1173)
 
 ```c
 typedef struct
@@ -178,7 +178,7 @@ typedef struct
 
 ### `wl_iface_t`
 
-`struct` | [progs/wl/wl_mini.h:1179](../../progs/wl/wl_mini.h#L1179)
+`struct` | [progs/wl/wl_mini.h:1228](../../progs/wl/wl_mini.h#L1228)
 
 ```c
 typedef struct
@@ -840,11 +840,31 @@ A real compositor scales or clips; refusing would unmap every client the moment 
 
 ---
 
+<a id="rounded"></a>
+
+### `rounded`
+
+`function` | [progs/wl/wl_mini.h:823](../../progs/wl/wl_mini.h#L823)
+
+```c
+* result is rounded (v + 128) >> 8 per stage. Same fail-closed bounds * as the nearest path: nul...
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `v` |  |  |  |
+
+**Returns:** `* result is`
+
+---
+
 <a id="wl_attach_encode"></a>
 
 ### `wl_attach_encode`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:823](../../progs/wl/wl_mini.h#L823)
+`function` `inline` `static` | [progs/wl/wl_mini.h:872](../../progs/wl/wl_mini.h#L872)
 
 ```c
 static inline int wl_attach_encode(unsigned char *dst, int cap, unsigned int pool, int w, int h)
@@ -876,7 +896,7 @@ The client speaks it over the mailbox transport; the compositor decodes it befor
 
 ### `wl_attach_decode`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:842](../../progs/wl/wl_mini.h#L842)
+`function` `inline` `static` | [progs/wl/wl_mini.h:891](../../progs/wl/wl_mini.h#L891)
 
 ```c
 static inline int wl_attach_decode(const unsigned char *src, int len, unsigned int *pool, int *w, int *h)
@@ -904,7 +924,7 @@ static inline int wl_attach_decode(const unsigned char *src, int len, unsigned i
 
 ### `wl_commit_encode`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:870](../../progs/wl/wl_mini.h#L870)
+`function` `inline` `static` | [progs/wl/wl_mini.h:919](../../progs/wl/wl_mini.h#L919)
 
 ```c
 static inline int wl_commit_encode(unsigned char *dst, int cap, unsigned int id)
@@ -932,7 +952,7 @@ Wild ids fail closed, never focus a stranger.
 
 ### `wl_commit_decode`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:883](../../progs/wl/wl_mini.h#L883)
+`function` `inline` `static` | [progs/wl/wl_mini.h:932](../../progs/wl/wl_mini.h#L932)
 
 ```c
 static inline int wl_commit_decode(const unsigned char *src, int len, unsigned int *id)
@@ -956,7 +976,7 @@ static inline int wl_commit_decode(const unsigned char *src, int len, unsigned i
 
 ### `wl_clip_encode`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:907](../../progs/wl/wl_mini.h#L907)
+`function` `inline` `static` | [progs/wl/wl_mini.h:956](../../progs/wl/wl_mini.h#L956)
 
 ```c
 static inline int wl_clip_encode(unsigned char *dst, int cap, const unsigned char *text, unsigned n)
@@ -981,7 +1001,7 @@ static inline int wl_clip_encode(unsigned char *dst, int cap, const unsigned cha
 
 ### `wl_clip_decode`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:930](../../progs/wl/wl_mini.h#L930)
+`function` `inline` `static` | [progs/wl/wl_mini.h:979](../../progs/wl/wl_mini.h#L979)
 
 ```c
 static inline int wl_clip_decode(const unsigned char *src, int len, unsigned char *dst, int dcap, unsigned *n_out)
@@ -1007,7 +1027,7 @@ static inline int wl_clip_decode(const unsigned char *src, int len, unsigned cha
 
 ### `coords`
 
-`function` | [progs/wl/wl_mini.h:959](../../progs/wl/wl_mini.h#L959)
+`function` | [progs/wl/wl_mini.h:1008](../../progs/wl/wl_mini.h#L1008)
 
 ```c
 * coords (mapped by wl_ev_map, -1 when outside), wheel is a * monotonic total the client diffs, scancodes are raw Set-1 bytes * (E0 prefixes included) the client's own translator consumes. * A slow cl
@@ -1028,7 +1048,7 @@ static inline int wl_clip_decode(const unsigned char *src, int len, unsigned cha
 
 ### `wl_ev_encode`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:978](../../progs/wl/wl_mini.h#L978)
+`function` `inline` `static` | [progs/wl/wl_mini.h:1027](../../progs/wl/wl_mini.h#L1027)
 
 ```c
 static inline int wl_ev_encode(unsigned char *dst, int cap, const wl_ev_t *ev)
@@ -1052,7 +1072,7 @@ static inline int wl_ev_encode(unsigned char *dst, int cap, const wl_ev_t *ev)
 
 ### `wl_ev_decode`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:1008](../../progs/wl/wl_mini.h#L1008)
+`function` `inline` `static` | [progs/wl/wl_mini.h:1057](../../progs/wl/wl_mini.h#L1057)
 
 ```c
 static inline int wl_ev_decode(const unsigned char *src, int len, wl_ev_t *ev)
@@ -1076,7 +1096,7 @@ static inline int wl_ev_decode(const unsigned char *src, int len, wl_ev_t *ev)
 
 ### `wl_ev_map`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:1051](../../progs/wl/wl_mini.h#L1051)
+`function` `inline` `static` | [progs/wl/wl_mini.h:1100](../../progs/wl/wl_mini.h#L1100)
 
 ```c
 static inline int wl_ev_map(int fx, int fy, int sx, int sy, int sw, int sh, int rw, int rh, int *cx, int *cy)
@@ -1109,7 +1129,7 @@ The content area starts below the 1px border plus the title bar; the scale cover
 
 ### `wl_client_init`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:1092](../../progs/wl/wl_mini.h#L1092)
+`function` `inline` `static` | [progs/wl/wl_mini.h:1141](../../progs/wl/wl_mini.h#L1141)
 
 ```c
 static inline void wl_client_init(wl_client_t *cl)
@@ -1127,7 +1147,7 @@ static inline void wl_client_init(wl_client_t *cl)
 
 ### `wl_client_surface`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:1100](../../progs/wl/wl_mini.h#L1100)
+`function` `inline` `static` | [progs/wl/wl_mini.h:1149](../../progs/wl/wl_mini.h#L1149)
 
 ```c
 static inline int wl_client_surface(wl_client_t *cl, unsigned int *id)
@@ -1150,7 +1170,7 @@ static inline int wl_client_surface(wl_client_t *cl, unsigned int *id)
 
 ### `wl_client_pool`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:1109](../../progs/wl/wl_mini.h#L1109)
+`function` `inline` `static` | [progs/wl/wl_mini.h:1158](../../progs/wl/wl_mini.h#L1158)
 
 ```c
 static inline int wl_client_pool(wl_client_t *cl, unsigned int *id)
@@ -1173,7 +1193,7 @@ static inline int wl_client_pool(wl_client_t *cl, unsigned int *id)
 
 ### `wl_stream_init`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:1129](../../progs/wl/wl_mini.h#L1129)
+`function` `inline` `static` | [progs/wl/wl_mini.h:1178](../../progs/wl/wl_mini.h#L1178)
 
 ```c
 static inline void wl_stream_init(wl_stream_t *s)
@@ -1191,7 +1211,7 @@ static inline void wl_stream_init(wl_stream_t *s)
 
 ### `wl_stream_feed`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:1135](../../progs/wl/wl_mini.h#L1135)
+`function` `inline` `static` | [progs/wl/wl_mini.h:1184](../../progs/wl/wl_mini.h#L1184)
 
 ```c
 static inline int wl_stream_feed(wl_stream_t *s, const unsigned char *src, int n)
@@ -1213,7 +1233,7 @@ static inline int wl_stream_feed(wl_stream_t *s, const unsigned char *src, int n
 
 ### `wl_stream_next`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:1150](../../progs/wl/wl_mini.h#L1150)
+`function` `inline` `static` | [progs/wl/wl_mini.h:1199](../../progs/wl/wl_mini.h#L1199)
 
 ```c
 static inline int wl_stream_next(wl_stream_t *s, int *size)
@@ -1236,7 +1256,7 @@ static inline int wl_stream_next(wl_stream_t *s, int *size)
 
 ### `wl_stream_consume`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:1166](../../progs/wl/wl_mini.h#L1166)
+`function` `inline` `static` | [progs/wl/wl_mini.h:1215](../../progs/wl/wl_mini.h#L1215)
 
 ```c
 static inline int wl_stream_consume(wl_stream_t *s, int n)
@@ -1257,7 +1277,7 @@ static inline int wl_stream_consume(wl_stream_t *s, int n)
 
 ### `wl_iface_find`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:1187](../../progs/wl/wl_mini.h#L1187)
+`function` `inline` `static` | [progs/wl/wl_mini.h:1236](../../progs/wl/wl_mini.h#L1236)
 
 ```c
 static inline int wl_iface_find(const char *name)
@@ -1277,7 +1297,7 @@ static inline int wl_iface_find(const char *name)
 
 ### `wl_comp_attach_buf`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:1218](../../progs/wl/wl_mini.h#L1218)
+`function` `inline` `static` | [progs/wl/wl_mini.h:1267](../../progs/wl/wl_mini.h#L1267)
 
 ```c
 static inline int wl_comp_attach_buf(wl_comp_t *c, unsigned int id, unsigned int pool, int w, int h)
@@ -1309,7 +1329,7 @@ The pool id stands in for the passed fd miniOS cannot carry, validated here befo
 
 ### `wl_dispatch`
 
-`function` `inline` `static` | [progs/wl/wl_mini.h:1245](../../progs/wl/wl_mini.h#L1245)
+`function` `inline` `static` | [progs/wl/wl_mini.h:1294](../../progs/wl/wl_mini.h#L1294)
 
 ```c
 static inline int wl_dispatch(wl_comp_t *c, wl_client_t *cl, unsigned int id, unsigned int opcode, const unsigned char *arg, int alen)
@@ -1886,7 +1906,7 @@ Pure function, no syscalls: the guest points fb at the NK back-buffer, the host 
 
 ### `WL_ID_CLIPBOARD`
 
-`macro` | [progs/wl/wl_mini.h:902](../../progs/wl/wl_mini.h#L902)
+`macro` | [progs/wl/wl_mini.h:951](../../progs/wl/wl_mini.h#L951)
 
 ```c
 #define WL_ID_CLIPBOARD
@@ -1902,7 +1922,7 @@ One text slot per compositor, plain bytes (no NUL required), capped at WL_CLIP_M
 
 ### `WL_OP_CLIPBOARD_SET`
 
-`macro` | [progs/wl/wl_mini.h:903](../../progs/wl/wl_mini.h#L903)
+`macro` | [progs/wl/wl_mini.h:952](../../progs/wl/wl_mini.h#L952)
 
 ```c
 #define WL_OP_CLIPBOARD_SET
@@ -1914,7 +1934,7 @@ One text slot per compositor, plain bytes (no NUL required), capped at WL_CLIP_M
 
 ### `WL_OP_CLIPBOARD_GET`
 
-`macro` | [progs/wl/wl_mini.h:904](../../progs/wl/wl_mini.h#L904)
+`macro` | [progs/wl/wl_mini.h:953](../../progs/wl/wl_mini.h#L953)
 
 ```c
 #define WL_OP_CLIPBOARD_GET
@@ -1926,7 +1946,7 @@ One text slot per compositor, plain bytes (no NUL required), capped at WL_CLIP_M
 
 ### `WL_CLIP_MAX`
 
-`macro` | [progs/wl/wl_mini.h:905](../../progs/wl/wl_mini.h#L905)
+`macro` | [progs/wl/wl_mini.h:954](../../progs/wl/wl_mini.h#L954)
 
 ```c
 #define WL_CLIP_MAX
@@ -1938,7 +1958,7 @@ One text slot per compositor, plain bytes (no NUL required), capped at WL_CLIP_M
 
 ### `WL_EV_MAGIC`
 
-`macro` | [progs/wl/wl_mini.h:964](../../progs/wl/wl_mini.h#L964)
+`macro` | [progs/wl/wl_mini.h:1013](../../progs/wl/wl_mini.h#L1013)
 
 ```c
 #define WL_EV_MAGIC
@@ -1954,7 +1974,7 @@ The server owns PS/2 while it owns the display, so clients never touch the port 
 
 ### `WL_EV_SC_MAX`
 
-`macro` | [progs/wl/wl_mini.h:965](../../progs/wl/wl_mini.h#L965)
+`macro` | [progs/wl/wl_mini.h:1014](../../progs/wl/wl_mini.h#L1014)
 
 ```c
 #define WL_EV_SC_MAX
@@ -1966,7 +1986,7 @@ The server owns PS/2 while it owns the display, so clients never touch the port 
 
 ### `WL_EV_SZ`
 
-`macro` | [progs/wl/wl_mini.h:966](../../progs/wl/wl_mini.h#L966)
+`macro` | [progs/wl/wl_mini.h:1015](../../progs/wl/wl_mini.h#L1015)
 
 ```c
 #define WL_EV_SZ
@@ -1978,7 +1998,7 @@ The server owns PS/2 while it owns the display, so clients never touch the port 
 
 ### `WL_STREAM_CAP`
 
-`macro` | [progs/wl/wl_mini.h:1122](../../progs/wl/wl_mini.h#L1122)
+`macro` | [progs/wl/wl_mini.h:1171](../../progs/wl/wl_mini.h#L1171)
 
 ```c
 #define WL_STREAM_CAP
@@ -1994,7 +2014,7 @@ Bytes arrive split anywhere, even mid-header, so feed appends and next only repo
 
 ### `WL_IFACE_COUNT`
 
-`macro` | [progs/wl/wl_mini.h:1185](../../progs/wl/wl_mini.h#L1185)
+`macro` | [progs/wl/wl_mini.h:1234](../../progs/wl/wl_mini.h#L1234)
 
 ```c
 #define WL_IFACE_COUNT

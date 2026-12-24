@@ -1,500 +1,500 @@
-# Symbols (page 4 of 29)
+# Symbols (page 4 of 33)
 Previous: [SYMBOLS_p3.md](SYMBOLS_p3.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `hal_io_stub_lapic_eois` | variable | `headers/arch/x86/hal_io.h:184` | `extern unsigned hal_io_stub_lapic_eois;` |
-| `hal_io_stub_last_port` | variable | `headers/arch/x86/hal_io.h:180` | `extern unsigned hal_io_stub_last_port;` |
-| `hal_io_stub_last_val` | variable | `headers/arch/x86/hal_io.h:182` | `extern unsigned hal_io_stub_last_val;` |
-| `hal_io_stub_read_val` | variable | `headers/arch/x86/hal_io.h:186` | `extern unsigned char hal_io_stub_read_val;` |
-| `hal_io_stub_writes` | variable | `headers/arch/x86/hal_io.h:178` | `extern unsigned hal_io_stub_writes;` |
-| `hal_lapic_eoi` | function | `headers/arch/x86/hal_io.h:215` | `static inline void hal_lapic_eoi(void)` |
-| `hal_lapic_eoi` | function | `headers/arch/x86/hal_io.h:254` | `static inline void hal_lapic_eoi(void)` |
-| `hal_mmio_mb` | function | `headers/arch/x86/hal_io.h:171` | `static inline void hal_mmio_mb(void)` |
-| `hal_mmio_read16` | function | `headers/arch/x86/hal_io.h:139` | `static inline unsigned short hal_mmio_read16(const volatile unsigned short *addr)` |
-| `hal_mmio_read64` | function | `headers/arch/x86/hal_io.h:128` | `static inline unsigned long long hal_mmio_read64(const volatile unsigned long long *addr)` |
-| `hal_mmio_read8` | function | `headers/arch/x86/hal_io.h:150` | `static inline unsigned char hal_mmio_read8(const volatile unsigned char *addr)` |
-| `hal_mmio_rmb` | function | `headers/arch/x86/hal_io.h:166` | `static inline void hal_mmio_rmb(void)` |
-| `hal_mmio_wmb` | function | `headers/arch/x86/hal_io.h:161` | `static inline void hal_mmio_wmb(void)` |
-| `hal_mmio_write16` | function | `headers/arch/x86/hal_io.h:144` | `static inline void hal_mmio_write16(volatile unsigned short *addr,                               ...` |
-| `hal_mmio_write32` | function | `headers/arch/x86/hal_io.h:123` | `static inline void hal_mmio_write32(volatile unsigned *addr, unsigned val)` |
-| `hal_mmio_write64` | function | `headers/arch/x86/hal_io.h:133` | `static inline void hal_mmio_write64(volatile unsigned long long *addr,                           ...` |
-| `hal_mmio_write8` | function | `headers/arch/x86/hal_io.h:155` | `static inline void hal_mmio_write8(volatile unsigned char *addr,                                 ...` |
-| `hal_outb` | function | `headers/arch/x86/hal_io.h:189` | `static inline void hal_outb(unsigned short port, unsigned char val)` |
-| `hal_outb` | function | `headers/arch/x86/hal_io.h:230` | `static inline void hal_outb(unsigned short port, unsigned char val)` |
-| `hal_outw` | function | `headers/arch/x86/hal_io.h:202` | `static inline void hal_outw(unsigned short port, unsigned short val)` |
-| `hal_outw` | function | `headers/arch/x86/hal_io.h:242` | `static inline void hal_outw(unsigned short port, unsigned short val)` |
-| `hal_pic_eoi` | function | `headers/arch/x86/hal_io.h:220` | `static inline void hal_pic_eoi(int irq)` |
-| `hal_pic_eoi` | function | `headers/arch/x86/hal_io.h:259` | `static inline void hal_pic_eoi(int irq)` |
-| `ARCH_X86_MSR_H` | macro | `headers/arch/x86/msr.h:2` | `#define ARCH_X86_MSR_H` |
-| `MSR_FSBASE` | macro | `headers/arch/x86/msr.h:22` | `#define MSR_FSBASE` |
-| `MSR_GSBASE` | macro | `headers/arch/x86/msr.h:23` | `#define MSR_GSBASE` |
-| `MSR_KERNEL_GS_BASE` | macro | `headers/arch/x86/msr.h:24` | `#define MSR_KERNEL_GS_BASE` |
-| `MSR_LSTAR` | macro | `headers/arch/x86/msr.h:20` | `#define MSR_LSTAR` |
-| `MSR_SFMASK` | macro | `headers/arch/x86/msr.h:21` | `#define MSR_SFMASK` |
-| `MSR_STAR` | macro | `headers/arch/x86/msr.h:19` | `#define MSR_STAR` |
-| `rdmsr` | function | `headers/arch/x86/msr.h:13` | `static inline unsigned long rdmsr(unsigned msr)` |
-| `wrmsr` | function | `headers/arch/x86/msr.h:8` | `static inline void wrmsr(unsigned msr, unsigned long val)` |
-| `ARENA_DEFAULT_ALIGN` | macro | `headers/arena.h:38` | `#define ARENA_DEFAULT_ALIGN` |
-| `MINIOS_ARENA_H` | macro | `headers/arena.h:33` | `#define MINIOS_ARENA_H` |
-| `arena_align_up` | function | `headers/arena.h:62` | `static inline size_t arena_align_up(size_t n, size_t align)` |
-| `arena_alloc` | function | `headers/arena.h:81` | `static inline void *arena_alloc(arena_t *a, size_t size, size_t align)` |
-| `arena_bytes_for` | function | `headers/arena.h:74` | `static inline size_t arena_bytes_for(size_t count, size_t elem_size)` |
-| `arena_checkpoint` | function | `headers/arena.h:113` | `static inline size_t arena_checkpoint(const arena_t *a)` |
-| `arena_contains` | function | `headers/arena.h:128` | `static inline int arena_contains(const arena_t *a, const void *ptr)` |
-| `arena_free_bytes` | function | `headers/arena.h:101` | `static inline size_t arena_free_bytes(const arena_t *a)` |
-| `arena_init` | function | `headers/arena.h:48` | `static inline void arena_init(arena_t *a, void *block, size_t size)` |
-| `arena_reset` | function | `headers/arena.h:107` | `static inline void arena_reset(arena_t *a)` |
-| `arena_rewind` | function | `headers/arena.h:119` | `static inline int arena_rewind(arena_t *a, size_t checkpoint)` |
-| `arena_used` | function | `headers/arena.h:95` | `static inline size_t arena_used(const arena_t *a)` |
-| `kfree` | function | `headers/arena.h:25` | `* kfree(back);` |
-| `kmalloc` | function | `headers/arena.h:3` | `* * A bump arena serves one kmalloc (kernel) or malloc (ring-3) with pointer * bumps instead of N allocator round...` |
-| `minios_arena` | struct | `headers/arena.h:41` | `` |
-| `AUDIO_CHANNELS_MONO` | macro | `headers/audio.h:16` | `#define AUDIO_CHANNELS_MONO` |
-| `AUDIO_FORMAT_S16` | macro | `headers/audio.h:18` | `#define AUDIO_FORMAT_S16` |
-| `AUDIO_FORMAT_U8` | macro | `headers/audio.h:17` | `#define AUDIO_FORMAT_U8` |
-| `AUDIO_H` | macro | `headers/audio.h:2` | `#define AUDIO_H` |
-| `AUDIO_RATE_DEFAULT` | macro | `headers/audio.h:15` | `#define AUDIO_RATE_DEFAULT` |
-| `audio_get_volume` | function | `headers/audio.h:34` | `unsigned audio_get_volume(void);` |
-| `audio_init` | function | `headers/audio.h:21` | `int audio_init(void);` |
-| `audio_pcm_close` | function | `headers/audio.h:30` | `void audio_pcm_close(void);` |
-| `audio_pcm_open` | function | `headers/audio.h:27` | `int audio_pcm_open(unsigned rate, unsigned channels, unsigned format);` |
-| `audio_pcm_pump` | function | `headers/audio.h:29` | `void audio_pcm_pump(void);` |
-| `audio_pcm_submit` | function | `headers/audio.h:28` | `int audio_pcm_submit(const void *buf, unsigned len);` |
-| `audio_sb16_present` | function | `headers/audio.h:37` | `int audio_sb16_present(void);` |
-| `audio_set_volume` | function | `headers/audio.h:33` | `void audio_set_volume(unsigned volume);` |
-| `audio_stream_close` | function | `headers/audio.h:41` | `void audio_stream_close(int id);` |
-| `audio_stream_open` | function | `headers/audio.h:40` | `int audio_stream_open(void);` |
-| `audio_stream_submit` | function | `headers/audio.h:42` | `int audio_stream_submit(int id, const void *buf, unsigned len);` |
-| `audio_stream_volume` | function | `headers/audio.h:43` | `void audio_stream_volume(int id, unsigned char vol);` |
-| `audio_tone` | function | `headers/audio.h:24` | `void audio_tone(unsigned freq);` |
-| `AVATAR_DATA_H` | macro | `headers/avatar_data.h:6` | `#define AVATAR_DATA_H` |
-| `AVATAR_SIZE` | macro | `headers/avatar_data.h:8` | `#define AVATAR_SIZE` |
-| `BATCH_ERR_COUNT` | macro | `headers/batch.h:49` | `#define BATCH_ERR_COUNT` |
-| `BATCH_ERR_OPCODE` | macro | `headers/batch.h:51` | `#define BATCH_ERR_OPCODE` |
-| `BATCH_ERR_PTR` | macro | `headers/batch.h:50` | `#define BATCH_ERR_PTR` |
-| `BATCH_H` | macro | `headers/batch.h:2` | `#define BATCH_H` |
-| `BATCH_MAX_OPS` | macro | `headers/batch.h:41` | `#define BATCH_MAX_OPS` |
-| `BATCH_OK` | macro | `headers/batch.h:48` | `#define BATCH_OK` |
-| `BATCH_OP_GETPID` | macro | `headers/batch.h:46` | `#define BATCH_OP_GETPID` |
-| `BATCH_OP_NOP` | macro | `headers/batch.h:43` | `#define BATCH_OP_NOP` |
-| `BATCH_OP_TIME` | macro | `headers/batch.h:45` | `#define BATCH_OP_TIME` |
-| `BATCH_OP_YIELD` | macro | `headers/batch.h:44` | `#define BATCH_OP_YIELD` |
-| `batch_exec` | function | `headers/batch.h:62` | `long batch_exec(const batch_op_t *ops, long *results, int count, int *completed, batch_handler_t dispatch);` |
-| `batch_op_t` | struct | `headers/batch.h:53` | `` |
-| `BLOCK_H` | macro | `headers/block.h:2` | `#define BLOCK_H` |
-| `BLOCK_SHIFT` | macro | `headers/block.h:8` | `#define BLOCK_SHIFT` |
-| `BLOCK_SIZE` | macro | `headers/block.h:7` | `#define BLOCK_SIZE` |
-| `SECTORS_PER_BLOCK` | macro | `headers/block.h:9` | `#define SECTORS_PER_BLOCK` |
-| `block_disk_sectors` | function | `headers/block.h:40` | `unsigned long block_disk_sectors(void);` |
-| `block_flush` | function | `headers/block.h:27` | `void block_flush(void);` |
-| `block_init` | function | `headers/block.h:12` | `void block_init(void);` |
-| `block_read` | function | `headers/block.h:18` | `int block_read(unsigned int block_num, void *buf);` |
-| `block_read_multi` | function | `headers/block.h:23` | `int block_read_multi(unsigned int block_num, unsigned int count, void *buf);` |
-| `block_read_sectors` | function | `headers/block.h:37` | `int block_read_sectors(unsigned lba, unsigned count, void *buf);` |
-| `block_set_base` | function | `headers/block.h:15` | `void block_set_base(unsigned int lba_base);` |
-| `block_total` | function | `headers/block.h:30` | `unsigned int block_total(void);` |
-| `block_write` | function | `headers/block.h:19` | `int block_write(unsigned int block_num, const void *buf);` |
-| `block_write_multi` | function | `headers/block.h:24` | `int block_write_multi(unsigned int block_num, unsigned int count, const void *buf);` |
-| `CRED_EINVAL` | macro | `headers/cred.h:17` | `#define CRED_EINVAL` |
-| `CRED_EPERM` | macro | `headers/cred.h:16` | `#define CRED_EPERM` |
-| `CRED_H` | macro | `headers/cred.h:2` | `#define CRED_H` |
-| `CRED_ID_NONE` | macro | `headers/cred.h:15` | `#define CRED_ID_NONE` |
-| `CRED_NGROUPS_MAX` | macro | `headers/cred.h:18` | `#define CRED_NGROUPS_MAX` |
-| `CRED_ROOT` | macro | `headers/cred.h:14` | `#define CRED_ROOT` |
-| `cred_apply` | function | `headers/cred.h:56` | `int cred_apply(cred_t *c, cred_op_t op, uint32_t a, uint32_t b, uint32_t d, uint32_t *old_id);` |
-| `cred_exec` | function | `headers/cred.h:58` | `void cred_exec(cred_t *c, uint32_t file_uid, uint32_t file_gid, int setuid_bit, int setgid_bit);` |
-| `cred_in_group` | function | `headers/cred.h:55` | `int cred_in_group(const cred_t *c, uint32_t gid);` |
-| `cred_is_root` | function | `headers/cred.h:45` | `int cred_is_root(const cred_t *c);` |
-| `cred_root` | function | `headers/cred.h:44` | `void cred_root(cred_t *c);` |
-| `cred_setfsgid` | function | `headers/cred.h:53` | `uint32_t cred_setfsgid(cred_t *c, uint32_t gid);` |
-| `cred_setfsuid` | function | `headers/cred.h:52` | `uint32_t cred_setfsuid(cred_t *c, uint32_t uid);` |
-| `cred_setgid` | function | `headers/cred.h:47` | `int cred_setgid(cred_t *c, uint32_t gid);` |
-| `cred_setgroups` | function | `headers/cred.h:54` | `int cred_setgroups(cred_t *c, uint32_t n, const uint32_t *list);` |
-| `cred_setregid` | function | `headers/cred.h:49` | `int cred_setregid(cred_t *c, uint32_t rgid, uint32_t egid);` |
-| `cred_setresgid` | function | `headers/cred.h:51` | `int cred_setresgid(cred_t *c, uint32_t rgid, uint32_t egid, uint32_t sgid);` |
-| `cred_setresuid` | function | `headers/cred.h:50` | `int cred_setresuid(cred_t *c, uint32_t ruid, uint32_t euid, uint32_t suid);` |
-| `cred_setreuid` | function | `headers/cred.h:48` | `int cred_setreuid(cred_t *c, uint32_t ruid, uint32_t euid);` |
-| `cred_setuid` | function | `headers/cred.h:46` | `int cred_setuid(cred_t *c, uint32_t uid);` |
-| `cred_t` | struct | `headers/cred.h:20` | `` |
-| `DESKTOP_ICONS_H` | macro | `headers/desktop_icons.h:8` | `#define DESKTOP_ICONS_H` |
-| `ICON_EMBEDDED_H` | macro | `headers/desktop_icons.h:13` | `#define ICON_EMBEDDED_H` |
-| `ICON_EMBEDDED_W` | macro | `headers/desktop_icons.h:12` | `#define ICON_EMBEDDED_W` |
-| `DESKTOP_SHORTCUTS_H` | macro | `headers/desktop_shortcuts.h:13` | `#define DESKTOP_SHORTCUTS_H` |
-| `DOCK_BOUNCE_H` | macro | `headers/desktop_shortcuts.h:58` | `#define DOCK_BOUNCE_H` |
-| `DOCK_BOUNCE_TICKS` | macro | `headers/desktop_shortcuts.h:59` | `#define DOCK_BOUNCE_TICKS` |
-| `DOCK_CRYSTAL_STEP` | macro | `headers/desktop_shortcuts.h:41` | `#define DOCK_CRYSTAL_STEP` |
-| `DOCK_GAP` | macro | `headers/desktop_shortcuts.h:35` | `#define DOCK_GAP` |
-| `DOCK_LABEL_GAP` | macro | `headers/desktop_shortcuts.h:36` | `#define DOCK_LABEL_GAP` |
-| `DOCK_MAG_H` | macro | `headers/desktop_shortcuts.h:50` | `#define DOCK_MAG_H` |
-| `DOCK_MAG_REACH_CELLS` | macro | `headers/desktop_shortcuts.h:51` | `#define DOCK_MAG_REACH_CELLS` |
-| `DOCK_MAG_TICKS` | macro | `headers/desktop_shortcuts.h:52` | `#define DOCK_MAG_TICKS` |
-| `DOCK_MAG_W` | macro | `headers/desktop_shortcuts.h:49` | `#define DOCK_MAG_W` |
-| `DOCK_PAD_X` | macro | `headers/desktop_shortcuts.h:33` | `#define DOCK_PAD_X` |
-| `DOCK_PAD_Y` | macro | `headers/desktop_shortcuts.h:34` | `#define DOCK_PAD_Y` |
-| `ICON_H` | macro | `headers/desktop_shortcuts.h:25` | `#define ICON_H` |
-| `ICON_LABEL_H` | macro | `headers/desktop_shortcuts.h:28` | `#define ICON_LABEL_H` |
-| `ICON_PAD_X` | macro | `headers/desktop_shortcuts.h:26` | `#define ICON_PAD_X` |
-| `ICON_PAD_Y` | macro | `headers/desktop_shortcuts.h:27` | `#define ICON_PAD_Y` |
-| `ICON_PAL_BASE` | macro | `headers/desktop_shortcuts.h:66` | `#define ICON_PAL_BASE` |
-| `ICON_PAL_SIZE` | macro | `headers/desktop_shortcuts.h:67` | `#define ICON_PAL_SIZE` |
-| `ICON_W` | macro | `headers/desktop_shortcuts.h:24` | `#define ICON_W` |
-| `MAX_SHORTCUTS` | macro | `headers/desktop_shortcuts.h:18` | `#define MAX_SHORTCUTS` |
-| `SHORTCUT_CMD_LEN` | macro | `headers/desktop_shortcuts.h:20` | `#define SHORTCUT_CMD_LEN` |
-| `SHORTCUT_NAME_LEN` | macro | `headers/desktop_shortcuts.h:19` | `#define SHORTCUT_NAME_LEN` |
-| `SHORTCUT_PATH_LEN` | macro | `headers/desktop_shortcuts.h:21` | `#define SHORTCUT_PATH_LEN` |
-| `desktop_shortcut` | struct | `headers/desktop_shortcuts.h:73` | `` |
-| `desktop_shortcuts_draw` | function | `headers/desktop_shortcuts.h:86` | `void desktop_shortcuts_draw(void);` |
-| `desktop_shortcuts_hit_test` | function | `headers/desktop_shortcuts.h:90` | `const char *desktop_shortcuts_hit_test(int mx, int my);` |
-| `desktop_shortcuts_load` | function | `headers/desktop_shortcuts.h:83` | `void desktop_shortcuts_load(void);` |
-| `DEV_MAX` | macro | `headers/driver.h:19` | `#define DEV_MAX` |
-| `DEV_NAME_LEN` | macro | `headers/driver.h:18` | `#define DEV_NAME_LEN` |
-| `DEV_TYPE_AUDIO` | macro | `headers/driver.h:22` | `#define DEV_TYPE_AUDIO` |
-| `DEV_TYPE_BLOCK` | macro | `headers/driver.h:21` | `#define DEV_TYPE_BLOCK` |
-| `DEV_TYPE_CHAR` | macro | `headers/driver.h:24` | `#define DEV_TYPE_CHAR` |
-| `DEV_TYPE_NET` | macro | `headers/driver.h:23` | `#define DEV_TYPE_NET` |
-| `DRIVER_H` | macro | `headers/driver.h:2` | `#define DRIVER_H` |
-| `audio_ops_t` | struct | `headers/driver.h:37` | `` |
-| `block_ops_t` | struct | `headers/driver.h:28` | `` |
-| `device` | struct | `headers/driver.h:48` | `` |
-| `device_count` | function | `headers/driver.h:59` | `int device_count(void);` |
-| `device_find` | function | `headers/driver.h:57` | `device_t *device_find(const char *name);` |
-| `device_find_by_type` | function | `headers/driver.h:58` | `device_t *device_find_by_type(int type);` |
-| `device_register` | function | `headers/driver.h:56` | `int device_register(device_t *dev);` |
-| `device_reset` | function | `headers/driver.h:60` | `void device_reset(void);` |
-| `device_t` | type_alias | `headers/driver.h:25` | `typedef struct device device_t;` |
-| `DRIVERS_AHCI_H` | macro | `headers/drivers/ahci.h:11` | `#define DRIVERS_AHCI_H` |
-| `ahci_init` | function | `headers/drivers/ahci.h:16` | `int ahci_init(void);` |
-| `ahci_note` | function | `headers/drivers/ahci.h:31` | `const char *ahci_note(void);` |
-| `ahci_port` | function | `headers/drivers/ahci.h:25` | `int ahci_port(void);` |
-| `ahci_ports_implemented` | function | `headers/drivers/ahci.h:28` | `unsigned ahci_ports_implemented(void);` |
-| `ahci_present` | function | `headers/drivers/ahci.h:19` | `int ahci_present(void);` |
-| `ahci_read_sectors` | function | `headers/drivers/ahci.h:40` | `int ahci_read_sectors(unsigned lba, unsigned count, void *buf);` |
-| `ahci_register_device` | function | `headers/drivers/ahci.h:48` | `void ahci_register_device(void);` |
-| `ahci_sectors` | function | `headers/drivers/ahci.h:34` | `unsigned long ahci_sectors(void);` |
-| `ahci_version` | function | `headers/drivers/ahci.h:22` | `unsigned ahci_version(void);` |
-| `ahci_write_sectors` | function | `headers/drivers/ahci.h:45` | `int ahci_write_sectors(unsigned lba, unsigned count, const void *buf);` |
-| `KBD_H` | macro | `headers/drivers/kbd.h:2` | `#define KBD_H` |
-| `KBD_LAYOUT_EN` | macro | `headers/drivers/kbd.h:6` | `#define KBD_LAYOUT_EN` |
-| `KBD_LAYOUT_ES` | macro | `headers/drivers/kbd.h:7` | `#define KBD_LAYOUT_ES` |
-| `kbd_available` | function | `headers/drivers/kbd.h:9` | `int kbd_available(void);` |
-| `kbd_drop_counts` | function | `headers/drivers/kbd.h:32` | `void kbd_drop_counts(unsigned long *cooked, unsigned long *raw);` |
-| `kbd_e0_get` | function | `headers/drivers/kbd.h:40` | `int kbd_e0_get(void);` |
-| `kbd_e0_set` | function | `headers/drivers/kbd.h:41` | `void kbd_e0_set(int v);` |
-| `kbd_feed_scancode` | function | `headers/drivers/kbd.h:11` | `int kbd_feed_scancode(unsigned char sc);` |
-| `kbd_flush_all` | function | `headers/drivers/kbd.h:42` | `void kbd_flush_all(void);` |
-| `kbd_get_layout` | function | `headers/drivers/kbd.h:15` | `int kbd_get_layout(void);` |
-| `kbd_q_empty` | function | `headers/drivers/kbd.h:27` | `int kbd_q_empty(void);` |
-| `kbd_q_pop` | function | `headers/drivers/kbd.h:28` | `int kbd_q_pop(void);` |
-| `kbd_q_push` | function | `headers/drivers/kbd.h:29` | `void kbd_q_push(unsigned char c);` |
-| `kbd_raw_empty` | function | `headers/drivers/kbd.h:37` | `int kbd_raw_empty(void);` |
-| `kbd_raw_flush` | function | `headers/drivers/kbd.h:43` | `void kbd_raw_flush(void);` |
-| `kbd_raw_mode_get` | function | `headers/drivers/kbd.h:35` | `int kbd_raw_mode_get(void);` |
-| `kbd_raw_mode_set` | function | `headers/drivers/kbd.h:36` | `void kbd_raw_mode_set(int on);` |
-| `kbd_raw_pop` | function | `headers/drivers/kbd.h:38` | `int kbd_raw_pop(void);` |
-| `kbd_raw_push_byte` | function | `headers/drivers/kbd.h:39` | `void kbd_raw_push_byte(unsigned char c);` |
-| `kbd_read` | function | `headers/drivers/kbd.h:10` | `int kbd_read(void);` |
-| `kbd_reset_for_shell` | function | `headers/drivers/kbd.h:12` | `void kbd_reset_for_shell(void);` |
-| `kbd_set_layout` | function | `headers/drivers/kbd.h:16` | `void kbd_set_layout(int layout);` |
-| `kbd_sys_raw_filter` | function | `headers/drivers/kbd.h:50` | `int kbd_sys_raw_filter(unsigned char sc);` |
-| `kbd_toggle_layout` | function | `headers/drivers/kbd.h:17` | `void kbd_toggle_layout(void);` |
-| `MODIFIERS_H` | macro | `headers/drivers/modifiers.h:2` | `#define MODIFIERS_H` |
-| `MOD_ALT` | macro | `headers/drivers/modifiers.h:32` | `#define MOD_ALT` |
-| `MOD_ALTGR` | macro | `headers/drivers/modifiers.h:33` | `#define MOD_ALTGR` |
-| `MOD_CTRL` | macro | `headers/drivers/modifiers.h:31` | `#define MOD_CTRL` |
-| `MOD_SHIFT` | macro | `headers/drivers/modifiers.h:30` | `#define MOD_SHIFT` |
-| `MOD_SUPER` | macro | `headers/drivers/modifiers.h:34` | `#define MOD_SUPER` |
-| `modifier_keys_t` | struct | `headers/drivers/modifiers.h:19` | `` |
-| `modifier_state_t` | struct | `headers/drivers/modifiers.h:5` | `` |
-| `modifiers_init` | function | `headers/drivers/modifiers.h:37` | `static inline void modifiers_init(modifier_state_t *st)` |
-| `modifiers_match` | function | `headers/drivers/modifiers.h:92` | `static inline int modifiers_match(const modifier_state_t *st, int mask)` |
-| `modifiers_update` | function | `headers/drivers/modifiers.h:54` | `static inline int modifiers_update(const modifier_keys_t *keys,                                  ...` |
-| `MOUSE_H` | macro | `headers/drivers/mouse.h:2` | `#define MOUSE_H` |
-| `mouse_disable` | function | `headers/drivers/mouse.h:14` | `void mouse_disable(void);` |
-| `mouse_enable` | function | `headers/drivers/mouse.h:17` | `void mouse_enable(void);` |
-| `mouse_hw_init` | function | `headers/drivers/mouse.h:11` | `void mouse_hw_init(void);` |
-| `DRIVERS_NVME_H` | macro | `headers/drivers/nvme.h:2` | `#define DRIVERS_NVME_H` |
-| `nvme_init` | function | `headers/drivers/nvme.h:4` | `int nvme_init(void);` |
-| `nvme_note` | function | `headers/drivers/nvme.h:7` | `const char *nvme_note(void);` |
-| `nvme_present` | function | `headers/drivers/nvme.h:5` | `int nvme_present(void);` |
-| `nvme_read_sectors` | function | `headers/drivers/nvme.h:9` | `int nvme_read_sectors(unsigned lba, unsigned count, void *buf);` |
-| `nvme_sectors` | function | `headers/drivers/nvme.h:8` | `unsigned long nvme_sectors(void);` |
-| `nvme_version` | function | `headers/drivers/nvme.h:6` | `unsigned nvme_version(void);` |
-| `DRIVERS_PCI_H` | macro | `headers/drivers/pci.h:11` | `#define DRIVERS_PCI_H` |
-| `PCI_ABSENT_ID` | macro | `headers/drivers/pci.h:44` | `#define PCI_ABSENT_ID` |
-| `PCI_BAR_64BIT` | macro | `headers/drivers/pci.h:39` | `#define PCI_BAR_64BIT` |
-| `PCI_BAR_ADDR_MASK` | macro | `headers/drivers/pci.h:41` | `#define PCI_BAR_ADDR_MASK` |
-| `PCI_BAR_IO` | macro | `headers/drivers/pci.h:38` | `#define PCI_BAR_IO` |
-| `PCI_BAR_PREFETCH` | macro | `headers/drivers/pci.h:40` | `#define PCI_BAR_PREFETCH` |
-| `PCI_BAR_TYPE_MASK` | macro | `headers/drivers/pci.h:37` | `#define PCI_BAR_TYPE_MASK` |
-| `PCI_CFG_ADDR` | macro | `headers/drivers/pci.h:13` | `#define PCI_CFG_ADDR` |
-| `PCI_CFG_DATA` | macro | `headers/drivers/pci.h:14` | `#define PCI_CFG_DATA` |
-| `PCI_CLASS_ANY` | macro | `headers/drivers/pci.h:62` | `#define PCI_CLASS_ANY` |
-| `PCI_CLASS_BRIDGE` | macro | `headers/drivers/pci.h:55` | `#define PCI_CLASS_BRIDGE` |
-| `PCI_CLASS_MAX_PASSES` | macro | `headers/drivers/pci.h:68` | `#define PCI_CLASS_MAX_PASSES` |
-| `PCI_CLASS_XHCI` | macro | `headers/drivers/pci.h:57` | `#define PCI_CLASS_XHCI` |
-| `PCI_COMMAND_BUS_MASTER` | macro | `headers/drivers/pci.h:34` | `#define PCI_COMMAND_BUS_MASTER` |
-| `PCI_COMMAND_IO` | macro | `headers/drivers/pci.h:32` | `#define PCI_COMMAND_IO` |
-| `PCI_COMMAND_MEMORY` | macro | `headers/drivers/pci.h:33` | `#define PCI_COMMAND_MEMORY` |
-| `PCI_HDR_TYPE_BRIDGE` | macro | `headers/drivers/pci.h:47` | `#define PCI_HDR_TYPE_BRIDGE` |
-| `PCI_HEADER_MULTIFUNC` | macro | `headers/drivers/pci.h:45` | `#define PCI_HEADER_MULTIFUNC` |
-| `PCI_HEADER_TYPE_MASK` | macro | `headers/drivers/pci.h:46` | `#define PCI_HEADER_TYPE_MASK` |
-| `PCI_MAX_BUS` | macro | `headers/drivers/pci.h:15` | `#define PCI_MAX_BUS` |
-| `PCI_MAX_DEV` | macro | `headers/drivers/pci.h:16` | `#define PCI_MAX_DEV` |
-| `PCI_MAX_FUNC` | macro | `headers/drivers/pci.h:17` | `#define PCI_MAX_FUNC` |
-| `PCI_PROGIF_XHCI` | macro | `headers/drivers/pci.h:59` | `#define PCI_PROGIF_XHCI` |
-| `PCI_REG_BAR0` | macro | `headers/drivers/pci.h:25` | `#define PCI_REG_BAR0` |
-| `PCI_REG_BAR_COUNT` | macro | `headers/drivers/pci.h:29` | `#define PCI_REG_BAR_COUNT` |
-| `PCI_REG_BRIDGE_SECONDARY` | macro | `headers/drivers/pci.h:27` | `#define PCI_REG_BRIDGE_SECONDARY` |
-| `PCI_REG_CAP_PTR` | macro | `headers/drivers/pci.h:28` | `#define PCI_REG_CAP_PTR` |
-| `PCI_REG_CARD_BUS` | macro | `headers/drivers/pci.h:26` | `#define PCI_REG_CARD_BUS` |
-| `PCI_REG_CLASS_PROGIF` | macro | `headers/drivers/pci.h:23` | `#define PCI_REG_CLASS_PROGIF` |
-| `PCI_REG_CLASS_REV` | macro | `headers/drivers/pci.h:22` | `#define PCI_REG_CLASS_REV` |
-| `PCI_REG_COMMAND` | macro | `headers/drivers/pci.h:21` | `#define PCI_REG_COMMAND` |
-| `PCI_REG_HEADER_TYPE` | macro | `headers/drivers/pci.h:24` | `#define PCI_REG_HEADER_TYPE` |
-| `PCI_REG_VENDOR_ID` | macro | `headers/drivers/pci.h:20` | `#define PCI_REG_VENDOR_ID` |
-| `PCI_SUBCLASS_PCI_BRIDGE` | macro | `headers/drivers/pci.h:56` | `#define PCI_SUBCLASS_PCI_BRIDGE` |
-| `PCI_SUBCLASS_XHCI` | macro | `headers/drivers/pci.h:58` | `#define PCI_SUBCLASS_XHCI` |
-| `number` | function | `headers/drivers/pci.h:186` | `* bus number (a bridge on any function, since PCIe root ports are functions  * of one multifuncti...` |
-| `pci_bar_base` | function | `headers/drivers/pci.h:412` | `static inline unsigned long long pci_bar_base(unsigned bus, unsigned dev,         unsigned func, ...` |
-| `pci_bar_count` | function | `headers/drivers/pci.h:254` | `static inline unsigned pci_bar_count(unsigned bus, unsigned dev, unsigned func,         void (*ou...` |
-| `pci_bar_ctz32` | function | `headers/drivers/pci.h:290` | `static inline unsigned pci_bar_ctz32(unsigned val)` |
-| `pci_bar_is_64bit` | function | `headers/drivers/pci.h:280` | `static inline int pci_bar_is_64bit(unsigned bus, unsigned dev, unsigned func,         unsigned ba...` |
-| `pci_bar_is_io` | function | `headers/drivers/pci.h:269` | `static inline int pci_bar_is_io(unsigned bus, unsigned dev, unsigned func,         unsigned bar, ...` |
-| `pci_bar_relocate` | function | `headers/drivers/pci.h:388` | `static inline int pci_bar_relocate(unsigned bus, unsigned dev, unsigned func,         unsigned ba...` |
-| `pci_bar_restore` | function | `headers/drivers/pci.h:430` | `static inline void pci_bar_restore(unsigned bus, unsigned dev,         unsigned func, unsigned ba...` |
-| `pci_bar_size` | function | `headers/drivers/pci.h:352` | `static inline unsigned long long pci_bar_size(unsigned bus, unsigned dev,         unsigned func, ...` |
-| `pci_bar_size_from_mask` | function | `headers/drivers/pci.h:321` | `static inline unsigned long long pci_bar_size_from_mask(unsigned long long mask)` |
-| `pci_bdf_t` | struct | `headers/drivers/pci.h:71` | `` |
-| `pci_cfg_read` | function | `headers/drivers/pci.h:80` | `static inline unsigned pci_cfg_read(unsigned bus, unsigned dev,         unsigned func, unsigned r...` |
-| `pci_cfg_read8` | function | `headers/drivers/pci.h:100` | `static inline unsigned char pci_cfg_read8(unsigned bus, unsigned dev,         unsigned func, unsi...` |
-| `pci_cfg_write` | function | `headers/drivers/pci.h:90` | `static inline void pci_cfg_write(unsigned bus, unsigned dev,         unsigned func, unsigned reg,...` |
-| `pci_cfg_write8` | function | `headers/drivers/pci.h:109` | `static inline void pci_cfg_write8(unsigned bus, unsigned dev,         unsigned func, unsigned reg...` |
-| `pci_find` | function | `headers/drivers/pci.h:170` | `static inline int pci_find(unsigned vendor, unsigned device,         unsigned (*inl)(unsigned sho...` |
-| `pci_is_multifunction` | function | `headers/drivers/pci.h:156` | `static inline int pci_is_multifunction(unsigned bus, unsigned dev,         void (*outl)(unsigned ...` |
-| `pci_present` | function | `headers/drivers/pci.h:122` | `static inline int pci_present(unsigned bus, unsigned dev, unsigned func,         void (*outl)(uns...` |
-| `xHCI` | function | `headers/drivers/pci.h:134` | `* base class: an xHCI (0x0C/0x03/0x30) would look for class 0x03, and a PCI  * bridge (0x06/0x04)...` |
-| `DRIVERS_USBBLK_H` | macro | `headers/drivers/usbblk.h:11` | `#define DRIVERS_USBBLK_H` |
-| `UBK_BLOCK_SIZE` | macro | `headers/drivers/usbblk.h:14` | `#define UBK_BLOCK_SIZE` |
-| `UBK_MAX_BLOCKS` | macro | `headers/drivers/usbblk.h:15` | `#define UBK_MAX_BLOCKS` |
-| `UBK_MAX_SECTORS` | macro | `headers/drivers/usbblk.h:16` | `#define UBK_MAX_SECTORS` |
-| `ubk_build_cbw` | function | `headers/drivers/usbblk.h:52` | `void ubk_build_cbw(unsigned char *out, unsigned tag, unsigned long lba, unsigned blocks, int read, int data_len);` |
-| `ubk_check_csw` | function | `headers/drivers/usbblk.h:60` | `int ubk_check_csw(const unsigned char *csw, unsigned tag, unsigned expect_len);` |
-| `ubk_counters` | function | `headers/drivers/usbblk.h:46` | `void ubk_counters(ubk_counters_t *out);` |
-| `ubk_counters_t` | struct | `headers/drivers/usbblk.h:37` | `` |
-| `ubk_init` | function | `headers/drivers/usbblk.h:21` | `int ubk_init(void);` |
-| `ubk_present` | function | `headers/drivers/usbblk.h:24` | `int ubk_present(void);` |
-| `ubk_read_sectors` | function | `headers/drivers/usbblk.h:32` | `int ubk_read_sectors(unsigned long lba, unsigned count, void *buf);` |
-| `ubk_sectors` | function | `headers/drivers/usbblk.h:27` | `unsigned long ubk_sectors(void);` |
-| `ubk_write_sectors` | function | `headers/drivers/usbblk.h:33` | `int ubk_write_sectors(unsigned long lba, unsigned count, const void *buf);` |
-| `DRIVERS_USBHID_H` | macro | `headers/drivers/usbhid.h:12` | `#define DRIVERS_USBHID_H` |
-| `HID_KBD_REPORT_LEN` | macro | `headers/drivers/usbhid.h:29` | `#define HID_KBD_REPORT_LEN` |
-| `HID_KBD_SLOTS` | macro | `headers/drivers/usbhid.h:30` | `#define HID_KBD_SLOTS` |
-| `HID_MODIFIER_BIT` | macro | `headers/drivers/usbhid.h:17` | `#define HID_MODIFIER_BIT(n)` |
-| `HID_MOD_LEFT_ALT` | macro | `headers/drivers/usbhid.h:20` | `#define HID_MOD_LEFT_ALT` |
-| `HID_MOD_LEFT_CTRL` | macro | `headers/drivers/usbhid.h:18` | `#define HID_MOD_LEFT_CTRL` |
-| `HID_MOD_LEFT_GUI` | macro | `headers/drivers/usbhid.h:21` | `#define HID_MOD_LEFT_GUI` |
-| `HID_MOD_LEFT_SHIFT` | macro | `headers/drivers/usbhid.h:19` | `#define HID_MOD_LEFT_SHIFT` |
-| `HID_MOD_RIGHT_ALT` | macro | `headers/drivers/usbhid.h:24` | `#define HID_MOD_RIGHT_ALT` |
-| `HID_MOD_RIGHT_CTRL` | macro | `headers/drivers/usbhid.h:22` | `#define HID_MOD_RIGHT_CTRL` |
-| `HID_MOD_RIGHT_GUI` | macro | `headers/drivers/usbhid.h:25` | `#define HID_MOD_RIGHT_GUI` |
-| `HID_MOD_RIGHT_SHIFT` | macro | `headers/drivers/usbhid.h:23` | `#define HID_MOD_RIGHT_SHIFT` |
-| `HID_MOUSE_BUTTON_MASK` | macro | `headers/drivers/usbhid.h:37` | `#define HID_MOUSE_BUTTON_MASK` |
-| `HID_MOUSE_REPORT_LEN` | macro | `headers/drivers/usbhid.h:36` | `#define HID_MOUSE_REPORT_LEN` |
-| `HID_PROTOCOL_BOOT` | macro | `headers/drivers/usbhid.h:55` | `#define HID_PROTOCOL_BOOT` |
-| `HID_REQ_SET_PROTOCOL` | macro | `headers/drivers/usbhid.h:54` | `#define HID_REQ_SET_PROTOCOL` |
-| `HID_USAGE_MAX` | macro | `headers/drivers/usbhid.h:16` | `#define HID_USAGE_MAX` |
-| `HID_USAGE_MIN` | macro | `headers/drivers/usbhid.h:15` | `#define HID_USAGE_MIN` |
-| `USBHID_MAX_REPORT_LEN` | macro | `headers/drivers/usbhid.h:41` | `#define USBHID_MAX_REPORT_LEN` |
-| `USBHID_PROTO_NONE` | macro | `headers/drivers/usbhid.h:51` | `#define USBHID_PROTO_NONE` |
-| `USBHID_TRUNCATED` | macro | `headers/drivers/usbhid.h:46` | `#define USBHID_TRUNCATED` |
-| `usbhid_counters` | function | `headers/drivers/usbhid.h:116` | `void usbhid_counters(usbhid_counters_t *out);` |
-| `usbhid_counters_t` | struct | `headers/drivers/usbhid.h:108` | `` |
-| `usbhid_init` | function | `headers/drivers/usbhid.h:60` | `int usbhid_init(void);` |
-| `usbhid_kbd_scancodes` | function | `headers/drivers/usbhid.h:94` | `int usbhid_kbd_scancodes(const unsigned char prev[HID_KBD_REPORT_LEN], const unsigned char cur[HID_KBD_REPORT_LEN]...` |
-| `usbhid_keyboard_present` | function | `headers/drivers/usbhid.h:76` | `int usbhid_keyboard_present(void);` |
-| `usbhid_mouse_decode` | function | `headers/drivers/usbhid.h:102` | `void usbhid_mouse_decode(const unsigned char prev[HID_MOUSE_REPORT_LEN], const unsigned char...` |
-| `usbhid_mouse_present` | function | `headers/drivers/usbhid.h:79` | `int usbhid_mouse_present(void);` |
-| `usbhid_poll` | function | `headers/drivers/usbhid.h:71` | `int usbhid_poll(void);` |
-| `usbhid_poll_keyboard` | function | `headers/drivers/usbhid.h:64` | `int usbhid_poll_keyboard(void);` |
-| `usbhid_poll_mouse` | function | `headers/drivers/usbhid.h:68` | `int usbhid_poll_mouse(void);` |
-| `usbhid_press_kbd_report` | function | `headers/drivers/usbhid.h:84` | `int usbhid_press_kbd_report(const unsigned char report[HID_KBD_REPORT_LEN]);` |
-| `usbhid_set1_from_usage` | function | `headers/drivers/usbhid.h:127` | `int usbhid_set1_from_usage(unsigned usage, unsigned char *sc, int *e0);` |
-| `DRIVERS_VIRTIO_BLK_H` | macro | `headers/drivers/virtio_blk.h:9` | `#define DRIVERS_VIRTIO_BLK_H` |
-| `vblk_init` | function | `headers/drivers/virtio_blk.h:11` | `int vblk_init(void);` |
-| `vblk_present` | function | `headers/drivers/virtio_blk.h:12` | `int vblk_present(void);` |
-| `vblk_read_sectors` | function | `headers/drivers/virtio_blk.h:14` | `int vblk_read_sectors(unsigned lba, unsigned count, void *buf);` |
-| `vblk_register_device` | function | `headers/drivers/virtio_blk.h:18` | `void vblk_register_device(void);` |
-| `vblk_sectors` | function | `headers/drivers/virtio_blk.h:13` | `unsigned long vblk_sectors(void);` |
-| `vblk_write_sectors` | function | `headers/drivers/virtio_blk.h:15` | `int vblk_write_sectors(unsigned lba, unsigned count, const void *buf);` |
-| `DRIVERS_VIRTIO_NET_H` | macro | `headers/drivers/virtio_net.h:10` | `#define DRIVERS_VIRTIO_NET_H` |
-| `failure` | function | `headers/drivers/virtio_net.h:22` | `* 0 on failure (no device, oversize, or TX deadline expiry). Pads * short frames to 60 bytes like the rtl8139 path....` |
-| `vnet_counters` | function | `headers/drivers/virtio_net.h:37` | `void vnet_counters(unsigned int *tx_frames, unsigned int *rx_frames);` |
-| `vnet_get_mac` | function | `headers/drivers/virtio_net.h:31` | `void vnet_get_mac(unsigned char out[6]);` |
-| `vnet_init` | function | `headers/drivers/virtio_net.h:16` | `int vnet_init(void);` |
-| `vnet_iobase` | function | `headers/drivers/virtio_net.h:34` | `unsigned short vnet_iobase(void);` |
-| `vnet_link_up` | function | `headers/drivers/virtio_net.h:40` | `int vnet_link_up(void);` |
-| `vnet_poll` | function | `headers/drivers/virtio_net.h:28` | `void vnet_poll(void);` |
-| `vnet_present` | function | `headers/drivers/virtio_net.h:19` | `int vnet_present(void);` |
-| `DRIVERS_XHCI_H` | macro | `headers/drivers/xhci.h:23` | `#define DRIVERS_XHCI_H` |
-| `XHC_CAPLENGTH_MIN` | macro | `headers/drivers/xhci.h:68` | `#define XHC_CAPLENGTH_MIN` |
-| `XHC_CLASS_HID` | macro | `headers/drivers/xhci.h:86` | `#define XHC_CLASS_HID` |
-| `XHC_CLASS_MASS_STORAGE` | macro | `headers/drivers/xhci.h:88` | `#define XHC_CLASS_MASS_STORAGE` |
-| `XHC_CMD_BUDGET_MS` | macro | `headers/drivers/xhci.h:62` | `#define XHC_CMD_BUDGET_MS` |
-| `XHC_EP_BULK` | macro | `headers/drivers/xhci.h:79` | `#define XHC_EP_BULK` |
-| `XHC_EP_CONTROL` | macro | `headers/drivers/xhci.h:77` | `#define XHC_EP_CONTROL` |
-| `XHC_EP_DIR_IN` | macro | `headers/drivers/xhci.h:83` | `#define XHC_EP_DIR_IN` |
-| `XHC_EP_INDEX_LIMIT` | macro | `headers/drivers/xhci.h:43` | `#define XHC_EP_INDEX_LIMIT` |
-| `XHC_EP_INTERRUPT` | macro | `headers/drivers/xhci.h:80` | `#define XHC_EP_INTERRUPT` |
-| `XHC_EP_ISOCHRONOUS` | macro | `headers/drivers/xhci.h:78` | `#define XHC_EP_ISOCHRONOUS` |
-| `XHC_MAX_CONFIG_DESC` | macro | `headers/drivers/xhci.h:51` | `#define XHC_MAX_CONFIG_DESC` |
-| `XHC_MAX_DEVICES` | macro | `headers/drivers/xhci.h:29` | `#define XHC_MAX_DEVICES` |
-| `XHC_MAX_EPS` | macro | `headers/drivers/xhci.h:38` | `#define XHC_MAX_EPS` |
-| `XHC_MAX_PENDING` | macro | `headers/drivers/xhci.h:47` | `#define XHC_MAX_PENDING` |
-| `XHC_MAX_PORTS` | macro | `headers/drivers/xhci.h:34` | `#define XHC_MAX_PORTS` |
-| `XHC_PORT_BUDGET_MS` | macro | `headers/drivers/xhci.h:64` | `#define XHC_PORT_BUDGET_MS` |
-| `XHC_PROTOCOL_BULK_ONLY` | macro | `headers/drivers/xhci.h:90` | `#define XHC_PROTOCOL_BULK_ONLY` |
-| `XHC_RESET_BUDGET_MS` | macro | `headers/drivers/xhci.h:61` | `#define XHC_RESET_BUDGET_MS` |
-| `XHC_SPEED_FULL` | macro | `headers/drivers/xhci.h:71` | `#define XHC_SPEED_FULL` |
-| `XHC_SPEED_HIGH` | macro | `headers/drivers/xhci.h:73` | `#define XHC_SPEED_HIGH` |
-| `XHC_SPEED_LOW` | macro | `headers/drivers/xhci.h:72` | `#define XHC_SPEED_LOW` |
-| `XHC_SPEED_SUPER` | macro | `headers/drivers/xhci.h:74` | `#define XHC_SPEED_SUPER` |
-| `XHC_SUBCLASS_BOOT` | macro | `headers/drivers/xhci.h:87` | `#define XHC_SUBCLASS_BOOT` |
-| `XHC_SUBCLASS_SCSI` | macro | `headers/drivers/xhci.h:89` | `#define XHC_SUBCLASS_SCSI` |
-| `XHC_TRB_RING_TRBS` | macro | `headers/drivers/xhci.h:56` | `#define XHC_TRB_RING_TRBS` |
-| `XHC_XFER_BUDGET_MS` | macro | `headers/drivers/xhci.h:63` | `#define XHC_XFER_BUDGET_MS` |
-| `xhc_configure_endpoint` | function | `headers/drivers/xhci.h:200` | `int xhc_configure_endpoint(int index, int ep_index, int ep_addr, int ep_type, int max_packet, int mult, int...` |
-| `xhc_control` | function | `headers/drivers/xhci.h:193` | `int xhc_control(int index, const unsigned char setup[8], void *data, unsigned len, int host_to_device);` |
-| `xhc_counters` | function | `headers/drivers/xhci.h:229` | `void xhc_counters(xhc_counters_t *out);` |
-| `xhc_counters_t` | struct | `headers/drivers/xhci.h:124` | `` |
-| `xhc_dev_t` | struct | `headers/drivers/xhci.h:115` | `` |
-| `xhc_device_count` | function | `headers/drivers/xhci.h:172` | `int xhc_device_count(void);` |
-| `xhc_device_info` | function | `headers/drivers/xhci.h:175` | `int xhc_device_info(int index, xhc_dev_t *out);` |
-| `xhc_enumerate` | function | `headers/drivers/xhci.h:165` | `int xhc_enumerate(int port);` |
-| `xhc_enumerate_all` | function | `headers/drivers/xhci.h:169` | `int xhc_enumerate_all(void);` |
-| `xhc_iface_t` | struct | `headers/drivers/xhci.h:94` | `` |
-| `xhc_info` | function | `headers/drivers/xhci.h:238` | `int xhc_info(unsigned *version, unsigned *slots, unsigned *ports, unsigned *caplength);` |
-| `xhc_init` | function | `headers/drivers/xhci.h:140` | `int xhc_init(void);` |
-| `xhc_open_interface` | function | `headers/drivers/xhci.h:186` | `int xhc_open_interface(int index, unsigned cls, unsigned sub, unsigned proto, xhc_iface_t *out);` |
-| `xhc_poll` | function | `headers/drivers/xhci.h:146` | `int xhc_poll(void);` |
-| `xhc_poll_token` | function | `headers/drivers/xhci.h:226` | `int xhc_poll_token(int token);` |
-| `xhc_poll_token_limit` | function | `headers/drivers/xhci.h:225` | `int xhc_poll_token_limit(int token, unsigned budget_ms);` |
-| `xhc_port_count` | function | `headers/drivers/xhci.h:150` | `int xhc_port_count(void);` |
-| `xhc_port_reset` | function | `headers/drivers/xhci.h:159` | `int xhc_port_reset(int port);` |
-| `xhc_port_state` | function | `headers/drivers/xhci.h:154` | `int xhc_port_state(int port, xhc_port_t *out);` |
-| `xhc_port_t` | struct | `headers/drivers/xhci.h:107` | `` |
-| `xhc_probe_note` | function | `headers/drivers/xhci.h:234` | `const char *xhc_probe_note(void);` |
-| `xhc_reset_endpoint` | function | `headers/drivers/xhci.h:216` | `int xhc_reset_endpoint(int index, int ep_index);` |
-| `xhc_transfer` | function | `headers/drivers/xhci.h:211` | `int xhc_transfer(int index, int ep_index, void *buf, unsigned len, int *got);` |
-| `xhc_transfer_async` | function | `headers/drivers/xhci.h:220` | `int xhc_transfer_async(int index, int ep_index, void *buf, unsigned len);` |
-| `EDITOR_H` | macro | `headers/editor.h:2` | `#define EDITOR_H` |
-| `shell_cmd_edit` | function | `headers/editor.h:15` | `void shell_cmd_edit(int argc, char **argv);` |
-| `EXT4_H` | macro | `headers/ext4.h:2` | `#define EXT4_H` |
-| `EXT4_LIST_CAP` | macro | `headers/ext4.h:18` | `#define EXT4_LIST_CAP` |
-| `EXT4_MAX_DEPTH` | macro | `headers/ext4.h:17` | `#define EXT4_MAX_DEPTH` |
-| `EXT4_NAME_MAX` | macro | `headers/ext4.h:16` | `#define EXT4_NAME_MAX` |
-| `EXT4_PATH_MAX` | macro | `headers/ext4.h:19` | `#define EXT4_PATH_MAX` |
-| `ext4_handle_t` | struct | `headers/ext4.h:22` | `` |
-| `ext4_list` | function | `headers/ext4.h:37` | `int ext4_list(const char *imgpath, const char *dirpath, char names[][EXT4_NAME_MAX + 1], int *isdir, int cap);` |
-| `ext4_vfs_close` | function | `headers/ext4.h:47` | `int ext4_vfs_close(void *handle);` |
-| `ext4_vfs_fstat` | function | `headers/ext4.h:48` | `int ext4_vfs_fstat(void *handle, unsigned long *size_out);` |
-| `ext4_vfs_open` | function | `headers/ext4.h:42` | `int ext4_vfs_open(const char *path, int mode, void **handle);` |
-| `ext4_vfs_ops` | variable | `headers/ext4.h:58` | `extern const vfs_ops_t ext4_vfs_ops;` |
-| `ext4_vfs_owner` | function | `headers/ext4.h:49` | `int ext4_vfs_owner(void *handle, unsigned *uid, unsigned *gid);` |
-| `ext4_vfs_read` | function | `headers/ext4.h:43` | `int ext4_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len);` |
-| `ext4_vfs_truncate` | function | `headers/ext4.h:50` | `int ext4_vfs_truncate(void *handle, unsigned long size);` |
-| `ext4_vfs_write` | function | `headers/ext4.h:45` | `int ext4_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len);` |
-| `first` | function | `headers/ext4.h:53` | `* MBR 0x83 entry first (proven by a superblock read), then a magic * scan over 2048-aligned LBAs for superfloppy...` |
-| `FAT32_CLUS_MAX` | macro | `headers/fat32.h:19` | `#define FAT32_CLUS_MAX` |
-| `FAT32_H` | macro | `headers/fat32.h:2` | `#define FAT32_H` |
-| `FAT32_LIST_CAP` | macro | `headers/fat32.h:18` | `#define FAT32_LIST_CAP` |
-| `FAT32_MAX_DEPTH` | macro | `headers/fat32.h:17` | `#define FAT32_MAX_DEPTH` |
-| `FAT32_NAME_MAX` | macro | `headers/fat32.h:16` | `#define FAT32_NAME_MAX` |
-| `fat32_handle_t` | struct | `headers/fat32.h:25` | `` |
-| `fat32_list` | function | `headers/fat32.h:45` | `int fat32_list(const char *imgpath, const char *dirpath, char names[][FAT32_NAME_MAX], int *isdir, int cap);` |
-| `fat32_vfs_close` | function | `headers/fat32.h:63` | `int fat32_vfs_close(void *handle);` |
-| `fat32_vfs_fstat` | function | `headers/fat32.h:64` | `int fat32_vfs_fstat(void *handle, unsigned long *size_out);` |
-| `fat32_vfs_open` | function | `headers/fat32.h:58` | `int fat32_vfs_open(const char *path, int mode, void **handle);` |
-| `fat32_vfs_ops` | variable | `headers/fat32.h:67` | `extern const vfs_ops_t fat32_vfs_ops;` |
-| `fat32_vfs_read` | function | `headers/fat32.h:59` | `int fat32_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len);` |
-| `fat32_vfs_truncate` | function | `headers/fat32.h:65` | `int fat32_vfs_truncate(void *handle, unsigned long size);` |
-| `fat32_vfs_write` | function | `headers/fat32.h:61` | `int fat32_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len);` |
-| `fat_dev_base` | function | `headers/fat32.h:54` | `long fat_dev_base(void);` |
-| `file` | function | `headers/fat32.h:6` | `* * A FAT32 disk image stored as a regular file (built on the host with * mkfs.vfat, packed into minifs.bin) is...` |
-| `FSIMG_H` | macro | `headers/fsimg.h:2` | `#define FSIMG_H` |
-| `fsimg_open_dev` | function | `headers/fsimg.h:27` | `int fsimg_open_dev(unsigned long base_lba, unsigned long nsec, fsimg_t *img);` |
-| `fsimg_open_file` | function | `headers/fsimg.h:23` | `int fsimg_open_file(const char *resolved, fsimg_t *img);` |
-| `fsimg_read` | function | `headers/fsimg.h:32` | `int fsimg_read(const fsimg_t *img, unsigned long off, void *buf, unsigned long len);` |
-| `fsimg_split` | function | `headers/fsimg.h:40` | `int fsimg_split(const char *path, char *left, unsigned llen, char *right, unsigned rlen);` |
-| `fsimg_t` | struct | `headers/fsimg.h:13` | `` |
-| `FUTEX_BUCKETS` | macro | `headers/futex.h:51` | `#define FUTEX_BUCKETS` |
-| `FUTEX_BUCKET_MASK` | macro | `headers/futex.h:52` | `#define FUTEX_BUCKET_MASK` |
-| `FUTEX_CLOCK_REALTIME` | function | `headers/futex.h:96` | `* FUTEX_CLOCK_REALTIME (it only selects the clock of a BITSET deadline). * Returns -1 for anything unserved...` |
-| `FUTEX_H` | macro | `headers/futex.h:2` | `#define FUTEX_H` |
-| `FUTEX_HASH_GOLDEN` | macro | `headers/futex.h:53` | `#define FUTEX_HASH_GOLDEN` |
-| `FUTEX_NOMATCH` | macro | `headers/futex.h:56` | `#define FUTEX_NOMATCH` |
-| `FUTEX_NOPROC` | macro | `headers/futex.h:57` | `#define FUTEX_NOPROC` |
-| `FUTEX_NS_PER_S` | macro | `headers/futex.h:74` | `#define FUTEX_NS_PER_S` |
-| `FUTEX_NS_PER_US` | macro | `headers/futex.h:73` | `#define FUTEX_NS_PER_US` |
-| `FUTEX_OK` | macro | `headers/futex.h:55` | `#define FUTEX_OK` |
-| `FUTEX_TIMEOUT_FOREVER` | macro | `headers/futex.h:78` | `#define FUTEX_TIMEOUT_FOREVER` |
-| `FUTEX_TIMEOUT_INVALID` | macro | `headers/futex.h:77` | `#define FUTEX_TIMEOUT_INVALID` |
-| `FUTEX_US_PER_S` | macro | `headers/futex.h:72` | `#define FUTEX_US_PER_S` |
-| `FUTEX_WAKE_ALL` | macro | `headers/futex.h:58` | `#define FUTEX_WAKE_ALL` |
-| `LINUX_FUTEX_BITSET_MATCH_ANY` | macro | `headers/futex.h:71` | `#define LINUX_FUTEX_BITSET_MATCH_ANY` |
-| `LINUX_FUTEX_CLOCK_REALTIME` | macro | `headers/futex.h:70` | `#define LINUX_FUTEX_CLOCK_REALTIME` |
-| `LINUX_FUTEX_PRIVATE_FLAG` | macro | `headers/futex.h:69` | `#define LINUX_FUTEX_PRIVATE_FLAG` |
-| `LINUX_FUTEX_WAIT` | macro | `headers/futex.h:65` | `#define LINUX_FUTEX_WAIT` |
-| `LINUX_FUTEX_WAIT_BITSET` | macro | `headers/futex.h:67` | `#define LINUX_FUTEX_WAIT_BITSET` |
-| `LINUX_FUTEX_WAKE` | macro | `headers/futex.h:66` | `#define LINUX_FUTEX_WAKE` |
-| `LINUX_FUTEX_WAKE_BITSET` | macro | `headers/futex.h:68` | `#define LINUX_FUTEX_WAKE_BITSET` |
-| `futex_bucket_t` | struct | `headers/futex.h:80` | `` |
-| `futex_forget` | function | `headers/futex.h:91` | `void futex_forget(int pid);` |
-| `futex_init` | function | `headers/futex.h:86` | `void futex_init(void);` |
-| `futex_linux_cmd` | function | `headers/futex.h:100` | `int futex_linux_cmd(long op);` |
-| `futex_timeout_remaining_us` | function | `headers/futex.h:107` | `long futex_timeout_remaining_us(int cmd, long sec, long nsec, unsigned long now_us);` |
-| `futex_wait` | function | `headers/futex.h:87` | `long futex_wait(unsigned long uaddr, int val);` |
-| `futex_wake` | function | `headers/futex.h:88` | `long futex_wake(unsigned long uaddr, int n);` |
-| `HTTPD_ERR_BOUND` | macro | `headers/httpd.h:21` | `#define HTTPD_ERR_BOUND` |
-| `HTTPD_ERR_METHOD` | macro | `headers/httpd.h:22` | `#define HTTPD_ERR_METHOD` |
-| `HTTPD_ERR_PATH` | macro | `headers/httpd.h:23` | `#define HTTPD_ERR_PATH` |
-| `HTTPD_ERR_VERSION` | macro | `headers/httpd.h:24` | `#define HTTPD_ERR_VERSION` |
-| `HTTPD_H` | macro | `headers/httpd.h:15` | `#define HTTPD_H` |
-| `HTTPD_HEAD_MAX` | macro | `headers/httpd.h:19` | `#define HTTPD_HEAD_MAX` |
-| `HTTPD_MAX_PATH` | macro | `headers/httpd.h:17` | `#define HTTPD_MAX_PATH` |
-| `HTTPD_MAX_REQ` | macro | `headers/httpd.h:18` | `#define HTTPD_MAX_REQ` |
-| `httpd_ctype` | function | `headers/httpd.h:28` | `static inline const char *httpd_ctype(const char *path)` |
-| `httpd_header` | function | `headers/httpd.h:121` | `static inline int httpd_header(int code, const char *reason,         const char *ctype, unsigned ...` |
-| `IDE_CMD_FLUSH` | macro | `headers/ide.h:35` | `#define IDE_CMD_FLUSH` |
-| `IDE_CMD_IDENTIFY` | macro | `headers/ide.h:34` | `#define IDE_CMD_IDENTIFY` |
-| `IDE_CMD_READ` | macro | `headers/ide.h:32` | `#define IDE_CMD_READ` |
-| `IDE_CMD_WRITE` | macro | `headers/ide.h:33` | `#define IDE_CMD_WRITE` |
-| `IDE_DRIVE_LBA` | macro | `headers/ide.h:38` | `#define IDE_DRIVE_LBA` |
-| `IDE_DRIVE_MASTER` | macro | `headers/ide.h:39` | `#define IDE_DRIVE_MASTER` |
-| `IDE_DRIVE_SLAVE` | macro | `headers/ide.h:40` | `#define IDE_DRIVE_SLAVE` |
-| `IDE_H` | macro | `headers/ide.h:2` | `#define IDE_H` |
-| `IDE_PRIMARY_BASE` | macro | `headers/ide.h:9` | `#define IDE_PRIMARY_BASE` |
-| `IDE_PRIMARY_CTRL` | macro | `headers/ide.h:10` | `#define IDE_PRIMARY_CTRL` |
-| `IDE_REG_ALTSTATUS` | macro | `headers/ide.h:21` | `#define IDE_REG_ALTSTATUS` |
-| `IDE_REG_DATA` | macro | `headers/ide.h:13` | `#define IDE_REG_DATA` |
-| `IDE_REG_DRIVE` | macro | `headers/ide.h:19` | `#define IDE_REG_DRIVE` |
-| `IDE_REG_ERROR` | macro | `headers/ide.h:14` | `#define IDE_REG_ERROR` |
-| `IDE_REG_LBA_HI` | macro | `headers/ide.h:18` | `#define IDE_REG_LBA_HI` |
-| `IDE_REG_LBA_LO` | macro | `headers/ide.h:16` | `#define IDE_REG_LBA_LO` |
-| `IDE_REG_LBA_MID` | macro | `headers/ide.h:17` | `#define IDE_REG_LBA_MID` |
-| `IDE_REG_SECCOUNT` | macro | `headers/ide.h:15` | `#define IDE_REG_SECCOUNT` |
-| `IDE_REG_STATUS` | macro | `headers/ide.h:20` | `#define IDE_REG_STATUS` |
-| `IDE_SECTOR_SIZE` | macro | `headers/ide.h:46` | `#define IDE_SECTOR_SIZE` |
-| `IDE_STATUS_BSY` | macro | `headers/ide.h:29` | `#define IDE_STATUS_BSY` |
-| `IDE_STATUS_DF` | macro | `headers/ide.h:27` | `#define IDE_STATUS_DF` |
-| `IDE_STATUS_DRQ` | macro | `headers/ide.h:25` | `#define IDE_STATUS_DRQ` |
-| `IDE_STATUS_ERR` | macro | `headers/ide.h:24` | `#define IDE_STATUS_ERR` |
-| `IDE_STATUS_RDY` | macro | `headers/ide.h:28` | `#define IDE_STATUS_RDY` |
-| `IDE_STATUS_SRV` | macro | `headers/ide.h:26` | `#define IDE_STATUS_SRV` |
-| `IDE_TIMEOUT` | macro | `headers/ide.h:43` | `#define IDE_TIMEOUT` |
-| `ide_init` | function | `headers/ide.h:49` | `void ide_init(void);` |
-| `ide_present` | function | `headers/ide.h:64` | `int ide_present(void);` |
-| `ide_read_sector` | function | `headers/ide.h:57` | `int ide_read_sector(unsigned int lba, void *buf);` |
-| `ide_read_sectors` | function | `headers/ide.h:53` | `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf);` |
+| `SB16_CMD_SPK_ON` | macro | `drivers/sb16.c:58` | `#define SB16_CMD_SPK_ON` |
+| `SB16_DMA_BUF0` | macro | `drivers/sb16.c:83` | `#define SB16_DMA_BUF0` |
+| `SB16_DSP_RDSTATUS` | macro | `drivers/sb16.c:61` | `#define SB16_DSP_RDSTATUS` |
+| `SB16_DSP_READY_MASK` | macro | `drivers/sb16.c:73` | `#define SB16_DSP_READY_MASK` |
+| `SB16_DSP_READ_DATA` | macro | `drivers/sb16.c:50` | `#define SB16_DSP_READ_DATA` |
+| `SB16_DSP_RESET` | macro | `drivers/sb16.c:49` | `#define SB16_DSP_RESET` |
+| `SB16_DSP_STATUS` | macro | `drivers/sb16.c:52` | `#define SB16_DSP_STATUS` |
+| `SB16_DSP_WRITE_DATA` | macro | `drivers/sb16.c:51` | `#define SB16_DSP_WRITE_DATA` |
+| `SB16_FREQ_HI` | macro | `drivers/sb16.c:71` | `#define SB16_FREQ_HI` |
+| `SB16_FREQ_LO` | macro | `drivers/sb16.c:70` | `#define SB16_FREQ_LO` |
+| `SB16_IRQ_ACK` | macro | `drivers/sb16.c:53` | `#define SB16_IRQ_ACK` |
+| `SB16_MODE_PCM` | macro | `drivers/sb16.c:89` | `#define SB16_MODE_PCM` |
+| `SB16_MODE_TONE` | macro | `drivers/sb16.c:88` | `#define SB16_MODE_TONE` |
+| `SB16_SILENCE_SLOT` | macro | `drivers/sb16.c:84` | `#define SB16_SILENCE_SLOT` |
+| `SB16_SQ_CYCLE` | macro | `drivers/sb16.c:91` | `#define SB16_SQ_CYCLE` |
+| `pending` | function | `drivers/sb16.c:535` | `* reading without it eats whatever byte happens to be pending (or * times out), so the probe used to fail or misread...` |
+| `sb16_arm` | function | `drivers/sb16.c:355` | `static void sb16_arm(int from_irq)` |
+| `sb16_cmd` | function | `drivers/sb16.c:282` | `static void sb16_cmd(unsigned char c)` |
+| `sb16_counters` | function | `drivers/sb16.c:479` | `void sb16_counters(sb16_counters_t *out)` |
+| `sb16_dma_play` | function | `drivers/sb16.c:323` | `static void sb16_dma_play(unsigned addr, unsigned len)` |
+| `sb16_init` | function | `drivers/sb16.c:530` | `int sb16_init(void)` |
+| `sb16_irq` | function | `drivers/sb16.c:449` | `void sb16_irq(void)` |
+| `sb16_kring_reset` | function | `drivers/sb16.c:118` | `static void sb16_kring_reset(void)` |
+| `sb16_legacy_busy` | function | `drivers/sb16.c:472` | `int sb16_legacy_busy(void)` |
+| `sb16_mix_all` | function | `drivers/sb16.c:194` | `static void sb16_mix_all(void)` |
+| `sb16_mode_active` | function | `drivers/sb16.c:467` | `int sb16_mode_active(void)` |
+| `sb16_ops_pcm_close` | function | `drivers/sb16.c:498` | `static void sb16_ops_pcm_close(device_t *dev)` |
+| `sb16_ops_pcm_open` | function | `drivers/sb16.c:491` | `static void sb16_ops_pcm_open(device_t *dev)` |
+| `sb16_ops_pcm_submit` | function | `drivers/sb16.c:505` | `static int sb16_ops_pcm_submit(device_t *dev, const unsigned char *pcm, unsigned len)` |
+| `sb16_ops_present` | function | `drivers/sb16.c:484` | `static int sb16_ops_present(device_t *dev)` |
+| `sb16_pcm_close` | function | `drivers/sb16.c:422` | `void sb16_pcm_close(void)` |
+| `sb16_pcm_open` | function | `drivers/sb16.c:398` | `void sb16_pcm_open(void)` |
+| `sb16_pcm_submit` | function | `drivers/sb16.c:431` | `int sb16_pcm_submit(const unsigned char *pcm, unsigned len)` |
+| `sb16_poll` | function | `drivers/sb16.c:457` | `void sb16_poll(void)` |
+| `sb16_present` | function | `drivers/sb16.c:380` | `int sb16_present(void)` |
+| `sb16_pump` | function | `drivers/sb16.c:236` | `void sb16_pump(void)` |
+| `sb16_read_data` | function | `drivers/sb16.c:287` | `static int sb16_read_data(unsigned char *out)` |
+| `sb16_refill` | function | `drivers/sb16.c:339` | `static void sb16_refill(int slot_index)` |
+| `sb16_reset_dsp` | function | `drivers/sb16.c:297` | `static int sb16_reset_dsp(void)` |
+| `sb16_ring_free` | function | `drivers/sb16.c:466` | `unsigned sb16_ring_free(void)` |
+| `sb16_slot` | function | `drivers/sb16.c:130` | `static unsigned char *sb16_slot(unsigned i)` |
+| `sb16_stream_close` | function | `drivers/sb16.c:154` | `void sb16_stream_close(int id)` |
+| `sb16_stream_count` | function | `drivers/sb16.c:183` | `int sb16_stream_count(void)` |
+| `sb16_stream_open` | function | `drivers/sb16.c:138` | `int sb16_stream_open(void)` |
+| `sb16_stream_submit` | function | `drivers/sb16.c:162` | `int sb16_stream_submit(int id, const unsigned char *pcm, unsigned len)` |
+| `sb16_stream_volume` | function | `drivers/sb16.c:177` | `void sb16_stream_volume(int id, unsigned char vol)` |
+| `sb16_tone` | function | `drivers/sb16.c:382` | `void sb16_tone(unsigned freq)` |
+| `sb16_wait_write` | function | `drivers/sb16.c:278` | `static int sb16_wait_write(void)` |
+| `UBK_BULK_BURST` | macro | `drivers/usbblk.c:64` | `#define UBK_BULK_BURST` |
+| `UBK_BULK_INTERVAL` | macro | `drivers/usbblk.c:63` | `#define UBK_BULK_INTERVAL` |
+| `UBK_CBW_FLAG_IN` | macro | `drivers/usbblk.c:24` | `#define UBK_CBW_FLAG_IN` |
+| `UBK_CBW_LEN` | macro | `drivers/usbblk.c:22` | `#define UBK_CBW_LEN` |
+| `UBK_CBW_SIG` | macro | `drivers/usbblk.c:23` | `#define UBK_CBW_SIG` |
+| `UBK_CDB6_LEN` | macro | `drivers/usbblk.c:181` | `#define UBK_CDB6_LEN` |
+| `UBK_CDB_LEN` | macro | `drivers/usbblk.c:79` | `#define UBK_CDB_LEN` |
+| `UBK_CLEAR_FEATURE` | macro | `drivers/usbblk.c:149` | `#define UBK_CLEAR_FEATURE` |
+| `UBK_CSW_LEN` | macro | `drivers/usbblk.c:27` | `#define UBK_CSW_LEN` |
+| `UBK_CSW_SIG` | macro | `drivers/usbblk.c:28` | `#define UBK_CSW_SIG` |
+| `UBK_CSW_STATUS_FAILED` | macro | `drivers/usbblk.c:30` | `#define UBK_CSW_STATUS_FAILED` |
+| `UBK_CSW_STATUS_PASSED` | macro | `drivers/usbblk.c:29` | `#define UBK_CSW_STATUS_PASSED` |
+| `UBK_ENDP_HALT` | macro | `drivers/usbblk.c:150` | `#define UBK_ENDP_HALT` |
+| `UBK_MAX_XFER_BLOCKS` | macro | `drivers/usbblk.c:70` | `#define UBK_MAX_XFER_BLOCKS` |
+| `UBK_MS_RESET` | macro | `drivers/usbblk.c:148` | `#define UBK_MS_RESET` |
+| `UBK_READY_TRIES` | macro | `drivers/usbblk.c:293` | `#define UBK_READY_TRIES` |
+| `UBK_SCSI_INQUIRY` | macro | `drivers/usbblk.c:35` | `#define UBK_SCSI_INQUIRY` |
+| `UBK_SCSI_READ10` | macro | `drivers/usbblk.c:37` | `#define UBK_SCSI_READ10` |
+| `UBK_SCSI_READ_CAPACITY` | macro | `drivers/usbblk.c:36` | `#define UBK_SCSI_READ_CAPACITY` |
+| `UBK_SCSI_REQUEST_SENSE` | macro | `drivers/usbblk.c:34` | `#define UBK_SCSI_REQUEST_SENSE` |
+| `UBK_SCSI_TEST_UNIT_READY` | macro | `drivers/usbblk.c:33` | `#define UBK_SCSI_TEST_UNIT_READY` |
+| `UBK_SCSI_WRITE10` | macro | `drivers/usbblk.c:38` | `#define UBK_SCSI_WRITE10` |
+| `UBK_SENSE_LEN` | macro | `drivers/usbblk.c:261` | `#define UBK_SENSE_LEN` |
+| `ubk_blk_present` | function | `drivers/usbblk.c:438` | `static int ubk_blk_present(device_t *dev)` |
+| `ubk_blk_read` | function | `drivers/usbblk.c:421` | `static int ubk_blk_read(device_t *dev, unsigned lba, unsigned count,                         void...` |
+| `ubk_blk_sectors` | function | `drivers/usbblk.c:433` | `static unsigned ubk_blk_sectors(device_t *dev)` |
+| `ubk_blk_write` | function | `drivers/usbblk.c:427` | `static int ubk_blk_write(device_t *dev, unsigned lba, unsigned count,                          co...` |
+| `ubk_build_cbw` | function | `drivers/usbblk.c:92` | `void ubk_build_cbw(unsigned char *out, unsigned tag, unsigned long lba,                    unsign...` |
+| `ubk_cdb10` | function | `drivers/usbblk.c:80` | `static void ubk_cdb10(unsigned char *cdb, unsigned char opcode,                       unsigned lo...` |
+| `ubk_check_csw` | function | `drivers/usbblk.c:121` | `int ubk_check_csw(const unsigned char *csw, unsigned tag, unsigned expect_len)` |
+| `ubk_claim_eps` | function | `drivers/usbblk.c:377` | `static int ubk_claim_eps(int device, const xhc_iface_t *iface)` |
+| `ubk_command` | function | `drivers/usbblk.c:279` | `static int ubk_command(unsigned char *cdb, unsigned cdb_len,                        unsigned char...` |
+| `ubk_command_raw` | function | `drivers/usbblk.c:187` | `static int ubk_command_raw(unsigned char *cdb, unsigned cdb_len,                            unsig...` |
+| `ubk_counters` | function | `drivers/usbblk.c:72` | `void ubk_counters(ubk_counters_t *out)` |
+| `ubk_disk_t` | struct | `drivers/usbblk.c:44` | `` |
+| `ubk_init` | function | `drivers/usbblk.c:457` | `int ubk_init(void)` |
+| `ubk_present` | function | `drivers/usbblk.c:336` | `int ubk_present(void)` |
+| `ubk_read_capacity` | function | `drivers/usbblk.c:311` | `static int ubk_read_capacity(unsigned long *sectors)` |
+| `ubk_read_sectors` | function | `drivers/usbblk.c:365` | `int ubk_read_sectors(unsigned long lba, unsigned count, void *buf)` |
+| `ubk_sectors` | function | `drivers/usbblk.c:340` | `unsigned long ubk_sectors(void)` |
+| `ubk_sense` | function | `drivers/usbblk.c:262` | `static void ubk_sense(void)` |
+| `ubk_unit_ready` | function | `drivers/usbblk.c:294` | `static int ubk_unit_ready(void)` |
+| `ubk_write_sectors` | function | `drivers/usbblk.c:370` | `int ubk_write_sectors(unsigned long lba, unsigned count, const void *buf)` |
+| `ubk_xfer` | function | `drivers/usbblk.c:347` | `static int ubk_xfer(unsigned long lba, unsigned count, void *buf, int read)` |
+| `USBHID_INTERVAL` | macro | `drivers/usbhid.c:56` | `#define USBHID_INTERVAL` |
+| `USBHID_MAX_DEVS` | macro | `drivers/usbhid.c:36` | `#define USBHID_MAX_DEVS` |
+| `USBHID_MAX_SCANCODES` | macro | `drivers/usbhid.c:205` | `#define USBHID_MAX_SCANCODES` |
+| `usbhid_claim` | function | `drivers/usbhid.c:354` | `static int usbhid_claim(int device, const xhc_iface_t *iface, int is_mouse)` |
+| `usbhid_counters` | function | `drivers/usbhid.c:271` | `void usbhid_counters(usbhid_counters_t *out)` |
+| `usbhid_dev_t` | struct | `drivers/usbhid.c:41` | `` |
+| `usbhid_emit_mod` | function | `drivers/usbhid.c:166` | `static int usbhid_emit_mod(unsigned char *out, int max, int n, unsigned bit,                     ...` |
+| `usbhid_emit_usage` | function | `drivers/usbhid.c:184` | `static int usbhid_emit_usage(unsigned char *out, int max, int n,                              uns...` |
+| `usbhid_ep_taken` | function | `drivers/usbhid.c:313` | `static int usbhid_ep_taken(int ep_index)` |
+| `usbhid_init` | function | `drivers/usbhid.c:385` | `int usbhid_init(void)` |
+| `usbhid_is_mouse_maxp` | function | `drivers/usbhid.c:381` | `static int usbhid_is_mouse_maxp(int maxp)` |
+| `usbhid_kbd_scancodes` | function | `drivers/usbhid.c:207` | `int usbhid_kbd_scancodes(const unsigned char prev[HID_KBD_REPORT_LEN],                          c...` |
+| `usbhid_keyboard_present` | function | `drivers/usbhid.c:257` | `int usbhid_keyboard_present(void)` |
+| `usbhid_mouse_decode` | function | `drivers/usbhid.c:242` | `void usbhid_mouse_decode(const unsigned char prev[HID_MOUSE_REPORT_LEN],                         ...` |
+| `usbhid_mouse_present` | function | `drivers/usbhid.c:264` | `int usbhid_mouse_present(void)` |
+| `usbhid_poll` | function | `drivers/usbhid.c:502` | `int usbhid_poll(void)` |
+| `usbhid_poll_keyboard` | function | `drivers/usbhid.c:486` | `int usbhid_poll_keyboard(void)` |
+| `usbhid_poll_mouse` | function | `drivers/usbhid.c:494` | `int usbhid_poll_mouse(void)` |
+| `usbhid_poll_one` | function | `drivers/usbhid.c:423` | `static int usbhid_poll_one(usbhid_dev_t *d)` |
+| `usbhid_press_kbd_report` | function | `drivers/usbhid.c:275` | `int usbhid_press_kbd_report(const unsigned char report[HID_KBD_REPORT_LEN])` |
+| `usbhid_put` | function | `drivers/usbhid.c:154` | `static int usbhid_put(unsigned char *out, int max, int n, unsigned char sc)` |
+| `usbhid_report_has` | function | `drivers/usbhid.c:139` | `static int usbhid_report_has(const unsigned char report[HID_KBD_REPORT_LEN],                     ...` |
+| `usbhid_set1_from_usage` | function | `drivers/usbhid.c:118` | `int usbhid_set1_from_usage(unsigned usage, unsigned char *sc, int *e0)` |
+| `usbhid_set_boot_protocol` | function | `drivers/usbhid.c:296` | `static int usbhid_set_boot_protocol(int device, int iface)` |
+| `usbhid_take_ep` | function | `drivers/usbhid.c:326` | `static int usbhid_take_ep(int device, const xhc_iface_t *iface,                           int *maxp)` |
+| `usbhid_usage_make` | function | `drivers/usbhid.c:129` | `static int usbhid_usage_make(unsigned usage, unsigned char *sc, int *e0)` |
+| `VBLK_AVAIL_OFF` | macro | `drivers/virtio_blk.c:43` | `#define VBLK_AVAIL_OFF` |
+| `VBLK_DESC_NEXT` | macro | `drivers/virtio_blk.c:47` | `#define VBLK_DESC_NEXT` |
+| `VBLK_DESC_SZ` | macro | `drivers/virtio_blk.c:38` | `#define VBLK_DESC_SZ` |
+| `VBLK_DESC_WRITE` | macro | `drivers/virtio_blk.c:48` | `#define VBLK_DESC_WRITE` |
+| `VBLK_DEV_LEGACY` | macro | `drivers/virtio_blk.c:29` | `#define VBLK_DEV_LEGACY` |
+| `VBLK_DEV_TRANS` | macro | `drivers/virtio_blk.c:30` | `#define VBLK_DEV_TRANS` |
+| `VBLK_F_ACK` | macro | `drivers/virtio_blk.c:32` | `#define VBLK_F_ACK` |
+| `VBLK_F_DRIVER` | macro | `drivers/virtio_blk.c:33` | `#define VBLK_F_DRIVER` |
+| `VBLK_F_DRIVER_OK` | macro | `drivers/virtio_blk.c:35` | `#define VBLK_F_DRIVER_OK` |
+| `VBLK_F_OK` | macro | `drivers/virtio_blk.c:34` | `#define VBLK_F_OK` |
+| `VBLK_QAREA` | macro | `drivers/virtio_blk.c:45` | `#define VBLK_QAREA` |
+| `VBLK_QNUM` | macro | `drivers/virtio_blk.c:37` | `#define VBLK_QNUM` |
+| `VBLK_REQ_IN` | macro | `drivers/virtio_blk.c:50` | `#define VBLK_REQ_IN` |
+| `VBLK_REQ_OUT` | macro | `drivers/virtio_blk.c:51` | `#define VBLK_REQ_OUT` |
+| `VBLK_SECTOR` | macro | `drivers/virtio_blk.c:54` | `#define VBLK_SECTOR` |
+| `VBLK_TMO_MS` | macro | `drivers/virtio_blk.c:53` | `#define VBLK_TMO_MS` |
+| `VBLK_USED_OFF` | macro | `drivers/virtio_blk.c:44` | `#define VBLK_USED_OFF` |
+| `VBLK_VENDOR` | macro | `drivers/virtio_blk.c:28` | `#define VBLK_VENDOR` |
+| `vblk_avail_idx` | function | `drivers/virtio_blk.c:183` | `static unsigned short vblk_avail_idx(void)` |
+| `vblk_avail_push` | function | `drivers/virtio_blk.c:188` | `static void vblk_avail_push(unsigned short head)` |
+| `vblk_desc` | function | `drivers/virtio_blk.c:167` | `static void vblk_desc(unsigned idx, unsigned long addr, unsigned len,         unsigned short flag...` |
+| `vblk_inb` | function | `drivers/virtio_blk.c:85` | `static unsigned char vblk_inb(unsigned short port)` |
+| `vblk_init` | function | `drivers/virtio_blk.c:100` | `int vblk_init(void)` |
+| `vblk_inl` | function | `drivers/virtio_blk.c:75` | `static unsigned vblk_inl(unsigned short port)` |
+| `vblk_inw` | function | `drivers/virtio_blk.c:89` | `static unsigned short vblk_inw(unsigned short port)` |
+| `vblk_ops_present` | function | `drivers/virtio_blk.c:302` | `static int vblk_ops_present(device_t *dev)` |
+| `vblk_ops_read` | function | `drivers/virtio_blk.c:282` | `static int vblk_ops_read(device_t *dev, unsigned lba, unsigned count,         void *buf)` |
+| `vblk_ops_total` | function | `drivers/virtio_blk.c:296` | `static unsigned vblk_ops_total(device_t *dev)` |
+| `vblk_ops_write` | function | `drivers/virtio_blk.c:289` | `static int vblk_ops_write(device_t *dev, unsigned lba, unsigned count,         const void *buf)` |
+| `vblk_outb` | function | `drivers/virtio_blk.c:81` | `static void vblk_outb(unsigned short port, unsigned char val)` |
+| `vblk_outl` | function | `drivers/virtio_blk.c:71` | `static void vblk_outl(unsigned short port, unsigned val)` |
+| `vblk_outw` | function | `drivers/virtio_blk.c:93` | `static void vblk_outw(unsigned short port, unsigned short val)` |
+| `vblk_present` | function | `drivers/virtio_blk.c:158` | `int vblk_present(void)` |
+| `vblk_register_device` | function | `drivers/virtio_blk.c:327` | `void vblk_register_device(void)` |
+| `vblk_req_t` | struct | `drivers/virtio_blk.c:56` | `` |
+| `vblk_request` | function | `drivers/virtio_blk.c:212` | `static int vblk_request(unsigned dir, unsigned long sector,         unsigned char *buf, unsigned ...` |
+| `vblk_sectors` | function | `drivers/virtio_blk.c:163` | `unsigned long vblk_sectors(void)` |
+| `vblk_used_idx` | function | `drivers/virtio_blk.c:199` | `static unsigned short vblk_used_idx(void)` |
+| `vblk_write_sectors` | function | `drivers/virtio_blk.c:266` | `int vblk_write_sectors(unsigned lba, unsigned count, const void *buf)` |
+| `ST_ACK` | macro | `drivers/virtio_mmio.c:30` | `#define ST_ACK` |
+| `ST_DRIVER` | macro | `drivers/virtio_mmio.c:31` | `#define ST_DRIVER` |
+| `ST_DRIVER_OK` | macro | `drivers/virtio_mmio.c:32` | `#define ST_DRIVER_OK` |
+| `ST_FAILED` | macro | `drivers/virtio_mmio.c:34` | `#define ST_FAILED` |
+| `ST_FEATURES_OK` | macro | `drivers/virtio_mmio.c:33` | `#define ST_FEATURES_OK` |
+| `VM_CONFIG` | macro | `drivers/virtio_mmio.c:25` | `#define VM_CONFIG` |
+| `VM_DEVICE_ID` | macro | `drivers/virtio_mmio.c:8` | `#define VM_DEVICE_ID` |
+| `VM_DEV_FEATURES` | macro | `drivers/virtio_mmio.c:9` | `#define VM_DEV_FEATURES` |
+| `VM_DEV_FEATURES_SEL` | macro | `drivers/virtio_mmio.c:10` | `#define VM_DEV_FEATURES_SEL` |
+| `VM_DRV_FEATURES` | macro | `drivers/virtio_mmio.c:11` | `#define VM_DRV_FEATURES` |
+| `VM_DRV_FEATURES_SEL` | macro | `drivers/virtio_mmio.c:12` | `#define VM_DRV_FEATURES_SEL` |
+| `VM_F_VERSION_1_HI` | macro | `drivers/virtio_mmio.c:36` | `#define VM_F_VERSION_1_HI` |
+| `VM_GUEST_PAGE_SIZE` | macro | `drivers/virtio_mmio.c:13` | `#define VM_GUEST_PAGE_SIZE` |
+| `VM_LEGACY` | macro | `drivers/virtio_mmio.c:28` | `#define VM_LEGACY` |
+| `VM_MAGIC` | macro | `drivers/virtio_mmio.c:6` | `#define VM_MAGIC` |
+| `VM_MAGIC_VALUE` | macro | `drivers/virtio_mmio.c:27` | `#define VM_MAGIC_VALUE` |
+| `VM_MODERN` | macro | `drivers/virtio_mmio.c:29` | `#define VM_MODERN` |
+| `VM_PAGE` | macro | `drivers/virtio_mmio.c:37` | `#define VM_PAGE` |
+| `VM_QUEUE_ALIGN` | macro | `drivers/virtio_mmio.c:17` | `#define VM_QUEUE_ALIGN` |
+| `VM_QUEUE_AVAIL` | macro | `drivers/virtio_mmio.c:23` | `#define VM_QUEUE_AVAIL` |
+| `VM_QUEUE_DESC` | macro | `drivers/virtio_mmio.c:22` | `#define VM_QUEUE_DESC` |
+| `VM_QUEUE_NOTIFY` | macro | `drivers/virtio_mmio.c:20` | `#define VM_QUEUE_NOTIFY` |
+| `VM_QUEUE_NUM` | macro | `drivers/virtio_mmio.c:16` | `#define VM_QUEUE_NUM` |
+| `VM_QUEUE_NUM_MAX` | macro | `drivers/virtio_mmio.c:15` | `#define VM_QUEUE_NUM_MAX` |
+| `VM_QUEUE_PFN` | macro | `drivers/virtio_mmio.c:18` | `#define VM_QUEUE_PFN` |
+| `VM_QUEUE_READY` | macro | `drivers/virtio_mmio.c:19` | `#define VM_QUEUE_READY` |
+| `VM_QUEUE_SEL` | macro | `drivers/virtio_mmio.c:14` | `#define VM_QUEUE_SEL` |
+| `VM_QUEUE_USED` | macro | `drivers/virtio_mmio.c:24` | `#define VM_QUEUE_USED` |
+| `VM_RING_PAGES` | macro | `drivers/virtio_mmio.c:40` | `#define VM_RING_PAGES` |
+| `VM_STATUS` | macro | `drivers/virtio_mmio.c:21` | `#define VM_STATUS` |
+| `VM_VERSION` | macro | `drivers/virtio_mmio.c:7` | `#define VM_VERSION` |
+| `vm_fail` | function | `drivers/virtio_mmio.c:60` | `static int vm_fail(const vmmio_t *v)` |
+| `vm_rd` | function | `drivers/virtio_mmio.c:42` | `static unsigned vm_rd(const vmmio_t *v, unsigned off)` |
+| `vm_wr` | function | `drivers/virtio_mmio.c:46` | `static void vm_wr(const vmmio_t *v, unsigned off, unsigned val)` |
+| `vm_wr_addr` | function | `drivers/virtio_mmio.c:50` | `static void vm_wr_addr(const vmmio_t *v, unsigned off, unsigned long addr)` |
+| `vmmio_config32` | function | `drivers/virtio_mmio.c:55` | `unsigned vmmio_config32(const vmmio_t *v, unsigned off)` |
+| `vmmio_open` | function | `drivers/virtio_mmio.c:65` | `int vmmio_open(vmmio_t *v, unsigned long base, unsigned device_id, unsigned want, unsigned num)` |
+| `vmmio_queue` | function | `drivers/virtio_mmio.c:90` | `int vmmio_queue(vmmio_t *v, unsigned index, unsigned num)` |
+| `vmmio_start` | function | `drivers/virtio_mmio.c:120` | `void vmmio_start(const vmmio_t *v)` |
+| `vmmio_submit` | function | `drivers/virtio_mmio.c:124` | `void vmmio_submit(vmmio_t *v, unsigned short head)` |
+| `vmmio_take` | function | `drivers/virtio_mmio.c:133` | `int vmmio_take(vmmio_t *v, unsigned *head, unsigned *len)` |
+| `VNET_AVAIL_OFF` | macro | `drivers/virtio_net.c:40` | `#define VNET_AVAIL_OFF` |
+| `VNET_CFG_MAC` | macro | `drivers/virtio_net.c:59` | `#define VNET_CFG_MAC` |
+| `VNET_CFG_STATUS` | macro | `drivers/virtio_net.c:60` | `#define VNET_CFG_STATUS` |
+| `VNET_DESC_NEXT` | macro | `drivers/virtio_net.c:44` | `#define VNET_DESC_NEXT` |
+| `VNET_DESC_SZ` | macro | `drivers/virtio_net.c:39` | `#define VNET_DESC_SZ` |
+| `VNET_DESC_WRITE` | macro | `drivers/virtio_net.c:45` | `#define VNET_DESC_WRITE` |
+| `VNET_DEV_LEGACY` | macro | `drivers/virtio_net.c:30` | `#define VNET_DEV_LEGACY` |
+| `VNET_DEV_TRANS` | macro | `drivers/virtio_net.c:31` | `#define VNET_DEV_TRANS` |
+| `VNET_F_ACK` | macro | `drivers/virtio_net.c:33` | `#define VNET_F_ACK` |
+| `VNET_F_DRIVER` | macro | `drivers/virtio_net.c:34` | `#define VNET_F_DRIVER` |
+| `VNET_F_DRIVER_OK` | macro | `drivers/virtio_net.c:36` | `#define VNET_F_DRIVER_OK` |
+| `VNET_F_OK` | macro | `drivers/virtio_net.c:35` | `#define VNET_F_OK` |
+| `VNET_HDR_LEN` | macro | `drivers/virtio_net.c:50` | `#define VNET_HDR_LEN` |
+| `VNET_MAX_FRAME` | macro | `drivers/virtio_net.c:55` | `#define VNET_MAX_FRAME` |
+| `VNET_MIN_FRAME` | macro | `drivers/virtio_net.c:54` | `#define VNET_MIN_FRAME` |
+| `VNET_POLL_MAX` | macro | `drivers/virtio_net.c:57` | `#define VNET_POLL_MAX` |
+| `VNET_QAREA` | macro | `drivers/virtio_net.c:42` | `#define VNET_QAREA` |
+| `VNET_QNUM` | macro | `drivers/virtio_net.c:38` | `#define VNET_QNUM` |
+| `VNET_Q_RX` | macro | `drivers/virtio_net.c:47` | `#define VNET_Q_RX` |
+| `VNET_Q_TX` | macro | `drivers/virtio_net.c:48` | `#define VNET_Q_TX` |
+| `VNET_RX_BUFS` | macro | `drivers/virtio_net.c:51` | `#define VNET_RX_BUFS` |
+| `VNET_RX_SIZE` | macro | `drivers/virtio_net.c:52` | `#define VNET_RX_SIZE` |
+| `VNET_ST_LINK_UP` | macro | `drivers/virtio_net.c:61` | `#define VNET_ST_LINK_UP` |
+| `VNET_TMO_MS` | macro | `drivers/virtio_net.c:56` | `#define VNET_TMO_MS` |
+| `VNET_TX_SIZE` | macro | `drivers/virtio_net.c:53` | `#define VNET_TX_SIZE` |
+| `VNET_USED_OFF` | macro | `drivers/virtio_net.c:41` | `#define VNET_USED_OFF` |
+| `VNET_VENDOR` | macro | `drivers/virtio_net.c:29` | `#define VNET_VENDOR` |
+| `unusable` | function | `drivers/virtio_net.c:181` | `* unusable (fail-closed, rtl8139 stays). */ int vnet_init(void)` |
+| `vnet_avail_push` | function | `drivers/virtio_net.c:161` | `static void vnet_avail_push(unsigned char *page, unsigned qnum,         unsigned short head)` |
+| `vnet_counters` | function | `drivers/virtio_net.c:239` | `void vnet_counters(unsigned int *tx_frames, unsigned int *rx_frames)` |
+| `vnet_desc` | function | `drivers/virtio_net.c:144` | `static void vnet_desc(unsigned char *page, unsigned idx, unsigned long addr,         unsigned len...` |
+| `vnet_get_mac` | function | `drivers/virtio_net.c:228` | `void vnet_get_mac(unsigned char out[6])` |
+| `vnet_inb` | function | `drivers/virtio_net.c:93` | `static unsigned char vnet_inb(unsigned short port)` |
+| `vnet_inl` | function | `drivers/virtio_net.c:105` | `static unsigned vnet_inl(unsigned short port)` |
+| `vnet_inw` | function | `drivers/virtio_net.c:99` | `static unsigned short vnet_inw(unsigned short port)` |
+| `vnet_iobase` | function | `drivers/virtio_net.c:234` | `unsigned short vnet_iobase(void)` |
+| `vnet_link_up` | function | `drivers/virtio_net.c:277` | `int vnet_link_up(void)` |
+| `vnet_outb` | function | `drivers/virtio_net.c:81` | `static void vnet_outb(unsigned short port, unsigned char v)` |
+| `vnet_outl` | function | `drivers/virtio_net.c:89` | `static void vnet_outl(unsigned short port, unsigned v)` |
+| `vnet_outw` | function | `drivers/virtio_net.c:85` | `static void vnet_outw(unsigned short port, unsigned short v)` |
+| `vnet_poll` | function | `drivers/virtio_net.c:287` | `void vnet_poll(void)` |
+| `vnet_present` | function | `drivers/virtio_net.c:223` | `int vnet_present(void)` |
+| `vnet_queue_up` | function | `drivers/virtio_net.c:114` | `static unsigned vnet_queue_up(unsigned qsel)` |
+| `vnet_used_idx` | function | `drivers/virtio_net.c:174` | `static unsigned short vnet_used_idx(unsigned char *used)` |
+| `XF_LINK_TC` | macro | `drivers/xhci.c:455` | `#define XF_LINK_TC` |
+| `XHC_CAP_DBOFF` | macro | `drivers/xhci.c:86` | `#define XHC_CAP_DBOFF` |
+| `XHC_CAP_HCCP1` | macro | `drivers/xhci.c:85` | `#define XHC_CAP_HCCP1` |
+| `XHC_CAP_HCSP1` | macro | `drivers/xhci.c:82` | `#define XHC_CAP_HCSP1` |
+| `XHC_CAP_HCSP2` | macro | `drivers/xhci.c:83` | `#define XHC_CAP_HCSP2` |
+| `XHC_CAP_HCSP3` | macro | `drivers/xhci.c:84` | `#define XHC_CAP_HCSP3` |
+| `XHC_CAP_OFF` | macro | `drivers/xhci.c:55` | `#define XHC_CAP_OFF` |
+| `XHC_CAP_RTSOFF` | macro | `drivers/xhci.c:87` | `#define XHC_CAP_RTSOFF` |
+| `XHC_CC_SHORT_PACKET` | macro | `drivers/xhci.c:132` | `#define XHC_CC_SHORT_PACKET` |
+| `XHC_CC_SUCCESS` | macro | `drivers/xhci.c:131` | `#define XHC_CC_SUCCESS` |
+| `XHC_CFG_TOTAL_LEN_OFF` | macro | `drivers/xhci.c:227` | `#define XHC_CFG_TOTAL_LEN_OFF` |
+| `XHC_CMD_RESET` | macro | `drivers/xhci.c:93` | `#define XHC_CMD_RESET` |
+| `XHC_CMD_RUN` | macro | `drivers/xhci.c:92` | `#define XHC_CMD_RUN` |
+| `XHC_CONTROL_TRIES` | macro | `drivers/xhci.c:1047` | `#define XHC_CONTROL_TRIES` |
+| `XHC_CTX_DEVICE_BYTES` | macro | `drivers/xhci.c:175` | `#define XHC_CTX_DEVICE_BYTES` |
+| `XHC_CTX_EP_BYTES` | macro | `drivers/xhci.c:176` | `#define XHC_CTX_EP_BYTES` |
+| `XHC_CTX_SLOT_STRIDE` | macro | `drivers/xhci.c:173` | `#define XHC_CTX_SLOT_STRIDE` |
+| `XHC_CTX_SLOT_STRIDE64` | macro | `drivers/xhci.c:174` | `#define XHC_CTX_SLOT_STRIDE64` |
+| `XHC_DB_COMMAND` | macro | `drivers/xhci.c:515` | `#define XHC_DB_COMMAND` |
+| `XHC_DB_STRIDE` | macro | `drivers/xhci.c:514` | `#define XHC_DB_STRIDE` |
+| `XHC_DCBAA_ENTRIES` | macro | `drivers/xhci.c:193` | `#define XHC_DCBAA_ENTRIES` |
+| `XHC_DEV_DESC_LEN_OFF` | macro | `drivers/xhci.c:224` | `#define XHC_DEV_DESC_LEN_OFF` |
+| `XHC_DEV_DESC_NUM_CFG_OFF` | macro | `drivers/xhci.c:226` | `#define XHC_DEV_DESC_NUM_CFG_OFF` |
+| `XHC_DEV_DESC_TYPE_OFF` | macro | `drivers/xhci.c:225` | `#define XHC_DEV_DESC_TYPE_OFF` |
+| `XHC_DMA_ALIGN` | macro | `drivers/xhci.c:212` | `#define XHC_DMA_ALIGN` |
+| `XHC_DT_CONFIG` | macro | `drivers/xhci.c:219` | `#define XHC_DT_CONFIG` |
+| `XHC_DT_DEVICE` | macro | `drivers/xhci.c:218` | `#define XHC_DT_DEVICE` |
+| `XHC_DT_ENDPOINT` | macro | `drivers/xhci.c:221` | `#define XHC_DT_ENDPOINT` |
+| `XHC_DT_INTERFACE` | macro | `drivers/xhci.c:220` | `#define XHC_DT_INTERFACE` |
+| `XHC_EPT_BULK_IN` | macro | `drivers/xhci.c:167` | `#define XHC_EPT_BULK_IN` |
+| `XHC_EPT_BULK_OUT` | macro | `drivers/xhci.c:164` | `#define XHC_EPT_BULK_OUT` |
+| `XHC_EPT_CONTROL` | macro | `drivers/xhci.c:162` | `#define XHC_EPT_CONTROL` |
+| `XHC_EPT_INT_IN` | macro | `drivers/xhci.c:168` | `#define XHC_EPT_INT_IN` |
+| `XHC_EPT_INT_OUT` | macro | `drivers/xhci.c:165` | `#define XHC_EPT_INT_OUT` |
+| `XHC_EPT_ISO_IN` | macro | `drivers/xhci.c:166` | `#define XHC_EPT_ISO_IN` |
+| `XHC_EPT_ISO_OUT` | macro | `drivers/xhci.c:163` | `#define XHC_EPT_ISO_OUT` |
+| `XHC_EP_AVG_OFF` | macro | `drivers/xhci.c:153` | `#define XHC_EP_AVG_OFF` |
+| `XHC_EP_BURST_SHIFT` | macro | `drivers/xhci.c:157` | `#define XHC_EP_BURST_SHIFT` |
+| `XHC_EP_CERR` | macro | `drivers/xhci.c:169` | `#define XHC_EP_CERR` |
+| `XHC_EP_DCS_BIT` | macro | `drivers/xhci.c:159` | `#define XHC_EP_DCS_BIT` |
+| `XHC_EP_DEQ_OFF` | macro | `drivers/xhci.c:152` | `#define XHC_EP_DEQ_OFF` |
+| `XHC_EP_DESC_ADDR_OFF` | macro | `drivers/xhci.c:232` | `#define XHC_EP_DESC_ADDR_OFF` |
+| `XHC_EP_DESC_MAXP_OFF` | macro | `drivers/xhci.c:234` | `#define XHC_EP_DESC_MAXP_OFF` |
+| `XHC_EP_DESC_TYPE_OFF` | macro | `drivers/xhci.c:233` | `#define XHC_EP_DESC_TYPE_OFF` |
+| `XHC_EP_DW0_OFF` | macro | `drivers/xhci.c:150` | `#define XHC_EP_DW0_OFF` |
+| `XHC_EP_DW1_OFF` | macro | `drivers/xhci.c:151` | `#define XHC_EP_DW1_OFF` |
+| `XHC_EP_INTERVAL_SHIFT` | macro | `drivers/xhci.c:155` | `#define XHC_EP_INTERVAL_SHIFT` |
+| `XHC_EP_MAXP_SHIFT` | macro | `drivers/xhci.c:158` | `#define XHC_EP_MAXP_SHIFT` |
+| `XHC_EP_MULT_SHIFT` | macro | `drivers/xhci.c:154` | `#define XHC_EP_MULT_SHIFT` |
+| `XHC_EP_TYPE_SHIFT` | macro | `drivers/xhci.c:156` | `#define XHC_EP_TYPE_SHIFT` |
+| `XHC_ERDP_EHB` | macro | `drivers/xhci.c:79` | `#define XHC_ERDP_EHB` |
+| `XHC_ERST_BYTES` | macro | `drivers/xhci.c:200` | `#define XHC_ERST_BYTES` |
+| `XHC_ERST_CYCLE` | macro | `drivers/xhci.c:199` | `#define XHC_ERST_CYCLE` |
+| `XHC_ERST_RING_HI` | macro | `drivers/xhci.c:197` | `#define XHC_ERST_RING_HI` |
+| `XHC_ERST_RING_LO` | macro | `drivers/xhci.c:196` | `#define XHC_ERST_RING_LO` |
+| `XHC_ERST_SIZE` | macro | `drivers/xhci.c:198` | `#define XHC_ERST_SIZE` |
+| `XHC_EVT_CC` | macro | `drivers/xhci.c:136` | `#define XHC_EVT_CC(e)` |
+| `XHC_EVT_CMD_COMPLETION` | macro | `drivers/xhci.c:140` | `#define XHC_EVT_CMD_COMPLETION` |
+| `XHC_EVT_LEN` | macro | `drivers/xhci.c:138` | `#define XHC_EVT_LEN(e)` |
+| `XHC_EVT_SLOT` | macro | `drivers/xhci.c:137` | `#define XHC_EVT_SLOT(e)` |
+| `XHC_EVT_TRANSFER` | macro | `drivers/xhci.c:139` | `#define XHC_EVT_TRANSFER` |
+| `XHC_EVT_TYPE` | macro | `drivers/xhci.c:135` | `#define XHC_EVT_TYPE(e)` |
+| `XHC_HCC_AC64` | macro | `drivers/xhci.c:88` | `#define XHC_HCC_AC64` |
+| `XHC_HCC_CSZ` | macro | `drivers/xhci.c:89` | `#define XHC_HCC_CSZ` |
+| `XHC_ICTX_ADD_OFF` | macro | `drivers/xhci.c:190` | `#define XHC_ICTX_ADD_OFF` |
+| `XHC_ICTX_BYTES` | macro | `drivers/xhci.c:177` | `#define XHC_ICTX_BYTES` |
+| `XHC_ICTX_DROP_OFF` | macro | `drivers/xhci.c:189` | `#define XHC_ICTX_DROP_OFF` |
+| `XHC_IFACE_CLASS_OFF` | macro | `drivers/xhci.c:229` | `#define XHC_IFACE_CLASS_OFF` |
+| `XHC_IFACE_OFF` | macro | `drivers/xhci.c:228` | `#define XHC_IFACE_OFF` |
+| `XHC_IFACE_PROTO_OFF` | macro | `drivers/xhci.c:231` | `#define XHC_IFACE_PROTO_OFF` |
+| `XHC_IFACE_SUBCLASS_OFF` | macro | `drivers/xhci.c:230` | `#define XHC_IFACE_SUBCLASS_OFF` |
+| `XHC_IMAN_IE` | macro | `drivers/xhci.c:78` | `#define XHC_IMAN_IE` |
+| `XHC_IMAN_IP` | macro | `drivers/xhci.c:77` | `#define XHC_IMAN_IP` |
+| `XHC_OP_CONFIG` | macro | `drivers/xhci.c:63` | `#define XHC_OP_CONFIG` |
+| `XHC_OP_CRCR` | macro | `drivers/xhci.c:61` | `#define XHC_OP_CRCR` |
+| `XHC_OP_DCBAAP` | macro | `drivers/xhci.c:62` | `#define XHC_OP_DCBAAP` |
+| `XHC_OP_PAGESIZE` | macro | `drivers/xhci.c:60` | `#define XHC_OP_PAGESIZE` |
+| `XHC_OP_PORTSC` | macro | `drivers/xhci.c:64` | `#define XHC_OP_PORTSC` |
+| `XHC_OP_USBCMD` | macro | `drivers/xhci.c:58` | `#define XHC_OP_USBCMD` |
+| `XHC_OP_USBSTS` | macro | `drivers/xhci.c:59` | `#define XHC_OP_USBSTS` |
+| `XHC_PORT_CCS` | macro | `drivers/xhci.c:100` | `#define XHC_PORT_CCS` |
+| `XHC_PORT_CHG_MASK` | macro | `drivers/xhci.c:106` | `#define XHC_PORT_CHG_MASK` |
+| `XHC_PORT_PED` | macro | `drivers/xhci.c:101` | `#define XHC_PORT_PED` |
+| `XHC_PORT_PP` | macro | `drivers/xhci.c:103` | `#define XHC_PORT_PP` |
+| `XHC_PORT_PR` | macro | `drivers/xhci.c:102` | `#define XHC_PORT_PR` |
+| `XHC_PORT_SPEED_MASK` | macro | `drivers/xhci.c:105` | `#define XHC_PORT_SPEED_MASK` |
+| `XHC_PORT_SPEED_SHIFT` | macro | `drivers/xhci.c:104` | `#define XHC_PORT_SPEED_SHIFT` |
+| `XHC_PORT_STRIDE` | macro | `drivers/xhci.c:65` | `#define XHC_PORT_STRIDE` |
+| `XHC_RING_USABLE` | macro | `drivers/xhci.c:215` | `#define XHC_RING_USABLE` |
+| `XHC_RUN_ERDP` | macro | `drivers/xhci.c:76` | `#define XHC_RUN_ERDP` |
+| `XHC_RUN_ERSTBA` | macro | `drivers/xhci.c:75` | `#define XHC_RUN_ERSTBA` |
+| `XHC_RUN_ERSTSZ` | macro | `drivers/xhci.c:74` | `#define XHC_RUN_ERSTSZ` |
+| `XHC_RUN_IMAN` | macro | `drivers/xhci.c:72` | `#define XHC_RUN_IMAN` |
+| `XHC_RUN_IMOD` | macro | `drivers/xhci.c:73` | `#define XHC_RUN_IMOD` |
+| `XHC_RUN_INTR0` | macro | `drivers/xhci.c:71` | `#define XHC_RUN_INTR0` |
+| `XHC_SLOT_ADDR_OFF` | macro | `drivers/xhci.c:183` | `#define XHC_SLOT_ADDR_OFF` |
+| `XHC_SLOT_DW0_OFF` | macro | `drivers/xhci.c:181` | `#define XHC_SLOT_DW0_OFF` |
+| `XHC_SLOT_DW1_OFF` | macro | `drivers/xhci.c:182` | `#define XHC_SLOT_DW1_OFF` |
+| `XHC_SLOT_ENTRIES_SHIFT` | macro | `drivers/xhci.c:185` | `#define XHC_SLOT_ENTRIES_SHIFT` |
+| `XHC_SLOT_RHPORT_SHIFT` | macro | `drivers/xhci.c:186` | `#define XHC_SLOT_RHPORT_SHIFT` |
+| `XHC_SLOT_SPEED_SHIFT` | macro | `drivers/xhci.c:184` | `#define XHC_SLOT_SPEED_SHIFT` |
+| `XHC_STS_ATE` | macro | `drivers/xhci.c:97` | `#define XHC_STS_ATE` |
+| `XHC_STS_HALTED` | macro | `drivers/xhci.c:96` | `#define XHC_STS_HALTED` |
+| `XHC_TRB_CYCLE` | macro | `drivers/xhci.c:110` | `#define XHC_TRB_CYCLE(t)` |
+| `XHC_TRB_DIR` | macro | `drivers/xhci.c:926` | `#define XHC_TRB_DIR` |
+| `XHC_TRB_IDT` | macro | `drivers/xhci.c:925` | `#define XHC_TRB_IDT` |
+| `XHC_TRB_IOC` | macro | `drivers/xhci.c:924` | `#define XHC_TRB_IOC` |
+| `XHC_TRB_MAKE_TYPE` | macro | `drivers/xhci.c:111` | `#define XHC_TRB_MAKE_TYPE(v)` |
+| `XHC_TRB_TYPE` | macro | `drivers/xhci.c:109` | `#define XHC_TRB_TYPE(t)` |
+| `XHC_TRB_TYPE_ADDRESS_DEVICE` | macro | `drivers/xhci.c:120` | `#define XHC_TRB_TYPE_ADDRESS_DEVICE` |
+| `XHC_TRB_TYPE_CMD_COMPLETION` | macro | `drivers/xhci.c:127` | `#define XHC_TRB_TYPE_CMD_COMPLETION` |
+| `XHC_TRB_TYPE_CONFIGURE_ENDPOINT` | macro | `drivers/xhci.c:121` | `#define XHC_TRB_TYPE_CONFIGURE_ENDPOINT` |
+| `XHC_TRB_TYPE_DATA` | macro | `drivers/xhci.c:115` | `#define XHC_TRB_TYPE_DATA` |
+| `XHC_TRB_TYPE_ENABLE_SLOT` | macro | `drivers/xhci.c:119` | `#define XHC_TRB_TYPE_ENABLE_SLOT` |
+| `XHC_TRB_TYPE_LINK` | macro | `drivers/xhci.c:117` | `#define XHC_TRB_TYPE_LINK` |
+| `XHC_TRB_TYPE_NOOP_CMD` | macro | `drivers/xhci.c:125` | `#define XHC_TRB_TYPE_NOOP_CMD` |
+| `XHC_TRB_TYPE_NOOP_TRB` | macro | `drivers/xhci.c:118` | `#define XHC_TRB_TYPE_NOOP_TRB` |
+| `XHC_TRB_TYPE_NORMAL` | macro | `drivers/xhci.c:113` | `#define XHC_TRB_TYPE_NORMAL` |
+| `XHC_TRB_TYPE_PORT_STATUS` | macro | `drivers/xhci.c:128` | `#define XHC_TRB_TYPE_PORT_STATUS` |
+| `XHC_TRB_TYPE_RESET_ENDPOINT` | macro | `drivers/xhci.c:122` | `#define XHC_TRB_TYPE_RESET_ENDPOINT` |
+| `XHC_TRB_TYPE_SETUP` | macro | `drivers/xhci.c:114` | `#define XHC_TRB_TYPE_SETUP` |
+| `XHC_TRB_TYPE_SET_DEQUEUE` | macro | `drivers/xhci.c:124` | `#define XHC_TRB_TYPE_SET_DEQUEUE` |
+| `XHC_TRB_TYPE_STATUS` | macro | `drivers/xhci.c:116` | `#define XHC_TRB_TYPE_STATUS` |
+| `XHC_TRB_TYPE_STOP_ENDPOINT` | macro | `drivers/xhci.c:123` | `#define XHC_TRB_TYPE_STOP_ENDPOINT` |
+| `XHC_TRB_TYPE_TRANSFER_EVENT` | macro | `drivers/xhci.c:126` | `#define XHC_TRB_TYPE_TRANSFER_EVENT` |
+| `XHC_TRT_IN` | macro | `drivers/xhci.c:928` | `#define XHC_TRT_IN` |
+| `XHC_TRT_OUT` | macro | `drivers/xhci.c:927` | `#define XHC_TRT_OUT` |
+| `xhc_address` | function | `drivers/xhci.c:1261` | `static int xhc_address(int index, int slot, int port, int speed)` |
+| `xhc_alloc_all` | function | `drivers/xhci.c:1494` | `static int xhc_alloc_all(unsigned max_slots)` |
+| `xhc_arm_link` | function | `drivers/xhci.c:465` | `static void xhc_arm_link(void)` |
+| `xhc_arm_link_trb` | function | `drivers/xhci.c:458` | `static void xhc_arm_link_trb(xhc_trb_t *ring, unsigned gen)` |
+| `xhc_cmd_maybe_arm` | function | `drivers/xhci.c:483` | `static void xhc_cmd_maybe_arm(void)` |
+| `xhc_cmd_ring_doorbell` | function | `drivers/xhci.c:506` | `static void xhc_cmd_ring_doorbell(void)` |
+| `xhc_cmd_run` | function | `drivers/xhci.c:709` | `static int xhc_cmd_run(unsigned type, unsigned long long param, unsigned slot,                   ...` |
+| `xhc_cmd_run_ep` | function | `drivers/xhci.c:663` | `static int xhc_cmd_run_ep(unsigned type, unsigned long long param,                             un...` |
+| `xhc_cmd_slot` | function | `drivers/xhci.c:494` | `static xhc_trb_t *xhc_cmd_slot(void)` |
+| `xhc_cmd_wrap` | function | `drivers/xhci.c:477` | `static void xhc_cmd_wrap(void)` |
+| `xhc_configure_endpoint` | function | `drivers/xhci.c:1100` | `int xhc_configure_endpoint(int index, int ep_index, int ep_addr, int ep_type,                    ...` |
+| `xhc_control` | function | `drivers/xhci.c:1048` | `int xhc_control(int index, const unsigned char setup[8], void *data,                 unsigned len...` |
+| `xhc_control_stage` | function | `drivers/xhci.c:979` | `static int xhc_control_stage(int index, const unsigned char setup[8],                            ...` |
+| `xhc_counters` | function | `drivers/xhci.c:1790` | `void xhc_counters(xhc_counters_t *out)` |
+| `xhc_dci` | function | `drivers/xhci.c:1093` | `static int xhc_dci(int ep_addr)` |
+| `xhc_dev_alloc` | function | `drivers/xhci.c:833` | `static int xhc_dev_alloc(void)` |
+| `xhc_dev_release` | function | `drivers/xhci.c:843` | `static void xhc_dev_release(int index)` |
+| `xhc_device_count` | function | `drivers/xhci.c:806` | `int xhc_device_count(void)` |
+| `xhc_device_info` | function | `drivers/xhci.c:814` | `int xhc_device_info(int index, xhc_dev_t *out)` |
+| `xhc_devrec_t` | struct | `drivers/xhci.c:276` | `` |
+| `xhc_enumerate` | function | `drivers/xhci.c:1358` | `int xhc_enumerate(int port)` |
+| `xhc_enumerate_all` | function | `drivers/xhci.c:1444` | `int xhc_enumerate_all(void)` |
+| `xhc_ep0_bump` | function | `drivers/xhci.c:971` | `static void xhc_ep0_bump(int index)` |
+| `xhc_ep0_slot` | function | `drivers/xhci.c:959` | `static xhc_trb_t *xhc_ep0_slot(int index)` |
+| `xhc_ep_b` | function | `drivers/xhci.c:296` | `static unsigned xhc_ep_b(void)` |
+| `xhc_ep_command` | function | `drivers/xhci.c:719` | `static int xhc_ep_command(unsigned type, int slot, int dci)` |
+| `xhc_ep_ctx` | function | `drivers/xhci.c:404` | `static unsigned char *xhc_ep_ctx(int slot, int ep)` |
+| `xhc_ep_ctx_build` | function | `drivers/xhci.c:418` | `static void xhc_ep_ctx_build(unsigned char *ep, unsigned type,                              unsig...` |
+| `xhc_ep_post` | function | `drivers/xhci.c:1162` | `static int xhc_ep_post(int index, int ep_index, void *buf, unsigned len)` |
+| `xhc_evt_advance` | function | `drivers/xhci.c:559` | `static void xhc_evt_advance(void)` |
+| `xhc_evt_next` | function | `drivers/xhci.c:535` | `static xhc_trb_t *xhc_evt_next(void)` |
+| `xhc_evt_trb_ptr` | function | `drivers/xhci.c:552` | `static xhc_trb_t *xhc_evt_trb_ptr(xhc_trb_t *ev)` |
+| `xhc_flush` | function | `drivers/xhci.c:386` | `static void xhc_flush(const void *p, unsigned long len)` |
+| `xhc_free_all` | function | `drivers/xhci.c:1464` | `static void xhc_free_all(void)` |
+| `xhc_get32` | function | `drivers/xhci.c:334` | `static unsigned xhc_get32(const unsigned char *base, unsigned off)` |
+| `xhc_get_config_desc` | function | `drivers/xhci.c:1333` | `static int xhc_get_config_desc(int index, unsigned char *buf, unsigned *len)` |
+| `xhc_get_device_desc` | function | `drivers/xhci.c:1316` | `static int xhc_get_device_desc(int index, unsigned char *buf)` |
+| `xhc_got` | function | `drivers/xhci.c:1197` | `static int xhc_got(int token)` |
+| `xhc_idle` | function | `drivers/xhci.c:393` | `static void xhc_idle(unsigned spin)` |
+| `xhc_in_ep` | function | `drivers/xhci.c:413` | `static unsigned char *xhc_in_ep(int ci)` |
+| `xhc_in_slot` | function | `drivers/xhci.c:409` | `static unsigned char *xhc_in_slot(void)` |
+| `xhc_info` | function | `drivers/xhci.c:1798` | `int xhc_info(unsigned *version, unsigned *slots, unsigned *ports,              unsigned *caplength)` |
+| `xhc_init` | function | `drivers/xhci.c:1658` | `int xhc_init(void)` |
+| `xhc_inl` | function | `drivers/xhci.c:1458` | `static unsigned xhc_inl(unsigned short port)` |
+| `xhc_now_ms` | function | `drivers/xhci.c:375` | `static unsigned long xhc_now_ms(void)` |
+| `xhc_op_read32` | function | `drivers/xhci.c:359` | `static unsigned xhc_op_read32(unsigned off)` |
+| `xhc_op_write32` | function | `drivers/xhci.c:363` | `static void xhc_op_write32(unsigned off, unsigned val)` |
+| `xhc_open_interface` | function | `drivers/xhci.c:863` | `int xhc_open_interface(int index, unsigned cls, unsigned sub, unsigned proto,                    ...` |
+| `xhc_outl` | function | `drivers/xhci.c:1454` | `static void xhc_outl(unsigned short port, unsigned val)` |
+| `xhc_pending_claim` | function | `drivers/xhci.c:586` | `static int xhc_pending_claim(xhc_trb_t *trb)` |
+| `xhc_pending_claim_len` | function | `drivers/xhci.c:570` | `static int xhc_pending_claim_len(xhc_trb_t *trb, unsigned len)` |
+| `xhc_pending_drop` | function | `drivers/xhci.c:590` | `static void xhc_pending_drop(int token)` |
+| `xhc_pending_t` | struct | `drivers/xhci.c:264` | `` |
+| `xhc_poll` | function | `drivers/xhci.c:595` | `int xhc_poll(void)` |
+| `xhc_poll_token` | function | `drivers/xhci.c:1252` | `int xhc_poll_token(int token)` |
+| `xhc_poll_token_limit` | function | `drivers/xhci.c:1233` | `int xhc_poll_token_limit(int token, unsigned budget_ms)` |
+| `xhc_port_count` | function | `drivers/xhci.c:749` | `int xhc_port_count(void)` |
+| `xhc_port_reset` | function | `drivers/xhci.c:776` | `int xhc_port_reset(int port)` |
+| `xhc_port_state` | function | `drivers/xhci.c:753` | `int xhc_port_state(int port, xhc_port_t *out)` |
+| `xhc_probe_note` | function | `drivers/xhci.c:1794` | `const char *xhc_probe_note(void)` |
+| `xhc_put16` | function | `drivers/xhci.c:345` | `static void xhc_put16(unsigned char *base, unsigned off, unsigned val)` |
+| `xhc_put32` | function | `drivers/xhci.c:327` | `static void xhc_put32(unsigned char *base, unsigned off, unsigned val)` |
+| `xhc_put64` | function | `drivers/xhci.c:339` | `static void xhc_put64(unsigned char *base, unsigned off,                       unsigned long long...` |
+| `xhc_puttrb` | function | `drivers/xhci.c:350` | `static void xhc_puttrb(xhc_trb_t *trb, unsigned long long param,                        unsigned ...` |
+| `xhc_reset_endpoint` | function | `drivers/xhci.c:723` | `int xhc_reset_endpoint(int index, int ep_index)` |
+| `xhc_ring_maybe_arm` | function | `drivers/xhci.c:949` | `static void xhc_ring_maybe_arm(xhc_ring_t *ring)` |
+| `xhc_ring_t` | struct | `drivers/xhci.c:250` | `` |
+| `xhc_ring_wrap` | function | `drivers/xhci.c:936` | `static void xhc_ring_wrap(int index, xhc_ring_t *ring, int ep)` |
+| `xhc_run_read32` | function | `drivers/xhci.c:371` | `static unsigned xhc_run_read32(unsigned off)` |
+| `xhc_run_write32` | function | `drivers/xhci.c:367` | `static void xhc_run_write32(unsigned off, unsigned val)` |
+| `xhc_setup_data` | function | `drivers/xhci.c:1082` | `static void xhc_setup_data(unsigned char *setup, unsigned char type,                            u...` |
+| `xhc_setup_nodata` | function | `drivers/xhci.c:1069` | `static void xhc_setup_nodata(unsigned char *setup, unsigned char type,                           ...` |
+| `xhc_slot_ctx` | function | `drivers/xhci.c:400` | `static unsigned char *xhc_slot_ctx(int slot)` |
+| `xhc_slot_ctx_build` | function | `drivers/xhci.c:439` | `static void xhc_slot_ctx_build(unsigned char *sc, unsigned speed,                                ...` |
+| `xhc_slot_doorbell` | function | `drivers/xhci.c:519` | `static void xhc_slot_doorbell(int slot, int ep)` |
+| `xhc_start` | function | `drivers/xhci.c:1593` | `static int xhc_start(unsigned contexts)` |
+| `xhc_status` | function | `drivers/xhci.c:654` | `static int xhc_status(int token)` |
+| `xhc_stride` | function | `drivers/xhci.c:300` | `static unsigned xhc_stride(void)` |
+| `xhc_transfer` | function | `drivers/xhci.c:1202` | `int xhc_transfer(int index, int ep_index, void *buf, unsigned len, int *got)` |
+| `xhc_transfer_async` | function | `drivers/xhci.c:1222` | `int xhc_transfer_async(int index, int ep_index, void *buf, unsigned len)` |
+| `xhc_trb_t` | struct | `drivers/xhci.c:239` | `` |
+| `xhc_wait` | function | `drivers/xhci.c:638` | `static int xhc_wait(int token, unsigned budget_ms)` |
+| `EXT4_ENCRYPT_FL` | macro | `fs/ext4.c:27` | `#define EXT4_ENCRYPT_FL` |
+| `EXT4_EXTENTS_FL` | macro | `fs/ext4.c:25` | `#define EXT4_EXTENTS_FL` |
+| `EXT4_EXT_MAGIC` | macro | `fs/ext4.c:20` | `#define EXT4_EXT_MAGIC` |
+| `EXT4_EXT_UNINIT` | macro | `fs/ext4.c:29` | `#define EXT4_EXT_UNINIT` |
+| `EXT4_INDEX_FL` | macro | `fs/ext4.c:26` | `#define EXT4_INDEX_FL` |
+| `EXT4_INLINE_FL` | macro | `fs/ext4.c:28` | `#define EXT4_INLINE_FL` |
+| `EXT4_MAGIC` | macro | `fs/ext4.c:19` | `#define EXT4_MAGIC` |
+| `EXT4_MBR_LINUX` | macro | `fs/ext4.c:30` | `#define EXT4_MBR_LINUX` |
+| `EXT4_SUPER_OFF` | macro | `fs/ext4.c:18` | `#define EXT4_SUPER_OFF` |
+| `EXT4_S_IFDIR` | macro | `fs/ext4.c:23` | `#define EXT4_S_IFDIR` |
+| `EXT4_S_IFLNK` | macro | `fs/ext4.c:24` | `#define EXT4_S_IFLNK` |
+| `EXT4_S_IFMT` | macro | `fs/ext4.c:21` | `#define EXT4_S_IFMT` |
+| `EXT4_S_IFREG` | macro | `fs/ext4.c:22` | `#define EXT4_S_IFREG` |
+| `ext4_list` | function | `fs/ext4.c:489` | `int ext4_list(const char *imgpath, const char *dirpath,               char names[][EXT4_NAME_MAX ...` |
+| `ext4_vfs_close` | function | `fs/ext4.c:688` | `int ext4_vfs_close(void *handle)` |
+| `ext4_vfs_fstat` | function | `fs/ext4.c:693` | `int ext4_vfs_fstat(void *handle, unsigned long *size_out)` |
+| `ext4_vfs_open` | function | `fs/ext4.c:589` | `int ext4_vfs_open(const char *path, int mode, void **handle)` |
+| `ext4_vfs_owner` | function | `fs/ext4.c:700` | `int ext4_vfs_owner(void *handle, unsigned *uid, unsigned *gid)` |
+| `ext4_vfs_read` | function | `fs/ext4.c:639` | `int ext4_vfs_read(void *handle, void *buf, unsigned long pos,                   unsigned long len)` |
+| `ext4_vfs_readdir` | function | `fs/ext4.c:717` | `static int ext4_vfs_readdir(const char *path, vfs_dirent_t *ents,         int cap)` |
+| `ext4_vfs_truncate` | function | `fs/ext4.c:708` | `int ext4_vfs_truncate(void *handle, unsigned long size)` |
+| `ext4_vfs_write` | function | `fs/ext4.c:679` | `int ext4_vfs_write(void *handle, const void *buf, unsigned long pos,                    unsigned ...` |
+| `ext_dev_base` | function | `fs/ext4.c:813` | `long ext_dev_base(void)` |
+| `ext_file_block` | function | `fs/ext4.c:468` | `static int ext_file_block(const fsimg_t *img, const ext_geo_t *g,                           const...` |
+| `ext_geo_t` | struct | `fs/ext4.c:44` | `` |
+| `ext_ino_t` | struct | `fs/ext4.c:115` | `` |
+| `ext_inode_off` | function | `fs/ext4.c:92` | `static int ext_inode_off(const fsimg_t *img, const ext_geo_t *g,                          unsigne...` |
+| `ext_ld16` | function | `fs/ext4.c:32` | `static unsigned ext_ld16(const unsigned char *p)` |
+| `ext_ld32` | function | `fs/ext4.c:36` | `static unsigned long ext_ld32(const unsigned char *p)` |
+| `ext_map` | function | `fs/ext4.c:175` | `static int ext_map(const fsimg_t *img, const ext_geo_t *g,                    const unsigned char...` |
+| `ext_map_down` | function | `fs/ext4.c:172` | `static int ext_map_down(const fsimg_t *img, const ext_geo_t *g, const unsigned char *root, unsigned nent, unsigned...` |
+| `ext_map_leaf` | function | `fs/ext4.c:215` | `static int ext_map_leaf(const fsimg_t *img, const ext_geo_t *g,                         const uns...` |
+| `ext_mbr_entry` | function | `fs/ext4.c:767` | `static int ext_mbr_entry(const unsigned char *mbr, int idx,                          unsigned lon...` |
+| `ext_parse_sb` | function | `fs/ext4.c:55` | `static int ext_parse_sb(const fsimg_t *img, ext_geo_t *g)` |
+| `ext_read_inode` | function | `fs/ext4.c:124` | `static int ext_read_inode(const fsimg_t *img, const ext_geo_t *g,                           unsig...` |
+| `ext_resolve` | function | `fs/ext4.c:360` | `static int ext_resolve(const fsimg_t *img, const ext_geo_t *g,                        const char ...` |
+| `ext_scan_dev` | function | `fs/ext4.c:792` | `static int ext_scan_dev(unsigned long total_sec,                         unsigned long *base_out)` |
+| `ext_split` | function | `fs/ext4.c:584` | `static int ext_split(const char *path, char *img, char *extp)` |
+| `only` | function | `fs/ext4.c:356` | `* listings only ('.' skipped, '..' refused). "" or "/" is root (2). */ static int ext_file_block(const fsimg_t *img...` |
+| `FAT_MBR_COUNT_OFF` | macro | `fs/fat32.c:117` | `#define FAT_MBR_COUNT_OFF` |
+| `FAT_MBR_ENTRY_SZ` | macro | `fs/fat32.c:113` | `#define FAT_MBR_ENTRY_SZ` |
+| `FAT_MBR_GPT_PROT` | macro | `fs/fat32.c:118` | `#define FAT_MBR_GPT_PROT` |
 
 Next: [SYMBOLS_p5.md](SYMBOLS_p5.md)

@@ -28,7 +28,7 @@ flowchart LR
     n_headers_sched_h__schedule["sched.schedule"]
     n_drivers_pcm2_c__pcm2_close(["pcm2_close"])
     n_drivers_pcm2_c__pcm2_irq(["pcm2_irq"])
-    n_headers_kernel_h__inb["kernel.inb"]
+    n_headers_arch_x86_port_io_h__inb["port_io.inb"]
     n_drivers_pcm2_c__pcm2_poll(["pcm2_poll"])
     n_drivers_pcm2_c__pcm2_open -.-> n_headers_pcm_ring_h__pcm_ring_init
     n_drivers_pcm2_c__pcm2_open -.-> n_headers_sb16_h__sb16_legacy_busy
@@ -44,7 +44,7 @@ flowchart LR
     n_drivers_pcm2_c__pcm2_write -.-> n_headers_spinlock_h__spin_unlock_irqrestore
     n_drivers_pcm2_c__pcm2_close -.-> n_headers_spinlock_h__spin_lock_irqsave
     n_drivers_pcm2_c__pcm2_close -.-> n_headers_spinlock_h__spin_unlock_irqrestore
-    n_drivers_pcm2_c__pcm2_irq -.-> n_headers_kernel_h__inb
+    n_drivers_pcm2_c__pcm2_irq -.-> n_headers_arch_x86_port_io_h__inb
     n_drivers_pcm2_c__pcm2_irq -.-> n_headers_spinlock_h__spin_lock_irqsave
     n_drivers_pcm2_c__pcm2_irq -.-> n_headers_spinlock_h__spin_unlock_irqrestore
     n_drivers_pcm2_c__pcm2_poll -.-> n_headers_spinlock_h__spin_lock_irqsave
@@ -164,7 +164,7 @@ void pcm2_close(int owner)
 void pcm2_irq(void)
 ```
 
-*Calls:* [`inb`](headers.kernel.h.md#inb), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore)
+*Calls:* [`inb`](headers.arch.x86.port_io.h.md#inb), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore)
 
 ---
 

@@ -129,40 +129,47 @@
 - Layer: utility
 - Language: c
 - Symbols:
-  - `kfile_stdin` (function, line 16) `KFILE *kfile_stdin(void)`
-  - `kfile_stdout` (function, line 17) `KFILE *kfile_stdout(void)`
-  - `kfile_stderr` (function, line 18) `KFILE *kfile_stderr(void)`
-  - `recovery` (function, line 29) `* halts the machine with no recovery (the DOOM ABI-drift black screen),
+  - `kfile_stdin` (function, line 17) `KFILE *kfile_stdin(void)`
+  - `kfile_stdout` (function, line 18) `KFILE *kfile_stdout(void)`
+  - `kfile_stderr` (function, line 19) `KFILE *kfile_stderr(void)`
+  - `recovery` (function, line 30) `* halts the machine with no recovery (the DOOM ABI-drift black screen),
  * so every public KFILE ...`
-  - `kfile_corrupt` (function, line 34) `static int kfile_corrupt(const KFILE *f)`
-  - `fs_take` (function, line 67) `static inline void fs_take(irqflags_t *flags)`
-  - `fs_drop` (function, line 71) `static inline void fs_drop(irqflags_t flags)`
-  - `kpipe_pair` (function, line 79) `int kpipe_pair(KFILE **rend_out, KFILE **wend_out)`
-  - `kpipe_state` (function, line 131) `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen)`
-  - `kevent_create` (function, line 149) `KFILE *kevent_create(unsigned long long initval, int semaphore)`
-  - `kevent_read` (function, line 164) `long kevent_read(KFILE *f, unsigned long long *out)`
-  - `kevent_readable` (function, line 200) `int kevent_readable(KFILE *f)`
-  - `kevent_writable` (function, line 205) `int kevent_writable(KFILE *f)`
-  - `kpipe_is_write_end` (function, line 210) `int kpipe_is_write_end(KFILE *f)`
-  - `kpipe_grow` (function, line 217) `static int kpipe_grow(pipe_ring_t *ring)`
-  - `kfopen_dir` (function, line 244) `KFILE *kfopen_dir(const char *resolved)`
-  - `kfopen` (function, line 265) `KFILE *kfopen(const char *path, const char *mode)`
-  - `fs_rename_on_minifs` (function, line 369) `static int fs_rename_on_minifs(const char *dst)`
-  - `directory` (function, line 387) `* empty directory by a directory (-20/-21 for a kind mismatch, -39 for a
+  - `kfile_corrupt` (function, line 35) `static int kfile_corrupt(const KFILE *f)`
+  - `fs_take` (function, line 68) `static inline void fs_take(irqflags_t *flags)`
+  - `fs_drop` (function, line 72) `static inline void fs_drop(irqflags_t flags)`
+  - `kpipe_pair` (function, line 80) `int kpipe_pair(KFILE **rend_out, KFILE **wend_out)`
+  - `kpipe_state` (function, line 132) `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen)`
+  - `kevent_create` (function, line 150) `KFILE *kevent_create(unsigned long long initval, int semaphore)`
+  - `kevent_read` (function, line 165) `long kevent_read(KFILE *f, unsigned long long *out)`
+  - `kevent_readable` (function, line 201) `int kevent_readable(KFILE *f)`
+  - `kevent_writable` (function, line 206) `int kevent_writable(KFILE *f)`
+  - `kpipe_is_write_end` (function, line 211) `int kpipe_is_write_end(KFILE *f)`
+  - `kpipe_grow` (function, line 218) `static int kpipe_grow(pipe_ring_t *ring)`
+  - `kfopen_dir` (function, line 245) `KFILE *kfopen_dir(const char *resolved)`
+  - `kfopen` (function, line 266) `KFILE *kfopen(const char *path, const char *mode)`
+  - `fs_rename_on_minifs` (function, line 372) `static int fs_rename_on_minifs(const char *dst)`
+  - `directory` (function, line 390) `* empty directory by a directory (-20/-21 for a kind mismatch, -39 for a
  * non-empty directory)....`
-  - `kfclose` (function, line 440) `int kfclose(KFILE *f)`
-  - `kfgetc` (function, line 485) `int kfgetc(KFILE *f)`
-  - `kfgets` (function, line 526) `char *kfgets(char *buf, int size, KFILE *f)`
-  - `kfungetc` (function, line 540) `int kfungetc(int c, KFILE *f)`
-  - `kfread` (function, line 547) `unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f)`
-  - `kfwrite` (function, line 593) `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFILE *f)`
-  - `kfseek` (function, line 659) `int kfseek(KFILE *f, long offset, int whence)`
-  - `kftell` (function, line 680) `long kftell(KFILE *f)`
-  - `kfflush` (function, line 684) `int kfflush(KFILE *f)`
-  - `kfputs` (function, line 710) `int kfputs(const char *s, KFILE *f)`
-  - `kfputc` (function, line 716) `int kfputc(int c, KFILE *f)`
-  - `krewind` (function, line 721) `void krewind(KFILE *f)`
-- Depends on: `headers/minifs.h`, `headers/perm.h`
+  - `kfile_load_persistent` (function, line 446) `int kfile_load_persistent(const char *path, char *buf, unsigned cap)`
+  - `kfile_save_persistent` (function, line 463) `int kfile_save_persistent(const char *path, const char *tmp, const char *buf, unsigned len)`
+  - `kfclose` (function, line 479) `int kfclose(KFILE *f)`
+  - `kfgetc` (function, line 529) `int kfgetc(KFILE *f)`
+  - `kfgets` (function, line 574) `char *kfgets(char *buf, int size, KFILE *f)`
+  - `kfungetc` (function, line 588) `int kfungetc(int c, KFILE *f)`
+  - `kfread` (function, line 595) `unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f)`
+  - `kfwrite` (function, line 643) `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFILE *f)`
+  - `kfseek` (function, line 711) `int kfseek(KFILE *f, long offset, int whence)`
+  - `kftell` (function, line 732) `long kftell(KFILE *f)`
+  - `kfflush` (function, line 736) `int kfflush(KFILE *f)`
+  - `kfputs` (function, line 762) `int kfputs(const char *s, KFILE *f)`
+  - `kfputc` (function, line 768) `int kfputc(int c, KFILE *f)`
+  - `krewind` (function, line 773) `void krewind(KFILE *f)`
+  - `kfile_getdents64` (function, line 813) `long kfile_getdents64(KFILE *f, char *out, unsigned long cap)`
+  - `LINUX_DT_DIR` (macro, line 784) `#define LINUX_DT_DIR`
+  - `LINUX_DT_REG` (macro, line 785) `#define LINUX_DT_REG`
+  - `GETDENTS64_NAME_OFF` (macro, line 786) `#define GETDENTS64_NAME_OFF`
+  - `GETDENTS64_ALIGN` (macro, line 787) `#define GETDENTS64_ALIGN`
+- Depends on: `headers/minifs.h`, `headers/perm.h`, `headers/pty.h`
 
 ## fs/minifs.c
 - Doc: MiniFS: minimal Unix-like filesystem for MiniOS.
@@ -231,26 +238,28 @@ void minifs_journal_touch(unsigned int phys)`
   - `minifs_dir_is_empty` (function, line 1198) `static int minifs_dir_is_empty(int dir_ino)`
   - `minifs_rename` (function, line 1225) `int minifs_rename(const char *oldpath, const char *newpath)`
   - `minifs_rmdir` (function, line 1277) `int minifs_rmdir(const char *path)`
-  - `minifs_read` (function, line 1322) `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)`
-  - `minifs_write` (function, line 1393) `int minifs_write(int inode_num, const void *buf, unsigned int offset,
+  - `minifs_read_runs` (function, line 1345) `static int minifs_read_runs(MiniFSInode *inode, unsigned char *dst,
+                            u...`
+  - `minifs_read` (function, line 1361) `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)`
+  - `minifs_write` (function, line 1438) `int minifs_write(int inode_num, const void *buf, unsigned int offset,
                  unsigned i...`
-  - `minifs_truncate` (function, line 1480) `int minifs_truncate(int inode_num, unsigned int new_size)`
-  - `minifs_stat` (function, line 1497) `int minifs_stat(int inode_num, MiniFSInode *out)`
-  - `minifs_access` (function, line 1501) `int minifs_access(const char *path)`
-  - `minifs_access_ino` (function, line 1505) `int minifs_access_ino(int inode_num, int want)`
-  - `minifs_chmod_ino` (function, line 1511) `int minifs_chmod_ino(int ino, unsigned short mode)`
-  - `minifs_chown_ino` (function, line 1521) `int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid)`
-  - `minifs_chmod` (function, line 1531) `int minifs_chmod(const char *path, unsigned short mode)`
-  - `minifs_chown` (function, line 1535) `int minifs_chown(const char *path, unsigned int uid, unsigned int gid)`
-  - `minifs_init` (function, line 1541) `void minifs_init(void)`
-  - `minifs_get_lba_start` (function, line 1549) `unsigned int minifs_get_lba_start(void)`
-  - `minifs_is_mounted` (function, line 1550) `int minifs_is_mounted(void)`
-  - `minifs_mount` (function, line 1558) `int minifs_mount(void)`
-  - `minifs_sync` (function, line 1708) `int minifs_sync(void)`
-  - `minifs_file_open` (function, line 1723) `MiniFSFile *minifs_file_open(int inode_num, int flags)`
-  - `minifs_file_close` (function, line 1737) `int minifs_file_close(MiniFSFile *f)`
-  - `minifs_get_total_blocks` (function, line 1744) `unsigned int minifs_get_total_blocks(void)`
-  - `minifs_usage` (function, line 1749) `void minifs_usage(unsigned int *free_b, unsigned int *total_b,
+  - `minifs_truncate` (function, line 1525) `int minifs_truncate(int inode_num, unsigned int new_size)`
+  - `minifs_stat` (function, line 1542) `int minifs_stat(int inode_num, MiniFSInode *out)`
+  - `minifs_access` (function, line 1546) `int minifs_access(const char *path)`
+  - `minifs_access_ino` (function, line 1550) `int minifs_access_ino(int inode_num, int want)`
+  - `minifs_chmod_ino` (function, line 1556) `int minifs_chmod_ino(int ino, unsigned short mode)`
+  - `minifs_chown_ino` (function, line 1566) `int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid)`
+  - `minifs_chmod` (function, line 1576) `int minifs_chmod(const char *path, unsigned short mode)`
+  - `minifs_chown` (function, line 1580) `int minifs_chown(const char *path, unsigned int uid, unsigned int gid)`
+  - `minifs_init` (function, line 1586) `void minifs_init(void)`
+  - `minifs_get_lba_start` (function, line 1594) `unsigned int minifs_get_lba_start(void)`
+  - `minifs_is_mounted` (function, line 1595) `int minifs_is_mounted(void)`
+  - `minifs_mount` (function, line 1603) `int minifs_mount(void)`
+  - `minifs_sync` (function, line 1753) `int minifs_sync(void)`
+  - `minifs_file_open` (function, line 1768) `MiniFSFile *minifs_file_open(int inode_num, int flags)`
+  - `minifs_file_close` (function, line 1782) `int minifs_file_close(MiniFSFile *f)`
+  - `minifs_get_total_blocks` (function, line 1789) `unsigned int minifs_get_total_blocks(void)`
+  - `minifs_usage` (function, line 1794) `void minifs_usage(unsigned int *free_b, unsigned int *total_b,
                   unsigned int *fr...`
   - `minifs_journal_touch` (function, line 18) `void minifs_journal_touch(unsigned int phys);`
   - `blk_new` (function, line 24) `static unsigned char *blk_new(void);`
@@ -258,6 +267,7 @@ void minifs_journal_touch(unsigned int phys)`
   - `DE_NAME` (macro, line 15) `#define DE_NAME(de)`
   - `DE_NAME_W` (macro, line 16) `#define DE_NAME_W(de)`
   - `MINIFS_INODE_CRC_OFF` (macro, line 134) `#define MINIFS_INODE_CRC_OFF`
+  - `MINIFS_RUN_BLOCKS` (macro, line 1323) `#define MINIFS_RUN_BLOCKS`
 - Depends on: `headers/block.h`, `headers/ide.h`, `headers/lz4_kernel.h`, `headers/minifs.h`, `headers/pcache.h`, `headers/perm.h`, `headers/sched.h`
 
 ## fs/pcache.c

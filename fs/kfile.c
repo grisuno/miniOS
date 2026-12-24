@@ -440,6 +440,42 @@ int fs_rename(const char *oldr, const char *newr) {
     return -2;
 }
 
+/** Docstring: Read a whole small file from MiniFS, never from a ramdisk
+ * file of the same name. Returns its length, -1 when it is missing, larger
+ * than cap or unreadable. */
+int kfile_load_persistent(const char *path, char *buf, unsigned cap) {
+    MiniFSInode st;
+    irqflags_t flags;
+    int ino, n = -1;
+    if (!minifs_is_mounted()) return -1;
+    fs_take(&flags);
+    ino = minifs_resolve_path(path);
+    if (ino >= 0 && minifs_stat(ino, &st) >= 0 && st.size <= cap)
+        n = st.size ? minifs_read(ino, buf, 0, st.size) : 0;
+    fs_drop(flags);
+    return n;
+}
+
+/** Docstring: Replace a small MiniFS file whole: the new text is written
+ * beside it and renamed over it, so a power cut leaves the old file, the
+ * new one, or the complete temporary. Returns 0, or -1 with the old file
+ * untouched. */
+int kfile_save_persistent(const char *path, const char *tmp, const char *buf, unsigned len) {
+    irqflags_t flags;
+    int ino, rc = -1;
+    if (!minifs_is_mounted()) return -1;
+    fs_take(&flags);
+    ino = minifs_resolve_path(tmp);
+    if (ino < 0 && minifs_mkdir_p(tmp) == 0) ino = minifs_create(tmp, 0644);
+    if (ino >= 0 && minifs_truncate(ino, 0) >= 0 && minifs_write(ino, buf, 0, len) >= 0 &&
+        minifs_rename(tmp, path) == 0) {
+        minifs_sync();
+        rc = 0;
+    }
+    fs_drop(flags);
+    return rc;
+}
+
 int kfclose(KFILE *f) {
     int rc = 0;
     irqflags_t flags;
@@ -735,3 +771,120 @@ int kfputc(int c, KFILE *f) {
 }
 
 void krewind(KFILE *f) { if (f) kfseek(f, 0, 0); }
+
+/* getdents64 (217). Directory enumeration for readdir(3)/os.scandir:
+ * the fd must be a directory handle from open(2) on a directory, the
+ * listing is the MiniFS directory followed by the ramdisk children of
+ * the same path (the DIR_LIST order), and the handle's dir_off makes
+ * calls resumable: an entry that does not fit stays for the next call
+ * instead of being dropped. Records are Linux struct linux_dirent64
+ * (d_ino, d_off, d_reclen, d_type, NUL-terminated name). "." and ".."
+ * are not synthesized, which readdir consumers skip and CPython's
+ * scandir filters anyway. */
+#define LINUX_DT_DIR 4
+#define LINUX_DT_REG 8
+#define GETDENTS64_NAME_OFF 19
+#define GETDENTS64_ALIGN 7
+
+static unsigned long getdents64_put(char *out, unsigned long used,
+                                    unsigned long ino, const char *name,
+                                    int isdir) {
+    unsigned nlen = (unsigned)kstrlen(name);
+    unsigned rlen = (GETDENTS64_NAME_OFF + nlen + 1 + GETDENTS64_ALIGN) &
+                    ~(unsigned)GETDENTS64_ALIGN;
+    unsigned char *p = (unsigned char *)out + used;
+    unsigned k;
+    kmemcpy(p, &ino, sizeof(ino));
+    {
+        long off = (long)(used + rlen);
+        kmemcpy(p + 8, &off, sizeof(off));
+    }
+    {
+        unsigned short reclen = (unsigned short)rlen;
+        kmemcpy(p + 16, &reclen, sizeof(reclen));
+    }
+    p[18] = isdir ? LINUX_DT_DIR : LINUX_DT_REG;
+    kmemcpy(p + GETDENTS64_NAME_OFF, name, nlen);
+    p[GETDENTS64_NAME_OFF + nlen] = 0;
+    for (k = GETDENTS64_NAME_OFF + nlen + 1; k < rlen; k++) p[k] = 0;
+    return rlen;
+}
+
+long kfile_getdents64(KFILE *f, char *out, unsigned long cap) {
+    char namebuf[MINIFS_MAX_FILENAME + 1];
+    unsigned long used = 0;
+    irqflags_t flags;
+    int ino = -1, nm = 0;
+    spin_lock_irqsave(&fs_lock, &flags);
+    if (minifs_is_mounted()) {
+        ino = minifs_resolve_path(f->dir_path);
+        if (ino >= 0) {
+            MiniFSDirEntry de;
+            while (minifs_dir_read(ino, nm, &de, namebuf) == 0) nm++;
+        }
+    }
+    while (ino >= 0 && f->dir_off < (unsigned)nm) {
+        MiniFSDirEntry de;
+        MiniFSInode st;
+        unsigned rlen;
+        if (minifs_dir_read(ino, (int)f->dir_off, &de, namebuf) != 0) break;
+        rlen = (GETDENTS64_NAME_OFF + (unsigned)kstrlen(namebuf) + 1 +
+                GETDENTS64_ALIGN) & ~(unsigned)GETDENTS64_ALIGN;
+        if (used + rlen > cap) break;
+        kmemset(&st, 0, sizeof(st));
+        minifs_stat(de.inode, &st);
+        used += getdents64_put(out, used, (unsigned long)de.inode, namebuf,
+                               (st.mode & MINIFS_S_IFDIR) == MINIFS_S_IFDIR);
+        f->dir_off++;
+    }
+    if (f->dir_off >= (unsigned)nm) {
+        unsigned base = f->dir_off - (unsigned)nm;
+        unsigned listed = 0;
+        unsigned plen = (unsigned)kstrlen(f->dir_path);
+        RDFile *files[RAMDISK_MAX_FILES];
+        int n = ramdisk_list(files, RAMDISK_MAX_FILES);
+        int k;
+        for (k = 0; k < n; k++) {
+            const char *rn = files[k]->name;
+            const char *rel;
+            const char *slash;
+            unsigned comp_len, rlen;
+            int j, dup = 0;
+            if (plen && kstrncmp(rn, f->dir_path, plen) != 0) continue;
+            rel = rn + plen;
+            if (!rel[0]) continue;
+            slash = kstrchr(rel, '/');
+            comp_len = slash ? (unsigned)(slash - rel) + 1 : (unsigned)kstrlen(rel);
+            if (comp_len == 0 || comp_len >= RAMDISK_FNAME_LEN) continue;
+            for (j = 0; j < k; j++) {
+                const char *ar;
+                const char *as;
+                unsigned ac;
+                if (plen && kstrncmp(files[j]->name, f->dir_path, plen) != 0) continue;
+                ar = files[j]->name + plen;
+                as = kstrchr(ar, '/');
+                ac = as ? (unsigned)(as - ar) + 1 : (unsigned)kstrlen(ar);
+                if (ac == comp_len && kstrncmp(ar, rel, comp_len) == 0) {
+                    dup = 1;
+                    break;
+                }
+            }
+            if (dup) continue;
+            if (listed++ < base) continue;
+            rlen = (GETDENTS64_NAME_OFF + comp_len + 1 + GETDENTS64_ALIGN) &
+                   ~(unsigned)GETDENTS64_ALIGN;
+            if (used + rlen > cap) break;
+            {
+                char comp[RAMDISK_FNAME_LEN];
+                int isdir = rel[comp_len - 1] == '/';
+                unsigned clen = isdir ? comp_len - 1 : comp_len;
+                kmemcpy(comp, rel, clen);
+                comp[clen] = 0;
+                used += getdents64_put(out, used, 2UL, comp, isdir);
+            }
+            f->dir_off++;
+        }
+    }
+    spin_unlock_irqrestore(&fs_lock, flags);
+    return (long)used;
+}

@@ -43,6 +43,7 @@ flowchart LR
     n_progs_doomgeneric_m_config_c__M_SetConfigDir(["M_SetConfigDir"])
     n_progs_doomgeneric_m_misc_h__M_MakeDirectory["m_misc.M_MakeDirectory"]
     n_progs_doomgeneric_m_config_c__M_GetSaveGameDir(["M_GetSaveGameDir"])
+    n_arch_arm64_libc_stdlib_h__free["stdlib.free"]
     n_progs_doomgeneric_m_config_c__CONFIG_VARIABLE_INT --> n_progs_doomgeneric_m_config_c__CONFIG_VARIABLE_GENERIC
     n_progs_doomgeneric_m_config_c__CONFIG_VARIABLE_INT_HEX --> n_progs_doomgeneric_m_config_c__CONFIG_VARIABLE_GENERIC
     n_progs_doomgeneric_m_config_c__CONFIG_VARIABLE_FLOAT --> n_progs_doomgeneric_m_config_c__CONFIG_VARIABLE_GENERIC
@@ -53,6 +54,7 @@ flowchart LR
     n_progs_doomgeneric_m_config_c__M_LoadDefaults -.-> n_progs_doomgeneric_m_argv_h__M_CheckParmWithArgs
     n_progs_doomgeneric_m_config_c__M_LoadDefaults -.-> n_progs_doomgeneric_m_misc_h__M_StringJoin
     n_progs_doomgeneric_m_config_c__M_SetConfigDir -.-> n_progs_doomgeneric_m_misc_h__M_MakeDirectory
+    n_progs_doomgeneric_m_config_c__M_GetSaveGameDir -.-> n_arch_arm64_libc_stdlib_h__free
     n_progs_doomgeneric_m_config_c__M_GetSaveGameDir -.-> n_progs_doomgeneric_m_misc_h__M_MakeDirectory
     n_progs_doomgeneric_m_config_c__M_GetSaveGameDir -.-> n_progs_doomgeneric_m_misc_h__M_StringJoin
 ```
@@ -291,7 +293,7 @@ char *M_GetSaveGameDir(char *iwadname)
 
 **Returns:** `char *`
 
-*Calls:* [`M_MakeDirectory`](progs.doomgeneric.m_misc.h.md#m_makedirectory), [`M_StringJoin`](progs.doomgeneric.m_misc.h.md#m_stringjoin)
+*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free), [`M_MakeDirectory`](progs.doomgeneric.m_misc.h.md#m_makedirectory), [`M_StringJoin`](progs.doomgeneric.m_misc.h.md#m_stringjoin)
 
 ---
 

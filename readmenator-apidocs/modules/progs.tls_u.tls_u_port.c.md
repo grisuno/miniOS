@@ -21,11 +21,11 @@ flowchart LR
     n_progs_tls_u_tls_u_port_c__tls_u_resolve(["tls_u_resolve"])
     n_progs_tls_u_tls_u_port_c__tls_now_days(["tls_now_days"])
     n_headers_tls_port_h__gettimeofday["tls_port.gettimeofday"]
-    n_kernel_string_c__memset["string.memset"]
+    n_arch_arm64_libc_string_h__memset["string.memset"]
     n_progs_tls_u_tls_u_port_c__tls_close --> n_progs_tls_u_tls_u_port_c__tls_free_fd
     n_progs_tls_u_tls_u_port_c__net_dns_resolve --> n_progs_tls_u_tls_u_port_c__tls_u_resolve
     n_progs_tls_u_tls_u_port_c__tls_now_days -.-> n_headers_tls_port_h__gettimeofday
-    n_progs_tls_u_tls_u_port_c__tls_u_resolve -.-> n_kernel_string_c__memset
+    n_progs_tls_u_tls_u_port_c__tls_u_resolve -.-> n_arch_arm64_libc_string_h__memset
 ```
 
 ## Functions
@@ -54,7 +54,7 @@ flowchart LR
 
 ### `tls_u_recv`
 
-`function` | [progs/tls_u/tls_u_port.c:39](../../progs/tls_u/tls_u_port.c#L39)
+`function` | [progs/tls_u/tls_u_port.c:41](../../progs/tls_u/tls_u_port.c#L41)
 
 ```c
 int tls_u_recv(int fd, char *buf, int len)
@@ -76,7 +76,7 @@ int tls_u_recv(int fd, char *buf, int len)
 
 ### `tls_u_recv_timeout`
 
-`function` | [progs/tls_u/tls_u_port.c:44](../../progs/tls_u/tls_u_port.c#L44)
+`function` | [progs/tls_u/tls_u_port.c:46](../../progs/tls_u/tls_u_port.c#L46)
 
 ```c
 int tls_u_recv_timeout(int fd, char *buf, int len, unsigned long ms)
@@ -99,7 +99,7 @@ int tls_u_recv_timeout(int fd, char *buf, int len, unsigned long ms)
 
 ### `tls_u_close`
 
-`function` | [progs/tls_u/tls_u_port.c:55](../../progs/tls_u/tls_u_port.c#L55)
+`function` | [progs/tls_u/tls_u_port.c:57](../../progs/tls_u/tls_u_port.c#L57)
 
 ```c
 void tls_u_close(int fd)
@@ -117,7 +117,7 @@ void tls_u_close(int fd)
 
 ### `tls_free_fd`
 
-`function` | [progs/tls_u/tls_u_port.c:66](../../progs/tls_u/tls_u_port.c#L66)
+`function` | [progs/tls_u/tls_u_port.c:68](../../progs/tls_u/tls_u_port.c#L68)
 
 ```c
 void tls_free_fd(int fd);
@@ -141,7 +141,7 @@ The engine keys sessions by raw fd and only clears the slot on handshake error; 
 
 ### `tls_close`
 
-`function` | [progs/tls_u/tls_u_port.c:67](../../progs/tls_u/tls_u_port.c#L67)
+`function` | [progs/tls_u/tls_u_port.c:69](../../progs/tls_u/tls_u_port.c#L69)
 
 ```c
 void tls_close(int fd)
@@ -163,7 +163,7 @@ session table owner: net/tls.c
 
 ### `tls_now_days`
 
-`function` | [progs/tls_u/tls_u_port.c:72](../../progs/tls_u/tls_u_port.c#L72)
+`function` | [progs/tls_u/tls_u_port.c:74](../../progs/tls_u/tls_u_port.c#L74)
 
 ```c
 long tls_now_days(void)
@@ -179,7 +179,7 @@ long tls_now_days(void)
 
 ### `tls_random`
 
-`function` | [progs/tls_u/tls_u_port.c:78](../../progs/tls_u/tls_u_port.c#L78)
+`function` | [progs/tls_u/tls_u_port.c:80](../../progs/tls_u/tls_u_port.c#L80)
 
 ```c
 void tls_random(unsigned char *out, unsigned len)
@@ -198,7 +198,7 @@ void tls_random(unsigned char *out, unsigned len)
 
 ### `tls_u_resolve`
 
-`function` | [progs/tls_u/tls_u_port.c:147](../../progs/tls_u/tls_u_port.c#L147)
+`function` | [progs/tls_u/tls_u_port.c:142](../../progs/tls_u/tls_u_port.c#L142)
 
 ```c
 int tls_u_resolve(const char *host, unsigned *ip_out)
@@ -213,7 +213,7 @@ int tls_u_resolve(const char *host, unsigned *ip_out)
 
 **Returns:** `int`
 
-*Calls:* [`memset`](kernel.string.c.md#memset)
+*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset)
 
 *Called by:* [`main`](progs.tls_u.tls_u_main.c.md#main), [`net_dns_resolve`](#net_dns_resolve)
 
@@ -223,7 +223,7 @@ int tls_u_resolve(const char *host, unsigned *ip_out)
 
 ### `answer`
 
-`function` | [progs/tls_u/tls_u_port.c:163](../../progs/tls_u/tls_u_port.c#L163)
+`function` | [progs/tls_u/tls_u_port.c:158](../../progs/tls_u/tls_u_port.c#L158)
 
 ```c
 * answer (some resolvers go IPv6-only on the first query). */ memset(&hints, 0, sizeof(hints));
@@ -243,7 +243,7 @@ int tls_u_resolve(const char *host, unsigned *ip_out)
 
 ### `net_dns_resolve`
 
-`function` | [progs/tls_u/tls_u_port.c:183](../../progs/tls_u/tls_u_port.c#L183)
+`function` | [progs/tls_u/tls_u_port.c:178](../../progs/tls_u/tls_u_port.c#L178)
 
 ```c
 int net_dns_resolve(const char *host)

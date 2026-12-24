@@ -23,6 +23,10 @@
 #include "drivers/usbblk.h"
 #include "block.h"
 #include "driver.h"
+#include "minifs.h"
+
+/** Docstring: Where the build puts the MiniFS partition of the image. */
+#define BLOCK_FS_LBA 2048u
 
 static unsigned int block_total_sectors;
 static unsigned int block_lba_base;
@@ -36,6 +40,9 @@ static int block_use_usb;
  * legacy IDE disk answered or the IDE disk is the same size (the same
  * drive seen through a compatibility window). */
 static int block_use_ahci;
+/** Docstring: True once block_init preferred the NVMe drive: no other disk
+ * answered, or it holds MiniFS and the disk that answered does not. */
+static int block_use_nvme;
 
 /* Direct-mapped cache: 16 x 4096 = 64 KB of recently-read blocks.
  * Every shared line mutates only under bc_lock, which is irqsave (a
@@ -83,6 +90,19 @@ static void bc_invalidate(unsigned int block_num) {
     spin_unlock_irqrestore(&bc_lock, flags);
 }
 
+static int block_backend_read(unsigned lba, unsigned count, void *buf);
+
+/** Docstring: True when the image layout's MiniFS superblock is readable
+ * through the given sector reader. */
+static int block_has_minifs(int (*rd)(unsigned, unsigned, void *)) {
+    unsigned char *sec = (unsigned char *)kmalloc(IDE_SECTOR_SIZE);
+    unsigned magic = 0;
+    if (!sec) return 0;
+    if (rd(BLOCK_FS_LBA, 1, sec) == 0) kmemcpy(&magic, sec, sizeof(magic));
+    kfree(sec);
+    return magic == MINIFS_MAGIC;
+}
+
 void block_init(void) {
     unsigned int ide_total;
     unsigned long vblk_total;
@@ -118,13 +138,23 @@ void block_init(void) {
     } else if (!block_use_virtio && !block_use_usb) {
         kprintf("ahci: %s\n", ahci_note());
     }
-    if (nvme_init())
+    if (nvme_init()) {
         kprintf("nvme: present VS 0x%x sectors=%lu\n", nvme_version(),
                 nvme_sectors());
-    else
+        nvme_register_device();
+        if (block_total_sectors == 0 ||
+            (!block_has_minifs(block_backend_read) && block_has_minifs(nvme_read_sectors))) {
+            unsigned long nsec = nvme_sectors();
+            block_use_virtio = block_use_usb = block_use_ahci = 0;
+            block_use_nvme = 1;
+            block_total_sectors = nsec > 0xFFFFFFFFUL ?
+                0xFFFFFFFFu : (unsigned int)nsec;
+        }
+    } else
         kprintf("nvme: %s\n", nvme_note());
     kprintf("block: backend=%s\n", block_use_virtio ? "virtio" :
-            block_use_usb ? "usb" : block_use_ahci ? "ahci" : "ide");
+            block_use_usb ? "usb" : block_use_ahci ? "ahci" :
+            block_use_nvme ? "nvme" : "ide");
     bc_data = (unsigned char *)kmalloc(BC_WAYS * BLOCK_SIZE);
     if (!bc_data) kprintf("block: no cache (out of memory)\n");
 }
@@ -144,7 +174,7 @@ void block_set_base(unsigned int lba_base) {
  * the direct ide_* call covers the window between block_init's probe
  * and the registry publish, plus images whose IDE probe found no disk
  * (registry still publishes, present() says 0). */
-static int block_dev_read(unsigned lba, unsigned count, void *buf) {
+static int block_backend_read(unsigned lba, unsigned count, void *buf) {
     device_t *d;
     if (block_use_virtio) {
         d = device_find("vblk0");
@@ -161,13 +191,14 @@ static int block_dev_read(unsigned lba, unsigned count, void *buf) {
         if (d && d->block && d->block->read_sectors)
             return d->block->read_sectors(d, lba, count, buf);
     }
+    if (block_use_nvme) return nvme_read_sectors(lba, count, buf);
     d = device_find("ide0");
     if (d && d->block && d->block->read_sectors)
         return d->block->read_sectors(d, lba, count, buf);
     return ide_read_sectors(lba, count, buf);
 }
 
-static int block_dev_write(unsigned lba, unsigned count, const void *buf) {
+static int block_backend_write(unsigned lba, unsigned count, const void *buf) {
     device_t *d;
     if (block_use_virtio) {
         d = device_find("vblk0");
@@ -184,24 +215,71 @@ static int block_dev_write(unsigned lba, unsigned count, const void *buf) {
         if (d && d->block && d->block->write_sectors)
             return d->block->write_sectors(d, lba, count, buf);
     }
+    if (block_use_nvme) return nvme_write_sectors(lba, count, buf);
     d = device_find("ide0");
     if (d && d->block && d->block->write_sectors)
         return d->block->write_sectors(d, lba, count, buf);
     return ide_write_sectors(lba, count, buf);
 }
 
+/** Docstring: One command at a time on the backend. An IDE command is a
+ * sequence of port writes plus a data phase, a virtio or USB one owns the
+ * only ring slot, and none of those drivers had a lock: a process preempted
+ * mid-command and another one starting its own answered short reads, and a
+ * 22 MB program image lost its tail. Interrupts stay off for one bounded
+ * command (BLOCK_CMD_SECTORS), the discipline fs_lock already follows, so a
+ * holder is never descheduled. The lock is a leaf. */
+static spinlock_t block_cmd_lock = SPINLOCK_INIT;
+
+/** Docstring: Largest single command: 32 KB, inside the 8-bit sector count
+ * of the ATA register and short enough to keep the tick on time. */
+#define BLOCK_CMD_SECTORS 64u
+
+static int block_dev_read(unsigned lba, unsigned count, void *buf) {
+    unsigned char *p = (unsigned char *)buf;
+    while (count > 0) {
+        unsigned n = count < BLOCK_CMD_SECTORS ? count : BLOCK_CMD_SECTORS;
+        irqflags_t flags;
+        int rc;
+        spin_lock_irqsave(&block_cmd_lock, &flags);
+        rc = block_backend_read(lba, n, p);
+        spin_unlock_irqrestore(&block_cmd_lock, flags);
+        if (rc < 0) return rc;
+        lba += n;
+        count -= n;
+        p += (unsigned long)n * IDE_SECTOR_SIZE;
+    }
+    return 0;
+}
+
+static int block_dev_write(unsigned lba, unsigned count, const void *buf) {
+    const unsigned char *p = (const unsigned char *)buf;
+    while (count > 0) {
+        unsigned n = count < BLOCK_CMD_SECTORS ? count : BLOCK_CMD_SECTORS;
+        irqflags_t flags;
+        int rc;
+        spin_lock_irqsave(&block_cmd_lock, &flags);
+        rc = block_backend_write(lba, n, p);
+        spin_unlock_irqrestore(&block_cmd_lock, flags);
+        if (rc < 0) return rc;
+        lba += n;
+        count -= n;
+        p += (unsigned long)n * IDE_SECTOR_SIZE;
+    }
+    return 0;
+}
+
 int block_read(unsigned int block_num, void *buf) {
     unsigned int idx = bc_index(block_num);
     unsigned char *tmp = 0;
     unsigned int lba;
-    unsigned int i;
     unsigned char *dst = (unsigned char *)buf;
     irqflags_t flags;
     if (!buf) return -1;
     spin_lock_irqsave(&bc_lock, &flags);
     if (bc_data && bc_valid[idx] && bc_block[idx] == block_num) {
         unsigned char *src = BC_LINE(idx);
-        for (i = 0; i < BLOCK_SIZE; i++) dst[i] = src[i];
+        kmemcpy(dst, src, BLOCK_SIZE);
         spin_unlock_irqrestore(&bc_lock, flags);
         return 0;
     }
@@ -216,15 +294,15 @@ int block_read(unsigned int block_num, void *buf) {
     spin_lock_irqsave(&bc_lock, &flags);
     if (bc_data && bc_valid[idx] && bc_block[idx] == block_num) {
         unsigned char *src = BC_LINE(idx);
-        for (i = 0; i < BLOCK_SIZE; i++) dst[i] = src[i];
+        kmemcpy(dst, src, BLOCK_SIZE);
     } else if (bc_data) {
         unsigned char *line = BC_LINE(idx);
-        for (i = 0; i < BLOCK_SIZE; i++) line[i] = tmp[i];
+        kmemcpy(line, tmp, BLOCK_SIZE);
         bc_block[idx] = block_num;
         bc_valid[idx] = 1;
-        for (i = 0; i < BLOCK_SIZE; i++) dst[i] = tmp[i];
+        kmemcpy(dst, tmp, BLOCK_SIZE);
     } else {
-        for (i = 0; i < BLOCK_SIZE; i++) dst[i] = tmp[i];
+        kmemcpy(dst, tmp, BLOCK_SIZE);
     }
     spin_unlock_irqrestore(&bc_lock, flags);
     kfree(tmp);
@@ -277,6 +355,15 @@ int block_read_sectors(unsigned lba, unsigned count, void *buf) {
     if (end > block_total_sectors) return -1;
     if (block_dev_read(lba, count, buf) < 0) return -1;
     return 0;
+}
+
+/** Docstring: Absolute-sector write on the active backend, for areas outside
+ * the mounted filesystem (the swap partition). It bypasses the block cache,
+ * so it must never aim at blocks MiniFS caches. 0 or -1. */
+int block_write_sectors(unsigned lba, unsigned count, const void *buf) {
+    if (!buf || count == 0) return -1;
+    if ((unsigned long)lba + count > block_total_sectors) return -1;
+    return block_dev_write(lba, count, buf);
 }
 
 /** Docstring: Size of the active backend in sectors, so scanners fence to

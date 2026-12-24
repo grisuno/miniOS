@@ -17,6 +17,12 @@ static inline void arch_cpu_relax(void) {
     __asm__ volatile("pause" ::: "memory");
 }
 
+/** Docstring: One round of a loop that waits for input or a device. The timer
+ * preempts the kernel here, so it is only a pause. */
+static inline void arch_wait(void) {
+    arch_cpu_relax();
+}
+
 /** Docstring: Return RFLAGS and disable interrupts. */
 static inline unsigned long arch_irq_save(void) {
     unsigned long flags;
@@ -74,6 +80,18 @@ static inline void arch_fpu_save(void *area) {
 /** Docstring: Restore the FPU/SSE state from an area written by arch_fpu_save. */
 static inline void arch_fpu_restore(const void *area) {
     __asm__ volatile("fxrstor (%0)" :: "r"(area) : "memory");
+}
+
+/** Docstring: Return the address of the calling code. */
+static inline unsigned long arch_program_counter(void) {
+    unsigned long pc;
+    __asm__ volatile("leaq 0(%%rip), %0" : "=r"(pc));
+    return pc;
+}
+
+/** Docstring: One instruction that does nothing. */
+static inline void arch_cpu_nop(void) {
+    __asm__ volatile("nop");
 }
 
 #endif

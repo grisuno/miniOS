@@ -16,7 +16,32 @@
   - `ahci_write_sectors` (function, line 45) `int ahci_write_sectors(unsigned lba, unsigned count, const void *buf);`
   - `ahci_register_device` (function, line 48) `void ahci_register_device(void);`
   - `DRIVERS_AHCI_H` (macro, line 11) `#define DRIVERS_AHCI_H`
-- Imported by: `drivers/ahci.c`, `drivers/block.c`, `kernel.c`, `kernel/shell.c`
+- Imported by: `arch/arm64/absent.c`, `drivers/ahci.c`, `drivers/block.c`, `kernel.c`, `kernel/shell.c`
+
+## headers/drivers/bochs_vbe.h
+- Doc: Docstring: bochs_vbe.h - DISPI mode setting (QEMU, Bochs, VirtualBox).
+- Layer: infrastructure
+- Language: h
+- Symbols:
+  - `bochs_vbe_present` (function, line 6) `int bochs_vbe_present(void);`
+  - `bochs_vbe_set` (function, line 9) `int bochs_vbe_set(int w, int h, int *pitch);`
+  - `BOCHS_VBE_H` (macro, line 3) `#define BOCHS_VBE_H`
+- Imported by: `arch/arm64/absent.c`, `arch/x86/bochs_vbe.c`, `kernel/vga_fb.c`
+
+## headers/drivers/intel_nic.h
+- Doc: Docstring: drivers/intel_nic.h -- Intel Gigabit Ethernet boundary
+- Layer: infrastructure
+- Language: h
+- Symbols:
+  - `intel_nic_init` (function, line 11) `int intel_nic_init(void);`
+  - `intel_nic_send` (function, line 14) `int intel_nic_send(const unsigned char *frame, unsigned len);`
+  - `intel_nic_poll` (function, line 15) `void intel_nic_poll(void);`
+  - `intel_nic_get_mac` (function, line 16) `void intel_nic_get_mac(unsigned char out[6]);`
+  - `intel_nic_counters` (function, line 17) `void intel_nic_counters(unsigned int *tx_frames, unsigned int *rx_frames);`
+  - `intel_nic_link_up` (function, line 19) `int intel_nic_link_up(void);`
+  - `intel_nic_describe` (function, line 21) `void intel_nic_describe(void);`
+  - `DRIVERS_INTEL_NIC_H` (macro, line 7) `#define DRIVERS_INTEL_NIC_H`
+- Imported by: `drivers/intel_nic.c`, `net/net.c`
 
 ## headers/drivers/kbd.h
 - Doc: Keyboard layout: US qwerty (default) or Spanish (Spain) qwerty.
@@ -47,7 +72,7 @@
   - `KBD_H` (macro, line 2) `#define KBD_H`
   - `KBD_LAYOUT_EN` (macro, line 6) `#define KBD_LAYOUT_EN`
   - `KBD_LAYOUT_ES` (macro, line 7) `#define KBD_LAYOUT_ES`
-- Imported by: `drivers/kbd.c`, `drivers/usbhid.c`, `kernel/console_in.c`, `kernel/exec.c`, `kernel/shell.c`, `kernel/syscalls.c`, `kernel/vga_fb.c`
+- Imported by: `arch/arm64/devices.c`, `arch/arm64/task.c`, `arch/arm64/user.c`, `drivers/kbd.c`, `drivers/usbhid.c`, `kernel/console_in.c`, `kernel/exec.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `kernel/vga_fb.c`
 
 ## headers/drivers/modifiers.h
 - Doc: Docstring: Unified modifier tracking for cooked and raw paths.
@@ -80,6 +105,7 @@
 - Imported by: `drivers/mouse.c`, `kernel/sched.c`
 
 ## headers/drivers/nvme.h
+- Doc: nvme_read_sectors: Docstring: Any count is accepted and split into device commands.
 - Layer: infrastructure
 - Language: h
 - Symbols:
@@ -88,9 +114,11 @@
   - `nvme_version` (function, line 6) `unsigned nvme_version(void);`
   - `nvme_note` (function, line 7) `const char *nvme_note(void);`
   - `nvme_sectors` (function, line 8) `unsigned long nvme_sectors(void);`
-  - `nvme_read_sectors` (function, line 9) `int nvme_read_sectors(unsigned lba, unsigned count, void *buf);`
+  - `nvme_read_sectors` (function, line 11) `int nvme_read_sectors(unsigned lba, unsigned count, void *buf);`
+  - `nvme_write_sectors` (function, line 14) `int nvme_write_sectors(unsigned lba, unsigned count, const void *buf);`
+  - `nvme_register_device` (function, line 16) `void nvme_register_device(void);`
   - `DRIVERS_NVME_H` (macro, line 2) `#define DRIVERS_NVME_H`
-- Imported by: `drivers/block.c`, `drivers/nvme.c`, `kernel/shell.c`
+- Imported by: `arch/arm64/absent.c`, `drivers/block.c`, `drivers/nvme.c`, `kernel/shell.c`
 
 ## headers/drivers/pci.h
 - Doc: Docstring: drivers/pci.h -- PCI configuration-space access.
@@ -116,22 +144,24 @@
         unsigned (*inl)(unsigned sho...`
   - `number` (function, line 186) `* bus number (a bridge on any function, since PCIe root ports are functions
  * of one multifuncti...`
-  - `pci_bar_count` (function, line 254) `static inline unsigned pci_bar_count(unsigned bus, unsigned dev, unsigned func,
+  - `pci_find_class` (function, line 255) `static inline int pci_find_class(pci_bdf_t *out,
+        unsigned cls, unsigned subclass, unsigne...`
+  - `pci_bar_count` (function, line 263) `static inline unsigned pci_bar_count(unsigned bus, unsigned dev, unsigned func,
         void (*ou...`
-  - `pci_bar_is_io` (function, line 269) `static inline int pci_bar_is_io(unsigned bus, unsigned dev, unsigned func,
+  - `pci_bar_is_io` (function, line 278) `static inline int pci_bar_is_io(unsigned bus, unsigned dev, unsigned func,
         unsigned bar,
 ...`
-  - `pci_bar_is_64bit` (function, line 280) `static inline int pci_bar_is_64bit(unsigned bus, unsigned dev, unsigned func,
+  - `pci_bar_is_64bit` (function, line 289) `static inline int pci_bar_is_64bit(unsigned bus, unsigned dev, unsigned func,
         unsigned ba...`
-  - `pci_bar_ctz32` (function, line 290) `static inline unsigned pci_bar_ctz32(unsigned val)`
-  - `pci_bar_size_from_mask` (function, line 321) `static inline unsigned long long pci_bar_size_from_mask(unsigned long long mask)`
-  - `pci_bar_size` (function, line 352) `static inline unsigned long long pci_bar_size(unsigned bus, unsigned dev,
+  - `pci_bar_ctz32` (function, line 299) `static inline unsigned pci_bar_ctz32(unsigned val)`
+  - `pci_bar_size_from_mask` (function, line 330) `static inline unsigned long long pci_bar_size_from_mask(unsigned long long mask)`
+  - `pci_bar_size` (function, line 361) `static inline unsigned long long pci_bar_size(unsigned bus, unsigned dev,
         unsigned func, ...`
-  - `pci_bar_relocate` (function, line 388) `static inline int pci_bar_relocate(unsigned bus, unsigned dev, unsigned func,
+  - `pci_bar_relocate` (function, line 397) `static inline int pci_bar_relocate(unsigned bus, unsigned dev, unsigned func,
         unsigned ba...`
-  - `pci_bar_base` (function, line 412) `static inline unsigned long long pci_bar_base(unsigned bus, unsigned dev,
+  - `pci_bar_base` (function, line 421) `static inline unsigned long long pci_bar_base(unsigned bus, unsigned dev,
         unsigned func, ...`
-  - `pci_bar_restore` (function, line 430) `static inline void pci_bar_restore(unsigned bus, unsigned dev,
+  - `pci_bar_restore` (function, line 439) `static inline void pci_bar_restore(unsigned bus, unsigned dev,
         unsigned func, unsigned ba...`
   - `DRIVERS_PCI_H` (macro, line 11) `#define DRIVERS_PCI_H`
   - `PCI_CFG_ADDR` (macro, line 13) `#define PCI_CFG_ADDR`
@@ -168,7 +198,48 @@
   - `PCI_PROGIF_XHCI` (macro, line 59) `#define PCI_PROGIF_XHCI`
   - `PCI_CLASS_ANY` (macro, line 62) `#define PCI_CLASS_ANY`
   - `PCI_CLASS_MAX_PASSES` (macro, line 68) `#define PCI_CLASS_MAX_PASSES`
-- Imported by: `drivers/ahci.c`, `drivers/nvme.c`, `drivers/virtio_blk.c`, `drivers/virtio_net.c`, `drivers/xhci.c`, `net/rtl8139.c`, `tests/test_pci.c`
+- Imported by: `drivers/ahci.c`, `drivers/ide.c`, `drivers/intel_nic.c`, `drivers/nvme.c`, `drivers/virtio_blk.c`, `drivers/virtio_net.c`, `drivers/xhci.c`, `net/rtl8139.c`, `tests/test_pci.c`
+
+## headers/drivers/ps2_regs.h
+- Doc: Docstring: Register, command and packet constants of the PS/2 controller
+- Layer: infrastructure
+- Language: h
+- Symbols:
+  - `DRIVERS_PS2_REGS_H` (macro, line 6) `#define DRIVERS_PS2_REGS_H`
+  - `HAL_PS2_STATUS` (macro, line 9) `#define HAL_PS2_STATUS`
+  - `HAL_PS2_DATA` (macro, line 11) `#define HAL_PS2_DATA`
+  - `HAL_PS2_MOUSE_OBF` (macro, line 13) `#define HAL_PS2_MOUSE_OBF`
+  - `HAL_PS2_IBF_EMPTY` (macro, line 15) `#define HAL_PS2_IBF_EMPTY`
+  - `HAL_PS2_OBF_FULL` (macro, line 17) `#define HAL_PS2_OBF_FULL`
+  - `HAL_PS2_CMD_WRITE_MOUSE` (macro, line 19) `#define HAL_PS2_CMD_WRITE_MOUSE`
+  - `HAL_PS2_CMD_ENABLE_AUX` (macro, line 21) `#define HAL_PS2_CMD_ENABLE_AUX`
+  - `HAL_PS2_CMD_DISABLE_AUX` (macro, line 23) `#define HAL_PS2_CMD_DISABLE_AUX`
+  - `HAL_PS2_CMD_ENABLE_KBD` (macro, line 25) `#define HAL_PS2_CMD_ENABLE_KBD`
+  - `HAL_PS2_CMD_DISABLE_KBD` (macro, line 27) `#define HAL_PS2_CMD_DISABLE_KBD`
+  - `HAL_PS2_CMD_READ_CONFIG` (macro, line 29) `#define HAL_PS2_CMD_READ_CONFIG`
+  - `HAL_PS2_CMD_WRITE_CONFIG` (macro, line 31) `#define HAL_PS2_CMD_WRITE_CONFIG`
+  - `HAL_PS2_CONFIG_IRQ1` (macro, line 33) `#define HAL_PS2_CONFIG_IRQ1`
+  - `HAL_PS2_CONFIG_IRQ12` (macro, line 35) `#define HAL_PS2_CONFIG_IRQ12`
+  - `HAL_PS2_CONFIG_DISABLE_KBD` (macro, line 37) `#define HAL_PS2_CONFIG_DISABLE_KBD`
+  - `HAL_PS2_CONFIG_DISABLE_AUX` (macro, line 39) `#define HAL_PS2_CONFIG_DISABLE_AUX`
+  - `HAL_PS2_CONFIG_TRANSLATE` (macro, line 41) `#define HAL_PS2_CONFIG_TRANSLATE`
+  - `HAL_MOUSE_CMD_RESET` (macro, line 43) `#define HAL_MOUSE_CMD_RESET`
+  - `HAL_MOUSE_CMD_SET_RATE` (macro, line 45) `#define HAL_MOUSE_CMD_SET_RATE`
+  - `HAL_MOUSE_CMD_GET_ID` (macro, line 47) `#define HAL_MOUSE_CMD_GET_ID`
+  - `HAL_MOUSE_CMD_DEFAULTS` (macro, line 49) `#define HAL_MOUSE_CMD_DEFAULTS`
+  - `HAL_MOUSE_CMD_ENABLE` (macro, line 51) `#define HAL_MOUSE_CMD_ENABLE`
+  - `HAL_MOUSE_CMD_DISABLE` (macro, line 53) `#define HAL_MOUSE_CMD_DISABLE`
+  - `HAL_MOUSE_RATE_KNOCK_200` (macro, line 55) `#define HAL_MOUSE_RATE_KNOCK_200`
+  - `HAL_MOUSE_RATE_KNOCK_100` (macro, line 57) `#define HAL_MOUSE_RATE_KNOCK_100`
+  - `HAL_MOUSE_RATE_KNOCK_80` (macro, line 59) `#define HAL_MOUSE_RATE_KNOCK_80`
+  - `HAL_MOUSE_ID_INTELLI` (macro, line 61) `#define HAL_MOUSE_ID_INTELLI`
+  - `HAL_MOUSE_HW_TIMEOUT` (macro, line 63) `#define HAL_MOUSE_HW_TIMEOUT`
+  - `HAL_MOUSE_SYNC_BIT` (macro, line 66) `#define HAL_MOUSE_SYNC_BIT`
+  - `HAL_MOUSE_OVF_BITS` (macro, line 68) `#define HAL_MOUSE_OVF_BITS`
+  - `HAL_MOUSE_BUTTON_MASK` (macro, line 70) `#define HAL_MOUSE_BUTTON_MASK`
+  - `HAL_MOUSE_PACKET_LEN` (macro, line 72) `#define HAL_MOUSE_PACKET_LEN`
+  - `HAL_MOUSE_SCALE` (macro, line 74) `#define HAL_MOUSE_SCALE`
+- Imported by: `headers/arch/arm64/hal_io.h`, `headers/arch/x86/hal_io.h`
 
 ## headers/drivers/usbblk.h
 - Doc: Docstring: drivers/usbblk.h -- boundary of the USB mass-storage driver.
@@ -188,7 +259,7 @@
   - `UBK_BLOCK_SIZE` (macro, line 14) `#define UBK_BLOCK_SIZE`
   - `UBK_MAX_BLOCKS` (macro, line 15) `#define UBK_MAX_BLOCKS`
   - `UBK_MAX_SECTORS` (macro, line 16) `#define UBK_MAX_SECTORS`
-- Imported by: `drivers/block.c`, `drivers/usbblk.c`, `kernel.c`, `kernel/shell.c`, `tests/test_usbblk.c`
+- Imported by: `arch/arm64/absent.c`, `drivers/block.c`, `drivers/usbblk.c`, `kernel.c`, `kernel/shell.c`, `tests/test_usbblk.c`
 
 ## headers/drivers/usbhid.h
 - Doc: Docstring: drivers/usbhid.h -- boundary of the USB HID boot-protocol driver.
@@ -228,7 +299,7 @@
   - `USBHID_PROTO_NONE` (macro, line 51) `#define USBHID_PROTO_NONE`
   - `HID_REQ_SET_PROTOCOL` (macro, line 54) `#define HID_REQ_SET_PROTOCOL`
   - `HID_PROTOCOL_BOOT` (macro, line 55) `#define HID_PROTOCOL_BOOT`
-- Imported by: `drivers/usbhid.c`, `kernel.c`, `kernel/console_in.c`, `kernel/shell.c`, `tests/test_usbhid.c`
+- Imported by: `arch/arm64/absent.c`, `drivers/usbhid.c`, `kernel.c`, `kernel/console_in.c`, `kernel/shell.c`, `tests/test_usbhid.c`
 
 ## headers/drivers/virtio_blk.h
 - Doc: Docstring: drivers/virtio_blk.h -- virtio-blk boundary.
@@ -242,7 +313,31 @@
   - `vblk_write_sectors` (function, line 15) `int vblk_write_sectors(unsigned lba, unsigned count, const void *buf);`
   - `vblk_register_device` (function, line 18) `void vblk_register_device(void);`
   - `DRIVERS_VIRTIO_BLK_H` (macro, line 9) `#define DRIVERS_VIRTIO_BLK_H`
-- Imported by: `drivers/block.c`, `drivers/virtio_blk.c`, `kernel.c`, `kernel/shell.c`
+- Imported by: `arch/arm64/devices.c`, `drivers/block.c`, `drivers/virtio_blk.c`, `kernel.c`, `kernel/shell.c`
+
+## headers/drivers/virtio_mmio.h
+- Doc: Docstring: Polled virtio over memory-mapped registers.
+- Layer: infrastructure
+- Language: h
+- Symbols:
+  - `vmmio_desc_t` (struct, line 19)
+  - `vmmio_used_t` (struct, line 26)
+  - `vmmio_t` (struct, line 31)
+  - `vmmio_open` (function, line 47) `int vmmio_open(vmmio_t *v, unsigned long base, unsigned device_id, unsigned want, unsigned num);`
+  - `vmmio_queue` (function, line 50) `int vmmio_queue(vmmio_t *v, unsigned index, unsigned num);`
+  - `vmmio_start` (function, line 53) `void vmmio_start(const vmmio_t *v);`
+  - `vmmio_submit` (function, line 56) `void vmmio_submit(vmmio_t *v, unsigned short head);`
+  - `vmmio_take` (function, line 59) `int vmmio_take(vmmio_t *v, unsigned *head, unsigned *len);`
+  - `vmmio_config32` (function, line 62) `unsigned vmmio_config32(const vmmio_t *v, unsigned off);`
+  - `DRIVERS_VIRTIO_MMIO_H` (macro, line 9) `#define DRIVERS_VIRTIO_MMIO_H`
+  - `VIRTIO_ID_NET` (macro, line 11) `#define VIRTIO_ID_NET`
+  - `VIRTIO_ID_BLOCK` (macro, line 12) `#define VIRTIO_ID_BLOCK`
+  - `VIRTIO_ID_ENTROPY` (macro, line 13) `#define VIRTIO_ID_ENTROPY`
+  - `VIRTIO_ID_INPUT` (macro, line 14) `#define VIRTIO_ID_INPUT`
+  - `VMMIO_QUEUE_MAX` (macro, line 15) `#define VMMIO_QUEUE_MAX`
+  - `VMMIO_DESC_NEXT` (macro, line 16) `#define VMMIO_DESC_NEXT`
+  - `VMMIO_DESC_WRITE` (macro, line 17) `#define VMMIO_DESC_WRITE`
+- Imported by: `arch/arm64/devices.c`, `arch/arm64/net_mmio.c`, `drivers/virtio_mmio.c`
 
 ## headers/drivers/virtio_net.h
 - Doc: Docstring: drivers/virtio_net.h -- virtio-net boundary.
@@ -258,7 +353,7 @@
   - `vnet_counters` (function, line 37) `void vnet_counters(unsigned int *tx_frames, unsigned int *rx_frames);`
   - `vnet_link_up` (function, line 40) `int vnet_link_up(void);`
   - `DRIVERS_VIRTIO_NET_H` (macro, line 10) `#define DRIVERS_VIRTIO_NET_H`
-- Imported by: `drivers/virtio_net.c`, `kernel/shell.c`, `net/net.c`
+- Imported by: `arch/arm64/net_mmio.c`, `drivers/virtio_net.c`, `kernel/shell.c`, `net/net.c`
 
 ## headers/drivers/xhci.h
 - Doc: Docstring: drivers/xhci.h -- boundary of the xHCI host controller driver.
@@ -316,4 +411,4 @@
   - `XHC_CLASS_MASS_STORAGE` (macro, line 88) `#define XHC_CLASS_MASS_STORAGE`
   - `XHC_SUBCLASS_SCSI` (macro, line 89) `#define XHC_SUBCLASS_SCSI`
   - `XHC_PROTOCOL_BULK_ONLY` (macro, line 90) `#define XHC_PROTOCOL_BULK_ONLY`
-- Imported by: `drivers/usbblk.c`, `drivers/usbhid.c`, `drivers/xhci.c`, `kernel.c`, `kernel/console_in.c`, `kernel/sched.c`, `kernel/shell.c`, `tests/test_xhci.c`
+- Imported by: `arch/arm64/absent.c`, `drivers/usbblk.c`, `drivers/usbhid.c`, `drivers/xhci.c`, `kernel.c`, `kernel/console_in.c`, `kernel/sched.c`, `kernel/shell.c`, `tests/test_xhci.c`

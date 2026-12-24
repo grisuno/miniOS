@@ -314,6 +314,7 @@ void smp_ap_entry(void) {
      * routine (FreeDom's fetch threads, under -smp 2). */
     cpu_enable_caches();
     cpu_enable_sse();
+    cpu_enable_write_combining();
 
     /* Load the BSP's IDTR (same IDT, kernel memory, identity-mapped) */
     __asm__ volatile("lidt %0" :: "m"(bsp_idtr));

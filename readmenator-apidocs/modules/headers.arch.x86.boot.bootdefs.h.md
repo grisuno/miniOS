@@ -1,13 +1,13 @@
 # `headers/arch/x86/boot/bootdefs.h`
 
-> Source: [headers/arch/x86/boot/bootdefs.h:1](../../headers/arch/x86/boot/bootdefs.h#L1) | language `h` | coverage 15.0% | [API index](../index.md)
+> Source: [headers/arch/x86/boot/bootdefs.h:1](../../headers/arch/x86/boot/bootdefs.h#L1) | language `h` | coverage 16.1% | [API index](../index.md)
 
 bootdefs.h - centralized configuration for the MiniOS two-stage boot path.
 
 ## Contents
 
 - **Functions:** [`address`](#address)
-- **Macros:** [`SECTOR_BYTES`](#sector_bytes), [`SECTOR_PARAGRAPH_SHIFT`](#sector_paragraph_shift), [`SECTOR_DWORD_SHIFT`](#sector_dword_shift), [`BOOT_SIGNATURE`](#boot_signature), [`BOOT_SIGNATURE_BYTES`](#boot_signature_bytes), [`BOOT_SEG_NULL`](#boot_seg_null), [`BOOT_STACK_TOP`](#boot_stack_top), [`BOOT_DAP_ADDR`](#boot_dap_addr), [`BOOT_DAP_SIZE`](#boot_dap_size), [`BOOT_DAP_OFF_COUNT`](#boot_dap_off_count), [`BOOT_DAP_OFF_OFFSET`](#boot_dap_off_offset), [`BOOT_DAP_OFF_SEGMENT`](#boot_dap_off_segment), [`BOOT_DAP_OFF_LBA_LO`](#boot_dap_off_lba_lo), [`BOOT_DAP_OFF_LBA_HI`](#boot_dap_off_lba_hi), [`BOOT_DRIVE_ADDR`](#boot_drive_addr), [`BOOT_KASLR_ADDR`](#boot_kaslr_addr), [`BOOT_RSDP_ADDR`](#boot_rsdp_addr), [`BOOT_RSDP_MAGIC_ADDR`](#boot_rsdp_magic_addr), [`BOOT_RSDP_MAGIC`](#boot_rsdp_magic), [`BIOS_EBDA_SEG_ADDR`](#bios_ebda_seg_addr), [`BIOS_EBDA_SEG_SHIFT`](#bios_ebda_seg_shift), [`BIOS_EBDA_SCAN_BYTES`](#bios_ebda_scan_bytes), [`BIOS_EBDA_MIN`](#bios_ebda_min), [`BIOS_EBDA_MAX`](#bios_ebda_max), [`BIOS_ROM_SCAN_START`](#bios_rom_scan_start), [`BIOS_ROM_SCAN_END`](#bios_rom_scan_end), [`BOOT_STAGE2_LBA`](#boot_stage2_lba), [`BOOT_STAGE2_SECTORS`](#boot_stage2_sectors), [`BOOT_STAGE2_ADDR`](#boot_stage2_addr), [`BOOT_STAGE2_SEG`](#boot_stage2_seg), [`BOOT_KERNEL_LBA`](#boot_kernel_lba), [`BOOT_KERNEL_BUF_ADDR`](#boot_kernel_buf_addr), [`BOOT_KERNEL_BUF_SEG`](#boot_kernel_buf_seg), [`BOOT_KERNEL_PHYS_ADDR`](#boot_kernel_phys_addr), [`BOOT_CHUNK_SECTORS`](#boot_chunk_sectors), [`BOOT_BIOS_MAX_SECTORS`](#boot_bios_max_sectors), [`BOOT_PM_STACK_TOP`](#boot_pm_stack_top), [`BOOT_SB16_DMA_ADDR`](#boot_sb16_dma_addr), [`BOOT_SB16_DMA_BYTES`](#boot_sb16_dma_bytes), [`BOOT_PCM2_DMA_ADDR`](#boot_pcm2_dma_addr), [`BOOT_PCM2_DMA_BYTES`](#boot_pcm2_dma_bytes), [`BIOS_DISK_INT`](#bios_disk_int), [`BIOS_DISK_EXT_CHECK`](#bios_disk_ext_check), [`BIOS_DISK_EXT_REQ_MAGIC`](#bios_disk_ext_req_magic), [`BIOS_DISK_EXT_ACK_MAGIC`](#bios_disk_ext_ack_magic), [`BIOS_DISK_EXT_PACKET_BIT`](#bios_disk_ext_packet_bit), [`BIOS_DISK_READ_EXT`](#bios_disk_read_ext), [`BIOS_VIDEO_INT`](#bios_video_int), [`BIOS_VIDEO_TTY_WRITE`](#bios_video_tty_write), [`BIOS_VIDEO_TTY_ATTR`](#bios_video_tty_attr), [`BIOS_VIDEO_SET_MODE`](#bios_video_set_mode), [`BIOS_VBE_GET_MODE_INFO`](#bios_vbe_get_mode_info), [`BIOS_VBE_SET_MODE`](#bios_vbe_set_mode), [`VBE_MODE_1024x768x32`](#vbe_mode_1024x768x32), [`VBE_MODE_800x600x32`](#vbe_mode_800x600x32), [`VBE_MODE_640x480x32`](#vbe_mode_640x480x32), [`VBE_MODE_1024x768x8`](#vbe_mode_1024x768x8), [`VBE_MODE_800x600x8`](#vbe_mode_800x600x8), [`VBE_MODE_640x480x8`](#vbe_mode_640x480x8), [`VBE_MODE_LFB`](#vbe_mode_lfb), [`VBE_MODE_INFO_ADDR`](#vbe_mode_info_addr), [`VBE_MODE_ATTR_OFF`](#vbe_mode_attr_off), [`VBE_ATTR_SUPPORTED`](#vbe_attr_supported), [`VBE_ATTR_LFB`](#vbe_attr_lfb), [`VBE_INFO_XRES_OFF`](#vbe_info_xres_off), [`VBE_INFO_YRES_OFF`](#vbe_info_yres_off), [`VBE_INFO_BYTES_SCAN_OFF`](#vbe_info_bytes_scan_off), [`VBE_INFO_PHYSBASE_OFF`](#vbe_info_physbase_off), [`VBE_INFO_BPP_SRC_OFF`](#vbe_info_bpp_src_off), [`VBE_BPP_8`](#vbe_bpp_8), [`VBE_BPP_24`](#vbe_bpp_24), [`VBE_BPP_32`](#vbe_bpp_32), [`VBE_INFO_ADDR`](#vbe_info_addr), [`VBE_INFO_FBBASE_OFF`](#vbe_info_fbbase_off), [`VBE_INFO_PITCH_OFF`](#vbe_info_pitch_off), [`VBE_INFO_WIDTH_OFF`](#vbe_info_width_off), [`VBE_INFO_HEIGHT_OFF`](#vbe_info_height_off), [`VBE_INFO_VALID_OFF`](#vbe_info_valid_off), [`VBE_INFO_BPP_OFF`](#vbe_info_bpp_off), [`A20_CONTROL_PORT`](#a20_control_port), [`A20_ENABLE_BIT`](#a20_enable_bit), [`A20_RESET_CLEAR_MASK`](#a20_reset_clear_mask), [`CR0_PE`](#cr0_pe), [`CR0_PE_CLEAR_MASK`](#cr0_pe_clear_mask), [`CR0_PG`](#cr0_pg), [`CR0_WP`](#cr0_wp), [`CR4_PAE`](#cr4_pae), [`CR0_MP`](#cr0_mp), [`CR0_EM`](#cr0_em), [`CR0_NW`](#cr0_nw), [`CR0_CD`](#cr0_cd), [`CR4_OSFXSR`](#cr4_osfxsr), [`CR4_OSXMMEXCPT`](#cr4_osxmmexcpt), [`MSR_EFER`](#msr_efer), [`EFER_LME`](#efer_lme), [`EFER_NXE`](#efer_nxe), [`GDT32_CODE32_SEL`](#gdt32_code32_sel), [`GDT32_DATA32_SEL`](#gdt32_data32_sel), [`GDT32_CODE16_SEL`](#gdt32_code16_sel), [`GDT32_DATA16_SEL`](#gdt32_data16_sel), [`GDT32_DESC_NULL`](#gdt32_desc_null), [`GDT32_DESC_CODE32`](#gdt32_desc_code32), [`GDT32_DESC_DATA32`](#gdt32_desc_data32), [`GDT32_DESC_CODE16`](#gdt32_desc_code16), [`GDT32_DESC_DATA16`](#gdt32_desc_data16), [`GDT64_ADDR`](#gdt64_addr), [`GDT64_BYTES`](#gdt64_bytes), [`GDT64_SMP_BYTES`](#gdt64_smp_bytes), [`AP_STUB_ADDR`](#ap_stub_addr), [`GDT64_CODE_SEL`](#gdt64_code_sel), [`GDT64_DATA_SEL`](#gdt64_data_sel), [`GDT64_USER_DATA_SEL`](#gdt64_user_data_sel), [`GDT64_USER_CODE_SEL`](#gdt64_user_code_sel), [`GDT64_DESC_NULL`](#gdt64_desc_null), [`GDT64_DESC_CODE`](#gdt64_desc_code), [`GDT64_DESC_DATA`](#gdt64_desc_data), [`GDT64_DESC_UDATA`](#gdt64_desc_udata), [`GDT64_DESC_UCODE`](#gdt64_desc_ucode), [`PT_PML4_ADDR`](#pt_pml4_addr), [`PT_PDPT_ADDR`](#pt_pdpt_addr), [`PT_PD_ADDR`](#pt_pd_addr), [`PT_USER0_ADDR`](#pt_user0_addr), [`PT_USER1_ADDR`](#pt_user1_addr), [`PT_ZERO_DWORDS`](#pt_zero_dwords), [`PT_FLAGS_PRESENT_RW`](#pt_flags_present_rw), [`PT_FLAGS_PRESENT_RW_PS`](#pt_flags_present_rw_ps), [`PT_FLAGS_PS`](#pt_flags_ps), [`PT_FLAGS_USER`](#pt_flags_user), [`PT_FLAGS_PCD`](#pt_flags_pcd), [`PT_FLAGS_PWT`](#pt_flags_pwt), [`PT_FLAGS_NX`](#pt_flags_nx), [`PT_ADDR_MASK`](#pt_addr_mask), [`PT_USER_ENTRY`](#pt_user_entry), [`PT_USER_NX_ENTRY`](#pt_user_nx_entry), [`PT_ENTRY_PRESENT`](#pt_entry_present), [`PT_ENTRY_USER`](#pt_entry_user), [`SB16_DMA_PT_ENTRY`](#sb16_dma_pt_entry), [`SB16_DMA_PT_PAGES`](#sb16_dma_pt_pages), [`PT_FLAGS_UNCACHED`](#pt_flags_uncached), [`KMM_DEVICE_PDPT_SLOT`](#kmm_device_pdpt_slot), [`PT_PD_ENTRIES`](#pt_pd_entries), [`PT_PD_ENTRY_BYTES`](#pt_pd_entry_bytes), [`PT_PD_PAGE_BYTES`](#pt_pd_page_bytes), [`PT_PD_INDEX_SHIFT`](#pt_pd_index_shift), [`PT_FILL_START_INDEX`](#pt_fill_start_index), [`PT_FILL_START_ADDR`](#pt_fill_start_addr), [`PT_FILL_ENTRIES`](#pt_fill_entries), [`PT_USER_TABLES_ADDR`](#pt_user_tables_addr), [`PT_USER_TABLES_BYTES`](#pt_user_tables_bytes), [`KASLR_MIN_ADDR`](#kaslr_min_addr), [`KASLR_ALIGN_SHIFT`](#kaslr_align_shift), [`KASLR_MAX_UNITS`](#kaslr_max_units), [`KASLR_IMG_OFF_1MB`](#kaslr_img_off_1mb), [`KASLR_IMG_OFF_2MB`](#kaslr_img_off_2mb), [`KASLR_IMAGE_SPAN`](#kaslr_image_span), [`CMOS_INDEX_PORT`](#cmos_index_port), [`CMOS_DATA_PORT`](#cmos_data_port), [`CMOS_NMI_DISABLE`](#cmos_nmi_disable), [`CMOS_REG_EXTMEM_LO`](#cmos_reg_extmem_lo), [`CMOS_REG_EXTMEM_HI`](#cmos_reg_extmem_hi), [`CMOS_EXTMEM_BASE`](#cmos_extmem_base), [`CMOS_EXTMEM_UNIT`](#cmos_extmem_unit), [`CMOS_REG_SECONDS`](#cmos_reg_seconds), [`CMOS_REG_MINUTES`](#cmos_reg_minutes), [`CMOS_REG_HOURS`](#cmos_reg_hours)
+- **Macros:** [`SECTOR_BYTES`](#sector_bytes), [`SECTOR_PARAGRAPH_SHIFT`](#sector_paragraph_shift), [`SECTOR_DWORD_SHIFT`](#sector_dword_shift), [`BOOT_SIGNATURE`](#boot_signature), [`BOOT_SIGNATURE_BYTES`](#boot_signature_bytes), [`BOOT_SEG_NULL`](#boot_seg_null), [`BOOT_STACK_TOP`](#boot_stack_top), [`BOOT_DAP_ADDR`](#boot_dap_addr), [`BOOT_DAP_SIZE`](#boot_dap_size), [`BOOT_DAP_OFF_COUNT`](#boot_dap_off_count), [`BOOT_DAP_OFF_OFFSET`](#boot_dap_off_offset), [`BOOT_DAP_OFF_SEGMENT`](#boot_dap_off_segment), [`BOOT_DAP_OFF_LBA_LO`](#boot_dap_off_lba_lo), [`BOOT_DAP_OFF_LBA_HI`](#boot_dap_off_lba_hi), [`BOOT_DRIVE_ADDR`](#boot_drive_addr), [`BOOT_KASLR_ADDR`](#boot_kaslr_addr), [`BOOT_RSDP_ADDR`](#boot_rsdp_addr), [`BOOT_RSDP_MAGIC_ADDR`](#boot_rsdp_magic_addr), [`BOOT_RSDP_MAGIC`](#boot_rsdp_magic), [`BIOS_EBDA_SEG_ADDR`](#bios_ebda_seg_addr), [`BIOS_EBDA_SEG_SHIFT`](#bios_ebda_seg_shift), [`BIOS_EBDA_SCAN_BYTES`](#bios_ebda_scan_bytes), [`BIOS_EBDA_MIN`](#bios_ebda_min), [`BIOS_EBDA_MAX`](#bios_ebda_max), [`BIOS_ROM_SCAN_START`](#bios_rom_scan_start), [`BIOS_ROM_SCAN_END`](#bios_rom_scan_end), [`BOOT_STAGE2_LBA`](#boot_stage2_lba), [`BOOT_STAGE2_SECTORS`](#boot_stage2_sectors), [`BOOT_STAGE2_ADDR`](#boot_stage2_addr), [`BOOT_STAGE2_SEG`](#boot_stage2_seg), [`BOOT_KERNEL_LBA`](#boot_kernel_lba), [`BOOT_KERNEL_BUF_ADDR`](#boot_kernel_buf_addr), [`BOOT_KERNEL_BUF_SEG`](#boot_kernel_buf_seg), [`BOOT_KERNEL_PHYS_ADDR`](#boot_kernel_phys_addr), [`BOOT_CHUNK_SECTORS`](#boot_chunk_sectors), [`BOOT_BIOS_MAX_SECTORS`](#boot_bios_max_sectors), [`BOOT_PM_STACK_TOP`](#boot_pm_stack_top), [`BOOT_SB16_DMA_ADDR`](#boot_sb16_dma_addr), [`BOOT_SB16_DMA_BYTES`](#boot_sb16_dma_bytes), [`BOOT_PCM2_DMA_ADDR`](#boot_pcm2_dma_addr), [`BOOT_PCM2_DMA_BYTES`](#boot_pcm2_dma_bytes), [`BIOS_DISK_INT`](#bios_disk_int), [`BIOS_DISK_EXT_CHECK`](#bios_disk_ext_check), [`BIOS_DISK_EXT_REQ_MAGIC`](#bios_disk_ext_req_magic), [`BIOS_DISK_EXT_ACK_MAGIC`](#bios_disk_ext_ack_magic), [`BIOS_DISK_EXT_PACKET_BIT`](#bios_disk_ext_packet_bit), [`BIOS_DISK_READ_EXT`](#bios_disk_read_ext), [`BIOS_VIDEO_INT`](#bios_video_int), [`BIOS_VIDEO_TTY_WRITE`](#bios_video_tty_write), [`BIOS_VIDEO_TTY_ATTR`](#bios_video_tty_attr), [`BIOS_VIDEO_SET_MODE`](#bios_video_set_mode), [`BIOS_VBE_GET_MODE_INFO`](#bios_vbe_get_mode_info), [`BIOS_VBE_SET_MODE`](#bios_vbe_set_mode), [`VBE_MODE_1024x768x32`](#vbe_mode_1024x768x32), [`VBE_MODE_800x600x32`](#vbe_mode_800x600x32), [`VBE_MODE_640x480x32`](#vbe_mode_640x480x32), [`VBE_MODE_1024x768x8`](#vbe_mode_1024x768x8), [`VBE_MODE_800x600x8`](#vbe_mode_800x600x8), [`VBE_MODE_640x480x8`](#vbe_mode_640x480x8), [`VBE_MODE_LFB`](#vbe_mode_lfb), [`VBE_MODE_INFO_ADDR`](#vbe_mode_info_addr), [`VBE_MODE_ATTR_OFF`](#vbe_mode_attr_off), [`VBE_ATTR_SUPPORTED`](#vbe_attr_supported), [`VBE_ATTR_LFB`](#vbe_attr_lfb), [`VBE_INFO_XRES_OFF`](#vbe_info_xres_off), [`VBE_INFO_YRES_OFF`](#vbe_info_yres_off), [`VBE_INFO_BYTES_SCAN_OFF`](#vbe_info_bytes_scan_off), [`VBE_INFO_PHYSBASE_OFF`](#vbe_info_physbase_off), [`VBE_INFO_BPP_SRC_OFF`](#vbe_info_bpp_src_off), [`VBE_BPP_8`](#vbe_bpp_8), [`VBE_BPP_24`](#vbe_bpp_24), [`VBE_BPP_32`](#vbe_bpp_32), [`VBE_INFO_ADDR`](#vbe_info_addr), [`VBE_INFO_FBBASE_OFF`](#vbe_info_fbbase_off), [`VBE_INFO_PITCH_OFF`](#vbe_info_pitch_off), [`VBE_INFO_WIDTH_OFF`](#vbe_info_width_off), [`VBE_INFO_HEIGHT_OFF`](#vbe_info_height_off), [`VBE_INFO_VALID_OFF`](#vbe_info_valid_off), [`VBE_INFO_BPP_OFF`](#vbe_info_bpp_off), [`VBE_INFO_BASE_HI_OFF`](#vbe_info_base_hi_off), [`VBE_INFO_VALID_64`](#vbe_info_valid_64), [`A20_CONTROL_PORT`](#a20_control_port), [`A20_ENABLE_BIT`](#a20_enable_bit), [`A20_RESET_CLEAR_MASK`](#a20_reset_clear_mask), [`CR0_PE`](#cr0_pe), [`CR0_PE_CLEAR_MASK`](#cr0_pe_clear_mask), [`CR0_PG`](#cr0_pg), [`CR0_WP`](#cr0_wp), [`CR4_PAE`](#cr4_pae), [`CR0_MP`](#cr0_mp), [`CR0_EM`](#cr0_em), [`CR0_NW`](#cr0_nw), [`CR0_CD`](#cr0_cd), [`CR4_OSFXSR`](#cr4_osfxsr), [`CR4_OSXMMEXCPT`](#cr4_osxmmexcpt), [`MSR_EFER`](#msr_efer), [`EFLAGS_ID`](#eflags_id), [`CPUID_EXT_MAX`](#cpuid_ext_max), [`CPUID_EXT_FEATURES`](#cpuid_ext_features), [`CPUID_NEEDED_EDX`](#cpuid_needed_edx), [`EFER_LME`](#efer_lme), [`EFER_NXE`](#efer_nxe), [`GDT32_CODE32_SEL`](#gdt32_code32_sel), [`GDT32_DATA32_SEL`](#gdt32_data32_sel), [`GDT32_CODE16_SEL`](#gdt32_code16_sel), [`GDT32_DATA16_SEL`](#gdt32_data16_sel), [`GDT32_DESC_NULL`](#gdt32_desc_null), [`GDT32_DESC_CODE32`](#gdt32_desc_code32), [`GDT32_DESC_DATA32`](#gdt32_desc_data32), [`GDT32_DESC_CODE16`](#gdt32_desc_code16), [`GDT32_DESC_DATA16`](#gdt32_desc_data16), [`GDT64_ADDR`](#gdt64_addr), [`GDT64_BYTES`](#gdt64_bytes), [`GDT64_SMP_BYTES`](#gdt64_smp_bytes), [`AP_STUB_ADDR`](#ap_stub_addr), [`GDT64_CODE_SEL`](#gdt64_code_sel), [`GDT64_DATA_SEL`](#gdt64_data_sel), [`GDT64_USER_DATA_SEL`](#gdt64_user_data_sel), [`GDT64_USER_CODE_SEL`](#gdt64_user_code_sel), [`GDT64_DESC_NULL`](#gdt64_desc_null), [`GDT64_DESC_CODE`](#gdt64_desc_code), [`GDT64_DESC_DATA`](#gdt64_desc_data), [`GDT64_DESC_UDATA`](#gdt64_desc_udata), [`GDT64_DESC_UCODE`](#gdt64_desc_ucode), [`PT_PML4_ADDR`](#pt_pml4_addr), [`PT_PDPT_ADDR`](#pt_pdpt_addr), [`PT_PD_ADDR`](#pt_pd_addr), [`PT_USER0_ADDR`](#pt_user0_addr), [`PT_USER1_ADDR`](#pt_user1_addr), [`PT_ZERO_DWORDS`](#pt_zero_dwords), [`PT_FLAGS_PRESENT_RW`](#pt_flags_present_rw), [`PT_FLAGS_PRESENT_RW_PS`](#pt_flags_present_rw_ps), [`PT_FLAGS_PS`](#pt_flags_ps), [`PT_FLAGS_USER`](#pt_flags_user), [`PT_FLAGS_PCD`](#pt_flags_pcd), [`PT_FLAGS_PWT`](#pt_flags_pwt), [`PT_FLAGS_NX`](#pt_flags_nx), [`PT_ADDR_MASK`](#pt_addr_mask), [`PT_USER_ENTRY`](#pt_user_entry), [`PT_USER_NX_ENTRY`](#pt_user_nx_entry), [`PT_ENTRY_PRESENT`](#pt_entry_present), [`PT_ENTRY_USER`](#pt_entry_user), [`SB16_DMA_PT_ENTRY`](#sb16_dma_pt_entry), [`SB16_DMA_PT_PAGES`](#sb16_dma_pt_pages), [`PT_FLAGS_UNCACHED`](#pt_flags_uncached), [`KMM_DEVICE_PDPT_SLOT`](#kmm_device_pdpt_slot), [`KMM_FB_PDPT_SLOT`](#kmm_fb_pdpt_slot), [`KMM_FB_MAX_BYTES`](#kmm_fb_max_bytes), [`MSR_PAT`](#msr_pat), [`PAT_ENTRY1_SHIFT`](#pat_entry1_shift), [`PAT_ENTRY_MASK`](#pat_entry_mask), [`PAT_WRITE_COMBINING`](#pat_write_combining), [`PT_FLAGS_WC`](#pt_flags_wc), [`PT_PD_ENTRIES`](#pt_pd_entries), [`PT_PD_ENTRY_BYTES`](#pt_pd_entry_bytes), [`PT_PD_PAGE_BYTES`](#pt_pd_page_bytes), [`PT_PD_INDEX_SHIFT`](#pt_pd_index_shift), [`PT_FILL_START_INDEX`](#pt_fill_start_index), [`PT_FILL_START_ADDR`](#pt_fill_start_addr), [`PT_FILL_ENTRIES`](#pt_fill_entries), [`PT_USER_TABLES_ADDR`](#pt_user_tables_addr), [`PT_USER_TABLES_BYTES`](#pt_user_tables_bytes), [`KASLR_MIN_ADDR`](#kaslr_min_addr), [`KASLR_ALIGN_SHIFT`](#kaslr_align_shift), [`KASLR_MAX_UNITS`](#kaslr_max_units), [`KASLR_IMG_OFF_1MB`](#kaslr_img_off_1mb), [`KASLR_IMG_OFF_2MB`](#kaslr_img_off_2mb), [`KASLR_IMAGE_SPAN`](#kaslr_image_span), [`CMOS_INDEX_PORT`](#cmos_index_port), [`CMOS_DATA_PORT`](#cmos_data_port), [`CMOS_NMI_DISABLE`](#cmos_nmi_disable), [`CMOS_REG_EXTMEM_LO`](#cmos_reg_extmem_lo), [`CMOS_REG_EXTMEM_HI`](#cmos_reg_extmem_hi), [`CMOS_EXTMEM_BASE`](#cmos_extmem_base), [`CMOS_EXTMEM_UNIT`](#cmos_extmem_unit), [`CMOS_REG_SECONDS`](#cmos_reg_seconds), [`CMOS_REG_MINUTES`](#cmos_reg_minutes), [`CMOS_REG_HOURS`](#cmos_reg_hours)
 
 ## Functions
 
@@ -15,7 +15,7 @@ bootdefs.h - centralized configuration for the MiniOS two-stage boot path.
 
 ### `address`
 
-`function` | [headers/arch/x86/boot/bootdefs.h:217](../../headers/arch/x86/boot/bootdefs.h#L217)
+`function` | [headers/arch/x86/boot/bootdefs.h:228](../../headers/arch/x86/boot/bootdefs.h#L228)
 
 ```c
 * address (below 1 MB so a real-mode SIPI can reach it) and executed by every * AP. It reuses the page tables and 64-bit GDT stage 2 built for the BSP. */ #define AP_STUB_ADDR 0x6000 #define GDT64_COD
@@ -1015,11 +1015,39 @@ Stage 2 writes this fixed low-memory struct; the kernel reads it once at boot to
 
 ---
 
+<a id="vbe_info_base_hi_off"></a>
+
+### `VBE_INFO_BASE_HI_OFF`
+
+`macro` | [headers/arch/x86/boot/bootdefs.h:178](../../headers/arch/x86/boot/bootdefs.h#L178)
+
+```c
+#define VBE_INFO_BASE_HI_OFF
+```
+
+Upper half of the framebuffer address.
+
+Only the UEFI loader fills it, and says so with VBE_INFO_VALID_64; a BIOS framebuffer is always 32-bit.
+
+---
+
+<a id="vbe_info_valid_64"></a>
+
+### `VBE_INFO_VALID_64`
+
+`macro` | [headers/arch/x86/boot/bootdefs.h:179](../../headers/arch/x86/boot/bootdefs.h#L179)
+
+```c
+#define VBE_INFO_VALID_64
+```
+
+---
+
 <a id="a20_control_port"></a>
 
 ### `A20_CONTROL_PORT`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:177](../../headers/arch/x86/boot/bootdefs.h#L177)
+`macro` | [headers/arch/x86/boot/bootdefs.h:181](../../headers/arch/x86/boot/bootdefs.h#L181)
 
 ```c
 #define A20_CONTROL_PORT
@@ -1031,7 +1059,7 @@ Stage 2 writes this fixed low-memory struct; the kernel reads it once at boot to
 
 ### `A20_ENABLE_BIT`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:178](../../headers/arch/x86/boot/bootdefs.h#L178)
+`macro` | [headers/arch/x86/boot/bootdefs.h:182](../../headers/arch/x86/boot/bootdefs.h#L182)
 
 ```c
 #define A20_ENABLE_BIT
@@ -1043,7 +1071,7 @@ Stage 2 writes this fixed low-memory struct; the kernel reads it once at boot to
 
 ### `A20_RESET_CLEAR_MASK`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:179](../../headers/arch/x86/boot/bootdefs.h#L179)
+`macro` | [headers/arch/x86/boot/bootdefs.h:183](../../headers/arch/x86/boot/bootdefs.h#L183)
 
 ```c
 #define A20_RESET_CLEAR_MASK
@@ -1055,7 +1083,7 @@ Stage 2 writes this fixed low-memory struct; the kernel reads it once at boot to
 
 ### `CR0_PE`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:181](../../headers/arch/x86/boot/bootdefs.h#L181)
+`macro` | [headers/arch/x86/boot/bootdefs.h:185](../../headers/arch/x86/boot/bootdefs.h#L185)
 
 ```c
 #define CR0_PE
@@ -1067,7 +1095,7 @@ Stage 2 writes this fixed low-memory struct; the kernel reads it once at boot to
 
 ### `CR0_PE_CLEAR_MASK`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:182](../../headers/arch/x86/boot/bootdefs.h#L182)
+`macro` | [headers/arch/x86/boot/bootdefs.h:186](../../headers/arch/x86/boot/bootdefs.h#L186)
 
 ```c
 #define CR0_PE_CLEAR_MASK
@@ -1079,7 +1107,7 @@ Stage 2 writes this fixed low-memory struct; the kernel reads it once at boot to
 
 ### `CR0_PG`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:183](../../headers/arch/x86/boot/bootdefs.h#L183)
+`macro` | [headers/arch/x86/boot/bootdefs.h:187](../../headers/arch/x86/boot/bootdefs.h#L187)
 
 ```c
 #define CR0_PG
@@ -1091,7 +1119,7 @@ Stage 2 writes this fixed low-memory struct; the kernel reads it once at boot to
 
 ### `CR0_WP`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:184](../../headers/arch/x86/boot/bootdefs.h#L184)
+`macro` | [headers/arch/x86/boot/bootdefs.h:188](../../headers/arch/x86/boot/bootdefs.h#L188)
 
 ```c
 #define CR0_WP
@@ -1103,7 +1131,7 @@ Stage 2 writes this fixed low-memory struct; the kernel reads it once at boot to
 
 ### `CR4_PAE`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:185](../../headers/arch/x86/boot/bootdefs.h#L185)
+`macro` | [headers/arch/x86/boot/bootdefs.h:189](../../headers/arch/x86/boot/bootdefs.h#L189)
 
 ```c
 #define CR4_PAE
@@ -1117,7 +1145,7 @@ ring 0 honours read-only user pages (COW)
 
 ### `CR0_MP`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:186](../../headers/arch/x86/boot/bootdefs.h#L186)
+`macro` | [headers/arch/x86/boot/bootdefs.h:190](../../headers/arch/x86/boot/bootdefs.h#L190)
 
 ```c
 #define CR0_MP
@@ -1129,7 +1157,7 @@ ring 0 honours read-only user pages (COW)
 
 ### `CR0_EM`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:187](../../headers/arch/x86/boot/bootdefs.h#L187)
+`macro` | [headers/arch/x86/boot/bootdefs.h:191](../../headers/arch/x86/boot/bootdefs.h#L191)
 
 ```c
 #define CR0_EM
@@ -1143,7 +1171,7 @@ WAIT/FWAIT honour TS (SSE contract)
 
 ### `CR0_NW`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:188](../../headers/arch/x86/boot/bootdefs.h#L188)
+`macro` | [headers/arch/x86/boot/bootdefs.h:192](../../headers/arch/x86/boot/bootdefs.h#L192)
 
 ```c
 #define CR0_NW
@@ -1157,7 +1185,7 @@ x87/SSE emulation: must be clear for SSE
 
 ### `CR0_CD`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:189](../../headers/arch/x86/boot/bootdefs.h#L189)
+`macro` | [headers/arch/x86/boot/bootdefs.h:193](../../headers/arch/x86/boot/bootdefs.h#L193)
 
 ```c
 #define CR0_CD
@@ -1171,7 +1199,7 @@ not write-through (power-on value on an AP)
 
 ### `CR4_OSFXSR`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:190](../../headers/arch/x86/boot/bootdefs.h#L190)
+`macro` | [headers/arch/x86/boot/bootdefs.h:194](../../headers/arch/x86/boot/bootdefs.h#L194)
 
 ```c
 #define CR4_OSFXSR
@@ -1185,7 +1213,7 @@ cache disable (power-on value on an AP)
 
 ### `CR4_OSXMMEXCPT`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:191](../../headers/arch/x86/boot/bootdefs.h#L191)
+`macro` | [headers/arch/x86/boot/bootdefs.h:195](../../headers/arch/x86/boot/bootdefs.h#L195)
 
 ```c
 #define CR4_OSXMMEXCPT
@@ -1199,10 +1227,60 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `MSR_EFER`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:193](../../headers/arch/x86/boot/bootdefs.h#L193)
+`macro` | [headers/arch/x86/boot/bootdefs.h:197](../../headers/arch/x86/boot/bootdefs.h#L197)
 
 ```c
 #define MSR_EFER
+```
+
+---
+
+<a id="eflags_id"></a>
+
+### `EFLAGS_ID`
+
+`macro` | [headers/arch/x86/boot/bootdefs.h:200](../../headers/arch/x86/boot/bootdefs.h#L200)
+
+```c
+#define EFLAGS_ID
+```
+
+Processor check in stage 2: the ID flag proves CPUID exists, and the extended feature word must report long mode (bit 29) and NX (bit 20).
+
+---
+
+<a id="cpuid_ext_max"></a>
+
+### `CPUID_EXT_MAX`
+
+`macro` | [headers/arch/x86/boot/bootdefs.h:201](../../headers/arch/x86/boot/bootdefs.h#L201)
+
+```c
+#define CPUID_EXT_MAX
+```
+
+---
+
+<a id="cpuid_ext_features"></a>
+
+### `CPUID_EXT_FEATURES`
+
+`macro` | [headers/arch/x86/boot/bootdefs.h:202](../../headers/arch/x86/boot/bootdefs.h#L202)
+
+```c
+#define CPUID_EXT_FEATURES
+```
+
+---
+
+<a id="cpuid_needed_edx"></a>
+
+### `CPUID_NEEDED_EDX`
+
+`macro` | [headers/arch/x86/boot/bootdefs.h:203](../../headers/arch/x86/boot/bootdefs.h#L203)
+
+```c
+#define CPUID_NEEDED_EDX
 ```
 
 ---
@@ -1211,7 +1289,7 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `EFER_LME`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:194](../../headers/arch/x86/boot/bootdefs.h#L194)
+`macro` | [headers/arch/x86/boot/bootdefs.h:205](../../headers/arch/x86/boot/bootdefs.h#L205)
 
 ```c
 #define EFER_LME
@@ -1223,7 +1301,7 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `EFER_NXE`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:195](../../headers/arch/x86/boot/bootdefs.h#L195)
+`macro` | [headers/arch/x86/boot/bootdefs.h:206](../../headers/arch/x86/boot/bootdefs.h#L206)
 
 ```c
 #define EFER_NXE
@@ -1235,7 +1313,7 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `GDT32_CODE32_SEL`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:197](../../headers/arch/x86/boot/bootdefs.h#L197)
+`macro` | [headers/arch/x86/boot/bootdefs.h:208](../../headers/arch/x86/boot/bootdefs.h#L208)
 
 ```c
 #define GDT32_CODE32_SEL
@@ -1247,7 +1325,7 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `GDT32_DATA32_SEL`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:198](../../headers/arch/x86/boot/bootdefs.h#L198)
+`macro` | [headers/arch/x86/boot/bootdefs.h:209](../../headers/arch/x86/boot/bootdefs.h#L209)
 
 ```c
 #define GDT32_DATA32_SEL
@@ -1259,7 +1337,7 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `GDT32_CODE16_SEL`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:199](../../headers/arch/x86/boot/bootdefs.h#L199)
+`macro` | [headers/arch/x86/boot/bootdefs.h:210](../../headers/arch/x86/boot/bootdefs.h#L210)
 
 ```c
 #define GDT32_CODE16_SEL
@@ -1271,7 +1349,7 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `GDT32_DATA16_SEL`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:200](../../headers/arch/x86/boot/bootdefs.h#L200)
+`macro` | [headers/arch/x86/boot/bootdefs.h:211](../../headers/arch/x86/boot/bootdefs.h#L211)
 
 ```c
 #define GDT32_DATA16_SEL
@@ -1283,7 +1361,7 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `GDT32_DESC_NULL`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:202](../../headers/arch/x86/boot/bootdefs.h#L202)
+`macro` | [headers/arch/x86/boot/bootdefs.h:213](../../headers/arch/x86/boot/bootdefs.h#L213)
 
 ```c
 #define GDT32_DESC_NULL
@@ -1295,7 +1373,7 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `GDT32_DESC_CODE32`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:203](../../headers/arch/x86/boot/bootdefs.h#L203)
+`macro` | [headers/arch/x86/boot/bootdefs.h:214](../../headers/arch/x86/boot/bootdefs.h#L214)
 
 ```c
 #define GDT32_DESC_CODE32
@@ -1307,7 +1385,7 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `GDT32_DESC_DATA32`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:204](../../headers/arch/x86/boot/bootdefs.h#L204)
+`macro` | [headers/arch/x86/boot/bootdefs.h:215](../../headers/arch/x86/boot/bootdefs.h#L215)
 
 ```c
 #define GDT32_DESC_DATA32
@@ -1319,7 +1397,7 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `GDT32_DESC_CODE16`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:205](../../headers/arch/x86/boot/bootdefs.h#L205)
+`macro` | [headers/arch/x86/boot/bootdefs.h:216](../../headers/arch/x86/boot/bootdefs.h#L216)
 
 ```c
 #define GDT32_DESC_CODE16
@@ -1331,7 +1409,7 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `GDT32_DESC_DATA16`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:206](../../headers/arch/x86/boot/bootdefs.h#L206)
+`macro` | [headers/arch/x86/boot/bootdefs.h:217](../../headers/arch/x86/boot/bootdefs.h#L217)
 
 ```c
 #define GDT32_DESC_DATA16
@@ -1343,7 +1421,7 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `GDT64_ADDR`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:208](../../headers/arch/x86/boot/bootdefs.h#L208)
+`macro` | [headers/arch/x86/boot/bootdefs.h:219](../../headers/arch/x86/boot/bootdefs.h#L219)
 
 ```c
 #define GDT64_ADDR
@@ -1355,7 +1433,7 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `GDT64_BYTES`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:209](../../headers/arch/x86/boot/bootdefs.h#L209)
+`macro` | [headers/arch/x86/boot/bootdefs.h:220](../../headers/arch/x86/boot/bootdefs.h#L220)
 
 ```c
 #define GDT64_BYTES
@@ -1367,7 +1445,7 @@ FXSAVE/FXRSTOR and SSE instructions enabled
 
 ### `GDT64_SMP_BYTES`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:214](../../headers/arch/x86/boot/bootdefs.h#L214)
+`macro` | [headers/arch/x86/boot/bootdefs.h:225](../../headers/arch/x86/boot/bootdefs.h#L225)
 
 ```c
 #define GDT64_SMP_BYTES
@@ -1381,7 +1459,7 @@ Runtime-expanded GDT: the 5 stage-2 entries plus one 16-byte TSS descriptor (two
 
 ### `AP_STUB_ADDR`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:219](../../headers/arch/x86/boot/bootdefs.h#L219)
+`macro` | [headers/arch/x86/boot/bootdefs.h:230](../../headers/arch/x86/boot/bootdefs.h#L230)
 
 ```c
 #define AP_STUB_ADDR
@@ -1397,7 +1475,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `GDT64_CODE_SEL`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:220](../../headers/arch/x86/boot/bootdefs.h#L220)
+`macro` | [headers/arch/x86/boot/bootdefs.h:231](../../headers/arch/x86/boot/bootdefs.h#L231)
 
 ```c
 #define GDT64_CODE_SEL
@@ -1409,7 +1487,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `GDT64_DATA_SEL`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:221](../../headers/arch/x86/boot/bootdefs.h#L221)
+`macro` | [headers/arch/x86/boot/bootdefs.h:232](../../headers/arch/x86/boot/bootdefs.h#L232)
 
 ```c
 #define GDT64_DATA_SEL
@@ -1421,7 +1499,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `GDT64_USER_DATA_SEL`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:222](../../headers/arch/x86/boot/bootdefs.h#L222)
+`macro` | [headers/arch/x86/boot/bootdefs.h:233](../../headers/arch/x86/boot/bootdefs.h#L233)
 
 ```c
 #define GDT64_USER_DATA_SEL
@@ -1433,7 +1511,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `GDT64_USER_CODE_SEL`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:223](../../headers/arch/x86/boot/bootdefs.h#L223)
+`macro` | [headers/arch/x86/boot/bootdefs.h:234](../../headers/arch/x86/boot/bootdefs.h#L234)
 
 ```c
 #define GDT64_USER_CODE_SEL
@@ -1445,7 +1523,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `GDT64_DESC_NULL`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:224](../../headers/arch/x86/boot/bootdefs.h#L224)
+`macro` | [headers/arch/x86/boot/bootdefs.h:235](../../headers/arch/x86/boot/bootdefs.h#L235)
 
 ```c
 #define GDT64_DESC_NULL
@@ -1457,7 +1535,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `GDT64_DESC_CODE`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:225](../../headers/arch/x86/boot/bootdefs.h#L225)
+`macro` | [headers/arch/x86/boot/bootdefs.h:236](../../headers/arch/x86/boot/bootdefs.h#L236)
 
 ```c
 #define GDT64_DESC_CODE
@@ -1469,7 +1547,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `GDT64_DESC_DATA`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:226](../../headers/arch/x86/boot/bootdefs.h#L226)
+`macro` | [headers/arch/x86/boot/bootdefs.h:237](../../headers/arch/x86/boot/bootdefs.h#L237)
 
 ```c
 #define GDT64_DESC_DATA
@@ -1481,7 +1559,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `GDT64_DESC_UDATA`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:227](../../headers/arch/x86/boot/bootdefs.h#L227)
+`macro` | [headers/arch/x86/boot/bootdefs.h:238](../../headers/arch/x86/boot/bootdefs.h#L238)
 
 ```c
 #define GDT64_DESC_UDATA
@@ -1493,7 +1571,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `GDT64_DESC_UCODE`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:228](../../headers/arch/x86/boot/bootdefs.h#L228)
+`macro` | [headers/arch/x86/boot/bootdefs.h:239](../../headers/arch/x86/boot/bootdefs.h#L239)
 
 ```c
 #define GDT64_DESC_UCODE
@@ -1505,7 +1583,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `PT_PML4_ADDR`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:230](../../headers/arch/x86/boot/bootdefs.h#L230)
+`macro` | [headers/arch/x86/boot/bootdefs.h:241](../../headers/arch/x86/boot/bootdefs.h#L241)
 
 ```c
 #define PT_PML4_ADDR
@@ -1517,7 +1595,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `PT_PDPT_ADDR`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:231](../../headers/arch/x86/boot/bootdefs.h#L231)
+`macro` | [headers/arch/x86/boot/bootdefs.h:242](../../headers/arch/x86/boot/bootdefs.h#L242)
 
 ```c
 #define PT_PDPT_ADDR
@@ -1529,7 +1607,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `PT_PD_ADDR`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:232](../../headers/arch/x86/boot/bootdefs.h#L232)
+`macro` | [headers/arch/x86/boot/bootdefs.h:243](../../headers/arch/x86/boot/bootdefs.h#L243)
 
 ```c
 #define PT_PD_ADDR
@@ -1541,7 +1619,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `PT_USER0_ADDR`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:233](../../headers/arch/x86/boot/bootdefs.h#L233)
+`macro` | [headers/arch/x86/boot/bootdefs.h:244](../../headers/arch/x86/boot/bootdefs.h#L244)
 
 ```c
 #define PT_USER0_ADDR
@@ -1553,7 +1631,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `PT_USER1_ADDR`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:234](../../headers/arch/x86/boot/bootdefs.h#L234)
+`macro` | [headers/arch/x86/boot/bootdefs.h:245](../../headers/arch/x86/boot/bootdefs.h#L245)
 
 ```c
 #define PT_USER1_ADDR
@@ -1565,7 +1643,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `PT_ZERO_DWORDS`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:235](../../headers/arch/x86/boot/bootdefs.h#L235)
+`macro` | [headers/arch/x86/boot/bootdefs.h:246](../../headers/arch/x86/boot/bootdefs.h#L246)
 
 ```c
 #define PT_ZERO_DWORDS
@@ -1577,7 +1655,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `PT_FLAGS_PRESENT_RW`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:236](../../headers/arch/x86/boot/bootdefs.h#L236)
+`macro` | [headers/arch/x86/boot/bootdefs.h:247](../../headers/arch/x86/boot/bootdefs.h#L247)
 
 ```c
 #define PT_FLAGS_PRESENT_RW
@@ -1589,7 +1667,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `PT_FLAGS_PRESENT_RW_PS`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:237](../../headers/arch/x86/boot/bootdefs.h#L237)
+`macro` | [headers/arch/x86/boot/bootdefs.h:248](../../headers/arch/x86/boot/bootdefs.h#L248)
 
 ```c
 #define PT_FLAGS_PRESENT_RW_PS
@@ -1601,7 +1679,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `PT_FLAGS_PS`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:238](../../headers/arch/x86/boot/bootdefs.h#L238)
+`macro` | [headers/arch/x86/boot/bootdefs.h:249](../../headers/arch/x86/boot/bootdefs.h#L249)
 
 ```c
 #define PT_FLAGS_PS
@@ -1613,7 +1691,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `PT_FLAGS_USER`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:239](../../headers/arch/x86/boot/bootdefs.h#L239)
+`macro` | [headers/arch/x86/boot/bootdefs.h:250](../../headers/arch/x86/boot/bootdefs.h#L250)
 
 ```c
 #define PT_FLAGS_USER
@@ -1625,7 +1703,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `PT_FLAGS_PCD`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:240](../../headers/arch/x86/boot/bootdefs.h#L240)
+`macro` | [headers/arch/x86/boot/bootdefs.h:251](../../headers/arch/x86/boot/bootdefs.h#L251)
 
 ```c
 #define PT_FLAGS_PCD
@@ -1637,7 +1715,7 @@ It reuses the page tables and 64-bit GDT stage 2 built for the BSP.
 
 ### `PT_FLAGS_PWT`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:241](../../headers/arch/x86/boot/bootdefs.h#L241)
+`macro` | [headers/arch/x86/boot/bootdefs.h:252](../../headers/arch/x86/boot/bootdefs.h#L252)
 
 ```c
 #define PT_FLAGS_PWT
@@ -1651,7 +1729,7 @@ page cache disable (uncacheable)
 
 ### `PT_FLAGS_NX`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:242](../../headers/arch/x86/boot/bootdefs.h#L242)
+`macro` | [headers/arch/x86/boot/bootdefs.h:253](../../headers/arch/x86/boot/bootdefs.h#L253)
 
 ```c
 #define PT_FLAGS_NX
@@ -1665,7 +1743,7 @@ page write-through
 
 ### `PT_ADDR_MASK`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:243](../../headers/arch/x86/boot/bootdefs.h#L243)
+`macro` | [headers/arch/x86/boot/bootdefs.h:254](../../headers/arch/x86/boot/bootdefs.h#L254)
 
 ```c
 #define PT_ADDR_MASK
@@ -1679,7 +1757,7 @@ no-execute
 
 ### `PT_USER_ENTRY`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:244](../../headers/arch/x86/boot/bootdefs.h#L244)
+`macro` | [headers/arch/x86/boot/bootdefs.h:255](../../headers/arch/x86/boot/bootdefs.h#L255)
 
 ```c
 #define PT_USER_ENTRY
@@ -1693,7 +1771,7 @@ physical addr mask
 
 ### `PT_USER_NX_ENTRY`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:245](../../headers/arch/x86/boot/bootdefs.h#L245)
+`macro` | [headers/arch/x86/boot/bootdefs.h:256](../../headers/arch/x86/boot/bootdefs.h#L256)
 
 ```c
 #define PT_USER_NX_ENTRY
@@ -1707,7 +1785,7 @@ present | rw | user
 
 ### `PT_ENTRY_PRESENT`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:246](../../headers/arch/x86/boot/bootdefs.h#L246)
+`macro` | [headers/arch/x86/boot/bootdefs.h:257](../../headers/arch/x86/boot/bootdefs.h#L257)
 
 ```c
 #define PT_ENTRY_PRESENT
@@ -1719,7 +1797,7 @@ present | rw | user
 
 ### `PT_ENTRY_USER`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:247](../../headers/arch/x86/boot/bootdefs.h#L247)
+`macro` | [headers/arch/x86/boot/bootdefs.h:258](../../headers/arch/x86/boot/bootdefs.h#L258)
 
 ```c
 #define PT_ENTRY_USER
@@ -1733,7 +1811,7 @@ present | rw
 
 ### `SB16_DMA_PT_ENTRY`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:253](../../headers/arch/x86/boot/bootdefs.h#L253)
+`macro` | [headers/arch/x86/boot/bootdefs.h:264](../../headers/arch/x86/boot/bootdefs.h#L264)
 
 ```c
 #define SB16_DMA_PT_ENTRY
@@ -1749,7 +1827,7 @@ Those pages must be marked uncacheable (PCD) or the freshly written PCM stays st
 
 ### `SB16_DMA_PT_PAGES`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:254](../../headers/arch/x86/boot/bootdefs.h#L254)
+`macro` | [headers/arch/x86/boot/bootdefs.h:265](../../headers/arch/x86/boot/bootdefs.h#L265)
 
 ```c
 #define SB16_DMA_PT_PAGES
@@ -1763,7 +1841,7 @@ PT0 entry index
 
 ### `PT_FLAGS_UNCACHED`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:259](../../headers/arch/x86/boot/bootdefs.h#L259)
+`macro` | [headers/arch/x86/boot/bootdefs.h:270](../../headers/arch/x86/boot/bootdefs.h#L270)
 
 ```c
 #define PT_FLAGS_UNCACHED
@@ -1777,7 +1855,7 @@ Both bits are required for a device mapping: PCD alone leaves the page write-bac
 
 ### `KMM_DEVICE_PDPT_SLOT`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:265](../../headers/arch/x86/boot/bootdefs.h#L265)
+`macro` | [headers/arch/x86/boot/bootdefs.h:276](../../headers/arch/x86/boot/bootdefs.h#L276)
 
 ```c
 #define KMM_DEVICE_PDPT_SLOT
@@ -1789,11 +1867,99 @@ Slot 0 is the boot identity map, slot 1 the user window, slot 3 the local APIC, 
 
 ---
 
+<a id="kmm_fb_pdpt_slot"></a>
+
+### `KMM_FB_PDPT_SLOT`
+
+`macro` | [headers/arch/x86/boot/bootdefs.h:279](../../headers/arch/x86/boot/bootdefs.h#L279)
+
+```c
+#define KMM_FB_PDPT_SLOT
+```
+
+Kernel view of the framebuffer: its own gigabyte, 2 MB leaves, write combining, wide enough for 4K at 32 bits.
+
+---
+
+<a id="kmm_fb_max_bytes"></a>
+
+### `KMM_FB_MAX_BYTES`
+
+`macro` | [headers/arch/x86/boot/bootdefs.h:280](../../headers/arch/x86/boot/bootdefs.h#L280)
+
+```c
+#define KMM_FB_MAX_BYTES
+```
+
+---
+
+<a id="msr_pat"></a>
+
+### `MSR_PAT`
+
+`macro` | [headers/arch/x86/boot/bootdefs.h:283](../../headers/arch/x86/boot/bootdefs.h#L283)
+
+```c
+#define MSR_PAT
+```
+
+Page attribute table: entry 1 (page flag PWT alone) becomes write combining, the other power-on entries stay as they are.
+
+---
+
+<a id="pat_entry1_shift"></a>
+
+### `PAT_ENTRY1_SHIFT`
+
+`macro` | [headers/arch/x86/boot/bootdefs.h:284](../../headers/arch/x86/boot/bootdefs.h#L284)
+
+```c
+#define PAT_ENTRY1_SHIFT
+```
+
+---
+
+<a id="pat_entry_mask"></a>
+
+### `PAT_ENTRY_MASK`
+
+`macro` | [headers/arch/x86/boot/bootdefs.h:285](../../headers/arch/x86/boot/bootdefs.h#L285)
+
+```c
+#define PAT_ENTRY_MASK
+```
+
+---
+
+<a id="pat_write_combining"></a>
+
+### `PAT_WRITE_COMBINING`
+
+`macro` | [headers/arch/x86/boot/bootdefs.h:286](../../headers/arch/x86/boot/bootdefs.h#L286)
+
+```c
+#define PAT_WRITE_COMBINING
+```
+
+---
+
+<a id="pt_flags_wc"></a>
+
+### `PT_FLAGS_WC`
+
+`macro` | [headers/arch/x86/boot/bootdefs.h:287](../../headers/arch/x86/boot/bootdefs.h#L287)
+
+```c
+#define PT_FLAGS_WC
+```
+
+---
+
 <a id="pt_pd_entries"></a>
 
 ### `PT_PD_ENTRIES`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:266](../../headers/arch/x86/boot/bootdefs.h#L266)
+`macro` | [headers/arch/x86/boot/bootdefs.h:288](../../headers/arch/x86/boot/bootdefs.h#L288)
 
 ```c
 #define PT_PD_ENTRIES
@@ -1805,7 +1971,7 @@ Slot 0 is the boot identity map, slot 1 the user window, slot 3 the local APIC, 
 
 ### `PT_PD_ENTRY_BYTES`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:267](../../headers/arch/x86/boot/bootdefs.h#L267)
+`macro` | [headers/arch/x86/boot/bootdefs.h:289](../../headers/arch/x86/boot/bootdefs.h#L289)
 
 ```c
 #define PT_PD_ENTRY_BYTES
@@ -1817,7 +1983,7 @@ Slot 0 is the boot identity map, slot 1 the user window, slot 3 the local APIC, 
 
 ### `PT_PD_PAGE_BYTES`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:268](../../headers/arch/x86/boot/bootdefs.h#L268)
+`macro` | [headers/arch/x86/boot/bootdefs.h:290](../../headers/arch/x86/boot/bootdefs.h#L290)
 
 ```c
 #define PT_PD_PAGE_BYTES
@@ -1829,7 +1995,7 @@ Slot 0 is the boot identity map, slot 1 the user window, slot 3 the local APIC, 
 
 ### `PT_PD_INDEX_SHIFT`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:269](../../headers/arch/x86/boot/bootdefs.h#L269)
+`macro` | [headers/arch/x86/boot/bootdefs.h:291](../../headers/arch/x86/boot/bootdefs.h#L291)
 
 ```c
 #define PT_PD_INDEX_SHIFT
@@ -1841,7 +2007,7 @@ Slot 0 is the boot identity map, slot 1 the user window, slot 3 the local APIC, 
 
 ### `PT_FILL_START_INDEX`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:270](../../headers/arch/x86/boot/bootdefs.h#L270)
+`macro` | [headers/arch/x86/boot/bootdefs.h:292](../../headers/arch/x86/boot/bootdefs.h#L292)
 
 ```c
 #define PT_FILL_START_INDEX
@@ -1853,7 +2019,7 @@ Slot 0 is the boot identity map, slot 1 the user window, slot 3 the local APIC, 
 
 ### `PT_FILL_START_ADDR`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:271](../../headers/arch/x86/boot/bootdefs.h#L271)
+`macro` | [headers/arch/x86/boot/bootdefs.h:293](../../headers/arch/x86/boot/bootdefs.h#L293)
 
 ```c
 #define PT_FILL_START_ADDR
@@ -1865,7 +2031,7 @@ Slot 0 is the boot identity map, slot 1 the user window, slot 3 the local APIC, 
 
 ### `PT_FILL_ENTRIES`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:272](../../headers/arch/x86/boot/bootdefs.h#L272)
+`macro` | [headers/arch/x86/boot/bootdefs.h:294](../../headers/arch/x86/boot/bootdefs.h#L294)
 
 ```c
 #define PT_FILL_ENTRIES
@@ -1877,7 +2043,7 @@ Slot 0 is the boot identity map, slot 1 the user window, slot 3 the local APIC, 
 
 ### `PT_USER_TABLES_ADDR`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:292](../../headers/arch/x86/boot/bootdefs.h#L292)
+`macro` | [headers/arch/x86/boot/bootdefs.h:314](../../headers/arch/x86/boot/bootdefs.h#L314)
 
 ```c
 #define PT_USER_TABLES_ADDR
@@ -1907,7 +2073,7 @@ kernel writes through.
 
 ### `PT_USER_TABLES_BYTES`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:293](../../headers/arch/x86/boot/bootdefs.h#L293)
+`macro` | [headers/arch/x86/boot/bootdefs.h:315](../../headers/arch/x86/boot/bootdefs.h#L315)
 
 ```c
 #define PT_USER_TABLES_BYTES
@@ -1919,7 +2085,7 @@ kernel writes through.
 
 ### `KASLR_MIN_ADDR`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:305](../../headers/arch/x86/boot/bootdefs.h#L305)
+`macro` | [headers/arch/x86/boot/bootdefs.h:327](../../headers/arch/x86/boot/bootdefs.h#L327)
 
 ```c
 #define KASLR_MIN_ADDR
@@ -1935,7 +2101,7 @@ The virtual base stays at the link-time address (0x100000); the loader maps it t
 
 ### `KASLR_ALIGN_SHIFT`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:306](../../headers/arch/x86/boot/bootdefs.h#L306)
+`macro` | [headers/arch/x86/boot/bootdefs.h:328](../../headers/arch/x86/boot/bootdefs.h#L328)
 
 ```c
 #define KASLR_ALIGN_SHIFT
@@ -1947,7 +2113,7 @@ The virtual base stays at the link-time address (0x100000); the loader maps it t
 
 ### `KASLR_MAX_UNITS`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:307](../../headers/arch/x86/boot/bootdefs.h#L307)
+`macro` | [headers/arch/x86/boot/bootdefs.h:329](../../headers/arch/x86/boot/bootdefs.h#L329)
 
 ```c
 #define KASLR_MAX_UNITS
@@ -1959,7 +2125,7 @@ The virtual base stays at the link-time address (0x100000); the loader maps it t
 
 ### `KASLR_IMG_OFF_1MB`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:308](../../headers/arch/x86/boot/bootdefs.h#L308)
+`macro` | [headers/arch/x86/boot/bootdefs.h:330](../../headers/arch/x86/boot/bootdefs.h#L330)
 
 ```c
 #define KASLR_IMG_OFF_1MB
@@ -1971,7 +2137,7 @@ The virtual base stays at the link-time address (0x100000); the loader maps it t
 
 ### `KASLR_IMG_OFF_2MB`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:309](../../headers/arch/x86/boot/bootdefs.h#L309)
+`macro` | [headers/arch/x86/boot/bootdefs.h:331](../../headers/arch/x86/boot/bootdefs.h#L331)
 
 ```c
 #define KASLR_IMG_OFF_2MB
@@ -1983,7 +2149,7 @@ The virtual base stays at the link-time address (0x100000); the loader maps it t
 
 ### `KASLR_IMAGE_SPAN`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:310](../../headers/arch/x86/boot/bootdefs.h#L310)
+`macro` | [headers/arch/x86/boot/bootdefs.h:332](../../headers/arch/x86/boot/bootdefs.h#L332)
 
 ```c
 #define KASLR_IMAGE_SPAN
@@ -1995,7 +2161,7 @@ The virtual base stays at the link-time address (0x100000); the loader maps it t
 
 ### `CMOS_INDEX_PORT`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:312](../../headers/arch/x86/boot/bootdefs.h#L312)
+`macro` | [headers/arch/x86/boot/bootdefs.h:334](../../headers/arch/x86/boot/bootdefs.h#L334)
 
 ```c
 #define CMOS_INDEX_PORT
@@ -2007,7 +2173,7 @@ The virtual base stays at the link-time address (0x100000); the loader maps it t
 
 ### `CMOS_DATA_PORT`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:313](../../headers/arch/x86/boot/bootdefs.h#L313)
+`macro` | [headers/arch/x86/boot/bootdefs.h:335](../../headers/arch/x86/boot/bootdefs.h#L335)
 
 ```c
 #define CMOS_DATA_PORT
@@ -2019,7 +2185,7 @@ The virtual base stays at the link-time address (0x100000); the loader maps it t
 
 ### `CMOS_NMI_DISABLE`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:314](../../headers/arch/x86/boot/bootdefs.h#L314)
+`macro` | [headers/arch/x86/boot/bootdefs.h:336](../../headers/arch/x86/boot/bootdefs.h#L336)
 
 ```c
 #define CMOS_NMI_DISABLE
@@ -2031,7 +2197,7 @@ The virtual base stays at the link-time address (0x100000); the loader maps it t
 
 ### `CMOS_REG_EXTMEM_LO`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:316](../../headers/arch/x86/boot/bootdefs.h#L316)
+`macro` | [headers/arch/x86/boot/bootdefs.h:338](../../headers/arch/x86/boot/bootdefs.h#L338)
 
 ```c
 #define CMOS_REG_EXTMEM_LO
@@ -2045,7 +2211,7 @@ RAM above 16 MB in 64 KB units (PC BIOS / QEMU convention).
 
 ### `CMOS_REG_EXTMEM_HI`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:317](../../headers/arch/x86/boot/bootdefs.h#L317)
+`macro` | [headers/arch/x86/boot/bootdefs.h:339](../../headers/arch/x86/boot/bootdefs.h#L339)
 
 ```c
 #define CMOS_REG_EXTMEM_HI
@@ -2057,7 +2223,7 @@ RAM above 16 MB in 64 KB units (PC BIOS / QEMU convention).
 
 ### `CMOS_EXTMEM_BASE`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:318](../../headers/arch/x86/boot/bootdefs.h#L318)
+`macro` | [headers/arch/x86/boot/bootdefs.h:340](../../headers/arch/x86/boot/bootdefs.h#L340)
 
 ```c
 #define CMOS_EXTMEM_BASE
@@ -2069,7 +2235,7 @@ RAM above 16 MB in 64 KB units (PC BIOS / QEMU convention).
 
 ### `CMOS_EXTMEM_UNIT`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:319](../../headers/arch/x86/boot/bootdefs.h#L319)
+`macro` | [headers/arch/x86/boot/bootdefs.h:341](../../headers/arch/x86/boot/bootdefs.h#L341)
 
 ```c
 #define CMOS_EXTMEM_UNIT
@@ -2081,7 +2247,7 @@ RAM above 16 MB in 64 KB units (PC BIOS / QEMU convention).
 
 ### `CMOS_REG_SECONDS`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:320](../../headers/arch/x86/boot/bootdefs.h#L320)
+`macro` | [headers/arch/x86/boot/bootdefs.h:342](../../headers/arch/x86/boot/bootdefs.h#L342)
 
 ```c
 #define CMOS_REG_SECONDS
@@ -2093,7 +2259,7 @@ RAM above 16 MB in 64 KB units (PC BIOS / QEMU convention).
 
 ### `CMOS_REG_MINUTES`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:321](../../headers/arch/x86/boot/bootdefs.h#L321)
+`macro` | [headers/arch/x86/boot/bootdefs.h:343](../../headers/arch/x86/boot/bootdefs.h#L343)
 
 ```c
 #define CMOS_REG_MINUTES
@@ -2105,7 +2271,7 @@ RAM above 16 MB in 64 KB units (PC BIOS / QEMU convention).
 
 ### `CMOS_REG_HOURS`
 
-`macro` | [headers/arch/x86/boot/bootdefs.h:322](../../headers/arch/x86/boot/bootdefs.h#L322)
+`macro` | [headers/arch/x86/boot/bootdefs.h:344](../../headers/arch/x86/boot/bootdefs.h#L344)
 
 ```c
 #define CMOS_REG_HOURS

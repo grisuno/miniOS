@@ -61,7 +61,7 @@ Centralized tunable values for the sanitize audit.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| [`target_files`](#config-target_files) |  | `('kernel/syscalls.c', 'kernel/syscalls_proc.c')` |  |
+| [`target_files`](#config-target_files) |  | `('kernel/syscalls.c', 'kernel/syscalls_proc.c', 'kernel/syscalls_desktop.c', 'kernel/select.c')` |  |
 | [`func_pattern`](#config-func_pattern) |  | `re.compile('^(?:static\\s+)?long\\s+(sys_\\w+\|do_\\w+\|ksyscall_\\w+\|k_syscall_\\w+)\\s*\\(')` |  |
 | [`cast_pattern`](#config-cast_pattern) |  | `re.compile('\\(\\s*(?:const\\s+\|unsigned\\s+\|char\\s+\|int\\s+\|long\\s+\|void\\s+\|\\*\\s*)+\\*\\s*\\)\\s*\\(?\\s*(a[1-6])\\b')` |  |
 | [`alias_pattern`](#config-alias_pattern) |  | `re.compile('(\\w+)\\s*=\\s*\\([^)]*\\*[^)]*\\)\\s*\\(?\\s*(a[1-6])\\b')` |  |

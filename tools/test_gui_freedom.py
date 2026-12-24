@@ -34,6 +34,7 @@ clipboard does not round-trip.
 """
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -59,22 +60,29 @@ class Config:
     CLIP_EXPECTED = "xabc"
     MOUSE_UNIT_PX = 2
     MOUSE_STEPS = 8
+    TASKBAR_STRIP = 32
+    ABOVE_STRIP = 14
+    DIFF_GHOST_MAX = 0.5
     DIFF_TYPED_MIN = 0.5
     DIFF_MENU_MIN = 4.0
     # Fullscreen phase: F11 (or Alt+Enter) scales the browser over the whole
     # display; Esc hands the desktop back. The top strip carries the change.
     FS_SETTLE_S = 3.0
     DIFF_FS_MIN = 8.0
-    # Content-local geometry of FreeDom's chrome at 800x360 without CSD:
-    # the URL bar band and the menu button sit in the toolbar row below the
-    # tab strip; the menu panel opens under the button's right edge.
-    URLBAR_BOX = (150, 36, 700, 58)
-    MENU_BUTTON = (776, 47)
-    MENU_PANEL_BOX = (520, 64, 800, 300)
-    # Foreground phase, screen pixels: the pointer parks on bare wallpaper
-    # outside the centred browser window, the terminal and the dock, then
-    # returns to the screen centre, which lies on the browser's page area.
-    PARK_POINT = (60, 600)
+    # Content-local geometry of FreeDom's chrome without CSD: the URL bar
+    # band and the menu button sit in the toolbar row below the tab strip;
+    # the menu panel opens under the button's right edge. The browser sizes
+    # its surface to the display and reports it in the first-frame marker,
+    # so distances are kept from the right edge (negative x).
+    FRAME_RE = r"freedom: frame ok \((\d+)x(\d+)\)"
+    URLBAR_BOX = (150, 36, 450, 58)
+    MENU_BUTTON = (-24, 47)
+    MENU_PANEL_BOX = (-280, 64, 0, 300)
+    # Foreground phase, screen pixels: the pointer parks on the strip of
+    # wallpaper left of the browser window (which starts at x=16 on a
+    # 1024-pixel display), then returns to the screen centre, which lies on
+    # the browser's page area.
+    PARK_POINT = (2, 600)
     POINTER_BOX = 12
     POINTER_MOVED_MIN = 8
     STALE_ARROW_MAX = 0
@@ -319,9 +327,22 @@ def foreground_phase(g):
     time.sleep(Config.INPUT_SETTLE_S)
 
 
-def screen_box(origin, box):
+def surface_size(text):
+    """Size of the browser surface from its last first-frame marker."""
+    found = re.findall(Config.FRAME_RE, text)
+    return (int(found[-1][0]), int(found[-1][1])) if found else None
+
+
+def resolve(width, x, edge=False):
+    """Content x of a coordinate measured from either side of the surface."""
+    return width + x if x < 0 or (edge and x == 0) else x
+
+
+def screen_box(origin, width, box):
+    """Screen rectangle of a content-local box."""
     ox, oy = origin
-    return (ox + box[0], oy + box[1], ox + box[2], oy + box[3])
+    return (ox + resolve(width, box[0]), oy + box[1],
+            ox + resolve(width, box[2], True), oy + box[3])
 
 
 def move_to(g, frame_size, target):
@@ -350,10 +371,19 @@ def main():
         g.send("run freedom-gui &", settle=1.0)
         note(g.wait_for("freedom: frame ok", Config.FRAME_TIMEOUT_S, mark),
              "freedom-gui presented its first frame")
+        surface = surface_size(g.snapshot()[mark:])
+        note(surface is not None, "the marker reports the surface size %s" % (surface,))
+        if surface is None:
+            return 1
+        width = surface[0]
         time.sleep(Config.INPUT_SETTLE_S)
         mark = len(g.snapshot())
         g.send("wm list", settle=2.0)
         origin = content_origin(g.snapshot()[mark:])
+        deadline = time.time() + Config.FRAME_TIMEOUT_S
+        while origin is None and time.time() < deadline:
+            time.sleep(Config.INPUT_SETTLE_S)
+            origin = content_origin(g.snapshot()[mark:])
         note(origin is not None, "wm list reports the content origin %s" % (origin,))
         if origin is None:
             return 1
@@ -363,7 +393,7 @@ def main():
         g.tap(Config.TYPED_CHAR)
         time.sleep(Config.INPUT_SETTLE_S)
         typed = g.dump("typed")
-        d = region_diff(base, typed, screen_box(origin, Config.URLBAR_BOX))
+        d = region_diff(base, typed, screen_box(origin, width, Config.URLBAR_BOX))
         note(d > Config.DIFF_TYPED_MIN, "typed key reaches the URL bar (diff %.2f)" % d)
 
         g.chord("ctrl", "v")
@@ -383,6 +413,12 @@ def main():
         back = g.dump("back")
         d = region_diff(fs, back, (0, 0, frame_size[0], 64))
         note(d > Config.DIFF_FS_MIN, "Esc returns the full desktop (diff %.2f)" % d)
+        # Left of and above the window the desktop must be what it was: the
+        # program shrinks its surface, and the larger one must not stay.
+        d = region_diff(pasted, back, (0, 0, origin[0], frame_size[1] - Config.TASKBAR_STRIP))
+        note(d < Config.DIFF_GHOST_MAX, "no remains of the larger window at its side (diff %.2f)" % d)
+        d = region_diff(pasted, back, (0, 0, frame_size[0], Config.ABOVE_STRIP))
+        note(d < Config.DIFF_GHOST_MAX, "no remains of the larger window above (diff %.2f)" % d)
 
         # The restored window may land on a different origin than the
         # pre-F11 one; re-read the wm entry so pointer phases stay true.
@@ -394,13 +430,13 @@ def main():
             origin = reuse
         pointer = [frame_size[0] // 2, frame_size[1] // 2]
 
-        fb_move(g, pointer, (origin[0] + Config.MENU_BUTTON[0],
+        fb_move(g, pointer, (origin[0] + resolve(width, Config.MENU_BUTTON[0]),
                              origin[1] + Config.MENU_BUTTON[1]))
         g.button(True)
         g.button(False)
         time.sleep(Config.INPUT_SETTLE_S)
         menu = g.dump("menu")
-        d = region_diff(typed, menu, screen_box(origin, Config.MENU_PANEL_BOX))
+        d = region_diff(typed, menu, screen_box(origin, width, Config.MENU_PANEL_BOX))
         note(d > Config.DIFF_MENU_MIN, "click opens the toolbar menu (diff %.2f)" % d)
 
         # The panel compresses its rows on a short window instead of
@@ -408,7 +444,7 @@ def main():
         g.tap("esc")
         time.sleep(Config.INPUT_SETTLE_S)
         closed = g.dump("menu_closed")
-        d = region_diff(menu, closed, screen_box(origin, Config.MENU_PANEL_BOX))
+        d = region_diff(menu, closed, screen_box(origin, width, Config.MENU_PANEL_BOX))
         note(d > Config.DIFF_MENU_MIN, "Esc closes the toolbar menu (diff %.2f)" % d)
 
         g.send("kill 1", settle=1.5)

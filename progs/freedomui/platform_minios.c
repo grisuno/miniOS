@@ -1,26 +1,29 @@
 /** platform_minios.c - MiniOS implementation of FreeDom's gui/platform.h.
  *
  * Contract: FreeDom spec/platform.md plus docs/spec/network.md (freedom-gui).
- * The NK RGB back-buffer (MINIOS_NK_W x MINIOS_NK_H, 3 bytes per pixel) is
- * the only surface a process owns, so the most recently opened window is the
- * visible one and receives input; the window manager draws the chrome and the
- * pointer. FreeDom paints into a heap ARGB32 Cairo surface; present converts
- * it to RGB and hands it to GFX_PRESENT. Every MiniOS call goes through the
- * Linux syscall ABI with numbers from minios_abi.h.
+ * The caller-sized XRGB surface (MINIOS_GFX_XRGB_ADDR) is the only one a
+ * process owns, so the most recently opened window is the visible one and
+ * receives input; the window manager draws the chrome and the pointer. The
+ * floating window takes almost the whole display and the browser adopts the
+ * content area the window manager reports, so a tile or fullscreen re-flows
+ * the page at 1:1 instead of stretching it. FreeDom paints into a heap ARGB32
+ * Cairo surface; present copies it out and hands it to GFX_PRESENT. Every
+ * MiniOS call goes through the Linux syscall ABI with numbers from
+ * minios_abi.h.
  */
 #define _GNU_SOURCE
 
 #include "platform.h"
 
 #include <errno.h>
+#include <limits.h>
 #include <malloc.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/syscall.h>
 #include <unistd.h>
 
-#include "minios_abi.h"
+#include "minios_call.h"
 #include "ps2_keymap.h"
 
 /** Granularity of the input wait loop, in milliseconds. */
@@ -44,10 +47,19 @@
 #define FREEDOM_GUI_BUTTONS 3
 /** X11 keysym of F4: Alt+F4 asks the visible window to close. */
 #define FREEDOM_GUI_KEY_F4 0xffc1u
-/** RGB bytes per pixel of the NK RGB back-buffer. */
-#define FREEDOM_GUI_RGB_BPP 3
-/** SYS_FB_INFO fourth out-word value announcing the RGB back-buffer. */
-#define FREEDOM_GUI_RGB_PRESENT 1
+/** Display pixels the floating window leaves free on each axis, so the
+ * title bar, the taskbar and an edge of the desktop stay reachable. */
+#define FREEDOM_GUI_FLOAT_MARGIN_X 32
+#define FREEDOM_GUI_FLOAT_MARGIN_Y 72
+/** Smallest layout size the chrome is usable at; a tinier tile is presented
+ * at this size and scaled down by the window manager. */
+#define FREEDOM_GUI_MIN_W 480
+#define FREEDOM_GUI_MIN_H 300
+
+/** One step of shrinking a size the surface cannot hold: keep 31/32 of each
+ * axis, so the shape stays and the window manager scales it back up. */
+#define FREEDOM_GUI_FIT_NUM 31
+#define FREEDOM_GUI_FIT_DEN 32
 
 static const uint32_t freedom_gui_buttons[FREEDOM_GUI_BUTTONS] = {
     PF_BUTTON_LEFT, PF_BUTTON_RIGHT, PF_BUTTON_MIDDLE
@@ -73,6 +85,8 @@ struct pf_display {
     pf_key     down[PS2_CODE_LIMIT];       /* the press of each held key, replayed on its release */
     unsigned   mods;                       /* KE_MOD_* as of the last key event */
     int        origin[2];                  /* content origin from GFX_PRESENT */
+    int        float_w, float_h;           /* size of the floating window */
+    int        capacity;                   /* bytes behind the XRGB surface */
     int        ptr_inside;
     int        ptr_x, ptr_y;
     int        buttons;
@@ -82,19 +96,19 @@ struct pf_display {
 
 /* ---------------------------------------------------------------- syscalls */
 
-static long sys_fb_info_rgb(int *rgb) {
-    int w = 0, h = 0, pitch = 0;
-    long ret;
-    register long r10 __asm__("r10") = (long)rgb;
-    __asm__ volatile("syscall"
-                     : "=a"(ret)
-                     : "a"((long)MINIOS_SYS_FB_INFO), "D"(&w), "S"(&h), "d"(&pitch), "r"(r10)
-                     : "rcx", "r11", "memory");
-    return ret;
+/* Presents a w x h frame of the XRGB surface, or only queries the view when
+ * both are 0. view receives the content origin and the area the window
+ * manager dictates (0 x 0 while floating). Returns the kernel's answer. */
+static long gfx_view(int w, int h, int view[MINIOS_GFX_VIEW_WORDS], int *capacity) {
+    return minios_call5(MINIOS_SYS_GFX_PRESENT, (long)MINIOS_GFX_BUF_XRGB, (long)(view), (long)w, (long)h, (long)(capacity));
+}
+
+static int clamp_int(int v, int lo, int hi) {
+    return v < lo ? lo : v > hi ? hi : v;
 }
 
 static long now_ms(void) {
-    return syscall(MINIOS_SYS_TIME, 0L);
+    return minios_call1(MINIOS_SYS_TIME, 0L);
 }
 
 static void set_title(const char *title) {
@@ -106,7 +120,7 @@ static void set_title(const char *title) {
     }
     memcpy(buf, title, n);
     buf[n] = '\0';
-    (void)syscall(MINIOS_SYS_GFX_SET_TITLE, buf);
+    (void)minios_call1(MINIOS_SYS_GFX_SET_TITLE, buf);
 }
 
 /* ---------------------------------------------------------------- display */
@@ -136,18 +150,36 @@ static const struct minios_process_note freedom_gui_process_note = {
     sizeof MINIOS_NOTE_NAME, sizeof(uint32_t), MINIOS_NOTE_PROCESS, MINIOS_NOTE_NAME, 1u
 };
 
+/* Largest size of the same shape as w x h that the surface can hold. */
+static void fit_surface(int *w, int *h, long capacity) {
+    while ((long)*w * *h * (long)MINIOS_GFX_XRGB_BPP > capacity) {
+        *w = (int)((long)*w * FREEDOM_GUI_FIT_NUM / FREEDOM_GUI_FIT_DEN);
+        *h = (int)((long)*h * FREEDOM_GUI_FIT_NUM / FREEDOM_GUI_FIT_DEN);
+    }
+}
+
 pf_status pf_display_open(pf_display **out) {
     if (out == NULL) return PF_ERR_NULL_ARG;
     *out = NULL;
-    int rgb = 0;
-    if (sys_fb_info_rgb(&rgb) != 0 || rgb != FREEDOM_GUI_RGB_PRESENT) return PF_ERR_UNSUPPORTED;
+    int view[MINIOS_GFX_VIEW_WORDS] = { 0, 0, 0, 0 };
+    int fb_w = 0, fb_h = 0, pitch = 0, capacity = 0;
+    if (minios_call4(MINIOS_SYS_FB_INFO, &fb_w, &fb_h, &pitch, 0L) != 0) return PF_ERR_UNSUPPORTED;
+    if (gfx_view(0, 0, view, &capacity) != 0 || capacity <= 0) return PF_ERR_UNSUPPORTED;
+    int fw = clamp_int(fb_w - FREEDOM_GUI_FLOAT_MARGIN_X, FREEDOM_GUI_MIN_W, INT_MAX);
+    int fh = clamp_int(fb_h - FREEDOM_GUI_FLOAT_MARGIN_Y, FREEDOM_GUI_MIN_H, INT_MAX);
+    if ((long)FREEDOM_GUI_MIN_W * FREEDOM_GUI_MIN_H * (long)MINIOS_GFX_XRGB_BPP > (long)capacity)
+        return PF_ERR_UNSUPPORTED;
+    fit_surface(&fw, &fh, capacity);
     pf_display *d = (pf_display *)calloc(1, sizeof *d);
     if (d == NULL) return PF_ERR_OOM;
+    d->float_w = fw;
+    d->float_h = fh;
+    d->capacity = capacity;
     ps2_init(&d->kbd);
     d->ptr_x = -1;
     d->ptr_y = -1;
-    (void)syscall(MINIOS_SYS_VGA_MODE, 1L);
-    (void)syscall(MINIOS_SYS_KBD_RAW, 1L);
+    (void)minios_call1(MINIOS_SYS_VGA_MODE, 1L);
+    (void)minios_call1(MINIOS_SYS_KBD_RAW, 1L);
     *out = d;
     return PF_OK;
 }
@@ -155,9 +187,9 @@ pf_status pf_display_open(pf_display **out) {
 void pf_display_close(pf_display *d) {
     if (d == NULL) return;
     while (d->top != NULL) pf_window_close(d->top);
-    if (d->zoomed) (void)syscall(MINIOS_SYS_GFX_ZOOM, (long)MINIOS_GFX_ZOOM_WINDOWED);
-    (void)syscall(MINIOS_SYS_KBD_RAW, 0L);
-    (void)syscall(MINIOS_SYS_VGA_MODE, 0L);
+    if (d->zoomed) (void)minios_call1(MINIOS_SYS_GFX_ZOOM, (long)MINIOS_GFX_ZOOM_WINDOWED);
+    (void)minios_call1(MINIOS_SYS_KBD_RAW, 0L);
+    (void)minios_call1(MINIOS_SYS_VGA_MODE, 0L);
     free(d);
 }
 
@@ -220,10 +252,40 @@ static void key_event(pf_display *d, const ps2_key *k, int kind) {
     d->repeat_ok[k->code] = (uint8_t)(w->h.key(w->ud, &pk) != 0);
 }
 
+/* Adopts the window manager's view: the origin follows a window dragged while
+ * the page is idle, and a new content area (tile, fullscreen, back to
+ * floating) reconfigures the visible window so the page re-flows. */
+static void adopt_view(pf_display *d, const int view[MINIOS_GFX_VIEW_WORDS]) {
+    pf_window *w = d->top;
+    d->origin[0] = view[MINIOS_GFX_VIEW_X];
+    d->origin[1] = view[MINIOS_GFX_VIEW_Y];
+    if (w == NULL) return;
+    int width = d->float_w, height = d->float_h;
+    int managed = view[MINIOS_GFX_VIEW_W] > 0 && view[MINIOS_GFX_VIEW_H] > 0;
+    if (managed) {
+        width = clamp_int(view[MINIOS_GFX_VIEW_W], FREEDOM_GUI_MIN_W, INT_MAX);
+        height = clamp_int(view[MINIOS_GFX_VIEW_H], FREEDOM_GUI_MIN_H, INT_MAX);
+        fit_surface(&width, &height, d->capacity);
+    } else if (d->zoomed) {
+        d->zoomed = 0;
+        w->states &= ~(PF_STATE_MAXIMIZED | PF_STATE_FULLSCREEN);
+        w->pending = 1;
+    }
+    if (width == w->width && height == w->height) return;
+    w->width = width;
+    w->height = height;
+    w->pending = 1;
+}
+
+static void poll_view(pf_display *d) {
+    int view[MINIOS_GFX_VIEW_WORDS] = { 0, 0, 0, 0 };
+    if (d->frame_reported && gfx_view(0, 0, view, NULL) == 0) adopt_view(d, view);
+}
+
 static int pump_keyboard(pf_display *d) {
     int handled = 0;
     for (int i = 0; i < FREEDOM_GUI_KBD_DRAIN_MAX; ++i) {
-        long sc = syscall(MINIOS_SYS_KBD, 0L);
+        long sc = minios_call1(MINIOS_SYS_KBD, 0L);
         if (sc < 0) break;
         ps2_key k;
         int kind = ps2_feed(&d->kbd, (uint8_t)sc, &k);
@@ -237,7 +299,7 @@ static int pump_keyboard(pf_display *d) {
 static int pump_mouse(pf_display *d) {
     int m[FREEDOM_GUI_MOUSE_WORDS] = { 0, 0, 0, 0 };
     pf_window *w = d->top;
-    if (w == NULL || syscall(MINIOS_SYS_MOUSE, m) != 0) return 0;
+    if (w == NULL || minios_call1(MINIOS_SYS_MOUSE, m) != 0) return 0;
     int handled = 0;
     int x = m[FREEDOM_GUI_MOUSE_X] - d->origin[0];
     int y = m[FREEDOM_GUI_MOUSE_Y] - d->origin[1];
@@ -285,6 +347,7 @@ int pf_display_wait(pf_display *d, struct pollfd *extra, int n, int timeout_ms) 
     if (deliver_pending(d)) return PF_WAIT_EVENTS;
     long start = now_ms();
     for (;;) {
+        poll_view(d);
         int handled = pump_keyboard(d);
         handled |= pump_mouse(d);
         handled |= deliver_pending(d);
@@ -297,7 +360,7 @@ int pf_display_wait(pf_display *d, struct pollfd *extra, int n, int timeout_ms) 
         long elapsed = now_ms() - start;
         if (timeout_ms >= 0 && elapsed >= (long)timeout_ms) return PF_WAIT_TIMEOUT;
         long slice_end = now_ms() + FREEDOM_GUI_TICK_MS;
-        while (now_ms() < slice_end) (void)syscall(MINIOS_SYS_SCHED_YIELD, 0L);
+        while (now_ms() < slice_end) (void)minios_call1(MINIOS_SYS_SCHED_YIELD, 0L);
     }
 }
 
@@ -311,7 +374,7 @@ pf_status pf_clipboard_set_text(pf_display *d, const char *text) {
     if (d == NULL || text == NULL) return PF_ERR_NULL_ARG;
     size_t len = strlen(text);
     if (len > (size_t)FREEDOM_GUI_CLIP_MAX) return PF_ERR_IO;
-    return syscall(MINIOS_SYS_CLIP_SET, text, (long)len) == 0 ? PF_OK : PF_ERR_IO;
+    return minios_call2(MINIOS_SYS_CLIP_SET, text, (long)len) == 0 ? PF_OK : PF_ERR_IO;
 }
 
 pf_status pf_clipboard_get_text(pf_display *d, char **out, size_t *out_len) {
@@ -320,7 +383,7 @@ pf_status pf_clipboard_get_text(pf_display *d, char **out, size_t *out_len) {
     if (d == NULL || out == NULL) return PF_ERR_NULL_ARG;
     char *buf = (char *)malloc((size_t)FREEDOM_GUI_CLIP_MAX + 1);
     if (buf == NULL) return PF_ERR_OOM;
-    long got = syscall(MINIOS_SYS_CLIP_GET, buf, FREEDOM_GUI_CLIP_MAX);
+    long got = minios_call2(MINIOS_SYS_CLIP_GET, buf, FREEDOM_GUI_CLIP_MAX);
     if (got <= 0) { free(buf); return PF_ERR_UNSUPPORTED; }
     buf[got] = '\0';
     *out = buf;
@@ -339,8 +402,8 @@ pf_status pf_window_open(pf_display *d, const pf_window_opts *o,
     w->d = d;
     w->h = *h;
     w->ud = ud;
-    w->width = MINIOS_NK_W;
-    w->height = MINIOS_NK_H;
+    w->width = (d->top != NULL) ? d->top->width : d->float_w;
+    w->height = (d->top != NULL) ? d->top->height : d->float_h;
     w->states = (d->top != NULL) ? d->top->states : 0u;
     w->pending = 1;
     snprintf(w->title, sizeof w->title, "%s", o->title != NULL ? o->title : "");
@@ -397,28 +460,21 @@ void pf_window_present(pf_window *w) {
     int stride = cairo_image_surface_get_stride(w->cairo);
     int sw = cairo_image_surface_get_width(w->cairo);
     int sh = cairo_image_surface_get_height(w->cairo);
-    unsigned char *dst = (unsigned char *)MINIOS_NK_RGB_ADDR;
-    for (int y = 0; y < MINIOS_NK_H; ++y) {
-        unsigned char *row = dst + (size_t)y * MINIOS_NK_W * FREEDOM_GUI_RGB_BPP;
-        if (y >= sh) {
-            memset(row, 0, (size_t)MINIOS_NK_W * FREEDOM_GUI_RGB_BPP);
-            continue;
-        }
-        const uint32_t *px = (const uint32_t *)(src + (size_t)y * (size_t)stride);
-        for (int x = 0; x < MINIOS_NK_W; ++x) {
-            uint32_t p = (x < sw) ? px[x] : 0u;
-            row[x * FREEDOM_GUI_RGB_BPP + 0] = (unsigned char)((p >> 16) & 0xFFu);
-            row[x * FREEDOM_GUI_RGB_BPP + 1] = (unsigned char)((p >> 8) & 0xFFu);
-            row[x * FREEDOM_GUI_RGB_BPP + 2] = (unsigned char)(p & 0xFFu);
-        }
+    size_t row = (size_t)sw * MINIOS_GFX_XRGB_BPP;
+    if (row * (size_t)sh > (size_t)d->capacity) return;
+    unsigned char *dst = (unsigned char *)MINIOS_GFX_XRGB_ADDR;
+    if ((size_t)stride == row) {
+        memcpy(dst, src, row * (size_t)sh);
+    } else {
+        for (int y = 0; y < sh; ++y)
+            memcpy(dst + (size_t)y * row, src + (size_t)y * (size_t)stride, row);
     }
-    int origin[2] = { 0, 0 };
-    if (syscall(MINIOS_SYS_GFX_PRESENT, (long)MINIOS_GFX_BUF_NK_RGB, origin) != 0) return;
-    d->origin[0] = origin[0];
-    d->origin[1] = origin[1];
+    int view[MINIOS_GFX_VIEW_WORDS] = { 0, 0, 0, 0 };
+    if (gfx_view(sw, sh, view, NULL) != 0) return;
+    adopt_view(d, view);
     if (!d->frame_reported) {
         d->frame_reported = 1;
-        printf("freedom: frame ok (%dx%d)\n", MINIOS_NK_W, MINIOS_NK_H);
+        printf("freedom: frame ok (%dx%d)\n", sw, sh);
         fflush(stdout);
     }
 }
@@ -431,7 +487,7 @@ void pf_window_set_title(pf_window *w, const char *title) {
 
 static void set_zoom_state(pf_window *w, unsigned bit, int on) {
     long arg = on ? (long)MINIOS_GFX_ZOOM_FULLSCREEN : (long)MINIOS_GFX_ZOOM_WINDOWED;
-    long r = syscall(MINIOS_SYS_GFX_ZOOM, arg);
+    long r = minios_call1(MINIOS_SYS_GFX_ZOOM, arg);
     if (r != 0) return;
     w->d->zoomed = on;
     w->states &= ~(PF_STATE_MAXIMIZED | PF_STATE_FULLSCREEN);

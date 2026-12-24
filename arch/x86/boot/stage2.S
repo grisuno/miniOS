@@ -53,6 +53,27 @@ stage2_main:
     outb %al, $A20_CONTROL_PORT
 a20_ready:
 
+    pushfl
+    popl %eax
+    movl %eax, %ecx
+    xorl $EFLAGS_ID, %eax
+    pushl %eax
+    popfl
+    pushfl
+    popl %eax
+    xorl %ecx, %eax
+    testl $EFLAGS_ID, %eax
+    jz cpu_too_old
+    movl $CPUID_EXT_MAX, %eax
+    cpuid
+    cmpl $CPUID_EXT_FEATURES, %eax
+    jb cpu_too_old
+    movl $CPUID_EXT_FEATURES, %eax
+    cpuid
+    andl $CPUID_NEEDED_EDX, %edx
+    cmpl $CPUID_NEEDED_EDX, %edx
+    jne cpu_too_old
+
     sgdtl saved_gdtr
     movw $KERNEL_SECTORS, sectors_left
     movl $BOOT_KERNEL_LBA, next_lba
@@ -286,6 +307,11 @@ fill_page_directory:
     ljmpl $GDT64_CODE_SEL, $BOOT_KERNEL_PHYS_ADDR
 
     .code16
+cpu_too_old:
+    movw $msg_cpu, %si
+    call puts
+    jmp halt
+
 read_failed:
     movw $msg_read, %si
     call puts
@@ -311,6 +337,8 @@ puts_done:
 
 msg_read:
     .asciz "stage2: read error"
+msg_cpu:
+    .asciz "MiniOS needs a 64-bit processor (long mode and NX)"
 
 /* Probe VESA BIOS Extensions for a high-resolution linear framebuffer and
  * record it for the kernel in the fixed VBE_INFO_ADDR struct. Tries

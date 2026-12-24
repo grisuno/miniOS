@@ -25,7 +25,7 @@ Docstring: Allocate the page pool; disabled (all calls fail closed) when the hea
 
 Prints one boot marker either way.
 
-*Called by:* [`__attribute__`](kernel.c.md#__attribute__)
+*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`__attribute__`](kernel.c.md#__attribute__)
 
 ---
 

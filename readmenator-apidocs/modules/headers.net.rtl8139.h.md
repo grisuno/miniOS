@@ -36,8 +36,6 @@ void rtl_init(void);
 
 Calibrate the clock, probe the NIC and set up the TX/RX rings.
 
-*Called by:* [`net_init`](net.net.c.md#net_init)
-
 ---
 
 <a id="rtl_send"></a>
@@ -85,7 +83,7 @@ Demux entry point the rtl8139 driver (rtl8139.c) calls for every frame drained f
 
 **Returns:** `*`
 
-> **Inherited:** Documentation from [`net_rx_handle_frame`](#net_rx_handle_frame) (headers/net.h:159).
+> **Inherited:** Documentation from [`net_rx_handle_frame`](#net_rx_handle_frame) (headers/net.h:180).
 
 ---
 
@@ -107,8 +105,6 @@ Copy the NIC MAC into out (NET_ETH_ALEN bytes).
 |---|---|---|---|
 | `NET_ETH_ALEN` | `unsigned char out[ ]` |  |  |
 
-*Called by:* [`net_init`](net.net.c.md#net_init)
-
 ---
 
 <a id="rtl_iobase"></a>
@@ -124,8 +120,6 @@ unsigned short rtl_iobase(void);
 The NIC I/O base, or 0 when the device is absent.
 
 **Returns:** `unsigned short`
-
-*Called by:* [`net_cmd_status`](net.net.c.md#net_cmd_status)
 
 ---
 
@@ -147,7 +141,5 @@ Frame-level TX/RX counters (bytes are protocol counters in net.c).
 |---|---|---|---|
 | `tx_frames` | `unsigned int *` |  |  |
 | `rx_frames` | `unsigned int *` |  |  |
-
-*Called by:* [`net_cmd_status`](net.net.c.md#net_cmd_status)
 
 ---

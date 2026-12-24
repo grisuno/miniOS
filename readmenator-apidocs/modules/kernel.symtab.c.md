@@ -17,11 +17,8 @@ flowchart LR
     n_kernel_symtab_c__k_register_program(["k_register_program"])
     n_kernel_symtab_c__kprog_slot(["kprog_slot"])
     n_kernel_symtab_c__k_register_process(["k_register_process"])
-    n_kernel_symtab_c__k_spawn(["k_spawn"])
-    n_headers_kernel_h__k_exec_user["kernel.k_exec_user"]
     n_kernel_symtab_c__k_register_program --> n_kernel_symtab_c__kprog_slot
     n_kernel_symtab_c__k_register_process --> n_kernel_symtab_c__kprog_slot
-    n_kernel_symtab_c__k_spawn -.-> n_headers_kernel_h__k_exec_user
 ```
 
 ## Functions
@@ -168,7 +165,5 @@ int k_spawn(const char *name, int argc, char **argv)
 | `argv` | `char **` |  |  |
 
 **Returns:** `int`
-
-*Calls:* [`k_exec_user`](headers.kernel.h.md#k_exec_user)
 
 ---

@@ -1,500 +1,500 @@
-# Symbols (page 15 of 29)
+# Symbols (page 15 of 33)
 Previous: [SYMBOLS_p14.md](SYMBOLS_p14.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `MAXEVENTS` | macro | `progs/doomgeneric/d_event.c:25` | `#define MAXEVENTS` |
-| `D_PopEvent` | function | `progs/doomgeneric/d_event.h:133` | `event_t *D_PopEvent(void);` |
-| `D_PostEvent` | function | `progs/doomgeneric/d_event.h:129` | `void D_PostEvent (event_t *ev);` |
-| `__D_EVENT__` | macro | `progs/doomgeneric/d_event.h:21` | `#define __D_EVENT__` |
-| `event_t` | struct | `progs/doomgeneric/d_event.h:42` | `` |
-| `__D_ITEMS__` | macro | `progs/doomgeneric/d_items.h:21` | `#define __D_ITEMS__` |
-| `weaponinfo` | variable | `progs/doomgeneric/d_items.h:39` | `extern weaponinfo_t weaponinfo[NUMWEAPONS];` |
-| `weaponinfo_t` | struct | `progs/doomgeneric/d_items.h:28` | `` |
-| `AddDoomWadPath` | function | `progs/doomgeneric/d_iwad.c:518` | `static void AddDoomWadPath(void)` |
-| `AddIWADDir` | function | `progs/doomgeneric/d_iwad.c:64` | `static void AddIWADDir(char *dir)` |
-| `BuildIWADDirList` | function | `progs/doomgeneric/d_iwad.c:569` | `static void BuildIWADDirList(void)` |
-| `CheckCollectorsEdition` | function | `progs/doomgeneric/d_iwad.c:270` | `static void CheckCollectorsEdition(void)` |
-| `CheckDOSDefaults` | function | `progs/doomgeneric/d_iwad.c:364` | `static void CheckDOSDefaults(void)` |
-| `CheckDirectoryHasIWAD` | function | `progs/doomgeneric/d_iwad.c:408` | `static char *CheckDirectoryHasIWAD(char *dir, char *iwadname)` |
-| `CheckSteamEdition` | function | `progs/doomgeneric/d_iwad.c:297` | `static void CheckSteamEdition(void)` |
-| `CheckSteamGUSPatches` | function | `progs/doomgeneric/d_iwad.c:324` | `static void CheckSteamGUSPatches(void)` |
-| `CheckUninstallStrings` | function | `progs/doomgeneric/d_iwad.c:236` | `static void CheckUninstallStrings(void)` |
-| `D_FindAllIWADs` | function | `progs/doomgeneric/d_iwad.c:757` | `const iwad_t **D_FindAllIWADs(int mask)` |
-| `D_FindIWAD` | function | `progs/doomgeneric/d_iwad.c:704` | `char *D_FindIWAD(int mask, GameMission_t *mission)` |
-| `D_FindWADByName` | function | `progs/doomgeneric/d_iwad.c:630` | `char *D_FindWADByName(char *name)` |
-| `D_SaveGameIWADName` | function | `progs/doomgeneric/d_iwad.c:796` | `char *D_SaveGameIWADName(GameMission_t gamemission)` |
-| `D_SuggestGameName` | function | `progs/doomgeneric/d_iwad.c:835` | `char *D_SuggestGameName(GameMission_t mission, GameMode_t mode)` |
-| `D_SuggestIWADName` | function | `progs/doomgeneric/d_iwad.c:820` | `char *D_SuggestIWADName(GameMission_t mission, GameMode_t mode)` |
-| `D_TryFindWADByName` | function | `progs/doomgeneric/d_iwad.c:681` | `char *D_TryFindWADByName(char *filename)` |
-| `DirIsFile` | function | `progs/doomgeneric/d_iwad.c:391` | `static boolean DirIsFile(char *path, char *filename)` |
-| `GetRegistryString` | function | `progs/doomgeneric/d_iwad.c:192` | `static char *GetRegistryString(registry_value_t *reg_val)` |
-| `IdentifyIWADByName` | function | `progs/doomgeneric/d_iwad.c:477` | `static GameMission_t IdentifyIWADByName(char *name, int mask)` |
-| `MAX_IWAD_DIRS` | macro | `progs/doomgeneric/d_iwad.c:58` | `#define MAX_IWAD_DIRS` |
-| `SOFTWARE_KEY` | macro | `progs/doomgeneric/d_iwad.c:102` | `#define SOFTWARE_KEY` |
-| `SOFTWARE_KEY` | macro | `progs/doomgeneric/d_iwad.c:104` | `#define SOFTWARE_KEY` |
-| `STEAM_BFG_GUS_PATCHES` | macro | `progs/doomgeneric/d_iwad.c:189` | `#define STEAM_BFG_GUS_PATCHES` |
-| `SearchDirectoryForIWAD` | function | `progs/doomgeneric/d_iwad.c:449` | `static char *SearchDirectoryForIWAD(char *dir, int mask, GameMission_t *mission)` |
-| `UNINSTALLER_STRING` | macro | `progs/doomgeneric/d_iwad.c:90` | `#define UNINSTALLER_STRING` |
-| `WIN32_LEAN_AND_MEAN` | macro | `progs/doomgeneric/d_iwad.c:80` | `#define WIN32_LEAN_AND_MEAN` |
-| `registry_value_t` | struct | `progs/doomgeneric/d_iwad.c:83` | `` |
-| `D_CheckCorrectIWAD` | function | `progs/doomgeneric/d_iwad.h:49` | `void D_CheckCorrectIWAD(GameMission_t mission);` |
-| `D_FindAllIWADs` | function | `progs/doomgeneric/d_iwad.h:45` | `const iwad_t **D_FindAllIWADs(int mask);` |
-| `D_FindIWAD` | function | `progs/doomgeneric/d_iwad.h:44` | `char *D_FindIWAD(int mask, GameMission_t *mission);` |
-| `D_FindWADByName` | function | `progs/doomgeneric/d_iwad.h:42` | `char *D_FindWADByName(char *filename);` |
-| `D_SaveGameIWADName` | function | `progs/doomgeneric/d_iwad.h:46` | `char *D_SaveGameIWADName(GameMission_t gamemission);` |
-| `D_SuggestGameName` | function | `progs/doomgeneric/d_iwad.h:48` | `char *D_SuggestGameName(GameMission_t mission, GameMode_t mode);` |
-| `D_SuggestIWADName` | function | `progs/doomgeneric/d_iwad.h:47` | `char *D_SuggestIWADName(GameMission_t mission, GameMode_t mode);` |
-| `D_TryFindWADByName` | function | `progs/doomgeneric/d_iwad.h:43` | `char *D_TryFindWADByName(char *filename);` |
-| `IWAD_MASK_DOOM` | macro | `progs/doomgeneric/d_iwad.h:24` | `#define IWAD_MASK_DOOM` |
-| `IWAD_MASK_HERETIC` | macro | `progs/doomgeneric/d_iwad.h:30` | `#define IWAD_MASK_HERETIC` |
-| `IWAD_MASK_HEXEN` | macro | `progs/doomgeneric/d_iwad.h:31` | `#define IWAD_MASK_HEXEN` |
-| `IWAD_MASK_STRIFE` | macro | `progs/doomgeneric/d_iwad.h:32` | `#define IWAD_MASK_STRIFE` |
-| `__D_IWAD__` | macro | `progs/doomgeneric/d_iwad.h:20` | `#define __D_IWAD__` |
-| `iwad_t` | struct | `progs/doomgeneric/d_iwad.h:34` | `` |
-| `BlockUntilStart` | function | `progs/doomgeneric/d_loop.c:315` | `static void BlockUntilStart(net_gamesettings_t *settings,                             netgame_sta...` |
-| `BuildNewTic` | function | `progs/doomgeneric/d_loop.c:136` | `static boolean BuildNewTic(void)` |
-| `D_Disconnected` | function | `progs/doomgeneric/d_loop.c:252` | `static void D_Disconnected(void)` |
-| `D_InitNetGame` | function | `progs/doomgeneric/d_loop.c:452` | `boolean D_InitNetGame(net_connect_data_t *connect_data)` |
-| `D_QuitNetGame` | function | `progs/doomgeneric/d_loop.c:560` | `void D_QuitNetGame (void)` |
-| `D_ReceiveTic` | function | `progs/doomgeneric/d_loop.c:271` | `void D_ReceiveTic(ticcmd_t *ticcmds, boolean *players_mask)` |
-| `D_RegisterLoopCallbacks` | function | `progs/doomgeneric/d_loop.c:822` | `void D_RegisterLoopCallbacks(loop_interface_t *i)` |
-| `D_StartGameLoop` | function | `progs/doomgeneric/d_loop.c:305` | `void D_StartGameLoop(void)` |
-| `D_StartNetGame` | function | `progs/doomgeneric/d_loop.c:340` | `void D_StartNetGame(net_gamesettings_t *settings,                     netgame_startup_callback_t ...` |
-| `GetAdjustedTime` | function | `progs/doomgeneric/d_loop.c:119` | `static int GetAdjustedTime(void)` |
-| `GetLowTic` | function | `progs/doomgeneric/d_loop.c:568` | `static int GetLowTic(void)` |
-| `NetUpdate` | function | `progs/doomgeneric/d_loop.c:203` | `void NetUpdate (void)` |
-| `OldNetSync` | function | `progs/doomgeneric/d_loop.c:591` | `static void OldNetSync(void)` |
-| `PlayersInGame` | function | `progs/doomgeneric/d_loop.c:642` | `static boolean PlayersInGame(void)` |
-| `SinglePlayerClear` | function | `progs/doomgeneric/d_loop.c:689` | `static void SinglePlayerClear(ticcmd_set_t *set)` |
-| `TicdupSquash` | function | `progs/doomgeneric/d_loop.c:672` | `static void TicdupSquash(ticcmd_set_t *set)` |
-| `TryRunTics` | function | `progs/doomgeneric/d_loop.c:706` | `void TryRunTics (void)` |
-| `ticcmd_set_t` | struct | `progs/doomgeneric/d_loop.c:45` | `` |
-| `D_QuitNetGame` | function | `progs/doomgeneric/d_loop.h:59` | `void D_QuitNetGame (void);` |
-| `D_RegisterLoopCallbacks` | function | `progs/doomgeneric/d_loop.h:52` | `void D_RegisterLoopCallbacks(loop_interface_t *i);` |
-| `D_StartGameLoop` | function | `progs/doomgeneric/d_loop.h:65` | `void D_StartGameLoop(void);` |
-| `D_StartNetGame` | function | `progs/doomgeneric/d_loop.h:74` | `void D_StartNetGame(net_gamesettings_t *settings, netgame_startup_callback_t callback);` |
-| `NetUpdate` | function | `progs/doomgeneric/d_loop.h:55` | `void NetUpdate (void);` |
-| `TryRunTics` | function | `progs/doomgeneric/d_loop.h:62` | `void TryRunTics (void);` |
-| `__D_LOOP__` | macro | `progs/doomgeneric/d_loop.h:20` | `#define __D_LOOP__` |
-| `loop_interface_t` | struct | `progs/doomgeneric/d_loop.h:31` | `` |
-| `singletics` | variable | `progs/doomgeneric/d_loop.h:77` | `extern boolean singletics;` |
-| `ticdup` | variable | `progs/doomgeneric/d_loop.h:78` | `extern int gametic, ticdup;` |
-| `D_AddFile` | function | `progs/doomgeneric/d_main.c:883` | `static boolean D_AddFile(char *filename)` |
-| `D_AdvanceDemo` | function | `progs/doomgeneric/d_main.c:511` | `void D_AdvanceDemo (void)` |
-| `D_BindVariables` | function | `progs/doomgeneric/d_main.c:335` | `void D_BindVariables(void)` |
-| `D_CheckNetGame` | function | `progs/doomgeneric/d_main.c:132` | `void D_CheckNetGame(void);` |
-| `D_ConnectNetGame` | function | `progs/doomgeneric/d_main.c:131` | `void D_ConnectNetGame(void);` |
-| `D_Display` | function | `progs/doomgeneric/d_main.c:169` | `void D_Display (void)` |
-| `D_DoAdvanceDemo` | function | `progs/doomgeneric/d_main.c:521` | `void D_DoAdvanceDemo (void)` |
-| `D_DoomLoop` | function | `progs/doomgeneric/d_main.c:408` | `void D_DoomLoop (void)` |
-| `D_DoomMain` | function | `progs/doomgeneric/d_main.c:1178` | `void D_DoomMain (void)` |
-| `D_Endoom` | function | `progs/doomgeneric/d_main.c:1082` | `static void D_Endoom(void)` |
-| `D_GrabMouseCallback` | function | `progs/doomgeneric/d_main.c:388` | `boolean D_GrabMouseCallback(void)` |
-| `D_IdentifyVersion` | function | `progs/doomgeneric/d_main.c:737` | `void D_IdentifyVersion(void)` |
-| `D_PageDrawer` | function | `progs/doomgeneric/d_main.c:501` | `void D_PageDrawer (void)` |
-| `D_PageTicker` | function | `progs/doomgeneric/d_main.c:490` | `void D_PageTicker (void)` |
-| `D_ProcessEvents` | function | `progs/doomgeneric/d_main.c:139` | `void D_ProcessEvents (void)` |
-| `D_SetGameDescription` | function | `progs/doomgeneric/d_main.c:820` | `void D_SetGameDescription(void)` |
-| `D_StartTitle` | function | `progs/doomgeneric/d_main.c:609` | `void D_StartTitle (void)` |
-| `GetGameName` | function | `progs/doomgeneric/d_main.c:658` | `static char *GetGameName(char *gamename)` |
-| `InitGameVersion` | function | `progs/doomgeneric/d_main.c:963` | `static void InitGameVersion(void)` |
-| `LoadIwadDeh` | function | `progs/doomgeneric/d_main.c:1105` | `static void LoadIwadDeh(void)` |
-| `PrintDehackedBanners` | function | `progs/doomgeneric/d_main.c:918` | `void PrintDehackedBanners(void)` |
-| `PrintGameVersion` | function | `progs/doomgeneric/d_main.c:1065` | `void PrintGameVersion(void)` |
-| `R_ExecuteSetViewSize` | function | `progs/doomgeneric/d_main.c:167` | `void R_ExecuteSetViewSize (void);` |
-| `SetMissionForPackName` | function | `progs/doomgeneric/d_main.c:701` | `static void SetMissionForPackName(char *pack_name)` |
-| `forwardmove` | variable | `progs/doomgeneric/d_main.c:1351` | `extern int forwardmove[2];` |
-| `inhelpscreens` | variable | `progs/doomgeneric/d_main.c:106` | `extern boolean inhelpscreens;` |
-| `setsizeneeded` | variable | `progs/doomgeneric/d_main.c:165` | `extern boolean setsizeneeded;` |
-| `showMessages` | variable | `progs/doomgeneric/d_main.c:166` | `extern int showMessages;` |
-| `sidemove` | variable | `progs/doomgeneric/d_main.c:1352` | `extern int sidemove[2];` |
-| `D_AdvanceDemo` | function | `progs/doomgeneric/d_main.h:38` | `void D_AdvanceDemo (void);` |
-| `D_DoAdvanceDemo` | function | `progs/doomgeneric/d_main.h:39` | `void D_DoAdvanceDemo (void);` |
-| `D_PageDrawer` | function | `progs/doomgeneric/d_main.h:37` | `void D_PageDrawer (void);` |
-| `D_PageTicker` | function | `progs/doomgeneric/d_main.h:36` | `void D_PageTicker (void);` |
-| `D_ProcessEvents` | function | `progs/doomgeneric/d_main.h:30` | `void D_ProcessEvents (void);` |
-| `D_StartTitle` | function | `progs/doomgeneric/d_main.h:40` | `void D_StartTitle (void);` |
-| `__D_MAIN__` | macro | `progs/doomgeneric/d_main.h:21` | `#define __D_MAIN__` |
-| `gameaction` | variable | `progs/doomgeneric/d_main.h:46` | `extern gameaction_t gameaction;` |
-| `D_GameMissionString` | function | `progs/doomgeneric/d_mode.c:182` | `char *D_GameMissionString(GameMission_t mission)` |
-| `D_GetNumEpisodes` | function | `progs/doomgeneric/d_mode.c:103` | `int D_GetNumEpisodes(GameMission_t mission, GameMode_t mode)` |
-| `D_IsEpisodeMap` | function | `progs/doomgeneric/d_mode.c:161` | `boolean D_IsEpisodeMap(GameMission_t mission)` |
-| `D_ValidEpisodeMap` | function | `progs/doomgeneric/d_mode.c:65` | `boolean D_ValidEpisodeMap(GameMission_t mission, GameMode_t mode,                           int e...` |
-| `D_ValidGameMode` | function | `progs/doomgeneric/d_mode.c:50` | `boolean D_ValidGameMode(GameMission_t mission, GameMode_t mode)` |
-| `D_ValidGameVersion` | function | `progs/doomgeneric/d_mode.c:135` | `boolean D_ValidGameVersion(GameMission_t mission, GameVersion_t version)` |
-| `D_GameMissionString` | function | `progs/doomgeneric/d_mode.h:95` | `char *D_GameMissionString(GameMission_t mission);` |
-| `D_GetNumEpisodes` | function | `progs/doomgeneric/d_mode.h:93` | `int D_GetNumEpisodes(GameMission_t mission, GameMode_t mode);` |
-| `__D_MODE__` | macro | `progs/doomgeneric/d_mode.h:21` | `#define __D_MODE__` |
-| `D_CheckNetGame` | function | `progs/doomgeneric/d_net.c:240` | `void D_CheckNetGame (void)` |
-| `D_ConnectNetGame` | function | `progs/doomgeneric/d_net.c:215` | `void D_ConnectNetGame(void)` |
-| `InitConnectData` | function | `progs/doomgeneric/d_net.c:159` | `static void InitConnectData(net_connect_data_t *connect_data)` |
-| `LoadGameSettings` | function | `progs/doomgeneric/d_net.c:108` | `static void LoadGameSettings(net_gamesettings_t *settings)` |
-| `PlayerQuitGame` | function | `progs/doomgeneric/d_net.c:45` | `static void PlayerQuitGame(player_t *player)` |
-| `RunTic` | function | `progs/doomgeneric/d_net.c:71` | `static void RunTic(ticcmd_t *cmds, boolean *ingame)` |
-| `SaveGameSettings` | function | `progs/doomgeneric/d_net.c:139` | `static void SaveGameSettings(net_gamesettings_t *settings)` |
-| `advancedemo` | variable | `progs/doomgeneric/d_net.c:73` | `extern boolean advancedemo;` |
-| `__D_PLAYER__` | macro | `progs/doomgeneric/d_player.h:21` | `#define __D_PLAYER__` |
-| `mo` | type_alias | `progs/doomgeneric/d_player.h:78` | `typedef struct player_s { mobj_t* mo;` |
-| `player_s` | struct | `progs/doomgeneric/d_player.h:78` | `` |
-| `wbplayerstruct_t` | struct | `progs/doomgeneric/d_player.h:168` | `` |
-| `wbstartstruct_t` | struct | `progs/doomgeneric/d_player.h:182` | `` |
-| `__D_TEXTUR__` | macro | `progs/doomgeneric/d_textur.h:22` | `#define __D_TEXTUR__` |
-| `pic_t` | struct | `progs/doomgeneric/d_textur.h:33` | `` |
-| `__D_THINK__` | macro | `progs/doomgeneric/d_think.h:23` | `#define __D_THINK__` |
-| `prev` | type_alias | `progs/doomgeneric/d_think.h:58` | `typedef struct thinker_s { struct thinker_s* prev;` |
-| `think_t` | type_alias | `progs/doomgeneric/d_think.h:54` | `typedef actionf_t think_t;` |
-| `thinker_s` | struct | `progs/doomgeneric/d_think.h:58` | `` |
-| `__D_TICCMD__` | macro | `progs/doomgeneric/d_ticcmd.h:22` | `#define __D_TICCMD__` |
-| `ticcmd_t` | struct | `progs/doomgeneric/d_ticcmd.h:32` | `` |
-| `DEH_Checksum` | function | `progs/doomgeneric/deh_main.h:40` | `void DEH_Checksum(sha1_digest_t digest);` |
-| `DEH_LoadFile` | function | `progs/doomgeneric/deh_main.h:34` | `int DEH_LoadFile(char *filename);` |
-| `DEH_LoadLump` | function | `progs/doomgeneric/deh_main.h:35` | `int DEH_LoadLump(int lumpnum, boolean allow_long, boolean allow_error);` |
-| `DEH_LoadLumpByName` | function | `progs/doomgeneric/deh_main.h:36` | `int DEH_LoadLumpByName(char *name, boolean allow_long, boolean allow_error);` |
-| `DEH_MAIN_H` | macro | `progs/doomgeneric/deh_main.h:19` | `#define DEH_MAIN_H` |
-| `DEH_ParseCommandLine` | function | `progs/doomgeneric/deh_main.h:33` | `void DEH_ParseCommandLine(void);` |
-| `DEH_VANILLA_NUMSFX` | macro | `progs/doomgeneric/deh_main.h:31` | `#define DEH_VANILLA_NUMSFX` |
-| `DEH_VANILLA_NUMSTATES` | macro | `progs/doomgeneric/deh_main.h:30` | `#define DEH_VANILLA_NUMSTATES` |
-| `deh_allow_extended_strings` | variable | `progs/doomgeneric/deh_main.h:42` | `extern boolean deh_allow_extended_strings;` |
-| `deh_allow_long_cheats` | variable | `progs/doomgeneric/deh_main.h:44` | `extern boolean deh_allow_long_cheats;` |
-| `deh_allow_long_strings` | variable | `progs/doomgeneric/deh_main.h:43` | `extern boolean deh_allow_long_strings;` |
-| `deh_apply_cheats` | variable | `progs/doomgeneric/deh_main.h:45` | `extern boolean deh_apply_cheats;` |
-| `DEH_DEFAULT_BFG_CELLS_PER_SHOT` | macro | `progs/doomgeneric/deh_misc.h:37` | `#define DEH_DEFAULT_BFG_CELLS_PER_SHOT` |
-| `DEH_DEFAULT_BLUE_ARMOR_CLASS` | macro | `progs/doomgeneric/deh_misc.h:28` | `#define DEH_DEFAULT_BLUE_ARMOR_CLASS` |
-| `DEH_DEFAULT_GOD_MODE_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:32` | `#define DEH_DEFAULT_GOD_MODE_HEALTH` |
-| `DEH_DEFAULT_GREEN_ARMOR_CLASS` | macro | `progs/doomgeneric/deh_misc.h:27` | `#define DEH_DEFAULT_GREEN_ARMOR_CLASS` |
-| `DEH_DEFAULT_IDFA_ARMOR` | macro | `progs/doomgeneric/deh_misc.h:33` | `#define DEH_DEFAULT_IDFA_ARMOR` |
-| `DEH_DEFAULT_IDFA_ARMOR_CLASS` | macro | `progs/doomgeneric/deh_misc.h:34` | `#define DEH_DEFAULT_IDFA_ARMOR_CLASS` |
-| `DEH_DEFAULT_IDKFA_ARMOR` | macro | `progs/doomgeneric/deh_misc.h:35` | `#define DEH_DEFAULT_IDKFA_ARMOR` |
-| `DEH_DEFAULT_IDKFA_ARMOR_CLASS` | macro | `progs/doomgeneric/deh_misc.h:36` | `#define DEH_DEFAULT_IDKFA_ARMOR_CLASS` |
-| `DEH_DEFAULT_INITIAL_BULLETS` | macro | `progs/doomgeneric/deh_misc.h:24` | `#define DEH_DEFAULT_INITIAL_BULLETS` |
-| `DEH_DEFAULT_INITIAL_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:23` | `#define DEH_DEFAULT_INITIAL_HEALTH` |
-| `DEH_DEFAULT_MAX_ARMOR` | macro | `progs/doomgeneric/deh_misc.h:26` | `#define DEH_DEFAULT_MAX_ARMOR` |
-| `DEH_DEFAULT_MAX_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:25` | `#define DEH_DEFAULT_MAX_HEALTH` |
-| `DEH_DEFAULT_MAX_SOULSPHERE` | macro | `progs/doomgeneric/deh_misc.h:29` | `#define DEH_DEFAULT_MAX_SOULSPHERE` |
-| `DEH_DEFAULT_MEGASPHERE_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:31` | `#define DEH_DEFAULT_MEGASPHERE_HEALTH` |
-| `DEH_DEFAULT_SOULSPHERE_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:30` | `#define DEH_DEFAULT_SOULSPHERE_HEALTH` |
-| `DEH_DEFAULT_SPECIES_INFIGHTING` | macro | `progs/doomgeneric/deh_misc.h:38` | `#define DEH_DEFAULT_SPECIES_INFIGHTING` |
-| `DEH_MISC_H` | macro | `progs/doomgeneric/deh_misc.h:19` | `#define DEH_MISC_H` |
-| `deh_bfg_cells_per_shot` | variable | `progs/doomgeneric/deh_misc.h:56` | `extern int deh_bfg_cells_per_shot;` |
-| `deh_bfg_cells_per_shot` | macro | `progs/doomgeneric/deh_misc.h:77` | `#define deh_bfg_cells_per_shot` |
-| `deh_blue_armor_class` | variable | `progs/doomgeneric/deh_misc.h:47` | `extern int deh_blue_armor_class;` |
-| `deh_blue_armor_class` | macro | `progs/doomgeneric/deh_misc.h:68` | `#define deh_blue_armor_class` |
-| `deh_god_mode_health` | variable | `progs/doomgeneric/deh_misc.h:51` | `extern int deh_god_mode_health;` |
-| `deh_god_mode_health` | macro | `progs/doomgeneric/deh_misc.h:72` | `#define deh_god_mode_health` |
-| `deh_green_armor_class` | variable | `progs/doomgeneric/deh_misc.h:46` | `extern int deh_green_armor_class;` |
-| `deh_green_armor_class` | macro | `progs/doomgeneric/deh_misc.h:67` | `#define deh_green_armor_class` |
-| `deh_idfa_armor` | variable | `progs/doomgeneric/deh_misc.h:52` | `extern int deh_idfa_armor;` |
-| `deh_idfa_armor` | macro | `progs/doomgeneric/deh_misc.h:73` | `#define deh_idfa_armor` |
-| `deh_idfa_armor_class` | variable | `progs/doomgeneric/deh_misc.h:53` | `extern int deh_idfa_armor_class;` |
-| `deh_idfa_armor_class` | macro | `progs/doomgeneric/deh_misc.h:74` | `#define deh_idfa_armor_class` |
-| `deh_idkfa_armor` | variable | `progs/doomgeneric/deh_misc.h:54` | `extern int deh_idkfa_armor;` |
-| `deh_idkfa_armor` | macro | `progs/doomgeneric/deh_misc.h:75` | `#define deh_idkfa_armor` |
-| `deh_idkfa_armor_class` | variable | `progs/doomgeneric/deh_misc.h:55` | `extern int deh_idkfa_armor_class;` |
-| `deh_idkfa_armor_class` | macro | `progs/doomgeneric/deh_misc.h:76` | `#define deh_idkfa_armor_class` |
-| `deh_initial_bullets` | variable | `progs/doomgeneric/deh_misc.h:43` | `extern int deh_initial_bullets;` |
-| `deh_initial_bullets` | macro | `progs/doomgeneric/deh_misc.h:64` | `#define deh_initial_bullets` |
-| `deh_initial_health` | variable | `progs/doomgeneric/deh_misc.h:42` | `extern int deh_initial_health;` |
-| `deh_initial_health` | macro | `progs/doomgeneric/deh_misc.h:63` | `#define deh_initial_health` |
-| `deh_max_armor` | variable | `progs/doomgeneric/deh_misc.h:45` | `extern int deh_max_armor;` |
-| `deh_max_armor` | macro | `progs/doomgeneric/deh_misc.h:66` | `#define deh_max_armor` |
-| `deh_max_health` | variable | `progs/doomgeneric/deh_misc.h:44` | `extern int deh_max_health;` |
-| `deh_max_health` | macro | `progs/doomgeneric/deh_misc.h:65` | `#define deh_max_health` |
-| `deh_max_soulsphere` | variable | `progs/doomgeneric/deh_misc.h:48` | `extern int deh_max_soulsphere;` |
-| `deh_max_soulsphere` | macro | `progs/doomgeneric/deh_misc.h:69` | `#define deh_max_soulsphere` |
-| `deh_megasphere_health` | variable | `progs/doomgeneric/deh_misc.h:50` | `extern int deh_megasphere_health;` |
-| `deh_megasphere_health` | macro | `progs/doomgeneric/deh_misc.h:71` | `#define deh_megasphere_health` |
-| `deh_soulsphere_health` | variable | `progs/doomgeneric/deh_misc.h:49` | `extern int deh_soulsphere_health;` |
-| `deh_soulsphere_health` | macro | `progs/doomgeneric/deh_misc.h:70` | `#define deh_soulsphere_health` |
-| `deh_species_infighting` | variable | `progs/doomgeneric/deh_misc.h:57` | `extern int deh_species_infighting;` |
-| `deh_species_infighting` | macro | `progs/doomgeneric/deh_misc.h:78` | `#define deh_species_infighting` |
-| `DEH_AddStringReplacement` | function | `progs/doomgeneric/deh_str.h:33` | `void DEH_AddStringReplacement(char *from_text, char *to_text);` |
-| `DEH_AddStringReplacement` | macro | `progs/doomgeneric/deh_str.h:42` | `#define DEH_AddStringReplacement(x, y)` |
-| `DEH_STR_H` | macro | `progs/doomgeneric/deh_str.h:19` | `#define DEH_STR_H` |
-| `DEH_String` | function | `progs/doomgeneric/deh_str.h:29` | `char *DEH_String(char *s);` |
-| `DEH_String` | macro | `progs/doomgeneric/deh_str.h:38` | `#define DEH_String(x)` |
-| `DEH_fprintf` | function | `progs/doomgeneric/deh_str.h:31` | `void DEH_fprintf(FILE *fstream, char *fmt, ...);` |
-| `DEH_fprintf` | macro | `progs/doomgeneric/deh_str.h:40` | `#define DEH_fprintf` |
-| `DEH_printf` | function | `progs/doomgeneric/deh_str.h:30` | `void DEH_printf(char *fmt, ...);` |
-| `DEH_printf` | macro | `progs/doomgeneric/deh_str.h:39` | `#define DEH_printf` |
-| `DEH_snprintf` | function | `progs/doomgeneric/deh_str.h:32` | `void DEH_snprintf(char *buffer, size_t len, char *fmt, ...);` |
-| `DEH_snprintf` | macro | `progs/doomgeneric/deh_str.h:41` | `#define DEH_snprintf` |
-| `D_DoomMain` | function | `progs/doomgeneric/doom.h:28` | `void D_DoomMain (void);` |
-| `SRC_CHOCDOOM_DOOM_H_` | macro | `progs/doomgeneric/doom.h:10` | `#define SRC_CHOCDOOM_DOOM_H_` |
-| `ML_BLOCKING` | macro | `progs/doomgeneric/doomdata.h:98` | `#define ML_BLOCKING` |
-| `ML_BLOCKMONSTERS` | macro | `progs/doomgeneric/doomdata.h:101` | `#define ML_BLOCKMONSTERS` |
-| `ML_DONTDRAW` | macro | `progs/doomgeneric/doomdata.h:129` | `#define ML_DONTDRAW` |
-| `ML_DONTPEGBOTTOM` | macro | `progs/doomgeneric/doomdata.h:120` | `#define ML_DONTPEGBOTTOM` |
-| `ML_DONTPEGTOP` | macro | `progs/doomgeneric/doomdata.h:117` | `#define ML_DONTPEGTOP` |
-| `ML_MAPPED` | macro | `progs/doomgeneric/doomdata.h:132` | `#define ML_MAPPED` |
-| `ML_SECRET` | macro | `progs/doomgeneric/doomdata.h:123` | `#define ML_SECRET` |
-| `ML_SOUNDBLOCK` | macro | `progs/doomgeneric/doomdata.h:126` | `#define ML_SOUNDBLOCK` |
-| `ML_TWOSIDED` | macro | `progs/doomgeneric/doomdata.h:105` | `#define ML_TWOSIDED` |
-| `NF_SUBSECTOR` | macro | `progs/doomgeneric/doomdata.h:175` | `#define	NF_SUBSECTOR` |
-| `__DOOMDATA__` | macro | `progs/doomgeneric/doomdata.h:22` | `#define __DOOMDATA__` |
-| `DOOM_191_VERSION` | macro | `progs/doomgeneric/doomdef.h:37` | `#define DOOM_191_VERSION` |
-| `DOOM_VERSION` | macro | `progs/doomgeneric/doomdef.h:34` | `#define DOOM_VERSION` |
-| `MAXPLAYERS` | macro | `progs/doomgeneric/doomdef.h:45` | `#define MAXPLAYERS` |
-| `MTF_AMBUSH` | macro | `progs/doomgeneric/doomdef.h:82` | `#define	MTF_AMBUSH` |
-| `MTF_EASY` | macro | `progs/doomgeneric/doomdef.h:77` | `#define	MTF_EASY` |
-| `MTF_HARD` | macro | `progs/doomgeneric/doomdef.h:79` | `#define	MTF_HARD` |
-| `MTF_NORMAL` | macro | `progs/doomgeneric/doomdef.h:78` | `#define	MTF_NORMAL` |
-| `RANGECHECK` | macro | `progs/doomgeneric/doomdef.h:42` | `#define RANGECHECK` |
-| `__DOOMDEF__` | macro | `progs/doomgeneric/doomdef.h:21` | `#define __DOOMDEF__` |
-| `DOOM_FEATURES_H` | macro | `progs/doomgeneric/doomfeatures.h:20` | `#define DOOM_FEATURES_H` |
-| `FEATURE_SOUND` | macro | `progs/doomgeneric/doomfeatures.h:36` | `#define FEATURE_SOUND` |
-| `dg_Create` | function | `progs/doomgeneric/doomgeneric.c:6` | `void dg_Create()` |
-| `DG_DrawFrame` | function | `progs/doomgeneric/doomgeneric.h:15` | `void DG_DrawFrame();` |
-| `DG_GetKey` | function | `progs/doomgeneric/doomgeneric.h:18` | `int DG_GetKey(int* pressed, unsigned char* key);` |
-| `DG_GetTicksMs` | function | `progs/doomgeneric/doomgeneric.h:17` | `uint32_t DG_GetTicksMs();` |
-| `DG_Init` | function | `progs/doomgeneric/doomgeneric.h:14` | `void DG_Init();` |
-| `DG_ScreenBuffer` | variable | `progs/doomgeneric/doomgeneric.h:11` | `extern uint32_t* DG_ScreenBuffer;` |
-| `DG_SetWindowTitle` | function | `progs/doomgeneric/doomgeneric.h:19` | `void DG_SetWindowTitle(const char * title);` |
-| `DG_SleepMs` | function | `progs/doomgeneric/doomgeneric.h:16` | `void DG_SleepMs(uint32_t ms);` |
-| `DOOMGENERIC_RESX` | macro | `progs/doomgeneric/doomgeneric.h:7` | `#define DOOMGENERIC_RESX` |
-| `DOOMGENERIC_RESY` | macro | `progs/doomgeneric/doomgeneric.h:8` | `#define DOOMGENERIC_RESY` |
-| `DOOM_GENERIC` | macro | `progs/doomgeneric/doomgeneric.h:2` | `#define DOOM_GENERIC` |
-| `DG_DrawFrame` | function | `progs/doomgeneric/doomgeneric_minios.c:243` | `void DG_DrawFrame(void)` |
-| `DG_GetKey` | function | `progs/doomgeneric/doomgeneric_minios.c:284` | `int DG_GetKey(int *pressed, unsigned char *key)` |
-| `DG_GetTicksMs` | function | `progs/doomgeneric/doomgeneric_minios.c:280` | `uint32_t DG_GetTicksMs(void)` |
-| `DG_Init` | function | `progs/doomgeneric/doomgeneric_minios.c:232` | `void DG_Init(void)` |
-| `DG_SetWindowTitle` | function | `progs/doomgeneric/doomgeneric_minios.c:295` | `void DG_SetWindowTitle(const char *title)` |
-| `DG_SleepMs` | function | `progs/doomgeneric/doomgeneric_minios.c:274` | `void DG_SleepMs(uint32_t ms)` |
-| `FB_ADDR` | macro | `progs/doomgeneric/doomgeneric_minios.c:96` | `#define FB_ADDR` |
-| `FB_HEIGHT` | macro | `progs/doomgeneric/doomgeneric_minios.c:98` | `#define FB_HEIGHT` |
-| `FB_WIDTH` | macro | `progs/doomgeneric/doomgeneric_minios.c:97` | `#define FB_WIDTH` |
-| `I_VideoBuffer` | variable | `progs/doomgeneric/doomgeneric_minios.c:230` | `extern unsigned char *I_VideoBuffer;` |
-| `KBD_QUEUE_SIZE` | macro | `progs/doomgeneric/doomgeneric_minios.c:178` | `#define KBD_QUEUE_SIZE` |
-| `MINIOS_DOOM_BACKBUF_ADDR` | function | `progs/doomgeneric/doomgeneric_minios.c:4` | `* MINIOS_DOOM_BACKBUF_ADDR (minios_abi.h);` |
-| `color` | struct | `progs/doomgeneric/doomgeneric_minios.c:103` | `` |
-| `colors` | variable | `progs/doomgeneric/doomgeneric_minios.c:104` | `extern struct color colors[256];` |
-| `kbd_enqueue` | function | `progs/doomgeneric/doomgeneric_minios.c:182` | `static void kbd_enqueue(unsigned char doom_key, int pressed)` |
-| `kbd_poll` | function | `progs/doomgeneric/doomgeneric_minios.c:189` | `static void kbd_poll(void)` |
-| `load_vga_palette` | function | `progs/doomgeneric/doomgeneric_minios.c:110` | `static void load_vga_palette(void)` |
-| `mini_parse_autoframes` | function | `progs/doomgeneric/doomgeneric_minios.c:24` | `static void mini_parse_autoframes(int argc, char **argv)` |
-| `mini_parse_windowed` | function | `progs/doomgeneric/doomgeneric_minios.c:43` | `static void mini_parse_windowed(int argc, char **argv)` |
-| `myargc` | variable | `progs/doomgeneric/doomgeneric_minios.c:233` | `extern int myargc;` |
-| `myargv` | variable | `progs/doomgeneric/doomgeneric_minios.c:234` | `extern char **myargv;` |
-| `scancode_to_doom` | function | `progs/doomgeneric/doomgeneric_minios.c:123` | `static unsigned char scancode_to_doom(unsigned char raw)` |
-| `sys_doom_frame` | function | `progs/doomgeneric/doomgeneric_minios.c:86` | `static long sys_doom_frame(void)` |
-| `sys_gfx_zoom` | function | `progs/doomgeneric/doomgeneric_minios.c:81` | `static long sys_gfx_zoom(long mode)` |
-| `sys_kbd` | function | `progs/doomgeneric/doomgeneric_minios.c:61` | `static long sys_kbd(void)` |
-| `sys_kbd_raw` | function | `progs/doomgeneric/doomgeneric_minios.c:71` | `static long sys_kbd_raw(int on)` |
-| `sys_palette` | function | `progs/doomgeneric/doomgeneric_minios.c:66` | `static long sys_palette(const unsigned char *pal)` |
-| `sys_time_ms` | function | `progs/doomgeneric/doomgeneric_minios.c:56` | `static long sys_time_ms(void)` |
-| `sys_vga_mode` | function | `progs/doomgeneric/doomgeneric_minios.c:76` | `static long sys_vga_mode(int on)` |
-| `DG_DrawFrame` | function | `progs/doomgeneric/doomgeneric_sdl.c:112` | `void DG_DrawFrame()` |
-| `DG_GetKey` | function | `progs/doomgeneric/doomgeneric_sdl.c:133` | `int DG_GetKey(int* pressed, unsigned char* doomKey)` |
-| `DG_GetTicksMs` | function | `progs/doomgeneric/doomgeneric_sdl.c:128` | `uint32_t DG_GetTicksMs()` |
-| `DG_Init` | function | `progs/doomgeneric/doomgeneric_sdl.c:93` | `void DG_Init()` |
-| `DG_SetWindowTitle` | function | `progs/doomgeneric/doomgeneric_sdl.c:152` | `void DG_SetWindowTitle(const char * title)` |
-| `DG_SleepMs` | function | `progs/doomgeneric/doomgeneric_sdl.c:123` | `void DG_SleepMs(uint32_t ms)` |
-| `KEYQUEUE_SIZE` | macro | `progs/doomgeneric/doomgeneric_sdl.c:17` | `#define KEYQUEUE_SIZE` |
-| `addKeyToQueue` | function | `progs/doomgeneric/doomgeneric_sdl.c:63` | `static void addKeyToQueue(int pressed, unsigned int keyCode)` |
-| `convertToDoomKey` | function | `progs/doomgeneric/doomgeneric_sdl.c:23` | `static unsigned char convertToDoomKey(unsigned int key)` |
-| `handleKeyInput` | function | `progs/doomgeneric/doomgeneric_sdl.c:72` | `static void handleKeyInput()` |
-| `DG_DrawFrame` | function | `progs/doomgeneric/doomgeneric_soso.c:214` | `void DG_DrawFrame()` |
-| `DG_GetKey` | function | `progs/doomgeneric/doomgeneric_soso.c:237` | `int DG_GetKey(int* pressed, unsigned char* doomKey)` |
-| `DG_GetTicksMs` | function | `progs/doomgeneric/doomgeneric_soso.c:232` | `uint32_t DG_GetTicksMs()` |
-| `DG_Init` | function | `progs/doomgeneric/doomgeneric_soso.c:124` | `void DG_Init()` |
-| `DG_SetWindowTitle` | function | `progs/doomgeneric/doomgeneric_soso.c:258` | `void DG_SetWindowTitle(const char * title)` |
-| `DG_SleepMs` | function | `progs/doomgeneric/doomgeneric_soso.c:227` | `void DG_SleepMs(uint32_t ms)` |
-| `EnFrameBuferIoctl` | enum | `progs/doomgeneric/doomgeneric_soso.c:36` | `` |
-| `KEYQUEUE_SIZE` | macro | `progs/doomgeneric/doomgeneric_soso.c:24` | `#define KEYQUEUE_SIZE` |
-| `addKeyToQueue` | function | `progs/doomgeneric/doomgeneric_soso.c:92` | `static void addKeyToQueue(int pressed, unsigned char keyCode)` |
-| `convertToDoomKey` | function | `progs/doomgeneric/doomgeneric_soso.c:43` | `static unsigned char convertToDoomKey(unsigned char scancode)` |
-| `disableRawMode` | function | `progs/doomgeneric/doomgeneric_soso.c:108` | `void disableRawMode()` |
-| `enableRawMode` | function | `progs/doomgeneric/doomgeneric_soso.c:114` | `void enableRawMode()` |
-| `handleKeyInput` | function | `progs/doomgeneric/doomgeneric_soso.c:186` | `static void handleKeyInput()` |
-| `DG_DrawFrame` | function | `progs/doomgeneric/doomgeneric_sosox.c:187` | `void DG_DrawFrame()` |
-| `DG_GetKey` | function | `progs/doomgeneric/doomgeneric_sosox.c:235` | `int DG_GetKey(int* pressed, unsigned char* doomKey)` |
-| `DG_GetTicksMs` | function | `progs/doomgeneric/doomgeneric_sosox.c:230` | `uint32_t DG_GetTicksMs()` |
-| `DG_Init` | function | `progs/doomgeneric/doomgeneric_sosox.c:117` | `void DG_Init()` |
-| `DG_SetWindowTitle` | function | `progs/doomgeneric/doomgeneric_sosox.c:256` | `void DG_SetWindowTitle(const char * title)` |
-| `DG_SleepMs` | function | `progs/doomgeneric/doomgeneric_sosox.c:225` | `void DG_SleepMs(uint32_t ms)` |
-| `KEYQUEUE_SIZE` | macro | `progs/doomgeneric/doomgeneric_sosox.c:24` | `#define KEYQUEUE_SIZE` |
-| `add_key_to_queue` | function | `progs/doomgeneric/doomgeneric_sosox.c:88` | `static void add_key_to_queue(int pressed, unsigned char key_code)` |
-| `convert_to_doom_key` | function | `progs/doomgeneric/doomgeneric_sosox.c:39` | `static unsigned char convert_to_doom_key(unsigned char scancode)` |
-| `disable_raw_mode` | function | `progs/doomgeneric/doomgeneric_sosox.c:102` | `void disable_raw_mode()` |
-| `enable_raw_mode` | function | `progs/doomgeneric/doomgeneric_sosox.c:107` | `void enable_raw_mode()` |
-| `handle_key_input` | function | `progs/doomgeneric/doomgeneric_sosox.c:159` | `static void handle_key_input()` |
-| `DG_DrawFrame` | function | `progs/doomgeneric/doomgeneric_win.c:146` | `void DG_DrawFrame()` |
-| `DG_GetKey` | function | `progs/doomgeneric/doomgeneric_win.c:172` | `int DG_GetKey(int* pressed, unsigned char* doomKey)` |
-| `DG_GetTicksMs` | function | `progs/doomgeneric/doomgeneric_win.c:167` | `uint32_t DG_GetTicksMs()` |
-| `DG_Init` | function | `progs/doomgeneric/doomgeneric_win.c:95` | `void DG_Init()` |
-| `DG_SetWindowTitle` | function | `progs/doomgeneric/doomgeneric_win.c:193` | `void DG_SetWindowTitle(const char * title)` |
-| `DG_SleepMs` | function | `progs/doomgeneric/doomgeneric_win.c:162` | `void DG_SleepMs(uint32_t ms)` |
-| `KEYQUEUE_SIZE` | macro | `progs/doomgeneric/doomgeneric_win.c:14` | `#define KEYQUEUE_SIZE` |
-| `addKeyToQueue` | function | `progs/doomgeneric/doomgeneric_win.c:59` | `static void addKeyToQueue(int pressed, unsigned char keyCode)` |
-| `convertToDoomKey` | function | `progs/doomgeneric/doomgeneric_win.c:20` | `static unsigned char convertToDoomKey(unsigned char key)` |
-| `wndProc` | function | `progs/doomgeneric/doomgeneric_win.c:70` | `static LRESULT CALLBACK wndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)` |
-| `DG_DrawFrame` | function | `progs/doomgeneric/doomgeneric_xlib.c:127` | `void DG_DrawFrame()` |
-| `DG_GetKey` | function | `progs/doomgeneric/doomgeneric_xlib.c:187` | `int DG_GetKey(int* pressed, unsigned char* doomKey)` |
-| `DG_GetTicksMs` | function | `progs/doomgeneric/doomgeneric_xlib.c:177` | `uint32_t DG_GetTicksMs()` |
-| `DG_Init` | function | `progs/doomgeneric/doomgeneric_xlib.c:79` | `void DG_Init()` |
-| `DG_SetWindowTitle` | function | `progs/doomgeneric/doomgeneric_xlib.c:208` | `void DG_SetWindowTitle(const char * title)` |
-| `DG_SleepMs` | function | `progs/doomgeneric/doomgeneric_xlib.c:172` | `void DG_SleepMs(uint32_t ms)` |
-| `KEYQUEUE_SIZE` | macro | `progs/doomgeneric/doomgeneric_xlib.c:21` | `#define KEYQUEUE_SIZE` |
-| `addKeyToQueue` | function | `progs/doomgeneric/doomgeneric_xlib.c:68` | `static void addKeyToQueue(int pressed, unsigned int keyCode)` |
-| `convertToDoomKey` | function | `progs/doomgeneric/doomgeneric_xlib.c:27` | `static unsigned char convertToDoomKey(unsigned int key)` |
-| `KEYP_0` | macro | `progs/doomgeneric/doomkeys.h:77` | `#define KEYP_0` |
-| `KEYP_1` | macro | `progs/doomgeneric/doomkeys.h:78` | `#define KEYP_1` |
-| `KEYP_2` | macro | `progs/doomgeneric/doomkeys.h:79` | `#define KEYP_2` |
-| `KEYP_3` | macro | `progs/doomgeneric/doomkeys.h:80` | `#define KEYP_3` |
-| `KEYP_4` | macro | `progs/doomgeneric/doomkeys.h:81` | `#define KEYP_4` |
-| `KEYP_5` | macro | `progs/doomgeneric/doomkeys.h:82` | `#define KEYP_5` |
-| `KEYP_6` | macro | `progs/doomgeneric/doomkeys.h:83` | `#define KEYP_6` |
-| `KEYP_7` | macro | `progs/doomgeneric/doomkeys.h:84` | `#define KEYP_7` |
-| `KEYP_8` | macro | `progs/doomgeneric/doomkeys.h:85` | `#define KEYP_8` |
-| `KEYP_9` | macro | `progs/doomgeneric/doomkeys.h:86` | `#define KEYP_9` |
-| `KEYP_DIVIDE` | macro | `progs/doomgeneric/doomkeys.h:88` | `#define KEYP_DIVIDE` |
-| `KEYP_ENTER` | macro | `progs/doomgeneric/doomkeys.h:94` | `#define KEYP_ENTER` |
-| `KEYP_EQUALS` | macro | `progs/doomgeneric/doomkeys.h:93` | `#define KEYP_EQUALS` |
-| `KEYP_MINUS` | macro | `progs/doomgeneric/doomkeys.h:90` | `#define KEYP_MINUS` |
-| `KEYP_MULTIPLY` | macro | `progs/doomgeneric/doomkeys.h:91` | `#define KEYP_MULTIPLY` |
-| `KEYP_PERIOD` | macro | `progs/doomgeneric/doomkeys.h:92` | `#define KEYP_PERIOD` |
-| `KEYP_PLUS` | macro | `progs/doomgeneric/doomkeys.h:89` | `#define KEYP_PLUS` |
-| `KEY_BACKSPACE` | macro | `progs/doomgeneric/doomkeys.h:51` | `#define KEY_BACKSPACE` |
-| `KEY_CAPSLOCK` | macro | `progs/doomgeneric/doomkeys.h:65` | `#define KEY_CAPSLOCK` |
-| `KEY_DEL` | macro | `progs/doomgeneric/doomkeys.h:75` | `#define KEY_DEL` |
-| `KEY_DOWNARROW` | macro | `progs/doomgeneric/doomkeys.h:30` | `#define KEY_DOWNARROW` |
-| `KEY_END` | macro | `progs/doomgeneric/doomkeys.h:71` | `#define KEY_END` |
-| `KEY_ENTER` | macro | `progs/doomgeneric/doomkeys.h:36` | `#define KEY_ENTER` |
-| `KEY_EQUALS` | macro | `progs/doomgeneric/doomkeys.h:54` | `#define KEY_EQUALS` |
-| `KEY_ESCAPE` | macro | `progs/doomgeneric/doomkeys.h:35` | `#define KEY_ESCAPE` |
-| `KEY_F1` | macro | `progs/doomgeneric/doomkeys.h:38` | `#define KEY_F1` |
-| `KEY_F10` | macro | `progs/doomgeneric/doomkeys.h:47` | `#define KEY_F10` |
-| `KEY_F11` | macro | `progs/doomgeneric/doomkeys.h:48` | `#define KEY_F11` |
-| `KEY_F12` | macro | `progs/doomgeneric/doomkeys.h:49` | `#define KEY_F12` |
-| `KEY_F2` | macro | `progs/doomgeneric/doomkeys.h:39` | `#define KEY_F2` |
-| `KEY_F3` | macro | `progs/doomgeneric/doomkeys.h:40` | `#define KEY_F3` |
-| `KEY_F4` | macro | `progs/doomgeneric/doomkeys.h:41` | `#define KEY_F4` |
-| `KEY_F5` | macro | `progs/doomgeneric/doomkeys.h:42` | `#define KEY_F5` |
-| `KEY_F6` | macro | `progs/doomgeneric/doomkeys.h:43` | `#define KEY_F6` |
-| `KEY_F7` | macro | `progs/doomgeneric/doomkeys.h:44` | `#define KEY_F7` |
-| `KEY_F8` | macro | `progs/doomgeneric/doomkeys.h:45` | `#define KEY_F8` |
-| `KEY_F9` | macro | `progs/doomgeneric/doomkeys.h:46` | `#define KEY_F9` |
-| `KEY_FIRE` | macro | `progs/doomgeneric/doomkeys.h:34` | `#define KEY_FIRE` |
-| `KEY_HOME` | macro | `progs/doomgeneric/doomkeys.h:70` | `#define KEY_HOME` |
-| `KEY_INS` | macro | `progs/doomgeneric/doomkeys.h:74` | `#define KEY_INS` |
-| `KEY_LALT` | macro | `progs/doomgeneric/doomkeys.h:61` | `#define KEY_LALT` |
-| `KEY_LEFTARROW` | macro | `progs/doomgeneric/doomkeys.h:28` | `#define KEY_LEFTARROW` |
-| `KEY_MINUS` | macro | `progs/doomgeneric/doomkeys.h:55` | `#define KEY_MINUS` |
-| `KEY_NUMLOCK` | macro | `progs/doomgeneric/doomkeys.h:66` | `#define KEY_NUMLOCK` |
-| `KEY_PAUSE` | macro | `progs/doomgeneric/doomkeys.h:52` | `#define KEY_PAUSE` |
-| `KEY_PGDN` | macro | `progs/doomgeneric/doomkeys.h:73` | `#define KEY_PGDN` |
-| `KEY_PGUP` | macro | `progs/doomgeneric/doomkeys.h:72` | `#define KEY_PGUP` |
-| `KEY_PRTSCR` | macro | `progs/doomgeneric/doomkeys.h:68` | `#define KEY_PRTSCR` |
-| `KEY_RALT` | macro | `progs/doomgeneric/doomkeys.h:59` | `#define KEY_RALT` |
-| `KEY_RCTRL` | macro | `progs/doomgeneric/doomkeys.h:58` | `#define KEY_RCTRL` |
-| `KEY_RIGHTARROW` | macro | `progs/doomgeneric/doomkeys.h:27` | `#define KEY_RIGHTARROW` |
-| `KEY_RSHIFT` | macro | `progs/doomgeneric/doomkeys.h:57` | `#define KEY_RSHIFT` |
-| `KEY_SCRLCK` | macro | `progs/doomgeneric/doomkeys.h:67` | `#define KEY_SCRLCK` |
-| `KEY_STRAFE_L` | macro | `progs/doomgeneric/doomkeys.h:31` | `#define KEY_STRAFE_L` |
-| `KEY_STRAFE_R` | macro | `progs/doomgeneric/doomkeys.h:32` | `#define KEY_STRAFE_R` |
-| `KEY_TAB` | macro | `progs/doomgeneric/doomkeys.h:37` | `#define KEY_TAB` |
-| `KEY_UPARROW` | macro | `progs/doomgeneric/doomkeys.h:29` | `#define KEY_UPARROW` |
-| `KEY_USE` | macro | `progs/doomgeneric/doomkeys.h:33` | `#define KEY_USE` |
-| `__DOOMKEYS__` | macro | `progs/doomgeneric/doomkeys.h:20` | `#define __DOOMKEYS__` |
-| `MAX_DM_STARTS` | macro | `progs/doomgeneric/doomstat.h:227` | `#define MAX_DM_STARTS` |
-| `__D_STATE__` | macro | `progs/doomgeneric/doomstat.h:26` | `#define __D_STATE__` |
-| `automapactive` | variable | `progs/doomgeneric/doomstat.h:143` | `extern boolean automapactive;` |
-| `autostart` | variable | `progs/doomgeneric/doomstat.h:91` | `extern boolean autostart;` |
-| `basedefault` | variable | `progs/doomgeneric/doomstat.h:250` | `extern char basedefault[1024];` |
-| `bfgedition` | variable | `progs/doomgeneric/doomstat.h:62` | `extern boolean bfgedition;` |
-| `bodyqueslot` | variable | `progs/doomgeneric/doomstat.h:262` | `extern int bodyqueslot;` |
-| `consoleplayer` | variable | `progs/doomgeneric/doomstat.h:164` | `extern int consoleplayer;` |
-| `deathmatch` | variable | `progs/doomgeneric/doomstat.h:108` | `extern int deathmatch;` |
-| `deathmatch_p` | variable | `progs/doomgeneric/doomstat.h:229` | `extern mapthing_t* deathmatch_p;` |
-| `deathmatchstarts` | variable | `progs/doomgeneric/doomstat.h:228` | `extern mapthing_t deathmatchstarts[MAX_DM_STARTS];` |
-| `demoplayback` | variable | `progs/doomgeneric/doomstat.h:189` | `extern boolean demoplayback;` |
-| `demorecording` | variable | `progs/doomgeneric/doomstat.h:190` | `extern boolean demorecording;` |
-| `devparm` | variable | `progs/doomgeneric/doomstat.h:50` | `extern boolean devparm;` |
-| `displayplayer` | variable | `progs/doomgeneric/doomstat.h:165` | `extern int displayplayer;` |
-| `fastparm` | variable | `progs/doomgeneric/doomstat.h:48` | `extern boolean fastparm;` |
-| `gamedescription` | variable | `progs/doomgeneric/doomstat.h:59` | `extern char *gamedescription;` |
-| `gameepisode` | variable | `progs/doomgeneric/doomstat.h:95` | `extern int gameepisode;` |
-| `gamemap` | variable | `progs/doomgeneric/doomstat.h:96` | `extern int gamemap;` |
-| `gamemission` | variable | `progs/doomgeneric/doomstat.h:57` | `extern GameMission_t gamemission;` |
-| `gamemode` | variable | `progs/doomgeneric/doomstat.h:56` | `extern GameMode_t gamemode;` |
-| `gameskill` | variable | `progs/doomgeneric/doomstat.h:94` | `extern skill_t gameskill;` |
-| `gamestate` | variable | `progs/doomgeneric/doomstat.h:204` | `extern gamestate_t gamestate;` |
-| `gameversion` | variable | `progs/doomgeneric/doomstat.h:58` | `extern GameVersion_t gameversion;` |
-| `levelstarttic` | variable | `progs/doomgeneric/doomstat.h:177` | `extern int levelstarttic;` |
-| `leveltime` | variable | `progs/doomgeneric/doomstat.h:178` | `extern int leveltime;` |
-| `logical_gamemission` | macro | `progs/doomgeneric/doomstat.h:69` | `#define logical_gamemission` |
-| `lowres_turn` | variable | `progs/doomgeneric/doomstat.h:195` | `extern boolean lowres_turn;` |
-| `menuactive` | variable | `progs/doomgeneric/doomstat.h:144` | `extern boolean menuactive;` |
-| `modifiedgame` | variable | `progs/doomgeneric/doomstat.h:74` | `extern boolean modifiedgame;` |
-| `mouseSensitivity` | variable | `progs/doomgeneric/doomstat.h:260` | `extern int mouseSensitivity;` |
-| `musicVolume` | variable | `progs/doomgeneric/doomstat.h:121` | `extern int musicVolume;` |
-| `netcmds` | variable | `progs/doomgeneric/doomstat.h:278` | `extern ticcmd_t *netcmds;` |
-| `netgame` | variable | `progs/doomgeneric/doomstat.h:105` | `extern boolean netgame;` |
-| `nodrawers` | variable | `progs/doomgeneric/doomstat.h:150` | `extern boolean nodrawers;` |
-| `nomonsters` | variable | `progs/doomgeneric/doomstat.h:46` | `extern boolean nomonsters;` |
-| `paused` | variable | `progs/doomgeneric/doomstat.h:145` | `extern boolean paused;` |
-| `playeringame` | variable | `progs/doomgeneric/doomstat.h:223` | `extern boolean playeringame[MAXPLAYERS];` |
-| `players` | variable | `progs/doomgeneric/doomstat.h:220` | `extern player_t players[MAXPLAYERS];` |
-| `playerstarts` | variable | `progs/doomgeneric/doomstat.h:232` | `extern mapthing_t playerstarts[MAXPLAYERS];` |
-| `precache` | variable | `progs/doomgeneric/doomstat.h:253` | `extern boolean precache;` |
-| `respawnmonsters` | variable | `progs/doomgeneric/doomstat.h:102` | `extern boolean respawnmonsters;` |
-| `respawnparm` | variable | `progs/doomgeneric/doomstat.h:47` | `extern boolean respawnparm;` |
-| `rndindex` | variable | `progs/doomgeneric/doomstat.h:276` | `extern int rndindex;` |
-| `savegamedir` | variable | `progs/doomgeneric/doomstat.h:249` | `extern char * savegamedir;` |
-| `sfxVolume` | variable | `progs/doomgeneric/doomstat.h:120` | `extern int sfxVolume;` |
-| `singledemo` | variable | `progs/doomgeneric/doomstat.h:198` | `extern boolean singledemo;` |
-| `skyflatnum` | variable | `progs/doomgeneric/doomstat.h:269` | `extern int skyflatnum;` |
-| `snd_DesiredMusicDevice` | variable | `progs/doomgeneric/doomstat.h:130` | `extern int snd_DesiredMusicDevice;` |
-| `snd_DesiredSfxDevice` | variable | `progs/doomgeneric/doomstat.h:131` | `extern int snd_DesiredSfxDevice;` |
-| `snd_MusicDevice` | variable | `progs/doomgeneric/doomstat.h:127` | `extern int snd_MusicDevice;` |
-| `snd_SfxDevice` | variable | `progs/doomgeneric/doomstat.h:128` | `extern int snd_SfxDevice;` |
-| `startepisode` | variable | `progs/doomgeneric/doomstat.h:83` | `extern int startepisode;` |
-| `startloadgame` | variable | `progs/doomgeneric/doomstat.h:89` | `extern int startloadgame;` |
-| `startmap` | variable | `progs/doomgeneric/doomstat.h:84` | `extern int startmap;` |
-| `startskill` | variable | `progs/doomgeneric/doomstat.h:82` | `extern skill_t startskill;` |
-| `statusbaractive` | variable | `progs/doomgeneric/doomstat.h:141` | `extern boolean statusbaractive;` |
-| `testcontrols` | variable | `progs/doomgeneric/doomstat.h:153` | `extern boolean testcontrols;` |
-| `testcontrols_mousespeed` | variable | `progs/doomgeneric/doomstat.h:154` | `extern int testcontrols_mousespeed;` |
-| `timelimit` | variable | `progs/doomgeneric/doomstat.h:99` | `extern int timelimit;` |
-| `totalitems` | variable | `progs/doomgeneric/doomstat.h:173` | `extern int totalitems;` |
-| `totalkills` | variable | `progs/doomgeneric/doomstat.h:172` | `extern int totalkills;` |
-| `totalsecret` | variable | `progs/doomgeneric/doomstat.h:174` | `extern int totalsecret;` |
-| `usergame` | variable | `progs/doomgeneric/doomstat.h:186` | `extern boolean usergame;` |
-| `viewactive` | variable | `progs/doomgeneric/doomstat.h:148` | `extern boolean viewactive;` |
-| `viewangleoffset` | variable | `progs/doomgeneric/doomstat.h:161` | `extern int viewangleoffset;` |
-| `wipegamestate` | variable | `progs/doomgeneric/doomstat.h:258` | `extern gamestate_t wipegamestate;` |
-| `wminfo` | variable | `progs/doomgeneric/doomstat.h:236` | `extern wbstartstruct_t wminfo;` |
-| `DIR_SEPARATOR` | macro | `progs/doomgeneric/doomtype.h:88` | `#define DIR_SEPARATOR` |
-| `DIR_SEPARATOR` | macro | `progs/doomgeneric/doomtype.h:94` | `#define DIR_SEPARATOR` |
-| `DIR_SEPARATOR_S` | macro | `progs/doomgeneric/doomtype.h:89` | `#define DIR_SEPARATOR_S` |
-| `DIR_SEPARATOR_S` | macro | `progs/doomgeneric/doomtype.h:95` | `#define DIR_SEPARATOR_S` |
-| `PACKEDATTR` | macro | `progs/doomgeneric/doomtype.h:50` | `#define PACKEDATTR` |
-| `PACKEDATTR` | macro | `progs/doomgeneric/doomtype.h:52` | `#define PACKEDATTR` |
-| `PATH_SEPARATOR` | macro | `progs/doomgeneric/doomtype.h:90` | `#define PATH_SEPARATOR` |
-| `PATH_SEPARATOR` | macro | `progs/doomgeneric/doomtype.h:96` | `#define PATH_SEPARATOR` |
-| `__DOOMTYPE__` | macro | `progs/doomgeneric/doomtype.h:22` | `#define __DOOMTYPE__` |
-| `arrlen` | macro | `progs/doomgeneric/doomtype.h:100` | `#define arrlen(array)` |
-| `boolean` | type_alias | `progs/doomgeneric/doomtype.h:68` | `typedef bool boolean;` |
-| `byte` | type_alias | `progs/doomgeneric/doomtype.h:81` | `typedef uint8_t byte;` |
-| `strcasecmp` | macro | `progs/doomgeneric/doomtype.h:30` | `#define strcasecmp` |
-| `strncasecmp` | macro | `progs/doomgeneric/doomtype.h:31` | `#define strncasecmp` |
-| `NUM_QUITMESSAGES` | macro | `progs/doomgeneric/dstrings.h:35` | `#define NUM_QUITMESSAGES` |
-| `SAVEGAMENAME` | macro | `progs/doomgeneric/dstrings.h:30` | `#define SAVEGAMENAME` |
-| `__DSTRINGS__` | macro | `progs/doomgeneric/dstrings.h:22` | `#define __DSTRINGS__` |
-| `doom1_endmsg` | variable | `progs/doomgeneric/dstrings.h:37` | `extern char *doom1_endmsg[];` |
-| `doom2_endmsg` | variable | `progs/doomgeneric/dstrings.h:38` | `extern char *doom2_endmsg[];` |
-| `I_InitTimidityConfig` | function | `progs/doomgeneric/dummy.c:43` | `void I_InitTimidityConfig(void)` |
-| `F_ArtScreenDrawer` | function | `progs/doomgeneric/f_finale.c:661` | `static void F_ArtScreenDrawer(void)` |
-| `F_BunnyScroll` | function | `progs/doomgeneric/f_finale.c:606` | `void F_BunnyScroll (void)` |
-| `F_CastDrawer` | function | `progs/doomgeneric/f_finale.c:541` | `void F_CastDrawer (void)` |
-| `F_CastPrint` | function | `progs/doomgeneric/f_finale.c:486` | `void F_CastPrint (char* text)` |
-| `F_CastResponder` | function | `progs/doomgeneric/f_finale.c:465` | `boolean F_CastResponder (event_t* ev)` |
-| `F_CastTicker` | function | `progs/doomgeneric/f_finale.c:358` | `void F_CastTicker (void)` |
-| `F_DrawPatchCol` | function | `progs/doomgeneric/f_finale.c:572` | `void F_DrawPatchCol ( int		x,   patch_t*	patch,   int		col )` |
-| `F_Drawer` | function | `progs/doomgeneric/f_finale.c:702` | `void F_Drawer (void)` |
-| `F_Responder` | function | `progs/doomgeneric/f_finale.c:160` | `boolean F_Responder (event_t *event)` |
-| `F_StartCast` | function | `progs/doomgeneric/f_finale.c:340` | `void F_StartCast (void)` |
-| `F_StartFinale` | function | `progs/doomgeneric/f_finale.c:108` | `void F_StartFinale (void)` |
-| `F_TextWrite` | function | `progs/doomgeneric/f_finale.c:227` | `void F_TextWrite (void)` |
+| `WIN_DEF_ROWS` | macro | `kernel/vga_fb.c:1071` | `#define WIN_DEF_ROWS` |
+| `WIN_DEF_X` | macro | `kernel/vga_fb.c:1072` | `#define WIN_DEF_X` |
+| `WIN_DEF_Y_PX` | macro | `kernel/vga_fb.c:1073` | `#define WIN_DEF_Y_PX` |
+| `WM_ELINE_SZ` | macro | `kernel/vga_fb.c:1106` | `#define WM_ELINE_SZ` |
+| `WM_MAX_TERMS` | macro | `kernel/vga_fb.c:1104` | `#define WM_MAX_TERMS` |
+| `act_nrows` | function | `kernel/vga_fb.c:411` | `static int act_nrows(void)` |
+| `alone` | function | `kernel/vga_fb.c:1543` | `* window alone (an unfocused graphics window minimizes to the taskbar,  * exactly like the hidden...` |
+| `app` | function | `kernel/vga_fb.c:1334` | `* a gfx child spawned from another gfx app (file -> vedit) keeps the * terminal focused, so its keys and wheel keep...` |
+| `blur_reserve` | function | `kernel/vga_fb.c:2299` | `static void blur_reserve(void)` |
+| `blur_usable` | function | `kernel/vga_fb.c:2317` | `static int blur_usable(int w, int h)` |
+| `buffer` | function | `kernel/vga_fb.c:3795` | `* owns the buffer (indices reset, render reads an empty ring). */ void term_clear(void)` |
+| `chrome_blur_counts` | function | `kernel/vga_fb.c:2291` | `void chrome_blur_counts(int *active, unsigned long *panels)` |
+| `chrome_color` | function | `kernel/vga_fb.c:2372` | `static unsigned long chrome_color(unsigned idx)` |
+| `chrome_corner_origin` | function | `kernel/vga_fb.c:2451` | `static void chrome_corner_origin(const chrome_win_t *c, int k, int *ox, int *oy)` |
+| `chrome_disc` | function | `kernel/vga_fb.c:2665` | `static void chrome_disc(int cx2, int cy2, int r2, unsigned long color, int alpha)` |
+| `chrome_frost_begin` | function | `kernel/vga_fb.c:2339` | `static const unsigned int *chrome_frost_begin(int x, int y, int w, int h)` |
+| `chrome_frost_buffer` | function | `kernel/vga_fb.c:2326` | `static void chrome_frost_buffer(unsigned int *px, int w, int h)` |
+| `chrome_frost_end` | function | `kernel/vga_fb.c:2357` | `static void chrome_frost_end(const unsigned int *frost)` |
+| `chrome_glass` | function | `kernel/vga_fb.c:2627` | `static void chrome_glass(int x, int y, int w, int h)` |
+| `chrome_glow` | function | `kernel/vga_fb.c:2703` | `static void chrome_glow(int x, int y, int w, int h)` |
+| `chrome_panel_coverage` | function | `kernel/vga_fb.c:2613` | `static int chrome_panel_coverage(int xx, int yy, int x, int y, int w, int h)` |
+| `chrome_profile_card` | function | `kernel/vga_fb.c:2724` | `static void chrome_profile_card(void)` |
+| `chrome_term_fill` | function | `kernel/vga_fb.c:2597` | `static int chrome_term_fill(void)` |
+| `chrome_tint_capture` | function | `kernel/vga_fb.c:2550` | `static void chrome_tint_capture(int idx, int x, int y, int w, int h)` |
+| `chrome_tint_live` | function | `kernel/vga_fb.c:2583` | `static const chrome_tint_t *chrome_tint_live(void)` |
+| `chrome_tint_t` | struct | `kernel/vga_fb.c:460` | `` |
+| `chrome_title_strip` | function | `kernel/vga_fb.c:2412` | `static int chrome_title_strip(int x, int y, int w, int focused)` |
+| `chrome_traffic_lights` | function | `kernel/vga_fb.c:2687` | `static int chrome_traffic_lights(int bx, int by)` |
+| `chrome_win_capture` | function | `kernel/vga_fb.c:2470` | `static void chrome_win_capture(int idx, int x, int y, int w, int h)` |
+| `chrome_win_cut` | function | `kernel/vga_fb.c:2500` | `static void chrome_win_cut(const chrome_win_t *c, int k)` |
+| `chrome_win_live` | function | `kernel/vga_fb.c:2521` | `static chrome_win_t *chrome_win_live(void)` |
+| `chrome_win_rect` | function | `kernel/vga_fb.c:2439` | `static int chrome_win_rect(int id, int *x, int *y, int *w, int *h)` |
+| `chrome_win_recut_bottom` | function | `kernel/vga_fb.c:2536` | `static void chrome_win_recut_bottom(int corner)` |
+| `chrome_win_t` | struct | `kernel/vga_fb.c:2428` | `` |
+| `chrome_wins_reset` | function | `kernel/vga_fb.c:2459` | `static void chrome_wins_reset(void)` |
+| `ci_eq` | function | `kernel/vga_fb.c:776` | `static int ci_eq(const char *a, const char *b)` |
+| `command` | function | `kernel/vga_fb.c:5609` | `* its launch command (config-driven, covers apps that never set a window * title);` |
+| `compositions` | function | `kernel/vga_fb.c:179` | `* compositions (an ISR tick composing inside a syscall composition) draw * into the same shadow and leave the...` |
+| `content` | function | `kernel/vga_fb.c:1408` | `* windows would share content (same prompt/output on both) and a park  * would alias src == dst. ...` |
+| `coordinates` | function | `kernel/vga_fb.c:916` | `* windows keep the exact historical coordinates (including outside the * window);` |
+| `desktop_shortcuts_draw` | function | `kernel/vga_fb.c:5486` | `void desktop_shortcuts_draw(void)` |
+| `desktop_shortcuts_hit_test` | function | `kernel/vga_fb.c:5635` | `const char *desktop_shortcuts_hit_test(int mx, int my)` |
+| `desktop_shortcuts_load` | function | `kernel/vga_fb.c:5162` | `void desktop_shortcuts_load(void)` |
+| `directly` | function | `kernel/vga_fb.c:2848` | `* RGB sources pack directly (quantized to the wallpaper cube in 8-bit). */ static void gfx_scale_...` |
+| `disp_clamp` | function | `kernel/vga_fb.c:422` | `static void disp_clamp(void)` |
+| `dock_bounce_counts` | function | `kernel/vga_fb.c:5284` | `void dock_bounce_counts(unsigned long *kicks, unsigned long *paints)` |
+| `dock_bounce_elapsed` | function | `kernel/vga_fb.c:5300` | `static unsigned long dock_bounce_elapsed(void)` |
+| `dock_bounce_live` | function | `kernel/vga_fb.c:5308` | `static int dock_bounce_live(void)` |
+| `dock_click_count` | function | `kernel/vga_fb.c:5294` | `void dock_click_count(unsigned long *edges)` |
+| `dock_hover_index` | function | `kernel/vga_fb.c:5257` | `static int dock_hover_index(int mx, int my)` |
+| `dock_icon_size` | function | `kernel/vga_fb.c:5397` | `static int dock_icon_size(int i, int level)` |
+| `dock_label_px` | function | `kernel/vga_fb.c:5073` | `static int dock_label_px(const struct desktop_shortcut *sc)` |
+| `dock_mag_counts` | function | `kernel/vga_fb.c:5419` | `void dock_mag_counts(int *level, unsigned long *paints)` |
+| `dock_mag_dirty` | function | `kernel/vga_fb.c:5408` | `static int dock_mag_dirty(void)` |
+| `dock_mag_level` | function | `kernel/vga_fb.c:5376` | `static int dock_mag_level(void)` |
+| `dock_mag_track` | function | `kernel/vga_fb.c:5385` | `static void dock_mag_track(int hover, int mx)` |
+| `dock_paint_backing` | function | `kernel/vga_fb.c:5479` | `static void dock_paint_backing(int x0, int y0, int dock_w, int dock_h, int with_shadow)` |
+| `dock_paint_hover` | function | `kernel/vga_fb.c:5582` | `static void dock_paint_hover(int hover)` |
+| `dock_paint_icon` | function | `kernel/vga_fb.c:5427` | `static void dock_paint_icon(int i, int hover, int size)` |
+| `dock_paint_icons` | function | `kernel/vga_fb.c:5459` | `static void dock_paint_icons(int hover)` |
+| `dock_pending_active` | function | `kernel/vga_fb.c:5358` | `int dock_pending_active(void)` |
+| `draw_scrollbar` | function | `kernel/vga_fb.c:3615` | `static void draw_scrollbar(void)` |
+| `draw_speaker_icon` | function | `kernel/vga_fb.c:3362` | `static void draw_speaker_icon(int x, int y, uint8_t color)` |
+| `draw_title_win` | function | `kernel/vga_fb.c:3292` | `static void draw_title_win(int idx, int focused)` |
+| `escapes` | function | `kernel/vga_fb.c:3873` | `* swallowing them here keeps the escapes (which the serial side needs)      * from printing as li...` |
+| `fb_bytes_per_pixel` | function | `kernel/vga_fb.c:163` | `int fb_bytes_per_pixel(void)` |
+| `fb_compose_begin` | function | `kernel/vga_fb.c:257` | `static int fb_compose_begin(void)` |
+| `fb_compose_end` | function | `kernel/vga_fb.c:270` | `static void fb_compose_end(int owner)` |
+| `fb_copy_bytes` | function | `kernel/vga_fb.c:197` | `static void fb_copy_bytes(volatile void *dst, const volatile void *src, unsigned long n)` |
+| `fb_fill_run` | function | `kernel/vga_fb.c:2028` | `static void fb_fill_run(int x, int y, int n, unsigned long px)` |
+| `fb_fill_u32` | function | `kernel/vga_fb.c:204` | `static void fb_fill_u32(volatile void *dst, unsigned int v, unsigned long n)` |
+| `fb_frame_bytes` | function | `kernel/vga_fb.c:213` | `static unsigned long fb_frame_bytes(void)` |
+| `fb_glyph` | function | `kernel/vga_fb.c:2088` | `static const uint8_t *fb_glyph(unsigned char c)` |
+| `fb_glyph_cp` | function | `kernel/vga_fb.c:2102` | `static const uint8_t *fb_glyph_cp(unsigned long cp)` |
+| `fb_pack_idx` | function | `kernel/vga_fb.c:1911` | `static unsigned long fb_pack_idx(unsigned idx)` |
+| `fb_present_shadow` | function | `kernel/vga_fb.c:243` | `static void fb_present_shadow(void)` |
+| `fb_read_packed` | function | `kernel/vga_fb.c:1947` | `unsigned long fb_read_packed(int x, int y)` |
+| `fb_read_row_packed` | function | `kernel/vga_fb.c:2006` | `void fb_read_row_packed(int x, int y, unsigned int *dst, int n)` |
+| `fb_shadow_ready` | function | `kernel/vga_fb.c:219` | `static int fb_shadow_ready(void)` |
+| `fb_user_bytes` | function | `kernel/vga_fb.c:110` | `unsigned long fb_user_bytes(void)` |
+| `fb_write_packed` | function | `kernel/vga_fb.c:1927` | `void fb_write_packed(int x, int y, unsigned long rgb)` |
+| `fb_write_row_packed` | function | `kernel/vga_fb.c:1976` | `void fb_write_row_packed(int x, int y, const unsigned int *src, int n)` |
+| `first` | function | `kernel/vga_fb.c:545` | `* screen ever showing it whole first (the old flash-then-melt). */ static unsigned int *fx_start_...` |
+| `flag` | function | `kernel/vga_fb.c:640` | `* is the minimized flag (the program keeps running, nothing composites);` |
+| `from` | function | `kernel/vga_fb.c:4451` | `* leaving returns to the view it came from (floating or tiled). Returns  * 0 on success, -1 witho...` |
+| `fx_plan_burn` | function | `kernel/vga_fb.c:527` | `static void fx_plan_burn(int x, int y, int w, int h)` |
+| `fx_plan_genie` | function | `kernel/vga_fb.c:533` | `static void fx_plan_genie(int x, int y, int w, int h, int tx, int ty, int reverse)` |
+| `gfx_animate` | function | `kernel/vga_fb.c:4353` | `static void gfx_animate(const wm_gfxview_rect_t *from, const wm_gfxview_rect_t *to,              ...` |
+| `gfx_changed_rows` | function | `kernel/vga_fb.c:3077` | `static void gfx_changed_rows(const volatile uint8_t *bb, int kind, int sw, int sh, int *r0, int *r1)` |
+| `gfx_compose` | function | `kernel/vga_fb.c:3048` | `static void gfx_compose(const volatile uint8_t *src, int kind, int sw, int sh,                   ...` |
+| `gfx_covers_screen` | function | `kernel/vga_fb.c:688` | `static int gfx_covers_screen(void)` |
+| `gfx_cursor_follow_idle` | function | `kernel/vga_fb.c:3210` | `static void gfx_cursor_follow_idle(void)` |
+| `gfx_drop_focus` | function | `kernel/vga_fb.c:4440` | `static void gfx_drop_focus(int source)` |
+| `gfx_float_frame` | function | `kernel/vga_fb.c:886` | `static int gfx_float_frame(wm_gfxview_rect_t *out)` |
+| `gfx_keep_bytes` | function | `kernel/vga_fb.c:702` | `static unsigned long gfx_keep_bytes(void)` |
+| `gfx_keep_save` | function | `kernel/vga_fb.c:714` | `static void gfx_keep_save(const volatile uint8_t *src, int kind, int sw, int sh)` |
+| `gfx_letterbox` | function | `kernel/vga_fb.c:3015` | `static void gfx_letterbox(const wm_gfxview_t *v)` |
+| `gfx_present` | function | `kernel/vga_fb.c:3194` | `static void gfx_present(const volatile uint8_t *bb, int kind, int sw, int sh)` |
+| `gfx_present_damage` | function | `kernel/vga_fb.c:3100` | `static int gfx_present_damage(const volatile uint8_t *bb, int kind, int sw, int sh, const wm_gfxv...` |
+| `gfx_prog_icon` | function | `kernel/vga_fb.c:789` | `static const uint8_t *gfx_prog_icon(void)` |
+| `gfx_scale_blit` | function | `kernel/vga_fb.c:3007` | `static void gfx_scale_blit(const volatile uint8_t *src, int kind, int sw, int sh,                ...` |
+| `gfx_scale_row_xrgb` | function | `kernel/vga_fb.c:2906` | `static void gfx_scale_row_xrgb(volatile uint8_t *row, const volatile unsigned *srow,             ...` |
+| `gfx_snap` | function | `kernel/vga_fb.c:4606` | `static void gfx_snap(int zone)` |
+| `gfx_src_bpp` | function | `kernel/vga_fb.c:694` | `static unsigned long gfx_src_bpp(int kind)` |
+| `gfx_task_icon` | function | `kernel/vga_fb.c:5614` | `static const uint8_t *gfx_task_icon(void)` |
+| `gfx_taskbar_rect` | function | `kernel/vga_fb.c:4403` | `static void gfx_taskbar_rect(wm_gfxview_rect_t *r)` |
+| `gfx_title` | function | `kernel/vga_fb.c:3034` | `static void gfx_title(const wm_gfxview_t *v)` |
+| `gfx_transition` | function | `kernel/vga_fb.c:1114` | `static void gfx_transition(const wm_gfxview_rect_t *from, int from_titled);` |
+| `gfx_view_cfg` | function | `kernel/vga_fb.c:679` | `static wm_gfxview_config_t gfx_view_cfg(void)` |
+| `gfx_view_for` | function | `kernel/vga_fb.c:860` | `static int gfx_view_for(int sw, int sh, wm_gfxview_t *v)` |
+| `gfx_view_in_rect` | function | `kernel/vga_fb.c:4334` | `static void gfx_view_in_rect(const wm_gfxview_rect_t *r, int titled, wm_gfxview_t *v)` |
+| `gfx_view_publish` | function | `kernel/vga_fb.c:872` | `static void gfx_view_publish(const wm_gfxview_t *v)` |
+| `icon_decode` | function | `kernel/vga_fb.c:5009` | `static const uint8_t *icon_decode(const char *path)` |
+| `icon_embedded` | function | `kernel/vga_fb.c:4989` | `static const uint8_t *icon_embedded(const char *name)` |
+| `icon_embedded_rgba` | function | `kernel/vga_fb.c:5045` | `static const uint8_t *icon_embedded_rgba(const uint8_t *idx)` |
+| `icon_nearest` | function | `kernel/vga_fb.c:4973` | `static int icon_nearest(int r, int g, int b)` |
+| `jelly_advance` | function | `kernel/vga_fb.c:4184` | `static void jelly_advance(void)` |
+| `jelly_arm` | function | `kernel/vga_fb.c:4058` | `static void jelly_arm(void)` |
+| `jelly_begin` | function | `kernel/vga_fb.c:4006` | `static void jelly_begin(int kind, int gx, int gy)` |
+| `jelly_cancel` | function | `kernel/vga_fb.c:3997` | `static void jelly_cancel(void)` |
+| `jelly_kick` | function | `kernel/vga_fb.c:4041` | `static void jelly_kick(int mx, int my)` |
+| `jelly_live` | function | `kernel/vga_fb.c:4050` | `static int jelly_live(void)` |
+| `jelly_present` | function | `kernel/vga_fb.c:4149` | `static void jelly_present(void)` |
+| `jelly_put_row` | function | `kernel/vga_fb.c:4094` | `static void jelly_put_row(int x, int y, const unsigned int *src, int n)` |
+| `jelly_rect` | function | `kernel/vga_fb.c:4018` | `static int jelly_rect(int *x, int *y, int *w, int *h)` |
+| `jelly_shadow_px` | function | `kernel/vga_fb.c:4084` | `static unsigned int jelly_shadow_px(int x, int y)` |
+| `jelly_tick` | function | `kernel/vga_fb.c:4197` | `static void jelly_tick(int held)` |
+| `jelly_try_present` | function | `kernel/vga_fb.c:4173` | `static int jelly_try_present(void)` |
+| `jelly_warp_band` | function | `kernel/vga_fb.c:4116` | `static void jelly_warp_band(void)` |
+| `letterbox` | function | `kernel/vga_fb.c:644` | `* present to repaint chrome plus letterbox (after a desktop redraw or a * view change);` |
+| `lg_alloc` | function | `kernel/vga_fb.c:373` | `static void lg_alloc(void)` |
+| `lg_get` | function | `kernel/vga_fb.c:345` | `static const char *lg_get(int i)` |
+| `lg_push` | function | `kernel/vga_fb.c:352` | `static void lg_push(const char *line, int len)` |
+| `line` | function | `kernel/vga_fb.c:3864` | `* display stale bytes left over from a longer previous line (e.g. the prompt  * would show the ta...` |
+| `line_at` | function | `kernel/vga_fb.c:440` | `static const char *line_at(int abs, int *off)` |
+| `line_nrows` | function | `kernel/vga_fb.c:404` | `static int line_nrows(int len)` |
+| `mouse_apply_wheel` | function | `kernel/vga_fb.c:5677` | `static void mouse_apply_wheel(int wheel, int step)` |
+| `mouse_drag_gfx` | function | `kernel/vga_fb.c:5701` | `static void mouse_drag_gfx(const wm_geom_config_t *gcfg, int mx, int my)` |
+| `mouse_drag_term` | function | `kernel/vga_fb.c:5758` | `static void mouse_drag_term(const wm_geom_config_t *gcfg, int win_w, int mx, int my, int gfx_cursor)` |
+| `mouse_focus_topmost` | function | `kernel/vga_fb.c:5650` | `static int mouse_focus_topmost(int mx, int my)` |
+| `mouse_scrollbar` | function | `kernel/vga_fb.c:5781` | `static void mouse_scrollbar(const wm_geom_config_t *gcfg, int mx, int my)` |
+| `path` | function | `kernel/vga_fb.c:5846` | `* present path (blit_gfx_buf) is the sole cursor painter. The tick * used to share the sprite state with it and...` |
+| `pipe_field` | function | `kernel/vga_fb.c:4955` | `static const char *pipe_field(const char *line, int idx, char *buf, int buflen)` |
+| `pointer` | function | `kernel/vga_fb.c:5698` | `* tiled window floats it at native size under the pointer (the grab point * keeps its relative position along the...` |
+| `render_blank_row` | function | `kernel/vga_fb.c:3651` | `static void render_blank_row(int vrow)` |
+| `render_row` | function | `kernel/vga_fb.c:3661` | `static void render_row(int vrow, int abs)` |
+| `shcmd_base` | function | `kernel/vga_fb.c:759` | `static void shcmd_base(const char *cmd, char *out, unsigned long cap)` |
+| `shortcut_cell_left` | function | `kernel/vga_fb.c:5155` | `static int shortcut_cell_left(int i)` |
+| `shortcut_draw_scaled` | function | `kernel/vga_fb.c:5218` | `static void shortcut_draw_scaled(const struct desktop_shortcut *sc,                              ...` |
+| `shortcuts_layout` | function | `kernel/vga_fb.c:5137` | `static void shortcuts_layout(void)` |
+| `state` | function | `kernel/vga_fb.c:5978` | `* ignores the button state (the arming press is consumed) and settles      * once on expiry, so t...` |
+| `strip_compose_begin` | function | `kernel/vga_fb.c:5534` | `static int strip_compose_begin(void)` |
+| `strip_compose_end` | function | `kernel/vga_fb.c:5545` | `static void strip_compose_end(int owner, int x, int y, int w, int h)` |
+| `taskbar` | function | `kernel/vga_fb.c:2800` | `* minimize hides the app to the taskbar (it never closes it), maximize  * toggles true fullscreen...` |
+| `taskbar_app_icon` | function | `kernel/vga_fb.c:3393` | `static void taskbar_app_icon(int x, int y, const uint8_t *px)` |
+| `taskbar_handle_click` | function | `kernel/vga_fb.c:3548` | `static void taskbar_handle_click(int mx, int my)` |
+| `taskbar_layout` | function | `kernel/vga_fb.c:3321` | `static void taskbar_layout(void)` |
+| `taskbar_logo` | function | `kernel/vga_fb.c:3385` | `static void taskbar_logo(int x, int y)` |
+| `taskbar_plate` | function | `kernel/vga_fb.c:3378` | `static void taskbar_plate(int x, int w, int active)` |
+| `taskbar_render` | function | `kernel/vga_fb.c:3434` | `static void taskbar_render(void)` |
+| `taskbar_render_buttons` | function | `kernel/vga_fb.c:3411` | `static void taskbar_render_buttons(int y)` |
+| `taskbar_text` | function | `kernel/vga_fb.c:3372` | `static void taskbar_text(int x, int max_w, const char *t, uint8_t col)` |
+| `taskbar_theme_cycle` | function | `kernel/vga_fb.c:3516` | `static void taskbar_theme_cycle(void)` |
+| `taskbar_tick` | function | `kernel/vga_fb.c:3460` | `static void taskbar_tick(void)` |
+| `term_close_default` | function | `kernel/vga_fb.c:4639` | `static void term_close_default(void)` |
+| `term_finish_layout` | function | `kernel/vga_fb.c:4723` | `static void term_finish_layout(void)` |
+| `term_max_cols` | function | `kernel/vga_fb.c:4714` | `static int term_max_cols(void)` |
+| `term_max_rows` | function | `kernel/vga_fb.c:4718` | `static int term_max_rows(void)` |
+| `term_paint_begin` | function | `kernel/vga_fb.c:3726` | `static int term_paint_begin(void)` |
+| `term_paint_end` | function | `kernel/vga_fb.c:3735` | `static void term_paint_end(int state, int x, int y, int w, int h)` |
+| `term_recalc` | function | `kernel/vga_fb.c:3266` | `static void term_recalc(void)` |
+| `term_render` | function | `kernel/vga_fb.c:3758` | `static void term_render(void)` |
+| `term_render_active` | function | `kernel/vga_fb.c:3812` | `static void term_render_active(void)` |
+| `term_render_paced` | function | `kernel/vga_fb.c:3777` | `static void term_render_paced(void)` |
+| `term_toggle_fullscreen` | function | `kernel/vga_fb.c:4547` | `static void term_toggle_fullscreen(void)` |
+| `term_toggle_minimize` | function | `kernel/vga_fb.c:4570` | `static void term_toggle_minimize(void)` |
+| `term_under_gfx` | function | `kernel/vga_fb.c:3705` | `static int term_under_gfx(void)` |
+| `termwin_t` | struct | `kernel/vga_fb.c:1116` | `` |
+| `title_text` | function | `kernel/vga_fb.c:2235` | `static void title_text(int x, int y, int w, const char *title)` |
+| `total_rows` | function | `kernel/vga_fb.c:414` | `static int total_rows(void)` |
+| `tw_hit` | function | `kernel/vga_fb.c:1791` | `static int tw_hit(int i, int mx, int my)` |
+| `tw_park` | function | `kernel/vga_fb.c:1173` | `static void tw_park(int i)` |
+| `tw_select` | function | `kernel/vga_fb.c:1264` | `static void tw_select(int i)` |
+| `tw_unpark` | function | `kernel/vga_fb.c:1204` | `static void tw_unpark(int i)` |
+| `vga_fb_act_empty` | function | `kernel/vga_fb.c:1731` | `int vga_fb_act_empty(void)` |
+| `vga_fb_blit_gfx_window` | function | `kernel/vga_fb.c:3223` | `void vga_fb_blit_gfx_window(void)` |
+| `vga_fb_blit_nk_rgb_window` | function | `kernel/vga_fb.c:3238` | `void vga_fb_blit_nk_rgb_window(void)` |
+| `vga_fb_blit_nk_window` | function | `kernel/vga_fb.c:3232` | `void vga_fb_blit_nk_window(void)` |
+| `vga_fb_blit_xrgb_window` | function | `kernel/vga_fb.c:3242` | `int vga_fb_blit_xrgb_window(long w, long h)` |
+| `vga_fb_boot_config` | function | `kernel/vga_fb.c:134` | `void vga_fb_boot_config(void)` |
+| `vga_fb_boot_history_to_active` | function | `kernel/vga_fb.c:1393` | `static void vga_fb_boot_history_to_active(void)` |
+| `vga_fb_card_show` | function | `kernel/vga_fb.c:5085` | `void vga_fb_card_show(int on)` |
+| `vga_fb_card_shown` | function | `kernel/vga_fb.c:5084` | `int vga_fb_card_shown(void)` |
+| `vga_fb_char` | function | `kernel/vga_fb.c:2202` | `void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg)` |
+| `vga_fb_clamp_mode` | function | `kernel/vga_fb.c:126` | `void vga_fb_clamp_mode(void)` |
+| `vga_fb_clear` | function | `kernel/vga_fb.c:2124` | `void vga_fb_clear(void)` |
+| `vga_fb_clear_prompt` | function | `kernel/vga_fb.c:1740` | `void vga_fb_clear_prompt(void)` |
+| `vga_fb_close_active` | function | `kernel/vga_fb.c:4655` | `int vga_fb_close_active(void)` |
+| `vga_fb_cp` | function | `kernel/vga_fb.c:2168` | `static void vga_fb_cp(int col, int row, unsigned long cp, uint8_t fg, uint8_t bg)` |
+| `vga_fb_dock_show` | function | `kernel/vga_fb.c:5079` | `void vga_fb_dock_show(int on)` |
+| `vga_fb_dock_shown` | function | `kernel/vga_fb.c:5078` | `int vga_fb_dock_shown(void)` |
+| `vga_fb_draw_desktop` | function | `kernel/vga_fb.c:4220` | `void vga_fb_draw_desktop(void)` |
+| `vga_fb_focus_event` | function | `kernel/vga_fb.c:1158` | `const wm_notify_event_t *vga_fb_focus_event(void)` |
+| `vga_fb_focus_get` | function | `kernel/vga_fb.c:1276` | `int vga_fb_focus_get(void)` |
+| `vga_fb_focus_id` | function | `kernel/vga_fb.c:1358` | `int vga_fb_focus_id(int id)` |
+| `vga_fb_focus_next` | function | `kernel/vga_fb.c:1293` | `void vga_fb_focus_next(void)` |
+| `vga_fb_focus_report` | function | `kernel/vga_fb.c:1164` | `void vga_fb_focus_report(int before, int source)` |
+| `vga_fb_gfx_area` | function | `kernel/vga_fb.c:3249` | `void vga_fb_gfx_area(int *w, int *h)` |
+| `vga_fb_gfx_cursor_draw` | function | `kernel/vga_fb.c:944` | `static void vga_fb_gfx_cursor_draw(void)` |
+| `vga_fb_gfx_cursor_erase` | function | `kernel/vga_fb.c:934` | `static void vga_fb_gfx_cursor_erase(void)` |
+| `vga_fb_gfx_map_mouse` | function | `kernel/vga_fb.c:919` | `void vga_fb_gfx_map_mouse(int *x, int *y)` |
+| `vga_fb_gfx_origin` | function | `kernel/vga_fb.c:902` | `void vga_fb_gfx_origin(int *x, int *y)` |
+| `vga_fb_gfx_set_hidden` | function | `kernel/vga_fb.c:4485` | `int vga_fb_gfx_set_hidden(int hide)` |
+| `vga_fb_gfx_view_name` | function | `kernel/vga_fb.c:4535` | `const char *vga_fb_gfx_view_name(void)` |
+| `vga_fb_glyph` | function | `kernel/vga_fb.c:2111` | `const unsigned char *vga_fb_glyph(unsigned long cp)` |
+| `vga_fb_hide_text_cursor` | function | `kernel/vga_fb.c:3944` | `void vga_fb_hide_text_cursor(void)` |
+| `vga_fb_history_page` | function | `kernel/vga_fb.c:6118` | `void vga_fb_history_page(int dir)` |
+| `vga_fb_icon` | function | `kernel/vga_fb.c:5043` | `const unsigned char *vga_fb_icon(const char *path)` |
+| `vga_fb_init` | function | `kernel/vga_fb.c:6130` | `void vga_fb_init(void)` |
+| `vga_fb_is_fullscreen` | function | `kernel/vga_fb.c:4601` | `int vga_fb_is_fullscreen(void)` |
+| `vga_fb_is_minimized` | function | `kernel/vga_fb.c:4600` | `int vga_fb_is_minimized(void)` |
+| `vga_fb_layout_cycle` | function | `kernel/vga_fb.c:1509` | `void vga_fb_layout_cycle(void)` |
+| `vga_fb_layout_get` | function | `kernel/vga_fb.c:1525` | `int vga_fb_layout_get(void)` |
+| `vga_fb_layout_name` | function | `kernel/vga_fb.c:1531` | `const char *vga_fb_layout_name(void)` |
+| `vga_fb_layout_set` | function | `kernel/vga_fb.c:1498` | `int vga_fb_layout_set(int mode)` |
+| `vga_fb_list_windows` | function | `kernel/vga_fb.c:1673` | `void vga_fb_list_windows(void)` |
+| `vga_fb_mouse_init` | function | `kernel/vga_fb.c:6059` | `void vga_fb_mouse_init(void)` |
+| `vga_fb_mouse_tick` | function | `kernel/vga_fb.c:5824` | `void vga_fb_mouse_tick(void)` |
+| `vga_fb_move_terminal` | function | `kernel/vga_fb.c:4669` | `void vga_fb_move_terminal(int dx, int dy)` |
+| `vga_fb_note_prompt` | function | `kernel/vga_fb.c:1735` | `void vga_fb_note_prompt(void)` |
+| `vga_fb_nterms_get` | function | `kernel/vga_fb.c:1277` | `int vga_fb_nterms_get(void)` |
+| `vga_fb_overlay_paint` | function | `kernel/vga_fb.c:5563` | `void vga_fb_overlay_paint(int x, int y, int w, int h, void (*paint)(void))` |
+| `vga_fb_park_line` | function | `kernel/vga_fb.c:1761` | `void vga_fb_park_line(const char *b, int p)` |
+| `vga_fb_pixel` | function | `kernel/vga_fb.c:2114` | `void vga_fb_pixel(int x, int y, uint8_t color)` |
+| `vga_fb_pixel_rgb` | function | `kernel/vga_fb.c:2149` | `void vga_fb_pixel_rgb(int x, int y, uint8_t r, uint8_t g, uint8_t b)` |
+| `vga_fb_poll_tick` | function | `kernel/vga_fb.c:5814` | `void vga_fb_poll_tick(void)` |
+| `vga_fb_prompt_live` | function | `kernel/vga_fb.c:1754` | `int vga_fb_prompt_live(void)` |
+| `vga_fb_prompted` | function | `kernel/vga_fb.c:1745` | `int vga_fb_prompted(void)` |
+| `vga_fb_ps2_owner` | function | `kernel/vga_fb.c:2774` | `int vga_fb_ps2_owner(int pid)` |
+| `vga_fb_puts_term` | function | `kernel/vga_fb.c:3930` | `void vga_fb_puts_term(const char *s)` |
+| `vga_fb_read_rgb` | function | `kernel/vga_fb.c:1971` | `unsigned long vga_fb_read_rgb(int x, int y)` |
+| `vga_fb_rect` | function | `kernel/vga_fb.c:2134` | `void vga_fb_rect(int x, int y, int w, int h, uint8_t color)` |
+| `vga_fb_rect_rgb` | function | `kernel/vga_fb.c:2158` | `void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b)` |
+| `vga_fb_reset_default` | function | `kernel/vga_fb.c:4777` | `void vga_fb_reset_default(void)` |
+| `vga_fb_resize` | function | `kernel/vga_fb.c:4757` | `void vga_fb_resize(int dcols, int drows)` |
+| `vga_fb_set_gfx_mode` | function | `kernel/vga_fb.c:802` | `void vga_fb_set_gfx_mode(int on)` |
+| `vga_fb_set_gfx_palette` | function | `kernel/vga_fb.c:1897` | `void vga_fb_set_gfx_palette(const unsigned char *pal)` |
+| `vga_fb_set_gfx_program` | function | `kernel/vga_fb.c:740` | `void vga_fb_set_gfx_program(const char *name)` |
+| `vga_fb_set_palette` | function | `kernel/vga_fb.c:2068` | `static void vga_fb_set_palette(void)` |
+| `vga_fb_set_resolution` | function | `kernel/vga_fb.c:114` | `int vga_fb_set_resolution(int w, int h)` |
+| `vga_fb_snap_window` | function | `kernel/vga_fb.c:4729` | `void vga_fb_snap_window(int zone)` |
+| `vga_fb_str` | function | `kernel/vga_fb.c:2208` | `void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg)` |
+| `vga_fb_term_color` | function | `kernel/vga_fb.c:5100` | `void vga_fb_term_color(int choice)` |
+| `vga_fb_term_color_get` | function | `kernel/vga_fb.c:5099` | `int vga_fb_term_color_get(void)` |
+| `vga_fb_term_default` | function | `kernel/vga_fb.c:5119` | `void vga_fb_term_default(int cols, int rows)` |
+| `vga_fb_term_feed` | function | `kernel/vga_fb.c:397` | `void vga_fb_term_feed(const char *line, int len)` |
+| `vga_fb_term_flush` | function | `kernel/vga_fb.c:3786` | `void vga_fb_term_flush(void)` |
+| `vga_fb_term_font` | function | `kernel/vga_fb.c:5111` | `void vga_fb_term_font(int small)` |
+| `vga_fb_term_font_get` | function | `kernel/vga_fb.c:5110` | `int vga_fb_term_font_get(void)` |
+| `vga_fb_term_ring_init` | function | `kernel/vga_fb.c:389` | `void vga_fb_term_ring_init(void)` |
+| `vga_fb_term_stale` | function | `kernel/vga_fb.c:3782` | `int vga_fb_term_stale(int now)` |
+| `vga_fb_text_cursor` | function | `kernel/vga_fb.c:3936` | `void vga_fb_text_cursor(int col)` |
+| `vga_fb_theme_name` | function | `kernel/vga_fb.c:3476` | `int vga_fb_theme_name(char *dst, int cap)` |
+| `vga_fb_theme_set` | function | `kernel/vga_fb.c:3494` | `int vga_fb_theme_set(const char *name)` |
+| `vga_fb_toggle_fullscreen` | function | `kernel/vga_fb.c:4559` | `void vga_fb_toggle_fullscreen(void)` |
+| `vga_fb_toggle_minimize` | function | `kernel/vga_fb.c:4592` | `void vga_fb_toggle_minimize(void)` |
+| `vga_fb_unpark_line` | function | `kernel/vga_fb.c:1776` | `int vga_fb_unpark_line(char *b, int *p)` |
+| `vga_fb_wait_tick` | function | `kernel/vga_fb.c:5810` | `void vga_fb_wait_tick(void)` |
+| `vga_fb_wallpaper_name` | function | `kernel/vga_fb.c:4836` | `const char *vga_fb_wallpaper_name(void)` |
+| `vga_fb_wallpaper_set` | function | `kernel/vga_fb.c:4897` | `int vga_fb_wallpaper_set(const char *name)` |
+| `vga_fb_xrgb_want` | function | `kernel/vga_fb.c:708` | `unsigned long vga_fb_xrgb_want(void)` |
+| `wall_level` | function | `kernel/vga_fb.c:2054` | `static int wall_level(int v)` |
+| `wallpaper_draw` | function | `kernel/vga_fb.c:4917` | `static void wallpaper_draw(void)` |
+| `wallpaper_ensure` | function | `kernel/vga_fb.c:4838` | `static void wallpaper_ensure(void)` |
+| `wallpaper_packed` | function | `kernel/vga_fb.c:4933` | `static int wallpaper_packed(int x, int y, unsigned int *out)` |
+| `wallpaper_rect` | function | `kernel/vga_fb.c:5507` | `static void wallpaper_rect(int x0, int y0, int w, int h)` |
+| `wallpaper_usable` | function | `kernel/vga_fb.c:4892` | `static int wallpaper_usable(void)` |
+| `wm_buttons_hit` | function | `kernel/vga_fb.c:2754` | `static int wm_buttons_hit(int mx, int my, int win_x, int win_y, int win_w)` |
+| `wm_clear_close` | function | `kernel/vga_fb.c:2770` | `void wm_clear_close(void)` |
+| `wm_close_pending` | function | `kernel/vga_fb.c:2769` | `int wm_close_pending(void)` |
+| `wm_drag_reset` | function | `kernel/vga_fb.c:87` | `static void wm_drag_reset(void)` |
+| `wm_draw_buttons` | function | `kernel/vga_fb.c:2242` | `static void wm_draw_buttons(int px, int py, int win_w, uint8_t fg, uint8_t bg)` |
+| `wm_emit_focus_moved` | function | `kernel/vga_fb.c:1146` | `static void wm_emit_focus_moved(int before, int source)` |
+| `wm_event_cfg` | function | `kernel/vga_fb.c:78` | `static wm_event_config_t wm_event_cfg(void)` |
+| `wm_focus_cursor_sync` | function | `kernel/vga_fb.c:1139` | `static void wm_focus_cursor_sync(const wm_notify_event_t *e)` |
+| `wm_geom_cfg` | function | `kernel/vga_fb.c:67` | `static wm_geom_config_t wm_geom_cfg(void)` |
+| `wm_gfx_focus_sync` | function | `kernel/vga_fb.c:1339` | `static void wm_gfx_focus_sync(int on)` |
+| `wm_gfx_mode_active` | function | `kernel/vga_fb.c:2771` | `int wm_gfx_mode_active(void)` |
+| `wm_init_once` | function | `kernel/vga_fb.c:1239` | `static void wm_init_once(void)` |
+| `wm_snapshot_state` | function | `kernel/vga_fb.c:1280` | `static void wm_snapshot_state(wm_focus_state_t *st)` |
+| `fx_wait_until` | function | `kernel/vga_fx.c:40` | `static void fx_wait_until(unsigned long deadline)` |
+| `once` | function | `kernel/vga_fx.c:95` | `* once (prev[] tracks the revealed frontier per column), then the final  * restore guarantees the...` |
+| `vga_fx_enabled` | function | `kernel/vga_fx.c:32` | `int vga_fx_enabled(void)` |
+| `vga_fx_free` | function | `kernel/vga_fx.c:82` | `void vga_fx_free(unsigned int *buf)` |
+| `vga_fx_melt_from_black` | function | `kernel/vga_fx.c:164` | `void vga_fx_melt_from_black(int x, int y, int w, int h, const unsigned int *newb)` |
+| `vga_fx_melt_rect` | function | `kernel/vga_fx.c:155` | `void vga_fx_melt_rect(int x, int y, int w, int h,     const unsigned int *oldb, const unsigned in...` |
+| `vga_fx_restore_rect` | function | `kernel/vga_fx.c:68` | `void vga_fx_restore_rect(int x, int y, int w, int h, const unsigned int *buf)` |
+| `vga_fx_set_enabled` | function | `kernel/vga_fx.c:27` | `void vga_fx_set_enabled(int on)` |
+| `vga_fx_snap_rect` | function | `kernel/vga_fx.c:46` | `unsigned int *vga_fx_snap_rect(int x, int y, int w, int h)` |
+| `Client` | class | `mcp/mcp_dbg_driver.py:15` | `class Client` |
+| `__init__` | method | `mcp/mcp_dbg_driver.py:16` | `def __init__(self)` |
+| `close` | method | `mcp/mcp_dbg_driver.py:54` | `def close(self)` |
+| `main` | function | `mcp/mcp_dbg_driver.py:64` | `def main()` |
+| `request` | method | `mcp/mcp_dbg_driver.py:28` | `def request(self, method, params)` |
+| `tool` | method | `mcp/mcp_dbg_driver.py:46` | `def tool(self, name, params)` |
+| `Client` | class | `mcp/mcp_dogfood.py:19` | `class Client` |
+| `__init__` | method | `mcp/mcp_dogfood.py:20` | `def __init__(self, addons_dir)` |
+| `close` | method | `mcp/mcp_dogfood.py:68` | `def close(self)` |
+| `main` | function | `mcp/mcp_dogfood.py:78` | `def main()` |
+| `request` | method | `mcp/mcp_dogfood.py:40` | `def request(self, method, params)` |
+| `tool` | method | `mcp/mcp_dogfood.py:58` | `def tool(self, name, params)` |
+| `AddonError` | class | `mcp/minios_addons.py:56` | `class AddonError(Exception)` |
+| `AddonState` | class | `mcp/minios_addons.py:377` | `class AddonState` |
+| `__init__` | method | `mcp/minios_addons.py:380` | `def __init__(self, path)` |
+| `_clean` | function | `mcp/minios_addons.py:62` | `def _clean(s)` |
+| `_unquote` | function | `mcp/minios_addons.py:66` | `def _unquote(v)` |
+| `exit_code_of` | function | `mcp/minios_addons.py:372` | `def exit_code_of(text)` |
+| `fail` | function | `mcp/minios_addons.py:85` | `def fail(lineno, why)` |
+| `install_addon` | function | `mcp/minios_addons.py:401` | `def install_addon(session, addon, cfg)` |
+| `load` | method | `mcp/minios_addons.py:383` | `def load(self)` |
+| `load_addons_dir` | function | `mcp/minios_addons.py:323` | `def load_addons_dir(addons_dir)` |
+| `parse_addon_yaml` | function | `mcp/minios_addons.py:73` | `def parse_addon_yaml(text)` |
+| `save` | method | `mcp/minios_addons.py:393` | `def save(self, addons)` |
+| `split_for_editor` | function | `mcp/minios_addons.py:347` | `def split_for_editor(text)` |
+| `validate_addon` | function | `mcp/minios_addons.py:205` | `def validate_addon(addon, source)` |
+| `validate_addon_path` | function | `mcp/minios_addons.py:295` | `def validate_addon_path(path)` |
+| `validate_shell_line` | function | `mcp/minios_addons.py:309` | `def validate_shell_line(line)` |
+| `LogBuffer` | class | `mcp/minios_mcp.py:146` | `class LogBuffer` |
+| `MCPServer` | class | `mcp/minios_mcp.py:731` | `class MCPServer` |
+| `MiniOSSession` | class | `mcp/minios_mcp.py:216` | `class MiniOSSession` |
+| `RPCError` | class | `mcp/minios_mcp.py:137` | `class RPCError(Exception)` |
+| `ToolError` | class | `mcp/minios_mcp.py:131` | `class ToolError(Exception)` |
+| `__init__` | method | `mcp/minios_mcp.py:140` | `def __init__(self, code, message)` |
+| `__init__` | method | `mcp/minios_mcp.py:149` | `def __init__(self, cap)` |
+| `__init__` | method | `mcp/minios_mcp.py:219` | `def __init__(self, cfg)` |
+| `__init__` | method | `mcp/minios_mcp.py:734` | `def __init__(self, cfg)` |
+| `_addon_install` | method | `mcp/minios_mcp.py:863` | `def _addon_install(self, args)` |
+| `_addons_list` | method | `mcp/minios_mcp.py:842` | `def _addons_list(self)` |
+| `_call` | method | `mcp/minios_mcp.py:779` | `def _call(self, params)` |
+| `_cleanup_parts` | method | `mcp/minios_mcp.py:493` | `def _cleanup_parts(self, parts)` |
+| `_close_pty` | method | `mcp/minios_mcp.py:329` | `def _close_pty(self)` |
+| `_dispatch` | method | `mcp/minios_mcp.py:796` | `def _dispatch(self, name, args)` |
+| `_drop_pidfile` | method | `mcp/minios_mcp.py:278` | `def _drop_pidfile(self)` |
+| `_find_locked` | method | `mcp/minios_mcp.py:206` | `def _find_locked(self, marker, start)` |
+| `_handle` | method | `mcp/minios_mcp.py:746` | `def _handle(self, line)` |
+| `_initialize` | method | `mcp/minios_mcp.py:772` | `def _initialize(self, params)` |
+| `_read_loop` | method | `mcp/minios_mcp.py:319` | `def _read_loop(self)` |
+| `_reap_stale` | method | `mcp/minios_mcp.py:242` | `def _reap_stale(self)` |
+| `_reply` | method | `mcp/minios_mcp.py:884` | `def _reply(self, msg)` |
+| `_write_editor_line` | method | `mcp/minios_mcp.py:348` | `def _write_editor_line(self, line)` |
+| `_write_line` | method | `mcp/minios_mcp.py:339` | `def _write_line(self, line)` |
+| `append` | method | `mcp/minios_mcp.py:155` | `def append(self, data)` |
+| `boot` | method | `mcp/minios_mcp.py:284` | `def boot(self, timeout_ms)` |
+| `booted` | method | `mcp/minios_mcp.py:230` | `def booted(self)` |
+| `bytes_from` | method | `mcp/minios_mcp.py:163` | `def bytes_from(self, pos)` |
+| `cat` | method | `mcp/minios_mcp.py:447` | `def cat(self, path)` |
+| `cat_body` | method | `mcp/minios_mcp.py:464` | `def cat_body(self, path, missing_ok)` |
+| `clamp_timeout` | function | `mcp/minios_mcp.py:89` | `def clamp_timeout(ms)` |
+| `close` | method | `mcp/minios_mcp.py:576` | `def close(self)` |
+| `env_config` | function | `mcp/minios_mcp.py:71` | `def env_config()` |
+| `expect` | method | `mcp/minios_mcp.py:367` | `def expect(self, marker, timeout_ms)` |
+| `find` | method | `mcp/minios_mcp.py:175` | `def find(self, marker, start)` |
+| `main` | function | `mcp/minios_mcp.py:888` | `def main()` |
+| `poweroff` | method | `mcp/minios_mcp.py:537` | `def poweroff(self, timeout_ms)` |
+| `run` | method | `mcp/minios_mcp.py:738` | `def run(self)` |
+| `run_python` | method | `mcp/minios_mcp.py:453` | `def run_python(self, script, args, timeout_ms)` |
+| `run_test` | method | `mcp/minios_mcp.py:391` | `def run_test(self, commands, expect, refute, timeout_ms)` |
+| `send` | method | `mcp/minios_mcp.py:356` | `def send(self, line, timeout_ms)` |
+| `snapshot` | method | `mcp/minios_mcp.py:381` | `def snapshot(self, max_bytes)` |
+| `status` | method | `mcp/minios_mcp.py:233` | `def status(self)` |
+| `subprocess_launch` | function | `mcp/minios_mcp.py:580` | `def subprocess_launch(cfg, slave_fd)` |
+| `terminate` | method | `mcp/minios_mcp.py:557` | `def terminate(self)` |
+| `text_from` | method | `mcp/minios_mcp.py:168` | `def text_from(self, pos, end)` |
+| `validate_content` | function | `mcp/minios_mcp.py:118` | `def validate_content(text)` |
+| `validate_path` | function | `mcp/minios_mcp.py:102` | `def validate_path(name)` |
+| `wait_for` | method | `mcp/minios_mcp.py:179` | `def wait_for(self, marker, start, timeout_ms)` |
+| `wait_for_any` | method | `mcp/minios_mcp.py:192` | `def wait_for_any(self, markers, start, timeout_ms)` |
+| `write` | method | `mcp/minios_mcp.py:500` | `def write(self, path, content)` |
+| `run_one` | function | `mcp/mutate_mcp.sh:116` | `` |
+| `FakeOS` | class | `mcp/test_minios_mcp.py:642` | `class FakeOS` |
+| `MCPServer` | class | `mcp/test_minios_mcp.py:58` | `class MCPServer` |
+| `TestAddonBDD` | class | `mcp/test_minios_mcp.py:844` | `class TestAddonBDD(_ConsoleBDDBase)` |
+| `TestAddonHelpers` | class | `mcp/test_minios_mcp.py:602` | `class TestAddonHelpers(TestCase)` |
+| `TestAddonInstall` | class | `mcp/test_minios_mcp.py:708` | `class TestAddonInstall(TestCase)` |
+| `TestAddonYaml` | class | `mcp/test_minios_mcp.py:480` | `class TestAddonYaml(TestCase)` |
+| `TestLogBuffer` | class | `mcp/test_minios_mcp.py:254` | `class TestLogBuffer(TestCase)` |
+| `TestMiniOSBDD` | class | `mcp/test_minios_mcp.py:342` | `class TestMiniOSBDD(_ConsoleBDDBase)` |
+| `TestProtocol` | class | `mcp/test_minios_mcp.py:141` | `class TestProtocol(TestCase)` |
+| `TestValidation` | class | `mcp/test_minios_mcp.py:205` | `class TestValidation(TestCase)` |
+| `_ConsoleBDDBase` | class | `mcp/test_minios_mcp.py:306` | `class _ConsoleBDDBase(TestCase)` |
+| `__init__` | method | `mcp/test_minios_mcp.py:61` | `def __init__(self, env_extra)` |
+| `__init__` | method | `mcp/test_minios_mcp.py:645` | `def __init__(self, exit_codes)` |
+| `_cleanup_parts` | method | `mcp/test_minios_mcp.py:702` | `def _cleanup_parts(self, parts)` |
+| `_read_response` | method | `mcp/test_minios_mcp.py:96` | `def _read_response(self)` |
+| `_roundtrip` | method | `mcp/test_minios_mcp.py:102` | `def _roundtrip(self, msg)` |
+| `_toolerror` | class | `mcp/test_minios_mcp.py:697` | `class _toolerror(Exception)` |
+| `boot` | method | `mcp/test_minios_mcp.py:655` | `def boot(self, timeout_ms)` |
+| `booted` | method | `mcp/test_minios_mcp.py:652` | `def booted(self)` |
+| `broken_cat` | function | `mcp/test_minios_mcp.py:786` | `def broken_cat(path, missing_ok)` |
+| `cat_body` | method | `mcp/test_minios_mcp.py:690` | `def cat_body(self, path, missing_ok)` |
+| `close` | method | `mcp/test_minios_mcp.py:120` | `def close(self)` |
+| `guard_server` | method | `mcp/test_minios_mcp.py:315` | `def guard_server(cls)` |
+| `guarded` | function | `mcp/test_minios_mcp.py:318` | `def guarded(name, params)` |
+| `have_qemu` | function | `mcp/test_minios_mcp.py:52` | `def have_qemu()` |
+| `initialize` | method | `mcp/test_minios_mcp.py:80` | `def initialize(self)` |
+| `load_module` | function | `mcp/test_minios_mcp.py:29` | `def load_module()` |
+| `make_addon` | method | `mcp/test_minios_mcp.py:747` | `def make_addon(self)` |
+| `raw` | method | `mcp/test_minios_mcp.py:91` | `def raw(self, line)` |
+| `request` | method | `mcp/test_minios_mcp.py:84` | `def request(self, method, params)` |
+| `send` | method | `mcp/test_minios_mcp.py:666` | `def send(self, line, timeout_ms)` |
+| `setUp` | method | `mcp/test_minios_mcp.py:336` | `def setUp(self)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:143` | `def setUpClass(cls)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:207` | `def setUpClass(cls)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:256` | `def setUpClass(cls)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:344` | `def setUpClass(cls)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:482` | `def setUpClass(cls)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:604` | `def setUpClass(cls)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:710` | `def setUpClass(cls)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:848` | `def setUpClass(cls)` |
+| `tearDownClass` | method | `mcp/test_minios_mcp.py:149` | `def tearDownClass(cls)` |
+| `tearDownClass` | method | `mcp/test_minios_mcp.py:351` | `def tearDownClass(cls)` |
+| `tearDownClass` | method | `mcp/test_minios_mcp.py:742` | `def tearDownClass(cls)` |
+| `tearDownClass` | method | `mcp/test_minios_mcp.py:886` | `def tearDownClass(cls)` |
+| `test_addons_list` | method | `mcp/test_minios_mcp.py:894` | `def test_addons_list(self)` |
+| `test_bad_indent_rejected` | method | `mcp/test_minios_mcp.py:510` | `def test_bad_indent_rejected(self)` |
+| `test_bad_kind_rejected` | method | `mcp/test_minios_mcp.py:564` | `def test_bad_kind_rejected(self)` |
+| `test_bounds` | method | `mcp/test_minios_mcp.py:261` | `def test_bounds(self)` |
+| `test_cat_body_drops_console_framing` | method | `mcp/test_minios_mcp.py:292` | `def test_cat_body_drops_console_framing(self)` |
+| `test_content_accepts_ascii` | method | `mcp/test_minios_mcp.py:223` | `def test_content_accepts_ascii(self)` |
+| `test_content_rejects_non_printable` | method | `mcp/test_minios_mcp.py:226` | `def test_content_rejects_non_printable(self)` |
+| `test_cursor_prevents_stale_match` | method | `mcp/test_minios_mcp.py:275` | `def test_cursor_prevents_stale_match(self)` |
+| `test_editor_prompt_forms_cover_kernel_markers` | method | `mcp/test_minios_mcp.py:298` | `def test_editor_prompt_forms_cover_kernel_markers(self)` |
+| `test_exit_code_of` | method | `mcp/test_minios_mcp.py:629` | `def test_exit_code_of(self)` |
+| `test_find_and_total` | method | `mcp/test_minios_mcp.py:268` | `def test_find_and_total(self)` |
+| `test_host_kind_accepts_empty_files` | method | `mcp/test_minios_mcp.py:541` | `def test_host_kind_accepts_empty_files(self)` |
+| `test_host_kind_requires_artifact` | method | `mcp/test_minios_mcp.py:572` | `def test_host_kind_requires_artifact(self)` |
+| `test_initialize` | method | `mcp/test_minios_mcp.py:152` | `def test_initialize(self)` |
+| `test_install_build_failure_aborts` | method | `mcp/test_minios_mcp.py:835` | `def test_install_build_failure_aborts(self)` |
+| `test_install_fixture` | method | `mcp/test_minios_mcp.py:900` | `def test_install_fixture(self)` |
+| `test_install_mismatch_aborts_and_cleans` | method | `mcp/test_minios_mcp.py:782` | `def test_install_mismatch_aborts_and_cleans(self)` |
+| `test_install_multi_chunk_reassembly` | method | `mcp/test_minios_mcp.py:796` | `def test_install_multi_chunk_reassembly(self)` |
+| `test_install_refuses_host_before_touching_session` | method | `mcp/test_minios_mcp.py:586` | `def test_install_refuses_host_before_touching_session(self)` |
+| `test_install_success` | method | `mcp/test_minios_mcp.py:769` | `def test_install_success(self)` |
+| `test_install_unknown_addon_fails` | method | `mcp/test_minios_mcp.py:909` | `def test_install_unknown_addon_fails(self)` |
+| `test_install_verify_failure_aborts` | method | `mcp/test_minios_mcp.py:828` | `def test_install_verify_failure_aborts(self)` |
+| `test_malformed_json` | method | `mcp/test_minios_mcp.py:174` | `def test_malformed_json(self)` |
+| `test_parse_valid` | method | `mcp/test_minios_mcp.py:492` | `def test_parse_valid(self)` |
+| `test_path_accepts_plain_names` | method | `mcp/test_minios_mcp.py:212` | `def test_path_accepts_plain_names(self)` |
+| `test_path_rejects_long` | method | `mcp/test_minios_mcp.py:220` | `def test_path_rejects_long(self)` |
+| `test_path_rejects_unsafe` | method | `mcp/test_minios_mcp.py:216` | `def test_path_rejects_unsafe(self)` |
+| `test_ping` | method | `mcp/test_minios_mcp.py:166` | `def test_ping(self)` |
+| `test_reference_kind_carries_nothing` | method | `mcp/test_minios_mcp.py:556` | `def test_reference_kind_carries_nothing(self)` |
+| `test_send_empty_line_rejected` | method | `mcp/test_minios_mcp.py:189` | `def test_send_empty_line_rejected(self)` |
+| `test_send_not_booted` | method | `mcp/test_minios_mcp.py:183` | `def test_send_not_booted(self)` |
+| `test_split_for_editor_chunks` | method | `mcp/test_minios_mcp.py:614` | `def test_split_for_editor_chunks(self)` |
+| `test_split_rejects_long_line` | method | `mcp/test_minios_mcp.py:621` | `def test_split_rejects_long_line(self)` |
+| `test_split_rejects_non_ascii` | method | `mcp/test_minios_mcp.py:625` | `def test_split_rejects_non_ascii(self)` |
+| `test_state_roundtrip` | method | `mcp/test_minios_mcp.py:634` | `def test_state_roundtrip(self)` |
+| `test_t01_boot` | method | `mcp/test_minios_mcp.py:355` | `def test_t01_boot(self)` |
+| `test_t02_expect` | method | `mcp/test_minios_mcp.py:365` | `def test_t02_expect(self)` |
+| `test_t03_write_and_cat` | method | `mcp/test_minios_mcp.py:372` | `def test_t03_write_and_cat(self)` |
+| `test_t04_toolchain_elf` | method | `mcp/test_minios_mcp.py:382` | `def test_t04_toolchain_elf(self)` |
+| `test_t05_toolchain_cvm` | method | `mcp/test_minios_mcp.py:394` | `def test_t05_toolchain_cvm(self)` |
+| `test_t06_selfhosted_compiler` | method | `mcp/test_minios_mcp.py:404` | `def test_t06_selfhosted_compiler(self)` |
+| `test_t07_bin_command_path` | method | `mcp/test_minios_mcp.py:411` | `def test_t07_bin_command_path(self)` |
+| `test_t08_python_script` | method | `mcp/test_minios_mcp.py:419` | `def test_t08_python_script(self)` |
+| `test_t09_py_eval` | method | `mcp/test_minios_mcp.py:426` | `def test_t09_py_eval(self)` |
+| `test_t10_minios_test` | method | `mcp/test_minios_mcp.py:431` | `def test_t10_minios_test(self)` |
+| `test_t11_poweroff_and_reboot` | method | `mcp/test_minios_mcp.py:452` | `def test_t11_poweroff_and_reboot(self)` |
+| `test_test_not_booted` | method | `mcp/test_minios_mcp.py:195` | `def test_test_not_booted(self)` |
+| `test_timeout_clamped` | method | `mcp/test_minios_mcp.py:230` | `def test_timeout_clamped(self)` |
+| `test_tools_list` | method | `mcp/test_minios_mcp.py:158` | `def test_tools_list(self)` |
+| `test_unknown_key_rejected` | method | `mcp/test_minios_mcp.py:506` | `def test_unknown_key_rejected(self)` |
+| `test_unknown_method` | method | `mcp/test_minios_mcp.py:170` | `def test_unknown_method(self)` |
+| `test_unknown_tool` | method | `mcp/test_minios_mcp.py:178` | `def test_unknown_tool(self)` |
+| `test_validate_accepts_valid` | method | `mcp/test_minios_mcp.py:502` | `def test_validate_accepts_valid(self)` |
+| `test_validate_rejects_bad_dst` | method | `mcp/test_minios_mcp.py:514` | `def test_validate_rejects_bad_dst(self)` |
+| `test_validate_rejects_control_chars` | method | `mcp/test_minios_mcp.py:531` | `def test_validate_rejects_control_chars(self)` |
+| `test_validate_rejects_empty_files` | method | `mcp/test_minios_mcp.py:536` | `def test_validate_rejects_empty_files(self)` |
+| `test_validate_rejects_long_build_line` | method | `mcp/test_minios_mcp.py:523` | `def test_validate_rejects_long_build_line(self)` |
+| `test_validate_rejects_missing_name` | method | `mcp/test_minios_mcp.py:519` | `def test_validate_rejects_missing_name(self)` |
+| `test_wait_for_any_earliest` | method | `mcp/test_minios_mcp.py:284` | `def test_wait_for_any_earliest(self)` |
+| `test_write_rejects_line_too_long` | method | `mcp/test_minios_mcp.py:234` | `def test_write_rejects_line_too_long(self)` |
+| `test_write_rejects_too_many_lines` | method | `mcp/test_minios_mcp.py:243` | `def test_write_rejects_too_many_lines(self)` |
+| `tool` | method | `mcp/test_minios_mcp.py:110` | `def tool(self, name, params)` |
+| `write` | method | `mcp/test_minios_mcp.py:659` | `def write(self, path, content)` |
+| `LNX_AF_INET` | macro | `net/net.c:1108` | `#define LNX_AF_INET` |
+| `LNX_AF_UNIX` | macro | `net/net.c:1107` | `#define LNX_AF_UNIX` |
+| `LNX_EAFNOSUPPORT` | macro | `net/net.c:1162` | `#define LNX_EAFNOSUPPORT` |
+| `LNX_EAGAIN` | macro | `net/net.c:1153` | `#define LNX_EAGAIN` |
+| `LNX_EALREADY` | macro | `net/net.c:1167` | `#define LNX_EALREADY` |
+| `LNX_EBADF` | macro | `net/net.c:1151` | `#define LNX_EBADF` |
+| `LNX_ECONNREFUSED` | macro | `net/net.c:1166` | `#define LNX_ECONNREFUSED` |
 
 Next: [SYMBOLS_p16.md](SYMBOLS_p16.md)

@@ -187,7 +187,7 @@ A_CloseShotgun2
   - `A_ReFire` (function, line 1792) `void A_ReFire ( player_t* player, pspdef_t* psp );`
   - `FATSPREAD` (macro, line 1337) `#define	FATSPREAD`
   - `SKULLSPEED` (macro, line 1413) `#define	SKULLSPEED`
-- Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`
 
 ## progs/doomgeneric/p_floor.c
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -451,7 +451,7 @@ P_ChangeSector
   - `topslope` (variable, line 834) `extern fixed_t topslope;`
   - `bottomslope` (variable, line 835) `extern fixed_t bottomslope;`
   - `DEFAULT_SPECHIT_MAGIC` (macro, line 50) `#define DEFAULT_SPECHIT_MAGIC`
-- Depends on: `progs/doomgeneric/deh_misc.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_bbox.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/deh_misc.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_bbox.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`
 
 
 Next: [KB_doomgeneric_p8.md](KB_doomgeneric_p8.md)

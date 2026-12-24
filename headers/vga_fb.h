@@ -19,7 +19,22 @@
  * above DOOM_BACKBUF_ADDR (which is also the brk cap), so a program's heap can
  * never grow over the framebuffer. All three pinned addresses derive from
  * progs/minios_abi.h (single source of truth for the kernel-ABI layout). */
-#define FB_ADDR    ((volatile uint8_t *)MINIOS_FB_ADDR)
+extern volatile uint8_t *fb_va;
+#define FB_ADDR    fb_va
+/* Ring 3 sees at most this much of the framebuffer, from its first row, at
+ * MINIOS_FB_ADDR; the kernel's own view (fb_va) covers all of it. */
+#define FB_USER_MAX_BYTES (MINIOS_NK_BACKBUF_ADDR - MINIOS_FB_ADDR)
+/* The 320x200 VGA window sits in the first megabyte, and only its 64 KB may
+ * be shown to ring 3: what follows it is ordinary memory. */
+#define FB_LEGACY_END     0x100000UL
+#define FB_LEGACY_BYTES   0x10000UL
+unsigned long fb_user_bytes(void);
+/** Docstring: Change the mode before the desktop starts. 0, or -1 keeping
+ * the firmware's mode when the display cannot be programmed. */
+int vga_fb_set_resolution(int w, int h);
+/** Docstring: Cut the mode to what the kernel view and the terminal grid
+ * can hold. */
+void vga_fb_clamp_mode(void);
 extern int fb_width;
 extern int fb_height;
 extern int fb_pitch;
@@ -72,6 +87,33 @@ extern unsigned long gfx_frames_composited;
  * GFX_PRESENT + MINIOS_GFX_BUF_NK_RGB through vga_fb_blit_nk_rgb_window. */
 #define NK_RGB_ADDR   MINIOS_NK_RGB_ADDR
 #define NK_RGB_BYTES  MINIOS_NK_RGB_BYTES
+/* Caller-sized XRGB8888 surface (GFX_PRESENT id 3). The kernel backs one
+ * screenful, never more than the ABI window; gfx_xrgb_bytes is that size in
+ * bytes, 0 until mm_setup_protections mapped it. */
+#define GFX_XRGB_ADDR      MINIOS_GFX_XRGB_ADDR
+#define GFX_XRGB_MAX_BYTES MINIOS_GFX_XRGB_MAX_BYTES
+extern unsigned long gfx_xrgb_bytes;
+/** Docstring: Capacity the surface needs for the live framebuffer mode:
+ * width x height x 4 rounded up to a page, capped at the ABI window. */
+unsigned long vga_fb_xrgb_want(void);
+/** Docstring: Present a w x h XRGB frame. Returns 1 when composited, 0 when
+ * the size is degenerate or larger than the backed surface. */
+int vga_fb_blit_xrgb_window(long w, long h);
+/** Docstring: Content area the WM gives the graphics window: the tiled cell
+ * or the whole display, 0 x 0 while floating (the app chooses). */
+void vga_fb_gfx_area(int *w, int *h);
+/** Docstring: 1 when a page-directory index holds one of the shared
+ * graphics buffers (framebuffer excluded). Every page-table path that must
+ * share, skip or free those slots asks here. */
+static inline int gfx_buf_slot(unsigned long pd_idx, unsigned shift)
+{
+    unsigned long xrgb = GFX_XRGB_ADDR >> shift;
+    unsigned long xrgb_last = (GFX_XRGB_ADDR + GFX_XRGB_MAX_BYTES - 1) >> shift;
+    return pd_idx == ((unsigned long)MINIOS_DOOM_BACKBUF_ADDR >> shift) ||
+           pd_idx == ((unsigned long)MINIOS_NK_BACKBUF_ADDR >> shift) ||
+           pd_idx == ((unsigned long)MINIOS_NK_RGB_ADDR >> shift) ||
+           (pd_idx >= xrgb && pd_idx <= xrgb_last);
+}
 void vga_fb_blit_nk_window(void);
 void vga_fb_blit_nk_rgb_window(void);
 /* Window origin of the last Nuklear composite, so SYS_NK_FRAME can report
@@ -100,24 +142,34 @@ extern int nk_win_x, nk_win_y;
  * tools/gen_desktop_pngs.py) is decoded once per boot via stbi_load_file,
  * stretched to the framebuffer and mapped to a fixed 6x6x6 websafe cube
  * at DAC 16-231, clear of the desktop (0-14) and icon (240-255) ranges. */
-#define WALLPAPER_PATH "wall/wallpaper.png"
+#define WALLPAPER_DIR  "wall/"
+#define WALLPAPER_NAME "wallpaper.png"
+#define THEME_DIR      "etc/themes/"
 #define WALL_PAL_BASE  16
 #define WALL_PAL_SIZE  216
 
 #define FONT_W  8
 #define FONT_H  8
+/* Window title bar, a whole number of character rows. */
+#define TITLE_H (2 * FONT_H)
+#define TITLE_PAD 6
 
 /* Upper bound on the terminal's size, used to size the live-screen buffer and
  * the scrollback ring. The framebuffer dimensions are clamped to these before
  * any buffer is indexed, so a very large display never overruns them. */
 #define TERM_MAX_COLS 256
-#define TERM_MAX_ROWS 128
+#define TERM_MAX_ROWS 256
 
 /* Taskbar geometry (drawn at the bottom, height = one font row). */
-#define TASKBAR_H         FONT_H
+#define TASKBAR_H         (3 * FONT_H)
+/* Rows a window can never use: its own title bar and the taskbar. */
+#define DESK_RESERVED_H   (TITLE_H + TASKBAR_H)
+#define TASKBAR_LOGO      14
+#define TASKBAR_START_PAD 8
+#define TASKBAR_START_TEXT "Start"
 #define TASKBAR_PAD        8
-#define TASKBAR_CLOCK_CH   8      /* "HH:MM:SS" */
-#define TASKBAR_VOL_CH     3      /* "NN%" */
+#define TASKBAR_CLOCK_CH   11     /* "HH:MM:SS PM" */
+#define TASKBAR_VOL_CH     5      /* "NNN%" */
 #define TASKBAR_VOL_STEP   10
 #define TASKBAR_ICON_W     8
 #define TASKBAR_BTN_W      8
@@ -145,9 +197,12 @@ extern int nk_win_x, nk_win_y;
 /* Title-bar window controls (minimize, maximize, close). Drawn as a strip of
  * three FONT_W-wide glyph buttons at the right end of any titled window
  * (terminal, DOOM, Nuklear); the mouse tick hit-tests them before drag. */
-#define WM_BTN_W       FONT_W
-#define WM_BTN_H       FONT_H
+#define WM_BTN_W       14
+#define WM_BTN_H       TITLE_H
 #define WM_BTN_PAD     2
+/* Diameter of the coloured dots and side of the 8-bit glyphs. */
+#define WM_BTN_DOT     10
+#define WM_BTN_GLYPH   8
 #define WM_BTN_MIN     1
 #define WM_BTN_MAX     2
 #define WM_BTN_CLOSE   3
@@ -191,6 +246,11 @@ void     vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8
 void     vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg);
 void     vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg);
 void     vga_fb_putc_term(char c);
+/* Fast output is recorded at once and painted a little later. stale: text is
+ * waiting to be painted (now 0: and it is time to). flush: paint it. Outside
+ * vga_fb.c use console_flush, which takes the console lock. */
+int      vga_fb_term_stale(int now);
+void     vga_fb_term_flush(void);
 void     vga_fb_puts_term(const char *s);
 void     term_clear(void);
 void     vga_fb_text_cursor(int col);
@@ -258,6 +318,9 @@ void vga_fb_mouse_tick(void);
  * runs vga_fb_mouse_tick at DESKTOP_TICK_INTERVAL unless the exec frame's
  * timer ISR already owns it. */
 void vga_fb_wait_tick(void);
+/* The same whoever owns the desktop, for a port whose timer interrupt does
+ * not run it. */
+void vga_fb_poll_tick(void);
 void vga_fb_mouse_init(void);
 /* Dock click bounce (Mac style): arm count and strip repaints while live,
  * for the serial-observable proof (`wm state` reports both). */
@@ -303,5 +366,32 @@ extern unsigned long fx_genies_completed;
 void vga_fb_set_gfx_mode(int on);
 
 extern int vga_fb_active;
+
+/** Docstring: 8-row bitmap glyph of a code point (never null). */
+const unsigned char *vga_fb_glyph(unsigned long cp);
+/** Docstring: Decode an image into a heap 32x32 RGBA icon, null when it is
+ * missing or undecodable. */
+const unsigned char *vga_fb_icon(const char *path);
+/** Docstring: Repaint one rect off screen through paint() and present it in
+ * one copy, keeping the pointer's saved background honest. */
+void vga_fb_overlay_paint(int x, int y, int w, int h, void (*paint)(void));
+
+/** Docstring: Settings hooks: dock visibility, wallpaper file under
+ * WALLPAPER_DIR and theme under THEME_DIR. The setters return 0, or -1
+ * leaving the previous choice when the file is missing or undecodable. */
+int vga_fb_dock_shown(void);
+void vga_fb_dock_show(int on);
+/** Docstring: The profile card, the terminal text colour (by its place in the
+ * terminal_color setting), whether it uses the small font, and the size terminals open with. */
+int vga_fb_card_shown(void);
+void vga_fb_card_show(int on);
+int vga_fb_term_color_get(void);
+void vga_fb_term_color(int choice);
+void vga_fb_term_default(int cols, int rows);
+int vga_fb_term_font_get(void);
+void vga_fb_term_font(int small);
+const char *vga_fb_wallpaper_name(void);
+int vga_fb_wallpaper_set(const char *name);
+int vga_fb_theme_set(const char *name);
 
 #endif

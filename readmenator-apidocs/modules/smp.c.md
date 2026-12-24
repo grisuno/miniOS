@@ -107,7 +107,7 @@ Any CPU may call it: interrupts stay off across the two ICR writes so a tick on 
 
 ### `smp_init`
 
-`function` | [smp.c:441](../../smp.c#L441)
+`function` | [smp.c:442](../../smp.c#L442)
 
 ```c
 void smp_init(void)
@@ -121,7 +121,7 @@ void smp_init(void)
 
 ### `INIT`
 
-`function` | [smp.c:474](../../smp.c#L474)
+`function` | [smp.c:475](../../smp.c#L475)
 
 ```c
 * INIT (edge-triggered): resets APs to wait-for-SIPI state. * QEMU 11 drops level-triggered INIT (delivery status never clears), * so edge-triggered is used. Two SIPIs deliver the startup vector. */ l

@@ -179,8 +179,8 @@ static inline int pci_find(unsigned vendor, unsigned device,
     return -1;
 }
 
-/** Docstring: Find the first function anywhere on the PCI tree matching a
- * class triple, and report its bus/device/function.
+/** Docstring: Find function number nth (from 0, in bus order) anywhere on the
+ * PCI tree matching a class triple, and report its bus/device/function.
  *
  * The walk starts at bus 0 and follows each PCI-to-PCI bridge's secondary
  * bus number (a bridge on any function, since PCIe root ports are functions
@@ -196,7 +196,7 @@ static inline int pci_find(unsigned vendor, unsigned device,
  *
  * Returns 1 and fills out on a hit, 0 when nothing matches (out is then
  * zeroed, so a caller that ignores the result still fails closed). */
-static inline int pci_find_class(pci_bdf_t *out,
+static inline int pci_find_class_nth(pci_bdf_t *out, unsigned nth,
         unsigned cls, unsigned subclass, unsigned prog_if,
         void (*outl)(unsigned short, unsigned),
         unsigned (*inl)(unsigned short)) {
@@ -226,7 +226,7 @@ static inline int pci_find_class(pci_bdf_t *out,
                     if (func && !pci_present(bus, dev, func, outl, inl))
                         continue;
                     if (pci_class_matches(bus, dev, func, cls, subclass,
-                                          prog_if, outl, inl)) {
+                                          prog_if, outl, inl) && nth-- == 0u) {
                         if (out) {
                             out->bus = bus;
                             out->dev = dev;
@@ -250,6 +250,15 @@ static inline int pci_find_class(pci_bdf_t *out,
     }
     return 0;
 }
+
+/** Docstring: The first match of pci_find_class_nth. */
+static inline int pci_find_class(pci_bdf_t *out,
+        unsigned cls, unsigned subclass, unsigned prog_if,
+        void (*outl)(unsigned short, unsigned),
+        unsigned (*inl)(unsigned short)) {
+    return pci_find_class_nth(out, 0u, cls, subclass, prog_if, outl, inl);
+}
+
 /** Docstring: Number of 64-bit BARs in the bar/6 dword. */
 static inline unsigned pci_bar_count(unsigned bus, unsigned dev, unsigned func,
         void (*outl)(unsigned short, unsigned),

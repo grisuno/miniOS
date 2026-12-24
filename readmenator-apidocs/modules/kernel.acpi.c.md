@@ -20,12 +20,12 @@ flowchart LR
     n_kernel_acpi_c__acpi_rsdp_scan(["acpi_rsdp_scan"])
     n_kernel_acpi_c__acpi_parse(["acpi_parse"])
     n_kernel_acpi_c__acpi_s5_from_aml(["acpi_s5_from_aml"])
-    n_kernel_syscalls_c__view["syscalls.view"]
+    n_kernel_syscalls_desktop_c__view["syscalls_desktop.view"]
     n_kernel_acpi_c__acpi_rsdp_valid --> n_kernel_acpi_c__acpi_checksum
     n_kernel_acpi_c__acpi_rsdp_scan --> n_kernel_acpi_c__acpi_rsdp_valid
     n_kernel_acpi_c__acpi_parse --> n_kernel_acpi_c__acpi_rsdp_valid
     n_kernel_acpi_c__acpi_parse --> n_kernel_acpi_c__acpi_s5_from_aml
-    n_kernel_acpi_c__acpi_parse -.-> n_kernel_syscalls_c__view
+    n_kernel_acpi_c__acpi_parse -.-> n_kernel_syscalls_desktop_c__view
 ```
 
 ## Functions
@@ -190,7 +190,7 @@ int acpi_parse(uint64_t rsdp_phys, acpi_view_fn view, void *ctx, acpi_info_t *ou
 
 **Returns:** `int`
 
-*Calls:* [`acpi_rsdp_valid`](#acpi_rsdp_valid), [`acpi_s5_from_aml`](#acpi_s5_from_aml), [`view`](kernel.syscalls.c.md#view)
+*Calls:* [`acpi_rsdp_valid`](#acpi_rsdp_valid), [`acpi_s5_from_aml`](#acpi_s5_from_aml), [`view`](kernel.syscalls_desktop.c.md#view)
 
 ---
 

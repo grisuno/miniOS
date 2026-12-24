@@ -1,496 +1,414 @@
-# API (page 12 of 22)
+# API (page 12 of 25)
 Previous: [API_p11.md](API_p11.md)
 
-## progs/doomgeneric/f_finale.h
-Depends on: `progs/doomgeneric/d_event.h`, `progs/doomgeneric/doomtype.h`
-Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/g_game.c`
-- `F_Ticker` (function) `progs/doomgeneric/f_finale.h:34` `void F_Ticker (void);` -- Called by main loop.
-- `F_Drawer` (function) `progs/doomgeneric/f_finale.h:37` `void F_Drawer (void);` -- Called by main loop.
-- `F_StartFinale` (function) `progs/doomgeneric/f_finale.h:40` `void F_StartFinale (void);`
+## net/net.c
+Depends on: `headers/dhcp_msg.h`, `headers/drivers/intel_nic.h`, `headers/drivers/virtio_net.h`, `headers/net.h`, `headers/net/net_config.h`, `headers/net/rtl8139.h`, `headers/sched.h`, `headers/tls.h`
+- `rtl_start` (function) `net/net.c:45` `static int rtl_start(void)`
+- `rtl_describe` (function) `net/net.c:46` `static void rtl_describe(void)`
+- `vnet_describe` (function) `net/net.c:47` `static void vnet_describe(void)`
+- `net_drv_send` (function) `net/net.c:59` `static int net_drv_send(const unsigned char *frame, unsigned len)`
+- `net_drv_poll` (function) `net/net.c:63` `static void net_drv_poll(void)`
+- `net_drv_present` (function) `net/net.c:67` `static int net_drv_present(void)`
+- `net_counters` (function) `net/net.c:71` `void net_counters(unsigned int *tx_frames, unsigned int *rx_frames)`
+- `net_put16` (function) `net/net.c:80` `static void net_put16(unsigned char *p, unsigned short v)`
+- `net_put32` (function) `net/net.c:85` `static void net_put32(unsigned char *p, unsigned int v)`
+- `net_get16` (function) `net/net.c:92` `static unsigned short net_get16(const unsigned char *p)`
+- `net_get32` (function) `net/net.c:96` `static unsigned int net_get32(const unsigned char *p)`
+- `net_checksum` (function) `net/net.c:101` `unsigned short net_checksum(const void *data, unsigned len)`
+- `net_arp_store` (function) `net/net.c:126` `static void net_arp_store(const unsigned char *ip, const unsigned char *mac)`
+- `net_arp_lookup` (function) `net/net.c:141` `static int net_arp_lookup(const unsigned char *ip, unsigned char *mac_out)`
+- `net_arp_request` (function) `net/net.c:152` `static void net_arp_request(const unsigned char *ip)`
+- `net_link_mac` (function) `net/net.c:169` `const unsigned char *net_link_mac(void)`
+- `net_link_send` (function) `net/net.c:170` `int net_link_send(const unsigned char *frame, unsigned len)`
+- `net_link_poll` (function) `net/net.c:171` `void net_link_poll(void)`
+- `net_link_up` (function) `net/net.c:172` `int net_link_up(void)`
+- `net_link_forget` (function) `net/net.c:173` `void net_link_forget(void)`
+- `net_arp_resolve` (function) `net/net.c:176` `static int net_arp_resolve(const unsigned char *ip, unsigned char *mac_out)` -- net_put16(frame + 20, NET_ARP_REQUEST); kmemcpy(frame + 22, net_mac, NET_ETH_ALEN); kmemcpy(frame + 28...
+- `net_ip_send` (function) `net/net.c:203` `static int net_ip_send(const unsigned char *dip, unsigned char proto,
+                       cons...`
+- `net_udp_send` (function) `net/net.c:240` `static int net_udp_send(const unsigned char *dip, unsigned short sport,
+                        u...`
+- `net_dns_parse` (function) `net/net.c:262` `static void net_dns_parse(const unsigned char *data, unsigned len)` -- net_put16(pkt + 6, 0);                    /* checksum optional for UDP kmemcpy(pkt + 8, data, len); return...
+- `net_dns_resolve` (function) `net/net.c:300` `static int net_dns_resolve(const char *host, unsigned char ip_out[4])` -- rtype = net_get16(data + pos); rdlen = net_get16(data + pos + 8); pos += 10; if (pos + rdlen > len) return; if...
+- `net_icmp_rx` (function) `net/net.c:382` `static void net_icmp_rx(const unsigned char *ip, unsigned len)`
+- `net_ping` (function) `net/net.c:411` `static int net_ping(const unsigned char ip[4])`
+- `net_fd_unix` (function) `net/net.c:514` `static int net_fd_unix(long fd);`
+- `net_sock_alloc` (function) `net/net.c:523` `static struct net_tcp_sock *net_sock_alloc(void)`
+- `net_sock_index` (function) `net/net.c:538` `static int net_sock_index(const struct net_tcp_sock *s)`
+- `net_tcp_checksum` (function) `net/net.c:547` `static unsigned short net_tcp_checksum(const unsigned char *src, const unsigned char *dst,
+      ...` -- } } return 0; } static int net_sock_index(const struct net_tcp_sock *s) { int i; if (!net_sockets) return -1; for (i...
+- `net_udp_checksum_ok` (function) `net/net.c:563` `static int net_udp_checksum_ok(const unsigned char *src, const unsigned char *dst,
+              ...` -- const unsigned char *seg, unsigned len) { unsigned char buf[NET_TX_MAX + 12]; unsigned total = 12 + len...
+- `net_tcp_window` (function) `net/net.c:580` `static unsigned net_tcp_window(const struct net_tcp_sock *s)` -- unsigned total = 12 + len; unsigned short csum = net_get16(udp + 6); if (csum == 0) return 1; kmemcpy(buf, src, 4)...
+- `net_tcp_xmit` (function) `net/net.c:584` `static int net_tcp_xmit(struct net_tcp_sock *s, unsigned flags,
+                        const uns...`
+- `net_tcp_consumed` (function) `net/net.c:621` `static void net_tcp_consumed(struct net_tcp_sock *s, unsigned n)` -- Docstring: Drop n bytes the program has read.
+- `net_tcp_rx` (function) `net/net.c:628` `static void net_tcp_rx(const unsigned char *ip, unsigned len)`
+- `net_tcp_passive_open` (function) `net/net.c:761` `static int net_tcp_passive_open(struct net_tcp_sock *ls,
+        const unsigned char peer[4], uns...` -- Passive open: park a SYN_RCVD child on a LISTEN socket and answer SYN-ACK.
+- `net_tcp_connect_into` (function) `net/net.c:785` `static int net_tcp_connect_into(struct net_tcp_sock *s, const unsigned char ip[4],
+              ...` -- kmemcpy(c->dip, peer, 4); c->dport = pport; c->sport = lport; c->seq = net_tcp_seq; net_tcp_seq += 0x1000...
+- `net_tcp_send` (function) `net/net.c:812` `static int net_tcp_send(struct net_tcp_sock *s, const char *buf, int len)` -- unsigned long retry = net_time_ms() + NET_RETRY_MS; while (net_time_ms() < retry && s->state == NET_TCP_SYN_SENT)...
+- `net_tcp_recv` (function) `net/net.c:838` `static int net_tcp_recv(struct net_tcp_sock *s, char *buf, int len)` -- net_time_ms() < deadline) { unsigned long retry = net_time_ms() + NET_RETRY_MS; while (net_time_ms() < retry &&...
+- `net_tcp_close` (function) `net/net.c:874` `static void net_tcp_close(struct net_tcp_sock *s)`
+- `net_rx_handle_frame` (function) `net/net.c:894` `void net_rx_handle_frame(const unsigned char *frame, unsigned len)`
+- `net_open` (function) `net/net.c:965` `int net_open(void)`
+- `net_connect` (function) `net/net.c:971` `int net_connect(const char *host, unsigned short port)`
+- `net_send` (function) `net/net.c:980` `int net_send(int fd, const char *buf, int len)`
+- `net_recv` (function) `net/net.c:985` `int net_recv(int fd, char *buf, int len)`
+- `net_recv_timeout` (function) `net/net.c:990` `int net_recv_timeout(int fd, char *buf, int len, unsigned long timeout_ms)`
+- `net_close` (function) `net/net.c:995` `void net_close(int fd)`
+- `net_listen` (function) `net/net.c:1006` `int net_listen(unsigned short port)` -- Docstring: Allocate a socket bound to a local port and listening. * Returns the socket index, or -1 when the table...
+- `net_accept_nb` (function) `net/net.c:1021` `int net_accept_nb(int fd)` -- Docstring: Take a pending child off a LISTEN socket without waiting.
+- `polling` (function) `net/net.c:1038` `* without polling (the peer's ACK arrives through the driver poll). */
+int net_accept(int fd, uns...`
+- `net_sock_state` (function) `net/net.c:1055` `int net_sock_state(int fd)` -- Docstring: Socket state for diagnostics (the `net` builtin and the * httpd selftest). -1 on a wild fd.
+- `net_fd_udp` (function) `net/net.c:1178` `static int net_fd_udp(long fd)`
+- `net_sys_is_socket` (function) `net/net.c:1184` `int net_sys_is_socket(long fd)`
+- `net_udp_alloc` (function) `net/net.c:1188` `static struct net_udp_sock *net_udp_alloc(void)`
+- `net_udp_ephemeral` (function) `net/net.c:1202` `static unsigned short net_udp_ephemeral(void)` -- static struct net_udp_sock *net_udp_alloc(void) { int i; if (!net_udp_sockets) return 0; for (i = 0; i <...
+- `net_udp_deliver` (function) `net/net.c:1218` `static int net_udp_deliver(const unsigned char sip[4], unsigned short sport,
+                    ...` -- Queue a received datagram on the user socket bound to dport (and, when connected, from that peer only).
+- `net_put_sockaddr` (function) `net/net.c:1240` `static void net_put_sockaddr(unsigned char *sa, const unsigned char ip[4], unsigned short port)`
+- `net_store_sockaddr` (function) `net/net.c:1250` `static long net_store_sockaddr(long addr, long lenp, const unsigned char ip[4],
+                 ...` -- Store a sockaddr_in at a user address with a user socklen_t length * pointer, truncating like Linux and reporting...
+- `net_load_sockaddr` (function) `net/net.c:1267` `static long net_load_sockaddr(long addr, long len, unsigned char ip[4], unsigned short *port)` -- int len; if (!addr || !lenp) return 0; if (!user_range_ok((unsigned long)lenp, sizeof(int))) return -LNX_EFAULT; len...
+- `net_sys_socket` (function) `net/net.c:1304` `long net_sys_socket(long a1, long a2, long a3)`
+- `net_sys_connect` (function) `net/net.c:1331` `long net_sys_connect(long fd, long sockaddr, long addrlen)`
+- `net_sys_bind` (function) `net/net.c:1379` `long net_sys_bind(long fd, long sockaddr, long addrlen)`
+- `net_sys_listen` (function) `net/net.c:1401` `long net_sys_listen(long fd, long backlog)`
+- `net_sys_accept` (function) `net/net.c:1412` `long net_sys_accept(long fd, long sockaddr, long addrlen)`
+- `net_send_bytes` (function) `net/net.c:1430` `static long net_send_bytes(long fd, const unsigned char *buf, long len,
+                         ...` -- Send len validated bytes: a stream sends synchronously (stop-and-wait), * a datagram goes out as one UDP datagram to...
+- `net_sys_sendto` (function) `net/net.c:1458` `long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen)`
+- `net_sys_recvfrom` (function) `net/net.c:1474` `long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen)`
+- `net_gather_msg` (function) `net/net.c:1537` `static long net_gather_msg(long msg, unsigned char *kbuf, long cap)` -- long rc = net_store_sockaddr(from, fromlen, s->dip, s->dport); if (rc) return rc; } return (long)take; } if...
+- `net_sys_sendmsg` (function) `net/net.c:1557` `long net_sys_sendmsg(long fd, long msg, long flags)`
+- `net_sys_sendmmsg` (function) `net/net.c:1585` `long net_sys_sendmmsg(long fd, long vec, long vlen, long flags)` -- sendmmsg (307): glibc's resolver sends its A and AAAA queries together and treats ENOSYS as a failed lookup.
+- `net_sys_shutdown` (function) `net/net.c:1601` `long net_sys_shutdown(long fd, long how)`
+- `net_sys_close` (function) `net/net.c:1611` `long net_sys_close(long fd)`
+- `net_sys_setsockopt` (function) `net/net.c:1623` `long net_sys_setsockopt(long fd, long level, long name, long val, long len)`
+- `net_sys_getsockopt` (function) `net/net.c:1658` `long net_sys_getsockopt(long fd, long level, long name, long val, long lenp)`
+- `net_sys_getsockname` (function) `net/net.c:1705` `long net_sys_getsockname(long fd, long addr, long lenp)`
+- `net_sys_getpeername` (function) `net/net.c:1714` `long net_sys_getpeername(long fd, long addr, long lenp)`
+- `net_sys_fcntl` (function) `net/net.c:1732` `long net_sys_fcntl(long fd, long cmd, long arg)` -- fcntl on a socket: O_NONBLOCK through F_GETFL/F_SETFL, FD_CLOEXEC recorded through F_GETFD/F_SETFD (sockets live in...
+- `net_sys_ioctl` (function) `net/net.c:1764` `long net_sys_ioctl(long fd, long req, long arg)` -- ioctl on a socket: FIONREAD answers the bytes a read would return now (a stream's buffered bytes, the size of a...
+- `net_socket_revents` (function) `net/net.c:1798` `static unsigned short net_socket_revents(long fd)` -- return 0; } } else { return -LNX_EBADF; } switch (req) { case LNX_FIONBIO: *nb = *(const int *)arg != 0; return 0...
+- `net_sys_is_unix` (function) `net/net.c:1831` `int net_sys_is_unix(long fd)`
+- `net_unix_of` (function) `net/net.c:1836` `static struct net_unix_pair *net_unix_of(long fd)` -- /** Docstring: 1 when fd names a live end of an anonymous socket pair. static int net_fd_unix(long fd) { if...
+- `net_unix_end` (function) `net/net.c:1842` `static int net_unix_end(long fd)` -- .open_end[(fd - NET_UNIX_FD_BASE) & 1]; } int net_sys_is_unix(long fd) { return net_fd_unix(fd); } /** Docstring...
+- `net_sys_unix_socketpair` (function) `net/net.c:1846` `long net_sys_unix_socketpair(long family, long type, long protocol, long sv)`
+- `net_unix_take` (function) `net/net.c:1893` `static unsigned net_unix_take(pipe_ring_t *r, unsigned char *dst,
+                              u...` -- Docstring: Copy up to take bytes out of ring r into dst, restoring the ring afterwards when consume is 0 (MSG_PEEK).
+- `net_sys_unix_recv` (function) `net/net.c:1902` `long net_sys_unix_recv(long fd, long buf, long len, long flags)`
+- `net_sys_unix_send` (function) `net/net.c:1937` `long net_sys_unix_send(long fd, long buf, long len, long flags)`
+- `net_sys_unix_revents` (function) `net/net.c:1976` `int net_sys_unix_revents(long fd)`
+- `net_unix_close` (function) `net/net.c:1992` `static long net_unix_close(long fd)` -- Docstring: Release one end: the peer sees EOF on its read side and * EPIPE on its write side; the last end frees the...
+- `net_sys_unix_fcntl` (function) `net/net.c:2010` `long net_sys_unix_fcntl(long fd, long cmd, long arg)`
+- `net_sys_unix_ioctl` (function) `net/net.c:2024` `long net_sys_unix_ioctl(long fd, long req, long arg)`
+- `net_sys_poll` (function) `net/net.c:2044` `long net_sys_poll(long fds, long nfds, long timeout_ms)`
+- `net_sys_dns` (function) `net/net.c:2086` `long net_sys_dns(long host)` -- MiniOS syscall 200: resolve a hostname, returned as a network-order * 32-bit address (like inet_addr), or -1 on failure.
+- `net_parse_ip` (function) `net/net.c:2097` `static int net_parse_ip(const char *text, unsigned char ip[4])`
+- `net_cmd_status` (function) `net/net.c:2122` `void net_cmd_status(void)`
+- `net_get_addrs` (function) `net/net.c:2148` `void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4])` -- const unsigned char *dns = net_config_dns(); int bits = 0; unsigned int mask; for (mask = net_get32(c->mask); mask...
+- `net_cmd_ping` (function) `net/net.c:2154` `void net_cmd_ping(const char *ip_text)`
+- `net_cmd_dns` (function) `net/net.c:2165` `void net_cmd_dns(const char *host)`
+- `net_register_symbols` (function) `net/net.c:2178` `void net_register_symbols(void)`
+- `net_init` (function) `net/net.c:2186` `void net_init(void)`
 
-## progs/doomgeneric/f_wipe.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/f_wipe.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/z_zone.h`
-- `wipe_shittyColMajorXform` (function) `progs/doomgeneric/f_wipe.c:43` `void
-wipe_shittyColMajorXform
-( short*	array,
-  int		width,
-  int		height )`
-- `wipe_initColorXForm` (function) `progs/doomgeneric/f_wipe.c:65` `int
-wipe_initColorXForm
-( int	width,
-  int	height,
-  int	ticks )`
-- `wipe_doColorXForm` (function) `progs/doomgeneric/f_wipe.c:75` `int
-wipe_doColorXForm
-( int	width,
-  int	height,
-  int	ticks )`
-- `wipe_exitColorXForm` (function) `progs/doomgeneric/f_wipe.c:121` `int
-wipe_exitColorXForm
-( int	width,
-  int	height,
-  int	ticks )`
-- `wipe_initMelt` (function) `progs/doomgeneric/f_wipe.c:133` `int
-wipe_initMelt
-( int	width,
-  int	height,
-  int	ticks )`
-- `wipe_doMelt` (function) `progs/doomgeneric/f_wipe.c:164` `int
-wipe_doMelt
-( int	width,
-  int	height,
-  int	ticks )`
-- `wipe_exitMelt` (function) `progs/doomgeneric/f_wipe.c:219` `int
-wipe_exitMelt
-( int	width,
-  int	height,
-  int	ticks )`
-- `wipe_StartScreen` (function) `progs/doomgeneric/f_wipe.c:231` `int
-wipe_StartScreen
-( int	x,
-  int	y,
-  int	width,
-  int	height )`
-- `wipe_EndScreen` (function) `progs/doomgeneric/f_wipe.c:243` `int
-wipe_EndScreen
-( int	x,
-  int	y,
-  int	width,
-  int	height )`
-- `wipe_ScreenWipe` (function) `progs/doomgeneric/f_wipe.c:256` `int
-wipe_ScreenWipe
-( int	wipeno,
-  int	x,
-  int	y,
-  int	width,
-  int	height,
-  int	ticks )`
+## net/net_config.c
+Depends on: `headers/dhcp_msg.h`, `headers/net.h`, `headers/net/net_config.h`, `headers/randmix.h`
+- `is_zero` (function) `net/net_config.c:45` `static int is_zero(const unsigned char ip[4])`
+- `net_config_dns` (function) `net/net_config.c:49` `const unsigned char *net_config_dns(void)`
+- `publish_dns` (function) `net/net_config.c:55` `static void publish_dns(void)` -- Docstring: Tell C library programs which name server is in use.
+- `net_config_prefer_dns` (function) `net/net_config.c:68` `void net_config_prefer_dns(const unsigned char ip[4])`
+- `net_config_waiting` (function) `net/net_config.c:73` `int net_config_waiting(void)`
+- `net_config_rx` (function) `net/net_config.c:77` `void net_config_rx(const unsigned char *data, unsigned len)`
+- `send_request` (function) `net/net_config.c:87` `static int send_request(int type, const unsigned char *want, const unsigned char *server)` -- int net_config_waiting(void) { return waiting; } void net_config_rx(const unsigned char *data, unsigned len) {...
+- `exchange` (function) `net/net_config.c:121` `static int exchange(int type, int reply_type, const unsigned char *want, const unsigned char *ser...` -- Docstring: Send a request and wait for its answer.
+- `adopt` (function) `net/net_config.c:136` `static void adopt(void)` -- unsigned long deadline; wanted_type = reply_type; if (server) kmemcpy(wanted_server, server, 4); answered = 0...
+- `acquire` (function) `net/net_config.c:147` `static int acquire(int tries)` -- } /** Docstring: Take over what the server confirmed. static void adopt(void) { if (kmemcmp(net_config.ip...
+- `report` (function) `net/net_config.c:168` `static void report(void)`
+- `net_config_update` (function) `net/net_config.c:179` `void net_config_update(int boot)`
+- `net_config_renew` (function) `net/net_config.c:191` `int net_config_renew(void)`
 
-## progs/doomgeneric/f_wipe.h
-Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/f_wipe.c`
-- `wipe_StartScreen` (function) `progs/doomgeneric/f_wipe.h:39` `int wipe_StartScreen ( int x, int y, int width, int height );`
-- `wipe_EndScreen` (function) `progs/doomgeneric/f_wipe.h:47` `int wipe_EndScreen ( int x, int y, int width, int height );`
-- `wipe_ScreenWipe` (function) `progs/doomgeneric/f_wipe.h:55` `int wipe_ScreenWipe ( int wipeno, int x, int y, int width, int height, int ticks );`
+## net/rtl8139.c
+Depends on: `headers/drivers/pci.h`, `headers/net.h`, `headers/net/rtl8139.h`, `headers/sched.h`
+- `outl_port` (function) `net/rtl8139.c:29` `static void outl_port(unsigned short port, unsigned int val)` -- Byte/word port I/O comes from kernel.h (outb/inb/outw/inw, same asm). * Only the dword pair stays local: the shared...
+- `inl_port` (function) `net/rtl8139.c:33` `static unsigned int inl_port(unsigned short port)`
+- `rtl_reg8` (function) `net/rtl8139.c:39` `static unsigned char rtl_reg8(unsigned short off)`
+- `rtl_reg8_w` (function) `net/rtl8139.c:40` `static void rtl_reg8_w(unsigned short off, unsigned char v)`
+- `rtl_reg16` (function) `net/rtl8139.c:41` `static unsigned short rtl_reg16(unsigned short off)`
+- `rtl_reg16_w` (function) `net/rtl8139.c:42` `static void rtl_reg16_w(unsigned short off, unsigned short v)`
+- `rtl_reg32` (function) `net/rtl8139.c:43` `static unsigned int rtl_reg32(unsigned short off)`
+- `rtl_reg32_w` (function) `net/rtl8139.c:44` `static void rtl_reg32_w(unsigned short off, unsigned int v)`
+- `rtl_find` (function) `net/rtl8139.c:58` `static unsigned short rtl_find(void)` -- PCI config space lives in drivers/pci.h now (shared with virtio-blk and future devices); only the dword port pair...
+- `deleted` (function) `net/rtl8139.c:79` `* been deleted (a second base/per-ms pair beside ktime's is a second
+ * clock, and drivers must n...`
+- `rtl_present` (function) `net/rtl8139.c:107` `int rtl_present(void)`
+- `rtl_reset` (function) `net/rtl8139.c:111` `static void rtl_reset(void)`
+- `rtl_init` (function) `net/rtl8139.c:120` `void rtl_init(void)`
+- `rtl_tx_wait` (function) `net/rtl8139.c:168` `static int rtl_tx_wait(unsigned slot, unsigned long deadline)`
+- `rtl_send` (function) `net/rtl8139.c:177` `int rtl_send(const unsigned char *frame, unsigned len)`
+- `rtl_get_mac` (function) `net/rtl8139.c:205` `void rtl_get_mac(unsigned char out[NET_ETH_ALEN])`
+- `rtl_iobase` (function) `net/rtl8139.c:210` `unsigned short rtl_iobase(void)`
+- `rtl_counters` (function) `net/rtl8139.c:214` `void rtl_counters(unsigned int *tx_frames, unsigned int *rx_frames)`
+- `rtl_poll` (function) `net/rtl8139.c:238` `void rtl_poll(void)`
 
-## progs/doomgeneric/g_game.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/deh_misc.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/f_finale.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/p_saveg.h`, `progs/doomgeneric/p_setup.h`, `progs/doomgeneric/p_tick.h`, `progs/doomgeneric/r_data.h`, `progs/doomgeneric/r_sky.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/statdump.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/wi_stuff.h`, `progs/doomgeneric/z_zone.h`
-- `G_DoVictory` (function) `progs/doomgeneric/g_game.c:88` `void G_DoVictory (void);`
-- `G_CmdChecksum` (function) `progs/doomgeneric/g_game.c:233` `int G_CmdChecksum (ticcmd_t* cmd)`
-- `WeaponSelectable` (function) `progs/doomgeneric/g_game.c:244` `static boolean WeaponSelectable(weapontype_t weapon)`
-- `G_NextWeapon` (function) `progs/doomgeneric/g_game.c:281` `static int G_NextWeapon(int direction)`
-- `G_BuildTiccmd` (function) `progs/doomgeneric/g_game.c:322` `void G_BuildTiccmd (ticcmd_t* cmd, int maketic)` -- G_BuildTiccmd Builds a ticcmd from all of the available inputs or reads it from the demo buffer.
-- `G_DoLoadLevel` (function) `progs/doomgeneric/g_game.c:603` `void G_DoLoadLevel (void)` -- G_DoLoadLevel
-- `SetJoyButtons` (function) `progs/doomgeneric/g_game.c:675` `static void SetJoyButtons(unsigned int buttons_mask)`
-- `SetMouseButtons` (function) `progs/doomgeneric/g_game.c:703` `static void SetMouseButtons(unsigned int buttons_mask)`
-- `G_Responder` (function) `progs/doomgeneric/g_game.c:733` `boolean G_Responder (event_t* ev)` -- G_Responder Get info needed to make ticcmd_ts for the players.
-- `G_Ticker` (function) `progs/doomgeneric/g_game.c:854` `void G_Ticker (void)` -- G_Ticker Make ticcmd_ts for the players.
-- `G_InitPlayer` (function) `progs/doomgeneric/g_game.c:1039` `void G_InitPlayer (int player)` -- G_InitPlayer Called at the start.
-- `G_PlayerFinishLevel` (function) `progs/doomgeneric/g_game.c:1051` `void G_PlayerFinishLevel (int player)` -- G_PlayerFinishLevel Can when a player completes a level.
-- `G_PlayerReborn` (function) `progs/doomgeneric/g_game.c:1072` `void G_PlayerReborn (int player)` -- G_PlayerReborn Called after a player dies almost everything is cleared and initialized
-- `P_SpawnPlayer` (function) `progs/doomgeneric/g_game.c:1113` `void P_SpawnPlayer (mapthing_t* mthing);` -- G_CheckSpot Returns false if the player cannot be respawned at the given mapthing_t spot because something is...
-- `G_CheckSpot` (function) `progs/doomgeneric/g_game.c:1116` `boolean
-G_CheckSpot
-( int		playernum,
-  mapthing_t*	mthing )`
-- `G_DeathMatchSpawnPlayer` (function) `progs/doomgeneric/g_game.c:1223` `void G_DeathMatchSpawnPlayer (int playernum)` -- G_DeathMatchSpawnPlayer Spawns a player at one of the random death match spots called at level load and each death
-- `G_DoReborn` (function) `progs/doomgeneric/g_game.c:1250` `void G_DoReborn (int playernum)` -- G_DoReborn
-- `G_ScreenShot` (function) `progs/doomgeneric/g_game.c:1296` `void G_ScreenShot (void)`
-- `G_ExitLevel` (function) `progs/doomgeneric/g_game.c:1328` `void G_ExitLevel (void)`
-- `G_SecretExitLevel` (function) `progs/doomgeneric/g_game.c:1335` `void G_SecretExitLevel (void)` -- Here's for the german edition.
-- `G_DoCompleted` (function) `progs/doomgeneric/g_game.c:1346` `void G_DoCompleted (void)`
-- `G_WorldDone` (function) `progs/doomgeneric/g_game.c:1494` `void G_WorldDone (void)` -- G_WorldDone
-- `G_DoWorldDone` (function) `progs/doomgeneric/g_game.c:1519` `void G_DoWorldDone (void)`
-- `R_ExecuteSetViewSize` (function) `progs/doomgeneric/g_game.c:1535` `void R_ExecuteSetViewSize (void);`
-- `G_LoadGame` (function) `progs/doomgeneric/g_game.c:1539` `void G_LoadGame (char* name)`
-- `G_DoLoadGame` (function) `progs/doomgeneric/g_game.c:1548` `void G_DoLoadGame (void)`
-- `G_SaveGame` (function) `progs/doomgeneric/g_game.c:1601` `void
-G_SaveGame
-( int	slot,
-  char*	description )`
-- `G_DoSaveGame` (function) `progs/doomgeneric/g_game.c:1610` `void G_DoSaveGame (void)`
-- `G_DeferedInitNew` (function) `progs/doomgeneric/g_game.c:1698` `void
-G_DeferedInitNew
-( skill_t	skill,
-  int		episode,
-  int		map)`
-- `G_DoNewGame` (function) `progs/doomgeneric/g_game.c:1710` `void G_DoNewGame (void)`
-- `G_InitNew` (function) `progs/doomgeneric/g_game.c:1727` `void
-G_InitNew
-( skill_t	skill,
-  int		episode,
-  int		map )`
-- `G_ReadDemoTiccmd` (function) `progs/doomgeneric/g_game.c:1898` `void G_ReadDemoTiccmd (ticcmd_t* cmd)`
-- `IncreaseDemoBuffer` (function) `progs/doomgeneric/g_game.c:1926` `static void IncreaseDemoBuffer(void)`
-- `G_WriteDemoTiccmd` (function) `progs/doomgeneric/g_game.c:1956` `void G_WriteDemoTiccmd (ticcmd_t* cmd)`
-- `G_RecordDemo` (function) `progs/doomgeneric/g_game.c:2010` `void G_RecordDemo (char *name)` -- G_RecordDemo
-- `G_VanillaVersionCode` (function) `progs/doomgeneric/g_game.c:2040` `int G_VanillaVersionCode(void)` -- Get the demo version code appropriate for the version set in gameversion.
-- `G_BeginRecording` (function) `progs/doomgeneric/g_game.c:2058` `void G_BeginRecording (void)`
-- `G_DeferedPlayDemo` (function) `progs/doomgeneric/g_game.c:2107` `void G_DeferedPlayDemo (char* name)`
-- `DemoVersionDescription` (function) `progs/doomgeneric/g_game.c:2115` `static char *DemoVersionDescription(int version)`
-- `G_DoPlayDemo` (function) `progs/doomgeneric/g_game.c:2152` `void G_DoPlayDemo (void)`
-- `G_TimeDemo` (function) `progs/doomgeneric/g_game.c:2215` `void G_TimeDemo (char* name)` -- G_TimeDemo
-- `G_CheckDemoStatus` (function) `progs/doomgeneric/g_game.c:2243` `boolean G_CheckDemoStatus (void)`
+## net/tls.c
+Depends on: `headers/tls.h`, `headers/tls_port.h`, `headers/tls_roots.h`
+- `tls_fail` (function) `net/tls.c:25` `static void tls_fail(struct tls_session *s, const char *stage, const char *reason)`
+- `tls_fd_of` (function) `net/tls.c:33` `static int tls_fd_of(const struct tls_session *s)`
+- `tls_free_fd` (function) `net/tls.c:40` `void tls_free_fd(int fd)`
+- `tls_aad` (function) `net/tls.c:52` `static void tls_aad(unsigned char aad[13], int type, unsigned long long seq,
+                    ...` -- Build the TLS 1.2 AEAD additional data: seq(8) || type || 0303 || * TLSCompressed.length (the plaintext length, RFC...
+- `number` (function) `net/tls.c:64` `* The nonce_explicit is the sequence number (RFC 5288 allows it and * OpenSSL uses it);`
+- `tls_send_record` (function) `net/tls.c:66` `static int tls_send_record(struct tls_session *s, int type,
+                           const unsi...` -- Send one record: header || nonce_explicit(8) || ciphertext || tag.
+- `tls_send_raw_record` (function) `net/tls.c:95` `static int tls_send_raw_record(struct tls_session *s, int type,
+                               co...` -- for (i = 0; i < 8; i++) buf[5 + i] = (unsigned char)(s->cli_seq >> (56 - i * 8)); TLS_MEMCPY(nonce, s->cli_salt, 4)...
+- `tls_read_record` (function) `net/tls.c:114` `static int tls_read_record(struct tls_session *s, int fd, int deadline_ms)` -- Read one record: header into s->rec_hdr, payload into s->rec.
+- `exchange` (function) `net/tls.c:173` `* key exchange (ClientHello, ClientKeyExchange) go out in plaintext
+ * records, as TLS 1.2 requir...`
+- `build_client_hello` (function) `net/tls.c:190` `static int build_client_hello(struct tls_session *s, unsigned char *out)` -- const unsigned char *body, int len) { if (len < 0 || len > 1024) return -1; s->pt[0] = (unsigned char)type; s->pt[1]...
+- `client_finish_flight` (function) `net/tls.c:244` `static int client_finish_flight(struct tls_session *s)` -- out[pos++] = 0x00; out[pos++] = 0x06; out[pos++] = 0x04; out[pos++] = 0x01;   /* rsa_pkcs1_sha256 out[pos++] = 0x04...
+- `parse_server_hello` (function) `net/tls.c:340` `static int parse_server_hello(struct tls_session *s,
+                              const unsigned...`
+- `parse_certificate` (function) `net/tls.c:370` `static int parse_certificate(struct tls_session *s,
+                             const unsigned c...`
+- `parse_server_key_exchange` (function) `net/tls.c:401` `static int parse_server_key_exchange(struct tls_session *s,
+                                     ...`
+- `tls_handshake` (function) `net/tls.c:466` `int tls_handshake(int fd, const char *host)`
+- `tls_send` (function) `net/tls.c:687` `int tls_send(int fd, const char *buf, int len)`
+- `tls_recv` (function) `net/tls.c:696` `int tls_recv(int fd, char *buf, int len)`
+- `tls_sys_handshake` (function) `net/tls.c:772` `long tls_sys_handshake(long fd, long host)` -- if !defined(TLS_TEST) && !defined(TLS_RING3)
+- `tls_sys_send` (function) `net/tls.c:777` `long tls_sys_send(long fd, long buf, long len)`
+- `tls_sys_recv` (function) `net/tls.c:782` `long tls_sys_recv(long fd, long buf, long len)`
+- `tls_rdtsc` (function) `net/tls.c:789` `static inline unsigned long long tls_rdtsc(void)`
+- `tls_random` (function) `net/tls.c:795` `void tls_random(unsigned char *out, unsigned len)`
+- `outb` (function) `net/tls.c:810` `static inline void outb(unsigned short port, unsigned char v)` -- unsigned long long seed = tls_rdtsc() ^ ((unsigned long long)net_time_ms() << 33); unsigned i; static unsigned long...
+- `inb` (function) `net/tls.c:813` `static inline unsigned char inb(unsigned short port)`
+- `cmos_read` (function) `net/tls.c:821` `static inline unsigned char cmos_read(unsigned char reg)` -- /* The port helpers in net.c are static; these live here for the RTC. #ifndef PORT_IO_DEFINED #define...
+- `tls_now_days` (function) `net/tls.c:826` `long tls_now_days(void)`
 
-## progs/doomgeneric/g_game.h
-Depends on: `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_ticcmd.h`, `progs/doomgeneric/doomdef.h`
-Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/p_enemy.c`, `progs/doomgeneric/p_saveg.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/p_switch.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/wi_stuff.c`
-- `G_DeathMatchSpawnPlayer` (function) `progs/doomgeneric/g_game.h:31` `void G_DeathMatchSpawnPlayer (int playernum);` -- GAME
-- `G_InitNew` (function) `progs/doomgeneric/g_game.h:33` `void G_InitNew (skill_t skill, int episode, int map);`
-- `G_DeferedInitNew` (function) `progs/doomgeneric/g_game.h:38` `void G_DeferedInitNew (skill_t skill, int episode, int map);` -- Can be called by the startup code or M_Responder.
-- `G_DeferedPlayDemo` (function) `progs/doomgeneric/g_game.h:40` `void G_DeferedPlayDemo (char* demo);`
-- `G_LoadGame` (function) `progs/doomgeneric/g_game.h:44` `void G_LoadGame (char* name);` -- Can be called by the startup code or M_Responder, calls P_SetupLevel or W_EnterWorld.
-- `G_DoLoadGame` (function) `progs/doomgeneric/g_game.h:46` `void G_DoLoadGame (void);`
-- `G_SaveGame` (function) `progs/doomgeneric/g_game.h:49` `void G_SaveGame (int slot, char* description);` -- Called by M_Responder.
-- `G_RecordDemo` (function) `progs/doomgeneric/g_game.h:52` `void G_RecordDemo (char* name);` -- Only called by startup code.
-- `G_BeginRecording` (function) `progs/doomgeneric/g_game.h:54` `void G_BeginRecording (void);`
-- `G_PlayDemo` (function) `progs/doomgeneric/g_game.h:56` `void G_PlayDemo (char* name);`
-- `G_TimeDemo` (function) `progs/doomgeneric/g_game.h:57` `void G_TimeDemo (char* name);`
-- `G_ExitLevel` (function) `progs/doomgeneric/g_game.h:60` `void G_ExitLevel (void);`
-- `G_SecretExitLevel` (function) `progs/doomgeneric/g_game.h:61` `void G_SecretExitLevel (void);`
-- `G_WorldDone` (function) `progs/doomgeneric/g_game.h:63` `void G_WorldDone (void);`
-- `G_BuildTiccmd` (function) `progs/doomgeneric/g_game.h:67` `void G_BuildTiccmd (ticcmd_t *cmd, int maketic);`
-- `G_Ticker` (function) `progs/doomgeneric/g_game.h:69` `void G_Ticker (void);`
-- `G_ScreenShot` (function) `progs/doomgeneric/g_game.h:72` `void G_ScreenShot (void);`
-- `G_DrawMouseSpeedBox` (function) `progs/doomgeneric/g_game.h:74` `void G_DrawMouseSpeedBox(void);`
-- `G_VanillaVersionCode` (function) `progs/doomgeneric/g_game.h:75` `int G_VanillaVersionCode(void);`
-
-## progs/doomgeneric/gusconf.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
-- `MappingIndex` (function) `progs/doomgeneric/gusconf.c:43` `static unsigned int MappingIndex(void)`
-- `SplitLine` (function) `progs/doomgeneric/gusconf.c:61` `static int SplitLine(char *line, char **fields, unsigned int max_fields)`
-- `ParseLine` (function) `progs/doomgeneric/gusconf.c:108` `static void ParseLine(gus_config_t *config, char *line)`
-- `ParseDMXConfig` (function) `progs/doomgeneric/gusconf.c:129` `static void ParseDMXConfig(char *dmxconf, gus_config_t *config)`
-- `FreeDMXConfig` (function) `progs/doomgeneric/gusconf.c:165` `static void FreeDMXConfig(gus_config_t *config)`
-- `ReadDMXConfig` (function) `progs/doomgeneric/gusconf.c:175` `static char *ReadDMXConfig(void)`
-- `WriteTimidityConfig` (function) `progs/doomgeneric/gusconf.c:197` `static boolean WriteTimidityConfig(char *path, gus_config_t *config)`
-- `GUS_WriteConfig` (function) `progs/doomgeneric/gusconf.c:244` `boolean GUS_WriteConfig(char *path)`
-
-## progs/doomgeneric/hu_lib.c
-Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/hu_lib.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/r_draw.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/v_video.h`
-- `HUlib_init` (function) `progs/doomgeneric/hu_lib.c:36` `void HUlib_init(void)`
-- `HUlib_clearTextLine` (function) `progs/doomgeneric/hu_lib.c:40` `void HUlib_clearTextLine(hu_textline_t* t)`
-- `HUlib_initTextLine` (function) `progs/doomgeneric/hu_lib.c:48` `void
-HUlib_initTextLine
-( hu_textline_t*	t,
-  int			x,
-  int			y,
-  patch_t**		f,
-  int			sc )`
-- `HUlib_addCharToTextLine` (function) `progs/doomgeneric/hu_lib.c:63` `boolean
-HUlib_addCharToTextLine
-( hu_textline_t*	t,
-  char			ch )`
-- `HUlib_delCharFromTextLine` (function) `progs/doomgeneric/hu_lib.c:80` `boolean HUlib_delCharFromTextLine(hu_textline_t* t)`
-- `HUlib_drawTextLine` (function) `progs/doomgeneric/hu_lib.c:94` `void
-HUlib_drawTextLine
-( hu_textline_t*	l,
-  boolean		drawcursor )`
-- `HUlib_eraseTextLine` (function) `progs/doomgeneric/hu_lib.c:137` `void HUlib_eraseTextLine(hu_textline_t* l)` -- sorta called by HU_Erase and just better darn get things straight
-- `HUlib_initSText` (function) `progs/doomgeneric/hu_lib.c:169` `void
-HUlib_initSText
-( hu_stext_t*	s,
-  int		x,
-  int		y,
-  int		h,
-  patch_t**	font,
-  int		star...`
-- `HUlib_addLineToSText` (function) `progs/doomgeneric/hu_lib.c:192` `void HUlib_addLineToSText(hu_stext_t* s)`
-- `HUlib_addMessageToSText` (function) `progs/doomgeneric/hu_lib.c:209` `void
-HUlib_addMessageToSText
-( hu_stext_t*	s,
-  char*		prefix,
-  char*		msg )`
-- `HUlib_drawSText` (function) `progs/doomgeneric/hu_lib.c:223` `void HUlib_drawSText(hu_stext_t* s)`
-- `HUlib_eraseSText` (function) `progs/doomgeneric/hu_lib.c:246` `void HUlib_eraseSText(hu_stext_t* s)`
-- `HUlib_initIText` (function) `progs/doomgeneric/hu_lib.c:262` `void
-HUlib_initIText
-( hu_itext_t*	it,
-  int		x,
-  int		y,
-  patch_t**	font,
-  int		startchar,
-  ...`
-- `HUlib_delCharFromIText` (function) `progs/doomgeneric/hu_lib.c:278` `void HUlib_delCharFromIText(hu_itext_t* it)` -- The following deletion routines adhere to the left margin restriction
-- `HUlib_eraseLineFromIText` (function) `progs/doomgeneric/hu_lib.c:284` `void HUlib_eraseLineFromIText(hu_itext_t* it)`
-- `HUlib_resetIText` (function) `progs/doomgeneric/hu_lib.c:291` `void HUlib_resetIText(hu_itext_t* it)` -- Resets left margin as well
-- `HUlib_addPrefixToIText` (function) `progs/doomgeneric/hu_lib.c:298` `void
-HUlib_addPrefixToIText
-( hu_itext_t*	it,
-  char*		str )`
-- `HUlib_keyInIText` (function) `progs/doomgeneric/hu_lib.c:310` `boolean
-HUlib_keyInIText
-( hu_itext_t*	it,
-  unsigned char ch )`
-- `HUlib_drawIText` (function) `progs/doomgeneric/hu_lib.c:329` `void HUlib_drawIText(hu_itext_t* it)`
-- `HUlib_eraseIText` (function) `progs/doomgeneric/hu_lib.c:340` `void HUlib_eraseIText(hu_itext_t* it)`
-
-## progs/doomgeneric/hu_lib.h
-Depends on: `progs/doomgeneric/r_defs.h`
-Imported by: `progs/doomgeneric/hu_lib.c`, `progs/doomgeneric/hu_stuff.c`
-- `HUlib_init` (function) `progs/doomgeneric/hu_lib.h:91` `void HUlib_init(void);` -- initializes heads-up widget library
-- `HUlib_clearTextLine` (function) `progs/doomgeneric/hu_lib.h:98` `void HUlib_clearTextLine(hu_textline_t *t);` -- clear a line of text
-- `HUlib_initTextLine` (function) `progs/doomgeneric/hu_lib.h:100` `void HUlib_initTextLine(hu_textline_t *t, int x, int y, patch_t **f, int sc);`
-- `HUlib_drawTextLine` (function) `progs/doomgeneric/hu_lib.h:109` `void HUlib_drawTextLine(hu_textline_t *l, boolean drawcursor);` -- draws tline
-- `HUlib_eraseTextLine` (function) `progs/doomgeneric/hu_lib.h:112` `void HUlib_eraseTextLine(hu_textline_t *l);` -- erases text line
-- `HUlib_initSText` (function) `progs/doomgeneric/hu_lib.h:121` `void HUlib_initSText ( hu_stext_t* s, int x, int y, int h, patch_t** font, int startchar, boolean* on );`
-- `HUlib_addLineToSText` (function) `progs/doomgeneric/hu_lib.h:131` `void HUlib_addLineToSText(hu_stext_t* s);` -- add a new line
-- `HUlib_addMessageToSText` (function) `progs/doomgeneric/hu_lib.h:135` `void HUlib_addMessageToSText ( hu_stext_t* s, char* prefix, char* msg );`
-- `HUlib_drawSText` (function) `progs/doomgeneric/hu_lib.h:141` `void HUlib_drawSText(hu_stext_t* s);` -- draws stext
-- `HUlib_eraseSText` (function) `progs/doomgeneric/hu_lib.h:144` `void HUlib_eraseSText(hu_stext_t* s);` -- erases all stext lines
-- `HUlib_initIText` (function) `progs/doomgeneric/hu_lib.h:148` `void HUlib_initIText ( hu_itext_t* it, int x, int y, patch_t** font, int startchar, boolean* on );`
-- `HUlib_delCharFromIText` (function) `progs/doomgeneric/hu_lib.h:157` `void HUlib_delCharFromIText(hu_itext_t* it);` -- enforces left margin
-- `HUlib_eraseLineFromIText` (function) `progs/doomgeneric/hu_lib.h:160` `void HUlib_eraseLineFromIText(hu_itext_t* it);` -- enforces left margin
-- `HUlib_resetIText` (function) `progs/doomgeneric/hu_lib.h:163` `void HUlib_resetIText(hu_itext_t* it);` -- resets line and left margin
-- `HUlib_addPrefixToIText` (function) `progs/doomgeneric/hu_lib.h:167` `void HUlib_addPrefixToIText ( hu_itext_t* it, char* str );`
-- `HUlib_drawIText` (function) `progs/doomgeneric/hu_lib.h:177` `void HUlib_drawIText(hu_itext_t* it);`
-- `HUlib_eraseIText` (function) `progs/doomgeneric/hu_lib.h:180` `void HUlib_eraseIText(hu_itext_t* it);` -- erases all itext lines
-
-## progs/doomgeneric/hu_stuff.c
-Depends on: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/hu_lib.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
-- `HU_Init` (function) `progs/doomgeneric/hu_stuff.c:286` `void HU_Init(void)`
-- `HU_Stop` (function) `progs/doomgeneric/hu_stuff.c:303` `void HU_Stop(void)`
-- `HU_Start` (function) `progs/doomgeneric/hu_stuff.c:308` `void HU_Start(void)`
-- `HU_Drawer` (function) `progs/doomgeneric/hu_stuff.c:383` `void HU_Drawer(void)`
-- `HU_Erase` (function) `progs/doomgeneric/hu_stuff.c:393` `void HU_Erase(void)`
-- `HU_Ticker` (function) `progs/doomgeneric/hu_stuff.c:402` `void HU_Ticker(void)`
-- `HU_queueChatChar` (function) `progs/doomgeneric/hu_stuff.c:482` `void HU_queueChatChar(char c)`
-- `HU_dequeueChatChar` (function) `progs/doomgeneric/hu_stuff.c:495` `char HU_dequeueChatChar(void)`
-- `HU_Responder` (function) `progs/doomgeneric/hu_stuff.c:512` `boolean HU_Responder(event_t *ev)`
-
-## progs/doomgeneric/hu_stuff.h
-Depends on: `progs/doomgeneric/d_event.h`
-Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/f_finale.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/hu_stuff.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/p_mobj.c`
-- `HU_Init` (function) `progs/doomgeneric/hu_stuff.h:46` `void HU_Init(void);`
-- `HU_Start` (function) `progs/doomgeneric/hu_stuff.h:47` `void HU_Start(void);`
-- `HU_Ticker` (function) `progs/doomgeneric/hu_stuff.h:51` `void HU_Ticker(void);`
-- `HU_Drawer` (function) `progs/doomgeneric/hu_stuff.h:52` `void HU_Drawer(void);`
-- `HU_dequeueChatChar` (function) `progs/doomgeneric/hu_stuff.h:53` `char HU_dequeueChatChar(void);`
-- `HU_Erase` (function) `progs/doomgeneric/hu_stuff.h:54` `void HU_Erase(void);`
-
-## progs/doomgeneric/i_cdmus.c
-Depends on: `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_cdmus.h`, `progs/pokemon/minios_stubs/SDL.h`
-- `I_CDMusInit` (function) `progs/doomgeneric/i_cdmus.c:38` `int I_CDMusInit(void)`
-- `I_CDMusPrintStartup` (function) `progs/doomgeneric/i_cdmus.c:92` `void I_CDMusPrintStartup(void)`
-- `I_CDMusPlay` (function) `progs/doomgeneric/i_cdmus.c:107` `int I_CDMusPlay(int track)`
-- `I_CDMusStop` (function) `progs/doomgeneric/i_cdmus.c:130` `int I_CDMusStop(void)`
-- `I_CDMusResume` (function) `progs/doomgeneric/i_cdmus.c:145` `int I_CDMusResume(void)`
-- `I_CDMusSetVolume` (function) `progs/doomgeneric/i_cdmus.c:160` `int I_CDMusSetVolume(int volume)`
-- `I_CDMusFirstTrack` (function) `progs/doomgeneric/i_cdmus.c:169` `int I_CDMusFirstTrack(void)`
-- `I_CDMusLastTrack` (function) `progs/doomgeneric/i_cdmus.c:202` `int I_CDMusLastTrack(void)`
-- `I_CDMusTrackLength` (function) `progs/doomgeneric/i_cdmus.c:219` `int I_CDMusTrackLength(int track_num)`
-
-## progs/doomgeneric/i_cdmus.h
-Imported by: `progs/doomgeneric/i_cdmus.c`
-- `I_CDMusInit` (function) `progs/doomgeneric/i_cdmus.h:31` `int I_CDMusInit(void);`
-- `I_CDMusPrintStartup` (function) `progs/doomgeneric/i_cdmus.h:32` `void I_CDMusPrintStartup(void);`
-- `I_CDMusPlay` (function) `progs/doomgeneric/i_cdmus.h:33` `int I_CDMusPlay(int track);`
-- `I_CDMusStop` (function) `progs/doomgeneric/i_cdmus.h:34` `int I_CDMusStop(void);`
-- `I_CDMusResume` (function) `progs/doomgeneric/i_cdmus.h:35` `int I_CDMusResume(void);`
-- `I_CDMusSetVolume` (function) `progs/doomgeneric/i_cdmus.h:36` `int I_CDMusSetVolume(int volume);`
-- `I_CDMusFirstTrack` (function) `progs/doomgeneric/i_cdmus.h:37` `int I_CDMusFirstTrack(void);`
-- `I_CDMusLastTrack` (function) `progs/doomgeneric/i_cdmus.h:38` `int I_CDMusLastTrack(void);`
-- `I_CDMusTrackLength` (function) `progs/doomgeneric/i_cdmus.h:39` `int I_CDMusTrackLength(int track);`
-
-## progs/doomgeneric/i_endoom.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/config.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_video.h`
-- `I_Endoom` (function) `progs/doomgeneric/i_endoom.c:36` `void I_Endoom(byte *endoom_data)`
-
-## progs/doomgeneric/i_endoom.h
-Imported by: `progs/doomgeneric/d_main.c`
-- `I_Endoom` (function) `progs/doomgeneric/i_endoom.h:26` `void I_Endoom(byte *data);`
-
-## progs/doomgeneric/i_input.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/config.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_scale.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/tables.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
-- `TranslateKey` (function) `progs/doomgeneric/i_input.c:225` `static unsigned char TranslateKey(unsigned char key)`
-- `GetTypedChar` (function) `progs/doomgeneric/i_input.c:242` `static unsigned char GetTypedChar(unsigned char key)`
-- `UpdateShiftStatus` (function) `progs/doomgeneric/i_input.c:263` `static void UpdateShiftStatus(int pressed, unsigned char key)`
-- `I_GetEvent` (function) `progs/doomgeneric/i_input.c:279` `void I_GetEvent(void)`
-- `I_InitInput` (function) `progs/doomgeneric/i_input.c:338` `void I_InitInput(void)`
-
-## progs/doomgeneric/i_joystick.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/pokemon/minios_stubs/SDL.h`
-- `I_ShutdownJoystick` (function) `progs/doomgeneric/i_joystick.c:77` `void I_ShutdownJoystick(void)`
-- `IsValidAxis` (function) `progs/doomgeneric/i_joystick.c:90` `static boolean IsValidAxis(int axis)` -- ifdef ORIGCODE
-- `I_InitJoystick` (function) `progs/doomgeneric/i_joystick.c:115` `void I_InitJoystick(void)`
-- `IsAxisButton` (function) `progs/doomgeneric/i_joystick.c:171` `static boolean IsAxisButton(int physbutton)` -- ifdef ORIGCODE
-- `ReadButtonState` (function) `progs/doomgeneric/i_joystick.c:203` `static int ReadButtonState(int vbutton)`
-- `GetButtonsState` (function) `progs/doomgeneric/i_joystick.c:228` `static int GetButtonsState(void)`
-- `GetAxisState` (function) `progs/doomgeneric/i_joystick.c:248` `static int GetAxisState(int axis, int invert)`
-- `I_UpdateJoystick` (function) `progs/doomgeneric/i_joystick.c:321` `void I_UpdateJoystick(void)` -- endif
-- `I_BindJoystickVariables` (function) `progs/doomgeneric/i_joystick.c:339` `void I_BindJoystickVariables(void)`
-
-## progs/doomgeneric/i_joystick.h
-Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_joystick.c`, `progs/doomgeneric/i_system.c`
-- `I_InitJoystick` (function) `progs/doomgeneric/i_joystick.h:63` `void I_InitJoystick(void);`
-- `I_ShutdownJoystick` (function) `progs/doomgeneric/i_joystick.h:64` `void I_ShutdownJoystick(void);`
-- `I_UpdateJoystick` (function) `progs/doomgeneric/i_joystick.h:65` `void I_UpdateJoystick(void);`
-- `I_BindJoystickVariables` (function) `progs/doomgeneric/i_joystick.h:67` `void I_BindJoystickVariables(void);`
-
-## progs/doomgeneric/i_main.c
-Depends on: `progs/doomgeneric/m_argv.h`
-- `D_DoomMain` (function) `progs/doomgeneric/i_main.c:33` `void D_DoomMain (void);`
-- `M_FindResponseFile` (function) `progs/doomgeneric/i_main.c:35` `void M_FindResponseFile(void);`
-- `dg_Create` (function) `progs/doomgeneric/i_main.c:37` `void dg_Create();`
-- `main` (function) `progs/doomgeneric/i_main.c:40` `int main(int argc, char **argv)`
-
-## progs/doomgeneric/i_minios_sound.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`, `progs/minios_abi.h`
-- `sys_tone_hw` (function) `progs/doomgeneric/i_minios_sound.c:32` `static long sys_tone_hw(unsigned f)`
-- `sys_time` (function) `progs/doomgeneric/i_minios_sound.c:35` `static long sys_time(void)`
-- `sys_pcm2_open` (function) `progs/doomgeneric/i_minios_sound.c:38` `static long sys_pcm2_open(long flags)`
-- `sys_pcm2_write` (function) `progs/doomgeneric/i_minios_sound.c:41` `static long sys_pcm2_write(const void *buf, long len)`
-- `sys_pcm2_close` (function) `progs/doomgeneric/i_minios_sound.c:44` `static void sys_pcm2_close(void)`
-- `muted` (function) `progs/doomgeneric/i_minios_sound.c:51` `* pcm2 while sfx stay muted (effect tones ruined the melody);`
-- `audio_ensure` (function) `progs/doomgeneric/i_minios_sound.c:68` `static void audio_ensure(void)`
-- `audio_pump` (function) `progs/doomgeneric/i_minios_sound.c:77` `static void audio_pump(void)` -- SFX are muted on pcm2 (music only): effect tones ruined the melody, so audio_pump below only advances the shared...
-- `audio_tone` (function) `progs/doomgeneric/i_minios_sound.c:85` `static void audio_tone(unsigned freq)`
-- `audio_close` (function) `progs/doomgeneric/i_minios_sound.c:92` `static void audio_close(void)`
-- `mus_read_varlen` (function) `progs/doomgeneric/i_minios_sound.c:169` `static int mus_read_varlen(mus_player_t *m, unsigned long *out)`
-- `mus_next_block` (function) `progs/doomgeneric/i_minios_sound.c:183` `static int mus_next_block(mus_player_t *m, unsigned long *out)` -- Process one full block of events at the current tick and advance pos past * its delta.
-- `mus_note_cmp` (function) `progs/doomgeneric/i_minios_sound.c:228` `static int mus_note_cmp(const void *a, const void *b)`
-- `mus_build_chord` (function) `progs/doomgeneric/i_minios_sound.c:236` `static void mus_build_chord(mus_player_t *m)` -- Split the sounding notes into a bass pedal (the lowest note below the bass line) and the melody arpeggio (the...
-- `mus_hold_tone` (function) `progs/doomgeneric/i_minios_sound.c:261` `static void mus_hold_tone(unsigned freq, unsigned long ms)` -- Hold a tone for the given number of milliseconds.
-- `mus_play_chord` (function) `progs/doomgeneric/i_minios_sound.c:274` `static void mus_play_chord(mus_player_t *m)` -- Play one full cycle of the pseudo-polyphony: the bass pedal first, held long like the NES triangle voice, then the...
-- `mus_advance` (function) `progs/doomgeneric/i_minios_sound.c:288` `static void mus_advance(mus_player_t *m, unsigned long ms)`
-- `mus_render_pcm` (function) `progs/doomgeneric/i_minios_sound.c:320` `static void mus_render_pcm(mus_player_t *m, unsigned char *out, unsigned n)` -- Polyphonic pcm2 music: every sounding voice at once, as the score has it.
-- `mus_render_push` (function) `progs/doomgeneric/i_minios_sound.c:359` `static void mus_render_push(mus_player_t *m, unsigned n)`
-- `mus_advance_pcm` (function) `progs/doomgeneric/i_minios_sound.c:369` `static void mus_advance_pcm(mus_player_t *m)`
-- `MUS_Init` (function) `progs/doomgeneric/i_minios_sound.c:410` `static boolean MUS_Init(void)`
-- `MUS_Shutdown` (function) `progs/doomgeneric/i_minios_sound.c:415` `static void MUS_Shutdown(void)`
-- `MUS_SetMusicVolume` (function) `progs/doomgeneric/i_minios_sound.c:422` `static void MUS_SetMusicVolume(int volume)`
-- `MUS_Pause` (function) `progs/doomgeneric/i_minios_sound.c:424` `static void MUS_Pause(void)`
-- `MUS_Resume` (function) `progs/doomgeneric/i_minios_sound.c:425` `static void MUS_Resume(void)`
-- `MUS_RegisterSong` (function) `progs/doomgeneric/i_minios_sound.c:427` `static void *MUS_RegisterSong(void *data, int len)`
-- `MUS_UnRegisterSong` (function) `progs/doomgeneric/i_minios_sound.c:442` `static void MUS_UnRegisterSong(void *handle)`
-- `MUS_PlaySong` (function) `progs/doomgeneric/i_minios_sound.c:448` `static void MUS_PlaySong(void *handle, boolean looping)`
-- `MUS_StopSong` (function) `progs/doomgeneric/i_minios_sound.c:469` `static void MUS_StopSong(void)`
-- `MUS_MusicIsPlaying` (function) `progs/doomgeneric/i_minios_sound.c:474` `static boolean MUS_MusicIsPlaying(void)`
-- `MUS_Poll` (function) `progs/doomgeneric/i_minios_sound.c:478` `static void MUS_Poll(void)`
-- `PCSPK_Init` (function) `progs/doomgeneric/i_minios_sound.c:512` `static boolean PCSPK_Init(boolean use_sfx_prefix)`
-- `PCSPK_Shutdown` (function) `progs/doomgeneric/i_minios_sound.c:519` `static void PCSPK_Shutdown(void)`
-- `PCSPK_GetSfxLumpNum` (function) `progs/doomgeneric/i_minios_sound.c:529` `static int PCSPK_GetSfxLumpNum(sfxinfo_t *sfx)`
-- `free_channel` (function) `progs/doomgeneric/i_minios_sound.c:540` `static void free_channel(int i)`
-- `PCSPK_Update` (function) `progs/doomgeneric/i_minios_sound.c:549` `static void PCSPK_Update(void)`
-- `PCSPK_UpdateSoundParams` (function) `progs/doomgeneric/i_minios_sound.c:587` `static void PCSPK_UpdateSoundParams(int ch, int v, int s)`
-- `PCSPK_StartSound` (function) `progs/doomgeneric/i_minios_sound.c:591` `static int PCSPK_StartSound(sfxinfo_t *sfx, int channel, int vol, int sep)`
-- `PCSPK_StopSound` (function) `progs/doomgeneric/i_minios_sound.c:641` `static void PCSPK_StopSound(int channel)`
-- `PCSPK_SoundIsPlaying` (function) `progs/doomgeneric/i_minios_sound.c:647` `static boolean PCSPK_SoundIsPlaying(int channel)`
-- `PCSPK_CacheSounds` (function) `progs/doomgeneric/i_minios_sound.c:653` `static void PCSPK_CacheSounds(sfxinfo_t *s, int n)`
-
-## progs/doomgeneric/i_scale.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/z_zone.h`
-- `I_InitScale` (function) `progs/doomgeneric/i_scale.c:61` `void I_InitScale(byte *_src_buffer, byte *_dest_buffer, int _dest_pitch)`
-- `I_Scale1x` (function) `progs/doomgeneric/i_scale.c:75` `static boolean I_Scale1x(int x1, int y1, int x2, int y2)`
-- `I_Scale2x` (function) `progs/doomgeneric/i_scale.c:105` `static boolean I_Scale2x(int x1, int y1, int x2, int y2)`
-- `I_Scale3x` (function) `progs/doomgeneric/i_scale.c:146` `static boolean I_Scale3x(int x1, int y1, int x2, int y2)`
-- `I_Scale4x` (function) `progs/doomgeneric/i_scale.c:191` `static boolean I_Scale4x(int x1, int y1, int x2, int y2)`
-- `I_Scale5x` (function) `progs/doomgeneric/i_scale.c:240` `static boolean I_Scale5x(int x1, int y1, int x2, int y2)`
-- `FindNearestColor` (function) `progs/doomgeneric/i_scale.c:295` `static int FindNearestColor(byte *palette, int r, int g, int b)`
-- `GenerateStretchTable` (function) `progs/doomgeneric/i_scale.c:332` `static byte *GenerateStretchTable(byte *palette, int pct)`
-- `I_InitStretchTables` (function) `progs/doomgeneric/i_scale.c:361` `static void I_InitStretchTables(byte *palette)`
-- `I_InitSquashTable` (function) `progs/doomgeneric/i_scale.c:387` `static void I_InitSquashTable(byte *palette)`
-- `I_ResetScaleTables` (function) `progs/doomgeneric/i_scale.c:404` `void I_ResetScaleTables(byte *palette)`
-- `WriteBlendedLine1x` (function) `progs/doomgeneric/i_scale.c:434` `static inline void WriteBlendedLine1x(byte *dest, byte *src1, byte *src2, 
+## net/tls_crypto.c
+Depends on: `headers/tls.h`, `headers/tls_port.h`
+- `sha256_rotr` (function) `net/tls_crypto.c:33` `static unsigned sha256_rotr(unsigned x, unsigned n)`
+- `sha256_init` (function) `net/tls_crypto.c:37` `void sha256_init(struct sha256_ctx *c)`
+- `sha256_block` (function) `net/tls_crypto.c:50` `static void sha256_block(struct sha256_ctx *c, const unsigned char *p)`
+- `sha256_update` (function) `net/tls_crypto.c:80` `void sha256_update(struct sha256_ctx *c, const unsigned char *data, unsigned len)`
+- `sha256_final` (function) `net/tls_crypto.c:105` `void sha256_final(struct sha256_ctx *c, unsigned char out[32])`
+- `sha256` (function) `net/tls_crypto.c:126` `void sha256(const unsigned char *data, unsigned len, unsigned char out[32])`
+- `hmac_sha256` (function) `net/tls_crypto.c:135` `void hmac_sha256(const unsigned char *key, unsigned klen,
+                 const unsigned char *d...`
+- `p_hash` (function) `net/tls_crypto.c:165` `static void p_hash(const unsigned char *secret, unsigned secret_len,
+                   const uns...`
+- `tls_prf` (function) `net/tls_crypto.c:188` `void tls_prf(const unsigned char *secret, unsigned secret_len,
+             const char *label, co...`
+- `aes_xtime` (function) `net/tls_crypto.c:230` `static unsigned aes_xtime(unsigned x)`
+- `aes_key_expand` (function) `net/tls_crypto.c:235` `static void aes_key_expand(const unsigned char key[16], unsigned rk[44])`
+- `aes_mixcol` (function) `net/tls_crypto.c:253` `static void aes_mixcol(unsigned a0, unsigned a1, unsigned a2, unsigned a3,
                       ...`
-- `I_Stretch1x` (function) `progs/doomgeneric/i_scale.c:450` `static boolean I_Stretch1x(int x1, int y1, int x2, int y2)`
-- `WriteLine2x` (function) `progs/doomgeneric/i_scale.c:507` `static inline void WriteLine2x(byte *dest, byte *src)`
-- `WriteBlendedLine2x` (function) `progs/doomgeneric/i_scale.c:520` `static inline void WriteBlendedLine2x(byte *dest, byte *src1, byte *src2, 
-                      ...`
-- `I_Stretch2x` (function) `progs/doomgeneric/i_scale.c:539` `static boolean I_Stretch2x(int x1, int y1, int x2, int y2)`
-- `WriteLine3x` (function) `progs/doomgeneric/i_scale.c:620` `static inline void WriteLine3x(byte *dest, byte *src)`
-- `WriteBlendedLine3x` (function) `progs/doomgeneric/i_scale.c:634` `static inline void WriteBlendedLine3x(byte *dest, byte *src1, byte *src2, 
-                      ...`
-- `I_Stretch3x` (function) `progs/doomgeneric/i_scale.c:654` `static boolean I_Stretch3x(int x1, int y1, int x2, int y2)`
-- `WriteLine4x` (function) `progs/doomgeneric/i_scale.c:759` `static inline void WriteLine4x(byte *dest, byte *src)`
-- `WriteBlendedLine4x` (function) `progs/doomgeneric/i_scale.c:774` `static inline void WriteBlendedLine4x(byte *dest, byte *src1, byte *src2, 
-                      ...`
-- `I_Stretch4x` (function) `progs/doomgeneric/i_scale.c:795` `static boolean I_Stretch4x(int x1, int y1, int x2, int y2)`
-- `WriteLine5x` (function) `progs/doomgeneric/i_scale.c:924` `static inline void WriteLine5x(byte *dest, byte *src)`
-- `I_Stretch5x` (function) `progs/doomgeneric/i_scale.c:942` `static boolean I_Stretch5x(int x1, int y1, int x2, int y2)`
-- `WriteSquashedLine1x` (function) `progs/doomgeneric/i_scale.c:1030` `static inline void WriteSquashedLine1x(byte *dest, byte *src)`
-- `I_Squash1x` (function) `progs/doomgeneric/i_scale.c:1061` `static boolean I_Squash1x(int x1, int y1, int x2, int y2)`
-- `WriteSquashedLine2x` (function) `progs/doomgeneric/i_scale.c:1102` `static inline void WriteSquashedLine2x(byte *dest, byte *src)`
-- `I_Squash2x` (function) `progs/doomgeneric/i_scale.c:1160` `static boolean I_Squash2x(int x1, int y1, int x2, int y2)`
-- `WriteSquashedLine3x` (function) `progs/doomgeneric/i_scale.c:1197` `static inline void WriteSquashedLine3x(byte *dest, byte *src)`
-- `I_Squash3x` (function) `progs/doomgeneric/i_scale.c:1243` `static boolean I_Squash3x(int x1, int y1, int x2, int y2)`
-- `WriteSquashedLine4x` (function) `progs/doomgeneric/i_scale.c:1279` `static inline void WriteSquashedLine4x(byte *dest, byte *src)`
-- `I_Squash4x` (function) `progs/doomgeneric/i_scale.c:1354` `static boolean I_Squash4x(int x1, int y1, int x2, int y2)`
-- `WriteSquashedLine5x` (function) `progs/doomgeneric/i_scale.c:1390` `static inline void WriteSquashedLine5x(byte *dest, byte *src)`
-- `I_Squash5x` (function) `progs/doomgeneric/i_scale.c:1419` `static boolean I_Squash5x(int x1, int y1, int x2, int y2)`
+- `aes128_encrypt_block` (function) `net/tls_crypto.c:263` `void aes128_encrypt_block(const unsigned char key[16],
+                          const unsigned c...`
+- `gf_shift_right` (function) `net/tls_crypto.c:321` `static gf128 gf_shift_right(gf128 v)`
+- `word` (function) `net/tls_crypto.c:326` `* of the low word (hi holds bits 64..127, lo bits 0..63). Masked in, * so the shift never branches on key bits. */...`
+- `gf_mul` (function) `net/tls_crypto.c:334` `static gf128 gf_mul(gf128 z, gf128 h)` -- z = z * h, in GF(2^128), MSB-first.
+- `gf_put` (function) `net/tls_crypto.c:351` `static gf128 gf_put(const unsigned char *p)`
+- `ghash_blocks` (function) `net/tls_crypto.c:361` `static gf128 ghash_blocks(gf128 z, gf128 h, const unsigned char *data, unsigned len)`
+- `gcm_tag_core` (function) `net/tls_crypto.c:384` `static void gcm_tag_core(const unsigned char key[16],
+                         const unsigned cha...` -- if (len > 0) { unsigned char pad[16]; gf128 b; TLS_MEMSET(pad, 0, 16); TLS_MEMCPY(pad, data, len); b = gf_put(pad)...
+- `gcm_ctr_core` (function) `net/tls_crypto.c:427` `static void gcm_ctr_core(const unsigned char key[16],
+                         const unsigned cha...`
+- `tls_nonce` (function) `net/tls_crypto.c:450` `static void tls_nonce(const unsigned char salt[4], unsigned long long seq,
+                      ...` -- TLS_MEMCPY(blk, nonce, 12); blk[12] = (unsigned char)(ctr >> 24); blk[13] = (unsigned char)(ctr >> 16); blk[14] =...
+- `gcm_tag` (function) `net/tls_crypto.c:457` `static void gcm_tag(const unsigned char key[16], const unsigned char salt[4],
+                   ...`
+- `gcm_ctr` (function) `net/tls_crypto.c:467` `static void gcm_ctr(const unsigned char key[16], const unsigned char salt[4],
+                   ...`
+- `aes128_gcm_seal` (function) `net/tls_crypto.c:475` `int aes128_gcm_seal(const unsigned char key[16],
+                    const unsigned char salt[4],...`
+- `aes128_gcm_open` (function) `net/tls_crypto.c:487` `int aes128_gcm_open(const unsigned char key[16],
+                    const unsigned char salt[4],...`
+- `aes128_gcm_seal_core` (function) `net/tls_crypto.c:505` `int aes128_gcm_seal_core(const unsigned char key[16],
+                         const unsigned cha...`
+- `aes128_gcm_open_core` (function) `net/tls_crypto.c:516` `int aes128_gcm_open_core(const unsigned char key[16],
+                         const unsigned cha...`
+- `bn_zero` (function) `net/tls_crypto.c:537` `static void bn_zero(unsigned *a, int nw)`
+- `bn_is_zero` (function) `net/tls_crypto.c:542` `static int bn_is_zero(const unsigned *a, int nw)`
+- `bn_cmp` (function) `net/tls_crypto.c:549` `static int bn_cmp(const unsigned *a, const unsigned *b, int nw)`
+- `bn_add` (function) `net/tls_crypto.c:559` `static unsigned bn_add(const unsigned *a, const unsigned *b, unsigned *r, int nw)` -- for (i = 0; i < nw; i++) v |= a[i]; return v == 0; } static int bn_cmp(const unsigned *a, const unsigned *b, int nw)...
+- `bn_sub` (function) `net/tls_crypto.c:571` `static unsigned bn_sub(const unsigned *a, const unsigned *b, unsigned *r, int nw)` -- /* r = a + b; returns carry out. static unsigned bn_add(const unsigned *a, const unsigned *b, unsigned *r, int nw) {...
+- `bn_dbl_mod` (function) `net/tls_crypto.c:584` `static void bn_dbl_mod(const unsigned *a, const unsigned *n, const unsigned *v,
+                 ...` -- r = 2a mod n, for a < n. v = 2^(32nw) mod n = 2^(32nw) - n (the * Montgomery "one"): 2a + carry means 2a - 2^(32nw)...
+- `bn_mont_mul` (function) `net/tls_crypto.c:596` `static void bn_mont_mul(const unsigned *a, const unsigned *b, const unsigned *n,
+                ...` -- Montgomery multiplication. n is odd, n0inv = -n^(-1) mod 2^32. r = a*b*R^-1 mod n, R = 2^(32nw). * a, b < n.
+- `bn_mont_n0inv` (function) `net/tls_crypto.c:635` `static unsigned bn_mont_n0inv(unsigned n0)` -- carry = v >> 32; } s = (unsigned long long)t[nw] + carry; t[nw - 1] = (unsigned)s; t[nw] = t[nw + 1] + (unsigned)(s...
+- `bn_mont_r2` (function) `net/tls_crypto.c:643` `static void bn_mont_r2(const unsigned *n, const unsigned *v, int nw,
+                       unsig...` -- } else { for (i = 0; i < nw; i++) r[i] = t[i]; } } /* -n^(-1) mod 2^32 via Newton iteration (n0 must be odd). static...
+- `bn_from_be` (function) `net/tls_crypto.c:663` `static void bn_from_be(const unsigned char *bytes, unsigned len,
+                       unsigned ...`
+- `bn_to_be` (function) `net/tls_crypto.c:671` `static void bn_to_be(const unsigned *a, unsigned char *out, unsigned len)`
+- `mont_init` (function) `net/tls_crypto.c:677` `static void mont_init(struct mont_ctx *m, const unsigned char *p_bytes,
+                      uns...`
+- `mont_to` (function) `net/tls_crypto.c:689` `static void mont_to(struct mont_ctx *m, const unsigned *a, unsigned *r)`
+- `mont_from` (function) `net/tls_crypto.c:693` `static void mont_from(struct mont_ctx *m, const unsigned *a, unsigned *r)`
+- `mont_mul` (function) `net/tls_crypto.c:700` `static void mont_mul(struct mont_ctx *m, const unsigned *a, const unsigned *b,
+                  ...`
+- `mont_sqr` (function) `net/tls_crypto.c:705` `static void mont_sqr(struct mont_ctx *m, const unsigned *a, unsigned *r)`
+- `mont_add` (function) `net/tls_crypto.c:712` `static void mont_add(struct mont_ctx *m, const unsigned *a, const unsigned *b,
+                  ...` -- Field add/sub over the mont modulus (in Montgomery domain).
+- `mont_sub` (function) `net/tls_crypto.c:721` `static void mont_sub(struct mont_ctx *m, const unsigned *a, const unsigned *b,
+                  ...`
+- `mont_inv` (function) `net/tls_crypto.c:736` `static void mont_inv(struct mont_ctx *m, const unsigned *a, unsigned *r)` -- Field inverse via Fermat: a^(p-2) mod p (a in Montgomery domain; * the result stays in Montgomery domain).
+- `ec_init` (function) `net/tls_crypto.c:848` `static void ec_init(struct ec_curve *c, const unsigned char *p,
+                    const unsigne...`
+- `jpt_is_inf` (function) `net/tls_crypto.c:865` `static int jpt_is_inf(const struct jpt *p, int nw)`
+- `jpt_set_inf` (function) `net/tls_crypto.c:869` `static void jpt_set_inf(struct jpt *p, int nw)`
+- `jpt_copy` (function) `net/tls_crypto.c:875` `static void jpt_copy(struct jpt *d, const struct jpt *s, int nw)`
+- `jpt_cswap` (function) `net/tls_crypto.c:885` `static void jpt_cswap(struct jpt *a, struct jpt *b, unsigned mask, int nw)` -- bn_zero(p->y, nw); bn_zero(p->z, nw); } static void jpt_copy(struct jpt *d, const struct jpt *s, int nw) { int i...
+- `jpt_dbl` (function) `net/tls_crypto.c:896` `static void jpt_dbl(struct ec_curve *c, const struct jpt *p1, struct jpt *p3)` -- } /* Constant-time swap of two points on a 0/~0 mask. static void jpt_cswap(struct jpt *a, struct jpt *b, unsigned...
+- `jpt_add` (function) `net/tls_crypto.c:936` `static void jpt_add(struct ec_curve *c, const struct jpt *p1, const struct jpt *p2,
+             ...` -- mont_sqr(m, E, F); mont_add(m, D, D, t);          /* 2D mont_sub(m, F, t, p3->x);      /* X3 = F - 2D mont_sub(m, D...
+- `jpt_scalar_mult` (function) `net/tls_crypto.c:980` `static void jpt_scalar_mult(struct ec_curve *c, const struct jpt *base,
+                         ...` -- Constant-iteration scalar multiplication: the classic ladder. * Fixed iteration count, no table lookups indexed by...
+- `jpt_to_affine` (function) `net/tls_crypto.c:1007` `static void jpt_to_affine(struct ec_curve *c, const struct jpt *p,
+                          unsi...` -- Affine from Jacobian: x = X/Z^2, y = Y/Z^3.
+- `jpt_from_affine` (function) `net/tls_crypto.c:1032` `static int jpt_from_affine(struct ec_curve *c, const unsigned char *x_bytes,
+                    ...` -- Affine from bytes with on-curve validation.
+- `ec_curve_by_id` (function) `net/tls_crypto.c:1076` `static struct ec_curve *ec_curve_by_id(int curve)`
+- `ec_boot` (function) `net/tls_crypto.c:1080` `static void ec_boot(void)`
+- `p256_scalar_mult` (function) `net/tls_crypto.c:1088` `int p256_scalar_mult(const unsigned char scalar[32],
+                     const unsigned char qx[...`
+- `p384_scalar_mult` (function) `net/tls_crypto.c:1101` `int p384_scalar_mult(const unsigned char scalar[48],
+                     const unsigned char qx[...`
+- `p256_ecdh` (function) `net/tls_crypto.c:1114` `int p256_ecdh(const unsigned char priv[32],
+              const unsigned char peer_x[32], const u...`
+- `der_parse_sig` (function) `net/tls_crypto.c:1129` `static int der_parse_sig(const unsigned char *sig, unsigned sig_len,
+                         con...`
+- `ecdsa_verify` (function) `net/tls_crypto.c:1163` `int ecdsa_verify(int curve, const unsigned char pub_x[], const unsigned char pub_y[],
+           ...`
+- `rsa_verify_digestinfo` (function) `net/tls_crypto.c:1261` `static int rsa_verify_digestinfo(const unsigned char *em, unsigned em_len,
+                      ...` -- EMSA-PKCS1-v1_5 DigestInfo check for an arbitrary hash: the encoding is 00 01 FF..
+- `rsa_pkcs1_verify_raw` (function) `net/tls_crypto.c:1285` `static int rsa_pkcs1_verify_raw(const unsigned char *n, unsigned n_len,
+                         ...` -- diff |= em[i] ^ 0xff; } if (i >= em_len) return -1;         /* no separator if (i < 10) return -1;              /*...
+- `rsa_pkcs1_verify_sha256` (function) `net/tls_crypto.c:1326` `int rsa_pkcs1_verify_sha256(const unsigned char *n, unsigned n_len,
+                            c...`
+- `rsa_pkcs1_verify_sha384` (function) `net/tls_crypto.c:1340` `int rsa_pkcs1_verify_sha384(const unsigned char *n, unsigned n_len,
+                            c...`
+- `sha384_rotr` (function) `net/tls_crypto.c:1386` `static unsigned long long sha384_rotr(unsigned long long x, unsigned n)`
+- `sha384_raw` (function) `net/tls_crypto.c:1390` `static void sha384_raw(const unsigned char *data, unsigned len,
+                       unsigned c...`
+- `sha384` (function) `net/tls_crypto.c:1506` `void sha384(const unsigned char *data, unsigned len, unsigned char out[48])`
+- `p256_point_valid` (function) `net/tls_crypto.c:1512` `int p256_point_valid(const unsigned char x[32], const unsigned char y[32])`
+- `p256_pub` (function) `net/tls_crypto.c:1520` `int p256_pub(const unsigned char priv[32],
+             unsigned char x[32], unsigned char y[32])`
+- `p256_scalar_valid` (function) `net/tls_crypto.c:1539` `int p256_scalar_valid(const unsigned char scalar[32])`
 
-## progs/doomgeneric/i_scale.h
-Depends on: `progs/doomgeneric/doomtype.h`
-Imported by: `progs/doomgeneric/i_input.c`
-- `I_InitScale` (function) `progs/doomgeneric/i_scale.h:25` `void I_InitScale(byte *_src_buffer, byte *_dest_buffer, int _dest_pitch);`
-- `I_ResetScaleTables` (function) `progs/doomgeneric/i_scale.h:26` `void I_ResetScaleTables(byte *palette);`
+## net/tls_x509.c
+Depends on: `headers/tls.h`, `headers/tls_port.h`
+- `oid_eq` (function) `net/tls_x509.c:36` `static int oid_eq(const unsigned char *bytes, unsigned len,
+                  const unsigned char...`
+- `der_next` (function) `net/tls_x509.c:51` `static int der_next(const unsigned char *p, unsigned limit, unsigned *pos,
+                    st...` -- Parse the TLV at p[pos]; advances pos to the first byte after it. * Returns 0 on success, -1 on any bound violation.
+- `der_container` (function) `net/tls_x509.c:82` `static int der_container(const unsigned char *p, unsigned limit, unsigned *pos,
+                 ...` -- len = (len << 8) | p[(*pos)++]; } } else { len = p[(*pos)++]; } if (len > limit - *pos) return -1; out->val = p +...
+- `days_from_civil` (function) `net/tls_x509.c:94` `static long days_from_civil(int y, int m, int d)`
+- `der_time_to_days` (function) `net/tls_x509.c:106` `static long der_time_to_days(const struct der_tlv *t)` -- /* ---- Time ---- static long days_from_civil(int y, int m, int d) { long era, doe, yoe; int doy; y -= m <= 2 ?
+- `name_find_cn` (function) `net/tls_x509.c:135` `static int name_find_cn(const unsigned char *p, unsigned limit,
+                        struct x5...` -- } if (mon < 1 || mon > 12 || day < 1 || day > 31 || year < 1970 || year > 2100) return -1; return...
+- `san_add` (function) `net/tls_x509.c:178` `static void san_add(struct x509_sans *out, const unsigned char *v, unsigned len)`
+- `san_parse` (function) `net/tls_x509.c:186` `static void san_parse(const unsigned char *p, unsigned limit,
+                      struct x509_s...` -- struct x509_sans { unsigned char dns[TLS_SAN_MAX][64]; unsigned      len[TLS_SAN_MAX]; int           count; }...
+- `spki_parse` (function) `net/tls_x509.c:203` `static int spki_parse(const unsigned char *p, unsigned limit,
+                      struct tls_pu...` -- unsigned seq_len, pos = 0; out->count = 0; if (der_container(p, limit, &pos, &seq, &seq_len) != 0) return; pos = 0...
+- `cert_parse` (function) `net/tls_x509.c:279` `static int cert_parse(const unsigned char *der, unsigned len,
+                      struct x509_c...`
+- `ascii_lower` (function) `net/tls_x509.c:392` `static int ascii_lower(int c)`
+- `host_match_exact` (function) `net/tls_x509.c:397` `static int host_match_exact(const char *host, const unsigned char *name,
+                        ...` -- } } } } return 0; } /* ---- Hostname matching ---- static int ascii_lower(int c) { return (c >= 'A' && c <= 'Z') ? c...
+- `host_match_wildcard` (function) `net/tls_x509.c:410` `static int host_match_wildcard(const char *host, const unsigned char *name,
+                     ...` -- Wildcard: "*.example.com" matches exactly one label ("a.example.com", * never "a.b.example.com" nor "example.com").
+- `host_matches` (function) `net/tls_x509.c:431` `static int host_matches(const char *host, const struct x509_cert *leaf)`
+- `tls_x509_parse_pubkey` (function) `net/tls_x509.c:452` `int tls_x509_parse_pubkey(const unsigned char *der, unsigned len,
+                          struc...`
+- `pubkey_equal` (function) `net/tls_x509.c:468` `static int pubkey_equal(const struct tls_pubkey *a, const struct tls_pubkey *b)` -- Trust anchors are matched by public key, not by self-signature: a presented root is often a cross-signed copy...
+- `cert_verify_signature` (function) `net/tls_x509.c:479` `static int cert_verify_signature(const struct x509_cert *cert,
+                                 c...` -- signature-verified: an attacker cannot present a top cert carrying an embedded root's public key unless the chain...
+- `tls_x509_verify_chain` (function) `net/tls_x509.c:521` `int tls_x509_verify_chain(const unsigned char *chain, unsigned chain_len,
+                       ...`
 
-## progs/doomgeneric/i_sound.c
-Depends on: `progs/doomgeneric/config.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/gusconf.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`
-- `I_InitTimidityConfig` (function) `progs/doomgeneric/i_sound.c:65` `extern void I_InitTimidityConfig(void);`
-- `SndDeviceInList` (function) `progs/doomgeneric/i_sound.c:116` `static boolean SndDeviceInList(snddevice_t device, snddevice_t *list,
-                           ...`
-- `InitSfxModule` (function) `progs/doomgeneric/i_sound.c:135` `static void InitSfxModule(boolean use_sfx_prefix)`
-- `InitMusicModule` (function) `progs/doomgeneric/i_sound.c:163` `static void InitMusicModule(void)`
-- `I_InitSound` (function) `progs/doomgeneric/i_sound.c:195` `void I_InitSound(boolean use_sfx_prefix)`
-- `I_ShutdownSound` (function) `progs/doomgeneric/i_sound.c:250` `void I_ShutdownSound(void)`
-- `I_GetSfxLumpNum` (function) `progs/doomgeneric/i_sound.c:263` `int I_GetSfxLumpNum(sfxinfo_t *sfxinfo)`
-- `I_UpdateSound` (function) `progs/doomgeneric/i_sound.c:275` `void I_UpdateSound(void)`
-- `CheckVolumeSeparation` (function) `progs/doomgeneric/i_sound.c:288` `static void CheckVolumeSeparation(int *vol, int *sep)`
-- `I_UpdateSoundParams` (function) `progs/doomgeneric/i_sound.c:309` `void I_UpdateSoundParams(int channel, int vol, int sep)`
-- `I_StartSound` (function) `progs/doomgeneric/i_sound.c:318` `int I_StartSound(sfxinfo_t *sfxinfo, int channel, int vol, int sep)`
-- `I_StopSound` (function) `progs/doomgeneric/i_sound.c:331` `void I_StopSound(int channel)`
-- `I_SoundIsPlaying` (function) `progs/doomgeneric/i_sound.c:339` `boolean I_SoundIsPlaying(int channel)`
-- `I_PrecacheSounds` (function) `progs/doomgeneric/i_sound.c:351` `void I_PrecacheSounds(sfxinfo_t *sounds, int num_sounds)`
-- `I_InitMusic` (function) `progs/doomgeneric/i_sound.c:359` `void I_InitMusic(void)`
-- `I_ShutdownMusic` (function) `progs/doomgeneric/i_sound.c:363` `void I_ShutdownMusic(void)`
-- `I_SetMusicVolume` (function) `progs/doomgeneric/i_sound.c:368` `void I_SetMusicVolume(int volume)`
-- `I_PauseSong` (function) `progs/doomgeneric/i_sound.c:376` `void I_PauseSong(void)`
-- `I_ResumeSong` (function) `progs/doomgeneric/i_sound.c:384` `void I_ResumeSong(void)`
-- `I_RegisterSong` (function) `progs/doomgeneric/i_sound.c:392` `void *I_RegisterSong(void *data, int len)`
-- `I_UnRegisterSong` (function) `progs/doomgeneric/i_sound.c:404` `void I_UnRegisterSong(void *handle)`
-- `I_PlaySong` (function) `progs/doomgeneric/i_sound.c:412` `void I_PlaySong(void *handle, boolean looping)`
-- `I_StopSong` (function) `progs/doomgeneric/i_sound.c:420` `void I_StopSong(void)`
-- `I_MusicIsPlaying` (function) `progs/doomgeneric/i_sound.c:428` `boolean I_MusicIsPlaying(void)`
-- `I_BindSoundVariables` (function) `progs/doomgeneric/i_sound.c:440` `void I_BindSoundVariables(void)`
+## progs/arm64/a64proc.c
+Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/time.h`, `headers/spawn.h`, `kernel/signal.c`
+- `check` (function) `progs/arm64/a64proc.c:42` `static void check(int ok, const char *what)`
+- `wait_for` (function) `progs/arm64/a64proc.c:48` `static int wait_for(pid_t pid)`
+- `forks` (function) `progs/arm64/a64proc.c:53` `static void forks(void)`
+- `big_pipe` (function) `progs/arm64/a64proc.c:97` `static void big_pipe(void)`
+- `execs` (function) `progs/arm64/a64proc.c:123` `static void execs(const char *self)`
+- `count` (function) `progs/arm64/a64proc.c:167` `static void *count(void *arg)`
+- `late_write` (function) `progs/arm64/a64proc.c:182` `static void *late_write(void *arg)`
+- `leave_program` (function) `progs/arm64/a64proc.c:188` `static void *leave_program(void *arg)`
+- `work_memory` (function) `progs/arm64/a64proc.c:194` `static void *work_memory(void *arg)`
+- `threads` (function) `progs/arm64/a64proc.c:206` `static void threads(void)`
+- `confine` (function) `progs/arm64/a64proc.c:267` `static int confine(void)` -- Docstring: Install a filter that ends getuid, refuses getgid and lets the * rest pass.
+- `limits` (function) `progs/arm64/a64proc.c:284` `static void limits(void)`
+- `forever` (function) `progs/arm64/a64proc.c:310` `static void *forever(void *arg)`
+- `main` (function) `progs/arm64/a64proc.c:316` `int main(int argc, char **argv)`
 
-## progs/doomgeneric/i_sound.h
-Depends on: `progs/doomgeneric/doomtype.h`
-Imported by: `progs/doomgeneric/i_minios_sound.c`, `progs/doomgeneric/i_sound.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/sounds.h`
-- `I_InitSound` (function) `progs/doomgeneric/i_sound.h:152` `void I_InitSound(boolean use_sfx_prefix);`
-- `I_ShutdownSound` (function) `progs/doomgeneric/i_sound.h:153` `void I_ShutdownSound(void);`
-- `I_GetSfxLumpNum` (function) `progs/doomgeneric/i_sound.h:154` `int I_GetSfxLumpNum(sfxinfo_t *sfxinfo);`
-- `I_UpdateSound` (function) `progs/doomgeneric/i_sound.h:155` `void I_UpdateSound(void);`
-- `I_UpdateSoundParams` (function) `progs/doomgeneric/i_sound.h:156` `void I_UpdateSoundParams(int channel, int vol, int sep);`
-- `I_StartSound` (function) `progs/doomgeneric/i_sound.h:157` `int I_StartSound(sfxinfo_t *sfxinfo, int channel, int vol, int sep);`
-- `I_StopSound` (function) `progs/doomgeneric/i_sound.h:158` `void I_StopSound(int channel);`
-- `I_PrecacheSounds` (function) `progs/doomgeneric/i_sound.h:160` `void I_PrecacheSounds(sfxinfo_t *sounds, int num_sounds);`
-- `I_InitMusic` (function) `progs/doomgeneric/i_sound.h:217` `void I_InitMusic(void);`
-- `I_ShutdownMusic` (function) `progs/doomgeneric/i_sound.h:218` `void I_ShutdownMusic(void);`
-- `I_SetMusicVolume` (function) `progs/doomgeneric/i_sound.h:219` `void I_SetMusicVolume(int volume);`
-- `I_PauseSong` (function) `progs/doomgeneric/i_sound.h:220` `void I_PauseSong(void);`
-- `I_ResumeSong` (function) `progs/doomgeneric/i_sound.h:221` `void I_ResumeSong(void);`
-- `I_RegisterSong` (function) `progs/doomgeneric/i_sound.h:222` `void *I_RegisterSong(void *data, int len);`
-- `I_UnRegisterSong` (function) `progs/doomgeneric/i_sound.h:223` `void I_UnRegisterSong(void *handle);`
-- `I_PlaySong` (function) `progs/doomgeneric/i_sound.h:224` `void I_PlaySong(void *handle, boolean looping);`
-- `I_StopSong` (function) `progs/doomgeneric/i_sound.h:225` `void I_StopSong(void);`
-- `I_BindSoundVariables` (function) `progs/doomgeneric/i_sound.h:235` `void I_BindSoundVariables(void);`
+## progs/arm64/a64test.c
+Depends on: `progs/minios_abi.h`
+- `call6` (function) `progs/arm64/a64test.c:47` `static long call6(long n, long a, long b, long c, long d, long e, long f)`
+- `length` (function) `progs/arm64/a64test.c:64` `static long length(const char *s)`
+- `print` (function) `progs/arm64/a64test.c:70` `static void print(const char *s)`
+- `check` (function) `progs/arm64/a64test.c:74` `static void check(int ok, const char *what)`
+- `same` (function) `progs/arm64/a64test.c:81` `static int same(const char *a, const char *b)`
+- `files` (function) `progs/arm64/a64test.c:86` `static void files(void)`
+- `memory` (function) `progs/arm64/a64test.c:111` `static void memory(void)`
+- `registers` (function) `progs/arm64/a64test.c:131` `static void registers(void)` -- Docstring: Vector registers and callee state across system calls and * timer interrupts.
+- `keep` (function) `progs/arm64/a64test.c:144` `static int keep(long n)` -- Docstring: Memory, registers and descriptors belong to this program alone * while others run between the rounds.
+- `child` (function) `progs/arm64/a64test.c:160` `static int child(char *self)` -- long own = call3(SYS_getpid, 0, 0, 0), round, i, bad = 0, nap[2] = { 0, 2000000 }; double x = (double)n, y = x; for...
+- `run` (function) `progs/arm64/a64test.c:178` `static long run(long argc, char **argv)`
 
-## progs/doomgeneric/i_system.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/config.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`, `progs/pokemon/minios_stubs/SDL.h`
-- `I_AtExit` (function) `progs/doomgeneric/i_system.c:73` `void I_AtExit(atexit_func_t func, boolean run_on_error)`
-- `I_Tactile` (function) `progs/doomgeneric/i_system.c:87` `void I_Tactile(int on, int off, int total)`
-- `AutoAllocMemory` (function) `progs/doomgeneric/i_system.c:95` `static byte *AutoAllocMemory(int *size, int default_ram, int min_ram)`
-- `I_ZoneBase` (function) `progs/doomgeneric/i_system.c:133` `byte *I_ZoneBase (int *size)`
-- `I_PrintBanner` (function) `progs/doomgeneric/i_system.c:166` `void I_PrintBanner(char *msg)`
-- `I_PrintDivider` (function) `progs/doomgeneric/i_system.c:177` `void I_PrintDivider(void)`
-- `I_PrintStartupBanner` (function) `progs/doomgeneric/i_system.c:189` `void I_PrintStartupBanner(char *gamedescription)`
-- `I_ConsoleStdout` (function) `progs/doomgeneric/i_system.c:210` `boolean I_ConsoleStdout(void)`
-- `I_Quit` (function) `progs/doomgeneric/i_system.c:246` `void I_Quit (void)`
-- `ZenityAvailable` (function) `progs/doomgeneric/i_system.c:272` `static int ZenityAvailable(void)`
-- `EscapeShellString` (function) `progs/doomgeneric/i_system.c:280` `static char *EscapeShellString(char *string)`
-- `ZenityErrorBox` (function) `progs/doomgeneric/i_system.c:323` `static int ZenityErrorBox(char *message)`
-- `I_Error` (function) `progs/doomgeneric/i_system.c:359` `void I_Error (char *error, ...)`
-- `I_GetMemoryValue` (function) `progs/doomgeneric/i_system.c:502` `boolean I_GetMemoryValue(unsigned int offset, void *value, int size)`
+## progs/asm/aes.s
+- `aes_rk` (function) `progs/asm/aes.s:3`
+- `aes_sb` (function) `progs/asm/aes.s:7`
+- `aes_rc` (function) `progs/asm/aes.s:11`
+- `aes_st` (function) `progs/asm/aes.s:15`
+- `aes_iv` (function) `progs/asm/aes.s:19`
+- `aes_read_all` (function) `progs/asm/aes.s:23`
+- `aes_write_all` (function) `progs/asm/aes.s:238`
+- `aes_has` (function) `progs/asm/aes.s:345`
+- `hex_val` (function) `progs/asm/aes.s:498`
+- `aes_parse_hex` (function) `progs/asm/aes.s:620`
+- `aes_gf_mul` (function) `progs/asm/aes.s:783`
+- `aes_xtime` (function) `progs/asm/aes.s:884`
+- `aes_rotl8` (function) `progs/asm/aes.s:933`
+- `aes_init_tables` (function) `progs/asm/aes.s:970`
+- `aes_key_expand` (function) `progs/asm/aes.s:1197`
+- `aes_add_round_key` (function) `progs/asm/aes.s:1646`
+- `aes_sub_bytes` (function) `progs/asm/aes.s:1721`
+- `aes_shift_rows` (function) `progs/asm/aes.s:1774`
+- `aes_mix_columns` (function) `progs/asm/aes.s:1993`
+- `aes_cipher` (function) `progs/asm/aes.s:2466`
+- `aes_iv_increment` (function) `progs/asm/aes.s:2565`
+- `aes_ctr_crypt` (function) `progs/asm/aes.s:2648`
+- `aes_hdr_put` (function) `progs/asm/aes.s:2791`
+- `aes_hdr_get` (function) `progs/asm/aes.s:2906`
+- `aes_tool_name` (function) `progs/asm/aes.s:3059`
+- `aes_run` (function) `progs/asm/aes.s:3077`
+- `main` (function) `progs/asm/aes.s:3807`
+
+## progs/asm/cp.s
+- `main` (function) `progs/asm/cp.s:3`
+
+## progs/asm/cvmfmt.s
+- `fwin` (function) `progs/asm/cvmfmt.s:3`
+- `fcanary` (function) `progs/asm/cvmfmt.s:7`
+- `main` (function) `progs/asm/cvmfmt.s:11`
+
+## progs/asm/fib.s
+- `fib` (function) `progs/asm/fib.s:3`
+- `main` (function) `progs/asm/fib.s:61`
 
 
 Next: [API_p13.md](API_p13.md)

@@ -1319,7 +1319,47 @@ int minifs_rmdir(const char *path) {
     return 0;
 }
 
+/** Docstring: Blocks one streaming read moves per device command. */
+#define MINIFS_RUN_BLOCKS 8u
+
+/** Docstring: Whole physically contiguous blocks starting at logblk, at
+ * most max of them. Returns the count and the first physical block, 0 for a
+ * hole or a mapping error (the caller's block path answers those). */
+static unsigned int minifs_run_length(MiniFSInode *inode, unsigned int logblk,
+                                      unsigned int max, unsigned int *first) {
+    unsigned int n = 0, phys;
+    if (max > MINIFS_RUN_BLOCKS) max = MINIFS_RUN_BLOCKS;
+    while (n < max) {
+        if (minifs_inode_get_block(inode, logblk + n, &phys) < 0 || phys == 0) break;
+        if (n == 0) *first = phys;
+        else if (phys != *first + n) break;
+        n++;
+    }
+    return n;
+}
+
+/** Docstring: Stream whole contiguous blocks through a heap bounce buffer
+ * (dst may be user memory, which no device may address). Advances *done and
+ * stops at the first block that needs the careful path; returns -1 on a
+ * device error. */
+static int minifs_read_runs(MiniFSInode *inode, unsigned char *dst,
+                            unsigned int offset, unsigned int len,
+                            unsigned int *done, unsigned char *run) {
+    while (((offset + *done) % MINIFS_BLOCK_SIZE) == 0 &&
+           len - *done >= 2u * MINIFS_BLOCK_SIZE) {
+        unsigned int first = 0;
+        unsigned int n = minifs_run_length(inode, (offset + *done) / MINIFS_BLOCK_SIZE,
+                                           (len - *done) / MINIFS_BLOCK_SIZE, &first);
+        if (n < 2) break;
+        if (block_read_multi(first, n, run) < 0) return -1;
+        kmemcpy(dst + *done, run, n * MINIFS_BLOCK_SIZE);
+        *done += n * MINIFS_BLOCK_SIZE;
+    }
+    return 0;
+}
+
 int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len) {
+    unsigned char *run = 0;
     MiniFSInode inode;
     unsigned char *dst = (unsigned char *)buf;
     unsigned char *blkbuf = blk_new();
@@ -1367,9 +1407,13 @@ int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)
     }
 
     if (offset >= inode.size) { rc = 0; goto out; }
-    if (offset + len > inode.size) len = inode.size - offset;
+    if (len > inode.size - offset) len = inode.size - offset;
     unsigned int done = 0;
+    if (len >= 2u * MINIFS_BLOCK_SIZE)
+        run = (unsigned char *)kmalloc(MINIFS_RUN_BLOCKS * MINIFS_BLOCK_SIZE);
     while (done < len) {
+        if (run && minifs_read_runs(&inode, dst, offset, len, &done, run) < 0) goto out;
+        if (done >= len) break;
         unsigned int logblk = (offset + done) / MINIFS_BLOCK_SIZE;
         unsigned int blkoff = (offset + done) % MINIFS_BLOCK_SIZE;
         unsigned int toread = len - done;
@@ -1386,6 +1430,7 @@ int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)
     }
     rc = (int)done;
 out:
+    if (run) kfree(run);
     blk_free(blkbuf);
     return rc;
 }

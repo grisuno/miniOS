@@ -111,6 +111,14 @@ tools/boot_run.sh "sh src/test_all.sh" --timeout 120
 strings boot_run.log | grep -c 'PASS:'   # expect 112
 ```
 
+A `PASS:` marker only says that the script went past that line: the shell
+has no conditionals. `python3 tools/check_one_boot.py boot_run.log` judges
+the run by the exit codes, `FAIL` lines and missing commands, and is what
+decides. It found `fptest` and the inline Lisp check failing behind their
+markers. Run it with `QEMU_ACCEL="-accel kvm"` as well: plain
+emulation does not check the x87 register stack, which is how the bad
+initial FPU image stayed hidden.
+
 ### One-boot marker accounting
 
 The suite prints one `PASS:` marker per scenario and the host runner counts
@@ -364,6 +372,7 @@ sh src/test_all.sh  # one-boot comprehensive non-interactive suite (117 PASS)
 python3 tools/test_gui_wm.py  # QMP pixel proof: gfx survives Alt+Tab/tile, taskbar button refocuses
 python3 tools/test_gui_icon_cwd.py  # QMP pixel proof: dock launch ignores shell cwd
 python3 tools/test_gui_fashion.py  # QMP pixel proof: one cursor, stable frames, ESC quit
+python3 tools/test_gui_term.py  # QMP pixel proof: a busy program leaves its last lines on screen and the clock running
 python3 tools/test_gui_gfxview.py  # QMP pixel proof: fullscreen DOOM, Alt+Enter, tile, minimize, close
 python3 tools/test_gui_freedom.py  # QMP pixel proof: foreground run (pointer follows, no dead arrow, Ctrl+C), typing, clipboard, menu click
 ./tools/test_codecs.sh   # lzss/lz4/aes roundtrips (pass=3)

@@ -13,7 +13,7 @@
 
 ### `luaopen_minios`
 
-`function` | [progs/lua/minios.c:192](../../progs/lua/minios.c#L192)
+`function` | [progs/lua/minios.c:176](../../progs/lua/minios.c#L176)
 
 ```c
 int luaopen_minios(lua_State *L)
@@ -35,15 +35,13 @@ int luaopen_minios(lua_State *L)
 
 ### `SYS_TIME_MS`
 
-`macro` | [progs/lua/minios.c:52](../../progs/lua/minios.c#L52)
+`macro` | [progs/lua/minios.c:36](../../progs/lua/minios.c#L36)
 
 ```c
 #define SYS_TIME_MS
 ```
 
---- Compatibility aliases for runtime bindings ---
-
-> **Inherited:** Documentation from [`SYS_TIME_MS`](#sys_time_ms) (progs/minios_abi.h:469).
+── MiniOS syscall numbers (canonical table from minios_abi.h) ───────
 
 ---
 
@@ -51,7 +49,7 @@ int luaopen_minios(lua_State *L)
 
 ### `SYS_PALETTE`
 
-`macro` | [progs/lua/minios.c:53](../../progs/lua/minios.c#L53)
+`macro` | [progs/lua/minios.c:37](../../progs/lua/minios.c#L37)
 
 ```c
 #define SYS_PALETTE
@@ -63,7 +61,7 @@ int luaopen_minios(lua_State *L)
 
 ### `SYS_PCSPK_INIT`
 
-`macro` | [progs/lua/minios.c:54](../../progs/lua/minios.c#L54)
+`macro` | [progs/lua/minios.c:38](../../progs/lua/minios.c#L38)
 
 ```c
 #define SYS_PCSPK_INIT
@@ -75,7 +73,7 @@ int luaopen_minios(lua_State *L)
 
 ### `SYS_PCSPK_TONE`
 
-`macro` | [progs/lua/minios.c:55](../../progs/lua/minios.c#L55)
+`macro` | [progs/lua/minios.c:39](../../progs/lua/minios.c#L39)
 
 ```c
 #define SYS_PCSPK_TONE
@@ -87,7 +85,7 @@ int luaopen_minios(lua_State *L)
 
 ### `SYS_RTC`
 
-`macro` | [progs/lua/minios.c:56](../../progs/lua/minios.c#L56)
+`macro` | [progs/lua/minios.c:40](../../progs/lua/minios.c#L40)
 
 ```c
 #define SYS_RTC
@@ -99,7 +97,7 @@ int luaopen_minios(lua_State *L)
 
 ### `SYS_FB_INFO`
 
-`macro` | [progs/lua/minios.c:57](../../progs/lua/minios.c#L57)
+`macro` | [progs/lua/minios.c:41](../../progs/lua/minios.c#L41)
 
 ```c
 #define SYS_FB_INFO
@@ -111,7 +109,7 @@ int luaopen_minios(lua_State *L)
 
 ### `SYS_PCSPK_VOL`
 
-`macro` | [progs/lua/minios.c:58](../../progs/lua/minios.c#L58)
+`macro` | [progs/lua/minios.c:42](../../progs/lua/minios.c#L42)
 
 ```c
 #define SYS_PCSPK_VOL
@@ -123,7 +121,7 @@ int luaopen_minios(lua_State *L)
 
 ### `SYS_SPAWN`
 
-`macro` | [progs/lua/minios.c:59](../../progs/lua/minios.c#L59)
+`macro` | [progs/lua/minios.c:43](../../progs/lua/minios.c#L43)
 
 ```c
 #define SYS_SPAWN

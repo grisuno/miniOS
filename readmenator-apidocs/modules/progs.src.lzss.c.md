@@ -1,6 +1,6 @@
 # `progs/src/lzss.c`
 
-> Source: [progs/src/lzss.c:1](../../progs/src/lzss.c#L1) | language `c` | coverage 3.1% | [API index](../index.md)
+> Source: [progs/src/lzss.c:1](../../progs/src/lzss.c#L1) | language `c` | coverage 6.2% | [API index](../index.md)
 
 lzss.c - command path LZSS (de)compression tools: lzss and unlzss.
 
@@ -40,7 +40,11 @@ flowchart LR
 void *malloc();
 ```
 
+/** Docstring: Allocator names vendored code redirects to the kernel heap. ifndef ARM64_LIBC_STDLIB_H define ARM64_LIBC_STDLIB_H include <stddef.h>
+
 **Returns:** `void *`
+
+> **Inherited:** Documentation from [`malloc`](#malloc) (arch/arm64/libc/stdlib.h:5).
 
 ---
 

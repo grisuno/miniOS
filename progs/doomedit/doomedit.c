@@ -245,7 +245,7 @@ static int dmap_ctrl_held = 0;
 static int dmap_run_requested = 0;
 static int dmap_level_sel = 0;
 static unsigned dmap_rng = 0x12345678u;
-static char dmap_ui_memory[DMAP_UI_MEMORY];
+static char dmap_ui_memory[DMAP_UI_MEMORY] NK_MINIOS_MEMORY;
 static unsigned char dmap_wad[DMAP_WAD_MAX];
 static int dmap_tool = DMAP_TOOL_PAINT;
 static int dmap_anchor_active = 0;

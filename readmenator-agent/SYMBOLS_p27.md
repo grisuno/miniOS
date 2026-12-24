@@ -1,500 +1,500 @@
-# Symbols (page 27 of 29)
+# Symbols (page 27 of 33)
 Previous: [SYMBOLS_p26.md](SYMBOLS_p26.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `wl_surface_id_valid` | function | `progs/wl/wl_mini.h:214` | `static inline int wl_surface_id_valid(unsigned int id)` |
-| `wl_surface_t` | struct | `progs/wl/wl_mini.h:251` | `` |
-| `wl_u32_decode` | function | `progs/wl/wl_mini.h:139` | `static inline int wl_u32_decode(const unsigned char *src, int len, int off,         unsigned int *v)` |
-| `wl_u32_encode` | function | `progs/wl/wl_mini.h:128` | `static inline int wl_u32_encode(unsigned char *dst, int cap, int off,         unsigned int v)` |
-| `wlcomp_blit` | function | `progs/wl/wl_mini.h:637` | `static inline int wlcomp_blit(const wl_comp_t *c, unsigned char *fb,         int fb_w, int fb_h, ...` |
-| `wlcomp_render` | function | `progs/wl/wl_mini.h:512` | `static inline int wlcomp_render(const wl_comp_t *c, unsigned char *fb,         int fb_w, int fb_h)` |
-| `MINIOS_WL_PIXBUF_H` | macro | `progs/wl/wl_pixbuf.h:17` | `#define MINIOS_WL_PIXBUF_H` |
-| `WPIX_BUDGET_MAX` | macro | `progs/wl/wl_pixbuf.h:44` | `#define WPIX_BUDGET_MAX` |
-| `WPIX_MAX_H` | macro | `progs/wl/wl_pixbuf.h:36` | `#define WPIX_MAX_H` |
-| `WPIX_MAX_SLOTS` | macro | `progs/wl/wl_pixbuf.h:28` | `#define WPIX_MAX_SLOTS` |
-| `WPIX_MAX_W` | macro | `progs/wl/wl_pixbuf.h:32` | `#define WPIX_MAX_W` |
-| `WPIX_SLOT_MAX` | macro | `progs/wl/wl_pixbuf.h:40` | `#define WPIX_SLOT_MAX` |
-| `wpix_commit` | function | `progs/wl/wl_pixbuf.h:175` | `static int wpix_commit(struct wpix_store *s, int idx, const unsigned char *src, int w, int h)` |
-| `wpix_drop` | function | `progs/wl/wl_pixbuf.h:127` | `static void wpix_drop(struct wpix_store *s, int idx)` |
-| `wpix_dst` | function | `progs/wl/wl_pixbuf.h:121` | `static unsigned char *wpix_dst(struct wpix_store *s)` |
-| `wpix_ensure` | function | `progs/wl/wl_pixbuf.h:153` | `static int wpix_ensure(struct wpix_store *s, int idx, int w, int h)` |
-| `wpix_free` | function | `progs/wl/wl_pixbuf.h:78` | `static void wpix_free(struct wpix_store *s)` |
-| `wpix_init` | function | `progs/wl/wl_pixbuf.h:63` | `static int wpix_init(struct wpix_store *s)` |
-| `wpix_ptr` | function | `progs/wl/wl_pixbuf.h:107` | `static unsigned char *wpix_ptr(struct wpix_store *s, int idx)` |
-| `wpix_raw` | function | `progs/wl/wl_pixbuf.h:115` | `static unsigned char *wpix_raw(struct wpix_store *s)` |
-| `wpix_slot` | struct | `progs/wl/wl_pixbuf.h:48` | `` |
-| `wpix_store` | struct | `progs/wl/wl_pixbuf.h:55` | `` |
-| `wpix_tmp` | function | `progs/wl/wl_pixbuf.h:136` | `static int wpix_tmp(struct wpix_store *s, size_t need)` |
-| `wpix_used` | function | `progs/wl/wl_pixbuf.h:95` | `static size_t wpix_used(const struct wpix_store *s)` |
-| `WLCOMP_CFG_DEFAULT` | macro | `progs/wl/wlcomp.c:53` | `#define WLCOMP_CFG_DEFAULT` |
-| `WLCOMP_H` | macro | `progs/wl/wlcomp.c:40` | `#define WLCOMP_H` |
-| `WLCOMP_W` | macro | `progs/wl/wlcomp.c:39` | `#define WLCOMP_W` |
-| `forever` | function | `progs/wl/wlcomp.c:844` | `* one of the WL_MAX_SURFACES slots forever (eight bad names used to lock  * every real client out...` |
-| `main` | function | `progs/wl/wlcomp.c:1467` | `int main(int argc, char **argv)` |
-| `wlclient_find` | function | `progs/wl/wlcomp.c:1005` | `static const wlclient_pat_t *wlclient_find(const char *name)` |
-| `wlclient_pat_t` | struct | `progs/wl/wlcomp.c:995` | `` |
-| `wlcomp_cfg_t` | struct | `progs/wl/wlcomp.c:43` | `` |
-| `wlcomp_clean` | function | `progs/wl/wlcomp.c:1137` | `static int wlcomp_clean(void)` |
-| `wlcomp_client` | function | `progs/wl/wlcomp.c:1034` | `static int wlcomp_client(const char *box, const char *pat)` |
-| `wlcomp_demo` | function | `progs/wl/wlcomp.c:189` | `static int wlcomp_demo(wl_comp_t *c)` |
-| `wlcomp_demo_blit` | function | `progs/wl/wlcomp.c:214` | `static int wlcomp_demo_blit(wl_comp_t *c, unsigned char *fb)` |
-| `wlcomp_emit` | function | `progs/wl/wlcomp.c:260` | `static int wlcomp_emit(unsigned char *s, int cap, int o, unsigned int id,         unsigned int op...` |
-| `wlcomp_once` | function | `progs/wl/wlcomp.c:1165` | `static int wlcomp_once(void)` |
-| `wlcomp_palette` | function | `progs/wl/wlcomp.c:139` | `static int wlcomp_palette(void)` |
-| `wlcomp_path` | function | `progs/wl/wlcomp.c:1103` | `static int wlcomp_path(char *dst, int cap, const char *name)` |
-| `wlcomp_pattern` | function | `progs/wl/wlcomp.c:150` | `static void wlcomp_pattern(unsigned char *dst, int w, int h,         unsigned char a, unsigned ch...` |
-| `wlcomp_selftest` | function | `progs/wl/wlcomp.c:345` | `static int wlcomp_selftest(void)` |
-| `wlcomp_server` | function | `progs/wl/wlcomp.c:1197` | `static int wlcomp_server(void)` |
-| `wlcomp_session` | function | `progs/wl/wlcomp.c:272` | `static int wlcomp_session(wl_comp_t *c, wl_client_t *cl)` |
-| `wlcomp_sys_dir_list` | function | `progs/wl/wlcomp.c:129` | `static long wlcomp_sys_dir_list(const char *path, char *buf, long cap)` |
-| `wlcomp_sys_kbd` | function | `progs/wl/wlcomp.c:97` | `static long wlcomp_sys_kbd(void)` |
-| `wlcomp_sys_kbd_raw` | function | `progs/wl/wlcomp.c:105` | `static long wlcomp_sys_kbd_raw(long on)` |
-| `wlcomp_sys_mouse` | function | `progs/wl/wlcomp.c:89` | `static long wlcomp_sys_mouse(int *m)` |
-| `wlcomp_sys_palette` | function | `progs/wl/wlcomp.c:81` | `static long wlcomp_sys_palette(unsigned char *pal)` |
-| `wlcomp_sys_present` | function | `progs/wl/wlcomp.c:65` | `static long wlcomp_sys_present(long buf)` |
-| `wlcomp_sys_present_origin` | function | `progs/wl/wlcomp.c:73` | `static long wlcomp_sys_present_origin(long buf, int *origin)` |
-| `wlcomp_sys_title` | function | `progs/wl/wlcomp.c:57` | `static long wlcomp_sys_title(const char *t)` |
-| `wlcomp_sys_vga_mode` | function | `progs/wl/wlcomp.c:113` | `static long wlcomp_sys_vga_mode(long on)` |
-| `wlcomp_sys_yield` | function | `progs/wl/wlcomp.c:121` | `static long wlcomp_sys_yield(void)` |
-| `wlserv_box_known` | function | `progs/wl/wlcomp.c:830` | `static int wlserv_box_known(const wlserv_t *s, const char *box)` |
-| `wlserv_clean_ev` | function | `progs/wl/wlcomp.c:765` | `static void wlserv_clean_ev(void)` |
-| `wlserv_close` | function | `progs/wl/wlcomp.c:798` | `static int wlserv_close(wlserv_t *s, unsigned int id)` |
-| `wlserv_drain` | function | `progs/wl/wlcomp.c:933` | `static int wlserv_drain(wlserv_t *s)` |
-| `wlserv_ev_clear` | function | `progs/wl/wlcomp.c:706` | `static void wlserv_ev_clear(wlserv_t *s, int b)` |
-| `wlserv_fit` | function | `progs/wl/wlcomp.c:547` | `static void wlserv_fit(wlserv_t *s)` |
-| `wlserv_focus_box` | function | `progs/wl/wlcomp.c:664` | `static int wlserv_focus_box(const wlserv_t *s)` |
-| `wlserv_gc_strays` | function | `progs/wl/wlcomp.c:609` | `static void wlserv_gc_strays(void)` |
-| `wlserv_init` | function | `progs/wl/wlcomp.c:418` | `static void wlserv_init(wlserv_t *s)` |
-| `wlserv_key` | function | `progs/wl/wlcomp.c:686` | `static void wlserv_key(wlserv_t *s, unsigned char byte)` |
-| `wlserv_load_raw` | function | `progs/wl/wlcomp.c:502` | `static int wlserv_load_raw(wlserv_t *s, int b, int idx)` |
-| `wlserv_present` | function | `progs/wl/wlcomp.c:467` | `static int wlserv_present(wlserv_t *s)` |
-| `wlserv_push_ev` | function | `progs/wl/wlcomp.c:717` | `static void wlserv_push_ev(wlserv_t *s, int fx, int fy, int buttons)` |
-| `wlserv_recolor` | function | `progs/wl/wlcomp.c:450` | `static void wlserv_recolor(wl_comp_t *c)` |
-| `wlserv_relayout_present` | function | `progs/wl/wlcomp.c:1123` | `static int wlserv_relayout_present(wlserv_t *s)` |
-| `wlserv_slot` | function | `progs/wl/wlcomp.c:437` | `static int wlserv_slot(const wl_comp_t *c, unsigned int id)` |
-| `wlserv_t` | struct | `progs/wl/wlcomp.c:406` | `` |
-| `channel` | function | `qga.c:10` | `* * Polled channel (no interrupt controller): qga_init sets up COM2 and * qga_poll, called from raw_blocking_getc...` |
-| `qga_b64_encode` | function | `qga.c:231` | `static void qga_b64_encode(const unsigned char *in, int n)` |
-| `qga_cmd_exec` | function | `qga.c:306` | `static void qga_cmd_exec(const struct qga_pair *pairs, int n)` |
-| `qga_cmd_file_close` | function | `qga.c:384` | `static void qga_cmd_file_close(const struct qga_pair *pairs, int n)` |
-| `qga_cmd_file_open` | function | `qga.c:334` | `static void qga_cmd_file_open(const struct qga_pair *pairs, int n)` |
-| `qga_cmd_file_read` | function | `qga.c:360` | `static void qga_cmd_file_read(const struct qga_pair *pairs, int n)` |
-| `qga_cmd_get_time` | function | `qga.c:281` | `static void qga_cmd_get_time(void)` |
-| `qga_cmd_shutdown` | function | `qga.c:316` | `static void qga_cmd_shutdown(const struct qga_pair *pairs, int n)` |
-| `qga_dispatch` | function | `qga.c:401` | `static void qga_dispatch(struct qga_pair *pairs, int n)` |
-| `qga_err` | function | `qga.c:210` | `static void qga_err(const char *klass, const char *desc)` |
-| `qga_file_size` | function | `qga.c:329` | `static int qga_file_size(const KFILE *f)` |
-| `qga_get_int` | function | `qga.c:166` | `static int qga_get_int(const struct qga_pair *pairs, int n, const char *key, long *out)` |
-| `qga_get_str` | function | `qga.c:158` | `static const char *qga_get_str(const struct qga_pair *pairs, int n, const char *key)` |
-| `qga_init` | function | `qga.c:35` | `void qga_init(void)` |
-| `qga_pair` | struct | `qga.c:49` | `` |
-| `qga_parse_flat` | function | `qga.c:147` | `static int qga_parse_flat(const char *s, struct qga_pair *out, int max)` |
-| `qga_parse_object` | function | `qga.c:65` | `static int qga_parse_object(const char **pp, struct qga_pair *out, int max,                      ...` |
-| `qga_poll` | function | `qga.c:446` | `void qga_poll(void)` |
-| `qga_putc` | function | `qga.c:30` | `static void qga_putc(char c)` |
-| `qga_puts_resp` | function | `qga.c:218` | `static void qga_puts_resp(void)` |
-| `qga_resp_put_long` | function | `qga.c:201` | `static void qga_resp_put_long(long v)` |
-| `qga_resp_putc_enc` | function | `qga.c:194` | `static void qga_resp_putc_enc(char c)` |
-| `qga_resp_puts` | function | `qga.c:186` | `static void qga_resp_puts(const char *s)` |
-| `qga_resp_reset` | function | `qga.c:184` | `static void qga_resp_reset(void)` |
-| `qga_rx_ready` | function | `qga.c:28` | `static int qga_rx_ready(void)` |
-| `qga_tx_ready` | function | `qga.c:27` | `static int qga_tx_ready(void)` |
-| `qga_ws` | function | `qga.c:56` | `static int qga_ws(char c)` |
-| `BSP` | function | `smp.c:286` | `* were programmed only on the BSP (syscall_init runs in kmain), so * an AP's first sysretq loaded SS from a zeroed...` |
-| `INIT` | function | `smp.c:474` | `* INIT (edge-triggered): resets APs to wait-for-SIPI state. * QEMU 11 drops level-triggered INIT (delivery status...` |
-| `LAPIC_BASE` | macro | `smp.c:30` | `#define LAPIC_BASE` |
-| `LAPIC_EOI_OFF` | macro | `smp.c:40` | `#define LAPIC_EOI_OFF` |
-| `LAPIC_ICR_ALL_EXC` | macro | `smp.c:49` | `#define LAPIC_ICR_ALL_EXC` |
-| `LAPIC_ICR_BUSY` | macro | `smp.c:46` | `#define LAPIC_ICR_BUSY` |
-| `LAPIC_ICR_DEST_SHIFT` | macro | `smp.c:55` | `#define LAPIC_ICR_DEST_SHIFT` |
-| `LAPIC_ICR_HI` | macro | `smp.c:33` | `#define LAPIC_ICR_HI` |
-| `LAPIC_ICR_IDLE_SPINS` | macro | `smp.c:54` | `#define LAPIC_ICR_IDLE_SPINS` |
-| `LAPIC_ICR_INIT` | macro | `smp.c:47` | `#define LAPIC_ICR_INIT` |
-| `LAPIC_ICR_LEVEL` | macro | `smp.c:50` | `#define LAPIC_ICR_LEVEL` |
-| `LAPIC_ICR_LO` | macro | `smp.c:34` | `#define LAPIC_ICR_LO` |
-| `LAPIC_ICR_NMI` | macro | `smp.c:52` | `#define LAPIC_ICR_NMI` |
-| `LAPIC_ICR_SIPI` | macro | `smp.c:48` | `#define LAPIC_ICR_SIPI` |
-| `LAPIC_ICR_TRIGGER` | macro | `smp.c:51` | `#define LAPIC_ICR_TRIGGER` |
-| `LAPIC_ID_OFF` | macro | `smp.c:31` | `#define LAPIC_ID_OFF` |
-| `LAPIC_LVT_EXTINT` | macro | `smp.c:39` | `#define LAPIC_LVT_EXTINT` |
-| `LAPIC_LVT_LINT0` | macro | `smp.c:36` | `#define LAPIC_LVT_LINT0` |
-| `LAPIC_LVT_LINT1` | macro | `smp.c:37` | `#define LAPIC_LVT_LINT1` |
-| `LAPIC_LVT_MASKED` | macro | `smp.c:38` | `#define LAPIC_LVT_MASKED` |
-| `LAPIC_LVT_TIMER` | macro | `smp.c:35` | `#define LAPIC_LVT_TIMER` |
-| `LAPIC_PDPT_SLOT` | macro | `smp.c:82` | `#define LAPIC_PDPT_SLOT` |
-| `LAPIC_PD_ADDR` | macro | `smp.c:81` | `#define LAPIC_PD_ADDR` |
-| `LAPIC_PD_IDX` | macro | `smp.c:83` | `#define LAPIC_PD_IDX` |
-| `LAPIC_SVR_ENABLE` | macro | `smp.c:45` | `#define LAPIC_SVR_ENABLE` |
-| `LAPIC_SVR_OFF` | macro | `smp.c:32` | `#define LAPIC_SVR_OFF` |
-| `LAPIC_TIMER_CUR` | macro | `smp.c:43` | `#define LAPIC_TIMER_CUR` |
-| `LAPIC_TIMER_DIV` | macro | `smp.c:41` | `#define LAPIC_TIMER_DIV` |
-| `LAPIC_TIMER_DIVIDE_16` | macro | `smp.c:72` | `#define LAPIC_TIMER_DIVIDE_16` |
-| `LAPIC_TIMER_INIT` | macro | `smp.c:42` | `#define LAPIC_TIMER_INIT` |
-| `LAPIC_TIMER_PERIODIC` | macro | `smp.c:73` | `#define LAPIC_TIMER_PERIODIC` |
-| `LAPIC_XAPIC_MAX_ID` | macro | `smp.c:56` | `#define LAPIC_XAPIC_MAX_ID` |
-| `PIT_HZ` | macro | `smp.c:69` | `#define PIT_HZ` |
-| `SIPI_VECTOR` | macro | `smp.c:66` | `#define SIPI_VECTOR` |
-| `SMP_AP_WAIT_MS` | macro | `smp.c:64` | `#define SMP_AP_WAIT_MS` |
-| `SMP_INIT_DELAY_MS` | macro | `smp.c:62` | `#define SMP_INIT_DELAY_MS` |
-| `SMP_SIPI_DELAY_MS` | macro | `smp.c:63` | `#define SMP_SIPI_DELAY_MS` |
-| `ap_delay` | function | `smp.c:160` | `static void ap_delay(void)` |
-| `ap_lapic_timer_init` | function | `smp.c:229` | `static void ap_lapic_timer_init(void)` |
-| `ap_lapic_timer_start` | function | `smp.c:223` | `static void ap_lapic_timer_start(void)` |
-| `lapic_calibrate` | function | `smp.c:189` | `static void lapic_calibrate(void)` |
-| `lapic_icr_wait` | function | `smp.c:372` | `static void lapic_icr_wait(void)` |
-| `lapic_read` | function | `smp.c:107` | `static unsigned lapic_read(unsigned off)` |
-| `lapic_send_to` | function | `smp.c:381` | `static void lapic_send_to(unsigned apic_id, unsigned icr_lo)` |
-| `lapic_write` | function | `smp.c:110` | `static void lapic_write(unsigned off, unsigned val)` |
-| `map_lapic` | function | `smp.c:147` | `static int map_lapic(void)` |
-| `routine` | function | `smp.c:314` | `* routine (FreeDom's fetch threads, under -smp 2). */ cpu_enable_caches();` |
-| `smp_init` | function | `smp.c:441` | `void smp_init(void)` |
-| `smp_nmi_broadcast` | function | `smp.c:132` | `void smp_nmi_broadcast(void)` |
-| `smp_start_ap` | function | `smp.c:396` | `static int smp_start_ap(unsigned apic_id)` |
-| `smp_start_from_madt` | function | `smp.c:419` | `static void smp_start_from_madt(const acpi_info_t *a)` |
-| `smp_wait_ms` | function | `smp.c:389` | `static void smp_wait_ms(unsigned long ms)` |
-| `syscall_entry` | function | `smp.c:105` | `extern void syscall_entry(void);` |
-| `bad` | function | `tests/host_aes.sh:24` | `` |
-| `ok` | function | `tests/host_aes.sh:23` | `` |
-| `rd` | function | `tests/host_aes.sh:25` | `` |
-| `bad` | function | `tests/host_codecs.sh:23` | `` |
-| `gen_input` | function | `tests/host_codecs.sh:27` | `` |
-| `ok` | function | `tests/host_codecs.sh:22` | `` |
-| `reject` | function | `tests/host_codecs.sh:40` | `` |
-| `roundtrip` | function | `tests/host_codecs.sh:31` | `` |
-| `PCI_MMIO_SIZE` | macro | `tests/stubs/kernel.h:22` | `#define PCI_MMIO_SIZE` |
-| `TEST_STUB_KERNEL_H` | macro | `tests/stubs/kernel.h:14` | `#define TEST_STUB_KERNEL_H` |
-| `__attribute__` | function | `tests/stubs/kernel.h:30` | `static __attribute__((unused)) void kfree(void *p)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:34` | `static __attribute__((unused)) void *kmalloc_aligned(unsigned long size, unsigned long align)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:51` | `static __attribute__((unused)) int kprintf(const char *fmt, ...)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:60` | `static __attribute__((unused)) int kmm_make_uncached(unsigned long phys, unsigned long len)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:66` | `static __attribute__((unused)) unsigned long kmm_map_device(unsigned long phys,                  ...` |
-| `__attribute__` | function | `tests/stubs/kernel.h:74` | `static __attribute__((unused)) unsigned long ktime_ms(void)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:80` | `static __attribute__((unused)) irqflags_t spin_save_irq(void)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:84` | `static __attribute__((unused)) void spin_restore_irq(irqflags_t flags)` |
-| `irqflags_t` | type_alias | `tests/stubs/kernel.h:77` | `typedef unsigned long irqflags_t;` |
-| `kmemcpy` | macro | `tests/stubs/kernel.h:49` | `#define kmemcpy` |
-| `kmemset` | macro | `tests/stubs/kernel.h:48` | `#define kmemset` |
-| `observe` | function | `tests/stubs/kernel.h:8` | `* the tests must observe (fed scancodes, queued bytes, registered devices)  * is recorded in vari...` |
-| `stub_ms_now` | variable | `tests/stubs/kernel.h:72` | `extern unsigned long stub_ms_now;` |
-| `expect` | function | `tests/test_abi.c:16` | `static void expect(const char *name, const char *manifest, int want)` |
-| `main` | function | `tests/test_abi.c:25` | `int main(void)` |
-| `CHECK` | macro | `tests/test_acpi.c:28` | `#define CHECK(c, m)` |
-| `DSDT_AT` | macro | `tests/test_acpi.c:18` | `#define DSDT_AT` |
-| `FADT_AT` | macro | `tests/test_acpi.c:17` | `#define FADT_AT` |
-| `FADT_LEN` | macro | `tests/test_acpi.c:19` | `#define FADT_LEN` |
-| `IOAPIC_ADDR` | macro | `tests/test_acpi.c:22` | `#define IOAPIC_ADDR` |
-| `LAPIC_DEFAULT` | macro | `tests/test_acpi.c:21` | `#define LAPIC_DEFAULT` |
-| `MADT_AT` | macro | `tests/test_acpi.c:16` | `#define MADT_AT` |
-| `MEM_SIZE` | macro | `tests/test_acpi.c:12` | `#define MEM_SIZE` |
-| `PM1A_CNT_PORT` | macro | `tests/test_acpi.c:20` | `#define PM1A_CNT_PORT` |
-| `RSDP_AT` | macro | `tests/test_acpi.c:13` | `#define RSDP_AT` |
-| `RSDT_AT` | macro | `tests/test_acpi.c:14` | `#define RSDT_AT` |
-| `XSDT_AT` | macro | `tests/test_acpi.c:15` | `#define XSDT_AT` |
-| `build_all` | function | `tests/test_acpi.c:135` | `static void build_all(int rev)` |
-| `build_dsdt` | function | `tests/test_acpi.c:108` | `static void build_dsdt(const unsigned char *aml, unsigned n)` |
-| `build_fadt` | function | `tests/test_acpi.c:90` | `static void build_fadt(void)` |
-| `build_madt` | function | `tests/test_acpi.c:70` | `static void build_madt(void)` |
-| `build_roots` | function | `tests/test_acpi.c:115` | `static void build_roots(int rev)` |
-| `fix_sum` | function | `tests/test_acpi.c:46` | `static void fix_sum(unsigned at, unsigned len, unsigned sum_off)` |
-| `main` | function | `tests/test_acpi.c:330` | `int main(void)` |
-| `put_sig` | function | `tests/test_acpi.c:37` | `static void put_sig(unsigned char *dst, const char *src, unsigned n)` |
-| `sdt` | function | `tests/test_acpi.c:51` | `static void sdt(unsigned at, const char *sig, unsigned len)` |
-| `seal` | function | `tests/test_acpi.c:58` | `static void seal(unsigned at)` |
-| `test_aml` | function | `tests/test_acpi.c:278` | `static void test_aml(void)` |
-| `test_fadt_variants` | function | `tests/test_acpi.c:250` | `static void test_fadt_variants(void)` |
-| `test_full_parse` | function | `tests/test_acpi.c:144` | `static void test_full_parse(void)` |
-| `test_madt_bounds` | function | `tests/test_acpi.c:210` | `static void test_madt_bounds(void)` |
-| `test_pm1_value` | function | `tests/test_acpi.c:301` | `static void test_pm1_value(void)` |
-| `test_rsdp_scan` | function | `tests/test_acpi.c:308` | `static void test_rsdp_scan(void)` |
-| `test_rsdt_fallbacks` | function | `tests/test_acpi.c:169` | `static void test_rsdt_fallbacks(void)` |
-| `test_table_rejects` | function | `tests/test_acpi.c:189` | `static void test_table_rejects(void)` |
-| `view` | function | `tests/test_acpi.c:30` | `static const void *view(uint64_t phys, uint32_t len, void *ctx)` |
-| `w16` | function | `tests/test_acpi.c:42` | `static void w16(unsigned at, unsigned v)` |
-| `w32` | function | `tests/test_acpi.c:43` | `static void w32(unsigned at, unsigned long v)` |
-| `w64` | function | `tests/test_acpi.c:44` | `static void w64(unsigned at, unsigned long long v)` |
-| `CHECK` | macro | `tests/test_arena.c:14` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_arena.c:23` | `int main(void)` |
-| `CHECK` | macro | `tests/test_batch.c:17` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_batch.c:31` | `int main(void)` |
-| `stub_dispatch` | function | `tests/test_batch.c:24` | `static long stub_dispatch(uint32_t opcode)` |
-| `CHECK` | macro | `tests/test_blur.c:19` | `#define CHECK(cond, msg)` |
-| `GRID_H` | macro | `tests/test_blur.c:27` | `#define GRID_H` |
-| `GRID_W` | macro | `tests/test_blur.c:26` | `#define GRID_W` |
-| `main` | function | `tests/test_blur.c:29` | `int main(void)` |
-| `CHECK` | macro | `tests/test_chrome.c:16` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_chrome.c:23` | `int main(void)` |
-| `CHECK` | macro | `tests/test_cred.c:17` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_cred.c:179` | `int main(void)` |
-| `make` | function | `tests/test_cred.c:24` | `static void make(cred_t *c, uint32_t r, uint32_t e, uint32_t s)` |
-| `test_exec_setid` | function | `tests/test_cred.c:137` | `static void test_exec_setid(void)` |
-| `test_groups` | function | `tests/test_cred.c:161` | `static void test_groups(void)` |
-| `test_root_default` | function | `tests/test_cred.c:36` | `static void test_root_default(void)` |
-| `test_setfsuid` | function | `tests/test_cred.c:124` | `static void test_setfsuid(void)` |
-| `test_setgid` | function | `tests/test_cred.c:67` | `static void test_setgid(void)` |
-| `test_setresgid` | function | `tests/test_cred.c:99` | `static void test_setresgid(void)` |
-| `test_setresuid` | function | `tests/test_cred.c:81` | `static void test_setresuid(void)` |
-| `test_setreuid_saved` | function | `tests/test_cred.c:111` | `static void test_setreuid_saved(void)` |
-| `test_setuid_root` | function | `tests/test_cred.c:44` | `static void test_setuid_root(void)` |
-| `test_setuid_unprivileged` | function | `tests/test_cred.c:54` | `static void test_setuid_unprivileged(void)` |
-| `CHECK` | macro | `tests/test_dock.c:17` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_dock.c:24` | `int main(void)` |
-| `ExtendedLegendTests` | class | `tests/test_doom_pwad.py:255` | `class ExtendedLegendTests(TestCase)` |
-| `GridValidationTests` | class | `tests/test_doom_pwad.py:29` | `class GridValidationTests(TestCase)` |
-| `MultiSectorMutationTests` | class | `tests/test_doom_pwad.py:388` | `class MultiSectorMutationTests(TestCase)` |
-| `MultiSectorTests` | class | `tests/test_doom_pwad.py:317` | `class MultiSectorTests(TestCase)` |
-| `PwadLayoutTests` | class | `tests/test_doom_pwad.py:82` | `class PwadLayoutTests(TestCase)` |
-| `PwadMutationTests` | class | `tests/test_doom_pwad.py:181` | `class PwadMutationTests(TestCase)` |
-| `door_line` | method | `tests/test_doom_pwad.py:406` | `def door_line(self)` |
-| `lump_blob` | function | `tests/test_doom_pwad.py:310` | `def lump_blob(blob, idx)` |
-| `mutate_line` | method | `tests/test_doom_pwad.py:395` | `def mutate_line(self, idx, field, value)` |
-| `setUp` | method | `tests/test_doom_pwad.py:184` | `def setUp(self)` |
-| `setUp` | method | `tests/test_doom_pwad.py:391` | `def setUp(self)` |
-| `test_bad_magic_dies` | method | `tests/test_doom_pwad.py:188` | `def test_bad_magic_dies(self)` |
-| `test_dark_and_nukage_sector_props` | method | `tests/test_doom_pwad.py:355` | `def test_dark_and_nukage_sector_props(self)` |
-| `test_door_lines_are_tagged_openers` | method | `tests/test_doom_pwad.py:327` | `def test_door_lines_are_tagged_openers(self)` |
-| `test_door_room_builds_two_sectors` | method | `tests/test_doom_pwad.py:320` | `def test_door_room_builds_two_sectors(self)` |
-| `test_door_tag_zero_dies` | method | `tests/test_doom_pwad.py:418` | `def test_door_tag_zero_dies(self)` |
-| `test_every_legend_char_builds` | method | `tests/test_doom_pwad.py:273` | `def test_every_legend_char_builds(self)` |
-| `test_every_thing_id_matches_engine` | method | `tests/test_doom_pwad.py:278` | `def test_every_thing_id_matches_engine(self)` |
-| `test_exit_needs_wall` | method | `tests/test_doom_pwad.py:66` | `def test_exit_needs_wall(self)` |
-| `test_exit_on_every_side` | method | `tests/test_doom_pwad.py:141` | `def test_exit_on_every_side(self)` |
-| `test_exit_switch_pin` | method | `tests/test_doom_pwad.py:129` | `def test_exit_switch_pin(self)` |
-| `test_exit_tagged_dies` | method | `tests/test_doom_pwad.py:433` | `def test_exit_tagged_dies(self)` |
-| `test_header_pin` | method | `tests/test_doom_pwad.py:96` | `def test_header_pin(self)` |
-| `test_illegal_char_refused` | method | `tests/test_doom_pwad.py:51` | `def test_illegal_char_refused(self)` |
-| `test_lump_order_pin` | method | `tests/test_doom_pwad.py:103` | `def test_lump_order_pin(self)` |
-| `test_missing_exit_dies` | method | `tests/test_doom_pwad.py:230` | `def test_missing_exit_dies(self)` |
-| `test_missing_exit_refused` | method | `tests/test_doom_pwad.py:46` | `def test_missing_exit_refused(self)` |
-| `test_missing_player_refused` | method | `tests/test_doom_pwad.py:41` | `def test_missing_player_refused(self)` |
-| `test_new_legend_chars_build` | method | `tests/test_doom_pwad.py:382` | `def test_new_legend_chars_build(self)` |
-| `test_onesided_with_back_dies` | method | `tests/test_doom_pwad.py:428` | `def test_onesided_with_back_dies(self)` |
-| `test_open_boundary_dies` | method | `tests/test_doom_pwad.py:168` | `def test_open_boundary_dies(self)` |
-| `test_partial_record_dies` | method | `tests/test_doom_pwad.py:212` | `def test_partial_record_dies(self)` |
-| `test_pillar_room_stays_closed` | method | `tests/test_doom_pwad.py:154` | `def test_pillar_room_stays_closed(self)` |
-| `test_ragged_rows_refused` | method | `tests/test_doom_pwad.py:36` | `def test_ragged_rows_refused(self)` |
-| `test_reject_scales_with_sector_count` | method | `tests/test_doom_pwad.py:374` | `def test_reject_scales_with_sector_count(self)` |
-| `test_roundtrip_check` | method | `tests/test_doom_pwad.py:85` | `def test_roundtrip_check(self)` |
-| `test_swapped_lumps_die` | method | `tests/test_doom_pwad.py:198` | `def test_swapped_lumps_die(self)` |
-| `test_things_pin` | method | `tests/test_doom_pwad.py:115` | `def test_things_pin(self)` |
-| `test_truncated_file_dies` | method | `tests/test_doom_pwad.py:193` | `def test_truncated_file_dies(self)` |
-| `test_unknown_special_dies` | method | `tests/test_doom_pwad.py:423` | `def test_unknown_special_dies(self)` |
-| `test_unreachable_exit_refused` | method | `tests/test_doom_pwad.py:56` | `def test_unreachable_exit_refused(self)` |
-| `test_unterminated_blockmap_dies` | method | `tests/test_doom_pwad.py:243` | `def test_unterminated_blockmap_dies(self)` |
-| `test_valid_room_parses` | method | `tests/test_doom_pwad.py:32` | `def test_valid_room_parses(self)` |
-| `test_wild_vertex_dies` | method | `tests/test_doom_pwad.py:221` | `def test_wild_vertex_dies(self)` |
-| `main` | function | `tests/test_driver.c:65` | `int main(void)` |
-| `test_pcm_open` | function | `tests/test_driver.c:28` | `static void test_pcm_open(device_t *d)` |
-| `test_pcm_submit` | function | `tests/test_driver.c:33` | `static int test_pcm_submit(device_t *d, const unsigned char *pcm, unsigned len)` |
-| `test_read` | function | `tests/test_driver.c:15` | `static int test_read(device_t *d, unsigned lba, unsigned count, void *buf)` |
-| `test_tone` | function | `tests/test_driver.c:39` | `static void test_tone(device_t *d, unsigned freq)` |
-| `CHECK` | macro | `tests/test_ext4.c:135` | `#define CHECK(cond)` |
-| `EXT_FIX_BLOCKS` | macro | `tests/test_ext4.c:62` | `#define EXT_FIX_BLOCKS` |
-| `EXT_FIX_SIZE` | macro | `tests/test_ext4.c:63` | `#define EXT_FIX_SIZE` |
-| `block_disk_sectors` | function | `tests/test_ext4.c:119` | `unsigned long block_disk_sectors(void)` |
-| `block_read_sectors` | function | `tests/test_ext4.c:123` | `int block_read_sectors(unsigned lba, unsigned count, void *buf)` |
-| `e16` | function | `tests/test_ext4.c:143` | `static void e16(unsigned char *p, unsigned v)` |
-| `e32` | function | `tests/test_ext4.c:148` | `static void e32(unsigned char *p, unsigned long v)` |
-| `ext_fix_build` | function | `tests/test_ext4.c:192` | `static void ext_fix_build(void)` |
-| `ext_fix_de` | function | `tests/test_ext4.c:156` | `static unsigned ext_fix_de(unsigned char *d, unsigned off, const char *nm,                       ...` |
-| `ext_fix_inode` | function | `tests/test_ext4.c:168` | `static void ext_fix_inode(unsigned ino, unsigned mode, unsigned long size,                       ...` |
-| `ext_fix_x1` | function | `tests/test_ext4.c:180` | `static void ext_fix_x1(unsigned char *iblk, unsigned l0, unsigned p0,                        unsi...` |
-| `fs_resolve` | function | `tests/test_ext4.c:55` | `int fs_resolve(const char *path, char *out, unsigned cap)` |
-| `ide_present` | function | `tests/test_ext4.c:104` | `int ide_present(void)` |
-| `ide_read_sectors` | function | `tests/test_ext4.c:112` | `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf)` |
-| `ide_total_sectors` | function | `tests/test_ext4.c:108` | `unsigned int ide_total_sectors(void)` |
-| `kfree` | function | `tests/test_ext4.c:28` | `void kfree(void *ptr)` |
-| `kmalloc` | function | `tests/test_ext4.c:24` | `void *kmalloc(unsigned long size)` |
-| `kmemcpy` | function | `tests/test_ext4.c:47` | `void *kmemcpy(void *dst, const void *src, unsigned long n)` |
-| `kstrchr` | function | `tests/test_ext4.c:51` | `char *kstrchr(const char *s, int c)` |
-| `kstrlen` | function | `tests/test_ext4.c:32` | `unsigned long kstrlen(const char *s)` |
-| `kstrncmp` | function | `tests/test_ext4.c:36` | `int kstrncmp(const char *a, const char *b, unsigned long n)` |
-| `kstrncpy` | function | `tests/test_ext4.c:40` | `char *kstrncpy(char *dst, const char *src, unsigned long n)` |
-| `main` | function | `tests/test_ext4.c:421` | `int main(void)` |
-| `minifs_is_mounted` | function | `tests/test_ext4.c:81` | `int minifs_is_mounted(void)` |
-| `minifs_read` | function | `tests/test_ext4.c:96` | `int minifs_read(int ino, void *buf, unsigned off, unsigned len)` |
-| `minifs_resolve_path` | function | `tests/test_ext4.c:85` | `int minifs_resolve_path(const char *path)` |
-| `minifs_stat` | function | `tests/test_ext4.c:90` | `int minifs_stat(int ino, MiniFSInode *out)` |
-| `ramdisk_open` | function | `tests/test_ext4.c:68` | `RDFile *ramdisk_open(const char *name)` |
-| `ramdisk_read` | function | `tests/test_ext4.c:73` | `int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len)` |
-| `test_bad_magic` | function | `tests/test_ext4.c:412` | `static void test_bad_magic(void)` |
-| `test_image` | function | `tests/test_ext4.c:305` | `static void test_image(void)` |
-| `CHECK` | macro | `tests/test_fat32.c:137` | `#define CHECK(cond)` |
-| `FAT_FIX_SECTORS` | macro | `tests/test_fat32.c:58` | `#define FAT_FIX_SECTORS` |
-| `FAT_FIX_SIZE` | macro | `tests/test_fat32.c:59` | `#define FAT_FIX_SIZE` |
-| `block_disk_sectors` | function | `tests/test_fat32.c:121` | `unsigned long block_disk_sectors(void)` |
-| `block_read_sectors` | function | `tests/test_fat32.c:125` | `int block_read_sectors(unsigned lba, unsigned count, void *buf)` |
-| `fat_fix_build` | function | `tests/test_fat32.c:157` | `static void fat_fix_build(void)` |
-| `fs_resolve` | function | `tests/test_fat32.c:51` | `int fs_resolve(const char *path, char *out, unsigned cap)` |
-| `ide_present` | function | `tests/test_fat32.c:102` | `int ide_present(void)` |
-| `ide_read_sectors` | function | `tests/test_fat32.c:110` | `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf)` |
-| `ide_total_sectors` | function | `tests/test_fat32.c:106` | `unsigned int ide_total_sectors(void)` |
-| `kfree` | function | `tests/test_fat32.c:28` | `void kfree(void *ptr)` |
-| `kmalloc` | function | `tests/test_fat32.c:24` | `void *kmalloc(unsigned long size)` |
-| `kmemcpy` | function | `tests/test_fat32.c:47` | `void *kmemcpy(void *dst, const void *src, unsigned long n)` |
-| `kstrcmp` | function | `tests/test_fat32.c:117` | `int kstrcmp(const char *a, const char *b)` |
-| `kstrlen` | function | `tests/test_fat32.c:32` | `unsigned long kstrlen(const char *s)` |
-| `kstrncmp` | function | `tests/test_fat32.c:36` | `int kstrncmp(const char *a, const char *b, unsigned long n)` |
-| `kstrncpy` | function | `tests/test_fat32.c:40` | `char *kstrncpy(char *dst, const char *src, unsigned long n)` |
-| `main` | function | `tests/test_fat32.c:329` | `int main(void)` |
-| `minifs_is_mounted` | function | `tests/test_fat32.c:79` | `int minifs_is_mounted(void)` |
-| `minifs_read` | function | `tests/test_fat32.c:94` | `int minifs_read(int ino, void *buf, unsigned off, unsigned len)` |
-| `minifs_resolve_path` | function | `tests/test_fat32.c:83` | `int minifs_resolve_path(const char *path)` |
-| `minifs_stat` | function | `tests/test_fat32.c:88` | `int minifs_stat(int ino, MiniFSInode *out)` |
-| `ramdisk_open` | function | `tests/test_fat32.c:66` | `RDFile *ramdisk_open(const char *name)` |
-| `ramdisk_read` | function | `tests/test_fat32.c:71` | `int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len)` |
-| `st16` | function | `tests/test_fat32.c:145` | `static void st16(unsigned char *p, unsigned v)` |
-| `st32` | function | `tests/test_fat32.c:150` | `static void st32(unsigned char *p, unsigned long v)` |
-| `test_bad_magic` | function | `tests/test_fat32.c:320` | `static void test_bad_magic(void)` |
-| `test_image` | function | `tests/test_fat32.c:258` | `static void test_image(void)` |
-| `test_units` | function | `tests/test_fat32.c:236` | `static void test_units(void)` |
-| `CHECK` | macro | `tests/test_fault.c:28` | `#define CHECK(c, m)` |
-| `TRUSTED_DIR` | macro | `tests/test_fault.c:81` | `#define TRUSTED_DIR` |
-| `TRUSTED_LEN` | macro | `tests/test_fault.c:82` | `#define TRUSTED_LEN` |
-| `U_BASE` | macro | `tests/test_fault.c:31` | `#define U_BASE` |
-| `U_END` | macro | `tests/test_fault.c:32` | `#define U_END` |
-| `against` | function | `tests/test_fault.c:10` | `* after bounding against (END-BASE)/elemsz, so the product cannot * wrap past the range check);` |
-| `main` | function | `tests/test_fault.c:94` | `int main(void)` |
-| `normalize` | function | `tests/test_fault.c:52` | `static void normalize(const char *path, char *out, unsigned cap)` |
-| `path_trusted` | function | `tests/test_fault.c:83` | `static int path_trusted(const char *full)` |
-| `range_ok` | function | `tests/test_fault.c:35` | `static int range_ok(unsigned long p, unsigned long len)` |
-| `str_ok` | function | `tests/test_fault.c:41` | `static int str_ok(const unsigned char *mem, unsigned long p,                   unsigned long maxlen)` |
-| `CHECK` | macro | `tests/test_file_assoc.c:16` | `#define CHECK(cond, msg)` |
-| `T_EXT_MAX` | macro | `tests/test_file_assoc.c:23` | `#define T_EXT_MAX` |
-| `T_ICON_BIG` | macro | `tests/test_file_assoc.c:93` | `#define T_ICON_BIG` |
-| `T_ICON_SMALL` | macro | `tests/test_file_assoc.c:92` | `#define T_ICON_SMALL` |
-| `T_PROG_MAX` | macro | `tests/test_file_assoc.c:24` | `#define T_PROG_MAX` |
-| `main` | function | `tests/test_file_assoc.c:99` | `int main(void)` |
-| `t_assoc_line` | function | `tests/test_file_assoc.c:46` | `static int t_assoc_line(const char *line, char *ext, char *prog)` |
-| `t_ext_of` | function | `tests/test_file_assoc.c:26` | `static void t_ext_of(const char *fname, char *dst, unsigned cap)` |
-| `t_icon_kind` | function | `tests/test_file_assoc.c:80` | `static int t_icon_kind(const char *fname, int isdir)` |
-| `t_icon_sz` | function | `tests/test_file_assoc.c:95` | `static int t_icon_sz(void)` |
-| `FREEDOM_WL_HOST_TEST` | macro | `tests/test_freedom_wl.c:8` | `#define FREEDOM_WL_HOST_TEST` |
-| `check_host` | function | `tests/test_freedom_wl.c:12` | `static int check_host(int cond, const char *name)` |
-| `main` | function | `tests/test_freedom_wl.c:22` | `int main(void)` |
-| `FREEDOMUI_HOST_TEST` | macro | `tests/test_freedomui.c:10` | `#define FREEDOMUI_HOST_TEST` |
-| `main` | function | `tests/test_freedomui.c:24` | `int main(void)` |
-| `CHECK` | macro | `tests/test_futex.c:32` | `#define CHECK(cond, msg)` |
-| `fresh_all` | function | `tests/test_futex.c:48` | `static void fresh_all(void)` |
-| `fresh_proc` | function | `tests/test_futex.c:39` | `static void fresh_proc(int pid)` |
-| `main` | function | `tests/test_futex.c:60` | `int main(void)` |
-| `masked` | function | `tests/test_futex.c:153` | `* with PRIVATE and CLOCK_REALTIME masked (393 = 9\|128\|256). */ CHECK(futex_linux_cmd(9) == LINUX_FUTEX_WAIT_BITSET...` |
-| `proc_get` | function | `tests/test_futex.c:18` | `proc_t *proc_get(int pid)` |
-| `schedule` | function | `tests/test_futex.c:26` | `void schedule(void)` |
-| `CHECK` | macro | `tests/test_fx.c:16` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_fx.c:23` | `int main(void)` |
-| `CHECK` | macro | `tests/test_hal_io.c:23` | `#define CHECK(cond, msg)` |
-| `HAL_IO_HOST_TEST` | macro | `tests/test_hal_io.c:11` | `#define HAL_IO_HOST_TEST` |
-| `main` | function | `tests/test_hal_io.c:30` | `int main(void)` |
-| `CHECK` | macro | `tests/test_httpd.c:18` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_httpd.c:25` | `int main(void)` |
-| `CHECK` | macro | `tests/test_jelly.c:17` | `#define CHECK(cond, msg)` |
-| `absi` | function | `tests/test_jelly.c:24` | `static int absi(int v)` |
-| `main` | function | `tests/test_jelly.c:29` | `int main(void)` |
-| `CHECK` | macro | `tests/test_ktime.c:14` | `#define CHECK(c, m)` |
-| `main` | function | `tests/test_ktime.c:16` | `int main(void)` |
-| `CHECK` | macro | `tests/test_ldso.c:20` | `#define CHECK(cond, msg)` |
-| `DYN_OFF` | macro | `tests/test_ldso.c:54` | `#define DYN_OFF` |
-| `HASH_OFF` | macro | `tests/test_ldso.c:57` | `#define HASH_OFF` |
-| `IMG_SZ` | macro | `tests/test_ldso.c:53` | `#define IMG_SZ` |
-| `RELA_OFF` | macro | `tests/test_ldso.c:58` | `#define RELA_OFF` |
-| `STR_OFF` | macro | `tests/test_ldso.c:55` | `#define STR_OFF` |
-| `SYM_OFF` | macro | `tests/test_ldso.c:56` | `#define SYM_OFF` |
-| `build_tables` | function | `tests/test_ldso.c:92` | `static void build_tables(unsigned char *img, int rela_type)` |
-| `main` | function | `tests/test_ldso.c:127` | `int main(void)` |
-| `w16` | function | `tests/test_ldso.c:27` | `static void w16(unsigned char *p, unsigned v)` |
-| `w32` | function | `tests/test_ldso.c:32` | `static void w32(unsigned char *p, unsigned long v)` |
-| `w64` | function | `tests/test_ldso.c:39` | `static void w64(unsigned char *p, unsigned long long v)` |
-| `CHECK` | macro | `tests/test_leakcheck.c:20` | `#define CHECK(cond, msg)` |
-| `MINIOS_LEAKCHECK_IMPL` | macro | `tests/test_leakcheck.c:10` | `#define MINIOS_LEAKCHECK_IMPL` |
-| `MINIOS_LK_ENABLE` | macro | `tests/test_leakcheck.c:11` | `#define MINIOS_LK_ENABLE` |
-| `main` | function | `tests/test_leakcheck.c:27` | `int main(void)` |
-| `Config` | class | `tests/test_minifs_tools.py:23` | `class Config` |
-| `MiniFSToolsTest` | class | `tests/test_minifs_tools.py:40` | `class MiniFSToolsTest(TestCase)` |
-| `mkfs` | method | `tests/test_minifs_tools.py:58` | `def mkfs(self)` |
-| `run` | function | `tests/test_minifs_tools.py:35` | `def run(args)` |
-| `setUp` | method | `tests/test_minifs_tools.py:43` | `def setUp(self)` |
-| `superblock_word` | method | `tests/test_minifs_tools.py:64` | `def superblock_word(self, image, off)` |
-| `tearDown` | method | `tests/test_minifs_tools.py:47` | `def tearDown(self)` |
-| `test_counters_match_bitmaps` | method | `tests/test_minifs_tools.py:69` | `def test_counters_match_bitmaps(self)` |
-| `test_duplicate_file_is_an_error` | method | `tests/test_minifs_tools.py:107` | `def test_duplicate_file_is_an_error(self)` |
-| `test_fsck_rejects_drifted_counters` | method | `tests/test_minifs_tools.py:79` | `def test_fsck_rejects_drifted_counters(self)` |
-| `test_same_named_directories_merge` | method | `tests/test_minifs_tools.py:93` | `def test_same_named_directories_merge(self)` |
-| `tree` | method | `tests/test_minifs_tools.py:50` | `def tree(self, root, rel, data)` |
-| `CHECK` | macro | `tests/test_minios_png.c:16` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_minios_png.c:191` | `int main(void)` |
-| `t_332` | function | `tests/test_minios_png.c:24` | `static void t_332(void)` |
-| `t_blit` | function | `tests/test_minios_png.c:139` | `static void t_blit(void)` |
-| `t_geom` | function | `tests/test_minios_png.c:58` | `static void t_geom(void)` |
-| `t_load` | function | `tests/test_minios_png.c:157` | `static void t_load(void)` |
-| `t_nearest` | function | `tests/test_minios_png.c:33` | `static void t_nearest(void)` |
-| `t_policy` | function | `tests/test_minios_png.c:176` | `static void t_policy(void)` |
-| `t_scale` | function | `tests/test_minios_png.c:70` | `static void t_scale(void)` |
-| `t_scale_big` | function | `tests/test_minios_png.c:99` | `static void t_scale_big(void)` |
-| `MipLiveTests` | class | `tests/test_mip.py:242` | `class MipLiveTests(TestCase)` |
-| `MipPureTests` | class | `tests/test_mip.py:44` | `class MipPureTests(TestCase)` |
-| `_Handler` | class | `tests/test_mip.py:212` | `class _Handler(BaseHTTPRequestHandler)` |
-| `combined` | method | `tests/test_mip.py:277` | `def combined(self, proc)` |
-| `do_GET` | method | `tests/test_mip.py:220` | `def do_GET(self)` |
-| `load_mip` | function | `tests/test_mip.py:36` | `def load_mip()` |
-| `log_message` | method | `tests/test_mip.py:217` | `def log_message(self, fmt)` |
-| `run_in_elf` | method | `tests/test_mip.py:270` | `def run_in_elf(self, code)` |
-| `setUp` | method | `tests/test_mip.py:266` | `def setUp(self)` |
-| `setUpClass` | method | `tests/test_mip.py:48` | `def setUpClass(cls)` |
-| `setUpClass` | method | `tests/test_mip.py:246` | `def setUpClass(cls)` |
-| `tearDownClass` | method | `tests/test_mip.py:261` | `def tearDownClass(cls)` |
-| `test_absolute_url_keeps_absolute_location` | method | `tests/test_mip.py:187` | `def test_absolute_url_keeps_absolute_location(self)` |
-| `test_absolute_url_keeps_base_scheme` | method | `tests/test_mip.py:197` | `def test_absolute_url_keeps_base_scheme(self)` |
-| `test_absolute_url_refuses_relative_location` | method | `tests/test_mip.py:207` | `def test_absolute_url_refuses_relative_location(self)` |
-| `test_absolute_url_resolves_path_location` | method | `tests/test_mip.py:177` | `def test_absolute_url_resolves_path_location(self)` |
-| `test_cli_install` | method | `tests/test_mip.py:344` | `def test_cli_install(self)` |
-| `test_https_get_needs_minios_on_host` | method | `tests/test_mip.py:173` | `def test_https_get_needs_minios_on_host(self)` |
-| `test_install_404_fails` | method | `tests/test_mip.py:300` | `def test_install_404_fails(self)` |
-| `test_install_follows_redirect` | method | `tests/test_mip.py:290` | `def test_install_follows_redirect(self)` |
-| `test_install_https_needs_minios` | method | `tests/test_mip.py:308` | `def test_install_https_needs_minios(self)` |
-| `test_install_plain_and_load` | method | `tests/test_mip.py:280` | `def test_install_plain_and_load(self)` |
-| `test_install_refuses_chunked` | method | `tests/test_mip.py:319` | `def test_install_refuses_chunked(self)` |
-| `test_install_refuses_traversal_name` | method | `tests/test_mip.py:327` | `def test_install_refuses_traversal_name(self)` |
-| `test_install_twice_succeeds` | method | `tests/test_mip.py:334` | `def test_install_twice_succeeds(self)` |
-| `test_module_name_accepts_plain_module` | method | `tests/test_mip.py:112` | `def test_module_name_accepts_plain_module(self)` |
-| `test_module_name_refuses_unsafe_names` | method | `tests/test_mip.py:119` | `def test_module_name_refuses_unsafe_names(self)` |
-| `test_module_name_strips_query` | method | `tests/test_mip.py:116` | `def test_module_name_strips_query(self)` |
-| `test_parse_response_bare_lf` | method | `tests/test_mip.py:144` | `def test_parse_response_bare_lf(self)` |
-| `test_parse_response_crlf` | method | `tests/test_mip.py:135` | `def test_parse_response_crlf(self)` |
-| `test_parse_response_refuses_chunked` | method | `tests/test_mip.py:167` | `def test_parse_response_refuses_chunked(self)` |
-| `test_parse_response_rejects_content_length_mismatch` | method | `tests/test_mip.py:157` | `def test_parse_response_rejects_content_length_mismatch(self)` |
-| `test_parse_response_rejects_garbage` | method | `tests/test_mip.py:151` | `def test_parse_response_rejects_garbage(self)` |
-| `test_parse_url_reports_scheme` | method | `tests/test_mip.py:86` | `def test_parse_url_reports_scheme(self)` |
-| `test_split_https_url_default_port` | method | `tests/test_mip.py:70` | `def test_split_https_url_default_port(self)` |
-| `test_split_https_url_explicit_port` | method | `tests/test_mip.py:76` | `def test_split_https_url_explicit_port(self)` |
-| `test_split_https_url_refuses_plain_http` | method | `tests/test_mip.py:82` | `def test_split_https_url_refuses_plain_http(self)` |
-| `test_split_url_default_port` | method | `tests/test_mip.py:51` | `def test_split_url_default_port(self)` |
-| `test_split_url_explicit_port_and_query` | method | `tests/test_mip.py:57` | `def test_split_url_explicit_port_and_query(self)` |
-| `test_split_url_path_defaults_to_root` | method | `tests/test_mip.py:63` | `def test_split_url_path_defaults_to_root(self)` |
-| `test_split_url_refuses_bad_authority` | method | `tests/test_mip.py:101` | `def test_split_url_refuses_bad_authority(self)` |
-| `test_split_url_refuses_control_chars` | method | `tests/test_mip.py:107` | `def test_split_url_refuses_control_chars(self)` |
-| `test_split_url_refuses_https` | method | `tests/test_mip.py:66` | `def test_split_url_refuses_https(self)` |
-| `test_split_url_refuses_other_schemes` | method | `tests/test_mip.py:96` | `def test_split_url_refuses_other_schemes(self)` |
-| `CHECK` | macro | `tests/test_modifiers.c:17` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_modifiers.c:24` | `int main(void)` |
-| `CHECK` | macro | `tests/test_notify.c:9` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_notify.c:22` | `int main(void)` |
-| `probe_handler` | function | `tests/test_notify.c:16` | `static void probe_handler(const wm_notify_event_t *e)` |
-| `CHECK` | macro | `tests/test_paint.c:16` | `#define CHECK(cond, msg)` |
-| `T_H` | macro | `tests/test_paint.c:24` | `#define T_H` |
-| `T_N` | macro | `tests/test_paint.c:25` | `#define T_N` |
-| `T_PATH_MAX` | macro | `tests/test_paint.c:26` | `#define T_PATH_MAX` |
-| `T_W` | macro | `tests/test_paint.c:23` | `#define T_W` |
-| `main` | function | `tests/test_paint.c:300` | `int main(void)` |
-| `t_clamp` | function | `tests/test_paint.c:30` | `static int t_clamp(int v, int lo, int hi)` |
-| `t_crc` | function | `tests/test_paint.c:129` | `static unsigned long t_crc(const unsigned char *p, unsigned long n)` |
-| `t_crc_init` | function | `tests/test_paint.c:116` | `static void t_crc_init(void)` |
-| `t_flood` | function | `tests/test_paint.c:70` | `static int t_flood(unsigned char *buf, int w, int h, int x, int y,                    unsigned ch...` |
-| `t_line` | function | `tests/test_paint.c:44` | `static int t_line(unsigned char *buf, int w, int h, int x0, int y0, int x1,                   int...` |
-| `t_nearest` | function | `tests/test_paint.c:155` | `static int t_nearest(const unsigned char *pal, unsigned r, unsigned g,                      unsig...` |
-| `t_path_ok` | function | `tests/test_paint.c:138` | `static int t_path_ok(const char *p)` |
-| `t_plot` | function | `tests/test_paint.c:36` | `static int t_plot(unsigned char *buf, int w, int h, int x, int y,                   unsigned char c)` |
-| `test_flood` | function | `tests/test_paint.c:207` | `static void test_flood(void)` |
-| `test_line` | function | `tests/test_paint.c:188` | `static void test_line(void)` |
+| `NUKLEAR_THEME_H` | macro | `progs/nuklear/nuklear_theme.h:2` | `#define NUKLEAR_THEME_H` |
+| `nk_context` | struct | `progs/nuklear/nuklear_theme.h:59` | `` |
+| `nk_theme_active` | function | `progs/nuklear/nuklear_theme.h:62` | `int nk_theme_active(char *dst, int cap);` |
+| `nk_theme_apply` | function | `progs/nuklear/nuklear_theme.h:68` | `int nk_theme_apply(struct nk_context *ctx, const char *name);` |
+| `nk_theme_probe` | function | `progs/nuklear/nuklear_theme.h:65` | `int nk_theme_probe(const char *name, unsigned char rgb[NK_THEME_KEY_COUNT][3]);` |
+| `PAINT_DEFAULT_PATH` | macro | `progs/paint/paint.c:43` | `#define PAINT_DEFAULT_PATH` |
+| `PAINT_FILE_BTN_W` | macro | `progs/paint/paint.c:45` | `#define PAINT_FILE_BTN_W` |
+| `PAINT_FILE_MAX` | macro | `progs/paint/paint.c:37` | `#define PAINT_FILE_MAX` |
+| `PAINT_FRAME_ATTEMPTS` | macro | `progs/paint/paint.c:47` | `#define PAINT_FRAME_ATTEMPTS` |
+| `PAINT_FRAME_MS` | macro | `progs/paint/paint.c:46` | `#define PAINT_FRAME_MS` |
+| `PAINT_H` | macro | `progs/paint/paint.c:34` | `#define PAINT_H` |
+| `PAINT_N` | macro | `progs/paint/paint.c:35` | `#define PAINT_N` |
+| `PAINT_NCOLORS` | macro | `progs/paint/paint.c:48` | `#define PAINT_NCOLORS` |
+| `PAINT_NSIZES` | macro | `progs/paint/paint.c:49` | `#define PAINT_NSIZES` |
+| `PAINT_NTOOLS` | macro | `progs/paint/paint.c:50` | `#define PAINT_NTOOLS` |
+| `PAINT_PANEL_TITLE` | macro | `progs/paint/paint.c:44` | `#define PAINT_PANEL_TITLE` |
+| `PAINT_PATH_MAX` | macro | `progs/paint/paint.c:36` | `#define PAINT_PATH_MAX` |
+| `PAINT_PNG_MAX` | macro | `progs/paint/paint.c:40` | `#define PAINT_PNG_MAX` |
+| `PAINT_PNG_MAX_DIM` | macro | `progs/paint/paint.c:41` | `#define PAINT_PNG_MAX_DIM` |
+| `PAINT_STATUS_MAX` | macro | `progs/paint/paint.c:38` | `#define PAINT_STATUS_MAX` |
+| `PAINT_TITLE` | macro | `progs/paint/paint.c:42` | `#define PAINT_TITLE` |
+| `PAINT_TOOL_BRUSH` | macro | `progs/paint/paint.c:53` | `#define PAINT_TOOL_BRUSH` |
+| `PAINT_TOOL_CIRCLE` | macro | `progs/paint/paint.c:56` | `#define PAINT_TOOL_CIRCLE` |
+| `PAINT_TOOL_ERASER` | macro | `progs/paint/paint.c:58` | `#define PAINT_TOOL_ERASER` |
+| `PAINT_TOOL_FILL` | macro | `progs/paint/paint.c:57` | `#define PAINT_TOOL_FILL` |
+| `PAINT_TOOL_LINE` | macro | `progs/paint/paint.c:54` | `#define PAINT_TOOL_LINE` |
+| `PAINT_TOOL_RECT` | macro | `progs/paint/paint.c:55` | `#define PAINT_TOOL_RECT` |
+| `PAINT_UI_MEMORY` | macro | `progs/paint/paint.c:39` | `#define PAINT_UI_MEMORY` |
+| `PAINT_W` | macro | `progs/paint/paint.c:33` | `#define PAINT_W` |
+| `STBI_NO_STDIO` | macro | `progs/paint/paint.c:29` | `#define STBI_NO_STDIO` |
+| `STBI_ONLY_PNG` | macro | `progs/paint/paint.c:28` | `#define STBI_ONLY_PNG` |
+| `STB_IMAGE_IMPLEMENTATION` | macro | `progs/paint/paint.c:27` | `#define STB_IMAGE_IMPLEMENTATION` |
+| `main` | function | `progs/paint/paint.c:993` | `int main(int argc, char **argv)` |
+| `paint_adler` | function | `progs/paint/paint.c:297` | `static unsigned long paint_adler(const unsigned char *p, unsigned long n)` |
+| `paint_blit` | function | `progs/paint/paint.c:550` | `static void paint_blit(int ox, int oy)` |
+| `paint_circle_fill` | function | `progs/paint/paint.c:162` | `static int paint_circle_fill(unsigned char *buf, int w, int h, int cx,                           ...` |
+| `paint_clamp` | function | `progs/paint/paint.c:93` | `static int paint_clamp(int v, int lo, int hi)` |
+| `paint_crc_init` | function | `progs/paint/paint.c:273` | `static void paint_crc_init(void)` |
+| `paint_crc_update` | function | `progs/paint/paint.c:286` | `static unsigned long paint_crc_update(unsigned long c,                                       cons...` |
+| `paint_dab` | function | `progs/paint/paint.c:109` | `static void paint_dab(unsigned char *buf, int w, int h, int x, int y,                       unsig...` |
+| `paint_flood` | function | `progs/paint/paint.c:180` | `static int paint_flood(unsigned char *buf, int w, int h, int x, int y,                        uns...` |
+| `paint_gui_run` | function | `progs/paint/paint.c:943` | `static void paint_gui_run(void)` |
+| `paint_handle_input` | function | `progs/paint/paint.c:578` | `static void paint_handle_input(struct nk_context *ctx)` |
+| `paint_ink` | function | `progs/paint/paint.c:571` | `static unsigned char paint_ink(void)` |
+| `paint_line` | function | `progs/paint/paint.c:120` | `static int paint_line(unsigned char *buf, int w, int h, int x0, int y0,                       int...` |
+| `paint_load_file` | function | `progs/paint/paint.c:462` | `static int paint_load_file(const char *path)` |
+| `paint_nearest` | function | `progs/paint/paint.c:224` | `static int paint_nearest(const unsigned char *pal, unsigned r, unsigned g,                       ...` |
+| `paint_pal` | function | `progs/paint/paint.c:241` | `static const unsigned char *paint_pal(void)` |
+| `paint_path_ok` | function | `progs/paint/paint.c:252` | `static int paint_path_ok(const char *p)` |
+| `paint_pattern_present` | function | `progs/paint/paint.c:721` | `static int paint_pattern_present(int fw, int fh, int fp, int *ox, int *oy)` |
+| `paint_plot` | function | `progs/paint/paint.c:100` | `static int paint_plot(unsigned char *buf, int w, int h, int x, int y,                       unsig...` |
+| `paint_png_encode` | function | `progs/paint/paint.c:334` | `static long paint_png_encode(unsigned char *dst, unsigned long cap,                              ...` |
+| `paint_put_bytes` | function | `progs/paint/paint.c:321` | `static int paint_put_bytes(unsigned char *dst, unsigned long cap,                            unsi...` |
+| `paint_put_u32` | function | `progs/paint/paint.c:309` | `static int paint_put_u32(unsigned char *dst, unsigned long cap,                          unsigned...` |
+| `paint_rect_fill` | function | `progs/paint/paint.c:145` | `static int paint_rect_fill(unsigned char *buf, int w, int h, int x0, int y0,                     ...` |
+| `paint_save_file` | function | `progs/paint/paint.c:515` | `static int paint_save_file(const char *path)` |
+| `paint_selftest` | function | `progs/paint/paint.c:756` | `static int paint_selftest(void)` |
+| `paint_ui_build` | function | `progs/paint/paint.c:637` | `static void paint_ui_build(struct nk_context *ctx)` |
+| `BK_H` | macro | `progs/piano/piano.c:193` | `#define BK_H` |
+| `BK_W` | macro | `progs/piano/piano.c:192` | `#define BK_W` |
+| `BTN_GAP` | macro | `progs/piano/piano.c:548` | `#define BTN_GAP` |
+| `BTN_W` | macro | `progs/piano/piano.c:547` | `#define BTN_W` |
+| `CTRL_H` | macro | `progs/piano/piano.c:546` | `#define CTRL_H` |
+| `CTRL_Y` | macro | `progs/piano/piano.c:545` | `#define CTRL_Y` |
+| `FX_DELAY_CAP` | macro | `progs/piano/piano.c:407` | `#define FX_DELAY_CAP` |
+| `FX_DELAY_MAX_MS` | macro | `progs/piano/piano.c:408` | `#define FX_DELAY_MAX_MS` |
+| `FX_FEEDBACK` | macro | `progs/piano/piano.c:409` | `#define FX_FEEDBACK` |
+| `FX_TREM_FREQ` | macro | `progs/piano/piano.c:411` | `#define FX_TREM_FREQ` |
+| `FX_WET` | macro | `progs/piano/piano.c:410` | `#define FX_WET` |
+| `KBD_NO_NOTE` | macro | `progs/piano/piano.c:297` | `#define KBD_NO_NOTE` |
+| `KEY_H` | macro | `progs/piano/piano.c:191` | `#define KEY_H` |
+| `KEY_W` | macro | `progs/piano/piano.c:190` | `#define KEY_W` |
+| `KEY_Y` | macro | `progs/piano/piano.c:194` | `#define KEY_Y` |
+| `MAX_AUDIO_MS` | macro | `progs/piano/piano.c:76` | `#define MAX_AUDIO_MS` |
+| `MAX_VOICES` | macro | `progs/piano/piano.c:221` | `#define MAX_VOICES` |
+| `NCTRLS` | macro | `progs/piano/piano.c:561` | `#define NCTRLS` |
+| `NKEYS` | macro | `progs/piano/piano.c:209` | `#define NKEYS` |
+| `PCM_BUF` | macro | `progs/piano/piano.c:63` | `#define PCM_BUF` |
+| `PCM_FRAG` | macro | `progs/piano/piano.c:62` | `#define PCM_FRAG` |
+| `PIANO_BASE_MIDI` | macro | `progs/piano/piano.c:195` | `#define PIANO_BASE_MIDI` |
+| `PIANO_FRAME_MS` | macro | `progs/piano/piano.c:84` | `#define PIANO_FRAME_MS` |
+| `PIANO_FRAME_PERIOD` | macro | `progs/piano/piano.c:91` | `#define PIANO_FRAME_PERIOD` |
+| `PIANO_OCTAVES` | macro | `progs/piano/piano.c:196` | `#define PIANO_OCTAVES` |
+| `RATE` | macro | `progs/piano/piano.c:61` | `#define RATE` |
+| `SYS_PCM2_CLOSE` | macro | `progs/piano/piano.c:59` | `#define SYS_PCM2_CLOSE` |
+| `SYS_PCM2_OPEN` | macro | `progs/piano/piano.c:57` | `#define SYS_PCM2_OPEN` |
+| `SYS_PCM2_WRITE` | macro | `progs/piano/piano.c:58` | `#define SYS_PCM2_WRITE` |
+| `UI_MEMORY` | macro | `progs/piano/piano.c:54` | `#define UI_MEMORY` |
+| `clamp_midi` | function | `progs/piano/piano.c:234` | `static int clamp_midi(int m)` |
+| `ctrl_active` | function | `progs/piano/piano.c:567` | `static int ctrl_active(int id)` |
+| `ctrl_hit` | function | `progs/piano/piano.c:563` | `static int ctrl_hit(int id, int mx, int my)` |
+| `ctrl_press` | function | `progs/piano/piano.c:577` | `static void ctrl_press(int id)` |
+| `fx_configure` | function | `progs/piano/piano.c:421` | `static void fx_configure(int delay_ms, int tremolo_pct, int clip, int vol)` |
+| `fx_process` | function | `progs/piano/piano.c:440` | `static float fx_process(float x)` |
+| `hit_key` | function | `progs/piano/piano.c:518` | `static int hit_key(int mx, int my)` |
+| `hit_velocity` | function | `progs/piano/piano.c:535` | `static int hit_velocity(int key, int my)` |
+| `kbd_all_off` | function | `progs/piano/piano.c:333` | `static void kbd_all_off(void)` |
+| `kbd_semitone` | function | `progs/piano/piano.c:298` | `static int kbd_semitone(int code)` |
+| `key_rect` | function | `progs/piano/piano.c:511` | `static void key_rect(int key, int *x, int *y, int *w, int *h)` |
+| `main` | function | `progs/piano/piano.c:1042` | `int main(int argc, char **argv)` |
+| `midi_to_key` | function | `progs/piano/piano.c:211` | `static int midi_to_key(int midi)` |
+| `note_off_key` | function | `progs/piano/piano.c:268` | `static void note_off_key(int key)` |
+| `note_off_sc` | function | `progs/piano/piano.c:353` | `static void note_off_sc(int code)` |
+| `note_on_key` | function | `progs/piano/piano.c:281` | `static void note_on_key(int key, int midi, int vel)` |
+| `note_on_sc` | function | `progs/piano/piano.c:339` | `static void note_on_sc(int code, int vel)` |
+| `o3_chreg` | function | `progs/piano/piano.c:135` | `static void o3_chreg(int ch, int regbase, int val)` |
+| `o3_note` | function | `progs/piano/piano.c:173` | `static void o3_note(int ch, int midi, int on)` |
+| `o3_op` | function | `progs/piano/piano.c:127` | `static int o3_op(int ch, int is_car)` |
+| `o3_opreg` | function | `progs/piano/piano.c:131` | `static void o3_opreg(int ch, int is_car, int regbase, int val)` |
+| `pedal_set` | function | `progs/piano/piano.c:241` | `static void pedal_set(int on)` |
+| `piano_scancode` | function | `progs/piano/piano.c:369` | `static void piano_scancode(int code, int make, int e0, void *ud)` |
+| `rate` | function | `progs/piano/piano.c:818` | `* wait below caps the frame rate (bench mode skips it so the          * benchmark still measures ...` |
+| `render_audio` | function | `progs/piano/piano.c:484` | `static void render_audio(long ms)` |
+| `run_pcm2_probe` | function | `progs/piano/piano.c:1015` | `static int run_pcm2_probe(void)` |
+| `run_selftest` | function | `progs/piano/piano.c:836` | `static int run_selftest(void)` |
+| `sb_flush` | function | `progs/piano/piano.c:469` | `static void sb_flush(void)` |
+| `sys_pcm_close` | function | `progs/piano/piano.c:101` | `static void sys_pcm_close(void)` |
+| `sys_pcm_open` | function | `progs/piano/piano.c:93` | `static long sys_pcm_open(long flags)` |
+| `sys_pcm_write` | function | `progs/piano/piano.c:98` | `static long sys_pcm_write(const void *buf, long len)` |
+| `sys_present_idx` | function | `progs/piano/piano.c:112` | `static long sys_present_idx(int *origin)` |
+| `sys_yield` | function | `progs/piano/piano.c:104` | `static void sys_yield(void)` |
+| `ui_run` | function | `progs/piano/piano.c:594` | `static void ui_run(int bench_ms)` |
+| `voice_alloc` | function | `progs/piano/piano.c:255` | `static int voice_alloc(void)` |
+| `SDL_Delay` | function | `progs/pokemon/minios_stubs/SDL.h:14` | `static inline void SDL_Delay(Uint32 ms)` |
+| `SDL_GetPerformanceCounter` | function | `progs/pokemon/minios_stubs/SDL.h:11` | `static inline Uint64 SDL_GetPerformanceCounter(void)` |
+| `SDL_GetPerformanceFrequency` | function | `progs/pokemon/minios_stubs/SDL.h:12` | `static inline Uint64 SDL_GetPerformanceFrequency(void)` |
+| `SDL_GetTicks` | function | `progs/pokemon/minios_stubs/SDL.h:13` | `static inline Uint32 SDL_GetTicks(void)` |
+| `SDL_H_STUB_MINIOS` | macro | `progs/pokemon/minios_stubs/SDL.h:3` | `#define SDL_H_STUB_MINIOS` |
+| `Sint16` | type_alias | `progs/pokemon/minios_stubs/SDL.h:8` | `typedef int16_t Sint16;` |
+| `Sint32` | type_alias | `progs/pokemon/minios_stubs/SDL.h:7` | `typedef int32_t Sint32;` |
+| `Uint32` | type_alias | `progs/pokemon/minios_stubs/SDL.h:6` | `typedef uint32_t Uint32;` |
+| `Uint64` | type_alias | `progs/pokemon/minios_stubs/SDL.h:5` | `typedef uint64_t Uint64;` |
+| `Uint8` | type_alias | `progs/pokemon/minios_stubs/SDL.h:9` | `typedef uint8_t Uint8;` |
+| `FB_ADDR` | macro | `progs/pokemon/platform_minios.c:161` | `#define FB_ADDR` |
+| `FB_H` | macro | `progs/pokemon/platform_minios.c:163` | `#define FB_H` |
+| `FB_W` | macro | `progs/pokemon/platform_minios.c:162` | `#define FB_W` |
+| `GB_DST_H` | macro | `progs/pokemon/platform_minios.c:167` | `#define GB_DST_H` |
+| `GB_DST_W` | macro | `progs/pokemon/platform_minios.c:166` | `#define GB_DST_W` |
+| `GB_DST_X0` | macro | `progs/pokemon/platform_minios.c:168` | `#define GB_DST_X0` |
+| `GB_DST_Y0` | macro | `progs/pokemon/platform_minios.c:169` | `#define GB_DST_Y0` |
+| `GB_SCALE` | macro | `progs/pokemon/platform_minios.c:165` | `#define GB_SCALE` |
+| `MENU_BAR_H` | macro | `progs/pokemon/platform_minios.c:587` | `#define MENU_BAR_H` |
+| `MENU_BG` | macro | `progs/pokemon/platform_minios.c:596` | `#define MENU_BG` |
+| `MENU_DROP_W` | macro | `progs/pokemon/platform_minios.c:591` | `#define MENU_DROP_W` |
+| `MENU_DROP_X0` | macro | `progs/pokemon/platform_minios.c:590` | `#define MENU_DROP_X0` |
+| `MENU_FG` | macro | `progs/pokemon/platform_minios.c:597` | `#define MENU_FG` |
+| `MENU_FILE_X0` | macro | `progs/pokemon/platform_minios.c:588` | `#define MENU_FILE_X0` |
+| `MENU_FILE_X1` | macro | `progs/pokemon/platform_minios.c:589` | `#define MENU_FILE_X1` |
+| `MENU_HOVER` | macro | `progs/pokemon/platform_minios.c:598` | `#define MENU_HOVER` |
+| `MENU_ITEM_H` | macro | `progs/pokemon/platform_minios.c:592` | `#define MENU_ITEM_H` |
+| `MENU_NITEMS` | macro | `progs/pokemon/platform_minios.c:593` | `#define MENU_NITEMS` |
+| `MENU_OSD_BG` | macro | `progs/pokemon/platform_minios.c:599` | `#define MENU_OSD_BG` |
+| `MINIOS_ARP_BASS_MS` | macro | `progs/pokemon/platform_minios.c:238` | `#define MINIOS_ARP_BASS_MS` |
+| `MINIOS_ARP_MEL_MS` | macro | `progs/pokemon/platform_minios.c:239` | `#define MINIOS_ARP_MEL_MS` |
+| `MINIOS_AUDIO_MAX_HZ` | macro | `progs/pokemon/platform_minios.c:237` | `#define MINIOS_AUDIO_MAX_HZ` |
+| `MINIOS_AUDIO_MIN_HZ` | macro | `progs/pokemon/platform_minios.c:236` | `#define MINIOS_AUDIO_MIN_HZ` |
+| `MINIOS_AUDIO_RATE` | macro | `progs/pokemon/platform_minios.c:234` | `#define MINIOS_AUDIO_RATE` |
+| `MINIOS_AUDIO_SILENCE_E` | macro | `progs/pokemon/platform_minios.c:235` | `#define MINIOS_AUDIO_SILENCE_E` |
+| `MINIOS_AUTOSAVE_MS` | macro | `progs/pokemon/platform_minios.c:1194` | `#define MINIOS_AUTOSAVE_MS` |
+| `MINIOS_FF_FRAMESKIP` | macro | `progs/pokemon/platform_minios.c:1206` | `#define MINIOS_FF_FRAMESKIP` |
+| `STBI_NO_STDIO` | macro | `progs/pokemon/platform_minios.c:63` | `#define STBI_NO_STDIO` |
+| `STBI_ONLY_PNG` | macro | `progs/pokemon/platform_minios.c:62` | `#define STBI_ONLY_PNG` |
+| `STB_IMAGE_IMPLEMENTATION` | macro | `progs/pokemon/platform_minios.c:61` | `#define STB_IMAGE_IMPLEMENTATION` |
+| `_dl_argv` | function | `progs/pokemon/platform_minios.c:198` | `* usable _dl_argv (it bound to unrelated storage and strcmp faulted).  * DO NOT reintroduce argv ...` |
+| `audio` | function | `progs/pokemon/platform_minios.c:219` | `* PC speaker audio (DOOM-style: sparse syscalls from poll points) * * Per rendered frame, live voice frequencies...` |
+| `frames` | function | `progs/pokemon/platform_minios.c:1367` | `* frames (menu bar not on screen yet) and any frame after the          * LCD-off path zeroed the ...` |
+| `gain` | function | `progs/pokemon/platform_minios.c:143` | `* timing gain (overshoot is microseconds against millisecond waits).  * Difference-based, so it s...` |
+| `gb_platform_get_exit_action` | function | `progs/pokemon/platform_minios.c:1553` | `GBPlatformExitAction gb_platform_get_exit_action(void)` |
+| `gb_platform_get_joypad` | function | `progs/pokemon/platform_minios.c:1531` | `uint8_t gb_platform_get_joypad(void)` |
+| `gb_platform_get_smooth_lcd_transitions` | function | `progs/pokemon/platform_minios.c:1541` | `bool gb_platform_get_smooth_lcd_transitions(void)` |
+| `gb_platform_get_timing_info` | function | `progs/pokemon/platform_minios.c:1524` | `void gb_platform_get_timing_info(GBPlatformTimingInfo *out)` |
+| `gb_platform_init` | function | `progs/pokemon/platform_minios.c:1057` | `bool gb_platform_init(int scale)` |
+| `gb_platform_poll_events` | function | `progs/pokemon/platform_minios.c:1322` | `bool gb_platform_poll_events(GBContext *ctx)` |
+| `gb_platform_present_framebuffer` | function | `progs/pokemon/platform_minios.c:1400` | `void gb_platform_present_framebuffer(const uint32_t *framebuffer)` |
+| `gb_platform_register_context` | function | `progs/pokemon/platform_minios.c:1289` | `void gb_platform_register_context(GBContext *ctx)` |
+| `gb_platform_render_frame` | function | `progs/pokemon/platform_minios.c:1331` | `void gb_platform_render_frame(const uint32_t *framebuffer)` |
+| `gb_platform_render_lcd_off_frame` | function | `progs/pokemon/platform_minios.c:1412` | `void gb_platform_render_lcd_off_frame(void)` |
+| `gb_platform_set_benchmark_mode` | function | `progs/pokemon/platform_minios.c:1451` | `void gb_platform_set_benchmark_mode(bool enabled)` |
+| `gb_platform_set_debug` | function | `progs/pokemon/platform_minios.c:191` | `void gb_platform_set_debug(bool enabled)` |
+| `gb_platform_set_dump_frames` | function | `progs/pokemon/platform_minios.c:1475` | `void gb_platform_set_dump_frames(const char *frames)` |
+| `gb_platform_set_dump_present_frames` | function | `progs/pokemon/platform_minios.c:1497` | `void gb_platform_set_dump_present_frames(const char *frames)` |
+| `gb_platform_set_input_record_file` | function | `progs/pokemon/platform_minios.c:1461` | `void gb_platform_set_input_record_file(const char *path)` |
+| `gb_platform_set_input_script` | function | `progs/pokemon/platform_minios.c:1455` | `bool gb_platform_set_input_script(const char *script)` |
+| `gb_platform_set_launcher_return_enabled` | function | `progs/pokemon/platform_minios.c:1549` | `void gb_platform_set_launcher_return_enabled(bool enabled)` |
+| `gb_platform_set_persistence_dir` | function | `progs/pokemon/platform_minios.c:1466` | `bool gb_platform_set_persistence_dir(const char *path)` |
+| `gb_platform_set_screenshot_prefix` | function | `progs/pokemon/platform_minios.c:1518` | `void gb_platform_set_screenshot_prefix(const char *prefix)` |
+| `gb_platform_set_smooth_lcd_transitions` | function | `progs/pokemon/platform_minios.c:1545` | `void gb_platform_set_smooth_lcd_transitions(bool enabled)` |
+| `gb_platform_set_title` | function | `progs/pokemon/platform_minios.c:1535` | `void gb_platform_set_title(const char *title)` |
+| `gb_platform_shutdown` | function | `progs/pokemon/platform_minios.c:1311` | `void gb_platform_shutdown(void)` |
+| `gb_platform_submit_port_frame` | function | `progs/pokemon/platform_minios.c:1557` | `void gb_platform_submit_port_frame(void *user, const GBPortFrame *frame)` |
+| `gb_platform_test_audio_concurrency` | function | `progs/pokemon/platform_minios.c:1563` | `bool gb_platform_test_audio_concurrency(uint32_t frames,                                         ...` |
+| `gb_platform_test_inject_persistence_fault` | function | `progs/pokemon/platform_minios.c:1572` | `void gb_platform_test_inject_persistence_fault(     GBPersistenceTestTarget target,     GBPersist...` |
+| `gb_platform_vsync` | function | `progs/pokemon/platform_minios.c:1434` | `void gb_platform_vsync(uint32_t frame_cycles)` |
+| `gb_voice_in_range` | function | `progs/pokemon/platform_minios.c:307` | `static bool gb_voice_in_range(unsigned f)` |
+| `gb_voice_t` | struct | `progs/pokemon/platform_minios.c:302` | `` |
+| `menu` | function | `progs/pokemon/platform_minios.c:572` | `* FILE menu (no Nuklear on purpose) * * A 16 px menu bar lives in the top margin the 2x GB image never touches * (it...` |
+| `menu_activate` | function | `progs/pokemon/platform_minios.c:743` | `static void menu_activate(int it)` |
+| `menu_do_load` | function | `progs/pokemon/platform_minios.c:724` | `static void menu_do_load(void)` |
+| `menu_do_save` | function | `progs/pokemon/platform_minios.c:708` | `static void menu_do_save(void)` |
+| `menu_draw` | function | `progs/pokemon/platform_minios.c:671` | `static void menu_draw(void)` |
+| `menu_fill` | function | `progs/pokemon/platform_minios.c:633` | `static void menu_fill(int x0, int y0, int w, int h, uint8_t idx)` |
+| `menu_item_at` | function | `progs/pokemon/platform_minios.c:701` | `static int menu_item_at(int lx, int ly)` |
+| `menu_osd` | function | `progs/pokemon/platform_minios.c:665` | `static void menu_osd(const char *s)` |
+| `menu_text` | function | `progs/pokemon/platform_minios.c:646` | `static void menu_text(int x, int y, const char *s, uint8_t fg)` |
+| `minios_audio_play` | function | `progs/pokemon/platform_minios.c:331` | `static void minios_audio_play(const gb_voice_t *v, bool pcm_audible,                             ...` |
+| `minios_audio_sample` | function | `progs/pokemon/platform_minios.c:263` | `static void minios_audio_sample(GBContext *ctx, int16_t left, int16_t right)` |
+| `minios_autosave` | function | `progs/pokemon/platform_minios.c:1223` | `static void minios_autosave(uint32_t now)` |
+| `minios_fast_forward` | function | `progs/pokemon/platform_minios.c:1209` | `static inline bool minios_fast_forward(void)` |
+| `minios_legacy_path` | function | `progs/pokemon/platform_minios.c:1098` | `static void minios_legacy_path(char *out, size_t n, const GBContext *ctx,                        ...` |
+| `minios_legacy_state_path` | function | `progs/pokemon/platform_minios.c:1218` | `static void minios_legacy_state_path(char *out, size_t n, const GBContext *ctx)` |
+| `minios_load_battery_ram` | function | `progs/pokemon/platform_minios.c:1133` | `static bool minios_load_battery_ram(GBContext *ctx, const char *rom_name,                        ...` |
+| `minios_load_helper` | function | `progs/pokemon/platform_minios.c:1104` | `static bool minios_load_helper(const char *path, void *data, size_t size,                        ...` |
+| `minios_load_rtc_data` | function | `progs/pokemon/platform_minios.c:1158` | `static bool minios_load_rtc_data(GBContext *ctx, const char *rom_name,                           ...` |
+| `minios_persist_path` | function | `progs/pokemon/platform_minios.c:1089` | `static void minios_persist_path(char *out, size_t n, const GBContext *ctx,                       ...` |
+| `minios_save_battery_ram` | function | `progs/pokemon/platform_minios.c:1148` | `static bool minios_save_battery_ram(GBContext *ctx, const char *rom_name,                        ...` |
+| `minios_save_helper` | function | `progs/pokemon/platform_minios.c:1122` | `static bool minios_save_helper(const char *path, const void *data, size_t size)` |
+| `minios_save_rtc_data` | function | `progs/pokemon/platform_minios.c:1171` | `static bool minios_save_rtc_data(GBContext *ctx, const char *rom_name,                           ...` |
+| `minios_state_path` | function | `progs/pokemon/platform_minios.c:1213` | `static void minios_state_path(char *out, size_t n, const GBContext *ctx)` |
+| `pokemon_art_draw` | function | `progs/pokemon/platform_minios.c:926` | `static void pokemon_art_draw(void)` |
+| `pokemon_art_draw_one` | function | `progs/pokemon/platform_minios.c:888` | `static void pokemon_art_draw_one(const unsigned char *rgb, int sw, int sh,                       ...` |
+| `pokemon_art_load` | function | `progs/pokemon/platform_minios.c:870` | `static void pokemon_art_load(void)` |
+| `pokemon_art_load_one` | function | `progs/pokemon/platform_minios.c:845` | `static int pokemon_art_load_one(const char *path, unsigned char **rgb,                           ...` |
+| `poll_hotkeys` | function | `progs/pokemon/platform_minios.c:1237` | `static void poll_hotkeys(void)` |
+| `poll_keyboard` | function | `progs/pokemon/platform_minios.c:417` | `static void poll_keyboard(void)` |
+| `poll_menu` | function | `progs/pokemon/platform_minios.c:777` | `static void poll_menu(void)` |
+| `push_332_palette` | function | `progs/pokemon/platform_minios.c:456` | `static void push_332_palette(void)` |
+| `px_to_idx` | function | `progs/pokemon/platform_minios.c:957` | `static uint8_t px_to_idx(uint32_t pixel)` |
+| `rebuild_joypad` | function | `progs/pokemon/platform_minios.c:403` | `static void rebuild_joypad(void)` |
+| `sample_apu_voices` | function | `progs/pokemon/platform_minios.c:311` | `static void sample_apu_voices(gb_voice_t *v)` |
+| `sys_gfx_title` | function | `progs/pokemon/platform_minios.c:112` | `static long sys_gfx_title(const char *t)` |
+| `sys_kbd` | function | `progs/pokemon/platform_minios.c:76` | `static long sys_kbd(void)` |
+| `sys_kbd_raw` | function | `progs/pokemon/platform_minios.c:100` | `static long sys_kbd_raw(int on)` |
+| `sys_mouse` | function | `progs/pokemon/platform_minios.c:88` | `static long sys_mouse(int *xybw)` |
+| `sys_nk_frame` | function | `progs/pokemon/platform_minios.c:82` | `static long sys_nk_frame(int *origin)` |
+| `sys_palette` | function | `progs/pokemon/platform_minios.c:106` | `static long sys_palette(const unsigned char *pal)` |
+| `sys_pcm2_close` | function | `progs/pokemon/platform_minios.c:136` | `static void sys_pcm2_close(void)` |
+| `sys_pcm2_open` | function | `progs/pokemon/platform_minios.c:124` | `static long sys_pcm2_open(long flags)` |
+| `sys_pcm2_write` | function | `progs/pokemon/platform_minios.c:130` | `static long sys_pcm2_write(const void *buf, long len)` |
+| `sys_time_ms` | function | `progs/pokemon/platform_minios.c:70` | `static long sys_time_ms(void)` |
+| `sys_tone` | function | `progs/pokemon/platform_minios.c:118` | `static long sys_tone(unsigned f)` |
+| `sys_vga_mode` | function | `progs/pokemon/platform_minios.c:94` | `static long sys_vga_mode(int on)` |
+| `ui_fringe_dirty` | function | `progs/pokemon/platform_minios.c:621` | `static bool ui_fringe_dirty(uint32_t now)` |
+| `ui_fringe_sync` | function | `progs/pokemon/platform_minios.c:627` | `static void ui_fringe_sync(uint32_t now)` |
+| `upload_frame` | function | `progs/pokemon/platform_minios.c:976` | `static void upload_frame(const uint32_t *framebuffer)` |
+| `Cbuf_AddText` | function | `progs/quake2generic/q2generic_minios.c:102` | `extern void Cbuf_AddText(char *text);` |
+| `MINIOS_DOOM_BACKBUF_ADDR` | function | `progs/quake2generic/q2generic_minios.c:4` | `* MINIOS_DOOM_BACKBUF_ADDR (minios_abi.h);` |
+| `MINIOS_GFX_BUF_GAME` | function | `progs/quake2generic/q2generic_minios.c:5` | `* MINIOS_SYS_GFX_PRESENT with MINIOS_GFX_BUF_GAME (211 stays as a kernel  * compat alias) and the...` |
+| `Q2G_BACKBUF` | macro | `progs/quake2generic/q2generic_minios.c:78` | `#define Q2G_BACKBUF` |
+| `Q2G_FB_H` | macro | `progs/quake2generic/q2generic_minios.c:22` | `#define Q2G_FB_H` |
+| `Q2G_FB_W` | macro | `progs/quake2generic/q2generic_minios.c:21` | `#define Q2G_FB_W` |
+| `QG_CaptureMouse` | function | `progs/quake2generic/q2generic_minios.c:168` | `void QG_CaptureMouse(void)` |
+| `QG_GetMouseDiff` | function | `progs/quake2generic/q2generic_minios.c:154` | `void QG_GetMouseDiff(int *dx, int *dy)` |
+| `QG_Milliseconds` | function | `progs/quake2generic/q2generic_minios.c:385` | `int QG_Milliseconds(void)` |
+| `QG_Mkdir` | function | `progs/quake2generic/q2generic_minios.c:175` | `void QG_Mkdir(const char *path)` |
+| `QG_ReleaseMouse` | function | `progs/quake2generic/q2generic_minios.c:172` | `void QG_ReleaseMouse(void)` |
+| `SWimp_AppActivate` | function | `progs/quake2generic/q2generic_minios.c:381` | `void SWimp_AppActivate(qboolean active)` |
+| `SWimp_BeginFrame` | function | `progs/quake2generic/q2generic_minios.c:349` | `void SWimp_BeginFrame(float camera_separation)` |
+| `SWimp_EndFrame` | function | `progs/quake2generic/q2generic_minios.c:352` | `void SWimp_EndFrame(void)` |
+| `SWimp_Init` | function | `progs/quake2generic/q2generic_minios.c:337` | `int SWimp_Init(void *hInstance, void *wndProc)` |
+| `SWimp_SetMode` | function | `progs/quake2generic/q2generic_minios.c:320` | `rserr_t SWimp_SetMode(int *pwidth, int *pheight, int mode, qboolean fullscreen)` |
+| `SWimp_SetPalette` | function | `progs/quake2generic/q2generic_minios.c:310` | `void SWimp_SetPalette(const unsigned char *palette)` |
+| `SWimp_Shutdown` | function | `progs/quake2generic/q2generic_minios.c:346` | `void SWimp_Shutdown(void)` |
+| `Sys_Quit` | function | `progs/quake2generic/q2generic_minios.c:99` | `extern void Sys_Quit(void);` |
+| `extended_to_q2key` | function | `progs/quake2generic/q2generic_minios.c:262` | `static unsigned char extended_to_q2key(unsigned char sc)` |
+| `kbd_poll` | function | `progs/quake2generic/q2generic_minios.c:280` | `static void kbd_poll(void)` |
+| `main` | function | `progs/quake2generic/q2generic_minios.c:389` | `int main(int argc, char **argv)` |
+| `q2g_parse_autoframes` | function | `progs/quake2generic/q2generic_minios.c:121` | `static void q2g_parse_autoframes(int argc, char **argv)` |
+| `q2g_parse_windowed` | function | `progs/quake2generic/q2generic_minios.c:86` | `static void q2g_parse_windowed(int argc, char **argv)` |
+| `q2snd_probe` | function | `progs/quake2generic/q2generic_minios.c:106` | `extern int q2snd_probe(void);` |
+| `scancode_to_q2key` | function | `progs/quake2generic/q2generic_minios.c:179` | `static unsigned char scancode_to_q2key(unsigned char raw)` |
+| `sys_doom_frame` | function | `progs/quake2generic/q2generic_minios.c:54` | `static long sys_doom_frame(void)` |
+| `sys_gfx_zoom` | function | `progs/quake2generic/q2generic_minios.c:72` | `static long sys_gfx_zoom(long mode)` |
+| `sys_kbd` | function | `progs/quake2generic/q2generic_minios.c:30` | `static long sys_kbd(void)` |
+| `sys_kbd_raw` | function | `progs/quake2generic/q2generic_minios.c:42` | `static long sys_kbd_raw(int on)` |
+| `sys_mouse` | function | `progs/quake2generic/q2generic_minios.c:60` | `static long sys_mouse(int *buf)` |
+| `sys_palette` | function | `progs/quake2generic/q2generic_minios.c:36` | `static long sys_palette(const unsigned char *pal)` |
+| `sys_set_title` | function | `progs/quake2generic/q2generic_minios.c:66` | `static long sys_set_title(const char *t)` |
+| `sys_vga_mode` | function | `progs/quake2generic/q2generic_minios.c:48` | `static long sys_vga_mode(int on)` |
+| `Q2SND_AHEAD` | macro | `progs/quake2generic/snddma_minios.c:54` | `#define Q2SND_AHEAD` |
+| `Q2SND_BUF_BYTES` | macro | `progs/quake2generic/snddma_minios.c:56` | `#define Q2SND_BUF_BYTES` |
+| `Q2SND_RATE` | macro | `progs/quake2generic/snddma_minios.c:48` | `#define Q2SND_RATE` |
+| `Q2SND_SAMPLES` | macro | `progs/quake2generic/snddma_minios.c:49` | `#define Q2SND_SAMPLES` |
+| `Q2SND_SILENCE` | macro | `progs/quake2generic/snddma_minios.c:50` | `#define Q2SND_SILENCE` |
+| `SNDDMA_BeginPainting` | function | `progs/quake2generic/snddma_minios.c:202` | `void SNDDMA_BeginPainting(void)` |
+| `SNDDMA_GetDMAPos` | function | `progs/quake2generic/snddma_minios.c:182` | `int SNDDMA_GetDMAPos(void)` |
+| `SNDDMA_Init` | function | `progs/quake2generic/snddma_minios.c:138` | `qboolean SNDDMA_Init(void)` |
+| `SNDDMA_Shutdown` | function | `progs/quake2generic/snddma_minios.c:190` | `void SNDDMA_Shutdown(void)` |
+| `SNDDMA_Submit` | function | `progs/quake2generic/snddma_minios.c:205` | `void SNDDMA_Submit(void)` |
+| `q2_dma_push` | function | `progs/quake2generic/snddma_minios.c:104` | `static int q2_dma_push(int end)` |
+| `q2snd_probe` | function | `progs/quake2generic/snddma_minios.c:222` | `int q2snd_probe(void)` |
+| `sys_pcm2_close` | function | `progs/quake2generic/snddma_minios.c:83` | `static void sys_pcm2_close(void)` |
+| `sys_pcm2_open` | function | `progs/quake2generic/snddma_minios.c:67` | `static long sys_pcm2_open(long flags)` |
+| `sys_pcm2_write` | function | `progs/quake2generic/snddma_minios.c:75` | `static long sys_pcm2_write(const void *buf, long len)` |
+| `sys_time_ms` | function | `progs/quake2generic/snddma_minios.c:89` | `static long sys_time_ms(void)` |
+| `ABOUT_NAME` | macro | `progs/settings/settings.c:37` | `#define ABOUT_NAME` |
+| `APP_FRAME_US` | macro | `progs/settings/settings.c:25` | `#define APP_FRAME_US` |
+| `APP_TITLE` | macro | `progs/settings/settings.c:23` | `#define APP_TITLE` |
+| `APP_UI_MEMORY` | macro | `progs/settings/settings.c:24` | `#define APP_UI_MEMORY` |
+| `BLOCKS_PER_MIB` | macro | `progs/settings/settings.c:45` | `#define BLOCKS_PER_MIB` |
+| `CHOICES_MAX` | macro | `progs/settings/settings.c:30` | `#define CHOICES_MAX` |
+| `CHOICE_LEN` | macro | `progs/settings/settings.c:31` | `#define CHOICE_LEN` |
+| `COMBO_H` | macro | `progs/settings/settings.c:35` | `#define COMBO_H` |
+| `DIR_LIST_CAP` | macro | `progs/settings/settings.c:32` | `#define DIR_LIST_CAP` |
+| `FIELDS` | macro | `progs/settings/settings.c:28` | `#define FIELDS` |
+| `KIB` | macro | `progs/settings/settings.c:44` | `#define KIB` |
+| `KIND_BOOL` | macro | `progs/settings/settings.c:40` | `#define KIND_BOOL` |
+| `KIND_ENUM` | macro | `progs/settings/settings.c:41` | `#define KIND_ENUM` |
+| `KIND_INT` | macro | `progs/settings/settings.c:42` | `#define KIND_INT` |
+| `KIND_NAME` | macro | `progs/settings/settings.c:43` | `#define KIND_NAME` |
+| `LINE_H` | macro | `progs/settings/settings.c:34` | `#define LINE_H` |
+| `ROWS_MAX` | macro | `progs/settings/settings.c:26` | `#define ROWS_MAX` |
+| `ROW_TEXT_MAX` | macro | `progs/settings/settings.c:27` | `#define ROW_TEXT_MAX` |
+| `SECTIONS_MAX` | macro | `progs/settings/settings.c:29` | `#define SECTIONS_MAX` |
+| `SIDEBAR_RATIO` | macro | `progs/settings/settings.c:33` | `#define SIDEBAR_RATIO` |
+| `STATUS_MAX` | macro | `progs/settings/settings.c:36` | `#define STATUS_MAX` |
+| `THEME_ACTIVE` | macro | `progs/settings/settings.c:39` | `#define THEME_ACTIVE` |
+| `THEME_KEY` | macro | `progs/settings/settings.c:38` | `#define THEME_KEY` |
+| `about_line` | function | `progs/settings/settings.c:188` | `static void about_line(struct nk_context *ctx, const char *name, const char *value)` |
+| `add_choice` | function | `progs/settings/settings.c:65` | `static void add_choice(row_t *r, const char *s, size_t n)` |
+| `apply` | function | `progs/settings/settings.c:139` | `static long apply(int id, const char *value)` |
+| `draw_about` | function | `progs/settings/settings.c:195` | `static void draw_about(struct nk_context *ctx)` |
+| `draw_row` | function | `progs/settings/settings.c:160` | `static void draw_row(struct nk_context *ctx, int id)` |
+| `draw_window` | function | `progs/settings/settings.c:225` | `static void draw_window(struct nk_context *ctx)` |
+| `load_all` | function | `progs/settings/settings.c:124` | `static void load_all(void)` |
+| `load_names` | function | `progs/settings/settings.c:73` | `static void load_names(row_t *r)` |
+| `load_row` | function | `progs/settings/settings.c:88` | `static int load_row(int id, row_t *r)` |
+| `main` | function | `progs/settings/settings.c:274` | `int main(int argc, char **argv)` |
+| `row_t` | struct | `progs/settings/settings.c:47` | `` |
+| `selftest` | function | `progs/settings/settings.c:256` | `static int selftest(void)` |
+| `use_theme` | function | `progs/settings/settings.c:154` | `static void use_theme(struct nk_context *ctx)` |
+| `AES_AFFINE_C` | macro | `progs/src/aes.c:53` | `#define AES_AFFINE_C` |
+| `AES_BLOCK` | macro | `progs/src/aes.c:44` | `#define AES_BLOCK` |
+| `AES_EXIT_FAIL` | macro | `progs/src/aes.c:61` | `#define AES_EXIT_FAIL` |
+| `AES_HDR_SIZE` | macro | `progs/src/aes.c:42` | `#define AES_HDR_SIZE` |
+| `AES_KEY_BYTES` | macro | `progs/src/aes.c:45` | `#define AES_KEY_BYTES` |
+| `AES_MAGIC0` | macro | `progs/src/aes.c:38` | `#define AES_MAGIC0` |
+| `AES_MAGIC1` | macro | `progs/src/aes.c:39` | `#define AES_MAGIC1` |
+| `AES_MAGIC2` | macro | `progs/src/aes.c:40` | `#define AES_MAGIC2` |
+| `AES_MAGIC3` | macro | `progs/src/aes.c:41` | `#define AES_MAGIC3` |
+| `AES_NONCE_BYTES` | macro | `progs/src/aes.c:46` | `#define AES_NONCE_BYTES` |
+| `AES_POLY` | macro | `progs/src/aes.c:52` | `#define AES_POLY` |
+| `AES_RCON_PAD` | macro | `progs/src/aes.c:54` | `#define AES_RCON_PAD` |
+| `AES_RCON_SIZE` | macro | `progs/src/aes.c:50` | `#define AES_RCON_SIZE` |
+| `AES_RK_LEN` | macro | `progs/src/aes.c:48` | `#define AES_RK_LEN` |
+| `AES_ROUNDS` | macro | `progs/src/aes.c:47` | `#define AES_ROUNDS` |
+| `AES_SBOX_SIZE` | macro | `progs/src/aes.c:49` | `#define AES_SBOX_SIZE` |
+| `AES_SEEK_END` | macro | `progs/src/aes.c:59` | `#define AES_SEEK_END` |
+| `GF` | function | `progs/src/aes.c:8` | `* generated procedurally from the GF(2^8) multiplicative inverse plus the * FIPS-197 affine transform, so the file...` |
+| `HEX_KEY_LEN` | macro | `progs/src/aes.c:56` | `#define HEX_KEY_LEN` |
+| `HEX_NONCE_LEN` | macro | `progs/src/aes.c:57` | `#define HEX_NONCE_LEN` |
+| `aes_add_round_key` | function | `progs/src/aes.c:209` | `static void aes_add_round_key(int round)` |
+| `aes_cipher` | function | `progs/src/aes.c:248` | `static void aes_cipher(void)` |
+| `aes_ctr_crypt` | function | `progs/src/aes.c:273` | `static void aes_ctr_crypt(char *data, int len)` |
+| `aes_gf_mul` | function | `progs/src/aes.c:130` | `static int aes_gf_mul(int a, int b)` |
+| `aes_has` | function | `progs/src/aes.c:96` | `static int aes_has(const char *s, const char *needle)` |
+| `aes_hdr_get` | function | `progs/src/aes.c:299` | `static int aes_hdr_get(char *h)` |
+| `aes_hdr_put` | function | `progs/src/aes.c:288` | `static void aes_hdr_put(char *h, int size)` |
+| `aes_init_tables` | function | `progs/src/aes.c:155` | `static void aes_init_tables(void)` |
+| `aes_iv_increment` | function | `progs/src/aes.c:263` | `static void aes_iv_increment(void)` |
+| `aes_key_expand` | function | `progs/src/aes.c:174` | `static void aes_key_expand(const int *key)` |
+| `aes_mix_columns` | function | `progs/src/aes.c:228` | `static void aes_mix_columns(void)` |
+| `aes_parse_hex` | function | `progs/src/aes.c:117` | `static int aes_parse_hex(const char *s, int want, int *out)` |
+| `aes_read_all` | function | `progs/src/aes.c:69` | `static char *aes_read_all(const char *name, int *len)` |
+| `aes_rotl8` | function | `progs/src/aes.c:148` | `static int aes_rotl8(int x, int n)` |
+| `aes_run` | function | `progs/src/aes.c:312` | `static int aes_run(int decode, const char *keyhex, const char *noncehex,                    const...` |
+| `aes_shift_rows` | function | `progs/src/aes.c:220` | `static void aes_shift_rows(void)` |
+| `aes_sub_bytes` | function | `progs/src/aes.c:215` | `static void aes_sub_bytes(void)` |
+| `aes_tool_name` | function | `progs/src/aes.c:307` | `static const char *aes_tool_name(int decode)` |
+| `aes_write_all` | function | `progs/src/aes.c:86` | `static int aes_write_all(const char *name, char *data, int len)` |
+| `aes_xtime` | function | `progs/src/aes.c:142` | `static int aes_xtime(int x)` |
+| `fclose` | function | `progs/src/aes.c:29` | `int fclose();` |
+| `fopen` | function | `progs/src/aes.c:28` | `void *fopen();` |
+| `fread` | function | `progs/src/aes.c:30` | `int fread();` |
+| `free` | function | `progs/src/aes.c:36` | `void free();` |
+| `fseek` | function | `progs/src/aes.c:32` | `int fseek();` |
+| `ftell` | function | `progs/src/aes.c:33` | `int ftell();` |
+| `fwrite` | function | `progs/src/aes.c:31` | `int fwrite();` |
+| `hex_val` | function | `progs/src/aes.c:110` | `static int hex_val(int c)` |
+| `main` | function | `progs/src/aes.c:384` | `int main(int argc, char **argv)` |
+| `malloc` | function | `progs/src/aes.c:35` | `void *malloc();` |
+| `putchar` | function | `progs/src/aes.c:25` | `int putchar();` |
+| `rewind` | function | `progs/src/aes.c:34` | `void rewind();` |
+| `strcmp` | function | `progs/src/aes.c:26` | `int strcmp();` |
+| `strlen` | function | `progs/src/aes.c:27` | `int strlen();` |
+| `APSSE_BAD` | macro | `progs/src/apsse.c:40` | `#define APSSE_BAD` |
+| `APSSE_BUF` | macro | `progs/src/apsse.c:34` | `#define APSSE_BUF` |
+| `APSSE_MAP_BYTES` | macro | `progs/src/apsse.c:37` | `#define APSSE_MAP_BYTES` |
+| `APSSE_MAP_FILL` | macro | `progs/src/apsse.c:38` | `#define APSSE_MAP_FILL` |
+| `APSSE_MAP_ROUNDS` | macro | `progs/src/apsse.c:36` | `#define APSSE_MAP_ROUNDS` |
+| `APSSE_NEEDLE` | macro | `progs/src/apsse.c:35` | `#define APSSE_NEEDLE` |
+| `APSSE_OK` | macro | `progs/src/apsse.c:39` | `#define APSSE_OK` |
+| `APSSE_ROUNDS` | macro | `progs/src/apsse.c:32` | `#define APSSE_ROUNDS` |
+| `APSSE_SEED` | macro | `progs/src/apsse.c:33` | `#define APSSE_SEED` |
+| `APSSE_THREADS` | macro | `progs/src/apsse.c:31` | `#define APSSE_THREADS` |
+| `_GNU_SOURCE` | macro | `progs/src/apsse.c:23` | `#define _GNU_SOURCE` |
+| `apsse_grind` | function | `progs/src/apsse.c:49` | `static uint64_t apsse_grind(int id)` |
+| `apsse_job` | struct | `progs/src/apsse.c:42` | `` |
+| `apsse_worker` | function | `progs/src/apsse.c:75` | `static void *apsse_worker(void *arg)` |
+| `main` | function | `progs/src/apsse.c:81` | `int main(void)` |
+| `as_atou` | function | `progs/src/aslr.c:59` | `static unsigned long as_atou(const char *s)` |
+| `as_execve` | function | `progs/src/aslr.c:40` | `static void as_execve(const char *path, const char **argv)` |
+| `as_exit` | function | `progs/src/aslr.c:35` | `static void as_exit(long code)` |
+| `as_fail` | function | `progs/src/aslr.c:74` | `static void as_fail(int step)` |
+| `as_mmap` | function | `progs/src/aslr.c:18` | `static long as_mmap(void)` |
+| `as_putu` | function | `progs/src/aslr.c:47` | `static void as_putu(unsigned long v)` |
+| `as_rsp` | function | `progs/src/aslr.c:68` | `static unsigned long as_rsp(void)` |
+| `as_sc` | function | `progs/src/aslr.c:10` | `static long as_sc(long n, long a1, long a2, long a3)` |
+| `as_write` | function | `progs/src/aslr.c:31` | `static void as_write(const char *s, unsigned long len)` |
+| `lmain` | function | `progs/src/aslr.c:82` | `int lmain(long argc, char **argv)` |
+| `audio_get_volume` | function | `progs/src/audio.c:56` | `unsigned audio_get_volume(void)` |
+| `audio_init` | function | `progs/src/audio.c:27` | `int audio_init(void)` |
+| `audio_pcm_close` | function | `progs/src/audio.c:48` | `void audio_pcm_close(void)` |
+| `audio_pcm_open` | function | `progs/src/audio.c:35` | `int audio_pcm_open(unsigned rate, unsigned channels, unsigned format)` |
+| `audio_pcm_pump` | function | `progs/src/audio.c:44` | `void audio_pcm_pump(void)` |
+| `audio_pcm_submit` | function | `progs/src/audio.c:40` | `int audio_pcm_submit(const void *buf, unsigned len)` |
+| `audio_sb16_present` | function | `progs/src/audio.c:60` | `int audio_sb16_present(void)` |
+| `audio_set_volume` | function | `progs/src/audio.c:52` | `void audio_set_volume(unsigned volume)` |
+| `audio_stream_close` | function | `progs/src/audio.c:68` | `void audio_stream_close(int id)` |
+| `audio_stream_open` | function | `progs/src/audio.c:64` | `int audio_stream_open(void)` |
+| `audio_stream_submit` | function | `progs/src/audio.c:72` | `int audio_stream_submit(int id, const void *buf, unsigned len)` |
+| `audio_stream_volume` | function | `progs/src/audio.c:76` | `void audio_stream_volume(int id, unsigned char vol)` |
+| `audio_tone` | function | `progs/src/audio.c:31` | `void audio_tone(unsigned freq)` |
+| `syscall0` | function | `progs/src/audio.c:21` | `static long syscall0(long n)` |
+| `syscall1` | function | `progs/src/audio.c:3` | `static long syscall1(long n, long a1)` |
+| `syscall2` | function | `progs/src/audio.c:9` | `static long syscall2(long n, long a1, long a2)` |
+| `syscall3` | function | `progs/src/audio.c:15` | `static long syscall3(long n, long a1, long a2, long a3)` |
+| `bn_exit` | function | `progs/src/burn.c:31` | `static void bn_exit(long code)` |
+| `bn_fail` | function | `progs/src/burn.c:54` | `static void bn_fail(void)` |
+| `bn_mmap` | function | `progs/src/burn.c:14` | `static long bn_mmap(unsigned long len)` |
+| `bn_report` | function | `progs/src/burn.c:38` | `static void bn_report(unsigned long v)` |
+| `bn_sc` | function | `progs/src/burn.c:6` | `static long bn_sc(long n, long a1, long a2, long a3)` |
+| `bn_write` | function | `progs/src/burn.c:27` | `static void bn_write(const char *s, unsigned long len)` |
+| `lmain` | function | `progs/src/burn.c:59` | `int lmain(void)` |
+| `CP_BUF_SIZE` | macro | `progs/src/cp.c:7` | `#define CP_BUF_SIZE` |
+| `CP_EXIT_FAIL` | macro | `progs/src/cp.c:8` | `#define CP_EXIT_FAIL` |
+| `fclose` | function | `progs/src/cp.c:3` | `int fclose();` |
+| `fopen` | function | `progs/src/cp.c:2` | `void *fopen();` |
+| `fread` | function | `progs/src/cp.c:4` | `int fread();` |
+| `fwrite` | function | `progs/src/cp.c:5` | `int fwrite();` |
+| `main` | function | `progs/src/cp.c:10` | `int main(int argc, char **argv)` |
+| `printf` | function | `progs/src/cp.c:1` | `int printf();` |
+| `_start` | function | `progs/src/cpl.c:16` | `void _start(void)` |
+| `exit_now` | function | `progs/src/cpl.c:12` | `static void exit_now(long code)` |
+| `read_cpl` | function | `progs/src/cpl.c:6` | `static long read_cpl(void)` |
+| `main` | function | `progs/src/cvmfmt.c:19` | `int main(void)` |
+| `ex_exit` | function | `progs/src/execho.c:24` | `static void ex_exit(long code)` |
+| `ex_fail` | function | `progs/src/execho.c:29` | `static void ex_fail(int step)` |
+| `ex_write` | function | `progs/src/execho.c:20` | `static void ex_write(const char *s, unsigned long len)` |
+| `lmain` | function | `progs/src/execho.c:37` | `int lmain(void)` |
+| `path` | function | `progs/src/execho.c:7` | `* execs a ghost path (must fail -2, exits 42). The parent checks  * both wait4 results with Linux...` |
+| `program` | function | `progs/src/execho.c:5` | `* * Proves the UNIX process composition the kernel lacked: a child * produced by fork replaces its image with execve...` |
+| `et_exit` | function | `progs/src/execthr.c:19` | `static void et_exit(long code)` |
+| `et_sc` | function | `progs/src/execthr.c:11` | `static long et_sc(long n, long a1, long a2, long a3)` |
+| `et_thread` | function | `progs/src/execthr.c:27` | `static void et_thread(void)` |
+| `lmain` | function | `progs/src/execthr.c:33` | `int lmain(void)` |
+| `fib` | function | `progs/src/fib.c:1` | `int fib(int n)` |
+| `main` | function | `progs/src/fib.c:6` | `int main(void)` |
+| `SYS_close` | macro | `progs/src/forktest.c:32` | `#define SYS_close` |
+| `SYS_exit` | macro | `progs/src/forktest.c:36` | `#define SYS_exit` |
+| `SYS_fork` | macro | `progs/src/forktest.c:35` | `#define SYS_fork` |
+| `SYS_pipe` | macro | `progs/src/forktest.c:33` | `#define SYS_pipe` |
+| `SYS_read` | macro | `progs/src/forktest.c:30` | `#define SYS_read` |
+| `SYS_wait4` | macro | `progs/src/forktest.c:37` | `#define SYS_wait4` |
+| `SYS_write` | macro | `progs/src/forktest.c:31` | `#define SYS_write` |
+| `SYS_yield` | macro | `progs/src/forktest.c:34` | `#define SYS_yield` |
+| `_start` | function | `progs/src/forktest.c:56` | `void _start(void)` |
+| `fx_exit` | function | `progs/src/forktest.c:51` | `static void fx_exit(long code)` |
+| `fx_strlen` | function | `progs/src/forktest.c:41` | `static unsigned long fx_strlen(const char *s)` |
+| `fx_syscall6` | function | `progs/src/forktest.c:17` | `static long fx_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `fx_write` | function | `progs/src/forktest.c:47` | `static void fx_write(const char *s)` |
+| `this` | function | `progs/src/forktest.c:115` | `* this (and the child's closes must survive below). */ fx_syscall6(SYS_close, pfd[1], 0, 0, 0, 0, 0);` |
+| `FP_ITERS` | macro | `progs/src/fptest.c:38` | `#define FP_ITERS` |
+| `fp_slot_t` | struct | `progs/src/fptest.c:56` | `` |
+| `gettid` | function | `progs/src/fptest.c:21` | `* * The same run smokes gettid (Phase 0.4: the two workers must observe * distinct tids, never the constant 1) and...` |
+| `main` | function | `progs/src/fptest.c:148` | `int main(void)` |
+| `raw_getrandom` | function | `progs/src/fptest.c:52` | `static long raw_getrandom(void *buf, unsigned long n)` |
+| `raw_gettid` | function | `progs/src/fptest.c:48` | `static long raw_gettid(void)` |
+| `read_mxcsr` | function | `progs/src/fptest.c:42` | `static unsigned int read_mxcsr(void)` |
+| `stack_align_canary` | function | `progs/src/fptest.c:78` | `static void stack_align_canary(void)` |
+| `worker` | function | `progs/src/fptest.c:84` | `static void *worker(void *p)` |
+| `FREEDOM_ATTR_MAX` | macro | `progs/src/freedom.c:81` | `#define FREEDOM_ATTR_MAX` |
+| `FREEDOM_BUF` | macro | `progs/src/freedom.c:76` | `#define FREEDOM_BUF` |
+| `FREEDOM_CHUNK_MAX` | macro | `progs/src/freedom.c:77` | `#define FREEDOM_CHUNK_MAX` |
+| `FREEDOM_CSS_BUF` | macro | `progs/src/freedom.c:79` | `#define FREEDOM_CSS_BUF` |
+| `FREEDOM_CSS_MAX` | macro | `progs/src/freedom.c:78` | `#define FREEDOM_CSS_MAX` |
+| `FREEDOM_DOM_BUF` | macro | `progs/src/freedom.c:80` | `#define FREEDOM_DOM_BUF` |
+| `FREEDOM_HDR_MAX` | macro | `progs/src/freedom.c:75` | `#define FREEDOM_HDR_MAX` |
+| `FREEDOM_HOPS_MAX` | macro | `progs/src/freedom.c:74` | `#define FREEDOM_HOPS_MAX` |
+| `FREEDOM_LINE_MAX` | macro | `progs/src/freedom.c:82` | `#define FREEDOM_LINE_MAX` |
+| `append` | function | `progs/src/freedom.c:166` | `static int append(char *dst, int pos, char *src, int cap)` |
+| `atoi` | function | `progs/src/freedom.c:151` | `static int atoi(char *s)` |
+| `body_byte` | function | `progs/src/freedom.c:631` | `static void body_byte(int c)` |
+| `ci_eq` | function | `progs/src/freedom.c:193` | `static int ci_eq(char *a, char *b)` |
 
 Next: [SYMBOLS_p28.md](SYMBOLS_p28.md)

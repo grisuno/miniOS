@@ -144,7 +144,7 @@ ST_Responder (event_t* ev)`
   - `ST_MAPTITLEX` (macro, line 256) `#define ST_MAPTITLEX`
   - `ST_MAPTITLEY` (macro, line 259) `#define ST_MAPTITLEY`
   - `ST_MAPHEIGHT` (macro, line 260) `#define ST_MAPHEIGHT`
-- Depends on: `progs/doomgeneric/am_map.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/deh_misc.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_cheat.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_inter.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/st_lib.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/deh_misc.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_cheat.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_inter.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/st_lib.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/st_stuff.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -189,7 +189,7 @@ ST_Responder (event_t* ev)`
   - `StatCopy` (function, line 333) `void StatCopy(wbstartstruct_t *stats)`
   - `StatDump` (function, line 343) `void StatDump(void)`
   - `MAX_CAPTURES` (macro, line 56) `#define MAX_CAPTURES`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/d_mode.h`, `progs/doomgeneric/d_player.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/statdump.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/d_mode.h`, `progs/doomgeneric/d_player.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/statdump.h`
 
 ## progs/doomgeneric/statdump.h
 - Layer: utility
@@ -289,7 +289,7 @@ ST_Responder (event_t* ev)`
   - `RANGECHECK` (macro, line 46) `#define RANGECHECK`
   - `MOUSE_SPEED_BOX_WIDTH` (macro, line 843) `#define MOUSE_SPEED_BOX_WIDTH`
   - `MOUSE_SPEED_BOX_HEIGHT` (macro, line 844) `#define MOUSE_SPEED_BOX_HEIGHT`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/config.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_bbox.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_bbox.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/v_video.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -334,7 +334,7 @@ ST_Responder (event_t* ev)`
   - `GetFileNumber` (function, line 31) `static int GetFileNumber(wad_file_t *handle)`
   - `ChecksumAddLump` (function, line 57) `static void ChecksumAddLump(sha1_context_t *sha1_context, lumpinfo_t *lump)`
   - `W_Checksum` (function, line 68) `void W_Checksum(sha1_digest_t digest)`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/sha1.h`, `progs/doomgeneric/w_checksum.h`, `progs/doomgeneric/w_wad.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/sha1.h`, `progs/doomgeneric/w_checksum.h`, `progs/doomgeneric/w_wad.h`
 
 ## progs/doomgeneric/w_checksum.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -358,7 +358,7 @@ ST_Responder (event_t* ev)`
   - `stdc_wad_file` (variable, line 28) `extern wad_file_class_t stdc_wad_file;`
   - `win32_wad_file` (variable, line 32) `extern wad_file_class_t win32_wad_file;`
   - `posix_wad_file` (variable, line 37) `extern wad_file_class_t posix_wad_file;`
-- Depends on: `progs/doomgeneric/config.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/w_file.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/w_file.h`
 
 ## progs/doomgeneric/w_file.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -372,7 +372,7 @@ ST_Responder (event_t* ev)`
   - `W_CloseFile` (function, line 69) `void W_CloseFile(wad_file_t *wad);`
   - `W_Read` (function, line 75) `size_t W_Read(wad_file_t *wad, unsigned int offset, void *buffer, size_t buffer_len);`
   - `__W_FILE__` (macro, line 21) `#define __W_FILE__`
-- Depends on: `progs/doomgeneric/doomtype.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomtype.h`
 - Imported by: `progs/doomgeneric/w_file.c`, `progs/doomgeneric/w_file_stdc.c`, `progs/doomgeneric/w_wad.h`
 
 ## progs/doomgeneric/w_file_stdc.c
@@ -386,7 +386,7 @@ ST_Responder (event_t* ev)`
   - `W_StdC_Read` (function, line 69) `size_t W_StdC_Read(wad_file_t *wad, unsigned int offset,
                    void *buffer, size_t ...`
   - `stdc_wad_file` (variable, line 31) `extern wad_file_class_t stdc_wad_file;`
-- Depends on: `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_file.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_file.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/w_main.c
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -439,7 +439,7 @@ ST_Responder (event_t* ev)`
   - `W_GenerateHashTable` (function, line 541) `void W_GenerateHashTable(void)`
   - `W_CheckCorrectIWAD` (function, line 588) `void W_CheckCorrectIWAD(GameMission_t mission)`
   - `I_EndRead` (function, line 39) `void I_EndRead (void);`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/config.h`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/w_wad.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -463,7 +463,7 @@ ST_Responder (event_t* ev)`
   - `lumpinfo` (variable, line 55) `extern lumpinfo_t *lumpinfo;`
   - `numlumps` (variable, line 56) `extern unsigned int numlumps;`
   - `__W_WAD__` (macro, line 21) `#define __W_WAD__`
-- Depends on: `progs/doomgeneric/d_mode.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/w_file.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/d_mode.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/w_file.h`
 - Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/f_finale.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/gusconf.c`, `progs/doomgeneric/hu_stuff.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_minios_sound.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/m_misc.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/r_data.c`, `progs/doomgeneric/r_draw.c`, `progs/doomgeneric/r_plane.c`, `progs/doomgeneric/r_things.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/st_lib.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/v_video.c`, `progs/doomgeneric/w_checksum.c`, `progs/doomgeneric/w_main.c`, `progs/doomgeneric/w_wad.c`, `progs/doomgeneric/wi_stuff.c`
 
 

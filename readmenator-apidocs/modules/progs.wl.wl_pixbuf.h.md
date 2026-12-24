@@ -29,14 +29,19 @@ Solid arrows stay in this module, dashed arrows leave it.
 flowchart LR
     n_progs_wl_wl_pixbuf_h__wpix_ensure(["wpix_ensure"])
     n_progs_wl_wl_pixbuf_h__wpix_used(["wpix_used"])
+    n_progs_wl_wl_pixbuf_h__wpix_free(["wpix_free"])
+    n_arch_arm64_libc_stdlib_h__free["stdlib.free"]
+    n_progs_wl_wl_pixbuf_h__wpix_drop(["wpix_drop"])
     n_progs_wl_wl_pixbuf_h__wpix_tmp(["wpix_tmp"])
-    n_headers_leakcheck_h__realloc["leakcheck.realloc"]
+    n_arch_arm64_libc_stdlib_h__realloc["stdlib.realloc"]
     n_progs_wl_wl_pixbuf_h__wpix_commit(["wpix_commit"])
-    n_kernel_string_c__memcpy["string.memcpy"]
+    n_arch_arm64_libc_string_h__memcpy["string.memcpy"]
     n_progs_wl_wl_pixbuf_h__wpix_ensure --> n_progs_wl_wl_pixbuf_h__wpix_used
-    n_progs_wl_wl_pixbuf_h__wpix_tmp -.-> n_headers_leakcheck_h__realloc
-    n_progs_wl_wl_pixbuf_h__wpix_ensure -.-> n_headers_leakcheck_h__realloc
-    n_progs_wl_wl_pixbuf_h__wpix_commit -.-> n_kernel_string_c__memcpy
+    n_progs_wl_wl_pixbuf_h__wpix_free -.-> n_arch_arm64_libc_stdlib_h__free
+    n_progs_wl_wl_pixbuf_h__wpix_drop -.-> n_arch_arm64_libc_stdlib_h__free
+    n_progs_wl_wl_pixbuf_h__wpix_tmp -.-> n_arch_arm64_libc_stdlib_h__realloc
+    n_progs_wl_wl_pixbuf_h__wpix_ensure -.-> n_arch_arm64_libc_stdlib_h__realloc
+    n_progs_wl_wl_pixbuf_h__wpix_commit -.-> n_arch_arm64_libc_string_h__memcpy
 ```
 
 ## Structs
@@ -110,6 +115,8 @@ Docstring: release every slot and scratch buffer, back to zero init.
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `s` | `struct wpix_store *` |  |  |
+
+*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free)
 
 ---
 
@@ -223,6 +230,8 @@ Docstring: drop slot pixels and release its memory to the budget.
 | `s` | `struct wpix_store *` |  |  |
 | `idx` | `int` |  |  |
 
+*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free)
+
 ---
 
 <a id="wpix_tmp"></a>
@@ -246,7 +255,7 @@ Docstring: grow both scratch buffers to need bytes, old kept on failure.
 
 **Returns:** `int`
 
-*Calls:* [`realloc`](headers.leakcheck.h.md#realloc)
+*Calls:* [`realloc`](arch.arm64.libc.stdlib.h.md#realloc)
 
 ---
 
@@ -273,7 +282,7 @@ Docstring: size slot idx for w*h cells inside bounds and budget.
 
 **Returns:** `int`
 
-*Calls:* [`realloc`](headers.leakcheck.h.md#realloc), [`wpix_used`](#wpix_used)
+*Calls:* [`realloc`](arch.arm64.libc.stdlib.h.md#realloc), [`wpix_used`](#wpix_used)
 
 ---
 
@@ -301,7 +310,7 @@ Docstring: copy cells into a matching slot, fail closed on mismatch.
 
 **Returns:** `int`
 
-*Calls:* [`memcpy`](kernel.string.c.md#memcpy)
+*Calls:* [`memcpy`](arch.arm64.libc.string.h.md#memcpy)
 
 ---
 

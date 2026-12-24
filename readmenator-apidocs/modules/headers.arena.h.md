@@ -71,7 +71,7 @@ ifdef MINIOS_LK_KERNEL
 
 **Returns:** `*`
 
-*Called by:* [`spawn_copy_argv`](kernel.spawn.c.md#spawn_copy_argv), [`spawn_free_argv`](kernel.spawn.c.md#spawn_free_argv), [`spawn_restore`](kernel.spawn.c.md#spawn_restore)
+*Called by:* [`spawn_copy_argv`](kernel.spawn.c.md#spawn_copy_argv), [`spawn_free_argv`](kernel.spawn.c.md#spawn_free_argv), [`spawn_load_image`](kernel.spawn.c.md#spawn_load_image), [`spawn_restore`](kernel.spawn.c.md#spawn_restore)
 
 ---
 

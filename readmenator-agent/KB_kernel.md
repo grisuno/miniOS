@@ -164,29 +164,33 @@ Pages: [KB_kernel.md](KB_kernel.md), [KB_kernel_p2.md](KB_kernel_p2.md), [KB_ker
   - `vga_offset` (function, line 23) `static inline unsigned vga_offset(int x, int y)`
   - `vga_clear` (function, line 25) `void vga_clear(void)`
   - `vga_set_cursor` (function, line 36) `void vga_set_cursor(int x, int y)`
-  - `vga_scroll` (function, line 56) `void vga_scroll(void)`
-  - `vga_newline` (function, line 75) `void vga_newline(void)`
-  - `vga_cursor_enable` (function, line 81) `void vga_cursor_enable(int on)`
-  - `vga_raw_space` (function, line 88) `static void vga_raw_space(void)`
-  - `redir_grow` (function, line 110) `static int redir_grow(void)`
-  - `redirect_active` (function, line 120) `int redirect_active(void)`
-  - `redirect_putc` (function, line 122) `static int redirect_putc(char c)`
-  - `redirect_suspend` (function, line 129) `int redirect_suspend(void)`
-  - `redirect_resume` (function, line 135) `void redirect_resume(int was)`
-  - `redirect_begin` (function, line 139) `int redirect_begin(void)`
-  - `redirect_commit` (function, line 147) `int redirect_commit(const char *path, int append_mode)`
-  - `redirect_pending` (function, line 185) `unsigned long redirect_pending(void)`
-  - `redirect_take_into` (function, line 196) `unsigned long redirect_take_into(char *dst, unsigned long cap,
+  - `vga_scroll` (function, line 41) `void vga_scroll(void)`
+  - `vga_newline` (function, line 60) `void vga_newline(void)`
+  - `vga_cursor_enable` (function, line 66) `void vga_cursor_enable(int on)`
+  - `vga_raw_space` (function, line 70) `static void vga_raw_space(void)`
+  - `redir_grow` (function, line 92) `static int redir_grow(void)`
+  - `redirect_active` (function, line 102) `int redirect_active(void)`
+  - `redirect_putc` (function, line 104) `static int redirect_putc(char c)`
+  - `redirect_suspend` (function, line 111) `int redirect_suspend(void)`
+  - `redirect_resume` (function, line 117) `void redirect_resume(int was)`
+  - `redirect_begin` (function, line 121) `int redirect_begin(void)`
+  - `redirect_commit` (function, line 129) `int redirect_commit(const char *path, int append_mode)`
+  - `redirect_pending` (function, line 167) `unsigned long redirect_pending(void)`
+  - `redirect_take_into` (function, line 178) `unsigned long redirect_take_into(char *dst, unsigned long cap,
         unsigned long *len_out)`
-  - `redirect_discard` (function, line 216) `void redirect_discard(void)`
-  - `vga_line_feed` (function, line 231) `static void vga_line_feed(void)`
-  - `vga_putc` (function, line 237) `void vga_putc(char c)`
-  - `vga_puts` (function, line 283) `void vga_puts(const char *s)`
-  - `register_libc_symbols` (function, line 287) `void register_libc_symbols(void)`
+  - `redirect_discard` (function, line 198) `void redirect_discard(void)`
+  - `console_turn_begin` (function, line 211) `void console_turn_begin(console_turn_t *turn)`
+  - `console_turn_end` (function, line 221) `void console_turn_end(const console_turn_t *turn)`
+  - `vga_line_feed` (function, line 234) `static void vga_line_feed(void)`
+  - `console_flush` (function, line 243) `void console_flush(int now)`
+  - `vga_putc` (function, line 252) `void vga_putc(char c)`
+  - `vga_puts` (function, line 298) `void vga_puts(const char *s)`
+  - `register_libc_symbols` (function, line 302) `void register_libc_symbols(void)`
   - `XXH_STATIC_LINKING_ONLY` (macro, line 4) `#define XXH_STATIC_LINKING_ONLY`
-  - `REDIR_INITIAL_CAP` (macro, line 96) `#define REDIR_INITIAL_CAP`
-  - `REDIR_MAX_BYTES` (macro, line 97) `#define REDIR_MAX_BYTES`
-  - `VGA_LINE_MAX` (macro, line 226) `#define VGA_LINE_MAX`
+  - `REDIR_INITIAL_CAP` (macro, line 78) `#define REDIR_INITIAL_CAP`
+  - `REDIR_MAX_BYTES` (macro, line 79) `#define REDIR_MAX_BYTES`
+  - `CONSOLE_TURN_SPINS` (macro, line 209) `#define CONSOLE_TURN_SPINS`
+  - `VGA_LINE_MAX` (macro, line 229) `#define VGA_LINE_MAX`
 - Depends on: `headers/sched.h`, `headers/vga_fb.h`
 
 ## kernel/console_in.c
@@ -194,42 +198,42 @@ Pages: [KB_kernel.md](KB_kernel.md), [KB_kernel_p2.md](KB_kernel_p2.md), [KB_ker
 - Layer: utility
 - Language: c
 - Symbols:
-  - `console_stdin_push` (function, line 33) `int console_stdin_push(const char *data, unsigned long len)`
-  - `console_stdin_clear` (function, line 47) `void console_stdin_clear(void)`
-  - `console_stdin_active` (function, line 57) `int console_stdin_active(void)`
-  - `pb_empty` (function, line 61) `static int pb_empty(void)`
-  - `pb_count` (function, line 62) `static int pb_count(void)`
-  - `pb_push_back` (function, line 63) `static void pb_push_back(unsigned char c)`
-  - `pb_push_front` (function, line 68) `static void pb_push_front(unsigned char c)`
-  - `pb_pop` (function, line 73) `static int pb_pop(void)`
-  - `pb_peek` (function, line 79) `static int pb_peek(void)`
-  - `console_ungetc` (function, line 86) `void console_ungetc(unsigned char c)`
-  - `console_poll_usb` (function, line 94) `static void console_poll_usb(void)`
-  - `console_ps2_live` (function, line 107) `static int console_ps2_live(void)`
-  - `raw_blocking_getc` (function, line 119) `static int raw_blocking_getc(void)`
-  - `raw_try_getc` (function, line 140) `static int raw_try_getc(void)`
-  - `ESC` (function, line 158) `* The bound keeps a bare ESC (never completed into a sequence) from
+  - `console_stdin_push` (function, line 34) `int console_stdin_push(const char *data, unsigned long len)`
+  - `console_stdin_clear` (function, line 48) `void console_stdin_clear(void)`
+  - `console_stdin_active` (function, line 58) `int console_stdin_active(void)`
+  - `pb_empty` (function, line 62) `static int pb_empty(void)`
+  - `pb_count` (function, line 63) `static int pb_count(void)`
+  - `pb_push_back` (function, line 64) `static void pb_push_back(unsigned char c)`
+  - `pb_push_front` (function, line 69) `static void pb_push_front(unsigned char c)`
+  - `pb_pop` (function, line 74) `static int pb_pop(void)`
+  - `pb_peek` (function, line 80) `static int pb_peek(void)`
+  - `console_ungetc` (function, line 87) `void console_ungetc(unsigned char c)`
+  - `console_poll_usb` (function, line 95) `static void console_poll_usb(void)`
+  - `console_ps2_live` (function, line 108) `static int console_ps2_live(void)`
+  - `raw_blocking_getc` (function, line 120) `static int raw_blocking_getc(void)`
+  - `raw_try_getc` (function, line 145) `static int raw_try_getc(void)`
+  - `ESC` (function, line 163) `* The bound keeps a bare ESC (never completed into a sequence) from
  * hanging the reader. */
 #de...`
-  - `consume_page_after_esc` (function, line 179) `static int consume_page_after_esc(void)`
-  - `console_history_page` (function, line 205) `void console_history_page(int dir)`
-  - `console_getc` (function, line 218) `int console_getc(void)`
-  - `console_tty_read` (function, line 249) `long console_tty_read(char *buf, unsigned cnt)`
-  - `console_peek` (function, line 283) `int console_peek(void)`
-  - `console_raw_try` (function, line 296) `int console_raw_try(void)`
-  - `console_raw_get` (function, line 300) `int console_raw_get(void)`
-  - `console_job_try` (function, line 307) `int console_job_try(void)`
-  - `console_job_get` (function, line 317) `int console_job_get(void)`
-  - `scrollback_render` (function, line 333) `static void scrollback_render(int voff, int total, const unsigned char *saved)`
-  - `sb_next` (function, line 361) `static int sb_next(void)`
-  - `scrollback_view` (function, line 371) `static void scrollback_view(int initial_dir)`
-  - `PB_LEN` (macro, line 19) `#define PB_LEN`
-  - `MAX_SEQ_POLL` (macro, line 160) `#define MAX_SEQ_POLL`
-  - `SB_LEN` (macro, line 331) `#define SB_LEN`
-  - `SB_PGUP` (macro, line 354) `#define SB_PGUP`
-  - `SB_PGDN` (macro, line 355) `#define SB_PGDN`
-  - `SB_EXIT` (macro, line 356) `#define SB_EXIT`
-- Depends on: `headers/drivers/kbd.h`, `headers/drivers/usbhid.h`, `headers/drivers/xhci.h`, `headers/kernel/console_in.h`, `headers/pipe.h`, `headers/tty.h`, `headers/vga_fb.h`
+  - `consume_page_after_esc` (function, line 184) `static int consume_page_after_esc(void)`
+  - `console_history_page` (function, line 210) `void console_history_page(int dir)`
+  - `console_getc` (function, line 223) `int console_getc(void)`
+  - `console_tty_read` (function, line 254) `long console_tty_read(char *buf, unsigned cnt)`
+  - `console_peek` (function, line 288) `int console_peek(void)`
+  - `console_raw_try` (function, line 301) `int console_raw_try(void)`
+  - `console_raw_get` (function, line 305) `int console_raw_get(void)`
+  - `console_job_try` (function, line 312) `int console_job_try(void)`
+  - `console_job_get` (function, line 322) `int console_job_get(void)`
+  - `scrollback_render` (function, line 338) `static void scrollback_render(int voff, int total, const unsigned char *saved)`
+  - `sb_next` (function, line 366) `static int sb_next(void)`
+  - `scrollback_view` (function, line 376) `static void scrollback_view(int initial_dir)`
+  - `PB_LEN` (macro, line 20) `#define PB_LEN`
+  - `MAX_SEQ_POLL` (macro, line 165) `#define MAX_SEQ_POLL`
+  - `SB_LEN` (macro, line 336) `#define SB_LEN`
+  - `SB_PGUP` (macro, line 359) `#define SB_PGUP`
+  - `SB_PGDN` (macro, line 360) `#define SB_PGDN`
+  - `SB_EXIT` (macro, line 361) `#define SB_EXIT`
+- Depends on: `headers/drivers/kbd.h`, `headers/drivers/usbhid.h`, `headers/drivers/xhci.h`, `headers/kernel/console_in.h`, `headers/pipe.h`, `headers/settings.h`, `headers/tty.h`, `headers/vga_fb.h`
 
 ## kernel/cred.c
 - Doc: Docstring: cred.c -- Unix credential transitions shared by the syscall
@@ -413,6 +417,17 @@ Pages: [KB_kernel.md](KB_kernel.md), [KB_kernel_p2.md](KB_kernel_p2.md), [KB_ker
   - `futex_wake` (function, line 158) `long futex_wake(unsigned long uaddr, int n)`
   - `t_cur_pid` (variable, line 13) `extern int t_cur_pid;`
 - Depends on: `headers/futex.h`, `headers/sync.h`
+
+## kernel/kfd_io.c
+- Doc: Docstring: Linux read, write and poll on an open description, for every
+- Layer: utility
+- Language: c
+- Symbols:
+  - `kfile_user_read` (function, line 18) `long kfile_user_read(KFILE *f, char *buf, long cnt)`
+  - `kfile_user_write` (function, line 50) `long kfile_user_write(KFILE *f, const char *buf, long cnt)`
+  - `kfile_revents` (function, line 82) `int kfile_revents(KFILE *f)`
+  - `LINUX_EVENTFD_WORD` (macro, line 12) `#define LINUX_EVENTFD_WORD`
+- Depends on: `headers/ksignal.h`, `headers/net.h`, `headers/pty.h`, `headers/sched.h`
 
 ## kernel/klog.c
 - Doc: Structured kernel logging with levels and subsystems.

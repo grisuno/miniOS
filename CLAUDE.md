@@ -47,7 +47,7 @@ copying it onto the ramdisk, with no translation.
 | `docs/spec/architecture.md` | VFS, mounts/pipes/fork/httpd, mutation-harness record, VMA, ABI versioning, decomposition |
 | `docs/spec/philosophy.md` | BSD-first native design vs Linux compatibility, security lineage, provenance policy, Unix roadmap |
 | `docs/spec/users.md` | Credential state and transitions, thread-group sharing, VFS permission model, login plan |
-| `docs/spec/portability.md` | x86 coupling ratchet (`check_arch_coupling.py`), HAL rule, RISC-V roadmap |
+| `docs/spec/portability.md` | x86 coupling ratchet (`check_arch_coupling.py`), HAL rule, arm64 port (`make arm64`), roadmap |
 
 ## Hard rules and hazards (always in force)
 - **Sibling sources**: `make update` (or `make update <repo>`) refreshes the
@@ -138,6 +138,8 @@ sh src/test_all.sh          # one-boot non-interactive suite (117 PASS)
 python3 tools/test_gui_wm.py        # gfx survives Alt+Tab/tile, taskbar refocus
 python3 tools/test_gui_icon_cwd.py  # dock launch ignores shell cwd
 python3 tools/test_gui_fashion.py   # one cursor, stable frames, ESC quit
+python3 tools/test_gui_term.py      # busy program: last lines painted, clock runs
+python3 tools/test_gui_pointer.py   # buttons, wheel, left_handed, natural_scroll
 python3 tools/test_gui_gfxview.py   # fullscreen DOOM, Alt+Enter, tile, minimize, close
 python3 tools/test_gui_freedom.py   # freedom-gui: typing, Ctrl+V/Ctrl+C clipboard, menu click
 ./tools/test_codecs.sh      # lzss/lz4/aes roundtrips (pass=3)
@@ -151,10 +153,15 @@ make test-doomedit test-theme test-wm test-fx test-pipe test-panic test-pci test
 make test-freedom-gui         # PS/2 keymap behind the full FreeDom GUI port
 make test-fat test-ext4 test-ktime test-randmix
 make test-mip test-select-map  # mip HTTP install vectors + live ELF install; fd_set<->pollfd mapping
+python3 tools/test_net_cards.py     # each card: DHCP, ping, 3 MB whole; no cable
+make test-dhcp                 # DHCP replies, damaged and hostile
+make test-startmenu test-settings test-percpu-rq   # menu parser/filter, settings table, run queues
+make arm64 && make test-fdt    # arm64 kernel builds; device tree reader vs hostile blobs
 make test-seccomp-bpf test-minifs-tools   # seccomp-bpf checker/interpreter; mkfs counters, merge, fsck
 python3 tools/check_abi_numbers.py
 python3 -m unittest -v mcp/test_minios_mcp.py
 mcp/mutate_mcp.sh
+make test-arm64                # boots arm64.img on four QEMU virt variants
 python3 tools/check_cohesion.py KNOWLEDGE_BASE.jsonld
 python3 tools/check_complexity.py --policy ARCH_POLICY.yaml
 python3 tools/check_surprising.py KNOWLEDGE_BASE.jsonld

@@ -1,13 +1,13 @@
 # `headers/wm_gfxview.h`
 
-> Source: [headers/wm_gfxview.h:1](../../headers/wm_gfxview.h#L1) | language `h` | coverage 93.3% | [API index](../index.md)
+> Source: [headers/wm_gfxview.h:1](../../headers/wm_gfxview.h#L1) | language `h` | coverage 93.8% | [API index](../index.md)
 
 Docstring: Graphics-window view contract for the MiniOS desktop.
 
 ## Contents
 
 - **Structs:** [`wm_gfxview_config_t`](#wm_gfxview_config_t), [`wm_gfxview_rect_t`](#wm_gfxview_rect_t), [`wm_gfxview_t`](#wm_gfxview_t)
-- **Functions:** [`wm_gfxview_mode_name`](#wm_gfxview_mode_name), [`wm_gfxview_dims_ok`](#wm_gfxview_dims_ok), [`Downscale`](#downscale), [`wm_gfxview_clamp`](#wm_gfxview_clamp), [`wm_gfxview_place_content`](#wm_gfxview_place_content), [`wm_gfxview_map_point`](#wm_gfxview_map_point), [`wm_gfxview_ease`](#wm_gfxview_ease), [`wm_gfxview_lerp_rect`](#wm_gfxview_lerp_rect), [`wm_gfxview_rect_same`](#wm_gfxview_rect_same)
+- **Functions:** [`wm_gfxview_mode_name`](#wm_gfxview_mode_name), [`wm_gfxview_dims_ok`](#wm_gfxview_dims_ok), [`Downscale`](#downscale), [`wm_gfxview_covers`](#wm_gfxview_covers), [`wm_gfxview_clamp`](#wm_gfxview_clamp), [`wm_gfxview_place_content`](#wm_gfxview_place_content), [`wm_gfxview_map_point`](#wm_gfxview_map_point), [`wm_gfxview_ease`](#wm_gfxview_ease), [`wm_gfxview_lerp_rect`](#wm_gfxview_lerp_rect), [`wm_gfxview_rect_same`](#wm_gfxview_rect_same)
 - **Macros:** [`WM_GFXVIEW_CONFIG_DEFAULT`](#wm_gfxview_config_default), [`WM_GFXVIEW_DIM_MAX`](#wm_gfxview_dim_max)
 
 ## Type Diagram
@@ -156,11 +156,34 @@ Docstring: True when every edge lies in the accepted range.
 
 ---
 
+<a id="wm_gfxview_covers"></a>
+
+### `wm_gfxview_covers`
+
+`function` `inline` `static` | [headers/wm_gfxview.h:133](../../headers/wm_gfxview.h#L133)
+
+```c
+static inline int wm_gfxview_covers(const wm_gfxview_rect_t *outer, const wm_gfxview_rect_t *inner)
+```
+
+Docstring: True when outer covers every pixel of inner.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `outer` | `wm_gfxview_rect_t *` |  |  |
+| `inner` | `wm_gfxview_rect_t *` |  |  |
+
+**Returns:** `int`
+
+---
+
 <a id="wm_gfxview_clamp"></a>
 
 ### `wm_gfxview_clamp`
 
-`function` `inline` `static` | [headers/wm_gfxview.h:134](../../headers/wm_gfxview.h#L134)
+`function` `inline` `static` | [headers/wm_gfxview.h:142](../../headers/wm_gfxview.h#L142)
 
 ```c
 static inline void wm_gfxview_clamp(wm_gfxview_rect_t *r, int fb_w, int fb_h)
@@ -182,7 +205,7 @@ Docstring: Clamp a rect inside the framebuffer by moving, then by shrinking when
 
 ### `wm_gfxview_place_content`
 
-`function` `inline` `static` | [headers/wm_gfxview.h:160](../../headers/wm_gfxview.h#L160)
+`function` `inline` `static` | [headers/wm_gfxview.h:168](../../headers/wm_gfxview.h#L168)
 
 ```c
 static inline int wm_gfxview_place_content(const wm_gfxview_config_t *cfg, int sw, int sh, const wm_gfxview_rect_t *area, wm_gfxview_rect_t *out)
@@ -208,7 +231,7 @@ Docstring: Center an aspect-fit content rect inside an area.
 
 ### `wm_gfxview_map_point`
 
-`function` `inline` `static` | [headers/wm_gfxview.h:255](../../headers/wm_gfxview.h#L255)
+`function` `inline` `static` | [headers/wm_gfxview.h:294](../../headers/wm_gfxview.h#L294)
 
 ```c
 static inline int wm_gfxview_map_point(const wm_gfxview_t *v, int sw, int sh, int mx, int my, int *vx, int *vy)
@@ -242,7 +265,7 @@ Inside the content rect the point scales exactly into [0, sw) x [0, sh); outside
 
 ### `wm_gfxview_ease`
 
-`function` `inline` `static` | [headers/wm_gfxview.h:291](../../headers/wm_gfxview.h#L291)
+`function` `inline` `static` | [headers/wm_gfxview.h:330](../../headers/wm_gfxview.h#L330)
 
 ```c
 static inline long wm_gfxview_ease(int t, int n, long den)
@@ -270,7 +293,7 @@ Docstring: Ease-out cubic progress in [0, den] for step t of n.
 
 ### `wm_gfxview_lerp_rect`
 
-`function` `inline` `static` | [headers/wm_gfxview.h:313](../../headers/wm_gfxview.h#L313)
+`function` `inline` `static` | [headers/wm_gfxview.h:352](../../headers/wm_gfxview.h#L352)
 
 ```c
 static inline int wm_gfxview_lerp_rect(const wm_gfxview_rect_t *a, const wm_gfxview_rect_t *b, int t, int n, wm_gfxview_rect_t *out)
@@ -298,7 +321,7 @@ Docstring: Interpolate one rect between a and b at eased step t of n.
 
 ### `wm_gfxview_rect_same`
 
-`function` `inline` `static` | [headers/wm_gfxview.h:336](../../headers/wm_gfxview.h#L336)
+`function` `inline` `static` | [headers/wm_gfxview.h:375](../../headers/wm_gfxview.h#L375)
 
 ```c
 static inline int wm_gfxview_rect_same(const wm_gfxview_rect_t *a, const wm_gfxview_rect_t *b)

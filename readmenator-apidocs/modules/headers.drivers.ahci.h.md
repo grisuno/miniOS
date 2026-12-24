@@ -44,8 +44,6 @@ Docstring: True once ahci_init brought a disk up.
 
 **Returns:** `int`
 
-*Called by:* [`__attribute__`](kernel.c.md#__attribute__)
-
 ---
 
 <a id="ahci_version"></a>

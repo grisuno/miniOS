@@ -1,500 +1,500 @@
-# Symbols (page 3 of 29)
+# Symbols (page 3 of 33)
 Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `fat_badch` | function | `fs/fat32.c:262` | `static int fat_badch(char c)` |
-| `fat_clus_ok` | function | `fs/fat32.c:224` | `static int fat_clus_ok(const fat_geo_t *g, unsigned c)` |
-| `fat_dev_base` | function | `fs/fat32.c:192` | `long fat_dev_base(void)` |
-| `fat_entry` | function | `fs/fat32.c:231` | `static int fat_entry(const fsimg_t *img, const fat_geo_t *g,                      unsigned clus, ...` |
-| `fat_eoc` | function | `fs/fat32.c:248` | `static int fat_eoc(unsigned v)` |
-| `fat_geo_t` | struct | `fs/fat32.c:51` | `` |
-| `fat_img_open` | function | `fs/fat32.c:29` | `static int fat_img_open(const char *resolved, fsimg_t *img)` |
-| `fat_ld16` | function | `fs/fat32.c:18` | `static unsigned fat_ld16(const unsigned char *p)` |
-| `fat_ld32` | function | `fs/fat32.c:22` | `static unsigned fat_ld32(const unsigned char *p)` |
-| `fat_match` | function | `fs/fat32.c:305` | `static int fat_match(const unsigned char *de, const char name8[8],                      const cha...` |
-| `fat_mbr_is_fat` | function | `fs/fat32.c:120` | `static int fat_mbr_is_fat(unsigned char t)` |
-| `fat_parse_bpb` | function | `fs/fat32.c:62` | `static int fat_parse_bpb(const fsimg_t *img, fat_geo_t *g)` |
-| `fat_qword` | function | `fs/fat32.c:274` | `static int fat_qword(const char *q, unsigned qlen, char name8[8],                      char ext3[3])` |
-| `fat_resolve` | function | `fs/fat32.c:321` | `static int fat_resolve(const fsimg_t *img, const fat_geo_t *g,                        const char ...` |
-| `fat_seek` | function | `fs/fat32.c:556` | `static int fat_seek(const fat32_handle_t *h, unsigned long pos,                     unsigned *clu...` |
-| `fat_views` | function | `fs/fat32.c:537` | `static void fat_views(const fat32_handle_t *h, fsimg_t *img,                       fat_geo_t *g)` |
-| `fsimg_dev_read` | function | `fs/fsimg.c:72` | `static int fsimg_dev_read(const fsimg_t *img, unsigned long off,                           void *...` |
-| `fsimg_open_dev` | function | `fs/fsimg.c:51` | `int fsimg_open_dev(unsigned long base_lba, unsigned long nsec,                    fsimg_t *img)` |
-| `fsimg_open_file` | function | `fs/fsimg.c:15` | `int fsimg_open_file(const char *resolved, fsimg_t *img)` |
-| `fsimg_read` | function | `fs/fsimg.c:96` | `int fsimg_read(const fsimg_t *img, unsigned long off, void *buf,                unsigned long len)` |
-| `fsimg_split` | function | `fs/fsimg.c:112` | `int fsimg_split(const char *path, char *left, unsigned llen,                 char *right, unsigne...` |
-| `directory` | function | `fs/kfile.c:387` | `* empty directory by a directory (-20/-21 for a kind mismatch, -39 for a  * non-empty directory)....` |
-| `fs_drop` | function | `fs/kfile.c:71` | `static inline void fs_drop(irqflags_t flags)` |
-| `fs_rename_on_minifs` | function | `fs/kfile.c:369` | `static int fs_rename_on_minifs(const char *dst)` |
-| `fs_take` | function | `fs/kfile.c:67` | `static inline void fs_take(irqflags_t *flags)` |
-| `kevent_create` | function | `fs/kfile.c:149` | `KFILE *kevent_create(unsigned long long initval, int semaphore)` |
-| `kevent_read` | function | `fs/kfile.c:164` | `long kevent_read(KFILE *f, unsigned long long *out)` |
-| `kevent_readable` | function | `fs/kfile.c:200` | `int kevent_readable(KFILE *f)` |
-| `kevent_writable` | function | `fs/kfile.c:205` | `int kevent_writable(KFILE *f)` |
-| `kfclose` | function | `fs/kfile.c:440` | `int kfclose(KFILE *f)` |
-| `kfflush` | function | `fs/kfile.c:684` | `int kfflush(KFILE *f)` |
-| `kfgetc` | function | `fs/kfile.c:485` | `int kfgetc(KFILE *f)` |
-| `kfgets` | function | `fs/kfile.c:526` | `char *kfgets(char *buf, int size, KFILE *f)` |
-| `kfile_corrupt` | function | `fs/kfile.c:34` | `static int kfile_corrupt(const KFILE *f)` |
-| `kfile_stderr` | function | `fs/kfile.c:18` | `KFILE *kfile_stderr(void)` |
-| `kfile_stdin` | function | `fs/kfile.c:16` | `KFILE *kfile_stdin(void)` |
-| `kfile_stdout` | function | `fs/kfile.c:17` | `KFILE *kfile_stdout(void)` |
-| `kfopen` | function | `fs/kfile.c:265` | `KFILE *kfopen(const char *path, const char *mode)` |
-| `kfopen_dir` | function | `fs/kfile.c:244` | `KFILE *kfopen_dir(const char *resolved)` |
-| `kfputc` | function | `fs/kfile.c:716` | `int kfputc(int c, KFILE *f)` |
-| `kfputs` | function | `fs/kfile.c:710` | `int kfputs(const char *s, KFILE *f)` |
-| `kfread` | function | `fs/kfile.c:547` | `unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f)` |
-| `kfseek` | function | `fs/kfile.c:659` | `int kfseek(KFILE *f, long offset, int whence)` |
-| `kftell` | function | `fs/kfile.c:680` | `long kftell(KFILE *f)` |
-| `kfungetc` | function | `fs/kfile.c:540` | `int kfungetc(int c, KFILE *f)` |
-| `kfwrite` | function | `fs/kfile.c:593` | `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFILE *f)` |
-| `kpipe_grow` | function | `fs/kfile.c:217` | `static int kpipe_grow(pipe_ring_t *ring)` |
-| `kpipe_is_write_end` | function | `fs/kfile.c:210` | `int kpipe_is_write_end(KFILE *f)` |
-| `kpipe_pair` | function | `fs/kfile.c:79` | `int kpipe_pair(KFILE **rend_out, KFILE **wend_out)` |
-| `kpipe_state` | function | `fs/kfile.c:131` | `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen)` |
-| `krewind` | function | `fs/kfile.c:721` | `void krewind(KFILE *f)` |
-| `recovery` | function | `fs/kfile.c:29` | `* halts the machine with no recovery (the DOOM ABI-drift black screen),  * so every public KFILE ...` |
-| `DE_NAME` | macro | `fs/minifs.c:15` | `#define DE_NAME(de)` |
-| `DE_NAME_W` | macro | `fs/minifs.c:16` | `#define DE_NAME_W(de)` |
-| `MINIFS_INODE_CRC_OFF` | macro | `fs/minifs.c:134` | `#define MINIFS_INODE_CRC_OFF` |
-| `blk_free` | function | `fs/minifs.c:104` | `static void blk_free(unsigned char *b)` |
-| `blk_new` | function | `fs/minifs.c:24` | `static unsigned char *blk_new(void);` |
-| `blocks` | function | `fs/minifs.c:559` | `* blocks (self-protection);` |
-| `bm_clear` | function | `fs/minifs.c:213` | `static void bm_clear(unsigned char *bm, unsigned int bit)` |
-| `bm_set` | function | `fs/minifs.c:209` | `static void bm_set(unsigned char *bm, unsigned int bit)` |
-| `bm_test` | function | `fs/minifs.c:205` | `static int bm_test(unsigned char *bm, unsigned int bit)` |
-| `div_round_up` | function | `fs/minifs.c:87` | `static unsigned int div_round_up(unsigned int n, unsigned int d)` |
-| `first` | function | `fs/minifs.c:560` | `* keep the first (oldest) snapshot. */ void minifs_journal_touch(unsigned int phys)` |
-| `fs_access` | function | `fs/minifs.c:988` | `static int fs_access(const MiniFSInode *in, int want)` |
-| `fs_dir_perm` | function | `fs/minifs.c:994` | `static int fs_dir_perm(int pin, const MiniFSInode *child, int want)` |
-| `fs_gid` | function | `fs/minifs.c:985` | `static uint32_t fs_gid(void)` |
-| `fs_inode_check` | function | `fs/minifs.c:146` | `static int fs_inode_check(const MiniFSInode *in)` |
-| `fs_inode_free_all_blocks` | function | `fs/minifs.c:368` | `static void fs_inode_free_all_blocks(MiniFSInode *inode)` |
-| `fs_inode_set_block` | function | `fs/minifs.c:293` | `static int fs_inode_set_block(MiniFSInode *inode, unsigned int logblk,                           ...` |
-| `fs_namecmp` | function | `fs/minifs.c:687` | `static int fs_namecmp(const char *a, unsigned char alen, const char *b)` |
-| `fs_path_parent` | function | `fs/minifs.c:1005` | `static int fs_path_parent(const char *path, int *pin, char *name)` |
-| `fs_read_inode` | function | `fs/minifs.c:171` | `static int fs_read_inode(unsigned int num, MiniFSInode *out)` |
-| `fs_root` | function | `fs/minifs.c:986` | `static int fs_root(void)` |
-| `fs_uid` | function | `fs/minifs.c:984` | `static uint32_t fs_uid(void)` |
-| `fs_write_inode` | function | `fs/minifs.c:183` | `static int fs_write_inode(unsigned int num, const MiniFSInode *in)` |
-| `fs_write_super` | function | `fs/minifs.c:111` | `static int fs_write_super(void)` |
-| `instead` | function | `fs/minifs.c:131` | `* kernel stored the same crc at offset 76 instead (byte order the old  * write path used), so a r...` |
-| `journal_load_super` | function | `fs/minifs.c:450` | `static void journal_load_super(void)` |
-| `journal_save_entries` | function | `fs/minifs.c:482` | `static void journal_save_entries(void)` |
-| `journal_save_super` | function | `fs/minifs.c:468` | `static void journal_save_super(unsigned int state)` |
-| `minifs_access` | function | `fs/minifs.c:1501` | `int minifs_access(const char *path)` |
-| `minifs_access_ino` | function | `fs/minifs.c:1505` | `int minifs_access_ino(int inode_num, int want)` |
-| `minifs_alloc_block` | function | `fs/minifs.c:219` | `int minifs_alloc_block(void)` |
-| `minifs_alloc_inode` | function | `fs/minifs.c:244` | `int minifs_alloc_inode(void)` |
-| `minifs_chmod` | function | `fs/minifs.c:1531` | `int minifs_chmod(const char *path, unsigned short mode)` |
-| `minifs_chmod_ino` | function | `fs/minifs.c:1511` | `int minifs_chmod_ino(int ino, unsigned short mode)` |
-| `minifs_chown` | function | `fs/minifs.c:1535` | `int minifs_chown(const char *path, unsigned int uid, unsigned int gid)` |
-| `minifs_chown_ino` | function | `fs/minifs.c:1521` | `int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid)` |
-| `minifs_compress` | function | `fs/minifs.c:39` | `unsigned int minifs_compress(const void *src, unsigned int src_len,                              ...` |
-| `minifs_crc16` | function | `fs/minifs.c:61` | `static unsigned short minifs_crc16(const void *data, unsigned int len)` |
-| `minifs_crc32` | function | `fs/minifs.c:73` | `static unsigned int minifs_crc32(const void *data, unsigned int len)` |
-| `minifs_create` | function | `fs/minifs.c:1014` | `int minifs_create(const char *path, unsigned short mode)` |
-| `minifs_decompress` | function | `fs/minifs.c:50` | `unsigned int minifs_decompress(const void *src, unsigned int src_len,                            ...` |
-| `minifs_dir_add_entry` | function | `fs/minifs.c:726` | `int minifs_dir_add_entry(int dir_ino, const char *name, int child_ino,                           ...` |
-| `minifs_dir_is_empty` | function | `fs/minifs.c:1198` | `static int minifs_dir_is_empty(int dir_ino)` |
-| `minifs_dir_lookup` | function | `fs/minifs.c:696` | `int minifs_dir_lookup(int dir_ino, const char *name)` |
-| `minifs_dir_read` | function | `fs/minifs.c:895` | `int minifs_dir_read(int dir_ino, int index, MiniFSDirEntry *out, char *name_out)` |
-| `minifs_dir_remove_entry` | function | `fs/minifs.c:864` | `int minifs_dir_remove_entry(int dir_ino, const char *name)` |
-| `minifs_file_close` | function | `fs/minifs.c:1737` | `int minifs_file_close(MiniFSFile *f)` |
-| `minifs_file_open` | function | `fs/minifs.c:1723` | `MiniFSFile *minifs_file_open(int inode_num, int flags)` |
-| `minifs_free_block` | function | `fs/minifs.c:236` | `void minifs_free_block(unsigned int block)` |
-| `minifs_free_inode` | function | `fs/minifs.c:256` | `void minifs_free_inode(int num)` |
-| `minifs_get_lba_start` | function | `fs/minifs.c:1549` | `unsigned int minifs_get_lba_start(void)` |
-| `minifs_get_total_blocks` | function | `fs/minifs.c:1744` | `unsigned int minifs_get_total_blocks(void)` |
-| `minifs_init` | function | `fs/minifs.c:1541` | `void minifs_init(void)` |
-| `minifs_inode_alloc_block` | function | `fs/minifs.c:347` | `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logblk)` |
-| `minifs_inode_get_block` | function | `fs/minifs.c:264` | `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logblk,                            un...` |
-| `minifs_is_mounted` | function | `fs/minifs.c:1550` | `int minifs_is_mounted(void)` |
-| `minifs_journal_abort` | function | `fs/minifs.c:535` | `void minifs_journal_abort(void)` |
-| `minifs_journal_add_block` | function | `fs/minifs.c:508` | `void minifs_journal_add_block(unsigned int block)` |
-| `minifs_journal_begin` | function | `fs/minifs.c:499` | `void minifs_journal_begin(unsigned int txn_id)` |
-| `minifs_journal_clear` | function | `fs/minifs.c:525` | `void minifs_journal_clear(void)` |
-| `minifs_journal_commit` | function | `fs/minifs.c:515` | `int minifs_journal_commit(unsigned int txn_id)` |
-| `minifs_journal_recover` | function | `fs/minifs.c:601` | `void minifs_journal_recover(void)` |
-| `minifs_journal_touch` | function | `fs/minifs.c:18` | `void minifs_journal_touch(unsigned int phys);` |
-| `minifs_mkdir` | function | `fs/minifs.c:1070` | `int minifs_mkdir(const char *path, unsigned short mode)` |
-| `minifs_mount` | function | `fs/minifs.c:1558` | `int minifs_mount(void)` |
-| `minifs_read` | function | `fs/minifs.c:1322` | `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)` |
-| `minifs_rename` | function | `fs/minifs.c:1225` | `int minifs_rename(const char *oldpath, const char *newpath)` |
-| `minifs_resolve_path` | function | `fs/minifs.c:945` | `int minifs_resolve_path(const char *path)` |
-| `minifs_rmdir` | function | `fs/minifs.c:1277` | `int minifs_rmdir(const char *path)` |
-| `minifs_split_parent` | function | `fs/minifs.c:1169` | `static int minifs_split_parent(const char *path, char *parent_out,                               ...` |
-| `minifs_stat` | function | `fs/minifs.c:1497` | `int minifs_stat(int inode_num, MiniFSInode *out)` |
-| `minifs_sync` | function | `fs/minifs.c:1708` | `int minifs_sync(void)` |
-| `minifs_truncate` | function | `fs/minifs.c:1480` | `int minifs_truncate(int inode_num, unsigned int new_size)` |
-| `minifs_unlink` | function | `fs/minifs.c:1122` | `int minifs_unlink(const char *path)` |
-| `minifs_usage` | function | `fs/minifs.c:1749` | `void minifs_usage(unsigned int *free_b, unsigned int *total_b,                   unsigned int *fr...` |
-| `minifs_write` | function | `fs/minifs.c:1393` | `int minifs_write(int inode_num, const void *buf, unsigned int offset,                  unsigned i...` |
-| `returns` | function | `fs/minifs.c:96` | `* overflowed the slot and smashed returns (measured ring-0 #UD on  * lua->lua->cp). Every scratch...` |
-| `roundup4` | function | `fs/minifs.c:85` | `static unsigned int roundup4(unsigned int v)` |
-| `match` | function | `fs/pcache.c:230` | `* a phys match (owned, ref dropped unless already zero), 0  * otherwise. */ int pcache_put_if(int...` |
-| `pcache_data` | function | `fs/pcache.c:285` | `unsigned char *pcache_data(int slot)` |
-| `pcache_get` | function | `fs/pcache.c:71` | `int pcache_get(int ino, unsigned index, int *is_new)` |
-| `pcache_init` | function | `fs/pcache.c:42` | `void pcache_init(void)` |
-| `pcache_invalidate_ino` | function | `fs/pcache.c:299` | `void pcache_invalidate_ino(int ino)` |
-| `pcache_lookup` | function | `fs/pcache.c:54` | `int pcache_lookup(int ino, unsigned index)` |
-| `pcache_mark_dirty` | function | `fs/pcache.c:291` | `void pcache_mark_dirty(int slot)` |
-| `pcache_owns_phys` | function | `fs/pcache.c:277` | `int pcache_owns_phys(unsigned long phys)` |
-| `pcache_publish` | function | `fs/pcache.c:128` | `int pcache_publish(int ino, unsigned index, const unsigned char *data)` |
-| `pcache_put` | function | `fs/pcache.c:179` | `void pcache_put(int slot)` |
-| `pcache_ref` | function | `fs/pcache.c:192` | `int pcache_ref(int ino, unsigned index)` |
-| `pcache_ref_if` | function | `fs/pcache.c:255` | `int pcache_ref_if(int ino, unsigned index, unsigned long phys)` |
-| `pcache_slot_phys` | function | `fs/pcache.c:222` | `static unsigned long pcache_slot_phys(int slot)` |
-| `pcache_slot_t` | struct | `fs/pcache.c:17` | `` |
-| `pcache_stats` | function | `fs/pcache.c:314` | `void pcache_stats(unsigned long *pages_out, unsigned long *hits_out,         unsigned long *miss_...` |
-| `pcache_unmap` | function | `fs/pcache.c:216` | `void pcache_unmap(int ino, unsigned index)` |
-| `RDSuper` | struct | `fs/ramdisk.c:26` | `` |
-| `RD_DATA_MIN` | macro | `fs/ramdisk.c:18` | `#define RD_DATA_MIN` |
-| `RD_DATA_SPARE` | macro | `fs/ramdisk.c:19` | `#define RD_DATA_SPARE` |
-| `RD_ENTRY_FLG_OFF` | macro | `fs/ramdisk.c:23` | `#define RD_ENTRY_FLG_OFF` |
-| `RD_ENTRY_OFF_OFF` | macro | `fs/ramdisk.c:22` | `#define RD_ENTRY_OFF_OFF` |
-| `RD_ENTRY_RAW_OFF` | macro | `fs/ramdisk.c:20` | `#define RD_ENTRY_RAW_OFF` |
-| `RD_ENTRY_SIZE` | macro | `fs/ramdisk.c:17` | `#define RD_ENTRY_SIZE` |
-| `RD_ENTRY_STO_OFF` | macro | `fs/ramdisk.c:21` | `#define RD_ENTRY_STO_OFF` |
-| `RD_FLAG_DEFLATE` | macro | `fs/ramdisk.c:24` | `#define RD_FLAG_DEFLATE` |
-| `RD_HEADER_SIZE` | macro | `fs/ramdisk.c:16` | `#define RD_HEADER_SIZE` |
-| `RD_MAGIC` | macro | `fs/ramdisk.c:15` | `#define RD_MAGIC` |
-| `ramdisk_count` | function | `fs/ramdisk.c:230` | `int ramdisk_count(void)` |
-| `ramdisk_create` | function | `fs/ramdisk.c:171` | `RDFile *ramdisk_create(const char *name, unsigned size)` |
-| `ramdisk_delete` | function | `fs/ramdisk.c:247` | `int ramdisk_delete(RDFile *f)` |
-| `ramdisk_file_name` | function | `fs/ramdisk.c:242` | `const char *ramdisk_file_name(int idx)` |
-| `ramdisk_init` | function | `fs/ramdisk.c:128` | `void ramdisk_init(void)` |
-| `ramdisk_list` | function | `fs/ramdisk.c:222` | `int ramdisk_list(RDFile **out, int max)` |
-| `ramdisk_open` | function | `fs/ramdisk.c:145` | `RDFile *ramdisk_open(const char *name)` |
-| `ramdisk_read` | function | `fs/ramdisk.c:155` | `int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len)` |
-| `ramdisk_rename` | function | `fs/ramdisk.c:269` | `int ramdisk_rename(const char *oldname, const char *newname)` |
-| `ramdisk_reserve` | function | `fs/ramdisk.c:37` | `static int ramdisk_reserve(unsigned long want)` |
-| `ramdisk_resize` | function | `fs/ramdisk.c:185` | `int ramdisk_resize(RDFile *f, unsigned newsize)` |
-| `ramdisk_setup_from` | function | `fs/ramdisk.c:55` | `void ramdisk_setup_from(void *data, unsigned size)` |
-| `ramdisk_usage` | function | `fs/ramdisk.c:236` | `void ramdisk_usage(unsigned *used, unsigned *cap, unsigned *max)` |
-| `ramdisk_write` | function | `fs/ramdisk.c:163` | `int ramdisk_write(RDFile *f, const void *buf, unsigned offset, unsigned len)` |
-| `MEM_FILES` | macro | `fs/vfs.c:459` | `#define MEM_FILES` |
-| `MEM_FNAME` | macro | `fs/vfs.c:460` | `#define MEM_FNAME` |
-| `MEM_FSIZE` | macro | `fs/vfs.c:461` | `#define MEM_FSIZE` |
-| `fs_dir_exists` | function | `fs/vfs.c:615` | `int fs_dir_exists(const char *dir)` |
-| `fs_is_dir` | function | `fs/vfs.c:640` | `int fs_is_dir(const char *resolved)` |
-| `fs_resolve` | function | `fs/vfs.c:582` | `int fs_resolve(const char *path, char *out, unsigned cap)` |
-| `mem_close` | function | `fs/vfs.c:528` | `static int mem_close(void *handle)` |
-| `mem_file_t` | struct | `fs/vfs.c:463` | `` |
-| `mem_fstat` | function | `fs/vfs.c:532` | `static int mem_fstat(void *handle, unsigned long *size_out)` |
-| `mem_lookup` | function | `fs/vfs.c:472` | `static int mem_lookup(const char *path)` |
-| `mem_open` | function | `fs/vfs.c:480` | `static int mem_open(const char *path, int mode, void **handle)` |
-| `mem_read` | function | `fs/vfs.c:507` | `static int mem_read(void *handle, void *buf, unsigned long pos, unsigned long len)` |
-| `mem_readdir` | function | `fs/vfs.c:550` | `static int mem_readdir(const char *path, vfs_dirent_t *ents, int cap)` |
-| `mem_slot` | function | `fs/vfs.c:500` | `static int mem_slot(void *handle)` |
-| `mem_truncate` | function | `fs/vfs.c:539` | `static int mem_truncate(void *handle, unsigned long size)` |
-| `mem_write` | function | `fs/vfs.c:517` | `static int mem_write(void *handle, const void *buf, unsigned long pos, unsigned long len)` |
-| `minifs_handle_t` | struct | `fs/vfs.c:347` | `` |
-| `minifs_mkdir_p` | function | `fs/vfs.c:653` | `int minifs_mkdir_p(const char *resolved)` |
-| `minifs_vfs_close` | function | `fs/vfs.c:398` | `static int minifs_vfs_close(void *handle)` |
-| `minifs_vfs_fstat` | function | `fs/vfs.c:404` | `static int minifs_vfs_fstat(void *handle, unsigned long *size_out)` |
-| `minifs_vfs_open` | function | `fs/vfs.c:352` | `static int minifs_vfs_open(const char *path, int mode, void **handle)` |
-| `minifs_vfs_read` | function | `fs/vfs.c:381` | `static int minifs_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len)` |
-| `minifs_vfs_truncate` | function | `fs/vfs.c:411` | `static int minifs_vfs_truncate(void *handle, unsigned long size)` |
-| `minifs_vfs_write` | function | `fs/vfs.c:390` | `static int minifs_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len)` |
-| `open` | function | `fs/vfs.c:690` | `* open (loopback image file plus in-image path), so one registration  * serves every image. */ in...` |
-| `ramdisk_handle_t` | struct | `fs/vfs.c:197` | `` |
-| `ramdisk_vfs_close` | function | `fs/vfs.c:256` | `static int ramdisk_vfs_close(void *handle)` |
-| `ramdisk_vfs_fstat` | function | `fs/vfs.c:262` | `static int ramdisk_vfs_fstat(void *handle, unsigned long *size_out)` |
-| `ramdisk_vfs_open` | function | `fs/vfs.c:213` | `static int ramdisk_vfs_open(const char *path, int mode, void **handle)` |
-| `ramdisk_vfs_read` | function | `fs/vfs.c:239` | `static int ramdisk_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len)` |
-| `ramdisk_vfs_readdir` | function | `fs/vfs.c:279` | `static int ramdisk_vfs_readdir(const char *path, vfs_dirent_t *ents,         int cap)` |
-| `ramdisk_vfs_truncate` | function | `fs/vfs.c:269` | `static int ramdisk_vfs_truncate(void *handle, unsigned long size)` |
-| `ramdisk_vfs_write` | function | `fs/vfs.c:248` | `static int ramdisk_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len)` |
-| `taken` | function | `fs/vfs.c:161` | `* refcount is taken (ops tables are static, never freed), so a  * listing can never pin an unmoun...` |
-| `vfs_close` | function | `fs/vfs.c:736` | `int vfs_close(vfs_file_t *f)` |
-| `vfs_fstat` | function | `fs/vfs.c:763` | `int vfs_fstat(vfs_file_t *f, unsigned long *size_out)` |
-| `vfs_init` | function | `fs/vfs.c:23` | `void vfs_init(void)` |
-| `vfs_mount_t` | struct | `fs/vfs.c:11` | `` |
-| `vfs_open` | function | `fs/vfs.c:107` | `int vfs_open(const char *path, int mode, vfs_file_t *f)` |
-| `vfs_owner` | function | `fs/vfs.c:754` | `int vfs_owner(vfs_file_t *f, unsigned *uid, unsigned *gid)` |
-| `vfs_read` | function | `fs/vfs.c:711` | `int vfs_read(vfs_file_t *f, void *buf, unsigned long len)` |
-| `vfs_register` | function | `fs/vfs.c:28` | `int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver)` |
-| `vfs_register_builtins` | function | `fs/vfs.c:676` | `void vfs_register_builtins(void)` |
-| `vfs_unregister` | function | `fs/vfs.c:63` | `int vfs_unregister(const char *prefix)` |
-| `vfs_write` | function | `fs/vfs.c:720` | `int vfs_write(vfs_file_t *f, const void *buf, unsigned long len)` |
-| `marker` | function | `fs/zip.c:50` | `* marker (trailing '/') is preserved by the caller, not here. */ static int zip_sanitize_name(con...` |
-| `mz_zip_writer_mem_ptr` | function | `fs/zip.c:18` | `void *mz_zip_writer_mem_ptr(mz_zip_archive *pZip);` |
-| `mz_zip_writer_mem_size` | function | `fs/zip.c:19` | `size_t mz_zip_writer_mem_size(mz_zip_archive *pZip);` |
-| `root` | function | `fs/zip.c:8` | `* names are hostile data: each is normalized to forward slashes and rejected * when it escapes the extraction root...` |
-| `shell_cmd_unzip` | function | `fs/zip.c:176` | `void shell_cmd_unzip(int argc, char **argv)` |
-| `shell_cmd_zip` | function | `fs/zip.c:254` | `void shell_cmd_zip(int argc, char **argv)` |
-| `zip_build_path` | function | `fs/zip.c:79` | `static int zip_build_path(const char *destdir, const char *name, char *out)` |
-| `zip_do_entry` | function | `fs/zip.c:117` | `static int zip_do_entry(mz_zip_archive *zip, mz_uint idx, const char *destdir)` |
-| `zip_ensure_dir_tree` | function | `fs/zip.c:95` | `static int zip_ensure_dir_tree(const char *dir)` |
-| `zip_read_whole` | function | `fs/zip.c:25` | `static unsigned char *zip_read_whole(const char *path, unsigned long *size)` |
-| `ABI_BAD_FORMAT` | macro | `headers/abi.h:18` | `#define ABI_BAD_FORMAT` |
-| `ABI_CHECKSUM_MISMATCH` | macro | `headers/abi.h:20` | `#define ABI_CHECKSUM_MISMATCH` |
-| `ABI_H` | macro | `headers/abi.h:14` | `#define ABI_H` |
-| `ABI_MANIFEST_MAX` | macro | `headers/abi.h:23` | `#define ABI_MANIFEST_MAX` |
-| `ABI_MANIFEST_NAME` | macro | `headers/abi.h:22` | `#define ABI_MANIFEST_NAME` |
-| `ABI_NO_MANIFEST` | macro | `headers/abi.h:17` | `#define ABI_NO_MANIFEST` |
-| `ABI_OK` | macro | `headers/abi.h:16` | `#define ABI_OK` |
-| `ABI_VERSION_MISMATCH` | macro | `headers/abi.h:19` | `#define ABI_VERSION_MISMATCH` |
-| `abi_check_manifest` | function | `headers/abi.h:28` | `int abi_check_manifest(void);` |
-| `abi_verify` | function | `headers/abi.h:25` | `int abi_verify(const char *text, long version, unsigned long checksum);` |
-| `ACPI_BOOT_ARCH_8042` | macro | `headers/acpi.h:51` | `#define ACPI_BOOT_ARCH_8042` |
-| `ACPI_FADT_HW_REDUCED` | macro | `headers/acpi.h:50` | `#define ACPI_FADT_HW_REDUCED` |
-| `ACPI_FADT_RESET_REG_SUP` | macro | `headers/acpi.h:49` | `#define ACPI_FADT_RESET_REG_SUP` |
-| `ACPI_GAS_SPACE_IO` | macro | `headers/acpi.h:48` | `#define ACPI_GAS_SPACE_IO` |
-| `ACPI_GAS_SPACE_MEMORY` | macro | `headers/acpi.h:47` | `#define ACPI_GAS_SPACE_MEMORY` |
-| `ACPI_H` | macro | `headers/acpi.h:2` | `#define ACPI_H` |
-| `ACPI_HEADER_LEN` | macro | `headers/acpi.h:33` | `#define ACPI_HEADER_LEN` |
-| `ACPI_LAPIC_FLAG_ENABLED` | macro | `headers/acpi.h:44` | `#define ACPI_LAPIC_FLAG_ENABLED` |
-| `ACPI_LAPIC_FLAG_ONLINE_CAP` | macro | `headers/acpi.h:45` | `#define ACPI_LAPIC_FLAG_ONLINE_CAP` |
-| `ACPI_MADT_FLAG_PCAT_COMPAT` | macro | `headers/acpi.h:43` | `#define ACPI_MADT_FLAG_PCAT_COMPAT` |
-| `ACPI_MAX_CPUS` | macro | `headers/acpi.h:39` | `#define ACPI_MAX_CPUS` |
-| `ACPI_MAX_IOAPICS` | macro | `headers/acpi.h:40` | `#define ACPI_MAX_IOAPICS` |
-| `ACPI_MAX_ISOS` | macro | `headers/acpi.h:41` | `#define ACPI_MAX_ISOS` |
-| `ACPI_MAX_TABLES` | macro | `headers/acpi.h:38` | `#define ACPI_MAX_TABLES` |
-| `ACPI_OEM_ID_LEN` | macro | `headers/acpi.h:32` | `#define ACPI_OEM_ID_LEN` |
-| `ACPI_PM1_SCI_EN` | macro | `headers/acpi.h:56` | `#define ACPI_PM1_SCI_EN` |
-| `ACPI_PM1_SLP_EN` | macro | `headers/acpi.h:55` | `#define ACPI_PM1_SLP_EN` |
-| `ACPI_PM1_SLP_TYP_MASK` | macro | `headers/acpi.h:54` | `#define ACPI_PM1_SLP_TYP_MASK` |
-| `ACPI_PM1_SLP_TYP_SHIFT` | macro | `headers/acpi.h:53` | `#define ACPI_PM1_SLP_TYP_SHIFT` |
-| `ACPI_RSDP_ALIGN` | macro | `headers/acpi.h:36` | `#define ACPI_RSDP_ALIGN` |
-| `ACPI_RSDP_V1_LEN` | macro | `headers/acpi.h:34` | `#define ACPI_RSDP_V1_LEN` |
-| `ACPI_RSDP_V2_LEN` | macro | `headers/acpi.h:35` | `#define ACPI_RSDP_V2_LEN` |
-| `ACPI_SIG_LEN` | macro | `headers/acpi.h:31` | `#define ACPI_SIG_LEN` |
-| `ACPI_TABLE_MAX` | macro | `headers/acpi.h:37` | `#define ACPI_TABLE_MAX` |
-| `acpi_checksum` | function | `headers/acpi.h:135` | `uint8_t acpi_checksum(const void *p, uint32_t len);` |
-| `acpi_cpu_t` | struct | `headers/acpi.h:66` | `` |
-| `acpi_info_t` | struct | `headers/acpi.h:90` | `` |
-| `acpi_ioapic_t` | struct | `headers/acpi.h:72` | `` |
-| `acpi_iso_t` | struct | `headers/acpi.h:81` | `` |
-| `acpi_pm1_sleep_value` | function | `headers/acpi.h:156` | `uint16_t acpi_pm1_sleep_value(uint16_t cur, uint8_t typ);` |
-| `acpi_rsdp_scan` | function | `headers/acpi.h:144` | `long acpi_rsdp_scan(const void *buf, uint32_t len);` |
-| `acpi_rsdp_valid` | function | `headers/acpi.h:140` | `int acpi_rsdp_valid(const void *p, uint32_t avail);` |
-| `otherwise` | function | `headers/acpi.h:160` | `* 0 otherwise (out->valid stays 0). Individual bad tables are rejected and * counted without failing the parse. */...` |
-| `stream` | function | `headers/acpi.h:147` | `* byte stream (the DSDT body). Accepts the NameOp form with or without the * root prefix, PkgLength encodings of one...` |
-| `ACPI_HW_H` | macro | `headers/acpi_hw.h:2` | `#define ACPI_HW_H` |
-| `acpi_init` | function | `headers/acpi_hw.h:19` | `int acpi_init(void);` |
-| `acpi_platform` | function | `headers/acpi_hw.h:20` | `const acpi_info_t *acpi_platform(void);` |
-| `acpi_poweroff` | function | `headers/acpi_hw.h:21` | `int acpi_poweroff(void);` |
-| `acpi_report` | function | `headers/acpi_hw.h:23` | `void acpi_report(void);` |
-| `acpi_reset` | function | `headers/acpi_hw.h:22` | `int acpi_reset(void);` |
-| `platform_poweroff` | function | `headers/acpi_hw.h:24` | `void platform_poweroff(void) __attribute__((noreturn));` |
-| `platform_reboot` | function | `headers/acpi_hw.h:25` | `void platform_reboot(void) __attribute__((noreturn));` |
-| `A20_CONTROL_PORT` | macro | `headers/arch/x86/boot/bootdefs.h:177` | `#define A20_CONTROL_PORT` |
-| `A20_ENABLE_BIT` | macro | `headers/arch/x86/boot/bootdefs.h:178` | `#define A20_ENABLE_BIT` |
-| `A20_RESET_CLEAR_MASK` | macro | `headers/arch/x86/boot/bootdefs.h:179` | `#define A20_RESET_CLEAR_MASK` |
-| `AP_STUB_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:219` | `#define AP_STUB_ADDR` |
-| `BIOS_DISK_EXT_ACK_MAGIC` | macro | `headers/arch/x86/boot/bootdefs.h:118` | `#define BIOS_DISK_EXT_ACK_MAGIC` |
-| `BIOS_DISK_EXT_CHECK` | macro | `headers/arch/x86/boot/bootdefs.h:116` | `#define BIOS_DISK_EXT_CHECK` |
-| `BIOS_DISK_EXT_PACKET_BIT` | macro | `headers/arch/x86/boot/bootdefs.h:119` | `#define BIOS_DISK_EXT_PACKET_BIT` |
-| `BIOS_DISK_EXT_REQ_MAGIC` | macro | `headers/arch/x86/boot/bootdefs.h:117` | `#define BIOS_DISK_EXT_REQ_MAGIC` |
-| `BIOS_DISK_INT` | macro | `headers/arch/x86/boot/bootdefs.h:115` | `#define BIOS_DISK_INT` |
-| `BIOS_DISK_READ_EXT` | macro | `headers/arch/x86/boot/bootdefs.h:120` | `#define BIOS_DISK_READ_EXT` |
-| `BIOS_EBDA_MAX` | macro | `headers/arch/x86/boot/bootdefs.h:91` | `#define BIOS_EBDA_MAX` |
-| `BIOS_EBDA_MIN` | macro | `headers/arch/x86/boot/bootdefs.h:90` | `#define BIOS_EBDA_MIN` |
-| `BIOS_EBDA_SCAN_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:89` | `#define BIOS_EBDA_SCAN_BYTES` |
-| `BIOS_EBDA_SEG_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:87` | `#define BIOS_EBDA_SEG_ADDR` |
-| `BIOS_EBDA_SEG_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:88` | `#define BIOS_EBDA_SEG_SHIFT` |
-| `BIOS_ROM_SCAN_END` | macro | `headers/arch/x86/boot/bootdefs.h:93` | `#define BIOS_ROM_SCAN_END` |
-| `BIOS_ROM_SCAN_START` | macro | `headers/arch/x86/boot/bootdefs.h:92` | `#define BIOS_ROM_SCAN_START` |
-| `BIOS_VBE_GET_MODE_INFO` | macro | `headers/arch/x86/boot/bootdefs.h:137` | `#define BIOS_VBE_GET_MODE_INFO` |
-| `BIOS_VBE_SET_MODE` | macro | `headers/arch/x86/boot/bootdefs.h:138` | `#define BIOS_VBE_SET_MODE` |
-| `BIOS_VIDEO_INT` | macro | `headers/arch/x86/boot/bootdefs.h:122` | `#define BIOS_VIDEO_INT` |
-| `BIOS_VIDEO_SET_MODE` | macro | `headers/arch/x86/boot/bootdefs.h:125` | `#define BIOS_VIDEO_SET_MODE` |
-| `BIOS_VIDEO_TTY_ATTR` | macro | `headers/arch/x86/boot/bootdefs.h:124` | `#define BIOS_VIDEO_TTY_ATTR` |
-| `BIOS_VIDEO_TTY_WRITE` | macro | `headers/arch/x86/boot/bootdefs.h:123` | `#define BIOS_VIDEO_TTY_WRITE` |
-| `BOOTDEFS_H` | macro | `headers/arch/x86/boot/bootdefs.h:55` | `#define BOOTDEFS_H` |
-| `BOOT_BIOS_MAX_SECTORS` | macro | `headers/arch/x86/boot/bootdefs.h:106` | `#define BOOT_BIOS_MAX_SECTORS` |
-| `BOOT_CHUNK_SECTORS` | macro | `headers/arch/x86/boot/bootdefs.h:105` | `#define BOOT_CHUNK_SECTORS` |
-| `BOOT_DAP_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:67` | `#define BOOT_DAP_ADDR` |
-| `BOOT_DAP_OFF_COUNT` | macro | `headers/arch/x86/boot/bootdefs.h:69` | `#define BOOT_DAP_OFF_COUNT` |
-| `BOOT_DAP_OFF_LBA_HI` | macro | `headers/arch/x86/boot/bootdefs.h:73` | `#define BOOT_DAP_OFF_LBA_HI` |
-| `BOOT_DAP_OFF_LBA_LO` | macro | `headers/arch/x86/boot/bootdefs.h:72` | `#define BOOT_DAP_OFF_LBA_LO` |
-| `BOOT_DAP_OFF_OFFSET` | macro | `headers/arch/x86/boot/bootdefs.h:70` | `#define BOOT_DAP_OFF_OFFSET` |
-| `BOOT_DAP_OFF_SEGMENT` | macro | `headers/arch/x86/boot/bootdefs.h:71` | `#define BOOT_DAP_OFF_SEGMENT` |
-| `BOOT_DAP_SIZE` | macro | `headers/arch/x86/boot/bootdefs.h:68` | `#define BOOT_DAP_SIZE` |
-| `BOOT_DRIVE_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:74` | `#define BOOT_DRIVE_ADDR` |
-| `BOOT_KASLR_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:75` | `#define BOOT_KASLR_ADDR` |
-| `BOOT_KERNEL_BUF_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:101` | `#define BOOT_KERNEL_BUF_ADDR` |
-| `BOOT_KERNEL_BUF_SEG` | macro | `headers/arch/x86/boot/bootdefs.h:102` | `#define BOOT_KERNEL_BUF_SEG` |
-| `BOOT_KERNEL_LBA` | macro | `headers/arch/x86/boot/bootdefs.h:100` | `#define BOOT_KERNEL_LBA` |
-| `BOOT_KERNEL_PHYS_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:103` | `#define BOOT_KERNEL_PHYS_ADDR` |
-| `BOOT_PCM2_DMA_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:112` | `#define BOOT_PCM2_DMA_ADDR` |
-| `BOOT_PCM2_DMA_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:113` | `#define BOOT_PCM2_DMA_BYTES` |
-| `BOOT_PM_STACK_TOP` | macro | `headers/arch/x86/boot/bootdefs.h:108` | `#define BOOT_PM_STACK_TOP` |
-| `BOOT_RSDP_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:84` | `#define BOOT_RSDP_ADDR` |
-| `BOOT_RSDP_MAGIC` | macro | `headers/arch/x86/boot/bootdefs.h:86` | `#define BOOT_RSDP_MAGIC` |
-| `BOOT_RSDP_MAGIC_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:85` | `#define BOOT_RSDP_MAGIC_ADDR` |
-| `BOOT_SB16_DMA_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:110` | `#define BOOT_SB16_DMA_ADDR` |
-| `BOOT_SB16_DMA_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:111` | `#define BOOT_SB16_DMA_BYTES` |
-| `BOOT_SEG_NULL` | macro | `headers/arch/x86/boot/bootdefs.h:64` | `#define BOOT_SEG_NULL` |
-| `BOOT_SIGNATURE` | macro | `headers/arch/x86/boot/bootdefs.h:61` | `#define BOOT_SIGNATURE` |
-| `BOOT_SIGNATURE_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:62` | `#define BOOT_SIGNATURE_BYTES` |
-| `BOOT_STACK_TOP` | macro | `headers/arch/x86/boot/bootdefs.h:65` | `#define BOOT_STACK_TOP` |
-| `BOOT_STAGE2_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:97` | `#define BOOT_STAGE2_ADDR` |
-| `BOOT_STAGE2_LBA` | macro | `headers/arch/x86/boot/bootdefs.h:95` | `#define BOOT_STAGE2_LBA` |
-| `BOOT_STAGE2_SECTORS` | macro | `headers/arch/x86/boot/bootdefs.h:96` | `#define BOOT_STAGE2_SECTORS` |
-| `BOOT_STAGE2_SEG` | macro | `headers/arch/x86/boot/bootdefs.h:98` | `#define BOOT_STAGE2_SEG` |
-| `CMOS_DATA_PORT` | macro | `headers/arch/x86/boot/bootdefs.h:313` | `#define CMOS_DATA_PORT` |
-| `CMOS_EXTMEM_BASE` | macro | `headers/arch/x86/boot/bootdefs.h:318` | `#define CMOS_EXTMEM_BASE` |
-| `CMOS_EXTMEM_UNIT` | macro | `headers/arch/x86/boot/bootdefs.h:319` | `#define CMOS_EXTMEM_UNIT` |
-| `CMOS_INDEX_PORT` | macro | `headers/arch/x86/boot/bootdefs.h:312` | `#define CMOS_INDEX_PORT` |
-| `CMOS_NMI_DISABLE` | macro | `headers/arch/x86/boot/bootdefs.h:314` | `#define CMOS_NMI_DISABLE` |
-| `CMOS_REG_EXTMEM_HI` | macro | `headers/arch/x86/boot/bootdefs.h:317` | `#define CMOS_REG_EXTMEM_HI` |
-| `CMOS_REG_EXTMEM_LO` | macro | `headers/arch/x86/boot/bootdefs.h:316` | `#define CMOS_REG_EXTMEM_LO` |
-| `CMOS_REG_HOURS` | macro | `headers/arch/x86/boot/bootdefs.h:322` | `#define CMOS_REG_HOURS` |
-| `CMOS_REG_MINUTES` | macro | `headers/arch/x86/boot/bootdefs.h:321` | `#define CMOS_REG_MINUTES` |
-| `CMOS_REG_SECONDS` | macro | `headers/arch/x86/boot/bootdefs.h:320` | `#define CMOS_REG_SECONDS` |
-| `CR0_CD` | macro | `headers/arch/x86/boot/bootdefs.h:189` | `#define CR0_CD` |
-| `CR0_EM` | macro | `headers/arch/x86/boot/bootdefs.h:187` | `#define CR0_EM` |
-| `CR0_MP` | macro | `headers/arch/x86/boot/bootdefs.h:186` | `#define CR0_MP` |
-| `CR0_NW` | macro | `headers/arch/x86/boot/bootdefs.h:188` | `#define CR0_NW` |
-| `CR0_PE` | macro | `headers/arch/x86/boot/bootdefs.h:181` | `#define CR0_PE` |
-| `CR0_PE_CLEAR_MASK` | macro | `headers/arch/x86/boot/bootdefs.h:182` | `#define CR0_PE_CLEAR_MASK` |
-| `CR0_PG` | macro | `headers/arch/x86/boot/bootdefs.h:183` | `#define CR0_PG` |
-| `CR0_WP` | macro | `headers/arch/x86/boot/bootdefs.h:184` | `#define CR0_WP` |
-| `CR4_OSFXSR` | macro | `headers/arch/x86/boot/bootdefs.h:190` | `#define CR4_OSFXSR` |
-| `CR4_OSXMMEXCPT` | macro | `headers/arch/x86/boot/bootdefs.h:191` | `#define CR4_OSXMMEXCPT` |
-| `CR4_PAE` | macro | `headers/arch/x86/boot/bootdefs.h:185` | `#define CR4_PAE` |
-| `EFER_LME` | macro | `headers/arch/x86/boot/bootdefs.h:194` | `#define EFER_LME` |
-| `EFER_NXE` | macro | `headers/arch/x86/boot/bootdefs.h:195` | `#define EFER_NXE` |
-| `GDT32_CODE16_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:199` | `#define GDT32_CODE16_SEL` |
-| `GDT32_CODE32_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:197` | `#define GDT32_CODE32_SEL` |
-| `GDT32_DATA16_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:200` | `#define GDT32_DATA16_SEL` |
-| `GDT32_DATA32_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:198` | `#define GDT32_DATA32_SEL` |
-| `GDT32_DESC_CODE16` | macro | `headers/arch/x86/boot/bootdefs.h:205` | `#define GDT32_DESC_CODE16` |
-| `GDT32_DESC_CODE32` | macro | `headers/arch/x86/boot/bootdefs.h:203` | `#define GDT32_DESC_CODE32` |
-| `GDT32_DESC_DATA16` | macro | `headers/arch/x86/boot/bootdefs.h:206` | `#define GDT32_DESC_DATA16` |
-| `GDT32_DESC_DATA32` | macro | `headers/arch/x86/boot/bootdefs.h:204` | `#define GDT32_DESC_DATA32` |
-| `GDT32_DESC_NULL` | macro | `headers/arch/x86/boot/bootdefs.h:202` | `#define GDT32_DESC_NULL` |
-| `GDT64_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:208` | `#define GDT64_ADDR` |
-| `GDT64_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:209` | `#define GDT64_BYTES` |
-| `GDT64_CODE_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:220` | `#define GDT64_CODE_SEL` |
-| `GDT64_DATA_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:221` | `#define GDT64_DATA_SEL` |
-| `GDT64_DESC_CODE` | macro | `headers/arch/x86/boot/bootdefs.h:225` | `#define GDT64_DESC_CODE` |
-| `GDT64_DESC_DATA` | macro | `headers/arch/x86/boot/bootdefs.h:226` | `#define GDT64_DESC_DATA` |
-| `GDT64_DESC_NULL` | macro | `headers/arch/x86/boot/bootdefs.h:224` | `#define GDT64_DESC_NULL` |
-| `GDT64_DESC_UCODE` | macro | `headers/arch/x86/boot/bootdefs.h:228` | `#define GDT64_DESC_UCODE` |
-| `GDT64_DESC_UDATA` | macro | `headers/arch/x86/boot/bootdefs.h:227` | `#define GDT64_DESC_UDATA` |
-| `GDT64_SMP_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:214` | `#define GDT64_SMP_BYTES` |
-| `GDT64_USER_CODE_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:223` | `#define GDT64_USER_CODE_SEL` |
-| `GDT64_USER_DATA_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:222` | `#define GDT64_USER_DATA_SEL` |
-| `KASLR_ALIGN_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:306` | `#define KASLR_ALIGN_SHIFT` |
-| `KASLR_IMAGE_SPAN` | macro | `headers/arch/x86/boot/bootdefs.h:310` | `#define KASLR_IMAGE_SPAN` |
-| `KASLR_IMG_OFF_1MB` | macro | `headers/arch/x86/boot/bootdefs.h:308` | `#define KASLR_IMG_OFF_1MB` |
-| `KASLR_IMG_OFF_2MB` | macro | `headers/arch/x86/boot/bootdefs.h:309` | `#define KASLR_IMG_OFF_2MB` |
-| `KASLR_MAX_UNITS` | macro | `headers/arch/x86/boot/bootdefs.h:307` | `#define KASLR_MAX_UNITS` |
-| `KASLR_MIN_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:305` | `#define KASLR_MIN_ADDR` |
-| `KMM_DEVICE_PDPT_SLOT` | macro | `headers/arch/x86/boot/bootdefs.h:265` | `#define KMM_DEVICE_PDPT_SLOT` |
-| `MSR_EFER` | macro | `headers/arch/x86/boot/bootdefs.h:193` | `#define MSR_EFER` |
-| `PT_ADDR_MASK` | macro | `headers/arch/x86/boot/bootdefs.h:243` | `#define PT_ADDR_MASK` |
-| `PT_ENTRY_PRESENT` | macro | `headers/arch/x86/boot/bootdefs.h:246` | `#define PT_ENTRY_PRESENT` |
-| `PT_ENTRY_USER` | macro | `headers/arch/x86/boot/bootdefs.h:247` | `#define PT_ENTRY_USER` |
-| `PT_FILL_ENTRIES` | macro | `headers/arch/x86/boot/bootdefs.h:272` | `#define PT_FILL_ENTRIES` |
-| `PT_FILL_START_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:271` | `#define PT_FILL_START_ADDR` |
-| `PT_FILL_START_INDEX` | macro | `headers/arch/x86/boot/bootdefs.h:270` | `#define PT_FILL_START_INDEX` |
-| `PT_FLAGS_NX` | macro | `headers/arch/x86/boot/bootdefs.h:242` | `#define PT_FLAGS_NX` |
-| `PT_FLAGS_PCD` | macro | `headers/arch/x86/boot/bootdefs.h:240` | `#define PT_FLAGS_PCD` |
-| `PT_FLAGS_PRESENT_RW` | macro | `headers/arch/x86/boot/bootdefs.h:236` | `#define PT_FLAGS_PRESENT_RW` |
-| `PT_FLAGS_PRESENT_RW_PS` | macro | `headers/arch/x86/boot/bootdefs.h:237` | `#define PT_FLAGS_PRESENT_RW_PS` |
-| `PT_FLAGS_PS` | macro | `headers/arch/x86/boot/bootdefs.h:238` | `#define PT_FLAGS_PS` |
-| `PT_FLAGS_PWT` | macro | `headers/arch/x86/boot/bootdefs.h:241` | `#define PT_FLAGS_PWT` |
-| `PT_FLAGS_UNCACHED` | macro | `headers/arch/x86/boot/bootdefs.h:259` | `#define PT_FLAGS_UNCACHED` |
-| `PT_FLAGS_USER` | macro | `headers/arch/x86/boot/bootdefs.h:239` | `#define PT_FLAGS_USER` |
-| `PT_PDPT_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:231` | `#define PT_PDPT_ADDR` |
-| `PT_PD_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:232` | `#define PT_PD_ADDR` |
-| `PT_PD_ENTRIES` | macro | `headers/arch/x86/boot/bootdefs.h:266` | `#define PT_PD_ENTRIES` |
-| `PT_PD_ENTRY_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:267` | `#define PT_PD_ENTRY_BYTES` |
-| `PT_PD_INDEX_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:269` | `#define PT_PD_INDEX_SHIFT` |
-| `PT_PD_PAGE_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:268` | `#define PT_PD_PAGE_BYTES` |
-| `PT_PML4_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:230` | `#define PT_PML4_ADDR` |
-| `PT_USER0_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:233` | `#define PT_USER0_ADDR` |
-| `PT_USER1_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:234` | `#define PT_USER1_ADDR` |
-| `PT_USER_ENTRY` | macro | `headers/arch/x86/boot/bootdefs.h:244` | `#define PT_USER_ENTRY` |
-| `PT_USER_NX_ENTRY` | macro | `headers/arch/x86/boot/bootdefs.h:245` | `#define PT_USER_NX_ENTRY` |
-| `PT_USER_TABLES_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:292` | `#define PT_USER_TABLES_ADDR` |
-| `PT_USER_TABLES_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:293` | `#define PT_USER_TABLES_BYTES` |
-| `PT_ZERO_DWORDS` | macro | `headers/arch/x86/boot/bootdefs.h:235` | `#define PT_ZERO_DWORDS` |
-| `SB16_DMA_PT_ENTRY` | macro | `headers/arch/x86/boot/bootdefs.h:253` | `#define SB16_DMA_PT_ENTRY` |
-| `SB16_DMA_PT_PAGES` | macro | `headers/arch/x86/boot/bootdefs.h:254` | `#define SB16_DMA_PT_PAGES` |
-| `SECTOR_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:57` | `#define SECTOR_BYTES` |
-| `SECTOR_DWORD_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:59` | `#define SECTOR_DWORD_SHIFT` |
-| `SECTOR_PARAGRAPH_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:58` | `#define SECTOR_PARAGRAPH_SHIFT` |
-| `VBE_ATTR_LFB` | macro | `headers/arch/x86/boot/bootdefs.h:149` | `#define VBE_ATTR_LFB` |
-| `VBE_ATTR_SUPPORTED` | macro | `headers/arch/x86/boot/bootdefs.h:148` | `#define VBE_ATTR_SUPPORTED` |
-| `VBE_BPP_24` | macro | `headers/arch/x86/boot/bootdefs.h:156` | `#define VBE_BPP_24` |
-| `VBE_BPP_32` | macro | `headers/arch/x86/boot/bootdefs.h:157` | `#define VBE_BPP_32` |
-| `VBE_BPP_8` | macro | `headers/arch/x86/boot/bootdefs.h:155` | `#define VBE_BPP_8` |
-| `VBE_INFO_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:169` | `#define VBE_INFO_ADDR` |
-| `VBE_INFO_BPP_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:175` | `#define VBE_INFO_BPP_OFF` |
-| `VBE_INFO_BPP_SRC_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:154` | `#define VBE_INFO_BPP_SRC_OFF` |
-| `VBE_INFO_BYTES_SCAN_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:152` | `#define VBE_INFO_BYTES_SCAN_OFF` |
-| `VBE_INFO_FBBASE_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:170` | `#define VBE_INFO_FBBASE_OFF` |
-| `VBE_INFO_HEIGHT_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:173` | `#define VBE_INFO_HEIGHT_OFF` |
-| `VBE_INFO_PHYSBASE_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:153` | `#define VBE_INFO_PHYSBASE_OFF` |
-| `VBE_INFO_PITCH_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:171` | `#define VBE_INFO_PITCH_OFF` |
-| `VBE_INFO_VALID_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:174` | `#define VBE_INFO_VALID_OFF` |
-| `VBE_INFO_WIDTH_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:172` | `#define VBE_INFO_WIDTH_OFF` |
-| `VBE_INFO_XRES_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:150` | `#define VBE_INFO_XRES_OFF` |
-| `VBE_INFO_YRES_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:151` | `#define VBE_INFO_YRES_OFF` |
-| `VBE_MODE_1024x768x32` | macro | `headers/arch/x86/boot/bootdefs.h:139` | `#define VBE_MODE_1024x768x32` |
-| `VBE_MODE_1024x768x8` | macro | `headers/arch/x86/boot/bootdefs.h:142` | `#define VBE_MODE_1024x768x8` |
-| `VBE_MODE_640x480x32` | macro | `headers/arch/x86/boot/bootdefs.h:141` | `#define VBE_MODE_640x480x32` |
-| `VBE_MODE_640x480x8` | macro | `headers/arch/x86/boot/bootdefs.h:144` | `#define VBE_MODE_640x480x8` |
-| `VBE_MODE_800x600x32` | macro | `headers/arch/x86/boot/bootdefs.h:140` | `#define VBE_MODE_800x600x32` |
-| `VBE_MODE_800x600x8` | macro | `headers/arch/x86/boot/bootdefs.h:143` | `#define VBE_MODE_800x600x8` |
-| `VBE_MODE_ATTR_OFF` | macro | `headers/arch/x86/boot/bootdefs.h:147` | `#define VBE_MODE_ATTR_OFF` |
-| `VBE_MODE_INFO_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:146` | `#define VBE_MODE_INFO_ADDR` |
-| `VBE_MODE_LFB` | macro | `headers/arch/x86/boot/bootdefs.h:145` | `#define VBE_MODE_LFB` |
-| `address` | function | `headers/arch/x86/boot/bootdefs.h:217` | `* address (below 1 MB so a real-mode SIPI can reach it) and executed by every * AP. It reuses the page tables and...` |
-| `ARCH_X86_CPU_SETUP_H` | macro | `headers/arch/x86/cpu_setup.h:10` | `#define ARCH_X86_CPU_SETUP_H` |
-| `cpu_enable_caches` | function | `headers/arch/x86/cpu_setup.h:30` | `static inline void cpu_enable_caches(void)` |
-| `HAL_IO_H` | macro | `headers/arch/x86/hal_io.h:13` | `#define HAL_IO_H` |
-| `HAL_LAPIC_EOI_ADDR` | macro | `headers/arch/x86/hal_io.h:100` | `#define HAL_LAPIC_EOI_ADDR` |
-| `HAL_MOUSE_BUTTON_MASK` | macro | `headers/arch/x86/hal_io.h:93` | `#define HAL_MOUSE_BUTTON_MASK` |
-| `HAL_MOUSE_CMD_DEFAULTS` | macro | `headers/arch/x86/hal_io.h:72` | `#define HAL_MOUSE_CMD_DEFAULTS` |
-| `HAL_MOUSE_CMD_DISABLE` | macro | `headers/arch/x86/hal_io.h:76` | `#define HAL_MOUSE_CMD_DISABLE` |
-| `HAL_MOUSE_CMD_ENABLE` | macro | `headers/arch/x86/hal_io.h:74` | `#define HAL_MOUSE_CMD_ENABLE` |
-| `HAL_MOUSE_CMD_GET_ID` | macro | `headers/arch/x86/hal_io.h:70` | `#define HAL_MOUSE_CMD_GET_ID` |
-| `HAL_MOUSE_CMD_RESET` | macro | `headers/arch/x86/hal_io.h:66` | `#define HAL_MOUSE_CMD_RESET` |
-| `HAL_MOUSE_CMD_SET_RATE` | macro | `headers/arch/x86/hal_io.h:68` | `#define HAL_MOUSE_CMD_SET_RATE` |
-| `HAL_MOUSE_HW_TIMEOUT` | macro | `headers/arch/x86/hal_io.h:86` | `#define HAL_MOUSE_HW_TIMEOUT` |
-| `HAL_MOUSE_ID_INTELLI` | macro | `headers/arch/x86/hal_io.h:84` | `#define HAL_MOUSE_ID_INTELLI` |
-| `HAL_MOUSE_OVF_BITS` | macro | `headers/arch/x86/hal_io.h:91` | `#define HAL_MOUSE_OVF_BITS` |
-| `HAL_MOUSE_PACKET_LEN` | macro | `headers/arch/x86/hal_io.h:95` | `#define HAL_MOUSE_PACKET_LEN` |
-| `HAL_MOUSE_RATE_KNOCK_100` | macro | `headers/arch/x86/hal_io.h:80` | `#define HAL_MOUSE_RATE_KNOCK_100` |
-| `HAL_MOUSE_RATE_KNOCK_200` | macro | `headers/arch/x86/hal_io.h:78` | `#define HAL_MOUSE_RATE_KNOCK_200` |
-| `HAL_MOUSE_RATE_KNOCK_80` | macro | `headers/arch/x86/hal_io.h:82` | `#define HAL_MOUSE_RATE_KNOCK_80` |
-| `HAL_MOUSE_SCALE` | macro | `headers/arch/x86/hal_io.h:97` | `#define HAL_MOUSE_SCALE` |
-| `HAL_MOUSE_SYNC_BIT` | macro | `headers/arch/x86/hal_io.h:89` | `#define HAL_MOUSE_SYNC_BIT` |
-| `HAL_PIC1_CMD` | macro | `headers/arch/x86/hal_io.h:16` | `#define HAL_PIC1_CMD` |
-| `HAL_PIC1_DATA` | macro | `headers/arch/x86/hal_io.h:18` | `#define HAL_PIC1_DATA` |
-| `HAL_PIC2_CMD` | macro | `headers/arch/x86/hal_io.h:20` | `#define HAL_PIC2_CMD` |
-| `HAL_PIC2_DATA` | macro | `headers/arch/x86/hal_io.h:22` | `#define HAL_PIC2_DATA` |
-| `HAL_PIC_EOI` | macro | `headers/arch/x86/hal_io.h:24` | `#define HAL_PIC_EOI` |
-| `HAL_PIT_CH0` | macro | `headers/arch/x86/hal_io.h:29` | `#define HAL_PIT_CH0` |
-| `HAL_PIT_CMD` | macro | `headers/arch/x86/hal_io.h:27` | `#define HAL_PIT_CMD` |
-| `HAL_PS2_CMD_DISABLE_AUX` | macro | `headers/arch/x86/hal_io.h:46` | `#define HAL_PS2_CMD_DISABLE_AUX` |
-| `HAL_PS2_CMD_DISABLE_KBD` | macro | `headers/arch/x86/hal_io.h:50` | `#define HAL_PS2_CMD_DISABLE_KBD` |
-| `HAL_PS2_CMD_ENABLE_AUX` | macro | `headers/arch/x86/hal_io.h:44` | `#define HAL_PS2_CMD_ENABLE_AUX` |
-| `HAL_PS2_CMD_ENABLE_KBD` | macro | `headers/arch/x86/hal_io.h:48` | `#define HAL_PS2_CMD_ENABLE_KBD` |
-| `HAL_PS2_CMD_READ_CONFIG` | macro | `headers/arch/x86/hal_io.h:52` | `#define HAL_PS2_CMD_READ_CONFIG` |
-| `HAL_PS2_CMD_WRITE_CONFIG` | macro | `headers/arch/x86/hal_io.h:54` | `#define HAL_PS2_CMD_WRITE_CONFIG` |
-| `HAL_PS2_CMD_WRITE_MOUSE` | macro | `headers/arch/x86/hal_io.h:42` | `#define HAL_PS2_CMD_WRITE_MOUSE` |
-| `HAL_PS2_CONFIG_DISABLE_AUX` | macro | `headers/arch/x86/hal_io.h:62` | `#define HAL_PS2_CONFIG_DISABLE_AUX` |
-| `HAL_PS2_CONFIG_DISABLE_KBD` | macro | `headers/arch/x86/hal_io.h:60` | `#define HAL_PS2_CONFIG_DISABLE_KBD` |
-| `HAL_PS2_CONFIG_IRQ1` | macro | `headers/arch/x86/hal_io.h:56` | `#define HAL_PS2_CONFIG_IRQ1` |
-| `HAL_PS2_CONFIG_IRQ12` | macro | `headers/arch/x86/hal_io.h:58` | `#define HAL_PS2_CONFIG_IRQ12` |
-| `HAL_PS2_CONFIG_TRANSLATE` | macro | `headers/arch/x86/hal_io.h:64` | `#define HAL_PS2_CONFIG_TRANSLATE` |
-| `HAL_PS2_DATA` | macro | `headers/arch/x86/hal_io.h:34` | `#define HAL_PS2_DATA` |
-| `HAL_PS2_IBF_EMPTY` | macro | `headers/arch/x86/hal_io.h:38` | `#define HAL_PS2_IBF_EMPTY` |
-| `HAL_PS2_MOUSE_OBF` | macro | `headers/arch/x86/hal_io.h:36` | `#define HAL_PS2_MOUSE_OBF` |
-| `HAL_PS2_OBF_FULL` | macro | `headers/arch/x86/hal_io.h:40` | `#define HAL_PS2_OBF_FULL` |
-| `HAL_PS2_STATUS` | macro | `headers/arch/x86/hal_io.h:32` | `#define HAL_PS2_STATUS` |
-| `hal_inb` | function | `headers/arch/x86/hal_io.h:196` | `static inline unsigned char hal_inb(unsigned short port)` |
-| `hal_inb` | function | `headers/arch/x86/hal_io.h:235` | `static inline unsigned char hal_inb(unsigned short port)` |
-| `hal_inw` | function | `headers/arch/x86/hal_io.h:209` | `static inline unsigned short hal_inw(unsigned short port)` |
-| `hal_inw` | function | `headers/arch/x86/hal_io.h:247` | `static inline unsigned short hal_inw(unsigned short port)` |
+| `AHCI_PX_IE` | macro | `drivers/ahci.c:68` | `#define AHCI_PX_IE` |
+| `AHCI_PX_IS` | macro | `drivers/ahci.c:67` | `#define AHCI_PX_IS` |
+| `AHCI_PX_SCTL` | macro | `drivers/ahci.c:73` | `#define AHCI_PX_SCTL` |
+| `AHCI_PX_SERR` | macro | `drivers/ahci.c:74` | `#define AHCI_PX_SERR` |
+| `AHCI_PX_SIG` | macro | `drivers/ahci.c:71` | `#define AHCI_PX_SIG` |
+| `AHCI_PX_SSTS` | macro | `drivers/ahci.c:72` | `#define AHCI_PX_SSTS` |
+| `AHCI_PX_TFD` | macro | `drivers/ahci.c:70` | `#define AHCI_PX_TFD` |
+| `AHCI_REG_BOHC` | macro | `drivers/ahci.c:49` | `#define AHCI_REG_BOHC` |
+| `AHCI_REG_CAP` | macro | `drivers/ahci.c:43` | `#define AHCI_REG_CAP` |
+| `AHCI_REG_CAP2` | macro | `drivers/ahci.c:48` | `#define AHCI_REG_CAP2` |
+| `AHCI_REG_GHC` | macro | `drivers/ahci.c:44` | `#define AHCI_REG_GHC` |
+| `AHCI_REG_IS` | macro | `drivers/ahci.c:45` | `#define AHCI_REG_IS` |
+| `AHCI_REG_PI` | macro | `drivers/ahci.c:46` | `#define AHCI_REG_PI` |
+| `AHCI_REG_VS` | macro | `drivers/ahci.c:47` | `#define AHCI_REG_VS` |
+| `AHCI_SCTL_DET_COMRESET` | macro | `drivers/ahci.c:99` | `#define AHCI_SCTL_DET_COMRESET` |
+| `AHCI_SCTL_DET_MASK` | macro | `drivers/ahci.c:98` | `#define AHCI_SCTL_DET_MASK` |
+| `AHCI_SECTOR` | macro | `drivers/ahci.c:137` | `#define AHCI_SECTOR` |
+| `AHCI_SIG_ATA` | macro | `drivers/ahci.c:101` | `#define AHCI_SIG_ATA` |
+| `AHCI_SSTS_DET_MASK` | macro | `drivers/ahci.c:92` | `#define AHCI_SSTS_DET_MASK` |
+| `AHCI_SSTS_DET_ONLINE` | macro | `drivers/ahci.c:94` | `#define AHCI_SSTS_DET_ONLINE` |
+| `AHCI_SSTS_DET_PRESENT` | macro | `drivers/ahci.c:93` | `#define AHCI_SSTS_DET_PRESENT` |
+| `AHCI_SSTS_IPM_ACTIVE` | macro | `drivers/ahci.c:97` | `#define AHCI_SSTS_IPM_ACTIVE` |
+| `AHCI_SSTS_IPM_MASK` | macro | `drivers/ahci.c:96` | `#define AHCI_SSTS_IPM_MASK` |
+| `AHCI_SSTS_IPM_SHIFT` | macro | `drivers/ahci.c:95` | `#define AHCI_SSTS_IPM_SHIFT` |
+| `AHCI_STAGE_ALIGN` | macro | `drivers/ahci.c:140` | `#define AHCI_STAGE_ALIGN` |
+| `AHCI_STAGE_BYTES` | macro | `drivers/ahci.c:139` | `#define AHCI_STAGE_BYTES` |
+| `AHCI_TFD_BSY` | macro | `drivers/ahci.c:88` | `#define AHCI_TFD_BSY` |
+| `AHCI_TFD_DRQ` | macro | `drivers/ahci.c:87` | `#define AHCI_TFD_DRQ` |
+| `AHCI_TFD_ERR` | macro | `drivers/ahci.c:86` | `#define AHCI_TFD_ERR` |
+| `AHCI_TMO_CMD_MS` | macro | `drivers/ahci.c:148` | `#define AHCI_TMO_CMD_MS` |
+| `AHCI_TMO_COMRESET_HOLD_MS` | macro | `drivers/ahci.c:147` | `#define AHCI_TMO_COMRESET_HOLD_MS` |
+| `AHCI_TMO_ENGINE_MS` | macro | `drivers/ahci.c:145` | `#define AHCI_TMO_ENGINE_MS` |
+| `AHCI_TMO_HANDOFF_MS` | macro | `drivers/ahci.c:144` | `#define AHCI_TMO_HANDOFF_MS` |
+| `AHCI_TMO_LINK_MS` | macro | `drivers/ahci.c:146` | `#define AHCI_TMO_LINK_MS` |
+| `ATA_CMD_FLUSH_EXT` | macro | `drivers/ahci.c:126` | `#define ATA_CMD_FLUSH_EXT` |
+| `ATA_CMD_IDENTIFY` | macro | `drivers/ahci.c:123` | `#define ATA_CMD_IDENTIFY` |
+| `ATA_CMD_READ_DMA_EXT` | macro | `drivers/ahci.c:124` | `#define ATA_CMD_READ_DMA_EXT` |
+| `ATA_CMD_WRITE_DMA_EXT` | macro | `drivers/ahci.c:125` | `#define ATA_CMD_WRITE_DMA_EXT` |
+| `ATA_ID_CMDSET2` | macro | `drivers/ahci.c:129` | `#define ATA_ID_CMDSET2` |
+| `ATA_ID_LBA48_BIT` | macro | `drivers/ahci.c:130` | `#define ATA_ID_LBA48_BIT` |
+| `ATA_ID_LBA48_SECTORS` | macro | `drivers/ahci.c:131` | `#define ATA_ID_LBA48_SECTORS` |
+| `ATA_ID_SECTOR_SIZE` | macro | `drivers/ahci.c:132` | `#define ATA_ID_SECTOR_SIZE` |
+| `ATA_ID_SS_LONG` | macro | `drivers/ahci.c:135` | `#define ATA_ID_SS_LONG` |
+| `ATA_ID_SS_VALID` | macro | `drivers/ahci.c:134` | `#define ATA_ID_SS_VALID` |
+| `ATA_ID_SS_VALID_MASK` | macro | `drivers/ahci.c:133` | `#define ATA_ID_SS_VALID_MASK` |
+| `ATA_ID_WORDS` | macro | `drivers/ahci.c:128` | `#define ATA_ID_WORDS` |
+| `ahc_alloc` | function | `drivers/ahci.c:452` | `static int ahc_alloc(void)` |
+| `ahc_claim_port` | function | `drivers/ahci.c:480` | `static int ahc_claim_port(void)` |
+| `ahc_dma_ok` | function | `drivers/ahci.c:321` | `static int ahc_dma_ok(const void *p, unsigned long len)` |
+| `ahc_handoff` | function | `drivers/ahci.c:255` | `static int ahc_handoff(void)` |
+| `ahc_id_word` | function | `drivers/ahci.c:211` | `static unsigned ahc_id_word(const unsigned char *id, unsigned idx)` |
+| `ahc_identify` | function | `drivers/ahci.c:417` | `static int ahc_identify(void)` |
+| `ahc_inl` | function | `drivers/ahci.c:176` | `static unsigned ahc_inl(unsigned short port)` |
+| `ahc_link_up` | function | `drivers/ahci.c:285` | `static int ahc_link_up(volatile unsigned char *px)` |
+| `ahc_ops_present` | function | `drivers/ahci.c:651` | `static int ahc_ops_present(device_t *dev)` |
+| `ahc_ops_read` | function | `drivers/ahci.c:631` | `static int ahc_ops_read(device_t *dev, unsigned lba, unsigned count,                         void...` |
+| `ahc_ops_total` | function | `drivers/ahci.c:645` | `static unsigned ahc_ops_total(device_t *dev)` |
+| `ahc_ops_write` | function | `drivers/ahci.c:638` | `static int ahc_ops_write(device_t *dev, unsigned lba, unsigned count,                          co...` |
+| `ahc_outl` | function | `drivers/ahci.c:171` | `static void ahc_outl(unsigned short port, unsigned val)` |
+| `ahc_port_link` | function | `drivers/ahci.c:296` | `static int ahc_port_link(volatile unsigned char *px)` |
+| `ahc_port_start` | function | `drivers/ahci.c:330` | `static int ahc_port_start(volatile unsigned char *px)` |
+| `ahc_port_stop` | function | `drivers/ahci.c:270` | `static int ahc_port_stop(volatile unsigned char *px)` |
+| `ahc_pr32` | function | `drivers/ahci.c:193` | `static unsigned ahc_pr32(volatile unsigned char *px, unsigned off)` |
+| `ahc_put32` | function | `drivers/ahci.c:203` | `static void ahc_put32(unsigned char *p, unsigned v)` |
+| `ahc_pw32` | function | `drivers/ahci.c:198` | `static void ahc_pw32(volatile unsigned char *px, unsigned off, unsigned val)` |
+| `ahc_r32` | function | `drivers/ahci.c:183` | `static unsigned ahc_r32(unsigned off)` |
+| `ahc_range_ok` | function | `drivers/ahci.c:580` | `static int ahc_range_ok(unsigned lba, unsigned count, const void *buf)` |
+| `ahc_w32` | function | `drivers/ahci.c:188` | `static void ahc_w32(unsigned off, unsigned val)` |
+| `ahc_wait_port` | function | `drivers/ahci.c:241` | `static int ahc_wait_port(volatile unsigned char *px, unsigned off,                          unsig...` |
+| `ahci_init` | function | `drivers/ahci.c:507` | `int ahci_init(void)` |
+| `ahci_note` | function | `drivers/ahci.c:231` | `const char *ahci_note(void)` |
+| `ahci_port` | function | `drivers/ahci.c:223` | `int ahci_port(void)` |
+| `ahci_ports_implemented` | function | `drivers/ahci.c:227` | `unsigned ahci_ports_implemented(void)` |
+| `ahci_present` | function | `drivers/ahci.c:215` | `int ahci_present(void)` |
+| `ahci_read_sectors` | function | `drivers/ahci.c:587` | `int ahci_read_sectors(unsigned lba, unsigned count, void *buf)` |
+| `ahci_register_device` | function | `drivers/ahci.c:673` | `void ahci_register_device(void)` |
+| `ahci_sectors` | function | `drivers/ahci.c:235` | `unsigned long ahci_sectors(void)` |
+| `ahci_version` | function | `drivers/ahci.c:219` | `unsigned ahci_version(void)` |
+| `ahci_write_sectors` | function | `drivers/ahci.c:607` | `int ahci_write_sectors(unsigned lba, unsigned count, const void *buf)` |
+| `BC_LINE` | macro | `drivers/block.c:75` | `#define BC_LINE(idx)` |
+| `BC_MASK` | macro | `drivers/block.c:67` | `#define BC_MASK` |
+| `BC_WAYS` | macro | `drivers/block.c:66` | `#define BC_WAYS` |
+| `BLOCK_CMD_SECTORS` | macro | `drivers/block.c:236` | `#define BLOCK_CMD_SECTORS` |
+| `BLOCK_FS_LBA` | macro | `drivers/block.c:29` | `#define BLOCK_FS_LBA` |
+| `bc_index` | function | `drivers/block.c:77` | `static unsigned int bc_index(unsigned int block_num)` |
+| `bc_invalidate` | function | `drivers/block.c:86` | `static void bc_invalidate(unsigned int block_num)` |
+| `bc_invalidate_locked` | function | `drivers/block.c:81` | `static void bc_invalidate_locked(unsigned int block_num)` |
+| `block_backend_read` | function | `drivers/block.c:177` | `static int block_backend_read(unsigned lba, unsigned count, void *buf)` |
+| `block_backend_write` | function | `drivers/block.c:201` | `static int block_backend_write(unsigned lba, unsigned count, const void *buf)` |
+| `block_dev_read` | function | `drivers/block.c:238` | `static int block_dev_read(unsigned lba, unsigned count, void *buf)` |
+| `block_dev_write` | function | `drivers/block.c:255` | `static int block_dev_write(unsigned lba, unsigned count, const void *buf)` |
+| `block_disk_sectors` | function | `drivers/block.c:371` | `unsigned long block_disk_sectors(void)` |
+| `block_flush` | function | `drivers/block.c:341` | `void block_flush(void)` |
+| `block_has_minifs` | function | `drivers/block.c:97` | `static int block_has_minifs(int (*rd)(unsigned, unsigned, void *))` |
+| `block_init` | function | `drivers/block.c:106` | `void block_init(void)` |
+| `block_read` | function | `drivers/block.c:272` | `int block_read(unsigned int block_num, void *buf)` |
+| `block_read_multi` | function | `drivers/block.c:321` | `int block_read_multi(unsigned int block_num, unsigned int count, void *buf)` |
+| `block_read_sectors` | function | `drivers/block.c:351` | `int block_read_sectors(unsigned lba, unsigned count, void *buf)` |
+| `block_set_base` | function | `drivers/block.c:162` | `void block_set_base(unsigned int lba_base)` |
+| `block_total` | function | `drivers/block.c:343` | `unsigned int block_total(void)` |
+| `block_write` | function | `drivers/block.c:312` | `int block_write(unsigned int block_num, const void *buf)` |
+| `block_write_multi` | function | `drivers/block.c:326` | `int block_write_multi(unsigned int block_num, unsigned int count, const void *buf)` |
+| `table` | function | `drivers/block.c:171` | `* ops table (dev->ops->read/write), never straight at the hardware. The * virtio queue wins when block_init...` |
+| `dev_copy` | function | `drivers/driver.c:20` | `static void dev_copy(char *dst, const char *src, unsigned cap)` |
+| `dev_eq` | function | `drivers/driver.c:27` | `static int dev_eq(const char *a, const char *b)` |
+| `dev_len` | function | `drivers/driver.c:14` | `static unsigned dev_len(const char *s)` |
+| `device_count` | function | `drivers/driver.c:85` | `int device_count(void)` |
+| `device_find` | function | `drivers/driver.c:66` | `device_t *device_find(const char *name)` |
+| `device_find_by_type` | function | `drivers/driver.c:76` | `device_t *device_find_by_type(int type)` |
+| `device_register` | function | `drivers/driver.c:44` | `int device_register(device_t *dev)` |
+| `device_reset` | function | `drivers/driver.c:32` | `void device_reset(void)` |
+| `FDT_BEGIN_NODE` | macro | `drivers/fdt.c:7` | `#define FDT_BEGIN_NODE` |
+| `FDT_COMPAT_VERSION` | macro | `drivers/fdt.c:6` | `#define FDT_COMPAT_VERSION` |
+| `FDT_DEFAULT_ADDR_CELLS` | macro | `drivers/fdt.c:13` | `#define FDT_DEFAULT_ADDR_CELLS` |
+| `FDT_DEFAULT_SIZE_CELLS` | macro | `drivers/fdt.c:14` | `#define FDT_DEFAULT_SIZE_CELLS` |
+| `FDT_END` | macro | `drivers/fdt.c:11` | `#define FDT_END` |
+| `FDT_END_NODE` | macro | `drivers/fdt.c:8` | `#define FDT_END_NODE` |
+| `FDT_HEADER_BYTES` | macro | `drivers/fdt.c:5` | `#define FDT_HEADER_BYTES` |
+| `FDT_MAGIC` | macro | `drivers/fdt.c:4` | `#define FDT_MAGIC` |
+| `FDT_MAX_CELLS` | macro | `drivers/fdt.c:15` | `#define FDT_MAX_CELLS` |
+| `FDT_MAX_DEPTH` | macro | `drivers/fdt.c:12` | `#define FDT_MAX_DEPTH` |
+| `FDT_NOP` | macro | `drivers/fdt.c:10` | `#define FDT_NOP` |
+| `FDT_PROP` | macro | `drivers/fdt.c:9` | `#define FDT_PROP` |
+| `fdt_be32` | function | `drivers/fdt.c:39` | `static unsigned fdt_be32(const unsigned char *p)` |
+| `fdt_bootargs` | function | `drivers/fdt.c:202` | `unsigned fdt_bootargs(const void *blob, char *out, unsigned cap)` |
+| `fdt_cells` | function | `drivers/fdt.c:69` | `static unsigned long fdt_cells(const unsigned char *p, unsigned cells)` |
+| `fdt_check` | function | `drivers/fdt.c:78` | `unsigned fdt_check(const void *blob)` |
+| `fdt_find_compatible` | function | `drivers/fdt.c:184` | `int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth,                  ...` |
+| `fdt_find_memory` | function | `drivers/fdt.c:193` | `int fdt_find_memory(const void *blob, unsigned reg_index,                     unsigned long *base...` |
+| `fdt_level_t` | struct | `drivers/fdt.c:30` | `` |
+| `fdt_list_has` | function | `drivers/fdt.c:60` | `static int fdt_list_has(const char *list, unsigned len, const char *want)` |
+| `fdt_node_done` | function | `drivers/fdt.c:96` | `static int fdt_node_done(const fdt_level_t *node, const fdt_level_t *parent, fdt_query_t *q)` |
+| `fdt_node_prop` | function | `drivers/fdt.c:112` | `static void fdt_node_prop(fdt_level_t *node, const char *name, unsigned name_max,                ...` |
+| `fdt_query_t` | struct | `drivers/fdt.c:18` | `` |
+| `fdt_streq` | function | `drivers/fdt.c:50` | `static int fdt_streq(const char *a, const char *b, unsigned limit)` |
+| `fdt_strnlen` | function | `drivers/fdt.c:44` | `static unsigned fdt_strnlen(const char *s, unsigned limit)` |
+| `fdt_walk` | function | `drivers/fdt.c:133` | `static int fdt_walk(const void *blob, fdt_query_t *q)` |
+| `IDE_BM_CMD_START` | macro | `drivers/ide.c:24` | `#define IDE_BM_CMD_START` |
+| `IDE_BM_CMD_TO_MEMORY` | macro | `drivers/ide.c:25` | `#define IDE_BM_CMD_TO_MEMORY` |
+| `IDE_BM_IO_MASK` | macro | `drivers/ide.c:20` | `#define IDE_BM_IO_MASK` |
+| `IDE_BM_REG_CMD` | macro | `drivers/ide.c:21` | `#define IDE_BM_REG_CMD` |
+| `IDE_BM_REG_PRDT` | macro | `drivers/ide.c:23` | `#define IDE_BM_REG_PRDT` |
+| `IDE_BM_REG_STATUS` | macro | `drivers/ide.c:22` | `#define IDE_BM_REG_STATUS` |
+| `IDE_BM_ST_ACTIVE` | macro | `drivers/ide.c:26` | `#define IDE_BM_ST_ACTIVE` |
+| `IDE_BM_ST_ERROR` | macro | `drivers/ide.c:27` | `#define IDE_BM_ST_ERROR` |
+| `IDE_BM_ST_INTR` | macro | `drivers/ide.c:28` | `#define IDE_BM_ST_INTR` |
+| `IDE_CMD_READ_DMA` | macro | `drivers/ide.c:29` | `#define IDE_CMD_READ_DMA` |
+| `IDE_CMD_WRITE_DMA` | macro | `drivers/ide.c:30` | `#define IDE_CMD_WRITE_DMA` |
+| `IDE_DMA_BYTES` | macro | `drivers/ide.c:41` | `#define IDE_DMA_BYTES` |
+| `IDE_DMA_POLLS` | macro | `drivers/ide.c:43` | `#define IDE_DMA_POLLS` |
+| `IDE_DMA_SECTORS` | macro | `drivers/ide.c:40` | `#define IDE_DMA_SECTORS` |
+| `IDE_ID_CAPS` | macro | `drivers/ide.c:32` | `#define IDE_ID_CAPS` |
+| `IDE_ID_CAPS_DMA` | macro | `drivers/ide.c:33` | `#define IDE_ID_CAPS_DMA` |
+| `IDE_ID_MODE_SELECTED` | macro | `drivers/ide.c:36` | `#define IDE_ID_MODE_SELECTED` |
+| `IDE_ID_MWDMA` | macro | `drivers/ide.c:34` | `#define IDE_ID_MWDMA` |
+| `IDE_ID_UDMA` | macro | `drivers/ide.c:35` | `#define IDE_ID_UDMA` |
+| `IDE_PCI_BAR4` | macro | `drivers/ide.c:19` | `#define IDE_PCI_BAR4` |
+| `IDE_PCI_CLASS` | macro | `drivers/ide.c:15` | `#define IDE_PCI_CLASS` |
+| `IDE_PCI_PI_MASTER` | macro | `drivers/ide.c:17` | `#define IDE_PCI_PI_MASTER` |
+| `IDE_PCI_PI_NATIVE` | macro | `drivers/ide.c:18` | `#define IDE_PCI_PI_NATIVE` |
+| `IDE_PCI_SUBCLASS` | macro | `drivers/ide.c:16` | `#define IDE_PCI_SUBCLASS` |
+| `IDE_PRDT_ALIGN` | macro | `drivers/ide.c:42` | `#define IDE_PRDT_ALIGN` |
+| `IDE_PRD_LAST` | macro | `drivers/ide.c:31` | `#define IDE_PRD_LAST` |
+| `IDE_STATUS_FLOATING` | macro | `drivers/ide.c:170` | `#define IDE_STATUS_FLOATING` |
+| `ide_address` | function | `drivers/ide.c:107` | `static void ide_address(unsigned int lba, unsigned int count)` |
+| `ide_delay` | function | `drivers/ide.c:53` | `static void ide_delay(void)` |
+| `ide_dma_exec` | function | `drivers/ide.c:250` | `static int ide_dma_exec(unsigned int lba, unsigned int count, int to_disk)` |
+| `ide_dma_init` | function | `drivers/ide.c:145` | `static void ide_dma_init(void)` |
+| `ide_flush` | function | `drivers/ide.c:319` | `static int ide_flush(void)` |
+| `ide_identify` | function | `drivers/ide.c:116` | `static int ide_identify(void)` |
+| `ide_init` | function | `drivers/ide.c:172` | `void ide_init(void)` |
+| `ide_issue` | function | `drivers/ide.c:237` | `static int ide_issue(unsigned int lba, unsigned int count, unsigned char command)` |
+| `ide_ops_present` | function | `drivers/ide.c:212` | `static int ide_ops_present(device_t *dev)` |
+| `ide_ops_read` | function | `drivers/ide.c:197` | `static int ide_ops_read(device_t *dev, unsigned lba, unsigned count, void *buf)` |
+| `ide_ops_total` | function | `drivers/ide.c:207` | `static unsigned ide_ops_total(device_t *dev)` |
+| `ide_ops_write` | function | `drivers/ide.c:202` | `static int ide_ops_write(device_t *dev, unsigned lba, unsigned count, const void *buf)` |
+| `ide_present` | function | `drivers/ide.c:194` | `int ide_present(void)` |
+| `ide_range_ok` | function | `drivers/ide.c:282` | `static int ide_range_ok(unsigned int lba, unsigned int count)` |
+| `ide_read_sector` | function | `drivers/ide.c:352` | `int ide_read_sector(unsigned int lba, void *buf)` |
+| `ide_read_sectors` | function | `drivers/ide.c:286` | `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf)` |
+| `ide_read_status` | function | `drivers/ide.c:63` | `static unsigned char ide_read_status(void)` |
+| `ide_register_device` | function | `drivers/ide.c:232` | `void ide_register_device(void)` |
+| `ide_select_drive` | function | `drivers/ide.c:93` | `static void ide_select_drive(unsigned char drive)` |
+| `ide_soft_reset` | function | `drivers/ide.c:99` | `static void ide_soft_reset(void)` |
+| `ide_total_sectors` | function | `drivers/ide.c:195` | `unsigned int ide_total_sectors(void)` |
+| `ide_wait_drq` | function | `drivers/ide.c:80` | `static int ide_wait_drq(unsigned int timeout)` |
+| `ide_wait_not_busy` | function | `drivers/ide.c:67` | `static int ide_wait_not_busy(unsigned int timeout)` |
+| `ide_write_sector` | function | `drivers/ide.c:356` | `int ide_write_sector(unsigned int lba, const void *buf)` |
+| `ide_write_sectors` | function | `drivers/ide.c:325` | `int ide_write_sectors(unsigned int lba, unsigned int count, const void *buf)` |
+| `ADDRESS_VALID` | macro | `drivers/intel_nic.c:53` | `#define ADDRESS_VALID` |
+| `ALL_ONES` | macro | `drivers/intel_nic.c:81` | `#define ALL_ONES` |
+| `BUF_LEN` | macro | `drivers/intel_nic.c:69` | `#define BUF_LEN` |
+| `CARDS_MAX` | macro | `drivers/intel_nic.c:18` | `#define CARDS_MAX` |
+| `CLASS_NETWORK` | macro | `drivers/intel_nic.c:16` | `#define CLASS_NETWORK` |
+| `CTRL_AUTO_SPEED` | macro | `drivers/intel_nic.c:45` | `#define CTRL_AUTO_SPEED` |
+| `CTRL_LINK_UP` | macro | `drivers/intel_nic.c:46` | `#define CTRL_LINK_UP` |
+| `CTRL_RESET` | macro | `drivers/intel_nic.c:47` | `#define CTRL_RESET` |
+| `DESC_DONE` | macro | `drivers/intel_nic.c:78` | `#define DESC_DONE` |
+| `DESC_END` | macro | `drivers/intel_nic.c:79` | `#define DESC_END` |
+| `DESC_LEN` | macro | `drivers/intel_nic.c:66` | `#define DESC_LEN` |
+| `FORMAT_2K` | macro | `drivers/intel_nic.c:64` | `#define FORMAT_2K` |
+| `FORMAT_ONE_BUFFER` | macro | `drivers/intel_nic.c:63` | `#define FORMAT_ONE_BUFFER` |
+| `FRAME_MAX` | macro | `drivers/intel_nic.c:72` | `#define FRAME_MAX` |
+| `FRAME_MIN` | macro | `drivers/intel_nic.c:71` | `#define FRAME_MIN` |
+| `LINE_NEGOTIATE` | macro | `drivers/intel_nic.c:51` | `#define LINE_NEGOTIATE` |
+| `LINE_READY` | macro | `drivers/intel_nic.c:52` | `#define LINE_READY` |
+| `Q_BASE_HIGH` | macro | `drivers/intel_nic.c:38` | `#define Q_BASE_HIGH` |
+| `Q_BASE_LOW` | macro | `drivers/intel_nic.c:37` | `#define Q_BASE_LOW` |
+| `Q_CONTROL` | macro | `drivers/intel_nic.c:43` | `#define Q_CONTROL` |
+| `Q_CONTROL_ENABLE` | macro | `drivers/intel_nic.c:61` | `#define Q_CONTROL_ENABLE` |
+| `Q_FORMAT` | macro | `drivers/intel_nic.c:40` | `#define Q_FORMAT` |
+| `Q_HEAD` | macro | `drivers/intel_nic.c:41` | `#define Q_HEAD` |
+| `Q_LENGTH` | macro | `drivers/intel_nic.c:39` | `#define Q_LENGTH` |
+| `Q_TAIL` | macro | `drivers/intel_nic.c:42` | `#define Q_TAIL` |
+| `RCTL_BROADCAST` | macro | `drivers/intel_nic.c:55` | `#define RCTL_BROADCAST` |
+| `RCTL_ENABLE` | macro | `drivers/intel_nic.c:54` | `#define RCTL_ENABLE` |
+| `RCTL_STRIP_CRC` | macro | `drivers/intel_nic.c:56` | `#define RCTL_STRIP_CRC` |
+| `REG_ADDRESS_HIGH` | macro | `drivers/intel_nic.c:30` | `#define REG_ADDRESS_HIGH` |
+| `REG_ADDRESS_LOW` | macro | `drivers/intel_nic.c:29` | `#define REG_ADDRESS_LOW` |
+| `REG_CTRL` | macro | `drivers/intel_nic.c:20` | `#define REG_CTRL` |
+| `REG_IMC` | macro | `drivers/intel_nic.c:23` | `#define REG_IMC` |
+| `REG_LINE` | macro | `drivers/intel_nic.c:22` | `#define REG_LINE` |
+| `REG_MULTICAST` | macro | `drivers/intel_nic.c:27` | `#define REG_MULTICAST` |
+| `REG_MULTICAST_WORDS` | macro | `drivers/intel_nic.c:28` | `#define REG_MULTICAST_WORDS` |
+| `REG_RCTL` | macro | `drivers/intel_nic.c:24` | `#define REG_RCTL` |
+| `REG_STATUS` | macro | `drivers/intel_nic.c:21` | `#define REG_STATUS` |
+| `REG_TCTL` | macro | `drivers/intel_nic.c:25` | `#define REG_TCTL` |
+| `REG_TIPG` | macro | `drivers/intel_nic.c:26` | `#define REG_TIPG` |
+| `RESET_SETTLE_MS` | macro | `drivers/intel_nic.c:83` | `#define RESET_SETTLE_MS` |
+| `RESET_WAIT_MS` | macro | `drivers/intel_nic.c:82` | `#define RESET_WAIT_MS` |
+| `RING_ALIGN` | macro | `drivers/intel_nic.c:70` | `#define RING_ALIGN` |
+| `RXQ_FIRST` | macro | `drivers/intel_nic.c:33` | `#define RXQ_FIRST` |
+| `RXQ_MOVED` | macro | `drivers/intel_nic.c:35` | `#define RXQ_MOVED` |
+| `RX_COUNT` | macro | `drivers/intel_nic.c:68` | `#define RX_COUNT` |
+| `SEND_WAIT_MS` | macro | `drivers/intel_nic.c:84` | `#define SEND_WAIT_MS` |
+| `SPINS_PER_YIELD` | macro | `drivers/intel_nic.c:85` | `#define SPINS_PER_YIELD` |
+| `STATUS_LINK_UP` | macro | `drivers/intel_nic.c:48` | `#define STATUS_LINK_UP` |
+| `SUBCLASS_ETHERNET` | macro | `drivers/intel_nic.c:17` | `#define SUBCLASS_ETHERNET` |
+| `TCTL_COLLISIONS` | macro | `drivers/intel_nic.c:59` | `#define TCTL_COLLISIONS` |
+| `TCTL_ENABLE` | macro | `drivers/intel_nic.c:57` | `#define TCTL_ENABLE` |
+| `TCTL_PAD` | macro | `drivers/intel_nic.c:58` | `#define TCTL_PAD` |
+| `TIPG_COPPER` | macro | `drivers/intel_nic.c:60` | `#define TIPG_COPPER` |
+| `TXQ_CONTROL_EXPRESS` | macro | `drivers/intel_nic.c:62` | `#define TXQ_CONTROL_EXPRESS` |
+| `TXQ_FIRST` | macro | `drivers/intel_nic.c:34` | `#define TXQ_FIRST` |
+| `TXQ_MOVED` | macro | `drivers/intel_nic.c:36` | `#define TXQ_MOVED` |
+| `TX_COUNT` | macro | `drivers/intel_nic.c:67` | `#define TX_COUNT` |
+| `TX_EOP_FCS_REPORT` | macro | `drivers/intel_nic.c:75` | `#define TX_EOP_FCS_REPORT` |
+| `TX_MOVED_DATA` | macro | `drivers/intel_nic.c:76` | `#define TX_MOVED_DATA` |
+| `TX_MOVED_TOTAL` | macro | `drivers/intel_nic.c:77` | `#define TX_MOVED_TOTAL` |
+| `VENDOR_INTEL` | macro | `drivers/intel_nic.c:15` | `#define VENDOR_INTEL` |
+| `allocate` | function | `drivers/intel_nic.c:245` | `static int allocate(void)` |
+| `attach` | function | `drivers/intel_nic.c:295` | `static int attach(const pci_bdf_t *b, const card_t *found)` |
+| `card_t` | struct | `drivers/intel_nic.c:91` | `` |
+| `desc` | function | `drivers/intel_nic.c:137` | `static volatile unsigned *desc(unsigned char *ring, unsigned i)` |
+| `intel_nic_counters` | function | `drivers/intel_nic.c:386` | `void intel_nic_counters(unsigned int *tx, unsigned int *rx)` |
+| `intel_nic_describe` | function | `drivers/intel_nic.c:393` | `void intel_nic_describe(void)` |
+| `intel_nic_get_mac` | function | `drivers/intel_nic.c:384` | `void intel_nic_get_mac(unsigned char out[6])` |
+| `intel_nic_init` | function | `drivers/intel_nic.c:328` | `int intel_nic_init(void)` |
+| `intel_nic_link_up` | function | `drivers/intel_nic.c:391` | `int intel_nic_link_up(void)` |
+| `intel_nic_poll` | function | `drivers/intel_nic.c:362` | `void intel_nic_poll(void)` |
+| `intel_nic_send` | function | `drivers/intel_nic.c:341` | `int intel_nic_send(const unsigned char *frame, unsigned len)` |
+| `known` | function | `drivers/intel_nic.c:285` | `static const card_t *known(unsigned id)` |
+| `negotiate` | function | `drivers/intel_nic.c:229` | `static void negotiate(void)` |
+| `pause_ms` | function | `drivers/intel_nic.c:141` | `static void pause_ms(unsigned ms)` |
+| `queue_enable` | function | `drivers/intel_nic.c:201` | `static int queue_enable(unsigned q)` |
+| `queue_setup` | function | `drivers/intel_nic.c:191` | `static void queue_setup(unsigned q, const unsigned char *ring, unsigned count)` |
+| `quiesce` | function | `drivers/intel_nic.c:210` | `static int quiesce(void)` |
+| `rd` | function | `drivers/intel_nic.c:129` | `static unsigned rd(unsigned reg)` |
+| `read_address` | function | `drivers/intel_nic.c:236` | `static int read_address(void)` |
+| `rx_done` | function | `drivers/intel_nic.c:158` | `static int rx_done(unsigned i, unsigned *len)` |
+| `rx_fill` | function | `drivers/intel_nic.c:147` | `static void rx_fill(unsigned i)` |
+| `start` | function | `drivers/intel_nic.c:255` | `static const char *start(void)` |
+| `tx_fill` | function | `drivers/intel_nic.c:176` | `static void tx_fill(unsigned i, unsigned len)` |
+| `wr` | function | `drivers/intel_nic.c:132` | `static void wr(unsigned reg, unsigned val)` |
+| `KBD_QUEUE_LEN` | macro | `drivers/kbd.c:122` | `#define KBD_QUEUE_LEN` |
+| `KBD_RAW_LEN` | macro | `drivers/kbd.c:143` | `#define KBD_RAW_LEN` |
+| `KBD_SCAN_DEL` | macro | `drivers/kbd.c:124` | `#define KBD_SCAN_DEL` |
+| `KBD_SCAN_ESC` | macro | `drivers/kbd.c:123` | `#define KBD_SCAN_ESC` |
+| `bare` | function | `drivers/kbd.c:344` | `* second byte is not a WM combo is delivered bare (keypad alias): games map  * both, so play surv...` |
+| `kbd_alt` | macro | `drivers/kbd.c:118` | `#define kbd_alt` |
+| `kbd_altgr` | macro | `drivers/kbd.c:120` | `#define kbd_altgr` |
+| `kbd_available` | function | `drivers/kbd.c:177` | `int kbd_available(void)` |
+| `kbd_ctrl` | macro | `drivers/kbd.c:117` | `#define kbd_ctrl` |
+| `kbd_drop_counts` | function | `drivers/kbd.c:134` | `void kbd_drop_counts(unsigned long *cooked, unsigned long *raw)` |
+| `kbd_e0_get` | function | `drivers/kbd.c:193` | `int kbd_e0_get(void)` |
+| `kbd_e0_set` | function | `drivers/kbd.c:194` | `void kbd_e0_set(int v)` |
+| `kbd_flush_all` | function | `drivers/kbd.c:195` | `void kbd_flush_all(void)` |
+| `kbd_get_layout` | function | `drivers/kbd.c:101` | `int kbd_get_layout(void)` |
+| `kbd_q_empty` | function | `drivers/kbd.c:168` | `int kbd_q_empty(void)` |
+| `kbd_q_pop` | function | `drivers/kbd.c:170` | `int kbd_q_pop(void)` |
+| `kbd_q_push` | function | `drivers/kbd.c:148` | `void kbd_q_push(unsigned char c)` |
+| `kbd_raw_empty` | function | `drivers/kbd.c:185` | `int kbd_raw_empty(void)` |
+| `kbd_raw_flush` | function | `drivers/kbd.c:202` | `void kbd_raw_flush(void)` |
+| `kbd_raw_mode_get` | function | `drivers/kbd.c:183` | `int kbd_raw_mode_get(void)` |
+| `kbd_raw_mode_set` | function | `drivers/kbd.c:184` | `void kbd_raw_mode_set(int on)` |
+| `kbd_raw_pop` | function | `drivers/kbd.c:186` | `int kbd_raw_pop(void)` |
+| `kbd_raw_push_byte` | function | `drivers/kbd.c:192` | `void kbd_raw_push_byte(unsigned char c)` |
+| `kbd_raw_push_internal` | function | `drivers/kbd.c:158` | `static void kbd_raw_push_internal(unsigned char c)` |
+| `kbd_read` | function | `drivers/kbd.c:501` | `int kbd_read(void)` |
+| `kbd_reset_for_shell` | function | `drivers/kbd.c:515` | `void kbd_reset_for_shell(void)` |
+| `kbd_set_layout` | function | `drivers/kbd.c:102` | `void kbd_set_layout(int layout)` |
+| `kbd_shift` | macro | `drivers/kbd.c:116` | `#define kbd_shift` |
+| `kbd_super` | macro | `drivers/kbd.c:119` | `#define kbd_super` |
+| `kbd_toggle_layout` | function | `drivers/kbd.c:106` | `void kbd_toggle_layout(void)` |
+| `key` | function | `drivers/kbd.c:381` | `* navigation key (which is pushed to the cooked queue as an escape sequence  * instead) or a key ...` |
+| `paths` | function | `drivers/kbd.c:212` | `* keeps the modifier state in sync on both paths (the old raw branch never * tracked Alt/Super, so a modifier held...` |
+| `raw_track_mods` | function | `drivers/kbd.c:223` | `static int raw_track_mods(int code, int brk, int e0)` |
+| `start_menu_key` | function | `drivers/kbd.c:295` | `static int start_menu_key(int code, int e0)` |
+| `start_menu_stage` | function | `drivers/kbd.c:317` | `static int start_menu_stage(int code, int brk, int e0)` |
+| `too` | function | `drivers/kbd.c:217` | `* too (DOOM strafes with Alt+arrows);` |
+| `wm_combo_dispatch` | function | `drivers/kbd.c:228` | `static int wm_combo_dispatch(int action, int zone)` |
+| `wm_raw_combo` | function | `drivers/kbd.c:280` | `static int wm_raw_combo(int code, int e0)` |
+| `MOUSE_REPLY_BUDGET_MS` | macro | `drivers/mouse.c:16` | `#define MOUSE_REPLY_BUDGET_MS` |
+| `MOUSE_SILENT_REPLY_BUDGET_MS` | macro | `drivers/mouse.c:17` | `#define MOUSE_SILENT_REPLY_BUDGET_MS` |
+| `mouse_disable` | function | `drivers/mouse.c:124` | `void mouse_disable(void)` |
+| `mouse_enable` | function | `drivers/mouse.c:125` | `void mouse_enable(void)` |
+| `mouse_hw_init` | function | `drivers/mouse.c:41` | `void mouse_hw_init(void)` |
+| `mouse_read` | function | `drivers/mouse.c:36` | `static unsigned char mouse_read(void)` |
+| `mouse_wait_cmd` | function | `drivers/mouse.c:21` | `static void mouse_wait_cmd(void)` |
+| `mouse_wait_data` | function | `drivers/mouse.c:25` | `static int mouse_wait_data(void)` |
+| `mouse_write` | function | `drivers/mouse.c:29` | `static void mouse_write(unsigned char data)` |
+| `wrong` | function | `drivers/mouse.c:88` | `* later packet is framed wrong (a left press reads back as bit 1, * motion warps), permanently. */...` |
+| `NVME_ALL_ONES` | macro | `drivers/nvme.c:49` | `#define NVME_ALL_ONES` |
+| `NVME_CAP_MPSMIN_SHIFT` | macro | `drivers/nvme.c:48` | `#define NVME_CAP_MPSMIN_SHIFT` |
+| `NVME_CAP_TO_SHIFT` | macro | `drivers/nvme.c:46` | `#define NVME_CAP_TO_SHIFT` |
+| `NVME_CAP_TO_UNIT_MS` | macro | `drivers/nvme.c:47` | `#define NVME_CAP_TO_UNIT_MS` |
+| `NVME_CC_EN` | macro | `drivers/nvme.c:20` | `#define NVME_CC_EN` |
+| `NVME_CC_IOCQES` | macro | `drivers/nvme.c:22` | `#define NVME_CC_IOCQES` |
+| `NVME_CC_IOSQES` | macro | `drivers/nvme.c:21` | `#define NVME_CC_IOSQES` |
+| `NVME_CLASS_BASE` | macro | `drivers/nvme.c:7` | `#define NVME_CLASS_BASE` |
+| `NVME_CLASS_PI` | macro | `drivers/nvme.c:9` | `#define NVME_CLASS_PI` |
+| `NVME_CLASS_SUB` | macro | `drivers/nvme.c:8` | `#define NVME_CLASS_SUB` |
+| `NVME_CNS_CTRL` | macro | `drivers/nvme.c:42` | `#define NVME_CNS_CTRL` |
+| `NVME_CNS_NS` | macro | `drivers/nvme.c:41` | `#define NVME_CNS_NS` |
+| `NVME_CQE_LEN` | macro | `drivers/nvme.c:27` | `#define NVME_CQE_LEN` |
+| `NVME_CSTS_RDY` | macro | `drivers/nvme.c:23` | `#define NVME_CSTS_RDY` |
+| `NVME_DB_BASE` | macro | `drivers/nvme.c:18` | `#define NVME_DB_BASE` |
+| `NVME_ID_MDTS` | macro | `drivers/nvme.c:45` | `#define NVME_ID_MDTS` |
+| `NVME_LBADS_512` | macro | `drivers/nvme.c:50` | `#define NVME_LBADS_512` |
+| `NVME_NSID` | macro | `drivers/nvme.c:40` | `#define NVME_NSID` |
+| `NVME_OPC_CREATE_IOCQ` | macro | `drivers/nvme.c:38` | `#define NVME_OPC_CREATE_IOCQ` |
+| `NVME_OPC_CREATE_IOSQ` | macro | `drivers/nvme.c:34` | `#define NVME_OPC_CREATE_IOSQ` |
+| `NVME_OPC_FLUSH` | macro | `drivers/nvme.c:35` | `#define NVME_OPC_FLUSH` |
+| `NVME_OPC_IDENTIFY` | macro | `drivers/nvme.c:39` | `#define NVME_OPC_IDENTIFY` |
+| `NVME_OPC_READ` | macro | `drivers/nvme.c:37` | `#define NVME_OPC_READ` |
+| `NVME_OPC_WRITE` | macro | `drivers/nvme.c:36` | `#define NVME_OPC_WRITE` |
+| `NVME_PAGE` | macro | `drivers/nvme.c:28` | `#define NVME_PAGE` |
+| `NVME_PAGE_SECTORS` | macro | `drivers/nvme.c:53` | `#define NVME_PAGE_SECTORS` |
+| `NVME_QPAGES` | macro | `drivers/nvme.c:32` | `#define NVME_QPAGES` |
+| `NVME_QSIZE` | macro | `drivers/nvme.c:25` | `#define NVME_QSIZE` |
+| `NVME_REG_ACQ` | macro | `drivers/nvme.c:17` | `#define NVME_REG_ACQ` |
+| `NVME_REG_AQA` | macro | `drivers/nvme.c:15` | `#define NVME_REG_AQA` |
+| `NVME_REG_ASQ` | macro | `drivers/nvme.c:16` | `#define NVME_REG_ASQ` |
+| `NVME_REG_CAP` | macro | `drivers/nvme.c:12` | `#define NVME_REG_CAP` |
+| `NVME_REG_CC` | macro | `drivers/nvme.c:13` | `#define NVME_REG_CC` |
+| `NVME_REG_CSTS` | macro | `drivers/nvme.c:14` | `#define NVME_REG_CSTS` |
+| `NVME_REG_VS` | macro | `drivers/nvme.c:11` | `#define NVME_REG_VS` |
+| `NVME_SECTOR` | macro | `drivers/nvme.c:52` | `#define NVME_SECTOR` |
+| `NVME_SQE_LEN` | macro | `drivers/nvme.c:26` | `#define NVME_SQE_LEN` |
+| `NVME_STAGE_PAGES` | macro | `drivers/nvme.c:30` | `#define NVME_STAGE_PAGES` |
+| `NVME_TMO_MS` | macro | `drivers/nvme.c:54` | `#define NVME_TMO_MS` |
+| `nvme_init` | function | `drivers/nvme.c:445` | `int nvme_init(void)` |
+| `nvme_note` | function | `drivers/nvme.c:81` | `const char *nvme_note(void)` |
+| `nvme_present` | function | `drivers/nvme.c:73` | `int nvme_present(void)` |
+| `nvme_read_sectors` | function | `drivers/nvme.c:357` | `int nvme_read_sectors(unsigned lba, unsigned count, void *buf)` |
+| `nvme_register_device` | function | `drivers/nvme.c:441` | `void nvme_register_device(void)` |
+| `nvme_sectors` | function | `drivers/nvme.c:327` | `unsigned long nvme_sectors(void)` |
+| `nvme_version` | function | `drivers/nvme.c:77` | `unsigned nvme_version(void)` |
+| `nvme_write_sectors` | function | `drivers/nvme.c:376` | `int nvme_write_sectors(unsigned lba, unsigned count, const void *buf)` |
+| `xnv_cmd` | function | `drivers/nvme.c:191` | `static int xnv_cmd(unsigned char *sq, unsigned sq_db, unsigned char *cq,         unsigned cq_db, ...` |
+| `xnv_get32` | function | `drivers/nvme.c:147` | `static unsigned long xnv_get32(const unsigned char *p)` |
+| `xnv_inl` | function | `drivers/nvme.c:67` | `static unsigned xnv_inl(unsigned short port)` |
+| `xnv_io` | function | `drivers/nvme.c:332` | `static int xnv_io(unsigned opc, unsigned lba, unsigned cdw12,                   unsigned long lon...` |
+| `xnv_next_cid` | function | `drivers/nvme.c:161` | `static unsigned short xnv_next_cid(void)` |
+| `xnv_ops_present` | function | `drivers/nvme.c:419` | `static int xnv_ops_present(device_t *dev)` |
+| `xnv_ops_read` | function | `drivers/nvme.c:399` | `static int xnv_ops_read(device_t *dev, unsigned lba, unsigned count,                         void...` |
+| `xnv_ops_total` | function | `drivers/nvme.c:413` | `static unsigned xnv_ops_total(device_t *dev)` |
+| `xnv_ops_write` | function | `drivers/nvme.c:406` | `static int xnv_ops_write(device_t *dev, unsigned lba, unsigned count,                          co...` |
+| `xnv_outl` | function | `drivers/nvme.c:63` | `static void xnv_outl(unsigned short port, unsigned val)` |
+| `xnv_poll` | function | `drivers/nvme.c:167` | `static int xnv_poll(unsigned char *cq, unsigned cq_db, unsigned short *head,         unsigned sho...` |
+| `xnv_put16` | function | `drivers/nvme.c:126` | `static void xnv_put16(unsigned char *p, unsigned short v)` |
+| `xnv_put32` | function | `drivers/nvme.c:131` | `static void xnv_put32(unsigned char *p, unsigned long v)` |
+| `xnv_put64` | function | `drivers/nvme.c:138` | `static void xnv_put64(unsigned char *p, unsigned long long v)` |
+| `xnv_queues` | function | `drivers/nvme.c:218` | `static int xnv_queues(void)` |
+| `xnv_r32` | function | `drivers/nvme.c:109` | `static unsigned xnv_r32(unsigned off)` |
+| `xnv_r64` | function | `drivers/nvme.c:117` | `static unsigned long long xnv_r64(unsigned off)` |
+| `xnv_range_ok` | function | `drivers/nvme.c:353` | `static int xnv_range_ok(unsigned lba, unsigned count, const void *buf)` |
+| `xnv_rw` | function | `drivers/nvme.c:342` | `static int xnv_rw(unsigned opc, unsigned lba, unsigned count)` |
+| `xnv_w32` | function | `drivers/nvme.c:113` | `static void xnv_w32(unsigned off, unsigned val)` |
+| `xnv_w64` | function | `drivers/nvme.c:122` | `static void xnv_w64(unsigned off, unsigned long long val)` |
+| `xnv_wait_rdy` | function | `drivers/nvme.c:151` | `static int xnv_wait_rdy(unsigned want)` |
+| `PCM2_BASE_PORT` | macro | `drivers/pcm2.c:26` | `#define PCM2_BASE_PORT` |
+| `PCM2_BLOCK_MS` | macro | `drivers/pcm2.c:59` | `#define PCM2_BLOCK_MS` |
+| `PCM2_BLOCK_SLACK_MS` | macro | `drivers/pcm2.c:60` | `#define PCM2_BLOCK_SLACK_MS` |
+| `PCM2_CMD_PLAY8` | macro | `drivers/pcm2.c:34` | `#define PCM2_CMD_PLAY8` |
+| `PCM2_CMD_SET_FREQ` | macro | `drivers/pcm2.c:32` | `#define PCM2_CMD_SET_FREQ` |
+| `PCM2_CMD_SPK_ON` | macro | `drivers/pcm2.c:33` | `#define PCM2_CMD_SPK_ON` |
+| `PCM2_CMD_STOP_NOW` | macro | `drivers/pcm2.c:35` | `#define PCM2_CMD_STOP_NOW` |
+| `PCM2_DMA_ADDR` | macro | `drivers/pcm2.c:52` | `#define PCM2_DMA_ADDR` |
+| `PCM2_DMA_CH1_ADDR` | macro | `drivers/pcm2.c:44` | `#define PCM2_DMA_CH1_ADDR` |
+| `PCM2_DMA_CH1_CNT` | macro | `drivers/pcm2.c:45` | `#define PCM2_DMA_CH1_CNT` |
+| `PCM2_DMA_CH1_MASK` | macro | `drivers/pcm2.c:49` | `#define PCM2_DMA_CH1_MASK` |
+| `PCM2_DMA_CH1_PAGE` | macro | `drivers/pcm2.c:46` | `#define PCM2_DMA_CH1_PAGE` |
+| `PCM2_DMA_CH1_SINGLE` | macro | `drivers/pcm2.c:43` | `#define PCM2_DMA_CH1_SINGLE` |
+| `PCM2_DMA_CH1_UNMASK` | macro | `drivers/pcm2.c:50` | `#define PCM2_DMA_CH1_UNMASK` |
+| `PCM2_DMA_COUNT` | macro | `drivers/pcm2.c:53` | `#define PCM2_DMA_COUNT` |
+| `PCM2_DMA_FF_CLR` | macro | `drivers/pcm2.c:48` | `#define PCM2_DMA_FF_CLR` |
+| `PCM2_DMA_MASK` | macro | `drivers/pcm2.c:47` | `#define PCM2_DMA_MASK` |
+| `PCM2_DMA_MODE_PORT` | macro | `drivers/pcm2.c:42` | `#define PCM2_DMA_MODE_PORT` |
+| `PCM2_DSP_RESET` | macro | `drivers/pcm2.c:27` | `#define PCM2_DSP_RESET` |
+| `PCM2_DSP_STATUS` | macro | `drivers/pcm2.c:29` | `#define PCM2_DSP_STATUS` |
+| `PCM2_DSP_WRITE_DATA` | macro | `drivers/pcm2.c:28` | `#define PCM2_DSP_WRITE_DATA` |
+| `PCM2_IRQ_ACK` | macro | `drivers/pcm2.c:30` | `#define PCM2_IRQ_ACK` |
+| `PCM2_PROBE_WAIT` | macro | `drivers/pcm2.c:55` | `#define PCM2_PROBE_WAIT` |
+| `PCM2_READY_MASK` | macro | `drivers/pcm2.c:54` | `#define PCM2_READY_MASK` |
+| `PCM2_SILENCE` | macro | `drivers/pcm2.c:56` | `#define PCM2_SILENCE` |
+| `loop` | function | `drivers/pcm2.c:150` | `* loop (the auto-init livelock is structurally impossible here). The IRQ  * path rejects a stray ...` |
+| `pcm2_active` | function | `drivers/pcm2.c:179` | `int pcm2_active(void)` |
+| `pcm2_arm_block` | function | `drivers/pcm2.c:135` | `static void pcm2_arm_block(void)` |
+| `pcm2_close` | function | `drivers/pcm2.c:282` | `void pcm2_close(int owner)` |
+| `pcm2_cmd` | function | `drivers/pcm2.c:90` | `static void pcm2_cmd(unsigned char c)` |
+| `pcm2_counters` | function | `drivers/pcm2.c:318` | `void pcm2_counters(pcm2_counters_t *out)` |
+| `pcm2_dma` | function | `drivers/pcm2.c:79` | `static unsigned char *pcm2_dma(void)` |
+| `pcm2_dma_program` | function | `drivers/pcm2.c:95` | `static void pcm2_dma_program(void)` |
+| `pcm2_dma_stop` | function | `drivers/pcm2.c:108` | `static void pcm2_dma_stop(void)` |
+| `pcm2_dsp_play` | function | `drivers/pcm2.c:112` | `static void pcm2_dsp_play(void)` |
+| `pcm2_irq` | function | `drivers/pcm2.c:293` | `void pcm2_irq(void)` |
+| `pcm2_open` | function | `drivers/pcm2.c:183` | `int pcm2_open(unsigned flags, int owner)` |
+| `pcm2_owner_live` | function | `drivers/pcm2.c:221` | `static int pcm2_owner_live(void)` |
+| `pcm2_poll` | function | `drivers/pcm2.c:306` | `void pcm2_poll(void)` |
+| `pcm2_release_locked` | function | `drivers/pcm2.c:226` | `static void pcm2_release_locked(void)` |
+| `pcm2_wait_write` | function | `drivers/pcm2.c:83` | `static int pcm2_wait_write(void)` |
+| `pcm2_wake_owner` | function | `drivers/pcm2.c:122` | `static void pcm2_wake_owner(void)` |
+| `pcm2_write` | function | `drivers/pcm2.c:235` | `int pcm2_write(const unsigned char *user, unsigned len, int owner)` |
+| `PCSPK_MAX_FREQ` | macro | `drivers/pcspk.c:20` | `#define PCSPK_MAX_FREQ` |
+| `PCSPK_MIN_FREQ` | macro | `drivers/pcspk.c:19` | `#define PCSPK_MIN_FREQ` |
+| `PIT_CH2_CMD` | macro | `drivers/pcspk.c:15` | `#define PIT_CH2_CMD` |
+| `PIT_CH2_DATA` | macro | `drivers/pcspk.c:14` | `#define PIT_CH2_DATA` |
+| `PIT_FREQ` | macro | `drivers/pcspk.c:17` | `#define PIT_FREQ` |
+| `SPEAKER_DATA_BIT` | macro | `drivers/pcspk.c:22` | `#define SPEAKER_DATA_BIT` |
+| `SPEAKER_ENABLE_BITS` | macro | `drivers/pcspk.c:24` | `#define SPEAKER_ENABLE_BITS` |
+| `SPEAKER_GATE_BIT` | macro | `drivers/pcspk.c:23` | `#define SPEAKER_GATE_BIT` |
+| `SPEAKER_PORT` | macro | `drivers/pcspk.c:16` | `#define SPEAKER_PORT` |
+| `pcspk_get_volume` | function | `drivers/pcspk.c:82` | `unsigned pcspk_get_volume(void)` |
+| `pcspk_init` | function | `drivers/pcspk.c:72` | `void pcspk_init(void)` |
+| `pcspk_off` | function | `drivers/pcspk.c:104` | `void pcspk_off(void)` |
+| `pcspk_ops_get_volume` | function | `drivers/pcspk.c:48` | `static unsigned pcspk_ops_get_volume(device_t *dev)` |
+| `pcspk_ops_off` | function | `drivers/pcspk.c:38` | `static void pcspk_ops_off(device_t *dev)` |
+| `pcspk_ops_set_volume` | function | `drivers/pcspk.c:43` | `static void pcspk_ops_set_volume(device_t *dev, unsigned vol)` |
+| `pcspk_ops_tone` | function | `drivers/pcspk.c:33` | `static void pcspk_ops_tone(device_t *dev, unsigned freq)` |
+| `pcspk_set_volume` | function | `drivers/pcspk.c:78` | `void pcspk_set_volume(unsigned volume)` |
+| `pcspk_tone` | function | `drivers/pcspk.c:86` | `void pcspk_tone(unsigned freq)` |
+| `RTC_BCD_FLAG` | macro | `drivers/rtc.c:22` | `#define RTC_BCD_FLAG` |
+| `RTC_CMOS_ADDR` | macro | `drivers/rtc.c:9` | `#define RTC_CMOS_ADDR` |
+| `RTC_CMOS_DATA` | macro | `drivers/rtc.c:10` | `#define RTC_CMOS_DATA` |
+| `RTC_HOUR_MAX` | macro | `drivers/rtc.c:25` | `#define RTC_HOUR_MAX` |
+| `RTC_HOUR_MIN` | macro | `drivers/rtc.c:24` | `#define RTC_HOUR_MIN` |
+| `RTC_MIN_MAX` | macro | `drivers/rtc.c:27` | `#define RTC_MIN_MAX` |
+| `RTC_MIN_MIN` | macro | `drivers/rtc.c:26` | `#define RTC_MIN_MIN` |
+| `RTC_REG_DAY` | macro | `drivers/rtc.c:15` | `#define RTC_REG_DAY` |
+| `RTC_REG_HOUR` | macro | `drivers/rtc.c:14` | `#define RTC_REG_HOUR` |
+| `RTC_REG_MIN` | macro | `drivers/rtc.c:13` | `#define RTC_REG_MIN` |
+| `RTC_REG_MON` | macro | `drivers/rtc.c:16` | `#define RTC_REG_MON` |
+| `RTC_REG_SEC` | macro | `drivers/rtc.c:12` | `#define RTC_REG_SEC` |
+| `RTC_REG_STATUS_A` | macro | `drivers/rtc.c:18` | `#define RTC_REG_STATUS_A` |
+| `RTC_REG_STATUS_B` | macro | `drivers/rtc.c:19` | `#define RTC_REG_STATUS_B` |
+| `RTC_REG_YEAR` | macro | `drivers/rtc.c:17` | `#define RTC_REG_YEAR` |
+| `RTC_SEC_MAX` | macro | `drivers/rtc.c:29` | `#define RTC_SEC_MAX` |
+| `RTC_SEC_MIN` | macro | `drivers/rtc.c:28` | `#define RTC_SEC_MIN` |
+| `RTC_UPDATE_IN_PROGRESS` | macro | `drivers/rtc.c:21` | `#define RTC_UPDATE_IN_PROGRESS` |
+| `RTC_UPDATE_WAIT` | macro | `drivers/rtc.c:33` | `#define RTC_UPDATE_WAIT` |
+| `rtc_cmos_read` | function | `drivers/rtc.c:35` | `static inline unsigned char rtc_cmos_read(unsigned char reg)` |
+| `rtc_from_bcd` | function | `drivers/rtc.c:40` | `static int rtc_from_bcd(unsigned char v)` |
+| `rtc_month_len` | function | `drivers/rtc.c:68` | `static int rtc_month_len(long full_year, long mon)` |
+| `rtc_read_date` | function | `drivers/rtc.c:78` | `int rtc_read_date(int *year, int *mon, int *day)` |
+| `rtc_read_tod` | function | `drivers/rtc.c:44` | `int rtc_read_tod(int *hour, int *min, int *sec)` |
+| `rtc_wall_seconds` | function | `drivers/rtc.c:102` | `int rtc_wall_seconds(unsigned long *out)` |
+| `DMA_CH1_ADDR` | macro | `drivers/sb16.c:75` | `#define DMA_CH1_ADDR` |
+| `DMA_CH1_CNT` | macro | `drivers/sb16.c:76` | `#define DMA_CH1_CNT` |
+| `DMA_CH1_MASK` | macro | `drivers/sb16.c:81` | `#define DMA_CH1_MASK` |
+| `DMA_CH1_PAGE` | macro | `drivers/sb16.c:77` | `#define DMA_CH1_PAGE` |
+| `DMA_CH1_SINGLE_READ` | macro | `drivers/sb16.c:68` | `#define DMA_CH1_SINGLE_READ` |
+| `DMA_CH1_UNMASK` | macro | `drivers/sb16.c:80` | `#define DMA_CH1_UNMASK` |
+| `DMA_FF_CLR` | macro | `drivers/sb16.c:79` | `#define DMA_FF_CLR` |
+| `DMA_MASK` | macro | `drivers/sb16.c:78` | `#define DMA_MASK` |
+| `DMA_MODE_PORT` | macro | `drivers/sb16.c:67` | `#define DMA_MODE_PORT` |
+| `IRQ` | function | `drivers/sb16.c:22` | `* QEMU audio backends never raise the completion IRQ (they only consume once * their engine buffer drains, which a...` |
+| `SB16_BASE_PORT` | macro | `drivers/sb16.c:48` | `#define SB16_BASE_PORT` |
+| `SB16_BUF` | macro | `drivers/sb16.c:85` | `#define SB16_BUF` |
+| `SB16_CMD_PLAY8` | macro | `drivers/sb16.c:57` | `#define SB16_CMD_PLAY8` |
+| `SB16_CMD_READ_VER` | macro | `drivers/sb16.c:55` | `#define SB16_CMD_READ_VER` |
+| `SB16_CMD_SET_FREQ` | macro | `drivers/sb16.c:56` | `#define SB16_CMD_SET_FREQ` |
+| `SB16_CMD_SPK_OFF` | macro | `drivers/sb16.c:59` | `#define SB16_CMD_SPK_OFF` |
 
 Next: [SYMBOLS_p4.md](SYMBOLS_p4.md)

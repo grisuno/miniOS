@@ -16,11 +16,11 @@ Solid arrows stay in this module, dashed arrows leave it.
 ```mermaid
 flowchart LR
     n_qga_c__qga_init(["qga_init"])
-    n_headers_kernel_h__outb["kernel.outb"]
+    n_headers_arch_x86_port_io_h__outb["port_io.outb"]
     n_qga_c__qga_poll(["qga_poll"])
-    n_headers_kernel_h__inb["kernel.inb"]
-    n_qga_c__qga_init -.-> n_headers_kernel_h__outb
-    n_qga_c__qga_poll -.-> n_headers_kernel_h__inb
+    n_headers_arch_x86_port_io_h__inb["port_io.inb"]
+    n_qga_c__qga_init -.-> n_headers_arch_x86_port_io_h__outb
+    n_qga_c__qga_poll -.-> n_headers_arch_x86_port_io_h__inb
 ```
 
 ## Structs
@@ -69,7 +69,7 @@ struct qga_pair
 void qga_init(void)
 ```
 
-*Calls:* [`outb`](headers.kernel.h.md#outb)
+*Calls:* [`outb`](headers.arch.x86.port_io.h.md#outb)
 
 ---
 
@@ -87,6 +87,6 @@ Accumulate bytes until a complete line, then parse and answer it.
 
 Callers call it once per idle spin of the shell's raw input loop.
 
-*Calls:* [`inb`](headers.kernel.h.md#inb)
+*Calls:* [`inb`](headers.arch.x86.port_io.h.md#inb)
 
 ---

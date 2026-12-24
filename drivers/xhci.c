@@ -32,7 +32,7 @@
  */
 
 #include "kernel.h"
-#include "arch/x86/hal_io.h"
+#include "arch/hal_io.h"
 #include "drivers/pci.h"
 #include "drivers/xhci.h"
 

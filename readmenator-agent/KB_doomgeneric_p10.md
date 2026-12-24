@@ -33,7 +33,7 @@ R_MakeSpans
   - `R_DrawPlanes` (function, line 360) `void R_DrawPlanes (void)`
   - `MAXVISPLANES` (macro, line 45) `#define MAXVISPLANES`
   - `MAXOPENINGS` (macro, line 52) `#define MAXOPENINGS`
-- Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/r_sky.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/r_sky.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/r_plane.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -75,7 +75,7 @@ R_StoreWallRange
   int	stop )`
   - `HEIGHTBITS` (macro, line 196) `#define HEIGHTBITS`
   - `HEIGHTUNIT` (macro, line 197) `#define HEIGHTUNIT`
-- Depends on: `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/r_sky.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/r_sky.h`
 
 ## progs/doomgeneric/r_segs.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -191,7 +191,7 @@ R_DrawVisSprite
   - `R_DrawMasked` (function, line 951) `void R_DrawMasked (void)`
   - `MINZ` (macro, line 40) `#define MINZ`
   - `BASEYCENTER` (macro, line 41) `#define BASEYCENTER`
-- Depends on: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/r_things.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -253,7 +253,7 @@ R_DrawVisSprite
   - `NORM_PITCH` (macro, line 62) `#define NORM_PITCH`
   - `NORM_PRIORITY` (macro, line 63) `#define NORM_PRIORITY`
   - `NORM_SEP` (macro, line 64) `#define NORM_SEP`
-- Depends on: `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/s_sound.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -302,7 +302,7 @@ R_DrawVisSprite
   - `R` (macro, line 99) `#define R(a,b,c,d,e,f,k,m)`
   - `X` (macro, line 288) `#define X(a)`
   - `X` (macro, line 290) `#define X(a)`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/sha1.h`
+- Depends on: `arch/arm64/libc/assert.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/sha1.h`
 
 ## progs/doomgeneric/sha1.h
 - Doc: Copyright(C) 2005-2014 Simon Howard  This program is free software; you can redistribute it...
@@ -329,7 +329,7 @@ R_DrawVisSprite
   - `MUSIC` (macro, line 31) `#define MUSIC(name)`
   - `SOUND` (macro, line 111) `#define SOUND(name, priority)`
   - `SOUND_LINK` (macro, line 113) `#define SOUND_LINK(name, priority, link_id, pitch, volume)`
-- Depends on: `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/sounds.h`
+- Depends on: `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/sounds.h`
 
 ## progs/doomgeneric/sounds.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -400,7 +400,7 @@ STlib_updateBinIcon
 ( st_binicon_t*		bi,
   boolean		refresh )`
   - `automapactive` (variable, line 40) `extern boolean automapactive;`
-- Depends on: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/st_lib.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/st_lib.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/st_lib.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.

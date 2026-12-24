@@ -276,23 +276,10 @@ so the next session reuses the contracts instead of rediscovering them.
    as an nvme drive and asserts the boot marker plus the `present=1`
    builtin wiring; `nvme-class-wrong` and `nvme-present-inverted` die under
    `MATCH="nvme"`.
-- **NVMe queues (`drivers/nvme.c`, Phase 2: admin + one IO pair,
-  read-only).** After the probe the driver quiesces a firmware-left
-  running controller (CC.EN 0, bounded RDY wait; SeaBIOS leaves RDY
-  set), allocates 7 heap pages (admin SQ/CQ, IO SQ/CQ, identify,
-  2-page staging bounce so caller buffers never need page alignment),
-  enables with IOSQES 6 / IOCQES 4 (QEMU refuses 6/6 with Invalid
-  Field: CQEs are 16 bytes), Identifies namespace 1 (LBADS must be 9,
-  NSZE bounds every request), then creates IOCQ/IOSQ and serves
-  `nvme_read_sectors` (1..16 sectors, PRP1/PRP2 into the staging
-  pages, one command in flight per queue, deadline-bounded phase-tag
-  poll, fail-closed past it). Writes stay refused until the
-  journaling design lands, and the block-layer preference stays
-  virtio > usb > IDE, so the legacy data path is untouched. The
-  `nvme` builtin reads LBA 0 and the MiniFS superblock off the queue
-  and checks both magics; the BDD slice attaches the image as an
-  nvme drive and asserts both. `nvme-nsid-zero` and
-  `nvme-opcode-read-wrong` die under `MATCH="nvme"`.
+- **NVMe queues (`drivers/nvme.c`, Phase 3: read and write).** Admin pair plus
+  one IO pair; the driver quiesces a controller the firmware left running, and
+  every wait is bounded. Contract and backend choice: `build-run.md`, "NVMe
+  backend".
 - **UEFI stub (`boot/uefi_stub.c`, `make uefi`, `uefi.img`,
   `scenario_uefi`). A freestanding PE32+ app (i386pep link, no
   gnu-efi) proving entry, ConOut+COM1, the BootServices table, a

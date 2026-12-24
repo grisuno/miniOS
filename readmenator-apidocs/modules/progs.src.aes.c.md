@@ -1,6 +1,6 @@
 # `progs/src/aes.c`
 
-> Source: [progs/src/aes.c:1](../../progs/src/aes.c#L1) | language `c` | coverage 2.9% | [API index](../index.md)
+> Source: [progs/src/aes.c:1](../../progs/src/aes.c#L1) | language `c` | coverage 5.9% | [API index](../index.md)
 
 aes.c - command path AES-256-CTR encryption tools: aes and unaes.
 
@@ -196,7 +196,11 @@ void rewind();
 void *malloc();
 ```
 
+/** Docstring: Allocator names vendored code redirects to the kernel heap. ifndef ARM64_LIBC_STDLIB_H define ARM64_LIBC_STDLIB_H include <stddef.h>
+
 **Returns:** `void *`
+
+> **Inherited:** Documentation from [`malloc`](#malloc) (arch/arm64/libc/stdlib.h:5).
 
 ---
 

@@ -21,6 +21,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`angle_t`](modules/progs.doomgeneric.tables.h.md#angle_t) type_alias in `progs/doomgeneric/tables.h`
 - [`anim_t`](modules/progs.doomgeneric.wi_stuff.c.md#anim_t) struct in `progs/doomgeneric/wi_stuff.c`
 - [`apsse_job`](modules/progs.src.apsse.c.md#apsse_job) struct in `progs/src/apsse.c`
+- [`arm64_frame_t`](modules/arch.arm64.arm64.h.md#arm64_frame_t) struct in `arch/arm64/arm64.h`
 - [`atexit_listentry_s`](modules/progs.doomgeneric.i_system.c.md#atexit_listentry_s) struct in `progs/doomgeneric/i_system.c`
 - [`atexit_listentry_t`](modules/progs.doomgeneric.i_system.c.md#atexit_listentry_t) type_alias in `progs/doomgeneric/i_system.c`
 - [`audio_ops_t`](modules/headers.driver.h.md#audio_ops_t) struct in `headers/driver.h`
@@ -30,9 +31,11 @@ Project types nested under the project types they derive from. External bases ar
 - [`batch_op_t`](modules/headers.batch.h.md#batch_op_t) struct in `headers/batch.h`
 - [`Binding`](modules/progs.lisp.lisp.c.md#binding) type_alias in `progs/lisp/lisp.c`
 - [`Binding`](modules/progs.lisp.lisp.c.md#binding) struct in `progs/lisp/lisp.c`
+- [`blk_header_t`](modules/arch.arm64.devices.c.md#blk_header_t) struct in `arch/arm64/devices.c`
 - [`block_ops_t`](modules/headers.driver.h.md#block_ops_t) struct in `headers/driver.h`
 - [`boolean`](modules/progs.doomgeneric.doomtype.h.md#boolean) type_alias in `progs/doomgeneric/doomtype.h`
 - [`byte`](modules/progs.doomgeneric.doomtype.h.md#byte) type_alias in `progs/doomgeneric/doomtype.h`
+- [`card_t`](modules/drivers.intel_nic.c.md#card_t) struct in `drivers/intel_nic.c`
 - [`castinfo_t`](modules/progs.doomgeneric.f_finale.c.md#castinfo_t) struct in `progs/doomgeneric/f_finale.c`
 - [`channel_t`](modules/progs.doomgeneric.s_sound.c.md#channel_t) struct in `progs/doomgeneric/s_sound.c`
 - [`cheatseq_t`](modules/progs.doomgeneric.m_cheat.h.md#cheatseq_t) struct in `progs/doomgeneric/m_cheat.h`
@@ -50,12 +53,19 @@ Project types nested under the project types they derive from. External bases ar
 - [`color`](modules/progs.doomgeneric.i_video.c.md#color) struct in `progs/doomgeneric/i_video.c`
 - [`column_t`](modules/progs.doomgeneric.v_patch.h.md#column_t) type_alias in `progs/doomgeneric/v_patch.h`
 - [`cond_t`](modules/headers.sync.h.md#cond_t) struct in `headers/sync.h`
+- [`Config`](modules/tools.check_arch_coupling.py.md#config) class in `tools.check_arch_coupling`
 - [`Config`](modules/tools.check_fork_stubs.py.md#config) class in `tools.check_fork_stubs`
 - [`Config`](modules/tools.check_mutant_anchors.py.md#config) class in `tools.check_mutant_anchors`
+- [`Config`](modules/tools.check_no_telemetry.py.md#config) class in `tools.check_no_telemetry`
+- [`Config`](modules/tools.check_one_boot.py.md#config) class in `tools.check_one_boot`
 - [`Config`](modules/tools.check_provenance.py.md#config) class in `tools.check_provenance`
 - [`Config`](modules/tools.check_spin_discipline.py.md#config) class in `tools.check_spin_discipline`
 - [`Config`](modules/tools.check_syscall_sanitize.py.md#config) class in `tools.check_syscall_sanitize`
+- [`Config`](modules/tools.filter_menu.py.md#config) class in `tools.filter_menu`
+- [`Config`](modules/tools.mbr_table.py.md#config) class in `tools.mbr_table`
+- [`Config`](modules/tools.mk_ui_font.py.md#config) class in `tools.mk_ui_font`
 - [`Config`](modules/tools.sign_elf.py.md#config) class in `tools.sign_elf`
+- [`console_turn_t`](modules/headers.kernel.h.md#console_turn_t) struct in `headers/kernel.h`
 - [`cow_entry_t`](modules/kernel.mm.cow.c.md#cow_entry_t) struct in `kernel/mm/cow.c`
 - [`cpu`](modules/headers.sched.h.md#cpu) struct in `headers/sched.h`
 - [`cred_t`](modules/headers.cred.h.md#cred_t) struct in `headers/cred.h`
@@ -71,6 +81,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`desktop_shortcut`](modules/headers.desktop_shortcuts.h.md#desktop_shortcut) struct in `headers/desktop_shortcuts.h`
 - [`device`](modules/headers.driver.h.md#device) struct in `headers/driver.h`
 - [`device_t`](modules/headers.driver.h.md#device_t) type_alias in `headers/driver.h`
+- [`dhcp_reply_t`](modules/headers.dhcp_msg.h.md#dhcp_reply_t) struct in `headers/dhcp_msg.h`
 - [`divline_t`](modules/progs.doomgeneric.p_local.h.md#divline_t) struct in `progs/doomgeneric/p_local.h`
 - [`DoomPwadConfig`](modules/tools.doom_pwad.py.md#doompwadconfig) class in `tools.doom_pwad`
 - [`drawseg_s`](modules/progs.doomgeneric.r_defs.h.md#drawseg_s) struct in `progs/doomgeneric/r_defs.h`
@@ -107,6 +118,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`Elf64_Ehdr`](modules/headers.kernel.h.md#elf64_ehdr) struct in `headers/kernel.h`
 - [`Elf64_Half`](modules/headers.kernel.h.md#elf64_half) type_alias in `headers/kernel.h`
 - [`Elf64_Off`](modules/headers.kernel.h.md#elf64_off) type_alias in `headers/kernel.h`
+- [`Elf64_Phdr`](modules/arch.arm64.user.c.md#elf64_phdr) struct in `arch/arm64/user.c`
 - [`Elf64_Phdr`](modules/kernel.loader.c.md#elf64_phdr) struct in `kernel/loader.c`
 - [`Elf64_Rela`](modules/kernel.loader.c.md#elf64_rela) struct in `kernel/loader.c`
 - [`Elf64_Shdr`](modules/kernel.loader.c.md#elf64_shdr) struct in `kernel/loader.c`
@@ -128,11 +140,16 @@ Project types nested under the project types they derive from. External bases ar
 - [`fat_geo_t`](modules/fs.fat32.c.md#fat_geo_t) struct in `fs/fat32.c`
 - [`FB_BitField`](modules/progs.doomgeneric.i_video.c.md#fb_bitfield) struct in `progs/doomgeneric/i_video.c`
 - [`FB_ScreenInfo`](modules/progs.doomgeneric.i_video.c.md#fb_screeninfo) struct in `progs/doomgeneric/i_video.c`
+- [`fdt_level_t`](modules/drivers.fdt.c.md#fdt_level_t) struct in `drivers/fdt.c`
+- [`fdt_query_t`](modules/drivers.fdt.c.md#fdt_query_t) struct in `drivers/fdt.c`
+- [`FILE`](modules/arch.arm64.libc.stdio.h.md#file) type_alias in `arch/arm64/libc/stdio.h`
 - [`FILE`](modules/progs.topogpt3.topogpt3.c.md#file) struct in `progs/topogpt3/topogpt3.c`
 - [`file_assoc`](modules/progs.file.file.c.md#file_assoc) struct in `progs/file/file.c`
 - [`file_operations`](modules/headers.kernel.h.md#file_operations) type_alias in `headers/kernel.h`
+- [`files_t`](modules/arch.arm64.linux_sys.c.md#files_t) struct in `arch/arm64/linux_sys.c`
 - [`fixed_t`](modules/progs.doomgeneric.m_fixed.h.md#fixed_t) type_alias in `progs/doomgeneric/m_fixed.h`
 - [`fline_t`](modules/progs.doomgeneric.am_map.c.md#fline_t) struct in `progs/doomgeneric/am_map.c`
+- [`font_ext_glyph_t`](modules/progs.font_ext.h.md#font_ext_glyph_t) struct in `progs/font_ext.h`
 - [`fp_slot_t`](modules/progs.src.fptest.c.md#fp_slot_t) struct in `progs/src/fptest.c`
 - [`fpoint_t`](modules/progs.doomgeneric.am_map.c.md#fpoint_t) struct in `progs/doomgeneric/am_map.c`
 - [`FrameDiff`](modules/tools.minios_hyper.py.md#framediff) class in `tools.minios_hyper`
@@ -144,6 +161,8 @@ Project types nested under the project types they derive from. External bases ar
 - [`fsimg_t`](modules/headers.fsimg.h.md#fsimg_t) struct in `headers/fsimg.h`
 - [`futex_bucket_t`](modules/headers.futex.h.md#futex_bucket_t) struct in `headers/futex.h`
 - [`futex_table_t`](modules/kernel.futex.c.md#futex_table_t) struct in `kernel/futex.c`
+- [`fwcfg_dma_t`](modules/arch.arm64.devices.c.md#fwcfg_dma_t) struct in `arch/arm64/devices.c`
+- [`fwcfg_file_t`](modules/arch.arm64.devices.c.md#fwcfg_file_t) struct in `arch/arm64/devices.c`
 - [`gb_voice_t`](modules/progs.pokemon.platform_minios.c.md#gb_voice_t) struct in `progs/pokemon/platform_minios.c`
 - [`GdbChannel`](modules/tools.minios_hyper.py.md#gdbchannel) class in `tools.minios_hyper`
 - [`gf128`](modules/net.tls_crypto.c.md#gf128) struct in `net/tls_crypto.c`
@@ -161,6 +180,8 @@ Project types nested under the project types they derive from. External bases ar
 - [`HyperConfig`](modules/tools.minios_hyper.py.md#hyperconfig) class in `tools.minios_hyper`
 - [`iflag`](modules/headers.tty.h.md#iflag) type_alias in `headers/tty.h`
 - [`Image`](modules/tools.minifs_saves.py.md#image) class in `tools.minifs_saves`
+- [`in_use`](modules/kernel.pty.c.md#in_use) type_alias in `kernel/pty.c`
+- [`input_event_t`](modules/arch.arm64.devices.c.md#input_event_t) struct in `arch/arm64/devices.c`
 - [`intercepts_overrun_t`](modules/progs.doomgeneric.p_maputl.c.md#intercepts_overrun_t) struct in `progs/doomgeneric/p_maputl.c`
 - [`irqflags_t`](modules/headers.spinlock.h.md#irqflags_t) type_alias in `headers/spinlock.h`
 - [`islope_t`](modules/progs.doomgeneric.am_map.c.md#islope_t) struct in `progs/doomgeneric/am_map.c`
@@ -170,7 +191,8 @@ Project types nested under the project types they derive from. External bases ar
 - [`kernel_sigaction_t`](modules/headers.ksignal.h.md#kernel_sigaction_t) struct in `headers/ksignal.h`
 - [`kfd_view`](modules/headers.kernel.h.md#kfd_view) struct in `headers/kernel.h`
 - [`kfd_view_t`](modules/headers.sched.h.md#kfd_view_t) type_alias in `headers/sched.h`
-- [`KFILE`](modules/headers.kernel.h.md#kfile) struct in `headers/kernel.h`
+- [`kfile`](modules/headers.kernel.h.md#kfile) struct in `headers/kernel.h`
+- [`kfile`](modules/headers.pty.h.md#kfile) struct in `headers/pty.h`
 - [`kiovec`](modules/kernel.syscalls.c.md#kiovec) struct in `kernel/syscalls.c`
 - [`kjmpbuf`](modules/headers.kernel.h.md#kjmpbuf) struct in `headers/kernel.h`
 - [`kout_sink`](modules/kernel.cvm_host.c.md#kout_sink) struct in `kernel/cvm_host.c`
@@ -240,9 +262,11 @@ Project types nested under the project types they derive from. External bases ar
 - [`name`](modules/headers.kernel.h.md#name) type_alias in `headers/kernel.h`
 - [`net_addr_t`](modules/progs.doomgeneric.net_defs.h.md#net_addr_t) type_alias in `progs/doomgeneric/net_defs.h`
 - [`net_arp_entry`](modules/net.net.c.md#net_arp_entry) struct in `net/net.c`
+- [`net_config_t`](modules/headers.net.net_config.h.md#net_config_t) struct in `headers/net/net_config.h`
 - [`net_connect_data_t`](modules/progs.doomgeneric.net_defs.h.md#net_connect_data_t) struct in `progs/doomgeneric/net_defs.h`
 - [`net_context_t`](modules/progs.doomgeneric.net_defs.h.md#net_context_t) type_alias in `progs/doomgeneric/net_defs.h`
 - [`net_dns_state`](modules/net.net.c.md#net_dns_state) struct in `net/net.c`
+- [`net_driver`](modules/net.net.c.md#net_driver) struct in `net/net.c`
 - [`net_full_ticcmd_t`](modules/progs.doomgeneric.net_defs.h.md#net_full_ticcmd_t) struct in `progs/doomgeneric/net_defs.h`
 - [`net_gamesettings_t`](modules/progs.doomgeneric.net_defs.h.md#net_gamesettings_t) struct in `progs/doomgeneric/net_defs.h`
 - [`net_module_t`](modules/progs.doomgeneric.net_defs.h.md#net_module_t) type_alias in `progs/doomgeneric/net_defs.h`
@@ -252,6 +276,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`net_ticdiff_t`](modules/progs.doomgeneric.net_defs.h.md#net_ticdiff_t) struct in `progs/doomgeneric/net_defs.h`
 - [`net_udp_dgram`](modules/net.net.c.md#net_udp_dgram) struct in `net/net.c`
 - [`net_udp_sock`](modules/net.net.c.md#net_udp_sock) struct in `net/net.c`
+- [`net_unix_pair`](modules/net.net.c.md#net_unix_pair) struct in `net/net.c`
 - [`net_waitdata_t`](modules/progs.doomgeneric.net_defs.h.md#net_waitdata_t) struct in `progs/doomgeneric/net_defs.h`
 - [`nk_command_buffer`](modules/progs.nuklear.nuklear_minios.h.md#nk_command_buffer) struct in `progs/nuklear/nuklear_minios.h`
 - [`nk_context`](modules/progs.nuklear.nuklear_minios.h.md#nk_context) struct in `progs/nuklear/nuklear_minios.h`
@@ -295,6 +320,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`ps2_state`](modules/progs.freedomui.ps2_keymap.h.md#ps2_state) struct in `progs/freedomui/ps2_keymap.h`
 - [`ps_row`](modules/kernel.shell.c.md#ps_row) struct in `kernel/shell.c`
 - [`pspdef_t`](modules/progs.doomgeneric.p_pspr.h.md#pspdef_t) struct in `progs/doomgeneric/p_pspr.h`
+- [`pty_pair`](modules/kernel.pty.c.md#pty_pair) struct in `kernel/pty.c`
 - [`PwadError`](modules/tools.doom_pwad.py.md#pwaderror) exception in `tools.doom_pwad`(Exception)
 - [`qga_pair`](modules/qga.c.md#qga_pair) struct in `qga.c`
 - [`QMP`](modules/tools.minios_gui.py.md#qmp) class in `tools.minios_gui`
@@ -313,6 +339,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`registry_value_t`](modules/progs.doomgeneric.d_iwad.c.md#registry_value_t) struct in `progs/doomgeneric/d_iwad.c`
 - [`Repo`](modules/tools.update_sources.py.md#repo) class in `tools.update_sources`
 - [`res0`](modules/kernel.sched.c.md#res0) type_alias in `kernel/sched.c`
+- [`row_t`](modules/progs.settings.settings.c.md#row_t) struct in `progs/settings/settings.c`
 - [`RPCError`](modules/mcp.minios_mcp.py.md#rpcerror) exception in `mcp.minios_mcp`(Exception)
 - [`RspCodec`](modules/tools.minios_hyper.py.md#rspcodec) class in `tools.minios_hyper`
 - [`Runtime`](modules/progs.lisp.lisp.c.md#runtime) type_alias in `progs/lisp/lisp.c`
@@ -334,6 +361,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`seg_t`](modules/progs.doomgeneric.r_defs.h.md#seg_t) struct in `progs/doomgeneric/r_defs.h`
 - [`select_pollfd_t`](modules/headers.select_map.h.md#select_pollfd_t) struct in `headers/select_map.h`
 - [`sem_t`](modules/headers.sync.h.md#sem_t) struct in `headers/sync.h`
+- [`set_def_t`](modules/headers.settings_model.h.md#set_def_t) struct in `headers/settings_model.h`
 - [`sfxinfo_struct`](modules/progs.doomgeneric.i_sound.h.md#sfxinfo_struct) struct in `progs/doomgeneric/i_sound.h`
 - [`sfxinfo_t`](modules/progs.doomgeneric.i_sound.h.md#sfxinfo_t) type_alias in `progs/doomgeneric/i_sound.h`
 - [`sg_ksa`](modules/progs.src.sigtest.c.md#sg_ksa) struct in `progs/src/sigtest.c`
@@ -350,6 +378,8 @@ Project types nested under the project types they derive from. External bases ar
 - [`Sint16`](modules/progs.pokemon.minios_stubs.SDL.h.md#sint16) type_alias in `progs/pokemon/minios_stubs/SDL.h`
 - [`Sint32`](modules/progs.pokemon.minios_stubs.SDL.h.md#sint32) type_alias in `progs/pokemon/minios_stubs/SDL.h`
 - [`size`](modules/progs.doomgeneric.z_zone.c.md#size) type_alias in `progs/doomgeneric/z_zone.c`
+- [`sm_entry_t`](modules/headers.startmenu_model.h.md#sm_entry_t) struct in `headers/startmenu_model.h`
+- [`sm_layout_t`](modules/headers.startmenu_model.h.md#sm_layout_t) struct in `headers/startmenu_model.h`
 - [`snctx`](modules/kernel.printf.c.md#snctx) struct in `kernel/printf.c`
 - [`sound_module_t`](modules/progs.doomgeneric.i_sound.h.md#sound_module_t) struct in `progs/doomgeneric/i_sound.h`
 - [`sp_note`](modules/progs.src.secprobe.c.md#sp_note) struct in `progs/src/secprobe.c`
@@ -369,6 +399,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`SurveyConfig`](modules/tools.kernel_feature_survey.py.md#surveyconfig) class in `tools.kernel_feature_survey`
 - [`ps2_key.sym`](modules/progs.freedomui.ps2_keymap.h.md#ps2_key-sym) type_alias in `progs/freedomui/ps2_keymap.h`
 - [`syscall_frame_t`](modules/headers.sched.h.md#syscall_frame_t) struct in `headers/sched.h`
+- [`task_t`](modules/arch.arm64.task.h.md#task_t) struct in `arch/arm64/task.h`
 - [`termwin_t`](modules/kernel.vga_fb.c.md#termwin_t) struct in `kernel/vga_fb.c`
 - [`texpatch_t`](modules/progs.doomgeneric.r_data.c.md#texpatch_t) struct in `progs/doomgeneric/r_data.c`
 - [`textscreen_t`](modules/progs.doomgeneric.f_finale.c.md#textscreen_t) struct in `progs/doomgeneric/f_finale.c`
@@ -382,6 +413,7 @@ Project types nested under the project types they derive from. External bases ar
 - [`ticcmd_t`](modules/progs.doomgeneric.d_ticcmd.h.md#ticcmd_t) struct in `progs/doomgeneric/d_ticcmd.h`
 - [`tick_config_t`](modules/headers.tick.h.md#tick_config_t) struct in `headers/tick.h`
 - [`tick_slot_t`](modules/kernel.tick.c.md#tick_slot_t) struct in `kernel/tick.c`
+- [`time_t`](modules/arch.arm64.libc.time.h.md#time_t) type_alias in `arch/arm64/libc/time.h`
 - [`tls_pubkey`](modules/headers.tls.h.md#tls_pubkey) struct in `headers/tls.h`
 - [`tls_root`](modules/headers.tls.h.md#tls_root) struct in `headers/tls.h`
 - [`tls_seen`](modules/progs.src.lxabi.c.md#tls_seen) type_alias in `progs/src/lxabi.c`
@@ -395,11 +427,17 @@ Project types nested under the project types they derive from. External bases ar
 - [`u8`](modules/boot.uefi_stub.c.md#u8) type_alias in `boot/uefi_stub.c`
 - [`ubk_counters_t`](modules/headers.drivers.usbblk.h.md#ubk_counters_t) struct in `headers/drivers/usbblk.h`
 - [`ubk_disk_t`](modules/drivers.usbblk.c.md#ubk_disk_t) struct in `drivers/usbblk.c`
+- [`ufd_t`](modules/arch.arm64.linux_sys.c.md#ufd_t) struct in `arch/arm64/linux_sys.c`
+- [`ui_font_t`](modules/headers.ui_font.h.md#ui_font_t) struct in `headers/ui_font.h`
 - [`Uint32`](modules/progs.pokemon.minios_stubs.SDL.h.md#uint32) type_alias in `progs/pokemon/minios_stubs/SDL.h`
 - [`Uint64`](modules/progs.pokemon.minios_stubs.SDL.h.md#uint64) type_alias in `progs/pokemon/minios_stubs/SDL.h`
 - [`Uint8`](modules/progs.pokemon.minios_stubs.SDL.h.md#uint8) type_alias in `progs/pokemon/minios_stubs/SDL.h`
+- [`uintn`](modules/boot.uefi_stub.c.md#uintn) type_alias in `boot/uefi_stub.c`
+- [`uregion_t`](modules/arch.arm64.user.c.md#uregion_t) struct in `arch/arm64/user.c`
 - [`usbhid_counters_t`](modules/headers.drivers.usbhid.h.md#usbhid_counters_t) struct in `headers/drivers/usbhid.h`
 - [`usbhid_dev_t`](modules/drivers.usbhid.c.md#usbhid_dev_t) struct in `drivers/usbhid.c`
+- [`uspace`](modules/arch.arm64.user.c.md#uspace) struct in `arch/arm64/user.c`
+- [`uspace_t`](modules/arch.arm64.user.h.md#uspace_t) type_alias in `arch/arm64/user.h`
 - [`v1`](modules/progs.doomgeneric.r_defs.h.md#v1) type_alias in `progs/doomgeneric/r_defs.h`
 - [`vblk_req_t`](modules/drivers.virtio_blk.c.md#vblk_req_t) struct in `drivers/virtio_blk.c`
 - [`vertex_t`](modules/progs.doomgeneric.r_defs.h.md#vertex_t) struct in `progs/doomgeneric/r_defs.h`
@@ -414,6 +452,9 @@ Project types nested under the project types they derive from. External bases ar
 - [`vma_ctx_t`](modules/headers.vma.h.md#vma_ctx_t) struct in `headers/vma.h`
 - [`vma_node`](modules/headers.vma.h.md#vma_node) struct in `headers/vma.h`
 - [`vma_view_t`](modules/headers.vma.h.md#vma_view_t) struct in `headers/vma.h`
+- [`vmmio_desc_t`](modules/headers.drivers.virtio_mmio.h.md#vmmio_desc_t) struct in `headers/drivers/virtio_mmio.h`
+- [`vmmio_t`](modules/headers.drivers.virtio_mmio.h.md#vmmio_t) struct in `headers/drivers/virtio_mmio.h`
+- [`vmmio_used_t`](modules/headers.drivers.virtio_mmio.h.md#vmmio_used_t) struct in `headers/drivers/virtio_mmio.h`
 - [`vnode_t`](modules/headers.kernel.h.md#vnode_t) type_alias in `headers/kernel.h`
 - [`wad_file_class_t`](modules/progs.doomgeneric.w_file.h.md#wad_file_class_t) struct in `progs/doomgeneric/w_file.h`
 - [`wad_file_t`](modules/progs.doomgeneric.w_file.h.md#wad_file_t) type_alias in `progs/doomgeneric/w_file.h`

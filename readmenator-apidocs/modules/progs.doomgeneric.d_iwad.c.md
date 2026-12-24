@@ -22,6 +22,9 @@ flowchart LR
     n_progs_doomgeneric_d_iwad_c__D_FindWADByName(["D_FindWADByName"])
     n_progs_doomgeneric_d_iwad_c__D_FindIWAD(["D_FindIWAD"])
     n_progs_doomgeneric_d_iwad_c__D_FindAllIWADs(["D_FindAllIWADs"])
+    n_progs_doomgeneric_d_iwad_c__STEAM_BFG_GUS_PATCHES(["STEAM_BFG_GUS_PATCHES"])
+    n_arch_arm64_libc_stdlib_h__free["stdlib.free"]
+    n_arch_arm64_libc_stdlib_h__malloc["stdlib.malloc"]
     n_progs_doomgeneric_m_misc_c__M_FileExists["m_misc.M_FileExists"]
     n_progs_doomgeneric_m_misc_h__M_StringJoin["m_misc.M_StringJoin"]
     n_progs_doomgeneric_i_system_h__I_Error["i_system.I_Error"]
@@ -33,10 +36,14 @@ flowchart LR
     n_progs_doomgeneric_d_iwad_c__D_TryFindWADByName --> n_progs_doomgeneric_d_iwad_c__D_FindWADByName
     n_progs_doomgeneric_d_iwad_c__D_FindIWAD --> n_progs_doomgeneric_d_iwad_c__D_FindWADByName
     n_progs_doomgeneric_d_iwad_c__D_FindAllIWADs --> n_progs_doomgeneric_d_iwad_c__D_FindWADByName
+    n_progs_doomgeneric_d_iwad_c__STEAM_BFG_GUS_PATCHES -.-> n_arch_arm64_libc_stdlib_h__free
+    n_progs_doomgeneric_d_iwad_c__STEAM_BFG_GUS_PATCHES -.-> n_arch_arm64_libc_stdlib_h__malloc
+    n_progs_doomgeneric_d_iwad_c__D_FindWADByName -.-> n_arch_arm64_libc_stdlib_h__free
     n_progs_doomgeneric_d_iwad_c__D_FindWADByName -.-> n_progs_doomgeneric_m_misc_c__M_FileExists
     n_progs_doomgeneric_d_iwad_c__D_FindWADByName -.-> n_progs_doomgeneric_m_misc_h__M_StringJoin
     n_progs_doomgeneric_d_iwad_c__D_FindIWAD -.-> n_progs_doomgeneric_i_system_h__I_Error
     n_progs_doomgeneric_d_iwad_c__D_FindIWAD -.-> n_progs_doomgeneric_m_argv_h__M_CheckParmWithArgs
+    n_progs_doomgeneric_d_iwad_c__D_FindAllIWADs -.-> n_arch_arm64_libc_stdlib_h__malloc
     n_progs_doomgeneric_d_iwad_c__D_FindAllIWADs -.-> n_progs_doomgeneric_doomtype_h__arrlen
     n_progs_doomgeneric_d_iwad_c__D_SaveGameIWADName -.-> n_progs_doomgeneric_doomtype_h__arrlen
     n_progs_doomgeneric_d_iwad_c__D_SuggestIWADName -.-> n_progs_doomgeneric_doomtype_h__arrlen
@@ -77,7 +84,7 @@ char *D_FindWADByName(char *name)
 
 **Returns:** `char *`
 
-*Calls:* [`M_FileExists`](progs.doomgeneric.m_misc.c.md#m_fileexists), [`M_StringJoin`](progs.doomgeneric.m_misc.h.md#m_stringjoin)
+*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free), [`M_FileExists`](progs.doomgeneric.m_misc.c.md#m_fileexists), [`M_StringJoin`](progs.doomgeneric.m_misc.h.md#m_stringjoin)
 
 *Called by:* [`D_FindAllIWADs`](#d_findalliwads), [`D_FindIWAD`](#d_findiwad), [`D_TryFindWADByName`](#d_tryfindwadbyname)
 
@@ -146,7 +153,7 @@ const iwad_t **D_FindAllIWADs(int mask)
 
 **Returns:** `iwad_t **`
 
-*Calls:* [`D_FindWADByName`](#d_findwadbyname), [`arrlen`](progs.doomgeneric.doomtype.h.md#arrlen)
+*Calls:* [`malloc`](arch.arm64.libc.stdlib.h.md#malloc), [`D_FindWADByName`](#d_findwadbyname), [`arrlen`](progs.doomgeneric.doomtype.h.md#arrlen)
 
 ---
 
@@ -289,5 +296,7 @@ char *D_SuggestGameName(GameMission_t mission, GameMode_t mode)
 ```c
 #define STEAM_BFG_GUS_PATCHES
 ```
+
+*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free), [`malloc`](arch.arm64.libc.stdlib.h.md#malloc)
 
 ---

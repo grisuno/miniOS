@@ -48,7 +48,7 @@ void sb_init(void)
 
 ========== Scrollback ring (kernel/scrollback.c) ==========
 
-> **Inherited:** Documentation from [`sb_init`](#sb_init) (headers/kernel.h:120).
+> **Inherited:** Documentation from [`sb_init`](#sb_init) (headers/kernel.h:69).
 
 *Called by:* [`sb_capture_row0`](#sb_capture_row0)
 

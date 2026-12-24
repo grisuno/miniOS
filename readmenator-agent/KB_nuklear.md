@@ -65,7 +65,7 @@
   - `OP_LEA_DATA` (macro, line 68) `#define OP_LEA_DATA`
   - `OP_HALT` (macro, line 69) `#define OP_HALT`
   - `CVM_MAX_NODES` (macro, line 71) `#define CVM_MAX_NODES`
-- Depends on: `kernel/string.c`, `progs/nuklear/cvm_emit.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/nuklear/cvm_emit.h`
 
 ## progs/nuklear/cvm_emit.h
 - Doc: — node-graph compiler for CVM (cvm2 module format v2).
@@ -84,7 +84,9 @@
 - Doc: font8x8 - shared 8x8 bitmap font for MiniOS ring-3 graphics programs.
 - Layer: utility
 - Language: c
-- Depends on: `progs/nuklear/nuklear_minios.h`
+- Symbols:
+  - `nk_glyph_cp` (function, line 114) `const uint8_t *nk_glyph_cp(unsigned long cp)`
+- Depends on: `progs/font_ext.h`, `progs/nuklear/nuklear_minios.h`
 
 ## progs/nuklear/node_editor.c
 - Doc: — visual low-code editor that compiles to CVM bytecode.
@@ -126,70 +128,74 @@
   - `PIN_DIAM` (macro, line 517) `#define PIN_DIAM`
   - `BEZIER_PAD` (macro, line 518) `#define BEZIER_PAD`
   - `GRID_SIZE` (macro, line 519) `#define GRID_SIZE`
-- Depends on: `kernel/string.c`, `progs/minios_abi.h`, `progs/nuklear/cvm_emit.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/sys/types.h`, `progs/minios_abi.h`, `progs/nuklear/cvm_emit.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
 
 ## progs/nuklear/nuklear_minios.c
 - Doc: — MiniOS platform layer for Nuklear.
 - Layer: utility
 - Language: c
 - Symbols:
-  - `nk_sys_time_ms` (function, line 33) `long nk_sys_time_ms(void)`
-  - `nk_sys_kbd` (function, line 38) `long nk_sys_kbd(void)`
-  - `nk_sys_palette` (function, line 43) `long nk_sys_palette(const unsigned char *pal)`
-  - `nk_sys_kbd_raw` (function, line 48) `long nk_sys_kbd_raw(int on)`
-  - `nk_sys_getpid` (function, line 53) `long nk_sys_getpid(void)`
-  - `nk_client_probe` (function, line 72) `static int nk_client_probe(void)`
-  - `nk_sys_vga_mode` (function, line 114) `long nk_sys_vga_mode(int on)`
-  - `nk_sys_fb_info` (function, line 121) `long nk_sys_fb_info(int *w, int *h, int *pitch)`
-  - `nk_sys_fb_info_rgb` (function, line 137) `static long nk_sys_fb_info_rgb(int *w, int *h, int *pitch, int *rgb)`
-  - `nk_rgb_available` (function, line 147) `int nk_rgb_available(void)`
-  - `rgb256_prepare` (function, line 162) `static void rgb256_prepare(void)`
-  - `nk_idx_to_rgb` (function, line 170) `void nk_idx_to_rgb(int idx, unsigned char *r, unsigned char *g,
+  - `nk_sys_time_ms` (function, line 36) `long nk_sys_time_ms(void)`
+  - `nk_sys_kbd` (function, line 41) `long nk_sys_kbd(void)`
+  - `nk_sys_palette` (function, line 46) `long nk_sys_palette(const unsigned char *pal)`
+  - `nk_sys_kbd_raw` (function, line 51) `long nk_sys_kbd_raw(int on)`
+  - `nk_sys_getpid` (function, line 56) `long nk_sys_getpid(void)`
+  - `nk_client_probe` (function, line 75) `static int nk_client_probe(void)`
+  - `nk_sys_vga_mode` (function, line 117) `long nk_sys_vga_mode(int on)`
+  - `nk_sys_fb_info` (function, line 124) `long nk_sys_fb_info(int *w, int *h, int *pitch)`
+  - `nk_sys_fb_info_rgb` (function, line 138) `static long nk_sys_fb_info_rgb(int *w, int *h, int *pitch, int *rgb)`
+  - `nk_rgb_available` (function, line 144) `int nk_rgb_available(void)`
+  - `rgb256_prepare` (function, line 159) `static void rgb256_prepare(void)`
+  - `nk_idx_to_rgb` (function, line 167) `void nk_idx_to_rgb(int idx, unsigned char *r, unsigned char *g,
                    unsigned char *b)`
-  - `cur_set` (function, line 186) `static void cur_set(struct nk_color c)`
-  - `cur_bg_set` (function, line 190) `static void cur_bg_set(struct nk_color c)`
-  - `nk_sys_mouse` (function, line 193) `long nk_sys_mouse(int *xybw)`
-  - `nk_sys_mouse_badptr` (function, line 198) `long nk_sys_mouse_badptr(void)`
-  - `nk_client_hash` (function, line 216) `static unsigned nk_client_hash(const unsigned char *p, unsigned n)`
-  - `nk_client_publish` (function, line 227) `static int nk_client_publish(void)`
-  - `nk_sys_nk_frame` (function, line 280) `long nk_sys_nk_frame(int *origin)`
-  - `nk_mirror_box` (function, line 314) `static void nk_mirror_box(char *dst, int cap)`
-  - `nk_mirror_emit` (function, line 335) `static int nk_mirror_emit(const char *box, unsigned seq,
+  - `cur_set` (function, line 183) `static void cur_set(struct nk_color c)`
+  - `cur_bg_set` (function, line 187) `static void cur_bg_set(struct nk_color c)`
+  - `nk_sys_mouse` (function, line 190) `long nk_sys_mouse(int *xybw)`
+  - `nk_sys_mouse_badptr` (function, line 195) `long nk_sys_mouse_badptr(void)`
+  - `nk_client_hash` (function, line 212) `static unsigned nk_client_hash(const unsigned char *p, unsigned n)`
+  - `nk_client_publish` (function, line 223) `static int nk_client_publish(void)`
+  - `nk_sys_nk_frame` (function, line 276) `long nk_sys_nk_frame(int *origin)`
+  - `nk_mirror_box` (function, line 310) `static void nk_mirror_box(char *dst, int cap)`
+  - `nk_mirror_emit` (function, line 331) `static int nk_mirror_emit(const char *box, unsigned seq,
         const unsigned char *msg, int mlen)`
-  - `nk_mirror_tick` (function, line 352) `static void nk_mirror_tick(void)`
-  - `nk_sys_gfx_set_title` (function, line 409) `long nk_sys_gfx_set_title(const char *t)`
-  - `nk_build_palette` (function, line 418) `void nk_build_palette(unsigned char *pal768)`
-  - `pal_prepare` (function, line 427) `static void pal_prepare(void)`
-  - `col_to_idx` (function, line 438) `static int col_to_idx(struct nk_color c)`
-  - `set_clip` (function, line 469) `static void set_clip(int x, int y, int w, int h)`
-  - `px` (function, line 479) `static void px(int x, int y, int c)`
-  - `px_bg` (function, line 492) `static void px_bg(int x, int y, int c)`
-  - `px_idx` (function, line 506) `static void px_idx(int x, int y, int c)`
-  - `fill_rect` (function, line 522) `static void fill_rect(int x, int y, int w, int h, int c)`
-  - `draw_line` (function, line 529) `static void draw_line(int x0, int y0, int x1, int y1, int th, int c)`
-  - `fill_circle` (function, line 547) `static void fill_circle(int cx, int cy, int r, int c)`
-  - `stroke_circle` (function, line 553) `static void stroke_circle(int cx, int cy, int r, int th, int c)`
-  - `fill_poly` (function, line 571) `static void fill_poly(int *xs, int *ys, int n, int c)`
-  - `stroke_poly` (function, line 594) `static void stroke_poly(int *xs, int *ys, int n, int th, int c)`
-  - `draw_text` (function, line 601) `static void draw_text(int x, int y, const char *s, int len, int fg, int bg)`
-  - `draw_arc` (function, line 615) `static void draw_arc(int cx, int cy, int r, float a0, float a1,
+  - `nk_mirror_tick` (function, line 348) `static void nk_mirror_tick(void)`
+  - `nk_sys_gfx_set_title` (function, line 405) `long nk_sys_gfx_set_title(const char *t)`
+  - `nk_build_palette` (function, line 414) `void nk_build_palette(unsigned char *pal768)`
+  - `pal_prepare` (function, line 423) `static void pal_prepare(void)`
+  - `col_to_idx` (function, line 434) `static int col_to_idx(struct nk_color c)`
+  - `set_clip` (function, line 465) `static void set_clip(int x, int y, int w, int h)`
+  - `px` (function, line 475) `static void px(int x, int y, int c)`
+  - `px_bg` (function, line 488) `static void px_bg(int x, int y, int c)`
+  - `px_idx` (function, line 502) `static void px_idx(int x, int y, int c)`
+  - `fill_rect` (function, line 518) `static void fill_rect(int x, int y, int w, int h, int c)`
+  - `draw_line` (function, line 525) `static void draw_line(int x0, int y0, int x1, int y1, int th, int c)`
+  - `fill_circle` (function, line 543) `static void fill_circle(int cx, int cy, int r, int c)`
+  - `stroke_circle` (function, line 549) `static void stroke_circle(int cx, int cy, int r, int th, int c)`
+  - `fill_poly` (function, line 567) `static void fill_poly(int *xs, int *ys, int n, int c)`
+  - `stroke_poly` (function, line 595) `static void stroke_poly(int *xs, int *ys, int n, int th, int c)`
+  - `draw_text` (function, line 602) `static void draw_text(int x, int y, const char *s, int len, int fg, int bg)`
+  - `px_cover` (function, line 628) `static void px_cover(int x, int y, int c, unsigned a)`
+  - `draw_ui_text` (function, line 640) `static void draw_ui_text(int x, int y, const char *s, int len, int fg)`
+  - `draw_arc` (function, line 658) `static void draw_arc(int cx, int cy, int r, float a0, float a1,
                      int filled, ...`
-  - `nk_rasterize` (function, line 636) `void nk_rasterize(struct nk_context *ctx)`
-  - `nk_foreach` (function, line 641) `nk_foreach(cmd, ctx)`
-  - `nk_minios_font_width` (function, line 813) `static float nk_minios_font_width(nk_handle handle, float height,
+  - `nk_rasterize` (function, line 679) `void nk_rasterize(struct nk_context *ctx)`
+  - `nk_foreach` (function, line 684) `nk_foreach(cmd, ctx)`
+  - `nk_minios_font_width` (function, line 859) `static float nk_minios_font_width(nk_handle handle, float height,
                                ...`
-  - `nk_minios_font` (function, line 819) `struct nk_user_font nk_minios_font(void)`
-  - `feed_key` (function, line 854) `static void feed_key(struct nk_context *ctx, enum nk_keys key, int down)`
-  - `nk_set_scancode_hook` (function, line 861) `void nk_set_scancode_hook(nk_scancode_cb cb, void *ud)`
-  - `handle_scancode` (function, line 866) `static void handle_scancode(struct nk_context *ctx, unsigned char sc)`
-  - `nk_client_poll` (function, line 914) `static void nk_client_poll(struct nk_context *ctx)`
-  - `nk_poll_input` (function, line 961) `void nk_poll_input(struct nk_context *ctx)`
-  - `nk_set_window_origin` (function, line 1000) `void nk_set_window_origin(int x, int y)`
-  - `nk_quit_requested` (function, line 1008) `int nk_quit_requested(void)`
+  - `nk_minios_font` (function, line 865) `struct nk_user_font nk_minios_font(void)`
+  - `nk_ui_font_width` (function, line 873) `static float nk_ui_font_width(nk_handle handle, float height, const char *text, int len)`
+  - `nk_ui_font` (function, line 887) `struct nk_user_font nk_ui_font(void)`
+  - `feed_key` (function, line 931) `static void feed_key(struct nk_context *ctx, enum nk_keys key, int down)`
+  - `nk_set_scancode_hook` (function, line 938) `void nk_set_scancode_hook(nk_scancode_cb cb, void *ud)`
+  - `handle_scancode` (function, line 943) `static void handle_scancode(struct nk_context *ctx, unsigned char sc)`
+  - `nk_client_poll` (function, line 991) `static void nk_client_poll(struct nk_context *ctx)`
+  - `nk_poll_input` (function, line 1038) `void nk_poll_input(struct nk_context *ctx)`
+  - `nk_set_window_origin` (function, line 1077) `void nk_set_window_origin(int x, int y)`
+  - `nk_quit_requested` (function, line 1085) `int nk_quit_requested(void)`
   - `list` (function, line 4) `* abstract draw command list (nk__begin/nk__next);`
-  - `program_invocation_short_name` (variable, line 27) `extern char *program_invocation_short_name;`
+  - `program_invocation_short_name` (variable, line 28) `extern char *program_invocation_short_name;`
   - `NK_IMPLEMENTATION` (macro, line 17) `#define NK_IMPLEMENTATION`
-- Depends on: `kernel/string.c`, `progs/nk_palette.h`, `progs/nuklear/nuklear_minios.h`, `progs/wl/wl_client.h`, `progs/wl/wl_mbox.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/ui_font.h`, `progs/minios_call.h`, `progs/nk_palette.h`, `progs/nuklear/nuklear_minios.h`, `progs/utf8.h`, `progs/wl/wl_client.h`, `progs/wl/wl_mbox.h`
 
 ## progs/nuklear/nuklear_minios.h
 - Doc: — MiniOS platform layer for Nuklear.
@@ -199,34 +205,37 @@
   - `nk_context` (struct, line 20)
   - `nk_user_font` (struct, line 21)
   - `nk_command_buffer` (struct, line 22)
-  - `nk_minios_img` (struct, line 74)
+  - `nk_minios_img` (struct, line 86)
   - `nk_rgb_available` (function, line 33) `int nk_rgb_available(void);`
   - `nk_idx_to_rgb` (function, line 37) `void nk_idx_to_rgb(int idx, unsigned char *r, unsigned char *g, unsigned char *b);`
-  - `nk_sys_time_ms` (function, line 41) `long nk_sys_time_ms(void);`
-  - `nk_sys_kbd` (function, line 42) `long nk_sys_kbd(void);`
-  - `nk_sys_palette` (function, line 43) `long nk_sys_palette(const unsigned char *pal768);`
-  - `nk_sys_kbd_raw` (function, line 44) `long nk_sys_kbd_raw(int on);`
-  - `nk_sys_vga_mode` (function, line 45) `long nk_sys_vga_mode(int on);`
-  - `nk_sys_fb_info` (function, line 46) `long nk_sys_fb_info(int *w, int *h, int *pitch);`
-  - `nk_sys_mouse` (function, line 47) `long nk_sys_mouse(int *xybw);`
-  - `nk_sys_mouse_badptr` (function, line 51) `long nk_sys_mouse_badptr(void);`
-  - `nk_sys_nk_frame` (function, line 52) `long nk_sys_nk_frame(int *origin);`
-  - `nk_sys_gfx_set_title` (function, line 53) `long nk_sys_gfx_set_title(const char *t);`
-  - `nk_build_palette` (function, line 57) `void nk_build_palette(unsigned char *pal768);`
-  - `nk_minios_font` (function, line 63) `struct nk_user_font nk_minios_font(void);`
-  - `nk_rasterize` (function, line 66) `void nk_rasterize(struct nk_context *ctx);`
-  - `SYS_NK_FRAME` (function, line 85) `* SYS_NK_FRAME (nk_set_window_origin). */ void nk_set_window_origin(int x, int y);`
-  - `nk_poll_input` (function, line 87) `void nk_poll_input(struct nk_context *ctx);`
-  - `nk_quit_requested` (function, line 92) `int nk_quit_requested(void);`
-  - `nk_set_scancode_hook` (function, line 101) `void nk_set_scancode_hook(nk_scancode_cb cb, void *ud);`
+  - `nk_sys_time_ms` (function, line 46) `long nk_sys_time_ms(void);`
+  - `nk_sys_kbd` (function, line 47) `long nk_sys_kbd(void);`
+  - `nk_sys_palette` (function, line 48) `long nk_sys_palette(const unsigned char *pal768);`
+  - `nk_sys_kbd_raw` (function, line 49) `long nk_sys_kbd_raw(int on);`
+  - `nk_sys_vga_mode` (function, line 50) `long nk_sys_vga_mode(int on);`
+  - `nk_sys_fb_info` (function, line 51) `long nk_sys_fb_info(int *w, int *h, int *pitch);`
+  - `nk_sys_mouse` (function, line 52) `long nk_sys_mouse(int *xybw);`
+  - `nk_sys_mouse_badptr` (function, line 56) `long nk_sys_mouse_badptr(void);`
+  - `nk_sys_nk_frame` (function, line 57) `long nk_sys_nk_frame(int *origin);`
+  - `nk_sys_gfx_set_title` (function, line 58) `long nk_sys_gfx_set_title(const char *t);`
+  - `nk_build_palette` (function, line 62) `void nk_build_palette(unsigned char *pal768);`
+  - `set` (function, line 68) `* extended set (font_ext.h) for UTF-8 text, '?' for the rest. */ const uint8_t *nk_glyph_cp(unsigned long cp);`
+  - `nk_minios_font` (function, line 72) `struct nk_user_font nk_minios_font(void);`
+  - `nk_ui_font` (function, line 75) `struct nk_user_font nk_ui_font(void);`
+  - `nk_rasterize` (function, line 78) `void nk_rasterize(struct nk_context *ctx);`
+  - `SYS_NK_FRAME` (function, line 97) `* SYS_NK_FRAME (nk_set_window_origin). */ void nk_set_window_origin(int x, int y);`
+  - `nk_poll_input` (function, line 99) `void nk_poll_input(struct nk_context *ctx);`
+  - `nk_quit_requested` (function, line 104) `int nk_quit_requested(void);`
+  - `nk_set_scancode_hook` (function, line 113) `void nk_set_scancode_hook(nk_scancode_cb cb, void *ud);`
   - `NUKLEAR_MINIOS_H` (macro, line 2) `#define NUKLEAR_MINIOS_H`
   - `NK_W` (macro, line 24) `#define NK_W`
   - `NK_H` (macro, line 25) `#define NK_H`
   - `NK_BACKBUF` (macro, line 26) `#define NK_BACKBUF`
   - `NK_RGB_BUF` (macro, line 30) `#define NK_RGB_BUF`
-  - `NK_MINIOS_IMG_MAX` (macro, line 73) `#define NK_MINIOS_IMG_MAX`
+  - `NK_MINIOS_MEMORY` (macro, line 43) `#define NK_MINIOS_MEMORY`
+  - `NK_MINIOS_IMG_MAX` (macro, line 85) `#define NK_MINIOS_IMG_MAX`
 - Depends on: `progs/minios_abi.h`
-- Imported by: `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/nuklear/font8x8.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_minios.c`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/vedit/vedit.c`
+- Imported by: `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/nuklear/font8x8.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_minios.c`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/settings/settings.c`, `progs/vedit/vedit.c`
 
 ## progs/nuklear/nuklear_theme.c
 - Doc: Docstring: shared Nuklear theme loader, linked by every NK app.
@@ -241,7 +250,7 @@
   - `nk_theme_probe` (function, line 105) `int nk_theme_probe(const char *name, unsigned char rgb[NK_THEME_KEY_COUNT][3])`
   - `nk_theme_apply` (function, line 141) `int nk_theme_apply(struct nk_context *ctx, const char *name)`
   - `X` (macro, line 21) `#define X(k, i)`
-- Depends on: `kernel/string.c`, `progs/nuklear/nuklear_theme.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/nuklear/nuklear_theme.h`
 
 ## progs/nuklear/nuklear_theme.h
 - Doc: Docstring: shared Nuklear theme contract for every MiniOS NK app.
@@ -261,4 +270,4 @@
   - `NK_THEME_DEFAULT` (macro, line 20) `#define NK_THEME_DEFAULT`
   - `NK_THEME_KEY_LIST` (macro, line 23) `#define NK_THEME_KEY_LIST`
   - `NK_THEME_KEY_COUNT` (macro, line 57) `#define NK_THEME_KEY_COUNT`
-- Imported by: `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_theme.c`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/vedit/vedit.c`, `tests/test_theme.c`
+- Imported by: `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_theme.c`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/settings/settings.c`, `progs/vedit/vedit.c`, `tests/test_theme.c`

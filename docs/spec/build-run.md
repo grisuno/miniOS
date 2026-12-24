@@ -118,16 +118,13 @@ The image is attached as an IDE disk. The boot path uses INT 13h extended
 
 ### USB sticks, `os.iso` and VirtualBox
 
-`os.usb.img` is `os.img` plus a one-partition MBR table (the partition
-starts at LBA 2048; the stage 1 code ends before the partition area, so
-nothing executable is overwritten, and the loader reads raw LBAs and
-ignores the table, so booting is unchanged); `os.iso` is that same raw disk
-image renamed for distribution. It is not an ISO9660 filesystem and carries no
-El Torito CD boot record and no UEFI loader, so it must always be written
-in DD mode (`make usb USB=/dev/sdX`, Rufus in DD mode, Balena Etcher) and
-never as an ISO-mode CD. For the same reason VirtualBox must attach the
-image as a hard disk (`make vdi`, then attach `os.vdi` on IDE/SATA), never
-as an optical drive: a virtual CD device expects ISO9660 and will not boot.
+`os.usb.img` is a copy of `os.img`, which already carries its partition table
+and a UEFI system partition (`boot-memory.md`), so the stick boots on BIOS and
+UEFI machines; `os.iso` is the same raw disk image renamed for distribution. It
+is not an ISO9660 filesystem, so it must always be written in DD mode (`make
+usb USB=/dev/sdX`, Rufus in DD mode, Balena Etcher) and never as an ISO-mode
+CD. For the same reason VirtualBox must attach the image as a hard disk (`make
+vdi`, then attach `os.vdi` on IDE/SATA), never as an optical drive.
 `make usb` refuses the disk holding the running root filesystem and any
 target smaller than the image, and asks for `YES` before writing.
 
@@ -179,7 +176,7 @@ file under test is always the stock `os.usb.img`.
 | VirtualBox | `make vdi`, attach `os.vdi` as IDE/SATA hard disk (or `make vb`, which builds the VDI and boots it) | boots (optical attach does not, see above; networking is unavailable, see below) |
 | VMware | `qemu-img convert -O vmdk os.usb.img os.vmdk`, attach as IDE hard disk | to be tested |
 | GNOME Boxes / virt-manager | attach `os.usb.img` directly as an existing IDE disk image | to be tested |
-| Real hardware (USB) | `make usb USB=/dev/sdX`, Legacy/CSM boot, Secure Boot off, USB-HDD first | to be tested |
+| Real hardware (USB) | `make usb USB=/dev/sdX`, UEFI or Legacy boot, Secure Boot off | to be tested |
 
 VirtualBox 7 dropped the rtl8139 NIC type, so the guest NIC is the default
 NAT device, `net/rtl8139.c` reports the NIC absent (fail closed) and
@@ -245,6 +242,25 @@ hardware invisible:
   mapping, so on a machine with xHCI plus a disk controller the second
   driver failed closed. It now hands out one window per call (512 per
   device PDPT slot, never reused). Pinned by `ahci-kmm-single-window`.
+
+### NVMe backend (`drivers/nvme.c`)
+Read, write and flush on namespace 1 with one IO queue pair, commands of up to
+32 KB through staging pages and a PRP list, limited by the controller's MDTS.
+The readiness timeout is the controller's own (CAP.TO). 512-byte LBA formats
+only. The block layer uses NVMe when no other disk answered, or when it holds
+MiniFS and the disk that answered does not.
+
+### Boot matrix (checked by hand under QEMU/KVM, 2 CPUs)
+| Disk | BIOS | UEFI |
+|------|------|------|
+| IDE | yes | yes |
+| SATA (AHCI) | yes | yes |
+| NVMe | yes, below 4 GB of RAM (SeaBIOS limit) | yes, also with 8 GB on q35 |
+| USB (xHCI) | yes | yes |
+| virtio | yes | yes |
+
+No physical machine has been tried yet. Secure Boot must be off: the loader is
+not signed.
 
 ### Road to real hardware
 

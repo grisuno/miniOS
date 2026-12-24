@@ -1,5 +1,5 @@
-# Subsystem: tests (page 1 of 2)
-Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
+# Subsystem: tests (page 1 of 3)
+Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md), [KB_tests_p3.md](KB_tests_p3.md)
 
 ## tests/host_aes.sh
 - Doc: host-side verification for the AES-256-CTR command tools.
@@ -28,7 +28,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
 - Symbols:
   - `expect` (function, line 16) `static void expect(const char *name, const char *manifest, int want)`
   - `main` (function, line 25) `int main(void)`
-- Depends on: `headers/abi.h`, `progs/minios_abi.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `headers/abi.h`, `progs/minios_abi.h`
 
 ## tests/test_acpi.c
 - Doc: host suite for the pure ACPI parser in kernel/acpi.c
@@ -69,7 +69,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `LAPIC_DEFAULT` (macro, line 21) `#define LAPIC_DEFAULT`
   - `IOAPIC_ADDR` (macro, line 22) `#define IOAPIC_ADDR`
   - `CHECK` (macro, line 28) `#define CHECK(c, m)`
-- Depends on: `headers/acpi.h`, `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/acpi.h`
 
 ## tests/test_arena.c
 - Doc: Docstring: host test for the bump arena (make test-arena).
@@ -78,7 +78,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
 - Symbols:
   - `main` (function, line 23) `int main(void)`
   - `CHECK` (macro, line 14) `#define CHECK(cond, msg)`
-- Depends on: `headers/arena.h`, `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/arena.h`
 
 ## tests/test_batch.c
 - Doc: Docstring: Host test for kernel/batch.c (make test-batch).
@@ -88,7 +88,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `stub_dispatch` (function, line 24) `static long stub_dispatch(uint32_t opcode)`
   - `main` (function, line 31) `int main(void)`
   - `CHECK` (macro, line 17) `#define CHECK(cond, msg)`
-- Depends on: `headers/batch.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `headers/batch.h`
 
 ## tests/test_blur.c
 - Doc: Docstring: Host test for headers/wm_blur.h (make test-blur).
@@ -99,7 +99,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `CHECK` (macro, line 19) `#define CHECK(cond, msg)`
   - `GRID_W` (macro, line 26) `#define GRID_W`
   - `GRID_H` (macro, line 27) `#define GRID_H`
-- Depends on: `headers/wm_blur.h`, `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/wm_blur.h`
 
 ## tests/test_chrome.c
 - Doc: Docstring: Host test for headers/wm_chrome.h (make test-chrome).
@@ -108,7 +108,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
 - Symbols:
   - `main` (function, line 23) `int main(void)`
   - `CHECK` (macro, line 16) `#define CHECK(cond, msg)`
-- Depends on: `headers/wm_chrome.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `headers/wm_chrome.h`
 
 ## tests/test_cred.c
 - Doc: Docstring: Host test for kernel/cred.c (make test-cred).
@@ -128,7 +128,24 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `test_groups` (function, line 161) `static void test_groups(void)`
   - `main` (function, line 179) `int main(void)`
   - `CHECK` (macro, line 17) `#define CHECK(cond, msg)`
-- Depends on: `headers/cred.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `headers/cred.h`
+
+## tests/test_dhcp.c
+- Doc: Docstring: test_dhcp.c -- host proof of the DHCP message code against good, damaged and hostile...
+- Layer: testing
+- Language: c
+- Symbols:
+  - `reply` (function, line 18) `static unsigned reply(unsigned char *p, const unsigned char *options, unsigned n)`
+  - `memcpy` (function, line 23) `memcpy(p + 16, (unsigned char[])`
+  - `parse` (function, line 30) `static int parse(const unsigned char *p, unsigned n, dhcp_reply_t *r)`
+  - `main` (function, line 39) `int main(void)`
+  - `dhcp_build` (function, line 45) `dhcp_build(ask, DHCP_REQUEST, XID, mac, (unsigned char[])`
+  - `CHECK` (function, line 52) `CHECK(!dhcp_parse(p, n, XID, (unsigned char[])`
+  - `XID` (macro, line 8) `#define XID`
+  - `FUZZ_ROUNDS` (macro, line 9) `#define FUZZ_ROUNDS`
+  - `REPLY_MAX` (macro, line 10) `#define REPLY_MAX`
+  - `CHECK` (macro, line 13) `#define CHECK(c, m)`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `headers/dhcp_msg.h`
 
 ## tests/test_dock.c
 - Doc: Docstring: Host test for headers/wm_dock.h (make test-dock).
@@ -137,7 +154,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
 - Symbols:
   - `main` (function, line 24) `int main(void)`
   - `CHECK` (macro, line 17) `#define CHECK(cond, msg)`
-- Depends on: `headers/wm_dock.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `headers/wm_dock.h`
 
 ## tests/test_doom_pwad.py
 - Doc: host contract suite for tools/doom_pwad.py.
@@ -200,7 +217,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `test_pcm_submit` (function, line 33) `static int test_pcm_submit(device_t *d, const unsigned char *pcm, unsigned len)`
   - `test_tone` (function, line 39) `static void test_tone(device_t *d, unsigned freq)`
   - `main` (function, line 65) `int main(void)`
-- Depends on: `headers/driver.h`, `kernel/string.c`
+- Depends on: `arch/arm64/libc/assert.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/driver.h`
 
 ## tests/test_ext4.c
 - Doc: Docstring: Host test for the ext4 loopback driver (make test-ext4).
@@ -241,7 +258,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `EXT_FIX_BLOCKS` (macro, line 62) `#define EXT_FIX_BLOCKS`
   - `EXT_FIX_SIZE` (macro, line 63) `#define EXT_FIX_SIZE`
   - `CHECK` (macro, line 135) `#define CHECK(cond)`
-- Depends on: `fs/ext4.c`, `fs/fsimg.c`, `headers/ext4.h`, `headers/fsimg.h`, `headers/minifs.h`, `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `fs/ext4.c`, `fs/fsimg.c`, `headers/ext4.h`, `headers/fsimg.h`, `headers/minifs.h`
 
 ## tests/test_fat32.c
 - Doc: Docstring: Host test for the FAT32 loopback driver (make test-fat).
@@ -277,7 +294,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `FAT_FIX_SECTORS` (macro, line 58) `#define FAT_FIX_SECTORS`
   - `FAT_FIX_SIZE` (macro, line 59) `#define FAT_FIX_SIZE`
   - `CHECK` (macro, line 137) `#define CHECK(cond)`
-- Depends on: `fs/fat32.c`, `fs/fsimg.c`, `headers/fat32.h`, `headers/fsimg.h`, `headers/minifs.h`, `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `fs/fat32.c`, `fs/fsimg.c`, `headers/fat32.h`, `headers/fsimg.h`, `headers/minifs.h`
 
 ## tests/test_fault.c
 - Doc: fault-injection suite (boyscout gap #10).
@@ -296,7 +313,28 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `U_END` (macro, line 32) `#define U_END`
   - `TRUSTED_DIR` (macro, line 81) `#define TRUSTED_DIR`
   - `TRUSTED_LEN` (macro, line 82) `#define TRUSTED_LEN`
-- Depends on: `headers/vma.h`, `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/vma.h`
+
+## tests/test_fdt.c
+- Doc: Docstring: Host test for drivers/fdt.c (make test-fdt).
+- Layer: testing
+- Language: c
+- Symbols:
+  - `check` (function, line 20) `static void check(int ok, const char *what)`
+  - `be32` (function, line 27) `static void be32(unsigned char *p, unsigned v)`
+  - `word` (function, line 31) `static void word(unsigned v)`
+  - `bytes` (function, line 33) `static void bytes(const void *p, unsigned n)`
+  - `node` (function, line 39) `static void node(const char *name)`
+  - `end` (function, line 40) `static void end(void)`
+  - `prop` (function, line 42) `static void prop(const char *name, const void *v, unsigned n)`
+  - `prop_cells` (function, line 51) `static void prop_cells(const char *name, const unsigned *v, unsigned n)`
+  - `assemble` (function, line 59) `static unsigned char *assemble(unsigned *total)`
+  - `sample` (function, line 76) `static unsigned char *sample(unsigned *total)`
+  - `exercise` (function, line 102) `static void exercise(const unsigned char *b)`
+  - `main` (function, line 111) `int main(void)`
+  - `CAP` (macro, line 13) `#define CAP`
+  - `HEADER` (macro, line 14) `#define HEADER`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `headers/fdt.h`
 
 ## tests/test_file_assoc.c
 - Doc: Docstring: host test for the file browser assoc contract (make test-file).
@@ -313,7 +351,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `T_PROG_MAX` (macro, line 24) `#define T_PROG_MAX`
   - `T_ICON_SMALL` (macro, line 92) `#define T_ICON_SMALL`
   - `T_ICON_BIG` (macro, line 93) `#define T_ICON_BIG`
-- Depends on: `kernel/string.c`, `progs/file/file_assoc.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/file/file_assoc.h`
 
 ## tests/test_freedom_wl.c
 - Doc: test_freedom_wl - host suite for the Wayland to MiniOS mapping.
@@ -323,7 +361,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `check_host` (function, line 12) `static int check_host(int cond, const char *name)`
   - `main` (function, line 22) `int main(void)`
   - `FREEDOM_WL_HOST_TEST` (macro, line 8) `#define FREEDOM_WL_HOST_TEST`
-- Depends on: `progs/src/freedom_wl.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/src/freedom_wl.c`
 
 ## tests/test_freedomui.c
 - Doc: test_freedomui - host suite for the real FreeDom MiniOS backend.
@@ -332,7 +370,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
 - Symbols:
   - `main` (function, line 24) `int main(void)`
   - `FREEDOMUI_HOST_TEST` (macro, line 10) `#define FREEDOMUI_HOST_TEST`
-- Depends on: `kernel/string.c`, `progs/freedomui/freedomui_minios.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/freedomui/freedomui_minios.c`
 
 ## tests/test_futex.c
 - Doc: Docstring: Host test for kernel/futex.c (make test-futex).
@@ -346,7 +384,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `main` (function, line 60) `int main(void)`
   - `masked` (function, line 153) `* with PRIVATE and CLOCK_REALTIME masked (393 = 9|128|256). */ CHECK(futex_linux_cmd(9) == LINUX_FUTEX_WAIT_BITSET...`
   - `CHECK` (macro, line 32) `#define CHECK(cond, msg)`
-- Depends on: `headers/futex.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `headers/futex.h`
 
 ## tests/test_fx.c
 - Doc: Docstring: Host test for headers/vga_fx.h (make test-fx).
@@ -355,7 +393,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
 - Symbols:
   - `main` (function, line 23) `int main(void)`
   - `CHECK` (macro, line 16) `#define CHECK(cond, msg)`
-- Depends on: `headers/vga_fx.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `headers/vga_fx.h`
 
 ## tests/test_hal_io.c
 - Doc: Docstring: Host test for arch/x86/hal_io.h (make test-hal).
@@ -365,7 +403,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `main` (function, line 30) `int main(void)`
   - `HAL_IO_HOST_TEST` (macro, line 11) `#define HAL_IO_HOST_TEST`
   - `CHECK` (macro, line 23) `#define CHECK(cond, msg)`
-- Depends on: `headers/arch/x86/hal_io.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `headers/arch/x86/hal_io.h`
 
 ## tests/test_httpd.c
 - Doc: Docstring: Host test for headers/httpd.h (make test-httpd).
@@ -374,7 +412,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
 - Symbols:
   - `main` (function, line 25) `int main(void)`
   - `CHECK` (macro, line 18) `#define CHECK(cond, msg)`
-- Depends on: `headers/httpd.h`, `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/httpd.h`
 
 ## tests/test_jelly.c
 - Doc: Docstring: Host test for headers/wm_jelly.h (make test-jelly).
@@ -384,7 +422,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `absi` (function, line 24) `static int absi(int v)`
   - `main` (function, line 29) `int main(void)`
   - `CHECK` (macro, line 17) `#define CHECK(cond, msg)`
-- Depends on: `headers/wm_jelly.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `headers/wm_jelly.h`
 
 ## tests/test_ktime.c
 - Doc: host test for the pure conversion math in ktime.h
@@ -393,7 +431,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
 - Symbols:
   - `main` (function, line 16) `int main(void)`
   - `CHECK` (macro, line 14) `#define CHECK(c, m)`
-- Depends on: `headers/ktime.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `headers/ktime.h`
 
 ## tests/test_ldso.c
 - Doc: Docstring: host test for the ld.so pure parser (make test-ldso).
@@ -412,7 +450,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `SYM_OFF` (macro, line 56) `#define SYM_OFF`
   - `HASH_OFF` (macro, line 57) `#define HASH_OFF`
   - `RELA_OFF` (macro, line 58) `#define RELA_OFF`
-- Depends on: `headers/ldso.h`, `kernel/ldso_parse.c`, `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/ldso.h`, `kernel/ldso_parse.c`
 
 ## tests/test_leakcheck.c
 - Doc: Docstring: host test for the leak tracker (make test-leakcheck).
@@ -423,7 +461,7 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `MINIOS_LEAKCHECK_IMPL` (macro, line 10) `#define MINIOS_LEAKCHECK_IMPL`
   - `MINIOS_LK_ENABLE` (macro, line 11) `#define MINIOS_LK_ENABLE`
   - `CHECK` (macro, line 20) `#define CHECK(cond, msg)`
-- Depends on: `headers/leakcheck.h`, `kernel/string.c`, `progs/file/file_assoc.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/leakcheck.h`, `progs/file/file_assoc.h`
 
 ## tests/test_minifs_tools.py
 - Doc: Host suite for the MiniFS image tools (docs/spec/shell-fs.md).  tools/mkfs.minifs.py builds the...
@@ -442,23 +480,6 @@ Pages: [KB_tests.md](KB_tests.md), [KB_tests_p2.md](KB_tests_p2.md)
   - `test_fsck_rejects_drifted_counters` (method, line 79) `def test_fsck_rejects_drifted_counters(self)`
   - `test_same_named_directories_merge` (method, line 93) `def test_same_named_directories_merge(self)`
   - `test_duplicate_file_is_an_error` (method, line 107) `def test_duplicate_file_is_an_error(self)`
-
-## tests/test_minios_png.c
-- Doc: Docstring: host test for the shared ring-3 PNG helpers (make test-png).
-- Layer: testing
-- Language: c
-- Symbols:
-  - `t_332` (function, line 24) `static void t_332(void)`
-  - `t_nearest` (function, line 33) `static void t_nearest(void)`
-  - `t_geom` (function, line 58) `static void t_geom(void)`
-  - `t_scale` (function, line 70) `static void t_scale(void)`
-  - `t_scale_big` (function, line 99) `static void t_scale_big(void)`
-  - `t_blit` (function, line 139) `static void t_blit(void)`
-  - `t_load` (function, line 157) `static void t_load(void)`
-  - `t_policy` (function, line 176) `static void t_policy(void)`
-  - `main` (function, line 191) `int main(void)`
-  - `CHECK` (macro, line 16) `#define CHECK(cond, msg)`
-- Depends on: `kernel/string.c`, `progs/minios_png.h`
 
 
 Next: [KB_tests_p2.md](KB_tests_p2.md)

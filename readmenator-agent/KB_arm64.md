@@ -1,0 +1,431 @@
+# Subsystem: arm64 (page 1 of 2)
+Pages: [KB_arm64.md](KB_arm64.md), [KB_arm64_p2.md](KB_arm64_p2.md)
+
+## arch/arm64/absent.c
+- Doc: Docstring: Devices a device-tree Arm machine does not have.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `ide_init` (function, line 22) `void ide_init(void)`
+  - `ide_total_sectors` (function, line 23) `unsigned int ide_total_sectors(void)`
+  - `ide_read_sectors` (function, line 24) `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf)`
+  - `ide_write_sectors` (function, line 28) `int ide_write_sectors(unsigned int lba, unsigned int count, const void *buf)`
+  - `ahci_init` (function, line 33) `int ahci_init(void)`
+  - `ahci_present` (function, line 34) `int ahci_present(void)`
+  - `ahci_port` (function, line 35) `int ahci_port(void)`
+  - `ahci_version` (function, line 36) `unsigned ahci_version(void)`
+  - `ahci_ports_implemented` (function, line 37) `unsigned ahci_ports_implemented(void)`
+  - `ahci_note` (function, line 38) `const char *ahci_note(void)`
+  - `ahci_sectors` (function, line 39) `unsigned long ahci_sectors(void)`
+  - `ahci_register_device` (function, line 40) `void ahci_register_device(void)`
+  - `ahci_read_sectors` (function, line 41) `int ahci_read_sectors(unsigned lba, unsigned count, void *buf)`
+  - `ahci_write_sectors` (function, line 45) `int ahci_write_sectors(unsigned lba, unsigned count, const void *buf)`
+  - `nvme_init` (function, line 50) `int nvme_init(void)`
+  - `nvme_present` (function, line 51) `int nvme_present(void)`
+  - `nvme_version` (function, line 52) `unsigned nvme_version(void)`
+  - `nvme_note` (function, line 53) `const char *nvme_note(void)`
+  - `nvme_sectors` (function, line 54) `unsigned long nvme_sectors(void)`
+  - `nvme_register_device` (function, line 55) `void nvme_register_device(void)`
+  - `nvme_read_sectors` (function, line 56) `int nvme_read_sectors(unsigned lba, unsigned count, void *buf)`
+  - `nvme_write_sectors` (function, line 60) `int nvme_write_sectors(unsigned lba, unsigned count, const void *buf)`
+  - `ubk_init` (function, line 65) `int ubk_init(void)`
+  - `ubk_present` (function, line 66) `int ubk_present(void)`
+  - `ubk_sectors` (function, line 67) `unsigned long ubk_sectors(void)`
+  - `ubk_counters` (function, line 68) `void ubk_counters(ubk_counters_t *out)`
+  - `usbhid_poll` (function, line 70) `int usbhid_poll(void)`
+  - `usbhid_mouse_present` (function, line 71) `int usbhid_mouse_present(void)`
+  - `usbhid_keyboard_present` (function, line 72) `int usbhid_keyboard_present(void)`
+  - `usbhid_counters` (function, line 73) `void usbhid_counters(usbhid_counters_t *out)`
+  - `xhc_poll` (function, line 75) `int xhc_poll(void)`
+  - `xhc_device_count` (function, line 76) `int xhc_device_count(void)`
+  - `xhc_probe_note` (function, line 77) `const char *xhc_probe_note(void)`
+  - `xhc_counters` (function, line 78) `void xhc_counters(xhc_counters_t *out)`
+  - `xhc_device_info` (function, line 79) `int xhc_device_info(int index, xhc_dev_t *out)`
+  - `xhc_port_state` (function, line 80) `int xhc_port_state(int port, xhc_port_t *out)`
+  - `xhc_info` (function, line 81) `int xhc_info(unsigned *version, unsigned *slots, unsigned *ports, unsigned *ctx)`
+  - `bochs_vbe_set` (function, line 89) `int bochs_vbe_set(int w, int h, int *pitch)`
+  - `pcm2_active` (function, line 91) `int pcm2_active(void)`
+  - `pcm2_counters` (function, line 92) `void pcm2_counters(pcm2_counters_t *out)`
+  - `sb16_present` (function, line 93) `int sb16_present(void)`
+  - `sb16_mode_active` (function, line 94) `int sb16_mode_active(void)`
+  - `sb16_stream_count` (function, line 95) `int sb16_stream_count(void)`
+  - `sb16_ring_free` (function, line 96) `unsigned sb16_ring_free(void)`
+  - `sb16_counters` (function, line 97) `void sb16_counters(sb16_counters_t *out)`
+  - `pcspk_get_volume` (function, line 100) `unsigned pcspk_get_volume(void)`
+  - `pcspk_set_volume` (function, line 101) `void pcspk_set_volume(unsigned v)`
+  - `intel_nic_init` (function, line 103) `int intel_nic_init(void)`
+  - `intel_nic_send` (function, line 104) `int intel_nic_send(const unsigned char *frame, unsigned len)`
+  - `intel_nic_poll` (function, line 105) `void intel_nic_poll(void)`
+  - `intel_nic_get_mac` (function, line 106) `void intel_nic_get_mac(unsigned char out[6])`
+  - `intel_nic_counters` (function, line 107) `void intel_nic_counters(unsigned int *tx, unsigned int *rx)`
+  - `intel_nic_link_up` (function, line 108) `int intel_nic_link_up(void)`
+  - `intel_nic_describe` (function, line 109) `void intel_nic_describe(void)`
+  - `rtl_init` (function, line 110) `void rtl_init(void)`
+  - `rtl_present` (function, line 111) `int rtl_present(void)`
+  - `rtl_send` (function, line 112) `int rtl_send(const unsigned char *frame, unsigned len)`
+  - `rtl_poll` (function, line 113) `void rtl_poll(void)`
+  - `rtl_get_mac` (function, line 114) `void rtl_get_mac(unsigned char out[NET_ETH_ALEN])`
+  - `rtl_iobase` (function, line 115) `unsigned short rtl_iobase(void)`
+  - `rtl_counters` (function, line 116) `void rtl_counters(unsigned int *tx, unsigned int *rx)`
+- Depends on: `headers/drivers/ahci.h`, `headers/drivers/bochs_vbe.h`, `headers/drivers/nvme.h`, `headers/drivers/usbblk.h`, `headers/drivers/usbhid.h`, `headers/drivers/xhci.h`, `headers/ide.h`, `headers/net.h`, `headers/pcm2.h`, `headers/sb16.h`
+
+## arch/arm64/arm64.h
+- Doc: Docstring: Interfaces between the files of the AArch64 port.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `arm64_frame_t` (struct, line 6)
+  - `arm64_irq` (function, line 13) `void arm64_irq(arm64_frame_t *f);`
+  - `arm64_memory_init` (function, line 24) `int arm64_memory_init(const void *fdt);`
+  - `arm64_mmu_on` (function, line 25) `void arm64_mmu_on(unsigned long table);`
+  - `arm64_ram_bytes` (function, line 27) `unsigned long arm64_ram_bytes(void);`
+  - `arm64_uart_init` (function, line 30) `void arm64_uart_init(void);`
+  - `arm64_tick_start` (function, line 34) `int arm64_tick_start(void);`
+  - `arm64_display_init` (function, line 38) `int arm64_display_init(int width, int height);`
+  - `arm64_input_init` (function, line 41) `int arm64_input_init(void);`
+  - `arm64_entropy` (function, line 44) `int arm64_entropy(void *out, unsigned long len);`
+  - `arm64_input_poll` (function, line 46) `void arm64_input_poll(void);`
+  - `arm64_psci` (function, line 49) `void arm64_psci(unsigned long function);`
+  - `arm64_fdt` (variable, line 16) `extern const void *arm64_fdt;`
+  - `arm64_entry_level` (variable, line 21) `extern unsigned long arm64_entry_level;`
+  - `ARM64_H` (macro, line 3) `#define ARM64_H`
+  - `PSCI_SYSTEM_OFF` (macro, line 50) `#define PSCI_SYSTEM_OFF`
+  - `PSCI_SYSTEM_RESET` (macro, line 51) `#define PSCI_SYSTEM_RESET`
+- Imported by: `arch/arm64/devices.c`, `arch/arm64/main.c`, `arch/arm64/net_mmio.c`, `arch/arm64/user.h`
+
+## arch/arm64/clone.c
+- Doc: Docstring: Linux process calls of the AArch64 port: clone, execve, wait4,
+- Layer: utility
+- Language: c
+- Symbols:
+  - `arm64_group_pid` (function, line 56) `long arm64_group_pid(void)`
+  - `arm64_thread_id` (function, line 60) `long arm64_thread_id(void)`
+  - `arm64_parent_pid` (function, line 64) `long arm64_parent_pid(void)`
+  - `arm64_clear_tid` (function, line 70) `void arm64_clear_tid(unsigned long addr)`
+  - `arm64_exe_path` (function, line 74) `const char *arm64_exe_path(void)`
+  - `clone_known` (function, line 80) `static int clone_known(unsigned long flags)`
+  - `wait_borrower` (function, line 88) `static void wait_borrower(int pid)`
+  - `arm64_clone` (function, line 98) `long arm64_clone(const arm64_frame_t *f, unsigned long flags, unsigned long stack,
+              ...`
+  - `exe_name` (function, line 145) `static void exe_name(char *out, const char *name)`
+  - `arm64_program_begin` (function, line 155) `void arm64_program_begin(const char *name)`
+  - `exec_load` (function, line 166) `static long exec_load(const char *path, int argc, char **argv, char **envp, unsigned long *sp)`
+  - `arm64_exec` (function, line 191) `long arm64_exec(arm64_frame_t *f, const char *path, int argc, char **argv, char **envp)`
+  - `has_children` (function, line 225) `static int has_children(long pid)`
+  - `idle` (function, line 235) `static void idle(void)`
+  - `arm64_wait4` (function, line 241) `long arm64_wait4(long pid, int *status, long options)`
+  - `arm64_kill` (function, line 256) `long arm64_kill(long pid, long sig)`
+  - `futex_sleep` (function, line 272) `static long futex_sleep(unsigned long addr, unsigned long deadline)`
+  - `arm64_futex` (function, line 292) `long arm64_futex(const unsigned long *a)`
+  - `E_NOENT` (macro, line 15) `#define E_NOENT`
+  - `E_SRCH` (macro, line 16) `#define E_SRCH`
+  - `E_NOEXEC` (macro, line 17) `#define E_NOEXEC`
+  - `E_CHILD` (macro, line 18) `#define E_CHILD`
+  - `E_AGAIN` (macro, line 19) `#define E_AGAIN`
+  - `E_NOMEM` (macro, line 20) `#define E_NOMEM`
+  - `E_INVAL` (macro, line 21) `#define E_INVAL`
+  - `E_NOSYS` (macro, line 22) `#define E_NOSYS`
+  - `E_TIMEDOUT` (macro, line 23) `#define E_TIMEDOUT`
+  - `CLONE_SIGNAL_MASK` (macro, line 25) `#define CLONE_SIGNAL_MASK`
+  - `CLONE_FS` (macro, line 26) `#define CLONE_FS`
+  - `CLONE_SIGHAND` (macro, line 27) `#define CLONE_SIGHAND`
+  - `CLONE_VFORK` (macro, line 28) `#define CLONE_VFORK`
+  - `CLONE_THREAD` (macro, line 29) `#define CLONE_THREAD`
+  - `CLONE_SYSVSEM` (macro, line 30) `#define CLONE_SYSVSEM`
+  - `CLONE_SETTLS` (macro, line 31) `#define CLONE_SETTLS`
+  - `CLONE_PARENT_SETTID` (macro, line 32) `#define CLONE_PARENT_SETTID`
+  - `CLONE_CHILD_CLEARTID` (macro, line 33) `#define CLONE_CHILD_CLEARTID`
+  - `CLONE_DETACHED` (macro, line 34) `#define CLONE_DETACHED`
+  - `CLONE_CHILD_SETTID` (macro, line 35) `#define CLONE_CHILD_SETTID`
+  - `CLONE_KNOWN` (macro, line 36) `#define CLONE_KNOWN`
+  - `CLONE_THREAD_NEEDS` (macro, line 39) `#define CLONE_THREAD_NEEDS`
+  - `WNOHANG` (macro, line 41) `#define WNOHANG`
+  - `WUNTRACED` (macro, line 42) `#define WUNTRACED`
+  - `SIG_CHLD` (macro, line 43) `#define SIG_CHLD`
+  - `SIG_CONT` (macro, line 44) `#define SIG_CONT`
+  - `SIG_URG` (macro, line 45) `#define SIG_URG`
+  - `SIG_WINCH` (macro, line 46) `#define SIG_WINCH`
+  - `SIG_MAX` (macro, line 47) `#define SIG_MAX`
+  - `TICK_US` (macro, line 48) `#define TICK_US`
+  - `NO_DEADLINE` (macro, line 49) `#define NO_DEADLINE`
+  - `PROC_SELF_EXE` (macro, line 50) `#define PROC_SELF_EXE`
+- Depends on: `arch/arm64/task.h`, `headers/arch/arm64/regs.h`, `headers/futex.h`, `headers/ktime.h`, `headers/proc_sec.h`
+
+## arch/arm64/devices.c
+- Doc: Docstring: Devices of a device-tree machine: virtio disk, keyboard and pointer, and the ramfb...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `blk_header_t` (struct, line 24)
+  - `input_event_t` (struct, line 165)
+  - `fwcfg_dma_t` (struct, line 266)
+  - `fwcfg_file_t` (struct, line 272)
+  - `vblk_init` (function, line 37) `int vblk_init(void)`
+  - `vblk_present` (function, line 57) `int vblk_present(void)`
+  - `vblk_sectors` (function, line 61) `unsigned long vblk_sectors(void)`
+  - `blk_request` (function, line 67) `static int blk_request(unsigned type, unsigned long lba, void *buf, unsigned long bytes)`
+  - `blk_range_ok` (function, line 108) `static int blk_range_ok(unsigned lba, unsigned count, const void *buf)`
+  - `vblk_read_sectors` (function, line 112) `int vblk_read_sectors(unsigned lba, unsigned count, void *buf)`
+  - `vblk_write_sectors` (function, line 117) `int vblk_write_sectors(unsigned lba, unsigned count, const void *buf)`
+  - `ops_read` (function, line 124) `static int ops_read(device_t *dev, unsigned lba, unsigned count, void *buf)`
+  - `ops_write` (function, line 129) `static int ops_write(device_t *dev, unsigned lba, unsigned count, const void *buf)`
+  - `ops_total` (function, line 134) `static unsigned ops_total(device_t *dev)`
+  - `ops_present` (function, line 139) `static int ops_present(device_t *dev)`
+  - `vblk_register_device` (function, line 147) `void vblk_register_device(void)`
+  - `arm64_input_init` (function, line 183) `int arm64_input_init(void)`
+  - `input_key` (function, line 205) `static void input_key(unsigned code, int value)`
+  - `input_event` (function, line 225) `static void input_event(const input_event_t *e)`
+  - `arm64_input_poll` (function, line 240) `void arm64_input_poll(void)`
+  - `fwcfg_dma` (function, line 291) `static int fwcfg_dma(unsigned control, void *buf, unsigned len)`
+  - `fwcfg_find` (function, line 311) `static unsigned fwcfg_find(const char *name)`
+  - `arm64_display_init` (function, line 326) `int arm64_display_init(int width, int height)`
+  - `rndr` (function, line 366) `static int rndr(unsigned long *out)`
+  - `rndr_present` (function, line 373) `static int rndr_present(void)`
+  - `virtio_entropy` (function, line 381) `static unsigned virtio_entropy(const unsigned char **data)`
+  - `arm64_entropy` (function, line 412) `int arm64_entropy(void *out, unsigned long len)`
+  - `__attribute__` (function, line 292) `static volatile fwcfg_dma_t cmd __attribute__((aligned(16)));`
+  - `SECTOR` (macro, line 14) `#define SECTOR`
+  - `BLK_F_FLUSH` (macro, line 15) `#define BLK_F_FLUSH`
+  - `BLK_T_IN` (macro, line 16) `#define BLK_T_IN`
+  - `BLK_T_OUT` (macro, line 17) `#define BLK_T_OUT`
+  - `BLK_T_FLUSH` (macro, line 18) `#define BLK_T_FLUSH`
+  - `BLK_QUEUE` (macro, line 19) `#define BLK_QUEUE`
+  - `BLK_TMO_MS` (macro, line 20) `#define BLK_TMO_MS`
+  - `BLK_STATUS_NONE` (macro, line 21) `#define BLK_STATUS_NONE`
+  - `INPUT_MAX` (macro, line 151) `#define INPUT_MAX`
+  - `INPUT_EVENTS` (macro, line 152) `#define INPUT_EVENTS`
+  - `EV_KEY` (macro, line 153) `#define EV_KEY`
+  - `EV_REL` (macro, line 154) `#define EV_REL`
+  - `EV_ABS` (macro, line 155) `#define EV_ABS`
+  - `REL_WHEEL` (macro, line 156) `#define REL_WHEEL`
+  - `BTN_LEFT` (macro, line 157) `#define BTN_LEFT`
+  - `BTN_MIDDLE` (macro, line 158) `#define BTN_MIDDLE`
+  - `KEY_PC_LAST` (macro, line 159) `#define KEY_PC_LAST`
+  - `ABS_RANGE` (macro, line 160) `#define ABS_RANGE`
+  - `SCAN_EXTENDED` (macro, line 161) `#define SCAN_EXTENDED`
+  - `SCAN_RELEASE` (macro, line 162) `#define SCAN_RELEASE`
+  - `FWCFG_DMA` (macro, line 252) `#define FWCFG_DMA`
+  - `FWCFG_FILE_DIR` (macro, line 253) `#define FWCFG_FILE_DIR`
+  - `FWCFG_DMA_ERROR` (macro, line 254) `#define FWCFG_DMA_ERROR`
+  - `FWCFG_DMA_READ` (macro, line 255) `#define FWCFG_DMA_READ`
+  - `FWCFG_DMA_SELECT` (macro, line 256) `#define FWCFG_DMA_SELECT`
+  - `FWCFG_DMA_WRITE` (macro, line 257) `#define FWCFG_DMA_WRITE`
+  - `FWCFG_NAME_LEN` (macro, line 258) `#define FWCFG_NAME_LEN`
+  - `FWCFG_MAX_FILES` (macro, line 259) `#define FWCFG_MAX_FILES`
+  - `FWCFG_TMO_MS` (macro, line 260) `#define FWCFG_TMO_MS`
+  - `FOURCC_XR24` (macro, line 261) `#define FOURCC_XR24`
+  - `FB_ALIGN` (macro, line 262) `#define FB_ALIGN`
+  - `FB_BPP_BYTES` (macro, line 263) `#define FB_BPP_BYTES`
+  - `RNG_BYTES` (macro, line 357) `#define RNG_BYTES`
+  - `RNG_TMO_MS` (macro, line 358) `#define RNG_TMO_MS`
+  - `RNG_TRIES` (macro, line 359) `#define RNG_TRIES`
+  - `ISAR0_RNDR_SHIFT` (macro, line 360) `#define ISAR0_RNDR_SHIFT`
+  - `ISAR0_FIELD` (macro, line 361) `#define ISAR0_FIELD`
+- Depends on: `arch/arm64/arm64.h`, `headers/arch/hal_io.h`, `headers/driver.h`, `headers/drivers/kbd.h`, `headers/drivers/virtio_blk.h`, `headers/drivers/virtio_mmio.h`, `headers/fdt.h`, `headers/settings.h`, `headers/vga_fb.h`
+
+## arch/arm64/linux_sys.c
+- Doc: Docstring: Linux system calls of the AArch64 port.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `ufd_t` (struct, line 110)
+  - `files_t` (struct, line 116)
+  - `is_socket` (function, line 133) `static int is_socket(long fd)`
+  - `socket_mine` (function, line 138) `static int socket_mine(long fd)`
+  - `socket_take` (function, line 142) `static long socket_take(long fd)`
+  - `socket_drop` (function, line 150) `static long socket_drop(files_t *files, long fd)`
+  - `fd_slot` (function, line 160) `static ufd_t *fd_slot(long fd)`
+  - `file_release` (function, line 164) `static void file_release(KFILE *f)`
+  - `fd_lowest` (function, line 168) `static long fd_lowest(long from)`
+  - `slot_close` (function, line 175) `static void slot_close(ufd_t *u)`
+  - `fd_close` (function, line 181) `static long fd_close(long fd)`
+  - `files_clear` (function, line 189) `static void files_clear(files_t *files)`
+  - `arm64_files_new` (function, line 196) `int arm64_files_new(int pid)`
+  - `arm64_files_fork` (function, line 203) `int arm64_files_fork(int pid)`
+  - `arm64_files_share` (function, line 218) `void arm64_files_share(int pid)`
+  - `arm64_files_drop` (function, line 223) `void arm64_files_drop(int pid)`
+  - `arm64_files_exec` (function, line 236) `void arm64_files_exec(void)`
+  - `fd_share` (function, line 245) `static long fd_share(long from, long to)`
+  - `fd_dup_from` (function, line 257) `static long fd_dup_from(long fd, long lowest)`
+  - `arm64_syscall_start` (function, line 267) `void arm64_syscall_start(int terminal)`
+  - `arm64_syscall_finish` (function, line 278) `void arm64_syscall_finish(int terminal)`
+  - `user_write_ok` (function, line 289) `static int user_write_ok(unsigned long p, unsigned long len)`
+  - `arm64_user_out_ok` (function, line 293) `int arm64_user_out_ok(unsigned long p, unsigned long len)`
+  - `at_resolve` (function, line 298) `static long at_resolve(long dirfd, long upath, char *out)`
+  - `fd_install` (function, line 315) `static long fd_install(KFILE *f, long flags)`
+  - `open_resolved` (function, line 328) `static KFILE *open_resolved(const char *resolved, const char *mode)`
+  - `sys_openat` (function, line 335) `static long sys_openat(long dirfd, long upath, long flags)`
+  - `sys_pipe2` (function, line 361) `static long sys_pipe2(long out, long flags)`
+  - `sys_eventfd2` (function, line 379) `static long sys_eventfd2(long start, long flags)`
+  - `file_wait` (function, line 391) `static long file_wait(KFILE *f, char *buf, long len, int writing)`
+  - `fd_read` (function, line 401) `static long fd_read(long fd, char *buf, long len)`
+  - `fd_write` (function, line 414) `static long fd_write(long fd, const char *buf, long len)`
+  - `fd_vector` (function, line 431) `static long fd_vector(long fd, long uvec, long count, int writing)`
+  - `sys_lseek` (function, line 447) `static long sys_lseek(long fd, long off, long whence)`
+  - `stat_fill` (function, line 461) `static void stat_fill(unsigned char *st, unsigned long ino, unsigned mode, unsigned uid,
+        ...`
+  - `stat_path` (function, line 476) `static long stat_path(const char *resolved, unsigned char *st)`
+  - `sys_fstat` (function, line 495) `static long sys_fstat(long fd, long out)`
+  - `sys_newfstatat` (function, line 513) `static long sys_newfstatat(long dirfd, long upath, long out, long flags)`
+  - `sys_faccessat` (function, line 524) `static long sys_faccessat(long dirfd, long upath)`
+  - `sys_unlinkat` (function, line 531) `static long sys_unlinkat(long dirfd, long upath, long flags)`
+  - `sys_mkdirat` (function, line 552) `static long sys_mkdirat(long dirfd, long upath, long mode)`
+  - `sys_renameat` (function, line 561) `static long sys_renameat(long from_dir, long from, long to_dir, long to)`
+  - `sys_chdir` (function, line 568) `static long sys_chdir(long upath)`
+  - `sys_getcwd` (function, line 583) `static long sys_getcwd(long buf, long size)`
+  - `sys_getdents64` (function, line 591) `static long sys_getdents64(long fd, long buf, long cap)`
+  - `sys_ioctl` (function, line 601) `static long sys_ioctl(long fd, long req, long arg)`
+  - `sys_fcntl` (function, line 630) `static long sys_fcntl(long fd, long cmd, long arg)`
+  - `sys_mmap` (function, line 657) `static long sys_mmap(long addr, long len, long prot, long flags, long fd, long off)`
+  - `put_time` (function, line 692) `static long put_time(long out, unsigned long us, unsigned long unit)`
+  - `sys_clock_gettime` (function, line 699) `static long sys_clock_gettime(long clock, long out)`
+  - `sys_nanosleep` (function, line 706) `static long sys_nanosleep(long ureq)`
+  - `sys_uname` (function, line 721) `static long sys_uname(long out)`
+  - `sys_getrandom` (function, line 733) `static long sys_getrandom(long out, long len)`
+  - `native_present` (function, line 741) `static long native_present(const unsigned long *a)`
+  - `spawn_args` (function, line 758) `static char **spawn_args(long argc, unsigned long uargv)`
+  - `native_spawn` (function, line 784) `static long native_spawn(const unsigned long *a)`
+  - `exec_args` (function, line 810) `static char **exec_args(unsigned long list, int *count)`
+  - `sys_execve` (function, line 825) `static long sys_execve(arm64_frame_t *fr)`
+  - `sys_clone` (function, line 840) `static long sys_clone(const arm64_frame_t *fr)`
+  - `sys_wait4` (function, line 847) `static long sys_wait4(long pid, long out, long options)`
+  - `sys_setpgid` (function, line 864) `static long sys_setpgid(long pid, long pgid)`
+  - `native_graphics` (function, line 870) `static long native_graphics(long on)`
+  - `native_call` (function, line 879) `static long native_call(long nr, const unsigned long *a)`
+  - `sys_prlimit` (function, line 905) `static long sys_prlimit(long which, long fresh, long old)`
+  - `sys_close_range` (function, line 921) `static long sys_close_range(unsigned long first, unsigned long last, long flags)`
+  - `sys_getaffinity` (function, line 933) `static long sys_getaffinity(long size, long out)`
+  - `sys_readlinkat` (function, line 942) `static long sys_readlinkat(long dirfd, long upath, long out, long cap)`
+  - `sys_ppoll` (function, line 959) `static long sys_ppoll(long fds, long n, long utime)`
+  - `sys_pselect6` (function, line 974) `static long sys_pselect6(const unsigned long *a)`
+  - `kfd_poll_revents` (function, line 984) `int kfd_poll_revents(int fd)`
+  - `sys_socket_call` (function, line 991) `static long sys_socket_call(long nr, const unsigned long *a)`
+  - `arm64_syscall` (function, line 1034) `long arm64_syscall(arm64_frame_t *fr)`
+  - `E_NOENT` (macro, line 23) `#define E_NOENT`
+  - `E_BADF` (macro, line 24) `#define E_BADF`
+  - `E_AGAIN` (macro, line 25) `#define E_AGAIN`
+  - `E_NOMEM` (macro, line 26) `#define E_NOMEM`
+  - `E_ACCES` (macro, line 27) `#define E_ACCES`
+  - `E_NOTDIR` (macro, line 28) `#define E_NOTDIR`
+  - `E_ISDIR` (macro, line 29) `#define E_ISDIR`
+  - `E_INVAL` (macro, line 30) `#define E_INVAL`
+  - `E_MFILE` (macro, line 31) `#define E_MFILE`
+  - `E_NOTTY` (macro, line 32) `#define E_NOTTY`
+  - `E_SPIPE` (macro, line 33) `#define E_SPIPE`
+  - `E_ROFS` (macro, line 34) `#define E_ROFS`
+  - `E_RANGE` (macro, line 35) `#define E_RANGE`
+  - `E_NAMETOOLONG` (macro, line 36) `#define E_NAMETOOLONG`
+  - `E_NOSYS` (macro, line 37) `#define E_NOSYS`
+  - `E_NOTEMPTY` (macro, line 38) `#define E_NOTEMPTY`
+  - `AT_FDCWD` (macro, line 40) `#define AT_FDCWD`
+  - `AT_REMOVEDIR` (macro, line 41) `#define AT_REMOVEDIR`
+  - `AT_EMPTY_PATH` (macro, line 42) `#define AT_EMPTY_PATH`
+  - `O_WRONLY` (macro, line 43) `#define O_WRONLY`
+  - `O_RDWR` (macro, line 44) `#define O_RDWR`
+  - `O_CREAT` (macro, line 45) `#define O_CREAT`
+  - `O_APPEND` (macro, line 46) `#define O_APPEND`
+  - `UFD_MAX` (macro, line 49) `#define UFD_MAX`
+  - `SOCKETS` (macro, line 50) `#define SOCKETS`
+  - `POLL_MAX` (macro, line 51) `#define POLL_MAX`
+  - `O_CLOEXEC` (macro, line 52) `#define O_CLOEXEC`
+  - `O_NONBLOCK` (macro, line 53) `#define O_NONBLOCK`
+  - `FD_CLOEXEC` (macro, line 54) `#define FD_CLOEXEC`
+  - `EFD_SEMAPHORE` (macro, line 55) `#define EFD_SEMAPHORE`
+  - `IOV_MAX` (macro, line 56) `#define IOV_MAX`
+  - `DENTS_MAX` (macro, line 57) `#define DENTS_MAX`
+  - `STAT_BYTES` (macro, line 58) `#define STAT_BYTES`
+  - `STAT_BLOCK` (macro, line 59) `#define STAT_BLOCK`
+  - `S_IFCHR_TTY` (macro, line 60) `#define S_IFCHR_TTY`
+  - `S_IFIFO_PIPE` (macro, line 61) `#define S_IFIFO_PIPE`
+  - `S_IFREG_DEFAULT` (macro, line 62) `#define S_IFREG_DEFAULT`
+  - `S_IFREG_EXEC` (macro, line 63) `#define S_IFREG_EXEC`
+  - `S_IFDIR_DEFAULT` (macro, line 64) `#define S_IFDIR_DEFAULT`
+  - `UTS_FIELD` (macro, line 65) `#define UTS_FIELD`
+  - `TERMIOS_BYTES` (macro, line 66) `#define TERMIOS_BYTES`
+  - `TCGETS` (macro, line 67) `#define TCGETS`
+  - `TCSETS` (macro, line 68) `#define TCSETS`
+  - `TCSETSF` (macro, line 69) `#define TCSETSF`
+  - `TCGETS2` (macro, line 71) `#define TCGETS2`
+  - `TCSETS2` (macro, line 72) `#define TCSETS2`
+  - `TCSETSF2` (macro, line 73) `#define TCSETSF2`
+  - `TERMIOS2_BYTES` (macro, line 74) `#define TERMIOS2_BYTES`
+  - `TERMIOS2_SPEED_AT` (macro, line 75) `#define TERMIOS2_SPEED_AT`
+  - `TERMINAL_SPEED` (macro, line 76) `#define TERMINAL_SPEED`
+  - `TIOCGWINSZ` (macro, line 77) `#define TIOCGWINSZ`
+  - `F_DUPFD` (macro, line 78) `#define F_DUPFD`
+  - `F_GETFD` (macro, line 79) `#define F_GETFD`
+  - `F_SETFD` (macro, line 80) `#define F_SETFD`
+  - `F_GETFL` (macro, line 81) `#define F_GETFL`
+  - `F_SETFL` (macro, line 82) `#define F_SETFL`
+  - `F_DUPFD_CLOEXEC` (macro, line 83) `#define F_DUPFD_CLOEXEC`
+  - `MAP_FIXED` (macro, line 84) `#define MAP_FIXED`
+  - `MAP_ANONYMOUS` (macro, line 85) `#define MAP_ANONYMOUS`
+  - `CLOCK_REALTIME` (macro, line 86) `#define CLOCK_REALTIME`
+  - `CLOCK_REALTIME_COARSE` (macro, line 87) `#define CLOCK_REALTIME_COARSE`
+  - `CLOCK_MAX` (macro, line 88) `#define CLOCK_MAX`
+  - `NS_PER_US` (macro, line 89) `#define NS_PER_US`
+  - `US_PER_S` (macro, line 90) `#define US_PER_S`
+  - `RLIMIT_DATA` (macro, line 91) `#define RLIMIT_DATA`
+  - `RLIMIT_STACK` (macro, line 92) `#define RLIMIT_STACK`
+  - `RLIMIT_CORE` (macro, line 93) `#define RLIMIT_CORE`
+  - `MADV_DONTNEED` (macro, line 94) `#define MADV_DONTNEED`
+  - `CLOSE_RANGE_CLOEXEC` (macro, line 95) `#define CLOSE_RANGE_CLOEXEC`
+  - `RLIMIT_NOFILE` (macro, line 96) `#define RLIMIT_NOFILE`
+  - `RLIMIT_STACK_BYTES` (macro, line 97) `#define RLIMIT_STACK_BYTES`
+  - `POLL_IN` (macro, line 98) `#define POLL_IN`
+  - `POLL_OUT` (macro, line 99) `#define POLL_OUT`
+  - `POLL_NVAL` (macro, line 100) `#define POLL_NVAL`
+  - `CLONE_PARENT_TID` (macro, line 102) `#define CLONE_PARENT_TID`
+  - `CLONE_CHILD_TID` (macro, line 103) `#define CLONE_CHILD_TID`
+  - `SPAWN_ARGS_MAX` (macro, line 104) `#define SPAWN_ARGS_MAX`
+  - `SPAWN_TEXT_MAX` (macro, line 105) `#define SPAWN_TEXT_MAX`
+  - `GAME_BUFFER_BYTES` (macro, line 106) `#define GAME_BUFFER_BYTES`
+  - `ufd` (macro, line 124) `#define ufd`
+- Depends on: `arch/arm64/user.h`, `headers/ktime.h`, `headers/minifs.h`, `headers/net.h`, `headers/proc_sec.h`, `headers/sanitize.h`, `headers/sched.h`, `headers/select_map.h`, `headers/syscalls_desktop.h`, `headers/tty.h`, `headers/vga_fb.h`
+
+## arch/arm64/main.c
+- Doc: Docstring: AArch64 boot sequence: the counterpart of kmain in kernel.c.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `console_echo` (function, line 30) `static void console_echo(int c)`
+  - `stop` (function, line 34) `static void stop(const char *why)`
+  - `arm64_main` (function, line 39) `void arm64_main(const void *fdt, unsigned long entry_level)`
+  - `arm64_ramdisk` (variable, line 25) `extern char arm64_ramdisk[];`
+  - `DISPLAY_W` (macro, line 21) `#define DISPLAY_W`
+  - `DISPLAY_H` (macro, line 22) `#define DISPLAY_H`
+- Depends on: `arch/arm64/arm64.h`, `arch/arm64/user.h`, `headers/block.h`, `headers/fdt.h`, `headers/minifs.h`, `headers/net.h`, `headers/net/net_config.h`, `headers/pcache.h`, `headers/sched.h`, `headers/settings.h`, `headers/settings_model.h`, `headers/tty.h`, `headers/vga_fb.h`
+
+## arch/arm64/net_mmio.c
+- Doc: Docstring: virtio-net over memory-mapped registers: the vnet_* verbs of
+- Layer: utility
+- Language: c
+- Symbols:
+  - `vnet_init` (function, line 34) `int vnet_init(void)`
+  - `vnet_present` (function, line 62) `int vnet_present(void)`
+  - `tx_reap` (function, line 67) `static void tx_reap(void)`
+  - `vnet_send` (function, line 72) `int vnet_send(const unsigned char *frame, unsigned len)`
+  - `vnet_poll` (function, line 101) `void vnet_poll(void)`
+  - `vnet_get_mac` (function, line 113) `void vnet_get_mac(unsigned char out[6])`
+  - `vnet_iobase` (function, line 117) `unsigned short vnet_iobase(void)`
+  - `vnet_counters` (function, line 121) `void vnet_counters(unsigned int *t, unsigned int *r)`
+  - `vnet_link_up` (function, line 126) `int vnet_link_up(void)`
+  - `net_time_ms` (function, line 132) `unsigned long net_time_ms(void)`
+  - `NET_F_MAC` (macro, line 11) `#define NET_F_MAC`
+  - `NET_F_STATUS` (macro, line 12) `#define NET_F_STATUS`
+  - `NET_LINK_UP` (macro, line 13) `#define NET_LINK_UP`
+  - `NET_RX_BUFS` (macro, line 14) `#define NET_RX_BUFS`
+  - `NET_TX_BUFS` (macro, line 15) `#define NET_TX_BUFS`
+  - `NET_BUF_BYTES` (macro, line 16) `#define NET_BUF_BYTES`
+  - `NET_FRAME_MIN` (macro, line 17) `#define NET_FRAME_MIN`
+  - `NET_FRAME_MAX` (macro, line 18) `#define NET_FRAME_MAX`
+  - `NET_TX_TMO_MS` (macro, line 19) `#define NET_TX_TMO_MS`
+  - `NET_QUEUE_RX` (macro, line 20) `#define NET_QUEUE_RX`
+  - `NET_QUEUE_TX` (macro, line 21) `#define NET_QUEUE_TX`
+  - `VERSION_LEGACY` (macro, line 22) `#define VERSION_LEGACY`
+  - `NET_HDR_LEGACY` (macro, line 24) `#define NET_HDR_LEGACY`
+  - `NET_HDR_MODERN` (macro, line 25) `#define NET_HDR_MODERN`
+- Depends on: `arch/arm64/arm64.h`, `headers/drivers/virtio_mmio.h`, `headers/drivers/virtio_net.h`, `headers/fdt.h`, `headers/net.h`
+
+
+Next: [KB_arm64_p2.md](KB_arm64_p2.md)

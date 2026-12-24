@@ -21,6 +21,7 @@ flowchart LR
     n_headers_drivers_pci_h__pci_bar_size["pci.pci_bar_size"]
     n_headers_drivers_pci_h__pci_cfg_read["pci.pci_cfg_read"]
     n_headers_drivers_pci_h__pci_cfg_write["pci.pci_cfg_write"]
+    n_headers_drivers_pci_h__pci_find_class["pci.pci_find_class"]
     n_drivers_ahci_c__ahci_read_sectors(["ahci_read_sectors"])
     n_headers_spinlock_h__spin_lock_irqsave["spinlock.spin_lock_irqsave"]
     n_headers_spinlock_h__spin_unlock_irqrestore["spinlock.spin_unlock_irqrestore"]
@@ -32,6 +33,7 @@ flowchart LR
     n_drivers_ahci_c__ahci_init -.-> n_headers_drivers_pci_h__pci_bar_size
     n_drivers_ahci_c__ahci_init -.-> n_headers_drivers_pci_h__pci_cfg_read
     n_drivers_ahci_c__ahci_init -.-> n_headers_drivers_pci_h__pci_cfg_write
+    n_drivers_ahci_c__ahci_init -.-> n_headers_drivers_pci_h__pci_find_class
     n_drivers_ahci_c__ahci_read_sectors -.-> n_headers_spinlock_h__spin_lock_irqsave
     n_drivers_ahci_c__ahci_read_sectors -.-> n_headers_spinlock_h__spin_unlock_irqrestore
     n_drivers_ahci_c__ahci_write_sectors -.-> n_headers_spinlock_h__spin_lock_irqsave
@@ -167,7 +169,7 @@ Idempotent: a second call returns the cached result. Returns 1 when a disk is re
 
 > **Inherited:** Documentation from [`ahci_init`](#ahci_init) (headers/drivers/ahci.h:16).
 
-*Calls:* [`pci_bar_base`](headers.drivers.pci.h.md#pci_bar_base), [`pci_bar_is_io`](headers.drivers.pci.h.md#pci_bar_is_io), [`pci_bar_size`](headers.drivers.pci.h.md#pci_bar_size), [`pci_cfg_read`](headers.drivers.pci.h.md#pci_cfg_read), [`pci_cfg_write`](headers.drivers.pci.h.md#pci_cfg_write)
+*Calls:* [`pci_bar_base`](headers.drivers.pci.h.md#pci_bar_base), [`pci_bar_is_io`](headers.drivers.pci.h.md#pci_bar_is_io), [`pci_bar_size`](headers.drivers.pci.h.md#pci_bar_size), [`pci_cfg_read`](headers.drivers.pci.h.md#pci_cfg_read), [`pci_cfg_write`](headers.drivers.pci.h.md#pci_cfg_write), [`pci_find_class`](headers.drivers.pci.h.md#pci_find_class)
 
 ---
 

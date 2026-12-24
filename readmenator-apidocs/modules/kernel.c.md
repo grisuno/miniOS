@@ -23,48 +23,48 @@ flowchart LR
     n_headers_arch_x86_msr_h__wrmsr["msr.wrmsr"]
     n_headers_abi_h__abi_check_manifest["abi.abi_check_manifest"]
     n_headers_acpi_hw_h__acpi_init["acpi_hw.acpi_init"]
+    n_headers_arch_x86_cpu_setup_h__cpu_enable_write_combining["cpu_setup.cpu_enable_write_combining"]
+    n_headers_arch_x86_port_io_h__outb["port_io.outb"]
+    n_headers_block_h__block_disk_sectors["block.block_disk_sectors"]
     n_headers_block_h__block_init["block.block_init"]
-    n_headers_drivers_ahci_h__ahci_present["ahci.ahci_present"]
-    n_headers_drivers_usbblk_h__ubk_present["usbblk.ubk_present"]
-    n_headers_drivers_virtio_blk_h__vblk_present["virtio_blk.vblk_present"]
-    n_headers_ide_h__ide_present["ide.ide_present"]
-    n_headers_kernel_h__outb["kernel.outb"]
     n_headers_minifs_h__minifs_init["minifs.minifs_init"]
     n_headers_minifs_h__minifs_mount["minifs.minifs_mount"]
+    n_headers_net_h__net_init["net.net_init"]
+    n_headers_net_net_config_h__net_config_update["net_config.net_config_update"]
     n_headers_pcache_h__pcache_init["pcache.pcache_init"]
+    n_headers_pty_h__pty_init["pty.pty_init"]
     n_headers_sb16_h__sb16_init["sb16.sb16_init"]
     n_headers_sched_h__sched_init["sched.sched_init"]
+    n_headers_settings_h__settings_init["settings.settings_init"]
     n_headers_smp_h__smp_init["smp.smp_init"]
     n_headers_tty_h__tty_init["tty.tty_init"]
     n_headers_vga_fb_h__vga_fb_boot_config["vga_fb.vga_fb_boot_config"]
     n_headers_vga_fb_h__vga_fb_init["vga_fb.vga_fb_init"]
     n_headers_vga_fb_h__vga_fb_term_ring_init["vga_fb.vga_fb_term_ring_init"]
-    n_net_net_c__net_init["net.net_init"]
-    n_progs_doomgeneric_p_local_h__d["p_local.d"]
     n_kernel_c____attribute__ --> n_kernel_c__bootlog_mark
     n_kernel_c____attribute__ --> n_kernel_c__syscall_init
     n_kernel_c__syscall_init -.-> n_headers_arch_x86_msr_h__rdmsr
     n_kernel_c__syscall_init -.-> n_headers_arch_x86_msr_h__wrmsr
     n_kernel_c____attribute__ -.-> n_headers_abi_h__abi_check_manifest
     n_kernel_c____attribute__ -.-> n_headers_acpi_hw_h__acpi_init
+    n_kernel_c____attribute__ -.-> n_headers_arch_x86_cpu_setup_h__cpu_enable_write_combining
+    n_kernel_c____attribute__ -.-> n_headers_arch_x86_port_io_h__outb
+    n_kernel_c____attribute__ -.-> n_headers_block_h__block_disk_sectors
     n_kernel_c____attribute__ -.-> n_headers_block_h__block_init
-    n_kernel_c____attribute__ -.-> n_headers_drivers_ahci_h__ahci_present
-    n_kernel_c____attribute__ -.-> n_headers_drivers_usbblk_h__ubk_present
-    n_kernel_c____attribute__ -.-> n_headers_drivers_virtio_blk_h__vblk_present
-    n_kernel_c____attribute__ -.-> n_headers_ide_h__ide_present
-    n_kernel_c____attribute__ -.-> n_headers_kernel_h__outb
     n_kernel_c____attribute__ -.-> n_headers_minifs_h__minifs_init
     n_kernel_c____attribute__ -.-> n_headers_minifs_h__minifs_mount
+    n_kernel_c____attribute__ -.-> n_headers_net_h__net_init
+    n_kernel_c____attribute__ -.-> n_headers_net_net_config_h__net_config_update
     n_kernel_c____attribute__ -.-> n_headers_pcache_h__pcache_init
+    n_kernel_c____attribute__ -.-> n_headers_pty_h__pty_init
     n_kernel_c____attribute__ -.-> n_headers_sb16_h__sb16_init
     n_kernel_c____attribute__ -.-> n_headers_sched_h__sched_init
+    n_kernel_c____attribute__ -.-> n_headers_settings_h__settings_init
     n_kernel_c____attribute__ -.-> n_headers_smp_h__smp_init
     n_kernel_c____attribute__ -.-> n_headers_tty_h__tty_init
     n_kernel_c____attribute__ -.-> n_headers_vga_fb_h__vga_fb_boot_config
     n_kernel_c____attribute__ -.-> n_headers_vga_fb_h__vga_fb_init
     n_kernel_c____attribute__ -.-> n_headers_vga_fb_h__vga_fb_term_ring_init
-    n_kernel_c____attribute__ -.-> n_net_net_c__net_init
-    n_kernel_c____attribute__ -.-> n_progs_doomgeneric_p_local_h__d
 ```
 
 ## Functions
@@ -73,7 +73,7 @@ flowchart LR
 
 ### `table`
 
-`function` | [kernel.c:107](../../kernel.c#L107)
+`function` | [kernel.c:110](../../kernel.c#L110)
 
 ```c
 * Symbol table (for resolving program references) * ================================================================ */ #define KSYM_MAX 256 /* ---- SYSCALL/SYSRET setup ------------------------------
@@ -93,7 +93,7 @@ flowchart LR
 
 ### `syscall_init`
 
-`function` | [kernel.c:120](../../kernel.c#L120)
+`function` | [kernel.c:123](../../kernel.c#L123)
 
 ```c
 void syscall_init(void)
@@ -101,7 +101,7 @@ void syscall_init(void)
 
 ========== Linux syscall interface ==========
 
-> **Inherited:** Documentation from [`syscall_init`](#syscall_init) (headers/kernel.h:842).
+> **Inherited:** Documentation from [`syscall_init`](#syscall_init) (headers/kernel.h:807).
 
 *Calls:* [`rdmsr`](headers.arch.x86.msr.h.md#rdmsr), [`wrmsr`](headers.arch.x86.msr.h.md#wrmsr)
 
@@ -113,7 +113,7 @@ void syscall_init(void)
 
 ### `ksyscall`
 
-`function` `extern` | [kernel.c:133](../../kernel.c#L133)
+`function` `extern` | [kernel.c:136](../../kernel.c#L136)
 
 ```c
 extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);
@@ -139,7 +139,7 @@ extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a
 
 ### `kstack`
 
-`function` | [kernel.c:149](../../kernel.c#L149)
+`function` | [kernel.c:152](../../kernel.c#L152)
 
 ```c
 * Reading gs:8 instead resolves every thread to the wrong kstack (0 on * the BSP, 1 on APs): harmless while a single process runs, fatal as * soon as two threads syscall concurrently. */ _Static_asser
@@ -160,7 +160,7 @@ extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a
 
 ### `ms`
 
-`function` | [kernel.c:188](../../kernel.c#L188)
+`function` | [kernel.c:191](../../kernel.c#L191)
 
 ```c
 * 0 ms (TSC ticks since power-on divided down, still monotonic);
@@ -181,7 +181,7 @@ extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a
 
 ### `bootlog_mark`
 
-`function` | [kernel.c:195](../../kernel.c#L195)
+`function` | [kernel.c:198](../../kernel.c#L198)
 
 ```c
 void bootlog_mark(const char *name)
@@ -195,7 +195,7 @@ void bootlog_mark(const char *name)
 |---|---|---|---|
 | `name` | `char *` |  |  |
 
-> **Inherited:** Documentation from [`bootlog_mark`](#bootlog_mark) (headers/kernel.h:925).
+> **Inherited:** Documentation from [`bootlog_mark`](#bootlog_mark) (headers/kernel.h:895).
 
 *Called by:* [`__attribute__`](#__attribute__)
 
@@ -205,7 +205,7 @@ void bootlog_mark(const char *name)
 
 ### `bootlog_report`
 
-`function` | [kernel.c:202](../../kernel.c#L202)
+`function` | [kernel.c:205](../../kernel.c#L205)
 
 ```c
 void bootlog_report(void)
@@ -217,7 +217,7 @@ void bootlog_report(void)
 
 ### `__attribute__`
 
-`function` | [kernel.c:219](../../kernel.c#L219)
+`function` | [kernel.c:222](../../kernel.c#L222)
 
 ```c
 __attribute__((section(".init.text"))) void kmain(void)
@@ -231,9 +231,9 @@ Exported IDTR for APs to load during SMP bring-up.
 |---|---|---|---|
 | `text` | `(section(".init. "))` |  |  |
 
-> **Inherited:** Documentation from [`__attribute__`](#__attribute__) (headers/sched.h:415).
+> **Inherited:** Documentation from [`__attribute__`](#__attribute__) (headers/sched.h:413).
 
-*Calls:* [`abi_check_manifest`](headers.abi.h.md#abi_check_manifest), [`acpi_init`](headers.acpi_hw.h.md#acpi_init), [`block_init`](headers.block.h.md#block_init), [`ahci_present`](headers.drivers.ahci.h.md#ahci_present), [`ubk_present`](headers.drivers.usbblk.h.md#ubk_present), [`vblk_present`](headers.drivers.virtio_blk.h.md#vblk_present), [`ide_present`](headers.ide.h.md#ide_present), [`outb`](headers.kernel.h.md#outb), [`minifs_init`](headers.minifs.h.md#minifs_init), [`minifs_mount`](headers.minifs.h.md#minifs_mount), [`pcache_init`](headers.pcache.h.md#pcache_init), [`sb16_init`](headers.sb16.h.md#sb16_init) and 11 more
+*Calls:* [`abi_check_manifest`](headers.abi.h.md#abi_check_manifest), [`acpi_init`](headers.acpi_hw.h.md#acpi_init), [`cpu_enable_write_combining`](headers.arch.x86.cpu_setup.h.md#cpu_enable_write_combining), [`outb`](headers.arch.x86.port_io.h.md#outb), [`block_disk_sectors`](headers.block.h.md#block_disk_sectors), [`block_init`](headers.block.h.md#block_init), [`minifs_init`](headers.minifs.h.md#minifs_init), [`minifs_mount`](headers.minifs.h.md#minifs_mount), [`net_init`](headers.net.h.md#net_init), [`net_config_update`](headers.net.net_config.h.md#net_config_update), [`pcache_init`](headers.pcache.h.md#pcache_init), [`pty_init`](headers.pty.h.md#pty_init) and 12 more
 
 ---
 
@@ -241,7 +241,7 @@ Exported IDTR for APs to load during SMP bring-up.
 
 ### `size`
 
-`function` | [kernel.c:279](../../kernel.c#L279)
+`function` | [kernel.c:284](../../kernel.c#L284)
 
 ```c
 * image size (see kernel.ld);
@@ -261,7 +261,7 @@ Exported IDTR for APs to load during SMP bring-up.
 
 ### `tables`
 
-`function` | [kernel.c:301](../../kernel.c#L301)
+`function` | [kernel.c:306](../../kernel.c#L306)
 
 ```c
 * tables (already built above) for its uncached register window and the * heap for its rings...
@@ -285,7 +285,7 @@ Exported IDTR for APs to load during SMP bring-up.
 
 ### `KSYM_MAX`
 
-`macro` | [kernel.c:110](../../kernel.c#L110)
+`macro` | [kernel.c:113](../../kernel.c#L113)
 
 ```c
 #define KSYM_MAX
@@ -297,7 +297,7 @@ Exported IDTR for APs to load during SMP bring-up.
 
 ### `BOOTLOG_MAX`
 
-`macro` | [kernel.c:191](../../kernel.c#L191)
+`macro` | [kernel.c:194](../../kernel.c#L194)
 
 ```c
 #define BOOTLOG_MAX
@@ -315,7 +315,7 @@ Fixed table, no heap, no locks: marks are appended before the shell runs (single
 
 ### `syscall_kstack`
 
-`variable` `extern` | [kernel.c:118](../../kernel.c#L118)
+`variable` `extern` | [kernel.c:121](../../kernel.c#L121)
 
 ```c
 extern unsigned long syscall_kstack;
@@ -327,7 +327,7 @@ extern unsigned long syscall_kstack;
 
 ### `ramdisk_start`
 
-`variable` `extern` | [kernel.c:182](../../kernel.c#L182)
+`variable` `extern` | [kernel.c:185](../../kernel.c#L185)
 
 ```c
 extern char ramdisk_start[];
@@ -339,7 +339,7 @@ extern char ramdisk_start[];
 
 ### `ramdisk_end`
 
-`variable` `extern` | [kernel.c:183](../../kernel.c#L183)
+`variable` `extern` | [kernel.c:186](../../kernel.c#L186)
 
 ```c
 extern char ramdisk_end[];

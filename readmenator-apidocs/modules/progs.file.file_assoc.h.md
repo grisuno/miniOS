@@ -31,11 +31,14 @@ flowchart LR
     n_progs_file_file_assoc_h__fassoc_ext_ok(["fassoc_ext_ok"])
     n_progs_file_file_assoc_h__fassoc_prog_ok(["fassoc_prog_ok"])
     n_progs_file_file_assoc_h__fassoc_reserve(["fassoc_reserve"])
-    n_headers_leakcheck_h__realloc["leakcheck.realloc"]
+    n_progs_file_file_assoc_h__fassoc_free(["fassoc_free"])
+    n_arch_arm64_libc_stdlib_h__free["stdlib.free"]
+    n_arch_arm64_libc_stdlib_h__realloc["stdlib.realloc"]
     n_progs_file_file_assoc_h__fassoc_push --> n_progs_file_file_assoc_h__fassoc_ext_ok
     n_progs_file_file_assoc_h__fassoc_push --> n_progs_file_file_assoc_h__fassoc_prog_ok
     n_progs_file_file_assoc_h__fassoc_push --> n_progs_file_file_assoc_h__fassoc_reserve
-    n_progs_file_file_assoc_h__fassoc_reserve -.-> n_headers_leakcheck_h__realloc
+    n_progs_file_file_assoc_h__fassoc_free -.-> n_arch_arm64_libc_stdlib_h__free
+    n_progs_file_file_assoc_h__fassoc_reserve -.-> n_arch_arm64_libc_stdlib_h__realloc
 ```
 
 ## Structs
@@ -156,6 +159,8 @@ Docstring: release backing store and reset to zero init state.
 |---|---|---|---|
 | `t` | `struct fassoc_table *` |  |  |
 
+*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free)
+
 ---
 
 <a id="fassoc_reserve"></a>
@@ -179,7 +184,7 @@ Docstring: ensure capacity for want entries, old data kept on failure.
 
 **Returns:** `int`
 
-*Calls:* [`realloc`](headers.leakcheck.h.md#realloc)
+*Calls:* [`realloc`](arch.arm64.libc.stdlib.h.md#realloc)
 
 *Called by:* [`fassoc_push`](#fassoc_push)
 

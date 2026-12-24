@@ -1,0 +1,416 @@
+# Subsystem: arm64 (page 2 of 2)
+Previous: [KB_arm64.md](KB_arm64.md)
+
+## arch/arm64/platform.c
+- Doc: Docstring: AArch64 platform: memory map, PL011 serial line, GICv2, the generic timer and PSCI.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `arch_ram_top` (function, line 76) `unsigned long arch_ram_top(void)`
+  - `arm64_ram_bytes` (function, line 80) `unsigned long arm64_ram_bytes(void)`
+  - `arm64_memory_init` (function, line 84) `int arm64_memory_init(const void *fdt)`
+  - `rd` (function, line 114) `static unsigned rd(volatile unsigned char *base, unsigned off)`
+  - `wr` (function, line 118) `static void wr(volatile unsigned char *base, unsigned off, unsigned v)`
+  - `arm64_uart_init` (function, line 122) `void arm64_uart_init(void)`
+  - `serial_init` (function, line 128) `void serial_init(void)`
+  - `serial_putc` (function, line 132) `void serial_putc(char c)`
+  - `serial_puts` (function, line 139) `void serial_puts(const char *s)`
+  - `serial_available` (function, line 143) `int serial_available(void)`
+  - `serial_getc` (function, line 147) `int serial_getc(void)`
+  - `timer_rearm` (function, line 153) `static void timer_rearm(int first)`
+  - `gic_v2_start` (function, line 169) `static int gic_v2_start(void)`
+  - `arm64_tick_start` (function, line 210) `int arm64_tick_start(void)`
+  - `arm64_irq` (function, line 218) `void arm64_irq(arm64_frame_t *f)`
+  - `arm64_fault` (function, line 236) `void arm64_fault(arm64_frame_t *f, unsigned long esr, unsigned long far)`
+  - `ktime_init` (function, line 250) `static void ktime_init(void)`
+  - `ktime_ms` (function, line 256) `unsigned long ktime_ms(void)`
+  - `ktime_us` (function, line 261) `unsigned long ktime_us(void)`
+  - `arm64_psci` (function, line 266) `void arm64_psci(unsigned long function)`
+  - `rtc_seconds` (function, line 275) `static unsigned long rtc_seconds(void)`
+  - `rtc_read_tod` (function, line 281) `int rtc_read_tod(int *hour, int *min, int *sec)`
+  - `rtc_read_date` (function, line 290) `int rtc_read_date(int *year, int *mon, int *day)`
+  - `wall_us_now` (function, line 297) `unsigned long wall_us_now(void)`
+  - `platform_poweroff` (function, line 303) `void platform_poweroff(void)`
+  - `platform_reboot` (function, line 308) `void platform_reboot(void)`
+  - `arm64_image_start` (variable, line 61) `extern char arm64_text_end[], arm64_image_start[];`
+  - `GB` (macro, line 12) `#define GB`
+  - `MB2` (macro, line 13) `#define MB2`
+  - `TABLE_ENTRIES` (macro, line 14) `#define TABLE_ENTRIES`
+  - `MAP_GB` (macro, line 16) `#define MAP_GB`
+  - `PTE_BLOCK` (macro, line 18) `#define PTE_BLOCK`
+  - `PTE_TABLE` (macro, line 19) `#define PTE_TABLE`
+  - `PTE_ATTR` (macro, line 20) `#define PTE_ATTR(i)`
+  - `PTE_RO` (macro, line 21) `#define PTE_RO`
+  - `PTE_INNER_SHARED` (macro, line 22) `#define PTE_INNER_SHARED`
+  - `PTE_ACCESSED` (macro, line 23) `#define PTE_ACCESSED`
+  - `PTE_NOEXEC` (macro, line 24) `#define PTE_NOEXEC`
+  - `PTE_NORMAL` (macro, line 25) `#define PTE_NORMAL`
+  - `PTE_DEVICE` (macro, line 26) `#define PTE_DEVICE`
+  - `UART_DR` (macro, line 28) `#define UART_DR`
+  - `UART_FR` (macro, line 29) `#define UART_FR`
+  - `UART_FR_RXFE` (macro, line 30) `#define UART_FR_RXFE`
+  - `UART_FR_TXFF` (macro, line 31) `#define UART_FR_TXFF`
+  - `UART_POLLS` (macro, line 33) `#define UART_POLLS`
+  - `GICD_CTLR` (macro, line 35) `#define GICD_CTLR`
+  - `GICD_ISENABLER` (macro, line 36) `#define GICD_ISENABLER`
+  - `GICD_IPRIORITYR` (macro, line 37) `#define GICD_IPRIORITYR`
+  - `GICC_CTLR` (macro, line 38) `#define GICC_CTLR`
+  - `GICC_PMR` (macro, line 39) `#define GICC_PMR`
+  - `GICC_IAR` (macro, line 40) `#define GICC_IAR`
+  - `GICC_EOIR` (macro, line 41) `#define GICC_EOIR`
+  - `GICD_V3_ENABLE_G1NS` (macro, line 42) `#define GICD_V3_ENABLE_G1NS`
+  - `GICR_WAKER` (macro, line 43) `#define GICR_WAKER`
+  - `GICR_WAKER_SLEEP` (macro, line 44) `#define GICR_WAKER_SLEEP`
+  - `GICR_WAKER_ASLEEP` (macro, line 45) `#define GICR_WAKER_ASLEEP`
+  - `GICR_SGI` (macro, line 47) `#define GICR_SGI`
+  - `GICR_IGROUPR0` (macro, line 48) `#define GICR_IGROUPR0`
+  - `GICR_ISENABLER0` (macro, line 49) `#define GICR_ISENABLER0`
+  - `GICR_IPRIORITYR` (macro, line 50) `#define GICR_IPRIORITYR`
+  - `GIC_WAKE_TMO_MS` (macro, line 51) `#define GIC_WAKE_TMO_MS`
+  - `GIC_SPURIOUS` (macro, line 52) `#define GIC_SPURIOUS`
+  - `GIC_PRIORITY` (macro, line 53) `#define GIC_PRIORITY`
+  - `TIMER_INTID` (macro, line 56) `#define TIMER_INTID`
+  - `TICK_HZ` (macro, line 57) `#define TICK_HZ`
+  - `EC_DATA_ABORT_EL1` (macro, line 59) `#define EC_DATA_ABORT_EL1`
+- Depends on: `arch/arm64/user.h`, `headers/arch/arm64/regs.h`, `headers/arch/hal_io.h`, `headers/fdt.h`, `headers/ktime.h`, `headers/rtc.h`, `headers/sched.h`
+
+## arch/arm64/process.c
+- Doc: Docstring: Process services of the AArch64 port that are data or refusals.
+- Layer: business_logic
+- Language: c
+- Symbols:
+  - `vga_gfx_ran_set` (function, line 20) `void vga_gfx_ran_set(int on)`
+  - `sched_idle_on_kernel_cr3` (function, line 33) `int sched_idle_on_kernel_cr3(int cpu)`
+  - `syscall_frame_current` (function, line 38) `const syscall_frame_t *syscall_frame_current(void)`
+  - `elf_load` (function, line 42) `void *elf_load(void *data, unsigned size, void **base_out)`
+  - `elf_wants_process` (function, line 49) `int elf_wants_process(const void *data, unsigned size)`
+  - `k_run_rel` (function, line 54) `int k_run_rel(prog_entry_t entry, int argc, char **argv)`
+  - `signal_pending_current` (function, line 59) `int signal_pending_current(void)`
+  - `kexit` (function, line 63) `void kexit(int code)`
+  - `do_proc_exit` (function, line 69) `long do_proc_exit(long code)`
+  - `do_group_exit` (function, line 73) `void do_group_exit(int code)`
+  - `seccomp_allow_one` (function, line 77) `int seccomp_allow_one(int pid, int n)`
+  - `seccomp_deny_one` (function, line 82) `int seccomp_deny_one(int pid, int n)`
+  - `kfd_override` (function, line 87) `KFILE *kfd_override(int fd, KFILE *f)`
+  - `kfd_put` (function, line 92) `void kfd_put(KFILE *f)`
+  - `syscall_trace_set` (function, line 96) `void syscall_trace_set(int on)`
+  - `syscall_trace_verbose_set` (function, line 97) `void syscall_trace_verbose_set(int on)`
+  - `syscall_trace_enabled` (function, line 98) `long syscall_trace_enabled(void)`
+  - `syscall_trace_verbose_enabled` (function, line 99) `long syscall_trace_verbose_enabled(void)`
+  - `syscall_trace_shown` (function, line 100) `unsigned long syscall_trace_shown(void)`
+  - `tlb_shootdown_count` (function, line 101) `unsigned long tlb_shootdown_count(void)`
+  - `tlb_shootdown_timeouts` (function, line 102) `unsigned long tlb_shootdown_timeouts(void)`
+  - `not_here` (function, line 104) `static void not_here(const char *what)`
+  - `sc_record_dump` (function, line 108) `void sc_record_dump(int pid)`
+  - `schedtop_report` (function, line 109) `void schedtop_report(void)`
+  - `kstack_report` (function, line 110) `void kstack_report(void)`
+  - `irqstat_report` (function, line 111) `void irqstat_report(void)`
+  - `gdb_regs_report` (function, line 112) `void gdb_regs_report(int pid)`
+  - `gdb_dump_report` (function, line 113) `void gdb_dump_report(unsigned long addr, unsigned long len)`
+  - `bootlog_report` (function, line 114) `void bootlog_report(void)`
+  - `acpi_report` (function, line 115) `void acpi_report(void)`
+  - `tls_free_fd` (function, line 118) `void tls_free_fd(int fd)`
+  - `EPERM_NOPROC` (macro, line 13) `#define EPERM_NOPROC`
+  - `ESRCH_NOPROC` (macro, line 14) `#define ESRCH_NOPROC`
+- Depends on: `arch/arm64/user.h`, `headers/sanitize.h`, `headers/sched.h`, `headers/spawn.h`
+
+## arch/arm64/ramdisk.S
+- Doc: Docstring: The data files every boot needs (font, start menu, aliases), packed by...
+- Layer: utility
+- Language: S
+- Symbols:
+  - `arm64_ramdisk` (function, line 7)
+  - `arm64_ramdisk_end` (function, line 9)
+
+## arch/arm64/start.S
+- Doc: Docstring: AArch64 entry, exception vectors and early mapping.
+- Layer: utility
+- Language: S
+- Symbols:
+  - `_start` (function, line 12)
+  - `at_el1` (function, line 57)
+  - `park` (function, line 78)
+  - `arm64_mmu_on` (function, line 85)
+  - `irq_entry` (function, line 153)
+  - `user_sync_entry` (function, line 202)
+  - `user_irq_entry` (function, line 211)
+  - `arm64_user_enter` (function, line 221)
+  - `arm64_user_resume` (function, line 250)
+  - `arm64_user_leave` (function, line 276)
+  - `arm64_switch` (function, line 292)
+  - `arm64_user_ksp` (function, line 329)
+  - `fault_entry` (function, line 333)
+  - `arm64_vectors` (function, line 348)
+- Depends on: `headers/arch/arm64/regs.h`
+
+## arch/arm64/task.c
+- Doc: Docstring: Several EL0 programs in turns, on one processor.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `vga_mode_set` (function, line 37) `void vga_mode_set(int on)`
+  - `vga_mode_is_active` (function, line 38) `int vga_mode_is_active(void)`
+  - `arm64_alive` (function, line 40) `int arm64_alive(int pid)`
+  - `arm64_graphics_mine` (function, line 45) `int arm64_graphics_mine(void)`
+  - `arm64_graphics_claim` (function, line 49) `int arm64_graphics_claim(void)`
+  - `arm64_graphics_release` (function, line 61) `void arm64_graphics_release(void)`
+  - `arm64_tasks_init` (function, line 76) `void arm64_tasks_init(void)`
+  - `proc_get` (function, line 88) `proc_t *proc_get(int pid)`
+  - `wake_due` (function, line 94) `static void wake_due(void)`
+  - `next_ready` (function, line 104) `static int next_ready(void)`
+  - `arm64_task_alone` (function, line 114) `int arm64_task_alone(void)`
+  - `yield` (function, line 120) `void yield(void)`
+  - `schedule` (function, line 150) `void schedule(void)`
+  - `arm64_desktop_turn` (function, line 154) `void arm64_desktop_turn(void)`
+  - `arch_wait` (function, line 165) `void arch_wait(void)`
+  - `arm64_group_others` (function, line 175) `int arm64_group_others(void)`
+  - `arm64_end_group` (function, line 182) `void arm64_end_group(int group, int code, int exited)`
+  - `arm64_user_exit` (function, line 192) `void arm64_user_exit(int code)`
+  - `arm64_task_exit` (function, line 198) `void arm64_task_exit(int code, int whole_program)`
+  - `arm64_futex_wake` (function, line 205) `int arm64_futex_wake(unsigned long addr, int most)`
+  - `interrupt_waiting` (function, line 222) `static int interrupt_waiting(void)`
+  - `end_foreground` (function, line 232) `static void end_foreground(int code)`
+  - `arm64_check_interrupt` (function, line 239) `void arm64_check_interrupt(void)`
+  - `arm64_terminal_signal` (function, line 246) `void arm64_terminal_signal(int group, int sig)`
+  - `thread_gone` (function, line 253) `static void thread_gone(task_t *t)`
+  - `group_finish` (function, line 263) `static int group_finish(int code)`
+  - `arm64_program_end` (function, line 287) `int arm64_program_end(int code)`
+  - `arm64_cwd_changed` (function, line 298) `void arm64_cwd_changed(void)`
+  - `arm64_task_first` (function, line 307) `void arm64_task_first(void)`
+  - `slot_free` (function, line 334) `static void slot_free(int pid)`
+  - `bury` (function, line 342) `static void bury(void)`
+  - `arm64_slot_new` (function, line 349) `int arm64_slot_new(const char *name)`
+  - `arm64_slot_cancel` (function, line 382) `void arm64_slot_cancel(int pid)`
+  - `arm64_slot_start` (function, line 388) `void arm64_slot_start(int pid)`
+  - `proc_spawn_elf` (function, line 392) `int proc_spawn_elf(const char *name, void *data, unsigned size, int argc, char **argv)`
+  - `arm64_reap` (function, line 418) `int arm64_reap(int pid, int forked, int *code, int *exited)`
+  - `shell_nchildren` (function, line 432) `int shell_nchildren(void)`
+  - `shell_reap_nb` (function, line 441) `int shell_reap_nb(int *pid_out, int *code_out)`
+  - `shell_reap_one` (function, line 449) `int shell_reap_one(int pid, int *code_out)`
+  - `end_task` (function, line 457) `static int end_task(int pid, int code)`
+  - `do_kill` (function, line 464) `int do_kill(int pid)`
+  - `do_setpgid` (function, line 468) `int do_setpgid(int pid, int pgid)`
+  - `signal_send_pgrp` (function, line 476) `int signal_send_pgrp(int pgid, int sig)`
+  - `arm64_task_has_terminal` (function, line 486) `int arm64_task_has_terminal(void)`
+  - `arm64_task_wait` (function, line 494) `int arm64_task_wait(int pid, const char *redirect)`
+  - `spawn_execute` (function, line 521) `int spawn_execute(const char *resolved, const char *redirect, unsigned char *data,
+              ...`
+  - `KSTACK_ALIGN` (macro, line 21) `#define KSTACK_ALIGN`
+  - `KSTACK_MARK` (macro, line 24) `#define KSTACK_MARK`
+  - `EXIT_KILLED` (macro, line 25) `#define EXIT_KILLED`
+  - `E_PERM` (macro, line 26) `#define E_PERM`
+  - `E_SRCH` (macro, line 27) `#define E_SRCH`
+  - `E_AGAIN` (macro, line 28) `#define E_AGAIN`
+  - `E_NOMEM` (macro, line 29) `#define E_NOMEM`
+  - `KEY_CTRL_C` (macro, line 30) `#define KEY_CTRL_C`
+  - `SHELL_NAME` (macro, line 31) `#define SHELL_NAME`
+  - `tasks` (macro, line 34) `#define tasks`
+- Depends on: `arch/arm64/task.h`, `headers/arch/arm64/regs.h`, `headers/drivers/kbd.h`, `headers/ksignal.h`, `headers/ktime.h`, `headers/proc_sec.h`, `headers/spawn.h`, `headers/tty.h`, `headers/vga_fb.h`
+
+## arch/arm64/task.h
+- Doc: Docstring: State of the task slots, shared by task.c (turns, ends) and clone.c (Linux process...
+- Layer: utility
+- Language: h
+- Symbols:
+  - `task_t` (struct, line 17)
+  - `task_group` (function, line 56) `static inline int task_group(void)`
+  - `arm64_alive` (function, line 61) `int arm64_alive(int pid);`
+  - `arm64_slot_new` (function, line 65) `int arm64_slot_new(const char *name);`
+  - `arm64_slot_cancel` (function, line 66) `void arm64_slot_cancel(int pid);`
+  - `arm64_slot_start` (function, line 67) `void arm64_slot_start(int pid);`
+  - `arm64_reap` (function, line 70) `int arm64_reap(int pid, int forked, int *code, int *exited);`
+  - `arm64_end_group` (function, line 72) `void arm64_end_group(int group, int code, int exited);`
+  - `arm64_futex_wake` (function, line 74) `int arm64_futex_wake(unsigned long addr, int most);`
+  - `arm64_group_others` (function, line 76) `int arm64_group_others(void);`
+  - `arm64_tasks` (variable, line 54) `extern task_t arm64_tasks[MAX_PROCS];`
+  - `ARM64_TASK_H` (macro, line 4) `#define ARM64_TASK_H`
+  - `FIRST_TASK` (macro, line 11) `#define FIRST_TASK`
+  - `KSTACK_BYTES` (macro, line 12) `#define KSTACK_BYTES`
+  - `KILL_MARK` (macro, line 14) `#define KILL_MARK`
+  - `KILL_CODE` (macro, line 15) `#define KILL_CODE(k)`
+- Depends on: `arch/arm64/user.h`, `headers/sched.h`
+- Imported by: `arch/arm64/clone.c`, `arch/arm64/task.c`
+
+## arch/arm64/user.c
+- Doc: Docstring: EL0 address space, ELF loader and exceptions of the AArch64
+- Layer: utility
+- Language: c
+- Symbols:
+  - `uspace` (struct, line 101)
+  - `Elf64_Phdr` (struct, line 81)
+  - `uregion_t` (struct, line 92)
+  - `low_slot` (function, line 87) `static int low_slot(unsigned long va)`
+  - `space_tables` (function, line 125) `static void space_tables(uspace_t *sp, unsigned long *l1)`
+  - `arm64_user_tables` (function, line 135) `void arm64_user_tables(unsigned long *l1)`
+  - `arm64_space_shell` (function, line 140) `uspace_t *arm64_space_shell(void)`
+  - `arm64_space_new` (function, line 144) `uspace_t *arm64_space_new(void)`
+  - `arm64_space_share` (function, line 154) `uspace_t *arm64_space_share(uspace_t *sp)`
+  - `arm64_space_current` (function, line 159) `uspace_t *arm64_space_current(void)`
+  - `arm64_space_use` (function, line 165) `void arm64_space_use(uspace_t *sp)`
+  - `in_window` (function, line 172) `static int in_window(unsigned long start, unsigned long end)`
+  - `pte_of` (function, line 179) `static unsigned long *pte_of(unsigned long va, int create)`
+  - `pte_bits` (function, line 195) `static unsigned long pte_bits(unsigned prot)`
+  - `tlb_flush_page` (function, line 203) `static void tlb_flush_page(unsigned long va)`
+  - `region_at` (function, line 207) `static uregion_t *region_at(unsigned long va)`
+  - `page_at` (function, line 216) `static unsigned char *page_at(unsigned long va, unsigned prot)`
+  - `page_drop` (function, line 229) `static void page_drop(unsigned long va)`
+  - `region_add` (function, line 239) `static int region_add(unsigned long start, unsigned long end, unsigned prot)`
+  - `regions_split` (function, line 250) `static int regions_split(unsigned long start, unsigned long end)`
+  - `data_allowed` (function, line 265) `static int data_allowed(unsigned long more)`
+  - `arm64_user_data_max` (function, line 277) `void arm64_user_data_max(unsigned long bytes)`
+  - `range_free` (function, line 281) `static int range_free(unsigned long start, unsigned long end)`
+  - `arm64_user_unmap` (function, line 288) `long arm64_user_unmap(unsigned long addr, unsigned long len)`
+  - `arm64_user_map` (function, line 304) `long arm64_user_map(unsigned long addr, unsigned long len, unsigned prot, int fixed)`
+  - `arm64_user_protect` (function, line 327) `long arm64_user_protect(unsigned long addr, unsigned long len, unsigned prot)`
+  - `arm64_user_mark_file` (function, line 351) `void arm64_user_mark_file(unsigned long addr)`
+  - `arm64_user_discard` (function, line 358) `long arm64_user_discard(unsigned long addr, unsigned long len)`
+  - `arm64_user_brk` (function, line 369) `long arm64_user_brk(unsigned long end)`
+  - `arm64_user_poke` (function, line 382) `int arm64_user_poke(unsigned long va, const void *src, unsigned long len)`
+  - `user_range_ok` (function, line 404) `int user_range_ok(unsigned long p, unsigned long len)`
+  - `arm64_user_writable` (function, line 414) `int arm64_user_writable(unsigned long p, unsigned long len)`
+  - `user_str_ok` (function, line 423) `int user_str_ok(unsigned long p, unsigned long maxlen)`
+  - `space_free` (function, line 433) `static void space_free(void)`
+  - `copy_pages` (function, line 452) `static int copy_pages(unsigned long *to, const unsigned long *from)`
+  - `copy_tables` (function, line 471) `static int copy_tables(unsigned long *to, const unsigned long *from, int low)`
+  - `arm64_space_fork` (function, line 485) `uspace_t *arm64_space_fork(void)`
+  - `arm64_space_empty_shell` (function, line 502) `void arm64_space_empty_shell(void)`
+  - `arm64_space_delete` (function, line 509) `void arm64_space_delete(uspace_t *sp)`
+  - `load_refuse` (function, line 518) `static void *load_refuse(const char *why)`
+  - `load_segment` (function, line 526) `static int load_segment(const unsigned char *data, unsigned size, const Elf64_Phdr *ph,
+         ...`
+  - `map_surfaces` (function, line 546) `static int map_surfaces(void)`
+  - `load_exec_elf` (function, line 561) `void *load_exec_elf(void *data, unsigned size)`
+  - `push_string` (function, line 603) `static unsigned long push_string(unsigned long *sp, const char *s)`
+  - `build_stack` (function, line 612) `static unsigned long build_stack(int argc, char **argv, int nenv, const char *const *env)`
+  - `arm64_user_stack` (function, line 649) `unsigned long arm64_user_stack(int argc, char **argv, char **envp)`
+  - `k_exec_user` (function, line 664) `int k_exec_user(void *entry, int argc, char **argv)`
+  - `arm64_user_owns` (function, line 688) `int arm64_user_owns(unsigned long va)`
+  - `user_fault` (function, line 692) `static void user_fault(const arm64_frame_t *f, unsigned long esr, unsigned long far, int code)`
+  - `arm64_user_sync` (function, line 699) `void arm64_user_sync(arm64_frame_t *f, unsigned long esr, unsigned long far)`
+  - `arm64_user_irq` (function, line 723) `void arm64_user_irq(arm64_frame_t *f)`
+  - `TABLE_ENTRIES` (macro, line 20) `#define TABLE_ENTRIES`
+  - `GB` (macro, line 21) `#define GB`
+  - `MB2` (macro, line 22) `#define MB2`
+  - `LOW_START` (macro, line 24) `#define LOW_START`
+  - `LOW_END` (macro, line 25) `#define LOW_END`
+  - `PIE_BASE` (macro, line 27) `#define PIE_BASE`
+  - `HIGH_GB` (macro, line 30) `#define HIGH_GB`
+  - `SURFACE_START` (macro, line 32) `#define SURFACE_START`
+  - `SURFACE_END` (macro, line 33) `#define SURFACE_END`
+  - `HIGH_START` (macro, line 34) `#define HIGH_START`
+  - `HIGH_END` (macro, line 35) `#define HIGH_END`
+  - `STACK_BYTES` (macro, line 36) `#define STACK_BYTES`
+  - `STACK_TOP` (macro, line 37) `#define STACK_TOP`
+  - `STACK_GUARD` (macro, line 39) `#define STACK_GUARD`
+  - `UPROT_FILE` (macro, line 43) `#define UPROT_FILE`
+  - `DESC_TABLE` (macro, line 45) `#define DESC_TABLE`
+  - `DESC_PAGE` (macro, line 46) `#define DESC_PAGE`
+  - `DESC_BLOCK` (macro, line 47) `#define DESC_BLOCK`
+  - `DESC_ADDR` (macro, line 48) `#define DESC_ADDR`
+  - `DESC_ATTR` (macro, line 49) `#define DESC_ATTR(i)`
+  - `DESC_EL0` (macro, line 50) `#define DESC_EL0`
+  - `DESC_RO` (macro, line 51) `#define DESC_RO`
+  - `DESC_INNER` (macro, line 52) `#define DESC_INNER`
+  - `DESC_AF` (macro, line 53) `#define DESC_AF`
+  - `DESC_PXN` (macro, line 54) `#define DESC_PXN`
+  - `DESC_UXN` (macro, line 55) `#define DESC_UXN`
+  - `DESC_BORROWED` (macro, line 58) `#define DESC_BORROWED`
+  - `EC_ILLEGAL` (macro, line 60) `#define EC_ILLEGAL`
+  - `EC_SVC` (macro, line 61) `#define EC_SVC`
+  - `EC_INSN_ABORT` (macro, line 62) `#define EC_INSN_ABORT`
+  - `EC_DATA_ABORT` (macro, line 63) `#define EC_DATA_ABORT`
+  - `ESR_WNR` (macro, line 64) `#define ESR_WNR`
+  - `EM_AARCH64` (macro, line 66) `#define EM_AARCH64`
+  - `PT_LOAD` (macro, line 67) `#define PT_LOAD`
+  - `PT_INTERP` (macro, line 68) `#define PT_INTERP`
+  - `PF_X` (macro, line 69) `#define PF_X`
+  - `PF_W` (macro, line 70) `#define PF_W`
+  - `PF_R` (macro, line 71) `#define PF_R`
+  - `ARGV_BYTES_MAX` (macro, line 72) `#define ARGV_BYTES_MAX`
+  - `ARGV_COUNT_MAX` (macro, line 73) `#define ARGV_COUNT_MAX`
+  - `AUX_PAIRS` (macro, line 74) `#define AUX_PAIRS`
+  - `E_NOMEM` (macro, line 76) `#define E_NOMEM`
+  - `E_ACCES` (macro, line 77) `#define E_ACCES`
+  - `E_INVAL` (macro, line 78) `#define E_INVAL`
+  - `REGIONS_MAX` (macro, line 96) `#define REGIONS_MAX`
+- Depends on: `arch/arm64/user.h`, `headers/arch/arm64/regs.h`, `headers/drivers/kbd.h`, `headers/randmix.h`, `headers/sanitize.h`, `headers/sched.h`, `headers/tty.h`, `headers/vga_fb.h`
+
+## arch/arm64/user.h
+- Doc: Docstring: EL0 programs: address spaces (user.c), system calls
+- Layer: utility
+- Language: h
+- Symbols:
+  - `uspace_t` (type_alias, line 29) `typedef struct uspace uspace_t;`
+  - `arm64_user_tables` (function, line 25) `void arm64_user_tables(unsigned long *l1);`
+  - `arm64_space_shell` (function, line 30) `uspace_t *arm64_space_shell(void);`
+  - `arm64_space_new` (function, line 31) `uspace_t *arm64_space_new(void);`
+  - `arm64_space_current` (function, line 32) `uspace_t *arm64_space_current(void);`
+  - `arm64_space_use` (function, line 33) `void arm64_space_use(uspace_t *sp);`
+  - `arm64_space_share` (function, line 35) `uspace_t *arm64_space_share(uspace_t *sp);`
+  - `arm64_space_delete` (function, line 36) `void arm64_space_delete(uspace_t *sp);`
+  - `arm64_space_fork` (function, line 38) `uspace_t *arm64_space_fork(void);`
+  - `arm64_space_empty_shell` (function, line 40) `void arm64_space_empty_shell(void);`
+  - `arm64_user_stack` (function, line 43) `unsigned long arm64_user_stack(int argc, char **argv, char **envp);`
+  - `arm64_user_brk` (function, line 47) `long arm64_user_brk(unsigned long end);`
+  - `arm64_user_map` (function, line 48) `long arm64_user_map(unsigned long addr, unsigned long len, unsigned prot, int fixed);`
+  - `arm64_user_unmap` (function, line 49) `long arm64_user_unmap(unsigned long addr, unsigned long len);`
+  - `arm64_user_protect` (function, line 50) `long arm64_user_protect(unsigned long addr, unsigned long len, unsigned prot);`
+  - `memory` (function, line 52) `* limit writable memory (0 for none). */ long arm64_user_discard(unsigned long addr, unsigned long len);`
+  - `arm64_user_mark_file` (function, line 54) `void arm64_user_mark_file(unsigned long addr);`
+  - `arm64_user_data_max` (function, line 55) `void arm64_user_data_max(unsigned long bytes);`
+  - `arm64_user_writable` (function, line 57) `int arm64_user_writable(unsigned long p, unsigned long len);`
+  - `arm64_user_poke` (function, line 59) `int arm64_user_poke(unsigned long va, const void *src, unsigned long len);`
+  - `arm64_user_exit` (function, line 63) `void arm64_user_exit(int code) __attribute__((noreturn));`
+  - `arm64_task_exit` (function, line 67) `void arm64_task_exit(int code, int whole_program) __attribute__((noreturn));`
+  - `arm64_desktop_turn` (function, line 71) `void arm64_desktop_turn(void);`
+  - `arm64_check_interrupt` (function, line 74) `void arm64_check_interrupt(void);`
+  - `arm64_terminal_signal` (function, line 76) `void arm64_terminal_signal(int group, int sig);`
+  - `arm64_program_begin` (function, line 79) `void arm64_program_begin(const char *name);`
+  - `arm64_program_end` (function, line 80) `int arm64_program_end(int code);`
+  - `arm64_user_owns` (function, line 84) `int arm64_user_owns(unsigned long va);`
+  - `arm64_syscall` (function, line 87) `long arm64_syscall(arm64_frame_t *f);`
+  - `arm64_syscall_start` (function, line 91) `void arm64_syscall_start(int terminal);`
+  - `arm64_syscall_finish` (function, line 92) `void arm64_syscall_finish(int terminal);`
+  - `arm64_files_new` (function, line 95) `int arm64_files_new(int pid);`
+  - `arm64_files_fork` (function, line 96) `int arm64_files_fork(int pid);`
+  - `arm64_files_share` (function, line 97) `void arm64_files_share(int pid);`
+  - `arm64_files_drop` (function, line 98) `void arm64_files_drop(int pid);`
+  - `arm64_files_exec` (function, line 100) `void arm64_files_exec(void);`
+  - `arm64_user_out_ok` (function, line 102) `int arm64_user_out_ok(unsigned long p, unsigned long len);`
+  - `arm64_tasks_init` (function, line 107) `void arm64_tasks_init(void);`
+  - `arm64_task_alone` (function, line 108) `int arm64_task_alone(void);`
+  - `arm64_task_wait` (function, line 110) `int arm64_task_wait(int pid, const char *redirect);`
+  - `arm64_task_has_terminal` (function, line 112) `int arm64_task_has_terminal(void);`
+  - `it` (function, line 114) `* claim it (0 when another has it), give it back. */ int arm64_graphics_mine(void);`
+  - `arm64_graphics_claim` (function, line 116) `int arm64_graphics_claim(void);`
+  - `arm64_graphics_release` (function, line 117) `void arm64_graphics_release(void);`
+  - `arm64_switch` (function, line 119) `void arm64_switch(unsigned long *save, unsigned long next);`
+  - `arm64_task_first` (function, line 120) `void arm64_task_first(void);`
+  - `arm64_clone` (function, line 125) `long arm64_clone(const arm64_frame_t *f, unsigned long flags, unsigned long stack, unsigned long parent_tid...`
+  - `arm64_exec` (function, line 127) `long arm64_exec(arm64_frame_t *f, const char *path, int argc, char **argv, char **envp);`
+  - `arm64_wait4` (function, line 128) `long arm64_wait4(long pid, int *status, long options);`
+  - `arm64_futex` (function, line 129) `long arm64_futex(const unsigned long *a);`
+  - `arm64_kill` (function, line 130) `long arm64_kill(long pid, long sig);`
+  - `arm64_group_pid` (function, line 132) `long arm64_group_pid(void);`
+  - `arm64_thread_id` (function, line 133) `long arm64_thread_id(void);`
+  - `arm64_parent_pid` (function, line 134) `long arm64_parent_pid(void);`
+  - `arm64_clear_tid` (function, line 135) `void arm64_clear_tid(unsigned long addr);`
+  - `arm64_exe_path` (function, line 137) `const char *arm64_exe_path(void);`
+  - `arm64_cwd_changed` (function, line 139) `void arm64_cwd_changed(void);`
+  - `arm64_user_enter` (function, line 142) `long arm64_user_enter(unsigned long entry, unsigned long sp);`
+  - `arm64_user_resume` (function, line 143) `long arm64_user_resume(const void *frame, unsigned long sp, unsigned long tls);`
+  - `arm64_user_leave` (function, line 144) `void arm64_user_leave(long code) __attribute__((noreturn));`
+  - `arm64_user_ksp` (variable, line 121) `extern unsigned long arm64_user_ksp;`
+  - `ARM64_USER_H` (macro, line 5) `#define ARM64_USER_H`
+  - `UPAGE` (macro, line 9) `#define UPAGE`
+  - `UPAGE_UP` (macro, line 10) `#define UPAGE_UP(v)`
+  - `UPROT_READ` (macro, line 12) `#define UPROT_READ`
+  - `UPROT_WRITE` (macro, line 13) `#define UPROT_WRITE`
+  - `UPROT_EXEC` (macro, line 14) `#define UPROT_EXEC`
+  - `UEXIT_INTERRUPT` (macro, line 18) `#define UEXIT_INTERRUPT`
+  - `UEXIT_ILLEGAL` (macro, line 19) `#define UEXIT_ILLEGAL`
+  - `UEXIT_NO_MEMORY` (macro, line 20) `#define UEXIT_NO_MEMORY`
+  - `UEXIT_FAULT` (macro, line 21) `#define UEXIT_FAULT`
+- Depends on: `arch/arm64/arm64.h`
+- Imported by: `arch/arm64/linux_sys.c`, `arch/arm64/main.c`, `arch/arm64/platform.c`, `arch/arm64/process.c`, `arch/arm64/task.h`, `arch/arm64/user.c`
+

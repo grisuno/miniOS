@@ -1,12 +1,12 @@
 # `kernel/vga_cursor.c`
 
-> Source: [kernel/vga_cursor.c:1](../../kernel/vga_cursor.c#L1) | language `c` | coverage 88.9% | [API index](../index.md)
+> Source: [kernel/vga_cursor.c:1](../../kernel/vga_cursor.c#L1) | language `c` | coverage 90.0% | [API index](../index.md)
 
 Docstring: Hardware pointer sprite layer (kernel/vga_cursor.c).
 
 ## Contents
 
-- **Functions:** [`cursor_over`](#cursor_over), [`cursor_place`](#cursor_place), [`cursor_move`](#cursor_move), [`cursor_erase`](#cursor_erase), [`cursor_invalidate`](#cursor_invalidate), [`cursor_note_repaint`](#cursor_note_repaint)
+- **Functions:** [`cursor_over`](#cursor_over), [`cursor_place`](#cursor_place), [`cursor_move`](#cursor_move), [`cursor_erase`](#cursor_erase), [`cursor_on_screen`](#cursor_on_screen), [`cursor_invalidate`](#cursor_invalidate), [`cursor_note_repaint`](#cursor_note_repaint)
 - **Macros:** [`CURSOR_TIP_X`](#cursor_tip_x), [`CURSOR_TIP_Y`](#cursor_tip_y)
 
 ## Call Graph
@@ -116,11 +116,36 @@ A repaint that covered the sprite calls cursor_invalidate instead: the backgroun
 
 ---
 
+<a id="cursor_on_screen"></a>
+
+### `cursor_on_screen`
+
+`function` | [kernel/vga_cursor.c:140](../../kernel/vga_cursor.c#L140)
+
+```c
+int cursor_on_screen(int *x, int *y)
+```
+
+Docstring: Where the painted sprite is.
+
+Returns 0 when none is up.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `x` | `int *` |  |  |
+| `y` | `int *` |  |  |
+
+**Returns:** `int`
+
+---
+
 <a id="cursor_invalidate"></a>
 
 ### `cursor_invalidate`
 
-`function` | [kernel/vga_cursor.c:141](../../kernel/vga_cursor.c#L141)
+`function` | [kernel/vga_cursor.c:148](../../kernel/vga_cursor.c#L148)
 
 ```c
 void cursor_invalidate(void)
@@ -136,7 +161,7 @@ Used after any repaint that may have covered the sprite.
 
 ### `cursor_note_repaint`
 
-`function` | [kernel/vga_cursor.c:147](../../kernel/vga_cursor.c#L147)
+`function` | [kernel/vga_cursor.c:154](../../kernel/vga_cursor.c#L154)
 
 ```c
 void cursor_note_repaint(int x0, int y0, int w, int h)

@@ -7,7 +7,8 @@
 #include "w_wad.h"
 #include "z_zone.h"
 #include "doomgeneric.h"
-#include "minios_abi.h"
+#include <unistd.h>
+#include "minios_call.h"
 
 #define PCSPK_CHANNELS 4
 #define PCSPK_TICK_MS 14
@@ -30,19 +31,19 @@ static int pcspk_ready;
 static boolean pcspk_sfx_prefix;
 
 static long sys_tone_hw(unsigned f) {
-    long r; __asm__ volatile("syscall":"=a"(r):"a"(MINIOS_SYS_PCSPK_TONE),"D"((long)f):"rcx","r11","memory"); return r;
+    return minios_call1(MINIOS_SYS_PCSPK_TONE, f);
 }
 static long sys_time(void) {
-    long r; __asm__ volatile("syscall":"=a"(r):"a"(MINIOS_SYS_TIME),"D"(0):"rcx","r11","memory"); return r;
+    return minios_call0(MINIOS_SYS_TIME);
 }
 static long sys_pcm2_open(long flags) {
-    long r; __asm__ volatile("syscall":"=a"(r):"a"(MINIOS_SYS_PCM2_OPEN),"D"(flags):"rcx","r11","memory"); return r;
+    return minios_call1(MINIOS_SYS_PCM2_OPEN, flags);
 }
 static long sys_pcm2_write(const void *buf, long len) {
-    long r; __asm__ volatile("syscall":"=a"(r):"a"(MINIOS_SYS_PCM2_WRITE),"D"(buf),"S"(len):"rcx","r11","memory"); return r;
+    return minios_call2(MINIOS_SYS_PCM2_WRITE, buf, len);
 }
 static void sys_pcm2_close(void) {
-    __asm__ volatile("syscall"::"a"(MINIOS_SYS_PCM2_CLOSE):"rcx","r11","memory");
+    minios_call0(MINIOS_SYS_PCM2_CLOSE);
 }
 
 /* pcm2 primary with PC-speaker fallback (standard audio mode contract).
@@ -264,7 +265,7 @@ static void mus_hold_tone(unsigned freq, unsigned long ms) {
     audio_tone(freq);
     unsigned long until = (unsigned long)sys_time() + ms;
     while ((unsigned long)sys_time() < until)
-        __asm__ volatile("pause");
+        usleep(1000);
 }
 
 /* Play one full cycle of the pseudo-polyphony: the bass pedal first, held

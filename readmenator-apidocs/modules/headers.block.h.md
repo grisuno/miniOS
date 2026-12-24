@@ -1,6 +1,6 @@
 # `headers/block.h`
 
-> Source: [headers/block.h:1](../../headers/block.h#L1) | language `h` | coverage 64.3% | [API index](../index.md)
+> Source: [headers/block.h:1](../../headers/block.h#L1) | language `h` | coverage 60.0% | [API index](../index.md)
 
 Block device abstraction for MiniFS.
 
@@ -8,7 +8,7 @@ Maps 4096-byte logical blocks to 512-byte IDE sectors.
 
 ## Contents
 
-- **Functions:** [`block_init`](#block_init), [`block_set_base`](#block_set_base), [`block_read`](#block_read), [`block_write`](#block_write), [`block_read_multi`](#block_read_multi), [`block_write_multi`](#block_write_multi), [`block_flush`](#block_flush), [`block_total`](#block_total), [`block_read_sectors`](#block_read_sectors), [`block_disk_sectors`](#block_disk_sectors)
+- **Functions:** [`block_init`](#block_init), [`block_set_base`](#block_set_base), [`block_read`](#block_read), [`block_write`](#block_write), [`block_read_multi`](#block_read_multi), [`block_write_multi`](#block_write_multi), [`block_flush`](#block_flush), [`block_total`](#block_total), [`block_read_sectors`](#block_read_sectors), [`block_write_sectors`](#block_write_sectors), [`block_disk_sectors`](#block_disk_sectors)
 - **Macros:** [`BLOCK_SIZE`](#block_size), [`BLOCK_SHIFT`](#block_shift), [`SECTORS_PER_BLOCK`](#sectors_per_block)
 
 ## Functions
@@ -27,7 +27,7 @@ Initialize the block layer.
 
 Calls ide_init() internally.
 
-*Called by:* [`__attribute__`](kernel.c.md#__attribute__)
+*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`__attribute__`](kernel.c.md#__attribute__)
 
 ---
 
@@ -205,7 +205,31 @@ This is what partition scanners and foreign filesystems use, so a FAT on a USB s
 
 **Returns:** `int`
 
-*Called by:* [`ext_dev_base`](fs.ext4.c.md#ext_dev_base), [`fat_dev_base`](fs.fat32.c.md#fat_dev_base)
+*Called by:* [`ext_dev_base`](fs.ext4.c.md#ext_dev_base), [`fat_dev_base`](fs.fat32.c.md#fat_dev_base), [`swap_in`](kernel.mm.swap.c.md#swap_in)
+
+---
+
+<a id="block_write_sectors"></a>
+
+### `block_write_sectors`
+
+`function` | [headers/block.h:38](../../headers/block.h#L38)
+
+```c
+int block_write_sectors(unsigned lba, unsigned count, const void *buf);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `lba` | `unsigned` |  |  |
+| `count` | `unsigned` |  |  |
+| `buf` | `void *` |  |  |
+
+**Returns:** `int`
+
+*Called by:* [`swap_out`](kernel.mm.swap.c.md#swap_out)
 
 ---
 
@@ -213,7 +237,7 @@ This is what partition scanners and foreign filesystems use, so a FAT on a USB s
 
 ### `block_disk_sectors`
 
-`function` | [headers/block.h:40](../../headers/block.h#L40)
+`function` | [headers/block.h:41](../../headers/block.h#L41)
 
 ```c
 unsigned long block_disk_sectors(void);
@@ -223,7 +247,7 @@ Docstring: Backend-aware disk size in 512-byte sectors, 0 if no disk.
 
 **Returns:** `unsigned long`
 
-*Called by:* [`ext4_list`](fs.ext4.c.md#ext4_list), [`ext4_vfs_open`](fs.ext4.c.md#ext4_vfs_open), [`ext_dev_base`](fs.ext4.c.md#ext_dev_base), [`fat_dev_base`](fs.fat32.c.md#fat_dev_base), [`fsimg_open_dev`](fs.fsimg.c.md#fsimg_open_dev), [`minifs_mount`](fs.minifs.c.md#minifs_mount)
+*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`ext4_list`](fs.ext4.c.md#ext4_list), [`ext4_vfs_open`](fs.ext4.c.md#ext4_vfs_open), [`ext_dev_base`](fs.ext4.c.md#ext_dev_base), [`fat_dev_base`](fs.fat32.c.md#fat_dev_base), [`fsimg_open_dev`](fs.fsimg.c.md#fsimg_open_dev), [`minifs_mount`](fs.minifs.c.md#minifs_mount), [`__attribute__`](kernel.c.md#__attribute__)
 
 ---
 

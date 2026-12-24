@@ -16,7 +16,8 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdio.h>
-#include "minios_abi.h"
+#include <unistd.h>
+#include "minios_call.h"
 
 /* Headless autoquit: see DG_DrawFrame. Parsed from argv at startup. */
 static int mini_autoframes;
@@ -54,39 +55,25 @@ static void mini_parse_windowed(int argc, char **argv) {
 /* ---------- MiniOS syscalls (canonical table from minios_abi.h) ---------- */
 
 static long sys_time_ms(void) {
-    long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_TIME), "D"(0) : "rcx","r11","memory");
-    return ret;
+    return minios_call0(MINIOS_SYS_TIME);
 }
 static long sys_kbd(void) {
-    long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_KBD), "D"(0) : "rcx","r11","memory");
-    return ret;
+    return minios_call0(MINIOS_SYS_KBD);
 }
 static long sys_palette(const unsigned char *pal) {
-    long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_PALETTE), "D"(pal) : "rcx","r11","memory");
-    return ret;
+    return minios_call1(MINIOS_SYS_PALETTE, pal);
 }
 static long sys_kbd_raw(int on) {
-    long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_KBD_RAW), "D"((long)on) : "rcx","r11","memory");
-    return ret;
+    return minios_call1(MINIOS_SYS_KBD_RAW, on);
 }
 static long sys_vga_mode(int on) {
-    long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_VGA_MODE), "D"((long)on) : "rcx","r11","memory");
-    return ret;
+    return minios_call1(MINIOS_SYS_VGA_MODE, on);
 }
 static long sys_gfx_zoom(long mode) {
-    long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_GFX_ZOOM), "D"(mode) : "rcx","r11","memory");
-    return ret;
+    return minios_call1(MINIOS_SYS_GFX_ZOOM, mode);
 }
 static long sys_doom_frame(void) {
-    long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_GFX_PRESENT), "D"((long)MINIOS_GFX_BUF_GAME), "S"((long)0) : "rcx","r11","memory");
-    return ret;
+    return minios_call2(MINIOS_SYS_GFX_PRESENT, MINIOS_GFX_BUF_GAME, 0);
 }
 
 /* ---------- Graphics back-buffer ---------- */
@@ -274,7 +261,7 @@ void DG_DrawFrame(void) {
 void DG_SleepMs(uint32_t ms) {
     unsigned int start = (unsigned int)sys_time_ms();
     while ((unsigned int)sys_time_ms() - start < ms)
-        __asm__ volatile("pause");
+        usleep(1000);
 }
 
 uint32_t DG_GetTicksMs(void) {

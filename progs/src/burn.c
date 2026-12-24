@@ -33,16 +33,22 @@ static void bn_exit(long code) {
                      "memory");
 }
 
-static void bn_putu(unsigned long v) {
-    char buf[24];
+/** Docstring: Prints "burn: done N" in one write, so that parallel copies
+ * cannot mix their lines. */
+static void bn_report(unsigned long v) {
+    char buf[40];
+    const char *head = "burn: done ";
     int i = (int)sizeof(buf);
-    buf[--i] = 0;
+    int k = 0;
+    buf[--i] = '\n';
     if (v == 0) buf[--i] = '0';
-    while (v > 0 && i > 0) {
+    while (v > 0) {
         buf[--i] = (char)('0' + v % 10);
         v /= 10;
     }
-    bn_write(&buf[i], (unsigned long)(sizeof(buf) - 1 - i));
+    while (head[k]) k++;
+    while (k > 0) buf[--i] = head[--k];
+    bn_write(&buf[i], (unsigned long)(sizeof(buf) - i));
 }
 
 static void bn_fail(void) {
@@ -79,9 +85,7 @@ int lmain(void) {
             bn_fail();
         if (p[i] != (unsigned char)((i * 7) & 255)) bn_fail();
     }
-    bn_write("burn: done ", 11);
-    bn_putu(sum);
-    bn_write("\n", 1);
+    bn_report(sum);
     bn_exit(0);
     return 0;
 }

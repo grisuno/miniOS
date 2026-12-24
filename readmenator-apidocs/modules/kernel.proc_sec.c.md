@@ -1,6 +1,6 @@
 # `kernel/proc_sec.c`
 
-> Source: [kernel/proc_sec.c:1](../../kernel/proc_sec.c#L1) | language `c` | coverage 17.9% | [API index](../index.md)
+> Source: [kernel/proc_sec.c:1](../../kernel/proc_sec.c#L1) | language `c` | coverage 15.6% | [API index](../index.md)
 
 Docstring: proc_sec.c -- per-process security state: the Linux seccomp
 
@@ -9,7 +9,7 @@ Docstring: proc_sec.c -- per-process security state: the Linux seccomp
 - **Structs:** [`sec_filter`](#sec_filter)
 - **Type Aliases:** [`ref`](#ref)
 - **Functions:** [`proc_sec_inherit`](#proc_sec_inherit), [`proc_sec_release`](#proc_sec_release), [`proc_sec_exec`](#proc_sec_exec), [`proc_sec_set_exe`](#proc_sec_set_exe), [`proc_sec_exe`](#proc_sec_exe), [`proc_sec_filter`](#proc_sec_filter), [`proc_sec_prctl`](#proc_sec_prctl), [`proc_sec_seccomp`](#proc_sec_seccomp)
-- **Macros:** [`LINUX_PR_GET_DUMPABLE`](#linux_pr_get_dumpable), [`LINUX_PR_SET_DUMPABLE`](#linux_pr_set_dumpable), [`LINUX_PR_SET_NAME`](#linux_pr_set_name), [`LINUX_PR_GET_NAME`](#linux_pr_get_name), [`LINUX_PR_GET_SECCOMP`](#linux_pr_get_seccomp), [`LINUX_PR_SET_SECCOMP`](#linux_pr_set_seccomp), [`LINUX_PR_SET_NO_NEW_PRIVS`](#linux_pr_set_no_new_privs), [`LINUX_PR_GET_NO_NEW_PRIVS`](#linux_pr_get_no_new_privs), [`LINUX_SECCOMP_MODE_DISABLED`](#linux_seccomp_mode_disabled), [`LINUX_SECCOMP_MODE_STRICT`](#linux_seccomp_mode_strict), [`LINUX_SECCOMP_MODE_FILTER`](#linux_seccomp_mode_filter), [`LINUX_SECCOMP_SET_MODE_STRICT`](#linux_seccomp_set_mode_strict), [`LINUX_SECCOMP_SET_MODE_FILTER`](#linux_seccomp_set_mode_filter), [`LINUX_SECCOMP_GET_ACTION_AVAIL`](#linux_seccomp_get_action_avail), [`LINUX_NR_READ`](#linux_nr_read), [`LINUX_NR_WRITE`](#linux_nr_write), [`LINUX_NR_RT_SIGRETURN`](#linux_nr_rt_sigreturn), [`LINUX_NR_EXIT`](#linux_nr_exit), [`LINUX_ERRNO_MAX`](#linux_errno_max), [`LINUX_TASK_COMM_LEN`](#linux_task_comm_len), [`SOCK_FPROG_SIZE`](#sock_fprog_size), [`SOCK_FPROG_FILTER_OFF`](#sock_fprog_filter_off), [`ERR_ENOMEM`](#err_enomem), [`ERR_EACCES`](#err_eacces), [`ERR_EINVAL`](#err_einval), [`ERR_ENOSYS`](#err_enosys), [`ERR_EOPNOTSUPP`](#err_eopnotsupp), [`SEC_STRICT_LEN`](#sec_strict_len)
+- **Macros:** [`LINUX_PR_GET_DUMPABLE`](#linux_pr_get_dumpable), [`LINUX_PR_SET_DUMPABLE`](#linux_pr_set_dumpable), [`LINUX_PR_SET_NAME`](#linux_pr_set_name), [`LINUX_PR_GET_NAME`](#linux_pr_get_name), [`LINUX_PR_GET_SECCOMP`](#linux_pr_get_seccomp), [`LINUX_PR_SET_SECCOMP`](#linux_pr_set_seccomp), [`LINUX_PR_SET_NO_NEW_PRIVS`](#linux_pr_set_no_new_privs), [`LINUX_PR_GET_NO_NEW_PRIVS`](#linux_pr_get_no_new_privs), [`LINUX_SECCOMP_MODE_DISABLED`](#linux_seccomp_mode_disabled), [`LINUX_SECCOMP_MODE_STRICT`](#linux_seccomp_mode_strict), [`LINUX_SECCOMP_MODE_FILTER`](#linux_seccomp_mode_filter), [`LINUX_SECCOMP_SET_MODE_STRICT`](#linux_seccomp_set_mode_strict), [`LINUX_SECCOMP_SET_MODE_FILTER`](#linux_seccomp_set_mode_filter), [`LINUX_SECCOMP_GET_ACTION_AVAIL`](#linux_seccomp_get_action_avail), [`SEC_AUDIT_ARCH`](#sec_audit_arch), [`LINUX_NR_READ`](#linux_nr_read), [`LINUX_NR_WRITE`](#linux_nr_write), [`LINUX_NR_RT_SIGRETURN`](#linux_nr_rt_sigreturn), [`LINUX_NR_EXIT`](#linux_nr_exit), [`SEC_AUDIT_ARCH`](#sec_audit_arch), [`LINUX_NR_READ`](#linux_nr_read), [`LINUX_NR_WRITE`](#linux_nr_write), [`LINUX_NR_RT_SIGRETURN`](#linux_nr_rt_sigreturn), [`LINUX_NR_EXIT`](#linux_nr_exit), [`LINUX_ERRNO_MAX`](#linux_errno_max), [`LINUX_TASK_COMM_LEN`](#linux_task_comm_len), [`SOCK_FPROG_SIZE`](#sock_fprog_size), [`SOCK_FPROG_FILTER_OFF`](#sock_fprog_filter_off), [`ERR_ENOMEM`](#err_enomem), [`ERR_EACCES`](#err_eacces), [`ERR_EINVAL`](#err_einval), [`ERR_ENOSYS`](#err_enosys), [`ERR_EOPNOTSUPP`](#err_eopnotsupp), [`SEC_STRICT_LEN`](#sec_strict_len)
 
 ## Type Diagram
 
@@ -53,7 +53,7 @@ flowchart LR
 
 ### `sec_filter`
 
-`struct` | [kernel/proc_sec.c:48](../../kernel/proc_sec.c#L48)
+`struct` | [kernel/proc_sec.c:58](../../kernel/proc_sec.c#L58)
 
 ```c
 typedef struct sec_filter
@@ -67,7 +67,7 @@ typedef struct sec_filter
 
 ### `ref`
 
-`type_alias` | [kernel/proc_sec.c:47](../../kernel/proc_sec.c#L47)
+`type_alias` | [kernel/proc_sec.c:57](../../kernel/proc_sec.c#L57)
 
 ```c
 typedef struct sec_filter { int ref;
@@ -83,7 +83,7 @@ define ERR_ENOMEM  (-12) define ERR_EACCES  (-13) define ERR_EINVAL  (-22) defin
 
 ### `proc_sec_inherit`
 
-`function` | [kernel/proc_sec.c:87](../../kernel/proc_sec.c#L87)
+`function` | [kernel/proc_sec.c:97](../../kernel/proc_sec.c#L97)
 
 ```c
 void proc_sec_inherit(int child, int parent)
@@ -108,7 +108,7 @@ Lifecycle (callers hold sched_lock where noted in sched.c).
 
 ### `proc_sec_release`
 
-`function` | [kernel/proc_sec.c:101](../../kernel/proc_sec.c#L101)
+`function` | [kernel/proc_sec.c:111](../../kernel/proc_sec.c#L111)
 
 ```c
 void proc_sec_release(int pid)
@@ -128,7 +128,7 @@ void proc_sec_release(int pid)
 
 ### `proc_sec_exec`
 
-`function` | [kernel/proc_sec.c:115](../../kernel/proc_sec.c#L115)
+`function` | [kernel/proc_sec.c:125](../../kernel/proc_sec.c#L125)
 
 ```c
 void proc_sec_exec(int pid)
@@ -148,7 +148,7 @@ execve keeps the filters and no_new_privs (Linux) and makes the fresh image dump
 
 ### `proc_sec_set_exe`
 
-`function` | [kernel/proc_sec.c:119](../../kernel/proc_sec.c#L119)
+`function` | [kernel/proc_sec.c:129](../../kernel/proc_sec.c#L129)
 
 ```c
 void proc_sec_set_exe(int pid, const char *resolved)
@@ -167,7 +167,7 @@ void proc_sec_set_exe(int pid, const char *resolved)
 
 ### `proc_sec_exe`
 
-`function` `const` | [kernel/proc_sec.c:125](../../kernel/proc_sec.c#L125)
+`function` `const` | [kernel/proc_sec.c:135](../../kernel/proc_sec.c#L135)
 
 ```c
 const char *proc_sec_exe(int pid)
@@ -191,7 +191,7 @@ Resolved image path of pid ("" when unknown).
 
 ### `proc_sec_filter`
 
-`function` | [kernel/proc_sec.c:136](../../kernel/proc_sec.c#L136)
+`function` | [kernel/proc_sec.c:146](../../kernel/proc_sec.c#L146)
 
 ```c
 int proc_sec_filter(long n, long a1, long a2, long a3, long a4, long a5, long a6, long *ret)
@@ -226,7 +226,7 @@ Returns 1 and stores the value the syscall must answer in *ret when a filter dec
 
 ### `proc_sec_prctl`
 
-`function` | [kernel/proc_sec.c:235](../../kernel/proc_sec.c#L235)
+`function` | [kernel/proc_sec.c:245](../../kernel/proc_sec.c#L245)
 
 ```c
 long proc_sec_prctl(long option, long a2, long a3, long a4, long a5)
@@ -252,7 +252,7 @@ long proc_sec_prctl(long option, long a2, long a3, long a4, long a5)
 
 ### `proc_sec_seccomp`
 
-`function` | [kernel/proc_sec.c:290](../../kernel/proc_sec.c#L290)
+`function` | [kernel/proc_sec.c:300](../../kernel/proc_sec.c#L300)
 
 ```c
 long proc_sec_seccomp(long op, long flags, long uargs)
@@ -442,11 +442,23 @@ long proc_sec_seccomp(long op, long flags, long uargs)
 
 ---
 
+<a id="sec_audit_arch"></a>
+
+### `SEC_AUDIT_ARCH`
+
+`macro` | [kernel/proc_sec.c:34](../../kernel/proc_sec.c#L34)
+
+```c
+#define SEC_AUDIT_ARCH
+```
+
+---
+
 <a id="linux_nr_read"></a>
 
 ### `LINUX_NR_READ`
 
-`macro` | [kernel/proc_sec.c:32](../../kernel/proc_sec.c#L32)
+`macro` | [kernel/proc_sec.c:35](../../kernel/proc_sec.c#L35)
 
 ```c
 #define LINUX_NR_READ
@@ -458,7 +470,7 @@ long proc_sec_seccomp(long op, long flags, long uargs)
 
 ### `LINUX_NR_WRITE`
 
-`macro` | [kernel/proc_sec.c:33](../../kernel/proc_sec.c#L33)
+`macro` | [kernel/proc_sec.c:36](../../kernel/proc_sec.c#L36)
 
 ```c
 #define LINUX_NR_WRITE
@@ -470,7 +482,7 @@ long proc_sec_seccomp(long op, long flags, long uargs)
 
 ### `LINUX_NR_RT_SIGRETURN`
 
-`macro` | [kernel/proc_sec.c:34](../../kernel/proc_sec.c#L34)
+`macro` | [kernel/proc_sec.c:37](../../kernel/proc_sec.c#L37)
 
 ```c
 #define LINUX_NR_RT_SIGRETURN
@@ -482,7 +494,67 @@ long proc_sec_seccomp(long op, long flags, long uargs)
 
 ### `LINUX_NR_EXIT`
 
-`macro` | [kernel/proc_sec.c:35](../../kernel/proc_sec.c#L35)
+`macro` | [kernel/proc_sec.c:38](../../kernel/proc_sec.c#L38)
+
+```c
+#define LINUX_NR_EXIT
+```
+
+---
+
+<a id="sec_audit_arch"></a>
+
+### `SEC_AUDIT_ARCH`
+
+`macro` | [kernel/proc_sec.c:40](../../kernel/proc_sec.c#L40)
+
+```c
+#define SEC_AUDIT_ARCH
+```
+
+---
+
+<a id="linux_nr_read"></a>
+
+### `LINUX_NR_READ`
+
+`macro` | [kernel/proc_sec.c:41](../../kernel/proc_sec.c#L41)
+
+```c
+#define LINUX_NR_READ
+```
+
+---
+
+<a id="linux_nr_write"></a>
+
+### `LINUX_NR_WRITE`
+
+`macro` | [kernel/proc_sec.c:42](../../kernel/proc_sec.c#L42)
+
+```c
+#define LINUX_NR_WRITE
+```
+
+---
+
+<a id="linux_nr_rt_sigreturn"></a>
+
+### `LINUX_NR_RT_SIGRETURN`
+
+`macro` | [kernel/proc_sec.c:43](../../kernel/proc_sec.c#L43)
+
+```c
+#define LINUX_NR_RT_SIGRETURN
+```
+
+---
+
+<a id="linux_nr_exit"></a>
+
+### `LINUX_NR_EXIT`
+
+`macro` | [kernel/proc_sec.c:44](../../kernel/proc_sec.c#L44)
 
 ```c
 #define LINUX_NR_EXIT
@@ -494,7 +566,7 @@ long proc_sec_seccomp(long op, long flags, long uargs)
 
 ### `LINUX_ERRNO_MAX`
 
-`macro` | [kernel/proc_sec.c:36](../../kernel/proc_sec.c#L36)
+`macro` | [kernel/proc_sec.c:46](../../kernel/proc_sec.c#L46)
 
 ```c
 #define LINUX_ERRNO_MAX
@@ -506,7 +578,7 @@ long proc_sec_seccomp(long op, long flags, long uargs)
 
 ### `LINUX_TASK_COMM_LEN`
 
-`macro` | [kernel/proc_sec.c:37](../../kernel/proc_sec.c#L37)
+`macro` | [kernel/proc_sec.c:47](../../kernel/proc_sec.c#L47)
 
 ```c
 #define LINUX_TASK_COMM_LEN
@@ -518,7 +590,7 @@ long proc_sec_seccomp(long op, long flags, long uargs)
 
 ### `SOCK_FPROG_SIZE`
 
-`macro` | [kernel/proc_sec.c:39](../../kernel/proc_sec.c#L39)
+`macro` | [kernel/proc_sec.c:49](../../kernel/proc_sec.c#L49)
 
 ```c
 #define SOCK_FPROG_SIZE
@@ -532,7 +604,7 @@ struct sock_fprog: u16 len, 6 bytes padding, struct sock_filter *.
 
 ### `SOCK_FPROG_FILTER_OFF`
 
-`macro` | [kernel/proc_sec.c:40](../../kernel/proc_sec.c#L40)
+`macro` | [kernel/proc_sec.c:50](../../kernel/proc_sec.c#L50)
 
 ```c
 #define SOCK_FPROG_FILTER_OFF
@@ -544,7 +616,7 @@ struct sock_fprog: u16 len, 6 bytes padding, struct sock_filter *.
 
 ### `ERR_ENOMEM`
 
-`macro` | [kernel/proc_sec.c:42](../../kernel/proc_sec.c#L42)
+`macro` | [kernel/proc_sec.c:52](../../kernel/proc_sec.c#L52)
 
 ```c
 #define ERR_ENOMEM
@@ -556,7 +628,7 @@ struct sock_fprog: u16 len, 6 bytes padding, struct sock_filter *.
 
 ### `ERR_EACCES`
 
-`macro` | [kernel/proc_sec.c:43](../../kernel/proc_sec.c#L43)
+`macro` | [kernel/proc_sec.c:53](../../kernel/proc_sec.c#L53)
 
 ```c
 #define ERR_EACCES
@@ -568,7 +640,7 @@ struct sock_fprog: u16 len, 6 bytes padding, struct sock_filter *.
 
 ### `ERR_EINVAL`
 
-`macro` | [kernel/proc_sec.c:44](../../kernel/proc_sec.c#L44)
+`macro` | [kernel/proc_sec.c:54](../../kernel/proc_sec.c#L54)
 
 ```c
 #define ERR_EINVAL
@@ -580,7 +652,7 @@ struct sock_fprog: u16 len, 6 bytes padding, struct sock_filter *.
 
 ### `ERR_ENOSYS`
 
-`macro` | [kernel/proc_sec.c:45](../../kernel/proc_sec.c#L45)
+`macro` | [kernel/proc_sec.c:55](../../kernel/proc_sec.c#L55)
 
 ```c
 #define ERR_ENOSYS
@@ -592,7 +664,7 @@ struct sock_fprog: u16 len, 6 bytes padding, struct sock_filter *.
 
 ### `ERR_EOPNOTSUPP`
 
-`macro` | [kernel/proc_sec.c:46](../../kernel/proc_sec.c#L46)
+`macro` | [kernel/proc_sec.c:56](../../kernel/proc_sec.c#L56)
 
 ```c
 #define ERR_EOPNOTSUPP
@@ -604,7 +676,7 @@ struct sock_fprog: u16 len, 6 bytes padding, struct sock_filter *.
 
 ### `SEC_STRICT_LEN`
 
-`macro` | [kernel/proc_sec.c:72](../../kernel/proc_sec.c#L72)
+`macro` | [kernel/proc_sec.c:82](../../kernel/proc_sec.c#L82)
 
 ```c
 #define SEC_STRICT_LEN

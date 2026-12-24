@@ -6,32 +6,32 @@
 - Language: py
 
 ## progs/micropython/variants/minios/minios_module.c
-- Doc: msys5: /* ── raw syscall helper (x86-64 Linux ABI) ─────────────────────────── static long...
+- Doc: msys5: by the unix port wildcard rule on VARIANT_DIR .c files.  #include "py/runtime.h" #include...
 - Layer: utility
 - Language: c
 - Symbols:
-  - `msys5` (function, line 26) `static long msys5(long n, long a1, long a2, long a3, long a4, long a5)`
-  - `minios_time_ms` (function, line 52) `static mp_obj_t minios_time_ms(void)`
-  - `minios_rtc` (function, line 59) `static mp_obj_t minios_rtc(void)`
-  - `minios_fb_info` (function, line 76) `static mp_obj_t minios_fb_info(void)`
-  - `minios_pal` (function, line 111) `static mp_obj_t minios_pal(mp_obj_t buf_in)`
-  - `minios_pcspeaker` (function, line 127) `static mp_obj_t minios_pcspeaker(mp_obj_t freq_in, mp_obj_t ms_in)`
-  - `minios_run` (function, line 149) `static mp_obj_t minios_run(size_t n_args, const mp_obj_t *pos_args, mp_map_t *kw_args)`
-  - `MP_DEFINE_CONST_FUN_OBJ_0` (function, line 55) `static MP_DEFINE_CONST_FUN_OBJ_0(minios_time_ms_obj, minios_time_ms);`
-  - `MP_DEFINE_CONST_FUN_OBJ_VAR` (function, line 107) `static MP_DEFINE_CONST_FUN_OBJ_VAR(minios_vol_obj, 0, minios_vol);`
-  - `MP_DEFINE_CONST_FUN_OBJ_1` (function, line 123) `static MP_DEFINE_CONST_FUN_OBJ_1(minios_pal_obj, minios_pal);`
-  - `MP_DEFINE_CONST_FUN_OBJ_2` (function, line 140) `static MP_DEFINE_CONST_FUN_OBJ_2(minios_pcspeaker_obj, minios_pcspeaker);`
-  - `MP_DEFINE_CONST_FUN_OBJ_KW` (function, line 193) `static MP_DEFINE_CONST_FUN_OBJ_KW(minios_run_obj, 1, minios_run);`
-  - `MP_DEFINE_CONST_DICT` (function, line 207) `static MP_DEFINE_CONST_DICT(minios_module_globals, minios_module_globals_table);`
-  - `SYS_TIME_MS` (macro, line 41) `#define SYS_TIME_MS`
-  - `SYS_PALETTE` (macro, line 42) `#define SYS_PALETTE`
-  - `SYS_PCSPK_INIT` (macro, line 43) `#define SYS_PCSPK_INIT`
-  - `SYS_PCSPK_TONE` (macro, line 44) `#define SYS_PCSPK_TONE`
-  - `SYS_RTC` (macro, line 45) `#define SYS_RTC`
-  - `SYS_FB_INFO` (macro, line 46) `#define SYS_FB_INFO`
-  - `SYS_PCSPK_VOL` (macro, line 47) `#define SYS_PCSPK_VOL`
-  - `SYS_SPAWN` (macro, line 48) `#define SYS_SPAWN`
-- Depends on: `progs/minios_abi.h`
+  - `msys5` (function, line 20) `static long msys5(long n, long a1, long a2, long a3, long a4, long a5)`
+  - `minios_time_ms` (function, line 36) `static mp_obj_t minios_time_ms(void)`
+  - `minios_rtc` (function, line 43) `static mp_obj_t minios_rtc(void)`
+  - `minios_fb_info` (function, line 60) `static mp_obj_t minios_fb_info(void)`
+  - `minios_pal` (function, line 95) `static mp_obj_t minios_pal(mp_obj_t buf_in)`
+  - `minios_pcspeaker` (function, line 111) `static mp_obj_t minios_pcspeaker(mp_obj_t freq_in, mp_obj_t ms_in)`
+  - `minios_run` (function, line 133) `static mp_obj_t minios_run(size_t n_args, const mp_obj_t *pos_args, mp_map_t *kw_args)`
+  - `MP_DEFINE_CONST_FUN_OBJ_0` (function, line 39) `static MP_DEFINE_CONST_FUN_OBJ_0(minios_time_ms_obj, minios_time_ms);`
+  - `MP_DEFINE_CONST_FUN_OBJ_VAR` (function, line 91) `static MP_DEFINE_CONST_FUN_OBJ_VAR(minios_vol_obj, 0, minios_vol);`
+  - `MP_DEFINE_CONST_FUN_OBJ_1` (function, line 107) `static MP_DEFINE_CONST_FUN_OBJ_1(minios_pal_obj, minios_pal);`
+  - `MP_DEFINE_CONST_FUN_OBJ_2` (function, line 124) `static MP_DEFINE_CONST_FUN_OBJ_2(minios_pcspeaker_obj, minios_pcspeaker);`
+  - `MP_DEFINE_CONST_FUN_OBJ_KW` (function, line 177) `static MP_DEFINE_CONST_FUN_OBJ_KW(minios_run_obj, 1, minios_run);`
+  - `MP_DEFINE_CONST_DICT` (function, line 191) `static MP_DEFINE_CONST_DICT(minios_module_globals, minios_module_globals_table);`
+  - `SYS_TIME_MS` (macro, line 25) `#define SYS_TIME_MS`
+  - `SYS_PALETTE` (macro, line 26) `#define SYS_PALETTE`
+  - `SYS_PCSPK_INIT` (macro, line 27) `#define SYS_PCSPK_INIT`
+  - `SYS_PCSPK_TONE` (macro, line 28) `#define SYS_PCSPK_TONE`
+  - `SYS_RTC` (macro, line 29) `#define SYS_RTC`
+  - `SYS_FB_INFO` (macro, line 30) `#define SYS_FB_INFO`
+  - `SYS_PCSPK_VOL` (macro, line 31) `#define SYS_PCSPK_VOL`
+  - `SYS_SPAWN` (macro, line 32) `#define SYS_SPAWN`
+- Depends on: `progs/minios_call.h`
 
 ## progs/micropython/variants/minios/mpconfigvariant.h
 - Layer: utility

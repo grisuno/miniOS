@@ -23,11 +23,11 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include "minios_call.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#include "minios_abi.h"
 
 /**
  * Central configuration for every bound in the interpreter.
@@ -200,31 +200,17 @@ static Node *eval(Runtime *rt, Node *expression, Env *env);
 static ParseResult read_expr(Runtime *rt, Reader *reader);
 
 /**
- * Raw 3-argument syscall through the x86-64 Linux ABI.
+ * Raw 3-argument syscall (progs/minios_call.h).
  */
 static long msys(long n, long a1, long a2, long a3) {
-    long ret;
-    __asm__ volatile(
-        "syscall"
-        : "=a"(ret)
-        : "a"(n), "D"(a1), "S"(a2), "d"(a3)
-        : "rcx", "r11", "memory");
-    return ret;
+    return minios_call3(n, a1, a2, a3);
 }
 
 /**
  * Raw 5-argument syscall for SYS_SPAWN with path, redirect, argc, argv.
  */
 static long msys5(long n, long a1, long a2, long a3, long a4, long a5) {
-    long ret;
-    register long r10 __asm__("r10") = a4;
-    register long r8 __asm__("r8") = a5;
-    __asm__ volatile(
-        "syscall"
-        : "=a"(ret)
-        : "a"(n), "D"(a1), "S"(a2), "d"(a3), "r"(r10), "r"(r8)
-        : "rcx", "r11", "memory");
-    return ret;
+    return minios_call5(n, a1, a2, a3, a4, a5);
 }
 
 /**

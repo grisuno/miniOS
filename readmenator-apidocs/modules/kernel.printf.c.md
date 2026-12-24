@@ -15,7 +15,7 @@
 
 ### `snctx`
 
-`struct` | [kernel/printf.c:177](../../kernel/printf.c#L177)
+`struct` | [kernel/printf.c:181](../../kernel/printf.c#L181)
 
 ```c
 struct snctx { char *p; unsigned long rem; };
@@ -29,7 +29,7 @@ struct snctx { char *p; unsigned long rem; };
 
 ### `kfprintf`
 
-`function` | [kernel/printf.c:157](../../kernel/printf.c#L157)
+`function` | [kernel/printf.c:161](../../kernel/printf.c#L161)
 
 ```c
 int kfprintf(KFILE *f, const char *fmt, ...)
@@ -51,7 +51,7 @@ int kfprintf(KFILE *f, const char *fmt, ...)
 
 ### `ksprintf`
 
-`function` | [kernel/printf.c:166](../../kernel/printf.c#L166)
+`function` | [kernel/printf.c:170](../../kernel/printf.c#L170)
 
 ```c
 int ksprintf(char *buf, const char *fmt, ...)
@@ -73,7 +73,7 @@ int ksprintf(char *buf, const char *fmt, ...)
 
 ### `ksnprintf`
 
-`function` | [kernel/printf.c:184](../../kernel/printf.c#L184)
+`function` | [kernel/printf.c:188](../../kernel/printf.c#L188)
 
 ```c
 int ksnprintf(char *buf, unsigned long size, const char *fmt, ...)

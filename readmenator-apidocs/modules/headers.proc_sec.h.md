@@ -30,7 +30,7 @@ Lifecycle (callers hold sched_lock where noted in sched.c).
 | `child` | `int` |  |  |
 | `parent` | `int` |  |  |
 
-*Called by:* [`do_fork_ex`](kernel.sched.c.md#do_fork_ex), [`do_thread_spawn`](kernel.sched.c.md#do_thread_spawn)
+*Called by:* [`arm64_clone`](arch.arm64.clone.c.md#arm64_clone), [`do_fork_ex`](kernel.sched.c.md#do_fork_ex), [`do_thread_spawn`](kernel.sched.c.md#do_thread_spawn)
 
 ---
 
@@ -70,7 +70,7 @@ void proc_sec_exec(int pid);
 |---|---|---|---|
 | `pid` | `int` |  |  |
 
-*Called by:* [`do_execve`](kernel.sched.c.md#do_execve)
+*Called by:* [`arm64_exec`](arch.arm64.clone.c.md#arm64_exec), [`do_execve`](kernel.sched.c.md#do_execve)
 
 ---
 
@@ -168,6 +168,8 @@ Returns 1 and stores the value the syscall must answer in *ret when a filter dec
 
 **Returns:** `int`
 
+*Called by:* [`arm64_syscall`](arch.arm64.linux_sys.c.md#arm64_syscall)
+
 ---
 
 <a id="proc_sec_prctl"></a>
@@ -192,6 +194,8 @@ long proc_sec_prctl(long option, long a2, long a3, long a4, long a5);
 
 **Returns:** `long`
 
+*Called by:* [`arm64_syscall`](arch.arm64.linux_sys.c.md#arm64_syscall)
+
 ---
 
 <a id="proc_sec_seccomp"></a>
@@ -213,6 +217,8 @@ long proc_sec_seccomp(long op, long flags, long uargs);
 | `uargs` | `long` |  |  |
 
 **Returns:** `long`
+
+*Called by:* [`arm64_syscall`](arch.arm64.linux_sys.c.md#arm64_syscall)
 
 ---
 

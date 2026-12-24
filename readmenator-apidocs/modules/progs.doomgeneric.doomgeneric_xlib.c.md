@@ -14,11 +14,14 @@ Solid arrows stay in this module, dashed arrows leave it.
 ```mermaid
 flowchart LR
     n_progs_doomgeneric_doomgeneric_xlib_c__DG_Init(["DG_Init"])
-    n_kernel_string_c__memset["string.memset"]
+    n_arch_arm64_libc_string_h__memset["string.memset"]
     n_progs_doomgeneric_doomgeneric_xlib_c__DG_GetTicksMs(["DG_GetTicksMs"])
     n_headers_tls_port_h__gettimeofday["tls_port.gettimeofday"]
-    n_progs_doomgeneric_doomgeneric_xlib_c__DG_Init -.-> n_kernel_string_c__memset
+    n_progs_doomgeneric_doomgeneric_xlib_c__DG_SetWindowTitle(["DG_SetWindowTitle"])
+    n_arch_arm64_libc_string_h__strlen["string.strlen"]
+    n_progs_doomgeneric_doomgeneric_xlib_c__DG_Init -.-> n_arch_arm64_libc_string_h__memset
     n_progs_doomgeneric_doomgeneric_xlib_c__DG_GetTicksMs -.-> n_headers_tls_port_h__gettimeofday
+    n_progs_doomgeneric_doomgeneric_xlib_c__DG_SetWindowTitle -.-> n_arch_arm64_libc_string_h__strlen
 ```
 
 ## Functions
@@ -33,7 +36,7 @@ flowchart LR
 void DG_Init()
 ```
 
-*Calls:* [`memset`](kernel.string.c.md#memset)
+*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset)
 
 ---
 
@@ -119,6 +122,8 @@ void DG_SetWindowTitle(const char * title)
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `title` | `char *` |  |  |
+
+*Calls:* [`strlen`](arch.arm64.libc.string.h.md#strlen)
 
 ---
 

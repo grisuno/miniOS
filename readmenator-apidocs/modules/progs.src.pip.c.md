@@ -10,6 +10,19 @@ pip -- launcher for `python3 -m pip`, and pip3 as a copy of this image.
 - **Functions:** [`main`](#main)
 - **Macros:** [`PIP_PYTHON_PATH`](#pip_python_path), [`PIP_MODULE_FLAG`](#pip_module_flag), [`PIP_MODULE_NAME`](#pip_module_name), [`PIP_PREFIX_WORDS`](#pip_prefix_words), [`PIP_EXEC_FAILED`](#pip_exec_failed)
 
+## Call Graph
+
+Solid arrows stay in this module, dashed arrows leave it.
+
+```mermaid
+flowchart LR
+    n_progs_src_pip_c__main(["main"])
+    n_arch_arm64_libc_stdlib_h__free["stdlib.free"]
+    n_arch_arm64_libc_stdlib_h__malloc["stdlib.malloc"]
+    n_progs_src_pip_c__main -.-> n_arch_arm64_libc_stdlib_h__free
+    n_progs_src_pip_c__main -.-> n_arch_arm64_libc_stdlib_h__malloc
+```
+
 ## Structs
 
 <a id="pip_note"></a>
@@ -48,6 +61,8 @@ Build argv and exec the interpreter; returns only on failure.
 | `argv` | `char **` |  |  |
 
 **Returns:** `int`
+
+*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free), [`malloc`](arch.arm64.libc.stdlib.h.md#malloc)
 
 ---
 

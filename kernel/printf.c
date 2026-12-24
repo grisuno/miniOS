@@ -143,13 +143,17 @@ static void kformat(void (*emit)(char, void *, int *), void *ctx,
 /* Console serialization lives in vga_putc (kernel.c): it is the funnel
  * every console byte goes through (kprintf, vga_puts, write()) and two
  * CPUs emitting through the same UART concurrently under SMP merge bytes
- * in the THR, filling the console with fused characters. */
+ * in the THR, filling the console with fused characters. A console turn
+ * around the whole message keeps lines apart as well. */
 
 int kprintf(const char *fmt, ...) {
     int written = 0;
     __builtin_va_list ap;
+    console_turn_t turn;
     __builtin_va_start(ap, fmt);
+    console_turn_begin(&turn);
     kformat(putc_buf, 0, &written, fmt, ap);
+    console_turn_end(&turn);
     __builtin_va_end(ap);
     return written;
 }

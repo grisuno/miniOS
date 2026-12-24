@@ -251,7 +251,7 @@ lz4 missing_nope.txt /tmp/x.lz4
 echo PASS: lz4-error-ok
 
 # === JSON ===
-echo {"name":"miniOS","version":1,"live":true} > /tmp/test.json
+echo '{"name":"miniOS","version":1,"live":true}' > /tmp/test.json
 json /tmp/test.json
 json /tmp/test.json .name
 echo PASS: json-ok

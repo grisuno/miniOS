@@ -53,7 +53,7 @@ expect_in() {
     fi
 }
 
-pkill -9 -f "$QEMU" 2>/dev/null || true
+pkill -9 -f "$QEMU.*$HERE/" 2>/dev/null || true
 sleep 0.5
 rm -f "$SOCK" "$CON"
 mkfifo "$CON"

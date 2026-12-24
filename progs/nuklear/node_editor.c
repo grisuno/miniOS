@@ -498,7 +498,7 @@ static int parse_graph_file(const char *path) {
 
 /* ---- Nuklear UI state ---- */
 #define UI_MEMORY (4 * 1024 * 1024)
-static char ui_memory[UI_MEMORY];
+static char ui_memory[UI_MEMORY] NK_MINIOS_MEMORY;
 
 static int ui_quit;
 static int drag_node = -1;

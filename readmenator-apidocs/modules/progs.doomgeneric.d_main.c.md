@@ -320,7 +320,7 @@ void D_SetGameDescription(void)
 void PrintDehackedBanners(void)
 ```
 
-*Calls:* [`DEH_String`](progs.doomgeneric.deh_str.h.md#deh_string), [`arrlen`](progs.doomgeneric.doomtype.h.md#arrlen)
+*Calls:* [`strlen`](arch.arm64.libc.string.h.md#strlen), [`DEH_String`](progs.doomgeneric.deh_str.h.md#deh_string), [`arrlen`](progs.doomgeneric.doomtype.h.md#arrlen)
 
 *Called by:* [`D_DoomMain`](#d_doommain)
 

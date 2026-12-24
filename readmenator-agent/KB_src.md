@@ -82,7 +82,7 @@ Pages: [KB_src.md](KB_src.md), [KB_src_p2.md](KB_src_p2.md), [KB_src_p3.md](KB_s
   - `APSSE_MAP_FILL` (macro, line 38) `#define APSSE_MAP_FILL`
   - `APSSE_OK` (macro, line 39) `#define APSSE_OK`
   - `APSSE_BAD` (macro, line 40) `#define APSSE_BAD`
-- Depends on: `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`
 
 ## progs/src/aslr.c
 - Doc: aslr -- userspace ASLR probe (self-exec chain).
@@ -132,9 +132,9 @@ Pages: [KB_src.md](KB_src.md), [KB_src_p2.md](KB_src_p2.md), [KB_src_p3.md](KB_s
   - `bn_mmap` (function, line 14) `static long bn_mmap(unsigned long len)`
   - `bn_write` (function, line 27) `static void bn_write(const char *s, unsigned long len)`
   - `bn_exit` (function, line 31) `static void bn_exit(long code)`
-  - `bn_putu` (function, line 36) `static void bn_putu(unsigned long v)`
-  - `bn_fail` (function, line 48) `static void bn_fail(void)`
-  - `lmain` (function, line 53) `int lmain(void)`
+  - `bn_report` (function, line 38) `static void bn_report(unsigned long v)`
+  - `bn_fail` (function, line 54) `static void bn_fail(void)`
+  - `lmain` (function, line 59) `int lmain(void)`
 
 ## progs/src/cp.c
 - Layer: utility
@@ -164,7 +164,7 @@ Pages: [KB_src.md](KB_src.md), [KB_src_p2.md](KB_src_p2.md), [KB_src_p3.md](KB_s
 - Language: c
 - Symbols:
   - `main` (function, line 19) `int main(void)`
-- Depends on: `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`
 
 ## progs/src/execho.c
 - Doc: execho -- fork(57) + execve(59) + wait4(61) probe.
@@ -229,7 +229,7 @@ Pages: [KB_src.md](KB_src.md), [KB_src_p2.md](KB_src_p2.md), [KB_src_p3.md](KB_s
   - `main` (function, line 148) `int main(void)`
   - `gettid` (function, line 21) `* * The same run smokes gettid (Phase 0.4: the two workers must observe * distinct tids, never the constant 1) and...`
   - `FP_ITERS` (macro, line 38) `#define FP_ITERS`
-- Depends on: `progs/minios_abi.h`, `progs/src/mthreads.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/minios_abi.h`, `progs/src/mthreads.h`
 
 ## progs/src/freedom.c
 - Doc: freedom - a headless text browser for MiniOS.
@@ -297,76 +297,77 @@ Pages: [KB_src.md](KB_src.md), [KB_src_p2.md](KB_src_p2.md), [KB_src_p3.md](KB_s
   - `FREEDOM_DOM_BUF` (macro, line 80) `#define FREEDOM_DOM_BUF`
   - `FREEDOM_ATTR_MAX` (macro, line 81) `#define FREEDOM_ATTR_MAX`
   - `FREEDOM_LINE_MAX` (macro, line 82) `#define FREEDOM_LINE_MAX`
-- Depends on: `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`
 
 ## progs/src/freedom_wl.c
 - Doc: freedom_wl - Wayland to MiniOS intermediate layer for FreeDom.
 - Layer: utility
 - Language: c
 - Symbols:
-  - `FreedomWlConfig` (struct, line 76)
-  - `present_buf` (type_alias, line 76) `typedef struct FreedomWlConfig { long present_buf;`
-  - `freedom_wl_surface_id` (function, line 114) `static long freedom_wl_surface_id(void)`
-  - `freedom_wl_surface_attach` (function, line 129) `static long freedom_wl_surface_attach(FreedomWlConfig *c)`
-  - `freedom_wl_default` (function, line 158) `static FreedomWlConfig freedom_wl_default(void)`
-  - `freedom_wl_clip_rect` (function, line 196) `static long freedom_wl_clip_rect(FreedomWlConfig *c, long *x, long *y, long *w, long *h)`
-  - `freedom_wl_frame_bytes` (function, line 227) `static long freedom_wl_frame_bytes(FreedomWlConfig *c, long w, long h)`
-  - `freedom_wl_keysym` (function, line 246) `static long freedom_wl_keysym(FreedomWlConfig *c, long sc)`
-  - `freedom_wl_sanitize_utf8` (function, line 286) `static long freedom_wl_sanitize_utf8(char *s, long cap)`
-  - `freedom_wl_title_ok` (function, line 359) `static long freedom_wl_title_ok(FreedomWlConfig *c, char *t, long n)`
-  - `wl_copy` (function, line 370) `static long wl_copy(char *dst, char *src, long cap)`
-  - `wl_strlen` (function, line 388) `static long wl_strlen(char *s, long cap)`
-  - `wl_append` (function, line 404) `static long wl_append(char *dst, long pos, char *src, long cap)`
-  - `wl_ci_lower` (function, line 427) `static long wl_ci_lower(long ch)`
-  - `wl_ci_starts` (function, line 435) `static long wl_ci_starts(char *s, char *pre)`
-  - `wl_ci_contains` (function, line 453) `static long wl_ci_contains(char *s, char *needle)`
-  - `wl_has_scheme` (function, line 467) `static long wl_has_scheme(char *s)`
-  - `wl_looks_like_url` (function, line 493) `static long wl_looks_like_url(char *s)`
-  - `wl_make_search` (function, line 512) `static long wl_make_search(char *out, char *query, long cap)`
-  - `wl_split_url` (function, line 544) `static long wl_split_url(FreedomWlConfig *c, char *url, char *host, char *path, long *port, long ...`
-  - `wl_resolve_redirect` (function, line 609) `static long wl_resolve_redirect(FreedomWlConfig *c, char *loc, long secure, char *host, char *pat...`
-  - `wl_scroll_clamp` (function, line 689) `static long wl_scroll_clamp(FreedomWlConfig *c, long off, long nlines)`
-  - `wl_filter_wrap` (function, line 708) `static long wl_filter_wrap(FreedomWlConfig *c, char *body, long n, char *lines, long maxlines, lo...`
-  - `wl_status_text` (function, line 951) `static long wl_status_text(FreedomWlConfig *c, char *host, long nbytes, long off, long nlines, ch...`
-  - `freedom_wl_build_palette` (function, line 1039) `static long freedom_wl_build_palette(unsigned char *pal, long cap)`
-  - `freedom_wl_sys_present` (function, line 1062) `static long freedom_wl_sys_present(long buf, long origin)`
-  - `freedom_wl_sys_title` (function, line 1069) `static long freedom_wl_sys_title(char *t)`
-  - `freedom_wl_sys_palette` (function, line 1076) `static long freedom_wl_sys_palette(unsigned char *pal)`
-  - `freedom_wl_sys_mouse` (function, line 1083) `static long freedom_wl_sys_mouse(long *m)`
-  - `freedom_wl_sys_kbd` (function, line 1090) `static long freedom_wl_sys_kbd(void)`
-  - `freedom_wl_sys_vga_mode` (function, line 1097) `static long freedom_wl_sys_vga_mode(long on)`
-  - `freedom_wl_sys_kbd_raw` (function, line 1104) `static long freedom_wl_sys_kbd_raw(long on)`
-  - `freedom_wl_sys_yield` (function, line 1111) `static long freedom_wl_sys_yield(void)`
-  - `wl_parse_headers` (function, line 1118) `static long wl_parse_headers(FreedomWlConfig *c, char *hdr, long *status, long *clen, long *hascl...`
-  - `wl_fetch_raw` (function, line 1210) `static long wl_fetch_raw(FreedomWlConfig *c, char *host, char *path, long port, long secure)`
-  - `wl_render` (function, line 1445) `static long wl_render(FreedomWlConfig *c, long off)`
-  - `wl_browse` (function, line 1532) `static long wl_browse(FreedomWlConfig *c)`
-  - `freedom_wl_selftest` (function, line 1613) `static long freedom_wl_selftest(void)`
-  - `freedom_wl_host_probe` (function, line 1696) `int freedom_wl_host_probe(FreedomWlConfig *c)`
-  - `main` (function, line 1731) `int main(int argc, char **argv)`
-  - `net_dns_resolve` (function, line 42) `int net_dns_resolve(const char *host);`
-  - `tls_handshake` (function, line 43) `int tls_handshake(int fd, char *host);`
-  - `tls_send` (function, line 44) `int tls_send(int fd, char *buf, int len);`
-  - `tls_recv` (function, line 45) `int tls_recv(int fd, char *buf, int len);`
-  - `tls_close` (function, line 46) `void tls_close(int fd);`
-  - `WL_COLS` (macro, line 49) `#define WL_COLS`
-  - `WL_ROWS` (macro, line 50) `#define WL_ROWS`
-  - `WL_TEXT_ROWS` (macro, line 51) `#define WL_TEXT_ROWS`
-  - `WL_LINES_MAX` (macro, line 52) `#define WL_LINES_MAX`
-  - `WL_LINE_LEN` (macro, line 53) `#define WL_LINE_LEN`
-  - `WL_BODY_CAP` (macro, line 54) `#define WL_BODY_CAP`
-  - `WL_HDR_MAX` (macro, line 55) `#define WL_HDR_MAX`
-  - `WL_NET_BUF` (macro, line 56) `#define WL_NET_BUF`
-  - `WL_REQ_MAX` (macro, line 57) `#define WL_REQ_MAX`
-  - `WL_HOST_MAX` (macro, line 58) `#define WL_HOST_MAX`
-  - `WL_PATH_MAX` (macro, line 59) `#define WL_PATH_MAX`
-  - `WL_URL_MAX` (macro, line 60) `#define WL_URL_MAX`
-  - `WL_HOPS_MAX` (macro, line 61) `#define WL_HOPS_MAX`
-  - `WL_FONT_W` (macro, line 62) `#define WL_FONT_W`
-  - `WL_FONT_H` (macro, line 63) `#define WL_FONT_H`
-  - `WL_TAG_MAX` (macro, line 64) `#define WL_TAG_MAX`
-  - `WL_ENT_MAX` (macro, line 65) `#define WL_ENT_MAX`
-- Depends on: `headers/vga_fb.h`, `kernel/string.c`, `progs/minios_abi.h`, `progs/nk_palette.h`, `progs/wl/wl_mini.h`
+  - `FreedomWlConfig` (struct, line 78)
+  - `present_buf` (type_alias, line 78) `typedef struct FreedomWlConfig { long present_buf;`
+  - `freedom_wl_surface_id` (function, line 116) `static long freedom_wl_surface_id(void)`
+  - `freedom_wl_surface_attach` (function, line 131) `static long freedom_wl_surface_attach(FreedomWlConfig *c)`
+  - `freedom_wl_default` (function, line 160) `static FreedomWlConfig freedom_wl_default(void)`
+  - `freedom_wl_clip_rect` (function, line 198) `static long freedom_wl_clip_rect(FreedomWlConfig *c, long *x, long *y, long *w, long *h)`
+  - `freedom_wl_frame_bytes` (function, line 229) `static long freedom_wl_frame_bytes(FreedomWlConfig *c, long w, long h)`
+  - `freedom_wl_keysym` (function, line 248) `static long freedom_wl_keysym(FreedomWlConfig *c, long sc)`
+  - `freedom_wl_sanitize_utf8` (function, line 288) `static long freedom_wl_sanitize_utf8(char *s, long cap)`
+  - `freedom_wl_title_ok` (function, line 361) `static long freedom_wl_title_ok(FreedomWlConfig *c, char *t, long n)`
+  - `wl_copy` (function, line 372) `static long wl_copy(char *dst, char *src, long cap)`
+  - `wl_strlen` (function, line 390) `static long wl_strlen(char *s, long cap)`
+  - `wl_append` (function, line 406) `static long wl_append(char *dst, long pos, char *src, long cap)`
+  - `wl_ci_lower` (function, line 429) `static long wl_ci_lower(long ch)`
+  - `wl_ci_starts` (function, line 437) `static long wl_ci_starts(char *s, char *pre)`
+  - `wl_ci_contains` (function, line 455) `static long wl_ci_contains(char *s, char *needle)`
+  - `wl_has_scheme` (function, line 469) `static long wl_has_scheme(char *s)`
+  - `wl_looks_like_url` (function, line 495) `static long wl_looks_like_url(char *s)`
+  - `wl_make_search` (function, line 514) `static long wl_make_search(char *out, char *query, long cap)`
+  - `wl_split_url` (function, line 546) `static long wl_split_url(FreedomWlConfig *c, char *url, char *host, char *path, long *port, long ...`
+  - `wl_resolve_redirect` (function, line 611) `static long wl_resolve_redirect(FreedomWlConfig *c, char *loc, long secure, char *host, char *pat...`
+  - `wl_scroll_clamp` (function, line 691) `static long wl_scroll_clamp(FreedomWlConfig *c, long off, long nlines)`
+  - `wl_filter_wrap` (function, line 742) `static long wl_filter_wrap(FreedomWlConfig *c, char *body, long n, char *lines, long maxlines, lo...`
+  - `wl_status_text` (function, line 1046) `static long wl_status_text(FreedomWlConfig *c, char *host, long nbytes, long off, long nlines, ch...`
+  - `freedom_wl_build_palette` (function, line 1134) `static long freedom_wl_build_palette(unsigned char *pal, long cap)`
+  - `freedom_wl_sys_present` (function, line 1157) `static long freedom_wl_sys_present(long buf, long origin)`
+  - `freedom_wl_sys_title` (function, line 1164) `static long freedom_wl_sys_title(char *t)`
+  - `freedom_wl_sys_palette` (function, line 1171) `static long freedom_wl_sys_palette(unsigned char *pal)`
+  - `freedom_wl_sys_mouse` (function, line 1178) `static long freedom_wl_sys_mouse(long *m)`
+  - `freedom_wl_sys_kbd` (function, line 1185) `static long freedom_wl_sys_kbd(void)`
+  - `freedom_wl_sys_vga_mode` (function, line 1192) `static long freedom_wl_sys_vga_mode(long on)`
+  - `freedom_wl_sys_kbd_raw` (function, line 1199) `static long freedom_wl_sys_kbd_raw(long on)`
+  - `freedom_wl_sys_yield` (function, line 1206) `static long freedom_wl_sys_yield(void)`
+  - `wl_parse_headers` (function, line 1213) `static long wl_parse_headers(FreedomWlConfig *c, char *hdr, long *status, long *clen, long *hascl...`
+  - `wl_fetch_raw` (function, line 1305) `static long wl_fetch_raw(FreedomWlConfig *c, char *host, char *path, long port, long secure)`
+  - `wl_render` (function, line 1540) `static long wl_render(FreedomWlConfig *c, long off)`
+  - `wl_browse` (function, line 1633) `static long wl_browse(FreedomWlConfig *c)`
+  - `freedom_wl_selftest` (function, line 1714) `static long freedom_wl_selftest(void)`
+  - `freedom_wl_host_probe` (function, line 1797) `int freedom_wl_host_probe(FreedomWlConfig *c)`
+  - `main` (function, line 1832) `int main(int argc, char **argv)`
+  - `net_dns_resolve` (function, line 43) `int net_dns_resolve(const char *host);`
+  - `nk_glyph_cp` (function, line 44) `const unsigned char *nk_glyph_cp(unsigned long cp);`
+  - `tls_handshake` (function, line 45) `int tls_handshake(int fd, char *host);`
+  - `tls_send` (function, line 46) `int tls_send(int fd, char *buf, int len);`
+  - `tls_recv` (function, line 47) `int tls_recv(int fd, char *buf, int len);`
+  - `tls_close` (function, line 48) `void tls_close(int fd);`
+  - `WL_COLS` (macro, line 51) `#define WL_COLS`
+  - `WL_ROWS` (macro, line 52) `#define WL_ROWS`
+  - `WL_TEXT_ROWS` (macro, line 53) `#define WL_TEXT_ROWS`
+  - `WL_LINES_MAX` (macro, line 54) `#define WL_LINES_MAX`
+  - `WL_LINE_LEN` (macro, line 55) `#define WL_LINE_LEN`
+  - `WL_BODY_CAP` (macro, line 56) `#define WL_BODY_CAP`
+  - `WL_HDR_MAX` (macro, line 57) `#define WL_HDR_MAX`
+  - `WL_NET_BUF` (macro, line 58) `#define WL_NET_BUF`
+  - `WL_REQ_MAX` (macro, line 59) `#define WL_REQ_MAX`
+  - `WL_HOST_MAX` (macro, line 60) `#define WL_HOST_MAX`
+  - `WL_PATH_MAX` (macro, line 61) `#define WL_PATH_MAX`
+  - `WL_URL_MAX` (macro, line 62) `#define WL_URL_MAX`
+  - `WL_HOPS_MAX` (macro, line 63) `#define WL_HOPS_MAX`
+  - `WL_FONT_W` (macro, line 64) `#define WL_FONT_W`
+  - `WL_FONT_H` (macro, line 65) `#define WL_FONT_H`
+  - `WL_TAG_MAX` (macro, line 66) `#define WL_TAG_MAX`
+  - `WL_ENT_MAX` (macro, line 67) `#define WL_ENT_MAX`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/vga_fb.h`, `progs/minios_abi.h`, `progs/nk_palette.h`, `progs/utf8.h`, `progs/wl/wl_mini.h`
 - Imported by: `tests/test_freedom_wl.c`
 
 ## progs/src/ftest.c
@@ -405,6 +406,53 @@ Pages: [KB_src.md](KB_src.md), [KB_src_p2.md](KB_src_p2.md), [KB_src_p3.md](KB_s
   - `GT_SYS_exit` (macro, line 46) `#define GT_SYS_exit`
 - Depends on: `progs/minios_abi.h`
 
+## progs/src/grep.c
+- Doc: command path fixed-string search: grep [-n] [-c] [-v] [-i] pat file...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `grep_lower` (function, line 29) `int grep_lower(int c)`
+  - `grep_contains` (function, line 34) `int grep_contains(char *line, char *pat, int fold)`
+  - `grep_line` (function, line 55) `int grep_line(char *line, char *pat, int flags, char *name, int number, int multi)`
+  - `main` (function, line 66) `int main(int argc, char **argv)`
+  - `substring` (function, line 2) `* Prints each line containing the pattern as a plain substring (no regular * expressions). -n prefixes line numbers...`
+  - `strcmp` (function, line 11) `int strcmp();`
+  - `strlen` (function, line 12) `int strlen();`
+  - `fopen` (function, line 13) `void *fopen();`
+  - `fclose` (function, line 14) `int fclose();`
+  - `fread` (function, line 15) `int fread();`
+  - `read` (function, line 16) `int read();`
+  - `GREP_LINE_MAX` (macro, line 18) `#define GREP_LINE_MAX`
+  - `GREP_CHUNK` (macro, line 19) `#define GREP_CHUNK`
+  - `GREP_OPT_N` (macro, line 20) `#define GREP_OPT_N`
+  - `GREP_OPT_C` (macro, line 21) `#define GREP_OPT_C`
+  - `GREP_OPT_V` (macro, line 22) `#define GREP_OPT_V`
+  - `GREP_OPT_I` (macro, line 23) `#define GREP_OPT_I`
+  - `GREP_MATCH` (macro, line 24) `#define GREP_MATCH`
+  - `GREP_NOMATCH` (macro, line 25) `#define GREP_NOMATCH`
+  - `GREP_ERROR` (macro, line 26) `#define GREP_ERROR`
+  - `GREP_CASE_GAP` (macro, line 27) `#define GREP_CASE_GAP`
+
+## progs/src/head.c
+- Doc: command path head: head [-n N] file...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `head_parse` (function, line 20) `int head_parse(char *s)`
+  - `head_file` (function, line 33) `int head_file(char *name, int limit, int use_stdin)`
+  - `main` (function, line 60) `int main(int argc, char **argv)`
+  - `printf` (function, line 7) `int printf();`
+  - `strcmp` (function, line 8) `int strcmp();`
+  - `fopen` (function, line 9) `void *fopen();`
+  - `fclose` (function, line 10) `int fclose();`
+  - `fread` (function, line 11) `int fread();`
+  - `read` (function, line 12) `int read();`
+  - `putchar` (function, line 13) `int putchar();`
+  - `HEAD_BUF_SIZE` (macro, line 15) `#define HEAD_BUF_SIZE`
+  - `HEAD_DEFAULT_LINES` (macro, line 16) `#define HEAD_DEFAULT_LINES`
+  - `HEAD_FAIL` (macro, line 17) `#define HEAD_FAIL`
+  - `HEAD_MAX_LINES` (macro, line 18) `#define HEAD_MAX_LINES`
+
 ## progs/src/hello.c
 - Doc: MiniOS test program — compiled as relocatable .o, loaded by kernel ELF loader
 - Layer: utility
@@ -435,37 +483,6 @@ Pages: [KB_src.md](KB_src.md), [KB_src_p2.md](KB_src_p2.md), [KB_src_p3.md](KB_s
   - `printf` (function, line 13) `int printf(char *fmt, ...);`
   - `strlen` (function, line 14) `int strlen(char *s);`
   - `putchar` (function, line 15) `int putchar(int c);`
-
-## progs/src/idtest.c
-- Layer: utility
-- Language: c
-- Symbols:
-  - `id_syscall6` (function, line 11) `static long id_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `id_strlen` (function, line 41) `static unsigned long id_strlen(const char *s)`
-  - `id_write` (function, line 47) `static void id_write(const char *s)`
-  - `id_putnum` (function, line 51) `static void id_putnum(unsigned long v)`
-  - `id_kv` (function, line 65) `static void id_kv(const char *k, long v)`
-  - `id_fail` (function, line 76) `static void id_fail(const char *msg, long rc)`
-  - `id_show` (function, line 84) `static void id_show(void)`
-  - `id_base` (function, line 111) `static const char *id_base(const char *p)`
-  - `id_prep` (function, line 120) `static void id_prep(const char *self)`
-  - `id_entry` (function, line 134) `void id_entry(long argc, char **argv)`
-  - `__attribute__` (function, line 141) `__attribute__((naked)) void _start(void)`
-  - `ID_SYS_write` (macro, line 24) `#define ID_SYS_write`
-  - `ID_SYS_getpid` (macro, line 25) `#define ID_SYS_getpid`
-  - `ID_SYS_fork` (macro, line 26) `#define ID_SYS_fork`
-  - `ID_SYS_execve` (macro, line 27) `#define ID_SYS_execve`
-  - `ID_SYS_exit` (macro, line 28) `#define ID_SYS_exit`
-  - `ID_SYS_wait4` (macro, line 29) `#define ID_SYS_wait4`
-  - `ID_SYS_chmod` (macro, line 30) `#define ID_SYS_chmod`
-  - `ID_SYS_chown` (macro, line 31) `#define ID_SYS_chown`
-  - `ID_SYS_getuid` (macro, line 32) `#define ID_SYS_getuid`
-  - `ID_SYS_getgid` (macro, line 33) `#define ID_SYS_getgid`
-  - `ID_SYS_setuid` (macro, line 34) `#define ID_SYS_setuid`
-  - `ID_SYS_geteuid` (macro, line 35) `#define ID_SYS_geteuid`
-  - `ID_SYS_getegid` (macro, line 36) `#define ID_SYS_getegid`
-  - `ID_SYS_setresuid` (macro, line 37) `#define ID_SYS_setresuid`
-  - `ID_TEST_ID` (macro, line 39) `#define ID_TEST_ID`
 
 
 Next: [KB_src_p2.md](KB_src_p2.md)

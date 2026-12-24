@@ -1,478 +1,480 @@
-# API (page 21 of 22)
+# API (page 21 of 25)
 Previous: [API_p20.md](API_p20.md)
 
-## progs/wl/wl_mini.h
-Imported by: `progs/src/freedom_wl.c`, `progs/wl/wl_mbox.h`, `progs/wl/wlcomp.c`, `tests/test_wl.c`
-- `wl_hdr_encode` (function) `progs/wl/wl_mini.h:71` `static inline int wl_hdr_encode(unsigned char *dst, int cap,
-        unsigned int id, unsigned in...`
-- `wl_hdr_decode` (function) `progs/wl/wl_mini.h:99` `static inline int wl_hdr_decode(const unsigned char *src, int len,
-        wl_hdr_t *out)`
-- `wl_u32_encode` (function) `progs/wl/wl_mini.h:128` `static inline int wl_u32_encode(unsigned char *dst, int cap, int off,
-        unsigned int v)`
-- `wl_u32_decode` (function) `progs/wl/wl_mini.h:139` `static inline int wl_u32_decode(const unsigned char *src, int len, int off,
-        unsigned int *v)`
-- `wl_strlen_bounded` (function) `progs/wl/wl_mini.h:150` `static inline int wl_strlen_bounded(const char *s)`
-- `wl_str_encode` (function) `progs/wl/wl_mini.h:163` `static inline int wl_str_encode(unsigned char *dst, int cap, int off,
-        const char *s)` -- static inline int wl_strlen_bounded(const char *s) { int n = 0; if (!s) return WL_ERR_STR; while (s[n] != '\0') {...
-- `wl_str_decode` (function) `progs/wl/wl_mini.h:188` `static inline int wl_str_decode(const unsigned char *src, int len, int off,
-        char *dst, in...`
-- `wl_surface_id_valid` (function) `progs/wl/wl_mini.h:214` `static inline int wl_surface_id_valid(unsigned int id)`
-- `wl_pool_id_valid` (function) `progs/wl/wl_mini.h:219` `static inline int wl_pool_id_valid(unsigned int id)`
-- `wl_pool_fit` (function) `progs/wl/wl_mini.h:223` `static inline int wl_pool_fit(int w, int h)`
-- `wl_comp_init` (function) `progs/wl/wl_mini.h:271` `static inline void wl_comp_init(wl_comp_t *c)`
-- `wl_comp_refresh_active` (function) `progs/wl/wl_mini.h:289` `static inline void wl_comp_refresh_active(wl_comp_t *c)` -- Refresh the active flag from z-order: only the top-most mapped, non-minimized surface reads active.
-- `wl_comp_add` (function) `progs/wl/wl_mini.h:309` `static inline int wl_comp_add(wl_comp_t *c, unsigned int id, int w, int h)`
-- `wl_comp_remove` (function) `progs/wl/wl_mini.h:345` `static inline int wl_comp_remove(wl_comp_t *c, unsigned int id)`
-- `wl_comp_focus` (function) `progs/wl/wl_mini.h:372` `static inline int wl_comp_focus(wl_comp_t *c, unsigned int id)`
-- `wl_comp_hit` (function) `progs/wl/wl_mini.h:397` `static inline int wl_comp_hit(const wl_comp_t *c, int x, int y)`
-- `wl_surface_hit_zone` (function) `progs/wl/wl_mini.h:415` `static inline int wl_surface_hit_zone(const wl_surface_t *s, int x, int y)` -- Classify a point inside one surface: close button first, then title drag strip, then the resize rim, else body.
-- `wl_comp_top_visible` (function) `progs/wl/wl_mini.h:441` `static inline int wl_comp_top_visible(const wl_comp_t *c)` -- Slot of the top-most mapped, non-minimized surface, or -1.
-- `wl_comp_set_minimized` (function) `progs/wl/wl_mini.h:460` `static inline int wl_comp_set_minimized(wl_comp_t *c, unsigned int id,
-        int minimized)` -- Minimize/restore one surface.
-- `wl_comp_set_color` (function) `progs/wl/wl_mini.h:487` `static inline int wl_comp_set_color(wl_comp_t *c, unsigned int id, int color)`
-- `wlcomp_render` (function) `progs/wl/wl_mini.h:512` `static inline int wlcomp_render(const wl_comp_t *c, unsigned char *fb,
-        int fb_w, int fb_h)`
-- `wl_comp_set_rect` (function) `progs/wl/wl_mini.h:550` `static inline int wl_comp_set_rect(wl_comp_t *c, unsigned int id,
-        int x, int y, int w, in...` -- Move and resize a mapped surface.
-- `wl_comp_layout_tile` (function) `progs/wl/wl_mini.h:577` `static inline int wl_comp_layout_tile(wl_comp_t *c, int fb_w, int fb_h)` -- Tile every mapped surface over the frame in z-order.
-- `wlcomp_blit` (function) `progs/wl/wl_mini.h:637` `static inline int wlcomp_blit(const wl_comp_t *c, unsigned char *fb,
-        int fb_w, int fb_h, ...` -- Composite the surface stack with real client pixels. px, pw and ph are slot-indexed tables over items[]; a null slot...
-- `body` (function) `progs/wl/wl_mini.h:698` `* resampled into the body (inside the 1 px border, below the title),
- * the exact rect wl_ev_map ...`
-- `wl_scale_nearest` (function) `progs/wl/wl_mini.h:793` `static inline int wl_scale_nearest(unsigned char *dst, int dw, int dh,
-        const unsigned cha...` -- Nearest-neighbour scale of an indexed frame, the compositor side of a client buffer meeting a layout cell of another...
-- `wl_attach_encode` (function) `progs/wl/wl_mini.h:823` `static inline int wl_attach_encode(unsigned char *dst, int cap,
-        unsigned int pool, int w,...` -- Attach payload: u32 pool id, u32 width, u32 height.
-- `wl_attach_decode` (function) `progs/wl/wl_mini.h:842` `static inline int wl_attach_decode(const unsigned char *src, int len,
-        unsigned int *pool,...`
-- `wl_commit_encode` (function) `progs/wl/wl_mini.h:870` `static inline int wl_commit_encode(unsigned char *dst, int cap,
-        unsigned int id)` -- Commit payload: u32 surface id naming the surface whose attached * buffer becomes visible.
-- `wl_commit_decode` (function) `progs/wl/wl_mini.h:883` `static inline int wl_commit_decode(const unsigned char *src, int len,
-        unsigned int *id)`
-- `wl_clip_encode` (function) `progs/wl/wl_mini.h:907` `static inline int wl_clip_encode(unsigned char *dst, int cap,
-        const unsigned char *text, ...`
-- `wl_clip_decode` (function) `progs/wl/wl_mini.h:930` `static inline int wl_clip_decode(const unsigned char *src, int len,
-        unsigned char *dst, i...`
-- `coords` (function) `progs/wl/wl_mini.h:959` `* coords (mapped by wl_ev_map, -1 when outside), wheel is a * monotonic total the client diffs, scancodes are raw...`
-- `wl_ev_encode` (function) `progs/wl/wl_mini.h:978` `static inline int wl_ev_encode(unsigned char *dst, int cap,
-        const wl_ev_t *ev)`
-- `wl_ev_decode` (function) `progs/wl/wl_mini.h:1008` `static inline int wl_ev_decode(const unsigned char *src, int len,
-        wl_ev_t *ev)`
-- `wl_ev_map` (function) `progs/wl/wl_mini.h:1051` `static inline int wl_ev_map(int fx, int fy, int sx, int sy, int sw,
-        int sh, int rw, int r...` -- Map a frame point into a client's raw buffer coords.
-- `wl_client_init` (function) `progs/wl/wl_mini.h:1092` `static inline void wl_client_init(wl_client_t *cl)`
-- `wl_client_surface` (function) `progs/wl/wl_mini.h:1100` `static inline int wl_client_surface(wl_client_t *cl, unsigned int *id)`
-- `wl_client_pool` (function) `progs/wl/wl_mini.h:1109` `static inline int wl_client_pool(wl_client_t *cl, unsigned int *id)`
-- `wl_stream_init` (function) `progs/wl/wl_mini.h:1129` `static inline void wl_stream_init(wl_stream_t *s)`
-- `wl_stream_feed` (function) `progs/wl/wl_mini.h:1135` `static inline int wl_stream_feed(wl_stream_t *s, const unsigned char *src,
-        int n)`
-- `wl_stream_next` (function) `progs/wl/wl_mini.h:1150` `static inline int wl_stream_next(wl_stream_t *s, int *size)`
-- `wl_stream_consume` (function) `progs/wl/wl_mini.h:1166` `static inline int wl_stream_consume(wl_stream_t *s, int n)`
-- `wl_iface_find` (function) `progs/wl/wl_mini.h:1187` `static inline int wl_iface_find(const char *name)`
-- `wl_comp_attach_buf` (function) `progs/wl/wl_mini.h:1218` `static inline int wl_comp_attach_buf(wl_comp_t *c, unsigned int id,
-        unsigned int pool, in...` -- Bind an attached buffer to a surface, keeping its position.
-- `wl_dispatch` (function) `progs/wl/wl_mini.h:1245` `static inline int wl_dispatch(wl_comp_t *c, wl_client_t *cl,
-        unsigned int id, unsigned in...` -- Route one framed request to the compositor state, the protocol.c plus server.c shape collapsed into one pure function.
+## progs/pokemon/platform_minios.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `headers/audio.h`, `progs/minios_abi.h`, `progs/minios_png.h`
+- `sys_time_ms` (function) `progs/pokemon/platform_minios.c:70` `static long sys_time_ms(void)`
+- `sys_kbd` (function) `progs/pokemon/platform_minios.c:76` `static long sys_kbd(void)`
+- `sys_nk_frame` (function) `progs/pokemon/platform_minios.c:82` `static long sys_nk_frame(int *origin)`
+- `sys_mouse` (function) `progs/pokemon/platform_minios.c:88` `static long sys_mouse(int *xybw)`
+- `sys_vga_mode` (function) `progs/pokemon/platform_minios.c:94` `static long sys_vga_mode(int on)`
+- `sys_kbd_raw` (function) `progs/pokemon/platform_minios.c:100` `static long sys_kbd_raw(int on)`
+- `sys_palette` (function) `progs/pokemon/platform_minios.c:106` `static long sys_palette(const unsigned char *pal)`
+- `sys_gfx_title` (function) `progs/pokemon/platform_minios.c:112` `static long sys_gfx_title(const char *t)`
+- `sys_tone` (function) `progs/pokemon/platform_minios.c:118` `static long sys_tone(unsigned f)`
+- `sys_pcm2_open` (function) `progs/pokemon/platform_minios.c:124` `static long sys_pcm2_open(long flags)`
+- `sys_pcm2_write` (function) `progs/pokemon/platform_minios.c:130` `static long sys_pcm2_write(const void *buf, long len)`
+- `sys_pcm2_close` (function) `progs/pokemon/platform_minios.c:136` `static void sys_pcm2_close(void)`
+- `gain` (function) `progs/pokemon/platform_minios.c:143` `* timing gain (overshoot is microseconds against millisecond waits).
+ * Difference-based, so it s...`
+- `gb_platform_set_debug` (function) `progs/pokemon/platform_minios.c:191` `void gb_platform_set_debug(bool enabled)`
+- `audio` (function) `progs/pokemon/platform_minios.c:219` `* PC speaker audio (DOOM-style: sparse syscalls from poll points) * * Per rendered frame, live voice frequencies...`
+- `minios_audio_sample` (function) `progs/pokemon/platform_minios.c:263` `static void minios_audio_sample(GBContext *ctx, int16_t left, int16_t right)`
+- `gb_voice_in_range` (function) `progs/pokemon/platform_minios.c:307` `static bool gb_voice_in_range(unsigned f)`
+- `sample_apu_voices` (function) `progs/pokemon/platform_minios.c:311` `static void sample_apu_voices(gb_voice_t *v)`
+- `minios_audio_play` (function) `progs/pokemon/platform_minios.c:331` `static void minios_audio_play(const gb_voice_t *v, bool pcm_audible,
+                            ...`
+- `rebuild_joypad` (function) `progs/pokemon/platform_minios.c:403` `static void rebuild_joypad(void)`
+- `poll_keyboard` (function) `progs/pokemon/platform_minios.c:417` `static void poll_keyboard(void)`
+- `push_332_palette` (function) `progs/pokemon/platform_minios.c:456` `static void push_332_palette(void)` -- 3-3-2 RGB palette ramp, pushed ONCE at init (not per frame). * Pixel index = (R & 0xE0) | ((G & 0xE0) >> 3) | ((B &...
+- `menu` (function) `progs/pokemon/platform_minios.c:572` `* FILE menu (no Nuklear on purpose) * * A 16 px menu bar lives in the top margin the 2x GB image never touches * (it...`
+- `ui_fringe_dirty` (function) `progs/pokemon/platform_minios.c:621` `static bool ui_fringe_dirty(uint32_t now)`
+- `ui_fringe_sync` (function) `progs/pokemon/platform_minios.c:627` `static void ui_fringe_sync(uint32_t now)`
+- `menu_fill` (function) `progs/pokemon/platform_minios.c:633` `static void menu_fill(int x0, int y0, int w, int h, uint8_t idx)`
+- `menu_text` (function) `progs/pokemon/platform_minios.c:646` `static void menu_text(int x, int y, const char *s, uint8_t fg)`
+- `menu_osd` (function) `progs/pokemon/platform_minios.c:665` `static void menu_osd(const char *s)`
+- `menu_draw` (function) `progs/pokemon/platform_minios.c:671` `static void menu_draw(void)`
+- `menu_item_at` (function) `progs/pokemon/platform_minios.c:701` `static int menu_item_at(int lx, int ly)`
+- `menu_do_save` (function) `progs/pokemon/platform_minios.c:708` `static void menu_do_save(void)`
+- `menu_do_load` (function) `progs/pokemon/platform_minios.c:724` `static void menu_do_load(void)`
+- `menu_activate` (function) `progs/pokemon/platform_minios.c:743` `static void menu_activate(int it)`
+- `poll_menu` (function) `progs/pokemon/platform_minios.c:777` `static void poll_menu(void)` -- Esc toggles, Up/Down move, Enter activates; the mouse is a bonus. * PS/2 Set 1: Esc = 0x01, Up = 0x48, Down = 0x50...
+- `pokemon_art_load_one` (function) `progs/pokemon/platform_minios.c:845` `static int pokemon_art_load_one(const char *path, unsigned char **rgb,
+                          ...`
+- `pokemon_art_load` (function) `progs/pokemon/platform_minios.c:870` `static void pokemon_art_load(void)`
+- `pokemon_art_draw_one` (function) `progs/pokemon/platform_minios.c:888` `static void pokemon_art_draw_one(const unsigned char *rgb, int sw, int sh,
+                      ...`
+- `pokemon_art_draw` (function) `progs/pokemon/platform_minios.c:926` `static void pokemon_art_draw(void)`
+- `px_to_idx` (function) `progs/pokemon/platform_minios.c:957` `static uint8_t px_to_idx(uint32_t pixel)`
+- `upload_frame` (function) `progs/pokemon/platform_minios.c:976` `static void upload_frame(const uint32_t *framebuffer)`
+- `gb_platform_init` (function) `progs/pokemon/platform_minios.c:1057` `bool gb_platform_init(int scale)`
+- `minios_persist_path` (function) `progs/pokemon/platform_minios.c:1089` `static void minios_persist_path(char *out, size_t n, const GBContext *ctx,
+                      ...`
+- `minios_legacy_path` (function) `progs/pokemon/platform_minios.c:1098` `static void minios_legacy_path(char *out, size_t n, const GBContext *ctx,
+                       ...` -- Legacy ramdisk path (pre-MiniFS fix wrote bin/<id>.* onto volatile ramdisk).
+- `minios_load_helper` (function) `progs/pokemon/platform_minios.c:1104` `static bool minios_load_helper(const char *path, void *data, size_t size,
+                       ...`
+- `minios_save_helper` (function) `progs/pokemon/platform_minios.c:1122` `static bool minios_save_helper(const char *path, const void *data, size_t size)`
+- `minios_load_battery_ram` (function) `progs/pokemon/platform_minios.c:1133` `static bool minios_load_battery_ram(GBContext *ctx, const char *rom_name,
+                       ...`
+- `minios_save_battery_ram` (function) `progs/pokemon/platform_minios.c:1148` `static bool minios_save_battery_ram(GBContext *ctx, const char *rom_name,
+                       ...`
+- `minios_load_rtc_data` (function) `progs/pokemon/platform_minios.c:1158` `static bool minios_load_rtc_data(GBContext *ctx, const char *rom_name,
+                          ...`
+- `minios_save_rtc_data` (function) `progs/pokemon/platform_minios.c:1171` `static bool minios_save_rtc_data(GBContext *ctx, const char *rom_name,
+                          ...`
+- `minios_fast_forward` (function) `progs/pokemon/platform_minios.c:1209` `static inline bool minios_fast_forward(void)`
+- `minios_state_path` (function) `progs/pokemon/platform_minios.c:1213` `static void minios_state_path(char *out, size_t n, const GBContext *ctx)`
+- `minios_legacy_state_path` (function) `progs/pokemon/platform_minios.c:1218` `static void minios_legacy_state_path(char *out, size_t n, const GBContext *ctx)`
+- `minios_autosave` (function) `progs/pokemon/platform_minios.c:1223` `static void minios_autosave(uint32_t now)`
+- `poll_hotkeys` (function) `progs/pokemon/platform_minios.c:1237` `static void poll_hotkeys(void)` -- PS/2 Set 1: F5 = 0x3F, F8 = 0x42, Ctrl = 0x1D, S = 0x1F, L = 0x26, SPACE = 0x39, Shift = 0x2A/0x36.
+- `gb_platform_register_context` (function) `progs/pokemon/platform_minios.c:1289` `void gb_platform_register_context(GBContext *ctx)`
+- `gb_platform_shutdown` (function) `progs/pokemon/platform_minios.c:1311` `void gb_platform_shutdown(void)`
+- `gb_platform_poll_events` (function) `progs/pokemon/platform_minios.c:1322` `bool gb_platform_poll_events(GBContext *ctx)`
+- `gb_platform_render_frame` (function) `progs/pokemon/platform_minios.c:1331` `void gb_platform_render_frame(const uint32_t *framebuffer)`
+- `frames` (function) `progs/pokemon/platform_minios.c:1367` `* frames (menu bar not on screen yet) and any frame after the
+         * LCD-off path zeroed the ...`
+- `gb_platform_present_framebuffer` (function) `progs/pokemon/platform_minios.c:1400` `void gb_platform_present_framebuffer(const uint32_t *framebuffer)`
+- `gb_platform_render_lcd_off_frame` (function) `progs/pokemon/platform_minios.c:1412` `void gb_platform_render_lcd_off_frame(void)`
+- `gb_platform_vsync` (function) `progs/pokemon/platform_minios.c:1434` `void gb_platform_vsync(uint32_t frame_cycles)`
+- `gb_platform_set_benchmark_mode` (function) `progs/pokemon/platform_minios.c:1451` `void gb_platform_set_benchmark_mode(bool enabled)`
+- `gb_platform_set_input_script` (function) `progs/pokemon/platform_minios.c:1455` `bool gb_platform_set_input_script(const char *script)`
+- `gb_platform_set_input_record_file` (function) `progs/pokemon/platform_minios.c:1461` `void gb_platform_set_input_record_file(const char *path)`
+- `gb_platform_set_persistence_dir` (function) `progs/pokemon/platform_minios.c:1466` `bool gb_platform_set_persistence_dir(const char *path)`
+- `gb_platform_set_dump_frames` (function) `progs/pokemon/platform_minios.c:1475` `void gb_platform_set_dump_frames(const char *frames)`
+- `gb_platform_set_dump_present_frames` (function) `progs/pokemon/platform_minios.c:1497` `void gb_platform_set_dump_present_frames(const char *frames)`
+- `gb_platform_set_screenshot_prefix` (function) `progs/pokemon/platform_minios.c:1518` `void gb_platform_set_screenshot_prefix(const char *prefix)`
+- `gb_platform_get_timing_info` (function) `progs/pokemon/platform_minios.c:1524` `void gb_platform_get_timing_info(GBPlatformTimingInfo *out)`
+- `gb_platform_get_joypad` (function) `progs/pokemon/platform_minios.c:1531` `uint8_t gb_platform_get_joypad(void)`
+- `gb_platform_set_title` (function) `progs/pokemon/platform_minios.c:1535` `void gb_platform_set_title(const char *title)`
+- `gb_platform_get_smooth_lcd_transitions` (function) `progs/pokemon/platform_minios.c:1541` `bool gb_platform_get_smooth_lcd_transitions(void)`
+- `gb_platform_set_smooth_lcd_transitions` (function) `progs/pokemon/platform_minios.c:1545` `void gb_platform_set_smooth_lcd_transitions(bool enabled)`
+- `gb_platform_set_launcher_return_enabled` (function) `progs/pokemon/platform_minios.c:1549` `void gb_platform_set_launcher_return_enabled(bool enabled)`
+- `gb_platform_get_exit_action` (function) `progs/pokemon/platform_minios.c:1553` `GBPlatformExitAction gb_platform_get_exit_action(void)`
+- `gb_platform_submit_port_frame` (function) `progs/pokemon/platform_minios.c:1557` `void gb_platform_submit_port_frame(void *user, const GBPortFrame *frame)`
+- `gb_platform_test_audio_concurrency` (function) `progs/pokemon/platform_minios.c:1563` `bool gb_platform_test_audio_concurrency(uint32_t frames,
+                                        ...` -- void gb_platform_set_launcher_return_enabled(bool enabled) { (void)enabled; } GBPlatformExitAction...
+- `gb_platform_test_inject_persistence_fault` (function) `progs/pokemon/platform_minios.c:1572` `void gb_platform_test_inject_persistence_fault(
+    GBPersistenceTestTarget target,
+    GBPersist...`
 
-## progs/wl/wl_pixbuf.h
-Depends on: `kernel/string.c`
-Imported by: `progs/wl/wlcomp.c`, `tests/test_wl.c`
-- `wpix_init` (function) `progs/wl/wl_pixbuf.h:63` `static int wpix_init(struct wpix_store *s)` -- unsigned char *p; int w; int h; }; /** Docstring: slot caches plus one reusable raw/decode scratch pair. struct...
-- `wpix_free` (function) `progs/wl/wl_pixbuf.h:78` `static void wpix_free(struct wpix_store *s)` -- size_t k = 0; if (s == NULL) return -1; for (k = 0; k < (size_t)WPIX_MAX_SLOTS; k++) { s->slots[k].p = NULL...
-- `wpix_used` (function) `progs/wl/wl_pixbuf.h:95` `static size_t wpix_used(const struct wpix_store *s)` -- for (k = 0; k < (size_t)WPIX_MAX_SLOTS; k++) { free(s->slots[k].p); s->slots[k].p = NULL; s->slots[k].w = 0...
-- `wpix_ptr` (function) `progs/wl/wl_pixbuf.h:107` `static unsigned char *wpix_ptr(struct wpix_store *s, int idx)` -- /** Docstring: live pixel bytes held across all slots. static size_t wpix_used(const struct wpix_store *s) { size_t...
-- `wpix_raw` (function) `progs/wl/wl_pixbuf.h:115` `static unsigned char *wpix_raw(struct wpix_store *s)` -- n += (size_t)s->slots[k].w * (size_t)s->slots[k].h; } return n; } /** Docstring: readable pixels for slot idx, null...
-- `wpix_dst` (function) `progs/wl/wl_pixbuf.h:121` `static unsigned char *wpix_dst(struct wpix_store *s)` -- static unsigned char *wpix_ptr(struct wpix_store *s, int idx) { if (s == NULL || idx < 0 || idx >= WPIX_MAX_SLOTS)...
-- `wpix_drop` (function) `progs/wl/wl_pixbuf.h:127` `static void wpix_drop(struct wpix_store *s, int idx)` -- /** Docstring: raw scratch for mailbox file reads, null below capacity. static unsigned char *wpix_raw(struct...
-- `wpix_tmp` (function) `progs/wl/wl_pixbuf.h:136` `static int wpix_tmp(struct wpix_store *s, size_t need)` -- if (s == NULL) return NULL; return s->tmp_dst; } /** Docstring: drop slot pixels and release its memory to the...
-- `wpix_ensure` (function) `progs/wl/wl_pixbuf.h:153` `static int wpix_ensure(struct wpix_store *s, int idx, int w, int h)` -- if (s == NULL) return -1; if (need == 0 || need > (size_t)WPIX_SLOT_MAX) return -1; if (s->tmp_cap >= need) return...
-- `wpix_commit` (function) `progs/wl/wl_pixbuf.h:175` `static int wpix_commit(struct wpix_store *s, int idx, const unsigned char *src, int w, int h)` -- if (s->slots[idx].p != NULL && s->slots[idx].w == w && s->slots[idx].h == h) return 0; if (s->slots[idx].p != NULL...
+## progs/quake2generic/q2generic_minios.c
+Depends on: `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/r_local.h`, `progs/minios_abi.h`
+- `MINIOS_DOOM_BACKBUF_ADDR` (function) `progs/quake2generic/q2generic_minios.c:4` `* MINIOS_DOOM_BACKBUF_ADDR (minios_abi.h);`
+- `MINIOS_GFX_BUF_GAME` (function) `progs/quake2generic/q2generic_minios.c:5` `* MINIOS_SYS_GFX_PRESENT with MINIOS_GFX_BUF_GAME (211 stays as a kernel
+ * compat alias) and the...`
+- `sys_kbd` (function) `progs/quake2generic/q2generic_minios.c:30` `static long sys_kbd(void)`
+- `sys_palette` (function) `progs/quake2generic/q2generic_minios.c:36` `static long sys_palette(const unsigned char *pal)`
+- `sys_kbd_raw` (function) `progs/quake2generic/q2generic_minios.c:42` `static long sys_kbd_raw(int on)`
+- `sys_vga_mode` (function) `progs/quake2generic/q2generic_minios.c:48` `static long sys_vga_mode(int on)`
+- `sys_doom_frame` (function) `progs/quake2generic/q2generic_minios.c:54` `static long sys_doom_frame(void)`
+- `sys_mouse` (function) `progs/quake2generic/q2generic_minios.c:60` `static long sys_mouse(int *buf)`
+- `sys_set_title` (function) `progs/quake2generic/q2generic_minios.c:66` `static long sys_set_title(const char *t)`
+- `sys_gfx_zoom` (function) `progs/quake2generic/q2generic_minios.c:72` `static long sys_gfx_zoom(long mode)`
+- `q2g_parse_windowed` (function) `progs/quake2generic/q2generic_minios.c:86` `static void q2g_parse_windowed(int argc, char **argv)`
+- `Sys_Quit` (function) `progs/quake2generic/q2generic_minios.c:99` `extern void Sys_Quit(void);` -- Sys_Quit lives in the engine's system driver (other/q_system.c); not pulled * in through quake2.h, so declare it...
+- `Cbuf_AddText` (function) `progs/quake2generic/q2generic_minios.c:102` `extern void Cbuf_AddText(char *text);` -- Sys_Quit lives in the engine's system driver (other/q_system.c); not pulled * in through quake2.h, so declare it...
+- `q2snd_probe` (function) `progs/quake2generic/q2generic_minios.c:106` `extern int q2snd_probe(void);` -- Sound backend probe (snddma_minios.c): headless proof the DMA layer * reaches the pcm2 path, run with...
+- `q2g_parse_autoframes` (function) `progs/quake2generic/q2generic_minios.c:121` `static void q2g_parse_autoframes(int argc, char **argv)`
+- `QG_GetMouseDiff` (function) `progs/quake2generic/q2generic_minios.c:154` `void QG_GetMouseDiff(int *dx, int *dy)`
+- `QG_CaptureMouse` (function) `progs/quake2generic/q2generic_minios.c:168` `void QG_CaptureMouse(void)`
+- `QG_ReleaseMouse` (function) `progs/quake2generic/q2generic_minios.c:172` `void QG_ReleaseMouse(void)`
+- `QG_Mkdir` (function) `progs/quake2generic/q2generic_minios.c:175` `void QG_Mkdir(const char *path)`
+- `scancode_to_q2key` (function) `progs/quake2generic/q2generic_minios.c:179` `static unsigned char scancode_to_q2key(unsigned char raw)`
+- `extended_to_q2key` (function) `progs/quake2generic/q2generic_minios.c:262` `static unsigned char extended_to_q2key(unsigned char sc)`
+- `kbd_poll` (function) `progs/quake2generic/q2generic_minios.c:280` `static void kbd_poll(void)`
+- `SWimp_SetPalette` (function) `progs/quake2generic/q2generic_minios.c:310` `void SWimp_SetPalette(const unsigned char *palette)`
+- `SWimp_SetMode` (function) `progs/quake2generic/q2generic_minios.c:320` `rserr_t SWimp_SetMode(int *pwidth, int *pheight, int mode, qboolean fullscreen)`
+- `SWimp_Init` (function) `progs/quake2generic/q2generic_minios.c:337` `int SWimp_Init(void *hInstance, void *wndProc)`
+- `SWimp_Shutdown` (function) `progs/quake2generic/q2generic_minios.c:346` `void SWimp_Shutdown(void)`
+- `SWimp_BeginFrame` (function) `progs/quake2generic/q2generic_minios.c:349` `void SWimp_BeginFrame(float camera_separation)`
+- `SWimp_EndFrame` (function) `progs/quake2generic/q2generic_minios.c:352` `void SWimp_EndFrame(void)`
+- `SWimp_AppActivate` (function) `progs/quake2generic/q2generic_minios.c:381` `void SWimp_AppActivate(qboolean active)`
+- `QG_Milliseconds` (function) `progs/quake2generic/q2generic_minios.c:385` `int QG_Milliseconds(void)`
+- `main` (function) `progs/quake2generic/q2generic_minios.c:389` `int main(int argc, char **argv)`
 
-## progs/wl/wlcomp.c
-Depends on: `kernel/string.c`, `progs/minios_abi.h`, `progs/nk_palette.h`, `progs/wl/wl_client.h`, `progs/wl/wl_mbox.h`, `progs/wl/wl_mini.h`, `progs/wl/wl_pixbuf.h`
-- `wlcomp_sys_title` (function) `progs/wl/wlcomp.c:57` `static long wlcomp_sys_title(const char *t)`
-- `wlcomp_sys_present` (function) `progs/wl/wlcomp.c:65` `static long wlcomp_sys_present(long buf)`
-- `wlcomp_sys_present_origin` (function) `progs/wl/wlcomp.c:73` `static long wlcomp_sys_present_origin(long buf, int *origin)`
-- `wlcomp_sys_palette` (function) `progs/wl/wlcomp.c:81` `static long wlcomp_sys_palette(unsigned char *pal)`
-- `wlcomp_sys_mouse` (function) `progs/wl/wlcomp.c:89` `static long wlcomp_sys_mouse(int *m)`
-- `wlcomp_sys_kbd` (function) `progs/wl/wlcomp.c:97` `static long wlcomp_sys_kbd(void)`
-- `wlcomp_sys_kbd_raw` (function) `progs/wl/wlcomp.c:105` `static long wlcomp_sys_kbd_raw(long on)`
-- `wlcomp_sys_vga_mode` (function) `progs/wl/wlcomp.c:113` `static long wlcomp_sys_vga_mode(long on)`
-- `wlcomp_sys_yield` (function) `progs/wl/wlcomp.c:121` `static long wlcomp_sys_yield(void)`
-- `wlcomp_sys_dir_list` (function) `progs/wl/wlcomp.c:129` `static long wlcomp_sys_dir_list(const char *path, char *buf, long cap)`
-- `wlcomp_palette` (function) `progs/wl/wlcomp.c:139` `static int wlcomp_palette(void)` -- Upload the shared hybrid palette so indexed pixels expand through * desktop-exact colors on every VBE mode instead...
-- `wlcomp_pattern` (function) `progs/wl/wlcomp.c:150` `static void wlcomp_pattern(unsigned char *dst, int w, int h,
-        unsigned char a, unsigned ch...` -- Paint a deterministic test pattern so the demo proves real pixels * travelled the blit path instead of solid fills.
-- `wlcomp_demo` (function) `progs/wl/wlcomp.c:189` `static int wlcomp_demo(wl_comp_t *c)`
-- `wlcomp_demo_blit` (function) `progs/wl/wlcomp.c:214` `static int wlcomp_demo_blit(wl_comp_t *c, unsigned char *fb)` -- if (wl_comp_add(c, s1, 320, 200) != WL_ERR_OK) return 1; if (wl_comp_set_color(c, s0, 4) != WL_ERR_OK) return 1; if...
-- `wlcomp_emit` (function) `progs/wl/wlcomp.c:260` `static int wlcomp_emit(unsigned char *s, int cap, int o, unsigned int id,
-        unsigned int op...` -- wlcomp_pattern(p1, w1, h1, cfg.check_a, cfg.check_b, 1); px[c->order[0]] = p0; pw[c->order[0]] = w0; ph[c->order[0]]...
-- `wlcomp_session` (function) `progs/wl/wlcomp.c:272` `static int wlcomp_session(wl_comp_t *c, wl_client_t *cl)` -- Drive a full client session through stream plus dispatch.
-- `wlcomp_selftest` (function) `progs/wl/wlcomp.c:345` `static int wlcomp_selftest(void)`
-- `wlserv_init` (function) `progs/wl/wlcomp.c:418` `static void wlserv_init(wlserv_t *s)`
-- `wlserv_slot` (function) `progs/wl/wlcomp.c:437` `static int wlserv_slot(const wl_comp_t *c, unsigned int id)` -- wpix_init(&wlserv_raw); for (i = 0; i < WL_MAX_SURFACES; i++) { s->pw[i] = 0; s->ph[i] = 0; s->rw[i] = 0; s->rh[i] =...
-- `wlserv_recolor` (function) `progs/wl/wlcomp.c:450` `static void wlserv_recolor(wl_comp_t *c)` -- Paint every mapped slot a distinct desktop-exact ink so clients * without pixels still read as separate windows.
-- `wlserv_present` (function) `progs/wl/wlcomp.c:467` `static int wlserv_present(wlserv_t *s)` -- Composite the cached pixels and present with palette uploaded, capturing the content origin for pointer translation.
-- `wlserv_load_raw` (function) `progs/wl/wlcomp.c:502` `static int wlserv_load_raw(wlserv_t *s, int b, int idx)` -- Reload the raw copy of one slot from its box .raw file.
-- `wlserv_fit` (function) `progs/wl/wlcomp.c:547` `static void wlserv_fit(wlserv_t *s)` -- Fit every mapped surface to its laid-out size: reload the box raw copy only when the client published since the last...
-- `wlserv_gc_strays` (function) `progs/wl/wlcomp.c:609` `static void wlserv_gc_strays(void)` -- Unlink stray .msg files no client owns: names that fail the exact mailbox parse can never dispatch, so they are dead...
-- `wlserv_focus_box` (function) `progs/wl/wlcomp.c:664` `static int wlserv_focus_box(const wlserv_t *s)` -- Server-to-client input delivery (ADR-0026 live step).
-- `wlserv_key` (function) `progs/wl/wlcomp.c:686` `static void wlserv_key(wlserv_t *s, unsigned char byte)` -- Queue one raw byte for the focused client.
-- `wlserv_ev_clear` (function) `progs/wl/wlcomp.c:706` `static void wlserv_ev_clear(wlserv_t *s, int b)` -- b = wlserv_focus_box(s); if (b < 0) return; n = wlserv_ev_npend[b]; if (n >= WL_EV_SC_MAX) { for (i = 0; i + 1 <...
-- `wlserv_push_ev` (function) `progs/wl/wlcomp.c:717` `static void wlserv_push_ev(wlserv_t *s, int fx, int fy, int buttons)` -- Push the current input state to the focused box.
-- `wlserv_clean_ev` (function) `progs/wl/wlcomp.c:765` `static void wlserv_clean_ev(void)` -- Unlink every stale .ev file so no dead input replays after a restart.
-- `wlserv_close` (function) `progs/wl/wlcomp.c:798` `static int wlserv_close(wlserv_t *s, unsigned int id)` -- Close one surface by id: remove it, free its box slot for the next client, drop its cache and unlink its raw pixels.
-- `wlserv_box_known` (function) `progs/wl/wlcomp.c:830` `static int wlserv_box_known(const wlserv_t *s, const char *box)` -- if (s->boxes[b].used) { if (wl_mbox_raw_name(path, sizeof path, s->boxes[b].box) > 0) unlink(path); if...
-- `forever` (function) `progs/wl/wlcomp.c:844` `* one of the WL_MAX_SURFACES slots forever (eight bad names used to lock
- * every real client out...`
-- `wlserv_drain` (function) `progs/wl/wlcomp.c:933` `static int wlserv_drain(wlserv_t *s)` -- Drain at most WL_MBOX_POLL_MAX mailbox files: validate every frame before dispatch, unlink what was consumed, and...
-- `wlclient_find` (function) `progs/wl/wlcomp.c:1005` `static const wlclient_pat_t *wlclient_find(const char *name)`
-- `wlcomp_client` (function) `progs/wl/wlcomp.c:1034` `static int wlcomp_client(const char *box, const char *pat)` -- Attach one client surface from a second process through the shared wl_client.h transport: pixels first so the server...
-- `wlcomp_path` (function) `progs/wl/wlcomp.c:1103` `static int wlcomp_path(char *dst, int cap, const char *name)` -- Join WL_MBOX_DIR + '/' + name into dst.
-- `wlserv_relayout_present` (function) `progs/wl/wlcomp.c:1123` `static int wlserv_relayout_present(wlserv_t *s)` -- Tile, refit pixels and present.
-- `wlcomp_clean` (function) `progs/wl/wlcomp.c:1137` `static int wlcomp_clean(void)` -- static int wlserv_relayout_present(wlserv_t *s) { if (!s) return 1; if (wl_comp_layout_tile(&s->comp, WLCOMP_W...
-- `wlcomp_once` (function) `progs/wl/wlcomp.c:1165` `static int wlcomp_once(void)` -- Drain once and exit so scripts prove multiprocess composition * through the gfx frames counter without an...
-- `wlcomp_server` (function) `progs/wl/wlcomp.c:1197` `static int wlcomp_server(void)` -- Interactive desktop: click focuses, title drag moves, rim drag resizes, close box closes, pure pointer motion...
-- `main` (function) `progs/wl/wlcomp.c:1467` `int main(int argc, char **argv)`
+## progs/quake2generic/snddma_minios.c
+Depends on: `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`
+- `sys_pcm2_open` (function) `progs/quake2generic/snddma_minios.c:67` `static long sys_pcm2_open(long flags)`
+- `sys_pcm2_write` (function) `progs/quake2generic/snddma_minios.c:75` `static long sys_pcm2_write(const void *buf, long len)`
+- `sys_pcm2_close` (function) `progs/quake2generic/snddma_minios.c:83` `static void sys_pcm2_close(void)`
+- `sys_time_ms` (function) `progs/quake2generic/snddma_minios.c:89` `static long sys_time_ms(void)`
+- `q2_dma_push` (function) `progs/quake2generic/snddma_minios.c:104` `static int q2_dma_push(int end)` -- Push the freshly painted range [q2_dma_written, end) in ring order with NONBLOCK writes that take what the kernel...
+- `SNDDMA_Init` (function) `progs/quake2generic/snddma_minios.c:138` `qboolean SNDDMA_Init(void)`
+- `SNDDMA_GetDMAPos` (function) `progs/quake2generic/snddma_minios.c:182` `int SNDDMA_GetDMAPos(void)`
+- `SNDDMA_Shutdown` (function) `progs/quake2generic/snddma_minios.c:190` `void SNDDMA_Shutdown(void)`
+- `SNDDMA_BeginPainting` (function) `progs/quake2generic/snddma_minios.c:202` `void SNDDMA_BeginPainting(void)`
+- `SNDDMA_Submit` (function) `progs/quake2generic/snddma_minios.c:205` `void SNDDMA_Submit(void)`
+- `q2snd_probe` (function) `progs/quake2generic/snddma_minios.c:222` `int q2snd_probe(void)` -- Headless plumbing probe (BDD hook): open pcm2, stream one pattern, close, report.
 
-## qga.c
-Depends on: `headers/qga.h`, `headers/rtc.h`
-- `channel` (function) `qga.c:10` `* * Polled channel (no interrupt controller): qga_init sets up COM2 and * qga_poll, called from raw_blocking_getc...`
-- `qga_tx_ready` (function) `qga.c:27` `static int qga_tx_ready(void)`
-- `qga_rx_ready` (function) `qga.c:28` `static int qga_rx_ready(void)`
-- `qga_putc` (function) `qga.c:30` `static void qga_putc(char c)`
-- `qga_init` (function) `qga.c:35` `void qga_init(void)`
-- `qga_ws` (function) `qga.c:56` `static int qga_ws(char c)`
-- `qga_parse_object` (function) `qga.c:65` `static int qga_parse_object(const char **pp, struct qga_pair *out, int max,
-                     ...` -- Parse a JSON object whose members are stored flat into out[*count..]: a nested object's members keep the parent key...
-- `qga_parse_flat` (function) `qga.c:147` `static int qga_parse_flat(const char *s, struct qga_pair *out, int max)` -- Parse a request line into the flat pair table.
-- `qga_get_str` (function) `qga.c:158` `static const char *qga_get_str(const struct qga_pair *pairs, int n, const char *key)`
-- `qga_get_int` (function) `qga.c:166` `static int qga_get_int(const struct qga_pair *pairs, int n, const char *key, long *out)`
-- `qga_resp_reset` (function) `qga.c:184` `static void qga_resp_reset(void)`
-- `qga_resp_puts` (function) `qga.c:186` `static void qga_resp_puts(const char *s)`
-- `qga_resp_putc_enc` (function) `qga.c:194` `static void qga_resp_putc_enc(char c)`
-- `qga_resp_put_long` (function) `qga.c:201` `static void qga_resp_put_long(long v)` -- Append the decimal form of v (a separate helper so no varargs forwarding is * needed; the kernel formatter is not...
-- `qga_err` (function) `qga.c:210` `static void qga_err(const char *klass, const char *desc)`
-- `qga_puts_resp` (function) `qga.c:218` `static void qga_puts_resp(void)`
-- `qga_b64_encode` (function) `qga.c:231` `static void qga_b64_encode(const unsigned char *in, int n)`
-- `qga_cmd_get_time` (function) `qga.c:281` `static void qga_cmd_get_time(void)`
-- `qga_cmd_exec` (function) `qga.c:306` `static void qga_cmd_exec(const struct qga_pair *pairs, int n)` -- guest-exec runs a shell command line; output goes to the console (the `>` redirect still captures it).
-- `qga_cmd_shutdown` (function) `qga.c:316` `static void qga_cmd_shutdown(const struct qga_pair *pairs, int n)`
-- `qga_file_size` (function) `qga.c:329` `static int qga_file_size(const KFILE *f)`
-- `qga_cmd_file_open` (function) `qga.c:334` `static void qga_cmd_file_open(const struct qga_pair *pairs, int n)`
-- `qga_cmd_file_read` (function) `qga.c:360` `static void qga_cmd_file_read(const struct qga_pair *pairs, int n)`
-- `qga_cmd_file_close` (function) `qga.c:384` `static void qga_cmd_file_close(const struct qga_pair *pairs, int n)`
-- `qga_dispatch` (function) `qga.c:401` `static void qga_dispatch(struct qga_pair *pairs, int n)`
-- `qga_poll` (function) `qga.c:446` `void qga_poll(void)` -- Accumulate bytes until a complete line, then parse and answer it.
+## progs/settings/settings.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`, `progs/minios_call.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
+- `add_choice` (function) `progs/settings/settings.c:65` `static void add_choice(row_t *r, const char *s, size_t n)` -- char choice[CHOICES_MAX][CHOICE_LEN]; int choices; } row_t; enum { F_SECTION, F_KEY, F_LABEL, F_KIND, F_SPEC, F_MIN...
+- `load_names` (function) `progs/settings/settings.c:73` `static void load_names(row_t *r)` -- Docstring: Files of a name row's directory, without the marker that * holds the active theme.
+- `load_row` (function) `progs/settings/settings.c:88` `static int load_row(int id, row_t *r)` -- static char names[DIR_LIST_CAP]; char path[ROW_TEXT_MAX + 1]; long n, i; const char *p = names; snprintf(path...
+- `load_all` (function) `progs/settings/settings.c:124` `static void load_all(void)`
+- `apply` (function) `progs/settings/settings.c:139` `static long apply(int id, const char *value)` -- Docstring: Apply a value and re-read the row, so the window always shows * what the system really has.
+- `use_theme` (function) `progs/settings/settings.c:154` `static void use_theme(struct nk_context *ctx)` -- Docstring: Load the active theme.
+- `draw_row` (function) `progs/settings/settings.c:160` `static void draw_row(struct nk_context *ctx, int id)` -- Docstring: Load the active theme.
+- `about_line` (function) `progs/settings/settings.c:188` `static void about_line(struct nk_context *ctx, const char *name, const char *value)`
+- `draw_about` (function) `progs/settings/settings.c:195` `static void draw_about(struct nk_context *ctx)` -- if (pick >= 0 && pick != r->value) { int theme = strcmp(r->field[F_KEY], THEME_KEY) == 0; if (apply(id...
+- `draw_window` (function) `progs/settings/settings.c:225` `static void draw_window(struct nk_context *ctx)`
+- `selftest` (function) `progs/settings/settings.c:256` `static int selftest(void)` -- Docstring: Every row writes back its own value, a bad key, a bad value * and a bad pointer are refused.
+- `main` (function) `progs/settings/settings.c:274` `int main(int argc, char **argv)`
 
-## smp.c
-Depends on: `headers/acpi_hw.h`, `headers/ap_stub.h`, `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/cpu_setup.h`, `headers/arch/x86/msr.h`, `headers/sched.h`, `headers/smp.h`
-- `syscall_entry` (function) `smp.c:105` `extern void syscall_entry(void);` -- Per-AP kernel stack for the idle loop entry (the 2 KB stub stack is * too shallow for the loop's C frames plus...
-- `lapic_read` (function) `smp.c:107` `static unsigned lapic_read(unsigned off)`
-- `lapic_write` (function) `smp.c:110` `static void lapic_write(unsigned off, unsigned val)`
-- `smp_nmi_broadcast` (function) `smp.c:132` `void smp_nmi_broadcast(void)` -- Broadcast an NMI to every other CPU (TLB shootdown, kernel/mm/tlb.c).
-- `map_lapic` (function) `smp.c:147` `static int map_lapic(void)` -- Map the LAPIC so the BSP can program the ICR, and the APs can read their id registers.
-- `ap_delay` (function) `smp.c:160` `static void ap_delay(void)`
-- `lapic_calibrate` (function) `smp.c:189` `static void lapic_calibrate(void)`
-- `ap_lapic_timer_start` (function) `smp.c:223` `static void ap_lapic_timer_start(void)` -- ifdef MINIOS_AP_TIMER
-- `ap_lapic_timer_init` (function) `smp.c:229` `static void ap_lapic_timer_init(void)` -- endif
-- `BSP` (function) `smp.c:286` `* were programmed only on the BSP (syscall_init runs in kmain), so * an AP's first sysretq loaded SS from a zeroed...`
-- `routine` (function) `smp.c:314` `* routine (FreeDom's fetch threads, under -smp 2). */ cpu_enable_caches();`
-- `lapic_icr_wait` (function) `smp.c:372` `static void lapic_icr_wait(void)` -- it.
-- `lapic_send_to` (function) `smp.c:381` `static void lapic_send_to(unsigned apic_id, unsigned icr_lo)` -- __asm__ volatile("sti; hlt; cli"); } } /** Docstring: Wait for the ICR delivery-status bit to clear, bounded. static...
-- `smp_wait_ms` (function) `smp.c:389` `static void smp_wait_ms(unsigned long ms)` -- __asm__ volatile("pause"); spins++; } } /** Docstring: Send one IPI to a single xAPIC destination. static void...
-- `smp_start_ap` (function) `smp.c:396` `static int smp_start_ap(unsigned apic_id)` -- Docstring: Start one AP by APIC id with INIT-SIPI-SIPI and wait until it * has left the shared stub stack.
-- `smp_start_from_madt` (function) `smp.c:419` `static void smp_start_from_madt(const acpi_info_t *a)` -- Docstring: MADT-driven bring-up: one targeted INIT-SIPI-SIPI per enabled processor, strictly one at a time (the stub...
-- `smp_init` (function) `smp.c:441` `void smp_init(void)`
-- `INIT` (function) `smp.c:474` `* INIT (edge-triggered): resets APs to wait-for-SIPI state. * QEMU 11 drops level-triggered INIT (delivery status...`
+## progs/src/aes.c
+- `GF` (function) `progs/src/aes.c:8` `* generated procedurally from the GF(2^8) multiplicative inverse plus the * FIPS-197 affine transform, so the file...`
+- `putchar` (function) `progs/src/aes.c:25` `int putchar();`
+- `strcmp` (function) `progs/src/aes.c:26` `int strcmp();`
+- `strlen` (function) `progs/src/aes.c:27` `int strlen();`
+- `fopen` (function) `progs/src/aes.c:28` `void *fopen();`
+- `fclose` (function) `progs/src/aes.c:29` `int fclose();`
+- `fread` (function) `progs/src/aes.c:30` `int fread();`
+- `fwrite` (function) `progs/src/aes.c:31` `int fwrite();`
+- `fseek` (function) `progs/src/aes.c:32` `int fseek();`
+- `ftell` (function) `progs/src/aes.c:33` `int ftell();`
+- `rewind` (function) `progs/src/aes.c:34` `void rewind();`
+- `malloc` (function) `progs/src/aes.c:35` `void *malloc();`
+- `free` (function) `progs/src/aes.c:36` `void free();`
+- `aes_read_all` (function) `progs/src/aes.c:69` `static char *aes_read_all(const char *name, int *len)`
+- `aes_write_all` (function) `progs/src/aes.c:86` `static int aes_write_all(const char *name, char *data, int len)`
+- `aes_has` (function) `progs/src/aes.c:96` `static int aes_has(const char *s, const char *needle)`
+- `hex_val` (function) `progs/src/aes.c:110` `static int hex_val(int c)`
+- `aes_parse_hex` (function) `progs/src/aes.c:117` `static int aes_parse_hex(const char *s, int want, int *out)`
+- `aes_gf_mul` (function) `progs/src/aes.c:130` `static int aes_gf_mul(int a, int b)` -- static int aes_parse_hex(const char *s, int want, int *out) { int i, hi, lo; if ((int)strlen(s) != want) return 0...
+- `aes_xtime` (function) `progs/src/aes.c:142` `static int aes_xtime(int x)`
+- `aes_rotl8` (function) `progs/src/aes.c:148` `static int aes_rotl8(int x, int n)`
+- `aes_init_tables` (function) `progs/src/aes.c:155` `static void aes_init_tables(void)` -- Build the S-box from first principles: multiplicative inverse in GF(2^8) composed with the FIPS-197 affine transform.
+- `aes_key_expand` (function) `progs/src/aes.c:174` `static void aes_key_expand(const int *key)` -- Expand the 32-byte key into AES_RK_LEN round-key bytes (FIPS-197 for Nk=8, Nr=14: RotWord plus SubWord every Nk...
+- `aes_add_round_key` (function) `progs/src/aes.c:209` `static void aes_add_round_key(int round)`
+- `aes_sub_bytes` (function) `progs/src/aes.c:215` `static void aes_sub_bytes(void)`
+- `aes_shift_rows` (function) `progs/src/aes.c:220` `static void aes_shift_rows(void)`
+- `aes_mix_columns` (function) `progs/src/aes.c:228` `static void aes_mix_columns(void)`
+- `aes_cipher` (function) `progs/src/aes.c:248` `static void aes_cipher(void)`
+- `aes_iv_increment` (function) `progs/src/aes.c:263` `static void aes_iv_increment(void)` -- int r; aes_add_round_key(0); for (r = 1; r < AES_ROUNDS; r++) { aes_sub_bytes(); aes_shift_rows()...
+- `aes_ctr_crypt` (function) `progs/src/aes.c:273` `static void aes_ctr_crypt(char *data, int len)` -- aes_add_round_key(AES_ROUNDS); } /* Big-endian increment of the whole counter block (SP 800-38A CTR). static void...
+- `aes_hdr_put` (function) `progs/src/aes.c:288` `static void aes_hdr_put(char *h, int size)`
+- `aes_hdr_get` (function) `progs/src/aes.c:299` `static int aes_hdr_get(char *h)`
+- `aes_tool_name` (function) `progs/src/aes.c:307` `static const char *aes_tool_name(int decode)`
+- `aes_run` (function) `progs/src/aes.c:312` `static int aes_run(int decode, const char *keyhex, const char *noncehex,
+                   const...`
+- `main` (function) `progs/src/aes.c:384` `int main(int argc, char **argv)`
 
-## tools/abi_stamp.c
+## progs/src/apsse.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`
+- `apsse_grind` (function) `progs/src/apsse.c:49` `static uint64_t apsse_grind(int id)` -- SSE2 integer lanes, a double accumulator and an SSE2 memchr per round; the folded value depends on every lane, so a...
+- `apsse_worker` (function) `progs/src/apsse.c:75` `static void *apsse_worker(void *arg)`
+- `main` (function) `progs/src/apsse.c:81` `int main(void)`
+
+## progs/src/aslr.c
+- `as_sc` (function) `progs/src/aslr.c:10` `static long as_sc(long n, long a1, long a2, long a3)` -- aslr -- userspace ASLR probe (self-exec chain).  gen0 (no args) prints its stack pointer, brk and first-mmap...
+- `as_mmap` (function) `progs/src/aslr.c:18` `static long as_mmap(void)`
+- `as_write` (function) `progs/src/aslr.c:31` `static void as_write(const char *s, unsigned long len)`
+- `as_exit` (function) `progs/src/aslr.c:35` `static void as_exit(long code)`
+- `as_execve` (function) `progs/src/aslr.c:40` `static void as_execve(const char *path, const char **argv)`
+- `as_putu` (function) `progs/src/aslr.c:47` `static void as_putu(unsigned long v)`
+- `as_atou` (function) `progs/src/aslr.c:59` `static unsigned long as_atou(const char *s)`
+- `as_rsp` (function) `progs/src/aslr.c:68` `static unsigned long as_rsp(void)`
+- `as_fail` (function) `progs/src/aslr.c:74` `static void as_fail(int step)`
+- `lmain` (function) `progs/src/aslr.c:82` `int lmain(long argc, char **argv)`
+
+## progs/src/audio.c
 Depends on: `progs/minios_abi.h`
-- `main` (function) `tools/abi_stamp.c:14` `int main(void)`
+- `syscall1` (function) `progs/src/audio.c:3` `static long syscall1(long n, long a1)`
+- `syscall2` (function) `progs/src/audio.c:9` `static long syscall2(long n, long a1, long a2)`
+- `syscall3` (function) `progs/src/audio.c:15` `static long syscall3(long n, long a1, long a2, long a3)`
+- `syscall0` (function) `progs/src/audio.c:21` `static long syscall0(long n)`
+- `audio_init` (function) `progs/src/audio.c:27` `int audio_init(void)`
+- `audio_tone` (function) `progs/src/audio.c:31` `void audio_tone(unsigned freq)`
+- `audio_pcm_open` (function) `progs/src/audio.c:35` `int audio_pcm_open(unsigned rate, unsigned channels, unsigned format)`
+- `audio_pcm_submit` (function) `progs/src/audio.c:40` `int audio_pcm_submit(const void *buf, unsigned len)`
+- `audio_pcm_pump` (function) `progs/src/audio.c:44` `void audio_pcm_pump(void)`
+- `audio_pcm_close` (function) `progs/src/audio.c:48` `void audio_pcm_close(void)`
+- `audio_set_volume` (function) `progs/src/audio.c:52` `void audio_set_volume(unsigned volume)`
+- `audio_get_volume` (function) `progs/src/audio.c:56` `unsigned audio_get_volume(void)`
+- `audio_sb16_present` (function) `progs/src/audio.c:60` `int audio_sb16_present(void)`
+- `audio_stream_open` (function) `progs/src/audio.c:64` `int audio_stream_open(void)`
+- `audio_stream_close` (function) `progs/src/audio.c:68` `void audio_stream_close(int id)`
+- `audio_stream_submit` (function) `progs/src/audio.c:72` `int audio_stream_submit(int id, const void *buf, unsigned len)`
+- `audio_stream_volume` (function) `progs/src/audio.c:76` `void audio_stream_volume(int id, unsigned char vol)`
 
-## tools/boot_run.sh
-- `wait_for` (function) `tools/boot_run.sh:31` -- wait_for <fixed string> <seconds>: block until the guest output shows it.
+## progs/src/burn.c
+- `bn_sc` (function) `progs/src/burn.c:6` `static long bn_sc(long n, long a1, long a2, long a3)` -- burn -- SMP mixed-workload probe: brk plus mmap plus CPU burn with a deterministic checksum.
+- `bn_mmap` (function) `progs/src/burn.c:14` `static long bn_mmap(unsigned long len)`
+- `bn_write` (function) `progs/src/burn.c:27` `static void bn_write(const char *s, unsigned long len)`
+- `bn_exit` (function) `progs/src/burn.c:31` `static void bn_exit(long code)`
+- `bn_report` (function) `progs/src/burn.c:38` `static void bn_report(unsigned long v)` -- Docstring: Prints "burn: done N" in one write, so that parallel copies * cannot mix their lines.
+- `bn_fail` (function) `progs/src/burn.c:54` `static void bn_fail(void)`
+- `lmain` (function) `progs/src/burn.c:59` `int lmain(void)`
 
-## tools/boot_wl.py
-Depends on: `kernel/time.c`
-- `WlBoot.__init__` (method) `tools/boot_wl.py:68` `def __init__(self, cfg)`
-- `WlBoot.fail` (method) `tools/boot_wl.py:75` `def fail(self, msg)`
-- `WlBoot.close` (method) `tools/boot_wl.py:80` `def close(self)`
-- `WlBoot.boot` (method) `tools/boot_wl.py:91` `def boot(self)`
-- `WlBoot.snapshot` (method) `tools/boot_wl.py:107` `def snapshot(self, timeout)`
-- `WlBoot.wait_prompt` (method) `tools/boot_wl.py:124` `def wait_prompt(self)`
-- `WlBoot.send` (method) `tools/boot_wl.py:135` `def send(self, line)`
-- `WlBoot.send_wait` (method) `tools/boot_wl.py:142` `def send_wait(self, line, timeout)`
-- `WlBoot.setup` (method) `tools/boot_wl.py:154` `def setup(self)`
-- `WlBoot.qmp` (method) `tools/boot_wl.py:165` `def qmp(self, obj)`
-- `WlBoot.headless` (method) `tools/boot_wl.py:182` `def headless(self)`
-- `WlBoot.proxy` (method) `tools/boot_wl.py:195` `def proxy(self)`
-- `main` (function) `tools/boot_wl.py:226` `def main()`
+## progs/src/cp.c
+- `printf` (function) `progs/src/cp.c:1` `int printf();`
+- `fopen` (function) `progs/src/cp.c:2` `void *fopen();`
+- `fclose` (function) `progs/src/cp.c:3` `int fclose();`
+- `fread` (function) `progs/src/cp.c:4` `int fread();`
+- `fwrite` (function) `progs/src/cp.c:5` `int fwrite();`
+- `main` (function) `progs/src/cp.c:10` `int main(int argc, char **argv)`
 
-## tools/check_abi_numbers.py
-- `normalize` (function) `tools/check_abi_numbers.py:142` `def normalize(minios_name)`
-- `parse_abi` (function) `tools/check_abi_numbers.py:146` `def parse_abi(path)`
-- `parse_ld_stubs` (function) `tools/check_abi_numbers.py:157` `def parse_ld_stubs(path)` -- Read the sibling ld's built-in libc stubs: symbol -> syscall number.
-- `parse_dispatch` (function) `tools/check_abi_numbers.py:164` `def parse_dispatch(path)`
-- `main` (function) `tools/check_abi_numbers.py:177` `def main()`
+## progs/src/cpl.c
+- `read_cpl` (function) `progs/src/cpl.c:6` `static long read_cpl(void)` -- Ring-3 privilege probe.
+- `exit_now` (function) `progs/src/cpl.c:12` `static void exit_now(long code)`
 
-## tools/check_addons.py
-- `load_parser` (function) `tools/check_addons.py:22` `def load_parser()`
-- `main` (function) `tools/check_addons.py:31` `def main()`
+## progs/src/cvmfmt.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`
+- `main` (function) `progs/src/cvmfmt.c:19` `int main(void)`
 
-## tools/check_cohesion.py
-- `load_cpg` (function) `tools/check_cohesion.py:23` `def load_cpg(path)` -- Load and parse the CPG JSON-LD file.
-- `compute_cohesion` (function) `tools/check_cohesion.py:31` `def compute_cohesion(community_nodes, community_edges)` -- Compute cohesion as internal_edges / max_possible_edges.
-- `extract_communities` (function) `tools/check_cohesion.py:42` `def extract_communities(cpg)` -- Extract communities and their internal edges from CPG.
-- `main` (function) `tools/check_cohesion.py:58` `def main()`
+## progs/src/execho.c
+- `program` (function) `progs/src/execho.c:5` `* * Proves the UNIX process composition the kernel lacked: a child * produced by fork replaces its image with execve...`
+- `path` (function) `progs/src/execho.c:7` `* execs a ghost path (must fail -2, exits 42). The parent checks
+ * both wait4 results with Linux...`
+- `ex_write` (function) `progs/src/execho.c:20` `static void ex_write(const char *s, unsigned long len)`
+- `ex_exit` (function) `progs/src/execho.c:24` `static void ex_exit(long code)`
+- `ex_fail` (function) `progs/src/execho.c:29` `static void ex_fail(int step)`
+- `lmain` (function) `progs/src/execho.c:37` `int lmain(void)`
 
-## tools/check_complexity.py
-- `count_symbols` (function) `tools/check_complexity.py:24` `def count_symbols(filepath)` -- Count top-level function and global variable definitions.
-- `load_approval` (function) `tools/check_complexity.py:46` `def load_approval(policy_path)` -- Load explicit complexity approval from ARCH_POLICY.yaml.
-- `main` (function) `tools/check_complexity.py:61` `def main()`
+## progs/src/execthr.c
+- `et_sc` (function) `progs/src/execthr.c:11` `static long et_sc(long n, long a1, long a2, long a3)` -- execthr -- execve kills sibling threads (Linux semantics).
+- `et_exit` (function) `progs/src/execthr.c:19` `static void et_exit(long code)`
+- `et_thread` (function) `progs/src/execthr.c:27` `static void et_thread(void)`
+- `lmain` (function) `progs/src/execthr.c:33` `int lmain(void)`
 
-## tools/check_kb_sync.py
-- `regenerate_kb` (function) `tools/check_kb_sync.py:24` `def regenerate_kb()` -- Attempt to regenerate KNOWLEDGE_BASE.md using readmenator.
-- `main` (function) `tools/check_kb_sync.py:43` `def main()`
+## progs/src/fib.c
+- `fib` (function) `progs/src/fib.c:1` `int fib(int n)`
+- `main` (function) `progs/src/fib.c:6` `int main(void)`
 
-## tools/check_mutant_anchors.py
-- `bash_unquote` (function) `tools/check_mutant_anchors.py:26` `def bash_unquote(expr)` -- Collapse the escapes bash applies inside the MUTATIONS string.
-- `unescaped_quote` (function) `tools/check_mutant_anchors.py:41` `def unescaped_quote(expr)` -- True when expr holds a double quote bash would not keep.
-- `parse_mutations` (function) `tools/check_mutant_anchors.py:58` `def parse_mutations(text)` -- Extract (name, expression, target) triples from the MUTATIONS block.
-- `anchor_matches` (function) `tools/check_mutant_anchors.py:84` `def anchor_matches(repo, target, expr)` -- Apply the sed expression to a scratch copy; True when it changes it.
-- `main` (function) `tools/check_mutant_anchors.py:105` `def main()` -- Entry point: report anchors that change nothing and exit nonzero.
+## progs/src/forktest.c
+- `fx_syscall6` (function) `progs/src/forktest.c:17` `static long fx_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+- `fx_strlen` (function) `progs/src/forktest.c:41` `static unsigned long fx_strlen(const char *s)`
+- `fx_write` (function) `progs/src/forktest.c:47` `static void fx_write(const char *s)`
+- `fx_exit` (function) `progs/src/forktest.c:51` `static void fx_exit(long code)`
+- `this` (function) `progs/src/forktest.c:115` `* this (and the child's closes must survive below). */ fx_syscall6(SYS_close, pfd[1], 0, 0, 0, 0, 0);`
 
-## tools/check_provenance.py
-- `load_manifest` (function) `tools/check_provenance.py:35` `def load_manifest(cfg)` -- Read and return the manifest object, raising on unreadable JSON.
-- `expand_scan` (function) `tools/check_provenance.py:41` `def expand_scan(patterns)` -- Expand scan patterns to a sorted, deduplicated list of paths.
-- `check_entry` (function) `tools/check_provenance.py:49` `def check_entry(path, entry, allowed, cfg)` -- Return failure strings for one manifest entry.
-- `check_manifest` (function) `tools/check_provenance.py:63` `def check_manifest(manifest, cfg)` -- Return failure strings for the whole manifest.
-- `main` (function) `tools/check_provenance.py:86` `def main()` -- Entry point used by lint and CI.
+## progs/src/fptest.c
+Depends on: `arch/arm64/libc/stdio.h`, `progs/minios_abi.h`, `progs/src/mthreads.h`
+- `gettid` (function) `progs/src/fptest.c:21` `* * The same run smokes gettid (Phase 0.4: the two workers must observe * distinct tids, never the constant 1) and...`
+- `read_mxcsr` (function) `progs/src/fptest.c:42` `static unsigned int read_mxcsr(void)`
+- `raw_gettid` (function) `progs/src/fptest.c:48` `static long raw_gettid(void)`
+- `raw_getrandom` (function) `progs/src/fptest.c:52` `static long raw_getrandom(void *buf, unsigned long n)`
+- `stack_align_canary` (function) `progs/src/fptest.c:78` `static void stack_align_canary(void)` -- Stack-alignment canary: an aligned SSE store to a stack slot faults with #GP unless the thread entry stack satisfies...
+- `worker` (function) `progs/src/fptest.c:84` `static void *worker(void *p)`
+- `main` (function) `progs/src/fptest.c:148` `int main(void)`
 
-## tools/check_spin_discipline.py
-- `iter_functions` (function) `tools/check_spin_discipline.py:38` `def iter_functions(path)` -- Yield (name, first_line, body_lines) with a brace-depth split.
-- `check_file` (function) `tools/check_spin_discipline.py:64` `def check_file(path)` -- Return a list of violation strings for one translation unit.
-- `main` (function) `tools/check_spin_discipline.py:99` `def main(argv)` -- Walk the configured roots and fail closed on any violation.
+## progs/src/freedom.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`
+- `curlfree` (function) `progs/src/freedom.c:4` `* spirit of curlfree (http.c + htmlfilter.c): a bounded header phase, * Content-Length or EOF body reading...`
+- `net_dns_resolve` (function) `progs/src/freedom.c:41` `int net_dns_resolve(const char *host);` -- Ring-3 TLS build (phase 2 of docs/TLS_MIGRATION.md): host libc for sockets/stdio/strings (identical ABI numbers...
+- `tls_handshake` (function) `progs/src/freedom.c:42` `int tls_handshake(int fd, char *host);`
+- `tls_send` (function) `progs/src/freedom.c:43` `int tls_send(int fd, char *buf, int len);`
+- `tls_recv` (function) `progs/src/freedom.c:44` `int tls_recv(int fd, char *buf, int len);`
+- `socket` (function) `progs/src/freedom.c:52` `int socket(int domain, int type, int proto);` -- else
+- `connect` (function) `progs/src/freedom.c:53` `int connect(int fd, void *addr, int addrlen);`
+- `sendto` (function) `progs/src/freedom.c:54` `int sendto(int fd, char *buf, int len, int flags, void *to, int tolen);`
+- `recvfrom` (function) `progs/src/freedom.c:55` `int recvfrom(int fd, char *buf, int len, int flags, void *from, int *fromlen);`
+- `close` (function) `progs/src/freedom.c:56` `int close(int fd);`
+- `tls_close` (function) `progs/src/freedom.c:58` `static int tls_close(int fd)` -- Session-aware close (frees the TLS session for fd, no-op when none): every fetch path must use this, never raw...
+- `printf` (function) `progs/src/freedom.c:63` `int printf(char *fmt, ...);`
+- `puts` (function) `progs/src/freedom.c:64` `int puts(char *s);`
+- `strlen` (function) `progs/src/freedom.c:65` `int strlen(char *s);`
+- `strchr` (function) `progs/src/freedom.c:66` `char *strchr(char *s, int c);`
+- `strcmp` (function) `progs/src/freedom.c:67` `int strcmp(char *a, char *b);`
+- `strncmp` (function) `progs/src/freedom.c:68` `int strncmp(char *a, char *b, int n);`
+- `memcpy` (function) `progs/src/freedom.c:69` `int memcpy(char *dst, char *src, int n);`
+- `memset` (function) `progs/src/freedom.c:70` `int memset(char *dst, int c, int n);`
+- `putchar` (function) `progs/src/freedom.c:71` `int putchar(int c);`
+- `atoi` (function) `progs/src/freedom.c:151` `static int atoi(char *s)` -- static char f_dom[FREEDOM_DOM_BUF]; static int  f_domlen; static char f_css[FREEDOM_CSS_BUF]; static int  f_csslen...
+- `append` (function) `progs/src/freedom.c:166` `static int append(char *dst, int pos, char *src, int cap)` -- Append src to dst at pos; returns the new length or -1 when it does not fit.
+- `ci_lower` (function) `progs/src/freedom.c:176` `static int ci_lower(int c)`
+- `ci_starts` (function) `progs/src/freedom.c:182` `static int ci_starts(char *s, char *pre)` -- if (pos < 0) return -1; n = strlen(src); if (pos + n >= cap) return -1; memcpy(dst + pos, src, n); dst[pos + n] = 0...
+- `ci_eq` (function) `progs/src/freedom.c:193` `static int ci_eq(char *a, char *b)` -- } /* Case-insensitive starts-with. static int ci_starts(char *s, char *pre) { while (*pre) { if (!*s) return 0; if...
+- `ci_index` (function) `progs/src/freedom.c:203` `static int ci_index(char *s, char *needle)` -- return 1; } /* Case-insensitive equality. static int ci_eq(char *a, char *b) { while (*a && *b) { if (ci_lower(*a)...
+- `looks_like_url` (function) `progs/src/freedom.c:212` `static int looks_like_url(char *s)` -- } return *a == 0 && *b == 0; } /* Case-insensitive index of needle in haystack, or -1. static int ci_index(char *s...
+- `has_scheme` (function) `progs/src/freedom.c:226` `static int has_scheme(char *s)` -- Does s begin with "<scheme>:" per RFC 3986 (ALPHA *(ALPHA/DIGIT/+/-/.) ":")?
+- `make_search` (function) `progs/src/freedom.c:242` `static void make_search(char *out, char *query, int cap)` -- char c; c = s[0]; if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))) return 0; for (i = 1; s[i]; i++) { c =...
+- `split_url` (function) `progs/src/freedom.c:266` `static int split_url(char *url)` -- Split an http:// or https:// URL into f_host, f_path, f_port and f_secure.
+- `resolve_redirect` (function) `progs/src/freedom.c:313` `static int resolve_redirect(void)` -- Recompute f_host/f_path/f_port/f_secure from the last Location value.
+- `put_ws` (function) `progs/src/freedom.c:366` `static void put_ws(void)`
+- `put_utf` (function) `progs/src/freedom.c:377` `static void put_utf(int c)` -- Print one text byte through the UTF-8 gate.
+- `put_text` (function) `progs/src/freedom.c:427` `static void put_text(int c)` -- Print one text byte: whitespace collapses, everything else goes * through the UTF-8 gate.
+- `css_append` (function) `progs/src/freedom.c:483` `static void css_append(char *s, int n)`
+- `css_line` (function) `progs/src/freedom.c:489` `static void css_line(char *s)`
+- `dom_append` (function) `progs/src/freedom.c:494` `static void dom_append(char *s, int n)`
+- `dom_space` (function) `progs/src/freedom.c:500` `static void dom_space(void)`
+- `dom_nl` (function) `progs/src/freedom.c:504` `static void dom_nl(void)`
+- `record_attr` (function) `progs/src/freedom.c:509` `static void record_attr(void)` -- int i; for (i = 0; i < n && f_domlen < FREEDOM_DOM_BUF - 1; i++) f_dom[f_domlen++] = s[i]; } static void...
+- `is_void_tag` (function) `progs/src/freedom.c:534` `static int is_void_tag(void)` -- f_hreflen = f_vallen < 127 ? f_vallen : 127; memcpy(f_href, f_val, f_hreflen); f_href[f_hreflen] = 0; } else if...
+- `classify_tag` (function) `progs/src/freedom.c:546` `static void classify_tag(void)` -- A tag was fully collected into f_tagn (+ attributes).
+- `body_byte` (function) `progs/src/freedom.c:631` `static void body_byte(int c)` -- } dom_nl(); if (!is_void_tag()) f_depth++; } if (ci_eq(f_tagn, "br") || ci_eq(f_tagn, "p") || ci_eq(f_tagn, "div")...
+- `head_line` (function) `progs/src/freedom.c:796` `static void head_line(char *line)` -- f_rel_ss = 0; return; } if (c == '&') { f_entlen = 1; f_ent[0] = 0; return; } put_text(c); } /* --- HTTP
+- `parse_head` (function) `progs/src/freedom.c:821` `static void parse_head(void)` -- Parse the collected header block f_hdr[0..f_hlen-1] (the last four * bytes are the terminating CRLF CRLF).
+- `recv_body` (function) `progs/src/freedom.c:843` `static int recv_body(int fd, char *buf, int len)` -- f_hdr[lend] = 0; if (i == 0) { char *sp; sp = strchr(f_hdr, ' '); if (sp) f_status = atoi(sp + 1); } else if (lend >...
+- `send_all` (function) `progs/src/freedom.c:849` `static int send_all(int fd, char *buf, int len)` -- head_line(f_hdr + i); } f_hdr[lend] = '\r'; i = lend + 2; } } /* Receive body bytes: TLS for f_secure, plain TCP...
+- `fetch` (function) `progs/src/freedom.c:860` `static int fetch(char *host, char *path, int port)` -- Send one HTTP request and process the response body.
+- `fetch_css` (function) `progs/src/freedom.c:1031` `static void fetch_css(char *host, char *path)` -- Fetch a linked stylesheet and print its raw body (through the UTF-8 * gate).
+- `print_css_dump` (function) `progs/src/freedom.c:1113` `static void print_css_dump(void)` -- } continue; } f_ws = 0; put_utf(c); got++; } } tls_close(fd); putchar('\n'); printf("freedom: %s (%d bytes)\n"...
+- `print_dom_dump` (function) `progs/src/freedom.c:1122` `static void print_dom_dump(void)` -- putchar('\n'); printf("freedom: %s (%d bytes)\n", host, got); } /* Print the collected CSS dump. static void...
+- `main` (function) `progs/src/freedom.c:1129` `int main(int argc, char **argv)`
 
-## tools/check_surprising.py
-- `load_cpg` (function) `tools/check_surprising.py:25` `def load_cpg(path)` -- Load and parse the CPG JSON-LD file.
-- `build_graph` (function) `tools/check_surprising.py:33` `def build_graph(cpg)` -- Build adjacency list from CPG nodes and edges.
-- `bfs_min_hops` (function) `tools/check_surprising.py:56` `def bfs_min_hops(nodes, edges, source, target_community, max_hops)` -- BFS from source to any node in target_community, returning hop count.
-- `find_surprising_connections` (function) `tools/check_surprising.py:87` `def find_surprising_connections(nodes, edges, min_hops)` -- Find connections of min_hops or more between distinct communities.
-- `main` (function) `tools/check_surprising.py:118` `def main()`
+## progs/src/freedom_wl.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/vga_fb.h`, `progs/minios_abi.h`, `progs/nk_palette.h`, `progs/utf8.h`, `progs/wl/wl_mini.h`
+Imported by: `tests/test_freedom_wl.c`
+- `net_dns_resolve` (function) `progs/src/freedom_wl.c:43` `int net_dns_resolve(const char *host);`
+- `nk_glyph_cp` (function) `progs/src/freedom_wl.c:44` `const unsigned char *nk_glyph_cp(unsigned long cp);`
+- `tls_handshake` (function) `progs/src/freedom_wl.c:45` `int tls_handshake(int fd, char *host);`
+- `tls_send` (function) `progs/src/freedom_wl.c:46` `int tls_send(int fd, char *buf, int len);`
+- `tls_recv` (function) `progs/src/freedom_wl.c:47` `int tls_recv(int fd, char *buf, int len);`
+- `tls_close` (function) `progs/src/freedom_wl.c:48` `void tls_close(int fd);`
+- `freedom_wl_surface_id` (function) `progs/src/freedom_wl.c:116` `static long freedom_wl_surface_id(void)` -- Logical Wayland-mini surface id for this client (ADR-0024).
+- `freedom_wl_surface_attach` (function) `progs/src/freedom_wl.c:131` `static long freedom_wl_surface_attach(FreedomWlConfig *c)` -- Attach this client to the wlcomp mapping: encode an attach message for the first pool and a commit for our surface...
+- `freedom_wl_default` (function) `progs/src/freedom_wl.c:160` `static FreedomWlConfig freedom_wl_default(void)` -- if (pool != WL_ID_POOL_BASE || w != (int)c->surface_w || h != (int)c->surface_h) return -1L; n =...
+- `freedom_wl_clip_rect` (function) `progs/src/freedom_wl.c:198` `static long freedom_wl_clip_rect(FreedomWlConfig *c, long *x, long *y, long *w, long *h)` -- c.hops_max = WL_HOPS_MAX; c.font_w = WL_FONT_W; c.font_h = WL_FONT_H; c.port_http = 80L; c.port_https = 443L...
+- `freedom_wl_frame_bytes` (function) `progs/src/freedom_wl.c:229` `static long freedom_wl_frame_bytes(FreedomWlConfig *c, long w, long h)` -- } if (*x + *w > c->surface_w) { w = c->surface_w - *x; } if (*y + *h > c->surface_h) { h = c->surface_h - *y; } if...
+- `freedom_wl_keysym` (function) `progs/src/freedom_wl.c:248` `static long freedom_wl_keysym(FreedomWlConfig *c, long sc)` -- if (w <= 0L || h <= 0L) { return -1L; } if (w > c->surface_w || h > c->surface_h) { return -1L; } bytes_per_pixel =...
+- `freedom_wl_sanitize_utf8` (function) `progs/src/freedom_wl.c:288` `static long freedom_wl_sanitize_utf8(char *s, long cap)` -- } if (make == 0x39L) { return 32L; } if (make == 0x0EL) { return 8L; } if (make == 0x0FL) { return 9L; } return -1L...
+- `freedom_wl_title_ok` (function) `progs/src/freedom_wl.c:361` `static long freedom_wl_title_ok(FreedomWlConfig *c, char *t, long n)` -- i++; } if (o >= cap - 1L) { break; } } if (o >= cap) { return -1L; } s[o] = 0; return o; } /** Validate a window...
+- `wl_copy` (function) `progs/src/freedom_wl.c:372` `static long wl_copy(char *dst, char *src, long cap)` -- } /** Validate a window title against the kernel title bound. static long freedom_wl_title_ok(FreedomWlConfig *c...
+- `wl_strlen` (function) `progs/src/freedom_wl.c:390` `static long wl_strlen(char *s, long cap)` -- } i = 0L; while (src[i] != 0) { if (i + 1L >= cap) { return -1L; } dst[i] = src[i]; i++; } dst[i] = 0; return 0L; }...
+- `wl_append` (function) `progs/src/freedom_wl.c:406` `static long wl_append(char *dst, long pos, char *src, long cap)` -- if (!s || cap <= 0L) { return -1L; } i = 0L; while (i < cap && s[i] != 0) { i++; } if (i >= cap) { return -1L; }...
+- `wl_ci_lower` (function) `progs/src/freedom_wl.c:429` `static long wl_ci_lower(long ch)` -- } if (pos + n >= cap) { return -1L; } i = 0L; while (i < n) { dst[pos + i] = src[i]; i++; } dst[pos + n] = 0; return...
+- `wl_ci_starts` (function) `progs/src/freedom_wl.c:437` `static long wl_ci_starts(char *s, char *pre)` -- } dst[pos + n] = 0; return pos + n; } /** ASCII lowercase fold. static long wl_ci_lower(long ch) { if (ch >= 'A' &&...
+- `wl_ci_contains` (function) `progs/src/freedom_wl.c:455` `static long wl_ci_contains(char *s, char *needle)` -- while (*pre) { if (*s == 0) { return 0L; } if (wl_ci_lower(*s) != wl_ci_lower(*pre)) { return 0L; } s++; pre++; }...
+- `wl_has_scheme` (function) `progs/src/freedom_wl.c:469` `static long wl_has_scheme(char *s)` -- static long wl_ci_contains(char *s, char *needle) { if (!s || !needle) { return 0L; } while (*s) { if...
+- `wl_looks_like_url` (function) `progs/src/freedom_wl.c:495` `static long wl_looks_like_url(char *s)` -- ch = s[i]; if (ch == ':') { return 1L; } if (!((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || (ch >= '0' &&...
+- `wl_make_search` (function) `progs/src/freedom_wl.c:514` `static long wl_make_search(char *out, char *query, long cap)` -- dot = 0L; while (*s) { if (*s == ' ' || *s == '\t') { return 0L; } if (*s == '.') { dot = 1L; } s++; } return dot; }...
+- `wl_split_url` (function) `progs/src/freedom_wl.c:546` `static long wl_split_url(FreedomWlConfig *c, char *url, char *host, char *path, long *port, long ...` -- } else { out[pos] = *query; pos++; out[pos] = 0; } if (pos < 0L) { return -1L; } query++; } return pos; } /** Split...
+- `wl_resolve_redirect` (function) `progs/src/freedom_wl.c:611` `static long wl_resolve_redirect(FreedomWlConfig *c, char *loc, long secure, char *host, char *pat...` -- if (plen < 0L) { return 0L; } if (wl_copy(path, p + hl, c->path_max) < 0L) { return 0L; } } else { path[0] = '/'...
+- `wl_scroll_clamp` (function) `progs/src/freedom_wl.c:691` `static long wl_scroll_clamp(FreedomWlConfig *c, long off, long nlines)` -- if (last + 1L + l >= c->path_max) { return 0L; } i = 0L; while (i < l) { path[last + 1L + i] = loc[i]; i++; }...
+- `wl_filter_wrap` (function) `progs/src/freedom_wl.c:742` `static long wl_filter_wrap(FreedomWlConfig *c, char *body, long n, char *lines, long maxlines, lo...`
+- `wl_status_text` (function) `progs/src/freedom_wl.c:1046` `static long wl_status_text(FreedomWlConfig *c, char *host, long nbytes, long off, long nlines, ch...` -- lines[li * linelen + co] = (char)ch; co++; lines[li * linelen + co] = 0; } if (co > 0L) { return li + 1L; } if (li...
+- `freedom_wl_build_palette` (function) `progs/src/freedom_wl.c:1134` `static long freedom_wl_build_palette(unsigned char *pal, long cap)` -- Shared hybrid palette, one table for every NK-window app (progs/nk_palette.h); this wrapper keeps the historic name...
+- `freedom_wl_sys_present` (function) `progs/src/freedom_wl.c:1157` `static long freedom_wl_sys_present(long buf, long origin)` -- static char w_host[WL_HOST_MAX]; static char w_path[WL_PATH_MAX]; static char w_loc[WL_URL_MAX]; static char...
+- `freedom_wl_sys_title` (function) `progs/src/freedom_wl.c:1164` `static long freedom_wl_sys_title(char *t)` -- static long w_nbytes; static long w_secure; static long w_port; static long w_status; static long w_truncated; /**...
+- `freedom_wl_sys_palette` (function) `progs/src/freedom_wl.c:1171` `static long freedom_wl_sys_palette(unsigned char *pal)` -- static long freedom_wl_sys_present(long buf, long origin) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `freedom_wl_sys_mouse` (function) `progs/src/freedom_wl.c:1178` `static long freedom_wl_sys_mouse(long *m)` -- static long freedom_wl_sys_title(char *t) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `freedom_wl_sys_kbd` (function) `progs/src/freedom_wl.c:1185` `static long freedom_wl_sys_kbd(void)` -- static long freedom_wl_sys_palette(unsigned char *pal) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `freedom_wl_sys_vga_mode` (function) `progs/src/freedom_wl.c:1192` `static long freedom_wl_sys_vga_mode(long on)` -- static long freedom_wl_sys_mouse(long *m) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `freedom_wl_sys_kbd_raw` (function) `progs/src/freedom_wl.c:1199` `static long freedom_wl_sys_kbd_raw(long on)` -- static long freedom_wl_sys_kbd(void) { long ret; __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_KBD)...
+- `freedom_wl_sys_yield` (function) `progs/src/freedom_wl.c:1206` `static long freedom_wl_sys_yield(void)` -- static long freedom_wl_sys_vga_mode(long on) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `wl_parse_headers` (function) `progs/src/freedom_wl.c:1213` `static long wl_parse_headers(FreedomWlConfig *c, char *hdr, long *status, long *clen, long *hascl...` -- static long freedom_wl_sys_kbd_raw(long on) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `wl_fetch_raw` (function) `progs/src/freedom_wl.c:1305` `static long wl_fetch_raw(FreedomWlConfig *c, char *host, char *path, long port, long secure)` -- if (!wl_ci_starts(hdr + k, "text")) { istext = 0L; } } } line++; while (hdr[i] == '\r' || hdr[i] == '\n') { i++; } }...
+- `wl_render` (function) `progs/src/freedom_wl.c:1540` `static long wl_render(FreedomWlConfig *c, long off)` -- if (got < c->body_cap) { w_body[got] = (char)ch; got++; } else { w_truncated = 1L; } } } } tls_close((int)fd)...
+- `wl_browse` (function) `progs/src/freedom_wl.c:1633` `static long wl_browse(FreedomWlConfig *c)` -- if (bits & (0x80 >> px)) { ink = c->bar_fg; } else { ink = c->bar_bg; } fb[(c->text_rows * c->font_h + row) *...
+- `freedom_wl_selftest` (function) `progs/src/freedom_wl.c:1714` `static long freedom_wl_selftest(void)` -- off = off + (long)m[3] * c->scroll_step; changed = 1L; } if (changed) { off = wl_scroll_clamp(c, off, w_nlines); if...
+- `freedom_wl_host_probe` (function) `progs/src/freedom_wl.c:1797` `int freedom_wl_host_probe(FreedomWlConfig *c)` -- return 1L; } if (freedom_wl_sys_kbd() > 0x7FFFFFFFL) { printf("freedom_wl: kbd out of range\n"); return 1L; }...
+- `main` (function) `progs/src/freedom_wl.c:1832` `int main(int argc, char **argv)` -- } buf[0] = 'h'; buf[1] = 'i'; buf[2] = 0; if (freedom_wl_sanitize_utf8(buf, 16L) != 2L) { return 1; } if...
 
-## tools/check_syscall_sanitize.py
-- `split_functions` (function) `tools/check_syscall_sanitize.py:70` `def split_functions(lines)` -- Yield (name, start, body_lines) triples using brace depth.
-- `checked_names` (function) `tools/check_syscall_sanitize.py:113` `def checked_names(body)` -- Return identifiers named inside sanitizer checks in a body.
-- `delegated_only` (function) `tools/check_syscall_sanitize.py:123` `def delegated_only(body, alias)` -- Decide whether an alias flows only into sanitizing callees.
-- `split_top_args` (function) `tools/check_syscall_sanitize.py:144` `def split_top_args(argtext)` -- Split a call argument list on top-level commas only.
-- `audit_body` (function) `tools/check_syscall_sanitize.py:163` `def audit_body(name, body)` -- Return violation strings for one function body.
-- `audit_file` (function) `tools/check_syscall_sanitize.py:218` `def audit_file(path)` -- Audit every handler in one file, return violation strings.
-- `main` (function) `tools/check_syscall_sanitize.py:229` `def main()` -- Entry point used by lint and CI.
+## progs/src/ftest.c
+- `fprintf` (function) `progs/src/ftest.c:4` `extern int fprintf(void *stream, const char *fmt, ...);` -- Exercises the kernel libc surface used by loaded .o programs: fprintf to stdout/stderr, snprintf into a buffer...
+- `snprintf` (function) `progs/src/ftest.c:5` `extern int snprintf(char *buf, unsigned long size, const char *fmt, ...);`
+- `printf` (function) `progs/src/ftest.c:6` `extern int printf(const char *fmt, ...);`
+- `exit` (function) `progs/src/ftest.c:7` `extern void exit(int code);`
+- `fopen` (function) `progs/src/ftest.c:11` `extern void *fopen(const char *path, const char *mode);`
+- `main` (function) `progs/src/ftest.c:13` `int main(int argc, char **argv)`
 
-## tools/clip_bridge.py
-- `valid_dst` (function) `tools/clip_bridge.py:41` `def valid_dst(name, cfg)` -- True when name is a safe guest path.
-- `printable_line` (function) `tools/clip_bridge.py:52` `def printable_line(line, cfg)` -- True when every char survives the kernel readline.
-- `build_plan` (function) `tools/clip_bridge.py:59` `def build_plan(text, dst, cfg)` -- Return (ok, lines, diagnostic) for carrying text to dst.
-- `main` (function) `tools/clip_bridge.py:84` `def main(argv)` -- Entry point: clip_bridge.py <src-file> <dst-name>.
+## progs/src/getty.c
+Depends on: `progs/minios_abi.h`
+- `root` (function) `progs/src/getty.c:4` `* * The serial console starts as root (docs/spec/users.md);`
+- `gt_syscall6` (function) `progs/src/getty.c:28` `static long gt_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+- `gt_strlen` (function) `progs/src/getty.c:48` `static unsigned long gt_strlen(const char *s)`
+- `gt_write` (function) `progs/src/getty.c:54` `static void gt_write(const char *s)`
+- `gt_line_mode` (function) `progs/src/getty.c:60` `static void gt_line_mode(void)` -- Canonical terminal mode: the kernel line discipline owns echo, * erase, kill and word erase (docs/spec/users.md).
+- `gt_read_line` (function) `progs/src/getty.c:74` `static void gt_read_line(char *buf, unsigned cap)`
+- `gt_entry` (function) `progs/src/getty.c:91` `void gt_entry(long argc, char **argv)`
 
-## tools/doom_pwad.py
-Imported by: `tests/test_doom_pwad.py`
-- `pad_tex` (function) `tools/doom_pwad.py:165` `def pad_tex(raw)` -- Return a texture or flat name padded to its 8-byte field.
-- `parse_grid` (function) `tools/doom_pwad.py:172` `def parse_grid(text)` -- Parse grid text into rows, refusing empty or ragged input.
-- `grid_extents` (function) `tools/doom_pwad.py:195` `def grid_extents(rows)` -- Return coordinate bounds of the lattice in map units.
-- `is_wall` (function) `tools/doom_pwad.py:203` `def is_wall(rows, row, col)` -- Treat out-of-bounds cells as solid wall so maps stay closed.
-- `flood_reachable` (function) `tools/doom_pwad.py:210` `def flood_reachable(rows)` -- Return the walkable set reachable from the player start tile.
-- `validate_grid` (function) `tools/doom_pwad.py:240` `def validate_grid(rows)` -- Enforce single player, single exit, and full reachability.
-- `cell_corners` (function) `tools/doom_pwad.py:269` `def cell_corners(row, col)` -- Return cell corners as (x0, x1, y_top, y_bottom) in map units.
-- `cell_class` (function) `tools/doom_pwad.py:279` `def cell_class(cell)` -- Classify a walkable cell: doors stand alone, styles never merge.
-- `label_regions` (function) `tools/doom_pwad.py:291` `def label_regions(rows)` -- Flood same-class walkable cells into region ids; walls stay -1.
-- `region_sector` (function) `tools/doom_pwad.py:326` `def region_sector(region, door_tag)` -- Map a labelled region to its sector record fields and wall skin.
-- `compile_geometry` (function) `tools/doom_pwad.py:371` `def compile_geometry(rows, exit_pos, wall_side)` -- Compile edges into vertexes, two-sided rooms and tagged doors.
-- `vertex` (function) `tools/doom_pwad.py:386` `def vertex(x, y)` -- Deduplicate lattice points shared by adjacent edges.
-- `compile_things` (function) `tools/doom_pwad.py:485` `def compile_things(rows)` -- Compile thing stamps into mapthing records in scan order.
-- `seg_angle` (function) `tools/doom_pwad.py:506` `def seg_angle(dx, dy)` -- Return the stored short angle for a seg direction vector.
-- `build_lumps` (function) `tools/doom_pwad.py:516` `def build_lumps(rows)` -- Compile a validated grid into the eleven E1M1 lump payloads.
-- `build_pwad` (function) `tools/doom_pwad.py:597` `def build_pwad(rows)` -- Assemble lump payloads into a complete PWAD byte string.
-- `read_pwad` (function) `tools/doom_pwad.py:616` `def read_pwad(data)` -- Split PWAD bytes into header fields and an ordered lump table.
-- `check_pwad` (function) `tools/doom_pwad.py:639` `def check_pwad(data)` -- Validate lump order, record sizes and cross-lump references.
-- `payload` (function) `tools/doom_pwad.py:650` `def payload(name)` -- Slice one lump payload out of the file image.
-- `check_multiple` (function) `tools/doom_pwad.py:655` `def check_multiple(name, fmt)` -- Require the lump length to hold whole records only.
-- `cmd_build` (function) `tools/doom_pwad.py:816` `def cmd_build(grid_path, out_path)` -- Build a PWAD from a grid file, refusing to write on any error.
-- `cmd_check` (function) `tools/doom_pwad.py:826` `def cmd_check(path)` -- Validate a PWAD file and report its lump census on success.
-- `main` (function) `tools/doom_pwad.py:834` `def main(argv)` -- Dispatch the build, check and info verbs with host-safe errors.
+## progs/src/grep.c
+- `substring` (function) `progs/src/grep.c:2` `* Prints each line containing the pattern as a plain substring (no regular * expressions). -n prefixes line numbers...`
+- `strcmp` (function) `progs/src/grep.c:11` `int strcmp();`
+- `strlen` (function) `progs/src/grep.c:12` `int strlen();`
+- `fopen` (function) `progs/src/grep.c:13` `void *fopen();`
+- `fclose` (function) `progs/src/grep.c:14` `int fclose();`
+- `fread` (function) `progs/src/grep.c:15` `int fread();`
+- `read` (function) `progs/src/grep.c:16` `int read();`
+- `grep_lower` (function) `progs/src/grep.c:29` `int grep_lower(int c)`
+- `grep_contains` (function) `progs/src/grep.c:34` `int grep_contains(char *line, char *pat, int fold)`
+- `grep_line` (function) `progs/src/grep.c:55` `int grep_line(char *line, char *pat, int flags, char *name, int number, int multi)`
+- `main` (function) `progs/src/grep.c:66` `int main(int argc, char **argv)`
 
-## tools/gdb_repro.py
-Depends on: `kernel/time.c`
-- `rs` (function) `tools/gdb_repro.py:23` `def rs(m, t)`
-- `main` (function) `tools/gdb_repro.py:27` `def main()`
-- `send` (function) `tools/gdb_repro.py:65` `def send(line)`
-- `quit_doom` (function) `tools/gdb_repro.py:70` `def quit_doom()`
+## progs/src/head.c
+- `printf` (function) `progs/src/head.c:7` `int printf();`
+- `strcmp` (function) `progs/src/head.c:8` `int strcmp();`
+- `fopen` (function) `progs/src/head.c:9` `void *fopen();`
+- `fclose` (function) `progs/src/head.c:10` `int fclose();`
+- `fread` (function) `progs/src/head.c:11` `int fread();`
+- `read` (function) `progs/src/head.c:12` `int read();`
+- `putchar` (function) `progs/src/head.c:13` `int putchar();`
+- `head_parse` (function) `progs/src/head.c:20` `int head_parse(char *s)`
+- `head_file` (function) `progs/src/head.c:33` `int head_file(char *name, int limit, int use_stdin)`
+- `main` (function) `progs/src/head.c:60` `int main(int argc, char **argv)`
 
-## tools/gen_avatar.py
-- `AvatarPainter.__init__` (method) `tools/gen_avatar.py:64` `def __init__(self, cfg)`
-- `AvatarPainter.background` (method) `tools/gen_avatar.py:83` `def background(self)`
-- `AvatarPainter.hair_back` (method) `tools/gen_avatar.py:86` `def hair_back(self)`
-- `AvatarPainter.face` (method) `tools/gen_avatar.py:96` `def face(self)`
-- `AvatarPainter.eye` (method) `tools/gen_avatar.py:103` `def eye(self, cx, cy)`
-- `AvatarPainter.eyes` (method) `tools/gen_avatar.py:123` `def eyes(self)`
-- `AvatarPainter.nose_mouth` (method) `tools/gen_avatar.py:127` `def nose_mouth(self)`
-- `AvatarPainter.bangs` (method) `tools/gen_avatar.py:134` `def bangs(self)`
-- `AvatarPainter.ribbon` (method) `tools/gen_avatar.py:149` `def ribbon(self)`
-- `AvatarPainter.render` (method) `tools/gen_avatar.py:157` `def render(self)`
-- `load_portrait` (function) `tools/gen_avatar.py:169` `def load_portrait(path, crop)` -- Crop the square face region of a picture and downsample it.
-- `parse_crop` (function) `tools/gen_avatar.py:180` `def parse_crop(text)` -- Parse 'X,Y,SIZE' into three integers or abort with a clear message.
-- `write_header` (function) `tools/gen_avatar.py:191` `def write_header(image, path)` -- Write the avatar as a C header, atomically.
-- `main` (function) `tools/gen_avatar.py:225` `def main(argv)` -- Entry point: render, write the header, optionally a preview PNG.
+## progs/src/hello.c
+- `printf` (function) `progs/src/hello.c:2` `extern int printf(const char *fmt, ...);` -- /* MiniOS test program — compiled as relocatable .o, loaded by kernel ELF loader
+- `main` (function) `progs/src/hello.c:4` `int main(int argc, char **argv)`
 
-## tools/gen_desktop_pngs.py
-- `scaled` (function) `tools/gen_desktop_pngs.py:75` `def scaled(im, scale)` -- Resize an image by a factor with Lanczos, never below one pixel.
-- `fit_wallpaper` (function) `tools/gen_desktop_pngs.py:81` `def fit_wallpaper(im)` -- Whole source, centred, over a blurred and dimmed cover-scaled copy.
-- `write_atomic` (function) `tools/gen_desktop_pngs.py:93` `def write_atomic(img, path)`
-- `main` (function) `tools/gen_desktop_pngs.py:99` `def main()`
+## progs/src/http.c
+- `kernel` (function) `progs/src/http.c:3` `* Hostnames are resolved by the kernel (net_dns_resolve syscall). */ int socket(int domain, int type, int proto);`
+- `connect` (function) `progs/src/http.c:6` `int connect(int fd, void *addr, int addrlen);`
+- `sendto` (function) `progs/src/http.c:7` `int sendto(int fd, char *buf, int len, int flags, void *to, int tolen);`
+- `recvfrom` (function) `progs/src/http.c:8` `int recvfrom(int fd, char *buf, int len, int flags, void *from, int *fromlen);`
+- `shutdown` (function) `progs/src/http.c:9` `int shutdown(int fd, int how);`
+- `close` (function) `progs/src/http.c:10` `int close(int fd);`
+- `net_dns_resolve` (function) `progs/src/http.c:11` `int net_dns_resolve(const char *host);`
+- `puts` (function) `progs/src/http.c:12` `int puts(char *s);`
+- `printf` (function) `progs/src/http.c:13` `int printf(char *fmt, ...);`
+- `strlen` (function) `progs/src/http.c:14` `int strlen(char *s);`
+- `putchar` (function) `progs/src/http.c:15` `int putchar(int c);`
+- `atoi` (function) `progs/src/http.c:18` `int atoi(char *s)` -- int socket(int domain, int type, int proto); int connect(int fd, void *addr, int addrlen); int sendto(int fd, char...
+- `main` (function) `progs/src/http.c:29` `int main(int argc, char **argv)`
 
-## tools/gen_icons.py
-- `make_png` (function) `tools/gen_icons.py:179` `def make_png(pixels, palette, width, height)` -- Create a minimal indexed-colour PNG from pixel indices and a palette.
-- `make_chunk` (function) `tools/gen_icons.py:209` `def make_chunk(chunk_type, data)`
-- `main` (function) `tools/gen_icons.py:214` `def main()`
-
-## tools/gen_zip_fixtures.py
-- `write_zip` (function) `tools/gen_zip_fixtures.py:28` `def write_zip(path, entries)` -- entries: list of (name, data_or_None).  data None marks a directory.
-- `main` (function) `tools/gen_zip_fixtures.py:42` `def main()`
-
-## tools/kernel_feature_survey.py
-- `iter_sources` (function) `tools/kernel_feature_survey.py:34` `def iter_sources(root)` -- Yield C source paths under root, skipping vendored and cache dirs.
-- `find_fnptr_hits` (function) `tools/kernel_feature_survey.py:43` `def find_fnptr_hits(path, text)` -- Return line numbers declaring function pointers.
-- `find_asm_constraints` (function) `tools/kernel_feature_survey.py:49` `def find_asm_constraints(path, text)` -- Return sorted constraint letters used in extended asm.
-- `count_params` (function) `tools/kernel_feature_survey.py:59` `def count_params(params)` -- Count parameters, treating void and empty as zero.
-- `survey` (function) `tools/kernel_feature_survey.py:67` `def survey(root)` -- Collect findings per category across all sources.
-- `render_text` (function) `tools/kernel_feature_survey.py:103` `def render_text(findings)` -- Render findings as plain text.
-- `main` (function) `tools/kernel_feature_survey.py:122` `def main(argv)` -- Entry point for the survey tool.
-
-## tools/lisp_scoped.sh
-- `say` (function) `tools/lisp_scoped.sh:8`
-- `die` (function) `tools/lisp_scoped.sh:9`
-- `mutant` (function) `tools/lisp_scoped.sh:20`
-- `lisp_mut` (function) `tools/lisp_scoped.sh:41`
-- `mut_usage` (function) `tools/lisp_scoped.sh:63`
-
-## tools/make_usb.sh
-- `usage` (function) `tools/make_usb.sh:40`
-- `wizard` (function) `tools/make_usb.sh:56`
-
-## tools/minifs_dump.py
-- `u16` (function) `tools/minifs_dump.py:13` `def u16(d, o)`
-- `u32` (function) `tools/minifs_dump.py:14` `def u32(d, o)`
-- `mode_str` (function) `tools/minifs_dump.py:16` `def mode_str(m)`
-- `FS.__init__` (method) `tools/minifs_dump.py:26` `def __init__(self, fn)`
-- `FS.blk` (method) `tools/minifs_dump.py:29` `def blk(self, n)`
-- `FS.inode` (method) `tools/minifs_dump.py:38` `def inode(self, i)`
-- `FS.read` (method) `tools/minifs_dump.py:48` `def read(self, ino)`
-- `FS.resolve` (method) `tools/minifs_dump.py:68` `def resolve(self, path)`
-- `FS.ls` (method) `tools/minifs_dump.py:87` `def ls(self, ino, prefix)`
-- `main` (function) `tools/minifs_dump.py:106` `def main()`
-
-## tools/minifs_fsck.py
-- `u16` (function) `tools/minifs_fsck.py:13` `def u16(d, o)`
-- `u32` (function) `tools/minifs_fsck.py:14` `def u32(d, o)`
-- `crc32` (function) `tools/minifs_fsck.py:15` `def crc32(data)`
-- `FSCK.__init__` (method) `tools/minifs_fsck.py:24` `def __init__(self, fn)`
-- `FSCK.blk` (method) `tools/minifs_fsck.py:49` `def blk(self, n)`
-- `FSCK.inode` (method) `tools/minifs_fsck.py:58` `def inode(self, i)`
-- `FSCK.inode_crc_ok` (method) `tools/minifs_fsck.py:65` `def inode_crc_ok(self, i)`
-- `FSCK.read` (method) `tools/minifs_fsck.py:71` `def read(self, ino)`
-- `FSCK.err` (method) `tools/minifs_fsck.py:86` `def err(self, msg)`
-- `FSCK.mark_block` (method) `tools/minifs_fsck.py:88` `def mark_block(self, n)`
-- `FSCK.scan_inode` (method) `tools/minifs_fsck.py:93` `def scan_inode(self, i)`
-- `FSCK.scan_dir` (method) `tools/minifs_fsck.py:105` `def scan_dir(self, ino)`
-- `FSCK.bitmap_free` (method) `tools/minifs_fsck.py:137` `def bitmap_free(self, start, count)` -- Clear bits among the first count bits of the bitmap at block start.
-- `FSCK.check_counters` (method) `tools/minifs_fsck.py:146` `def check_counters(self)` -- The superblock free counters must match the bitmaps, or every free-space report (and the kernel's own decrement)...
-- `FSCK.run` (method) `tools/minifs_fsck.py:161` `def run(self)`
-- `main` (function) `tools/minifs_fsck.py:173` `def main()`
-
-## tools/minifs_saves.py
-- `u16` (function) `tools/minifs_saves.py:53` `def u16(d, o)`
-- `u32` (function) `tools/minifs_saves.py:57` `def u32(d, o)`
-- `Image.__init__` (method) `tools/minifs_saves.py:64` `def __init__(self, fn, base)`
-- `Image.close` (method) `tools/minifs_saves.py:72` `def close(self)`
-- `Image.blk` (method) `tools/minifs_saves.py:75` `def blk(self, n)`
-- `FS.__init__` (method) `tools/minifs_saves.py:86` `def __init__(self, img)`
-- `FS.inode` (method) `tools/minifs_saves.py:95` `def inode(self, i)`
-- `FS.is_dir` (method) `tools/minifs_saves.py:110` `def is_dir(self, st)`
-- `FS.read_file` (method) `tools/minifs_saves.py:113` `def read_file(self, ino)`
-- `FS.listdir` (method) `tools/minifs_saves.py:146` `def listdir(self, ino)`
-- `FS.read_file_dir` (method) `tools/minifs_saves.py:165` `def read_file_dir(self, ino)`
-- `FS.read_file_raw` (method) `tools/minifs_saves.py:173` `def read_file_raw(self, st)`
-- `FS.resolve` (method) `tools/minifs_saves.py:197` `def resolve(self, path)`
-- `valid_name` (function) `tools/minifs_saves.py:216` `def valid_name(nm)`
-- `strict_name` (function) `tools/minifs_saves.py:224` `def strict_name(nm)`
-- `find_partition_base` (function) `tools/minifs_saves.py:233` `def find_partition_base(fn)` -- Locate the MiniFS partition inside a host image file.
-- `cmd_backup` (function) `tools/minifs_saves.py:271` `def cmd_backup(img_path, stage)`
-- `walk` (function) `tools/minifs_saves.py:293` `def walk(dir_ino, rel)`
-- `main` (function) `tools/minifs_saves.py:343` `def main(argv)`
-
-## tools/minios_cli.py
-Depends on: `kernel/time.c`
-- `Client.__init__` (method) `tools/minios_cli.py:39` `def __init__(self)`
-- `Client.request` (method) `tools/minios_cli.py:56` `def request(self, method, params)`
-- `Client.tool` (method) `tools/minios_cli.py:77` `def tool(self, name, params)`
-- `Client.close` (method) `tools/minios_cli.py:87` `def close(self)`
-- `main` (function) `tools/minios_cli.py:100` `def main()`
-
-## tools/minios_gui.py
-Depends on: `kernel/time.c`
-- `read_serial` (function) `tools/minios_gui.py:50` `def read_serial(master, timeout)`
-- `QMP.__init__` (method) `tools/minios_gui.py:67` `def __init__(self, path)`
-- `QMP.cmd` (method) `tools/minios_gui.py:79` `def cmd(self, obj)`
-- `QMP.mouse` (method) `tools/minios_gui.py:98` `def mouse(self, dx, dy, click)`
-- `QMP.key` (method) `tools/minios_gui.py:108` `def key(self, qcode, up)`
-- `QMP.screendump` (method) `tools/minios_gui.py:114` `def screendump(self, path)`
-- `main` (function) `tools/minios_gui.py:118` `def main()`
-
-## tools/minios_hyper.py
-Depends on: `kernel/time.c`
-- `RspCodec.encode` (method) `tools/minios_hyper.py:77` `def encode(payload)` -- Wrap raw payload bytes into a $...#cs frame.
-- `RspCodec.decode` (method) `tools/minios_hyper.py:85` `def decode(frame)` -- Extract payload from a $...#cs frame, empty bytes on malformed.
-- `QmpChannel.__init__` (method) `tools/minios_hyper.py:99` `def __init__(self, path)`
-- `QmpChannel.raw` (method) `tools/minios_hyper.py:117` `def raw(self, obj)` -- Send one QMP object and return the raw reply bytes.
-- `QmpChannel.screendump` (method) `tools/minios_hyper.py:121` `def screendump(self, path)` -- Ask QEMU to write the VGA frame to path.
-- `QmpChannel.rel` (method) `tools/minios_hyper.py:126` `def rel(self, dx, dy)` -- Inject relative mouse motion.
-- `QmpChannel.key` (method) `tools/minios_hyper.py:132` `def key(self, qcode)` -- Tap one qemu keycode down and up.
-- `QmpChannel.status` (method) `tools/minios_hyper.py:141` `def status(self)` -- Query the VM run state.
-- `QmpChannel.close` (method) `tools/minios_hyper.py:145` `def close(self)`
-- `GdbChannel.__init__` (method) `tools/minios_hyper.py:155` `def __init__(self, port)`
-- `GdbChannel.regs` (method) `tools/minios_hyper.py:181` `def regs(self)` -- Return raw g-packet bytes, empty on failure.
-- `GdbChannel.read_mem` (method) `tools/minios_hyper.py:185` `def read_mem(self, addr, length)` -- Read length bytes at addr, None on failure or malformed reply.
-- `GdbChannel.halt` (method) `tools/minios_hyper.py:195` `def halt(self)`
-- `GdbChannel.cont` (method) `tools/minios_hyper.py:201` `def cont(self)`
-- `GdbChannel.close` (method) `tools/minios_hyper.py:204` `def close(self)`
-- `Guest.__init__` (method) `tools/minios_hyper.py:214` `def __init__(self, with_gdb)`
-- `Guest.snapshot` (method) `tools/minios_hyper.py:276` `def snapshot(self)`
-- `Guest.wait_for` (method) `tools/minios_hyper.py:280` `def wait_for(self, marker, timeout)`
-- `Guest.send` (method) `tools/minios_hyper.py:288` `def send(self, line, settle)`
-- `Guest.qmp_chan` (method) `tools/minios_hyper.py:298` `def qmp_chan(self)`
-- `Guest.gdb_chan` (method) `tools/minios_hyper.py:303` `def gdb_chan(self)`
-- `Guest.dump` (method) `tools/minios_hyper.py:308` `def dump(self, name)`
-- `Guest.stop` (method) `tools/minios_hyper.py:314` `def stop(self)`
-- `FrameDiff.mean_diff` (method) `tools/minios_hyper.py:343` `def mean_diff(a_path, b_path)` -- Mean absolute grey difference above the taskbar strip.
-- `FrameDiff.cursor_positions` (method) `tools/minios_hyper.py:356` `def cursor_positions(shot_path)` -- Clustered arrow-template hit positions, static-safe.
-- `FrameDiff.count_cursors` (method) `tools/minios_hyper.py:394` `def count_cursors(shot_path)` -- Clustered arrow-sprite count for one frame.
-- `FrameDiff.moved_cursors` (method) `tools/minios_hyper.py:399` `def moved_cursors(before_path, after_path)` -- Hits in after with no neighbour in before, the live pointer.
-- `HyperChecks.__init__` (method) `tools/minios_hyper.py:412` `def __init__(self, guest)`
-- `HyperChecks.vga_idle` (method) `tools/minios_hyper.py:415` `def vga_idle(self)` -- Two idle frames must match, no unsolicited redraw or flicker.
-- `HyperChecks.vga_cursor` (method) `tools/minios_hyper.py:427` `def vga_cursor(self)` -- One live pointer must move, static template hits are ignored.
-- `HyperChecks.gfx_frames` (method) `tools/minios_hyper.py:439` `def gfx_frames(self)` -- The composited-frame counter must climb across a real present.
-- `HyperChecks.pixel_oob` (method) `tools/minios_hyper.py:452` `def pixel_oob(self)` -- Out-of-range pixel probes must diagnose, never wrap or crash.
-- `HyperChecks.sys_trace` (method) `tools/minios_hyper.py:465` `def sys_trace(self)` -- Verbose trace must show a named syscall for a real program.
-- `run_selftest` (function) `tools/minios_hyper.py:491` `def run_selftest()` -- Host-only vectors for the packet codec and pixel math, no QEMU.
-- `check` (function) `tools/minios_hyper.py:495` `def check(ok, msg)`
-- `run_boot` (function) `tools/minios_hyper.py:523` `def run_boot(checks, extra_shell, interactive)` -- Boot the guest and run the requested scripted checks.
-- `repl` (function) `tools/minios_hyper.py:561` `def repl(guest)` -- Tiny interactive loop joining shell, QMP and gdb reads.
-- `main` (function) `tools/minios_hyper.py:591` `def main(argv)` -- Parse argv and dispatch to selftest, boot checks or repl.
-
-## tools/mkcpyzip.py
-- `build_zip` (function) `tools/mkcpyzip.py:22` `def build_zip(lib_dir, out_zip, skip)` -- Write out_zip with the Lib tree minus skip dirs; return file count.
-- `main` (function) `tools/mkcpyzip.py:41` `def main()`
+## progs/src/idtest.c
+- `id_syscall6` (function) `progs/src/idtest.c:11` `static long id_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+- `id_strlen` (function) `progs/src/idtest.c:41` `static unsigned long id_strlen(const char *s)`
+- `id_write` (function) `progs/src/idtest.c:47` `static void id_write(const char *s)`
+- `id_putnum` (function) `progs/src/idtest.c:51` `static void id_putnum(unsigned long v)`
+- `id_kv` (function) `progs/src/idtest.c:65` `static void id_kv(const char *k, long v)`
+- `id_fail` (function) `progs/src/idtest.c:76` `static void id_fail(const char *msg, long rc)`
+- `id_show` (function) `progs/src/idtest.c:84` `static void id_show(void)`
+- `id_base` (function) `progs/src/idtest.c:111` `static const char *id_base(const char *p)`
+- `id_prep` (function) `progs/src/idtest.c:120` `static void id_prep(const char *self)`
+- `id_entry` (function) `progs/src/idtest.c:134` `void id_entry(long argc, char **argv)`
 
 
 Next: [API_p22.md](API_p22.md)

@@ -12,6 +12,7 @@
 
 #include "kernel.h"
 #include "ide.h"
+#include "block.h"
 #include "lz4_kernel.h"
 
 #define SWAP_CHUNK_RAW     65536
@@ -20,6 +21,14 @@
 #define SWAP_HDR_SECTORS   1
 #define SWAP_MAX_SECTORS   131072
 #define SWAP_MAGIC         0x53574150
+#define MBR_SIG_OFF        510
+#define MBR_TABLE_OFF      0x1BE
+#define MBR_ENTRIES        4
+#define MBR_ENTRY_BYTES    16
+#define MBR_TYPE_OFF       4
+#define MBR_START_OFF      8
+#define MBR_COUNT_OFF      12
+#define MBR_TYPE_SWAP      0x82
 
 static unsigned char *swap_buf_raw = 0;
 static unsigned char *swap_buf_cmp = 0;
@@ -38,16 +47,33 @@ static int swap_ensure(void)
     return 1;
 }
 
+/** Docstring: First sector of the declared swap partition, 0 when the disk
+ * has none. Only a partition-table entry of the Linux swap type that is
+ * large enough and inside the disk qualifies: swap never writes to space
+ * nobody gave it. */
 static unsigned long swap_lba(void) {
-    unsigned int total = ide_total_sectors();
-    if (total <= SWAP_MAX_SECTORS) return 0;
-    return (unsigned long)(total - SWAP_MAX_SECTORS);
+    unsigned long total = block_disk_sectors();
+    unsigned long start = 0;
+    int i;
+    if (block_read_sectors(0, 1, swap_buf_raw) < 0) return 0;
+    if (swap_buf_raw[MBR_SIG_OFF] != 0x55 || swap_buf_raw[MBR_SIG_OFF + 1] != 0xAA) return 0;
+    for (i = 0; i < MBR_ENTRIES && !start; i++) {
+        const unsigned char *e = swap_buf_raw + MBR_TABLE_OFF + i * MBR_ENTRY_BYTES;
+        unsigned lba, count;
+        kmemcpy(&lba, e + MBR_START_OFF, sizeof(lba));
+        kmemcpy(&count, e + MBR_COUNT_OFF, sizeof(count));
+        if (e[MBR_TYPE_OFF] == MBR_TYPE_SWAP && lba && count >= SWAP_MAX_SECTORS &&
+            (unsigned long)lba + count <= total)
+            start = lba;
+    }
+    return start;
 }
 
 int swap_out(unsigned long window_sz) {
-    unsigned long slba = swap_lba();
-    if (!slba) return 0;
+    unsigned long slba;
     if (!swap_ensure()) return 0;
+    slba = swap_lba();
+    if (!slba) return 0;
     unsigned long nchunks = (window_sz + SWAP_CHUNK_RAW - 1) / SWAP_CHUNK_RAW;
     if (nchunks * SWAP_CHUNK_SECTORS + SWAP_HDR_SECTORS > SWAP_MAX_SECTORS)
         return 0;
@@ -76,32 +102,33 @@ int swap_out(unsigned long window_sz) {
 
         unsigned long total = 4 + (disk_csz ? disk_csz : raw_sz);
         unsigned long sects = (total + IDE_SECTOR_SIZE - 1) / IDE_SECTOR_SIZE;
-        if (ide_write_sectors((unsigned int)data_lba, (unsigned int)sects,
+        if (block_write_sectors((unsigned int)data_lba, (unsigned int)sects,
                               swap_buf_cmp) < 0)
             return 0;
         data_lba += sects;
     }
 
     unsigned long hdr_lba = slba + SWAP_MAX_SECTORS - SWAP_HDR_SECTORS;
-    unsigned int hdr[3];
+    unsigned int *hdr = (unsigned int *)swap_buf_raw;
+    kmemset(hdr, 0, IDE_SECTOR_SIZE);
     hdr[0] = SWAP_MAGIC;
     hdr[1] = (unsigned int)window_sz;
     hdr[2] = (unsigned int)nchunks;
-    kmemset(hdr + 3, 0, IDE_SECTOR_SIZE - 12);
-    if (ide_write_sectors((unsigned int)hdr_lba, SWAP_HDR_SECTORS, hdr) < 0)
+    if (block_write_sectors((unsigned int)hdr_lba, SWAP_HDR_SECTORS, hdr) < 0)
         return 0;
 
     return 1;
 }
 
 int swap_in(void) {
-    unsigned long slba = swap_lba();
-    if (!slba) return 0;
+    unsigned long slba;
     if (!swap_ensure()) return 0;
+    slba = swap_lba();
+    if (!slba) return 0;
 
     unsigned long hdr_lba = slba + SWAP_MAX_SECTORS - SWAP_HDR_SECTORS;
-    unsigned int hdr[3];
-    if (ide_read_sectors((unsigned int)hdr_lba, SWAP_HDR_SECTORS, hdr) < 0)
+    unsigned int *hdr = (unsigned int *)swap_buf_raw;
+    if (block_read_sectors((unsigned int)hdr_lba, SWAP_HDR_SECTORS, hdr) < 0)
         return 0;
     if (hdr[0] != SWAP_MAGIC) return 0;
     unsigned long window_sz = hdr[1];
@@ -110,7 +137,7 @@ int swap_in(void) {
     unsigned long data_lba = slba;
     unsigned long dst = USER_LOAD_BASE;
     for (unsigned long i = 0; i < nchunks; i++) {
-        if (ide_read_sectors((unsigned int)data_lba, SWAP_CHUNK_SECTORS,
+        if (block_read_sectors((unsigned int)data_lba, SWAP_CHUNK_SECTORS,
                              swap_buf_cmp) < 0)
             return 0;
         unsigned int csz = *(unsigned int *)swap_buf_cmp;

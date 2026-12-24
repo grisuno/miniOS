@@ -123,7 +123,7 @@ P_UseSpecialLine
 ( mobj_t*	thing,
   line_t*	line,
   int		side )`
-- Depends on: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`
 
 ## progs/doomgeneric/p_telept.c
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -259,7 +259,7 @@ R_GetColumn
   - `R_CheckTextureNumForName` (function, line 744) `int	R_CheckTextureNumForName (char *name)`
   - `R_TextureNumForName` (function, line 775) `int	R_TextureNumForName (char* name)`
   - `R_PrecacheLevel` (function, line 800) `void R_PrecacheLevel (void)`
-- Depends on: `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_data.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/r_sky.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_data.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/r_sky.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/r_data.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -444,7 +444,7 @@ R_PointInSubsector
   - `walllights` (variable, line 54) `extern lighttable_t** walllights;`
   - `FIELDOFVIEW` (macro, line 43) `#define FIELDOFVIEW`
   - `DISTMAP` (macro, line 608) `#define DISTMAP`
-- Depends on: `progs/doomgeneric/d_loop.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/m_bbox.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/r_sky.h`
+- Depends on: `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/d_loop.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/m_bbox.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/r_sky.h`
 
 ## progs/doomgeneric/r_main.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.

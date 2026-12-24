@@ -30,7 +30,7 @@ flowchart LR
 
 ### `color`
 
-`struct` | [progs/doomgeneric/doomgeneric_minios.c:103](../../progs/doomgeneric/doomgeneric_minios.c#L103)
+`struct` | [progs/doomgeneric/doomgeneric_minios.c:90](../../progs/doomgeneric/doomgeneric_minios.c#L90)
 
 ```c
 struct color { uint32_t b:8; uint32_t g:8; uint32_t r:8; uint32_t a:8; };
@@ -72,7 +72,7 @@ framebuffer's second page-table slot, rendering the dock/taskbar black).
 
 **Returns:** `*`
 
-> **Inherited:** Documentation from [`MINIOS_DOOM_BACKBUF_ADDR`](#minios_doom_backbuf_addr) (progs/minios_abi.h:168).
+> **Inherited:** Documentation from [`MINIOS_DOOM_BACKBUF_ADDR`](#minios_doom_backbuf_addr) (progs/minios_abi.h:174).
 
 ---
 
@@ -80,7 +80,7 @@ framebuffer's second page-table slot, rendering the dock/taskbar black).
 
 ### `DG_Init`
 
-`function` | [progs/doomgeneric/doomgeneric_minios.c:232](../../progs/doomgeneric/doomgeneric_minios.c#L232)
+`function` | [progs/doomgeneric/doomgeneric_minios.c:219](../../progs/doomgeneric/doomgeneric_minios.c#L219)
 
 ```c
 void DG_Init(void)
@@ -92,7 +92,7 @@ void DG_Init(void)
 
 ### `DG_DrawFrame`
 
-`function` | [progs/doomgeneric/doomgeneric_minios.c:243](../../progs/doomgeneric/doomgeneric_minios.c#L243)
+`function` | [progs/doomgeneric/doomgeneric_minios.c:230](../../progs/doomgeneric/doomgeneric_minios.c#L230)
 
 ```c
 void DG_DrawFrame(void)
@@ -106,7 +106,7 @@ void DG_DrawFrame(void)
 
 ### `DG_SleepMs`
 
-`function` | [progs/doomgeneric/doomgeneric_minios.c:274](../../progs/doomgeneric/doomgeneric_minios.c#L274)
+`function` | [progs/doomgeneric/doomgeneric_minios.c:261](../../progs/doomgeneric/doomgeneric_minios.c#L261)
 
 ```c
 void DG_SleepMs(uint32_t ms)
@@ -124,7 +124,7 @@ void DG_SleepMs(uint32_t ms)
 
 ### `DG_GetTicksMs`
 
-`function` | [progs/doomgeneric/doomgeneric_minios.c:280](../../progs/doomgeneric/doomgeneric_minios.c#L280)
+`function` | [progs/doomgeneric/doomgeneric_minios.c:267](../../progs/doomgeneric/doomgeneric_minios.c#L267)
 
 ```c
 uint32_t DG_GetTicksMs(void)
@@ -138,7 +138,7 @@ uint32_t DG_GetTicksMs(void)
 
 ### `DG_GetKey`
 
-`function` | [progs/doomgeneric/doomgeneric_minios.c:284](../../progs/doomgeneric/doomgeneric_minios.c#L284)
+`function` | [progs/doomgeneric/doomgeneric_minios.c:271](../../progs/doomgeneric/doomgeneric_minios.c#L271)
 
 ```c
 int DG_GetKey(int *pressed, unsigned char *key)
@@ -159,7 +159,7 @@ int DG_GetKey(int *pressed, unsigned char *key)
 
 ### `DG_SetWindowTitle`
 
-`function` | [progs/doomgeneric/doomgeneric_minios.c:295](../../progs/doomgeneric/doomgeneric_minios.c#L295)
+`function` | [progs/doomgeneric/doomgeneric_minios.c:282](../../progs/doomgeneric/doomgeneric_minios.c#L282)
 
 ```c
 void DG_SetWindowTitle(const char *title)
@@ -179,7 +179,7 @@ void DG_SetWindowTitle(const char *title)
 
 ### `FB_ADDR`
 
-`macro` | [progs/doomgeneric/doomgeneric_minios.c:96](../../progs/doomgeneric/doomgeneric_minios.c#L96)
+`macro` | [progs/doomgeneric/doomgeneric_minios.c:83](../../progs/doomgeneric/doomgeneric_minios.c#L83)
 
 ```c
 #define FB_ADDR
@@ -193,7 +193,7 @@ DOOM renders into a kernel-backed back-buffer in the user window; the kernel com
 
 ### `FB_WIDTH`
 
-`macro` | [progs/doomgeneric/doomgeneric_minios.c:97](../../progs/doomgeneric/doomgeneric_minios.c#L97)
+`macro` | [progs/doomgeneric/doomgeneric_minios.c:84](../../progs/doomgeneric/doomgeneric_minios.c#L84)
 
 ```c
 #define FB_WIDTH
@@ -205,7 +205,7 @@ DOOM renders into a kernel-backed back-buffer in the user window; the kernel com
 
 ### `FB_HEIGHT`
 
-`macro` | [progs/doomgeneric/doomgeneric_minios.c:98](../../progs/doomgeneric/doomgeneric_minios.c#L98)
+`macro` | [progs/doomgeneric/doomgeneric_minios.c:85](../../progs/doomgeneric/doomgeneric_minios.c#L85)
 
 ```c
 #define FB_HEIGHT
@@ -217,7 +217,7 @@ DOOM renders into a kernel-backed back-buffer in the user window; the kernel com
 
 ### `KBD_QUEUE_SIZE`
 
-`macro` | [progs/doomgeneric/doomgeneric_minios.c:178](../../progs/doomgeneric/doomgeneric_minios.c#L178)
+`macro` | [progs/doomgeneric/doomgeneric_minios.c:165](../../progs/doomgeneric/doomgeneric_minios.c#L165)
 
 ```c
 #define KBD_QUEUE_SIZE
@@ -231,7 +231,7 @@ DOOM renders into a kernel-backed back-buffer in the user window; the kernel com
 
 ### `colors`
 
-`variable` `extern` | [progs/doomgeneric/doomgeneric_minios.c:104](../../progs/doomgeneric/doomgeneric_minios.c#L104)
+`variable` `extern` | [progs/doomgeneric/doomgeneric_minios.c:91](../../progs/doomgeneric/doomgeneric_minios.c#L91)
 
 ```c
 extern struct color colors[256];
@@ -243,7 +243,7 @@ extern struct color colors[256];
 
 ### `I_VideoBuffer`
 
-`variable` `extern` | [progs/doomgeneric/doomgeneric_minios.c:230](../../progs/doomgeneric/doomgeneric_minios.c#L230)
+`variable` `extern` | [progs/doomgeneric/doomgeneric_minios.c:217](../../progs/doomgeneric/doomgeneric_minios.c#L217)
 
 ```c
 extern unsigned char *I_VideoBuffer;
@@ -255,7 +255,7 @@ extern unsigned char *I_VideoBuffer;
 
 ### `myargc`
 
-`variable` `extern` | [progs/doomgeneric/doomgeneric_minios.c:233](../../progs/doomgeneric/doomgeneric_minios.c#L233)
+`variable` `extern` | [progs/doomgeneric/doomgeneric_minios.c:220](../../progs/doomgeneric/doomgeneric_minios.c#L220)
 
 ```c
 extern int myargc;
@@ -267,7 +267,7 @@ extern int myargc;
 
 ### `myargv`
 
-`variable` `extern` | [progs/doomgeneric/doomgeneric_minios.c:234](../../progs/doomgeneric/doomgeneric_minios.c#L234)
+`variable` `extern` | [progs/doomgeneric/doomgeneric_minios.c:221](../../progs/doomgeneric/doomgeneric_minios.c#L221)
 
 ```c
 extern char **myargv;

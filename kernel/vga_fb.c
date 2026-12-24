@@ -29,6 +29,11 @@
 #include "wm_chrome.h"
 #include "wm_blur.h"
 #include "wm_dock.h"
+#include "ui_font.h"
+#include "startmenu.h"
+#include "drivers/bochs_vbe.h"
+#include "settings.h"
+#include "settings_model.h"
 #include "avatar_data.h"
 #include "wm_tiling.h"
 #include "wm_focus.h"
@@ -54,14 +59,18 @@ static int wm_gdrag;
 static int wm_ggx;
 static int wm_ggy;
 
+/** Docstring: Height of a terminal row, also the vertical step of terminal
+ * windows: TERM_FONT_H for the large font, FONT_H for the small one. */
+static int term_ch = TERM_FONT_H;
+
 /** Docstring: Geometry config derived once from the font layout. */
 static wm_geom_config_t wm_geom_cfg(void)
 {
     wm_geom_config_t cfg;
     cfg.font_w = FONT_W;
-    cfg.font_h = FONT_H;
+    cfg.font_h = term_ch;
     cfg.scrollbar_w = SCROLLBAR_W;
-    cfg.title_h = FONT_H;
+    cfg.title_h = TITLE_H;
     return cfg;
 }
 
@@ -96,6 +105,31 @@ int fb_height = 200;
 int fb_pitch  = 320;
 int fb_bpp    = 8;
 unsigned long fb_phys_base = 0x000A0000UL;
+volatile uint8_t *fb_va = (volatile uint8_t *)MINIOS_FB_ADDR;
+
+unsigned long fb_user_bytes(void) {
+    return fb_phys_base < FB_LEGACY_END ? FB_LEGACY_BYTES : FB_USER_MAX_BYTES;
+}
+
+int vga_fb_set_resolution(int w, int h) {
+    int pitch;
+    if (vga_fb_active || fb_bpp == 8 || fb_va == (volatile uint8_t *)MINIOS_FB_ADDR) return -1;
+    if (bochs_vbe_set(w, h, &pitch) != 0) return -1;
+    fb_width = w;
+    fb_height = h;
+    fb_pitch = pitch;
+    fb_bpp = 32;
+    vga_fb_clamp_mode();
+    return 0;
+}
+
+void vga_fb_clamp_mode(void) {
+    unsigned long room = fb_va == (volatile uint8_t *)MINIOS_FB_ADDR ? FB_USER_MAX_BYTES : KMM_FB_MAX_BYTES;
+    if (fb_width > TERM_MAX_COLS * FONT_W) fb_width = TERM_MAX_COLS * FONT_W;
+    if (fb_height > TERM_MAX_ROWS * FONT_H) fb_height = TERM_MAX_ROWS * FONT_H;
+    if ((unsigned long)fb_pitch * (unsigned long)fb_height > room)
+        fb_height = (int)(room / (unsigned long)fb_pitch);
+}
 
 void vga_fb_boot_config(void) {
     volatile uint8_t *p = (volatile uint8_t *)VBE_INFO_ADDR;
@@ -107,6 +141,8 @@ void vga_fb_boot_config(void) {
            | ((unsigned long)p[VBE_INFO_FBBASE_OFF + 1] << 8)
            | ((unsigned long)p[VBE_INFO_FBBASE_OFF + 2] << 16)
            | ((unsigned long)p[VBE_INFO_FBBASE_OFF + 3] << 24);
+    if (valid == VBE_INFO_VALID_64)
+        base |= (unsigned long)*(volatile unsigned int *)(p + VBE_INFO_BASE_HI_OFF) << 32;
     pitch  = p[VBE_INFO_PITCH_OFF + 0] | (p[VBE_INFO_PITCH_OFF + 1] << 8);
     width  = p[VBE_INFO_WIDTH_OFF + 0] | (p[VBE_INFO_WIDTH_OFF + 1] << 8);
     height = p[VBE_INFO_HEIGHT_OFF + 0] | (p[VBE_INFO_HEIGHT_OFF + 1] << 8);
@@ -160,31 +196,15 @@ static int fb_hold_present;
  * the byte tail. Source and destination never overlap here. */
 static void fb_copy_bytes(volatile void *dst, const volatile void *src, unsigned long n)
 {
-    void *d = (void *)dst;
-    const void *s = (const void *)src;
-    unsigned long q = n >> 3;
-    unsigned long t = n & 7UL;
-    __asm__ volatile("cld; rep movsq"
-                     : "+D"(d), "+S"(s), "+c"(q)
-                     :
-                     : "memory");
-    __asm__ volatile("rep movsb"
-                     : "+D"(d), "+S"(s), "+c"(t)
-                     :
-                     : "memory");
+    arch_copy_bytes((void *)dst, (const void *)src, n);
 }
 
 /** Docstring: Fill n 32-bit words with one value: pairs as quadwords
  * (rep stosq), then the odd word. */
 static void fb_fill_u32(volatile void *dst, unsigned int v, unsigned long n)
 {
-    void *d = (void *)dst;
-    unsigned long q = n >> 1;
     unsigned long pat = ((unsigned long)v << 32) | (unsigned long)v;
-    __asm__ volatile("cld; rep stosq"
-                     : "+D"(d), "+c"(q)
-                     : "a"(pat)
-                     : "memory");
+    void *d = arch_fill_quads((void *)dst, pat, n >> 1);
     if (n & 1UL)
         *(volatile unsigned int *)d = v;
 }
@@ -279,6 +299,8 @@ static int wallpaper_packed(int x, int y, unsigned int *out);
 static int icon_nearest(int r, int g, int b);
 static const uint8_t *gfx_task_icon(void);
 static void taskbar_layout(void);
+static int strip_compose_begin(void);
+static void strip_compose_end(int owner, int x, int y, int w, int h);
 static int chrome_win_rect(int id, int *x, int *y, int *w, int *h);
 static int tb_gfx_x, tb_gfx_w;
 static struct desktop_shortcut shortcuts[MAX_SHORTCUTS];
@@ -448,6 +470,13 @@ static int chrome_term_fill(void);
 enum { CHROME_TL = 0, CHROME_TR = 1, CHROME_BL = 2, CHROME_BR = 3, CHROME_CORNERS = 4 };
 static void term_render(void);
 
+/* Scrolling output repaints the terminal at most once per this many ticks
+ * (docs/spec/performance.md, "Scrolling console output"). In between the
+ * text is only recorded and term_stale is set; vga_fb_term_flush repaints. */
+#define TERM_SCROLL_TICKS 2UL
+static int           term_stale;
+static unsigned long term_drawn_at;
+
 /* Pointer sprite state and ops live in kernel/vga_cursor.c; this file
  * reaches them through kernel/vga_cursor.h. */
 
@@ -600,8 +629,9 @@ static void fx_finish_full(unsigned int *oldb)
  * resets on mode-on so a new program never flashes the previous one. */
 #define GFX_SRC_IDX 0
 #define GFX_SRC_RGB 1
-#define GFX_KEEP_BYTES ((unsigned long)NK_RGB_BYTES)
+#define GFX_SRC_XRGB 2
 static uint8_t *gfx_keep;
+unsigned long gfx_xrgb_bytes;
 static int gfx_keep_valid, gfx_keep_kind, gfx_keep_sw, gfx_keep_sh;
 
 /* View state of the graphics window (wm_gfxview.h owns the math).
@@ -649,7 +679,7 @@ static volatile unsigned long gfx_last_present;
 static wm_gfxview_config_t gfx_view_cfg(void)
 {
     wm_gfxview_config_t cfg = WM_GFXVIEW_CONFIG_DEFAULT;
-    cfg.title_h = FONT_H;
+    cfg.title_h = TITLE_H;
     return cfg;
 }
 
@@ -660,15 +690,35 @@ static int gfx_covers_screen(void)
     return vga_fb_gfx_mode && !gfx_hidden && gfx_view_mode == WM_GFXVIEW_FULL;
 }
 
+/** Docstring: Bytes per pixel of one present source kind. */
+static unsigned long gfx_src_bpp(int kind)
+{
+    if (kind == GFX_SRC_XRGB) return MINIOS_GFX_XRGB_BPP;
+    return kind == GFX_SRC_RGB ? 3UL : 1UL;
+}
+
+/** Docstring: Size of the persistent layer: the largest source any app can
+ * present, the RGB Nuklear buffer or the XRGB surface. */
+static unsigned long gfx_keep_bytes(void)
+{
+    unsigned long rgb = (unsigned long)NK_RGB_BYTES;
+    return gfx_xrgb_bytes > rgb ? gfx_xrgb_bytes : rgb;
+}
+
+unsigned long vga_fb_xrgb_want(void)
+{
+    return GFX_XRGB_MAX_BYTES;
+}
+
 /** Docstring: Copy the presented source into the persistent layer. */
 static void gfx_keep_save(const volatile uint8_t *src, int kind, int sw, int sh)
 {
     unsigned long n;
     if (!src || sw <= 0 || sh <= 0) return;
-    n = (unsigned long)sw * (unsigned long)sh * (kind == GFX_SRC_RGB ? 3UL : 1UL);
-    if (n > GFX_KEEP_BYTES) return;
+    n = (unsigned long)sw * (unsigned long)sh * gfx_src_bpp(kind);
+    if (n > gfx_keep_bytes()) return;
     if (!gfx_keep) {
-        gfx_keep = kmalloc(GFX_KEEP_BYTES);
+        gfx_keep = kmalloc(gfx_keep_bytes());
         if (!gfx_keep) return;
     }
     fb_copy_bytes(gfx_keep, src, n);
@@ -828,7 +878,7 @@ static void gfx_view_publish(const wm_gfxview_t *v)
     gfx_win_w = v->frame.w;
     gfx_win_h = v->frame.h;
     nk_win_x = v->content.x;
-    nk_win_y = v->content.y - FONT_H;
+    nk_win_y = v->content.y - TITLE_H;
 }
 
 /** Docstring: Floating-mode frame of the current source, used by the
@@ -857,7 +907,7 @@ void vga_fb_gfx_origin(int *x, int *y)
         *y = gfx_view.content.y;
     } else {
         *x = nk_win_x;
-        *y = nk_win_y + FONT_H;
+        *y = nk_win_y + TITLE_H;
     }
 }
 
@@ -1020,11 +1070,14 @@ static const uint8_t font8x8[96][8] = {
 #define WIN_DEF_COLS  74
 #define WIN_DEF_ROWS  28
 #define WIN_DEF_X     4
-#define WIN_DEF_Y     3
+#define WIN_DEF_Y_PX  24
 
 /* ---- Terminal state ---- */
-int term_x = WIN_DEF_X, term_y = WIN_DEF_Y;
+int term_x = WIN_DEF_X, term_y = WIN_DEF_Y_PX / TERM_FONT_H;
 int term_cols, term_rows;
+/** Docstring: Size a terminal opens with and is restored to. */
+static int term_def_cols = WIN_DEF_COLS;
+static int term_def_rows = WIN_DEF_ROWS;
 static int term_sz_cols = WIN_DEF_COLS;   /* persisted size across redraws */
 static int term_sz_rows = WIN_DEF_ROWS;
 static int term_fullscreen;
@@ -1121,6 +1174,7 @@ static void tw_park(int i) {
     termwin_t *t = &twins[i];
     int k;
     if (i < 0 || i >= WM_MAX_TERMS || !t->present) return;
+    vga_fb_term_flush();
     t->x = term_x; t->y = term_y;
     t->sz_cols = term_sz_cols; t->sz_rows = term_sz_rows;
     t->cols = term_cols; t->rows = term_rows;
@@ -1509,7 +1563,7 @@ void vga_fb_tile_all(void) {
     tw_park(cur);
     mc = (fb_width - SCROLLBAR_W) / FONT_W;
     if (mc > TERM_MAX_COLS) mc = TERM_MAX_COLS;
-    mr = (fb_height - 2 * FONT_H) / FONT_H;
+    mr = (fb_height - DESK_RESERVED_H) / term_ch;
     if (mr > TERM_MAX_ROWS) mr = TERM_MAX_ROWS;
     for (i = 0; i < wm_nterms && i < WM_MAX_TERMS; i++) {
         wins[nwin].kind = 1;
@@ -1547,6 +1601,9 @@ void vga_fb_tile_all(void) {
         int sb_cols = (SCROLLBAR_W + FONT_W - 1) / FONT_W;
         if (cells[i].cols > sb_cols && cells[i].x + cells[i].cols < mc)
             cells[i].cols -= sb_cols;
+        /* Same for the title bar of a window with another one below it. */
+        if (cells[i].rows > TITLE_H / term_ch && cells[i].y + cells[i].rows < mr)
+            cells[i].rows -= TITLE_H / term_ch;
     }
     if (!with_gfx && (wm_nterms < 2 || !twins[1].present)) {
         twins[0].fullscreen = 1;
@@ -1572,9 +1629,9 @@ void vga_fb_tile_all(void) {
                 if (wm_focus == WM_FOCUS_GFX) gfx_drop_focus(WM_FOCUS_SRC_MODE);
             } else {
                 gfx_cell.x = cells[c].x * FONT_W;
-                gfx_cell.y = cells[c].y * FONT_H;
+                gfx_cell.y = cells[c].y * term_ch;
                 gfx_cell.w = cells[c].cols * FONT_W + SCROLLBAR_W;
-                gfx_cell.h = (cells[c].rows + 1) * FONT_H;
+                gfx_cell.h = cells[c].rows * term_ch + TITLE_H;
                 gfx_hidden = 0;
                 gfx_view_mode = WM_GFXVIEW_TILED;
                 gfx_view_back = WM_GFXVIEW_TILED;
@@ -1740,7 +1797,7 @@ static int tw_hit(int i, int mx, int my) {
     w.x = t->px_x;
     w.y = t->px_y;
     w.w = t->px_w + SCROLLBAR_W;
-    w.h = t->px_h + FONT_H;
+    w.h = t->px_h + TITLE_H;
     w.present = t->present;
     w.minimized = t->minimized;
     return wm_window_contains(&w, mx, my);
@@ -1776,9 +1833,9 @@ static volatile int wm_close_request;
 
 #define FB_OFFSET(x,y) ((unsigned)(y) * fb_pitch + (unsigned)(x))
 
-/* The text area starts one FONT_H below the window's top-left corner, which
+/* The text area starts one TITLE_H below the window's top-left corner, which
  * is occupied by the title bar. */
-static int term_content_y(void) { return term_px_y + FONT_H; }
+static int term_content_y(void) { return term_px_y + TITLE_H; }
 
 /* ---- Palette ---- */
 /* Icon palette (16 colours at VGA DAC indices 240-255). File scope so the
@@ -1812,7 +1869,7 @@ static const uint8_t wall_levels[6] = { 0, 51, 102, 153, 204, 255 };
 
 /* Desktop palette (DAC indices 0-14). File scope so the DAC programming, the
  * true-color packer and the icon mapper share one table. */
-static const uint8_t desk_pal[][3] = {
+static uint8_t desk_pal[][3] = {
     {  0,  0,  0},  /*  0 black        */
     { 15, 15, 50},  /*  1 bg (dark navy)*/
     {100,100,110},  /*  2 taskbar       */
@@ -1841,8 +1898,7 @@ void vga_fb_set_gfx_palette(const unsigned char *pal) {
     int i;
     for (i = 0; i < 768; i++) gfx_pal[i] = pal[i];
     if (fb_bpp != 8) return;
-    outb(0x3C8, 0);
-    for (i = 0; i < 768; i++) outb(0x3C9, pal[i] >> 2);
+    arch_palette_write(0, pal, 256);
 }
 
 /* ---- True-color pixel layer ----
@@ -2004,37 +2060,25 @@ static int wall_level(int v) {
     return 5;
 }
 
+/** Docstring: Levels per channel of the wallpaper colour cube, and colours the
+ * desktop palette defines. */
+#define WALL_LEVELS 6
+#define DESK_PAL_SIZE 15
+
 static void vga_fb_set_palette(void) {
-    int i;
+    uint8_t cube[WALL_LEVELS * WALL_LEVELS * WALL_LEVELS][3];
+    int r, g, b, n = 0;
     if (fb_bpp != 8) return;
-    outb(0x3C8, 0);
-    for (i = 0; i < 15; i++) {
-        outb(0x3C9, desk_pal[i][0] >> 2);
-        outb(0x3C9, desk_pal[i][1] >> 2);
-        outb(0x3C9, desk_pal[i][2] >> 2);
-    }
-    /* Icon palette: 16 colours at VGA DAC indices 240-255. */
-    {
-        int i;
-        outb(0x3C8, ICON_PAL_BASE);
-        for (i = 0; i < ICON_PAL_SIZE; i++) {
-            outb(0x3C9, icon_pal[i][0] >> 2);
-            outb(0x3C9, icon_pal[i][1] >> 2);
-            outb(0x3C9, icon_pal[i][2] >> 2);
-        }
-    }
-    /* Wallpaper cube: 216 websafe colours at DAC 16-231. */
-    {
-        int r, g, b;
-        outb(0x3C8, WALL_PAL_BASE);
-        for (r = 0; r < 6; r++)
-            for (g = 0; g < 6; g++)
-                for (b = 0; b < 6; b++) {
-                    outb(0x3C9, wall_levels[r] >> 2);
-                    outb(0x3C9, wall_levels[g] >> 2);
-                    outb(0x3C9, wall_levels[b] >> 2);
-                }
-    }
+    for (r = 0; r < WALL_LEVELS; r++)
+        for (g = 0; g < WALL_LEVELS; g++)
+            for (b = 0; b < WALL_LEVELS; b++, n++) {
+                cube[n][0] = wall_levels[r];
+                cube[n][1] = wall_levels[g];
+                cube[n][2] = wall_levels[b];
+            }
+    arch_palette_write(0, &desk_pal[0][0], DESK_PAL_SIZE);
+    arch_palette_write(ICON_PAL_BASE, &icon_pal[0][0], ICON_PAL_SIZE);
+    arch_palette_write(WALL_PAL_BASE, &cube[0][0], n);
 }
 
 /* Resolve one byte to its 8-row glyph: ASCII through font8x8, anything
@@ -2063,6 +2107,8 @@ static const uint8_t *fb_glyph_cp(unsigned long cp) {
     if (cp <= 0xFF) return fb_glyph((unsigned char)cp);
     return font8x8['?' - 32];
 }
+
+const unsigned char *vga_fb_glyph(unsigned long cp) { return fb_glyph_cp(cp); }
 
 /* ---- Drawing primitives ---- */
 void vga_fb_pixel(int x, int y, uint8_t color) {
@@ -2124,21 +2170,29 @@ static void vga_fb_cp(int col, int row, unsigned long cp, uint8_t fg, uint8_t bg
     uint8_t bits;
     const uint8_t *glyph;
     const chrome_tint_t *tint = (bg == COL_TERMINAL && fb_bpp != 8) ? chrome_tint_live() : 0;
+    const uint8_t *smooth = fb_bpp != 8 && term_ch == TERM_FONT_H ? term_font_glyph(cp) : 0;
+    unsigned long ink = smooth ? fb_pack_idx(fg) : 0, paper = smooth ? fb_pack_idx(bg) : 0;
     glyph = fb_glyph_cp(cp);
     px = term_px_x + col * FONT_W;
-    py = term_content_y() + row * FONT_H;
+    py = term_content_y() + row * term_ch;
     if (tint && (px < tint->x || py < tint->y || px + FONT_W > tint->x + tint->w ||
-                 py + FONT_H > tint->y + tint->h))
+                 py + term_ch > tint->y + tint->h))
         tint = 0;
-    for (j = 0; j < FONT_H; j++) {
-        bits = glyph[j];
+    for (j = 0; j < term_ch; j++) {
+        const unsigned int *under = tint ? &tint->px[(py + j - tint->y) * tint->w + (px - tint->x)] : 0;
+        bits = glyph[j * FONT_H / term_ch];
         for (i = 0; i < FONT_W; i++) {
             int lit = (bits & (0x80 >> i)) != 0;
-            if (tint && !lit)
-                fb_write_packed(px + i, py + j,
-                                tint->px[(py + j - tint->y) * tint->w + (px + i - tint->x)]);
-            else
+            if (smooth) {
+                int a = smooth[j * FONT_W + i];
+                unsigned long back = under ? under[i] : paper;
+                fb_write_packed(px + i, py + j, a == 0 ? back : a == WM_CHROME_ALPHA_OPAQUE ? ink
+                                                : wm_chrome_blend(back, ink, a));
+            } else if (under && !lit) {
+                fb_write_packed(px + i, py + j, under[i]);
+            } else {
                 vga_fb_pixel(px + i, py + j, lit ? fg : bg);
+            }
         }
     }
     if (col == 0 && row == term_rows - 1)
@@ -2168,40 +2222,20 @@ void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg) {
  * pixels only, so text can sit on a gradient or translucent surface. */
 #define TEXT_BG_NONE 0xFFu
 
-/* Blit a text string at an absolute pixel position. Used for window chrome
- * (title bar, taskbar) which lives outside the content-relative coordinate
- * space that vga_fb_char/str operate in. */
-static void text_px(int px, int py, const char *s, uint8_t fg, uint8_t bg) {
-    int k = 0, n = 0, i, j;
-    int len = (int)kstrlen(s);
-    uint8_t bits;
-    const uint8_t *glyph;
-    while (k < len) {
-        unsigned long cp = 0;
-        int used = utf8_next((const unsigned char *)s + k, len - k, &cp);
-        if (used <= 0) break;
-        glyph = fb_glyph_cp(cp);
-        for (j = 0; j < FONT_H; j++) {
-            bits = glyph[j];
-            for (i = 0; i < FONT_W; i++) {
-                int lit = (bits & (0x80 >> i)) != 0;
-                if (!lit && bg == TEXT_BG_NONE)
-                    continue;
-                vga_fb_pixel(px + n * FONT_W + i, py + j, lit ? fg : bg);
-            }
-        }
-        k += used;
-        n++;
-    }
-}
-
 /* ---- Window controls ----
  * Three glyph buttons at the right end of a window's title bar: minimize (_),
  * maximize (square) and close (X). They are shared by the terminal window and
  * the composited graphics windows (DOOM/Nuklear), so hit-testing must work on
- * any titled window. Each button is FONT_W x FONT_H, separated by WM_BTN_PAD. */
+ * any titled window. Each button is WM_BTN_W x WM_BTN_H, separated by WM_BTN_PAD. */
 static int wm_buttons_x0(int win_x, int win_w) {
     return win_x + win_w - 3 * (WM_BTN_W + WM_BTN_PAD);
+}
+
+/** Docstring: Window title, cut before the controls. */
+static void title_text(int x, int y, int w, const char *title) {
+    int room = w - 3 * (WM_BTN_W + WM_BTN_PAD) - 2 * TITLE_PAD;
+    if (room > 0)
+        ui_text(x + TITLE_PAD, y + (TITLE_H - ui_text_height()) / 2, room, title, fb_pack_idx(COL_TITLE_TXT));
 }
 
 /* Draw the three window-control glyphs at (px,py), the title bar's top-left. */
@@ -2213,23 +2247,20 @@ static void wm_draw_buttons(int px, int py, int win_w, uint8_t fg, uint8_t bg) {
         return;
     if (bg != TEXT_BG_NONE)
         vga_fb_rect(bx, by, 3 * WM_BTN_W + 2 * WM_BTN_PAD, WM_BTN_H, bg);
+    bx += (WM_BTN_W - WM_BTN_GLYPH) / 2;
+    by += (WM_BTN_H - WM_BTN_GLYPH) / 2;
     /* minimize: a short bar across the lower half. */
-    vga_fb_rect(bx + 1, by + WM_BTN_H - 3, WM_BTN_W - 2, 1, fg);
+    vga_fb_rect(bx + 1, by + WM_BTN_GLYPH - 3, WM_BTN_GLYPH - 2, 1, fg);
     bx += WM_BTN_W + WM_BTN_PAD;
-    /* maximize: an open square outline. */
-    for (i = 1; i < WM_BTN_W - 1; i++) {
+    /* maximize: an open square outline; close: two crossing diagonals. */
+    for (i = 1; i < WM_BTN_GLYPH - 1; i++) {
+        int cx = bx + WM_BTN_W + WM_BTN_PAD;
         vga_fb_pixel(bx + i, by + 1, fg);
-        vga_fb_pixel(bx + i, by + WM_BTN_H - 2, fg);
-    }
-    for (i = 1; i < WM_BTN_H - 1; i++) {
+        vga_fb_pixel(bx + i, by + WM_BTN_GLYPH - 2, fg);
         vga_fb_pixel(bx + 1, by + i, fg);
-        vga_fb_pixel(bx + WM_BTN_W - 2, by + i, fg);
-    }
-    bx += WM_BTN_W + WM_BTN_PAD;
-    /* close: two crossing diagonals. */
-    for (i = 1; i < WM_BTN_W - 1; i++) {
-        vga_fb_pixel(bx + i, by + i, fg);
-        vga_fb_pixel(bx + WM_BTN_W - 1 - i, by + i, fg);
+        vga_fb_pixel(bx + WM_BTN_GLYPH - 2, by + i, fg);
+        vga_fb_pixel(cx + i, by + i, fg);
+        vga_fb_pixel(cx + WM_BTN_GLYPH - 1 - i, by + i, fg);
     }
 }
 
@@ -2385,8 +2416,8 @@ static int chrome_title_strip(int x, int y, int w, int focused)
     if (fb_bpp == 8)
         return 0;
     base = chrome_color(focused ? COL_TITLEBAR : COL_SHADOW);
-    for (j = 0; j < FONT_H; j++)
-        fb_fill_run(x, y + j, w, wm_chrome_gradient(base, j, FONT_H, &chrome_cfg));
+    for (j = 0; j < TITLE_H; j++)
+        fb_fill_run(x, y + j, w, wm_chrome_gradient(base, j, TITLE_H, &chrome_cfg));
     return 1;
 }
 
@@ -2662,8 +2693,8 @@ static int chrome_traffic_lights(int bx, int by)
     for (i = 0; i < 3; i++) {
         int cx2 = 2 * (bx + i * (WM_BTN_W + WM_BTN_PAD)) + WM_BTN_W;
         int cy2 = 2 * by + WM_BTN_H;
-        chrome_disc(cx2, cy2 + 2, WM_BTN_H - 2, wm_chrome_shift(lights[i], -40), WM_CHROME_ALPHA_OPAQUE);
-        chrome_disc(cx2, cy2, WM_BTN_H - 3, lights[i], WM_CHROME_ALPHA_OPAQUE);
+        chrome_disc(cx2, cy2 + 2, WM_BTN_DOT, wm_chrome_shift(lights[i], -40), WM_CHROME_ALPHA_OPAQUE);
+        chrome_disc(cx2, cy2, WM_BTN_DOT - 1, lights[i], WM_CHROME_ALPHA_OPAQUE);
     }
     return 1;
 }
@@ -2689,6 +2720,7 @@ static void chrome_glow(int x, int y, int w, int h)
  * soft shadow, the circular avatar with a bright ring, the user name and
  * the tagline. True color only; painted by the full composition below
  * the windows, so any window simply covers it. */
+static int card_hidden;
 static void chrome_profile_card(void)
 {
     int w = PROFILE_PAD + PROFILE_RING + AVATAR_SIZE + PROFILE_RING + PROFILE_PAD +
@@ -2714,8 +2746,8 @@ static void chrome_profile_card(void)
                                     avatar_pixels[j * AVATAR_SIZE + i], cov));
         }
     tx = ax + AVATAR_SIZE + PROFILE_RING + PROFILE_PAD;
-    text_px(tx, ay + AVATAR_SIZE / 2 - FONT_H - 1, "user@minios", COL_WHITE, TEXT_BG_NONE);
-    text_px(tx, ay + AVATAR_SIZE / 2 + 2, "minios, btw", COL_HIGHLIGHT, TEXT_BG_NONE);
+    ui_text(tx, ay + AVATAR_SIZE / 2 - ui_text_height(), 0, "user@minios", fb_pack_idx(COL_WHITE));
+    ui_text(tx, ay + AVATAR_SIZE / 2, 0, "minios, btw", fb_pack_idx(COL_HIGHLIGHT));
 }
 
 /* Return which window-control button is under (mx,my), or 0 for none. */
@@ -2743,7 +2775,13 @@ int vga_fb_ps2_owner(int pid) {
     if (pid < 0 || pid >= MAX_PROCS) {
         return 0;
     }
-    if (user_program_active || shell_fg_active) {
+    if (user_program_active) {
+        return 1;
+    }
+    /* A foreground job under a waiting shell: the shell peeks the console
+     * for Ctrl+C and used to keep the first key typed into a focused
+     * graphics job in its one-slot buffer. */
+    if (shell_fg_active && !(vga_fb_gfx_mode && wm_focus == WM_FOCUS_GFX)) {
         return 1;
     }
     if (!vga_fb_gfx_mode) {
@@ -2860,22 +2898,73 @@ static void gfx_scale_row(volatile uint8_t *row, const volatile uint8_t *srow,
     }
 }
 
+/** Docstring: Convert one XRGB source row into the target. At 1:1 (the case
+ * an app that adopts the reported area always hits) a 32-bit target is a
+ * bulk copy and a 24-bit one packs four pixels into three words, so a
+ * full-display present costs one pass over memory. Scaled rows step in
+ * 16.16 fixed point like gfx_scale_row. */
+static void gfx_scale_row_xrgb(volatile uint8_t *row, const volatile unsigned *srow,
+                               int sw, int n, unsigned long fx, unsigned long step)
+{
+    int i = 0;
+    if (step == 0x10000UL && (fx >> 16) + (unsigned long)n <= (unsigned long)sw) {
+        const volatile unsigned *s = srow + (fx >> 16);
+        if (fb_bpp == 32) {
+            fb_copy_bytes(row, s, (unsigned long)n * 4UL);
+            return;
+        }
+        if (fb_bpp == 24) {
+            for (; i + 4 <= n; i += 4) {
+                volatile unsigned *q = (volatile unsigned *)row;
+                unsigned a = s[i] & 0xFFFFFFu, b = s[i + 1] & 0xFFFFFFu;
+                unsigned c = s[i + 2] & 0xFFFFFFu, d = s[i + 3] & 0xFFFFFFu;
+                q[0] = a | (b << 24);
+                q[1] = (b >> 8) | (c << 16);
+                q[2] = (c >> 16) | (d << 8);
+                row += 12;
+            }
+            fx += (unsigned long)i * step;
+        }
+    }
+    for (; i < n; i++) {
+        unsigned long sx = fx >> 16;
+        unsigned px;
+        if (sx >= (unsigned long)sw) sx = (unsigned long)sw - 1;
+        px = srow[sx];
+        fx += step;
+        if (fb_bpp == 32) {
+            *(volatile unsigned *)row = px & 0xFFFFFFu;
+            row += 4;
+        } else if (fb_bpp == 24) {
+            row[0] = (uint8_t)px;
+            row[1] = (uint8_t)(px >> 8);
+            row[2] = (uint8_t)(px >> 16);
+            row += 3;
+        } else {
+            *row++ = (uint8_t)(WALL_PAL_BASE +
+                     (wall_level((int)((px >> 16) & 0xFF)) * 6 + wall_level((int)((px >> 8) & 0xFF))) * 6 +
+                     wall_level((int)(px & 0xFF)));
+        }
+    }
+}
+
 /** Docstring: Nearest-neighbour blit of a sw x sh source into the dw x dh
- * rect at (dx, dy) of the render target, clipped once. The lookup table
+ * rect dst of the render target, screen rows [top, bottom) only. The table
  * is built once per call from gfx_pal (1 KB of stack, under the 2 KB
  * frame gate). Consecutive destination rows that sample the same source
  * row are copied from the row just written instead of re-converted, so a
  * 2.5x upscale costs barely more than the 1x path. */
-static void gfx_scale_blit(const volatile uint8_t *src, int kind, int sw, int sh,
-                           int dx, int dy, int dw, int dh)
+static void gfx_scale_blit_rows(const volatile uint8_t *src, int kind, int sw, int sh,
+                                const wm_gfxview_rect_t *dst, int top, int bottom)
 {
+    int dx = dst->x, dy = dst->y, dw = dst->w, dh = dst->h;
     unsigned lut[256];
     unsigned long step;
     unsigned long bpx = (unsigned long)fb_bytes_per_pixel();
     int x0, x1, y, prev_sy = -1;
     volatile uint8_t *prev_row = 0;
     if (!src || sw <= 0 || sh <= 0 || dw <= 0 || dh <= 0) return;
-    if (kind != GFX_SRC_RGB) {
+    if (kind == GFX_SRC_IDX) {
         int k;
         for (k = 0; k < 256; k++) {
             unsigned o = (unsigned)k * 3u;
@@ -2891,8 +2980,8 @@ static void gfx_scale_blit(const volatile uint8_t *src, int kind, int sw, int sh
         int ty = dy + y;
         int sy;
         volatile uint8_t *row;
-        if (ty < 0) continue;
-        if (ty >= fb_height) break;
+        if (ty < 0 || ty < top) continue;
+        if (ty >= fb_height || ty >= bottom) break;
         sy = (int)(((long)y * (long)sh) / (long)dh);
         if (sy >= sh) sy = sh - 1;
         row = FBT + (unsigned long)ty * (unsigned long)fb_pitch +
@@ -2901,13 +2990,24 @@ static void gfx_scale_blit(const volatile uint8_t *src, int kind, int sw, int sh
             fb_copy_bytes(row, prev_row, (unsigned long)(x1 - x0) * bpx);
         } else {
             const volatile uint8_t *srow = src + (unsigned long)sy * (unsigned long)sw *
-                                           (kind == GFX_SRC_RGB ? 3UL : 1UL);
-            gfx_scale_row(row, srow, kind, sw, x1 - x0,
-                          (unsigned long)x0 * step, step, lut);
+                                           gfx_src_bpp(kind);
+            if (kind == GFX_SRC_XRGB)
+                gfx_scale_row_xrgb(row, (const volatile unsigned *)srow, sw, x1 - x0,
+                                   (unsigned long)x0 * step, step);
+            else
+                gfx_scale_row(row, srow, kind, sw, x1 - x0,
+                              (unsigned long)x0 * step, step, lut);
         }
         prev_sy = sy;
         prev_row = row;
     }
+}
+
+/** Docstring: Whole-rectangle form of gfx_scale_blit_rows. */
+static void gfx_scale_blit(const volatile uint8_t *src, int kind, int sw, int sh,
+                           const wm_gfxview_rect_t *dst)
+{
+    gfx_scale_blit_rows(src, kind, sw, sh, dst, 0, fb_height);
 }
 
 /** Docstring: Clear the frame area the content does not cover (the
@@ -2937,9 +3037,9 @@ static void gfx_title(const wm_gfxview_t *v)
     if (v->title_h <= 0) return;
     gbg = (wm_focus == WM_FOCUS_GFX) ? COL_TITLEBAR : COL_SHADOW;
     vga_fb_rect(v->frame.x, v->frame.y, v->frame.w, v->title_h, gbg);
-    if (v->title_h >= FONT_H && chrome_title_strip(v->frame.x, v->frame.y, v->frame.w, wm_focus == WM_FOCUS_GFX))
+    if (v->title_h >= TITLE_H && chrome_title_strip(v->frame.x, v->frame.y, v->frame.w, wm_focus == WM_FOCUS_GFX))
         gbg = TEXT_BG_NONE;
-    text_px(v->frame.x + 4, v->frame.y, gfx_win_title, COL_TITLE_TXT, gbg);
+    title_text(v->frame.x, v->frame.y, v->frame.w, gfx_win_title);
     wm_draw_buttons(v->frame.x, v->frame.y, v->frame.w, COL_TITLE_TXT, gbg);
 }
 
@@ -2951,8 +3051,7 @@ static void gfx_compose(const volatile uint8_t *src, int kind, int sw, int sh,
     gfx_title(v);
     if (full)
         gfx_letterbox(v);
-    gfx_scale_blit(src, kind, sw, sh, v->content.x, v->content.y,
-                   v->content.w, v->content.h);
+    gfx_scale_blit(src, kind, sw, sh, &v->content);
 }
 
 /** Docstring: Re-compose the persistent layer at the current view on top
@@ -2969,7 +3068,77 @@ static void gfx_keep_restore(void) {
     gfx_frame_dirty = 0;
 }
 
-/** Docstring: Present one back-buffer as the graphics window.
+/** Docstring: Ticks between presents that repaint everything whether or not
+ * it changed: whatever drew over the window without saying so is healed. */
+#define GFX_HEAL_TICKS 50UL
+
+/** Docstring: Source rows [*r0, *r1) of a frame that differ from the kept
+ * one; empty when the program presented the same picture. */
+static void gfx_changed_rows(const volatile uint8_t *bb, int kind, int sw, int sh, int *r0, int *r1)
+{
+    unsigned long bytes = (unsigned long)sw * gfx_src_bpp(kind);
+    int y;
+    *r0 = *r1 = 0;
+    for (y = 0; y < sh; y++) {
+        const volatile uint8_t *a = bb + (unsigned long)y * bytes;
+        const uint8_t *b = gfx_keep + (unsigned long)y * bytes;
+        unsigned long k = 0;
+        for (; k + 8 <= bytes; k += 8)
+            if (*(const volatile unsigned long *)(a + k) != *(const unsigned long *)(b + k)) break;
+        if (k + 8 <= bytes) k = 0;
+        else while (k < bytes && a[k] == b[k]) k++;
+        if (k == bytes) continue;
+        if (*r1 == 0) *r0 = y;
+        *r1 = y + 1;
+    }
+}
+
+/** Docstring: Repaint only what changed, with the pointer missing for no
+ * longer than its own eight rows take: the rows it covers are painted last,
+ * between its erase and its redraw. Returns 0 when the frame needs the full
+ * path: another view, an effect, a palette source or an overdue heal. */
+static int gfx_present_damage(const volatile uint8_t *bb, int kind, int sw, int sh, const wm_gfxview_t *v)
+{
+    static unsigned long healed;
+    const wm_gfxview_rect_t *c = &v->content;
+    int r0, r1, top, bottom, cx, cy, over;
+    if (gfx_frame_dirty || !gfx_keep || !gfx_keep_valid || kind == GFX_SRC_IDX ||
+        gfx_keep_kind != kind || gfx_keep_sw != sw || gfx_keep_sh != sh || fb_bpp == 8) return 0;
+    if ((unsigned long)sys_ticks - healed >= GFX_HEAL_TICKS) {
+        healed = (unsigned long)sys_ticks;
+        r0 = 0;
+        r1 = sh;
+        gfx_title(v);
+        if (cursor_on_screen(&cx, &cy) && cy < c->y) cursor_note_repaint(v->frame.x, v->frame.y, v->frame.w, v->title_h);
+    } else {
+        gfx_changed_rows(bb, kind, sw, sh, &r0, &r1);
+    }
+    top = c->y + (int)((long)r0 * c->h / sh);
+    bottom = c->y + (int)(((long)r1 * c->h + sh - 1) / sh);
+    over = cursor_on_screen(&cx, &cy) && cx < c->x + c->w && cx + CURSOR_W > c->x &&
+           cy < bottom && cy + CURSOR_H > top;
+    if (r1 > r0) {
+        unsigned long row = (unsigned long)sw * gfx_src_bpp(kind);
+        gfx_scale_blit_rows(bb, kind, sw, sh, c, top, over ? cy : bottom);
+        if (over) {
+            gfx_scale_blit_rows(bb, kind, sw, sh, c, cy + CURSOR_H, bottom);
+            cursor_erase();
+            gfx_scale_blit_rows(bb, kind, sw, sh, c, cy > top ? cy : top,
+                                cy + CURSOR_H < bottom ? cy + CURSOR_H : bottom);
+        }
+        fb_copy_bytes(gfx_keep + (unsigned long)r0 * row, bb + (unsigned long)r0 * row,
+                      (unsigned long)(r1 - r0) * row);
+    }
+    if (over || mouse_state.x != gfx_cursor_lx || mouse_state.y != gfx_cursor_ly ||
+        !cursor_on_screen(&cx, &cy) || gfx_covers_screen()) {
+        vga_fb_gfx_cursor_erase();
+        vga_fb_gfx_cursor_draw();
+    }
+    return 1;
+}
+
+/** Docstring: Present one back-buffer as the graphics window. A program that
+ * shrinks its surface uncovers desktop, so that frame repaints all of it.
  * Every source (DOOM 320x200, the 800x360 indexed and RGB Nuklear
  * buffers) funnels through here, so the three view modes, the open melt,
  * the persistent layer and the pointer ownership are identical for every
@@ -2981,13 +3150,22 @@ static void gfx_present_locked(const volatile uint8_t *bb, int kind, int sw, int
     unsigned int *fx_old = 0;
     int fx_do;
     int changed;
+    int uncovers;
     gfx_frames_composited++;
     if (!gfx_view_for(sw, sh, &v)) return;
     changed = !gfx_view_valid || !wm_gfxview_rect_same(&v.frame, &gfx_view.frame) ||
               !wm_gfxview_rect_same(&v.content, &gfx_view.content);
+    uncovers = gfx_view_valid && !wm_gfxview_covers(&v.frame, &gfx_view.frame);
     gfx_view_publish(&v);
-    if (gfx_hidden) {
+    if (gfx_hidden || startmenu_is_open()) {
         gfx_keep_save(bb, kind, sw, sh);
+        gfx_frame_dirty = 1;
+        return;
+    }
+    if (!changed && !(fx_gfx_armed && vga_fx_enabled()) && gfx_present_damage(bb, kind, sw, sh, &v)) return;
+    if (uncovers) {
+        gfx_keep_save(bb, kind, sw, sh);
+        vga_fb_draw_desktop();
         return;
     }
     fx_do = fx_gfx_armed && vga_fx_enabled();
@@ -3017,9 +3195,9 @@ static void gfx_present(const volatile uint8_t *bb, int kind, int sw, int sh)
 {
     __atomic_add_fetch(&gfx_presenting, 1, __ATOMIC_SEQ_CST);
     while (__atomic_load_n(&gfx_cursor_following, __ATOMIC_SEQ_CST))
-        __asm__ volatile("pause" ::: "memory");
+        arch_cpu_relax();
     gfx_present_locked(bb, kind, sw, sh);
-    gfx_last_present = (unsigned long)sys_ticks;
+    if (!startmenu_is_open()) gfx_last_present = (unsigned long)sys_ticks;
     __atomic_sub_fetch(&gfx_presenting, 1, __ATOMIC_SEQ_CST);
 }
 
@@ -3061,6 +3239,25 @@ void vga_fb_blit_nk_rgb_window(void) {
     gfx_present((const volatile uint8_t *)NK_RGB_ADDR, GFX_SRC_RGB, NK_W, NK_H);
 }
 
+int vga_fb_blit_xrgb_window(long w, long h) {
+    if (w <= 0 || h <= 0 || w > WM_GFXVIEW_DIM_MAX || h > WM_GFXVIEW_DIM_MAX) return 0;
+    if ((unsigned long)w * (unsigned long)h * MINIOS_GFX_XRGB_BPP > gfx_xrgb_bytes) return 0;
+    gfx_present((const volatile uint8_t *)GFX_XRGB_ADDR, GFX_SRC_XRGB, (int)w, (int)h);
+    return 1;
+}
+
+void vga_fb_gfx_area(int *w, int *h) {
+    wm_gfxview_config_t cfg = gfx_view_cfg();
+    int aw = 0, ah = 0;
+    if (!w || !h) return;
+    if (!vga_fb_gfx_mode || !wm_gfxview_area(&cfg, gfx_view_mode, fb_width, fb_height, &gfx_cell, &aw, &ah)) {
+        aw = 0;
+        ah = 0;
+    }
+    *w = aw;
+    *h = ah;
+}
+
 /* ---- Layout ---- */
 static int term_max_cols(void);
 static int term_max_rows(void);
@@ -3086,9 +3283,9 @@ static void term_recalc(void) {
         if (term_y > max_rows - term_rows) term_y = max_rows - term_rows;
     }
     term_px_x = term_x * FONT_W;
-    term_px_y = term_y * FONT_H;
+    term_px_y = term_y * term_ch;
     term_px_w = term_cols * FONT_W;
-    term_px_h = term_rows * FONT_H;
+    term_px_h = term_rows * term_ch;
 }
 
 /* ---- Desktop ---- */
@@ -3096,15 +3293,10 @@ static void draw_title_win(int idx, int focused) {
     const char *title = idx == 0 ? "MiniOS Terminal" : "MiniOS Terminal 2";
     uint8_t bg = focused ? COL_TITLEBAR : COL_SHADOW;
     int w = term_px_w + SCROLLBAR_W;
-    int tw = 3 * (WM_BTN_W + WM_BTN_PAD) + 8;   /* room for the controls */
-    vga_fb_rect(term_px_x, term_px_y, w, FONT_H, bg);
+    vga_fb_rect(term_px_x, term_px_y, w, TITLE_H, bg);
     if (chrome_title_strip(term_px_x, term_px_y, w, focused))
         bg = TEXT_BG_NONE;
-    if (w > tw)
-        text_px(term_px_x + 4, term_px_y, title, COL_TITLE_TXT, bg);
-    if (focused && w > tw + 2 * FONT_W)
-        text_px(term_px_x + w - tw - 2 * FONT_W - 4, term_px_y, "*",
-                COL_TITLE_TXT, bg);
+    title_text(term_px_x, term_px_y, w, title);
     wm_draw_buttons(term_px_x, term_px_y, w, COL_TITLE_TXT, bg);
 }
 
@@ -3119,15 +3311,17 @@ static void draw_title_win(int idx, int focused) {
  * the serial console can never disagree. */
 static int tb_spk_x, tb_minus_x, tb_plus_x, tb_vol_x, tb_clock_x, tb_kbd_x;
 static int tb_theme_x;
-static int tb_restore_x, tb_restore_w;
+static int tb_start_x, tb_start_w;
+static int tb_term_x[WM_MAX_TERMS], tb_term_w[WM_MAX_TERMS];
+static const char *const tb_term_text[WM_MAX_TERMS] = { "Terminal", "Terminal 2" };
 
-/* Title chars shown on the running-app taskbar button (icon + text must
- * stay small: the taskbar is a single 8px row). */
-#define TB_GFX_TITLE_MAX 10
+/* Widest title shown on the running-app taskbar button, in pixels. */
+#define TB_GFX_TITLE_PX 160
 
 static void taskbar_layout(void) {
     int x = fb_width;
-    x -= TASKBAR_CLOCK_CH * FONT_W; tb_clock_x = x;
+    int i;
+    x -= settings_clock_chars() * FONT_W + TASKBAR_PAD; tb_clock_x = x;
     x -= TASKBAR_PAD;
     x -= TASKBAR_VOL_CH * FONT_W;   tb_vol_x = x;
     x -= TASKBAR_PAD;
@@ -3140,18 +3334,27 @@ static void taskbar_layout(void) {
     x -= TASKBAR_KBD_W;             tb_kbd_x = x;
     x -= TASKBAR_PAD;
     x -= TASKBAR_THEME_W;           tb_theme_x = x;
-    /* Restore button on the far left: "[]" when a window is minimized. */
-    tb_restore_w = 2 * FONT_W;
-    tb_restore_x = TASKBAR_PAD;
-    /* Running-app button right after it: mini icon + title while a graphics
-     * program owns the display. Clicking it focuses the app (brings it to
-     * the front), so a window buried by Alt+Tab/tile is always reachable. */
-    tb_gfx_x = tb_restore_x + tb_restore_w + TASKBAR_PAD;
+    x = TASKBAR_PAD / 2;
+    tb_start_x = x;
+    tb_start_w = TASKBAR_START_PAD * 2 + TASKBAR_LOGO + 6 + ui_text_width(TASKBAR_START_TEXT);
+    x += tb_start_w + TASKBAR_PAD;
+    /* One button per terminal: focuses it, or brings a minimized one back. */
+    for (i = 0; i < WM_MAX_TERMS; i++) {
+        tb_term_x[i] = x;
+        tb_term_w[i] = 0;
+        if (i >= wm_nterms || !twins[i].present) continue;
+        tb_term_w[i] = 2 * TASKBAR_PAD + ui_text_width(tb_term_text[i]);
+        x += tb_term_w[i] + TASKBAR_PAD / 2;
+    }
+    /* Running-app button after them: icon + title while a graphics program
+     * owns the display. Clicking it focuses the app (brings it to the
+     * front), so a window buried by Alt+Tab/tile is always reachable. */
+    tb_gfx_x = x;
     tb_gfx_w = 0;
     if (vga_fb_gfx_mode) {
-        int tl = (int)kstrlen(gfx_win_title);
-        if (tl > TB_GFX_TITLE_MAX) tl = TB_GFX_TITLE_MAX;
-        tb_gfx_w = FONT_W + 2 + tl * FONT_W;
+        tb_gfx_w = ui_text_width(gfx_win_title);
+        if (tb_gfx_w > TB_GFX_TITLE_PX) tb_gfx_w = TB_GFX_TITLE_PX;
+        tb_gfx_w += TASKBAR_LOGO + 6 + 2 * TASKBAR_PAD;
     }
 }
 
@@ -3165,79 +3368,89 @@ static void draw_speaker_icon(int x, int y, uint8_t color) {
     vga_fb_pixel(x + 6, y + 3, color);
 }
 
+/** Docstring: Text vertically centred in the taskbar, in a palette colour. */
+static void taskbar_text(int x, int max_w, const char *t, uint8_t col) {
+    ui_text(x, fb_height - TASKBAR_H + (TASKBAR_H - ui_text_height()) / 2, max_w, t,
+            fb_pack_idx(col));
+}
+
+/** Docstring: A taskbar button's plate, lit while it is the active one. */
+static void taskbar_plate(int x, int w, int active) {
+    int y = fb_height - TASKBAR_H;
+    vga_fb_rect(x, y + 2, w, TASKBAR_H - 4, active ? COL_TITLEBAR : COL_SHADOW);
+    if (active) vga_fb_rect(x, y + TASKBAR_H - 4, w, 2, COL_HIGHLIGHT);
+}
+
+/** Docstring: Four-pane mark of the start button. */
+static void taskbar_logo(int x, int y) {
+    int pane = (TASKBAR_LOGO - 2) / 2;
+    int i;
+    for (i = 0; i < 4; i++)
+        vga_fb_rect(x + (i & 1) * (pane + 2), y + (i >> 1) * (pane + 2), pane, pane, COL_HIGHLIGHT);
+}
+
+/** Docstring: The running app's 32x32 icon scaled to the taskbar. */
+static void taskbar_app_icon(int x, int y, const uint8_t *px) {
+    int ix, iy;
+    for (iy = 0; iy < TASKBAR_LOGO; iy++)
+        for (ix = 0; ix < TASKBAR_LOGO; ix++) {
+            const uint8_t *sp = px + ((unsigned long)(iy * ICON_H / TASKBAR_LOGO) * ICON_W +
+                                      (unsigned long)(ix * ICON_W / TASKBAR_LOGO)) * 4UL;
+            if (sp[3] < 128) continue;
+            if (fb_bpp == 8)
+                vga_fb_pixel(x + ix, y + iy,
+                             (uint8_t)(ICON_PAL_BASE + icon_nearest(sp[0], sp[1], sp[2])));
+            else
+                fb_write_packed(x + ix, y + iy, ((unsigned long)sp[0] << 16) |
+                                ((unsigned long)sp[1] << 8) | (unsigned long)sp[2]);
+        }
+}
+
+/** Docstring: Left side: start button, one button per terminal, the
+ * running graphics program. */
+static void taskbar_render_buttons(int y) {
+    int icon_y = y + (TASKBAR_H - TASKBAR_LOGO) / 2;
+    int i;
+    taskbar_plate(tb_start_x, tb_start_w, startmenu_is_open());
+    taskbar_logo(tb_start_x + TASKBAR_START_PAD, icon_y);
+    taskbar_text(tb_start_x + TASKBAR_START_PAD + TASKBAR_LOGO + 6, 0, TASKBAR_START_TEXT, COL_WHITE);
+    for (i = 0; i < WM_MAX_TERMS; i++) {
+        int min = i == wm_term ? term_minimized : twins[i].minimized;
+        if (tb_term_w[i] <= 0) continue;
+        taskbar_plate(tb_term_x[i], tb_term_w[i], wm_focus == i && !min);
+        taskbar_text(tb_term_x[i] + TASKBAR_PAD, 0, tb_term_text[i],
+                     min ? COL_TASKBAR_TXT : COL_WHITE);
+    }
+    if (vga_fb_gfx_mode) {
+        const uint8_t *ipx = gfx_task_icon();
+        if (!ipx) ipx = startmenu_icon(gfx_win_title);
+        taskbar_plate(tb_gfx_x, tb_gfx_w, wm_focus == WM_FOCUS_GFX && !gfx_hidden);
+        if (ipx) taskbar_app_icon(tb_gfx_x + TASKBAR_PAD, icon_y, ipx);
+        taskbar_text(tb_gfx_x + TASKBAR_PAD + TASKBAR_LOGO + 6, TB_GFX_TITLE_PX, gfx_win_title,
+                     COL_WHITE);
+    }
+}
+
 static void taskbar_render(void) {
     char buf[16];
-    int h, m, s;
+    char theme[17];
+    char clock[SETTINGS_CLOCK_MAX];
     unsigned vol = pcspk_get_volume();
-    int y = fb_height - FONT_H;
-    int lx = 0;
-    vga_fb_rect(0, y, fb_width, FONT_H, COL_TASKBAR);
+    int y = fb_height - TASKBAR_H;
+    int owner = strip_compose_begin();
+    vga_fb_rect(0, y, fb_width, TASKBAR_H, COL_TASKBAR);
     taskbar_layout();
-    if (vga_fb_gfx_mode) {
-        /* Running-app button: the app's own 32x32 icon downsampled to the
-         * 8px row plus its title (bright when focused). The hint line
-         * starts after it instead of underneath. */
-        const uint8_t *ipx = gfx_task_icon();
-        int tx = tb_gfx_x;
-        int k;
-        char t[TB_GFX_TITLE_MAX + 1];
-        uint8_t fg = (wm_focus == WM_FOCUS_GFX) ? COL_HIGHLIGHT :
-                                                   COL_TASKBAR_TXT;
-        vga_fb_rect(tb_gfx_x, y, tb_gfx_w, FONT_H, COL_TASKBAR);
-        if (ipx) {
-            int ix, iy;
-            for (iy = 0; iy < FONT_H; iy++) {
-                for (ix = 0; ix < FONT_W; ix++) {
-                    const uint8_t *sp =
-                        ipx + ((unsigned long)(iy * 4) * ICON_W +
-                               (unsigned long)(ix * 4)) * 4UL;
-                    if (sp[3] < 128) continue;
-                    if (fb_bpp == 8)
-                        vga_fb_pixel(tx + ix, y + iy,
-                                     (uint8_t)(ICON_PAL_BASE +
-                                               icon_nearest(sp[0], sp[1],
-                                                            sp[2])));
-                    else
-                        fb_write_packed(tx + ix, y + iy,
-                                        ((unsigned long)sp[0] << 16) |
-                                        ((unsigned long)sp[1] << 8) |
-                                        (unsigned long)sp[2]);
-                }
-            }
-            tx += FONT_W + 2;
-        }
-        for (k = 0; k < TB_GFX_TITLE_MAX && gfx_win_title[k]; k++)
-            t[k] = gfx_win_title[k];
-        t[k] = '\0';
-        text_px(tx, y, t, fg, COL_TASKBAR);
-        lx = tb_gfx_x + tb_gfx_w + TASKBAR_PAD;
-    }
-    text_px(lx, y, "Drag title:move Wheel:scroll Alt:snap/resize",
-            COL_TASKBAR_TXT, COL_TASKBAR);
-    if (term_minimized)
-        text_px(tb_restore_x, y, "[]", COL_HIGHLIGHT, COL_TASKBAR);
-    draw_speaker_icon(tb_spk_x, y, vol ? COL_TASKBAR_TXT : COL_HIGHLIGHT);
-    text_px(tb_minus_x, y, "-", COL_TASKBAR_TXT, COL_TASKBAR);
-    text_px(tb_plus_x, y, "+", COL_TASKBAR_TXT, COL_TASKBAR);
+    taskbar_render_buttons(y);
+    draw_speaker_icon(tb_spk_x, y + (TASKBAR_H - FONT_H) / 2, vol ? COL_TASKBAR_TXT : COL_HIGHLIGHT);
+    taskbar_text(tb_minus_x, 0, "-", COL_TASKBAR_TXT);
+    taskbar_text(tb_plus_x, 0, "+", COL_TASKBAR_TXT);
     ksprintf(buf, "%u%%", vol);
-    text_px(tb_vol_x, y, buf, COL_TASKBAR_TXT, COL_TASKBAR);
-    text_px(tb_kbd_x, y,
-            kbd_get_layout() == KBD_LAYOUT_ES ? "ES" : "EN",
-            COL_TASKBAR_TXT, COL_TASKBAR);
-    {
-        char theme[17];
-        char tshow[TASKBAR_THEME_CH + 1];
-        int k;
-        vga_fb_theme_name(theme, sizeof(theme));
-        for (k = 0; k < TASKBAR_THEME_CH && theme[k]; k++)
-            tshow[k] = theme[k];
-        tshow[k] = 0;
-        text_px(tb_theme_x, y, tshow, COL_HIGHLIGHT, COL_TASKBAR);
-    }
-    if (rtc_read_tod(&h, &m, &s)) {
-        ksprintf(buf, "%02d:%02d:%02d", h, m, s);
-        text_px(tb_clock_x, y, buf, COL_TASKBAR_TXT, COL_TASKBAR);
-    }
+    taskbar_text(tb_vol_x, 0, buf, COL_TASKBAR_TXT);
+    taskbar_text(tb_kbd_x, 0, kbd_get_layout() == KBD_LAYOUT_ES ? "ES" : "EN", COL_TASKBAR_TXT);
+    vga_fb_theme_name(theme, sizeof(theme));
+    taskbar_text(tb_theme_x, TASKBAR_THEME_W, theme, COL_HIGHLIGHT);
+    if (settings_clock_text(clock)) taskbar_text(tb_clock_x, 0, clock, COL_TASKBAR_TXT);
+    strip_compose_end(owner, 0, y, fb_width, TASKBAR_H);
 }
 
 /* Redraw the clock only when the wall-clock second changes. Only the taskbar
@@ -3246,14 +3459,14 @@ static void taskbar_render(void) {
  * background and moves normally, which is what prevents pointer trails. */
 static void taskbar_tick(void) {
     int h, m, s;
-    int y = fb_height - FONT_H;
+    int y = fb_height - TASKBAR_H;
     static int last_h = -1, last_m = -1, last_s = -1;
     if (gfx_covers_screen()) return;
     if (!rtc_read_tod(&h, &m, &s)) return;
     if (h == last_h && m == last_m && s == last_s) return;
     last_h = h; last_m = m; last_s = s;
     taskbar_render();
-    cursor_note_repaint(0, y, fb_width, FONT_H);
+    cursor_note_repaint(0, y, fb_width, TASKBAR_H);
 }
 
 /** Docstring: Active Nuklear theme name for the taskbar widget.
@@ -3276,6 +3489,25 @@ int vga_fb_theme_name(char *dst, int cap) {
     }
     dst[0] = 'd'; dst[1] = 'a'; dst[2] = 'r'; dst[3] = 'k'; dst[4] = 0;
     return -1;
+}
+
+int vga_fb_theme_set(const char *name) {
+    char path[sizeof(THEME_DIR) + SET_VALUE_MAX];
+    KFILE *f;
+    int i;
+    for (i = 0; name[i]; i++)
+        if (i >= 16 || !((name[i] >= 'a' && name[i] <= 'z') || (name[i] >= '0' && name[i] <= '9')))
+            return -1;
+    if (!i || kstrcmp(name, "current") == 0) return -1;
+    ksprintf(path, "%s%s", THEME_DIR, name);
+    f = kfopen(path, "r");
+    if (!f) return -1;
+    kfclose(f);
+    f = kfopen(THEME_DIR "current", "w");
+    if (!f) return -1;
+    kfputs(name, f);
+    kfputc('\n', f);
+    return kfclose(f) ? -1 : 0;
 }
 
 /* Cycle the active theme to the next etc/themes/ entry (ramdisk). Holds
@@ -3307,34 +3539,33 @@ static void taskbar_theme_cycle(void) {
         count++;
     }
     if (count == 0) return;
-    {
-        const char *next = names[(idx + 1) % count];
-        KFILE *f = kfopen("etc/themes/current", "w");
-        if (!f) return;
-        kfputs(next, f);
-        kfputc('\n', f);
-        kfclose(f);
-    }
+    vga_fb_theme_set(names[(idx + 1) % count]);
 }
 
 /* Click handling for the keyboard widget, the speaker icon and -/+
- * buttons, plus the restore button that reappears while the terminal window
- * is minimized. A click on "EN" switches to Spanish and a click on "ES"
+ * buttons, plus the start button and one button per window. A click on "EN" switches to Spanish and a click on "ES"
  * switches back to English. A click on the theme name cycles etc/themes. */
 static void taskbar_handle_click(int mx, int my) {
     unsigned v;
     static int spk_saved_valid;
     static unsigned spk_saved_vol;
-    int y = fb_height - FONT_H;
-    if (my < y || my >= y + FONT_H) return;
-    if (term_minimized &&
-        mx >= tb_restore_x && mx < tb_restore_x + tb_restore_w) {
-        vga_fb_toggle_minimize();
+    int y = fb_height - TASKBAR_H;
+    int i;
+    if (my < y || my >= y + TASKBAR_H) return;
+    taskbar_layout();
+    if (mx < tb_start_x + tb_start_w) {
+        startmenu_toggle();
+        return;
+    }
+    for (i = 0; i < WM_MAX_TERMS; i++) {
+        if (tb_term_w[i] <= 0 || mx < tb_term_x[i] || mx >= tb_term_x[i] + tb_term_w[i]) continue;
+        if (wm_focus != i) vga_fb_focus_id(i);
+        else if (term_minimized || !vga_fb_gfx_mode) vga_fb_toggle_minimize();
+        if (term_minimized && wm_focus == i && vga_fb_gfx_mode) vga_fb_toggle_minimize();
         return;
     }
     /* Running-app button: focus the graphics window, which redraws it on
      * top through the persistent layer — the buried app comes back. */
-    taskbar_layout();
     if (vga_fb_gfx_mode && tb_gfx_w > 0 &&
         mx >= tb_gfx_x && mx < tb_gfx_x + tb_gfx_w) {
         int before = wm_focus;
@@ -3349,13 +3580,13 @@ static void taskbar_handle_click(int mx, int my) {
     if (mx >= tb_kbd_x && mx < tb_kbd_x + TASKBAR_KBD_W) {
         kbd_toggle_layout();
         taskbar_render();
-        cursor_note_repaint(0, y, fb_width, FONT_H);
+        cursor_note_repaint(0, y, fb_width, TASKBAR_H);
         return;
     }
     if (mx >= tb_theme_x && mx < tb_theme_x + TASKBAR_THEME_W) {
         taskbar_theme_cycle();
         taskbar_render();
-        cursor_note_repaint(0, y, fb_width, FONT_H);
+        cursor_note_repaint(0, y, fb_width, TASKBAR_H);
         return;
     }
     if (mx >= tb_spk_x && mx < tb_spk_x + TASKBAR_ICON_W) {
@@ -3468,15 +3699,92 @@ static int term_paintable(void) {
     return !term_minimized && !gfx_covers_screen();
 }
 
+/** Docstring: 1 when a visible graphics window overlaps the live terminal.
+ * Graphics windows always stack above terminals, so a terminal repaint
+ * must not reach the pixels they own. */
+static int term_under_gfx(void) {
+    wm_rect_t t, g;
+    if (!vga_fb_gfx_mode || gfx_hidden || !gfx_view_valid) return 0;
+    t.x = term_px_x;
+    t.y = term_px_y;
+    t.w = term_px_w + SCROLLBAR_W;
+    t.h = term_px_h + TITLE_H;
+    g.x = gfx_view.frame.x;
+    g.y = gfx_view.frame.y;
+    g.w = gfx_view.frame.w;
+    g.h = gfx_view.frame.h;
+    return wm_rect_overlap(&t, &g);
+}
+
+/** Docstring: Open a terminal repaint. Returns 0 when nothing covers the
+ * terminal (paint straight through), 1 when the repaint goes to the shadow
+ * and term_paint_end presents the uncovered part, and -1 when the terminal
+ * is covered and there is no shadow to compose in, or the start menu is
+ * open above it, so the repaint must be
+ * skipped; the next desktop paint shows the text. A paint nested in a
+ * desktop composition goes straight through: graphics land after it. */
+static int term_paint_begin(void) {
+    if (fb_compose_depth > 0) return 0;
+    if (startmenu_is_open()) return -1;
+    if (!term_under_gfx()) return 0;
+    return strip_compose_begin() ? 1 : -1;
+}
+
+/** Docstring: Close a terminal repaint of one rect, which must have been
+ * painted whole: the bands around the graphics frame reach the screen. */
+static void term_paint_end(int state, int x, int y, int w, int h) {
+    wm_rect_t t, g, part[WM_RECT_SUB_MAX];
+    int n, i;
+    if (state != 1) return;
+    t.x = x;
+    t.y = y;
+    t.w = w;
+    t.h = h;
+    g.x = gfx_view.frame.x;
+    g.y = gfx_view.frame.y;
+    g.w = gfx_view.frame.w;
+    g.h = gfx_view.frame.h;
+    n = wm_rect_subtract(&t, &g, part);
+    if (n == 0) {
+        strip_compose_end(1, 0, 0, 0, 0);
+        return;
+    }
+    for (i = 0; i < n; i++) {
+        if (i > 0 && !strip_compose_begin()) return;
+        strip_compose_end(1, part[i].x, part[i].y, part[i].w, part[i].h);
+    }
+}
+
 static void term_render(void) {
     int top = disp_top();
     int v;
+    int state;
+    term_stale = 0;
+    term_drawn_at = (unsigned long)sys_ticks;
     if (!term_paintable()) return;
+    state = term_paint_begin();
+    if (state < 0) return;
     if (!chrome_term_fill())
         vga_fb_rect(term_px_x, term_content_y(), term_px_w, term_px_h, COL_TERMINAL);
     for (v = 0; v < term_rows; v++)
         render_row(v, top + v);
     draw_scrollbar();
+    term_paint_end(state, term_px_x, term_content_y(), term_px_w + SCROLLBAR_W, term_px_h);
+}
+
+/** Docstring: Repaint after output that moved the text, or leave it for the
+ * next flush when the last repaint is too recent for anyone to have seen. */
+static void term_render_paced(void) {
+    if ((unsigned long)sys_ticks - term_drawn_at < TERM_SCROLL_TICKS) term_stale = 1;
+    else term_render();
+}
+
+int vga_fb_term_stale(int now) {
+    return term_stale && (now || (unsigned long)sys_ticks - term_drawn_at >= TERM_SCROLL_TICKS);
+}
+
+void vga_fb_term_flush(void) {
+    if (term_stale) term_render();
 }
 
 /** Docstring: Clear the focused terminal view: drop the logical-line ring
@@ -3507,6 +3815,10 @@ static void term_render_active(void) {
     int v0 = abs_active - top;
     int v;
     if (!term_paintable()) return;
+    if (fb_compose_depth == 0 && (startmenu_is_open() || term_under_gfx())) {
+        term_render();
+        return;
+    }
     if (v0 < 0) v0 = 0;
     if (v0 >= term_rows) v0 = term_rows - 1;
     for (v = v0; v < term_rows; v++)
@@ -3526,13 +3838,18 @@ static void term_draw_cell(int col) {
     int cl = col % term_cols;
     int abs = active_start + crow;
     int vrow = abs - top;
+    int state;
     if (!term_paintable()) return;
     if (vrow < 0 || vrow >= term_rows) return;
+    state = term_paint_begin();
+    if (state < 0) return;
     char ch = (col < act_len) ? act[col] : ' ';
     int is_cur = (term_cursor_col == col);
     vga_fb_char(cl, vrow, ch,
                 is_cur ? COL_TERMINAL : COL_TERM_TXT,
                 is_cur ? COL_TERM_CUR : COL_TERMINAL);
+    term_paint_end(state, term_px_x + cl * FONT_W, term_content_y() + vrow * term_ch,
+                   FONT_W, term_ch);
 }
 
 /* Emit one character into the logical terminal. The active line is the only
@@ -3578,7 +3895,7 @@ void vga_fb_putc_term(char c) {
         act_len = 0;
         act[0] = '\0';
         disp_off = 0;
-        if (evicted || total_rows() != rows_before) term_render();
+        if (term_stale || evicted || total_rows() != rows_before) term_render_paced();
         else term_render_active();
         return;
     }
@@ -3587,7 +3904,7 @@ void vga_fb_putc_term(char c) {
         if (act_len > 0) act_len--;
         act[act_len] = '\0';
         disp_off = 0;
-        if (total_rows() != rows_before) term_render();
+        if (term_stale || total_rows() != rows_before) term_render();
         else term_render_active();
         return;
     }
@@ -3598,8 +3915,8 @@ void vga_fb_putc_term(char c) {
             act[act_len] = '\0';
         }
         disp_off = 0;
-        if (total_rows() != rows_before) {
-            term_render();          /* wrap changed the row count: full repaint */
+        if (term_stale || total_rows() != rows_before) {
+            term_render_paced();    /* wrap changed the row count: full repaint */
         } else {
             /* Revert the previous cursor cell, then paint the new char cell. */
             if (term_cursor_col >= 0 && term_cursor_col < old_len)
@@ -3706,7 +4023,7 @@ static int jelly_rect(int *x, int *y, int *w, int *h)
         *x = term_px_x;
         *y = term_px_y;
         *w = term_px_w + SCROLLBAR_W;
-        *h = term_px_h + FONT_H;
+        *h = term_px_h + TITLE_H;
         return 1;
     }
     if (jelly_kind == JELLY_GFX && vga_fb_gfx_mode && !gfx_hidden && gfx_view_valid &&
@@ -3935,7 +4252,7 @@ void vga_fb_draw_desktop(void) {
     desktop_shortcuts_load();
     desktop_shortcuts_draw();
     taskbar_render();
-    chrome_profile_card();
+    if (!card_hidden) chrome_profile_card();
     for (i = 0; i < wm_nterms && i < WM_MAX_TERMS; i++)
         present[i] = twins[i].present;
     focus_term = (wm_focus == WM_FOCUS_GFX) ? cur : wm_focus;
@@ -3948,7 +4265,7 @@ void vga_fb_draw_desktop(void) {
         term_recalc();
         if (!term_minimized) {
             int win_w = term_px_w + SCROLLBAR_W;
-            int win_h = term_px_h + FONT_H;
+            int win_h = term_px_h + TITLE_H;
             chrome_shadow(term_px_x, term_px_y, win_w, win_h);
             chrome_win_capture(plan[i].id, term_px_x, term_px_y, win_w, win_h);
             chrome_tint_capture(plan[i].id, term_px_x, term_content_y(), term_px_w, term_px_h);
@@ -3962,6 +4279,7 @@ void vga_fb_draw_desktop(void) {
     tw_unpark(cur);
     gfx_frame_dirty = 1;
     gfx_keep_restore();
+    startmenu_draw();
     jelly_armed = 0;
     if (owner && !fb_hold_present)
         jelly_arm();
@@ -4019,7 +4337,7 @@ static void gfx_view_in_rect(const wm_gfxview_rect_t *r, int titled, wm_gfxview_
     wm_gfxview_rect_t area;
     v->mode = gfx_view_mode;
     v->frame = *r;
-    v->title_h = (titled && r->h > 2 * FONT_H) ? FONT_H : 0;
+    v->title_h = (titled && r->h > 2 * TITLE_H) ? TITLE_H : 0;
     area.x = r->x;
     area.y = r->y + v->title_h;
     area.w = r->w;
@@ -4086,9 +4404,9 @@ static void gfx_taskbar_rect(wm_gfxview_rect_t *r)
 {
     taskbar_layout();
     r->x = tb_gfx_x;
-    r->y = fb_height - FONT_H;
+    r->y = fb_height - TASKBAR_H;
     r->w = tb_gfx_w > 0 ? tb_gfx_w : FONT_W;
-    r->h = FONT_H;
+    r->h = TASKBAR_H;
 }
 
 /** Docstring: Glide from a previous frame to the view the current state
@@ -4254,17 +4572,17 @@ static void term_toggle_minimize(void) {
     int tx, ty;
     term_recalc();
     taskbar_layout();
-    tx = tb_restore_x + tb_restore_w / 2;
-    ty = fb_height - FONT_H / 2;
+    tx = tb_term_x[wm_term] + tb_term_w[wm_term] / 2;
+    ty = fb_height - TASKBAR_H / 2;
     if (!term_minimized)
-        fx_plan_genie(term_px_x, term_px_y, term_px_w + SCROLLBAR_W, term_px_h + FONT_H, tx, ty, 0);
+        fx_plan_genie(term_px_x, term_px_y, term_px_w + SCROLLBAR_W, term_px_h + TITLE_H, tx, ty, 0);
     fx_old = fx_start_full();
     term_minimized = !term_minimized;
     if (term_minimized) term_fullscreen = 0;
     disp_off = 0;
     if (!term_minimized) {
         term_recalc();
-        fx_plan_genie(term_px_x, term_px_y, term_px_w + SCROLLBAR_W, term_px_h + FONT_H, tx, ty, 1);
+        fx_plan_genie(term_px_x, term_px_y, term_px_w + SCROLLBAR_W, term_px_h + TITLE_H, tx, ty, 1);
     }
     vga_fb_draw_desktop();
     fx_finish_full(fx_old);
@@ -4321,10 +4639,10 @@ static void gfx_snap(int zone) {
 static void term_close_default(void) {
     term_minimized = 0;
     term_fullscreen = 0;
-    term_sz_cols = WIN_DEF_COLS;
-    term_sz_rows = WIN_DEF_ROWS;
+    term_sz_cols = term_def_cols;
+    term_sz_rows = term_def_rows;
     term_x = WIN_DEF_X;
-    term_y = WIN_DEF_Y;
+    term_y = WIN_DEF_Y_PX / term_ch;
     disp_off = 0;
     vga_fb_draw_desktop();
 }
@@ -4369,13 +4687,13 @@ void vga_fb_move_terminal(int dx, int dy) {
     if (dx == 0 && dy == 0) {
         /* Reset to default position */
         term_fullscreen = 0;
-        term_x = WIN_DEF_X; term_y = WIN_DEF_Y;
+        term_x = WIN_DEF_X; term_y = WIN_DEF_Y_PX / term_ch;
         disp_off = 0;
         vga_fb_draw_desktop();
         return;
     }
     int max_x = (fb_width - SCROLLBAR_W) / FONT_W - term_cols;
-    int max_y = (fb_height - 2 * FONT_H) / FONT_H - term_rows;
+    int max_y = (fb_height - DESK_RESERVED_H) / term_ch - term_rows;
     int nx = term_x + dx;
     int ny = term_y + dy;
     if (nx < 0) nx = 0;
@@ -4385,7 +4703,7 @@ void vga_fb_move_terminal(int dx, int dy) {
     if (nx == term_x && ny == term_y) return;
     term_x = nx; term_y = ny;
     term_px_x = term_x * FONT_W;
-    term_px_y = term_y * FONT_H;
+    term_px_y = term_y * term_ch;
     vga_fb_draw_desktop();
 }
 
@@ -4398,7 +4716,7 @@ static int term_max_cols(void) {
     return m > TERM_MAX_COLS ? TERM_MAX_COLS : m;
 }
 static int term_max_rows(void) {
-    int m = (fb_height - 2 * FONT_H) / FONT_H;
+    int m = (fb_height - DESK_RESERVED_H) / term_ch;
     return m > TERM_MAX_ROWS ? TERM_MAX_ROWS : m;
 }
 
@@ -4465,10 +4783,10 @@ void vga_fb_reset_default(void) {
         gfx_frame_dirty = 1;
     }
     term_fullscreen = 0;
-    term_sz_cols = WIN_DEF_COLS;
-    term_sz_rows = WIN_DEF_ROWS;
+    term_sz_cols = term_def_cols;
+    term_sz_rows = term_def_rows;
     term_x = WIN_DEF_X;
-    term_y = WIN_DEF_Y;
+    term_y = WIN_DEF_Y_PX / term_ch;
     term_finish_layout();
 }
 
@@ -4477,19 +4795,19 @@ void vga_fb_reset_default(void) {
  * the window stays under the pointer instead of jumping to the mouse origin. */
 static void vga_fb_drag_terminal(int mx, int my, int grab_cx) {
     int max_x = (fb_width - SCROLLBAR_W) / FONT_W - term_cols;
-    int max_y = (fb_height - 2 * FONT_H) / FONT_H - term_rows;
+    int max_y = (fb_height - DESK_RESERVED_H) / term_ch - term_rows;
     int nx = mx / FONT_W - grab_cx;
-    int ny = my / FONT_H;
+    int ny = my / term_ch;
     if (nx < 0) nx = 0;
     if (ny < 0) ny = 0;
     if (nx > max_x) nx = max_x;
     if (ny > max_y) ny = max_y;
     if (nx == term_x && ny == term_y) return;
-    jelly_begin(JELLY_TERM, grab_cx * FONT_W, FONT_H / 2);
-    jelly_kick(nx * FONT_W - term_px_x, ny * FONT_H - term_px_y);
+    jelly_begin(JELLY_TERM, grab_cx * FONT_W, TITLE_H / 2);
+    jelly_kick(nx * FONT_W - term_px_x, ny * term_ch - term_px_y);
     term_x = nx; term_y = ny;
     term_px_x = term_x * FONT_W;
-    term_px_y = term_y * FONT_H;
+    term_px_y = term_y * term_ch;
     jelly_advance();
     vga_fb_draw_desktop();
 }
@@ -4513,9 +4831,14 @@ static uint8_t *wall_native;
 static int wall_cw, wall_ch, wall_bpx;
 static int wall_tried;
 
+static char wall_name[SET_VALUE_MAX] = WALLPAPER_NAME;
+
+const char *vga_fb_wallpaper_name(void) { return wall_name; }
+
 static void wallpaper_ensure(void) {
     int w, h, ch, x, y;
     int bpx = fb_bytes_per_pixel();
+    char path[sizeof(WALLPAPER_DIR) + SET_VALUE_MAX];
     unsigned char *img;
     uint8_t *cache;
     unsigned long npix;
@@ -4525,7 +4848,8 @@ static void wallpaper_ensure(void) {
     npix = (unsigned long)fb_width * (unsigned long)fb_height;
     if (npix == 0 || npix > 4194304UL)
         return;
-    img = stbi_load_file(WALLPAPER_PATH, &w, &h, &ch, 4);
+    ksprintf(path, "%s%s", WALLPAPER_DIR, wall_name);
+    img = stbi_load_file(path, &w, &h, &ch, 4);
     if (!img)
         return;
     if (w <= 0 || h <= 0) {
@@ -4568,6 +4892,26 @@ static void wallpaper_ensure(void) {
 static int wallpaper_usable(void) {
     return wall_native && wall_cw == fb_width && wall_ch == fb_height &&
            wall_bpx == fb_bytes_per_pixel();
+}
+
+int vga_fb_wallpaper_set(const char *name) {
+    char old_name[SET_VALUE_MAX];
+    uint8_t *old = wall_native;
+    int tried = wall_tried;
+    if (kstrcmp(name, wall_name) == 0) return 0;
+    if (kstrlen(name) >= sizeof(wall_name)) return -1;
+    kmemcpy(old_name, wall_name, sizeof(old_name));
+    kmemcpy(wall_name, name, kstrlen(name) + 1);
+    wall_tried = 0;
+    wallpaper_ensure();
+    if (wall_tried && wall_native == old) {
+        kmemcpy(wall_name, old_name, sizeof(old_name));
+        wall_tried = tried;
+        return -1;
+    }
+    if (old) kfree(old);
+    if (vga_fb_active) vga_fb_draw_desktop();
+    return 0;
 }
 
 static void wallpaper_draw(void) {
@@ -4696,6 +5040,8 @@ static const uint8_t *icon_decode(const char *path) {
 /* Expand an embedded index icon (desktop_icons.h, transparent 0) to RGBA
  * through the icon palette, so fallback art follows the same draw path as
  * decoded PNGs. Returns a heap buffer or 0 when exhausted. */
+const unsigned char *vga_fb_icon(const char *path) { return icon_decode(path); }
+
 static const uint8_t *icon_embedded_rgba(const uint8_t *idx) {
     uint8_t *out;
     int i;
@@ -4725,7 +5071,62 @@ static int dock_cell_w;
 
 /* Width (px) one label occupies (FONT_W per character). */
 static int dock_label_px(const struct desktop_shortcut *sc) {
-    return (int)kstrlen(sc->name) * FONT_W;
+    return ui_text_width(sc->name);
+}
+
+static int dock_hidden;
+int vga_fb_dock_shown(void) { return !dock_hidden; }
+void vga_fb_dock_show(int on) {
+    dock_hidden = !on;
+    if (vga_fb_active) vga_fb_draw_desktop();
+}
+
+int vga_fb_card_shown(void) { return !card_hidden; }
+void vga_fb_card_show(int on) {
+    card_hidden = !on;
+    if (vga_fb_active) vga_fb_draw_desktop();
+}
+
+/** Docstring: Terminal text colours in the order of the terminal_color
+ * setting, each with its text cursor. */
+static const uint8_t term_colors[][2][3] = {
+    { {   0, 220,   0 }, {   0, 160,   0 } },
+    { { 225, 225, 225 }, { 160, 160, 160 } },
+    { { 255, 176,   0 }, { 190, 130,   0 } },
+    { { 120, 190, 255 }, {  80, 130, 190 } }
+};
+static int term_color;
+int vga_fb_term_color_get(void) { return term_color; }
+void vga_fb_term_color(int choice) {
+    if (choice < 0 || choice >= (int)(sizeof(term_colors) / sizeof(term_colors[0]))) return;
+    term_color = choice;
+    kmemcpy(desk_pal[COL_TERM_TXT], term_colors[choice][0], sizeof(desk_pal[0]));
+    kmemcpy(desk_pal[COL_TERM_CUR], term_colors[choice][1], sizeof(desk_pal[0]));
+    if (!vga_fb_active) return;
+    vga_fb_set_palette();
+    vga_fb_draw_desktop();
+}
+
+int vga_fb_term_font_get(void) { return term_ch == FONT_H; }
+void vga_fb_term_font(int small) {
+    int old = term_ch, i;
+    term_ch = small ? FONT_H : (int)TERM_FONT_H;
+    term_y = term_y * old / term_ch;
+    for (i = 0; i < WM_MAX_TERMS; i++) twins[i].y = twins[i].y * old / term_ch;
+    if (vga_fb_active) term_finish_layout();
+}
+
+void vga_fb_term_default(int cols, int rows) {
+    int i;
+    term_def_cols = term_sz_cols = cols;
+    term_def_rows = term_sz_rows = rows;
+    for (i = 0; i < WM_MAX_TERMS; i++) {
+        twins[i].sz_cols = cols;
+        twins[i].sz_rows = rows;
+    }
+    if (!vga_fb_active) return;
+    term_fullscreen = 0;
+    term_finish_layout();
 }
 
 /* Dock layout: one centred row just above the taskbar. Every shortcut owns a
@@ -5047,8 +5448,7 @@ static void dock_paint_icon(int i, int hover, int size) {
     {
         int label_w = dock_label_px(sc);
         int lx = cl + (dock_cell_w - label_w) / 2;
-        text_px(lx, sc->y + ICON_H + DOCK_LABEL_GAP, sc->name,
-                COL_TASKBAR_TXT, fb_bpp == 8 ? COL_SHADOW : TEXT_BG_NONE);
+        ui_text(lx, sc->y + ICON_H + DOCK_LABEL_GAP, 0, sc->name, fb_pack_idx(COL_TASKBAR_TXT));
     }
 }
 
@@ -5086,7 +5486,7 @@ static void dock_paint_backing(int x0, int y0, int dock_w, int dock_h, int with_
 void desktop_shortcuts_draw(void) {
     int dock_w, dock_h, x0, y0, hover;
     shortcuts_layout();
-    if (shortcut_count <= 0) return;
+    if (dock_hidden || shortcut_count <= 0) return;
     /* Dock bar: crystal backing over the wallpaper, Mac style. Only every
      * other pixel is painted, so the wallpaper shows through the bar. */
     dock_w = shortcut_count * dock_cell_w + 2 * DOCK_PAD_X;
@@ -5160,6 +5560,16 @@ static void strip_compose_end(int owner, int x, int y, int w, int h) {
     }
 }
 
+void vga_fb_overlay_paint(int x, int y, int w, int h, void (*paint)(void)) {
+    int owner;
+    irqflags_t flags = spin_save_irq();
+    cursor_erase();
+    owner = strip_compose_begin();
+    paint();
+    strip_compose_end(owner, x, y, w, h);
+    spin_restore_irq(flags);
+}
+
 /* Hover repaint without the fullscreen flash: erase only the dock strip
  * (bar plus the overflow the magnified icons rise into), restore the
  * crystal and repaint the icons at the new hover sizes. No clear, no
@@ -5174,7 +5584,7 @@ static void dock_paint_hover(int hover) {
     int bouncing = dock_bounce_live();
     int owner;
     shortcuts_layout();
-    if (shortcut_count <= 0) return;
+    if (dock_hidden || shortcut_count <= 0) return;
     dock_w = shortcut_count * dock_cell_w + 2 * DOCK_PAD_X;
     dock_h = ICON_H + DOCK_LABEL_GAP + ICON_LABEL_H + 2 * DOCK_PAD_Y;
     x0 = (fb_width - dock_w) / 2;
@@ -5223,6 +5633,7 @@ static const uint8_t *gfx_task_icon(void) {
 }
 
 const char *desktop_shortcuts_hit_test(int mx, int my) {
+    if (dock_hidden) return 0;
     shortcuts_layout();
     for (int i = 0; i < shortcut_count; i++) {
         struct desktop_shortcut *sc = &shortcuts[i];
@@ -5261,7 +5672,8 @@ static int mouse_focus_topmost(int mx, int my)
     return 0;
 }
 
-/** Docstring: Scroll the focused terminal from a wheel sample. */
+/** Docstring: Scroll the focused terminal from a wheel sample: a negative
+ * one is the wheel turned up, towards older text. */
 static void mouse_apply_wheel(int wheel, int step)
 {
     int tr;
@@ -5269,7 +5681,7 @@ static void mouse_apply_wheel(int wheel, int step)
     if (wheel == 0 || term_minimized || wm_focus == WM_FOCUS_GFX) return;
     tr = total_rows();
     max_off = tr > term_rows ? tr - term_rows : 0;
-    if (wheel > 0)
+    if (wheel < 0)
         disp_off += step;
     else
         disp_off -= step;
@@ -5396,8 +5808,13 @@ static void mouse_scrollbar(const wm_geom_config_t *gcfg, int mx, int my)
  * yields; it ticks at the ISR's cadence and stands down whenever the ISR
  * owns the desktop, so the two never run the tick concurrently. */
 void vga_fb_wait_tick(void) {
+    if (!user_program_active) vga_fb_poll_tick();
+}
+
+void vga_fb_poll_tick(void) {
     static unsigned long last;
-    if (!vga_fb_active || user_program_active) return;
+    if (!vga_fb_active) return;
+    console_flush(0);
     if ((unsigned long)sys_ticks - last < DESKTOP_TICK_INTERVAL) return;
     last = (unsigned long)sys_ticks;
     vga_fb_mouse_tick();
@@ -5412,7 +5829,18 @@ void vga_fb_mouse_tick(void) {
     int win_w = term_px_w + SCROLLBAR_W;
     int gfx_cursor;
 
-    if (!mouse_state.present) return;
+    console_flush(0);
+    {
+        char launch[STARTMENU_CMD_MAX];
+        if (startmenu_take(launch, sizeof(launch))) {
+            desktop_launch(launch);
+            return;
+        }
+    }
+    if (!mouse_state.present) {
+        if (!gfx_covers_screen()) taskbar_tick();
+        return;
+    }
 
     /* Single cursor owner: while a graphics program owns the display the
      * present path (blit_gfx_buf) is the sole cursor painter. The tick
@@ -5425,6 +5853,24 @@ void vga_fb_mouse_tick(void) {
      * themselves); anywhere else the invalidation is gated off. */
     gfx_cursor = vga_fb_gfx_mode;
     gfx_cursor_follow_idle();
+
+    /* The open start menu takes the pointer whole: every click either picks
+     * something on it or dismisses it. */
+    if (startmenu_is_open()) {
+        int wheel;
+        irqflags_t flags = spin_save_irq();
+        wheel = mouse_state.wheel;
+        mouse_state.wheel = 0;
+        spin_restore_irq(flags);
+        wm_clamp_point(&mouse_state.x, &mouse_state.y, fb_width, fb_height);
+        if (!gfx_covers_screen()) taskbar_tick();
+        startmenu_pointer(mouse_state.x, mouse_state.y, wheel,
+                          wm_is_click_edge(&ecfg, (int)tb_prev_buttons, mouse_state.buttons));
+        tb_prev_buttons = (unsigned)(mouse_state.buttons & 1);
+        wm_skip_drag = 1;
+        cursor_move(mouse_state.x, mouse_state.y);
+        return;
+    }
 
     /* A fullscreen graphics window owns every pixel and every click: no
      * taskbar widget, dock icon, terminal title or scrollbar lies under
@@ -5690,6 +6136,7 @@ void vga_fb_init(void) {
         gfx_pal[i * 3 + 1] = (unsigned char)i;
         gfx_pal[i * 3 + 2] = (unsigned char)i;
     }
+    startmenu_init();
     vga_fb_active = 1;
     vga_fb_mouse_init();
     /* Boot melt: the desktop scrolls down over black like a DOOM level

@@ -18,9 +18,9 @@ flowchart LR
     n_progs_doomgeneric_doomgeneric_sosox_c__DG_Init(["DG_Init"])
     n_progs_doomgeneric_doomgeneric_sosox_c__enable_raw_mode(["enable_raw_mode"])
     n_progs_doomgeneric_doomgeneric_sosox_c__DG_DrawFrame(["DG_DrawFrame"])
-    n_kernel_string_c__memcpy["string.memcpy"]
+    n_arch_arm64_libc_string_h__memcpy["string.memcpy"]
     n_progs_doomgeneric_doomgeneric_sosox_c__DG_Init --> n_progs_doomgeneric_doomgeneric_sosox_c__enable_raw_mode
-    n_progs_doomgeneric_doomgeneric_sosox_c__DG_DrawFrame -.-> n_kernel_string_c__memcpy
+    n_progs_doomgeneric_doomgeneric_sosox_c__DG_DrawFrame -.-> n_arch_arm64_libc_string_h__memcpy
 ```
 
 ## Functions
@@ -75,7 +75,7 @@ void DG_Init()
 void DG_DrawFrame()
 ```
 
-*Calls:* [`memcpy`](kernel.string.c.md#memcpy)
+*Calls:* [`memcpy`](arch.arm64.libc.string.h.md#memcpy)
 
 ---
 

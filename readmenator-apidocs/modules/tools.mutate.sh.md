@@ -28,7 +28,7 @@ usage()
 
 ### `restore_sources`
 
-`function` | [tools/mutate.sh:144](../../tools/mutate.sh#L144)
+`function` | [tools/mutate.sh:145](../../tools/mutate.sh#L145)
 
 ```bash
 restore_sources()
@@ -40,7 +40,7 @@ restore_sources()
 
 ### `cleanup`
 
-`function` | [tools/mutate.sh:151](../../tools/mutate.sh#L151)
+`function` | [tools/mutate.sh:152](../../tools/mutate.sh#L152)
 
 ```bash
 cleanup()
@@ -54,7 +54,7 @@ cleanup()
 
 ### `record`
 
-`function` | [tools/mutate.sh:616](../../tools/mutate.sh#L616)
+`function` | [tools/mutate.sh:646](../../tools/mutate.sh#L646)
 
 ```bash
 record()
@@ -66,7 +66,7 @@ record()
 
 ### `find_index`
 
-`function` | [tools/mutate.sh:622](../../tools/mutate.sh#L622)
+`function` | [tools/mutate.sh:652](../../tools/mutate.sh#L652)
 
 ```bash
 find_index()

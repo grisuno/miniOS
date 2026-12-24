@@ -20,6 +20,17 @@ classDiagram
     <<struct>> thread_result
 ```
 
+## Call Graph
+
+Solid arrows stay in this module, dashed arrows leave it.
+
+```mermaid
+flowchart LR
+    n_progs_src_lxabi_c__process(["process"])
+    n_arch_arm64_libc_stdlib_h__abort["stdlib.abort"]
+    n_progs_src_lxabi_c__process -.-> n_arch_arm64_libc_stdlib_h__abort
+```
+
 ## Structs
 
 <a id="thread_result"></a>
@@ -67,6 +78,8 @@ typedef struct thread_result { long tls_seen;
 | `panic` | `never a kernel` |  |  |
 
 **Returns:** `*`
+
+*Calls:* [`abort`](arch.arm64.libc.stdlib.h.md#abort)
 
 ---
 

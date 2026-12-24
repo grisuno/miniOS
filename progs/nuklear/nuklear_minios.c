@@ -22,38 +22,40 @@
 #include <math.h>
 
 #include "nuklear_minios.h"
+#include "minios_call.h"
 
 /* glibc program name for the mailbox box (GNU extension). */
 extern char *program_invocation_short_name;
 #include "nk_palette.h"
 #include "utf8.h"
+#include "../../headers/ui_font.h"
 #include "wl/wl_mbox.h"
 #include "wl/wl_client.h"
 
 /* ---- MiniOS syscalls (canonical table from minios_abi.h) ---- */
 long nk_sys_time_ms(void) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_TIME), "D"(0) : "rcx","r11","memory");
+    ret = minios_call1(MINIOS_SYS_TIME, 0);
     return ret;
 }
 long nk_sys_kbd(void) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_KBD), "D"(0) : "rcx","r11","memory");
+    ret = minios_call1(MINIOS_SYS_KBD, 0);
     return ret;
 }
 long nk_sys_palette(const unsigned char *pal) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_PALETTE), "D"(pal) : "rcx","r11","memory");
+    ret = minios_call1(MINIOS_SYS_PALETTE, pal);
     return ret;
 }
 long nk_sys_kbd_raw(int on) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_KBD_RAW), "D"((long)on) : "rcx","r11","memory");
+    ret = minios_call1(MINIOS_SYS_KBD_RAW, (long)on);
     return ret;
 }
 long nk_sys_getpid(void) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(39L) : "rcx","r11","memory");
+    ret = minios_call0(MINIOS_SYS_GETPID);
     return ret;
 }
 
@@ -116,14 +118,12 @@ long nk_sys_vga_mode(int on) {
     long ret;
     (void)on;
     if (nk_client_probe()) return 0;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_VGA_MODE), "D"((long)on) : "rcx","r11","memory");
+    ret = minios_call1(MINIOS_SYS_VGA_MODE, (long)on);
     return ret;
 }
 long nk_sys_fb_info(int *w, int *h, int *pitch) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret)
-                     : "a"(MINIOS_SYS_FB_INFO), "D"(w), "S"(h), "d"(pitch)
-                     : "rcx","r11","memory");
+    ret = minios_call4(MINIOS_SYS_FB_INFO, w, h, pitch, 0);
     return ret;
 }
 
@@ -137,11 +137,7 @@ static int nk_rgb_on = -1;
 
 static long nk_sys_fb_info_rgb(int *w, int *h, int *pitch, int *rgb) {
     long ret;
-    register long r10 __asm__("r10") = (long)rgb;
-    __asm__ volatile("syscall" : "=a"(ret)
-                     : "a"(MINIOS_SYS_FB_INFO), "D"(w), "S"(h), "d"(pitch),
-                       "r"(r10)
-                     : "rcx","r11","memory");
+    ret = minios_call4(MINIOS_SYS_FB_INFO, w, h, pitch, rgb);
     return ret;
 }
 
@@ -193,15 +189,14 @@ static void cur_bg_set(struct nk_color c) {
 }
 long nk_sys_mouse(int *xybw) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_MOUSE), "D"(xybw) : "rcx","r11","memory");
+    ret = minios_call1(MINIOS_SYS_MOUSE, xybw);
     return ret;
 }
 long nk_sys_mouse_badptr(void) {
     /* A kernel address (0x100000) is far outside the user window; the kernel
      * user_range_ok check must reject it with -EFAULT. */
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_MOUSE), "D"(0x100000L)
-                     : "rcx","r11","memory");
+    ret = minios_call1(MINIOS_SYS_MOUSE, 0x100000L);
     return ret;
 }
 static void nk_mirror_tick(void);
@@ -295,9 +290,9 @@ long nk_sys_nk_frame(int *origin) {
     /* Full color when the kernel maps it, indexed legacy otherwise: the
      * rasterizer wrote both buffers, so either present shows the same UI. */
     if (nk_rgb_available()) {
-        __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_GFX_PRESENT), "D"((long)MINIOS_GFX_BUF_NK_RGB), "S"(origin) : "rcx","r11","memory");
+        ret = minios_call2(MINIOS_SYS_GFX_PRESENT, (long)MINIOS_GFX_BUF_NK_RGB, origin);
     } else {
-        __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_GFX_PRESENT), "D"((long)MINIOS_GFX_BUF_NK), "S"(origin) : "rcx","r11","memory");
+        ret = minios_call2(MINIOS_SYS_GFX_PRESENT, (long)MINIOS_GFX_BUF_NK, origin);
     }
     if (ret == 0) nk_mirror_tick();
     return ret;
@@ -409,7 +404,7 @@ static void nk_mirror_tick(void) {
 }
 long nk_sys_gfx_set_title(const char *t) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_GFX_SET_TITLE), "D"(t) : "rcx","r11","memory");
+    ret = minios_call1(MINIOS_SYS_GFX_SET_TITLE, t);
     return ret;
 }
 
@@ -586,7 +581,12 @@ static void fill_poly(int *xs, int *ys, int n, int c) {
                                            (long)(yj - yi));
             }
         }
-        for (int k = 0; k < nh; k += 2)
+        for (int i = 1; i < nh; i++) {
+            int v = hits[i], j = i;
+            for (; j > 0 && hits[j - 1] > v; j--) hits[j] = hits[j - 1];
+            hits[j] = v;
+        }
+        for (int k = 0; k + 1 < nh; k += 2)
             for (int x = hits[k]; x <= hits[k+1] && x < clip_x + clip_w; x++)
                 px(x, y, c);
     }
@@ -615,6 +615,43 @@ static void draw_text(int x, int y, const char *s, int len, int fg, int bg) {
         }
         k += used;
         cell++;
+    }
+}
+
+/** Docstring: The desktop's interface face, shared by every app that asks
+ * for nk_ui_font(). blob is null until it loaded and validated. */
+static ui_font_t ui_face;
+static unsigned char ui_face_bytes[UI_FONT_MAX_BYTES];
+
+/** Docstring: One antialiased pixel of the current colour. The indexed twin
+ * takes the solid colour from half coverage up. */
+static void px_cover(int x, int y, int c, unsigned a) {
+    volatile uint8_t *d;
+    if (!a || x < clip_x || x >= clip_x + clip_w || y < clip_y || y >= clip_y + clip_h) return;
+    if (x < 0 || x >= NK_W || y < 0 || y >= NK_H) return;
+    if (a >= 128) fb[y * NK_W + x] = (uint8_t)c;
+    if (nk_rgb_on != 1) return;
+    d = fbrgb + ((y * NK_W) + x) * 3;
+    d[0] = (uint8_t)((d[0] * (255 - a) + (unsigned)cur_r * a + 127) / 255);
+    d[1] = (uint8_t)((d[1] * (255 - a) + (unsigned)cur_g * a + 127) / 255);
+    d[2] = (uint8_t)((d[2] * (255 - a) + (unsigned)cur_b * a + 127) / 255);
+}
+
+static void draw_ui_text(int x, int y, const char *s, int len, int fg) {
+    int k = 0;
+    while (k < len) {
+        unsigned long cp = 0;
+        unsigned adv = 0, gx, gy;
+        int used = utf8_next((const unsigned char *)s + k, len - k, &cp);
+        const unsigned char *g;
+        if (used <= 0) break;
+        g = ui_font_glyph(&ui_face, cp, &adv);
+        if (g)
+            for (gy = 0; gy < ui_face.height; gy++)
+                for (gx = 0; gx < adv; gx++)
+                    px_cover(x + (int)gx, y + (int)gy, fg, g[gy * adv + gx]);
+        x += (int)adv;
+        k += used;
     }
 }
 
@@ -786,7 +823,10 @@ void nk_rasterize(struct nk_context *ctx) {
                 cur_br = cur_r; cur_bg = cur_g; cur_bb = cur_b;
             }
             cur_r = fr; cur_g = fgg; cur_b = fbb;
-            draw_text(c->x, c->y, c->string, c->length, fg, bg);
+            if (c->font && c->font->userdata.ptr == &ui_face)
+                draw_ui_text(c->x, c->y, c->string, c->length, fg);
+            else
+                draw_text(c->x, c->y, c->string, c->length, fg, bg);
             break;
         }
         case NK_COMMAND_IMAGE: {
@@ -827,6 +867,37 @@ struct nk_user_font nk_minios_font(void) {
     f.userdata = nk_handle_id(0);
     f.height = 8.0f;
     f.width = nk_minios_font_width;
+    return f;
+}
+
+static float nk_ui_font_width(nk_handle handle, float height, const char *text, int len) {
+    int k = 0, w = 0;
+    (void)handle; (void)height;
+    while (k < len) {
+        unsigned long cp = 0;
+        unsigned adv = 0;
+        int used = utf8_next((const unsigned char *)text + k, len - k, &cp);
+        if (used <= 0) break;
+        if (ui_font_glyph(&ui_face, cp, &adv)) w += (int)adv;
+        k += used;
+    }
+    return (float)w;
+}
+
+struct nk_user_font nk_ui_font(void) {
+    struct nk_user_font f = nk_minios_font();
+    if (!ui_face.blob) {
+        FILE *fh = fopen("/" UI_FONT_PATH, "rb");
+        if (fh) {
+            size_t n = fread(ui_face_bytes, 1, sizeof(ui_face_bytes), fh);
+            fclose(fh);
+            ui_font_parse(ui_face_bytes, n, &ui_face);
+        }
+    }
+    if (!ui_face.blob) return f;
+    f.userdata = nk_handle_ptr(&ui_face);
+    f.height = (float)ui_face.height;
+    f.width = nk_ui_font_width;
     return f;
 }
 
@@ -959,7 +1030,7 @@ static void nk_client_poll(struct nk_context *ctx) {
     if (dw != 0) {
         struct nk_vec2 scroll;
         scroll.x = 0;
-        scroll.y = (float)dw;
+        scroll.y = (float)-dw;
         nk_input_scroll(ctx, scroll);
     }
 }
@@ -997,7 +1068,7 @@ void nk_poll_input(struct nk_context *ctx) {
         if (mouse[3]) {
             struct nk_vec2 scroll;
             scroll.x = 0;
-            scroll.y = (float)mouse[3];
+            scroll.y = (float)-mouse[3];
             nk_input_scroll(ctx, scroll);
         }
     }

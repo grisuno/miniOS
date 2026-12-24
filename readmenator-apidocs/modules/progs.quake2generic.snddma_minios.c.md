@@ -16,13 +16,17 @@ Solid arrows stay in this module, dashed arrows leave it.
 ```mermaid
 flowchart LR
     n_progs_quake2generic_snddma_minios_c__SNDDMA_Init(["SNDDMA_Init"])
-    n_kernel_string_c__memset["string.memset"]
+    n_arch_arm64_libc_stdlib_h__malloc["stdlib.malloc"]
+    n_arch_arm64_libc_string_h__memset["string.memset"]
     n_progs_quake2generic_snddma_minios_c__SNDDMA_Shutdown(["SNDDMA_Shutdown"])
+    n_arch_arm64_libc_stdlib_h__free["stdlib.free"]
     n_headers_sched_h__bytes["sched.bytes"]
     n_progs_quake2generic_snddma_minios_c__q2snd_probe(["q2snd_probe"])
     n_headers_kernel_h__refused["kernel.refused"]
     n_tools_update_sources_py__GitResult_ok["update_sources.GitResult.ok"]
-    n_progs_quake2generic_snddma_minios_c__SNDDMA_Init -.-> n_kernel_string_c__memset
+    n_progs_quake2generic_snddma_minios_c__SNDDMA_Init -.-> n_arch_arm64_libc_stdlib_h__malloc
+    n_progs_quake2generic_snddma_minios_c__SNDDMA_Init -.-> n_arch_arm64_libc_string_h__memset
+    n_progs_quake2generic_snddma_minios_c__SNDDMA_Shutdown -.-> n_arch_arm64_libc_stdlib_h__free
     n_progs_quake2generic_snddma_minios_c__SNDDMA_Shutdown -.-> n_headers_sched_h__bytes
     n_progs_quake2generic_snddma_minios_c__q2snd_probe -.-> n_headers_kernel_h__refused
     n_progs_quake2generic_snddma_minios_c__q2snd_probe -.-> n_tools_update_sources_py__GitResult_ok
@@ -42,7 +46,7 @@ qboolean SNDDMA_Init(void)
 
 **Returns:** `qboolean`
 
-*Calls:* [`memset`](kernel.string.c.md#memset)
+*Calls:* [`malloc`](arch.arm64.libc.stdlib.h.md#malloc), [`memset`](arch.arm64.libc.string.h.md#memset)
 
 ---
 
@@ -70,7 +74,7 @@ int SNDDMA_GetDMAPos(void)
 void SNDDMA_Shutdown(void)
 ```
 
-*Calls:* [`bytes`](headers.sched.h.md#bytes)
+*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free), [`bytes`](headers.sched.h.md#bytes)
 
 ---
 

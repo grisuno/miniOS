@@ -136,6 +136,7 @@ void panic_screen(unsigned long vector, unsigned long err,
     if (nbt == 0)
         panic_fb_puts(" <empty>");
     panic_fb_puts("\nsystem halted\n");
+    vga_fb_term_flush();
     panic_entered = 0;
     if (halt) {
         for (;;) arch_halt();

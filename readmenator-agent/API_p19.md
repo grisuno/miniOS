@@ -1,500 +1,494 @@
-# API (page 19 of 22)
+# API (page 19 of 25)
 Previous: [API_p18.md](API_p18.md)
 
-## progs/src/freedom.c
-Depends on: `kernel/string.c`
-- `curlfree` (function) `progs/src/freedom.c:4` `* spirit of curlfree (http.c + htmlfilter.c): a bounded header phase, * Content-Length or EOF body reading...`
-- `net_dns_resolve` (function) `progs/src/freedom.c:41` `int net_dns_resolve(const char *host);` -- Ring-3 TLS build (phase 2 of docs/TLS_MIGRATION.md): host libc for sockets/stdio/strings (identical ABI numbers...
-- `tls_handshake` (function) `progs/src/freedom.c:42` `int tls_handshake(int fd, char *host);`
-- `tls_send` (function) `progs/src/freedom.c:43` `int tls_send(int fd, char *buf, int len);`
-- `tls_recv` (function) `progs/src/freedom.c:44` `int tls_recv(int fd, char *buf, int len);`
-- `socket` (function) `progs/src/freedom.c:52` `int socket(int domain, int type, int proto);` -- else
-- `connect` (function) `progs/src/freedom.c:53` `int connect(int fd, void *addr, int addrlen);`
-- `sendto` (function) `progs/src/freedom.c:54` `int sendto(int fd, char *buf, int len, int flags, void *to, int tolen);`
-- `recvfrom` (function) `progs/src/freedom.c:55` `int recvfrom(int fd, char *buf, int len, int flags, void *from, int *fromlen);`
-- `close` (function) `progs/src/freedom.c:56` `int close(int fd);`
-- `tls_close` (function) `progs/src/freedom.c:58` `static int tls_close(int fd)` -- Session-aware close (frees the TLS session for fd, no-op when none): every fetch path must use this, never raw...
-- `printf` (function) `progs/src/freedom.c:63` `int printf(char *fmt, ...);`
-- `puts` (function) `progs/src/freedom.c:64` `int puts(char *s);`
-- `strlen` (function) `progs/src/freedom.c:65` `int strlen(char *s);`
-- `strchr` (function) `progs/src/freedom.c:66` `char *strchr(char *s, int c);`
-- `strcmp` (function) `progs/src/freedom.c:67` `int strcmp(char *a, char *b);`
-- `strncmp` (function) `progs/src/freedom.c:68` `int strncmp(char *a, char *b, int n);`
-- `memcpy` (function) `progs/src/freedom.c:69` `int memcpy(char *dst, char *src, int n);`
-- `memset` (function) `progs/src/freedom.c:70` `int memset(char *dst, int c, int n);`
-- `putchar` (function) `progs/src/freedom.c:71` `int putchar(int c);`
-- `atoi` (function) `progs/src/freedom.c:151` `static int atoi(char *s)` -- static char f_dom[FREEDOM_DOM_BUF]; static int  f_domlen; static char f_css[FREEDOM_CSS_BUF]; static int  f_csslen...
-- `append` (function) `progs/src/freedom.c:166` `static int append(char *dst, int pos, char *src, int cap)` -- Append src to dst at pos; returns the new length or -1 when it does not fit.
-- `ci_lower` (function) `progs/src/freedom.c:176` `static int ci_lower(int c)`
-- `ci_starts` (function) `progs/src/freedom.c:182` `static int ci_starts(char *s, char *pre)` -- if (pos < 0) return -1; n = strlen(src); if (pos + n >= cap) return -1; memcpy(dst + pos, src, n); dst[pos + n] = 0...
-- `ci_eq` (function) `progs/src/freedom.c:193` `static int ci_eq(char *a, char *b)` -- } /* Case-insensitive starts-with. static int ci_starts(char *s, char *pre) { while (*pre) { if (!*s) return 0; if...
-- `ci_index` (function) `progs/src/freedom.c:203` `static int ci_index(char *s, char *needle)` -- return 1; } /* Case-insensitive equality. static int ci_eq(char *a, char *b) { while (*a && *b) { if (ci_lower(*a)...
-- `looks_like_url` (function) `progs/src/freedom.c:212` `static int looks_like_url(char *s)` -- } return *a == 0 && *b == 0; } /* Case-insensitive index of needle in haystack, or -1. static int ci_index(char *s...
-- `has_scheme` (function) `progs/src/freedom.c:226` `static int has_scheme(char *s)` -- Does s begin with "<scheme>:" per RFC 3986 (ALPHA *(ALPHA/DIGIT/+/-/.) ":")?
-- `make_search` (function) `progs/src/freedom.c:242` `static void make_search(char *out, char *query, int cap)` -- char c; c = s[0]; if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))) return 0; for (i = 1; s[i]; i++) { c =...
-- `split_url` (function) `progs/src/freedom.c:266` `static int split_url(char *url)` -- Split an http:// or https:// URL into f_host, f_path, f_port and f_secure.
-- `resolve_redirect` (function) `progs/src/freedom.c:313` `static int resolve_redirect(void)` -- Recompute f_host/f_path/f_port/f_secure from the last Location value.
-- `put_ws` (function) `progs/src/freedom.c:366` `static void put_ws(void)`
-- `put_utf` (function) `progs/src/freedom.c:377` `static void put_utf(int c)` -- Print one text byte through the UTF-8 gate.
-- `put_text` (function) `progs/src/freedom.c:427` `static void put_text(int c)` -- Print one text byte: whitespace collapses, everything else goes * through the UTF-8 gate.
-- `css_append` (function) `progs/src/freedom.c:483` `static void css_append(char *s, int n)`
-- `css_line` (function) `progs/src/freedom.c:489` `static void css_line(char *s)`
-- `dom_append` (function) `progs/src/freedom.c:494` `static void dom_append(char *s, int n)`
-- `dom_space` (function) `progs/src/freedom.c:500` `static void dom_space(void)`
-- `dom_nl` (function) `progs/src/freedom.c:504` `static void dom_nl(void)`
-- `record_attr` (function) `progs/src/freedom.c:509` `static void record_attr(void)` -- int i; for (i = 0; i < n && f_domlen < FREEDOM_DOM_BUF - 1; i++) f_dom[f_domlen++] = s[i]; } static void...
-- `is_void_tag` (function) `progs/src/freedom.c:534` `static int is_void_tag(void)` -- f_hreflen = f_vallen < 127 ? f_vallen : 127; memcpy(f_href, f_val, f_hreflen); f_href[f_hreflen] = 0; } else if...
-- `classify_tag` (function) `progs/src/freedom.c:546` `static void classify_tag(void)` -- A tag was fully collected into f_tagn (+ attributes).
-- `body_byte` (function) `progs/src/freedom.c:631` `static void body_byte(int c)` -- } dom_nl(); if (!is_void_tag()) f_depth++; } if (ci_eq(f_tagn, "br") || ci_eq(f_tagn, "p") || ci_eq(f_tagn, "div")...
-- `head_line` (function) `progs/src/freedom.c:796` `static void head_line(char *line)` -- f_rel_ss = 0; return; } if (c == '&') { f_entlen = 1; f_ent[0] = 0; return; } put_text(c); } /* --- HTTP
-- `parse_head` (function) `progs/src/freedom.c:821` `static void parse_head(void)` -- Parse the collected header block f_hdr[0..f_hlen-1] (the last four * bytes are the terminating CRLF CRLF).
-- `recv_body` (function) `progs/src/freedom.c:843` `static int recv_body(int fd, char *buf, int len)` -- f_hdr[lend] = 0; if (i == 0) { char *sp; sp = strchr(f_hdr, ' '); if (sp) f_status = atoi(sp + 1); } else if (lend >...
-- `send_all` (function) `progs/src/freedom.c:849` `static int send_all(int fd, char *buf, int len)` -- head_line(f_hdr + i); } f_hdr[lend] = '\r'; i = lend + 2; } } /* Receive body bytes: TLS for f_secure, plain TCP...
-- `fetch` (function) `progs/src/freedom.c:860` `static int fetch(char *host, char *path, int port)` -- Send one HTTP request and process the response body.
-- `fetch_css` (function) `progs/src/freedom.c:1031` `static void fetch_css(char *host, char *path)` -- Fetch a linked stylesheet and print its raw body (through the UTF-8 * gate).
-- `print_css_dump` (function) `progs/src/freedom.c:1113` `static void print_css_dump(void)` -- } continue; } f_ws = 0; put_utf(c); got++; } } tls_close(fd); putchar('\n'); printf("freedom: %s (%d bytes)\n"...
-- `print_dom_dump` (function) `progs/src/freedom.c:1122` `static void print_dom_dump(void)` -- putchar('\n'); printf("freedom: %s (%d bytes)\n", host, got); } /* Print the collected CSS dump. static void...
-- `main` (function) `progs/src/freedom.c:1129` `int main(int argc, char **argv)`
+## progs/doomgeneric/w_checksum.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/sha1.h`, `progs/doomgeneric/w_checksum.h`, `progs/doomgeneric/w_wad.h`
+- `GetFileNumber` (function) `progs/doomgeneric/w_checksum.c:31` `static int GetFileNumber(wad_file_t *handle)`
+- `ChecksumAddLump` (function) `progs/doomgeneric/w_checksum.c:57` `static void ChecksumAddLump(sha1_context_t *sha1_context, lumpinfo_t *lump)`
+- `W_Checksum` (function) `progs/doomgeneric/w_checksum.c:68` `void W_Checksum(sha1_digest_t digest)`
 
-## progs/src/freedom_wl.c
-Depends on: `headers/vga_fb.h`, `kernel/string.c`, `progs/minios_abi.h`, `progs/nk_palette.h`, `progs/wl/wl_mini.h`
-Imported by: `tests/test_freedom_wl.c`
-- `net_dns_resolve` (function) `progs/src/freedom_wl.c:42` `int net_dns_resolve(const char *host);`
-- `tls_handshake` (function) `progs/src/freedom_wl.c:43` `int tls_handshake(int fd, char *host);`
-- `tls_send` (function) `progs/src/freedom_wl.c:44` `int tls_send(int fd, char *buf, int len);`
-- `tls_recv` (function) `progs/src/freedom_wl.c:45` `int tls_recv(int fd, char *buf, int len);`
-- `tls_close` (function) `progs/src/freedom_wl.c:46` `void tls_close(int fd);`
-- `freedom_wl_surface_id` (function) `progs/src/freedom_wl.c:114` `static long freedom_wl_surface_id(void)` -- Logical Wayland-mini surface id for this client (ADR-0024).
-- `freedom_wl_surface_attach` (function) `progs/src/freedom_wl.c:129` `static long freedom_wl_surface_attach(FreedomWlConfig *c)` -- Attach this client to the wlcomp mapping: encode an attach message for the first pool and a commit for our surface...
-- `freedom_wl_default` (function) `progs/src/freedom_wl.c:158` `static FreedomWlConfig freedom_wl_default(void)` -- if (pool != WL_ID_POOL_BASE || w != (int)c->surface_w || h != (int)c->surface_h) return -1L; n =...
-- `freedom_wl_clip_rect` (function) `progs/src/freedom_wl.c:196` `static long freedom_wl_clip_rect(FreedomWlConfig *c, long *x, long *y, long *w, long *h)` -- c.hops_max = WL_HOPS_MAX; c.font_w = WL_FONT_W; c.font_h = WL_FONT_H; c.port_http = 80L; c.port_https = 443L...
-- `freedom_wl_frame_bytes` (function) `progs/src/freedom_wl.c:227` `static long freedom_wl_frame_bytes(FreedomWlConfig *c, long w, long h)` -- } if (*x + *w > c->surface_w) { w = c->surface_w - *x; } if (*y + *h > c->surface_h) { h = c->surface_h - *y; } if...
-- `freedom_wl_keysym` (function) `progs/src/freedom_wl.c:246` `static long freedom_wl_keysym(FreedomWlConfig *c, long sc)` -- if (w <= 0L || h <= 0L) { return -1L; } if (w > c->surface_w || h > c->surface_h) { return -1L; } bytes_per_pixel =...
-- `freedom_wl_sanitize_utf8` (function) `progs/src/freedom_wl.c:286` `static long freedom_wl_sanitize_utf8(char *s, long cap)` -- } if (make == 0x39L) { return 32L; } if (make == 0x0EL) { return 8L; } if (make == 0x0FL) { return 9L; } return -1L...
-- `freedom_wl_title_ok` (function) `progs/src/freedom_wl.c:359` `static long freedom_wl_title_ok(FreedomWlConfig *c, char *t, long n)` -- i++; } if (o >= cap - 1L) { break; } } if (o >= cap) { return -1L; } s[o] = 0; return o; } /** Validate a window...
-- `wl_copy` (function) `progs/src/freedom_wl.c:370` `static long wl_copy(char *dst, char *src, long cap)` -- } /** Validate a window title against the kernel title bound. static long freedom_wl_title_ok(FreedomWlConfig *c...
-- `wl_strlen` (function) `progs/src/freedom_wl.c:388` `static long wl_strlen(char *s, long cap)` -- } i = 0L; while (src[i] != 0) { if (i + 1L >= cap) { return -1L; } dst[i] = src[i]; i++; } dst[i] = 0; return 0L; }...
-- `wl_append` (function) `progs/src/freedom_wl.c:404` `static long wl_append(char *dst, long pos, char *src, long cap)` -- if (!s || cap <= 0L) { return -1L; } i = 0L; while (i < cap && s[i] != 0) { i++; } if (i >= cap) { return -1L; }...
-- `wl_ci_lower` (function) `progs/src/freedom_wl.c:427` `static long wl_ci_lower(long ch)` -- } if (pos + n >= cap) { return -1L; } i = 0L; while (i < n) { dst[pos + i] = src[i]; i++; } dst[pos + n] = 0; return...
-- `wl_ci_starts` (function) `progs/src/freedom_wl.c:435` `static long wl_ci_starts(char *s, char *pre)` -- } dst[pos + n] = 0; return pos + n; } /** ASCII lowercase fold. static long wl_ci_lower(long ch) { if (ch >= 'A' &&...
-- `wl_ci_contains` (function) `progs/src/freedom_wl.c:453` `static long wl_ci_contains(char *s, char *needle)` -- while (*pre) { if (*s == 0) { return 0L; } if (wl_ci_lower(*s) != wl_ci_lower(*pre)) { return 0L; } s++; pre++; }...
-- `wl_has_scheme` (function) `progs/src/freedom_wl.c:467` `static long wl_has_scheme(char *s)` -- static long wl_ci_contains(char *s, char *needle) { if (!s || !needle) { return 0L; } while (*s) { if...
-- `wl_looks_like_url` (function) `progs/src/freedom_wl.c:493` `static long wl_looks_like_url(char *s)` -- ch = s[i]; if (ch == ':') { return 1L; } if (!((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || (ch >= '0' &&...
-- `wl_make_search` (function) `progs/src/freedom_wl.c:512` `static long wl_make_search(char *out, char *query, long cap)` -- dot = 0L; while (*s) { if (*s == ' ' || *s == '\t') { return 0L; } if (*s == '.') { dot = 1L; } s++; } return dot; }...
-- `wl_split_url` (function) `progs/src/freedom_wl.c:544` `static long wl_split_url(FreedomWlConfig *c, char *url, char *host, char *path, long *port, long ...` -- } else { out[pos] = *query; pos++; out[pos] = 0; } if (pos < 0L) { return -1L; } query++; } return pos; } /** Split...
-- `wl_resolve_redirect` (function) `progs/src/freedom_wl.c:609` `static long wl_resolve_redirect(FreedomWlConfig *c, char *loc, long secure, char *host, char *pat...` -- if (plen < 0L) { return 0L; } if (wl_copy(path, p + hl, c->path_max) < 0L) { return 0L; } } else { path[0] = '/'...
-- `wl_scroll_clamp` (function) `progs/src/freedom_wl.c:689` `static long wl_scroll_clamp(FreedomWlConfig *c, long off, long nlines)` -- if (last + 1L + l >= c->path_max) { return 0L; } i = 0L; while (i < l) { path[last + 1L + i] = loc[i]; i++; }...
-- `wl_filter_wrap` (function) `progs/src/freedom_wl.c:708` `static long wl_filter_wrap(FreedomWlConfig *c, char *body, long n, char *lines, long maxlines, lo...` -- if (nlines <= c->text_rows) { return 0L; } maxoff = nlines - c->text_rows; if (off < 0L) { return 0L; } if (off >...
-- `wl_status_text` (function) `progs/src/freedom_wl.c:951` `static long wl_status_text(FreedomWlConfig *c, char *host, long nbytes, long off, long nlines, ch...` -- lines[li * linelen + co] = (char)ch; co++; lines[li * linelen + co] = 0; } if (co > 0L) { return li + 1L; } if (li...
-- `freedom_wl_build_palette` (function) `progs/src/freedom_wl.c:1039` `static long freedom_wl_build_palette(unsigned char *pal, long cap)` -- Shared hybrid palette, one table for every NK-window app (progs/nk_palette.h); this wrapper keeps the historic name...
-- `freedom_wl_sys_present` (function) `progs/src/freedom_wl.c:1062` `static long freedom_wl_sys_present(long buf, long origin)` -- static char w_host[WL_HOST_MAX]; static char w_path[WL_PATH_MAX]; static char w_loc[WL_URL_MAX]; static char...
-- `freedom_wl_sys_title` (function) `progs/src/freedom_wl.c:1069` `static long freedom_wl_sys_title(char *t)` -- static long w_nbytes; static long w_secure; static long w_port; static long w_status; static long w_truncated; /**...
-- `freedom_wl_sys_palette` (function) `progs/src/freedom_wl.c:1076` `static long freedom_wl_sys_palette(unsigned char *pal)` -- static long freedom_wl_sys_present(long buf, long origin) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
-- `freedom_wl_sys_mouse` (function) `progs/src/freedom_wl.c:1083` `static long freedom_wl_sys_mouse(long *m)` -- static long freedom_wl_sys_title(char *t) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
-- `freedom_wl_sys_kbd` (function) `progs/src/freedom_wl.c:1090` `static long freedom_wl_sys_kbd(void)` -- static long freedom_wl_sys_palette(unsigned char *pal) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
-- `freedom_wl_sys_vga_mode` (function) `progs/src/freedom_wl.c:1097` `static long freedom_wl_sys_vga_mode(long on)` -- static long freedom_wl_sys_mouse(long *m) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
-- `freedom_wl_sys_kbd_raw` (function) `progs/src/freedom_wl.c:1104` `static long freedom_wl_sys_kbd_raw(long on)` -- static long freedom_wl_sys_kbd(void) { long ret; __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_KBD)...
-- `freedom_wl_sys_yield` (function) `progs/src/freedom_wl.c:1111` `static long freedom_wl_sys_yield(void)` -- static long freedom_wl_sys_vga_mode(long on) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
-- `wl_parse_headers` (function) `progs/src/freedom_wl.c:1118` `static long wl_parse_headers(FreedomWlConfig *c, char *hdr, long *status, long *clen, long *hascl...` -- static long freedom_wl_sys_kbd_raw(long on) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
-- `wl_fetch_raw` (function) `progs/src/freedom_wl.c:1210` `static long wl_fetch_raw(FreedomWlConfig *c, char *host, char *path, long port, long secure)` -- if (!wl_ci_starts(hdr + k, "text")) { istext = 0L; } } } line++; while (hdr[i] == '\r' || hdr[i] == '\n') { i++; } }...
-- `wl_render` (function) `progs/src/freedom_wl.c:1445` `static long wl_render(FreedomWlConfig *c, long off)` -- if (got < c->body_cap) { w_body[got] = (char)ch; got++; } else { w_truncated = 1L; } } } } tls_close((int)fd)...
-- `wl_browse` (function) `progs/src/freedom_wl.c:1532` `static long wl_browse(FreedomWlConfig *c)` -- long ink; if (bits & (0x80 >> px)) { ink = c->bar_fg; } else { ink = c->bar_bg; } fb[(c->text_rows * c->font_h +...
-- `freedom_wl_selftest` (function) `progs/src/freedom_wl.c:1613` `static long freedom_wl_selftest(void)` -- off = off + (long)m[3] * c->scroll_step; changed = 1L; } if (changed) { off = wl_scroll_clamp(c, off, w_nlines); if...
-- `freedom_wl_host_probe` (function) `progs/src/freedom_wl.c:1696` `int freedom_wl_host_probe(FreedomWlConfig *c)` -- return 1L; } if (freedom_wl_sys_kbd() > 0x7FFFFFFFL) { printf("freedom_wl: kbd out of range\n"); return 1L; }...
-- `main` (function) `progs/src/freedom_wl.c:1731` `int main(int argc, char **argv)` -- } buf[0] = 'h'; buf[1] = 'i'; buf[2] = 0; if (freedom_wl_sanitize_utf8(buf, 16L) != 2L) { return 1; } if...
+## progs/doomgeneric/w_checksum.h
+Depends on: `progs/doomgeneric/doomtype.h`
+Imported by: `progs/doomgeneric/d_net.c`, `progs/doomgeneric/w_checksum.c`
+- `W_Checksum` (function) `progs/doomgeneric/w_checksum.h:24` `extern void W_Checksum(sha1_digest_t digest);`
 
-## progs/src/ftest.c
-- `fprintf` (function) `progs/src/ftest.c:4` `extern int fprintf(void *stream, const char *fmt, ...);` -- Exercises the kernel libc surface used by loaded .o programs: fprintf to stdout/stderr, snprintf into a buffer...
-- `snprintf` (function) `progs/src/ftest.c:5` `extern int snprintf(char *buf, unsigned long size, const char *fmt, ...);`
-- `printf` (function) `progs/src/ftest.c:6` `extern int printf(const char *fmt, ...);`
-- `exit` (function) `progs/src/ftest.c:7` `extern void exit(int code);`
-- `fopen` (function) `progs/src/ftest.c:11` `extern void *fopen(const char *path, const char *mode);`
-- `main` (function) `progs/src/ftest.c:13` `int main(int argc, char **argv)`
+## progs/doomgeneric/w_file.c
+Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/w_file.h`
+- `W_OpenFile` (function) `progs/doomgeneric/w_file.c:53` `wad_file_t *W_OpenFile(char *path)`
+- `W_CloseFile` (function) `progs/doomgeneric/w_file.c:85` `void W_CloseFile(wad_file_t *wad)`
+- `W_Read` (function) `progs/doomgeneric/w_file.c:90` `size_t W_Read(wad_file_t *wad, unsigned int offset,
+              void *buffer, size_t buffer_len)`
 
-## progs/src/getty.c
-Depends on: `progs/minios_abi.h`
-- `root` (function) `progs/src/getty.c:4` `* * The serial console starts as root (docs/spec/users.md);`
-- `gt_syscall6` (function) `progs/src/getty.c:28` `static long gt_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
-- `gt_strlen` (function) `progs/src/getty.c:48` `static unsigned long gt_strlen(const char *s)`
-- `gt_write` (function) `progs/src/getty.c:54` `static void gt_write(const char *s)`
-- `gt_line_mode` (function) `progs/src/getty.c:60` `static void gt_line_mode(void)` -- Canonical terminal mode: the kernel line discipline owns echo, * erase, kill and word erase (docs/spec/users.md).
-- `gt_read_line` (function) `progs/src/getty.c:74` `static void gt_read_line(char *buf, unsigned cap)`
-- `gt_entry` (function) `progs/src/getty.c:91` `void gt_entry(long argc, char **argv)`
+## progs/doomgeneric/w_file.h
+Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomtype.h`
+Imported by: `progs/doomgeneric/w_file.c`, `progs/doomgeneric/w_file_stdc.c`, `progs/doomgeneric/w_wad.h`
+- `W_OpenFile` (function) `progs/doomgeneric/w_file.h:65` `wad_file_t *W_OpenFile(char *path);`
+- `W_CloseFile` (function) `progs/doomgeneric/w_file.h:69` `void W_CloseFile(wad_file_t *wad);`
+- `W_Read` (function) `progs/doomgeneric/w_file.h:75` `size_t W_Read(wad_file_t *wad, unsigned int offset, void *buffer, size_t buffer_len);`
 
-## progs/src/hello.c
-- `printf` (function) `progs/src/hello.c:2` `extern int printf(const char *fmt, ...);` -- /* MiniOS test program — compiled as relocatable .o, loaded by kernel ELF loader
-- `main` (function) `progs/src/hello.c:4` `int main(int argc, char **argv)`
+## progs/doomgeneric/w_file_stdc.c
+Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_file.h`, `progs/doomgeneric/z_zone.h`
+- `W_StdC_OpenFile` (function) `progs/doomgeneric/w_file_stdc.c:33` `static wad_file_t *W_StdC_OpenFile(char *path)`
+- `W_StdC_CloseFile` (function) `progs/doomgeneric/w_file_stdc.c:56` `static void W_StdC_CloseFile(wad_file_t *wad)`
+- `W_StdC_Read` (function) `progs/doomgeneric/w_file_stdc.c:69` `size_t W_StdC_Read(wad_file_t *wad, unsigned int offset,
+                   void *buffer, size_t ...`
 
-## progs/src/http.c
-- `kernel` (function) `progs/src/http.c:3` `* Hostnames are resolved by the kernel (net_dns_resolve syscall). */ int socket(int domain, int type, int proto);`
-- `connect` (function) `progs/src/http.c:6` `int connect(int fd, void *addr, int addrlen);`
-- `sendto` (function) `progs/src/http.c:7` `int sendto(int fd, char *buf, int len, int flags, void *to, int tolen);`
-- `recvfrom` (function) `progs/src/http.c:8` `int recvfrom(int fd, char *buf, int len, int flags, void *from, int *fromlen);`
-- `shutdown` (function) `progs/src/http.c:9` `int shutdown(int fd, int how);`
-- `close` (function) `progs/src/http.c:10` `int close(int fd);`
-- `net_dns_resolve` (function) `progs/src/http.c:11` `int net_dns_resolve(const char *host);`
-- `puts` (function) `progs/src/http.c:12` `int puts(char *s);`
-- `printf` (function) `progs/src/http.c:13` `int printf(char *fmt, ...);`
-- `strlen` (function) `progs/src/http.c:14` `int strlen(char *s);`
-- `putchar` (function) `progs/src/http.c:15` `int putchar(int c);`
-- `atoi` (function) `progs/src/http.c:18` `int atoi(char *s)` -- int socket(int domain, int type, int proto); int connect(int fd, void *addr, int addrlen); int sendto(int fd, char...
-- `main` (function) `progs/src/http.c:29` `int main(int argc, char **argv)`
+## progs/doomgeneric/w_main.c
+Depends on: `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/w_main.h`, `progs/doomgeneric/w_merge.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- `W_ParseCommandLine` (function) `progs/doomgeneric/w_main.c:30` `boolean W_ParseCommandLine(void)`
 
-## progs/src/idtest.c
-- `id_syscall6` (function) `progs/src/idtest.c:11` `static long id_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
-- `id_strlen` (function) `progs/src/idtest.c:41` `static unsigned long id_strlen(const char *s)`
-- `id_write` (function) `progs/src/idtest.c:47` `static void id_write(const char *s)`
-- `id_putnum` (function) `progs/src/idtest.c:51` `static void id_putnum(unsigned long v)`
-- `id_kv` (function) `progs/src/idtest.c:65` `static void id_kv(const char *k, long v)`
-- `id_fail` (function) `progs/src/idtest.c:76` `static void id_fail(const char *msg, long rc)`
-- `id_show` (function) `progs/src/idtest.c:84` `static void id_show(void)`
-- `id_base` (function) `progs/src/idtest.c:111` `static const char *id_base(const char *p)`
-- `id_prep` (function) `progs/src/idtest.c:120` `static void id_prep(const char *self)`
-- `id_entry` (function) `progs/src/idtest.c:134` `void id_entry(long argc, char **argv)`
+## progs/doomgeneric/w_merge.h
+Imported by: `progs/doomgeneric/w_main.c`
+- `W_MergeFile` (function) `progs/doomgeneric/w_merge.h:29` `void W_MergeFile(char *filename);`
+- `W_NWTMergeFile` (function) `progs/doomgeneric/w_merge.h:33` `void W_NWTMergeFile(char *filename, int flags);`
+- `W_NWTDashMerge` (function) `progs/doomgeneric/w_merge.h:37` `void W_NWTDashMerge(char *filename);`
+- `W_PrintDirectory` (function) `progs/doomgeneric/w_merge.h:41` `void W_PrintDirectory(void);`
 
-## progs/src/json.c
-- `js_str` (function) `progs/src/json.c:5` `* members keep their key in js_str (the member value node) and their value * in the node itself, and object members...`
-- `free` (function) `progs/src/json.c:14` `void free();`
-- `printf` (function) `progs/src/json.c:15` `int printf();`
-- `putchar` (function) `progs/src/json.c:16` `int putchar();`
-- `puts` (function) `progs/src/json.c:17` `int puts();`
-- `strlen` (function) `progs/src/json.c:18` `int strlen();`
-- `strcmp` (function) `progs/src/json.c:19` `int strcmp();`
-- `fopen` (function) `progs/src/json.c:20` `void *fopen();`
-- `fclose` (function) `progs/src/json.c:21` `int fclose();`
-- `fread` (function) `progs/src/json.c:22` `int fread();`
-- `fseek` (function) `progs/src/json.c:23` `int fseek();`
-- `ftell` (function) `progs/src/json.c:24` `int ftell();`
-- `rewind` (function) `progs/src/json.c:25` `void rewind();`
-- `js_read_all` (function) `progs/src/json.c:58` `static char *js_read_all(const char *name, int *len)`
-- `js_new` (function) `progs/src/json.c:76` `static int js_new(void)`
-- `js_skip_ws` (function) `progs/src/json.c:81` `static void js_skip_ws(void)`
-- `js_peek` (function) `progs/src/json.c:89` `static int js_peek(void)`
-- `js_parse_string` (function) `progs/src/json.c:97` `static int js_parse_string(void)`
-- `js_parse_number` (function) `progs/src/json.c:133` `static int js_parse_number(void)`
-- `js_key_match` (function) `progs/src/json.c:143` `static int js_key_match(int child, const char *key)`
-- `js_parse_object` (function) `progs/src/json.c:147` `static int js_parse_object(void)`
-- `js_parse_array` (function) `progs/src/json.c:182` `static int js_parse_array(void)`
-- `js_parse_value` (function) `progs/src/json.c:211` `static int js_parse_value(void)`
-- `js_indent` (function) `progs/src/json.c:281` `static void js_indent(int n)`
-- `js_print_str` (function) `progs/src/json.c:286` `static void js_print_str(const char *s)`
-- `js_print_value` (function) `progs/src/json.c:303` `static void js_print_value(int node, int depth)`
-- `js_find_member` (function) `progs/src/json.c:347` `static int js_find_member(int obj, const char *key)`
-- `js_array_at` (function) `progs/src/json.c:357` `static int js_array_at(int arr, int idx)`
-- `js_query` (function) `progs/src/json.c:369` `static int js_query(int root, const char *path)`
-- `main` (function) `progs/src/json.c:401` `int main(int argc, char **argv)`
+## progs/doomgeneric/w_wad.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- `I_EndRead` (function) `progs/doomgeneric/w_wad.c:39` `void I_EndRead (void);`
+- `W_LumpNameHash` (function) `progs/doomgeneric/w_wad.c:72` `unsigned int W_LumpNameHash(const char *s)`
+- `ExtendLumpInfo` (function) `progs/doomgeneric/w_wad.c:89` `static void ExtendLumpInfo(int newnumlumps)` -- Increase the size of the lumpinfo[] array to the specified size.
+- `W_AddFile` (function) `progs/doomgeneric/w_wad.c:141` `wad_file_t *W_AddFile (char *filename)`
+- `W_NumLumps` (function) `progs/doomgeneric/w_wad.c:246` `int W_NumLumps (void)` -- W_NumLumps
+- `W_CheckNumForName` (function) `progs/doomgeneric/w_wad.c:258` `int W_CheckNumForName (char* name)`
+- `W_GetNumForName` (function) `progs/doomgeneric/w_wad.c:308` `int W_GetNumForName (char* name)` -- W_GetNumForName Calls W_CheckNumForName, but bombs out if not found.
+- `W_LumpLength` (function) `progs/doomgeneric/w_wad.c:327` `int W_LumpLength (unsigned int lump)` -- W_LumpLength Returns the buffer size needed to load the given lump.
+- `W_ReadLump` (function) `progs/doomgeneric/w_wad.c:344` `void W_ReadLump(unsigned int lump, void *dest)` -- W_ReadLump Loads the lump into the given buffer, which must be >= W_LumpLength().
+- `W_CacheLumpNum` (function) `progs/doomgeneric/w_wad.c:384` `void *W_CacheLumpNum(int lumpnum, int tag)`
+- `W_CacheLumpName` (function) `progs/doomgeneric/w_wad.c:431` `void *W_CacheLumpName(char *name, int tag)` -- W_CacheLumpName
+- `W_ReleaseLumpNum` (function) `progs/doomgeneric/w_wad.c:446` `void W_ReleaseLumpNum(int lumpnum)`
+- `W_ReleaseLumpName` (function) `progs/doomgeneric/w_wad.c:467` `void W_ReleaseLumpName(char *name)`
+- `W_Profile` (function) `progs/doomgeneric/w_wad.c:480` `void W_Profile (void)`
+- `W_GenerateHashTable` (function) `progs/doomgeneric/w_wad.c:541` `void W_GenerateHashTable(void)`
+- `W_CheckCorrectIWAD` (function) `progs/doomgeneric/w_wad.c:588` `void W_CheckCorrectIWAD(GameMission_t mission)`
 
-## progs/src/kmem.c
-- `syscall3` (function) `progs/src/kmem.c:7` `static long syscall3(long n, long a1, long a2, long a3)` -- Kernel-pointer rejection probe.
-- `exit_now` (function) `progs/src/kmem.c:14` `static void exit_now(long code)`
+## progs/doomgeneric/w_wad.h
+Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/d_mode.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/w_file.h`
+Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/f_finale.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/gusconf.c`, `progs/doomgeneric/hu_stuff.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_minios_sound.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/m_misc.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/r_data.c`, `progs/doomgeneric/r_draw.c`, `progs/doomgeneric/r_plane.c`, `progs/doomgeneric/r_things.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/st_lib.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/v_video.c`, `progs/doomgeneric/w_checksum.c`, `progs/doomgeneric/w_main.c`, `progs/doomgeneric/w_wad.c`, `progs/doomgeneric/wi_stuff.c`
+- `W_AddFile` (function) `progs/doomgeneric/w_wad.h:58` `wad_file_t *W_AddFile (char *filename);`
+- `W_CheckNumForName` (function) `progs/doomgeneric/w_wad.h:60` `int W_CheckNumForName (char* name);`
+- `W_GetNumForName` (function) `progs/doomgeneric/w_wad.h:61` `int W_GetNumForName (char* name);`
+- `W_LumpLength` (function) `progs/doomgeneric/w_wad.h:63` `int W_LumpLength (unsigned int lump);`
+- `W_ReadLump` (function) `progs/doomgeneric/w_wad.h:64` `void W_ReadLump (unsigned int lump, void *dest);`
+- `W_CacheLumpNum` (function) `progs/doomgeneric/w_wad.h:66` `void* W_CacheLumpNum (int lump, int tag);`
+- `W_CacheLumpName` (function) `progs/doomgeneric/w_wad.h:67` `void* W_CacheLumpName (char* name, int tag);`
+- `W_GenerateHashTable` (function) `progs/doomgeneric/w_wad.h:69` `void W_GenerateHashTable(void);`
+- `W_LumpNameHash` (function) `progs/doomgeneric/w_wad.h:71` `extern unsigned int W_LumpNameHash(const char *s);`
+- `W_ReleaseLumpNum` (function) `progs/doomgeneric/w_wad.h:73` `void W_ReleaseLumpNum(int lump);`
+- `W_ReleaseLumpName` (function) `progs/doomgeneric/w_wad.h:74` `void W_ReleaseLumpName(char *name);`
+- `W_CheckCorrectIWAD` (function) `progs/doomgeneric/w_wad.h:76` `void W_CheckCorrectIWAD(GameMission_t mission);`
 
-## progs/src/ldhello.c
-- `main` (function) `progs/src/ldhello.c:1` `int main(void)`
+## progs/doomgeneric/wi_stuff.c
+Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/m_random.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/wi_stuff.h`, `progs/doomgeneric/z_zone.h`
+- `WI_slamBackground` (function) `progs/doomgeneric/wi_stuff.c:402` `void WI_slamBackground(void)` -- slam background
+- `WI_Responder` (function) `progs/doomgeneric/wi_stuff.c:409` `boolean WI_Responder(event_t* ev)` -- The ticker is used to detect keys because of timing issues in netgames.
+- `WI_drawLF` (function) `progs/doomgeneric/wi_stuff.c:416` `void WI_drawLF(void)` -- Draws "<Levelname> Finished!"
+- `WI_drawEL` (function) `progs/doomgeneric/wi_stuff.c:452` `void WI_drawEL(void)` -- Draws "Entering <LevelName>"
+- `WI_drawOnLnode` (function) `progs/doomgeneric/wi_stuff.c:471` `void
+WI_drawOnLnode
+( int		n,
+  patch_t*	c[] )`
+- `WI_initAnimatedBack` (function) `progs/doomgeneric/wi_stuff.c:519` `void WI_initAnimatedBack(void)`
+- `WI_updateAnimatedBack` (function) `progs/doomgeneric/wi_stuff.c:548` `void WI_updateAnimatedBack(void)`
+- `WI_drawAnimatedBack` (function) `progs/doomgeneric/wi_stuff.c:599` `void WI_drawAnimatedBack(void)`
+- `WI_drawNum` (function) `progs/doomgeneric/wi_stuff.c:628` `int
+WI_drawNum
+( int		x,
+  int		y,
+  int		n,
+  int		digits )`
+- `WI_drawPercent` (function) `progs/doomgeneric/wi_stuff.c:685` `void
+WI_drawPercent
+( int		x,
+  int		y,
+  int		p )`
+- `WI_drawTime` (function) `progs/doomgeneric/wi_stuff.c:704` `void
+WI_drawTime
+( int		x,
+  int		y,
+  int		t )`
+- `WI_End` (function) `progs/doomgeneric/wi_stuff.c:740` `void WI_End(void)`
+- `WI_initNoState` (function) `progs/doomgeneric/wi_stuff.c:746` `void WI_initNoState(void)`
+- `WI_updateNoState` (function) `progs/doomgeneric/wi_stuff.c:753` `void WI_updateNoState(void)`
+- `WI_initShowNextLoc` (function) `progs/doomgeneric/wi_stuff.c:772` `void WI_initShowNextLoc(void)`
+- `WI_updateShowNextLoc` (function) `progs/doomgeneric/wi_stuff.c:781` `void WI_updateShowNextLoc(void)`
+- `WI_drawShowNextLoc` (function) `progs/doomgeneric/wi_stuff.c:791` `void WI_drawShowNextLoc(void)`
+- `WI_drawNoState` (function) `progs/doomgeneric/wi_stuff.c:832` `void WI_drawNoState(void)`
+- `WI_fragSum` (function) `progs/doomgeneric/wi_stuff.c:838` `int WI_fragSum(int playernum)`
+- `WI_initDeathmatchStats` (function) `progs/doomgeneric/wi_stuff.c:869` `void WI_initDeathmatchStats(void)`
+- `WI_updateDeathmatchStats` (function) `progs/doomgeneric/wi_stuff.c:898` `void WI_updateDeathmatchStats(void)`
+- `WI_drawDeathmatchStats` (function) `progs/doomgeneric/wi_stuff.c:1001` `void WI_drawDeathmatchStats(void)`
+- `WI_initNetgameStats` (function) `progs/doomgeneric/wi_stuff.c:1089` `void WI_initNetgameStats(void)`
+- `WI_updateNetgameStats` (function) `progs/doomgeneric/wi_stuff.c:1117` `void WI_updateNetgameStats(void)`
+- `WI_drawNetgameStats` (function) `progs/doomgeneric/wi_stuff.c:1272` `void WI_drawNetgameStats(void)`
+- `WI_initStats` (function) `progs/doomgeneric/wi_stuff.c:1329` `void WI_initStats(void)`
+- `WI_updateStats` (function) `progs/doomgeneric/wi_stuff.c:1341` `void WI_updateStats(void)`
+- `WI_drawStats` (function) `progs/doomgeneric/wi_stuff.c:1447` `void WI_drawStats(void)`
+- `WI_checkForAccelerate` (function) `progs/doomgeneric/wi_stuff.c:1481` `void WI_checkForAccelerate(void)`
+- `WI_Ticker` (function) `progs/doomgeneric/wi_stuff.c:1514` `void WI_Ticker(void)` -- Updates stuff each tick
+- `WI_loadUnloadData` (function) `progs/doomgeneric/wi_stuff.c:1554` `static void WI_loadUnloadData(load_callback_t callback)`
+- `WI_loadCallback` (function) `progs/doomgeneric/wi_stuff.c:1704` `static void WI_loadCallback(char *name, patch_t **variable)`
+- `WI_loadData` (function) `progs/doomgeneric/wi_stuff.c:1709` `void WI_loadData(void)`
+- `WI_unloadCallback` (function) `progs/doomgeneric/wi_stuff.c:1735` `static void WI_unloadCallback(char *name, patch_t **variable)`
+- `WI_unloadData` (function) `progs/doomgeneric/wi_stuff.c:1741` `void WI_unloadData(void)`
+- `WI_Drawer` (function) `progs/doomgeneric/wi_stuff.c:1752` `void WI_Drawer (void)`
+- `WI_initVariables` (function) `progs/doomgeneric/wi_stuff.c:1776` `void WI_initVariables(wbstartstruct_t* wbstartstruct)`
+- `WI_Start` (function) `progs/doomgeneric/wi_stuff.c:1818` `void WI_Start(wbstartstruct_t* wbstartstruct)`
 
-## progs/src/login.c
-Depends on: `progs/minios_abi.h`
-- `lg_syscall6` (function) `progs/src/login.c:30` `static long lg_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
-- `lg_ror` (function) `progs/src/login.c:80` `static unsigned lg_ror(unsigned x, unsigned n)`
-- `lg_sha_block` (function) `progs/src/login.c:82` `static void lg_sha_block(struct lg_sha *c, const unsigned char *p)`
-- `lg_sha_init` (function) `progs/src/login.c:106` `static void lg_sha_init(struct lg_sha *c)`
-- `lg_sha_update` (function) `progs/src/login.c:113` `static void lg_sha_update(struct lg_sha *c, const void *data, unsigned long len)`
-- `lg_sha_final` (function) `progs/src/login.c:125` `static void lg_sha_final(struct lg_sha *c, unsigned char out[32])`
-- `lg_hmac` (function) `progs/src/login.c:143` `static void lg_hmac(const unsigned char *key, unsigned klen,
-                    const unsigned c...`
-- `lg_pbkdf2` (function) `progs/src/login.c:167` `static void lg_pbkdf2(const char *pass, unsigned plen,
-                      const unsigned char ...`
-- `lg_strlen` (function) `progs/src/login.c:183` `static unsigned long lg_strlen(const char *s)`
-- `lg_write` (function) `progs/src/login.c:189` `static void lg_write(const char *s)`
-- `lg_streq` (function) `progs/src/login.c:193` `static int lg_streq(const char *a, const char *b)`
-- `lg_hexval` (function) `progs/src/login.c:198` `static int lg_hexval(int c)`
-- `lg_hex2` (function) `progs/src/login.c:204` `static int lg_hex2(const char *s, unsigned char *out, unsigned cap, unsigned *len)`
-- `lg_read_file` (function) `progs/src/login.c:216` `static int lg_read_file(const char *path, char *buf, unsigned cap)`
-- `lg_lflag` (function) `progs/src/login.c:243` `static unsigned lg_lflag(const unsigned char *tio)`
-- `lg_set_lflag` (function) `progs/src/login.c:248` `static void lg_set_lflag(unsigned char *tio, unsigned v)`
-- `lg_get_tio` (function) `progs/src/login.c:255` `static int lg_get_tio(unsigned char *tio)`
-- `lg_set_tio` (function) `progs/src/login.c:259` `static void lg_set_tio(unsigned char *tio)`
-- `lg_read_line` (function) `progs/src/login.c:263` `static int lg_read_line(char *buf, unsigned cap, int secret)`
-- `lg_field` (function) `progs/src/login.c:292` `static const char *lg_field(const char *line, int idx, char *out, unsigned cap)` -- lg_syscall6(LG_SYS_nanosleep, 0, 0, 0, 0, 0, 0); } if (c == '\n') break; buf[n++] = c; } buf[n] = 0; if (restore) {...
-- `lg_parse_uint` (function) `progs/src/login.c:308` `static int lg_parse_uint(const char *s, unsigned *out)`
-- `lg_find_user` (function) `progs/src/login.c:320` `static int lg_find_user(const char *user, unsigned *uid, unsigned *gid,
-                        c...`
-- `lg_shadow_hash` (function) `progs/src/login.c:340` `static int lg_shadow_hash(const char *user, char *hash, unsigned cap)`
-- `lg_member` (function) `progs/src/login.c:357` `static int lg_member(const char *list, const char *user)`
-- `lg_collect_groups` (function) `progs/src/login.c:372` `static int lg_collect_groups(const char *user, unsigned primary,
-                             uns...`
-- `lg_verify` (function) `progs/src/login.c:395` `static int lg_verify(const char *user, const char *pass)`
-- `lg_entry` (function) `progs/src/login.c:437` `void lg_entry(long argc, char **argv)`
+## progs/doomgeneric/wi_stuff.h
+Depends on: `progs/doomgeneric/doomdef.h`
+Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/wi_stuff.c`
+- `WI_Ticker` (function) `progs/doomgeneric/wi_stuff.h:36` `void WI_Ticker (void);` -- Called by main loop, animate the intermission.
+- `WI_Drawer` (function) `progs/doomgeneric/wi_stuff.h:40` `void WI_Drawer (void);` -- Called by main loop, draws the intermission directly into the screen buffer.
+- `WI_Start` (function) `progs/doomgeneric/wi_stuff.h:43` `void WI_Start(wbstartstruct_t* wbstartstruct);` -- Setup for an intermission screen.
+- `WI_End` (function) `progs/doomgeneric/wi_stuff.h:46` `void WI_End(void);` -- Shut down the intermission screen
 
-## progs/src/lxabi.c
-Depends on: `headers/sched.h`, `kernel/signal.c`, `kernel/string.c`, `kernel/time.c`
-- `report` (function) `progs/src/lxabi.c:65` `static void report(const char *name, int ok, const char *detail)`
-- `now_ms` (function) `progs/src/lxabi.c:75` `static long now_ms(void)`
-- `busy_wait_ms` (function) `progs/src/lxabi.c:81` `static void busy_wait_ms(long ms)`
-- `fork_probe` (function) `progs/src/lxabi.c:95` `static void fork_probe(uint64_t *out)` -- Raw clone(SIGCHLD) with known values in every callee-saved register and in * the argument registers; both sides...
-- `regs_match` (function) `progs/src/lxabi.c:132` `static int regs_match(const uint64_t *r)`
-- `check_fork_registers` (function) `progs/src/lxabi.c:138` `static void check_fork_registers(void)`
-- `check_fork_cow_kernel_write` (function) `progs/src/lxabi.c:160` `static void check_fork_cow_kernel_write(void)`
-- `worker` (function) `progs/src/lxabi.c:201` `static void *worker(void *arg)`
-- `check_threads` (function) `progs/src/lxabi.c:215` `static void check_threads(void)`
-- `detached_worker` (function) `progs/src/lxabi.c:245` `static void *detached_worker(void *arg)`
-- `check_detached_reaped` (function) `progs/src/lxabi.c:251` `static void check_detached_reaped(void)`
-- `signaller` (function) `progs/src/lxabi.c:275` `static void *signaller(void *arg)`
-- `check_condvar` (function) `progs/src/lxabi.c:285` `static void check_condvar(void)`
-- `check_pipe2_flags` (function) `progs/src/lxabi.c:307` `static void check_pipe2_flags(void)`
-- `check_pipe_blocking` (function) `progs/src/lxabi.c:334` `static void check_pipe_blocking(void)`
-- `check_pipe_epipe` (function) `progs/src/lxabi.c:356` `static void check_pipe_epipe(void)`
-- `check_writev_pipe` (function) `progs/src/lxabi.c:382` `static void check_writev_pipe(void)`
-- `check_poll` (function) `progs/src/lxabi.c:394` `static void check_poll(void)`
-- `check_eventfd` (function) `progs/src/lxabi.c:418` `static void check_eventfd(void)`
-- `check_close_range` (function) `progs/src/lxabi.c:443` `static void check_close_range(void)`
-- `check_time` (function) `progs/src/lxabi.c:455` `static void check_time(void)`
-- `check_mkdir` (function) `progs/src/lxabi.c:464` `static void check_mkdir(void)`
-- `check_limits` (function) `progs/src/lxabi.c:478` `static void check_limits(void)` -- The answers glibc sizes memory from: a finite stack limit (thread stacks default to it) and a CPU count that matches...
-- `mono_us` (function) `progs/src/lxabi.c:491` `static long mono_us(void)`
-- `check_sleep` (function) `progs/src/lxabi.c:500` `static void check_sleep(void)` -- Sleeps really wait: nanosleep for a relative interval, clock_nanosleep until an absolute monotonic deadline, and a...
-- `lxabi_sleeper` (function) `progs/src/lxabi.c:527` `static void *lxabi_sleeper(void *arg)` -- rc = clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &abs_t, NULL); waited = mono_us() - t0...
-- `child_status` (function) `progs/src/lxabi.c:535` `static int child_status(void (*body)(void))` -- Fork a child that runs body, wait for it with a bounded spin and return * its wait status, or -1 when it never ended...
-- `abort_from_worker_body` (function) `progs/src/lxabi.c:555` `static void abort_from_worker_body(void)`
-- `lxabi_exit_group_worker` (function) `progs/src/lxabi.c:561` `static void *lxabi_exit_group_worker(void *arg)`
-- `exit_group_from_worker_body` (function) `progs/src/lxabi.c:567` `static void exit_group_from_worker_body(void)`
-- `wild_jump_body` (function) `progs/src/lxabi.c:573` `static void wild_jump_body(void)`
-- `process` (function) `progs/src/lxabi.c:581` `* process (never a kernel panic), and kill(pid, 0) or a harmless signal
- * leaves the target aliv...`
-- `check_uid_gid` (function) `progs/src/lxabi.c:642` `static void check_uid_gid(void)` -- Every process runs as root (uid/gid 0); glibc and CPython's startup * read these, and -ENOSYS made them answer...
-- `check_rename_dir` (function) `progs/src/lxabi.c:649` `static void check_rename_dir(void)` -- Directory rename within one parent: Linux allows it, and pip's * uninstall stashes a whole dist-info/pycache...
-- `copy_dentry_name` (function) `progs/src/lxabi.c:715` `static void copy_dentry_name(char *dst, size_t cap, const char *src)` -- getdents64 (217): a directory fd enumerates MiniFS entries with the right d_type and resumes across calls; a regular...
-- `check_getdents64` (function) `progs/src/lxabi.c:722` `static void check_getdents64(void)`
-- `main` (function) `progs/src/lxabi.c:789` `int main(void)`
+## progs/doomgeneric/z_zone.c
+Depends on: `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/z_zone.h`
+- `Z_ClearZone` (function) `progs/doomgeneric/z_zone.c:71` `void Z_ClearZone (memzone_t* zone)` -- Z_ClearZone
+- `Z_Init` (function) `progs/doomgeneric/z_zone.c:97` `void Z_Init (void)` -- Z_Init
+- `Z_Free` (function) `progs/doomgeneric/z_zone.c:126` `void Z_Free (void* ptr)` -- Z_Free
+- `Z_Malloc` (function) `progs/doomgeneric/z_zone.c:185` `void*
+Z_Malloc
+( int		size,
+  int		tag,
+  void*		user )`
+- `Z_FreeTags` (function) `progs/doomgeneric/z_zone.c:298` `void
+Z_FreeTags
+( int		lowtag,
+  int		hightag )`
+- `Z_DumpHeap` (function) `progs/doomgeneric/z_zone.c:328` `void
+Z_DumpHeap
+( int		lowtag,
+  int		hightag )`
+- `Z_FileDumpHeap` (function) `progs/doomgeneric/z_zone.c:367` `void Z_FileDumpHeap (FILE* f)` -- Z_FileDumpHeap
+- `Z_CheckHeap` (function) `progs/doomgeneric/z_zone.c:400` `void Z_CheckHeap (void)` -- Z_CheckHeap
+- `Z_ChangeTag2` (function) `progs/doomgeneric/z_zone.c:429` `void Z_ChangeTag2(void *ptr, int tag, char *file, int line)` -- Z_ChangeTag
+- `Z_ChangeUser` (function) `progs/doomgeneric/z_zone.c:446` `void Z_ChangeUser(void *ptr, void **user)`
+- `Z_FreeMemory` (function) `progs/doomgeneric/z_zone.c:466` `int Z_FreeMemory (void)` -- Z_FreeMemory
+- `Z_ZoneSize` (function) `progs/doomgeneric/z_zone.c:484` `unsigned int Z_ZoneSize(void)`
 
-## progs/src/lxhello.c
-- `lx_syscall3` (function) `progs/src/lxhello.c:11` `static long lx_syscall3(long n, long a1, long a2, long a3)`
-- `lx_strlen` (function) `progs/src/lxhello.c:23` `static unsigned long lx_strlen(const char *s)`
-- `lx_write` (function) `progs/src/lxhello.c:29` `static void lx_write(const char *s)`
-- `lx_write_int` (function) `progs/src/lxhello.c:33` `static void lx_write_int(long v)`
-- `lmain` (function) `progs/src/lxhello.c:46` `int lmain(long argc, char **argv)` -- static void lx_write_int(long v) { char buf[24]; int i = (int)sizeof(buf); int neg = 0; buf[--i] = 0; if (v < 0) {...
+## progs/doomgeneric/z_zone.h
+Depends on: `arch/arm64/libc/stdio.h`
+Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/f_finale.c`, `progs/doomgeneric/f_wipe.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/gusconf.c`, `progs/doomgeneric/hu_stuff.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_minios_sound.c`, `progs/doomgeneric/i_scale.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/i_video.c`, `progs/doomgeneric/m_config.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/m_misc.c`, `progs/doomgeneric/memio.c`, `progs/doomgeneric/p_ceilng.c`, `progs/doomgeneric/p_doors.c`, `progs/doomgeneric/p_floor.c`, `progs/doomgeneric/p_lights.c`, `progs/doomgeneric/p_mobj.c`, `progs/doomgeneric/p_plats.c`, `progs/doomgeneric/p_saveg.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/p_tick.c`, `progs/doomgeneric/r_data.c`, `progs/doomgeneric/r_draw.c`, `progs/doomgeneric/r_plane.c`, `progs/doomgeneric/r_things.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/st_lib.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/v_video.c`, `progs/doomgeneric/w_file_stdc.c`, `progs/doomgeneric/w_main.c`, `progs/doomgeneric/w_wad.c`, `progs/doomgeneric/wi_stuff.c`, `progs/doomgeneric/z_zone.c`
+- `Z_Init` (function) `progs/doomgeneric/z_zone.h:53` `void Z_Init (void);`
+- `Z_Malloc` (function) `progs/doomgeneric/z_zone.h:54` `void* Z_Malloc (int size, int tag, void *ptr);`
+- `Z_Free` (function) `progs/doomgeneric/z_zone.h:55` `void Z_Free (void *ptr);`
+- `Z_FreeTags` (function) `progs/doomgeneric/z_zone.h:56` `void Z_FreeTags (int lowtag, int hightag);`
+- `Z_DumpHeap` (function) `progs/doomgeneric/z_zone.h:57` `void Z_DumpHeap (int lowtag, int hightag);`
+- `Z_FileDumpHeap` (function) `progs/doomgeneric/z_zone.h:58` `void Z_FileDumpHeap (FILE *f);`
+- `Z_CheckHeap` (function) `progs/doomgeneric/z_zone.h:59` `void Z_CheckHeap (void);`
+- `Z_ChangeTag2` (function) `progs/doomgeneric/z_zone.h:60` `void Z_ChangeTag2 (void *ptr, int tag, char *file, int line);`
+- `Z_ChangeUser` (function) `progs/doomgeneric/z_zone.h:61` `void Z_ChangeUser(void *ptr, void **user);`
+- `Z_FreeMemory` (function) `progs/doomgeneric/z_zone.h:62` `int Z_FreeMemory (void);`
+- `Z_ZoneSize` (function) `progs/doomgeneric/z_zone.h:63` `unsigned int Z_ZoneSize(void);`
 
-## progs/src/lxnet.c
-Depends on: `kernel/string.c`
-- `report` (function) `progs/src/lxnet.c:49` `static void report(const char *name, int ok, const char *detail)`
-- `wait_for` (function) `progs/src/lxnet.c:55` `static int wait_for(int fd, short events)`
-- `read_all` (function) `progs/src/lxnet.c:62` `static int read_all(int fd, char *buf, size_t len)` -- static void report(const char *name, int ok, const char *detail) { if (ok) printf("lxnet: %s ok\n", name); else {...
-- `check_udp` (function) `progs/src/lxnet.c:73` `static void check_udp(const struct sockaddr_in *peer)`
-- `check_refused` (function) `progs/src/lxnet.c:150` `static void check_refused(const struct sockaddr_in *peer)` -- A non-blocking connect to a port nobody listens on fails through poll * (POLLERR) with SO_ERROR = ECONNREFUSED...
-- `check_tcp` (function) `progs/src/lxnet.c:174` `static void check_tcp(const struct sockaddr_in *peer)`
-- `check_misc` (function) `progs/src/lxnet.c:217` `static void check_misc(void)`
-- `dial` (function) `progs/src/lxnet.c:236` `static int dial(const char *host, const char *port)` -- if (fd >= 0) close(fd); struct addrinfo hints, *res = NULL; memset(&hints, 0, sizeof hints); hints.ai_family =...
-- `main` (function) `progs/src/lxnet.c:280` `int main(int argc, char **argv)`
+## progs/file/file.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `headers/leakcheck.h`, `progs/file/file_assoc.h`, `progs/minios_abi.h`, `progs/minios_call.h`, `progs/minios_png.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
+- `file_sys_dir_list` (function) `progs/file/file.c:103` `static long file_sys_dir_list(const char *path, char *buf, long cap)` -- static unsigned char file_icon_mask[FILE_ICON_N][FILE_ICON_MAX * FILE_ICON_MAX]; static struct nk_minios_img...
+- `file_sys_spawn` (function) `progs/file/file.c:110` `static long file_sys_spawn(const char *path, int argc, const char **argv)` -- static char file_preview_path[FILE_MAX_PATH]; static unsigned char file_preview_px[FILE_PREVIEW_W * FILE_PREVIEW_H]...
+- `file_ext_of` (function) `progs/file/file.c:117` `static void file_ext_of(const char *fname, char *dst, unsigned cap)` -- static long file_sys_dir_list(const char *path, char *buf, long cap) { long ret; ret =...
+- `file_icon_kind` (function) `progs/file/file.c:141` `static int file_icon_kind(const char *fname, int isdir)` -- Icon kind for an entry: folder for dirs, image for .png, object for .o/.elf/.cvm, files for the text kinds...
+- `file_icon_sz` (function) `progs/file/file.c:153` `static int file_icon_sz(void)` -- and for anything else.
+- `file_icon_decode` (function) `progs/file/file.c:160` `static int file_icon_decode(const char *path, unsigned char *px,
+                            unsi...` -- Decode one RGBA icon into indexed pixels plus an alpha mask, scaled to the live size.
+- `file_icons_load` (function) `progs/file/file.c:208` `static int file_icons_load(void)` -- Load the four kind icons; all-or-nothing so the UI never mixes icon * and text rows.
+- `file_toggle_icons` (function) `progs/file/file.c:233` `static int file_toggle_icons(void)` -- Flip the icon size and reload the four kind icons.
+- `file_join` (function) `progs/file/file.c:240` `static int file_join(const char *dir, const char *name, char *dst, unsigned cap)` -- Flip the icon size and reload the four kind icons.
+- `file_parent` (function) `progs/file/file.c:254` `static void file_parent(char *path)` -- static int file_join(const char *dir, const char *name, char *dst, unsigned cap) { unsigned a = 0; unsigned b = 0...
+- `file_assoc_line` (function) `progs/file/file.c:264` `static int file_assoc_line(const char *line, char *ext, char *prog)` -- return 0; } /** Parent of an absolute path, root stays root. static void file_parent(char *path) { unsigned n = 0...
+- `file_assoc_load` (function) `progs/file/file.c:297` `static void file_assoc_load(void)` -- } if (line[p + k] && line[p + k] != '\n' && line[p + k] != '\r') return -1; while (p > 0 && (prog[p - 1] == ' ' ||...
+- `file_assoc_lookup` (function) `progs/file/file.c:313` `static const char *file_assoc_lookup(const char *ext)` -- char line[FILE_LOG_LINE]; char ext[FILE_EXT_MAX + 1]; char prog[FILE_PROG_MAX + 1]; fassoc_clear(&file_assocs); f =...
+- `file_action_of` (function) `progs/file/file.c:318` `static int file_action_of(const char *fname, const char **prog_out)` -- if (!f) return; while (fgets(line, sizeof(line), f)) { if (file_assoc_line(line, ext, prog) != 0) continue; if...
+- `file_refresh` (function) `progs/file/file.c:331` `static void file_refresh(void)` -- /** Dispatch kind for a file name through the association table. static int file_action_of(const char *fname, const...
+- `file_preview_load` (function) `progs/file/file.c:346` `static int file_preview_load(const char *path)` -- long rc = file_sys_dir_list(file_cwd, file_entries, FILE_LIST_CAP); if (rc < 0) { file_entry_count = 0...
+- `file_preview_blit` (function) `progs/file/file.c:380` `static void file_preview_blit(int ox, int oy)` -- Blit the preview buffer into the NK back-buffer after rasterize (and its * RGB twin when the kernel maps it).
+- `file_spawn_visible` (function) `progs/file/file.c:402` `static long file_spawn_visible(const char *tool, int argc, const char **argv,
+                   ...` -- int dx = ox + x; int dy = oy + y; unsigned char r, g, b; volatile uint8_t *d; if (dx < 0 || dx >= NK_W || dy < 0 ||...
+- `file_open_text` (function) `progs/file/file.c:425` `static void file_open_text(const char *path)` -- printf("file: %s exit code: %ld\n", label, rc); fflush(stdout); nk_sys_vga_mode(1); nk_build_palette(pal768)...
+- `file_run_shell` (function) `progs/file/file.c:436` `static void file_run_shell(const char *path)` -- } /** Open a text file in vedit, preserving this browser. static void file_open_text(const char *path) { const char...
+- `file_activate` (function) `progs/file/file.c:475` `static void file_activate(const char *dir, const char *name)` -- if (strcmp(ext, "cvm") == 0) { args[0] = path; args[1] = 0; snprintf(label, sizeof(label), "run %s", path)...
+- `file_ui_build` (function) `progs/file/file.c:506` `static void file_ui_build(struct nk_context *ctx)` -- snprintf(file_preview_path, sizeof(file_preview_path), "%s", path); snprintf(file_status, sizeof(file_status)...
+- `file_selftest` (function) `progs/file/file.c:608` `static int file_selftest(void)` -- Headless selftest for BDD: assoc vectors plus a live listing.
+- `file_gui_run` (function) `progs/file/file.c:774` `static void file_gui_run(void)`
+- `main` (function) `progs/file/file.c:833` `int main(int argc, char **argv)`
 
-## progs/src/lxproc.c
-Depends on: `progs/minios_abi.h`
-- `report_exe` (function) `progs/src/lxproc.c:50` `static int report_exe(void)` -- uint32_t namesz; uint32_t descsz; uint32_t type; char     name[sizeof MINIOS_NOTE_NAME]; uint32_t desc; }...
-- `report_fork` (function) `progs/src/lxproc.c:64` `static int report_fork(void)` -- Fork a child that exits with LXPROC_CHILD_CODE and reap it; 0 when the * outcome is one of the two the contract allows.
-- `main` (function) `progs/src/lxproc.c:91` `int main(void)`
+## progs/file/file_assoc.h
+Depends on: `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
+Imported by: `progs/file/file.c`, `tests/test_file_assoc.c`, `tests/test_leakcheck.c`
+- `fassoc_ext_ok` (function) `progs/file/file_assoc.h:59` `static int fassoc_ext_ok(const char *ext)` -- /** Docstring: one validated association entry, ext without dot. struct fassoc_entry { char ext[FASSOC_EXT_MAX + 1]...
+- `fassoc_prog_ok` (function) `progs/file/file_assoc.h:73` `static int fassoc_prog_ok(const char *prog)` -- static int fassoc_ext_ok(const char *ext) { size_t n = 0; size_t k = 0; if (ext == NULL) return 0; while (ext[n] !=...
+- `fassoc_clear` (function) `progs/file/file_assoc.h:89` `static void fassoc_clear(struct fassoc_table *t)` -- size_t k = 0; if (prog == NULL) return 0; while (prog[n] != 0) n++; if (n == 0 || n > (size_t)FASSOC_PROG_MAX)...
+- `fassoc_free` (function) `progs/file/file_assoc.h:95` `static void fassoc_free(struct fassoc_table *t)` -- if (prog[0] != '/') return 0; for (k = 0; k < n; k++) { if (prog[k] == '|') return 0; } return 1; } /** Docstring...
+- `fassoc_reserve` (function) `progs/file/file_assoc.h:104` `static int fassoc_reserve(struct fassoc_table *t, size_t want)` -- if (t == NULL) return; t->cnt = 0; } /** Docstring: release backing store and reset to zero init state. static void...
+- `fassoc_push` (function) `progs/file/file_assoc.h:125` `static int fassoc_push(struct fassoc_table *t, const char *ext, const char *prog)` -- while (ncap < want) { size_t nxt = ncap * (size_t)FASSOC_GROW_NUM / (size_t)FASSOC_GROW_DEN + 1; if (nxt <= ncap)...
+- `fassoc_lookup` (function) `progs/file/file_assoc.h:140` `static const char *fassoc_lookup(const struct fassoc_table *t, const char *ext)` -- if (t == NULL) return -1; if (!fassoc_ext_ok(ext)) return -1; if (!fassoc_prog_ok(prog)) return -1; if (t->cnt >=...
+- `fassoc_count` (function) `progs/file/file_assoc.h:150` `static size_t fassoc_count(const struct fassoc_table *t)` -- return 0; } /** Docstring: program for ext in file order, empty string when unmapped. static const char...
 
-## progs/src/lxsecc.c
-Depends on: `kernel/string.c`
-- `report` (function) `progs/src/lxsecc.c:44` `static void report(const char *name, int ok, const char *detail)`
-- `exit_code_of` (function) `progs/src/lxsecc.c:53` `static int exit_code_of(int st)` -- Exit code of a reaped child under both encodings: Linux's status word (code << 8, signal in the low bits) and...
-- `run_child` (function) `progs/src/lxsecc.c:58` `static int run_child(void (*body)(void))`
-- `install_filter` (function) `progs/src/lxsecc.c:72` `static int install_filter(unsigned getpid_action)` -- Filter: arch guard, getpid -> ERRNO(err_getpid), write/exit/exit_group/ * rt_sigreturn/mprotect(no PROT_EXEC)/fork...
-- `child_errno_action` (function) `progs/src/lxsecc.c:100` `static void child_errno_action(void)`
-- `child_kill_action` (function) `progs/src/lxsecc.c:107` `static void child_kill_action(void)`
-- `child_wx` (function) `progs/src/lxsecc.c:116` `static void child_wx(void)` -- The page is the child's own anonymous mapping, made before the filter (which forbids mmap): a copy-on-write page...
-- `grandchild_inherits` (function) `progs/src/lxsecc.c:127` `static void grandchild_inherits(void)`
-- `child_inherit` (function) `progs/src/lxsecc.c:133` `static void child_inherit(void)`
-- `child_stacked` (function) `progs/src/lxsecc.c:142` `static void child_stacked(void)`
-- `child_strict` (function) `progs/src/lxsecc.c:150` `static void child_strict(void)`
-- `child_no_nnp` (function) `progs/src/lxsecc.c:157` `static void child_no_nnp(void)`
-- `child_bad_program` (function) `progs/src/lxsecc.c:165` `static void child_bad_program(void)`
-- `check_prctl_flags` (function) `progs/src/lxsecc.c:177` `static void check_prctl_flags(void)`
-- `check_proc_self_exe` (function) `progs/src/lxsecc.c:197` `static void check_proc_self_exe(const char *argv0)`
-- `main` (function) `progs/src/lxsecc.c:215` `int main(int argc, char **argv)`
+## progs/font_ext.h
+Imported by: `kernel/vga_fb.c`, `progs/nuklear/font8x8.c`
+- `font_ext_lookup` (function) `progs/font_ext.h:91` `static inline const unsigned char *font_ext_lookup(unsigned long cp)` -- Docstring: Glyph rows for one code point, or null when the shared set * does not carry it.
 
-## progs/src/lxsel.c
-Depends on: `kernel/time.c`
-- `report` (function) `progs/src/lxsel.c:36` `static void report(const char *name, int ok)`
-- `raw_select` (function) `progs/src/lxsel.c:45` `static long raw_select(long nfds, fd_set *r, fd_set *w, fd_set *e,
-                       struct ...`
-- `raw_pselect6` (function) `progs/src/lxsel.c:50` `static long raw_pselect6(long nfds, fd_set *r, fd_set *w, fd_set *e,
-                         str...`
-- `elapsed_ms` (function) `progs/src/lxsel.c:55` `static long elapsed_ms(struct timespec *a, struct timespec *b)`
-- `main` (function) `progs/src/lxsel.c:60` `int main(void)`
+## progs/freedomui/big_stack.c
+- `ui_run_browser` (function) `progs/freedomui/big_stack.c:8` `* ui_run_browser (-Wl,--wrap=ui_run_browser) and this file runs the real one on * a mapped stack, still on the main...`
+- `gui_context_main` (function) `progs/freedomui/big_stack.c:33` `static void gui_context_main(void)` -- #include "ui.h" #define FREEDOM_GUI_STACK_BYTES (16UL * 1024UL * 1024UL) #define FREEDOM_GUI_GUARD_BYTES 4096UL...
 
-## progs/src/lxtls.c
-Depends on: `kernel/string.c`
-- `lxtls_sink` (function) `progs/src/lxtls.c:39` `static size_t lxtls_sink(char *data, size_t size, size_t nmemb, void *user)` -- Count the body without storing it: the probe proves transport, not * content.
-- `lxtls_debug` (function) `progs/src/lxtls.c:46` `static int lxtls_debug(CURL *h, curl_infotype type, char *data, size_t size, void *user)` -- Count the body without storing it: the probe proves transport, not * content. static size_t lxtls_sink(char *data...
-- `lxtls_step` (function) `progs/src/lxtls.c:65` `static int lxtls_step(const char *name, int ok)` -- return 0; for (i = 0; i <= size; i++) { if (i == size || data[i] == '\n') { size_t len = i - start; if (len > 0 &&...
-- `lxtls_rand` (function) `progs/src/lxtls.c:73` `static int lxtls_rand(void)` -- } fflush(stdout); return 0; } /* Report one RAND step and, on failure, OpenSSL's error queue. static int...
-- `main` (function) `progs/src/lxtls.c:87` `int main(int argc, char **argv)`
+## progs/freedomui/freedomui_minios.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/time.h`, `progs/freedomui/ps2_keymap.h`, `progs/minios_abi.h`, `progs/minios_call.h`, `progs/nk_palette.h`
+Imported by: `tests/test_freedomui.c`
+- `net_dns_resolve` (function) `progs/freedomui/freedomui_minios.c:47` `int net_dns_resolve(const char *host);`
+- `tls_handshake` (function) `progs/freedomui/freedomui_minios.c:48` `int tls_handshake(int fd, char *host);`
+- `tls_send` (function) `progs/freedomui/freedomui_minios.c:49` `int tls_send(int fd, char *buf, int len);`
+- `tls_recv` (function) `progs/freedomui/freedomui_minios.c:50` `int tls_recv(int fd, char *buf, int len);`
+- `tls_close` (function) `progs/freedomui/freedomui_minios.c:51` `void tls_close(int fd);`
+- `freedomui_default` (function) `progs/freedomui/freedomui_minios.c:118` `static FreedomUiConfig freedomui_default(void)` -- long path_max; long url_max; long hops_max; long font_w; long font_h; long port_http; long port_https; long ink_bg...
+- `freedomui_build_palette` (function) `progs/freedomui/freedomui_minios.c:151` `static long freedomui_build_palette(unsigned char *pal, long cap)` -- Shared hybrid palette, one table for every NK-window app (progs/nk_palette.h); this wrapper keeps the historic name...
+- `freedomui_engine_text` (function) `progs/freedomui/freedomui_minios.c:166` `static long freedomui_engine_text(char *body, long n, char **title, char **text)` -- Parse a fetched body through the real engine into owned title and text.
+- `fui_tidy` (function) `progs/freedomui/freedomui_minios.c:197` `static void fui_tidy(char *text)` -- Make extracted text fit for a plain window, in place: tabs and other blanks * become spaces, indentation goes, and...
+- `fui_header_value` (function) `progs/freedomui/freedomui_minios.c:224` `static const char *fui_header_value(const char *line, const char *name)` -- Value of a header line when its name is exactly the lower-case name, past * the colon and blanks; NULL for another...
+- `fui_parse_headers` (function) `progs/freedomui/freedomui_minios.c:238` `static long fui_parse_headers(FreedomUiConfig *c, char *hdr, long *status, long *clen, long *hasc...` -- static const char *fui_header_value(const char *line, const char *name) { size_t k; for (k = 0; name[k]; k++) { char...
+- `freedomui_sys_present` (function) `progs/freedomui/freedomui_minios.c:322` `static long freedomui_sys_present(long buf, long origin)` -- static char f_hdr[FUI_HDR_MAX]; static char f_body[FUI_BODY_CAP]; static char *f_text; /** Status bar text in place...
+- `freedomui_sys_title` (function) `progs/freedomui/freedomui_minios.c:329` `static long freedomui_sys_title(char *t)` -- static long f_nbytes; static long f_secure; static long f_port; static long f_status; static long f_truncated; /**...
+- `freedomui_sys_palette` (function) `progs/freedomui/freedomui_minios.c:336` `static long freedomui_sys_palette(unsigned char *pal)` -- static long freedomui_sys_present(long buf, long origin) { long ret; ret = minios_call2(MINIOS_SYS_GFX_PRESENT, buf...
+- `freedomui_sys_mouse` (function) `progs/freedomui/freedomui_minios.c:343` `static long freedomui_sys_mouse(long *m)` -- static long freedomui_sys_title(char *t) { long ret; ret = minios_call1(MINIOS_SYS_GFX_SET_TITLE, t); return ret; }...
+- `freedomui_sys_kbd` (function) `progs/freedomui/freedomui_minios.c:350` `static long freedomui_sys_kbd(void)` -- static long freedomui_sys_palette(unsigned char *pal) { long ret; ret = minios_call1(MINIOS_SYS_PALETTE, pal)...
+- `freedomui_sys_vga_mode` (function) `progs/freedomui/freedomui_minios.c:357` `static long freedomui_sys_vga_mode(long on)` -- static long freedomui_sys_mouse(long *m) { long ret; ret = minios_call1(MINIOS_SYS_MOUSE, m); return ret; } /** Poll...
+- `freedomui_sys_kbd_raw` (function) `progs/freedomui/freedomui_minios.c:364` `static long freedomui_sys_kbd_raw(long on)` -- static long freedomui_sys_kbd(void) { long ret; ret = minios_call1(MINIOS_SYS_KBD, 0); return ret; } /** Tell the...
+- `fui_append` (function) `progs/freedomui/freedomui_minios.c:371` `static long fui_append(char *dst, long pos, char *src, long cap)` -- static long freedomui_sys_vga_mode(long on) { long ret; ret = minios_call1(MINIOS_SYS_VGA_MODE, on); return ret; }...
+- `fui_strlen` (function) `progs/freedomui/freedomui_minios.c:389` `static long fui_strlen(char *s, long cap)` -- } i = 0L; while (src[i] != 0) { if (pos + i + 1L >= cap) { return -1L; } dst[pos + i] = src[i]; i++; } dst[pos + i]...
+- `fui_has_scheme` (function) `progs/freedomui/freedomui_minios.c:407` `static int fui_has_scheme(const char *s, const char *scheme)` -- Nonzero when the target starts with the given scheme (case-insensitive).
+- `fui_is_http_scheme` (function) `progs/freedomui/freedomui_minios.c:431` `static int fui_is_http_scheme(const char *s)` -- Nonzero when the target starts with the explicit "http://" scheme (case-insensitive).
+- `fui_split_url` (function) `progs/freedomui/freedomui_minios.c:436` `static long fui_split_url(FreedomUiConfig *c, char *url, char *host, char *path, long *port, long...` -- Nonzero when the target starts with the explicit "http://" scheme (case-insensitive).
+- `fui_fetch_raw` (function) `progs/freedomui/freedomui_minios.c:506` `static long fui_fetch_raw(FreedomUiConfig *c, char *host, char *path, long port, long secure)` -- } path[k] = p[hl + k]; k++; } path[k] = 0; } else { path[0] = '/'; path[1] = 0; } return 1L; } /** Fetch one...
+- `fui_render` (function) `progs/freedomui/freedomui_minios.c:734` `static long fui_render(FreedomUiConfig *c, size_t off)` -- if (got < c->body_cap) { f_body[got] = (char)ch; got++; } else { f_truncated = 1L; } } } } tls_close((int)fd)...
+- `fui_show` (function) `progs/freedomui/freedomui_minios.c:854` `static int fui_show(FreedomUiConfig *c, char *body, long n, const char *name)` -- Take a parsed page as the one on screen.
+- `fui_fail` (function) `progs/freedomui/freedomui_minios.c:885` `static int fui_fail(int code, const char *why, const char *what)` -- if (ti) hp_free(ti); if (f_text) { ui_layout_free(&f_lay); hp_free(f_text); } f_text = tx; f_lay = lay; f_elems =...
+- `fui_open` (function) `progs/freedomui/freedomui_minios.c:898` `static int fui_open(FreedomUiConfig *c, const char *input)` -- Fetch and show an address typed by the user.
+- `fui_address_key` (function) `progs/freedomui/freedomui_minios.c:928` `static int fui_address_key(char *address, size_t cap, const ps2_key *k)` -- Edit the address line with one key press.
+- `fui_browse` (function) `progs/freedomui/freedomui_minios.c:942` `static long fui_browse(FreedomUiConfig *c)` -- static int fui_address_key(char *address, size_t cap, const ps2_key *k) { size_t len = strlen(address); if (k->sym...
+- `freedomui_selftest` (function) `progs/freedomui/freedomui_minios.c:999` `static long freedomui_selftest(void)` -- changed = 1; break; default: break; } } if (freedomui_sys_mouse((long *)m) == 0L) off += (long)m[3] *...
+- `freedomui_host_probe` (function) `progs/freedomui/freedomui_minios.c:1087` `static long freedomui_host_probe(FreedomUiConfig *c)` -- return 1L; } if (freedomui_sys_kbd() > 0x7FFFFFFFL) { printf("freedomui: kbd out of range\n"); return 1L; }...
+- `freedomui_host_entry` (function) `progs/freedomui/freedomui_minios.c:1170` `int freedomui_host_entry(FreedomUiConfig *c)` -- if (title) { hp_free(title); } return -1L; } ui_layout_free(&lay); hp_free(text); if (title) { hp_free(title); }...
+- `main` (function) `progs/freedomui/freedomui_minios.c:1175` `int main(int argc, char **argv)` -- ui_layout_free(&lay); hp_free(text); if (title) { hp_free(title); } return 0L; } /** Host harness entry for pure...
 
-## progs/src/lz4.c
-- `kernel` (function) `progs/src/lz4.c:6` `* * The codec lives in the kernel (lz4_kernel.c, the same one MiniFS uses), so * these tools are thin front-ends...`
-- `free` (function) `progs/src/lz4.c:15` `void free();`
-- `printf` (function) `progs/src/lz4.c:16` `int printf();`
-- `strcmp` (function) `progs/src/lz4.c:17` `int strcmp();`
-- `strlen` (function) `progs/src/lz4.c:18` `int strlen();`
-- `fopen` (function) `progs/src/lz4.c:19` `void *fopen();`
-- `fclose` (function) `progs/src/lz4.c:20` `int fclose();`
-- `fread` (function) `progs/src/lz4.c:21` `int fread();`
-- `fwrite` (function) `progs/src/lz4.c:22` `int fwrite();`
-- `fseek` (function) `progs/src/lz4.c:23` `int fseek();`
-- `ftell` (function) `progs/src/lz4.c:24` `int ftell();`
-- `rewind` (function) `progs/src/lz4.c:25` `void rewind();`
-- `lz4_compress` (function) `progs/src/lz4.c:27` `int lz4_compress(char *src, int srclen, char *dst, int dstcap);`
-- `lz4_decompress` (function) `progs/src/lz4.c:28` `int lz4_decompress(char *src, int srclen, char *dst, int dstcap);`
-- `lz4_has` (function) `progs/src/lz4.c:39` `static int lz4_has(const char *s, const char *needle)`
-- `lz4_read_all` (function) `progs/src/lz4.c:53` `static char *lz4_read_all(const char *name, int *len)`
-- `lz4_write_all` (function) `progs/src/lz4.c:70` `static int lz4_write_all(const char *name, char *data, int len)`
-- `lz4_compress_file` (function) `progs/src/lz4.c:80` `static int lz4_compress_file(const char *src, const char *dst)`
-- `lz4_decompress_file` (function) `progs/src/lz4.c:117` `static int lz4_decompress_file(const char *src, const char *dst)`
-- `main` (function) `progs/src/lz4.c:164` `int main(int argc, char **argv)`
+## progs/freedomui/gpu_unavailable.c
+- `gpu_exec_run` (function) `progs/freedomui/gpu_unavailable.c:20` `int gpu_exec_run(gpu_exec *x, const uint8_t *stream, size_t len,
+                 uint8_t **reply...` -- GPU_OBJ empty and this file instead: the executor never opens, and the helper reports a failed GPU to the page...
+- `gpu_exec_close` (function) `progs/freedomui/gpu_unavailable.c:32` `void gpu_exec_close(gpu_exec *x)` -- /** Never reached, as gpu_exec_open never returns an executor; fails if it is. int gpu_exec_run(gpu_exec *x, const...
 
-## progs/src/lzss.c
-- `malloc` (function) `progs/src/lzss.c:13` `void *malloc();`
-- `free` (function) `progs/src/lzss.c:14` `void free();`
-- `printf` (function) `progs/src/lzss.c:15` `int printf();`
-- `strcmp` (function) `progs/src/lzss.c:16` `int strcmp();`
-- `strlen` (function) `progs/src/lzss.c:17` `int strlen();`
-- `fopen` (function) `progs/src/lzss.c:18` `void *fopen();`
-- `fclose` (function) `progs/src/lzss.c:19` `int fclose();`
-- `fread` (function) `progs/src/lzss.c:20` `int fread();`
-- `fwrite` (function) `progs/src/lzss.c:21` `int fwrite();`
-- `fseek` (function) `progs/src/lzss.c:22` `int fseek();`
-- `ftell` (function) `progs/src/lzss.c:23` `int ftell();`
-- `rewind` (function) `progs/src/lzss.c:24` `void rewind();`
-- `lz_in_getc` (function) `progs/src/lzss.c:64` `static int lz_in_getc(void)`
-- `lz_out_put` (function) `progs/src/lzss.c:69` `static void lz_out_put(int c)`
-- `lz_putbit1` (function) `progs/src/lzss.c:74` `static void lz_putbit1(void)`
-- `lz_putbit0` (function) `progs/src/lzss.c:84` `static void lz_putbit0(void)`
-- `lz_flush_bits` (function) `progs/src/lzss.c:93` `static void lz_flush_bits(void)`
-- `lz_out_literal` (function) `progs/src/lzss.c:97` `static void lz_out_literal(int c)`
-- `lz_out_pair` (function) `progs/src/lzss.c:105` `static void lz_out_pair(int x, int y)`
-- `lz_encode` (function) `progs/src/lzss.c:118` `static int lz_encode(void)`
-- `lz_getbit` (function) `progs/src/lzss.c:173` `static int lz_getbit(int n)`
-- `lz_decode` (function) `progs/src/lzss.c:189` `static int lz_decode(void)`
-- `lz_hdr_put` (function) `progs/src/lzss.c:218` `static void lz_hdr_put(char *h, int size)`
-- `lz_hdr_get` (function) `progs/src/lzss.c:229` `static int lz_hdr_get(char *h)`
-- `lz_has` (function) `progs/src/lzss.c:237` `static int lz_has(const char *s, const char *needle)`
-- `lz_read_all` (function) `progs/src/lzss.c:251` `static char *lz_read_all(const char *name, int *len)`
-- `lz_write_all` (function) `progs/src/lzss.c:268` `static int lz_write_all(const char *name, char *data, int len)`
-- `lz_compress` (function) `progs/src/lzss.c:278` `static int lz_compress(const char *src, const char *dst)`
-- `lz_decompress` (function) `progs/src/lzss.c:325` `static int lz_decompress(const char *src, const char *dst)`
-- `main` (function) `progs/src/lzss.c:397` `int main(int argc, char **argv)`
+## progs/freedomui/media_unavailable.c
+Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/sys/types.h`
+- `write_all` (function) `progs/freedomui/media_unavailable.c:20` `static void write_all(int fd, const void *buf, size_t len)` -- closed: no decoder process is ever started, and a direct --media-decoder invocation answers with one MD_ERROR and...
+- `media_decoder_run` (function) `progs/freedomui/media_unavailable.c:41` `void media_decoder_run(int out_fd, int cmd_fd)` -- Refuses to start a decoder: the caller reports the failure and stays * responsive (browser_ui video_play already...
 
-## progs/src/mmreuse.c
-- `ENOMEM` (function) `progs/src/mmreuse.c:3` `* downward mmap cursor drains until a map fails with ENOMEM (-12);`
-- `mmap_anon` (function) `progs/src/mmreuse.c:7` `static long mmap_anon(long len)` -- mmap/munmap reclaim stress test.
-- `munmap` (function) `progs/src/mmreuse.c:21` `static long munmap(long addr, long len)`
-- `exit_now` (function) `progs/src/mmreuse.c:31` `static void exit_now(long code)`
+## progs/freedomui/platform_minios.c
+Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/freedomui/ps2_keymap.h`, `progs/minios_call.h`
+- `clamp_int` (function) `progs/freedomui/platform_minios.c:106` `static int clamp_int(int v, int lo, int hi)`
+- `now_ms` (function) `progs/freedomui/platform_minios.c:110` `static long now_ms(void)`
+- `set_title` (function) `progs/freedomui/platform_minios.c:114` `static void set_title(const char *title)`
+- `fit_surface` (function) `progs/freedomui/platform_minios.c:154` `static void fit_surface(int *w, int *h, long capacity)` -- struct minios_process_note { uint32_t namesz; uint32_t descsz; uint32_t type; char     name[sizeof...
+- `pf_display_open` (function) `progs/freedomui/platform_minios.c:161` `pf_status pf_display_open(pf_display **out)`
+- `pf_display_close` (function) `progs/freedomui/platform_minios.c:187` `void pf_display_close(pf_display *d)`
+- `pf_display_mods` (function) `progs/freedomui/platform_minios.c:196` `unsigned pf_display_mods(const pf_display *d)`
+- `pf_display_flush` (function) `progs/freedomui/platform_minios.c:200` `void pf_display_flush(pf_display *d)`
+- `pf_display_set_cursor` (function) `progs/freedomui/platform_minios.c:204` `void pf_display_set_cursor(pf_display *d, pf_cursor c)`
+- `deliver_pending` (function) `progs/freedomui/platform_minios.c:211` `static int deliver_pending(pf_display *d)`
+- `key_event` (function) `progs/freedomui/platform_minios.c:221` `static void key_event(pf_display *d, const ps2_key *k, int kind)`
+- `adopt_view` (function) `progs/freedomui/platform_minios.c:258` `static void adopt_view(pf_display *d, const int view[MINIOS_GFX_VIEW_WORDS])` -- Adopts the window manager's view: the origin follows a window dragged while the page is idle, and a new content area...
+- `poll_view` (function) `progs/freedomui/platform_minios.c:280` `static void poll_view(pf_display *d)`
+- `pump_keyboard` (function) `progs/freedomui/platform_minios.c:285` `static int pump_keyboard(pf_display *d)`
+- `pump_mouse` (function) `progs/freedomui/platform_minios.c:299` `static int pump_mouse(pf_display *d)`
+- `pf_display_wait` (function) `progs/freedomui/platform_minios.c:343` `int pf_display_wait(pf_display *d, struct pollfd *extra, int n, int timeout_ms)`
+- `pf_clipboard_available` (function) `progs/freedomui/platform_minios.c:369` `int pf_clipboard_available(const pf_display *d)`
+- `pf_clipboard_set_text` (function) `progs/freedomui/platform_minios.c:373` `pf_status pf_clipboard_set_text(pf_display *d, const char *text)`
+- `pf_clipboard_get_text` (function) `progs/freedomui/platform_minios.c:380` `pf_status pf_clipboard_get_text(pf_display *d, char **out, size_t *out_len)`
+- `pf_window_open` (function) `progs/freedomui/platform_minios.c:396` `pf_status pf_window_open(pf_display *d, const pf_window_opts *o,
+                         const p...`
+- `pf_window_close` (function) `progs/freedomui/platform_minios.c:418` `void pf_window_close(pf_window *w)`
+- `pf_window_surface` (function) `progs/freedomui/platform_minios.c:435` `cairo_surface_t *pf_window_surface(pf_window *w, int width, int height)`
+- `pf_window_busy` (function) `progs/freedomui/platform_minios.c:450` `int pf_window_busy(const pf_window *w)`
+- `pf_window_present` (function) `progs/freedomui/platform_minios.c:455` `void pf_window_present(pf_window *w)`
+- `pf_window_set_title` (function) `progs/freedomui/platform_minios.c:482` `void pf_window_set_title(pf_window *w, const char *title)`
+- `set_zoom_state` (function) `progs/freedomui/platform_minios.c:488` `static void set_zoom_state(pf_window *w, unsigned bit, int on)`
+- `pf_window_set_maximized` (function) `progs/freedomui/platform_minios.c:498` `void pf_window_set_maximized(pf_window *w, int on)`
+- `pf_window_set_fullscreen` (function) `progs/freedomui/platform_minios.c:502` `void pf_window_set_fullscreen(pf_window *w, int on)`
+- `pf_window_minimize` (function) `progs/freedomui/platform_minios.c:506` `void pf_window_minimize(pf_window *w)`
+- `pf_window_begin_move` (function) `progs/freedomui/platform_minios.c:510` `void pf_window_begin_move(pf_window *w)`
+- `pf_window_begin_resize` (function) `progs/freedomui/platform_minios.c:514` `void pf_window_begin_resize(pf_window *w, pf_edge edge)`
 
-## progs/src/mprot.c
-- `mmap_anon` (function) `progs/src/mprot.c:11` `static long mmap_anon(long len)`
-- `mprotect_sys` (function) `progs/src/mprot.c:25` `static long mprotect_sys(long addr, long len, long prot)`
-- `write_str` (function) `progs/src/mprot.c:36` `static long write_str(const char *s, long n)`
-- `exit_now` (function) `progs/src/mprot.c:44` `static void exit_now(long code)`
+## progs/freedomui/ps2_keymap.c
+Depends on: `arch/arm64/libc/string.h`, `progs/freedomui/ps2_keymap.h`
+- `ps2_init` (function) `progs/freedomui/ps2_keymap.c:144` `void ps2_init(ps2_state *s)`
+- `held_mods` (function) `progs/freedomui/ps2_keymap.c:150` `static unsigned held_mods(const ps2_state *s)`
+- `set_text` (function) `progs/freedomui/ps2_keymap.c:158` `static void set_text(ps2_key *k, char c)`
+- `is_letter` (function) `progs/freedomui/ps2_keymap.c:164` `static int is_letter(char c)`
+- `modifier_key` (function) `progs/freedomui/ps2_keymap.c:169` `static uint32_t modifier_key(ps2_state *s, unsigned code, int extended, int make)` -- return m; } static void set_text(ps2_key *k, char c) { k->text[0] = c; k->text[1] = '\0'; k->text_len = 1; } static...
+- `extended_key` (function) `progs/freedomui/ps2_keymap.c:195` `static uint32_t extended_key(unsigned code, ps2_key *k)` -- if (make) s->caps_lock = !s->caps_lock; return KE_KEY_Caps_Lock; } else if (!extended && code == SC_NUMLOCK) { if...
+- `plain_key` (function) `progs/freedomui/ps2_keymap.c:218` `static uint32_t plain_key(const ps2_state *s, unsigned code, ps2_key *k)` -- case SC_E0_RIGHT:  return KE_KEY_Right; case SC_E0_END:    return KE_KEY_End; case SC_E0_DOWN:   return KE_KEY_Down...
+- `ps2_feed` (function) `progs/freedomui/ps2_keymap.c:253` `int ps2_feed(ps2_state *s, uint8_t byte, ps2_key *out)`
 
-## progs/src/mthreads.h
-Depends on: `progs/minios_abi.h`
-Imported by: `progs/src/fptest.c`, `progs/src/scfuzz.c`, `progs/src/thdemo.c`
-- `m_syscall6` (function) `progs/src/mthreads.h:50` `static inline long m_syscall6(long n, long a, long b, long c)`
-- `myield` (function) `progs/src/mthreads.h:59` `static inline void myield(void)`
-- `mfutex_wait` (function) `progs/src/mthreads.h:63` `static inline long mfutex_wait(volatile int *addr, int val)`
-- `mfutex_wake` (function) `progs/src/mthreads.h:67` `static inline long mfutex_wake(volatile int *addr, int n)`
-- `mmutex_init` (function) `progs/src/mthreads.h:71` `static inline void mmutex_init(mmutex_t *m)`
-- `mmutex_lock` (function) `progs/src/mthreads.h:75` `static inline void mmutex_lock(mmutex_t *m)`
-- `mmutex_unlock` (function) `progs/src/mthreads.h:90` `static inline void mmutex_unlock(mmutex_t *m)`
-- `mthread_entry` (function) `progs/src/mthreads.h:98` `static void mthread_entry(void *p)` -- Thread entry trampoline: runs fn(arg), stores the return, exits 0. * The exit code is always 0; join reads retval...
-- `mthread_create` (function) `progs/src/mthreads.h:117` `static int mthread_create(mthread_t *t, void *(*fn)(void *), void *arg)`
-- `mthread_join` (function) `progs/src/mthreads.h:144` `static int mthread_join(mthread_t t, void **retval)` -- Join: wait4 (Linux semantics) answers the reaped pid and stores the status word; the thread always exits 0, so a...
+## progs/freedomui/ps2_keymap.h
+Imported by: `progs/freedomui/freedomui_minios.c`, `progs/freedomui/platform_minios.c`, `progs/freedomui/ps2_keymap.c`, `tests/test_ps2_keymap.c`
+- `ps2_init` (function) `progs/freedomui/ps2_keymap.h:47` `void ps2_init(ps2_state *s);` -- int      extended;  /* an E0 prefix is pending int      skip;      /* bytes of an E1 sequence still to swallow }...
+- `arguments` (function) `progs/freedomui/ps2_keymap.h:51` `* arguments (out is then left untouched). */ int ps2_feed(ps2_state *s, uint8_t byte, ps2_key *out);`
 
-## progs/src/mtop.c
-- `syscall` (function) `progs/src/mtop.c:12` `* * All system figures come from the MINFO syscall (251): heap used / * free, ramdisk used / cap, MiniFS free /...`
-- `putchar` (function) `progs/src/mtop.c:35` `int putchar();`
-- `strlen` (function) `progs/src/mtop.c:36` `int strlen();`
-- `strcmp` (function) `progs/src/mtop.c:37` `int strcmp();`
-- `fopen` (function) `progs/src/mtop.c:38` `void *fopen();`
-- `fclose` (function) `progs/src/mtop.c:39` `int fclose();`
-- `fread` (function) `progs/src/mtop.c:40` `int fread();`
-- `rewind` (function) `progs/src/mtop.c:41` `void rewind();`
-- `socket` (function) `progs/src/mtop.c:42` `int socket();`
-- `close` (function) `progs/src/mtop.c:43` `int close();`
-- `net_dns_resolve` (function) `progs/src/mtop.c:44` `int net_dns_resolve();`
-- `sc3` (function) `progs/src/mtop.c:63` `static long sc3(long n, long a1, long a2, long a3)`
-- `mtop_time` (function) `progs/src/mtop.c:72` `static long mtop_time(void)`
-- `mtop_rtc` (function) `progs/src/mtop.c:76` `static long mtop_rtc(int *h, int *m, int *s)`
-- `mtop_key` (function) `progs/src/mtop.c:80` `static long mtop_key(void)`
-- `mtop_minfo` (function) `progs/src/mtop.c:84` `static long mtop_minfo(long sel, long *o1, long *o2)`
-- `emit` (function) `progs/src/mtop.c:90` `static void emit(char *s)`
-- `mtop_quit_key` (function) `progs/src/mtop.c:94` `static int mtop_quit_key(long k)`
-- `mtop_clear_ansi` (function) `progs/src/mtop.c:103` `static void mtop_clear_ansi(void)`
-- `mtop_clear` (function) `progs/src/mtop.c:113` `static void mtop_clear(void)`
-- `mtop_atoi` (function) `progs/src/mtop.c:117` `static int mtop_atoi(char *s)`
-- `mtop_putu` (function) `progs/src/mtop.c:136` `static void mtop_putu(long v)`
-- `mtop_put2` (function) `progs/src/mtop.c:158` `static void mtop_put2(int v)`
-- `mtop_put_kb` (function) `progs/src/mtop.c:163` `static void mtop_put_kb(long kb)`
-- `mtop_bar` (function) `progs/src/mtop.c:179` `static void mtop_bar(long v, long max, int w)`
-- `mtop_hist_max` (function) `progs/src/mtop.c:194` `static long mtop_hist_max(long *h, int n)`
-- `mtop_hist_push` (function) `progs/src/mtop.c:204` `static void mtop_hist_push(long *h, long v)`
-- `mtop_spark` (function) `progs/src/mtop.c:214` `static void mtop_spark(long *h, int n)`
-- `mtop_mem` (function) `progs/src/mtop.c:242` `static long mtop_mem(long *used, long *freeb, long *total)`
-- `mtop_cpu` (function) `progs/src/mtop.c:253` `static long mtop_cpu(long *count, long *busy)`
-- `mtop_disk_open` (function) `progs/src/mtop.c:289` `static void mtop_disk_open(void)`
-- `mtop_disk_read` (function) `progs/src/mtop.c:313` `static long mtop_disk_read(long *bytes)`
-- `mtop_net_probe` (function) `progs/src/mtop.c:337` `static long mtop_net_probe(long *dns_ms, long *sock_ok)`
-- `mtop_frame` (function) `progs/src/mtop.c:355` `static void mtop_frame(int n)`
-- `main` (function) `progs/src/mtop.c:531` `int main(int argc, char **argv)`
+## progs/freedomui/wasm_call_arm64.S
+- `invokeNative` (function) `progs/freedomui/wasm_call_arm64.S:14`
 
-## progs/src/mvrn.c
-- `mvrn_sc3` (function) `progs/src/mvrn.c:9` `static long mvrn_sc3(long n, long a1, long a2, long a3)` -- mvrn -- rename(82) syscall probe.
-- `mvrn_write` (function) `progs/src/mvrn.c:16` `static void mvrn_write(const char *s, unsigned long len)`
-- `mvrn_exit` (function) `progs/src/mvrn.c:20` `static void mvrn_exit(long code)`
-- `mvrn_fail` (function) `progs/src/mvrn.c:24` `static void mvrn_fail(int step)`
-- `lmain` (function) `progs/src/mvrn.c:32` `int lmain(void)`
+## progs/lisp/lisp.c
+Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_call.h`
+- `numbers` (function) `progs/lisp/lisp.c:9` `* * Language surface: numbers (int64), strings, symbols, cons cells, closures * with lexical scope, and the special...`
+- `lisp_version` (function) `progs/lisp/lisp.c:62` `static const char *lisp_version(void)` -- Version string printed by --version and the REPL banner.
+- `msys` (function) `progs/lisp/lisp.c:205` `static long msys(long n, long a1, long a2, long a3)` -- Raw 3-argument syscall (progs/minios_call.h).
+- `msys5` (function) `progs/lisp/lisp.c:212` `static long msys5(long n, long a1, long a2, long a3, long a4, long a5)` -- Raw 5-argument syscall for SYS_SPAWN with path, redirect, argc, argv.
+- `fatal` (function) `progs/lisp/lisp.c:219` `static void fatal(Runtime *rt, const char *message)` -- Report a fatal internal failure and terminate the process.
+- `xalloc` (function) `progs/lisp/lisp.c:228` `static void *xalloc(Runtime *rt, size_t size)` -- Allocate zeroed tracked memory that frees with the runtime.
+- `xstrdup` (function) `progs/lisp/lisp.c:252` `static char *xstrdup(Runtime *rt, const char *source)` -- Duplicate a string into tracked memory.
+- `make_node` (function) `progs/lisp/lisp.c:270` `static Node *make_node(Runtime *rt, NodeType type)` -- Allocate a node of the given type in tracked memory.
+- `make_error` (function) `progs/lisp/lisp.c:279` `static Node *make_error(Runtime *rt, const char *message)` -- Build an error value carrying a diagnostic message.
+- `make_num` (function) `progs/lisp/lisp.c:288` `static Node *make_num(Runtime *rt, int64_t value)` -- Build a numeric value node.
+- `make_str` (function) `progs/lisp/lisp.c:297` `static Node *make_str(Runtime *rt, const char *value)` -- Build a string value node from a NUL-terminated source.
+- `make_sym` (function) `progs/lisp/lisp.c:306` `static Node *make_sym(Runtime *rt, const char *value)` -- Build a symbol value node from a NUL-terminated name.
+- `make_prim` (function) `progs/lisp/lisp.c:315` `static Node *make_prim(Runtime *rt, PrimFn function)` -- Build a primitive function value node.
+- `cons` (function) `progs/lisp/lisp.c:324` `static Node *cons(Runtime *rt, Node *car, Node *cdr)` -- Build a cons cell from two values.
+- `is_nil` (function) `progs/lisp/lisp.c:334` `static bool is_nil(Runtime *rt, const Node *node)` -- Test whether a node is the empty list in any of its spellings.
+- `make_file` (function) `progs/lisp/lisp.c:341` `static Node *make_file(Runtime *rt, FILE *handle)` -- Register an open FILE handle and wrap it in a file value node.
+- `cleanup` (function) `progs/lisp/lisp.c:363` `static void cleanup(Runtime *rt)` -- Close every tracked file and release every tracked allocation.
+- `runtime_init` (function) `progs/lisp/lisp.c:385` `static void runtime_init(Runtime *rt)` -- Initialize a runtime with streams, constants and empty tables.
+- `env_new` (function) `progs/lisp/lisp.c:397` `static Env *env_new(Runtime *rt, Env *parent)` -- Allocate a new environment frame with an optional parent.
+- `env_bind` (function) `progs/lisp/lisp.c:407` `static void env_bind(Runtime *rt, Env *env, Node *symbol, Node *value)` -- Bind a symbol to a value in the innermost frame.
+- `env_set` (function) `progs/lisp/lisp.c:418` `static bool env_set(Env *env, Node *symbol, Node *value)` -- Update the nearest visible binding of a symbol.
+- `env_lookup` (function) `progs/lisp/lisp.c:440` `static Node *env_lookup(Env *env, Node *symbol)` -- Resolve the nearest visible binding of a symbol.
+- `reader_peek` (function) `progs/lisp/lisp.c:461` `static char reader_peek(const Reader *reader)` -- Peek at the current reader character without consuming it.
+- `reader_next` (function) `progs/lisp/lisp.c:468` `static char reader_next(Reader *reader)` -- Consume one reader character and track line and column.
+- `reader_at_end` (function) `progs/lisp/lisp.c:486` `static bool reader_at_end(const Reader *reader)` -- Test whether the reader reached the end of its buffer.
+- `skip_space_and_comments` (function) `progs/lisp/lisp.c:493` `static void skip_space_and_comments(Reader *reader)` -- Skip whitespace and line comments starting with a semicolon.
+- `sb_init` (function) `progs/lisp/lisp.c:509` `static void sb_init(StringBuilder *builder)` -- Initialize a string builder with a bounded initial capacity.
+- `sb_push` (function) `progs/lisp/lisp.c:522` `static void sb_push(StringBuilder *builder, char value)` -- Append one byte to a string builder with overflow-checked growth.
+- `parse_ok` (function) `progs/lisp/lisp.c:548` `static ParseResult parse_ok(Node *value)` -- Build a successful parse result.
+- `parse_eof` (function) `progs/lisp/lisp.c:559` `static ParseResult parse_eof(void)` -- Build an end-of-input parse result.
+- `parse_error` (function) `progs/lisp/lisp.c:570` `static ParseResult parse_error(const char *message)` -- Build a parse error result with a bounded message.
+- `read_list` (function) `progs/lisp/lisp.c:582` `static ParseResult read_list(Runtime *rt, Reader *reader)` -- Read a parenthesized list terminated by a closing paren.
+- `read_string` (function) `progs/lisp/lisp.c:612` `static ParseResult read_string(Runtime *rt, Reader *reader)` -- Read a double-quoted string with backslash escapes.
+- `token_delimiter` (function) `progs/lisp/lisp.c:663` `static bool token_delimiter(char c)` -- Test whether a character terminates an atom token.
+- `read_atom` (function) `progs/lisp/lisp.c:671` `static ParseResult read_atom(Runtime *rt, Reader *reader)` -- Read a number, nil, t or symbol token.
+- `read_expr` (function) `progs/lisp/lisp.c:707` `static ParseResult read_expr(Runtime *rt, Reader *reader)` -- Read one expression, skipping whitespace and comments first.
+- `list_count` (function) `progs/lisp/lisp.c:736` `static size_t list_count(Runtime *rt, Node *list, bool *proper)` -- Count proper list elements and report whether the spine is proper.
+- `has_arity` (function) `progs/lisp/lisp.c:753` `static bool has_arity(Runtime *rt, Node *args, size_t expected)` -- Test whether an argument list has exactly the expected length.
+- `arg_at` (function) `progs/lisp/lisp.c:761` `static Node *arg_at(Runtime *rt, Node *args, size_t index)` -- Fetch the positional argument at an index or NULL when absent.
+- `arg_matches` (function) `progs/lisp/lisp.c:801` `static bool arg_matches(const Node *value, ArgKind kind)` -- Test whether an already-fetched argument matches one ArgKind.
+- `check_args` (function) `progs/lisp/lisp.c:827` `static bool check_args(Runtime *rt, Node *args, const ArgKind *kinds,
+    size_t n, Node **out)` -- Validate that args is a proper list of exactly n elements whose types match kinds[0..n), writing each fetched...
+- `arity0` (function) `progs/lisp/lisp.c:847` `static bool arity0(Runtime *rt, Node *args)` -- Validate that args is the empty argument list.
+- `prim_add` (function) `progs/lisp/lisp.c:855` `static Node *prim_add(Runtime *rt, Node *args)` -- Add two numbers with overflow reported as an error value.
+- `prim_sub` (function) `progs/lisp/lisp.c:871` `static Node *prim_sub(Runtime *rt, Node *args)` -- Subtract two numbers with overflow reported as an error value.
+- `prim_mul` (function) `progs/lisp/lisp.c:887` `static Node *prim_mul(Runtime *rt, Node *args)` -- Multiply two numbers with overflow reported as an error value.
+- `prim_div` (function) `progs/lisp/lisp.c:903` `static Node *prim_div(Runtime *rt, Node *args)` -- Divide two numbers with zero and overflow reported as errors.
+- `prim_eq` (function) `progs/lisp/lisp.c:925` `static Node *prim_eq(Runtime *rt, Node *args)` -- Compare two numbers for equality.
+- `prim_lt` (function) `progs/lisp/lisp.c:937` `static Node *prim_lt(Runtime *rt, Node *args)` -- Compare two numbers with less-than.
+- `prim_car` (function) `progs/lisp/lisp.c:949` `static Node *prim_car(Runtime *rt, Node *args)` -- Return the first element of a cons cell or nil.
+- `prim_cdr` (function) `progs/lisp/lisp.c:961` `static Node *prim_cdr(Runtime *rt, Node *args)` -- Return the rest of a cons cell or nil.
+- `prim_cons` (function) `progs/lisp/lisp.c:973` `static Node *prim_cons(Runtime *rt, Node *args)` -- Build a cons cell from two values.
+- `prim_string_concat` (function) `progs/lisp/lisp.c:985` `static Node *prim_string_concat(Runtime *rt, Node *args)` -- Concatenate two strings with an overflow-checked allocation.
+- `prim_string_eq` (function) `progs/lisp/lisp.c:1012` `static Node *prim_string_eq(Runtime *rt, Node *args)` -- Compare two strings for equality.
+- `prim_string_length` (function) `progs/lisp/lisp.c:1024` `static Node *prim_string_length(Runtime *rt, Node *args)` -- Return the byte length of a string.
+- `prim_string_at` (function) `progs/lisp/lisp.c:1036` `static Node *prim_string_at(Runtime *rt, Node *args)` -- Return the one-character string at a byte index or nil when out of range.
+- `prim_char_code` (function) `progs/lisp/lisp.c:1058` `static Node *prim_char_code(Runtime *rt, Node *args)` -- Convert between a one-character string and its byte value.
+- `prim_print` (function) `progs/lisp/lisp.c:1080` `static Node *prim_print(Runtime *rt, Node *args)` -- Print a value without a trailing newline.
+- `prim_println` (function) `progs/lisp/lisp.c:1094` `static Node *prim_println(Runtime *rt, Node *args)` -- Print a value with a trailing newline.
+- `file_mode_allowed` (function) `progs/lisp/lisp.c:1109` `static bool file_mode_allowed(const char *mode)` -- Test whether a file mode string belongs to the safe whitelist.
+- `prim_read_char` (function) `progs/lisp/lisp.c:1169` `static Node *prim_read_char(Runtime *rt, Node *args)` -- Read one byte from a file or nil at end of file.
+- `prim_write` (function) `progs/lisp/lisp.c:1186` `static Node *prim_write(Runtime *rt, Node *args)` -- Write a string or byte value to an open file.
+- `prim_close_file` (function) `progs/lisp/lisp.c:1210` `static Node *prim_close_file(Runtime *rt, Node *args)` -- Close an open file and release its runtime slot.
+- `prim_null_p` (function) `progs/lisp/lisp.c:1235` `static Node *prim_null_p(Runtime *rt, Node *args)` -- Test whether a value is nil.
+- `prim_number_p` (function) `progs/lisp/lisp.c:1247` `static Node *prim_number_p(Runtime *rt, Node *args)` -- Test whether a value is a number.
+- `prim_string_p` (function) `progs/lisp/lisp.c:1259` `static Node *prim_string_p(Runtime *rt, Node *args)` -- Test whether a value is a string.
+- `prim_error_message` (function) `progs/lisp/lisp.c:1271` `static Node *prim_error_message(Runtime *rt, Node *args)` -- Return the message of an error value or nil for other values.
+- `arity` (function) `progs/lisp/lisp.c:1286` `* * Variable arity (0 or 1);`
+- `prim_exit` (function) `progs/lisp/lisp.c:1289` `static Node *prim_exit(Runtime *rt, Node *args)` -- Terminate the process with a numeric exit status.
+- `prim_time_ms` (function) `progs/lisp/lisp.c:1316` `static Node *prim_time_ms(Runtime *rt, Node *args)` -- Return milliseconds since boot through the kernel time service.
+- `prim_rtc` (function) `progs/lisp/lisp.c:1326` `static Node *prim_rtc(Runtime *rt, Node *args)` -- Return the clock time as a three-element list or nil when unavailable.
+- `prim_fb_info` (function) `progs/lisp/lisp.c:1343` `static Node *prim_fb_info(Runtime *rt, Node *args)` -- Return framebuffer width, height and pitch or nil when unavailable.
+- `prim_vol` (function) `progs/lisp/lisp.c:1363` `static Node *prim_vol(Runtime *rt, Node *args)` -- Read or set the speaker volume, clamped to the valid range.
+- `prim_pal` (function) `progs/lisp/lisp.c:1391` `static Node *prim_pal(Runtime *rt, Node *args)` -- Load a 768-byte VGA palette from a string value.
+- `prim_pcspeaker` (function) `progs/lisp/lisp.c:1407` `static Node *prim_pcspeaker(Runtime *rt, Node *args)` -- Play a speaker tone for a bounded millisecond duration.
+- `prim_minios_run` (function) `progs/lisp/lisp.c:1451` `static Node *prim_minios_run(Runtime *rt, Node *args)` -- Run a program through SYS_SPAWN and return its exit code.
+- `eval_list` (function) `progs/lisp/lisp.c:1513` `static Node *eval_list(Runtime *rt, Node *list, Env *env)` -- Evaluate every element of a list into a fresh proper list.
+- `eval_sequence` (function) `progs/lisp/lisp.c:1537` `static Node *eval_sequence(Runtime *rt, Node *body, Env *env)` -- Evaluate a body sequence and return the last value.
+- `valid_params` (function) `progs/lisp/lisp.c:1555` `static bool valid_params(Runtime *rt, Node *params)` -- Test whether a parameter list holds only symbols.
+- `eval` (function) `progs/lisp/lisp.c:1569` `static Node *eval(Runtime *rt, Node *expression, Env *env)` -- Evaluate an expression with tail-call reuse and a bounded depth.
+- `print_escaped_string` (function) `progs/lisp/lisp.c:1832` `static void print_escaped_string(FILE *out, const char *value)` -- Write a string with escape sequences for readable output.
+- `print_node` (function) `progs/lisp/lisp.c:1863` `static void print_node(Runtime *rt, Node *node, bool readable)` -- Print a value in readable or display form with a bounded depth.
+- `bind_primitive` (function) `progs/lisp/lisp.c:1934` `static void bind_primitive(Runtime *rt, Env *env, const char *name,
+    PrimFn function)` -- Register one named primitive in an environment frame.
+- `init_env` (function) `progs/lisp/lisp.c:1990` `static Env *init_env(Runtime *rt)` -- Build the global environment with arithmetic, strings, files and MiniOS.
+- `bind_argv` (function) `progs/lisp/lisp.c:2003` `static void bind_argv(Runtime *rt, Env *env, int argc, char **argv, int first)` -- Expose the script argument vector as a proper list of strings.
+- `read_all_file` (function) `progs/lisp/lisp.c:2015` `static char *read_all_file(const char *filename, size_t max_bytes)` -- Read a whole file into memory with a hard size cap.
+- `process_source` (function) `progs/lisp/lisp.c:2073` `static int process_source(Runtime *rt, const char *source,
+    const char *source_name, bool echo)` -- Evaluate every form in a source buffer and report the first failure.
+- `process_inline` (function) `progs/lisp/lisp.c:2115` `static int process_inline(Runtime *rt, const char *code)` -- Evaluate one inline expression from the -e flag.
+- `print_usage` (function) `progs/lisp/lisp.c:2122` `static void print_usage(Runtime *rt)` -- Print usage for the command line interface.
+- `repl` (function) `progs/lisp/lisp.c:2129` `static int repl(Runtime *rt)` -- Run the interactive read-eval loop on the runtime input stream.
+- `main` (function) `progs/lisp/lisp.c:2176` `int main(int argc, char **argv)` -- Entry point with -e, script and REPL modes plus bounded arguments.
 
-## progs/src/nx.c
-- `write_str` (function) `progs/src/nx.c:11` `static long write_str(const char *s, long n)`
-- `exit_now` (function) `progs/src/nx.c:19` `static void exit_now(long code)`
+## progs/lisp/tin.c
+- `main` (function) `progs/lisp/tin.c:1` `int main()`
 
-## progs/src/opl3.c
-Depends on: `kernel/string.c`, `progs/minios_abi.h`
-Imported by: `progs/piano/piano.c`
-- `sys_time` (function) `progs/src/opl3.c:36` `static long sys_time(void)`
-- `sys_open` (function) `progs/src/opl3.c:39` `static long sys_open(long on)`
-- `sys_submit` (function) `progs/src/opl3.c:42` `static long sys_submit(const void *buf, long len)`
-- `busy_ms` (function) `progs/src/opl3.c:46` `static void busy_ms(long ms)`
-- `opl3_set_instrument` (function) `progs/src/opl3.c:52` `static void opl3_set_instrument(opl3_chip *chip)` -- } static long sys_open(long on) { long r; __asm__ volatile("syscall":"=a"(r):"a"(SYS_SB16_OPEN),"D"(on):"rcx","r11","...
-- `opl3_note` (function) `progs/src/opl3.c:69` `static void opl3_note(opl3_chip *chip, unsigned block, unsigned fnum, int on)`
-- `render` (function) `progs/src/opl3.c:77` `static void render(opl3_chip *chip, long ms, long *fail)` -- Render `ms` of the current note and stream it to the SB16.
-- `main` (function) `progs/src/opl3.c:107` `int main(void)`
+## progs/lua/lua_main.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
+- `module` (function) `progs/lua/lua_main.c:5` `* C module (minios.c) can be registered globally before any script runs: * `minios.run(...)`, `minios.time_ms()`...`
+- `luaL_require_global` (function) `progs/lua/lua_main.c:22` `static void luaL_require_global(lua_State *L, const char *name,
+                                l...`
+- `set_arg_table` (function) `progs/lua/lua_main.c:28` `static void set_arg_table(lua_State *L, int argc, char **argv, int first)`
+- `docode` (function) `progs/lua/lua_main.c:41` `static int docode(lua_State *L, const char *code)`
+- `dofile` (function) `progs/lua/lua_main.c:51` `static int dofile(lua_State *L, const char *name)`
+- `repl` (function) `progs/lua/lua_main.c:61` `static int repl(lua_State *L)`
+- `main` (function) `progs/lua/lua_main.c:105` `int main(int argc, char **argv)`
 
-## progs/src/pcmap.c
-- `sc_open` (function) `progs/src/pcmap.c:12` `static long sc_open(const char *p)` -- pcmap probe: file-backed MAP_PRIVATE mmap shares text.
-- `sc_mmap` (function) `progs/src/pcmap.c:21` `static long sc_mmap(long len, long prot, long flags, long fd, long off)`
-- `sc_write` (function) `progs/src/pcmap.c:34` `static long sc_write(long fd, const char *s, long n)`
-- `sc_exit` (function) `progs/src/pcmap.c:42` `static void sc_exit(long code)`
-- `sc_fnv` (function) `progs/src/pcmap.c:46` `static unsigned long sc_fnv(const char *p, long n)`
-- `sc_hex8` (function) `progs/src/pcmap.c:56` `static void sc_hex8(unsigned long v, char *out)`
-- `sc_munmap` (function) `progs/src/pcmap.c:65` `static long sc_munmap(long addr, long len)`
+## progs/lua/minios.c
+Depends on: `progs/minios_call.h`
+Imported by: `progs/micropython/variants/minios/lib/hello.py`, `progs/micropython/variants/minios/lib/mip.py`, `progs/src/shell.py`, `progs/src/test.py`
+- `msys5` (function) `progs/lua/minios.c:31` `static long msys5(long n, long a1, long a2, long a3, long a4, long a5)` -- minios.run(path[,args][,redirect]) -> run a program via SYS_SPAWN (215)  #include "lua.h" #include "lauxlib.h"...
+- `minios_time_ms` (function) `progs/lua/minios.c:46` `static int minios_time_ms(lua_State *L)` -- return minios_call5(n, a1, a2, a3, a4, a5); } /* ── MiniOS syscall numbers (canonical table from minios_abi.h)...
+- `minios_rtc` (function) `progs/lua/minios.c:52` `static int minios_rtc(lua_State *L)` -- #define SYS_PCSPK_INIT  MINIOS_SYS_PCSPK_INIT #define SYS_PCSPK_TONE  MINIOS_SYS_PCSPK_TONE #define SYS_RTC...
+- `minios_fb_info` (function) `progs/lua/minios.c:66` `static int minios_fb_info(lua_State *L)` -- static int minios_rtc(lua_State *L) { int h, m, s; if (msys(SYS_RTC, (long)&h, (long)&m, (long)&s) < 0) {...
+- `minios_vol` (function) `progs/lua/minios.c:80` `static int minios_vol(lua_State *L)` -- static int minios_fb_info(lua_State *L) { int w, h, p; if (msys(SYS_FB_INFO, (long)&w, (long)&h, (long)&p) < 0) {...
+- `minios_pal` (function) `progs/lua/minios.c:93` `static int minios_pal(lua_State *L)` -- /* ── minios.vol([v]) -> current volume ─────────────────────────────── static int minios_vol(lua_State *L) { if...
+- `minios_pcspeaker` (function) `progs/lua/minios.c:103` `static int minios_pcspeaker(lua_State *L)` -- return 1; } /* ── minios.pal(buf) -- load a 768-byte VGA DAC palette ────────────── static int minios_pal(lua_State...
+- `minios_run` (function) `progs/lua/minios.c:120` `static int minios_run(lua_State *L)` -- ── minios.run(path[, args][, redirect]) -> exit code ─────────────── Runs a program through SYS_SPAWN (215)...
+- `luaopen_minios` (function) `progs/lua/minios.c:176` `int luaopen_minios(lua_State *L)`
 
-## progs/src/pgrptest.c
-- `kill` (function) `progs/src/pgrptest.c:9` `* its own group with kill(-pgrp, 0), a dead group with -ESRCH and rejects
- * a negative pgid with...`
-- `px_strlen` (function) `progs/src/pgrptest.c:39` `static unsigned long px_strlen(const char *s)`
-- `px_write` (function) `progs/src/pgrptest.c:45` `static void px_write(const char *s)`
-- `px_exit` (function) `progs/src/pgrptest.c:49` `static void px_exit(long code)`
+## progs/micropython/variants/minios/lib/mip.py
+Depends on: `progs/lua/minios.c`
+Imported by: `progs/src/test_py.py`
+- `parse_url` (function) `progs/micropython/variants/minios/lib/mip.py:49` `def parse_url(url)` -- Split an http/https URL into (scheme, host, port, path).
+- `split_url` (function) `progs/micropython/variants/minios/lib/mip.py:98` `def split_url(url)` -- Split an http URL into (host, port, path); https is refused here.
+- `split_https_url` (function) `progs/micropython/variants/minios/lib/mip.py:106` `def split_https_url(url)` -- Split an https URL into (host, port, path); http is refused here.
+- `module_name` (function) `progs/micropython/variants/minios/lib/mip.py:114` `def module_name(url)` -- Return the .py file name a URL installs, validating it is bare.
+- `parse_response` (function) `progs/micropython/variants/minios/lib/mip.py:150` `def parse_response(data)` -- Split one HTTP/1.x response into (status, headers, body).
+- `absolute_url` (function) `progs/micropython/variants/minios/lib/mip.py:202` `def absolute_url(base, location)` -- Resolve a redirect Location against base; http and https survive.
+- `http_get` (function) `progs/micropython/variants/minios/lib/mip.py:222` `def http_get(host, port, path)` -- Fetch http://host:port/path, returning the raw response bytes.
+- `ensure_dir` (function) `progs/micropython/variants/minios/lib/mip.py:276` `def ensure_dir(path)` -- Create path and its parents; existing directories are fine.
+- `https_get` (function) `progs/micropython/variants/minios/lib/mip.py:298` `def https_get(host, port, path)` -- Fetch https://host:port/path through the ring-3 TLS engine.
+- `install` (function) `progs/micropython/variants/minios/lib/mip.py:336` `def install(url, dest)` -- Fetch url and write it as <dest>/<module>.py; returns the path.
+- `main` (function) `progs/micropython/variants/minios/lib/mip.py:394` `def main(argv)` -- CLI entry point: install <url> [dest]; returns the exit code.
 
-## progs/src/pip.c
-Depends on: `kernel/string.c`, `progs/minios_abi.h`
-- `main` (function) `progs/src/pip.c:45` `int main(int argc, char **argv)` -- uint32_t namesz; uint32_t descsz; uint32_t type; char     name[sizeof MINIOS_NOTE_NAME]; uint32_t desc; }...
-
-## progs/src/pollready.c
-- `p_write` (function) `progs/src/pollready.c:26` `static long p_write(long fd, const char *s, long n)`
-- `p_strlen` (function) `progs/src/pollready.c:30` `static unsigned long p_strlen(const char *s)`
-- `p_puts` (function) `progs/src/pollready.c:36` `static void p_puts(long fd, const char *s)`
-- `p_atoi` (function) `progs/src/pollready.c:40` `static int p_atoi(const char *s)`
-- `p_parse_ip` (function) `progs/src/pollready.c:46` `static int p_parse_ip(const char *s, unsigned char out[4])`
-- `lmain` (function) `progs/src/pollready.c:63` `int lmain(long argc, char **argv)` -- int v = 0; int digits = 0; while (*s >= '0' && *s <= '9') { v = v * 10 + (*s - '0'); s++; digits++; } if (!digits ||...
+## progs/micropython/variants/minios/minios_module.c
+Depends on: `progs/minios_call.h`
+- `msys5` (function) `progs/micropython/variants/minios/minios_module.c:20` `static long msys5(long n, long a1, long a2, long a3, long a4, long a5)` -- by the unix port wildcard rule on VARIANT_DIR .c files.  #include "py/runtime.h" #include <stdint.h> #include...
+- `minios_time_ms` (function) `progs/micropython/variants/minios/minios_module.c:36` `static mp_obj_t minios_time_ms(void)`
+- `MP_DEFINE_CONST_FUN_OBJ_0` (function) `progs/micropython/variants/minios/minios_module.c:39` `static MP_DEFINE_CONST_FUN_OBJ_0(minios_time_ms_obj, minios_time_ms);`
+- `minios_rtc` (function) `progs/micropython/variants/minios/minios_module.c:43` `static mp_obj_t minios_rtc(void)`
+- `minios_fb_info` (function) `progs/micropython/variants/minios/minios_module.c:60` `static mp_obj_t minios_fb_info(void)`
+- `MP_DEFINE_CONST_FUN_OBJ_VAR` (function) `progs/micropython/variants/minios/minios_module.c:91` `static MP_DEFINE_CONST_FUN_OBJ_VAR(minios_vol_obj, 0, minios_vol);`
+- `minios_pal` (function) `progs/micropython/variants/minios/minios_module.c:95` `static mp_obj_t minios_pal(mp_obj_t buf_in)`
+- `MP_DEFINE_CONST_FUN_OBJ_1` (function) `progs/micropython/variants/minios/minios_module.c:107` `static MP_DEFINE_CONST_FUN_OBJ_1(minios_pal_obj, minios_pal);`
+- `minios_pcspeaker` (function) `progs/micropython/variants/minios/minios_module.c:111` `static mp_obj_t minios_pcspeaker(mp_obj_t freq_in, mp_obj_t ms_in)`
+- `MP_DEFINE_CONST_FUN_OBJ_2` (function) `progs/micropython/variants/minios/minios_module.c:124` `static MP_DEFINE_CONST_FUN_OBJ_2(minios_pcspeaker_obj, minios_pcspeaker);`
+- `minios_run` (function) `progs/micropython/variants/minios/minios_module.c:133` `static mp_obj_t minios_run(size_t n_args, const mp_obj_t *pos_args, mp_map_t *kw_args)`
+- `MP_DEFINE_CONST_FUN_OBJ_KW` (function) `progs/micropython/variants/minios/minios_module.c:177` `static MP_DEFINE_CONST_FUN_OBJ_KW(minios_run_obj, 1, minios_run);`
+- `MP_DEFINE_CONST_DICT` (function) `progs/micropython/variants/minios/minios_module.c:191` `static MP_DEFINE_CONST_DICT(minios_module_globals, minios_module_globals_table);`
 
 
 Next: [API_p20.md](API_p20.md)

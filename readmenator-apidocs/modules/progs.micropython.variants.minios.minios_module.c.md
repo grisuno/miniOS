@@ -12,15 +12,13 @@
 
 ### `SYS_TIME_MS`
 
-`macro` | [progs/micropython/variants/minios/minios_module.c:41](../../progs/micropython/variants/minios/minios_module.c#L41)
+`macro` | [progs/micropython/variants/minios/minios_module.c:25](../../progs/micropython/variants/minios/minios_module.c#L25)
 
 ```c
 #define SYS_TIME_MS
 ```
 
---- Compatibility aliases for runtime bindings ---
-
-> **Inherited:** Documentation from [`SYS_TIME_MS`](#sys_time_ms) (progs/minios_abi.h:469).
+── MiniOS syscall numbers (canonical table from minios_abi.h) ───────
 
 ---
 
@@ -28,7 +26,7 @@
 
 ### `SYS_PALETTE`
 
-`macro` | [progs/micropython/variants/minios/minios_module.c:42](../../progs/micropython/variants/minios/minios_module.c#L42)
+`macro` | [progs/micropython/variants/minios/minios_module.c:26](../../progs/micropython/variants/minios/minios_module.c#L26)
 
 ```c
 #define SYS_PALETTE
@@ -40,7 +38,7 @@
 
 ### `SYS_PCSPK_INIT`
 
-`macro` | [progs/micropython/variants/minios/minios_module.c:43](../../progs/micropython/variants/minios/minios_module.c#L43)
+`macro` | [progs/micropython/variants/minios/minios_module.c:27](../../progs/micropython/variants/minios/minios_module.c#L27)
 
 ```c
 #define SYS_PCSPK_INIT
@@ -52,7 +50,7 @@
 
 ### `SYS_PCSPK_TONE`
 
-`macro` | [progs/micropython/variants/minios/minios_module.c:44](../../progs/micropython/variants/minios/minios_module.c#L44)
+`macro` | [progs/micropython/variants/minios/minios_module.c:28](../../progs/micropython/variants/minios/minios_module.c#L28)
 
 ```c
 #define SYS_PCSPK_TONE
@@ -64,7 +62,7 @@
 
 ### `SYS_RTC`
 
-`macro` | [progs/micropython/variants/minios/minios_module.c:45](../../progs/micropython/variants/minios/minios_module.c#L45)
+`macro` | [progs/micropython/variants/minios/minios_module.c:29](../../progs/micropython/variants/minios/minios_module.c#L29)
 
 ```c
 #define SYS_RTC
@@ -76,7 +74,7 @@
 
 ### `SYS_FB_INFO`
 
-`macro` | [progs/micropython/variants/minios/minios_module.c:46](../../progs/micropython/variants/minios/minios_module.c#L46)
+`macro` | [progs/micropython/variants/minios/minios_module.c:30](../../progs/micropython/variants/minios/minios_module.c#L30)
 
 ```c
 #define SYS_FB_INFO
@@ -88,7 +86,7 @@
 
 ### `SYS_PCSPK_VOL`
 
-`macro` | [progs/micropython/variants/minios/minios_module.c:47](../../progs/micropython/variants/minios/minios_module.c#L47)
+`macro` | [progs/micropython/variants/minios/minios_module.c:31](../../progs/micropython/variants/minios/minios_module.c#L31)
 
 ```c
 #define SYS_PCSPK_VOL
@@ -100,7 +98,7 @@
 
 ### `SYS_SPAWN`
 
-`macro` | [progs/micropython/variants/minios/minios_module.c:48](../../progs/micropython/variants/minios/minios_module.c#L48)
+`macro` | [progs/micropython/variants/minios/minios_module.c:32](../../progs/micropython/variants/minios/minios_module.c#L32)
 
 ```c
 #define SYS_SPAWN

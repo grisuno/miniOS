@@ -87,7 +87,7 @@ With MINIOS_NO_TLS the engine is unlinked and tls.h carries the inline * no-op; 
 |---|---|---|---|
 | `fd` | `int` |  |  |
 
-> **Inherited:** Documentation from [`tls_free_fd`](#tls_free_fd) (headers/net.h:170).
+> **Inherited:** Documentation from [`tls_free_fd`](#tls_free_fd) (headers/net.h:191).
 
 *Calls:* [`TLS_FREE`](headers.tls_port.h.md#tls_free)
 
@@ -313,8 +313,6 @@ void tls_random(unsigned char *out, unsigned len)
 |---|---|---|---|
 | `out` | `unsigned char *` |  |  |
 | `len` | `unsigned` |  |  |
-
-*Calls:* [`net_time_ms`](headers.net.h.md#net_time_ms)
 
 *Called by:* [`tls_handshake`](#tls_handshake)
 

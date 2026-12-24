@@ -129,6 +129,14 @@ static inline int wm_gfxview_fit(const wm_gfxview_config_t *cfg, int sw, int sh,
     return 1;
 }
 
+/** Docstring: True when outer covers every pixel of inner. */
+static inline int wm_gfxview_covers(const wm_gfxview_rect_t *outer, const wm_gfxview_rect_t *inner)
+{
+    return outer != 0 && inner != 0 && outer->x <= inner->x && outer->y <= inner->y &&
+           outer->x + outer->w >= inner->x + inner->w &&
+           outer->y + outer->h >= inner->y + inner->h;
+}
+
 /** Docstring: Clamp a rect inside the framebuffer by moving, then by
  * shrinking when it is larger than the screen. */
 static inline void wm_gfxview_clamp(wm_gfxview_rect_t *r, int fb_w, int fb_h)
@@ -243,6 +251,37 @@ static inline int wm_gfxview_compute(const wm_gfxview_config_t *cfg, int mode, i
         return 1;
     }
     return 0;
+}
+
+/** Docstring: Content area the window manager dictates for a view mode, the
+ * size an app adopts to present 1:1: the whole display in fullscreen, the
+ * cell minus its title in a tile (clamped like the frame itself). Returns 0
+ * with both outputs untouched while floating, where the app picks its own
+ * size, and on degenerate input. */
+static inline int wm_gfxview_area(const wm_gfxview_config_t *cfg, int mode, int fb_w, int fb_h,
+                                  const wm_gfxview_rect_t *cell, int *w, int *h)
+{
+    int th = (cfg != 0 && cfg->title_h > 0) ? cfg->title_h : 8;
+    wm_gfxview_rect_t r;
+    if (w == 0 || h == 0 || !wm_gfxview_dims_ok(fb_w, fb_h)) {
+        return 0;
+    }
+    if (mode == WM_GFXVIEW_FULL) {
+        *w = fb_w;
+        *h = fb_h;
+        return 1;
+    }
+    if (mode != WM_GFXVIEW_TILED || cell == 0 || cell->w <= 0 || cell->h <= th) {
+        return 0;
+    }
+    r = *cell;
+    wm_gfxview_clamp(&r, fb_w, fb_h);
+    if (r.h <= th) {
+        return 0;
+    }
+    *w = r.w;
+    *h = r.h - th;
+    return 1;
 }
 
 /** Docstring: Map a framebuffer point into back-buffer space.

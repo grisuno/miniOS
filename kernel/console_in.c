@@ -8,6 +8,7 @@
  * Reaches the rest of the kernel through kernel.h plus drivers/kbd.h
  * and vga_fb.h only. */
 #include "kernel.h"
+#include "settings.h"
 #include "drivers/kbd.h"
 #include "drivers/xhci.h"
 #include "drivers/usbhid.h"
@@ -118,7 +119,9 @@ static int console_ps2_live(void) {
  * and feeling the machine lag. */
 static int raw_blocking_getc(void) {
     static unsigned mouse_tick_cnt;
+    console_flush(1);
     for (;;) {
+        console_flush(0);
         if (!kbd_q_empty()) return kbd_q_pop();
         if (serial_available()) {
             int c = serial_getc();
@@ -130,9 +133,11 @@ static int raw_blocking_getc(void) {
             int c = kbd_read();
             if (c >= 0) return c;
         }
-        if (vga_fb_active && (++mouse_tick_cnt & 0xFF) == 0)
-            vga_fb_mouse_tick();
-        __asm__ volatile("pause");
+        if ((++mouse_tick_cnt & 0xFF) == 0) {
+            if (vga_fb_active) vga_fb_mouse_tick();
+            settings_poll(0);
+        }
+        arch_wait();
     }
 }
 
@@ -163,7 +168,7 @@ static int raw_wait_seq(void) {
     for (n = 0; n < MAX_SEQ_POLL; n++) {
         int c = raw_try_getc();
         if (c >= 0) return c;
-        __asm__ volatile("pause");
+        arch_cpu_relax();
     }
     return -1;
 }
@@ -318,7 +323,7 @@ int console_job_get(void) {
     for (;;) {
         int c = console_job_try();
         if (c >= 0) return c;
-        __asm__ volatile("pause");
+        arch_wait();
     }
 }
 

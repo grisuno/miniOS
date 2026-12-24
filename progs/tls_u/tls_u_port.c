@@ -17,6 +17,7 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 #include <netdb.h>
+#include <sys/random.h>
 #include <sys/time.h>
 #include <poll.h>
 #include <unistd.h>
@@ -25,6 +26,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#include "minios_call.h"
 
 int tls_u_send(int fd, const char *buf, int len) {
     int sent = 0;
@@ -76,8 +78,14 @@ long tls_now_days(void) {
 }
 
 void tls_random(unsigned char *out, unsigned len) {
-    int fd = open("/dev/urandom", O_RDONLY);
+    int fd = -1;
     unsigned got = 0;
+    while (got < len) {
+        ssize_t n = getrandom(out + got, len - got, GRND_NONBLOCK);
+        if (n <= 0) break;
+        got += (unsigned)n;
+    }
+    if (got < len) fd = open("/dev/urandom", O_RDONLY);
     if (fd >= 0) {
         while (got < len) {
             ssize_t n = read(fd, out + got, len - got);
@@ -86,30 +94,17 @@ void tls_random(unsigned char *out, unsigned len) {
         }
         close(fd);
     }
-    /* Fail-soft fallback (documented, same stance as the kernel TSC
-     * mixer): time x pid x rand. Better than aborting the handshake. */
-    while (got < len) {
-        unsigned v = (unsigned)time(0) ^ ((unsigned)getpid() << 16) ^
-                     (unsigned)rand();
-        out[got++] = (unsigned char)(v & 255);
-        if (got < len) out[got++] = (unsigned char)((v >> 8) & 255);
+    if (got < len) {
+        (void)fprintf(stderr, "tls: this machine has no random source, a secure connection is not possible\n");
+        exit(1);
     }
-}
-
-static long u_raw_syscall3(long n, long a1, long a2, long a3) {
-    long ret;
-    __asm__ volatile("syscall"
-                     : "=a"(ret)
-                     : "a"(n), "D"(a1), "S"(a2), "d"(a3)
-                     : "rcx", "r11", "memory");
-    return ret;
 }
 
 /* MiniOS DNS syscall 200 with sig-style safety: only ever invoked as
  * syscall(200, host, 0, 0), so on a host kernel (where 200 is tkill)
  * the signal argument is 0, which sends nothing and returns an error. */
 static int u_minios_dns(const char *host, unsigned *ip_out) {
-    long r = u_raw_syscall3(200, (long)host, 0, 0);
+    long r = minios_call3(MINIOS_SYS_DNS, host, 0, 0);
     if (r <= 0 || r == (long)0xFFFFFFFFFFFFFFF2L) return -1;
     *ip_out = (unsigned)r;
     return 0;

@@ -25,6 +25,19 @@ static inline void cpu_enable_sse(void) {
     __asm__ volatile("mov %0, %%cr4" :: "r"(cr4) : "memory");
 }
 
+/** Docstring: Make page flag PWT mean write combining. Framebuffer writes
+ * then leave in bursts instead of one bus transaction per store. Every CPU
+ * needs it before it touches a PT_FLAGS_WC mapping. */
+static inline void cpu_enable_write_combining(void) {
+    unsigned lo, hi;
+    unsigned long pat;
+    __asm__ volatile("rdmsr" : "=a"(lo), "=d"(hi) : "c"(MSR_PAT));
+    pat = ((unsigned long)hi << 32) | lo;
+    pat &= ~(PAT_ENTRY_MASK << PAT_ENTRY1_SHIFT);
+    pat |= PAT_WRITE_COMBINING << PAT_ENTRY1_SHIFT;
+    __asm__ volatile("wrmsr" :: "c"(MSR_PAT), "a"((unsigned)pat), "d"((unsigned)(pat >> 32)));
+}
+
 /** Turn caching on (CR0.CD and CR0.NW clear), then write back and
  * invalidate so no line filled under the reset policy survives. */
 static inline void cpu_enable_caches(void) {

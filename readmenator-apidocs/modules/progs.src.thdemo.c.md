@@ -48,6 +48,8 @@ flowchart LR
 
 **Returns:** `* * Ten`
 
+*Called by:* [`main`](progs.arm64.a64proc.c.md#main)
+
 ---
 
 <a id="main"></a>

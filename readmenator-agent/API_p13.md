@@ -1,489 +1,491 @@
-# API (page 13 of 22)
+# API (page 13 of 25)
 Previous: [API_p12.md](API_p12.md)
 
-## progs/doomgeneric/i_system.h
-Depends on: `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_ticcmd.h`
-Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/f_finale.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_joystick.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/m_argv.c`, `progs/doomgeneric/m_config.c`, `progs/doomgeneric/m_fixed.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/m_misc.c`, `progs/doomgeneric/p_enemy.c`, `progs/doomgeneric/p_inter.c`, `progs/doomgeneric/p_map.c`, `progs/doomgeneric/p_mobj.c`, `progs/doomgeneric/p_plats.c`, `progs/doomgeneric/p_saveg.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/p_sight.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/p_switch.c`, `progs/doomgeneric/r_bsp.c`, `progs/doomgeneric/r_data.c`, `progs/doomgeneric/r_draw.c`, `progs/doomgeneric/r_plane.c`, `progs/doomgeneric/r_segs.c`, `progs/doomgeneric/r_things.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/st_lib.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/v_video.c`, `progs/doomgeneric/w_wad.c`, `progs/doomgeneric/wi_stuff.c`, `progs/doomgeneric/z_zone.c`
-- `I_Init` (function) `progs/doomgeneric/i_system.h:30` `void I_Init (void);` -- Called by DoomMain.
-- `I_ZoneBase` (function) `progs/doomgeneric/i_system.h:35` `byte* I_ZoneBase (int *size);` -- Called by startup code to get the ammount of memory to malloc for the zone management.
-- `I_BaseTiccmd` (function) `progs/doomgeneric/i_system.h:48` `ticcmd_t* I_BaseTiccmd (void);` -- Either returns a null ticcmd, or calls a loadable driver to build it.
-- `I_Quit` (function) `progs/doomgeneric/i_system.h:53` `void I_Quit (void);` -- Called by M_Responder when quit is selected.
-- `I_Error` (function) `progs/doomgeneric/i_system.h:55` `void I_Error (char *error, ...);`
-- `I_Tactile` (function) `progs/doomgeneric/i_system.h:57` `void I_Tactile (int on, int off, int total);`
-- `I_AtExit` (function) `progs/doomgeneric/i_system.h:65` `void I_AtExit(atexit_func_t func, boolean run_if_error);`
-- `I_BindVariables` (function) `progs/doomgeneric/i_system.h:69` `void I_BindVariables(void);`
-- `I_PrintStartupBanner` (function) `progs/doomgeneric/i_system.h:73` `void I_PrintStartupBanner(char *gamedescription);`
-- `I_PrintBanner` (function) `progs/doomgeneric/i_system.h:77` `void I_PrintBanner(char *text);`
-- `I_PrintDivider` (function) `progs/doomgeneric/i_system.h:81` `void I_PrintDivider(void);`
+## progs/asm/freedom.s
+- `tls_close` (function) `progs/asm/freedom.s:3`
+- `f_host` (function) `progs/asm/freedom.s:24`
+- `f_path` (function) `progs/asm/freedom.s:28`
+- `f_port` (function) `progs/asm/freedom.s:32`
+- `f_secure` (function) `progs/asm/freedom.s:36`
+- `f_loc` (function) `progs/asm/freedom.s:40`
+- `f_redir` (function) `progs/asm/freedom.s:44`
+- `f_status` (function) `progs/asm/freedom.s:48`
+- `f_clen` (function) `progs/asm/freedom.s:52`
+- `f_has_clen` (function) `progs/asm/freedom.s:56`
+- `f_chunked` (function) `progs/asm/freedom.s:60`
+- `f_hdr` (function) `progs/asm/freedom.s:64`
+- `f_hlen` (function) `progs/asm/freedom.s:68`
+- `f_tag` (function) `progs/asm/freedom.s:72`
+- `f_suppress` (function) `progs/asm/freedom.s:76`
+- `f_comment` (function) `progs/asm/freedom.s:80`
+- `f_cmdash` (function) `progs/asm/freedom.s:84`
+- `f_tagn` (function) `progs/asm/freedom.s:88`
+- `f_tagnlen` (function) `progs/asm/freedom.s:92`
+- `f_ent` (function) `progs/asm/freedom.s:96`
+- `f_entlen` (function) `progs/asm/freedom.s:100`
+- `f_ws` (function) `progs/asm/freedom.s:104`
+- `f_utbuf` (function) `progs/asm/freedom.s:108`
+- `f_utlen` (function) `progs/asm/freedom.s:112`
+- `f_utrem` (function) `progs/asm/freedom.s:116`
+- `f_attr_on` (function) `progs/asm/freedom.s:120`
+- `f_waitq` (function) `progs/asm/freedom.s:124`
+- `f_inval` (function) `progs/asm/freedom.s:128`
+- `f_inval2` (function) `progs/asm/freedom.s:132`
+- `f_attr` (function) `progs/asm/freedom.s:136`
+- `f_attrlen` (function) `progs/asm/freedom.s:140`
+- `f_val` (function) `progs/asm/freedom.s:144`
+- `f_vallen` (function) `progs/asm/freedom.s:148`
+- `f_id` (function) `progs/asm/freedom.s:152`
+- `f_idlen` (function) `progs/asm/freedom.s:156`
+- `f_cls` (function) `progs/asm/freedom.s:160`
+- `f_clslen` (function) `progs/asm/freedom.s:164`
+- `f_href` (function) `progs/asm/freedom.s:168`
+- `f_hreflen` (function) `progs/asm/freedom.s:172`
+- `f_rel_ss` (function) `progs/asm/freedom.s:176`
+- `f_styleattr` (function) `progs/asm/freedom.s:180`
+- `f_stylelen` (function) `progs/asm/freedom.s:184`
+- `f_dump_css` (function) `progs/asm/freedom.s:188`
+- `f_dump_dom` (function) `progs/asm/freedom.s:192`
+- `f_mode` (function) `progs/asm/freedom.s:196`
+- `f_rawcap` (function) `progs/asm/freedom.s:200`
+- `f_depth` (function) `progs/asm/freedom.s:204`
+- `f_dom` (function) `progs/asm/freedom.s:208`
+- `f_domlen` (function) `progs/asm/freedom.s:212`
+- `f_css` (function) `progs/asm/freedom.s:216`
+- `f_csslen` (function) `progs/asm/freedom.s:220`
+- `f_linkhost` (function) `progs/asm/freedom.s:224`
+- `f_linkpath` (function) `progs/asm/freedom.s:228`
+- `f_linkn` (function) `progs/asm/freedom.s:232`
+- `f_cstage` (function) `progs/asm/freedom.s:236`
+- `f_csize` (function) `progs/asm/freedom.s:240`
+- `f_crem` (function) `progs/asm/freedom.s:244`
+- `f_bdone` (function) `progs/asm/freedom.s:248`
+- `atoi` (function) `progs/asm/freedom.s:252`
+- `append` (function) `progs/asm/freedom.s:338`
+- `ci_lower` (function) `progs/asm/freedom.s:437`
+- `ci_starts` (function) `progs/asm/freedom.s:486`
+- `ci_eq` (function) `progs/asm/freedom.s:559`
+- `ci_index` (function) `progs/asm/freedom.s:656`
+- `looks_like_url` (function) `progs/asm/freedom.s:715`
+- `has_scheme` (function) `progs/asm/freedom.s:789`
+- `make_search` (function) `progs/asm/freedom.s:1064`
+- `split_url` (function) `progs/asm/freedom.s:1295`
+- `resolve_redirect` (function) `progs/asm/freedom.s:1810`
+- `put_ws` (function) `progs/asm/freedom.s:2333`
+- `put_utf` (function) `progs/asm/freedom.s:2379`
+- `put_text` (function) `progs/asm/freedom.s:2915`
+- `put_entity` (function) `progs/asm/freedom.s:3018`
+- `css_append` (function) `progs/asm/freedom.s:3849`
+- `css_line` (function) `progs/asm/freedom.s:3920`
+- `dom_append` (function) `progs/asm/freedom.s:3978`
+- `dom_space` (function) `progs/asm/freedom.s:4049`
+- `dom_nl` (function) `progs/asm/freedom.s:4083`
+- `record_attr` (function) `progs/asm/freedom.s:4117`
+- `is_void_tag` (function) `progs/asm/freedom.s:4449`
+- `classify_tag` (function) `progs/asm/freedom.s:4757`
+- `body_byte` (function) `progs/asm/freedom.s:5961`
+- `head_line` (function) `progs/asm/freedom.s:7203`
+- `parse_head` (function) `progs/asm/freedom.s:7460`
+- `recv_body` (function) `progs/asm/freedom.s:7676`
+- `send_all` (function) `progs/asm/freedom.s:7736`
+- `fetch` (function) `progs/asm/freedom.s:7810`
+- `fetch_css` (function) `progs/asm/freedom.s:9293`
+- `print_css_dump` (function) `progs/asm/freedom.s:10112`
+- `print_dom_dump` (function) `progs/asm/freedom.s:10212`
+- `main` (function) `progs/asm/freedom.s:10291`
 
-## progs/doomgeneric/i_timer.c
-Depends on: `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_timer.h`
-- `I_GetTicks` (function) `progs/doomgeneric/i_timer.c:37` `int I_GetTicks(void)`
-- `I_GetTime` (function) `progs/doomgeneric/i_timer.c:42` `int  I_GetTime (void)`
-- `I_GetTimeMS` (function) `progs/doomgeneric/i_timer.c:61` `int I_GetTimeMS(void)`
-- `I_Sleep` (function) `progs/doomgeneric/i_timer.c:75` `void I_Sleep(int ms)`
-- `I_WaitVBL` (function) `progs/doomgeneric/i_timer.c:83` `void I_WaitVBL(int count)`
-- `I_InitTimer` (function) `progs/doomgeneric/i_timer.c:89` `void I_InitTimer(void)`
+## progs/asm/grep.s
+- `grep_lower` (function) `progs/asm/grep.s:3`
+- `grep_contains` (function) `progs/asm/grep.s:47`
+- `grep_line` (function) `progs/asm/grep.s:225`
+- `main` (function) `progs/asm/grep.s:351`
 
-## progs/doomgeneric/i_timer.h
-Imported by: `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/i_timer.c`, `progs/doomgeneric/m_menu.c`
-- `I_GetTime` (function) `progs/doomgeneric/i_timer.h:27` `int I_GetTime (void);` -- Called by D_DoomLoop, returns current time in tics.
-- `I_GetTimeMS` (function) `progs/doomgeneric/i_timer.h:30` `int I_GetTimeMS (void);` -- returns current time in ms
-- `I_Sleep` (function) `progs/doomgeneric/i_timer.h:33` `void I_Sleep(int ms);` -- Pause for a specified number of ms
-- `I_InitTimer` (function) `progs/doomgeneric/i_timer.h:36` `void I_InitTimer(void);` -- Initialize timer
-- `I_WaitVBL` (function) `progs/doomgeneric/i_timer.h:39` `void I_WaitVBL(int count);` -- Wait for vertical retrace or pause a bit.
+## progs/asm/head.s
+- `head_parse` (function) `progs/asm/head.s:3`
+- `head_file` (function) `progs/asm/head.s:142`
+- `main` (function) `progs/asm/head.s:410`
 
-## progs/doomgeneric/i_video.c
-Depends on: `progs/doomgeneric/config.h`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/tables.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/z_zone.h`
-- `I_GetEvent` (function) `progs/doomgeneric/i_video.c:89` `void I_GetEvent(void);`
-- `cmap_to_rgb565` (function) `progs/doomgeneric/i_video.c:131` `void cmap_to_rgb565(uint16_t * out, uint8_t * in, int in_pixels)`
-- `cmap_to_fb` (function) `progs/doomgeneric/i_video.c:152` `void cmap_to_fb(uint8_t * out, uint8_t * in, int in_pixels)`
-- `I_InitGraphics` (function) `progs/doomgeneric/i_video.c:179` `void I_InitGraphics (void)`
-- `I_InitInput` (function) `progs/doomgeneric/i_video.c:228` `extern int I_InitInput(void);`
-- `I_ShutdownGraphics` (function) `progs/doomgeneric/i_video.c:232` `void I_ShutdownGraphics (void)`
-- `I_StartFrame` (function) `progs/doomgeneric/i_video.c:237` `void I_StartFrame (void)`
-- `I_StartTic` (function) `progs/doomgeneric/i_video.c:242` `void I_StartTic (void)`
-- `I_UpdateNoBlit` (function) `progs/doomgeneric/i_video.c:247` `void I_UpdateNoBlit (void)`
-- `I_FinishUpdate` (function) `progs/doomgeneric/i_video.c:255` `void I_FinishUpdate (void)`
-- `I_ReadScreen` (function) `progs/doomgeneric/i_video.c:302` `void I_ReadScreen (byte* scr)` -- I_ReadScreen
-- `I_SetPalette` (function) `progs/doomgeneric/i_video.c:315` `void I_SetPalette (byte* palette)`
-- `I_GetPaletteIndex` (function) `progs/doomgeneric/i_video.c:333` `int I_GetPaletteIndex (int r, int g, int b)`
-- `I_BeginRead` (function) `progs/doomgeneric/i_video.c:369` `void I_BeginRead (void)`
-- `I_EndRead` (function) `progs/doomgeneric/i_video.c:373` `void I_EndRead (void)`
-- `I_SetWindowTitle` (function) `progs/doomgeneric/i_video.c:377` `void I_SetWindowTitle (char *title)`
-- `I_GraphicsCheckCommandLine` (function) `progs/doomgeneric/i_video.c:382` `void I_GraphicsCheckCommandLine (void)`
-- `I_SetGrabMouseCallback` (function) `progs/doomgeneric/i_video.c:386` `void I_SetGrabMouseCallback (grabmouse_callback_t func)`
-- `I_EnableLoadingDisk` (function) `progs/doomgeneric/i_video.c:390` `void I_EnableLoadingDisk(void)`
-- `I_BindVideoVariables` (function) `progs/doomgeneric/i_video.c:394` `void I_BindVideoVariables (void)`
-- `I_DisplayFPSDots` (function) `progs/doomgeneric/i_video.c:398` `void I_DisplayFPSDots (boolean dots_on)`
-- `I_CheckIsScreensaver` (function) `progs/doomgeneric/i_video.c:402` `void I_CheckIsScreensaver (void)`
+## progs/asm/http.s
+- `atoi` (function) `progs/asm/http.s:3`
+- `main` (function) `progs/asm/http.s:89`
 
-## progs/doomgeneric/i_video.h
+## progs/asm/json.s
+- `js_key` (function) `progs/asm/json.s:3`
+- `js_str` (function) `progs/asm/json.s:7`
+- `js_type` (function) `progs/asm/json.s:11`
+- `js_num` (function) `progs/asm/json.s:15`
+- `js_first` (function) `progs/asm/json.s:19`
+- `js_count` (function) `progs/asm/json.s:23`
+- `js_next` (function) `progs/asm/json.s:27`
+- `js_n` (function) `progs/asm/json.s:31`
+- `js_pool` (function) `progs/asm/json.s:35`
+- `js_plen` (function) `progs/asm/json.s:39`
+- `js_src` (function) `progs/asm/json.s:43`
+- `js_pos` (function) `progs/asm/json.s:47`
+- `js_len` (function) `progs/asm/json.s:51`
+- `js_err` (function) `progs/asm/json.s:55`
+- `js_read_all` (function) `progs/asm/json.s:59`
+- `js_new` (function) `progs/asm/json.s:274`
+- `js_skip_ws` (function) `progs/asm/json.s:306`
+- `js_peek` (function) `progs/asm/json.s:397`
+- `js_parse_string` (function) `progs/asm/json.s:437`
+- `js_parse_number` (function) `progs/asm/json.s:851`
+- `js_key_match` (function) `progs/asm/json.s:947`
+- `js_parse_object` (function) `progs/asm/json.s:983`
+- `js_parse_array` (function) `progs/asm/json.s:1335`
+- `js_parse_value` (function) `progs/asm/json.s:1594`
+- `js_indent` (function) `progs/asm/json.s:2481`
+- `js_print_str` (function) `progs/asm/json.s:2524`
+- `js_print_value` (function) `progs/asm/json.s:2747`
+- `js_find_member` (function) `progs/asm/json.s:3313`
+- `js_array_at` (function) `progs/asm/json.s:3391`
+- `js_query` (function) `progs/asm/json.s:3460`
+- `main` (function) `progs/asm/json.s:3772`
+
+## progs/asm/ldhello.s
+- `main` (function) `progs/asm/ldhello.s:3`
+
+## progs/asm/lz4.s
+- `lz4_has` (function) `progs/asm/lz4.s:3`
+- `lz4_read_all` (function) `progs/asm/lz4.s:156`
+- `lz4_write_all` (function) `progs/asm/lz4.s:371`
+- `lz4_compress_file` (function) `progs/asm/lz4.s:478`
+- `lz4_decompress_file` (function) `progs/asm/lz4.s:791`
+- `main` (function) `progs/asm/lz4.s:1228`
+
+## progs/asm/lzss.s
+- `lz_win` (function) `progs/asm/lzss.s:3`
+- `lz_src` (function) `progs/asm/lzss.s:7`
+- `lz_srclen` (function) `progs/asm/lzss.s:11`
+- `lz_srcpos` (function) `progs/asm/lzss.s:15`
+- `lz_dst` (function) `progs/asm/lzss.s:19`
+- `lz_dstcap` (function) `progs/asm/lzss.s:23`
+- `lz_dstlen` (function) `progs/asm/lzss.s:27`
+- `lz_err` (function) `progs/asm/lzss.s:31`
+- `lz_buf` (function) `progs/asm/lzss.s:35`
+- `lz_mask` (function) `progs/asm/lzss.s:39`
+- `lz_in_getc` (function) `progs/asm/lzss.s:43`
+- `lz_out_put` (function) `progs/asm/lzss.s:79`
+- `lz_putbit1` (function) `progs/asm/lzss.s:116`
+- `lz_putbit0` (function) `progs/asm/lzss.s:174`
+- `lz_flush_bits` (function) `progs/asm/lzss.s:223`
+- `lz_out_literal` (function) `progs/asm/lzss.s:251`
+- `lz_out_pair` (function) `progs/asm/lzss.s:321`
+- `lz_next_mb` (function) `progs/asm/lzss.s:447`
+- `lz_encode` (function) `progs/asm/lzss.s:451`
+- `lz_getbit` (function) `progs/asm/lzss.s:1051`
+- `lz_decode` (function) `progs/asm/lzss.s:1171`
+- `lz_hdr_put` (function) `progs/asm/lzss.s:1514`
+- `lz_hdr_get` (function) `progs/asm/lzss.s:1629`
+- `lz_has` (function) `progs/asm/lzss.s:1782`
+- `lz_read_all` (function) `progs/asm/lzss.s:1935`
+- `lz_write_all` (function) `progs/asm/lzss.s:2150`
+- `lz_compress` (function) `progs/asm/lzss.s:2257`
+- `lz_decompress` (function) `progs/asm/lzss.s:2628`
+- `main` (function) `progs/asm/lzss.s:3178`
+
+## progs/asm/mtop.s
+- `h_cpu` (function) `progs/asm/mtop.s:3`
+- `h_mem` (function) `progs/asm/mtop.s:7`
+- `h_fill` (function) `progs/asm/mtop.s:11`
+- `last_dns` (function) `progs/asm/mtop.s:15`
+- `last_dns_ms` (function) `progs/asm/mtop.s:19`
+- `last_sock` (function) `progs/asm/mtop.s:23`
+- `prev_total` (function) `progs/asm/mtop.s:27`
+- `prev_idle` (function) `progs/asm/mtop.s:31`
+- `have_prev` (function) `progs/asm/mtop.s:35`
+- `disk_f` (function) `progs/asm/mtop.s:39`
+- `disk_path` (function) `progs/asm/mtop.s:43`
+- `sc3` (function) `progs/asm/mtop.s:47`
+- `mtop_time` (function) `progs/asm/mtop.s:78`
+- `mtop_rtc` (function) `progs/asm/mtop.s:106`
+- `mtop_key` (function) `progs/asm/mtop.s:137`
+- `mtop_minfo` (function) `progs/asm/mtop.s:165`
+- `emit` (function) `progs/asm/mtop.s:206`
+- `mtop_quit_key` (function) `progs/asm/mtop.s:241`
+- `mtop_clear_ansi` (function) `progs/asm/mtop.s:317`
+- `mtop_clear` (function) `progs/asm/mtop.s:401`
+- `mtop_atoi` (function) `progs/asm/mtop.s:443`
+- `mtop_putu` (function) `progs/asm/mtop.s:569`
+- `mtop_put2` (function) `progs/asm/mtop.s:725`
+- `mtop_put_kb` (function) `progs/asm/mtop.s:765`
+- `mtop_bar` (function) `progs/asm/mtop.s:887`
+- `mtop_hist_max` (function) `progs/asm/mtop.s:1038`
+- `mtop_hist_push` (function) `progs/asm/mtop.s:1106`
+- `mtop_spark` (function) `progs/asm/mtop.s:1201`
+- `mtop_mem` (function) `progs/asm/mtop.s:1452`
+- `mtop_cpu` (function) `progs/asm/mtop.s:1556`
+- `mtop_disk_open` (function) `progs/asm/mtop.s:1842`
+- `mtop_disk_read` (function) `progs/asm/mtop.s:1966`
+- `mtop_net_probe` (function) `progs/asm/mtop.s:2128`
+- `mtop_frame` (function) `progs/asm/mtop.s:2275`
+- `main` (function) `progs/asm/mtop.s:3831`
+
+## progs/asm/sign.s
+- `sign_k0` (function) `progs/asm/sign.s:3`
+- `sign_k1` (function) `progs/asm/sign.s:7`
+- `sign_k2` (function) `progs/asm/sign.s:11`
+- `sign_k3` (function) `progs/asm/sign.s:15`
+- `sign_k4` (function) `progs/asm/sign.s:19`
+- `sign_k5` (function) `progs/asm/sign.s:23`
+- `sign_k6` (function) `progs/asm/sign.s:27`
+- `sign_k7` (function) `progs/asm/sign.s:31`
+- `sign_seed_hex` (function) `progs/asm/sign.s:35`
+- `sign_bx_hex` (function) `progs/asm/sign.s:39`
+- `sign_by_hex` (function) `progs/asm/sign.s:43`
+- `sign_ax_hex` (function) `progs/asm/sign.s:47`
+- `sign_ay_hex` (function) `progs/asm/sign.s:51`
+- `sign_pub_hex` (function) `progs/asm/sign.s:55`
+- `sign_note_name` (function) `progs/asm/sign.s:59`
+- `sign_section_name` (function) `progs/asm/sign.s:63`
+- `sign_k` (function) `progs/asm/sign.s:67`
+- `sign_h` (function) `progs/asm/sign.s:71`
+- `sign_w` (function) `progs/asm/sign.s:75`
+- `sign_buf` (function) `progs/asm/sign.s:79`
+- `sign_used` (function) `progs/asm/sign.s:83`
+- `sign_nlo` (function) `progs/asm/sign.s:87`
+- `sign_nhi` (function) `progs/asm/sign.s:91`
+- `sign_q4` (function) `progs/asm/sign.s:95`
+- `sign_l8` (function) `progs/asm/sign.s:99`
+- `sign_gb` (function) `progs/asm/sign.s:103`
+- `sign_ga` (function) `progs/asm/sign.s:107`
+- `sign_hexval` (function) `progs/asm/sign.s:111`
+- `sign_unhex` (function) `progs/asm/sign.s:232`
+- `sign_byte` (function) `progs/asm/sign.s:325`
+- `sign_copy` (function) `progs/asm/sign.s:363`
+- `sign_strlen` (function) `progs/asm/sign.s:405`
+- `sign_le16` (function) `progs/asm/sign.s:444`
+- `sign_le32` (function) `progs/asm/sign.s:494`
+- `sign_put32` (function) `progs/asm/sign.s:596`
+- `sign_hexout` (function) `progs/asm/sign.s:688`
+- `sign_offok` (function) `progs/asm/sign.s:866`
+- `sign_rotr` (function) `progs/asm/sign.s:927`
+- `sign_carry2` (function) `progs/asm/sign.s:1099`
+- `sign_borrow2` (function) `progs/asm/sign.s:1158`
+- `sign_add3` (function) `progs/asm/sign.s:1218`
+- `sign_be32` (function) `progs/asm/sign.s:1292`
+- `sign_block` (function) `progs/asm/sign.s:1394`
+- `sign_sha_init` (function) `progs/asm/sign.s:3105`
+- `sign_sha_update` (function) `progs/asm/sign.s:3287`
+- `sign_sha_final` (function) `progs/asm/sign.s:3477`
+- `sign_feed32` (function) `progs/asm/sign.s:3871`
+- `sign_key_init` (function) `progs/asm/sign.s:3962`
+- `fe_copy` (function) `progs/asm/sign.s:4387`
+- `fe_zero` (function) `progs/asm/sign.s:4435`
+- `fe_one` (function) `progs/asm/sign.s:4476`
+- `fe_cmov` (function) `progs/asm/sign.s:4505`
+- `fe_ge` (function) `progs/asm/sign.s:4589`
+- `fe_rawsub` (function) `progs/asm/sign.s:4713`
+- `fe_add` (function) `progs/asm/sign.s:4837`
+- `fe_sub` (function) `progs/asm/sign.s:5031`
+- `fe_rowadd` (function) `progs/asm/sign.s:5297`
+- `fe_foldadd` (function) `progs/asm/sign.s:5426`
+- `fe_mul` (function) `progs/asm/sign.s:5481`
+- `fe_sq` (function) `progs/asm/sign.s:6109`
+- `fe_inv` (function) `progs/asm/sign.s:6135`
+- `fe_frombytes` (function) `progs/asm/sign.s:6284`
+- `fe_tobytes` (function) `progs/asm/sign.s:6432`
+- `fe_curved` (function) `progs/asm/sign.s:6586`
+- `ge_copy` (function) `progs/asm/sign.s:6712`
+- `fe_off` (function) `progs/asm/sign.s:6760`
+- `ge_cmov` (function) `progs/asm/sign.s:6780`
+- `ge_add` (function) `progs/asm/sign.s:6864`
+- `ge_double` (function) `progs/asm/sign.s:7325`
+- `ge_scalarmult` (function) `progs/asm/sign.s:7701`
+- `sc_mod_l` (function) `progs/asm/sign.s:7916`
+- `sc_mul_add` (function) `progs/asm/sign.s:8461`
+- `sign_rev32` (function) `progs/asm/sign.s:9013`
+- `sign_points_init` (function) `progs/asm/sign.s:9084`
+- `sign_digest` (function) `progs/asm/sign.s:9485`
+- `sign_read` (function) `progs/asm/sign.s:10733`
+- `sign_write` (function) `progs/asm/sign.s:10972`
+- `sign_note_span` (function) `progs/asm/sign.s:11061`
+- `sign_digest_of` (function) `progs/asm/sign.s:11374`
+- `sign_patch_notes` (function) `progs/asm/sign.s:11834`
+- `sign_append` (function) `progs/asm/sign.s:12154`
+- `sign_file` (function) `progs/asm/sign.s:13433`
+- `sign_selftest` (function) `progs/asm/sign.s:14501`
+- `main` (function) `progs/asm/sign.s:14647`
+
+## progs/asm/sort.s
+- `sort_num` (function) `progs/asm/sort.s:3`
+- `sort_cmp` (function) `progs/asm/sort.s:138`
+- `sort_load` (function) `progs/asm/sort.s:218`
+- `main` (function) `progs/asm/sort.s:433`
+
+## progs/asm/tail.s
+- `tail_parse` (function) `progs/asm/tail.s:3`
+- `tail_file` (function) `progs/asm/tail.s:142`
+- `main` (function) `progs/asm/tail.s:808`
+
+## progs/asm/tee.s
+- `main` (function) `progs/asm/tee.s:3`
+
+## progs/asm/uniq.s
+- `uniq_emit` (function) `progs/asm/uniq.s:3`
+- `main` (function) `progs/asm/uniq.s:66`
+
+## progs/asm/w1.s
+- `main` (function) `progs/asm/w1.s:3`
+
+## progs/asm/wc.s
+- `wc_is_space` (function) `progs/asm/wc.s:3`
+- `wc_flag` (function) `progs/asm/wc.s:68`
+- `wc_print` (function) `progs/asm/wc.s:154`
+- `main` (function) `progs/asm/wc.s:242`
+
+## progs/doomedit/doomedit.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
+- `dmap_thing_type` (function) `progs/doomedit/doomedit.c:165` `static int dmap_thing_type(int cell)` -- Thing type ids from the engine mobjinfo table, each with its sprite * verified present in the shareware IWAD.
+- `dmap_push_history` (function) `progs/doomedit/doomedit.c:272` `static void dmap_push_history(void)`
+- `dmap_undo` (function) `progs/doomedit/doomedit.c:289` `static int dmap_undo(void)`
+- `dmap_redo` (function) `progs/doomedit/doomedit.c:307` `static int dmap_redo(void)`
+- `dmap_apply_cell` (function) `progs/doomedit/doomedit.c:326` `static void dmap_apply_cell(int r, int c, int brush)` -- dmap_undo_h[dmap_undo_top] = dmap_h; memcpy(dmap_undo_g[dmap_undo_top], dmap_grid, sizeof(dmap_grid))...
+- `dmap_flood_fill` (function) `progs/doomedit/doomedit.c:344` `static void dmap_flood_fill(int sr, int sc, int new_cell)` -- if (brush == DMAP_PLAYER || brush == DMAP_EXIT) { for (rr = 0; rr < dmap_h; rr++) for (cc = 0; cc < dmap_w; cc++) if...
+- `dmap_draw_line` (function) `progs/doomedit/doomedit.c:383` `static void dmap_draw_line(int r0, int c0, int r1, int c1, int cell)` -- if (nr < 0 || nc < 0 || nr >= dmap_h || nc >= dmap_w) continue; if (dmap_grid[nr][nc] != old_cell) continue...
+- `dmap_draw_rect` (function) `progs/doomedit/doomedit.c:411` `static void dmap_draw_rect(int r0, int c0, int r1, int c1, int cell)` -- e2 = err; if (e2 > -dr) { err -= dc; r0 += sr; } if (e2 < dc) { err += dr; c0 += sc; } } dmap_level_sel = 0; } /**...
+- `dmap_reach_map` (function) `progs/doomedit/doomedit.c:440` `static void dmap_reach_map(int seen[DMAP_MAX_H][DMAP_MAX_W])` -- for (r = rt; r <= rb; r++) { if (r >= 0 && r < dmap_h && cl >= 0 && cl < dmap_w) { if (dmap_grid[r][cl] !=...
+- `dmap_path_len` (function) `progs/doomedit/doomedit.c:480` `static int dmap_path_len(void)` -- int nr = cr + dirs[k][0], nc = cc + dirs[k][1]; if (nr < 0 || nc < 0 || nr >= dmap_h || nc >= dmap_w) continue; if...
+- `dmap_stats` (function) `progs/doomedit/doomedit.c:522` `static void dmap_stats(char *out, int max)` -- if (nr < 0 || nc < 0 || nr >= dmap_h || nc >= dmap_w) continue; if (dist[nr][nc] >= 0 ||...
+- `dmap_spawn` (function) `progs/doomedit/doomedit.c:550` `static long dmap_spawn(const char *path, int argc, const char **argv)` -- } path = dmap_path_len(); if (dmap_validate(msg, sizeof(msg)) == 0) snprintf(out, (size_t)max, "%dx%d %d sect path...
+- `dmap_vga` (function) `progs/doomedit/doomedit.c:561` `static long dmap_vga(int on)` -- static int dmap_validate(char *msg, int max); /** Run a program through SYS_SPAWN, preserving the editor. static...
+- `dmap_is_wall` (function) `progs/doomedit/doomedit.c:570` `static int dmap_is_wall(int row, int col)` -- : "rcx", "r11", "memory"); return ret; } /** Release or reclaim the display around a spawned child. static long...
+- `dmap_walkable` (function) `progs/doomedit/doomedit.c:577` `static int dmap_walkable(int cell)` -- __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_VGA_MODE), "D"((long)on) : "rcx", "r11", "memory"); return...
+- `dmap_cell_class` (function) `progs/doomedit/doomedit.c:583` `static int dmap_cell_class(int cell)` -- /** True for solid cells; out of bounds counts as wall to stay closed. static int dmap_is_wall(int row, int col) {...
+- `dmap_cell_color` (function) `progs/doomedit/doomedit.c:594` `static struct nk_color dmap_cell_color(int cell)` -- } /** Sector class of a walkable cell: doors stand alone, styles never merge. static int dmap_cell_class(int cell) {...
+- `dmap_new` (function) `progs/doomedit/doomedit.c:639` `static void dmap_new(void)` -- case DMAP_RSUIT: case DMAP_CMAP: case DMAP_LAMP: return nk_rgb(200, 90, 200); case DMAP_KEYB: case DMAP_KEYR: case...
+- `dmap_recenter` (function) `progs/doomedit/doomedit.c:804` `static void dmap_recenter(void)`
+- `dmap_load_preset` (function) `progs/doomedit/doomedit.c:816` `static int dmap_load_preset(int idx)` -- /** Move the preview camera onto the player start tile. static void dmap_recenter(void) { int r, c; for (r = 0; r <...
+- `dmap_rand` (function) `progs/doomedit/doomedit.c:849` `static unsigned dmap_rand(void)` -- int ch = dmap_levels[idx][row][k]; if (!dmap_walkable(ch) && ch != DMAP_WALL) return -1; dmap_grid[row][k] =...
+- `dmap_free_cell` (function) `progs/doomedit/doomedit.c:857` `static int dmap_free_cell(int *r, int *c)` -- dmap_level_sel = idx + 1; snprintf(dmap_status, sizeof(dmap_status), "level: %s", dmap_level_names[idx]); return 0...
+- `dmap_random_map` (function) `progs/doomedit/doomedit.c:871` `static void dmap_random_map(unsigned seed)` -- Procedural map of connected rooms: several non-overlapping rect rooms carved out of solid rock, joined in sequence...
+- `dmap_load` (function) `progs/doomedit/doomedit.c:1077` `static int dmap_load(const char *path)` -- } if (dmap_validate(msg, sizeof(msg)) == 0) { dmap_recenter(); snprintf(dmap_status, sizeof(dmap_status), "random...
+- `dmap_save_txt` (function) `progs/doomedit/doomedit.c:1129` `static int dmap_save_txt(const char *path)` -- if (row < 3 || w < 3 || w > DMAP_MAX_W) return -1; dmap_push_history(); dmap_anchor_active = 0; dmap_w = w; dmap_h =...
+- `areas` (function) `progs/doomedit/doomedit.c:1150` `* floor areas (doors stand alone, dark and nukage never merge);`
+- `dmap_label_regions` (function) `progs/doomedit/doomedit.c:1163` `static int dmap_label_regions(void)` -- Sector table backing the multi-sector exporter.
+- `dmap_validate` (function) `progs/doomedit/doomedit.c:1244` `static int dmap_validate(char *msg, int max)` -- dmap_sec_floor[nsec] = DMAP_FLOOR_H; dmap_sec_ceil[nsec] = DMAP_CEIL_H; dmap_sec_flat[nsec] = DMAP_FLOOR_FLAT...
+- `dmap_w8` (function) `progs/doomedit/doomedit.c:1317` `static void dmap_w8(unsigned v)`
+- `dmap_w16` (function) `progs/doomedit/doomedit.c:1318` `static void dmap_w16(int v)`
+- `dmap_w32` (function) `progs/doomedit/doomedit.c:1322` `static void dmap_w32(int v)`
+- `dmap_wtex` (function) `progs/doomedit/doomedit.c:1326` `static void dmap_wtex(const char *name)`
+- `dmap_seg_angle` (function) `progs/doomedit/doomedit.c:1333` `static int dmap_seg_angle(int dx, int dy)` -- dmap_wp++ = (unsigned char)(v & 0xFF); dmap_wp++ = (unsigned char)((v >> 8) & 0xFF); } static void dmap_w32(int v) {...
+- `dmap_build_wad` (function) `progs/doomedit/doomedit.c:1343` `static int dmap_build_wad(int *size_out)` -- Compile the grid into a vanilla multi-sector E1M1 PWAD image.
+- `dmap_export_wad` (function) `progs/doomedit/doomedit.c:1660` `static int dmap_export_wad(const char *path)` -- dmap_wp = dmap_wad; dmap_w8('P'); dmap_w8('W'); dmap_w8('A'); dmap_w8('D'); dmap_w32(11); dmap_w32(table_off)...
+- `dmap_check_wad` (function) `progs/doomedit/doomedit.c:1675` `static int dmap_check_wad(const char *path)` -- int size = 0; FILE *fp; size_t wrote; if (dmap_build_wad(&size) != 0) return -1; fp = fopen(path, "wb"); if (!fp)...
+- `dmap_preview` (function) `progs/doomedit/doomedit.c:1693` `static void dmap_preview(struct nk_command_buffer *canvas, struct nk_rect area)` -- if (!fp) return -1; if (fread(head, 1, 12, fp) != 12) { fclose(fp); return -1; } fclose(fp); magic_ok = head[0] ==...
+- `dmap_brush_combo` (function) `progs/doomedit/doomedit.c:1760` `static void dmap_brush_combo(struct nk_context *ctx)` -- dist = 0.05f; line_h = (int)(area.h / dist); if (line_h > (int)area.h) line_h = (int)area.h; y0 = (int)(area.y +...
+- `dmap_canvas` (function) `progs/doomedit/doomedit.c:1773` `static void dmap_canvas(struct nk_context *ctx)` -- Paintable tile canvas with per-category colors.
+- `dmap_preview_row` (function) `progs/doomedit/doomedit.c:1863` `static void dmap_preview_row(struct nk_context *ctx)` -- dmap_draw_rect(dmap_anchor_r, dmap_anchor_c, r, c, dmap_brush); dmap_anchor_active = 0; dmap_level_sel = 0; } } else...
+- `dmap_run_map` (function) `progs/doomedit/doomedit.c:1898` `static void dmap_run_map(void)` -- } if (nk_button_label(ctx, "Reset")) { int r, c; for (r = 0; r < dmap_h; r++) for (c = 0; c < dmap_w; c++) if...
+- `dmap_scancode` (function) `progs/doomedit/doomedit.c:2037` `static void dmap_scancode(int code, int make, int e0, void *ud)`
+- `dmap_gui_run` (function) `progs/doomedit/doomedit.c:2056` `static void dmap_gui_run(void)` -- dmap_ctrl_held = make; return; } if (!make || !dmap_ctrl_held) return; if (code == 0x13) dmap_run_requested = 1...
+- `dmap_demo_room` (function) `progs/doomedit/doomedit.c:2110` `static void dmap_demo_room(void)` -- nk_set_window_origin(origin[0], origin[1]); nk_clear(&ctx); { unsigned t0 = (unsigned)nk_sys_time_ms(); while...
+- `dmap_selftest` (function) `progs/doomedit/doomedit.c:2122` `static int dmap_selftest(void)` -- /** Headless demo room shared by --demo and the selftest build check. static void dmap_demo_room(void) { dmap_w = 9...
+- `main` (function) `progs/doomedit/doomedit.c:2246` `int main(int argc, char **argv)`
+
+## progs/doomgeneric/am_map.c
+Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_cheat.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- `AM_getIslope` (function) `progs/doomgeneric/am_map.c:275` `void
+AM_getIslope
+( mline_t*	ml,
+  islope_t*	is )`
+- `AM_activateNewScale` (function) `progs/doomgeneric/am_map.c:293` `void AM_activateNewScale(void)`
+- `AM_saveScaleAndLoc` (function) `progs/doomgeneric/am_map.c:308` `void AM_saveScaleAndLoc(void)`
+- `AM_restoreScaleAndLoc` (function) `progs/doomgeneric/am_map.c:319` `void AM_restoreScaleAndLoc(void)`
+- `AM_addMark` (function) `progs/doomgeneric/am_map.c:343` `void AM_addMark(void)` -- adds a marker at the current location
+- `AM_findMinMaxBoundaries` (function) `progs/doomgeneric/am_map.c:355` `void AM_findMinMaxBoundaries(void)` -- Determines bounding box of all vertices, sets global variables controlling zoom range.
+- `AM_changeWindowLoc` (function) `progs/doomgeneric/am_map.c:395` `void AM_changeWindowLoc(void)`
+- `AM_initVariables` (function) `progs/doomgeneric/am_map.c:424` `void AM_initVariables(void)`
+- `AM_loadPics` (function) `progs/doomgeneric/am_map.c:480` `void AM_loadPics(void)`
+- `AM_unloadPics` (function) `progs/doomgeneric/am_map.c:493` `void AM_unloadPics(void)`
+- `AM_clearMarks` (function) `progs/doomgeneric/am_map.c:505` `void AM_clearMarks(void)`
+- `AM_LevelInit` (function) `progs/doomgeneric/am_map.c:518` `void AM_LevelInit(void)` -- should be called at the start of every level right now, i figure it out myself
+- `AM_Stop` (function) `progs/doomgeneric/am_map.c:541` `void AM_Stop (void)`
+- `AM_Start` (function) `progs/doomgeneric/am_map.c:554` `void AM_Start (void)`
+- `AM_minOutWindowScale` (function) `progs/doomgeneric/am_map.c:573` `void AM_minOutWindowScale(void)` -- set the window scale to the maximum size
+- `AM_maxOutWindowScale` (function) `progs/doomgeneric/am_map.c:583` `void AM_maxOutWindowScale(void)` -- set the window scale to the minimum size
+- `AM_Responder` (function) `progs/doomgeneric/am_map.c:595` `boolean
+AM_Responder
+( event_t*	ev )`
+- `AM_changeWindowScale` (function) `progs/doomgeneric/am_map.c:742` `void AM_changeWindowScale(void)` -- Zooming
+- `AM_doFollowPlayer` (function) `progs/doomgeneric/am_map.c:761` `void AM_doFollowPlayer(void)`
+- `AM_updateLightLev` (function) `progs/doomgeneric/am_map.c:785` `void AM_updateLightLev(void)`
+- `AM_Ticker` (function) `progs/doomgeneric/am_map.c:806` `void AM_Ticker (void)` -- Updates on Game Tick
+- `AM_clearFB` (function) `progs/doomgeneric/am_map.c:834` `void AM_clearFB(int color)` -- Clear automap frame buffer.
+- `AM_clipMline` (function) `progs/doomgeneric/am_map.c:848` `boolean
+AM_clipMline
+( mline_t*	ml,
+  fline_t*	fl )`
+- `AM_drawFline` (function) `progs/doomgeneric/am_map.c:984` `void
+AM_drawFline
+( fline_t*	fl,
+  int		color )`
+- `AM_drawMline` (function) `progs/doomgeneric/am_map.c:1062` `void
+AM_drawMline
+( mline_t*	ml,
+  int		color )`
+- `AM_drawGrid` (function) `progs/doomgeneric/am_map.c:1077` `void AM_drawGrid(int color)` -- Draws flat (floor/ceiling tile) aligned grid lines.
+- `AM_drawWalls` (function) `progs/doomgeneric/am_map.c:1123` `void AM_drawWalls(void)` -- Determines visible lines, draws them.
+- `AM_rotate` (function) `progs/doomgeneric/am_map.c:1179` `void
+AM_rotate
+( fixed_t*	x,
+  fixed_t*	y,
+  angle_t	a )`
+- `AM_drawLineCharacter` (function) `progs/doomgeneric/am_map.c:1198` `void
+AM_drawLineCharacter
+( mline_t*	lineguy,
+  int		lineguylines,
+  fixed_t	scale,
+  angle_t	ang...`
+- `AM_drawPlayers` (function) `progs/doomgeneric/am_map.c:1246` `void AM_drawPlayers(void)`
+- `AM_drawThings` (function) `progs/doomgeneric/am_map.c:1291` `void
+AM_drawThings
+( int	colors,
+  int 	colorrange)`
+- `AM_drawMarks` (function) `progs/doomgeneric/am_map.c:1311` `void AM_drawMarks(void)`
+- `AM_drawCrosshair` (function) `progs/doomgeneric/am_map.c:1332` `void AM_drawCrosshair(int color)`
+- `AM_Drawer` (function) `progs/doomgeneric/am_map.c:1338` `void AM_Drawer (void)`
+
+## progs/doomgeneric/am_map.h
+Depends on: `progs/doomgeneric/d_event.h`, `progs/doomgeneric/m_cheat.h`
+Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/p_inter.c`, `progs/doomgeneric/st_stuff.c`
+- `AM_Ticker` (function) `progs/doomgeneric/am_map.h:35` `void AM_Ticker (void);` -- Called by main loop.
+- `AM_Drawer` (function) `progs/doomgeneric/am_map.h:39` `void AM_Drawer (void);` -- Called by main loop, called instead of view drawer if automap active.
+- `AM_Stop` (function) `progs/doomgeneric/am_map.h:43` `void AM_Stop (void);` -- Called to force the automap to quit if the level is completed while it is up.
+
+## progs/doomgeneric/d_event.c
+Depends on: `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/d_event.h`
+- `D_PostEvent` (function) `progs/doomgeneric/d_event.c:35` `void D_PostEvent (event_t* ev)` -- D_PostEvent Called by the I/O functions when input is detected
+- `D_PopEvent` (function) `progs/doomgeneric/d_event.c:43` `event_t *D_PopEvent(void)`
+
+## progs/doomgeneric/d_event.h
 Depends on: `progs/doomgeneric/doomtype.h`
-Imported by: `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/f_wipe.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/hu_stuff.c`, `progs/doomgeneric/i_endoom.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_scale.c`, `progs/doomgeneric/i_sound.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/i_video.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/m_misc.c`, `progs/doomgeneric/r_defs.h`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/v_video.c`, `progs/doomgeneric/w_wad.c`
-- `I_InitGraphics` (function) `progs/doomgeneric/i_video.h:97` `void I_InitGraphics (void);` -- Called by D_DoomMain, determines the hardware configuration and sets up the video mode
-- `I_GraphicsCheckCommandLine` (function) `progs/doomgeneric/i_video.h:99` `void I_GraphicsCheckCommandLine(void);`
-- `I_ShutdownGraphics` (function) `progs/doomgeneric/i_video.h:101` `void I_ShutdownGraphics(void);`
-- `I_SetPalette` (function) `progs/doomgeneric/i_video.h:104` `void I_SetPalette (byte* palette);` -- Takes full 8 bit values.
-- `I_GetPaletteIndex` (function) `progs/doomgeneric/i_video.h:105` `int I_GetPaletteIndex(int r, int g, int b);`
-- `I_UpdateNoBlit` (function) `progs/doomgeneric/i_video.h:107` `void I_UpdateNoBlit (void);`
-- `I_FinishUpdate` (function) `progs/doomgeneric/i_video.h:108` `void I_FinishUpdate (void);`
-- `I_ReadScreen` (function) `progs/doomgeneric/i_video.h:110` `void I_ReadScreen (byte* scr);`
-- `I_BeginRead` (function) `progs/doomgeneric/i_video.h:112` `void I_BeginRead (void);`
-- `I_SetWindowTitle` (function) `progs/doomgeneric/i_video.h:114` `void I_SetWindowTitle(char *title);`
-- `I_CheckIsScreensaver` (function) `progs/doomgeneric/i_video.h:116` `void I_CheckIsScreensaver(void);`
-- `I_SetGrabMouseCallback` (function) `progs/doomgeneric/i_video.h:117` `void I_SetGrabMouseCallback(grabmouse_callback_t func);`
-- `I_DisplayFPSDots` (function) `progs/doomgeneric/i_video.h:119` `void I_DisplayFPSDots(boolean dots_on);`
-- `I_BindVideoVariables` (function) `progs/doomgeneric/i_video.h:120` `void I_BindVideoVariables(void);`
-- `I_InitWindowTitle` (function) `progs/doomgeneric/i_video.h:122` `void I_InitWindowTitle(void);`
-- `I_InitWindowIcon` (function) `progs/doomgeneric/i_video.h:123` `void I_InitWindowIcon(void);`
-- `I_StartFrame` (function) `progs/doomgeneric/i_video.h:128` `void I_StartFrame (void);`
-- `I_StartTic` (function) `progs/doomgeneric/i_video.h:133` `void I_StartTic (void);`
-- `I_EnableLoadingDisk` (function) `progs/doomgeneric/i_video.h:137` `void I_EnableLoadingDisk(void);`
+Imported by: `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/f_finale.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_joystick.c`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_video.c`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/p_pspr.c`, `progs/doomgeneric/p_user.c`, `progs/doomgeneric/st_stuff.h`
+- `D_PostEvent` (function) `progs/doomgeneric/d_event.h:129` `void D_PostEvent (event_t *ev);` -- Called by IO functions when input is detected.
+- `D_PopEvent` (function) `progs/doomgeneric/d_event.h:133` `event_t *D_PopEvent(void);`
 
-## progs/doomgeneric/info.c
-Depends on: `progs/doomgeneric/info.h`, `progs/doomgeneric/m_fixed.h`, `progs/doomgeneric/p_mobj.h`, `progs/doomgeneric/sounds.h`
-- `A_Light0` (function) `progs/doomgeneric/info.c:51` `void A_Light0();` -- Doesn't work with g++, needs actionf_p1
-- `A_WeaponReady` (function) `progs/doomgeneric/info.c:52` `void A_WeaponReady();`
-- `A_Lower` (function) `progs/doomgeneric/info.c:53` `void A_Lower();`
-- `A_Raise` (function) `progs/doomgeneric/info.c:54` `void A_Raise();`
-- `A_Punch` (function) `progs/doomgeneric/info.c:55` `void A_Punch();`
-- `A_ReFire` (function) `progs/doomgeneric/info.c:56` `void A_ReFire();`
-- `A_FirePistol` (function) `progs/doomgeneric/info.c:57` `void A_FirePistol();`
-- `A_Light1` (function) `progs/doomgeneric/info.c:58` `void A_Light1();`
-- `A_FireShotgun` (function) `progs/doomgeneric/info.c:59` `void A_FireShotgun();`
-- `A_Light2` (function) `progs/doomgeneric/info.c:60` `void A_Light2();`
-- `A_FireShotgun2` (function) `progs/doomgeneric/info.c:61` `void A_FireShotgun2();`
-- `A_CheckReload` (function) `progs/doomgeneric/info.c:62` `void A_CheckReload();`
-- `A_OpenShotgun2` (function) `progs/doomgeneric/info.c:63` `void A_OpenShotgun2();`
-- `A_LoadShotgun2` (function) `progs/doomgeneric/info.c:64` `void A_LoadShotgun2();`
-- `A_CloseShotgun2` (function) `progs/doomgeneric/info.c:65` `void A_CloseShotgun2();`
-- `A_FireCGun` (function) `progs/doomgeneric/info.c:66` `void A_FireCGun();`
-- `A_GunFlash` (function) `progs/doomgeneric/info.c:67` `void A_GunFlash();`
-- `A_FireMissile` (function) `progs/doomgeneric/info.c:68` `void A_FireMissile();`
-- `A_Saw` (function) `progs/doomgeneric/info.c:69` `void A_Saw();`
-- `A_FirePlasma` (function) `progs/doomgeneric/info.c:70` `void A_FirePlasma();`
-- `A_BFGsound` (function) `progs/doomgeneric/info.c:71` `void A_BFGsound();`
-- `A_FireBFG` (function) `progs/doomgeneric/info.c:72` `void A_FireBFG();`
-- `A_BFGSpray` (function) `progs/doomgeneric/info.c:73` `void A_BFGSpray();`
-- `A_Explode` (function) `progs/doomgeneric/info.c:74` `void A_Explode();`
-- `A_Pain` (function) `progs/doomgeneric/info.c:75` `void A_Pain();`
-- `A_PlayerScream` (function) `progs/doomgeneric/info.c:76` `void A_PlayerScream();`
-- `A_Fall` (function) `progs/doomgeneric/info.c:77` `void A_Fall();`
-- `A_XScream` (function) `progs/doomgeneric/info.c:78` `void A_XScream();`
-- `A_Look` (function) `progs/doomgeneric/info.c:79` `void A_Look();`
-- `A_Chase` (function) `progs/doomgeneric/info.c:80` `void A_Chase();`
-- `A_FaceTarget` (function) `progs/doomgeneric/info.c:81` `void A_FaceTarget();`
-- `A_PosAttack` (function) `progs/doomgeneric/info.c:82` `void A_PosAttack();`
-- `A_Scream` (function) `progs/doomgeneric/info.c:83` `void A_Scream();`
-- `A_SPosAttack` (function) `progs/doomgeneric/info.c:84` `void A_SPosAttack();`
-- `A_VileChase` (function) `progs/doomgeneric/info.c:85` `void A_VileChase();`
-- `A_VileStart` (function) `progs/doomgeneric/info.c:86` `void A_VileStart();`
-- `A_VileTarget` (function) `progs/doomgeneric/info.c:87` `void A_VileTarget();`
-- `A_VileAttack` (function) `progs/doomgeneric/info.c:88` `void A_VileAttack();`
-- `A_StartFire` (function) `progs/doomgeneric/info.c:89` `void A_StartFire();`
-- `A_Fire` (function) `progs/doomgeneric/info.c:90` `void A_Fire();`
-- `A_FireCrackle` (function) `progs/doomgeneric/info.c:91` `void A_FireCrackle();`
-- `A_Tracer` (function) `progs/doomgeneric/info.c:92` `void A_Tracer();`
-- `A_SkelWhoosh` (function) `progs/doomgeneric/info.c:93` `void A_SkelWhoosh();`
-- `A_SkelFist` (function) `progs/doomgeneric/info.c:94` `void A_SkelFist();`
-- `A_SkelMissile` (function) `progs/doomgeneric/info.c:95` `void A_SkelMissile();`
-- `A_FatRaise` (function) `progs/doomgeneric/info.c:96` `void A_FatRaise();`
-- `A_FatAttack1` (function) `progs/doomgeneric/info.c:97` `void A_FatAttack1();`
-- `A_FatAttack2` (function) `progs/doomgeneric/info.c:98` `void A_FatAttack2();`
-- `A_FatAttack3` (function) `progs/doomgeneric/info.c:99` `void A_FatAttack3();`
-- `A_BossDeath` (function) `progs/doomgeneric/info.c:100` `void A_BossDeath();`
-- `A_CPosAttack` (function) `progs/doomgeneric/info.c:101` `void A_CPosAttack();`
-- `A_CPosRefire` (function) `progs/doomgeneric/info.c:102` `void A_CPosRefire();`
-- `A_TroopAttack` (function) `progs/doomgeneric/info.c:103` `void A_TroopAttack();`
-- `A_SargAttack` (function) `progs/doomgeneric/info.c:104` `void A_SargAttack();`
-- `A_HeadAttack` (function) `progs/doomgeneric/info.c:105` `void A_HeadAttack();`
-- `A_BruisAttack` (function) `progs/doomgeneric/info.c:106` `void A_BruisAttack();`
-- `A_SkullAttack` (function) `progs/doomgeneric/info.c:107` `void A_SkullAttack();`
-- `A_Metal` (function) `progs/doomgeneric/info.c:108` `void A_Metal();`
-- `A_SpidRefire` (function) `progs/doomgeneric/info.c:109` `void A_SpidRefire();`
-- `A_BabyMetal` (function) `progs/doomgeneric/info.c:110` `void A_BabyMetal();`
-- `A_BspiAttack` (function) `progs/doomgeneric/info.c:111` `void A_BspiAttack();`
-- `A_Hoof` (function) `progs/doomgeneric/info.c:112` `void A_Hoof();`
-- `A_CyberAttack` (function) `progs/doomgeneric/info.c:113` `void A_CyberAttack();`
-- `A_PainAttack` (function) `progs/doomgeneric/info.c:114` `void A_PainAttack();`
-- `A_PainDie` (function) `progs/doomgeneric/info.c:115` `void A_PainDie();`
-- `A_KeenDie` (function) `progs/doomgeneric/info.c:116` `void A_KeenDie();`
-- `A_BrainPain` (function) `progs/doomgeneric/info.c:117` `void A_BrainPain();`
-- `A_BrainScream` (function) `progs/doomgeneric/info.c:118` `void A_BrainScream();`
-- `A_BrainDie` (function) `progs/doomgeneric/info.c:119` `void A_BrainDie();`
-- `A_BrainAwake` (function) `progs/doomgeneric/info.c:120` `void A_BrainAwake();`
-- `A_BrainSpit` (function) `progs/doomgeneric/info.c:121` `void A_BrainSpit();`
-- `A_SpawnSound` (function) `progs/doomgeneric/info.c:122` `void A_SpawnSound();`
-- `A_SpawnFly` (function) `progs/doomgeneric/info.c:123` `void A_SpawnFly();`
-- `A_BrainExplode` (function) `progs/doomgeneric/info.c:124` `void A_BrainExplode();`
-
-## progs/doomgeneric/m_argv.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_misc.h`
-- `M_CheckParmWithArgs` (function) `progs/doomgeneric/m_argv.c:43` `int M_CheckParmWithArgs(char *check, int num_args)`
-- `M_ParmExists` (function) `progs/doomgeneric/m_argv.c:63` `boolean M_ParmExists(char *check)`
-- `M_CheckParm` (function) `progs/doomgeneric/m_argv.c:68` `int M_CheckParm(char *check)`
-- `LoadResponseFile` (function) `progs/doomgeneric/m_argv.c:75` `static void LoadResponseFile(int argv_index)`
-- `M_FindResponseFile` (function) `progs/doomgeneric/m_argv.c:235` `void M_FindResponseFile(void)`
-- `M_GetExecutableName` (function) `progs/doomgeneric/m_argv.c:250` `char *M_GetExecutableName(void)`
-
-## progs/doomgeneric/m_argv.h
-Depends on: `progs/doomgeneric/doomtype.h`
-Imported by: `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/doomgeneric_sdl.c`, `progs/doomgeneric/doomgeneric_soso.c`, `progs/doomgeneric/doomgeneric_sosox.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_main.c`, `progs/doomgeneric/i_scale.c`, `progs/doomgeneric/i_sound.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/i_video.c`, `progs/doomgeneric/m_argv.c`, `progs/doomgeneric/m_config.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/p_map.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/statdump.c`, `progs/doomgeneric/w_file.c`, `progs/doomgeneric/w_main.c`
-- `M_CheckParm` (function) `progs/doomgeneric/m_argv.h:33` `int M_CheckParm (char* check);` -- Returns the position of the given parameter in the arg list (0 if not found).
-- `M_CheckParmWithArgs` (function) `progs/doomgeneric/m_argv.h:37` `int M_CheckParmWithArgs(char *check, int num_args);` -- Same as M_CheckParm, but checks that num_args arguments are available following the specified argument.
-- `M_FindResponseFile` (function) `progs/doomgeneric/m_argv.h:39` `void M_FindResponseFile(void);`
-- `M_GetExecutableName` (function) `progs/doomgeneric/m_argv.h:47` `char *M_GetExecutableName(void);`
-
-## progs/doomgeneric/m_bbox.c
-Depends on: `progs/doomgeneric/m_bbox.h`
-- `M_ClearBox` (function) `progs/doomgeneric/m_bbox.c:29` `void M_ClearBox (fixed_t *box)`
-- `M_AddToBox` (function) `progs/doomgeneric/m_bbox.c:36` `void
-M_AddToBox
-( fixed_t*	box,
-  fixed_t	x,
-  fixed_t	y )`
-
-## progs/doomgeneric/m_bbox.h
-Depends on: `progs/doomgeneric/m_fixed.h`
-Imported by: `progs/doomgeneric/m_bbox.c`, `progs/doomgeneric/p_map.c`, `progs/doomgeneric/p_maputl.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/r_bsp.c`, `progs/doomgeneric/r_main.c`, `progs/doomgeneric/v_video.c`
-- `M_ClearBox` (function) `progs/doomgeneric/m_bbox.h:38` `void M_ClearBox (fixed_t* box);` -- Bounding box functions.
-- `M_AddToBox` (function) `progs/doomgeneric/m_bbox.h:41` `void M_AddToBox ( fixed_t* box, fixed_t x, fixed_t y );`
-
-## progs/doomgeneric/m_cheat.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/m_cheat.h`
-- `cht_CheckCheat` (function) `progs/doomgeneric/m_cheat.c:35` `int
-cht_CheckCheat
-( cheatseq_t*	cht,
-  char		key )`
-- `cht_GetParam` (function) `progs/doomgeneric/m_cheat.c:82` `void
-cht_GetParam
-( cheatseq_t*	cht,
-  char*		buffer )`
-
-## progs/doomgeneric/m_cheat.h
-Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/m_cheat.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/st_stuff.h`
-- `cht_CheckCheat` (function) `progs/doomgeneric/m_cheat.h:51` `int cht_CheckCheat ( cheatseq_t* cht, char key );`
-- `cht_GetParam` (function) `progs/doomgeneric/m_cheat.h:57` `void cht_GetParam ( cheatseq_t* cht, char* buffer );`
-
-## progs/doomgeneric/m_config.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/config.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/z_zone.h`
-- `SearchCollection` (function) `progs/doomgeneric/m_config.c:1563` `static default_t *SearchCollection(default_collection_t *collection, char *name)`
-- `SaveDefaultCollection` (function) `progs/doomgeneric/m_config.c:1609` `static void SaveDefaultCollection(default_collection_t *collection)`
-- `ParseIntParameter` (function) `progs/doomgeneric/m_config.c:1716` `static int ParseIntParameter(char *strparm)`
-- `SetVariable` (function) `progs/doomgeneric/m_config.c:1728` `static void SetVariable(default_t *def, char *value)`
-- `LoadDefaultCollection` (function) `progs/doomgeneric/m_config.c:1771` `static void LoadDefaultCollection(default_collection_t *collection)`
-- `M_SetConfigFilenames` (function) `progs/doomgeneric/m_config.c:1836` `void M_SetConfigFilenames(char *main_config, char *extra_config)`
-- `M_SaveDefaults` (function) `progs/doomgeneric/m_config.c:1846` `void M_SaveDefaults (void)`
-- `M_SaveDefaultsAlternate` (function) `progs/doomgeneric/m_config.c:1856` `void M_SaveDefaultsAlternate(char *main, char *extra)`
-- `M_LoadDefaults` (function) `progs/doomgeneric/m_config.c:1881` `void M_LoadDefaults (void)`
-- `GetDefaultForName` (function) `progs/doomgeneric/m_config.c:1937` `static default_t *GetDefaultForName(char *name)`
-- `M_BindVariable` (function) `progs/doomgeneric/m_config.c:1964` `void M_BindVariable(char *name, void *location)`
-- `M_SetVariable` (function) `progs/doomgeneric/m_config.c:1977` `boolean M_SetVariable(char *name, char *value)`
-- `M_GetIntVariable` (function) `progs/doomgeneric/m_config.c:1995` `int M_GetIntVariable(char *name)`
-- `M_GetStrVariable` (function) `progs/doomgeneric/m_config.c:2010` `const char *M_GetStrVariable(char *name)`
-- `M_GetFloatVariable` (function) `progs/doomgeneric/m_config.c:2025` `float M_GetFloatVariable(char *name)`
-- `GetDefaultConfigDir` (function) `progs/doomgeneric/m_config.c:2043` `static char *GetDefaultConfigDir(void)`
-- `M_SetConfigDir` (function) `progs/doomgeneric/m_config.c:2059` `void M_SetConfigDir(char *dir)`
-- `M_GetSaveGameDir` (function) `progs/doomgeneric/m_config.c:2087` `char *M_GetSaveGameDir(char *iwadname)`
-
-## progs/doomgeneric/m_config.h
-Depends on: `progs/doomgeneric/doomtype.h`
-Imported by: `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_joystick.c`, `progs/doomgeneric/i_sound.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/m_controls.c`
-- `M_LoadDefaults` (function) `progs/doomgeneric/m_config.h:25` `void M_LoadDefaults(void);`
-- `M_SaveDefaults` (function) `progs/doomgeneric/m_config.h:26` `void M_SaveDefaults(void);`
-- `M_SaveDefaultsAlternate` (function) `progs/doomgeneric/m_config.h:27` `void M_SaveDefaultsAlternate(char *main, char *extra);`
-- `M_SetConfigDir` (function) `progs/doomgeneric/m_config.h:28` `void M_SetConfigDir(char *dir);`
-- `M_BindVariable` (function) `progs/doomgeneric/m_config.h:29` `void M_BindVariable(char *name, void *variable);`
-- `M_GetIntVariable` (function) `progs/doomgeneric/m_config.h:31` `int M_GetIntVariable(char *name);`
-- `M_GetStrVariable` (function) `progs/doomgeneric/m_config.h:32` `const char *M_GetStrVariable(char *name);`
-- `M_GetFloatVariable` (function) `progs/doomgeneric/m_config.h:33` `float M_GetFloatVariable(char *name);`
-- `M_SetConfigFilenames` (function) `progs/doomgeneric/m_config.h:34` `void M_SetConfigFilenames(char *main_config, char *extra_config);`
-- `M_GetSaveGameDir` (function) `progs/doomgeneric/m_config.h:35` `char *M_GetSaveGameDir(char *iwadname);`
-
-## progs/doomgeneric/m_controls.c
-Depends on: `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`
-- `M_BindBaseControls` (function) `progs/doomgeneric/m_controls.c:204` `void M_BindBaseControls(void)`
-- `M_BindHereticControls` (function) `progs/doomgeneric/m_controls.c:241` `void M_BindHereticControls(void)`
-- `M_BindHexenControls` (function) `progs/doomgeneric/m_controls.c:256` `void M_BindHexenControls(void)`
-- `M_BindStrifeControls` (function) `progs/doomgeneric/m_controls.c:272` `void M_BindStrifeControls(void)`
-- `M_BindWeaponControls` (function) `progs/doomgeneric/m_controls.c:307` `void M_BindWeaponControls(void)`
-- `M_BindMapControls` (function) `progs/doomgeneric/m_controls.c:328` `void M_BindMapControls(void)`
-- `M_BindMenuControls` (function) `progs/doomgeneric/m_controls.c:344` `void M_BindMenuControls(void)`
-- `M_BindChatControls` (function) `progs/doomgeneric/m_controls.c:375` `void M_BindChatControls(unsigned int num_players)`
-- `M_ApplyPlatformDefaults` (function) `progs/doomgeneric/m_controls.c:394` `void M_ApplyPlatformDefaults(void)`
-
-## progs/doomgeneric/m_controls.h
-Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/hu_stuff.c`, `progs/doomgeneric/m_menu.c`
-- `M_BindBaseControls` (function) `progs/doomgeneric/m_controls.h:156` `void M_BindBaseControls(void);`
-- `M_BindHereticControls` (function) `progs/doomgeneric/m_controls.h:157` `void M_BindHereticControls(void);`
-- `M_BindHexenControls` (function) `progs/doomgeneric/m_controls.h:158` `void M_BindHexenControls(void);`
-- `M_BindStrifeControls` (function) `progs/doomgeneric/m_controls.h:159` `void M_BindStrifeControls(void);`
-- `M_BindWeaponControls` (function) `progs/doomgeneric/m_controls.h:160` `void M_BindWeaponControls(void);`
-- `M_BindMapControls` (function) `progs/doomgeneric/m_controls.h:161` `void M_BindMapControls(void);`
-- `M_BindMenuControls` (function) `progs/doomgeneric/m_controls.h:162` `void M_BindMenuControls(void);`
-- `M_BindChatControls` (function) `progs/doomgeneric/m_controls.h:163` `void M_BindChatControls(unsigned int num_players);`
-- `M_ApplyPlatformDefaults` (function) `progs/doomgeneric/m_controls.h:165` `void M_ApplyPlatformDefaults(void);`
-
-## progs/doomgeneric/m_fixed.c
-Depends on: `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_fixed.h`
-- `FixedMul` (function) `progs/doomgeneric/m_fixed.c:34` `fixed_t
-FixedMul
-( fixed_t	a,
-  fixed_t	b )`
-- `FixedDiv` (function) `progs/doomgeneric/m_fixed.c:47` `fixed_t FixedDiv(fixed_t a, fixed_t b)`
-
-## progs/doomgeneric/m_fixed.h
-Imported by: `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/info.c`, `progs/doomgeneric/m_bbox.h`, `progs/doomgeneric/m_fixed.c`, `progs/doomgeneric/p_mobj.h`, `progs/doomgeneric/p_pspr.h`, `progs/doomgeneric/r_defs.h`, `progs/doomgeneric/r_sky.c`, `progs/doomgeneric/tables.h`
-- `FixedMul` (function) `progs/doomgeneric/m_fixed.h:34` `fixed_t FixedMul (fixed_t a, fixed_t b);`
-- `FixedDiv` (function) `progs/doomgeneric/m_fixed.h:35` `fixed_t FixedDiv (fixed_t a, fixed_t b);`
-
-## progs/doomgeneric/m_menu.c
-Depends on: `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/p_saveg.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
-- `M_StartGame` (function) `progs/doomgeneric/m_menu.c:193` `void M_StartGame(int choice);`
-- `M_ReadSaveStrings` (function) `progs/doomgeneric/m_menu.c:503` `void M_ReadSaveStrings(void)` -- M_ReadSaveStrings read the strings from the savegame files
-- `M_DrawLoad` (function) `progs/doomgeneric/m_menu.c:530` `void M_DrawLoad(void)` -- M_LoadGame & Cie.
-- `M_DrawSaveLoadBorder` (function) `progs/doomgeneric/m_menu.c:549` `void M_DrawSaveLoadBorder(int x,int y)` -- Draw border for the savegame description
-- `M_LoadSelect` (function) `progs/doomgeneric/m_menu.c:572` `void M_LoadSelect(int choice)` -- User wants to load this game
-- `M_LoadGame` (function) `progs/doomgeneric/m_menu.c:585` `void M_LoadGame (int choice)` -- Selected from DOOM menu
-- `M_DrawSave` (function) `progs/doomgeneric/m_menu.c:601` `void M_DrawSave(void)` -- M_SaveGame & Cie.
-- `M_DoSave` (function) `progs/doomgeneric/m_menu.c:622` `void M_DoSave(int slot)` -- M_Responder calls this when user is finished
-- `M_SaveSelect` (function) `progs/doomgeneric/m_menu.c:635` `void M_SaveSelect(int choice)` -- User wants to save.
-- `M_SaveGame` (function) `progs/doomgeneric/m_menu.c:650` `void M_SaveGame (int choice)` -- Selected from DOOM menu
-- `M_QuickSaveResponse` (function) `progs/doomgeneric/m_menu.c:672` `void M_QuickSaveResponse(int key)`
-- `M_QuickSave` (function) `progs/doomgeneric/m_menu.c:681` `void M_QuickSave(void)`
-- `M_QuickLoadResponse` (function) `progs/doomgeneric/m_menu.c:709` `void M_QuickLoadResponse(int key)` -- M_QuickLoad
-- `M_QuickLoad` (function) `progs/doomgeneric/m_menu.c:719` `void M_QuickLoad(void)`
-- `M_DrawReadThis1` (function) `progs/doomgeneric/m_menu.c:743` `void M_DrawReadThis1(void)` -- Read This Menus Had a "quick hack to fix romero bug"
-- `M_DrawReadThis2` (function) `progs/doomgeneric/m_menu.c:820` `void M_DrawReadThis2(void)` -- Read This Menus - optional second page.
-- `M_DrawSound` (function) `progs/doomgeneric/m_menu.c:834` `void M_DrawSound(void)` -- Change Sfx & Music volumes
-- `M_Sound` (function) `progs/doomgeneric/m_menu.c:845` `void M_Sound(int choice)`
-- `M_SfxVol` (function) `progs/doomgeneric/m_menu.c:850` `void M_SfxVol(int choice)`
-- `M_MusicVol` (function) `progs/doomgeneric/m_menu.c:867` `void M_MusicVol(int choice)`
-- `M_DrawMainMenu` (function) `progs/doomgeneric/m_menu.c:890` `void M_DrawMainMenu(void)` -- M_DrawMainMenu
-- `M_DrawNewGame` (function) `progs/doomgeneric/m_menu.c:902` `void M_DrawNewGame(void)` -- M_NewGame
-- `M_NewGame` (function) `progs/doomgeneric/m_menu.c:908` `void M_NewGame(int choice)`
-- `M_DrawEpisode` (function) `progs/doomgeneric/m_menu.c:930` `void M_DrawEpisode(void)`
-- `M_VerifyNightmare` (function) `progs/doomgeneric/m_menu.c:935` `void M_VerifyNightmare(int key)`
-- `M_ChooseSkill` (function) `progs/doomgeneric/m_menu.c:944` `void M_ChooseSkill(int choice)`
-- `M_Episode` (function) `progs/doomgeneric/m_menu.c:956` `void M_Episode(int choice)`
-- `M_DrawOptions` (function) `progs/doomgeneric/m_menu.c:987` `void M_DrawOptions(void)`
-- `M_Options` (function) `progs/doomgeneric/m_menu.c:1007` `void M_Options(int choice)`
-- `M_ChangeMessages` (function) `progs/doomgeneric/m_menu.c:1017` `void M_ChangeMessages(int choice)` -- Toggle messages on/off
-- `M_EndGameResponse` (function) `progs/doomgeneric/m_menu.c:1035` `void M_EndGameResponse(int key)` -- M_EndGame
-- `M_EndGame` (function) `progs/doomgeneric/m_menu.c:1045` `void M_EndGame(int choice)`
-- `M_ReadThis` (function) `progs/doomgeneric/m_menu.c:1069` `void M_ReadThis(int choice)` -- M_ReadThis
-- `M_ReadThis2` (function) `progs/doomgeneric/m_menu.c:1075` `void M_ReadThis2(int choice)`
-- `M_FinishReadThis` (function) `progs/doomgeneric/m_menu.c:1093` `void M_FinishReadThis(int choice)`
-- `M_QuitResponse` (function) `progs/doomgeneric/m_menu.c:1131` `void M_QuitResponse(int key)`
-- `M_SelectEndMessage` (function) `progs/doomgeneric/m_menu.c:1147` `static char *M_SelectEndMessage(void)`
-- `M_QuitDOOM` (function) `progs/doomgeneric/m_menu.c:1168` `void M_QuitDOOM(int choice)`
-- `M_ChangeSensitivity` (function) `progs/doomgeneric/m_menu.c:1179` `void M_ChangeSensitivity(int choice)`
-- `M_ChangeDetail` (function) `progs/doomgeneric/m_menu.c:1197` `void M_ChangeDetail(int choice)`
-- `M_SizeDisplay` (function) `progs/doomgeneric/m_menu.c:1213` `void M_SizeDisplay(int choice)`
-- `M_DrawThermo` (function) `progs/doomgeneric/m_menu.c:1244` `void
-M_DrawThermo
-( int	x,
-  int	y,
-  int	thermWidth,
-  int	thermDot )`
-- `M_DrawEmptyCell` (function) `progs/doomgeneric/m_menu.c:1270` `void
-M_DrawEmptyCell
-( menu_t*	menu,
-  int		item )`
-- `M_DrawSelCell` (function) `progs/doomgeneric/m_menu.c:1279` `void
-M_DrawSelCell
-( menu_t*	menu,
-  int		item )`
-- `M_StartMessage` (function) `progs/doomgeneric/m_menu.c:1289` `void
-M_StartMessage
-( char*		string,
-  void*		routine,
-  boolean	input )`
-- `M_StopMessage` (function) `progs/doomgeneric/m_menu.c:1304` `void M_StopMessage(void)`
-- `M_StringWidth` (function) `progs/doomgeneric/m_menu.c:1315` `int M_StringWidth(char* string)` -- Find string width from hu_font chars
-- `M_StringHeight` (function) `progs/doomgeneric/m_menu.c:1338` `int M_StringHeight(char* string)` -- Find string height from hu_font chars
-- `M_WriteText` (function) `progs/doomgeneric/m_menu.c:1357` `void
-M_WriteText
-( int		x,
-  int		y,
-  char*		string)`
-- `IsNullKey` (function) `progs/doomgeneric/m_menu.c:1403` `static boolean IsNullKey(int key)`
-- `M_Responder` (function) `progs/doomgeneric/m_menu.c:1416` `boolean M_Responder (event_t* ev)` -- M_Responder
-- `M_StartControlPanel` (function) `progs/doomgeneric/m_menu.c:1899` `void M_StartControlPanel (void)` -- M_StartControlPanel
-- `M_DrawOPLDev` (function) `progs/doomgeneric/m_menu.c:1913` `static void M_DrawOPLDev(void)`
-- `I_OPL_DevMessages` (function) `progs/doomgeneric/m_menu.c:1915` `extern void I_OPL_DevMessages(char *, size_t);`
-- `M_Drawer` (function) `progs/doomgeneric/m_menu.c:1951` `void M_Drawer (void)` -- M_Drawer Called after the view has been rendered, but before it has been blitted.
-- `M_ClearMenus` (function) `progs/doomgeneric/m_menu.c:2041` `void M_ClearMenus (void)` -- M_ClearMenus
-- `M_SetupNextMenu` (function) `progs/doomgeneric/m_menu.c:2054` `void M_SetupNextMenu(menu_t *menudef)` -- M_SetupNextMenu
-- `M_Ticker` (function) `progs/doomgeneric/m_menu.c:2064` `void M_Ticker (void)` -- M_Ticker
-- `M_Init` (function) `progs/doomgeneric/m_menu.c:2077` `void M_Init (void)` -- M_Init
-
-## progs/doomgeneric/m_menu.h
-Depends on: `progs/doomgeneric/d_event.h`
-Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/r_main.c`
-- `M_Ticker` (function) `progs/doomgeneric/m_menu.h:40` `void M_Ticker (void);` -- Called by main loop, only used for menu (skull cursor) animation.
-- `M_Drawer` (function) `progs/doomgeneric/m_menu.h:44` `void M_Drawer (void);` -- Called by main loop, draws the menus directly into the screen buffer.
-- `M_Init` (function) `progs/doomgeneric/m_menu.h:48` `void M_Init (void);` -- Called by D_DoomMain, loads the config file.
-- `M_StartControlPanel` (function) `progs/doomgeneric/m_menu.h:52` `void M_StartControlPanel (void);` -- Called by intro code to force menu up upon a keypress, does nothing if menu is already up.
-
-## progs/doomgeneric/m_misc.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
-- `M_MakeDirectory` (function) `progs/doomgeneric/m_misc.c:55` `void M_MakeDirectory(char *path)`
-- `M_FileExists` (function) `progs/doomgeneric/m_misc.c:66` `boolean M_FileExists(char *filename)`
-- `M_FileLength` (function) `progs/doomgeneric/m_misc.c:89` `long M_FileLength(FILE *handle)`
-- `M_WriteFile` (function) `progs/doomgeneric/m_misc.c:111` `boolean M_WriteFile(char *name, void *source, int length)`
-- `M_ReadFile` (function) `progs/doomgeneric/m_misc.c:135` `int M_ReadFile(char *name, byte **buffer)`
-- `M_TempFile` (function) `progs/doomgeneric/m_misc.c:166` `char *M_TempFile(char *s)`
-- `M_StrToInt` (function) `progs/doomgeneric/m_misc.c:189` `boolean M_StrToInt(const char *str, int *result)`
-- `M_ExtractFileBase` (function) `progs/doomgeneric/m_misc.c:197` `void M_ExtractFileBase(char *path, char *dest)`
-- `M_ForceUppercase` (function) `progs/doomgeneric/m_misc.c:242` `void M_ForceUppercase(char *text)`
-- `M_StrCaseStr` (function) `progs/doomgeneric/m_misc.c:258` `char *M_StrCaseStr(char *haystack, char *needle)`
-- `M_StringDuplicate` (function) `progs/doomgeneric/m_misc.c:291` `char *M_StringDuplicate(const char *orig)`
-- `M_StringReplace` (function) `progs/doomgeneric/m_misc.c:310` `char *M_StringReplace(const char *haystack, const char *needle,
-                      const char ...`
-- `M_StringCopy` (function) `progs/doomgeneric/m_misc.c:372` `boolean M_StringCopy(char *dest, const char *src, size_t dest_size)`
-- `M_StringConcat` (function) `progs/doomgeneric/m_misc.c:393` `boolean M_StringConcat(char *dest, const char *src, size_t dest_size)`
-- `M_StringStartsWith` (function) `progs/doomgeneric/m_misc.c:408` `boolean M_StringStartsWith(const char *s, const char *prefix)`
-- `M_StringEndsWith` (function) `progs/doomgeneric/m_misc.c:416` `boolean M_StringEndsWith(const char *s, const char *suffix)`
-- `M_StringJoin` (function) `progs/doomgeneric/m_misc.c:425` `char *M_StringJoin(const char *s, ...)`
-- `M_vsnprintf` (function) `progs/doomgeneric/m_misc.c:481` `int M_vsnprintf(char *buf, size_t buf_len, const char *s, va_list args)` -- Safe, portable vsnprintf().
-- `M_snprintf` (function) `progs/doomgeneric/m_misc.c:507` `int M_snprintf(char *buf, size_t buf_len, const char *s, ...)` -- Safe, portable snprintf().
-- `M_OEMToUTF8` (function) `progs/doomgeneric/m_misc.c:519` `char *M_OEMToUTF8(const char *oem)`
-
-## progs/doomgeneric/m_misc.h
-Depends on: `progs/doomgeneric/doomtype.h`
-Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/hu_stuff.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_joystick.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/m_argv.c`, `progs/doomgeneric/m_config.c`, `progs/doomgeneric/m_controls.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/m_misc.c`, `progs/doomgeneric/p_map.c`, `progs/doomgeneric/p_saveg.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/r_data.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/v_video.c`, `progs/doomgeneric/w_checksum.c`, `progs/doomgeneric/w_file_stdc.c`, `progs/doomgeneric/w_wad.c`, `progs/doomgeneric/wi_stuff.c`
-- `M_ReadFile` (function) `progs/doomgeneric/m_misc.h:29` `int M_ReadFile(char *name, byte **buffer);`
-- `M_MakeDirectory` (function) `progs/doomgeneric/m_misc.h:30` `void M_MakeDirectory(char *dir);`
-- `M_TempFile` (function) `progs/doomgeneric/m_misc.h:31` `char *M_TempFile(char *s);`
-- `M_FileLength` (function) `progs/doomgeneric/m_misc.h:33` `long M_FileLength(FILE *handle);`
-- `M_ExtractFileBase` (function) `progs/doomgeneric/m_misc.h:35` `void M_ExtractFileBase(char *path, char *dest);`
-- `M_ForceUppercase` (function) `progs/doomgeneric/m_misc.h:36` `void M_ForceUppercase(char *text);`
-- `M_StrCaseStr` (function) `progs/doomgeneric/m_misc.h:37` `char *M_StrCaseStr(char *haystack, char *needle);`
-- `M_StringDuplicate` (function) `progs/doomgeneric/m_misc.h:38` `char *M_StringDuplicate(const char *orig);`
-- `M_StringReplace` (function) `progs/doomgeneric/m_misc.h:41` `char *M_StringReplace(const char *haystack, const char *needle, const char *replacement);`
-- `M_StringJoin` (function) `progs/doomgeneric/m_misc.h:43` `char *M_StringJoin(const char *s, ...);`
-- `M_vsnprintf` (function) `progs/doomgeneric/m_misc.h:46` `int M_vsnprintf(char *buf, size_t buf_len, const char *s, va_list args);`
-- `M_snprintf` (function) `progs/doomgeneric/m_misc.h:47` `int M_snprintf(char *buf, size_t buf_len, const char *s, ...);`
-- `M_OEMToUTF8` (function) `progs/doomgeneric/m_misc.h:48` `char *M_OEMToUTF8(const char *ansi);`
-
-## progs/doomgeneric/m_random.c
-- `P_Random` (function) `progs/doomgeneric/m_random.c:50` `int P_Random (void)` -- Which one is deterministic?
-- `M_Random` (function) `progs/doomgeneric/m_random.c:56` `int M_Random (void)`
-- `M_ClearRandom` (function) `progs/doomgeneric/m_random.c:62` `void M_ClearRandom (void)`
-
-## progs/doomgeneric/m_random.h
-Depends on: `progs/doomgeneric/doomtype.h`
-Imported by: `progs/doomgeneric/f_wipe.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/p_enemy.c`, `progs/doomgeneric/p_inter.c`, `progs/doomgeneric/p_lights.c`, `progs/doomgeneric/p_map.c`, `progs/doomgeneric/p_mobj.c`, `progs/doomgeneric/p_plats.c`, `progs/doomgeneric/p_pspr.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/wi_stuff.c`
-- `M_Random` (function) `progs/doomgeneric/m_random.h:30` `int M_Random (void);` -- Returns a number from 0 to 255, from a lookup table.
-- `P_Random` (function) `progs/doomgeneric/m_random.h:33` `int P_Random (void);` -- As M_Random, but used only by the play simulation.
-- `M_ClearRandom` (function) `progs/doomgeneric/m_random.h:36` `void M_ClearRandom (void);` -- Fix randoms for demos.
-
-## progs/doomgeneric/memio.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/memio.h`, `progs/doomgeneric/z_zone.h`
-- `mem_fopen_read` (function) `progs/doomgeneric/memio.c:42` `MEMFILE *mem_fopen_read(void *buf, size_t buflen)`
-- `mem_fread` (function) `progs/doomgeneric/memio.c:58` `size_t mem_fread(void *buf, size_t size, size_t nmemb, MEMFILE *stream)`
-- `mem_fopen_write` (function) `progs/doomgeneric/memio.c:90` `MEMFILE *mem_fopen_write(void)`
-- `mem_fwrite` (function) `progs/doomgeneric/memio.c:107` `size_t mem_fwrite(const void *ptr, size_t size, size_t nmemb, MEMFILE *stream)`
-- `mem_get_buf` (function) `progs/doomgeneric/memio.c:143` `void mem_get_buf(MEMFILE *stream, void **buf, size_t *buflen)`
-- `mem_fclose` (function) `progs/doomgeneric/memio.c:149` `void mem_fclose(MEMFILE *stream)`
-- `mem_ftell` (function) `progs/doomgeneric/memio.c:159` `long mem_ftell(MEMFILE *stream)`
-- `mem_fseek` (function) `progs/doomgeneric/memio.c:164` `int mem_fseek(MEMFILE *stream, signed long position, mem_rel_t whence)`
-
-## progs/doomgeneric/memio.h
-Imported by: `progs/doomgeneric/memio.c`
-- `mem_fopen_read` (function) `progs/doomgeneric/memio.h:28` `MEMFILE *mem_fopen_read(void *buf, size_t buflen);`
-- `mem_fread` (function) `progs/doomgeneric/memio.h:29` `size_t mem_fread(void *buf, size_t size, size_t nmemb, MEMFILE *stream);`
-- `mem_fopen_write` (function) `progs/doomgeneric/memio.h:30` `MEMFILE *mem_fopen_write(void);`
-- `mem_fwrite` (function) `progs/doomgeneric/memio.h:31` `size_t mem_fwrite(const void *ptr, size_t size, size_t nmemb, MEMFILE *stream);`
-- `mem_get_buf` (function) `progs/doomgeneric/memio.h:32` `void mem_get_buf(MEMFILE *stream, void **buf, size_t *buflen);`
-- `mem_fclose` (function) `progs/doomgeneric/memio.h:33` `void mem_fclose(MEMFILE *stream);`
-- `mem_ftell` (function) `progs/doomgeneric/memio.h:34` `long mem_ftell(MEMFILE *stream);`
-- `mem_fseek` (function) `progs/doomgeneric/memio.h:35` `int mem_fseek(MEMFILE *stream, signed long offset, mem_rel_t whence);`
-
-## progs/doomgeneric/net_client.h
-Depends on: `progs/doomgeneric/d_ticcmd.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/net_defs.h`, `progs/doomgeneric/sha1.h`
-Imported by: `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/d_main.c`
-- `NET_CL_Disconnect` (function) `progs/doomgeneric/net_client.h:26` `void NET_CL_Disconnect(void);`
-- `NET_CL_Run` (function) `progs/doomgeneric/net_client.h:27` `void NET_CL_Run(void);`
-- `NET_CL_Init` (function) `progs/doomgeneric/net_client.h:28` `void NET_CL_Init(void);`
-- `NET_CL_LaunchGame` (function) `progs/doomgeneric/net_client.h:29` `void NET_CL_LaunchGame(void);`
-- `NET_CL_StartGame` (function) `progs/doomgeneric/net_client.h:30` `void NET_CL_StartGame(net_gamesettings_t *settings);`
-- `NET_CL_SendTiccmd` (function) `progs/doomgeneric/net_client.h:31` `void NET_CL_SendTiccmd(ticcmd_t *ticcmd, int maketic);`
-- `NET_Init` (function) `progs/doomgeneric/net_client.h:33` `void NET_Init(void);`
-- `NET_BindVariables` (function) `progs/doomgeneric/net_client.h:35` `void NET_BindVariables(void);`
-
-## progs/doomgeneric/net_dedicated.h
-Imported by: `progs/doomgeneric/d_main.c`
-- `NET_DedicatedServer` (function) `progs/doomgeneric/net_dedicated.h:21` `void NET_DedicatedServer(void);`
-
-## progs/doomgeneric/net_gui.h
-Depends on: `progs/doomgeneric/doomtype.h`
-Imported by: `progs/doomgeneric/d_loop.c`
-- `NET_WaitForLaunch` (function) `progs/doomgeneric/net_gui.h:26` `extern void NET_WaitForLaunch(void);`
-
-## progs/doomgeneric/net_io.h
-Depends on: `progs/doomgeneric/net_defs.h`
-Imported by: `progs/doomgeneric/d_loop.c`
-- `NET_NewContext` (function) `progs/doomgeneric/net_io.h:25` `net_context_t *NET_NewContext(void);`
-- `NET_AddModule` (function) `progs/doomgeneric/net_io.h:26` `void NET_AddModule(net_context_t *context, net_module_t *module);`
-- `NET_SendPacket` (function) `progs/doomgeneric/net_io.h:27` `void NET_SendPacket(net_addr_t *addr, net_packet_t *packet);`
-- `NET_SendBroadcast` (function) `progs/doomgeneric/net_io.h:28` `void NET_SendBroadcast(net_context_t *context, net_packet_t *packet);`
-- `NET_AddrToString` (function) `progs/doomgeneric/net_io.h:31` `char *NET_AddrToString(net_addr_t *addr);`
-- `NET_FreeAddress` (function) `progs/doomgeneric/net_io.h:32` `void NET_FreeAddress(net_addr_t *addr);`
-- `NET_ResolveAddress` (function) `progs/doomgeneric/net_io.h:33` `net_addr_t *NET_ResolveAddress(net_context_t *context, char *address);`
-
-## progs/doomgeneric/net_packet.h
-Depends on: `progs/doomgeneric/net_defs.h`
-- `NET_NewPacket` (function) `progs/doomgeneric/net_packet.h:23` `net_packet_t *NET_NewPacket(int initial_size);`
-- `NET_PacketDup` (function) `progs/doomgeneric/net_packet.h:24` `net_packet_t *NET_PacketDup(net_packet_t *packet);`
-- `NET_FreePacket` (function) `progs/doomgeneric/net_packet.h:25` `void NET_FreePacket(net_packet_t *packet);`
-- `NET_ReadString` (function) `progs/doomgeneric/net_packet.h:35` `char *NET_ReadString(net_packet_t *packet);`
-- `NET_WriteInt8` (function) `progs/doomgeneric/net_packet.h:37` `void NET_WriteInt8(net_packet_t *packet, unsigned int i);`
-- `NET_WriteInt16` (function) `progs/doomgeneric/net_packet.h:38` `void NET_WriteInt16(net_packet_t *packet, unsigned int i);`
-- `NET_WriteInt32` (function) `progs/doomgeneric/net_packet.h:39` `void NET_WriteInt32(net_packet_t *packet, unsigned int i);`
-- `NET_WriteString` (function) `progs/doomgeneric/net_packet.h:41` `void NET_WriteString(net_packet_t *packet, char *string);`
+## progs/doomgeneric/d_iwad.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- `AddIWADDir` (function) `progs/doomgeneric/d_iwad.c:64` `static void AddIWADDir(char *dir)`
+- `GetRegistryString` (function) `progs/doomgeneric/d_iwad.c:192` `static char *GetRegistryString(registry_value_t *reg_val)`
+- `CheckUninstallStrings` (function) `progs/doomgeneric/d_iwad.c:236` `static void CheckUninstallStrings(void)`
+- `CheckCollectorsEdition` (function) `progs/doomgeneric/d_iwad.c:270` `static void CheckCollectorsEdition(void)`
+- `CheckSteamEdition` (function) `progs/doomgeneric/d_iwad.c:297` `static void CheckSteamEdition(void)`
+- `CheckSteamGUSPatches` (function) `progs/doomgeneric/d_iwad.c:324` `static void CheckSteamGUSPatches(void)`
+- `CheckDOSDefaults` (function) `progs/doomgeneric/d_iwad.c:364` `static void CheckDOSDefaults(void)`
+- `DirIsFile` (function) `progs/doomgeneric/d_iwad.c:391` `static boolean DirIsFile(char *path, char *filename)`
+- `CheckDirectoryHasIWAD` (function) `progs/doomgeneric/d_iwad.c:408` `static char *CheckDirectoryHasIWAD(char *dir, char *iwadname)`
+- `SearchDirectoryForIWAD` (function) `progs/doomgeneric/d_iwad.c:449` `static char *SearchDirectoryForIWAD(char *dir, int mask, GameMission_t *mission)`
+- `IdentifyIWADByName` (function) `progs/doomgeneric/d_iwad.c:477` `static GameMission_t IdentifyIWADByName(char *name, int mask)`
+- `AddDoomWadPath` (function) `progs/doomgeneric/d_iwad.c:518` `static void AddDoomWadPath(void)`
+- `BuildIWADDirList` (function) `progs/doomgeneric/d_iwad.c:569` `static void BuildIWADDirList(void)`
+- `D_FindWADByName` (function) `progs/doomgeneric/d_iwad.c:630` `char *D_FindWADByName(char *name)`
+- `D_TryFindWADByName` (function) `progs/doomgeneric/d_iwad.c:681` `char *D_TryFindWADByName(char *filename)`
+- `D_FindIWAD` (function) `progs/doomgeneric/d_iwad.c:704` `char *D_FindIWAD(int mask, GameMission_t *mission)`
+- `D_FindAllIWADs` (function) `progs/doomgeneric/d_iwad.c:757` `const iwad_t **D_FindAllIWADs(int mask)`
+- `D_SaveGameIWADName` (function) `progs/doomgeneric/d_iwad.c:796` `char *D_SaveGameIWADName(GameMission_t gamemission)`
+- `D_SuggestIWADName` (function) `progs/doomgeneric/d_iwad.c:820` `char *D_SuggestIWADName(GameMission_t mission, GameMode_t mode)`
+- `D_SuggestGameName` (function) `progs/doomgeneric/d_iwad.c:835` `char *D_SuggestGameName(GameMission_t mission, GameMode_t mode)`
 
 
 Next: [API_p14.md](API_p14.md)

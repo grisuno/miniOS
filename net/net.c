@@ -17,37 +17,60 @@
 #include "tls.h"
 #include "net/rtl8139.h"
 #include "drivers/virtio_net.h"
+#include "drivers/intel_nic.h"
+#include "net/net_config.h"
+#include "dhcp_msg.h"
 #include "sched.h"
 
 /* ================================================================
  *  Protocol state shared with the driver
  * ================================================================ */
 
-static unsigned char net_our_ip[4] = { NET_IP_ADDR };
 static unsigned char net_mac[NET_ETH_ALEN];
 unsigned int net_rx_dropped;
 unsigned int net6_rx_dropped;
 
-/** Docstring: Backend preference, frozen at net_init: a virtio-net
- * device wins when present, the rtl8139 stays as the fallback. All
- * frame I/O below goes through these three verbs, so no caller names
- * a driver; adding a NIC means registering its verbs here, never
- * rewriting the callers (Open/Closed Principle). */
-static int net_use_virtio;
+/** Docstring: A network card driver. link is null when it cannot tell. */
+struct net_driver {
+    const char *name;
+    int  (*init)(void);
+    int  (*send)(const unsigned char *frame, unsigned len);
+    void (*poll)(void);
+    void (*mac)(unsigned char out[NET_ETH_ALEN]);
+    void (*counters)(unsigned int *tx_frames, unsigned int *rx_frames);
+    void (*describe)(void);
+    int  (*link)(void);
+};
+
+static int rtl_start(void) { rtl_init(); return rtl_present(); }
+static void rtl_describe(void) { kprintf("rtl8139  iobase 0x%x\n", rtl_iobase()); }
+static void vnet_describe(void) { kprintf("virtio-net iobase 0x%x\n", vnet_iobase()); }
+
+/** Docstring: Every driver, best first. The first one that finds its card is
+ * used until power-off; the rest of the stack never names a driver. */
+static const struct net_driver net_drivers[] = {
+    { "virtio", vnet_init, vnet_send, vnet_poll, vnet_get_mac, vnet_counters, vnet_describe, 0 },
+    { "intel", intel_nic_init, intel_nic_send, intel_nic_poll, intel_nic_get_mac, intel_nic_counters,
+      intel_nic_describe, intel_nic_link_up },
+    { "rtl8139", rtl_start, rtl_send, rtl_poll, rtl_get_mac, rtl_counters, rtl_describe, 0 }
+};
+static const struct net_driver *net_driver;
 
 static int net_drv_send(const unsigned char *frame, unsigned len) {
-    if (net_use_virtio) return vnet_send(frame, len);
-    return rtl_send(frame, len);
+    return net_driver ? net_driver->send(frame, len) : 0;
 }
 
 static void net_drv_poll(void) {
-    if (net_use_virtio) vnet_poll();
-    else rtl_poll();
+    if (net_driver) net_driver->poll();
 }
 
 static int net_drv_present(void) {
-    if (net_use_virtio) return vnet_present();
-    return rtl_present();
+    return net_driver != 0;
+}
+
+void net_counters(unsigned int *tx_frames, unsigned int *rx_frames) {
+    *tx_frames = *rx_frames = 0;
+    if (net_driver) net_driver->counters(tx_frames, rx_frames);
 }
 
 /* ================================================================
@@ -75,7 +98,7 @@ static unsigned int net_get32(const unsigned char *p) {
            ((unsigned int)p[2] << 8) | p[3];
 }
 
-static unsigned short net_checksum(const void *data, unsigned len) {
+unsigned short net_checksum(const void *data, unsigned len) {
     const unsigned char *p = (const unsigned char *)data;
     unsigned int sum = 0;
     while (len > 1) {
@@ -138,12 +161,18 @@ static void net_arp_request(const unsigned char *ip) {
     frame[19] = 4;
     net_put16(frame + 20, NET_ARP_REQUEST);
     kmemcpy(frame + 22, net_mac, NET_ETH_ALEN);
-    kmemcpy(frame + 28, net_our_ip, 4);
+    kmemcpy(frame + 28, net_config.ip, 4);
     kmemcpy(frame + 38, ip, 4);
     net_drv_send(frame, 42);
 }
 
-/* Resolve an IP on the 10.0.2.0/24 link. Retries, bounded timeout. */
+const unsigned char *net_link_mac(void) { return net_drv_present() ? net_mac : 0; }
+int net_link_send(const unsigned char *frame, unsigned len) { return net_drv_send(frame, len); }
+void net_link_poll(void) { net_drv_poll(); }
+int net_link_up(void) { return net_driver && (!net_driver->link || net_driver->link()); }
+void net_link_forget(void) { kmemset(net_arp_cache, 0, sizeof(net_arp_cache)); }
+
+/* Resolve an IP on the local link. Retries, bounded timeout. */
 static int net_arp_resolve(const unsigned char *ip, unsigned char *mac_out) {
     unsigned long deadline = net_time_ms() + NET_CONNECT_TMO_S * 1000;
     while (1) {
@@ -168,6 +197,8 @@ static unsigned short net_udp_port = NET_EPHEMERAL_MIN;
 static unsigned int   net_tx_bytes;
 static unsigned int   net_rx_bytes;
 
+static const unsigned char net_broadcast_ip[4] = { 255, 255, 255, 255 };
+
 /* Send a frame on the link: dst IP decides the destination MAC. */
 static int net_ip_send(const unsigned char *dip, unsigned char proto,
                        const unsigned char *payload, unsigned len) {
@@ -177,11 +208,12 @@ static int net_ip_send(const unsigned char *dip, unsigned char proto,
     unsigned total = 20 + len;
     if (total > NET_MAX_FRAME - 14) return 0;
 
-    if (dip[0] == 10 && dip[1] == 0 && dip[2] == 2) {
+    if (kmemcmp(dip, net_broadcast_ip, 4) == 0) {
+        kmemset(dst_mac, 0xFF, sizeof(dst_mac));
+    } else if (dhcp_same_net(dip, net_config.ip, net_config.mask)) {
         if (!net_arp_resolve(dip, dst_mac)) return 0;
-    } else {
-        unsigned char gw[4] = { NET_GATEWAY };
-        if (!net_arp_resolve(gw, dst_mac)) return 0;
+    } else if (!dhcp_host_ok(net_config.router) || !net_arp_resolve(net_config.router, dst_mac)) {
+        return 0;
     }
 
     kmemcpy(frame, dst_mac, NET_ETH_ALEN);
@@ -195,7 +227,7 @@ static int net_ip_send(const unsigned char *dip, unsigned char proto,
     net_put16(ip + 6, 0x4000);                /* DF, no fragmentation */
     ip[8] = 64;
     ip[9] = proto;
-    kmemcpy(ip + 12, net_our_ip, 4);
+    kmemcpy(ip + 12, net_config.ip, 4);
     kmemcpy(ip + 16, dip, 4);
     net_put16(ip + 10, 0);                    /* field must be zero for the sum */
     net_put16(ip + 10, net_checksum(ip, 20));
@@ -264,7 +296,7 @@ static void net_dns_parse(const unsigned char *data, unsigned len) {
     }
 }
 
-/* Blocking A-record lookup against NET_DNS. */
+/* Blocking A-record lookup against the configured name server. */
 static int net_dns_resolve(const char *host, unsigned char ip_out[4]) {
     int tries, i, hl = (int)kstrlen(host);
     if (hl < 1 || hl > 253) return 0;
@@ -298,8 +330,10 @@ static int net_dns_resolve(const char *host, unsigned char ip_out[4]) {
     /* Heap query: 1536 B must not live in this frame — DNS resolves
      * from ring-3 connect on 16 KB proc slots (stack discipline,
      * CLAUDE.md). One buffer reused across tries, fail-closed. */
-    unsigned char *q = (unsigned char *)kmalloc(NET_MAX_FRAME);
+    unsigned char *q;
     int rc = 0;
+    net_config_update(0);
+    q = (unsigned char *)kmalloc(NET_MAX_FRAME);
     if (!q) return 0;
     for (tries = 0; tries < NET_DNS_TRIES; tries++) {
         const char *p = host;
@@ -326,7 +360,7 @@ static int net_dns_resolve(const char *host, unsigned char ip_out[4]) {
         pos += 4;
 
         net_dns.done = 0;
-        net_udp_send((const unsigned char[]){ NET_DNS }, net_udp_port++, NET_DNS_PORT, q, pos);
+        net_udp_send(net_config_dns(), net_udp_port++, NET_DNS_PORT, q, pos);
         deadline = net_time_ms() + NET_DNS_TMO_MS;
         while (!net_dns.done && net_time_ms() < deadline) net_drv_poll();
         if (net_dns.done) {
@@ -360,7 +394,7 @@ static void net_icmp_rx(const unsigned char *ip, unsigned len) {
             net_ping_got_reply = 1;
         }
     } else if (icmp[0] == 8) {                /* echo request: reply to us */
-        if (kmemcmp(ip + 16, net_our_ip, 4) == 0) {
+        if (kmemcmp(ip + 16, net_config.ip, 4) == 0) {
             reply = (unsigned short *)kmalloc(NET_MAX_FRAME * sizeof(unsigned short));
             if (!reply) return;
             kmemset(reply, 0, NET_MAX_FRAME * sizeof(unsigned short));
@@ -419,6 +453,7 @@ struct net_tcp_sock {
     unsigned char rx[NET_SOCK_RX_BUF];
     unsigned int  rx_head;
     unsigned int  rx_tail;
+    unsigned int  rx_window;  /* free space last announced */
     int           rx_eof;
     int           tx_pending;
     unsigned char tx_buf[NET_TX_MAX];
@@ -541,6 +576,11 @@ static int net_udp_checksum_ok(const unsigned char *src, const unsigned char *ds
     return net_checksum(buf, total) == 0;
 }
 
+/** Docstring: Free receive space, what the next segment announces. */
+static unsigned net_tcp_window(const struct net_tcp_sock *s) {
+    return (unsigned)sizeof(s->rx) - (s->rx_head - s->rx_tail);
+}
+
 static int net_tcp_xmit(struct net_tcp_sock *s, unsigned flags,
                         const unsigned char *data, unsigned len, int fresh) {
     unsigned char seg[NET_TX_MAX];
@@ -553,18 +593,19 @@ static int net_tcp_xmit(struct net_tcp_sock *s, unsigned flags,
     net_put32(seg + 4, xmit_seq);
     net_put32(seg + 8, s->ack);
     seg[13] = (unsigned char)flags;
-    net_put16(seg + 14, NET_TCP_WINDOW);
+    s->rx_window = net_tcp_window(s);
+    net_put16(seg + 14, (unsigned short)s->rx_window);
     if (flags & 0x02) {                       /* SYN carries an MSS option */
         hlen = 24;
         seg[12] = 0x60;
         seg[20] = 0x02;                       /* kind MSS */
         seg[21] = 0x04;                       /* len 4 */
-        net_put16(seg + 22, NET_TCP_MSS);
+        net_put16(seg + 22, NET_TCP_MSS_RX);
     } else {
         seg[12] = 0x50;
     }
     kmemcpy(seg + hlen, data, len);
-    net_put16(seg + 16, net_tcp_checksum(net_our_ip, s->dip, s->sport, s->dport, seg, hlen + len));
+    net_put16(seg + 16, net_tcp_checksum(net_config.ip, s->dip, s->sport, s->dport, seg, hlen + len));
     if (!net_ip_send(s->dip, NET_PROTO_TCP, seg, hlen + len)) return 0;
     if (fresh && (flags & (0x02 | 0x08 | 0x01)))
         s->seq += len + ((flags & (0x02 | 0x01)) ? 1 : 0);
@@ -575,6 +616,15 @@ static int net_tcp_xmit(struct net_tcp_sock *s, unsigned flags,
 static int net_tcp_passive_open(struct net_tcp_sock *ls,
         const unsigned char peer[4], unsigned short pport,
         unsigned short lport, unsigned int pseq);
+/** Docstring: Drop n bytes the program has read. The other side is told once
+ * a good part is free again: a sender facing a closed window waits for that. */
+static void net_tcp_consumed(struct net_tcp_sock *s, unsigned n) {
+    s->rx_tail += n;
+    if (s->rx_tail == s->rx_head) { s->rx_tail = 0; s->rx_head = 0; }
+    if (s->state == NET_TCP_ESTABLISHED && net_tcp_window(s) >= s->rx_window + NET_WINDOW_STEP)
+        net_tcp_xmit(s, 0x10, 0, 0, 1);
+}
+
 static void net_tcp_rx(const unsigned char *ip, unsigned len) {
     const unsigned char *seg = ip + 20;
     unsigned seg_len = len - 20;
@@ -584,7 +634,7 @@ static void net_tcp_rx(const unsigned char *ip, unsigned len) {
     if (seg_len < 20) return;
     sport = net_get16(seg);
     dport = net_get16(seg + 2);
-    if (net_tcp_checksum(ip + 12, net_our_ip, sport, dport, seg, seg_len) != 0) return;
+    if (net_tcp_checksum(ip + 12, net_config.ip, sport, dport, seg, seg_len) != 0) return;
     hlen = (seg[12] >> 4) * 4;
     if (hlen < 20 || hlen > seg_len) return;
     seq = net_get32(seg + 4);
@@ -656,7 +706,14 @@ static void net_tcp_rx(const unsigned char *ip, unsigned len) {
         if (s->state != NET_TCP_ESTABLISHED && s->state != NET_TCP_FIN_SENT)
             return;
         if (data_len > 0) {
-            if (seq == s->rx_next) {
+            /* Bytes already here are skipped. A segment past a gap, or one
+             * without room, is not kept, but it is always answered: that
+             * tells the sender at once what is missing. */
+            unsigned known = s->rx_next - seq;
+            if (known < data_len) {
+                data_off += known;
+                data_len -= known;
+                seq = s->rx_next;
                 if (s->rx_tail > 0 && s->rx_head + data_len > sizeof(s->rx)) {
                     kmemmove(s->rx, s->rx + s->rx_tail, s->rx_head - s->rx_tail);
                     s->rx_head -= s->rx_tail;
@@ -667,11 +724,9 @@ static void net_tcp_rx(const unsigned char *ip, unsigned len) {
                     s->rx_head += data_len;
                     s->rx_next += data_len;
                     s->ack = s->rx_next;
-                    net_tcp_xmit(s, 0x10, 0, 0, 1);  /* ACK */
                 }
-            } else if ((int)(seq - s->rx_next) < 0) {
-                net_tcp_xmit(s, 0x10, 0, 0, 1);  /* duplicate: re-ACK */
             }
+            net_tcp_xmit(s, 0x10, 0, 0, 1);
         }
         if (flags & 0x01) {                   /* FIN */
             /* An out-of-order FIN (its sequence is still ahead of the
@@ -679,7 +734,7 @@ static void net_tcp_rx(const unsigned char *ip, unsigned len) {
              * still in flight, and rx_eof would make recv return 0 in
              * the middle of a record. The peer retransmits the FIN
              * after the missing data is re-ACKed. */
-            if (seq == s->rx_next) {
+            if (seq + data_len == s->rx_next) {
                 s->rx_next++;
                 s->rx_eof = 1;
             }
@@ -787,8 +842,7 @@ static int net_tcp_recv(struct net_tcp_sock *s, char *buf, int len) {
             unsigned avail = s->rx_head - s->rx_tail;
             unsigned take = avail > (unsigned)len ? (unsigned)len : avail;
             kmemcpy(buf, s->rx + s->rx_tail, take);
-            s->rx_tail += take;
-            if (s->rx_tail == s->rx_head) { s->rx_tail = 0; s->rx_head = 0; }
+            net_tcp_consumed(s, take);
             return (int)take;
         }
         if (s->rx_eof && s->rx_tail == s->rx_head) return 0;
@@ -808,8 +862,7 @@ static int net_tcp_recv_deadline(struct net_tcp_sock *s, char *buf, int len,
             unsigned avail = s->rx_head - s->rx_tail;
             unsigned take = avail > (unsigned)len ? (unsigned)len : avail;
             kmemcpy(buf, s->rx + s->rx_tail, take);
-            s->rx_tail += take;
-            if (s->rx_tail == s->rx_head) { s->rx_tail = 0; s->rx_head = 0; }
+            net_tcp_consumed(s, take);
             return (int)take;
         }
         if (s->rx_eof && s->rx_tail == s->rx_head) return 0;
@@ -844,7 +897,7 @@ void net_rx_handle_frame(const unsigned char *frame, unsigned len) {
     etype = net_get16(frame + 12);
     if (etype == NET_ETHERTYPE_ARP && len >= 42) {
         if (net_get16(frame + 20) == NET_ARP_REQUEST &&
-            kmemcmp(frame + 38, net_our_ip, 4) == 0) {
+            kmemcmp(frame + 38, net_config.ip, 4) == 0) {
             unsigned char reply[64];
             kmemset(reply, 0, sizeof(reply));
             kmemcpy(reply, frame + 6, NET_ETH_ALEN);
@@ -856,7 +909,7 @@ void net_rx_handle_frame(const unsigned char *frame, unsigned len) {
             reply[19] = 4;
             net_put16(reply + 20, NET_ARP_REPLY);
             kmemcpy(reply + 22, net_mac, NET_ETH_ALEN);
-            kmemcpy(reply + 28, net_our_ip, 4);
+            kmemcpy(reply + 28, net_config.ip, 4);
             kmemcpy(reply + 32, frame + 22, NET_ETH_ALEN);
             kmemcpy(reply + 38, frame + 28, 4);
             net_drv_send(reply, 42);
@@ -878,7 +931,9 @@ void net_rx_handle_frame(const unsigned char *frame, unsigned len) {
         ihl = (ip[0] & 0x0F) * 4;
         iplen = net_get16(ip + 2);
         if (ihl < 20 || iplen < ihl || 14 + iplen > len) return;
-        if (kmemcmp(ip + 16, net_our_ip, 4) != 0) return;
+        if (kmemcmp(ip + 16, net_config.ip, 4) != 0 &&
+            !(ip[9] == NET_PROTO_UDP && (net_config_waiting() || kmemcmp(ip + 16, net_broadcast_ip, 4) == 0)))
+            return;
         if (net_get16(ip + 6) & 0x3FFF) { net_rx_dropped++; return; } /* fragment */
         proto = ip[9];
         net_rx_bytes += iplen;
@@ -888,10 +943,15 @@ void net_rx_handle_frame(const unsigned char *frame, unsigned len) {
             const unsigned char *udp = ip + ihl;
             unsigned udplen = net_get16(udp + 4);
             if (udplen >= 8 && ihl + udplen <= iplen &&
-                net_udp_checksum_ok(ip + 12, net_our_ip, udp, udplen)) {
-                if (!net_udp_deliver(ip + 12, net_get16(udp), net_get16(udp + 2),
+                net_udp_checksum_ok(ip + 12, ip + 16, udp, udplen)) {
+                if (net_config_waiting() && net_get16(udp + 2) == DHCP_CLIENT_PORT)
+                    net_config_rx(udp + 8, udplen - 8);
+                else if (kmemcmp(ip + 16, net_config.ip, 4) != 0 &&
+                         kmemcmp(ip + 16, net_broadcast_ip, 4) != 0)
+                    return;
+                else if (!net_udp_deliver(ip + 12, net_get16(udp), net_get16(udp + 2),
                                      udp + 8, udplen - 8) &&
-                    net_get16(udp) == NET_DNS_PORT)
+                    net_get16(udp) == NET_DNS_PORT && kmemcmp(ip + 12, net_config_dns(), 4) == 0)
                     net_dns_parse(udp + 8, udplen - 8);
             }
         }
@@ -1024,7 +1084,7 @@ int net_test_inject_tcp(const unsigned char peer[4], unsigned short pport,
     kmemset(ip, 0, 20);
     ip[0] = 0x45;
     kmemcpy(ip + 12, peer, 4);
-    kmemcpy(ip + 16, net_our_ip, 4);
+    kmemcpy(ip + 16, net_config.ip, 4);
     kmemset(seg, 0, 20);
     net_put16(seg, pport);
     net_put16(seg + 2, lport);
@@ -1032,9 +1092,9 @@ int net_test_inject_tcp(const unsigned char peer[4], unsigned short pport,
     net_put32(seg + 8, ack);
     seg[12] = 0x50;
     seg[13] = flags;
-    net_put16(seg + 14, NET_TCP_WINDOW);
+    net_put16(seg + 14, NET_SOCK_RX_BUF);
     if (data && datalen > 0) kmemcpy(seg + 20, data, datalen);
-    net_put16(seg + 16, net_tcp_checksum(peer, net_our_ip, pport, lport,
+    net_put16(seg + 16, net_tcp_checksum(peer, net_config.ip, pport, lport,
             seg, 20 + datalen));
     net_tcp_rx(ip, 20 + 20 + datalen);
     return 0;
@@ -1275,6 +1335,7 @@ long net_sys_connect(long fd, long sockaddr, long addrlen) {
     if (!net_sys_is_socket(fd)) return -LNX_EBADF;
     rc = net_load_sockaddr(sockaddr, addrlen, ip, &port);
     if (rc) return rc;
+    net_config_update(0);
     if (net_fd_udp(fd)) {
         struct net_udp_sock *u = &net_udp_sockets[fd - NET_UDP_FD_BASE];
         if (!u->lport) u->lport = net_udp_ephemeral();
@@ -1456,8 +1517,7 @@ long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long f
                 unsigned take = avail > (unsigned)len ? (unsigned)len : avail;
                 kmemcpy((void *)buf, s->rx + s->rx_tail, take);
                 if (!(flags & LNX_MSG_PEEK)) {
-                    s->rx_tail += take;
-                    if (s->rx_tail == s->rx_head) { s->rx_tail = 0; s->rx_head = 0; }
+                    net_tcp_consumed(s, take);
                 }
                 if (from) {
                     long rc = net_store_sockaddr(from, fromlen, s->dip, s->dport);
@@ -1645,10 +1705,10 @@ long net_sys_getsockopt(long fd, long level, long name, long val, long lenp) {
 long net_sys_getsockname(long fd, long addr, long lenp) {
     if (net_fd_udp(fd)) {
         struct net_udp_sock *u = &net_udp_sockets[fd - NET_UDP_FD_BASE];
-        return net_store_sockaddr(addr, lenp, net_our_ip, u->lport);
+        return net_store_sockaddr(addr, lenp, net_config.ip, u->lport);
     }
     if (!net_fd_tcp(fd)) return -LNX_EBADF;
-    return net_store_sockaddr(addr, lenp, net_our_ip, net_sockets[fd - NET_FD_BASE].sport);
+    return net_store_sockaddr(addr, lenp, net_config.ip, net_sockets[fd - NET_FD_BASE].sport);
 }
 
 long net_sys_getpeername(long fd, long addr, long lenp) {
@@ -2065,17 +2125,21 @@ void net_cmd_status(void) {
         vga_puts("net: no NIC found\n");
         return;
     }
-    if (net_use_virtio) {
-        vnet_counters(&tx_frames, &rx_frames);
-        kprintf("virtio-net iobase 0x%x\n", vnet_iobase());
-    } else {
-        rtl_counters(&tx_frames, &rx_frames);
-        kprintf("rtl8139  iobase 0x%x\n", rtl_iobase());
-    }
+    net_counters(&tx_frames, &rx_frames);
+    net_driver->describe();
     kprintf("mac      %02x:%02x:%02x:%02x:%02x:%02x\n",
             net_mac[0], net_mac[1], net_mac[2], net_mac[3], net_mac[4], net_mac[5]);
-    kprintf("ip       %u.%u.%u.%u/24\n", net_our_ip[0], net_our_ip[1], net_our_ip[2], net_our_ip[3]);
-    vga_puts("gateway  10.0.2.2  dns 10.0.2.3\n");
+    {
+        const net_config_t *c = &net_config;
+        const unsigned char *dns = net_config_dns();
+        int bits = 0;
+        unsigned int mask;
+        for (mask = net_get32(c->mask); mask; mask <<= 1) bits++;
+        kprintf("ip       %u.%u.%u.%u/%d %s\n", c->ip[0], c->ip[1], c->ip[2], c->ip[3], bits,
+                c->leased ? "dhcp" : "default");
+        kprintf("gateway  %u.%u.%u.%u  dns %u.%u.%u.%u\n", c->router[0], c->router[1], c->router[2],
+                c->router[3], dns[0], dns[1], dns[2], dns[3]);
+    }
     kprintf("tx       %u frames, %u bytes\n", tx_frames, net_tx_bytes);
     kprintf("rx       %u frames, %u bytes, %u dropped, %u v6 dropped\n", rx_frames, net_rx_bytes, net_rx_dropped, net6_rx_dropped);
 }
@@ -2084,7 +2148,7 @@ void net_cmd_status(void) {
 void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4]) {
     int i;
     for (i = 0; i < NET_ETH_ALEN; i++) mac_out[i] = net_mac[i];
-    for (i = 0; i < 4; i++) ip_out[i] = net_our_ip[i];
+    for (i = 0; i < 4; i++) ip_out[i] = net_config.ip[i];
 }
 
 void net_cmd_ping(const char *ip_text) {
@@ -2120,14 +2184,11 @@ void net_register_symbols(void) {
 }
 
 void net_init(void) {
-    rtl_init();
-    net_use_virtio = vnet_init() ? 1 : 0;
-    if (net_use_virtio) {
-        vnet_get_mac(net_mac);
-    } else {
-        rtl_get_mac(net_mac);
-    }
-    kprintf("net: backend=%s\n", net_use_virtio ? "virtio" : "rtl8139");
+    unsigned i;
+    for (i = 0; i < sizeof(net_drivers) / sizeof(net_drivers[0]) && !net_driver; i++)
+        if (net_drivers[i].init()) net_driver = &net_drivers[i];
+    if (net_driver) net_driver->mac(net_mac);
+    kprintf("net: backend=%s\n", net_driver ? net_driver->name : "none");
     net_sockets = (struct net_tcp_sock *)kmalloc(NET_SOCKETS *
                                                  sizeof(*net_sockets));
     if (!net_sockets) kprintf("net: no socket table (out of memory)\n");

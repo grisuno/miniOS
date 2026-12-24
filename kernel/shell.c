@@ -1,5 +1,6 @@
 #include "kernel.h"
 #include "net.h"
+#include "net/net_config.h"
 #include "httpd.h"
 #include "minifs.h"
 #include "fat32.h"
@@ -16,6 +17,8 @@
 #include "acpi_hw.h"
 #include "percpu_rq.h"
 #include "vga_fb.h"
+#include "startmenu.h"
+#include "settings.h"
 #include "pcspk.h"
 #include "sb16.h"
 #include "pcm2.h"
@@ -26,6 +29,11 @@
 #include "drivers/usbblk.h"
 #include "wm_layout.h"
 #include "wm_notify.h"
+/* `clock` counts ticks for this long and accepts this rate around 100 Hz. */
+#define CLOCK_PROBE_US 500000UL
+#define CLOCK_HZ_MIN 90UL
+#define CLOCK_HZ_MAX 110UL
+
 #define XXH_STATIC_LINKING_ONLY
 #include "xxhash.h"
 #include "zip.h"
@@ -260,7 +268,7 @@ static const char *shell_builtin_names[] = {
     "echo", "edit", "exit", "ext4", "fat", "fx", "gdb", "gfx", "hash", "help", "httpd", "irqstat", "jobs", "kbd", "kill", "kstack",
     "chmod", "load", "ls", "lsfs", "ltrace", "mem", "minifetch",     "mkdir", "mount", "mrun", "mv", "net",
     "nice", "panic", "perf", "poweroff", "ps", "pwd", "reboot", "rlimit", "rm", "rmdir", "run",
-    "schedtop", "sclog", "seccomp", "sh", "sleep", "smp", "strace", "trace", "unmount", "unzip",
+    "schedtop", "sclog", "seccomp", "set", "sh", "sleep", "smp", "strace", "trace", "unmount", "unzip",
     "usb",
     "vfstest", "vmmap", "vol", "wait", "wm", "zip", "vblk", "vnet", "nvme", "ahci",
 };
@@ -858,22 +866,39 @@ static void shell_readline_hist(char *buf, int size) {
     }
 }
 
+/** Docstring: Splits a line into words in place and returns how many.
+ * Blanks inside double or single quotes do not split, the quotes themselves
+ * are dropped, and a quoted part may sit anywhere in a word. An apostrophe
+ * with no partner on the line is an ordinary character; a double quote
+ * with none runs to the end of the line. */
 int shell_parse(char *line, char **argv, int max_args) {
     int argc = 0;
     char *p = line;
-    while (*p && argc < max_args) {
+    while (argc < max_args) {
+        char *out;
         while (*p == ' ' || *p == '\t') p++;
         if (*p == 0) break;
-        if (*p == '"') {
+        out = p;
+        argv[argc++] = out;
+        while (*p && *p != ' ' && *p != '\t') {
+            char quote = *p;
+            const char *end = p + 1;
+            if (quote == '\'') {
+                while (*end && *end != quote) end++;
+                if (*end == 0) quote = 0;
+            } else if (quote != '"') {
+                quote = 0;
+            }
+            if (!quote) {
+                *out++ = *p++;
+                continue;
+            }
             p++;
-            argv[argc++] = p;
-            while (*p && *p != '"') p++;
-            if (*p) { *p = 0; p++; }
-        } else {
-            argv[argc++] = p;
-            while (*p && *p != ' ' && *p != '\t') p++;
-            if (*p) { *p = 0; p++; }
+            while (*p && *p != quote) *out++ = *p++;
+            if (*p) p++;
         }
+        if (*p) p++;
+        *out = 0;
     }
     argv[argc] = 0;
     return argc;
@@ -1062,9 +1087,33 @@ static int shell_load(const char *fname, char *progname_out, void **entry_out) {
     return kind;
 }
 
+/** Docstring: `set`: list every setting, or `set KEY VALUE`. */
+static void shell_cmd_set(int argc, char **argv) {
+    char row[SETTINGS_ROW_MAX];
+    int i, rc;
+    if (argc == 1) {
+        for (i = 0; settings_describe(i, row) > 0; i++) {
+            char *key = kstrchr(row, '\t') + 1;
+            char *end = kstrchr(key, '\t');
+            char *value = end;
+            char *p;
+            *end = 0;
+            for (p = end + 1; *p; p++) if (*p == '\t') value = p;
+            kprintf("%s=%s\n", key, value + 1);
+        }
+        return;
+    }
+    if (argc != 3) { vga_puts("usage: set [KEY VALUE]\n"); return; }
+    rc = settings_set(argv[1], argv[2]);
+    if (rc == -2) kprintf("set: unknown setting %s\n", argv[1]);
+    else if (rc) kprintf("set: %s refuses %s\n", argv[1], argv[2]);
+    else { settings_poll(1); kprintf("set: %s=%s\n", argv[1], argv[2]); }
+}
+
 /** Docstring: `poweroff`: ACPI S5 from the parsed FADT and DSDT, then the
  * legacy QEMU PM port; never returns. */
 static void shell_cmd_poweroff(void) {
+    settings_poll(1);
     vga_puts("powering off\n");
     platform_poweroff();
 }
@@ -1072,6 +1121,7 @@ static void shell_cmd_poweroff(void) {
 /** Docstring: `reboot`: FADT reset register, PCI reset port, keyboard
  * controller pulse, then a triple fault; never returns. */
 static void shell_cmd_reboot(void) {
+    settings_poll(1);
     vga_puts("rebooting\n");
     platform_reboot();
 }
@@ -1381,8 +1431,7 @@ static int shell_run_file(const char *name, int argc, char **argv) {
  * Best-effort limits of this revision: no mmap/VMA isolation between
  * the children (programs that mmap concurrently share the global VMA
  * tree) and one shared fd table; exit codes print per program. */
-static int shell_read_elf_bytes(const char *name, unsigned char **out,
-                                unsigned *out_size) {
+int shell_read_elf_bytes(const char *name, unsigned char **out, unsigned *out_size) {
     char full[RAMDISK_FNAME_LEN];
     RDFile *f;
     if (shell_resolve_run(name, full, sizeof(full))) {
@@ -1768,7 +1817,7 @@ int shell_run_any(const char *name, int argc, char **argv) {
  * is special: it activates the terminal. */
 void desktop_launch(const char *cmd) {
     if (!cmd || !*cmd) return;
-    if (user_program_active || shell_fg_active) {
+    if (user_program_active || shell_fg_active || current_pid != 0) {
         /* The tick runs from the ISR while a program owns the CPU, or from
          * the shell's foreground wait (vga_fb_wait_tick); defer the launch
          * until the program exits instead of re-entering k_exec_user from
@@ -1833,16 +1882,6 @@ static int gfx_parse_int(const char *s, int *out) {
     }
     *out = (int)(sign * v);
     return 1;
-}
-
-/* Read the current 256-entry VGA DAC palette (3x6-bit per entry, read at 8-bit
- * precision by the kernel's normalisation). Used by `gfx shot` to turn the
- * indexed framebuffer into an RGB PPM. */
-static void gfx_read_palette(unsigned char pal[768]) {
-    int i;
-    outb(0x3C7, 0);            /* DAC read mode, start at index 0 */
-    for (i = 0; i < 768; i++)
-        pal[i] = inb(0x3C9);
 }
 
 static void shell_cmd_gfx(int argc, char **argv) {
@@ -1951,7 +1990,7 @@ static void shell_cmd_gfx(int argc, char **argv) {
         path = argv[2];
         f = kfopen(path, "w");
         if (!f) { kprintf("gfx: shot: cannot open %s\n", path); return; }
-        gfx_read_palette(pal);
+        arch_palette_read(pal);
         n = ksprintf(hdr, "P6\n%d %d\n255\n", fb_width, fb_height);
         written += (unsigned long)n;
         kfwrite(hdr, 1, (unsigned long)n, f);
@@ -1984,7 +2023,7 @@ static void shell_cmd_gfx(int argc, char **argv) {
     if (kstrcmp(argv[1], "palette") == 0) {
         unsigned char pal[768];
         int i;
-        gfx_read_palette(pal);
+        arch_palette_read(pal);
         for (i = 0; i < 15; i++)
             kprintf("  %2d: %3d %3d %3d\n", i, pal[i * 3], pal[i * 3 + 1], pal[i * 3 + 2]);
         return;
@@ -2013,6 +2052,11 @@ static void shell_cmd_wm(int argc, char **argv) {
             return;
         }
         if (kstrcmp(argv[1], "list") == 0) { vga_fb_list_windows(); return; }
+        if (kstrcmp(argv[1], "menu") == 0) {
+            if (argc > 2 && kstrcmp(argv[2], "toggle") == 0) startmenu_toggle();
+            startmenu_report();
+            return;
+        }
         if (kstrcmp(argv[1], "tile") == 0) {
             vga_fb_tile_all();
             kprintf("wm: tiled %d terms\n", vga_fb_nterms_get());
@@ -2337,9 +2381,10 @@ static void shell_cmd_vmmap(int argc, char **argv) {
     kprintf("  text 0x%lx..0x%lx  brk 0x%lx cap 0x%lx  mmap 0x%lx..0x%lx\n",
             (unsigned long)USER_LOAD_BASE, brk, brk, brk_lim,
             mcur, (unsigned long)USER_BRK_END);
-    kprintf("  game 0x%lx  fb 0x%lx  nk 0x%lx  rgb 0x%lx  stack 0x%lx..0x%lx\n",
-            (unsigned long)DOOM_BACKBUF_ADDR, (unsigned long)FB_ADDR,
+    kprintf("  game 0x%lx  fb 0x%lx  nk 0x%lx  rgb 0x%lx  xrgb 0x%lx  stack 0x%lx..0x%lx\n",
+            (unsigned long)DOOM_BACKBUF_ADDR, MINIOS_FB_ADDR,
             (unsigned long)NK_BACKBUF_ADDR, (unsigned long)NK_RGB_ADDR,
+            (unsigned long)GFX_XRGB_ADDR,
             (unsigned long)USER_STACK_BASE, (unsigned long)USER_STACK_TOP);
     {
         vma_node_t *stack[64];
@@ -3103,7 +3148,7 @@ void shell_exec_builtin(int argc, char **argv) {
         unsigned long a, b, i;
         volatile unsigned long sink = 0;
         a = ktime_ms();
-        for (i = 0; i < 1000000; i++) __asm__ volatile("nop");
+        for (i = 0; i < 1000000; i++) arch_cpu_nop();
         b = ktime_ms();
         kprintf("perf: 1M nop = %ld ms\n", (long)(b - a));
         a = ktime_ms();
@@ -3595,8 +3640,7 @@ void shell_exec_builtin(int argc, char **argv) {
      * register and the namespace capacity, then reads LBA 0 (boot
      * signature) and LBA 2048 (the MiniFS superblock) through the
      * IO queue pair and checks both magics, proving the queue path
-     * serves the same bytes as IDE PIO. Writes stay refused: the
-     * driver is read-only until the journaling design lands. */
+     * serves the same bytes as IDE PIO. */
     else if (kstrcmp(argv[0], "nvme") == 0) {
         unsigned char *sec;
         unsigned long magic;
@@ -3878,8 +3922,10 @@ void shell_exec_builtin(int argc, char **argv) {
         } else if (kstrcmp(argv[1], "dns") == 0) {
             if (argc < 3) { vga_puts("usage: net dns <host>\n"); return; }
             net_cmd_dns(argv[2]);
+        } else if (kstrcmp(argv[1], "dhcp") == 0) {
+            net_config_renew();
         } else {
-            vga_puts("usage: net [ping <ip> | dns <host>]\n");
+            vga_puts("usage: net [dhcp | ping <ip> | dns <host>]\n");
         }
     }
     /* `httpd`: minimal static file server over the server-side TCP
@@ -3962,11 +4008,8 @@ void shell_exec_builtin(int argc, char **argv) {
      * frame-pointer backtrace, then return (demo mode, no halt). Real
      * faults halt through the same screen from the fault handler. */
     else if (kstrcmp(argv[0], "panic") == 0) {
-        unsigned long rip = 0, rsp = 0, rbp = 0;
-        __asm__ volatile("leaq 0(%%rip), %0" : "=r"(rip));
-        __asm__ volatile("mov %%rsp, %0" : "=r"(rsp));
-        __asm__ volatile("mov %%rbp, %0" : "=r"(rbp));
-        panic_screen(0x100, 0, rip, rsp, rbp, 0);
+        panic_screen(0x100, 0, arch_program_counter(), arch_stack_pointer(),
+                     (unsigned long)__builtin_frame_address(0), 0);
     }
     else if (kstrcmp(argv[0], "smp") == 0) {
         int c;
@@ -4059,6 +4102,7 @@ void shell_exec_builtin(int argc, char **argv) {
         }
         vga_putc('\n');
     }
+    else if (kstrcmp(argv[0], "set") == 0) shell_cmd_set(argc, argv);
     else if (kstrcmp(argv[0], "vol") == 0) {
         if (argc > 1) {
             unsigned v;
@@ -4086,6 +4130,13 @@ void shell_exec_builtin(int argc, char **argv) {
         kprintf("clock: wall=%lu.%06lu mono=%lu us %s\n",
                 w2 / 1000000UL, w2 % 1000000UL, m2,
                 (w2 >= w1 && m2 >= m1) ? "monotonic" : "BACKWARDS");
+        /* The tick counter against the monotonic clock: counted once per
+         * processor it runs fast, and desktop updates can stop. */
+        unsigned long t1 = (unsigned long)sys_ticks, rate;
+        while (ktime_us() - m2 < CLOCK_PROBE_US) yield();
+        rate = ((unsigned long)sys_ticks - t1) * 1000000UL / CLOCK_PROBE_US;
+        kprintf("clock: %lu ticks per second %s\n", rate,
+                rate >= CLOCK_HZ_MIN && rate <= CLOCK_HZ_MAX ? "steady" : "WRONG");
     }
     else if (kstrcmp(argv[0], "kbd") == 0) {
         if (argc > 1) {
@@ -4228,7 +4279,8 @@ void shell_exec_builtin(int argc, char **argv) {
             return;
         }
         int ret = shell_run_any(argv[1], argc - 1, argv + 1);
-        if (ret < 0) shell_report("run: not found: ", argv[1]);
+        if (ret == EFAULT) shell_report_crash(argv[1]);
+        else if (ret < 0) shell_report("run: not found: ", argv[1]);
         else shell_report_exit(ret);
     }
     else if (kstrcmp(argv[0], "mrun") == 0) {
@@ -4272,7 +4324,8 @@ void shell_exec_builtin(int argc, char **argv) {
     }
     else {
         int ret = shell_run_any(argv[0], argc, argv);
-        if (ret < 0) shell_report("command not found: ", argv[0]);
+        if (ret == EFAULT) shell_report_crash(argv[0]);
+        else if (ret < 0) shell_report("command not found: ", argv[0]);
         else shell_report_exit(ret);
     }
 }

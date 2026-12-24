@@ -12,7 +12,7 @@
 
 ### `lmain`
 
-`function` | [progs/src/burn.c:53](../../progs/src/burn.c#L53)
+`function` | [progs/src/burn.c:59](../../progs/src/burn.c#L59)
 
 ```c
 int lmain(void)

@@ -8,9 +8,11 @@
  * proc_t layout asserted by sched.c. New logic belongs in a subsystem file,
  * never here. */
 #include "kernel.h"
+#include "settings.h"
 #include "tty.h"
 #include "abi.h"
 #include "net.h"
+#include "net/net_config.h"
 #include "bootdefs.h"
 #include "minifs.h"
 #include "ide.h"
@@ -239,6 +241,7 @@ void kmain(void) {
     /* Enable SSE so loaded programs (and Linux binaries) may use XMM/SSE2.
      * smp_ap_entry does the same on every AP: the bits are per-CPU. */
     cpu_enable_sse();
+    cpu_enable_write_combining();
 
     serial_init();
     vga_clear();
@@ -322,7 +325,7 @@ void kmain(void) {
     pcache_init();
     minifs_init();
     bootlog_mark("block+minifs");
-    if (ide_present() || vblk_present() || ubk_present() || ahci_present()) {
+    if (block_disk_sectors() != 0) {
         if (minifs_mount() < 0) {
             kprintf("minifs: no filesystem found on disk\n");
         }
@@ -343,7 +346,9 @@ void kmain(void) {
     kprintf("Scheduler: IDT 256 entries, TSS loaded, PIT 100 Hz, preemptive\n");
     bootlog_mark("sched");
 
+    settings_init();
     vga_fb_init();
+    net_config_update(1);
     bootlog_mark("fb-init");
 
     /* Probe the Sound Blaster 16 for real audio; fall back to the PC speaker

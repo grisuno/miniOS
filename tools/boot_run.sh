@@ -12,6 +12,7 @@
 #
 #   - every non-option argument is a shell command sent to the guest in order
 #   - --timeout N   per-run timeout in seconds (default 200)
+#   - QEMU_ACCEL="-accel kvm" in the environment uses the real processor
 #   - --log FILE    write the console transcript to FILE (default ./boot_run.log)
 #
 # Examples:
@@ -56,7 +57,7 @@ if [ ${#CMDS[@]} -eq 0 ]; then
 fi
 
 # Kill any stale guest so the image write lock is never held across runs.
-pkill -9 -f "$QEMU" 2>/dev/null || true
+pkill -9 -f "$QEMU.*$HERE/" 2>/dev/null || true
 sleep 0.5
 
 {
@@ -68,6 +69,7 @@ sleep 0.5
     -drive "file=$HERE/os.img,format=raw,if=ide" -m "$MEM" \
     -nic user,model=rtl8139 \
     ${SMP:+-smp "$SMP"} \
+    ${QEMU_ACCEL:-} \
     -display none -serial stdio -no-reboot > "$LOG" 2>&1
 
 rc=$?

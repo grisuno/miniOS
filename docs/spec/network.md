@@ -3,10 +3,52 @@
 Moved verbatim from CLAUDE.md (2026-09-29 compaction); CLAUDE.md keeps the
 rules and hazards and indexes this file.
 
+### Automatic address (`net/net_config.c`, `headers/dhcp_msg.h`)
+- At boot the machine asks for its address, netmask, gateway and name server
+  over DHCP (RFC 2131: discover, offer, request, acknowledge), three tries of
+  one second per answer. `net dhcp` asks again; `net` shows what is in use.
+- Without an answer it keeps `10.0.2.15/24` and says so; it asks again when a
+  program connects or resolves a name, at most every 30 seconds, and renews at
+  half the lease the same way.
+- Anybody on the network can answer. `dhcp_msg.h` is pure and checks the
+  transaction, the machine address, every option length, and that address and
+  netmask are usable; a gateway outside the network is dropped. Host proof:
+  `make test-dhcp`, with 200000 damaged replies under the address checker.
+- A packet leaves directly when its destination is in the network the netmask
+  describes, else through the gateway; without one it is not sent.
+- `name_server` in Settings overrides the network's DNS. The one in use is
+  written to `etc/resolv.conf`, which C library programs read, only when it
+  changes.
+
+### Intel Gigabit (`drivers/intel_nic.c`)
+- One polled driver for three register generations: classic (8254x), PCI Express
+  (8257x and the controllers inside Intel chipsets, 82566 to I219) and queued
+  (82576, I210, I211, I350). QEMU emulates one or more of the first, 82574L and
+  82576, and those are tested. **The chipset controllers and I210/I211/I350 are
+  written from the shared register layout and have never run**, here or on a PC.
+- A chipset controller is not reset: its firmware configured the line. The
+  others are reset and asked to agree a speed.
+- `net_drivers` in `net/net.c` is the only place that names a driver: virtio,
+  then Intel, then rtl8139. A card is found by class on any bus, then matched
+  by device number; an unknown one is left alone.
+- Lengths and status written by the card are bounded before use. Buffers go back
+  to the card only from the outermost poll, since answering a frame can poll.
+- At boot the machine waits up to 4 seconds for the cable; without one it says
+  `net: no cable connected`, asks nobody for an address and carries on.
+- `python3 tools/test_net_cards.py` runs every card QEMU has, and no cable.
+
+### Receive window
+A segment always announces the free part of the receive buffer (64 KB), and a
+program that empties a quarter of it announces that. A segment past a gap or
+without room is not kept but is answered at once. Announcing a constant window,
+as this did, made senders overrun the buffer and wait longer after every loss:
+a 400 KB download took 42 s; 3 MB now take under one (QEMU, both on KVM).
+
 ### Network (rtl8139 + slirp)
 The kernel owns an rtl8139 NIC under QEMU user networking (slirp) with the
-standard fixed configuration: address `10.0.2.15`, netmask `255.255.255.0`,
-gateway `10.0.2.2` (the host), DNS `10.0.2.3`. Every QEMU launch in the
+configuration that network hands out over DHCP ("Automatic address"): address
+`10.0.2.15`, netmask `255.255.255.0`, gateway `10.0.2.2` (the host), DNS
+`10.0.2.3`. Every QEMU launch in the
 build, the BDD suite and the MCP attaches `-nic user,model=rtl8139`.
 
 The stack is split into two contracts: the polled NIC driver
@@ -354,6 +396,10 @@ resolver path, so the bare name resolves the same file
 - `bin/wlcomp` and `bin/wlcomp.elf`: the Wayland-mini compositor.
 
 ### Real FreeDom browser (`freedomui`)
+Without an address it opens a start page; Enter opens the address line, Esc or Q
+closes. Response headers are matched by their full name, in any case: a first
+letter alone took `Connection` for `Content-Type` and refused the page.
+
 `bin/freedomui` is the real FreeDom engine on MiniOS, built exactly like
 DOOM and Quake 2: host gcc `-static -no-pie` links the engine core
 (`url`, `link_nav`, `html_parse` over Lexbor, `ui_layout`) from the
@@ -487,8 +533,10 @@ xdg-shell, xkbcommon and `wl_data_device` objects (double buffering through
 Three build facts follow from the newer upstream:
 - Layout frames are hundreds of kilobytes (`layout_for_frame` reserves about
   360 KB), far past the 1 MB MiniOS user stack. `progs/freedomui/big_stack.c`
-  wraps `ui_run_browser` (`-Wl,--wrap=ui_run_browser`) and runs it on a thread
-  with a 16 MB stack; the kernel layout is untouched.
+  wraps `ui_run_browser` (`-Wl,--wrap=ui_run_browser`) and switches the main
+  thread to a mapped 16 MB stack (`swapcontext`); the kernel layout is
+  untouched. It must stay the main thread: pages run in forked workers and
+  `fork` from a `CLONE_VM` thread is `-ENOSYS`.
 - WebGL links EGL and GLES, which MiniOS does not have.
   `progs/freedomui/gpu_unavailable.c` replaces `gpu_exec.c` (`GPU_OBJ=`), so
   `gpu_exec_open` returns NULL and the GPU fails closed, as video does.

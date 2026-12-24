@@ -35,22 +35,7 @@ void vga_clear(void) {
 
 void vga_set_cursor(int x, int y) {
     unsigned short pos = (unsigned short)(y * VGA_COLS + x);
-    unsigned char lo = pos & 0xFF;
-    unsigned char hi = (pos >> 8) & 0xFF;
-    __asm__ volatile(
-        "movw $0x3D4, %%dx\n\t"
-        "movb $0x0F, %%al\n\t"
-        "outb %%al, %%dx\n"
-        "movb %b0, %%al\n\t"
-        "outb %%al, %%dx\n"
-        "movb $0x0E, %%al\n\t"
-        "outb %%al, %%dx\n"
-        "movb %b1, %%al\n\t"
-        "outb %%al, %%dx"
-        :
-        : "r"((unsigned long)lo), "r"((unsigned long)hi)
-        : "ax", "dx"
-    );
+    arch_text_cursor_move(pos);
 }
 
 void vga_scroll(void) {
@@ -79,10 +64,7 @@ void vga_newline(void) {
 }
 
 void vga_cursor_enable(int on) {
-    outb(0x3D4, 0x0A);
-    unsigned char v = inb(0x3D5);
-    if (on) v &= 0xDF; else v |= 0x20;
-    outb(0x3D5, v);
+    arch_text_cursor_show(on);
 }
 
 static void vga_raw_space(void) {
@@ -220,6 +202,27 @@ void redirect_discard(void) {
 
 spinlock_t console_lock = SPINLOCK_INIT;
 
+static spinlock_t console_turn_lock = SPINLOCK_INIT;
+
+/** Docstring: Attempts before printing without the turn: tens of
+ * milliseconds, longer than any legitimate holder needs. */
+#define CONSOLE_TURN_SPINS 1000000
+
+void console_turn_begin(console_turn_t *turn) {
+    int spins = 0;
+    turn->flags = spin_save_irq();
+    turn->held = spin_trylock(&console_turn_lock);
+    while (!turn->held && spins++ < CONSOLE_TURN_SPINS) {
+        arch_cpu_relax();
+        turn->held = spin_trylock(&console_turn_lock);
+    }
+}
+
+void console_turn_end(const console_turn_t *turn) {
+    if (turn->held) spin_unlock_keep_irq(&console_turn_lock);
+    spin_restore_irq(turn->flags);
+}
+
 /* Text-mode console line buffer. The framebuffer terminal owns its own
  * history; this is the text-mode half of the same history, so the boot log
  * (printed before the desktop comes up) is still reachable with PageUp. */
@@ -234,28 +237,40 @@ static void vga_line_feed(void) {
     vga_line_len = 0;
 }
 
+/** Docstring: Paint terminal text that is still waiting. now 0 respects the
+ * repaint rate; 1 is for a reader about to wait for a key. Skipped while a
+ * character is being printed: the next call paints it. */
+void console_flush(int now) {
+    if (!vga_fb_active || !vga_fb_term_stale(now) || !spin_trylock(&console_lock)) return;
+    vga_fb_term_flush();
+    spin_unlock_keep_irq(&console_lock);
+}
+
+/** Docstring: Print one character. The lock is taken without touching the
+ * interrupt state, so it is released the same way: turning interrupts on here
+ * let another process print in the middle of a console turn. */
 void vga_putc(char c) {
     int locked = spin_trylock(&console_lock);
-    if (redirect_putc(c)) { if (locked) spin_unlock(&console_lock); return; }
+    if (redirect_putc(c)) { if (locked) spin_unlock_keep_irq(&console_lock); return; }
     serial_putc(c);
     if (vga_fb_active) {
         if (c == '\n') serial_putc('\r');
         vga_fb_putc_term(c);
-        if (locked) spin_unlock(&console_lock);
+        if (locked) spin_unlock_keep_irq(&console_lock);
         return;
     }
     if (vga_mode_is_active()) {
         if (c == '\n') serial_putc('\r');
-        if (locked) spin_unlock(&console_lock);
+        if (locked) spin_unlock_keep_irq(&console_lock);
         return;
     }
-    if (c == '\n') { serial_putc('\r'); vga_newline(); vga_set_cursor(vga_x, vga_y); vga_line_feed(); if (locked) spin_unlock(&console_lock); return; }
-    if (c == '\r') { vga_x = 0; vga_set_cursor(vga_x, vga_y); vga_line_feed(); if (locked) spin_unlock(&console_lock); return; }
+    if (c == '\n') { serial_putc('\r'); vga_newline(); vga_set_cursor(vga_x, vga_y); vga_line_feed(); if (locked) spin_unlock_keep_irq(&console_lock); return; }
+    if (c == '\r') { vga_x = 0; vga_set_cursor(vga_x, vga_y); vga_line_feed(); if (locked) spin_unlock_keep_irq(&console_lock); return; }
     if (c == '\t') {
         int spaces = 8 - (vga_x & 7);
         while (spaces--) vga_raw_space();
         vga_set_cursor(vga_x, vga_y);
-        if (locked) spin_unlock(&console_lock);
+        if (locked) spin_unlock_keep_irq(&console_lock);
         return;
     }
     if (c == '\b') {
@@ -266,7 +281,7 @@ void vga_putc(char c) {
             VGA_BASE[off + 1] = vga_color;
             vga_set_cursor(vga_x, vga_y);
         }
-        if (locked) spin_unlock(&console_lock);
+        if (locked) spin_unlock_keep_irq(&console_lock);
         return;
     }
     if (vga_line_len < VGA_LINE_MAX - 1)
@@ -277,7 +292,7 @@ void vga_putc(char c) {
     vga_x++;
     if (vga_x >= VGA_COLS) vga_newline();
     vga_set_cursor(vga_x, vga_y);
-    if (locked) spin_unlock(&console_lock);
+    if (locked) spin_unlock_keep_irq(&console_lock);
 }
 
 void vga_puts(const char *s) {

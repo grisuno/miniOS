@@ -1,4 +1,4 @@
-# Subsystem: headers (page 2 of 7)
+# Subsystem: headers (page 2 of 8)
 Previous: [KB_headers.md](KB_headers.md)
 
 ## headers/kernel.h
@@ -6,430 +6,436 @@ Previous: [KB_headers.md](KB_headers.md)
 - Layer: utility
 - Language: h
 - Symbols:
-  - `vfs_dirent` (struct, line 383)
-  - `vfs_ops` (struct, line 388)
-  - `vfs_file` (struct, line 399)
-  - `kfd_view` (struct, line 863)
-  - `RDFile` (struct, line 281)
-  - `KFILE` (struct, line 472)
-  - `KSym` (struct, line 635)
-  - `KProg` (struct, line 640)
-  - `kjmpbuf` (struct, line 674)
-  - `Elf64_Ehdr` (struct, line 746)
-  - `name` (type_alias, line 383) `typedef struct vfs_dirent { char name[VFS_NAME_MAX + 1];`
-  - `file_operations` (type_alias, line 415) `typedef vfs_ops_t file_operations;`
-  - `vnode_t` (type_alias, line 416) `typedef vfs_file_t vnode_t;`
-  - `Elf64_Addr` (type_alias, line 739) `typedef unsigned long long Elf64_Addr;`
-  - `Elf64_Off` (type_alias, line 740) `typedef unsigned long long Elf64_Off;`
-  - `Elf64_Word` (type_alias, line 741) `typedef unsigned int Elf64_Word;`
-  - `Elf64_Half` (type_alias, line 742) `typedef unsigned short Elf64_Half;`
-  - `Elf64_Xword` (type_alias, line 743) `typedef unsigned long long Elf64_Xword;`
-  - `Elf64_Sxword` (type_alias, line 744) `typedef long long Elf64_Sxword;`
-  - `outb` (function, line 26) `static inline void outb(unsigned short port, unsigned char val)`
-  - `inb` (function, line 29) `static inline unsigned char inb(unsigned short port)`
-  - `outw` (function, line 34) `static inline void outw(unsigned short port, unsigned short val)`
-  - `inw` (function, line 37) `static inline unsigned short inw(unsigned short port)`
-  - `insw` (function, line 47) `static inline void insw(unsigned short port, unsigned short *buf,
-                        unsigne...`
-  - `outsw` (function, line 54) `static inline void outsw(unsigned short port, const unsigned short *buf,
-                        ...`
-  - `waits` (function, line 64) `* and mouse_hw_init issues dozens of waits (measured 5 s of boot).  This
- * polls the port once p...`
-  - `C` (function, line 911) `* it with pointer subtraction in C (undefined behaviour). The value is
+  - `vfs_dirent` (struct, line 332)
+  - `vfs_ops` (struct, line 337)
+  - `vfs_file` (struct, line 348)
+  - `kfile` (struct, line 421)
+  - `kfd_view` (struct, line 828)
+  - `console_turn_t` (struct, line 47)
+  - `RDFile` (struct, line 230)
+  - `KSym` (struct, line 600)
+  - `KProg` (struct, line 605)
+  - `kjmpbuf` (struct, line 639)
+  - `Elf64_Ehdr` (struct, line 711)
+  - `name` (type_alias, line 332) `typedef struct vfs_dirent { char name[VFS_NAME_MAX + 1];`
+  - `file_operations` (type_alias, line 364) `typedef vfs_ops_t file_operations;`
+  - `vnode_t` (type_alias, line 365) `typedef vfs_file_t vnode_t;`
+  - `Elf64_Addr` (type_alias, line 704) `typedef unsigned long long Elf64_Addr;`
+  - `Elf64_Off` (type_alias, line 705) `typedef unsigned long long Elf64_Off;`
+  - `Elf64_Word` (type_alias, line 706) `typedef unsigned int Elf64_Word;`
+  - `Elf64_Half` (type_alias, line 707) `typedef unsigned short Elf64_Half;`
+  - `Elf64_Xword` (type_alias, line 708) `typedef unsigned long long Elf64_Xword;`
+  - `Elf64_Sxword` (type_alias, line 709) `typedef long long Elf64_Sxword;`
+  - `C` (function, line 881) `* it with pointer subtraction in C (undefined behaviour). The value is
  * a link-time difference,...`
-  - `ktime_ms` (function, line 25) `unsigned long ktime_ms(void);`
-  - `vga_clear` (function, line 94) `void vga_clear(void);`
-  - `vga_putc` (function, line 95) `void vga_putc(char c);`
-  - `vga_puts` (function, line 96) `void vga_puts(const char *s);`
-  - `vga_scroll` (function, line 97) `void vga_scroll(void);`
-  - `vga_set_cursor` (function, line 98) `void vga_set_cursor(int x, int y);`
-  - `vga_newline` (function, line 99) `void vga_newline(void);`
-  - `vga_cursor_enable` (function, line 100) `void vga_cursor_enable(int on);`
-  - `vga_get_x` (function, line 108) `int vga_get_x(void);`
-  - `vga_get_y` (function, line 109) `int vga_get_y(void);`
-  - `vga_set_xy` (function, line 110) `void vga_set_xy(int x, int y);`
-  - `vga_get_color` (function, line 111) `char vga_get_color(void);`
-  - `minfo_sleep_init` (function, line 116) `void minfo_sleep_init(int tick_ok);`
-  - `minfo_tick_wake` (function, line 117) `void minfo_tick_wake(void *ctx);`
-  - `sb_init` (function, line 120) `void sb_init(void);`
-  - `sb_capture_row0` (function, line 121) `void sb_capture_row0(void);`
-  - `sb_reset` (function, line 122) `void sb_reset(void);`
-  - `sb_get_count` (function, line 123) `int sb_get_count(void);`
-  - `sb_get_head` (function, line 124) `int sb_get_head(void);`
-  - `sb_get_char` (function, line 125) `char sb_get_char(int row, int col);`
-  - `serial_init` (function, line 128) `void serial_init(void);`
-  - `serial_putc` (function, line 129) `void serial_putc(char c);`
-  - `serial_puts` (function, line 130) `void serial_puts(const char *s);`
-  - `sc_record_dump` (function, line 131) `void sc_record_dump(int pid);`
-  - `serial_e_count` (function, line 132) `unsigned long serial_e_count(void);`
-  - `serial_available` (function, line 134) `int serial_available(void);`
-  - `serial_getc` (function, line 135) `int serial_getc(void);`
-  - `kbd_read` (function, line 173) `int kbd_read(void);`
-  - `kbd_available` (function, line 174) `int kbd_available(void);`
-  - `kbd_reset_for_shell` (function, line 175) `void kbd_reset_for_shell(void);`
-  - `kmalloc` (function, line 213) `void *kmalloc(unsigned long size);`
-  - `kfree` (function, line 215) `void kfree(void *ptr);`
-  - `kcalloc` (function, line 216) `void *kcalloc(unsigned long nmemb, unsigned long size);`
-  - `krealloc` (function, line 217) `void *krealloc(void *ptr, unsigned long size);`
-  - `kallocator_init` (function, line 218) `void kallocator_init(void);`
-  - `kmalloc_aligned` (function, line 219) `void *kmalloc_aligned(unsigned long size, unsigned long align);`
-  - `kmalloc_page` (function, line 221) `void *kmalloc_page(void);`
-  - `kfree_aligned` (function, line 222) `void kfree_aligned(void *ptr);`
-  - `dlmalloc_init` (function, line 226) `void dlmalloc_init(unsigned long size);`
-  - `dlmalloc_malloc` (function, line 230) `void *dlmalloc_malloc(unsigned long size);`
-  - `dlmalloc_memalign` (function, line 231) `void *dlmalloc_memalign(unsigned long align, unsigned long size);`
-  - `dlmalloc_free` (function, line 232) `void dlmalloc_free(void *ptr);`
-  - `dlmalloc_calloc` (function, line 233) `void *dlmalloc_calloc(unsigned long nmemb, unsigned long size);`
-  - `dlmalloc_realloc` (function, line 234) `void *dlmalloc_realloc(void *ptr, unsigned long size);`
-  - `dlmalloc_usage` (function, line 236) `void dlmalloc_usage(unsigned long *used, unsigned long *free_b, unsigned long *arena);`
-  - `ramdisk_init` (function, line 287) `void ramdisk_init(void);`
-  - `ramdisk_open` (function, line 288) `RDFile *ramdisk_open(const char *name);`
-  - `ramdisk_read` (function, line 289) `int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len);`
-  - `ramdisk_write` (function, line 290) `int ramdisk_write(RDFile *f, const void *buf, unsigned offset, unsigned len);`
-  - `ramdisk_create` (function, line 291) `RDFile *ramdisk_create(const char *name, unsigned size);`
-  - `ramdisk_resize` (function, line 292) `int ramdisk_resize(RDFile *f, unsigned newsize);`
-  - `ramdisk_delete` (function, line 293) `int ramdisk_delete(RDFile *f);`
-  - `RAMDISK_FNAME_LEN` (function, line 295) `* RAMDISK_FNAME_LEN (fs_resolve guarantees it);`
-  - `ramdisk_rename` (function, line 297) `int ramdisk_rename(const char *oldname, const char *newname);`
-  - `ramdisk_list` (function, line 298) `int ramdisk_list(RDFile **out, int max);`
-  - `ramdisk_setup_from` (function, line 299) `void ramdisk_setup_from(void *data, unsigned size);`
-  - `ramdisk_count` (function, line 300) `int ramdisk_count(void);`
-  - `ramdisk_file_name` (function, line 301) `const char *ramdisk_file_name(int idx);`
-  - `ramdisk_usage` (function, line 303) `void ramdisk_usage(unsigned *used, unsigned *cap, unsigned *max);`
-  - `fs_resolve` (function, line 311) `int fs_resolve(const char *path, char *out, unsigned cap);`
-  - `fs_dir_exists` (function, line 312) `int fs_dir_exists(const char *dir);`
-  - `fs_is_dir` (function, line 313) `int fs_is_dir(const char *resolved);`
-  - `vfs_register` (function, line 418) `int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver);`
-  - `vfs_unregister` (function, line 419) `int vfs_unregister(const char *prefix);`
-  - `vfs_list` (function, line 423) `int vfs_list(char prefixes[][VFS_PREFIX_LEN], char drivers[][VFS_DRIVER_LEN], int refs[], int cap);`
-  - `vfs_mount_driver` (function, line 425) `int vfs_mount_driver(const char *prefix, const char *driver);`
-  - `vfs_open` (function, line 426) `int vfs_open(const char *path, int mode, vfs_file_t *f);`
-  - `vfs_read` (function, line 427) `int vfs_read(vfs_file_t *f, void *buf, unsigned long len);`
-  - `vfs_write` (function, line 428) `int vfs_write(vfs_file_t *f, const void *buf, unsigned long len);`
-  - `vfs_close` (function, line 429) `int vfs_close(vfs_file_t *f);`
-  - `vfs_fstat` (function, line 430) `int vfs_fstat(vfs_file_t *f, unsigned long *size_out);`
-  - `vfs_owner` (function, line 431) `int vfs_owner(vfs_file_t *f, unsigned *uid, unsigned *gid);`
-  - `vfs_readdir` (function, line 432) `int vfs_readdir(const char *path, vfs_dirent_t *ents, int cap);`
-  - `vfs_init` (function, line 433) `void vfs_init(void);`
-  - `vfs_register_builtins` (function, line 434) `void vfs_register_builtins(void);`
-  - `minifs_mkdir_p` (function, line 435) `int minifs_mkdir_p(const char *resolved);`
-  - `kfopen` (function, line 497) `KFILE *kfopen(const char *path, const char *mode);`
-  - `kfopen_dir` (function, line 501) `KFILE *kfopen_dir(const char *resolved);`
-  - `kfclose` (function, line 502) `int kfclose(KFILE *f);`
-  - `today` (function, line 507) `* cell is correct today (single shared ET_REL window, no miniGCC * threads);`
-  - `fs_rename` (function, line 531) `int fs_rename(const char *oldr, const char *newr);`
-  - `kfgetc` (function, line 532) `int kfgetc(KFILE *f);`
-  - `kfgets` (function, line 533) `char *kfgets(char *buf, int size, KFILE *f);`
-  - `kfungetc` (function, line 534) `int kfungetc(int c, KFILE *f);`
-  - `kfread` (function, line 535) `unsigned long kfread(void *ptr, unsigned long size, unsigned long nmemb, KFILE *f);`
-  - `kfwrite` (function, line 536) `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long nmemb, KFILE *f);`
-  - `kfseek` (function, line 537) `int kfseek(KFILE *f, long offset, int whence);`
-  - `kftell` (function, line 538) `long kftell(KFILE *f);`
-  - `kfputs` (function, line 539) `int kfputs(const char *s, KFILE *f);`
-  - `kfputc` (function, line 540) `int kfputc(int c, KFILE *f);`
-  - `kfflush` (function, line 541) `int kfflush(KFILE *f);`
-  - `krewind` (function, line 542) `void krewind(KFILE *f);`
-  - `kfile_stdin` (function, line 547) `KFILE *kfile_stdin(void);`
-  - `kfile_stdout` (function, line 548) `KFILE *kfile_stdout(void);`
-  - `kfile_stderr` (function, line 549) `KFILE *kfile_stderr(void);`
-  - `kstrlen` (function, line 552) `unsigned long kstrlen(const char *s);`
-  - `kstrcpy` (function, line 553) `char *kstrcpy(char *dst, const char *src);`
-  - `kstrncpy` (function, line 554) `char *kstrncpy(char *dst, const char *src, unsigned long n);`
-  - `kstrncat` (function, line 555) `char *kstrncat(char *dst, const char *src, unsigned long n);`
-  - `kstrcmp` (function, line 556) `int kstrcmp(const char *a, const char *b);`
-  - `kstrncmp` (function, line 557) `int kstrncmp(const char *a, const char *b, unsigned long n);`
-  - `kstrchr` (function, line 558) `char *kstrchr(const char *s, int c);`
-  - `kstrstr` (function, line 559) `char *kstrstr(const char *hay, const char *ndl);`
-  - `kmemcpy` (function, line 560) `void *kmemcpy(void *dst, const void *src, unsigned long n);`
-  - `kmemset` (function, line 561) `void *kmemset(void *dst, int c, unsigned long n);`
-  - `kmemcmp` (function, line 562) `int kmemcmp(const void *a, const void *b, unsigned long n);`
-  - `kmemmove` (function, line 563) `void *kmemmove(void *dst, const void *src, unsigned long n);`
-  - `katol` (function, line 564) `long katol(const char *s);`
-  - `kprintf` (function, line 567) `int kprintf(const char *fmt, ...);`
-  - `kfprintf` (function, line 568) `int kfprintf(KFILE *f, const char *fmt, ...);`
-  - `ksprintf` (function, line 569) `int ksprintf(char *buf, const char *fmt, ...);`
-  - `ksnprintf` (function, line 570) `int ksnprintf(char *buf, unsigned long size, const char *fmt, ...);`
-  - `klog` (function, line 585) `void klog(log_level_t level, log_subsystem_t subsys, const char *fmt, ...);`
-  - `klog_hexdump` (function, line 587) `void klog_hexdump(log_level_t level, log_subsystem_t subsys, const void *data, unsigned long len, const char *label);`
-  - `klog_set_level` (function, line 589) `void klog_set_level(log_level_t level);`
-  - `klog_set_subsys_level` (function, line 590) `void klog_set_subsys_level(log_subsystem_t subsys, log_level_t level);`
-  - `klog_disable` (function, line 591) `void klog_disable(void);`
-  - `klog_enable` (function, line 592) `void klog_enable(void);`
-  - `shell_init` (function, line 595) `void shell_init(void);`
-  - `shell_run` (function, line 596) `void shell_run(void);`
-  - `console_getc` (function, line 597) `int console_getc(void);`
-  - `console_tty_read` (function, line 598) `long console_tty_read(char *buf, unsigned cnt);`
-  - `console_peek` (function, line 599) `int console_peek(void);`
-  - `redirect_suspend` (function, line 600) `int redirect_suspend(void);`
-  - `redirect_resume` (function, line 601) `void redirect_resume(int was);`
-  - `redirect_begin` (function, line 602) `int redirect_begin(void);`
-  - `redirect_commit` (function, line 603) `int redirect_commit(const char *path, int append_mode);`
-  - `redirect_take` (function, line 604) `char *redirect_take(unsigned long *len_out);`
-  - `redirect_pending` (function, line 605) `unsigned long redirect_pending(void);`
-  - `redirect_take_into` (function, line 606) `unsigned long redirect_take_into(char *dst, unsigned long cap, unsigned long *len_out);`
-  - `redirect_discard` (function, line 608) `void redirect_discard(void);`
-  - `redirect_active` (function, line 609) `int redirect_active(void);`
-  - `console_stdin_push` (function, line 610) `int console_stdin_push(const char *data, unsigned long len);`
-  - `console_stdin_clear` (function, line 611) `void console_stdin_clear(void);`
-  - `console_stdin_active` (function, line 612) `int console_stdin_active(void);`
-  - `panic_screen` (function, line 615) `void panic_screen(unsigned long vector, unsigned long err, unsigned long rip, unsigned long rsp, unsigned long rbp...`
-  - `clip_set` (function, line 619) `int clip_set(const char *data, unsigned long len);`
-  - `clip_get` (function, line 620) `int clip_get(char *out, unsigned long cap);`
-  - `clip_clear` (function, line 621) `void clip_clear(void);`
-  - `clip_len_get` (function, line 622) `int clip_len_get(void);`
-  - `shell_take_redirect` (function, line 623) `int shell_take_redirect(int *argc, char **argv, char **path, int *append_mode);`
-  - `shell_run_any` (function, line 624) `int shell_run_any(const char *name, int argc, char **argv);`
-  - `shell_exec_builtin` (function, line 625) `void shell_exec_builtin(int argc, char **argv);`
-  - `shell_report_exit` (function, line 626) `void shell_report_exit(int code);`
-  - `shell_report` (function, line 627) `void shell_report(const char *what, const char *detail);`
-  - `kprog_slot` (function, line 652) `KProg *kprog_slot(const char *name);`
-  - `kprog_lookup` (function, line 653) `KProg *kprog_lookup(const char *name);`
-  - `ksym_resolve` (function, line 654) `void *ksym_resolve(const char *name);`
-  - `k_spawn` (function, line 655) `int k_spawn(const char *name, int argc, char **argv);`
-  - `k_register_program` (function, line 656) `void k_register_program(const char *name, prog_entry_t entry);`
-  - `k_register_process` (function, line 657) `void k_register_process(const char *name, void *proc_entry);`
-  - `k_register_symbol` (function, line 658) `void k_register_symbol(const char *name, void *addr);`
-  - `register_libc_symbols` (function, line 662) `void register_libc_symbols(void);`
-  - `k_exec_user` (function, line 665) `int k_exec_user(void *entry, int argc, char **argv);`
-  - `k_run_rel` (function, line 666) `int k_run_rel(prog_entry_t entry, int argc, char **argv);`
-  - `kexit` (function, line 667) `void kexit(int code);`
-  - `k_run_on_stack` (function, line 670) `int k_run_on_stack(void *stack_top, prog_entry_t entry, int argc, char **argv);`
-  - `ksetjmp` (function, line 675) `int ksetjmp(void *buf) __attribute__((returns_twice));`
-  - `klongjmp` (function, line 676) `void klongjmp(void *buf, int val) __attribute__((noreturn));`
-  - `setup_user_stack` (function, line 679) `unsigned long *setup_user_stack(char *sbase, unsigned long ssize, int argc, char **argv);`
-  - `vga_mode_set` (function, line 681) `void vga_mode_set(int on);`
-  - `vga_mode_is_active` (function, line 682) `int vga_mode_is_active(void);`
-  - `vga_gfx_ran_set` (function, line 683) `void vga_gfx_ran_set(int on);`
-  - `desktop_launch` (function, line 686) `void desktop_launch(const char *cmd);`
-  - `shell_queue_launch` (function, line 687) `void shell_queue_launch(const char *cmd);`
-  - `vga_fb_focus_next` (function, line 690) `void vga_fb_focus_next(void);`
-  - `vga_fb_focus_id` (function, line 691) `int vga_fb_focus_id(int id);`
-  - `vga_fb_focus_get` (function, line 692) `int vga_fb_focus_get(void);`
-  - `vga_fb_nterms_get` (function, line 693) `int vga_fb_nterms_get(void);`
-  - `vga_fb_term_split` (function, line 694) `int vga_fb_term_split(void);`
-  - `vga_fb_term_close_focused` (function, line 695) `int vga_fb_term_close_focused(void);`
-  - `vga_fb_tile_all` (function, line 696) `void vga_fb_tile_all(void);`
-  - `vga_fb_list_windows` (function, line 697) `void vga_fb_list_windows(void);`
-  - `vga_fb_park_line` (function, line 698) `void vga_fb_park_line(const char *b, int p);`
-  - `vga_fb_unpark_line` (function, line 699) `int vga_fb_unpark_line(char *b, int *p);`
-  - `vga_fb_set_gfx_program` (function, line 700) `void vga_fb_set_gfx_program(const char *name);`
-  - `vga_fb_act_empty` (function, line 701) `int vga_fb_act_empty(void);`
-  - `vga_fb_prompt_live` (function, line 702) `int vga_fb_prompt_live(void);`
-  - `vga_fb_note_prompt` (function, line 703) `void vga_fb_note_prompt(void);`
-  - `vga_fb_clear_prompt` (function, line 704) `void vga_fb_clear_prompt(void);`
-  - `vga_fb_prompted` (function, line 705) `int vga_fb_prompted(void);`
-  - `shell_readline_active` (function, line 709) `int shell_readline_active(void);`
-  - `shell_focus_park` (function, line 710) `void shell_focus_park(void);`
-  - `shell_focus_restore` (function, line 711) `void shell_focus_restore(void);`
-  - `user_range_ok` (function, line 716) `int user_range_ok(unsigned long p, unsigned long len);`
-  - `user_str_ok` (function, line 717) `int user_str_ok(unsigned long p, unsigned long maxlen);`
-  - `mm_setup_protections` (function, line 720) `void mm_setup_protections(void);`
-  - `pt_page_alloc` (function, line 721) `void *pt_page_alloc(void);`
-  - `pt_page_free` (function, line 722) `void pt_page_free(void *ptr);`
-  - `mm_user_pte_update` (function, line 723) `void mm_user_pte_update(unsigned long vaddr, int exec, unsigned long cr3);`
-  - `mm_user_set_exec` (function, line 724) `void mm_user_set_exec(unsigned long start, unsigned long end, unsigned long cr3);`
-  - `swap_out` (function, line 727) `int swap_out(unsigned long window_sz);`
-  - `swap_in` (function, line 728) `int swap_in(void);`
-  - `elf_load` (function, line 774) `void *elf_load(void *data, unsigned size, void **base_out);`
-  - `load_exec_elf` (function, line 775) `void *load_exec_elf(void *data, unsigned size);`
-  - `elf_wants_process` (function, line 776) `int elf_wants_process(const void *data, unsigned size);`
-  - `load_exec_elf_into` (function, line 777) `void *load_exec_elf_into(void *data, unsigned size, unsigned long cr3, unsigned long *brk_out, unsigned long *base_out);`
-  - `ldso_bind_into` (function, line 786) `int ldso_bind_into(void *data, unsigned size, unsigned long base, unsigned long cr3, vma_ctx_t *vma);`
-  - `ldso_pseudo_stat` (function, line 788) `int ldso_pseudo_stat(int ino, unsigned long *size_out);`
-  - `ldso_pseudo_read` (function, line 789) `int ldso_pseudo_read(int ino, void *dst, unsigned long off, unsigned len);`
-  - `pt_clone_user_empty` (function, line 790) `unsigned long pt_clone_user_empty(void);`
-  - `mm_user_ensure_page` (function, line 791) `int mm_user_ensure_page(unsigned long cr3, unsigned long va);`
-  - `mm_user_map_page` (function, line 792) `int mm_user_map_page(unsigned long cr3, unsigned long va, unsigned long phys, int write, int exec);`
-  - `mm_file_fault` (function, line 794) `int mm_file_fault(unsigned long cr3, unsigned long va);`
-  - `mm_file_break` (function, line 795) `int mm_file_break(unsigned long cr3, unsigned long va);`
-  - `mm_file_page_phys` (function, line 796) `unsigned long mm_file_page_phys(unsigned long cr3, unsigned long va);`
-  - `mm_file_range_release` (function, line 797) `void mm_file_range_release(unsigned long cr3, unsigned long base, unsigned long len, int ino, unsigned long off, int...`
-  - `mm_demand_pte` (function, line 813) `unsigned long mm_demand_pte(unsigned long prot);`
-  - `mm_anon_reserve` (function, line 814) `int mm_anon_reserve(unsigned long cr3, unsigned long base, unsigned long len, unsigned long prot);`
-  - `mm_anon_fault` (function, line 816) `int mm_anon_fault(unsigned long cr3, unsigned long va, int write);`
-  - `pt_page_owned` (function, line 817) `int pt_page_owned(unsigned long phys);`
-  - `mm_anon_release` (function, line 818) `void mm_anon_release(unsigned long cr3, unsigned long base, unsigned long len);`
-  - `cow_drop_ref` (function, line 819) `int cow_drop_ref(unsigned long phys);`
-  - `refused` (function, line 825) `* refused (see kernel/mm/paging.c for the fail-closed list). */ unsigned long kmm_map_device(unsigned long phys...`
-  - `kmm_make_uncached` (function, line 827) `int kmm_make_uncached(unsigned long phys, unsigned long len);`
-  - `mm_copy_user_page` (function, line 828) `int mm_copy_user_page(unsigned long dst_cr3, unsigned long src_cr3, unsigned long va);`
-  - `fault` (function, line 832) `* fixes one write fault (0 = resume), cow_release_window drops a * dying window's shares ahead of pt_free_user. */...`
-  - `cow_resolve` (function, line 835) `int cow_resolve(unsigned long cr3, unsigned long va);`
-  - `user_page_present` (function, line 836) `int user_page_present(unsigned long cr3, unsigned long va);`
-  - `cow_release_window` (function, line 837) `void cow_release_window(unsigned long cr3);`
-  - `cow_shared` (function, line 838) `int cow_shared(void);`
-  - `cow_page_shared` (function, line 839) `int cow_page_shared(unsigned long phys);`
-  - `syscall_init` (function, line 842) `void syscall_init(void);`
-  - `ksyscall` (function, line 846) `long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `syscall_trace_enabled` (function, line 847) `long syscall_trace_enabled(void);`
-  - `syscall_trace_set` (function, line 848) `void syscall_trace_set(int on);`
-  - `syscall_trace_verbose_enabled` (function, line 849) `long syscall_trace_verbose_enabled(void);`
-  - `syscall_trace_verbose_set` (function, line 850) `void syscall_trace_verbose_set(int on);`
-  - `syscall_trace_shown` (function, line 851) `unsigned long syscall_trace_shown(void);`
-  - `syscall_name` (function, line 852) `const char *syscall_name(long n);`
-  - `kfd_get` (function, line 873) `KFILE *kfd_get(int fd);`
-  - `kfd_put` (function, line 874) `void kfd_put(KFILE *f);`
-  - `kfd_override` (function, line 875) `KFILE *kfd_override(int fd, KFILE *f);`
-  - `kpipe_pair` (function, line 876) `int kpipe_pair(KFILE **rend_out, KFILE **wend_out);`
-  - `kpipe_empty_wopen` (function, line 877) `int kpipe_empty_wopen(KFILE *f);`
-  - `kpipe_is_write_end` (function, line 878) `int kpipe_is_write_end(KFILE *f);`
-  - `kpipe_state` (function, line 881) `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen);`
-  - `kfd_poll_revents` (function, line 884) `int kfd_poll_revents(int fd);`
-  - `kevent_create` (function, line 890) `KFILE *kevent_create(unsigned long long initval, int semaphore);`
-  - `kevent_read` (function, line 891) `long kevent_read(KFILE *f, unsigned long long *out);`
-  - `kevent_write` (function, line 892) `long kevent_write(KFILE *f, unsigned long long v);`
-  - `kevent_readable` (function, line 893) `int kevent_readable(KFILE *f);`
-  - `kevent_writable` (function, line 894) `int kevent_writable(KFILE *f);`
-  - `fd_lock` (function, line 897) `* fd_lock (never nested, never held across yields);`
-  - `ktime_us` (function, line 921) `unsigned long ktime_us(void);`
-  - `wall_us_now` (function, line 922) `unsigned long wall_us_now(void);`
-  - `bootlog_mark` (function, line 925) `void bootlog_mark(const char *name);`
-  - `bootlog_report` (function, line 926) `void bootlog_report(void);`
-  - `pcspk_init` (function, line 929) `void pcspk_init(void);`
-  - `pcspk_tone` (function, line 930) `void pcspk_tone(unsigned freq);`
-  - `pcspk_off` (function, line 931) `void pcspk_off(void);`
-  - `pcspk_set_volume` (function, line 932) `void pcspk_set_volume(unsigned volume);`
-  - `pcspk_get_volume` (function, line 933) `unsigned pcspk_get_volume(void);`
-  - `rtc_read_tod` (function, line 936) `int rtc_read_tod(int *hour, int *min, int *sec);`
-  - `ide_init` (function, line 939) `void ide_init(void);`
-  - `ide_read_sectors` (function, line 940) `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf);`
-  - `ide_write_sectors` (function, line 941) `int ide_write_sectors(unsigned int lba, unsigned int count, const void *buf);`
-  - `ide_read_sector` (function, line 942) `int ide_read_sector(unsigned int lba, void *buf);`
-  - `ide_write_sector` (function, line 943) `int ide_write_sector(unsigned int lba, const void *buf);`
-  - `ide_total_sectors` (function, line 944) `unsigned int ide_total_sectors(void);`
-  - `ide_present` (function, line 945) `int ide_present(void);`
-  - `block_init` (function, line 948) `void block_init(void);`
-  - `block_read` (function, line 949) `int block_read(unsigned int block_num, void *buf);`
-  - `block_write` (function, line 950) `int block_write(unsigned int block_num, const void *buf);`
-  - `block_read_multi` (function, line 951) `int block_read_multi(unsigned int block_num, unsigned int count, void *buf);`
-  - `block_write_multi` (function, line 952) `int block_write_multi(unsigned int block_num, unsigned int count, const void *buf);`
-  - `block_total` (function, line 953) `unsigned int block_total(void);`
-  - `k_user_fault_return` (function, line 956) `void k_user_fault_return(void);`
-  - `console_lock` (variable, line 105) `extern spinlock_t console_lock;`
-  - `ser_e_cpu` (variable, line 133) `extern unsigned long ser_e_ra, ser_e_cpu;`
-  - `kmalloc_fail_after` (variable, line 214) `extern long kmalloc_fail_after;`
-  - `kheap_size` (variable, line 229) `extern unsigned long kheap_size;`
-  - `fs_cwd` (variable, line 436) `extern char fs_cwd[];`
-  - `kerrno` (variable, line 528) `extern int kerrno;`
-  - `kstdin` (variable, line 544) `extern KFILE *kstdin;`
-  - `kstdout` (variable, line 545) `extern KFILE *kstdout;`
-  - `kstderr` (variable, line 546) `extern KFILE *kstderr;`
-  - `ksym_table` (variable, line 647) `extern KSym ksym_table[];`
-  - `ksym_count` (variable, line 648) `extern int ksym_count;`
-  - `kprog_table` (variable, line 649) `extern KProg kprog_table[];`
-  - `kprog_count` (variable, line 650) `extern int kprog_count;`
-  - `exec_return` (variable, line 677) `extern kjmpbuf exec_return;`
-  - `exec_exit_code` (variable, line 678) `extern int exec_exit_code;`
-  - `shell_fg_active` (variable, line 713) `extern volatile int shell_fg_active;`
-  - `g_brk` (variable, line 731) `extern unsigned long g_brk;`
-  - `g_brk_limit` (variable, line 732) `extern unsigned long g_brk_limit;`
-  - `user_mmap_cur` (variable, line 733) `extern unsigned long user_mmap_cur;`
-  - `fd_lock` (variable, line 872) `extern spinlock_t fd_lock;`
-  - `fs_lock` (variable, line 899) `extern spinlock_t fs_lock;`
-  - `kernel_end` (variable, line 902) `extern unsigned long kernel_end;`
-  - `ramdisk_start` (variable, line 903) `extern char ramdisk_start[];`
-  - `ramdisk_end` (variable, line 904) `extern char ramdisk_end[];`
-  - `ramdisk_size` (variable, line 905) `extern char ramdisk_size[];`
+  - `vga_clear` (function, line 29) `void vga_clear(void);`
+  - `vga_putc` (function, line 30) `void vga_putc(char c);`
+  - `vga_puts` (function, line 31) `void vga_puts(const char *s);`
+  - `vga_scroll` (function, line 32) `void vga_scroll(void);`
+  - `vga_set_cursor` (function, line 33) `void vga_set_cursor(int x, int y);`
+  - `vga_newline` (function, line 34) `void vga_newline(void);`
+  - `vga_cursor_enable` (function, line 35) `void vga_cursor_enable(int on);`
+  - `console_flush` (function, line 52) `void console_flush(int now);`
+  - `console_turn_begin` (function, line 53) `void console_turn_begin(console_turn_t *turn);`
+  - `console_turn_end` (function, line 54) `void console_turn_end(const console_turn_t *turn);`
+  - `vga_get_x` (function, line 57) `int vga_get_x(void);`
+  - `vga_get_y` (function, line 58) `int vga_get_y(void);`
+  - `vga_set_xy` (function, line 59) `void vga_set_xy(int x, int y);`
+  - `vga_get_color` (function, line 60) `char vga_get_color(void);`
+  - `minfo_sleep_init` (function, line 65) `void minfo_sleep_init(int tick_ok);`
+  - `minfo_tick_wake` (function, line 66) `void minfo_tick_wake(void *ctx);`
+  - `sb_init` (function, line 69) `void sb_init(void);`
+  - `sb_capture_row0` (function, line 70) `void sb_capture_row0(void);`
+  - `sb_reset` (function, line 71) `void sb_reset(void);`
+  - `sb_get_count` (function, line 72) `int sb_get_count(void);`
+  - `sb_get_head` (function, line 73) `int sb_get_head(void);`
+  - `sb_get_char` (function, line 74) `char sb_get_char(int row, int col);`
+  - `serial_init` (function, line 77) `void serial_init(void);`
+  - `serial_putc` (function, line 78) `void serial_putc(char c);`
+  - `serial_puts` (function, line 79) `void serial_puts(const char *s);`
+  - `sc_record_dump` (function, line 80) `void sc_record_dump(int pid);`
+  - `serial_e_count` (function, line 81) `unsigned long serial_e_count(void);`
+  - `serial_available` (function, line 83) `int serial_available(void);`
+  - `serial_getc` (function, line 84) `int serial_getc(void);`
+  - `kbd_read` (function, line 122) `int kbd_read(void);`
+  - `kbd_available` (function, line 123) `int kbd_available(void);`
+  - `kbd_reset_for_shell` (function, line 124) `void kbd_reset_for_shell(void);`
+  - `kmalloc` (function, line 162) `void *kmalloc(unsigned long size);`
+  - `kfree` (function, line 164) `void kfree(void *ptr);`
+  - `kcalloc` (function, line 165) `void *kcalloc(unsigned long nmemb, unsigned long size);`
+  - `krealloc` (function, line 166) `void *krealloc(void *ptr, unsigned long size);`
+  - `kallocator_init` (function, line 167) `void kallocator_init(void);`
+  - `kmalloc_aligned` (function, line 168) `void *kmalloc_aligned(unsigned long size, unsigned long align);`
+  - `kmalloc_page` (function, line 170) `void *kmalloc_page(void);`
+  - `kfree_aligned` (function, line 171) `void kfree_aligned(void *ptr);`
+  - `dlmalloc_init` (function, line 175) `void dlmalloc_init(unsigned long size);`
+  - `dlmalloc_malloc` (function, line 179) `void *dlmalloc_malloc(unsigned long size);`
+  - `dlmalloc_memalign` (function, line 180) `void *dlmalloc_memalign(unsigned long align, unsigned long size);`
+  - `dlmalloc_free` (function, line 181) `void dlmalloc_free(void *ptr);`
+  - `dlmalloc_calloc` (function, line 182) `void *dlmalloc_calloc(unsigned long nmemb, unsigned long size);`
+  - `dlmalloc_realloc` (function, line 183) `void *dlmalloc_realloc(void *ptr, unsigned long size);`
+  - `dlmalloc_usage` (function, line 185) `void dlmalloc_usage(unsigned long *used, unsigned long *free_b, unsigned long *arena);`
+  - `ramdisk_init` (function, line 236) `void ramdisk_init(void);`
+  - `ramdisk_open` (function, line 237) `RDFile *ramdisk_open(const char *name);`
+  - `ramdisk_read` (function, line 238) `int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len);`
+  - `ramdisk_write` (function, line 239) `int ramdisk_write(RDFile *f, const void *buf, unsigned offset, unsigned len);`
+  - `ramdisk_create` (function, line 240) `RDFile *ramdisk_create(const char *name, unsigned size);`
+  - `ramdisk_resize` (function, line 241) `int ramdisk_resize(RDFile *f, unsigned newsize);`
+  - `ramdisk_delete` (function, line 242) `int ramdisk_delete(RDFile *f);`
+  - `RAMDISK_FNAME_LEN` (function, line 244) `* RAMDISK_FNAME_LEN (fs_resolve guarantees it);`
+  - `ramdisk_rename` (function, line 246) `int ramdisk_rename(const char *oldname, const char *newname);`
+  - `ramdisk_list` (function, line 247) `int ramdisk_list(RDFile **out, int max);`
+  - `ramdisk_setup_from` (function, line 248) `void ramdisk_setup_from(void *data, unsigned size);`
+  - `ramdisk_count` (function, line 249) `int ramdisk_count(void);`
+  - `ramdisk_file_name` (function, line 250) `const char *ramdisk_file_name(int idx);`
+  - `ramdisk_usage` (function, line 252) `void ramdisk_usage(unsigned *used, unsigned *cap, unsigned *max);`
+  - `fs_resolve` (function, line 260) `int fs_resolve(const char *path, char *out, unsigned cap);`
+  - `fs_dir_exists` (function, line 261) `int fs_dir_exists(const char *dir);`
+  - `fs_is_dir` (function, line 262) `int fs_is_dir(const char *resolved);`
+  - `vfs_register` (function, line 367) `int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver);`
+  - `vfs_unregister` (function, line 368) `int vfs_unregister(const char *prefix);`
+  - `vfs_list` (function, line 372) `int vfs_list(char prefixes[][VFS_PREFIX_LEN], char drivers[][VFS_DRIVER_LEN], int refs[], int cap);`
+  - `vfs_mount_driver` (function, line 374) `int vfs_mount_driver(const char *prefix, const char *driver);`
+  - `vfs_open` (function, line 375) `int vfs_open(const char *path, int mode, vfs_file_t *f);`
+  - `vfs_read` (function, line 376) `int vfs_read(vfs_file_t *f, void *buf, unsigned long len);`
+  - `vfs_write` (function, line 377) `int vfs_write(vfs_file_t *f, const void *buf, unsigned long len);`
+  - `vfs_close` (function, line 378) `int vfs_close(vfs_file_t *f);`
+  - `vfs_fstat` (function, line 379) `int vfs_fstat(vfs_file_t *f, unsigned long *size_out);`
+  - `vfs_owner` (function, line 380) `int vfs_owner(vfs_file_t *f, unsigned *uid, unsigned *gid);`
+  - `vfs_readdir` (function, line 381) `int vfs_readdir(const char *path, vfs_dirent_t *ents, int cap);`
+  - `vfs_init` (function, line 382) `void vfs_init(void);`
+  - `vfs_register_builtins` (function, line 383) `void vfs_register_builtins(void);`
+  - `minifs_mkdir_p` (function, line 384) `int minifs_mkdir_p(const char *resolved);`
+  - `kfopen` (function, line 449) `KFILE *kfopen(const char *path, const char *mode);`
+  - `kfopen_dir` (function, line 453) `KFILE *kfopen_dir(const char *resolved);`
+  - `kfile_getdents64` (function, line 457) `long kfile_getdents64(KFILE *f, char *out, unsigned long cap);`
+  - `kfile_load_persistent` (function, line 458) `int kfile_load_persistent(const char *path, char *buf, unsigned cap);`
+  - `kfile_save_persistent` (function, line 459) `int kfile_save_persistent(const char *path, const char *tmp, const char *buf, unsigned len);`
+  - `kfclose` (function, line 460) `int kfclose(KFILE *f);`
+  - `today` (function, line 465) `* cell is correct today (single shared ET_REL window, no miniGCC * threads);`
+  - `fs_rename` (function, line 494) `int fs_rename(const char *oldr, const char *newr);`
+  - `kfgetc` (function, line 495) `int kfgetc(KFILE *f);`
+  - `kfgets` (function, line 496) `char *kfgets(char *buf, int size, KFILE *f);`
+  - `kfungetc` (function, line 497) `int kfungetc(int c, KFILE *f);`
+  - `kfread` (function, line 498) `unsigned long kfread(void *ptr, unsigned long size, unsigned long nmemb, KFILE *f);`
+  - `kfwrite` (function, line 499) `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long nmemb, KFILE *f);`
+  - `kfseek` (function, line 500) `int kfseek(KFILE *f, long offset, int whence);`
+  - `kftell` (function, line 501) `long kftell(KFILE *f);`
+  - `kfputs` (function, line 502) `int kfputs(const char *s, KFILE *f);`
+  - `kfputc` (function, line 503) `int kfputc(int c, KFILE *f);`
+  - `kfflush` (function, line 504) `int kfflush(KFILE *f);`
+  - `krewind` (function, line 505) `void krewind(KFILE *f);`
+  - `kfile_stdin` (function, line 510) `KFILE *kfile_stdin(void);`
+  - `kfile_stdout` (function, line 511) `KFILE *kfile_stdout(void);`
+  - `kfile_stderr` (function, line 512) `KFILE *kfile_stderr(void);`
+  - `kstrlen` (function, line 515) `unsigned long kstrlen(const char *s);`
+  - `kstrcpy` (function, line 516) `char *kstrcpy(char *dst, const char *src);`
+  - `kstrncpy` (function, line 517) `char *kstrncpy(char *dst, const char *src, unsigned long n);`
+  - `kstrncat` (function, line 518) `char *kstrncat(char *dst, const char *src, unsigned long n);`
+  - `kstrcmp` (function, line 519) `int kstrcmp(const char *a, const char *b);`
+  - `kstrncmp` (function, line 520) `int kstrncmp(const char *a, const char *b, unsigned long n);`
+  - `kstrchr` (function, line 521) `char *kstrchr(const char *s, int c);`
+  - `kstrstr` (function, line 522) `char *kstrstr(const char *hay, const char *ndl);`
+  - `kmemcpy` (function, line 523) `void *kmemcpy(void *dst, const void *src, unsigned long n);`
+  - `kmemset` (function, line 524) `void *kmemset(void *dst, int c, unsigned long n);`
+  - `kmemcmp` (function, line 525) `int kmemcmp(const void *a, const void *b, unsigned long n);`
+  - `kmemmove` (function, line 526) `void *kmemmove(void *dst, const void *src, unsigned long n);`
+  - `katol` (function, line 527) `long katol(const char *s);`
+  - `kprintf` (function, line 530) `int kprintf(const char *fmt, ...);`
+  - `kfprintf` (function, line 531) `int kfprintf(KFILE *f, const char *fmt, ...);`
+  - `ksprintf` (function, line 532) `int ksprintf(char *buf, const char *fmt, ...);`
+  - `ksnprintf` (function, line 533) `int ksnprintf(char *buf, unsigned long size, const char *fmt, ...);`
+  - `klog` (function, line 548) `void klog(log_level_t level, log_subsystem_t subsys, const char *fmt, ...);`
+  - `klog_hexdump` (function, line 550) `void klog_hexdump(log_level_t level, log_subsystem_t subsys, const void *data, unsigned long len, const char *label);`
+  - `klog_set_level` (function, line 552) `void klog_set_level(log_level_t level);`
+  - `klog_set_subsys_level` (function, line 553) `void klog_set_subsys_level(log_subsystem_t subsys, log_level_t level);`
+  - `klog_disable` (function, line 554) `void klog_disable(void);`
+  - `klog_enable` (function, line 555) `void klog_enable(void);`
+  - `shell_init` (function, line 558) `void shell_init(void);`
+  - `shell_run` (function, line 559) `void shell_run(void);`
+  - `console_getc` (function, line 560) `int console_getc(void);`
+  - `console_tty_read` (function, line 561) `long console_tty_read(char *buf, unsigned cnt);`
+  - `console_peek` (function, line 562) `int console_peek(void);`
+  - `redirect_suspend` (function, line 563) `int redirect_suspend(void);`
+  - `redirect_resume` (function, line 564) `void redirect_resume(int was);`
+  - `redirect_begin` (function, line 565) `int redirect_begin(void);`
+  - `redirect_commit` (function, line 566) `int redirect_commit(const char *path, int append_mode);`
+  - `redirect_take` (function, line 567) `char *redirect_take(unsigned long *len_out);`
+  - `redirect_pending` (function, line 568) `unsigned long redirect_pending(void);`
+  - `redirect_take_into` (function, line 569) `unsigned long redirect_take_into(char *dst, unsigned long cap, unsigned long *len_out);`
+  - `redirect_discard` (function, line 571) `void redirect_discard(void);`
+  - `redirect_active` (function, line 572) `int redirect_active(void);`
+  - `console_stdin_push` (function, line 573) `int console_stdin_push(const char *data, unsigned long len);`
+  - `console_stdin_clear` (function, line 574) `void console_stdin_clear(void);`
+  - `console_stdin_active` (function, line 575) `int console_stdin_active(void);`
+  - `panic_screen` (function, line 578) `void panic_screen(unsigned long vector, unsigned long err, unsigned long rip, unsigned long rsp, unsigned long rbp...`
+  - `clip_set` (function, line 582) `int clip_set(const char *data, unsigned long len);`
+  - `clip_get` (function, line 583) `int clip_get(char *out, unsigned long cap);`
+  - `clip_clear` (function, line 584) `void clip_clear(void);`
+  - `clip_len_get` (function, line 585) `int clip_len_get(void);`
+  - `shell_take_redirect` (function, line 586) `int shell_take_redirect(int *argc, char **argv, char **path, int *append_mode);`
+  - `shell_run_any` (function, line 587) `int shell_run_any(const char *name, int argc, char **argv);`
+  - `shell_read_elf_bytes` (function, line 588) `int shell_read_elf_bytes(const char *name, unsigned char **out, unsigned *out_size);`
+  - `shell_exec_builtin` (function, line 589) `void shell_exec_builtin(int argc, char **argv);`
+  - `shell_report_exit` (function, line 590) `void shell_report_exit(int code);`
+  - `shell_report_crash` (function, line 591) `void shell_report_crash(const char *name);`
+  - `shell_report` (function, line 592) `void shell_report(const char *what, const char *detail);`
+  - `kprog_slot` (function, line 617) `KProg *kprog_slot(const char *name);`
+  - `kprog_lookup` (function, line 618) `KProg *kprog_lookup(const char *name);`
+  - `ksym_resolve` (function, line 619) `void *ksym_resolve(const char *name);`
+  - `k_spawn` (function, line 620) `int k_spawn(const char *name, int argc, char **argv);`
+  - `k_register_program` (function, line 621) `void k_register_program(const char *name, prog_entry_t entry);`
+  - `k_register_process` (function, line 622) `void k_register_process(const char *name, void *proc_entry);`
+  - `k_register_symbol` (function, line 623) `void k_register_symbol(const char *name, void *addr);`
+  - `register_libc_symbols` (function, line 627) `void register_libc_symbols(void);`
+  - `k_exec_user` (function, line 630) `int k_exec_user(void *entry, int argc, char **argv);`
+  - `k_run_rel` (function, line 631) `int k_run_rel(prog_entry_t entry, int argc, char **argv);`
+  - `kexit` (function, line 632) `void kexit(int code);`
+  - `k_run_on_stack` (function, line 635) `int k_run_on_stack(void *stack_top, prog_entry_t entry, int argc, char **argv);`
+  - `ksetjmp` (function, line 640) `int ksetjmp(void *buf) __attribute__((returns_twice));`
+  - `klongjmp` (function, line 641) `void klongjmp(void *buf, int val) __attribute__((noreturn));`
+  - `setup_user_stack` (function, line 644) `unsigned long *setup_user_stack(char *sbase, unsigned long ssize, int argc, char **argv);`
+  - `vga_mode_set` (function, line 646) `void vga_mode_set(int on);`
+  - `vga_mode_is_active` (function, line 647) `int vga_mode_is_active(void);`
+  - `vga_gfx_ran_set` (function, line 648) `void vga_gfx_ran_set(int on);`
+  - `desktop_launch` (function, line 651) `void desktop_launch(const char *cmd);`
+  - `shell_queue_launch` (function, line 652) `void shell_queue_launch(const char *cmd);`
+  - `vga_fb_focus_next` (function, line 655) `void vga_fb_focus_next(void);`
+  - `vga_fb_focus_id` (function, line 656) `int vga_fb_focus_id(int id);`
+  - `vga_fb_focus_get` (function, line 657) `int vga_fb_focus_get(void);`
+  - `vga_fb_nterms_get` (function, line 658) `int vga_fb_nterms_get(void);`
+  - `vga_fb_term_split` (function, line 659) `int vga_fb_term_split(void);`
+  - `vga_fb_term_close_focused` (function, line 660) `int vga_fb_term_close_focused(void);`
+  - `vga_fb_tile_all` (function, line 661) `void vga_fb_tile_all(void);`
+  - `vga_fb_list_windows` (function, line 662) `void vga_fb_list_windows(void);`
+  - `vga_fb_park_line` (function, line 663) `void vga_fb_park_line(const char *b, int p);`
+  - `vga_fb_unpark_line` (function, line 664) `int vga_fb_unpark_line(char *b, int *p);`
+  - `vga_fb_set_gfx_program` (function, line 665) `void vga_fb_set_gfx_program(const char *name);`
+  - `vga_fb_act_empty` (function, line 666) `int vga_fb_act_empty(void);`
+  - `vga_fb_prompt_live` (function, line 667) `int vga_fb_prompt_live(void);`
+  - `vga_fb_note_prompt` (function, line 668) `void vga_fb_note_prompt(void);`
+  - `vga_fb_clear_prompt` (function, line 669) `void vga_fb_clear_prompt(void);`
+  - `vga_fb_prompted` (function, line 670) `int vga_fb_prompted(void);`
+  - `shell_readline_active` (function, line 674) `int shell_readline_active(void);`
+  - `shell_focus_park` (function, line 675) `void shell_focus_park(void);`
+  - `shell_focus_restore` (function, line 676) `void shell_focus_restore(void);`
+  - `user_range_ok` (function, line 681) `int user_range_ok(unsigned long p, unsigned long len);`
+  - `user_str_ok` (function, line 682) `int user_str_ok(unsigned long p, unsigned long maxlen);`
+  - `mm_setup_protections` (function, line 685) `void mm_setup_protections(void);`
+  - `pt_page_alloc` (function, line 686) `void *pt_page_alloc(void);`
+  - `pt_page_free` (function, line 687) `void pt_page_free(void *ptr);`
+  - `mm_user_pte_update` (function, line 688) `void mm_user_pte_update(unsigned long vaddr, int exec, unsigned long cr3);`
+  - `mm_user_set_exec` (function, line 689) `void mm_user_set_exec(unsigned long start, unsigned long end, unsigned long cr3);`
+  - `swap_out` (function, line 692) `int swap_out(unsigned long window_sz);`
+  - `swap_in` (function, line 693) `int swap_in(void);`
+  - `elf_load` (function, line 739) `void *elf_load(void *data, unsigned size, void **base_out);`
+  - `load_exec_elf` (function, line 740) `void *load_exec_elf(void *data, unsigned size);`
+  - `elf_wants_process` (function, line 741) `int elf_wants_process(const void *data, unsigned size);`
+  - `load_exec_elf_into` (function, line 742) `void *load_exec_elf_into(void *data, unsigned size, unsigned long cr3, unsigned long *brk_out, unsigned long *base_out);`
+  - `ldso_bind_into` (function, line 751) `int ldso_bind_into(void *data, unsigned size, unsigned long base, unsigned long cr3, vma_ctx_t *vma);`
+  - `ldso_pseudo_stat` (function, line 753) `int ldso_pseudo_stat(int ino, unsigned long *size_out);`
+  - `ldso_pseudo_read` (function, line 754) `int ldso_pseudo_read(int ino, void *dst, unsigned long off, unsigned len);`
+  - `pt_clone_user_empty` (function, line 755) `unsigned long pt_clone_user_empty(void);`
+  - `mm_user_ensure_page` (function, line 756) `int mm_user_ensure_page(unsigned long cr3, unsigned long va);`
+  - `mm_user_map_page` (function, line 757) `int mm_user_map_page(unsigned long cr3, unsigned long va, unsigned long phys, int write, int exec);`
+  - `mm_file_fault` (function, line 759) `int mm_file_fault(unsigned long cr3, unsigned long va);`
+  - `mm_file_break` (function, line 760) `int mm_file_break(unsigned long cr3, unsigned long va);`
+  - `mm_file_page_phys` (function, line 761) `unsigned long mm_file_page_phys(unsigned long cr3, unsigned long va);`
+  - `mm_file_range_release` (function, line 762) `void mm_file_range_release(unsigned long cr3, unsigned long base, unsigned long len, int ino, unsigned long off, int...`
+  - `mm_demand_pte` (function, line 778) `unsigned long mm_demand_pte(unsigned long prot);`
+  - `mm_anon_reserve` (function, line 779) `int mm_anon_reserve(unsigned long cr3, unsigned long base, unsigned long len, unsigned long prot);`
+  - `mm_anon_fault` (function, line 781) `int mm_anon_fault(unsigned long cr3, unsigned long va, int write);`
+  - `pt_page_owned` (function, line 782) `int pt_page_owned(unsigned long phys);`
+  - `mm_anon_release` (function, line 783) `void mm_anon_release(unsigned long cr3, unsigned long base, unsigned long len);`
+  - `cow_drop_ref` (function, line 784) `int cow_drop_ref(unsigned long phys);`
+  - `refused` (function, line 790) `* refused (see kernel/mm/paging.c for the fail-closed list). */ unsigned long kmm_map_device(unsigned long phys...`
+  - `kmm_make_uncached` (function, line 792) `int kmm_make_uncached(unsigned long phys, unsigned long len);`
+  - `mm_copy_user_page` (function, line 793) `int mm_copy_user_page(unsigned long dst_cr3, unsigned long src_cr3, unsigned long va);`
+  - `fault` (function, line 797) `* fixes one write fault (0 = resume), cow_release_window drops a * dying window's shares ahead of pt_free_user. */...`
+  - `cow_resolve` (function, line 800) `int cow_resolve(unsigned long cr3, unsigned long va);`
+  - `user_page_present` (function, line 801) `int user_page_present(unsigned long cr3, unsigned long va);`
+  - `cow_release_window` (function, line 802) `void cow_release_window(unsigned long cr3);`
+  - `cow_shared` (function, line 803) `int cow_shared(void);`
+  - `cow_page_shared` (function, line 804) `int cow_page_shared(unsigned long phys);`
+  - `syscall_init` (function, line 807) `void syscall_init(void);`
+  - `ksyscall` (function, line 811) `long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `syscall_trace_enabled` (function, line 812) `long syscall_trace_enabled(void);`
+  - `syscall_trace_set` (function, line 813) `void syscall_trace_set(int on);`
+  - `syscall_trace_verbose_enabled` (function, line 814) `long syscall_trace_verbose_enabled(void);`
+  - `syscall_trace_verbose_set` (function, line 815) `void syscall_trace_verbose_set(int on);`
+  - `syscall_trace_shown` (function, line 816) `unsigned long syscall_trace_shown(void);`
+  - `syscall_name` (function, line 817) `const char *syscall_name(long n);`
+  - `kfd_get` (function, line 838) `KFILE *kfd_get(int fd);`
+  - `kfd_put` (function, line 839) `void kfd_put(KFILE *f);`
+  - `kfd_override` (function, line 840) `KFILE *kfd_override(int fd, KFILE *f);`
+  - `kpipe_pair` (function, line 841) `int kpipe_pair(KFILE **rend_out, KFILE **wend_out);`
+  - `kpipe_empty_wopen` (function, line 842) `int kpipe_empty_wopen(KFILE *f);`
+  - `kpipe_is_write_end` (function, line 843) `int kpipe_is_write_end(KFILE *f);`
+  - `kpipe_state` (function, line 846) `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen);`
+  - `kfd_poll_revents` (function, line 849) `int kfd_poll_revents(int fd);`
+  - `kfile_user_read` (function, line 852) `long kfile_user_read(KFILE *f, char *buf, long cnt);`
+  - `kfile_user_write` (function, line 853) `long kfile_user_write(KFILE *f, const char *buf, long cnt);`
+  - `kfile_revents` (function, line 854) `int kfile_revents(KFILE *f);`
+  - `kevent_create` (function, line 860) `KFILE *kevent_create(unsigned long long initval, int semaphore);`
+  - `kevent_read` (function, line 861) `long kevent_read(KFILE *f, unsigned long long *out);`
+  - `kevent_write` (function, line 862) `long kevent_write(KFILE *f, unsigned long long v);`
+  - `kevent_readable` (function, line 863) `int kevent_readable(KFILE *f);`
+  - `kevent_writable` (function, line 864) `int kevent_writable(KFILE *f);`
+  - `fd_lock` (function, line 867) `* fd_lock (never nested, never held across yields);`
+  - `ktime_ms` (function, line 890) `unsigned long ktime_ms(void);`
+  - `ktime_us` (function, line 891) `unsigned long ktime_us(void);`
+  - `wall_us_now` (function, line 892) `unsigned long wall_us_now(void);`
+  - `bootlog_mark` (function, line 895) `void bootlog_mark(const char *name);`
+  - `bootlog_report` (function, line 896) `void bootlog_report(void);`
+  - `pcspk_init` (function, line 899) `void pcspk_init(void);`
+  - `pcspk_tone` (function, line 900) `void pcspk_tone(unsigned freq);`
+  - `pcspk_off` (function, line 901) `void pcspk_off(void);`
+  - `pcspk_set_volume` (function, line 902) `void pcspk_set_volume(unsigned volume);`
+  - `pcspk_get_volume` (function, line 903) `unsigned pcspk_get_volume(void);`
+  - `rtc_read_tod` (function, line 906) `int rtc_read_tod(int *hour, int *min, int *sec);`
+  - `ide_init` (function, line 909) `void ide_init(void);`
+  - `ide_read_sectors` (function, line 910) `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf);`
+  - `ide_write_sectors` (function, line 911) `int ide_write_sectors(unsigned int lba, unsigned int count, const void *buf);`
+  - `ide_read_sector` (function, line 912) `int ide_read_sector(unsigned int lba, void *buf);`
+  - `ide_write_sector` (function, line 913) `int ide_write_sector(unsigned int lba, const void *buf);`
+  - `ide_total_sectors` (function, line 914) `unsigned int ide_total_sectors(void);`
+  - `ide_present` (function, line 915) `int ide_present(void);`
+  - `block_init` (function, line 918) `void block_init(void);`
+  - `block_read` (function, line 919) `int block_read(unsigned int block_num, void *buf);`
+  - `block_write` (function, line 920) `int block_write(unsigned int block_num, const void *buf);`
+  - `block_read_multi` (function, line 921) `int block_read_multi(unsigned int block_num, unsigned int count, void *buf);`
+  - `block_write_multi` (function, line 922) `int block_write_multi(unsigned int block_num, unsigned int count, const void *buf);`
+  - `block_total` (function, line 923) `unsigned int block_total(void);`
+  - `k_user_fault_return` (function, line 926) `void k_user_fault_return(void);`
+  - `console_lock` (variable, line 40) `extern spinlock_t console_lock;`
+  - `ser_e_cpu` (variable, line 82) `extern unsigned long ser_e_ra, ser_e_cpu;`
+  - `kmalloc_fail_after` (variable, line 163) `extern long kmalloc_fail_after;`
+  - `kheap_size` (variable, line 178) `extern unsigned long kheap_size;`
+  - `fs_cwd` (variable, line 385) `extern char fs_cwd[];`
+  - `kerrno` (variable, line 491) `extern int kerrno;`
+  - `kstdin` (variable, line 507) `extern KFILE *kstdin;`
+  - `kstdout` (variable, line 508) `extern KFILE *kstdout;`
+  - `kstderr` (variable, line 509) `extern KFILE *kstderr;`
+  - `ksym_table` (variable, line 612) `extern KSym ksym_table[];`
+  - `ksym_count` (variable, line 613) `extern int ksym_count;`
+  - `kprog_table` (variable, line 614) `extern KProg kprog_table[];`
+  - `kprog_count` (variable, line 615) `extern int kprog_count;`
+  - `exec_return` (variable, line 642) `extern kjmpbuf exec_return;`
+  - `exec_exit_code` (variable, line 643) `extern int exec_exit_code;`
+  - `shell_fg_active` (variable, line 678) `extern volatile int shell_fg_active;`
+  - `g_brk` (variable, line 696) `extern unsigned long g_brk;`
+  - `g_brk_limit` (variable, line 697) `extern unsigned long g_brk_limit;`
+  - `user_mmap_cur` (variable, line 698) `extern unsigned long user_mmap_cur;`
+  - `fd_lock` (variable, line 837) `extern spinlock_t fd_lock;`
+  - `fs_lock` (variable, line 869) `extern spinlock_t fs_lock;`
+  - `kernel_end` (variable, line 872) `extern unsigned long kernel_end;`
+  - `ramdisk_start` (variable, line 873) `extern char ramdisk_start[];`
+  - `ramdisk_end` (variable, line 874) `extern char ramdisk_end[];`
+  - `ramdisk_size` (variable, line 875) `extern char ramdisk_size[];`
   - `KERNEL_H` (macro, line 2) `#define KERNEL_H`
   - `EFAULT` (macro, line 4) `#define EFAULT`
   - `ALIGN_UP` (macro, line 20) `#define ALIGN_UP(x, a)`
-  - `PORT_IO_DEFINED` (macro, line 22) `#define PORT_IO_DEFINED`
-  - `VGA_BASE` (macro, line 90) `#define VGA_BASE`
-  - `VGA_COLS` (macro, line 91) `#define VGA_COLS`
-  - `VGA_ROWS` (macro, line 92) `#define VGA_ROWS`
-  - `KEY_BACKSPACE` (macro, line 138) `#define KEY_BACKSPACE`
-  - `KEY_ENTER` (macro, line 139) `#define KEY_ENTER`
-  - `KEY_LSHIFT` (macro, line 140) `#define KEY_LSHIFT`
-  - `KEY_RSHIFT` (macro, line 141) `#define KEY_RSHIFT`
-  - `KEY_CAPS` (macro, line 142) `#define KEY_CAPS`
-  - `KEY_E0` (macro, line 143) `#define KEY_E0`
-  - `KEY_UP` (macro, line 144) `#define KEY_UP`
-  - `KEY_DOWN` (macro, line 145) `#define KEY_DOWN`
-  - `KEY_PGUP` (macro, line 146) `#define KEY_PGUP`
-  - `KEY_PGDN` (macro, line 147) `#define KEY_PGDN`
-  - `KEY_ESC` (macro, line 148) `#define KEY_ESC`
-  - `KEY_CSI` (macro, line 149) `#define KEY_CSI`
-  - `KEY_ARR_UP` (macro, line 150) `#define KEY_ARR_UP`
-  - `KEY_ARR_DOWN` (macro, line 151) `#define KEY_ARR_DOWN`
-  - `KEY_ARR_RIGHT` (macro, line 152) `#define KEY_ARR_RIGHT`
-  - `KEY_ARR_LEFT` (macro, line 153) `#define KEY_ARR_LEFT`
-  - `KEY_HOME_SEQ` (macro, line 154) `#define KEY_HOME_SEQ`
-  - `KEY_END_SEQ` (macro, line 155) `#define KEY_END_SEQ`
-  - `KEY_PGUP_SEQ` (macro, line 156) `#define KEY_PGUP_SEQ`
-  - `KEY_PGDN_SEQ` (macro, line 157) `#define KEY_PGDN_SEQ`
-  - `KEY_LEFT` (macro, line 158) `#define KEY_LEFT`
-  - `KEY_RIGHT` (macro, line 159) `#define KEY_RIGHT`
-  - `KEY_LCTRL` (macro, line 160) `#define KEY_LCTRL`
-  - `KEY_RCTRL` (macro, line 161) `#define KEY_RCTRL`
-  - `KEY_F5` (macro, line 162) `#define KEY_F5`
-  - `KEY_F11` (macro, line 163) `#define KEY_F11`
-  - `KEY_TILDE` (macro, line 164) `#define KEY_TILDE`
-  - `KEY_LALT` (macro, line 165) `#define KEY_LALT`
-  - `KEY_RALT` (macro, line 166) `#define KEY_RALT`
-  - `KEY_HOME` (macro, line 167) `#define KEY_HOME`
-  - `KEY_END` (macro, line 168) `#define KEY_END`
-  - `KEY_TAB` (macro, line 169) `#define KEY_TAB`
-  - `KEY_SUPER_L` (macro, line 170) `#define KEY_SUPER_L`
-  - `KEY_SUPER_R` (macro, line 171) `#define KEY_SUPER_R`
-  - `USER_LOAD_BASE` (macro, line 185) `#define USER_LOAD_BASE`
-  - `USER_LOAD_END` (macro, line 186) `#define USER_LOAD_END`
-  - `USER_STACK_SIZE` (macro, line 187) `#define USER_STACK_SIZE`
-  - `USER_STACK_TOP` (macro, line 188) `#define USER_STACK_TOP`
-  - `USER_STACK_BASE` (macro, line 189) `#define USER_STACK_BASE`
-  - `USER_BRK_END` (macro, line 190) `#define USER_BRK_END`
-  - `LDSO_REGION_BASE` (macro, line 194) `#define LDSO_REGION_BASE`
-  - `LDSO_REGION_SIZE` (macro, line 195) `#define LDSO_REGION_SIZE`
-  - `LDSO_REGION_END` (macro, line 196) `#define LDSO_REGION_END`
-  - `SYS_KSTK_TOP` (macro, line 201) `#define SYS_KSTK_TOP`
-  - `SYS_KSTK_BASE` (macro, line 202) `#define SYS_KSTK_BASE`
-  - `HEAP_BASE` (macro, line 204) `#define HEAP_BASE`
-  - `HEAP_SIZE` (macro, line 205) `#define HEAP_SIZE`
-  - `DEV_MMIO_VBASE` (macro, line 210) `#define DEV_MMIO_VBASE`
-  - `PCI_MMIO_SIZE` (macro, line 211) `#define PCI_MMIO_SIZE`
-  - `KMALLOC_PAGE` (macro, line 220) `#define KMALLOC_PAGE`
-  - `RAMDISK_MAX_FILES` (macro, line 269) `#define RAMDISK_MAX_FILES`
-  - `RAMDISK_FNAME_LEN` (macro, line 279) `#define RAMDISK_FNAME_LEN`
-  - `RD_DATA_MAX` (macro, line 305) `#define RD_DATA_MAX`
-  - `ETREL_TRUSTED_DIR` (macro, line 322) `#define ETREL_TRUSTED_DIR`
-  - `ETREL_TRUSTED_LEN` (macro, line 323) `#define ETREL_TRUSTED_LEN`
-  - `VFS_NAME_MAX` (macro, line 382) `#define VFS_NAME_MAX`
-  - `VFS_MAX_MOUNTS` (macro, line 420) `#define VFS_MAX_MOUNTS`
-  - `VFS_PREFIX_LEN` (macro, line 421) `#define VFS_PREFIX_LEN`
-  - `VFS_DRIVER_LEN` (macro, line 422) `#define VFS_DRIVER_LEN`
-  - `EOF` (macro, line 470) `#define EOF`
-  - `EPERM` (macro, line 511) `#define EPERM`
-  - `ENOENT` (macro, line 512) `#define ENOENT`
-  - `ESRCH` (macro, line 513) `#define ESRCH`
-  - `EIO` (macro, line 514) `#define EIO`
-  - `EBADF` (macro, line 515) `#define EBADF`
-  - `ENOMEM` (macro, line 516) `#define ENOMEM`
-  - `EACCES` (macro, line 517) `#define EACCES`
-  - `EEXIST` (macro, line 518) `#define EEXIST`
-  - `EBUSY` (macro, line 519) `#define EBUSY`
-  - `ENOTDIR` (macro, line 520) `#define ENOTDIR`
-  - `EISDIR` (macro, line 521) `#define EISDIR`
-  - `EINVAL` (macro, line 522) `#define EINVAL`
-  - `EFBIG` (macro, line 523) `#define EFBIG`
-  - `ENOSPC` (macro, line 524) `#define ENOSPC`
-  - `ESPIPE` (macro, line 525) `#define ESPIPE`
-  - `ENAMETOOLONG` (macro, line 526) `#define ENAMETOOLONG`
-  - `KSYM_MAX` (macro, line 632) `#define KSYM_MAX`
-  - `KPROG_MAX` (macro, line 633) `#define KPROG_MAX`
-  - `EI_NIDENT` (macro, line 738) `#define EI_NIDENT`
-  - `ET_REL` (macro, line 763) `#define ET_REL`
-  - `ET_EXEC` (macro, line 764) `#define ET_EXEC`
-  - `ET_DYN` (macro, line 765) `#define ET_DYN`
-  - `USER_HEAP_CEIL` (macro, line 772) `#define USER_HEAP_CEIL`
-  - `PTE_DEMAND` (macro, line 806) `#define PTE_DEMAND`
-  - `PTE_DEMAND_READ` (macro, line 807) `#define PTE_DEMAND_READ`
-  - `PTE_DEMAND_WRITE` (macro, line 808) `#define PTE_DEMAND_WRITE`
-  - `PTE_DEMAND_EXEC` (macro, line 809) `#define PTE_DEMAND_EXEC`
-  - `LINUX_PROT_READ` (macro, line 810) `#define LINUX_PROT_READ`
-  - `LINUX_PROT_WRITE` (macro, line 811) `#define LINUX_PROT_WRITE`
-  - `LINUX_PROT_EXEC` (macro, line 812) `#define LINUX_PROT_EXEC`
-  - `KFD_MAX` (macro, line 853) `#define KFD_MAX`
-  - `KEVENT_MAX` (macro, line 889) `#define KEVENT_MAX`
-- Depends on: `headers/ldso.h`, `headers/pipe.h`, `headers/spinlock.h`, `headers/vma.h`, `progs/minios_abi.h`
+  - `VGA_BASE` (macro, line 25) `#define VGA_BASE`
+  - `VGA_COLS` (macro, line 26) `#define VGA_COLS`
+  - `VGA_ROWS` (macro, line 27) `#define VGA_ROWS`
+  - `KEY_BACKSPACE` (macro, line 87) `#define KEY_BACKSPACE`
+  - `KEY_ENTER` (macro, line 88) `#define KEY_ENTER`
+  - `KEY_LSHIFT` (macro, line 89) `#define KEY_LSHIFT`
+  - `KEY_RSHIFT` (macro, line 90) `#define KEY_RSHIFT`
+  - `KEY_CAPS` (macro, line 91) `#define KEY_CAPS`
+  - `KEY_E0` (macro, line 92) `#define KEY_E0`
+  - `KEY_UP` (macro, line 93) `#define KEY_UP`
+  - `KEY_DOWN` (macro, line 94) `#define KEY_DOWN`
+  - `KEY_PGUP` (macro, line 95) `#define KEY_PGUP`
+  - `KEY_PGDN` (macro, line 96) `#define KEY_PGDN`
+  - `KEY_ESC` (macro, line 97) `#define KEY_ESC`
+  - `KEY_CSI` (macro, line 98) `#define KEY_CSI`
+  - `KEY_ARR_UP` (macro, line 99) `#define KEY_ARR_UP`
+  - `KEY_ARR_DOWN` (macro, line 100) `#define KEY_ARR_DOWN`
+  - `KEY_ARR_RIGHT` (macro, line 101) `#define KEY_ARR_RIGHT`
+  - `KEY_ARR_LEFT` (macro, line 102) `#define KEY_ARR_LEFT`
+  - `KEY_HOME_SEQ` (macro, line 103) `#define KEY_HOME_SEQ`
+  - `KEY_END_SEQ` (macro, line 104) `#define KEY_END_SEQ`
+  - `KEY_PGUP_SEQ` (macro, line 105) `#define KEY_PGUP_SEQ`
+  - `KEY_PGDN_SEQ` (macro, line 106) `#define KEY_PGDN_SEQ`
+  - `KEY_LEFT` (macro, line 107) `#define KEY_LEFT`
+  - `KEY_RIGHT` (macro, line 108) `#define KEY_RIGHT`
+  - `KEY_LCTRL` (macro, line 109) `#define KEY_LCTRL`
+  - `KEY_RCTRL` (macro, line 110) `#define KEY_RCTRL`
+  - `KEY_F5` (macro, line 111) `#define KEY_F5`
+  - `KEY_F11` (macro, line 112) `#define KEY_F11`
+  - `KEY_TILDE` (macro, line 113) `#define KEY_TILDE`
+  - `KEY_LALT` (macro, line 114) `#define KEY_LALT`
+  - `KEY_RALT` (macro, line 115) `#define KEY_RALT`
+  - `KEY_HOME` (macro, line 116) `#define KEY_HOME`
+  - `KEY_END` (macro, line 117) `#define KEY_END`
+  - `KEY_TAB` (macro, line 118) `#define KEY_TAB`
+  - `KEY_SUPER_L` (macro, line 119) `#define KEY_SUPER_L`
+  - `KEY_SUPER_R` (macro, line 120) `#define KEY_SUPER_R`
+  - `USER_LOAD_BASE` (macro, line 134) `#define USER_LOAD_BASE`
+  - `USER_LOAD_END` (macro, line 135) `#define USER_LOAD_END`
+  - `USER_STACK_SIZE` (macro, line 136) `#define USER_STACK_SIZE`
+  - `USER_STACK_TOP` (macro, line 137) `#define USER_STACK_TOP`
+  - `USER_STACK_BASE` (macro, line 138) `#define USER_STACK_BASE`
+  - `USER_BRK_END` (macro, line 139) `#define USER_BRK_END`
+  - `LDSO_REGION_BASE` (macro, line 143) `#define LDSO_REGION_BASE`
+  - `LDSO_REGION_SIZE` (macro, line 144) `#define LDSO_REGION_SIZE`
+  - `LDSO_REGION_END` (macro, line 145) `#define LDSO_REGION_END`
+  - `SYS_KSTK_TOP` (macro, line 150) `#define SYS_KSTK_TOP`
+  - `SYS_KSTK_BASE` (macro, line 151) `#define SYS_KSTK_BASE`
+  - `HEAP_BASE` (macro, line 153) `#define HEAP_BASE`
+  - `HEAP_SIZE` (macro, line 154) `#define HEAP_SIZE`
+  - `DEV_MMIO_VBASE` (macro, line 159) `#define DEV_MMIO_VBASE`
+  - `PCI_MMIO_SIZE` (macro, line 160) `#define PCI_MMIO_SIZE`
+  - `KMALLOC_PAGE` (macro, line 169) `#define KMALLOC_PAGE`
+  - `RAMDISK_MAX_FILES` (macro, line 218) `#define RAMDISK_MAX_FILES`
+  - `RAMDISK_FNAME_LEN` (macro, line 228) `#define RAMDISK_FNAME_LEN`
+  - `RD_DATA_MAX` (macro, line 254) `#define RD_DATA_MAX`
+  - `ETREL_TRUSTED_DIR` (macro, line 271) `#define ETREL_TRUSTED_DIR`
+  - `ETREL_TRUSTED_LEN` (macro, line 272) `#define ETREL_TRUSTED_LEN`
+  - `VFS_NAME_MAX` (macro, line 331) `#define VFS_NAME_MAX`
+  - `VFS_MAX_MOUNTS` (macro, line 369) `#define VFS_MAX_MOUNTS`
+  - `VFS_PREFIX_LEN` (macro, line 370) `#define VFS_PREFIX_LEN`
+  - `VFS_DRIVER_LEN` (macro, line 371) `#define VFS_DRIVER_LEN`
+  - `EOF` (macro, line 419) `#define EOF`
+  - `EPERM` (macro, line 469) `#define EPERM`
+  - `ENOENT` (macro, line 470) `#define ENOENT`
+  - `ESRCH` (macro, line 471) `#define ESRCH`
+  - `EIO` (macro, line 472) `#define EIO`
+  - `EBADF` (macro, line 473) `#define EBADF`
+  - `ENOMEM` (macro, line 474) `#define ENOMEM`
+  - `EACCES` (macro, line 475) `#define EACCES`
+  - `EEXIST` (macro, line 476) `#define EEXIST`
+  - `EBUSY` (macro, line 477) `#define EBUSY`
+  - `ENOTDIR` (macro, line 478) `#define ENOTDIR`
+  - `EISDIR` (macro, line 479) `#define EISDIR`
+  - `EINVAL` (macro, line 480) `#define EINVAL`
+  - `EFBIG` (macro, line 481) `#define EFBIG`
+  - `ENOSPC` (macro, line 482) `#define ENOSPC`
+  - `EAGAIN` (macro, line 483) `#define EAGAIN`
+  - `ENODEV` (macro, line 484) `#define ENODEV`
+  - `EMFILE` (macro, line 485) `#define EMFILE`
+  - `ENOTTY` (macro, line 486) `#define ENOTTY`
+  - `ESPIPE` (macro, line 487) `#define ESPIPE`
+  - `EPIPE` (macro, line 488) `#define EPIPE`
+  - `ENAMETOOLONG` (macro, line 489) `#define ENAMETOOLONG`
+  - `KSYM_MAX` (macro, line 597) `#define KSYM_MAX`
+  - `KPROG_MAX` (macro, line 598) `#define KPROG_MAX`
+  - `EI_NIDENT` (macro, line 703) `#define EI_NIDENT`
+  - `ET_REL` (macro, line 728) `#define ET_REL`
+  - `ET_EXEC` (macro, line 729) `#define ET_EXEC`
+  - `ET_DYN` (macro, line 730) `#define ET_DYN`
+  - `USER_HEAP_CEIL` (macro, line 737) `#define USER_HEAP_CEIL`
+  - `PTE_DEMAND` (macro, line 771) `#define PTE_DEMAND`
+  - `PTE_DEMAND_READ` (macro, line 772) `#define PTE_DEMAND_READ`
+  - `PTE_DEMAND_WRITE` (macro, line 773) `#define PTE_DEMAND_WRITE`
+  - `PTE_DEMAND_EXEC` (macro, line 774) `#define PTE_DEMAND_EXEC`
+  - `LINUX_PROT_READ` (macro, line 775) `#define LINUX_PROT_READ`
+  - `LINUX_PROT_WRITE` (macro, line 776) `#define LINUX_PROT_WRITE`
+  - `LINUX_PROT_EXEC` (macro, line 777) `#define LINUX_PROT_EXEC`
+  - `KFD_MAX` (macro, line 818) `#define KFD_MAX`
+  - `KEVENT_MAX` (macro, line 859) `#define KEVENT_MAX`
+- Depends on: `headers/arch/platform.h`, `headers/arch/port_io.h`, `headers/ldso.h`, `headers/pipe.h`, `headers/spinlock.h`, `headers/vma.h`, `progs/minios_abi.h`
 - Imported by: `headers/editor.h`, `headers/shell.h`, `headers/spawn.h`, `headers/tls_port.h`
 
 

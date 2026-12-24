@@ -27,7 +27,7 @@ flowchart LR
     n_drivers_sb16_c__sb16_irq(["sb16_irq"])
     n_drivers_sb16_c__sb16_poll(["sb16_poll"])
     n_headers_pcm2_h__pcm2_active["pcm2.pcm2_active"]
-    n_headers_kernel_h__inb["kernel.inb"]
+    n_headers_arch_x86_port_io_h__inb["port_io.inb"]
     n_headers_pcm2_h__pcm2_poll["pcm2.pcm2_poll"]
     n_drivers_sb16_c__sb16_init(["sb16_init"])
     n_headers_driver_h__device_register["driver.device_register"]
@@ -43,7 +43,7 @@ flowchart LR
     n_drivers_sb16_c__sb16_tone -.-> n_headers_pcm2_h__pcm2_active
     n_drivers_sb16_c__sb16_pcm_open -.-> n_headers_pcm2_h__pcm2_active
     n_drivers_sb16_c__sb16_pcm_submit -.-> n_headers_pcm2_h__pcm2_active
-    n_drivers_sb16_c__sb16_irq -.-> n_headers_kernel_h__inb
+    n_drivers_sb16_c__sb16_irq -.-> n_headers_arch_x86_port_io_h__inb
     n_drivers_sb16_c__sb16_irq -.-> n_headers_pcm2_h__pcm2_active
     n_drivers_sb16_c__sb16_poll -.-> n_headers_pcm2_h__pcm2_poll
     n_drivers_sb16_c__sb16_init -.-> n_headers_driver_h__device_register
@@ -288,7 +288,7 @@ int sb16_pcm_submit(const unsigned char *pcm, unsigned len)
 void sb16_irq(void)
 ```
 
-*Calls:* [`sb16_pump`](#sb16_pump), [`inb`](headers.kernel.h.md#inb), [`pcm2_active`](headers.pcm2.h.md#pcm2_active)
+*Calls:* [`sb16_pump`](#sb16_pump), [`inb`](headers.arch.x86.port_io.h.md#inb), [`pcm2_active`](headers.pcm2.h.md#pcm2_active)
 
 ---
 

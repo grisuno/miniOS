@@ -25,10 +25,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include <stdint.h>
 #include <sys/stat.h>
 #include "nuklear.h"
 #include "nuklear_minios.h"
+#include "minios_call.h"
 #include "nuklear_theme.h"
 #define MINIOS_LEAKCHECK_IMPL
 #define MINIOS_LK_ENABLE
@@ -37,18 +39,14 @@
 /** Platform syscalls vedit needs beyond the platform layer. */
 static long vedit_getc_raw(long blocking) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret)
-                     : "a"(MINIOS_SYS_GETC_RAW), "D"(blocking)
-                     : "rcx", "r11", "memory");
+    ret = minios_call1(MINIOS_SYS_GETC_RAW, blocking);
     return ret;
 }
 
 /** Set the graphics window title. */
 static long vedit_set_title(const char *t) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret)
-                     : "a"(MINIOS_SYS_GFX_SET_TITLE), "D"(t)
-                     : "rcx", "r11", "memory");
+    ret = minios_call1(MINIOS_SYS_GFX_SET_TITLE, t);
     return ret;
 }
 
@@ -56,20 +54,14 @@ static long vedit_set_title(const char *t) {
 static long vedit_spawn(const char *path, const char *redir, int argc,
                         const char **argv) {
     long ret;
-    register long r10 __asm__("r10") = (long)argv;
-    __asm__ volatile("syscall" : "=a"(ret)
-                     : "a"(MINIOS_SYS_SPAWN), "D"(path), "S"(redir),
-                       "d"((long)argc), "r"(r10)
-                     : "rcx", "r11", "memory");
+    ret = minios_call4(MINIOS_SYS_SPAWN, path, redir, (long)argc, argv);
     return ret;
 }
 
 /** Release or reclaim the display so toolchain output stays on the terminal. */
 static long vedit_vga(int on) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret)
-                     : "a"(MINIOS_SYS_VGA_MODE), "D"((long)on)
-                     : "rcx", "r11", "memory");
+    ret = minios_call1(MINIOS_SYS_VGA_MODE, (long)on);
     return ret;
 }
 
@@ -79,34 +71,27 @@ static long vedit_vga(int on) {
  * launcher's mode (a file-browser spawn left raw on and all keys died). */
 static long vedit_kbd_raw(int on) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret)
-                     : "a"(MINIOS_SYS_KBD_RAW), "D"((long)on)
-                     : "rcx", "r11", "memory");
+    ret = minios_call1(MINIOS_SYS_KBD_RAW, (long)on);
     return ret;
 }
 
 /** Wall-clock milliseconds for the cross-frame ESC-sequence timeout. */
 static unsigned long vedit_time_ms(void) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_TIME)
-                     : "rcx", "r11", "memory");
+    ret = minios_call0(MINIOS_SYS_TIME);
     return (unsigned long)ret;
 }
 
 /** Shared clipboard: SET copies in (249), GET copies out (250). */
 static long vedit_clip_set(const char *s, long len) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret)
-                     : "a"(MINIOS_SYS_CLIP_SET), "D"(s), "S"(len)
-                     : "rcx", "r11", "memory");
+    ret = minios_call2(MINIOS_SYS_CLIP_SET, s, len);
     return ret;
 }
 
 static long vedit_clip_get(char *out, long cap) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret)
-                     : "a"(MINIOS_SYS_CLIP_GET), "D"(out), "S"(cap)
-                     : "rcx", "r11", "memory");
+    ret = minios_call2(MINIOS_SYS_CLIP_GET, out, cap);
     return ret;
 }
 
@@ -356,7 +341,7 @@ static int vedit_status_y;
 static int vedit_help_y;
 static int vedit_gutter_w;
 
-static char ui_memory[VEDIT_UI_MEMORY];
+static char ui_memory[VEDIT_UI_MEMORY] NK_MINIOS_MEMORY;
 
 static void vedit_set_msg(const char *s) {
     size_t n = strlen(s);
@@ -1308,8 +1293,12 @@ static int vedit_kill_region(void) {
         vedit_set_msg("buffer is read-only");
         return -1;
     }
-    vedit_sel_clear();
+    if (!vedit_region(&y0, &x0, &y1, &x1)) {
+        vedit_set_msg("no region");
+        return -1;
+    }
     if (vedit_copy_region() != 0) return -1;
+    vedit_sel_clear();
     if (y0 < 0 || y1 >= vedit_count) return -1;
     if (y0 == y1) {
         char *l = vedit_row_ptr(y0);
@@ -4743,7 +4732,7 @@ static void vedit_gui_run(void) {
         {
             unsigned t0 = (unsigned)vedit_time_ms();
             while ((unsigned)vedit_time_ms() - t0 < VEDIT_FRAME_MS) {
-                __asm__ volatile("pause");
+                usleep(1000);
             }
         }
     }

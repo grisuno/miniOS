@@ -50,7 +50,7 @@ Validate a program before it ever runs: 1..SBPF_MAX_INSNS instructions, only the
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`sbpf_check`](#sbpf_check) (headers/seccomp_bpf.h:95).
+> **Inherited:** Documentation from [`sbpf_check`](#sbpf_check) (headers/seccomp_bpf.h:96).
 
 *Calls:* [`SBPF_CLASS`](headers.seccomp_bpf.h.md#sbpf_class)
 
@@ -80,7 +80,7 @@ A runtime division or modulus by a zero X returns SBPF_RET_KILL_PROCESS.
 
 **Returns:** `unsigned int`
 
-> **Inherited:** Documentation from [`sbpf_run`](#sbpf_run) (headers/seccomp_bpf.h:100).
+> **Inherited:** Documentation from [`sbpf_run`](#sbpf_run) (headers/seccomp_bpf.h:101).
 
 *Calls:* [`SBPF_CLASS`](headers.seccomp_bpf.h.md#sbpf_class)
 
@@ -108,7 +108,7 @@ Unknown actions rank as KILL_PROCESS.
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`sbpf_action_rank`](#sbpf_action_rank) (headers/seccomp_bpf.h:104).
+> **Inherited:** Documentation from [`sbpf_action_rank`](#sbpf_action_rank) (headers/seccomp_bpf.h:105).
 
 ---
 

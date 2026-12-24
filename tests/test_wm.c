@@ -40,6 +40,25 @@ int main(void)
     int cx;
     int cy;
 
+    {
+        wm_rect_t a = { 10, 10, 100, 100 };
+        wm_rect_t mid = { 40, 40, 20, 20 };
+        wm_rect_t all = { 0, 0, 200, 200 };
+        wm_rect_t far = { 110, 10, 5, 5 };
+        wm_rect_t half = { 60, 0, 100, 300 };
+        wm_rect_t p[WM_RECT_SUB_MAX];
+        int k, i, area = 0;
+        k = wm_rect_subtract(&a, &mid, p);
+        for (i = 0; i < k; i++) {
+            area += p[i].w * p[i].h;
+            CHECK(!wm_rect_overlap(&p[i], &mid), "a piece never touches the cut");
+        }
+        CHECK(k == 4 && area == 100 * 100 - 20 * 20, "a hole leaves four exact bands");
+        CHECK(wm_rect_subtract(&a, &all, p) == 0, "a full cover leaves nothing");
+        CHECK(wm_rect_subtract(&a, &far, p) == 1 && p[0].w == 100, "touching edges do not overlap");
+        CHECK(wm_rect_subtract(&a, &half, p) == 1 && p[0].x == 10 && p[0].w == 50 && p[0].h == 100,
+              "a side cover leaves the other side");
+    }
     CHECK(gcfg.font_w == 8, "geom config carries font width");
     CHECK(gcfg.font_h == 8, "geom config carries font height");
     CHECK(gcfg.scrollbar_w == 8, "geom config carries scrollbar width");
@@ -387,6 +406,18 @@ int main(void)
         int dh = -1;
         int vx = -1;
         int vy = -1;
+        {
+            const wm_gfxview_rect_t big = { 11, 0, 1002, 744 };
+            const wm_gfxview_rect_t small = { 16, 28, 992, 716 };
+            const wm_gfxview_rect_t left = { 0, 0, 100, 744 };
+            CHECK(wm_gfxview_covers(&big, &small), "a larger frame covers a smaller one");
+            CHECK(wm_gfxview_covers(&big, &big), "a frame covers itself");
+            CHECK(!wm_gfxview_covers(&small, &big), "a smaller frame uncovers the larger one");
+            CHECK(!wm_gfxview_covers(&big, &left), "a moved frame uncovers its old place");
+            CHECK(!wm_gfxview_covers(&(wm_gfxview_rect_t){ 11, 0, 900, 744 }, &big), "a narrower frame uncovers the right side");
+            CHECK(!wm_gfxview_covers(&(wm_gfxview_rect_t){ 11, 0, 1002, 700 }, &big), "a shorter frame uncovers the bottom");
+            CHECK(!wm_gfxview_covers(0, &big), "a missing frame covers nothing");
+        }
         CHECK(wm_gfxview_fit(&vcfg, 320, 200, 1024, 768, &dw, &dh) == 1
               && dw == 960 && dh == 600, "fit keeps a crisp 3x when it covers");
         CHECK(wm_gfxview_fit(&vcfg, 320, 200, 800, 600, &dw, &dh) == 1
@@ -418,6 +449,26 @@ int main(void)
               && v.content.w == 400 && v.content.h == 250
               && v.content.x == 400 && v.content.y > 8,
               "tiled scales into the cell under its title");
+        {
+            int vw = -1;
+            int vh = -1;
+            wm_gfxview_rect_t half = { 0, 0, 512, 380 };
+            wm_gfxview_rect_t over = { 900, 0, 512, 2000 };
+            CHECK(wm_gfxview_area(&vcfg, WM_GFXVIEW_FULL, 1024, 768, 0, &vw, &vh) == 1
+                  && vw == 1024 && vh == 768, "area: fullscreen is the display");
+            CHECK(wm_gfxview_area(&vcfg, WM_GFXVIEW_TILED, 1024, 768, &half, &vw, &vh) == 1
+                  && vw == 512 && vh == 372, "area: tile is the cell minus its title");
+            CHECK(wm_gfxview_area(&vcfg, WM_GFXVIEW_TILED, 1024, 768, &over, &vw, &vh) == 1
+                  && vw == 512 && vh == 760, "area: oversized cell is clamped like the frame");
+            vw = -1;
+            CHECK(wm_gfxview_area(&vcfg, WM_GFXVIEW_FLOAT, 1024, 768, &half, &vw, &vh) == 0
+                  && vw == -1, "area: floating leaves the size to the app");
+            CHECK(wm_gfxview_area(&vcfg, WM_GFXVIEW_TILED, 1024, 768, 0, &vw, &vh) == 0,
+                  "area: tiled without a cell fails closed");
+            CHECK(wm_gfxview_compute(&vcfg, WM_GFXVIEW_FULL, 1024, 768, 1, 1024, 768, 0, 0, 0, &v) == 1
+                  && v.content.w == 1024 && v.content.h == 768 && v.content.x == 0,
+                  "area: adopting the fullscreen area presents 1:1");
+        }
         CHECK(wm_gfxview_compute(&vcfg, WM_GFXVIEW_TILED, 320, 200, 1, 800, 600, 0, 0, 0, &v) == 0,
               "tiled without a cell fails closed");
         CHECK(wm_gfxview_compute(&vcfg, 7, 320, 200, 1, 800, 600, &cell, 0, 0, &v) == 0,

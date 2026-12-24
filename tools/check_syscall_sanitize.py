@@ -18,7 +18,7 @@ import sys
 class Config:
     """Centralized tunable values for the sanitize audit."""
 
-    target_files = ("kernel/syscalls.c", "kernel/syscalls_proc.c")
+    target_files = ("kernel/syscalls.c", "kernel/syscalls_proc.c", "kernel/syscalls_desktop.c", "kernel/select.c")
     func_pattern = re.compile(
         r"^(?:static\s+)?long\s+(sys_\w+|do_\w+|ksyscall_\w+|k_syscall_\w+)\s*\("
     )

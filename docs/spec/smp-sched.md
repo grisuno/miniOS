@@ -260,7 +260,8 @@ its config; cross-file layout constants stay in `progs/minios_abi.h`.
   (`procs[pid].state == PROC_READY`, VM-only) or to run the legacy
   global scan. Hints are advisory: full rings drop (counted), stale hints
   are discarded, and an idle CPU that finds nothing skips `sched_lock`
-  entirely until every `RQ_RESCAN_PERIOD` polls, which bounds staleness
+  entirely until every `RQ_RESCAN_PERIOD` polls (one: a scan per idle tick,
+  since 64 left a preempted or futex-woken thread waiting 640 ms), which bounds staleness
   and keeps a hintless READY thread dispatchable. The BSP keeps the
   global scan (it owns non-VM processes, which are never hinted and never
   stolen). The `smp` builtin reports `rq_hits`/`rq_steals`/`rq_drops` per
@@ -317,7 +318,8 @@ never the shared page tables: `proc_reap_slot_locked` skips
 **AP claim.**  APs run `CLONE_VM` threads only; an isolated process never
 leaves the BSP (see "SMP Beyond Threads").  The BSP's 100 Hz tick leaves
 freshly parked VM threads unclaimed while any AP is idle
-(`sched_next_locked(current_pid, smp_any_ap_idle())`), so a thread is
+(`sched_next_locked` with `SCHED_PICK_ISOLATED`; `SCHED_PICK_ANY` when no
+AP is idle), so an isolated process still gets the tick and a thread is
 dispatched to the AP instead of losing every claim race to the BSP; the
 AP then picks it up from a per-CPU runqueue hint or by stealing one (see
 "SMP Scaling").  A VM thread on an AP shares the CR3 and skips the
@@ -501,6 +503,14 @@ The `user_program_active` flag is `volatile int` declared in `sched.h` and
 defined in `sched.c`.  It is set only in `k_exec_user` and read only in
 `isr_dispatch`, both in ring 0, so no memory barrier is needed beyond the
 `volatile` qualifier.
+
+### One clock (`isr_dispatch`)
+Only the BSP adds to `sys_ticks`. It forwards each timer interrupt to the APs,
+and those used to count it again: with two processors the counter ran at 200 Hz,
+timeouts and uptime were off by the same factor, and since the BSP then saw only
+odd or only even values, `tick_desktop_due` could stay false for a whole run and
+freeze the desktop. `clock` prints the measured rate; the BDD scenario "the tick
+counter counts one processor" checks it.
 
 ### Tick listener bus (`tick.h` + `kernel/tick.c`)
 

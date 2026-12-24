@@ -62,8 +62,6 @@ Docstring: True when a USB disk was registered and is the active backend.
 
 **Returns:** `int`
 
-*Called by:* [`__attribute__`](kernel.c.md#__attribute__)
-
 ---
 
 <a id="ubk_sectors"></a>

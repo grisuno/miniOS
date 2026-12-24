@@ -38,8 +38,10 @@ flowchart LR
     n_progs_minicraft_minicraft_c__main(["main"])
     n_progs_pokemon_platform_minios_c__menu["platform_minios.menu"]
     n_progs_topogpt3_topogpt3_c__fflush["topogpt3.fflush"]
+    n_tools_check_one_boot_py__selftest["check_one_boot.selftest"]
     n_progs_minicraft_minicraft_c__main -.-> n_progs_pokemon_platform_minios_c__menu
     n_progs_minicraft_minicraft_c__main -.-> n_progs_topogpt3_topogpt3_c__fflush
+    n_progs_minicraft_minicraft_c__main -.-> n_tools_check_one_boot_py__selftest
 ```
 
 ## Structs
@@ -48,7 +50,7 @@ flowchart LR
 
 ### `Recipe`
 
-`struct` | [progs/minicraft/minicraft.c:216](../../progs/minicraft/minicraft.c#L216)
+`struct` | [progs/minicraft/minicraft.c:217](../../progs/minicraft/minicraft.c#L217)
 
 ```c
 typedef struct
@@ -60,7 +62,7 @@ typedef struct
 
 ### `Pig`
 
-`struct` | [progs/minicraft/minicraft.c:295](../../progs/minicraft/minicraft.c#L295)
+`struct` | [progs/minicraft/minicraft.c:296](../../progs/minicraft/minicraft.c#L296)
 
 ```c
 typedef struct
@@ -72,7 +74,7 @@ typedef struct
 
 ### `RayHit`
 
-`struct` | [progs/minicraft/minicraft.c:1650](../../progs/minicraft/minicraft.c#L1650)
+`struct` | [progs/minicraft/minicraft.c:1651](../../progs/minicraft/minicraft.c#L1651)
 
 ```c
 typedef struct
@@ -84,7 +86,7 @@ typedef struct
 
 ### `SaveHeaderV3`
 
-`struct` | [progs/minicraft/minicraft.c:2878](../../progs/minicraft/minicraft.c#L2878)
+`struct` | [progs/minicraft/minicraft.c:2879](../../progs/minicraft/minicraft.c#L2879)
 
 ```c
 typedef struct
@@ -98,7 +100,7 @@ Frozen v3 header (saves already on disk); v4 appends mobs_n.
 
 ### `SaveHeader`
 
-`struct` | [progs/minicraft/minicraft.c:2892](../../progs/minicraft/minicraft.c#L2892)
+`struct` | [progs/minicraft/minicraft.c:2893](../../progs/minicraft/minicraft.c#L2893)
 
 ```c
 typedef struct
@@ -110,7 +112,7 @@ typedef struct
 
 ### `ChunkHeader`
 
-`struct` | [progs/minicraft/minicraft.c:2907](../../progs/minicraft/minicraft.c#L2907)
+`struct` | [progs/minicraft/minicraft.c:2908](../../progs/minicraft/minicraft.c#L2908)
 
 ```c
 typedef struct
@@ -124,7 +126,7 @@ typedef struct
 
 ### `main`
 
-`function` | [progs/minicraft/minicraft.c:4095](../../progs/minicraft/minicraft.c#L4095)
+`function` | [progs/minicraft/minicraft.c:4096](../../progs/minicraft/minicraft.c#L4096)
 
 ```c
 int main(int argc, char **argv)
@@ -139,7 +141,7 @@ int main(int argc, char **argv)
 
 **Returns:** `int`
 
-*Calls:* [`menu`](progs.pokemon.platform_minios.c.md#menu), [`fflush`](progs.topogpt3.topogpt3.c.md#fflush)
+*Calls:* [`menu`](progs.pokemon.platform_minios.c.md#menu), [`fflush`](progs.topogpt3.topogpt3.c.md#fflush), [`selftest`](tools.check_one_boot.py.md#selftest)
 
 ---
 
@@ -149,7 +151,7 @@ int main(int argc, char **argv)
 
 ### `MC_CHUNK`
 
-`macro` | [progs/minicraft/minicraft.c:35](../../progs/minicraft/minicraft.c#L35)
+`macro` | [progs/minicraft/minicraft.c:36](../../progs/minicraft/minicraft.c#L36)
 
 ```c
 #define MC_CHUNK
@@ -161,7 +163,7 @@ int main(int argc, char **argv)
 
 ### `MC_LOAD_R`
 
-`macro` | [progs/minicraft/minicraft.c:36](../../progs/minicraft/minicraft.c#L36)
+`macro` | [progs/minicraft/minicraft.c:37](../../progs/minicraft/minicraft.c#L37)
 
 ```c
 #define MC_LOAD_R
@@ -173,7 +175,7 @@ int main(int argc, char **argv)
 
 ### `MC_CHUNKS`
 
-`macro` | [progs/minicraft/minicraft.c:37](../../progs/minicraft/minicraft.c#L37)
+`macro` | [progs/minicraft/minicraft.c:38](../../progs/minicraft/minicraft.c#L38)
 
 ```c
 #define MC_CHUNKS
@@ -185,7 +187,7 @@ int main(int argc, char **argv)
 
 ### `MC_CVOL`
 
-`macro` | [progs/minicraft/minicraft.c:38](../../progs/minicraft/minicraft.c#L38)
+`macro` | [progs/minicraft/minicraft.c:39](../../progs/minicraft/minicraft.c#L39)
 
 ```c
 #define MC_CVOL
@@ -197,7 +199,7 @@ int main(int argc, char **argv)
 
 ### `MC_COLS`
 
-`macro` | [progs/minicraft/minicraft.c:39](../../progs/minicraft/minicraft.c#L39)
+`macro` | [progs/minicraft/minicraft.c:40](../../progs/minicraft/minicraft.c#L40)
 
 ```c
 #define MC_COLS
@@ -209,7 +211,7 @@ int main(int argc, char **argv)
 
 ### `FB_W`
 
-`macro` | [progs/minicraft/minicraft.c:41](../../progs/minicraft/minicraft.c#L41)
+`macro` | [progs/minicraft/minicraft.c:42](../../progs/minicraft/minicraft.c#L42)
 
 ```c
 #define FB_W
@@ -221,7 +223,7 @@ int main(int argc, char **argv)
 
 ### `BACKBUF`
 
-`macro` | [progs/minicraft/minicraft.c:45](../../progs/minicraft/minicraft.c#L45)
+`macro` | [progs/minicraft/minicraft.c:46](../../progs/minicraft/minicraft.c#L46)
 
 ```c
 #define BACKBUF
@@ -233,7 +235,7 @@ int main(int argc, char **argv)
 
 ### `BACKBUF`
 
-`macro` | [progs/minicraft/minicraft.c:47](../../progs/minicraft/minicraft.c#L47)
+`macro` | [progs/minicraft/minicraft.c:48](../../progs/minicraft/minicraft.c#L48)
 
 ```c
 #define BACKBUF
@@ -245,7 +247,7 @@ int main(int argc, char **argv)
 
 ### `SAVE_PATH`
 
-`macro` | [progs/minicraft/minicraft.c:50](../../progs/minicraft/minicraft.c#L50)
+`macro` | [progs/minicraft/minicraft.c:51](../../progs/minicraft/minicraft.c#L51)
 
 ```c
 #define SAVE_PATH
@@ -257,7 +259,7 @@ int main(int argc, char **argv)
 
 ### `SAVE_TMP_PATH`
 
-`macro` | [progs/minicraft/minicraft.c:51](../../progs/minicraft/minicraft.c#L51)
+`macro` | [progs/minicraft/minicraft.c:52](../../progs/minicraft/minicraft.c#L52)
 
 ```c
 #define SAVE_TMP_PATH
@@ -269,7 +271,7 @@ int main(int argc, char **argv)
 
 ### `MC_SAVE_MAGIC`
 
-`macro` | [progs/minicraft/minicraft.c:52](../../progs/minicraft/minicraft.c#L52)
+`macro` | [progs/minicraft/minicraft.c:53](../../progs/minicraft/minicraft.c#L53)
 
 ```c
 #define MC_SAVE_MAGIC
@@ -281,7 +283,7 @@ int main(int argc, char **argv)
 
 ### `MC_SAVE_VERSION`
 
-`macro` | [progs/minicraft/minicraft.c:53](../../progs/minicraft/minicraft.c#L53)
+`macro` | [progs/minicraft/minicraft.c:54](../../progs/minicraft/minicraft.c#L54)
 
 ```c
 #define MC_SAVE_VERSION
@@ -293,7 +295,7 @@ int main(int argc, char **argv)
 
 ### `MC_SAVE_CRC_SEED`
 
-`macro` | [progs/minicraft/minicraft.c:54](../../progs/minicraft/minicraft.c#L54)
+`macro` | [progs/minicraft/minicraft.c:55](../../progs/minicraft/minicraft.c#L55)
 
 ```c
 #define MC_SAVE_CRC_SEED
@@ -305,7 +307,7 @@ int main(int argc, char **argv)
 
 ### `MC_CHUNK_MAGIC`
 
-`macro` | [progs/minicraft/minicraft.c:55](../../progs/minicraft/minicraft.c#L55)
+`macro` | [progs/minicraft/minicraft.c:56](../../progs/minicraft/minicraft.c#L56)
 
 ```c
 #define MC_CHUNK_MAGIC
@@ -317,7 +319,7 @@ int main(int argc, char **argv)
 
 ### `MC_CHUNK_VERSION`
 
-`macro` | [progs/minicraft/minicraft.c:56](../../progs/minicraft/minicraft.c#L56)
+`macro` | [progs/minicraft/minicraft.c:57](../../progs/minicraft/minicraft.c#L57)
 
 ```c
 #define MC_CHUNK_VERSION
@@ -329,7 +331,7 @@ int main(int argc, char **argv)
 
 ### `MC_EYE`
 
-`macro` | [progs/minicraft/minicraft.c:59](../../progs/minicraft/minicraft.c#L59)
+`macro` | [progs/minicraft/minicraft.c:60](../../progs/minicraft/minicraft.c#L60)
 
 ```c
 #define MC_EYE
@@ -343,7 +345,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_GRAV`
 
-`macro` | [progs/minicraft/minicraft.c:60](../../progs/minicraft/minicraft.c#L60)
+`macro` | [progs/minicraft/minicraft.c:61](../../progs/minicraft/minicraft.c#L61)
 
 ```c
 #define MC_GRAV
@@ -355,7 +357,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_JUMP`
 
-`macro` | [progs/minicraft/minicraft.c:61](../../progs/minicraft/minicraft.c#L61)
+`macro` | [progs/minicraft/minicraft.c:62](../../progs/minicraft/minicraft.c#L62)
 
 ```c
 #define MC_JUMP
@@ -367,7 +369,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_MAXFALL`
 
-`macro` | [progs/minicraft/minicraft.c:62](../../progs/minicraft/minicraft.c#L62)
+`macro` | [progs/minicraft/minicraft.c:63](../../progs/minicraft/minicraft.c#L63)
 
 ```c
 #define MC_MAXFALL
@@ -379,7 +381,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_SPEED`
 
-`macro` | [progs/minicraft/minicraft.c:63](../../progs/minicraft/minicraft.c#L63)
+`macro` | [progs/minicraft/minicraft.c:64](../../progs/minicraft/minicraft.c#L64)
 
 ```c
 #define MC_SPEED
@@ -391,7 +393,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_FLY_SPEED`
 
-`macro` | [progs/minicraft/minicraft.c:64](../../progs/minicraft/minicraft.c#L64)
+`macro` | [progs/minicraft/minicraft.c:65](../../progs/minicraft/minicraft.c#L65)
 
 ```c
 #define MC_FLY_SPEED
@@ -403,7 +405,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_SPRINT`
 
-`macro` | [progs/minicraft/minicraft.c:65](../../progs/minicraft/minicraft.c#L65)
+`macro` | [progs/minicraft/minicraft.c:66](../../progs/minicraft/minicraft.c#L66)
 
 ```c
 #define MC_SPRINT
@@ -415,7 +417,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_MOUSE`
 
-`macro` | [progs/minicraft/minicraft.c:66](../../progs/minicraft/minicraft.c#L66)
+`macro` | [progs/minicraft/minicraft.c:67](../../progs/minicraft/minicraft.c#L67)
 
 ```c
 #define MC_MOUSE
@@ -427,7 +429,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_REACH`
 
-`macro` | [progs/minicraft/minicraft.c:67](../../progs/minicraft/minicraft.c#L67)
+`macro` | [progs/minicraft/minicraft.c:68](../../progs/minicraft/minicraft.c#L68)
 
 ```c
 #define MC_REACH
@@ -439,7 +441,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_VIEW`
 
-`macro` | [progs/minicraft/minicraft.c:68](../../progs/minicraft/minicraft.c#L68)
+`macro` | [progs/minicraft/minicraft.c:69](../../progs/minicraft/minicraft.c#L69)
 
 ```c
 #define MC_VIEW
@@ -451,7 +453,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_DDA_STEPS`
 
-`macro` | [progs/minicraft/minicraft.c:69](../../progs/minicraft/minicraft.c#L69)
+`macro` | [progs/minicraft/minicraft.c:70](../../progs/minicraft/minicraft.c#L70)
 
 ```c
 #define MC_DDA_STEPS
@@ -463,7 +465,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_BREAK_MS`
 
-`macro` | [progs/minicraft/minicraft.c:70](../../progs/minicraft/minicraft.c#L70)
+`macro` | [progs/minicraft/minicraft.c:71](../../progs/minicraft/minicraft.c#L71)
 
 ```c
 #define MC_BREAK_MS
@@ -475,7 +477,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_BREAK_GRACE_MS`
 
-`macro` | [progs/minicraft/minicraft.c:71](../../progs/minicraft/minicraft.c#L71)
+`macro` | [progs/minicraft/minicraft.c:72](../../progs/minicraft/minicraft.c#L72)
 
 ```c
 #define MC_BREAK_GRACE_MS
@@ -487,7 +489,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_PLACE_MS`
 
-`macro` | [progs/minicraft/minicraft.c:72](../../progs/minicraft/minicraft.c#L72)
+`macro` | [progs/minicraft/minicraft.c:73](../../progs/minicraft/minicraft.c#L73)
 
 ```c
 #define MC_PLACE_MS
@@ -499,7 +501,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_WATER_GRAV`
 
-`macro` | [progs/minicraft/minicraft.c:73](../../progs/minicraft/minicraft.c#L73)
+`macro` | [progs/minicraft/minicraft.c:74](../../progs/minicraft/minicraft.c#L74)
 
 ```c
 #define MC_WATER_GRAV
@@ -511,7 +513,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_WATER_SINK`
 
-`macro` | [progs/minicraft/minicraft.c:74](../../progs/minicraft/minicraft.c#L74)
+`macro` | [progs/minicraft/minicraft.c:75](../../progs/minicraft/minicraft.c#L75)
 
 ```c
 #define MC_WATER_SINK
@@ -523,7 +525,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_WATER_SWIM`
 
-`macro` | [progs/minicraft/minicraft.c:75](../../progs/minicraft/minicraft.c#L75)
+`macro` | [progs/minicraft/minicraft.c:76](../../progs/minicraft/minicraft.c#L76)
 
 ```c
 #define MC_WATER_SWIM
@@ -535,7 +537,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_INV_MAX`
 
-`macro` | [progs/minicraft/minicraft.c:76](../../progs/minicraft/minicraft.c#L76)
+`macro` | [progs/minicraft/minicraft.c:77](../../progs/minicraft/minicraft.c#L77)
 
 ```c
 #define MC_INV_MAX
@@ -547,7 +549,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_PITCH_MAX`
 
-`macro` | [progs/minicraft/minicraft.c:77](../../progs/minicraft/minicraft.c#L77)
+`macro` | [progs/minicraft/minicraft.c:78](../../progs/minicraft/minicraft.c#L78)
 
 ```c
 #define MC_PITCH_MAX
@@ -559,7 +561,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_AUTOSTEP`
 
-`macro` | [progs/minicraft/minicraft.c:78](../../progs/minicraft/minicraft.c#L78)
+`macro` | [progs/minicraft/minicraft.c:79](../../progs/minicraft/minicraft.c#L79)
 
 ```c
 #define MC_AUTOSTEP
@@ -571,7 +573,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_HP_MAX`
 
-`macro` | [progs/minicraft/minicraft.c:79](../../progs/minicraft/minicraft.c#L79)
+`macro` | [progs/minicraft/minicraft.c:80](../../progs/minicraft/minicraft.c#L80)
 
 ```c
 #define MC_HP_MAX
@@ -583,7 +585,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_PIGS`
 
-`macro` | [progs/minicraft/minicraft.c:80](../../progs/minicraft/minicraft.c#L80)
+`macro` | [progs/minicraft/minicraft.c:81](../../progs/minicraft/minicraft.c#L81)
 
 ```c
 #define MC_PIGS
@@ -595,7 +597,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_CREEPS_MAX`
 
-`macro` | [progs/minicraft/minicraft.c:81](../../progs/minicraft/minicraft.c#L81)
+`macro` | [progs/minicraft/minicraft.c:82](../../progs/minicraft/minicraft.c#L82)
 
 ```c
 #define MC_CREEPS_MAX
@@ -607,7 +609,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_CREEPS_DEF`
 
-`macro` | [progs/minicraft/minicraft.c:82](../../progs/minicraft/minicraft.c#L82)
+`macro` | [progs/minicraft/minicraft.c:83](../../progs/minicraft/minicraft.c#L83)
 
 ```c
 #define MC_CREEPS_DEF
@@ -619,7 +621,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_CREEP_HP`
 
-`macro` | [progs/minicraft/minicraft.c:83](../../progs/minicraft/minicraft.c#L83)
+`macro` | [progs/minicraft/minicraft.c:84](../../progs/minicraft/minicraft.c#L84)
 
 ```c
 #define MC_CREEP_HP
@@ -631,7 +633,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_FUSE_MS`
 
-`macro` | [progs/minicraft/minicraft.c:84](../../progs/minicraft/minicraft.c#L84)
+`macro` | [progs/minicraft/minicraft.c:85](../../progs/minicraft/minicraft.c#L85)
 
 ```c
 #define MC_FUSE_MS
@@ -643,7 +645,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_BOOM_R`
 
-`macro` | [progs/minicraft/minicraft.c:85](../../progs/minicraft/minicraft.c#L85)
+`macro` | [progs/minicraft/minicraft.c:86](../../progs/minicraft/minicraft.c#L86)
 
 ```c
 #define MC_BOOM_R
@@ -655,7 +657,7 @@ Tunables: every magic lives here, never scattered in logic.
 
 ### `MC_CREEP_SENSE`
 
-`macro` | [progs/minicraft/minicraft.c:88](../../progs/minicraft/minicraft.c#L88)
+`macro` | [progs/minicraft/minicraft.c:89](../../progs/minicraft/minicraft.c#L89)
 
 ```c
 #define MC_CREEP_SENSE
@@ -669,7 +671,7 @@ Creeper senses: 3D range, vertical gate (no oler al que vuela alto), fuse only o
 
 ### `MC_CREEP_DZ_MAX`
 
-`macro` | [progs/minicraft/minicraft.c:89](../../progs/minicraft/minicraft.c#L89)
+`macro` | [progs/minicraft/minicraft.c:90](../../progs/minicraft/minicraft.c#L90)
 
 ```c
 #define MC_CREEP_DZ_MAX
@@ -681,7 +683,7 @@ Creeper senses: 3D range, vertical gate (no oler al que vuela alto), fuse only o
 
 ### `MC_CREEP_FUSE_D`
 
-`macro` | [progs/minicraft/minicraft.c:90](../../progs/minicraft/minicraft.c#L90)
+`macro` | [progs/minicraft/minicraft.c:91](../../progs/minicraft/minicraft.c#L91)
 
 ```c
 #define MC_CREEP_FUSE_D
@@ -693,7 +695,7 @@ Creeper senses: 3D range, vertical gate (no oler al que vuela alto), fuse only o
 
 ### `MC_CREEP_DEFUSE_D`
 
-`macro` | [progs/minicraft/minicraft.c:91](../../progs/minicraft/minicraft.c#L91)
+`macro` | [progs/minicraft/minicraft.c:92](../../progs/minicraft/minicraft.c#L92)
 
 ```c
 #define MC_CREEP_DEFUSE_D
@@ -705,7 +707,7 @@ Creeper senses: 3D range, vertical gate (no oler al que vuela alto), fuse only o
 
 ### `MC_RESPAWN_MS`
 
-`macro` | [progs/minicraft/minicraft.c:98](../../progs/minicraft/minicraft.c#L98)
+`macro` | [progs/minicraft/minicraft.c:99](../../progs/minicraft/minicraft.c#L99)
 
 ```c
 #define MC_RESPAWN_MS
@@ -719,7 +721,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_CREEP_NIGHT_MS`
 
-`macro` | [progs/minicraft/minicraft.c:99](../../progs/minicraft/minicraft.c#L99)
+`macro` | [progs/minicraft/minicraft.c:100](../../progs/minicraft/minicraft.c#L100)
 
 ```c
 #define MC_CREEP_NIGHT_MS
@@ -731,7 +733,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_PIG_DAY_MS`
 
-`macro` | [progs/minicraft/minicraft.c:100](../../progs/minicraft/minicraft.c#L100)
+`macro` | [progs/minicraft/minicraft.c:101](../../progs/minicraft/minicraft.c#L101)
 
 ```c
 #define MC_PIG_DAY_MS
@@ -743,7 +745,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_NIGHT_LIGHT`
 
-`macro` | [progs/minicraft/minicraft.c:101](../../progs/minicraft/minicraft.c#L101)
+`macro` | [progs/minicraft/minicraft.c:102](../../progs/minicraft/minicraft.c#L102)
 
 ```c
 #define MC_NIGHT_LIGHT
@@ -755,7 +757,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_CREEP_SEP_D`
 
-`macro` | [progs/minicraft/minicraft.c:102](../../progs/minicraft/minicraft.c#L102)
+`macro` | [progs/minicraft/minicraft.c:103](../../progs/minicraft/minicraft.c#L103)
 
 ```c
 #define MC_CREEP_SEP_D
@@ -767,7 +769,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_PORK_HEAL`
 
-`macro` | [progs/minicraft/minicraft.c:103](../../progs/minicraft/minicraft.c#L103)
+`macro` | [progs/minicraft/minicraft.c:104](../../progs/minicraft/minicraft.c#L104)
 
 ```c
 #define MC_PORK_HEAL
@@ -779,7 +781,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_HUNGER_MAX`
 
-`macro` | [progs/minicraft/minicraft.c:104](../../progs/minicraft/minicraft.c#L104)
+`macro` | [progs/minicraft/minicraft.c:105](../../progs/minicraft/minicraft.c#L105)
 
 ```c
 #define MC_HUNGER_MAX
@@ -791,7 +793,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_HUNGER_MS`
 
-`macro` | [progs/minicraft/minicraft.c:105](../../progs/minicraft/minicraft.c#L105)
+`macro` | [progs/minicraft/minicraft.c:106](../../progs/minicraft/minicraft.c#L106)
 
 ```c
 #define MC_HUNGER_MS
@@ -803,7 +805,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_PIG_HP`
 
-`macro` | [progs/minicraft/minicraft.c:106](../../progs/minicraft/minicraft.c#L106)
+`macro` | [progs/minicraft/minicraft.c:107](../../progs/minicraft/minicraft.c#L107)
 
 ```c
 #define MC_PIG_HP
@@ -815,7 +817,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_PIG_HURT_MS`
 
-`macro` | [progs/minicraft/minicraft.c:107](../../progs/minicraft/minicraft.c#L107)
+`macro` | [progs/minicraft/minicraft.c:108](../../progs/minicraft/minicraft.c#L108)
 
 ```c
 #define MC_PIG_HURT_MS
@@ -827,7 +829,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_DAY_MS`
 
-`macro` | [progs/minicraft/minicraft.c:108](../../progs/minicraft/minicraft.c#L108)
+`macro` | [progs/minicraft/minicraft.c:109](../../progs/minicraft/minicraft.c#L109)
 
 ```c
 #define MC_DAY_MS
@@ -839,7 +841,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_SAVE_SECS`
 
-`macro` | [progs/minicraft/minicraft.c:109](../../progs/minicraft/minicraft.c#L109)
+`macro` | [progs/minicraft/minicraft.c:110](../../progs/minicraft/minicraft.c#L110)
 
 ```c
 #define MC_SAVE_SECS
@@ -851,7 +853,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_BAYER_N`
 
-`macro` | [progs/minicraft/minicraft.c:110](../../progs/minicraft/minicraft.c#L110)
+`macro` | [progs/minicraft/minicraft.c:111](../../progs/minicraft/minicraft.c#L111)
 
 ```c
 #define MC_BAYER_N
@@ -863,7 +865,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_H_BASE`
 
-`macro` | [progs/minicraft/minicraft.c:111](../../progs/minicraft/minicraft.c#L111)
+`macro` | [progs/minicraft/minicraft.c:112](../../progs/minicraft/minicraft.c#L112)
 
 ```c
 #define MC_H_BASE
@@ -875,7 +877,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_H_WT_DET`
 
-`macro` | [progs/minicraft/minicraft.c:112](../../progs/minicraft/minicraft.c#L112)
+`macro` | [progs/minicraft/minicraft.c:113](../../progs/minicraft/minicraft.c#L113)
 
 ```c
 #define MC_H_WT_DET
@@ -887,7 +889,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_H_WT_MID`
 
-`macro` | [progs/minicraft/minicraft.c:113](../../progs/minicraft/minicraft.c#L113)
+`macro` | [progs/minicraft/minicraft.c:114](../../progs/minicraft/minicraft.c#L114)
 
 ```c
 #define MC_H_WT_MID
@@ -899,7 +901,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `MC_H_WT_COARSE`
 
-`macro` | [progs/minicraft/minicraft.c:114](../../progs/minicraft/minicraft.c#L114)
+`macro` | [progs/minicraft/minicraft.c:115](../../progs/minicraft/minicraft.c#L115)
 
 ```c
 #define MC_H_WT_COARSE
@@ -911,7 +913,7 @@ Dead mobs come back after MC_RESPAWN_MS; at night (day_light below MC_NIGHT_LIGH
 
 ### `SC_ESC`
 
-`macro` | [progs/minicraft/minicraft.c:117](../../progs/minicraft/minicraft.c#L117)
+`macro` | [progs/minicraft/minicraft.c:118](../../progs/minicraft/minicraft.c#L118)
 
 ```c
 #define SC_ESC
@@ -925,7 +927,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_1`
 
-`macro` | [progs/minicraft/minicraft.c:118](../../progs/minicraft/minicraft.c#L118)
+`macro` | [progs/minicraft/minicraft.c:119](../../progs/minicraft/minicraft.c#L119)
 
 ```c
 #define SC_1
@@ -937,7 +939,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_9`
 
-`macro` | [progs/minicraft/minicraft.c:119](../../progs/minicraft/minicraft.c#L119)
+`macro` | [progs/minicraft/minicraft.c:120](../../progs/minicraft/minicraft.c#L120)
 
 ```c
 #define SC_9
@@ -949,7 +951,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_Q`
 
-`macro` | [progs/minicraft/minicraft.c:120](../../progs/minicraft/minicraft.c#L120)
+`macro` | [progs/minicraft/minicraft.c:121](../../progs/minicraft/minicraft.c#L121)
 
 ```c
 #define SC_Q
@@ -961,7 +963,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_W`
 
-`macro` | [progs/minicraft/minicraft.c:121](../../progs/minicraft/minicraft.c#L121)
+`macro` | [progs/minicraft/minicraft.c:122](../../progs/minicraft/minicraft.c#L122)
 
 ```c
 #define SC_W
@@ -973,7 +975,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_E`
 
-`macro` | [progs/minicraft/minicraft.c:122](../../progs/minicraft/minicraft.c#L122)
+`macro` | [progs/minicraft/minicraft.c:123](../../progs/minicraft/minicraft.c#L123)
 
 ```c
 #define SC_E
@@ -985,7 +987,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_R`
 
-`macro` | [progs/minicraft/minicraft.c:123](../../progs/minicraft/minicraft.c#L123)
+`macro` | [progs/minicraft/minicraft.c:124](../../progs/minicraft/minicraft.c#L124)
 
 ```c
 #define SC_R
@@ -997,7 +999,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_T`
 
-`macro` | [progs/minicraft/minicraft.c:124](../../progs/minicraft/minicraft.c#L124)
+`macro` | [progs/minicraft/minicraft.c:125](../../progs/minicraft/minicraft.c#L125)
 
 ```c
 #define SC_T
@@ -1009,7 +1011,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_U`
 
-`macro` | [progs/minicraft/minicraft.c:125](../../progs/minicraft/minicraft.c#L125)
+`macro` | [progs/minicraft/minicraft.c:126](../../progs/minicraft/minicraft.c#L126)
 
 ```c
 #define SC_U
@@ -1021,7 +1023,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_I`
 
-`macro` | [progs/minicraft/minicraft.c:126](../../progs/minicraft/minicraft.c#L126)
+`macro` | [progs/minicraft/minicraft.c:127](../../progs/minicraft/minicraft.c#L127)
 
 ```c
 #define SC_I
@@ -1033,7 +1035,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_O`
 
-`macro` | [progs/minicraft/minicraft.c:127](../../progs/minicraft/minicraft.c#L127)
+`macro` | [progs/minicraft/minicraft.c:128](../../progs/minicraft/minicraft.c#L128)
 
 ```c
 #define SC_O
@@ -1045,7 +1047,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_P`
 
-`macro` | [progs/minicraft/minicraft.c:128](../../progs/minicraft/minicraft.c#L128)
+`macro` | [progs/minicraft/minicraft.c:129](../../progs/minicraft/minicraft.c#L129)
 
 ```c
 #define SC_P
@@ -1057,7 +1059,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_J`
 
-`macro` | [progs/minicraft/minicraft.c:129](../../progs/minicraft/minicraft.c#L129)
+`macro` | [progs/minicraft/minicraft.c:130](../../progs/minicraft/minicraft.c#L130)
 
 ```c
 #define SC_J
@@ -1069,7 +1071,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_A`
 
-`macro` | [progs/minicraft/minicraft.c:130](../../progs/minicraft/minicraft.c#L130)
+`macro` | [progs/minicraft/minicraft.c:131](../../progs/minicraft/minicraft.c#L131)
 
 ```c
 #define SC_A
@@ -1081,7 +1083,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_S`
 
-`macro` | [progs/minicraft/minicraft.c:131](../../progs/minicraft/minicraft.c#L131)
+`macro` | [progs/minicraft/minicraft.c:132](../../progs/minicraft/minicraft.c#L132)
 
 ```c
 #define SC_S
@@ -1093,7 +1095,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_D`
 
-`macro` | [progs/minicraft/minicraft.c:132](../../progs/minicraft/minicraft.c#L132)
+`macro` | [progs/minicraft/minicraft.c:133](../../progs/minicraft/minicraft.c#L133)
 
 ```c
 #define SC_D
@@ -1105,7 +1107,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_F`
 
-`macro` | [progs/minicraft/minicraft.c:133](../../progs/minicraft/minicraft.c#L133)
+`macro` | [progs/minicraft/minicraft.c:134](../../progs/minicraft/minicraft.c#L134)
 
 ```c
 #define SC_F
@@ -1117,7 +1119,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_G`
 
-`macro` | [progs/minicraft/minicraft.c:134](../../progs/minicraft/minicraft.c#L134)
+`macro` | [progs/minicraft/minicraft.c:135](../../progs/minicraft/minicraft.c#L135)
 
 ```c
 #define SC_G
@@ -1129,7 +1131,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_K`
 
-`macro` | [progs/minicraft/minicraft.c:135](../../progs/minicraft/minicraft.c#L135)
+`macro` | [progs/minicraft/minicraft.c:136](../../progs/minicraft/minicraft.c#L136)
 
 ```c
 #define SC_K
@@ -1141,7 +1143,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_L`
 
-`macro` | [progs/minicraft/minicraft.c:136](../../progs/minicraft/minicraft.c#L136)
+`macro` | [progs/minicraft/minicraft.c:137](../../progs/minicraft/minicraft.c#L137)
 
 ```c
 #define SC_L
@@ -1153,7 +1155,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_C`
 
-`macro` | [progs/minicraft/minicraft.c:137](../../progs/minicraft/minicraft.c#L137)
+`macro` | [progs/minicraft/minicraft.c:138](../../progs/minicraft/minicraft.c#L138)
 
 ```c
 #define SC_C
@@ -1165,7 +1167,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_V`
 
-`macro` | [progs/minicraft/minicraft.c:138](../../progs/minicraft/minicraft.c#L138)
+`macro` | [progs/minicraft/minicraft.c:139](../../progs/minicraft/minicraft.c#L139)
 
 ```c
 #define SC_V
@@ -1177,7 +1179,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_B`
 
-`macro` | [progs/minicraft/minicraft.c:139](../../progs/minicraft/minicraft.c#L139)
+`macro` | [progs/minicraft/minicraft.c:140](../../progs/minicraft/minicraft.c#L140)
 
 ```c
 #define SC_B
@@ -1189,7 +1191,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_N`
 
-`macro` | [progs/minicraft/minicraft.c:140](../../progs/minicraft/minicraft.c#L140)
+`macro` | [progs/minicraft/minicraft.c:141](../../progs/minicraft/minicraft.c#L141)
 
 ```c
 #define SC_N
@@ -1201,7 +1203,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_ENTER`
 
-`macro` | [progs/minicraft/minicraft.c:141](../../progs/minicraft/minicraft.c#L141)
+`macro` | [progs/minicraft/minicraft.c:142](../../progs/minicraft/minicraft.c#L142)
 
 ```c
 #define SC_ENTER
@@ -1213,7 +1215,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_BACK`
 
-`macro` | [progs/minicraft/minicraft.c:142](../../progs/minicraft/minicraft.c#L142)
+`macro` | [progs/minicraft/minicraft.c:143](../../progs/minicraft/minicraft.c#L143)
 
 ```c
 #define SC_BACK
@@ -1225,7 +1227,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_0`
 
-`macro` | [progs/minicraft/minicraft.c:143](../../progs/minicraft/minicraft.c#L143)
+`macro` | [progs/minicraft/minicraft.c:144](../../progs/minicraft/minicraft.c#L144)
 
 ```c
 #define SC_0
@@ -1237,7 +1239,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `MC_SEED_MAX`
 
-`macro` | [progs/minicraft/minicraft.c:144](../../progs/minicraft/minicraft.c#L144)
+`macro` | [progs/minicraft/minicraft.c:145](../../progs/minicraft/minicraft.c#L145)
 
 ```c
 #define MC_SEED_MAX
@@ -1249,7 +1251,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `MC_KBD_SEQ_SPINS`
 
-`macro` | [progs/minicraft/minicraft.c:145](../../progs/minicraft/minicraft.c#L145)
+`macro` | [progs/minicraft/minicraft.c:146](../../progs/minicraft/minicraft.c#L146)
 
 ```c
 #define MC_KBD_SEQ_SPINS
@@ -1261,7 +1263,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_SPACE`
 
-`macro` | [progs/minicraft/minicraft.c:146](../../progs/minicraft/minicraft.c#L146)
+`macro` | [progs/minicraft/minicraft.c:147](../../progs/minicraft/minicraft.c#L147)
 
 ```c
 #define SC_SPACE
@@ -1273,7 +1275,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_LSHIFT`
 
-`macro` | [progs/minicraft/minicraft.c:147](../../progs/minicraft/minicraft.c#L147)
+`macro` | [progs/minicraft/minicraft.c:148](../../progs/minicraft/minicraft.c#L148)
 
 ```c
 #define SC_LSHIFT
@@ -1285,7 +1287,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_RSHIFT`
 
-`macro` | [progs/minicraft/minicraft.c:148](../../progs/minicraft/minicraft.c#L148)
+`macro` | [progs/minicraft/minicraft.c:149](../../progs/minicraft/minicraft.c#L149)
 
 ```c
 #define SC_RSHIFT
@@ -1297,7 +1299,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SC_CTRL`
 
-`macro` | [progs/minicraft/minicraft.c:149](../../progs/minicraft/minicraft.c#L149)
+`macro` | [progs/minicraft/minicraft.c:150](../../progs/minicraft/minicraft.c#L150)
 
 ```c
 #define SC_CTRL
@@ -1309,7 +1311,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `EXT_UP`
 
-`macro` | [progs/minicraft/minicraft.c:150](../../progs/minicraft/minicraft.c#L150)
+`macro` | [progs/minicraft/minicraft.c:151](../../progs/minicraft/minicraft.c#L151)
 
 ```c
 #define EXT_UP
@@ -1321,7 +1323,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `EXT_DOWN`
 
-`macro` | [progs/minicraft/minicraft.c:151](../../progs/minicraft/minicraft.c#L151)
+`macro` | [progs/minicraft/minicraft.c:152](../../progs/minicraft/minicraft.c#L152)
 
 ```c
 #define EXT_DOWN
@@ -1333,7 +1335,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `EXT_LEFT`
 
-`macro` | [progs/minicraft/minicraft.c:152](../../progs/minicraft/minicraft.c#L152)
+`macro` | [progs/minicraft/minicraft.c:153](../../progs/minicraft/minicraft.c#L153)
 
 ```c
 #define EXT_LEFT
@@ -1345,7 +1347,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `EXT_RIGHT`
 
-`macro` | [progs/minicraft/minicraft.c:153](../../progs/minicraft/minicraft.c#L153)
+`macro` | [progs/minicraft/minicraft.c:154](../../progs/minicraft/minicraft.c#L154)
 
 ```c
 #define EXT_RIGHT
@@ -1357,7 +1359,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `EXT_F11`
 
-`macro` | [progs/minicraft/minicraft.c:154](../../progs/minicraft/minicraft.c#L154)
+`macro` | [progs/minicraft/minicraft.c:155](../../progs/minicraft/minicraft.c#L155)
 
 ```c
 #define EXT_F11
@@ -1369,7 +1371,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `MOB_PIG`
 
-`macro` | [progs/minicraft/minicraft.c:308](../../progs/minicraft/minicraft.c#L308)
+`macro` | [progs/minicraft/minicraft.c:309](../../progs/minicraft/minicraft.c#L309)
 
 ```c
 #define MOB_PIG
@@ -1381,7 +1383,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `MOB_CREEP`
 
-`macro` | [progs/minicraft/minicraft.c:309](../../progs/minicraft/minicraft.c#L309)
+`macro` | [progs/minicraft/minicraft.c:310](../../progs/minicraft/minicraft.c#L310)
 
 ```c
 #define MOB_CREEP
@@ -1393,7 +1395,7 @@ Named scancodes (Set 1): no bare 0x11/0x01 in logic.
 
 ### `SER_STASH_CAP`
 
-`macro` | [progs/minicraft/minicraft.c:369](../../progs/minicraft/minicraft.c#L369)
+`macro` | [progs/minicraft/minicraft.c:370](../../progs/minicraft/minicraft.c#L370)
 
 ```c
 #define SER_STASH_CAP
@@ -1409,7 +1411,7 @@ GETC_RAW consumes with no peek, so non-ESC bytes skipped in game wait here in or
 
 ### `MC_VORO_DESERT_CELL`
 
-`macro` | [progs/minicraft/minicraft.c:858](../../progs/minicraft/minicraft.c#L858)
+`macro` | [progs/minicraft/minicraft.c:859](../../progs/minicraft/minicraft.c#L859)
 
 ```c
 #define MC_VORO_DESERT_CELL
@@ -1425,7 +1427,7 @@ Position-pure from (x, y, seed): identical on regen, O(1) per column, no allocat
 
 ### `MC_VORO_SNOW_CELL`
 
-`macro` | [progs/minicraft/minicraft.c:859](../../progs/minicraft/minicraft.c#L859)
+`macro` | [progs/minicraft/minicraft.c:860](../../progs/minicraft/minicraft.c#L860)
 
 ```c
 #define MC_VORO_SNOW_CELL
@@ -1437,7 +1439,7 @@ Position-pure from (x, y, seed): identical on regen, O(1) per column, no allocat
 
 ### `MC_LEGACY_WORLD`
 
-`macro` | [progs/minicraft/minicraft.c:2916](../../progs/minicraft/minicraft.c#L2916)
+`macro` | [progs/minicraft/minicraft.c:2917](../../progs/minicraft/minicraft.c#L2917)
 
 ```c
 #define MC_LEGACY_WORLD

@@ -43,7 +43,7 @@ flowchart LR
 
 ### `usbhid_dev_t`
 
-`struct` | [drivers/usbhid.c:40](../../drivers/usbhid.c#L40)
+`struct` | [drivers/usbhid.c:41](../../drivers/usbhid.c#L41)
 
 ```c
 typedef struct
@@ -59,7 +59,7 @@ Docstring: A claimed HID interface: the device record, the endpoint index that s
 
 ### `usbhid_set1_from_usage`
 
-`function` | [drivers/usbhid.c:117](../../drivers/usbhid.c#L117)
+`function` | [drivers/usbhid.c:118](../../drivers/usbhid.c#L118)
 
 ```c
 int usbhid_set1_from_usage(unsigned usage, unsigned char *sc, int *e0)
@@ -93,7 +93,7 @@ left-hand twins. Both decisions live here so no caller has to know them.
 
 ### `usbhid_kbd_scancodes`
 
-`function` | [drivers/usbhid.c:206](../../drivers/usbhid.c#L206)
+`function` | [drivers/usbhid.c:207](../../drivers/usbhid.c#L207)
 
 ```c
 int usbhid_kbd_scancodes(const unsigned char prev[HID_KBD_REPORT_LEN], const unsigned char cur[HID_KBD_REPORT_LEN], unsigned char *out, int max)
@@ -131,7 +131,7 @@ than max only when the report produced no events.
 
 ### `usbhid_mouse_decode`
 
-`function` | [drivers/usbhid.c:241](../../drivers/usbhid.c#L241)
+`function` | [drivers/usbhid.c:242](../../drivers/usbhid.c#L242)
 
 ```c
 void usbhid_mouse_decode(const unsigned char prev[HID_MOUSE_REPORT_LEN], const unsigned char cur[HID_MOUSE_REPORT_LEN], int *dx, int *dy, int *buttons, int *wheel)
@@ -160,7 +160,7 @@ Pure, for the same reason. dx and dy are raw report deltas; the caller applies t
 
 ### `usbhid_keyboard_present`
 
-`function` | [drivers/usbhid.c:256](../../drivers/usbhid.c#L256)
+`function` | [drivers/usbhid.c:257](../../drivers/usbhid.c#L257)
 
 ```c
 int usbhid_keyboard_present(void)
@@ -178,7 +178,7 @@ Docstring: True when a USB keyboard is driving the input path, so the keyboard d
 
 ### `usbhid_mouse_present`
 
-`function` | [drivers/usbhid.c:263](../../drivers/usbhid.c#L263)
+`function` | [drivers/usbhid.c:264](../../drivers/usbhid.c#L264)
 
 ```c
 int usbhid_mouse_present(void)
@@ -196,7 +196,7 @@ Docstring: True when a USB mouse is driving mouse_state.
 
 ### `usbhid_counters`
 
-`function` | [drivers/usbhid.c:270](../../drivers/usbhid.c#L270)
+`function` | [drivers/usbhid.c:271](../../drivers/usbhid.c#L271)
 
 ```c
 void usbhid_counters(usbhid_counters_t *out)
@@ -218,7 +218,7 @@ Docstring: Snapshot the counters.
 
 ### `usbhid_press_kbd_report`
 
-`function` | [drivers/usbhid.c:274](../../drivers/usbhid.c#L274)
+`function` | [drivers/usbhid.c:275](../../drivers/usbhid.c#L275)
 
 ```c
 int usbhid_press_kbd_report(const unsigned char report[HID_KBD_REPORT_LEN])
@@ -246,7 +246,7 @@ Uses the first claimed keyboard's stored previous report and updates it. Returns
 
 ### `usbhid_init`
 
-`function` | [drivers/usbhid.c:384](../../drivers/usbhid.c#L384)
+`function` | [drivers/usbhid.c:385](../../drivers/usbhid.c#L385)
 
 ```c
 int usbhid_init(void)
@@ -268,7 +268,7 @@ Returns the number of HID interfaces claimed, which is 0 on a machine with no HI
 
 ### `usbhid_poll_keyboard`
 
-`function` | [drivers/usbhid.c:485](../../drivers/usbhid.c#L485)
+`function` | [drivers/usbhid.c:486](../../drivers/usbhid.c#L486)
 
 ```c
 int usbhid_poll_keyboard(void)
@@ -290,7 +290,7 @@ One report per call; returns 1 when a report was processed.
 
 ### `usbhid_poll_mouse`
 
-`function` | [drivers/usbhid.c:493](../../drivers/usbhid.c#L493)
+`function` | [drivers/usbhid.c:494](../../drivers/usbhid.c#L494)
 
 ```c
 int usbhid_poll_mouse(void)
@@ -312,7 +312,7 @@ One report per call; returns 1 when a report was processed.
 
 ### `usbhid_poll`
 
-`function` | [drivers/usbhid.c:501](../../drivers/usbhid.c#L501)
+`function` | [drivers/usbhid.c:502](../../drivers/usbhid.c#L502)
 
 ```c
 int usbhid_poll(void)
@@ -336,7 +336,7 @@ Returns the reports handled.
 
 ### `USBHID_MAX_DEVS`
 
-`macro` | [drivers/usbhid.c:35](../../drivers/usbhid.c#L35)
+`macro` | [drivers/usbhid.c:36](../../drivers/usbhid.c#L36)
 
 ```c
 #define USBHID_MAX_DEVS
@@ -350,7 +350,7 @@ Returns the reports handled.
 
 ### `USBHID_INTERVAL`
 
-`macro` | [drivers/usbhid.c:55](../../drivers/usbhid.c#L55)
+`macro` | [drivers/usbhid.c:56](../../drivers/usbhid.c#L56)
 
 ```c
 #define USBHID_INTERVAL
@@ -366,7 +366,7 @@ One frame at high speed, one millisecond at full speed: the smallest values that
 
 ### `USBHID_MAX_SCANCODES`
 
-`macro` | [drivers/usbhid.c:204](../../drivers/usbhid.c#L204)
+`macro` | [drivers/usbhid.c:205](../../drivers/usbhid.c#L205)
 
 ```c
 #define USBHID_MAX_SCANCODES

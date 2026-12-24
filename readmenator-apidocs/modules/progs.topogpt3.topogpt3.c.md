@@ -1,6 +1,6 @@
 # `progs/topogpt3/topogpt3.c`
 
-> Source: [progs/topogpt3/topogpt3.c:1](../../progs/topogpt3/topogpt3.c#L1) | language `c` | coverage 8.7% | [API index](../index.md)
+> Source: [progs/topogpt3/topogpt3.c:1](../../progs/topogpt3/topogpt3.c#L1) | language `c` | coverage 10.1% | [API index](../index.md)
 
 ## Contents
 
@@ -483,6 +483,8 @@ extern void free(void *);
 extern void *memcpy(void *, const void *, unsigned long);
 ```
 
+/** Docstring: Memory and string functions the kernel provides (kernel/string.c). ifndef ARM64_LIBC_STRING_H define ARM64_LIBC_STRING_H include <stddef.h>
+
 **Parameters**
 
 | Name | Type | Default | Description |
@@ -492,6 +494,8 @@ extern void *memcpy(void *, const void *, unsigned long);
 | `long` | `unsigned` |  |  |
 
 **Returns:** `void *`
+
+> **Inherited:** Documentation from [`memcpy`](#memcpy) (arch/arm64/libc/string.h:5).
 
 ---
 

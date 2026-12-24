@@ -1,6 +1,6 @@
 # `headers/seccomp_bpf.h`
 
-> Source: [headers/seccomp_bpf.h:1](../../headers/seccomp_bpf.h#L1) | language `h` | coverage 13.8% | [API index](../index.md)
+> Source: [headers/seccomp_bpf.h:1](../../headers/seccomp_bpf.h#L1) | language `h` | coverage 13.6% | [API index](../index.md)
 
 Docstring: seccomp_bpf.h -- classic BPF checker and interpreter for
 
@@ -8,7 +8,7 @@ Docstring: seccomp_bpf.h -- classic BPF checker and interpreter for
 
 - **Structs:** [`sbpf_insn`](#sbpf_insn), [`sbpf_data`](#sbpf_data)
 - **Functions:** [`sbpf_check`](#sbpf_check), [`sbpf_run`](#sbpf_run), [`sbpf_action_rank`](#sbpf_action_rank)
-- **Macros:** [`SBPF_MAX_INSNS`](#sbpf_max_insns), [`SBPF_DATA_SIZE`](#sbpf_data_size), [`SBPF_MEMWORDS`](#sbpf_memwords), [`SBPF_WORD`](#sbpf_word), [`SBPF_SHIFT_MAX`](#sbpf_shift_max), [`SBPF_ERR_INVALID`](#sbpf_err_invalid), [`SBPF_RET_KILL_PROCESS`](#sbpf_ret_kill_process), [`SBPF_RET_KILL_THREAD`](#sbpf_ret_kill_thread), [`SBPF_RET_TRAP`](#sbpf_ret_trap), [`SBPF_RET_ERRNO`](#sbpf_ret_errno), [`SBPF_RET_USER_NOTIF`](#sbpf_ret_user_notif), [`SBPF_RET_TRACE`](#sbpf_ret_trace), [`SBPF_RET_LOG`](#sbpf_ret_log), [`SBPF_RET_ALLOW`](#sbpf_ret_allow), [`SBPF_RET_ACTION_FULL`](#sbpf_ret_action_full), [`SBPF_RET_DATA`](#sbpf_ret_data), [`SBPF_AUDIT_ARCH_X86_64`](#sbpf_audit_arch_x86_64), [`SBPF_CLASS`](#sbpf_class), [`SBPF_LD`](#sbpf_ld), [`SBPF_LDX`](#sbpf_ldx), [`SBPF_ST`](#sbpf_st), [`SBPF_STX`](#sbpf_stx), [`SBPF_ALU`](#sbpf_alu), [`SBPF_JMP`](#sbpf_jmp), [`SBPF_RET`](#sbpf_ret), [`SBPF_MISC`](#sbpf_misc), [`SBPF_W`](#sbpf_w), [`SBPF_IMM`](#sbpf_imm), [`SBPF_ABS`](#sbpf_abs), [`SBPF_MEM`](#sbpf_mem), [`SBPF_LEN`](#sbpf_len), [`SBPF_ADD`](#sbpf_add), [`SBPF_SUB`](#sbpf_sub), [`SBPF_MUL`](#sbpf_mul), [`SBPF_DIV`](#sbpf_div), [`SBPF_OR`](#sbpf_or), [`SBPF_AND`](#sbpf_and), [`SBPF_LSH`](#sbpf_lsh), [`SBPF_RSH`](#sbpf_rsh), [`SBPF_NEG`](#sbpf_neg), [`SBPF_MOD`](#sbpf_mod), [`SBPF_XOR`](#sbpf_xor), [`SBPF_JA`](#sbpf_ja), [`SBPF_JEQ`](#sbpf_jeq), [`SBPF_JGT`](#sbpf_jgt), [`SBPF_JGE`](#sbpf_jge), [`SBPF_JSET`](#sbpf_jset), [`SBPF_K`](#sbpf_k), [`SBPF_X`](#sbpf_x), [`SBPF_A`](#sbpf_a), [`SBPF_TAX`](#sbpf_tax), [`SBPF_TXA`](#sbpf_txa)
+- **Macros:** [`SBPF_MAX_INSNS`](#sbpf_max_insns), [`SBPF_DATA_SIZE`](#sbpf_data_size), [`SBPF_MEMWORDS`](#sbpf_memwords), [`SBPF_WORD`](#sbpf_word), [`SBPF_SHIFT_MAX`](#sbpf_shift_max), [`SBPF_ERR_INVALID`](#sbpf_err_invalid), [`SBPF_RET_KILL_PROCESS`](#sbpf_ret_kill_process), [`SBPF_RET_KILL_THREAD`](#sbpf_ret_kill_thread), [`SBPF_RET_TRAP`](#sbpf_ret_trap), [`SBPF_RET_ERRNO`](#sbpf_ret_errno), [`SBPF_RET_USER_NOTIF`](#sbpf_ret_user_notif), [`SBPF_RET_TRACE`](#sbpf_ret_trace), [`SBPF_RET_LOG`](#sbpf_ret_log), [`SBPF_RET_ALLOW`](#sbpf_ret_allow), [`SBPF_RET_ACTION_FULL`](#sbpf_ret_action_full), [`SBPF_RET_DATA`](#sbpf_ret_data), [`SBPF_AUDIT_ARCH_X86_64`](#sbpf_audit_arch_x86_64), [`SBPF_AUDIT_ARCH_AARCH64`](#sbpf_audit_arch_aarch64), [`SBPF_CLASS`](#sbpf_class), [`SBPF_LD`](#sbpf_ld), [`SBPF_LDX`](#sbpf_ldx), [`SBPF_ST`](#sbpf_st), [`SBPF_STX`](#sbpf_stx), [`SBPF_ALU`](#sbpf_alu), [`SBPF_JMP`](#sbpf_jmp), [`SBPF_RET`](#sbpf_ret), [`SBPF_MISC`](#sbpf_misc), [`SBPF_W`](#sbpf_w), [`SBPF_IMM`](#sbpf_imm), [`SBPF_ABS`](#sbpf_abs), [`SBPF_MEM`](#sbpf_mem), [`SBPF_LEN`](#sbpf_len), [`SBPF_ADD`](#sbpf_add), [`SBPF_SUB`](#sbpf_sub), [`SBPF_MUL`](#sbpf_mul), [`SBPF_DIV`](#sbpf_div), [`SBPF_OR`](#sbpf_or), [`SBPF_AND`](#sbpf_and), [`SBPF_LSH`](#sbpf_lsh), [`SBPF_RSH`](#sbpf_rsh), [`SBPF_NEG`](#sbpf_neg), [`SBPF_MOD`](#sbpf_mod), [`SBPF_XOR`](#sbpf_xor), [`SBPF_JA`](#sbpf_ja), [`SBPF_JEQ`](#sbpf_jeq), [`SBPF_JGT`](#sbpf_jgt), [`SBPF_JGE`](#sbpf_jge), [`SBPF_JSET`](#sbpf_jset), [`SBPF_K`](#sbpf_k), [`SBPF_X`](#sbpf_x), [`SBPF_A`](#sbpf_a), [`SBPF_TAX`](#sbpf_tax), [`SBPF_TXA`](#sbpf_txa)
 
 ## Type Diagram
 
@@ -57,7 +57,7 @@ struct seccomp_data: 64 bytes.
 
 ### `sbpf_check`
 
-`function` | [headers/seccomp_bpf.h:95](../../headers/seccomp_bpf.h#L95)
+`function` | [headers/seccomp_bpf.h:96](../../headers/seccomp_bpf.h#L96)
 
 ```c
 int sbpf_check(const sbpf_insn *prog, unsigned len, unsigned short *scratch);
@@ -83,7 +83,7 @@ Validate a program before it ever runs: 1..SBPF_MAX_INSNS instructions, only the
 
 ### `sbpf_run`
 
-`function` | [headers/seccomp_bpf.h:100](../../headers/seccomp_bpf.h#L100)
+`function` | [headers/seccomp_bpf.h:101](../../headers/seccomp_bpf.h#L101)
 
 ```c
 unsigned int sbpf_run(const sbpf_insn *prog, unsigned len, const sbpf_data *d);
@@ -111,7 +111,7 @@ A runtime division or modulus by a zero X returns SBPF_RET_KILL_PROCESS.
 
 ### `sbpf_action_rank`
 
-`function` | [headers/seccomp_bpf.h:104](../../headers/seccomp_bpf.h#L104)
+`function` | [headers/seccomp_bpf.h:105](../../headers/seccomp_bpf.h#L105)
 
 ```c
 int sbpf_action_rank(unsigned int action);
@@ -341,11 +341,23 @@ Seccomp return actions (high 16 bits) and the data mask.
 
 ---
 
+<a id="sbpf_audit_arch_aarch64"></a>
+
+### `SBPF_AUDIT_ARCH_AARCH64`
+
+`macro` | [headers/seccomp_bpf.h:50](../../headers/seccomp_bpf.h#L50)
+
+```c
+#define SBPF_AUDIT_ARCH_AARCH64
+```
+
+---
+
 <a id="sbpf_class"></a>
 
 ### `SBPF_CLASS`
 
-`macro` | [headers/seccomp_bpf.h:52](../../headers/seccomp_bpf.h#L52)
+`macro` | [headers/seccomp_bpf.h:53](../../headers/seccomp_bpf.h#L53)
 
 ```c
 #define SBPF_CLASS(c)
@@ -361,7 +373,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_LD`
 
-`macro` | [headers/seccomp_bpf.h:53](../../headers/seccomp_bpf.h#L53)
+`macro` | [headers/seccomp_bpf.h:54](../../headers/seccomp_bpf.h#L54)
 
 ```c
 #define SBPF_LD
@@ -373,7 +385,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_LDX`
 
-`macro` | [headers/seccomp_bpf.h:54](../../headers/seccomp_bpf.h#L54)
+`macro` | [headers/seccomp_bpf.h:55](../../headers/seccomp_bpf.h#L55)
 
 ```c
 #define SBPF_LDX
@@ -385,7 +397,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_ST`
 
-`macro` | [headers/seccomp_bpf.h:55](../../headers/seccomp_bpf.h#L55)
+`macro` | [headers/seccomp_bpf.h:56](../../headers/seccomp_bpf.h#L56)
 
 ```c
 #define SBPF_ST
@@ -397,7 +409,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_STX`
 
-`macro` | [headers/seccomp_bpf.h:56](../../headers/seccomp_bpf.h#L56)
+`macro` | [headers/seccomp_bpf.h:57](../../headers/seccomp_bpf.h#L57)
 
 ```c
 #define SBPF_STX
@@ -409,7 +421,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_ALU`
 
-`macro` | [headers/seccomp_bpf.h:57](../../headers/seccomp_bpf.h#L57)
+`macro` | [headers/seccomp_bpf.h:58](../../headers/seccomp_bpf.h#L58)
 
 ```c
 #define SBPF_ALU
@@ -421,7 +433,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_JMP`
 
-`macro` | [headers/seccomp_bpf.h:58](../../headers/seccomp_bpf.h#L58)
+`macro` | [headers/seccomp_bpf.h:59](../../headers/seccomp_bpf.h#L59)
 
 ```c
 #define SBPF_JMP
@@ -433,7 +445,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_RET`
 
-`macro` | [headers/seccomp_bpf.h:59](../../headers/seccomp_bpf.h#L59)
+`macro` | [headers/seccomp_bpf.h:60](../../headers/seccomp_bpf.h#L60)
 
 ```c
 #define SBPF_RET
@@ -445,7 +457,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_MISC`
 
-`macro` | [headers/seccomp_bpf.h:60](../../headers/seccomp_bpf.h#L60)
+`macro` | [headers/seccomp_bpf.h:61](../../headers/seccomp_bpf.h#L61)
 
 ```c
 #define SBPF_MISC
@@ -457,7 +469,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_W`
 
-`macro` | [headers/seccomp_bpf.h:61](../../headers/seccomp_bpf.h#L61)
+`macro` | [headers/seccomp_bpf.h:62](../../headers/seccomp_bpf.h#L62)
 
 ```c
 #define SBPF_W
@@ -469,7 +481,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_IMM`
 
-`macro` | [headers/seccomp_bpf.h:62](../../headers/seccomp_bpf.h#L62)
+`macro` | [headers/seccomp_bpf.h:63](../../headers/seccomp_bpf.h#L63)
 
 ```c
 #define SBPF_IMM
@@ -481,7 +493,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_ABS`
 
-`macro` | [headers/seccomp_bpf.h:63](../../headers/seccomp_bpf.h#L63)
+`macro` | [headers/seccomp_bpf.h:64](../../headers/seccomp_bpf.h#L64)
 
 ```c
 #define SBPF_ABS
@@ -493,7 +505,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_MEM`
 
-`macro` | [headers/seccomp_bpf.h:64](../../headers/seccomp_bpf.h#L64)
+`macro` | [headers/seccomp_bpf.h:65](../../headers/seccomp_bpf.h#L65)
 
 ```c
 #define SBPF_MEM
@@ -505,7 +517,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_LEN`
 
-`macro` | [headers/seccomp_bpf.h:65](../../headers/seccomp_bpf.h#L65)
+`macro` | [headers/seccomp_bpf.h:66](../../headers/seccomp_bpf.h#L66)
 
 ```c
 #define SBPF_LEN
@@ -517,7 +529,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_ADD`
 
-`macro` | [headers/seccomp_bpf.h:66](../../headers/seccomp_bpf.h#L66)
+`macro` | [headers/seccomp_bpf.h:67](../../headers/seccomp_bpf.h#L67)
 
 ```c
 #define SBPF_ADD
@@ -529,7 +541,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_SUB`
 
-`macro` | [headers/seccomp_bpf.h:67](../../headers/seccomp_bpf.h#L67)
+`macro` | [headers/seccomp_bpf.h:68](../../headers/seccomp_bpf.h#L68)
 
 ```c
 #define SBPF_SUB
@@ -541,7 +553,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_MUL`
 
-`macro` | [headers/seccomp_bpf.h:68](../../headers/seccomp_bpf.h#L68)
+`macro` | [headers/seccomp_bpf.h:69](../../headers/seccomp_bpf.h#L69)
 
 ```c
 #define SBPF_MUL
@@ -553,7 +565,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_DIV`
 
-`macro` | [headers/seccomp_bpf.h:69](../../headers/seccomp_bpf.h#L69)
+`macro` | [headers/seccomp_bpf.h:70](../../headers/seccomp_bpf.h#L70)
 
 ```c
 #define SBPF_DIV
@@ -565,7 +577,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_OR`
 
-`macro` | [headers/seccomp_bpf.h:70](../../headers/seccomp_bpf.h#L70)
+`macro` | [headers/seccomp_bpf.h:71](../../headers/seccomp_bpf.h#L71)
 
 ```c
 #define SBPF_OR
@@ -577,7 +589,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_AND`
 
-`macro` | [headers/seccomp_bpf.h:71](../../headers/seccomp_bpf.h#L71)
+`macro` | [headers/seccomp_bpf.h:72](../../headers/seccomp_bpf.h#L72)
 
 ```c
 #define SBPF_AND
@@ -589,7 +601,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_LSH`
 
-`macro` | [headers/seccomp_bpf.h:72](../../headers/seccomp_bpf.h#L72)
+`macro` | [headers/seccomp_bpf.h:73](../../headers/seccomp_bpf.h#L73)
 
 ```c
 #define SBPF_LSH
@@ -601,7 +613,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_RSH`
 
-`macro` | [headers/seccomp_bpf.h:73](../../headers/seccomp_bpf.h#L73)
+`macro` | [headers/seccomp_bpf.h:74](../../headers/seccomp_bpf.h#L74)
 
 ```c
 #define SBPF_RSH
@@ -613,7 +625,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_NEG`
 
-`macro` | [headers/seccomp_bpf.h:74](../../headers/seccomp_bpf.h#L74)
+`macro` | [headers/seccomp_bpf.h:75](../../headers/seccomp_bpf.h#L75)
 
 ```c
 #define SBPF_NEG
@@ -625,7 +637,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_MOD`
 
-`macro` | [headers/seccomp_bpf.h:75](../../headers/seccomp_bpf.h#L75)
+`macro` | [headers/seccomp_bpf.h:76](../../headers/seccomp_bpf.h#L76)
 
 ```c
 #define SBPF_MOD
@@ -637,7 +649,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_XOR`
 
-`macro` | [headers/seccomp_bpf.h:76](../../headers/seccomp_bpf.h#L76)
+`macro` | [headers/seccomp_bpf.h:77](../../headers/seccomp_bpf.h#L77)
 
 ```c
 #define SBPF_XOR
@@ -649,7 +661,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_JA`
 
-`macro` | [headers/seccomp_bpf.h:77](../../headers/seccomp_bpf.h#L77)
+`macro` | [headers/seccomp_bpf.h:78](../../headers/seccomp_bpf.h#L78)
 
 ```c
 #define SBPF_JA
@@ -661,7 +673,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_JEQ`
 
-`macro` | [headers/seccomp_bpf.h:78](../../headers/seccomp_bpf.h#L78)
+`macro` | [headers/seccomp_bpf.h:79](../../headers/seccomp_bpf.h#L79)
 
 ```c
 #define SBPF_JEQ
@@ -673,7 +685,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_JGT`
 
-`macro` | [headers/seccomp_bpf.h:79](../../headers/seccomp_bpf.h#L79)
+`macro` | [headers/seccomp_bpf.h:80](../../headers/seccomp_bpf.h#L80)
 
 ```c
 #define SBPF_JGT
@@ -685,7 +697,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_JGE`
 
-`macro` | [headers/seccomp_bpf.h:80](../../headers/seccomp_bpf.h#L80)
+`macro` | [headers/seccomp_bpf.h:81](../../headers/seccomp_bpf.h#L81)
 
 ```c
 #define SBPF_JGE
@@ -697,7 +709,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_JSET`
 
-`macro` | [headers/seccomp_bpf.h:81](../../headers/seccomp_bpf.h#L81)
+`macro` | [headers/seccomp_bpf.h:82](../../headers/seccomp_bpf.h#L82)
 
 ```c
 #define SBPF_JSET
@@ -709,7 +721,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_K`
 
-`macro` | [headers/seccomp_bpf.h:82](../../headers/seccomp_bpf.h#L82)
+`macro` | [headers/seccomp_bpf.h:83](../../headers/seccomp_bpf.h#L83)
 
 ```c
 #define SBPF_K
@@ -721,7 +733,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_X`
 
-`macro` | [headers/seccomp_bpf.h:83](../../headers/seccomp_bpf.h#L83)
+`macro` | [headers/seccomp_bpf.h:84](../../headers/seccomp_bpf.h#L84)
 
 ```c
 #define SBPF_X
@@ -733,7 +745,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_A`
 
-`macro` | [headers/seccomp_bpf.h:84](../../headers/seccomp_bpf.h#L84)
+`macro` | [headers/seccomp_bpf.h:85](../../headers/seccomp_bpf.h#L85)
 
 ```c
 #define SBPF_A
@@ -745,7 +757,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_TAX`
 
-`macro` | [headers/seccomp_bpf.h:85](../../headers/seccomp_bpf.h#L85)
+`macro` | [headers/seccomp_bpf.h:86](../../headers/seccomp_bpf.h#L86)
 
 ```c
 #define SBPF_TAX
@@ -757,7 +769,7 @@ Classic BPF opcode fields.
 
 ### `SBPF_TXA`
 
-`macro` | [headers/seccomp_bpf.h:86](../../headers/seccomp_bpf.h#L86)
+`macro` | [headers/seccomp_bpf.h:87](../../headers/seccomp_bpf.h#L87)
 
 ```c
 #define SBPF_TXA

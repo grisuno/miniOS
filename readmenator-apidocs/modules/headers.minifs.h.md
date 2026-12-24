@@ -161,7 +161,7 @@ unsigned int minifs_decompress(const void *src, unsigned int src_len, void *dst,
 void minifs_init(void);
 ```
 
-*Called by:* [`__attribute__`](kernel.c.md#__attribute__)
+*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`__attribute__`](kernel.c.md#__attribute__)
 
 ---
 
@@ -177,7 +177,7 @@ int minifs_mount(void);
 
 **Returns:** `int`
 
-*Called by:* [`__attribute__`](kernel.c.md#__attribute__)
+*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`__attribute__`](kernel.c.md#__attribute__)
 
 ---
 
@@ -193,7 +193,7 @@ int minifs_sync(void);
 
 **Returns:** `int`
 
-*Called by:* [`kfclose`](fs.kfile.c.md#kfclose)
+*Called by:* [`kfclose`](fs.kfile.c.md#kfclose), [`kfile_save_persistent`](fs.kfile.c.md#kfile_save_persistent)
 
 ---
 
@@ -209,7 +209,7 @@ int minifs_is_mounted(void);
 
 **Returns:** `int`
 
-*Called by:* [`fsimg_open_file`](fs.fsimg.c.md#fsimg_open_file), [`directory`](fs.kfile.c.md#directory), [`kfclose`](fs.kfile.c.md#kfclose), [`kfopen`](fs.kfile.c.md#kfopen), [`fs_dir_exists`](fs.vfs.c.md#fs_dir_exists), [`flows`](kernel.shell.c.md#flows), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin), [`window`](kernel.shell.c.md#window), [`spawn_image_owner`](kernel.spawn.c.md#spawn_image_owner), [`spawn_load_image`](kernel.spawn.c.md#spawn_load_image), [`view`](kernel.syscalls.c.md#view)
+*Called by:* [`fsimg_open_file`](fs.fsimg.c.md#fsimg_open_file), [`directory`](fs.kfile.c.md#directory), [`kfclose`](fs.kfile.c.md#kfclose), [`kfile_getdents64`](fs.kfile.c.md#kfile_getdents64), [`kfile_load_persistent`](fs.kfile.c.md#kfile_load_persistent), [`kfile_save_persistent`](fs.kfile.c.md#kfile_save_persistent), [`kfopen`](fs.kfile.c.md#kfopen), [`fs_dir_exists`](fs.vfs.c.md#fs_dir_exists), [`settings_poll`](kernel.settings.c.md#settings_poll), [`flows`](kernel.shell.c.md#flows), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin), [`shell_read_elf_bytes`](kernel.shell.c.md#shell_read_elf_bytes) and 4 more
 
 ---
 
@@ -232,7 +232,7 @@ int minifs_create(const char *path, unsigned short mode);
 
 **Returns:** `int`
 
-*Called by:* [`kfopen`](fs.kfile.c.md#kfopen)
+*Called by:* [`kfile_save_persistent`](fs.kfile.c.md#kfile_save_persistent), [`kfopen`](fs.kfile.c.md#kfopen)
 
 ---
 
@@ -344,7 +344,7 @@ Files only; directories refuse. An existing file dst refuses (no silent overwrit
 
 **Returns:** `int`
 
-*Called by:* [`directory`](fs.kfile.c.md#directory)
+*Called by:* [`directory`](fs.kfile.c.md#directory), [`kfile_save_persistent`](fs.kfile.c.md#kfile_save_persistent)
 
 ---
 
@@ -369,7 +369,7 @@ int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)
 
 **Returns:** `int`
 
-*Called by:* [`fsimg_read`](fs.fsimg.c.md#fsimg_read), [`kfgetc`](fs.kfile.c.md#kfgetc), [`kfread`](fs.kfile.c.md#kfread), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin), [`window`](kernel.shell.c.md#window), [`spawn_load_image`](kernel.spawn.c.md#spawn_load_image)
+*Called by:* [`fsimg_read`](fs.fsimg.c.md#fsimg_read), [`kfgetc`](fs.kfile.c.md#kfgetc), [`kfile_load_persistent`](fs.kfile.c.md#kfile_load_persistent), [`kfread`](fs.kfile.c.md#kfread), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin), [`shell_read_elf_bytes`](kernel.shell.c.md#shell_read_elf_bytes), [`spawn_load_image`](kernel.spawn.c.md#spawn_load_image)
 
 ---
 
@@ -394,7 +394,7 @@ int minifs_write(int inode_num, const void *buf, unsigned int offset, unsigned i
 
 **Returns:** `int`
 
-*Called by:* [`kfflush`](fs.kfile.c.md#kfflush)
+*Called by:* [`kfflush`](fs.kfile.c.md#kfflush), [`kfile_save_persistent`](fs.kfile.c.md#kfile_save_persistent)
 
 ---
 
@@ -417,7 +417,7 @@ int minifs_truncate(int inode_num, unsigned int new_size);
 
 **Returns:** `int`
 
-*Called by:* [`kfopen`](fs.kfile.c.md#kfopen)
+*Called by:* [`kfile_save_persistent`](fs.kfile.c.md#kfile_save_persistent), [`kfopen`](fs.kfile.c.md#kfopen)
 
 ---
 
@@ -440,7 +440,7 @@ int minifs_stat(int inode_num, MiniFSInode *out);
 
 **Returns:** `int`
 
-*Called by:* [`fsimg_open_file`](fs.fsimg.c.md#fsimg_open_file), [`kfopen`](fs.kfile.c.md#kfopen), [`fs_dir_exists`](fs.vfs.c.md#fs_dir_exists), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin), [`window`](kernel.shell.c.md#window), [`spawn_image_owner`](kernel.spawn.c.md#spawn_image_owner), [`spawn_load_image`](kernel.spawn.c.md#spawn_load_image)
+*Called by:* [`fsimg_open_file`](fs.fsimg.c.md#fsimg_open_file), [`kfile_getdents64`](fs.kfile.c.md#kfile_getdents64), [`kfile_load_persistent`](fs.kfile.c.md#kfile_load_persistent), [`kfopen`](fs.kfile.c.md#kfopen), [`fs_dir_exists`](fs.vfs.c.md#fs_dir_exists), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin), [`shell_read_elf_bytes`](kernel.shell.c.md#shell_read_elf_bytes), [`spawn_image_owner`](kernel.spawn.c.md#spawn_image_owner), [`spawn_load_image`](kernel.spawn.c.md#spawn_load_image), [`sys_minios_dir_list`](kernel.syscalls_desktop.c.md#sys_minios_dir_list)
 
 ---
 
@@ -593,7 +593,7 @@ int minifs_resolve_path(const char *path);
 
 **Returns:** `int`
 
-*Called by:* [`fsimg_open_file`](fs.fsimg.c.md#fsimg_open_file), [`directory`](fs.kfile.c.md#directory), [`kfopen`](fs.kfile.c.md#kfopen), [`fs_dir_exists`](fs.vfs.c.md#fs_dir_exists), [`minifs_mkdir_p`](fs.vfs.c.md#minifs_mkdir_p), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin), [`window`](kernel.shell.c.md#window), [`spawn_image_owner`](kernel.spawn.c.md#spawn_image_owner), [`spawn_load_image`](kernel.spawn.c.md#spawn_load_image)
+*Called by:* [`fsimg_open_file`](fs.fsimg.c.md#fsimg_open_file), [`directory`](fs.kfile.c.md#directory), [`kfile_getdents64`](fs.kfile.c.md#kfile_getdents64), [`kfile_load_persistent`](fs.kfile.c.md#kfile_load_persistent), [`kfile_save_persistent`](fs.kfile.c.md#kfile_save_persistent), [`kfopen`](fs.kfile.c.md#kfopen), [`fs_dir_exists`](fs.vfs.c.md#fs_dir_exists), [`minifs_mkdir_p`](fs.vfs.c.md#minifs_mkdir_p), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin), [`shell_read_elf_bytes`](kernel.shell.c.md#shell_read_elf_bytes), [`spawn_image_owner`](kernel.spawn.c.md#spawn_image_owner), [`spawn_load_image`](kernel.spawn.c.md#spawn_load_image) and 1 more
 
 ---
 
@@ -683,7 +683,7 @@ int minifs_dir_read(int dir_inode, int index, MiniFSDirEntry *out, char *name_ou
 
 **Returns:** `int`
 
-*Called by:* [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin)
+*Called by:* [`kfile_getdents64`](fs.kfile.c.md#kfile_getdents64), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin), [`sys_minios_dir_list`](kernel.syscalls_desktop.c.md#sys_minios_dir_list)
 
 ---
 
@@ -994,7 +994,7 @@ Docstring: Filesystem usage snapshot for the mem builtin.
 | `free_i` | `unsigned int *` |  |  |
 | `total_i` | `unsigned int *` |  |  |
 
-*Called by:* [`view`](kernel.syscalls.c.md#view)
+*Called by:* [`view`](kernel.syscalls_desktop.c.md#view)
 
 ---
 

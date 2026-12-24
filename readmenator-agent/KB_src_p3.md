@@ -1,6 +1,34 @@
 # Subsystem: src (page 3 of 4)
 Previous: [KB_src_p2.md](KB_src_p2.md)
 
+## progs/src/mthreads.h
+- Doc: Minimal pthread-like threads for MiniOS ELFs (roadmap
+- Layer: utility
+- Language: h
+- Symbols:
+  - `mmutex_t` (struct, line 38)
+  - `mthread_slot_t` (struct, line 42)
+  - `mthread_t` (type_alias, line 35) `typedef int mthread_t;`
+  - `m_syscall6` (function, line 50) `static inline long m_syscall6(long n, long a, long b, long c)`
+  - `myield` (function, line 59) `static inline void myield(void)`
+  - `mfutex_wait` (function, line 63) `static inline long mfutex_wait(volatile int *addr, int val)`
+  - `mfutex_wake` (function, line 67) `static inline long mfutex_wake(volatile int *addr, int n)`
+  - `mmutex_init` (function, line 71) `static inline void mmutex_init(mmutex_t *m)`
+  - `mmutex_lock` (function, line 75) `static inline void mmutex_lock(mmutex_t *m)`
+  - `mmutex_unlock` (function, line 90) `static inline void mmutex_unlock(mmutex_t *m)`
+  - `mthread_entry` (function, line 98) `static void mthread_entry(void *p)`
+  - `mthread_create` (function, line 117) `static int mthread_create(mthread_t *t, void *(*fn)(void *), void *arg)`
+  - `mthread_join` (function, line 144) `static int mthread_join(mthread_t t, void **retval)`
+  - `MTHREADS_H` (macro, line 24) `#define MTHREADS_H`
+  - `MTHREAD_STACK_SZ` (macro, line 28) `#define MTHREAD_STACK_SZ`
+  - `MTHREAD_MAX` (macro, line 29) `#define MTHREAD_MAX`
+  - `MMUTEX_FREE` (macro, line 31) `#define MMUTEX_FREE`
+  - `MMUTEX_HELD` (macro, line 32) `#define MMUTEX_HELD`
+  - `MMUTEX_CONTENDED` (macro, line 33) `#define MMUTEX_CONTENDED`
+  - `MMUTEX_SPINS` (macro, line 34) `#define MMUTEX_SPINS`
+- Depends on: `progs/minios_abi.h`
+- Imported by: `progs/src/fptest.c`, `progs/src/scfuzz.c`, `progs/src/thdemo.c`
+
 ## progs/src/mtop.c
 - Doc: ASCII real-time system monitor for MiniOS.
 - Layer: utility
@@ -89,7 +117,7 @@ Previous: [KB_src_p2.md](KB_src_p2.md)
   - `MONO_BYTES` (macro, line 30) `#define MONO_BYTES`
   - `BUF_MS` (macro, line 32) `#define BUF_MS`
   - `F_NUM_FACTOR` (macro, line 34) `#define F_NUM_FACTOR`
-- Depends on: `kernel/string.c`, `progs/minios_abi.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`
 - Imported by: `progs/piano/piano.c`
 
 ## progs/src/pcmap.c
@@ -140,7 +168,7 @@ Previous: [KB_src_p2.md](KB_src_p2.md)
   - `PIP_MODULE_NAME` (macro, line 22) `#define PIP_MODULE_NAME`
   - `PIP_PREFIX_WORDS` (macro, line 24) `#define PIP_PREFIX_WORDS`
   - `PIP_EXEC_FAILED` (macro, line 26) `#define PIP_EXEC_FAILED`
-- Depends on: `kernel/string.c`, `progs/minios_abi.h`
+- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`
 
 ## progs/src/pollready.c
 - Doc: lmain: int v = 0; int digits = 0; while (*s >= '0' && *s <= '9') { v = v * 10 + (*s - '0'); s++...
@@ -171,7 +199,7 @@ Previous: [KB_src_p2.md](KB_src_p2.md)
   - `RATE` (macro, line 25) `#define RATE`
   - `BUF` (macro, line 26) `#define BUF`
   - `WINDOW_MS` (macro, line 27) `#define WINDOW_MS`
-- Depends on: `progs/minios_abi.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/minios_abi.h`
 
 ## progs/src/scfuzz.c
 - Doc: scfuzz: deterministic syscall fuzzer (syzkaller spirit, BDD scale).
@@ -377,6 +405,29 @@ static void sign_rotr(unsigned int *lo, un...`
   - `SG_SIG_UNBLOCK` (macro, line 45) `#define SG_SIG_UNBLOCK`
   - `SG_SA_RESTORER` (macro, line 46) `#define SG_SA_RESTORER`
 
+## progs/src/sort.c
+- Doc: command path sort: sort [-r] [-u] [-n] [file...]
+- Layer: utility
+- Language: c
+- Symbols:
+  - `sort_num` (function, line 23) `int sort_num(char *s)`
+  - `sort_cmp` (function, line 36) `int sort_cmp(char *a, char *b, int numeric)`
+  - `sort_load` (function, line 45) `int sort_load(char *name, int use_stdin, char *buf, int used)`
+  - `main` (function, line 64) `int main(int argc, char **argv)`
+  - `printf` (function, line 8) `int printf();`
+  - `strcmp` (function, line 9) `int strcmp();`
+  - `fopen` (function, line 10) `void *fopen();`
+  - `fclose` (function, line 11) `int fclose();`
+  - `fread` (function, line 12) `int fread();`
+  - `read` (function, line 13) `int read();`
+  - `putchar` (function, line 14) `int putchar();`
+  - `malloc` (function, line 15) `void *malloc();`
+  - `free` (function, line 16) `void free();`
+  - `SORT_MAX_BYTES` (macro, line 18) `#define SORT_MAX_BYTES`
+  - `SORT_MAX_LINES` (macro, line 19) `#define SORT_MAX_LINES`
+  - `SORT_CHUNK` (macro, line 20) `#define SORT_CHUNK`
+  - `SORT_FAIL` (macro, line 21) `#define SORT_FAIL`
+
 ## progs/src/spin.c
 - Layer: utility
 - Language: c
@@ -403,98 +454,47 @@ static void sign_rotr(unsigned int *lo, un...`
   - `SPIN_WLA` (macro, line 58) `#define SPIN_WLA`
   - `SPIN_WLB` (macro, line 59) `#define SPIN_WLB`
 
-## progs/src/test.c
-- Layer: testing
-- Language: c
-- Symbols:
-  - `add` (function, line 1) `int add(int a, int b)`
-  - `main` (function, line 2) `int main(void)`
-
-## progs/src/test.lua
-- Layer: testing
-- Language: lua
-- Symbols:
-  - `check` (function, line 12)
-  - `write_file` (function, line 22)
-  - `read_file` (function, line 30)
-  - `test_module_bindings` (function, line 40)
-  - `test_filesystem` (function, line 53)
-  - `test_xxhash` (function, line 70)
-  - `test_stb` (function, line 75)
-  - `test_dlmalloc` (function, line 80)
-  - `test_hello` (function, line 85)
-  - `test_ftest` (function, line 90)
-  - `test_minigcc` (function, line 95)
-  - `test_ld` (function, line 100)
-  - `test_toolchain_roundtrip` (function, line 112)
-  - `test_spawn_preserves_interpreter` (function, line 122)
-  - `test_bin_cp` (function, line 135)
-  - `test_bin_lz4` (function, line 141)
-  - `test_bin_lzss` (function, line 158)
-  - `test_bin_aes` (function, line 175)
-  - `test_bin_json` (function, line 194)
-  - `test_bin_freedom` (function, line 205)
-
-## progs/src/test.py
-- Doc: in-OS test suite for MiniOS, driven by MicroPython.
-- Layer: testing
-- Language: py
-- Symbols:
-  - `check` (function, line 15) `def check(name, cond, detail)`
-  - `safe_run` (function, line 25) `def safe_run()`
-  - `test_module_bindings` (function, line 38) `def test_module_bindings()`
-  - `test_filesystem` (function, line 56) `def test_filesystem()`
-  - `test_xxhash` (function, line 72) `def test_xxhash()`
-  - `test_stb` (function, line 77) `def test_stb()`
-  - `test_dlmalloc` (function, line 82) `def test_dlmalloc()`
-  - `test_hello` (function, line 87) `def test_hello()`
-  - `test_ftest` (function, line 92) `def test_ftest()`
-  - `test_minigcc` (function, line 97) `def test_minigcc()`
-  - `test_ld` (function, line 102) `def test_ld()`
-  - `test_toolchain_roundtrip` (function, line 119) `def test_toolchain_roundtrip()`
-  - `test_spawn_preserves_interpreter` (function, line 134) `def test_spawn_preserves_interpreter()`
-  - `test_bin_cp` (function, line 148) `def test_bin_cp()`
-  - `test_bin_lz4` (function, line 153) `def test_bin_lz4()`
-  - `test_bin_lzss` (function, line 181) `def test_bin_lzss()`
-  - `test_bin_aes` (function, line 209) `def test_bin_aes()`
-  - `test_bin_json` (function, line 239) `def test_bin_json()`
-  - `test_bin_freedom` (function, line 253) `def test_bin_freedom()`
-  - `main` (function, line 261) `def main()`
-- Depends on: `progs/lua/minios.c`
-
-## progs/src/test_all.sh
-- Doc: comprehensive non-interactive test suite for MiniOS.
-- Layer: testing
-- Language: sh
-
-## progs/src/test_py.py
-- Doc: in-OS Python checks for src/test_all.sh (docs/spec/python.md).
-- Layer: testing
-- Language: py
-- Symbols:
-  - `check` (function, line 12) `def check(name, cond)`
-  - `_asyncio_double` (function, line 79) `def _asyncio_double(n, ms)`
-  - `_asyncio_main` (function, line 84) `def _asyncio_main()`
-  - `_asyncio_wire_check` (function, line 88) `def _asyncio_wire_check(host, port)`
-  - `_one` (function, line 89) `def _one()`
-- Depends on: `kernel/time.c`, `progs/micropython/variants/minios/lib/mip.py`
-
-## progs/src/thdemo.c
-- Doc: Producer-consumer over mthreads (roadmap Phase 1, M1).
+## progs/src/tail.c
+- Doc: command path tail: tail [-n N] file...
 - Layer: utility
 - Language: c
 - Symbols:
-  - `producer` (function, line 36) `static void *producer(void *p)`
-  - `consumer` (function, line 57) `static void *consumer(void *p)`
-  - `main` (function, line 82) `int main(void)`
-  - `threads` (function, line 3) `* * Ten threads (1 main + 5 producers + 4 consumers) share one address * space through thread_spawn (MiniOS syscall...`
-  - `NPROD` (macro, line 21) `#define NPROD`
-  - `NCONS` (macro, line 22) `#define NCONS`
-  - `PER_PROD` (macro, line 23) `#define PER_PROD`
-  - `BUFSZ` (macro, line 24) `#define BUFSZ`
-  - `EXPECTED_N` (macro, line 26) `#define EXPECTED_N`
-  - `EXPECTED_SUM` (macro, line 27) `#define EXPECTED_SUM`
-- Depends on: `progs/minios_abi.h`, `progs/src/mthreads.h`
+  - `tail_parse` (function, line 27) `int tail_parse(char *s)`
+  - `tail_file` (function, line 40) `int tail_file(char *name, int limit, int use_stdin)`
+  - `main` (function, line 111) `int main(int argc, char **argv)`
+  - `lines` (function, line 2) `* Prints the last N lines (default 10) of each file. The file is read whole * into a heap buffer bounded by...`
+  - `free` (function, line 9) `void free();`
+  - `printf` (function, line 10) `int printf();`
+  - `strcmp` (function, line 11) `int strcmp();`
+  - `putchar` (function, line 12) `int putchar();`
+  - `fopen` (function, line 13) `void *fopen();`
+  - `fclose` (function, line 14) `int fclose();`
+  - `fread` (function, line 15) `int fread();`
+  - `read` (function, line 16) `int read();`
+  - `fseek` (function, line 17) `int fseek();`
+  - `ftell` (function, line 18) `int ftell();`
+  - `rewind` (function, line 19) `void rewind();`
+  - `TAIL_DEFAULT_LINES` (macro, line 21) `#define TAIL_DEFAULT_LINES`
+  - `TAIL_FAIL` (macro, line 22) `#define TAIL_FAIL`
+  - `TAIL_MAX_LINES` (macro, line 23) `#define TAIL_MAX_LINES`
+  - `TAIL_MAX_BYTES` (macro, line 24) `#define TAIL_MAX_BYTES`
+  - `TAIL_SEEK_END` (macro, line 25) `#define TAIL_SEEK_END`
+
+## progs/src/tee.c
+- Doc: command path tee: tee [-a] file...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `main` (function, line 18) `int main(int argc, char **argv)`
+  - `printf` (function, line 7) `int printf();`
+  - `fopen` (function, line 8) `void *fopen();`
+  - `fclose` (function, line 9) `int fclose();`
+  - `fwrite` (function, line 10) `int fwrite();`
+  - `read` (function, line 11) `int read();`
+  - `putchar` (function, line 12) `int putchar();`
+  - `TEE_CHUNK` (macro, line 14) `#define TEE_CHUNK`
+  - `TEE_MAX_FILES` (macro, line 15) `#define TEE_MAX_FILES`
+  - `TEE_FAIL` (macro, line 16) `#define TEE_FAIL`
 
 
 Next: [KB_src_p4.md](KB_src_p4.md)

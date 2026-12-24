@@ -1,7 +1,7 @@
 #ifndef SPINLOCK_H
 #define SPINLOCK_H
 
-#include "arch/x86/cpu_ops.h"
+#include "arch/cpu_ops.h"
 
 /* spinlock.h -- Lightweight spinlock for MiniOS kernel.
  *

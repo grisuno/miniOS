@@ -82,7 +82,7 @@ if [ "$RESET" = "1" ]; then
     rm -f "$STATE_FILE"
 fi
 
-SOURCES="kernel.c headers/arch/x86/boot/bootdefs.h net/net.c net/tls.c net/tls_x509.c net/rtl8139.c drivers/virtio_net.c drivers/pcspk.c drivers/rtc.c fs/zip.c fs/ramdisk.c fs/vfs.c fs/kfile.c kernel/redirect.c kernel/syscalls.c kernel/mm/paging.c kernel/shell.c kernel/editor.c vma.c headers/pipe.h headers/panic.h kernel/clip.c kernel/mm/cow.c arch/x86/ctx_sw.S drivers/virtio_blk.c drivers/nvme.c drivers/ahci.c drivers/block.c headers/drivers/pci.h boot/uefi_stub.c"
+SOURCES="kernel.c headers/arch/x86/boot/bootdefs.h net/net.c net/tls.c net/tls_x509.c net/rtl8139.c drivers/virtio_net.c drivers/pcspk.c drivers/rtc.c fs/zip.c fs/ramdisk.c fs/vfs.c fs/kfile.c kernel/redirect.c kernel/syscalls.c kernel/syscalls_desktop.c kernel/select.c kernel/kfd_io.c kernel/mm/paging.c kernel/shell.c kernel/editor.c vma.c headers/pipe.h headers/panic.h kernel/clip.c kernel/mm/cow.c arch/x86/ctx_sw.S drivers/virtio_blk.c drivers/nvme.c drivers/ahci.c drivers/block.c headers/drivers/pci.h boot/uefi_stub.c"
 SOURCES="$SOURCES smp.c kernel/sched.c fs/minifs.c kernel/console.c headers/rtc.h headers/sanitize.h"
 SOURCES="$SOURCES kernel/tty.c tests/test_tty.c"
 SOURCES="$SOURCES headers/ksignal.h kernel/signal.c tests/test_signal.c kernel/cred.c kernel/perm.c"
@@ -140,6 +140,7 @@ SOURCES="$SOURCES kernel/spawn.c kernel/mm/tlb.c arch/x86/tlb_nmi.S"
 # headers/kernel.h carry the contract but no mutable logic.
 SOURCES="$SOURCES headers/ldso.h headers/kernel.h"
 SOURCES="$SOURCES fs/fat32.c fs/ext4.c"
+SOURCES="$SOURCES headers/arch/x86/boot/uefi_tramp.h headers/dhcp_msg.h net/net_config.c drivers/intel_nic.c headers/settings_model.h headers/startmenu_model.h drivers/fdt.c"
 
 restore_sources() {
     local f
@@ -213,10 +214,10 @@ ip-csum-ignored | s/if (net_checksum(ip, 20) != 0) return;/if (0) return;/ | net
 tcp-ack-not-advanced | s/                    s->ack = s->rx_next;/                    s->ack = s->ack;/ | net/net.c
 rx-frame-truncated | s/    for (k = 0; k < n; k++) {/    for (k = 0; k < n - 128; k++) {/ | net/rtl8139.c
 
-nk-frame-not-composited | s/        vga_fb_blit_nk_window();/        if (0) vga_fb_blit_nk_window();/ | kernel/syscalls.c
-nk-origin-not-reported | s/            vga_fb_gfx_origin(\&o\\[0\\], \&o\\[1\\]);/            o[0] = 0; o[1] = 0;/ | kernel/syscalls.c
+nk-frame-not-composited | s/        vga_fb_blit_nk_window();/        if (0) vga_fb_blit_nk_window();/ | kernel/syscalls_desktop.c
+nk-origin-not-reported | s/            vga_fb_gfx_origin(\&o\\[0\\], \&o\\[1\\]);/            o[0] = 0; o[1] = 0;/ | kernel/syscalls_desktop.c
 mouse-silent-handshake-waits-full | s/MOUSE_SILENT_REPLY_BUDGET_MS;/MOUSE_REPLY_BUDGET_MS;/ | drivers/mouse.c
-nk-mouse-bounds-unchecked | s/    SANITIZE_RANGE(a1, 4 \\* sizeof(int));/    (void)a1;/ | kernel/syscalls.c
+nk-mouse-bounds-unchecked | s/    SANITIZE_RANGE(a1, 4 \\* sizeof(int));/    (void)a1;/ | kernel/syscalls_desktop.c
 nk-backbuf-not-mapped | s/        buf = mm_page_aligned_alloc(NK_W \\* NK_H, \\&phys);/        buf = 0;/ | kernel/mm/paging.c
 
 tls-close-notify-unrecognized | s/if (s->rec_len == 2 \\&\\& s->rec\\[1\\] == 0) {/if (s->rec_len == 2 \\&\\& s->rec\\[1\\] == 1) {/ | net/tls.c
@@ -230,6 +231,8 @@ write-pointer-check-bypassed | s/int user_range_ok(unsigned long p, unsigned lon
 vol-default-zero | s/static unsigned pcspk_volume = PCSPK_VOL_DEFAULT;/static unsigned pcspk_volume = 0;/ | drivers/pcspk.c
 vol-sign-ignored | s/if (\*s == '-') { neg = 1; s++; }/if (*s == '-') { neg = 0; s++; }/ | kernel/shell.c
 vol-garbage-accepted | s/if (!shell_parse_vol(argv\\[1\\], &v)) {/if (0) {/ | kernel/shell.c
+shell-single-quote-splits | s/if (quote == '\\\\'') {/if (0) {/ | kernel/shell.c
+crash-reported-as-not-found | s/if (ret == EFAULT) shell_report_crash(argv\\[1\\]);/if (0) return;/ | kernel/shell.c
 kill-wait-garbage-accepted | s/if (!shell_parse_pid(argv\\[1\\], 1, &pid)) {/if (0) {/ | kernel/shell.c
 mv-rename-silenced | s/r = fs_rename(src, dst);/r = -2;/ | kernel/shell.c
 tab-minifs-arg-dropped | s/if (ncomps < 32)/if (0)/ | kernel/shell.c
@@ -300,8 +303,28 @@ nvme-class-wrong | s/#define NVME_CLASS_PI 0x02u/#define NVME_CLASS_PI 0x03u/ | 
 nvme-present-inverted | s/return xnv_on;/return !xnv_on;/ | drivers/nvme.c
 nvme-nsid-zero | s/#define NVME_NSID 1u/#define NVME_NSID 0u/ | drivers/nvme.c
 nvme-opcode-read-wrong | s/#define NVME_OPC_READ 0x02u/#define NVME_OPC_READ 0x03u/ | drivers/nvme.c
+nvme-write-is-read | s/#define NVME_OPC_WRITE 0x01u/#define NVME_OPC_WRITE 0x02u/ | drivers/nvme.c
+console-user-write-drops-tail | s/        buf += n;/        buf += n + 1;/ | kernel/syscalls.c
+intel-buffers-not-returned | s/    for (; first != rx_next; first = (first + 1) % RX_COUNT) rx_fill(first);/    (void)rx_fill;/ | drivers/intel_nic.c
+intel-line-not-negotiated | s/^    negotiate();/    (void)negotiate;/ | drivers/intel_nic.c
+tcp-window-constant | s/    s->rx_window = net_tcp_window(s);/    s->rx_window = NET_SOCK_RX_BUF;/ | net/net.c
+dhcp-option-length-trusted | s/        if (size > len - n) return 0;/        (void)size;/ | headers/dhcp_msg.h
+dhcp-any-address-accepted | s/    if (!dhcp_host_ok(r->ip)) return 0;/    (void)0;/ | headers/dhcp_msg.h
+dhcp-foreign-transaction | s/    if (dhcp_get32(p + 4) != xid ||/    if (/ | headers/dhcp_msg.h
+dhcp-lease-not-adopted | s/^        adopt();/        (void)0;/ | net/net_config.c
+dhcp-dns-not-published | s/ || boot) publish_dns();/ || boot) (void)0;/ | net/net_config.c
+settings-date-keeps-day | s/^    \*day += days;/    (void)days;/ | headers/settings_model.h
+settings-int-range-ignored | s/        return set_parse_int(text, out) \&\& \*out >= d->min \&\& \*out <= d->max;/        return set_parse_int(text, out);/ | headers/settings_model.h
+settings-name-path-allowed | s/    if (\*s == '.') return 0;/    (void)s;/ | headers/settings_model.h
+settings-negative-sign-lost | s/    if (v < 0) out\[k++\] = '-';/    (void)v;/ | headers/settings_model.h
+startmenu-truncated-command-runs | s/        if (n >= cap - 1) return 0;/        if (n >= cap - 1) break;/ | headers/startmenu_model.h
+startmenu-search-case-sensitive | s/    return (c >= 'A' \&\& c <= 'Z') ? (char)(c - 'A' + 'a') : c;/    return c;/ | headers/startmenu_model.h
+startmenu-selection-off-screen | s/    if (\*sel >= \*top + rows) \*top = \*sel - rows + 1;/    (void)rows;/ | headers/startmenu_model.h
+fdt-reg-index-unchecked | s/    if (q->reg_index >= node->reg_len \/ entry) return -1;/    (void)entry;/ | drivers/fdt.c
+fdt-prefix-matches | s/        if (a\[i\] != b\[i\]) return 0;/        if (a[i] != b[i]) return b[i] == 0;/ | drivers/fdt.c
+fdt-strings-extent-unchecked | s/    if (off_strings > total || size_strings > total - off_strings) return 0;/    (void)size_strings;/ | drivers/fdt.c
 net6-branch-misclassified | s/if (etype == NET_ETHERTYPE_IPV6)/if (etype == NET_ETHERTYPE_IP)/ | net/net.c
-vnet-never-preferred | s/net_use_virtio = vnet_init() ? 1 : 0;/net_use_virtio = 0;/ | net/net.c
+vnet-never-preferred | s/    { \"virtio\", vnet_init,/    { \"virtio\", intel_nic_init,/ | net/net.c
 mmap-file-off-dropped | s/mmap_tag_file(user_mmap_cur, fino, foff)/mmap_tag_file(user_mmap_cur, fino, 0)/ | kernel/syscalls.c
 mmap-file-anon-fallback | s/if (!(mflags \\& (unsigned long)LINUX_MAP_ANONYMOUS)) {/if (0) {/ | kernel/syscalls.c
 pcache-shared-not-ro | s/mm_user_map_page(cr3, va, (unsigned long)pg, 0, 0)/mm_user_map_page(cr3, va, (unsigned long)pg, 1, 0)/ | kernel/mm/paging.c
@@ -322,8 +345,8 @@ blk-virtio-size-gate-dropped | s/if (ide_total == 0 || vblk_total == (unsigned l
 uefi-blk-guid-wrong | s/0x8E, 0x39, 0x00, 0xA0, 0xC9, 0x69, 0x72, 0x3B/0x8E, 0x39, 0x00, 0xA0, 0xC9, 0x69, 0x72, 0x3C/ | boot/uefi_stub.c
 uefi-sfs-guid-wrong | s/0x22, 0x5B, 0x4E, 0x96, 0x59, 0x64/0x22, 0x5B, 0x4E, 0x96, 0x58, 0x64/ | boot/uefi_stub.c
 uefi-kernel-name-wrong | s/L\"kernel.bin\"/L\"kernel.binx\"/ | boot/uefi_stub.c
-uefi-errbit-dropped | s/0x8000000000000005ULL/5/ | boot/uefi_stub.c
-uefi-tramp-cs-wrong | s/0x6A, 0x08, 0xB8/0x6A, 0x10, 0xB8/ | boot/uefi_stub.c
+uefi-errbit-dropped | s/(((uintn)1 << (sizeof(uintn) \* 8u - 1u)) | 5u)/5/ | boot/uefi_stub.c
+uefi-tramp-cs-wrong | s/pushq \$0x08/pushq \$0x10/ | headers/arch/x86/boot/uefi_tramp.h
 uefi-pt-flags-nops | s/| 0x83u/| 0x03u/ | boot/uefi_stub.c
 uefi-gdt-code-data | s/0x00209A0000000000ULL/0x0020920000000000ULL/ | boot/uefi_stub.c
 uefi-lba-sig-ignored | s/sec\[510\] == 0x55/sec[510] != 0x55/ | boot/uefi_stub.c
@@ -396,7 +419,7 @@ truth-gettimeofday-usec-zero | s/tv\\[1\\] = total % 1000000UL;/tv[1] = 0;/ | ke
 rwlock-writer-preference-dropped | s/if (!rw->writer \&\& rw->writers_waiting == 0) {/if (!rw->writer) {/ | kernel/sync.c
 scfuzz-address-folded | s/            h = sc_fold(h, (unsigned long)(p > 0 ? 1u : 0u));/            h = sc_fold(h, (unsigned long)p);/ | progs/src/scfuzz.c
 scfuzz-align-check-dropped | s/            h = sc_fold(h, (unsigned long)(p > 0 \&\& (p \& (SC_PAGE - 1)) == 0 ? 1u : 0u));/            (void)0;/ | progs/src/scfuzz.c
-freedomui-http-scheme-ignored | s/    if (fui_is_http_scheme(argv\[qi\])) {/    if (0) {/ | progs/freedomui/freedomui_minios.c
+freedomui-http-scheme-ignored | s/    if (fui_is_http_scheme(input)) {/    if (0) {/ | progs/freedomui/freedomui_minios.c
 freedomui-scheme-case-lost | s/        if (a >= 'A' \&\& a <= 'Z') {/        if (0) {/ | progs/freedomui/freedomui_minios.c
 freedomui-https-scheme-ignored | s/    if (fui_has_scheme(url, \"https:\/\/\")) {/    if (0) {/ | progs/freedomui/freedomui_minios.c
 cvm-sprintf-cap-clamped | s/    k.cap = (size_t)-1;/    k.cap = 1;/ | kernel/cvm_host.c
@@ -430,18 +453,20 @@ lxabi-cleartid-lost | s/        \*(volatile int \*)(unsigned long)self->clear_ch
 lxabi-kstack-free-off-by-one | s/    idx = (int)(off \/ KSTACK_SZ) - 1;/    idx = (int)(off \/ KSTACK_SZ);/ | kernel/sched.c
 lxabi-reap-sc-top-lost | s/        free_kstack((uint64_t)sc_top_save\[i\]);/        (void)0;/ | kernel/sched.c
 lxabi-cr0-wp-off | s/        cr0 |= (unsigned long)CR0_WP;/        cr0 |= 0UL;/ | kernel/mm/paging.c
-lxabi-pipe-eof-lost | s/            if (!kpipe_empty_wopen(f)) return 0;/            if (!kpipe_empty_wopen(f)) return 1;/ | kernel/syscalls.c
-lxabi-epipe-lost | s/            if (!ropen) return done > 0 ? done : -32;/            if (0) return -32;/ | kernel/syscalls.c
+lxabi-pipe-eof-lost | s/            if (!kpipe_empty_wopen(f)) return 0;/            if (!kpipe_empty_wopen(f)) return 1;/ | kernel/kfd_io.c
+lxabi-tcsets2-ignored | s/            a2 == LINUX_TCSETS2 || a2 == LINUX_TCSETSW2 || a2 == LINUX_TCSETSF2) {/            0) {/ | kernel/syscalls.c
+tick-counted-per-cpu | s/        if (!cpu || cpu->is_bsp) __sync_fetch_and_add/        __sync_fetch_and_add/ | kernel/sched.c
+lxabi-epipe-lost | s/            if (!ropen) return done > 0 ? done : -32;/            if (0) return -32;/ | kernel/kfd_io.c
 lxabi-pipe2-cloexec-lost | s/    int cloexec = (a2 \& LINUX_O_CLOEXEC) ? 1 : 0;/    int cloexec = 0;/ | kernel/syscalls.c
-lxabi-poll-hup-lost | s/                if (!wopen) rev |= NET_POLLHUP;/                if (0) rev |= NET_POLLHUP;/ | kernel/syscalls.c
-lxsel-nfds-unchecked | s/    if (nfds < 0 || nfds > SELECT_NFDS_MAX) return -EINVAL;/    if (0) return -EINVAL;/ | kernel/syscalls.c
-lxsel-badfd-undetected | s/        if (select_poll_badfd(pfd, count)) {/        if (0) {/ | kernel/syscalls.c
-lxsel-result-unmapped | s/            ready = select_poll_result(rout, rset, wout, wset, eout, eset, pfd, count);/            ready = 0;/ | kernel/syscalls.c
-lxsel-writeback-dropped | s/    if (tp \&\& !pselect \&\& timeout_ms > 0) {/    if (0) {/ | kernel/syscalls.c
+lxabi-poll-hup-lost | s/                if (!wopen) rev |= NET_POLLHUP;/                if (0) rev |= NET_POLLHUP;/ | kernel/kfd_io.c
+lxsel-nfds-unchecked | s/    if (nfds < 0 || nfds > SELECT_NFDS_MAX) return SELECT_EINVAL;/    if (0) return SELECT_EINVAL;/ | kernel/select.c
+lxsel-badfd-undetected | s/        if (select_poll_badfd(pfd, count)) {/        if (0) {/ | kernel/select.c
+lxsel-result-unmapped | s/            ready = select_poll_result(rout, rset, wout, wset, eout, eset, pfd, count);/            ready = 0;/ | kernel/select.c
+lxsel-writeback-dropped | s/    if (tp \&\& !pselect \&\& timeout_ms > 0) {/    if (0) {/ | kernel/select.c
 lxabi-stat-file-mode-offset | s/((unsigned int \*)(unsigned long)st)\[6\] = 0100666;/((unsigned int *)(unsigned long)st)[5] = 0100666;/ | kernel/syscalls.c
 lxabi-stat-dir-mode-offset | s/((unsigned int \*)(unsigned long)st)\[6\] = 0040755;/((unsigned int *)(unsigned long)st)[5] = 0040755;/ | kernel/syscalls.c
 lxabi-uid-nonzero | s/return (long)procs\[current_pid\]\.cred\.uid;/return 1;/ | kernel/syscalls.c
-lxabi-getdents-no-resume | s/        f->dir_off++;/        (void)0;/ | kernel/syscalls.c
+lxabi-getdents-no-resume | s/        f->dir_off++;/        (void)0;/ | fs/kfile.c
 lxabi-getdents-enotdir-lost | s/    if (!f->is_dir) {/    if (0) {/ | kernel/syscalls.c
 lxabi-rmdir-notempty-lost | s/    return r >= 0 ? 0 : -39;               \/\* only empty-dir refusals here \*\//    return 0;/ | kernel/syscalls.c
 lxabi-rmdir-emptied-size | s/    if (!minifs_dir_is_empty(ino)) return -1;/    if (inode.size > 0) return -1;/ | fs/minifs.c
@@ -552,7 +577,7 @@ fx-genie-target-unheld | s/    if (ty < wy + wh - 1) {/    if (0) {/ | headers/v
 fx-smooth-linear | s/    v = (long)q \* (long)q \* (3L \* VGA_FX_PROG_ONE - 2L \* (long)q);/    v = (long)q * (long)VGA_FX_PROG_ONE * (long)VGA_FX_PROG_ONE;/ | headers/vga_fx.h
 fx-gfx-close-not-burned | s/vga_fx_burn_rect(fx_cx, fx_cy, fx_cw, fx_ch, fx_old, fx_new, fx_cw);/vga_fx_melt_rect(fx_cx, fx_cy, fx_cw, fx_ch, fx_old, fx_new);/ | kernel/vga_fb.c
 fx-term-close-not-burned | s/            fx_plan_burn(bx, by, bw, bh);/            (void)bx;/ | kernel/vga_fb.c
-fx-minimize-not-genie | s/^        fx_plan_genie(term_px_x, term_px_y, term_px_w + SCROLLBAR_W, term_px_h + FONT_H, tx, ty, 0);/        (void)ty;/ | kernel/vga_fb.c
+fx-minimize-not-genie | s/^        fx_plan_genie(term_px_x, term_px_y, term_px_w + SCROLLBAR_W, term_px_h + TITLE_H, tx, ty, 0);/        (void)ty;/ | kernel/vga_fb.c
 fx-plan-leaks | s/    fx_plan_kind = FX_PLAN_MELT;/    (void)kind;/ | kernel/vga_fb.c
 fx-genie-uncounted | s/    fx_genies_completed++;/    (void)rh;/ | kernel/vga_fx.c
 fx-burn-uncounted | s/    fx_burns_completed++;/    (void)w;/ | kernel/vga_fx.c
@@ -574,10 +599,11 @@ jelly-accum-clamp-lost | s/        j->dy\[i\] = wm_jelly_clamp(j->dy\[i\] + j->v
 jelly-sample-frac-lost | s/    fu = u - c \* WM_JELLY_WEIGHT_ONE;/    fu = 0;/ | headers/wm_jelly.h
 jelly-rest-velocity-x-ignored | s/            wm_jelly_abs(j->vx\[i\]) > cfg->rest_vel ||/            0 ||/ | headers/wm_jelly.h
 jelly-impulse-sign-flipped | s/            j->vx\[i\] -= ((((mx \* wt)/            j->vx[i] += ((((mx * wt)/ | headers/wm_jelly.h
-gfxview-fullscreen-request-dropped | s/        return vga_fb_gfx_set_fullscreen(a1 == MINIOS_GFX_ZOOM_FULLSCREEN) ? -22 : 0;/        return 0;/ | kernel/syscalls.c
+gfxview-fullscreen-request-dropped | s/        return vga_fb_gfx_set_fullscreen(a1 == MINIOS_GFX_ZOOM_FULLSCREEN) ? -22 : 0;/        return 0;/ | kernel/syscalls_desktop.c
 gfxview-tile-skips-graphics | s/                gfx_view_mode = WM_GFXVIEW_TILED;/                gfx_view_mode = gfx_view_mode;/ | kernel/vga_fb.c
 gfxview-minimize-closes | s/^        vga_fb_gfx_set_hidden(1);/        wm_close_request = 1;/ | kernel/vga_fb.c
 gfxview-maximize-ignores-gfx | s/        vga_fb_gfx_set_fullscreen(gfx_view_mode != WM_GFXVIEW_FULL);/        term_toggle_fullscreen();/ | kernel/vga_fb.c
+gfxview-shrink-leaves-remains | s/outer->x + outer->w >= inner->x + inner->w/1/ | headers/wm_gfxview.h
 gfxview-fit-integer-lost | s/        fw = k \\* (long)sw;/        fw = fw;/ | headers/wm_gfxview.h
 gfxview-map-unscaled | s/    lx = ((long)(mx - v->content.x) \\* (long)sw) \\/ (long)v->content.w;/    lx = (long)(mx - v->content.x);/ | headers/wm_gfxview.h
 gfxview-ease-linear | s/    r = den - (den \\* inv \\* inv \\* inv) \\/ ((long)n \\* (long)n \\* (long)n);/    r = (den * (long)t) \\/ (long)n;/ | headers/wm_gfxview.h
@@ -714,6 +740,7 @@ for (( i = START; i < ${#NAMES[@]}; i++ )); do
         lxsecc-*) suite_key="lxsecc-probe" ;;
         lxsel-*) suite_key="lxsel-probe" ;;
         lxnet-*) suite_key="lxnet-probe" ;;
+        tcp-window-*) suite_key="drivers/intel_nic.c" ;;
         minifs-*) suite_key="minifs-tools" ;;
     esac
     case "$suite_key" in
@@ -766,6 +793,24 @@ for (( i = START; i < ${#NAMES[@]}; i++ )); do
             ;;
         kernel/rcu.c)
             make -C "$HERE" test-rcu > "$BACKUP/suite.log" 2>&1
+            ;;
+        drivers/intel_nic.c)
+            python3 "$HERE/tools/test_net_cards.py" --only igb > "$BACKUP/suite.log" 2>&1
+            ;;
+        net/net_config.c)
+            MATCH="the network gives" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1
+            ;;
+        headers/dhcp_msg.h)
+            make -C "$HERE" test-dhcp > "$BACKUP/suite.log" 2>&1
+            ;;
+        headers/settings_model.h)
+            make -C "$HERE" test-settings > "$BACKUP/suite.log" 2>&1
+            ;;
+        headers/startmenu_model.h)
+            make -C "$HERE" test-startmenu > "$BACKUP/suite.log" 2>&1
+            ;;
+        drivers/fdt.c)
+            make -C "$HERE" test-fdt > "$BACKUP/suite.log" 2>&1
             ;;
         headers/ksignal.h)
             make -C "$HERE" test-signal > "$BACKUP/suite.log" 2>&1
@@ -898,7 +943,7 @@ for (( i = START; i < ${#NAMES[@]}; i++ )); do
                 MATCH="virtio" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1
             fi
             ;;
-        boot/uefi_stub.c)
+        boot/uefi_stub.c|headers/arch/x86/boot/uefi_tramp.h)
             make -C "$HERE" uefi.img > "$BACKUP/suite.log" 2>&1 && \
             MATCH="uefi" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" >> "$BACKUP/suite.log" 2>&1
             ;;
@@ -1062,7 +1107,11 @@ for (( i = START; i < ${#NAMES[@]}; i++ )); do
             # process-note-* rows break the foreground process path or the
             # exec frame's /proc/self/exe; the lxproc/lxframe scenario pins
             # both. Every other shell row keeps the full suite.
-            if [[ "$name" == process-note-* ]]; then
+            if [ "$name" = "shell-single-quote-splits" ]; then
+                MATCH="quotes keep" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1
+            elif [ "$name" = "crash-reported-as-not-found" ]; then
+                MATCH="non-executable" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1
+            elif [[ "$name" == process-note-* ]]; then
                 MATCH="process note" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1
             else
                 FAIL_FAST=1 MATCH="" "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1

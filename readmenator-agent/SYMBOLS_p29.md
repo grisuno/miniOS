@@ -1,306 +1,500 @@
-# Symbols (page 29 of 29)
+# Symbols (page 29 of 33)
 Previous: [SYMBOLS_p28.md](SYMBOLS_p28.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `write_file` | method | `tools/mkfs.minifs.py:205` | `def write_file(self, parent_ino, name, data, mode)` |
-| `main` | function | `tools/mkpak1.py:29` | `def main()` |
-| `main` | function | `tools/mkramdisk.py:74` | `def main()` |
-| `pack_name` | function | `tools/mkramdisk.py:64` | `def pack_name(path, common)` |
-| `read_fname_bytes` | function | `tools/mkramdisk.py:41` | `def read_fname_bytes(kernel_h_path)` |
-| `bytes_to_unicode` | function | `tools/mkvocab.py:18` | `def bytes_to_unicode()` |
-| `main` | function | `tools/mkvocab.py:35` | `def main(encoder_path, vocab_path)` |
-| `cleanup` | function | `tools/mutate.sh:151` | `` |
-| `find_index` | function | `tools/mutate.sh:622` | `` |
-| `record` | function | `tools/mutate.sh:616` | `` |
-| `restore_sources` | function | `tools/mutate.sh:144` | `` |
-| `usage` | function | `tools/mutate.sh:51` | `` |
-| `dump` | function | `tools/probe_compute_vga.py:104` | `def dump(name)` |
-| `main` | function | `tools/probe_compute_vga.py:22` | `def main()` |
-| `poll` | function | `tools/probe_compute_vga.py:61` | `def poll(timeout)` |
-| `qmp` | function | `tools/probe_compute_vga.py:88` | `def qmp(obj)` |
-| `rel` | function | `tools/probe_compute_vga.py:97` | `def rel(dx, dy)` |
-| `send` | function | `tools/probe_compute_vga.py:55` | `def send(line)` |
-| `grab` | function | `tools/probe_minicraft.py:85` | `def grab(pat, timeout)` |
-| `main` | function | `tools/probe_minicraft.py:34` | `def main()` |
-| `poll` | function | `tools/probe_minicraft.py:74` | `def poll(timeout)` |
-| `pos` | function | `tools/probe_minicraft.py:154` | `def pos(tag)` |
-| `qkey` | function | `tools/probe_minicraft.py:143` | `def qkey(qcode, down)` |
-| `send` | function | `tools/probe_minicraft.py:68` | `def send(line)` |
-| `connect` | function | `tools/qga_client.py:57` | `def connect(path)` |
-| `main` | function | `tools/qga_client.py:74` | `def main(argv)` |
-| `read_reply` | function | `tools/qga_client.py:41` | `def read_reply(sock, timeout)` |
-| `send_command` | function | `tools/qga_client.py:33` | `def send_command(sock, cmd, args)` |
-| `check` | function | `tools/qga_test.sh:31` | `` |
-| `cleanup` | function | `tools/qga_test.sh:25` | `` |
-| `expect_in` | function | `tools/qga_test.sh:43` | `` |
-| `QMP` | class | `tools/repro_gui.py:46` | `class QMP` |
-| `__init__` | method | `tools/repro_gui.py:47` | `def __init__(self, path)` |
-| `_recv` | method | `tools/repro_gui.py:63` | `def _recv(self)` |
-| `cmd` | method | `tools/repro_gui.py:59` | `def cmd(self, obj)` |
-| `key` | method | `tools/repro_gui.py:87` | `def key(self, qcode, down)` |
-| `main` | function | `tools/repro_gui.py:92` | `def main()` |
-| `mouse` | method | `tools/repro_gui.py:78` | `def mouse(self, dx, dy, left)` |
-| `mouse_state` | function | `tools/repro_gui.py:118` | `def mouse_state()` |
-| `read_serial` | function | `tools/repro_gui.py:30` | `def read_serial(master, timeout)` |
-| `send` | function | `tools/repro_gui.py:113` | `def send(line)` |
-| `Config` | class | `tools/sign_elf.py:31` | `class Config` |
-| `append_section` | function | `tools/sign_elf.py:257` | `def append_section(data, ehdr, desc)` |
-| `base_point` | function | `tools/sign_elf.py:99` | `def base_point()` |
-| `canonical_digest` | function | `tools/sign_elf.py:172` | `def canonical_digest(data, ehdr, phdrs)` |
-| `decode_point` | function | `tools/sign_elf.py:429` | `def decode_point(raw)` |
-| `edwards_add` | function | `tools/sign_elf.py:71` | `def edwards_add(p, q)` |
-| `encodepoint_raw` | function | `tools/sign_elf.py:66` | `def encodepoint_raw(x, y)` |
-| `fallback_verify` | function | `tools/sign_elf.py:408` | `def fallback_verify(sig, digest, pub)` |
-| `find_note_slots` | function | `tools/sign_elf.py:199` | `def find_note_slots(data, ehdr, phdrs)` |
-| `find_section_slot` | function | `tools/sign_elf.py:222` | `def find_section_slot(data, ehdr)` |
-| `key_material` | function | `tools/sign_elf.py:321` | `def key_material(key_id)` |
-| `main` | function | `tools/sign_elf.py:454` | `def main(argv)` |
-| `pad_to` | function | `tools/sign_elf.py:135` | `def pad_to(blob, alignment)` |
-| `parse_ehdr` | function | `tools/sign_elf.py:143` | `def parse_ehdr(data)` |
-| `parse_phdrs` | function | `tools/sign_elf.py:158` | `def parse_phdrs(data, ehdr)` |
-| `points_equal` | function | `tools/sign_elf.py:447` | `def points_equal(p, q)` |
-| `process` | function | `tools/sign_elf.py:341` | `def process(path, key_id, check_only)` |
-| `pub_for_key` | function | `tools/sign_elf.py:305` | `def pub_for_key(key_id)` |
-| `publickey` | function | `tools/sign_elf.py:112` | `def publickey(seed)` |
-| `scalarmult` | function | `tools/sign_elf.py:88` | `def scalarmult(p, e)` |
-| `sha512` | function | `tools/sign_elf.py:61` | `def sha512(data)` |
-| `sign_digest` | function | `tools/sign_elf.py:121` | `def sign_digest(digest, seed)` |
-| `verify_external` | function | `tools/sign_elf.py:395` | `def verify_external(sig, digest, pub)` |
-| `cleanup_stale_qemu` | function | `tools/test_bdd.sh:53` | `` |
-| `expect` | function | `tools/test_bdd.sh:113` | `` |
-| `expect_count` | function | `tools/test_bdd.sh:161` | `` |
-| `expect_exited` | function | `tools/test_bdd.sh:187` | `` |
-| `expect_min` | function | `tools/test_bdd.sh:136` | `` |
-| `http_fixture_start` | function | `tools/test_bdd.sh:1686` | `` |
-| `http_fixture_stop` | function | `tools/test_bdd.sh:1693` | `` |
-| `http_server_start` | function | `tools/test_bdd.sh:1674` | `` |
-| `http_server_stop` | function | `tools/test_bdd.sh:1681` | `` |
-| `net_fixture_start` | function | `tools/test_bdd.sh:1698` | `` |
-| `net_fixture_stop` | function | `tools/test_bdd.sh:1705` | `` |
-| `refute` | function | `tools/test_bdd.sh:205` | `` |
-| `scenario` | function | `tools/test_bdd.sh:66` | `` |
-| `scenario_smp` | function | `tools/test_bdd.sh:89` | `` |
-| `scenario_uefi` | function | `tools/test_bdd.sh:230` | `` |
-| `should_run` | function | `tools/test_bdd.sh:35` | `` |
-| `usb_stick_ready` | function | `tools/test_bdd.sh:769` | `` |
-| `wait_for` | function | `tools/test_bdd.sh:44` | `` |
-| `AlignConfig` | class | `tools/test_call_align.py:24` | `class AlignConfig` |
-| `find_minigcc` | function | `tools/test_call_align.py:59` | `def find_minigcc(explicit)` |
-| `main` | function | `tools/test_call_align.py:79` | `def main(argv)` |
-| `run` | function | `tools/test_call_align.py:74` | `def run(argv)` |
-| `Guest` | class | `tools/test_gui_fashion.py:45` | `class Guest` |
-| `__init__` | method | `tools/test_gui_fashion.py:46` | `def __init__(self)` |
-| `_qmp` | method | `tools/test_gui_fashion.py:141` | `def _qmp(self, obj)` |
-| `_reader` | method | `tools/test_gui_fashion.py:82` | `def _reader(self)` |
-| `_ser` | method | `tools/test_gui_fashion.py:70` | `def _ser(self)` |
-| `count_arrows` | function | `tools/test_gui_fashion.py:206` | `def count_arrows(shot_path)` |
-| `dump` | method | `tools/test_gui_fashion.py:168` | `def dump(self, name)` |
-| `key` | method | `tools/test_gui_fashion.py:149` | `def key(self, qcode, down, up)` |
-| `main` | function | `tools/test_gui_fashion.py:239` | `def main()` |
-| `meandiff` | function | `tools/test_gui_fashion.py:190` | `def meandiff(a_path, b_path)` |
-| `note` | function | `tools/test_gui_fashion.py:39` | `def note(ok, msg)` |
-| `qmp_cmd` | method | `tools/test_gui_fashion.py:128` | `def qmp_cmd(self, obj)` |
-| `rel` | method | `tools/test_gui_fashion.py:161` | `def rel(self, dx, dy)` |
-| `send` | method | `tools/test_gui_fashion.py:118` | `def send(self, line, settle)` |
-| `snapshot` | method | `tools/test_gui_fashion.py:98` | `def snapshot(self)` |
-| `stop` | method | `tools/test_gui_fashion.py:175` | `def stop(self)` |
-| `wait_for` | method | `tools/test_gui_fashion.py:110` | `def wait_for(self, marker, timeout)` |
-| `wait_prompt` | method | `tools/test_gui_fashion.py:102` | `def wait_prompt(self, timeout)` |
-| `Config` | class | `tools/test_gui_freedom.py:45` | `class Config` |
-| `Guest` | class | `tools/test_gui_freedom.py:105` | `class Guest` |
-| `__init__` | method | `tools/test_gui_freedom.py:108` | `def __init__(self, work)` |
-| `_connect` | method | `tools/test_gui_freedom.py:132` | `def _connect(self, path)` |
-| `_qmp` | method | `tools/test_gui_freedom.py:188` | `def _qmp(self, obj)` |
-| `_reader` | method | `tools/test_gui_freedom.py:146` | `def _reader(self)` |
-| `_serial` | method | `tools/test_gui_freedom.py:141` | `def _serial(self)` |
-| `around` | function | `tools/test_gui_freedom.py:283` | `def around(point)` |
-| `button` | method | `tools/test_gui_freedom.py:215` | `def button(self, down)` |
-| `changed_pixels` | function | `tools/test_gui_freedom.py:273` | `def changed_pixels(a_path, b_path, box)` |
-| `chord` | method | `tools/test_gui_freedom.py:207` | `def chord(self, mod, qcode)` |
-| `content_origin` | function | `tools/test_gui_freedom.py:264` | `def content_origin(listing)` |
-| `dump` | method | `tools/test_gui_freedom.py:231` | `def dump(self, name)` |
-| `fb_move` | function | `tools/test_gui_freedom.py:343` | `def fb_move(g, pos, target)` |
-| `foreground_phase` | function | `tools/test_gui_freedom.py:300` | `def foreground_phase(g)` |
-| `keys` | method | `tools/test_gui_freedom.py:196` | `def keys(self, events)` |
-| `main` | function | `tools/test_gui_freedom.py:350` | `def main()` |
-| `move_to` | function | `tools/test_gui_freedom.py:337` | `def move_to(g, frame_size, target)` |
-| `note` | function | `tools/test_gui_freedom.py:98` | `def note(ok, msg)` |
-| `qmp_cmd` | method | `tools/test_gui_freedom.py:181` | `def qmp_cmd(self, obj)` |
-| `region_diff` | function | `tools/test_gui_freedom.py:256` | `def region_diff(a_path, b_path, box)` |
-| `rel` | method | `tools/test_gui_freedom.py:210` | `def rel(self, dx, dy)` |
-| `screen_box` | function | `tools/test_gui_freedom.py:332` | `def screen_box(origin, box)` |
-| `send` | method | `tools/test_gui_freedom.py:170` | `def send(self, line, settle)` |
-| `snapshot` | method | `tools/test_gui_freedom.py:157` | `def snapshot(self)` |
-| `stop` | method | `tools/test_gui_freedom.py:237` | `def stop(self)` |
-| `tap` | method | `tools/test_gui_freedom.py:204` | `def tap(self, qcode)` |
-| `wait_for` | method | `tools/test_gui_freedom.py:161` | `def wait_for(self, text, timeout, since)` |
-| `walk` | function | `tools/test_gui_freedom.py:289` | `def walk(g, delta)` |
-| `wheel` | method | `tools/test_gui_freedom.py:221` | `def wheel(self, up)` |
-| `Config` | class | `tools/test_gui_gfxview.py:39` | `class Config` |
-| `dark_share` | function | `tools/test_gui_gfxview.py:85` | `def dark_share(img, box)` |
-| `gfx_row` | function | `tools/test_gui_gfxview.py:73` | `def gfx_row(g)` |
-| `last_line` | function | `tools/test_gui_gfxview.py:63` | `def last_line(g, prefix)` |
-| `main` | function | `tools/test_gui_gfxview.py:110` | `def main()` |
-| `note` | function | `tools/test_gui_gfxview.py:56` | `def note(ok, msg)` |
-| `wait_frames` | function | `tools/test_gui_gfxview.py:95` | `def wait_frames(g, want)` |
-| `Guest` | class | `tools/test_gui_icon_cwd.py:42` | `class Guest` |
-| `__init__` | method | `tools/test_gui_icon_cwd.py:43` | `def __init__(self)` |
-| `_qmp` | method | `tools/test_gui_icon_cwd.py:130` | `def _qmp(self, obj)` |
-| `_reader` | method | `tools/test_gui_icon_cwd.py:79` | `def _reader(self)` |
-| `_ser` | method | `tools/test_gui_icon_cwd.py:67` | `def _ser(self)` |
-| `click` | method | `tools/test_gui_icon_cwd.py:145` | `def click(self)` |
-| `dump` | method | `tools/test_gui_icon_cwd.py:155` | `def dump(self, name)` |
-| `find_icon` | function | `tools/test_gui_icon_cwd.py:180` | `def find_icon(shot_path, icon_path)` |
-| `main` | function | `tools/test_gui_icon_cwd.py:228` | `def main()` |
-| `note` | function | `tools/test_gui_icon_cwd.py:36` | `def note(ok, msg)` |
-| `qmp_cmd` | method | `tools/test_gui_icon_cwd.py:117` | `def qmp_cmd(self, obj)` |
-| `rel` | method | `tools/test_gui_icon_cwd.py:138` | `def rel(self, dx, dy)` |
-| `send` | method | `tools/test_gui_icon_cwd.py:107` | `def send(self, line, settle)` |
-| `snapshot` | method | `tools/test_gui_icon_cwd.py:95` | `def snapshot(self)` |
-| `stop` | method | `tools/test_gui_icon_cwd.py:162` | `def stop(self)` |
-| `wait_prompt` | method | `tools/test_gui_icon_cwd.py:99` | `def wait_prompt(self, timeout)` |
-| `walk` | function | `tools/test_gui_icon_cwd.py:213` | `def walk(g, tx, ty, fw, fh)` |
-| `main` | function | `tools/test_gui_menu.py:20` | `def main()` |
-| `Guest` | class | `tools/test_gui_wm.py:46` | `class Guest` |
-| `__init__` | method | `tools/test_gui_wm.py:47` | `def __init__(self)` |
-| `_qmp` | method | `tools/test_gui_wm.py:143` | `def _qmp(self, obj)` |
-| `_reader` | method | `tools/test_gui_wm.py:87` | `def _reader(self)` |
-| `_ser` | method | `tools/test_gui_wm.py:75` | `def _ser(self)` |
-| `btn` | method | `tools/test_gui_wm.py:170` | `def btn(self, down)` |
-| `dump` | method | `tools/test_gui_wm.py:176` | `def dump(self, name)` |
-| `key` | method | `tools/test_gui_wm.py:151` | `def key(self, qcode, down, up)` |
-| `main` | function | `tools/test_gui_wm.py:214` | `def main()` |
-| `meandiff` | function | `tools/test_gui_wm.py:204` | `def meandiff(a_path, b_path)` |
-| `note` | function | `tools/test_gui_wm.py:40` | `def note(ok, msg)` |
-| `qmp_cmd` | method | `tools/test_gui_wm.py:130` | `def qmp_cmd(self, obj)` |
-| `rel` | method | `tools/test_gui_wm.py:163` | `def rel(self, dx, dy)` |
-| `send` | method | `tools/test_gui_wm.py:115` | `def send(self, line, settle)` |
-| `snapshot` | method | `tools/test_gui_wm.py:103` | `def snapshot(self)` |
-| `stop` | method | `tools/test_gui_wm.py:183` | `def stop(self)` |
-| `wait_prompt` | method | `tools/test_gui_wm.py:107` | `def wait_prompt(self, timeout)` |
-| `main` | function | `tools/test_gui_zoom.py:22` | `def main()` |
-| `Handler` | class | `tools/test_http_server.py:21` | `class Handler(BaseHTTPRequestHandler)` |
-| `do_GET` | method | `tools/test_http_server.py:24` | `def do_GET(self)` |
-| `log_message` | method | `tools/test_http_server.py:114` | `def log_message(self, fmt)` |
-| `LispConfig` | class | `tools/test_lisp.py:28` | `class LispConfig` |
-| `LispTest` | class | `tools/test_lisp.py:37` | `class LispTest` |
-| `__init__` | method | `tools/test_lisp.py:40` | `def __init__(self, binary, suite)` |
-| `build_binary` | function | `tools/test_lisp.py:308` | `def build_binary(source, output)` |
-| `check` | method | `tools/test_lisp.py:47` | `def check(self, name, actual, expected)` |
-| `check_cli` | method | `tools/test_lisp.py:142` | `def check_cli(self)` |
-| `check_error` | method | `tools/test_lisp.py:70` | `def check_error(self, name, code, fragment)` |
-| `check_eval` | method | `tools/test_lisp.py:65` | `def check_eval(self, name, code, stdout)` |
-| `check_exit_code` | method | `tools/test_lisp.py:135` | `def check_exit_code(self)` |
-| `check_file_roundtrip` | method | `tools/test_lisp.py:121` | `def check_file_roundtrip(self)` |
-| `check_minigcc_subset` | method | `tools/test_lisp.py:177` | `def check_minigcc_subset(self)` |
-| `check_suite_language_only` | method | `tools/test_lisp.py:159` | `def check_suite_language_only(self)` |
-| `main` | function | `tools/test_lisp.py:321` | `def main()` |
-| `report` | method | `tools/test_lisp.py:300` | `def report(self)` |
-| `run_all` | method | `tools/test_lisp.py:76` | `def run_all(self)` |
-| `run_expr` | method | `tools/test_lisp.py:58` | `def run_expr(self, code)` |
-| `Config` | class | `tools/test_net_fixture.py:26` | `class Config` |
-| `echo_stream` | function | `tools/test_net_fixture.py:43` | `def echo_stream(conn)` |
-| `main` | function | `tools/test_net_fixture.py:64` | `def main()` |
-| `serve_tcp` | function | `tools/test_net_fixture.py:53` | `def serve_tcp(port)` |
-| `serve_udp` | function | `tools/test_net_fixture.py:34` | `def serve_udp(port)` |
-| `Config` | class | `tools/test_readme_shot.py:43` | `class Config` |
-| `check_frame` | function | `tools/test_readme_shot.py:84` | `def check_frame(img)` |
-| `count_pixels` | function | `tools/test_readme_shot.py:79` | `def count_pixels(img, box, predicate)` |
-| `crop_box` | function | `tools/test_readme_shot.py:66` | `def crop_box(size, fractions)` |
-| `main` | function | `tools/test_readme_shot.py:140` | `def main(argv)` |
-| `pixels` | function | `tools/test_readme_shot.py:73` | `def pixels(img)` |
-| `stage_scene` | function | `tools/test_readme_shot.py:131` | `def stage_scene(guest)` |
-| `write_atomic` | function | `tools/test_readme_shot.py:115` | `def write_atomic(img, path)` |
-| `fail_msg` | function | `tools/test_sb16.sh:45` | `` |
-| `Server` | class | `tools/tls_test.py:247` | `class Server(Thread)` |
-| `__init__` | method | `tools/tls_test.py:248` | `def __init__(self, cert, key, tls13_ok)` |
-| `c_bytes` | function | `tools/tls_test.py:189` | `def c_bytes(data, name)` |
-| `check` | function | `tools/tls_test.py:36` | `def check(cmd)` |
-| `der_bytes` | function | `tools/tls_test.py:160` | `def der_bytes(pem_path)` |
-| `ec_pub` | function | `tools/tls_test.py:178` | `def ec_pub(key_path)` |
-| `expect` | function | `tools/tls_test.py:312` | `def expect(bin_path, args, want_zero, marker)` |
-| `gen_certs` | function | `tools/tls_test.py:43` | `def gen_certs()` |
-| `gen_header` | function | `tools/tls_test.py:197` | `def gen_header(p)` |
-| `main` | function | `tools/tls_test.py:325` | `def main()` |
-| `rsa_params` | function | `tools/tls_test.py:168` | `def rsa_params(key_path)` |
-| `run` | function | `tools/tls_test.py:32` | `def run(cmd)` |
-| `run` | method | `tools/tls_test.py:254` | `def run(self)` |
-| `serve` | function | `tools/tls_test.py:286` | `def serve(cert, key)` |
-| `serve_openssl` | function | `tools/tls_test.py:294` | `def serve_openssl(cert, key, chain)` |
-| `server_cert` | function | `tools/tls_test.py:67` | `def server_cert(name, algo, curve, ca_name, ca_algo, curve_ca, extra, subj)` |
-| `GitError` | class | `tools/update_sources.py:232` | `class GitError(RuntimeError)` |
-| `GitResult` | class | `tools/update_sources.py:203` | `class GitResult` |
-| `Outcome` | class | `tools/update_sources.py:216` | `class Outcome` |
-| `Repo` | class | `tools/update_sources.py:96` | `class Repo` |
-| `abort_reconcile` | function | `tools/update_sources.py:351` | `def abort_reconcile(git, path, strategy)` |
-| `ahead_behind` | function | `tools/update_sources.py:325` | `def ahead_behind(git, path, branch)` |
-| `changed` | method | `tools/update_sources.py:228` | `def changed(self)` |
-| `conflicted_files` | function | `tools/update_sources.py:359` | `def conflicted_files(git, path)` |
-| `current_branch` | function | `tools/update_sources.py:271` | `def current_branch(git, path)` |
-| `deepen_upstream` | function | `tools/update_sources.py:306` | `def deepen_upstream(git, path, branch, commits)` |
-| `fast_forward` | function | `tools/update_sources.py:339` | `def fast_forward(git, path, target)` |
-| `fetch_upstream` | function | `tools/update_sources.py:294` | `def fetch_upstream(git, path, branch, shallow_depth)` |
-| `git_out` | function | `tools/update_sources.py:253` | `def git_out(git, cwd)` |
-| `handle_pinned` | function | `tools/update_sources.py:446` | `def handle_pinned(git, repo, path, dry_run, fetch_enabled)` |
-| `handle_repo` | function | `tools/update_sources.py:493` | `def handle_repo(git, repo, directory, dry_run, fetch_enabled, strategy)` |
-| `handle_tracked` | function | `tools/update_sources.py:375` | `def handle_tracked(git, repo, path, dry_run, fetch_enabled, strategy)` |
-| `head_sha` | function | `tools/update_sources.py:261` | `def head_sha(git, path)` |
-| `is_dirty` | function | `tools/update_sources.py:276` | `def is_dirty(git, path)` |
-| `is_shallow` | function | `tools/update_sources.py:281` | `def is_shallow(git, path)` |
-| `main` | function | `tools/update_sources.py:634` | `def main(argv)` |
-| `ok` | method | `tools/update_sources.py:211` | `def ok(self)` |
-| `parse_overrides` | function | `tools/update_sources.py:614` | `def parse_overrides(pairs)` |
-| `print_outcome` | function | `tools/update_sources.py:594` | `def print_outcome(outcome)` |
-| `print_status` | function | `tools/update_sources.py:572` | `def print_status(git, selected, directories)` |
-| `reconcile` | function | `tools/update_sources.py:344` | `def reconcile(git, path, target, strategy)` |
-| `resolve_path` | function | `tools/update_sources.py:286` | `def resolve_path(directory)` |
-| `rollback` | function | `tools/update_sources.py:535` | `def rollback(git, snapshot_path, directories)` |
-| `run_git` | function | `tools/update_sources.py:236` | `def run_git(git, cwd)` |
-| `select_repos` | function | `tools/update_sources.py:599` | `def select_repos(names)` |
-| `short_sha` | function | `tools/update_sources.py:266` | `def short_sha(sha)` |
-| `update_submodules` | function | `tools/update_sources.py:365` | `def update_submodules(git, path, submodules)` |
-| `upstream_target` | function | `tools/update_sources.py:316` | `def upstream_target(git, path, branch)` |
-| `write_snapshot` | function | `tools/update_sources.py:513` | `def write_snapshot(path, outcomes)` |
-| `die` | function | `tools/wl_scoped.sh:9` | `` |
-| `mut` | function | `tools/wl_scoped.sh:77` | `` |
-| `mutm` | function | `tools/wl_scoped.sh:84` | `` |
-| `say` | function | `tools/wl_scoped.sh:8` | `` |
-| `WmLayoutSync` | class | `tools/wm_layout_sync.py:46` | `class WmLayoutSync` |
-| `WmLayoutSyncConfig` | class | `tools/wm_layout_sync.py:17` | `class WmLayoutSyncConfig` |
-| `WmLayoutSyncResult` | class | `tools/wm_layout_sync.py:36` | `class WmLayoutSyncResult` |
-| `__init__` | method | `tools/wm_layout_sync.py:20` | `def __init__(self, root)` |
-| `__init__` | method | `tools/wm_layout_sync.py:39` | `def __init__(self, modes, symbols, checks)` |
-| `__init__` | method | `tools/wm_layout_sync.py:49` | `def __init__(self, config)` |
-| `_count_layout_checks` | method | `tools/wm_layout_sync.py:133` | `def _count_layout_checks(self, tests_text)` |
-| `_extract_modes` | method | `tools/wm_layout_sync.py:116` | `def _extract_modes(self, header_text)` |
-| `_extract_symbols` | method | `tools/wm_layout_sync.py:125` | `def _extract_symbols(self, header_text)` |
-| `_read_text` | method | `tools/wm_layout_sync.py:110` | `def _read_text(self, path)` |
-| `_require_modes` | method | `tools/wm_layout_sync.py:138` | `def _require_modes(self, modes)` |
-| `_require_symbols` | method | `tools/wm_layout_sync.py:144` | `def _require_symbols(self, symbols)` |
-| `discover` | method | `tools/wm_layout_sync.py:53` | `def discover(self)` |
-| `main` | function | `tools/wm_layout_sync.py:159` | `def main(argv)` |
-| `parse_args` | function | `tools/wm_layout_sync.py:151` | `def parse_args(argv)` |
-| `render` | method | `tools/wm_layout_sync.py:66` | `def render(self, result)` |
-| `synchronize` | method | `tools/wm_layout_sync.py:101` | `def synchronize(self, write)` |
-| `die` | function | `tools/wm_scoped.sh:9` | `` |
-| `say` | function | `tools/wm_scoped.sh:8` | `` |
-| `vma_alloc_node` | function | `vma.c:113` | `static vma_node_t *vma_alloc_node(void)` |
-| `vma_ctx_bind` | function | `vma.c:52` | `void vma_ctx_bind(vma_ctx_t *c)` |
-| `vma_ctx_init` | function | `vma.c:37` | `void vma_ctx_init(vma_ctx_t *c, vma_node_t *pool)` |
-| `vma_ctx_save` | function | `vma.c:64` | `void vma_ctx_save(vma_ctx_t *c)` |
-| `vma_delete_fixup` | function | `vma.c:264` | `static void vma_delete_fixup(vma_node_t **root, vma_node_t *x)` |
-| `vma_insert_fixup` | function | `vma.c:148` | `static void vma_insert_fixup(vma_node_t **root, vma_node_t *z)` |
-| `vma_node_in_tree` | function | `vma.c:215` | `static int vma_node_in_tree(vma_node_t *root, vma_node_t *n)` |
-| `vma_rotate_left` | function | `vma.c:124` | `static void vma_rotate_left(vma_node_t **root, vma_node_t *x)` |
-| `vma_rotate_right` | function | `vma.c:136` | `static void vma_rotate_right(vma_node_t **root, vma_node_t *x)` |
-| `vma_transplant` | function | `vma.c:252` | `static void vma_transplant(vma_node_t **root, vma_node_t *u, vma_node_t *v)` |
-| `vma_tree_delete` | function | `vma.c:319` | `int vma_tree_delete(vma_node_t **root, unsigned long base)` |
-| `vma_tree_find` | function | `vma.c:220` | `vma_node_t *vma_tree_find(vma_node_t *root, unsigned long base)` |
-| `vma_tree_find_containing` | function | `vma.c:238` | `vma_node_t *vma_tree_find_containing(vma_node_t *root, unsigned long va)` |
-| `vma_tree_init` | function | `vma.c:98` | `void vma_tree_init(void)` |
-| `vma_tree_insert` | function | `vma.c:187` | `vma_node_t *vma_tree_insert(vma_node_t **root, unsigned long base, unsigned long len)` |
-| `vma_tree_minimum` | function | `vma.c:259` | `static vma_node_t *vma_tree_minimum(vma_node_t *x)` |
-| `vma_view_load` | function | `vma.c:86` | `void vma_view_load(const vma_view_t *v)` |
-| `vma_view_save` | function | `vma.c:74` | `void vma_view_save(vma_view_t *v)` |
+| `LZSS_MAGIC3` | macro | `progs/src/lzss.c:36` | `#define LZSS_MAGIC3` |
+| `LZSS_N` | macro | `progs/src/lzss.c:29` | `#define LZSS_N` |
+| `LZSS_P` | macro | `progs/src/lzss.c:28` | `#define LZSS_P` |
+| `LZSS_SEEK_END` | macro | `progs/src/lzss.c:43` | `#define LZSS_SEEK_END` |
+| `LZSS_WIN` | macro | `progs/src/lzss.c:31` | `#define LZSS_WIN` |
+| `fclose` | function | `progs/src/lzss.c:19` | `int fclose();` |
+| `fopen` | function | `progs/src/lzss.c:18` | `void *fopen();` |
+| `fread` | function | `progs/src/lzss.c:20` | `int fread();` |
+| `free` | function | `progs/src/lzss.c:14` | `void free();` |
+| `fseek` | function | `progs/src/lzss.c:22` | `int fseek();` |
+| `ftell` | function | `progs/src/lzss.c:23` | `int ftell();` |
+| `fwrite` | function | `progs/src/lzss.c:21` | `int fwrite();` |
+| `lz_compress` | function | `progs/src/lzss.c:278` | `static int lz_compress(const char *src, const char *dst)` |
+| `lz_decode` | function | `progs/src/lzss.c:189` | `static int lz_decode(void)` |
+| `lz_decompress` | function | `progs/src/lzss.c:325` | `static int lz_decompress(const char *src, const char *dst)` |
+| `lz_encode` | function | `progs/src/lzss.c:118` | `static int lz_encode(void)` |
+| `lz_flush_bits` | function | `progs/src/lzss.c:93` | `static void lz_flush_bits(void)` |
+| `lz_getbit` | function | `progs/src/lzss.c:173` | `static int lz_getbit(int n)` |
+| `lz_has` | function | `progs/src/lzss.c:237` | `static int lz_has(const char *s, const char *needle)` |
+| `lz_hdr_get` | function | `progs/src/lzss.c:229` | `static int lz_hdr_get(char *h)` |
+| `lz_hdr_put` | function | `progs/src/lzss.c:218` | `static void lz_hdr_put(char *h, int size)` |
+| `lz_in_getc` | function | `progs/src/lzss.c:64` | `static int lz_in_getc(void)` |
+| `lz_out_literal` | function | `progs/src/lzss.c:97` | `static void lz_out_literal(int c)` |
+| `lz_out_pair` | function | `progs/src/lzss.c:105` | `static void lz_out_pair(int x, int y)` |
+| `lz_out_put` | function | `progs/src/lzss.c:69` | `static void lz_out_put(int c)` |
+| `lz_putbit0` | function | `progs/src/lzss.c:84` | `static void lz_putbit0(void)` |
+| `lz_putbit1` | function | `progs/src/lzss.c:74` | `static void lz_putbit1(void)` |
+| `lz_read_all` | function | `progs/src/lzss.c:251` | `static char *lz_read_all(const char *name, int *len)` |
+| `lz_write_all` | function | `progs/src/lzss.c:268` | `static int lz_write_all(const char *name, char *data, int len)` |
+| `main` | function | `progs/src/lzss.c:397` | `int main(int argc, char **argv)` |
+| `malloc` | function | `progs/src/lzss.c:13` | `void *malloc();` |
+| `printf` | function | `progs/src/lzss.c:15` | `int printf();` |
+| `rewind` | function | `progs/src/lzss.c:24` | `void rewind();` |
+| `strcmp` | function | `progs/src/lzss.c:16` | `int strcmp();` |
+| `strlen` | function | `progs/src/lzss.c:17` | `int strlen();` |
+| `ENOMEM` | function | `progs/src/mmreuse.c:3` | `* downward mmap cursor drains until a map fails with ENOMEM (-12);` |
+| `_start` | function | `progs/src/mmreuse.c:35` | `void _start(void)` |
+| `exit_now` | function | `progs/src/mmreuse.c:31` | `static void exit_now(long code)` |
+| `mmap_anon` | function | `progs/src/mmreuse.c:7` | `static long mmap_anon(long len)` |
+| `munmap` | function | `progs/src/mmreuse.c:21` | `static long munmap(long addr, long len)` |
+| `_start` | function | `progs/src/mprot.c:48` | `void _start(void)` |
+| `exit_now` | function | `progs/src/mprot.c:44` | `static void exit_now(long code)` |
+| `mmap_anon` | function | `progs/src/mprot.c:11` | `static long mmap_anon(long len)` |
+| `mprotect_sys` | function | `progs/src/mprot.c:25` | `static long mprotect_sys(long addr, long len, long prot)` |
+| `write_str` | function | `progs/src/mprot.c:36` | `static long write_str(const char *s, long n)` |
+| `MMUTEX_CONTENDED` | macro | `progs/src/mthreads.h:33` | `#define MMUTEX_CONTENDED` |
+| `MMUTEX_FREE` | macro | `progs/src/mthreads.h:31` | `#define MMUTEX_FREE` |
+| `MMUTEX_HELD` | macro | `progs/src/mthreads.h:32` | `#define MMUTEX_HELD` |
+| `MMUTEX_SPINS` | macro | `progs/src/mthreads.h:34` | `#define MMUTEX_SPINS` |
+| `MTHREADS_H` | macro | `progs/src/mthreads.h:24` | `#define MTHREADS_H` |
+| `MTHREAD_MAX` | macro | `progs/src/mthreads.h:29` | `#define MTHREAD_MAX` |
+| `MTHREAD_STACK_SZ` | macro | `progs/src/mthreads.h:28` | `#define MTHREAD_STACK_SZ` |
+| `m_syscall6` | function | `progs/src/mthreads.h:50` | `static inline long m_syscall6(long n, long a, long b, long c)` |
+| `mfutex_wait` | function | `progs/src/mthreads.h:63` | `static inline long mfutex_wait(volatile int *addr, int val)` |
+| `mfutex_wake` | function | `progs/src/mthreads.h:67` | `static inline long mfutex_wake(volatile int *addr, int n)` |
+| `mmutex_init` | function | `progs/src/mthreads.h:71` | `static inline void mmutex_init(mmutex_t *m)` |
+| `mmutex_lock` | function | `progs/src/mthreads.h:75` | `static inline void mmutex_lock(mmutex_t *m)` |
+| `mmutex_t` | struct | `progs/src/mthreads.h:38` | `` |
+| `mmutex_unlock` | function | `progs/src/mthreads.h:90` | `static inline void mmutex_unlock(mmutex_t *m)` |
+| `mthread_create` | function | `progs/src/mthreads.h:117` | `static int mthread_create(mthread_t *t, void *(*fn)(void *), void *arg)` |
+| `mthread_entry` | function | `progs/src/mthreads.h:98` | `static void mthread_entry(void *p)` |
+| `mthread_join` | function | `progs/src/mthreads.h:144` | `static int mthread_join(mthread_t t, void **retval)` |
+| `mthread_slot_t` | struct | `progs/src/mthreads.h:42` | `` |
+| `mthread_t` | type_alias | `progs/src/mthreads.h:35` | `typedef int mthread_t;` |
+| `myield` | function | `progs/src/mthreads.h:59` | `static inline void myield(void)` |
+| `MTOP_DISK_BUF` | macro | `progs/src/mtop.c:47` | `#define MTOP_DISK_BUF` |
+| `MTOP_DISK_MAX` | macro | `progs/src/mtop.c:48` | `#define MTOP_DISK_MAX` |
+| `MTOP_HIST` | macro | `progs/src/mtop.c:46` | `#define MTOP_HIST` |
+| `MTOP_MINFO` | macro | `progs/src/mtop.c:49` | `#define MTOP_MINFO` |
+| `close` | function | `progs/src/mtop.c:43` | `int close();` |
+| `emit` | function | `progs/src/mtop.c:90` | `static void emit(char *s)` |
+| `fclose` | function | `progs/src/mtop.c:39` | `int fclose();` |
+| `fopen` | function | `progs/src/mtop.c:38` | `void *fopen();` |
+| `fread` | function | `progs/src/mtop.c:40` | `int fread();` |
+| `main` | function | `progs/src/mtop.c:531` | `int main(int argc, char **argv)` |
+| `mtop_atoi` | function | `progs/src/mtop.c:117` | `static int mtop_atoi(char *s)` |
+| `mtop_bar` | function | `progs/src/mtop.c:179` | `static void mtop_bar(long v, long max, int w)` |
+| `mtop_clear` | function | `progs/src/mtop.c:113` | `static void mtop_clear(void)` |
+| `mtop_clear_ansi` | function | `progs/src/mtop.c:103` | `static void mtop_clear_ansi(void)` |
+| `mtop_cpu` | function | `progs/src/mtop.c:253` | `static long mtop_cpu(long *count, long *busy)` |
+| `mtop_disk_open` | function | `progs/src/mtop.c:289` | `static void mtop_disk_open(void)` |
+| `mtop_disk_read` | function | `progs/src/mtop.c:313` | `static long mtop_disk_read(long *bytes)` |
+| `mtop_frame` | function | `progs/src/mtop.c:355` | `static void mtop_frame(int n)` |
+| `mtop_hist_max` | function | `progs/src/mtop.c:194` | `static long mtop_hist_max(long *h, int n)` |
+| `mtop_hist_push` | function | `progs/src/mtop.c:204` | `static void mtop_hist_push(long *h, long v)` |
+| `mtop_key` | function | `progs/src/mtop.c:80` | `static long mtop_key(void)` |
+| `mtop_mem` | function | `progs/src/mtop.c:242` | `static long mtop_mem(long *used, long *freeb, long *total)` |
+| `mtop_minfo` | function | `progs/src/mtop.c:84` | `static long mtop_minfo(long sel, long *o1, long *o2)` |
+| `mtop_net_probe` | function | `progs/src/mtop.c:337` | `static long mtop_net_probe(long *dns_ms, long *sock_ok)` |
+| `mtop_put2` | function | `progs/src/mtop.c:158` | `static void mtop_put2(int v)` |
+| `mtop_put_kb` | function | `progs/src/mtop.c:163` | `static void mtop_put_kb(long kb)` |
+| `mtop_putu` | function | `progs/src/mtop.c:136` | `static void mtop_putu(long v)` |
+| `mtop_quit_key` | function | `progs/src/mtop.c:94` | `static int mtop_quit_key(long k)` |
+| `mtop_rtc` | function | `progs/src/mtop.c:76` | `static long mtop_rtc(int *h, int *m, int *s)` |
+| `mtop_spark` | function | `progs/src/mtop.c:214` | `static void mtop_spark(long *h, int n)` |
+| `mtop_time` | function | `progs/src/mtop.c:72` | `static long mtop_time(void)` |
+| `net_dns_resolve` | function | `progs/src/mtop.c:44` | `int net_dns_resolve();` |
+| `putchar` | function | `progs/src/mtop.c:35` | `int putchar();` |
+| `rewind` | function | `progs/src/mtop.c:41` | `void rewind();` |
+| `sc3` | function | `progs/src/mtop.c:63` | `static long sc3(long n, long a1, long a2, long a3)` |
+| `socket` | function | `progs/src/mtop.c:42` | `int socket();` |
+| `strcmp` | function | `progs/src/mtop.c:37` | `int strcmp();` |
+| `strlen` | function | `progs/src/mtop.c:36` | `int strlen();` |
+| `syscall` | function | `progs/src/mtop.c:12` | `* * All system figures come from the MINFO syscall (251): heap used / * free, ramdisk used / cap, MiniFS free /...` |
+| `lmain` | function | `progs/src/mvrn.c:32` | `int lmain(void)` |
+| `mvrn_exit` | function | `progs/src/mvrn.c:20` | `static void mvrn_exit(long code)` |
+| `mvrn_fail` | function | `progs/src/mvrn.c:24` | `static void mvrn_fail(int step)` |
+| `mvrn_sc3` | function | `progs/src/mvrn.c:9` | `static long mvrn_sc3(long n, long a1, long a2, long a3)` |
+| `mvrn_write` | function | `progs/src/mvrn.c:16` | `static void mvrn_write(const char *s, unsigned long len)` |
+| `_start` | function | `progs/src/nx.c:23` | `void _start(void)` |
+| `exit_now` | function | `progs/src/nx.c:19` | `static void exit_now(long code)` |
+| `write_str` | function | `progs/src/nx.c:11` | `static long write_str(const char *s, long n)` |
+| `BUF_MS` | macro | `progs/src/opl3.c:32` | `#define BUF_MS` |
+| `F_NUM_FACTOR` | macro | `progs/src/opl3.c:34` | `#define F_NUM_FACTOR` |
+| `MONO_BYTES` | macro | `progs/src/opl3.c:30` | `#define MONO_BYTES` |
+| `SAMPLE_RATE` | macro | `progs/src/opl3.c:28` | `#define SAMPLE_RATE` |
+| `STEREO_FRAMES` | macro | `progs/src/opl3.c:29` | `#define STEREO_FRAMES` |
+| `SYS_SB16_OPEN` | macro | `progs/src/opl3.c:22` | `#define SYS_SB16_OPEN` |
+| `SYS_SB16_SUBMIT` | macro | `progs/src/opl3.c:23` | `#define SYS_SB16_SUBMIT` |
+| `SYS_TIME` | macro | `progs/src/opl3.c:21` | `#define SYS_TIME` |
+| `SYS_WRITE` | macro | `progs/src/opl3.c:24` | `#define SYS_WRITE` |
+| `busy_ms` | function | `progs/src/opl3.c:46` | `static void busy_ms(long ms)` |
+| `main` | function | `progs/src/opl3.c:107` | `int main(void)` |
+| `note_t` | struct | `progs/src/opl3.c:102` | `` |
+| `opl3_note` | function | `progs/src/opl3.c:69` | `static void opl3_note(opl3_chip *chip, unsigned block, unsigned fnum, int on)` |
+| `opl3_set_instrument` | function | `progs/src/opl3.c:52` | `static void opl3_set_instrument(opl3_chip *chip)` |
+| `render` | function | `progs/src/opl3.c:77` | `static void render(opl3_chip *chip, long ms, long *fail)` |
+| `sys_open` | function | `progs/src/opl3.c:39` | `static long sys_open(long on)` |
+| `sys_submit` | function | `progs/src/opl3.c:42` | `static long sys_submit(const void *buf, long len)` |
+| `sys_time` | function | `progs/src/opl3.c:36` | `static long sys_time(void)` |
+| `_start` | function | `progs/src/pcmap.c:75` | `void _start(void)` |
+| `sc_exit` | function | `progs/src/pcmap.c:42` | `static void sc_exit(long code)` |
+| `sc_fnv` | function | `progs/src/pcmap.c:46` | `static unsigned long sc_fnv(const char *p, long n)` |
+| `sc_hex8` | function | `progs/src/pcmap.c:56` | `static void sc_hex8(unsigned long v, char *out)` |
+| `sc_mmap` | function | `progs/src/pcmap.c:21` | `static long sc_mmap(long len, long prot, long flags, long fd, long off)` |
+| `sc_munmap` | function | `progs/src/pcmap.c:65` | `static long sc_munmap(long addr, long len)` |
+| `sc_open` | function | `progs/src/pcmap.c:12` | `static long sc_open(const char *p)` |
+| `sc_write` | function | `progs/src/pcmap.c:34` | `static long sc_write(long fd, const char *s, long n)` |
+| `SYS_exit` | macro | `progs/src/pgrptest.c:30` | `#define SYS_exit` |
+| `SYS_fork` | macro | `progs/src/pgrptest.c:29` | `#define SYS_fork` |
+| `SYS_getpgid` | macro | `progs/src/pgrptest.c:36` | `#define SYS_getpgid` |
+| `SYS_getpgrp` | macro | `progs/src/pgrptest.c:34` | `#define SYS_getpgrp` |
+| `SYS_getpid` | macro | `progs/src/pgrptest.c:28` | `#define SYS_getpid` |
+| `SYS_getsid` | macro | `progs/src/pgrptest.c:37` | `#define SYS_getsid` |
+| `SYS_kill` | macro | `progs/src/pgrptest.c:32` | `#define SYS_kill` |
+| `SYS_setpgid` | macro | `progs/src/pgrptest.c:33` | `#define SYS_setpgid` |
+| `SYS_setsid` | macro | `progs/src/pgrptest.c:35` | `#define SYS_setsid` |
+| `SYS_wait4` | macro | `progs/src/pgrptest.c:31` | `#define SYS_wait4` |
+| `SYS_write` | macro | `progs/src/pgrptest.c:27` | `#define SYS_write` |
+| `_start` | function | `progs/src/pgrptest.c:54` | `void _start(void)` |
+| `kill` | function | `progs/src/pgrptest.c:9` | `* its own group with kill(-pgrp, 0), a dead group with -ESRCH and rejects  * a negative pgid with...` |
+| `px_exit` | function | `progs/src/pgrptest.c:49` | `static void px_exit(long code)` |
+| `px_strlen` | function | `progs/src/pgrptest.c:39` | `static unsigned long px_strlen(const char *s)` |
+| `px_write` | function | `progs/src/pgrptest.c:45` | `static void px_write(const char *s)` |
+| `PIP_EXEC_FAILED` | macro | `progs/src/pip.c:26` | `#define PIP_EXEC_FAILED` |
+| `PIP_MODULE_FLAG` | macro | `progs/src/pip.c:21` | `#define PIP_MODULE_FLAG` |
+| `PIP_MODULE_NAME` | macro | `progs/src/pip.c:22` | `#define PIP_MODULE_NAME` |
+| `PIP_PREFIX_WORDS` | macro | `progs/src/pip.c:24` | `#define PIP_PREFIX_WORDS` |
+| `PIP_PYTHON_PATH` | macro | `progs/src/pip.c:19` | `#define PIP_PYTHON_PATH` |
+| `main` | function | `progs/src/pip.c:45` | `int main(int argc, char **argv)` |
+| `pip_note` | struct | `progs/src/pip.c:30` | `` |
+| `lmain` | function | `progs/src/pollready.c:63` | `int lmain(long argc, char **argv)` |
+| `p_atoi` | function | `progs/src/pollready.c:40` | `static int p_atoi(const char *s)` |
+| `p_parse_ip` | function | `progs/src/pollready.c:46` | `static int p_parse_ip(const char *s, unsigned char out[4])` |
+| `p_puts` | function | `progs/src/pollready.c:36` | `static void p_puts(long fd, const char *s)` |
+| `p_strlen` | function | `progs/src/pollready.c:30` | `static unsigned long p_strlen(const char *s)` |
+| `p_write` | function | `progs/src/pollready.c:26` | `static long p_write(long fd, const char *s, long n)` |
+| `BUF` | macro | `progs/src/sbtone.c:26` | `#define BUF` |
+| `RATE` | macro | `progs/src/sbtone.c:25` | `#define RATE` |
+| `SYS_SB16_OPEN` | macro | `progs/src/sbtone.c:21` | `#define SYS_SB16_OPEN` |
+| `SYS_SB16_SUBMIT` | macro | `progs/src/sbtone.c:22` | `#define SYS_SB16_SUBMIT` |
+| `SYS_TIME` | macro | `progs/src/sbtone.c:23` | `#define SYS_TIME` |
+| `WINDOW_MS` | macro | `progs/src/sbtone.c:27` | `#define WINDOW_MS` |
+| `buffers` | function | `progs/src/sbtone.c:14` | `*  * Exit code is the number of submitted buffers (0 on failure to open).  */  #include <stdio.h>...` |
+| `main` | function | `progs/src/sbtone.c:36` | `int main(void)` |
+| `SC_ARENA` | macro | `progs/src/scfuzz.c:16` | `#define SC_ARENA` |
+| `SC_OPS` | macro | `progs/src/scfuzz.c:15` | `#define SC_OPS` |
+| `SC_PAGE` | macro | `progs/src/scfuzz.c:17` | `#define SC_PAGE` |
+| `SC_PAGES` | macro | `progs/src/scfuzz.c:18` | `#define SC_PAGES` |
+| `SC_T0_BASE` | macro | `progs/src/scfuzz.c:19` | `#define SC_T0_BASE` |
+| `SC_T0_N` | macro | `progs/src/scfuzz.c:20` | `#define SC_T0_N` |
+| `SC_T1_BASE` | macro | `progs/src/scfuzz.c:21` | `#define SC_T1_BASE` |
+| `SC_T1_N` | macro | `progs/src/scfuzz.c:22` | `#define SC_T1_N` |
+| `_start` | function | `progs/src/scfuzz.c:167` | `void _start(void)` |
+| `guest` | function | `progs/src/scfuzz.c:7` | `* the guest (the BDD timeout then talks). All fuzz maps stay inside  * one private 4 MB arena (pa...` |
+| `sc_exit` | function | `progs/src/scfuzz.c:61` | `static void sc_exit(long code)` |
+| `sc_fold` | function | `progs/src/scfuzz.c:76` | `static unsigned long sc_fold(unsigned long h, unsigned long v)` |
+| `sc_hex8` | function | `progs/src/scfuzz.c:88` | `static void sc_hex8(unsigned long v, char *out)` |
+| `sc_mprotect` | function | `progs/src/scfuzz.c:38` | `static long sc_mprotect(long addr, long len, long prot)` |
+| `sc_munmap` | function | `progs/src/scfuzz.c:49` | `static long sc_munmap(long addr, long len)` |
+| `sc_rng` | function | `progs/src/scfuzz.c:67` | `static unsigned long sc_rng(unsigned long *s)` |
+| `sc_thread1` | function | `progs/src/scfuzz.c:161` | `static void *sc_thread1(void *arg)` |
+| `sc_worker` | function | `progs/src/scfuzz.c:97` | `static unsigned long sc_worker(int me, unsigned long seed)` |
+| `sc_write` | function | `progs/src/scfuzz.c:53` | `static long sc_write(long fd, const char *s, long n)` |
+| `SP_SYS_close` | macro | `progs/src/secprobe.c:6` | `#define SP_SYS_close` |
+| `SP_SYS_exit` | macro | `progs/src/secprobe.c:8` | `#define SP_SYS_exit` |
+| `SP_SYS_fstat` | macro | `progs/src/secprobe.c:7` | `#define SP_SYS_fstat` |
+| `SP_SYS_open` | macro | `progs/src/secprobe.c:5` | `#define SP_SYS_open` |
+| `SP_SYS_read` | macro | `progs/src/secprobe.c:3` | `#define SP_SYS_read` |
+| `SP_SYS_write` | macro | `progs/src/secprobe.c:4` | `#define SP_SYS_write` |
+| `sp_entry` | function | `progs/src/secprobe.c:51` | `void sp_entry(long argc, long argv)` |
+| `sp_note` | struct | `progs/src/secprobe.c:38` | `` |
+| `sp_num` | function | `progs/src/secprobe.c:28` | `static void sp_num(long v)` |
+| `sp_syscall6` | function | `progs/src/secprobe.c:10` | `static long sp_syscall6(long n, long a, long b, long c, long d, long e, long f)` |
+| `sp_write` | function | `progs/src/secprobe.c:22` | `static void sp_write(const char *s)` |
+| `SH_MAX_ARGS` | macro | `progs/src/sh.c:49` | `#define SH_MAX_ARGS` |
+| `SH_SYS_execve` | macro | `progs/src/sh.c:44` | `#define SH_SYS_execve` |
+| `SH_SYS_exit` | macro | `progs/src/sh.c:46` | `#define SH_SYS_exit` |
+| `SH_SYS_fork` | macro | `progs/src/sh.c:43` | `#define SH_SYS_fork` |
+| `SH_SYS_ioctl` | macro | `progs/src/sh.c:40` | `#define SH_SYS_ioctl` |
+| `SH_SYS_nanosleep` | macro | `progs/src/sh.c:45` | `#define SH_SYS_nanosleep` |
+| `SH_SYS_read` | macro | `progs/src/sh.c:41` | `#define SH_SYS_read` |
+| `SH_SYS_wait4` | macro | `progs/src/sh.c:47` | `#define SH_SYS_wait4` |
+| `SH_SYS_write` | macro | `progs/src/sh.c:42` | `#define SH_SYS_write` |
+| `in` | function | `progs/src/sh.c:6` | `* Unix shell to land in (docs/spec/users.md);` |
+| `sh_entry` | function | `progs/src/sh.c:114` | `void sh_entry(long argc, char **argv)` |
+| `sh_line_mode` | function | `progs/src/sh.c:68` | `static void sh_line_mode(void)` |
+| `sh_note` | struct | `progs/src/sh.c:14` | `` |
+| `sh_read_line` | function | `progs/src/sh.c:82` | `static void sh_read_line(char *buf, unsigned cap)` |
+| `sh_streq` | function | `progs/src/sh.c:61` | `static int sh_streq(const char *a, const char *b)` |
+| `sh_strlen` | function | `progs/src/sh.c:51` | `static unsigned long sh_strlen(const char *s)` |
+| `sh_syscall6` | function | `progs/src/sh.c:27` | `static long sh_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sh_tokenize` | function | `progs/src/sh.c:99` | `static int sh_tokenize(char *line, char **argv, int cap)` |
+| `sh_write` | function | `progs/src/sh.c:57` | `static void sh_write(const char *s)` |
+| `expand` | function | `progs/src/shell.py:30` | `def expand(line, env)` |
+| `main` | function | `progs/src/shell.py:36` | `def main()` |
+| `run_capture` | function | `progs/src/shell.py:20` | `def run_capture(cmd, args)` |
+| `SIGN_DESC_BYTES` | macro | `progs/src/sign.c:52` | `#define SIGN_DESC_BYTES` |
+| `SIGN_EHDR_SIZE` | macro | `progs/src/sign.c:48` | `#define SIGN_EHDR_SIZE` |
+| `SIGN_EM_X86_64` | macro | `progs/src/sign.c:44` | `#define SIGN_EM_X86_64` |
+| `SIGN_ET_DYN` | macro | `progs/src/sign.c:43` | `#define SIGN_ET_DYN` |
+| `SIGN_ET_EXEC` | macro | `progs/src/sign.c:42` | `#define SIGN_ET_EXEC` |
+| `SIGN_EXIT_FAIL` | macro | `progs/src/sign.c:40` | `#define SIGN_EXIT_FAIL` |
+| `SIGN_KEY_ID` | macro | `progs/src/sign.c:39` | `#define SIGN_KEY_ID` |
+| `SIGN_MAX_FILE` | macro | `progs/src/sign.c:56` | `#define SIGN_MAX_FILE` |
+| `SIGN_NOTE_HDR` | macro | `progs/src/sign.c:51` | `#define SIGN_NOTE_HDR` |
+| `SIGN_NOTE_TOTAL` | macro | `progs/src/sign.c:54` | `#define SIGN_NOTE_TOTAL` |
+| `SIGN_NOTE_TYPE` | macro | `progs/src/sign.c:55` | `#define SIGN_NOTE_TYPE` |
+| `SIGN_PHDR_SIZE` | macro | `progs/src/sign.c:49` | `#define SIGN_PHDR_SIZE` |
+| `SIGN_PT_LOAD` | macro | `progs/src/sign.c:45` | `#define SIGN_PT_LOAD` |
+| `SIGN_PT_NOTE` | macro | `progs/src/sign.c:46` | `#define SIGN_PT_NOTE` |
+| `SIGN_SEEK_END` | macro | `progs/src/sign.c:57` | `#define SIGN_SEEK_END` |
+| `SIGN_SHDR_SIZE` | macro | `progs/src/sign.c:50` | `#define SIGN_SHDR_SIZE` |
+| `SIGN_SHT_NOTE` | macro | `progs/src/sign.c:47` | `#define SIGN_SHT_NOTE` |
+| `SIGN_SIG_BYTES` | macro | `progs/src/sign.c:53` | `#define SIGN_SIG_BYTES` |
+| `below` | function | `progs/src/sign.c:195` | `* every other op below (`\|`, `<<`) is low-32 exact. */ static void sign_rotr(unsigned int *lo, un...` |
+| `bits` | function | `progs/src/sign.c:672` | `* values here always fit 32 bits (limbs below 2^16, carries and  * products below 2^32), so the s...` |
+| `fclose` | function | `progs/src/sign.c:31` | `int fclose();` |
+| `fe_add` | function | `progs/src/sign.c:617` | `static void fe_add(unsigned int *r, unsigned int *a, unsigned int *b)` |
+| `fe_cmov` | function | `progs/src/sign.c:573` | `static void fe_cmov(unsigned int *r, unsigned int *b, unsigned int flag)` |
+| `fe_copy` | function | `progs/src/sign.c:549` | `static void fe_copy(unsigned int *r, unsigned int *a)` |
+| `fe_curved` | function | `progs/src/sign.c:812` | `static void fe_curved(unsigned int *d, unsigned int *d2)` |
+| `fe_foldadd` | function | `progs/src/sign.c:690` | `static void fe_foldadd(unsigned int *row, int at, unsigned int x)` |
+| `fe_frombytes` | function | `progs/src/sign.c:790` | `static void fe_frombytes(unsigned int *r, char *b)` |
+| `fe_ge` | function | `progs/src/sign.c:586` | `static unsigned int fe_ge(unsigned int *a, unsigned int *b)` |
+| `fe_inv` | function | `progs/src/sign.c:771` | `static void fe_inv(unsigned int *r, unsigned int *a)` |
+| `fe_mul` | function | `progs/src/sign.c:696` | `static void fe_mul(unsigned int *r, unsigned int *a, unsigned int *b)` |
+| `fe_off` | function | `progs/src/sign.c:845` | `static unsigned int *fe_off(unsigned int *p, int n)` |
+| `fe_one` | function | `progs/src/sign.c:567` | `static void fe_one(unsigned int *r)` |
+| `fe_rawsub` | function | `progs/src/sign.c:601` | `static void fe_rawsub(unsigned int *r, unsigned int *a, unsigned int *b)` |
+| `fe_sq` | function | `progs/src/sign.c:766` | `static void fe_sq(unsigned int *r, unsigned int *a)` |
+| `fe_sub` | function | `progs/src/sign.c:636` | `static void fe_sub(unsigned int *r, unsigned int *a, unsigned int *b)` |
+| `fe_tobytes` | function | `progs/src/sign.c:800` | `static void fe_tobytes(char *b, unsigned int *a)` |
+| `fe_zero` | function | `progs/src/sign.c:558` | `static void fe_zero(unsigned int *r)` |
+| `fopen` | function | `progs/src/sign.c:30` | `void *fopen();` |
+| `fread` | function | `progs/src/sign.c:32` | `int fread();` |
+| `free` | function | `progs/src/sign.c:37` | `void free();` |
+| `fseek` | function | `progs/src/sign.c:34` | `int fseek();` |
+| `ftell` | function | `progs/src/sign.c:35` | `int ftell();` |
+| `fwrite` | function | `progs/src/sign.c:33` | `int fwrite();` |
+| `ge_add` | function | `progs/src/sign.c:860` | `static void ge_add(unsigned int *r, unsigned int *p, unsigned int *q, unsigned int *d2)` |
+| `ge_cmov` | function | `progs/src/sign.c:850` | `static void ge_cmov(unsigned int *r, unsigned int *b, unsigned int flag)` |
+| `ge_copy` | function | `progs/src/sign.c:829` | `static void ge_copy(unsigned int *r, unsigned int *a)` |
+| `ge_double` | function | `progs/src/sign.c:892` | `static void ge_double(unsigned int *r, unsigned int *p)` |
+| `ge_scalarmult` | function | `progs/src/sign.c:926` | `static void ge_scalarmult(unsigned int *r, unsigned int *p, char *s, unsigned int *d2)` |
+| `main` | function | `progs/src/sign.c:1657` | `int main(int argc, char **argv)` |
+| `malloc` | function | `progs/src/sign.c:36` | `void *malloc();` |
+| `printf` | function | `progs/src/sign.c:28` | `int printf();` |
+| `sc_mod_l` | function | `progs/src/sign.c:951` | `static void sc_mod_l(unsigned int *r, unsigned int *t16)` |
+| `sc_mul_add` | function | `progs/src/sign.c:1013` | `static void sc_mul_add(unsigned int *r, unsigned int *a, unsigned int *b, unsigned int *c)` |
+| `sign_add3` | function | `progs/src/sign.c:237` | `static unsigned int sign_add3(unsigned int *s, unsigned int a, unsigned int b, unsigned int c)` |
+| `sign_append` | function | `progs/src/sign.c:1393` | `static int sign_append(char *name, char *img, int size, int shoff, int shnum, int shentsize,     ...` |
+| `sign_be32` | function | `progs/src/sign.c:247` | `static unsigned int sign_be32(char *p, int off)` |
+| `sign_block` | function | `progs/src/sign.c:253` | `static void sign_block(void)` |
+| `sign_borrow2` | function | `progs/src/sign.c:230` | `static unsigned int sign_borrow2(unsigned int x, unsigned int y, unsigned int s)` |
+| `sign_byte` | function | `progs/src/sign.c:111` | `static unsigned int sign_byte(char *p, int i)` |
+| `sign_copy` | function | `progs/src/sign.c:119` | `static void sign_copy(char *dst, char *src, int n)` |
+| `sign_digest` | function | `progs/src/sign.c:1112` | `static void sign_digest(char *sig, char *digest)` |
+| `sign_digest_of` | function | `progs/src/sign.c:1307` | `static int sign_digest_of(char *img, int size, int entry, char *ph, int phnum, char *digest)` |
+| `sign_feed32` | function | `progs/src/sign.c:490` | `static void sign_feed32(unsigned int v)` |
+| `sign_file` | function | `progs/src/sign.c:1529` | `static int sign_file(char *name)` |
+| `sign_hexval` | function | `progs/src/sign.c:89` | `static unsigned int sign_hexval(char c)` |
+| `sign_key_init` | function | `progs/src/sign.c:500` | `static void sign_key_init(void)` |
+| `sign_le16` | function | `progs/src/sign.c:136` | `static unsigned int sign_le16(char *p, int off)` |
+| `sign_le32` | function | `progs/src/sign.c:141` | `static unsigned int sign_le32(char *p, int off)` |
+| `sign_note_span` | function | `progs/src/sign.c:1273` | `static int sign_note_span(char *img, int off, int len, int *desc)` |
+| `sign_offok` | function | `progs/src/sign.c:180` | `static int sign_offok(char *p, int off, int *lo)` |
+| `sign_patch_notes` | function | `progs/src/sign.c:1356` | `static int sign_patch_notes(char *img, int size, char *ph, int phnum, char *desc)` |
+| `sign_points_init` | function | `progs/src/sign.c:1081` | `static void sign_points_init(void)` |
+| `sign_put32` | function | `progs/src/sign.c:147` | `static void sign_put32(char *p, int off, unsigned int v)` |
+| `sign_read` | function | `progs/src/sign.c:1232` | `static char *sign_read(char *name, int *len)` |
+| `sign_rev32` | function | `progs/src/sign.c:1070` | `static void sign_rev32(char *b)` |
+| `sign_selftest` | function | `progs/src/sign.c:1637` | `static int sign_selftest(void)` |
+| `sign_sha_final` | function | `progs/src/sign.c:442` | `static void sign_sha_final(char *out)` |
+| `sign_sha_init` | function | `progs/src/sign.c:387` | `static void sign_sha_init(void)` |
+| `sign_sha_update` | function | `progs/src/sign.c:410` | `static void sign_sha_update(char *data, int len)` |
+| `sign_strlen` | function | `progs/src/sign.c:128` | `static int sign_strlen(char *s)` |
+| `sign_unhex` | function | `progs/src/sign.c:100` | `static void sign_unhex(char *out, char *in, int n)` |
+| `sign_write` | function | `progs/src/sign.c:1260` | `static int sign_write(char *name, char *data, int len)` |
+| `strcmp` | function | `progs/src/sign.c:29` | `int strcmp();` |
+| `SG_SA_RESTORER` | macro | `progs/src/sigtest.c:46` | `#define SG_SA_RESTORER` |
+| `SG_SIGCONT` | macro | `progs/src/sigtest.c:39` | `#define SG_SIGCONT` |
+| `SG_SIGKILL` | macro | `progs/src/sigtest.c:41` | `#define SG_SIGKILL` |
+| `SG_SIGSTOP` | macro | `progs/src/sigtest.c:40` | `#define SG_SIGSTOP` |
+| `SG_SIGTERM` | macro | `progs/src/sigtest.c:38` | `#define SG_SIGTERM` |
+| `SG_SIGUSR1` | macro | `progs/src/sigtest.c:37` | `#define SG_SIGUSR1` |
+| `SG_SIG_BLOCK` | macro | `progs/src/sigtest.c:44` | `#define SG_SIG_BLOCK` |
+| `SG_SIG_UNBLOCK` | macro | `progs/src/sigtest.c:45` | `#define SG_SIG_UNBLOCK` |
+| `SG_SYS_exit` | macro | `progs/src/sigtest.c:34` | `#define SG_SYS_exit` |
+| `SG_SYS_fork` | macro | `progs/src/sigtest.c:33` | `#define SG_SYS_fork` |
+| `SG_SYS_getpid` | macro | `progs/src/sigtest.c:32` | `#define SG_SYS_getpid` |
+| `SG_SYS_kill` | macro | `progs/src/sigtest.c:36` | `#define SG_SYS_kill` |
+| `SG_SYS_read` | macro | `progs/src/sigtest.c:27` | `#define SG_SYS_read` |
+| `SG_SYS_rt_sigaction` | macro | `progs/src/sigtest.c:29` | `#define SG_SYS_rt_sigaction` |
+| `SG_SYS_rt_sigprocmask` | macro | `progs/src/sigtest.c:30` | `#define SG_SYS_rt_sigprocmask` |
+| `SG_SYS_wait4` | macro | `progs/src/sigtest.c:35` | `#define SG_SYS_wait4` |
+| `SG_SYS_write` | macro | `progs/src/sigtest.c:28` | `#define SG_SYS_write` |
+| `SG_SYS_yield` | macro | `progs/src/sigtest.c:31` | `#define SG_SYS_yield` |
+| `SG_WCONTINUED` | macro | `progs/src/sigtest.c:43` | `#define SG_WCONTINUED` |
+| `SG_WUNTRACED` | macro | `progs/src/sigtest.c:42` | `#define SG_WUNTRACED` |
+| `_start` | function | `progs/src/sigtest.c:80` | `void _start(void)` |
+| `sg_exit` | function | `progs/src/sigtest.c:75` | `static void sg_exit(long code)` |
+| `sg_handler` | function | `progs/src/sigtest.c:61` | `static void sg_handler(int sig)` |
+| `sg_ksa` | struct | `progs/src/sigtest.c:48` | `` |
+| `sg_restorer` | function | `progs/src/sigtest.c:57` | `static void sg_restorer(void)` |
+| `sg_strlen` | function | `progs/src/sigtest.c:65` | `static unsigned long sg_strlen(const char *s)` |
+| `sg_write` | function | `progs/src/sigtest.c:71` | `static void sg_write(const char *s)` |
+| `SORT_CHUNK` | macro | `progs/src/sort.c:20` | `#define SORT_CHUNK` |
+| `SORT_FAIL` | macro | `progs/src/sort.c:21` | `#define SORT_FAIL` |
+| `SORT_MAX_BYTES` | macro | `progs/src/sort.c:18` | `#define SORT_MAX_BYTES` |
+| `SORT_MAX_LINES` | macro | `progs/src/sort.c:19` | `#define SORT_MAX_LINES` |
+| `fclose` | function | `progs/src/sort.c:11` | `int fclose();` |
+| `fopen` | function | `progs/src/sort.c:10` | `void *fopen();` |
+| `fread` | function | `progs/src/sort.c:12` | `int fread();` |
+| `free` | function | `progs/src/sort.c:16` | `void free();` |
+| `main` | function | `progs/src/sort.c:64` | `int main(int argc, char **argv)` |
+| `malloc` | function | `progs/src/sort.c:15` | `void *malloc();` |
+| `printf` | function | `progs/src/sort.c:8` | `int printf();` |
+| `putchar` | function | `progs/src/sort.c:14` | `int putchar();` |
+| `read` | function | `progs/src/sort.c:13` | `int read();` |
+| `sort_cmp` | function | `progs/src/sort.c:36` | `int sort_cmp(char *a, char *b, int numeric)` |
+| `sort_load` | function | `progs/src/sort.c:45` | `int sort_load(char *name, int use_stdin, char *buf, int used)` |
+| `sort_num` | function | `progs/src/sort.c:23` | `int sort_num(char *s)` |
+| `strcmp` | function | `progs/src/sort.c:9` | `int strcmp();` |
+| `SPIN_WLA` | macro | `progs/src/spin.c:58` | `#define SPIN_WLA` |
+| `SPIN_WLB` | macro | `progs/src/spin.c:59` | `#define SPIN_WLB` |
+| `SPIN_WLH` | macro | `progs/src/spin.c:57` | `#define SPIN_WLH` |
+| `SPIN_WLW` | macro | `progs/src/spin.c:56` | `#define SPIN_WLW` |
+| `lmain` | function | `progs/src/spin.c:225` | `int lmain(long argc, char **argv)` |
+| `lx_atoi` | function | `progs/src/spin.c:42` | `static long lx_atoi(const char *s)` |
+| `lx_strlen` | function | `progs/src/spin.c:20` | `static unsigned long lx_strlen(const char *s)` |
+| `lx_syscall3` | function | `progs/src/spin.c:11` | `static long lx_syscall3(long n, long a1, long a2, long a3)` |
+| `lx_write` | function | `progs/src/spin.c:26` | `static void lx_write(const char *s)` |
+| `lx_write_int` | function | `progs/src/spin.c:30` | `static void lx_write_int(long v)` |
+| `spin_box_ok` | function | `progs/src/spin.c:82` | `static int spin_box_ok(const char *box)` |
+| `spin_emit` | function | `progs/src/spin.c:114` | `static int spin_emit(const char *box, unsigned int seq,         const unsigned char *msg, long mlen)` |
+| `spin_hdr` | function | `progs/src/spin.c:73` | `static void spin_hdr(unsigned char *d, unsigned long id, unsigned long op,         unsigned long ...` |
+| `spin_hex8` | function | `progs/src/spin.c:95` | `static void spin_hex8(unsigned int v, char *dst)` |
+| `spin_pixels` | function | `progs/src/spin.c:169` | `static void spin_pixels(long off)` |
+| `spin_raw_file` | function | `progs/src/spin.c:145` | `static int spin_raw_file(const char *box)` |
+| `spin_u32` | function | `progs/src/spin.c:66` | `static void spin_u32(unsigned char *d, unsigned long v)` |
+| `spin_wl` | function | `progs/src/spin.c:181` | `static int spin_wl(const char *box, const char *narg)` |
+| `spin_write_all` | function | `progs/src/spin.c:104` | `static long spin_write_all(long fd, const unsigned char *buf, long len)` |
+| `TAIL_DEFAULT_LINES` | macro | `progs/src/tail.c:21` | `#define TAIL_DEFAULT_LINES` |
+| `TAIL_FAIL` | macro | `progs/src/tail.c:22` | `#define TAIL_FAIL` |
+| `TAIL_MAX_BYTES` | macro | `progs/src/tail.c:24` | `#define TAIL_MAX_BYTES` |
+| `TAIL_MAX_LINES` | macro | `progs/src/tail.c:23` | `#define TAIL_MAX_LINES` |
+| `TAIL_SEEK_END` | macro | `progs/src/tail.c:25` | `#define TAIL_SEEK_END` |
+| `fclose` | function | `progs/src/tail.c:14` | `int fclose();` |
+| `fopen` | function | `progs/src/tail.c:13` | `void *fopen();` |
+| `fread` | function | `progs/src/tail.c:15` | `int fread();` |
+| `free` | function | `progs/src/tail.c:9` | `void free();` |
+| `fseek` | function | `progs/src/tail.c:17` | `int fseek();` |
+| `ftell` | function | `progs/src/tail.c:18` | `int ftell();` |
+| `lines` | function | `progs/src/tail.c:2` | `* Prints the last N lines (default 10) of each file. The file is read whole * into a heap buffer bounded by...` |
+| `main` | function | `progs/src/tail.c:111` | `int main(int argc, char **argv)` |
+| `printf` | function | `progs/src/tail.c:10` | `int printf();` |
+| `putchar` | function | `progs/src/tail.c:12` | `int putchar();` |
+| `read` | function | `progs/src/tail.c:16` | `int read();` |
+| `rewind` | function | `progs/src/tail.c:19` | `void rewind();` |
+| `strcmp` | function | `progs/src/tail.c:11` | `int strcmp();` |
+| `tail_file` | function | `progs/src/tail.c:40` | `int tail_file(char *name, int limit, int use_stdin)` |
+| `tail_parse` | function | `progs/src/tail.c:27` | `int tail_parse(char *s)` |
+| `TEE_CHUNK` | macro | `progs/src/tee.c:14` | `#define TEE_CHUNK` |
+| `TEE_FAIL` | macro | `progs/src/tee.c:16` | `#define TEE_FAIL` |
+| `TEE_MAX_FILES` | macro | `progs/src/tee.c:15` | `#define TEE_MAX_FILES` |
+| `fclose` | function | `progs/src/tee.c:9` | `int fclose();` |
+| `fopen` | function | `progs/src/tee.c:8` | `void *fopen();` |
+| `fwrite` | function | `progs/src/tee.c:10` | `int fwrite();` |
+| `main` | function | `progs/src/tee.c:18` | `int main(int argc, char **argv)` |
+| `printf` | function | `progs/src/tee.c:7` | `int printf();` |
+| `putchar` | function | `progs/src/tee.c:12` | `int putchar();` |
+| `read` | function | `progs/src/tee.c:11` | `int read();` |
+| `add` | function | `progs/src/test.c:1` | `int add(int a, int b)` |
+| `main` | function | `progs/src/test.c:2` | `int main(void)` |
+| `check` | function | `progs/src/test.lua:12` | `` |
+| `read_file` | function | `progs/src/test.lua:30` | `` |
+| `test_bin_aes` | function | `progs/src/test.lua:175` | `` |
+| `test_bin_cp` | function | `progs/src/test.lua:135` | `` |
+| `test_bin_freedom` | function | `progs/src/test.lua:205` | `` |
+| `test_bin_json` | function | `progs/src/test.lua:194` | `` |
+| `test_bin_lz4` | function | `progs/src/test.lua:141` | `` |
+| `test_bin_lzss` | function | `progs/src/test.lua:158` | `` |
+| `test_dlmalloc` | function | `progs/src/test.lua:80` | `` |
+| `test_filesystem` | function | `progs/src/test.lua:53` | `` |
+| `test_ftest` | function | `progs/src/test.lua:90` | `` |
+| `test_hello` | function | `progs/src/test.lua:85` | `` |
+| `test_ld` | function | `progs/src/test.lua:100` | `` |
+| `test_minigcc` | function | `progs/src/test.lua:95` | `` |
+| `test_module_bindings` | function | `progs/src/test.lua:40` | `` |
+| `test_spawn_preserves_interpreter` | function | `progs/src/test.lua:122` | `` |
+| `test_stb` | function | `progs/src/test.lua:75` | `` |
+| `test_toolchain_roundtrip` | function | `progs/src/test.lua:112` | `` |
+| `test_xxhash` | function | `progs/src/test.lua:70` | `` |
+| `write_file` | function | `progs/src/test.lua:22` | `` |
+| `check` | function | `progs/src/test.py:15` | `def check(name, cond, detail)` |
+| `main` | function | `progs/src/test.py:261` | `def main()` |
+| `safe_run` | function | `progs/src/test.py:25` | `def safe_run()` |
+| `test_bin_aes` | function | `progs/src/test.py:209` | `def test_bin_aes()` |
+| `test_bin_cp` | function | `progs/src/test.py:148` | `def test_bin_cp()` |
+| `test_bin_freedom` | function | `progs/src/test.py:253` | `def test_bin_freedom()` |
+| `test_bin_json` | function | `progs/src/test.py:239` | `def test_bin_json()` |
+| `test_bin_lz4` | function | `progs/src/test.py:153` | `def test_bin_lz4()` |
+| `test_bin_lzss` | function | `progs/src/test.py:181` | `def test_bin_lzss()` |
+| `test_dlmalloc` | function | `progs/src/test.py:82` | `def test_dlmalloc()` |
+| `test_filesystem` | function | `progs/src/test.py:56` | `def test_filesystem()` |
+| `test_ftest` | function | `progs/src/test.py:92` | `def test_ftest()` |
+| `test_hello` | function | `progs/src/test.py:87` | `def test_hello()` |
+| `test_ld` | function | `progs/src/test.py:102` | `def test_ld()` |
+| `test_minigcc` | function | `progs/src/test.py:97` | `def test_minigcc()` |
+| `test_module_bindings` | function | `progs/src/test.py:38` | `def test_module_bindings()` |
+| `test_spawn_preserves_interpreter` | function | `progs/src/test.py:134` | `def test_spawn_preserves_interpreter()` |
+| `test_stb` | function | `progs/src/test.py:77` | `def test_stb()` |
+| `test_toolchain_roundtrip` | function | `progs/src/test.py:119` | `def test_toolchain_roundtrip()` |
+| `test_xxhash` | function | `progs/src/test.py:72` | `def test_xxhash()` |
+| `_asyncio_double` | function | `progs/src/test_py.py:79` | `def _asyncio_double(n, ms)` |
+| `_asyncio_main` | function | `progs/src/test_py.py:84` | `def _asyncio_main()` |
+| `_asyncio_wire_check` | function | `progs/src/test_py.py:88` | `def _asyncio_wire_check(host, port)` |
+| `_one` | function | `progs/src/test_py.py:89` | `def _one()` |
+| `check` | function | `progs/src/test_py.py:12` | `def check(name, cond)` |
+| `BUFSZ` | macro | `progs/src/thdemo.c:24` | `#define BUFSZ` |
+| `EXPECTED_N` | macro | `progs/src/thdemo.c:26` | `#define EXPECTED_N` |
+| `EXPECTED_SUM` | macro | `progs/src/thdemo.c:27` | `#define EXPECTED_SUM` |
+| `NCONS` | macro | `progs/src/thdemo.c:22` | `#define NCONS` |
+| `NPROD` | macro | `progs/src/thdemo.c:21` | `#define NPROD` |
+| `PER_PROD` | macro | `progs/src/thdemo.c:23` | `#define PER_PROD` |
+| `consumer` | function | `progs/src/thdemo.c:57` | `static void *consumer(void *p)` |
+| `main` | function | `progs/src/thdemo.c:82` | `int main(void)` |
+| `producer` | function | `progs/src/thdemo.c:36` | `static void *producer(void *p)` |
+| `threads` | function | `progs/src/thdemo.c:3` | `* * Ten threads (1 main + 5 producers + 4 consumers) share one address * space through thread_spawn (MiniOS syscall...` |
+| `UNIQ_CHUNK` | macro | `progs/src/uniq.c:16` | `#define UNIQ_CHUNK` |
+| `UNIQ_FAIL` | macro | `progs/src/uniq.c:17` | `#define UNIQ_FAIL` |
+| `UNIQ_LINE_BUF` | macro | `progs/src/uniq.c:15` | `#define UNIQ_LINE_BUF` |
+| `UNIQ_LINE_MAX` | macro | `progs/src/uniq.c:14` | `#define UNIQ_LINE_MAX` |
+| `fclose` | function | `progs/src/uniq.c:9` | `int fclose();` |
+| `fopen` | function | `progs/src/uniq.c:8` | `void *fopen();` |
+| `fread` | function | `progs/src/uniq.c:10` | `int fread();` |
+| `main` | function | `progs/src/uniq.c:25` | `int main(int argc, char **argv)` |
+| `printf` | function | `progs/src/uniq.c:6` | `int printf();` |
+| `putchar` | function | `progs/src/uniq.c:12` | `int putchar();` |
+| `read` | function | `progs/src/uniq.c:11` | `int read();` |
+| `strcmp` | function | `progs/src/uniq.c:7` | `int strcmp();` |
+| `uniq_emit` | function | `progs/src/uniq.c:19` | `void uniq_emit(char *line, int run, int count_flag, int dup_flag)` |
+| `main` | function | `progs/src/w1.c:3` | `int main(void)` |
+| `write` | function | `progs/src/w1.c:1` | `int write(int fd, char *buf, int n);` |
+| `WC_BUF_SIZE` | macro | `progs/src/wc.c:13` | `#define WC_BUF_SIZE` |
+| `WC_FAIL` | macro | `progs/src/wc.c:14` | `#define WC_FAIL` |
+| `WC_FLAG_BYTES` | macro | `progs/src/wc.c:17` | `#define WC_FLAG_BYTES` |
+| `WC_FLAG_LINES` | macro | `progs/src/wc.c:15` | `#define WC_FLAG_LINES` |
+| `WC_FLAG_WORDS` | macro | `progs/src/wc.c:16` | `#define WC_FLAG_WORDS` |
+| `fclose` | function | `progs/src/wc.c:9` | `int fclose();` |
+| `fopen` | function | `progs/src/wc.c:8` | `void *fopen();` |
+| `fread` | function | `progs/src/wc.c:10` | `int fread();` |
+| `main` | function | `progs/src/wc.c:37` | `int main(int argc, char **argv)` |
+| `printf` | function | `progs/src/wc.c:6` | `int printf();` |
+| `read` | function | `progs/src/wc.c:11` | `int read();` |
+| `strcmp` | function | `progs/src/wc.c:7` | `int strcmp();` |
+| `wc_flag` | function | `progs/src/wc.c:23` | `int wc_flag(char *arg)` |
+| `wc_is_space` | function | `progs/src/wc.c:19` | `int wc_is_space(int c)` |
+| `wc_print` | function | `progs/src/wc.c:30` | `void wc_print(int flags, int lines, int words, int bytes, char *name)` |
+| `_DEFAULT_SOURCE` | macro | `progs/tls_u/tls_u_main.c:15` | `#define _DEFAULT_SOURCE` |
+| `_POSIX_C_SOURCE` | macro | `progs/tls_u/tls_u_main.c:14` | `#define _POSIX_C_SOURCE` |
+| `main` | function | `progs/tls_u/tls_u_main.c:61` | `int main(int argc, char **argv)` |
 
+Next: [SYMBOLS_p30.md](SYMBOLS_p30.md)

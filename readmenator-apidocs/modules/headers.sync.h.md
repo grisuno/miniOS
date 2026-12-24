@@ -132,7 +132,7 @@ void wq_init(wait_queue_t *q);
 |---|---|---|---|
 | `q` | `wait_queue_t *` |  |  |
 
-*Called by:* [`minfo_sleep_init`](kernel.syscalls.c.md#minfo_sleep_init)
+*Called by:* [`minfo_sleep_init`](kernel.syscalls_desktop.c.md#minfo_sleep_init)
 
 ---
 
@@ -152,7 +152,7 @@ void sleep_on(wait_queue_t *q);
 |---|---|---|---|
 | `q` | `wait_queue_t *` |  |  |
 
-*Called by:* [`view`](kernel.syscalls.c.md#view)
+*Called by:* [`view`](kernel.syscalls_desktop.c.md#view)
 
 ---
 
@@ -194,7 +194,7 @@ int wake_up_all(wait_queue_t *q);
 
 **Returns:** `int`
 
-*Called by:* [`minfo_tick_wake`](kernel.syscalls.c.md#minfo_tick_wake)
+*Called by:* [`minfo_tick_wake`](kernel.syscalls_desktop.c.md#minfo_tick_wake)
 
 ---
 

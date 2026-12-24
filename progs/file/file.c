@@ -13,12 +13,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include <stdint.h>
 #include "minios_abi.h"
 #include "minios_png.h"
 #include "file/file_assoc.h"
 #include "nuklear.h"
 #include "nuklear_minios.h"
+#include "minios_call.h"
 #include "nuklear_theme.h"
 
 #define STB_IMAGE_IMPLEMENTATION
@@ -100,21 +102,14 @@ static int file_preview_on;
 /** Raw DIR_LIST syscall (241): names land NUL-separated in buf. */
 static long file_sys_dir_list(const char *path, char *buf, long cap) {
     long ret;
-    __asm__ volatile("syscall" : "=a"(ret)
-                     : "a"(MINIOS_SYS_DIR_LIST), "D"(path), "S"(buf),
-                       "d"(cap)
-                     : "rcx", "r11", "memory");
+    ret = minios_call3(MINIOS_SYS_DIR_LIST, path, buf, cap);
     return ret;
 }
 
 /** Raw SPAWN syscall (215) preserving this app across the child. */
 static long file_sys_spawn(const char *path, int argc, const char **argv) {
     long ret;
-    register long r10 __asm__("r10") = (long)argv;
-    __asm__ volatile("syscall" : "=a"(ret)
-                     : "a"(MINIOS_SYS_SPAWN), "D"(path), "S"(0),
-                       "d"((long)argc), "r"(r10)
-                     : "rcx", "r11", "memory");
+    ret = minios_call4(MINIOS_SYS_SPAWN, path, 0, (long)argc, argv);
     return ret;
 }
 
@@ -774,10 +769,10 @@ static int file_selftest(void) {
     return 0;
 }
 
-static unsigned char file_ui_memory[FILE_UI_MEMORY];
+static unsigned char file_ui_memory[FILE_UI_MEMORY] NK_MINIOS_MEMORY;
 
 static void file_gui_run(void) {
-    struct nk_user_font font = nk_minios_font();
+    struct nk_user_font font = nk_ui_font();
     struct nk_context ctx;
     unsigned char pal768[768];
     int origin[2] = {0, 0};
@@ -825,7 +820,7 @@ static void file_gui_run(void) {
         {
             unsigned t0 = (unsigned)nk_sys_time_ms();
             while ((unsigned)nk_sys_time_ms() - t0 < 16) {
-                __asm__ volatile("pause");
+                usleep(1000);
             }
         }
     }

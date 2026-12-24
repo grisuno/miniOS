@@ -1,5 +1,5 @@
-# Subsystem: headers (page 1 of 7)
-Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB_headers_p3.md](KB_headers_p3.md), [KB_headers_p4.md](KB_headers_p4.md), [KB_headers_p5.md](KB_headers_p5.md), [KB_headers_p6.md](KB_headers_p6.md), [KB_headers_p7.md](KB_headers_p7.md)
+# Subsystem: headers (page 1 of 8)
+Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB_headers_p3.md](KB_headers_p3.md), [KB_headers_p4.md](KB_headers_p4.md), [KB_headers_p5.md](KB_headers_p5.md), [KB_headers_p6.md](KB_headers_p6.md), [KB_headers_p7.md](KB_headers_p7.md), [KB_headers_p8.md](KB_headers_p8.md)
 
 ## headers/abi.h
 - Doc: Docstring: abi.h -- Boot-time ABI manifest gate contract.
@@ -170,12 +170,13 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
   - `block_flush` (function, line 27) `void block_flush(void);`
   - `block_total` (function, line 30) `unsigned int block_total(void);`
   - `block_read_sectors` (function, line 37) `int block_read_sectors(unsigned lba, unsigned count, void *buf);`
-  - `block_disk_sectors` (function, line 40) `unsigned long block_disk_sectors(void);`
+  - `block_write_sectors` (function, line 38) `int block_write_sectors(unsigned lba, unsigned count, const void *buf);`
+  - `block_disk_sectors` (function, line 41) `unsigned long block_disk_sectors(void);`
   - `BLOCK_H` (macro, line 2) `#define BLOCK_H`
   - `BLOCK_SIZE` (macro, line 7) `#define BLOCK_SIZE`
   - `BLOCK_SHIFT` (macro, line 8) `#define BLOCK_SHIFT`
   - `SECTORS_PER_BLOCK` (macro, line 9) `#define SECTORS_PER_BLOCK`
-- Imported by: `drivers/block.c`, `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/minifs.c`, `kernel.c`, `kernel/syscalls.c`
+- Imported by: `arch/arm64/main.c`, `drivers/block.c`, `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/minifs.c`, `kernel.c`, `kernel/mm/swap.c`, `kernel/syscalls.c`
 
 ## headers/cred.h
 - Doc: Docstring: cred.h -- Unix credentials and their transition rules.
@@ -249,6 +250,45 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
   - `ICON_PAL_SIZE` (macro, line 67) `#define ICON_PAL_SIZE`
 - Imported by: `kernel/vga_fb.c`
 
+## headers/dhcp_msg.h
+- Doc: Docstring: dhcp_msg.h - DHCP client messages (RFC 2131, RFC 2132).
+- Layer: utility
+- Language: h
+- Symbols:
+  - `dhcp_reply_t` (struct, line 40)
+  - `dhcp_get32` (function, line 50) `static inline unsigned int dhcp_get32(const unsigned char *p)`
+  - `dhcp_put32` (function, line 54) `static inline void dhcp_put32(unsigned char *p, unsigned int v)`
+  - `dhcp_host_ok` (function, line 62) `static inline int dhcp_host_ok(const unsigned char ip[4])`
+  - `dhcp_mask_ok` (function, line 67) `static inline int dhcp_mask_ok(const unsigned char mask[4])`
+  - `dhcp_same_net` (function, line 72) `static inline int dhcp_same_net(const unsigned char a[4], const unsigned char b[4], const unsigne...`
+  - `dhcp_build` (function, line 79) `static inline void dhcp_build(unsigned char out[DHCP_REQUEST_LEN], int type, unsigned int xid,
+  ...`
+  - `dhcp_parse` (function, line 115) `static inline int dhcp_parse(const unsigned char *p, unsigned len, unsigned int xid,
+            ...`
+  - `DHCP_MSG_H` (macro, line 9) `#define DHCP_MSG_H`
+  - `DHCP_CLIENT_PORT` (macro, line 11) `#define DHCP_CLIENT_PORT`
+  - `DHCP_SERVER_PORT` (macro, line 12) `#define DHCP_SERVER_PORT`
+  - `DHCP_DISCOVER` (macro, line 13) `#define DHCP_DISCOVER`
+  - `DHCP_OFFER` (macro, line 14) `#define DHCP_OFFER`
+  - `DHCP_REQUEST` (macro, line 15) `#define DHCP_REQUEST`
+  - `DHCP_ACK` (macro, line 16) `#define DHCP_ACK`
+  - `DHCP_NAK` (macro, line 17) `#define DHCP_NAK`
+  - `DHCP_FIXED_LEN` (macro, line 21) `#define DHCP_FIXED_LEN`
+  - `DHCP_REQUEST_LEN` (macro, line 22) `#define DHCP_REQUEST_LEN`
+  - `DHCP_LEASE_MIN_S` (macro, line 24) `#define DHCP_LEASE_MIN_S`
+  - `DHCP_LEASE_DEFAULT_S` (macro, line 25) `#define DHCP_LEASE_DEFAULT_S`
+  - `DHCP_OPT_PAD` (macro, line 27) `#define DHCP_OPT_PAD`
+  - `DHCP_OPT_MASK` (macro, line 28) `#define DHCP_OPT_MASK`
+  - `DHCP_OPT_ROUTER` (macro, line 29) `#define DHCP_OPT_ROUTER`
+  - `DHCP_OPT_DNS` (macro, line 30) `#define DHCP_OPT_DNS`
+  - `DHCP_OPT_WANTED_IP` (macro, line 31) `#define DHCP_OPT_WANTED_IP`
+  - `DHCP_OPT_LEASE` (macro, line 32) `#define DHCP_OPT_LEASE`
+  - `DHCP_OPT_TYPE` (macro, line 33) `#define DHCP_OPT_TYPE`
+  - `DHCP_OPT_SERVER` (macro, line 34) `#define DHCP_OPT_SERVER`
+  - `DHCP_OPT_LIST` (macro, line 35) `#define DHCP_OPT_LIST`
+  - `DHCP_OPT_END` (macro, line 36) `#define DHCP_OPT_END`
+- Imported by: `net/net.c`, `net/net_config.c`, `tests/test_dhcp.c`
+
 ## headers/driver.h
 - Doc: Strategy pattern for hardware drivers (thesis correction 2).
 - Layer: infrastructure
@@ -270,7 +310,7 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
   - `DEV_TYPE_AUDIO` (macro, line 22) `#define DEV_TYPE_AUDIO`
   - `DEV_TYPE_NET` (macro, line 23) `#define DEV_TYPE_NET`
   - `DEV_TYPE_CHAR` (macro, line 24) `#define DEV_TYPE_CHAR`
-- Imported by: `drivers/ahci.c`, `drivers/block.c`, `drivers/driver.c`, `drivers/ide.c`, `drivers/pcspk.c`, `drivers/sb16.c`, `drivers/usbblk.c`, `drivers/virtio_blk.c`, `kernel/syscalls.c`, `tests/test_driver.c`, `tests/test_usbblk.c`
+- Imported by: `arch/arm64/devices.c`, `drivers/ahci.c`, `drivers/block.c`, `drivers/driver.c`, `drivers/ide.c`, `drivers/nvme.c`, `drivers/pcspk.c`, `drivers/sb16.c`, `drivers/usbblk.c`, `drivers/virtio_blk.c`, `kernel/syscalls.c`, `tests/test_driver.c`, `tests/test_usbblk.c`
 
 ## headers/editor.h
 - Doc: the built-in line editor contract.
@@ -328,6 +368,19 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
   - `FAT32_CLUS_MAX` (macro, line 19) `#define FAT32_CLUS_MAX`
 - Imported by: `fs/fat32.c`, `fs/vfs.c`, `kernel/shell.c`, `tests/test_fat32.c`
 
+## headers/fdt.h
+- Doc: Docstring: Flattened device tree reader (drivers/fdt.c).
+- Layer: utility
+- Language: h
+- Symbols:
+  - `dependencies` (function, line 7) `* dependencies (host test: make test-fdt). */ #ifndef FDT_H #define FDT_H /** Docstring: Largest blob accepted. */...`
+  - `fdt_find_compatible` (function, line 22) `int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth, unsigned reg_index, unsigned long...`
+  - `fdt_find_memory` (function, line 26) `int fdt_find_memory(const void *blob, unsigned reg_index, unsigned long *base, unsigned long *size);`
+  - `fdt_bootargs` (function, line 31) `unsigned fdt_bootargs(const void *blob, char *out, unsigned cap);`
+  - `FDT_H` (macro, line 10) `#define FDT_H`
+  - `FDT_MAX_BYTES` (macro, line 13) `#define FDT_MAX_BYTES`
+- Imported by: `arch/arm64/devices.c`, `arch/arm64/main.c`, `arch/arm64/net_mmio.c`, `arch/arm64/platform.c`, `drivers/fdt.c`, `tests/test_fdt.c`
+
 ## headers/fsimg.h
 - Doc: One image backend for read-only filesystem drivers.
 - Layer: utility
@@ -375,7 +428,7 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
   - `FUTEX_TIMEOUT_INVALID` (macro, line 77) `#define FUTEX_TIMEOUT_INVALID`
   - `FUTEX_TIMEOUT_FOREVER` (macro, line 78) `#define FUTEX_TIMEOUT_FOREVER`
 - Depends on: `headers/sched.h`, `headers/spinlock.h`, `headers/sync.h`
-- Imported by: `kernel/futex.c`, `kernel/sched.c`, `kernel/syscalls.c`, `tests/test_futex.c`
+- Imported by: `arch/arm64/clone.c`, `kernel/futex.c`, `kernel/sched.c`, `kernel/syscalls.c`, `tests/test_futex.c`
 
 ## headers/httpd.h
 - Doc: Docstring: httpd.h -- Minimal static HTTP/1.0 server contract.
@@ -435,7 +488,7 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
   - `IDE_DRIVE_SLAVE` (macro, line 40) `#define IDE_DRIVE_SLAVE`
   - `IDE_TIMEOUT` (macro, line 43) `#define IDE_TIMEOUT`
   - `IDE_SECTOR_SIZE` (macro, line 46) `#define IDE_SECTOR_SIZE`
-- Imported by: `drivers/block.c`, `drivers/ide.c`, `fs/minifs.c`, `kernel.c`, `kernel/mm/swap.c`, `kernel/syscalls.c`
+- Imported by: `arch/arm64/absent.c`, `drivers/block.c`, `drivers/ide.c`, `fs/minifs.c`, `kernel.c`, `kernel/mm/swap.c`, `kernel/syscalls.c`
 
 
 Next: [KB_headers_p2.md](KB_headers_p2.md)

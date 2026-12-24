@@ -46,7 +46,7 @@ Exported IDTR for APs to load during SMP bring-up.
 |---|---|---|---|
 | `naked` |  |  |  |
 
-> **Inherited:** Documentation from [`__attribute__`](#__attribute__) (headers/sched.h:415).
+> **Inherited:** Documentation from [`__attribute__`](#__attribute__) (headers/sched.h:413).
 
 ---
 

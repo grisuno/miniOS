@@ -137,7 +137,7 @@ FixedMul
 ( fixed_t	a,
   fixed_t	b )`
   - `FixedDiv` (function, line 47) `fixed_t FixedDiv(fixed_t a, fixed_t b)`
-- Depends on: `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_fixed.h`
+- Depends on: `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_fixed.h`
 
 ## progs/doomgeneric/m_fixed.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -244,7 +244,7 @@ M_WriteText
   - `sendpause` (variable, line 123) `extern boolean sendpause;`
   - `SKULLXOFF` (macro, line 120) `#define SKULLXOFF`
   - `LINEHEIGHT` (macro, line 121) `#define LINEHEIGHT`
-- Depends on: `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/p_saveg.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/p_saveg.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/m_menu.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -289,7 +289,7 @@ M_WriteText
   - `M_OEMToUTF8` (function, line 519) `char *M_OEMToUTF8(const char *oem)`
   - `WIN32_LEAN_AND_MEAN` (macro, line 28) `#define WIN32_LEAN_AND_MEAN`
   - `vsnprintf` (macro, line 476) `#define vsnprintf`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/sys/types.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/m_misc.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -310,7 +310,7 @@ M_WriteText
   - `M_snprintf` (function, line 47) `int M_snprintf(char *buf, size_t buf_len, const char *s, ...);`
   - `M_OEMToUTF8` (function, line 48) `char *M_OEMToUTF8(const char *ansi);`
   - `__M_MISC__` (macro, line 21) `#define __M_MISC__`
-- Depends on: `progs/doomgeneric/doomtype.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomtype.h`
 - Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/hu_stuff.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_joystick.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/m_argv.c`, `progs/doomgeneric/m_config.c`, `progs/doomgeneric/m_controls.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/m_misc.c`, `progs/doomgeneric/p_map.c`, `progs/doomgeneric/p_saveg.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/r_data.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/v_video.c`, `progs/doomgeneric/w_checksum.c`, `progs/doomgeneric/w_file_stdc.c`, `progs/doomgeneric/w_wad.c`, `progs/doomgeneric/wi_stuff.c`
 
 ## progs/doomgeneric/m_random.c
@@ -348,7 +348,7 @@ M_WriteText
   - `mem_fclose` (function, line 149) `void mem_fclose(MEMFILE *stream)`
   - `mem_ftell` (function, line 159) `long mem_ftell(MEMFILE *stream)`
   - `mem_fseek` (function, line 164) `int mem_fseek(MEMFILE *stream, signed long position, mem_rel_t whence)`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/memio.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/memio.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/memio.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -438,7 +438,7 @@ M_WriteText
   - `NET_TICDIFF_CHATCHAR` (macro, line 198) `#define NET_TICDIFF_CHATCHAR`
   - `NET_TICDIFF_RAVEN` (macro, line 199) `#define NET_TICDIFF_RAVEN`
   - `NET_TICDIFF_STRIFE` (macro, line 200) `#define NET_TICDIFF_STRIFE`
-- Depends on: `progs/doomgeneric/d_ticcmd.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/sha1.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/d_ticcmd.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/sha1.h`
 - Imported by: `progs/doomgeneric/d_loop.h`, `progs/doomgeneric/d_player.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/net_client.h`, `progs/doomgeneric/net_io.h`, `progs/doomgeneric/net_loop.h`, `progs/doomgeneric/net_packet.h`, `progs/doomgeneric/net_query.h`, `progs/doomgeneric/net_sdl.h`
 
 ## progs/doomgeneric/net_gui.h

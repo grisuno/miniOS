@@ -12,6 +12,9 @@
 #ifndef HAL_IO_H
 #define HAL_IO_H
 
+#include "drivers/ps2_regs.h"
+#include "arch/mmio.h"
+
 /** Docstring: Master PIC command port. */
 #define HAL_PIC1_CMD 0x20
 /** Docstring: Master PIC data port. */
@@ -27,74 +30,6 @@
 #define HAL_PIT_CMD 0x43
 /** Docstring: PIT channel 0 data port. */
 #define HAL_PIT_CH0 0x40
-
-/** Docstring: PS/2 controller status port. */
-#define HAL_PS2_STATUS 0x64
-/** Docstring: PS/2 controller data port. */
-#define HAL_PS2_DATA 0x60
-/** Docstring: PS/2 status bit for mouse output buffer full. */
-#define HAL_PS2_MOUSE_OBF 0x20
-/** Docstring: PS/2 status bit for input buffer empty. */
-#define HAL_PS2_IBF_EMPTY 0x02
-/** Docstring: PS/2 status bit for output buffer full. */
-#define HAL_PS2_OBF_FULL 0x01
-/** Docstring: PS/2 controller command: forward next byte to the mouse. */
-#define HAL_PS2_CMD_WRITE_MOUSE 0xD4
-/** Docstring: PS/2 controller command: enable the auxiliary (mouse) port. */
-#define HAL_PS2_CMD_ENABLE_AUX 0xA8
-/** Docstring: PS/2 controller command: disable the auxiliary (mouse) port. */
-#define HAL_PS2_CMD_DISABLE_AUX 0xA7
-/** Docstring: PS/2 controller command: enable the keyboard port. */
-#define HAL_PS2_CMD_ENABLE_KBD 0xAE
-/** Docstring: PS/2 controller command: disable the keyboard port. */
-#define HAL_PS2_CMD_DISABLE_KBD 0xAD
-/** Docstring: PS/2 controller command: read the config byte. */
-#define HAL_PS2_CMD_READ_CONFIG 0x20
-/** Docstring: PS/2 controller command: write the config byte. */
-#define HAL_PS2_CMD_WRITE_CONFIG 0x60
-/** Docstring: PS/2 config byte bit: enable IRQ1 keyboard interrupts. */
-#define HAL_PS2_CONFIG_IRQ1 0x01
-/** Docstring: PS/2 config byte bit: enable IRQ12 mouse interrupts. */
-#define HAL_PS2_CONFIG_IRQ12 0x02
-/** Docstring: PS/2 config byte bit: disable the keyboard port when set. */
-#define HAL_PS2_CONFIG_DISABLE_KBD 0x10
-/** Docstring: PS/2 config byte bit: disable the mouse port when set. */
-#define HAL_PS2_CONFIG_DISABLE_AUX 0x20
-/** Docstring: PS/2 config byte bit: translate set 2 to set 1. */
-#define HAL_PS2_CONFIG_TRANSLATE 0x40
-/** Docstring: Mouse device command: reset. */
-#define HAL_MOUSE_CMD_RESET 0xFF
-/** Docstring: Mouse device command: set sample rate (next byte is the rate). */
-#define HAL_MOUSE_CMD_SET_RATE 0xF3
-/** Docstring: Mouse device command: report device id. */
-#define HAL_MOUSE_CMD_GET_ID 0xF2
-/** Docstring: Mouse device command: restore defaults. */
-#define HAL_MOUSE_CMD_DEFAULTS 0xF6
-/** Docstring: Mouse device command: enable data reporting. */
-#define HAL_MOUSE_CMD_ENABLE 0xF4
-/** Docstring: Mouse device command: disable data reporting. */
-#define HAL_MOUSE_CMD_DISABLE 0xF5
-/** Docstring: Intellimouse detect rate, first byte of the 200/100/80 knock. */
-#define HAL_MOUSE_RATE_KNOCK_200 200
-/** Docstring: Intellimouse detect rate, second byte of the knock. */
-#define HAL_MOUSE_RATE_KNOCK_100 100
-/** Docstring: Intellimouse detect rate, third byte of the knock. */
-#define HAL_MOUSE_RATE_KNOCK_80 80
-/** Docstring: Device id reported by a wheel (Intellimouse) mouse. */
-#define HAL_MOUSE_ID_INTELLI 0x03
-/** Docstring: Poll bound for mouse controller/data waits. */
-#define HAL_MOUSE_HW_TIMEOUT 100000
-
-/** Docstring: Mouse packet first-byte sync bit. */
-#define HAL_MOUSE_SYNC_BIT 0x08
-/** Docstring: Mouse packet first-byte overflow bits (X/Y counters wrapped). */
-#define HAL_MOUSE_OVF_BITS 0xC0
-/** Docstring: Mouse packet button mask. */
-#define HAL_MOUSE_BUTTON_MASK 0x07
-/** Docstring: Mouse packet byte count for Intellimouse mode. */
-#define HAL_MOUSE_PACKET_LEN 4
-/** Docstring: Mouse motion scale factor. */
-#define HAL_MOUSE_SCALE 2
 
 /** Docstring: Local APIC end-of-interrupt MMIO address. */
 #define HAL_LAPIC_EOI_ADDR 0xFEE000B0UL
@@ -114,47 +49,16 @@
  * bit is released for reuse.
  */
 
-/** Docstring: Read a 32-bit device register. */
-static inline unsigned hal_mmio_read32(const volatile unsigned *addr) {
-    return *addr;
+/** Docstring: 32-bit port write (PCI config window, bus-master IDE). */
+static inline void hal_outl(unsigned short port, unsigned val) {
+    __asm__ volatile("outl %0, %1" : : "a"(val), "Nd"(port));
 }
 
-/** Docstring: Write a 32-bit device register. */
-static inline void hal_mmio_write32(volatile unsigned *addr, unsigned val) {
-    *addr = val;
-}
-
-/** Docstring: Read a 64-bit device register. */
-static inline unsigned long long hal_mmio_read64(const volatile unsigned long long *addr) {
-    return *addr;
-}
-
-/** Docstring: Write a 64-bit device register. */
-static inline void hal_mmio_write64(volatile unsigned long long *addr,
-                                    unsigned long long val) {
-    *addr = val;
-}
-
-/** Docstring: Read a 16-bit device register. */
-static inline unsigned short hal_mmio_read16(const volatile unsigned short *addr) {
-    return *addr;
-}
-
-/** Docstring: Write a 16-bit device register. */
-static inline void hal_mmio_write16(volatile unsigned short *addr,
-                                    unsigned short val) {
-    *addr = val;
-}
-
-/** Docstring: Read an 8-bit device register. */
-static inline unsigned char hal_mmio_read8(const volatile unsigned char *addr) {
-    return *addr;
-}
-
-/** Docstring: Write an 8-bit device register. */
-static inline void hal_mmio_write8(volatile unsigned char *addr,
-                                   unsigned char val) {
-    *addr = val;
+/** Docstring: 32-bit port read. */
+static inline unsigned hal_inl(unsigned short port) {
+    unsigned val;
+    __asm__ volatile("inl %1, %0" : "=a"(val) : "Nd"(port));
+    return val;
 }
 
 /** Docstring: Write memory barrier, orders prior stores before later stores. */

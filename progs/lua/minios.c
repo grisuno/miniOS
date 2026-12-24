@@ -2,7 +2,7 @@
  * minios.c -- Lua bindings for MiniOS kernel services.
  *
  * Every function here runs in ring 3 and reaches the kernel through the
- * Linux syscall ABI (the syscall instruction), exactly like the `minios`
+ * native call sequence (progs/minios_call.h), exactly like the `minios`
  * module MicroPython ships.  The module is registered globally at Lua startup
  * (see lua_main.c), so `minios.run(...)` etc. work directly, like
  * `import minios` in MicroPython.
@@ -20,35 +20,19 @@
 #include "lua.h"
 #include "lauxlib.h"
 #include <stdint.h>
+#include "minios_call.h"
 
-/* ── raw syscall helpers (x86-64 Linux ABI) ─────────────────────────── */
+/* ── raw syscall helpers (progs/minios_call.h) ─────────────────────────── */
 static long msys(long n, long a1, long a2, long a3) {
-    long ret;
-    __asm__ volatile(
-        "syscall"
-        : "=a"(ret)
-        : "a"(n), "D"(a1), "S"(a2), "d"(a3)
-        : "rcx", "r11", "memory"
-    );
-    return ret;
+    return minios_call3(n, a1, a2, a3);
 }
 
 /* 5-argument syscall (SYS_SPAWN needs path, redirect, argc, argv). */
 static long msys5(long n, long a1, long a2, long a3, long a4, long a5) {
-    long ret;
-    register long r10 __asm__("r10") = a4;
-    register long r8  __asm__("r8")  = a5;
-    __asm__ volatile(
-        "syscall"
-        : "=a"(ret)
-        : "a"(n), "D"(a1), "S"(a2), "d"(a3), "r"(r10), "r"(r8)
-        : "rcx", "r11", "memory"
-    );
-    return ret;
+    return minios_call5(n, a1, a2, a3, a4, a5);
 }
 
 /* ── MiniOS syscall numbers (canonical table from minios_abi.h) ─────── */
-#include "minios_abi.h"
 #define SYS_TIME_MS     MINIOS_SYS_TIME
 #define SYS_PALETTE     MINIOS_SYS_PALETTE
 #define SYS_PCSPK_INIT  MINIOS_SYS_PCSPK_INIT

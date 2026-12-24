@@ -226,9 +226,9 @@ static void cow_walk(unsigned long cr3, cow_walk_fn fn) {
     unsigned long lo = USER_LOAD_BASE >> PT_PD_INDEX_SHIFT;
     unsigned long hi = (USER_LOAD_END - 1) >> PT_PD_INDEX_SHIFT;
     unsigned long i, k;
-    unsigned long fb_first = (unsigned long)FB_ADDR >> PT_PD_INDEX_SHIFT;
-    unsigned long fb_bytes = (unsigned long)fb_pitch * (unsigned long)fb_height;
-    unsigned long fb_last = ((unsigned long)FB_ADDR + fb_bytes - 1) >> PT_PD_INDEX_SHIFT;
+    unsigned long fb_first = MINIOS_FB_ADDR >> PT_PD_INDEX_SHIFT;
+    unsigned long fb_bytes = fb_user_bytes();
+    unsigned long fb_last = (MINIOS_FB_ADDR + fb_bytes - 1) >> PT_PD_INDEX_SHIFT;
     if (!pml4 || !(pml4[0] & PT_FLAGS_PRESENT_RW)) return;
     pdpt = (volatile unsigned long *)(pml4[0] & PT_ADDR_MASK);
     if (!(pdpt[0] & PT_FLAGS_PRESENT_RW) || (pdpt[0] & PT_FLAGS_PS)) return;
@@ -237,9 +237,7 @@ static void cow_walk(unsigned long cr3, cow_walk_fn fn) {
         volatile unsigned long *pt;
         if (!(pd[i] & PT_FLAGS_PRESENT_RW) || (pd[i] & PT_FLAGS_PS)) continue;
         if (i >= fb_first && i <= fb_last) continue;
-        if (i == ((unsigned long)DOOM_BACKBUF_ADDR >> PT_PD_INDEX_SHIFT)) continue;
-        if (i == ((unsigned long)NK_BACKBUF_ADDR >> PT_PD_INDEX_SHIFT)) continue;
-        if (i == ((unsigned long)NK_RGB_ADDR >> PT_PD_INDEX_SHIFT)) continue;
+        if (gfx_buf_slot(i, PT_PD_INDEX_SHIFT)) continue;
         pt = (volatile unsigned long *)(pd[i] & PT_ADDR_MASK);
         for (k = 0; k < PT_PD_ENTRIES; k++) {
             if (!(pt[k] & 0x001)) continue;

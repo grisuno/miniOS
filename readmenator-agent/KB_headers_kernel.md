@@ -17,7 +17,7 @@
   - `console_stdin_clear` (function, line 43) `void console_stdin_clear(void);`
   - `console_stdin_active` (function, line 44) `int console_stdin_active(void);`
   - `CONSOLE_IN_H` (macro, line 2) `#define CONSOLE_IN_H`
-- Imported by: `headers/shell.h`, `kernel/console_in.c`, `kernel/shell.c`
+- Imported by: `headers/shell.h`, `kernel/console_in.c`, `kernel/shell.c`, `kernel/syscalls_desktop.c`
 
 ## headers/kernel/vga_cursor.h
 - Doc: Docstring: vga_cursor.h -- boundary of the pointer sprite layer
@@ -28,8 +28,9 @@
   - `cursor_place` (function, line 19) `void cursor_place(int mx, int my);`
   - `cursor_move` (function, line 22) `void cursor_move(int mx, int my);`
   - `cursor_erase` (function, line 25) `void cursor_erase(void);`
-  - `cursor_invalidate` (function, line 28) `void cursor_invalidate(void);`
-  - `cursor_note_repaint` (function, line 31) `void cursor_note_repaint(int x0, int y0, int w, int h);`
+  - `cursor_on_screen` (function, line 26) `int cursor_on_screen(int *x, int *y);`
+  - `cursor_invalidate` (function, line 29) `void cursor_invalidate(void);`
+  - `cursor_note_repaint` (function, line 32) `void cursor_note_repaint(int x0, int y0, int w, int h);`
   - `VGA_CURSOR_H` (macro, line 2) `#define VGA_CURSOR_H`
   - `CURSOR_W` (macro, line 12) `#define CURSOR_W`
   - `CURSOR_H` (macro, line 13) `#define CURSOR_H`

@@ -1,500 +1,500 @@
-# Symbols (page 13 of 29)
+# Symbols (page 13 of 33)
 Previous: [SYMBOLS_p12.md](SYMBOLS_p12.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `RTL_REG_RBSTART` | macro | `net/rtl8139.c:49` | `#define RTL_REG_RBSTART` |
-| `RTL_REG_TSAD0` | macro | `net/rtl8139.c:48` | `#define RTL_REG_TSAD0` |
-| `RTL_REG_TSD0` | macro | `net/rtl8139.c:47` | `#define RTL_REG_TSD0` |
-| `RTL_TX_YIELD_EVERY` | macro | `net/rtl8139.c:166` | `#define RTL_TX_YIELD_EVERY` |
-| `deleted` | function | `net/rtl8139.c:79` | `* been deleted (a second base/per-ms pair beside ktime's is a second  * clock, and drivers must n...` |
-| `inl_port` | function | `net/rtl8139.c:33` | `static unsigned int inl_port(unsigned short port)` |
-| `outl_port` | function | `net/rtl8139.c:29` | `static void outl_port(unsigned short port, unsigned int val)` |
-| `rtl_counters` | function | `net/rtl8139.c:214` | `void rtl_counters(unsigned int *tx_frames, unsigned int *rx_frames)` |
-| `rtl_find` | function | `net/rtl8139.c:58` | `static unsigned short rtl_find(void)` |
-| `rtl_get_mac` | function | `net/rtl8139.c:205` | `void rtl_get_mac(unsigned char out[NET_ETH_ALEN])` |
-| `rtl_init` | function | `net/rtl8139.c:120` | `void rtl_init(void)` |
-| `rtl_iobase` | function | `net/rtl8139.c:210` | `unsigned short rtl_iobase(void)` |
-| `rtl_poll` | function | `net/rtl8139.c:238` | `void rtl_poll(void)` |
-| `rtl_present` | function | `net/rtl8139.c:107` | `int rtl_present(void)` |
-| `rtl_reg16` | function | `net/rtl8139.c:41` | `static unsigned short rtl_reg16(unsigned short off)` |
-| `rtl_reg16_w` | function | `net/rtl8139.c:42` | `static void rtl_reg16_w(unsigned short off, unsigned short v)` |
-| `rtl_reg32` | function | `net/rtl8139.c:43` | `static unsigned int rtl_reg32(unsigned short off)` |
-| `rtl_reg32_w` | function | `net/rtl8139.c:44` | `static void rtl_reg32_w(unsigned short off, unsigned int v)` |
-| `rtl_reg8` | function | `net/rtl8139.c:39` | `static unsigned char rtl_reg8(unsigned short off)` |
-| `rtl_reg8_w` | function | `net/rtl8139.c:40` | `static void rtl_reg8_w(unsigned short off, unsigned char v)` |
-| `rtl_reset` | function | `net/rtl8139.c:111` | `static void rtl_reset(void)` |
-| `rtl_send` | function | `net/rtl8139.c:177` | `int rtl_send(const unsigned char *frame, unsigned len)` |
-| `rtl_tx_wait` | function | `net/rtl8139.c:168` | `static int rtl_tx_wait(unsigned slot, unsigned long deadline)` |
-| `PORT_IO_DEFINED` | macro | `net/tls.c:809` | `#define PORT_IO_DEFINED` |
-| `build_client_hello` | function | `net/tls.c:190` | `static int build_client_hello(struct tls_session *s, unsigned char *out)` |
-| `client_finish_flight` | function | `net/tls.c:244` | `static int client_finish_flight(struct tls_session *s)` |
-| `cmos_read` | function | `net/tls.c:821` | `static inline unsigned char cmos_read(unsigned char reg)` |
-| `exchange` | function | `net/tls.c:173` | `* key exchange (ClientHello, ClientKeyExchange) go out in plaintext  * records, as TLS 1.2 requir...` |
-| `inb` | function | `net/tls.c:813` | `static inline unsigned char inb(unsigned short port)` |
-| `number` | function | `net/tls.c:64` | `* The nonce_explicit is the sequence number (RFC 5288 allows it and * OpenSSL uses it);` |
-| `outb` | function | `net/tls.c:810` | `static inline void outb(unsigned short port, unsigned char v)` |
-| `parse_certificate` | function | `net/tls.c:370` | `static int parse_certificate(struct tls_session *s,                              const unsigned c...` |
-| `parse_server_hello` | function | `net/tls.c:340` | `static int parse_server_hello(struct tls_session *s,                               const unsigned...` |
-| `parse_server_key_exchange` | function | `net/tls.c:401` | `static int parse_server_key_exchange(struct tls_session *s,                                      ...` |
-| `tls_aad` | function | `net/tls.c:52` | `static void tls_aad(unsigned char aad[13], int type, unsigned long long seq,                     ...` |
-| `tls_fail` | function | `net/tls.c:25` | `static void tls_fail(struct tls_session *s, const char *stage, const char *reason)` |
-| `tls_fd_of` | function | `net/tls.c:33` | `static int tls_fd_of(const struct tls_session *s)` |
-| `tls_free_fd` | function | `net/tls.c:40` | `void tls_free_fd(int fd)` |
-| `tls_handshake` | function | `net/tls.c:466` | `int tls_handshake(int fd, const char *host)` |
-| `tls_now_days` | function | `net/tls.c:826` | `long tls_now_days(void)` |
-| `tls_random` | function | `net/tls.c:795` | `void tls_random(unsigned char *out, unsigned len)` |
-| `tls_rdtsc` | function | `net/tls.c:789` | `static inline unsigned long long tls_rdtsc(void)` |
-| `tls_read_record` | function | `net/tls.c:114` | `static int tls_read_record(struct tls_session *s, int fd, int deadline_ms)` |
-| `tls_recv` | function | `net/tls.c:696` | `int tls_recv(int fd, char *buf, int len)` |
-| `tls_send` | function | `net/tls.c:687` | `int tls_send(int fd, const char *buf, int len)` |
-| `tls_send_raw_record` | function | `net/tls.c:95` | `static int tls_send_raw_record(struct tls_session *s, int type,                                co...` |
-| `tls_send_record` | function | `net/tls.c:66` | `static int tls_send_record(struct tls_session *s, int type,                            const unsi...` |
-| `tls_sys_handshake` | function | `net/tls.c:772` | `long tls_sys_handshake(long fd, long host)` |
-| `tls_sys_recv` | function | `net/tls.c:782` | `long tls_sys_recv(long fd, long buf, long len)` |
-| `tls_sys_send` | function | `net/tls.c:777` | `long tls_sys_send(long fd, long buf, long len)` |
-| `TLS_BN_WORDS` | macro | `net/tls_crypto.c:535` | `#define TLS_BN_WORDS` |
-| `aes128_encrypt_block` | function | `net/tls_crypto.c:263` | `void aes128_encrypt_block(const unsigned char key[16],                           const unsigned c...` |
-| `aes128_gcm_open` | function | `net/tls_crypto.c:487` | `int aes128_gcm_open(const unsigned char key[16],                     const unsigned char salt[4],...` |
-| `aes128_gcm_open_core` | function | `net/tls_crypto.c:516` | `int aes128_gcm_open_core(const unsigned char key[16],                          const unsigned cha...` |
-| `aes128_gcm_seal` | function | `net/tls_crypto.c:475` | `int aes128_gcm_seal(const unsigned char key[16],                     const unsigned char salt[4],...` |
-| `aes128_gcm_seal_core` | function | `net/tls_crypto.c:505` | `int aes128_gcm_seal_core(const unsigned char key[16],                          const unsigned cha...` |
-| `aes_key_expand` | function | `net/tls_crypto.c:235` | `static void aes_key_expand(const unsigned char key[16], unsigned rk[44])` |
-| `aes_mixcol` | function | `net/tls_crypto.c:253` | `static void aes_mixcol(unsigned a0, unsigned a1, unsigned a2, unsigned a3,                       ...` |
-| `aes_xtime` | function | `net/tls_crypto.c:230` | `static unsigned aes_xtime(unsigned x)` |
-| `bn_add` | function | `net/tls_crypto.c:559` | `static unsigned bn_add(const unsigned *a, const unsigned *b, unsigned *r, int nw)` |
-| `bn_cmp` | function | `net/tls_crypto.c:549` | `static int bn_cmp(const unsigned *a, const unsigned *b, int nw)` |
-| `bn_dbl_mod` | function | `net/tls_crypto.c:584` | `static void bn_dbl_mod(const unsigned *a, const unsigned *n, const unsigned *v,                  ...` |
-| `bn_from_be` | function | `net/tls_crypto.c:663` | `static void bn_from_be(const unsigned char *bytes, unsigned len,                        unsigned ...` |
-| `bn_is_zero` | function | `net/tls_crypto.c:542` | `static int bn_is_zero(const unsigned *a, int nw)` |
-| `bn_mont_mul` | function | `net/tls_crypto.c:596` | `static void bn_mont_mul(const unsigned *a, const unsigned *b, const unsigned *n,                 ...` |
-| `bn_mont_n0inv` | function | `net/tls_crypto.c:635` | `static unsigned bn_mont_n0inv(unsigned n0)` |
-| `bn_mont_r2` | function | `net/tls_crypto.c:643` | `static void bn_mont_r2(const unsigned *n, const unsigned *v, int nw,                        unsig...` |
-| `bn_sub` | function | `net/tls_crypto.c:571` | `static unsigned bn_sub(const unsigned *a, const unsigned *b, unsigned *r, int nw)` |
-| `bn_to_be` | function | `net/tls_crypto.c:671` | `static void bn_to_be(const unsigned *a, unsigned char *out, unsigned len)` |
-| `bn_zero` | function | `net/tls_crypto.c:537` | `static void bn_zero(unsigned *a, int nw)` |
-| `der_parse_sig` | function | `net/tls_crypto.c:1129` | `static int der_parse_sig(const unsigned char *sig, unsigned sig_len,                          con...` |
-| `ec_boot` | function | `net/tls_crypto.c:1080` | `static void ec_boot(void)` |
-| `ec_curve` | struct | `net/tls_crypto.c:838` | `` |
-| `ec_curve_by_id` | function | `net/tls_crypto.c:1076` | `static struct ec_curve *ec_curve_by_id(int curve)` |
-| `ec_init` | function | `net/tls_crypto.c:848` | `static void ec_init(struct ec_curve *c, const unsigned char *p,                     const unsigne...` |
-| `ecdsa_verify` | function | `net/tls_crypto.c:1163` | `int ecdsa_verify(int curve, const unsigned char pub_x[], const unsigned char pub_y[],            ...` |
-| `gcm_ctr` | function | `net/tls_crypto.c:467` | `static void gcm_ctr(const unsigned char key[16], const unsigned char salt[4],                    ...` |
-| `gcm_ctr_core` | function | `net/tls_crypto.c:427` | `static void gcm_ctr_core(const unsigned char key[16],                          const unsigned cha...` |
-| `gcm_tag` | function | `net/tls_crypto.c:457` | `static void gcm_tag(const unsigned char key[16], const unsigned char salt[4],                    ...` |
-| `gcm_tag_core` | function | `net/tls_crypto.c:384` | `static void gcm_tag_core(const unsigned char key[16],                          const unsigned cha...` |
-| `gf128` | struct | `net/tls_crypto.c:316` | `` |
-| `gf_mul` | function | `net/tls_crypto.c:334` | `static gf128 gf_mul(gf128 z, gf128 h)` |
-| `gf_put` | function | `net/tls_crypto.c:351` | `static gf128 gf_put(const unsigned char *p)` |
-| `gf_shift_right` | function | `net/tls_crypto.c:321` | `static gf128 gf_shift_right(gf128 v)` |
-| `ghash_blocks` | function | `net/tls_crypto.c:361` | `static gf128 ghash_blocks(gf128 z, gf128 h, const unsigned char *data, unsigned len)` |
-| `hmac_sha256` | function | `net/tls_crypto.c:135` | `void hmac_sha256(const unsigned char *key, unsigned klen,                  const unsigned char *d...` |
-| `jpt` | struct | `net/tls_crypto.c:859` | `` |
-| `jpt_add` | function | `net/tls_crypto.c:936` | `static void jpt_add(struct ec_curve *c, const struct jpt *p1, const struct jpt *p2,              ...` |
-| `jpt_copy` | function | `net/tls_crypto.c:875` | `static void jpt_copy(struct jpt *d, const struct jpt *s, int nw)` |
-| `jpt_cswap` | function | `net/tls_crypto.c:885` | `static void jpt_cswap(struct jpt *a, struct jpt *b, unsigned mask, int nw)` |
-| `jpt_dbl` | function | `net/tls_crypto.c:896` | `static void jpt_dbl(struct ec_curve *c, const struct jpt *p1, struct jpt *p3)` |
-| `jpt_from_affine` | function | `net/tls_crypto.c:1032` | `static int jpt_from_affine(struct ec_curve *c, const unsigned char *x_bytes,                     ...` |
-| `jpt_is_inf` | function | `net/tls_crypto.c:865` | `static int jpt_is_inf(const struct jpt *p, int nw)` |
-| `jpt_scalar_mult` | function | `net/tls_crypto.c:980` | `static void jpt_scalar_mult(struct ec_curve *c, const struct jpt *base,                          ...` |
-| `jpt_set_inf` | function | `net/tls_crypto.c:869` | `static void jpt_set_inf(struct jpt *p, int nw)` |
-| `jpt_to_affine` | function | `net/tls_crypto.c:1007` | `static void jpt_to_affine(struct ec_curve *c, const struct jpt *p,                           unsi...` |
-| `mont_add` | function | `net/tls_crypto.c:712` | `static void mont_add(struct mont_ctx *m, const unsigned *a, const unsigned *b,                   ...` |
-| `mont_ctx` | struct | `net/tls_crypto.c:655` | `` |
-| `mont_from` | function | `net/tls_crypto.c:693` | `static void mont_from(struct mont_ctx *m, const unsigned *a, unsigned *r)` |
-| `mont_init` | function | `net/tls_crypto.c:677` | `static void mont_init(struct mont_ctx *m, const unsigned char *p_bytes,                       uns...` |
-| `mont_inv` | function | `net/tls_crypto.c:736` | `static void mont_inv(struct mont_ctx *m, const unsigned *a, unsigned *r)` |
-| `mont_mul` | function | `net/tls_crypto.c:700` | `static void mont_mul(struct mont_ctx *m, const unsigned *a, const unsigned *b,                   ...` |
-| `mont_sqr` | function | `net/tls_crypto.c:705` | `static void mont_sqr(struct mont_ctx *m, const unsigned *a, unsigned *r)` |
-| `mont_sub` | function | `net/tls_crypto.c:721` | `static void mont_sub(struct mont_ctx *m, const unsigned *a, const unsigned *b,                   ...` |
-| `mont_to` | function | `net/tls_crypto.c:689` | `static void mont_to(struct mont_ctx *m, const unsigned *a, unsigned *r)` |
-| `p256_ecdh` | function | `net/tls_crypto.c:1114` | `int p256_ecdh(const unsigned char priv[32],               const unsigned char peer_x[32], const u...` |
-| `p256_point_valid` | function | `net/tls_crypto.c:1512` | `int p256_point_valid(const unsigned char x[32], const unsigned char y[32])` |
-| `p256_pub` | function | `net/tls_crypto.c:1520` | `int p256_pub(const unsigned char priv[32],              unsigned char x[32], unsigned char y[32])` |
-| `p256_scalar_mult` | function | `net/tls_crypto.c:1088` | `int p256_scalar_mult(const unsigned char scalar[32],                      const unsigned char qx[...` |
-| `p256_scalar_valid` | function | `net/tls_crypto.c:1539` | `int p256_scalar_valid(const unsigned char scalar[32])` |
-| `p384_scalar_mult` | function | `net/tls_crypto.c:1101` | `int p384_scalar_mult(const unsigned char scalar[48],                      const unsigned char qx[...` |
-| `p_hash` | function | `net/tls_crypto.c:165` | `static void p_hash(const unsigned char *secret, unsigned secret_len,                    const uns...` |
-| `rsa_pkcs1_verify_raw` | function | `net/tls_crypto.c:1285` | `static int rsa_pkcs1_verify_raw(const unsigned char *n, unsigned n_len,                          ...` |
-| `rsa_pkcs1_verify_sha256` | function | `net/tls_crypto.c:1326` | `int rsa_pkcs1_verify_sha256(const unsigned char *n, unsigned n_len,                             c...` |
-| `rsa_pkcs1_verify_sha384` | function | `net/tls_crypto.c:1340` | `int rsa_pkcs1_verify_sha384(const unsigned char *n, unsigned n_len,                             c...` |
-| `rsa_verify_digestinfo` | function | `net/tls_crypto.c:1261` | `static int rsa_verify_digestinfo(const unsigned char *em, unsigned em_len,                       ...` |
-| `sha256` | function | `net/tls_crypto.c:126` | `void sha256(const unsigned char *data, unsigned len, unsigned char out[32])` |
-| `sha256_block` | function | `net/tls_crypto.c:50` | `static void sha256_block(struct sha256_ctx *c, const unsigned char *p)` |
-| `sha256_final` | function | `net/tls_crypto.c:105` | `void sha256_final(struct sha256_ctx *c, unsigned char out[32])` |
-| `sha256_init` | function | `net/tls_crypto.c:37` | `void sha256_init(struct sha256_ctx *c)` |
-| `sha256_rotr` | function | `net/tls_crypto.c:33` | `static unsigned sha256_rotr(unsigned x, unsigned n)` |
-| `sha256_update` | function | `net/tls_crypto.c:80` | `void sha256_update(struct sha256_ctx *c, const unsigned char *data, unsigned len)` |
-| `sha384` | function | `net/tls_crypto.c:1506` | `void sha384(const unsigned char *data, unsigned len, unsigned char out[48])` |
-| `sha384_raw` | function | `net/tls_crypto.c:1390` | `static void sha384_raw(const unsigned char *data, unsigned len,                        unsigned c...` |
-| `sha384_rotr` | function | `net/tls_crypto.c:1386` | `static unsigned long long sha384_rotr(unsigned long long x, unsigned n)` |
-| `tls_nonce` | function | `net/tls_crypto.c:450` | `static void tls_nonce(const unsigned char salt[4], unsigned long long seq,                       ...` |
-| `tls_prf` | function | `net/tls_crypto.c:188` | `void tls_prf(const unsigned char *secret, unsigned secret_len,              const char *label, co...` |
-| `word` | function | `net/tls_crypto.c:326` | `* of the low word (hi holds bits 64..127, lo bits 0..63). Masked in, * so the shift never branches on key bits. */...` |
-| `TLS_SAN_MAX` | macro | `net/tls_x509.c:170` | `#define TLS_SAN_MAX` |
-| `ascii_lower` | function | `net/tls_x509.c:392` | `static int ascii_lower(int c)` |
-| `cert_parse` | function | `net/tls_x509.c:279` | `static int cert_parse(const unsigned char *der, unsigned len,                       struct x509_c...` |
-| `cert_verify_signature` | function | `net/tls_x509.c:479` | `static int cert_verify_signature(const struct x509_cert *cert,                                  c...` |
-| `days_from_civil` | function | `net/tls_x509.c:94` | `static long days_from_civil(int y, int m, int d)` |
-| `der_container` | function | `net/tls_x509.c:82` | `static int der_container(const unsigned char *p, unsigned limit, unsigned *pos,                  ...` |
-| `der_next` | function | `net/tls_x509.c:51` | `static int der_next(const unsigned char *p, unsigned limit, unsigned *pos,                     st...` |
-| `der_time_to_days` | function | `net/tls_x509.c:106` | `static long der_time_to_days(const struct der_tlv *t)` |
-| `der_tlv` | struct | `net/tls_x509.c:43` | `` |
-| `host_match_exact` | function | `net/tls_x509.c:397` | `static int host_match_exact(const char *host, const unsigned char *name,                         ...` |
-| `host_match_wildcard` | function | `net/tls_x509.c:410` | `static int host_match_wildcard(const char *host, const unsigned char *name,                      ...` |
-| `host_matches` | function | `net/tls_x509.c:431` | `static int host_matches(const char *host, const struct x509_cert *leaf)` |
-| `name_find_cn` | function | `net/tls_x509.c:135` | `static int name_find_cn(const unsigned char *p, unsigned limit,                         struct x5...` |
-| `oid_eq` | function | `net/tls_x509.c:36` | `static int oid_eq(const unsigned char *bytes, unsigned len,                   const unsigned char...` |
-| `pubkey_equal` | function | `net/tls_x509.c:468` | `static int pubkey_equal(const struct tls_pubkey *a, const struct tls_pubkey *b)` |
-| `san_add` | function | `net/tls_x509.c:178` | `static void san_add(struct x509_sans *out, const unsigned char *v, unsigned len)` |
-| `san_parse` | function | `net/tls_x509.c:186` | `static void san_parse(const unsigned char *p, unsigned limit,                       struct x509_s...` |
-| `spki_parse` | function | `net/tls_x509.c:203` | `static int spki_parse(const unsigned char *p, unsigned limit,                       struct tls_pu...` |
-| `tls_x509_parse_pubkey` | function | `net/tls_x509.c:452` | `int tls_x509_parse_pubkey(const unsigned char *der, unsigned len,                           struc...` |
-| `tls_x509_verify_chain` | function | `net/tls_x509.c:521` | `int tls_x509_verify_chain(const unsigned char *chain, unsigned chain_len,                        ...` |
-| `x509_cert` | struct | `net/tls_x509.c:265` | `` |
-| `x509_name` | struct | `net/tls_x509.c:129` | `` |
-| `x509_sans` | struct | `net/tls_x509.c:172` | `` |
-| `__sl_3` | function | `progs/asm/aes.s:3087` | `` |
-| `__sl_4` | function | `progs/asm/aes.s:3091` | `` |
-| `_start` | function | `progs/asm/aes.s:4113` | `` |
-| `aes_add_round_key` | function | `progs/asm/aes.s:1646` | `` |
-| `aes_cipher` | function | `progs/asm/aes.s:2466` | `` |
-| `aes_ctr_crypt` | function | `progs/asm/aes.s:2648` | `` |
-| `aes_gf_mul` | function | `progs/asm/aes.s:783` | `` |
-| `aes_has` | function | `progs/asm/aes.s:345` | `` |
-| `aes_hdr_get` | function | `progs/asm/aes.s:2906` | `` |
-| `aes_hdr_put` | function | `progs/asm/aes.s:2791` | `` |
-| `aes_init_tables` | function | `progs/asm/aes.s:970` | `` |
-| `aes_iv` | function | `progs/asm/aes.s:19` | `` |
-| `aes_iv_increment` | function | `progs/asm/aes.s:2565` | `` |
-| `aes_key_expand` | function | `progs/asm/aes.s:1197` | `` |
-| `aes_mix_columns` | function | `progs/asm/aes.s:1993` | `` |
-| `aes_parse_hex` | function | `progs/asm/aes.s:620` | `` |
-| `aes_rc` | function | `progs/asm/aes.s:11` | `` |
-| `aes_read_all` | function | `progs/asm/aes.s:23` | `` |
-| `aes_rk` | function | `progs/asm/aes.s:3` | `` |
-| `aes_rotl8` | function | `progs/asm/aes.s:933` | `` |
-| `aes_run` | function | `progs/asm/aes.s:3077` | `` |
-| `aes_sb` | function | `progs/asm/aes.s:7` | `` |
-| `aes_shift_rows` | function | `progs/asm/aes.s:1774` | `` |
-| `aes_st` | function | `progs/asm/aes.s:15` | `` |
-| `aes_sub_bytes` | function | `progs/asm/aes.s:1721` | `` |
-| `aes_tool_name` | function | `progs/asm/aes.s:3059` | `` |
-| `aes_write_all` | function | `progs/asm/aes.s:238` | `` |
-| `aes_xtime` | function | `progs/asm/aes.s:884` | `` |
-| `hex_val` | function | `progs/asm/aes.s:498` | `` |
-| `main` | function | `progs/asm/aes.s:3807` | `` |
-| `_start` | function | `progs/asm/cp.s:322` | `` |
-| `main` | function | `progs/asm/cp.s:3` | `` |
-| `_start` | function | `progs/asm/cvmfmt.s:245` | `` |
-| `fcanary` | function | `progs/asm/cvmfmt.s:7` | `` |
-| `fwin` | function | `progs/asm/cvmfmt.s:3` | `` |
-| `main` | function | `progs/asm/cvmfmt.s:11` | `` |
-| `_start` | function | `progs/asm/fib.s:82` | `` |
-| `fib` | function | `progs/asm/fib.s:3` | `` |
-| `main` | function | `progs/asm/fib.s:61` | `` |
-| `_start` | function | `progs/asm/freedom.s:11761` | `` |
-| `append` | function | `progs/asm/freedom.s:338` | `` |
-| `atoi` | function | `progs/asm/freedom.s:252` | `` |
-| `body_byte` | function | `progs/asm/freedom.s:5961` | `` |
-| `ci_eq` | function | `progs/asm/freedom.s:559` | `` |
-| `ci_index` | function | `progs/asm/freedom.s:656` | `` |
-| `ci_lower` | function | `progs/asm/freedom.s:437` | `` |
-| `ci_starts` | function | `progs/asm/freedom.s:486` | `` |
-| `classify_tag` | function | `progs/asm/freedom.s:4757` | `` |
-| `css_append` | function | `progs/asm/freedom.s:3849` | `` |
-| `css_line` | function | `progs/asm/freedom.s:3920` | `` |
-| `dom_append` | function | `progs/asm/freedom.s:3978` | `` |
-| `dom_nl` | function | `progs/asm/freedom.s:4083` | `` |
-| `dom_space` | function | `progs/asm/freedom.s:4049` | `` |
-| `f_attr` | function | `progs/asm/freedom.s:136` | `` |
-| `f_attr_on` | function | `progs/asm/freedom.s:120` | `` |
-| `f_attrlen` | function | `progs/asm/freedom.s:140` | `` |
-| `f_bdone` | function | `progs/asm/freedom.s:248` | `` |
-| `f_chunked` | function | `progs/asm/freedom.s:60` | `` |
-| `f_clen` | function | `progs/asm/freedom.s:52` | `` |
-| `f_cls` | function | `progs/asm/freedom.s:160` | `` |
-| `f_clslen` | function | `progs/asm/freedom.s:164` | `` |
-| `f_cmdash` | function | `progs/asm/freedom.s:84` | `` |
-| `f_comment` | function | `progs/asm/freedom.s:80` | `` |
-| `f_crem` | function | `progs/asm/freedom.s:244` | `` |
-| `f_csize` | function | `progs/asm/freedom.s:240` | `` |
-| `f_css` | function | `progs/asm/freedom.s:216` | `` |
-| `f_csslen` | function | `progs/asm/freedom.s:220` | `` |
-| `f_cstage` | function | `progs/asm/freedom.s:236` | `` |
-| `f_depth` | function | `progs/asm/freedom.s:204` | `` |
-| `f_dom` | function | `progs/asm/freedom.s:208` | `` |
-| `f_domlen` | function | `progs/asm/freedom.s:212` | `` |
-| `f_dump_css` | function | `progs/asm/freedom.s:188` | `` |
-| `f_dump_dom` | function | `progs/asm/freedom.s:192` | `` |
-| `f_ent` | function | `progs/asm/freedom.s:96` | `` |
-| `f_entlen` | function | `progs/asm/freedom.s:100` | `` |
-| `f_has_clen` | function | `progs/asm/freedom.s:56` | `` |
-| `f_hdr` | function | `progs/asm/freedom.s:64` | `` |
-| `f_hlen` | function | `progs/asm/freedom.s:68` | `` |
-| `f_host` | function | `progs/asm/freedom.s:24` | `` |
-| `f_href` | function | `progs/asm/freedom.s:168` | `` |
-| `f_hreflen` | function | `progs/asm/freedom.s:172` | `` |
-| `f_id` | function | `progs/asm/freedom.s:152` | `` |
-| `f_idlen` | function | `progs/asm/freedom.s:156` | `` |
-| `f_inval` | function | `progs/asm/freedom.s:128` | `` |
-| `f_inval2` | function | `progs/asm/freedom.s:132` | `` |
-| `f_linkhost` | function | `progs/asm/freedom.s:224` | `` |
-| `f_linkn` | function | `progs/asm/freedom.s:232` | `` |
-| `f_linkpath` | function | `progs/asm/freedom.s:228` | `` |
-| `f_loc` | function | `progs/asm/freedom.s:40` | `` |
-| `f_mode` | function | `progs/asm/freedom.s:196` | `` |
-| `f_path` | function | `progs/asm/freedom.s:28` | `` |
-| `f_port` | function | `progs/asm/freedom.s:32` | `` |
-| `f_rawcap` | function | `progs/asm/freedom.s:200` | `` |
-| `f_redir` | function | `progs/asm/freedom.s:44` | `` |
-| `f_rel_ss` | function | `progs/asm/freedom.s:176` | `` |
-| `f_secure` | function | `progs/asm/freedom.s:36` | `` |
-| `f_status` | function | `progs/asm/freedom.s:48` | `` |
-| `f_styleattr` | function | `progs/asm/freedom.s:180` | `` |
-| `f_stylelen` | function | `progs/asm/freedom.s:184` | `` |
-| `f_suppress` | function | `progs/asm/freedom.s:76` | `` |
-| `f_tag` | function | `progs/asm/freedom.s:72` | `` |
-| `f_tagn` | function | `progs/asm/freedom.s:88` | `` |
-| `f_tagnlen` | function | `progs/asm/freedom.s:92` | `` |
-| `f_utbuf` | function | `progs/asm/freedom.s:108` | `` |
-| `f_utlen` | function | `progs/asm/freedom.s:112` | `` |
-| `f_utrem` | function | `progs/asm/freedom.s:116` | `` |
-| `f_val` | function | `progs/asm/freedom.s:144` | `` |
-| `f_vallen` | function | `progs/asm/freedom.s:148` | `` |
-| `f_waitq` | function | `progs/asm/freedom.s:124` | `` |
-| `f_ws` | function | `progs/asm/freedom.s:104` | `` |
-| `fetch` | function | `progs/asm/freedom.s:7810` | `` |
-| `fetch_css` | function | `progs/asm/freedom.s:9293` | `` |
-| `has_scheme` | function | `progs/asm/freedom.s:789` | `` |
-| `head_line` | function | `progs/asm/freedom.s:7203` | `` |
-| `is_void_tag` | function | `progs/asm/freedom.s:4449` | `` |
-| `looks_like_url` | function | `progs/asm/freedom.s:715` | `` |
-| `main` | function | `progs/asm/freedom.s:10291` | `` |
-| `make_search` | function | `progs/asm/freedom.s:1064` | `` |
-| `parse_head` | function | `progs/asm/freedom.s:7460` | `` |
-| `print_css_dump` | function | `progs/asm/freedom.s:10112` | `` |
-| `print_dom_dump` | function | `progs/asm/freedom.s:10212` | `` |
-| `put_entity` | function | `progs/asm/freedom.s:3018` | `` |
-| `put_text` | function | `progs/asm/freedom.s:2915` | `` |
-| `put_utf` | function | `progs/asm/freedom.s:2379` | `` |
-| `put_ws` | function | `progs/asm/freedom.s:2333` | `` |
-| `record_attr` | function | `progs/asm/freedom.s:4117` | `` |
-| `recv_body` | function | `progs/asm/freedom.s:7676` | `` |
-| `resolve_redirect` | function | `progs/asm/freedom.s:1810` | `` |
-| `send_all` | function | `progs/asm/freedom.s:7736` | `` |
-| `split_url` | function | `progs/asm/freedom.s:1295` | `` |
-| `tls_close` | function | `progs/asm/freedom.s:3` | `` |
-| `_start` | function | `progs/asm/http.s:709` | `` |
-| `atoi` | function | `progs/asm/http.s:3` | `` |
-| `main` | function | `progs/asm/http.s:89` | `` |
-| `_start` | function | `progs/asm/json.s:4169` | `` |
-| `js_array_at` | function | `progs/asm/json.s:3391` | `` |
-| `js_count` | function | `progs/asm/json.s:23` | `` |
-| `js_err` | function | `progs/asm/json.s:55` | `` |
-| `js_find_member` | function | `progs/asm/json.s:3313` | `` |
-| `js_first` | function | `progs/asm/json.s:19` | `` |
-| `js_indent` | function | `progs/asm/json.s:2481` | `` |
-| `js_key` | function | `progs/asm/json.s:3` | `` |
-| `js_key_match` | function | `progs/asm/json.s:947` | `` |
-| `js_len` | function | `progs/asm/json.s:51` | `` |
-| `js_n` | function | `progs/asm/json.s:31` | `` |
-| `js_new` | function | `progs/asm/json.s:274` | `` |
-| `js_next` | function | `progs/asm/json.s:27` | `` |
-| `js_num` | function | `progs/asm/json.s:15` | `` |
-| `js_parse_array` | function | `progs/asm/json.s:1335` | `` |
-| `js_parse_number` | function | `progs/asm/json.s:851` | `` |
-| `js_parse_object` | function | `progs/asm/json.s:983` | `` |
-| `js_parse_string` | function | `progs/asm/json.s:437` | `` |
-| `js_parse_value` | function | `progs/asm/json.s:1594` | `` |
-| `js_peek` | function | `progs/asm/json.s:397` | `` |
-| `js_plen` | function | `progs/asm/json.s:39` | `` |
-| `js_pool` | function | `progs/asm/json.s:35` | `` |
-| `js_pos` | function | `progs/asm/json.s:47` | `` |
-| `js_print_str` | function | `progs/asm/json.s:2524` | `` |
-| `js_print_value` | function | `progs/asm/json.s:2747` | `` |
-| `js_query` | function | `progs/asm/json.s:3460` | `` |
-| `js_read_all` | function | `progs/asm/json.s:59` | `` |
-| `js_skip_ws` | function | `progs/asm/json.s:306` | `` |
-| `js_src` | function | `progs/asm/json.s:43` | `` |
-| `js_str` | function | `progs/asm/json.s:7` | `` |
-| `js_type` | function | `progs/asm/json.s:11` | `` |
-| `main` | function | `progs/asm/json.s:3772` | `` |
-| `_start` | function | `progs/asm/ldhello.s:14` | `` |
-| `main` | function | `progs/asm/ldhello.s:3` | `` |
-| `_start` | function | `progs/asm/lz4.s:1535` | `` |
-| `lz4_compress_file` | function | `progs/asm/lz4.s:478` | `` |
-| `lz4_decompress_file` | function | `progs/asm/lz4.s:791` | `` |
-| `lz4_has` | function | `progs/asm/lz4.s:3` | `` |
-| `lz4_read_all` | function | `progs/asm/lz4.s:156` | `` |
-| `lz4_write_all` | function | `progs/asm/lz4.s:371` | `` |
-| `main` | function | `progs/asm/lz4.s:1228` | `` |
-| `_start` | function | `progs/asm/lzss.s:3497` | `` |
-| `lz_buf` | function | `progs/asm/lzss.s:35` | `` |
-| `lz_compress` | function | `progs/asm/lzss.s:2257` | `` |
-| `lz_decode` | function | `progs/asm/lzss.s:1171` | `` |
-| `lz_decompress` | function | `progs/asm/lzss.s:2628` | `` |
-| `lz_dst` | function | `progs/asm/lzss.s:19` | `` |
-| `lz_dstcap` | function | `progs/asm/lzss.s:23` | `` |
-| `lz_dstlen` | function | `progs/asm/lzss.s:27` | `` |
-| `lz_encode` | function | `progs/asm/lzss.s:451` | `` |
-| `lz_err` | function | `progs/asm/lzss.s:31` | `` |
-| `lz_flush_bits` | function | `progs/asm/lzss.s:223` | `` |
-| `lz_getbit` | function | `progs/asm/lzss.s:1051` | `` |
-| `lz_has` | function | `progs/asm/lzss.s:1782` | `` |
-| `lz_hdr_get` | function | `progs/asm/lzss.s:1629` | `` |
-| `lz_hdr_put` | function | `progs/asm/lzss.s:1514` | `` |
-| `lz_in_getc` | function | `progs/asm/lzss.s:43` | `` |
-| `lz_mask` | function | `progs/asm/lzss.s:39` | `` |
-| `lz_next_mb` | function | `progs/asm/lzss.s:447` | `` |
-| `lz_out_literal` | function | `progs/asm/lzss.s:251` | `` |
-| `lz_out_pair` | function | `progs/asm/lzss.s:321` | `` |
-| `lz_out_put` | function | `progs/asm/lzss.s:79` | `` |
-| `lz_putbit0` | function | `progs/asm/lzss.s:174` | `` |
-| `lz_putbit1` | function | `progs/asm/lzss.s:116` | `` |
-| `lz_read_all` | function | `progs/asm/lzss.s:1935` | `` |
-| `lz_src` | function | `progs/asm/lzss.s:7` | `` |
-| `lz_srclen` | function | `progs/asm/lzss.s:11` | `` |
-| `lz_srcpos` | function | `progs/asm/lzss.s:15` | `` |
-| `lz_win` | function | `progs/asm/lzss.s:3` | `` |
-| `lz_write_all` | function | `progs/asm/lzss.s:2150` | `` |
-| `main` | function | `progs/asm/lzss.s:3178` | `` |
-| `_start` | function | `progs/asm/mtop.s:4781` | `` |
-| `disk_f` | function | `progs/asm/mtop.s:39` | `` |
-| `disk_path` | function | `progs/asm/mtop.s:43` | `` |
-| `emit` | function | `progs/asm/mtop.s:206` | `` |
-| `h_cpu` | function | `progs/asm/mtop.s:3` | `` |
-| `h_fill` | function | `progs/asm/mtop.s:11` | `` |
-| `h_mem` | function | `progs/asm/mtop.s:7` | `` |
-| `have_prev` | function | `progs/asm/mtop.s:35` | `` |
-| `last_dns` | function | `progs/asm/mtop.s:15` | `` |
-| `last_dns_ms` | function | `progs/asm/mtop.s:19` | `` |
-| `last_sock` | function | `progs/asm/mtop.s:23` | `` |
-| `main` | function | `progs/asm/mtop.s:3831` | `` |
-| `mtop_atoi` | function | `progs/asm/mtop.s:443` | `` |
-| `mtop_bar` | function | `progs/asm/mtop.s:887` | `` |
-| `mtop_clear` | function | `progs/asm/mtop.s:401` | `` |
-| `mtop_clear_ansi` | function | `progs/asm/mtop.s:317` | `` |
-| `mtop_cpu` | function | `progs/asm/mtop.s:1556` | `` |
-| `mtop_disk_open` | function | `progs/asm/mtop.s:1842` | `` |
-| `mtop_disk_read` | function | `progs/asm/mtop.s:1966` | `` |
-| `mtop_frame` | function | `progs/asm/mtop.s:2275` | `` |
-| `mtop_hist_max` | function | `progs/asm/mtop.s:1038` | `` |
-| `mtop_hist_push` | function | `progs/asm/mtop.s:1106` | `` |
-| `mtop_key` | function | `progs/asm/mtop.s:137` | `` |
-| `mtop_mem` | function | `progs/asm/mtop.s:1452` | `` |
-| `mtop_minfo` | function | `progs/asm/mtop.s:165` | `` |
-| `mtop_net_probe` | function | `progs/asm/mtop.s:2128` | `` |
-| `mtop_put2` | function | `progs/asm/mtop.s:725` | `` |
-| `mtop_put_kb` | function | `progs/asm/mtop.s:765` | `` |
-| `mtop_putu` | function | `progs/asm/mtop.s:569` | `` |
-| `mtop_quit_key` | function | `progs/asm/mtop.s:241` | `` |
-| `mtop_rtc` | function | `progs/asm/mtop.s:106` | `` |
-| `mtop_spark` | function | `progs/asm/mtop.s:1201` | `` |
-| `mtop_time` | function | `progs/asm/mtop.s:78` | `` |
-| `prev_idle` | function | `progs/asm/mtop.s:31` | `` |
-| `prev_total` | function | `progs/asm/mtop.s:27` | `` |
-| `sc3` | function | `progs/asm/mtop.s:47` | `` |
-| `_start` | function | `progs/asm/sign.s:14926` | `` |
-| `fe_add` | function | `progs/asm/sign.s:4837` | `` |
-| `fe_cmov` | function | `progs/asm/sign.s:4505` | `` |
-| `fe_copy` | function | `progs/asm/sign.s:4387` | `` |
-| `fe_curved` | function | `progs/asm/sign.s:6586` | `` |
-| `fe_foldadd` | function | `progs/asm/sign.s:5426` | `` |
-| `fe_frombytes` | function | `progs/asm/sign.s:6284` | `` |
-| `fe_ge` | function | `progs/asm/sign.s:4589` | `` |
-| `fe_inv` | function | `progs/asm/sign.s:6135` | `` |
-| `fe_mul` | function | `progs/asm/sign.s:5481` | `` |
-| `fe_off` | function | `progs/asm/sign.s:6760` | `` |
-| `fe_one` | function | `progs/asm/sign.s:4476` | `` |
-| `fe_rawsub` | function | `progs/asm/sign.s:4713` | `` |
-| `fe_rowadd` | function | `progs/asm/sign.s:5297` | `` |
-| `fe_sq` | function | `progs/asm/sign.s:6109` | `` |
-| `fe_sub` | function | `progs/asm/sign.s:5031` | `` |
-| `fe_tobytes` | function | `progs/asm/sign.s:6432` | `` |
-| `fe_zero` | function | `progs/asm/sign.s:4435` | `` |
-| `ge_add` | function | `progs/asm/sign.s:6864` | `` |
-| `ge_cmov` | function | `progs/asm/sign.s:6780` | `` |
-| `ge_copy` | function | `progs/asm/sign.s:6712` | `` |
-| `ge_double` | function | `progs/asm/sign.s:7325` | `` |
-| `ge_scalarmult` | function | `progs/asm/sign.s:7701` | `` |
-| `main` | function | `progs/asm/sign.s:14647` | `` |
-| `sc_mod_l` | function | `progs/asm/sign.s:7916` | `` |
-| `sc_mul_add` | function | `progs/asm/sign.s:8461` | `` |
-| `sign_add3` | function | `progs/asm/sign.s:1218` | `` |
-| `sign_append` | function | `progs/asm/sign.s:12154` | `` |
-| `sign_ax_hex` | function | `progs/asm/sign.s:47` | `` |
-| `sign_ay_hex` | function | `progs/asm/sign.s:51` | `` |
-| `sign_be32` | function | `progs/asm/sign.s:1292` | `` |
-| `sign_block` | function | `progs/asm/sign.s:1394` | `` |
-| `sign_borrow2` | function | `progs/asm/sign.s:1158` | `` |
-| `sign_buf` | function | `progs/asm/sign.s:79` | `` |
-| `sign_bx_hex` | function | `progs/asm/sign.s:39` | `` |
-| `sign_by_hex` | function | `progs/asm/sign.s:43` | `` |
-| `sign_byte` | function | `progs/asm/sign.s:325` | `` |
-| `sign_carry2` | function | `progs/asm/sign.s:1099` | `` |
-| `sign_copy` | function | `progs/asm/sign.s:363` | `` |
-| `sign_digest` | function | `progs/asm/sign.s:9485` | `` |
-| `sign_digest_of` | function | `progs/asm/sign.s:11374` | `` |
-| `sign_feed32` | function | `progs/asm/sign.s:3871` | `` |
-| `sign_file` | function | `progs/asm/sign.s:13433` | `` |
-| `sign_ga` | function | `progs/asm/sign.s:107` | `` |
-| `sign_gb` | function | `progs/asm/sign.s:103` | `` |
-| `sign_h` | function | `progs/asm/sign.s:71` | `` |
-| `sign_hexout` | function | `progs/asm/sign.s:688` | `` |
-| `sign_hexval` | function | `progs/asm/sign.s:111` | `` |
-| `sign_k` | function | `progs/asm/sign.s:67` | `` |
-| `sign_k0` | function | `progs/asm/sign.s:3` | `` |
-| `sign_k1` | function | `progs/asm/sign.s:7` | `` |
-| `sign_k2` | function | `progs/asm/sign.s:11` | `` |
-| `sign_k3` | function | `progs/asm/sign.s:15` | `` |
-| `sign_k4` | function | `progs/asm/sign.s:19` | `` |
-| `sign_k5` | function | `progs/asm/sign.s:23` | `` |
-| `sign_k6` | function | `progs/asm/sign.s:27` | `` |
-| `sign_k7` | function | `progs/asm/sign.s:31` | `` |
-| `sign_key_init` | function | `progs/asm/sign.s:3962` | `` |
-| `sign_l8` | function | `progs/asm/sign.s:99` | `` |
-| `sign_le16` | function | `progs/asm/sign.s:444` | `` |
-| `sign_le32` | function | `progs/asm/sign.s:494` | `` |
-| `sign_nhi` | function | `progs/asm/sign.s:91` | `` |
-| `sign_nlo` | function | `progs/asm/sign.s:87` | `` |
-| `sign_note_name` | function | `progs/asm/sign.s:59` | `` |
-| `sign_note_span` | function | `progs/asm/sign.s:11061` | `` |
-| `sign_offok` | function | `progs/asm/sign.s:866` | `` |
-| `sign_patch_notes` | function | `progs/asm/sign.s:11834` | `` |
-| `sign_points_init` | function | `progs/asm/sign.s:9084` | `` |
-| `sign_pub_hex` | function | `progs/asm/sign.s:55` | `` |
-| `sign_put32` | function | `progs/asm/sign.s:596` | `` |
-| `sign_q4` | function | `progs/asm/sign.s:95` | `` |
-| `sign_read` | function | `progs/asm/sign.s:10733` | `` |
-| `sign_rev32` | function | `progs/asm/sign.s:9013` | `` |
-| `sign_rotr` | function | `progs/asm/sign.s:927` | `` |
-| `sign_section_name` | function | `progs/asm/sign.s:63` | `` |
-| `sign_seed_hex` | function | `progs/asm/sign.s:35` | `` |
-| `sign_selftest` | function | `progs/asm/sign.s:14501` | `` |
-| `sign_sha_final` | function | `progs/asm/sign.s:3477` | `` |
-| `sign_sha_init` | function | `progs/asm/sign.s:3105` | `` |
-| `sign_sha_update` | function | `progs/asm/sign.s:3287` | `` |
-| `sign_strlen` | function | `progs/asm/sign.s:405` | `` |
-| `sign_unhex` | function | `progs/asm/sign.s:232` | `` |
-| `sign_used` | function | `progs/asm/sign.s:83` | `` |
-| `sign_w` | function | `progs/asm/sign.s:75` | `` |
-| `sign_write` | function | `progs/asm/sign.s:10972` | `` |
-| `_start` | function | `progs/asm/w1.s:37` | `` |
-| `main` | function | `progs/asm/w1.s:3` | `` |
-| `DMAP_BRUSH_COUNT` | macro | `progs/doomedit/doomedit.c:230` | `#define DMAP_BRUSH_COUNT` |
-| `DMAP_CANVAS_W` | macro | `progs/doomedit/doomedit.c:61` | `#define DMAP_CANVAS_W` |
-| `DMAP_CEIL_FLAT` | macro | `progs/doomedit/doomedit.c:97` | `#define DMAP_CEIL_FLAT` |
-| `DMAP_CEIL_H` | macro | `progs/doomedit/doomedit.c:100` | `#define DMAP_CEIL_H` |
-| `DMAP_CELL_PX` | macro | `progs/doomedit/doomedit.c:60` | `#define DMAP_CELL_PX` |
-| `DMAP_DARK_LIGHT` | macro | `progs/doomedit/doomedit.c:103` | `#define DMAP_DARK_LIGHT` |
-| `DMAP_DARK_MID` | macro | `progs/doomedit/doomedit.c:92` | `#define DMAP_DARK_MID` |
-| `DMAP_DEF_H` | macro | `progs/doomedit/doomedit.c:58` | `#define DMAP_DEF_H` |
-| `DMAP_DEF_W` | macro | `progs/doomedit/doomedit.c:57` | `#define DMAP_DEF_W` |
-| `DMAP_DOOR_CEIL` | macro | `progs/doomedit/doomedit.c:101` | `#define DMAP_DOOR_CEIL` |
-| `DMAP_DOOR_LIGHT` | macro | `progs/doomedit/doomedit.c:104` | `#define DMAP_DOOR_LIGHT` |
-| `DMAP_DOOR_SPECIAL` | macro | `progs/doomedit/doomedit.c:85` | `#define DMAP_DOOR_SPECIAL` |
-| `DMAP_DOOR_UPPER` | macro | `progs/doomedit/doomedit.c:91` | `#define DMAP_DOOR_UPPER` |
-| `DMAP_EXIT_MID` | macro | `progs/doomedit/doomedit.c:90` | `#define DMAP_EXIT_MID` |
+| `MBR_ENTRIES` | macro | `kernel/mm/swap.c:26` | `#define MBR_ENTRIES` |
+| `MBR_ENTRY_BYTES` | macro | `kernel/mm/swap.c:27` | `#define MBR_ENTRY_BYTES` |
+| `MBR_SIG_OFF` | macro | `kernel/mm/swap.c:24` | `#define MBR_SIG_OFF` |
+| `MBR_START_OFF` | macro | `kernel/mm/swap.c:29` | `#define MBR_START_OFF` |
+| `MBR_TABLE_OFF` | macro | `kernel/mm/swap.c:25` | `#define MBR_TABLE_OFF` |
+| `MBR_TYPE_OFF` | macro | `kernel/mm/swap.c:28` | `#define MBR_TYPE_OFF` |
+| `MBR_TYPE_SWAP` | macro | `kernel/mm/swap.c:31` | `#define MBR_TYPE_SWAP` |
+| `SWAP_CHUNK_CMP` | macro | `kernel/mm/swap.c:19` | `#define SWAP_CHUNK_CMP` |
+| `SWAP_CHUNK_RAW` | macro | `kernel/mm/swap.c:18` | `#define SWAP_CHUNK_RAW` |
+| `SWAP_CHUNK_SECTORS` | macro | `kernel/mm/swap.c:20` | `#define SWAP_CHUNK_SECTORS` |
+| `SWAP_HDR_SECTORS` | macro | `kernel/mm/swap.c:21` | `#define SWAP_HDR_SECTORS` |
+| `SWAP_MAGIC` | macro | `kernel/mm/swap.c:23` | `#define SWAP_MAGIC` |
+| `SWAP_MAX_SECTORS` | macro | `kernel/mm/swap.c:22` | `#define SWAP_MAX_SECTORS` |
+| `swap_ensure` | function | `kernel/mm/swap.c:37` | `static int swap_ensure(void)` |
+| `swap_in` | function | `kernel/mm/swap.c:123` | `int swap_in(void)` |
+| `swap_lba` | function | `kernel/mm/swap.c:54` | `static unsigned long swap_lba(void)` |
+| `swap_out` | function | `kernel/mm/swap.c:72` | `int swap_out(unsigned long window_sz)` |
+| `unwired` | function | `kernel/mm/swap.c:7` | `* * Currently unwired (the isolated-window spawn path superseded the * swap-out design);` |
+| `TLB_SHOOT_SPIN_MAX` | macro | `kernel/mm/tlb.c:24` | `#define TLB_SHOOT_SPIN_MAX` |
+| `tlb_others_on` | function | `kernel/mm/tlb.c:36` | `static int tlb_others_on(unsigned long cr3)` |
+| `tlb_shootdown` | function | `kernel/mm/tlb.c:49` | `void tlb_shootdown(unsigned long cr3)` |
+| `tlb_shootdown_count` | function | `kernel/mm/tlb.c:71` | `unsigned long tlb_shootdown_count(void)` |
+| `tlb_shootdown_timeouts` | function | `kernel/mm/tlb.c:75` | `unsigned long tlb_shootdown_timeouts(void)` |
+| `panic_fb_hex` | function | `kernel/panic.c:61` | `static void panic_fb_hex(unsigned long v, int digits)` |
+| `panic_fb_puts` | function | `kernel/panic.c:30` | `static void panic_fb_puts(const char *s)` |
+| `panic_hex` | function | `kernel/panic.c:23` | `static void panic_hex(unsigned long v, int digits)` |
+| `panic_screen` | function | `kernel/panic.c:98` | `void panic_screen(unsigned long vector, unsigned long err,         unsigned long rip, unsigned lo...` |
+| `rq_cpu_valid` | function | `kernel/percpu_rq.c:14` | `static int rq_cpu_valid(int cpu)` |
+| `rq_empty` | function | `kernel/percpu_rq.c:115` | `int rq_empty(int cpu)` |
+| `rq_enqueue` | function | `kernel/percpu_rq.c:41` | `void rq_enqueue(int cpu, int pid)` |
+| `rq_init` | function | `kernel/percpu_rq.c:19` | `void rq_init(void)` |
+| `rq_note_poll` | function | `kernel/percpu_rq.c:127` | `void rq_note_poll(int cpu)` |
+| `rq_pop_local` | function | `kernel/percpu_rq.c:61` | `int rq_pop_local(int cpu)` |
+| `rq_should_rescan` | function | `kernel/percpu_rq.c:137` | `int rq_should_rescan(int cpu)` |
+| `rq_stats` | function | `kernel/percpu_rq.c:152` | `void rq_stats(int cpu, unsigned long *hits, unsigned long *steals,               unsigned long *d...` |
+| `rq_steal_once` | function | `kernel/percpu_rq.c:89` | `int rq_steal_once(int self_cpu, int *from_cpu)` |
+| `in_list` | function | `kernel/perm.c:10` | `static int in_list(uint32_t gid, const uint32_t *groups, uint32_t n)` |
+| `perm_check` | function | `kernel/perm.c:33` | `int perm_check(unsigned short mode, uint32_t file_uid, uint32_t file_gid,                uint32_t...` |
+| `perm_check_groups` | function | `kernel/perm.c:17` | `int perm_check_groups(unsigned short mode, uint32_t file_uid,                       uint32_t file...` |
+| `emit_num` | function | `kernel/printf.c:26` | `static void emit_num(void (*emit)(char, void *, int *), void *ctx, int *written,                 ...` |
+| `kformat` | function | `kernel/printf.c:44` | `static void kformat(void (*emit)(char, void *, int *), void *ctx,                     int *writte...` |
+| `kfprintf` | function | `kernel/printf.c:161` | `int kfprintf(KFILE *f, const char *fmt, ...)` |
+| `ksnprintf` | function | `kernel/printf.c:188` | `int ksnprintf(char *buf, unsigned long size, const char *fmt, ...)` |
+| `ksprintf` | function | `kernel/printf.c:170` | `int ksprintf(char *buf, const char *fmt, ...)` |
+| `putc_buf` | function | `kernel/printf.c:7` | `static void putc_buf(char c, void *ctx, int *written)` |
+| `putc_file` | function | `kernel/printf.c:13` | `static void putc_file(char c, void *ctx, int *written)` |
+| `putc_snbuf` | function | `kernel/printf.c:182` | `static void putc_snbuf(char c, void *ctx, int *written)` |
+| `putc_str` | function | `kernel/printf.c:19` | `static void putc_str(char c, void *ctx, int *written)` |
+| `snctx` | struct | `kernel/printf.c:181` | `` |
+| `ERR_EACCES` | macro | `kernel/proc_sec.c:53` | `#define ERR_EACCES` |
+| `ERR_EINVAL` | macro | `kernel/proc_sec.c:54` | `#define ERR_EINVAL` |
+| `ERR_ENOMEM` | macro | `kernel/proc_sec.c:52` | `#define ERR_ENOMEM` |
+| `ERR_ENOSYS` | macro | `kernel/proc_sec.c:55` | `#define ERR_ENOSYS` |
+| `ERR_EOPNOTSUPP` | macro | `kernel/proc_sec.c:56` | `#define ERR_EOPNOTSUPP` |
+| `LINUX_ERRNO_MAX` | macro | `kernel/proc_sec.c:46` | `#define LINUX_ERRNO_MAX` |
+| `LINUX_NR_EXIT` | macro | `kernel/proc_sec.c:38` | `#define LINUX_NR_EXIT` |
+| `LINUX_NR_EXIT` | macro | `kernel/proc_sec.c:44` | `#define LINUX_NR_EXIT` |
+| `LINUX_NR_READ` | macro | `kernel/proc_sec.c:35` | `#define LINUX_NR_READ` |
+| `LINUX_NR_READ` | macro | `kernel/proc_sec.c:41` | `#define LINUX_NR_READ` |
+| `LINUX_NR_RT_SIGRETURN` | macro | `kernel/proc_sec.c:37` | `#define LINUX_NR_RT_SIGRETURN` |
+| `LINUX_NR_RT_SIGRETURN` | macro | `kernel/proc_sec.c:43` | `#define LINUX_NR_RT_SIGRETURN` |
+| `LINUX_NR_WRITE` | macro | `kernel/proc_sec.c:36` | `#define LINUX_NR_WRITE` |
+| `LINUX_NR_WRITE` | macro | `kernel/proc_sec.c:42` | `#define LINUX_NR_WRITE` |
+| `LINUX_PR_GET_DUMPABLE` | macro | `kernel/proc_sec.c:18` | `#define LINUX_PR_GET_DUMPABLE` |
+| `LINUX_PR_GET_NAME` | macro | `kernel/proc_sec.c:21` | `#define LINUX_PR_GET_NAME` |
+| `LINUX_PR_GET_NO_NEW_PRIVS` | macro | `kernel/proc_sec.c:25` | `#define LINUX_PR_GET_NO_NEW_PRIVS` |
+| `LINUX_PR_GET_SECCOMP` | macro | `kernel/proc_sec.c:22` | `#define LINUX_PR_GET_SECCOMP` |
+| `LINUX_PR_SET_DUMPABLE` | macro | `kernel/proc_sec.c:19` | `#define LINUX_PR_SET_DUMPABLE` |
+| `LINUX_PR_SET_NAME` | macro | `kernel/proc_sec.c:20` | `#define LINUX_PR_SET_NAME` |
+| `LINUX_PR_SET_NO_NEW_PRIVS` | macro | `kernel/proc_sec.c:24` | `#define LINUX_PR_SET_NO_NEW_PRIVS` |
+| `LINUX_PR_SET_SECCOMP` | macro | `kernel/proc_sec.c:23` | `#define LINUX_PR_SET_SECCOMP` |
+| `LINUX_SECCOMP_GET_ACTION_AVAIL` | macro | `kernel/proc_sec.c:31` | `#define LINUX_SECCOMP_GET_ACTION_AVAIL` |
+| `LINUX_SECCOMP_MODE_DISABLED` | macro | `kernel/proc_sec.c:26` | `#define LINUX_SECCOMP_MODE_DISABLED` |
+| `LINUX_SECCOMP_MODE_FILTER` | macro | `kernel/proc_sec.c:28` | `#define LINUX_SECCOMP_MODE_FILTER` |
+| `LINUX_SECCOMP_MODE_STRICT` | macro | `kernel/proc_sec.c:27` | `#define LINUX_SECCOMP_MODE_STRICT` |
+| `LINUX_SECCOMP_SET_MODE_FILTER` | macro | `kernel/proc_sec.c:30` | `#define LINUX_SECCOMP_SET_MODE_FILTER` |
+| `LINUX_SECCOMP_SET_MODE_STRICT` | macro | `kernel/proc_sec.c:29` | `#define LINUX_SECCOMP_SET_MODE_STRICT` |
+| `LINUX_TASK_COMM_LEN` | macro | `kernel/proc_sec.c:47` | `#define LINUX_TASK_COMM_LEN` |
+| `SEC_AUDIT_ARCH` | macro | `kernel/proc_sec.c:34` | `#define SEC_AUDIT_ARCH` |
+| `SEC_AUDIT_ARCH` | macro | `kernel/proc_sec.c:40` | `#define SEC_AUDIT_ARCH` |
+| `SEC_STRICT_LEN` | macro | `kernel/proc_sec.c:82` | `#define SEC_STRICT_LEN` |
+| `SOCK_FPROG_FILTER_OFF` | macro | `kernel/proc_sec.c:50` | `#define SOCK_FPROG_FILTER_OFF` |
+| `SOCK_FPROG_SIZE` | macro | `kernel/proc_sec.c:49` | `#define SOCK_FPROG_SIZE` |
+| `chain_put` | function | `kernel/proc_sec.c:88` | `static void chain_put(sec_filter_t *f)` |
+| `pid_ok` | function | `kernel/proc_sec.c:84` | `static int pid_ok(int pid)` |
+| `proc_sec_exe` | function | `kernel/proc_sec.c:135` | `const char *proc_sec_exe(int pid)` |
+| `proc_sec_exec` | function | `kernel/proc_sec.c:125` | `void proc_sec_exec(int pid)` |
+| `proc_sec_filter` | function | `kernel/proc_sec.c:146` | `int proc_sec_filter(long n, long a1, long a2, long a3, long a4, long a5, long a6, long *ret)` |
+| `proc_sec_inherit` | function | `kernel/proc_sec.c:97` | `void proc_sec_inherit(int child, int parent)` |
+| `proc_sec_prctl` | function | `kernel/proc_sec.c:245` | `long proc_sec_prctl(long option, long a2, long a3, long a4, long a5)` |
+| `proc_sec_release` | function | `kernel/proc_sec.c:111` | `void proc_sec_release(int pid)` |
+| `proc_sec_seccomp` | function | `kernel/proc_sec.c:300` | `long proc_sec_seccomp(long op, long flags, long uargs)` |
+| `proc_sec_set_exe` | function | `kernel/proc_sec.c:129` | `void proc_sec_set_exe(int pid, const char *resolved)` |
+| `ref` | type_alias | `kernel/proc_sec.c:57` | `typedef struct sec_filter { int ref;` |
+| `sec_filter` | struct | `kernel/proc_sec.c:58` | `` |
+| `sec_install` | function | `kernel/proc_sec.c:201` | `static long sec_install(const sbpf_insn *prog, unsigned len, int strict)` |
+| `sec_install_user` | function | `kernel/proc_sec.c:234` | `static long sec_install_user(long ufprog)` |
+| `sec_kill` | function | `kernel/proc_sec.c:140` | `static void sec_kill(long n, int whole_group)` |
+| `PTY_TCGETS` | macro | `kernel/pty.c:329` | `#define PTY_TCGETS` |
+| `PTY_TCGETS2` | macro | `kernel/pty.c:333` | `#define PTY_TCGETS2` |
+| `PTY_TCSETS` | macro | `kernel/pty.c:330` | `#define PTY_TCSETS` |
+| `PTY_TCSETS2` | macro | `kernel/pty.c:334` | `#define PTY_TCSETS2` |
+| `PTY_TCSETSF` | macro | `kernel/pty.c:332` | `#define PTY_TCSETSF` |
+| `PTY_TCSETSF2` | macro | `kernel/pty.c:336` | `#define PTY_TCSETSF2` |
+| `PTY_TCSETSW` | macro | `kernel/pty.c:331` | `#define PTY_TCSETSW` |
+| `PTY_TCSETSW2` | macro | `kernel/pty.c:335` | `#define PTY_TCSETSW2` |
+| `PTY_TERMIOS2_LEN` | macro | `kernel/pty.c:337` | `#define PTY_TERMIOS2_LEN` |
+| `in_use` | type_alias | `kernel/pty.c:21` | `typedef struct pty_pair { int in_use;` |
+| `pointer` | function | `kernel/pty.c:52` | `* context pointer (the console installs its own single sink the same way). */ static void pty_put...` |
+| `pty_at_eof` | function | `kernel/pty.c:310` | `int pty_at_eof(const struct kfile *f)` |
+| `pty_init` | function | `kernel/pty.c:74` | `void pty_init(void)` |
+| `pty_is_master` | function | `kernel/pty.c:175` | `int pty_is_master(const struct kfile *f)` |
+| `pty_is_pty` | function | `kernel/pty.c:170` | `int pty_is_pty(const struct kfile *f)` |
+| `pty_kfile` | function | `kernel/pty.c:87` | `static KFILE *pty_kfile(pty_pair_t *p, int master)` |
+| `pty_kfopen` | function | `kernel/pty.c:114` | `int pty_kfopen(const char *path, struct kfile **out)` |
+| `pty_pair` | struct | `kernel/pty.c:21` | `` |
+| `pty_pair_of` | function | `kernel/pty.c:39` | `static pty_pair_t *pty_pair_of(const struct kfile *f)` |
+| `pty_poll` | function | `kernel/pty.c:275` | `int pty_poll(struct kfile *f)` |
+| `pty_putc0` | function | `kernel/pty.c:58` | `static void pty_putc0(int c)` |
+| `pty_putc1` | function | `kernel/pty.c:59` | `static void pty_putc1(int c)` |
+| `pty_putc2` | function | `kernel/pty.c:60` | `static void pty_putc2(int c)` |
+| `pty_putc3` | function | `kernel/pty.c:61` | `static void pty_putc3(int c)` |
+| `pty_read` | function | `kernel/pty.c:180` | `unsigned long pty_read(struct kfile *f, void *buf, unsigned long n)` |
+| `pty_readable` | function | `kernel/pty.c:298` | `int pty_readable(const struct kfile *f)` |
+| `pty_release` | function | `kernel/pty.c:409` | `void pty_release(struct kfile *f)` |
+| `pty_sig_pgrp` | function | `kernel/pty.c:68` | `static void pty_sig_pgrp(int pgid, int sig)` |
+| `pty_slave_index` | function | `kernel/pty.c:104` | `static int pty_slave_index(const char *path)` |
+| `pty_write` | function | `kernel/pty.c:230` | `unsigned long pty_write(struct kfile *f, const void *buf, unsigned long n)` |
+| `expires` | function | `kernel/rcu.c:193` | `* expires (ticks stalled, never a hang). No completion assert is  * possible here by design: a re...` |
+| `rcu_cpu_valid` | function | `kernel/rcu.c:40` | `static int rcu_cpu_valid(int cpu)` |
+| `rcu_deref` | function | `kernel/rcu.c:88` | `void *rcu_deref(void *volatile *pp)` |
+| `rcu_init` | function | `kernel/rcu.c:45` | `void rcu_init(void)` |
+| `rcu_me` | function | `kernel/rcu.c:13` | `static cpu_t *rcu_me(void)` |
+| `rcu_me` | function | `kernel/rcu.c:17` | `static cpu_t *rcu_me(void)` |
+| `rcu_note_idle` | function | `kernel/rcu.c:137` | `void rcu_note_idle(int cpu)` |
+| `rcu_note_tick` | function | `kernel/rcu.c:126` | `void rcu_note_tick(int cpu)` |
+| `rcu_poll` | function | `kernel/rcu.c:152` | `void rcu_poll(void)` |
+| `rcu_publish` | function | `kernel/rcu.c:94` | `void rcu_publish(void *volatile *pp, void *v)` |
+| `rcu_read_lock` | function | `kernel/rcu.c:63` | `void rcu_read_lock(void)` |
+| `rcu_read_unlock` | function | `kernel/rcu.c:75` | `void rcu_read_unlock(void)` |
+| `rcu_slot_t` | struct | `kernel/rcu.c:22` | `` |
+| `rcu_state_t` | struct | `kernel/rcu.c:28` | `` |
+| `SHELL_CODE_MEMORY_FAULT` | macro | `kernel/redirect.c:18` | `#define SHELL_CODE_MEMORY_FAULT` |
+| `shell_report` | function | `kernel/redirect.c:27` | `void shell_report(const char *what, const char *detail)` |
+| `shell_report_crash` | function | `kernel/redirect.c:20` | `void shell_report_crash(const char *name)` |
+| `shell_report_exit` | function | `kernel/redirect.c:11` | `void shell_report_exit(int code)` |
+| `shell_take_redirect` | function | `kernel/redirect.c:35` | `int shell_take_redirect(int *argc, char **argv, char **path, int *append_mode)` |
+| `BSP` | function | `kernel/sched.c:1799` | `* CPU believe it is the BSP (wrong per-CPU identity, two CPUs          * running the shell contex...` |
+| `FSBASE` | function | `kernel/sched.c:927` | `* for FSBASE (per-proc TLS): a thread preempted after arch_prctl * would otherwise resume with whatever base the...` |
+| `IRQ4` | function | `kernel/sched.c:810` | `* IRQ4 (COM1, UART IER stays 0 so it never fires) + * IRQ5 (Sound Blaster 16 DMA done). In the mask register a bit...` |
+| `KSTACK_CANARY` | macro | `kernel/sched.c:184` | `#define KSTACK_CANARY` |
+| `KSTACK_PAINT` | macro | `kernel/sched.c:183` | `#define KSTACK_PAINT` |
+| `KSTACK_SZ` | macro | `kernel/sched.c:170` | `#define KSTACK_SZ` |
+| `MSR` | function | `kernel/sched.c:2752` | `* in the MSR (the PCB field refreshes on switch-out) and its FPU * regs live in the CPU (the PCB image refreshes on...` |
+| `MXCSR` | function | `kernel/sched.c:321` | `* A fresh image is explicit zeros plus the default MXCSR (0x1F80, all  * exceptions masked): fxsa...` |
+| `MY_SYS_KSTK_TOP` | macro | `kernel/sched.c:55` | `#define MY_SYS_KSTK_TOP` |
+| `MY_USER_LOAD_BASE` | macro | `kernel/sched.c:57` | `#define MY_USER_LOAD_BASE` |
+| `MY_USER_STACK_TOP` | macro | `kernel/sched.c:56` | `#define MY_USER_STACK_TOP` |
+| `NMI_IST_SLOT` | macro | `kernel/sched.c:140` | `#define NMI_IST_SLOT` |
+| `NMI_IST_STACK_SZ` | macro | `kernel/sched.c:138` | `#define NMI_IST_STACK_SZ` |
+| `NMI_VECTOR` | macro | `kernel/sched.c:139` | `#define NMI_VECTOR` |
+| `PROC_KSTACK_OFF` | function | `kernel/sched.c:97` | `* PROC_KSTACK_OFF (it cannot use C here). The asm derives both * immediates from headers/syscall_asm.h, so this...` |
+| `__attribute__` | function | `kernel/sched.c:124` | `typedef struct __attribute__((packed))` |
+| `__attribute__` | function | `kernel/sched.c:158` | `typedef struct __attribute__((packed))` |
+| `adopt` | function | `kernel/sched.c:3071` | `* adopt (armed by Linux O_CLOEXEC on open);` |
+| `alloc_kstack` | function | `kernel/sched.c:277` | `static uint64_t alloc_kstack(void)` |
+| `alloc_pid_locked` | function | `kernel/sched.c:3339` | `static int alloc_pid_locked(void)` |
+| `aslr_brk_pages` | function | `kernel/sched.c:3046` | `unsigned long aslr_brk_pages(void)` |
+| `aslr_dyn_base` | function | `kernel/sched.c:3048` | `unsigned long aslr_dyn_base(void)` |
+| `aslr_mix` | function | `kernel/sched.c:3036` | `static unsigned long aslr_mix(unsigned long salt)` |
+| `aslr_mmap_pages` | function | `kernel/sched.c:3047` | `unsigned long aslr_mmap_pages(void)` |
+| `aslr_stack_bytes` | function | `kernel/sched.c:3045` | `unsigned long aslr_stack_bytes(void)` |
+| `cli` | function | `kernel/sched.c:3057` | `* cli (disk PIO must never run with the timer held off);` |
+| `context` | function | `kernel/sched.c:902` | `* context (anything entered via k_exec_user) is inside a syscall  * (entry swapped 0 in), and a c...` |
+| `copy` | function | `kernel/sched.c:377` | `* copy (fail closed, fork refuses) instead of forging pointers. */ /* Name the link a fork could ...` |
+| `cred_group_apply` | function | `kernel/sched.c:1947` | `int cred_group_apply(cred_op_t op, uint32_t a, uint32_t b, uint32_t c,                      uint3...` |
+| `cred_group_get` | function | `kernel/sched.c:1984` | `void cred_group_get(cred_t *out)` |
+| `cred_group_setgroups` | function | `kernel/sched.c:1966` | `int cred_group_setgroups(uint32_t n, const uint32_t *list)` |
+| `ctx_from_frame` | function | `kernel/sched.c:2653` | `static void ctx_from_frame(ctx_regs_t *c, const syscall_frame_t *f)` |
+| `descriptor` | function | `kernel/sched.c:112` | `* descriptor (two slots) per CPU past the 5 stage-2 entries. */ _Static_assert((5 + 2 * MAX_CPUS) * 8 ==...` |
+| `do_clone_thread` | function | `kernel/sched.c:2859` | `static long do_clone_thread(unsigned long flags, unsigned long newsp,                            ...` |
+| `do_execve` | function | `kernel/sched.c:3075` | `long do_execve(char *kpath, int kargc, char **kargv)` |
+| `do_exit` | function | `kernel/sched.c:2337` | `void do_exit(int code)` |
+| `do_fork` | function | `kernel/sched.c:2680` | `long do_fork(void)` |
+| `do_fork_ex` | function | `kernel/sched.c:2693` | `long do_fork_ex(uint64_t set_tid, uint64_t clear_tid)` |
+| `do_getpgid` | function | `kernel/sched.c:3561` | `int do_getpgid(int pid)` |
+| `do_getsid` | function | `kernel/sched.c:3577` | `int do_getsid(int pid)` |
+| `do_group_exit` | function | `kernel/sched.c:3007` | `void do_group_exit(int code)` |
+| `do_kill` | function | `kernel/sched.c:3523` | `int do_kill(int pid)` |
+| `do_kill_code` | function | `kernel/sched.c:3529` | `int do_kill_code(int pid, int code)` |
+| `do_setpgid` | function | `kernel/sched.c:3593` | `int do_setpgid(int pid, int pgid)` |
+| `do_setsid` | function | `kernel/sched.c:3625` | `int do_setsid(void)` |
+| `do_thread_spawn` | function | `kernel/sched.c:2403` | `long do_thread_spawn(unsigned long fn, unsigned long stack,                      unsigned long arg)` |
+| `do_waitpid` | function | `kernel/sched.c:3383` | `int do_waitpid(int pid)` |
+| `do_waitpid_linux` | function | `kernel/sched.c:3452` | `int do_waitpid_linux(int pid, int options, int *found, int *kind)` |
+| `exec_enter` | function | `kernel/sched.c:87` | `extern void exec_enter(unsigned long frame);` |
+| `fork_child_settid` | function | `kernel/sched.c:2671` | `void fork_child_settid(void)` |
+| `fork_report` | function | `kernel/sched.c:2686` | `static void fork_report(const char *what)` |
+| `fork_trampoline` | function | `kernel/sched.c:69` | `extern void fork_trampoline(void);` |
+| `fpu_alloc_clean` | function | `kernel/sched.c:333` | `static void *fpu_alloc_clean(void)` |
+| `fpu_free_proc` | function | `kernel/sched.c:351` | `static void fpu_free_proc(proc_t *p)` |
+| `fpu_restore_from` | function | `kernel/sched.c:329` | `static inline void fpu_restore_from(void *area)` |
+| `gdb_dump_report` | function | `kernel/sched.c:711` | `void gdb_dump_report(unsigned long addr, unsigned long len)` |
+| `group_threads_live_locked` | function | `kernel/sched.c:3351` | `static int group_threads_live_locked(int tgid)` |
+| `here` | function | `kernel/sched.c:143` | `* smp_ap_idle_loop here (idle_proc ctx.rsp points at the top). */ static char ap_idle_stack[MAX_CPUS][4096]...` |
+| `idt_init` | function | `kernel/sched.c:770` | `static void idt_init(void)` |
+| `idt_set` | function | `kernel/sched.c:759` | `static void idt_set(int vec, void (*h)(void))` |
+| `irqstat_report` | function | `kernel/sched.c:646` | `void irqstat_report(void)` |
+| `isr_dispatch` | function | `kernel/sched.c:1220` | `void isr_dispatch(int vector, trap_frame_t *frame)` |
+| `isr_stub_table` | variable | `kernel/sched.c:167` | `extern void *isr_stub_table[];` |
+| `it` | function | `kernel/sched.c:3656` | `* it (SPAWN/exec point proc 0 here transiently);` |
+| `itself` | function | `kernel/sched.c:2630` | `* the shell itself (use mrun first), and a CLONE_VM thread forking  * would duplicate shared stat...` |
+| `kill_group_threads_locked` | function | `kernel/sched.c:2986` | `static void kill_group_threads_locked(int tgid, int except)` |
+| `kstack_is_slot_end` | function | `kernel/sched.c:214` | `static int kstack_is_slot_end(uint64_t v)` |
+| `kstack_of` | function | `kernel/sched.c:224` | `static uint64_t kstack_of(int j)` |
+| `kstack_owner` | function | `kernel/sched.c:231` | `static int kstack_owner(uint64_t top)` |
+| `kstack_paint` | function | `kernel/sched.c:186` | `static void kstack_paint(uint64_t top, unsigned long size)` |
+| `kstack_report` | function | `kernel/sched.c:535` | `void kstack_report(void)` |
+| `kstack_scan_serial` | function | `kernel/sched.c:246` | `static void kstack_scan_serial(void)` |
+| `kstack_usage` | function | `kernel/sched.c:195` | `static int kstack_usage(uint64_t top, unsigned long size,                         unsigned long *...` |
+| `live` | function | `kernel/sched.c:301` | `* every reap leaked its own stack and released a neighbour that could  * still be live (two procs...` |
+| `mm_lock` | variable | `kernel/sched.c:896` | `extern spinlock_t mm_lock;` |
+| `mm_owner` | function | `kernel/sched.c:487` | `static proc_t *mm_owner(proc_t *p)` |
+| `mm_view_claim_current` | function | `kernel/sched.c:528` | `void mm_view_claim_current(void)` |
+| `mm_view_enter` | function | `kernel/sched.c:509` | `static void mm_view_enter(proc_t *nxt)` |
+| `net_counters` | function | `kernel/sched.c:649` | `extern void net_counters(unsigned int *tx_frames, unsigned int *rx_frames);` |
+| `net_rx_dropped` | variable | `kernel/sched.c:650` | `extern unsigned int net_rx_dropped;` |
+| `off_lo` | type_alias | `kernel/sched.c:158` | `typedef struct __attribute__((packed)) { uint16_t off_lo;` |
+| `park` | function | `kernel/sched.c:3709` | `* an image its live FPU registers would be dropped by the preempt * park (the save path skips a null area). */...` |
+| `pic_eoi` | function | `kernel/sched.c:828` | `static void pic_eoi(int irq)` |
+| `pic_init` | function | `kernel/sched.c:786` | `static void pic_init(void)` |
+| `pit_init` | function | `kernel/sched.c:821` | `static void pit_init(void)` |
+| `point` | function | `kernel/sched.c:915` | `* return address as the resume point ("continue the ISR"), which  * required the stranded ISR fra...` |
+| `proc_create` | function | `kernel/sched.c:1846` | `int proc_create(const char *name, int parent_pid)` |
+| `proc_get` | function | `kernel/sched.c:1840` | `proc_t *proc_get(int pid)` |
+| `proc_inherit_ids` | function | `kernel/sched.c:78` | `static void proc_inherit_ids(proc_t *child, const proc_t *parent)` |
+| `proc_running_anywhere` | function | `kernel/sched.c:3318` | `static int proc_running_anywhere(int pid)` |
+| `proc_spawn_elf` | function | `kernel/sched.c:2185` | `int proc_spawn_elf(const char *name, void *data, unsigned size,                    int argc, char...` |
+| `proc_spawn_elf_inner` | function | `kernel/sched.c:2014` | `static int proc_spawn_elf_inner(const char *name, void *data, unsigned size,                    i...` |
+| `read_cr3` | function | `kernel/sched.c:89` | `static inline unsigned long read_cr3(void)` |
+| `reap_autoreap_locked` | function | `kernel/sched.c:3327` | `static void reap_autoreap_locked(int tgid)` |
+| `registers` | function | `kernel/sched.c:2441` | `* registers (float args would need XMM inheritance, which the * arg-passing contract does not carry: fn takes one...` |
+| `res0` | type_alias | `kernel/sched.c:124` | `typedef struct __attribute__((packed)) { uint32_t res0;` |
+| `returns` | function | `kernel/sched.c:2330` | `* that returns (and the resumed thread returns with IF=1). */ __asm__ volatile("cli");` |
+| `rlimit_cpu_exceeded` | function | `kernel/sched.c:1199` | `int rlimit_cpu_exceeded(int pid)` |
+| `sc_top_save` | variable | `kernel/sched.c:71` | `extern unsigned long sc_top_save[];` |
+| `sched_ap_preempt` | function | `kernel/sched.c:1093` | `static void sched_ap_preempt(trap_frame_t *frame)` |
+| `sched_idle_on_kernel_cr3` | function | `kernel/sched.c:737` | `int sched_idle_on_kernel_cr3(int cpu)` |
+| `sched_init` | function | `kernel/sched.c:3646` | `void sched_init(void)` |
+| `sched_lock` | function | `kernel/sched.c:467` | `* hold sched_lock (+mm_lock at the swap sites);` |
+| `sched_next_locked` | function | `kernel/sched.c:947` | `static int sched_next_locked(int start, int filter)` |
+| `sched_set_nice` | function | `kernel/sched.c:965` | `int sched_set_nice(int pid, int nice)` |
+| `sched_tick_audio` | function | `kernel/sched.c:28` | `static void sched_tick_audio(void *ctx)` |
+| `sched_tick_desktop` | function | `kernel/sched.c:34` | `static void sched_tick_desktop(void *ctx)` |
+| `sched_tick_usb` | function | `kernel/sched.c:45` | `static void sched_tick_usb(void *ctx)` |
+| `schedtop_report` | function | `kernel/sched.c:578` | `void schedtop_report(void)` |
+| `schedule` | function | `kernel/sched.c:2227` | `* that keeps schedule()'s own rbp runs the caller's frame accesses  * (locals, leave/ret) on the ...` |
+| `schedule` | function | `kernel/sched.c:2234` | `void schedule(void)` |
+| `seccomp_allow_one` | function | `kernel/sched.c:981` | `int seccomp_allow_one(int pid, int n)` |
+| `seccomp_denied` | function | `kernel/sched.c:988` | `int seccomp_denied(int pid, int n)` |
+| `seccomp_deny_one` | function | `kernel/sched.c:974` | `int seccomp_deny_one(int pid, int n)` |
+| `shares` | function | `kernel/sched.c:2711` | `* thread on another CPU kept its writable translation and wrote straight * into frames the child now shares (the...` |
+| `shell_nchildren` | function | `kernel/sched.c:3497` | `int shell_nchildren(void)` |
+| `shell_reap_nb` | function | `kernel/sched.c:3471` | `int shell_reap_nb(int *pid_out, int *code_out)` |
+| `shell_reap_one` | function | `kernel/sched.c:3485` | `int shell_reap_one(int pid, int *code_out)` |
+| `slot` | function | `kernel/sched.c:582` | `* must not eat a quarter of a 16 KB slot (see the stack discipline * contract in CLAUDE.md). Fail-closed on OOM. */...` |
+| `smp_any_ap_idle` | function | `kernel/sched.c:1163` | `static int smp_any_ap_idle(void)` |
+| `smp_ap_idle_loop` | function | `kernel/sched.c:1059` | `void smp_ap_idle_loop(void)` |
+| `smp_claim_thread_v` | function | `kernel/sched.c:1013` | `static int smp_claim_thread_v(int vm_only)` |
+| `smp_try_claim_hint` | function | `kernel/sched.c:997` | `static int smp_try_claim_hint(int pid, int vm_only)` |
+| `stop_row` | struct | `kernel/sched.c:579` | `` |
+| `stub` | function | `kernel/sched.c:664` | `* gdb stub (`make gdb`, then `target remote :1234` from the host). These  * helpers are the seria...` |
+| `sys_ticks` | function | `kernel/sched.c:642` | `* sys_ticks (PIT 100 Hz on the BSP, broadcast as IPIs to APs);` |
+| `syscall` | function | `kernel/sched.c:1339` | `* outgoing syscall (see sched_rearm_kgs). Without * this the next entry swapgs puts garbage under GS * and the pid...` |
+| `timer_tick` | function | `kernel/sched.c:3641` | `void timer_tick(void)` |
+| `trap_frame_t` | struct | `kernel/sched.c:743` | `` |
+| `tss_init` | function | `kernel/sched.c:852` | `static void tss_init(void)` |
+| `tss_init_ap` | function | `kernel/sched.c:884` | `void tss_init_ap(int cpu)` |
+| `tss_write_desc` | function | `kernel/sched.c:835` | `static void tss_write_desc(int cpu)` |
+| `user_trampoline` | function | `kernel/sched.c:68` | `extern void user_trampoline(void);` |
+| `vma_ctx_alloc` | function | `kernel/sched.c:357` | `vma_ctx_t *vma_ctx_alloc(void)` |
+| `vma_ctx_copy` | function | `kernel/sched.c:386` | `static vma_ctx_t *vma_ctx_copy(vma_ctx_t *src)` |
+| `vma_ctx_free` | function | `kernel/sched.c:367` | `void vma_ctx_free(vma_ctx_t *c)` |
+| `vma_load_proc` | function | `kernel/sched.c:473` | `static void vma_load_proc(proc_t *p)` |
+| `vma_owned` | function | `kernel/sched.c:461` | `static int vma_owned(proc_t *p)` |
+| `vma_save_proc` | function | `kernel/sched.c:469` | `static void vma_save_proc(proc_t *p)` |
+| `waitpid_has_child` | function | `kernel/sched.c:3400` | `static int waitpid_has_child(int pid)` |
+| `waitpid_scan` | function | `kernel/sched.c:3362` | `static int waitpid_scan(int pid, int *found)` |
+| `yield` | function | `kernel/sched.c:2322` | `void yield(void)` |
+| `zeroed` | function | `kernel/sched.c:3720` | `* still zeroed (kmemset happens inside idt_init) faults through a * null gate. Handlers for 32/33/44 are safe...` |
+| `SCROLLBACK_ROWS` | macro | `kernel/scrollback.c:12` | `#define SCROLLBACK_ROWS` |
+| `sb_capture_row0` | function | `kernel/scrollback.c:23` | `void sb_capture_row0(void)` |
+| `sb_get_char` | function | `kernel/scrollback.c:41` | `char sb_get_char(int row, int col)` |
+| `sb_get_count` | function | `kernel/scrollback.c:38` | `int sb_get_count(void)` |
+| `sb_get_head` | function | `kernel/scrollback.c:39` | `int sb_get_head(void)` |
+| `sb_init` | function | `kernel/scrollback.c:17` | `void sb_init(void)` |
+| `sb_reset` | function | `kernel/scrollback.c:34` | `void sb_reset(void)` |
+| `vga_scroll` | function | `kernel/scrollback.c:4` | `* Captured lazily from vga_scroll();` |
+| `SBPF_MEM_ALL` | macro | `kernel/seccomp_bpf.c:14` | `#define SBPF_MEM_ALL` |
+| `SBPF_MISC_MASK` | macro | `kernel/seccomp_bpf.c:13` | `#define SBPF_MISC_MASK` |
+| `SBPF_MODE_MASK` | macro | `kernel/seccomp_bpf.c:11` | `#define SBPF_MODE_MASK` |
+| `SBPF_OP_MASK` | macro | `kernel/seccomp_bpf.c:8` | `#define SBPF_OP_MASK` |
+| `SBPF_RVAL_MASK` | macro | `kernel/seccomp_bpf.c:12` | `#define SBPF_RVAL_MASK` |
+| `SBPF_SIZE_MASK` | macro | `kernel/seccomp_bpf.c:10` | `#define SBPF_SIZE_MASK` |
+| `SBPF_SRC_MASK` | macro | `kernel/seccomp_bpf.c:9` | `#define SBPF_SRC_MASK` |
+| `sbpf_action_rank` | function | `kernel/seccomp_bpf.c:194` | `int sbpf_action_rank(unsigned int action)` |
+| `sbpf_check` | function | `kernel/seccomp_bpf.c:69` | `int sbpf_check(const sbpf_insn *prog, unsigned len, unsigned short *scratch)` |
+| `sbpf_load_word` | function | `kernel/seccomp_bpf.c:114` | `static unsigned int sbpf_load_word(const sbpf_data *d, unsigned off)` |
+| `sbpf_opcode_ok` | function | `kernel/seccomp_bpf.c:17` | `static int sbpf_opcode_ok(const sbpf_insn *in)` |
+| `sbpf_run` | function | `kernel/seccomp_bpf.c:120` | `unsigned int sbpf_run(const sbpf_insn *prog, unsigned len, const sbpf_data *d)` |
+| `SELECT_EBADF` | macro | `kernel/select.c:14` | `#define SELECT_EBADF` |
+| `SELECT_EINVAL` | macro | `kernel/select.c:12` | `#define SELECT_EINVAL` |
+| `SELECT_ENOMEM` | macro | `kernel/select.c:13` | `#define SELECT_ENOMEM` |
+| `SELECT_NFDS_MAX` | macro | `kernel/select.c:24` | `#define SELECT_NFDS_MAX` |
+| `SELECT_TIMEOUT_MS_MAX` | macro | `kernel/select.c:29` | `#define SELECT_TIMEOUT_MS_MAX` |
+| `SELECT_TIMESPEC_BYTES` | macro | `kernel/select.c:26` | `#define SELECT_TIMESPEC_BYTES` |
+| `SELECT_TIMEVAL_BYTES` | macro | `kernel/select.c:25` | `#define SELECT_TIMEVAL_BYTES` |
+| `select_timeout_ms` | function | `kernel/select.c:35` | `static int select_timeout_ms(const long *t, int pselect, long *out)` |
+| `COM1` | macro | `kernel/serial.c:18` | `#define COM1` |
+| `serial_available` | function | `kernel/serial.c:42` | `int serial_available(void)` |
+| `serial_e_count` | function | `kernel/serial.c:38` | `unsigned long serial_e_count(void)` |
+| `serial_getc` | function | `kernel/serial.c:44` | `int serial_getc(void)` |
+| `serial_init` | function | `kernel/serial.c:20` | `void serial_init(void)` |
+| `serial_putc` | function | `kernel/serial.c:33` | `void serial_putc(char c)` |
+| `serial_puts` | function | `kernel/serial.c:40` | `void serial_puts(const char *s)` |
+| `serial_rx_ready` | function | `kernel/serial.c:31` | `static int serial_rx_ready(void)` |
+| `serial_tx_ready` | function | `kernel/serial.c:30` | `static int serial_tx_ready(void)` |
+| `BUTTON_LEFT` | macro | `kernel/settings.c:19` | `#define BUTTON_LEFT` |
+| `BUTTON_RIGHT` | macro | `kernel/settings.c:20` | `#define BUTTON_RIGHT` |
+| `CLOCK_DATE_CHARS` | macro | `kernel/settings.c:24` | `#define CLOCK_DATE_CHARS` |
+| `CLOCK_HALF_CHARS` | macro | `kernel/settings.c:23` | `#define CLOCK_HALF_CHARS` |
+| `CLOCK_SECONDS_CHARS` | macro | `kernel/settings.c:22` | `#define CLOCK_SECONDS_CHARS` |
+| `CLOCK_TIME_CHARS` | macro | `kernel/settings.c:21` | `#define CLOCK_TIME_CHARS` |
+| `PERCENT` | macro | `kernel/settings.c:18` | `#define PERCENT` |
+| `POINTER_BASE` | macro | `kernel/settings.c:17` | `#define POINTER_BASE` |
+| `SETTINGS_FILE_MAX` | macro | `kernel/settings.c:15` | `#define SETTINGS_FILE_MAX` |
+| `SETTINGS_POLL_TICKS` | macro | `kernel/settings.c:16` | `#define SETTINGS_POLL_TICKS` |
+| `get_clock` | function | `kernel/settings.c:45` | `static int get_clock(void)` |
+| `get_date` | function | `kernel/settings.c:62` | `static int get_date(void)` |
+| `get_effects` | function | `kernel/settings.c:42` | `static int get_effects(void)` |
+| `get_keyboard` | function | `kernel/settings.c:51` | `static int get_keyboard(void)` |
+| `get_layout` | function | `kernel/settings.c:55` | `static int get_layout(void)` |
+| `get_left` | function | `kernel/settings.c:64` | `static int get_left(void)` |
+| `get_name_server` | function | `kernel/settings.c:77` | `static int get_name_server(void)` |
+| `get_natural` | function | `kernel/settings.c:66` | `static int get_natural(void)` |
+| `get_offset` | function | `kernel/settings.c:47` | `static int get_offset(void)` |
+| `get_resolution` | function | `kernel/settings.c:39` | `static int get_resolution(void)` |
+| `get_seconds` | function | `kernel/settings.c:60` | `static int get_seconds(void)` |
+| `get_speed` | function | `kernel/settings.c:49` | `static int get_speed(void)` |
+| `get_terminal_size` | function | `kernel/settings.c:68` | `static int get_terminal_size(void)` |
+| `get_volume` | function | `kernel/settings.c:43` | `static int get_volume(void)` |
+| `set_clock` | function | `kernel/settings.c:46` | `static void set_clock(int v)` |
+| `set_date` | function | `kernel/settings.c:63` | `static void set_date(int v)` |
+| `set_keyboard` | function | `kernel/settings.c:52` | `static void set_keyboard(int v)` |
+| `set_layout` | function | `kernel/settings.c:53` | `static void set_layout(int v)` |
+| `set_left` | function | `kernel/settings.c:65` | `static void set_left(int v)` |
+| `set_name_server` | function | `kernel/settings.c:79` | `static void set_name_server(int v)` |
+| `set_natural` | function | `kernel/settings.c:67` | `static void set_natural(int v)` |
+| `set_offset` | function | `kernel/settings.c:48` | `static void set_offset(int v)` |
+| `set_resolution` | function | `kernel/settings.c:40` | `static void set_resolution(int v)` |
+| `set_seconds` | function | `kernel/settings.c:61` | `static void set_seconds(int v)` |
+| `set_speed` | function | `kernel/settings.c:50` | `static void set_speed(int v)` |
+| `set_terminal_size` | function | `kernel/settings.c:69` | `static void set_terminal_size(int v)` |
+| `set_volume` | function | `kernel/settings.c:44` | `static void set_volume(int v)` |
+| `settings_clock_chars` | function | `kernel/settings.c:113` | `int settings_clock_chars(void)` |
+| `settings_clock_text` | function | `kernel/settings.c:118` | `int settings_clock_text(char *out)` |
+| `settings_describe` | function | `kernel/settings.c:154` | `int settings_describe(int id, char *out)` |
+| `settings_get` | function | `kernel/settings.c:164` | `int settings_get(int id, char *value)` |
+| `settings_init` | function | `kernel/settings.c:198` | `void settings_init(void)` |
+| `settings_pointer_buttons` | function | `kernel/settings.c:137` | `int settings_pointer_buttons(int buttons)` |
+| `settings_pointer_scale` | function | `kernel/settings.c:147` | `int settings_pointer_scale(int axis, int delta)` |
+| `settings_pointer_wheel` | function | `kernel/settings.c:143` | `int settings_pointer_wheel(int ticks)` |
+| `settings_poll` | function | `kernel/settings.c:228` | `void settings_poll(int now)` |
+| `settings_render` | function | `kernel/settings.c:186` | `static unsigned settings_render(char *out)` |
+| `settings_set` | function | `kernel/settings.c:172` | `int settings_set(const char *key, const char *value)` |
+| `CLOCK_HZ_MAX` | macro | `kernel/shell.c:35` | `#define CLOCK_HZ_MAX` |
+| `CLOCK_HZ_MIN` | macro | `kernel/shell.c:34` | `#define CLOCK_HZ_MIN` |
+| `CLOCK_PROBE_US` | macro | `kernel/shell.c:33` | `#define CLOCK_PROBE_US` |
+| `HTTPD_IO_CHUNK` | macro | `kernel/shell.c:2702` | `#define HTTPD_IO_CHUNK` |
+| `HTTPD_REQ_CAP` | macro | `kernel/shell.c:2701` | `#define HTTPD_REQ_CAP` |
+| `PIPE_HOP_MAX` | macro | `kernel/shell.c:4358` | `#define PIPE_HOP_MAX` |
+| `SHELL_BUILTIN_COUNT` | macro | `kernel/shell.c:275` | `#define SHELL_BUILTIN_COUNT` |
+| `SHELL_CVM_INTERP` | macro | `kernel/shell.c:65` | `#define SHELL_CVM_INTERP` |
+| `SHELL_HIST_MAX` | macro | `kernel/shell.c:110` | `#define SHELL_HIST_MAX` |
+| `SHELL_LS_CAP` | macro | `kernel/shell.c:2959` | `#define SHELL_LS_CAP` |
+| `SHELL_RUN_DIRS` | macro | `kernel/shell.c:84` | `#define SHELL_RUN_DIRS` |
+| `ShellRunDir` | struct | `kernel/shell.c:73` | `` |
+| `VMA` | function | `kernel/shell.c:2345` | `* plus the live VMA (mmap) tree. The walk is bounded (64-deep explicit  * stack, 128 regions prin...` |
+| `XXH_STATIC_LINKING_ONLY` | macro | `kernel/shell.c:37` | `#define XXH_STATIC_LINKING_ONLY` |
+| `code` | function | `kernel/shell.c:1499` | `* the last exit code (130 when interrupted). */ /* 1 when pid is alive and stopped (job control),...` |
+| `context` | function | `kernel/shell.c:1824` | `* ISR context (which corrupts the running program's state) or * nesting a second foreground run inside the wait. */...` |
+| `desktop_flag` | function | `kernel/shell.c:1684` | `static void desktop_flag(const char *name)` |
+| `desktop_flag_on` | function | `kernel/shell.c:1694` | `static int desktop_flag_on(const char *name)` |
+| `desktop_path` | function | `kernel/shell.c:1675` | `static void desktop_path(const char *name, char *dst, unsigned cap)` |
+| `desktop_srv_alive` | function | `kernel/shell.c:1716` | `static int desktop_srv_alive(void)` |
+| `desktop_unflag` | function | `kernel/shell.c:908` | `static void desktop_unflag(const char *name);` |
+| `driver` | function | `kernel/shell.c:3514` | `* stream through the fat: VFS driver ("img:fatpath" per open,      * registered at boot beside me...` |
+| `etrel_path_trusted` | function | `kernel/shell.c:1211` | `static int etrel_path_trusted(const char *full)` |
+| `flows` | function | `kernel/shell.c:1708` | `* and external flows (make wl) set it themselves. */ static void desktop_unflag(const char *name)` |
+| `frame` | function | `kernel/shell.c:3972` | `* not live in this frame (stack discipline, CLAUDE.md). */ struct ps_row *snap = (struct ps_row...` |
+| `gfx_parse_int` | function | `kernel/shell.c:1870` | `static int gfx_parse_int(const char *s, int *out)` |
+| `job_row` | struct | `kernel/shell.c:2216` | `` |
+| `line` | function | `kernel/shell.c:489` | `* to the live line (handled by the caller resetting shell_hist_idx). */ static void shell_hist_na...` |
+| `ps_row` | struct | `kernel/shell.c:3970` | `` |
+| `root` | function | `kernel/shell.c:708` | `* MiniFS root (where the big ELFs live under bare names), * and only the highest-priority non-empty tier is kept. An...` |
+| `shell_cmd_desktop` | function | `kernel/shell.c:1732` | `static void shell_cmd_desktop(int argc, char **argv)` |
+| `shell_cmd_gdb` | function | `kernel/shell.c:2540` | `static void shell_cmd_gdb(int argc, char **argv)` |
+| `shell_cmd_gfx` | function | `kernel/shell.c:1887` | `static void shell_cmd_gfx(int argc, char **argv)` |
+| `shell_cmd_hash` | function | `kernel/shell.c:2583` | `static void shell_cmd_hash(int argc, char **argv)` |
+| `shell_cmd_jobs` | function | `kernel/shell.c:2215` | `static void shell_cmd_jobs(void)` |
+| `shell_cmd_kill` | function | `kernel/shell.c:2289` | `static void shell_cmd_kill(int argc, char **argv)` |
+| `shell_cmd_mem` | function | `kernel/shell.c:2312` | `static void shell_cmd_mem(void)` |
+| `shell_cmd_mrun` | function | `kernel/shell.c:1582` | `static void shell_cmd_mrun(int argc, char **argv)` |
+| `shell_cmd_poweroff` | function | `kernel/shell.c:1115` | `static void shell_cmd_poweroff(void)` |
+| `shell_cmd_reboot` | function | `kernel/shell.c:1123` | `static void shell_cmd_reboot(void)` |
+| `shell_cmd_set` | function | `kernel/shell.c:1091` | `static void shell_cmd_set(int argc, char **argv)` |
+| `shell_cmd_wait` | function | `kernel/shell.c:2254` | `static void shell_cmd_wait(int argc, char **argv)` |
+| `shell_cmd_wm` | function | `kernel/shell.c:2039` | `static void shell_cmd_wm(int argc, char **argv)` |
+| `shell_complete_minifs_arg` | function | `kernel/shell.c:314` | `static void shell_complete_minifs_arg(const char *word, unsigned long wlen,                      ...` |
+| `shell_complete_replace` | function | `kernel/shell.c:293` | `static void shell_complete_replace(char *buf, int size, int *pos,                                ...` |
+| `shell_complete_tier` | function | `kernel/shell.c:281` | `static int shell_complete_tier(const char *nm)` |
+| `shell_cross_cat` | function | `kernel/shell.c:3001` | `static void shell_cross_cat(const char *drv, const char *imgarg,                             cons...` |
+| `shell_cross_ls` | function | `kernel/shell.c:2960` | `static void shell_cross_ls(const char *drv, const char *imgarg,                            const ...` |
+| `shell_exec_builtin` | function | `kernel/shell.c:3043` | `void shell_exec_builtin(int argc, char **argv)` |
+| `shell_file_is_real` | function | `kernel/shell.c:1157` | `static int shell_file_is_real(const char *resolved)` |
+| `shell_focus_park` | function | `kernel/shell.c:128` | `void shell_focus_park(void)` |
+| `shell_focus_restore` | function | `kernel/shell.c:133` | `void shell_focus_restore(void)` |
+| `shell_has_child` | function | `kernel/shell.c:2244` | `static int shell_has_child(int pid)` |
+| `shell_hist_newest_match` | function | `kernel/shell.c:472` | `static int shell_hist_newest_match(const char *prefix, unsigned long plen)` |
+| `shell_hist_show` | function | `kernel/shell.c:389` | `static void shell_hist_show(char *buf, int size, int *pos, const char *text)` |
+| `shell_httpd_one` | function | `kernel/shell.c:2708` | `static void shell_httpd_one(int child, const char *root)` |
+| `shell_httpd_serve` | function | `kernel/shell.c:2793` | `static void shell_httpd_serve(unsigned short port, const char *root,         int max_conn)` |
+| `shell_is_pipe_tok` | function | `kernel/shell.c:4360` | `static int shell_is_pipe_tok(const char *a)` |
+| `shell_line_backspace` | function | `kernel/shell.c:433` | `static void shell_line_backspace(char *buf, int size, int *pos)` |
+| `shell_line_delete` | function | `kernel/shell.c:441` | `static void shell_line_delete(char *buf, int size, int *pos)` |
+| `shell_line_insert` | function | `kernel/shell.c:424` | `static void shell_line_insert(char *buf, int size, int *pos, char c)` |
+| `shell_line_kill_front` | function | `kernel/shell.c:448` | `static void shell_line_kill_front(char *buf, int size, int *pos)` |
+| `shell_line_kill_tail` | function | `kernel/shell.c:455` | `static void shell_line_kill_tail(char *buf, int size, int *pos)` |
+| `shell_line_kill_word` | function | `kernel/shell.c:460` | `static void shell_line_kill_word(char *buf, int size, int *pos)` |
+| `shell_line_repaint` | function | `kernel/shell.c:411` | `static void shell_line_repaint(char *buf, int size, int pos)` |
+| `shell_load` | function | `kernel/shell.c:1027` | `static int shell_load(const char *fname, char *progname_out, void **entry_out)` |
+| `shell_login_post` | function | `kernel/shell.c:241` | `int shell_login_post(const cred_t *c)` |
+| `shell_name_base` | function | `kernel/shell.c:225` | `static const char *shell_name_base(const char *path)` |
+| `shell_parse` | function | `kernel/shell.c:874` | `int shell_parse(char *line, char **argv, int max_args)` |
+| `shell_parse_long` | function | `kernel/shell.c:2504` | `int shell_parse_long(const char *s, long *out)` |
+| `shell_parse_pid` | function | `kernel/shell.c:2525` | `int shell_parse_pid(const char *s, int min_pid, int *out)` |
+| `shell_parse_u64` | function | `kernel/shell.c:2488` | `static int shell_parse_u64(const char *s, unsigned long *out)` |
+| `shell_parse_vol` | function | `kernel/shell.c:170` | `static int shell_parse_vol(const char *s, unsigned *out)` |
+| `shell_prompt` | function | `kernel/shell.c:160` | `static void shell_prompt(void)` |
+| `shell_queue_launch` | function | `kernel/shell.c:99` | `void shell_queue_launch(const char *cmd)` |
+| `shell_read_elf_bytes` | function | `kernel/shell.c:1434` | `int shell_read_elf_bytes(const char *name, unsigned char **out, unsigned *out_size)` |
+| `shell_readline` | function | `kernel/shell.c:381` | `static void shell_readline(void)` |
+| `shell_readline_active` | function | `kernel/shell.c:127` | `int shell_readline_active(void)` |
+| `shell_readline_buf` | function | `kernel/shell.c:196` | `void shell_readline_buf(char *buf, int size)` |
+| `shell_readline_hist` | function | `kernel/shell.c:534` | `static void shell_readline_hist(char *buf, int size)` |
+| `shell_resolve_arg` | function | `kernel/shell.c:2602` | `static int shell_resolve_arg(const char *cmd, const char *arg,                              const...` |
+| `shell_resolve_run` | function | `kernel/shell.c:1169` | `static int shell_resolve_run(const char *name, char *out, unsigned cap)` |
+| `shell_run` | function | `kernel/shell.c:954` | `void shell_run(void)` |
+| `shell_run_any` | function | `kernel/shell.c:1797` | `int shell_run_any(const char *name, int argc, char **argv)` |
+| `shell_run_bg` | function | `kernel/shell.c:1631` | `static void shell_run_bg(const char *name, int argc, char **argv)` |
+| `shell_run_cvm` | function | `kernel/shell.c:1354` | `static int shell_run_cvm(const char *full, int argc, char **argv)` |
+| `shell_run_dir_for` | function | `kernel/shell.c:1139` | `static const ShellRunDir *shell_run_dir_for(const char *name)` |
+| `shell_run_elf_buf_path` | function | `kernel/shell.c:1251` | `static int shell_run_elf_buf_path(const char *data, unsigned size, int argc,                     ...` |
+| `shell_run_elf_file` | function | `kernel/shell.c:1284` | `static int shell_run_elf_file(const char *full, int argc, char **argv)` |
+| `shell_run_elf_minifs` | function | `kernel/shell.c:1297` | `static int shell_run_elf_minifs(const char *name, int argc, char **argv)` |
+| `shell_run_file` | function | `kernel/shell.c:1390` | `static int shell_run_file(const char *name, int argc, char **argv)` |
+| `shell_run_init` | function | `kernel/shell.c:915` | `static void shell_run_init(void)` |
+| `shell_run_pipeline` | function | `kernel/shell.c:163` | `static int shell_run_pipeline(char **argv, int argc, const char *redir_path, int redir_append, int redirected);` |
+| `shell_run_stage` | function | `kernel/shell.c:4399` | `static char *shell_run_stage(char **sargv, int sargc,         const char *input, unsigned long in...` |
+| `shell_session_begin` | function | `kernel/shell.c:248` | `static void shell_session_begin(void)` |
+| `shell_session_end` | function | `kernel/shell.c:257` | `static void shell_session_end(void)` |
+| `shell_wait_fg` | function | `kernel/shell.c:1510` | `static int shell_wait_fg(int *pids, int n, int kill_on_int)` |
+| `stdout` | function | `kernel/shell.c:4348` | `* the pipe exactly like stdout (`2>` is an alias of `>`). * Per-stage `exit code:` lines report to the console...` |
+| `terminal` | function | `kernel/shell.c:3123` | `* sequence clears serial consoles and is swallowed without * garbage by the framebuffer terminal (vedit pattern). */...` |
+| `text` | function | `kernel/shell.c:637` | `* swallowed the sequence as plain text ("5~" in the * line) and the history was unreachable from the * prompt. */...` |
+| `this` | function | `kernel/shell.c:1662` | `* boot into the tiled Wayland desktop: every NK app started after * this (paint, vedit, file, nuklear, doomedit...` |
+| `to` | function | `kernel/shell.c:2419` | `* actually trap to (brk/mmap/munmap/mprotect) and says so up front. */ static void shell_cmd_trac...` |
+| `tree` | function | `kernel/shell.c:2201` | `* tree (mmap-heavy jobs stay best-effort), legacy blocking `run` ignores  * Ctrl+C (it never poll...` |
+| `window` | function | `kernel/shell.c:1427` | `* window (proc_spawn_elf) and waits for all of them. The 100 Hz timer * preempts the BSP across the READY set, so...` |
+| `SIGSTATE_EFAULT` | macro | `kernel/signal.c:39` | `#define SIGSTATE_EFAULT` |
+| `SIGSTATE_EINVAL` | macro | `kernel/signal.c:40` | `#define SIGSTATE_EINVAL` |
+| `SIGSTATE_ENOMEM` | macro | `kernel/signal.c:42` | `#define SIGSTATE_ENOMEM` |
+| `SIGSTATE_ESRCH` | macro | `kernel/signal.c:41` | `#define SIGSTATE_ESRCH` |
+| `refcount` | type_alias | `kernel/signal.c:24` | `typedef struct sig_shared { int refcount;` |
+| `sig_shared` | struct | `kernel/signal.c:25` | `` |
+| `sig_shared_alloc` | function | `kernel/signal.c:44` | `static sig_shared_t *sig_shared_alloc(void)` |
+| `sig_shared_release` | function | `kernel/signal.c:65` | `static void sig_shared_release(sig_shared_t *sh)` |
+| `signal_build_frame` | function | `kernel/signal.c:263` | `static int signal_build_frame(syscall_frame_t *f, int sig, uint64_t handler,                     ...` |
+| `signal_deliver_at_return` | function | `kernel/signal.c:319` | `void signal_deliver_at_return(void)` |
+| `signal_pending_current` | function | `kernel/signal.c:243` | `int signal_pending_current(void)` |
+| `signal_send` | function | `kernel/signal.c:174` | `int signal_send(int pid, int sig)` |
+| `signal_send_pgrp` | function | `kernel/signal.c:222` | `int signal_send_pgrp(int pgid, int sig)` |
+| `signal_stop_self` | function | `kernel/signal.c:146` | `static void signal_stop_self(int sig)` |
 
 Next: [SYMBOLS_p14.md](SYMBOLS_p14.md)

@@ -11,6 +11,16 @@ captures what the command wrote, not what the shell reported about it.
 This is what makes `run objects/minigcc.o p.c > asm/p.s` produce assembly a linker can
 consume.
 
+Words are split at blanks. Double and single quotes keep blanks, may sit
+anywhere in a word (`--name="a b"`) and are removed, so literal quotes need
+the other kind around them: `echo '{"a":1}' > f.json`. There are no escapes
+or variables. An apostrophe with no partner on the line (`it's`) is an
+ordinary character.
+
+A foreground program that dies on a memory fault is reported as
+`<name>: stopped by a memory fault` and `exit code: 139`, never as
+"not found".
+
 The per-command lookup table lives in `docs/cheatsheet.md` (one line per
 builtin, plus the prompt-key and editor-key tables); `### Text utilities on the command path
 
@@ -193,8 +203,9 @@ the ring-0 `stb.o` selftest runs. It fails deterministically and predates
 the zip/miniz work; it is tracked separately from this feature and is not a
 regression.
 
-Known limitation (pre-existing, under investigation): `fptest` passes in
-isolation but dies when run late in a churned session (after the lisp
+Known limitation (pre-existing; not seen again since new threads start with
+a correct FPU image, but its cause was never proven): `fptest` passed in
+isolation but died when run late in a churned session (after the lisp
 suite or the full `test_all.sh`, and on an immediate second run): the
 guest faults jumping to the user stack top (`EXCEPTION 0e`, fetch at
 `0x0BFFFFxx`) or halts silently. It is independent of the spawn and

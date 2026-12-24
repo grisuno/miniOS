@@ -21,15 +21,21 @@ flowchart LR
     n_kernel_mm_cow_c__cow_page_shared(["cow_page_shared"])
     n_headers_spinlock_h__spin_lock_irqsave["spinlock.spin_lock_irqsave"]
     n_headers_spinlock_h__spin_unlock_irqrestore["spinlock.spin_unlock_irqrestore"]
+    n_headers_arch_x86_mmu_ops_h__arch_mmu_root["mmu_ops.arch_mmu_root"]
+    n_headers_arch_x86_mmu_ops_h__arch_mmu_set_root["mmu_ops.arch_mmu_set_root"]
     n_headers_sched_h__pt_free_user["sched.pt_free_user"]
     n_kernel_mm_cow_c__cow_resolve(["cow_resolve"])
+    n_headers_arch_x86_mmu_ops_h__arch_tlb_flush_page["mmu_ops.arch_tlb_flush_page"]
     n_kernel_mm_tlb_c__tlb_shootdown["tlb.tlb_shootdown"]
     n_kernel_mm_cow_c__CPU --> n_kernel_mm_cow_c__cow_release_window
     n_kernel_mm_cow_c__cow_page_shared -.-> n_headers_spinlock_h__spin_lock_irqsave
     n_kernel_mm_cow_c__cow_page_shared -.-> n_headers_spinlock_h__spin_unlock_irqrestore
+    n_kernel_mm_cow_c__CPU -.-> n_headers_arch_x86_mmu_ops_h__arch_mmu_root
+    n_kernel_mm_cow_c__CPU -.-> n_headers_arch_x86_mmu_ops_h__arch_mmu_set_root
     n_kernel_mm_cow_c__CPU -.-> n_headers_sched_h__pt_free_user
     n_kernel_mm_cow_c__CPU -.-> n_headers_spinlock_h__spin_lock_irqsave
     n_kernel_mm_cow_c__CPU -.-> n_headers_spinlock_h__spin_unlock_irqrestore
+    n_kernel_mm_cow_c__cow_resolve -.-> n_headers_arch_x86_mmu_ops_h__arch_tlb_flush_page
     n_kernel_mm_cow_c__cow_resolve -.-> n_headers_spinlock_h__spin_lock_irqsave
     n_kernel_mm_cow_c__cow_resolve -.-> n_headers_spinlock_h__spin_unlock_irqrestore
     n_kernel_mm_cow_c__cow_resolve -.-> n_kernel_mm_tlb_c__tlb_shootdown
@@ -43,7 +49,7 @@ flowchart LR
 
 ### `cow_entry_t`
 
-`struct` | [kernel/mm/cow.c:58](../../kernel/mm/cow.c#L58)
+`struct` | [kernel/mm/cow.c:59](../../kernel/mm/cow.c#L59)
 
 ```c
 typedef struct
@@ -60,7 +66,7 @@ typedef struct
 `function` | [kernel/mm/cow.c:20](../../kernel/mm/cow.c#L20)
 
 ```c
-* window is one instruction wide and the alternative (no CoW) is * documented, so the trade stands. */ #include "kernel.h" #include "bootdefs.h" #include "vga_fb.h" #include "sched.h" #include "tlb.h"
+* window is one instruction wide and the alternative (no CoW) is * documented, so the trade stands. */ #include "arch/x86/mmu_ops.h" #include "kernel.h" #include "bootdefs.h" #include "vga_fb.h" #incl
 ```
 
 **Parameters**
@@ -77,7 +83,7 @@ typedef struct
 
 ### `cow_page_shared`
 
-`function` | [kernel/mm/cow.c:132](../../kernel/mm/cow.c#L132)
+`function` | [kernel/mm/cow.c:133](../../kernel/mm/cow.c#L133)
 
 ```c
 int cow_page_shared(unsigned long phys)
@@ -103,7 +109,7 @@ Pure scan, no allocation, safe under the caller's mm_lock (cow_lock is a leaf he
 
 ### `CPU`
 
-`function` | [kernel/mm/cow.c:287](../../kernel/mm/cow.c#L287)
+`function` | [kernel/mm/cow.c:286](../../kernel/mm/cow.c#L286)
 
 ```c
 * address space down on every other CPU (tlb_shootdown in do_fork_ex). */ unsigned long cow_fork_...
@@ -117,7 +123,7 @@ Pure scan, no allocation, safe under the caller's mm_lock (cow_lock is a leaf he
 
 **Returns:** `* address space down on every other`
 
-*Calls:* [`pt_free_user`](headers.sched.h.md#pt_free_user), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore), [`cow_release_window`](#cow_release_window)
+*Calls:* [`arch_mmu_root`](headers.arch.x86.mmu_ops.h.md#arch_mmu_root), [`arch_mmu_set_root`](headers.arch.x86.mmu_ops.h.md#arch_mmu_set_root), [`pt_free_user`](headers.sched.h.md#pt_free_user), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore), [`cow_release_window`](#cow_release_window)
 
 *Called by:* [`smp_init`](smp.c.md#smp_init)
 
@@ -127,7 +133,7 @@ Pure scan, no allocation, safe under the caller's mm_lock (cow_lock is a leaf he
 
 ### `cow_resolve`
 
-`function` | [kernel/mm/cow.c:356](../../kernel/mm/cow.c#L356)
+`function` | [kernel/mm/cow.c:355](../../kernel/mm/cow.c#L355)
 
 ```c
 int cow_resolve(unsigned long cr3, unsigned long va)
@@ -146,7 +152,7 @@ Returns 0 resolved (resume), -1 not a CoW page (existing fault handling runs).
 
 **Returns:** `int`
 
-*Calls:* [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore), [`tlb_shootdown`](kernel.mm.tlb.c.md#tlb_shootdown)
+*Calls:* [`arch_tlb_flush_page`](headers.arch.x86.mmu_ops.h.md#arch_tlb_flush_page), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore), [`tlb_shootdown`](kernel.mm.tlb.c.md#tlb_shootdown)
 
 ---
 
@@ -154,7 +160,7 @@ Returns 0 resolved (resume), -1 not a CoW page (existing fault handling runs).
 
 ### `cow_release_window`
 
-`function` | [kernel/mm/cow.c:421](../../kernel/mm/cow.c#L421)
+`function` | [kernel/mm/cow.c:420](../../kernel/mm/cow.c#L420)
 
 ```c
 void cow_release_window(unsigned long cr3)
@@ -180,7 +186,7 @@ Runs at the head of pt_free_user.
 
 ### `cow_shared`
 
-`function` | [kernel/mm/cow.c:464](../../kernel/mm/cow.c#L464)
+`function` | [kernel/mm/cow.c:463](../../kernel/mm/cow.c#L463)
 
 ```c
 int cow_shared(void)
@@ -198,7 +204,7 @@ Docstring: Live shared-page refs, for the [`mem`](tools.boot_wl.py.md#wlbootconf
 
 ### `COW_BITS`
 
-`macro` | [kernel/mm/cow.c:34](../../kernel/mm/cow.c#L34)
+`macro` | [kernel/mm/cow.c:35](../../kernel/mm/cow.c#L35)
 
 ```c
 #define COW_BITS
@@ -214,7 +220,7 @@ The old 512-entry table made fork of any real process copy everything past the f
 
 ### `COW_CAP`
 
-`macro` | [kernel/mm/cow.c:35](../../kernel/mm/cow.c#L35)
+`macro` | [kernel/mm/cow.c:36](../../kernel/mm/cow.c#L36)
 
 ```c
 #define COW_CAP
@@ -226,7 +232,7 @@ The old 512-entry table made fork of any real process copy everything past the f
 
 ### `COW_MASK`
 
-`macro` | [kernel/mm/cow.c:36](../../kernel/mm/cow.c#L36)
+`macro` | [kernel/mm/cow.c:37](../../kernel/mm/cow.c#L37)
 
 ```c
 #define COW_MASK
@@ -238,7 +244,7 @@ The old 512-entry table made fork of any real process copy everything past the f
 
 ### `COW_LOAD_MAX`
 
-`macro` | [kernel/mm/cow.c:37](../../kernel/mm/cow.c#L37)
+`macro` | [kernel/mm/cow.c:38](../../kernel/mm/cow.c#L38)
 
 ```c
 #define COW_LOAD_MAX
@@ -250,7 +256,7 @@ The old 512-entry table made fork of any real process copy everything past the f
 
 ### `COW_TOMB_MAX`
 
-`macro` | [kernel/mm/cow.c:38](../../kernel/mm/cow.c#L38)
+`macro` | [kernel/mm/cow.c:39](../../kernel/mm/cow.c#L39)
 
 ```c
 #define COW_TOMB_MAX
@@ -262,7 +268,7 @@ The old 512-entry table made fork of any real process copy everything past the f
 
 ### `COW_EMPTY`
 
-`macro` | [kernel/mm/cow.c:39](../../kernel/mm/cow.c#L39)
+`macro` | [kernel/mm/cow.c:40](../../kernel/mm/cow.c#L40)
 
 ```c
 #define COW_EMPTY
@@ -274,7 +280,7 @@ The old 512-entry table made fork of any real process copy everything past the f
 
 ### `COW_TOMB`
 
-`macro` | [kernel/mm/cow.c:40](../../kernel/mm/cow.c#L40)
+`macro` | [kernel/mm/cow.c:41](../../kernel/mm/cow.c#L41)
 
 ```c
 #define COW_TOMB
@@ -286,7 +292,7 @@ The old 512-entry table made fork of any real process copy everything past the f
 
 ### `COW_HASH_MUL`
 
-`macro` | [kernel/mm/cow.c:41](../../kernel/mm/cow.c#L41)
+`macro` | [kernel/mm/cow.c:42](../../kernel/mm/cow.c#L42)
 
 ```c
 #define COW_HASH_MUL
@@ -298,7 +304,7 @@ The old 512-entry table made fork of any real process copy everything past the f
 
 ### `PT_USER_RO`
 
-`macro` | [kernel/mm/cow.c:46](../../kernel/mm/cow.c#L46)
+`macro` | [kernel/mm/cow.c:47](../../kernel/mm/cow.c#L47)
 
 ```c
 #define PT_USER_RO
@@ -312,7 +318,7 @@ RO share entries preserve the parent's NX bit (flags): forcing NX would fault in
 
 ### `PT_USER_RW_ENTRY`
 
-`macro` | [kernel/mm/cow.c:47](../../kernel/mm/cow.c#L47)
+`macro` | [kernel/mm/cow.c:48](../../kernel/mm/cow.c#L48)
 
 ```c
 #define PT_USER_RW_ENTRY
@@ -324,7 +330,7 @@ RO share entries preserve the parent's NX bit (flags): forcing NX would fault in
 
 ### `PT_PTE_RW`
 
-`macro` | [kernel/mm/cow.c:48](../../kernel/mm/cow.c#L48)
+`macro` | [kernel/mm/cow.c:49](../../kernel/mm/cow.c#L49)
 
 ```c
 #define PT_PTE_RW

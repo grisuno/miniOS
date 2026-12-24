@@ -211,7 +211,7 @@ def ok(self) -> bool
 
 **Returns:** `bool`
 
-*Called by:* [`efi_main`](boot.uefi_stub.c.md#efi_main), [`__attribute__`](kernel.c.md#__attribute__), [`pf_window_present`](progs.freedomui.platform_minios.c.md#pf_window_present), [`main`](progs.nuklear.node_editor.c.md#main), [`q2snd_probe`](progs.quake2generic.snddma_minios.c.md#q2snd_probe), [`main`](progs.src.fptest.c.md#main)
+*Called by:* [`__attribute__`](kernel.c.md#__attribute__), [`pf_window_present`](progs.freedomui.platform_minios.c.md#pf_window_present), [`main`](progs.nuklear.node_editor.c.md#main), [`q2snd_probe`](progs.quake2generic.snddma_minios.c.md#q2snd_probe), [`main`](progs.src.fptest.c.md#main)
 
 ---
 

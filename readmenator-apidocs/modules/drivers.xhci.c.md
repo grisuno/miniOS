@@ -45,18 +45,19 @@ flowchart LR
     n_drivers_xhci_c__xhc_enumerate_all(["xhc_enumerate_all"])
     n_drivers_xhci_c__xhc_port_count(["xhc_port_count"])
     n_drivers_xhci_c__XHC_DB_COMMAND(["XHC_DB_COMMAND"])
-    n_headers_arch_x86_hal_io_h__hal_mmio_wmb["hal_io.hal_mmio_wmb"]
-    n_headers_arch_x86_hal_io_h__hal_mmio_write32["hal_io.hal_mmio_write32"]
+    n_headers_arch_mmio_h__hal_mmio_write32["mmio.hal_mmio_write32"]
     n_drivers_xhci_c__xhc_reset_endpoint(["xhc_reset_endpoint"])
     n_drivers_xhci_c__xhc_configure_endpoint(["xhc_configure_endpoint"])
     n_headers_kernel_h__kmm_make_uncached["kernel.kmm_make_uncached"]
     n_drivers_xhci_c__xhc_init(["xhc_init"])
+    n_headers_arch_mmio_h__hal_mmio_read32["mmio.hal_mmio_read32"]
     n_headers_drivers_pci_h__pci_bar_base["pci.pci_bar_base"]
     n_headers_drivers_pci_h__pci_bar_is_io["pci.pci_bar_is_io"]
     n_headers_drivers_pci_h__pci_bar_restore["pci.pci_bar_restore"]
     n_headers_drivers_pci_h__pci_bar_size["pci.pci_bar_size"]
     n_headers_drivers_pci_h__pci_cfg_read["pci.pci_cfg_read"]
     n_headers_drivers_pci_h__pci_cfg_write["pci.pci_cfg_write"]
+    n_headers_drivers_pci_h__pci_find_class["pci.pci_find_class"]
     n_drivers_xhci_c__XF_LINK_TC --> n_drivers_xhci_c__XHC_TRB_MAKE_TYPE
     n_drivers_xhci_c__xhc_poll --> n_drivers_xhci_c__XHC_EVT_CC
     n_drivers_xhci_c__xhc_poll --> n_drivers_xhci_c__XHC_EVT_LEN
@@ -67,19 +68,18 @@ flowchart LR
     n_drivers_xhci_c__xhc_enumerate --> n_drivers_xhci_c__xhc_port_state
     n_drivers_xhci_c__xhc_enumerate_all --> n_drivers_xhci_c__xhc_enumerate
     n_drivers_xhci_c__xhc_enumerate_all --> n_drivers_xhci_c__xhc_port_count
-    n_drivers_xhci_c__XHC_DB_COMMAND -.-> n_headers_arch_x86_hal_io_h__hal_mmio_wmb
-    n_drivers_xhci_c__XHC_DB_COMMAND -.-> n_headers_arch_x86_hal_io_h__hal_mmio_write32
-    n_drivers_xhci_c__xhc_reset_endpoint -.-> n_headers_arch_x86_hal_io_h__hal_mmio_wmb
-    n_drivers_xhci_c__xhc_reset_endpoint -.-> n_headers_arch_x86_hal_io_h__hal_mmio_write32
-    n_drivers_xhci_c__xhc_configure_endpoint -.-> n_headers_arch_x86_hal_io_h__hal_mmio_wmb
+    n_drivers_xhci_c__XHC_DB_COMMAND -.-> n_headers_arch_mmio_h__hal_mmio_write32
+    n_drivers_xhci_c__xhc_reset_endpoint -.-> n_headers_arch_mmio_h__hal_mmio_write32
     n_drivers_xhci_c__xhc_configure_endpoint -.-> n_headers_kernel_h__kmm_make_uncached
     n_drivers_xhci_c__xhc_enumerate -.-> n_headers_kernel_h__kmm_make_uncached
+    n_drivers_xhci_c__xhc_init -.-> n_headers_arch_mmio_h__hal_mmio_read32
     n_drivers_xhci_c__xhc_init -.-> n_headers_drivers_pci_h__pci_bar_base
     n_drivers_xhci_c__xhc_init -.-> n_headers_drivers_pci_h__pci_bar_is_io
     n_drivers_xhci_c__xhc_init -.-> n_headers_drivers_pci_h__pci_bar_restore
     n_drivers_xhci_c__xhc_init -.-> n_headers_drivers_pci_h__pci_bar_size
     n_drivers_xhci_c__xhc_init -.-> n_headers_drivers_pci_h__pci_cfg_read
     n_drivers_xhci_c__xhc_init -.-> n_headers_drivers_pci_h__pci_cfg_write
+    n_drivers_xhci_c__xhc_init -.-> n_headers_drivers_pci_h__pci_find_class
 ```
 
 ## Structs
@@ -195,7 +195,7 @@ Returns 1 when the endpoint is usable again.
 
 > **Inherited:** Documentation from [`xhc_reset_endpoint`](#xhc_reset_endpoint) (headers/drivers/xhci.h:216).
 
-*Calls:* [`hal_mmio_wmb`](headers.arch.x86.hal_io.h.md#hal_mmio_wmb), [`hal_mmio_write32`](headers.arch.x86.hal_io.h.md#hal_mmio_write32)
+*Calls:* [`hal_mmio_write32`](headers.arch.mmio.h.md#hal_mmio_write32)
 
 ---
 
@@ -411,7 +411,7 @@ Returns 1 on success, 0 on a bad index, a device that is not addressed, or an al
 
 > **Inherited:** Documentation from [`xhc_configure_endpoint`](#xhc_configure_endpoint) (headers/drivers/xhci.h:200).
 
-*Calls:* [`hal_mmio_wmb`](headers.arch.x86.hal_io.h.md#hal_mmio_wmb), [`kmm_make_uncached`](headers.kernel.h.md#kmm_make_uncached)
+*Calls:* [`kmm_make_uncached`](headers.kernel.h.md#kmm_make_uncached)
 
 ---
 
@@ -594,7 +594,7 @@ Returns 1 when a controller is running and xhc_poll will service it, 0 when ther
 
 > **Inherited:** Documentation from [`xhc_init`](#xhc_init) (headers/drivers/xhci.h:140).
 
-*Calls:* [`pci_bar_base`](headers.drivers.pci.h.md#pci_bar_base), [`pci_bar_is_io`](headers.drivers.pci.h.md#pci_bar_is_io), [`pci_bar_restore`](headers.drivers.pci.h.md#pci_bar_restore), [`pci_bar_size`](headers.drivers.pci.h.md#pci_bar_size), [`pci_cfg_read`](headers.drivers.pci.h.md#pci_cfg_read), [`pci_cfg_write`](headers.drivers.pci.h.md#pci_cfg_write)
+*Calls:* [`hal_mmio_read32`](headers.arch.mmio.h.md#hal_mmio_read32), [`pci_bar_base`](headers.drivers.pci.h.md#pci_bar_base), [`pci_bar_is_io`](headers.drivers.pci.h.md#pci_bar_is_io), [`pci_bar_restore`](headers.drivers.pci.h.md#pci_bar_restore), [`pci_bar_size`](headers.drivers.pci.h.md#pci_bar_size), [`pci_cfg_read`](headers.drivers.pci.h.md#pci_cfg_read), [`pci_cfg_write`](headers.drivers.pci.h.md#pci_cfg_write), [`pci_find_class`](headers.drivers.pci.h.md#pci_find_class)
 
 ---
 
@@ -2215,7 +2215,7 @@ zero. ----
 #define XHC_DB_COMMAND
 ```
 
-*Calls:* [`hal_mmio_wmb`](headers.arch.x86.hal_io.h.md#hal_mmio_wmb), [`hal_mmio_write32`](headers.arch.x86.hal_io.h.md#hal_mmio_write32)
+*Calls:* [`hal_mmio_write32`](headers.arch.mmio.h.md#hal_mmio_write32)
 
 ---
 

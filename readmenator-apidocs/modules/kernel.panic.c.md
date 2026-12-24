@@ -16,7 +16,9 @@ Solid arrows stay in this module, dashed arrows leave it.
 flowchart LR
     n_kernel_panic_c__panic_screen(["panic_screen"])
     n_headers_panic_h__panic_backtrace["panic.panic_backtrace"]
+    n_headers_vga_fb_h__vga_fb_term_flush["vga_fb.vga_fb_term_flush"]
     n_kernel_panic_c__panic_screen -.-> n_headers_panic_h__panic_backtrace
+    n_kernel_panic_c__panic_screen -.-> n_headers_vga_fb_h__vga_fb_term_flush
 ```
 
 ## Functions
@@ -46,6 +48,6 @@ Re-entry halts silently: the banner path itself faulted, nothing more can print.
 | `rbp` | `unsigned long` |  |  |
 | `halt` | `int` |  |  |
 
-*Calls:* [`panic_backtrace`](headers.panic.h.md#panic_backtrace)
+*Calls:* [`panic_backtrace`](headers.panic.h.md#panic_backtrace), [`vga_fb_term_flush`](headers.vga_fb.h.md#vga_fb_term_flush)
 
 ---

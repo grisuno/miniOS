@@ -22,18 +22,18 @@ flowchart LR
     n_kernel_acpi_hw_c__platform_poweroff(["platform_poweroff"])
     n_kernel_acpi_hw_c__platform_reboot(["platform_reboot"])
     n_kernel_acpi_hw_c__acpi_report(["acpi_report"])
-    n_headers_kernel_h__outb["kernel.outb"]
-    n_headers_kernel_h__outw["kernel.outw"]
-    n_headers_kernel_h__inb["kernel.inb"]
+    n_headers_arch_x86_port_io_h__outb["port_io.outb"]
+    n_headers_arch_x86_port_io_h__outw["port_io.outw"]
+    n_headers_arch_x86_port_io_h__inb["port_io.inb"]
     n_kernel_acpi_hw_c__acpi_poweroff --> n_kernel_acpi_hw_c__acpi_platform
     n_kernel_acpi_hw_c__acpi_reset --> n_kernel_acpi_hw_c__acpi_platform
     n_kernel_acpi_hw_c__platform_poweroff --> n_kernel_acpi_hw_c__acpi_poweroff
     n_kernel_acpi_hw_c__platform_reboot --> n_kernel_acpi_hw_c__acpi_reset
     n_kernel_acpi_hw_c__acpi_report --> n_kernel_acpi_hw_c__acpi_platform
-    n_kernel_acpi_hw_c__acpi_reset -.-> n_headers_kernel_h__outb
-    n_kernel_acpi_hw_c__platform_poweroff -.-> n_headers_kernel_h__outw
-    n_kernel_acpi_hw_c__platform_reboot -.-> n_headers_kernel_h__inb
-    n_kernel_acpi_hw_c__platform_reboot -.-> n_headers_kernel_h__outb
+    n_kernel_acpi_hw_c__acpi_reset -.-> n_headers_arch_x86_port_io_h__outb
+    n_kernel_acpi_hw_c__platform_poweroff -.-> n_headers_arch_x86_port_io_h__outw
+    n_kernel_acpi_hw_c__platform_reboot -.-> n_headers_arch_x86_port_io_h__inb
+    n_kernel_acpi_hw_c__platform_reboot -.-> n_headers_arch_x86_port_io_h__outb
 ```
 
 ## Structs
@@ -136,7 +136,7 @@ int acpi_reset(void)
 
 **Returns:** `int`
 
-*Calls:* [`outb`](headers.kernel.h.md#outb), [`acpi_platform`](#acpi_platform)
+*Calls:* [`outb`](headers.arch.x86.port_io.h.md#outb), [`acpi_platform`](#acpi_platform)
 
 *Called by:* [`platform_reboot`](#platform_reboot)
 
@@ -152,7 +152,7 @@ int acpi_reset(void)
 void platform_poweroff(void)
 ```
 
-*Calls:* [`outw`](headers.kernel.h.md#outw), [`acpi_poweroff`](#acpi_poweroff)
+*Calls:* [`outw`](headers.arch.x86.port_io.h.md#outw), [`acpi_poweroff`](#acpi_poweroff)
 
 ---
 
@@ -166,7 +166,7 @@ void platform_poweroff(void)
 void platform_reboot(void)
 ```
 
-*Calls:* [`inb`](headers.kernel.h.md#inb), [`outb`](headers.kernel.h.md#outb), [`acpi_reset`](#acpi_reset)
+*Calls:* [`inb`](headers.arch.x86.port_io.h.md#inb), [`outb`](headers.arch.x86.port_io.h.md#outb), [`acpi_reset`](#acpi_reset)
 
 ---
 
@@ -188,7 +188,7 @@ Exported IDTR for APs to load during SMP bring-up.
 |---|---|---|---|
 | `packed` |  |  |  |
 
-> **Inherited:** Documentation from [`__attribute__`](#__attribute__) (headers/sched.h:415).
+> **Inherited:** Documentation from [`__attribute__`](#__attribute__) (headers/sched.h:413).
 
 ---
 

@@ -12,26 +12,26 @@
 - Layer: utility
 - Language: c
 - Symbols:
-  - `syscall_init` (function, line 120) `void syscall_init(void)`
-  - `bootlog_mark` (function, line 195) `void bootlog_mark(const char *name)`
-  - `bootlog_report` (function, line 202) `void bootlog_report(void)`
-  - `tty_console_putc` (function, line 211) `static void tty_console_putc(int c)`
-  - `tty_console_sig_pgrp` (function, line 215) `static void tty_console_sig_pgrp(int pgid, int sig)`
-  - `__attribute__` (function, line 219) `__attribute__((section(".init.text")))
+  - `syscall_init` (function, line 123) `void syscall_init(void)`
+  - `bootlog_mark` (function, line 198) `void bootlog_mark(const char *name)`
+  - `bootlog_report` (function, line 205) `void bootlog_report(void)`
+  - `tty_console_putc` (function, line 214) `static void tty_console_putc(int c)`
+  - `tty_console_sig_pgrp` (function, line 218) `static void tty_console_sig_pgrp(int pgid, int sig)`
+  - `__attribute__` (function, line 222) `__attribute__((section(".init.text")))
 void kmain(void)`
-  - `tables` (function, line 301) `* tables (already built above) for its uncached register window and the
+  - `tables` (function, line 306) `* tables (already built above) for its uncached register window and the
      * heap for its rings...`
-  - `table` (function, line 107) `* Symbol table (for resolving program references) * ================================================================...`
-  - `ksyscall` (function, line 133) `extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);`
-  - `kstack` (function, line 149) `* Reading gs:8 instead resolves every thread to the wrong kstack (0 on * the BSP, 1 on APs): harmless while a single...`
-  - `ms` (function, line 188) `* 0 ms (TSC ticks since power-on divided down, still monotonic);`
-  - `size` (function, line 279) `* image size (see kernel.ld);`
-  - `syscall_kstack` (variable, line 118) `extern unsigned long syscall_kstack;`
-  - `ramdisk_start` (variable, line 182) `extern char ramdisk_start[];`
-  - `ramdisk_end` (variable, line 183) `extern char ramdisk_end[];`
-  - `KSYM_MAX` (macro, line 110) `#define KSYM_MAX`
-  - `BOOTLOG_MAX` (macro, line 191) `#define BOOTLOG_MAX`
-- Depends on: `headers/abi.h`, `headers/acpi_hw.h`, `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/cpu_setup.h`, `headers/arch/x86/msr.h`, `headers/block.h`, `headers/drivers/ahci.h`, `headers/drivers/usbblk.h`, `headers/drivers/usbhid.h`, `headers/drivers/virtio_blk.h`, `headers/drivers/xhci.h`, `headers/ide.h`, `headers/minifs.h`, `headers/net.h`, `headers/pcache.h`, `headers/sb16.h`, `headers/sched.h`, `headers/smp.h`, `headers/syscall_asm.h`, `headers/tty.h`, `headers/vga_fb.h`
+  - `table` (function, line 110) `* Symbol table (for resolving program references) * ================================================================...`
+  - `ksyscall` (function, line 136) `extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `kstack` (function, line 152) `* Reading gs:8 instead resolves every thread to the wrong kstack (0 on * the BSP, 1 on APs): harmless while a single...`
+  - `ms` (function, line 191) `* 0 ms (TSC ticks since power-on divided down, still monotonic);`
+  - `size` (function, line 284) `* image size (see kernel.ld);`
+  - `syscall_kstack` (variable, line 121) `extern unsigned long syscall_kstack;`
+  - `ramdisk_start` (variable, line 185) `extern char ramdisk_start[];`
+  - `ramdisk_end` (variable, line 186) `extern char ramdisk_end[];`
+  - `KSYM_MAX` (macro, line 113) `#define KSYM_MAX`
+  - `BOOTLOG_MAX` (macro, line 194) `#define BOOTLOG_MAX`
+- Depends on: `headers/abi.h`, `headers/acpi_hw.h`, `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/cpu_setup.h`, `headers/arch/x86/msr.h`, `headers/block.h`, `headers/drivers/ahci.h`, `headers/drivers/usbblk.h`, `headers/drivers/usbhid.h`, `headers/drivers/virtio_blk.h`, `headers/drivers/xhci.h`, `headers/ide.h`, `headers/minifs.h`, `headers/net.h`, `headers/net/net_config.h`, `headers/pcache.h`, `headers/pty.h`, `headers/sb16.h`, `headers/sched.h`, `headers/settings.h`, `headers/smp.h`, `headers/syscall_asm.h`, `headers/tty.h`, `headers/vga_fb.h`
 
 ## qga.c
 - Doc: MiniOS QEMU guest agent (QGA).
@@ -81,16 +81,16 @@ void kmain(void)`
   - `lapic_calibrate` (function, line 189) `static void lapic_calibrate(void)`
   - `ap_lapic_timer_start` (function, line 223) `static void ap_lapic_timer_start(void)`
   - `ap_lapic_timer_init` (function, line 229) `static void ap_lapic_timer_init(void)`
-  - `lapic_icr_wait` (function, line 372) `static void lapic_icr_wait(void)`
-  - `lapic_send_to` (function, line 381) `static void lapic_send_to(unsigned apic_id, unsigned icr_lo)`
-  - `smp_wait_ms` (function, line 389) `static void smp_wait_ms(unsigned long ms)`
-  - `smp_start_ap` (function, line 396) `static int smp_start_ap(unsigned apic_id)`
-  - `smp_start_from_madt` (function, line 419) `static void smp_start_from_madt(const acpi_info_t *a)`
-  - `smp_init` (function, line 441) `void smp_init(void)`
+  - `lapic_icr_wait` (function, line 373) `static void lapic_icr_wait(void)`
+  - `lapic_send_to` (function, line 382) `static void lapic_send_to(unsigned apic_id, unsigned icr_lo)`
+  - `smp_wait_ms` (function, line 390) `static void smp_wait_ms(unsigned long ms)`
+  - `smp_start_ap` (function, line 397) `static int smp_start_ap(unsigned apic_id)`
+  - `smp_start_from_madt` (function, line 420) `static void smp_start_from_madt(const acpi_info_t *a)`
+  - `smp_init` (function, line 442) `void smp_init(void)`
   - `syscall_entry` (function, line 105) `extern void syscall_entry(void);`
   - `BSP` (function, line 286) `* were programmed only on the BSP (syscall_init runs in kmain), so * an AP's first sysretq loaded SS from a zeroed...`
   - `routine` (function, line 314) `* routine (FreeDom's fetch threads, under -smp 2). */ cpu_enable_caches();`
-  - `INIT` (function, line 474) `* INIT (edge-triggered): resets APs to wait-for-SIPI state. * QEMU 11 drops level-triggered INIT (delivery status...`
+  - `INIT` (function, line 475) `* INIT (edge-triggered): resets APs to wait-for-SIPI state. * QEMU 11 drops level-triggered INIT (delivery status...`
   - `LAPIC_BASE` (macro, line 30) `#define LAPIC_BASE`
   - `LAPIC_ID_OFF` (macro, line 31) `#define LAPIC_ID_OFF`
   - `LAPIC_SVR_OFF` (macro, line 32) `#define LAPIC_SVR_OFF`
@@ -156,7 +156,7 @@ void kmain(void)`
   - `scenario_expired` (function, line 339) `static int scenario_expired(int port)`
   - `main` (function, line 349) `int main(int argc, char **argv)`
   - `CHECK` (macro, line 62) `#define CHECK(name, cond)`
-- Depends on: `headers/tls.h`, `headers/tls_port.h`, `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `headers/tls.h`, `headers/tls_port.h`, `kernel/select.c`
 
 ## vma.c
 - Doc: vma_node_in_tree: 1 when node n hangs in the tree rooted at root (live and free trees * share...

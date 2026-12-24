@@ -29,7 +29,7 @@ static inline unsigned long ktime_us_from_delta(unsigned long delta_ticks, unsig
 
 **Returns:** `unsigned long`
 
-*Called by:* [`ktime_us`](kernel.time.c.md#ktime_us)
+*Called by:* [`ktime_us`](arch.arm64.platform.c.md#ktime_us), [`ktime_us`](kernel.time.c.md#ktime_us)
 
 ---
 

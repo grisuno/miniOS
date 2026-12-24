@@ -173,6 +173,10 @@
 #define VBE_INFO_HEIGHT_OFF       8
 #define VBE_INFO_VALID_OFF        10
 #define VBE_INFO_BPP_OFF          11
+/* Upper half of the framebuffer address. Only the UEFI loader fills it, and
+ * says so with VBE_INFO_VALID_64; a BIOS framebuffer is always 32-bit. */
+#define VBE_INFO_BASE_HI_OFF      12
+#define VBE_INFO_VALID_64         2
 
 #define A20_CONTROL_PORT          0x92
 #define A20_ENABLE_BIT            0x02
@@ -191,6 +195,13 @@
 #define CR4_OSXMMEXCPT            0x00000400  /* unmasked SIMD FP exceptions raise #XM */
 
 #define MSR_EFER                  0xC0000080
+/* Processor check in stage 2: the ID flag proves CPUID exists, and the
+ * extended feature word must report long mode (bit 29) and NX (bit 20). */
+#define EFLAGS_ID                 0x00200000
+#define CPUID_EXT_MAX             0x80000000
+#define CPUID_EXT_FEATURES        0x80000001
+#define CPUID_NEEDED_EDX          0x20100000
+
 #define EFER_LME                  0x00000100
 #define EFER_NXE                  0x00000800
 
@@ -263,6 +274,17 @@
  * window, slot 3 the local APIC, and nothing else claims slot 4: it starts at
  * 4 GB of virtual address, above every heap and every ring-3 window. */
 #define KMM_DEVICE_PDPT_SLOT      4u
+/* Kernel view of the framebuffer: its own gigabyte, 2 MB leaves, write
+ * combining, wide enough for 4K at 32 bits. */
+#define KMM_FB_PDPT_SLOT          5u
+#define KMM_FB_MAX_BYTES          0x04000000UL
+/* Page attribute table: entry 1 (page flag PWT alone) becomes write
+ * combining, the other power-on entries stay as they are. */
+#define MSR_PAT                   0x277
+#define PAT_ENTRY1_SHIFT          8
+#define PAT_ENTRY_MASK            0xFFUL
+#define PAT_WRITE_COMBINING       0x01UL
+#define PT_FLAGS_WC               PT_FLAGS_PWT
 #define PT_PD_ENTRIES             512
 #define PT_PD_ENTRY_BYTES         8
 #define PT_PD_PAGE_BYTES          0x200000

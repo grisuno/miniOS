@@ -4,23 +4,23 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 ## Suggested
 
-### Q: What does string.c depend on, and what depends on it? (93 connections)
+### Q: What does stdio.h depend on, and what depends on it? (160 connections)
 
 - Status: unanswered
 
-### Q: What does doomtype.h depend on, and what depends on it? (50 connections)
+### Q: What does string.h depend on, and what depends on it? (101 connections)
 
 - Status: unanswered
 
-### Q: What does syscalls.c depend on, and what depends on it? (34 connections)
+### Q: What does stdlib.h depend on, and what depends on it? (80 connections)
 
 - Status: unanswered
 
-### Q: How are the 157 files in 'headers: kernel' related to each other?
+### Q: How are the 168 files in 'headers: syscalls' related to each other?
 
 - Status: unanswered
 
-### Q: Why are qga.h and d_englsh.h connected through 9 hops across 3 communities?
+### Q: Why are strings.h and uefi_tramp.h connected through 9 hops across 3 communities?
 
 - Status: unanswered
 

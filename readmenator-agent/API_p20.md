@@ -1,466 +1,412 @@
-# API (page 20 of 22)
+# API (page 20 of 25)
 Previous: [API_p19.md](API_p19.md)
 
-## progs/src/sbtone.c
+## progs/minicraft/minicraft.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`, `progs/minios_call.h`
+- `best_tool_for` (function) `progs/minicraft/minicraft.c:232` `static int best_tool_for(unsigned char b)`
+- `break_time_ms` (function) `progs/minicraft/minicraft.c:251` `static long break_time_ms(unsigned char b, int tool)`
+- `break_beep_for` (function) `progs/minicraft/minicraft.c:276` `static long break_beep_for(unsigned char b)`
+- `mc_toggle_zoom` (function) `progs/minicraft/minicraft.c:317` `static void mc_toggle_zoom(void)`
+- `save_world` (function) `progs/minicraft/minicraft.c:331` `static int save_world(void);`
+- `s_time_ms` (function) `progs/minicraft/minicraft.c:338` `static long s_time_ms(void)`
+- `s_kbd` (function) `progs/minicraft/minicraft.c:343` `static long s_kbd(void)`
+- `s_kbd_raw` (function) `progs/minicraft/minicraft.c:348` `static long s_kbd_raw(long on)`
+- `s_getc_raw` (function) `progs/minicraft/minicraft.c:360` `static long s_getc_raw(void)` -- Serial fallback for menus: SYS_KBD in raw mode carries PS/2 only, so a serial console can never drive a scancode...
+- `ser_get` (function) `progs/minicraft/minicraft.c:374` `static long ser_get(void)`
+- `ser_unget` (function) `progs/minicraft/minicraft.c:387` `static void ser_unget(unsigned char b)`
+- `menu_ser_key` (function) `progs/minicraft/minicraft.c:392` `static long menu_ser_key(long b)`
+- `kbd_drain` (function) `progs/minicraft/minicraft.c:429` `static void kbd_drain(void)` -- Drain stale scancodes (typematic repeats, a release that arrived with * its press) before leaving a menu, so they...
+- `s_vga` (function) `progs/minicraft/minicraft.c:434` `static long s_vga(long on)`
+- `s_pal` (function) `progs/minicraft/minicraft.c:439` `static long s_pal(const unsigned char *p)`
+- `s_present` (function) `progs/minicraft/minicraft.c:444` `static long s_present(void)`
+- `s_title` (function) `progs/minicraft/minicraft.c:449` `static long s_title(const char *t)`
+- `s_mouse` (function) `progs/minicraft/minicraft.c:454` `static long s_mouse(int *m)`
+- `s_zoom` (function) `progs/minicraft/minicraft.c:459` `static long s_zoom(long on)`
+- `s_yield` (function) `progs/minicraft/minicraft.c:464` `static void s_yield(void)`
+- `s_pcspk_init` (function) `progs/minicraft/minicraft.c:469` `static long s_pcspk_init(void)`
+- `beep` (function) `progs/minicraft/minicraft.c:479` `static void beep(long freq, long dur_ms)`
+- `pal_set` (function) `progs/minicraft/minicraft.c:498` `static void pal_set(int i, int r, int g, int b)`
+- `build_palette` (function) `progs/minicraft/minicraft.c:504` `static void build_palette(void)`
+- `in_world` (function) `progs/minicraft/minicraft.c:563` `static int in_world(int x, int y, int z)`
+- `chunk_of` (function) `progs/minicraft/minicraft.c:578` `static int chunk_of(int v)` -- (void)x; (void)y; return z >= 0 && z < MC_H; } static unsigned int hash2(int x, int y); static unsigned int...
+- `chunk_local` (function) `progs/minicraft/minicraft.c:582` `static int chunk_local(int v)`
+- `chunk_lidx` (function) `progs/minicraft/minicraft.c:587` `static int chunk_lidx(int lx, int ly, int z)`
+- `chunk_find` (function) `progs/minicraft/minicraft.c:593` `static int chunk_find(int cx, int cy)` -- O(1) fast path: DDA walks neighbours, so the last chunk almost always * hits; the 49-slot scan is the rare slow...
+- `world_max_recompute` (function) `progs/minicraft/minicraft.c:607` `static void world_max_recompute(void)`
+- `chunk_evict_slot` (function) `progs/minicraft/minicraft.c:616` `static int chunk_evict_slot(int cx, int cy)`
+- `chunk_ensure` (function) `progs/minicraft/minicraft.c:636` `static int chunk_ensure(int cx, int cy)`
+- `chunk_build_meta` (function) `progs/minicraft/minicraft.c:659` `static void chunk_build_meta(int slot)`
+- `col_recompute` (function) `progs/minicraft/minicraft.c:704` `static void col_recompute(int x, int y)`
+- `col_top_at` (function) `progs/minicraft/minicraft.c:729` `static int col_top_at(int x, int y)`
+- `light_recompute_col` (function) `progs/minicraft/minicraft.c:736` `static void light_recompute_col(int x, int y)`
+- `get_b` (function) `progs/minicraft/minicraft.c:765` `static unsigned char get_b(int x, int y, int z)`
+- `set_b` (function) `progs/minicraft/minicraft.c:775` `static void set_b(int x, int y, int z, unsigned char b)`
+- `set_b_raw` (function) `progs/minicraft/minicraft.c:791` `static void set_b_raw(int x, int y, int z, unsigned char b)`
+- `sky_light` (function) `progs/minicraft/minicraft.c:802` `static float sky_light(int x, int y, int z)` -- world_dirty = 1; } static void set_b_raw(int x, int y, int z, unsigned char b) { int s; if (z < 0 || z >= MC_H)...
+- `is_solid` (function) `progs/minicraft/minicraft.c:812` `static int is_solid(unsigned char b)`
+- `in_water_at` (function) `progs/minicraft/minicraft.c:815` `static int in_water_at(float x, float y, float z)`
+- `is_visible` (function) `progs/minicraft/minicraft.c:820` `static int is_visible(unsigned char b)`
+- `hash2` (function) `progs/minicraft/minicraft.c:824` `static unsigned int hash2(int x, int y)`
+- `hash2_seed` (function) `progs/minicraft/minicraft.c:831` `static unsigned int hash2_seed(int x, int y, unsigned int seed)`
+- `mc_smoothstep` (function) `progs/minicraft/minicraft.c:840` `static float mc_smoothstep(float t)`
+- `biome_fdiv` (function) `progs/minicraft/minicraft.c:847` `static int biome_fdiv(int v, int c)` -- Voronoi biome lattice: floor division so negatives land right.
+- `voro_site` (function) `progs/minicraft/minicraft.c:862` `static void voro_site(int cx, int cy, unsigned int seed, int cell,
+    int *sx, int *sy)`
+- `biome_voro` (function) `progs/minicraft/minicraft.c:870` `static int biome_voro(int x, int y, unsigned int seed, int cell,
+    int ox, int oy, unsigned int...`
+- `biome_desert` (function) `progs/minicraft/minicraft.c:894` `static int biome_desert(int x, int y, unsigned int seed)`
+- `biome_snow` (function) `progs/minicraft/minicraft.c:898` `static int biome_snow(int x, int y, unsigned int seed)`
+- `is_cave` (function) `progs/minicraft/minicraft.c:902` `static int is_cave(int x, int y, int z, unsigned int seed)`
+- `ground_h_seed` (function) `progs/minicraft/minicraft.c:910` `static int ground_h_seed(int x, int y, unsigned int seed)`
+- `inv_add` (function) `progs/minicraft/minicraft.c:932` `static int inv_add(int b, int n)`
+- `inv_remove` (function) `progs/minicraft/minicraft.c:946` `static int inv_remove(int b, int n)`
+- `decorate_column` (function) `progs/minicraft/minicraft.c:996` `static void decorate_column(int x, int y, unsigned int seed)`
+- `gen_terrain_chunk` (function) `progs/minicraft/minicraft.c:1035` `static void gen_terrain_chunk(int slot)`
+- `decorate_chunk` (function) `progs/minicraft/minicraft.c:1044` `static void decorate_chunk(int slot)`
+- `ensure_around_px` (function) `progs/minicraft/minicraft.c:1057` `static void ensure_around_px(float px, float py)` -- Keep a (2R+1)^2 ring of terrain around the player, an inner ring decorated, drop the rest (dirty chunks hit disk first).
+- `ensure_around` (function) `progs/minicraft/minicraft.c:1091` `static void ensure_around(void)`
+- `new_world` (function) `progs/minicraft/minicraft.c:1096` `static void new_world(unsigned int seed)` -- save_chunk_file(i); ch_used[i] = 0; if (ch_cache == i) ch_cache = -1; } } world_max_recompute(); } static void...
+- `mob_spawn_one` (function) `progs/minicraft/minicraft.c:1192` `static void mob_spawn_one(Pig *m, int id, int hp, long now)`
+- `pig_collides` (function) `progs/minicraft/minicraft.c:1244` `static int pig_collides(float x, float y, float z)`
+- `creeper_explode` (function) `progs/minicraft/minicraft.c:1258` `static void creeper_explode(Pig *c, long now)`
+- `creep_sense` (function) `progs/minicraft/minicraft.c:1326` `static void creep_sense(Pig *c, float *pdx, float *pdy, float *pdz, float *pd3)` -- Creeper perception in 3D: planar delta, eye-height delta and full distance.
+- `creep_has_los` (function) `progs/minicraft/minicraft.c:1338` `static int creep_has_los(Pig *c)` -- Voxel line of sight between creeper eyes and player eyes, sampled every half block.
+- `creep_separate` (function) `progs/minicraft/minicraft.c:1362` `static void creep_separate(Pig *p, int id, float dt)` -- Herd separation: creepers inside MC_CREEP_SEP_D push apart so the pack * never stacks on one tile and every one of...
+- `tick_mob` (function) `progs/minicraft/minicraft.c:1387` `static void tick_mob(Pig *p, int id, float dt, long now)`
+- `tick_pigs` (function) `progs/minicraft/minicraft.c:1513` `static void tick_pigs(float dt, long now)`
+- `face_color` (function) `progs/minicraft/minicraft.c:1521` `static unsigned char face_color(unsigned char b, int face)`
+- `sky_color` (function) `progs/minicraft/minicraft.c:1570` `static unsigned char sky_color(float dz, float sun_dot, int x, int y, float tsec)`
+- `shade_block` (function) `progs/minicraft/minicraft.c:1603` `static unsigned char shade_block(unsigned char b, int face, int bx, int by, int bz,
+             ...`
+- `cast_ray` (function) `progs/minicraft/minicraft.c:1660` `static RayHit cast_ray(float ox, float oy, float oz, float dx, float dy, float dz, float maxd)`
+- `eye_z` (function) `progs/minicraft/minicraft.c:1751` `static float eye_z(void)`
+- `mc_glyph` (function) `progs/minicraft/minicraft.c:1818` `static int mc_glyph(char ch)`
+- `mc_pixel` (function) `progs/minicraft/minicraft.c:1826` `static void mc_pixel(int x, int y, unsigned char c)`
+- `mc_text` (function) `progs/minicraft/minicraft.c:1832` `static void mc_text(int x, int y, const char *s, unsigned char fg)`
+- `mc_text_bg` (function) `progs/minicraft/minicraft.c:1845` `static void mc_text_bg(int x, int y, const char *s, unsigned char fg, unsigned char bg)`
+- `mc_block_name` (function) `progs/minicraft/minicraft.c:1858` `static const char *mc_block_name(unsigned char b)`
+- `mc_facing` (function) `progs/minicraft/minicraft.c:1878` `static char mc_facing(void)`
+- `cam_build` (function) `progs/minicraft/minicraft.c:1893` `static void cam_build(void)`
+- `render_terrain` (function) `progs/minicraft/minicraft.c:1911` `static void render_terrain(RayHit tgt, float cyaw, float syaw, float cpit,
+                      ...`
+- `mob_pixel` (function) `progs/minicraft/minicraft.c:1946` `static unsigned char mob_pixel(Pig *m, int id, int px, int py, int x0, int x1, int y0, int y1)`
+- `render_mob_array` (function) `progs/minicraft/minicraft.c:1980` `static void render_mob_array(Pig *arr, int n, float fx, float fy, float fz,
+    float rx, float r...`
+- `render_pigs` (function) `progs/minicraft/minicraft.c:2031` `static void render_pigs(float cyaw, float syaw, float cpit, float spit, float ez)`
+- `render_frame` (function) `progs/minicraft/minicraft.c:2039` `static void render_frame(void)`
+- `sc_hist_push` (function) `progs/minicraft/minicraft.c:2152` `static void sc_hist_push(unsigned char b)`
+- `poll_kbd` (function) `progs/minicraft/minicraft.c:2163` `static void poll_kbd(void)`
+- `player_collides` (function) `progs/minicraft/minicraft.c:2356` `static int player_collides(float x, float y, float z)`
+- `move_x` (function) `progs/minicraft/minicraft.c:2380` `static void move_x(float nx)`
+- `move_y` (function) `progs/minicraft/minicraft.c:2385` `static void move_y(float ny)`
+- `move_z_abs` (function) `progs/minicraft/minicraft.c:2390` `static MoveResult move_z_abs(float nz)`
+- `block_intersects_player` (function) `progs/minicraft/minicraft.c:2405` `static int block_intersects_player(int bx, int by, int bz)`
+- `try_autostep` (function) `progs/minicraft/minicraft.c:2414` `static void try_autostep(float tx, float ty)`
+- `hurt` (function) `progs/minicraft/minicraft.c:2425` `static void hurt(int dmg, const char *why)`
+- `tick_player` (function) `progs/minicraft/minicraft.c:2450` `static void tick_player(float dt)`
+- `tick_water` (function) `progs/minicraft/minicraft.c:2549` `static void tick_water(long now)`
+- `tick_hunger` (function) `progs/minicraft/minicraft.c:2597` `static void tick_hunger(long now)`
+- `goal_text` (function) `progs/minicraft/minicraft.c:2609` `static const char *goal_text(void)`
+- `tick_goals` (function) `progs/minicraft/minicraft.c:2620` `static void tick_goals(void)`
+- `tick_discover` (function) `progs/minicraft/minicraft.c:2631` `static void tick_discover(long now)`
+- `tick_interact` (function) `progs/minicraft/minicraft.c:2669` `static void tick_interact(void)`
+- `mc_crc32` (function) `progs/minicraft/minicraft.c:2920` `static uint32_t mc_crc32(const void *data, size_t len, uint32_t crc)`
+- `save_compute_crc` (function) `progs/minicraft/minicraft.c:2933` `static uint32_t save_compute_crc(const SaveHeader *hd)`
+- `chunk_path` (function) `progs/minicraft/minicraft.c:2939` `static void chunk_path(int cx, int cy, char *out, size_t n)`
+- `save_chunk_file` (function) `progs/minicraft/minicraft.c:2943` `static int save_chunk_file(int slot)`
+- `load_chunk_file` (function) `progs/minicraft/minicraft.c:2975` `static int load_chunk_file(int slot, int cx, int cy)`
+- `save_validate_loaded` (function) `progs/minicraft/minicraft.c:3057` `static int save_validate_loaded(void)`
+- `load_reset_runtime` (function) `progs/minicraft/minicraft.c:3076` `static void load_reset_runtime(void)`
+- `carve_blob` (function) `progs/minicraft/minicraft.c:3109` `static void carve_blob(const unsigned char *blob)` -- Import a 64x64x32 legacy blob into chunks (0..3, 0..3), then dirty so * region files persist it.
+- `load_world_legacy` (function) `progs/minicraft/minicraft.c:3138` `static int load_world_legacy(FILE *f)` -- Legacy raw save: fixed old_inv[12] layout is fragile if B_COUNT grows; * kept read-only for ancient saves, never...
+- `load_apply_player` (function) `progs/minicraft/minicraft.c:3176` `static void load_apply_player(const SaveHeader *hd)`
+- `load_world_v3` (function) `progs/minicraft/minicraft.c:3195` `static int load_world_v3(FILE *f, SaveHeader *hd)`
+- `load_world_v2` (function) `progs/minicraft/minicraft.c:3235` `static int load_world_v2(FILE *f, SaveHeader *hd)`
+- `load_world` (function) `progs/minicraft/minicraft.c:3272` `static int load_world(void)`
+- `selftest` (function) `progs/minicraft/minicraft.c:3346` `static int selftest(void)`
+- `census` (function) `progs/minicraft/minicraft.c:3607` `static int census(void)` -- 128x128 columns (64 biome cells): a 64-wide patch covers too few * 16-block biome cells and the desert rate...
+- `dumpstats` (function) `progs/minicraft/minicraft.c:3671` `static int dumpstats(void)`
+- `title_menu` (function) `progs/minicraft/minicraft.c:3755` `static int title_menu(int have_save, int *seed_io)`
+- `pause_menu` (function) `progs/minicraft/minicraft.c:3923` `static int pause_menu(int *seed_io)` -- Pause menu on ESC (Alt+F4 still kills the process kernel-side): * 0 = resume, 1 = new world with *seed_io, 2 = save...
+- `main` (function) `progs/minicraft/minicraft.c:4096` `int main(int argc, char **argv)`
+
+## progs/minios_abi.h
+Imported by: `headers/kernel.h`, `headers/vga_fb.h`, `progs/arm64/a64test.c`, `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/freedomui/freedomui_minios.c`, `progs/minicraft/minicraft.c`, `progs/minios_call.h`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_minios.h`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/pokemon/platform_minios.c`, `progs/quake2generic/q2generic_minios.c`, `progs/quake2generic/snddma_minios.c`, `progs/settings/settings.c`, `progs/src/audio.c`, `progs/src/fptest.c`, `progs/src/freedom_wl.c`, `progs/src/getty.c`, `progs/src/login.c`, `progs/src/lxproc.c`, `progs/src/mthreads.h`, `progs/src/opl3.c`, `progs/src/pip.c`, `progs/src/sbtone.c`, `progs/src/secprobe.c`, `progs/src/sh.c`, `progs/src/thdemo.c`, `progs/wl/wlcomp.c`, `tests/test_abi.c`, `tests/test_wl.c`, `tools/abi_stamp.c`
+- `MINIOS_SYS_SETTING` (function) `progs/minios_abi.h:48` `* v16: MINIOS_SYS_SETTING (340), the system settings call. */
+#define MINIOS_ABI_VERSION 16
+
+/* C...`
+- `DOOM_BACKBUF_ADDR` (function) `progs/minios_abi.h:167` `* * All three sit in the reserved tail above DOOM_BACKBUF_ADDR (the brk cap), * so a growing heap or mmap region can...`
+- `range` (function) `progs/minios_abi.h:383` `* number inside the MiniOS window and outside the pcm2 range (246-248). */ #define MINIOS_SYS_LZ4_DECOMPRESS 255...`
+- `ioprio` (function) `progs/minios_abi.h:444` `* MiniOS runs traps ioprio (no ionice port, glibc never calls it * implicitly), and a trapped call fails closed on...`
+- `time` (function) `progs/minios_abi.h:461` `* pending request or active session at a time (-EBUSY);`
+
+## progs/minios_call.h
 Depends on: `progs/minios_abi.h`
-- `buffers` (function) `progs/src/sbtone.c:14` `*
- * Exit code is the number of submitted buffers (0 on failure to open).
- */
+Imported by: `progs/doomgeneric/doomgeneric_minios.c`, `progs/doomgeneric/i_minios_sound.c`, `progs/file/file.c`, `progs/freedomui/freedomui_minios.c`, `progs/freedomui/platform_minios.c`, `progs/lisp/lisp.c`, `progs/lua/minios.c`, `progs/micropython/variants/minios/minios_module.c`, `progs/minicraft/minicraft.c`, `progs/nuklear/nuklear_minios.c`, `progs/settings/settings.c`, `progs/tls_u/tls_u_port.c`, `progs/vedit/vedit.c`
+- `minios_call5` (function) `progs/minios_call.h:15` `static inline long minios_call5(long nr, long a, long b, long c, long d, long e)` -- if defined(__x86_64__)
+- `minios_call5` (function) `progs/minios_call.h:23` `static inline long minios_call5(long nr, long a, long b, long c, long d, long e)` -- elif defined(__aarch64__)
 
-#include <stdio.h>...`
-- `main` (function) `progs/src/sbtone.c:36` `int main(void)`
+## progs/minios_png.h
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`
+Imported by: `progs/file/file.c`, `progs/pokemon/platform_minios.c`, `tests/test_minios_png.c`
+- `mpng_332_idx` (function) `progs/minios_png.h:58` `static int mpng_332_idx(unsigned r, unsigned g, unsigned b)` -- static const char *mpng_left_candidates[MPNG_LEFT_N] = { "/icons/doom.png", "/icons/doomedit.png"...
+- `mpng_nearest` (function) `progs/minios_png.h:63` `static int mpng_nearest(const unsigned char *pal, long pal_n, unsigned r,
+                       ...` -- "/icons/nuklear.png", "/icons/vedit.png", "/icons/file.png", "/icons/shell.png", "/icons/paint.png"...
+- `mpng_center` (function) `progs/minios_png.h:84` `static int mpng_center(int outer, int inner)` -- for (k = 0; k < pal_n; k++) { long dr = (long)pal[k * 3] - (long)r; long dg = (long)pal[k * 3 + 1] - (long)g; long...
+- `mpng_fit_scale` (function) `progs/minios_png.h:93` `static int mpng_fit_scale(int sw, int sh, int boxw, int boxh)` -- } return (int)best; } /** Docstring: centered offset of inner inside outer, negative when unfit. static int...
+- `mpng_rgb_to_idx_scaled` (function) `progs/minios_png.h:108` `static int mpng_rgb_to_idx_scaled(const unsigned char *rgb, int sw, int sh,
+                     ...` -- int s = 1; int best = 1; if (sw <= 0 || sh <= 0 || boxw <= 0 || boxh <= 0) return -1; for (s = 1; s <= boxw && s <=...
+- `bound` (function) `progs/minios_png.h:140` `* its 512 source bound (pinned by the host suite), so icon and policy
+ * art never grow through t...`
+- `mpng_rgb_to_332_scaled` (function) `progs/minios_png.h:172` `static int mpng_rgb_to_332_scaled(const unsigned char *rgb, int sw, int sh,
+                     ...` -- int sy = y * sh / dh; for (x = 0; x < dw; x++) { int sx = x * sw / dw; const unsigned char *p = rgb + (sy * sw + sx)...
+- `mpng_blit_idx` (function) `progs/minios_png.h:196` `static int mpng_blit_idx(unsigned char *fb, int fw, int fh,
+                         const unsign...` -- if (dw > MPNG_MAX_DIM || dh > MPNG_MAX_DIM) return MPNG_ERR_BOUND; for (y = 0; y < dh; y++) { int sy = y * sh / dh...
+- `mpng_load_file` (function) `progs/minios_png.h:222` `static int mpng_load_file(const char *path, unsigned char **out, long *out_n,
+                   ...` -- int dy = oy + y; if (dy < 0 || dy >= fh) continue; for (x = 0; x < tw; x++) { int dx = ox + x; if (dx < 0 || dx >=...
 
-## progs/src/scfuzz.c
-Depends on: `progs/src/mthreads.h`
-- `guest` (function) `progs/src/scfuzz.c:7` `* the guest (the BDD timeout then talks). All fuzz maps stay inside
- * one private 4 MB arena (pa...`
-- `sc_mprotect` (function) `progs/src/scfuzz.c:38` `static long sc_mprotect(long addr, long len, long prot)`
-- `sc_munmap` (function) `progs/src/scfuzz.c:49` `static long sc_munmap(long addr, long len)`
-- `sc_write` (function) `progs/src/scfuzz.c:53` `static long sc_write(long fd, const char *s, long n)`
-- `sc_exit` (function) `progs/src/scfuzz.c:61` `static void sc_exit(long code)`
-- `sc_rng` (function) `progs/src/scfuzz.c:67` `static unsigned long sc_rng(unsigned long *s)`
-- `sc_fold` (function) `progs/src/scfuzz.c:76` `static unsigned long sc_fold(unsigned long h, unsigned long v)`
-- `sc_hex8` (function) `progs/src/scfuzz.c:88` `static void sc_hex8(unsigned long v, char *out)`
-- `sc_worker` (function) `progs/src/scfuzz.c:97` `static unsigned long sc_worker(int me, unsigned long seed)`
-- `sc_thread1` (function) `progs/src/scfuzz.c:161` `static void *sc_thread1(void *arg)`
+## progs/nk_palette.h
+Imported by: `progs/freedomui/freedomui_minios.c`, `progs/nuklear/nuklear_minios.c`, `progs/src/freedom_wl.c`, `progs/wl/wlcomp.c`, `tests/test_wl.c`
+- `nk_palette_build` (function) `progs/nk_palette.h:22` `static int nk_palette_build(unsigned char *pal, long cap)`
 
-## progs/src/secprobe.c
+## progs/nuklear/cvm_emit.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/nuklear/cvm_emit.h`
+- `module` (function) `progs/nuklear/cvm_emit.c:3` `* * Emits a cvm2 module (format v2) from a dataflow graph. Nodes are * topologically sorted (a true DAG order, so...`
+- `code` (function) `progs/nuklear/cvm_emit.c:8` `* exit code (OP_HALT leaves the operand-stack top as the exit status, which
+ * the shell reports ...`
+- `cb_push` (function) `progs/nuklear/cvm_emit.c:79` `static int cb_push(struct codebuf *cb, unsigned char c)`
+- `cb_u32` (function) `progs/nuklear/cvm_emit.c:91` `static int cb_u32(struct codebuf *cb, unsigned long v)`
+- `cb_i64` (function) `progs/nuklear/cvm_emit.c:97` `static int cb_i64(struct codebuf *cb, long long v)`
+- `cb_patch_u32` (function) `progs/nuklear/cvm_emit.c:103` `static void cb_patch_u32(struct codebuf *cb, size_t pos, unsigned long v)`
+- `cb_imm` (function) `progs/nuklear/cvm_emit.c:111` `static int cb_imm(struct codebuf *cb, long long v)` -- static int cb_i64(struct codebuf *cb, long long v) { for (int i = 0; i < 8; i++) if (cb_push(cb, (unsigned char)(v...
+- `req_inputs` (function) `progs/nuklear/cvm_emit.c:126` `static int req_inputs(enum cvm_node_type t)` -- if (v >= -128 && v <= 127) { if (cb_push(cb, OP_PUSH_IMM8) < 0) return -1; if (cb_push(cb, (unsigned char)(v &...
+- `is_sink` (function) `progs/nuklear/cvm_emit.c:145` `static int is_sink(enum cvm_node_type t)`
+- `topo_sort` (function) `progs/nuklear/cvm_emit.c:150` `static int topo_sort(const struct cvm_node *nodes, int n,
+                     int *order, char *...` -- case NODE_EXIT: return 1; case NODE_IF: return 3; default: return 2; } } static int is_sink(enum cvm_node_type t) {...
+- `emit_operand` (function) `progs/nuklear/cvm_emit.c:213` `static int emit_operand(struct codebuf *code, const struct cvm_node *nodes,
+                     ...` -- Emit one operand: the wired local slot or the fallback literal.
+- `emit_jz` (function) `progs/nuklear/cvm_emit.c:224` `static int emit_jz(struct codebuf *code, size_t *rel_pos)`
+- `emit_jmp` (function) `progs/nuklear/cvm_emit.c:230` `static int emit_jmp(struct codebuf *code, size_t *rel_pos)`
+- `cvm_compile` (function) `progs/nuklear/cvm_emit.c:236` `int cvm_compile(const struct cvm_node *nodes, int n,
+                unsigned char **out, size_t ...`
+- `w32` (function) `progs/nuklear/cvm_emit.c:491` `void w32(void *p, unsigned v)` -- size_t ft = (size_t)nf * CVM_FUNC_ENTRY_SIZE; size_t gt = (size_t)ng * CVM_GLOBAL_ENTRY_SIZE; size_t nt = (size_t)nn...
+
+## progs/nuklear/cvm_emit.h
+Imported by: `progs/nuklear/cvm_emit.c`, `progs/nuklear/node_editor.c`
+- `graph` (function) `progs/nuklear/cvm_emit.h:6` `* * A node graph (constants, arithmetic, bitwise, comparisons, a conditional * select, and string constants feeding...`
+- `err` (function) `progs/nuklear/cvm_emit.h:67` `* err (err_cap bytes). The module is heap-allocated and owned by the caller * (free it). */ int cvm_compile(const...`
+
+## progs/nuklear/font8x8.c
+Depends on: `progs/font_ext.h`, `progs/nuklear/nuklear_minios.h`
+- `nk_glyph_cp` (function) `progs/nuklear/font8x8.c:114` `const uint8_t *nk_glyph_cp(unsigned long cp)` -- Docstring: Resolve one code point to its 8-row glyph: ASCII through the shared 8x8 table, the extended set...
+
+## progs/nuklear/node_editor.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/sys/types.h`, `progs/minios_abi.h`, `progs/nuklear/cvm_emit.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
+- `node_inputs` (function) `progs/nuklear/node_editor.c:96` `static int node_inputs(int k)`
+- `node_outputs` (function) `progs/nuklear/node_editor.c:101` `static int node_outputs(int k)`
+- `kind_name` (function) `progs/nuklear/node_editor.c:106` `static const char *kind_name(int k)`
+- `kind_color` (function) `progs/nuklear/node_editor.c:111` `static struct nk_color kind_color(int k)`
+- `graph_clear` (function) `progs/nuklear/node_editor.c:116` `static void graph_clear(void)`
+- `graph_add` (function) `progs/nuklear/node_editor.c:122` `static int graph_add(int kind)`
+- `graph_del` (function) `progs/nuklear/node_editor.c:136` `static void graph_del(int idx)`
+- `graph_to_compiler` (function) `progs/nuklear/node_editor.c:154` `static int graph_to_compiler(struct cvm_node *out, int cap)` -- g_count--; for (int i = 0; i < g_count; i++) for (int k = 0; k < 3; k++) { if (g_nodes[i].in[k] == idx) {...
+- `repair_graph` (function) `progs/nuklear/node_editor.c:176` `static int repair_graph(char *rep, size_t repcap, char *herr, size_t herrcap,
+                   ...` -- Pre-compile pass: repair every open data input with a const 0 fallback (an open PrStr prints an empty line), so...
+- `addrep` (function) `progs/nuklear/node_editor.c:183` `void addrep(const char *s)`
+- `adderr` (function) `progs/nuklear/node_editor.c:193` `void adderr(const char *s)`
+- `compile_to` (function) `progs/nuklear/node_editor.c:283` `static int compile_to(const char *path)` -- Compile the current graph to a file.
+- `write_quoted` (function) `progs/nuklear/node_editor.c:339` `static void write_quoted(FILE *f, const char *s)` -- --- Headless graph text format (v2, backward compatible) ---- num a 5          str s "hi"       add b a c      add c...
+- `save_graph_file` (function) `progs/nuklear/node_editor.c:392` `static int save_graph_file(const char *path)`
+- `parse_graph_file` (function) `progs/nuklear/node_editor.c:430` `static int parse_graph_file(const char *path)`
+- `resolve` (function) `progs/nuklear/node_editor.c:437` `int resolve(const char *nme, int upto)`
+- `parse_input` (function) `progs/nuklear/node_editor.c:443` `int parse_input(const char *tok, int idx, int k)` -- static int parse_graph_file(const char *path) { FILE *f = fopen(path, "r"); if (!f) return -1; graph_clear(); static...
+- `pin_y` (function) `progs/nuklear/node_editor.c:522` `static float pin_y(struct gnode *n, int slot, int is_output)` -- /* Link-drag state: click an output pin, drag to an input pin. static int linking_active; static int...
+- `node_h` (function) `progs/nuklear/node_editor.c:534` `static float node_h(struct gnode *n)`
+- `ui_inspector` (function) `progs/nuklear/node_editor.c:542` `static void ui_inspector(struct nk_context *ctx)`
+- `ui_build` (function) `progs/nuklear/node_editor.c:622` `static void ui_build(struct nk_context *ctx, float win_w, float win_h)`
+- `gui_run` (function) `progs/nuklear/node_editor.c:931` `static void gui_run(void)` -- circle.y = pin_y(n, k, 0) - PIN_R + oy; circle.w = PIN_DIAM; circle.h = PIN_DIAM; nk_fill_circle(canvas, circle...
+- `main` (function) `progs/nuklear/node_editor.c:983` `int main(int argc, char **argv)`
+
+## progs/nuklear/nuklear_minios.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/ui_font.h`, `progs/minios_call.h`, `progs/nk_palette.h`, `progs/nuklear/nuklear_minios.h`, `progs/utf8.h`, `progs/wl/wl_client.h`, `progs/wl/wl_mbox.h`
+- `list` (function) `progs/nuklear/nuklear_minios.c:4` `* abstract draw command list (nk__begin/nk__next);`
+- `nk_sys_time_ms` (function) `progs/nuklear/nuklear_minios.c:36` `long nk_sys_time_ms(void)` -- #include <math.h> #include "nuklear_minios.h" #include "minios_call.h" /* glibc program name for the mailbox box...
+- `nk_sys_kbd` (function) `progs/nuklear/nuklear_minios.c:41` `long nk_sys_kbd(void)`
+- `nk_sys_palette` (function) `progs/nuklear/nuklear_minios.c:46` `long nk_sys_palette(const unsigned char *pal)`
+- `nk_sys_kbd_raw` (function) `progs/nuklear/nuklear_minios.c:51` `long nk_sys_kbd_raw(int on)`
+- `nk_sys_getpid` (function) `progs/nuklear/nuklear_minios.c:56` `long nk_sys_getpid(void)`
+- `nk_client_probe` (function) `progs/nuklear/nuklear_minios.c:75` `static int nk_client_probe(void)`
+- `nk_sys_vga_mode` (function) `progs/nuklear/nuklear_minios.c:117` `long nk_sys_vga_mode(int on)`
+- `nk_sys_fb_info` (function) `progs/nuklear/nuklear_minios.c:124` `long nk_sys_fb_info(int *w, int *h, int *pitch)`
+- `nk_sys_fb_info_rgb` (function) `progs/nuklear/nuklear_minios.c:138` `static long nk_sys_fb_info_rgb(int *w, int *h, int *pitch, int *rgb)`
+- `nk_rgb_available` (function) `progs/nuklear/nuklear_minios.c:144` `int nk_rgb_available(void)`
+- `rgb256_prepare` (function) `progs/nuklear/nuklear_minios.c:159` `static void rgb256_prepare(void)`
+- `nk_idx_to_rgb` (function) `progs/nuklear/nuklear_minios.c:167` `void nk_idx_to_rgb(int idx, unsigned char *r, unsigned char *g,
+                   unsigned char *b)`
+- `cur_set` (function) `progs/nuklear/nuklear_minios.c:183` `static void cur_set(struct nk_color c)`
+- `cur_bg_set` (function) `progs/nuklear/nuklear_minios.c:187` `static void cur_bg_set(struct nk_color c)`
+- `nk_sys_mouse` (function) `progs/nuklear/nuklear_minios.c:190` `long nk_sys_mouse(int *xybw)`
+- `nk_sys_mouse_badptr` (function) `progs/nuklear/nuklear_minios.c:195` `long nk_sys_mouse_badptr(void)`
+- `nk_client_hash` (function) `progs/nuklear/nuklear_minios.c:212` `static unsigned nk_client_hash(const unsigned char *p, unsigned n)`
+- `nk_client_publish` (function) `progs/nuklear/nuklear_minios.c:223` `static int nk_client_publish(void)`
+- `nk_sys_nk_frame` (function) `progs/nuklear/nuklear_minios.c:276` `long nk_sys_nk_frame(int *origin)`
+- `nk_mirror_box` (function) `progs/nuklear/nuklear_minios.c:310` `static void nk_mirror_box(char *dst, int cap)`
+- `nk_mirror_emit` (function) `progs/nuklear/nuklear_minios.c:331` `static int nk_mirror_emit(const char *box, unsigned seq,
+        const unsigned char *msg, int mlen)`
+- `nk_mirror_tick` (function) `progs/nuklear/nuklear_minios.c:348` `static void nk_mirror_tick(void)`
+- `nk_sys_gfx_set_title` (function) `progs/nuklear/nuklear_minios.c:405` `long nk_sys_gfx_set_title(const char *t)`
+- `nk_build_palette` (function) `progs/nuklear/nuklear_minios.c:414` `void nk_build_palette(unsigned char *pal768)` -- The desktop-exact hybrid palette lives once in progs/nk_palette.h; * this wrapper keeps the platform signature while...
+- `pal_prepare` (function) `progs/nuklear/nuklear_minios.c:423` `static void pal_prepare(void)`
+- `col_to_idx` (function) `progs/nuklear/nuklear_minios.c:434` `static int col_to_idx(struct nk_color c)`
+- `set_clip` (function) `progs/nuklear/nuklear_minios.c:465` `static void set_clip(int x, int y, int w, int h)`
+- `px` (function) `progs/nuklear/nuklear_minios.c:475` `static void px(int x, int y, int c)`
+- `px_bg` (function) `progs/nuklear/nuklear_minios.c:488` `static void px_bg(int x, int y, int c)` -- static void px(int x, int y, int c) { volatile uint8_t *d; if (x < clip_x || x >= clip_x + clip_w) return; if (y <...
+- `px_idx` (function) `progs/nuklear/nuklear_minios.c:502` `static void px_idx(int x, int y, int c)` -- Index-owned pixels (IMAGE commands): RGB resolves through the exact * rgb256 table, so both buffers agree without a...
+- `fill_rect` (function) `progs/nuklear/nuklear_minios.c:518` `static void fill_rect(int x, int y, int w, int h, int c)`
+- `draw_line` (function) `progs/nuklear/nuklear_minios.c:525` `static void draw_line(int x0, int y0, int x1, int y1, int th, int c)`
+- `fill_circle` (function) `progs/nuklear/nuklear_minios.c:543` `static void fill_circle(int cx, int cy, int r, int c)`
+- `stroke_circle` (function) `progs/nuklear/nuklear_minios.c:549` `static void stroke_circle(int cx, int cy, int r, int th, int c)`
+- `fill_poly` (function) `progs/nuklear/nuklear_minios.c:567` `static void fill_poly(int *xs, int *ys, int n, int c)` -- draw_line(cx + x, cy - y, cx - x, cy - y, th, c); draw_line(cx - x, cy + y, cx - x, cy - y, th, c); draw_line(cx +...
+- `stroke_poly` (function) `progs/nuklear/nuklear_minios.c:595` `static void stroke_poly(int *xs, int *ys, int n, int th, int c)`
+- `draw_text` (function) `progs/nuklear/nuklear_minios.c:602` `static void draw_text(int x, int y, const char *s, int len, int fg, int bg)`
+- `px_cover` (function) `progs/nuklear/nuklear_minios.c:628` `static void px_cover(int x, int y, int c, unsigned a)` -- Docstring: One antialiased pixel of the current colour.
+- `draw_ui_text` (function) `progs/nuklear/nuklear_minios.c:640` `static void draw_ui_text(int x, int y, const char *s, int len, int fg)`
+- `draw_arc` (function) `progs/nuklear/nuklear_minios.c:658` `static void draw_arc(int cx, int cy, int r, float a0, float a1,
+                     int filled, ...`
+- `nk_rasterize` (function) `progs/nuklear/nuklear_minios.c:679` `void nk_rasterize(struct nk_context *ctx)`
+- `nk_foreach` (function) `progs/nuklear/nuklear_minios.c:684` `nk_foreach(cmd, ctx)`
+- `nk_minios_font_width` (function) `progs/nuklear/nuklear_minios.c:859` `static float nk_minios_font_width(nk_handle handle, float height,
+                               ...` -- im->px[iy * im->w + ix]); } } break; } case NK_COMMAND_CUSTOM: break; default: break; } } } /* ---- Font (8x8...
+- `nk_minios_font` (function) `progs/nuklear/nuklear_minios.c:865` `struct nk_user_font nk_minios_font(void)`
+- `nk_ui_font_width` (function) `progs/nuklear/nuklear_minios.c:873` `static float nk_ui_font_width(nk_handle handle, float height, const char *text, int len)`
+- `nk_ui_font` (function) `progs/nuklear/nuklear_minios.c:887` `struct nk_user_font nk_ui_font(void)`
+- `feed_key` (function) `progs/nuklear/nuklear_minios.c:931` `static void feed_key(struct nk_context *ctx, enum nk_keys key, int down)`
+- `nk_set_scancode_hook` (function) `progs/nuklear/nuklear_minios.c:938` `void nk_set_scancode_hook(nk_scancode_cb cb, void *ud)`
+- `handle_scancode` (function) `progs/nuklear/nuklear_minios.c:943` `static void handle_scancode(struct nk_context *ctx, unsigned char sc)`
+- `nk_client_poll` (function) `progs/nuklear/nuklear_minios.c:991` `static void nk_client_poll(struct nk_context *ctx)` -- Client input pump: feed the pending .ev batch when its seq advanced, else hold the last state.
+- `nk_poll_input` (function) `progs/nuklear/nuklear_minios.c:1038` `void nk_poll_input(struct nk_context *ctx)`
+- `nk_set_window_origin` (function) `progs/nuklear/nuklear_minios.c:1077` `void nk_set_window_origin(int x, int y)`
+- `nk_quit_requested` (function) `progs/nuklear/nuklear_minios.c:1085` `int nk_quit_requested(void)` -- WM quit gesture latch: ESC or Alt+F4 pressed since the last poll.
+
+## progs/nuklear/nuklear_minios.h
 Depends on: `progs/minios_abi.h`
-- `sp_syscall6` (function) `progs/src/secprobe.c:10` `static long sp_syscall6(long n, long a, long b, long c, long d, long e, long f)`
-- `sp_write` (function) `progs/src/secprobe.c:22` `static void sp_write(const char *s)`
-- `sp_num` (function) `progs/src/secprobe.c:28` `static void sp_num(long v)`
-- `sp_entry` (function) `progs/src/secprobe.c:51` `void sp_entry(long argc, long argv)`
+Imported by: `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/nuklear/font8x8.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_minios.c`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/settings/settings.c`, `progs/vedit/vedit.c`
+- `nk_rgb_available` (function) `progs/nuklear/nuklear_minios.h:33` `int nk_rgb_available(void);` -- RGB companion buffer (R,G,B byte order, NK_W x NK_H).
+- `nk_idx_to_rgb` (function) `progs/nuklear/nuklear_minios.h:37` `void nk_idx_to_rgb(int idx, unsigned char *r, unsigned char *g, unsigned char *b);` -- Resolve one hybrid palette index to its exact RGB triple (canvas and preview mirrors that own indexed pixels reuse...
+- `nk_sys_time_ms` (function) `progs/nuklear/nuklear_minios.h:46` `long nk_sys_time_ms(void);` -- Alignment of the memory handed to nk_init_fixed.
+- `nk_sys_kbd` (function) `progs/nuklear/nuklear_minios.h:47` `long nk_sys_kbd(void);`
+- `nk_sys_palette` (function) `progs/nuklear/nuklear_minios.h:48` `long nk_sys_palette(const unsigned char *pal768);`
+- `nk_sys_kbd_raw` (function) `progs/nuklear/nuklear_minios.h:49` `long nk_sys_kbd_raw(int on);`
+- `nk_sys_vga_mode` (function) `progs/nuklear/nuklear_minios.h:50` `long nk_sys_vga_mode(int on);`
+- `nk_sys_fb_info` (function) `progs/nuklear/nuklear_minios.h:51` `long nk_sys_fb_info(int *w, int *h, int *pitch);`
+- `nk_sys_mouse` (function) `progs/nuklear/nuklear_minios.h:52` `long nk_sys_mouse(int *xybw);`
+- `nk_sys_mouse_badptr` (function) `progs/nuklear/nuklear_minios.h:56` `long nk_sys_mouse_badptr(void);` -- Call SYS_MOUSE with a pointer that is NOT in the user window; the kernel must reject it with -EFAULT.
+- `nk_sys_nk_frame` (function) `progs/nuklear/nuklear_minios.h:57` `long nk_sys_nk_frame(int *origin);`
+- `nk_sys_gfx_set_title` (function) `progs/nuklear/nuklear_minios.h:58` `long nk_sys_gfx_set_title(const char *t);` -- Call SYS_MOUSE with a pointer that is NOT in the user window; the kernel must reject it with -EFAULT.
+- `nk_build_palette` (function) `progs/nuklear/nuklear_minios.h:62` `void nk_build_palette(unsigned char *pal768);` -- Hybrid palette: indices 0-14 are the desktop colors (kept so the desktop * behind the window never recolors); 15-255...
+- `set` (function) `progs/nuklear/nuklear_minios.h:68` `* extended set (font_ext.h) for UTF-8 text, '?' for the rest. */ const uint8_t *nk_glyph_cp(unsigned long cp);`
+- `nk_minios_font` (function) `progs/nuklear/nuklear_minios.h:72` `struct nk_user_font nk_minios_font(void);` -- Resolve one code point to its 8-row glyph: ASCII from nk_font8x8, the * extended set (font_ext.h) for UTF-8 text...
+- `nk_ui_font` (function) `progs/nuklear/nuklear_minios.h:75` `struct nk_user_font nk_ui_font(void);` -- The desktop's antialiased proportional face (etc/ui.fnt), or the 8x8 one * when the file is missing or damaged.
+- `nk_rasterize` (function) `progs/nuklear/nuklear_minios.h:78` `void nk_rasterize(struct nk_context *ctx);` -- The desktop's antialiased proportional face (etc/ui.fnt), or the 8x8 one * when the file is missing or damaged.
+- `SYS_NK_FRAME` (function) `progs/nuklear/nuklear_minios.h:97` `* SYS_NK_FRAME (nk_set_window_origin). */ void nk_set_window_origin(int x, int y);`
+- `nk_poll_input` (function) `progs/nuklear/nuklear_minios.h:99` `void nk_poll_input(struct nk_context *ctx);`
+- `nk_quit_requested` (function) `progs/nuklear/nuklear_minios.h:104` `int nk_quit_requested(void);` -- WM quit gesture: ESC or Alt+F4 since the last poll (1 once, then clears).
+- `nk_set_scancode_hook` (function) `progs/nuklear/nuklear_minios.h:113` `void nk_set_scancode_hook(nk_scancode_cb cb, void *ud);`
 
-## progs/src/sh.c
-Depends on: `progs/minios_abi.h`
-- `in` (function) `progs/src/sh.c:6` `* Unix shell to land in (docs/spec/users.md);`
-- `sh_syscall6` (function) `progs/src/sh.c:27` `static long sh_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
-- `sh_strlen` (function) `progs/src/sh.c:51` `static unsigned long sh_strlen(const char *s)`
-- `sh_write` (function) `progs/src/sh.c:57` `static void sh_write(const char *s)`
-- `sh_streq` (function) `progs/src/sh.c:61` `static int sh_streq(const char *a, const char *b)`
-- `sh_line_mode` (function) `progs/src/sh.c:68` `static void sh_line_mode(void)` -- Canonical terminal mode: the kernel line discipline owns echo, * erase, kill and word erase (docs/spec/users.md).
-- `sh_read_line` (function) `progs/src/sh.c:82` `static void sh_read_line(char *buf, unsigned cap)`
-- `sh_tokenize` (function) `progs/src/sh.c:99` `static int sh_tokenize(char *line, char **argv, int cap)`
-- `sh_entry` (function) `progs/src/sh.c:114` `void sh_entry(long argc, char **argv)`
+## progs/nuklear/nuklear_theme.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/nuklear/nuklear_theme.h`
+- `nk_theme_name_ok` (function) `progs/nuklear/nuklear_theme.c:37` `static int nk_theme_name_ok(const char *name)`
+- `nk_theme_active` (function) `progs/nuklear/nuklear_theme.c:49` `int nk_theme_active(char *dst, int cap)`
+- `nk_theme_parse_line` (function) `progs/nuklear/nuklear_theme.c:73` `static int nk_theme_parse_line(const char *line,
+                               unsigned char rgb...`
+- `nk_theme_probe` (function) `progs/nuklear/nuklear_theme.c:105` `int nk_theme_probe(const char *name, unsigned char rgb[NK_THEME_KEY_COUNT][3])`
+- `nk_theme_apply` (function) `progs/nuklear/nuklear_theme.c:141` `int nk_theme_apply(struct nk_context *ctx, const char *name)`
 
-## progs/src/shell.py
-Depends on: `progs/lua/minios.c`
-- `run_capture` (function) `progs/src/shell.py:20` `def run_capture(cmd, args)`
-- `expand` (function) `progs/src/shell.py:30` `def expand(line, env)`
-- `main` (function) `progs/src/shell.py:36` `def main()`
+## progs/nuklear/nuklear_theme.h
+Imported by: `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_theme.c`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/settings/settings.c`, `progs/vedit/vedit.c`, `tests/test_theme.c`
+- `nk_theme_active` (function) `progs/nuklear/nuklear_theme.h:62` `int nk_theme_active(char *dst, int cap);` -- X(scrollbar_cursor, 24) \ X(scrollbar_cursor_hover, 25) \ X(scrollbar_cursor_active, 26) \ X(tab_header, 27) \...
+- `nk_theme_probe` (function) `progs/nuklear/nuklear_theme.h:65` `int nk_theme_probe(const char *name, unsigned char rgb[NK_THEME_KEY_COUNT][3]);` -- X(tab_header, 27) \ X(knob, 28) \ X(knob_cursor, 29) \ X(knob_cursor_hover, 30) \ X(knob_cursor_active, 31) #define...
+- `nk_theme_apply` (function) `progs/nuklear/nuklear_theme.h:68` `int nk_theme_apply(struct nk_context *ctx, const char *name);` -- X(knob_cursor_hover, 30) \ X(knob_cursor_active, 31) #define NK_THEME_KEY_COUNT 32 struct nk_context; /** Resolve...
 
-## progs/src/sign.c
-- `printf` (function) `progs/src/sign.c:28` `int printf();`
-- `strcmp` (function) `progs/src/sign.c:29` `int strcmp();`
-- `fopen` (function) `progs/src/sign.c:30` `void *fopen();`
-- `fclose` (function) `progs/src/sign.c:31` `int fclose();`
-- `fread` (function) `progs/src/sign.c:32` `int fread();`
-- `fwrite` (function) `progs/src/sign.c:33` `int fwrite();`
-- `fseek` (function) `progs/src/sign.c:34` `int fseek();`
-- `ftell` (function) `progs/src/sign.c:35` `int ftell();`
-- `malloc` (function) `progs/src/sign.c:36` `void *malloc();`
-- `free` (function) `progs/src/sign.c:37` `void free();`
-- `sign_hexval` (function) `progs/src/sign.c:89` `static unsigned int sign_hexval(char c)` -- static unsigned int sign_k[160]; static unsigned int sign_h[16]; static unsigned int sign_w[160]; static char...
-- `sign_unhex` (function) `progs/src/sign.c:100` `static void sign_unhex(char *out, char *in, int n)` -- static unsigned int sign_ga[32]; /** Docstring: Hex digit value, 0 outside hex. static unsigned int sign_hexval(char...
-- `sign_byte` (function) `progs/src/sign.c:111` `static unsigned int sign_byte(char *p, int i)` -- } /** Docstring: Decode 2*n hex chars into n bytes. static void sign_unhex(char *out, char *in, int n) { int i = 0...
-- `sign_copy` (function) `progs/src/sign.c:119` `static void sign_copy(char *dst, char *src, int n)` -- out[i] = (char)((hi << 4) | lo); i++; } } /** Docstring: Unsigned byte at index, the aes.c masking idiom. static...
-- `sign_strlen` (function) `progs/src/sign.c:128` `static int sign_strlen(char *s)` -- v = v + 256; return (unsigned int)v; } /** Docstring: Copy n bytes. static void sign_copy(char *dst, char *src, int...
-- `sign_le16` (function) `progs/src/sign.c:136` `static unsigned int sign_le16(char *p, int off)` -- dst[i] = src[i]; i++; } } /** Docstring: String length. static int sign_strlen(char *s) { int n = 0; while (s[n] !=...
-- `sign_le32` (function) `progs/src/sign.c:141` `static unsigned int sign_le32(char *p, int off)` -- /** Docstring: String length. static int sign_strlen(char *s) { int n = 0; while (s[n] != 0) n = n + 1; return n; }...
-- `sign_put32` (function) `progs/src/sign.c:147` `static void sign_put32(char *p, int off, unsigned int v)` -- } /** Docstring: Little-endian u16 at offset. static unsigned int sign_le16(char *p, int off) { return sign_byte(p...
-- `sign_offok` (function) `progs/src/sign.c:180` `static int sign_offok(char *p, int off, int *lo)` -- if (hi < 10) out[2 * i] = (char)(48 + hi); else out[2 * i] = (char)(87 + hi); if (lo < 10) out[2 * i + 1] =...
-- `below` (function) `progs/src/sign.c:195` `* every other op below (`|`, `<<`) is low-32 exact. */
-static void sign_rotr(unsigned int *lo, un...`
-- `sign_borrow2` (function) `progs/src/sign.c:230` `static unsigned int sign_borrow2(unsigned int x, unsigned int y, unsigned int s)` -- Docstring: Borrow out of x minus y into s, without comparisons. * Same miniGCC rationale as sign_carry2: sanitize...
-- `sign_add3` (function) `progs/src/sign.c:237` `static unsigned int sign_add3(unsigned int *s, unsigned int a, unsigned int b, unsigned int c)` -- Docstring: Borrow out of x minus y into s, without comparisons. * Same miniGCC rationale as sign_carry2: sanitize...
-- `sign_be32` (function) `progs/src/sign.c:247` `static unsigned int sign_be32(char *p, int off)` -- return (t >> 31) & 1; } /** Docstring: Add three words with carry, returning the new carry. static unsigned int...
-- `sign_block` (function) `progs/src/sign.c:253` `static void sign_block(void)` -- unsigned int cy = sign_carry2(a, b, t); unsigned int u = t + c; cy = cy + sign_carry2(t, c, u); s = u; return cy; }...
-- `sign_sha_init` (function) `progs/src/sign.c:387` `static void sign_sha_init(void)` -- i = 0; while (i < 16) { unsigned int n = sign_h[i] + st[i]; unsigned int cy = 0; cy = sign_carry2(sign_h[i], st[i]...
-- `sign_sha_update` (function) `progs/src/sign.c:410` `static void sign_sha_update(char *data, int len)` -- sign_h[8] = 0xade682d1; sign_h[9] = 0x510e527f; sign_h[10] = 0x2b3e6c1f; sign_h[11] = 0x9b05688c; sign_h[12] =...
-- `sign_sha_final` (function) `progs/src/sign.c:442` `static void sign_sha_final(char *out)` -- Docstring: Finish the digest into 64 bytes.
-- `sign_feed32` (function) `progs/src/sign.c:490` `static void sign_feed32(unsigned int v)` -- while (s < 8) { int ww = 0; if (s < 4) ww = (int)((sign_h[2 * i + 1] >> (24 - 8 * s)) & 255); else ww =...
-- `sign_key_init` (function) `progs/src/sign.c:500` `static void sign_key_init(void)` -- } } /** Docstring: Feed a u32 into the digest little-endian. static void sign_feed32(unsigned int v) { char b[4]...
-- `fe_copy` (function) `progs/src/sign.c:549` `static void fe_copy(unsigned int *r, unsigned int *a)` -- sign_q4[5] = 4294967295; sign_q4[6] = 4294967295; sign_q4[7] = 2147483647; sign_l8[0] = 1559614445; sign_l8[1] =...
-- `fe_zero` (function) `progs/src/sign.c:558` `static void fe_zero(unsigned int *r)` -- sign_l8[6] = 0; sign_l8[7] = 268435456; } /** Docstring: Copy eight limbs. static void fe_copy(unsigned int *r...
-- `fe_one` (function) `progs/src/sign.c:567` `static void fe_one(unsigned int *r)` -- i = i + 1; } } /** Docstring: Zero eight limbs. static void fe_zero(unsigned int *r) { int i = 0; while (i < 8) {...
-- `fe_cmov` (function) `progs/src/sign.c:573` `static void fe_cmov(unsigned int *r, unsigned int *b, unsigned int flag)` -- int i = 0; while (i < 8) { r[i] = 0; i = i + 1; } } /** Docstring: One as eight limbs. static void fe_one(unsigned...
-- `fe_ge` (function) `progs/src/sign.c:586` `static unsigned int fe_ge(unsigned int *a, unsigned int *b)` -- Docstring: 1 when a holds at least b, else 0.
-- `fe_rawsub` (function) `progs/src/sign.c:601` `static void fe_rawsub(unsigned int *r, unsigned int *a, unsigned int *b)` -- unsigned int borrow = 0; int i = 0; while (i < 8) { unsigned int t1 = a[i] - borrow; unsigned int c0 =...
-- `fe_add` (function) `progs/src/sign.c:617` `static void fe_add(unsigned int *r, unsigned int *a, unsigned int *b)` -- int i = 0; while (i < 8) { unsigned int ai = a[i]; unsigned int t1 = ai - borrow; unsigned int c0 = sign_borrow2(ai...
-- `fe_sub` (function) `progs/src/sign.c:636` `static void fe_sub(unsigned int *r, unsigned int *a, unsigned int *b)` -- unsigned int s1 = a[i] + b[i]; unsigned int c0 = sign_carry2(a[i], b[i], s1); unsigned int s2 = s1 + carry; unsigned...
-- `bits` (function) `progs/src/sign.c:672` `* values here always fit 32 bits (limbs below 2^16, carries and
- * products below 2^32), so the s...`
-- `fe_foldadd` (function) `progs/src/sign.c:690` `static void fe_foldadd(unsigned int *row, int at, unsigned int x)` -- unsigned int carry = 0; carry = (v << 32) >> 32; while (i < 32 && carry != 0) { unsigned int rv = 0; unsigned int s...
-- `fe_mul` (function) `progs/src/sign.c:696` `static void fe_mul(unsigned int *r, unsigned int *a, unsigned int *b)` -- s = rv + carry; row[i] = s & 65535; carry = s >> 16; i = i + 1; } } /** Docstring: Fold 38 times a sub-2^16 limb...
-- `fe_sq` (function) `progs/src/sign.c:766` `static void fe_sq(unsigned int *r, unsigned int *a)` -- fe_zero(back); back[0] = acc[16] * 38; fe_add(t, t, back); k = 0; while (k < 3) { if (fe_ge(t, sign_q4) == 1)...
-- `fe_inv` (function) `progs/src/sign.c:771` `static void fe_inv(unsigned int *r, unsigned int *a)` -- if (fe_ge(t, sign_q4) == 1) fe_rawsub(t, t, sign_q4); k = k + 1; } fe_copy(r, t); } } /** Docstring: Square mod q....
-- `fe_frombytes` (function) `progs/src/sign.c:790` `static void fe_frombytes(unsigned int *r, char *b)` -- while (i < 255) { unsigned int bit = 1; if (i == 252 || i == 250) bit = 0; fe_sq(tmp, acc); fe_copy(acc, tmp)...
-- `fe_tobytes` (function) `progs/src/sign.c:800` `static void fe_tobytes(char *b, unsigned int *a)` -- fe_copy(r, acc); } /** Docstring: Load 32 bytes into eight limbs. static void fe_frombytes(unsigned int *r, char *b)...
-- `fe_curved` (function) `progs/src/sign.c:812` `static void fe_curved(unsigned int *d, unsigned int *d2)` -- /** Docstring: Store eight limbs as 32 bytes. static void fe_tobytes(char *b, unsigned int *a) { int i = 0; while (i...
-- `ge_copy` (function) `progs/src/sign.c:829` `static void ge_copy(unsigned int *r, unsigned int *a)` -- unsigned int inv[8]; unsigned int zero[8]; fe_zero(num); fe_zero(den); num[0] = 121665; den[0] = 121666; fe_inv(inv...
-- `fe_off` (function) `progs/src/sign.c:845` `static unsigned int *fe_off(unsigned int *p, int n)` -- Docstring: Address of limb n from a limb base.  miniGCC scales `a[i]` by 8 (its `unsigned int` slot) but adds raw...
-- `ge_cmov` (function) `progs/src/sign.c:850` `static void ge_cmov(unsigned int *r, unsigned int *b, unsigned int flag)` -- Docstring: Address of limb n from a limb base.  miniGCC scales `a[i]` by 8 (its `unsigned int` slot) but adds raw...
-- `ge_add` (function) `progs/src/sign.c:860` `static void ge_add(unsigned int *r, unsigned int *p, unsigned int *q, unsigned int *d2)` -- return p + n * 8; } /** Docstring: Masked point select, no secret branches. static void ge_cmov(unsigned int *r...
-- `ge_double` (function) `progs/src/sign.c:892` `static void ge_double(unsigned int *r, unsigned int *p)` -- fe_mul(c, t0, d2); fe_add(t0, fe_off(p, 16), fe_off(p, 16)); fe_mul(d, t0, fe_off(q, 16)); fe_sub(e, b, a)...
-- `ge_scalarmult` (function) `progs/src/sign.c:926` `static void ge_scalarmult(unsigned int *r, unsigned int *p, char *s, unsigned int *d2)` -- fe_zero(na); fe_sub(na, na, a); fe_add(g, na, b); fe_sub(f, g, c); fe_zero(nb); fe_sub(nb, nb, b); fe_add(h, na...
-- `sc_mod_l` (function) `progs/src/sign.c:951` `static void sc_mod_l(unsigned int *r, unsigned int *t16)` -- while (i >= 0) { unsigned int bit = 0; if (((sign_byte(s, i >> 3) >> (i & 7)) & 1) == 1) bit = 1; ge_double(dbl...
-- `sc_mul_add` (function) `progs/src/sign.c:1013` `static void sc_mul_add(unsigned int *r, unsigned int *a, unsigned int *b, unsigned int *c)` -- rem[8] = rem[8] - borrow; } s = s + 1; } b = b + 1; } k = 0; while (k < 8) { r[k] = rem[k]; k = k + 1; } } /**...
-- `sign_rev32` (function) `progs/src/sign.c:1070` `static void sign_rev32(char *b)` -- carry = c0 | c1; i = i + 1; } while (i < 16) { unsigned int s = t16[i] + carry; carry = sign_carry2(t16[i], carry...
-- `sign_points_init` (function) `progs/src/sign.c:1081` `static void sign_points_init(void)` -- } /** Docstring: Reverse 32 bytes in place, big-endian hex to limbs. static void sign_rev32(char *b) { int i = 0...
-- `sign_digest` (function) `progs/src/sign.c:1112` `static void sign_digest(char *sig, char *digest)` -- fe_copy(fe_off(sign_gb, 8), t); fe_one(fe_off(sign_gb, 16)); fe_mul(t, sign_gb, fe_off(sign_gb, 8))...
-- `sign_read` (function) `progs/src/sign.c:1232` `static char *sign_read(char *name, int *len)` -- while (i < 16) { t16[i] = sign_byte(hrambytes, 4 * i) | (sign_byte(hrambytes, 4 * i + 1) << 8) |...
-- `sign_write` (function) `progs/src/sign.c:1260` `static int sign_write(char *name, char *data, int len)` -- len = 1; buf = malloc(*len); if (buf == 0) { fclose(f); return 0; } got = fread(buf, 1, *len, f); fclose(f); if (got...
-- `sign_note_span` (function) `progs/src/sign.c:1273` `static int sign_note_span(char *img, int off, int len, int *desc)` -- /** Docstring: Write a whole file, 0 on success. static int sign_write(char *name, char *data, int len) { void *f =...
-- `sign_digest_of` (function) `progs/src/sign.c:1307` `static int sign_digest_of(char *img, int size, int entry, char *ph, int phnum, char *digest)` -- Docstring: Build the canonical digest over entry plus PT_LOADs.
-- `sign_patch_notes` (function) `progs/src/sign.c:1356` `static int sign_patch_notes(char *img, int size, char *ph, int phnum, char *desc)` -- sign_feed32(0); start = poff; if (start < SIGN_EHDR_SIZE) start = SIGN_EHDR_SIZE; end = poff + pfilesz; if (start <...
-- `sign_append` (function) `progs/src/sign.c:1393` `static int sign_append(char *name, char *img, int size, int shoff, int shnum, int shentsize,
-    ...` -- rc = sign_note_span(img, poff, pfilesz, &slot); if (rc == 1 && img[slot] == SIGN_KEY_ID) { while (k <...
-- `sign_file` (function) `progs/src/sign.c:1529` `static int sign_file(char *name)` -- int sn = shnum + 1; out[60] = (char)(sn & 255); out[61] = (char)((sn >> 8) & 255); } } if (sign_write(name, out...
-- `sign_selftest` (function) `progs/src/sign.c:1637` `static int sign_selftest(void)` -- Docstring: In-OS differential selftest, pinned by BDD.
-- `main` (function) `progs/src/sign.c:1657` `int main(int argc, char **argv)`
+## progs/paint/paint.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
+- `paint_clamp` (function) `progs/paint/paint.c:93` `static int paint_clamp(int v, int lo, int hi)` -- static int paint_size = 0; static int paint_down = 0; static int paint_lastx; static int paint_lasty; static int...
+- `paint_plot` (function) `progs/paint/paint.c:100` `static int paint_plot(unsigned char *buf, int w, int h, int x, int y,
+                      unsig...` -- static float paint_recty; static char paint_path[PAINT_PATH_MAX] = PAINT_DEFAULT_PATH; static char...
+- `paint_dab` (function) `progs/paint/paint.c:109` `static void paint_dab(unsigned char *buf, int w, int h, int x, int y,
+                      unsig...` -- if (v > hi) return hi; return v; } /** Bound-checked pixel plot, fail closed outside the canvas. static int...
+- `paint_line` (function) `progs/paint/paint.c:120` `static int paint_line(unsigned char *buf, int w, int h, int x0, int y0,
+                      int...` -- } /** Filled square dab of side s centered on (x, y). static void paint_dab(unsigned char *buf, int w, int h, int x...
+- `paint_rect_fill` (function) `progs/paint/paint.c:145` `static int paint_rect_fill(unsigned char *buf, int w, int h, int x0, int y0,
+                    ...` -- paint_dab(buf, w, h, x0, y0, c, s); n++; } if (x0 == x1 && y0 == y1) break; { int e2 = 2 * err; if (e2 > -dy) { err...
+- `paint_circle_fill` (function) `progs/paint/paint.c:162` `static int paint_circle_fill(unsigned char *buf, int w, int h, int cx,
+                          ...` -- int xb = x0 < x1 ? x1 : x0; int ya = y0 < y1 ? y0 : y1; int yb = y0 < y1 ? y1 : y0; int x; int y; int n = 0; if...
+- `paint_flood` (function) `progs/paint/paint.c:180` `static int paint_flood(unsigned char *buf, int w, int h, int x, int y,
+                       uns...` -- Bounded flood fill with mark-on-push: every cell is marked once, so * the explicit stack never exceeds the canvas size.
+- `paint_nearest` (function) `progs/paint/paint.c:224` `static int paint_nearest(const unsigned char *pal, unsigned r, unsigned g,
+                      ...` -- } if (cy + 1 < h && buf[(cy + 1) * w + cx] == oc) { buf[(cy + 1) * w + cx] = nc; sx[top] = cx; sy[top] = cy + 1...
+- `paint_pal` (function) `progs/paint/paint.c:241` `static const unsigned char *paint_pal(void)` -- unsigned long bd = 0xFFFFFFFFUL; unsigned k; if (!pal) return -1; for (k = 0; k < 256; k++) { long dr = (long)pal[k...
+- `paint_path_ok` (function) `progs/paint/paint.c:252` `static int paint_path_ok(const char *p)` -- } /** Cached hybrid palette: built once, shared by picker, save and load. static const unsigned char...
+- `paint_crc_init` (function) `progs/paint/paint.c:273` `static void paint_crc_init(void)`
+- `paint_crc_update` (function) `progs/paint/paint.c:286` `static unsigned long paint_crc_update(unsigned long c,
+                                      cons...`
+- `paint_adler` (function) `progs/paint/paint.c:297` `static unsigned long paint_adler(const unsigned char *p, unsigned long n)` -- paint_crc_ready = 1; } static unsigned long paint_crc_update(unsigned long c, const unsigned char *p, unsigned long...
+- `paint_put_u32` (function) `progs/paint/paint.c:309` `static int paint_put_u32(unsigned char *dst, unsigned long cap,
+                         unsigned...` -- /** Adler-32 over one buffer (the zlib trailer of a single IDAT). static unsigned long paint_adler(const unsigned...
+- `paint_put_bytes` (function) `progs/paint/paint.c:321` `static int paint_put_bytes(unsigned char *dst, unsigned long cap,
+                           unsi...` -- /** Bound-checked big-endian u32 store for the PNG writer. static int paint_put_u32(unsigned char *dst, unsigned...
+- `paint_png_encode` (function) `progs/paint/paint.c:334` `static long paint_png_encode(unsigned char *dst, unsigned long cap,
+                             ...` -- Encode indexed pixels as 8-bit truecolor PNG (stored deflate blocks). * Returns the byte count or a negative code on...
+- `paint_load_file` (function) `progs/paint/paint.c:462` `static int paint_load_file(const char *path)` -- Decode a PNG file into the canvas (top-left, clamped, nearest-mapped). * Reports through the status line, never a...
+- `paint_save_file` (function) `progs/paint/paint.c:515` `static int paint_save_file(const char *path)` -- for (x = 0; x < cw; x++) { int v = paint_nearest(pal768, px[(y * w + x) * 3], px[(y * w + x) * 3 + 1], px[(y * w +...
+- `paint_blit` (function) `progs/paint/paint.c:550` `static void paint_blit(int ox, int oy)` -- Blit the canvas into the NK back-buffer after rasterize (and its RGB * twin when the kernel maps it, so the canvas...
+- `paint_ink` (function) `progs/paint/paint.c:571` `static unsigned char paint_ink(void)` -- int dx = ox + x; int dy = oy + y; unsigned char r, g, b; volatile uint8_t *d; if (dx < 0 || dx >= NK_W || dy < 0 ||...
+- `paint_handle_input` (function) `progs/paint/paint.c:578` `static void paint_handle_input(struct nk_context *ctx)` -- nk_idx_to_rgb(paint_px[y * PAINT_W + x], &r, &g, &b); d = NK_RGB_BUF + ((dy * NK_W) + dx) * 3; d[0] = r; d[1] = g...
+- `paint_ui_build` (function) `progs/paint/paint.c:637` `static void paint_ui_build(struct nk_context *ctx)` -- Build the file row, the exact-size canvas beside the tool panel, and the status row.
+- `paint_pattern_present` (function) `progs/paint/paint.c:721` `static int paint_pattern_present(int fw, int fh, int fp, int *ox, int *oy)` -- Scan the whole framebuffer for the canvas marker run (first four swatches consecutive).
+- `paint_selftest` (function) `progs/paint/paint.c:756` `static int paint_selftest(void)` -- break; } } if (hit) { ox = x; oy = y; return 1; } } } return 0; } /** Headless selftest for BDD: core vectors, PNG...
+- `paint_gui_run` (function) `progs/paint/paint.c:943` `static void paint_gui_run(void)` -- printf("paint: composite did not land (canvas %d,%d origin %d,%d)\n", (int)paint_rectx, (int)paint_recty, origin[0]...
+- `main` (function) `progs/paint/paint.c:993` `int main(int argc, char **argv)`
 
-## progs/src/sigtest.c
-- `sg_restorer` (function) `progs/src/sigtest.c:57` `static void sg_restorer(void)`
-- `sg_handler` (function) `progs/src/sigtest.c:61` `static void sg_handler(int sig)`
-- `sg_strlen` (function) `progs/src/sigtest.c:65` `static unsigned long sg_strlen(const char *s)`
-- `sg_write` (function) `progs/src/sigtest.c:71` `static void sg_write(const char *s)`
-- `sg_exit` (function) `progs/src/sigtest.c:75` `static void sg_exit(long code)`
-
-## progs/src/spin.c
-- `lx_syscall3` (function) `progs/src/spin.c:11` `static long lx_syscall3(long n, long a1, long a2, long a3)`
-- `lx_strlen` (function) `progs/src/spin.c:20` `static unsigned long lx_strlen(const char *s)`
-- `lx_write` (function) `progs/src/spin.c:26` `static void lx_write(const char *s)`
-- `lx_write_int` (function) `progs/src/spin.c:30` `static void lx_write_int(long v)`
-- `lx_atoi` (function) `progs/src/spin.c:42` `static long lx_atoi(const char *s)`
-- `spin_u32` (function) `progs/src/spin.c:66` `static void spin_u32(unsigned char *d, unsigned long v)`
-- `spin_hdr` (function) `progs/src/spin.c:73` `static void spin_hdr(unsigned char *d, unsigned long id, unsigned long op,
-        unsigned long ...`
-- `spin_box_ok` (function) `progs/src/spin.c:82` `static int spin_box_ok(const char *box)`
-- `spin_hex8` (function) `progs/src/spin.c:95` `static void spin_hex8(unsigned int v, char *dst)`
-- `spin_write_all` (function) `progs/src/spin.c:104` `static long spin_write_all(long fd, const unsigned char *buf, long len)`
-- `spin_emit` (function) `progs/src/spin.c:114` `static int spin_emit(const char *box, unsigned int seq,
-        const unsigned char *msg, long mlen)`
-- `spin_raw_file` (function) `progs/src/spin.c:145` `static int spin_raw_file(const char *box)`
-- `spin_pixels` (function) `progs/src/spin.c:169` `static void spin_pixels(long off)`
-- `spin_wl` (function) `progs/src/spin.c:181` `static int spin_wl(const char *box, const char *narg)`
-- `lmain` (function) `progs/src/spin.c:225` `int lmain(long argc, char **argv)`
-
-## progs/src/thdemo.c
-Depends on: `progs/minios_abi.h`, `progs/src/mthreads.h`
-- `threads` (function) `progs/src/thdemo.c:3` `* * Ten threads (1 main + 5 producers + 4 consumers) share one address * space through thread_spawn (MiniOS syscall...`
-- `producer` (function) `progs/src/thdemo.c:36` `static void *producer(void *p)`
-- `consumer` (function) `progs/src/thdemo.c:57` `static void *consumer(void *p)`
-- `main` (function) `progs/src/thdemo.c:82` `int main(void)`
-
-## progs/src/w1.c
-- `write` (function) `progs/src/w1.c:1` `int write(int fd, char *buf, int n);`
-- `main` (function) `progs/src/w1.c:3` `int main(void)`
-
-## progs/tls_u/tls_u_main.c
-Depends on: `headers/tls.h`, `headers/tls_port.h`, `kernel/string.c`
-- `syscall` (function) `progs/tls_u/tls_u_main.c:10` `* the MiniOS DNS syscall (200, sig 0: error-check only, sends nothing).
- * The kernel keeps servi...`
-- `parse_port` (function) `progs/tls_u/tls_u_main.c:47` `static int parse_port(const char *s)` -- Strict port parser (clang-tidy cert-err34-c: atoi reports no errors, so "abc" and overflow both become 0 and fail...
-- `main` (function) `progs/tls_u/tls_u_main.c:61` `int main(int argc, char **argv)`
-
-## progs/tls_u/tls_u_port.c
-Depends on: `kernel/string.c`, `kernel/time.c`
-- `sockets` (function) `progs/tls_u/tls_u_port.c:5` `* sockets: on the host they are host sockets (used by the
- * openssl-s_server interop test), insi...`
-- `tls_u_recv` (function) `progs/tls_u/tls_u_port.c:39` `int tls_u_recv(int fd, char *buf, int len)`
-- `tls_u_recv_timeout` (function) `progs/tls_u/tls_u_port.c:44` `int tls_u_recv_timeout(int fd, char *buf, int len, unsigned long ms)`
-- `tls_u_close` (function) `progs/tls_u/tls_u_port.c:55` `void tls_u_close(int fd)`
-- `tls_free_fd` (function) `progs/tls_u/tls_u_port.c:66` `void tls_free_fd(int fd);` -- Session-aware close for multi-fetch processes (freedom follows redirects and linked stylesheets, reusing the lowest...
-- `tls_close` (function) `progs/tls_u/tls_u_port.c:67` `void tls_close(int fd)` -- Session-aware close for multi-fetch processes (freedom follows redirects and linked stylesheets, reusing the lowest...
-- `tls_now_days` (function) `progs/tls_u/tls_u_port.c:72` `long tls_now_days(void)`
-- `tls_random` (function) `progs/tls_u/tls_u_port.c:78` `void tls_random(unsigned char *out, unsigned len)`
-- `u_raw_syscall3` (function) `progs/tls_u/tls_u_port.c:99` `static long u_raw_syscall3(long n, long a1, long a2, long a3)`
-- `parse_quad` (function) `progs/tls_u/tls_u_port.c:122` `static int parse_quad(const char *s, unsigned *ip_out)` -- Strict dotted-quad parser (clang-tidy cert-err34-c: sscanf %u has undefined overflow and accepts whitespace/sign, so...
-- `tls_u_resolve` (function) `progs/tls_u/tls_u_port.c:147` `int tls_u_resolve(const char *host, unsigned *ip_out)`
-- `answer` (function) `progs/tls_u/tls_u_port.c:163` `* answer (some resolvers go IPv6-only on the first query). */ memset(&hints, 0, sizeof(hints));`
-- `net_dns_resolve` (function) `progs/tls_u/tls_u_port.c:183` `int net_dns_resolve(const char *host)` -- freedom's resolver name: kernel DNS value semantics (u32 host order, * -1 on failure).
-
-## progs/topogpt3/topogpt3.c
-Depends on: `kernel/string.c`
-- `printf` (function) `progs/topogpt3/topogpt3.c:28` `extern int printf(const char *, ...);`
-- `fprintf` (function) `progs/topogpt3/topogpt3.c:29` `extern int fprintf(FILE *, const char *, ...);`
-- `sprintf` (function) `progs/topogpt3/topogpt3.c:30` `extern int sprintf(char *, const char *, ...);`
-- `snprintf` (function) `progs/topogpt3/topogpt3.c:31` `extern int snprintf(char *, unsigned long, const char *, ...);`
-- `puts` (function) `progs/topogpt3/topogpt3.c:32` `extern int puts(const char *);`
-- `putchar` (function) `progs/topogpt3/topogpt3.c:33` `extern int putchar(int);`
-- `fputc` (function) `progs/topogpt3/topogpt3.c:34` `extern int fputc(int, FILE *);`
-- `fputs` (function) `progs/topogpt3/topogpt3.c:35` `extern int fputs(const char *, FILE *);`
-- `fopen` (function) `progs/topogpt3/topogpt3.c:36` `extern FILE *fopen(const char *, const char *);`
-- `fclose` (function) `progs/topogpt3/topogpt3.c:37` `extern int fclose(FILE *);`
-- `fread` (function) `progs/topogpt3/topogpt3.c:38` `extern unsigned long fread(void *, unsigned long, unsigned long, FILE *);`
-- `fwrite` (function) `progs/topogpt3/topogpt3.c:39` `extern unsigned long fwrite(const void *, unsigned long, unsigned long, FILE *);`
-- `fseek` (function) `progs/topogpt3/topogpt3.c:40` `extern int fseek(FILE *, long, int);`
-- `ftell` (function) `progs/topogpt3/topogpt3.c:41` `extern long ftell(FILE *);`
-- `fflush` (function) `progs/topogpt3/topogpt3.c:42` `extern int fflush(FILE *);`
-- `malloc` (function) `progs/topogpt3/topogpt3.c:47` `extern void *malloc(unsigned long);` -- define NULL ((void*)0) define SEEK_SET 0 define SEEK_CUR 1 define SEEK_END 2
-- `free` (function) `progs/topogpt3/topogpt3.c:48` `extern void free(void *);`
-- `memcpy` (function) `progs/topogpt3/topogpt3.c:49` `extern void *memcpy(void *, const void *, unsigned long);`
-- `memset` (function) `progs/topogpt3/topogpt3.c:50` `extern void *memset(void *, int, unsigned long);`
-- `strcmp` (function) `progs/topogpt3/topogpt3.c:51` `extern int strcmp(const char *, const char *);`
-- `strncmp` (function) `progs/topogpt3/topogpt3.c:52` `extern int strncmp(const char *, const char *, unsigned long);`
-- `strlen` (function) `progs/topogpt3/topogpt3.c:53` `extern unsigned long strlen(const char *);`
-- `strstr` (function) `progs/topogpt3/topogpt3.c:54` `extern char *strstr(const char *, const char *);`
-- `tg_exp` (function) `progs/topogpt3/topogpt3.c:114` `static float tg_exp(float x)`
-- `tg_tanh` (function) `progs/topogpt3/topogpt3.c:128` `static float tg_tanh(float x)`
-- `tg_sin` (function) `progs/topogpt3/topogpt3.c:135` `static float tg_sin(float x)`
-- `tg_cos` (function) `progs/topogpt3/topogpt3.c:144` `static float tg_cos(float x)`
-- `tg_fabs` (function) `progs/topogpt3/topogpt3.c:148` `static float tg_fabs(float x)`
-- `tg_log` (function) `progs/topogpt3/topogpt3.c:152` `static float tg_log(float x)`
-- `tg_fmax` (function) `progs/topogpt3/topogpt3.c:164` `static float tg_fmax(float a, float b)`
-- `tg_fmin` (function) `progs/topogpt3/topogpt3.c:168` `static float tg_fmin(float a, float b)`
-- `load_vocab` (function) `progs/topogpt3/topogpt3.c:255` `static void load_vocab(const char *path)`
-- `build_torus_graph` (function) `progs/topogpt3/topogpt3.c:296` `static void build_torus_graph(void)`
-- `precompute_rope` (function) `progs/topogpt3/topogpt3.c:327` `static void precompute_rope(void)`
-- `matvec` (function) `progs/topogpt3/topogpt3.c:359` `static void matvec(const float *W, const float *x, float *y, int rows, int cols)`
-- `matvec_bias` (function) `progs/topogpt3/topogpt3.c:370` `static void matvec_bias(const float *W, const float *b, const float *x, float *y,
-               ...`
-- `rmsnorm` (function) `progs/topogpt3/topogpt3.c:382` `static void rmsnorm(const float *x, const float *w, float *y, int d)`
-- `softmax` (function) `progs/topogpt3/topogpt3.c:391` `static void softmax(float *x, int n)`
-- `gelu` (function) `progs/topogpt3/topogpt3.c:400` `static void gelu(float *x, int n)`
-- `silu` (function) `progs/topogpt3/topogpt3.c:410` `static void silu(float *x, int n)`
-- `swiglu` (function) `progs/topogpt3/topogpt3.c:418` `static void swiglu(const float *gate_w, const float *up_w, const float *down_w,
-                 ...`
-- `quat_normalize` (function) `progs/topogpt3/topogpt3.c:435` `static void quat_normalize(float *q)`
-- `quat_hamilton` (function) `progs/topogpt3/topogpt3.c:440` `static void quat_hamilton(const float *a, const float *b, float *c)`
-- `quat_linear` (function) `progs/topogpt3/topogpt3.c:448` `static void quat_linear(const float *Ww, const float *Wx, const float *Wy, const float *Wz,
-     ...` -- static void quat_normalize(float *q) { float n = tg_sqrt(q[0]*q[0] + q[1]*q[1] + q[2]*q[2] + q[3]*q[3]); if (n >...
-- `ifft_radix2` (function) `progs/topogpt3/topogpt3.c:505` `static void ifft_radix2(float *real, float *imag, int n)`
-- `rfft` (function) `progs/topogpt3/topogpt3.c:513` `static void rfft(const float *x, float *Xr, float *Xi, int n)` -- cur_r = nr; } } } } static void ifft_radix2(float *real, float *imag, int n) { int i; for (i = 0; i < n; i++)...
-- `irfft` (function) `progs/topogpt3/topogpt3.c:522` `static void irfft(const float *Xr, const float *Xi, float *x, int n)` -- fft_radix2(real, imag, n); for (i = 0; i < n; i++) { real[i] /= (float)n; imag[i] = -imag[i] / (float)n; } } /* Real...
-- `filter1d` (function) `progs/topogpt3/topogpt3.c:537` `static void filter1d(const float *x, const float *kr, const float *ki,
-                      floa...`
-- `ifft2d` (function) `progs/topogpt3/topogpt3.c:580` `static void ifft2d(float *data_r, float *data_i, int h, int w)`
-- `rfft2d_real` (function) `progs/topogpt3/topogpt3.c:602` `static void rfft2d_real(const float *data, float *out_r, float *out_i,
-                         i...` -- ifft_radix2(row_re, row_im, w); for (c = 0; c < w; c++) { re[r*w+c] = row_re[c]; im[r*w+c] = row_im[c]; } } /* IFFT...
-- `irfft2d` (function) `progs/topogpt3/topogpt3.c:629` `static void irfft2d(const float *in_r, const float *in_i, float *out,
-                     int h,...` -- for (r = 0; r < h; r++) { col_re[r] = re[r*w+c]; col_im[r] = im[r*w+c]; } fft_radix2(col_re, col_im, h); for (r = 0...
-- `cmul` (function) `progs/topogpt3/topogpt3.c:664` `static void cmul(float ar, float ai, float cr, float di, float *rr, float *ri)`
-- `spectral_contract` (function) `progs/topogpt3/topogpt3.c:670` `static void spectral_contract(const float *Wr, const float *Wi,
-                               co...`
-- `quat_spectral_layer_2d` (function) `progs/topogpt3/topogpt3.c:695` `static void quat_spectral_layer_2d(
-    const float *x, float *y,
-    const float *kr_w, const fl...`
-- `spectral_ae_encode` (function) `progs/topogpt3/topogpt3.c:785` `static void spectral_ae_encode(const float *x, float *z, const LayerWeights *lw)`
-- `spectral_ae_decode` (function) `progs/topogpt3/topogpt3.c:793` `static void spectral_ae_decode(const float *z, float *x, const LayerWeights *lw)`
-- `process_torus_grid` (function) `progs/topogpt3/topogpt3.c:800` `static void process_torus_grid(const float *grid, float *out, const LayerWeights *lw)`
-- `torus_soft_assign` (function) `progs/topogpt3/topogpt3.c:821` `static void torus_soft_assign(const float *phi1, const float *phi2,
-                             ...`
-- `message_passing` (function) `progs/topogpt3/topogpt3.c:843` `static void message_passing(const float *node_feat, float *out,
-                             cons...`
-- `torus_brain_forward` (function) `progs/topogpt3/topogpt3.c:888` `static void torus_brain_forward(const float *x, float *out, float *recon_loss,
-                  ...`
-- `attention_forward` (function) `progs/topogpt3/topogpt3.c:978` `static void attention_forward(const float *x, float *out, int layer_idx, int pos, int total_kv_co...`
-- `moe_forward` (function) `progs/topogpt3/topogpt3.c:1078` `static void moe_forward(const float *x, float *out, const LayerWeights *lw)`
-- `forward` (function) `progs/topogpt3/topogpt3.c:1128` `static void forward(const int *token_ids, int seq_len, float *logits_out)`
-- `tokenize_string` (function) `progs/topogpt3/topogpt3.c:1195` `static int tokenize_string(const char *text, int *tokens, int max_tokens)`
-- `apply_temperature` (function) `progs/topogpt3/topogpt3.c:1210` `static void apply_temperature(float *logits, int n, float temp)`
-- `apply_repetition_penalty` (function) `progs/topogpt3/topogpt3.c:1216` `static void apply_repetition_penalty(float *logits, int n, const int *tokens,
-                   ...`
-- `apply_top_k` (function) `progs/topogpt3/topogpt3.c:1229` `static void apply_top_k(float *logits, int n, int k)`
-- `sample` (function) `progs/topogpt3/topogpt3.c:1248` `static int sample(const float *logits, int n)`
-- `load_weights` (function) `progs/topogpt3/topogpt3.c:1282` `static int load_weights(const char *path)`
-- `load_weights_fp16` (function) `progs/topogpt3/topogpt3.c:1452` `static int load_weights_fp16(const char *path)`
-- `load_weights_auto` (function) `progs/topogpt3/topogpt3.c:1583` `static int load_weights_auto(const char *path)` -- printf("  Layer %d loaded\n", i); } READ_TENSOR16(W.final_norm, D_MODEL); #undef SKIP_TENSOR16 #undef READ_TENSOR16...
-- `time_now_ms` (function) `progs/topogpt3/topogpt3.c:1600` `static double time_now_ms(void)`
-- `decode_token` (function) `progs/topogpt3/topogpt3.c:1614` `static void decode_token(int tid)`
-- `load_token_file` (function) `progs/topogpt3/topogpt3.c:1629` `static int load_token_file(const char *path, int *out_ids, int max_ids)` -- if (tid < 256) { /* Map GPT-2 byte-level encoding back to original byte int n = tid; if (n < 94) n += 33; else if (n...
-- `decode_token_tiktoken` (function) `progs/topogpt3/topogpt3.c:1652` `static void decode_token_tiktoken(int tid)` -- if (fread(&n, 4, 1, f) != 1) { fclose(f); return 0; } if (n > (unsigned)max_ids) n = max_ids; int count = (int)n...
-- `generate_tokens` (function) `progs/topogpt3/topogpt3.c:1661` `static void generate_tokens(int *prompt_tokens, int n_prompt, int max_new_tokens,
-               ...`
-- `generate` (function) `progs/topogpt3/topogpt3.c:1725` `static void generate(const char *prompt, int max_new_tokens, float temperature,
-                 ...`
-- `interactive_mode` (function) `progs/topogpt3/topogpt3.c:1736` `static void interactive_mode(void)`
-- `print_help` (function) `progs/topogpt3/topogpt3.c:1850` `static void print_help(void)`
-- `main` (function) `progs/topogpt3/topogpt3.c:1885` `int main(int argc, char **argv)`
-
-## progs/vedit/vedit.c
-Depends on: `headers/leakcheck.h`, `kernel/string.c`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
-- `vedit_getc_raw` (function) `progs/vedit/vedit.c:38` `static long vedit_getc_raw(long blocking)` -- #include <stdio.h> #include <stdlib.h> #include <string.h> #include <stdint.h> #include <sys/stat.h> #include...
-- `vedit_set_title` (function) `progs/vedit/vedit.c:47` `static long vedit_set_title(const char *t)` -- #define MINIOS_LEAKCHECK_IMPL #define MINIOS_LK_ENABLE #include "leakcheck.h" /** Platform syscalls vedit needs...
-- `vedit_spawn` (function) `progs/vedit/vedit.c:56` `static long vedit_spawn(const char *path, const char *redir, int argc,
-                        co...` -- : "rcx", "r11", "memory"); return ret; } /** Set the graphics window title. static long vedit_set_title(const char...
-- `vedit_vga` (function) `progs/vedit/vedit.c:68` `static long vedit_vga(int on)` -- /** Run a program through SYS_SPAWN, preserving the IDE across the child. static long vedit_spawn(const char *path...
-- `vedit_kbd_raw` (function) `progs/vedit/vedit.c:80` `static long vedit_kbd_raw(int on)` -- Force cooked keyboard mode: GETC_RAW (this editor's only key source) starves while raw mode diverts PS/2 bytes to...
-- `vedit_time_ms` (function) `progs/vedit/vedit.c:89` `static unsigned long vedit_time_ms(void)` -- Force cooked keyboard mode: GETC_RAW (this editor's only key source) starves while raw mode diverts PS/2 bytes to...
-- `vedit_clip_set` (function) `progs/vedit/vedit.c:97` `static long vedit_clip_set(const char *s, long len)` -- : "a"(MINIOS_SYS_KBD_RAW), "D"((long)on) : "rcx", "r11", "memory"); return ret; } /** Wall-clock milliseconds for...
-- `vedit_clip_get` (function) `progs/vedit/vedit.c:105` `static long vedit_clip_get(char *out, long cap)`
-- `vedit_c_bg` (function) `progs/vedit/vedit.c:183` `static struct nk_color vedit_c_bg(void)` -- /* ---- Decoded keys above any byte ---- #define VEDIT_KEY_UP 1000 #define VEDIT_KEY_DOWN 1001 #define...
-- `vedit_c_gutter` (function) `progs/vedit/vedit.c:184` `static struct nk_color vedit_c_gutter(void)`
-- `vedit_c_default` (function) `progs/vedit/vedit.c:185` `static struct nk_color vedit_c_default(void)`
-- `vedit_c_keyword` (function) `progs/vedit/vedit.c:186` `static struct nk_color vedit_c_keyword(void)`
-- `vedit_c_string` (function) `progs/vedit/vedit.c:187` `static struct nk_color vedit_c_string(void)`
-- `vedit_c_comment` (function) `progs/vedit/vedit.c:188` `static struct nk_color vedit_c_comment(void)`
-- `vedit_c_number` (function) `progs/vedit/vedit.c:189` `static struct nk_color vedit_c_number(void)`
-- `vedit_c_preproc` (function) `progs/vedit/vedit.c:190` `static struct nk_color vedit_c_preproc(void)`
-- `vedit_c_header` (function) `progs/vedit/vedit.c:191` `static struct nk_color vedit_c_header(void)`
-- `vedit_c_headtxt` (function) `progs/vedit/vedit.c:192` `static struct nk_color vedit_c_headtxt(void)`
-- `vedit_c_status` (function) `progs/vedit/vedit.c:193` `static struct nk_color vedit_c_status(void)`
-- `vedit_c_cursor` (function) `progs/vedit/vedit.c:194` `static struct nk_color vedit_c_cursor(void)`
-- `vedit_ink` (function) `progs/vedit/vedit.c:196` `static struct nk_color vedit_ink(int col)`
-- `definitions` (function) `progs/vedit/vedit.c:268` `* definitions (C99, one file, no headers). */ static void vedit_str_case(char *s, int mode);`
-- `vedit_set_msg` (function) `progs/vedit/vedit.c:361` `static void vedit_set_msg(const char *s)`
-- `vedit_is_alpha` (function) `progs/vedit/vedit.c:368` `static int vedit_is_alpha(int c)`
-- `vedit_is_digit` (function) `progs/vedit/vedit.c:372` `static int vedit_is_digit(int c)`
-- `vedit_is_wordc` (function) `progs/vedit/vedit.c:376` `static int vedit_is_wordc(int c)`
-- `vedit_is_kw` (function) `progs/vedit/vedit.c:380` `static int vedit_is_kw(const char *table, const char *word, int wlen)`
-- `separators` (function) `progs/vedit/vedit.c:403` `* allow_quote exists because C digit separators (1'000'000) are not
- * valid in Python/Lua number...`
-- `vedit_parse_number` (function) `progs/vedit/vedit.c:426` `static int vedit_parse_number(const char *t, int len, int i, int allow_quote)`
-- `vedit_parse_keyword` (function) `progs/vedit/vedit.c:441` `static int vedit_parse_keyword(const char *t, int len, int i,
-                               cons...`
-- `vedit_lang_of` (function) `progs/vedit/vedit.c:458` `static int vedit_lang_of(const char *fname)` -- int wl = 0; int j = i; int k; while (j < len && vedit_is_wordc((unsigned char)t[j])) { if (wl < VEDIT_WORD_MAX - 1)...
-- `vedit_lang_name` (function) `progs/vedit/vedit.c:479` `static const char *vedit_lang_name(int lang)`
-- `vedit_scan_line` (function) `progs/vedit/vedit.c:489` `static int vedit_scan_line(const char *t, int len, int st)` -- } /** Name a highlight language for the status row. static const char *vedit_lang_name(int lang) { if (lang ==...
-- `vedit_state_at` (function) `progs/vedit/vedit.c:760` `static int vedit_state_at(int row)` -- } else if (c == '"' || c == '\'') { i = vedit_parse_string(t, len, i); } else if (vedit_is_digit(c)) { i =...
-- `vedit_row_ptr` (function) `progs/vedit/vedit.c:769` `static char *vedit_row_ptr(int idx)`
-- `vedit_clamp` (function) `progs/vedit/vedit.c:773` `static void vedit_clamp(void)`
-- `vedit_follow` (function) `progs/vedit/vedit.c:785` `static void vedit_follow(void)`
-- `vedit_insert_char` (function) `progs/vedit/vedit.c:798` `static void vedit_insert_char(int c)`
-- `vedit_delete_line_at` (function) `progs/vedit/vedit.c:836` `static void vedit_delete_line_at(int idx)`
-- `vedit_backspace` (function) `progs/vedit/vedit.c:847` `static void vedit_backspace(void)`
-- `vedit_delete_char` (function) `progs/vedit/vedit.c:883` `static void vedit_delete_char(void)`
-- `vedit_split` (function) `progs/vedit/vedit.c:916` `static void vedit_split(void)`
-- `vedit_tab` (function) `progs/vedit/vedit.c:969` `static void vedit_tab(void)`
-- `vedit_str_case` (function) `progs/vedit/vedit.c:1005` `static void vedit_str_case(char *s, int mode)` -- Upper/lower/capitalize a NUL string in place; mode 1=upper, 2=lower, * 3=capitalize.
-- `vedit_str_transpose` (function) `progs/vedit/vedit.c:1032` `static void vedit_str_transpose(char *s, int len, int pos)` -- new_word = 0; } else { if (new_word) { if (c >= 'a' && c <= 'z') s[i] = (char)(c - 32); new_word = 0; } else { if (c...
-- `vedit_magic_class` (function) `progs/vedit/vedit.c:1044` `static int vedit_magic_class(int c, const char *cls)` -- Minimal magic matcher (uemacs search.c subset): '.' any, '*' repeat, '^'/'$' anchors, '[...]' classes with ranges...
-- `vedit_magic_atom` (function) `progs/vedit/vedit.c:1066` `static int vedit_magic_atom(const char *pat, int c, int *atom_len)`
-- `vedit_magic_here` (function) `progs/vedit/vedit.c:1089` `static int vedit_magic_here(const char *text, const char *pat, int *mlen)`
-- `vedit_magic_match` (function) `progs/vedit/vedit.c:1150` `static int vedit_magic_match(const char *text, const char *pat, int *mlen)` -- if (vedit_magic_here(text + k, rest, &sub)) { mlen = total + k + sub; return 1; } if (k == 0) break; } return 0; } }...
-- `vedit_buf_alloc` (function) `progs/vedit/vedit.c:1179` `static int vedit_buf_alloc(int idx)`
-- `vedit_next_buffer` (function) `progs/vedit/vedit.c:1207` `static int vedit_next_buffer(void)`
-- `vedit_hist_push` (function) `progs/vedit/vedit.c:1221` `static void vedit_hist_push(const char *fname)`
-- `vedit_set_mark` (function) `progs/vedit/vedit.c:1240` `static void vedit_set_mark(void)`
-- `vedit_region` (function) `progs/vedit/vedit.c:1248` `static int vedit_region(int *y0, int *x0, int *y1, int *x1)` -- for (k = 0; k < VEDIT_HIST_N - 1; k++) memcpy(vedit_hist[k], vedit_hist[k + 1], VEDIT_FNAME_MAX)...
-- `vedit_copy_region` (function) `progs/vedit/vedit.c:1269` `static int vedit_copy_region(void)` -- int t = *y0; y0 = *y1; y1 = t; t = *x0; x0 = *x1; x1 = t; } if (*y0 == *y1 && *x0 == *x1) return 0; if (*y0 >=...
-- `vedit_kill_region` (function) `progs/vedit/vedit.c:1299` `static int vedit_kill_region(void)` -- if (a > vedit_used[y]) a = vedit_used[y]; if (b > vedit_used[y]) b = vedit_used[y]; for (k = a; k < b && pos <...
-- `vedit_kill_line` (function) `progs/vedit/vedit.c:1345` `static int vedit_kill_line(void)` -- } for (k = 0; k < tail; k++) first[x0 + k] = last[x1 + k]; vedit_used[y0] = x0 + tail; for (y = y1; y > y0; y--)...
-- `vedit_yank` (function) `progs/vedit/vedit.c:1383` `static int vedit_yank(void)` -- vedit_kill[vedit_kill_head][0] = '\n'; vedit_kill[vedit_kill_head][1] = 0; vedit_kill_len[vedit_kill_head] = 1...
-- `vedit_word_move` (function) `progs/vedit/vedit.c:1416` `static int vedit_word_move(int dir)` -- vedit_row_ptr(vedit_cy)[vedit_cx] = s[k]; vedit_cx++; vedit_dirty = 1; } else { vedit_insert_char((unsigned...
-- `vedit_case_word` (function) `progs/vedit/vedit.c:1451` `static int vedit_case_word(int mode)` -- vedit_cx = vedit_used[vedit_cy]; return 0; } while (vedit_cx > 0 && !vedit_is_wordc((unsigned char)l[vedit_cx - 1]))...
-- `vedit_transpose` (function) `progs/vedit/vedit.c:1490` `static int vedit_transpose(void)` -- if (mode == 1 && c >= 'a' && c <= 'z') l[k] = (char)(c - 32); else if (mode == 2 && c >= 'A' && c <= 'Z') l[k] =...
-- `vedit_goto_fence` (function) `progs/vedit/vedit.c:1513` `static int vedit_goto_fence(void)` -- vedit_set_msg("nothing to transpose"); return -1; } if (vedit_cx <= 0) vedit_cx = 1; if (vedit_cx >=...
-- `vedit_count_words` (function) `progs/vedit/vedit.c:1579` `static void vedit_count_words(void)` -- vedit_cy = y; vedit_cx = x; vedit_msg[0] = 0; return 0; } depth--; } } } vedit_set_msg("no match"); return -1; } /**...
-- `vedit_match_at` (function) `progs/vedit/vedit.c:1622` `static int vedit_match_at(int row, int col, const char *needle, int magic,
-                      ...` -- printf("vedit: %s\n", nb); } /* ---- uemacs F2: magic search, isearch, replace, fill ---- #define VEDIT_FILL_COL 72...
-- `vedit_search_fwd` (function) `progs/vedit/vedit.c:1659` `static int vedit_search_fwd(int row, int col, const char *needle, int magic,
-                    ...` -- if (avail > VEDIT_LINE_MAX) avail = VEDIT_LINE_MAX; for (k = 0; k < avail; k++) tmp[k] = l[col + k]; tmp[avail] = 0...
-- `vedit_search_rev` (function) `progs/vedit/vedit.c:1691` `static int vedit_search_rev(int row, int col, const char *needle, int magic)`
-- `vedit_isearch_step` (function) `progs/vedit/vedit.c:1714` `static void vedit_isearch_step(void)`
-- `vedit_replace_at` (function) `progs/vedit/vedit.c:1741` `static int vedit_replace_at(int row, int col, const char *old_s,
-                            cons...` -- vedit_set_msg("wrapped"); else vedit_msg[0] = 0; } else { if (vedit_search_rev(vedit_isearch_oy, vedit_isearch_ox...
-- `vedit_replace_all` (function) `progs/vedit/vedit.c:1761` `static int vedit_replace_all(const char *old_s, const char *new_s,
-                             i...` -- if (!vedit_match_at(row, col, old_s, magic, &mlen) || mlen <= 0) return -1; l = vedit_row_ptr(row); nlen =...
-- `vedit_fill_paragraph` (function) `progs/vedit/vedit.c:1814` `static int vedit_fill_paragraph(void)` -- r++; c = 0; if (r >= vedit_count) break; } } { char nb[64]; snprintf(nb, sizeof(nb), "replaced %d", count)...
-- `vedit_find` (function) `progs/vedit/vedit.c:1898` `static void vedit_find(const char *needle)`
-- `vedit_save` (function) `progs/vedit/vedit.c:1988` `static int vedit_save(void)`
-- `vedit_load` (function) `progs/vedit/vedit.c:2051` `static int vedit_load(void)`
-- `vedit_open_in_buffer` (function) `progs/vedit/vedit.c:2122` `static int vedit_open_in_buffer(const char *fname, int ro)` -- { struct stat st; if (stat(vedit_fname, &st) == 0) { vedit_sizes[vedit_cur] = (long)st.st_size...
-- `vedit_insert_buf` (function) `progs/vedit/vedit.c:2183` `static char *vedit_insert_buf(long size)` -- Insert scratch arena: one reusable block serves every insert-file and shell-capture load, reset per call and grown...
-- `vedit_insert_file` (function) `progs/vedit/vedit.c:2196` `static int vedit_insert_file(const char *fname)` -- /** Docstring: borrow size bytes of insert scratch, growing it when short. static char *vedit_insert_buf(long size)...
-- `vedit_has_ext` (function) `progs/vedit/vedit.c:2257` `static int vedit_has_ext(const char *fname, const char *ext)` -- vedit_split(); } else { vedit_insert_char((unsigned char)data[k]); } if (vedit_msg[0]) { vedit_set_msg("insert...
-- `vedit_base_of` (function) `progs/vedit/vedit.c:2269` `static int vedit_base_of(const char *fname, char *dst, size_t cap)` -- /** Report whether a file name ends with the given extension. static int vedit_has_ext(const char *fname, const char...
-- `vedit_join` (function) `progs/vedit/vedit.c:2290` `static int vedit_join(const char *dir, const char *base, const char *ext,
-                      c...` -- if (fname[k] == '/') s = k + 1; } for (k = s; k < n; k++) { if (fname[k] == '.') e = k; } if (e <= s) e = n; len = e...
-- `vedit_link_fmt` (function) `progs/vedit/vedit.c:2307` `static int vedit_link_fmt(const char *s)` -- size_t b = strlen(base); size_t e = strlen(ext); size_t k = 0; size_t i; if (d + b + e + 1 > cap) return -1; if (d +...
-- `vedit_print_log` (function) `progs/vedit/vedit.c:2320` `static void vedit_print_log(const char *path)` -- /** Accept only the two linker formats, rejecting anything else. static int vedit_link_fmt(const char *s) { size_t k...
-- `vedit_spawn_visible` (function) `progs/vedit/vedit.c:2337` `static long vedit_spawn_visible(const char *tool, const char *redir, int argc,
-                  ...` -- size_t n; if (!f) { printf("vedit: no output captured (%s missing)\n", path); return; } while ((n = fread(buf, 1...
-- `vedit_sign_elf` (function) `progs/vedit/vedit.c:2366` `static void vedit_sign_elf(const char *out)` -- if (rc < 0) { snprintf(nb, sizeof(nb), "%s failed (%ld)", label, rc); vedit_set_msg(nb); } else if (rc != 0) {...
-- `vedit_cmd_exec` (function) `progs/vedit/vedit.c:2377` `static void vedit_cmd_exec(const char *out, int kind)` -- } /** Sign a freshly linked ELF so the kernel signature gate runs it. static void vedit_sign_elf(const char *out) {...
-- `vedit_run_kind` (function) `progs/vedit/vedit.c:2390` `static int vedit_run_kind(const char *fname)` -- /** Run a freshly linked artifact so its output lands on the console. static void vedit_cmd_exec(const char *out...
-- `vedit_cmd_run` (function) `progs/vedit/vedit.c:2400` `static void vedit_cmd_run(void)` -- vedit_spawn_visible(VEDIT_TOOL_CVM, 0, 1, args, label); } /** Decide the ^R tool for a file: 1=minigcc, 2=lua...
-- `vedit_cmd_link` (function) `progs/vedit/vedit.c:2478` `static void vedit_cmd_link(const char *fmt)` -- vedit_set_msg("usage: save as .c, .s, .lua, .py or .lisp first"); return; } args[0] = tool; args[1] = vedit_fname...
-- `vedit_selftest_build` (function) `progs/vedit/vedit.c:2532` `static int vedit_selftest_build(void)` -- Headless build contract check: no display, no syscalls, exit status only.
-- `vedit_selftest_leak` (function) `progs/vedit/vedit.c:2725` `static int vedit_selftest_leak(void)` -- Headless leak contract: the insert scratch arena and one buffer lifecycle must net zero live blocks.
-- `vedit_pane_save` (function) `progs/vedit/vedit.c:2785` `static void vedit_pane_save(int p)`
-- `vedit_first_open` (function) `progs/vedit/vedit.c:2793` `static int vedit_first_open(void)`
-- `vedit_pane_load` (function) `progs/vedit/vedit.c:2801` `static void vedit_pane_load(int p)`
-- `vedit_count_open` (function) `progs/vedit/vedit.c:2813` `static int vedit_count_open(void)`
-- `vedit_split_set` (function) `progs/vedit/vedit.c:2822` `static void vedit_split_set(int on)`
-- `vedit_next_pane` (function) `progs/vedit/vedit.c:2841` `static void vedit_next_pane(void)`
-- `vedit_cmd_lookup` (function) `progs/vedit/vedit.c:2873` `static int vedit_cmd_lookup(const char *name)`
-- `vedit_parse_key` (function) `progs/vedit/vedit.c:2889` `static int vedit_parse_key(const char *s)` -- Parse a key description into a decoded key code: ^A..^Z ^@ ^[ ^\ ^] ^^ ^_, M-<c>, or Up Down Left Right Home End...
-- `vedit_cmd_bind` (function) `progs/vedit/vedit.c:2941` `static int vedit_cmd_bind(int key, int cmd)`
-- `vedit_cmd_bound` (function) `progs/vedit/vedit.c:2957` `static int vedit_cmd_bound(int key)`
-- `vedit_list_buffers` (function) `progs/vedit/vedit.c:2965` `static void vedit_list_buffers(void)`
-- `vedit_hist_show` (function) `progs/vedit/vedit.c:2984` `static void vedit_hist_show(void)`
-- `vedit_help_text` (function) `progs/vedit/vedit.c:2992` `static void vedit_help_text(void)`
-- `vedit_cmd_exec_id` (function) `progs/vedit/vedit.c:3008` `static void vedit_cmd_exec_id(int id, const char *arg, int *quit,
-                              i...` -- printf("arrows/Home/End/PgUp/PgDn move, ^U arg, ^A/^E bol/eol\n"); printf("M-f/M-b word, M-c/M-l/M-u case word...
-- `strcmp` (function) `progs/vedit/vedit.c:3196` `strcmp(name, "describe-bindings") == 0)`
-- `vedit_run_rc` (function) `progs/vedit/vedit.c:3214` `static void vedit_run_rc(const char *path)` -- Run the startup script: `bind <key> <cmd>` plus bare commands with * an optional trailing argument.
-- `vedit_sel_clear` (function) `progs/vedit/vedit.c:3292` `static void vedit_sel_clear(void)`
-- `vedit_sel_norm` (function) `progs/vedit/vedit.c:3297` `static void vedit_sel_norm(void)`
-- `vedit_sel_copy` (function) `progs/vedit/vedit.c:3310` `static int vedit_sel_copy(void)` -- static void vedit_sel_norm(void) { if (vedit_sy0 > vedit_sy1 || (vedit_sy0 == vedit_sy1 && vedit_sx0 > vedit_sx1)) {...
-- `vedit_clip_paste` (function) `progs/vedit/vedit.c:3353` `static int vedit_clip_paste(void)` -- } if (vedit_clip_set(vedit_clipbuf, pos) != 0) { vedit_set_msg("clipboard refused"); return -1; } { char nb[64]...
-- `vedit_region_to_clip` (function) `progs/vedit/vedit.c:3383` `static int vedit_region_to_clip(void)` -- vedit_split(); else vedit_insert_char((unsigned char)vedit_clipbuf[k]); if (vedit_msg[0]) { vedit_set_msg("paste...
-- `vedit_sh_split` (function) `progs/vedit/vedit.c:3428` `static int vedit_sh_split(const char *line, char *buf, const char **argv)` -- } if (pos <= 0) { vedit_set_msg("nothing selected"); return -1; } if (vedit_clip_set(vedit_clipbuf, pos) != 0) {...
-- `vedit_shell_command` (function) `progs/vedit/vedit.c:3448` `static void vedit_shell_command(const char *line)` -- if (!*line) break; if (argc >= VEDIT_SH_ARGS) return -1; argv[argc++] = buf + k; while (*line && *line != ' ' &&...
-- `vedit_write_region` (function) `progs/vedit/vedit.c:3477` `static int vedit_write_region(const char *path, int *y0o, int *x0o, int *y1o,
-                   ...` -- idx = vedit_open_in_buffer("*shell*", 0); if (idx < 0) return; vedit_count = 0; vedit_cx = 0; vedit_cy = 0...
-- `vedit_filter_buffer` (function) `progs/vedit/vedit.c:3521` `static void vedit_filter_buffer(const char *prog)` -- if (y < y1) putc('\n', f); } if (fclose(f) != 0) { vedit_set_msg("cannot write temp file"); return -1; } if (y0o)...
-- `vedit_grep` (function) `progs/vedit/vedit.c:3581` `static void vedit_grep(const char *pat)` -- vedit_cx = x1; vedit_mark_y = y0; vedit_mark_x = x0; vedit_mark_on = 1; if (vedit_kill_region() != 0) return; if...
-- `vedit_next_error` (function) `progs/vedit/vedit.c:3644` `static void vedit_next_error(void)` -- } vedit_switch_buffer(idx); vedit_grep_src = src; vedit_cx = 0; vedit_cy = 0; vedit_top = 0; { char nb[64]...
-- `vedit_read_key_poll` (function) `progs/vedit/vedit.c:3692` `static int vedit_read_key_poll(void)`
-- `vedit_ansi_for` (function) `progs/vedit/vedit.c:3746` `static void vedit_ansi_for(int col)` -- vedit_esc_state = 3; vedit_esc_t0 = now; return -1; } return VEDIT_KEY_ESC; } vedit_esc_state = 0; if (c != '~')...
-- `vedit_console_dump` (function) `progs/vedit/vedit.c:3754` `static void vedit_console_dump(void)`
-- `vedit_prompt_open` (function) `progs/vedit/vedit.c:3784` `static void vedit_prompt_open(const char *label, int mode)` -- vedit_ansi_for(vedit_cell[c]); cur = vedit_cell[c]; } putchar(l[c]); } if (cur != VEDIT_COL_DEFAULT)...
-- `vedit_prompt_find` (function) `progs/vedit/vedit.c:3795` `static void vedit_prompt_find(void)`
-- `vedit_prompt_isearch` (function) `progs/vedit/vedit.c:3799` `static void vedit_prompt_isearch(int dir)`
-- `vedit_qrep_next` (function) `progs/vedit/vedit.c:3809` `static void vedit_qrep_next(int r, int c)` -- static void vedit_prompt_find(void) { vedit_prompt_open("find: ", VEDIT_PROMPT_FIND); } static void...
-- `vedit_qrep_answer` (function) `progs/vedit/vedit.c:3821` `static void vedit_qrep_answer(int key)`
-- `vedit_prompt_saveas` (function) `progs/vedit/vedit.c:3860` `static void vedit_prompt_saveas(void)`
-- `vedit_draw_row` (function) `progs/vedit/vedit.c:3870` `static void vedit_draw_row(struct nk_command_buffer *canvas,
-                           struct nk...`
-- `vedit_draw_ui` (function) `progs/vedit/vedit.c:3968` `static void vedit_draw_ui(struct nk_context *ctx, struct nk_user_font *font,
-                    ...` -- if (a < 0) a = 0; if (b > len) b = len; for (c = a; c < b; c++) { int vc = c - vedit_hoff; if (vc < 0 || vc >=...
-- `vedit_prompt_key` (function) `progs/vedit/vedit.c:4248` `static void vedit_prompt_key(int key)` -- vedit_cw), (float)(vedit_status_y + 2), (float)vedit_cw, (float)vedit_ch), 0, vedit_c_cursor()); }...
-- `vedit_key` (function) `progs/vedit/vedit.c:4422` `static void vedit_key(int key, int *quit, int *save_and_quit)` -- vedit_isearch_step(); } return; } if (key >= 32 && key < 127 && vedit_prompt_pos < VEDIT_LINE_MAX - 1) {...
-- `vedit_sync_title` (function) `progs/vedit/vedit.c:4662` `static void vedit_sync_title(void)`
-- `vedit_gui_run` (function) `progs/vedit/vedit.c:4672` `static void vedit_gui_run(void)`
-- `vedit_selftest` (function) `progs/vedit/vedit.c:4763` `static int vedit_selftest(void)`
-- `main` (function) `progs/vedit/vedit.c:4839` `int main(int argc, char **argv)`
-
-## progs/wl/wl_client.h
-Depends on: `progs/wl/wl_mbox.h`
-Imported by: `progs/nuklear/nuklear_minios.c`, `progs/wl/wlcomp.c`
-- `wl_client_emit_file` (function) `progs/wl/wl_client.h:21` `static inline int wl_client_emit_file(const char *box, unsigned int seq,
-        const unsigned c...` -- N tiled windows with real multitasking under the existing preemptive scheduler.
-- `wl_client_raw_file` (function) `progs/wl/wl_client.h:48` `static inline int wl_client_raw_file(const char *box,
-        const unsigned char *px, int w, int h)` -- Write the pixel blob the next attach sizes.
-- `wl_client_attach` (function) `progs/wl/wl_client.h:75` `static inline int wl_client_attach(const char *box, unsigned int seq0,
-        const unsigned cha...` -- Attach one surface: pixels first, then display, bind, create, pool, attach and commit, each sequenced from seq0.
-
-## progs/wl/wl_mbox.h
-Depends on: `progs/wl/wl_mini.h`
-Imported by: `progs/nuklear/nuklear_minios.c`, `progs/wl/wl_client.h`, `progs/wl/wlcomp.c`, `tests/test_wl.c`
-- `wl_mbox_init` (function) `progs/wl/wl_mbox.h:36` `static inline void wl_mbox_init(wl_mbox_box_t *boxes)`
-- `wl_mbox_box_ok` (function) `progs/wl/wl_mbox.h:51` `static inline int wl_mbox_box_ok(const char *box)` -- Box names are lowercase alphanumerics so they can never escape the * directory through dot or slash tricks.
-- `wl_mbox_hex` (function) `progs/wl/wl_mbox.h:74` `static inline int wl_mbox_hex(unsigned int v, char *dst)` -- if (ch >= '0' && ch <= '9') ok = 1; if (!ok) return WL_ERR_STR; n++; if (n >= WL_MBOX_BOX_MAX) return WL_ERR_STR; }...
-- `wl_mbox_unhex` (function) `progs/wl/wl_mbox.h:87` `static inline int wl_mbox_unhex(char ch, unsigned int *v)`
-- `wl_mbox_name` (function) `progs/wl/wl_mbox.h:103` `static inline int wl_mbox_name(char *dst, int cap, const char *box,
-        unsigned int seq)` -- Build WL_MBOX_DIR/box-seq.msg.
-- `wl_mbox_parse` (function) `progs/wl/wl_mbox.h:147` `static inline int wl_mbox_parse(const char *path, char *box, int boxcap,
-        unsigned int *seq)` -- Parse a mailbox path back into box plus sequence.
-- `wl_mbox_raw_name` (function) `progs/wl/wl_mbox.h:194` `static inline int wl_mbox_raw_name(char *dst, int cap, const char *box)` -- path += WL_MBOX_SEQ_HEX; i = 0; while (suf[i] != '\0') { if (path[i] != suf[i]) return WL_ERR_STR; i++; } if...
-- `wl_mbox_ev_name` (function) `progs/wl/wl_mbox.h:225` `static inline int wl_mbox_ev_name(char *dst, int cap, const char *box)` -- return WL_ERR_BOUND; dst[di++] = box[i++]; } i = 0; while (suf[i] != '\0') { if (di >= cap - 1) return WL_ERR_BOUND...
-- `wl_client_box` (function) `progs/wl/wl_mbox.h:257` `static inline int wl_client_box(const char *prog, long pid, char *dst,
-        int cap)` -- Client box name: lowercase alnum program plus decimal pid, so two * instances of one app never share a mailbox.
-- `wl_mbox_frame_encode` (function) `progs/wl/wl_mbox.h:310` `static inline int wl_mbox_frame_encode(unsigned char *dst, int cap,
-        unsigned int seq, con...` -- Frame one wire message: magic plus sequence plus the raw message.
-- `wl_mbox_frame_decode` (function) `progs/wl/wl_mbox.h:332` `static inline int wl_mbox_frame_decode(const unsigned char *src, int len,
-        unsigned int *s...`
-- `wl_mbox_assign` (function) `progs/wl/wl_mbox.h:358` `static inline int wl_mbox_assign(wl_mbox_box_t *boxes, const char *box)` -- Claim the slot a box owns, stable across polls, fail-closed when * the server is full or the name is wild.
-- `wl_mbox_fresh` (function) `progs/wl/wl_mbox.h:394` `static inline int wl_mbox_fresh(const wl_mbox_box_t *boxes, int slot,
-        unsigned int seq)` -- Freshness of an arriving sequence: a repeat of the last accepted one is a duplicate the server already consumed...
-- `wl_mbox_route` (function) `progs/wl/wl_mbox.h:409` `static inline int wl_mbox_route(wl_comp_t *c, wl_mbox_box_t *boxes,
-        const char *box, unsi...` -- Route one mailbox message to the compositor state.
+## progs/piano/piano.c
+Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`, `progs/src/opl3.c`
+- `sys_pcm_open` (function) `progs/piano/piano.c:93` `static long sys_pcm_open(long flags)`
+- `sys_pcm_write` (function) `progs/piano/piano.c:98` `static long sys_pcm_write(const void *buf, long len)` -- Returns bytes taken (NONBLOCK short count on backpressure, never a * stall), or negative on a dead path.
+- `sys_pcm_close` (function) `progs/piano/piano.c:101` `static void sys_pcm_close(void)`
+- `sys_yield` (function) `progs/piano/piano.c:104` `static void sys_yield(void)`
+- `sys_present_idx` (function) `progs/piano/piano.c:112` `static long sys_present_idx(int *origin)` -- Indexed present (buffer id 1): the 288 KB indexed copy instead of the 864 KB RGB twin.
+- `o3_op` (function) `progs/piano/piano.c:127` `static int o3_op(int ch, int is_car)`
+- `o3_opreg` (function) `progs/piano/piano.c:131` `static void o3_opreg(int ch, int is_car, int regbase, int val)`
+- `o3_chreg` (function) `progs/piano/piano.c:135` `static void o3_chreg(int ch, int regbase, int val)`
+- `o3_note` (function) `progs/piano/piano.c:173` `static void o3_note(int ch, int midi, int on)`
+- `midi_to_key` (function) `progs/piano/piano.c:211` `static int midi_to_key(int midi)`
+- `clamp_midi` (function) `progs/piano/piano.c:234` `static int clamp_midi(int m)`
+- `pedal_set` (function) `progs/piano/piano.c:241` `static void pedal_set(int on)` -- pressed scancode owns its channel until release.
+- `voice_alloc` (function) `progs/piano/piano.c:255` `static int voice_alloc(void)`
+- `note_off_key` (function) `progs/piano/piano.c:268` `static void note_off_key(int key)`
+- `note_on_key` (function) `progs/piano/piano.c:281` `static void note_on_key(int key, int midi, int vel)`
+- `kbd_semitone` (function) `progs/piano/piano.c:298` `static int kbd_semitone(int code)` -- ── PC-keyboard MIDI map (Fruity Loops style) ───────────────────────── PS/2 set-1 scancodes (7-bit code, E0 clear)...
+- `kbd_all_off` (function) `progs/piano/piano.c:333` `static void kbd_all_off(void)`
+- `note_on_sc` (function) `progs/piano/piano.c:339` `static void note_on_sc(int code, int vel)`
+- `note_off_sc` (function) `progs/piano/piano.c:353` `static void note_off_sc(int code)`
+- `piano_scancode` (function) `progs/piano/piano.c:369` `static void piano_scancode(int code, int make, int e0, void *ud)` -- Raw scancode hook (registered with nk_set_scancode_hook): note on/off * plus comma/period octave shift.
+- `fx_configure` (function) `progs/piano/piano.c:421` `static void fx_configure(int delay_ms, int tremolo_pct, int clip, int vol)` -- #define FX_DELAY_CAP (RATE)           /* 1 s of delay at 22050 Hz #define FX_DELAY_MAX_MS 800 #define FX_FEEDBACK...
+- `fx_process` (function) `progs/piano/piano.c:440` `static float fx_process(float x)`
+- `sb_flush` (function) `progs/piano/piano.c:469` `static void sb_flush(void)` -- Flush held bytes to the low-latency ring.
+- `render_audio` (function) `progs/piano/piano.c:484` `static void render_audio(long ms)`
+- `key_rect` (function) `progs/piano/piano.c:511` `static void key_rect(int key, int *x, int *y, int *w, int *h)`
+- `hit_key` (function) `progs/piano/piano.c:518` `static int hit_key(int mx, int my)`
+- `hit_velocity` (function) `progs/piano/piano.c:535` `static int hit_velocity(int key, int my)` -- Velocity 1..100 from the click's vertical position inside a key: the very * top is soft, the bottom is loud.
+- `ctrl_hit` (function) `progs/piano/piano.c:563` `static int ctrl_hit(int id, int mx, int my)`
+- `ctrl_active` (function) `progs/piano/piano.c:567` `static int ctrl_active(int id)`
+- `ctrl_press` (function) `progs/piano/piano.c:577` `static void ctrl_press(int id)`
+- `ui_run` (function) `progs/piano/piano.c:594` `static void ui_run(int bench_ms)` -- case 1: if (octave < 2) octave++; break; case 2: if (volume > 0) volume -= 5; break; case 3: if (volume < 100)...
+- `rate` (function) `progs/piano/piano.c:818` `* wait below caps the frame rate (bench mode skips it so the
+         * benchmark still measures ...`
+- `run_selftest` (function) `progs/piano/piano.c:836` `static int run_selftest(void)` -- sys_yield(); } else { sys_yield(); } } nk_set_scancode_hook(0, 0); nk_free(&ctx); nk_sys_kbd_raw(0)...
+- `run_pcm2_probe` (function) `progs/piano/piano.c:1015` `static int run_pcm2_probe(void)` -- Headless pcm2 plumbing probe (BDD hook): open NONBLOCK, stream one 2048-byte pattern, close, reopen (release...
+- `main` (function) `progs/piano/piano.c:1042` `int main(int argc, char **argv)`
 
 
 Next: [API_p21.md](API_p21.md)

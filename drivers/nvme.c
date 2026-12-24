@@ -1,7 +1,8 @@
 #include "kernel.h"
+#include "driver.h"
 #include "drivers/pci.h"
 #include "drivers/nvme.h"
-#include "arch/x86/hal_io.h"
+#include "arch/hal_io.h"
 
 #define NVME_CLASS_BASE 0x01u
 #define NVME_CLASS_SUB 0x08u
@@ -24,18 +25,32 @@
 #define NVME_QSIZE 16u
 #define NVME_SQE_LEN 64u
 #define NVME_CQE_LEN 16u
-#define NVME_QPAGES 7u
+#define NVME_PAGE 4096u
+/** Docstring: Staging pages: one 32 KB command, the block layer's largest. */
+#define NVME_STAGE_PAGES 8u
+/** Docstring: Four queues, the Identify page, the PRP list, the staging. */
+#define NVME_QPAGES (6u + NVME_STAGE_PAGES)
 
 #define NVME_OPC_CREATE_IOSQ 0x01u
+#define NVME_OPC_FLUSH 0x00u
+#define NVME_OPC_WRITE 0x01u
 #define NVME_OPC_READ 0x02u
 #define NVME_OPC_CREATE_IOCQ 0x05u
 #define NVME_OPC_IDENTIFY 0x06u
 #define NVME_NSID 1u
 #define NVME_CNS_NS 0u
+#define NVME_CNS_CTRL 1u
+/** Docstring: Identify controller byte with the transfer limit as a power
+ * of two of 4 KB pages, 0 for none. */
+#define NVME_ID_MDTS 77u
+#define NVME_CAP_TO_SHIFT 24u
+#define NVME_CAP_TO_UNIT_MS 500u
+#define NVME_CAP_MPSMIN_SHIFT 48u
+#define NVME_ALL_ONES 0xFFFFFFFFu
 #define NVME_LBADS_512 9u
 
-#define NVME_MAX_SECTORS 16u
 #define NVME_SECTOR 512u
+#define NVME_PAGE_SECTORS (NVME_PAGE / NVME_SECTOR)
 #define NVME_TMO_MS 5000u
 
 static int xnv_on;
@@ -74,6 +89,11 @@ static unsigned char *xnv_sq;
 static unsigned char *xnv_cq;
 static unsigned char *xnv_id;
 static unsigned char *xnv_stage;
+static unsigned long long *xnv_prp;
+static unsigned xnv_max_sectors;
+static unsigned long xnv_ready_ms = NVME_TMO_MS;
+/** Docstring: Owns the IO queue pair and the staging pages. A leaf. */
+static spinlock_t xnv_lock = SPINLOCK_INIT;
 static unsigned long xnv_nsze;
 static unsigned xnv_stride;
 static unsigned short xnv_atail;
@@ -121,13 +141,15 @@ static void xnv_put64(unsigned char *p, unsigned long long v) {
         p[i] = (unsigned char)((v >> (i * 8)) & 0xFFu);
 }
 
+/** Docstring: Completion dword the controller may be writing right now. One
+ * 32-bit load: read byte by byte, the phase bit could be new while the
+ * command id was still the old one. */
 static unsigned long xnv_get32(const unsigned char *p) {
-    return (unsigned long)p[0] | ((unsigned long)p[1] << 8) |
-           ((unsigned long)p[2] << 16) | ((unsigned long)p[3] << 24);
+    return *(const volatile unsigned *)p;
 }
 
 static int xnv_wait_rdy(unsigned want) {
-    unsigned long deadline = ktime_ms() + NVME_TMO_MS;
+    unsigned long deadline = ktime_ms() + xnv_ready_ms;
     for (;;) {
         unsigned csts = xnv_r32(NVME_REG_CSTS);
         if (((csts & NVME_CSTS_RDY) != 0) == (want != 0)) return 1;
@@ -205,6 +227,12 @@ static int xnv_queues(void) {
     cap = xnv_r64(NVME_REG_CAP);
     mqes = (unsigned)(cap & 0xFFFFu);
     xnv_stride = 4u << (unsigned)((cap >> 32) & 0xFu);
+    xnv_ready_ms = ((cap >> NVME_CAP_TO_SHIFT) & 0xFFu) * NVME_CAP_TO_UNIT_MS;
+    if (xnv_ready_ms < NVME_TMO_MS) xnv_ready_ms = NVME_TMO_MS;
+    if ((cap >> NVME_CAP_MPSMIN_SHIFT) & 0xFu) {
+        xnv_note = "controller does not support 4 KB pages";
+        return 0;
+    }
     if (mqes < NVME_QSIZE - 1) {
         xnv_note = "CAP.MQES below the 16-entry queues";
         return 0;
@@ -228,7 +256,10 @@ static int xnv_queues(void) {
     xnv_sq = chunk + 8192u;
     xnv_cq = chunk + 12288u;
     xnv_id = chunk + 16384u;
-    xnv_stage = chunk + 20480u;
+    xnv_prp = (unsigned long long *)(chunk + 20480u);
+    xnv_stage = chunk + 24576u;
+    for (i = 1; i < NVME_STAGE_PAGES; i++)
+        xnv_prp[i - 1] = (unsigned long)(xnv_stage + i * NVME_PAGE);
     xnv_w32(NVME_REG_AQA, ((NVME_QSIZE - 1) << 16) | (NVME_QSIZE - 1));
     xnv_w64(NVME_REG_ASQ, (unsigned long)xnv_asq);
     xnv_w64(NVME_REG_ACQ, (unsigned long)xnv_acq);
@@ -242,6 +273,16 @@ static int xnv_queues(void) {
     xnv_ahead = 0;
     xnv_aphase = 1;
     id_pa = (unsigned long)xnv_id;
+    if (!xnv_cmd(xnv_asq, NVME_DB_BASE, xnv_acq, NVME_DB_BASE + xnv_stride,
+                 &xnv_atail, &xnv_ahead, &xnv_aphase, NVME_OPC_IDENTIFY,
+                 0u, NVME_CNS_CTRL, 0u, 0u, id_pa, 0u)) {
+        xnv_note = "Identify controller failed";
+        return 0;
+    }
+    xnv_max_sectors = NVME_STAGE_PAGES * NVME_PAGE_SECTORS;
+    if (xnv_id[NVME_ID_MDTS] && xnv_id[NVME_ID_MDTS] < 8u &&
+        (NVME_PAGE_SECTORS << xnv_id[NVME_ID_MDTS]) < xnv_max_sectors)
+        xnv_max_sectors = NVME_PAGE_SECTORS << xnv_id[NVME_ID_MDTS];
     if (!xnv_cmd(xnv_asq, NVME_DB_BASE, xnv_acq, NVME_DB_BASE + xnv_stride,
                  &xnv_atail, &xnv_ahead, &xnv_aphase, NVME_OPC_IDENTIFY,
                  NVME_NSID, NVME_CNS_NS, 0u, 0u, id_pa, 0u)) {
@@ -287,24 +328,118 @@ unsigned long nvme_sectors(void) {
     return xnv_on ? xnv_nsze : 0u;
 }
 
+/** Docstring: One IO command on the only IO queue pair; xnv_lock is held. */
+static int xnv_io(unsigned opc, unsigned lba, unsigned cdw12,
+                  unsigned long long prp1, unsigned long long prp2) {
+    return xnv_cmd(xnv_sq, NVME_DB_BASE + 2u * xnv_stride, xnv_cq,
+                   NVME_DB_BASE + 3u * xnv_stride, &xnv_stail, &xnv_shead,
+                   &xnv_sphase, opc, NVME_NSID, lba, 0u, cdw12, prp1, prp2);
+}
+
+/** Docstring: Move up to xnv_max_sectors between the disk and the staging
+ * pages. PRP2 is the second page itself for two pages and the list of the
+ * remaining pages beyond that, as the specification defines it. */
+static int xnv_rw(unsigned opc, unsigned lba, unsigned count) {
+    unsigned long bytes = (unsigned long)count * NVME_SECTOR;
+    unsigned long long prp2 = 0u;
+    if (bytes > 2u * NVME_PAGE)
+        prp2 = (unsigned long)xnv_prp;
+    else if (bytes > NVME_PAGE)
+        prp2 = (unsigned long)(xnv_stage + NVME_PAGE);
+    return xnv_io(opc, lba, count - 1u, (unsigned long)xnv_stage, prp2);
+}
+
+/** Docstring: True when the request names a buffer and lies on the disk. */
+static int xnv_range_ok(unsigned lba, unsigned count, const void *buf) {
+    return xnv_on && buf && count && lba < xnv_nsze && count <= xnv_nsze - lba;
+}
+
 int nvme_read_sectors(unsigned lba, unsigned count, void *buf) {
-    unsigned long bytes;
-    unsigned long long p1;
-    unsigned long long p2;
-    unsigned i;
-    if (!xnv_on || !buf) return -1;
-    if (count == 0 || count > NVME_MAX_SECTORS) return -1;
-    if (lba >= xnv_nsze || count > xnv_nsze - lba) return -1;
-    bytes = (unsigned long)count * NVME_SECTOR;
-    p1 = (unsigned long)xnv_stage;
-    p2 = bytes > 4096u ? (unsigned long)(xnv_stage + 4096u) : 0u;
-    if (!xnv_cmd(xnv_sq, NVME_DB_BASE + 2u * xnv_stride, xnv_cq,
-                 NVME_DB_BASE + 3u * xnv_stride, &xnv_stail, &xnv_shead,
-                 &xnv_sphase, NVME_OPC_READ, NVME_NSID, lba, 0u, count - 1u,
-                 p1, p2)) return -1;
-    for (i = 0; i < bytes; i++)
-        ((unsigned char *)buf)[i] = xnv_stage[i];
+    unsigned char *out = (unsigned char *)buf;
+    if (!xnv_range_ok(lba, count, buf)) return -1;
+    while (count) {
+        unsigned n = count > xnv_max_sectors ? xnv_max_sectors : count;
+        irqflags_t flags;
+        int ok;
+        spin_lock_irqsave(&xnv_lock, &flags);
+        ok = xnv_rw(NVME_OPC_READ, lba, n);
+        if (ok) kmemcpy(out, xnv_stage, (unsigned long)n * NVME_SECTOR);
+        spin_unlock_irqrestore(&xnv_lock, flags);
+        if (!ok) return -1;
+        out += (unsigned long)n * NVME_SECTOR;
+        lba += n;
+        count -= n;
+    }
     return 0;
+}
+
+int nvme_write_sectors(unsigned lba, unsigned count, const void *buf) {
+    const unsigned char *in = (const unsigned char *)buf;
+    irqflags_t flags;
+    int ok;
+    if (!xnv_range_ok(lba, count, buf)) return -1;
+    while (count) {
+        unsigned n = count > xnv_max_sectors ? xnv_max_sectors : count;
+        spin_lock_irqsave(&xnv_lock, &flags);
+        kmemcpy(xnv_stage, in, (unsigned long)n * NVME_SECTOR);
+        ok = xnv_rw(NVME_OPC_WRITE, lba, n);
+        spin_unlock_irqrestore(&xnv_lock, flags);
+        if (!ok) return -1;
+        in += (unsigned long)n * NVME_SECTOR;
+        lba += n;
+        count -= n;
+    }
+    spin_lock_irqsave(&xnv_lock, &flags);
+    ok = xnv_io(NVME_OPC_FLUSH, 0u, 0u, 0u, 0u);
+    spin_unlock_irqrestore(&xnv_lock, flags);
+    return ok ? 0 : -1;
+}
+
+/** Docstring: Registry read op. */
+static int xnv_ops_read(device_t *dev, unsigned lba, unsigned count,
+                        void *buf) {
+    (void)dev;
+    return nvme_read_sectors(lba, count, buf);
+}
+
+/** Docstring: Registry write op. */
+static int xnv_ops_write(device_t *dev, unsigned lba, unsigned count,
+                         const void *buf) {
+    (void)dev;
+    return nvme_write_sectors(lba, count, buf);
+}
+
+/** Docstring: Registry capacity op, clamped to the 32-bit registry field. */
+static unsigned xnv_ops_total(device_t *dev) {
+    (void)dev;
+    return xnv_nsze > NVME_ALL_ONES ? NVME_ALL_ONES : (unsigned)xnv_nsze;
+}
+
+/** Docstring: Registry presence op. */
+static int xnv_ops_present(device_t *dev) {
+    (void)dev;
+    return xnv_on;
+}
+
+/** Docstring: Block ops table published as nvme0. */
+static const block_ops_t xnv_block_ops = {
+    xnv_ops_read,
+    xnv_ops_write,
+    xnv_ops_total,
+    xnv_ops_present,
+};
+
+/** Docstring: Registry entry for namespace 1. */
+static device_t xnv_device = {
+    "nvme0",
+    DEV_TYPE_BLOCK,
+    &xnv_block_ops,
+    0,
+    0,
+};
+
+void nvme_register_device(void) {
+    device_register(&xnv_device);
 }
 
 int nvme_init(void) {
@@ -386,6 +521,6 @@ int nvme_init(void) {
         return 0;
     }
     xnv_on = 1;
-    xnv_note = "queues ok, read-only";
+    xnv_note = "queues ok";
     return 1;
 }

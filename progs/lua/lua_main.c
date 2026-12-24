@@ -103,6 +103,7 @@ static int repl(lua_State *L) {
 }
 
 int main(int argc, char **argv) {
+    int ran_code = 0;
     lua_State *L = luaL_newstate();
     if (!L) return 1;
     luaL_openlibs(L);
@@ -121,6 +122,7 @@ int main(int argc, char **argv) {
         }
         if (strcmp(a, "-e") == 0 && i + 1 < argc) {
             if (docode(L, argv[++i])) status = 1;
+            ran_code = 1;
             continue;
         }
         if (strcmp(a, "-l") == 0 && i + 1 < argc) {
@@ -139,7 +141,7 @@ int main(int argc, char **argv) {
     if (script_start < argc) {
         set_arg_table(L, argc, argv, script_start);
         status = dofile(L, argv[script_start]);
-    } else if (status == 0) {
+    } else if (status == 0 && !ran_code) {
         /* no script and no -e: interactive REPL */
         repl(L);
     }

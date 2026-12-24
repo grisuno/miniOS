@@ -1,6 +1,6 @@
 # `progs/src/sign.c`
 
-> Source: [progs/src/sign.c:1](../../progs/src/sign.c#L1) | language `c` | coverage 3.1% | [API index](../index.md)
+> Source: [progs/src/sign.c:1](../../progs/src/sign.c#L1) | language `c` | coverage 6.2% | [API index](../index.md)
 
 sign.c - in-OS Ed25519 code signer for MiniOS secure boot.
 
@@ -164,7 +164,11 @@ int ftell();
 void *malloc();
 ```
 
+/** Docstring: Allocator names vendored code redirects to the kernel heap. ifndef ARM64_LIBC_STDLIB_H define ARM64_LIBC_STDLIB_H include <stddef.h>
+
 **Returns:** `void *`
+
+> **Inherited:** Documentation from [`malloc`](#malloc) (arch/arm64/libc/stdlib.h:5).
 
 ---
 

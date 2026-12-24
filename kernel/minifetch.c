@@ -118,7 +118,7 @@ static int minifetch_specs(char lines[20][96]) {
 
     ksprintf(lines[n++], "user@minios");
     ksprintf(lines[n++], "----------------");
-    ksprintf(lines[n++], "OS: MiniOS x86_64 ABI v%d", MINIOS_ABI_VERSION);
+    ksprintf(lines[n++], "OS: MiniOS " ARCH_NAME " ABI v%d", MINIOS_ABI_VERSION);
     ksprintf(lines[n++], "Kernel: v0.3 ring0 + ring3 isolated ELFs");
     if (up < 60)
         ksprintf(lines[n++], "Uptime: %lus", up);
@@ -126,7 +126,7 @@ static int minifetch_specs(char lines[20][96]) {
         ksprintf(lines[n++], "Uptime: %lum %lus", up / 60, up % 60);
     else
         ksprintf(lines[n++], "Uptime: %luh %lum", up / 3600, (up / 60) % 60);
-    ksprintf(lines[n++], "CPU: %d x86_64 (%s)", cpu_count,
+    ksprintf(lines[n++], "CPU: %d " ARCH_NAME " (%s)", cpu_count,
              cpu_count > 1 ? "SMP" : "single");
     ksprintf(lines[n++], "Procs: %d/%d live", nlive, MAX_PROCS);
     ksprintf(lines[n++], "Memory: heap %luK/%luK", hu / 1024,

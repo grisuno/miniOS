@@ -1,6 +1,6 @@
 # `progs/src/freedom.c`
 
-> Source: [progs/src/freedom.c:1](../../progs/src/freedom.c#L1) | language `c` | coverage 20.0% | [API index](../index.md)
+> Source: [progs/src/freedom.c:1](../../progs/src/freedom.c#L1) | language `c` | coverage 23.3% | [API index](../index.md)
 
 freedom - a headless text browser for MiniOS.
 
@@ -432,6 +432,8 @@ int strncmp(char *a, char *b, int n);
 int memcpy(char *dst, char *src, int n);
 ```
 
+/** Docstring: Memory and string functions the kernel provides (kernel/string.c). ifndef ARM64_LIBC_STRING_H define ARM64_LIBC_STRING_H include <stddef.h>
+
 **Parameters**
 
 | Name | Type | Default | Description |
@@ -441,6 +443,8 @@ int memcpy(char *dst, char *src, int n);
 | `n` | `int` |  |  |
 
 **Returns:** `int`
+
+> **Inherited:** Documentation from [`memcpy`](#memcpy) (arch/arm64/libc/string.h:5).
 
 *Called by:* [`main`](#main)
 

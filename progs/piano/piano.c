@@ -52,7 +52,7 @@
 #include "minios_abi.h"
 
 #define UI_MEMORY (4 * 1024 * 1024)
-static char ui_memory[UI_MEMORY];
+static char ui_memory[UI_MEMORY] NK_MINIOS_MEMORY;
 
 #define SYS_PCM2_OPEN   MINIOS_SYS_PCM2_OPEN
 #define SYS_PCM2_WRITE  MINIOS_SYS_PCM2_WRITE

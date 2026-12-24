@@ -1,491 +1,477 @@
-# API (page 2 of 22)
+# API (page 2 of 25)
 Previous: [API.md](API.md)
 
-## drivers/xhci.c
-Depends on: `headers/arch/x86/hal_io.h`, `headers/drivers/pci.h`, `headers/drivers/xhci.h`
-Imported by: `tests/test_usbblk.c`, `tests/test_usbhid.c`, `tests/test_xhci.c`
-- `xhc_ep_b` (function) `drivers/xhci.c:296` `static unsigned xhc_ep_b(void)`
-- `xhc_stride` (function) `drivers/xhci.c:300` `static unsigned xhc_stride(void)`
-- `xhc_put32` (function) `drivers/xhci.c:327` `static void xhc_put32(unsigned char *base, unsigned off, unsigned val)`
-- `xhc_get32` (function) `drivers/xhci.c:334` `static unsigned xhc_get32(const unsigned char *base, unsigned off)`
-- `xhc_put64` (function) `drivers/xhci.c:339` `static void xhc_put64(unsigned char *base, unsigned off,
-                      unsigned long long...`
-- `xhc_put16` (function) `drivers/xhci.c:345` `static void xhc_put16(unsigned char *base, unsigned off, unsigned val)`
-- `xhc_puttrb` (function) `drivers/xhci.c:350` `static void xhc_puttrb(xhc_trb_t *trb, unsigned long long param,
-                       unsigned ...`
-- `xhc_op_read32` (function) `drivers/xhci.c:359` `static unsigned xhc_op_read32(unsigned off)`
-- `xhc_op_write32` (function) `drivers/xhci.c:363` `static void xhc_op_write32(unsigned off, unsigned val)`
-- `xhc_run_write32` (function) `drivers/xhci.c:367` `static void xhc_run_write32(unsigned off, unsigned val)`
-- `xhc_run_read32` (function) `drivers/xhci.c:371` `static unsigned xhc_run_read32(unsigned off)`
-- `xhc_now_ms` (function) `drivers/xhci.c:375` `static unsigned long xhc_now_ms(void)`
-- `xhc_flush` (function) `drivers/xhci.c:386` `static void xhc_flush(const void *p, unsigned long len)` -- Docstring: Write back and invalidate the cache lines covering a range the controller can reach.
-- `xhc_idle` (function) `drivers/xhci.c:393` `static void xhc_idle(unsigned spin)`
-- `xhc_slot_ctx` (function) `drivers/xhci.c:400` `static unsigned char *xhc_slot_ctx(int slot)` -- --- Context addressing ---- * Device context N lives at xhc_ctx + N * stride; slot 0 is unused.
-- `xhc_ep_ctx` (function) `drivers/xhci.c:404` `static unsigned char *xhc_ep_ctx(int slot, int ep)`
-- `xhc_in_slot` (function) `drivers/xhci.c:409` `static unsigned char *xhc_in_slot(void)`
-- `xhc_in_ep` (function) `drivers/xhci.c:413` `static unsigned char *xhc_in_ep(int ci)`
-- `xhc_ep_ctx_build` (function) `drivers/xhci.c:418` `static void xhc_ep_ctx_build(unsigned char *ep, unsigned type,
-                             unsig...` -- static unsigned char *xhc_ep_ctx(int slot, int ep) { return xhc_slot_ctx(slot) + xhc_ep_b() + (unsigned...
-- `xhc_slot_ctx_build` (function) `drivers/xhci.c:439` `static void xhc_slot_ctx_build(unsigned char *sc, unsigned speed,
-                               ...` -- dw0 = ((mult & 0x3u) << XHC_EP_MULT_SHIFT) | ((interval & 0xFFu) << XHC_EP_INTERVAL_SHIFT); dw1 = (XHC_EP_CERR &...
-- `xhc_arm_link_trb` (function) `drivers/xhci.c:458` `static void xhc_arm_link_trb(xhc_trb_t *ring, unsigned gen)` -- Docstring: Toggle-cycle bit of a Link TRB.
-- `xhc_arm_link` (function) `drivers/xhci.c:465` `static void xhc_arm_link(void)`
-- `xhc_cmd_wrap` (function) `drivers/xhci.c:477` `static void xhc_cmd_wrap(void)`
-- `xhc_cmd_maybe_arm` (function) `drivers/xhci.c:483` `static void xhc_cmd_maybe_arm(void)`
-- `xhc_cmd_slot` (function) `drivers/xhci.c:494` `static xhc_trb_t *xhc_cmd_slot(void)` -- Docstring: Fill one command-ring slot without ringing the doorbell.
-- `xhc_cmd_ring_doorbell` (function) `drivers/xhci.c:506` `static void xhc_cmd_ring_doorbell(void)` -- Docstring: Ring the command doorbell.
-- `xhc_slot_doorbell` (function) `drivers/xhci.c:519` `static void xhc_slot_doorbell(int slot, int ep)` -- Docstring: Ring a slot doorbell for endpoint context index ep: DCI is the * index plus one, and EP0 rings target 1.
-- `xhc_evt_next` (function) `drivers/xhci.c:535` `static xhc_trb_t *xhc_evt_next(void)` -- Docstring: Next event TRB, or 0 when the ring is empty.
-- `xhc_evt_trb_ptr` (function) `drivers/xhci.c:552` `static xhc_trb_t *xhc_evt_trb_ptr(xhc_trb_t *ev)` -- Docstring: The TRB a completion names, as a host pointer.
-- `xhc_evt_advance` (function) `drivers/xhci.c:559` `static void xhc_evt_advance(void)` -- Docstring: Tell the controller the event ring was drained: ERDP advances to the dequeue pointer with EHB set to...
-- `xhc_pending_claim_len` (function) `drivers/xhci.c:570` `static int xhc_pending_claim_len(xhc_trb_t *trb, unsigned len)`
-- `xhc_pending_claim` (function) `drivers/xhci.c:586` `static int xhc_pending_claim(xhc_trb_t *trb)`
-- `xhc_pending_drop` (function) `drivers/xhci.c:590` `static void xhc_pending_drop(int token)`
-- `xhc_poll` (function) `drivers/xhci.c:595` `int xhc_poll(void)`
-- `xhc_wait` (function) `drivers/xhci.c:638` `static int xhc_wait(int token, unsigned budget_ms)` -- Docstring: Wait for a pending transfer to complete.
-- `xhc_status` (function) `drivers/xhci.c:654` `static int xhc_status(int token)` -- if (token < 1 || token > XHC_MAX_PENDING) return 0; end = xhc_now_ms() + budget_ms; for (;;) { xhc_poll(); if...
-- `xhc_cmd_run_ep` (function) `drivers/xhci.c:663` `static int xhc_cmd_run_ep(unsigned type, unsigned long long param,
-                            un...` -- Docstring: Submit one command TRB and wait for its completion, by TRB pointer so a completion for anything else is...
-- `xhc_cmd_run` (function) `drivers/xhci.c:709` `static int xhc_cmd_run(unsigned type, unsigned long long param, unsigned slot,
-                  ...`
-- `xhc_ep_command` (function) `drivers/xhci.c:719` `static int xhc_ep_command(unsigned type, int slot, int dci)` -- Docstring: Stop, reset and re-point one endpoint's transfer ring.
-- `xhc_reset_endpoint` (function) `drivers/xhci.c:723` `int xhc_reset_endpoint(int index, int ep_index)`
-- `xhc_port_count` (function) `drivers/xhci.c:749` `int xhc_port_count(void)`
-- `xhc_port_state` (function) `drivers/xhci.c:753` `int xhc_port_state(int port, xhc_port_t *out)`
-- `xhc_port_reset` (function) `drivers/xhci.c:776` `int xhc_port_reset(int port)` -- Docstring: Ask a port to reset, and wait for it to settle.
-- `xhc_device_count` (function) `drivers/xhci.c:806` `int xhc_device_count(void)`
-- `xhc_device_info` (function) `drivers/xhci.c:814` `int xhc_device_info(int index, xhc_dev_t *out)`
-- `xhc_dev_alloc` (function) `drivers/xhci.c:833` `static int xhc_dev_alloc(void)` -- out->address = 0; } if (index < 0 || index >= XHC_MAX_DEVICES) return 0; if (!xhc_devs[index].used) return 0; if...
-- `xhc_dev_release` (function) `drivers/xhci.c:843` `static void xhc_dev_release(int index)` -- Docstring: Release one device record after a failed enumeration: its EP0 ring and cached descriptor go back, so a...
-- `xhc_open_interface` (function) `drivers/xhci.c:863` `int xhc_open_interface(int index, unsigned cls, unsigned sub, unsigned proto,
-                   ...`
-- `xhc_ring_wrap` (function) `drivers/xhci.c:936` `static void xhc_ring_wrap(int index, xhc_ring_t *ring, int ep)` -- Docstring: Wrap a transfer ring instead of refusing after a thousand transfers: the producer goes back to slot zero...
-- `xhc_ring_maybe_arm` (function) `drivers/xhci.c:949` `static void xhc_ring_maybe_arm(xhc_ring_t *ring)`
-- `xhc_ep0_slot` (function) `drivers/xhci.c:959` `static xhc_trb_t *xhc_ep0_slot(int index)` -- Docstring: Post one TRB on a device EP0 transfer ring, wrapping instead of refusing.
-- `xhc_ep0_bump` (function) `drivers/xhci.c:971` `static void xhc_ep0_bump(int index)`
-- `xhc_control_stage` (function) `drivers/xhci.c:979` `static int xhc_control_stage(int index, const unsigned char setup[8],
-                           ...` -- Docstring: One control transfer on the device EP0 transfer ring: a setup TRB with IDT, an optional data TRB and a...
-- `xhc_control` (function) `drivers/xhci.c:1048` `int xhc_control(int index, const unsigned char setup[8], void *data,
-                unsigned len...` -- Docstring: USB is lossy and emulated controllers occasionally drop a completion, so a control transfer retries its...
-- `xhc_setup_nodata` (function) `drivers/xhci.c:1069` `static void xhc_setup_nodata(unsigned char *setup, unsigned char type,
-                          ...` -- Docstring: Pack a standard request with no data stage: bmRequestType, * bRequest, wValue, wIndex.
-- `xhc_setup_data` (function) `drivers/xhci.c:1082` `static void xhc_setup_data(unsigned char *setup, unsigned char type,
-                           u...` -- Docstring: Pack a standard request with a data stage of a known length: * same as above with wLength filled in.
-- `xhc_dci` (function) `drivers/xhci.c:1093` `static int xhc_dci(int ep_addr)` -- Docstring: Endpoint context index for a USB endpoint address: DCI is one * plus twice the endpoint number plus the...
-- `xhc_configure_endpoint` (function) `drivers/xhci.c:1100` `int xhc_configure_endpoint(int index, int ep_index, int ep_addr, int ep_type,
-                   ...`
-- `xhc_ep_post` (function) `drivers/xhci.c:1162` `static int xhc_ep_post(int index, int ep_index, void *buf, unsigned len)` -- Docstring: Post one Normal TRB with IOC on an endpoint's ring and ring its * slot doorbell.
-- `xhc_got` (function) `drivers/xhci.c:1197` `static int xhc_got(int token)` -- len & 0x1FFFFu, (unsigned)(XHC_TRB_MAKE_TYPE(XHC_TRB_TYPE_NORMAL) | ring->gen | XHC_TRB_IOC)); xhc_flush(trb...
-- `xhc_transfer` (function) `drivers/xhci.c:1202` `int xhc_transfer(int index, int ep_index, void *buf, unsigned len, int *got)`
-- `xhc_transfer_async` (function) `drivers/xhci.c:1222` `int xhc_transfer_async(int index, int ep_index, void *buf, unsigned len)` -- Docstring: Post one endpoint transfer without waiting: the completion arrives on the event ring and is collected by...
-- `xhc_poll_token_limit` (function) `drivers/xhci.c:1233` `int xhc_poll_token_limit(int token, unsigned budget_ms)` -- Docstring: Non-blocking completion check for xhc_transfer_async.
-- `xhc_poll_token` (function) `drivers/xhci.c:1252` `int xhc_poll_token(int token)`
-- `xhc_address` (function) `drivers/xhci.c:1261` `static int xhc_address(int index, int slot, int port, int speed)` -- Docstring: Enable a slot and build its device context with a working control endpoint on its own transfer ring.
-- `xhc_get_device_desc` (function) `drivers/xhci.c:1316` `static int xhc_get_device_desc(int index, unsigned char *buf)` -- Docstring: Fetch the device descriptor. wValue packs the descriptor type * above the index: a device descriptor is...
-- `xhc_get_config_desc` (function) `drivers/xhci.c:1333` `static int xhc_get_config_desc(int index, unsigned char *buf, unsigned *len)` -- Docstring: Fetch the configuration descriptor.
-- `xhc_enumerate` (function) `drivers/xhci.c:1358` `int xhc_enumerate(int port)`
-- `xhc_enumerate_all` (function) `drivers/xhci.c:1444` `int xhc_enumerate_all(void)`
-- `xhc_outl` (function) `drivers/xhci.c:1454` `static void xhc_outl(unsigned short port, unsigned val)`
-- `xhc_inl` (function) `drivers/xhci.c:1458` `static unsigned xhc_inl(unsigned short port)`
-- `xhc_free_all` (function) `drivers/xhci.c:1464` `static void xhc_free_all(void)`
-- `xhc_alloc_all` (function) `drivers/xhci.c:1494` `static int xhc_alloc_all(unsigned max_slots)` -- Docstring: Allocate the command ring, the event ring, the ERST, the DCBAA and the context array.
-- `xhc_start` (function) `drivers/xhci.c:1593` `static int xhc_start(unsigned contexts)` -- Docstring: Reset the controller, program its ring state, and bring it to run.
-- `xhc_init` (function) `drivers/xhci.c:1658` `int xhc_init(void)`
-- `xhc_counters` (function) `drivers/xhci.c:1790` `void xhc_counters(xhc_counters_t *out)`
-- `xhc_probe_note` (function) `drivers/xhci.c:1794` `const char *xhc_probe_note(void)`
-- `xhc_info` (function) `drivers/xhci.c:1798` `int xhc_info(unsigned *version, unsigned *slots, unsigned *ports,
-             unsigned *caplength)`
+## arch/arm64/user.h
+Depends on: `arch/arm64/arm64.h`
+Imported by: `arch/arm64/linux_sys.c`, `arch/arm64/main.c`, `arch/arm64/platform.c`, `arch/arm64/process.c`, `arch/arm64/task.h`, `arch/arm64/user.c`
+- `arm64_user_tables` (function) `arch/arm64/user.h:25` `void arm64_user_tables(unsigned long *l1);` -- Docstring: Hook the program windows into the boot page table; runs before * the MMU is on. l1 maps one gigabyte per...
+- `arm64_space_shell` (function) `arch/arm64/user.h:30` `uspace_t *arm64_space_shell(void);`
+- `arm64_space_new` (function) `arch/arm64/user.h:31` `uspace_t *arm64_space_new(void);`
+- `arm64_space_current` (function) `arch/arm64/user.h:32` `uspace_t *arm64_space_current(void);`
+- `arm64_space_use` (function) `arch/arm64/user.h:33` `void arm64_space_use(uspace_t *sp);`
+- `arm64_space_share` (function) `arch/arm64/user.h:35` `uspace_t *arm64_space_share(uspace_t *sp);` -- Docstring: Address spaces.
+- `arm64_space_delete` (function) `arch/arm64/user.h:36` `void arm64_space_delete(uspace_t *sp);`
+- `arm64_space_fork` (function) `arch/arm64/user.h:38` `uspace_t *arm64_space_fork(void);` -- Docstring: Address spaces.
+- `arm64_space_empty_shell` (function) `arch/arm64/user.h:40` `void arm64_space_empty_shell(void);` -- Docstring: Address spaces.
+- `arm64_user_stack` (function) `arch/arm64/user.h:43` `unsigned long arm64_user_stack(int argc, char **argv, char **envp);` -- Docstring: Entry stack of the loaded program; 0 after printing why not. * envp 0 gives the environment of a login.
+- `arm64_user_brk` (function) `arch/arm64/user.h:47` `long arm64_user_brk(unsigned long end);` -- Docstring: Address-space calls.
+- `arm64_user_map` (function) `arch/arm64/user.h:48` `long arm64_user_map(unsigned long addr, unsigned long len, unsigned prot, int fixed);`
+- `arm64_user_unmap` (function) `arch/arm64/user.h:49` `long arm64_user_unmap(unsigned long addr, unsigned long len);`
+- `arm64_user_protect` (function) `arch/arm64/user.h:50` `long arm64_user_protect(unsigned long addr, unsigned long len, unsigned prot);`
+- `memory` (function) `arch/arm64/user.h:52` `* limit writable memory (0 for none). */ long arm64_user_discard(unsigned long addr, unsigned long len);`
+- `arm64_user_mark_file` (function) `arch/arm64/user.h:54` `void arm64_user_mark_file(unsigned long addr);`
+- `arm64_user_data_max` (function) `arch/arm64/user.h:55` `void arm64_user_data_max(unsigned long bytes);`
+- `arm64_user_writable` (function) `arch/arm64/user.h:57` `int arm64_user_writable(unsigned long p, unsigned long len);` -- Docstring: Zero anonymous pages again; note that a mapping holds a file; * limit writable memory (0 for none). long...
+- `arm64_user_poke` (function) `arch/arm64/user.h:59` `int arm64_user_poke(unsigned long va, const void *src, unsigned long len);` -- Docstring: Zero anonymous pages again; note that a mapping holds a file; * limit writable memory (0 for none). long...
+- `arm64_user_exit` (function) `arch/arm64/user.h:63` `void arm64_user_exit(int code) __attribute__((noreturn));` -- Docstring: End the running program, all its threads; does not return. * Callable from its system calls and from an...
+- `arm64_task_exit` (function) `arch/arm64/user.h:67` `void arm64_task_exit(int code, int whole_program) __attribute__((noreturn));` -- Docstring: The same for exit (every thread or only the caller): its parent * sees an exit code, not a signal.
+- `arm64_desktop_turn` (function) `arch/arm64/user.h:71` `void arm64_desktop_turn(void);` -- Docstring: Run the desktop (clock, pointer, dock) when it is due.
+- `arm64_check_interrupt` (function) `arch/arm64/user.h:74` `void arm64_check_interrupt(void);` -- Docstring: End the foreground program and what it forked when Ctrl+C is * waiting on its terminal.
+- `arm64_terminal_signal` (function) `arch/arm64/user.h:76` `void arm64_terminal_signal(int group, int sig);` -- Docstring: End the foreground program and what it forked when Ctrl+C is * waiting on its terminal. void...
+- `arm64_program_begin` (function) `arch/arm64/user.h:79` `void arm64_program_begin(const char *name);` -- Docstring: Around a foreground program: its task state, and at its end the * wait for its threads.
+- `arm64_program_end` (function) `arch/arm64/user.h:80` `int arm64_program_end(int code);`
+- `arm64_user_owns` (function) `arch/arm64/user.h:84` `int arm64_user_owns(unsigned long va);` -- Docstring: 1 when va belongs to the running program: a kernel fault there is * the program's fault.
+- `arm64_syscall` (function) `arch/arm64/user.h:87` `long arm64_syscall(arm64_frame_t *f);` -- Docstring: 1 when va belongs to the running program: a kernel fault there is * the program's fault. int...
+- `arm64_syscall_start` (function) `arch/arm64/user.h:91` `void arm64_syscall_start(int terminal);` -- Docstring: Descriptor table and working directory of the current program.
+- `arm64_syscall_finish` (function) `arch/arm64/user.h:92` `void arm64_syscall_finish(int terminal);`
+- `arm64_files_new` (function) `arch/arm64/user.h:95` `int arm64_files_new(int pid);` -- Docstring: Descriptor table of a task: a new one, a copy of the current * one or the same one.
+- `arm64_files_fork` (function) `arch/arm64/user.h:96` `int arm64_files_fork(int pid);`
+- `arm64_files_share` (function) `arch/arm64/user.h:97` `void arm64_files_share(int pid);`
+- `arm64_files_drop` (function) `arch/arm64/user.h:98` `void arm64_files_drop(int pid);`
+- `arm64_files_exec` (function) `arch/arm64/user.h:100` `void arm64_files_exec(void);` -- Docstring: Descriptor table of a task: a new one, a copy of the current * one or the same one.
+- `arm64_user_out_ok` (function) `arch/arm64/user.h:102` `int arm64_user_out_ok(unsigned long p, unsigned long len);` -- Docstring: Descriptor table of a task: a new one, a copy of the current * one or the same one.
+- `arm64_tasks_init` (function) `arch/arm64/user.h:107` `void arm64_tasks_init(void);` -- Docstring: Turns (task.c).
+- `arm64_task_alone` (function) `arch/arm64/user.h:108` `int arm64_task_alone(void);`
+- `arm64_task_wait` (function) `arch/arm64/user.h:110` `int arm64_task_wait(int pid, const char *redirect);` -- Docstring: Turns (task.c).
+- `arm64_task_has_terminal` (function) `arch/arm64/user.h:112` `int arm64_task_has_terminal(void);` -- Docstring: Turns (task.c).
+- `it` (function) `arch/arm64/user.h:114` `* claim it (0 when another has it), give it back. */ int arm64_graphics_mine(void);`
+- `arm64_graphics_claim` (function) `arch/arm64/user.h:116` `int arm64_graphics_claim(void);`
+- `arm64_graphics_release` (function) `arch/arm64/user.h:117` `void arm64_graphics_release(void);`
+- `arm64_switch` (function) `arch/arm64/user.h:119` `void arm64_switch(unsigned long *save, unsigned long next);` -- Docstring: The one graphics window: 1 when the current program holds it, * claim it (0 when another has it), give it...
+- `arm64_task_first` (function) `arch/arm64/user.h:120` `void arm64_task_first(void);`
+- `arm64_clone` (function) `arch/arm64/user.h:125` `long arm64_clone(const arm64_frame_t *f, unsigned long flags, unsigned long stack, unsigned long parent_tid...` -- Docstring: Linux process calls (clone.c).
+- `arm64_exec` (function) `arch/arm64/user.h:127` `long arm64_exec(arm64_frame_t *f, const char *path, int argc, char **argv, char **envp);`
+- `arm64_wait4` (function) `arch/arm64/user.h:128` `long arm64_wait4(long pid, int *status, long options);`
+- `arm64_futex` (function) `arch/arm64/user.h:129` `long arm64_futex(const unsigned long *a);`
+- `arm64_kill` (function) `arch/arm64/user.h:130` `long arm64_kill(long pid, long sig);`
+- `arm64_group_pid` (function) `arch/arm64/user.h:132` `long arm64_group_pid(void);` -- Docstring: Linux process calls (clone.c).
+- `arm64_thread_id` (function) `arch/arm64/user.h:133` `long arm64_thread_id(void);`
+- `arm64_parent_pid` (function) `arch/arm64/user.h:134` `long arm64_parent_pid(void);`
+- `arm64_clear_tid` (function) `arch/arm64/user.h:135` `void arm64_clear_tid(unsigned long addr);`
+- `arm64_exe_path` (function) `arch/arm64/user.h:137` `const char *arm64_exe_path(void);` -- Docstring: Linux process calls (clone.c).
+- `arm64_cwd_changed` (function) `arch/arm64/user.h:139` `void arm64_cwd_changed(void);` -- long arm64_clone(const arm64_frame_t *f, unsigned long flags, unsigned long stack, unsigned long parent_tid...
+- `arm64_user_enter` (function) `arch/arm64/user.h:142` `long arm64_user_enter(unsigned long entry, unsigned long sp);` -- long arm64_wait4(long pid, int *status, long options); long arm64_futex(const unsigned long *a); long...
+- `arm64_user_resume` (function) `arch/arm64/user.h:143` `long arm64_user_resume(const void *frame, unsigned long sp, unsigned long tls);`
+- `arm64_user_leave` (function) `arch/arm64/user.h:144` `void arm64_user_leave(long code) __attribute__((noreturn));`
 
-## fs/ext4.c
-Depends on: `headers/block.h`, `headers/ext4.h`, `headers/fsimg.h`, `headers/minifs.h`
-Imported by: `tests/test_ext4.c`
-- `ext_ld16` (function) `fs/ext4.c:32` `static unsigned ext_ld16(const unsigned char *p)`
-- `ext_ld32` (function) `fs/ext4.c:36` `static unsigned long ext_ld32(const unsigned char *p)`
-- `ext_parse_sb` (function) `fs/ext4.c:55` `static int ext_parse_sb(const fsimg_t *img, ext_geo_t *g)`
-- `ext_inode_off` (function) `fs/ext4.c:92` `static int ext_inode_off(const fsimg_t *img, const ext_geo_t *g,
-                         unsigne...` -- Byte offset of an inode.
-- `ext_read_inode` (function) `fs/ext4.c:124` `static int ext_read_inode(const fsimg_t *img, const ext_geo_t *g,
-                          unsig...`
-- `ext_map_down` (function) `fs/ext4.c:172` `static int ext_map_down(const fsimg_t *img, const ext_geo_t *g, const unsigned char *root, unsigned nent, unsigned...`
-- `ext_map` (function) `fs/ext4.c:175` `static int ext_map(const fsimg_t *img, const ext_geo_t *g,
-                   const unsigned char...`
-- `ext_map_leaf` (function) `fs/ext4.c:215` `static int ext_map_leaf(const fsimg_t *img, const ext_geo_t *g,
-                        const uns...` -- } r = ext_map_down(img, g, root, nent, lblk, node); if (r <= 0) break; for (d = 0; d < 60 && d < g->bs; d++) root[d]...
-- `only` (function) `fs/ext4.c:356` `* listings only ('.' skipped, '..' refused). "" or "/" is root (2). */ static int ext_file_block(const fsimg_t *img...`
-- `ext_resolve` (function) `fs/ext4.c:360` `static int ext_resolve(const fsimg_t *img, const ext_geo_t *g,
-                       const char ...`
-- `ext_file_block` (function) `fs/ext4.c:468` `static int ext_file_block(const fsimg_t *img, const ext_geo_t *g,
-                          const...` -- Read one logical file block of an open inode into blk (block * sized).
-- `ext4_list` (function) `fs/ext4.c:489` `int ext4_list(const char *imgpath, const char *dirpath,
-              char names[][EXT4_NAME_MAX ...`
-- `ext_split` (function) `fs/ext4.c:584` `static int ext_split(const char *path, char *img, char *extp)` -- Split "imgpath:extpath" (first ':' wins; image names never carry * one). ext paths run deeper than FAT, hence the...
-- `ext4_vfs_open` (function) `fs/ext4.c:589` `int ext4_vfs_open(const char *path, int mode, void **handle)`
-- `ext4_vfs_read` (function) `fs/ext4.c:639` `int ext4_vfs_read(void *handle, void *buf, unsigned long pos,
-                  unsigned long len)`
-- `ext4_vfs_write` (function) `fs/ext4.c:679` `int ext4_vfs_write(void *handle, const void *buf, unsigned long pos,
-                   unsigned ...`
-- `ext4_vfs_close` (function) `fs/ext4.c:688` `int ext4_vfs_close(void *handle)`
-- `ext4_vfs_fstat` (function) `fs/ext4.c:693` `int ext4_vfs_fstat(void *handle, unsigned long *size_out)`
-- `ext4_vfs_owner` (function) `fs/ext4.c:700` `int ext4_vfs_owner(void *handle, unsigned *uid, unsigned *gid)`
-- `ext4_vfs_truncate` (function) `fs/ext4.c:708` `int ext4_vfs_truncate(void *handle, unsigned long size)`
-- `ext4_vfs_readdir` (function) `fs/ext4.c:717` `static int ext4_vfs_readdir(const char *path, vfs_dirent_t *ents,
-        int cap)` -- Docstring: List one ext4 directory through the VFS verb.
-- `ext_mbr_entry` (function) `fs/ext4.c:767` `static int ext_mbr_entry(const unsigned char *mbr, int idx,
-                         unsigned lon...` -- First Linux-native partition: MBR 0x83 first (proven by a superblock read), then a magic scan for superfloppy...
-- `ext_scan_dev` (function) `fs/ext4.c:792` `static int ext_scan_dev(unsigned long total_sec,
-                        unsigned long *base_out)`
-- `ext_dev_base` (function) `fs/ext4.c:813` `long ext_dev_base(void)`
-
-## fs/fat32.c
-Depends on: `headers/block.h`, `headers/fat32.h`, `headers/fsimg.h`, `headers/minifs.h`
-Imported by: `tests/test_fat32.c`
-- `fat_ld16` (function) `fs/fat32.c:18` `static unsigned fat_ld16(const unsigned char *p)`
-- `fat_ld32` (function) `fs/fat32.c:22` `static unsigned fat_ld32(const unsigned char *p)`
-- `fat_img_open` (function) `fs/fat32.c:29` `static int fat_img_open(const char *resolved, fsimg_t *img)` -- Open by resolved path: files first (a real file named hd0 keeps * working), the hd0 disk device only as a fallback.
-- `fat_parse_bpb` (function) `fs/fat32.c:62` `static int fat_parse_bpb(const fsimg_t *img, fat_geo_t *g)`
-- `fat_mbr_is_fat` (function) `fs/fat32.c:120` `static int fat_mbr_is_fat(unsigned char t)`
-- `fat_dev_base` (function) `fs/fat32.c:192` `long fat_dev_base(void)`
-- `fat_clus_ok` (function) `fs/fat32.c:224` `static int fat_clus_ok(const fat_geo_t *g, unsigned c)`
-- `fat_entry` (function) `fs/fat32.c:231` `static int fat_entry(const fsimg_t *img, const fat_geo_t *g,
-                     unsigned clus, ...` -- One FAT32 entry (low 28 bits).
-- `fat_eoc` (function) `fs/fat32.c:248` `static int fat_eoc(unsigned v)`
-- `fat_badch` (function) `fs/fat32.c:262` `static int fat_badch(char c)` -- FAT 8.3 forbids these in a query word (plus '/' and extra dots, handled by the splitter).
-- `fat_qword` (function) `fs/fat32.c:274` `static int fat_qword(const char *q, unsigned qlen, char name8[8],
-                     char ext3[3])` -- Uppercase one 8.3 query word ("name.ext", "name", never ".ext") into * padded 8+3 for raw comparison.
-- `fat_match` (function) `fs/fat32.c:305` `static int fat_match(const unsigned char *de, const char name8[8],
-                     const cha...` -- Match one 32-byte directory entry against padded 8+3.
-- `fat_resolve` (function) `fs/fat32.c:321` `static int fat_resolve(const fsimg_t *img, const fat_geo_t *g,
-                       const char ...` -- Resolve a FAT path to its first cluster, size and subdir bit.
-- `fat32_list` (function) `fs/fat32.c:421` `int fat32_list(const char *imgpath, const char *dirpath,
-               char names[][FAT32_NAME_M...`
-- `fat32_vfs_open` (function) `fs/fat32.c:496` `int fat32_vfs_open(const char *path, int mode, void **handle)`
-- `fat_views` (function) `fs/fat32.c:537` `static void fat_views(const fat32_handle_t *h, fsimg_t *img,
-                      fat_geo_t *g)` -- h->sec_per_clus = g.sec_per_clus; h->rsvd_sec = g.rsvd_sec; h->num_fats = g.num_fats; h->fatsz_sec = g.fatsz_sec...
-- `fat_seek` (function) `fs/fat32.c:556` `static int fat_seek(const fat32_handle_t *h, unsigned long pos,
-                    unsigned *clu...` -- Advance from the file's first cluster to the one holding `pos`, * step-bounded by the cluster count so a cyclic FAT...
-- `fat32_vfs_read` (function) `fs/fat32.c:581` `int fat32_vfs_read(void *handle, void *buf, unsigned long pos,
-                   unsigned long len)`
-- `fat32_vfs_write` (function) `fs/fat32.c:621` `int fat32_vfs_write(void *handle, const void *buf, unsigned long pos,
-                    unsigne...`
-- `fat32_vfs_close` (function) `fs/fat32.c:630` `int fat32_vfs_close(void *handle)`
-- `fat32_vfs_fstat` (function) `fs/fat32.c:635` `int fat32_vfs_fstat(void *handle, unsigned long *size_out)`
-- `fat32_vfs_truncate` (function) `fs/fat32.c:642` `int fat32_vfs_truncate(void *handle, unsigned long size)`
-
-## fs/fsimg.c
-Depends on: `headers/block.h`, `headers/fsimg.h`, `headers/minifs.h`
-Imported by: `tests/test_ext4.c`, `tests/test_fat32.c`
-- `fsimg_open_file` (function) `fs/fsimg.c:15` `int fsimg_open_file(const char *resolved, fsimg_t *img)`
-- `fsimg_open_dev` (function) `fs/fsimg.c:51` `int fsimg_open_dev(unsigned long base_lba, unsigned long nsec,
-                   fsimg_t *img)`
-- `fsimg_dev_read` (function) `fs/fsimg.c:72` `static int fsimg_dev_read(const fsimg_t *img, unsigned long off,
-                          void *...` -- Docstring: Sector reads off the active backend through the block layer, so a device image on USB reads from USB.
-- `fsimg_read` (function) `fs/fsimg.c:96` `int fsimg_read(const fsimg_t *img, unsigned long off, void *buf,
-               unsigned long len)`
-- `fsimg_split` (function) `fs/fsimg.c:112` `int fsimg_split(const char *path, char *left, unsigned llen,
-                char *right, unsigne...`
-
-## fs/kfile.c
-Depends on: `headers/minifs.h`, `headers/perm.h`
-- `kfile_stdin` (function) `fs/kfile.c:16` `KFILE *kfile_stdin(void)`
-- `kfile_stdout` (function) `fs/kfile.c:17` `KFILE *kfile_stdout(void)`
-- `kfile_stderr` (function) `fs/kfile.c:18` `KFILE *kfile_stderr(void)`
-- `recovery` (function) `fs/kfile.c:29` `* halts the machine with no recovery (the DOOM ABI-drift black screen),
- * so every public KFILE ...`
-- `kfile_corrupt` (function) `fs/kfile.c:34` `static int kfile_corrupt(const KFILE *f)`
-- `fs_take` (function) `fs/kfile.c:67` `static inline void fs_take(irqflags_t *flags)`
-- `fs_drop` (function) `fs/kfile.c:71` `static inline void fs_drop(irqflags_t flags)`
-- `kpipe_pair` (function) `fs/kfile.c:79` `int kpipe_pair(KFILE **rend_out, KFILE **wend_out)` -- Docstring: Create a connected pipe pair sharing one ring.
-- `kpipe_state` (function) `fs/kfile.c:131` `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen)` -- open (retry later, EAGAIN-style), false on EOF, on the write end, or on any non-pipe file.
-- `kevent_create` (function) `fs/kfile.c:149` `KFILE *kevent_create(unsigned long long initval, int semaphore)` -- Docstring: New eventfd description with counter initval.
-- `kevent_read` (function) `fs/kfile.c:164` `long kevent_read(KFILE *f, unsigned long long *out)` -- KFILE *f; if (initval > KEVENT_MAX) return 0; f = kmalloc(sizeof(KFILE)); if (!f) return 0; kmemset(f, 0...
-- `kevent_readable` (function) `fs/kfile.c:200` `int kevent_readable(KFILE *f)` -- irqflags_t flags; long rc = -11; if (!f || !f->is_eventfd) return -22; if (v == ~0ULL) return -22; fs_take(&flags)...
-- `kevent_writable` (function) `fs/kfile.c:205` `int kevent_writable(KFILE *f)` -- if (v <= KEVENT_MAX - f->efd_count) { f->efd_count += v; rc = 0; } fs_drop(flags); return rc; } /** Docstring: 1...
-- `kpipe_is_write_end` (function) `fs/kfile.c:210` `int kpipe_is_write_end(KFILE *f)` -- return rc; } /** Docstring: 1 when a read would not block. int kevent_readable(KFILE *f) { return f && f->is_eventfd...
-- `kpipe_grow` (function) `fs/kfile.c:217` `static int kpipe_grow(pipe_ring_t *ring)` -- Docstring: Grow a pipe ring buffer, linearizing wrapped bytes first.
-- `kfopen_dir` (function) `fs/kfile.c:244` `KFILE *kfopen_dir(const char *resolved)` -- Directory open for getdents64 (kernel/syscalls.c 217): kfopen refuses directories, so open(2) on one lands here.
-- `kfopen` (function) `fs/kfile.c:265` `KFILE *kfopen(const char *path, const char *mode)`
-- `fs_rename_on_minifs` (function) `fs/kfile.c:369` `static int fs_rename_on_minifs(const char *dst)` -- True when `dst` can live on MiniFS: no directory part (root), or its * parent resolves there.
-- `directory` (function) `fs/kfile.c:387` `* empty directory by a directory (-20/-21 for a kind mismatch, -39 for a
- * non-empty directory)....`
-- `kfclose` (function) `fs/kfile.c:440` `int kfclose(KFILE *f)`
-- `kfgetc` (function) `fs/kfile.c:485` `int kfgetc(KFILE *f)`
-- `kfgets` (function) `fs/kfile.c:526` `char *kfgets(char *buf, int size, KFILE *f)`
-- `kfungetc` (function) `fs/kfile.c:540` `int kfungetc(int c, KFILE *f)`
-- `kfread` (function) `fs/kfile.c:547` `unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f)`
-- `kfwrite` (function) `fs/kfile.c:593` `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFILE *f)`
-- `kfseek` (function) `fs/kfile.c:659` `int kfseek(KFILE *f, long offset, int whence)`
-- `kftell` (function) `fs/kfile.c:680` `long kftell(KFILE *f)`
-- `kfflush` (function) `fs/kfile.c:684` `int kfflush(KFILE *f)`
-- `kfputs` (function) `fs/kfile.c:710` `int kfputs(const char *s, KFILE *f)`
-- `kfputc` (function) `fs/kfile.c:716` `int kfputc(int c, KFILE *f)`
-- `krewind` (function) `fs/kfile.c:721` `void krewind(KFILE *f)`
-
-## fs/minifs.c
-Depends on: `headers/block.h`, `headers/ide.h`, `headers/lz4_kernel.h`, `headers/minifs.h`, `headers/pcache.h`, `headers/perm.h`, `headers/sched.h`
-- `minifs_journal_touch` (function) `fs/minifs.c:18` `void minifs_journal_touch(unsigned int phys);`
-- `blk_new` (function) `fs/minifs.c:24` `static unsigned char *blk_new(void);`
-- `minifs_compress` (function) `fs/minifs.c:39` `unsigned int minifs_compress(const void *src, unsigned int src_len,
-                             ...` -- static void blk_free(unsigned char *b); static unsigned int minifs_crc32(const void *data, unsigned int len); int...
-- `minifs_decompress` (function) `fs/minifs.c:50` `unsigned int minifs_decompress(const void *src, unsigned int src_len,
-                           ...`
-- `minifs_crc16` (function) `fs/minifs.c:61` `static unsigned short minifs_crc16(const void *data, unsigned int len)`
-- `minifs_crc32` (function) `fs/minifs.c:73` `static unsigned int minifs_crc32(const void *data, unsigned int len)`
-- `roundup4` (function) `fs/minifs.c:85` `static unsigned int roundup4(unsigned int v)`
-- `div_round_up` (function) `fs/minifs.c:87` `static unsigned int div_round_up(unsigned int n, unsigned int d)`
-- `returns` (function) `fs/minifs.c:96` `* overflowed the slot and smashed returns (measured ring-0 #UD on
- * lua->lua->cp). Every scratch...`
-- `blk_free` (function) `fs/minifs.c:104` `static void blk_free(unsigned char *b)`
-- `fs_write_super` (function) `fs/minifs.c:111` `static int fs_write_super(void)`
-- `instead` (function) `fs/minifs.c:131` `* kernel stored the same crc at offset 76 instead (byte order the old
- * write path used), so a r...`
-- `fs_inode_check` (function) `fs/minifs.c:146` `static int fs_inode_check(const MiniFSInode *in)`
-- `fs_read_inode` (function) `fs/minifs.c:171` `static int fs_read_inode(unsigned int num, MiniFSInode *out)`
-- `fs_write_inode` (function) `fs/minifs.c:183` `static int fs_write_inode(unsigned int num, const MiniFSInode *in)`
-- `bm_test` (function) `fs/minifs.c:205` `static int bm_test(unsigned char *bm, unsigned int bit)`
-- `bm_set` (function) `fs/minifs.c:209` `static void bm_set(unsigned char *bm, unsigned int bit)`
-- `bm_clear` (function) `fs/minifs.c:213` `static void bm_clear(unsigned char *bm, unsigned int bit)`
-- `minifs_alloc_block` (function) `fs/minifs.c:219` `int minifs_alloc_block(void)`
-- `minifs_free_block` (function) `fs/minifs.c:236` `void minifs_free_block(unsigned int block)`
-- `minifs_alloc_inode` (function) `fs/minifs.c:244` `int minifs_alloc_inode(void)`
-- `minifs_free_inode` (function) `fs/minifs.c:256` `void minifs_free_inode(int num)`
-- `minifs_inode_get_block` (function) `fs/minifs.c:264` `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logblk,
-                           un...`
-- `fs_inode_set_block` (function) `fs/minifs.c:293` `static int fs_inode_set_block(MiniFSInode *inode, unsigned int logblk,
-                          ...`
-- `minifs_inode_alloc_block` (function) `fs/minifs.c:347` `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logblk)`
-- `fs_inode_free_all_blocks` (function) `fs/minifs.c:368` `static void fs_inode_free_all_blocks(MiniFSInode *inode)`
-- `journal_load_super` (function) `fs/minifs.c:450` `static void journal_load_super(void)`
-- `journal_save_super` (function) `fs/minifs.c:468` `static void journal_save_super(unsigned int state)`
-- `journal_save_entries` (function) `fs/minifs.c:482` `static void journal_save_entries(void)`
-- `minifs_journal_begin` (function) `fs/minifs.c:499` `void minifs_journal_begin(unsigned int txn_id)`
-- `minifs_journal_add_block` (function) `fs/minifs.c:508` `void minifs_journal_add_block(unsigned int block)` -- Deprecated alias: historically took an inode number (wrong layer). * Takes a physical block now; prefer...
-- `minifs_journal_commit` (function) `fs/minifs.c:515` `int minifs_journal_commit(unsigned int txn_id)` -- Pre-write barrier: persist the entry array and mark the journal DIRTY before any protected data block is modified.
-- `minifs_journal_clear` (function) `fs/minifs.c:525` `void minifs_journal_clear(void)` -- Post-write barrier: the protected writes are all on disk, so the undo * log is no longer needed.
-- `minifs_journal_abort` (function) `fs/minifs.c:535` `void minifs_journal_abort(void)` -- Error path after the DIRTY barrier: restore every snapshotted block from the journal data area, then clear.
-- `blocks` (function) `fs/minifs.c:559` `* blocks (self-protection);`
-- `first` (function) `fs/minifs.c:560` `* keep the first (oldest) snapshot. */
-void minifs_journal_touch(unsigned int phys)`
-- `minifs_journal_recover` (function) `fs/minifs.c:601` `void minifs_journal_recover(void)` -- Mount-time recovery: replays the undo log left by a crash between the DIRTY barrier and the CLEAN mark.
-- `fs_namecmp` (function) `fs/minifs.c:687` `static int fs_namecmp(const char *a, unsigned char alen, const char *b)`
-- `minifs_dir_lookup` (function) `fs/minifs.c:696` `int minifs_dir_lookup(int dir_ino, const char *name)`
-- `minifs_dir_add_entry` (function) `fs/minifs.c:726` `int minifs_dir_add_entry(int dir_ino, const char *name, int child_ino,
-                          ...`
-- `minifs_dir_remove_entry` (function) `fs/minifs.c:864` `int minifs_dir_remove_entry(int dir_ino, const char *name)`
-- `minifs_dir_read` (function) `fs/minifs.c:895` `int minifs_dir_read(int dir_ino, int index, MiniFSDirEntry *out, char *name_out)`
-- `minifs_resolve_path` (function) `fs/minifs.c:945` `int minifs_resolve_path(const char *path)`
-- `fs_uid` (function) `fs/minifs.c:984` `static uint32_t fs_uid(void)` -- --- Ownership and permission checks ----  Every path operation asks the same question: may the caller touch this...
-- `fs_gid` (function) `fs/minifs.c:985` `static uint32_t fs_gid(void)`
-- `fs_root` (function) `fs/minifs.c:986` `static int fs_root(void)`
-- `fs_access` (function) `fs/minifs.c:988` `static int fs_access(const MiniFSInode *in, int want)`
-- `fs_dir_perm` (function) `fs/minifs.c:994` `static int fs_dir_perm(int pin, const MiniFSInode *child, int want)`
-- `fs_path_parent` (function) `fs/minifs.c:1005` `static int fs_path_parent(const char *path, int *pin, char *name)`
-- `minifs_create` (function) `fs/minifs.c:1014` `int minifs_create(const char *path, unsigned short mode)`
-- `minifs_mkdir` (function) `fs/minifs.c:1070` `int minifs_mkdir(const char *path, unsigned short mode)`
-- `minifs_unlink` (function) `fs/minifs.c:1122` `int minifs_unlink(const char *path)`
-- `minifs_split_parent` (function) `fs/minifs.c:1169` `static int minifs_split_parent(const char *path, char *parent_out,
-                              ...` -- Split a resolved path into its parent directory path ("" for root) and its leaf name.
-- `minifs_dir_is_empty` (function) `fs/minifs.c:1198` `static int minifs_dir_is_empty(int dir_ino)` -- An entry removal only clears the record in place, so a directory's size never shrinks.
-- `minifs_rename` (function) `fs/minifs.c:1225` `int minifs_rename(const char *oldpath, const char *newpath)`
-- `minifs_rmdir` (function) `fs/minifs.c:1277` `int minifs_rmdir(const char *path)`
-- `minifs_read` (function) `fs/minifs.c:1322` `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)`
-- `minifs_write` (function) `fs/minifs.c:1393` `int minifs_write(int inode_num, const void *buf, unsigned int offset,
-                 unsigned i...`
-- `minifs_truncate` (function) `fs/minifs.c:1480` `int minifs_truncate(int inode_num, unsigned int new_size)`
-- `minifs_stat` (function) `fs/minifs.c:1497` `int minifs_stat(int inode_num, MiniFSInode *out)`
-- `minifs_access` (function) `fs/minifs.c:1501` `int minifs_access(const char *path)`
-- `minifs_access_ino` (function) `fs/minifs.c:1505` `int minifs_access_ino(int inode_num, int want)`
-- `minifs_chmod_ino` (function) `fs/minifs.c:1511` `int minifs_chmod_ino(int ino, unsigned short mode)`
-- `minifs_chown_ino` (function) `fs/minifs.c:1521` `int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid)`
-- `minifs_chmod` (function) `fs/minifs.c:1531` `int minifs_chmod(const char *path, unsigned short mode)`
-- `minifs_chown` (function) `fs/minifs.c:1535` `int minifs_chown(const char *path, unsigned int uid, unsigned int gid)`
-- `minifs_init` (function) `fs/minifs.c:1541` `void minifs_init(void)`
-- `minifs_get_lba_start` (function) `fs/minifs.c:1549` `unsigned int minifs_get_lba_start(void)`
-- `minifs_is_mounted` (function) `fs/minifs.c:1550` `int minifs_is_mounted(void)`
-- `minifs_mount` (function) `fs/minifs.c:1558` `int minifs_mount(void)` -- Boot-time exemption from the -Wframe-larger-than=2048 gate: mount and mkfs run once on deep boot stacks, never on 16...
-- `minifs_sync` (function) `fs/minifs.c:1708` `int minifs_sync(void)`
-- `minifs_file_open` (function) `fs/minifs.c:1723` `MiniFSFile *minifs_file_open(int inode_num, int flags)`
-- `minifs_file_close` (function) `fs/minifs.c:1737` `int minifs_file_close(MiniFSFile *f)`
-- `minifs_get_total_blocks` (function) `fs/minifs.c:1744` `unsigned int minifs_get_total_blocks(void)`
-- `minifs_usage` (function) `fs/minifs.c:1749` `void minifs_usage(unsigned int *free_b, unsigned int *total_b,
-                  unsigned int *fr...` -- } int minifs_file_close(MiniFSFile *f) { if (!f) return 0; if (f->inode_cache) kfree(f->inode_cache); kfree(f)...
-
-## fs/pcache.c
-Depends on: `headers/pcache.h`
-Imported by: `tests/test_pcache.c`
-- `pcache_init` (function) `fs/pcache.c:42` `void pcache_init(void)`
-- `pcache_lookup` (function) `fs/pcache.c:54` `int pcache_lookup(int ino, unsigned index)`
-- `pcache_get` (function) `fs/pcache.c:71` `int pcache_get(int ino, unsigned index, int *is_new)`
-- `pcache_publish` (function) `fs/pcache.c:128` `int pcache_publish(int ino, unsigned index, const unsigned char *data)` -- Docstring: Publish a privately filled page into the cache atomically.
-- `pcache_put` (function) `fs/pcache.c:179` `void pcache_put(int slot)`
-- `pcache_ref` (function) `fs/pcache.c:192` `int pcache_ref(int ino, unsigned index)` -- Docstring: Take one more ref on a cached page without allocating.
-- `pcache_unmap` (function) `fs/pcache.c:216` `void pcache_unmap(int ino, unsigned index)` -- Docstring: Drop the ref a mapping holds on one cached page.
-- `pcache_slot_phys` (function) `fs/pcache.c:222` `static unsigned long pcache_slot_phys(int slot)` -- Docstring: Drop the ref a mapping holds on one cached page.
-- `match` (function) `fs/pcache.c:230` `* a phys match (owned, ref dropped unless already zero), 0
- * otherwise. */
-int pcache_put_if(int...`
-- `pcache_ref_if` (function) `fs/pcache.c:255` `int pcache_ref_if(int ino, unsigned index, unsigned long phys)` -- Docstring: Take one more ref only when the cached page is the exact phys the caller shares.
-- `pcache_owns_phys` (function) `fs/pcache.c:277` `int pcache_owns_phys(unsigned long phys)` -- Docstring: True when phys is a cache pool page.
-- `pcache_data` (function) `fs/pcache.c:285` `unsigned char *pcache_data(int slot)`
-- `pcache_mark_dirty` (function) `fs/pcache.c:291` `void pcache_mark_dirty(int slot)`
-- `pcache_invalidate_ino` (function) `fs/pcache.c:299` `void pcache_invalidate_ino(int ino)`
-- `pcache_stats` (function) `fs/pcache.c:314` `void pcache_stats(unsigned long *pages_out, unsigned long *hits_out,
-        unsigned long *miss_...`
-
-## fs/ramdisk.c
-- `ramdisk_reserve` (function) `fs/ramdisk.c:37` `static int ramdisk_reserve(unsigned long want)`
-- `ramdisk_setup_from` (function) `fs/ramdisk.c:55` `void ramdisk_setup_from(void *data, unsigned size)`
-- `ramdisk_init` (function) `fs/ramdisk.c:128` `void ramdisk_init(void)`
-- `ramdisk_open` (function) `fs/ramdisk.c:145` `RDFile *ramdisk_open(const char *name)`
-- `ramdisk_read` (function) `fs/ramdisk.c:155` `int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len)`
-- `ramdisk_write` (function) `fs/ramdisk.c:163` `int ramdisk_write(RDFile *f, const void *buf, unsigned offset, unsigned len)`
-- `ramdisk_create` (function) `fs/ramdisk.c:171` `RDFile *ramdisk_create(const char *name, unsigned size)`
-- `ramdisk_resize` (function) `fs/ramdisk.c:185` `int ramdisk_resize(RDFile *f, unsigned newsize)`
-- `ramdisk_list` (function) `fs/ramdisk.c:222` `int ramdisk_list(RDFile **out, int max)`
-- `ramdisk_count` (function) `fs/ramdisk.c:230` `int ramdisk_count(void)`
-- `ramdisk_usage` (function) `fs/ramdisk.c:236` `void ramdisk_usage(unsigned *used, unsigned *cap, unsigned *max)` -- int ramdisk_list(RDFile **out, int max) { if (!rd) return 0; int n = (int)rd->count < max ?
-- `ramdisk_file_name` (function) `fs/ramdisk.c:242` `const char *ramdisk_file_name(int idx)`
-- `ramdisk_delete` (function) `fs/ramdisk.c:247` `int ramdisk_delete(RDFile *f)`
-- `ramdisk_rename` (function) `fs/ramdisk.c:269` `int ramdisk_rename(const char *oldname, const char *newname)`
-
-## fs/vfs.c
-Depends on: `headers/ext4.h`, `headers/fat32.h`, `headers/minifs.h`, `headers/perm.h`
-- `vfs_init` (function) `fs/vfs.c:23` `void vfs_init(void)`
-- `vfs_register` (function) `fs/vfs.c:28` `int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver)`
-- `vfs_unregister` (function) `fs/vfs.c:63` `int vfs_unregister(const char *prefix)`
-- `vfs_open` (function) `fs/vfs.c:107` `int vfs_open(const char *path, int mode, vfs_file_t *f)`
-- `taken` (function) `fs/vfs.c:161` `* refcount is taken (ops tables are static, never freed), so a
- * listing can never pin an unmoun...`
-- `ramdisk_vfs_open` (function) `fs/vfs.c:213` `static int ramdisk_vfs_open(const char *path, int mode, void **handle)`
-- `ramdisk_vfs_read` (function) `fs/vfs.c:239` `static int ramdisk_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len)`
-- `ramdisk_vfs_write` (function) `fs/vfs.c:248` `static int ramdisk_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len)`
-- `ramdisk_vfs_close` (function) `fs/vfs.c:256` `static int ramdisk_vfs_close(void *handle)`
-- `ramdisk_vfs_fstat` (function) `fs/vfs.c:262` `static int ramdisk_vfs_fstat(void *handle, unsigned long *size_out)`
-- `ramdisk_vfs_truncate` (function) `fs/vfs.c:269` `static int ramdisk_vfs_truncate(void *handle, unsigned long size)`
-- `ramdisk_vfs_readdir` (function) `fs/vfs.c:279` `static int ramdisk_vfs_readdir(const char *path, vfs_dirent_t *ents,
-        int cap)` -- Docstring: List ramdisk leaves under dir ("" or "/" is root).
-- `minifs_vfs_open` (function) `fs/vfs.c:352` `static int minifs_vfs_open(const char *path, int mode, void **handle)`
-- `minifs_vfs_read` (function) `fs/vfs.c:381` `static int minifs_vfs_read(void *handle, void *buf, unsigned long pos, unsigned long len)`
-- `minifs_vfs_write` (function) `fs/vfs.c:390` `static int minifs_vfs_write(void *handle, const void *buf, unsigned long pos, unsigned long len)`
-- `minifs_vfs_close` (function) `fs/vfs.c:398` `static int minifs_vfs_close(void *handle)`
-- `minifs_vfs_fstat` (function) `fs/vfs.c:404` `static int minifs_vfs_fstat(void *handle, unsigned long *size_out)`
-- `minifs_vfs_truncate` (function) `fs/vfs.c:411` `static int minifs_vfs_truncate(void *handle, unsigned long size)`
-- `mem_lookup` (function) `fs/vfs.c:472` `static int mem_lookup(const char *path)`
-- `mem_open` (function) `fs/vfs.c:480` `static int mem_open(const char *path, int mode, void **handle)`
-- `mem_slot` (function) `fs/vfs.c:500` `static int mem_slot(void *handle)`
-- `mem_read` (function) `fs/vfs.c:507` `static int mem_read(void *handle, void *buf, unsigned long pos, unsigned long len)`
-- `mem_write` (function) `fs/vfs.c:517` `static int mem_write(void *handle, const void *buf, unsigned long pos, unsigned long len)`
-- `mem_close` (function) `fs/vfs.c:528` `static int mem_close(void *handle)`
-- `mem_fstat` (function) `fs/vfs.c:532` `static int mem_fstat(void *handle, unsigned long *size_out)`
-- `mem_truncate` (function) `fs/vfs.c:539` `static int mem_truncate(void *handle, unsigned long size)`
-- `mem_readdir` (function) `fs/vfs.c:550` `static int mem_readdir(const char *path, vfs_dirent_t *ents, int cap)` -- Docstring: List the flat mem: namespace (root only, files only). * Anything below root refuses: there are no...
-- `fs_resolve` (function) `fs/vfs.c:582` `int fs_resolve(const char *path, char *out, unsigned cap)`
-- `fs_dir_exists` (function) `fs/vfs.c:615` `int fs_dir_exists(const char *dir)`
-- `fs_is_dir` (function) `fs/vfs.c:640` `int fs_is_dir(const char *resolved)`
-- `minifs_mkdir_p` (function) `fs/vfs.c:653` `int minifs_mkdir_p(const char *resolved)`
-- `vfs_register_builtins` (function) `fs/vfs.c:676` `void vfs_register_builtins(void)`
-- `open` (function) `fs/vfs.c:690` `* open (loopback image file plus in-image path), so one registration
- * serves every image. */
-in...`
-- `vfs_read` (function) `fs/vfs.c:711` `int vfs_read(vfs_file_t *f, void *buf, unsigned long len)`
-- `vfs_write` (function) `fs/vfs.c:720` `int vfs_write(vfs_file_t *f, const void *buf, unsigned long len)`
-- `vfs_close` (function) `fs/vfs.c:736` `int vfs_close(vfs_file_t *f)`
-- `vfs_owner` (function) `fs/vfs.c:754` `int vfs_owner(vfs_file_t *f, unsigned *uid, unsigned *gid)`
-- `vfs_fstat` (function) `fs/vfs.c:763` `int vfs_fstat(vfs_file_t *f, unsigned long *size_out)`
-
-## fs/zip.c
-- `root` (function) `fs/zip.c:8` `* names are hostile data: each is normalized to forward slashes and rejected * when it escapes the extraction root...`
-- `mz_zip_writer_mem_ptr` (function) `fs/zip.c:18` `void *mz_zip_writer_mem_ptr(mz_zip_archive *pZip);`
-- `mz_zip_writer_mem_size` (function) `fs/zip.c:19` `size_t mz_zip_writer_mem_size(mz_zip_archive *pZip);`
-- `zip_read_whole` (function) `fs/zip.c:25` `static unsigned char *zip_read_whole(const char *path, unsigned long *size)` -- Read a whole file (ramdisk first, MiniFS fallback) into a fresh kernel buffer, growing until the read stops making...
-- `marker` (function) `fs/zip.c:50` `* marker (trailing '/') is preserved by the caller, not here. */
-static int zip_sanitize_name(con...`
-- `zip_build_path` (function) `fs/zip.c:79` `static int zip_build_path(const char *destdir, const char *name, char *out)` -- Build the combined extraction path: destdir (already resolved, may be "") joined with the sanitized entry name.
-- `zip_ensure_dir_tree` (function) `fs/zip.c:95` `static int zip_ensure_dir_tree(const char *dir)` -- Create every directory component of `dir` (a resolved, slash-separated name with no trailing '/'), including `dir`...
-- `zip_do_entry` (function) `fs/zip.c:117` `static int zip_do_entry(mz_zip_archive *zip, mz_uint idx, const char *destdir)` -- Extract one archive entry under destdir.
-- `shell_cmd_unzip` (function) `fs/zip.c:176` `void shell_cmd_unzip(int argc, char **argv)` -- if (!data) return 0; if (n != usize) { mz_free(data); return 0; } f = kfopen(resolved, "w"); if (!f) {...
-- `shell_cmd_zip` (function) `fs/zip.c:254` `void shell_cmd_zip(int argc, char **argv)` -- zip <out.zip> <file...> — store each file (under its sanitized name) into * a new archive.
-
-## headers/abi.h
-Imported by: `kernel.c`, `kernel/abi.c`, `tests/test_abi.c`
-- `abi_verify` (function) `headers/abi.h:25` `int abi_verify(const char *text, long version, unsigned long checksum);`
-- `abi_check_manifest` (function) `headers/abi.h:28` `int abi_check_manifest(void);` -- ifndef ABI_HOST_TEST
-
-## headers/acpi.h
-Imported by: `headers/acpi_hw.h`, `kernel/acpi.c`, `kernel/acpi_hw.c`, `tests/test_acpi.c`
-- `acpi_checksum` (function) `headers/acpi.h:135` `uint8_t acpi_checksum(const void *p, uint32_t len);` -- Docstring: Sum of `len` bytes modulo 256; a valid ACPI structure sums * to zero.
-- `acpi_rsdp_valid` (function) `headers/acpi.h:140` `int acpi_rsdp_valid(const void *p, uint32_t avail);` -- Docstring: Validate an RSDP at `p` (`avail` readable bytes): signature, the v1 checksum, and for revision >= 2 the...
-- `acpi_rsdp_scan` (function) `headers/acpi.h:144` `long acpi_rsdp_scan(const void *buf, uint32_t len);` -- Docstring: Scan `buf` on ACPI_RSDP_ALIGN boundaries for a valid RSDP. * Returns the byte offset, or -1 when none is...
-- `stream` (function) `headers/acpi.h:147` `* byte stream (the DSDT body). Accepts the NameOp form with or without the * root prefix, PkgLength encodings of one...`
-- `acpi_pm1_sleep_value` (function) `headers/acpi.h:156` `uint16_t acpi_pm1_sleep_value(uint16_t cur, uint8_t typ);` -- Docstring: PM1 control value that requests sleep type `typ`: `cur` with SLP_TYP replaced and SLP_EN clear.
-- `otherwise` (function) `headers/acpi.h:160` `* 0 otherwise (out->valid stays 0). Individual bad tables are rejected and * counted without failing the parse. */...`
-
-## headers/acpi_hw.h
-Depends on: `headers/acpi.h`
-Imported by: `kernel.c`, `kernel/acpi_hw.c`, `kernel/shell.c`, `smp.c`
-- `acpi_init` (function) `headers/acpi_hw.h:19` `int acpi_init(void);`
-- `acpi_platform` (function) `headers/acpi_hw.h:20` `const acpi_info_t *acpi_platform(void);`
-- `acpi_poweroff` (function) `headers/acpi_hw.h:21` `int acpi_poweroff(void);`
-- `acpi_reset` (function) `headers/acpi_hw.h:22` `int acpi_reset(void);`
-- `acpi_report` (function) `headers/acpi_hw.h:23` `void acpi_report(void);`
-- `platform_poweroff` (function) `headers/acpi_hw.h:24` `void platform_poweroff(void) __attribute__((noreturn));`
-- `platform_reboot` (function) `headers/acpi_hw.h:25` `void platform_reboot(void) __attribute__((noreturn));`
-
-## headers/arch/x86/boot/bootdefs.h
-Imported by: `arch/x86/ap_entry.S`, `arch/x86/boot/stage1.S`, `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/pcm2.c`, `headers/arch/x86/cpu_setup.h`, `kernel.c`, `kernel/acpi_hw.c`, `kernel/exec.c`, `kernel/mm.c`, `kernel/mm/cow.c`, `kernel/mm/paging.c`, `kernel/sched.c`, `kernel/syscalls.c`, `kernel/vga_fb.c`, `smp.c`
-- `address` (function) `headers/arch/x86/boot/bootdefs.h:217` `* address (below 1 MB so a real-mode SIPI can reach it) and executed by every * AP. It reuses the page tables and...`
-
-## headers/arch/x86/cpu_setup.h
+## arch/x86/ap_entry.S
 Depends on: `headers/arch/x86/boot/bootdefs.h`
-Imported by: `kernel.c`, `smp.c`
-- `cpu_enable_caches` (function) `headers/arch/x86/cpu_setup.h:30` `static inline void cpu_enable_caches(void)` -- Turn caching on (CR0.CD and CR0.NW clear), then write back and * invalidate so no line filled under the reset policy...
+- `ap_stub_start` (function) `arch/x86/ap_entry.S:21`
+- `ap_pm` (function) `arch/x86/ap_entry.S:39`
+- `ap_lm` (function) `arch/x86/ap_entry.S:62`
+- `ap_patch_slot` (function) `arch/x86/ap_entry.S:80`
+- `ap_gdt32` (function) `arch/x86/ap_entry.S:84`
+- `ap_gdt32_ptr` (function) `arch/x86/ap_entry.S:88` -- movw %ax, %ss /* Load smp_ap_entry()'s address from the BSP-patched slot and go. mov ap_patch_slot(%rip), %rax jmp...
+- `ap_gdt32_end` (function) `arch/x86/ap_entry.S:91`
+- `ap_gdt64_ptr` (function) `arch/x86/ap_entry.S:93`
+- `ap_stub_end` (function) `arch/x86/ap_entry.S:98`
 
-## headers/arch/x86/hal_io.h
-Imported by: `drivers/ahci.c`, `drivers/kbd.c`, `drivers/mouse.c`, `drivers/nvme.c`, `drivers/usbhid.c`, `drivers/xhci.c`, `kernel/sched.c`, `kernel/syscalls.c`, `tests/test_hal_io.c`
-- `hal_mmio_write32` (function) `headers/arch/x86/hal_io.h:123` `static inline void hal_mmio_write32(volatile unsigned *addr, unsigned val)` -- A device region must be mapped uncached (see kmm_map_uncached): a write-back mapping lets a register read be...
-- `hal_mmio_read64` (function) `headers/arch/x86/hal_io.h:128` `static inline unsigned long long hal_mmio_read64(const volatile unsigned long long *addr)` -- bit is released for reuse.  /** Docstring: Read a 32-bit device register. static inline unsigned...
-- `hal_mmio_write64` (function) `headers/arch/x86/hal_io.h:133` `static inline void hal_mmio_write64(volatile unsigned long long *addr,
-                          ...` -- return *addr; } /** Docstring: Write a 32-bit device register. static inline void hal_mmio_write32(volatile unsigned...
-- `hal_mmio_read16` (function) `headers/arch/x86/hal_io.h:139` `static inline unsigned short hal_mmio_read16(const volatile unsigned short *addr)` -- } /** Docstring: Read a 64-bit device register. static inline unsigned long long hal_mmio_read64(const volatile...
-- `hal_mmio_write16` (function) `headers/arch/x86/hal_io.h:144` `static inline void hal_mmio_write16(volatile unsigned short *addr,
-                              ...` -- } /** Docstring: Write a 64-bit device register. static inline void hal_mmio_write64(volatile unsigned long long...
-- `hal_mmio_read8` (function) `headers/arch/x86/hal_io.h:150` `static inline unsigned char hal_mmio_read8(const volatile unsigned char *addr)` -- } /** Docstring: Read a 16-bit device register. static inline unsigned short hal_mmio_read16(const volatile unsigned...
-- `hal_mmio_write8` (function) `headers/arch/x86/hal_io.h:155` `static inline void hal_mmio_write8(volatile unsigned char *addr,
-                                ...` -- } /** Docstring: Write a 16-bit device register. static inline void hal_mmio_write16(volatile unsigned short *addr...
-- `hal_mmio_wmb` (function) `headers/arch/x86/hal_io.h:161` `static inline void hal_mmio_wmb(void)` -- } /** Docstring: Read an 8-bit device register. static inline unsigned char hal_mmio_read8(const volatile unsigned...
-- `hal_mmio_rmb` (function) `headers/arch/x86/hal_io.h:166` `static inline void hal_mmio_rmb(void)` -- } /** Docstring: Write an 8-bit device register. static inline void hal_mmio_write8(volatile unsigned char *addr...
-- `hal_mmio_mb` (function) `headers/arch/x86/hal_io.h:171` `static inline void hal_mmio_mb(void)` -- addr = val; } /** Docstring: Write memory barrier, orders prior stores before later stores. static inline void...
-- `hal_outb` (function) `headers/arch/x86/hal_io.h:189` `static inline void hal_outb(unsigned short port, unsigned char val)` -- #ifdef HAL_IO_HOST_TEST /** Docstring: Stub log for host tests, counts port writes. extern unsigned...
-- `hal_inb` (function) `headers/arch/x86/hal_io.h:196` `static inline unsigned char hal_inb(unsigned short port)` -- extern unsigned hal_io_stub_last_val; /** Docstring: Stub log for host tests, counts LAPIC EOI calls. extern...
-- `hal_outw` (function) `headers/arch/x86/hal_io.h:202` `static inline void hal_outw(unsigned short port, unsigned short val)` -- /** Docstring: Stub port byte write, records port and value. static inline void hal_outb(unsigned short port...
-- `hal_inw` (function) `headers/arch/x86/hal_io.h:209` `static inline unsigned short hal_inw(unsigned short port)` -- /** Docstring: Stub port byte read, returns the canned value. static inline unsigned char hal_inb(unsigned short...
-- `hal_lapic_eoi` (function) `headers/arch/x86/hal_io.h:215` `static inline void hal_lapic_eoi(void)` -- /** Docstring: Stub port word write, records port and low byte. static inline void hal_outw(unsigned short port...
-- `hal_pic_eoi` (function) `headers/arch/x86/hal_io.h:220` `static inline void hal_pic_eoi(int irq)` -- } /** Docstring: Stub port word read, returns the canned value. static inline unsigned short hal_inw(unsigned short...
-- `hal_outb` (function) `headers/arch/x86/hal_io.h:230` `static inline void hal_outb(unsigned short port, unsigned char val)` -- hal_io_stub_lapic_eois++; } /** Docstring: Stub PIC EOI for an IRQ line. static inline void hal_pic_eoi(int irq) {...
-- `hal_inb` (function) `headers/arch/x86/hal_io.h:235` `static inline unsigned char hal_inb(unsigned short port)` -- if (irq >= 8) { hal_outb(HAL_PIC2_CMD, HAL_PIC_EOI); } hal_outb(HAL_PIC1_CMD, HAL_PIC_EOI); } #else /** Docstring...
-- `hal_outw` (function) `headers/arch/x86/hal_io.h:242` `static inline void hal_outw(unsigned short port, unsigned short val)` -- /** Docstring: Emit a port byte write. static inline void hal_outb(unsigned short port, unsigned char val) { __asm__...
-- `hal_inw` (function) `headers/arch/x86/hal_io.h:247` `static inline unsigned short hal_inw(unsigned short port)` -- /** Docstring: Emit a port byte read. static inline unsigned char hal_inb(unsigned short port) { unsigned char r...
-- `hal_lapic_eoi` (function) `headers/arch/x86/hal_io.h:254` `static inline void hal_lapic_eoi(void)` -- /** Docstring: Emit a port word write. static inline void hal_outw(unsigned short port, unsigned short val) {...
-- `hal_pic_eoi` (function) `headers/arch/x86/hal_io.h:259` `static inline void hal_pic_eoi(int irq)` -- /** Docstring: Emit a port word read. static inline unsigned short hal_inw(unsigned short port) { unsigned short r...
+## arch/x86/bochs_vbe.c
+Depends on: `headers/arch/hal_io.h`, `headers/drivers/bochs_vbe.h`
+- `dispi_read` (function) `arch/x86/bochs_vbe.c:29` `static unsigned short dispi_read(unsigned short reg)`
+- `bochs_vbe_present` (function) `arch/x86/bochs_vbe.c:34` `int bochs_vbe_present(void)`
+- `dispi_try` (function) `arch/x86/bochs_vbe.c:39` `static int dispi_try(unsigned short w, unsigned short h, unsigned short bpp)` -- hal_outw(DISPI_INDEX_PORT, reg); hal_outw(DISPI_DATA_PORT, v); } static unsigned short dispi_read(unsigned short...
+- `bochs_vbe_set` (function) `arch/x86/bochs_vbe.c:49` `int bochs_vbe_set(int w, int h, int *pitch)`
 
-## headers/arch/x86/msr.h
-Imported by: `kernel.c`, `kernel/exec.c`, `kernel/mm/paging.c`, `kernel/sched.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `smp.c`
-- `wrmsr` (function) `headers/arch/x86/msr.h:8` `static inline void wrmsr(unsigned msr, unsigned long val)`
-- `rdmsr` (function) `headers/arch/x86/msr.h:13` `static inline unsigned long rdmsr(unsigned msr)`
+## arch/x86/boot/stage1.S
+Depends on: `headers/arch/x86/boot/bootdefs.h`
+- `main` (function) `arch/x86/boot/stage1.S:28`
+- `normalize` (function) `arch/x86/boot/stage1.S:32`
+- `no_extensions` (function) `arch/x86/boot/stage1.S:78`
+- `read_failed` (function) `arch/x86/boot/stage1.S:82`
+- `fail` (function) `arch/x86/boot/stage1.S:85`
+- `halt` (function) `arch/x86/boot/stage1.S:88`
+- `puts` (function) `arch/x86/boot/stage1.S:93`
+- `puts_next` (function) `arch/x86/boot/stage1.S:97`
+- `puts_done` (function) `arch/x86/boot/stage1.S:103`
+- `msg_no_lba` (function) `arch/x86/boot/stage1.S:107`
+- `msg_read` (function) `arch/x86/boot/stage1.S:109`
 
-## headers/arena.h
-Imported by: `kernel/spawn.c`, `tests/test_arena.c`
-- `kmalloc` (function) `headers/arena.h:3` `* * A bump arena serves one kmalloc (kernel) or malloc (ring-3) with pointer * bumps instead of N allocator round...`
-- `kfree` (function) `headers/arena.h:25` `* kfree(back);`
-- `arena_init` (function) `headers/arena.h:48` `static inline void arena_init(arena_t *a, void *block, size_t size)` -- #include <stddef.h> /** Docstring: default borrow alignment when the caller passes align 0. #define...
-- `arena_align_up` (function) `headers/arena.h:62` `static inline size_t arena_align_up(size_t n, size_t align)` -- static inline void arena_init(arena_t *a, void *block, size_t size) { if (!a) return; if (!block || size == 0) {...
-- `arena_bytes_for` (function) `headers/arena.h:74` `static inline size_t arena_bytes_for(size_t count, size_t elem_size)` -- /** Docstring: round n up to align, 0 on overflow or non-power-of-two align. static inline size_t...
-- `arena_alloc` (function) `headers/arena.h:81` `static inline void *arena_alloc(arena_t *a, size_t size, size_t align)` -- mask = align - 1; if (n > (size_t)-1 - mask) return 0; up = (n + mask) & ~mask; return up; } /** Docstring: overflow...
-- `arena_used` (function) `headers/arena.h:95` `static inline size_t arena_used(const arena_t *a)` -- static inline void *arena_alloc(arena_t *a, size_t size, size_t align) { size_t off; size_t up; if (!a || !a->base...
-- `arena_free_bytes` (function) `headers/arena.h:101` `static inline size_t arena_free_bytes(const arena_t *a)` -- if (up == 0 && off != 0) return 0; if (up > (size_t)(a->end - a->base)) return 0; if (size > (size_t)(a->end...
-- `arena_reset` (function) `headers/arena.h:107` `static inline void arena_reset(arena_t *a)` -- /** Docstring: bytes borrowed so far, 0 for a null or empty arena. static inline size_t arena_used(const arena_t *a)...
-- `arena_checkpoint` (function) `headers/arena.h:113` `static inline size_t arena_checkpoint(const arena_t *a)` -- /** Docstring: bytes still borrowable, 0 for a null or empty arena. static inline size_t arena_free_bytes(const...
-- `arena_rewind` (function) `headers/arena.h:119` `static inline int arena_rewind(arena_t *a, size_t checkpoint)` -- /** Docstring: rewind the scope to empty without releasing the backing block. static inline void arena_reset(arena_t...
-- `arena_contains` (function) `headers/arena.h:128` `static inline int arena_contains(const arena_t *a, const void *ptr)` -- if (!a || !a->base) return 0; return (size_t)(a->cur - a->base); } /** Docstring: rewind to a checkpoint, -1 when...
+## arch/x86/boot/stage2.S
+Depends on: `headers/arch/x86/boot/bootdefs.h`
+- `stage2_main` (function) `arch/x86/boot/stage2.S:39`
+- `a20_ready` (function) `arch/x86/boot/stage2.S:54`
+- `load_chunk` (function) `arch/x86/boot/stage2.S:90`
+- `chunk_size_ready` (function) `arch/x86/boot/stage2.S:95`
+- `read_piece` (function) `arch/x86/boot/stage2.S:102`
+- `piece_size_ready` (function) `arch/x86/boot/stage2.S:107`
+- `chunk_copy` (function) `arch/x86/boot/stage2.S:139`
+- `chunk_leave_pm` (function) `arch/x86/boot/stage2.S:152`
+- `chunk_resume` (function) `arch/x86/boot/stage2.S:162`
+- `enter_long_mode` (function) `arch/x86/boot/stage2.S:183`
+- `fill_pt0_low` (function) `arch/x86/boot/stage2.S:211`
+- `dma_uncache` (function) `arch/x86/boot/stage2.S:229`
+- `fill_pt0_kernel` (function) `arch/x86/boot/stage2.S:237`
+- `fill_pt1_kernel` (function) `arch/x86/boot/stage2.S:256`
+- `fill_pt1_bss` (function) `arch/x86/boot/stage2.S:265`
+- `fill_page_directory` (function) `arch/x86/boot/stage2.S:281` -- endif
+- `cpu_too_old` (function) `arch/x86/boot/stage2.S:310`
+- `read_failed` (function) `arch/x86/boot/stage2.S:315`
+- `halt` (function) `arch/x86/boot/stage2.S:319`
+- `puts` (function) `arch/x86/boot/stage2.S:324`
+- `puts_next` (function) `arch/x86/boot/stage2.S:328`
+- `puts_done` (function) `arch/x86/boot/stage2.S:334`
+- `msg_read` (function) `arch/x86/boot/stage2.S:338`
+- `msg_cpu` (function) `arch/x86/boot/stage2.S:340`
+- `vbe_probe` (function) `arch/x86/boot/stage2.S:353` -- Probe VESA BIOS Extensions for a high-resolution linear framebuffer and record it for the kernel in the fixed...
+- `vbe_try_mode` (function) `arch/x86/boot/stage2.S:392` -- Try one VBE mode held in %bx.
+- `vbe_try_bpp_ok` (function) `arch/x86/boot/stage2.S:423`
+- `vbe_set_fail` (function) `arch/x86/boot/stage2.S:448`
+- `vbe_try_fail` (function) `arch/x86/boot/stage2.S:451`
+- `vbe_ok` (function) `arch/x86/boot/stage2.S:457`
+- `kaslr_pick` (function) `arch/x86/boot/stage2.S:466` -- Pick the kernel's physical load base: a 2 MB-aligned address in the 64-position window above the kernel heap, seeded...
+- `gdt32_start` (function) `arch/x86/boot/stage2.S:503`
+- `gdt32_end` (function) `arch/x86/boot/stage2.S:509`
+- `gdt32_ptr` (function) `arch/x86/boot/stage2.S:510`
+- `gdt64_image` (function) `arch/x86/boot/stage2.S:515`
+- `gdt64_ptr` (function) `arch/x86/boot/stage2.S:521`
+- `saved_gdtr` (function) `arch/x86/boot/stage2.S:525`
+- `sectors_left` (function) `arch/x86/boot/stage2.S:528`
+- `chunk_sectors` (function) `arch/x86/boot/stage2.S:530`
+- `next_lba` (function) `arch/x86/boot/stage2.S:532`
+- `dest_addr` (function) `arch/x86/boot/stage2.S:534`
+- `kaslr_dest` (function) `arch/x86/boot/stage2.S:536`
+
+## arch/x86/ctx_sw.S
+- `sched_park_capture` (function) `arch/x86/ctx_sw.S:70` -- captured the rest.
+- `switch_save_only` (function) `arch/x86/ctx_sw.S:82`
+- `switch_to` (function) `arch/x86/ctx_sw.S:91`
+- `switch_to_notrap` (function) `arch/x86/ctx_sw.S:134`
+- `user_trampoline` (function) `arch/x86/ctx_sw.S:221`
+- `fork_trampoline` (function) `arch/x86/ctx_sw.S:233`
+- `exec_enter` (function) `arch/x86/ctx_sw.S:273`
+- `resume_iretq` (function) `arch/x86/ctx_sw.S:302`
+- `k_run_on_stack` (function) `arch/x86/ctx_sw.S:342`
+
+## arch/x86/syscall_entry.S
+Depends on: `headers/syscall_asm.h`
+- `syscall_kstack` (function) `arch/x86/syscall_entry.S:49`
+- `kstack_base` (function) `arch/x86/syscall_entry.S:52`
+- `sc_top_save_addr` (function) `arch/x86/syscall_entry.S:55`
+- `syscall_entry` (function) `arch/x86/syscall_entry.S:65`
+
+## arch/x86/tlb_nmi.S
+- `tlb_nmi_entry` (function) `arch/x86/tlb_nmi.S:21`
+
+## bootloader.c
+- `main` (function) `bootloader.c:21` `void main(void)`
+
+## drivers/ahci.c
+Depends on: `headers/arch/hal_io.h`, `headers/driver.h`, `headers/drivers/ahci.h`, `headers/drivers/pci.h`
+- `ahc_outl` (function) `drivers/ahci.c:171` `static void ahc_outl(unsigned short port, unsigned val)` -- Docstring: Serializes slot 0 and the staging buffer. irqsave because the * block cache calls in with its own irqsave...
+- `ahc_inl` (function) `drivers/ahci.c:176` `static unsigned ahc_inl(unsigned short port)` -- Docstring: Serializes slot 0 and the staging buffer. irqsave because the * block cache calls in with its own irqsave...
+- `ahc_r32` (function) `drivers/ahci.c:183` `static unsigned ahc_r32(unsigned off)` -- /** Docstring: Port I/O used for PCI configuration access. static void ahc_outl(unsigned short port, unsigned val) {...
+- `ahc_w32` (function) `drivers/ahci.c:188` `static void ahc_w32(unsigned off, unsigned val)` -- /** Docstring: Port I/O used for PCI configuration access. static unsigned ahc_inl(unsigned short port) { unsigned...
+- `ahc_pr32` (function) `drivers/ahci.c:193` `static unsigned ahc_pr32(volatile unsigned char *px, unsigned off)` -- return v; } /** Docstring: Read an HBA global register. static unsigned ahc_r32(unsigned off) { return...
+- `ahc_pw32` (function) `drivers/ahci.c:198` `static void ahc_pw32(volatile unsigned char *px, unsigned off, unsigned val)` -- return hal_mmio_read32((const volatile unsigned *)(ahc_mmio + off)); } /** Docstring: Write an HBA global register....
+- `ahc_put32` (function) `drivers/ahci.c:203` `static void ahc_put32(unsigned char *p, unsigned v)` -- hal_mmio_write32((volatile unsigned *)(ahc_mmio + off), val); } /** Docstring: Read a register of the port block at...
+- `ahc_id_word` (function) `drivers/ahci.c:211` `static unsigned ahc_id_word(const unsigned char *id, unsigned idx)` -- /** Docstring: Write a register of the port block at px. static void ahc_pw32(volatile unsigned char *px, unsigned...
+- `ahci_present` (function) `drivers/ahci.c:215` `int ahci_present(void)`
+- `ahci_version` (function) `drivers/ahci.c:219` `unsigned ahci_version(void)`
+- `ahci_port` (function) `drivers/ahci.c:223` `int ahci_port(void)`
+- `ahci_ports_implemented` (function) `drivers/ahci.c:227` `unsigned ahci_ports_implemented(void)`
+- `ahci_note` (function) `drivers/ahci.c:231` `const char *ahci_note(void)`
+- `ahci_sectors` (function) `drivers/ahci.c:235` `unsigned long ahci_sectors(void)`
+- `ahc_wait_port` (function) `drivers/ahci.c:241` `static int ahc_wait_port(volatile unsigned char *px, unsigned off,
+                         unsig...` -- Docstring: Wait until (reg & mask) == want on the port block, within * budget_ms.
+- `ahc_handoff` (function) `drivers/ahci.c:255` `static int ahc_handoff(void)` -- Docstring: Take the HBA from firmware.
+- `ahc_port_stop` (function) `drivers/ahci.c:270` `static int ahc_port_stop(volatile unsigned char *px)` -- Docstring: Stop a port's command and FIS engines, as the spec requires * before CLB/FB may change.
+- `ahc_link_up` (function) `drivers/ahci.c:285` `static int ahc_link_up(volatile unsigned char *px)` -- Docstring: True when SSTS reports a device with phy communication in * the active power state.
+- `ahc_port_link` (function) `drivers/ahci.c:296` `static int ahc_port_link(volatile unsigned char *px)` -- Docstring: Bring a port's link up: spin up and power on the device when staggered spin-up is supported, then, if a...
+- `ahc_dma_ok` (function) `drivers/ahci.c:321` `static int ahc_dma_ok(const void *p, unsigned long len)` -- Docstring: True when a heap address can be handed to the HBA: always * with CAP.S64A, below 4 GB otherwise.
+- `ahc_port_start` (function) `drivers/ahci.c:330` `static int ahc_port_start(volatile unsigned char *px)` -- Docstring: Point the stopped port at the command list and FIS area, clear stale status, and start the FIS then the...
+- `ahc_identify` (function) `drivers/ahci.c:417` `static int ahc_identify(void)` -- Docstring: IDENTIFY the claimed disk and record its capacity.
+- `ahc_alloc` (function) `drivers/ahci.c:452` `static int ahc_alloc(void)` -- Docstring: Allocate the DMA structures once, aligned as the spec requires, and make the control structures uncached.
+- `ahc_claim_port` (function) `drivers/ahci.c:480` `static int ahc_claim_port(void)` -- Docstring: Walk the implemented ports and claim the first ATA disk with * an established link that starts and...
+- `ahci_init` (function) `drivers/ahci.c:507` `int ahci_init(void)`
+- `ahc_range_ok` (function) `drivers/ahci.c:580` `static int ahc_range_ok(unsigned lba, unsigned count, const void *buf)` -- ahc_pi = ahc_r32(AHCI_REG_PI); ahc_w32(AHCI_REG_IS, AHCI_ALL_ONES); if (ahc_pi == 0) { ahc_note = "HBA implements no...
+- `ahci_read_sectors` (function) `drivers/ahci.c:587` `int ahci_read_sectors(unsigned lba, unsigned count, void *buf)`
+- `ahci_write_sectors` (function) `drivers/ahci.c:607` `int ahci_write_sectors(unsigned lba, unsigned count, const void *buf)`
+- `ahc_ops_read` (function) `drivers/ahci.c:631` `static int ahc_ops_read(device_t *dev, unsigned lba, unsigned count,
+                        void...` -- r = ahc_exec(ATA_CMD_WRITE_DMA_EXT, lba, n, bytes, 1); spin_unlock_irqrestore(&ahc_lock, flags); if (r != 0) return...
+- `ahc_ops_write` (function) `drivers/ahci.c:638` `static int ahc_ops_write(device_t *dev, unsigned lba, unsigned count,
+                         co...` -- spin_lock_irqsave(&ahc_lock, &flags); r = ahc_exec(ATA_CMD_FLUSH_EXT, 0u, 0u, 0u, 0)...
+- `ahc_ops_total` (function) `drivers/ahci.c:645` `static unsigned ahc_ops_total(device_t *dev)` -- static int ahc_ops_read(device_t *dev, unsigned lba, unsigned count, void *buf) { (void)dev; return...
+- `ahc_ops_present` (function) `drivers/ahci.c:651` `static int ahc_ops_present(device_t *dev)` -- /** Docstring: Registry write op. static int ahc_ops_write(device_t *dev, unsigned lba, unsigned count, const void...
+- `ahci_register_device` (function) `drivers/ahci.c:673` `void ahci_register_device(void)`
+
+## drivers/block.c
+Depends on: `headers/block.h`, `headers/driver.h`, `headers/drivers/ahci.h`, `headers/drivers/nvme.h`, `headers/drivers/usbblk.h`, `headers/drivers/virtio_blk.h`, `headers/ide.h`, `headers/minifs.h`
+- `bc_index` (function) `drivers/block.c:77` `static unsigned int bc_index(unsigned int block_num)`
+- `bc_invalidate_locked` (function) `drivers/block.c:81` `static void bc_invalidate_locked(unsigned int block_num)`
+- `bc_invalidate` (function) `drivers/block.c:86` `static void bc_invalidate(unsigned int block_num)`
+- `block_has_minifs` (function) `drivers/block.c:97` `static int block_has_minifs(int (*rd)(unsigned, unsigned, void *))` -- Docstring: True when the image layout's MiniFS superblock is readable * through the given sector reader.
+- `block_init` (function) `drivers/block.c:106` `void block_init(void)`
+- `block_set_base` (function) `drivers/block.c:162` `void block_set_base(unsigned int lba_base)`
+- `table` (function) `drivers/block.c:171` `* ops table (dev->ops->read/write), never straight at the hardware. The * virtio queue wins when block_init...`
+- `block_backend_read` (function) `drivers/block.c:177` `static int block_backend_read(unsigned lba, unsigned count, void *buf)` -- Strategy consumer: sector I/O goes through the registered block device's ops table (dev->ops->read/write), never...
+- `block_backend_write` (function) `drivers/block.c:201` `static int block_backend_write(unsigned lba, unsigned count, const void *buf)`
+- `block_dev_read` (function) `drivers/block.c:238` `static int block_dev_read(unsigned lba, unsigned count, void *buf)`
+- `block_dev_write` (function) `drivers/block.c:255` `static int block_dev_write(unsigned lba, unsigned count, const void *buf)`
+- `block_read` (function) `drivers/block.c:272` `int block_read(unsigned int block_num, void *buf)`
+- `block_write` (function) `drivers/block.c:312` `int block_write(unsigned int block_num, const void *buf)`
+- `block_read_multi` (function) `drivers/block.c:321` `int block_read_multi(unsigned int block_num, unsigned int count, void *buf)`
+- `block_write_multi` (function) `drivers/block.c:326` `int block_write_multi(unsigned int block_num, unsigned int count, const void *buf)`
+- `block_flush` (function) `drivers/block.c:341` `void block_flush(void)`
+- `block_total` (function) `drivers/block.c:343` `unsigned int block_total(void)`
+- `block_read_sectors` (function) `drivers/block.c:351` `int block_read_sectors(unsigned lba, unsigned count, void *buf)` -- Docstring: Absolute sector read on the active backend, with no cache and no base offset: partition tables and...
+- `block_disk_sectors` (function) `drivers/block.c:371` `unsigned long block_disk_sectors(void)` -- Docstring: Size of the active backend in sectors, so scanners fence to * the USB stick when it is the backend and...
+
+## drivers/driver.c
+Depends on: `headers/driver.h`
+- `dev_len` (function) `drivers/driver.c:14` `static unsigned dev_len(const char *s)`
+- `dev_copy` (function) `drivers/driver.c:20` `static void dev_copy(char *dst, const char *src, unsigned cap)`
+- `dev_eq` (function) `drivers/driver.c:27` `static int dev_eq(const char *a, const char *b)`
+- `device_reset` (function) `drivers/driver.c:32` `void device_reset(void)`
+- `device_register` (function) `drivers/driver.c:44` `int device_register(device_t *dev)`
+- `device_find` (function) `drivers/driver.c:66` `device_t *device_find(const char *name)`
+- `device_find_by_type` (function) `drivers/driver.c:76` `device_t *device_find_by_type(int type)`
+- `device_count` (function) `drivers/driver.c:85` `int device_count(void)`
+
+## drivers/fdt.c
+Depends on: `headers/fdt.h`
+- `fdt_be32` (function) `drivers/fdt.c:39` `static unsigned fdt_be32(const unsigned char *p)`
+- `fdt_strnlen` (function) `drivers/fdt.c:44` `static unsigned fdt_strnlen(const char *s, unsigned limit)` -- typedef struct { unsigned addr_cells; unsigned size_cells; const unsigned char *reg; unsigned reg_len; int match...
+- `fdt_streq` (function) `drivers/fdt.c:50` `static int fdt_streq(const char *a, const char *b, unsigned limit)`
+- `fdt_list_has` (function) `drivers/fdt.c:60` `static int fdt_list_has(const char *list, unsigned len, const char *want)` -- while (n < limit && s[n]) n++; return n; } static int fdt_streq(const char *a, const char *b, unsigned limit) {...
+- `fdt_cells` (function) `drivers/fdt.c:69` `static unsigned long fdt_cells(const unsigned char *p, unsigned cells)`
+- `fdt_check` (function) `drivers/fdt.c:78` `unsigned fdt_check(const void *blob)`
+- `fdt_node_done` (function) `drivers/fdt.c:96` `static int fdt_node_done(const fdt_level_t *node, const fdt_level_t *parent, fdt_query_t *q)` -- Docstring: Decide whether a finished node answers the query. reg is laid * out with the parent's cell counts.
+- `fdt_node_prop` (function) `drivers/fdt.c:112` `static void fdt_node_prop(fdt_level_t *node, const char *name, unsigned name_max,
+               ...` -- unsigned entry = (ac + sc) * 4u; if (!node->match) return 0; if (q->nth) { q->nth--; return 0; } if (ac == 0 || ac >...
+- `fdt_walk` (function) `drivers/fdt.c:133` `static int fdt_walk(const void *blob, fdt_query_t *q)` -- Docstring: Walk the structure block.
+- `fdt_find_compatible` (function) `drivers/fdt.c:184` `int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth,
+                 ...`
+- `fdt_find_memory` (function) `drivers/fdt.c:193` `int fdt_find_memory(const void *blob, unsigned reg_index,
+                    unsigned long *base...`
+- `fdt_bootargs` (function) `drivers/fdt.c:202` `unsigned fdt_bootargs(const void *blob, char *out, unsigned cap)`
+
+## drivers/ide.c
+Depends on: `headers/arch/x86/hal_io.h`, `headers/driver.h`, `headers/drivers/pci.h`, `headers/ide.h`
+- `ide_delay` (function) `drivers/ide.c:53` `static void ide_delay(void)`
+- `ide_read_status` (function) `drivers/ide.c:63` `static unsigned char ide_read_status(void)`
+- `ide_wait_not_busy` (function) `drivers/ide.c:67` `static int ide_wait_not_busy(unsigned int timeout)`
+- `ide_wait_drq` (function) `drivers/ide.c:80` `static int ide_wait_drq(unsigned int timeout)`
+- `ide_select_drive` (function) `drivers/ide.c:93` `static void ide_select_drive(unsigned char drive)`
+- `ide_soft_reset` (function) `drivers/ide.c:99` `static void ide_soft_reset(void)`
+- `ide_address` (function) `drivers/ide.c:107` `static void ide_address(unsigned int lba, unsigned int count)` -- static void ide_select_drive(unsigned char drive) { outb(IDE_PRIMARY_BASE + IDE_REG_DRIVE, IDE_DRIVE_LBA | (drive ?
+- `ide_identify` (function) `drivers/ide.c:116` `static int ide_identify(void)` -- Docstring: IDENTIFY DEVICE on the primary master.
+- `ide_dma_init` (function) `drivers/ide.c:145` `static void ide_dma_init(void)` -- Docstring: Find the bus master behind the legacy primary channel and * give it a staging buffer.
+- `ide_init` (function) `drivers/ide.c:172` `void ide_init(void)`
+- `ide_present` (function) `drivers/ide.c:194` `int ide_present(void)`
+- `ide_total_sectors` (function) `drivers/ide.c:195` `unsigned int ide_total_sectors(void)`
+- `ide_ops_read` (function) `drivers/ide.c:197` `static int ide_ops_read(device_t *dev, unsigned lba, unsigned count, void *buf)`
+- `ide_ops_write` (function) `drivers/ide.c:202` `static int ide_ops_write(device_t *dev, unsigned lba, unsigned count, const void *buf)`
+- `ide_ops_total` (function) `drivers/ide.c:207` `static unsigned ide_ops_total(device_t *dev)`
+- `ide_ops_present` (function) `drivers/ide.c:212` `static int ide_ops_present(device_t *dev)`
+- `ide_register_device` (function) `drivers/ide.c:232` `void ide_register_device(void)`
+- `ide_issue` (function) `drivers/ide.c:237` `static int ide_issue(unsigned int lba, unsigned int count, unsigned char command)` -- static device_t ide_device = { "ide0", DEV_TYPE_BLOCK, &ide_block_ops, 0, 0, }; void ide_register_device(void) {...
+- `ide_dma_exec` (function) `drivers/ide.c:250` `static int ide_dma_exec(unsigned int lba, unsigned int count, int to_disk)` -- Docstring: Move up to IDE_DMA_SECTORS between the drive and ide_stage.
+- `ide_range_ok` (function) `drivers/ide.c:282` `static int ide_range_ok(unsigned int lba, unsigned int count)` -- ok = (st & IDE_BM_ST_INTR) && !(st & IDE_BM_ST_ERROR) && ide_wait_not_busy(IDE_TIMEOUT) == 0 && !(ide_read_status()...
+- `ide_read_sectors` (function) `drivers/ide.c:286` `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf)`
+- `ide_flush` (function) `drivers/ide.c:319` `static int ide_flush(void)` -- One rep-insw per sector: a single VM-exit under KVM instead of * 256 single-word exits. insw(IDE_PRIMARY_BASE +...
+- `ide_write_sectors` (function) `drivers/ide.c:325` `int ide_write_sectors(unsigned int lba, unsigned int count, const void *buf)`
+- `ide_read_sector` (function) `drivers/ide.c:352` `int ide_read_sector(unsigned int lba, void *buf)`
+- `ide_write_sector` (function) `drivers/ide.c:356` `int ide_write_sector(unsigned int lba, const void *buf)`
+
+## drivers/intel_nic.c
+Depends on: `headers/arch/hal_io.h`, `headers/drivers/intel_nic.h`, `headers/drivers/pci.h`, `headers/net.h`, `headers/sched.h`
+- `rd` (function) `drivers/intel_nic.c:129` `static unsigned rd(unsigned reg)`
+- `wr` (function) `drivers/intel_nic.c:132` `static void wr(unsigned reg, unsigned val)`
+- `desc` (function) `drivers/intel_nic.c:137` `static volatile unsigned *desc(unsigned char *ring, unsigned i)` -- static unsigned rx_next, tx_next; static int rx_depth; static unsigned int tx_frames, rx_frames; static unsigned...
+- `pause_ms` (function) `drivers/intel_nic.c:141` `static void pause_ms(unsigned ms)`
+- `rx_fill` (function) `drivers/intel_nic.c:147` `static void rx_fill(unsigned i)` -- hal_mmio_write32((volatile unsigned *)(mmio + reg), val); } /** Docstring: One descriptor as the four words the card...
+- `rx_done` (function) `drivers/intel_nic.c:158` `static int rx_done(unsigned i, unsigned *len)` -- Docstring: 1 when buffer i holds a frame; its length, 0 for a frame the * card marked damaged or spread over several...
+- `tx_fill` (function) `drivers/intel_nic.c:176` `static void tx_fill(unsigned i, unsigned len)`
+- `queue_setup` (function) `drivers/intel_nic.c:191` `static void queue_setup(unsigned q, const unsigned char *ring, unsigned count)` -- volatile unsigned *d = desc(tx_ring, i); unsigned long at = (unsigned long)(tx_bufs + i * BUF_LEN); d[0] =...
+- `queue_enable` (function) `drivers/intel_nic.c:201` `static int queue_enable(unsigned q)` -- } } /** Docstring: Point one stopped queue at its ring. static void queue_setup(unsigned q, const unsigned char...
+- `quiesce` (function) `drivers/intel_nic.c:210` `static int quiesce(void)` -- wr(q + Q_HEAD, 0); wr(q + Q_TAIL, 0); } /** Docstring: Start a queue of the queued generation.
+- `negotiate` (function) `drivers/intel_nic.c:229` `static void negotiate(void)` -- Docstring: Make the line chip agree a speed.
+- `read_address` (function) `drivers/intel_nic.c:236` `static int read_address(void)`
+- `allocate` (function) `drivers/intel_nic.c:245` `static int allocate(void)`
+- `start` (function) `drivers/intel_nic.c:255` `static const char *start(void)` -- address[5] = (unsigned char)(high >> 8); return !(address[0] & 1) && (low || (high & 0xFFFFu)); } static int...
+- `known` (function) `drivers/intel_nic.c:285` `static const card_t *known(unsigned id)`
+- `attach` (function) `drivers/intel_nic.c:295` `static int attach(const pci_bdf_t *b, const card_t *found)` -- Docstring: Map and start the card at b, leaving the bus as found when that * fails.
+- `intel_nic_init` (function) `drivers/intel_nic.c:328` `int intel_nic_init(void)`
+- `intel_nic_send` (function) `drivers/intel_nic.c:341` `int intel_nic_send(const unsigned char *frame, unsigned len)`
+- `intel_nic_poll` (function) `drivers/intel_nic.c:362` `void intel_nic_poll(void)` -- Docstring: Answering a frame can poll again from inside.
+- `intel_nic_get_mac` (function) `drivers/intel_nic.c:384` `void intel_nic_get_mac(unsigned char out[6])`
+- `intel_nic_counters` (function) `drivers/intel_nic.c:386` `void intel_nic_counters(unsigned int *tx, unsigned int *rx)`
+- `intel_nic_link_up` (function) `drivers/intel_nic.c:391` `int intel_nic_link_up(void)`
+- `intel_nic_describe` (function) `drivers/intel_nic.c:393` `void intel_nic_describe(void)`
+
+## drivers/kbd.c
+Depends on: `headers/arch/hal_io.h`, `headers/drivers/kbd.h`, `headers/drivers/modifiers.h`, `headers/sched.h`, `headers/startmenu.h`, `headers/vga_fb.h`, `headers/wm_events.h`
+- `kbd_get_layout` (function) `drivers/kbd.c:101` `int kbd_get_layout(void)`
+- `kbd_set_layout` (function) `drivers/kbd.c:102` `void kbd_set_layout(int layout)`
+- `kbd_toggle_layout` (function) `drivers/kbd.c:106` `void kbd_toggle_layout(void)`
+- `kbd_drop_counts` (function) `drivers/kbd.c:134` `void kbd_drop_counts(unsigned long *cooked, unsigned long *raw)` -- #define kbd_altgr (kbd_mods.altgr) #define KBD_QUEUE_LEN 8 #define KBD_SCAN_ESC 0x01 #define KBD_SCAN_DEL 0x53...
+- `kbd_q_push` (function) `drivers/kbd.c:148` `void kbd_q_push(unsigned char c)`
+- `kbd_raw_push_internal` (function) `drivers/kbd.c:158` `static void kbd_raw_push_internal(unsigned char c)`
+- `kbd_q_empty` (function) `drivers/kbd.c:168` `int kbd_q_empty(void)`
+- `kbd_q_pop` (function) `drivers/kbd.c:170` `int kbd_q_pop(void)`
+- `kbd_available` (function) `drivers/kbd.c:177` `int kbd_available(void)`
+- `kbd_raw_mode_get` (function) `drivers/kbd.c:183` `int kbd_raw_mode_get(void)`
+- `kbd_raw_mode_set` (function) `drivers/kbd.c:184` `void kbd_raw_mode_set(int on)`
+- `kbd_raw_empty` (function) `drivers/kbd.c:185` `int kbd_raw_empty(void)`
+- `kbd_raw_pop` (function) `drivers/kbd.c:186` `int kbd_raw_pop(void)`
+- `kbd_raw_push_byte` (function) `drivers/kbd.c:192` `void kbd_raw_push_byte(unsigned char c)`
+- `kbd_e0_get` (function) `drivers/kbd.c:193` `int kbd_e0_get(void)`
+- `kbd_e0_set` (function) `drivers/kbd.c:194` `void kbd_e0_set(int v)`
+- `kbd_flush_all` (function) `drivers/kbd.c:195` `void kbd_flush_all(void)`
+- `kbd_raw_flush` (function) `drivers/kbd.c:202` `void kbd_raw_flush(void)` -- Drop queued raw scancodes (shell-typed while a terminal owned PS/2) so a * newly focused game never replays them as...
+- `paths` (function) `drivers/kbd.c:212` `* keeps the modifier state in sync on both paths (the old raw branch never * tracked Alt/Super, so a modifier held...`
+- `too` (function) `drivers/kbd.c:217` `* too (DOOM strafes with Alt+arrows);`
+- `raw_track_mods` (function) `drivers/kbd.c:223` `static int raw_track_mods(int code, int brk, int e0)`
+- `wm_combo_dispatch` (function) `drivers/kbd.c:228` `static int wm_combo_dispatch(int action, int zone)` -- wm_raw_combo performs the WM action and reports 1 when the byte must be swallowed.
+- `wm_raw_combo` (function) `drivers/kbd.c:280` `static int wm_raw_combo(int code, int e0)`
+- `start_menu_key` (function) `drivers/kbd.c:295` `static int start_menu_key(int code, int e0)` -- int zone = 0; int action; if (!vga_fb_active) return 0; action = wm_combo_lookup_mods(&kbd_mods, e0 ?
+- `start_menu_stage` (function) `drivers/kbd.c:317` `static int start_menu_stage(int code, int brk, int e0)` -- Docstring: Start-menu stage of the keyboard, ahead of every consumer.
+- `bare` (function) `drivers/kbd.c:344` `* second byte is not a WM combo is delivered bare (keypad alias): games map
+ * both, so play surv...`
+- `key` (function) `drivers/kbd.c:381` `* navigation key (which is pushed to the cooked queue as an escape sequence
+ * instead) or a key ...`
+- `kbd_read` (function) `drivers/kbd.c:501` `int kbd_read(void)`
+- `kbd_reset_for_shell` (function) `drivers/kbd.c:515` `void kbd_reset_for_shell(void)`
+
+## drivers/mouse.c
+Depends on: `headers/arch/x86/hal_io.h`, `headers/drivers/mouse.h`
+- `mouse_wait_cmd` (function) `drivers/mouse.c:21` `static void mouse_wait_cmd(void)`
+- `mouse_wait_data` (function) `drivers/mouse.c:25` `static int mouse_wait_data(void)`
+- `mouse_write` (function) `drivers/mouse.c:29` `static void mouse_write(unsigned char data)`
+- `mouse_read` (function) `drivers/mouse.c:36` `static unsigned char mouse_read(void)`
+- `mouse_hw_init` (function) `drivers/mouse.c:41` `void mouse_hw_init(void)`
+- `wrong` (function) `drivers/mouse.c:88` `* later packet is framed wrong (a left press reads back as bit 1, * motion warps), permanently. */...`
+- `mouse_disable` (function) `drivers/mouse.c:124` `void mouse_disable(void)`
+- `mouse_enable` (function) `drivers/mouse.c:125` `void mouse_enable(void)`
+
+## drivers/nvme.c
+Depends on: `headers/arch/hal_io.h`, `headers/driver.h`, `headers/drivers/nvme.h`, `headers/drivers/pci.h`
+- `xnv_outl` (function) `drivers/nvme.c:63` `static void xnv_outl(unsigned short port, unsigned val)`
+- `xnv_inl` (function) `drivers/nvme.c:67` `static unsigned xnv_inl(unsigned short port)`
+- `nvme_present` (function) `drivers/nvme.c:73` `int nvme_present(void)`
+- `nvme_version` (function) `drivers/nvme.c:77` `unsigned nvme_version(void)`
+- `nvme_note` (function) `drivers/nvme.c:81` `const char *nvme_note(void)`
+- `xnv_r32` (function) `drivers/nvme.c:109` `static unsigned xnv_r32(unsigned off)`
+- `xnv_w32` (function) `drivers/nvme.c:113` `static void xnv_w32(unsigned off, unsigned val)`
+- `xnv_r64` (function) `drivers/nvme.c:117` `static unsigned long long xnv_r64(unsigned off)`
+- `xnv_w64` (function) `drivers/nvme.c:122` `static void xnv_w64(unsigned off, unsigned long long val)`
+- `xnv_put16` (function) `drivers/nvme.c:126` `static void xnv_put16(unsigned char *p, unsigned short v)`
+- `xnv_put32` (function) `drivers/nvme.c:131` `static void xnv_put32(unsigned char *p, unsigned long v)`
+- `xnv_put64` (function) `drivers/nvme.c:138` `static void xnv_put64(unsigned char *p, unsigned long long v)`
+- `xnv_get32` (function) `drivers/nvme.c:147` `static unsigned long xnv_get32(const unsigned char *p)` -- Docstring: Completion dword the controller may be writing right now.
+- `xnv_wait_rdy` (function) `drivers/nvme.c:151` `static int xnv_wait_rdy(unsigned want)`
+- `xnv_next_cid` (function) `drivers/nvme.c:161` `static unsigned short xnv_next_cid(void)`
+- `xnv_poll` (function) `drivers/nvme.c:167` `static int xnv_poll(unsigned char *cq, unsigned cq_db, unsigned short *head,
+        unsigned sho...`
+- `xnv_cmd` (function) `drivers/nvme.c:191` `static int xnv_cmd(unsigned char *sq, unsigned sq_db, unsigned char *cq,
+        unsigned cq_db, ...`
+- `xnv_queues` (function) `drivers/nvme.c:218` `static int xnv_queues(void)`
+- `nvme_sectors` (function) `drivers/nvme.c:327` `unsigned long nvme_sectors(void)`
+- `xnv_io` (function) `drivers/nvme.c:332` `static int xnv_io(unsigned opc, unsigned lba, unsigned cdw12,
+                  unsigned long lon...` -- return 0; } xnv_stail = 0; xnv_shead = 0; xnv_sphase = 1; xnv_nsze = nsze; return 1; } unsigned long...
+- `xnv_rw` (function) `drivers/nvme.c:342` `static int xnv_rw(unsigned opc, unsigned lba, unsigned count)` -- Docstring: Move up to xnv_max_sectors between the disk and the staging pages.
+- `xnv_range_ok` (function) `drivers/nvme.c:353` `static int xnv_range_ok(unsigned lba, unsigned count, const void *buf)` -- Docstring: Move up to xnv_max_sectors between the disk and the staging pages.
+- `nvme_read_sectors` (function) `drivers/nvme.c:357` `int nvme_read_sectors(unsigned lba, unsigned count, void *buf)`
+- `nvme_write_sectors` (function) `drivers/nvme.c:376` `int nvme_write_sectors(unsigned lba, unsigned count, const void *buf)`
+- `xnv_ops_read` (function) `drivers/nvme.c:399` `static int xnv_ops_read(device_t *dev, unsigned lba, unsigned count,
+                        void...` -- ok = xnv_rw(NVME_OPC_WRITE, lba, n); spin_unlock_irqrestore(&xnv_lock, flags); if (!ok) return -1; in += (unsigned...
+- `xnv_ops_write` (function) `drivers/nvme.c:406` `static int xnv_ops_write(device_t *dev, unsigned lba, unsigned count,
+                         co...` -- spin_lock_irqsave(&xnv_lock, &flags); ok = xnv_io(NVME_OPC_FLUSH, 0u, 0u, 0u, 0u); spin_unlock_irqrestore(&xnv_lock...
+- `xnv_ops_total` (function) `drivers/nvme.c:413` `static unsigned xnv_ops_total(device_t *dev)` -- static int xnv_ops_read(device_t *dev, unsigned lba, unsigned count, void *buf) { (void)dev; return...
+- `xnv_ops_present` (function) `drivers/nvme.c:419` `static int xnv_ops_present(device_t *dev)` -- /** Docstring: Registry write op. static int xnv_ops_write(device_t *dev, unsigned lba, unsigned count, const void...
+- `nvme_register_device` (function) `drivers/nvme.c:441` `void nvme_register_device(void)`
+- `nvme_init` (function) `drivers/nvme.c:445` `int nvme_init(void)`
+
+## drivers/pcm2.c
+Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/pcm2.h`, `headers/pcm_ring.h`, `headers/sb16.h`, `headers/sched.h`, `headers/spinlock.h`
+- `pcm2_dma` (function) `drivers/pcm2.c:79` `static unsigned char *pcm2_dma(void)`
+- `pcm2_wait_write` (function) `drivers/pcm2.c:83` `static int pcm2_wait_write(void)`
+- `pcm2_cmd` (function) `drivers/pcm2.c:90` `static void pcm2_cmd(unsigned char c)`
+- `pcm2_dma_program` (function) `drivers/pcm2.c:95` `static void pcm2_dma_program(void)`
+- `pcm2_dma_stop` (function) `drivers/pcm2.c:108` `static void pcm2_dma_stop(void)`
+- `pcm2_dsp_play` (function) `drivers/pcm2.c:112` `static void pcm2_dsp_play(void)`
+- `pcm2_wake_owner` (function) `drivers/pcm2.c:122` `static void pcm2_wake_owner(void)`
+- `pcm2_arm_block` (function) `drivers/pcm2.c:135` `static void pcm2_arm_block(void)` -- Fill the DMA block from the ring (silence on underrun) and arm one single-cycle transfer.
+- `loop` (function) `drivers/pcm2.c:150` `* loop (the auto-init livelock is structurally impossible here). The IRQ
+ * path rejects a stray ...`
+- `pcm2_active` (function) `drivers/pcm2.c:179` `int pcm2_active(void)`
+- `pcm2_open` (function) `drivers/pcm2.c:183` `int pcm2_open(unsigned flags, int owner)`
+- `pcm2_owner_live` (function) `drivers/pcm2.c:221` `static int pcm2_owner_live(void)`
+- `pcm2_release_locked` (function) `drivers/pcm2.c:226` `static void pcm2_release_locked(void)`
+- `pcm2_write` (function) `drivers/pcm2.c:235` `int pcm2_write(const unsigned char *user, unsigned len, int owner)`
+- `pcm2_close` (function) `drivers/pcm2.c:282` `void pcm2_close(int owner)`
+- `pcm2_irq` (function) `drivers/pcm2.c:293` `void pcm2_irq(void)`
+- `pcm2_poll` (function) `drivers/pcm2.c:306` `void pcm2_poll(void)`
+- `pcm2_counters` (function) `drivers/pcm2.c:318` `void pcm2_counters(pcm2_counters_t *out)`
+
+## drivers/pcspk.c
+Depends on: `headers/driver.h`, `headers/pcspk.h`
+- `pcspk_ops_tone` (function) `drivers/pcspk.c:33` `static void pcspk_ops_tone(device_t *dev, unsigned freq)`
+- `pcspk_ops_off` (function) `drivers/pcspk.c:38` `static void pcspk_ops_off(device_t *dev)`
+- `pcspk_ops_set_volume` (function) `drivers/pcspk.c:43` `static void pcspk_ops_set_volume(device_t *dev, unsigned vol)`
+- `pcspk_ops_get_volume` (function) `drivers/pcspk.c:48` `static unsigned pcspk_ops_get_volume(device_t *dev)`
+- `pcspk_init` (function) `drivers/pcspk.c:72` `void pcspk_init(void)`
+- `pcspk_set_volume` (function) `drivers/pcspk.c:78` `void pcspk_set_volume(unsigned volume)`
+- `pcspk_get_volume` (function) `drivers/pcspk.c:82` `unsigned pcspk_get_volume(void)`
+- `pcspk_tone` (function) `drivers/pcspk.c:86` `void pcspk_tone(unsigned freq)`
+- `pcspk_off` (function) `drivers/pcspk.c:104` `void pcspk_off(void)`
+
+## drivers/rtc.c
+Depends on: `headers/rtc.h`
+- `rtc_cmos_read` (function) `drivers/rtc.c:35` `static inline unsigned char rtc_cmos_read(unsigned char reg)`
+- `rtc_from_bcd` (function) `drivers/rtc.c:40` `static int rtc_from_bcd(unsigned char v)`
+- `rtc_read_tod` (function) `drivers/rtc.c:44` `int rtc_read_tod(int *hour, int *min, int *sec)`
+- `rtc_month_len` (function) `drivers/rtc.c:68` `static int rtc_month_len(long full_year, long mon)`
+- `rtc_read_date` (function) `drivers/rtc.c:78` `int rtc_read_date(int *year, int *mon, int *day)`
+- `rtc_wall_seconds` (function) `drivers/rtc.c:102` `int rtc_wall_seconds(unsigned long *out)`
+
+## drivers/sb16.c
+Depends on: `headers/driver.h`, `headers/pcm2.h`, `headers/sb16.h`, `headers/sync.h`
+- `IRQ` (function) `drivers/sb16.c:22` `* QEMU audio backends never raise the completion IRQ (they only consume once * their engine buffer drains, which a...`
+- `sb16_kring_reset` (function) `drivers/sb16.c:118` `static void sb16_kring_reset(void)` -- Mixer stream id backing the legacy sb16_pcm_open/submit API (WQ_NONE when closed).
+- `sb16_slot` (function) `drivers/sb16.c:130` `static unsigned char *sb16_slot(unsigned i)`
+- `sb16_stream_open` (function) `drivers/sb16.c:138` `int sb16_stream_open(void)`
+- `sb16_stream_close` (function) `drivers/sb16.c:154` `void sb16_stream_close(int id)`
+- `sb16_stream_submit` (function) `drivers/sb16.c:162` `int sb16_stream_submit(int id, const unsigned char *pcm, unsigned len)`
+- `sb16_stream_volume` (function) `drivers/sb16.c:177` `void sb16_stream_volume(int id, unsigned char vol)`
+- `sb16_stream_count` (function) `drivers/sb16.c:183` `int sb16_stream_count(void)`
+- `sb16_mix_all` (function) `drivers/sb16.c:194` `static void sb16_mix_all(void)`
+- `sb16_pump` (function) `drivers/sb16.c:236` `void sb16_pump(void)`
+- `sb16_wait_write` (function) `drivers/sb16.c:278` `static int sb16_wait_write(void)` -- DSP write-ready: bit 7 of the status port clear means the DSP accepts a command or data byte.
+- `sb16_cmd` (function) `drivers/sb16.c:282` `static void sb16_cmd(unsigned char c)`
+- `sb16_read_data` (function) `drivers/sb16.c:287` `static int sb16_read_data(unsigned char *out)`
+- `sb16_reset_dsp` (function) `drivers/sb16.c:297` `static int sb16_reset_dsp(void)`
+- `sb16_dma_play` (function) `drivers/sb16.c:323` `static void sb16_dma_play(unsigned addr, unsigned len)`
+- `sb16_refill` (function) `drivers/sb16.c:339` `static void sb16_refill(int slot_index)`
+- `sb16_arm` (function) `drivers/sb16.c:355` `static void sb16_arm(int from_irq)`
+- `sb16_present` (function) `drivers/sb16.c:380` `int sb16_present(void)`
+- `sb16_tone` (function) `drivers/sb16.c:382` `void sb16_tone(unsigned freq)`
+- `sb16_pcm_open` (function) `drivers/sb16.c:398` `void sb16_pcm_open(void)`
+- `sb16_pcm_close` (function) `drivers/sb16.c:422` `void sb16_pcm_close(void)`
+- `sb16_pcm_submit` (function) `drivers/sb16.c:431` `int sb16_pcm_submit(const unsigned char *pcm, unsigned len)`
+- `sb16_irq` (function) `drivers/sb16.c:449` `void sb16_irq(void)`
+- `sb16_poll` (function) `drivers/sb16.c:457` `void sb16_poll(void)`
+- `sb16_ring_free` (function) `drivers/sb16.c:466` `unsigned sb16_ring_free(void)`
+- `sb16_mode_active` (function) `drivers/sb16.c:467` `int sb16_mode_active(void)`
+- `sb16_legacy_busy` (function) `drivers/sb16.c:472` `int sb16_legacy_busy(void)` -- Audible legacy ownership for the pcm2 mutual exclusion: a PCM stream is always audible-by-contract, a tone only when...
+- `sb16_counters` (function) `drivers/sb16.c:479` `void sb16_counters(sb16_counters_t *out)`
+- `sb16_ops_present` (function) `drivers/sb16.c:484` `static int sb16_ops_present(device_t *dev)` -- stream is always audible-by-contract, a tone only when sounding. * Silent/idle legacy state (probe-only, tone(0))...
+- `sb16_ops_pcm_open` (function) `drivers/sb16.c:491` `static void sb16_ops_pcm_open(device_t *dev)` -- } void sb16_counters(sb16_counters_t *out) { if (out) *out = sb16_stat; } /** Docstring: Strategy verbs publishing...
+- `sb16_ops_pcm_close` (function) `drivers/sb16.c:498` `static void sb16_ops_pcm_close(device_t *dev)` -- static int sb16_ops_present(device_t *dev) { (void)dev; return sb16_present(); } /** Docstring: Strategy verb for...
+- `sb16_ops_pcm_submit` (function) `drivers/sb16.c:505` `static int sb16_ops_pcm_submit(device_t *dev, const unsigned char *pcm, unsigned len)` -- static void sb16_ops_pcm_open(device_t *dev) { (void)dev; sb16_pcm_open(); } /** Docstring: Strategy verb for PCM...
+- `sb16_init` (function) `drivers/sb16.c:530` `int sb16_init(void)`
+- `pending` (function) `drivers/sb16.c:535` `* reading without it eats whatever byte happens to be pending (or * times out), so the probe used to fail or misread...`
 
 
 Next: [API_p3.md](API_p3.md)

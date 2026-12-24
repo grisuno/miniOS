@@ -51,7 +51,7 @@ Returns 0 on success, -1 on error.
 
 **Returns:** `int`
 
-*Called by:* [`table`](drivers.block.c.md#table), [`swap_in`](kernel.mm.swap.c.md#swap_in)
+*Called by:* [`table`](drivers.block.c.md#table)
 
 ---
 
@@ -74,8 +74,6 @@ int ide_write_sectors(unsigned int lba, unsigned int count, const void *buf);
 | `buf` | `void *` |  |  |
 
 **Returns:** `int`
-
-*Called by:* [`swap_out`](kernel.mm.swap.c.md#swap_out)
 
 ---
 
@@ -154,8 +152,6 @@ int ide_present(void);
 Returns 1 if a disk was successfully detected.
 
 **Returns:** `int`
-
-*Called by:* [`__attribute__`](kernel.c.md#__attribute__)
 
 ---
 

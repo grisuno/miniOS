@@ -30,6 +30,7 @@
 #include <math.h>
 
 #include "minios_abi.h"
+#include "minios_call.h"
 
 #define MC_H 32
 #define MC_CHUNK 16
@@ -336,17 +337,17 @@ static int player_collides(float x, float y, float z);
 
 static long s_time_ms(void) {
     long r;
-    __asm__ volatile("syscall" : "=a"(r) : "a"(MINIOS_SYS_TIME), "D"(0) : "rcx", "r11", "memory");
+    r = minios_call1(MINIOS_SYS_TIME, 0);
     return r;
 }
 static long s_kbd(void) {
     long r;
-    __asm__ volatile("syscall" : "=a"(r) : "a"(MINIOS_SYS_KBD), "D"(0) : "rcx", "r11", "memory");
+    r = minios_call1(MINIOS_SYS_KBD, 0);
     return r;
 }
 static long s_kbd_raw(long on) {
     long r;
-    __asm__ volatile("syscall" : "=a"(r) : "a"(MINIOS_SYS_KBD_RAW), "D"(on) : "rcx", "r11", "memory");
+    r = minios_call1(MINIOS_SYS_KBD_RAW, on);
     return r;
 }
 
@@ -358,7 +359,7 @@ static long s_kbd_raw(long on) {
  * scancode path untouched. */
 static long s_getc_raw(void) {
     long r;
-    __asm__ volatile("syscall" : "=a"(r) : "a"(MINIOS_SYS_GETC_RAW), "D"(0) : "rcx", "r11", "memory");
+    r = minios_call1(MINIOS_SYS_GETC_RAW, 0);
     return r;
 }
 
@@ -432,47 +433,47 @@ static void kbd_drain(void) {
 }
 static long s_vga(long on) {
     long r;
-    __asm__ volatile("syscall" : "=a"(r) : "a"(MINIOS_SYS_VGA_MODE), "D"(on) : "rcx", "r11", "memory");
+    r = minios_call1(MINIOS_SYS_VGA_MODE, on);
     return r;
 }
 static long s_pal(const unsigned char *p) {
     long r;
-    __asm__ volatile("syscall" : "=a"(r) : "a"(MINIOS_SYS_PALETTE), "D"(p) : "rcx", "r11", "memory");
+    r = minios_call1(MINIOS_SYS_PALETTE, p);
     return r;
 }
 static long s_present(void) {
     long r;
-    __asm__ volatile("syscall" : "=a"(r) : "a"(MINIOS_SYS_GFX_PRESENT), "D"((long)MINIOS_GFX_BUF_GAME), "S"((long)0) : "rcx", "r11", "memory");
+    r = minios_call2(MINIOS_SYS_GFX_PRESENT, (long)MINIOS_GFX_BUF_GAME, (long)0);
     return r;
 }
 static long s_title(const char *t) {
     long r;
-    __asm__ volatile("syscall" : "=a"(r) : "a"(MINIOS_SYS_GFX_SET_TITLE), "D"(t) : "rcx", "r11", "memory");
+    r = minios_call1(MINIOS_SYS_GFX_SET_TITLE, t);
     return r;
 }
 static long s_mouse(int *m) {
     long r;
-    __asm__ volatile("syscall" : "=a"(r) : "a"(MINIOS_SYS_MOUSE), "D"(m) : "rcx", "r11", "memory");
+    r = minios_call1(MINIOS_SYS_MOUSE, m);
     return r;
 }
 static long s_zoom(long on) {
     long r;
-    __asm__ volatile("syscall" : "=a"(r) : "a"(MINIOS_SYS_GFX_ZOOM), "D"(on) : "rcx", "r11", "memory");
+    r = minios_call1(MINIOS_SYS_GFX_ZOOM, on);
     return r;
 }
 static void s_yield(void) {
     long r;
-    __asm__ volatile("syscall" : "=a"(r) : "a"(MINIOS_SYS_SCHED_YIELD), "D"(0) : "rcx", "r11", "memory");
+    r = minios_call1(MINIOS_SYS_SCHED_YIELD, 0);
     (void)r;
 }
 static long s_pcspk_init(void) {
     long r;
-    __asm__ volatile("syscall" : "=a"(r) : "a"(MINIOS_SYS_PCSPK_INIT), "D"(0) : "rcx", "r11", "memory");
+    r = minios_call1(MINIOS_SYS_PCSPK_INIT, 0);
     return r;
 }
 static long __attribute__((unused)) s_tone(long f) {
     long r;
-    __asm__ volatile("syscall" : "=a"(r) : "a"(MINIOS_SYS_PCSPK_TONE), "D"(f) : "rcx", "r11", "memory");
+    r = minios_call1(MINIOS_SYS_PCSPK_TONE, f);
     return r;
 }
 static void beep(long freq, long dur_ms) {
@@ -2691,7 +2692,7 @@ static void tick_interact(void) {
         pmx = m[0];
         pmy = m[1];
         if (m[3] != 0) {
-            hot_sel = (hot_sel + (m[3] > 0 ? 8 : 1)) % 9;
+            hot_sel = (hot_sel + (m[3] > 0 ? 1 : 8)) % 9;
         }
     }
     now = s_time_ms();

@@ -1,6 +1,6 @@
 # `progs/pokemon/platform_minios.c`
 
-> Source: [progs/pokemon/platform_minios.c:1](../../progs/pokemon/platform_minios.c#L1) | language `c` | coverage 11.9% | [API index](../index.md)
+> Source: [progs/pokemon/platform_minios.c:1](../../progs/pokemon/platform_minios.c#L1) | language `c` | coverage 10.2% | [API index](../index.md)
 
 ## Contents
 
@@ -17,18 +17,18 @@ flowchart LR
     n_progs_pokemon_platform_minios_c___dl_argv(["_dl_argv"])
     n_progs_topogpt3_topogpt3_c__fflush["topogpt3.fflush"]
     n_progs_pokemon_platform_minios_c__gb_platform_init(["gb_platform_init"])
-    n_kernel_string_c__memset["string.memset"]
+    n_arch_arm64_libc_string_h__memset["string.memset"]
     n_progs_pokemon_platform_minios_c__frames(["frames"])
-    n_kernel_string_c__memcmp["string.memcmp"]
+    n_arch_arm64_libc_string_h__memcmp["string.memcmp"]
     n_progs_pokemon_platform_minios_c__gb_platform_present_framebuffer(["gb_platform_present_framebuffer"])
     n_progs_pokemon_platform_minios_c__gb_platform_render_lcd_off_frame(["gb_platform_render_lcd_off_frame"])
     n_progs_pokemon_platform_minios_c__gb_platform_test_audio_concurrency(["gb_platform_test_audio_concurrency"])
     n_progs_pokemon_platform_minios_c___dl_argv -.-> n_progs_topogpt3_topogpt3_c__fflush
-    n_progs_pokemon_platform_minios_c__gb_platform_init -.-> n_kernel_string_c__memset
-    n_progs_pokemon_platform_minios_c__frames -.-> n_kernel_string_c__memcmp
-    n_progs_pokemon_platform_minios_c__gb_platform_present_framebuffer -.-> n_kernel_string_c__memcmp
-    n_progs_pokemon_platform_minios_c__gb_platform_render_lcd_off_frame -.-> n_kernel_string_c__memset
-    n_progs_pokemon_platform_minios_c__gb_platform_test_audio_concurrency -.-> n_kernel_string_c__memset
+    n_progs_pokemon_platform_minios_c__gb_platform_init -.-> n_arch_arm64_libc_string_h__memset
+    n_progs_pokemon_platform_minios_c__frames -.-> n_arch_arm64_libc_string_h__memcmp
+    n_progs_pokemon_platform_minios_c__gb_platform_present_framebuffer -.-> n_arch_arm64_libc_string_h__memcmp
+    n_progs_pokemon_platform_minios_c__gb_platform_render_lcd_off_frame -.-> n_arch_arm64_libc_string_h__memset
+    n_progs_pokemon_platform_minios_c__gb_platform_test_audio_concurrency -.-> n_arch_arm64_libc_string_h__memset
 ```
 
 ## Structs
@@ -167,7 +167,7 @@ bool gb_platform_init(int scale)
 
 **Returns:** `bool`
 
-*Calls:* [`memset`](kernel.string.c.md#memset)
+*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset)
 
 ---
 
@@ -257,7 +257,7 @@ void gb_platform_render_frame(const uint32_t *framebuffer)
 
 **Returns:** `*`
 
-*Calls:* [`memcmp`](kernel.string.c.md#memcmp)
+*Calls:* [`memcmp`](arch.arm64.libc.string.h.md#memcmp)
 
 ---
 
@@ -277,7 +277,7 @@ void gb_platform_present_framebuffer(const uint32_t *framebuffer)
 |---|---|---|---|
 | `framebuffer` | `uint32_t *` |  |  |
 
-*Calls:* [`memcmp`](kernel.string.c.md#memcmp)
+*Calls:* [`memcmp`](arch.arm64.libc.string.h.md#memcmp)
 
 ---
 
@@ -291,7 +291,7 @@ void gb_platform_present_framebuffer(const uint32_t *framebuffer)
 void gb_platform_render_lcd_off_frame(void)
 ```
 
-*Calls:* [`memset`](kernel.string.c.md#memset)
+*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset)
 
 ---
 
@@ -597,7 +597,7 @@ Test-hook stubs (no-ops on MiniOS)
 
 **Returns:** `bool`
 
-*Calls:* [`memset`](kernel.string.c.md#memset)
+*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset)
 
 ---
 
@@ -667,12 +667,6 @@ void gb_platform_test_inject_persistence_fault( GBPersistenceTestTarget target, 
 ```c
 #define FB_ADDR
 ```
-
-Framebuffer geometry.
-
-The boot loader probes VESA BIOS Extensions for a high-resolution linear framebuffer (32-bit true color first, then the 8-bit-palette modes) and records width, height, pitch, physical base and bits per pixel in the fixed VBE_INFO_ADDR struct; vga_fb_boot_config loads them into the globals below before the kernel maps the framebuffer. Without VBE the values are the Mode 13h defaults (320x200x8, phys 0xA0000). In a true-color mode the kernel's palette-index drawing is expanded to RGB on write, so desktop, icons and wallpaper are no longer quantized to the 256-entry VGA DAC; in 8-bit mode the DAC path is used unchanged. FB_ADDR is the fixed virtual address in the user window that both the kernel desktop and graphics programs write through. It sits in the reserved tail above DOOM_BACKBUF_ADDR (which is also the brk cap), so a program's heap can never grow over the framebuffer. All three pinned addresses derive from progs/minios_abi.h (single source of truth for the kernel-ABI layout).
-
-> **Inherited:** Documentation from [`FB_ADDR`](#fb_addr) (headers/vga_fb.h:22).
 
 ---
 

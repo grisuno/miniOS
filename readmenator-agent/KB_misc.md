@@ -1,254 +1,83 @@
 # Subsystem: misc (page 1 of 3)
 Pages: [KB_misc.md](KB_misc.md), [KB_misc_p2.md](KB_misc_p2.md), [KB_misc_p3.md](KB_misc_p3.md)
 
+## arch/arm64/libc/sys/types.h
+- Doc: Docstring: Size types for vendored code.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `ARM64_LIBC_SYS_TYPES_H` (macro, line 3) `#define ARM64_LIBC_SYS_TYPES_H`
+- Imported by: `progs/doomgeneric/i_video.c`, `progs/doomgeneric/m_misc.c`, `progs/freedomui/media_unavailable.c`, `progs/nuklear/node_editor.c`, `progs/tls_u/tls_u_main.c`, `progs/tls_u/tls_u_port.c`
+
 ## boot/uefi_stub.c
 - Doc: Docstring: boot/uefi_stub.c -- Minimal MiniOS UEFI stub (Phase 1).
 - Layer: testing
 - Language: c
 - Symbols:
-  - `efi_simple_text_output` (struct, line 63)
-  - `efi_gop` (struct, line 102)
-  - `efi_file` (struct, line 299)
-  - `efi_table_header` (struct, line 47)
-  - `efi_input_key` (struct, line 55)
-  - `efi_pixel_bitmask` (struct, line 76)
-  - `efi_gop_mode_info` (struct, line 83)
-  - `efi_gop_mode` (struct, line 92)
-  - `efi_mem_desc` (struct, line 109)
-  - `efi_boot_services` (struct, line 117)
-  - `efi_config_table` (struct, line 175)
-  - `efi_system_table` (struct, line 180)
-  - `efi_block_io` (struct, line 251)
-  - `efi_block_media` (struct, line 261)
-  - `efi_loaded_image` (struct, line 283)
-  - `efi_sfs` (struct, line 313)
-  - `u64` (type_alias, line 26) `typedef unsigned long long u64;`
-  - `u32` (type_alias, line 28) `typedef unsigned int u32;`
-  - `u16` (type_alias, line 29) `typedef unsigned short u16;`
-  - `u8` (type_alias, line 30) `typedef unsigned char u8;`
-  - `efi_status` (type_alias, line 31) `typedef u64 efi_status;`
-  - `efi_physical_addr` (type_alias, line 33) `typedef u64 efi_physical_addr;`
-  - `efi_virtual_addr` (type_alias, line 34) `typedef u64 efi_virtual_addr;`
-  - `efi_simple_text_output` (type_alias, line 59) `typedef struct efi_simple_text_output efi_simple_text_output;`
-  - `efi_gop` (type_alias, line 100) `typedef struct efi_gop efi_gop;`
-  - `efi_file` (type_alias, line 290) `typedef struct efi_file efi_file;`
-  - `com1_putc` (function, line 199) `static void com1_putc(char c)`
-  - `puts_both` (function, line 208) `static void puts_both(const char *s)`
-  - `puts_con` (function, line 216) `static void puts_con(const u16 *s)`
-  - `put_u64` (function, line 221) `static void put_u64(u64 v)`
-  - `put_hex` (function, line 238) `static void put_hex(u64 v)`
-  - `find_rsdp` (function, line 368) `static u64 find_rsdp(void)`
-  - `w_u16` (function, line 392) `static void w_u16(unsigned long addr, unsigned v)`
-  - `w_u32` (function, line 398) `static void w_u32(unsigned long addr, unsigned long v)`
-  - `w_u64` (function, line 406) `static void w_u64(unsigned long addr, unsigned long long v)`
-  - `boot_kernel` (function, line 413) `static void boot_kernel(unsigned long src, unsigned long len)`
-  - `efi_main` (function, line 460) `efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)`
-  - `EFIABI` (macro, line 43) `#define EFIABI`
-  - `EFI_SUCCESS` (macro, line 45) `#define EFI_SUCCESS`
-  - `EFI_LOADER_DATA` (macro, line 278) `#define EFI_LOADER_DATA`
-  - `EFI_FILE_MODE_READ` (macro, line 279) `#define EFI_FILE_MODE_READ`
-  - `EFI_BUFFER_TOO_SMALL` (macro, line 280) `#define EFI_BUFFER_TOO_SMALL`
-  - `UEFI_KERNEL_MAX` (macro, line 281) `#define UEFI_KERNEL_MAX`
-  - `UBOOT_LOW_PAGES` (macro, line 327) `#define UBOOT_LOW_PAGES`
-  - `UBOOT_KERN_PAGES` (macro, line 328) `#define UBOOT_KERN_PAGES`
-  - `UBOOT_KERN_SPAN` (macro, line 329) `#define UBOOT_KERN_SPAN`
-  - `UBOOT_KERN_BASE` (macro, line 330) `#define UBOOT_KERN_BASE`
-  - `UBOOT_TRAMP` (macro, line 331) `#define UBOOT_TRAMP`
-  - `TRAMP_LGDT_OFF` (macro, line 332) `#define TRAMP_LGDT_OFF`
-  - `TRAMP_LEN` (macro, line 333) `#define TRAMP_LEN`
-  - `UBOOT_GDT` (macro, line 334) `#define UBOOT_GDT`
-  - `UBOOT_GDT_DESC` (macro, line 335) `#define UBOOT_GDT_DESC`
-- Depends on: `headers/arch/x86/boot/bootdefs.h`
-
-## headers/arch/x86/boot/bootdefs.h
-- Doc: centralized configuration for the MiniOS two-stage boot path.
-- Layer: utility
-- Language: h
-- Symbols:
-  - `address` (function, line 217) `* address (below 1 MB so a real-mode SIPI can reach it) and executed by every * AP. It reuses the page tables and...`
-  - `BOOTDEFS_H` (macro, line 55) `#define BOOTDEFS_H`
-  - `SECTOR_BYTES` (macro, line 57) `#define SECTOR_BYTES`
-  - `SECTOR_PARAGRAPH_SHIFT` (macro, line 58) `#define SECTOR_PARAGRAPH_SHIFT`
-  - `SECTOR_DWORD_SHIFT` (macro, line 59) `#define SECTOR_DWORD_SHIFT`
-  - `BOOT_SIGNATURE` (macro, line 61) `#define BOOT_SIGNATURE`
-  - `BOOT_SIGNATURE_BYTES` (macro, line 62) `#define BOOT_SIGNATURE_BYTES`
-  - `BOOT_SEG_NULL` (macro, line 64) `#define BOOT_SEG_NULL`
-  - `BOOT_STACK_TOP` (macro, line 65) `#define BOOT_STACK_TOP`
-  - `BOOT_DAP_ADDR` (macro, line 67) `#define BOOT_DAP_ADDR`
-  - `BOOT_DAP_SIZE` (macro, line 68) `#define BOOT_DAP_SIZE`
-  - `BOOT_DAP_OFF_COUNT` (macro, line 69) `#define BOOT_DAP_OFF_COUNT`
-  - `BOOT_DAP_OFF_OFFSET` (macro, line 70) `#define BOOT_DAP_OFF_OFFSET`
-  - `BOOT_DAP_OFF_SEGMENT` (macro, line 71) `#define BOOT_DAP_OFF_SEGMENT`
-  - `BOOT_DAP_OFF_LBA_LO` (macro, line 72) `#define BOOT_DAP_OFF_LBA_LO`
-  - `BOOT_DAP_OFF_LBA_HI` (macro, line 73) `#define BOOT_DAP_OFF_LBA_HI`
-  - `BOOT_DRIVE_ADDR` (macro, line 74) `#define BOOT_DRIVE_ADDR`
-  - `BOOT_KASLR_ADDR` (macro, line 75) `#define BOOT_KASLR_ADDR`
-  - `BOOT_RSDP_ADDR` (macro, line 84) `#define BOOT_RSDP_ADDR`
-  - `BOOT_RSDP_MAGIC_ADDR` (macro, line 85) `#define BOOT_RSDP_MAGIC_ADDR`
-  - `BOOT_RSDP_MAGIC` (macro, line 86) `#define BOOT_RSDP_MAGIC`
-  - `BIOS_EBDA_SEG_ADDR` (macro, line 87) `#define BIOS_EBDA_SEG_ADDR`
-  - `BIOS_EBDA_SEG_SHIFT` (macro, line 88) `#define BIOS_EBDA_SEG_SHIFT`
-  - `BIOS_EBDA_SCAN_BYTES` (macro, line 89) `#define BIOS_EBDA_SCAN_BYTES`
-  - `BIOS_EBDA_MIN` (macro, line 90) `#define BIOS_EBDA_MIN`
-  - `BIOS_EBDA_MAX` (macro, line 91) `#define BIOS_EBDA_MAX`
-  - `BIOS_ROM_SCAN_START` (macro, line 92) `#define BIOS_ROM_SCAN_START`
-  - `BIOS_ROM_SCAN_END` (macro, line 93) `#define BIOS_ROM_SCAN_END`
-  - `BOOT_STAGE2_LBA` (macro, line 95) `#define BOOT_STAGE2_LBA`
-  - `BOOT_STAGE2_SECTORS` (macro, line 96) `#define BOOT_STAGE2_SECTORS`
-  - `BOOT_STAGE2_ADDR` (macro, line 97) `#define BOOT_STAGE2_ADDR`
-  - `BOOT_STAGE2_SEG` (macro, line 98) `#define BOOT_STAGE2_SEG`
-  - `BOOT_KERNEL_LBA` (macro, line 100) `#define BOOT_KERNEL_LBA`
-  - `BOOT_KERNEL_BUF_ADDR` (macro, line 101) `#define BOOT_KERNEL_BUF_ADDR`
-  - `BOOT_KERNEL_BUF_SEG` (macro, line 102) `#define BOOT_KERNEL_BUF_SEG`
-  - `BOOT_KERNEL_PHYS_ADDR` (macro, line 103) `#define BOOT_KERNEL_PHYS_ADDR`
-  - `BOOT_CHUNK_SECTORS` (macro, line 105) `#define BOOT_CHUNK_SECTORS`
-  - `BOOT_BIOS_MAX_SECTORS` (macro, line 106) `#define BOOT_BIOS_MAX_SECTORS`
-  - `BOOT_PM_STACK_TOP` (macro, line 108) `#define BOOT_PM_STACK_TOP`
-  - `BOOT_SB16_DMA_ADDR` (macro, line 110) `#define BOOT_SB16_DMA_ADDR`
-  - `BOOT_SB16_DMA_BYTES` (macro, line 111) `#define BOOT_SB16_DMA_BYTES`
-  - `BOOT_PCM2_DMA_ADDR` (macro, line 112) `#define BOOT_PCM2_DMA_ADDR`
-  - `BOOT_PCM2_DMA_BYTES` (macro, line 113) `#define BOOT_PCM2_DMA_BYTES`
-  - `BIOS_DISK_INT` (macro, line 115) `#define BIOS_DISK_INT`
-  - `BIOS_DISK_EXT_CHECK` (macro, line 116) `#define BIOS_DISK_EXT_CHECK`
-  - `BIOS_DISK_EXT_REQ_MAGIC` (macro, line 117) `#define BIOS_DISK_EXT_REQ_MAGIC`
-  - `BIOS_DISK_EXT_ACK_MAGIC` (macro, line 118) `#define BIOS_DISK_EXT_ACK_MAGIC`
-  - `BIOS_DISK_EXT_PACKET_BIT` (macro, line 119) `#define BIOS_DISK_EXT_PACKET_BIT`
-  - `BIOS_DISK_READ_EXT` (macro, line 120) `#define BIOS_DISK_READ_EXT`
-  - `BIOS_VIDEO_INT` (macro, line 122) `#define BIOS_VIDEO_INT`
-  - `BIOS_VIDEO_TTY_WRITE` (macro, line 123) `#define BIOS_VIDEO_TTY_WRITE`
-  - `BIOS_VIDEO_TTY_ATTR` (macro, line 124) `#define BIOS_VIDEO_TTY_ATTR`
-  - `BIOS_VIDEO_SET_MODE` (macro, line 125) `#define BIOS_VIDEO_SET_MODE`
-  - `BIOS_VBE_GET_MODE_INFO` (macro, line 137) `#define BIOS_VBE_GET_MODE_INFO`
-  - `BIOS_VBE_SET_MODE` (macro, line 138) `#define BIOS_VBE_SET_MODE`
-  - `VBE_MODE_1024x768x32` (macro, line 139) `#define VBE_MODE_1024x768x32`
-  - `VBE_MODE_800x600x32` (macro, line 140) `#define VBE_MODE_800x600x32`
-  - `VBE_MODE_640x480x32` (macro, line 141) `#define VBE_MODE_640x480x32`
-  - `VBE_MODE_1024x768x8` (macro, line 142) `#define VBE_MODE_1024x768x8`
-  - `VBE_MODE_800x600x8` (macro, line 143) `#define VBE_MODE_800x600x8`
-  - `VBE_MODE_640x480x8` (macro, line 144) `#define VBE_MODE_640x480x8`
-  - `VBE_MODE_LFB` (macro, line 145) `#define VBE_MODE_LFB`
-  - `VBE_MODE_INFO_ADDR` (macro, line 146) `#define VBE_MODE_INFO_ADDR`
-  - `VBE_MODE_ATTR_OFF` (macro, line 147) `#define VBE_MODE_ATTR_OFF`
-  - `VBE_ATTR_SUPPORTED` (macro, line 148) `#define VBE_ATTR_SUPPORTED`
-  - `VBE_ATTR_LFB` (macro, line 149) `#define VBE_ATTR_LFB`
-  - `VBE_INFO_XRES_OFF` (macro, line 150) `#define VBE_INFO_XRES_OFF`
-  - `VBE_INFO_YRES_OFF` (macro, line 151) `#define VBE_INFO_YRES_OFF`
-  - `VBE_INFO_BYTES_SCAN_OFF` (macro, line 152) `#define VBE_INFO_BYTES_SCAN_OFF`
-  - `VBE_INFO_PHYSBASE_OFF` (macro, line 153) `#define VBE_INFO_PHYSBASE_OFF`
-  - `VBE_INFO_BPP_SRC_OFF` (macro, line 154) `#define VBE_INFO_BPP_SRC_OFF`
-  - `VBE_BPP_8` (macro, line 155) `#define VBE_BPP_8`
-  - `VBE_BPP_24` (macro, line 156) `#define VBE_BPP_24`
-  - `VBE_BPP_32` (macro, line 157) `#define VBE_BPP_32`
-  - `VBE_INFO_ADDR` (macro, line 169) `#define VBE_INFO_ADDR`
-  - `VBE_INFO_FBBASE_OFF` (macro, line 170) `#define VBE_INFO_FBBASE_OFF`
-  - `VBE_INFO_PITCH_OFF` (macro, line 171) `#define VBE_INFO_PITCH_OFF`
-  - `VBE_INFO_WIDTH_OFF` (macro, line 172) `#define VBE_INFO_WIDTH_OFF`
-  - `VBE_INFO_HEIGHT_OFF` (macro, line 173) `#define VBE_INFO_HEIGHT_OFF`
-  - `VBE_INFO_VALID_OFF` (macro, line 174) `#define VBE_INFO_VALID_OFF`
-  - `VBE_INFO_BPP_OFF` (macro, line 175) `#define VBE_INFO_BPP_OFF`
-  - `A20_CONTROL_PORT` (macro, line 177) `#define A20_CONTROL_PORT`
-  - `A20_ENABLE_BIT` (macro, line 178) `#define A20_ENABLE_BIT`
-  - `A20_RESET_CLEAR_MASK` (macro, line 179) `#define A20_RESET_CLEAR_MASK`
-  - `CR0_PE` (macro, line 181) `#define CR0_PE`
-  - `CR0_PE_CLEAR_MASK` (macro, line 182) `#define CR0_PE_CLEAR_MASK`
-  - `CR0_PG` (macro, line 183) `#define CR0_PG`
-  - `CR0_WP` (macro, line 184) `#define CR0_WP`
-  - `CR4_PAE` (macro, line 185) `#define CR4_PAE`
-  - `CR0_MP` (macro, line 186) `#define CR0_MP`
-  - `CR0_EM` (macro, line 187) `#define CR0_EM`
-  - `CR0_NW` (macro, line 188) `#define CR0_NW`
-  - `CR0_CD` (macro, line 189) `#define CR0_CD`
-  - `CR4_OSFXSR` (macro, line 190) `#define CR4_OSFXSR`
-  - `CR4_OSXMMEXCPT` (macro, line 191) `#define CR4_OSXMMEXCPT`
-  - `MSR_EFER` (macro, line 193) `#define MSR_EFER`
-  - `EFER_LME` (macro, line 194) `#define EFER_LME`
-  - `EFER_NXE` (macro, line 195) `#define EFER_NXE`
-  - `GDT32_CODE32_SEL` (macro, line 197) `#define GDT32_CODE32_SEL`
-  - `GDT32_DATA32_SEL` (macro, line 198) `#define GDT32_DATA32_SEL`
-  - `GDT32_CODE16_SEL` (macro, line 199) `#define GDT32_CODE16_SEL`
-  - `GDT32_DATA16_SEL` (macro, line 200) `#define GDT32_DATA16_SEL`
-  - `GDT32_DESC_NULL` (macro, line 202) `#define GDT32_DESC_NULL`
-  - `GDT32_DESC_CODE32` (macro, line 203) `#define GDT32_DESC_CODE32`
-  - `GDT32_DESC_DATA32` (macro, line 204) `#define GDT32_DESC_DATA32`
-  - `GDT32_DESC_CODE16` (macro, line 205) `#define GDT32_DESC_CODE16`
-  - `GDT32_DESC_DATA16` (macro, line 206) `#define GDT32_DESC_DATA16`
-  - `GDT64_ADDR` (macro, line 208) `#define GDT64_ADDR`
-  - `GDT64_BYTES` (macro, line 209) `#define GDT64_BYTES`
-  - `GDT64_SMP_BYTES` (macro, line 214) `#define GDT64_SMP_BYTES`
-  - `AP_STUB_ADDR` (macro, line 219) `#define AP_STUB_ADDR`
-  - `GDT64_CODE_SEL` (macro, line 220) `#define GDT64_CODE_SEL`
-  - `GDT64_DATA_SEL` (macro, line 221) `#define GDT64_DATA_SEL`
-  - `GDT64_USER_DATA_SEL` (macro, line 222) `#define GDT64_USER_DATA_SEL`
-  - `GDT64_USER_CODE_SEL` (macro, line 223) `#define GDT64_USER_CODE_SEL`
-  - `GDT64_DESC_NULL` (macro, line 224) `#define GDT64_DESC_NULL`
-  - `GDT64_DESC_CODE` (macro, line 225) `#define GDT64_DESC_CODE`
-  - `GDT64_DESC_DATA` (macro, line 226) `#define GDT64_DESC_DATA`
-  - `GDT64_DESC_UDATA` (macro, line 227) `#define GDT64_DESC_UDATA`
-  - `GDT64_DESC_UCODE` (macro, line 228) `#define GDT64_DESC_UCODE`
-  - `PT_PML4_ADDR` (macro, line 230) `#define PT_PML4_ADDR`
-  - `PT_PDPT_ADDR` (macro, line 231) `#define PT_PDPT_ADDR`
-  - `PT_PD_ADDR` (macro, line 232) `#define PT_PD_ADDR`
-  - `PT_USER0_ADDR` (macro, line 233) `#define PT_USER0_ADDR`
-  - `PT_USER1_ADDR` (macro, line 234) `#define PT_USER1_ADDR`
-  - `PT_ZERO_DWORDS` (macro, line 235) `#define PT_ZERO_DWORDS`
-  - `PT_FLAGS_PRESENT_RW` (macro, line 236) `#define PT_FLAGS_PRESENT_RW`
-  - `PT_FLAGS_PRESENT_RW_PS` (macro, line 237) `#define PT_FLAGS_PRESENT_RW_PS`
-  - `PT_FLAGS_PS` (macro, line 238) `#define PT_FLAGS_PS`
-  - `PT_FLAGS_USER` (macro, line 239) `#define PT_FLAGS_USER`
-  - `PT_FLAGS_PCD` (macro, line 240) `#define PT_FLAGS_PCD`
-  - `PT_FLAGS_PWT` (macro, line 241) `#define PT_FLAGS_PWT`
-  - `PT_FLAGS_NX` (macro, line 242) `#define PT_FLAGS_NX`
-  - `PT_ADDR_MASK` (macro, line 243) `#define PT_ADDR_MASK`
-  - `PT_USER_ENTRY` (macro, line 244) `#define PT_USER_ENTRY`
-  - `PT_USER_NX_ENTRY` (macro, line 245) `#define PT_USER_NX_ENTRY`
-  - `PT_ENTRY_PRESENT` (macro, line 246) `#define PT_ENTRY_PRESENT`
-  - `PT_ENTRY_USER` (macro, line 247) `#define PT_ENTRY_USER`
-  - `SB16_DMA_PT_ENTRY` (macro, line 253) `#define SB16_DMA_PT_ENTRY`
-  - `SB16_DMA_PT_PAGES` (macro, line 254) `#define SB16_DMA_PT_PAGES`
-  - `PT_FLAGS_UNCACHED` (macro, line 259) `#define PT_FLAGS_UNCACHED`
-  - `KMM_DEVICE_PDPT_SLOT` (macro, line 265) `#define KMM_DEVICE_PDPT_SLOT`
-  - `PT_PD_ENTRIES` (macro, line 266) `#define PT_PD_ENTRIES`
-  - `PT_PD_ENTRY_BYTES` (macro, line 267) `#define PT_PD_ENTRY_BYTES`
-  - `PT_PD_PAGE_BYTES` (macro, line 268) `#define PT_PD_PAGE_BYTES`
-  - `PT_PD_INDEX_SHIFT` (macro, line 269) `#define PT_PD_INDEX_SHIFT`
-  - `PT_FILL_START_INDEX` (macro, line 270) `#define PT_FILL_START_INDEX`
-  - `PT_FILL_START_ADDR` (macro, line 271) `#define PT_FILL_START_ADDR`
-  - `PT_FILL_ENTRIES` (macro, line 272) `#define PT_FILL_ENTRIES`
-  - `PT_USER_TABLES_ADDR` (macro, line 292) `#define PT_USER_TABLES_ADDR`
-  - `PT_USER_TABLES_BYTES` (macro, line 293) `#define PT_USER_TABLES_BYTES`
-  - `KASLR_MIN_ADDR` (macro, line 305) `#define KASLR_MIN_ADDR`
-  - `KASLR_ALIGN_SHIFT` (macro, line 306) `#define KASLR_ALIGN_SHIFT`
-  - `KASLR_MAX_UNITS` (macro, line 307) `#define KASLR_MAX_UNITS`
-  - `KASLR_IMG_OFF_1MB` (macro, line 308) `#define KASLR_IMG_OFF_1MB`
-  - `KASLR_IMG_OFF_2MB` (macro, line 309) `#define KASLR_IMG_OFF_2MB`
-  - `KASLR_IMAGE_SPAN` (macro, line 310) `#define KASLR_IMAGE_SPAN`
-  - `CMOS_INDEX_PORT` (macro, line 312) `#define CMOS_INDEX_PORT`
-  - `CMOS_DATA_PORT` (macro, line 313) `#define CMOS_DATA_PORT`
-  - `CMOS_NMI_DISABLE` (macro, line 314) `#define CMOS_NMI_DISABLE`
-  - `CMOS_REG_EXTMEM_LO` (macro, line 316) `#define CMOS_REG_EXTMEM_LO`
-  - `CMOS_REG_EXTMEM_HI` (macro, line 317) `#define CMOS_REG_EXTMEM_HI`
-  - `CMOS_EXTMEM_BASE` (macro, line 318) `#define CMOS_EXTMEM_BASE`
-  - `CMOS_EXTMEM_UNIT` (macro, line 319) `#define CMOS_EXTMEM_UNIT`
-  - `CMOS_REG_SECONDS` (macro, line 320) `#define CMOS_REG_SECONDS`
-  - `CMOS_REG_MINUTES` (macro, line 321) `#define CMOS_REG_MINUTES`
-  - `CMOS_REG_HOURS` (macro, line 322) `#define CMOS_REG_HOURS`
-- Imported by: `arch/x86/ap_entry.S`, `arch/x86/boot/stage1.S`, `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/pcm2.c`, `headers/arch/x86/cpu_setup.h`, `kernel.c`, `kernel/acpi_hw.c`, `kernel/exec.c`, `kernel/mm.c`, `kernel/mm/cow.c`, `kernel/mm/paging.c`, `kernel/sched.c`, `kernel/syscalls.c`, `kernel/vga_fb.c`, `smp.c`
-
-## headers/net/rtl8139.h
-- Doc: rtl_present: rtl8139 NIC driver interface.
-- Layer: utility
-- Language: h
-- Symbols:
-  - `rtl_present` (function, line 18) `int rtl_present(void);`
-  - `rtl_init` (function, line 21) `void rtl_init(void);`
-  - `rtl_send` (function, line 25) `int rtl_send(const unsigned char *frame, unsigned len);`
-  - `net_rx_handle_frame` (function, line 28) `* net_rx_handle_frame (the protocol demux in net.c). */ void rtl_poll(void);`
-  - `rtl_get_mac` (function, line 32) `void rtl_get_mac(unsigned char out[NET_ETH_ALEN]);`
-  - `rtl_iobase` (function, line 35) `unsigned short rtl_iobase(void);`
-  - `rtl_counters` (function, line 38) `void rtl_counters(unsigned int *tx_frames, unsigned int *rx_frames);`
-  - `RTL8139_H` (macro, line 2) `#define RTL8139_H`
-- Depends on: `headers/net.h`
-- Imported by: `net/net.c`, `net/rtl8139.c`
+  - `efi_simple_text_output` (struct, line 72)
+  - `efi_gop` (struct, line 111)
+  - `efi_file` (struct, line 331)
+  - `efi_table_header` (struct, line 56)
+  - `efi_input_key` (struct, line 64)
+  - `efi_pixel_bitmask` (struct, line 85)
+  - `efi_gop_mode_info` (struct, line 92)
+  - `efi_gop_mode` (struct, line 101)
+  - `efi_mem_desc` (struct, line 119)
+  - `efi_boot_services` (struct, line 127)
+  - `efi_config_table` (struct, line 185)
+  - `efi_system_table` (struct, line 190)
+  - `efi_block_io` (struct, line 279)
+  - `efi_block_media` (struct, line 289)
+  - `efi_loaded_image` (struct, line 316)
+  - `efi_sfs` (struct, line 345)
+  - `u64` (type_alias, line 27) `typedef unsigned long long u64;`
+  - `u32` (type_alias, line 29) `typedef unsigned int u32;`
+  - `u16` (type_alias, line 30) `typedef unsigned short u16;`
+  - `u8` (type_alias, line 31) `typedef unsigned char u8;`
+  - `uintn` (type_alias, line 34) `typedef unsigned long uintn;`
+  - `efi_status` (type_alias, line 35) `typedef uintn efi_status;`
+  - `efi_physical_addr` (type_alias, line 37) `typedef u64 efi_physical_addr;`
+  - `efi_virtual_addr` (type_alias, line 38) `typedef u64 efi_virtual_addr;`
+  - `efi_simple_text_output` (type_alias, line 68) `typedef struct efi_simple_text_output efi_simple_text_output;`
+  - `efi_gop` (type_alias, line 109) `typedef struct efi_gop efi_gop;`
+  - `efi_file` (type_alias, line 322) `typedef struct efi_file efi_file;`
+  - `com1_putc` (function, line 216) `static void com1_putc(char c)`
+  - `console_putc` (function, line 226) `static void console_putc(char c)`
+  - `puts_both` (function, line 237) `static void puts_both(const char *s)`
+  - `puts_con` (function, line 248) `static void puts_con(const u16 *s)`
+  - `put_number` (function, line 253) `static void put_number(uintn v)`
+  - `put_hex` (function, line 264) `static void put_hex(u64 v)`
+  - `find_rsdp` (function, line 385) `static u64 find_rsdp(void)`
+  - `w_u16` (function, line 409) `static void w_u16(unsigned long addr, unsigned v)`
+  - `w_u32` (function, line 415) `static void w_u32(unsigned long addr, unsigned long v)`
+  - `w_u64` (function, line 423) `static void w_u64(unsigned long addr, unsigned long long v)`
+  - `halt_with` (function, line 431) `static void halt_with(const char *why)`
+  - `read_memory_map` (function, line 438) `static int read_memory_map(void)`
+  - `range_is_ram` (function, line 449) `static int range_is_ram(u64 start, u64 end)`
+  - `above_kernel` (function, line 466) `static int above_kernel(const void *p)`
+  - `leave_firmware` (function, line 475) `static int leave_firmware(efi_handle image)`
+  - `choose_mode` (function, line 489) `static void choose_mode(efi_gop *gop)`
+  - `boot_kernel` (function, line 513) `static void boot_kernel(unsigned long src, unsigned long len)`
+  - `efi_main` (function, line 555) `efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)`
+  - `EFIABI` (macro, line 49) `#define EFIABI`
+  - `EFIABI` (macro, line 51) `#define EFIABI`
+  - `EFI_SUCCESS` (macro, line 54) `#define EFI_SUCCESS`
+  - `COM1_POLLS` (macro, line 214) `#define COM1_POLLS`
+  - `EFI_LOADER_DATA` (macro, line 311) `#define EFI_LOADER_DATA`
+  - `EFI_FILE_MODE_READ` (macro, line 312) `#define EFI_FILE_MODE_READ`
+  - `EFI_BUFFER_TOO_SMALL` (macro, line 313) `#define EFI_BUFFER_TOO_SMALL`
+  - `UEFI_KERNEL_MAX` (macro, line 314) `#define UEFI_KERNEL_MAX`
+  - `UBOOT_LOW_START` (macro, line 361) `#define UBOOT_LOW_START`
+  - `UBOOT_LOW_END` (macro, line 362) `#define UBOOT_LOW_END`
+  - `UBOOT_EXIT_TRIES` (macro, line 363) `#define UBOOT_EXIT_TRIES`
+  - `UBOOT_MIN_W` (macro, line 364) `#define UBOOT_MIN_W`
+  - `UBOOT_MIN_H` (macro, line 365) `#define UBOOT_MIN_H`
+  - `UBOOT_MAX_W` (macro, line 366) `#define UBOOT_MAX_W`
+  - `UBOOT_MAX_H` (macro, line 367) `#define UBOOT_MAX_H`
+  - `GOP_FORMAT_BGR` (macro, line 368) `#define GOP_FORMAT_BGR`
+  - `UBOOT_KERN_SPAN` (macro, line 369) `#define UBOOT_KERN_SPAN`
+  - `UBOOT_GDT` (macro, line 370) `#define UBOOT_GDT`
+- Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/boot/uefi_tramp.h`
 
 ## progs/doomedit/doomedit.c
 - Doc: tile map editor that builds playable Doom PWADs.
@@ -363,7 +192,256 @@ Pages: [KB_misc.md](KB_misc.md), [KB_misc_p2.md](KB_misc_p2.md), [KB_misc_p3.md]
   - `DMAP_TOOL_RECT` (macro, line 114) `#define DMAP_TOOL_RECT`
   - `DMAP_TOOL_FILL` (macro, line 115) `#define DMAP_TOOL_FILL`
   - `DMAP_BRUSH_COUNT` (macro, line 230) `#define DMAP_BRUSH_COUNT`
-- Depends on: `kernel/string.c`, `progs/minios_abi.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
+
+## progs/minicraft/minicraft.c
+- Doc: Minecraft-like voxel walker for MiniOS (ring 3, static ELF).
+- Layer: utility
+- Language: c
+- Symbols:
+  - `Recipe` (struct, line 217)
+  - `Pig` (struct, line 296)
+  - `RayHit` (struct, line 1651)
+  - `SaveHeaderV3` (struct, line 2879)
+  - `SaveHeader` (struct, line 2893)
+  - `ChunkHeader` (struct, line 2908)
+  - `best_tool_for` (function, line 232) `static int best_tool_for(unsigned char b)`
+  - `break_time_ms` (function, line 251) `static long break_time_ms(unsigned char b, int tool)`
+  - `break_beep_for` (function, line 276) `static long break_beep_for(unsigned char b)`
+  - `mc_toggle_zoom` (function, line 317) `static void mc_toggle_zoom(void)`
+  - `s_time_ms` (function, line 338) `static long s_time_ms(void)`
+  - `s_kbd` (function, line 343) `static long s_kbd(void)`
+  - `s_kbd_raw` (function, line 348) `static long s_kbd_raw(long on)`
+  - `s_getc_raw` (function, line 360) `static long s_getc_raw(void)`
+  - `ser_get` (function, line 374) `static long ser_get(void)`
+  - `ser_unget` (function, line 387) `static void ser_unget(unsigned char b)`
+  - `menu_ser_key` (function, line 392) `static long menu_ser_key(long b)`
+  - `kbd_drain` (function, line 429) `static void kbd_drain(void)`
+  - `s_vga` (function, line 434) `static long s_vga(long on)`
+  - `s_pal` (function, line 439) `static long s_pal(const unsigned char *p)`
+  - `s_present` (function, line 444) `static long s_present(void)`
+  - `s_title` (function, line 449) `static long s_title(const char *t)`
+  - `s_mouse` (function, line 454) `static long s_mouse(int *m)`
+  - `s_zoom` (function, line 459) `static long s_zoom(long on)`
+  - `s_yield` (function, line 464) `static void s_yield(void)`
+  - `s_pcspk_init` (function, line 469) `static long s_pcspk_init(void)`
+  - `__attribute__` (function, line 474) `static long __attribute__((unused)) s_tone(long f)`
+  - `beep` (function, line 479) `static void beep(long freq, long dur_ms)`
+  - `pal_set` (function, line 498) `static void pal_set(int i, int r, int g, int b)`
+  - `build_palette` (function, line 504) `static void build_palette(void)`
+  - `in_world` (function, line 563) `static int in_world(int x, int y, int z)`
+  - `chunk_of` (function, line 578) `static int chunk_of(int v)`
+  - `chunk_local` (function, line 582) `static int chunk_local(int v)`
+  - `chunk_lidx` (function, line 587) `static int chunk_lidx(int lx, int ly, int z)`
+  - `chunk_find` (function, line 593) `static int chunk_find(int cx, int cy)`
+  - `world_max_recompute` (function, line 607) `static void world_max_recompute(void)`
+  - `chunk_evict_slot` (function, line 616) `static int chunk_evict_slot(int cx, int cy)`
+  - `chunk_ensure` (function, line 636) `static int chunk_ensure(int cx, int cy)`
+  - `chunk_build_meta` (function, line 659) `static void chunk_build_meta(int slot)`
+  - `col_recompute` (function, line 704) `static void col_recompute(int x, int y)`
+  - `col_top_at` (function, line 729) `static int col_top_at(int x, int y)`
+  - `light_recompute_col` (function, line 736) `static void light_recompute_col(int x, int y)`
+  - `get_b` (function, line 765) `static unsigned char get_b(int x, int y, int z)`
+  - `set_b` (function, line 775) `static void set_b(int x, int y, int z, unsigned char b)`
+  - `set_b_raw` (function, line 791) `static void set_b_raw(int x, int y, int z, unsigned char b)`
+  - `sky_light` (function, line 802) `static float sky_light(int x, int y, int z)`
+  - `is_solid` (function, line 812) `static int is_solid(unsigned char b)`
+  - `in_water_at` (function, line 815) `static int in_water_at(float x, float y, float z)`
+  - `is_visible` (function, line 820) `static int is_visible(unsigned char b)`
+  - `hash2` (function, line 824) `static unsigned int hash2(int x, int y)`
+  - `hash2_seed` (function, line 831) `static unsigned int hash2_seed(int x, int y, unsigned int seed)`
+  - `mc_smoothstep` (function, line 840) `static float mc_smoothstep(float t)`
+  - `biome_fdiv` (function, line 847) `static int biome_fdiv(int v, int c)`
+  - `voro_site` (function, line 862) `static void voro_site(int cx, int cy, unsigned int seed, int cell,
+    int *sx, int *sy)`
+  - `biome_voro` (function, line 870) `static int biome_voro(int x, int y, unsigned int seed, int cell,
+    int ox, int oy, unsigned int...`
+  - `biome_desert` (function, line 894) `static int biome_desert(int x, int y, unsigned int seed)`
+  - `biome_snow` (function, line 898) `static int biome_snow(int x, int y, unsigned int seed)`
+  - `is_cave` (function, line 902) `static int is_cave(int x, int y, int z, unsigned int seed)`
+  - `ground_h_seed` (function, line 910) `static int ground_h_seed(int x, int y, unsigned int seed)`
+  - `inv_add` (function, line 932) `static int inv_add(int b, int n)`
+  - `inv_remove` (function, line 946) `static int inv_remove(int b, int n)`
+  - `decorate_column` (function, line 996) `static void decorate_column(int x, int y, unsigned int seed)`
+  - `gen_terrain_chunk` (function, line 1035) `static void gen_terrain_chunk(int slot)`
+  - `decorate_chunk` (function, line 1044) `static void decorate_chunk(int slot)`
+  - `ensure_around_px` (function, line 1057) `static void ensure_around_px(float px, float py)`
+  - `ensure_around` (function, line 1091) `static void ensure_around(void)`
+  - `new_world` (function, line 1096) `static void new_world(unsigned int seed)`
+  - `mob_spawn_one` (function, line 1192) `static void mob_spawn_one(Pig *m, int id, int hp, long now)`
+  - `pig_collides` (function, line 1244) `static int pig_collides(float x, float y, float z)`
+  - `creeper_explode` (function, line 1258) `static void creeper_explode(Pig *c, long now)`
+  - `creep_sense` (function, line 1326) `static void creep_sense(Pig *c, float *pdx, float *pdy, float *pdz, float *pd3)`
+  - `creep_has_los` (function, line 1338) `static int creep_has_los(Pig *c)`
+  - `creep_separate` (function, line 1362) `static void creep_separate(Pig *p, int id, float dt)`
+  - `tick_mob` (function, line 1387) `static void tick_mob(Pig *p, int id, float dt, long now)`
+  - `tick_pigs` (function, line 1513) `static void tick_pigs(float dt, long now)`
+  - `face_color` (function, line 1521) `static unsigned char face_color(unsigned char b, int face)`
+  - `sky_color` (function, line 1570) `static unsigned char sky_color(float dz, float sun_dot, int x, int y, float tsec)`
+  - `shade_block` (function, line 1603) `static unsigned char shade_block(unsigned char b, int face, int bx, int by, int bz,
+             ...`
+  - `cast_ray` (function, line 1660) `static RayHit cast_ray(float ox, float oy, float oz, float dx, float dy, float dz, float maxd)`
+  - `eye_z` (function, line 1751) `static float eye_z(void)`
+  - `mc_glyph` (function, line 1818) `static int mc_glyph(char ch)`
+  - `mc_pixel` (function, line 1826) `static void mc_pixel(int x, int y, unsigned char c)`
+  - `mc_text` (function, line 1832) `static void mc_text(int x, int y, const char *s, unsigned char fg)`
+  - `mc_text_bg` (function, line 1845) `static void mc_text_bg(int x, int y, const char *s, unsigned char fg, unsigned char bg)`
+  - `mc_block_name` (function, line 1858) `static const char *mc_block_name(unsigned char b)`
+  - `mc_facing` (function, line 1878) `static char mc_facing(void)`
+  - `cam_build` (function, line 1893) `static void cam_build(void)`
+  - `render_terrain` (function, line 1911) `static void render_terrain(RayHit tgt, float cyaw, float syaw, float cpit,
+                      ...`
+  - `mob_pixel` (function, line 1946) `static unsigned char mob_pixel(Pig *m, int id, int px, int py, int x0, int x1, int y0, int y1)`
+  - `render_mob_array` (function, line 1980) `static void render_mob_array(Pig *arr, int n, float fx, float fy, float fz,
+    float rx, float r...`
+  - `render_pigs` (function, line 2031) `static void render_pigs(float cyaw, float syaw, float cpit, float spit, float ez)`
+  - `render_frame` (function, line 2039) `static void render_frame(void)`
+  - `sc_hist_push` (function, line 2152) `static void sc_hist_push(unsigned char b)`
+  - `poll_kbd` (function, line 2163) `static void poll_kbd(void)`
+  - `player_collides` (function, line 2356) `static int player_collides(float x, float y, float z)`
+  - `move_x` (function, line 2380) `static void move_x(float nx)`
+  - `move_y` (function, line 2385) `static void move_y(float ny)`
+  - `move_z_abs` (function, line 2390) `static MoveResult move_z_abs(float nz)`
+  - `block_intersects_player` (function, line 2405) `static int block_intersects_player(int bx, int by, int bz)`
+  - `try_autostep` (function, line 2414) `static void try_autostep(float tx, float ty)`
+  - `hurt` (function, line 2425) `static void hurt(int dmg, const char *why)`
+  - `tick_player` (function, line 2450) `static void tick_player(float dt)`
+  - `tick_water` (function, line 2549) `static void tick_water(long now)`
+  - `tick_hunger` (function, line 2597) `static void tick_hunger(long now)`
+  - `goal_text` (function, line 2609) `static const char *goal_text(void)`
+  - `tick_goals` (function, line 2620) `static void tick_goals(void)`
+  - `tick_discover` (function, line 2631) `static void tick_discover(long now)`
+  - `tick_interact` (function, line 2669) `static void tick_interact(void)`
+  - `mc_crc32` (function, line 2920) `static uint32_t mc_crc32(const void *data, size_t len, uint32_t crc)`
+  - `save_compute_crc` (function, line 2933) `static uint32_t save_compute_crc(const SaveHeader *hd)`
+  - `chunk_path` (function, line 2939) `static void chunk_path(int cx, int cy, char *out, size_t n)`
+  - `save_chunk_file` (function, line 2943) `static int save_chunk_file(int slot)`
+  - `load_chunk_file` (function, line 2975) `static int load_chunk_file(int slot, int cx, int cy)`
+  - `save_validate_loaded` (function, line 3057) `static int save_validate_loaded(void)`
+  - `load_reset_runtime` (function, line 3076) `static void load_reset_runtime(void)`
+  - `carve_blob` (function, line 3109) `static void carve_blob(const unsigned char *blob)`
+  - `load_world_legacy` (function, line 3138) `static int load_world_legacy(FILE *f)`
+  - `load_apply_player` (function, line 3176) `static void load_apply_player(const SaveHeader *hd)`
+  - `load_world_v3` (function, line 3195) `static int load_world_v3(FILE *f, SaveHeader *hd)`
+  - `load_world_v2` (function, line 3235) `static int load_world_v2(FILE *f, SaveHeader *hd)`
+  - `load_world` (function, line 3272) `static int load_world(void)`
+  - `selftest` (function, line 3346) `static int selftest(void)`
+  - `census` (function, line 3607) `static int census(void)`
+  - `dumpstats` (function, line 3671) `static int dumpstats(void)`
+  - `title_menu` (function, line 3755) `static int title_menu(int have_save, int *seed_io)`
+  - `pause_menu` (function, line 3923) `static int pause_menu(int *seed_io)`
+  - `main` (function, line 4096) `int main(int argc, char **argv)`
+  - `save_world` (function, line 331) `static int save_world(void);`
+  - `MC_H` (macro, line 35) `#define MC_H`
+  - `MC_CHUNK` (macro, line 36) `#define MC_CHUNK`
+  - `MC_LOAD_R` (macro, line 37) `#define MC_LOAD_R`
+  - `MC_CHUNKS` (macro, line 38) `#define MC_CHUNKS`
+  - `MC_CVOL` (macro, line 39) `#define MC_CVOL`
+  - `MC_COLS` (macro, line 40) `#define MC_COLS`
+  - `FB_W` (macro, line 42) `#define FB_W`
+  - `FB_H` (macro, line 43) `#define FB_H`
+  - `BACKBUF` (macro, line 46) `#define BACKBUF`
+  - `BACKBUF` (macro, line 48) `#define BACKBUF`
+  - `SAVE_PATH` (macro, line 51) `#define SAVE_PATH`
+  - `SAVE_TMP_PATH` (macro, line 52) `#define SAVE_TMP_PATH`
+  - `MC_SAVE_MAGIC` (macro, line 53) `#define MC_SAVE_MAGIC`
+  - `MC_SAVE_VERSION` (macro, line 54) `#define MC_SAVE_VERSION`
+  - `MC_SAVE_CRC_SEED` (macro, line 55) `#define MC_SAVE_CRC_SEED`
+  - `MC_CHUNK_MAGIC` (macro, line 56) `#define MC_CHUNK_MAGIC`
+  - `MC_CHUNK_VERSION` (macro, line 57) `#define MC_CHUNK_VERSION`
+  - `MC_EYE` (macro, line 60) `#define MC_EYE`
+  - `MC_GRAV` (macro, line 61) `#define MC_GRAV`
+  - `MC_JUMP` (macro, line 62) `#define MC_JUMP`
+  - `MC_MAXFALL` (macro, line 63) `#define MC_MAXFALL`
+  - `MC_SPEED` (macro, line 64) `#define MC_SPEED`
+  - `MC_FLY_SPEED` (macro, line 65) `#define MC_FLY_SPEED`
+  - `MC_SPRINT` (macro, line 66) `#define MC_SPRINT`
+  - `MC_MOUSE` (macro, line 67) `#define MC_MOUSE`
+  - `MC_REACH` (macro, line 68) `#define MC_REACH`
+  - `MC_VIEW` (macro, line 69) `#define MC_VIEW`
+  - `MC_DDA_STEPS` (macro, line 70) `#define MC_DDA_STEPS`
+  - `MC_BREAK_MS` (macro, line 71) `#define MC_BREAK_MS`
+  - `MC_BREAK_GRACE_MS` (macro, line 72) `#define MC_BREAK_GRACE_MS`
+  - `MC_PLACE_MS` (macro, line 73) `#define MC_PLACE_MS`
+  - `MC_WATER_GRAV` (macro, line 74) `#define MC_WATER_GRAV`
+  - `MC_WATER_SINK` (macro, line 75) `#define MC_WATER_SINK`
+  - `MC_WATER_SWIM` (macro, line 76) `#define MC_WATER_SWIM`
+  - `MC_INV_MAX` (macro, line 77) `#define MC_INV_MAX`
+  - `MC_PITCH_MAX` (macro, line 78) `#define MC_PITCH_MAX`
+  - `MC_AUTOSTEP` (macro, line 79) `#define MC_AUTOSTEP`
+  - `MC_HP_MAX` (macro, line 80) `#define MC_HP_MAX`
+  - `MC_PIGS` (macro, line 81) `#define MC_PIGS`
+  - `MC_CREEPS_MAX` (macro, line 82) `#define MC_CREEPS_MAX`
+  - `MC_CREEPS_DEF` (macro, line 83) `#define MC_CREEPS_DEF`
+  - `MC_CREEP_HP` (macro, line 84) `#define MC_CREEP_HP`
+  - `MC_FUSE_MS` (macro, line 85) `#define MC_FUSE_MS`
+  - `MC_BOOM_R` (macro, line 86) `#define MC_BOOM_R`
+  - `MC_CREEP_SENSE` (macro, line 89) `#define MC_CREEP_SENSE`
+  - `MC_CREEP_DZ_MAX` (macro, line 90) `#define MC_CREEP_DZ_MAX`
+  - `MC_CREEP_FUSE_D` (macro, line 91) `#define MC_CREEP_FUSE_D`
+  - `MC_CREEP_DEFUSE_D` (macro, line 92) `#define MC_CREEP_DEFUSE_D`
+  - `MC_RESPAWN_MS` (macro, line 99) `#define MC_RESPAWN_MS`
+  - `MC_CREEP_NIGHT_MS` (macro, line 100) `#define MC_CREEP_NIGHT_MS`
+  - `MC_PIG_DAY_MS` (macro, line 101) `#define MC_PIG_DAY_MS`
+  - `MC_NIGHT_LIGHT` (macro, line 102) `#define MC_NIGHT_LIGHT`
+  - `MC_CREEP_SEP_D` (macro, line 103) `#define MC_CREEP_SEP_D`
+  - `MC_PORK_HEAL` (macro, line 104) `#define MC_PORK_HEAL`
+  - `MC_HUNGER_MAX` (macro, line 105) `#define MC_HUNGER_MAX`
+  - `MC_HUNGER_MS` (macro, line 106) `#define MC_HUNGER_MS`
+  - `MC_PIG_HP` (macro, line 107) `#define MC_PIG_HP`
+  - `MC_PIG_HURT_MS` (macro, line 108) `#define MC_PIG_HURT_MS`
+  - `MC_DAY_MS` (macro, line 109) `#define MC_DAY_MS`
+  - `MC_SAVE_SECS` (macro, line 110) `#define MC_SAVE_SECS`
+  - `MC_BAYER_N` (macro, line 111) `#define MC_BAYER_N`
+  - `MC_H_BASE` (macro, line 112) `#define MC_H_BASE`
+  - `MC_H_WT_DET` (macro, line 113) `#define MC_H_WT_DET`
+  - `MC_H_WT_MID` (macro, line 114) `#define MC_H_WT_MID`
+  - `MC_H_WT_COARSE` (macro, line 115) `#define MC_H_WT_COARSE`
+  - `SC_ESC` (macro, line 118) `#define SC_ESC`
+  - `SC_1` (macro, line 119) `#define SC_1`
+  - `SC_9` (macro, line 120) `#define SC_9`
+  - `SC_Q` (macro, line 121) `#define SC_Q`
+  - `SC_W` (macro, line 122) `#define SC_W`
+  - `SC_E` (macro, line 123) `#define SC_E`
+  - `SC_R` (macro, line 124) `#define SC_R`
+  - `SC_T` (macro, line 125) `#define SC_T`
+  - `SC_U` (macro, line 126) `#define SC_U`
+  - `SC_I` (macro, line 127) `#define SC_I`
+  - `SC_O` (macro, line 128) `#define SC_O`
+  - `SC_P` (macro, line 129) `#define SC_P`
+  - `SC_J` (macro, line 130) `#define SC_J`
+  - `SC_A` (macro, line 131) `#define SC_A`
+  - `SC_S` (macro, line 132) `#define SC_S`
+  - `SC_D` (macro, line 133) `#define SC_D`
+  - `SC_F` (macro, line 134) `#define SC_F`
+  - `SC_G` (macro, line 135) `#define SC_G`
+  - `SC_K` (macro, line 136) `#define SC_K`
+  - `SC_L` (macro, line 137) `#define SC_L`
+  - `SC_C` (macro, line 138) `#define SC_C`
+  - `SC_V` (macro, line 139) `#define SC_V`
+  - `SC_B` (macro, line 140) `#define SC_B`
+  - `SC_N` (macro, line 141) `#define SC_N`
+  - `SC_ENTER` (macro, line 142) `#define SC_ENTER`
+  - `SC_BACK` (macro, line 143) `#define SC_BACK`
+  - `SC_0` (macro, line 144) `#define SC_0`
+  - `MC_SEED_MAX` (macro, line 145) `#define MC_SEED_MAX`
+  - `MC_KBD_SEQ_SPINS` (macro, line 146) `#define MC_KBD_SEQ_SPINS`
+  - `SC_SPACE` (macro, line 147) `#define SC_SPACE`
+  - `SC_LSHIFT` (macro, line 148) `#define SC_LSHIFT`
+  - `SC_RSHIFT` (macro, line 149) `#define SC_RSHIFT`
+  - `SC_CTRL` (macro, line 150) `#define SC_CTRL`
+  - `EXT_UP` (macro, line 151) `#define EXT_UP`
+  - `EXT_DOWN` (macro, line 152) `#define EXT_DOWN`
+  - `EXT_LEFT` (macro, line 153) `#define EXT_LEFT`
+  - `EXT_RIGHT` (macro, line 154) `#define EXT_RIGHT`
+  - `EXT_F11` (macro, line 155) `#define EXT_F11`
+  - `MOB_PIG` (macro, line 309) `#define MOB_PIG`
+  - `MOB_CREEP` (macro, line 310) `#define MOB_CREEP`
+  - `SER_STASH_CAP` (macro, line 370) `#define SER_STASH_CAP`
+  - `MC_VORO_DESERT_CELL` (macro, line 859) `#define MC_VORO_DESERT_CELL`
+  - `MC_VORO_SNOW_CELL` (macro, line 860) `#define MC_VORO_SNOW_CELL`
+  - `MC_LEGACY_WORLD` (macro, line 2917) `#define MC_LEGACY_WORLD`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`, `progs/minios_call.h`
 
 
 Next: [KB_misc_p2.md](KB_misc_p2.md)

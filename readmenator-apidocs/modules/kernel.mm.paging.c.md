@@ -32,16 +32,16 @@ flowchart LR
     n_kernel_mm_paging_c__mm_copy_user_page(["mm_copy_user_page"])
     n_kernel_mm_paging_c__pt_free_user(["pt_free_user"])
     n_kernel_mm_paging_c__mm_setup_protections(["mm_setup_protections"])
+    n_headers_arch_x86_mmu_ops_h__arch_tlb_flush_all["mmu_ops.arch_tlb_flush_all"]
     n_headers_arch_x86_msr_h__rdmsr["msr.rdmsr"]
     n_headers_arch_x86_msr_h__wrmsr["msr.wrmsr"]
+    n_headers_vga_fb_h__fb_user_bytes["vga_fb.fb_user_bytes"]
+    n_headers_vga_fb_h__vga_fb_clamp_mode["vga_fb.vga_fb_clamp_mode"]
     n_kernel_mm_paging_c__coherent(["coherent"])
+    n_headers_arch_x86_mmu_ops_h__arch_mem_fence["mmu_ops.arch_mem_fence"]
+    n_headers_arch_x86_mmu_ops_h__arch_tlb_flush_page["mmu_ops.arch_tlb_flush_page"]
     n_headers_kernel_h__kmm_make_uncached["kernel.kmm_make_uncached"]
     n_headers_kernel_h__ALIGN_UP["kernel.ALIGN_UP"]
-    n_headers_kernel_h__mm_user_map_page["kernel.mm_user_map_page"]
-    n_headers_spinlock_h__spin_lock_irqsave["spinlock.spin_lock_irqsave"]
-    n_headers_spinlock_h__spin_unlock_irqrestore["spinlock.spin_unlock_irqrestore"]
-    n_headers_kernel_h__mm_file_range_release["kernel.mm_file_range_release"]
-    n_headers_pcache_h__pcache_owns_phys["pcache.pcache_owns_phys"]
     n_kernel_mm_paging_c__KMM_DEVICE_FLAGS --> n_kernel_mm_paging_c__pt_page_alloc
     n_kernel_mm_paging_c__mm_user_set_exec --> n_kernel_mm_paging_c__mm_user_pte_update
     n_kernel_mm_paging_c__pt_clone_user --> n_kernel_mm_paging_c__pt_page_alloc
@@ -56,16 +56,16 @@ flowchart LR
     n_kernel_mm_paging_c__mm_file_break --> n_kernel_mm_paging_c__pt_page_free
     n_kernel_mm_paging_c__mm_copy_user_page --> n_kernel_mm_paging_c__mm_user_ensure_page
     n_kernel_mm_paging_c__pt_free_user --> n_kernel_mm_paging_c__pt_page_free
+    n_kernel_mm_paging_c__mm_setup_protections -.-> n_headers_arch_x86_mmu_ops_h__arch_tlb_flush_all
     n_kernel_mm_paging_c__mm_setup_protections -.-> n_headers_arch_x86_msr_h__rdmsr
     n_kernel_mm_paging_c__mm_setup_protections -.-> n_headers_arch_x86_msr_h__wrmsr
+    n_kernel_mm_paging_c__mm_setup_protections -.-> n_headers_vga_fb_h__fb_user_bytes
+    n_kernel_mm_paging_c__mm_setup_protections -.-> n_headers_vga_fb_h__vga_fb_clamp_mode
+    n_kernel_mm_paging_c__coherent -.-> n_headers_arch_x86_mmu_ops_h__arch_mem_fence
+    n_kernel_mm_paging_c__coherent -.-> n_headers_arch_x86_mmu_ops_h__arch_tlb_flush_page
     n_kernel_mm_paging_c__coherent -.-> n_headers_kernel_h__kmm_make_uncached
+    n_kernel_mm_paging_c__mm_user_set_exec -.-> n_headers_arch_x86_mmu_ops_h__arch_tlb_flush_all
     n_kernel_mm_paging_c__mm_user_set_exec -.-> n_headers_kernel_h__ALIGN_UP
-    n_kernel_mm_paging_c__honest -.-> n_headers_kernel_h__mm_user_map_page
-    n_kernel_mm_paging_c__mm_anon_fault -.-> n_headers_spinlock_h__spin_lock_irqsave
-    n_kernel_mm_paging_c__mm_anon_fault -.-> n_headers_spinlock_h__spin_unlock_irqrestore
-    n_kernel_mm_paging_c__PTE -.-> n_headers_kernel_h__mm_file_range_release
-    n_kernel_mm_paging_c__PTE -.-> n_headers_pcache_h__pcache_owns_phys
-    n_kernel_mm_paging_c__PTE -.-> n_headers_spinlock_h__spin_lock_irqsave
 ```
 
 ## Functions
@@ -74,7 +74,7 @@ flowchart LR
 
 ### `mm_setup_protections`
 
-`function` | [kernel/mm/paging.c:41](../../kernel/mm/paging.c#L41)
+`function` | [kernel/mm/paging.c:93](../../kernel/mm/paging.c#L93)
 
 ```c
 void mm_setup_protections(void)
@@ -82,9 +82,9 @@ void mm_setup_protections(void)
 
 ========== Page table helpers (kernel/mm/paging.c) ==========
 
-> **Inherited:** Documentation from [`mm_setup_protections`](#mm_setup_protections) (headers/kernel.h:720).
+> **Inherited:** Documentation from [`mm_setup_protections`](#mm_setup_protections) (headers/kernel.h:685).
 
-*Calls:* [`rdmsr`](headers.arch.x86.msr.h.md#rdmsr), [`wrmsr`](headers.arch.x86.msr.h.md#wrmsr)
+*Calls:* [`arch_tlb_flush_all`](headers.arch.x86.mmu_ops.h.md#arch_tlb_flush_all), [`rdmsr`](headers.arch.x86.msr.h.md#rdmsr), [`wrmsr`](headers.arch.x86.msr.h.md#wrmsr), [`fb_user_bytes`](headers.vga_fb.h.md#fb_user_bytes), [`vga_fb_clamp_mode`](headers.vga_fb.h.md#vga_fb_clamp_mode)
 
 ---
 
@@ -92,7 +92,7 @@ void mm_setup_protections(void)
 
 ### `coherent`
 
-`function` | [kernel/mm/paging.c:245](../../kernel/mm/paging.c#L245)
+`function` | [kernel/mm/paging.c:301](../../kernel/mm/paging.c#L301)
 
 ```c
 * coherent (and an emulator that does not snoop the guest's caches) reads * stale zeros out of a write-back line, which looks like a device that never * answers. * * Refusals mirror kmm_map_device. Returns 1 on success, 0 on refusal, in * which case nothing is changed. */ int kmm_make_uncached(unsigned long phys, unsigned long len)
@@ -106,7 +106,7 @@ void mm_setup_protections(void)
 
 **Returns:** `*`
 
-*Calls:* [`kmm_make_uncached`](headers.kernel.h.md#kmm_make_uncached)
+*Calls:* [`arch_mem_fence`](headers.arch.x86.mmu_ops.h.md#arch_mem_fence), [`arch_tlb_flush_page`](headers.arch.x86.mmu_ops.h.md#arch_tlb_flush_page), [`kmm_make_uncached`](headers.kernel.h.md#kmm_make_uncached)
 
 ---
 
@@ -114,7 +114,7 @@ void mm_setup_protections(void)
 
 ### `mm_user_pte_update`
 
-`function` | [kernel/mm/paging.c:376](../../kernel/mm/paging.c#L376)
+`function` | [kernel/mm/paging.c:432](../../kernel/mm/paging.c#L432)
 
 ```c
 void mm_user_pte_update(unsigned long vaddr, int exec, unsigned long cr3)
@@ -136,7 +136,7 @@ void mm_user_pte_update(unsigned long vaddr, int exec, unsigned long cr3)
 
 ### `mm_user_set_exec`
 
-`function` | [kernel/mm/paging.c:396](../../kernel/mm/paging.c#L396)
+`function` | [kernel/mm/paging.c:452](../../kernel/mm/paging.c#L452)
 
 ```c
 void mm_user_set_exec(unsigned long start, unsigned long end, unsigned long cr3)
@@ -150,7 +150,7 @@ void mm_user_set_exec(unsigned long start, unsigned long end, unsigned long cr3)
 | `end` | `unsigned long` |  |  |
 | `cr3` | `unsigned long` |  |  |
 
-*Calls:* [`ALIGN_UP`](headers.kernel.h.md#align_up), [`mm_user_pte_update`](#mm_user_pte_update)
+*Calls:* [`arch_tlb_flush_all`](headers.arch.x86.mmu_ops.h.md#arch_tlb_flush_all), [`ALIGN_UP`](headers.kernel.h.md#align_up), [`mm_user_pte_update`](#mm_user_pte_update)
 
 ---
 
@@ -158,7 +158,7 @@ void mm_user_set_exec(unsigned long start, unsigned long end, unsigned long cr3)
 
 ### `pt_page_owned`
 
-`function` | [kernel/mm/paging.c:425](../../kernel/mm/paging.c#L425)
+`function` | [kernel/mm/paging.c:481](../../kernel/mm/paging.c#L481)
 
 ```c
 int pt_page_owned(unsigned long phys)
@@ -182,7 +182,7 @@ int pt_page_owned(unsigned long phys)
 
 ### `pt_page_alloc`
 
-`function` | [kernel/mm/paging.c:432](../../kernel/mm/paging.c#L432)
+`function` | [kernel/mm/paging.c:488](../../kernel/mm/paging.c#L488)
 
 ```c
 void *pt_page_alloc(void)
@@ -198,7 +198,7 @@ void *pt_page_alloc(void)
 
 ### `pt_page_free`
 
-`function` | [kernel/mm/paging.c:451](../../kernel/mm/paging.c#L451)
+`function` | [kernel/mm/paging.c:507](../../kernel/mm/paging.c#L507)
 
 ```c
 void pt_page_free(void *ptr)
@@ -218,7 +218,7 @@ void pt_page_free(void *ptr)
 
 ### `pt_clone_user`
 
-`function` | [kernel/mm/paging.c:460](../../kernel/mm/paging.c#L460)
+`function` | [kernel/mm/paging.c:516](../../kernel/mm/paging.c#L516)
 
 ```c
 uint64_t pt_clone_user(uint64_t parent_cr3)
@@ -234,9 +234,9 @@ uint64_t pt_clone_user(uint64_t parent_cr3)
 
 **Returns:** `uint64_t`
 
-> **Inherited:** Documentation from [`pt_clone_user`](#pt_clone_user) (headers/sched.h:526).
+> **Inherited:** Documentation from [`pt_clone_user`](#pt_clone_user) (headers/sched.h:524).
 
-*Calls:* [`pt_page_alloc`](#pt_page_alloc), [`pt_page_free`](#pt_page_free)
+*Calls:* [`fb_user_bytes`](headers.vga_fb.h.md#fb_user_bytes), [`pt_page_alloc`](#pt_page_alloc), [`pt_page_free`](#pt_page_free)
 
 ---
 
@@ -244,7 +244,7 @@ uint64_t pt_clone_user(uint64_t parent_cr3)
 
 ### `pt_clone_user_empty`
 
-`function` | [kernel/mm/paging.c:608](../../kernel/mm/paging.c#L608)
+`function` | [kernel/mm/paging.c:654](../../kernel/mm/paging.c#L654)
 
 ```c
 unsigned long pt_clone_user_empty(void)
@@ -264,7 +264,7 @@ Returns PML4 phys (usable as CR3), or 0 on OOM. No user data page is mapped.
 
 ### `mm_user_ensure_page`
 
-`function` | [kernel/mm/paging.c:665](../../kernel/mm/paging.c#L665)
+`function` | [kernel/mm/paging.c:711](../../kernel/mm/paging.c#L711)
 
 ```c
 int mm_user_ensure_page(unsigned long cr3, unsigned long va)
@@ -293,7 +293,7 @@ Returns 0 on success, -1 on OOM or when va leaves the user window.
 
 ### `honest`
 
-`function` | [kernel/mm/paging.c:695](../../kernel/mm/paging.c#L695)
+`function` | [kernel/mm/paging.c:741](../../kernel/mm/paging.c#L741)
 
 ```c
 * and invlpg keeps the local TLB honest (cross-CPU shootdown rides * the documented T5 follow-up, same as the CoW path). The file * fault populate and the file CoW-break own this: no anonymous * caller should bypass ensure_page through it. Returns 0 mapped, * -1 refused. */ int mm_user_map_page(unsigned long cr3, unsigned long va, unsigned long phys, int write, int exec)
@@ -308,7 +308,7 @@ Returns 0 on success, -1 on OOM or when va leaves the user window.
 
 **Returns:** `* and invlpg keeps the TLB`
 
-*Calls:* [`mm_user_map_page`](headers.kernel.h.md#mm_user_map_page), [`pt_page_alloc`](#pt_page_alloc)
+*Calls:* [`arch_tlb_flush_page`](headers.arch.x86.mmu_ops.h.md#arch_tlb_flush_page), [`mm_user_map_page`](headers.kernel.h.md#mm_user_map_page), [`pt_page_alloc`](#pt_page_alloc)
 
 ---
 
@@ -316,7 +316,7 @@ Returns 0 on success, -1 on OOM or when va leaves the user window.
 
 ### `mm_demand_pte`
 
-`function` | [kernel/mm/paging.c:744](../../kernel/mm/paging.c#L744)
+`function` | [kernel/mm/paging.c:790](../../kernel/mm/paging.c#L790)
 
 ```c
 unsigned long mm_demand_pte(unsigned long prot)
@@ -338,7 +338,7 @@ Encode a Linux prot as a demand-paging reservation PTE.
 
 ### `mm_anon_fault`
 
-`function` | [kernel/mm/paging.c:819](../../kernel/mm/paging.c#L819)
+`function` | [kernel/mm/paging.c:865](../../kernel/mm/paging.c#L865)
 
 ```c
 int mm_anon_fault(unsigned long cr3, unsigned long va, int write)
@@ -358,7 +358,7 @@ Returns 0 when mapped or when another CPU mapped it first (the faulting access r
 
 **Returns:** `int`
 
-*Calls:* [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore), [`pt_page_alloc`](#pt_page_alloc)
+*Calls:* [`arch_tlb_flush_page`](headers.arch.x86.mmu_ops.h.md#arch_tlb_flush_page), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore), [`pt_page_alloc`](#pt_page_alloc)
 
 ---
 
@@ -366,7 +366,7 @@ Returns 0 when mapped or when another CPU mapped it first (the faulting access r
 
 ### `mm_file_page_phys`
 
-`function` | [kernel/mm/paging.c:901](../../kernel/mm/paging.c#L901)
+`function` | [kernel/mm/paging.c:947](../../kernel/mm/paging.c#L947)
 
 ```c
 unsigned long mm_file_page_phys(unsigned long cr3, unsigned long va)
@@ -385,13 +385,15 @@ Fork and teardown prove sharing through the tables before taking or dropping cac
 
 **Returns:** `unsigned long`
 
+*Calls:* [`arch_mmu_root`](headers.arch.x86.mmu_ops.h.md#arch_mmu_root)
+
 ---
 
 <a id="tables"></a>
 
 ### `tables`
 
-`function` | [kernel/mm/paging.c:1050](../../kernel/mm/paging.c#L1050)
+`function` | [kernel/mm/paging.c:1096](../../kernel/mm/paging.c#L1096)
 
 ```c
 * tables (munmap/mremap in caller context, under their mm_lock);
@@ -412,7 +414,7 @@ Fork and teardown prove sharing through the tables before taking or dropping cac
 
 ### `explicitly`
 
-`function` | [kernel/mm/paging.c:1051](../../kernel/mm/paging.c#L1051)
+`function` | [kernel/mm/paging.c:1097](../../kernel/mm/paging.c#L1097)
 
 ```c
 * teardown passes the dying window explicitly (zombie-exclusive, no * lock needed). unmap == 0 drops refs only (teardown, whose tables * die next);
@@ -433,7 +435,7 @@ Fork and teardown prove sharing through the tables before taking or dropping cac
 
 ### `PTE`
 
-`function` | [kernel/mm/paging.c:1055](../../kernel/mm/paging.c#L1055)
+`function` | [kernel/mm/paging.c:1101](../../kernel/mm/paging.c#L1101)
 
 ```c
 * PTE (a cache page stays cached, but no stale writer may reach it). * Never allocates. */ void ...
@@ -448,7 +450,7 @@ Fork and teardown prove sharing through the tables before taking or dropping cac
 
 **Returns:** `*`
 
-*Calls:* [`mm_file_range_release`](headers.kernel.h.md#mm_file_range_release), [`pcache_owns_phys`](headers.pcache.h.md#pcache_owns_phys), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore), [`pt_page_owned`](#pt_page_owned)
+*Calls:* [`arch_mmu_root`](headers.arch.x86.mmu_ops.h.md#arch_mmu_root), [`arch_tlb_flush_page`](headers.arch.x86.mmu_ops.h.md#arch_tlb_flush_page), [`mm_file_range_release`](headers.kernel.h.md#mm_file_range_release), [`pcache_owns_phys`](headers.pcache.h.md#pcache_owns_phys), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore), [`pt_page_owned`](#pt_page_owned)
 
 ---
 
@@ -456,7 +458,7 @@ Fork and teardown prove sharing through the tables before taking or dropping cac
 
 ### `mm_file_break`
 
-`function` | [kernel/mm/paging.c:1110](../../kernel/mm/paging.c#L1110)
+`function` | [kernel/mm/paging.c:1156](../../kernel/mm/paging.c#L1156)
 
 ```c
 int mm_file_break(unsigned long cr3, unsigned long va)
@@ -483,7 +485,7 @@ Fires after cow_resolve refuses (a file page is never in the cow table outside f
 
 ### `mm_copy_user_page`
 
-`function` | [kernel/mm/paging.c:1189](../../kernel/mm/paging.c#L1189)
+`function` | [kernel/mm/paging.c:1235](../../kernel/mm/paging.c#L1235)
 
 ```c
 int mm_copy_user_page(unsigned long dst_cr3, unsigned long src_cr3, unsigned long va)
@@ -503,7 +505,7 @@ Used by fork-style clones. The executable bit rides along: ensure_page maps NX, 
 
 **Returns:** `int`
 
-*Calls:* [`spin_restore_irq`](headers.spinlock.h.md#spin_restore_irq), [`spin_save_irq`](headers.spinlock.h.md#spin_save_irq), [`mm_user_ensure_page`](#mm_user_ensure_page)
+*Calls:* [`arch_mmu_root`](headers.arch.x86.mmu_ops.h.md#arch_mmu_root), [`arch_mmu_set_root`](headers.arch.x86.mmu_ops.h.md#arch_mmu_set_root), [`spin_restore_irq`](headers.spinlock.h.md#spin_restore_irq), [`spin_save_irq`](headers.spinlock.h.md#spin_save_irq), [`mm_user_ensure_page`](#mm_user_ensure_page)
 
 ---
 
@@ -511,7 +513,7 @@ Used by fork-style clones. The executable bit rides along: ensure_page maps NX, 
 
 ### `pt_free_user`
 
-`function` | [kernel/mm/paging.c:1267](../../kernel/mm/paging.c#L1267)
+`function` | [kernel/mm/paging.c:1313](../../kernel/mm/paging.c#L1313)
 
 ```c
 void pt_free_user(uint64_t cr3)
@@ -523,7 +525,7 @@ void pt_free_user(uint64_t cr3)
 |---|---|---|---|
 | `cr3` | `uint64_t` |  |  |
 
-*Calls:* [`pt_page_free`](#pt_page_free)
+*Calls:* [`fb_user_bytes`](headers.vga_fb.h.md#fb_user_bytes), [`pt_page_free`](#pt_page_free)
 
 ---
 
@@ -533,7 +535,7 @@ void pt_free_user(uint64_t cr3)
 
 ### `KMM_DEVICE_MAX`
 
-`macro` | [kernel/mm/paging.c:200](../../kernel/mm/paging.c#L200)
+`macro` | [kernel/mm/paging.c:256](../../kernel/mm/paging.c#L256)
 
 ```c
 #define KMM_DEVICE_MAX
@@ -547,7 +549,7 @@ Docstring: Bytes one call will map: one 4 KB page table covers a 2 MB window, an
 
 ### `KMM_MAX_IDENTITY`
 
-`macro` | [kernel/mm/paging.c:204](../../kernel/mm/paging.c#L204)
+`macro` | [kernel/mm/paging.c:260](../../kernel/mm/paging.c#L260)
 
 ```c
 #define KMM_MAX_IDENTITY
@@ -561,7 +563,7 @@ Docstring: Top of the boot identity window that can be refined in place: the 512
 
 ### `KMM_DEVICE_FLAGS`
 
-`macro` | [kernel/mm/paging.c:211](../../kernel/mm/paging.c#L211)
+`macro` | [kernel/mm/paging.c:267](../../kernel/mm/paging.c#L267)
 
 ```c
 #define KMM_DEVICE_FLAGS
@@ -579,7 +581,7 @@ Matches what Linux's ioremap produces. The supervisor bits matter: this window i
 
 ### `KMM_DEVICE_WINDOWS`
 
-`macro` | [kernel/mm/paging.c:286](../../kernel/mm/paging.c#L286)
+`macro` | [kernel/mm/paging.c:342](../../kernel/mm/paging.c#L342)
 
 ```c
 #define KMM_DEVICE_WINDOWS
@@ -595,7 +597,7 @@ One page directory covers the slot, and each controller gets its own directory e
 
 ### `PT_OWNED_BYTES`
 
-`macro` | [kernel/mm/paging.c:411](../../kernel/mm/paging.c#L411)
+`macro` | [kernel/mm/paging.c:467](../../kernel/mm/paging.c#L467)
 
 ```c
 #define PT_OWNED_BYTES
@@ -613,7 +615,7 @@ Teardown and unmap free a mapped frame only when its bit is set, so a heap buffe
 
 ### `_kernel_end`
 
-`variable` `extern` | [kernel/mm/paging.c:49](../../kernel/mm/paging.c#L49)
+`variable` `extern` | [kernel/mm/paging.c:101](../../kernel/mm/paging.c#L101)
 
 ```c
 extern char _kernel_end[];
@@ -625,7 +627,7 @@ extern char _kernel_end[];
 
 ### `mm_lock`
 
-`variable` `extern` | [kernel/mm/paging.c:736](../../kernel/mm/paging.c#L736)
+`variable` `extern` | [kernel/mm/paging.c:782](../../kernel/mm/paging.c#L782)
 
 ```c
 extern spinlock_t mm_lock;

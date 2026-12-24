@@ -168,7 +168,7 @@ HUlib_keyInIText
   - `I_CDMusFirstTrack` (function, line 169) `int I_CDMusFirstTrack(void)`
   - `I_CDMusLastTrack` (function, line 202) `int I_CDMusLastTrack(void)`
   - `I_CDMusTrackLength` (function, line 219) `int I_CDMusTrackLength(int track_num)`
-- Depends on: `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_cdmus.h`, `progs/pokemon/minios_stubs/SDL.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_cdmus.h`, `progs/pokemon/minios_stubs/SDL.h`
 
 ## progs/doomgeneric/i_cdmus.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -203,7 +203,7 @@ HUlib_keyInIText
   - `I_Endoom` (function, line 36) `void I_Endoom(byte *endoom_data)`
   - `ENDOOM_W` (macro, line 29) `#define ENDOOM_W`
   - `ENDOOM_H` (macro, line 30) `#define ENDOOM_H`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/config.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_video.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_video.h`
 
 ## progs/doomgeneric/i_endoom.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -224,7 +224,7 @@ HUlib_keyInIText
   - `UpdateShiftStatus` (function, line 263) `static void UpdateShiftStatus(int pressed, unsigned char key)`
   - `I_GetEvent` (function, line 279) `void I_GetEvent(void)`
   - `I_InitInput` (function, line 338) `void I_InitInput(void)`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/config.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_scale.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/tables.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_scale.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/tables.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/i_joystick.c
 - Doc: Copyright(C) 2005-2014 Simon Howard  This program is free software; you can redistribute it...
@@ -241,7 +241,7 @@ HUlib_keyInIText
   - `I_UpdateJoystick` (function, line 321) `void I_UpdateJoystick(void)`
   - `I_BindJoystickVariables` (function, line 339) `void I_BindJoystickVariables(void)`
   - `DEAD_ZONE` (macro, line 38) `#define DEAD_ZONE`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/pokemon/minios_stubs/SDL.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/pokemon/minios_stubs/SDL.h`
 
 ## progs/doomgeneric/i_joystick.h
 - Doc: Copyright(C) 2005-2014 Simon Howard  This program is free software; you can redistribute it...
@@ -277,68 +277,68 @@ HUlib_keyInIText
   - `D_DoomMain` (function, line 33) `void D_DoomMain (void);`
   - `M_FindResponseFile` (function, line 35) `void M_FindResponseFile(void);`
   - `dg_Create` (function, line 37) `void dg_Create();`
-- Depends on: `progs/doomgeneric/m_argv.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/m_argv.h`
 
 ## progs/doomgeneric/i_minios_sound.c
 - Doc: audio_pump: SFX are muted on pcm2 (music only): effect tones ruined the melody, so audio_pump...
 - Layer: utility
 - Language: c
 - Symbols:
-  - `pcspk_channel_t` (struct, line 17)
-  - `mus_player_t` (struct, line 146)
-  - `sys_tone_hw` (function, line 32) `static long sys_tone_hw(unsigned f)`
-  - `sys_time` (function, line 35) `static long sys_time(void)`
-  - `sys_pcm2_open` (function, line 38) `static long sys_pcm2_open(long flags)`
-  - `sys_pcm2_write` (function, line 41) `static long sys_pcm2_write(const void *buf, long len)`
-  - `sys_pcm2_close` (function, line 44) `static void sys_pcm2_close(void)`
-  - `audio_ensure` (function, line 68) `static void audio_ensure(void)`
-  - `audio_pump` (function, line 77) `static void audio_pump(void)`
-  - `audio_tone` (function, line 85) `static void audio_tone(unsigned freq)`
-  - `audio_close` (function, line 92) `static void audio_close(void)`
-  - `mus_read_varlen` (function, line 169) `static int mus_read_varlen(mus_player_t *m, unsigned long *out)`
-  - `mus_next_block` (function, line 183) `static int mus_next_block(mus_player_t *m, unsigned long *out)`
-  - `mus_note_cmp` (function, line 228) `static int mus_note_cmp(const void *a, const void *b)`
-  - `mus_build_chord` (function, line 236) `static void mus_build_chord(mus_player_t *m)`
-  - `mus_hold_tone` (function, line 261) `static void mus_hold_tone(unsigned freq, unsigned long ms)`
-  - `mus_play_chord` (function, line 274) `static void mus_play_chord(mus_player_t *m)`
-  - `mus_advance` (function, line 288) `static void mus_advance(mus_player_t *m, unsigned long ms)`
-  - `mus_render_pcm` (function, line 320) `static void mus_render_pcm(mus_player_t *m, unsigned char *out, unsigned n)`
-  - `mus_render_push` (function, line 359) `static void mus_render_push(mus_player_t *m, unsigned n)`
-  - `mus_advance_pcm` (function, line 369) `static void mus_advance_pcm(mus_player_t *m)`
-  - `MUS_Init` (function, line 410) `static boolean MUS_Init(void)`
-  - `MUS_Shutdown` (function, line 415) `static void MUS_Shutdown(void)`
-  - `MUS_SetMusicVolume` (function, line 422) `static void MUS_SetMusicVolume(int volume)`
-  - `MUS_Pause` (function, line 424) `static void MUS_Pause(void)`
-  - `MUS_Resume` (function, line 425) `static void MUS_Resume(void)`
-  - `MUS_RegisterSong` (function, line 427) `static void *MUS_RegisterSong(void *data, int len)`
-  - `MUS_UnRegisterSong` (function, line 442) `static void MUS_UnRegisterSong(void *handle)`
-  - `MUS_PlaySong` (function, line 448) `static void MUS_PlaySong(void *handle, boolean looping)`
-  - `MUS_StopSong` (function, line 469) `static void MUS_StopSong(void)`
-  - `MUS_MusicIsPlaying` (function, line 474) `static boolean MUS_MusicIsPlaying(void)`
-  - `MUS_Poll` (function, line 478) `static void MUS_Poll(void)`
-  - `PCSPK_Init` (function, line 512) `static boolean PCSPK_Init(boolean use_sfx_prefix)`
-  - `PCSPK_Shutdown` (function, line 519) `static void PCSPK_Shutdown(void)`
-  - `PCSPK_GetSfxLumpNum` (function, line 529) `static int PCSPK_GetSfxLumpNum(sfxinfo_t *sfx)`
-  - `free_channel` (function, line 540) `static void free_channel(int i)`
-  - `PCSPK_Update` (function, line 549) `static void PCSPK_Update(void)`
-  - `PCSPK_UpdateSoundParams` (function, line 587) `static void PCSPK_UpdateSoundParams(int ch, int v, int s)`
-  - `PCSPK_StartSound` (function, line 591) `static int PCSPK_StartSound(sfxinfo_t *sfx, int channel, int vol, int sep)`
-  - `PCSPK_StopSound` (function, line 641) `static void PCSPK_StopSound(int channel)`
-  - `PCSPK_SoundIsPlaying` (function, line 647) `static boolean PCSPK_SoundIsPlaying(int channel)`
-  - `PCSPK_CacheSounds` (function, line 653) `static void PCSPK_CacheSounds(sfxinfo_t *s, int n)`
-  - `muted` (function, line 51) `* pcm2 while sfx stay muted (effect tones ruined the melody);`
-  - `PCSPK_CHANNELS` (macro, line 12) `#define PCSPK_CHANNELS`
-  - `PCSPK_TICK_MS` (macro, line 13) `#define PCSPK_TICK_MS`
-  - `DOOM_PCM_RATE` (macro, line 55) `#define DOOM_PCM_RATE`
-  - `DOOM_PCM_VOL` (macro, line 56) `#define DOOM_PCM_VOL`
-  - `MUS_TICKS_PER_SEC` (macro, line 118) `#define MUS_TICKS_PER_SEC`
-  - `MUS_PERCUSSION_CHAN` (macro, line 119) `#define MUS_PERCUSSION_CHAN`
-  - `MUS_ARP_SLOT_MS` (macro, line 120) `#define MUS_ARP_SLOT_MS`
-  - `MUS_BASS_HOLD_MS` (macro, line 121) `#define MUS_BASS_HOLD_MS`
-  - `MUS_BASS_LINE_MIDI` (macro, line 122) `#define MUS_BASS_LINE_MIDI`
-  - `MUS_ARP_MAX` (macro, line 123) `#define MUS_ARP_MAX`
-  - `DOOM_PCM_DRUM_SMP` (macro, line 125) `#define DOOM_PCM_DRUM_SMP`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`, `progs/minios_abi.h`
+  - `pcspk_channel_t` (struct, line 18)
+  - `mus_player_t` (struct, line 147)
+  - `sys_tone_hw` (function, line 33) `static long sys_tone_hw(unsigned f)`
+  - `sys_time` (function, line 36) `static long sys_time(void)`
+  - `sys_pcm2_open` (function, line 39) `static long sys_pcm2_open(long flags)`
+  - `sys_pcm2_write` (function, line 42) `static long sys_pcm2_write(const void *buf, long len)`
+  - `sys_pcm2_close` (function, line 45) `static void sys_pcm2_close(void)`
+  - `audio_ensure` (function, line 69) `static void audio_ensure(void)`
+  - `audio_pump` (function, line 78) `static void audio_pump(void)`
+  - `audio_tone` (function, line 86) `static void audio_tone(unsigned freq)`
+  - `audio_close` (function, line 93) `static void audio_close(void)`
+  - `mus_read_varlen` (function, line 170) `static int mus_read_varlen(mus_player_t *m, unsigned long *out)`
+  - `mus_next_block` (function, line 184) `static int mus_next_block(mus_player_t *m, unsigned long *out)`
+  - `mus_note_cmp` (function, line 229) `static int mus_note_cmp(const void *a, const void *b)`
+  - `mus_build_chord` (function, line 237) `static void mus_build_chord(mus_player_t *m)`
+  - `mus_hold_tone` (function, line 262) `static void mus_hold_tone(unsigned freq, unsigned long ms)`
+  - `mus_play_chord` (function, line 275) `static void mus_play_chord(mus_player_t *m)`
+  - `mus_advance` (function, line 289) `static void mus_advance(mus_player_t *m, unsigned long ms)`
+  - `mus_render_pcm` (function, line 321) `static void mus_render_pcm(mus_player_t *m, unsigned char *out, unsigned n)`
+  - `mus_render_push` (function, line 360) `static void mus_render_push(mus_player_t *m, unsigned n)`
+  - `mus_advance_pcm` (function, line 370) `static void mus_advance_pcm(mus_player_t *m)`
+  - `MUS_Init` (function, line 411) `static boolean MUS_Init(void)`
+  - `MUS_Shutdown` (function, line 416) `static void MUS_Shutdown(void)`
+  - `MUS_SetMusicVolume` (function, line 423) `static void MUS_SetMusicVolume(int volume)`
+  - `MUS_Pause` (function, line 425) `static void MUS_Pause(void)`
+  - `MUS_Resume` (function, line 426) `static void MUS_Resume(void)`
+  - `MUS_RegisterSong` (function, line 428) `static void *MUS_RegisterSong(void *data, int len)`
+  - `MUS_UnRegisterSong` (function, line 443) `static void MUS_UnRegisterSong(void *handle)`
+  - `MUS_PlaySong` (function, line 449) `static void MUS_PlaySong(void *handle, boolean looping)`
+  - `MUS_StopSong` (function, line 470) `static void MUS_StopSong(void)`
+  - `MUS_MusicIsPlaying` (function, line 475) `static boolean MUS_MusicIsPlaying(void)`
+  - `MUS_Poll` (function, line 479) `static void MUS_Poll(void)`
+  - `PCSPK_Init` (function, line 513) `static boolean PCSPK_Init(boolean use_sfx_prefix)`
+  - `PCSPK_Shutdown` (function, line 520) `static void PCSPK_Shutdown(void)`
+  - `PCSPK_GetSfxLumpNum` (function, line 530) `static int PCSPK_GetSfxLumpNum(sfxinfo_t *sfx)`
+  - `free_channel` (function, line 541) `static void free_channel(int i)`
+  - `PCSPK_Update` (function, line 550) `static void PCSPK_Update(void)`
+  - `PCSPK_UpdateSoundParams` (function, line 588) `static void PCSPK_UpdateSoundParams(int ch, int v, int s)`
+  - `PCSPK_StartSound` (function, line 592) `static int PCSPK_StartSound(sfxinfo_t *sfx, int channel, int vol, int sep)`
+  - `PCSPK_StopSound` (function, line 642) `static void PCSPK_StopSound(int channel)`
+  - `PCSPK_SoundIsPlaying` (function, line 648) `static boolean PCSPK_SoundIsPlaying(int channel)`
+  - `PCSPK_CacheSounds` (function, line 654) `static void PCSPK_CacheSounds(sfxinfo_t *s, int n)`
+  - `muted` (function, line 52) `* pcm2 while sfx stay muted (effect tones ruined the melody);`
+  - `PCSPK_CHANNELS` (macro, line 13) `#define PCSPK_CHANNELS`
+  - `PCSPK_TICK_MS` (macro, line 14) `#define PCSPK_TICK_MS`
+  - `DOOM_PCM_RATE` (macro, line 56) `#define DOOM_PCM_RATE`
+  - `DOOM_PCM_VOL` (macro, line 57) `#define DOOM_PCM_VOL`
+  - `MUS_TICKS_PER_SEC` (macro, line 119) `#define MUS_TICKS_PER_SEC`
+  - `MUS_PERCUSSION_CHAN` (macro, line 120) `#define MUS_PERCUSSION_CHAN`
+  - `MUS_ARP_SLOT_MS` (macro, line 121) `#define MUS_ARP_SLOT_MS`
+  - `MUS_BASS_HOLD_MS` (macro, line 122) `#define MUS_BASS_HOLD_MS`
+  - `MUS_BASS_LINE_MIDI` (macro, line 123) `#define MUS_BASS_LINE_MIDI`
+  - `MUS_ARP_MAX` (macro, line 124) `#define MUS_ARP_MAX`
+  - `DOOM_PCM_DRUM_SMP` (macro, line 126) `#define DOOM_PCM_DRUM_SMP`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`, `progs/minios_call.h`
 
 ## progs/doomgeneric/i_scale.c
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -388,7 +388,7 @@ HUlib_keyInIText
   - `DRAW_PIXEL3` (macro, line 1194) `#define DRAW_PIXEL3`
   - `DRAW_PIXEL4` (macro, line 1276) `#define DRAW_PIXEL4`
   - `DRAW_PIXEL5` (macro, line 1387) `#define DRAW_PIXEL5`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/i_scale.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -456,7 +456,7 @@ HUlib_keyInIText
   - `timidity_cfg_path` (variable, line 78) `extern char *timidity_cfg_path;`
   - `use_libsamplerate` (variable, line 443) `extern int use_libsamplerate;`
   - `libsamplerate_scale` (variable, line 444) `extern float libsamplerate_scale;`
-- Depends on: `progs/doomgeneric/config.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/gusconf.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/gusconf.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`
 
 ## progs/doomgeneric/i_sound.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.

@@ -139,33 +139,38 @@ Pages: [KB_drivers.md](KB_drivers.md), [KB_drivers_p2.md](KB_drivers_p2.md), [KB
   - `AHCI_TMO_LINK_MS` (macro, line 146) `#define AHCI_TMO_LINK_MS`
   - `AHCI_TMO_COMRESET_HOLD_MS` (macro, line 147) `#define AHCI_TMO_COMRESET_HOLD_MS`
   - `AHCI_TMO_CMD_MS` (macro, line 148) `#define AHCI_TMO_CMD_MS`
-- Depends on: `headers/arch/x86/hal_io.h`, `headers/driver.h`, `headers/drivers/ahci.h`, `headers/drivers/pci.h`
+- Depends on: `headers/arch/hal_io.h`, `headers/driver.h`, `headers/drivers/ahci.h`, `headers/drivers/pci.h`
 
 ## drivers/block.c
 - Doc: Block device layer for MiniFS.
 - Layer: infrastructure
 - Language: c
 - Symbols:
-  - `bc_index` (function, line 70) `static unsigned int bc_index(unsigned int block_num)`
-  - `bc_invalidate_locked` (function, line 74) `static void bc_invalidate_locked(unsigned int block_num)`
-  - `bc_invalidate` (function, line 79) `static void bc_invalidate(unsigned int block_num)`
-  - `block_init` (function, line 86) `void block_init(void)`
-  - `block_set_base` (function, line 132) `void block_set_base(unsigned int lba_base)`
-  - `block_dev_read` (function, line 147) `static int block_dev_read(unsigned lba, unsigned count, void *buf)`
-  - `block_dev_write` (function, line 170) `static int block_dev_write(unsigned lba, unsigned count, const void *buf)`
-  - `block_read` (function, line 193) `int block_read(unsigned int block_num, void *buf)`
-  - `block_write` (function, line 234) `int block_write(unsigned int block_num, const void *buf)`
-  - `block_read_multi` (function, line 243) `int block_read_multi(unsigned int block_num, unsigned int count, void *buf)`
-  - `block_write_multi` (function, line 248) `int block_write_multi(unsigned int block_num, unsigned int count, const void *buf)`
-  - `block_flush` (function, line 263) `void block_flush(void)`
-  - `block_total` (function, line 265) `unsigned int block_total(void)`
-  - `block_read_sectors` (function, line 273) `int block_read_sectors(unsigned lba, unsigned count, void *buf)`
-  - `block_disk_sectors` (function, line 284) `unsigned long block_disk_sectors(void)`
-  - `table` (function, line 141) `* ops table (dev->ops->read/write), never straight at the hardware. The * virtio queue wins when block_init...`
-  - `BC_WAYS` (macro, line 59) `#define BC_WAYS`
-  - `BC_MASK` (macro, line 60) `#define BC_MASK`
-  - `BC_LINE` (macro, line 68) `#define BC_LINE(idx)`
-- Depends on: `headers/block.h`, `headers/driver.h`, `headers/drivers/ahci.h`, `headers/drivers/nvme.h`, `headers/drivers/usbblk.h`, `headers/drivers/virtio_blk.h`, `headers/ide.h`
+  - `bc_index` (function, line 77) `static unsigned int bc_index(unsigned int block_num)`
+  - `bc_invalidate_locked` (function, line 81) `static void bc_invalidate_locked(unsigned int block_num)`
+  - `bc_invalidate` (function, line 86) `static void bc_invalidate(unsigned int block_num)`
+  - `block_has_minifs` (function, line 97) `static int block_has_minifs(int (*rd)(unsigned, unsigned, void *))`
+  - `block_init` (function, line 106) `void block_init(void)`
+  - `block_set_base` (function, line 162) `void block_set_base(unsigned int lba_base)`
+  - `block_backend_read` (function, line 177) `static int block_backend_read(unsigned lba, unsigned count, void *buf)`
+  - `block_backend_write` (function, line 201) `static int block_backend_write(unsigned lba, unsigned count, const void *buf)`
+  - `block_dev_read` (function, line 238) `static int block_dev_read(unsigned lba, unsigned count, void *buf)`
+  - `block_dev_write` (function, line 255) `static int block_dev_write(unsigned lba, unsigned count, const void *buf)`
+  - `block_read` (function, line 272) `int block_read(unsigned int block_num, void *buf)`
+  - `block_write` (function, line 312) `int block_write(unsigned int block_num, const void *buf)`
+  - `block_read_multi` (function, line 321) `int block_read_multi(unsigned int block_num, unsigned int count, void *buf)`
+  - `block_write_multi` (function, line 326) `int block_write_multi(unsigned int block_num, unsigned int count, const void *buf)`
+  - `block_flush` (function, line 341) `void block_flush(void)`
+  - `block_total` (function, line 343) `unsigned int block_total(void)`
+  - `block_read_sectors` (function, line 351) `int block_read_sectors(unsigned lba, unsigned count, void *buf)`
+  - `block_disk_sectors` (function, line 371) `unsigned long block_disk_sectors(void)`
+  - `table` (function, line 171) `* ops table (dev->ops->read/write), never straight at the hardware. The * virtio queue wins when block_init...`
+  - `BLOCK_FS_LBA` (macro, line 29) `#define BLOCK_FS_LBA`
+  - `BC_WAYS` (macro, line 66) `#define BC_WAYS`
+  - `BC_MASK` (macro, line 67) `#define BC_MASK`
+  - `BC_LINE` (macro, line 75) `#define BC_LINE(idx)`
+  - `BLOCK_CMD_SECTORS` (macro, line 236) `#define BLOCK_CMD_SECTORS`
+- Depends on: `headers/block.h`, `headers/driver.h`, `headers/drivers/ahci.h`, `headers/drivers/nvme.h`, `headers/drivers/usbblk.h`, `headers/drivers/virtio_blk.h`, `headers/ide.h`, `headers/minifs.h`
 
 ## drivers/driver.c
 - Doc: Device registry for the Strategy-pattern driver layer.
@@ -182,255 +187,256 @@ Pages: [KB_drivers.md](KB_drivers.md), [KB_drivers_p2.md](KB_drivers_p2.md), [KB
   - `device_count` (function, line 85) `int device_count(void)`
 - Depends on: `headers/driver.h`
 
-## drivers/ide.c
-- Doc: IDE/ATA PIO driver for MiniOS.
+## drivers/fdt.c
+- Doc: Docstring: Flattened device tree reader; see fdt.h for the contract.
 - Layer: infrastructure
 - Language: c
 - Symbols:
-  - `ide_delay` (function, line 13) `static void ide_delay(void)`
-  - `ide_read_status` (function, line 23) `static unsigned char ide_read_status(void)`
-  - `ide_wait_not_busy` (function, line 27) `static int ide_wait_not_busy(unsigned int timeout)`
-  - `ide_wait_drq` (function, line 40) `static int ide_wait_drq(unsigned int timeout)`
-  - `ide_select_drive` (function, line 53) `static void ide_select_drive(unsigned char drive)`
-  - `ide_soft_reset` (function, line 59) `static void ide_soft_reset(void)`
-  - `ide_identify` (function, line 66) `static int ide_identify(void)`
-  - `ide_init` (function, line 91) `void ide_init(void)`
-  - `ide_present` (function, line 110) `int ide_present(void)`
-  - `ide_total_sectors` (function, line 111) `unsigned int ide_total_sectors(void)`
-  - `ide_ops_read` (function, line 113) `static int ide_ops_read(device_t *dev, unsigned lba, unsigned count, void *buf)`
-  - `ide_ops_write` (function, line 118) `static int ide_ops_write(device_t *dev, unsigned lba, unsigned count, const void *buf)`
-  - `ide_ops_total` (function, line 123) `static unsigned ide_ops_total(device_t *dev)`
-  - `ide_ops_present` (function, line 128) `static int ide_ops_present(device_t *dev)`
-  - `ide_register_device` (function, line 148) `void ide_register_device(void)`
-  - `ide_read_sectors` (function, line 152) `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf)`
-  - `ide_write_sectors` (function, line 184) `int ide_write_sectors(unsigned int lba, unsigned int count, const void *buf)`
-  - `ide_read_sector` (function, line 214) `int ide_read_sector(unsigned int lba, void *buf)`
-  - `ide_write_sector` (function, line 218) `int ide_write_sector(unsigned int lba, const void *buf)`
-- Depends on: `headers/driver.h`, `headers/ide.h`
+  - `fdt_query_t` (struct, line 18)
+  - `fdt_level_t` (struct, line 30)
+  - `fdt_be32` (function, line 39) `static unsigned fdt_be32(const unsigned char *p)`
+  - `fdt_strnlen` (function, line 44) `static unsigned fdt_strnlen(const char *s, unsigned limit)`
+  - `fdt_streq` (function, line 50) `static int fdt_streq(const char *a, const char *b, unsigned limit)`
+  - `fdt_list_has` (function, line 60) `static int fdt_list_has(const char *list, unsigned len, const char *want)`
+  - `fdt_cells` (function, line 69) `static unsigned long fdt_cells(const unsigned char *p, unsigned cells)`
+  - `fdt_check` (function, line 78) `unsigned fdt_check(const void *blob)`
+  - `fdt_node_done` (function, line 96) `static int fdt_node_done(const fdt_level_t *node, const fdt_level_t *parent, fdt_query_t *q)`
+  - `fdt_node_prop` (function, line 112) `static void fdt_node_prop(fdt_level_t *node, const char *name, unsigned name_max,
+               ...`
+  - `fdt_walk` (function, line 133) `static int fdt_walk(const void *blob, fdt_query_t *q)`
+  - `fdt_find_compatible` (function, line 184) `int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth,
+                 ...`
+  - `fdt_find_memory` (function, line 193) `int fdt_find_memory(const void *blob, unsigned reg_index,
+                    unsigned long *base...`
+  - `fdt_bootargs` (function, line 202) `unsigned fdt_bootargs(const void *blob, char *out, unsigned cap)`
+  - `FDT_MAGIC` (macro, line 4) `#define FDT_MAGIC`
+  - `FDT_HEADER_BYTES` (macro, line 5) `#define FDT_HEADER_BYTES`
+  - `FDT_COMPAT_VERSION` (macro, line 6) `#define FDT_COMPAT_VERSION`
+  - `FDT_BEGIN_NODE` (macro, line 7) `#define FDT_BEGIN_NODE`
+  - `FDT_END_NODE` (macro, line 8) `#define FDT_END_NODE`
+  - `FDT_PROP` (macro, line 9) `#define FDT_PROP`
+  - `FDT_NOP` (macro, line 10) `#define FDT_NOP`
+  - `FDT_END` (macro, line 11) `#define FDT_END`
+  - `FDT_MAX_DEPTH` (macro, line 12) `#define FDT_MAX_DEPTH`
+  - `FDT_DEFAULT_ADDR_CELLS` (macro, line 13) `#define FDT_DEFAULT_ADDR_CELLS`
+  - `FDT_DEFAULT_SIZE_CELLS` (macro, line 14) `#define FDT_DEFAULT_SIZE_CELLS`
+  - `FDT_MAX_CELLS` (macro, line 15) `#define FDT_MAX_CELLS`
+- Depends on: `headers/fdt.h`
+
+## drivers/ide.c
+- Doc: IDE/ATA driver for MiniOS.
+- Layer: infrastructure
+- Language: c
+- Symbols:
+  - `ide_delay` (function, line 53) `static void ide_delay(void)`
+  - `ide_read_status` (function, line 63) `static unsigned char ide_read_status(void)`
+  - `ide_wait_not_busy` (function, line 67) `static int ide_wait_not_busy(unsigned int timeout)`
+  - `ide_wait_drq` (function, line 80) `static int ide_wait_drq(unsigned int timeout)`
+  - `ide_select_drive` (function, line 93) `static void ide_select_drive(unsigned char drive)`
+  - `ide_soft_reset` (function, line 99) `static void ide_soft_reset(void)`
+  - `ide_address` (function, line 107) `static void ide_address(unsigned int lba, unsigned int count)`
+  - `ide_identify` (function, line 116) `static int ide_identify(void)`
+  - `ide_dma_init` (function, line 145) `static void ide_dma_init(void)`
+  - `ide_init` (function, line 172) `void ide_init(void)`
+  - `ide_present` (function, line 194) `int ide_present(void)`
+  - `ide_total_sectors` (function, line 195) `unsigned int ide_total_sectors(void)`
+  - `ide_ops_read` (function, line 197) `static int ide_ops_read(device_t *dev, unsigned lba, unsigned count, void *buf)`
+  - `ide_ops_write` (function, line 202) `static int ide_ops_write(device_t *dev, unsigned lba, unsigned count, const void *buf)`
+  - `ide_ops_total` (function, line 207) `static unsigned ide_ops_total(device_t *dev)`
+  - `ide_ops_present` (function, line 212) `static int ide_ops_present(device_t *dev)`
+  - `ide_register_device` (function, line 232) `void ide_register_device(void)`
+  - `ide_issue` (function, line 237) `static int ide_issue(unsigned int lba, unsigned int count, unsigned char command)`
+  - `ide_dma_exec` (function, line 250) `static int ide_dma_exec(unsigned int lba, unsigned int count, int to_disk)`
+  - `ide_range_ok` (function, line 282) `static int ide_range_ok(unsigned int lba, unsigned int count)`
+  - `ide_read_sectors` (function, line 286) `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf)`
+  - `ide_flush` (function, line 319) `static int ide_flush(void)`
+  - `ide_write_sectors` (function, line 325) `int ide_write_sectors(unsigned int lba, unsigned int count, const void *buf)`
+  - `ide_read_sector` (function, line 352) `int ide_read_sector(unsigned int lba, void *buf)`
+  - `ide_write_sector` (function, line 356) `int ide_write_sector(unsigned int lba, const void *buf)`
+  - `IDE_PCI_CLASS` (macro, line 15) `#define IDE_PCI_CLASS`
+  - `IDE_PCI_SUBCLASS` (macro, line 16) `#define IDE_PCI_SUBCLASS`
+  - `IDE_PCI_PI_MASTER` (macro, line 17) `#define IDE_PCI_PI_MASTER`
+  - `IDE_PCI_PI_NATIVE` (macro, line 18) `#define IDE_PCI_PI_NATIVE`
+  - `IDE_PCI_BAR4` (macro, line 19) `#define IDE_PCI_BAR4`
+  - `IDE_BM_IO_MASK` (macro, line 20) `#define IDE_BM_IO_MASK`
+  - `IDE_BM_REG_CMD` (macro, line 21) `#define IDE_BM_REG_CMD`
+  - `IDE_BM_REG_STATUS` (macro, line 22) `#define IDE_BM_REG_STATUS`
+  - `IDE_BM_REG_PRDT` (macro, line 23) `#define IDE_BM_REG_PRDT`
+  - `IDE_BM_CMD_START` (macro, line 24) `#define IDE_BM_CMD_START`
+  - `IDE_BM_CMD_TO_MEMORY` (macro, line 25) `#define IDE_BM_CMD_TO_MEMORY`
+  - `IDE_BM_ST_ACTIVE` (macro, line 26) `#define IDE_BM_ST_ACTIVE`
+  - `IDE_BM_ST_ERROR` (macro, line 27) `#define IDE_BM_ST_ERROR`
+  - `IDE_BM_ST_INTR` (macro, line 28) `#define IDE_BM_ST_INTR`
+  - `IDE_CMD_READ_DMA` (macro, line 29) `#define IDE_CMD_READ_DMA`
+  - `IDE_CMD_WRITE_DMA` (macro, line 30) `#define IDE_CMD_WRITE_DMA`
+  - `IDE_PRD_LAST` (macro, line 31) `#define IDE_PRD_LAST`
+  - `IDE_ID_CAPS` (macro, line 32) `#define IDE_ID_CAPS`
+  - `IDE_ID_CAPS_DMA` (macro, line 33) `#define IDE_ID_CAPS_DMA`
+  - `IDE_ID_MWDMA` (macro, line 34) `#define IDE_ID_MWDMA`
+  - `IDE_ID_UDMA` (macro, line 35) `#define IDE_ID_UDMA`
+  - `IDE_ID_MODE_SELECTED` (macro, line 36) `#define IDE_ID_MODE_SELECTED`
+  - `IDE_DMA_SECTORS` (macro, line 40) `#define IDE_DMA_SECTORS`
+  - `IDE_DMA_BYTES` (macro, line 41) `#define IDE_DMA_BYTES`
+  - `IDE_PRDT_ALIGN` (macro, line 42) `#define IDE_PRDT_ALIGN`
+  - `IDE_DMA_POLLS` (macro, line 43) `#define IDE_DMA_POLLS`
+  - `IDE_STATUS_FLOATING` (macro, line 170) `#define IDE_STATUS_FLOATING`
+- Depends on: `headers/arch/x86/hal_io.h`, `headers/driver.h`, `headers/drivers/pci.h`, `headers/ide.h`
+
+## drivers/intel_nic.c
+- Doc: Docstring: intel_nic.c -- Intel Gigabit Ethernet, polled
+- Layer: infrastructure
+- Language: c
+- Symbols:
+  - `card_t` (struct, line 91)
+  - `rd` (function, line 129) `static unsigned rd(unsigned reg)`
+  - `wr` (function, line 132) `static void wr(unsigned reg, unsigned val)`
+  - `desc` (function, line 137) `static volatile unsigned *desc(unsigned char *ring, unsigned i)`
+  - `pause_ms` (function, line 141) `static void pause_ms(unsigned ms)`
+  - `rx_fill` (function, line 147) `static void rx_fill(unsigned i)`
+  - `rx_done` (function, line 158) `static int rx_done(unsigned i, unsigned *len)`
+  - `tx_fill` (function, line 176) `static void tx_fill(unsigned i, unsigned len)`
+  - `queue_setup` (function, line 191) `static void queue_setup(unsigned q, const unsigned char *ring, unsigned count)`
+  - `queue_enable` (function, line 201) `static int queue_enable(unsigned q)`
+  - `quiesce` (function, line 210) `static int quiesce(void)`
+  - `negotiate` (function, line 229) `static void negotiate(void)`
+  - `read_address` (function, line 236) `static int read_address(void)`
+  - `allocate` (function, line 245) `static int allocate(void)`
+  - `start` (function, line 255) `static const char *start(void)`
+  - `known` (function, line 285) `static const card_t *known(unsigned id)`
+  - `attach` (function, line 295) `static int attach(const pci_bdf_t *b, const card_t *found)`
+  - `intel_nic_init` (function, line 328) `int intel_nic_init(void)`
+  - `intel_nic_send` (function, line 341) `int intel_nic_send(const unsigned char *frame, unsigned len)`
+  - `intel_nic_poll` (function, line 362) `void intel_nic_poll(void)`
+  - `intel_nic_get_mac` (function, line 384) `void intel_nic_get_mac(unsigned char out[6])`
+  - `intel_nic_counters` (function, line 386) `void intel_nic_counters(unsigned int *tx, unsigned int *rx)`
+  - `intel_nic_link_up` (function, line 391) `int intel_nic_link_up(void)`
+  - `intel_nic_describe` (function, line 393) `void intel_nic_describe(void)`
+  - `VENDOR_INTEL` (macro, line 15) `#define VENDOR_INTEL`
+  - `CLASS_NETWORK` (macro, line 16) `#define CLASS_NETWORK`
+  - `SUBCLASS_ETHERNET` (macro, line 17) `#define SUBCLASS_ETHERNET`
+  - `CARDS_MAX` (macro, line 18) `#define CARDS_MAX`
+  - `REG_CTRL` (macro, line 20) `#define REG_CTRL`
+  - `REG_STATUS` (macro, line 21) `#define REG_STATUS`
+  - `REG_LINE` (macro, line 22) `#define REG_LINE`
+  - `REG_IMC` (macro, line 23) `#define REG_IMC`
+  - `REG_RCTL` (macro, line 24) `#define REG_RCTL`
+  - `REG_TCTL` (macro, line 25) `#define REG_TCTL`
+  - `REG_TIPG` (macro, line 26) `#define REG_TIPG`
+  - `REG_MULTICAST` (macro, line 27) `#define REG_MULTICAST`
+  - `REG_MULTICAST_WORDS` (macro, line 28) `#define REG_MULTICAST_WORDS`
+  - `REG_ADDRESS_LOW` (macro, line 29) `#define REG_ADDRESS_LOW`
+  - `REG_ADDRESS_HIGH` (macro, line 30) `#define REG_ADDRESS_HIGH`
+  - `RXQ_FIRST` (macro, line 33) `#define RXQ_FIRST`
+  - `TXQ_FIRST` (macro, line 34) `#define TXQ_FIRST`
+  - `RXQ_MOVED` (macro, line 35) `#define RXQ_MOVED`
+  - `TXQ_MOVED` (macro, line 36) `#define TXQ_MOVED`
+  - `Q_BASE_LOW` (macro, line 37) `#define Q_BASE_LOW`
+  - `Q_BASE_HIGH` (macro, line 38) `#define Q_BASE_HIGH`
+  - `Q_LENGTH` (macro, line 39) `#define Q_LENGTH`
+  - `Q_FORMAT` (macro, line 40) `#define Q_FORMAT`
+  - `Q_HEAD` (macro, line 41) `#define Q_HEAD`
+  - `Q_TAIL` (macro, line 42) `#define Q_TAIL`
+  - `Q_CONTROL` (macro, line 43) `#define Q_CONTROL`
+  - `CTRL_AUTO_SPEED` (macro, line 45) `#define CTRL_AUTO_SPEED`
+  - `CTRL_LINK_UP` (macro, line 46) `#define CTRL_LINK_UP`
+  - `CTRL_RESET` (macro, line 47) `#define CTRL_RESET`
+  - `STATUS_LINK_UP` (macro, line 48) `#define STATUS_LINK_UP`
+  - `LINE_NEGOTIATE` (macro, line 51) `#define LINE_NEGOTIATE`
+  - `LINE_READY` (macro, line 52) `#define LINE_READY`
+  - `ADDRESS_VALID` (macro, line 53) `#define ADDRESS_VALID`
+  - `RCTL_ENABLE` (macro, line 54) `#define RCTL_ENABLE`
+  - `RCTL_BROADCAST` (macro, line 55) `#define RCTL_BROADCAST`
+  - `RCTL_STRIP_CRC` (macro, line 56) `#define RCTL_STRIP_CRC`
+  - `TCTL_ENABLE` (macro, line 57) `#define TCTL_ENABLE`
+  - `TCTL_PAD` (macro, line 58) `#define TCTL_PAD`
+  - `TCTL_COLLISIONS` (macro, line 59) `#define TCTL_COLLISIONS`
+  - `TIPG_COPPER` (macro, line 60) `#define TIPG_COPPER`
+  - `Q_CONTROL_ENABLE` (macro, line 61) `#define Q_CONTROL_ENABLE`
+  - `TXQ_CONTROL_EXPRESS` (macro, line 62) `#define TXQ_CONTROL_EXPRESS`
+  - `FORMAT_ONE_BUFFER` (macro, line 63) `#define FORMAT_ONE_BUFFER`
+  - `FORMAT_2K` (macro, line 64) `#define FORMAT_2K`
+  - `DESC_LEN` (macro, line 66) `#define DESC_LEN`
+  - `TX_COUNT` (macro, line 67) `#define TX_COUNT`
+  - `RX_COUNT` (macro, line 68) `#define RX_COUNT`
+  - `BUF_LEN` (macro, line 69) `#define BUF_LEN`
+  - `RING_ALIGN` (macro, line 70) `#define RING_ALIGN`
+  - `FRAME_MIN` (macro, line 71) `#define FRAME_MIN`
+  - `FRAME_MAX` (macro, line 72) `#define FRAME_MAX`
+  - `TX_EOP_FCS_REPORT` (macro, line 75) `#define TX_EOP_FCS_REPORT`
+  - `TX_MOVED_DATA` (macro, line 76) `#define TX_MOVED_DATA`
+  - `TX_MOVED_TOTAL` (macro, line 77) `#define TX_MOVED_TOTAL`
+  - `DESC_DONE` (macro, line 78) `#define DESC_DONE`
+  - `DESC_END` (macro, line 79) `#define DESC_END`
+  - `ALL_ONES` (macro, line 81) `#define ALL_ONES`
+  - `RESET_WAIT_MS` (macro, line 82) `#define RESET_WAIT_MS`
+  - `RESET_SETTLE_MS` (macro, line 83) `#define RESET_SETTLE_MS`
+  - `SEND_WAIT_MS` (macro, line 84) `#define SEND_WAIT_MS`
+  - `SPINS_PER_YIELD` (macro, line 85) `#define SPINS_PER_YIELD`
+- Depends on: `headers/arch/hal_io.h`, `headers/drivers/intel_nic.h`, `headers/drivers/pci.h`, `headers/net.h`, `headers/sched.h`
 
 ## drivers/kbd.c
-- Doc: kbd_drop_counts: #define kbd_super (kbd_mods.super) #define kbd_altgr (kbd_mods.altgr) #define...
+- Doc: kbd_drop_counts: #define kbd_altgr (kbd_mods.altgr) #define KBD_QUEUE_LEN 8 #define KBD_SCAN_ESC...
 - Layer: infrastructure
 - Language: c
 - Symbols:
-  - `kbd_get_layout` (function, line 100) `int kbd_get_layout(void)`
-  - `kbd_set_layout` (function, line 101) `void kbd_set_layout(int layout)`
-  - `kbd_toggle_layout` (function, line 105) `void kbd_toggle_layout(void)`
-  - `kbd_drop_counts` (function, line 132) `void kbd_drop_counts(unsigned long *cooked, unsigned long *raw)`
-  - `kbd_q_push` (function, line 146) `void kbd_q_push(unsigned char c)`
-  - `kbd_raw_push_internal` (function, line 156) `static void kbd_raw_push_internal(unsigned char c)`
-  - `kbd_q_empty` (function, line 166) `int kbd_q_empty(void)`
-  - `kbd_q_pop` (function, line 168) `int kbd_q_pop(void)`
-  - `kbd_available` (function, line 175) `int kbd_available(void)`
-  - `kbd_raw_mode_get` (function, line 181) `int kbd_raw_mode_get(void)`
-  - `kbd_raw_mode_set` (function, line 182) `void kbd_raw_mode_set(int on)`
-  - `kbd_raw_empty` (function, line 183) `int kbd_raw_empty(void)`
-  - `kbd_raw_pop` (function, line 184) `int kbd_raw_pop(void)`
-  - `kbd_raw_push_byte` (function, line 190) `void kbd_raw_push_byte(unsigned char c)`
-  - `kbd_e0_get` (function, line 191) `int kbd_e0_get(void)`
-  - `kbd_e0_set` (function, line 192) `void kbd_e0_set(int v)`
-  - `kbd_flush_all` (function, line 193) `void kbd_flush_all(void)`
-  - `kbd_raw_flush` (function, line 200) `void kbd_raw_flush(void)`
-  - `raw_track_mods` (function, line 221) `static int raw_track_mods(int code, int brk, int e0)`
-  - `wm_combo_dispatch` (function, line 226) `static int wm_combo_dispatch(int action, int zone)`
-  - `wm_raw_combo` (function, line 278) `static int wm_raw_combo(int code, int e0)`
-  - `bare` (function, line 297) `* second byte is not a WM combo is delivered bare (keypad alias): games map
+  - `kbd_get_layout` (function, line 101) `int kbd_get_layout(void)`
+  - `kbd_set_layout` (function, line 102) `void kbd_set_layout(int layout)`
+  - `kbd_toggle_layout` (function, line 106) `void kbd_toggle_layout(void)`
+  - `kbd_drop_counts` (function, line 134) `void kbd_drop_counts(unsigned long *cooked, unsigned long *raw)`
+  - `kbd_q_push` (function, line 148) `void kbd_q_push(unsigned char c)`
+  - `kbd_raw_push_internal` (function, line 158) `static void kbd_raw_push_internal(unsigned char c)`
+  - `kbd_q_empty` (function, line 168) `int kbd_q_empty(void)`
+  - `kbd_q_pop` (function, line 170) `int kbd_q_pop(void)`
+  - `kbd_available` (function, line 177) `int kbd_available(void)`
+  - `kbd_raw_mode_get` (function, line 183) `int kbd_raw_mode_get(void)`
+  - `kbd_raw_mode_set` (function, line 184) `void kbd_raw_mode_set(int on)`
+  - `kbd_raw_empty` (function, line 185) `int kbd_raw_empty(void)`
+  - `kbd_raw_pop` (function, line 186) `int kbd_raw_pop(void)`
+  - `kbd_raw_push_byte` (function, line 192) `void kbd_raw_push_byte(unsigned char c)`
+  - `kbd_e0_get` (function, line 193) `int kbd_e0_get(void)`
+  - `kbd_e0_set` (function, line 194) `void kbd_e0_set(int v)`
+  - `kbd_flush_all` (function, line 195) `void kbd_flush_all(void)`
+  - `kbd_raw_flush` (function, line 202) `void kbd_raw_flush(void)`
+  - `raw_track_mods` (function, line 223) `static int raw_track_mods(int code, int brk, int e0)`
+  - `wm_combo_dispatch` (function, line 228) `static int wm_combo_dispatch(int action, int zone)`
+  - `wm_raw_combo` (function, line 280) `static int wm_raw_combo(int code, int e0)`
+  - `start_menu_key` (function, line 295) `static int start_menu_key(int code, int e0)`
+  - `start_menu_stage` (function, line 317) `static int start_menu_stage(int code, int brk, int e0)`
+  - `bare` (function, line 344) `* second byte is not a WM combo is delivered bare (keypad alias): games map
  * both, so play surv...`
-  - `key` (function, line 333) `* navigation key (which is pushed to the cooked queue as an escape sequence
+  - `key` (function, line 381) `* navigation key (which is pushed to the cooked queue as an escape sequence
  * instead) or a key ...`
-  - `kbd_read` (function, line 449) `int kbd_read(void)`
-  - `kbd_reset_for_shell` (function, line 463) `void kbd_reset_for_shell(void)`
-  - `paths` (function, line 210) `* keeps the modifier state in sync on both paths (the old raw branch never * tracked Alt/Super, so a modifier held...`
-  - `too` (function, line 215) `* too (DOOM strafes with Alt+arrows);`
-  - `kbd_shift` (macro, line 115) `#define kbd_shift`
-  - `kbd_ctrl` (macro, line 116) `#define kbd_ctrl`
-  - `kbd_alt` (macro, line 117) `#define kbd_alt`
-  - `kbd_super` (macro, line 118) `#define kbd_super`
-  - `kbd_altgr` (macro, line 119) `#define kbd_altgr`
-  - `KBD_QUEUE_LEN` (macro, line 121) `#define KBD_QUEUE_LEN`
-  - `KBD_SCAN_DEL` (macro, line 122) `#define KBD_SCAN_DEL`
-  - `KBD_RAW_LEN` (macro, line 141) `#define KBD_RAW_LEN`
-- Depends on: `headers/arch/x86/hal_io.h`, `headers/drivers/kbd.h`, `headers/drivers/modifiers.h`, `headers/sched.h`, `headers/vga_fb.h`, `headers/wm_events.h`
+  - `kbd_read` (function, line 501) `int kbd_read(void)`
+  - `kbd_reset_for_shell` (function, line 515) `void kbd_reset_for_shell(void)`
+  - `paths` (function, line 212) `* keeps the modifier state in sync on both paths (the old raw branch never * tracked Alt/Super, so a modifier held...`
+  - `too` (function, line 217) `* too (DOOM strafes with Alt+arrows);`
+  - `kbd_shift` (macro, line 116) `#define kbd_shift`
+  - `kbd_ctrl` (macro, line 117) `#define kbd_ctrl`
+  - `kbd_alt` (macro, line 118) `#define kbd_alt`
+  - `kbd_super` (macro, line 119) `#define kbd_super`
+  - `kbd_altgr` (macro, line 120) `#define kbd_altgr`
+  - `KBD_QUEUE_LEN` (macro, line 122) `#define KBD_QUEUE_LEN`
+  - `KBD_SCAN_ESC` (macro, line 123) `#define KBD_SCAN_ESC`
+  - `KBD_SCAN_DEL` (macro, line 124) `#define KBD_SCAN_DEL`
+  - `KBD_RAW_LEN` (macro, line 143) `#define KBD_RAW_LEN`
+- Depends on: `headers/arch/hal_io.h`, `headers/drivers/kbd.h`, `headers/drivers/modifiers.h`, `headers/sched.h`, `headers/startmenu.h`, `headers/vga_fb.h`, `headers/wm_events.h`
 
 ## drivers/mouse.c
 - Doc: Docstring: PS/2 mouse device driver (drivers/mouse.c).
 - Layer: infrastructure
 - Language: c
 - Symbols:
-  - `mouse_wait_data` (function, line 20) `static void mouse_wait_data(void)`
-  - `mouse_write` (function, line 24) `static void mouse_write(unsigned char data)`
-  - `mouse_read` (function, line 31) `static unsigned char mouse_read(void)`
-  - `mouse_hw_init` (function, line 36) `void mouse_hw_init(void)`
-  - `mouse_disable` (function, line 112) `void mouse_disable(void)`
-  - `mouse_enable` (function, line 113) `void mouse_enable(void)`
-  - `wrong` (function, line 83) `* later packet is framed wrong (a left press reads back as bit 1, * motion warps), permanently. */...`
+  - `mouse_wait_cmd` (function, line 21) `static void mouse_wait_cmd(void)`
+  - `mouse_wait_data` (function, line 25) `static int mouse_wait_data(void)`
+  - `mouse_write` (function, line 29) `static void mouse_write(unsigned char data)`
+  - `mouse_read` (function, line 36) `static unsigned char mouse_read(void)`
+  - `mouse_hw_init` (function, line 41) `void mouse_hw_init(void)`
+  - `mouse_disable` (function, line 124) `void mouse_disable(void)`
+  - `mouse_enable` (function, line 125) `void mouse_enable(void)`
+  - `wrong` (function, line 88) `* later packet is framed wrong (a left press reads back as bit 1, * motion warps), permanently. */...`
+  - `MOUSE_REPLY_BUDGET_MS` (macro, line 16) `#define MOUSE_REPLY_BUDGET_MS`
+  - `MOUSE_SILENT_REPLY_BUDGET_MS` (macro, line 17) `#define MOUSE_SILENT_REPLY_BUDGET_MS`
 - Depends on: `headers/arch/x86/hal_io.h`, `headers/drivers/mouse.h`
-
-## drivers/nvme.c
-- Layer: infrastructure
-- Language: c
-- Symbols:
-  - `xnv_outl` (function, line 48) `static void xnv_outl(unsigned short port, unsigned val)`
-  - `xnv_inl` (function, line 52) `static unsigned xnv_inl(unsigned short port)`
-  - `nvme_present` (function, line 58) `int nvme_present(void)`
-  - `nvme_version` (function, line 62) `unsigned nvme_version(void)`
-  - `nvme_note` (function, line 66) `const char *nvme_note(void)`
-  - `xnv_r32` (function, line 89) `static unsigned xnv_r32(unsigned off)`
-  - `xnv_w32` (function, line 93) `static void xnv_w32(unsigned off, unsigned val)`
-  - `xnv_r64` (function, line 97) `static unsigned long long xnv_r64(unsigned off)`
-  - `xnv_w64` (function, line 102) `static void xnv_w64(unsigned off, unsigned long long val)`
-  - `xnv_put16` (function, line 106) `static void xnv_put16(unsigned char *p, unsigned short v)`
-  - `xnv_put32` (function, line 111) `static void xnv_put32(unsigned char *p, unsigned long v)`
-  - `xnv_put64` (function, line 118) `static void xnv_put64(unsigned char *p, unsigned long long v)`
-  - `xnv_get32` (function, line 124) `static unsigned long xnv_get32(const unsigned char *p)`
-  - `xnv_wait_rdy` (function, line 129) `static int xnv_wait_rdy(unsigned want)`
-  - `xnv_next_cid` (function, line 139) `static unsigned short xnv_next_cid(void)`
-  - `xnv_poll` (function, line 145) `static int xnv_poll(unsigned char *cq, unsigned cq_db, unsigned short *head,
-        unsigned sho...`
-  - `xnv_cmd` (function, line 169) `static int xnv_cmd(unsigned char *sq, unsigned sq_db, unsigned char *cq,
-        unsigned cq_db, ...`
-  - `xnv_queues` (function, line 196) `static int xnv_queues(void)`
-  - `nvme_sectors` (function, line 286) `unsigned long nvme_sectors(void)`
-  - `nvme_read_sectors` (function, line 290) `int nvme_read_sectors(unsigned lba, unsigned count, void *buf)`
-  - `nvme_init` (function, line 310) `int nvme_init(void)`
-  - `NVME_CLASS_BASE` (macro, line 6) `#define NVME_CLASS_BASE`
-  - `NVME_CLASS_SUB` (macro, line 7) `#define NVME_CLASS_SUB`
-  - `NVME_CLASS_PI` (macro, line 8) `#define NVME_CLASS_PI`
-  - `NVME_REG_VS` (macro, line 10) `#define NVME_REG_VS`
-  - `NVME_REG_CAP` (macro, line 11) `#define NVME_REG_CAP`
-  - `NVME_REG_CC` (macro, line 12) `#define NVME_REG_CC`
-  - `NVME_REG_CSTS` (macro, line 13) `#define NVME_REG_CSTS`
-  - `NVME_REG_AQA` (macro, line 14) `#define NVME_REG_AQA`
-  - `NVME_REG_ASQ` (macro, line 15) `#define NVME_REG_ASQ`
-  - `NVME_REG_ACQ` (macro, line 16) `#define NVME_REG_ACQ`
-  - `NVME_DB_BASE` (macro, line 17) `#define NVME_DB_BASE`
-  - `NVME_CC_EN` (macro, line 19) `#define NVME_CC_EN`
-  - `NVME_CC_IOSQES` (macro, line 20) `#define NVME_CC_IOSQES`
-  - `NVME_CC_IOCQES` (macro, line 21) `#define NVME_CC_IOCQES`
-  - `NVME_CSTS_RDY` (macro, line 22) `#define NVME_CSTS_RDY`
-  - `NVME_QSIZE` (macro, line 24) `#define NVME_QSIZE`
-  - `NVME_SQE_LEN` (macro, line 25) `#define NVME_SQE_LEN`
-  - `NVME_CQE_LEN` (macro, line 26) `#define NVME_CQE_LEN`
-  - `NVME_QPAGES` (macro, line 27) `#define NVME_QPAGES`
-  - `NVME_OPC_CREATE_IOSQ` (macro, line 29) `#define NVME_OPC_CREATE_IOSQ`
-  - `NVME_OPC_READ` (macro, line 30) `#define NVME_OPC_READ`
-  - `NVME_OPC_CREATE_IOCQ` (macro, line 31) `#define NVME_OPC_CREATE_IOCQ`
-  - `NVME_OPC_IDENTIFY` (macro, line 32) `#define NVME_OPC_IDENTIFY`
-  - `NVME_NSID` (macro, line 33) `#define NVME_NSID`
-  - `NVME_CNS_NS` (macro, line 34) `#define NVME_CNS_NS`
-  - `NVME_LBADS_512` (macro, line 35) `#define NVME_LBADS_512`
-  - `NVME_MAX_SECTORS` (macro, line 37) `#define NVME_MAX_SECTORS`
-  - `NVME_SECTOR` (macro, line 38) `#define NVME_SECTOR`
-  - `NVME_TMO_MS` (macro, line 39) `#define NVME_TMO_MS`
-- Depends on: `headers/arch/x86/hal_io.h`, `headers/drivers/nvme.h`, `headers/drivers/pci.h`
-
-## drivers/pcm2.c
-- Doc: drivers/pcm2.c -- low-latency PCM audio over SB16 single-cycle DMA.
-- Layer: infrastructure
-- Language: c
-- Symbols:
-  - `pcm2_dma` (function, line 79) `static unsigned char *pcm2_dma(void)`
-  - `pcm2_wait_write` (function, line 83) `static int pcm2_wait_write(void)`
-  - `pcm2_cmd` (function, line 90) `static void pcm2_cmd(unsigned char c)`
-  - `pcm2_dma_program` (function, line 95) `static void pcm2_dma_program(void)`
-  - `pcm2_dma_stop` (function, line 108) `static void pcm2_dma_stop(void)`
-  - `pcm2_dsp_play` (function, line 112) `static void pcm2_dsp_play(void)`
-  - `pcm2_wake_owner` (function, line 122) `static void pcm2_wake_owner(void)`
-  - `pcm2_arm_block` (function, line 135) `static void pcm2_arm_block(void)`
-  - `loop` (function, line 150) `* loop (the auto-init livelock is structurally impossible here). The IRQ
- * path rejects a stray ...`
-  - `pcm2_active` (function, line 179) `int pcm2_active(void)`
-  - `pcm2_open` (function, line 183) `int pcm2_open(unsigned flags, int owner)`
-  - `pcm2_owner_live` (function, line 221) `static int pcm2_owner_live(void)`
-  - `pcm2_release_locked` (function, line 226) `static void pcm2_release_locked(void)`
-  - `pcm2_write` (function, line 235) `int pcm2_write(const unsigned char *user, unsigned len, int owner)`
-  - `pcm2_close` (function, line 282) `void pcm2_close(int owner)`
-  - `pcm2_irq` (function, line 293) `void pcm2_irq(void)`
-  - `pcm2_poll` (function, line 306) `void pcm2_poll(void)`
-  - `pcm2_counters` (function, line 318) `void pcm2_counters(pcm2_counters_t *out)`
-  - `PCM2_BASE_PORT` (macro, line 26) `#define PCM2_BASE_PORT`
-  - `PCM2_DSP_RESET` (macro, line 27) `#define PCM2_DSP_RESET`
-  - `PCM2_DSP_WRITE_DATA` (macro, line 28) `#define PCM2_DSP_WRITE_DATA`
-  - `PCM2_DSP_STATUS` (macro, line 29) `#define PCM2_DSP_STATUS`
-  - `PCM2_IRQ_ACK` (macro, line 30) `#define PCM2_IRQ_ACK`
-  - `PCM2_CMD_SET_FREQ` (macro, line 32) `#define PCM2_CMD_SET_FREQ`
-  - `PCM2_CMD_SPK_ON` (macro, line 33) `#define PCM2_CMD_SPK_ON`
-  - `PCM2_CMD_PLAY8` (macro, line 34) `#define PCM2_CMD_PLAY8`
-  - `PCM2_CMD_STOP_NOW` (macro, line 35) `#define PCM2_CMD_STOP_NOW`
-  - `PCM2_DMA_MODE_PORT` (macro, line 42) `#define PCM2_DMA_MODE_PORT`
-  - `PCM2_DMA_CH1_SINGLE` (macro, line 43) `#define PCM2_DMA_CH1_SINGLE`
-  - `PCM2_DMA_CH1_ADDR` (macro, line 44) `#define PCM2_DMA_CH1_ADDR`
-  - `PCM2_DMA_CH1_CNT` (macro, line 45) `#define PCM2_DMA_CH1_CNT`
-  - `PCM2_DMA_CH1_PAGE` (macro, line 46) `#define PCM2_DMA_CH1_PAGE`
-  - `PCM2_DMA_MASK` (macro, line 47) `#define PCM2_DMA_MASK`
-  - `PCM2_DMA_FF_CLR` (macro, line 48) `#define PCM2_DMA_FF_CLR`
-  - `PCM2_DMA_CH1_MASK` (macro, line 49) `#define PCM2_DMA_CH1_MASK`
-  - `PCM2_DMA_CH1_UNMASK` (macro, line 50) `#define PCM2_DMA_CH1_UNMASK`
-  - `PCM2_DMA_ADDR` (macro, line 52) `#define PCM2_DMA_ADDR`
-  - `PCM2_DMA_COUNT` (macro, line 53) `#define PCM2_DMA_COUNT`
-  - `PCM2_READY_MASK` (macro, line 54) `#define PCM2_READY_MASK`
-  - `PCM2_PROBE_WAIT` (macro, line 55) `#define PCM2_PROBE_WAIT`
-  - `PCM2_SILENCE` (macro, line 56) `#define PCM2_SILENCE`
-  - `PCM2_BLOCK_MS` (macro, line 59) `#define PCM2_BLOCK_MS`
-  - `PCM2_BLOCK_SLACK_MS` (macro, line 60) `#define PCM2_BLOCK_SLACK_MS`
-- Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/pcm2.h`, `headers/pcm_ring.h`, `headers/sb16.h`, `headers/sched.h`, `headers/spinlock.h`
-
-## drivers/pcspk.c
-- Doc: PC speaker driver with a software master volume.
-- Layer: infrastructure
-- Language: c
-- Symbols:
-  - `pcspk_ops_tone` (function, line 33) `static void pcspk_ops_tone(device_t *dev, unsigned freq)`
-  - `pcspk_ops_off` (function, line 38) `static void pcspk_ops_off(device_t *dev)`
-  - `pcspk_ops_set_volume` (function, line 43) `static void pcspk_ops_set_volume(device_t *dev, unsigned vol)`
-  - `pcspk_ops_get_volume` (function, line 48) `static unsigned pcspk_ops_get_volume(device_t *dev)`
-  - `pcspk_init` (function, line 72) `void pcspk_init(void)`
-  - `pcspk_set_volume` (function, line 78) `void pcspk_set_volume(unsigned volume)`
-  - `pcspk_get_volume` (function, line 82) `unsigned pcspk_get_volume(void)`
-  - `pcspk_tone` (function, line 86) `void pcspk_tone(unsigned freq)`
-  - `pcspk_off` (function, line 104) `void pcspk_off(void)`
-  - `PIT_CH2_DATA` (macro, line 14) `#define PIT_CH2_DATA`
-  - `PIT_CH2_CMD` (macro, line 15) `#define PIT_CH2_CMD`
-  - `SPEAKER_PORT` (macro, line 16) `#define SPEAKER_PORT`
-  - `PIT_FREQ` (macro, line 17) `#define PIT_FREQ`
-  - `PCSPK_MIN_FREQ` (macro, line 19) `#define PCSPK_MIN_FREQ`
-  - `PCSPK_MAX_FREQ` (macro, line 20) `#define PCSPK_MAX_FREQ`
-  - `SPEAKER_DATA_BIT` (macro, line 22) `#define SPEAKER_DATA_BIT`
-  - `SPEAKER_GATE_BIT` (macro, line 23) `#define SPEAKER_GATE_BIT`
-  - `SPEAKER_ENABLE_BITS` (macro, line 24) `#define SPEAKER_ENABLE_BITS`
-- Depends on: `headers/driver.h`, `headers/pcspk.h`
-
-## drivers/rtc.c
-- Doc: CMOS RTC time-of-day reader.
-- Layer: infrastructure
-- Language: c
-- Symbols:
-  - `rtc_cmos_read` (function, line 35) `static inline unsigned char rtc_cmos_read(unsigned char reg)`
-  - `rtc_from_bcd` (function, line 40) `static int rtc_from_bcd(unsigned char v)`
-  - `rtc_read_tod` (function, line 44) `int rtc_read_tod(int *hour, int *min, int *sec)`
-  - `rtc_month_len` (function, line 68) `static int rtc_month_len(long full_year, long mon)`
-  - `rtc_read_date` (function, line 78) `int rtc_read_date(int *year, int *mon, int *day)`
-  - `rtc_wall_seconds` (function, line 102) `int rtc_wall_seconds(unsigned long *out)`
-  - `RTC_CMOS_ADDR` (macro, line 9) `#define RTC_CMOS_ADDR`
-  - `RTC_CMOS_DATA` (macro, line 10) `#define RTC_CMOS_DATA`
-  - `RTC_REG_SEC` (macro, line 12) `#define RTC_REG_SEC`
-  - `RTC_REG_MIN` (macro, line 13) `#define RTC_REG_MIN`
-  - `RTC_REG_HOUR` (macro, line 14) `#define RTC_REG_HOUR`
-  - `RTC_REG_DAY` (macro, line 15) `#define RTC_REG_DAY`
-  - `RTC_REG_MON` (macro, line 16) `#define RTC_REG_MON`
-  - `RTC_REG_YEAR` (macro, line 17) `#define RTC_REG_YEAR`
-  - `RTC_REG_STATUS_A` (macro, line 18) `#define RTC_REG_STATUS_A`
-  - `RTC_REG_STATUS_B` (macro, line 19) `#define RTC_REG_STATUS_B`
-  - `RTC_UPDATE_IN_PROGRESS` (macro, line 21) `#define RTC_UPDATE_IN_PROGRESS`
-  - `RTC_BCD_FLAG` (macro, line 22) `#define RTC_BCD_FLAG`
-  - `RTC_HOUR_MIN` (macro, line 24) `#define RTC_HOUR_MIN`
-  - `RTC_HOUR_MAX` (macro, line 25) `#define RTC_HOUR_MAX`
-  - `RTC_MIN_MIN` (macro, line 26) `#define RTC_MIN_MIN`
-  - `RTC_MIN_MAX` (macro, line 27) `#define RTC_MIN_MAX`
-  - `RTC_SEC_MIN` (macro, line 28) `#define RTC_SEC_MIN`
-  - `RTC_SEC_MAX` (macro, line 29) `#define RTC_SEC_MAX`
-  - `RTC_UPDATE_WAIT` (macro, line 33) `#define RTC_UPDATE_WAIT`
-- Depends on: `headers/rtc.h`
 
 
 Next: [KB_drivers_p2.md](KB_drivers_p2.md)

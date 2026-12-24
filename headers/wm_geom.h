@@ -110,4 +110,56 @@ static inline void wm_clamp_point(int *px, int *py, int fb_w, int fb_h)
     }
 }
 
+/** Docstring: Most pieces left when one rectangle is cut from another. */
+#define WM_RECT_SUB_MAX 4
+
+/** Docstring: 1 when two rectangles share at least one pixel. */
+static inline int wm_rect_overlap(const wm_rect_t *a, const wm_rect_t *b)
+{
+    if (a == 0 || b == 0 || a->w <= 0 || a->h <= 0 || b->w <= 0 || b->h <= 0) {
+        return 0;
+    }
+    return a->x < b->x + b->w && b->x < a->x + a->w &&
+           a->y < b->y + b->h && b->y < a->y + a->h;
+}
+
+/** Docstring: Store one piece when it is not empty. */
+static inline int wm_rect_emit(wm_rect_t *out, int n, int x0, int y0, int x1, int y1)
+{
+    if (x1 <= x0 || y1 <= y0) {
+        return n;
+    }
+    out[n].x = x0;
+    out[n].y = y0;
+    out[n].w = x1 - x0;
+    out[n].h = y1 - y0;
+    return n + 1;
+}
+
+/** Docstring: The parts of a that b does not cover, as disjoint bands (top,
+ * bottom, left, right). Returns how many; out holds WM_RECT_SUB_MAX. */
+static inline int wm_rect_subtract(const wm_rect_t *a, const wm_rect_t *b, wm_rect_t *out)
+{
+    int ax1, ay1, bx1, by1, y0, y1;
+    int n = 0;
+    if (a == 0 || out == 0 || a->w <= 0 || a->h <= 0) {
+        return 0;
+    }
+    if (!wm_rect_overlap(a, b)) {
+        out[0] = *a;
+        return 1;
+    }
+    ax1 = a->x + a->w;
+    ay1 = a->y + a->h;
+    bx1 = b->x + b->w;
+    by1 = b->y + b->h;
+    y0 = b->y > a->y ? b->y : a->y;
+    y1 = by1 < ay1 ? by1 : ay1;
+    n = wm_rect_emit(out, n, a->x, a->y, ax1, y0);
+    n = wm_rect_emit(out, n, a->x, y1, ax1, ay1);
+    n = wm_rect_emit(out, n, a->x, y0, b->x, y1);
+    n = wm_rect_emit(out, n, bx1, y0, ax1, y1);
+    return n;
+}
+
 #endif

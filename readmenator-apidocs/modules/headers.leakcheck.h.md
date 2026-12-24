@@ -1,6 +1,6 @@
 # `headers/leakcheck.h`
 
-> Source: [headers/leakcheck.h:1](../../headers/leakcheck.h#L1) | language `h` | coverage 54.2% | [API index](../index.md)
+> Source: [headers/leakcheck.h:1](../../headers/leakcheck.h#L1) | language `h` | coverage 58.3% | [API index](../index.md)
 
 Docstring: allocation tracker for MiniOS, STB leakcheck lineage.
 
@@ -143,7 +143,7 @@ extern int kprintf(const char *fmt, ...);
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`kprintf`](#kprintf) (headers/kernel.h:567).
+> **Inherited:** Documentation from [`kprintf`](#kprintf) (headers/kernel.h:530).
 
 *Called by:* [`lk_print`](#lk_print)
 
@@ -435,6 +435,10 @@ Docstring: payload bytes still live.
 #define malloc(sz)
 ```
 
+/** Docstring: Allocator names vendored code redirects to the kernel heap. ifndef ARM64_LIBC_STDLIB_H define ARM64_LIBC_STDLIB_H include <stddef.h>
+
+> **Inherited:** Documentation from [`malloc`](#malloc) (arch/arm64/libc/stdlib.h:5).
+
 ---
 
 <a id="free"></a>
@@ -458,7 +462,5 @@ Docstring: payload bytes still live.
 ```c
 #define realloc(p, sz)
 ```
-
-*Called by:* [`fassoc_reserve`](progs.file.file_assoc.h.md#fassoc_reserve), [`wpix_ensure`](progs.wl.wl_pixbuf.h.md#wpix_ensure), [`wpix_tmp`](progs.wl.wl_pixbuf.h.md#wpix_tmp)
 
 ---

@@ -9,13 +9,24 @@ vedit IDE build and run contract.
 - **Functions:** [`definitions`](#definitions), [`separators`](#separators), [`strcmp`](#strcmp), [`main`](#main)
 - **Macros:** [`MINIOS_LEAKCHECK_IMPL`](#minios_leakcheck_impl), [`MINIOS_LK_ENABLE`](#minios_lk_enable), [`VEDIT_MAX_LINES`](#vedit_max_lines), [`VEDIT_LINE_MAX`](#vedit_line_max), [`VEDIT_LINE_USED`](#vedit_line_used), [`VEDIT_FILE_MAX`](#vedit_file_max), [`VEDIT_FNAME_MAX`](#vedit_fname_max), [`VEDIT_DEFAULT_FILE`](#vedit_default_file), [`VEDIT_MSG_MAX`](#vedit_msg_max), [`VEDIT_WORD_MAX`](#vedit_word_max), [`VEDIT_TAB_W`](#vedit_tab_w), [`VEDIT_ESC_MS`](#vedit_esc_ms), [`VEDIT_FRAME_MS`](#vedit_frame_ms), [`VEDIT_UI_MEMORY`](#vedit_ui_memory), [`VEDIT_KEY_RUN`](#vedit_key_run), [`VEDIT_KEY_LINK`](#vedit_key_link), [`VEDIT_KEY_DUMP`](#vedit_key_dump), [`VEDIT_TOOL_MINIGCC`](#vedit_tool_minigcc), [`VEDIT_TOOL_LD`](#vedit_tool_ld), [`VEDIT_TOOL_SIGN`](#vedit_tool_sign), [`VEDIT_TOOL_CVM`](#vedit_tool_cvm), [`VEDIT_TOOL_LUA`](#vedit_tool_lua), [`VEDIT_TOOL_PY`](#vedit_tool_py), [`VEDIT_TOOL_LISP`](#vedit_tool_lisp), [`VEDIT_DIR_ASM`](#vedit_dir_asm), [`VEDIT_DIR_BIN`](#vedit_dir_bin), [`VEDIT_DIR_CVM`](#vedit_dir_cvm), [`VEDIT_BUILD_LOG`](#vedit_build_log), [`VEDIT_LINK_ELF`](#vedit_link_elf), [`VEDIT_LINK_CVM`](#vedit_link_cvm), [`VEDIT_STATUS_MAX`](#vedit_status_max), [`VEDIT_BASE_MAX`](#vedit_base_max), [`VEDIT_PATH_MAX`](#vedit_path_max), [`VEDIT_LOG_TAIL`](#vedit_log_tail), [`VEDIT_LANG_TEXT`](#vedit_lang_text), [`VEDIT_LANG_C`](#vedit_lang_c), [`VEDIT_LANG_PY`](#vedit_lang_py), [`VEDIT_LANG_LUA`](#vedit_lang_lua), [`VEDIT_LANG_ASM`](#vedit_lang_asm), [`VEDIT_LANG_LISP`](#vedit_lang_lisp), [`VEDIT_COL_DEFAULT`](#vedit_col_default), [`VEDIT_COL_KEYWORD`](#vedit_col_keyword), [`VEDIT_COL_STRING`](#vedit_col_string), [`VEDIT_COL_COMMENT`](#vedit_col_comment), [`VEDIT_COL_NUMBER`](#vedit_col_number), [`VEDIT_COL_PREPROC`](#vedit_col_preproc), [`VEDIT_ST_BLOCK`](#vedit_st_block), [`VEDIT_ST_PY3S`](#vedit_st_py3s), [`VEDIT_ST_PY3D`](#vedit_st_py3d), [`VEDIT_ST_LUABLK`](#vedit_st_luablk), [`VEDIT_ST_LUASTR`](#vedit_st_luastr), [`VEDIT_KEY_UP`](#vedit_key_up), [`VEDIT_KEY_DOWN`](#vedit_key_down), [`VEDIT_KEY_LEFT`](#vedit_key_left), [`VEDIT_KEY_RIGHT`](#vedit_key_right), [`VEDIT_KEY_HOME`](#vedit_key_home), [`VEDIT_KEY_END`](#vedit_key_end), [`VEDIT_KEY_PGUP`](#vedit_key_pgup), [`VEDIT_KEY_PGDN`](#vedit_key_pgdn), [`VEDIT_KEY_DEL`](#vedit_key_del), [`VEDIT_KEY_ESC`](#vedit_key_esc), [`VEDIT_NBUF`](#vedit_nbuf), [`VEDIT_KILL_N`](#vedit_kill_n), [`VEDIT_KILL_MAX`](#vedit_kill_max), [`VEDIT_MACRO_MAX`](#vedit_macro_max), [`VEDIT_HIST_N`](#vedit_hist_n), [`VEDIT_CMD_MAX`](#vedit_cmd_max), [`VEDIT_MAGIC_MAX`](#vedit_magic_max), [`VEDIT_KEY_META`](#vedit_key_meta), [`VEDIT_KEY_ARG`](#vedit_key_arg), [`VEDIT_KEY_MARK`](#vedit_key_mark), [`VEDIT_KEY_KILL_LINE`](#vedit_key_kill_line), [`VEDIT_KEY_YANK`](#vedit_key_yank), [`VEDIT_KEY_TRANSPOSE`](#vedit_key_transpose), [`VEDIT_KEY_FENCE`](#vedit_key_fence), [`VEDIT_KEY_BOL`](#vedit_key_bol), [`VEDIT_KEY_EOL`](#vedit_key_eol), [`vedit_pool`](#vedit_pool), [`vedit_used`](#vedit_used), [`vedit_count`](#vedit_count), [`vedit_cx`](#vedit_cx), [`vedit_cy`](#vedit_cy), [`vedit_top`](#vedit_top), [`vedit_hoff`](#vedit_hoff), [`vedit_dirty`](#vedit_dirty), [`vedit_trunc`](#vedit_trunc), [`vedit_lang`](#vedit_lang), [`vedit_fname`](#vedit_fname), [`vedit_msg`](#vedit_msg), [`VEDIT_PROMPT_FIND`](#vedit_prompt_find), [`VEDIT_PROMPT_GOTO`](#vedit_prompt_goto), [`VEDIT_PROMPT_NAME`](#vedit_prompt_name), [`VEDIT_PROMPT_LINK`](#vedit_prompt_link), [`VEDIT_PROMPT_CMD`](#vedit_prompt_cmd), [`VEDIT_PROMPT_ISEARCH_F`](#vedit_prompt_isearch_f), [`VEDIT_PROMPT_ISEARCH_R`](#vedit_prompt_isearch_r), [`VEDIT_PROMPT_REP_OLD`](#vedit_prompt_rep_old), [`VEDIT_PROMPT_REP_NEW`](#vedit_prompt_rep_new), [`VEDIT_PROMPT_QREP`](#vedit_prompt_qrep), [`VEDIT_PROMPT_SHELLCMD`](#vedit_prompt_shellcmd), [`VEDIT_PROMPT_FILTER`](#vedit_prompt_filter), [`VEDIT_PROMPT_SELECT`](#vedit_prompt_select), [`VEDIT_PROMPT_GREP`](#vedit_prompt_grep), [`VEDIT_PROMPT_BINDKEY`](#vedit_prompt_bindkey), [`VEDIT_PROMPT_BINDCMD`](#vedit_prompt_bindcmd), [`VEDIT_FILL_COL`](#vedit_fill_col), [`VEDIT_TMP_OUT`](#vedit_tmp_out), [`VEDIT_TMP_IN`](#vedit_tmp_in), [`VEDIT_TMP_F`](#vedit_tmp_f), [`VEDIT_SH_ARGS`](#vedit_sh_args), [`VEDIT_SH_LINE`](#vedit_sh_line), [`VEDIT_CLIP_MAX`](#vedit_clip_max)
 
+## Call Graph
+
+Solid arrows stay in this module, dashed arrows leave it.
+
+```mermaid
+flowchart LR
+    n_progs_vedit_vedit_c__MINIOS_LK_ENABLE(["MINIOS_LK_ENABLE"])
+    n_progs_minios_call_h__minios_call1["minios_call.minios_call1"]
+    n_progs_vedit_vedit_c__MINIOS_LK_ENABLE -.-> n_progs_minios_call_h__minios_call1
+```
+
 ## Functions
 
 <a id="definitions"></a>
 
 ### `definitions`
 
-`function` | [progs/vedit/vedit.c:268](../../progs/vedit/vedit.c#L268)
+`function` | [progs/vedit/vedit.c:253](../../progs/vedit/vedit.c#L253)
 
 ```c
 * definitions (C99, one file, no headers). */ static void vedit_str_case(char *s, int mode);
@@ -36,7 +47,7 @@ vedit IDE build and run contract.
 
 ### `separators`
 
-`function` | [progs/vedit/vedit.c:403](../../progs/vedit/vedit.c#L403)
+`function` | [progs/vedit/vedit.c:388](../../progs/vedit/vedit.c#L388)
 
 ```c
 * allow_quote exists because C digit separators (1'000'000) are not * valid in Python/Lua number...
@@ -56,7 +67,7 @@ vedit IDE build and run contract.
 
 ### `strcmp`
 
-`function` | [progs/vedit/vedit.c:3196](../../progs/vedit/vedit.c#L3196)
+`function` | [progs/vedit/vedit.c:3185](../../progs/vedit/vedit.c#L3185)
 
 ```c
 strcmp(name, "describe-bindings") == 0)
@@ -74,7 +85,7 @@ strcmp(name, "describe-bindings") == 0)
 
 ### `main`
 
-`function` | [progs/vedit/vedit.c:4839](../../progs/vedit/vedit.c#L4839)
+`function` | [progs/vedit/vedit.c:4828](../../progs/vedit/vedit.c#L4828)
 
 ```c
 int main(int argc, char **argv)
@@ -97,7 +108,7 @@ int main(int argc, char **argv)
 
 ### `MINIOS_LEAKCHECK_IMPL`
 
-`macro` | [progs/vedit/vedit.c:33](../../progs/vedit/vedit.c#L33)
+`macro` | [progs/vedit/vedit.c:35](../../progs/vedit/vedit.c#L35)
 
 ```c
 #define MINIOS_LEAKCHECK_IMPL
@@ -109,11 +120,13 @@ int main(int argc, char **argv)
 
 ### `MINIOS_LK_ENABLE`
 
-`macro` | [progs/vedit/vedit.c:34](../../progs/vedit/vedit.c#L34)
+`macro` | [progs/vedit/vedit.c:36](../../progs/vedit/vedit.c#L36)
 
 ```c
 #define MINIOS_LK_ENABLE
 ```
+
+*Calls:* [`minios_call1`](progs.minios_call.h.md#minios_call1)
 
 ---
 
@@ -121,7 +134,7 @@ int main(int argc, char **argv)
 
 ### `VEDIT_MAX_LINES`
 
-`macro` | [progs/vedit/vedit.c:114](../../progs/vedit/vedit.c#L114)
+`macro` | [progs/vedit/vedit.c:99](../../progs/vedit/vedit.c#L99)
 
 ```c
 #define VEDIT_MAX_LINES
@@ -135,7 +148,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_LINE_MAX`
 
-`macro` | [progs/vedit/vedit.c:115](../../progs/vedit/vedit.c#L115)
+`macro` | [progs/vedit/vedit.c:100](../../progs/vedit/vedit.c#L100)
 
 ```c
 #define VEDIT_LINE_MAX
@@ -147,7 +160,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_LINE_USED`
 
-`macro` | [progs/vedit/vedit.c:116](../../progs/vedit/vedit.c#L116)
+`macro` | [progs/vedit/vedit.c:101](../../progs/vedit/vedit.c#L101)
 
 ```c
 #define VEDIT_LINE_USED
@@ -159,7 +172,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_FILE_MAX`
 
-`macro` | [progs/vedit/vedit.c:117](../../progs/vedit/vedit.c#L117)
+`macro` | [progs/vedit/vedit.c:102](../../progs/vedit/vedit.c#L102)
 
 ```c
 #define VEDIT_FILE_MAX
@@ -171,7 +184,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_FNAME_MAX`
 
-`macro` | [progs/vedit/vedit.c:118](../../progs/vedit/vedit.c#L118)
+`macro` | [progs/vedit/vedit.c:103](../../progs/vedit/vedit.c#L103)
 
 ```c
 #define VEDIT_FNAME_MAX
@@ -183,7 +196,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_DEFAULT_FILE`
 
-`macro` | [progs/vedit/vedit.c:119](../../progs/vedit/vedit.c#L119)
+`macro` | [progs/vedit/vedit.c:104](../../progs/vedit/vedit.c#L104)
 
 ```c
 #define VEDIT_DEFAULT_FILE
@@ -195,7 +208,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_MSG_MAX`
 
-`macro` | [progs/vedit/vedit.c:120](../../progs/vedit/vedit.c#L120)
+`macro` | [progs/vedit/vedit.c:105](../../progs/vedit/vedit.c#L105)
 
 ```c
 #define VEDIT_MSG_MAX
@@ -207,7 +220,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_WORD_MAX`
 
-`macro` | [progs/vedit/vedit.c:121](../../progs/vedit/vedit.c#L121)
+`macro` | [progs/vedit/vedit.c:106](../../progs/vedit/vedit.c#L106)
 
 ```c
 #define VEDIT_WORD_MAX
@@ -219,7 +232,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_TAB_W`
 
-`macro` | [progs/vedit/vedit.c:122](../../progs/vedit/vedit.c#L122)
+`macro` | [progs/vedit/vedit.c:107](../../progs/vedit/vedit.c#L107)
 
 ```c
 #define VEDIT_TAB_W
@@ -231,7 +244,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_ESC_MS`
 
-`macro` | [progs/vedit/vedit.c:123](../../progs/vedit/vedit.c#L123)
+`macro` | [progs/vedit/vedit.c:108](../../progs/vedit/vedit.c#L108)
 
 ```c
 #define VEDIT_ESC_MS
@@ -243,7 +256,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_FRAME_MS`
 
-`macro` | [progs/vedit/vedit.c:124](../../progs/vedit/vedit.c#L124)
+`macro` | [progs/vedit/vedit.c:109](../../progs/vedit/vedit.c#L109)
 
 ```c
 #define VEDIT_FRAME_MS
@@ -255,7 +268,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_UI_MEMORY`
 
-`macro` | [progs/vedit/vedit.c:125](../../progs/vedit/vedit.c#L125)
+`macro` | [progs/vedit/vedit.c:110](../../progs/vedit/vedit.c#L110)
 
 ```c
 #define VEDIT_UI_MEMORY
@@ -267,7 +280,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_RUN`
 
-`macro` | [progs/vedit/vedit.c:126](../../progs/vedit/vedit.c#L126)
+`macro` | [progs/vedit/vedit.c:111](../../progs/vedit/vedit.c#L111)
 
 ```c
 #define VEDIT_KEY_RUN
@@ -279,7 +292,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_LINK`
 
-`macro` | [progs/vedit/vedit.c:127](../../progs/vedit/vedit.c#L127)
+`macro` | [progs/vedit/vedit.c:112](../../progs/vedit/vedit.c#L112)
 
 ```c
 #define VEDIT_KEY_LINK
@@ -291,7 +304,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_DUMP`
 
-`macro` | [progs/vedit/vedit.c:128](../../progs/vedit/vedit.c#L128)
+`macro` | [progs/vedit/vedit.c:113](../../progs/vedit/vedit.c#L113)
 
 ```c
 #define VEDIT_KEY_DUMP
@@ -303,7 +316,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_TOOL_MINIGCC`
 
-`macro` | [progs/vedit/vedit.c:129](../../progs/vedit/vedit.c#L129)
+`macro` | [progs/vedit/vedit.c:114](../../progs/vedit/vedit.c#L114)
 
 ```c
 #define VEDIT_TOOL_MINIGCC
@@ -315,7 +328,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_TOOL_LD`
 
-`macro` | [progs/vedit/vedit.c:130](../../progs/vedit/vedit.c#L130)
+`macro` | [progs/vedit/vedit.c:115](../../progs/vedit/vedit.c#L115)
 
 ```c
 #define VEDIT_TOOL_LD
@@ -327,7 +340,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_TOOL_SIGN`
 
-`macro` | [progs/vedit/vedit.c:131](../../progs/vedit/vedit.c#L131)
+`macro` | [progs/vedit/vedit.c:116](../../progs/vedit/vedit.c#L116)
 
 ```c
 #define VEDIT_TOOL_SIGN
@@ -339,7 +352,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_TOOL_CVM`
 
-`macro` | [progs/vedit/vedit.c:132](../../progs/vedit/vedit.c#L132)
+`macro` | [progs/vedit/vedit.c:117](../../progs/vedit/vedit.c#L117)
 
 ```c
 #define VEDIT_TOOL_CVM
@@ -351,7 +364,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_TOOL_LUA`
 
-`macro` | [progs/vedit/vedit.c:133](../../progs/vedit/vedit.c#L133)
+`macro` | [progs/vedit/vedit.c:118](../../progs/vedit/vedit.c#L118)
 
 ```c
 #define VEDIT_TOOL_LUA
@@ -363,7 +376,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_TOOL_PY`
 
-`macro` | [progs/vedit/vedit.c:134](../../progs/vedit/vedit.c#L134)
+`macro` | [progs/vedit/vedit.c:119](../../progs/vedit/vedit.c#L119)
 
 ```c
 #define VEDIT_TOOL_PY
@@ -375,7 +388,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_TOOL_LISP`
 
-`macro` | [progs/vedit/vedit.c:135](../../progs/vedit/vedit.c#L135)
+`macro` | [progs/vedit/vedit.c:120](../../progs/vedit/vedit.c#L120)
 
 ```c
 #define VEDIT_TOOL_LISP
@@ -387,7 +400,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_DIR_ASM`
 
-`macro` | [progs/vedit/vedit.c:136](../../progs/vedit/vedit.c#L136)
+`macro` | [progs/vedit/vedit.c:121](../../progs/vedit/vedit.c#L121)
 
 ```c
 #define VEDIT_DIR_ASM
@@ -399,7 +412,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_DIR_BIN`
 
-`macro` | [progs/vedit/vedit.c:137](../../progs/vedit/vedit.c#L137)
+`macro` | [progs/vedit/vedit.c:122](../../progs/vedit/vedit.c#L122)
 
 ```c
 #define VEDIT_DIR_BIN
@@ -411,7 +424,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_DIR_CVM`
 
-`macro` | [progs/vedit/vedit.c:138](../../progs/vedit/vedit.c#L138)
+`macro` | [progs/vedit/vedit.c:123](../../progs/vedit/vedit.c#L123)
 
 ```c
 #define VEDIT_DIR_CVM
@@ -423,7 +436,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_BUILD_LOG`
 
-`macro` | [progs/vedit/vedit.c:139](../../progs/vedit/vedit.c#L139)
+`macro` | [progs/vedit/vedit.c:124](../../progs/vedit/vedit.c#L124)
 
 ```c
 #define VEDIT_BUILD_LOG
@@ -435,7 +448,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_LINK_ELF`
 
-`macro` | [progs/vedit/vedit.c:140](../../progs/vedit/vedit.c#L140)
+`macro` | [progs/vedit/vedit.c:125](../../progs/vedit/vedit.c#L125)
 
 ```c
 #define VEDIT_LINK_ELF
@@ -447,7 +460,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_LINK_CVM`
 
-`macro` | [progs/vedit/vedit.c:141](../../progs/vedit/vedit.c#L141)
+`macro` | [progs/vedit/vedit.c:126](../../progs/vedit/vedit.c#L126)
 
 ```c
 #define VEDIT_LINK_CVM
@@ -459,7 +472,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_STATUS_MAX`
 
-`macro` | [progs/vedit/vedit.c:142](../../progs/vedit/vedit.c#L142)
+`macro` | [progs/vedit/vedit.c:127](../../progs/vedit/vedit.c#L127)
 
 ```c
 #define VEDIT_STATUS_MAX
@@ -471,7 +484,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_BASE_MAX`
 
-`macro` | [progs/vedit/vedit.c:143](../../progs/vedit/vedit.c#L143)
+`macro` | [progs/vedit/vedit.c:128](../../progs/vedit/vedit.c#L128)
 
 ```c
 #define VEDIT_BASE_MAX
@@ -483,7 +496,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PATH_MAX`
 
-`macro` | [progs/vedit/vedit.c:144](../../progs/vedit/vedit.c#L144)
+`macro` | [progs/vedit/vedit.c:129](../../progs/vedit/vedit.c#L129)
 
 ```c
 #define VEDIT_PATH_MAX
@@ -495,7 +508,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_LOG_TAIL`
 
-`macro` | [progs/vedit/vedit.c:145](../../progs/vedit/vedit.c#L145)
+`macro` | [progs/vedit/vedit.c:130](../../progs/vedit/vedit.c#L130)
 
 ```c
 #define VEDIT_LOG_TAIL
@@ -507,7 +520,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_LANG_TEXT`
 
-`macro` | [progs/vedit/vedit.c:148](../../progs/vedit/vedit.c#L148)
+`macro` | [progs/vedit/vedit.c:133](../../progs/vedit/vedit.c#L133)
 
 ```c
 #define VEDIT_LANG_TEXT
@@ -521,7 +534,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_LANG_C`
 
-`macro` | [progs/vedit/vedit.c:149](../../progs/vedit/vedit.c#L149)
+`macro` | [progs/vedit/vedit.c:134](../../progs/vedit/vedit.c#L134)
 
 ```c
 #define VEDIT_LANG_C
@@ -533,7 +546,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_LANG_PY`
 
-`macro` | [progs/vedit/vedit.c:150](../../progs/vedit/vedit.c#L150)
+`macro` | [progs/vedit/vedit.c:135](../../progs/vedit/vedit.c#L135)
 
 ```c
 #define VEDIT_LANG_PY
@@ -545,7 +558,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_LANG_LUA`
 
-`macro` | [progs/vedit/vedit.c:151](../../progs/vedit/vedit.c#L151)
+`macro` | [progs/vedit/vedit.c:136](../../progs/vedit/vedit.c#L136)
 
 ```c
 #define VEDIT_LANG_LUA
@@ -557,7 +570,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_LANG_ASM`
 
-`macro` | [progs/vedit/vedit.c:152](../../progs/vedit/vedit.c#L152)
+`macro` | [progs/vedit/vedit.c:137](../../progs/vedit/vedit.c#L137)
 
 ```c
 #define VEDIT_LANG_ASM
@@ -569,7 +582,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_LANG_LISP`
 
-`macro` | [progs/vedit/vedit.c:153](../../progs/vedit/vedit.c#L153)
+`macro` | [progs/vedit/vedit.c:138](../../progs/vedit/vedit.c#L138)
 
 ```c
 #define VEDIT_LANG_LISP
@@ -581,7 +594,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_COL_DEFAULT`
 
-`macro` | [progs/vedit/vedit.c:156](../../progs/vedit/vedit.c#L156)
+`macro` | [progs/vedit/vedit.c:141](../../progs/vedit/vedit.c#L141)
 
 ```c
 #define VEDIT_COL_DEFAULT
@@ -595,7 +608,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_COL_KEYWORD`
 
-`macro` | [progs/vedit/vedit.c:157](../../progs/vedit/vedit.c#L157)
+`macro` | [progs/vedit/vedit.c:142](../../progs/vedit/vedit.c#L142)
 
 ```c
 #define VEDIT_COL_KEYWORD
@@ -607,7 +620,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_COL_STRING`
 
-`macro` | [progs/vedit/vedit.c:158](../../progs/vedit/vedit.c#L158)
+`macro` | [progs/vedit/vedit.c:143](../../progs/vedit/vedit.c#L143)
 
 ```c
 #define VEDIT_COL_STRING
@@ -619,7 +632,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_COL_COMMENT`
 
-`macro` | [progs/vedit/vedit.c:159](../../progs/vedit/vedit.c#L159)
+`macro` | [progs/vedit/vedit.c:144](../../progs/vedit/vedit.c#L144)
 
 ```c
 #define VEDIT_COL_COMMENT
@@ -631,7 +644,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_COL_NUMBER`
 
-`macro` | [progs/vedit/vedit.c:160](../../progs/vedit/vedit.c#L160)
+`macro` | [progs/vedit/vedit.c:145](../../progs/vedit/vedit.c#L145)
 
 ```c
 #define VEDIT_COL_NUMBER
@@ -643,7 +656,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_COL_PREPROC`
 
-`macro` | [progs/vedit/vedit.c:161](../../progs/vedit/vedit.c#L161)
+`macro` | [progs/vedit/vedit.c:146](../../progs/vedit/vedit.c#L146)
 
 ```c
 #define VEDIT_COL_PREPROC
@@ -655,7 +668,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_ST_BLOCK`
 
-`macro` | [progs/vedit/vedit.c:164](../../progs/vedit/vedit.c#L164)
+`macro` | [progs/vedit/vedit.c:149](../../progs/vedit/vedit.c#L149)
 
 ```c
 #define VEDIT_ST_BLOCK
@@ -669,7 +682,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_ST_PY3S`
 
-`macro` | [progs/vedit/vedit.c:165](../../progs/vedit/vedit.c#L165)
+`macro` | [progs/vedit/vedit.c:150](../../progs/vedit/vedit.c#L150)
 
 ```c
 #define VEDIT_ST_PY3S
@@ -681,7 +694,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_ST_PY3D`
 
-`macro` | [progs/vedit/vedit.c:166](../../progs/vedit/vedit.c#L166)
+`macro` | [progs/vedit/vedit.c:151](../../progs/vedit/vedit.c#L151)
 
 ```c
 #define VEDIT_ST_PY3D
@@ -693,7 +706,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_ST_LUABLK`
 
-`macro` | [progs/vedit/vedit.c:167](../../progs/vedit/vedit.c#L167)
+`macro` | [progs/vedit/vedit.c:152](../../progs/vedit/vedit.c#L152)
 
 ```c
 #define VEDIT_ST_LUABLK
@@ -705,7 +718,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_ST_LUASTR`
 
-`macro` | [progs/vedit/vedit.c:168](../../progs/vedit/vedit.c#L168)
+`macro` | [progs/vedit/vedit.c:153](../../progs/vedit/vedit.c#L153)
 
 ```c
 #define VEDIT_ST_LUASTR
@@ -717,7 +730,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_UP`
 
-`macro` | [progs/vedit/vedit.c:171](../../progs/vedit/vedit.c#L171)
+`macro` | [progs/vedit/vedit.c:156](../../progs/vedit/vedit.c#L156)
 
 ```c
 #define VEDIT_KEY_UP
@@ -731,7 +744,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_DOWN`
 
-`macro` | [progs/vedit/vedit.c:172](../../progs/vedit/vedit.c#L172)
+`macro` | [progs/vedit/vedit.c:157](../../progs/vedit/vedit.c#L157)
 
 ```c
 #define VEDIT_KEY_DOWN
@@ -743,7 +756,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_LEFT`
 
-`macro` | [progs/vedit/vedit.c:173](../../progs/vedit/vedit.c#L173)
+`macro` | [progs/vedit/vedit.c:158](../../progs/vedit/vedit.c#L158)
 
 ```c
 #define VEDIT_KEY_LEFT
@@ -755,7 +768,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_RIGHT`
 
-`macro` | [progs/vedit/vedit.c:174](../../progs/vedit/vedit.c#L174)
+`macro` | [progs/vedit/vedit.c:159](../../progs/vedit/vedit.c#L159)
 
 ```c
 #define VEDIT_KEY_RIGHT
@@ -767,7 +780,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_HOME`
 
-`macro` | [progs/vedit/vedit.c:175](../../progs/vedit/vedit.c#L175)
+`macro` | [progs/vedit/vedit.c:160](../../progs/vedit/vedit.c#L160)
 
 ```c
 #define VEDIT_KEY_HOME
@@ -779,7 +792,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_END`
 
-`macro` | [progs/vedit/vedit.c:176](../../progs/vedit/vedit.c#L176)
+`macro` | [progs/vedit/vedit.c:161](../../progs/vedit/vedit.c#L161)
 
 ```c
 #define VEDIT_KEY_END
@@ -791,7 +804,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_PGUP`
 
-`macro` | [progs/vedit/vedit.c:177](../../progs/vedit/vedit.c#L177)
+`macro` | [progs/vedit/vedit.c:162](../../progs/vedit/vedit.c#L162)
 
 ```c
 #define VEDIT_KEY_PGUP
@@ -803,7 +816,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_PGDN`
 
-`macro` | [progs/vedit/vedit.c:178](../../progs/vedit/vedit.c#L178)
+`macro` | [progs/vedit/vedit.c:163](../../progs/vedit/vedit.c#L163)
 
 ```c
 #define VEDIT_KEY_PGDN
@@ -815,7 +828,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_DEL`
 
-`macro` | [progs/vedit/vedit.c:179](../../progs/vedit/vedit.c#L179)
+`macro` | [progs/vedit/vedit.c:164](../../progs/vedit/vedit.c#L164)
 
 ```c
 #define VEDIT_KEY_DEL
@@ -827,7 +840,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_ESC`
 
-`macro` | [progs/vedit/vedit.c:180](../../progs/vedit/vedit.c#L180)
+`macro` | [progs/vedit/vedit.c:165](../../progs/vedit/vedit.c#L165)
 
 ```c
 #define VEDIT_KEY_ESC
@@ -839,7 +852,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_NBUF`
 
-`macro` | [progs/vedit/vedit.c:251](../../progs/vedit/vedit.c#L251)
+`macro` | [progs/vedit/vedit.c:236](../../progs/vedit/vedit.c#L236)
 
 ```c
 #define VEDIT_NBUF
@@ -853,7 +866,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KILL_N`
 
-`macro` | [progs/vedit/vedit.c:252](../../progs/vedit/vedit.c#L252)
+`macro` | [progs/vedit/vedit.c:237](../../progs/vedit/vedit.c#L237)
 
 ```c
 #define VEDIT_KILL_N
@@ -865,7 +878,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KILL_MAX`
 
-`macro` | [progs/vedit/vedit.c:253](../../progs/vedit/vedit.c#L253)
+`macro` | [progs/vedit/vedit.c:238](../../progs/vedit/vedit.c#L238)
 
 ```c
 #define VEDIT_KILL_MAX
@@ -877,7 +890,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_MACRO_MAX`
 
-`macro` | [progs/vedit/vedit.c:254](../../progs/vedit/vedit.c#L254)
+`macro` | [progs/vedit/vedit.c:239](../../progs/vedit/vedit.c#L239)
 
 ```c
 #define VEDIT_MACRO_MAX
@@ -889,7 +902,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_HIST_N`
 
-`macro` | [progs/vedit/vedit.c:255](../../progs/vedit/vedit.c#L255)
+`macro` | [progs/vedit/vedit.c:240](../../progs/vedit/vedit.c#L240)
 
 ```c
 #define VEDIT_HIST_N
@@ -901,7 +914,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_CMD_MAX`
 
-`macro` | [progs/vedit/vedit.c:256](../../progs/vedit/vedit.c#L256)
+`macro` | [progs/vedit/vedit.c:241](../../progs/vedit/vedit.c#L241)
 
 ```c
 #define VEDIT_CMD_MAX
@@ -913,7 +926,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_MAGIC_MAX`
 
-`macro` | [progs/vedit/vedit.c:257](../../progs/vedit/vedit.c#L257)
+`macro` | [progs/vedit/vedit.c:242](../../progs/vedit/vedit.c#L242)
 
 ```c
 #define VEDIT_MAGIC_MAX
@@ -925,7 +938,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_META`
 
-`macro` | [progs/vedit/vedit.c:258](../../progs/vedit/vedit.c#L258)
+`macro` | [progs/vedit/vedit.c:243](../../progs/vedit/vedit.c#L243)
 
 ```c
 #define VEDIT_KEY_META(c)
@@ -937,7 +950,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_ARG`
 
-`macro` | [progs/vedit/vedit.c:259](../../progs/vedit/vedit.c#L259)
+`macro` | [progs/vedit/vedit.c:244](../../progs/vedit/vedit.c#L244)
 
 ```c
 #define VEDIT_KEY_ARG
@@ -949,7 +962,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_MARK`
 
-`macro` | [progs/vedit/vedit.c:260](../../progs/vedit/vedit.c#L260)
+`macro` | [progs/vedit/vedit.c:245](../../progs/vedit/vedit.c#L245)
 
 ```c
 #define VEDIT_KEY_MARK
@@ -961,7 +974,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_KILL_LINE`
 
-`macro` | [progs/vedit/vedit.c:261](../../progs/vedit/vedit.c#L261)
+`macro` | [progs/vedit/vedit.c:246](../../progs/vedit/vedit.c#L246)
 
 ```c
 #define VEDIT_KEY_KILL_LINE
@@ -973,7 +986,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_YANK`
 
-`macro` | [progs/vedit/vedit.c:262](../../progs/vedit/vedit.c#L262)
+`macro` | [progs/vedit/vedit.c:247](../../progs/vedit/vedit.c#L247)
 
 ```c
 #define VEDIT_KEY_YANK
@@ -985,7 +998,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_TRANSPOSE`
 
-`macro` | [progs/vedit/vedit.c:263](../../progs/vedit/vedit.c#L263)
+`macro` | [progs/vedit/vedit.c:248](../../progs/vedit/vedit.c#L248)
 
 ```c
 #define VEDIT_KEY_TRANSPOSE
@@ -997,7 +1010,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_FENCE`
 
-`macro` | [progs/vedit/vedit.c:264](../../progs/vedit/vedit.c#L264)
+`macro` | [progs/vedit/vedit.c:249](../../progs/vedit/vedit.c#L249)
 
 ```c
 #define VEDIT_KEY_FENCE
@@ -1009,7 +1022,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_BOL`
 
-`macro` | [progs/vedit/vedit.c:265](../../progs/vedit/vedit.c#L265)
+`macro` | [progs/vedit/vedit.c:250](../../progs/vedit/vedit.c#L250)
 
 ```c
 #define VEDIT_KEY_BOL
@@ -1021,7 +1034,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_KEY_EOL`
 
-`macro` | [progs/vedit/vedit.c:266](../../progs/vedit/vedit.c#L266)
+`macro` | [progs/vedit/vedit.c:251](../../progs/vedit/vedit.c#L251)
 
 ```c
 #define VEDIT_KEY_EOL
@@ -1033,7 +1046,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `vedit_pool`
 
-`macro` | [progs/vedit/vedit.c:293](../../progs/vedit/vedit.c#L293)
+`macro` | [progs/vedit/vedit.c:278](../../progs/vedit/vedit.c#L278)
 
 ```c
 #define vedit_pool
@@ -1045,7 +1058,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `vedit_used`
 
-`macro` | [progs/vedit/vedit.c:294](../../progs/vedit/vedit.c#L294)
+`macro` | [progs/vedit/vedit.c:279](../../progs/vedit/vedit.c#L279)
 
 ```c
 #define vedit_used
@@ -1057,7 +1070,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `vedit_count`
 
-`macro` | [progs/vedit/vedit.c:295](../../progs/vedit/vedit.c#L295)
+`macro` | [progs/vedit/vedit.c:280](../../progs/vedit/vedit.c#L280)
 
 ```c
 #define vedit_count
@@ -1069,7 +1082,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `vedit_cx`
 
-`macro` | [progs/vedit/vedit.c:296](../../progs/vedit/vedit.c#L296)
+`macro` | [progs/vedit/vedit.c:281](../../progs/vedit/vedit.c#L281)
 
 ```c
 #define vedit_cx
@@ -1081,7 +1094,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `vedit_cy`
 
-`macro` | [progs/vedit/vedit.c:297](../../progs/vedit/vedit.c#L297)
+`macro` | [progs/vedit/vedit.c:282](../../progs/vedit/vedit.c#L282)
 
 ```c
 #define vedit_cy
@@ -1093,7 +1106,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `vedit_top`
 
-`macro` | [progs/vedit/vedit.c:298](../../progs/vedit/vedit.c#L298)
+`macro` | [progs/vedit/vedit.c:283](../../progs/vedit/vedit.c#L283)
 
 ```c
 #define vedit_top
@@ -1105,7 +1118,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `vedit_hoff`
 
-`macro` | [progs/vedit/vedit.c:299](../../progs/vedit/vedit.c#L299)
+`macro` | [progs/vedit/vedit.c:284](../../progs/vedit/vedit.c#L284)
 
 ```c
 #define vedit_hoff
@@ -1117,7 +1130,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `vedit_dirty`
 
-`macro` | [progs/vedit/vedit.c:300](../../progs/vedit/vedit.c#L300)
+`macro` | [progs/vedit/vedit.c:285](../../progs/vedit/vedit.c#L285)
 
 ```c
 #define vedit_dirty
@@ -1129,7 +1142,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `vedit_trunc`
 
-`macro` | [progs/vedit/vedit.c:301](../../progs/vedit/vedit.c#L301)
+`macro` | [progs/vedit/vedit.c:286](../../progs/vedit/vedit.c#L286)
 
 ```c
 #define vedit_trunc
@@ -1141,7 +1154,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `vedit_lang`
 
-`macro` | [progs/vedit/vedit.c:302](../../progs/vedit/vedit.c#L302)
+`macro` | [progs/vedit/vedit.c:287](../../progs/vedit/vedit.c#L287)
 
 ```c
 #define vedit_lang
@@ -1153,7 +1166,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `vedit_fname`
 
-`macro` | [progs/vedit/vedit.c:303](../../progs/vedit/vedit.c#L303)
+`macro` | [progs/vedit/vedit.c:288](../../progs/vedit/vedit.c#L288)
 
 ```c
 #define vedit_fname
@@ -1165,7 +1178,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `vedit_msg`
 
-`macro` | [progs/vedit/vedit.c:304](../../progs/vedit/vedit.c#L304)
+`macro` | [progs/vedit/vedit.c:289](../../progs/vedit/vedit.c#L289)
 
 ```c
 #define vedit_msg
@@ -1177,7 +1190,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_FIND`
 
-`macro` | [progs/vedit/vedit.c:313](../../progs/vedit/vedit.c#L313)
+`macro` | [progs/vedit/vedit.c:298](../../progs/vedit/vedit.c#L298)
 
 ```c
 #define VEDIT_PROMPT_FIND
@@ -1189,7 +1202,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_GOTO`
 
-`macro` | [progs/vedit/vedit.c:314](../../progs/vedit/vedit.c#L314)
+`macro` | [progs/vedit/vedit.c:299](../../progs/vedit/vedit.c#L299)
 
 ```c
 #define VEDIT_PROMPT_GOTO
@@ -1201,7 +1214,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_NAME`
 
-`macro` | [progs/vedit/vedit.c:315](../../progs/vedit/vedit.c#L315)
+`macro` | [progs/vedit/vedit.c:300](../../progs/vedit/vedit.c#L300)
 
 ```c
 #define VEDIT_PROMPT_NAME
@@ -1213,7 +1226,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_LINK`
 
-`macro` | [progs/vedit/vedit.c:316](../../progs/vedit/vedit.c#L316)
+`macro` | [progs/vedit/vedit.c:301](../../progs/vedit/vedit.c#L301)
 
 ```c
 #define VEDIT_PROMPT_LINK
@@ -1225,7 +1238,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_CMD`
 
-`macro` | [progs/vedit/vedit.c:317](../../progs/vedit/vedit.c#L317)
+`macro` | [progs/vedit/vedit.c:302](../../progs/vedit/vedit.c#L302)
 
 ```c
 #define VEDIT_PROMPT_CMD
@@ -1237,7 +1250,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_ISEARCH_F`
 
-`macro` | [progs/vedit/vedit.c:318](../../progs/vedit/vedit.c#L318)
+`macro` | [progs/vedit/vedit.c:303](../../progs/vedit/vedit.c#L303)
 
 ```c
 #define VEDIT_PROMPT_ISEARCH_F
@@ -1249,7 +1262,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_ISEARCH_R`
 
-`macro` | [progs/vedit/vedit.c:319](../../progs/vedit/vedit.c#L319)
+`macro` | [progs/vedit/vedit.c:304](../../progs/vedit/vedit.c#L304)
 
 ```c
 #define VEDIT_PROMPT_ISEARCH_R
@@ -1261,7 +1274,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_REP_OLD`
 
-`macro` | [progs/vedit/vedit.c:320](../../progs/vedit/vedit.c#L320)
+`macro` | [progs/vedit/vedit.c:305](../../progs/vedit/vedit.c#L305)
 
 ```c
 #define VEDIT_PROMPT_REP_OLD
@@ -1273,7 +1286,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_REP_NEW`
 
-`macro` | [progs/vedit/vedit.c:321](../../progs/vedit/vedit.c#L321)
+`macro` | [progs/vedit/vedit.c:306](../../progs/vedit/vedit.c#L306)
 
 ```c
 #define VEDIT_PROMPT_REP_NEW
@@ -1285,7 +1298,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_QREP`
 
-`macro` | [progs/vedit/vedit.c:322](../../progs/vedit/vedit.c#L322)
+`macro` | [progs/vedit/vedit.c:307](../../progs/vedit/vedit.c#L307)
 
 ```c
 #define VEDIT_PROMPT_QREP
@@ -1297,7 +1310,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_SHELLCMD`
 
-`macro` | [progs/vedit/vedit.c:323](../../progs/vedit/vedit.c#L323)
+`macro` | [progs/vedit/vedit.c:308](../../progs/vedit/vedit.c#L308)
 
 ```c
 #define VEDIT_PROMPT_SHELLCMD
@@ -1309,7 +1322,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_FILTER`
 
-`macro` | [progs/vedit/vedit.c:324](../../progs/vedit/vedit.c#L324)
+`macro` | [progs/vedit/vedit.c:309](../../progs/vedit/vedit.c#L309)
 
 ```c
 #define VEDIT_PROMPT_FILTER
@@ -1321,7 +1334,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_SELECT`
 
-`macro` | [progs/vedit/vedit.c:325](../../progs/vedit/vedit.c#L325)
+`macro` | [progs/vedit/vedit.c:310](../../progs/vedit/vedit.c#L310)
 
 ```c
 #define VEDIT_PROMPT_SELECT
@@ -1333,7 +1346,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_GREP`
 
-`macro` | [progs/vedit/vedit.c:326](../../progs/vedit/vedit.c#L326)
+`macro` | [progs/vedit/vedit.c:311](../../progs/vedit/vedit.c#L311)
 
 ```c
 #define VEDIT_PROMPT_GREP
@@ -1345,7 +1358,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_BINDKEY`
 
-`macro` | [progs/vedit/vedit.c:327](../../progs/vedit/vedit.c#L327)
+`macro` | [progs/vedit/vedit.c:312](../../progs/vedit/vedit.c#L312)
 
 ```c
 #define VEDIT_PROMPT_BINDKEY
@@ -1357,7 +1370,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_PROMPT_BINDCMD`
 
-`macro` | [progs/vedit/vedit.c:328](../../progs/vedit/vedit.c#L328)
+`macro` | [progs/vedit/vedit.c:313](../../progs/vedit/vedit.c#L313)
 
 ```c
 #define VEDIT_PROMPT_BINDCMD
@@ -1369,7 +1382,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_FILL_COL`
 
-`macro` | [progs/vedit/vedit.c:1612](../../progs/vedit/vedit.c#L1612)
+`macro` | [progs/vedit/vedit.c:1601](../../progs/vedit/vedit.c#L1601)
 
 ```c
 #define VEDIT_FILL_COL
@@ -1383,7 +1396,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_TMP_OUT`
 
-`macro` | [progs/vedit/vedit.c:3273](../../progs/vedit/vedit.c#L3273)
+`macro` | [progs/vedit/vedit.c:3262](../../progs/vedit/vedit.c#L3262)
 
 ```c
 #define VEDIT_TMP_OUT
@@ -1397,7 +1410,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_TMP_IN`
 
-`macro` | [progs/vedit/vedit.c:3274](../../progs/vedit/vedit.c#L3274)
+`macro` | [progs/vedit/vedit.c:3263](../../progs/vedit/vedit.c#L3263)
 
 ```c
 #define VEDIT_TMP_IN
@@ -1409,7 +1422,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_TMP_F`
 
-`macro` | [progs/vedit/vedit.c:3275](../../progs/vedit/vedit.c#L3275)
+`macro` | [progs/vedit/vedit.c:3264](../../progs/vedit/vedit.c#L3264)
 
 ```c
 #define VEDIT_TMP_F
@@ -1421,7 +1434,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_SH_ARGS`
 
-`macro` | [progs/vedit/vedit.c:3276](../../progs/vedit/vedit.c#L3276)
+`macro` | [progs/vedit/vedit.c:3265](../../progs/vedit/vedit.c#L3265)
 
 ```c
 #define VEDIT_SH_ARGS
@@ -1433,7 +1446,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_SH_LINE`
 
-`macro` | [progs/vedit/vedit.c:3277](../../progs/vedit/vedit.c#L3277)
+`macro` | [progs/vedit/vedit.c:3266](../../progs/vedit/vedit.c#L3266)
 
 ```c
 #define VEDIT_SH_LINE
@@ -1445,7 +1458,7 @@ Central configuration: every bound, key, tool, directory and label.
 
 ### `VEDIT_CLIP_MAX`
 
-`macro` | [progs/vedit/vedit.c:3278](../../progs/vedit/vedit.c#L3278)
+`macro` | [progs/vedit/vedit.c:3267](../../progs/vedit/vedit.c#L3267)
 
 ```c
 #define VEDIT_CLIP_MAX

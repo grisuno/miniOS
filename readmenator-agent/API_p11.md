@@ -1,498 +1,387 @@
-# API (page 11 of 22)
+# API (page 11 of 25)
 Previous: [API_p10.md](API_p10.md)
 
-## progs/asm/sign.s
-- `sign_k0` (function) `progs/asm/sign.s:3`
-- `sign_k1` (function) `progs/asm/sign.s:7`
-- `sign_k2` (function) `progs/asm/sign.s:11`
-- `sign_k3` (function) `progs/asm/sign.s:15`
-- `sign_k4` (function) `progs/asm/sign.s:19`
-- `sign_k5` (function) `progs/asm/sign.s:23`
-- `sign_k6` (function) `progs/asm/sign.s:27`
-- `sign_k7` (function) `progs/asm/sign.s:31`
-- `sign_seed_hex` (function) `progs/asm/sign.s:35`
-- `sign_bx_hex` (function) `progs/asm/sign.s:39`
-- `sign_by_hex` (function) `progs/asm/sign.s:43`
-- `sign_ax_hex` (function) `progs/asm/sign.s:47`
-- `sign_ay_hex` (function) `progs/asm/sign.s:51`
-- `sign_pub_hex` (function) `progs/asm/sign.s:55`
-- `sign_note_name` (function) `progs/asm/sign.s:59`
-- `sign_section_name` (function) `progs/asm/sign.s:63`
-- `sign_k` (function) `progs/asm/sign.s:67`
-- `sign_h` (function) `progs/asm/sign.s:71`
-- `sign_w` (function) `progs/asm/sign.s:75`
-- `sign_buf` (function) `progs/asm/sign.s:79`
-- `sign_used` (function) `progs/asm/sign.s:83`
-- `sign_nlo` (function) `progs/asm/sign.s:87`
-- `sign_nhi` (function) `progs/asm/sign.s:91`
-- `sign_q4` (function) `progs/asm/sign.s:95`
-- `sign_l8` (function) `progs/asm/sign.s:99`
-- `sign_gb` (function) `progs/asm/sign.s:103`
-- `sign_ga` (function) `progs/asm/sign.s:107`
-- `sign_hexval` (function) `progs/asm/sign.s:111`
-- `sign_unhex` (function) `progs/asm/sign.s:232`
-- `sign_byte` (function) `progs/asm/sign.s:325`
-- `sign_copy` (function) `progs/asm/sign.s:363`
-- `sign_strlen` (function) `progs/asm/sign.s:405`
-- `sign_le16` (function) `progs/asm/sign.s:444`
-- `sign_le32` (function) `progs/asm/sign.s:494`
-- `sign_put32` (function) `progs/asm/sign.s:596`
-- `sign_hexout` (function) `progs/asm/sign.s:688`
-- `sign_offok` (function) `progs/asm/sign.s:866`
-- `sign_rotr` (function) `progs/asm/sign.s:927`
-- `sign_carry2` (function) `progs/asm/sign.s:1099`
-- `sign_borrow2` (function) `progs/asm/sign.s:1158`
-- `sign_add3` (function) `progs/asm/sign.s:1218`
-- `sign_be32` (function) `progs/asm/sign.s:1292`
-- `sign_block` (function) `progs/asm/sign.s:1394`
-- `sign_sha_init` (function) `progs/asm/sign.s:3105`
-- `sign_sha_update` (function) `progs/asm/sign.s:3287`
-- `sign_sha_final` (function) `progs/asm/sign.s:3477`
-- `sign_feed32` (function) `progs/asm/sign.s:3871`
-- `sign_key_init` (function) `progs/asm/sign.s:3962`
-- `fe_copy` (function) `progs/asm/sign.s:4387`
-- `fe_zero` (function) `progs/asm/sign.s:4435`
-- `fe_one` (function) `progs/asm/sign.s:4476`
-- `fe_cmov` (function) `progs/asm/sign.s:4505`
-- `fe_ge` (function) `progs/asm/sign.s:4589`
-- `fe_rawsub` (function) `progs/asm/sign.s:4713`
-- `fe_add` (function) `progs/asm/sign.s:4837`
-- `fe_sub` (function) `progs/asm/sign.s:5031`
-- `fe_rowadd` (function) `progs/asm/sign.s:5297`
-- `fe_foldadd` (function) `progs/asm/sign.s:5426`
-- `fe_mul` (function) `progs/asm/sign.s:5481`
-- `fe_sq` (function) `progs/asm/sign.s:6109`
-- `fe_inv` (function) `progs/asm/sign.s:6135`
-- `fe_frombytes` (function) `progs/asm/sign.s:6284`
-- `fe_tobytes` (function) `progs/asm/sign.s:6432`
-- `fe_curved` (function) `progs/asm/sign.s:6586`
-- `ge_copy` (function) `progs/asm/sign.s:6712`
-- `fe_off` (function) `progs/asm/sign.s:6760`
-- `ge_cmov` (function) `progs/asm/sign.s:6780`
-- `ge_add` (function) `progs/asm/sign.s:6864`
-- `ge_double` (function) `progs/asm/sign.s:7325`
-- `ge_scalarmult` (function) `progs/asm/sign.s:7701`
-- `sc_mod_l` (function) `progs/asm/sign.s:7916`
-- `sc_mul_add` (function) `progs/asm/sign.s:8461`
-- `sign_rev32` (function) `progs/asm/sign.s:9013`
-- `sign_points_init` (function) `progs/asm/sign.s:9084`
-- `sign_digest` (function) `progs/asm/sign.s:9485`
-- `sign_read` (function) `progs/asm/sign.s:10733`
-- `sign_write` (function) `progs/asm/sign.s:10972`
-- `sign_note_span` (function) `progs/asm/sign.s:11061`
-- `sign_digest_of` (function) `progs/asm/sign.s:11374`
-- `sign_patch_notes` (function) `progs/asm/sign.s:11834`
-- `sign_append` (function) `progs/asm/sign.s:12154`
-- `sign_file` (function) `progs/asm/sign.s:13433`
-- `sign_selftest` (function) `progs/asm/sign.s:14501`
-- `main` (function) `progs/asm/sign.s:14647`
+## kernel/vga_fb.c
+Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/avatar_data.h`, `headers/desktop_icons.h`, `headers/desktop_shortcuts.h`, `headers/drivers/bochs_vbe.h`, `headers/drivers/kbd.h`, `headers/kernel/vga_cursor.h`, `headers/sched.h`, `headers/settings.h`, `headers/settings_model.h`, `headers/startmenu.h`, `headers/ui_font.h`, `headers/vga_fb.h`, `headers/vga_fx.h`, `headers/wm_blur.h`, `headers/wm_chrome.h`, `headers/wm_dock.h`, `headers/wm_events.h`, `headers/wm_focus.h`, `headers/wm_geom.h`, `headers/wm_gfxview.h`, `headers/wm_jelly.h`, `headers/wm_layout.h`, `headers/wm_notify.h`, `headers/wm_render.h`, `headers/wm_tiling.h`, `headers/wm_window.h`, `progs/font_ext.h`, `progs/utf8.h`
+- `wm_geom_cfg` (function) `kernel/vga_fb.c:67` `static wm_geom_config_t wm_geom_cfg(void)` -- Docstring: Height of a terminal row, also the vertical step of terminal * windows: TERM_FONT_H for the large font...
+- `wm_event_cfg` (function) `kernel/vga_fb.c:78` `static wm_event_config_t wm_event_cfg(void)` -- static int term_ch = TERM_FONT_H; /** Docstring: Geometry config derived once from the font layout. static...
+- `wm_drag_reset` (function) `kernel/vga_fb.c:87` `static void wm_drag_reset(void)` -- cfg.title_h = TITLE_H; return cfg; } /** Docstring: Event config for the PS/2 mouse button mask. static...
+- `fb_user_bytes` (function) `kernel/vga_fb.c:110` `unsigned long fb_user_bytes(void)`
+- `vga_fb_set_resolution` (function) `kernel/vga_fb.c:114` `int vga_fb_set_resolution(int w, int h)`
+- `vga_fb_clamp_mode` (function) `kernel/vga_fb.c:126` `void vga_fb_clamp_mode(void)`
+- `vga_fb_boot_config` (function) `kernel/vga_fb.c:134` `void vga_fb_boot_config(void)`
+- `fb_bytes_per_pixel` (function) `kernel/vga_fb.c:163` `int fb_bytes_per_pixel(void)`
+- `compositions` (function) `kernel/vga_fb.c:179` `* compositions (an ISR tick composing inside a syscall composition) draw * into the same shadow and leave the...`
+- `fb_copy_bytes` (function) `kernel/vga_fb.c:197` `static void fb_copy_bytes(volatile void *dst, const volatile void *src, unsigned long n)` -- Docstring: Bulk copy through the string engine: quadwords first (rep movsq, an eighth of the iterations, which is...
+- `fb_fill_u32` (function) `kernel/vga_fb.c:204` `static void fb_fill_u32(volatile void *dst, unsigned int v, unsigned long n)` -- Docstring: Fill n 32-bit words with one value: pairs as quadwords * (rep stosq), then the odd word.
+- `fb_frame_bytes` (function) `kernel/vga_fb.c:213` `static unsigned long fb_frame_bytes(void)` -- Docstring: Fill n 32-bit words with one value: pairs as quadwords * (rep stosq), then the odd word. static void...
+- `fb_shadow_ready` (function) `kernel/vga_fb.c:219` `static int fb_shadow_ready(void)` -- { unsigned long pat = ((unsigned long)v << 32) | (unsigned long)v; void *d = arch_fill_quads((void *)dst, pat, n >>...
+- `fb_present_shadow` (function) `kernel/vga_fb.c:243` `static void fb_present_shadow(void)` -- Docstring: Copy the whole shadow onto the visible framebuffer; an * armed wobble band is presented through its mesh...
+- `fb_compose_begin` (function) `kernel/vga_fb.c:257` `static int fb_compose_begin(void)` -- Docstring: Enter a composition.
+- `fb_compose_end` (function) `kernel/vga_fb.c:270` `static void fb_compose_end(int owner)` -- entry that must not present. static int fb_compose_begin(void) { if (fb_compose_depth++ > 0) { return 0; } if...
+- `lg_get` (function) `kernel/vga_fb.c:345` `static const char *lg_get(int i)` -- Docstring: Completed-logical-lines ring, heap-owned since the .bss diet (256 x TERM_MAX_COLS).
+- `lg_push` (function) `kernel/vga_fb.c:352` `static void lg_push(const char *line, int len)` -- Append a completed logical line to the ring.
+- `lg_alloc` (function) `kernel/vga_fb.c:373` `static void lg_alloc(void)`
+- `vga_fb_term_ring_init` (function) `kernel/vga_fb.c:389` `void vga_fb_term_ring_init(void)` -- Docstring: Create the terminal history ring.
+- `vga_fb_term_feed` (function) `kernel/vga_fb.c:397` `void vga_fb_term_feed(const char *line, int len)` -- Docstring: Feed one completed console line into the terminal history.
+- `line_nrows` (function) `kernel/vga_fb.c:404` `static int line_nrows(int len)` -- Docstring: Feed one completed console line into the terminal history.
+- `act_nrows` (function) `kernel/vga_fb.c:411` `static int act_nrows(void)`
+- `total_rows` (function) `kernel/vga_fb.c:414` `static int total_rows(void)` -- lg_push(line, len); } /* Display rows a logical line of `len` characters occupies at term_cols. static int...
+- `disp_clamp` (function) `kernel/vga_fb.c:422` `static void disp_clamp(void)` -- return n; } static int act_nrows(void) { return line_nrows(act_len); } /* Total display rows of the whole history...
+- `line_at` (function) `kernel/vga_fb.c:440` `static const char *line_at(int abs, int *off)` -- Locate the logical line contributing the display row `abs`, and set *off to the character offset where that display...
+- `fx_plan_burn` (function) `kernel/vga_fb.c:527` `static void fx_plan_burn(int x, int y, int w, int h)`
+- `fx_plan_genie` (function) `kernel/vga_fb.c:533` `static void fx_plan_genie(int x, int y, int w, int h, int tx, int ty, int reverse)`
+- `first` (function) `kernel/vga_fb.c:545` `* screen ever showing it whole first (the old flash-then-melt). */
+static unsigned int *fx_start_...`
+- `flag` (function) `kernel/vga_fb.c:640` `* is the minimized flag (the program keeps running, nothing composites);`
+- `letterbox` (function) `kernel/vga_fb.c:644` `* present to repaint chrome plus letterbox (after a desktop redraw or a * view change);`
+- `gfx_view_cfg` (function) `kernel/vga_fb.c:679` `static wm_gfxview_config_t gfx_view_cfg(void)` -- Handshake between the present path and the desktop tick, the two painters of the graphics-mode pointer.
+- `gfx_covers_screen` (function) `kernel/vga_fb.c:688` `static int gfx_covers_screen(void)` -- Docstring: 1 while a visible fullscreen graphics window owns every * pixel: the terminals, taskbar and dock must not...
+- `gfx_src_bpp` (function) `kernel/vga_fb.c:694` `static unsigned long gfx_src_bpp(int kind)` -- Docstring: 1 while a visible fullscreen graphics window owns every * pixel: the terminals, taskbar and dock must not...
+- `gfx_keep_bytes` (function) `kernel/vga_fb.c:702` `static unsigned long gfx_keep_bytes(void)` -- Docstring: Size of the persistent layer: the largest source any app can * present, the RGB Nuklear buffer or the...
+- `vga_fb_xrgb_want` (function) `kernel/vga_fb.c:708` `unsigned long vga_fb_xrgb_want(void)`
+- `gfx_keep_save` (function) `kernel/vga_fb.c:714` `static void gfx_keep_save(const volatile uint8_t *src, int kind, int sw, int sh)` -- Docstring: Size of the persistent layer: the largest source any app can * present, the RGB Nuklear buffer or the...
+- `vga_fb_set_gfx_program` (function) `kernel/vga_fb.c:740` `void vga_fb_set_gfx_program(const char *name)`
+- `shcmd_base` (function) `kernel/vga_fb.c:759` `static void shcmd_base(const char *cmd, char *out, unsigned long cap)` -- Basename of a shortcut command's program: first token after an optional `run`, then past the last '/'. "run...
+- `ci_eq` (function) `kernel/vga_fb.c:776` `static int ci_eq(const char *a, const char *b)`
+- `gfx_prog_icon` (function) `kernel/vga_fb.c:789` `static const uint8_t *gfx_prog_icon(void)` -- Icon of the running program via the shortcuts config: whoever composited * last, resolved through its launch command.
+- `vga_fb_set_gfx_mode` (function) `kernel/vga_fb.c:802` `void vga_fb_set_gfx_mode(int on)`
+- `gfx_view_for` (function) `kernel/vga_fb.c:860` `static int gfx_view_for(int sw, int sh, wm_gfxview_t *v)` -- Docstring: Compute the view for a sw x sh source under the current mode.
+- `gfx_view_publish` (function) `kernel/vga_fb.c:872` `static void gfx_view_publish(const wm_gfxview_t *v)` -- mode.
+- `gfx_float_frame` (function) `kernel/vga_fb.c:886` `static int gfx_float_frame(wm_gfxview_rect_t *out)` -- Docstring: Floating-mode frame of the current source, used by the * snap and drag math, which move the native...
+- `vga_fb_gfx_origin` (function) `kernel/vga_fb.c:902` `void vga_fb_gfx_origin(int *x, int *y)` -- Docstring: Content origin of the graphics window (the point an app * subtracts from SYS_MOUSE coordinates), for the...
+- `coordinates` (function) `kernel/vga_fb.c:916` `* windows keep the exact historical coordinates (including outside the * window);`
+- `vga_fb_gfx_map_mouse` (function) `kernel/vga_fb.c:919` `void vga_fb_gfx_map_mouse(int *x, int *y)` -- Docstring: Map a desktop pointer into the graphics app's back-buffer space when its view is scaled.
+- `vga_fb_gfx_cursor_erase` (function) `kernel/vga_fb.c:934` `static void vga_fb_gfx_cursor_erase(void)` -- Restore the last composite's pointer before the new frame covers it.
+- `vga_fb_gfx_cursor_draw` (function) `kernel/vga_fb.c:944` `static void vga_fb_gfx_cursor_draw(void)` -- Clamp the mouse into the framebuffer (the idle loop that normally clamps never runs in graphics mode) and draw the...
+- `gfx_transition` (function) `kernel/vga_fb.c:1114` `static void gfx_transition(const wm_gfxview_rect_t *from, int from_titled);`
+- `wm_focus_cursor_sync` (function) `kernel/vga_fb.c:1139` `static void wm_focus_cursor_sync(const wm_notify_event_t *e)` -- char eline[WM_ELINE_SZ]; int epos, has_line; int prompted; } termwin_t; static termwin_t twins[WM_MAX_TERMS]; static...
+- `wm_emit_focus_moved` (function) `kernel/vga_fb.c:1146` `static void wm_emit_focus_moved(int before, int source)` -- static int wm_term; static int wm_inited; /** Docstring: Single focus event bus owned by the desktop. static...
+- `vga_fb_focus_event` (function) `kernel/vga_fb.c:1158` `const wm_notify_event_t *vga_fb_focus_event(void)` -- /** Docstring: Emit one focus event when the id actually moved. static void wm_emit_focus_moved(int before, int...
+- `vga_fb_focus_report` (function) `kernel/vga_fb.c:1164` `void vga_fb_focus_report(int before, int source)` -- e.type = WM_NOTIFY_FOCUS; e.old_focus = before; e.new_focus = wm_focus; e.source = source; wm_notify_emit(&wm_bus...
+- `tw_park` (function) `kernel/vga_fb.c:1173` `static void tw_park(int i)`
+- `tw_unpark` (function) `kernel/vga_fb.c:1204` `static void tw_unpark(int i)`
+- `wm_init_once` (function) `kernel/vga_fb.c:1239` `static void wm_init_once(void)`
+- `tw_select` (function) `kernel/vga_fb.c:1264` `static void tw_select(int i)` -- twins[k].has_line = 0; twins[k].eline[0] = '\0'; twins[k].epos = 0; twins[k].prompted = 0; } twins[0].lg = lg; if...
+- `vga_fb_focus_get` (function) `kernel/vga_fb.c:1276` `int vga_fb_focus_get(void)`
+- `vga_fb_nterms_get` (function) `kernel/vga_fb.c:1277` `int vga_fb_nterms_get(void)`
+- `wm_snapshot_state` (function) `kernel/vga_fb.c:1280` `static void wm_snapshot_state(wm_focus_state_t *st)` -- if (!twins[i].present) return; if (shell_readline_active()) shell_focus_park(); tw_park(wm_term); wm_focus = i...
+- `vga_fb_focus_next` (function) `kernel/vga_fb.c:1293` `void vga_fb_focus_next(void)` -- /** Docstring: Single snapshot of every window for focus decisions. static void wm_snapshot_state(wm_focus_state_t...
+- `app` (function) `kernel/vga_fb.c:1334` `* a gfx child spawned from another gfx app (file -> vedit) keeps the * terminal focused, so its keys and wheel keep...`
+- `wm_gfx_focus_sync` (function) `kernel/vga_fb.c:1339` `static void wm_gfx_focus_sync(int on)` -- Docstring: Route WM focus with the graphics mode switch.
+- `vga_fb_focus_id` (function) `kernel/vga_fb.c:1358` `int vga_fb_focus_id(int id)` -- tw_park(wm_term); wm_focus = WM_FOCUS_GFX; kbd_raw_flush(); wm_emit_focus_moved(before, WM_FOCUS_SRC_MODE); } } else...
+- `vga_fb_boot_history_to_active` (function) `kernel/vga_fb.c:1393` `static void vga_fb_boot_history_to_active(void)` -- Docstring: Copy the boot-time history into the terminal that owns the screen after the desktop comes up.
+- `content` (function) `kernel/vga_fb.c:1408` `* windows would share content (same prompt/output on both) and a park
+ * would alias src == dst. ...`
+- `vga_fb_layout_set` (function) `kernel/vga_fb.c:1498` `int vga_fb_layout_set(int mode)` -- twins[1].lg = 0; twins[1].present = 0; twins[1].has_line = 0; twins[1].eline[0] = '\0'; twins[1].epos = 0...
+- `vga_fb_layout_cycle` (function) `kernel/vga_fb.c:1509` `void vga_fb_layout_cycle(void)` -- /** Docstring: Tile terminals through the tiling contract, graphics right. /** Docstring: Set active layout mode...
+- `vga_fb_layout_get` (function) `kernel/vga_fb.c:1525` `int vga_fb_layout_get(void)` -- if (wm_layout_mode == WM_LAYOUT_TILE) { wm_layout_mode = WM_LAYOUT_BSP; } else if (wm_layout_mode == WM_LAYOUT_BSP)...
+- `vga_fb_layout_name` (function) `kernel/vga_fb.c:1531` `const char *vga_fb_layout_name(void)` -- } else { wm_layout_mode = WM_LAYOUT_TILE; } wm_last_n = -1; vga_fb_tile_all(); } /** Docstring: Active layout mode...
+- `alone` (function) `kernel/vga_fb.c:1543` `* window alone (an unfocused graphics window minimizes to the taskbar,
+ * exactly like the hidden...`
+- `vga_fb_list_windows` (function) `kernel/vga_fb.c:1673` `void vga_fb_list_windows(void)`
+- `vga_fb_act_empty` (function) `kernel/vga_fb.c:1731` `int vga_fb_act_empty(void)` -- vn ? vn : "floating", gfx_view_valid ? gfx_view.content.x : gfx_win_x, gfx_view_valid ? gfx_view.content.y...
+- `vga_fb_note_prompt` (function) `kernel/vga_fb.c:1735` `void vga_fb_note_prompt(void)` -- The shell loop calls note after printing a prompt (it is live in the * focused window) and clear once the line is...
+- `vga_fb_clear_prompt` (function) `kernel/vga_fb.c:1740` `void vga_fb_clear_prompt(void)`
+- `vga_fb_prompted` (function) `kernel/vga_fb.c:1745` `int vga_fb_prompted(void)`
+- `vga_fb_prompt_live` (function) `kernel/vga_fb.c:1754` `int vga_fb_prompt_live(void)` -- 1 when the active line is empty or holds exactly a fresh prompt, so printing another one would stack duplicate...
+- `vga_fb_park_line` (function) `kernel/vga_fb.c:1761` `void vga_fb_park_line(const char *b, int p)` -- 1 when the active line is empty or holds exactly a fresh prompt, so printing another one would stack duplicate...
+- `vga_fb_unpark_line` (function) `kernel/vga_fb.c:1776` `int vga_fb_unpark_line(char *b, int *p)` -- A fresh prompt parks empty: record no line, so `wm list` does not * claim a half-typed command that never existed....
+- `tw_hit` (function) `kernel/vga_fb.c:1791` `static int tw_hit(int i, int mx, int my)` -- termwin_t *t; int k; wm_init_once(); if (wm_focus < 0 || wm_focus >= WM_MAX_TERMS) return 0; t = &twins[wm_focus]...
+- `vga_fb_set_gfx_palette` (function) `kernel/vga_fb.c:1897` `void vga_fb_set_gfx_palette(const unsigned char *pal)`
+- `fb_pack_idx` (function) `kernel/vga_fb.c:1911` `static unsigned long fb_pack_idx(unsigned idx)` -- --- True-color pixel layer ---- VBE true-color framebuffers store pixels natively as B,G,R(,X) bytes, so the DAC is...
+- `fb_write_packed` (function) `kernel/vga_fb.c:1927` `void fb_write_packed(int x, int y, unsigned long rgb)`
+- `fb_read_packed` (function) `kernel/vga_fb.c:1947` `unsigned long fb_read_packed(int x, int y)`
+- `vga_fb_read_rgb` (function) `kernel/vga_fb.c:1971` `unsigned long vga_fb_read_rgb(int x, int y)`
+- `fb_write_row_packed` (function) `kernel/vga_fb.c:1976` `void fb_write_row_packed(int x, int y, const unsigned int *src, int n)` -- Docstring: Write n packed pixels (0x00RRGGBB, or raw indices in 8-bit mode) to row y from column x, clipped once.
+- `fb_read_row_packed` (function) `kernel/vga_fb.c:2006` `void fb_read_row_packed(int x, int y, unsigned int *dst, int n)` -- Docstring: Read n packed pixels of row y from column x into dst, * clipped once; pixels outside the screen read as 0.
+- `fb_fill_run` (function) `kernel/vga_fb.c:2028` `static void fb_fill_run(int x, int y, int n, unsigned long px)` -- int xx = x + i; if (xx < 0 || xx >= fb_width) continue; if (fb_bpp == 32) { dst[i] = *(volatile unsigned int *)(p +...
+- `wall_level` (function) `kernel/vga_fb.c:2054` `static int wall_level(int v)` -- for (i = 0; i < n; i++) { q[0] = (uint8_t)(px & 0xFF); q[1] = (uint8_t)((px >> 8) & 0xFF); q[2] = (uint8_t)((px >>...
+- `vga_fb_set_palette` (function) `kernel/vga_fb.c:2068` `static void vga_fb_set_palette(void)`
+- `fb_glyph` (function) `kernel/vga_fb.c:2088` `static const uint8_t *fb_glyph(unsigned char c)` -- Resolve one byte to its 8-row glyph: ASCII through font8x8, anything else as a blank.
+- `fb_glyph_cp` (function) `kernel/vga_fb.c:2102` `static const uint8_t *fb_glyph_cp(unsigned long cp)` -- Docstring: Resolve one code point to its 8-row glyph: ASCII and the Latin-1 set through fb_glyph, the shared...
+- `vga_fb_glyph` (function) `kernel/vga_fb.c:2111` `const unsigned char *vga_fb_glyph(unsigned long cp)`
+- `vga_fb_pixel` (function) `kernel/vga_fb.c:2114` `void vga_fb_pixel(int x, int y, uint8_t color)` -- Latin-1 set through fb_glyph, the shared extended set first for anything * it carries, and '?' for an unknown code...
+- `vga_fb_clear` (function) `kernel/vga_fb.c:2124` `void vga_fb_clear(void)` -- const unsigned char *vga_fb_glyph(unsigned long cp) { return fb_glyph_cp(cp); } /* ---- Drawing primitives ---- void...
+- `vga_fb_rect` (function) `kernel/vga_fb.c:2134` `void vga_fb_rect(int x, int y, int w, int h, uint8_t color)` -- Docstring: Solid rectangle: the color resolves once, every row is one * clipped run fill instead of a per-pixel...
+- `vga_fb_pixel_rgb` (function) `kernel/vga_fb.c:2149` `void vga_fb_pixel_rgb(int x, int y, uint8_t r, uint8_t g, uint8_t b)` -- Direct RGB pixel: full color depth in true-color modes, best-effort quantization in 8-bit mode.
+- `vga_fb_rect_rgb` (function) `kernel/vga_fb.c:2158` `void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b)`
+- `vga_fb_cp` (function) `kernel/vga_fb.c:2168` `static void vga_fb_cp(int col, int row, unsigned long cp, uint8_t fg, uint8_t bg)` -- Docstring: Draw one code point at a terminal cell.
+- `vga_fb_char` (function) `kernel/vga_fb.c:2202` `void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg)`
+- `vga_fb_str` (function) `kernel/vga_fb.c:2208` `void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg)` -- Docstring: Draw a UTF-8 string a code point per cell, stopping at the * right edge.
+- `title_text` (function) `kernel/vga_fb.c:2235` `static void title_text(int x, int y, int w, const char *title)` -- --- Window controls ---- Three glyph buttons at the right end of a window's title bar: minimize (_), maximize...
+- `wm_draw_buttons` (function) `kernel/vga_fb.c:2242` `static void wm_draw_buttons(int px, int py, int win_w, uint8_t fg, uint8_t bg)` -- the composited graphics windows (DOOM/Nuklear), so hit-testing must work on * any titled window.
+- `chrome_blur_counts` (function) `kernel/vga_fb.c:2291` `void chrome_blur_counts(int *active, unsigned long *panels)` -- Docstring: Serial-observable frost proof for `wm state`: whether panels * are frosted right now and how many have...
+- `blur_reserve` (function) `kernel/vga_fb.c:2299` `static void blur_reserve(void)` -- Docstring: Reserve the frost scratch once.
+- `blur_usable` (function) `kernel/vga_fb.c:2317` `static int blur_usable(int w, int h)` -- return; px_cap = (unsigned long)fb_width * (unsigned long)fb_height; line_cap = wm_blur_line_len(fb_width...
+- `chrome_frost_buffer` (function) `kernel/vga_fb.c:2326` `static void chrome_frost_buffer(unsigned int *px, int w, int h)` -- Docstring: Frost a caller-owned w by h backdrop in place; untouched * when frost is unavailable.
+- `chrome_frost_begin` (function) `kernel/vga_fb.c:2339` `static const unsigned int *chrome_frost_begin(int x, int y, int w, int h)` -- Docstring: Frosted copy of the on-screen rect, w pixels per row, or null when frost is unavailable or the rect...
+- `chrome_frost_end` (function) `kernel/vga_fb.c:2357` `static void chrome_frost_end(const unsigned int *frost)` -- (unsigned long)w * (unsigned long)h > blur_px_cap) return 0; blur_busy = 1; for (r = 0; r < h; r++)...
+- `chrome_color` (function) `kernel/vga_fb.c:2372` `static unsigned long chrome_color(unsigned idx)` -- Docstring: Profile card geometry: padding, avatar ring width, margin * from the screen corner and the name column...
+- `chrome_title_strip` (function) `kernel/vga_fb.c:2412` `static int chrome_title_strip(int x, int y, int w, int focused)` -- Docstring: Gradient title strip for a window of width w.
+- `chrome_win_rect` (function) `kernel/vga_fb.c:2439` `static int chrome_win_rect(int id, int *x, int *y, int *w, int *h)` -- Docstring: Last composed rect of terminal window id; 0 when the window * was never composed or id is out of range.
+- `chrome_corner_origin` (function) `kernel/vga_fb.c:2451` `static void chrome_corner_origin(const chrome_win_t *c, int k, int *ox, int *oy)` -- Docstring: Last composed rect of terminal window id; 0 when the window * was never composed or id is out of range....
+- `chrome_wins_reset` (function) `kernel/vga_fb.c:2459` `static void chrome_wins_reset(void)` -- w = chrome_wins[id].w; h = chrome_wins[id].h; return 1; } /** Docstring: Outer pixel of corner k of a window rect....
+- `chrome_win_capture` (function) `kernel/vga_fb.c:2470` `static void chrome_win_capture(int idx, int x, int y, int w, int h)` -- Docstring: Save the pixels under the corners of window slot idx before * it paints.
+- `chrome_win_cut` (function) `kernel/vga_fb.c:2500` `static void chrome_win_cut(const chrome_win_t *c, int k)` -- Docstring: Cut corner k of a slot with the anti-aliased arc, blending the painted window pixel over the saved...
+- `chrome_win_live` (function) `kernel/vga_fb.c:2521` `static chrome_win_t *chrome_win_live(void)` -- Docstring: Slot whose window origin and width match the live terminal, * or null when the window was not captured by...
+- `chrome_win_recut_bottom` (function) `kernel/vga_fb.c:2536` `static void chrome_win_recut_bottom(int corner)` -- Docstring: Re-cut a bottom corner after its pixels were repainted by an incremental update: the last-row first cell...
+- `chrome_tint_capture` (function) `kernel/vga_fb.c:2550` `static void chrome_tint_capture(int idx, int x, int y, int w, int h)` -- Docstring: Build the tinted backdrop of window slot idx over its content rect, from what the composition has painted...
+- `chrome_tint_live` (function) `kernel/vga_fb.c:2583` `static const chrome_tint_t *chrome_tint_live(void)` -- Docstring: Tinted backdrop whose rect is exactly the live terminal's * content rect, or null when the last...
+- `chrome_term_fill` (function) `kernel/vga_fb.c:2597` `static int chrome_term_fill(void)` -- Docstring: Paint the live terminal's content rect from its tinted * backdrop.
+- `chrome_panel_coverage` (function) `kernel/vga_fb.c:2613` `static int chrome_panel_coverage(int xx, int yy, int x, int y, int w, int h)` -- Docstring: Coverage of pixel (xx,yy) of a w by h panel at (x,y) with all * four corners rounded by the chrome radius.
+- `chrome_glass` (function) `kernel/vga_fb.c:2627` `static void chrome_glass(int x, int y, int w, int h)` -- Docstring: Translucent rounded glass panel over whatever is already painted: the backdrop is frosted when the...
+- `chrome_disc` (function) `kernel/vga_fb.c:2665` `static void chrome_disc(int cx2, int cy2, int r2, unsigned long color, int alpha)` -- Docstring: Anti-aliased filled disc of radius r (in 1/2 pixel units * of the pixel centre) blended over the target...
+- `chrome_traffic_lights` (function) `kernel/vga_fb.c:2687` `static int chrome_traffic_lights(int bx, int by)` -- Docstring: macOS-style window buttons in the existing three 8x8 hit cells: minimize amber, maximize green, close red.
+- `chrome_glow` (function) `kernel/vga_fb.c:2703` `static void chrome_glow(int x, int y, int w, int h)` -- static const unsigned long lights[3] = { 0xFFBD2EUL, 0x27C93FUL, 0xFF5F56UL }; int i; if (fb_bpp == 8) return 0; for...
+- `chrome_profile_card` (function) `kernel/vga_fb.c:2724` `static void chrome_profile_card(void)`
+- `wm_buttons_hit` (function) `kernel/vga_fb.c:2754` `static int wm_buttons_hit(int mx, int my, int win_x, int win_y, int win_w)` -- for (j = 0; j < AVATAR_SIZE; j++) for (i = 0; i < AVATAR_SIZE; i++) { int cov = wm_chrome_disc_coverage(AVATAR_SIZE...
+- `wm_close_pending` (function) `kernel/vga_fb.c:2769` `int wm_close_pending(void)` -- Close request bridge: the syscall dispatcher polls this so a graphics * program's next syscall exits it on the...
+- `wm_clear_close` (function) `kernel/vga_fb.c:2770` `void wm_clear_close(void)`
+- `wm_gfx_mode_active` (function) `kernel/vga_fb.c:2771` `int wm_gfx_mode_active(void)`
+- `vga_fb_ps2_owner` (function) `kernel/vga_fb.c:2774` `int vga_fb_ps2_owner(int pid)` -- Close request bridge: the syscall dispatcher polls this so a graphics * program's next syscall exits it on the...
+- `taskbar` (function) `kernel/vga_fb.c:2800` `* minimize hides the app to the taskbar (it never closes it), maximize
+ * toggles true fullscreen...`
+- `directly` (function) `kernel/vga_fb.c:2848` `* RGB sources pack directly (quantized to the wallpaper cube in 8-bit). */
+static void gfx_scale_...`
+- `gfx_scale_row_xrgb` (function) `kernel/vga_fb.c:2906` `static void gfx_scale_row_xrgb(volatile uint8_t *row, const volatile unsigned *srow,
+            ...` -- Docstring: Convert one XRGB source row into the target.
+- `gfx_scale_blit` (function) `kernel/vga_fb.c:3007` `static void gfx_scale_blit(const volatile uint8_t *src, int kind, int sw, int sh,
+               ...` -- gfx_src_bpp(kind); if (kind == GFX_SRC_XRGB) gfx_scale_row_xrgb(row, (const volatile unsigned *)srow, sw, x1 - x0...
+- `gfx_letterbox` (function) `kernel/vga_fb.c:3015` `static void gfx_letterbox(const wm_gfxview_t *v)` -- Docstring: Clear the frame area the content does not cover (the * letterbox bars of a tiled or fullscreen view) to...
+- `gfx_title` (function) `kernel/vga_fb.c:3034` `static void gfx_title(const wm_gfxview_t *v)` -- int ah = v->frame.h - v->title_h; const wm_gfxview_rect_t *c = &v->content; if (aw <= 0 || ah <= 0) return; if (c->y...
+- `gfx_compose` (function) `kernel/vga_fb.c:3048` `static void gfx_compose(const volatile uint8_t *src, int kind, int sw, int sh,
+                  ...` -- Docstring: Compose one graphics frame at a view into the render target: * title, letterbox (when full is set) and...
+- `gfx_changed_rows` (function) `kernel/vga_fb.c:3077` `static void gfx_changed_rows(const volatile uint8_t *bb, int kind, int sw, int sh, int *r0, int *r1)` -- Docstring: Source rows [*r0, *r1) of a frame that differ from the kept * one; empty when the program presented the...
+- `gfx_present_damage` (function) `kernel/vga_fb.c:3100` `static int gfx_present_damage(const volatile uint8_t *bb, int kind, int sw, int sh, const wm_gfxv...` -- Docstring: Repaint only what changed, with the pointer missing for no longer than its own eight rows take: the rows...
+- `gfx_present` (function) `kernel/vga_fb.c:3194` `static void gfx_present(const volatile uint8_t *bb, int kind, int sw, int sh)` -- Docstring: Present under the pointer handshake: wait out a desktop tick that is moving the sprite, composite, then...
+- `gfx_cursor_follow_idle` (function) `kernel/vga_fb.c:3210` `static void gfx_cursor_follow_idle(void)` -- Docstring: Move the graphics-mode pointer from the desktop tick while the app is idle.
+- `vga_fb_blit_gfx_window` (function) `kernel/vga_fb.c:3223` `void vga_fb_blit_gfx_window(void)`
+- `vga_fb_blit_nk_window` (function) `kernel/vga_fb.c:3232` `void vga_fb_blit_nk_window(void)`
+- `vga_fb_blit_nk_rgb_window` (function) `kernel/vga_fb.c:3238` `void vga_fb_blit_nk_rgb_window(void)` -- Composite the Nuklear RGB back-buffer (NK_RGB_ADDR, NK_W x NK_H x 3 bytes) * through the same present path as the...
+- `vga_fb_blit_xrgb_window` (function) `kernel/vga_fb.c:3242` `int vga_fb_blit_xrgb_window(long w, long h)`
+- `vga_fb_gfx_area` (function) `kernel/vga_fb.c:3249` `void vga_fb_gfx_area(int *w, int *h)`
+- `term_recalc` (function) `kernel/vga_fb.c:3266` `static void term_recalc(void)`
+- `draw_title_win` (function) `kernel/vga_fb.c:3292` `static void draw_title_win(int idx, int focused)` -- Preserve the current window position, clamping it into range so a * drag or Ctrl+arrow move is not undone by the...
+- `taskbar_layout` (function) `kernel/vga_fb.c:3321` `static void taskbar_layout(void)`
+- `draw_speaker_icon` (function) `kernel/vga_fb.c:3362` `static void draw_speaker_icon(int x, int y, uint8_t color)` -- Running-app button after them: icon + title while a graphics program owns the display.
+- `taskbar_text` (function) `kernel/vga_fb.c:3372` `static void taskbar_text(int x, int max_w, const char *t, uint8_t col)` -- } } /* 8x8 speaker glyph: body on the left, two sound arcs to the right. static void draw_speaker_icon(int x, int y...
+- `taskbar_plate` (function) `kernel/vga_fb.c:3378` `static void taskbar_plate(int x, int w, int active)` -- vga_fb_rect(x + 2, y + 3, 2, 2, color); vga_fb_pixel(x + 4, y + 3, color); vga_fb_pixel(x + 5, y + 2, color)...
+- `taskbar_logo` (function) `kernel/vga_fb.c:3385` `static void taskbar_logo(int x, int y)` -- /** Docstring: Text vertically centred in the taskbar, in a palette colour. static void taskbar_text(int x, int...
+- `taskbar_app_icon` (function) `kernel/vga_fb.c:3393` `static void taskbar_app_icon(int x, int y, const uint8_t *px)` -- int y = fb_height - TASKBAR_H; vga_fb_rect(x, y + 2, w, TASKBAR_H - 4, active ?
+- `taskbar_render_buttons` (function) `kernel/vga_fb.c:3411` `static void taskbar_render_buttons(int y)` -- Docstring: Left side: start button, one button per terminal, the * running graphics program.
+- `taskbar_render` (function) `kernel/vga_fb.c:3434` `static void taskbar_render(void)`
+- `taskbar_tick` (function) `kernel/vga_fb.c:3460` `static void taskbar_tick(void)` -- Redraw the clock only when the wall-clock second changes.
+- `vga_fb_theme_name` (function) `kernel/vga_fb.c:3476` `int vga_fb_theme_name(char *dst, int cap)` -- Docstring: Active Nuklear theme name for the taskbar widget.
+- `vga_fb_theme_set` (function) `kernel/vga_fb.c:3494` `int vga_fb_theme_set(const char *name)`
+- `taskbar_theme_cycle` (function) `kernel/vga_fb.c:3516` `static void taskbar_theme_cycle(void)` -- Cycle the active theme to the next etc/themes/ entry (ramdisk).
+- `taskbar_handle_click` (function) `kernel/vga_fb.c:3548` `static void taskbar_handle_click(int mx, int my)` -- Click handling for the keyboard widget, the speaker icon and -/+ buttons, plus the start button and one button per...
+- `draw_scrollbar` (function) `kernel/vga_fb.c:3615` `static void draw_scrollbar(void)` -- return; } if (mx >= tb_minus_x && mx < tb_minus_x + TASKBAR_BTN_W) { v = pcspk_get_volume(); pcspk_set_volume(v >...
+- `render_blank_row` (function) `kernel/vga_fb.c:3651` `static void render_blank_row(int vrow)` -- Blank one viewport row: every cell is repainted with the terminal background. vga_fb_str with an empty string would...
+- `render_row` (function) `kernel/vga_fb.c:3661` `static void render_row(int vrow, int abs)` -- Render one display row at viewport row `vrow` for the absolute display row `abs`.
+- `term_under_gfx` (function) `kernel/vga_fb.c:3705` `static int term_under_gfx(void)` -- Docstring: 1 when a visible graphics window overlaps the live terminal.
+- `term_paint_begin` (function) `kernel/vga_fb.c:3726` `static int term_paint_begin(void)` -- Docstring: Open a terminal repaint.
+- `term_paint_end` (function) `kernel/vga_fb.c:3735` `static void term_paint_end(int state, int x, int y, int w, int h)` -- Docstring: Close a terminal repaint of one rect, which must have been * painted whole: the bands around the graphics...
+- `term_render` (function) `kernel/vga_fb.c:3758` `static void term_render(void)`
+- `term_render_paced` (function) `kernel/vga_fb.c:3777` `static void term_render_paced(void)` -- Docstring: Repaint after output that moved the text, or leave it for the * next flush when the last repaint is too...
+- `vga_fb_term_stale` (function) `kernel/vga_fb.c:3782` `int vga_fb_term_stale(int now)`
+- `vga_fb_term_flush` (function) `kernel/vga_fb.c:3786` `void vga_fb_term_flush(void)`
+- `buffer` (function) `kernel/vga_fb.c:3795` `* owns the buffer (indices reset, render reads an empty ring). */
+void term_clear(void)`
+- `term_render_active` (function) `kernel/vga_fb.c:3812` `static void term_render_active(void)` -- Repaint only the bottom region that a live edit touches: from the active line's first visible display row to the...
+- `line` (function) `kernel/vga_fb.c:3864` `* display stale bytes left over from a longer previous line (e.g. the prompt
+ * would show the ta...`
+- `escapes` (function) `kernel/vga_fb.c:3873` `* swallowing them here keeps the escapes (which the serial side needs)
+     * from printing as li...`
+- `vga_fb_puts_term` (function) `kernel/vga_fb.c:3930` `void vga_fb_puts_term(const char *s)`
+- `vga_fb_text_cursor` (function) `kernel/vga_fb.c:3936` `void vga_fb_text_cursor(int col)` -- Show the text cursor at character column `col` of the active line, or hide * it with a negative column.
+- `vga_fb_hide_text_cursor` (function) `kernel/vga_fb.c:3944` `void vga_fb_hide_text_cursor(void)` -- Show the text cursor at character column `col` of the active line, or hide * it with a negative column.
+- `jelly_cancel` (function) `kernel/vga_fb.c:3997` `static void jelly_cancel(void)` -- enum { JELLY_NONE = 0, JELLY_TERM = 1, JELLY_GFX = 2 }; static wm_jelly_config_t jelly_cfg =...
+- `jelly_begin` (function) `kernel/vga_fb.c:4006` `static void jelly_begin(int kind, int gx, int gy)` -- Docstring: Start wobbling the dragged window (kind, grab point inside * the window).
+- `jelly_rect` (function) `kernel/vga_fb.c:4018` `static int jelly_rect(int *x, int *y, int *w, int *h)` -- Docstring: Start wobbling the dragged window (kind, grab point inside * the window).
+- `jelly_kick` (function) `kernel/vga_fb.c:4041` `static void jelly_kick(int mx, int my)` -- return 1; } if (jelly_kind == JELLY_GFX && vga_fb_gfx_mode && !gfx_hidden && gfx_view_valid && gfx_view_mode !=...
+- `jelly_live` (function) `kernel/vga_fb.c:4050` `static int jelly_live(void)` -- } return 0; } /** Docstring: The pointer moved the window by (mx, my): shove the mesh. static void jelly_kick(int...
+- `jelly_arm` (function) `kernel/vga_fb.c:4058` `static void jelly_arm(void)` -- Docstring: Record the wobble band of a finished outermost composition so the present can warp it.
+- `jelly_shadow_px` (function) `kernel/vga_fb.c:4084` `static unsigned int jelly_shadow_px(int x, int y)` -- jelly_bx1 = jelly_rx + jelly_rw + reach; jelly_by0 = jelly_ry - reach; jelly_by1 = jelly_ry + jelly_rh + reach; if...
+- `jelly_put_row` (function) `kernel/vga_fb.c:4094` `static void jelly_put_row(int x, int y, const unsigned int *src, int n)` -- jelly_armed = 1; } /** Docstring: Packed pixel of the shadow at (x, y), 24 and 32-bit only. static unsigned int...
+- `jelly_warp_band` (function) `kernel/vga_fb.c:4116` `static void jelly_warp_band(void)` -- Docstring: Write the wobble band to the framebuffer: every pixel takes the shadow pixel the mesh displaces onto it...
+- `jelly_present` (function) `kernel/vga_fb.c:4149` `static void jelly_present(void)` -- Docstring: Present the shadow, warping the armed band.
+- `jelly_try_present` (function) `kernel/vga_fb.c:4173` `static int jelly_try_present(void)` -- Docstring: Present through the mesh when a band is armed; 1 when the * frame was presented here.
+- `jelly_advance` (function) `kernel/vga_fb.c:4184` `static void jelly_advance(void)` -- Docstring: Advance the spring at most once per desktop tick, in * JELLY_SUBSTEPS finer steps so the wobble stays...
+- `jelly_tick` (function) `kernel/vga_fb.c:4197` `static void jelly_tick(int held)` -- Docstring: Desktop-tick driver.
+- `vga_fb_draw_desktop` (function) `kernel/vga_fb.c:4220` `void vga_fb_draw_desktop(void)` -- Docstring: Repaint the desktop through the shared render plan.
+- `gfx_view_in_rect` (function) `kernel/vga_fb.c:4334` `static void gfx_view_in_rect(const wm_gfxview_rect_t *r, int titled, wm_gfxview_t *v)` -- Docstring: View of the persistent source inside an arbitrary frame, * titled when the frame is tall enough to carry...
+- `gfx_animate` (function) `kernel/vga_fb.c:4353` `static void gfx_animate(const wm_gfxview_rect_t *from, const wm_gfxview_rect_t *to,
+             ...` -- Docstring: Glide the persistent source frame from one rect to * another over the desktop, then settle with a plain...
+- `gfx_taskbar_rect` (function) `kernel/vga_fb.c:4403` `static void gfx_taskbar_rect(wm_gfxview_rect_t *r)` -- fb_tgt = fb_shadow; gfx_compose(gfx_keep, gfx_keep_kind, gfx_keep_sw, gfx_keep_sh, &v, 0); fb_tgt = 0...
+- `gfx_drop_focus` (function) `kernel/vga_fb.c:4440` `static void gfx_drop_focus(int source)` -- Docstring: Hand keyboard focus to the graphics window without a * redraw (callers repaint once afterwards). static...
+- `from` (function) `kernel/vga_fb.c:4451` `* leaving returns to the view it came from (floating or tiled). Returns
+ * 0 on success, -1 witho...`
+- `vga_fb_gfx_set_hidden` (function) `kernel/vga_fb.c:4485` `int vga_fb_gfx_set_hidden(int hide)` -- Docstring: Minimize (hide) or restore the graphics window.
+- `vga_fb_gfx_view_name` (function) `kernel/vga_fb.c:4535` `const char *vga_fb_gfx_view_name(void)` -- gfx_hidden = 0; gfx_take_focus(WM_FOCUS_SRC_TASKBAR); wm_last_n = -1; if (fx_old) { gfx_frame_dirty = 1...
+- `term_toggle_fullscreen` (function) `kernel/vga_fb.c:4547` `static void term_toggle_fullscreen(void)` -- /** Docstring: Graphics view state for `wm state`/`wm list`. const char *vga_fb_gfx_view_name(void) { const char *n...
+- `vga_fb_toggle_fullscreen` (function) `kernel/vga_fb.c:4559` `void vga_fb_toggle_fullscreen(void)` -- Docstring: Toggle fullscreen on the focused window: the graphics * window scales to the whole display, a terminal...
+- `term_toggle_minimize` (function) `kernel/vga_fb.c:4570` `static void term_toggle_minimize(void)` -- Minimize/restore the terminal window.
+- `vga_fb_toggle_minimize` (function) `kernel/vga_fb.c:4592` `void vga_fb_toggle_minimize(void)` -- fx_plan_genie(term_px_x, term_px_y, term_px_w + SCROLLBAR_W, term_px_h + TITLE_H, tx, ty, 0); fx_old =...
+- `vga_fb_is_minimized` (function) `kernel/vga_fb.c:4600` `int vga_fb_is_minimized(void)`
+- `vga_fb_is_fullscreen` (function) `kernel/vga_fb.c:4601` `int vga_fb_is_fullscreen(void)`
+- `gfx_snap` (function) `kernel/vga_fb.c:4606` `static void gfx_snap(int zone)` -- Snap the focused graphics window into a screen region (halves place it against that edge, quadrants into that...
+- `term_close_default` (function) `kernel/vga_fb.c:4639` `static void term_close_default(void)` -- Docstring: Terminal close button: restore the default geometry (the * shell cannot be closed).
+- `vga_fb_close_active` (function) `kernel/vga_fb.c:4655` `int vga_fb_close_active(void)` -- Close the focused window.
+- `vga_fb_move_terminal` (function) `kernel/vga_fb.c:4669` `void vga_fb_move_terminal(int dx, int dy)`
+- `term_max_cols` (function) `kernel/vga_fb.c:4714` `static int term_max_cols(void)` -- --- Tiling window operations (Alt = WM modifier) ---- Snap places the window in a screen half or quadrant and sizes...
+- `term_max_rows` (function) `kernel/vga_fb.c:4718` `static int term_max_rows(void)`
+- `term_finish_layout` (function) `kernel/vga_fb.c:4723` `static void term_finish_layout(void)`
+- `vga_fb_snap_window` (function) `kernel/vga_fb.c:4729` `void vga_fb_snap_window(int zone)`
+- `vga_fb_resize` (function) `kernel/vga_fb.c:4757` `void vga_fb_resize(int dcols, int drows)`
+- `vga_fb_reset_default` (function) `kernel/vga_fb.c:4777` `void vga_fb_reset_default(void)` -- int ncol = term_sz_cols + dcols; int nrow = term_sz_rows + drows; if (ncol < 1) ncol = 1; if (nrow < 1) nrow = 1; if...
+- `vga_fb_wallpaper_name` (function) `kernel/vga_fb.c:4836` `const char *vga_fb_wallpaper_name(void)`
+- `wallpaper_ensure` (function) `kernel/vga_fb.c:4838` `static void wallpaper_ensure(void)`
+- `wallpaper_usable` (function) `kernel/vga_fb.c:4892` `static int wallpaper_usable(void)` -- d[2] = px[0]; if (bpx == 4) d[3] = 0; } } } stbi_image_free(img); wall_native = cache; wall_cw = fb_width; wall_ch =...
+- `vga_fb_wallpaper_set` (function) `kernel/vga_fb.c:4897` `int vga_fb_wallpaper_set(const char *name)`
+- `wallpaper_draw` (function) `kernel/vga_fb.c:4917` `static void wallpaper_draw(void)`
+- `wallpaper_packed` (function) `kernel/vga_fb.c:4933` `static int wallpaper_packed(int x, int y, unsigned int *out)` -- Docstring: Packed 0x00RRGGBB wallpaper pixel at (x, y); 0 when the * cache is unusable, the coordinate is off screen...
+- `pipe_field` (function) `kernel/vga_fb.c:4955` `static const char *pipe_field(const char *line, int idx, char *buf, int buflen)` -- --- Desktop shortcut icons ---- Shortcuts are defined in etc/shortcuts on the ramdisk, one per line...
+- `icon_nearest` (function) `kernel/vga_fb.c:4973` `static int icon_nearest(int r, int g, int b)` -- Nearest entry in the 16-colour icon palette (squared RGB distance, * integer-only: at most 3*255*255 per entry, far...
+- `icon_embedded` (function) `kernel/vga_fb.c:4989` `static const uint8_t *icon_embedded(const char *name)` -- for (i = 0; i < ICON_PAL_SIZE; i++) { int dr = r - icon_pal[i][0]; int dg = g - icon_pal[i][1]; int db = b...
+- `icon_decode` (function) `kernel/vga_fb.c:5009` `static const uint8_t *icon_decode(const char *path)` -- Decode a shortcut's PNG to raw 32x32 RGBA pixels.
+- `vga_fb_icon` (function) `kernel/vga_fb.c:5043` `const unsigned char *vga_fb_icon(const char *path)` -- Expand an embedded index icon (desktop_icons.h, transparent 0) to RGBA through the icon palette, so fallback art...
+- `icon_embedded_rgba` (function) `kernel/vga_fb.c:5045` `static const uint8_t *icon_embedded_rgba(const uint8_t *idx)`
+- `dock_label_px` (function) `kernel/vga_fb.c:5073` `static int dock_label_px(const struct desktop_shortcut *sc)` -- Width of the longest shortcut label in pixels (cached after load).
+- `vga_fb_dock_shown` (function) `kernel/vga_fb.c:5078` `int vga_fb_dock_shown(void)`
+- `vga_fb_dock_show` (function) `kernel/vga_fb.c:5079` `void vga_fb_dock_show(int on)`
+- `vga_fb_card_shown` (function) `kernel/vga_fb.c:5084` `int vga_fb_card_shown(void)`
+- `vga_fb_card_show` (function) `kernel/vga_fb.c:5085` `void vga_fb_card_show(int on)`
+- `vga_fb_term_color_get` (function) `kernel/vga_fb.c:5099` `int vga_fb_term_color_get(void)`
+- `vga_fb_term_color` (function) `kernel/vga_fb.c:5100` `void vga_fb_term_color(int choice)`
+- `vga_fb_term_font_get` (function) `kernel/vga_fb.c:5110` `int vga_fb_term_font_get(void)`
+- `vga_fb_term_font` (function) `kernel/vga_fb.c:5111` `void vga_fb_term_font(int small)`
+- `vga_fb_term_default` (function) `kernel/vga_fb.c:5119` `void vga_fb_term_default(int cols, int rows)`
+- `shortcuts_layout` (function) `kernel/vga_fb.c:5137` `static void shortcuts_layout(void)` -- Dock layout: one centred row just above the taskbar.
+- `shortcut_cell_left` (function) `kernel/vga_fb.c:5155` `static int shortcut_cell_left(int i)` -- dock_h = ICON_H + DOCK_LABEL_GAP + ICON_LABEL_H + 2 * DOCK_PAD_Y; x0 = (fb_width - dock_w) / 2; if (x0 < 0) x0 = 0...
+- `desktop_shortcuts_load` (function) `kernel/vga_fb.c:5162` `void desktop_shortcuts_load(void)`
+- `shortcut_draw_scaled` (function) `kernel/vga_fb.c:5218` `static void shortcut_draw_scaled(const struct desktop_shortcut *sc,
+                             ...` -- Blit one shortcut icon scaled to dw x dh at (dx, dy), nearest neighbour from the cached 32x32 RGBA source.
+- `dock_hover_index` (function) `kernel/vga_fb.c:5257` `static int dock_hover_index(int mx, int my)` -- Index of the shortcut column under (mx, my), or -1.
+- `dock_bounce_counts` (function) `kernel/vga_fb.c:5284` `void dock_bounce_counts(unsigned long *kicks, unsigned long *paints)`
+- `dock_click_count` (function) `kernel/vga_fb.c:5294` `void dock_click_count(unsigned long *edges)`
+- `dock_bounce_elapsed` (function) `kernel/vga_fb.c:5300` `static unsigned long dock_bounce_elapsed(void)` -- Ticks elapsed since the bounce click, capped so the subtraction can * never wrap on a late read.
+- `dock_bounce_live` (function) `kernel/vga_fb.c:5308` `static int dock_bounce_live(void)` -- Ticks elapsed since the bounce click, capped so the subtraction can * never wrap on a late read. static unsigned...
+- `dock_pending_active` (function) `kernel/vga_fb.c:5358` `int dock_pending_active(void)`
+- `dock_mag_level` (function) `kernel/vga_fb.c:5376` `static int dock_mag_level(void)` -- Docstring: Fluid magnification state (wm_dock.h).
+- `dock_mag_track` (function) `kernel/vga_fb.c:5385` `static void dock_mag_track(int hover, int mx)` -- Docstring: Follow the pointer: recentre the bell while it is over the dock and restart the ramp from the current...
+- `dock_icon_size` (function) `kernel/vga_fb.c:5397` `static int dock_icon_size(int i, int level)` -- dock and restart the ramp from the current level when it enters or * leaves. static void dock_mag_track(int hover...
+- `dock_mag_dirty` (function) `kernel/vga_fb.c:5408` `static int dock_mag_dirty(void)` -- Docstring: 1 when some icon would paint at a size other than the one * on screen.
+- `dock_mag_counts` (function) `kernel/vga_fb.c:5419` `void dock_mag_counts(int *level, unsigned long *paints)` -- Docstring: Serial-observable magnification proof for `wm state`: the * live level and the strip repaints that drew a...
+- `dock_paint_icon` (function) `kernel/vga_fb.c:5427` `static void dock_paint_icon(int i, int hover, int size)` -- Docstring: Paint shortcut i and its label at the given side.
+- `dock_paint_icons` (function) `kernel/vga_fb.c:5459` `static void dock_paint_icons(int hover)` -- Docstring: Paint every shortcut at its magnified size and record the sizes drawn.
+- `dock_paint_backing` (function) `kernel/vga_fb.c:5479` `static void dock_paint_backing(int x0, int y0, int dock_w, int dock_h, int with_shadow)` -- Docstring: Paint the dock backing: soft shadow first when requested (the hover repaint skips it, it lies outside the...
+- `desktop_shortcuts_draw` (function) `kernel/vga_fb.c:5486` `void desktop_shortcuts_draw(void)`
+- `wallpaper_rect` (function) `kernel/vga_fb.c:5507` `static void wallpaper_rect(int x0, int y0, int w, int h)` -- Paint one wallpaper rectangle from the cache (solid fill when the cache * is absent or stale): the strip-erase...
+- `strip_compose_begin` (function) `kernel/vga_fb.c:5534` `static int strip_compose_begin(void)` -- Docstring: Redirect drawing into the composition shadow for a strip repaint, so the erase-then-draw never reaches...
+- `strip_compose_end` (function) `kernel/vga_fb.c:5545` `static void strip_compose_end(int owner, int x, int y, int w, int h)` -- Docstring: Leave a strip composition: the owner copies the finished * rect, clipped to the screen, from the shadow...
+- `vga_fb_overlay_paint` (function) `kernel/vga_fb.c:5563` `void vga_fb_overlay_paint(int x, int y, int w, int h, void (*paint)(void))`
+- `dock_paint_hover` (function) `kernel/vga_fb.c:5582` `static void dock_paint_hover(int hover)` -- Hover repaint without the fullscreen flash: erase only the dock strip (bar plus the overflow the magnified icons...
+- `command` (function) `kernel/vga_fb.c:5609` `* its launch command (config-driven, covers apps that never set a window * title);`
+- `gfx_task_icon` (function) `kernel/vga_fb.c:5614` `static const uint8_t *gfx_task_icon(void)` -- Icon for the taskbar running-app button.
+- `desktop_shortcuts_hit_test` (function) `kernel/vga_fb.c:5635` `const char *desktop_shortcuts_hit_test(int mx, int my)`
+- `mouse_focus_topmost` (function) `kernel/vga_fb.c:5650` `static int mouse_focus_topmost(int mx, int my)` -- if (dock_hidden) return 0; shortcuts_layout(); for (int i = 0; i < shortcut_count; i++) { struct desktop_shortcut...
+- `mouse_apply_wheel` (function) `kernel/vga_fb.c:5677` `static void mouse_apply_wheel(int wheel, int step)` -- Docstring: Scroll the focused terminal from a wheel sample: a negative * one is the wheel turned up, towards older text.
+- `pointer` (function) `kernel/vga_fb.c:5698` `* tiled window floats it at native size under the pointer (the grab point * keeps its relative position along the...`
+- `mouse_drag_gfx` (function) `kernel/vga_fb.c:5701` `static void mouse_drag_gfx(const wm_geom_config_t *gcfg, int mx, int my)` -- Docstring: Title-bar drag of the graphics window.
+- `mouse_drag_term` (function) `kernel/vga_fb.c:5758` `static void mouse_drag_term(const wm_geom_config_t *gcfg, int win_w, int mx, int my, int gfx_cursor)` -- Docstring: Title-bar drag of the focused terminal window.
+- `mouse_scrollbar` (function) `kernel/vga_fb.c:5781` `static void mouse_scrollbar(const wm_geom_config_t *gcfg, int mx, int my)` -- wm_grab_cx = (mx - term_px_x) / FONT_W; } } else { wm_dragging = 0; } if (wm_dragging) { vga_fb_drag_terminal(mx...
+- `vga_fb_wait_tick` (function) `kernel/vga_fb.c:5810` `void vga_fb_wait_tick(void)` -- Docstring: Drive the desktop from a kernel wait loop.
+- `vga_fb_poll_tick` (function) `kernel/vga_fb.c:5814` `void vga_fb_poll_tick(void)`
+- `vga_fb_mouse_tick` (function) `kernel/vga_fb.c:5824` `void vga_fb_mouse_tick(void)` -- void vga_fb_wait_tick(void) { if (!user_program_active) vga_fb_poll_tick(); } void vga_fb_poll_tick(void) { static...
+- `path` (function) `kernel/vga_fb.c:5846` `* present path (blit_gfx_buf) is the sole cursor painter. The tick * used to share the sprite state with it and...`
+- `state` (function) `kernel/vga_fb.c:5978` `* ignores the button state (the arming press is consumed) and settles
+     * once on expiry, so t...`
+- `vga_fb_mouse_init` (function) `kernel/vga_fb.c:6059` `void vga_fb_mouse_init(void)`
+- `vga_fb_history_page` (function) `kernel/vga_fb.c:6118` `void vga_fb_history_page(int dir)` -- Docstring: Page the terminal history by one screen (dir -1 up, +1 down).
+- `vga_fb_init` (function) `kernel/vga_fb.c:6130` `void vga_fb_init(void)`
 
-## progs/asm/w1.s
-- `main` (function) `progs/asm/w1.s:3`
+## kernel/vga_fx.c
+Depends on: `headers/vga_fb.h`, `headers/vga_fx.h`
+- `vga_fx_set_enabled` (function) `kernel/vga_fx.c:27` `void vga_fx_set_enabled(int on)`
+- `vga_fx_enabled` (function) `kernel/vga_fx.c:32` `int vga_fx_enabled(void)`
+- `fx_wait_until` (function) `kernel/vga_fx.c:40` `static void fx_wait_until(unsigned long deadline)` -- Deadline pacing over the PIT-calibrated TSC clock.
+- `vga_fx_snap_rect` (function) `kernel/vga_fx.c:46` `unsigned int *vga_fx_snap_rect(int x, int y, int w, int h)`
+- `vga_fx_restore_rect` (function) `kernel/vga_fx.c:68` `void vga_fx_restore_rect(int x, int y, int w, int h, const unsigned int *buf)`
+- `vga_fx_free` (function) `kernel/vga_fx.c:82` `void vga_fx_free(unsigned int *buf)`
+- `once` (function) `kernel/vga_fx.c:95` `* once (prev[] tracks the revealed frontier per column), then the final
+ * restore guarantees the...`
+- `vga_fx_melt_rect` (function) `kernel/vga_fx.c:155` `void vga_fx_melt_rect(int x, int y, int w, int h,
+    const unsigned int *oldb, const unsigned in...` -- Drive one old->new melt.
+- `vga_fx_melt_from_black` (function) `kernel/vga_fx.c:164` `void vga_fx_melt_from_black(int x, int y, int w, int h, const unsigned int *newb)` -- Boot melt: the framebuffer is already cleared to black on entry, so no * old snapshot is needed; the new frame...
 
-## progs/doomedit/doomedit.c
-Depends on: `kernel/string.c`, `progs/minios_abi.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
-- `dmap_thing_type` (function) `progs/doomedit/doomedit.c:165` `static int dmap_thing_type(int cell)` -- Thing type ids from the engine mobjinfo table, each with its sprite * verified present in the shareware IWAD.
-- `dmap_push_history` (function) `progs/doomedit/doomedit.c:272` `static void dmap_push_history(void)`
-- `dmap_undo` (function) `progs/doomedit/doomedit.c:289` `static int dmap_undo(void)`
-- `dmap_redo` (function) `progs/doomedit/doomedit.c:307` `static int dmap_redo(void)`
-- `dmap_apply_cell` (function) `progs/doomedit/doomedit.c:326` `static void dmap_apply_cell(int r, int c, int brush)` -- dmap_undo_h[dmap_undo_top] = dmap_h; memcpy(dmap_undo_g[dmap_undo_top], dmap_grid, sizeof(dmap_grid))...
-- `dmap_flood_fill` (function) `progs/doomedit/doomedit.c:344` `static void dmap_flood_fill(int sr, int sc, int new_cell)` -- if (brush == DMAP_PLAYER || brush == DMAP_EXIT) { for (rr = 0; rr < dmap_h; rr++) for (cc = 0; cc < dmap_w; cc++) if...
-- `dmap_draw_line` (function) `progs/doomedit/doomedit.c:383` `static void dmap_draw_line(int r0, int c0, int r1, int c1, int cell)` -- if (nr < 0 || nc < 0 || nr >= dmap_h || nc >= dmap_w) continue; if (dmap_grid[nr][nc] != old_cell) continue...
-- `dmap_draw_rect` (function) `progs/doomedit/doomedit.c:411` `static void dmap_draw_rect(int r0, int c0, int r1, int c1, int cell)` -- e2 = err; if (e2 > -dr) { err -= dc; r0 += sr; } if (e2 < dc) { err += dr; c0 += sc; } } dmap_level_sel = 0; } /**...
-- `dmap_reach_map` (function) `progs/doomedit/doomedit.c:440` `static void dmap_reach_map(int seen[DMAP_MAX_H][DMAP_MAX_W])` -- for (r = rt; r <= rb; r++) { if (r >= 0 && r < dmap_h && cl >= 0 && cl < dmap_w) { if (dmap_grid[r][cl] !=...
-- `dmap_path_len` (function) `progs/doomedit/doomedit.c:480` `static int dmap_path_len(void)` -- int nr = cr + dirs[k][0], nc = cc + dirs[k][1]; if (nr < 0 || nc < 0 || nr >= dmap_h || nc >= dmap_w) continue; if...
-- `dmap_stats` (function) `progs/doomedit/doomedit.c:522` `static void dmap_stats(char *out, int max)` -- if (nr < 0 || nc < 0 || nr >= dmap_h || nc >= dmap_w) continue; if (dist[nr][nc] >= 0 ||...
-- `dmap_spawn` (function) `progs/doomedit/doomedit.c:550` `static long dmap_spawn(const char *path, int argc, const char **argv)` -- } path = dmap_path_len(); if (dmap_validate(msg, sizeof(msg)) == 0) snprintf(out, (size_t)max, "%dx%d %d sect path...
-- `dmap_vga` (function) `progs/doomedit/doomedit.c:561` `static long dmap_vga(int on)` -- static int dmap_validate(char *msg, int max); /** Run a program through SYS_SPAWN, preserving the editor. static...
-- `dmap_is_wall` (function) `progs/doomedit/doomedit.c:570` `static int dmap_is_wall(int row, int col)` -- : "rcx", "r11", "memory"); return ret; } /** Release or reclaim the display around a spawned child. static long...
-- `dmap_walkable` (function) `progs/doomedit/doomedit.c:577` `static int dmap_walkable(int cell)` -- __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_VGA_MODE), "D"((long)on) : "rcx", "r11", "memory"); return...
-- `dmap_cell_class` (function) `progs/doomedit/doomedit.c:583` `static int dmap_cell_class(int cell)` -- /** True for solid cells; out of bounds counts as wall to stay closed. static int dmap_is_wall(int row, int col) {...
-- `dmap_cell_color` (function) `progs/doomedit/doomedit.c:594` `static struct nk_color dmap_cell_color(int cell)` -- } /** Sector class of a walkable cell: doors stand alone, styles never merge. static int dmap_cell_class(int cell) {...
-- `dmap_new` (function) `progs/doomedit/doomedit.c:639` `static void dmap_new(void)` -- case DMAP_RSUIT: case DMAP_CMAP: case DMAP_LAMP: return nk_rgb(200, 90, 200); case DMAP_KEYB: case DMAP_KEYR: case...
-- `dmap_recenter` (function) `progs/doomedit/doomedit.c:804` `static void dmap_recenter(void)`
-- `dmap_load_preset` (function) `progs/doomedit/doomedit.c:816` `static int dmap_load_preset(int idx)` -- /** Move the preview camera onto the player start tile. static void dmap_recenter(void) { int r, c; for (r = 0; r <...
-- `dmap_rand` (function) `progs/doomedit/doomedit.c:849` `static unsigned dmap_rand(void)` -- int ch = dmap_levels[idx][row][k]; if (!dmap_walkable(ch) && ch != DMAP_WALL) return -1; dmap_grid[row][k] =...
-- `dmap_free_cell` (function) `progs/doomedit/doomedit.c:857` `static int dmap_free_cell(int *r, int *c)` -- dmap_level_sel = idx + 1; snprintf(dmap_status, sizeof(dmap_status), "level: %s", dmap_level_names[idx]); return 0...
-- `dmap_random_map` (function) `progs/doomedit/doomedit.c:871` `static void dmap_random_map(unsigned seed)` -- Procedural map of connected rooms: several non-overlapping rect rooms carved out of solid rock, joined in sequence...
-- `dmap_load` (function) `progs/doomedit/doomedit.c:1077` `static int dmap_load(const char *path)` -- } if (dmap_validate(msg, sizeof(msg)) == 0) { dmap_recenter(); snprintf(dmap_status, sizeof(dmap_status), "random...
-- `dmap_save_txt` (function) `progs/doomedit/doomedit.c:1129` `static int dmap_save_txt(const char *path)` -- if (row < 3 || w < 3 || w > DMAP_MAX_W) return -1; dmap_push_history(); dmap_anchor_active = 0; dmap_w = w; dmap_h =...
-- `areas` (function) `progs/doomedit/doomedit.c:1150` `* floor areas (doors stand alone, dark and nukage never merge);`
-- `dmap_label_regions` (function) `progs/doomedit/doomedit.c:1163` `static int dmap_label_regions(void)` -- Sector table backing the multi-sector exporter.
-- `dmap_validate` (function) `progs/doomedit/doomedit.c:1244` `static int dmap_validate(char *msg, int max)` -- dmap_sec_floor[nsec] = DMAP_FLOOR_H; dmap_sec_ceil[nsec] = DMAP_CEIL_H; dmap_sec_flat[nsec] = DMAP_FLOOR_FLAT...
-- `dmap_w8` (function) `progs/doomedit/doomedit.c:1317` `static void dmap_w8(unsigned v)`
-- `dmap_w16` (function) `progs/doomedit/doomedit.c:1318` `static void dmap_w16(int v)`
-- `dmap_w32` (function) `progs/doomedit/doomedit.c:1322` `static void dmap_w32(int v)`
-- `dmap_wtex` (function) `progs/doomedit/doomedit.c:1326` `static void dmap_wtex(const char *name)`
-- `dmap_seg_angle` (function) `progs/doomedit/doomedit.c:1333` `static int dmap_seg_angle(int dx, int dy)` -- dmap_wp++ = (unsigned char)(v & 0xFF); dmap_wp++ = (unsigned char)((v >> 8) & 0xFF); } static void dmap_w32(int v) {...
-- `dmap_build_wad` (function) `progs/doomedit/doomedit.c:1343` `static int dmap_build_wad(int *size_out)` -- Compile the grid into a vanilla multi-sector E1M1 PWAD image.
-- `dmap_export_wad` (function) `progs/doomedit/doomedit.c:1660` `static int dmap_export_wad(const char *path)` -- dmap_wp = dmap_wad; dmap_w8('P'); dmap_w8('W'); dmap_w8('A'); dmap_w8('D'); dmap_w32(11); dmap_w32(table_off)...
-- `dmap_check_wad` (function) `progs/doomedit/doomedit.c:1675` `static int dmap_check_wad(const char *path)` -- int size = 0; FILE *fp; size_t wrote; if (dmap_build_wad(&size) != 0) return -1; fp = fopen(path, "wb"); if (!fp)...
-- `dmap_preview` (function) `progs/doomedit/doomedit.c:1693` `static void dmap_preview(struct nk_command_buffer *canvas, struct nk_rect area)` -- if (!fp) return -1; if (fread(head, 1, 12, fp) != 12) { fclose(fp); return -1; } fclose(fp); magic_ok = head[0] ==...
-- `dmap_brush_combo` (function) `progs/doomedit/doomedit.c:1760` `static void dmap_brush_combo(struct nk_context *ctx)` -- dist = 0.05f; line_h = (int)(area.h / dist); if (line_h > (int)area.h) line_h = (int)area.h; y0 = (int)(area.y +...
-- `dmap_canvas` (function) `progs/doomedit/doomedit.c:1773` `static void dmap_canvas(struct nk_context *ctx)` -- Paintable tile canvas with per-category colors.
-- `dmap_preview_row` (function) `progs/doomedit/doomedit.c:1863` `static void dmap_preview_row(struct nk_context *ctx)` -- dmap_draw_rect(dmap_anchor_r, dmap_anchor_c, r, c, dmap_brush); dmap_anchor_active = 0; dmap_level_sel = 0; } } else...
-- `dmap_run_map` (function) `progs/doomedit/doomedit.c:1898` `static void dmap_run_map(void)` -- } if (nk_button_label(ctx, "Reset")) { int r, c; for (r = 0; r < dmap_h; r++) for (c = 0; c < dmap_w; c++) if...
-- `dmap_scancode` (function) `progs/doomedit/doomedit.c:2037` `static void dmap_scancode(int code, int make, int e0, void *ud)`
-- `dmap_gui_run` (function) `progs/doomedit/doomedit.c:2056` `static void dmap_gui_run(void)` -- dmap_ctrl_held = make; return; } if (!make || !dmap_ctrl_held) return; if (code == 0x13) dmap_run_requested = 1...
-- `dmap_demo_room` (function) `progs/doomedit/doomedit.c:2110` `static void dmap_demo_room(void)` -- nk_set_window_origin(origin[0], origin[1]); nk_clear(&ctx); { unsigned t0 = (unsigned)nk_sys_time_ms(); while...
-- `dmap_selftest` (function) `progs/doomedit/doomedit.c:2122` `static int dmap_selftest(void)` -- /** Headless demo room shared by --demo and the selftest build check. static void dmap_demo_room(void) { dmap_w = 9...
-- `main` (function) `progs/doomedit/doomedit.c:2246` `int main(int argc, char **argv)`
+## mcp/mcp_dbg_driver.py
+Depends on: `kernel/select.c`
+- `Client.__init__` (method) `mcp/mcp_dbg_driver.py:16` `def __init__(self)`
+- `Client.request` (method) `mcp/mcp_dbg_driver.py:28` `def request(self, method, params)`
+- `Client.tool` (method) `mcp/mcp_dbg_driver.py:46` `def tool(self, name, params)`
+- `Client.close` (method) `mcp/mcp_dbg_driver.py:54` `def close(self)`
+- `main` (function) `mcp/mcp_dbg_driver.py:64` `def main()`
 
-## progs/doomgeneric/am_map.c
-Depends on: `progs/doomgeneric/am_map.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_cheat.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/p_local.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
-- `AM_getIslope` (function) `progs/doomgeneric/am_map.c:275` `void
-AM_getIslope
-( mline_t*	ml,
-  islope_t*	is )`
-- `AM_activateNewScale` (function) `progs/doomgeneric/am_map.c:293` `void AM_activateNewScale(void)`
-- `AM_saveScaleAndLoc` (function) `progs/doomgeneric/am_map.c:308` `void AM_saveScaleAndLoc(void)`
-- `AM_restoreScaleAndLoc` (function) `progs/doomgeneric/am_map.c:319` `void AM_restoreScaleAndLoc(void)`
-- `AM_addMark` (function) `progs/doomgeneric/am_map.c:343` `void AM_addMark(void)` -- adds a marker at the current location
-- `AM_findMinMaxBoundaries` (function) `progs/doomgeneric/am_map.c:355` `void AM_findMinMaxBoundaries(void)` -- Determines bounding box of all vertices, sets global variables controlling zoom range.
-- `AM_changeWindowLoc` (function) `progs/doomgeneric/am_map.c:395` `void AM_changeWindowLoc(void)`
-- `AM_initVariables` (function) `progs/doomgeneric/am_map.c:424` `void AM_initVariables(void)`
-- `AM_loadPics` (function) `progs/doomgeneric/am_map.c:480` `void AM_loadPics(void)`
-- `AM_unloadPics` (function) `progs/doomgeneric/am_map.c:493` `void AM_unloadPics(void)`
-- `AM_clearMarks` (function) `progs/doomgeneric/am_map.c:505` `void AM_clearMarks(void)`
-- `AM_LevelInit` (function) `progs/doomgeneric/am_map.c:518` `void AM_LevelInit(void)` -- should be called at the start of every level right now, i figure it out myself
-- `AM_Stop` (function) `progs/doomgeneric/am_map.c:541` `void AM_Stop (void)`
-- `AM_Start` (function) `progs/doomgeneric/am_map.c:554` `void AM_Start (void)`
-- `AM_minOutWindowScale` (function) `progs/doomgeneric/am_map.c:573` `void AM_minOutWindowScale(void)` -- set the window scale to the maximum size
-- `AM_maxOutWindowScale` (function) `progs/doomgeneric/am_map.c:583` `void AM_maxOutWindowScale(void)` -- set the window scale to the minimum size
-- `AM_Responder` (function) `progs/doomgeneric/am_map.c:595` `boolean
-AM_Responder
-( event_t*	ev )`
-- `AM_changeWindowScale` (function) `progs/doomgeneric/am_map.c:742` `void AM_changeWindowScale(void)` -- Zooming
-- `AM_doFollowPlayer` (function) `progs/doomgeneric/am_map.c:761` `void AM_doFollowPlayer(void)`
-- `AM_updateLightLev` (function) `progs/doomgeneric/am_map.c:785` `void AM_updateLightLev(void)`
-- `AM_Ticker` (function) `progs/doomgeneric/am_map.c:806` `void AM_Ticker (void)` -- Updates on Game Tick
-- `AM_clearFB` (function) `progs/doomgeneric/am_map.c:834` `void AM_clearFB(int color)` -- Clear automap frame buffer.
-- `AM_clipMline` (function) `progs/doomgeneric/am_map.c:848` `boolean
-AM_clipMline
-( mline_t*	ml,
-  fline_t*	fl )`
-- `AM_drawFline` (function) `progs/doomgeneric/am_map.c:984` `void
-AM_drawFline
-( fline_t*	fl,
-  int		color )`
-- `AM_drawMline` (function) `progs/doomgeneric/am_map.c:1062` `void
-AM_drawMline
-( mline_t*	ml,
-  int		color )`
-- `AM_drawGrid` (function) `progs/doomgeneric/am_map.c:1077` `void AM_drawGrid(int color)` -- Draws flat (floor/ceiling tile) aligned grid lines.
-- `AM_drawWalls` (function) `progs/doomgeneric/am_map.c:1123` `void AM_drawWalls(void)` -- Determines visible lines, draws them.
-- `AM_rotate` (function) `progs/doomgeneric/am_map.c:1179` `void
-AM_rotate
-( fixed_t*	x,
-  fixed_t*	y,
-  angle_t	a )`
-- `AM_drawLineCharacter` (function) `progs/doomgeneric/am_map.c:1198` `void
-AM_drawLineCharacter
-( mline_t*	lineguy,
-  int		lineguylines,
-  fixed_t	scale,
-  angle_t	ang...`
-- `AM_drawPlayers` (function) `progs/doomgeneric/am_map.c:1246` `void AM_drawPlayers(void)`
-- `AM_drawThings` (function) `progs/doomgeneric/am_map.c:1291` `void
-AM_drawThings
-( int	colors,
-  int 	colorrange)`
-- `AM_drawMarks` (function) `progs/doomgeneric/am_map.c:1311` `void AM_drawMarks(void)`
-- `AM_drawCrosshair` (function) `progs/doomgeneric/am_map.c:1332` `void AM_drawCrosshair(int color)`
-- `AM_Drawer` (function) `progs/doomgeneric/am_map.c:1338` `void AM_Drawer (void)`
+## mcp/mcp_dogfood.py
+Depends on: `kernel/select.c`
+- `Client.__init__` (method) `mcp/mcp_dogfood.py:20` `def __init__(self, addons_dir)`
+- `Client.request` (method) `mcp/mcp_dogfood.py:40` `def request(self, method, params)`
+- `Client.tool` (method) `mcp/mcp_dogfood.py:58` `def tool(self, name, params)`
+- `Client.close` (method) `mcp/mcp_dogfood.py:68` `def close(self)`
+- `main` (function) `mcp/mcp_dogfood.py:78` `def main()`
 
-## progs/doomgeneric/am_map.h
-Depends on: `progs/doomgeneric/d_event.h`, `progs/doomgeneric/m_cheat.h`
-Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/p_inter.c`, `progs/doomgeneric/st_stuff.c`
-- `AM_Ticker` (function) `progs/doomgeneric/am_map.h:35` `void AM_Ticker (void);` -- Called by main loop.
-- `AM_Drawer` (function) `progs/doomgeneric/am_map.h:39` `void AM_Drawer (void);` -- Called by main loop, called instead of view drawer if automap active.
-- `AM_Stop` (function) `progs/doomgeneric/am_map.h:43` `void AM_Stop (void);` -- Called to force the automap to quit if the level is completed while it is up.
+## mcp/minios_addons.py
+Imported by: `mcp/minios_mcp.py`
+- `parse_addon_yaml` (function) `mcp/minios_addons.py:73` `def parse_addon_yaml(text)` -- Parse the strict YAML subset.
+- `fail` (function) `mcp/minios_addons.py:85` `def fail(lineno, why)`
+- `validate_addon` (function) `mcp/minios_addons.py:205` `def validate_addon(addon, source)` -- Check bounds and character sets.
+- `validate_addon_path` (function) `mcp/minios_addons.py:295` `def validate_addon_path(path)` -- dst paths live on the ramdisk: relative, no '..', bounded charset.
+- `validate_shell_line` (function) `mcp/minios_addons.py:309` `def validate_shell_line(line)` -- Build/verify lines are single printable-ASCII shell commands.
+- `load_addons_dir` (function) `mcp/minios_addons.py:323` `def load_addons_dir(addons_dir)` -- Load every addon yaml; each entry is a dict or an error string.
+- `split_for_editor` (function) `mcp/minios_addons.py:347` `def split_for_editor(text)` -- Split a source into editor-sized chunks.
+- `exit_code_of` (function) `mcp/minios_addons.py:372` `def exit_code_of(text)`
+- `AddonState.__init__` (method) `mcp/minios_addons.py:380` `def __init__(self, path)`
+- `AddonState.load` (method) `mcp/minios_addons.py:383` `def load(self)`
+- `AddonState.save` (method) `mcp/minios_addons.py:393` `def save(self, addons)`
+- `install_addon` (function) `mcp/minios_addons.py:401` `def install_addon(session, addon, cfg)` -- Install one validated addon into the booted MiniOS session.
 
-## progs/doomgeneric/d_event.c
-Depends on: `progs/doomgeneric/d_event.h`
-- `D_PostEvent` (function) `progs/doomgeneric/d_event.c:35` `void D_PostEvent (event_t* ev)` -- D_PostEvent Called by the I/O functions when input is detected
-- `D_PopEvent` (function) `progs/doomgeneric/d_event.c:43` `event_t *D_PopEvent(void)`
+## mcp/minios_mcp.py
+Depends on: `kernel/signal.c`, `mcp/minios_addons.py`
+- `env_config` (function) `mcp/minios_mcp.py:71` `def env_config()` -- Resolve the configuration: defaults overridden by the environment.
+- `clamp_timeout` (function) `mcp/minios_mcp.py:89` `def clamp_timeout(ms)` -- Clamp a requested wait to the bounded timeout range.
+- `validate_path` (function) `mcp/minios_mcp.py:102` `def validate_path(name)` -- Reject file names the ramdisk or the shell would mishandle.
+- `validate_content` (function) `mcp/minios_mcp.py:118` `def validate_content(text)` -- Reject lines the kernel readline cannot carry (printable ASCII).
+- `RPCError.__init__` (method) `mcp/minios_mcp.py:140` `def __init__(self, code, message)`
+- `LogBuffer.__init__` (method) `mcp/minios_mcp.py:149` `def __init__(self, cap)`
+- `LogBuffer.append` (method) `mcp/minios_mcp.py:155` `def append(self, data)`
+- `LogBuffer.bytes_from` (method) `mcp/minios_mcp.py:163` `def bytes_from(self, pos)`
+- `LogBuffer.text_from` (method) `mcp/minios_mcp.py:168` `def text_from(self, pos, end)`
+- `LogBuffer.find` (method) `mcp/minios_mcp.py:175` `def find(self, marker, start)`
+- `LogBuffer.wait_for` (method) `mcp/minios_mcp.py:179` `def wait_for(self, marker, start, timeout_ms)` -- Block until marker appears at or after start; return position.
+- `LogBuffer.wait_for_any` (method) `mcp/minios_mcp.py:192` `def wait_for_any(self, markers, start, timeout_ms)` -- Block until any of markers appears at or after start; return the earliest position found, or -1 when the timeout...
+- `MiniOSSession.__init__` (method) `mcp/minios_mcp.py:219` `def __init__(self, cfg)`
+- `MiniOSSession.booted` (method) `mcp/minios_mcp.py:230` `def booted(self)`
+- `MiniOSSession.status` (method) `mcp/minios_mcp.py:233` `def status(self)`
+- `MiniOSSession.boot` (method) `mcp/minios_mcp.py:284` `def boot(self, timeout_ms)`
+- `MiniOSSession.send` (method) `mcp/minios_mcp.py:356` `def send(self, line, timeout_ms)`
+- `MiniOSSession.expect` (method) `mcp/minios_mcp.py:367` `def expect(self, marker, timeout_ms)`
+- `MiniOSSession.snapshot` (method) `mcp/minios_mcp.py:381` `def snapshot(self, max_bytes)`
+- `MiniOSSession.run_test` (method) `mcp/minios_mcp.py:391` `def run_test(self, commands, expect, refute, timeout_ms)` -- Run a generic scenario: send a list of shell commands, then assert that each expected marker appears (and each...
+- `MiniOSSession.cat` (method) `mcp/minios_mcp.py:447` `def cat(self, path)`
+- `MiniOSSession.run_python` (method) `mcp/minios_mcp.py:453` `def run_python(self, script, args, timeout_ms)` -- Run a MicroPython script (or `-c` code) inside MiniOS and return its output, including the `exit code: N` line.
+- `MiniOSSession.cat_body` (method) `mcp/minios_mcp.py:464` `def cat_body(self, path, missing_ok)` -- Read a ramdisk file and return exactly its bytes.
+- `MiniOSSession.write` (method) `mcp/minios_mcp.py:500` `def write(self, path, content)`
+- `MiniOSSession.poweroff` (method) `mcp/minios_mcp.py:537` `def poweroff(self, timeout_ms)`
+- `MiniOSSession.terminate` (method) `mcp/minios_mcp.py:557` `def terminate(self)`
+- `MiniOSSession.close` (method) `mcp/minios_mcp.py:576` `def close(self)`
+- `subprocess_launch` (function) `mcp/minios_mcp.py:580` `def subprocess_launch(cfg, slave_fd)`
+- `MCPServer.__init__` (method) `mcp/minios_mcp.py:734` `def __init__(self, cfg)`
+- `MCPServer.run` (method) `mcp/minios_mcp.py:738` `def run(self)`
+- `main` (function) `mcp/minios_mcp.py:888` `def main()`
 
-## progs/doomgeneric/d_event.h
-Depends on: `progs/doomgeneric/doomtype.h`
-Imported by: `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/f_finale.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_joystick.c`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_video.c`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/p_pspr.c`, `progs/doomgeneric/p_user.c`, `progs/doomgeneric/st_stuff.h`
-- `D_PostEvent` (function) `progs/doomgeneric/d_event.h:129` `void D_PostEvent (event_t *ev);` -- Called by IO functions when input is detected.
-- `D_PopEvent` (function) `progs/doomgeneric/d_event.h:133` `event_t *D_PopEvent(void);`
-
-## progs/doomgeneric/d_iwad.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/config.h`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
-- `AddIWADDir` (function) `progs/doomgeneric/d_iwad.c:64` `static void AddIWADDir(char *dir)`
-- `GetRegistryString` (function) `progs/doomgeneric/d_iwad.c:192` `static char *GetRegistryString(registry_value_t *reg_val)`
-- `CheckUninstallStrings` (function) `progs/doomgeneric/d_iwad.c:236` `static void CheckUninstallStrings(void)`
-- `CheckCollectorsEdition` (function) `progs/doomgeneric/d_iwad.c:270` `static void CheckCollectorsEdition(void)`
-- `CheckSteamEdition` (function) `progs/doomgeneric/d_iwad.c:297` `static void CheckSteamEdition(void)`
-- `CheckSteamGUSPatches` (function) `progs/doomgeneric/d_iwad.c:324` `static void CheckSteamGUSPatches(void)`
-- `CheckDOSDefaults` (function) `progs/doomgeneric/d_iwad.c:364` `static void CheckDOSDefaults(void)`
-- `DirIsFile` (function) `progs/doomgeneric/d_iwad.c:391` `static boolean DirIsFile(char *path, char *filename)`
-- `CheckDirectoryHasIWAD` (function) `progs/doomgeneric/d_iwad.c:408` `static char *CheckDirectoryHasIWAD(char *dir, char *iwadname)`
-- `SearchDirectoryForIWAD` (function) `progs/doomgeneric/d_iwad.c:449` `static char *SearchDirectoryForIWAD(char *dir, int mask, GameMission_t *mission)`
-- `IdentifyIWADByName` (function) `progs/doomgeneric/d_iwad.c:477` `static GameMission_t IdentifyIWADByName(char *name, int mask)`
-- `AddDoomWadPath` (function) `progs/doomgeneric/d_iwad.c:518` `static void AddDoomWadPath(void)`
-- `BuildIWADDirList` (function) `progs/doomgeneric/d_iwad.c:569` `static void BuildIWADDirList(void)`
-- `D_FindWADByName` (function) `progs/doomgeneric/d_iwad.c:630` `char *D_FindWADByName(char *name)`
-- `D_TryFindWADByName` (function) `progs/doomgeneric/d_iwad.c:681` `char *D_TryFindWADByName(char *filename)`
-- `D_FindIWAD` (function) `progs/doomgeneric/d_iwad.c:704` `char *D_FindIWAD(int mask, GameMission_t *mission)`
-- `D_FindAllIWADs` (function) `progs/doomgeneric/d_iwad.c:757` `const iwad_t **D_FindAllIWADs(int mask)`
-- `D_SaveGameIWADName` (function) `progs/doomgeneric/d_iwad.c:796` `char *D_SaveGameIWADName(GameMission_t gamemission)`
-- `D_SuggestIWADName` (function) `progs/doomgeneric/d_iwad.c:820` `char *D_SuggestIWADName(GameMission_t mission, GameMode_t mode)`
-- `D_SuggestGameName` (function) `progs/doomgeneric/d_iwad.c:835` `char *D_SuggestGameName(GameMission_t mission, GameMode_t mode)`
-
-## progs/doomgeneric/d_iwad.h
-Depends on: `progs/doomgeneric/d_mode.h`
-Imported by: `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/w_main.c`, `progs/doomgeneric/w_wad.c`
-- `D_FindWADByName` (function) `progs/doomgeneric/d_iwad.h:42` `char *D_FindWADByName(char *filename);`
-- `D_TryFindWADByName` (function) `progs/doomgeneric/d_iwad.h:43` `char *D_TryFindWADByName(char *filename);`
-- `D_FindIWAD` (function) `progs/doomgeneric/d_iwad.h:44` `char *D_FindIWAD(int mask, GameMission_t *mission);`
-- `D_FindAllIWADs` (function) `progs/doomgeneric/d_iwad.h:45` `const iwad_t **D_FindAllIWADs(int mask);`
-- `D_SaveGameIWADName` (function) `progs/doomgeneric/d_iwad.h:46` `char *D_SaveGameIWADName(GameMission_t gamemission);`
-- `D_SuggestIWADName` (function) `progs/doomgeneric/d_iwad.h:47` `char *D_SuggestIWADName(GameMission_t mission, GameMode_t mode);`
-- `D_SuggestGameName` (function) `progs/doomgeneric/d_iwad.h:48` `char *D_SuggestGameName(GameMission_t mission, GameMode_t mode);`
-- `D_CheckCorrectIWAD` (function) `progs/doomgeneric/d_iwad.h:49` `void D_CheckCorrectIWAD(GameMission_t mission);`
-
-## progs/doomgeneric/d_loop.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_loop.h`, `progs/doomgeneric/d_ticcmd.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_fixed.h`, `progs/doomgeneric/net_client.h`, `progs/doomgeneric/net_gui.h`, `progs/doomgeneric/net_io.h`, `progs/doomgeneric/net_loop.h`, `progs/doomgeneric/net_query.h`, `progs/doomgeneric/net_sdl.h`, `progs/doomgeneric/net_server.h`
-- `GetAdjustedTime` (function) `progs/doomgeneric/d_loop.c:119` `static int GetAdjustedTime(void)`
-- `BuildNewTic` (function) `progs/doomgeneric/d_loop.c:136` `static boolean BuildNewTic(void)`
-- `NetUpdate` (function) `progs/doomgeneric/d_loop.c:203` `void NetUpdate (void)`
-- `D_Disconnected` (function) `progs/doomgeneric/d_loop.c:252` `static void D_Disconnected(void)`
-- `D_ReceiveTic` (function) `progs/doomgeneric/d_loop.c:271` `void D_ReceiveTic(ticcmd_t *ticcmds, boolean *players_mask)`
-- `D_StartGameLoop` (function) `progs/doomgeneric/d_loop.c:305` `void D_StartGameLoop(void)`
-- `BlockUntilStart` (function) `progs/doomgeneric/d_loop.c:315` `static void BlockUntilStart(net_gamesettings_t *settings,
-                            netgame_sta...`
-- `D_StartNetGame` (function) `progs/doomgeneric/d_loop.c:340` `void D_StartNetGame(net_gamesettings_t *settings,
-                    netgame_startup_callback_t ...`
-- `D_InitNetGame` (function) `progs/doomgeneric/d_loop.c:452` `boolean D_InitNetGame(net_connect_data_t *connect_data)`
-- `D_QuitNetGame` (function) `progs/doomgeneric/d_loop.c:560` `void D_QuitNetGame (void)` -- D_QuitNetGame Called before quitting to leave a net game without hanging the other players
-- `GetLowTic` (function) `progs/doomgeneric/d_loop.c:568` `static int GetLowTic(void)`
-- `OldNetSync` (function) `progs/doomgeneric/d_loop.c:591` `static void OldNetSync(void)`
-- `PlayersInGame` (function) `progs/doomgeneric/d_loop.c:642` `static boolean PlayersInGame(void)`
-- `TicdupSquash` (function) `progs/doomgeneric/d_loop.c:672` `static void TicdupSquash(ticcmd_set_t *set)`
-- `SinglePlayerClear` (function) `progs/doomgeneric/d_loop.c:689` `static void SinglePlayerClear(ticcmd_set_t *set)`
-- `TryRunTics` (function) `progs/doomgeneric/d_loop.c:706` `void TryRunTics (void)`
-- `D_RegisterLoopCallbacks` (function) `progs/doomgeneric/d_loop.c:822` `void D_RegisterLoopCallbacks(loop_interface_t *i)`
-
-## progs/doomgeneric/d_loop.h
-Depends on: `progs/doomgeneric/net_defs.h`
-Imported by: `progs/doomgeneric/d_loop.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/r_main.c`
-- `D_RegisterLoopCallbacks` (function) `progs/doomgeneric/d_loop.h:52` `void D_RegisterLoopCallbacks(loop_interface_t *i);` -- Register callback functions for the main loop code to use.
-- `NetUpdate` (function) `progs/doomgeneric/d_loop.h:55` `void NetUpdate (void);` -- Create any new ticcmds and broadcast to other players.
-- `D_QuitNetGame` (function) `progs/doomgeneric/d_loop.h:59` `void D_QuitNetGame (void);` -- Broadcasts special packets to other players to notify of game exit
-- `TryRunTics` (function) `progs/doomgeneric/d_loop.h:62` `void TryRunTics (void);` -- ? how many ticks to run?
-- `D_StartGameLoop` (function) `progs/doomgeneric/d_loop.h:65` `void D_StartGameLoop(void);` -- Called at start of game loop to initialize timers
-- `D_StartNetGame` (function) `progs/doomgeneric/d_loop.h:74` `void D_StartNetGame(net_gamesettings_t *settings, netgame_startup_callback_t callback);`
-
-## progs/doomgeneric/d_main.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/f_finale.h`, `progs/doomgeneric/f_wipe.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_endoom.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/net_client.h`, `progs/doomgeneric/net_dedicated.h`, `progs/doomgeneric/net_query.h`, `progs/doomgeneric/p_saveg.h`, `progs/doomgeneric/p_setup.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/statdump.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_main.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/wi_stuff.h`, `progs/doomgeneric/z_zone.h`
-- `D_ConnectNetGame` (function) `progs/doomgeneric/d_main.c:131` `void D_ConnectNetGame(void);`
-- `D_CheckNetGame` (function) `progs/doomgeneric/d_main.c:132` `void D_CheckNetGame(void);`
-- `D_ProcessEvents` (function) `progs/doomgeneric/d_main.c:139` `void D_ProcessEvents (void)` -- D_ProcessEvents Send all the events of the given timestamp down the responder chain
-- `R_ExecuteSetViewSize` (function) `progs/doomgeneric/d_main.c:167` `void R_ExecuteSetViewSize (void);`
-- `D_Display` (function) `progs/doomgeneric/d_main.c:169` `void D_Display (void)`
-- `D_BindVariables` (function) `progs/doomgeneric/d_main.c:335` `void D_BindVariables(void)`
-- `D_GrabMouseCallback` (function) `progs/doomgeneric/d_main.c:388` `boolean D_GrabMouseCallback(void)`
-- `D_DoomLoop` (function) `progs/doomgeneric/d_main.c:408` `void D_DoomLoop (void)` -- D_DoomLoop
-- `D_PageTicker` (function) `progs/doomgeneric/d_main.c:490` `void D_PageTicker (void)` -- D_PageTicker Handles timing for warped projection
-- `D_PageDrawer` (function) `progs/doomgeneric/d_main.c:501` `void D_PageDrawer (void)` -- D_PageDrawer
-- `D_AdvanceDemo` (function) `progs/doomgeneric/d_main.c:511` `void D_AdvanceDemo (void)` -- D_AdvanceDemo Called after each demo or intro demosequence finishes
-- `D_DoAdvanceDemo` (function) `progs/doomgeneric/d_main.c:521` `void D_DoAdvanceDemo (void)` -- This cycles through the demo sequences.
-- `D_StartTitle` (function) `progs/doomgeneric/d_main.c:609` `void D_StartTitle (void)` -- D_StartTitle
-- `GetGameName` (function) `progs/doomgeneric/d_main.c:658` `static char *GetGameName(char *gamename)`
-- `SetMissionForPackName` (function) `progs/doomgeneric/d_main.c:701` `static void SetMissionForPackName(char *pack_name)`
-- `D_IdentifyVersion` (function) `progs/doomgeneric/d_main.c:737` `void D_IdentifyVersion(void)`
-- `D_SetGameDescription` (function) `progs/doomgeneric/d_main.c:820` `void D_SetGameDescription(void)`
-- `D_AddFile` (function) `progs/doomgeneric/d_main.c:883` `static boolean D_AddFile(char *filename)`
-- `PrintDehackedBanners` (function) `progs/doomgeneric/d_main.c:918` `void PrintDehackedBanners(void)`
-- `InitGameVersion` (function) `progs/doomgeneric/d_main.c:963` `static void InitGameVersion(void)`
-- `PrintGameVersion` (function) `progs/doomgeneric/d_main.c:1065` `void PrintGameVersion(void)`
-- `D_Endoom` (function) `progs/doomgeneric/d_main.c:1082` `static void D_Endoom(void)`
-- `LoadIwadDeh` (function) `progs/doomgeneric/d_main.c:1105` `static void LoadIwadDeh(void)` -- if ORIGCODE Load dehacked patches needed for certain IWADs.
-- `D_DoomMain` (function) `progs/doomgeneric/d_main.c:1178` `void D_DoomMain (void)` -- D_DoomMain
-
-## progs/doomgeneric/d_main.h
-Depends on: `progs/doomgeneric/doomdef.h`
-Imported by: `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/f_finale.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/i_video.c`, `progs/doomgeneric/m_menu.c`
-- `D_ProcessEvents` (function) `progs/doomgeneric/d_main.h:30` `void D_ProcessEvents (void);`
-- `D_PageTicker` (function) `progs/doomgeneric/d_main.h:36` `void D_PageTicker (void);` -- BASE LEVEL
-- `D_PageDrawer` (function) `progs/doomgeneric/d_main.h:37` `void D_PageDrawer (void);`
-- `D_AdvanceDemo` (function) `progs/doomgeneric/d_main.h:38` `void D_AdvanceDemo (void);`
-- `D_DoAdvanceDemo` (function) `progs/doomgeneric/d_main.h:39` `void D_DoAdvanceDemo (void);`
-- `D_StartTitle` (function) `progs/doomgeneric/d_main.h:40` `void D_StartTitle (void);`
-
-## progs/doomgeneric/d_mode.c
-Depends on: `progs/doomgeneric/d_mode.h`, `progs/doomgeneric/doomtype.h`
-- `D_ValidGameMode` (function) `progs/doomgeneric/d_mode.c:50` `boolean D_ValidGameMode(GameMission_t mission, GameMode_t mode)`
-- `D_ValidEpisodeMap` (function) `progs/doomgeneric/d_mode.c:65` `boolean D_ValidEpisodeMap(GameMission_t mission, GameMode_t mode,
-                          int e...`
-- `D_GetNumEpisodes` (function) `progs/doomgeneric/d_mode.c:103` `int D_GetNumEpisodes(GameMission_t mission, GameMode_t mode)`
-- `D_ValidGameVersion` (function) `progs/doomgeneric/d_mode.c:135` `boolean D_ValidGameVersion(GameMission_t mission, GameVersion_t version)`
-- `D_IsEpisodeMap` (function) `progs/doomgeneric/d_mode.c:161` `boolean D_IsEpisodeMap(GameMission_t mission)`
-- `D_GameMissionString` (function) `progs/doomgeneric/d_mode.c:182` `char *D_GameMissionString(GameMission_t mission)`
-
-## progs/doomgeneric/d_mode.h
-Depends on: `progs/doomgeneric/doomtype.h`
-Imported by: `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_mode.c`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/statdump.c`, `progs/doomgeneric/w_wad.h`
-- `D_GetNumEpisodes` (function) `progs/doomgeneric/d_mode.h:93` `int D_GetNumEpisodes(GameMission_t mission, GameMode_t mode);`
-- `D_GameMissionString` (function) `progs/doomgeneric/d_mode.h:95` `char *D_GameMissionString(GameMission_t mission);`
-
-## progs/doomgeneric/d_net.c
-Depends on: `progs/doomgeneric/d_loop.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_checksum.h`, `progs/doomgeneric/w_wad.h`
-- `PlayerQuitGame` (function) `progs/doomgeneric/d_net.c:45` `static void PlayerQuitGame(player_t *player)`
-- `RunTic` (function) `progs/doomgeneric/d_net.c:71` `static void RunTic(ticcmd_t *cmds, boolean *ingame)`
-- `LoadGameSettings` (function) `progs/doomgeneric/d_net.c:108` `static void LoadGameSettings(net_gamesettings_t *settings)`
-- `SaveGameSettings` (function) `progs/doomgeneric/d_net.c:139` `static void SaveGameSettings(net_gamesettings_t *settings)`
-- `InitConnectData` (function) `progs/doomgeneric/d_net.c:159` `static void InitConnectData(net_connect_data_t *connect_data)`
-- `D_ConnectNetGame` (function) `progs/doomgeneric/d_net.c:215` `void D_ConnectNetGame(void)`
-- `D_CheckNetGame` (function) `progs/doomgeneric/d_net.c:240` `void D_CheckNetGame (void)` -- D_CheckNetGame Works out player numbers among the net participants
-
-## progs/doomgeneric/deh_main.h
-Depends on: `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/sha1.h`
-Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/f_finale.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/hu_stuff.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/p_doors.c`, `progs/doomgeneric/p_inter.c`, `progs/doomgeneric/p_saveg.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/p_switch.c`, `progs/doomgeneric/r_data.c`, `progs/doomgeneric/r_draw.c`, `progs/doomgeneric/r_things.c`, `progs/doomgeneric/st_lib.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/wi_stuff.c`
-- `DEH_ParseCommandLine` (function) `progs/doomgeneric/deh_main.h:33` `void DEH_ParseCommandLine(void);`
-- `DEH_LoadFile` (function) `progs/doomgeneric/deh_main.h:34` `int DEH_LoadFile(char *filename);`
-- `DEH_LoadLump` (function) `progs/doomgeneric/deh_main.h:35` `int DEH_LoadLump(int lumpnum, boolean allow_long, boolean allow_error);`
-- `DEH_LoadLumpByName` (function) `progs/doomgeneric/deh_main.h:36` `int DEH_LoadLumpByName(char *name, boolean allow_long, boolean allow_error);`
-- `DEH_Checksum` (function) `progs/doomgeneric/deh_main.h:40` `void DEH_Checksum(sha1_digest_t digest);`
-
-## progs/doomgeneric/deh_str.h
-Depends on: `progs/doomgeneric/doomfeatures.h`
-Imported by: `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/m_misc.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/v_video.c`
-- `DEH_String` (function) `progs/doomgeneric/deh_str.h:29` `char *DEH_String(char *s);`
-- `DEH_printf` (function) `progs/doomgeneric/deh_str.h:30` `void DEH_printf(char *fmt, ...);`
-- `DEH_fprintf` (function) `progs/doomgeneric/deh_str.h:31` `void DEH_fprintf(FILE *fstream, char *fmt, ...);`
-- `DEH_snprintf` (function) `progs/doomgeneric/deh_str.h:32` `void DEH_snprintf(char *buffer, size_t len, char *fmt, ...);`
-- `DEH_AddStringReplacement` (function) `progs/doomgeneric/deh_str.h:33` `void DEH_AddStringReplacement(char *from_text, char *to_text);`
-
-## progs/doomgeneric/doom.h
-- `D_DoomMain` (function) `progs/doomgeneric/doom.h:28` `void D_DoomMain (void);`
-
-## progs/doomgeneric/doomgeneric.c
-Depends on: `progs/doomgeneric/doomgeneric.h`
-- `dg_Create` (function) `progs/doomgeneric/doomgeneric.c:6` `void dg_Create()`
-
-## progs/doomgeneric/doomgeneric.h
-Imported by: `progs/doomgeneric/doomgeneric.c`, `progs/doomgeneric/doomgeneric_minios.c`, `progs/doomgeneric/doomgeneric_sdl.c`, `progs/doomgeneric/doomgeneric_soso.c`, `progs/doomgeneric/doomgeneric_sosox.c`, `progs/doomgeneric/doomgeneric_win.c`, `progs/doomgeneric/doomgeneric_xlib.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_minios_sound.c`, `progs/doomgeneric/i_timer.c`, `progs/doomgeneric/i_video.c`
-- `DG_Init` (function) `progs/doomgeneric/doomgeneric.h:14` `void DG_Init();`
-- `DG_DrawFrame` (function) `progs/doomgeneric/doomgeneric.h:15` `void DG_DrawFrame();`
-- `DG_SleepMs` (function) `progs/doomgeneric/doomgeneric.h:16` `void DG_SleepMs(uint32_t ms);`
-- `DG_GetTicksMs` (function) `progs/doomgeneric/doomgeneric.h:17` `uint32_t DG_GetTicksMs();`
-- `DG_GetKey` (function) `progs/doomgeneric/doomgeneric.h:18` `int DG_GetKey(int* pressed, unsigned char* key);`
-- `DG_SetWindowTitle` (function) `progs/doomgeneric/doomgeneric.h:19` `void DG_SetWindowTitle(const char * title);`
-
-## progs/doomgeneric/doomgeneric_minios.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/s_sound.h`, `progs/minios_abi.h`
-- `MINIOS_DOOM_BACKBUF_ADDR` (function) `progs/doomgeneric/doomgeneric_minios.c:4` `* MINIOS_DOOM_BACKBUF_ADDR (minios_abi.h);`
-- `mini_parse_autoframes` (function) `progs/doomgeneric/doomgeneric_minios.c:24` `static void mini_parse_autoframes(int argc, char **argv)`
-- `mini_parse_windowed` (function) `progs/doomgeneric/doomgeneric_minios.c:43` `static void mini_parse_windowed(int argc, char **argv)`
-- `sys_time_ms` (function) `progs/doomgeneric/doomgeneric_minios.c:56` `static long sys_time_ms(void)`
-- `sys_kbd` (function) `progs/doomgeneric/doomgeneric_minios.c:61` `static long sys_kbd(void)`
-- `sys_palette` (function) `progs/doomgeneric/doomgeneric_minios.c:66` `static long sys_palette(const unsigned char *pal)`
-- `sys_kbd_raw` (function) `progs/doomgeneric/doomgeneric_minios.c:71` `static long sys_kbd_raw(int on)`
-- `sys_vga_mode` (function) `progs/doomgeneric/doomgeneric_minios.c:76` `static long sys_vga_mode(int on)`
-- `sys_gfx_zoom` (function) `progs/doomgeneric/doomgeneric_minios.c:81` `static long sys_gfx_zoom(long mode)`
-- `sys_doom_frame` (function) `progs/doomgeneric/doomgeneric_minios.c:86` `static long sys_doom_frame(void)`
-- `load_vga_palette` (function) `progs/doomgeneric/doomgeneric_minios.c:110` `static void load_vga_palette(void)`
-- `scancode_to_doom` (function) `progs/doomgeneric/doomgeneric_minios.c:123` `static unsigned char scancode_to_doom(unsigned char raw)`
-- `kbd_enqueue` (function) `progs/doomgeneric/doomgeneric_minios.c:182` `static void kbd_enqueue(unsigned char doom_key, int pressed)`
-- `kbd_poll` (function) `progs/doomgeneric/doomgeneric_minios.c:189` `static void kbd_poll(void)`
-- `DG_Init` (function) `progs/doomgeneric/doomgeneric_minios.c:232` `void DG_Init(void)`
-- `DG_DrawFrame` (function) `progs/doomgeneric/doomgeneric_minios.c:243` `void DG_DrawFrame(void)`
-- `DG_SleepMs` (function) `progs/doomgeneric/doomgeneric_minios.c:274` `void DG_SleepMs(uint32_t ms)`
-- `DG_GetTicksMs` (function) `progs/doomgeneric/doomgeneric_minios.c:280` `uint32_t DG_GetTicksMs(void)`
-- `DG_GetKey` (function) `progs/doomgeneric/doomgeneric_minios.c:284` `int DG_GetKey(int *pressed, unsigned char *key)`
-- `DG_SetWindowTitle` (function) `progs/doomgeneric/doomgeneric_minios.c:295` `void DG_SetWindowTitle(const char *title)`
-
-## progs/doomgeneric/doomgeneric_sdl.c
-Depends on: `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/m_argv.h`, `progs/pokemon/minios_stubs/SDL.h`
-- `convertToDoomKey` (function) `progs/doomgeneric/doomgeneric_sdl.c:23` `static unsigned char convertToDoomKey(unsigned int key)`
-- `addKeyToQueue` (function) `progs/doomgeneric/doomgeneric_sdl.c:63` `static void addKeyToQueue(int pressed, unsigned int keyCode)`
-- `handleKeyInput` (function) `progs/doomgeneric/doomgeneric_sdl.c:72` `static void handleKeyInput()`
-- `DG_Init` (function) `progs/doomgeneric/doomgeneric_sdl.c:93` `void DG_Init()`
-- `DG_DrawFrame` (function) `progs/doomgeneric/doomgeneric_sdl.c:112` `void DG_DrawFrame()`
-- `DG_SleepMs` (function) `progs/doomgeneric/doomgeneric_sdl.c:123` `void DG_SleepMs(uint32_t ms)`
-- `DG_GetTicksMs` (function) `progs/doomgeneric/doomgeneric_sdl.c:128` `uint32_t DG_GetTicksMs()`
-- `DG_GetKey` (function) `progs/doomgeneric/doomgeneric_sdl.c:133` `int DG_GetKey(int* pressed, unsigned char* doomKey)`
-- `DG_SetWindowTitle` (function) `progs/doomgeneric/doomgeneric_sdl.c:152` `void DG_SetWindowTitle(const char * title)`
-
-## progs/doomgeneric/doomgeneric_soso.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/m_argv.h`
-- `convertToDoomKey` (function) `progs/doomgeneric/doomgeneric_soso.c:43` `static unsigned char convertToDoomKey(unsigned char scancode)`
-- `addKeyToQueue` (function) `progs/doomgeneric/doomgeneric_soso.c:92` `static void addKeyToQueue(int pressed, unsigned char keyCode)`
-- `disableRawMode` (function) `progs/doomgeneric/doomgeneric_soso.c:108` `void disableRawMode()`
-- `enableRawMode` (function) `progs/doomgeneric/doomgeneric_soso.c:114` `void enableRawMode()`
-- `DG_Init` (function) `progs/doomgeneric/doomgeneric_soso.c:124` `void DG_Init()`
-- `handleKeyInput` (function) `progs/doomgeneric/doomgeneric_soso.c:186` `static void handleKeyInput()`
-- `DG_DrawFrame` (function) `progs/doomgeneric/doomgeneric_soso.c:214` `void DG_DrawFrame()`
-- `DG_SleepMs` (function) `progs/doomgeneric/doomgeneric_soso.c:227` `void DG_SleepMs(uint32_t ms)`
-- `DG_GetTicksMs` (function) `progs/doomgeneric/doomgeneric_soso.c:232` `uint32_t DG_GetTicksMs()`
-- `DG_GetKey` (function) `progs/doomgeneric/doomgeneric_soso.c:237` `int DG_GetKey(int* pressed, unsigned char* doomKey)`
-- `DG_SetWindowTitle` (function) `progs/doomgeneric/doomgeneric_soso.c:258` `void DG_SetWindowTitle(const char * title)`
-
-## progs/doomgeneric/doomgeneric_sosox.c
-Depends on: `kernel/string.c`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/m_argv.h`
-- `convert_to_doom_key` (function) `progs/doomgeneric/doomgeneric_sosox.c:39` `static unsigned char convert_to_doom_key(unsigned char scancode)`
-- `add_key_to_queue` (function) `progs/doomgeneric/doomgeneric_sosox.c:88` `static void add_key_to_queue(int pressed, unsigned char key_code)`
-- `disable_raw_mode` (function) `progs/doomgeneric/doomgeneric_sosox.c:102` `void disable_raw_mode()`
-- `enable_raw_mode` (function) `progs/doomgeneric/doomgeneric_sosox.c:107` `void enable_raw_mode()`
-- `DG_Init` (function) `progs/doomgeneric/doomgeneric_sosox.c:117` `void DG_Init()`
-- `handle_key_input` (function) `progs/doomgeneric/doomgeneric_sosox.c:159` `static void handle_key_input()`
-- `DG_DrawFrame` (function) `progs/doomgeneric/doomgeneric_sosox.c:187` `void DG_DrawFrame()`
-- `DG_SleepMs` (function) `progs/doomgeneric/doomgeneric_sosox.c:225` `void DG_SleepMs(uint32_t ms)`
-- `DG_GetTicksMs` (function) `progs/doomgeneric/doomgeneric_sosox.c:230` `uint32_t DG_GetTicksMs()`
-- `DG_GetKey` (function) `progs/doomgeneric/doomgeneric_sosox.c:235` `int DG_GetKey(int* pressed, unsigned char* doomKey)`
-- `DG_SetWindowTitle` (function) `progs/doomgeneric/doomgeneric_sosox.c:256` `void DG_SetWindowTitle(const char * title)`
-
-## progs/doomgeneric/doomgeneric_win.c
-Depends on: `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`
-- `convertToDoomKey` (function) `progs/doomgeneric/doomgeneric_win.c:20` `static unsigned char convertToDoomKey(unsigned char key)`
-- `addKeyToQueue` (function) `progs/doomgeneric/doomgeneric_win.c:59` `static void addKeyToQueue(int pressed, unsigned char keyCode)`
-- `wndProc` (function) `progs/doomgeneric/doomgeneric_win.c:70` `static LRESULT CALLBACK wndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)`
-- `DG_Init` (function) `progs/doomgeneric/doomgeneric_win.c:95` `void DG_Init()`
-- `DG_DrawFrame` (function) `progs/doomgeneric/doomgeneric_win.c:146` `void DG_DrawFrame()`
-- `DG_SleepMs` (function) `progs/doomgeneric/doomgeneric_win.c:162` `void DG_SleepMs(uint32_t ms)`
-- `DG_GetTicksMs` (function) `progs/doomgeneric/doomgeneric_win.c:167` `uint32_t DG_GetTicksMs()`
-- `DG_GetKey` (function) `progs/doomgeneric/doomgeneric_win.c:172` `int DG_GetKey(int* pressed, unsigned char* doomKey)`
-- `DG_SetWindowTitle` (function) `progs/doomgeneric/doomgeneric_win.c:193` `void DG_SetWindowTitle(const char * title)`
-
-## progs/doomgeneric/doomgeneric_xlib.c
-Depends on: `kernel/string.c`, `kernel/time.c`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`
-- `convertToDoomKey` (function) `progs/doomgeneric/doomgeneric_xlib.c:27` `static unsigned char convertToDoomKey(unsigned int key)`
-- `addKeyToQueue` (function) `progs/doomgeneric/doomgeneric_xlib.c:68` `static void addKeyToQueue(int pressed, unsigned int keyCode)`
-- `DG_Init` (function) `progs/doomgeneric/doomgeneric_xlib.c:79` `void DG_Init()`
-- `DG_DrawFrame` (function) `progs/doomgeneric/doomgeneric_xlib.c:127` `void DG_DrawFrame()`
-- `DG_SleepMs` (function) `progs/doomgeneric/doomgeneric_xlib.c:172` `void DG_SleepMs(uint32_t ms)`
-- `DG_GetTicksMs` (function) `progs/doomgeneric/doomgeneric_xlib.c:177` `uint32_t DG_GetTicksMs()`
-- `DG_GetKey` (function) `progs/doomgeneric/doomgeneric_xlib.c:187` `int DG_GetKey(int* pressed, unsigned char* doomKey)`
-- `DG_SetWindowTitle` (function) `progs/doomgeneric/doomgeneric_xlib.c:208` `void DG_SetWindowTitle(const char * title)`
-
-## progs/doomgeneric/dummy.c
-Depends on: `progs/doomgeneric/doomtype.h`
-- `I_InitTimidityConfig` (function) `progs/doomgeneric/dummy.c:43` `void I_InitTimidityConfig(void)`
-
-## progs/doomgeneric/f_finale.c
-Depends on: `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/r_state.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
-- `F_StartFinale` (function) `progs/doomgeneric/f_finale.c:108` `void F_StartFinale (void)` -- F_StartFinale
-- `F_Responder` (function) `progs/doomgeneric/f_finale.c:160` `boolean F_Responder (event_t *event)`
-- `F_Ticker` (function) `progs/doomgeneric/f_finale.c:172` `void F_Ticker (void)` -- F_Ticker
-- `F_TextWrite` (function) `progs/doomgeneric/f_finale.c:227` `void F_TextWrite (void)`
-- `F_StartCast` (function) `progs/doomgeneric/f_finale.c:340` `void F_StartCast (void)` -- F_StartCast
-- `F_CastTicker` (function) `progs/doomgeneric/f_finale.c:358` `void F_CastTicker (void)` -- F_CastTicker
-- `F_CastResponder` (function) `progs/doomgeneric/f_finale.c:465` `boolean F_CastResponder (event_t* ev)`
-- `F_CastPrint` (function) `progs/doomgeneric/f_finale.c:486` `void F_CastPrint (char* text)`
-- `F_CastDrawer` (function) `progs/doomgeneric/f_finale.c:541` `void F_CastDrawer (void)`
-- `F_DrawPatchCol` (function) `progs/doomgeneric/f_finale.c:572` `void
-F_DrawPatchCol
-( int		x,
-  patch_t*	patch,
-  int		col )`
-- `F_BunnyScroll` (function) `progs/doomgeneric/f_finale.c:606` `void F_BunnyScroll (void)` -- F_BunnyScroll
-- `F_ArtScreenDrawer` (function) `progs/doomgeneric/f_finale.c:661` `static void F_ArtScreenDrawer(void)`
-- `F_Drawer` (function) `progs/doomgeneric/f_finale.c:702` `void F_Drawer (void)` -- F_Drawer
+## mcp/mutate_mcp.sh
+- `run_one` (function) `mcp/mutate_mcp.sh:116` -- Each mutant runs the suite in its own directory with its own pid file and addon state, so the runs are independent...
 
 
 Next: [API_p12.md](API_p12.md)

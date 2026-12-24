@@ -380,7 +380,7 @@ Restores the saved registers, rflags, blocked mask and stack pointer; the saved 
 
 **Returns:** `long`
 
-*Calls:* [`signal_rflags_restore`](headers.ksignal.h.md#signal_rflags_restore), [`signal_set_normalize`](headers.ksignal.h.md#signal_set_normalize), [`proc_get`](headers.sched.h.md#proc_get), [`syscall_frame_current`](headers.sched.h.md#syscall_frame_current)
+*Calls:* [`arch_fpu_restore`](headers.arch.x86.cpu_ops.h.md#arch_fpu_restore), [`signal_rflags_restore`](headers.ksignal.h.md#signal_rflags_restore), [`signal_set_normalize`](headers.ksignal.h.md#signal_set_normalize), [`proc_get`](headers.sched.h.md#proc_get), [`syscall_frame_current`](headers.sched.h.md#syscall_frame_current)
 
 ---
 

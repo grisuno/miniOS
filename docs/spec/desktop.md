@@ -65,6 +65,8 @@ native 320x200 instead of stealing the whole display.
   '\r' snaps the view back to live. Moving, snapping and resizing therefore
   never lose the prompt or the half-typed line: both are re-rendered from
   the logical buffer at the new position and size.
+- **Wheel sign:** everywhere in the system one step up is -1 and one step
+  down is +1. Nuklear wants the opposite, so its port negates it.
 - **Mouse over the terminal (vga_fb.c):** the wheel scrolls the scrollback
   of the focused terminal in `wm_event_config_t.wheel_step` (3) row steps
   and never while the graphics window holds the focus (a focused app reads
@@ -448,6 +450,11 @@ framebuffer is not.
   fills whole runs, the wallpaper is cached in the framebuffer's native
   pixel format and repaints as one row copy per scanline, and bulk copies
   use `rep movsq`/`stosq` (an eighth of the iterations under TCG).
+- **A program that shrinks its surface** uncovers desktop: when the new frame
+  does not cover the previous one (`wm_gfxview_covers`), that present repaints
+  the desktop, or the larger window would stay painted around it (FreeDom
+  leaving F11). Proof: `make test-wm` and the "no remains" checks of
+  `tools/test_gui_freedom.py`.
 - **Animated transitions (`gfx_animate`, `wm_gfxview_ease`):** a
   graphics view change (fullscreen on/off, tile, snap, reset, minimize
   into the taskbar button, restore out of it) glides between the old and
@@ -669,6 +676,75 @@ framebuffer is not.
     the host compiler (the piano then spams `READ: EFAULT` over its
     window); `git checkout -- progs/bin` and `touch progs/bin/*` before the
     final `make` keeps the committed binaries.
+
+### Interface font (`kernel/ui_font.c`, `tools/mk_ui_font.py`)
+Titles, taskbar, dock, menus and Nuklear programs use one proportional,
+antialiased font: `etc/ui.fnt`, 8-bit coverage glyphs rasterized on the host
+from DejaVu Sans. The loader checks magic, sizes and every glyph extent before
+use; without a valid file every caller falls back to the 8x8 terminal font.
+
+### Terminal font
+Terminal cells are 8x16, drawn from `etc/term.fnt`: DejaVu Sans Mono in the same
+format, every glyph exactly one cell (`mk_ui_font.py --cell 8x16`). A file with
+any other cell is refused. Characters it lacks, box drawing among them, and
+8-bit displays use the 8x8 glyphs at double height, which keeps lines joined.
+`terminal_font small` returns to 8x8 cells. `term_ch` is the row height and the
+vertical step of terminal windows; nothing else may assume a row height.
+
+### Bars
+Title bars are 16 px (`TITLE_H`), the taskbar 24 px (`TASKBAR_H`). The taskbar
+holds the Start button, one button per terminal, one per running graphics
+program with its icon, then theme, keyboard layout, volume and clock. It is
+refreshed on the desktop tick whether or not a pointer exists.
+
+### Start menu (`kernel/startmenu.c`, `headers/startmenu_model.h`)
+- Opened by the Start button, by a tap of the Super key (press and release with
+  no key between) and by `wm menu [toggle]`; closed by Esc, by a click outside
+  and by launching.
+- Entries come from `etc/startmenu`, `category|name|icon|command` per line. The
+  parser bounds every field and skips malformed lines; the file is data and the
+  command runs through the same launcher as a dock icon.
+- Typing filters by name and category, arrows and wheel move, Enter launches.
+  The footer opens Settings, restarts or powers off.
+- While it is open the menu owns the keyboard, and presenting programs and
+  terminal repaint are held so nothing draws over it.
+- `make test-startmenu` covers parser, filter and layout.
+
+### Settings (`kernel/settings.c`, `headers/settings_model.h`, `progs/settings`)
+One table (`set_defs`) defines key, type, range and default of every option;
+the shell (`set`, `set KEY VALUE`), the Settings window and the file loader all
+go through it, so a value is validated once and in one place.
+
+| Key | Values |
+|-----|--------|
+| `resolution` | `auto` or a listed `WxH`; takes effect at the next boot |
+| `theme`, `wallpaper`, `effects`, `dock`, `profile_card`, `layout` | desktop look |
+| `terminal_font` | `large` (8x16, smooth) or `small` (8x8) |
+| `terminal_color` | `green`, `white`, `amber`, `blue` |
+| `terminal_size` | size terminals open with, cut to the screen |
+| `keyboard`, `mouse_speed`, `volume` | input and sound |
+| `left_handed`, `natural_scroll` | swap the mouse buttons, reverse the wheel; every mouse driver passes through `settings_pointer_buttons` and `settings_pointer_wheel` |
+| `name_server` | `auto` (from the network) or a public one |
+| `clock_24h`, `clock_seconds`, `clock_date`, `utc_offset` | clock; the date follows the offset across midnight |
+
+Changes apply at once and are saved to `etc/settings.conf` on MiniFS through a
+temporary file and a rename, so a power cut leaves the old or the new file. A
+line that does not validate is ignored. Without MiniFS settings last until
+power-off. Programs use syscall 340 (`kernel.md`). Tests: `make test-settings`,
+`settings --selftest`.
+
+### Damage tracking in the graphics window
+A present compares the new RGB frame with the kept one and repaints only the
+rows that changed; an identical frame costs no framebuffer write. The rows under
+the pointer are painted last, between its erase and redraw, so it does not
+flicker. Every 50 ticks the whole window is repainted to heal foreign drawing.
+Palette sources and effects use the full path.
+
+### Display resolution
+The kernel has its own view of the whole framebuffer (`fb_va`, up to 64 MB,
+write-combining); programs keep the fixed 4 MB window of the ABI. `resolution`
+is applied through the DISPI registers (`arch/x86/bochs_vbe.c`: QEMU, Bochs,
+VirtualBox). Elsewhere the firmware's mode stays.
 
 ### Desktop GUI harness (`tools/minios_gui.py`)
 

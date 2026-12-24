@@ -1,13 +1,13 @@
 # `boot/uefi_stub.c`
 
-> Source: [boot/uefi_stub.c:1](../../boot/uefi_stub.c#L1) | language `c` | coverage 7.0% | [API index](../index.md)
+> Source: [boot/uefi_stub.c:1](../../boot/uefi_stub.c#L1) | language `c` | coverage 13.3% | [API index](../index.md)
 
 ## Contents
 
 - **Structs:** [`efi_table_header`](#efi_table_header), [`efi_input_key`](#efi_input_key), [`efi_simple_text_output`](#efi_simple_text_output), [`efi_pixel_bitmask`](#efi_pixel_bitmask), [`efi_gop_mode_info`](#efi_gop_mode_info), [`efi_gop_mode`](#efi_gop_mode), [`efi_gop`](#efi_gop), [`efi_mem_desc`](#efi_mem_desc), [`efi_boot_services`](#efi_boot_services), [`efi_config_table`](#efi_config_table), [`efi_system_table`](#efi_system_table), [`efi_block_io`](#efi_block_io), [`efi_block_media`](#efi_block_media), [`efi_loaded_image`](#efi_loaded_image), [`efi_file`](#efi_file), [`efi_sfs`](#efi_sfs)
-- **Type Aliases:** [`u64`](#u64), [`u32`](#u32), [`u16`](#u16), [`u8`](#u8), [`efi_status`](#efi_status), [`efi_physical_addr`](#efi_physical_addr), [`efi_virtual_addr`](#efi_virtual_addr), [`efi_simple_text_output`](#efi_simple_text_output), [`efi_gop`](#efi_gop), [`efi_file`](#efi_file)
+- **Type Aliases:** [`u64`](#u64), [`u32`](#u32), [`u16`](#u16), [`u8`](#u8), [`uintn`](#uintn), [`efi_status`](#efi_status), [`efi_physical_addr`](#efi_physical_addr), [`efi_virtual_addr`](#efi_virtual_addr), [`efi_simple_text_output`](#efi_simple_text_output), [`efi_gop`](#efi_gop), [`efi_file`](#efi_file)
 - **Functions:** [`efi_main`](#efi_main)
-- **Macros:** [`EFIABI`](#efiabi), [`EFI_SUCCESS`](#efi_success), [`EFI_LOADER_DATA`](#efi_loader_data), [`EFI_FILE_MODE_READ`](#efi_file_mode_read), [`EFI_BUFFER_TOO_SMALL`](#efi_buffer_too_small), [`UEFI_KERNEL_MAX`](#uefi_kernel_max), [`UBOOT_LOW_PAGES`](#uboot_low_pages), [`UBOOT_KERN_PAGES`](#uboot_kern_pages), [`UBOOT_KERN_SPAN`](#uboot_kern_span), [`UBOOT_KERN_BASE`](#uboot_kern_base), [`UBOOT_TRAMP`](#uboot_tramp), [`TRAMP_LGDT_OFF`](#tramp_lgdt_off), [`TRAMP_LEN`](#tramp_len), [`UBOOT_GDT`](#uboot_gdt), [`UBOOT_GDT_DESC`](#uboot_gdt_desc)
+- **Macros:** [`EFIABI`](#efiabi), [`EFIABI`](#efiabi), [`EFI_SUCCESS`](#efi_success), [`COM1_POLLS`](#com1_polls), [`EFI_LOADER_DATA`](#efi_loader_data), [`EFI_FILE_MODE_READ`](#efi_file_mode_read), [`EFI_BUFFER_TOO_SMALL`](#efi_buffer_too_small), [`UEFI_KERNEL_MAX`](#uefi_kernel_max), [`UBOOT_LOW_START`](#uboot_low_start), [`UBOOT_LOW_END`](#uboot_low_end), [`UBOOT_EXIT_TRIES`](#uboot_exit_tries), [`UBOOT_MIN_W`](#uboot_min_w), [`UBOOT_MAX_W`](#uboot_max_w), [`GOP_FORMAT_BGR`](#gop_format_bgr), [`UBOOT_KERN_SPAN`](#uboot_kern_span), [`UBOOT_GDT`](#uboot_gdt)
 
 ## Type Diagram
 
@@ -22,6 +22,8 @@ classDiagram
     <<type_alias>> u16
     class u8
     <<type_alias>> u8
+    class uintn
+    <<type_alias>> uintn
     class efi_status
     <<type_alias>> efi_status
     class efi_physical_addr
@@ -60,8 +62,6 @@ classDiagram
     <<struct>> efi_block_media
     class efi_loaded_image
     <<struct>> efi_loaded_image
-    class efi_file
-    <<type_alias>> efi_file
 ```
 
 ## Call Graph
@@ -71,8 +71,8 @@ Solid arrows stay in this module, dashed arrows leave it.
 ```mermaid
 flowchart LR
     n_boot_uefi_stub_c__efi_main(["efi_main"])
-    n_tools_update_sources_py__GitResult_ok["update_sources.GitResult.ok"]
-    n_boot_uefi_stub_c__efi_main -.-> n_tools_update_sources_py__GitResult_ok
+    n_headers_arch_x86_boot_uefi_tramp_h__processor_ok["uefi_tramp.processor_ok"]
+    n_boot_uefi_stub_c__efi_main -.-> n_headers_arch_x86_boot_uefi_tramp_h__processor_ok
 ```
 
 ## Structs
@@ -81,7 +81,7 @@ flowchart LR
 
 ### `efi_table_header`
 
-`struct` | [boot/uefi_stub.c:47](../../boot/uefi_stub.c#L47)
+`struct` | [boot/uefi_stub.c:56](../../boot/uefi_stub.c#L56)
 
 ```c
 typedef struct
@@ -93,7 +93,7 @@ typedef struct
 
 ### `efi_input_key`
 
-`struct` | [boot/uefi_stub.c:55](../../boot/uefi_stub.c#L55)
+`struct` | [boot/uefi_stub.c:64](../../boot/uefi_stub.c#L64)
 
 ```c
 typedef struct
@@ -105,7 +105,7 @@ typedef struct
 
 ### `efi_simple_text_output`
 
-`struct` | [boot/uefi_stub.c:63](../../boot/uefi_stub.c#L63)
+`struct` | [boot/uefi_stub.c:72](../../boot/uefi_stub.c#L72)
 
 ```c
 struct efi_simple_text_output
@@ -117,7 +117,7 @@ struct efi_simple_text_output
 
 ### `efi_pixel_bitmask`
 
-`struct` | [boot/uefi_stub.c:76](../../boot/uefi_stub.c#L76)
+`struct` | [boot/uefi_stub.c:85](../../boot/uefi_stub.c#L85)
 
 ```c
 typedef struct
@@ -129,7 +129,7 @@ typedef struct
 
 ### `efi_gop_mode_info`
 
-`struct` | [boot/uefi_stub.c:83](../../boot/uefi_stub.c#L83)
+`struct` | [boot/uefi_stub.c:92](../../boot/uefi_stub.c#L92)
 
 ```c
 typedef struct
@@ -141,7 +141,7 @@ typedef struct
 
 ### `efi_gop_mode`
 
-`struct` | [boot/uefi_stub.c:92](../../boot/uefi_stub.c#L92)
+`struct` | [boot/uefi_stub.c:101](../../boot/uefi_stub.c#L101)
 
 ```c
 typedef struct
@@ -153,7 +153,7 @@ typedef struct
 
 ### `efi_gop`
 
-`struct` | [boot/uefi_stub.c:102](../../boot/uefi_stub.c#L102)
+`struct` | [boot/uefi_stub.c:111](../../boot/uefi_stub.c#L111)
 
 ```c
 struct efi_gop
@@ -165,7 +165,7 @@ struct efi_gop
 
 ### `efi_mem_desc`
 
-`struct` | [boot/uefi_stub.c:109](../../boot/uefi_stub.c#L109)
+`struct` | [boot/uefi_stub.c:119](../../boot/uefi_stub.c#L119)
 
 ```c
 typedef struct
@@ -177,7 +177,7 @@ typedef struct
 
 ### `efi_boot_services`
 
-`struct` | [boot/uefi_stub.c:117](../../boot/uefi_stub.c#L117)
+`struct` | [boot/uefi_stub.c:127](../../boot/uefi_stub.c#L127)
 
 ```c
 typedef struct
@@ -189,7 +189,7 @@ typedef struct
 
 ### `efi_config_table`
 
-`struct` | [boot/uefi_stub.c:175](../../boot/uefi_stub.c#L175)
+`struct` | [boot/uefi_stub.c:185](../../boot/uefi_stub.c#L185)
 
 ```c
 typedef struct
@@ -205,7 +205,7 @@ The ACPI 2.0 and ACPI 1.0 GUIDs carry the RSDP.
 
 ### `efi_system_table`
 
-`struct` | [boot/uefi_stub.c:180](../../boot/uefi_stub.c#L180)
+`struct` | [boot/uefi_stub.c:190](../../boot/uefi_stub.c#L190)
 
 ```c
 typedef struct
@@ -217,7 +217,7 @@ typedef struct
 
 ### `efi_block_io`
 
-`struct` | [boot/uefi_stub.c:251](../../boot/uefi_stub.c#L251)
+`struct` | [boot/uefi_stub.c:279](../../boot/uefi_stub.c#L279)
 
 ```c
 typedef struct
@@ -233,7 +233,7 @@ Only Media->BlockSize and a one-block read are touched.
 
 ### `efi_block_media`
 
-`struct` | [boot/uefi_stub.c:261](../../boot/uefi_stub.c#L261)
+`struct` | [boot/uefi_stub.c:289](../../boot/uefi_stub.c#L289)
 
 ```c
 typedef struct
@@ -245,7 +245,7 @@ typedef struct
 
 ### `efi_loaded_image`
 
-`struct` | [boot/uefi_stub.c:283](../../boot/uefi_stub.c#L283)
+`struct` | [boot/uefi_stub.c:316](../../boot/uefi_stub.c#L316)
 
 ```c
 typedef struct
@@ -257,7 +257,7 @@ typedef struct
 
 ### `efi_file`
 
-`struct` | [boot/uefi_stub.c:299](../../boot/uefi_stub.c#L299)
+`struct` | [boot/uefi_stub.c:331](../../boot/uefi_stub.c#L331)
 
 ```c
 struct efi_file
@@ -269,7 +269,7 @@ struct efi_file
 
 ### `efi_sfs`
 
-`struct` | [boot/uefi_stub.c:313](../../boot/uefi_stub.c#L313)
+`struct` | [boot/uefi_stub.c:345](../../boot/uefi_stub.c#L345)
 
 ```c
 typedef struct
@@ -283,7 +283,7 @@ typedef struct
 
 ### `u64`
 
-`type_alias` | [boot/uefi_stub.c:26](../../boot/uefi_stub.c#L26)
+`type_alias` | [boot/uefi_stub.c:27](../../boot/uefi_stub.c#L27)
 
 ```c
 typedef unsigned long long u64;
@@ -291,7 +291,8 @@ typedef unsigned long long u64;
 
 Docstring: boot/uefi_stub.c -- Minimal MiniOS UEFI stub (Phase 1).
 
-A freestanding x86-64 PE/COFF application (BOOTX64.EFI) proving the
+A freestanding PE/COFF application (BOOTX64.EFI, and BOOTIA32.EFI for
+32-bit firmware on a 64-bit processor) proving the
 UEFI firmware handshake MiniOS needs: entry through efi_main with
 the system table, console + COM1 banner, GOP mode query (reported
 when the firmware ships a video driver, unavailable on headless
@@ -320,7 +321,7 @@ which nibble lied.
 
 ### `u32`
 
-`type_alias` | [boot/uefi_stub.c:28](../../boot/uefi_stub.c#L28)
+`type_alias` | [boot/uefi_stub.c:29](../../boot/uefi_stub.c#L29)
 
 ```c
 typedef unsigned int u32;
@@ -332,7 +333,7 @@ typedef unsigned int u32;
 
 ### `u16`
 
-`type_alias` | [boot/uefi_stub.c:29](../../boot/uefi_stub.c#L29)
+`type_alias` | [boot/uefi_stub.c:30](../../boot/uefi_stub.c#L30)
 
 ```c
 typedef unsigned short u16;
@@ -344,7 +345,7 @@ typedef unsigned short u16;
 
 ### `u8`
 
-`type_alias` | [boot/uefi_stub.c:30](../../boot/uefi_stub.c#L30)
+`type_alias` | [boot/uefi_stub.c:31](../../boot/uefi_stub.c#L31)
 
 ```c
 typedef unsigned char u8;
@@ -352,14 +353,28 @@ typedef unsigned char u8;
 
 ---
 
+<a id="uintn"></a>
+
+### `uintn`
+
+`type_alias` | [boot/uefi_stub.c:34](../../boot/uefi_stub.c#L34)
+
+```c
+typedef unsigned long uintn;
+```
+
+Docstring: The firmware's own word: 8 bytes, or 4 under 32-bit firmware, which some machines with a 64-bit processor carry (BOOTIA32.EFI).
+
+---
+
 <a id="efi_status"></a>
 
 ### `efi_status`
 
-`type_alias` | [boot/uefi_stub.c:31](../../boot/uefi_stub.c#L31)
+`type_alias` | [boot/uefi_stub.c:35](../../boot/uefi_stub.c#L35)
 
 ```c
-typedef u64 efi_status;
+typedef uintn efi_status;
 ```
 
 ---
@@ -368,7 +383,7 @@ typedef u64 efi_status;
 
 ### `efi_physical_addr`
 
-`type_alias` | [boot/uefi_stub.c:33](../../boot/uefi_stub.c#L33)
+`type_alias` | [boot/uefi_stub.c:37](../../boot/uefi_stub.c#L37)
 
 ```c
 typedef u64 efi_physical_addr;
@@ -380,7 +395,7 @@ typedef u64 efi_physical_addr;
 
 ### `efi_virtual_addr`
 
-`type_alias` | [boot/uefi_stub.c:34](../../boot/uefi_stub.c#L34)
+`type_alias` | [boot/uefi_stub.c:38](../../boot/uefi_stub.c#L38)
 
 ```c
 typedef u64 efi_virtual_addr;
@@ -392,7 +407,7 @@ typedef u64 efi_virtual_addr;
 
 ### `efi_simple_text_output`
 
-`type_alias` | [boot/uefi_stub.c:59](../../boot/uefi_stub.c#L59)
+`type_alias` | [boot/uefi_stub.c:68](../../boot/uefi_stub.c#L68)
 
 ```c
 typedef struct efi_simple_text_output efi_simple_text_output;
@@ -404,7 +419,7 @@ typedef struct efi_simple_text_output efi_simple_text_output;
 
 ### `efi_gop`
 
-`type_alias` | [boot/uefi_stub.c:100](../../boot/uefi_stub.c#L100)
+`type_alias` | [boot/uefi_stub.c:109](../../boot/uefi_stub.c#L109)
 
 ```c
 typedef struct efi_gop efi_gop;
@@ -416,7 +431,7 @@ typedef struct efi_gop efi_gop;
 
 ### `efi_file`
 
-`type_alias` | [boot/uefi_stub.c:290](../../boot/uefi_stub.c#L290)
+`type_alias` | [boot/uefi_stub.c:322](../../boot/uefi_stub.c#L322)
 
 ```c
 typedef struct efi_file efi_file;
@@ -430,7 +445,7 @@ typedef struct efi_file efi_file;
 
 ### `efi_main`
 
-`function` | [boot/uefi_stub.c:460](../../boot/uefi_stub.c#L460)
+`function` | [boot/uefi_stub.c:555](../../boot/uefi_stub.c#L555)
 
 ```c
 efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)
@@ -445,7 +460,7 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)
 
 **Returns:** `efi_status EFIABI`
 
-*Calls:* [`GitResult.ok`](tools.update_sources.py.md#gitresult-ok)
+*Calls:* [`processor_ok`](headers.arch.x86.boot.uefi_tramp.h.md#processor_ok)
 
 ---
 
@@ -455,7 +470,19 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)
 
 ### `EFIABI`
 
-`macro` | [boot/uefi_stub.c:43](../../boot/uefi_stub.c#L43)
+`macro` | [boot/uefi_stub.c:49](../../boot/uefi_stub.c#L49)
+
+```c
+#define EFIABI
+```
+
+---
+
+<a id="efiabi"></a>
+
+### `EFIABI`
+
+`macro` | [boot/uefi_stub.c:51](../../boot/uefi_stub.c#L51)
 
 ```c
 #define EFIABI
@@ -467,7 +494,7 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)
 
 ### `EFI_SUCCESS`
 
-`macro` | [boot/uefi_stub.c:45](../../boot/uefi_stub.c#L45)
+`macro` | [boot/uefi_stub.c:54](../../boot/uefi_stub.c#L54)
 
 ```c
 #define EFI_SUCCESS
@@ -475,11 +502,25 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)
 
 ---
 
+<a id="com1_polls"></a>
+
+### `COM1_POLLS`
+
+`macro` | [boot/uefi_stub.c:214](../../boot/uefi_stub.c#L214)
+
+```c
+#define COM1_POLLS
+```
+
+Docstring: Polls of the UART before a byte is dropped, so a machine whose serial port never answers still boots.
+
+---
+
 <a id="efi_loader_data"></a>
 
 ### `EFI_LOADER_DATA`
 
-`macro` | [boot/uefi_stub.c:278](../../boot/uefi_stub.c#L278)
+`macro` | [boot/uefi_stub.c:311](../../boot/uefi_stub.c#L311)
 
 ```c
 #define EFI_LOADER_DATA
@@ -491,7 +532,7 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)
 
 ### `EFI_FILE_MODE_READ`
 
-`macro` | [boot/uefi_stub.c:279](../../boot/uefi_stub.c#L279)
+`macro` | [boot/uefi_stub.c:312](../../boot/uefi_stub.c#L312)
 
 ```c
 #define EFI_FILE_MODE_READ
@@ -503,7 +544,7 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)
 
 ### `EFI_BUFFER_TOO_SMALL`
 
-`macro` | [boot/uefi_stub.c:280](../../boot/uefi_stub.c#L280)
+`macro` | [boot/uefi_stub.c:313](../../boot/uefi_stub.c#L313)
 
 ```c
 #define EFI_BUFFER_TOO_SMALL
@@ -515,7 +556,7 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)
 
 ### `UEFI_KERNEL_MAX`
 
-`macro` | [boot/uefi_stub.c:281](../../boot/uefi_stub.c#L281)
+`macro` | [boot/uefi_stub.c:314](../../boot/uefi_stub.c#L314)
 
 ```c
 #define UEFI_KERNEL_MAX
@@ -523,26 +564,76 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)
 
 ---
 
-<a id="uboot_low_pages"></a>
+<a id="uboot_low_start"></a>
 
-### `UBOOT_LOW_PAGES`
+### `UBOOT_LOW_START`
 
-`macro` | [boot/uefi_stub.c:327](../../boot/uefi_stub.c#L327)
+`macro` | [boot/uefi_stub.c:361](../../boot/uefi_stub.c#L361)
 
 ```c
-#define UBOOT_LOW_PAGES
+#define UBOOT_LOW_START
+```
+
+Docstring: Loader and kernel low-memory zone: page tables, boot blocks, user tables, AP stub and boot stack (physical map in boot-memory.md).
+
+---
+
+<a id="uboot_low_end"></a>
+
+### `UBOOT_LOW_END`
+
+`macro` | [boot/uefi_stub.c:362](../../boot/uefi_stub.c#L362)
+
+```c
+#define UBOOT_LOW_END
 ```
 
 ---
 
-<a id="uboot_kern_pages"></a>
+<a id="uboot_exit_tries"></a>
 
-### `UBOOT_KERN_PAGES`
+### `UBOOT_EXIT_TRIES`
 
-`macro` | [boot/uefi_stub.c:328](../../boot/uefi_stub.c#L328)
+`macro` | [boot/uefi_stub.c:363](../../boot/uefi_stub.c#L363)
 
 ```c
-#define UBOOT_KERN_PAGES
+#define UBOOT_EXIT_TRIES
+```
+
+---
+
+<a id="uboot_min_w"></a>
+
+### `UBOOT_MIN_W`
+
+`macro` | [boot/uefi_stub.c:364](../../boot/uefi_stub.c#L364)
+
+```c
+#define UBOOT_MIN_W
+```
+
+---
+
+<a id="uboot_max_w"></a>
+
+### `UBOOT_MAX_W`
+
+`macro` | [boot/uefi_stub.c:366](../../boot/uefi_stub.c#L366)
+
+```c
+#define UBOOT_MAX_W
+```
+
+---
+
+<a id="gop_format_bgr"></a>
+
+### `GOP_FORMAT_BGR`
+
+`macro` | [boot/uefi_stub.c:368](../../boot/uefi_stub.c#L368)
+
+```c
+#define GOP_FORMAT_BGR
 ```
 
 ---
@@ -551,58 +642,10 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)
 
 ### `UBOOT_KERN_SPAN`
 
-`macro` | [boot/uefi_stub.c:329](../../boot/uefi_stub.c#L329)
+`macro` | [boot/uefi_stub.c:369](../../boot/uefi_stub.c#L369)
 
 ```c
 #define UBOOT_KERN_SPAN
-```
-
----
-
-<a id="uboot_kern_base"></a>
-
-### `UBOOT_KERN_BASE`
-
-`macro` | [boot/uefi_stub.c:330](../../boot/uefi_stub.c#L330)
-
-```c
-#define UBOOT_KERN_BASE
-```
-
----
-
-<a id="uboot_tramp"></a>
-
-### `UBOOT_TRAMP`
-
-`macro` | [boot/uefi_stub.c:331](../../boot/uefi_stub.c#L331)
-
-```c
-#define UBOOT_TRAMP
-```
-
----
-
-<a id="tramp_lgdt_off"></a>
-
-### `TRAMP_LGDT_OFF`
-
-`macro` | [boot/uefi_stub.c:332](../../boot/uefi_stub.c#L332)
-
-```c
-#define TRAMP_LGDT_OFF
-```
-
----
-
-<a id="tramp_len"></a>
-
-### `TRAMP_LEN`
-
-`macro` | [boot/uefi_stub.c:333](../../boot/uefi_stub.c#L333)
-
-```c
-#define TRAMP_LEN
 ```
 
 ---
@@ -611,22 +654,10 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)
 
 ### `UBOOT_GDT`
 
-`macro` | [boot/uefi_stub.c:334](../../boot/uefi_stub.c#L334)
+`macro` | [boot/uefi_stub.c:370](../../boot/uefi_stub.c#L370)
 
 ```c
 #define UBOOT_GDT
-```
-
----
-
-<a id="uboot_gdt_desc"></a>
-
-### `UBOOT_GDT_DESC`
-
-`macro` | [boot/uefi_stub.c:335](../../boot/uefi_stub.c#L335)
-
-```c
-#define UBOOT_GDT_DESC
 ```
 
 ---

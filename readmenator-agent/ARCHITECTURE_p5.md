@@ -1,0 +1,285 @@
+# Architecture (page 5 of 5)
+Previous: [ARCHITECTURE_p4.md](ARCHITECTURE_p4.md)
+
+## External Imports
+
+- `arch/arm64/absent.c` -> kernel.h
+- `arch/arm64/clone.c` -> kernel.h
+- `arch/arm64/devices.c` -> kernel.h
+- `arch/arm64/libc/assert.h` -> stddef.h
+- `arch/arm64/libc/stdio.h` -> stddef.h
+- `arch/arm64/libc/stdlib.h` -> stddef.h
+- `arch/arm64/libc/string.h` -> stddef.h
+- `arch/arm64/libc/sys/types.h` -> stddef.h
+- `arch/arm64/linux_sys.c` -> kernel.h
+- `arch/arm64/main.c` -> kernel.h
+- `arch/arm64/net_mmio.c` -> kernel.h
+- `arch/arm64/platform.c` -> kernel.h
+- `arch/arm64/process.c` -> kernel.h
+- `arch/arm64/task.h` -> kernel.h
+- `arch/arm64/user.c` -> kernel.h
+- `drivers/ahci.c` -> kernel.h
+- `drivers/block.c` -> kernel.h
+- `drivers/ide.c` -> kernel.h
+- `drivers/intel_nic.c` -> kernel.h
+- `drivers/kbd.c` -> kernel.h
+- `drivers/mouse.c` -> kernel.h
+- `drivers/nvme.c` -> kernel.h
+- `drivers/pcm2.c` -> kernel.h
+- `drivers/pcspk.c` -> kernel.h
+- `drivers/rtc.c` -> kernel.h
+- `drivers/sb16.c` -> kernel.h
+- `drivers/usbblk.c` -> kernel.h
+- `drivers/usbhid.c` -> kernel.h
+- `drivers/virtio_blk.c` -> kernel.h
+- `drivers/virtio_mmio.c` -> kernel.h
+- `drivers/virtio_net.c` -> kernel.h
+- `drivers/xhci.c` -> kernel.h
+- `fs/ext4.c` -> kernel.h
+- `fs/fat32.c` -> kernel.h
+- `fs/fsimg.c` -> kernel.h
+- `fs/kfile.c` -> kernel.h
+- `fs/minifs.c` -> kernel.h
+- `fs/pcache.c` -> kernel.h
+- `fs/ramdisk.c` -> kernel.h, miniz.h
+- `fs/vfs.c` -> kernel.h
+- `fs/zip.c` -> kernel.h, miniz.h
+- `headers/acpi.h` -> stddef.h, stdint.h
+- `headers/arena.h` -> stddef.h
+- `headers/batch.h` -> stdint.h
+- `headers/cred.h` -> stdint.h
+- `headers/desktop_icons.h` -> stdint.h
+- `headers/desktop_shortcuts.h` -> stdint.h
+- `headers/drivers/mouse.h` -> kernel.h
+- `headers/futex.h` -> stdint.h
+- `headers/kernel/console_in.h` -> kernel.h
+- `headers/kernel/vga_cursor.h` -> kernel.h
+- `headers/ksignal.h` -> stdint.h
+- `headers/leakcheck.h` -> stddef.h
+- `headers/percpu_rq.h` -> stdint.h
+- `headers/perm.h` -> stdint.h
+- `headers/rcu.h` -> stdint.h
+- `headers/sched.h` -> stdint.h
+- `headers/sync.h` -> stdint.h
+- `headers/tls_port.h` -> fcntl.h, unistd.h
+- `headers/vga_fb.h` -> stdint.h
+- `kernel.c` -> kernel.h
+- `kernel/abi.c` -> kernel.h
+- `kernel/acpi_hw.c` -> kernel.h
+- `kernel/clip.c` -> kernel.h
+- `kernel/console.c` -> kernel.h, stb/stb_api.h, xxhash.h
+- `kernel/console_in.c` -> kernel.h
+- `kernel/cvm_host.c` -> cvm.h, cvm_jit.h
+- `kernel/editor.c` -> kernel.h
+- `kernel/exec.c` -> kernel.h
+- `kernel/kfd_io.c` -> kernel.h
+- `kernel/klog.c` -> kernel.h
+- `kernel/loader.c` -> kernel.h
+- `kernel/lz4_kernel.c` -> kernel.h
+- `kernel/minifetch.c` -> kernel.h, stb_api.h
+- `kernel/mm.c` -> kernel.h
+- `kernel/mm/cow.c` -> kernel.h
+- `kernel/mm/paging.c` -> kernel.h
+- `kernel/mm/swap.c` -> kernel.h
+- `kernel/mm/tlb.c` -> kernel.h
+- `kernel/panic.c` -> kernel.h
+- `kernel/printf.c` -> kernel.h
+- `kernel/proc_sec.c` -> kernel.h
+- `kernel/pty.c` -> kernel.h
+- `kernel/redirect.c` -> kernel.h
+- `kernel/sched.c` -> kernel.h
+- `kernel/scrollback.c` -> kernel.h
+- `kernel/select.c` -> kernel.h
+- `kernel/serial.c` -> kernel.h
+- `kernel/settings.c` -> kernel.h
+- `kernel/shell.c` -> kernel.h, xxhash.h
+- `kernel/signal.c` -> kernel.h
+- `kernel/spawn.c` -> kernel.h
+- `kernel/startmenu.c` -> kernel.h
+- `kernel/string.c` -> kernel.h
+- `kernel/symtab.c` -> kernel.h
+- `kernel/syscalls.c` -> kernel.h
+- `kernel/syscalls_desktop.c` -> kernel.h
+- `kernel/syscalls_proc.c` -> kernel.h
+- `kernel/tick.c` -> stddef.h
+- `kernel/time.c` -> kernel.h
+- `kernel/ui_font.c` -> kernel.h
+- `kernel/vga_cursor.c` -> kernel.h
+- `kernel/vga_fb.c` -> kernel.h, stb_api.h
+- `kernel/vga_fx.c` -> kernel.h
+- `mcp/mcp_dbg_driver.py` -> json, os, subprocess, sys, tempfile, time
+- `mcp/mcp_dogfood.py` -> json, os, subprocess, sys, tempfile, time
+- `mcp/minios_addons.py` -> json, os, re, shutil, subprocess, tempfile, time
+- `mcp/minios_mcp.py` -> atexit, json, os, subprocess, sys, tempfile, threading, time, tty
+- `mcp/test_minios_mcp.py` -> importlib.util, json, os, shutil, subprocess, sys, tempfile, unittest
+- `net/net.c` -> kernel.h
+- `net/net_config.c` -> kernel.h
+- `net/rtl8139.c` -> kernel.h
+- `progs/arm64/a64proc.c` -> fcntl.h, linux/audit.h, linux/filter.h, linux/seccomp.h, poll.h, pthread.h, stddef.h, sys/eventfd.h, sys/mman.h, sys/prctl.h, sys/resource.h, sys/socket.h, sys/wait.h, unistd.h
+- `progs/doomedit/doomedit.c` -> math.h, nuklear.h
+- `progs/doomgeneric/d_iwad.c` -> ctype.h, windows.h
+- `progs/doomgeneric/d_main.c` -> ctype.h
+- `progs/doomgeneric/doomgeneric.h` -> stdint.h
+- `progs/doomgeneric/doomgeneric_minios.c` -> stdint.h, unistd.h
+- `progs/doomgeneric/doomgeneric_sdl.c` -> stdbool.h, unistd.h
+- `progs/doomgeneric/doomgeneric_soso.c` -> fcntl.h, soso.h, sys/ioctl.h, sys/mman.h, termios.h, unistd.h
+- `progs/doomgeneric/doomgeneric_sosox.c` -> fcntl.h, nano-X.h, soso.h, sys/ioctl.h, termios.h, unistd.h
+- `progs/doomgeneric/doomgeneric_win.c` -> Windows.h
+- `progs/doomgeneric/doomgeneric_xlib.c` -> X11/Xatom.h, X11/Xlib.h, X11/Xutil.h, ctype.h, unistd.h
+- `progs/doomgeneric/doomtype.h` -> inttypes.h, limits.h
+- `progs/doomgeneric/f_finale.c` -> ctype.h
+- `progs/doomgeneric/g_game.c` -> math.h
+- `progs/doomgeneric/gusconf.c` -> ctype.h
+- `progs/doomgeneric/hu_lib.c` -> ctype.h
+- `progs/doomgeneric/hu_stuff.c` -> ctype.h
+- `progs/doomgeneric/i_cdmus.c` -> SDL_cdrom.h
+- `progs/doomgeneric/i_endoom.c` -> txt_main.h
+- `progs/doomgeneric/i_input.c` -> ctype.h, fcntl.h, math.h
+- `progs/doomgeneric/i_joystick.c` -> SDL_joystick.h
+- `progs/doomgeneric/i_minios_sound.c` -> unistd.h
+- `progs/doomgeneric/i_sound.c` -> SDL_mixer.h
+- `progs/doomgeneric/i_swap.h` -> SDL_endian.h
+- `progs/doomgeneric/i_system.c` -> CoreFoundation/CFUserNotification.h, stdarg.h, unistd.h, windows.h
+- `progs/doomgeneric/i_timer.c` -> stdarg.h
+- `progs/doomgeneric/i_video.c` -> fcntl.h, stdarg.h, stdbool.h
+- `progs/doomgeneric/m_argv.c` -> ctype.h
+- `progs/doomgeneric/m_bbox.h` -> limits.h
+- `progs/doomgeneric/m_config.c` -> ctype.h
+- `progs/doomgeneric/m_menu.c` -> ctype.h
+- `progs/doomgeneric/m_misc.c` -> ctype.h, direct.h, io.h, sys/stat.h, windows.h
+- `progs/doomgeneric/m_misc.h` -> stdarg.h
+- `progs/doomgeneric/p_setup.c` -> math.h
+- `progs/doomgeneric/r_main.c` -> math.h
+- `progs/doomgeneric/st_lib.c` -> ctype.h
+- `progs/doomgeneric/v_video.c` -> math.h, png.h
+- `progs/doomgeneric/w_wad.c` -> ctype.h
+- `progs/file/file.c` -> nuklear.h, stb_image.h, stdint.h, unistd.h
+- `progs/file/file_assoc.h` -> stddef.h
+- `progs/freedomui/big_stack.c` -> stddef.h, sys/mman.h, ucontext.h, ui.h
+- `progs/freedomui/freedomui_minios.c` -> html_parse.h, link_nav.h, stdint.h, sys/socket.h, ui.h, unistd.h, url.h
+- `progs/freedomui/gpu_unavailable.c` -> gpu_proc.h, stddef.h, stdint.h
+- `progs/freedomui/media_unavailable.c` -> media_decoder.h, stdint.h, unistd.h
+- `progs/freedomui/platform_minios.c` -> limits.h, malloc.h, platform.h, unistd.h
+- `progs/freedomui/ps2_keymap.c` -> stddef.h
+- `progs/freedomui/ps2_keymap.h` -> key_event.h, stdint.h
+- `progs/lisp/lisp.c` -> ctype.h, inttypes.h, limits.h, stdbool.h, stddef.h, stdint.h
+- `progs/lua/lua_main.c` -> lauxlib.h, lua.h, lualib.h
+- `progs/lua/minios.c` -> lauxlib.h, lua.h, stdint.h
+- `progs/micropython/variants/minios/lib/mip.py` -> os, socket, sys
+- `progs/micropython/variants/minios/minios_module.c` -> py/runtime.h, stdint.h
+- `progs/minicraft/minicraft.c` -> math.h, stdint.h, unistd.h
+- `progs/nuklear/cvm_emit.h` -> stddef.h
+- `progs/nuklear/font8x8.c` -> stdint.h
+- `progs/nuklear/node_editor.c` -> fcntl.h, math.h, nuklear.h, sys/stat.h, unistd.h
+- `progs/nuklear/nuklear_minios.c` -> math.h, nuklear.h
+- `progs/nuklear/nuklear_minios.h` -> stdint.h
+- `progs/nuklear/nuklear_theme.c` -> nuklear.h
+- `progs/paint/paint.c` -> nuklear.h, stb_image.h, stdint.h, unistd.h
+- `progs/piano/piano.c` -> math.h, nuklear.h
+- `progs/pokemon/minios_stubs/SDL.h` -> stdint.h
+- `progs/pokemon/platform_minios.c` -> gbrt.h, platform_sdl.h, ppu.h, stb_image.h, stdint.h
+- `progs/quake2generic/q2generic_minios.c` -> client/keys.h, quake2.h, quakegeneric.h, stdint.h
+- `progs/quake2generic/snddma_minios.c` -> client/client.h, client/snd_loc.h
+- `progs/settings/settings.c` -> nuklear.h, sys/utsname.h, unistd.h
+- `progs/src/apsse.c` -> emmintrin.h, pthread.h, stdint.h, sys/mman.h
+- `progs/src/freedom.c` -> sys/socket.h, unistd.h
+- `progs/src/freedom_wl.c` -> stdint.h, sys/socket.h, unistd.h
+- `progs/src/getty.c` -> stdint.h
+- `progs/src/login.c` -> stdint.h
+- `progs/src/lxabi.c` -> dirent.h, fcntl.h, poll.h, pthread.h, stdint.h, sys/eventfd.h, sys/ioctl.h, sys/resource.h, sys/stat.h, sys/syscall.h, sys/sysinfo.h, sys/uio.h, sys/wait.h, unistd.h
+- `progs/src/lxnet.c` -> arpa/inet.h, fcntl.h, netdb.h, netinet/in.h, netinet/tcp.h, poll.h, sys/ioctl.h, sys/socket.h, sys/uio.h, unistd.h
+- `progs/src/lxpair.c` -> fcntl.h, poll.h, sys/socket.h, unistd.h
+- `progs/src/lxproc.c` -> stdint.h, sys/wait.h, unistd.h
+- `progs/src/lxpty.c` -> fcntl.h, poll.h, sys/ioctl.h, termios.h, unistd.h
+- `progs/src/lxsecc.c` -> linux/audit.h, linux/filter.h, linux/seccomp.h, stddef.h, sys/mman.h, sys/prctl.h, sys/syscall.h, sys/wait.h, unistd.h
+- `progs/src/lxsel.c` -> sys/syscall.h, unistd.h
+- `progs/src/lxtls.c` -> curl/curl.h, openssl/err.h, openssl/evp.h, openssl/rand.h
+- `progs/src/opl3.c` -> stdint.h
+- `progs/src/pip.c` -> stdint.h, unistd.h
+- `progs/src/sbtone.c` -> math.h
+- `progs/src/sh.c` -> stdint.h
+- `progs/src/shell.py` -> os, sys
+- `progs/src/test.py` -> sys
+- `progs/src/test_py.py` -> asyncio, os, socket, sys, time
+- `progs/tls_u/tls_u_main.c` -> arpa/inet.h, netdb.h, netinet/in.h, stdarg.h, sys/socket.h, unistd.h
+- `progs/tls_u/tls_u_port.c` -> arpa/inet.h, fcntl.h, netdb.h, netinet/in.h, poll.h, sys/random.h, sys/socket.h, unistd.h
+- `progs/vedit/vedit.c` -> nuklear.h, stdint.h, sys/stat.h, unistd.h
+- `progs/wl/wl_pixbuf.h` -> stddef.h
+- `progs/wl/wlcomp.c` -> unistd.h
+- `qga.c` -> kernel.h
+- `smp.c` -> kernel.h
+- `tests/stubs/kernel.h` -> stdarg.h, stdint.h
+- `tests/test_doom_pwad.py` -> os, struct, sys, unittest
+- `tests/test_ext4.c` -> kernel.h
+- `tests/test_fat32.c` -> kernel.h
+- `tests/test_minifs_tools.py` -> os, struct, subprocess, sys, tempfile, unittest
+- `tests/test_mip.py` -> http.server, importlib.util, os, subprocess, tempfile, threading, unittest
+- `tests/test_pcache.c` -> kernel.h
+- `tests/test_ps2_keymap.c` -> xkbcommon/xkbcommon-keysyms.h
+- `tests/test_seccomp_bpf.c` -> stddef.h
+- `tests/test_signal.c` -> stddef.h
+- `tests/test_wl.c` -> malloc.h
+- `tls_test.c` -> arpa/inet.h, netinet/in.h, sys/socket.h, tls_test_roots.h, unistd.h
+- `tools/boot_wl.py` -> json, os, pty, socket, subprocess, sys, tempfile, termios, time, tty
+- `tools/check_abi_numbers.py` -> os, re, sys
+- `tools/check_addons.py` -> argparse, importlib.util, os, sys
+- `tools/check_arch_coupling.py` -> argparse, json, pathlib, re, sys
+- `tools/check_cohesion.py` -> argparse, json, os, sys
+- `tools/check_complexity.py` -> argparse, os, re, sys
+- `tools/check_fork_stubs.py` -> re, sys
+- `tools/check_kb_sync.py` -> argparse, os, subprocess, sys
+- `tools/check_mutant_anchors.py` -> pathlib, subprocess, sys, tempfile
+- `tools/check_no_telemetry.py` -> glob, re, sys
+- `tools/check_one_boot.py` -> re, sys
+- `tools/check_provenance.py` -> glob, json, sys
+- `tools/check_spin_discipline.py` -> os, re, sys
+- `tools/check_surprising.py` -> argparse, collections, json, os, sys
+- `tools/check_syscall_sanitize.py` -> re, sys
+- `tools/clip_bridge.py` -> re, sys
+- `tools/doom_pwad.py` -> math, struct, sys
+- `tools/filter_menu.py` -> sys
+- `tools/gdb_repro.py` -> importlib.util, os, pty, socket, subprocess, time
+- `tools/gen_avatar.py` -> PIL, argparse, os, sys, tempfile
+- `tools/gen_desktop_pngs.py` -> PIL, argparse, os, sys
+- `tools/gen_icons.py` -> os, struct, sys, zlib
+- `tools/gen_minifs.py` -> os
+- `tools/gen_zip_fixtures.py` -> os, sys, zipfile
+- `tools/kernel_feature_survey.py` -> os, re, sys
+- `tools/mbr_table.py` -> struct, sys
+- `tools/minifs_dump.py` -> struct, sys
+- `tools/minifs_fsck.py` -> os, struct, sys
+- `tools/minifs_saves.py` -> os, struct, sys
+- `tools/minios_cli.py` -> json, os, subprocess, sys, tempfile, time
+- `tools/minios_gui.py` -> json, os, pty, socket, subprocess, sys, tempfile, time
+- `tools/minios_hyper.py` -> PIL, json, os, socket, struct, subprocess, sys, tempfile, threading, time
+- `tools/mk_ui_font.py` -> PIL, argparse, os, struct, sys
+- `tools/mkcpyzip.py` -> os, sys, zipfile
+- `tools/mkfs.minifs.py` -> os, struct, sys
+- `tools/mkpak1.py` -> os, struct, sys
+- `tools/mkramdisk.py` -> os, re, struct, sys, zlib
+- `tools/mkvocab.py` -> json, struct, sys
+- `tools/probe_compute_vga.py` -> PIL, json, os, socket, subprocess, sys, tempfile, time
+- `tools/probe_minicraft.py` -> json, os, re, socket, subprocess, sys, tempfile, time
+- `tools/qga_client.py` -> json, os, socket, sys, time
+- `tools/repro_gui.py` -> json, os, pty, socket, subprocess, sys, tempfile, time
+- `tools/sign_elf.py` -> hashlib, nacl.bindings, os, struct, sys
+- `tools/test_arm64.py` -> argparse, os, re, shlex, shutil, subprocess, sys, threading, time
+- `tools/test_call_align.py` -> os, shutil, subprocess, sys, tempfile
+- `tools/test_gui_fashion.py` -> PIL, json, os, socket, subprocess, sys, tempfile, threading, time
+- `tools/test_gui_freedom.py` -> PIL, json, os, re, socket, subprocess, sys, tempfile, threading, time
+- `tools/test_gui_gfxview.py` -> PIL, os, sys, time
+- `tools/test_gui_icon_cwd.py` -> PIL, json, os, socket, subprocess, sys, tempfile, threading, time
+- `tools/test_gui_menu.py` -> os, sys, time
+- `tools/test_gui_pointer.py` -> PIL, os, sys, time
+- `tools/test_gui_term.py` -> PIL, os, sys, time
+- `tools/test_gui_wm.py` -> PIL, json, os, socket, subprocess, sys, tempfile, threading, time
+- `tools/test_gui_zoom.py` -> PIL, os, sys, time
+- `tools/test_http_server.py` -> fcntl, http.server, struct, sys, time
+- `tools/test_lisp.py` -> argparse, os, shutil, subprocess, sys, tempfile
+- `tools/test_net_cards.py` -> argparse, http.server, json, os, socket, subprocess, sys, tempfile, threading, time
+- `tools/test_net_fixture.py` -> socket, sys, threading
+- `tools/test_readme_shot.py` -> PIL, argparse, os, shutil, sys, tempfile, time
+- `tools/tls_test.py` -> datetime, os, re, shlex, socket, ssl, subprocess, sys, threading, time
+- `tools/update_sources.py` -> __future__, argparse, dataclasses, datetime, json, pathlib, subprocess, sys
+- `tools/wm_layout_sync.py` -> __future__, argparse, pathlib, re, sys
+

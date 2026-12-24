@@ -96,6 +96,26 @@ int main(void) {
         title = 0;
         text = 0;
         fails += check_ui(freedomui_engine_text(0, 10L, &title, &text) < 0L, "engine null fails");
+        {
+            char hdr[] = "HTTP/1.1 200 OK\r\nConnection: keep-alive\r\nLast-Modified: Tue, 22 Dec 2026 17:31:19 GMT\r\n"
+                         "Trailer: checksum\r\nCONTENT-TYPE: text/html\r\nContent-Length: 42\r\nCF-RAY: 7\r\n\r\n";
+            char moved[] = "HTTP/1.1 301 Moved\r\nContent-Type: image/png\r\nLocation: /next\r\n"
+                           "Transfer-Encoding: chunked\r\n\r\n";
+            long status, clen, hasclen, chunked, redir, istext;
+            fails += check_ui(fui_parse_headers(&c, hdr, &status, &clen, &hasclen, &chunked, &redir, &istext) == 0L &&
+                              status == 200L && istext && hasclen && clen == 42L && !redir && !chunked,
+                              "headers with the same first letter are told apart");
+            fails += check_ui(fui_parse_headers(&c, moved, &status, &clen, &hasclen, &chunked, &redir, &istext) == 0L &&
+                              status == 301L && !istext && !hasclen && redir && chunked && strcmp(f_loc, "/next") == 0,
+                              "redirect, type and encoding are read");
+        }
+        {
+            char page[] = "\n\n\t Main \t menu  \n \n\t\n\n  next\n";
+            char blank[] = " \t\n";
+            fui_tidy(page);
+            fui_tidy(blank);
+            fails += check_ui(strcmp(page, "Main menu\n\nnext") == 0 && blank[0] == 0, "tidy text");
+        }
         fails += check_ui(freedomui_host_probe(&c) == 0, "host probe");
         fails += check_ui(freedomui_host_probe(0) != 0L, "host probe null fails");
     }

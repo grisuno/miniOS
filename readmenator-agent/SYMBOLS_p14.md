@@ -1,500 +1,500 @@
-# Symbols (page 14 of 29)
+# Symbols (page 14 of 33)
 Previous: [SYMBOLS_p13.md](SYMBOLS_p13.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `DMAP_EXIT_SPECIAL` | macro | `progs/doomedit/doomedit.c:84` | `#define DMAP_EXIT_SPECIAL` |
-| `DMAP_FLAG_BLOCKING` | macro | `progs/doomedit/doomedit.c:86` | `#define DMAP_FLAG_BLOCKING` |
-| `DMAP_FLAG_TWOSIDED` | macro | `progs/doomedit/doomedit.c:87` | `#define DMAP_FLAG_TWOSIDED` |
-| `DMAP_FLOOR_FLAT` | macro | `progs/doomedit/doomedit.c:95` | `#define DMAP_FLOOR_FLAT` |
-| `DMAP_FLOOR_H` | macro | `progs/doomedit/doomedit.c:98` | `#define DMAP_FLOOR_H` |
-| `DMAP_FNAME_MAX` | macro | `progs/doomedit/doomedit.c:67` | `#define DMAP_FNAME_MAX` |
-| `DMAP_FOV_PLANE` | macro | `progs/doomedit/doomedit.c:78` | `#define DMAP_FOV_PLANE` |
-| `DMAP_FRAME_MS` | macro | `progs/doomedit/doomedit.c:75` | `#define DMAP_FRAME_MS` |
-| `DMAP_HISTORY` | macro | `progs/doomedit/doomedit.c:111` | `#define DMAP_HISTORY` |
-| `DMAP_LEVEL_COUNT` | macro | `progs/doomedit/doomedit.c:70` | `#define DMAP_LEVEL_COUNT` |
-| `DMAP_LIGHT` | macro | `progs/doomedit/doomedit.c:102` | `#define DMAP_LIGHT` |
-| `DMAP_MAX_H` | macro | `progs/doomedit/doomedit.c:56` | `#define DMAP_MAX_H` |
-| `DMAP_MAX_LINES` | macro | `progs/doomedit/doomedit.c:79` | `#define DMAP_MAX_LINES` |
-| `DMAP_MAX_SECTORS` | macro | `progs/doomedit/doomedit.c:72` | `#define DMAP_MAX_SECTORS` |
-| `DMAP_MAX_THINGS` | macro | `progs/doomedit/doomedit.c:81` | `#define DMAP_MAX_THINGS` |
-| `DMAP_MAX_VERTS` | macro | `progs/doomedit/doomedit.c:80` | `#define DMAP_MAX_VERTS` |
-| `DMAP_MAX_W` | macro | `progs/doomedit/doomedit.c:55` | `#define DMAP_MAX_W` |
-| `DMAP_MOVE_STEP` | macro | `progs/doomedit/doomedit.c:77` | `#define DMAP_MOVE_STEP` |
-| `DMAP_NODE_LEAF` | macro | `progs/doomedit/doomedit.c:106` | `#define DMAP_NODE_LEAF` |
-| `DMAP_NO_SIDE` | macro | `progs/doomedit/doomedit.c:88` | `#define DMAP_NO_SIDE` |
-| `DMAP_NUKE_FLAT` | macro | `progs/doomedit/doomedit.c:96` | `#define DMAP_NUKE_FLAT` |
-| `DMAP_NUKE_FLOOR` | macro | `progs/doomedit/doomedit.c:99` | `#define DMAP_NUKE_FLOOR` |
-| `DMAP_NUKE_MID` | macro | `progs/doomedit/doomedit.c:93` | `#define DMAP_NUKE_MID` |
-| `DMAP_NUKE_SPECIAL` | macro | `progs/doomedit/doomedit.c:105` | `#define DMAP_NUKE_SPECIAL` |
-| `DMAP_PANEL_MIN_H` | macro | `progs/doomedit/doomedit.c:62` | `#define DMAP_PANEL_MIN_H` |
-| `DMAP_PLAYER_TYPE` | macro | `progs/doomedit/doomedit.c:82` | `#define DMAP_PLAYER_TYPE` |
-| `DMAP_PREV_H` | macro | `progs/doomedit/doomedit.c:64` | `#define DMAP_PREV_H` |
-| `DMAP_PREV_W` | macro | `progs/doomedit/doomedit.c:63` | `#define DMAP_PREV_W` |
-| `DMAP_RANDOM_ATTEMPTS` | macro | `progs/doomedit/doomedit.c:71` | `#define DMAP_RANDOM_ATTEMPTS` |
-| `DMAP_ROOM_MAX` | macro | `progs/doomedit/doomedit.c:73` | `#define DMAP_ROOM_MAX` |
-| `DMAP_ROOM_TRIES` | macro | `progs/doomedit/doomedit.c:74` | `#define DMAP_ROOM_TRIES` |
-| `DMAP_SAVE_TXT` | macro | `progs/doomedit/doomedit.c:108` | `#define DMAP_SAVE_TXT` |
-| `DMAP_SAVE_WAD` | macro | `progs/doomedit/doomedit.c:109` | `#define DMAP_SAVE_WAD` |
-| `DMAP_SLOTS` | macro | `progs/doomedit/doomedit.c:69` | `#define DMAP_SLOTS` |
-| `DMAP_STATUS_MAX` | macro | `progs/doomedit/doomedit.c:68` | `#define DMAP_STATUS_MAX` |
-| `DMAP_THING_OPT` | macro | `progs/doomedit/doomedit.c:83` | `#define DMAP_THING_OPT` |
-| `DMAP_TILE` | macro | `progs/doomedit/doomedit.c:59` | `#define DMAP_TILE` |
-| `DMAP_TITLE` | macro | `progs/doomedit/doomedit.c:110` | `#define DMAP_TITLE` |
-| `DMAP_TOOL_DOOM` | macro | `progs/doomedit/doomedit.c:107` | `#define DMAP_TOOL_DOOM` |
-| `DMAP_TOOL_FILL` | macro | `progs/doomedit/doomedit.c:115` | `#define DMAP_TOOL_FILL` |
-| `DMAP_TOOL_LINE` | macro | `progs/doomedit/doomedit.c:113` | `#define DMAP_TOOL_LINE` |
-| `DMAP_TOOL_PAINT` | macro | `progs/doomedit/doomedit.c:112` | `#define DMAP_TOOL_PAINT` |
-| `DMAP_TOOL_RECT` | macro | `progs/doomedit/doomedit.c:114` | `#define DMAP_TOOL_RECT` |
-| `DMAP_TURN_STEP` | macro | `progs/doomedit/doomedit.c:76` | `#define DMAP_TURN_STEP` |
-| `DMAP_UI_MEMORY` | macro | `progs/doomedit/doomedit.c:65` | `#define DMAP_UI_MEMORY` |
-| `DMAP_UNUSED_TEX` | macro | `progs/doomedit/doomedit.c:94` | `#define DMAP_UNUSED_TEX` |
-| `DMAP_WAD_MAX` | macro | `progs/doomedit/doomedit.c:66` | `#define DMAP_WAD_MAX` |
-| `DMAP_WALL_MID` | macro | `progs/doomedit/doomedit.c:89` | `#define DMAP_WALL_MID` |
-| `areas` | function | `progs/doomedit/doomedit.c:1150` | `* floor areas (doors stand alone, dark and nukage never merge);` |
-| `dmap_apply_cell` | function | `progs/doomedit/doomedit.c:326` | `static void dmap_apply_cell(int r, int c, int brush)` |
-| `dmap_brush_combo` | function | `progs/doomedit/doomedit.c:1760` | `static void dmap_brush_combo(struct nk_context *ctx)` |
-| `dmap_build_wad` | function | `progs/doomedit/doomedit.c:1343` | `static int dmap_build_wad(int *size_out)` |
-| `dmap_canvas` | function | `progs/doomedit/doomedit.c:1773` | `static void dmap_canvas(struct nk_context *ctx)` |
-| `dmap_cell_class` | function | `progs/doomedit/doomedit.c:583` | `static int dmap_cell_class(int cell)` |
-| `dmap_cell_color` | function | `progs/doomedit/doomedit.c:594` | `static struct nk_color dmap_cell_color(int cell)` |
-| `dmap_check_wad` | function | `progs/doomedit/doomedit.c:1675` | `static int dmap_check_wad(const char *path)` |
-| `dmap_demo_room` | function | `progs/doomedit/doomedit.c:2110` | `static void dmap_demo_room(void)` |
-| `dmap_draw_line` | function | `progs/doomedit/doomedit.c:383` | `static void dmap_draw_line(int r0, int c0, int r1, int c1, int cell)` |
-| `dmap_draw_rect` | function | `progs/doomedit/doomedit.c:411` | `static void dmap_draw_rect(int r0, int c0, int r1, int c1, int cell)` |
-| `dmap_export_wad` | function | `progs/doomedit/doomedit.c:1660` | `static int dmap_export_wad(const char *path)` |
-| `dmap_flood_fill` | function | `progs/doomedit/doomedit.c:344` | `static void dmap_flood_fill(int sr, int sc, int new_cell)` |
-| `dmap_free_cell` | function | `progs/doomedit/doomedit.c:857` | `static int dmap_free_cell(int *r, int *c)` |
-| `dmap_gui_run` | function | `progs/doomedit/doomedit.c:2056` | `static void dmap_gui_run(void)` |
-| `dmap_is_wall` | function | `progs/doomedit/doomedit.c:570` | `static int dmap_is_wall(int row, int col)` |
-| `dmap_label_regions` | function | `progs/doomedit/doomedit.c:1163` | `static int dmap_label_regions(void)` |
-| `dmap_load` | function | `progs/doomedit/doomedit.c:1077` | `static int dmap_load(const char *path)` |
-| `dmap_load_preset` | function | `progs/doomedit/doomedit.c:816` | `static int dmap_load_preset(int idx)` |
-| `dmap_new` | function | `progs/doomedit/doomedit.c:639` | `static void dmap_new(void)` |
-| `dmap_path_len` | function | `progs/doomedit/doomedit.c:480` | `static int dmap_path_len(void)` |
-| `dmap_preview` | function | `progs/doomedit/doomedit.c:1693` | `static void dmap_preview(struct nk_command_buffer *canvas, struct nk_rect area)` |
-| `dmap_preview_row` | function | `progs/doomedit/doomedit.c:1863` | `static void dmap_preview_row(struct nk_context *ctx)` |
-| `dmap_push_history` | function | `progs/doomedit/doomedit.c:272` | `static void dmap_push_history(void)` |
-| `dmap_rand` | function | `progs/doomedit/doomedit.c:849` | `static unsigned dmap_rand(void)` |
-| `dmap_random_map` | function | `progs/doomedit/doomedit.c:871` | `static void dmap_random_map(unsigned seed)` |
-| `dmap_reach_map` | function | `progs/doomedit/doomedit.c:440` | `static void dmap_reach_map(int seen[DMAP_MAX_H][DMAP_MAX_W])` |
-| `dmap_recenter` | function | `progs/doomedit/doomedit.c:804` | `static void dmap_recenter(void)` |
-| `dmap_redo` | function | `progs/doomedit/doomedit.c:307` | `static int dmap_redo(void)` |
-| `dmap_run_map` | function | `progs/doomedit/doomedit.c:1898` | `static void dmap_run_map(void)` |
-| `dmap_save_txt` | function | `progs/doomedit/doomedit.c:1129` | `static int dmap_save_txt(const char *path)` |
-| `dmap_scancode` | function | `progs/doomedit/doomedit.c:2037` | `static void dmap_scancode(int code, int make, int e0, void *ud)` |
-| `dmap_seg_angle` | function | `progs/doomedit/doomedit.c:1333` | `static int dmap_seg_angle(int dx, int dy)` |
-| `dmap_selftest` | function | `progs/doomedit/doomedit.c:2122` | `static int dmap_selftest(void)` |
-| `dmap_spawn` | function | `progs/doomedit/doomedit.c:550` | `static long dmap_spawn(const char *path, int argc, const char **argv)` |
-| `dmap_stats` | function | `progs/doomedit/doomedit.c:522` | `static void dmap_stats(char *out, int max)` |
-| `dmap_thing_type` | function | `progs/doomedit/doomedit.c:165` | `static int dmap_thing_type(int cell)` |
-| `dmap_undo` | function | `progs/doomedit/doomedit.c:289` | `static int dmap_undo(void)` |
-| `dmap_validate` | function | `progs/doomedit/doomedit.c:1244` | `static int dmap_validate(char *msg, int max)` |
-| `dmap_vga` | function | `progs/doomedit/doomedit.c:561` | `static long dmap_vga(int on)` |
-| `dmap_w16` | function | `progs/doomedit/doomedit.c:1318` | `static void dmap_w16(int v)` |
-| `dmap_w32` | function | `progs/doomedit/doomedit.c:1322` | `static void dmap_w32(int v)` |
-| `dmap_w8` | function | `progs/doomedit/doomedit.c:1317` | `static void dmap_w8(unsigned v)` |
-| `dmap_walkable` | function | `progs/doomedit/doomedit.c:577` | `static int dmap_walkable(int cell)` |
-| `dmap_wtex` | function | `progs/doomedit/doomedit.c:1326` | `static void dmap_wtex(const char *name)` |
-| `main` | function | `progs/doomedit/doomedit.c:2246` | `int main(int argc, char **argv)` |
-| `AM_Drawer` | function | `progs/doomgeneric/am_map.c:1338` | `void AM_Drawer (void)` |
-| `AM_LevelInit` | function | `progs/doomgeneric/am_map.c:518` | `void AM_LevelInit(void)` |
-| `AM_NUMMARKPOINTS` | macro | `progs/doomgeneric/am_map.c:87` | `#define AM_NUMMARKPOINTS` |
-| `AM_Responder` | function | `progs/doomgeneric/am_map.c:595` | `boolean AM_Responder ( event_t*	ev )` |
-| `AM_Start` | function | `progs/doomgeneric/am_map.c:554` | `void AM_Start (void)` |
-| `AM_Stop` | function | `progs/doomgeneric/am_map.c:541` | `void AM_Stop (void)` |
-| `AM_Ticker` | function | `progs/doomgeneric/am_map.c:806` | `void AM_Ticker (void)` |
-| `AM_activateNewScale` | function | `progs/doomgeneric/am_map.c:293` | `void AM_activateNewScale(void)` |
-| `AM_addMark` | function | `progs/doomgeneric/am_map.c:343` | `void AM_addMark(void)` |
-| `AM_changeWindowLoc` | function | `progs/doomgeneric/am_map.c:395` | `void AM_changeWindowLoc(void)` |
-| `AM_changeWindowScale` | function | `progs/doomgeneric/am_map.c:742` | `void AM_changeWindowScale(void)` |
-| `AM_clearFB` | function | `progs/doomgeneric/am_map.c:834` | `void AM_clearFB(int color)` |
-| `AM_clearMarks` | function | `progs/doomgeneric/am_map.c:505` | `void AM_clearMarks(void)` |
-| `AM_clipMline` | function | `progs/doomgeneric/am_map.c:848` | `boolean AM_clipMline ( mline_t*	ml,   fline_t*	fl )` |
-| `AM_doFollowPlayer` | function | `progs/doomgeneric/am_map.c:761` | `void AM_doFollowPlayer(void)` |
-| `AM_drawCrosshair` | function | `progs/doomgeneric/am_map.c:1332` | `void AM_drawCrosshair(int color)` |
-| `AM_drawFline` | function | `progs/doomgeneric/am_map.c:984` | `void AM_drawFline ( fline_t*	fl,   int		color )` |
-| `AM_drawGrid` | function | `progs/doomgeneric/am_map.c:1077` | `void AM_drawGrid(int color)` |
-| `AM_drawLineCharacter` | function | `progs/doomgeneric/am_map.c:1198` | `void AM_drawLineCharacter ( mline_t*	lineguy,   int		lineguylines,   fixed_t	scale,   angle_t	ang...` |
-| `AM_drawMarks` | function | `progs/doomgeneric/am_map.c:1311` | `void AM_drawMarks(void)` |
-| `AM_drawMline` | function | `progs/doomgeneric/am_map.c:1062` | `void AM_drawMline ( mline_t*	ml,   int		color )` |
-| `AM_drawPlayers` | function | `progs/doomgeneric/am_map.c:1246` | `void AM_drawPlayers(void)` |
-| `AM_drawThings` | function | `progs/doomgeneric/am_map.c:1291` | `void AM_drawThings ( int	colors,   int 	colorrange)` |
-| `AM_drawWalls` | function | `progs/doomgeneric/am_map.c:1123` | `void AM_drawWalls(void)` |
-| `AM_findMinMaxBoundaries` | function | `progs/doomgeneric/am_map.c:355` | `void AM_findMinMaxBoundaries(void)` |
-| `AM_getIslope` | function | `progs/doomgeneric/am_map.c:275` | `void AM_getIslope ( mline_t*	ml,   islope_t*	is )` |
-| `AM_initVariables` | function | `progs/doomgeneric/am_map.c:424` | `void AM_initVariables(void)` |
-| `AM_loadPics` | function | `progs/doomgeneric/am_map.c:480` | `void AM_loadPics(void)` |
-| `AM_maxOutWindowScale` | function | `progs/doomgeneric/am_map.c:583` | `void AM_maxOutWindowScale(void)` |
-| `AM_minOutWindowScale` | function | `progs/doomgeneric/am_map.c:573` | `void AM_minOutWindowScale(void)` |
-| `AM_restoreScaleAndLoc` | function | `progs/doomgeneric/am_map.c:319` | `void AM_restoreScaleAndLoc(void)` |
-| `AM_rotate` | function | `progs/doomgeneric/am_map.c:1179` | `void AM_rotate ( fixed_t*	x,   fixed_t*	y,   angle_t	a )` |
-| `AM_saveScaleAndLoc` | function | `progs/doomgeneric/am_map.c:308` | `void AM_saveScaleAndLoc(void)` |
-| `AM_unloadPics` | function | `progs/doomgeneric/am_map.c:493` | `void AM_unloadPics(void)` |
-| `AM_updateLightLev` | function | `progs/doomgeneric/am_map.c:785` | `void AM_updateLightLev(void)` |
-| `BACKGROUND` | macro | `progs/doomgeneric/am_map.c:66` | `#define BACKGROUND` |
-| `BLACK` | macro | `progs/doomgeneric/am_map.c:62` | `#define BLACK` |
-| `BLUERANGE` | macro | `progs/doomgeneric/am_map.c:53` | `#define BLUERANGE` |
-| `BLUES` | macro | `progs/doomgeneric/am_map.c:52` | `#define BLUES` |
-| `BROWNRANGE` | macro | `progs/doomgeneric/am_map.c:59` | `#define BROWNRANGE` |
-| `BROWNS` | macro | `progs/doomgeneric/am_map.c:58` | `#define BROWNS` |
-| `CDWALLCOLORS` | macro | `progs/doomgeneric/am_map.c:75` | `#define CDWALLCOLORS` |
-| `CDWALLRANGE` | macro | `progs/doomgeneric/am_map.c:76` | `#define CDWALLRANGE` |
-| `CXMTOF` | macro | `progs/doomgeneric/am_map.c:105` | `#define CXMTOF(x)` |
-| `CYMTOF` | macro | `progs/doomgeneric/am_map.c:106` | `#define CYMTOF(y)` |
-| `DOOUTCODE` | macro | `progs/doomgeneric/am_map.c:869` | `#define DOOUTCODE(oc, mx, my)` |
-| `FDWALLCOLORS` | macro | `progs/doomgeneric/am_map.c:73` | `#define FDWALLCOLORS` |
-| `FDWALLRANGE` | macro | `progs/doomgeneric/am_map.c:74` | `#define FDWALLRANGE` |
-| `FTOM` | macro | `progs/doomgeneric/am_map.c:102` | `#define FTOM(x)` |
-| `F_PANINC` | macro | `progs/doomgeneric/am_map.c:93` | `#define F_PANINC` |
-| `GRAYS` | macro | `progs/doomgeneric/am_map.c:56` | `#define GRAYS` |
-| `GRAYSRANGE` | macro | `progs/doomgeneric/am_map.c:57` | `#define GRAYSRANGE` |
-| `GREENRANGE` | macro | `progs/doomgeneric/am_map.c:55` | `#define GREENRANGE` |
-| `GREENS` | macro | `progs/doomgeneric/am_map.c:54` | `#define GREENS` |
-| `GRIDCOLORS` | macro | `progs/doomgeneric/am_map.c:81` | `#define GRIDCOLORS` |
-| `GRIDRANGE` | macro | `progs/doomgeneric/am_map.c:82` | `#define GRIDRANGE` |
-| `INITSCALEMTOF` | macro | `progs/doomgeneric/am_map.c:90` | `#define INITSCALEMTOF` |
-| `LINE_NEVERSEE` | macro | `progs/doomgeneric/am_map.c:109` | `#define LINE_NEVERSEE` |
-| `MTOF` | macro | `progs/doomgeneric/am_map.c:103` | `#define MTOF(x)` |
-| `M_ZOOMIN` | macro | `progs/doomgeneric/am_map.c:96` | `#define M_ZOOMIN` |
-| `M_ZOOMOUT` | macro | `progs/doomgeneric/am_map.c:99` | `#define M_ZOOMOUT` |
-| `PUTDOT` | macro | `progs/doomgeneric/am_map.c:1010` | `#define PUTDOT(xx,yy,cc)` |
-| `R` | macro | `progs/doomgeneric/am_map.c:143` | `#define R` |
-| `R` | macro | `progs/doomgeneric/am_map.c:155` | `#define R` |
-| `R` | macro | `progs/doomgeneric/am_map.c:176` | `#define R` |
-| `R` | macro | `progs/doomgeneric/am_map.c:184` | `#define R` |
-| `REDRANGE` | macro | `progs/doomgeneric/am_map.c:51` | `#define REDRANGE` |
-| `REDS` | macro | `progs/doomgeneric/am_map.c:50` | `#define REDS` |
-| `SECRETWALLCOLORS` | macro | `progs/doomgeneric/am_map.c:79` | `#define SECRETWALLCOLORS` |
-| `SECRETWALLRANGE` | macro | `progs/doomgeneric/am_map.c:80` | `#define SECRETWALLRANGE` |
-| `THINGCOLORS` | macro | `progs/doomgeneric/am_map.c:77` | `#define THINGCOLORS` |
-| `THINGRANGE` | macro | `progs/doomgeneric/am_map.c:78` | `#define THINGRANGE` |
-| `TSWALLCOLORS` | macro | `progs/doomgeneric/am_map.c:71` | `#define TSWALLCOLORS` |
-| `TSWALLRANGE` | macro | `progs/doomgeneric/am_map.c:72` | `#define TSWALLRANGE` |
-| `WALLCOLORS` | macro | `progs/doomgeneric/am_map.c:69` | `#define WALLCOLORS` |
-| `WALLRANGE` | macro | `progs/doomgeneric/am_map.c:70` | `#define WALLRANGE` |
-| `WHITE` | macro | `progs/doomgeneric/am_map.c:63` | `#define WHITE` |
-| `XHAIRCOLORS` | macro | `progs/doomgeneric/am_map.c:83` | `#define XHAIRCOLORS` |
-| `YELLOWRANGE` | macro | `progs/doomgeneric/am_map.c:61` | `#define YELLOWRANGE` |
-| `YELLOWS` | macro | `progs/doomgeneric/am_map.c:60` | `#define YELLOWS` |
-| `YOURCOLORS` | macro | `progs/doomgeneric/am_map.c:67` | `#define YOURCOLORS` |
-| `YOURRANGE` | macro | `progs/doomgeneric/am_map.c:68` | `#define YOURRANGE` |
-| `fline_t` | struct | `progs/doomgeneric/am_map.c:116` | `` |
-| `fpoint_t` | struct | `progs/doomgeneric/am_map.c:111` | `` |
-| `islope_t` | struct | `progs/doomgeneric/am_map.c:131` | `` |
-| `mline_t` | struct | `progs/doomgeneric/am_map.c:126` | `` |
-| `mpoint_t` | struct | `progs/doomgeneric/am_map.c:121` | `` |
-| `AM_Drawer` | function | `progs/doomgeneric/am_map.h:39` | `void AM_Drawer (void);` |
-| `AM_MSGENTERED` | macro | `progs/doomgeneric/am_map.h:27` | `#define AM_MSGENTERED` |
-| `AM_MSGEXITED` | macro | `progs/doomgeneric/am_map.h:28` | `#define AM_MSGEXITED` |
-| `AM_MSGHEADER` | macro | `progs/doomgeneric/am_map.h:26` | `#define AM_MSGHEADER` |
-| `AM_Stop` | function | `progs/doomgeneric/am_map.h:43` | `void AM_Stop (void);` |
-| `AM_Ticker` | function | `progs/doomgeneric/am_map.h:35` | `void AM_Ticker (void);` |
-| `__AMMAP_H__` | macro | `progs/doomgeneric/am_map.h:20` | `#define __AMMAP_H__` |
-| `cheat_amap` | variable | `progs/doomgeneric/am_map.h:46` | `extern cheatseq_t cheat_amap;` |
-| `FILES_DIR` | macro | `progs/doomgeneric/config.h:100` | `#define FILES_DIR` |
-| `HAVE_INTTYPES_H` | macro | `progs/doomgeneric/config.h:10` | `#define HAVE_INTTYPES_H` |
-| `HAVE_STDINT_H` | macro | `progs/doomgeneric/config.h:46` | `#define HAVE_STDINT_H` |
-| `HAVE_STDLIB_H` | macro | `progs/doomgeneric/config.h:49` | `#define HAVE_STDLIB_H` |
-| `HAVE_STRINGS_H` | macro | `progs/doomgeneric/config.h:52` | `#define HAVE_STRINGS_H` |
-| `HAVE_STRING_H` | macro | `progs/doomgeneric/config.h:55` | `#define HAVE_STRING_H` |
-| `HAVE_SYS_TYPES_H` | macro | `progs/doomgeneric/config.h:61` | `#define HAVE_SYS_TYPES_H` |
-| `PACKAGE` | macro | `progs/doomgeneric/config.h:67` | `#define PACKAGE` |
-| `PACKAGE_NAME` | macro | `progs/doomgeneric/config.h:73` | `#define PACKAGE_NAME` |
-| `PACKAGE_STRING` | macro | `progs/doomgeneric/config.h:76` | `#define PACKAGE_STRING` |
-| `PACKAGE_TARNAME` | macro | `progs/doomgeneric/config.h:79` | `#define PACKAGE_TARNAME` |
-| `PACKAGE_URL` | macro | `progs/doomgeneric/config.h:82` | `#define PACKAGE_URL` |
-| `PACKAGE_VERSION` | macro | `progs/doomgeneric/config.h:85` | `#define PACKAGE_VERSION` |
-| `PROGRAM_PREFIX` | macro | `progs/doomgeneric/config.h:88` | `#define PROGRAM_PREFIX` |
-| `STDC_HEADERS` | macro | `progs/doomgeneric/config.h:91` | `#define STDC_HEADERS` |
-| `VERSION` | macro | `progs/doomgeneric/config.h:94` | `#define VERSION` |
-| `AMSTR_FOLLOWOFF` | macro | `progs/doomgeneric/d_englsh.h:324` | `#define AMSTR_FOLLOWOFF` |
-| `AMSTR_FOLLOWON` | macro | `progs/doomgeneric/d_englsh.h:323` | `#define AMSTR_FOLLOWON` |
-| `AMSTR_GRIDOFF` | macro | `progs/doomgeneric/d_englsh.h:327` | `#define AMSTR_GRIDOFF` |
-| `AMSTR_GRIDON` | macro | `progs/doomgeneric/d_englsh.h:326` | `#define AMSTR_GRIDON` |
-| `AMSTR_MARKEDSPOT` | macro | `progs/doomgeneric/d_englsh.h:329` | `#define AMSTR_MARKEDSPOT` |
-| `AMSTR_MARKSCLEARED` | macro | `progs/doomgeneric/d_englsh.h:330` | `#define AMSTR_MARKSCLEARED` |
-| `C1TEXT` | macro | `progs/doomgeneric/d_englsh.h:435` | `#define C1TEXT` |
-| `C2TEXT` | macro | `progs/doomgeneric/d_englsh.h:451` | `#define C2TEXT` |
-| `C3TEXT` | macro | `progs/doomgeneric/d_englsh.h:473` | `#define C3TEXT` |
-| `C4TEXT` | macro | `progs/doomgeneric/d_englsh.h:487` | `#define C4TEXT` |
-| `C5TEXT` | macro | `progs/doomgeneric/d_englsh.h:508` | `#define C5TEXT` |
-| `C6TEXT` | macro | `progs/doomgeneric/d_englsh.h:518` | `#define C6TEXT` |
-| `CC_ARACH` | macro | `progs/doomgeneric/d_englsh.h:683` | `#define CC_ARACH` |
-| `CC_ARCH` | macro | `progs/doomgeneric/d_englsh.h:687` | `#define CC_ARCH` |
-| `CC_BARON` | macro | `progs/doomgeneric/d_englsh.h:682` | `#define CC_BARON` |
-| `CC_CACO` | macro | `progs/doomgeneric/d_englsh.h:680` | `#define CC_CACO` |
-| `CC_CYBER` | macro | `progs/doomgeneric/d_englsh.h:689` | `#define CC_CYBER` |
-| `CC_DEMON` | macro | `progs/doomgeneric/d_englsh.h:678` | `#define CC_DEMON` |
-| `CC_HEAVY` | macro | `progs/doomgeneric/d_englsh.h:676` | `#define CC_HEAVY` |
-| `CC_HELL` | macro | `progs/doomgeneric/d_englsh.h:681` | `#define CC_HELL` |
-| `CC_HERO` | macro | `progs/doomgeneric/d_englsh.h:690` | `#define CC_HERO` |
-| `CC_IMP` | macro | `progs/doomgeneric/d_englsh.h:677` | `#define CC_IMP` |
-| `CC_LOST` | macro | `progs/doomgeneric/d_englsh.h:679` | `#define CC_LOST` |
-| `CC_MANCU` | macro | `progs/doomgeneric/d_englsh.h:686` | `#define CC_MANCU` |
-| `CC_PAIN` | macro | `progs/doomgeneric/d_englsh.h:684` | `#define CC_PAIN` |
-| `CC_REVEN` | macro | `progs/doomgeneric/d_englsh.h:685` | `#define CC_REVEN` |
-| `CC_SHOTGUN` | macro | `progs/doomgeneric/d_englsh.h:675` | `#define CC_SHOTGUN` |
-| `CC_SPIDER` | macro | `progs/doomgeneric/d_englsh.h:688` | `#define CC_SPIDER` |
-| `CC_ZOMBIE` | macro | `progs/doomgeneric/d_englsh.h:674` | `#define CC_ZOMBIE` |
-| `DETAILHI` | macro | `progs/doomgeneric/d_englsh.h:65` | `#define DETAILHI` |
-| `DETAILLO` | macro | `progs/doomgeneric/d_englsh.h:66` | `#define DETAILLO` |
-| `DOSY` | macro | `progs/doomgeneric/d_englsh.h:63` | `#define DOSY` |
-| `D_CDROM` | macro | `progs/doomgeneric/d_englsh.h:31` | `#define D_CDROM` |
-| `D_DEVSTR` | macro | `progs/doomgeneric/d_englsh.h:30` | `#define D_DEVSTR` |
-| `E1TEXT` | macro | `progs/doomgeneric/d_englsh.h:356` | `#define E1TEXT` |
-| `E2TEXT` | macro | `progs/doomgeneric/d_englsh.h:374` | `#define E2TEXT` |
-| `E3TEXT` | macro | `progs/doomgeneric/d_englsh.h:394` | `#define E3TEXT` |
-| `E4TEXT` | macro | `progs/doomgeneric/d_englsh.h:414` | `#define E4TEXT` |
-| `EMPTYSTRING` | macro | `progs/doomgeneric/d_englsh.h:72` | `#define EMPTYSTRING` |
-| `ENDGAME` | macro | `progs/doomgeneric/d_englsh.h:61` | `#define ENDGAME` |
-| `GAMMALVL0` | macro | `progs/doomgeneric/d_englsh.h:67` | `#define GAMMALVL0` |
-| `GAMMALVL1` | macro | `progs/doomgeneric/d_englsh.h:68` | `#define GAMMALVL1` |
-| `GAMMALVL2` | macro | `progs/doomgeneric/d_englsh.h:69` | `#define GAMMALVL2` |
-| `GAMMALVL3` | macro | `progs/doomgeneric/d_englsh.h:70` | `#define GAMMALVL3` |
-| `GAMMALVL4` | macro | `progs/doomgeneric/d_englsh.h:71` | `#define GAMMALVL4` |
-| `GGSAVED` | macro | `progs/doomgeneric/d_englsh.h:132` | `#define GGSAVED` |
-| `GOTARMBONUS` | macro | `progs/doomgeneric/d_englsh.h:80` | `#define GOTARMBONUS` |
-| `GOTARMOR` | macro | `progs/doomgeneric/d_englsh.h:77` | `#define GOTARMOR` |
-| `GOTBACKPACK` | macro | `progs/doomgeneric/d_englsh.h:109` | `#define GOTBACKPACK` |
-| `GOTBERSERK` | macro | `progs/doomgeneric/d_englsh.h:94` | `#define GOTBERSERK` |
-| `GOTBFG9000` | macro | `progs/doomgeneric/d_englsh.h:111` | `#define GOTBFG9000` |
-| `GOTBLUECARD` | macro | `progs/doomgeneric/d_englsh.h:86` | `#define GOTBLUECARD` |
-| `GOTBLUESKUL` | macro | `progs/doomgeneric/d_englsh.h:89` | `#define GOTBLUESKUL` |
-| `GOTCELL` | macro | `progs/doomgeneric/d_englsh.h:105` | `#define GOTCELL` |
-| `GOTCELLBOX` | macro | `progs/doomgeneric/d_englsh.h:106` | `#define GOTCELLBOX` |
-| `GOTCHAINGUN` | macro | `progs/doomgeneric/d_englsh.h:112` | `#define GOTCHAINGUN` |
-| `GOTCHAINSAW` | macro | `progs/doomgeneric/d_englsh.h:113` | `#define GOTCHAINSAW` |
-| `GOTCLIP` | macro | `progs/doomgeneric/d_englsh.h:101` | `#define GOTCLIP` |
-| `GOTCLIPBOX` | macro | `progs/doomgeneric/d_englsh.h:102` | `#define GOTCLIPBOX` |
-| `GOTHTHBONUS` | macro | `progs/doomgeneric/d_englsh.h:79` | `#define GOTHTHBONUS` |
-| `GOTINVIS` | macro | `progs/doomgeneric/d_englsh.h:95` | `#define GOTINVIS` |
-| `GOTINVUL` | macro | `progs/doomgeneric/d_englsh.h:93` | `#define GOTINVUL` |
-| `GOTLAUNCHER` | macro | `progs/doomgeneric/d_englsh.h:114` | `#define GOTLAUNCHER` |
-| `GOTMAP` | macro | `progs/doomgeneric/d_englsh.h:97` | `#define GOTMAP` |
-| `GOTMEDIKIT` | macro | `progs/doomgeneric/d_englsh.h:83` | `#define GOTMEDIKIT` |
-| `GOTMEDINEED` | macro | `progs/doomgeneric/d_englsh.h:82` | `#define GOTMEDINEED` |
-| `GOTMEGA` | macro | `progs/doomgeneric/d_englsh.h:78` | `#define GOTMEGA` |
-| `GOTMSPHERE` | macro | `progs/doomgeneric/d_englsh.h:99` | `#define GOTMSPHERE` |
-| `GOTPLASMA` | macro | `progs/doomgeneric/d_englsh.h:115` | `#define GOTPLASMA` |
-| `GOTREDCARD` | macro | `progs/doomgeneric/d_englsh.h:88` | `#define GOTREDCARD` |
-| `GOTREDSKULL` | macro | `progs/doomgeneric/d_englsh.h:91` | `#define GOTREDSKULL` |
-| `GOTROCKBOX` | macro | `progs/doomgeneric/d_englsh.h:104` | `#define GOTROCKBOX` |
-| `GOTROCKET` | macro | `progs/doomgeneric/d_englsh.h:103` | `#define GOTROCKET` |
-| `GOTSHELLBOX` | macro | `progs/doomgeneric/d_englsh.h:108` | `#define GOTSHELLBOX` |
-| `GOTSHELLS` | macro | `progs/doomgeneric/d_englsh.h:107` | `#define GOTSHELLS` |
-| `GOTSHOTGUN` | macro | `progs/doomgeneric/d_englsh.h:116` | `#define GOTSHOTGUN` |
-| `GOTSHOTGUN2` | macro | `progs/doomgeneric/d_englsh.h:117` | `#define GOTSHOTGUN2` |
-| `GOTSTIM` | macro | `progs/doomgeneric/d_englsh.h:81` | `#define GOTSTIM` |
-| `GOTSUIT` | macro | `progs/doomgeneric/d_englsh.h:96` | `#define GOTSUIT` |
-| `GOTSUPER` | macro | `progs/doomgeneric/d_englsh.h:84` | `#define GOTSUPER` |
-| `GOTVISOR` | macro | `progs/doomgeneric/d_englsh.h:98` | `#define GOTVISOR` |
-| `GOTYELWCARD` | macro | `progs/doomgeneric/d_englsh.h:87` | `#define GOTYELWCARD` |
-| `GOTYELWSKUL` | macro | `progs/doomgeneric/d_englsh.h:90` | `#define GOTYELWSKUL` |
-| `HUSTR_1` | macro | `progs/doomgeneric/d_englsh.h:179` | `#define HUSTR_1` |
-| `HUSTR_10` | macro | `progs/doomgeneric/d_englsh.h:188` | `#define HUSTR_10` |
-| `HUSTR_11` | macro | `progs/doomgeneric/d_englsh.h:189` | `#define HUSTR_11` |
-| `HUSTR_12` | macro | `progs/doomgeneric/d_englsh.h:191` | `#define HUSTR_12` |
-| `HUSTR_13` | macro | `progs/doomgeneric/d_englsh.h:192` | `#define HUSTR_13` |
-| `HUSTR_14` | macro | `progs/doomgeneric/d_englsh.h:193` | `#define HUSTR_14` |
-| `HUSTR_15` | macro | `progs/doomgeneric/d_englsh.h:194` | `#define HUSTR_15` |
-| `HUSTR_16` | macro | `progs/doomgeneric/d_englsh.h:195` | `#define HUSTR_16` |
-| `HUSTR_17` | macro | `progs/doomgeneric/d_englsh.h:196` | `#define HUSTR_17` |
-| `HUSTR_18` | macro | `progs/doomgeneric/d_englsh.h:197` | `#define HUSTR_18` |
-| `HUSTR_19` | macro | `progs/doomgeneric/d_englsh.h:198` | `#define HUSTR_19` |
-| `HUSTR_2` | macro | `progs/doomgeneric/d_englsh.h:180` | `#define HUSTR_2` |
-| `HUSTR_20` | macro | `progs/doomgeneric/d_englsh.h:199` | `#define HUSTR_20` |
-| `HUSTR_21` | macro | `progs/doomgeneric/d_englsh.h:201` | `#define HUSTR_21` |
-| `HUSTR_22` | macro | `progs/doomgeneric/d_englsh.h:202` | `#define HUSTR_22` |
-| `HUSTR_23` | macro | `progs/doomgeneric/d_englsh.h:203` | `#define HUSTR_23` |
-| `HUSTR_24` | macro | `progs/doomgeneric/d_englsh.h:204` | `#define HUSTR_24` |
-| `HUSTR_25` | macro | `progs/doomgeneric/d_englsh.h:205` | `#define HUSTR_25` |
-| `HUSTR_26` | macro | `progs/doomgeneric/d_englsh.h:206` | `#define HUSTR_26` |
-| `HUSTR_27` | macro | `progs/doomgeneric/d_englsh.h:207` | `#define HUSTR_27` |
-| `HUSTR_28` | macro | `progs/doomgeneric/d_englsh.h:208` | `#define HUSTR_28` |
-| `HUSTR_29` | macro | `progs/doomgeneric/d_englsh.h:209` | `#define HUSTR_29` |
-| `HUSTR_3` | macro | `progs/doomgeneric/d_englsh.h:181` | `#define HUSTR_3` |
-| `HUSTR_30` | macro | `progs/doomgeneric/d_englsh.h:210` | `#define HUSTR_30` |
-| `HUSTR_31` | macro | `progs/doomgeneric/d_englsh.h:212` | `#define HUSTR_31` |
-| `HUSTR_32` | macro | `progs/doomgeneric/d_englsh.h:213` | `#define HUSTR_32` |
-| `HUSTR_4` | macro | `progs/doomgeneric/d_englsh.h:182` | `#define HUSTR_4` |
-| `HUSTR_5` | macro | `progs/doomgeneric/d_englsh.h:183` | `#define HUSTR_5` |
-| `HUSTR_6` | macro | `progs/doomgeneric/d_englsh.h:184` | `#define HUSTR_6` |
-| `HUSTR_7` | macro | `progs/doomgeneric/d_englsh.h:185` | `#define HUSTR_7` |
-| `HUSTR_8` | macro | `progs/doomgeneric/d_englsh.h:186` | `#define HUSTR_8` |
-| `HUSTR_9` | macro | `progs/doomgeneric/d_englsh.h:187` | `#define HUSTR_9` |
-| `HUSTR_CHATMACRO0` | macro | `progs/doomgeneric/d_englsh.h:296` | `#define HUSTR_CHATMACRO0` |
-| `HUSTR_CHATMACRO1` | macro | `progs/doomgeneric/d_englsh.h:287` | `#define HUSTR_CHATMACRO1` |
-| `HUSTR_CHATMACRO2` | macro | `progs/doomgeneric/d_englsh.h:288` | `#define HUSTR_CHATMACRO2` |
-| `HUSTR_CHATMACRO3` | macro | `progs/doomgeneric/d_englsh.h:289` | `#define HUSTR_CHATMACRO3` |
-| `HUSTR_CHATMACRO4` | macro | `progs/doomgeneric/d_englsh.h:290` | `#define HUSTR_CHATMACRO4` |
-| `HUSTR_CHATMACRO5` | macro | `progs/doomgeneric/d_englsh.h:291` | `#define HUSTR_CHATMACRO5` |
-| `HUSTR_CHATMACRO6` | macro | `progs/doomgeneric/d_englsh.h:292` | `#define HUSTR_CHATMACRO6` |
-| `HUSTR_CHATMACRO7` | macro | `progs/doomgeneric/d_englsh.h:293` | `#define HUSTR_CHATMACRO7` |
-| `HUSTR_CHATMACRO8` | macro | `progs/doomgeneric/d_englsh.h:294` | `#define HUSTR_CHATMACRO8` |
-| `HUSTR_CHATMACRO9` | macro | `progs/doomgeneric/d_englsh.h:295` | `#define HUSTR_CHATMACRO9` |
-| `HUSTR_E1M1` | macro | `progs/doomgeneric/d_englsh.h:139` | `#define HUSTR_E1M1` |
-| `HUSTR_E1M2` | macro | `progs/doomgeneric/d_englsh.h:140` | `#define HUSTR_E1M2` |
-| `HUSTR_E1M3` | macro | `progs/doomgeneric/d_englsh.h:141` | `#define HUSTR_E1M3` |
-| `HUSTR_E1M4` | macro | `progs/doomgeneric/d_englsh.h:142` | `#define HUSTR_E1M4` |
-| `HUSTR_E1M5` | macro | `progs/doomgeneric/d_englsh.h:143` | `#define HUSTR_E1M5` |
-| `HUSTR_E1M6` | macro | `progs/doomgeneric/d_englsh.h:144` | `#define HUSTR_E1M6` |
-| `HUSTR_E1M7` | macro | `progs/doomgeneric/d_englsh.h:145` | `#define HUSTR_E1M7` |
-| `HUSTR_E1M8` | macro | `progs/doomgeneric/d_englsh.h:146` | `#define HUSTR_E1M8` |
-| `HUSTR_E1M9` | macro | `progs/doomgeneric/d_englsh.h:147` | `#define HUSTR_E1M9` |
-| `HUSTR_E2M1` | macro | `progs/doomgeneric/d_englsh.h:149` | `#define HUSTR_E2M1` |
-| `HUSTR_E2M2` | macro | `progs/doomgeneric/d_englsh.h:150` | `#define HUSTR_E2M2` |
-| `HUSTR_E2M3` | macro | `progs/doomgeneric/d_englsh.h:151` | `#define HUSTR_E2M3` |
-| `HUSTR_E2M4` | macro | `progs/doomgeneric/d_englsh.h:152` | `#define HUSTR_E2M4` |
-| `HUSTR_E2M5` | macro | `progs/doomgeneric/d_englsh.h:153` | `#define HUSTR_E2M5` |
-| `HUSTR_E2M6` | macro | `progs/doomgeneric/d_englsh.h:154` | `#define HUSTR_E2M6` |
-| `HUSTR_E2M7` | macro | `progs/doomgeneric/d_englsh.h:155` | `#define HUSTR_E2M7` |
-| `HUSTR_E2M8` | macro | `progs/doomgeneric/d_englsh.h:156` | `#define HUSTR_E2M8` |
-| `HUSTR_E2M9` | macro | `progs/doomgeneric/d_englsh.h:157` | `#define HUSTR_E2M9` |
-| `HUSTR_E3M1` | macro | `progs/doomgeneric/d_englsh.h:159` | `#define HUSTR_E3M1` |
-| `HUSTR_E3M2` | macro | `progs/doomgeneric/d_englsh.h:160` | `#define HUSTR_E3M2` |
-| `HUSTR_E3M3` | macro | `progs/doomgeneric/d_englsh.h:161` | `#define HUSTR_E3M3` |
-| `HUSTR_E3M4` | macro | `progs/doomgeneric/d_englsh.h:162` | `#define HUSTR_E3M4` |
-| `HUSTR_E3M5` | macro | `progs/doomgeneric/d_englsh.h:163` | `#define HUSTR_E3M5` |
-| `HUSTR_E3M6` | macro | `progs/doomgeneric/d_englsh.h:164` | `#define HUSTR_E3M6` |
-| `HUSTR_E3M7` | macro | `progs/doomgeneric/d_englsh.h:165` | `#define HUSTR_E3M7` |
-| `HUSTR_E3M8` | macro | `progs/doomgeneric/d_englsh.h:166` | `#define HUSTR_E3M8` |
-| `HUSTR_E3M9` | macro | `progs/doomgeneric/d_englsh.h:167` | `#define HUSTR_E3M9` |
-| `HUSTR_E4M1` | macro | `progs/doomgeneric/d_englsh.h:169` | `#define HUSTR_E4M1` |
-| `HUSTR_E4M2` | macro | `progs/doomgeneric/d_englsh.h:170` | `#define HUSTR_E4M2` |
-| `HUSTR_E4M3` | macro | `progs/doomgeneric/d_englsh.h:171` | `#define HUSTR_E4M3` |
-| `HUSTR_E4M4` | macro | `progs/doomgeneric/d_englsh.h:172` | `#define HUSTR_E4M4` |
-| `HUSTR_E4M5` | macro | `progs/doomgeneric/d_englsh.h:173` | `#define HUSTR_E4M5` |
-| `HUSTR_E4M6` | macro | `progs/doomgeneric/d_englsh.h:174` | `#define HUSTR_E4M6` |
-| `HUSTR_E4M7` | macro | `progs/doomgeneric/d_englsh.h:175` | `#define HUSTR_E4M7` |
-| `HUSTR_E4M8` | macro | `progs/doomgeneric/d_englsh.h:176` | `#define HUSTR_E4M8` |
-| `HUSTR_E4M9` | macro | `progs/doomgeneric/d_englsh.h:177` | `#define HUSTR_E4M9` |
-| `HUSTR_KEYBROWN` | macro | `progs/doomgeneric/d_englsh.h:316` | `#define HUSTR_KEYBROWN` |
-| `HUSTR_KEYGREEN` | macro | `progs/doomgeneric/d_englsh.h:314` | `#define HUSTR_KEYGREEN` |
-| `HUSTR_KEYINDIGO` | macro | `progs/doomgeneric/d_englsh.h:315` | `#define HUSTR_KEYINDIGO` |
-| `HUSTR_KEYRED` | macro | `progs/doomgeneric/d_englsh.h:317` | `#define HUSTR_KEYRED` |
-| `HUSTR_MESSAGESENT` | macro | `progs/doomgeneric/d_englsh.h:304` | `#define HUSTR_MESSAGESENT` |
-| `HUSTR_MSGU` | macro | `progs/doomgeneric/d_englsh.h:137` | `#define HUSTR_MSGU` |
-| `HUSTR_PLRBROWN` | macro | `progs/doomgeneric/d_englsh.h:311` | `#define HUSTR_PLRBROWN` |
-| `HUSTR_PLRGREEN` | macro | `progs/doomgeneric/d_englsh.h:309` | `#define HUSTR_PLRGREEN` |
-| `HUSTR_PLRINDIGO` | macro | `progs/doomgeneric/d_englsh.h:310` | `#define HUSTR_PLRINDIGO` |
-| `HUSTR_PLRRED` | macro | `progs/doomgeneric/d_englsh.h:312` | `#define HUSTR_PLRRED` |
-| `HUSTR_TALKTOSELF1` | macro | `progs/doomgeneric/d_englsh.h:298` | `#define HUSTR_TALKTOSELF1` |
-| `HUSTR_TALKTOSELF2` | macro | `progs/doomgeneric/d_englsh.h:299` | `#define HUSTR_TALKTOSELF2` |
-| `HUSTR_TALKTOSELF3` | macro | `progs/doomgeneric/d_englsh.h:300` | `#define HUSTR_TALKTOSELF3` |
-| `HUSTR_TALKTOSELF4` | macro | `progs/doomgeneric/d_englsh.h:301` | `#define HUSTR_TALKTOSELF4` |
-| `HUSTR_TALKTOSELF5` | macro | `progs/doomgeneric/d_englsh.h:302` | `#define HUSTR_TALKTOSELF5` |
-| `LOADNET` | macro | `progs/doomgeneric/d_englsh.h:39` | `#define LOADNET` |
-| `MSGOFF` | macro | `progs/doomgeneric/d_englsh.h:58` | `#define MSGOFF` |
-| `MSGON` | macro | `progs/doomgeneric/d_englsh.h:59` | `#define MSGON` |
-| `NETEND` | macro | `progs/doomgeneric/d_englsh.h:60` | `#define NETEND` |
-| `NEWGAME` | macro | `progs/doomgeneric/d_englsh.h:46` | `#define NEWGAME` |
-| `NIGHTMARE` | macro | `progs/doomgeneric/d_englsh.h:50` | `#define NIGHTMARE` |
-| `P1TEXT` | macro | `progs/doomgeneric/d_englsh.h:526` | `#define P1TEXT` |
-| `P2TEXT` | macro | `progs/doomgeneric/d_englsh.h:543` | `#define P2TEXT` |
-| `P3TEXT` | macro | `progs/doomgeneric/d_englsh.h:554` | `#define P3TEXT` |
-| `P4TEXT` | macro | `progs/doomgeneric/d_englsh.h:568` | `#define P4TEXT` |
-| `P5TEXT` | macro | `progs/doomgeneric/d_englsh.h:584` | `#define P5TEXT` |
-| `P6TEXT` | macro | `progs/doomgeneric/d_englsh.h:592` | `#define P6TEXT` |
-| `PD_BLUEK` | macro | `progs/doomgeneric/d_englsh.h:125` | `#define PD_BLUEK` |
-| `PD_BLUEO` | macro | `progs/doomgeneric/d_englsh.h:122` | `#define PD_BLUEO` |
-| `PD_REDK` | macro | `progs/doomgeneric/d_englsh.h:126` | `#define PD_REDK` |
-| `PD_REDO` | macro | `progs/doomgeneric/d_englsh.h:123` | `#define PD_REDO` |
-| `PD_YELLOWK` | macro | `progs/doomgeneric/d_englsh.h:127` | `#define PD_YELLOWK` |
-| `PD_YELLOWO` | macro | `progs/doomgeneric/d_englsh.h:124` | `#define PD_YELLOWO` |
-| `PHUSTR_1` | macro | `progs/doomgeneric/d_englsh.h:215` | `#define PHUSTR_1` |
-| `PHUSTR_10` | macro | `progs/doomgeneric/d_englsh.h:224` | `#define PHUSTR_10` |
-| `PHUSTR_11` | macro | `progs/doomgeneric/d_englsh.h:225` | `#define PHUSTR_11` |
-| `PHUSTR_12` | macro | `progs/doomgeneric/d_englsh.h:227` | `#define PHUSTR_12` |
-| `PHUSTR_13` | macro | `progs/doomgeneric/d_englsh.h:228` | `#define PHUSTR_13` |
-| `PHUSTR_14` | macro | `progs/doomgeneric/d_englsh.h:229` | `#define PHUSTR_14` |
-| `PHUSTR_15` | macro | `progs/doomgeneric/d_englsh.h:230` | `#define PHUSTR_15` |
-| `PHUSTR_16` | macro | `progs/doomgeneric/d_englsh.h:231` | `#define PHUSTR_16` |
-| `PHUSTR_17` | macro | `progs/doomgeneric/d_englsh.h:232` | `#define PHUSTR_17` |
-| `PHUSTR_18` | macro | `progs/doomgeneric/d_englsh.h:233` | `#define PHUSTR_18` |
-| `PHUSTR_19` | macro | `progs/doomgeneric/d_englsh.h:234` | `#define PHUSTR_19` |
-| `PHUSTR_2` | macro | `progs/doomgeneric/d_englsh.h:216` | `#define PHUSTR_2` |
-| `PHUSTR_20` | macro | `progs/doomgeneric/d_englsh.h:235` | `#define PHUSTR_20` |
-| `PHUSTR_21` | macro | `progs/doomgeneric/d_englsh.h:237` | `#define PHUSTR_21` |
-| `PHUSTR_22` | macro | `progs/doomgeneric/d_englsh.h:238` | `#define PHUSTR_22` |
-| `PHUSTR_23` | macro | `progs/doomgeneric/d_englsh.h:239` | `#define PHUSTR_23` |
-| `PHUSTR_24` | macro | `progs/doomgeneric/d_englsh.h:240` | `#define PHUSTR_24` |
-| `PHUSTR_25` | macro | `progs/doomgeneric/d_englsh.h:241` | `#define PHUSTR_25` |
-| `PHUSTR_26` | macro | `progs/doomgeneric/d_englsh.h:242` | `#define PHUSTR_26` |
-| `PHUSTR_27` | macro | `progs/doomgeneric/d_englsh.h:243` | `#define PHUSTR_27` |
-| `PHUSTR_28` | macro | `progs/doomgeneric/d_englsh.h:244` | `#define PHUSTR_28` |
-| `PHUSTR_29` | macro | `progs/doomgeneric/d_englsh.h:245` | `#define PHUSTR_29` |
-| `PHUSTR_3` | macro | `progs/doomgeneric/d_englsh.h:217` | `#define PHUSTR_3` |
-| `PHUSTR_30` | macro | `progs/doomgeneric/d_englsh.h:246` | `#define PHUSTR_30` |
-| `PHUSTR_31` | macro | `progs/doomgeneric/d_englsh.h:248` | `#define PHUSTR_31` |
-| `PHUSTR_32` | macro | `progs/doomgeneric/d_englsh.h:249` | `#define PHUSTR_32` |
-| `PHUSTR_4` | macro | `progs/doomgeneric/d_englsh.h:218` | `#define PHUSTR_4` |
-| `PHUSTR_5` | macro | `progs/doomgeneric/d_englsh.h:219` | `#define PHUSTR_5` |
-| `PHUSTR_6` | macro | `progs/doomgeneric/d_englsh.h:220` | `#define PHUSTR_6` |
-| `PHUSTR_7` | macro | `progs/doomgeneric/d_englsh.h:221` | `#define PHUSTR_7` |
-| `PHUSTR_8` | macro | `progs/doomgeneric/d_englsh.h:222` | `#define PHUSTR_8` |
-| `PHUSTR_9` | macro | `progs/doomgeneric/d_englsh.h:223` | `#define PHUSTR_9` |
-| `PRESSKEY` | macro | `progs/doomgeneric/d_englsh.h:36` | `#define PRESSKEY` |
-| `PRESSYN` | macro | `progs/doomgeneric/d_englsh.h:37` | `#define PRESSYN` |
-| `QLOADNET` | macro | `progs/doomgeneric/d_englsh.h:40` | `#define QLOADNET` |
-| `QLPROMPT` | macro | `progs/doomgeneric/d_englsh.h:44` | `#define QLPROMPT` |
-| `QSAVESPOT` | macro | `progs/doomgeneric/d_englsh.h:41` | `#define QSAVESPOT` |
-| `QSPROMPT` | macro | `progs/doomgeneric/d_englsh.h:43` | `#define QSPROMPT` |
-| `QUITMSG` | macro | `progs/doomgeneric/d_englsh.h:38` | `#define QUITMSG` |
-| `SAVEDEAD` | macro | `progs/doomgeneric/d_englsh.h:42` | `#define SAVEDEAD` |
-| `STSTR_BEHOLD` | macro | `progs/doomgeneric/d_englsh.h:347` | `#define STSTR_BEHOLD` |
-| `STSTR_BEHOLDX` | macro | `progs/doomgeneric/d_englsh.h:348` | `#define STSTR_BEHOLDX` |
-| `STSTR_CHOPPERS` | macro | `progs/doomgeneric/d_englsh.h:350` | `#define STSTR_CHOPPERS` |
-| `STSTR_CLEV` | macro | `progs/doomgeneric/d_englsh.h:351` | `#define STSTR_CLEV` |
-| `STSTR_DQDOFF` | macro | `progs/doomgeneric/d_englsh.h:339` | `#define STSTR_DQDOFF` |
-| `STSTR_DQDON` | macro | `progs/doomgeneric/d_englsh.h:338` | `#define STSTR_DQDON` |
-| `STSTR_FAADDED` | macro | `progs/doomgeneric/d_englsh.h:342` | `#define STSTR_FAADDED` |
-| `STSTR_KFAADDED` | macro | `progs/doomgeneric/d_englsh.h:341` | `#define STSTR_KFAADDED` |
-| `STSTR_MUS` | macro | `progs/doomgeneric/d_englsh.h:336` | `#define STSTR_MUS` |
-| `STSTR_NCOFF` | macro | `progs/doomgeneric/d_englsh.h:345` | `#define STSTR_NCOFF` |
-| `STSTR_NCON` | macro | `progs/doomgeneric/d_englsh.h:344` | `#define STSTR_NCON` |
-| `STSTR_NOMUS` | macro | `progs/doomgeneric/d_englsh.h:337` | `#define STSTR_NOMUS` |
-| `SWSTRING` | macro | `progs/doomgeneric/d_englsh.h:54` | `#define SWSTRING` |
-| `T1TEXT` | macro | `progs/doomgeneric/d_englsh.h:598` | `#define T1TEXT` |
-| `T2TEXT` | macro | `progs/doomgeneric/d_englsh.h:613` | `#define T2TEXT` |
-| `T3TEXT` | macro | `progs/doomgeneric/d_englsh.h:625` | `#define T3TEXT` |
-| `T4TEXT` | macro | `progs/doomgeneric/d_englsh.h:635` | `#define T4TEXT` |
-| `T5TEXT` | macro | `progs/doomgeneric/d_englsh.h:649` | `#define T5TEXT` |
-| `T6TEXT` | macro | `progs/doomgeneric/d_englsh.h:657` | `#define T6TEXT` |
-| `THUSTR_1` | macro | `progs/doomgeneric/d_englsh.h:251` | `#define THUSTR_1` |
-| `THUSTR_10` | macro | `progs/doomgeneric/d_englsh.h:260` | `#define THUSTR_10` |
-| `THUSTR_11` | macro | `progs/doomgeneric/d_englsh.h:261` | `#define THUSTR_11` |
-| `THUSTR_12` | macro | `progs/doomgeneric/d_englsh.h:263` | `#define THUSTR_12` |
-| `THUSTR_13` | macro | `progs/doomgeneric/d_englsh.h:264` | `#define THUSTR_13` |
-| `THUSTR_14` | macro | `progs/doomgeneric/d_englsh.h:265` | `#define THUSTR_14` |
-| `THUSTR_15` | macro | `progs/doomgeneric/d_englsh.h:266` | `#define THUSTR_15` |
-| `THUSTR_16` | macro | `progs/doomgeneric/d_englsh.h:267` | `#define THUSTR_16` |
-| `THUSTR_17` | macro | `progs/doomgeneric/d_englsh.h:268` | `#define THUSTR_17` |
-| `THUSTR_18` | macro | `progs/doomgeneric/d_englsh.h:269` | `#define THUSTR_18` |
-| `THUSTR_19` | macro | `progs/doomgeneric/d_englsh.h:270` | `#define THUSTR_19` |
-| `THUSTR_2` | macro | `progs/doomgeneric/d_englsh.h:252` | `#define THUSTR_2` |
-| `THUSTR_20` | macro | `progs/doomgeneric/d_englsh.h:271` | `#define THUSTR_20` |
-| `THUSTR_21` | macro | `progs/doomgeneric/d_englsh.h:273` | `#define THUSTR_21` |
-| `THUSTR_22` | macro | `progs/doomgeneric/d_englsh.h:274` | `#define THUSTR_22` |
-| `THUSTR_23` | macro | `progs/doomgeneric/d_englsh.h:275` | `#define THUSTR_23` |
-| `THUSTR_24` | macro | `progs/doomgeneric/d_englsh.h:276` | `#define THUSTR_24` |
-| `THUSTR_25` | macro | `progs/doomgeneric/d_englsh.h:277` | `#define THUSTR_25` |
-| `THUSTR_26` | macro | `progs/doomgeneric/d_englsh.h:278` | `#define THUSTR_26` |
-| `THUSTR_27` | macro | `progs/doomgeneric/d_englsh.h:279` | `#define THUSTR_27` |
-| `THUSTR_28` | macro | `progs/doomgeneric/d_englsh.h:280` | `#define THUSTR_28` |
-| `THUSTR_29` | macro | `progs/doomgeneric/d_englsh.h:281` | `#define THUSTR_29` |
-| `THUSTR_3` | macro | `progs/doomgeneric/d_englsh.h:253` | `#define THUSTR_3` |
-| `THUSTR_30` | macro | `progs/doomgeneric/d_englsh.h:282` | `#define THUSTR_30` |
-| `THUSTR_31` | macro | `progs/doomgeneric/d_englsh.h:284` | `#define THUSTR_31` |
-| `THUSTR_32` | macro | `progs/doomgeneric/d_englsh.h:285` | `#define THUSTR_32` |
-| `THUSTR_4` | macro | `progs/doomgeneric/d_englsh.h:254` | `#define THUSTR_4` |
-| `THUSTR_5` | macro | `progs/doomgeneric/d_englsh.h:255` | `#define THUSTR_5` |
-| `THUSTR_6` | macro | `progs/doomgeneric/d_englsh.h:256` | `#define THUSTR_6` |
-| `THUSTR_7` | macro | `progs/doomgeneric/d_englsh.h:257` | `#define THUSTR_7` |
-| `THUSTR_8` | macro | `progs/doomgeneric/d_englsh.h:258` | `#define THUSTR_8` |
-| `THUSTR_9` | macro | `progs/doomgeneric/d_englsh.h:259` | `#define THUSTR_9` |
-| `__D_ENGLSH__` | macro | `progs/doomgeneric/d_englsh.h:21` | `#define __D_ENGLSH__` |
-| `D_PopEvent` | function | `progs/doomgeneric/d_event.c:43` | `event_t *D_PopEvent(void)` |
-| `D_PostEvent` | function | `progs/doomgeneric/d_event.c:35` | `void D_PostEvent (event_t* ev)` |
+| `signal_terminate_self` | function | `kernel/signal.c:138` | `static void signal_terminate_self(int sig)` |
+| `sigstate` | struct | `kernel/signal.c:33` | `` |
+| `sigstate_alloc` | function | `kernel/signal.c:52` | `static struct sigstate *sigstate_alloc(void)` |
+| `sigstate_ensure_locked` | function | `kernel/signal.c:122` | `static struct sigstate *sigstate_ensure_locked(proc_t *p)` |
+| `sigstate_exec` | function | `kernel/signal.c:109` | `void sigstate_exec(struct sigstate *st)` |
+| `sigstate_fork` | function | `kernel/signal.c:76` | `struct sigstate *sigstate_fork(struct sigstate *parent)` |
+| `sigstate_release` | function | `kernel/signal.c:69` | `void sigstate_release(struct sigstate *st)` |
+| `sigstate_share` | function | `kernel/signal.c:95` | `struct sigstate *sigstate_share(struct sigstate *parent)` |
+| `sys_linux_sigaction` | function | `kernel/signal.c:367` | `long sys_linux_sigaction(long a1, long a2, long a3, long a4,                          long a5, lo...` |
+| `sys_linux_sigprocmask` | function | `kernel/signal.c:413` | `long sys_linux_sigprocmask(long a1, long a2, long a3, long a4,                            long a5...` |
+| `sys_linux_sigreturn` | function | `kernel/signal.c:451` | `long sys_linux_sigreturn(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `spawn_backup` | function | `kernel/spawn.c:12` | `int spawn_backup(spawn_ctx_t *ctx)` |
+| `spawn_copy_argv` | function | `kernel/spawn.c:100` | `char **spawn_copy_argv(int argc, const char **uargv)` |
+| `spawn_execute` | function | `kernel/spawn.c:307` | `int spawn_execute(const char *resolved, const char *redirect,                   unsigned char *da...` |
+| `spawn_free_argv` | function | `kernel/spawn.c:88` | `void spawn_free_argv(char **kargv, int argc)` |
+| `spawn_image_owner` | function | `kernel/spawn.c:205` | `int spawn_image_owner(const char *resolved, uint32_t *uid, uint32_t *gid,                       u...` |
+| `spawn_load_image` | function | `kernel/spawn.c:162` | `unsigned char *spawn_load_image(const char *resolved, unsigned *size_out)` |
+| `spawn_restore` | function | `kernel/spawn.c:39` | `void spawn_restore(spawn_ctx_t *ctx)` |
+| `spawn_run_exec` | function | `kernel/spawn.c:261` | `static int spawn_run_exec(const char *resolved, const char *redirect,                            ...` |
+| `spawn_run_rel` | function | `kernel/spawn.c:235` | `static int spawn_run_rel(const char *resolved, const char *redirect,                          uns...` |
+| `spawn_validate_argv` | function | `kernel/spawn.c:144` | `int spawn_validate_argv(int argc, const char **uargv)` |
+| `SM_CATALOGUE` | macro | `kernel/startmenu.c:16` | `#define SM_CATALOGUE` |
+| `SM_ICON_PX` | macro | `kernel/startmenu.c:18` | `#define SM_ICON_PX` |
+| `SM_ICON_SRC` | macro | `kernel/startmenu.c:19` | `#define SM_ICON_SRC` |
+| `SM_LINE_LEN` | macro | `kernel/startmenu.c:17` | `#define SM_LINE_LEN` |
+| `SM_RGB_DIM` | macro | `kernel/startmenu.c:25` | `#define SM_RGB_DIM` |
+| `SM_RGB_EDGE` | macro | `kernel/startmenu.c:22` | `#define SM_RGB_EDGE` |
+| `SM_RGB_FIELD` | macro | `kernel/startmenu.c:21` | `#define SM_RGB_FIELD` |
+| `SM_RGB_PANEL` | macro | `kernel/startmenu.c:20` | `#define SM_RGB_PANEL` |
+| `SM_RGB_SELECT` | macro | `kernel/startmenu.c:23` | `#define SM_RGB_SELECT` |
+| `SM_RGB_TEXT` | macro | `kernel/startmenu.c:24` | `#define SM_RGB_TEXT` |
+| `SM_WHEEL_ROWS` | macro | `kernel/startmenu.c:26` | `#define SM_WHEEL_ROWS` |
+| `sm_choose` | function | `kernel/startmenu.c:204` | `static void sm_choose(const char *cmd)` |
+| `sm_draw_footer` | function | `kernel/startmenu.c:149` | `static void sm_draw_footer(const sm_layout_t *l, int th)` |
+| `sm_draw_rows` | function | `kernel/startmenu.c:125` | `static void sm_draw_rows(const sm_layout_t *l, int th)` |
+| `sm_draw_search` | function | `kernel/startmenu.c:112` | `static void sm_draw_search(const sm_layout_t *l, int th)` |
+| `sm_fill` | function | `kernel/startmenu.c:92` | `static void sm_fill(int x, int y, int w, int h, unsigned long rgb)` |
+| `sm_icon` | function | `kernel/startmenu.c:98` | `static void sm_icon(int x, int y, const unsigned char *px)` |
+| `sm_move` | function | `kernel/startmenu.c:223` | `static void sm_move(int delta, int rows)` |
+| `sm_place` | function | `kernel/startmenu.c:87` | `static int sm_place(sm_layout_t *l)` |
+| `sm_refilter` | function | `kernel/startmenu.c:81` | `static void sm_refilter(void)` |
+| `sm_repaint` | function | `kernel/startmenu.c:174` | `static void sm_repaint(void)` |
+| `startmenu_close` | function | `kernel/startmenu.c:180` | `void startmenu_close(void)` |
+| `startmenu_draw` | function | `kernel/startmenu.c:162` | `void startmenu_draw(void)` |
+| `startmenu_icon` | function | `kernel/startmenu.c:74` | `const unsigned char *startmenu_icon(const char *name)` |
+| `startmenu_init` | function | `kernel/startmenu.c:51` | `void startmenu_init(void)` |
+| `startmenu_is_open` | function | `kernel/startmenu.c:47` | `int startmenu_is_open(void)` |
+| `startmenu_key` | function | `kernel/startmenu.c:228` | `void startmenu_key(int key)` |
+| `startmenu_pointer` | function | `kernel/startmenu.c:256` | `void startmenu_pointer(int x, int y, int wheel, int click)` |
+| `startmenu_report` | function | `kernel/startmenu.c:290` | `void startmenu_report(void)` |
+| `startmenu_take` | function | `kernel/startmenu.c:215` | `int startmenu_take(char *out, int cap)` |
+| `startmenu_toggle` | function | `kernel/startmenu.c:186` | `void startmenu_toggle(void)` |
+| `BULK_MIN` | macro | `kernel/string.c:77` | `#define BULK_MIN` |
+| `BYTE_LANES` | macro | `kernel/string.c:79` | `#define BYTE_LANES` |
+| `NO_LOOP_IDIOM` | macro | `kernel/string.c:69` | `#define NO_LOOP_IDIOM` |
+| `NO_LOOP_IDIOM` | macro | `kernel/string.c:71` | `#define NO_LOOP_IDIOM` |
+| `katol` | function | `kernel/string.c:139` | `long katol(const char *s)` |
+| `kmemcmp` | function | `kernel/string.c:105` | `int kmemcmp(const void *a, const void *b, unsigned long n)` |
+| `kmemcpy` | function | `kernel/string.c:84` | `NO_LOOP_IDIOM void *kmemcpy(void *dst, const void *src, unsigned long n)` |
+| `kmemmove` | function | `kernel/string.c:111` | `NO_LOOP_IDIOM void *kmemmove(void *dst, const void *src, unsigned long n)` |
+| `kmemset` | function | `kernel/string.c:95` | `NO_LOOP_IDIOM void *kmemset(void *dst, int c, unsigned long n)` |
+| `kstrchr` | function | `kernel/string.c:53` | `char *kstrchr(const char *s, int c)` |
+| `kstrcmp` | function | `kernel/string.c:43` | `int kstrcmp(const char *a, const char *b)` |
+| `kstrcpy` | function | `kernel/string.c:23` | `char *kstrcpy(char *dst, const char *src)` |
+| `kstrlen` | function | `kernel/string.c:17` | `unsigned long kstrlen(const char *s)` |
+| `kstrncat` | function | `kernel/string.c:35` | `char *kstrncat(char *dst, const char *src, unsigned long n)` |
+| `kstrncmp` | function | `kernel/string.c:48` | `int kstrncmp(const char *a, const char *b, unsigned long n)` |
+| `kstrncpy` | function | `kernel/string.c:29` | `char *kstrncpy(char *dst, const char *src, unsigned long n)` |
+| `kstrstr` | function | `kernel/string.c:58` | `char *kstrstr(const char *hay, const char *ndl)` |
+| `memcmp` | function | `kernel/string.c:135` | `int memcmp(const void *a, const void *b, unsigned long n)` |
+| `memcpy` | function | `kernel/string.c:123` | `void *memcpy(void *dst, const void *src, unsigned long n)` |
+| `memmove` | function | `kernel/string.c:127` | `void *memmove(void *dst, const void *src, unsigned long n)` |
+| `memset` | function | `kernel/string.c:131` | `void *memset(void *dst, int c, unsigned long n)` |
+| `k_register_process` | function | `kernel/symtab.c:57` | `void k_register_process(const char *name, void *proc_entry)` |
+| `k_register_program` | function | `kernel/symtab.c:49` | `void k_register_program(const char *name, prog_entry_t entry)` |
+| `k_register_symbol` | function | `kernel/symtab.c:10` | `void k_register_symbol(const char *name, void *addr)` |
+| `k_spawn` | function | `kernel/symtab.c:65` | `int k_spawn(const char *name, int argc, char **argv)` |
+| `kprog_lookup` | function | `kernel/symtab.c:42` | `KProg *kprog_lookup(const char *name)` |
+| `kprog_slot` | function | `kernel/symtab.c:34` | `KProg *kprog_slot(const char *name)` |
+| `ksym_resolve` | function | `kernel/symtab.c:18` | `void *ksym_resolve(const char *name)` |
+| `cond_broadcast` | function | `kernel/sync.c:251` | `void cond_broadcast(cond_t *c)` |
+| `cond_init` | function | `kernel/sync.c:237` | `void cond_init(cond_t *c)` |
+| `cond_signal` | function | `kernel/sync.c:247` | `void cond_signal(cond_t *c)` |
+| `cond_wait` | function | `kernel/sync.c:241` | `void cond_wait(cond_t *c, mutex_t *m)` |
+| `mutex_init` | function | `kernel/sync.c:78` | `void mutex_init(mutex_t *m)` |
+| `mutex_lock` | function | `kernel/sync.c:152` | `void mutex_lock(mutex_t *m)` |
+| `mutex_trylock` | function | `kernel/sync.c:172` | `int mutex_trylock(mutex_t *m)` |
+| `mutex_unlock` | function | `kernel/sync.c:188` | `void mutex_unlock(mutex_t *m)` |
+| `pi_boost` | function | `kernel/sync.c:126` | `static void pi_boost(int waiter, int owner)` |
+| `pi_get_eff` | function | `kernel/sync.c:110` | `int pi_get_eff(int pid)` |
+| `pi_recompute` | function | `kernel/sync.c:115` | `static void pi_recompute(int pid)` |
+| `pi_set_base` | function | `kernel/sync.c:101` | `void pi_set_base(int pid, int prio)` |
+| `pi_valid` | function | `kernel/sync.c:95` | `static int pi_valid(int pid)` |
+| `rwlock_init` | function | `kernel/sync.c:255` | `void rwlock_init(rwlock_t *rw)` |
+| `rwlock_read_lock` | function | `kernel/sync.c:289` | `void rwlock_read_lock(rwlock_t *rw)` |
+| `rwlock_read_trylock` | function | `kernel/sync.c:263` | `int rwlock_read_trylock(rwlock_t *rw)` |
+| `rwlock_read_unlock` | function | `kernel/sync.c:296` | `void rwlock_read_unlock(rwlock_t *rw)` |
+| `rwlock_write_lock` | function | `kernel/sync.c:306` | `void rwlock_write_lock(rwlock_t *rw)` |
+| `rwlock_write_trylock` | function | `kernel/sync.c:277` | `int rwlock_write_trylock(rwlock_t *rw)` |
+| `rwlock_write_unlock` | function | `kernel/sync.c:328` | `void rwlock_write_unlock(rwlock_t *rw)` |
+| `sem_init` | function | `kernel/sync.c:209` | `void sem_init(sem_t *s, int value)` |
+| `sem_post` | function | `kernel/sync.c:229` | `void sem_post(sem_t *s)` |
+| `sem_wait` | function | `kernel/sync.c:215` | `void sem_wait(sem_t *s)` |
+| `sleep_on` | function | `kernel/sync.c:35` | `void sleep_on(wait_queue_t *q)` |
+| `t_cur_pid` | variable | `kernel/sync.c:26` | `extern int t_cur_pid;` |
+| `wake_up` | function | `kernel/sync.c:56` | `int wake_up(wait_queue_t *q)` |
+| `wake_up_all` | function | `kernel/sync.c:72` | `int wake_up_all(wait_queue_t *q)` |
+| `wq_init` | function | `kernel/sync.c:29` | `void wq_init(wait_queue_t *q)` |
+| `CONSOLE_WRITE_CHUNK` | macro | `kernel/syscalls.c:746` | `#define CONSOLE_WRITE_CHUNK` |
+| `Discipline` | function | `kernel/syscalls.c:3146` | `* * Discipline (audit 2026-09, kept as comment, not a deprecation: both * primitives are legitimate): user_range_ok...` |
+| `EAGAIN` | function | `kernel/syscalls.c:715` | `* writer open is EAGAIN (-11, retry);` |
+| `EOF` | function | `kernel/syscalls.c:716` | `* is EOF (0). */ KFILE *o = kfd_get(0);` |
+| `FD_STD_COUNT` | macro | `kernel/syscalls.c:973` | `#define FD_STD_COUNT` |
+| `FIONREAD` | function | `kernel/syscalls.c:2002` | `* descriptor answers FIONREAD (bytes readable now), FIONBIO (O_NONBLOCK),  * FIOCLEX/FIONCLEX (FD...` |
+| `KFD_MAX` | macro | `kernel/syscalls.c:57` | `#define KFD_MAX` |
+| `LINUX_AT_FDCWD` | macro | `kernel/syscalls.c:919` | `#define LINUX_AT_FDCWD` |
+| `LINUX_CLOCK_BOOTTIME` | macro | `kernel/syscalls.c:2224` | `#define LINUX_CLOCK_BOOTTIME` |
+| `LINUX_CLOCK_MONOTONIC` | macro | `kernel/syscalls.c:2223` | `#define LINUX_CLOCK_MONOTONIC` |
+| `LINUX_CLOCK_REALTIME` | macro | `kernel/syscalls.c:2222` | `#define LINUX_CLOCK_REALTIME` |
+| `LINUX_CLOSE_RANGE_CLOEXEC` | macro | `kernel/syscalls.c:969` | `#define LINUX_CLOSE_RANGE_CLOEXEC` |
+| `LINUX_CLOSE_RANGE_UNSHARE` | macro | `kernel/syscalls.c:968` | `#define LINUX_CLOSE_RANGE_UNSHARE` |
+| `LINUX_CPUMASK_BYTES` | macro | `kernel/syscalls.c:2157` | `#define LINUX_CPUMASK_BYTES` |
+| `LINUX_EFD_CLOEXEC` | macro | `kernel/syscalls.c:972` | `#define LINUX_EFD_CLOEXEC` |
+| `LINUX_EFD_NONBLOCK` | macro | `kernel/syscalls.c:971` | `#define LINUX_EFD_NONBLOCK` |
+| `LINUX_EFD_SEMAPHORE` | macro | `kernel/syscalls.c:970` | `#define LINUX_EFD_SEMAPHORE` |
+| `LINUX_ENOTTY` | macro | `kernel/syscalls.c:1978` | `#define LINUX_ENOTTY` |
+| `LINUX_FD_CLOEXEC` | macro | `kernel/syscalls.c:961` | `#define LINUX_FD_CLOEXEC` |
+| `LINUX_FIOCLEX` | macro | `kernel/syscalls.c:1973` | `#define LINUX_FIOCLEX` |
+| `LINUX_FIONBIO` | macro | `kernel/syscalls.c:1971` | `#define LINUX_FIONBIO` |
+| `LINUX_FIONCLEX` | macro | `kernel/syscalls.c:1972` | `#define LINUX_FIONCLEX` |
+| `LINUX_FIONREAD` | macro | `kernel/syscalls.c:1970` | `#define LINUX_FIONREAD` |
+| `LINUX_F_DUPFD` | macro | `kernel/syscalls.c:962` | `#define LINUX_F_DUPFD` |
+| `LINUX_F_DUPFD_CLOEXEC` | macro | `kernel/syscalls.c:967` | `#define LINUX_F_DUPFD_CLOEXEC` |
+| `LINUX_F_GETFD` | macro | `kernel/syscalls.c:963` | `#define LINUX_F_GETFD` |
+| `LINUX_F_GETFL` | macro | `kernel/syscalls.c:965` | `#define LINUX_F_GETFL` |
+| `LINUX_F_SETFD` | macro | `kernel/syscalls.c:964` | `#define LINUX_F_SETFD` |
+| `LINUX_F_SETFL` | macro | `kernel/syscalls.c:966` | `#define LINUX_F_SETFL` |
+| `LINUX_IOCTL_INT` | macro | `kernel/syscalls.c:1982` | `#define LINUX_IOCTL_INT` |
+| `LINUX_MAP_ANONYMOUS` | macro | `kernel/syscalls.c:1340` | `#define LINUX_MAP_ANONYMOUS` |
+| `LINUX_MAP_FIXED` | macro | `kernel/syscalls.c:1339` | `#define LINUX_MAP_FIXED` |
+| `LINUX_MAP_PRIVATE` | macro | `kernel/syscalls.c:1338` | `#define LINUX_MAP_PRIVATE` |
+| `LINUX_MAP_SHARED` | macro | `kernel/syscalls.c:1337` | `#define LINUX_MAP_SHARED` |
+| `LINUX_MREMAP_FIXED` | macro | `kernel/syscalls.c:1649` | `#define LINUX_MREMAP_FIXED` |
+| `LINUX_MREMAP_MAYMOVE` | macro | `kernel/syscalls.c:1648` | `#define LINUX_MREMAP_MAYMOVE` |
+| `LINUX_NS_PER_S` | macro | `kernel/syscalls.c:2228` | `#define LINUX_NS_PER_S` |
+| `LINUX_NS_PER_US` | macro | `kernel/syscalls.c:2226` | `#define LINUX_NS_PER_US` |
+| `LINUX_O_APPEND` | macro | `kernel/syscalls.c:957` | `#define LINUX_O_APPEND` |
+| `LINUX_O_CLOEXEC` | macro | `kernel/syscalls.c:960` | `#define LINUX_O_CLOEXEC` |
+| `LINUX_O_DIRECT` | macro | `kernel/syscalls.c:959` | `#define LINUX_O_DIRECT` |
+| `LINUX_O_NONBLOCK` | macro | `kernel/syscalls.c:958` | `#define LINUX_O_NONBLOCK` |
+| `LINUX_O_RDONLY` | macro | `kernel/syscalls.c:954` | `#define LINUX_O_RDONLY` |
+| `LINUX_O_RDWR` | macro | `kernel/syscalls.c:956` | `#define LINUX_O_RDWR` |
+| `LINUX_O_WRONLY` | macro | `kernel/syscalls.c:955` | `#define LINUX_O_WRONLY` |
+| `LINUX_RLIMIT_AS` | macro | `kernel/syscalls.c:2151` | `#define LINUX_RLIMIT_AS` |
+| `LINUX_RLIMIT_CPU` | macro | `kernel/syscalls.c:2148` | `#define LINUX_RLIMIT_CPU` |
+| `LINUX_RLIMIT_NLIMITS` | macro | `kernel/syscalls.c:2152` | `#define LINUX_RLIMIT_NLIMITS` |
+| `LINUX_RLIMIT_NOFILE` | macro | `kernel/syscalls.c:2150` | `#define LINUX_RLIMIT_NOFILE` |
+| `LINUX_RLIMIT_PAIR` | macro | `kernel/syscalls.c:2154` | `#define LINUX_RLIMIT_PAIR` |
+| `LINUX_RLIMIT_STACK` | macro | `kernel/syscalls.c:2149` | `#define LINUX_RLIMIT_STACK` |
+| `LINUX_RLIMIT_TICKS_PER_S` | macro | `kernel/syscalls.c:2156` | `#define LINUX_RLIMIT_TICKS_PER_S` |
+| `LINUX_RLIM_INFINITY` | macro | `kernel/syscalls.c:2153` | `#define LINUX_RLIM_INFINITY` |
+| `LINUX_SLEEP_MAX_S` | macro | `kernel/syscalls.c:2229` | `#define LINUX_SLEEP_MAX_S` |
+| `LINUX_SYSCALL_COUNT` | macro | `kernel/syscalls.c:2849` | `#define LINUX_SYSCALL_COUNT` |
+| `LINUX_TCGETS` | macro | `kernel/syscalls.c:1965` | `#define LINUX_TCGETS` |
+| `LINUX_TCGETS2` | macro | `kernel/syscalls.c:1974` | `#define LINUX_TCGETS2` |
+| `LINUX_TCSETS` | macro | `kernel/syscalls.c:1966` | `#define LINUX_TCSETS` |
+| `LINUX_TCSETS2` | macro | `kernel/syscalls.c:1975` | `#define LINUX_TCSETS2` |
+| `LINUX_TCSETSF` | macro | `kernel/syscalls.c:1968` | `#define LINUX_TCSETSF` |
+| `LINUX_TCSETSF2` | macro | `kernel/syscalls.c:1977` | `#define LINUX_TCSETSF2` |
+| `LINUX_TCSETSW` | macro | `kernel/syscalls.c:1967` | `#define LINUX_TCSETSW` |
+| `LINUX_TCSETSW2` | macro | `kernel/syscalls.c:1976` | `#define LINUX_TCSETSW2` |
+| `LINUX_TERMIOS2_LEN` | macro | `kernel/syscalls.c:1981` | `#define LINUX_TERMIOS2_LEN` |
+| `LINUX_TERMIOS_LEN` | macro | `kernel/syscalls.c:1980` | `#define LINUX_TERMIOS_LEN` |
+| `LINUX_TIMER_ABSTIME` | macro | `kernel/syscalls.c:2225` | `#define LINUX_TIMER_ABSTIME` |
+| `LINUX_TIOCGWINSZ` | macro | `kernel/syscalls.c:1969` | `#define LINUX_TIOCGWINSZ` |
+| `LINUX_US_PER_S` | macro | `kernel/syscalls.c:2227` | `#define LINUX_US_PER_S` |
+| `LINUX_WINSIZE_LEN` | macro | `kernel/syscalls.c:1979` | `#define LINUX_WINSIZE_LEN` |
+| `MINIOS_SYSCALL_BASE` | macro | `kernel/syscalls.c:248` | `#define MINIOS_SYSCALL_BASE` |
+| `MINIOS_SYSCALL_COUNT` | macro | `kernel/syscalls.c:249` | `#define MINIOS_SYSCALL_COUNT` |
+| `NULL` | function | `kernel/syscalls.c:171` | `* on NULL (already released or never owned). */ void kfd_view_release(proc_t *p)` |
+| `PROC_SELF_EXE` | macro | `kernel/syscalls.c:2425` | `#define PROC_SELF_EXE` |
+| `SC_EXTRA_COUNT` | macro | `kernel/syscalls.c:2976` | `#define SC_EXTRA_COUNT` |
+| `SC_RECORD_LEN` | macro | `kernel/syscalls.c:3037` | `#define SC_RECORD_LEN` |
+| `SYSCALL_TRACE` | macro | `kernel/syscalls.c:660` | `#define SYSCALL_TRACE` |
+| `SYS_NOISY_GETC_RAW` | macro | `kernel/syscalls.c:683` | `#define SYS_NOISY_GETC_RAW` |
+| `SYS_NOISY_KBD` | macro | `kernel/syscalls.c:681` | `#define SYS_NOISY_KBD` |
+| `SYS_NOISY_MOUSE` | macro | `kernel/syscalls.c:682` | `#define SYS_NOISY_MOUSE` |
+| `SYS_NOISY_TIME` | macro | `kernel/syscalls.c:680` | `#define SYS_NOISY_TIME` |
+| `TRACE_HINT_NONE` | macro | `kernel/syscalls.c:2998` | `#define TRACE_HINT_NONE` |
+| `TRACE_HINT_PATH` | macro | `kernel/syscalls.c:2999` | `#define TRACE_HINT_PATH` |
+| `access_kpath` | function | `kernel/syscalls.c:2057` | `static long access_kpath(const char *path, long want)` |
+| `batch_kdispatch` | function | `kernel/syscalls.c:489` | `static long batch_kdispatch(uint32_t opcode)` |
+| `by` | function | `kernel/syscalls.c:230` | `* is indexed by (syscall_number - 200). New syscalls are added by: * 1. Adding a MINIOS_SYS_* constant to...` |
+| `clock` | function | `kernel/syscalls.c:2277` | `* clock (the monotonic TSC clock times it, as Linux does: glibc sends * every nanosleep here as a relative...` |
+| `clock_gettime` | function | `kernel/syscalls.c:2281` | `* clock_gettime(1) reads. */ static long sys_linux_clock_nanosleep(long a1, long a2, long a3, lon...` |
+| `console_user_write` | function | `kernel/syscalls.c:751` | `static void console_user_write(const char *buf, long cnt)` |
+| `cred_syscall` | function | `kernel/syscalls.c:2574` | `static long cred_syscall(cred_op_t op, long a1, long a2, long a3)` |
+| `cwd` | function | `kernel/syscalls.c:917` | `* ENAMETOOLONG instead of silently resolving against the cwd (the bug  * that broke shutil.rmtree...` |
+| `do_open_kpath` | function | `kernel/syscalls.c:872` | `static long do_open_kpath(const char *path, long flags)` |
+| `do_open_path` | function | `kernel/syscalls.c:903` | `static long do_open_path(const char *path, long flags)` |
+| `fd_meta` | function | `kernel/syscalls.c:2822` | `static long fd_meta(long fd, int op, unsigned int a, unsigned int b)` |
+| `fd_write` | function | `kernel/syscalls.c:770` | `static long fd_write(long fd, const char *buf, long cnt)` |
+| `first` | function | `kernel/syscalls.c:1572` | `* passes under mm_lock: validate every page first (present, user,  * private), then apply, so a h...` |
+| `fs_meta_kpath` | function | `kernel/syscalls.c:2786` | `static long fs_meta_kpath(const char *path, int op, unsigned int a, unsigned int b)` |
+| `k_syscall_spawn` | function | `kernel/syscalls.c:3447` | `static int k_syscall_spawn(const char *path, const char *redirect,                              i...` |
+| `kfd_claim` | function | `kernel/syscalls.c:1004` | `static long kfd_claim(KFILE *f)` |
+| `kfd_claim_from` | function | `kernel/syscalls.c:979` | `static long kfd_claim_from(KFILE *f, long minfd, int cloexec)` |
+| `kfd_cloexec_get` | function | `kernel/syscalls.c:1062` | `static int kfd_cloexec_get(long fd)` |
+| `kfd_cloexec_set` | function | `kernel/syscalls.c:1072` | `static void kfd_cloexec_set(long fd, int on)` |
+| `kfd_get` | function | `kernel/syscalls.c:95` | `KFILE *kfd_get(int fd)` |
+| `kfd_install` | function | `kernel/syscalls.c:849` | `static long kfd_install(KFILE *f, int cloexec)` |
+| `kfd_poll_revents` | function | `kernel/syscalls.c:1191` | `int kfd_poll_revents(int fd)` |
+| `kfd_put` | function | `kernel/syscalls.c:108` | `void kfd_put(KFILE *f)` |
+| `kfd_view_cloexec` | function | `kernel/syscalls.c:202` | `void kfd_view_cloexec(void)` |
+| `kfd_view_count` | function | `kernel/syscalls.c:120` | `static int kfd_view_count(kfd_view_t *v)` |
+| `kfd_view_current` | function | `kernel/syscalls.c:66` | `static kfd_view_t *kfd_view_current(void)` |
+| `kfd_view_root` | function | `kernel/syscalls.c:76` | `kfd_view_t *kfd_view_root(void)` |
+| `kfile_readable_bytes` | function | `kernel/syscalls.c:1985` | `static int kfile_readable_bytes(KFILE *f)` |
+| `kfile_status_flags` | function | `kernel/syscalls.c:1083` | `static long kfile_status_flags(KFILE *f)` |
+| `kiovec` | struct | `kernel/syscalls.c:658` | `` |
+| `ksyscall` | function | `kernel/syscalls.c:3090` | `long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `ksyscall_dispatch` | function | `kernel/syscalls.c:3163` | `static long ksyscall_dispatch(long n, long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `linux_sleep_until` | function | `kernel/syscalls.c:2245` | `static int linux_sleep_until(unsigned long (*now)(void), unsigned long deadline_us)` |
+| `linux_timespec_us` | function | `kernel/syscalls.c:2233` | `static long linux_timespec_us(long ts)` |
+| `long` | function | `kernel/syscalls.c:2283` | `unsigned long (*now)(void);` |
+| `minios_syscall_entry_t` | struct | `kernel/syscalls.c:243` | `` |
+| `mm_ensure_cur` | function | `kernel/syscalls.c:1295` | `static int mm_ensure_cur(unsigned long start, unsigned long end)` |
+| `mmap_range_free` | function | `kernel/syscalls.c:1360` | `static int mmap_range_free(unsigned long base, unsigned long len)` |
+| `mmap_tag_file` | function | `kernel/syscalls.c:1345` | `static int mmap_tag_file(unsigned long base, int ino, unsigned long off)` |
+| `mprotect_pte` | function | `kernel/syscalls.c:1548` | `static volatile unsigned long *mprotect_pte(unsigned long cr3,         unsigned long va)` |
+| `node` | function | `kernel/syscalls.c:1694` | `* mapping is one exact live VMA node (what mmap inserts);` |
+| `proc_spawn_elf` | function | `kernel/syscalls.c:3438` | `* proc_spawn_elf (the same path mrun uses) and the caller blocks in * do_waitpid, so the parent address space is...` |
+| `products` | function | `kernel/syscalls.c:3150` | `* products (writev cnt*sizeof, poll a2*8, spawn (argc+1)*sizeof) are  * pre-bounded against (END-...` |
+| `readlink` | function | `kernel/syscalls.c:3312` | `* readlink (89). */ return readlink_path((const char *)a2, (char *)a3, a4);` |
+| `readlink_path` | function | `kernel/syscalls.c:2430` | `static long readlink_path(const char *path, char *buf, long bufsz)` |
+| `rmdir_kpath` | function | `kernel/syscalls.c:2744` | `static long rmdir_kpath(const char *path)` |
+| `sb16_audio_device` | function | `kernel/syscalls.c:389` | `static device_t *sb16_audio_device(void)` |
+| `sc_extra_name` | struct | `kernel/syscalls.c:2960` | `` |
+| `sc_hex` | function | `kernel/syscalls.c:3062` | `static void sc_hex(unsigned long v)` |
+| `sc_log` | struct | `kernel/syscalls.c:3039` | `` |
+| `sc_record` | struct | `kernel/syscalls.c:3038` | `` |
+| `sc_record` | function | `kernel/syscalls.c:3042` | `static void sc_record(long n, long a1, long a2, long a3, long ret)` |
+| `sc_record_dump` | function | `kernel/syscalls.c:3072` | `void sc_record_dump(int pid)` |
+| `split` | function | `kernel/syscalls.c:1498` | `* hold a split (the mapping is restored untouched). */ static long sys_linux_munmap(long a1, long...` |
+| `sys_linux_accept` | function | `kernel/syscalls.c:2127` | `static long sys_linux_accept(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_access` | function | `kernel/syscalls.c:2084` | `static long sys_linux_access(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_arch_prctl` | function | `kernel/syscalls.c:2538` | `static long sys_linux_arch_prctl(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_bind` | function | `kernel/syscalls.c:2116` | `static long sys_linux_bind(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_brk` | function | `kernel/syscalls.c:1304` | `static long sys_linux_brk(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_chmod` | function | `kernel/syscalls.c:2804` | `static long sys_linux_chmod(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_chown` | function | `kernel/syscalls.c:2811` | `static long sys_linux_chown(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_close` | function | `kernel/syscalls.c:1254` | `static long sys_linux_close(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_close_range` | function | `kernel/syscalls.c:1144` | `static long sys_linux_close_range(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_connect` | function | `kernel/syscalls.c:2110` | `static long sys_linux_connect(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_dup` | function | `kernel/syscalls.c:1205` | `static long sys_linux_dup(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_dup2` | function | `kernel/syscalls.c:1220` | `static long sys_linux_dup2(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_dup3` | function | `kernel/syscalls.c:1134` | `static long sys_linux_dup3(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_eventfd` | function | `kernel/syscalls.c:1183` | `static long sys_linux_eventfd(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_eventfd2` | function | `kernel/syscalls.c:1170` | `static long sys_linux_eventfd2(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_faccessat` | function | `kernel/syscalls.c:2090` | `static long sys_linux_faccessat(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_fchmod` | function | `kernel/syscalls.c:2839` | `static long sys_linux_fchmod(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_fchown` | function | `kernel/syscalls.c:2844` | `static long sys_linux_fchown(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_fdatasync` | function | `kernel/syscalls.c:2372` | `static long sys_linux_fdatasync(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_flock` | function | `kernel/syscalls.c:2358` | `static long sys_linux_flock(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_fstat` | function | `kernel/syscalls.c:2475` | `static long sys_linux_fstat(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_fsync` | function | `kernel/syscalls.c:2367` | `static long sys_linux_fsync(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_futex` | function | `kernel/syscalls.c:293` | `static long sys_linux_futex(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getcwd` | function | `kernel/syscalls.c:2377` | `static long sys_linux_getcwd(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getdents64` | function | `kernel/syscalls.c:566` | `static long sys_linux_getdents64(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getegid` | function | `kernel/syscalls.c:2597` | `static long sys_linux_getegid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_geteuid` | function | `kernel/syscalls.c:2592` | `static long sys_linux_geteuid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getgid` | function | `kernel/syscalls.c:2587` | `static long sys_linux_getgid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getgroups` | function | `kernel/syscalls.c:2632` | `static long sys_linux_getgroups(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getpeername` | function | `kernel/syscalls.c:2321` | `static long sys_linux_getpeername(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getresgid` | function | `kernel/syscalls.c:2675` | `static long sys_linux_getresgid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getresuid` | function | `kernel/syscalls.c:2662` | `static long sys_linux_getresuid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getsockname` | function | `kernel/syscalls.c:2315` | `static long sys_linux_getsockname(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getsockopt` | function | `kernel/syscalls.c:2308` | `static long sys_linux_getsockopt(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_gettimeofday` | function | `kernel/syscalls.c:2515` | `static long sys_linux_gettimeofday(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getuid` | function | `kernel/syscalls.c:2582` | `static long sys_linux_getuid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_listen` | function | `kernel/syscalls.c:2122` | `static long sys_linux_listen(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_lseek` | function | `kernel/syscalls.c:1277` | `static long sys_linux_lseek(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_madvise` | function | `kernel/syscalls.c:2700` | `static long sys_linux_madvise(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_mkdir` | function | `kernel/syscalls.c:2708` | `static long sys_linux_mkdir(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_mmap` | function | `kernel/syscalls.c:1369` | `static long sys_linux_mmap(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_mremap` | function | `kernel/syscalls.c:1699` | `static long sys_linux_mremap(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_nanosleep` | function | `kernel/syscalls.c:2266` | `static long sys_linux_nanosleep(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_open` | function | `kernel/syscalls.c:908` | `static long sys_linux_open(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_pipe` | function | `kernel/syscalls.c:1056` | `static long sys_linux_pipe(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_pipe2` | function | `kernel/syscalls.c:1028` | `static long sys_linux_pipe2(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_poll` | function | `kernel/syscalls.c:2341` | `static long sys_linux_poll(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_prctl` | function | `kernel/syscalls.c:2452` | `static long sys_linux_prctl(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_prlimit64` | function | `kernel/syscalls.c:2178` | `static long sys_linux_prlimit64(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_pselect6` | function | `kernel/syscalls.c:2353` | `static long sys_linux_pselect6(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_read` | function | `kernel/syscalls.c:698` | `static long sys_linux_read(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_readlink` | function | `kernel/syscalls.c:2446` | `static long sys_linux_readlink(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_recvfrom` | function | `kernel/syscalls.c:2138` | `static long sys_linux_recvfrom(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_rename` | function | `kernel/syscalls.c:2461` | `static long sys_linux_rename(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_rmdir` | function | `kernel/syscalls.c:2765` | `static long sys_linux_rmdir(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_sched_getaffinity` | function | `kernel/syscalls.c:2211` | `static long sys_linux_sched_getaffinity(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_select` | function | `kernel/syscalls.c:2348` | `static long sys_linux_select(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_sendmmsg` | function | `kernel/syscalls.c:2333` | `static long sys_linux_sendmmsg(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_sendmsg` | function | `kernel/syscalls.c:2327` | `static long sys_linux_sendmsg(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_sendto` | function | `kernel/syscalls.c:2133` | `static long sys_linux_sendto(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_setfsgid` | function | `kernel/syscalls.c:2693` | `static long sys_linux_setfsgid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_setfsuid` | function | `kernel/syscalls.c:2688` | `static long sys_linux_setfsuid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_setgid` | function | `kernel/syscalls.c:2607` | `static long sys_linux_setgid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_setgroups` | function | `kernel/syscalls.c:2648` | `static long sys_linux_setgroups(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_setregid` | function | `kernel/syscalls.c:2617` | `static long sys_linux_setregid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_setresgid` | function | `kernel/syscalls.c:2627` | `static long sys_linux_setresgid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_setresuid` | function | `kernel/syscalls.c:2622` | `static long sys_linux_setresuid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_setreuid` | function | `kernel/syscalls.c:2612` | `static long sys_linux_setreuid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_setsockopt` | function | `kernel/syscalls.c:2301` | `static long sys_linux_setsockopt(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_setuid` | function | `kernel/syscalls.c:2602` | `static long sys_linux_setuid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_shutdown` | function | `kernel/syscalls.c:2143` | `static long sys_linux_shutdown(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_socket` | function | `kernel/syscalls.c:2099` | `static long sys_linux_socket(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_socketpair` | function | `kernel/syscalls.c:2104` | `static long sys_linux_socketpair(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_time` | function | `kernel/syscalls.c:284` | `static long sys_linux_time(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_umask` | function | `kernel/syscalls.c:2775` | `static long sys_linux_umask(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_uname` | function | `kernel/syscalls.c:2550` | `static long sys_linux_uname(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_unlink` | function | `kernel/syscalls.c:2406` | `static long sys_linux_unlink(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_write` | function | `kernel/syscalls.c:797` | `static long sys_linux_write(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_writev` | function | `kernel/syscalls.c:804` | `static long sys_linux_writev(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_futex_wait` | function | `kernel/syscalls.c:474` | `static long sys_minios_futex_wait(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_futex_wake` | function | `kernel/syscalls.c:480` | `static long sys_minios_futex_wake(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_lz4_compress` | function | `kernel/syscalls.c:361` | `static long sys_minios_lz4_compress(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_lz4_decompress` | function | `kernel/syscalls.c:374` | `static long sys_minios_lz4_decompress(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_pcm2_close` | function | `kernel/syscalls.c:456` | `static long sys_minios_pcm2_close(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_pcm2_open` | function | `kernel/syscalls.c:443` | `static long sys_minios_pcm2_open(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_pcm2_write` | function | `kernel/syscalls.c:448` | `static long sys_minios_pcm2_write(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_pcspk_init` | function | `kernel/syscalls.c:342` | `static long sys_minios_pcspk_init(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_pcspk_tone` | function | `kernel/syscalls.c:346` | `static long sys_minios_pcspk_tone(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_rlimit` | function | `kernel/syscalls.c:524` | `static long sys_minios_rlimit(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_sb16_open` | function | `kernel/syscalls.c:395` | `static long sys_minios_sb16_open(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_sb16_pump` | function | `kernel/syscalls.c:418` | `static long sys_minios_sb16_pump(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_sb16_stream_close` | function | `kernel/syscalls.c:426` | `static long sys_minios_sb16_stream_close(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_sb16_stream_open` | function | `kernel/syscalls.c:422` | `static long sys_minios_sb16_stream_open(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_sb16_stream_submit` | function | `kernel/syscalls.c:430` | `static long sys_minios_sb16_stream_submit(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_sb16_stream_vol` | function | `kernel/syscalls.c:461` | `static long sys_minios_sb16_stream_vol(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_sb16_submit` | function | `kernel/syscalls.c:407` | `static long sys_minios_sb16_submit(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_spawn` | function | `kernel/syscalls.c:350` | `static long sys_minios_spawn(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_submit_batch` | function | `kernel/syscalls.c:501` | `static long sys_minios_submit_batch(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_tls_retired` | function | `kernel/syscalls.c:271` | `static long sys_minios_tls_retired(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `syscall_name` | function | `kernel/syscalls.c:2977` | `const char *syscall_name(long n)` |
+| `syscall_trace_enabled` | function | `kernel/syscalls.c:670` | `long syscall_trace_enabled(void)` |
+| `syscall_trace_set` | function | `kernel/syscalls.c:671` | `void syscall_trace_set(int on)` |
+| `syscall_trace_shown` | function | `kernel/syscalls.c:674` | `unsigned long syscall_trace_shown(void)` |
+| `syscall_trace_verbose_enabled` | function | `kernel/syscalls.c:672` | `long syscall_trace_verbose_enabled(void)` |
+| `syscall_trace_verbose_set` | function | `kernel/syscalls.c:673` | `void syscall_trace_verbose_set(int on)` |
+| `trace_hint_print` | function | `kernel/syscalls.c:3018` | `static void trace_hint_print(long n, int kind, const char *path,                              lon...` |
+| `trace_is_noisy` | function | `kernel/syscalls.c:2948` | `static int trace_is_noisy(long n)` |
+| `unchanged` | function | `kernel/syscalls.c:689` | `* unchanged (same code, same order of checks). Numbers >= 200 that * overlap real Linux ABIs stay in the switch as...` |
+| `unlink_kpath` | function | `kernel/syscalls.c:2390` | `static long unlink_kpath(const char *path)` |
+| `untouched` | function | `kernel/syscalls.c:144` | `* child untouched (caller refuses fail-closed). */ int kfd_view_copy(proc_t *child, proc_t *parent)` |
+| `user_range_ok` | function | `kernel/syscalls.c:3133` | `int user_range_ok(unsigned long p, unsigned long len)` |
+| `vma_free_cover` | function | `kernel/syscalls.c:1653` | `static vma_node_t *vma_free_cover(unsigned long base, unsigned long len)` |
+| `vma_live_first_overlap` | function | `kernel/syscalls.c:1467` | `static vma_node_t *vma_live_first_overlap(unsigned long base, unsigned long end)` |
+| `vma_live_overlap` | function | `kernel/syscalls.c:1672` | `static int vma_live_overlap(unsigned long base, unsigned long len)` |
+| `vma_live_remainder` | function | `kernel/syscalls.c:1484` | `static int vma_live_remainder(unsigned long base, unsigned long len,         int file, int ino, u...` |
+| `wall_us_now` | function | `kernel/syscalls.c:261` | `unsigned long wall_us_now(void)` |
+| `DOOM_FRAME` | function | `kernel/syscalls_desktop.c:313` | `* DOOM_FRAME (211) and NK_FRAME (220) stay as compat aliases. */ long sys_minios_gfx_present(long...` |
+| `boot` | function | `kernel/syscalls_desktop.c:140` | `* boot (minfo_sleep_init from sched_init);` |
+| `gfx_win_title` | variable | `kernel/syscalls_desktop.c:298` | `extern const char *gfx_win_title;` |
+| `gfx_zoom_2x` | variable | `kernel/syscalls_desktop.c:102` | `extern int gfx_zoom_2x;` |
+| `minfo_sleep_init` | function | `kernel/syscalls_desktop.c:147` | `void minfo_sleep_init(int tick_ok)` |
+| `minfo_tick_wake` | function | `kernel/syscalls_desktop.c:152` | `void minfo_tick_wake(void *ctx)` |
+| `sys_minios_clip_get` | function | `kernel/syscalls_desktop.c:485` | `long sys_minios_clip_get(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_clip_set` | function | `kernel/syscalls_desktop.c:474` | `long sys_minios_clip_set(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_dir_list` | function | `kernel/syscalls_desktop.c:358` | `long sys_minios_dir_list(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_dns` | function | `kernel/syscalls_desktop.c:534` | `long sys_minios_dns(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_doom_frame` | function | `kernel/syscalls_desktop.c:88` | `long sys_minios_doom_frame(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_fb_info` | function | `kernel/syscalls_desktop.c:110` | `long sys_minios_fb_info(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_getc_raw` | function | `kernel/syscalls_desktop.c:545` | `long sys_minios_getc_raw(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_gfx_title` | function | `kernel/syscalls_desktop.c:293` | `long sys_minios_gfx_title(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_gfx_zoom` | function | `kernel/syscalls_desktop.c:100` | `long sys_minios_gfx_zoom(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_kbd` | function | `kernel/syscalls_desktop.c:39` | `long sys_minios_kbd(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_kbd_raw` | function | `kernel/syscalls_desktop.c:73` | `long sys_minios_kbd_raw(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_mouse` | function | `kernel/syscalls_desktop.c:255` | `long sys_minios_mouse(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_nk_frame` | function | `kernel/syscalls_desktop.c:280` | `long sys_minios_nk_frame(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_palette` | function | `kernel/syscalls_desktop.c:60` | `long sys_minios_palette(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_pcspk_vol` | function | `kernel/syscalls_desktop.c:570` | `long sys_minios_pcspk_vol(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_rtc` | function | `kernel/syscalls_desktop.c:556` | `long sys_minios_rtc(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_setting` | function | `kernel/syscalls_desktop.c:505` | `long sys_minios_setting(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_time` | function | `kernel/syscalls_desktop.c:34` | `long sys_minios_time(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_vga_mode` | function | `kernel/syscalls_desktop.c:80` | `long sys_minios_vga_mode(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `view` | function | `kernel/syscalls_desktop.c:163` | `* view (same as the `clear` builtin). Anything else is -EINVAL. Each  * out-word is range-checked...` |
+| `LINUX_ECHILD` | macro | `kernel/syscalls_proc.c:197` | `#define LINUX_ECHILD` |
+| `LINUX_EINVAL` | macro | `kernel/syscalls_proc.c:198` | `#define LINUX_EINVAL` |
+| `LINUX_ESRCH` | macro | `kernel/syscalls_proc.c:199` | `#define LINUX_ESRCH` |
+| `LINUX_SIGKILL` | macro | `kernel/syscalls_proc.c:194` | `#define LINUX_SIGKILL` |
+| `LINUX_STATUS_CODE` | macro | `kernel/syscalls_proc.c:196` | `#define LINUX_STATUS_CODE` |
+| `LINUX_STATUS_SHIFT` | macro | `kernel/syscalls_proc.c:195` | `#define LINUX_STATUS_SHIFT` |
+| `LINUX_WNOHANG` | macro | `kernel/syscalls_proc.c:193` | `#define LINUX_WNOHANG` |
+| `groups` | function | `kernel/syscalls_proc.c:213` | `* groups (pid 0 and < -1) are not modelled and wait for any child. */ long sys_linux_wait4(long a...` |
+| `kill` | function | `kernel/syscalls_proc.c:192` | `* historic kill (SIGKILL), -N is signal N (a seccomp kill is -SIGSYS). */ #define LINUX_WNOHANG  ...` |
+| `linux_signal_fatal` | function | `kernel/syscalls_proc.c:242` | `int linux_signal_fatal(long sig)` |
+| `sig` | function | `kernel/syscalls_proc.c:254` | `* signal ends it as killed by sig (wait4 reports WTERMSIG), and an  * ignored default is a no-op....` |
+| `state` | function | `kernel/syscalls_proc.c:5` | `* touches only scheduler state (current_pid, procs[], do_* / * seccomp_* / yield) plus the kernel-wide user_range_ok...` |
+| `sys_linux_clone` | function | `kernel/syscalls_proc.c:83` | `long sys_linux_clone(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_execve` | function | `kernel/syscalls_proc.c:99` | `long sys_linux_execve(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_exit` | function | `kernel/syscalls_proc.c:184` | `long sys_linux_exit(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_fork` | function | `kernel/syscalls_proc.c:89` | `long sys_linux_fork(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getpgid` | function | `kernel/syscalls_proc.c:287` | `long sys_linux_getpgid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getpgrp` | function | `kernel/syscalls_proc.c:282` | `long sys_linux_getpgrp(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getpid` | function | `kernel/syscalls_proc.c:75` | `long sys_linux_getpid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_getsid` | function | `kernel/syscalls_proc.c:297` | `long sys_linux_getsid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_gettid` | function | `kernel/syscalls_proc.c:302` | `long sys_linux_gettid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_setpgid` | function | `kernel/syscalls_proc.c:277` | `long sys_linux_setpgid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_setsid` | function | `kernel/syscalls_proc.c:292` | `long sys_linux_setsid(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_vfork` | function | `kernel/syscalls_proc.c:94` | `long sys_linux_vfork(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_linux_yield` | function | `kernel/syscalls_proc.c:66` | `long sys_linux_yield(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_clone` | function | `kernel/syscalls_proc.c:18` | `long sys_minios_clone(long flags, long newsp, long a3, long a4, long a5, long a6)` |
+| `sys_minios_nice` | function | `kernel/syscalls_proc.c:53` | `long sys_minios_nice(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_seccomp` | function | `kernel/syscalls_proc.c:37` | `long sys_minios_seccomp(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sys_minios_thread_spawn` | function | `kernel/syscalls_proc.c:24` | `long sys_minios_thread_spawn(long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `tick_audio_count` | function | `kernel/tick.c:133` | `int tick_audio_count(void)` |
+| `tick_desktop_count` | function | `kernel/tick.c:144` | `int tick_desktop_count(void)` |
+| `tick_desktop_due` | function | `kernel/tick.c:160` | `int tick_desktop_due(unsigned long long ticks, unsigned interval)` |
+| `tick_register_audio` | function | `kernel/tick.c:58` | `int tick_register_audio(tick_fn_t fn, void *ctx)` |
+| `tick_register_desktop` | function | `kernel/tick.c:76` | `int tick_register_desktop(tick_fn_t fn, void *ctx)` |
+| `tick_register_usb` | function | `kernel/tick.c:89` | `int tick_register_usb(tick_fn_t fn, void *ctx)` |
+| `tick_reset` | function | `kernel/tick.c:34` | `void tick_reset(void)` |
+| `tick_run_audio` | function | `kernel/tick.c:113` | `void tick_run_audio(void)` |
+| `tick_run_desktop` | function | `kernel/tick.c:123` | `void tick_run_desktop(void)` |
+| `tick_run_usb` | function | `kernel/tick.c:103` | `void tick_run_usb(void)` |
+| `tick_slot_t` | struct | `kernel/tick.c:15` | `` |
+| `ktime_init` | function | `kernel/time.c:17` | `static void ktime_init(void)` |
+| `ktime_ms` | function | `kernel/time.c:31` | `unsigned long ktime_ms(void)` |
+| `ktime_rdtsc` | function | `kernel/time.c:13` | `static unsigned long ktime_rdtsc(void)` |
+| `ktime_us` | function | `kernel/time.c:39` | `unsigned long ktime_us(void)` |
+| `echo_char` | function | `kernel/tty.c:61` | `static void echo_char(tty_t *t, int c)` |
+| `echo_erase` | function | `kernel/tty.c:71` | `static void echo_erase(tty_t *t)` |
+| `flush_canon` | function | `kernel/tty.c:80` | `static void flush_canon(tty_t *t, int newline)` |
+| `get32` | function | `kernel/tty.c:28` | `static unsigned get32(const unsigned char *p)` |
+| `push_ready` | function | `kernel/tty.c:57` | `static void push_ready(tty_t *t, int c)` |
+| `put32` | function | `kernel/tty.c:21` | `static void put32(unsigned char *p, unsigned v)` |
+| `tty_eof` | function | `kernel/tty.c:155` | `int tty_eof(tty_t *t)` |
+| `tty_feed` | function | `kernel/tty.c:87` | `void tty_feed(tty_t *t, int c)` |
+| `tty_get_attrs` | function | `kernel/tty.c:161` | `int tty_get_attrs(const tty_t *t, unsigned char *out)` |
+| `tty_init` | function | `kernel/tty.c:33` | `void tty_init(tty_t *t, void (*putc)(int))` |
+| `tty_ready` | function | `kernel/tty.c:142` | `unsigned tty_ready(const tty_t *t)` |
+| `tty_reset_input` | function | `kernel/tty.c:51` | `void tty_reset_input(tty_t *t)` |
+| `tty_set_attrs` | function | `kernel/tty.c:174` | `int tty_set_attrs(tty_t *t, const unsigned char *in)` |
+| `tty_take` | function | `kernel/tty.c:146` | `unsigned tty_take(tty_t *t, char *buf, unsigned n)` |
+| `UI_FONT_ABSENT` | macro | `kernel/ui_font.c:18` | `#define UI_FONT_ABSENT` |
+| `UI_FONT_READY` | macro | `kernel/ui_font.c:17` | `#define UI_FONT_READY` |
+| `UI_FONT_UNTRIED` | macro | `kernel/ui_font.c:16` | `#define UI_FONT_UNTRIED` |
+| `font_ready` | function | `kernel/ui_font.c:22` | `static int font_ready(const char *path, ui_font_t *font, int *state)` |
+| `term_font_glyph` | function | `kernel/ui_font.c:49` | `const unsigned char *term_font_glyph(unsigned long cp)` |
+| `ui_font_ready` | function | `kernel/ui_font.c:45` | `static int ui_font_ready(void)` |
+| `ui_glyph_bitmap` | function | `kernel/ui_font.c:92` | `static void ui_glyph_bitmap(int x, int y, unsigned long cp, unsigned long rgb)` |
+| `ui_glyph_blend` | function | `kernel/ui_font.c:79` | `static void ui_glyph_blend(int x, int y, const unsigned char *rows, unsigned adv, unsigned long rgb)` |
+| `ui_text` | function | `kernel/ui_font.c:100` | `int ui_text(int x, int y, int max_w, const char *s, unsigned long rgb)` |
+| `ui_text_height` | function | `kernel/ui_font.c:59` | `int ui_text_height(void)` |
+| `ui_text_width` | function | `kernel/ui_font.c:63` | `int ui_text_width(const char *s)` |
+| `CURSOR_TIP_X` | macro | `kernel/vga_cursor.c:28` | `#define CURSOR_TIP_X` |
+| `CURSOR_TIP_Y` | macro | `kernel/vga_cursor.c:29` | `#define CURSOR_TIP_Y` |
+| `cursor_draw` | function | `kernel/vga_cursor.c:68` | `static void cursor_draw(int mx, int my)` |
+| `cursor_erase` | function | `kernel/vga_cursor.c:133` | `void cursor_erase(void)` |
+| `cursor_has_set_neighbour` | function | `kernel/vga_cursor.c:57` | `static int cursor_has_set_neighbour(int i, int j)` |
+| `cursor_invalidate` | function | `kernel/vga_cursor.c:148` | `void cursor_invalidate(void)` |
+| `cursor_is_set` | function | `kernel/vga_cursor.c:50` | `static int cursor_is_set(int i, int j)` |
+| `cursor_move` | function | `kernel/vga_cursor.c:116` | `void cursor_move(int mx, int my)` |
+| `cursor_note_repaint` | function | `kernel/vga_cursor.c:154` | `void cursor_note_repaint(int x0, int y0, int w, int h)` |
+| `cursor_on_screen` | function | `kernel/vga_cursor.c:140` | `int cursor_on_screen(int *x, int *y)` |
+| `cursor_over` | function | `kernel/vga_cursor.c:96` | `int cursor_over(int x0, int y0, int w, int h)` |
+| `cursor_place` | function | `kernel/vga_cursor.c:106` | `void cursor_place(int mx, int my)` |
+| `cursor_restore` | function | `kernel/vga_cursor.c:81` | `static void cursor_restore(int mx, int my)` |
+| `cursor_save_bg` | function | `kernel/vga_cursor.c:40` | `static void cursor_save_bg(int mx, int my)` |
+| `DESK_PAL_SIZE` | macro | `kernel/vga_fb.c:2066` | `#define DESK_PAL_SIZE` |
+| `DOCK_GLOW_PAD` | macro | `kernel/vga_fb.c:2365` | `#define DOCK_GLOW_PAD` |
+| `FBT` | macro | `kernel/vga_fb.c:191` | `#define FBT` |
+| `FB_OFFSET` | macro | `kernel/vga_fb.c:1834` | `#define FB_OFFSET(x,y)` |
+| `GFX_CURSOR_FOLLOW_TICKS` | macro | `kernel/vga_fb.c:665` | `#define GFX_CURSOR_FOLLOW_TICKS` |
+| `GFX_CURSOR_IDLE_TICKS` | macro | `kernel/vga_fb.c:659` | `#define GFX_CURSOR_IDLE_TICKS` |
+| `GFX_HEAL_TICKS` | macro | `kernel/vga_fb.c:3073` | `#define GFX_HEAL_TICKS` |
+| `GFX_PROG_LEN` | macro | `kernel/vga_fb.c:737` | `#define GFX_PROG_LEN` |
+| `GFX_SRC_IDX` | macro | `kernel/vga_fb.c:630` | `#define GFX_SRC_IDX` |
+| `GFX_SRC_RGB` | macro | `kernel/vga_fb.c:631` | `#define GFX_SRC_RGB` |
+| `GFX_SRC_XRGB` | macro | `kernel/vga_fb.c:632` | `#define GFX_SRC_XRGB` |
+| `JELLY_BLOCK` | macro | `kernel/vga_fb.c:3979` | `#define JELLY_BLOCK` |
+| `JELLY_ROW_MAX` | macro | `kernel/vga_fb.c:3981` | `#define JELLY_ROW_MAX` |
+| `JELLY_SUBSTEPS` | macro | `kernel/vga_fb.c:3980` | `#define JELLY_SUBSTEPS` |
+| `LG_LINE` | macro | `kernel/vga_fb.c:336` | `#define LG_LINE(a)` |
+| `PROFILE_MARGIN` | macro | `kernel/vga_fb.c:2368` | `#define PROFILE_MARGIN` |
+| `PROFILE_PAD` | macro | `kernel/vga_fb.c:2366` | `#define PROFILE_PAD` |
+| `PROFILE_RING` | macro | `kernel/vga_fb.c:2367` | `#define PROFILE_RING` |
+| `PROFILE_TEXT_COLS` | macro | `kernel/vga_fb.c:2369` | `#define PROFILE_TEXT_COLS` |
+| `TB_GFX_TITLE_PX` | macro | `kernel/vga_fb.c:3319` | `#define TB_GFX_TITLE_PX` |
+| `TERM_SCROLL_TICKS` | macro | `kernel/vga_fb.c:476` | `#define TERM_SCROLL_TICKS` |
+| `TEXT_BG_NONE` | macro | `kernel/vga_fb.c:2223` | `#define TEXT_BG_NONE` |
+| `WALL_LEVELS` | macro | `kernel/vga_fb.c:2065` | `#define WALL_LEVELS` |
+| `WIN_DEF_COLS` | macro | `kernel/vga_fb.c:1070` | `#define WIN_DEF_COLS` |
 
 Next: [SYMBOLS_p15.md](SYMBOLS_p15.md)

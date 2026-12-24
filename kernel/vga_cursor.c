@@ -136,6 +136,13 @@ void cursor_erase(void) {
     cursor_visible = 0;
 }
 
+/** Docstring: Where the painted sprite is. Returns 0 when none is up. */
+int cursor_on_screen(int *x, int *y) {
+    *x = cursor_old_x;
+    *y = cursor_old_y;
+    return cursor_visible;
+}
+
 /** Docstring: Mark the pointer hidden without touching the framebuffer.
  * Used after any repaint that may have covered the sprite. */
 void cursor_invalidate(void) {

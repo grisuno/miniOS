@@ -19,8 +19,10 @@ flowchart LR
     n_progs_nuklear_nuklear_theme_c__nk_theme_probe(["nk_theme_probe"])
     n_progs_nuklear_nuklear_theme_c__nk_theme_active(["nk_theme_active"])
     n_progs_nuklear_nuklear_theme_c__nk_theme_apply(["nk_theme_apply"])
+    n_arch_arm64_libc_string_h__strlen["string.strlen"]
     n_progs_nuklear_nuklear_theme_c__nk_theme_probe --> n_progs_nuklear_nuklear_theme_c__nk_theme_active
     n_progs_nuklear_nuklear_theme_c__nk_theme_apply --> n_progs_nuklear_nuklear_theme_c__nk_theme_probe
+    n_progs_nuklear_nuklear_theme_c__nk_theme_probe -.-> n_arch_arm64_libc_string_h__strlen
 ```
 
 ## Structs
@@ -89,7 +91,7 @@ Load name (or active when 0) into rgb[32][3]; 0 ok, <0 fallback used.
 
 > **Inherited:** Documentation from [`nk_theme_probe`](#nk_theme_probe) (progs/nuklear/nuklear_theme.h:65).
 
-*Calls:* [`nk_theme_active`](#nk_theme_active)
+*Calls:* [`strlen`](arch.arm64.libc.string.h.md#strlen), [`nk_theme_active`](#nk_theme_active)
 
 *Called by:* [`nk_theme_apply`](#nk_theme_apply)
 

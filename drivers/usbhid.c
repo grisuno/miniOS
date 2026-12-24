@@ -24,7 +24,8 @@
  */
 
 #include "kernel.h"
-#include "arch/x86/hal_io.h"
+#include "settings.h"
+#include "arch/hal_io.h"
 #include "drivers/xhci.h"
 #include "drivers/usbhid.h"
 #include "drivers/kbd.h"
@@ -448,12 +449,12 @@ static int usbhid_poll_one(usbhid_dev_t *d) {
         usbhid_mouse_decode(d->prev, report, &dx, &dy, &buttons, &wheel);
         if (dx || dy || buttons || wheel) {
             irqflags_t flags = spin_save_irq();
-            mouse_state.x += dx * HAL_MOUSE_SCALE;
-            mouse_state.y -= dy * HAL_MOUSE_SCALE;
-            mouse_state.buttons = buttons;
+            mouse_state.x += settings_pointer_scale(0, dx);
+            mouse_state.y -= settings_pointer_scale(1, dy);
+            mouse_state.buttons = settings_pointer_buttons(buttons);
             /* Wheel one convention across input paths: PS/2 Intelli stores
              * one up tick as -1, so the HID +1-up nibble mirrors into it. */
-            mouse_state.wheel -= wheel;
+            mouse_state.wheel -= settings_pointer_wheel(wheel);
             mouse_state.present = 1;
             spin_restore_irq(flags);
         }

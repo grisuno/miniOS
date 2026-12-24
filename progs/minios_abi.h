@@ -42,8 +42,11 @@
  * already the pcm2 close number, so the two MiniOS numbers collided and
  * only the last table entry survived).
  * v14: MINIOS_SYS_LOGIN (256) hands a verified account identity to the
- * native shell. */
-#define MINIOS_ABI_VERSION 14
+ * native shell.
+ * v15: GFX_PRESENT buffer id 3, a caller-sized XRGB8888 surface at
+ * MINIOS_GFX_XRGB_ADDR (large windows; the 800x360 buffers are unchanged).
+ * v16: MINIOS_SYS_SETTING (340), the system settings call. */
+#define MINIOS_ABI_VERSION 16
 
 /* Compile-time checksum: XOR-fold of all layout constants.
  * Recomputed by the kernel at load time for verification. */
@@ -62,6 +65,8 @@
     MINIOS_NK_W                ^ \
     MINIOS_NK_H                ^ \
     MINIOS_NK_RGB_ADDR         ^ \
+    MINIOS_GFX_XRGB_ADDR       ^ \
+    MINIOS_GFX_XRGB_MAX_BYTES  ^ \
     MINIOS_HEAP_BASE           ^ \
     MINIOS_HEAP_SIZE           ^ \
     MINIOS_DEV_MMIO_VBASE     ^ \
@@ -90,6 +95,7 @@
     MINIOS_SYS_CLIP_GET          ^ \
     MINIOS_SYS_MINFO               ^ \
     MINIOS_SYS_LOGIN               ^ \
+    MINIOS_SYS_SETTING             ^ \
     MINIOS_SYS_RENAME              \
 )
 
@@ -199,6 +205,17 @@
 #define MINIOS_NK_RGB_ADDR        0x0B700000UL
 #define MINIOS_NK_RGB_BYTES       (800UL * 360UL * 3UL)
 
+/* Caller-sized true-color surface: 0x00RRGGBB 32-bit pixels, rows packed at
+ * width * 4 bytes, presented with GFX_PRESENT + MINIOS_GFX_BUF_XRGB and an
+ * explicit width and height, so an app can be as large as the display. It
+ * takes the free tail between the RGB buffer (ends 0x0B7D2E00) and the 2 MB
+ * page-table slot that holds the user stack (0x0BE00000): three whole slots,
+ * 6 MB, enough for 1600x900. The kernel backs only one screenful of it and
+ * reports the real capacity through the present query. */
+#define MINIOS_GFX_XRGB_ADDR      0x0B800000UL
+#define MINIOS_GFX_XRGB_MAX_BYTES (6UL * 1024 * 1024)
+#define MINIOS_GFX_XRGB_BPP       4UL
+
 /* =========================================================================
  * Kernel heap (supervisor only)
  * ========================================================================= */
@@ -266,6 +283,10 @@
  * RULE: never reorder or remove existing numbers.  Append new syscalls
  * at the end of their section.  Gaps are reserved and must not be reused.
  * ========================================================================= */
+
+/* Added to every native number on arm64, where Linux uses 200-291 for its own
+ * calls (progs/minios_call.h). */
+#define MINIOS_ARM64_CALL_BASE   0x10000
 
 /* --- Linux ABI compatible syscalls (0-199) --- */
 #define MINIOS_SYS_READ          0
@@ -425,6 +446,15 @@
  * the same class as the CLIP reuse of 249/250. Listed in
  * tools/check_abi_numbers.py DEVIATIONS. */
 #define MINIOS_SYS_MINFO         251
+
+/* System settings (v16, 340: Linux never assigned 337-423 on x86-64).
+ * ROW(row, buf, cap) reads one setting as tab-separated text: section,
+ * key, label, kind (0 on/off, 1 word of a|b|c, 2 integer, 3 file name in
+ * the spec directory), spec, min, max, step, value. SET(key, value)
+ * validates, applies and saves. */
+#define MINIOS_SYS_SETTING       340
+#define MINIOS_SETTING_ROW       0
+#define MINIOS_SETTING_SET       1
 /* Login session (docs/spec/users.md): args uid, gid, groups pointer,
  * group count. Root-only (-EPERM otherwise); posts the identity the
  * native shell adopts when it regains control, until `exit`. One
@@ -451,6 +481,21 @@
 #define MINIOS_GFX_BUF_GAME 0
 #define MINIOS_GFX_BUF_NK   1
 #define MINIOS_GFX_BUF_NK_RGB 2
+/* Buffer 3 (v15): GFX_PRESENT(3, out, width, height, capacity). width and
+ * height size the XRGB surface at MINIOS_GFX_XRGB_ADDR; both 0 is a query
+ * that composites nothing. out is a user int[MINIOS_GFX_VIEW_WORDS] or 0:
+ * content origin x, y, then the content area the window manager gives the
+ * window (tiled cell or fullscreen display), which the app should adopt as
+ * its size to stay 1:1, or 0, 0 while floating, where the app chooses.
+ * capacity is a user int receiving the bytes the kernel backs, or 0. A
+ * caller zeroes it first: a kernel that predates the buffer never writes
+ * it. A size past the capacity is -EINVAL and paints nothing. */
+#define MINIOS_GFX_BUF_XRGB   3
+#define MINIOS_GFX_VIEW_WORDS 4
+#define MINIOS_GFX_VIEW_X     0
+#define MINIOS_GFX_VIEW_Y     1
+#define MINIOS_GFX_VIEW_W     2
+#define MINIOS_GFX_VIEW_H     3
 #define MINIOS_SYS_FRAMEBUFFER_COMMIT MINIOS_SYS_DOOM_FRAME
 #define MINIOS_SYS_WINDOW_PRESENT     MINIOS_SYS_NK_FRAME
 #define MINIOS_SYS_WINDOW_TITLE       MINIOS_SYS_GFX_SET_TITLE

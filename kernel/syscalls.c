@@ -24,6 +24,8 @@
 #include "pcache.h"
 #include "sched.h"
 #include "vga_fb.h"
+#include "settings_model.h"
+#include "settings.h"
 #include "pcspk.h"
 #include "sb16.h"
 #include "pcm2.h"
@@ -40,10 +42,10 @@
 #include "percpu_rq.h"
 #include "sanitize.h"
 #include "perm.h"
-#include "select_map.h"
 #include "pty.h"
 #include "driver.h"
 #include "syscalls_proc.h"
+#include "syscalls_desktop.h"
 #include "shell.h"
 #include "ktime.h"
 #include "randmix.h"
@@ -244,7 +246,7 @@ typedef struct {
 } minios_syscall_entry_t;
 
 #define MINIOS_SYSCALL_BASE  200
-#define MINIOS_SYSCALL_COUNT 128
+#define MINIOS_SYSCALL_COUNT 144
 
 static int k_syscall_spawn(const char *path, const char *redirect,
                              int child_argc, const char **child_argv);
@@ -266,11 +268,6 @@ unsigned long wall_us_now(void) {
     return wall_us_from_parts(base_sec, base_ktime, now);
 }
 
-static long sys_minios_dns(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    SANITIZE_STR(a1, 255);
-    return net_sys_dns(a1);
-}
 static long sys_minios_tls_retired(long a1, long a2, long a3, long a4, long a5, long a6) {
     /* Retired kernel-TLS number 203: the engine left ring 0, 202 now
      * serves Linux futex and 201 Linux time, so this always answers
@@ -342,55 +339,6 @@ static long sys_linux_futex(long a1, long a2, long a3, long a4, long a5, long a6
     if (n == FUTEX_NOPROC) return -22;  /* EINVAL */
     return n; /* FUTEX_OK == 0 */
 }
-static long sys_minios_time(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    return (long)ktime_ms();
-}
-static long sys_minios_kbd(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    (void)a1;
-    /* Focus-owned PS/2: an unfocused reader touches no hardware, so a
-     * background game and the shell never split the scancode stream. A
-     * legacy foreground program owns everything (its shell is blocked). */
-    if (!vga_fb_ps2_owner(current_pid)) return -1;
-    if (kbd_raw_mode_get()) {
-        if (!kbd_raw_empty()) return kbd_raw_pop();
-        if (!kbd_available()) return -1;
-        unsigned char sc;
-        sc = hal_inb(HAL_PS2_DATA);
-        /* WM-first: Alt+Tab / Super+Tab / Super+arrows / Alt+close work
-         * while a game owns the keyboard; consumed bytes never reach it. */
-        if (kbd_sys_raw_filter(sc)) return -1;
-        return (long)sc;
-    }
-    if (kbd_q_empty()) return -1;
-    return kbd_q_pop();
-}
-static long sys_minios_palette(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    unsigned char *pal = (unsigned char *)a1;
-    unsigned char tmp[768];
-    int i;
-    SANITIZE_RANGE(a1, 768);
-    /* Copy in once: the caller must not mutate the palette between the
-     * range check and the DAC/palette update. */
-    for (i = 0; i < 768; i++) tmp[i] = pal[i];
-    vga_fb_set_gfx_palette(tmp);
-    return 0;
-}
-static long sys_minios_kbd_raw(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    kbd_raw_mode_set((int)a1);
-    kbd_flush_all();
-    return 0;
-}
-static long sys_minios_vga_mode(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    vga_mode_set((int)a1);
-    if (a1) vga_gfx_ran_set(1);
-    vga_fb_set_gfx_mode((int)a1);
-    return 0;
-}
 static long sys_minios_pcspk_init(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
     pcspk_init(); return 0;
@@ -398,201 +346,6 @@ static long sys_minios_pcspk_init(long a1, long a2, long a3, long a4, long a5, l
 static long sys_minios_pcspk_tone(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
     pcspk_tone((unsigned)a1); return 0;
-}
-/* Attribute a composited frame to its program for the taskbar button: a
- * background job frames as itself (procs name), a legacy foreground run as
- * the launch name the shell recorded. Last frame wins, same as the pixels. */
-static void gfx_note_compositor(void) {
-    int pid = current_pid;
-    if (user_program_active) return;
-    if (pid > 0 && pid < MAX_PROCS && procs[pid].state != PROC_FREE &&
-        procs[pid].name[0])
-        vga_fb_set_gfx_program(procs[pid].name);
-}
-static long sys_minios_doom_frame(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    gfx_note_compositor();
-    vga_fb_blit_gfx_window(); return 0;
-}
-/* Graphics window scale request (a1): 0 native, 1 2x nearest-neighbour
- * zoom for the 320x200 game window, 2 true fullscreen (aspect-fit to the
- * whole display, the WM view contract in wm_gfxview.h), 3 leave
- * fullscreen. Scalar only, no pointer to validate; anything else is
- * EINVAL, and 2/3 without a graphics program are EINVAL too, so an old
- * caller probing the call keeps its windowed behaviour. */
-static long sys_minios_gfx_zoom(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    extern int gfx_zoom_2x;
-    if (a1 == MINIOS_GFX_ZOOM_FULLSCREEN || a1 == MINIOS_GFX_ZOOM_WINDOWED)
-        return vga_fb_gfx_set_fullscreen(a1 == MINIOS_GFX_ZOOM_FULLSCREEN) ? -22 : 0;
-    if (a1 < MINIOS_GFX_ZOOM_NATIVE || a1 > MINIOS_GFX_ZOOM_2X) return -22;
-    gfx_zoom_2x = (int)a1;
-    return 0;
-}
-static long sys_minios_rtc(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a4; (void)a5; (void)a6;
-    int *hp = (int *)(unsigned long)a1;
-    int *mp = (int *)(unsigned long)a2;
-    int *sp = (int *)(unsigned long)a3;
-    SANITIZE_RANGE(a1, sizeof(int));
-    SANITIZE_RANGE(a2, sizeof(int));
-    SANITIZE_RANGE(a3, sizeof(int));
-    int h, m, s;
-    if (!rtc_read_tod(&h, &m, &s)) return -5;
-    *hp = h; *mp = m; *sp = s;
-    return 0;
-}
-static long sys_minios_fb_info(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a5; (void)a6;
-    int *wp = (int *)(unsigned long)a1;
-    int *hp = (int *)(unsigned long)a2;
-    int *pp = (int *)(unsigned long)a3;
-    SANITIZE_RANGE(a1, sizeof(int));
-    SANITIZE_RANGE(a2, sizeof(int));
-    SANITIZE_RANGE(a3, sizeof(int));
-    *wp = fb_width; *hp = fb_height; *pp = fb_pitch;
-    /* Optional 4th out-word: 1 when the NK RGB back-buffer (NK_RGB_ADDR,
-     * presented with GFX_PRESENT id 2) is mapped. Old kernels ignore a4
-     * and leave the caller's word untouched, so ring 3 pre-zeroes it and
-     * treats nonzero as available: full backwards compatibility. */
-    if (a4) {
-        int *rp = (int *)(unsigned long)a4;
-        SANITIZE_RANGE(a4, sizeof(int));
-        *rp = 1;
-    }
-    return 0;
-}
-static long sys_minios_pcspk_vol(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    int v = (int)a1;
-    if (v < 0) return (long)pcspk_get_volume();
-    if (v > 100) v = 100;
-    pcspk_set_volume((unsigned)v);
-    return (long)pcspk_get_volume();
-}
-/* MINFO sleep support: a timed park for ring-3 monitors, so a refresh
- * loop does not burn its whole quantum polling the clock (which would
- * pin the very CPU meter it draws at 100%). The sleeper arms a flag
- * and blocks on minfo_sleep_q; the 100 Hz audio tick listener wakes
- * the queue every tick and each sleeper re-checks its own deadline,
- * so concurrent sleepers with different deadlines and spurious wakes
- * are all harmless. The flag is set once and never cleared: after the
- * first sleep every tick pays one empty-queue wake_up_all, which
- * returns on the head check. Queue and tick registration happen at
- * boot (minfo_sleep_init from sched_init); without them sel 6 fails
- * closed with -EIO instead of hanging. Same block/wake discipline as
- * futex_wait (PROC_BLOCKED + schedule, woken to PROC_READY). */
-static wait_queue_t minfo_sleep_q;
-static volatile int minfo_sleep_armed;
-static int minfo_sleep_ready;
-
-void minfo_sleep_init(int tick_ok) {
-    wq_init(&minfo_sleep_q);
-    minfo_sleep_ready = tick_ok ? 1 : 0;
-}
-
-void minfo_tick_wake(void *ctx) {
-    (void)ctx;
-    if (minfo_sleep_armed)
-        wake_up_all(&minfo_sleep_q);
-}
-
-/* MINFO (251): multiplexed kernel-statistics read for ring-3 monitors.
- * a1 selects, a2/a3 take two long out-words (two only, so every call
- * fits the three-argument inline-syscall form miniGCC supports):
- * 0 = heap used/free KB, 1 = ramdisk used/cap KB, 2 = MiniFS
- * free/total blocks (0/0 when unmounted), 3 = cpu total/idle 100 Hz
- * ticks, 4 = cpu count/uptime seconds, 5 = clear the caller's terminal
- * view (same as the `clear` builtin). Anything else is -EINVAL. Each
- * out-word is range-checked before it is written, so a bad pointer is
- * -EFAULT with nothing stored. Snapshot discipline like schedtop:
- * counters are read without locks (single aligned words) and values
- * may skew by one tick, never corrupt. */
-static long sys_minios_minfo(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a4; (void)a5; (void)a6;
-    if (a1 == 0) {
-        unsigned long *used = (unsigned long *)(unsigned long)a2;
-        unsigned long *freeb = (unsigned long *)(unsigned long)a3;
-        unsigned long hu = 0, hf = 0, ha = 0;
-        SANITIZE_RANGE(a2, sizeof(unsigned long));
-        SANITIZE_RANGE(a3, sizeof(unsigned long));
-        dlmalloc_usage(&hu, &hf, &ha);
-        (void)ha;
-        *used = hu / 1024;
-        *freeb = hf / 1024;
-        return 0;
-    }
-    if (a1 == 1) {
-        unsigned long *rd_used = (unsigned long *)(unsigned long)a2;
-        unsigned long *rd_cap = (unsigned long *)(unsigned long)a3;
-        unsigned ru = 0, rc = 0, rm = 0;
-        SANITIZE_RANGE(a2, sizeof(unsigned long));
-        SANITIZE_RANGE(a3, sizeof(unsigned long));
-        ramdisk_usage(&ru, &rc, &rm);
-        (void)rm;
-        *rd_used = ru / 1024;
-        *rd_cap = rc / 1024;
-        return 0;
-    }
-    if (a1 == 2) {
-        unsigned long *fs_free = (unsigned long *)(unsigned long)a2;
-        unsigned long *fs_total = (unsigned long *)(unsigned long)a3;
-        SANITIZE_RANGE(a2, sizeof(unsigned long));
-        SANITIZE_RANGE(a3, sizeof(unsigned long));
-        *fs_free = 0;
-        *fs_total = 0;
-        if (minifs_is_mounted()) {
-            unsigned int fb = 0, tb = 0, fi = 0, ti = 0;
-            minifs_usage(&fb, &tb, &fi, &ti);
-            (void)fi; (void)ti;
-            *fs_free = fb;
-            *fs_total = tb;
-        }
-        return 0;
-    }
-    if (a1 == 3) {
-        unsigned long *ticks = (unsigned long *)(unsigned long)a2;
-        unsigned long *idle = (unsigned long *)(unsigned long)a3;
-        unsigned long id = 0;
-        int c;
-        SANITIZE_RANGE(a2, sizeof(unsigned long));
-        SANITIZE_RANGE(a3, sizeof(unsigned long));
-        for (c = 0; c < cpu_count && c < MAX_CPUS; c++)
-            id += cpu_idle_ticks[c];
-        *ticks = (unsigned long)sys_ticks;
-        *idle = id;
-        return 0;
-    }
-    if (a1 == 4) {
-        unsigned long *count = (unsigned long *)(unsigned long)a2;
-        unsigned long *up = (unsigned long *)(unsigned long)a3;
-        SANITIZE_RANGE(a2, sizeof(unsigned long));
-        SANITIZE_RANGE(a3, sizeof(unsigned long));
-        *count = (unsigned long)cpu_count;
-        *up = (unsigned long)(sys_ticks / 100);
-        return 0;
-    }
-    if (a1 == 5) {
-        if (vga_fb_active)
-            term_clear();
-        else
-            vga_clear();
-        return 0;
-    }
-    if (a1 == 6) {
-        long ms = a2;
-        unsigned long until;
-        if (!minfo_sleep_ready) return -5;
-        if (ms < 0) ms = 0;
-        if (ms > 60000) ms = 60000;
-        if (ms == 0) return 0;
-        until = (unsigned long)sys_ticks + (unsigned long)(ms / 10) + 1;
-        minfo_sleep_armed = 1;
-        while ((long)((unsigned long)sys_ticks - until) < 0)
-            sleep_on(&minfo_sleep_q);
-        return 0;
-    }
-    return -22;
 }
 static long sys_minios_spawn(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a5; (void)a6;
@@ -632,42 +385,6 @@ static long sys_minios_lz4_decompress(long a1, long a2, long a3, long a4, long a
     if (ret < 0 || (unsigned int)ret != orig) return 0;
     return ret;
 }
-static long sys_minios_mouse(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    int *m = (int *)(unsigned long)a1;
-    int mx;
-    int my;
-    int mb;
-    int mw;
-    irqflags_t flags;
-    SANITIZE_RANGE(a1, 4 * sizeof(int));
-    if (!vga_fb_ps2_owner(current_pid)) return -1;
-    flags = spin_save_irq();
-    mx = mouse_state.x;
-    my = mouse_state.y;
-    mb = mouse_state.buttons;
-    mw = mouse_state.wheel;
-    mouse_state.wheel = 0;
-    spin_restore_irq(flags);
-    vga_fb_gfx_map_mouse(&mx, &my);
-    m[0] = mx;
-    m[1] = my;
-    m[2] = mb;
-    m[3] = mw;
-    return 0;
-}
-static long sys_minios_nk_frame(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    if (a1)
-        SANITIZE_RANGE(a1, 2 * sizeof(int));
-    gfx_note_compositor();
-    vga_fb_blit_nk_window();
-    if (a1) {
-        int *o = (int *)(unsigned long)a1;
-        vga_fb_gfx_origin(&o[0], &o[1]);
-    }
-    return 0;
-}
 /** Docstring: Resolve the registered PCM sink, 0 when absent. */
 static device_t *sb16_audio_device(void)
 {
@@ -697,20 +414,6 @@ static long sys_minios_sb16_submit(long a1, long a2, long a3, long a4, long a5, 
     dev = sb16_audio_device();
     if (!dev) return -1;
     return dev->audio->pcm_submit(dev, pcm, (unsigned)len);
-}
-static long sys_minios_gfx_title(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    const char *t = (const char *)(unsigned long)a1;
-    if (!t) return EFAULT;
-    SANITIZE_STR(t, 31);
-    extern const char *gfx_win_title;
-    static char title_buf[32];
-    int i;
-    for (i = 0; i < 31 && ((const char *)t)[i]; i++)
-        title_buf[i] = ((const char *)t)[i];
-    title_buf[i] = 0;
-    gfx_win_title = title_buf;
-    return 0;
 }
 static long sys_minios_sb16_pump(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
@@ -755,37 +458,6 @@ static long sys_minios_pcm2_close(long a1, long a2, long a3, long a4, long a5, l
     pcm2_close(current_pid);
     return 0;
 }
-/* Shared text clipboard (syscalls 249-250): SET copies len bytes in
- * (refused past 4096, never truncated), GET copies out up to cap
- * (refused when empty or undersize, never a partial paste). All
- * pointers validated at the boundary; kernel addresses fail with
- * -EFAULT before entry. */
-static long sys_minios_clip_set(long a1, long a2, long a3, long a4, long a5, long a6) {
-    const char *data = (const char *)a1;
-    long len = a2;
-    (void)a3; (void)a4; (void)a5; (void)a6;
-    SANITIZE_LEN_NEG(len);
-    if (len == 0) { clip_clear(); return 0; }
-    SANITIZE_RANGE(a1, len);
-    if ((unsigned long)len > 4096u) return -22;
-    return clip_set(data, (unsigned long)len);
-}
-static long sys_minios_clip_get(long a1, long a2, long a3, long a4, long a5, long a6) {
-    char *out = (char *)a1;
-    long cap = a2;
-    char *kbuf;
-    int n;
-    (void)a3; (void)a4; (void)a5; (void)a6;
-    SANITIZE_LEN_NEG(cap);
-    if (cap == 0) return -22;
-    SANITIZE_RANGE(a1, cap);
-    kbuf = kmalloc((unsigned)cap);
-    if (!kbuf) return -12;
-    n = clip_get(kbuf, (unsigned long)cap);
-    if (n >= 0) kmemcpy(out, kbuf, (unsigned long)n);
-    kfree(kbuf);
-    return n;
-}
 static long sys_minios_sb16_stream_vol(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a3; (void)a4; (void)a5; (void)a6;
     sb16_stream_volume((int)a1, (unsigned char)a2); return 0;
@@ -825,54 +497,6 @@ static long batch_kdispatch(uint32_t opcode) {
     return BATCH_ERR_OPCODE;
 }
 
-/* Generic window present (boyscout fix for app-specific syscalls):
- * a1 = buffer id (0 = 320x200 game buffer, 1 = 800x360 indexed NK buffer,
- *      2 = 800x360 RGB NK buffer at NK_RGB_ADDR),
- * a2 = optional user int[2] for the content origin (NK paths only).
- * DOOM_FRAME (211) and NK_FRAME (220) stay as compat aliases. */
-static long sys_minios_gfx_present(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a3; (void)a4; (void)a5; (void)a6;
-    if (a1 == 1) {
-        if (a2)
-            SANITIZE_RANGE(a2, 2 * sizeof(int));
-        gfx_note_compositor();
-        vga_fb_blit_nk_window();
-        if (a2) {
-            int *o = (int *)(unsigned long)a2;
-            vga_fb_gfx_origin(&o[0], &o[1]);
-        }
-        return 0;
-    }
-    if (a1 == MINIOS_GFX_BUF_NK_RGB) {
-        if (a2)
-            SANITIZE_RANGE(a2, 2 * sizeof(int));
-        gfx_note_compositor();
-        vga_fb_blit_nk_rgb_window();
-        if (a2) {
-            int *o = (int *)(unsigned long)a2;
-            vga_fb_gfx_origin(&o[0], &o[1]);
-        }
-        return 0;
-    }
-    gfx_note_compositor();
-    vga_fb_blit_gfx_window();
-    return 0;
-}
-/* Raw keystroke read for fullscreen ring-3 programs (vedit): one byte
- * from the serial + PS/2 multiplexer with no line buffering, no echo and
- * no scrollback detour. a1 == 0 polls (-1 when idle, so user space can
- * bound its own escape-sequence timeout); otherwise blocks until a byte.
- * Bytes are the same CSI form both consoles carry, PS/2 included. */
-static long sys_minios_getc_raw(long a1, long a2, long a3, long a4, long a5, long a6) {
-    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    if (!vga_fb_ps2_owner(current_pid)) return -1;
-    if (current_pid == 0 || user_program_active || shell_fg_active) {
-        if (a1 == 0) return (long)console_raw_try();
-        return (long)console_raw_get();
-    }
-    if (a1 == 0) return (long)console_job_try();
-    return (long)console_job_get();
-}
 
 static long sys_minios_submit_batch(long a1, long a2, long a3, long a4, long a5, long a6) {    batch_op_t kops[BATCH_MAX_OPS];
     long kresults[BATCH_MAX_OPS];
@@ -938,247 +562,24 @@ static long sys_minios_rlimit(long a1, long a2, long a3, long a4, long a5, long 
  * call stops before an entry that would not fit and returns the
  * entries that did fit. Paths resolve through fs_resolve, so '..'
  * cannot escape, and overlong names fail closed. */
-/* getdents64 (217). Directory enumeration for readdir(3)/os.scandir:
- * the fd must be a directory handle from open(2) on a directory, the
- * listing is the MiniFS directory followed by the ramdisk children of
- * the same path (the DIR_LIST order), and the handle's dir_off makes
- * calls resumable: an entry that does not fit stays for the next call
- * instead of being dropped. Records are Linux struct linux_dirent64
- * (d_ino, d_off, d_reclen, d_type, NUL-terminated name). "." and ".."
- * are not synthesized, which readdir consumers skip and CPython's
- * scandir filters anyway. */
-#define LINUX_DT_DIR 4
-#define LINUX_DT_REG 8
-#define GETDENTS64_NAME_OFF 19
-#define GETDENTS64_ALIGN 7
-
-static unsigned long getdents64_put(char *out, unsigned long used,
-                                    unsigned long ino, const char *name,
-                                    int isdir) {
-    unsigned nlen = (unsigned)kstrlen(name);
-    unsigned rlen = (GETDENTS64_NAME_OFF + nlen + 1 + GETDENTS64_ALIGN) &
-                    ~(unsigned)GETDENTS64_ALIGN;
-    unsigned char *p = (unsigned char *)out + used;
-    unsigned k;
-    kmemcpy(p, &ino, sizeof(ino));
-    {
-        long off = (long)(used + rlen);
-        kmemcpy(p + 8, &off, sizeof(off));
-    }
-    {
-        unsigned short reclen = (unsigned short)rlen;
-        kmemcpy(p + 16, &reclen, sizeof(reclen));
-    }
-    p[18] = isdir ? LINUX_DT_DIR : LINUX_DT_REG;
-    kmemcpy(p + GETDENTS64_NAME_OFF, name, nlen);
-    p[GETDENTS64_NAME_OFF + nlen] = 0;
-    for (k = GETDENTS64_NAME_OFF + nlen + 1; k < rlen; k++) p[k] = 0;
-    return rlen;
-}
-
+/* getdents64 (217): the listing itself is kfile_getdents64 (fs/kfile.c). */
 static long sys_linux_getdents64(long a1, long a2, long a3, long a4, long a5, long a6) {
-    char namebuf[MINIFS_MAX_FILENAME + 1];
-    char *out;
-    unsigned long cap, used = 0;
     KFILE *f;
-    irqflags_t flags;
-    int ino = -1, nm = 0;
+    long used;
     (void)a4; (void)a5; (void)a6;
     if (a3 <= 0 || a3 > 65536) return -EINVAL;
-    cap = (unsigned long)a3;
-    SANITIZE_RANGE(a2, cap);
+    SANITIZE_RANGE(a2, (unsigned long)a3);
     f = kfd_get((int)a1);
     if (!f) return -EBADF;
     if (!f->is_dir) {
         kfd_put(f);
         return -ENOTDIR;
     }
-    out = (char *)a2;
-    spin_lock_irqsave(&fs_lock, &flags);
-    if (minifs_is_mounted()) {
-        ino = minifs_resolve_path(f->dir_path);
-        if (ino >= 0) {
-            MiniFSDirEntry de;
-            while (minifs_dir_read(ino, nm, &de, namebuf) == 0) nm++;
-        }
-    }
-    while (ino >= 0 && f->dir_off < (unsigned)nm) {
-        MiniFSDirEntry de;
-        MiniFSInode st;
-        unsigned rlen;
-        if (minifs_dir_read(ino, (int)f->dir_off, &de, namebuf) != 0) break;
-        rlen = (GETDENTS64_NAME_OFF + (unsigned)kstrlen(namebuf) + 1 +
-                GETDENTS64_ALIGN) & ~(unsigned)GETDENTS64_ALIGN;
-        if (used + rlen > cap) break;
-        kmemset(&st, 0, sizeof(st));
-        minifs_stat(de.inode, &st);
-        used += getdents64_put(out, used, (unsigned long)de.inode, namebuf,
-                               (st.mode & MINIFS_S_IFDIR) == MINIFS_S_IFDIR);
-        f->dir_off++;
-    }
-    if (f->dir_off >= (unsigned)nm) {
-        unsigned base = f->dir_off - (unsigned)nm;
-        unsigned listed = 0;
-        unsigned plen = (unsigned)kstrlen(f->dir_path);
-        RDFile *files[RAMDISK_MAX_FILES];
-        int n = ramdisk_list(files, RAMDISK_MAX_FILES);
-        int k;
-        for (k = 0; k < n; k++) {
-            const char *rn = files[k]->name;
-            const char *rel;
-            const char *slash;
-            unsigned comp_len, rlen;
-            int j, dup = 0;
-            if (plen && kstrncmp(rn, f->dir_path, plen) != 0) continue;
-            rel = rn + plen;
-            if (!rel[0]) continue;
-            slash = kstrchr(rel, '/');
-            comp_len = slash ? (unsigned)(slash - rel) + 1 : (unsigned)kstrlen(rel);
-            if (comp_len == 0 || comp_len >= RAMDISK_FNAME_LEN) continue;
-            for (j = 0; j < k; j++) {
-                const char *ar;
-                const char *as;
-                unsigned ac;
-                if (plen && kstrncmp(files[j]->name, f->dir_path, plen) != 0) continue;
-                ar = files[j]->name + plen;
-                as = kstrchr(ar, '/');
-                ac = as ? (unsigned)(as - ar) + 1 : (unsigned)kstrlen(ar);
-                if (ac == comp_len && kstrncmp(ar, rel, comp_len) == 0) {
-                    dup = 1;
-                    break;
-                }
-            }
-            if (dup) continue;
-            if (listed++ < base) continue;
-            rlen = (GETDENTS64_NAME_OFF + comp_len + 1 + GETDENTS64_ALIGN) &
-                   ~(unsigned)GETDENTS64_ALIGN;
-            if (used + rlen > cap) break;
-            {
-                char comp[RAMDISK_FNAME_LEN];
-                int isdir = rel[comp_len - 1] == '/';
-                unsigned clen = isdir ? comp_len - 1 : comp_len;
-                kmemcpy(comp, rel, clen);
-                comp[clen] = 0;
-                used += getdents64_put(out, used, 2UL, comp, isdir);
-            }
-            f->dir_off++;
-        }
-    }
-    spin_unlock_irqrestore(&fs_lock, flags);
+    used = kfile_getdents64(f, (char *)a2, (unsigned long)a3);
     kfd_put(f);
-    return (long)used;
+    return used;
 }
 
-static long sys_minios_dir_list(long a1, long a2, long a3, long a4, long a5, long a6) {
-    char resolved[RAMDISK_FNAME_LEN];
-    char dir[RAMDISK_FNAME_LEN];
-    char *out;
-    unsigned long cap;
-    unsigned long used = 0;
-    long count = 0;
-    int i, n;
-    irqflags_t flags;
-    (void)a4; (void)a5; (void)a6;
-    SANITIZE_STR(a1, RAMDISK_FNAME_LEN);
-    if (a3 <= 0 || a3 > 65536) return -22;
-    cap = (unsigned long)a3;
-    SANITIZE_RANGE(a2, cap);
-    if (!fs_resolve((const char *)a1, resolved, sizeof(resolved))) return -36;
-    {
-        unsigned len = (unsigned)kstrlen(resolved);
-        if (len + 2 >= sizeof(dir)) return -36;
-        kmemcpy(dir, resolved, len + 1);
-        if (len > 0 && dir[len - 1] != '/') { dir[len] = '/'; dir[len + 1] = 0; len++; }
-        else if (len == 0) { dir[0] = 0; len = 0; }
-        if (!fs_dir_exists(len ? dir : "")) {
-            if (len == 0) { }
-            else return -2;
-        }
-    }
-    out = (char *)a2;
-    {
-        unsigned plen;
-        RDFile *files[RAMDISK_MAX_FILES];
-        spin_lock_irqsave(&fs_lock, &flags);
-        plen = (unsigned)kstrlen(dir);
-        n = ramdisk_list(files, RAMDISK_MAX_FILES);
-        for (i = 0; i < n; i++) {
-            const char *nm = files[i]->name;
-            unsigned long nl;
-            const char *rel;
-            const char *slash;
-            unsigned long comp_len;
-            int k, dup = 0;
-            if (plen && kstrncmp(nm, dir, plen) != 0) continue;
-            rel = nm + plen;
-            if (!rel[0]) continue;
-            slash = kstrchr(rel, '/');
-            if (slash) comp_len = (unsigned long)(slash - rel) + 1;
-            else comp_len = (unsigned long)kstrlen(rel);
-            if (comp_len == 0 || comp_len >= RAMDISK_FNAME_LEN) continue;
-            for (k = 0; k < (int)used; ) {
-                unsigned long el = kstrlen(out + k) + 1;
-                if (el == comp_len + 1 && kstrncmp(out + k, rel, comp_len) == 0) { dup = 1; break; }
-                k += (int)el;
-            }
-            if (dup) continue;
-            nl = comp_len + 1;
-            if (used + nl > cap) break;
-            kmemcpy(out + used, rel, comp_len);
-            out[used + comp_len] = 0;
-            used += nl;
-            count++;
-        }
-    }
-    if (minifs_is_mounted()) {
-        char bare[RAMDISK_FNAME_LEN];
-        unsigned dl = (unsigned)kstrlen(dir);
-        int ino = MINIFS_ROOT_INODE;
-        kmemcpy(bare, dir, dl + 1);
-        while (dl > 0 && bare[dl - 1] == '/') bare[--dl] = 0;
-        if (dl > 0) {
-            int r = minifs_resolve_path(bare);
-            MiniFSInode st;
-            if (r < 0 || minifs_stat(r, &st) < 0 ||
-                (st.mode & MINIFS_S_IFDIR) != MINIFS_S_IFDIR)
-                ino = -1;
-            else ino = r;
-        }
-        if (ino >= 0) {
-            MiniFSDirEntry de;
-            char mname[RAMDISK_FNAME_LEN];
-            int idx = 0;
-            while (minifs_dir_read(ino, idx, &de, mname) == 0) {
-                MiniFSInode st;
-                int isdir = 0;
-                unsigned long ml, nl;
-                int k, dup = 0;
-                idx++;
-                if (de.inode == 0 || !mname[0]) continue;
-                if (minifs_stat(de.inode, &st) < 0) continue;
-                isdir = ((st.mode & MINIFS_S_IFDIR) == MINIFS_S_IFDIR);
-                ml = (unsigned long)kstrlen(mname);
-                if (ml == 0 || ml + (unsigned long)(isdir ? 1 : 0) >= RAMDISK_FNAME_LEN) continue;
-                for (k = 0; k < (int)used; ) {
-                    unsigned long el = kstrlen(out + k) + 1;
-                    unsigned long base = el - ((out[k + el - 2] == '/') ? 1 : 0) - 1;
-                    if (base == ml && kstrncmp(out + k, mname, ml) == 0) { dup = 1; break; }
-                    k += (int)el;
-                }
-                if (dup) continue;
-                nl = ml + (unsigned long)(isdir ? 1 : 0) + 1;
-                if (used + nl > cap) break;
-                kmemcpy(out + used, mname, ml);
-                if (isdir) out[used + ml] = '/';
-                out[used + nl - 1] = 0;
-                used += nl;
-                count++;
-            }
-        }
-    }
-    spin_unlock_irqrestore(&fs_lock, flags);
-    return count;
-}
 
 /* Login session (MINIOS_SYS_LOGIN, docs/spec/users.md): a root caller
  * hands the native shell a verified identity to adopt. Builds the cred
@@ -1251,6 +652,7 @@ static const minios_syscall_entry_t minios_syscall_table[MINIOS_SYSCALL_COUNT] =
     [MINIOS_SYS_CLIP_GET - MINIOS_SYSCALL_BASE] = { sys_minios_clip_get, "clip_get" },
     [MINIOS_SYS_MINFO - MINIOS_SYSCALL_BASE] = { sys_minios_minfo, "minfo" },
     [MINIOS_SYS_LOGIN - MINIOS_SYSCALL_BASE] = { sys_minios_login, "login" },
+    [MINIOS_SYS_SETTING - MINIOS_SYSCALL_BASE] = { sys_minios_setting, "setting" },
 };
 
 struct kiovec { const char *iov_base; unsigned long iov_len; };
@@ -1290,8 +692,6 @@ unsigned long syscall_trace_shown(void) { return s_trace_shown; }
  * default ENOSYS path.
  * ===================================================================== */
 
-static long kfile_user_read(KFILE *f, char *buf, long cnt);
-static long kfile_user_write(KFILE *f, const char *buf, long cnt);
 static long sys_linux_dup2(long a1, long a2, long a3, long a4, long a5, long a6);
 static long sys_linux_close(long a1, long a2, long a3, long a4, long a5, long a6);
 
@@ -1341,12 +741,33 @@ static long sys_linux_read(long a1, long a2, long a3, long a4, long a5, long a6)
     return -9;
 }
 
+/** Docstring: Bytes printed per console turn: a full text row,
+ * and under one tick of a 115200 baud UART. */
+#define CONSOLE_WRITE_CHUNK 96
+
+/** Docstring: Print cnt validated user bytes. A write of up to one chunk
+ * reaches the terminal whole, however many CPUs are printing. User memory is
+ * read before the turn is taken, because reading it can fault. */
+static void console_user_write(const char *buf, long cnt) {
+    char chunk[CONSOLE_WRITE_CHUNK];
+    while (cnt > 0) {
+        long n = cnt < CONSOLE_WRITE_CHUNK ? cnt : CONSOLE_WRITE_CHUNK;
+        console_turn_t turn;
+        long i;
+        for (i = 0; i < n; i++) chunk[i] = buf[i];
+        console_turn_begin(&turn);
+        for (i = 0; i < n; i++) vga_putc(chunk[i]);
+        console_turn_end(&turn);
+        buf += n;
+        cnt -= n;
+    }
+}
+
 /* Write cnt validated user bytes to fd: a dup2/pipe override on fd 1/2
  * (pipeline stage stdout) is served instead of the console, no override
  * means the historical console path byte for byte, and every other
  * description goes through kfile_user_write. */
 static long fd_write(long fd, const char *buf, long cnt) {
-    long i;
     if (net_sys_is_unix(fd)) return net_sys_unix_send(fd, (long)buf, cnt, 0);
     if (net_sys_is_socket(fd)) return net_sys_sendto(fd, (long)buf, cnt, 0, 0, 0);
     if (fd == 1 || fd == 2) {
@@ -1356,7 +777,7 @@ static long fd_write(long fd, const char *buf, long cnt) {
             kfd_put(o);
             return r;
         }
-        for (i = 0; i < cnt; i++) vga_putc(buf[i]);
+        console_user_write(buf, cnt);
         return cnt;
     }
     {
@@ -1549,7 +970,6 @@ static int resolve_at_path(long dirfd, const char *path, char *out, unsigned out
 #define LINUX_EFD_SEMAPHORE     1
 #define LINUX_EFD_NONBLOCK      0x800
 #define LINUX_EFD_CLOEXEC       0x80000
-#define LINUX_EVENTFD_WORD      8
 #define FD_STD_COUNT            3
 
 /* Claim the lowest free fd slot >= minfd for an already-opened KFILE
@@ -1777,95 +1197,9 @@ int kfd_poll_revents(int fd) {
         if (fd >= FD_STD_COUNT) return NET_POLLNVAL;
         return fd == 0 ? 0 : NET_POLLOUT;
     }
-    if (f->is_pty) {
-        rev = pty_poll(f);
-    } else if (f->is_eventfd) {
-        if (kevent_readable(f)) rev |= NET_POLLIN;
-        if (kevent_writable(f)) rev |= NET_POLLOUT;
-    } else if (f->is_pipe) {
-        unsigned avail = 0, space = 0;
-        int wopen = 0, ropen = 0;
-        if (kpipe_state(f, &avail, &space, &wopen, &ropen) == 0) {
-            if (!f->pipe_write) {
-                if (avail > 0u) rev |= NET_POLLIN;
-                if (!wopen) rev |= NET_POLLHUP;
-            } else {
-                if (!ropen) rev |= NET_POLLERR;
-                else if (space > 0u) rev |= NET_POLLOUT;
-            }
-        }
-    } else {
-        rev = NET_POLLIN | NET_POLLOUT;
-    }
+    rev = kfile_revents(f);
     kfd_put(f);
     return rev;
-}
-
-/* Linux read on a description: an eventfd takes its counter, a pipe read
- * end blocks (yielding) while empty with the writer open unless
- * O_NONBLOCK (-EAGAIN), and reports EOF once the writer closed; every
- * other file reads through kfread. */
-static long kfile_user_read(KFILE *f, char *buf, long cnt) {
-    if (f->is_eventfd) {
-        unsigned long long v = 0;
-        if (cnt < LINUX_EVENTFD_WORD) return -22;
-        for (;;) {
-            if (kevent_read(f, &v) == 0) {
-                kmemcpy(buf, &v, LINUX_EVENTFD_WORD);
-                return LINUX_EVENTFD_WORD;
-            }
-            if (f->nonblock) return -11;
-            if (signal_pending_current()) return -4;
-            yield();
-        }
-    }
-    if (cnt <= 0) return 0;
-    if (f->is_pipe && !f->pipe_write) {
-        for (;;) {
-            long r = (long)kfread(buf, 1, (unsigned long)cnt, f);
-            if (r > 0) return r;
-            if (!kpipe_empty_wopen(f)) return 0;
-            if (f->nonblock) return -11;
-            if (signal_pending_current()) return -4;
-            yield();
-        }
-    }
-    return (long)kfread(buf, 1, (unsigned long)cnt, f);
-}
-
-/* Linux write on a description: an eventfd adds to its counter, a pipe
- * write end blocks (yielding) while full unless O_NONBLOCK and answers
- * -EPIPE once the reader closed; every other file writes through
- * kfwrite. */
-static long kfile_user_write(KFILE *f, const char *buf, long cnt) {
-    if (f->is_eventfd) {
-        unsigned long long v = 0;
-        long rc;
-        if (cnt < LINUX_EVENTFD_WORD) return -22;
-        kmemcpy(&v, buf, LINUX_EVENTFD_WORD);
-        for (;;) {
-            rc = kevent_write(f, v);
-            if (rc == 0) return LINUX_EVENTFD_WORD;
-            if (rc != -11 || f->nonblock) return rc;
-            if (signal_pending_current()) return -4;
-            yield();
-        }
-    }
-    if (cnt <= 0) return 0;
-    if (f->is_pipe && f->pipe_write) {
-        long done = 0;
-        for (;;) {
-            int wopen = 0, ropen = 0;
-            if (kpipe_state(f, 0, 0, &wopen, &ropen) != 0) return -5;
-            if (!ropen) return done > 0 ? done : -32;
-            done += (long)kfwrite(buf + done, 1, (unsigned long)(cnt - done), f);
-            if (done >= cnt) return done;
-            if (f->nonblock) return done > 0 ? done : -11;
-            if (signal_pending_current()) return done > 0 ? done : -4;
-            yield();
-        }
-    }
-    return (long)kfwrite(buf, 1, (unsigned long)cnt, f);
 }
 
 static long sys_linux_dup(long a1, long a2, long a3, long a4, long a5, long a6) {
@@ -2638,6 +1972,9 @@ mremap_out:
 #define LINUX_FIONCLEX   0x5450
 #define LINUX_FIOCLEX    0x5451
 #define LINUX_TCGETS2    0x802C542AL
+#define LINUX_TCSETS2    0x402C542BL
+#define LINUX_TCSETSW2   0x402C542CL
+#define LINUX_TCSETSF2   0x402C542DL
 #define LINUX_ENOTTY     25
 #define LINUX_WINSIZE_LEN 8
 #define LINUX_TERMIOS_LEN  36
@@ -2682,10 +2019,11 @@ static long sys_linux_ioctl(long a1, long a2, long a3, long a4, long a5, long a6
             kmemset((void *)a3, 0, len);
             tty_get_attrs(&console_tty, (unsigned char *)a3);
         }
-        if (a2 == LINUX_TCSETS || a2 == LINUX_TCSETSW || a2 == LINUX_TCSETSF) {
+        if (a2 == LINUX_TCSETS || a2 == LINUX_TCSETSW || a2 == LINUX_TCSETSF ||
+            a2 == LINUX_TCSETS2 || a2 == LINUX_TCSETSW2 || a2 == LINUX_TCSETSF2) {
             SANITIZE_RANGE(a3, LINUX_TERMIOS_LEN);
             tty_set_attrs(&console_tty, (const unsigned char *)a3);
-            if (a2 == LINUX_TCSETSF) tty_reset_input(&console_tty);
+            if (a2 == LINUX_TCSETSF || a2 == LINUX_TCSETSF2) tty_reset_input(&console_tty);
         }
         if (a2 == LINUX_TIOCGWINSZ) {
             unsigned short *ws = (unsigned short *)a3;
@@ -3007,110 +2345,6 @@ static long sys_linux_poll(long a1, long a2, long a3, long a4, long a5, long a6)
     return net_sys_poll(a1, a2, a3);
 }
 
-/* select(2)/pselect6(2).  Static glibc's select() enters pselect6 (270)
- * on x86-64; the fd_set translation lives in headers/select_map.h and the
- * polling itself goes through net_sys_poll, exactly like poll(2).  The
- * pselect6 sigmask argument (a6) is accepted and ignored: MiniOS delivers
- * no signals to ring-3 handlers, and nothing here dereferences it.
- * select's timeval is updated with the remaining budget like Linux;
- * pselect6's timespec is left alone, like Linux. */
-
-#define SELECT_NFDS_MAX       SELECT_FD_SETSIZE
-#define SELECT_TIMEVAL_BYTES  16
-#define SELECT_TIMESPEC_BYTES 16
-/* One day in milliseconds: Linux caps a select timeout to ~24 days; the
- * exact ceiling does not matter, only that the unsigned math cannot wrap. */
-#define SELECT_TIMEOUT_MS_MAX (24L * 60L * 60L * 1000L)
-
-/* Convert a sanitized timeval/timespec to a net_sys_poll budget:
- * 0 polls once, -1 waits forever (net_sys_poll's negative timeout).
- * Sub-millisecond fractions round up so a sleep never returns early.
- * Returns 0 on success, -1 on a negative or out-of-range field. */
-static int select_timeout_ms(const long *t, int pselect, long *out) {
-    long sec = t[0];
-    long frac = t[1];
-    long frac_limit = pselect ? 999999999L : 999999L;
-    unsigned long scale = pselect ? 1000000UL : 1000UL;
-    unsigned long ms;
-    if (sec < 0 || frac < 0 || frac > frac_limit) return -1;
-    if (sec > SELECT_TIMEOUT_MS_MAX / 1000L) {
-        *out = SELECT_TIMEOUT_MS_MAX;
-        return 0;
-    }
-    ms = (unsigned long)sec * 1000UL;
-    if (frac) ms += ((unsigned long)frac + scale - 1UL) / scale;
-    if (ms > (unsigned long)SELECT_TIMEOUT_MS_MAX) ms = (unsigned long)SELECT_TIMEOUT_MS_MAX;
-    *out = (long)ms;
-    return 0;
-}
-
-/* Shared select/pselect6 body.  The fd_sets are copied to the kernel
- * stack at the boundary (SANITIZE_RANGE), the pollfd array lives on the
- * heap (1024 entries do not fit a 16 KB stack frame under
- * -Werror=frame-larger-than=2048), and the result sets are copied back
- * only for the pointers the caller provided. */
-static long select_common(long nfds, long rp, long wp, long ep, long tp, int pselect) {
-    unsigned char rset[SELECT_FD_SET_BYTES], wset[SELECT_FD_SET_BYTES], eset[SELECT_FD_SET_BYTES];
-    unsigned char rout[SELECT_FD_SET_BYTES], wout[SELECT_FD_SET_BYTES], eout[SELECT_FD_SET_BYTES];
-    unsigned long set_bytes;
-    select_pollfd_t *pfd = 0;
-    unsigned count = 0, ready = 0;
-    long timeout_ms = -1;
-    long ret;
-    unsigned long t0 = 0;
-
-    if (nfds < 0 || nfds > SELECT_NFDS_MAX) return -EINVAL;
-    set_bytes = ((unsigned long)nfds + 7UL) / 8UL;
-    kmemset(rset, 0, sizeof(rset));
-    kmemset(wset, 0, sizeof(wset));
-    kmemset(eset, 0, sizeof(eset));
-    if (set_bytes) {
-        if (rp) {
-            SANITIZE_RANGE(rp, set_bytes);
-            kmemcpy(rset, (const void *)rp, set_bytes);
-        }
-        if (wp) {
-            SANITIZE_RANGE(wp, set_bytes);
-            kmemcpy(wset, (const void *)wp, set_bytes);
-        }
-        if (ep) {
-            SANITIZE_RANGE(ep, set_bytes);
-            kmemcpy(eset, (const void *)ep, set_bytes);
-        }
-    }
-    if (tp) {
-        SANITIZE_RANGE(tp, pselect ? SELECT_TIMESPEC_BYTES : SELECT_TIMEVAL_BYTES);
-        if (select_timeout_ms((const long *)tp, pselect, &timeout_ms)) return -EINVAL;
-    }
-    count = select_poll_count(rset, wset, eset, (unsigned)nfds);
-    if (count) {
-        pfd = (select_pollfd_t *)kmalloc((unsigned long)count * sizeof(select_pollfd_t));
-        if (!pfd) return -ENOMEM;
-        select_poll_build(pfd, rset, wset, eset, (unsigned)nfds);
-    }
-    if (timeout_ms > 0) t0 = net_time_ms();
-    ret = net_sys_poll((long)pfd, (long)count, timeout_ms);
-    if (ret >= 0) {
-        if (select_poll_badfd(pfd, count)) {
-            ret = -EBADF;
-        } else if (count) {
-            ready = select_poll_result(rout, rset, wout, wset, eout, eset, pfd, count);
-        }
-    }
-    if (pfd) kfree(pfd);
-    if (ret < 0) return ret;
-    if (rp && set_bytes) kmemcpy((void *)rp, rout, set_bytes);
-    if (wp && set_bytes) kmemcpy((void *)wp, wout, set_bytes);
-    if (ep && set_bytes) kmemcpy((void *)ep, eout, set_bytes);
-    if (tp && !pselect && timeout_ms > 0) {
-        unsigned long elapsed = net_time_ms() - t0;
-        long remaining = (long)elapsed >= timeout_ms ? 0 : timeout_ms - (long)elapsed;
-        ((long *)tp)[0] = remaining / 1000;
-        ((long *)tp)[1] = (remaining % 1000) * 1000;
-    }
-    return (long)ready;
-}
-
 static long sys_linux_select(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a6;
     return select_common(a1, a2, a3, a4, a5, 0);
@@ -3174,6 +2408,18 @@ static long sys_linux_unlink(long a1, long a2, long a3, long a4, long a5, long a
     (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
     SANITIZE_STR(path, RAMDISK_FNAME_LEN);
     return unlink_kpath(path);
+}
+
+/* link and symlink: MiniFS has no links, which Linux reports as -EPERM.
+ * Callers rely on it (fontconfig falls back to a lock directory), where
+ * an unimplemented call printed a console line per cache file. */
+static long sys_linux_link(long a1, long a2, long a3, long a4, long a5, long a6) {
+    const char *from = (const char *)a1;
+    const char *to = (const char *)a2;
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    SANITIZE_STR(from, RAMDISK_FNAME_LEN);
+    SANITIZE_STR(to, RAMDISK_FNAME_LEN);
+    return -1;
 }
 
 #define PROC_SELF_EXE "/proc/self/exe"
@@ -3660,7 +2906,9 @@ static const minios_syscall_entry_t linux_syscall_table[LINUX_SYSCALL_COUNT] = {
     [82]  = { sys_linux_rename,       "rename" },
     [83]  = { sys_linux_mkdir,        "mkdir" },
     [84]  = { sys_linux_rmdir,        "rmdir" },
+    [86]  = { sys_linux_link,         "link" },
     [87]  = { sys_linux_unlink,       "unlink" },
+    [88]  = { sys_linux_link,         "symlink" },
     [89]  = { sys_linux_readlink,     "readlink" },
     [90]  = { sys_linux_chmod,        "chmod" },
     [91]  = { sys_linux_fchmod,       "fchmod" },

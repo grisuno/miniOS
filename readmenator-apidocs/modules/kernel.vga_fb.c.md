@@ -1,12 +1,12 @@
 # `kernel/vga_fb.c`
 
-> Source: [kernel/vga_fb.c:1](../../kernel/vga_fb.c#L1) | language `c` | coverage 52.0% | [API index](../index.md)
+> Source: [kernel/vga_fb.c:1](../../kernel/vga_fb.c#L1) | language `c` | coverage 52.7% | [API index](../index.md)
 
 ## Contents
 
 - **Structs:** [`chrome_tint_t`](#chrome_tint_t), [`termwin_t`](#termwin_t), [`chrome_win_t`](#chrome_win_t)
-- **Functions:** [`vga_fb_boot_config`](#vga_fb_boot_config), [`fb_bytes_per_pixel`](#fb_bytes_per_pixel), [`compositions`](#compositions), [`vga_fb_term_ring_init`](#vga_fb_term_ring_init), [`vga_fb_term_feed`](#vga_fb_term_feed), [`first`](#first), [`flag`](#flag), [`letterbox`](#letterbox), [`vga_fb_set_gfx_program`](#vga_fb_set_gfx_program), [`vga_fb_set_gfx_mode`](#vga_fb_set_gfx_mode), [`vga_fb_gfx_origin`](#vga_fb_gfx_origin), [`coordinates`](#coordinates), [`vga_fb_gfx_map_mouse`](#vga_fb_gfx_map_mouse), [`vga_fb_focus_event`](#vga_fb_focus_event), [`vga_fb_focus_report`](#vga_fb_focus_report), [`vga_fb_focus_get`](#vga_fb_focus_get), [`vga_fb_nterms_get`](#vga_fb_nterms_get), [`vga_fb_focus_next`](#vga_fb_focus_next), [`app`](#app), [`vga_fb_focus_id`](#vga_fb_focus_id), [`content`](#content), [`vga_fb_layout_set`](#vga_fb_layout_set), [`vga_fb_layout_cycle`](#vga_fb_layout_cycle), [`vga_fb_layout_get`](#vga_fb_layout_get), [`vga_fb_layout_name`](#vga_fb_layout_name), [`alone`](#alone), [`vga_fb_list_windows`](#vga_fb_list_windows), [`vga_fb_act_empty`](#vga_fb_act_empty), [`vga_fb_note_prompt`](#vga_fb_note_prompt), [`vga_fb_clear_prompt`](#vga_fb_clear_prompt), [`vga_fb_prompted`](#vga_fb_prompted), [`vga_fb_prompt_live`](#vga_fb_prompt_live), [`vga_fb_park_line`](#vga_fb_park_line), [`vga_fb_unpark_line`](#vga_fb_unpark_line), [`vga_fb_set_gfx_palette`](#vga_fb_set_gfx_palette), [`fb_write_packed`](#fb_write_packed), [`fb_read_packed`](#fb_read_packed), [`vga_fb_read_rgb`](#vga_fb_read_rgb), [`fb_write_row_packed`](#fb_write_row_packed), [`fb_read_row_packed`](#fb_read_row_packed), [`vga_fb_pixel`](#vga_fb_pixel), [`vga_fb_clear`](#vga_fb_clear), [`vga_fb_rect`](#vga_fb_rect), [`vga_fb_pixel_rgb`](#vga_fb_pixel_rgb), [`vga_fb_rect_rgb`](#vga_fb_rect_rgb), [`vga_fb_char`](#vga_fb_char), [`vga_fb_str`](#vga_fb_str), [`chrome_blur_counts`](#chrome_blur_counts), [`wm_close_pending`](#wm_close_pending), [`wm_clear_close`](#wm_clear_close), [`wm_gfx_mode_active`](#wm_gfx_mode_active), [`vga_fb_ps2_owner`](#vga_fb_ps2_owner), [`taskbar`](#taskbar), [`directly`](#directly), [`vga_fb_blit_gfx_window`](#vga_fb_blit_gfx_window), [`vga_fb_blit_nk_window`](#vga_fb_blit_nk_window), [`vga_fb_blit_nk_rgb_window`](#vga_fb_blit_nk_rgb_window), [`title`](#title), [`vga_fb_theme_name`](#vga_fb_theme_name), [`buffer`](#buffer), [`line`](#line), [`escapes`](#escapes), [`vga_fb_puts_term`](#vga_fb_puts_term), [`vga_fb_text_cursor`](#vga_fb_text_cursor), [`vga_fb_hide_text_cursor`](#vga_fb_hide_text_cursor), [`vga_fb_draw_desktop`](#vga_fb_draw_desktop), [`from`](#from), [`vga_fb_gfx_set_hidden`](#vga_fb_gfx_set_hidden), [`vga_fb_gfx_view_name`](#vga_fb_gfx_view_name), [`vga_fb_toggle_fullscreen`](#vga_fb_toggle_fullscreen), [`vga_fb_toggle_minimize`](#vga_fb_toggle_minimize), [`vga_fb_is_minimized`](#vga_fb_is_minimized), [`vga_fb_is_fullscreen`](#vga_fb_is_fullscreen), [`vga_fb_close_active`](#vga_fb_close_active), [`vga_fb_move_terminal`](#vga_fb_move_terminal), [`vga_fb_snap_window`](#vga_fb_snap_window), [`vga_fb_resize`](#vga_fb_resize), [`vga_fb_reset_default`](#vga_fb_reset_default), [`desktop_shortcuts_load`](#desktop_shortcuts_load), [`dock_bounce_counts`](#dock_bounce_counts), [`dock_click_count`](#dock_click_count), [`dock_pending_active`](#dock_pending_active), [`dock_mag_counts`](#dock_mag_counts), [`desktop_shortcuts_draw`](#desktop_shortcuts_draw), [`command`](#command), [`desktop_shortcuts_hit_test`](#desktop_shortcuts_hit_test), [`pointer`](#pointer), [`vga_fb_wait_tick`](#vga_fb_wait_tick), [`vga_fb_mouse_tick`](#vga_fb_mouse_tick), [`path`](#path), [`state`](#state), [`vga_fb_mouse_init`](#vga_fb_mouse_init), [`vga_fb_history_page`](#vga_fb_history_page), [`vga_fb_init`](#vga_fb_init)
-- **Macros:** [`FBT`](#fbt), [`LG_LINE`](#lg_line), [`GFX_SRC_IDX`](#gfx_src_idx), [`GFX_SRC_RGB`](#gfx_src_rgb), [`GFX_KEEP_BYTES`](#gfx_keep_bytes), [`GFX_CURSOR_IDLE_TICKS`](#gfx_cursor_idle_ticks), [`GFX_CURSOR_FOLLOW_TICKS`](#gfx_cursor_follow_ticks), [`GFX_PROG_LEN`](#gfx_prog_len), [`WIN_DEF_COLS`](#win_def_cols), [`WIN_DEF_ROWS`](#win_def_rows), [`WIN_DEF_X`](#win_def_x), [`WIN_DEF_Y`](#win_def_y), [`WM_MAX_TERMS`](#wm_max_terms), [`WM_ELINE_SZ`](#wm_eline_sz), [`FB_OFFSET`](#fb_offset), [`TEXT_BG_NONE`](#text_bg_none), [`DOCK_GLOW_PAD`](#dock_glow_pad), [`PROFILE_PAD`](#profile_pad), [`PROFILE_RING`](#profile_ring), [`PROFILE_MARGIN`](#profile_margin), [`PROFILE_TEXT_COLS`](#profile_text_cols), [`TB_GFX_TITLE_MAX`](#tb_gfx_title_max), [`JELLY_BLOCK`](#jelly_block), [`JELLY_SUBSTEPS`](#jelly_substeps), [`JELLY_ROW_MAX`](#jelly_row_max)
+- **Functions:** [`fb_user_bytes`](#fb_user_bytes), [`vga_fb_set_resolution`](#vga_fb_set_resolution), [`vga_fb_clamp_mode`](#vga_fb_clamp_mode), [`vga_fb_boot_config`](#vga_fb_boot_config), [`fb_bytes_per_pixel`](#fb_bytes_per_pixel), [`compositions`](#compositions), [`vga_fb_term_ring_init`](#vga_fb_term_ring_init), [`vga_fb_term_feed`](#vga_fb_term_feed), [`first`](#first), [`flag`](#flag), [`letterbox`](#letterbox), [`vga_fb_xrgb_want`](#vga_fb_xrgb_want), [`vga_fb_set_gfx_program`](#vga_fb_set_gfx_program), [`vga_fb_set_gfx_mode`](#vga_fb_set_gfx_mode), [`vga_fb_gfx_origin`](#vga_fb_gfx_origin), [`coordinates`](#coordinates), [`vga_fb_gfx_map_mouse`](#vga_fb_gfx_map_mouse), [`vga_fb_focus_event`](#vga_fb_focus_event), [`vga_fb_focus_report`](#vga_fb_focus_report), [`vga_fb_focus_get`](#vga_fb_focus_get), [`vga_fb_nterms_get`](#vga_fb_nterms_get), [`vga_fb_focus_next`](#vga_fb_focus_next), [`app`](#app), [`vga_fb_focus_id`](#vga_fb_focus_id), [`content`](#content), [`vga_fb_layout_set`](#vga_fb_layout_set), [`vga_fb_layout_cycle`](#vga_fb_layout_cycle), [`vga_fb_layout_get`](#vga_fb_layout_get), [`vga_fb_layout_name`](#vga_fb_layout_name), [`alone`](#alone), [`vga_fb_list_windows`](#vga_fb_list_windows), [`vga_fb_act_empty`](#vga_fb_act_empty), [`vga_fb_note_prompt`](#vga_fb_note_prompt), [`vga_fb_clear_prompt`](#vga_fb_clear_prompt), [`vga_fb_prompted`](#vga_fb_prompted), [`vga_fb_prompt_live`](#vga_fb_prompt_live), [`vga_fb_park_line`](#vga_fb_park_line), [`vga_fb_unpark_line`](#vga_fb_unpark_line), [`vga_fb_set_gfx_palette`](#vga_fb_set_gfx_palette), [`fb_write_packed`](#fb_write_packed), [`fb_read_packed`](#fb_read_packed), [`vga_fb_read_rgb`](#vga_fb_read_rgb), [`fb_write_row_packed`](#fb_write_row_packed), [`fb_read_row_packed`](#fb_read_row_packed), [`vga_fb_glyph`](#vga_fb_glyph), [`vga_fb_pixel`](#vga_fb_pixel), [`vga_fb_clear`](#vga_fb_clear), [`vga_fb_rect`](#vga_fb_rect), [`vga_fb_pixel_rgb`](#vga_fb_pixel_rgb), [`vga_fb_rect_rgb`](#vga_fb_rect_rgb), [`vga_fb_char`](#vga_fb_char), [`vga_fb_str`](#vga_fb_str), [`chrome_blur_counts`](#chrome_blur_counts), [`wm_close_pending`](#wm_close_pending), [`wm_clear_close`](#wm_clear_close), [`wm_gfx_mode_active`](#wm_gfx_mode_active), [`vga_fb_ps2_owner`](#vga_fb_ps2_owner), [`taskbar`](#taskbar), [`directly`](#directly), [`vga_fb_blit_gfx_window`](#vga_fb_blit_gfx_window), [`vga_fb_blit_nk_window`](#vga_fb_blit_nk_window), [`vga_fb_blit_nk_rgb_window`](#vga_fb_blit_nk_rgb_window), [`vga_fb_blit_xrgb_window`](#vga_fb_blit_xrgb_window), [`vga_fb_gfx_area`](#vga_fb_gfx_area), [`vga_fb_theme_name`](#vga_fb_theme_name), [`vga_fb_theme_set`](#vga_fb_theme_set), [`vga_fb_term_stale`](#vga_fb_term_stale), [`vga_fb_term_flush`](#vga_fb_term_flush), [`buffer`](#buffer), [`line`](#line), [`escapes`](#escapes), [`vga_fb_puts_term`](#vga_fb_puts_term), [`vga_fb_text_cursor`](#vga_fb_text_cursor), [`vga_fb_hide_text_cursor`](#vga_fb_hide_text_cursor), [`vga_fb_draw_desktop`](#vga_fb_draw_desktop), [`from`](#from), [`vga_fb_gfx_set_hidden`](#vga_fb_gfx_set_hidden), [`vga_fb_gfx_view_name`](#vga_fb_gfx_view_name), [`vga_fb_toggle_fullscreen`](#vga_fb_toggle_fullscreen), [`vga_fb_toggle_minimize`](#vga_fb_toggle_minimize), [`vga_fb_is_minimized`](#vga_fb_is_minimized), [`vga_fb_is_fullscreen`](#vga_fb_is_fullscreen), [`vga_fb_close_active`](#vga_fb_close_active), [`vga_fb_move_terminal`](#vga_fb_move_terminal), [`vga_fb_snap_window`](#vga_fb_snap_window), [`vga_fb_resize`](#vga_fb_resize), [`vga_fb_reset_default`](#vga_fb_reset_default), [`vga_fb_wallpaper_name`](#vga_fb_wallpaper_name), [`vga_fb_wallpaper_set`](#vga_fb_wallpaper_set), [`vga_fb_icon`](#vga_fb_icon), [`vga_fb_dock_shown`](#vga_fb_dock_shown), [`vga_fb_dock_show`](#vga_fb_dock_show), [`vga_fb_card_shown`](#vga_fb_card_shown), [`vga_fb_card_show`](#vga_fb_card_show), [`vga_fb_term_color_get`](#vga_fb_term_color_get), [`vga_fb_term_color`](#vga_fb_term_color), [`vga_fb_term_font_get`](#vga_fb_term_font_get), [`vga_fb_term_font`](#vga_fb_term_font), [`vga_fb_term_default`](#vga_fb_term_default), [`desktop_shortcuts_load`](#desktop_shortcuts_load), [`dock_bounce_counts`](#dock_bounce_counts), [`dock_click_count`](#dock_click_count), [`dock_pending_active`](#dock_pending_active), [`dock_mag_counts`](#dock_mag_counts), [`desktop_shortcuts_draw`](#desktop_shortcuts_draw), [`vga_fb_overlay_paint`](#vga_fb_overlay_paint), [`command`](#command), [`desktop_shortcuts_hit_test`](#desktop_shortcuts_hit_test), [`pointer`](#pointer), [`vga_fb_wait_tick`](#vga_fb_wait_tick), [`vga_fb_poll_tick`](#vga_fb_poll_tick), [`vga_fb_mouse_tick`](#vga_fb_mouse_tick), [`path`](#path), [`state`](#state), [`vga_fb_mouse_init`](#vga_fb_mouse_init), [`vga_fb_history_page`](#vga_fb_history_page), [`vga_fb_init`](#vga_fb_init)
+- **Macros:** [`FBT`](#fbt), [`LG_LINE`](#lg_line), [`TERM_SCROLL_TICKS`](#term_scroll_ticks), [`GFX_SRC_IDX`](#gfx_src_idx), [`GFX_SRC_RGB`](#gfx_src_rgb), [`GFX_SRC_XRGB`](#gfx_src_xrgb), [`GFX_CURSOR_IDLE_TICKS`](#gfx_cursor_idle_ticks), [`GFX_CURSOR_FOLLOW_TICKS`](#gfx_cursor_follow_ticks), [`GFX_PROG_LEN`](#gfx_prog_len), [`WIN_DEF_COLS`](#win_def_cols), [`WIN_DEF_ROWS`](#win_def_rows), [`WIN_DEF_X`](#win_def_x), [`WIN_DEF_Y_PX`](#win_def_y_px), [`WM_MAX_TERMS`](#wm_max_terms), [`WM_ELINE_SZ`](#wm_eline_sz), [`FB_OFFSET`](#fb_offset), [`WALL_LEVELS`](#wall_levels), [`DESK_PAL_SIZE`](#desk_pal_size), [`TEXT_BG_NONE`](#text_bg_none), [`DOCK_GLOW_PAD`](#dock_glow_pad), [`PROFILE_PAD`](#profile_pad), [`PROFILE_RING`](#profile_ring), [`PROFILE_MARGIN`](#profile_margin), [`PROFILE_TEXT_COLS`](#profile_text_cols), [`GFX_HEAL_TICKS`](#gfx_heal_ticks), [`TB_GFX_TITLE_PX`](#tb_gfx_title_px), [`JELLY_BLOCK`](#jelly_block), [`JELLY_SUBSTEPS`](#jelly_substeps), [`JELLY_ROW_MAX`](#jelly_row_max)
 
 ## Type Diagram
 
@@ -27,6 +27,8 @@ Solid arrows stay in this module, dashed arrows leave it.
 
 ```mermaid
 flowchart LR
+    n_kernel_vga_fb_c__vga_fb_set_resolution(["vga_fb_set_resolution"])
+    n_kernel_vga_fb_c__vga_fb_clamp_mode(["vga_fb_clamp_mode"])
     n_kernel_vga_fb_c__vga_fb_focus_next(["vga_fb_focus_next"])
     n_kernel_vga_fb_c__vga_fb_draw_desktop(["vga_fb_draw_desktop"])
     n_kernel_vga_fb_c__vga_fb_focus_id(["vga_fb_focus_id"])
@@ -40,19 +42,19 @@ flowchart LR
     n_kernel_vga_fb_c__fb_write_packed(["fb_write_packed"])
     n_kernel_vga_fb_c__vga_fb_pixel_rgb(["vga_fb_pixel_rgb"])
     n_kernel_vga_fb_c__vga_fb_rect_rgb(["vga_fb_rect_rgb"])
-    n_kernel_vga_fb_c__vga_fb_char(["vga_fb_char"])
-    n_kernel_vga_fb_c__vga_fb_str(["vga_fb_str"])
-    n_kernel_vga_fb_c__TEXT_BG_NONE(["TEXT_BG_NONE"])
     n_kernel_vga_fb_c__taskbar(["taskbar"])
     n_kernel_vga_fb_c__vga_fb_gfx_set_hidden(["vga_fb_gfx_set_hidden"])
     n_kernel_vga_fb_c__desktop_shortcuts_draw(["desktop_shortcuts_draw"])
     n_kernel_vga_fb_c__vga_fb_clear(["vga_fb_clear"])
     n_kernel_vga_fb_c__vga_fb_toggle_minimize(["vga_fb_toggle_minimize"])
     n_kernel_vga_fb_c__vga_fb_move_terminal(["vga_fb_move_terminal"])
+    n_kernel_vga_fb_c__vga_fb_wallpaper_set(["vga_fb_wallpaper_set"])
+    n_kernel_vga_fb_c__vga_fb_dock_show(["vga_fb_dock_show"])
+    n_kernel_vga_fb_c__vga_fb_card_show(["vga_fb_card_show"])
+    n_kernel_vga_fb_c__vga_fb_term_color(["vga_fb_term_color"])
     n_kernel_vga_fb_c__command(["command"])
-    n_kernel_vga_fb_c__pointer(["pointer"])
-    n_kernel_vga_fb_c__vga_fb_wait_tick(["vga_fb_wait_tick"])
-    n_kernel_vga_fb_c__vga_fb_mouse_tick(["vga_fb_mouse_tick"])
+    n_headers_drivers_bochs_vbe_h__bochs_vbe_set["bochs_vbe.bochs_vbe_set"]
+    n_kernel_vga_fb_c__vga_fb_set_resolution --> n_kernel_vga_fb_c__vga_fb_clamp_mode
     n_kernel_vga_fb_c__vga_fb_focus_next --> n_kernel_vga_fb_c__vga_fb_draw_desktop
     n_kernel_vga_fb_c__vga_fb_focus_id --> n_kernel_vga_fb_c__vga_fb_draw_desktop
     n_kernel_vga_fb_c__content --> n_kernel_vga_fb_c__vga_fb_draw_desktop
@@ -63,10 +65,6 @@ flowchart LR
     n_kernel_vga_fb_c__vga_fb_pixel_rgb --> n_kernel_vga_fb_c__fb_write_packed
     n_kernel_vga_fb_c__vga_fb_pixel_rgb --> n_kernel_vga_fb_c__vga_fb_pixel
     n_kernel_vga_fb_c__vga_fb_rect_rgb --> n_kernel_vga_fb_c__vga_fb_pixel_rgb
-    n_kernel_vga_fb_c__vga_fb_char --> n_kernel_vga_fb_c__fb_write_packed
-    n_kernel_vga_fb_c__vga_fb_char --> n_kernel_vga_fb_c__vga_fb_pixel
-    n_kernel_vga_fb_c__vga_fb_str --> n_kernel_vga_fb_c__vga_fb_char
-    n_kernel_vga_fb_c__TEXT_BG_NONE --> n_kernel_vga_fb_c__vga_fb_pixel
     n_kernel_vga_fb_c__taskbar --> n_kernel_vga_fb_c__vga_fb_gfx_set_hidden
     n_kernel_vga_fb_c__vga_fb_draw_desktop --> n_kernel_vga_fb_c__desktop_shortcuts_draw
     n_kernel_vga_fb_c__vga_fb_draw_desktop --> n_kernel_vga_fb_c__desktop_shortcuts_load
@@ -74,9 +72,12 @@ flowchart LR
     n_kernel_vga_fb_c__vga_fb_gfx_set_hidden --> n_kernel_vga_fb_c__vga_fb_draw_desktop
     n_kernel_vga_fb_c__vga_fb_toggle_minimize --> n_kernel_vga_fb_c__vga_fb_gfx_set_hidden
     n_kernel_vga_fb_c__vga_fb_move_terminal --> n_kernel_vga_fb_c__vga_fb_draw_desktop
+    n_kernel_vga_fb_c__vga_fb_wallpaper_set --> n_kernel_vga_fb_c__vga_fb_draw_desktop
+    n_kernel_vga_fb_c__vga_fb_dock_show --> n_kernel_vga_fb_c__vga_fb_draw_desktop
+    n_kernel_vga_fb_c__vga_fb_card_show --> n_kernel_vga_fb_c__vga_fb_draw_desktop
+    n_kernel_vga_fb_c__vga_fb_term_color --> n_kernel_vga_fb_c__vga_fb_draw_desktop
     n_kernel_vga_fb_c__command --> n_kernel_vga_fb_c__desktop_shortcuts_load
-    n_kernel_vga_fb_c__pointer --> n_kernel_vga_fb_c__vga_fb_draw_desktop
-    n_kernel_vga_fb_c__vga_fb_wait_tick --> n_kernel_vga_fb_c__vga_fb_mouse_tick
+    n_kernel_vga_fb_c__vga_fb_set_resolution -.-> n_headers_drivers_bochs_vbe_h__bochs_vbe_set
 ```
 
 ## Structs
@@ -85,7 +86,7 @@ flowchart LR
 
 ### `chrome_tint_t`
 
-`struct` | [kernel/vga_fb.c:436](../../kernel/vga_fb.c#L436)
+`struct` | [kernel/vga_fb.c:460](../../kernel/vga_fb.c#L460)
 
 ```c
 typedef struct
@@ -101,7 +102,7 @@ Allocated once at screen size per window slot and never freed, like the composit
 
 ### `termwin_t`
 
-`struct` | [kernel/vga_fb.c:1061](../../kernel/vga_fb.c#L1061)
+`struct` | [kernel/vga_fb.c:1116](../../kernel/vga_fb.c#L1116)
 
 ```c
 typedef struct
@@ -113,7 +114,7 @@ typedef struct
 
 ### `chrome_win_t`
 
-`struct` | [kernel/vga_fb.c:2389](../../kernel/vga_fb.c#L2389)
+`struct` | [kernel/vga_fb.c:2428](../../kernel/vga_fb.c#L2428)
 
 ```c
 typedef struct
@@ -127,11 +128,76 @@ Bounded by WM_CHROME_RADIUS_MAX.
 
 ## Functions
 
+<a id="fb_user_bytes"></a>
+
+### `fb_user_bytes`
+
+`function` | [kernel/vga_fb.c:110](../../kernel/vga_fb.c#L110)
+
+```c
+unsigned long fb_user_bytes(void)
+```
+
+The 320x200 VGA window sits in the first megabyte, and only its 64 KB may * be shown to ring 3: what follows it is ordinary memory. define FB_LEGACY_END     0x100000UL define FB_LEGACY_BYTES   0x10000UL
+
+**Returns:** `unsigned long`
+
+> **Inherited:** Documentation from [`fb_user_bytes`](#fb_user_bytes) (headers/vga_fb.h:31).
+
+---
+
+<a id="vga_fb_set_resolution"></a>
+
+### `vga_fb_set_resolution`
+
+`function` | [kernel/vga_fb.c:114](../../kernel/vga_fb.c#L114)
+
+```c
+int vga_fb_set_resolution(int w, int h)
+```
+
+Docstring: Change the mode before the desktop starts.
+
+0, or -1 keeping the firmware's mode when the display cannot be programmed.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `w` | `int` |  |  |
+| `h` | `int` |  |  |
+
+**Returns:** `int`
+
+> **Inherited:** Documentation from [`vga_fb_set_resolution`](#vga_fb_set_resolution) (headers/vga_fb.h:34).
+
+*Calls:* [`bochs_vbe_set`](headers.drivers.bochs_vbe.h.md#bochs_vbe_set), [`vga_fb_clamp_mode`](#vga_fb_clamp_mode)
+
+---
+
+<a id="vga_fb_clamp_mode"></a>
+
+### `vga_fb_clamp_mode`
+
+`function` | [kernel/vga_fb.c:126](../../kernel/vga_fb.c#L126)
+
+```c
+void vga_fb_clamp_mode(void)
+```
+
+Docstring: Cut the mode to what the kernel view and the terminal grid can hold.
+
+> **Inherited:** Documentation from [`vga_fb_clamp_mode`](#vga_fb_clamp_mode) (headers/vga_fb.h:37).
+
+*Called by:* [`vga_fb_set_resolution`](#vga_fb_set_resolution)
+
+---
+
 <a id="vga_fb_boot_config"></a>
 
 ### `vga_fb_boot_config`
 
-`function` | [kernel/vga_fb.c:98](../../kernel/vga_fb.c#L98)
+`function` | [kernel/vga_fb.c:134](../../kernel/vga_fb.c#L134)
 
 ```c
 void vga_fb_boot_config(void)
@@ -143,7 +209,7 @@ void vga_fb_boot_config(void)
 
 ### `fb_bytes_per_pixel`
 
-`function` | [kernel/vga_fb.c:125](../../kernel/vga_fb.c#L125)
+`function` | [kernel/vga_fb.c:163](../../kernel/vga_fb.c#L163)
 
 ```c
 int fb_bytes_per_pixel(void)
@@ -153,7 +219,7 @@ Bytes per framebuffer pixel derived from fb_bpp (1 for 8-bit, 3 for 24, 4 for 32
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`fb_bytes_per_pixel`](#fb_bytes_per_pixel) (headers/vga_fb.h:30).
+> **Inherited:** Documentation from [`fb_bytes_per_pixel`](#fb_bytes_per_pixel) (headers/vga_fb.h:45).
 
 ---
 
@@ -161,7 +227,7 @@ Bytes per framebuffer pixel derived from fb_bpp (1 for 8-bit, 3 for 24, 4 for 32
 
 ### `compositions`
 
-`function` | [kernel/vga_fb.c:141](../../kernel/vga_fb.c#L141)
+`function` | [kernel/vga_fb.c:179](../../kernel/vga_fb.c#L179)
 
 ```c
 * compositions (an ISR tick composing inside a syscall composition) draw * into the same shadow and leave the present to the outermost owner. * The shadow is allocated once on first use and never free
@@ -181,7 +247,7 @@ Bytes per framebuffer pixel derived from fb_bpp (1 for 8-bit, 3 for 24, 4 for 32
 
 ### `vga_fb_term_ring_init`
 
-`function` | [kernel/vga_fb.c:365](../../kernel/vga_fb.c#L365)
+`function` | [kernel/vga_fb.c:389](../../kernel/vga_fb.c#L389)
 
 ```c
 void vga_fb_term_ring_init(void)
@@ -197,7 +263,7 @@ Called once the heap is up, before the boot banner is printed, so the text-mode 
 
 ### `vga_fb_term_feed`
 
-`function` | [kernel/vga_fb.c:373](../../kernel/vga_fb.c#L373)
+`function` | [kernel/vga_fb.c:397](../../kernel/vga_fb.c#L397)
 
 ```c
 void vga_fb_term_feed(const char *line, int len)
@@ -220,7 +286,7 @@ The text-mode console (the boot log, before the desktop comes up) has no other h
 
 ### `first`
 
-`function` | [kernel/vga_fb.c:514](../../kernel/vga_fb.c#L514)
+`function` | [kernel/vga_fb.c:545](../../kernel/vga_fb.c#L545)
 
 ```c
 * screen ever showing it whole first (the old flash-then-melt). */ static unsigned int *fx_start_...
@@ -242,7 +308,7 @@ The text-mode console (the boot log, before the desktop comes up) has no other h
 
 ### `flag`
 
-`function` | [kernel/vga_fb.c:608](../../kernel/vga_fb.c#L608)
+`function` | [kernel/vga_fb.c:640](../../kernel/vga_fb.c#L640)
 
 ```c
 * is the minimized flag (the program keeps running, nothing composites);
@@ -263,7 +329,7 @@ The text-mode console (the boot log, before the desktop comes up) has no other h
 
 ### `letterbox`
 
-`function` | [kernel/vga_fb.c:612](../../kernel/vga_fb.c#L612)
+`function` | [kernel/vga_fb.c:644](../../kernel/vga_fb.c#L644)
 
 ```c
 * present to repaint chrome plus letterbox (after a desktop redraw or a * view change);
@@ -279,11 +345,29 @@ The text-mode console (the boot log, before the desktop comes up) has no other h
 
 ---
 
+<a id="vga_fb_xrgb_want"></a>
+
+### `vga_fb_xrgb_want`
+
+`function` | [kernel/vga_fb.c:708](../../kernel/vga_fb.c#L708)
+
+```c
+unsigned long vga_fb_xrgb_want(void)
+```
+
+Docstring: Capacity the surface needs for the live framebuffer mode: width x height x 4 rounded up to a page, capped at the ABI window.
+
+**Returns:** `unsigned long`
+
+> **Inherited:** Documentation from [`vga_fb_xrgb_want`](#vga_fb_xrgb_want) (headers/vga_fb.h:98).
+
+---
+
 <a id="vga_fb_set_gfx_program"></a>
 
 ### `vga_fb_set_gfx_program`
 
-`function` | [kernel/vga_fb.c:688](../../kernel/vga_fb.c#L688)
+`function` | [kernel/vga_fb.c:740](../../kernel/vga_fb.c#L740)
 
 ```c
 void vga_fb_set_gfx_program(const char *name)
@@ -301,7 +385,7 @@ void vga_fb_set_gfx_program(const char *name)
 
 ### `vga_fb_set_gfx_mode`
 
-`function` | [kernel/vga_fb.c:750](../../kernel/vga_fb.c#L750)
+`function` | [kernel/vga_fb.c:802](../../kernel/vga_fb.c#L802)
 
 ```c
 void vga_fb_set_gfx_mode(int on)
@@ -317,7 +401,7 @@ SYS_VGA_MODE toggles vga_fb_set_gfx_mode; while a ring-3 graphics program owns t
 |---|---|---|---|
 | `on` | `int` |  |  |
 
-> **Inherited:** Documentation from [`vga_fb_set_gfx_mode`](#vga_fb_set_gfx_mode) (headers/vga_fb.h:303).
+> **Inherited:** Documentation from [`vga_fb_set_gfx_mode`](#vga_fb_set_gfx_mode) (headers/vga_fb.h:366).
 
 *Calls:* [`cursor_erase`](headers.kernel.vga_cursor.h.md#cursor_erase), [`cursor_invalidate`](headers.kernel.vga_cursor.h.md#cursor_invalidate)
 
@@ -327,7 +411,7 @@ SYS_VGA_MODE toggles vga_fb_set_gfx_mode; while a ring-3 graphics program owns t
 
 ### `vga_fb_gfx_origin`
 
-`function` | [kernel/vga_fb.c:850](../../kernel/vga_fb.c#L850)
+`function` | [kernel/vga_fb.c:902](../../kernel/vga_fb.c#L902)
 
 ```c
 void vga_fb_gfx_origin(int *x, int *y)
@@ -348,7 +432,7 @@ Docstring: Content origin of the graphics window (the point an app subtracts fro
 
 ### `coordinates`
 
-`function` | [kernel/vga_fb.c:864](../../kernel/vga_fb.c#L864)
+`function` | [kernel/vga_fb.c:916](../../kernel/vga_fb.c#L916)
 
 ```c
 * windows keep the exact historical coordinates (including outside the * window);
@@ -368,7 +452,7 @@ Docstring: Content origin of the graphics window (the point an app subtracts fro
 
 ### `vga_fb_gfx_map_mouse`
 
-`function` | [kernel/vga_fb.c:867](../../kernel/vga_fb.c#L867)
+`function` | [kernel/vga_fb.c:919](../../kernel/vga_fb.c#L919)
 
 ```c
 void vga_fb_gfx_map_mouse(int *x, int *y)
@@ -393,7 +477,7 @@ A 1:1 view is left untouched so native windows keep the exact historical coordin
 
 ### `vga_fb_focus_event`
 
-`function` `const` | [kernel/vga_fb.c:1103](../../kernel/vga_fb.c#L1103)
+`function` `const` | [kernel/vga_fb.c:1158](../../kernel/vga_fb.c#L1158)
 
 ```c
 const wm_notify_event_t *vga_fb_focus_event(void)
@@ -411,7 +495,7 @@ Docstring: Last focus event for serial-observable state.
 
 ### `vga_fb_focus_report`
 
-`function` | [kernel/vga_fb.c:1109](../../kernel/vga_fb.c#L1109)
+`function` | [kernel/vga_fb.c:1164](../../kernel/vga_fb.c#L1164)
 
 ```c
 void vga_fb_focus_report(int before, int source)
@@ -432,7 +516,7 @@ Docstring: Record a programmatic focus move from another unit.
 
 ### `vga_fb_focus_get`
 
-`function` | [kernel/vga_fb.c:1220](../../kernel/vga_fb.c#L1220)
+`function` | [kernel/vga_fb.c:1276](../../kernel/vga_fb.c#L1276)
 
 ```c
 int vga_fb_focus_get(void)
@@ -446,7 +530,7 @@ int vga_fb_focus_get(void)
 
 ### `vga_fb_nterms_get`
 
-`function` | [kernel/vga_fb.c:1221](../../kernel/vga_fb.c#L1221)
+`function` | [kernel/vga_fb.c:1277](../../kernel/vga_fb.c#L1277)
 
 ```c
 int vga_fb_nterms_get(void)
@@ -460,7 +544,7 @@ int vga_fb_nterms_get(void)
 
 ### `vga_fb_focus_next`
 
-`function` | [kernel/vga_fb.c:1237](../../kernel/vga_fb.c#L1237)
+`function` | [kernel/vga_fb.c:1293](../../kernel/vga_fb.c#L1293)
 
 ```c
 void vga_fb_focus_next(void)
@@ -476,7 +560,7 @@ Docstring: Cycle focus across terminals plus graphics when active.
 
 ### `app`
 
-`function` | [kernel/vga_fb.c:1278](../../kernel/vga_fb.c#L1278)
+`function` | [kernel/vga_fb.c:1334](../../kernel/vga_fb.c#L1334)
 
 ```c
 * a gfx child spawned from another gfx app (file -> vedit) keeps the * terminal focused, so its keys and wheel keep landing on the shell * while the app looks hung. The enable arm mirrors the focus-gf
@@ -498,7 +582,7 @@ Docstring: Cycle focus across terminals plus graphics when active.
 
 ### `vga_fb_focus_id`
 
-`function` | [kernel/vga_fb.c:1302](../../kernel/vga_fb.c#L1302)
+`function` | [kernel/vga_fb.c:1358](../../kernel/vga_fb.c#L1358)
 
 ```c
 int vga_fb_focus_id(int id)
@@ -522,7 +606,7 @@ Docstring: Focus window id directly, fail closed on invalid id.
 
 ### `content`
 
-`function` | [kernel/vga_fb.c:1352](../../kernel/vga_fb.c#L1352)
+`function` | [kernel/vga_fb.c:1408](../../kernel/vga_fb.c#L1408)
 
 ```c
 * windows would share content (same prompt/output on both) and a park * would alias src == dst. ...
@@ -544,7 +628,7 @@ Docstring: Focus window id directly, fail closed on invalid id.
 
 ### `vga_fb_layout_set`
 
-`function` | [kernel/vga_fb.c:1442](../../kernel/vga_fb.c#L1442)
+`function` | [kernel/vga_fb.c:1498](../../kernel/vga_fb.c#L1498)
 
 ```c
 int vga_fb_layout_set(int mode)
@@ -568,7 +652,7 @@ Docstring: Set active layout mode, fail closed on bad mode.
 
 ### `vga_fb_layout_cycle`
 
-`function` | [kernel/vga_fb.c:1453](../../kernel/vga_fb.c#L1453)
+`function` | [kernel/vga_fb.c:1509](../../kernel/vga_fb.c#L1509)
 
 ```c
 void vga_fb_layout_cycle(void)
@@ -584,7 +668,7 @@ Docstring: Cycle layout mode tile bsp cascade fibonacci.
 
 ### `vga_fb_layout_get`
 
-`function` | [kernel/vga_fb.c:1469](../../kernel/vga_fb.c#L1469)
+`function` | [kernel/vga_fb.c:1525](../../kernel/vga_fb.c#L1525)
 
 ```c
 int vga_fb_layout_get(void)
@@ -600,7 +684,7 @@ Docstring: Active layout mode id.
 
 ### `vga_fb_layout_name`
 
-`function` `const` | [kernel/vga_fb.c:1475](../../kernel/vga_fb.c#L1475)
+`function` `const` | [kernel/vga_fb.c:1531](../../kernel/vga_fb.c#L1531)
 
 ```c
 const char *vga_fb_layout_name(void)
@@ -618,7 +702,7 @@ Docstring: Active layout mode name, never null.
 
 ### `alone`
 
-`function` | [kernel/vga_fb.c:1487](../../kernel/vga_fb.c#L1487)
+`function` | [kernel/vga_fb.c:1543](../../kernel/vga_fb.c#L1543)
 
 ```c
 * window alone (an unfocused graphics window minimizes to the taskbar, * exactly like the hidden terminals). The graphics move glides. */ void vga_fb_tile_all(void)
@@ -641,7 +725,7 @@ Docstring: Active layout mode name, never null.
 
 ### `vga_fb_list_windows`
 
-`function` | [kernel/vga_fb.c:1614](../../kernel/vga_fb.c#L1614)
+`function` | [kernel/vga_fb.c:1673](../../kernel/vga_fb.c#L1673)
 
 ```c
 void vga_fb_list_windows(void)
@@ -655,7 +739,7 @@ void vga_fb_list_windows(void)
 
 ### `vga_fb_act_empty`
 
-`function` | [kernel/vga_fb.c:1672](../../kernel/vga_fb.c#L1672)
+`function` | [kernel/vga_fb.c:1731](../../kernel/vga_fb.c#L1731)
 
 ```c
 int vga_fb_act_empty(void)
@@ -671,7 +755,7 @@ int vga_fb_act_empty(void)
 
 ### `vga_fb_note_prompt`
 
-`function` | [kernel/vga_fb.c:1676](../../kernel/vga_fb.c#L1676)
+`function` | [kernel/vga_fb.c:1735](../../kernel/vga_fb.c#L1735)
 
 ```c
 void vga_fb_note_prompt(void)
@@ -685,7 +769,7 @@ The shell loop calls note after printing a prompt (it is live in the focused win
 
 ### `vga_fb_clear_prompt`
 
-`function` | [kernel/vga_fb.c:1681](../../kernel/vga_fb.c#L1681)
+`function` | [kernel/vga_fb.c:1740](../../kernel/vga_fb.c#L1740)
 
 ```c
 void vga_fb_clear_prompt(void)
@@ -697,7 +781,7 @@ void vga_fb_clear_prompt(void)
 
 ### `vga_fb_prompted`
 
-`function` | [kernel/vga_fb.c:1686](../../kernel/vga_fb.c#L1686)
+`function` | [kernel/vga_fb.c:1745](../../kernel/vga_fb.c#L1745)
 
 ```c
 int vga_fb_prompted(void)
@@ -711,7 +795,7 @@ int vga_fb_prompted(void)
 
 ### `vga_fb_prompt_live`
 
-`function` | [kernel/vga_fb.c:1695](../../kernel/vga_fb.c#L1695)
+`function` | [kernel/vga_fb.c:1754](../../kernel/vga_fb.c#L1754)
 
 ```c
 int vga_fb_prompt_live(void)
@@ -729,7 +813,7 @@ Compares the whole line, not a prefix.
 
 ### `vga_fb_park_line`
 
-`function` | [kernel/vga_fb.c:1702](../../kernel/vga_fb.c#L1702)
+`function` | [kernel/vga_fb.c:1761](../../kernel/vga_fb.c#L1761)
 
 ```c
 void vga_fb_park_line(const char *b, int p)
@@ -750,7 +834,7 @@ Park the shell's half-typed line into the focused window slot.
 
 ### `vga_fb_unpark_line`
 
-`function` | [kernel/vga_fb.c:1717](../../kernel/vga_fb.c#L1717)
+`function` | [kernel/vga_fb.c:1776](../../kernel/vga_fb.c#L1776)
 
 ```c
 int vga_fb_unpark_line(char *b, int *p)
@@ -775,7 +859,7 @@ Returns 1 when one existed.
 
 ### `vga_fb_set_gfx_palette`
 
-`function` | [kernel/vga_fb.c:1838](../../kernel/vga_fb.c#L1838)
+`function` | [kernel/vga_fb.c:1897](../../kernel/vga_fb.c#L1897)
 
 ```c
 void vga_fb_set_gfx_palette(const unsigned char *pal)
@@ -791,9 +875,7 @@ In 8-bit mode it is also programmed into the DAC; in true color it is only kept 
 |---|---|---|---|
 | `pal` | `unsigned char *` |  |  |
 
-> **Inherited:** Documentation from [`vga_fb_set_gfx_palette`](#vga_fb_set_gfx_palette) (headers/vga_fb.h:38).
-
-*Calls:* [`outb`](headers.kernel.h.md#outb)
+> **Inherited:** Documentation from [`vga_fb_set_gfx_palette`](#vga_fb_set_gfx_palette) (headers/vga_fb.h:53).
 
 ---
 
@@ -801,7 +883,7 @@ In 8-bit mode it is also programmed into the DAC; in true color it is only kept 
 
 ### `fb_write_packed`
 
-`function` | [kernel/vga_fb.c:1869](../../kernel/vga_fb.c#L1869)
+`function` | [kernel/vga_fb.c:1927](../../kernel/vga_fb.c#L1927)
 
 ```c
 void fb_write_packed(int x, int y, unsigned long rgb)
@@ -815,7 +897,7 @@ void fb_write_packed(int x, int y, unsigned long rgb)
 | `y` | `int` |  |  |
 | `rgb` | `unsigned long` |  |  |
 
-*Called by:* [`vga_fb_char`](#vga_fb_char), [`vga_fb_pixel`](#vga_fb_pixel), [`vga_fb_pixel_rgb`](#vga_fb_pixel_rgb)
+*Called by:* [`vga_fb_pixel`](#vga_fb_pixel), [`vga_fb_pixel_rgb`](#vga_fb_pixel_rgb)
 
 ---
 
@@ -823,7 +905,7 @@ void fb_write_packed(int x, int y, unsigned long rgb)
 
 ### `fb_read_packed`
 
-`function` | [kernel/vga_fb.c:1889](../../kernel/vga_fb.c#L1889)
+`function` | [kernel/vga_fb.c:1947](../../kernel/vga_fb.c#L1947)
 
 ```c
 unsigned long fb_read_packed(int x, int y)
@@ -840,7 +922,7 @@ Packed-pixel primitives (0x00RRGGBB): the cursor layer draws through these so it
 
 **Returns:** `unsigned long`
 
-> **Inherited:** Documentation from [`fb_read_packed`](#fb_read_packed) (headers/vga_fb.h:200).
+> **Inherited:** Documentation from [`fb_read_packed`](#fb_read_packed) (headers/vga_fb.h:260).
 
 *Called by:* [`vga_fb_read_rgb`](#vga_fb_read_rgb)
 
@@ -850,7 +932,7 @@ Packed-pixel primitives (0x00RRGGBB): the cursor layer draws through these so it
 
 ### `vga_fb_read_rgb`
 
-`function` | [kernel/vga_fb.c:1913](../../kernel/vga_fb.c#L1913)
+`function` | [kernel/vga_fb.c:1971](../../kernel/vga_fb.c#L1971)
 
 ```c
 unsigned long vga_fb_read_rgb(int x, int y)
@@ -869,7 +951,7 @@ Backstop for `gfx pixel`/`gfx shot`, which must report colors instead of DAC ind
 
 **Returns:** `unsigned long`
 
-> **Inherited:** Documentation from [`vga_fb_read_rgb`](#vga_fb_read_rgb) (headers/vga_fb.h:34).
+> **Inherited:** Documentation from [`vga_fb_read_rgb`](#vga_fb_read_rgb) (headers/vga_fb.h:49).
 
 *Calls:* [`fb_read_packed`](#fb_read_packed)
 
@@ -879,7 +961,7 @@ Backstop for `gfx pixel`/`gfx shot`, which must report colors instead of DAC ind
 
 ### `fb_write_row_packed`
 
-`function` | [kernel/vga_fb.c:1918](../../kernel/vga_fb.c#L1918)
+`function` | [kernel/vga_fb.c:1976](../../kernel/vga_fb.c#L1976)
 
 ```c
 void fb_write_row_packed(int x, int y, const unsigned int *src, int n)
@@ -904,7 +986,7 @@ The row fast path the melt and the snapshot restore use instead of one call per 
 
 ### `fb_read_row_packed`
 
-`function` | [kernel/vga_fb.c:1948](../../kernel/vga_fb.c#L1948)
+`function` | [kernel/vga_fb.c:2006](../../kernel/vga_fb.c#L2006)
 
 ```c
 void fb_read_row_packed(int x, int y, unsigned int *dst, int n)
@@ -923,11 +1005,35 @@ Docstring: Read n packed pixels of row y from column x into dst, clipped once; p
 
 ---
 
+<a id="vga_fb_glyph"></a>
+
+### `vga_fb_glyph`
+
+`function` `const` | [kernel/vga_fb.c:2111](../../kernel/vga_fb.c#L2111)
+
+```c
+const unsigned char *vga_fb_glyph(unsigned long cp)
+```
+
+Docstring: 8-row bitmap glyph of a code point (never null).
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `cp` | `unsigned long` |  |  |
+
+**Returns:** `unsigned char *`
+
+> **Inherited:** Documentation from [`vga_fb_glyph`](#vga_fb_glyph) (headers/vga_fb.h:371).
+
+---
+
 <a id="vga_fb_pixel"></a>
 
 ### `vga_fb_pixel`
 
-`function` | [kernel/vga_fb.c:2079](../../kernel/vga_fb.c#L2079)
+`function` | [kernel/vga_fb.c:2114](../../kernel/vga_fb.c#L2114)
 
 ```c
 void vga_fb_pixel(int x, int y, uint8_t color)
@@ -945,7 +1051,7 @@ void vga_fb_pixel(int x, int y, uint8_t color)
 
 *Calls:* [`fb_write_packed`](#fb_write_packed)
 
-*Called by:* [`TEXT_BG_NONE`](#text_bg_none), [`vga_fb_char`](#vga_fb_char), [`vga_fb_pixel_rgb`](#vga_fb_pixel_rgb)
+*Called by:* [`vga_fb_pixel_rgb`](#vga_fb_pixel_rgb)
 
 ---
 
@@ -953,7 +1059,7 @@ void vga_fb_pixel(int x, int y, uint8_t color)
 
 ### `vga_fb_clear`
 
-`function` | [kernel/vga_fb.c:2089](../../kernel/vga_fb.c#L2089)
+`function` | [kernel/vga_fb.c:2124](../../kernel/vga_fb.c#L2124)
 
 ```c
 void vga_fb_clear(void)
@@ -961,7 +1067,7 @@ void vga_fb_clear(void)
 
 Docstring: Clear the render target to black in bulk.
 
-*Called by:* [`vga_fb_draw_desktop`](#vga_fb_draw_desktop), [`vga_fb_init`](#vga_fb_init)
+*Called by:* [`vga_fb_draw_desktop`](#vga_fb_draw_desktop)
 
 ---
 
@@ -969,7 +1075,7 @@ Docstring: Clear the render target to black in bulk.
 
 ### `vga_fb_rect`
 
-`function` | [kernel/vga_fb.c:2099](../../kernel/vga_fb.c#L2099)
+`function` | [kernel/vga_fb.c:2134](../../kernel/vga_fb.c#L2134)
 
 ```c
 void vga_fb_rect(int x, int y, int w, int h, uint8_t color)
@@ -993,7 +1099,7 @@ Docstring: Solid rectangle: the color resolves once, every row is one clipped ru
 
 ### `vga_fb_pixel_rgb`
 
-`function` | [kernel/vga_fb.c:2114](../../kernel/vga_fb.c#L2114)
+`function` | [kernel/vga_fb.c:2149](../../kernel/vga_fb.c#L2149)
 
 ```c
 void vga_fb_pixel_rgb(int x, int y, uint8_t r, uint8_t g, uint8_t b)
@@ -1023,7 +1129,7 @@ This is the primitive future UI (gradients, hover glows, selection blends) build
 
 ### `vga_fb_rect_rgb`
 
-`function` | [kernel/vga_fb.c:2123](../../kernel/vga_fb.c#L2123)
+`function` | [kernel/vga_fb.c:2158](../../kernel/vga_fb.c#L2158)
 
 ```c
 void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b)
@@ -1049,7 +1155,7 @@ void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b
 
 ### `vga_fb_char`
 
-`function` | [kernel/vga_fb.c:2130](../../kernel/vga_fb.c#L2130)
+`function` | [kernel/vga_fb.c:2202](../../kernel/vga_fb.c#L2202)
 
 ```c
 void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg)
@@ -1065,21 +1171,21 @@ void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg)
 | `fg` | `uint8_t` |  |  |
 | `bg` | `uint8_t` |  |  |
 
-*Calls:* [`fb_write_packed`](#fb_write_packed), [`vga_fb_pixel`](#vga_fb_pixel)
-
-*Called by:* [`vga_fb_str`](#vga_fb_str)
-
 ---
 
 <a id="vga_fb_str"></a>
 
 ### `vga_fb_str`
 
-`function` | [kernel/vga_fb.c:2156](../../kernel/vga_fb.c#L2156)
+`function` | [kernel/vga_fb.c:2208](../../kernel/vga_fb.c#L2208)
 
 ```c
 void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg)
 ```
+
+Docstring: Draw a UTF-8 string a code point per cell, stopping at the right edge.
+
+Invalid bytes render as their Latin-1 glyph (utf8.h).
 
 **Parameters**
 
@@ -1091,7 +1197,7 @@ void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg)
 | `fg` | `uint8_t` |  |  |
 | `bg` | `uint8_t` |  |  |
 
-*Calls:* [`vga_fb_char`](#vga_fb_char)
+*Calls:* [`utf8_next`](progs.utf8.h.md#utf8_next)
 
 ---
 
@@ -1099,7 +1205,7 @@ void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg)
 
 ### `chrome_blur_counts`
 
-`function` | [kernel/vga_fb.c:2252](../../kernel/vga_fb.c#L2252)
+`function` | [kernel/vga_fb.c:2291](../../kernel/vga_fb.c#L2291)
 
 ```c
 void chrome_blur_counts(int *active, unsigned long *panels)
@@ -1122,7 +1228,7 @@ Docstring: Serial-observable frost proof for `wm state`: whether panels are fros
 
 ### `wm_close_pending`
 
-`function` | [kernel/vga_fb.c:2729](../../kernel/vga_fb.c#L2729)
+`function` | [kernel/vga_fb.c:2769](../../kernel/vga_fb.c#L2769)
 
 ```c
 int wm_close_pending(void)
@@ -1138,7 +1244,7 @@ Close request bridge: the syscall dispatcher polls this so a graphics program's 
 
 ### `wm_clear_close`
 
-`function` | [kernel/vga_fb.c:2730](../../kernel/vga_fb.c#L2730)
+`function` | [kernel/vga_fb.c:2770](../../kernel/vga_fb.c#L2770)
 
 ```c
 void wm_clear_close(void)
@@ -1150,7 +1256,7 @@ void wm_clear_close(void)
 
 ### `wm_gfx_mode_active`
 
-`function` | [kernel/vga_fb.c:2731](../../kernel/vga_fb.c#L2731)
+`function` | [kernel/vga_fb.c:2771](../../kernel/vga_fb.c#L2771)
 
 ```c
 int wm_gfx_mode_active(void)
@@ -1164,7 +1270,7 @@ int wm_gfx_mode_active(void)
 
 ### `vga_fb_ps2_owner`
 
-`function` | [kernel/vga_fb.c:2734](../../kernel/vga_fb.c#L2734)
+`function` | [kernel/vga_fb.c:2774](../../kernel/vga_fb.c#L2774)
 
 ```c
 int vga_fb_ps2_owner(int pid)
@@ -1186,7 +1292,7 @@ Docstring: PS/2 owner check with pid range validation, focus routed.
 
 ### `taskbar`
 
-`function` | [kernel/vga_fb.c:2754](../../kernel/vga_fb.c#L2754)
+`function` | [kernel/vga_fb.c:2800](../../kernel/vga_fb.c#L2800)
 
 ```c
 * minimize hides the app to the taskbar (it never closes it), maximize * toggles true fullscreen...
@@ -1208,7 +1314,7 @@ Docstring: PS/2 owner check with pid range validation, focus routed.
 
 ### `directly`
 
-`function` | [kernel/vga_fb.c:2802](../../kernel/vga_fb.c#L2802)
+`function` | [kernel/vga_fb.c:2848](../../kernel/vga_fb.c#L2848)
 
 ```c
 * RGB sources pack directly (quantized to the wallpaper cube in 8-bit). */ static void gfx_scale_...
@@ -1228,13 +1334,13 @@ Docstring: PS/2 owner check with pid range validation, focus routed.
 
 ### `vga_fb_blit_gfx_window`
 
-`function` | [kernel/vga_fb.c:3037](../../kernel/vga_fb.c#L3037)
+`function` | [kernel/vga_fb.c:3223](../../kernel/vga_fb.c#L3223)
 
 ```c
 void vga_fb_blit_gfx_window(void)
 ```
 
-*Called by:* [`DOOM_FRAME`](kernel.syscalls.c.md#doom_frame)
+*Called by:* [`DOOM_FRAME`](kernel.syscalls_desktop.c.md#doom_frame), [`sys_minios_doom_frame`](kernel.syscalls_desktop.c.md#sys_minios_doom_frame)
 
 ---
 
@@ -1242,17 +1348,11 @@ void vga_fb_blit_gfx_window(void)
 
 ### `vga_fb_blit_nk_window`
 
-`function` | [kernel/vga_fb.c:3046](../../kernel/vga_fb.c#L3046)
+`function` | [kernel/vga_fb.c:3232](../../kernel/vga_fb.c#L3232)
 
 ```c
 void vga_fb_blit_nk_window(void)
 ```
-
-RGB companion buffer (3 bytes per pixel, R,G,B order, NK_W x NK_H).
-
-Mapped by mm_setup_protections like the indexed buffers; presented with * GFX_PRESENT + MINIOS_GFX_BUF_NK_RGB through vga_fb_blit_nk_rgb_window. define NK_RGB_ADDR   MINIOS_NK_RGB_ADDR define NK_RGB_BYTES  MINIOS_NK_RGB_BYTES
-
-> **Inherited:** Documentation from [`vga_fb_blit_nk_window`](#vga_fb_blit_nk_window) (headers/vga_fb.h:75).
 
 ---
 
@@ -1260,7 +1360,7 @@ Mapped by mm_setup_protections like the indexed buffers; presented with * GFX_PR
 
 ### `vga_fb_blit_nk_rgb_window`
 
-`function` | [kernel/vga_fb.c:3052](../../kernel/vga_fb.c#L3052)
+`function` | [kernel/vga_fb.c:3238](../../kernel/vga_fb.c#L3238)
 
 ```c
 void vga_fb_blit_nk_rgb_window(void)
@@ -1270,23 +1370,53 @@ Composite the Nuklear RGB back-buffer (NK_RGB_ADDR, NK_W x NK_H x 3 bytes) throu
 
 ---
 
-<a id="title"></a>
+<a id="vga_fb_blit_xrgb_window"></a>
 
-### `title`
+### `vga_fb_blit_xrgb_window`
 
-`function` | [kernel/vga_fb.c:3170](../../kernel/vga_fb.c#L3170)
+`function` | [kernel/vga_fb.c:3242](../../kernel/vga_fb.c#L3242)
 
 ```c
-* 8px row plus its title (bright when focused). The hint line * starts after it instead of underneath. */ const uint8_t *ipx = gfx_task_icon();
+int vga_fb_blit_xrgb_window(long w, long h)
 ```
+
+Docstring: Present a w x h XRGB frame.
+
+Returns 1 when composited, 0 when the size is degenerate or larger than the backed surface.
 
 **Parameters**
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `focused` | `bright when` |  |  |
+| `w` | `long` |  |  |
+| `h` | `long` |  |  |
 
-**Returns:** `* 8px row plus its`
+**Returns:** `int`
+
+> **Inherited:** Documentation from [`vga_fb_blit_xrgb_window`](#vga_fb_blit_xrgb_window) (headers/vga_fb.h:101).
+
+---
+
+<a id="vga_fb_gfx_area"></a>
+
+### `vga_fb_gfx_area`
+
+`function` | [kernel/vga_fb.c:3249](../../kernel/vga_fb.c#L3249)
+
+```c
+void vga_fb_gfx_area(int *w, int *h)
+```
+
+Docstring: Content area the WM gives the graphics window: the tiled cell or the whole display, 0 x 0 while floating (the app chooses).
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `w` | `int *` |  |  |
+| `h` | `int *` |  |  |
+
+> **Inherited:** Documentation from [`vga_fb_gfx_area`](#vga_fb_gfx_area) (headers/vga_fb.h:104).
 
 ---
 
@@ -1294,7 +1424,7 @@ Composite the Nuklear RGB back-buffer (NK_RGB_ADDR, NK_W x NK_H x 3 bytes) throu
 
 ### `vga_fb_theme_name`
 
-`function` | [kernel/vga_fb.c:3255](../../kernel/vga_fb.c#L3255)
+`function` | [kernel/vga_fb.c:3476](../../kernel/vga_fb.c#L3476)
 
 ```c
 int vga_fb_theme_name(char *dst, int cap)
@@ -1316,11 +1446,65 @@ overlong read falls back to "dark", never a stale or partial name.
 
 ---
 
+<a id="vga_fb_theme_set"></a>
+
+### `vga_fb_theme_set`
+
+`function` | [kernel/vga_fb.c:3494](../../kernel/vga_fb.c#L3494)
+
+```c
+int vga_fb_theme_set(const char *name)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `name` | `char *` |  |  |
+
+**Returns:** `int`
+
+---
+
+<a id="vga_fb_term_stale"></a>
+
+### `vga_fb_term_stale`
+
+`function` | [kernel/vga_fb.c:3782](../../kernel/vga_fb.c#L3782)
+
+```c
+int vga_fb_term_stale(int now)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `now` | `int` |  |  |
+
+**Returns:** `int`
+
+*Called by:* [`console_flush`](kernel.console.c.md#console_flush)
+
+---
+
+<a id="vga_fb_term_flush"></a>
+
+### `vga_fb_term_flush`
+
+`function` | [kernel/vga_fb.c:3786](../../kernel/vga_fb.c#L3786)
+
+```c
+void vga_fb_term_flush(void)
+```
+
+---
+
 <a id="buffer"></a>
 
 ### `buffer`
 
-`function` | [kernel/vga_fb.c:3473](../../kernel/vga_fb.c#L3473)
+`function` | [kernel/vga_fb.c:3795](../../kernel/vga_fb.c#L3795)
 
 ```c
 * owns the buffer (indices reset, render reads an empty ring). */ void term_clear(void)
@@ -1345,7 +1529,7 @@ overlong read falls back to "dark", never a stale or partial name.
 
 ### `line`
 
-`function` | [kernel/vga_fb.c:3533](../../kernel/vga_fb.c#L3533)
+`function` | [kernel/vga_fb.c:3864](../../kernel/vga_fb.c#L3864)
 
 ```c
 * display stale bytes left over from a longer previous line (e.g. the prompt * would show the tail of the previous command's last output line stuck after * it). */ void vga_fb_putc_term(char c)
@@ -1367,7 +1551,7 @@ overlong read falls back to "dark", never a stale or partial name.
 
 ### `escapes`
 
-`function` | [kernel/vga_fb.c:3542](../../kernel/vga_fb.c#L3542)
+`function` | [kernel/vga_fb.c:3873](../../kernel/vga_fb.c#L3873)
 
 ```c
 * swallowing them here keeps the escapes (which the serial side needs) * from printing as li...
@@ -1387,7 +1571,7 @@ overlong read falls back to "dark", never a stale or partial name.
 
 ### `vga_fb_puts_term`
 
-`function` | [kernel/vga_fb.c:3599](../../kernel/vga_fb.c#L3599)
+`function` | [kernel/vga_fb.c:3930](../../kernel/vga_fb.c#L3930)
 
 ```c
 void vga_fb_puts_term(const char *s)
@@ -1407,7 +1591,7 @@ void vga_fb_puts_term(const char *s)
 
 ### `vga_fb_text_cursor`
 
-`function` | [kernel/vga_fb.c:3605](../../kernel/vga_fb.c#L3605)
+`function` | [kernel/vga_fb.c:3936](../../kernel/vga_fb.c#L3936)
 
 ```c
 void vga_fb_text_cursor(int col)
@@ -1429,7 +1613,7 @@ The cursor is a block rendered by render_row.
 
 ### `vga_fb_hide_text_cursor`
 
-`function` | [kernel/vga_fb.c:3613](../../kernel/vga_fb.c#L3613)
+`function` | [kernel/vga_fb.c:3944](../../kernel/vga_fb.c#L3944)
 
 ```c
 void vga_fb_hide_text_cursor(void)
@@ -1443,7 +1627,7 @@ Hide the text cursor (used when a live edit starts or the window redraws).
 
 ### `vga_fb_draw_desktop`
 
-`function` | [kernel/vga_fb.c:3889](../../kernel/vga_fb.c#L3889)
+`function` | [kernel/vga_fb.c:4220](../../kernel/vga_fb.c#L4220)
 
 ```c
 void vga_fb_draw_desktop(void)
@@ -1453,9 +1637,9 @@ Docstring: Repaint the desktop through the shared render plan.
 
 The whole frame composes off-screen (see the render-target section) and is presented once, pointer included, so a redraw never flashes a cleared or half-painted screen. A pending graphics-close melt keeps the closing rect showing the old pixels in the presented frame and then melts the fresh desktop over it on the visible framebuffer.
 
-*Calls:* [`cursor_erase`](headers.kernel.vga_cursor.h.md#cursor_erase), [`cursor_invalidate`](headers.kernel.vga_cursor.h.md#cursor_invalidate), [`vga_fx_burn_rect`](headers.vga_fb.h.md#vga_fx_burn_rect), [`vga_fx_enabled`](headers.vga_fb.h.md#vga_fx_enabled), [`vga_fx_free`](headers.vga_fb.h.md#vga_fx_free), [`vga_fx_melt_rect`](headers.vga_fb.h.md#vga_fx_melt_rect), [`vga_fx_restore_rect`](headers.vga_fb.h.md#vga_fx_restore_rect), [`vga_fx_snap_rect`](headers.vga_fb.h.md#vga_fx_snap_rect), [`vga_fx_clamp_rect`](headers.vga_fx.h.md#vga_fx_clamp_rect), [`wm_build_render_plan`](headers.wm_render.h.md#wm_build_render_plan), [`desktop_shortcuts_draw`](#desktop_shortcuts_draw), [`desktop_shortcuts_load`](#desktop_shortcuts_load) and 1 more
+*Calls:* [`cursor_erase`](headers.kernel.vga_cursor.h.md#cursor_erase), [`cursor_invalidate`](headers.kernel.vga_cursor.h.md#cursor_invalidate), [`startmenu_draw`](headers.startmenu.h.md#startmenu_draw), [`vga_fx_burn_rect`](headers.vga_fb.h.md#vga_fx_burn_rect), [`vga_fx_enabled`](headers.vga_fb.h.md#vga_fx_enabled), [`vga_fx_free`](headers.vga_fb.h.md#vga_fx_free), [`vga_fx_melt_rect`](headers.vga_fb.h.md#vga_fx_melt_rect), [`vga_fx_restore_rect`](headers.vga_fb.h.md#vga_fx_restore_rect), [`vga_fx_snap_rect`](headers.vga_fb.h.md#vga_fx_snap_rect), [`vga_fx_clamp_rect`](headers.vga_fx.h.md#vga_fx_clamp_rect), [`wm_build_render_plan`](headers.wm_render.h.md#wm_build_render_plan), [`desktop_shortcuts_draw`](#desktop_shortcuts_draw) and 2 more
 
-*Called by:* [`alone`](#alone), [`content`](#content), [`pointer`](#pointer), [`vga_fb_focus_id`](#vga_fb_focus_id), [`vga_fb_focus_next`](#vga_fb_focus_next), [`vga_fb_gfx_set_hidden`](#vga_fb_gfx_set_hidden), [`vga_fb_init`](#vga_fb_init), [`vga_fb_move_terminal`](#vga_fb_move_terminal)
+*Called by:* [`alone`](#alone), [`content`](#content), [`vga_fb_card_show`](#vga_fb_card_show), [`vga_fb_dock_show`](#vga_fb_dock_show), [`vga_fb_focus_id`](#vga_fb_focus_id), [`vga_fb_focus_next`](#vga_fb_focus_next), [`vga_fb_gfx_set_hidden`](#vga_fb_gfx_set_hidden), [`vga_fb_move_terminal`](#vga_fb_move_terminal), [`vga_fb_term_color`](#vga_fb_term_color), [`vga_fb_wallpaper_set`](#vga_fb_wallpaper_set)
 
 ---
 
@@ -1463,7 +1647,7 @@ The whole frame composes off-screen (see the render-target section) and is prese
 
 ### `from`
 
-`function` | [kernel/vga_fb.c:4119](../../kernel/vga_fb.c#L4119)
+`function` | [kernel/vga_fb.c:4451](../../kernel/vga_fb.c#L4451)
 
 ```c
 * leaving returns to the view it came from (floating or tiled). Returns * 0 on success, -1 witho...
@@ -1485,7 +1669,7 @@ The whole frame composes off-screen (see the render-target section) and is prese
 
 ### `vga_fb_gfx_set_hidden`
 
-`function` | [kernel/vga_fb.c:4153](../../kernel/vga_fb.c#L4153)
+`function` | [kernel/vga_fb.c:4485](../../kernel/vga_fb.c#L4485)
 
 ```c
 int vga_fb_gfx_set_hidden(int hide)
@@ -1513,7 +1697,7 @@ The app keeps running; a hidden window paints nothing, drops the keyboard to the
 
 ### `vga_fb_gfx_view_name`
 
-`function` `const` | [kernel/vga_fb.c:4203](../../kernel/vga_fb.c#L4203)
+`function` `const` | [kernel/vga_fb.c:4535](../../kernel/vga_fb.c#L4535)
 
 ```c
 const char *vga_fb_gfx_view_name(void)
@@ -1531,7 +1715,7 @@ Docstring: Graphics view state for `wm state`/`wm list`.
 
 ### `vga_fb_toggle_fullscreen`
 
-`function` | [kernel/vga_fb.c:4227](../../kernel/vga_fb.c#L4227)
+`function` | [kernel/vga_fb.c:4559](../../kernel/vga_fb.c#L4559)
 
 ```c
 void vga_fb_toggle_fullscreen(void)
@@ -1547,7 +1731,7 @@ Docstring: Toggle fullscreen on the focused window: the graphics window scales t
 
 ### `vga_fb_toggle_minimize`
 
-`function` | [kernel/vga_fb.c:4260](../../kernel/vga_fb.c#L4260)
+`function` | [kernel/vga_fb.c:4592](../../kernel/vga_fb.c#L4592)
 
 ```c
 void vga_fb_toggle_minimize(void)
@@ -1563,7 +1747,7 @@ Docstring: Minimize/restore the focused window (graphics or terminal).
 
 ### `vga_fb_is_minimized`
 
-`function` | [kernel/vga_fb.c:4268](../../kernel/vga_fb.c#L4268)
+`function` | [kernel/vga_fb.c:4600](../../kernel/vga_fb.c#L4600)
 
 ```c
 int vga_fb_is_minimized(void)
@@ -1577,7 +1761,7 @@ int vga_fb_is_minimized(void)
 
 ### `vga_fb_is_fullscreen`
 
-`function` | [kernel/vga_fb.c:4269](../../kernel/vga_fb.c#L4269)
+`function` | [kernel/vga_fb.c:4601](../../kernel/vga_fb.c#L4601)
 
 ```c
 int vga_fb_is_fullscreen(void)
@@ -1591,7 +1775,7 @@ int vga_fb_is_fullscreen(void)
 
 ### `vga_fb_close_active`
 
-`function` | [kernel/vga_fb.c:4323](../../kernel/vga_fb.c#L4323)
+`function` | [kernel/vga_fb.c:4655](../../kernel/vga_fb.c#L4655)
 
 ```c
 int vga_fb_close_active(void)
@@ -1609,7 +1793,7 @@ For the graphics window (focused) this arms the close request that the syscall d
 
 ### `vga_fb_move_terminal`
 
-`function` | [kernel/vga_fb.c:4337](../../kernel/vga_fb.c#L4337)
+`function` | [kernel/vga_fb.c:4669](../../kernel/vga_fb.c#L4669)
 
 ```c
 void vga_fb_move_terminal(int dx, int dy)
@@ -1630,7 +1814,7 @@ void vga_fb_move_terminal(int dx, int dy)
 
 ### `vga_fb_snap_window`
 
-`function` | [kernel/vga_fb.c:4397](../../kernel/vga_fb.c#L4397)
+`function` | [kernel/vga_fb.c:4729](../../kernel/vga_fb.c#L4729)
 
 ```c
 void vga_fb_snap_window(int zone)
@@ -1648,7 +1832,7 @@ void vga_fb_snap_window(int zone)
 
 ### `vga_fb_resize`
 
-`function` | [kernel/vga_fb.c:4425](../../kernel/vga_fb.c#L4425)
+`function` | [kernel/vga_fb.c:4757](../../kernel/vga_fb.c#L4757)
 
 ```c
 void vga_fb_resize(int dcols, int drows)
@@ -1667,7 +1851,7 @@ void vga_fb_resize(int dcols, int drows)
 
 ### `vga_fb_reset_default`
 
-`function` | [kernel/vga_fb.c:4445](../../kernel/vga_fb.c#L4445)
+`function` | [kernel/vga_fb.c:4777](../../kernel/vga_fb.c#L4777)
 
 ```c
 void vga_fb_reset_default(void)
@@ -1677,11 +1861,234 @@ Docstring: Restore defaults on the focused window plus graphics offset.
 
 ---
 
+<a id="vga_fb_wallpaper_name"></a>
+
+### `vga_fb_wallpaper_name`
+
+`function` `const` | [kernel/vga_fb.c:4836](../../kernel/vga_fb.c#L4836)
+
+```c
+const char *vga_fb_wallpaper_name(void)
+```
+
+**Returns:** `char *`
+
+---
+
+<a id="vga_fb_wallpaper_set"></a>
+
+### `vga_fb_wallpaper_set`
+
+`function` | [kernel/vga_fb.c:4897](../../kernel/vga_fb.c#L4897)
+
+```c
+int vga_fb_wallpaper_set(const char *name)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `name` | `char *` |  |  |
+
+**Returns:** `int`
+
+*Calls:* [`vga_fb_draw_desktop`](#vga_fb_draw_desktop)
+
+---
+
+<a id="vga_fb_icon"></a>
+
+### `vga_fb_icon`
+
+`function` `const` | [kernel/vga_fb.c:5043](../../kernel/vga_fb.c#L5043)
+
+```c
+const unsigned char *vga_fb_icon(const char *path)
+```
+
+Expand an embedded index icon (desktop_icons.h, transparent 0) to RGBA through the icon palette, so fallback art follows the same draw path as decoded PNGs.
+
+Returns a heap buffer or 0 when exhausted.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `path` | `char *` |  |  |
+
+**Returns:** `unsigned char *`
+
+---
+
+<a id="vga_fb_dock_shown"></a>
+
+### `vga_fb_dock_shown`
+
+`function` | [kernel/vga_fb.c:5078](../../kernel/vga_fb.c#L5078)
+
+```c
+int vga_fb_dock_shown(void)
+```
+
+Docstring: Settings hooks: dock visibility, wallpaper file under WALLPAPER_DIR and theme under THEME_DIR.
+
+The setters return 0, or -1 leaving the previous choice when the file is missing or undecodable.
+
+**Returns:** `int`
+
+> **Inherited:** Documentation from [`vga_fb_dock_shown`](#vga_fb_dock_shown) (headers/vga_fb.h:382).
+
+---
+
+<a id="vga_fb_dock_show"></a>
+
+### `vga_fb_dock_show`
+
+`function` | [kernel/vga_fb.c:5079](../../kernel/vga_fb.c#L5079)
+
+```c
+void vga_fb_dock_show(int on)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `on` | `int` |  |  |
+
+*Calls:* [`vga_fb_draw_desktop`](#vga_fb_draw_desktop)
+
+---
+
+<a id="vga_fb_card_shown"></a>
+
+### `vga_fb_card_shown`
+
+`function` | [kernel/vga_fb.c:5084](../../kernel/vga_fb.c#L5084)
+
+```c
+int vga_fb_card_shown(void)
+```
+
+Docstring: The profile card, the terminal text colour (by its place in the terminal_color setting), whether it uses the small font, and the size terminals open with.
+
+**Returns:** `int`
+
+> **Inherited:** Documentation from [`vga_fb_card_shown`](#vga_fb_card_shown) (headers/vga_fb.h:386).
+
+---
+
+<a id="vga_fb_card_show"></a>
+
+### `vga_fb_card_show`
+
+`function` | [kernel/vga_fb.c:5085](../../kernel/vga_fb.c#L5085)
+
+```c
+void vga_fb_card_show(int on)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `on` | `int` |  |  |
+
+*Calls:* [`vga_fb_draw_desktop`](#vga_fb_draw_desktop)
+
+---
+
+<a id="vga_fb_term_color_get"></a>
+
+### `vga_fb_term_color_get`
+
+`function` | [kernel/vga_fb.c:5099](../../kernel/vga_fb.c#L5099)
+
+```c
+int vga_fb_term_color_get(void)
+```
+
+**Returns:** `int`
+
+---
+
+<a id="vga_fb_term_color"></a>
+
+### `vga_fb_term_color`
+
+`function` | [kernel/vga_fb.c:5100](../../kernel/vga_fb.c#L5100)
+
+```c
+void vga_fb_term_color(int choice)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `choice` | `int` |  |  |
+
+*Calls:* [`vga_fb_draw_desktop`](#vga_fb_draw_desktop)
+
+---
+
+<a id="vga_fb_term_font_get"></a>
+
+### `vga_fb_term_font_get`
+
+`function` | [kernel/vga_fb.c:5110](../../kernel/vga_fb.c#L5110)
+
+```c
+int vga_fb_term_font_get(void)
+```
+
+**Returns:** `int`
+
+---
+
+<a id="vga_fb_term_font"></a>
+
+### `vga_fb_term_font`
+
+`function` | [kernel/vga_fb.c:5111](../../kernel/vga_fb.c#L5111)
+
+```c
+void vga_fb_term_font(int small)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `small` | `int` |  |  |
+
+---
+
+<a id="vga_fb_term_default"></a>
+
+### `vga_fb_term_default`
+
+`function` | [kernel/vga_fb.c:5119](../../kernel/vga_fb.c#L5119)
+
+```c
+void vga_fb_term_default(int cols, int rows)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `cols` | `int` |  |  |
+| `rows` | `int` |  |  |
+
+---
+
 <a id="desktop_shortcuts_load"></a>
 
 ### `desktop_shortcuts_load`
 
-`function` | [kernel/vga_fb.c:4747](../../kernel/vga_fb.c#L4747)
+`function` | [kernel/vga_fb.c:5162](../../kernel/vga_fb.c#L5162)
 
 ```c
 void desktop_shortcuts_load(void)
@@ -1701,7 +2108,7 @@ Called once from vga_fb_draw_desktop on first draw.
 
 ### `dock_bounce_counts`
 
-`function` | [kernel/vga_fb.c:4869](../../kernel/vga_fb.c#L4869)
+`function` | [kernel/vga_fb.c:5284](../../kernel/vga_fb.c#L5284)
 
 ```c
 void dock_bounce_counts(unsigned long *kicks, unsigned long *paints)
@@ -1716,7 +2123,7 @@ Dock click bounce (Mac style): arm count and strip repaints while live, for the 
 | `kicks` | `unsigned long *` |  |  |
 | `paints` | `unsigned long *` |  |  |
 
-> **Inherited:** Documentation from [`dock_bounce_counts`](#dock_bounce_counts) (headers/vga_fb.h:264).
+> **Inherited:** Documentation from [`dock_bounce_counts`](#dock_bounce_counts) (headers/vga_fb.h:327).
 
 ---
 
@@ -1724,7 +2131,7 @@ Dock click bounce (Mac style): arm count and strip repaints while live, for the 
 
 ### `dock_click_count`
 
-`function` | [kernel/vga_fb.c:4879](../../kernel/vga_fb.c#L4879)
+`function` | [kernel/vga_fb.c:5294](../../kernel/vga_fb.c#L5294)
 
 ```c
 void dock_click_count(unsigned long *edges)
@@ -1742,7 +2149,7 @@ void dock_click_count(unsigned long *edges)
 
 ### `dock_pending_active`
 
-`function` | [kernel/vga_fb.c:4943](../../kernel/vga_fb.c#L4943)
+`function` | [kernel/vga_fb.c:5358](../../kernel/vga_fb.c#L5358)
 
 ```c
 int dock_pending_active(void)
@@ -1756,7 +2163,7 @@ int dock_pending_active(void)
 
 ### `dock_mag_counts`
 
-`function` | [kernel/vga_fb.c:5004](../../kernel/vga_fb.c#L5004)
+`function` | [kernel/vga_fb.c:5419](../../kernel/vga_fb.c#L5419)
 
 ```c
 void dock_mag_counts(int *level, unsigned long *paints)
@@ -1777,7 +2184,7 @@ Docstring: Serial-observable magnification proof for `wm state`: the live level 
 
 ### `desktop_shortcuts_draw`
 
-`function` | [kernel/vga_fb.c:5072](../../kernel/vga_fb.c#L5072)
+`function` | [kernel/vga_fb.c:5486](../../kernel/vga_fb.c#L5486)
 
 ```c
 void desktop_shortcuts_draw(void)
@@ -1791,11 +2198,39 @@ Draw all shortcut icons and labels onto the framebuffer.
 
 ---
 
+<a id="vga_fb_overlay_paint"></a>
+
+### `vga_fb_overlay_paint`
+
+`function` | [kernel/vga_fb.c:5563](../../kernel/vga_fb.c#L5563)
+
+```c
+void vga_fb_overlay_paint(int x, int y, int w, int h, void (*paint)(void))
+```
+
+Docstring: Repaint one rect off screen through paint() and present it in one copy, keeping the pointer's saved background honest.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `x` | `int` |  |  |
+| `y` | `int` |  |  |
+| `w` | `int` |  |  |
+| `h` | `int` |  |  |
+| `void` | `void (*paint)( )` |  |  |
+
+> **Inherited:** Documentation from [`vga_fb_overlay_paint`](#vga_fb_overlay_paint) (headers/vga_fb.h:377).
+
+*Calls:* [`cursor_erase`](headers.kernel.vga_cursor.h.md#cursor_erase), [`spin_restore_irq`](headers.spinlock.h.md#spin_restore_irq), [`spin_save_irq`](headers.spinlock.h.md#spin_save_irq), [`void`](progs.doomgeneric.r_main.h.md#void)
+
+---
+
 <a id="command"></a>
 
 ### `command`
 
-`function` | [kernel/vga_fb.c:5185](../../kernel/vga_fb.c#L5185)
+`function` | [kernel/vga_fb.c:5609](../../kernel/vga_fb.c#L5609)
 
 ```c
 * its launch command (config-driven, covers apps that never set a window * title);
@@ -1818,7 +2253,7 @@ Draw all shortcut icons and labels onto the framebuffer.
 
 ### `desktop_shortcuts_hit_test`
 
-`function` `const` | [kernel/vga_fb.c:5211](../../kernel/vga_fb.c#L5211)
+`function` `const` | [kernel/vga_fb.c:5635](../../kernel/vga_fb.c#L5635)
 
 ```c
 const char *desktop_shortcuts_hit_test(int mx, int my)
@@ -1839,15 +2274,13 @@ Returns the command string if the click hit an icon, or NULL otherwise.
 
 > **Inherited:** Documentation from [`desktop_shortcuts_hit_test`](#desktop_shortcuts_hit_test) (headers/desktop_shortcuts.h:90).
 
-*Called by:* [`vga_fb_mouse_tick`](#vga_fb_mouse_tick)
-
 ---
 
 <a id="pointer"></a>
 
 ### `pointer`
 
-`function` | [kernel/vga_fb.c:5272](../../kernel/vga_fb.c#L5272)
+`function` | [kernel/vga_fb.c:5698](../../kernel/vga_fb.c#L5698)
 
 ```c
 * tiled window floats it at native size under the pointer (the grab point * keeps its relative position along the title);
@@ -1861,15 +2294,13 @@ Returns the command string if the click hit an icon, or NULL otherwise.
 
 **Returns:** `* tiled window floats it at size under the`
 
-*Calls:* [`wm_hit_title_bar`](headers.wm_geom.h.md#wm_hit_title_bar), [`vga_fb_draw_desktop`](#vga_fb_draw_desktop)
-
 ---
 
 <a id="vga_fb_wait_tick"></a>
 
 ### `vga_fb_wait_tick`
 
-`function` | [kernel/vga_fb.c:5384](../../kernel/vga_fb.c#L5384)
+`function` | [kernel/vga_fb.c:5810](../../kernel/vga_fb.c#L5810)
 
 ```c
 void vga_fb_wait_tick(void)
@@ -1879,7 +2310,21 @@ Docstring: Drive the desktop from a kernel wait loop.
 
 While the shell waits for a foreground process nothing else runs vga_fb_mouse_tick: the timer ISR drives it only for the pid-0 exec frame (user_program_active) and the shell's input loop is not running, so the pointer, taskbar and window controls froze for the whole run. The loop calls this between yields; it ticks at the ISR's cadence and stands down whenever the ISR owns the desktop, so the two never run the tick concurrently.
 
-*Calls:* [`vga_fb_mouse_tick`](#vga_fb_mouse_tick)
+---
+
+<a id="vga_fb_poll_tick"></a>
+
+### `vga_fb_poll_tick`
+
+`function` | [kernel/vga_fb.c:5814](../../kernel/vga_fb.c#L5814)
+
+```c
+void vga_fb_poll_tick(void)
+```
+
+The same whoever owns the desktop, for a port whose timer interrupt does not run it.
+
+> **Inherited:** Documentation from [`vga_fb_poll_tick`](#vga_fb_poll_tick) (headers/vga_fb.h:323).
 
 ---
 
@@ -1887,7 +2332,7 @@ While the shell waits for a foreground process nothing else runs vga_fb_mouse_ti
 
 ### `vga_fb_mouse_tick`
 
-`function` | [kernel/vga_fb.c:5393](../../kernel/vga_fb.c#L5393)
+`function` | [kernel/vga_fb.c:5824](../../kernel/vga_fb.c#L5824)
 
 ```c
 void vga_fb_mouse_tick(void)
@@ -1895,17 +2340,13 @@ void vga_fb_mouse_tick(void)
 
 Docstring: Per-tick mouse dispatch over unified geometry and events.
 
-*Calls:* [`desktop_launch`](headers.kernel.h.md#desktop_launch), [`cursor_invalidate`](headers.kernel.vga_cursor.h.md#cursor_invalidate), [`cursor_move`](headers.kernel.vga_cursor.h.md#cursor_move), [`spin_restore_irq`](headers.spinlock.h.md#spin_restore_irq), [`spin_save_irq`](headers.spinlock.h.md#spin_save_irq), [`wm_is_click_edge`](headers.wm_events.h.md#wm_is_click_edge), [`wm_clamp_point`](headers.wm_geom.h.md#wm_clamp_point), [`desktop_shortcuts_hit_test`](#desktop_shortcuts_hit_test)
-
-*Called by:* [`vga_fb_wait_tick`](#vga_fb_wait_tick)
-
 ---
 
 <a id="path"></a>
 
 ### `path`
 
-`function` | [kernel/vga_fb.c:5404](../../kernel/vga_fb.c#L5404)
+`function` | [kernel/vga_fb.c:5846](../../kernel/vga_fb.c#L5846)
 
 ```c
 * present path (blit_gfx_buf) is the sole cursor painter. The tick * used to share the sprite state with it and raced every present * (~60fps vs 25Hz): stale restores painted trails and flicker, worst
@@ -1919,7 +2360,7 @@ Docstring: Per-tick mouse dispatch over unified geometry and events.
 
 ### `state`
 
-`function` | [kernel/vga_fb.c:5518](../../kernel/vga_fb.c#L5518)
+`function` | [kernel/vga_fb.c:5978](../../kernel/vga_fb.c#L5978)
 
 ```c
 * ignores the button state (the arming press is consumed) and settles * once on expiry, so t...
@@ -1933,23 +2374,17 @@ Docstring: Per-tick mouse dispatch over unified geometry and events.
 
 **Returns:** `* ignores the button`
 
-*Calls:* [`desktop_launch`](headers.kernel.h.md#desktop_launch), [`spin_restore_irq`](headers.spinlock.h.md#spin_restore_irq), [`spin_save_irq`](headers.spinlock.h.md#spin_save_irq)
-
 ---
 
 <a id="vga_fb_mouse_init"></a>
 
 ### `vga_fb_mouse_init`
 
-`function` | [kernel/vga_fb.c:5599](../../kernel/vga_fb.c#L5599)
+`function` | [kernel/vga_fb.c:6059](../../kernel/vga_fb.c#L6059)
 
 ```c
 void vga_fb_mouse_init(void)
 ```
-
-*Calls:* [`cursor_invalidate`](headers.kernel.vga_cursor.h.md#cursor_invalidate)
-
-*Called by:* [`vga_fb_init`](#vga_fb_init)
 
 ---
 
@@ -1957,7 +2392,7 @@ void vga_fb_mouse_init(void)
 
 ### `vga_fb_history_page`
 
-`function` | [kernel/vga_fb.c:5658](../../kernel/vga_fb.c#L5658)
+`function` | [kernel/vga_fb.c:6118](../../kernel/vga_fb.c#L6118)
 
 ```c
 void vga_fb_history_page(int dir)
@@ -1979,7 +2414,7 @@ The framebuffer terminal keeps its own logical ring, so the page keys move that 
 
 ### `vga_fb_init`
 
-`function` | [kernel/vga_fb.c:5670](../../kernel/vga_fb.c#L5670)
+`function` | [kernel/vga_fb.c:6130](../../kernel/vga_fb.c#L6130)
 
 ```c
 void vga_fb_init(void)
@@ -1987,9 +2422,7 @@ void vga_fb_init(void)
 
 ---- Public API ----
 
-> **Inherited:** Documentation from [`vga_fb_init`](#vga_fb_init) (headers/vga_fb.h:177).
-
-*Calls:* [`cursor_invalidate`](headers.kernel.vga_cursor.h.md#cursor_invalidate), [`vga_fx_enabled`](headers.vga_fb.h.md#vga_fx_enabled), [`vga_fx_free`](headers.vga_fb.h.md#vga_fx_free), [`vga_fx_melt_from_black`](headers.vga_fb.h.md#vga_fx_melt_from_black), [`vga_fx_snap_rect`](headers.vga_fb.h.md#vga_fx_snap_rect), [`vga_fb_clear`](#vga_fb_clear), [`vga_fb_draw_desktop`](#vga_fb_draw_desktop), [`vga_fb_mouse_init`](#vga_fb_mouse_init)
+> **Inherited:** Documentation from [`vga_fb_init`](#vga_fb_init) (headers/vga_fb.h:232).
 
 ---
 
@@ -1999,7 +2432,7 @@ void vga_fb_init(void)
 
 ### `FBT`
 
-`macro` | [kernel/vga_fb.c:153](../../kernel/vga_fb.c#L153)
+`macro` | [kernel/vga_fb.c:191](../../kernel/vga_fb.c#L191)
 
 ```c
 #define FBT
@@ -2011,7 +2444,7 @@ void vga_fb_init(void)
 
 ### `LG_LINE`
 
-`macro` | [kernel/vga_fb.c:312](../../kernel/vga_fb.c#L312)
+`macro` | [kernel/vga_fb.c:336](../../kernel/vga_fb.c#L336)
 
 ```c
 #define LG_LINE(a)
@@ -2019,11 +2452,27 @@ void vga_fb_init(void)
 
 ---
 
+<a id="term_scroll_ticks"></a>
+
+### `TERM_SCROLL_TICKS`
+
+`macro` | [kernel/vga_fb.c:476](../../kernel/vga_fb.c#L476)
+
+```c
+#define TERM_SCROLL_TICKS
+```
+
+Scrolling output repaints the terminal at most once per this many ticks (docs/spec/performance.md, "Scrolling console output").
+
+In between the text is only recorded and term_stale is set; vga_fb_term_flush repaints.
+
+---
+
 <a id="gfx_src_idx"></a>
 
 ### `GFX_SRC_IDX`
 
-`macro` | [kernel/vga_fb.c:599](../../kernel/vga_fb.c#L599)
+`macro` | [kernel/vga_fb.c:630](../../kernel/vga_fb.c#L630)
 
 ```c
 #define GFX_SRC_IDX
@@ -2039,7 +2488,7 @@ A desktop redraw (Alt+Tab, tile, drag, taskbar tick) wipes the whole framebuffer
 
 ### `GFX_SRC_RGB`
 
-`macro` | [kernel/vga_fb.c:600](../../kernel/vga_fb.c#L600)
+`macro` | [kernel/vga_fb.c:631](../../kernel/vga_fb.c#L631)
 
 ```c
 #define GFX_SRC_RGB
@@ -2047,14 +2496,14 @@ A desktop redraw (Alt+Tab, tile, drag, taskbar tick) wipes the whole framebuffer
 
 ---
 
-<a id="gfx_keep_bytes"></a>
+<a id="gfx_src_xrgb"></a>
 
-### `GFX_KEEP_BYTES`
+### `GFX_SRC_XRGB`
 
-`macro` | [kernel/vga_fb.c:601](../../kernel/vga_fb.c#L601)
+`macro` | [kernel/vga_fb.c:632](../../kernel/vga_fb.c#L632)
 
 ```c
-#define GFX_KEEP_BYTES
+#define GFX_SRC_XRGB
 ```
 
 ---
@@ -2063,7 +2512,7 @@ A desktop redraw (Alt+Tab, tile, drag, taskbar tick) wipes the whole framebuffer
 
 ### `GFX_CURSOR_IDLE_TICKS`
 
-`macro` | [kernel/vga_fb.c:627](../../kernel/vga_fb.c#L627)
+`macro` | [kernel/vga_fb.c:659](../../kernel/vga_fb.c#L659)
 
 ```c
 #define GFX_CURSOR_IDLE_TICKS
@@ -2077,7 +2526,7 @@ Docstring: Hide the pointer over a fullscreen app after this many idle timer tic
 
 ### `GFX_CURSOR_FOLLOW_TICKS`
 
-`macro` | [kernel/vga_fb.c:633](../../kernel/vga_fb.c#L633)
+`macro` | [kernel/vga_fb.c:665](../../kernel/vga_fb.c#L665)
 
 ```c
 #define GFX_CURSOR_FOLLOW_TICKS
@@ -2093,7 +2542,7 @@ An app that presents only on damage (the FreeDom browser idles on a static page)
 
 ### `GFX_PROG_LEN`
 
-`macro` | [kernel/vga_fb.c:685](../../kernel/vga_fb.c#L685)
+`macro` | [kernel/vga_fb.c:737](../../kernel/vga_fb.c#L737)
 
 ```c
 #define GFX_PROG_LEN
@@ -2109,7 +2558,7 @@ The shell records its fg launch name; the syscall layer attributes every backgro
 
 ### `WIN_DEF_COLS`
 
-`macro` | [kernel/vga_fb.c:1018](../../kernel/vga_fb.c#L1018)
+`macro` | [kernel/vga_fb.c:1070](../../kernel/vga_fb.c#L1070)
 
 ```c
 #define WIN_DEF_COLS
@@ -2125,7 +2574,7 @@ The shell runs in a movable window: a title bar on top, a scrollbar on its right
 
 ### `WIN_DEF_ROWS`
 
-`macro` | [kernel/vga_fb.c:1019](../../kernel/vga_fb.c#L1019)
+`macro` | [kernel/vga_fb.c:1071](../../kernel/vga_fb.c#L1071)
 
 ```c
 #define WIN_DEF_ROWS
@@ -2137,7 +2586,7 @@ The shell runs in a movable window: a title bar on top, a scrollbar on its right
 
 ### `WIN_DEF_X`
 
-`macro` | [kernel/vga_fb.c:1020](../../kernel/vga_fb.c#L1020)
+`macro` | [kernel/vga_fb.c:1072](../../kernel/vga_fb.c#L1072)
 
 ```c
 #define WIN_DEF_X
@@ -2145,14 +2594,14 @@ The shell runs in a movable window: a title bar on top, a scrollbar on its right
 
 ---
 
-<a id="win_def_y"></a>
+<a id="win_def_y_px"></a>
 
-### `WIN_DEF_Y`
+### `WIN_DEF_Y_PX`
 
-`macro` | [kernel/vga_fb.c:1021](../../kernel/vga_fb.c#L1021)
+`macro` | [kernel/vga_fb.c:1073](../../kernel/vga_fb.c#L1073)
 
 ```c
-#define WIN_DEF_Y
+#define WIN_DEF_Y_PX
 ```
 
 ---
@@ -2161,7 +2610,7 @@ The shell runs in a movable window: a title bar on top, a scrollbar on its right
 
 ### `WM_MAX_TERMS`
 
-`macro` | [kernel/vga_fb.c:1049](../../kernel/vga_fb.c#L1049)
+`macro` | [kernel/vga_fb.c:1104](../../kernel/vga_fb.c#L1104)
 
 ```c
 #define WM_MAX_TERMS
@@ -2191,7 +2640,7 @@ Close drops the snapshot and re-homes window 0 on the static ring.
 
 ### `WM_ELINE_SZ`
 
-`macro` | [kernel/vga_fb.c:1051](../../kernel/vga_fb.c#L1051)
+`macro` | [kernel/vga_fb.c:1106](../../kernel/vga_fb.c#L1106)
 
 ```c
 #define WM_ELINE_SZ
@@ -2203,10 +2652,36 @@ Close drops the snapshot and re-homes window 0 on the static ring.
 
 ### `FB_OFFSET`
 
-`macro` | [kernel/vga_fb.c:1775](../../kernel/vga_fb.c#L1775)
+`macro` | [kernel/vga_fb.c:1834](../../kernel/vga_fb.c#L1834)
 
 ```c
 #define FB_OFFSET(x,y)
+```
+
+---
+
+<a id="wall_levels"></a>
+
+### `WALL_LEVELS`
+
+`macro` | [kernel/vga_fb.c:2065](../../kernel/vga_fb.c#L2065)
+
+```c
+#define WALL_LEVELS
+```
+
+Docstring: Levels per channel of the wallpaper colour cube, and colours the desktop palette defines.
+
+---
+
+<a id="desk_pal_size"></a>
+
+### `DESK_PAL_SIZE`
+
+`macro` | [kernel/vga_fb.c:2066](../../kernel/vga_fb.c#L2066)
+
+```c
+#define DESK_PAL_SIZE
 ```
 
 ---
@@ -2215,7 +2690,7 @@ Close drops the snapshot and re-homes window 0 on the static ring.
 
 ### `TEXT_BG_NONE`
 
-`macro` | [kernel/vga_fb.c:2166](../../kernel/vga_fb.c#L2166)
+`macro` | [kernel/vga_fb.c:2223](../../kernel/vga_fb.c#L2223)
 
 ```c
 #define TEXT_BG_NONE
@@ -2223,15 +2698,13 @@ Close drops the snapshot and re-homes window 0 on the static ring.
 
 Docstring: Background index meaning "leave the pixel alone": glyph pixels only, so text can sit on a gradient or translucent surface.
 
-*Calls:* [`vga_fb_pixel`](#vga_fb_pixel)
-
 ---
 
 <a id="dock_glow_pad"></a>
 
 ### `DOCK_GLOW_PAD`
 
-`macro` | [kernel/vga_fb.c:2326](../../kernel/vga_fb.c#L2326)
+`macro` | [kernel/vga_fb.c:2365](../../kernel/vga_fb.c#L2365)
 
 ```c
 #define DOCK_GLOW_PAD
@@ -2245,7 +2718,7 @@ Docstring: Profile card geometry: padding, avatar ring width, margin from the sc
 
 ### `PROFILE_PAD`
 
-`macro` | [kernel/vga_fb.c:2327](../../kernel/vga_fb.c#L2327)
+`macro` | [kernel/vga_fb.c:2366](../../kernel/vga_fb.c#L2366)
 
 ```c
 #define PROFILE_PAD
@@ -2257,7 +2730,7 @@ Docstring: Profile card geometry: padding, avatar ring width, margin from the sc
 
 ### `PROFILE_RING`
 
-`macro` | [kernel/vga_fb.c:2328](../../kernel/vga_fb.c#L2328)
+`macro` | [kernel/vga_fb.c:2367](../../kernel/vga_fb.c#L2367)
 
 ```c
 #define PROFILE_RING
@@ -2269,7 +2742,7 @@ Docstring: Profile card geometry: padding, avatar ring width, margin from the sc
 
 ### `PROFILE_MARGIN`
 
-`macro` | [kernel/vga_fb.c:2329](../../kernel/vga_fb.c#L2329)
+`macro` | [kernel/vga_fb.c:2368](../../kernel/vga_fb.c#L2368)
 
 ```c
 #define PROFILE_MARGIN
@@ -2281,7 +2754,7 @@ Docstring: Profile card geometry: padding, avatar ring width, margin from the sc
 
 ### `PROFILE_TEXT_COLS`
 
-`macro` | [kernel/vga_fb.c:2330](../../kernel/vga_fb.c#L2330)
+`macro` | [kernel/vga_fb.c:2369](../../kernel/vga_fb.c#L2369)
 
 ```c
 #define PROFILE_TEXT_COLS
@@ -2289,17 +2762,33 @@ Docstring: Profile card geometry: padding, avatar ring width, margin from the sc
 
 ---
 
-<a id="tb_gfx_title_max"></a>
+<a id="gfx_heal_ticks"></a>
 
-### `TB_GFX_TITLE_MAX`
+### `GFX_HEAL_TICKS`
 
-`macro` | [kernel/vga_fb.c:3118](../../kernel/vga_fb.c#L3118)
+`macro` | [kernel/vga_fb.c:3073](../../kernel/vga_fb.c#L3073)
 
 ```c
-#define TB_GFX_TITLE_MAX
+#define GFX_HEAL_TICKS
 ```
 
-Title chars shown on the running-app taskbar button (icon + text must stay small: the taskbar is a single 8px row).
+Docstring: Ticks between presents that repaint everything whether or not it changed: whatever drew over the window without saying so is healed.
+
+---
+
+<a id="tb_gfx_title_px"></a>
+
+### `TB_GFX_TITLE_PX`
+
+`macro` | [kernel/vga_fb.c:3319](../../kernel/vga_fb.c#L3319)
+
+```c
+#define TB_GFX_TITLE_PX
+```
+
+Widest title shown on the running-app taskbar button, in pixels.
+
+*Calls:* [`settings_clock_chars`](headers.settings.h.md#settings_clock_chars), [`ui_text_width`](headers.ui_font.h.md#ui_text_width)
 
 ---
 
@@ -2307,7 +2796,7 @@ Title chars shown on the running-app taskbar button (icon + text must stay small
 
 ### `JELLY_BLOCK`
 
-`macro` | [kernel/vga_fb.c:3648](../../kernel/vga_fb.c#L3648)
+`macro` | [kernel/vga_fb.c:3979](../../kernel/vga_fb.c#L3979)
 
 ```c
 #define JELLY_BLOCK
@@ -2337,7 +2826,7 @@ armed, so the end state is byte-identical with the effect on or off;
 
 ### `JELLY_SUBSTEPS`
 
-`macro` | [kernel/vga_fb.c:3649](../../kernel/vga_fb.c#L3649)
+`macro` | [kernel/vga_fb.c:3980](../../kernel/vga_fb.c#L3980)
 
 ```c
 #define JELLY_SUBSTEPS
@@ -2349,7 +2838,7 @@ armed, so the end state is byte-identical with the effect on or off;
 
 ### `JELLY_ROW_MAX`
 
-`macro` | [kernel/vga_fb.c:3650](../../kernel/vga_fb.c#L3650)
+`macro` | [kernel/vga_fb.c:3981](../../kernel/vga_fb.c#L3981)
 
 ```c
 #define JELLY_ROW_MAX

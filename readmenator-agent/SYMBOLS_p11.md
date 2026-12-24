@@ -1,500 +1,500 @@
-# Symbols (page 11 of 29)
+# Symbols (page 11 of 33)
 Previous: [SYMBOLS_p10.md](SYMBOLS_p10.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `wake_up` | function | `kernel/sync.c:56` | `int wake_up(wait_queue_t *q)` |
-| `wake_up_all` | function | `kernel/sync.c:72` | `int wake_up_all(wait_queue_t *q)` |
-| `wq_init` | function | `kernel/sync.c:29` | `void wq_init(wait_queue_t *q)` |
-| `DOOM_FRAME` | function | `kernel/syscalls.c:831` | `* DOOM_FRAME (211) and NK_FRAME (220) stay as compat aliases. */ static long sys_minios_gfx_prese...` |
-| `Discipline` | function | `kernel/syscalls.c:3873` | `* * Discipline (audit 2026-09, kept as comment, not a deprecation: both * primitives are legitimate): user_range_ok...` |
-| `EAGAIN` | function | `kernel/syscalls.c:1313` | `* writer open is EAGAIN (-11, retry);` |
-| `EOF` | function | `kernel/syscalls.c:1314` | `* is EOF (0). */ KFILE *o = kfd_get(0);` |
-| `FD_STD_COUNT` | macro | `kernel/syscalls.c:1544` | `#define FD_STD_COUNT` |
-| `FIONREAD` | function | `kernel/syscalls.c:2651` | `* descriptor answers FIONREAD (bytes readable now), FIONBIO (O_NONBLOCK),  * FIOCLEX/FIONCLEX (FD...` |
-| `GETDENTS64_ALIGN` | macro | `kernel/syscalls.c:952` | `#define GETDENTS64_ALIGN` |
-| `GETDENTS64_NAME_OFF` | macro | `kernel/syscalls.c:951` | `#define GETDENTS64_NAME_OFF` |
-| `KFD_MAX` | macro | `kernel/syscalls.c:54` | `#define KFD_MAX` |
-| `LINUX_AT_FDCWD` | macro | `kernel/syscalls.c:1489` | `#define LINUX_AT_FDCWD` |
-| `LINUX_CLOCK_BOOTTIME` | macro | `kernel/syscalls.c:2862` | `#define LINUX_CLOCK_BOOTTIME` |
-| `LINUX_CLOCK_MONOTONIC` | macro | `kernel/syscalls.c:2861` | `#define LINUX_CLOCK_MONOTONIC` |
-| `LINUX_CLOCK_REALTIME` | macro | `kernel/syscalls.c:2860` | `#define LINUX_CLOCK_REALTIME` |
-| `LINUX_CLOSE_RANGE_CLOEXEC` | macro | `kernel/syscalls.c:1539` | `#define LINUX_CLOSE_RANGE_CLOEXEC` |
-| `LINUX_CLOSE_RANGE_UNSHARE` | macro | `kernel/syscalls.c:1538` | `#define LINUX_CLOSE_RANGE_UNSHARE` |
-| `LINUX_CPUMASK_BYTES` | macro | `kernel/syscalls.c:2795` | `#define LINUX_CPUMASK_BYTES` |
-| `LINUX_DT_DIR` | macro | `kernel/syscalls.c:949` | `#define LINUX_DT_DIR` |
-| `LINUX_DT_REG` | macro | `kernel/syscalls.c:950` | `#define LINUX_DT_REG` |
-| `LINUX_EFD_CLOEXEC` | macro | `kernel/syscalls.c:1542` | `#define LINUX_EFD_CLOEXEC` |
-| `LINUX_EFD_NONBLOCK` | macro | `kernel/syscalls.c:1541` | `#define LINUX_EFD_NONBLOCK` |
-| `LINUX_EFD_SEMAPHORE` | macro | `kernel/syscalls.c:1540` | `#define LINUX_EFD_SEMAPHORE` |
-| `LINUX_ENOTTY` | macro | `kernel/syscalls.c:2628` | `#define LINUX_ENOTTY` |
-| `LINUX_EVENTFD_WORD` | macro | `kernel/syscalls.c:1543` | `#define LINUX_EVENTFD_WORD` |
-| `LINUX_FD_CLOEXEC` | macro | `kernel/syscalls.c:1531` | `#define LINUX_FD_CLOEXEC` |
-| `LINUX_FIOCLEX` | macro | `kernel/syscalls.c:2626` | `#define LINUX_FIOCLEX` |
-| `LINUX_FIONBIO` | macro | `kernel/syscalls.c:2624` | `#define LINUX_FIONBIO` |
-| `LINUX_FIONCLEX` | macro | `kernel/syscalls.c:2625` | `#define LINUX_FIONCLEX` |
-| `LINUX_FIONREAD` | macro | `kernel/syscalls.c:2623` | `#define LINUX_FIONREAD` |
-| `LINUX_F_DUPFD` | macro | `kernel/syscalls.c:1532` | `#define LINUX_F_DUPFD` |
-| `LINUX_F_DUPFD_CLOEXEC` | macro | `kernel/syscalls.c:1537` | `#define LINUX_F_DUPFD_CLOEXEC` |
-| `LINUX_F_GETFD` | macro | `kernel/syscalls.c:1533` | `#define LINUX_F_GETFD` |
-| `LINUX_F_GETFL` | macro | `kernel/syscalls.c:1535` | `#define LINUX_F_GETFL` |
-| `LINUX_F_SETFD` | macro | `kernel/syscalls.c:1534` | `#define LINUX_F_SETFD` |
-| `LINUX_F_SETFL` | macro | `kernel/syscalls.c:1536` | `#define LINUX_F_SETFL` |
-| `LINUX_IOCTL_INT` | macro | `kernel/syscalls.c:2632` | `#define LINUX_IOCTL_INT` |
-| `LINUX_MAP_ANONYMOUS` | macro | `kernel/syscalls.c:1993` | `#define LINUX_MAP_ANONYMOUS` |
-| `LINUX_MAP_FIXED` | macro | `kernel/syscalls.c:1992` | `#define LINUX_MAP_FIXED` |
-| `LINUX_MAP_PRIVATE` | macro | `kernel/syscalls.c:1991` | `#define LINUX_MAP_PRIVATE` |
-| `LINUX_MAP_SHARED` | macro | `kernel/syscalls.c:1990` | `#define LINUX_MAP_SHARED` |
-| `LINUX_MREMAP_FIXED` | macro | `kernel/syscalls.c:2302` | `#define LINUX_MREMAP_FIXED` |
-| `LINUX_MREMAP_MAYMOVE` | macro | `kernel/syscalls.c:2301` | `#define LINUX_MREMAP_MAYMOVE` |
-| `LINUX_NS_PER_S` | macro | `kernel/syscalls.c:2866` | `#define LINUX_NS_PER_S` |
-| `LINUX_NS_PER_US` | macro | `kernel/syscalls.c:2864` | `#define LINUX_NS_PER_US` |
-| `LINUX_O_APPEND` | macro | `kernel/syscalls.c:1527` | `#define LINUX_O_APPEND` |
-| `LINUX_O_CLOEXEC` | macro | `kernel/syscalls.c:1530` | `#define LINUX_O_CLOEXEC` |
-| `LINUX_O_DIRECT` | macro | `kernel/syscalls.c:1529` | `#define LINUX_O_DIRECT` |
-| `LINUX_O_NONBLOCK` | macro | `kernel/syscalls.c:1528` | `#define LINUX_O_NONBLOCK` |
-| `LINUX_O_RDONLY` | macro | `kernel/syscalls.c:1524` | `#define LINUX_O_RDONLY` |
-| `LINUX_O_RDWR` | macro | `kernel/syscalls.c:1526` | `#define LINUX_O_RDWR` |
-| `LINUX_O_WRONLY` | macro | `kernel/syscalls.c:1525` | `#define LINUX_O_WRONLY` |
-| `LINUX_RLIMIT_AS` | macro | `kernel/syscalls.c:2789` | `#define LINUX_RLIMIT_AS` |
-| `LINUX_RLIMIT_CPU` | macro | `kernel/syscalls.c:2786` | `#define LINUX_RLIMIT_CPU` |
-| `LINUX_RLIMIT_NLIMITS` | macro | `kernel/syscalls.c:2790` | `#define LINUX_RLIMIT_NLIMITS` |
-| `LINUX_RLIMIT_NOFILE` | macro | `kernel/syscalls.c:2788` | `#define LINUX_RLIMIT_NOFILE` |
-| `LINUX_RLIMIT_PAIR` | macro | `kernel/syscalls.c:2792` | `#define LINUX_RLIMIT_PAIR` |
-| `LINUX_RLIMIT_STACK` | macro | `kernel/syscalls.c:2787` | `#define LINUX_RLIMIT_STACK` |
-| `LINUX_RLIMIT_TICKS_PER_S` | macro | `kernel/syscalls.c:2794` | `#define LINUX_RLIMIT_TICKS_PER_S` |
-| `LINUX_RLIM_INFINITY` | macro | `kernel/syscalls.c:2791` | `#define LINUX_RLIM_INFINITY` |
-| `LINUX_SLEEP_MAX_S` | macro | `kernel/syscalls.c:2867` | `#define LINUX_SLEEP_MAX_S` |
-| `LINUX_SYSCALL_COUNT` | macro | `kernel/syscalls.c:3579` | `#define LINUX_SYSCALL_COUNT` |
-| `LINUX_TCGETS` | macro | `kernel/syscalls.c:2618` | `#define LINUX_TCGETS` |
-| `LINUX_TCGETS2` | macro | `kernel/syscalls.c:2627` | `#define LINUX_TCGETS2` |
-| `LINUX_TCSETS` | macro | `kernel/syscalls.c:2619` | `#define LINUX_TCSETS` |
-| `LINUX_TCSETSF` | macro | `kernel/syscalls.c:2621` | `#define LINUX_TCSETSF` |
-| `LINUX_TCSETSW` | macro | `kernel/syscalls.c:2620` | `#define LINUX_TCSETSW` |
-| `LINUX_TERMIOS2_LEN` | macro | `kernel/syscalls.c:2631` | `#define LINUX_TERMIOS2_LEN` |
-| `LINUX_TERMIOS_LEN` | macro | `kernel/syscalls.c:2630` | `#define LINUX_TERMIOS_LEN` |
-| `LINUX_TIMER_ABSTIME` | macro | `kernel/syscalls.c:2863` | `#define LINUX_TIMER_ABSTIME` |
-| `LINUX_TIOCGWINSZ` | macro | `kernel/syscalls.c:2622` | `#define LINUX_TIOCGWINSZ` |
-| `LINUX_US_PER_S` | macro | `kernel/syscalls.c:2865` | `#define LINUX_US_PER_S` |
-| `LINUX_WINSIZE_LEN` | macro | `kernel/syscalls.c:2629` | `#define LINUX_WINSIZE_LEN` |
-| `MINIOS_SYSCALL_BASE` | macro | `kernel/syscalls.c:245` | `#define MINIOS_SYSCALL_BASE` |
-| `MINIOS_SYSCALL_COUNT` | macro | `kernel/syscalls.c:246` | `#define MINIOS_SYSCALL_COUNT` |
-| `NULL` | function | `kernel/syscalls.c:168` | `* on NULL (already released or never owned). */ void kfd_view_release(proc_t *p)` |
-| `PROC_SELF_EXE` | macro | `kernel/syscalls.c:3155` | `#define PROC_SELF_EXE` |
-| `SC_EXTRA_COUNT` | macro | `kernel/syscalls.c:3703` | `#define SC_EXTRA_COUNT` |
-| `SC_RECORD_LEN` | macro | `kernel/syscalls.c:3764` | `#define SC_RECORD_LEN` |
-| `SELECT_NFDS_MAX` | macro | `kernel/syscalls.c:2994` | `#define SELECT_NFDS_MAX` |
-| `SELECT_TIMEOUT_MS_MAX` | macro | `kernel/syscalls.c:2999` | `#define SELECT_TIMEOUT_MS_MAX` |
-| `SELECT_TIMESPEC_BYTES` | macro | `kernel/syscalls.c:2996` | `#define SELECT_TIMESPEC_BYTES` |
-| `SELECT_TIMEVAL_BYTES` | macro | `kernel/syscalls.c:2995` | `#define SELECT_TIMEVAL_BYTES` |
-| `SYSCALL_TRACE` | macro | `kernel/syscalls.c:1257` | `#define SYSCALL_TRACE` |
-| `SYS_NOISY_GETC_RAW` | macro | `kernel/syscalls.c:1280` | `#define SYS_NOISY_GETC_RAW` |
-| `SYS_NOISY_KBD` | macro | `kernel/syscalls.c:1278` | `#define SYS_NOISY_KBD` |
-| `SYS_NOISY_MOUSE` | macro | `kernel/syscalls.c:1279` | `#define SYS_NOISY_MOUSE` |
-| `SYS_NOISY_TIME` | macro | `kernel/syscalls.c:1277` | `#define SYS_NOISY_TIME` |
-| `TRACE_HINT_NONE` | macro | `kernel/syscalls.c:3725` | `#define TRACE_HINT_NONE` |
-| `TRACE_HINT_PATH` | macro | `kernel/syscalls.c:3726` | `#define TRACE_HINT_PATH` |
-| `access_kpath` | function | `kernel/syscalls.c:2701` | `static long access_kpath(const char *path, long want)` |
-| `batch_kdispatch` | function | `kernel/syscalls.c:816` | `static long batch_kdispatch(uint32_t opcode)` |
-| `boot` | function | `kernel/syscalls.c:481` | `* boot (minfo_sleep_init from sched_init);` |
-| `by` | function | `kernel/syscalls.c:227` | `* is indexed by (syscall_number - 200). New syscalls are added by: * 1. Adding a MINIOS_SYS_* constant to...` |
-| `clock` | function | `kernel/syscalls.c:2915` | `* clock (the monotonic TSC clock times it, as Linux does: glibc sends * every nanosleep here as a relative...` |
-| `clock_gettime` | function | `kernel/syscalls.c:2919` | `* clock_gettime(1) reads. */ static long sys_linux_clock_nanosleep(long a1, long a2, long a3, lon...` |
-| `cred_syscall` | function | `kernel/syscalls.c:3304` | `static long cred_syscall(cred_op_t op, long a1, long a2, long a3)` |
-| `cwd` | function | `kernel/syscalls.c:1487` | `* ENAMETOOLONG instead of silently resolving against the cwd (the bug  * that broke shutil.rmtree...` |
-| `do_open_kpath` | function | `kernel/syscalls.c:1442` | `static long do_open_kpath(const char *path, long flags)` |
-| `do_open_path` | function | `kernel/syscalls.c:1473` | `static long do_open_path(const char *path, long flags)` |
-| `fd_meta` | function | `kernel/syscalls.c:3552` | `static long fd_meta(long fd, int op, unsigned int a, unsigned int b)` |
-| `fd_write` | function | `kernel/syscalls.c:1343` | `static long fd_write(long fd, const char *buf, long cnt)` |
-| `first` | function | `kernel/syscalls.c:2225` | `* passes under mm_lock: validate every page first (present, user,  * private), then apply, so a h...` |
-| `fs_meta_kpath` | function | `kernel/syscalls.c:3516` | `static long fs_meta_kpath(const char *path, int op, unsigned int a, unsigned int b)` |
-| `gfx_win_title` | variable | `kernel/syscalls.c:705` | `extern const char *gfx_win_title;` |
-| `gfx_zoom_2x` | variable | `kernel/syscalls.c:424` | `extern int gfx_zoom_2x;` |
-| `k_syscall_spawn` | function | `kernel/syscalls.c:4174` | `static int k_syscall_spawn(const char *path, const char *redirect,                              i...` |
-| `kfd_claim` | function | `kernel/syscalls.c:1575` | `static long kfd_claim(KFILE *f)` |
-| `kfd_claim_from` | function | `kernel/syscalls.c:1550` | `static long kfd_claim_from(KFILE *f, long minfd, int cloexec)` |
-| `kfd_cloexec_get` | function | `kernel/syscalls.c:1633` | `static int kfd_cloexec_get(long fd)` |
-| `kfd_cloexec_set` | function | `kernel/syscalls.c:1643` | `static void kfd_cloexec_set(long fd, int on)` |
-| `kfd_get` | function | `kernel/syscalls.c:92` | `KFILE *kfd_get(int fd)` |
-| `kfd_install` | function | `kernel/syscalls.c:1419` | `static long kfd_install(KFILE *f, int cloexec)` |
-| `kfd_poll_revents` | function | `kernel/syscalls.c:1760` | `int kfd_poll_revents(int fd)` |
-| `kfd_put` | function | `kernel/syscalls.c:105` | `void kfd_put(KFILE *f)` |
-| `kfd_view_cloexec` | function | `kernel/syscalls.c:199` | `void kfd_view_cloexec(void)` |
-| `kfd_view_count` | function | `kernel/syscalls.c:117` | `static int kfd_view_count(kfd_view_t *v)` |
-| `kfd_view_current` | function | `kernel/syscalls.c:63` | `static kfd_view_t *kfd_view_current(void)` |
-| `kfd_view_root` | function | `kernel/syscalls.c:73` | `kfd_view_t *kfd_view_root(void)` |
-| `kfile_readable_bytes` | function | `kernel/syscalls.c:2635` | `static int kfile_readable_bytes(KFILE *f)` |
-| `kfile_status_flags` | function | `kernel/syscalls.c:1654` | `static long kfile_status_flags(KFILE *f)` |
-| `kfile_user_read` | function | `kernel/syscalls.c:1795` | `static long kfile_user_read(KFILE *f, char *buf, long cnt)` |
-| `kfile_user_write` | function | `kernel/syscalls.c:1827` | `static long kfile_user_write(KFILE *f, const char *buf, long cnt)` |
-| `kiovec` | struct | `kernel/syscalls.c:1255` | `` |
-| `ksyscall` | function | `kernel/syscalls.c:3817` | `long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `ksyscall_dispatch` | function | `kernel/syscalls.c:3890` | `static long ksyscall_dispatch(long n, long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `linux_sleep_until` | function | `kernel/syscalls.c:2883` | `static int linux_sleep_until(unsigned long (*now)(void), unsigned long deadline_us)` |
-| `linux_timespec_us` | function | `kernel/syscalls.c:2871` | `static long linux_timespec_us(long ts)` |
-| `long` | function | `kernel/syscalls.c:2921` | `unsigned long (*now)(void);` |
-| `minfo_sleep_init` | function | `kernel/syscalls.c:488` | `void minfo_sleep_init(int tick_ok)` |
-| `minfo_tick_wake` | function | `kernel/syscalls.c:493` | `void minfo_tick_wake(void *ctx)` |
-| `minios_syscall_entry_t` | struct | `kernel/syscalls.c:240` | `` |
-| `mm_ensure_cur` | function | `kernel/syscalls.c:1948` | `static int mm_ensure_cur(unsigned long start, unsigned long end)` |
-| `mmap_range_free` | function | `kernel/syscalls.c:2013` | `static int mmap_range_free(unsigned long base, unsigned long len)` |
-| `mmap_tag_file` | function | `kernel/syscalls.c:1998` | `static int mmap_tag_file(unsigned long base, int ino, unsigned long off)` |
-| `mprotect_pte` | function | `kernel/syscalls.c:2201` | `static volatile unsigned long *mprotect_pte(unsigned long cr3,         unsigned long va)` |
-| `node` | function | `kernel/syscalls.c:2347` | `* mapping is one exact live VMA node (what mmap inserts);` |
-| `proc_spawn_elf` | function | `kernel/syscalls.c:4165` | `* proc_spawn_elf (the same path mrun uses) and the caller blocks in * do_waitpid, so the parent address space is...` |
-| `products` | function | `kernel/syscalls.c:3877` | `* products (writev cnt*sizeof, poll a2*8, spawn (argc+1)*sizeof) are  * pre-bounded against (END-...` |
-| `readlink` | function | `kernel/syscalls.c:4039` | `* readlink (89). */ return readlink_path((const char *)a2, (char *)a3, a4);` |
-| `readlink_path` | function | `kernel/syscalls.c:3160` | `static long readlink_path(const char *path, char *buf, long bufsz)` |
-| `rmdir_kpath` | function | `kernel/syscalls.c:3474` | `static long rmdir_kpath(const char *path)` |
-| `sb16_audio_device` | function | `kernel/syscalls.c:671` | `static device_t *sb16_audio_device(void)` |
-| `sc_extra_name` | struct | `kernel/syscalls.c:3687` | `` |
-| `sc_hex` | function | `kernel/syscalls.c:3789` | `static void sc_hex(unsigned long v)` |
-| `sc_log` | struct | `kernel/syscalls.c:3766` | `` |
-| `sc_record` | struct | `kernel/syscalls.c:3765` | `` |
-| `sc_record` | function | `kernel/syscalls.c:3769` | `static void sc_record(long n, long a1, long a2, long a3, long ret)` |
-| `sc_record_dump` | function | `kernel/syscalls.c:3799` | `void sc_record_dump(int pid)` |
-| `select_timeout_ms` | function | `kernel/syscalls.c:3005` | `static int select_timeout_ms(const long *t, int pselect, long *out)` |
-| `split` | function | `kernel/syscalls.c:2151` | `* hold a split (the mapping is restored untouched). */ static long sys_linux_munmap(long a1, long...` |
-| `sys_linux_accept` | function | `kernel/syscalls.c:2765` | `static long sys_linux_accept(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_access` | function | `kernel/syscalls.c:2728` | `static long sys_linux_access(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_arch_prctl` | function | `kernel/syscalls.c:3268` | `static long sys_linux_arch_prctl(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_bind` | function | `kernel/syscalls.c:2754` | `static long sys_linux_bind(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_brk` | function | `kernel/syscalls.c:1957` | `static long sys_linux_brk(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_chmod` | function | `kernel/syscalls.c:3534` | `static long sys_linux_chmod(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_chown` | function | `kernel/syscalls.c:3541` | `static long sys_linux_chown(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_close` | function | `kernel/syscalls.c:1907` | `static long sys_linux_close(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_close_range` | function | `kernel/syscalls.c:1715` | `static long sys_linux_close_range(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_connect` | function | `kernel/syscalls.c:2748` | `static long sys_linux_connect(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_dup` | function | `kernel/syscalls.c:1858` | `static long sys_linux_dup(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_dup2` | function | `kernel/syscalls.c:1873` | `static long sys_linux_dup2(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_dup3` | function | `kernel/syscalls.c:1705` | `static long sys_linux_dup3(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_eventfd` | function | `kernel/syscalls.c:1752` | `static long sys_linux_eventfd(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_eventfd2` | function | `kernel/syscalls.c:1739` | `static long sys_linux_eventfd2(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_faccessat` | function | `kernel/syscalls.c:2734` | `static long sys_linux_faccessat(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_fchmod` | function | `kernel/syscalls.c:3569` | `static long sys_linux_fchmod(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_fchown` | function | `kernel/syscalls.c:3574` | `static long sys_linux_fchown(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_fdatasync` | function | `kernel/syscalls.c:3114` | `static long sys_linux_fdatasync(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_flock` | function | `kernel/syscalls.c:3100` | `static long sys_linux_flock(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_fstat` | function | `kernel/syscalls.c:3205` | `static long sys_linux_fstat(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_fsync` | function | `kernel/syscalls.c:3109` | `static long sys_linux_fsync(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_futex` | function | `kernel/syscalls.c:295` | `static long sys_linux_futex(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getcwd` | function | `kernel/syscalls.c:3119` | `static long sys_linux_getcwd(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getdents64` | function | `kernel/syscalls.c:978` | `static long sys_linux_getdents64(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getegid` | function | `kernel/syscalls.c:3327` | `static long sys_linux_getegid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_geteuid` | function | `kernel/syscalls.c:3322` | `static long sys_linux_geteuid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getgid` | function | `kernel/syscalls.c:3317` | `static long sys_linux_getgid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getgroups` | function | `kernel/syscalls.c:3362` | `static long sys_linux_getgroups(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getpeername` | function | `kernel/syscalls.c:2959` | `static long sys_linux_getpeername(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getresgid` | function | `kernel/syscalls.c:3405` | `static long sys_linux_getresgid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getresuid` | function | `kernel/syscalls.c:3392` | `static long sys_linux_getresuid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getsockname` | function | `kernel/syscalls.c:2953` | `static long sys_linux_getsockname(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getsockopt` | function | `kernel/syscalls.c:2946` | `static long sys_linux_getsockopt(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_gettimeofday` | function | `kernel/syscalls.c:3245` | `static long sys_linux_gettimeofday(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getuid` | function | `kernel/syscalls.c:3312` | `static long sys_linux_getuid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_listen` | function | `kernel/syscalls.c:2760` | `static long sys_linux_listen(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_lseek` | function | `kernel/syscalls.c:1930` | `static long sys_linux_lseek(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_madvise` | function | `kernel/syscalls.c:3430` | `static long sys_linux_madvise(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_mkdir` | function | `kernel/syscalls.c:3438` | `static long sys_linux_mkdir(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_mmap` | function | `kernel/syscalls.c:2022` | `static long sys_linux_mmap(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_mremap` | function | `kernel/syscalls.c:2352` | `static long sys_linux_mremap(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_nanosleep` | function | `kernel/syscalls.c:2904` | `static long sys_linux_nanosleep(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_open` | function | `kernel/syscalls.c:1478` | `static long sys_linux_open(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_pipe` | function | `kernel/syscalls.c:1627` | `static long sys_linux_pipe(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_pipe2` | function | `kernel/syscalls.c:1599` | `static long sys_linux_pipe2(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_poll` | function | `kernel/syscalls.c:2979` | `static long sys_linux_poll(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_prctl` | function | `kernel/syscalls.c:3182` | `static long sys_linux_prctl(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_prlimit64` | function | `kernel/syscalls.c:2816` | `static long sys_linux_prlimit64(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_pselect6` | function | `kernel/syscalls.c:3095` | `static long sys_linux_pselect6(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_read` | function | `kernel/syscalls.c:1297` | `static long sys_linux_read(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_readlink` | function | `kernel/syscalls.c:3176` | `static long sys_linux_readlink(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_recvfrom` | function | `kernel/syscalls.c:2776` | `static long sys_linux_recvfrom(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_rename` | function | `kernel/syscalls.c:3191` | `static long sys_linux_rename(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_rmdir` | function | `kernel/syscalls.c:3495` | `static long sys_linux_rmdir(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_sched_getaffinity` | function | `kernel/syscalls.c:2849` | `static long sys_linux_sched_getaffinity(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_select` | function | `kernel/syscalls.c:3090` | `static long sys_linux_select(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_sendmmsg` | function | `kernel/syscalls.c:2971` | `static long sys_linux_sendmmsg(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_sendmsg` | function | `kernel/syscalls.c:2965` | `static long sys_linux_sendmsg(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_sendto` | function | `kernel/syscalls.c:2771` | `static long sys_linux_sendto(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_setfsgid` | function | `kernel/syscalls.c:3423` | `static long sys_linux_setfsgid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_setfsuid` | function | `kernel/syscalls.c:3418` | `static long sys_linux_setfsuid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_setgid` | function | `kernel/syscalls.c:3337` | `static long sys_linux_setgid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_setgroups` | function | `kernel/syscalls.c:3378` | `static long sys_linux_setgroups(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_setregid` | function | `kernel/syscalls.c:3347` | `static long sys_linux_setregid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_setresgid` | function | `kernel/syscalls.c:3357` | `static long sys_linux_setresgid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_setresuid` | function | `kernel/syscalls.c:3352` | `static long sys_linux_setresuid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_setreuid` | function | `kernel/syscalls.c:3342` | `static long sys_linux_setreuid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_setsockopt` | function | `kernel/syscalls.c:2939` | `static long sys_linux_setsockopt(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_setuid` | function | `kernel/syscalls.c:3332` | `static long sys_linux_setuid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_shutdown` | function | `kernel/syscalls.c:2781` | `static long sys_linux_shutdown(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_socket` | function | `kernel/syscalls.c:2743` | `static long sys_linux_socket(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_time` | function | `kernel/syscalls.c:286` | `static long sys_linux_time(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_umask` | function | `kernel/syscalls.c:3505` | `static long sys_linux_umask(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_uname` | function | `kernel/syscalls.c:3280` | `static long sys_linux_uname(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_unlink` | function | `kernel/syscalls.c:3148` | `static long sys_linux_unlink(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_write` | function | `kernel/syscalls.c:1367` | `static long sys_linux_write(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_writev` | function | `kernel/syscalls.c:1374` | `static long sys_linux_writev(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_clip_get` | function | `kernel/syscalls.c:772` | `static long sys_minios_clip_get(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_clip_set` | function | `kernel/syscalls.c:762` | `static long sys_minios_clip_set(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_dir_list` | function | `kernel/syscalls.c:1071` | `static long sys_minios_dir_list(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_dns` | function | `kernel/syscalls.c:268` | `static long sys_minios_dns(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_doom_frame` | function | `kernel/syscalls.c:411` | `static long sys_minios_doom_frame(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_fb_info` | function | `kernel/syscalls.c:444` | `static long sys_minios_fb_info(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_futex_wait` | function | `kernel/syscalls.c:801` | `static long sys_minios_futex_wait(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_futex_wake` | function | `kernel/syscalls.c:807` | `static long sys_minios_futex_wake(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_getc_raw` | function | `kernel/syscalls.c:865` | `static long sys_minios_getc_raw(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_gfx_title` | function | `kernel/syscalls.c:700` | `static long sys_minios_gfx_title(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_gfx_zoom` | function | `kernel/syscalls.c:422` | `static long sys_minios_gfx_zoom(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_kbd` | function | `kernel/syscalls.c:348` | `static long sys_minios_kbd(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_kbd_raw` | function | `kernel/syscalls.c:380` | `static long sys_minios_kbd_raw(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_lz4_compress` | function | `kernel/syscalls.c:607` | `static long sys_minios_lz4_compress(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_lz4_decompress` | function | `kernel/syscalls.c:620` | `static long sys_minios_lz4_decompress(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_mouse` | function | `kernel/syscalls.c:634` | `static long sys_minios_mouse(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_nk_frame` | function | `kernel/syscalls.c:658` | `static long sys_minios_nk_frame(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_palette` | function | `kernel/syscalls.c:368` | `static long sys_minios_palette(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_pcm2_close` | function | `kernel/syscalls.c:752` | `static long sys_minios_pcm2_close(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_pcm2_open` | function | `kernel/syscalls.c:739` | `static long sys_minios_pcm2_open(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_pcm2_write` | function | `kernel/syscalls.c:744` | `static long sys_minios_pcm2_write(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_pcspk_init` | function | `kernel/syscalls.c:393` | `static long sys_minios_pcspk_init(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_pcspk_tone` | function | `kernel/syscalls.c:397` | `static long sys_minios_pcspk_tone(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_pcspk_vol` | function | `kernel/syscalls.c:464` | `static long sys_minios_pcspk_vol(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_rlimit` | function | `kernel/syscalls.c:899` | `static long sys_minios_rlimit(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_rtc` | function | `kernel/syscalls.c:431` | `static long sys_minios_rtc(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_sb16_open` | function | `kernel/syscalls.c:677` | `static long sys_minios_sb16_open(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_sb16_pump` | function | `kernel/syscalls.c:714` | `static long sys_minios_sb16_pump(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_sb16_stream_close` | function | `kernel/syscalls.c:722` | `static long sys_minios_sb16_stream_close(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_sb16_stream_open` | function | `kernel/syscalls.c:718` | `static long sys_minios_sb16_stream_open(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_sb16_stream_submit` | function | `kernel/syscalls.c:726` | `static long sys_minios_sb16_stream_submit(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_sb16_stream_vol` | function | `kernel/syscalls.c:788` | `static long sys_minios_sb16_stream_vol(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_sb16_submit` | function | `kernel/syscalls.c:689` | `static long sys_minios_sb16_submit(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_spawn` | function | `kernel/syscalls.c:596` | `static long sys_minios_spawn(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_submit_batch` | function | `kernel/syscalls.c:876` | `static long sys_minios_submit_batch(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_time` | function | `kernel/syscalls.c:344` | `static long sys_minios_time(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_tls_retired` | function | `kernel/syscalls.c:273` | `static long sys_minios_tls_retired(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_vga_mode` | function | `kernel/syscalls.c:386` | `static long sys_minios_vga_mode(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `syscall_name` | function | `kernel/syscalls.c:3704` | `const char *syscall_name(long n)` |
-| `syscall_trace_enabled` | function | `kernel/syscalls.c:1267` | `long syscall_trace_enabled(void)` |
-| `syscall_trace_set` | function | `kernel/syscalls.c:1268` | `void syscall_trace_set(int on)` |
-| `syscall_trace_shown` | function | `kernel/syscalls.c:1271` | `unsigned long syscall_trace_shown(void)` |
-| `syscall_trace_verbose_enabled` | function | `kernel/syscalls.c:1269` | `long syscall_trace_verbose_enabled(void)` |
-| `syscall_trace_verbose_set` | function | `kernel/syscalls.c:1270` | `void syscall_trace_verbose_set(int on)` |
-| `trace_hint_print` | function | `kernel/syscalls.c:3745` | `static void trace_hint_print(long n, int kind, const char *path,                              lon...` |
-| `trace_is_noisy` | function | `kernel/syscalls.c:3675` | `static int trace_is_noisy(long n)` |
-| `unchanged` | function | `kernel/syscalls.c:1286` | `* unchanged (same code, same order of checks). Numbers >= 200 that * overlap real Linux ABIs stay in the switch as...` |
-| `unlink_kpath` | function | `kernel/syscalls.c:3132` | `static long unlink_kpath(const char *path)` |
-| `untouched` | function | `kernel/syscalls.c:141` | `* child untouched (caller refuses fail-closed). */ int kfd_view_copy(proc_t *child, proc_t *parent)` |
-| `user_range_ok` | function | `kernel/syscalls.c:3860` | `int user_range_ok(unsigned long p, unsigned long len)` |
-| `view` | function | `kernel/syscalls.c:505` | `* view (same as the `clear` builtin). Anything else is -EINVAL. Each  * out-word is range-checked...` |
-| `vma_free_cover` | function | `kernel/syscalls.c:2306` | `static vma_node_t *vma_free_cover(unsigned long base, unsigned long len)` |
-| `vma_live_first_overlap` | function | `kernel/syscalls.c:2120` | `static vma_node_t *vma_live_first_overlap(unsigned long base, unsigned long end)` |
-| `vma_live_overlap` | function | `kernel/syscalls.c:2325` | `static int vma_live_overlap(unsigned long base, unsigned long len)` |
-| `vma_live_remainder` | function | `kernel/syscalls.c:2137` | `static int vma_live_remainder(unsigned long base, unsigned long len,         int file, int ino, u...` |
-| `wall_us_now` | function | `kernel/syscalls.c:258` | `unsigned long wall_us_now(void)` |
-| `LINUX_ECHILD` | macro | `kernel/syscalls_proc.c:197` | `#define LINUX_ECHILD` |
-| `LINUX_EINVAL` | macro | `kernel/syscalls_proc.c:198` | `#define LINUX_EINVAL` |
-| `LINUX_ESRCH` | macro | `kernel/syscalls_proc.c:199` | `#define LINUX_ESRCH` |
-| `LINUX_SIGKILL` | macro | `kernel/syscalls_proc.c:194` | `#define LINUX_SIGKILL` |
-| `LINUX_STATUS_CODE` | macro | `kernel/syscalls_proc.c:196` | `#define LINUX_STATUS_CODE` |
-| `LINUX_STATUS_SHIFT` | macro | `kernel/syscalls_proc.c:195` | `#define LINUX_STATUS_SHIFT` |
-| `LINUX_WNOHANG` | macro | `kernel/syscalls_proc.c:193` | `#define LINUX_WNOHANG` |
-| `groups` | function | `kernel/syscalls_proc.c:213` | `* groups (pid 0 and < -1) are not modelled and wait for any child. */ long sys_linux_wait4(long a...` |
-| `kill` | function | `kernel/syscalls_proc.c:192` | `* historic kill (SIGKILL), -N is signal N (a seccomp kill is -SIGSYS). */ #define LINUX_WNOHANG  ...` |
-| `linux_signal_fatal` | function | `kernel/syscalls_proc.c:242` | `int linux_signal_fatal(long sig)` |
-| `sig` | function | `kernel/syscalls_proc.c:254` | `* signal ends it as killed by sig (wait4 reports WTERMSIG), and an  * ignored default is a no-op....` |
-| `state` | function | `kernel/syscalls_proc.c:5` | `* touches only scheduler state (current_pid, procs[], do_* / * seccomp_* / yield) plus the kernel-wide user_range_ok...` |
-| `sys_linux_clone` | function | `kernel/syscalls_proc.c:83` | `long sys_linux_clone(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_execve` | function | `kernel/syscalls_proc.c:99` | `long sys_linux_execve(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_exit` | function | `kernel/syscalls_proc.c:184` | `long sys_linux_exit(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_fork` | function | `kernel/syscalls_proc.c:89` | `long sys_linux_fork(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getpgid` | function | `kernel/syscalls_proc.c:287` | `long sys_linux_getpgid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getpgrp` | function | `kernel/syscalls_proc.c:282` | `long sys_linux_getpgrp(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getpid` | function | `kernel/syscalls_proc.c:75` | `long sys_linux_getpid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_getsid` | function | `kernel/syscalls_proc.c:297` | `long sys_linux_getsid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_gettid` | function | `kernel/syscalls_proc.c:302` | `long sys_linux_gettid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_setpgid` | function | `kernel/syscalls_proc.c:277` | `long sys_linux_setpgid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_setsid` | function | `kernel/syscalls_proc.c:292` | `long sys_linux_setsid(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_vfork` | function | `kernel/syscalls_proc.c:94` | `long sys_linux_vfork(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_linux_yield` | function | `kernel/syscalls_proc.c:66` | `long sys_linux_yield(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_clone` | function | `kernel/syscalls_proc.c:18` | `long sys_minios_clone(long flags, long newsp, long a3, long a4, long a5, long a6)` |
-| `sys_minios_nice` | function | `kernel/syscalls_proc.c:53` | `long sys_minios_nice(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_seccomp` | function | `kernel/syscalls_proc.c:37` | `long sys_minios_seccomp(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `sys_minios_thread_spawn` | function | `kernel/syscalls_proc.c:24` | `long sys_minios_thread_spawn(long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `tick_audio_count` | function | `kernel/tick.c:133` | `int tick_audio_count(void)` |
-| `tick_desktop_count` | function | `kernel/tick.c:144` | `int tick_desktop_count(void)` |
-| `tick_desktop_due` | function | `kernel/tick.c:160` | `int tick_desktop_due(unsigned long long ticks, unsigned interval)` |
-| `tick_register_audio` | function | `kernel/tick.c:58` | `int tick_register_audio(tick_fn_t fn, void *ctx)` |
-| `tick_register_desktop` | function | `kernel/tick.c:76` | `int tick_register_desktop(tick_fn_t fn, void *ctx)` |
-| `tick_register_usb` | function | `kernel/tick.c:89` | `int tick_register_usb(tick_fn_t fn, void *ctx)` |
-| `tick_reset` | function | `kernel/tick.c:34` | `void tick_reset(void)` |
-| `tick_run_audio` | function | `kernel/tick.c:113` | `void tick_run_audio(void)` |
-| `tick_run_desktop` | function | `kernel/tick.c:123` | `void tick_run_desktop(void)` |
-| `tick_run_usb` | function | `kernel/tick.c:103` | `void tick_run_usb(void)` |
-| `tick_slot_t` | struct | `kernel/tick.c:15` | `` |
-| `ktime_init` | function | `kernel/time.c:19` | `static void ktime_init(void)` |
-| `ktime_ms` | function | `kernel/time.c:33` | `unsigned long ktime_ms(void)` |
-| `ktime_rdtsc` | function | `kernel/time.c:13` | `static unsigned long ktime_rdtsc(void)` |
-| `ktime_us` | function | `kernel/time.c:41` | `unsigned long ktime_us(void)` |
-| `echo_char` | function | `kernel/tty.c:61` | `static void echo_char(tty_t *t, int c)` |
-| `echo_erase` | function | `kernel/tty.c:71` | `static void echo_erase(tty_t *t)` |
-| `flush_canon` | function | `kernel/tty.c:80` | `static void flush_canon(tty_t *t, int newline)` |
-| `get32` | function | `kernel/tty.c:28` | `static unsigned get32(const unsigned char *p)` |
-| `push_ready` | function | `kernel/tty.c:57` | `static void push_ready(tty_t *t, int c)` |
-| `put32` | function | `kernel/tty.c:21` | `static void put32(unsigned char *p, unsigned v)` |
-| `tty_eof` | function | `kernel/tty.c:155` | `int tty_eof(tty_t *t)` |
-| `tty_feed` | function | `kernel/tty.c:87` | `void tty_feed(tty_t *t, int c)` |
-| `tty_get_attrs` | function | `kernel/tty.c:161` | `int tty_get_attrs(const tty_t *t, unsigned char *out)` |
-| `tty_init` | function | `kernel/tty.c:33` | `void tty_init(tty_t *t, void (*putc)(int))` |
-| `tty_ready` | function | `kernel/tty.c:142` | `unsigned tty_ready(const tty_t *t)` |
-| `tty_reset_input` | function | `kernel/tty.c:51` | `void tty_reset_input(tty_t *t)` |
-| `tty_set_attrs` | function | `kernel/tty.c:174` | `int tty_set_attrs(tty_t *t, const unsigned char *in)` |
-| `tty_take` | function | `kernel/tty.c:146` | `unsigned tty_take(tty_t *t, char *buf, unsigned n)` |
-| `CURSOR_TIP_X` | macro | `kernel/vga_cursor.c:28` | `#define CURSOR_TIP_X` |
-| `CURSOR_TIP_Y` | macro | `kernel/vga_cursor.c:29` | `#define CURSOR_TIP_Y` |
-| `cursor_draw` | function | `kernel/vga_cursor.c:68` | `static void cursor_draw(int mx, int my)` |
-| `cursor_erase` | function | `kernel/vga_cursor.c:133` | `void cursor_erase(void)` |
-| `cursor_has_set_neighbour` | function | `kernel/vga_cursor.c:57` | `static int cursor_has_set_neighbour(int i, int j)` |
-| `cursor_invalidate` | function | `kernel/vga_cursor.c:141` | `void cursor_invalidate(void)` |
-| `cursor_is_set` | function | `kernel/vga_cursor.c:50` | `static int cursor_is_set(int i, int j)` |
-| `cursor_move` | function | `kernel/vga_cursor.c:116` | `void cursor_move(int mx, int my)` |
-| `cursor_note_repaint` | function | `kernel/vga_cursor.c:147` | `void cursor_note_repaint(int x0, int y0, int w, int h)` |
-| `cursor_over` | function | `kernel/vga_cursor.c:96` | `int cursor_over(int x0, int y0, int w, int h)` |
-| `cursor_place` | function | `kernel/vga_cursor.c:106` | `void cursor_place(int mx, int my)` |
-| `cursor_restore` | function | `kernel/vga_cursor.c:81` | `static void cursor_restore(int mx, int my)` |
-| `cursor_save_bg` | function | `kernel/vga_cursor.c:40` | `static void cursor_save_bg(int mx, int my)` |
-| `DOCK_GLOW_PAD` | macro | `kernel/vga_fb.c:2326` | `#define DOCK_GLOW_PAD` |
-| `FBT` | macro | `kernel/vga_fb.c:153` | `#define FBT` |
-| `FB_OFFSET` | macro | `kernel/vga_fb.c:1775` | `#define FB_OFFSET(x,y)` |
-| `GFX_CURSOR_FOLLOW_TICKS` | macro | `kernel/vga_fb.c:633` | `#define GFX_CURSOR_FOLLOW_TICKS` |
-| `GFX_CURSOR_IDLE_TICKS` | macro | `kernel/vga_fb.c:627` | `#define GFX_CURSOR_IDLE_TICKS` |
-| `GFX_KEEP_BYTES` | macro | `kernel/vga_fb.c:601` | `#define GFX_KEEP_BYTES` |
-| `GFX_PROG_LEN` | macro | `kernel/vga_fb.c:685` | `#define GFX_PROG_LEN` |
-| `GFX_SRC_IDX` | macro | `kernel/vga_fb.c:599` | `#define GFX_SRC_IDX` |
-| `GFX_SRC_RGB` | macro | `kernel/vga_fb.c:600` | `#define GFX_SRC_RGB` |
-| `JELLY_BLOCK` | macro | `kernel/vga_fb.c:3648` | `#define JELLY_BLOCK` |
-| `JELLY_ROW_MAX` | macro | `kernel/vga_fb.c:3650` | `#define JELLY_ROW_MAX` |
-| `JELLY_SUBSTEPS` | macro | `kernel/vga_fb.c:3649` | `#define JELLY_SUBSTEPS` |
-| `LG_LINE` | macro | `kernel/vga_fb.c:312` | `#define LG_LINE(a)` |
-| `PROFILE_MARGIN` | macro | `kernel/vga_fb.c:2329` | `#define PROFILE_MARGIN` |
-| `PROFILE_PAD` | macro | `kernel/vga_fb.c:2327` | `#define PROFILE_PAD` |
-| `PROFILE_RING` | macro | `kernel/vga_fb.c:2328` | `#define PROFILE_RING` |
-| `PROFILE_TEXT_COLS` | macro | `kernel/vga_fb.c:2330` | `#define PROFILE_TEXT_COLS` |
-| `TB_GFX_TITLE_MAX` | macro | `kernel/vga_fb.c:3118` | `#define TB_GFX_TITLE_MAX` |
-| `TEXT_BG_NONE` | macro | `kernel/vga_fb.c:2166` | `#define TEXT_BG_NONE` |
-| `WIN_DEF_COLS` | macro | `kernel/vga_fb.c:1018` | `#define WIN_DEF_COLS` |
-| `WIN_DEF_ROWS` | macro | `kernel/vga_fb.c:1019` | `#define WIN_DEF_ROWS` |
-| `WIN_DEF_X` | macro | `kernel/vga_fb.c:1020` | `#define WIN_DEF_X` |
-| `WIN_DEF_Y` | macro | `kernel/vga_fb.c:1021` | `#define WIN_DEF_Y` |
-| `WM_ELINE_SZ` | macro | `kernel/vga_fb.c:1051` | `#define WM_ELINE_SZ` |
-| `WM_MAX_TERMS` | macro | `kernel/vga_fb.c:1049` | `#define WM_MAX_TERMS` |
-| `act_nrows` | function | `kernel/vga_fb.c:387` | `static int act_nrows(void)` |
-| `alone` | function | `kernel/vga_fb.c:1487` | `* window alone (an unfocused graphics window minimizes to the taskbar,  * exactly like the hidden...` |
-| `app` | function | `kernel/vga_fb.c:1278` | `* a gfx child spawned from another gfx app (file -> vedit) keeps the * terminal focused, so its keys and wheel keep...` |
-| `blur_reserve` | function | `kernel/vga_fb.c:2260` | `static void blur_reserve(void)` |
-| `blur_usable` | function | `kernel/vga_fb.c:2278` | `static int blur_usable(int w, int h)` |
-| `buffer` | function | `kernel/vga_fb.c:3473` | `* owns the buffer (indices reset, render reads an empty ring). */ void term_clear(void)` |
-| `chrome_blur_counts` | function | `kernel/vga_fb.c:2252` | `void chrome_blur_counts(int *active, unsigned long *panels)` |
-| `chrome_color` | function | `kernel/vga_fb.c:2333` | `static unsigned long chrome_color(unsigned idx)` |
-| `chrome_corner_origin` | function | `kernel/vga_fb.c:2412` | `static void chrome_corner_origin(const chrome_win_t *c, int k, int *ox, int *oy)` |
-| `chrome_disc` | function | `kernel/vga_fb.c:2626` | `static void chrome_disc(int cx2, int cy2, int r2, unsigned long color, int alpha)` |
-| `chrome_frost_begin` | function | `kernel/vga_fb.c:2300` | `static const unsigned int *chrome_frost_begin(int x, int y, int w, int h)` |
-| `chrome_frost_buffer` | function | `kernel/vga_fb.c:2287` | `static void chrome_frost_buffer(unsigned int *px, int w, int h)` |
-| `chrome_frost_end` | function | `kernel/vga_fb.c:2318` | `static void chrome_frost_end(const unsigned int *frost)` |
-| `chrome_glass` | function | `kernel/vga_fb.c:2588` | `static void chrome_glass(int x, int y, int w, int h)` |
-| `chrome_glow` | function | `kernel/vga_fb.c:2664` | `static void chrome_glow(int x, int y, int w, int h)` |
-| `chrome_panel_coverage` | function | `kernel/vga_fb.c:2574` | `static int chrome_panel_coverage(int xx, int yy, int x, int y, int w, int h)` |
-| `chrome_profile_card` | function | `kernel/vga_fb.c:2684` | `static void chrome_profile_card(void)` |
-| `chrome_term_fill` | function | `kernel/vga_fb.c:2558` | `static int chrome_term_fill(void)` |
-| `chrome_tint_capture` | function | `kernel/vga_fb.c:2511` | `static void chrome_tint_capture(int idx, int x, int y, int w, int h)` |
-| `chrome_tint_live` | function | `kernel/vga_fb.c:2544` | `static const chrome_tint_t *chrome_tint_live(void)` |
-| `chrome_tint_t` | struct | `kernel/vga_fb.c:436` | `` |
-| `chrome_title_strip` | function | `kernel/vga_fb.c:2373` | `static int chrome_title_strip(int x, int y, int w, int focused)` |
-| `chrome_traffic_lights` | function | `kernel/vga_fb.c:2648` | `static int chrome_traffic_lights(int bx, int by)` |
-| `chrome_win_capture` | function | `kernel/vga_fb.c:2431` | `static void chrome_win_capture(int idx, int x, int y, int w, int h)` |
-| `chrome_win_cut` | function | `kernel/vga_fb.c:2461` | `static void chrome_win_cut(const chrome_win_t *c, int k)` |
-| `chrome_win_live` | function | `kernel/vga_fb.c:2482` | `static chrome_win_t *chrome_win_live(void)` |
-| `chrome_win_rect` | function | `kernel/vga_fb.c:2400` | `static int chrome_win_rect(int id, int *x, int *y, int *w, int *h)` |
-| `chrome_win_recut_bottom` | function | `kernel/vga_fb.c:2497` | `static void chrome_win_recut_bottom(int corner)` |
-| `chrome_win_t` | struct | `kernel/vga_fb.c:2389` | `` |
-| `chrome_wins_reset` | function | `kernel/vga_fb.c:2420` | `static void chrome_wins_reset(void)` |
-| `ci_eq` | function | `kernel/vga_fb.c:724` | `static int ci_eq(const char *a, const char *b)` |
-| `command` | function | `kernel/vga_fb.c:5185` | `* its launch command (config-driven, covers apps that never set a window * title);` |
-| `compositions` | function | `kernel/vga_fb.c:141` | `* compositions (an ISR tick composing inside a syscall composition) draw * into the same shadow and leave the...` |
-| `content` | function | `kernel/vga_fb.c:1352` | `* windows would share content (same prompt/output on both) and a park  * would alias src == dst. ...` |
-| `coordinates` | function | `kernel/vga_fb.c:864` | `* windows keep the exact historical coordinates (including outside the * window);` |
-| `desktop_shortcuts_draw` | function | `kernel/vga_fb.c:5072` | `void desktop_shortcuts_draw(void)` |
-| `desktop_shortcuts_hit_test` | function | `kernel/vga_fb.c:5211` | `const char *desktop_shortcuts_hit_test(int mx, int my)` |
-| `desktop_shortcuts_load` | function | `kernel/vga_fb.c:4747` | `void desktop_shortcuts_load(void)` |
-| `directly` | function | `kernel/vga_fb.c:2802` | `* RGB sources pack directly (quantized to the wallpaper cube in 8-bit). */ static void gfx_scale_...` |
-| `disp_clamp` | function | `kernel/vga_fb.c:398` | `static void disp_clamp(void)` |
-| `dock_bounce_counts` | function | `kernel/vga_fb.c:4869` | `void dock_bounce_counts(unsigned long *kicks, unsigned long *paints)` |
-| `dock_bounce_elapsed` | function | `kernel/vga_fb.c:4885` | `static unsigned long dock_bounce_elapsed(void)` |
-| `dock_bounce_live` | function | `kernel/vga_fb.c:4893` | `static int dock_bounce_live(void)` |
-| `dock_click_count` | function | `kernel/vga_fb.c:4879` | `void dock_click_count(unsigned long *edges)` |
-| `dock_hover_index` | function | `kernel/vga_fb.c:4842` | `static int dock_hover_index(int mx, int my)` |
-| `dock_icon_size` | function | `kernel/vga_fb.c:4982` | `static int dock_icon_size(int i, int level)` |
-| `dock_label_px` | function | `kernel/vga_fb.c:4713` | `static int dock_label_px(const struct desktop_shortcut *sc)` |
-| `dock_mag_counts` | function | `kernel/vga_fb.c:5004` | `void dock_mag_counts(int *level, unsigned long *paints)` |
-| `dock_mag_dirty` | function | `kernel/vga_fb.c:4993` | `static int dock_mag_dirty(void)` |
-| `dock_mag_level` | function | `kernel/vga_fb.c:4961` | `static int dock_mag_level(void)` |
-| `dock_mag_track` | function | `kernel/vga_fb.c:4970` | `static void dock_mag_track(int hover, int mx)` |
-| `dock_paint_backing` | function | `kernel/vga_fb.c:5065` | `static void dock_paint_backing(int x0, int y0, int dock_w, int dock_h, int with_shadow)` |
-| `dock_paint_hover` | function | `kernel/vga_fb.c:5158` | `static void dock_paint_hover(int hover)` |
-| `dock_paint_icon` | function | `kernel/vga_fb.c:5012` | `static void dock_paint_icon(int i, int hover, int size)` |
-| `dock_paint_icons` | function | `kernel/vga_fb.c:5045` | `static void dock_paint_icons(int hover)` |
-| `dock_pending_active` | function | `kernel/vga_fb.c:4943` | `int dock_pending_active(void)` |
-| `draw_scrollbar` | function | `kernel/vga_fb.c:3376` | `static void draw_scrollbar(void)` |
-| `draw_speaker_icon` | function | `kernel/vga_fb.c:3151` | `static void draw_speaker_icon(int x, int y, uint8_t color)` |
-| `draw_title_win` | function | `kernel/vga_fb.c:3087` | `static void draw_title_win(int idx, int focused)` |
-| `escapes` | function | `kernel/vga_fb.c:3542` | `* swallowing them here keeps the escapes (which the serial side needs)      * from printing as li...` |
-| `fb_bytes_per_pixel` | function | `kernel/vga_fb.c:125` | `int fb_bytes_per_pixel(void)` |
-| `fb_compose_begin` | function | `kernel/vga_fb.c:235` | `static int fb_compose_begin(void)` |
-| `fb_compose_end` | function | `kernel/vga_fb.c:248` | `static void fb_compose_end(int owner)` |
-| `fb_copy_bytes` | function | `kernel/vga_fb.c:159` | `static void fb_copy_bytes(volatile void *dst, const volatile void *src, unsigned long n)` |
-| `fb_fill_run` | function | `kernel/vga_fb.c:1970` | `static void fb_fill_run(int x, int y, int n, unsigned long px)` |
-| `fb_fill_u32` | function | `kernel/vga_fb.c:177` | `static void fb_fill_u32(volatile void *dst, unsigned int v, unsigned long n)` |
-| `fb_frame_bytes` | function | `kernel/vga_fb.c:191` | `static unsigned long fb_frame_bytes(void)` |
-| `fb_glyph` | function | `kernel/vga_fb.c:2058` | `static const uint8_t *fb_glyph(unsigned char c)` |
-| `fb_pack_idx` | function | `kernel/vga_fb.c:1853` | `static unsigned long fb_pack_idx(unsigned idx)` |
-| `fb_present_shadow` | function | `kernel/vga_fb.c:221` | `static void fb_present_shadow(void)` |
-| `fb_read_packed` | function | `kernel/vga_fb.c:1889` | `unsigned long fb_read_packed(int x, int y)` |
-| `fb_read_row_packed` | function | `kernel/vga_fb.c:1948` | `void fb_read_row_packed(int x, int y, unsigned int *dst, int n)` |
-| `fb_shadow_ready` | function | `kernel/vga_fb.c:197` | `static int fb_shadow_ready(void)` |
-| `fb_write_packed` | function | `kernel/vga_fb.c:1869` | `void fb_write_packed(int x, int y, unsigned long rgb)` |
-| `fb_write_row_packed` | function | `kernel/vga_fb.c:1918` | `void fb_write_row_packed(int x, int y, const unsigned int *src, int n)` |
-| `first` | function | `kernel/vga_fb.c:514` | `* screen ever showing it whole first (the old flash-then-melt). */ static unsigned int *fx_start_...` |
-| `flag` | function | `kernel/vga_fb.c:608` | `* is the minimized flag (the program keeps running, nothing composites);` |
-| `from` | function | `kernel/vga_fb.c:4119` | `* leaving returns to the view it came from (floating or tiled). Returns  * 0 on success, -1 witho...` |
-| `fx_plan_burn` | function | `kernel/vga_fb.c:496` | `static void fx_plan_burn(int x, int y, int w, int h)` |
-| `fx_plan_genie` | function | `kernel/vga_fb.c:502` | `static void fx_plan_genie(int x, int y, int w, int h, int tx, int ty, int reverse)` |
-| `gfx_animate` | function | `kernel/vga_fb.c:4021` | `static void gfx_animate(const wm_gfxview_rect_t *from, const wm_gfxview_rect_t *to,              ...` |
-| `gfx_compose` | function | `kernel/vga_fb.c:2940` | `static void gfx_compose(const volatile uint8_t *src, int kind, int sw, int sh,                   ...` |
-| `gfx_covers_screen` | function | `kernel/vga_fb.c:656` | `static int gfx_covers_screen(void)` |
-| `gfx_cursor_follow_idle` | function | `kernel/vga_fb.c:3024` | `static void gfx_cursor_follow_idle(void)` |
-| `gfx_drop_focus` | function | `kernel/vga_fb.c:4108` | `static void gfx_drop_focus(int source)` |
-| `gfx_float_frame` | function | `kernel/vga_fb.c:834` | `static int gfx_float_frame(wm_gfxview_rect_t *out)` |
-| `gfx_keep_save` | function | `kernel/vga_fb.c:662` | `static void gfx_keep_save(const volatile uint8_t *src, int kind, int sw, int sh)` |
-| `gfx_letterbox` | function | `kernel/vga_fb.c:2907` | `static void gfx_letterbox(const wm_gfxview_t *v)` |
-| `gfx_present` | function | `kernel/vga_fb.c:3008` | `static void gfx_present(const volatile uint8_t *bb, int kind, int sw, int sh)` |
-| `gfx_prog_icon` | function | `kernel/vga_fb.c:737` | `static const uint8_t *gfx_prog_icon(void)` |
-| `gfx_snap` | function | `kernel/vga_fb.c:4274` | `static void gfx_snap(int zone)` |
-| `gfx_task_icon` | function | `kernel/vga_fb.c:5190` | `static const uint8_t *gfx_task_icon(void)` |
-| `gfx_taskbar_rect` | function | `kernel/vga_fb.c:4071` | `static void gfx_taskbar_rect(wm_gfxview_rect_t *r)` |
-| `gfx_title` | function | `kernel/vga_fb.c:2926` | `static void gfx_title(const wm_gfxview_t *v)` |
-| `gfx_transition` | function | `kernel/vga_fb.c:1059` | `static void gfx_transition(const wm_gfxview_rect_t *from, int from_titled);` |
-| `gfx_view_cfg` | function | `kernel/vga_fb.c:647` | `static wm_gfxview_config_t gfx_view_cfg(void)` |
-| `gfx_view_for` | function | `kernel/vga_fb.c:808` | `static int gfx_view_for(int sw, int sh, wm_gfxview_t *v)` |
-| `gfx_view_in_rect` | function | `kernel/vga_fb.c:4002` | `static void gfx_view_in_rect(const wm_gfxview_rect_t *r, int titled, wm_gfxview_t *v)` |
-| `gfx_view_publish` | function | `kernel/vga_fb.c:820` | `static void gfx_view_publish(const wm_gfxview_t *v)` |
-| `icon_decode` | function | `kernel/vga_fb.c:4651` | `static const uint8_t *icon_decode(const char *path)` |
-| `icon_embedded` | function | `kernel/vga_fb.c:4631` | `static const uint8_t *icon_embedded(const char *name)` |
-| `icon_embedded_rgba` | function | `kernel/vga_fb.c:4685` | `static const uint8_t *icon_embedded_rgba(const uint8_t *idx)` |
-| `icon_nearest` | function | `kernel/vga_fb.c:4615` | `static int icon_nearest(int r, int g, int b)` |
-| `jelly_advance` | function | `kernel/vga_fb.c:3853` | `static void jelly_advance(void)` |
-| `jelly_arm` | function | `kernel/vga_fb.c:3727` | `static void jelly_arm(void)` |
-| `jelly_begin` | function | `kernel/vga_fb.c:3675` | `static void jelly_begin(int kind, int gx, int gy)` |
-| `jelly_cancel` | function | `kernel/vga_fb.c:3666` | `static void jelly_cancel(void)` |
-| `jelly_kick` | function | `kernel/vga_fb.c:3710` | `static void jelly_kick(int mx, int my)` |
-| `jelly_live` | function | `kernel/vga_fb.c:3719` | `static int jelly_live(void)` |
-| `jelly_present` | function | `kernel/vga_fb.c:3818` | `static void jelly_present(void)` |
-| `jelly_put_row` | function | `kernel/vga_fb.c:3763` | `static void jelly_put_row(int x, int y, const unsigned int *src, int n)` |
+| `TTY_LINE_MAX` | macro | `headers/tty.h:13` | `#define TTY_LINE_MAX` |
+| `TTY_NCCS` | macro | `headers/tty.h:12` | `#define TTY_NCCS` |
+| `TTY_SIGINT` | macro | `headers/tty.h:20` | `#define TTY_SIGINT` |
+| `TTY_SIGQUIT` | macro | `headers/tty.h:21` | `#define TTY_SIGQUIT` |
+| `TTY_SIGTSTP` | macro | `headers/tty.h:22` | `#define TTY_SIGTSTP` |
+| `TTY_VEOF` | macro | `headers/tty.h:36` | `#define TTY_VEOF` |
+| `TTY_VEOL` | macro | `headers/tty.h:42` | `#define TTY_VEOL` |
+| `TTY_VERASE` | macro | `headers/tty.h:34` | `#define TTY_VERASE` |
+| `TTY_VINTR` | macro | `headers/tty.h:32` | `#define TTY_VINTR` |
+| `TTY_VKILL` | macro | `headers/tty.h:35` | `#define TTY_VKILL` |
+| `TTY_VMIN` | macro | `headers/tty.h:38` | `#define TTY_VMIN` |
+| `TTY_VQUIT` | macro | `headers/tty.h:33` | `#define TTY_VQUIT` |
+| `TTY_VSTART` | macro | `headers/tty.h:39` | `#define TTY_VSTART` |
+| `TTY_VSTOP` | macro | `headers/tty.h:40` | `#define TTY_VSTOP` |
+| `TTY_VSUSP` | macro | `headers/tty.h:41` | `#define TTY_VSUSP` |
+| `TTY_VTIME` | macro | `headers/tty.h:37` | `#define TTY_VTIME` |
+| `TTY_VWERASE` | macro | `headers/tty.h:43` | `#define TTY_VWERASE` |
+| `console_tty` | variable | `headers/tty.h:64` | `extern tty_t console_tty;` |
+| `iflag` | type_alias | `headers/tty.h:44` | `typedef struct tty { unsigned iflag;` |
+| `programs` | function | `headers/tty.h:6` | `* programs (glibc, libc-less ones with raw syscalls) share one ABI: * [0..3] c_iflag [4..7] c_oflag [8..11] c_cflag...` |
+| `tty` | struct | `headers/tty.h:45` | `` |
+| `tty_eof` | function | `headers/tty.h:71` | `int tty_eof(tty_t *t);` |
+| `tty_feed` | function | `headers/tty.h:68` | `void tty_feed(tty_t *t, int c);` |
+| `tty_get_attrs` | function | `headers/tty.h:72` | `int tty_get_attrs(const tty_t *t, unsigned char *out);` |
+| `tty_init` | function | `headers/tty.h:66` | `void tty_init(tty_t *t, void (*putc)(int));` |
+| `tty_ready` | function | `headers/tty.h:69` | `unsigned tty_ready(const tty_t *t);` |
+| `tty_reset_input` | function | `headers/tty.h:67` | `void tty_reset_input(tty_t *t);` |
+| `tty_set_attrs` | function | `headers/tty.h:73` | `int tty_set_attrs(tty_t *t, const unsigned char *in);` |
+| `tty_take` | function | `headers/tty.h:70` | `unsigned tty_take(tty_t *t, char *buf, unsigned n);` |
+| `TERM_FONT_H` | macro | `headers/ui_font.h:15` | `#define TERM_FONT_H` |
+| `TERM_FONT_PATH` | macro | `headers/ui_font.h:13` | `#define TERM_FONT_PATH` |
+| `TERM_FONT_W` | macro | `headers/ui_font.h:14` | `#define TERM_FONT_W` |
+| `UI_FONT_ASCII_FIRST` | macro | `headers/ui_font.h:20` | `#define UI_FONT_ASCII_FIRST` |
+| `UI_FONT_GLYPH_REC` | macro | `headers/ui_font.h:18` | `#define UI_FONT_GLYPH_REC` |
+| `UI_FONT_H` | macro | `headers/ui_font.h:9` | `#define UI_FONT_H` |
+| `UI_FONT_HEADER` | macro | `headers/ui_font.h:17` | `#define UI_FONT_HEADER` |
+| `UI_FONT_LATIN_FIRST` | macro | `headers/ui_font.h:21` | `#define UI_FONT_LATIN_FIRST` |
+| `UI_FONT_MAX_BYTES` | macro | `headers/ui_font.h:16` | `#define UI_FONT_MAX_BYTES` |
+| `UI_FONT_MAX_CELL` | macro | `headers/ui_font.h:19` | `#define UI_FONT_MAX_CELL` |
+| `UI_FONT_PATH` | macro | `headers/ui_font.h:11` | `#define UI_FONT_PATH` |
+| `term_font_glyph` | function | `headers/ui_font.h:95` | `const unsigned char *term_font_glyph(unsigned long cp);` |
+| `ui_font_glyph` | function | `headers/ui_font.h:67` | `static inline const unsigned char *ui_font_glyph(const ui_font_t *f, unsigned long cp, unsigned *...` |
+| `ui_font_is_cell` | function | `headers/ui_font.h:85` | `static inline int ui_font_is_cell(const ui_font_t *f, unsigned w, unsigned h)` |
+| `ui_font_parse` | function | `headers/ui_font.h:42` | `static inline int ui_font_parse(const unsigned char *blob, unsigned long len, ui_font_t *f)` |
+| `ui_font_t` | struct | `headers/ui_font.h:24` | `` |
+| `ui_font_u16` | function | `headers/ui_font.h:33` | `static inline unsigned ui_font_u16(const unsigned char *p)` |
+| `ui_font_u32` | function | `headers/ui_font.h:36` | `static inline unsigned ui_font_u32(const unsigned char *p)` |
+| `ui_text` | function | `headers/ui_font.h:103` | `int ui_text(int x, int y, int max_w, const char *s, unsigned long rgb);` |
+| `ui_text_height` | function | `headers/ui_font.h:98` | `int ui_text_height(void);` |
+| `ui_text_width` | function | `headers/ui_font.h:100` | `int ui_text_width(const char *s);` |
+| `COL_BG` | macro | `headers/vga_fb.h:125` | `#define COL_BG` |
+| `COL_BLACK` | macro | `headers/vga_fb.h:124` | `#define COL_BLACK` |
+| `COL_BORDER` | macro | `headers/vga_fb.h:133` | `#define COL_BORDER` |
+| `COL_HIGHLIGHT` | macro | `headers/vga_fb.h:136` | `#define COL_HIGHLIGHT` |
+| `COL_SCROLLBAR` | macro | `headers/vga_fb.h:137` | `#define COL_SCROLLBAR` |
+| `COL_SCROLL_THUMB` | macro | `headers/vga_fb.h:138` | `#define COL_SCROLL_THUMB` |
+| `COL_SHADOW` | macro | `headers/vga_fb.h:135` | `#define COL_SHADOW` |
+| `COL_TASKBAR` | macro | `headers/vga_fb.h:126` | `#define COL_TASKBAR` |
+| `COL_TASKBAR_TXT` | macro | `headers/vga_fb.h:127` | `#define COL_TASKBAR_TXT` |
+| `COL_TERMINAL` | macro | `headers/vga_fb.h:130` | `#define COL_TERMINAL` |
+| `COL_TERM_CUR` | macro | `headers/vga_fb.h:132` | `#define COL_TERM_CUR` |
+| `COL_TERM_TXT` | macro | `headers/vga_fb.h:131` | `#define COL_TERM_TXT` |
+| `COL_TITLEBAR` | macro | `headers/vga_fb.h:128` | `#define COL_TITLEBAR` |
+| `COL_TITLE_TXT` | macro | `headers/vga_fb.h:129` | `#define COL_TITLE_TXT` |
+| `COL_WHITE` | macro | `headers/vga_fb.h:134` | `#define COL_WHITE` |
+| `DESK_RESERVED_H` | macro | `headers/vga_fb.h:166` | `#define DESK_RESERVED_H` |
+| `DOOM_BACKBUF_ADDR` | macro | `headers/vga_fb.h:63` | `#define DOOM_BACKBUF_ADDR` |
+| `DOOM_H` | macro | `headers/vga_fb.h:62` | `#define DOOM_H` |
+| `DOOM_W` | macro | `headers/vga_fb.h:61` | `#define DOOM_W` |
+| `FB_ADDR` | macro | `headers/vga_fb.h:23` | `#define FB_ADDR` |
+| `FB_LEGACY_BYTES` | macro | `headers/vga_fb.h:30` | `#define FB_LEGACY_BYTES` |
+| `FB_LEGACY_END` | macro | `headers/vga_fb.h:29` | `#define FB_LEGACY_END` |
+| `FB_USER_MAX_BYTES` | macro | `headers/vga_fb.h:26` | `#define FB_USER_MAX_BYTES` |
+| `FONT_H` | macro | `headers/vga_fb.h:152` | `#define FONT_H` |
+| `FONT_W` | macro | `headers/vga_fb.h:151` | `#define FONT_W` |
+| `GFX_TITLE_DEFAULT` | macro | `headers/vga_fb.h:67` | `#define GFX_TITLE_DEFAULT` |
+| `GFX_XRGB_ADDR` | macro | `headers/vga_fb.h:93` | `#define GFX_XRGB_ADDR` |
+| `GFX_XRGB_MAX_BYTES` | macro | `headers/vga_fb.h:94` | `#define GFX_XRGB_MAX_BYTES` |
+| `NK_BACKBUF_ADDR` | macro | `headers/vga_fb.h:84` | `#define NK_BACKBUF_ADDR` |
+| `NK_H` | macro | `headers/vga_fb.h:83` | `#define NK_H` |
+| `NK_RGB_ADDR` | macro | `headers/vga_fb.h:88` | `#define NK_RGB_ADDR` |
+| `NK_RGB_BYTES` | macro | `headers/vga_fb.h:89` | `#define NK_RGB_BYTES` |
+| `NK_W` | macro | `headers/vga_fb.h:82` | `#define NK_W` |
+| `SB_LINE_MAX` | macro | `headers/vga_fb.h:229` | `#define SB_LINE_MAX` |
+| `SB_MAX_LINES` | macro | `headers/vga_fb.h:228` | `#define SB_MAX_LINES` |
+| `SCROLLBAR_PAD` | macro | `headers/vga_fb.h:195` | `#define SCROLLBAR_PAD` |
+| `SCROLLBAR_W` | macro | `headers/vga_fb.h:194` | `#define SCROLLBAR_W` |
+| `SYS_DOOM_FRAME` | function | `headers/vga_fb.h:59` | `* and calls SYS_DOOM_FRAME (211) to have the kernel composite it onto the * desktop at its native resolution, so the...` |
+| `SYS_NK_FRAME` | function | `headers/vga_fb.h:78` | `* SYS_NK_FRAME (220);` |
+| `TASKBAR_BTN_W` | macro | `headers/vga_fb.h:175` | `#define TASKBAR_BTN_W` |
+| `TASKBAR_CLOCK_CH` | macro | `headers/vga_fb.h:171` | `#define TASKBAR_CLOCK_CH` |
+| `TASKBAR_H` | macro | `headers/vga_fb.h:164` | `#define TASKBAR_H` |
+| `TASKBAR_ICON_W` | macro | `headers/vga_fb.h:174` | `#define TASKBAR_ICON_W` |
+| `TASKBAR_KBD_CH` | macro | `headers/vga_fb.h:177` | `#define TASKBAR_KBD_CH` |
+| `TASKBAR_KBD_W` | macro | `headers/vga_fb.h:178` | `#define TASKBAR_KBD_W` |
+| `TASKBAR_LOGO` | macro | `headers/vga_fb.h:167` | `#define TASKBAR_LOGO` |
+| `TASKBAR_PAD` | macro | `headers/vga_fb.h:170` | `#define TASKBAR_PAD` |
+| `TASKBAR_START_PAD` | macro | `headers/vga_fb.h:168` | `#define TASKBAR_START_PAD` |
+| `TASKBAR_START_TEXT` | macro | `headers/vga_fb.h:169` | `#define TASKBAR_START_TEXT` |
+| `TASKBAR_THEME_CH` | macro | `headers/vga_fb.h:180` | `#define TASKBAR_THEME_CH` |
+| `TASKBAR_THEME_W` | macro | `headers/vga_fb.h:181` | `#define TASKBAR_THEME_W` |
+| `TASKBAR_VOL_CH` | macro | `headers/vga_fb.h:172` | `#define TASKBAR_VOL_CH` |
+| `TASKBAR_VOL_STEP` | macro | `headers/vga_fb.h:173` | `#define TASKBAR_VOL_STEP` |
+| `TERM_MAX_COLS` | macro | `headers/vga_fb.h:160` | `#define TERM_MAX_COLS` |
+| `TERM_MAX_ROWS` | macro | `headers/vga_fb.h:161` | `#define TERM_MAX_ROWS` |
+| `THEME_DIR` | macro | `headers/vga_fb.h:147` | `#define THEME_DIR` |
+| `TILING_BOTTOM` | macro | `headers/vga_fb.h:187` | `#define TILING_BOTTOM` |
+| `TILING_BOTTOM_LEFT` | macro | `headers/vga_fb.h:190` | `#define TILING_BOTTOM_LEFT` |
+| `TILING_BOTTOM_RIGHT` | macro | `headers/vga_fb.h:191` | `#define TILING_BOTTOM_RIGHT` |
+| `TILING_LEFT` | macro | `headers/vga_fb.h:184` | `#define TILING_LEFT` |
+| `TILING_RIGHT` | macro | `headers/vga_fb.h:185` | `#define TILING_RIGHT` |
+| `TILING_TOP` | macro | `headers/vga_fb.h:186` | `#define TILING_TOP` |
+| `TILING_TOP_LEFT` | macro | `headers/vga_fb.h:188` | `#define TILING_TOP_LEFT` |
+| `TILING_TOP_RIGHT` | macro | `headers/vga_fb.h:189` | `#define TILING_TOP_RIGHT` |
+| `TITLE_H` | macro | `headers/vga_fb.h:154` | `#define TITLE_H` |
+| `TITLE_PAD` | macro | `headers/vga_fb.h:155` | `#define TITLE_PAD` |
+| `VGA_FB_H` | macro | `headers/vga_fb.h:2` | `#define VGA_FB_H` |
+| `WALLPAPER_DIR` | macro | `headers/vga_fb.h:145` | `#define WALLPAPER_DIR` |
+| `WALLPAPER_NAME` | macro | `headers/vga_fb.h:146` | `#define WALLPAPER_NAME` |
+| `WALL_PAL_BASE` | macro | `headers/vga_fb.h:148` | `#define WALL_PAL_BASE` |
+| `WALL_PAL_SIZE` | macro | `headers/vga_fb.h:149` | `#define WALL_PAL_SIZE` |
+| `WM_BTN_CLOSE` | macro | `headers/vga_fb.h:208` | `#define WM_BTN_CLOSE` |
+| `WM_BTN_DOT` | macro | `headers/vga_fb.h:204` | `#define WM_BTN_DOT` |
+| `WM_BTN_GLYPH` | macro | `headers/vga_fb.h:205` | `#define WM_BTN_GLYPH` |
+| `WM_BTN_H` | macro | `headers/vga_fb.h:201` | `#define WM_BTN_H` |
+| `WM_BTN_MAX` | macro | `headers/vga_fb.h:207` | `#define WM_BTN_MAX` |
+| `WM_BTN_MIN` | macro | `headers/vga_fb.h:206` | `#define WM_BTN_MIN` |
+| `WM_BTN_PAD` | macro | `headers/vga_fb.h:202` | `#define WM_BTN_PAD` |
+| `WM_BTN_W` | macro | `headers/vga_fb.h:200` | `#define WM_BTN_W` |
+| `WM_FOCUS_GFX` | macro | `headers/vga_fb.h:289` | `#define WM_FOCUS_GFX` |
+| `below` | function | `headers/vga_fb.h:141` | `* file below (800x600 RGB PNG on the ramdisk, produced by * tools/gen_desktop_pngs.py) is decoded once per boot via...` |
+| `chrome_blur_counts` | function | `headers/vga_fb.h:335` | `void chrome_blur_counts(int *active, unsigned long *panels);` |
+| `dock_bounce_counts` | function | `headers/vga_fb.h:327` | `void dock_bounce_counts(unsigned long *kicks, unsigned long *paints);` |
+| `dock_click_count` | function | `headers/vga_fb.h:328` | `void dock_click_count(unsigned long *edges);` |
+| `dock_mag_counts` | function | `headers/vga_fb.h:332` | `void dock_mag_counts(int *level, unsigned long *paints);` |
+| `dock_pending_active` | function | `headers/vga_fb.h:329` | `int dock_pending_active(void);` |
+| `fb_bpp` | variable | `headers/vga_fb.h:41` | `extern int fb_bpp;` |
+| `fb_bytes_per_pixel` | function | `headers/vga_fb.h:45` | `int fb_bytes_per_pixel(void);` |
+| `fb_height` | variable | `headers/vga_fb.h:39` | `extern int fb_height;` |
+| `fb_phys_base` | variable | `headers/vga_fb.h:42` | `extern unsigned long fb_phys_base;` |
+| `fb_pitch` | variable | `headers/vga_fb.h:40` | `extern int fb_pitch;` |
+| `fb_read_packed` | function | `headers/vga_fb.h:260` | `unsigned long fb_read_packed(int x, int y);` |
+| `fb_read_row_packed` | function | `headers/vga_fb.h:285` | `void fb_read_row_packed(int x, int y, unsigned int *dst, int n);` |
+| `fb_user_bytes` | function | `headers/vga_fb.h:31` | `unsigned long fb_user_bytes(void);` |
+| `fb_va` | variable | `headers/vga_fb.h:22` | `extern volatile uint8_t *fb_va;` |
+| `fb_width` | variable | `headers/vga_fb.h:38` | `extern int fb_width;` |
+| `fb_write_packed` | function | `headers/vga_fb.h:261` | `void fb_write_packed(int x, int y, unsigned long rgb);` |
+| `fb_write_row_packed` | function | `headers/vga_fb.h:284` | `void fb_write_row_packed(int x, int y, const unsigned int *src, int n);` |
+| `fx_burns_completed` | variable | `headers/vga_fb.h:358` | `extern unsigned long fx_burns_completed;` |
+| `fx_genies_completed` | variable | `headers/vga_fb.h:359` | `extern unsigned long fx_genies_completed;` |
+| `fx_melts_completed` | variable | `headers/vga_fb.h:357` | `extern unsigned long fx_melts_completed;` |
+| `gfx_frames_composited` | variable | `headers/vga_fb.h:74` | `extern unsigned long gfx_frames_composited;` |
+| `gfx_win_title` | variable | `headers/vga_fb.h:65` | `extern const char *gfx_win_title;` |
+| `gfx_xrgb_bytes` | variable | `headers/vga_fb.h:95` | `extern unsigned long gfx_xrgb_bytes;` |
+| `mouse_state` | variable | `headers/vga_fb.h:222` | `extern mouse_state_t mouse_state;` |
+| `mouse_state_t` | struct | `headers/vga_fb.h:214` | `` |
+| `nk_win_y` | variable | `headers/vga_fb.h:121` | `extern int nk_win_x, nk_win_y;` |
+| `painted` | function | `headers/vga_fb.h:250` | `* waiting to be painted (now 0: and it is time to). flush: paint it. Outside * vga_fb.c use console_flush, which...` |
+| `pixels` | function | `headers/vga_fb.h:339` | `* are heap buffers of packed pixels (fb_read_packed order), 0 on OOM or a * degenerate rect. A disabled effect or a...` |
+| `term_clear` | function | `headers/vga_fb.h:255` | `void term_clear(void);` |
+| `term_rows` | variable | `headers/vga_fb.h:211` | `extern int term_x, term_y, term_cols, term_rows;` |
+| `vga_fb_active` | variable | `headers/vga_fb.h:368` | `extern int vga_fb_active;` |
+| `vga_fb_blit_nk_rgb_window` | function | `headers/vga_fb.h:118` | `void vga_fb_blit_nk_rgb_window(void);` |
+| `vga_fb_blit_nk_window` | function | `headers/vga_fb.h:117` | `void vga_fb_blit_nk_window(void);` |
+| `vga_fb_blit_xrgb_window` | function | `headers/vga_fb.h:101` | `int vga_fb_blit_xrgb_window(long w, long h);` |
+| `vga_fb_boot_config` | function | `headers/vga_fb.h:55` | `void vga_fb_boot_config(void);` |
+| `vga_fb_card_show` | function | `headers/vga_fb.h:387` | `void vga_fb_card_show(int on);` |
+| `vga_fb_card_shown` | function | `headers/vga_fb.h:386` | `int vga_fb_card_shown(void);` |
+| `vga_fb_char` | function | `headers/vga_fb.h:246` | `void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg);` |
+| `vga_fb_clamp_mode` | function | `headers/vga_fb.h:37` | `void vga_fb_clamp_mode(void);` |
+| `vga_fb_clear` | function | `headers/vga_fb.h:240` | `void vga_fb_clear(void);` |
+| `vga_fb_close_active` | function | `headers/vga_fb.h:286` | `int vga_fb_close_active(void);` |
+| `vga_fb_dock_show` | function | `headers/vga_fb.h:383` | `void vga_fb_dock_show(int on);` |
+| `vga_fb_dock_shown` | function | `headers/vga_fb.h:382` | `int vga_fb_dock_shown(void);` |
+| `vga_fb_draw_desktop` | function | `headers/vga_fb.h:262` | `void vga_fb_draw_desktop(void);` |
+| `vga_fb_focus_event` | function | `headers/vga_fb.h:295` | `const wm_notify_event_t *vga_fb_focus_event(void);` |
+| `vga_fb_focus_get` | function | `headers/vga_fb.h:292` | `int vga_fb_focus_get(void);` |
+| `vga_fb_focus_id` | function | `headers/vga_fb.h:291` | `int vga_fb_focus_id(int id);` |
+| `vga_fb_focus_next` | function | `headers/vga_fb.h:290` | `void vga_fb_focus_next(void);` |
+| `vga_fb_focus_report` | function | `headers/vga_fb.h:296` | `void vga_fb_focus_report(int before, int source);` |
+| `vga_fb_gfx_area` | function | `headers/vga_fb.h:104` | `void vga_fb_gfx_area(int *w, int *h);` |
+| `vga_fb_gfx_map_mouse` | function | `headers/vga_fb.h:282` | `void vga_fb_gfx_map_mouse(int *x, int *y);` |
+| `vga_fb_gfx_origin` | function | `headers/vga_fb.h:281` | `void vga_fb_gfx_origin(int *x, int *y);` |
+| `vga_fb_gfx_set_fullscreen` | function | `headers/vga_fb.h:278` | `int vga_fb_gfx_set_fullscreen(int on);` |
+| `vga_fb_gfx_set_hidden` | function | `headers/vga_fb.h:279` | `int vga_fb_gfx_set_hidden(int hide);` |
+| `vga_fb_gfx_view_name` | function | `headers/vga_fb.h:280` | `const char *vga_fb_gfx_view_name(void);` |
+| `vga_fb_glyph` | function | `headers/vga_fb.h:371` | `const unsigned char *vga_fb_glyph(unsigned long cp);` |
+| `vga_fb_hide_text_cursor` | function | `headers/vga_fb.h:257` | `void vga_fb_hide_text_cursor(void);` |
+| `vga_fb_history_page` | function | `headers/vga_fb.h:239` | `void vga_fb_history_page(int dir);` |
+| `vga_fb_icon` | function | `headers/vga_fb.h:374` | `const unsigned char *vga_fb_icon(const char *path);` |
+| `vga_fb_init` | function | `headers/vga_fb.h:232` | `void vga_fb_init(void);` |
+| `vga_fb_is_fullscreen` | function | `headers/vga_fb.h:270` | `int vga_fb_is_fullscreen(void);` |
+| `vga_fb_is_minimized` | function | `headers/vga_fb.h:269` | `int vga_fb_is_minimized(void);` |
+| `vga_fb_layout_cycle` | function | `headers/vga_fb.h:309` | `void vga_fb_layout_cycle(void);` |
+| `vga_fb_layout_get` | function | `headers/vga_fb.h:310` | `int vga_fb_layout_get(void);` |
+| `vga_fb_layout_name` | function | `headers/vga_fb.h:311` | `const char *vga_fb_layout_name(void);` |
+| `vga_fb_layout_set` | function | `headers/vga_fb.h:308` | `int vga_fb_layout_set(int mode);` |
+| `vga_fb_list_windows` | function | `headers/vga_fb.h:312` | `void vga_fb_list_windows(void);` |
+| `vga_fb_mouse_init` | function | `headers/vga_fb.h:324` | `void vga_fb_mouse_init(void);` |
+| `vga_fb_mouse_tick` | function | `headers/vga_fb.h:316` | `void vga_fb_mouse_tick(void);` |
+| `vga_fb_move_terminal` | function | `headers/vga_fb.h:264` | `void vga_fb_move_terminal(int dx, int dy);` |
+| `vga_fb_nterms_get` | function | `headers/vga_fb.h:304` | `int vga_fb_nterms_get(void);` |
+| `vga_fb_overlay_paint` | function | `headers/vga_fb.h:377` | `void vga_fb_overlay_paint(int x, int y, int w, int h, void (*paint)(void));` |
+| `vga_fb_pixel` | function | `headers/vga_fb.h:241` | `void vga_fb_pixel(int x, int y, uint8_t color);` |
+| `vga_fb_pixel_rgb` | function | `headers/vga_fb.h:244` | `void vga_fb_pixel_rgb(int x, int y, uint8_t r, uint8_t g, uint8_t b);` |
+| `vga_fb_poll_tick` | function | `headers/vga_fb.h:323` | `void vga_fb_poll_tick(void);` |
+| `vga_fb_ps2_owner` | function | `headers/vga_fb.h:303` | `int vga_fb_ps2_owner(int pid);` |
+| `vga_fb_putc_term` | function | `headers/vga_fb.h:248` | `void vga_fb_putc_term(char c);` |
+| `vga_fb_puts_term` | function | `headers/vga_fb.h:254` | `void vga_fb_puts_term(const char *s);` |
+| `vga_fb_read_rgb` | function | `headers/vga_fb.h:49` | `unsigned long vga_fb_read_rgb(int x, int y);` |
+| `vga_fb_rect` | function | `headers/vga_fb.h:242` | `void vga_fb_rect(int x, int y, int w, int h, uint8_t color);` |
+| `vga_fb_rect_rgb` | function | `headers/vga_fb.h:245` | `void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b);` |
+| `vga_fb_reset_default` | function | `headers/vga_fb.h:267` | `void vga_fb_reset_default(void);` |
+| `vga_fb_resize` | function | `headers/vga_fb.h:266` | `void vga_fb_resize(int dcols, int drows);` |
+| `vga_fb_set_gfx_mode` | function | `headers/vga_fb.h:366` | `void vga_fb_set_gfx_mode(int on);` |
+| `vga_fb_set_gfx_palette` | function | `headers/vga_fb.h:53` | `void vga_fb_set_gfx_palette(const unsigned char *pal);` |
+| `vga_fb_set_resolution` | function | `headers/vga_fb.h:34` | `int vga_fb_set_resolution(int w, int h);` |
+| `vga_fb_snap_window` | function | `headers/vga_fb.h:265` | `void vga_fb_snap_window(int zone);` |
+| `vga_fb_str` | function | `headers/vga_fb.h:247` | `void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg);` |
+| `vga_fb_term_close_focused` | function | `headers/vga_fb.h:306` | `int vga_fb_term_close_focused(void);` |
+| `vga_fb_term_color` | function | `headers/vga_fb.h:389` | `void vga_fb_term_color(int choice);` |
+| `vga_fb_term_color_get` | function | `headers/vga_fb.h:388` | `int vga_fb_term_color_get(void);` |
+| `vga_fb_term_default` | function | `headers/vga_fb.h:390` | `void vga_fb_term_default(int cols, int rows);` |
+| `vga_fb_term_feed` | function | `headers/vga_fb.h:238` | `void vga_fb_term_feed(const char *line, int len);` |
+| `vga_fb_term_flush` | function | `headers/vga_fb.h:253` | `void vga_fb_term_flush(void);` |
+| `vga_fb_term_font` | function | `headers/vga_fb.h:392` | `void vga_fb_term_font(int small);` |
+| `vga_fb_term_font_get` | function | `headers/vga_fb.h:391` | `int vga_fb_term_font_get(void);` |
+| `vga_fb_term_ring_init` | function | `headers/vga_fb.h:237` | `void vga_fb_term_ring_init(void);` |
+| `vga_fb_term_split` | function | `headers/vga_fb.h:305` | `int vga_fb_term_split(void);` |
+| `vga_fb_text_cursor` | function | `headers/vga_fb.h:256` | `void vga_fb_text_cursor(int col);` |
+| `vga_fb_theme_name` | function | `headers/vga_fb.h:297` | `int vga_fb_theme_name(char *dst, int cap);` |
+| `vga_fb_theme_set` | function | `headers/vga_fb.h:395` | `int vga_fb_theme_set(const char *name);` |
+| `vga_fb_tile_all` | function | `headers/vga_fb.h:307` | `void vga_fb_tile_all(void);` |
+| `vga_fb_toggle_fullscreen` | function | `headers/vga_fb.h:263` | `void vga_fb_toggle_fullscreen(void);` |
+| `vga_fb_toggle_minimize` | function | `headers/vga_fb.h:268` | `void vga_fb_toggle_minimize(void);` |
+| `vga_fb_wait_tick` | function | `headers/vga_fb.h:320` | `void vga_fb_wait_tick(void);` |
+| `vga_fb_wallpaper_name` | function | `headers/vga_fb.h:393` | `const char *vga_fb_wallpaper_name(void);` |
+| `vga_fb_wallpaper_set` | function | `headers/vga_fb.h:394` | `int vga_fb_wallpaper_set(const char *name);` |
+| `vga_fb_xrgb_want` | function | `headers/vga_fb.h:98` | `unsigned long vga_fb_xrgb_want(void);` |
+| `vga_fx_burn_rect` | function | `headers/vga_fb.h:350` | `void vga_fx_burn_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb, int stride);` |
+| `vga_fx_enabled` | function | `headers/vga_fb.h:343` | `int vga_fx_enabled(void);` |
+| `vga_fx_free` | function | `headers/vga_fb.h:346` | `void vga_fx_free(unsigned int *buf);` |
+| `vga_fx_genie_rect` | function | `headers/vga_fb.h:352` | `void vga_fx_genie_rect(int wx, int wy, int ww, int wh, int tx, int ty, const unsigned int *bgb, const unsigned int...` |
+| `vga_fx_melt_from_black` | function | `headers/vga_fb.h:349` | `void vga_fx_melt_from_black(int x, int y, int w, int h, const unsigned int *newb);` |
+| `vga_fx_melt_rect` | function | `headers/vga_fb.h:347` | `void vga_fx_melt_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb);` |
+| `vga_fx_restore_rect` | function | `headers/vga_fb.h:345` | `void vga_fx_restore_rect(int x, int y, int w, int h, const unsigned int *buf);` |
+| `vga_fx_snap_rect` | function | `headers/vga_fb.h:344` | `unsigned int *vga_fx_snap_rect(int x, int y, int w, int h);` |
+| `wm_clear_close` | function | `headers/vga_fb.h:314` | `void wm_clear_close(void);` |
+| `wm_close_pending` | function | `headers/vga_fb.h:313` | `int wm_close_pending(void);` |
+| `wm_gfx_mode_active` | function | `headers/vga_fb.h:315` | `int wm_gfx_mode_active(void);` |
+| `VGA_FX_COLS_MAX` | macro | `headers/vga_fx.h:27` | `#define VGA_FX_COLS_MAX` |
+| `VGA_FX_CONFIG_DEFAULT` | macro | `headers/vga_fx.h:24` | `#define VGA_FX_CONFIG_DEFAULT` |
+| `VGA_FX_FRAME_MS` | macro | `headers/vga_fx.h:140` | `#define VGA_FX_FRAME_MS` |
+| `VGA_FX_H` | macro | `headers/vga_fx.h:13` | `#define VGA_FX_H` |
+| `VGA_FX_HEAT_MAX` | macro | `headers/vga_fx.h:146` | `#define VGA_FX_HEAT_MAX` |
+| `VGA_FX_HEAT_STEP` | macro | `headers/vga_fx.h:143` | `#define VGA_FX_HEAT_STEP` |
+| `VGA_FX_MOTION_DEFAULT` | macro | `headers/vga_fx.h:173` | `#define VGA_FX_MOTION_DEFAULT` |
+| `VGA_FX_PROG_ONE` | macro | `headers/vga_fx.h:136` | `#define VGA_FX_PROG_ONE` |
+| `longer` | function | `headers/vga_fx.h:353` | `* longer (the lag), every row follows the same smoothstep toward the  * target and narrows to gen...` |
+| `vga_fx_advance` | function | `headers/vga_fx.h:71` | `static inline int vga_fx_advance(const vga_fx_config_t *cfg, int *cols, int w, int h)` |
+| `vga_fx_burn_compose` | function | `headers/vga_fx.h:340` | `static inline unsigned int vga_fx_burn_compose(unsigned int base, int heat)` |
+| `vga_fx_burn_pixel` | function | `headers/vga_fx.h:260` | `static inline int vga_fx_burn_pixel(const vga_fx_motion_t *cfg, int thr, int prog, int *heat)` |
+| `vga_fx_burn_span` | function | `headers/vga_fx.h:230` | `static inline int vga_fx_burn_span(const vga_fx_motion_t *cfg)` |
+| `vga_fx_burn_threshold` | function | `headers/vga_fx.h:241` | `static inline int vga_fx_burn_threshold(const vga_fx_motion_t *cfg, int lx, int ly, int w, int h)` |
+| `vga_fx_clamp_rect` | function | `headers/vga_fx.h:109` | `static inline int vga_fx_clamp_rect(int *x, int *y, int *w, int *h, int fb_w, int fb_h)` |
+| `vga_fx_config_t` | struct | `headers/vga_fx.h:16` | `` |
+| `vga_fx_fire_color` | function | `headers/vga_fx.h:289` | `static inline unsigned int vga_fx_fire_color(int heat)` |
+| `vga_fx_front` | function | `headers/vga_fx.h:97` | `static inline int vga_fx_front(int col_y, int h)` |
+| `vga_fx_hash2` | function | `headers/vga_fx.h:191` | `static inline unsigned long vga_fx_hash2(int x, int y, unsigned long seed)` |
+| `vga_fx_init_cols` | function | `headers/vga_fx.h:47` | `static inline int vga_fx_init_cols(const vga_fx_config_t *cfg, int *cols, int w)` |
+| `vga_fx_mix` | function | `headers/vga_fx.h:319` | `static inline unsigned int vga_fx_mix(unsigned int a, unsigned int b, int alpha)` |
+| `vga_fx_motion_t` | struct | `headers/vga_fx.h:155` | `` |
+| `vga_fx_noise` | function | `headers/vga_fx.h:204` | `static inline int vga_fx_noise(int x, int y, int cell, unsigned long seed)` |
+| `vga_fx_rand` | function | `headers/vga_fx.h:30` | `static inline unsigned long vga_fx_rand(unsigned long *s)` |
+| `vga_fx_smooth` | function | `headers/vga_fx.h:177` | `static inline int vga_fx_smooth(int q)` |
+| `VMA_H` | macro | `headers/vma.h:2` | `#define VMA_H` |
+| `VMA_MAX` | macro | `headers/vma.h:31` | `#define VMA_MAX` |
+| `VMA_NIL` | variable | `headers/vma.h:55` | `extern vma_node_t *VMA_NIL;` |
+| `base` | type_alias | `headers/vma.h:20` | `typedef struct vma_node { unsigned long base;` |
+| `vma_ctx_alloc` | function | `headers/vma.h:90` | `vma_ctx_t *vma_ctx_alloc(void);` |
+| `vma_ctx_bind` | function | `headers/vma.h:70` | `void vma_ctx_bind(vma_ctx_t *c);` |
+| `vma_ctx_free` | function | `headers/vma.h:91` | `void vma_ctx_free(vma_ctx_t *c);` |
+| `vma_ctx_init` | function | `headers/vma.h:69` | `void vma_ctx_init(vma_ctx_t *c, vma_node_t *pool);` |
+| `vma_ctx_save` | function | `headers/vma.h:71` | `void vma_ctx_save(vma_ctx_t *c);` |
+| `vma_ctx_t` | struct | `headers/vma.h:44` | `` |
+| `vma_free_root` | variable | `headers/vma.h:57` | `extern vma_node_t *vma_free_root;` |
+| `vma_legacy` | variable | `headers/vma.h:62` | `extern vma_ctx_t vma_legacy;` |
+| `vma_live_root` | variable | `headers/vma.h:56` | `extern vma_node_t *vma_live_root;` |
+| `vma_node` | struct | `headers/vma.h:21` | `` |
+| `vma_pool` | variable | `headers/vma.h:58` | `extern vma_node_t vma_pool[VMA_MAX];` |
+| `vma_pool_n` | variable | `headers/vma.h:59` | `extern int vma_pool_n;` |
+| `vma_pool_ptr` | variable | `headers/vma.h:61` | `extern vma_node_t *vma_pool_ptr;` |
+| `vma_spare` | variable | `headers/vma.h:60` | `extern vma_node_t *vma_spare;` |
+| `vma_tree_delete` | function | `headers/vma.h:68` | `int vma_tree_delete(vma_node_t **root, unsigned long base);` |
+| `vma_tree_find` | function | `headers/vma.h:66` | `vma_node_t *vma_tree_find(vma_node_t *root, unsigned long base);` |
+| `vma_tree_find_containing` | function | `headers/vma.h:67` | `vma_node_t *vma_tree_find_containing(vma_node_t *root, unsigned long va);` |
+| `vma_tree_init` | function | `headers/vma.h:64` | `void vma_tree_init(void);` |
+| `vma_tree_insert` | function | `headers/vma.h:65` | `vma_node_t *vma_tree_insert(vma_node_t **root, unsigned long base, unsigned long len);` |
+| `vma_view_load` | function | `headers/vma.h:87` | `void vma_view_load(const vma_view_t *v);` |
+| `vma_view_save` | function | `headers/vma.h:86` | `void vma_view_save(vma_view_t *v);` |
+| `vma_view_t` | struct | `headers/vma.h:76` | `` |
+| `WM_BLUR_CHANNEL_MASK` | macro | `headers/wm_blur.h:36` | `#define WM_BLUR_CHANNEL_MASK` |
+| `WM_BLUR_CONFIG_DEFAULT` | macro | `headers/wm_blur.h:47` | `#define WM_BLUR_CONFIG_DEFAULT` |
+| `WM_BLUR_H` | macro | `headers/wm_blur.h:21` | `#define WM_BLUR_H` |
+| `WM_BLUR_PASSES_MAX` | macro | `headers/wm_blur.h:28` | `#define WM_BLUR_PASSES_MAX` |
+| `WM_BLUR_RADIUS_MAX` | macro | `headers/wm_blur.h:25` | `#define WM_BLUR_RADIUS_MAX` |
+| `WM_BLUR_RECIP_SHIFT` | macro | `headers/wm_blur.h:33` | `#define WM_BLUR_RECIP_SHIFT` |
+| `wm_blur_config_t` | struct | `headers/wm_blur.h:39` | `` |
+| `wm_blur_config_valid` | function | `headers/wm_blur.h:50` | `static inline int wm_blur_config_valid(const wm_blur_config_t *cfg)` |
+| `wm_blur_edge` | function | `headers/wm_blur.h:84` | `static inline int wm_blur_edge(int i, int n)` |
+| `wm_blur_line` | function | `headers/wm_blur.h:93` | `static inline void wm_blur_line(unsigned int *px, long stride, int n, int radius,                ...` |
+| `wm_blur_line_len` | function | `headers/wm_blur.h:58` | `static inline unsigned long wm_blur_line_len(int w, int h)` |
+| `wm_blur_recip` | function | `headers/wm_blur.h:68` | `static inline unsigned long wm_blur_recip(int win)` |
+| `WM_CHROME_ALPHA_OPAQUE` | macro | `headers/wm_chrome.h:15` | `#define WM_CHROME_ALPHA_OPAQUE` |
+| `WM_CHROME_CONFIG_DEFAULT` | macro | `headers/wm_chrome.h:35` | `#define WM_CHROME_CONFIG_DEFAULT` |
+| `WM_CHROME_H` | macro | `headers/wm_chrome.h:12` | `#define WM_CHROME_H` |
+| `WM_CHROME_RADIUS_MAX` | macro | `headers/wm_chrome.h:38` | `#define WM_CHROME_RADIUS_MAX` |
+| `by` | function | `headers/wm_chrome.h:107` | `* The shadow is the window rect shifted by (dx,dy);` |
+| `wm_chrome_blend` | function | `headers/wm_chrome.h:76` | `static inline unsigned long wm_chrome_blend(unsigned long dst, unsigned long src, int alpha)` |
+| `wm_chrome_blend_channel` | function | `headers/wm_chrome.h:67` | `static inline int wm_chrome_blend_channel(int dst, int src, int alpha)` |
+| `wm_chrome_clamp` | function | `headers/wm_chrome.h:61` | `static inline int wm_chrome_clamp(int v)` |
+| `wm_chrome_config_t` | struct | `headers/wm_chrome.h:18` | `` |
+| `wm_chrome_corner_coverage` | function | `headers/wm_chrome.h:141` | `static inline int wm_chrome_corner_coverage(int radius, int x, int y)` |
+| `wm_chrome_disc_coverage` | function | `headers/wm_chrome.h:162` | `static inline int wm_chrome_disc_coverage(int radius, int x, int y)` |
+| `wm_chrome_gradient` | function | `headers/wm_chrome.h:95` | `static inline unsigned long wm_chrome_gradient(unsigned long base, int row, int span,            ...` |
+| `wm_chrome_isqrt` | function | `headers/wm_chrome.h:41` | `static inline unsigned long wm_chrome_isqrt(unsigned long v)` |
+| `wm_chrome_shadow_alpha` | function | `headers/wm_chrome.h:110` | `static inline int wm_chrome_shadow_alpha(const wm_chrome_config_t *cfg, int px, int py,          ...` |
+| `wm_chrome_shift` | function | `headers/wm_chrome.h:85` | `static inline unsigned long wm_chrome_shift(unsigned long px, int delta)` |
+| `WM_DOCK_ALPHA_OPAQUE` | macro | `headers/wm_dock.h:34` | `#define WM_DOCK_ALPHA_OPAQUE` |
+| `WM_DOCK_FRAC_ONE` | macro | `headers/wm_dock.h:31` | `#define WM_DOCK_FRAC_ONE` |
+| `WM_DOCK_H` | macro | `headers/wm_dock.h:18` | `#define WM_DOCK_H` |
+| `WM_DOCK_LEVEL_ONE` | macro | `headers/wm_dock.h:21` | `#define WM_DOCK_LEVEL_ONE` |
+| `WM_DOCK_REACH_MAX` | macro | `headers/wm_dock.h:25` | `#define WM_DOCK_REACH_MAX` |
+| `WM_DOCK_SIZE_MAX` | macro | `headers/wm_dock.h:28` | `#define WM_DOCK_SIZE_MAX` |
+| `wm_dock_abs` | function | `headers/wm_dock.h:46` | `static inline long wm_dock_abs(long v)` |
+| `wm_dock_config_t` | struct | `headers/wm_dock.h:39` | `` |
+| `wm_dock_level` | function | `headers/wm_dock.h:61` | `static inline int wm_dock_level(int from, int rising, unsigned long elapsed,                     ...` |
+| `wm_dock_level_clamp` | function | `headers/wm_dock.h:52` | `static inline int wm_dock_level_clamp(long level)` |
+| `wm_dock_mag_size` | function | `headers/wm_dock.h:78` | `static inline int wm_dock_mag_size(const wm_dock_config_t *cfg, long dist, int level)` |
+| `wm_dock_sample` | function | `headers/wm_dock.h:120` | `static inline unsigned long wm_dock_sample(const unsigned char *rgba, int sw, int sh,            ...` |
+| `wm_dock_src_coord` | function | `headers/wm_dock.h:104` | `static inline long wm_dock_src_coord(int o, int d, int s)` |
+| `WM_COMBOS_N` | macro | `headers/wm_events.h:198` | `#define WM_COMBOS_N` |
+| `WM_EVENTS_H` | macro | `headers/wm_events.h:11` | `#define WM_EVENTS_H` |
+| `WM_EVENT_CONFIG_DEFAULT` | macro | `headers/wm_events.h:49` | `#define WM_EVENT_CONFIG_DEFAULT` |
+| `WM_PATH_COOKED` | macro | `headers/wm_events.h:138` | `#define WM_PATH_COOKED` |
+| `WM_PATH_RAW` | macro | `headers/wm_events.h:139` | `#define WM_PATH_RAW` |
+| `WM_SC_DOWN` | macro | `headers/wm_events.h:121` | `#define WM_SC_DOWN` |
+| `WM_SC_END` | macro | `headers/wm_events.h:125` | `#define WM_SC_END` |
+| `WM_SC_ENTER` | macro | `headers/wm_events.h:111` | `#define WM_SC_ENTER` |
+| `WM_SC_EQUAL` | macro | `headers/wm_events.h:113` | `#define WM_SC_EQUAL` |
+| `WM_SC_HOME` | macro | `headers/wm_events.h:124` | `#define WM_SC_HOME` |
+| `WM_SC_LBRACKET` | macro | `headers/wm_events.h:116` | `#define WM_SC_LBRACKET` |
+| `WM_SC_LEFT` | macro | `headers/wm_events.h:122` | `#define WM_SC_LEFT` |
+| `WM_SC_M` | macro | `headers/wm_events.h:118` | `#define WM_SC_M` |
+| `WM_SC_MINUS` | macro | `headers/wm_events.h:112` | `#define WM_SC_MINUS` |
+| `WM_SC_Q` | macro | `headers/wm_events.h:115` | `#define WM_SC_Q` |
+| `WM_SC_RBRACKET` | macro | `headers/wm_events.h:117` | `#define WM_SC_RBRACKET` |
+| `WM_SC_RIGHT` | macro | `headers/wm_events.h:123` | `#define WM_SC_RIGHT` |
+| `WM_SC_TAB` | macro | `headers/wm_events.h:110` | `#define WM_SC_TAB` |
+| `WM_SC_UP` | macro | `headers/wm_events.h:120` | `#define WM_SC_UP` |
+| `WM_SC_X` | macro | `headers/wm_events.h:119` | `#define WM_SC_X` |
+| `WM_SC_ZERO` | macro | `headers/wm_events.h:114` | `#define WM_SC_ZERO` |
+| `WM_SNAP_BOTTOM` | macro | `headers/wm_events.h:131` | `#define WM_SNAP_BOTTOM` |
+| `WM_SNAP_BOTTOM_LEFT` | macro | `headers/wm_events.h:134` | `#define WM_SNAP_BOTTOM_LEFT` |
+| `WM_SNAP_BOTTOM_RIGHT` | macro | `headers/wm_events.h:135` | `#define WM_SNAP_BOTTOM_RIGHT` |
+| `WM_SNAP_LEFT` | macro | `headers/wm_events.h:128` | `#define WM_SNAP_LEFT` |
+| `WM_SNAP_RIGHT` | macro | `headers/wm_events.h:129` | `#define WM_SNAP_RIGHT` |
+| `WM_SNAP_TOP` | macro | `headers/wm_events.h:130` | `#define WM_SNAP_TOP` |
+| `WM_SNAP_TOP_LEFT` | macro | `headers/wm_events.h:132` | `#define WM_SNAP_TOP_LEFT` |
+| `WM_SNAP_TOP_RIGHT` | macro | `headers/wm_events.h:133` | `#define WM_SNAP_TOP_RIGHT` |
+| `wm_combo_lookup` | function | `headers/wm_events.h:201` | `static inline int wm_combo_lookup(int alt, int altgr, int sup, int e0, int sc, int path, int *zon...` |
+| `wm_combo_lookup_mods` | function | `headers/wm_events.h:238` | `static inline int wm_combo_lookup_mods(const modifier_state_t *st, int e0, int sc, int path, int ...` |
+| `wm_combo_t` | struct | `headers/wm_events.h:158` | `` |
+| `wm_event_config_t` | struct | `headers/wm_events.h:43` | `` |
+| `wm_event_suppresses_drag` | function | `headers/wm_events.h:104` | `static inline int wm_event_suppresses_drag(const wm_event_t *evt)` |
+| `wm_event_t` | struct | `headers/wm_events.h:34` | `` |
+| `wm_is_click_edge` | function | `headers/wm_events.h:52` | `static inline int wm_is_click_edge(const wm_event_config_t *cfg, int prev_buttons, int curr_buttons)` |
+| `wm_is_release_edge` | function | `headers/wm_events.h:59` | `static inline int wm_is_release_edge(const wm_event_config_t *cfg, int prev_buttons, int curr_but...` |
+| `wm_mouse_t` | struct | `headers/wm_events.h:25` | `` |
+| `wm_translate_event` | function | `headers/wm_events.h:66` | `static inline wm_event_t wm_translate_event(const wm_event_config_t *cfg, const wm_mouse_t *prev,...` |
+| `WM_FOCUS_H` | macro | `headers/wm_focus.h:10` | `#define WM_FOCUS_H` |
+| `wm_focus_next` | function | `headers/wm_focus.h:38` | `static inline int wm_focus_next(const wm_focus_state_t *st)` |
+| `wm_focus_selectable` | function | `headers/wm_focus.h:23` | `static inline int wm_focus_selectable(const wm_focus_state_t *st, int id)` |
+| `wm_focus_set` | function | `headers/wm_focus.h:55` | `static inline int wm_focus_set(const wm_focus_state_t *st, int id)` |
+| `wm_focus_state_t` | struct | `headers/wm_focus.h:15` | `` |
+| `WM_GEOM_CONFIG_DEFAULT` | macro | `headers/wm_geom.h:22` | `#define WM_GEOM_CONFIG_DEFAULT` |
+| `WM_GEOM_H` | macro | `headers/wm_geom.h:11` | `#define WM_GEOM_H` |
+| `WM_RECT_SUB_MAX` | macro | `headers/wm_geom.h:114` | `#define WM_RECT_SUB_MAX` |
+| `wm_clamp_point` | function | `headers/wm_geom.h:91` | `static inline void wm_clamp_point(int *px, int *py, int fb_w, int fb_h)` |
+| `wm_content_rect` | function | `headers/wm_geom.h:59` | `static inline wm_rect_t wm_content_rect(const wm_geom_config_t *cfg, int px, int py, int w, int h)` |
+| `wm_geom_config_t` | struct | `headers/wm_geom.h:14` | `` |
+| `wm_hit_title_bar` | function | `headers/wm_geom.h:84` | `static inline int wm_hit_title_bar(const wm_geom_config_t *cfg, int wx, int wy, int w, int px, in...` |
+| `wm_rect_contains` | function | `headers/wm_geom.h:39` | `static inline int wm_rect_contains(const wm_rect_t *r, int px, int py)` |
+| `wm_rect_emit` | function | `headers/wm_geom.h:127` | `static inline int wm_rect_emit(wm_rect_t *out, int n, int x0, int y0, int x1, int y1)` |
+| `wm_rect_overlap` | function | `headers/wm_geom.h:117` | `static inline int wm_rect_overlap(const wm_rect_t *a, const wm_rect_t *b)` |
+| `wm_rect_subtract` | function | `headers/wm_geom.h:141` | `static inline int wm_rect_subtract(const wm_rect_t *a, const wm_rect_t *b, wm_rect_t *out)` |
+| `wm_rect_t` | struct | `headers/wm_geom.h:25` | `` |
+| `wm_rect_valid` | function | `headers/wm_geom.h:33` | `static inline int wm_rect_valid(const wm_rect_t *r)` |
+| `wm_scrollbar_rect` | function | `headers/wm_geom.h:71` | `static inline wm_rect_t wm_scrollbar_rect(const wm_geom_config_t *cfg, int px, int py, int conten...` |
+| `wm_title_bar_rect` | function | `headers/wm_geom.h:48` | `static inline wm_rect_t wm_title_bar_rect(const wm_geom_config_t *cfg, int px, int py, int w)` |
+| `Downscale` | function | `headers/wm_gfxview.h:88` | `* Downscale (fit below 1x) always takes the exact fit. Returns 1 on  * success, 0 on degenerate i...` |
+| `WM_GFXVIEW_CONFIG_DEFAULT` | macro | `headers/wm_gfxview.h:41` | `#define WM_GFXVIEW_CONFIG_DEFAULT` |
+| `WM_GFXVIEW_DIM_MAX` | macro | `headers/wm_gfxview.h:44` | `#define WM_GFXVIEW_DIM_MAX` |
+| `WM_GFXVIEW_H` | macro | `headers/wm_gfxview.h:21` | `#define WM_GFXVIEW_H` |
+| `wm_gfxview_clamp` | function | `headers/wm_gfxview.h:142` | `static inline void wm_gfxview_clamp(wm_gfxview_rect_t *r, int fb_w, int fb_h)` |
+| `wm_gfxview_config_t` | struct | `headers/wm_gfxview.h:31` | `` |
+| `wm_gfxview_covers` | function | `headers/wm_gfxview.h:133` | `static inline int wm_gfxview_covers(const wm_gfxview_rect_t *outer, const wm_gfxview_rect_t *inner)` |
+| `wm_gfxview_dims_ok` | function | `headers/wm_gfxview.h:79` | `static inline int wm_gfxview_dims_ok(int w, int h)` |
+| `wm_gfxview_ease` | function | `headers/wm_gfxview.h:330` | `static inline long wm_gfxview_ease(int t, int n, long den)` |
+| `wm_gfxview_lerp_rect` | function | `headers/wm_gfxview.h:352` | `static inline int wm_gfxview_lerp_rect(const wm_gfxview_rect_t *a, const wm_gfxview_rect_t *b,   ...` |
+| `wm_gfxview_map_point` | function | `headers/wm_gfxview.h:294` | `static inline int wm_gfxview_map_point(const wm_gfxview_t *v, int sw, int sh,                    ...` |
+| `wm_gfxview_mode_name` | function | `headers/wm_gfxview.h:64` | `static inline const char *wm_gfxview_mode_name(int mode)` |
+| `wm_gfxview_place_content` | function | `headers/wm_gfxview.h:168` | `static inline int wm_gfxview_place_content(const wm_gfxview_config_t *cfg, int sw, int sh,       ...` |
+| `wm_gfxview_rect_same` | function | `headers/wm_gfxview.h:375` | `static inline int wm_gfxview_rect_same(const wm_gfxview_rect_t *a, const wm_gfxview_rect_t *b)` |
+| `wm_gfxview_rect_t` | struct | `headers/wm_gfxview.h:47` | `` |
+| `wm_gfxview_t` | struct | `headers/wm_gfxview.h:56` | `` |
+| `WM_JELLY_CONFIG_DEFAULT` | macro | `headers/wm_jelly.h:48` | `#define WM_JELLY_CONFIG_DEFAULT` |
+| `WM_JELLY_FP` | macro | `headers/wm_jelly.h:22` | `#define WM_JELLY_FP` |
+| `WM_JELLY_GRID` | macro | `headers/wm_jelly.h:19` | `#define WM_JELLY_GRID` |
+| `WM_JELLY_H` | macro | `headers/wm_jelly.h:16` | `#define WM_JELLY_H` |
+| `WM_JELLY_WEIGHT_ONE` | macro | `headers/wm_jelly.h:25` | `#define WM_JELLY_WEIGHT_ONE` |
+| `wm_jelly_abs` | function | `headers/wm_jelly.h:71` | `static inline int wm_jelly_abs(int v)` |
+| `wm_jelly_at_rest` | function | `headers/wm_jelly.h:186` | `static inline int wm_jelly_at_rest(const wm_jelly_config_t *cfg, const wm_jelly_t *j)` |
+| `wm_jelly_clamp` | function | `headers/wm_jelly.h:59` | `static inline int wm_jelly_clamp(int v, int lim)` |
+| `wm_jelly_config_t` | struct | `headers/wm_jelly.h:33` | `` |
+| `wm_jelly_neighbours` | function | `headers/wm_jelly.h:130` | `static inline int wm_jelly_neighbours(const int *d, int r, int c)` |
+| `wm_jelly_reset` | function | `headers/wm_jelly.h:77` | `static inline void wm_jelly_reset(wm_jelly_t *j)` |
+| `wm_jelly_sample` | function | `headers/wm_jelly.h:203` | `static inline void wm_jelly_sample(const wm_jelly_t *j, int x, int y, int w, int h,              ...` |
+| `wm_jelly_step` | function | `headers/wm_jelly.h:155` | `static inline void wm_jelly_step(const wm_jelly_config_t *cfg, wm_jelly_t *j)` |
+| `wm_jelly_t` | struct | `headers/wm_jelly.h:51` | `` |
+| `WM_LAYOUT_CONFIG_DEFAULT` | macro | `headers/wm_layout.h:45` | `#define WM_LAYOUT_CONFIG_DEFAULT` |
+| `WM_LAYOUT_H` | macro | `headers/wm_layout.h:12` | `#define WM_LAYOUT_H` |
+| `WM_LAYOUT_MODE_COUNT` | macro | `headers/wm_layout.h:24` | `#define WM_LAYOUT_MODE_COUNT` |
+| `wm_layout_cell_t` | struct | `headers/wm_layout.h:48` | `` |
+| `wm_layout_clamp_cell` | function | `headers/wm_layout.h:82` | `static inline int wm_layout_clamp_cell(wm_layout_cell_t *cell, int max_cols, int max_rows)` |
+| `wm_layout_compute` | function | `headers/wm_layout.h:361` | `static inline int wm_layout_compute(const wm_layout_config_t *cfg, const wm_layout_window_t *wins...` |
+| `wm_layout_compute_bsp` | function | `headers/wm_layout.h:182` | `static inline int wm_layout_compute_bsp(const wm_layout_window_t *wins, int nwin, int max_cols, i...` |
+| `wm_layout_compute_cascade` | function | `headers/wm_layout.h:250` | `static inline int wm_layout_compute_cascade(const wm_layout_config_t *cfg, const wm_layout_window...` |
+| `wm_layout_compute_fibonacci` | function | `headers/wm_layout.h:285` | `static inline int wm_layout_compute_fibonacci(const wm_layout_config_t *cfg, const wm_layout_wind...` |
+| `wm_layout_compute_tile` | function | `headers/wm_layout.h:135` | `static inline int wm_layout_compute_tile(const wm_layout_window_t *wins, int nwin, int max_cols, ...` |
+| `wm_layout_config_t` | struct | `headers/wm_layout.h:36` | `` |
+| `wm_layout_fullscreen_cell` | function | `headers/wm_layout.h:118` | `static inline int wm_layout_fullscreen_cell(int max_cols, int max_rows, wm_layout_cell_t *out)` |
+| `wm_layout_mode_name` | function | `headers/wm_layout.h:57` | `static inline const char *wm_layout_mode_name(int mode)` |
+| `wm_layout_mode_valid` | function | `headers/wm_layout.h:76` | `static inline int wm_layout_mode_valid(int mode)` |
+| `wm_layout_same` | function | `headers/wm_layout.h:443` | `static inline int wm_layout_same(const wm_layout_cell_t *a, const wm_layout_cell_t *b, int n)` |
+| `wm_layout_window_t` | struct | `headers/wm_layout.h:27` | `` |
+| `WM_NOTIFY_H` | macro | `headers/wm_notify.h:2` | `#define WM_NOTIFY_H` |
+| `WM_NOTIFY_MAX_HANDLERS` | macro | `headers/wm_notify.h:41` | `#define WM_NOTIFY_MAX_HANDLERS` |
+| `wm_notify_bus_t` | struct | `headers/wm_notify.h:43` | `` |
+| `wm_notify_emit` | function | `headers/wm_notify.h:76` | `static inline void wm_notify_emit(wm_notify_bus_t *bus,                                   const w...` |
+| `wm_notify_event_t` | struct | `headers/wm_notify.h:30` | `` |
+| `wm_notify_last` | function | `headers/wm_notify.h:90` | `static inline const wm_notify_event_t *wm_notify_last(     const wm_notify_bus_t *bus)` |
+| `wm_notify_reset` | function | `headers/wm_notify.h:51` | `static inline void wm_notify_reset(wm_notify_bus_t *bus)` |
+| `wm_notify_src_name` | function | `headers/wm_notify.h:98` | `static inline const char *wm_notify_src_name(int source)` |
+| `wm_notify_subscribe` | function | `headers/wm_notify.h:66` | `static inline int wm_notify_subscribe(wm_notify_bus_t *bus,                                      ...` |
+| `WM_RENDER_CONFIG_DEFAULT` | macro | `headers/wm_render.h:36` | `#define WM_RENDER_CONFIG_DEFAULT` |
+| `WM_RENDER_H` | macro | `headers/wm_render.h:11` | `#define WM_RENDER_H` |
+| `wm_build_render_plan` | function | `headers/wm_render.h:39` | `static inline int wm_build_render_plan(const wm_render_config_t *cfg, const int *present, int nte...` |
+| `wm_render_config_t` | struct | `headers/wm_render.h:31` | `` |
+| `wm_render_item_t` | struct | `headers/wm_render.h:25` | `` |
+| `WM_TILING_H` | macro | `headers/wm_tiling.h:10` | `#define WM_TILING_H` |
+| `wm_tile_cell_t` | struct | `headers/wm_tiling.h:13` | `` |
+| `wm_tile_layout` | function | `headers/wm_tiling.h:22` | `static inline int wm_tile_layout(const int *present, int nterms, int gfx_active, int max_cols, in...` |
+| `WM_WINDOW_GFX_ID` | macro | `headers/wm_window.h:23` | `#define WM_WINDOW_GFX_ID` |
+| `WM_WINDOW_H` | macro | `headers/wm_window.h:11` | `#define WM_WINDOW_H` |
+| `WM_WINDOW_MAX_TERMS` | macro | `headers/wm_window.h:26` | `#define WM_WINDOW_MAX_TERMS` |
+| `wm_focus_next_id` | function | `headers/wm_window.h:77` | `static inline int wm_focus_next_id(const int *present, int nterms, int gfx_active, int focus)` |
+| `wm_paint_order` | function | `headers/wm_window.h:114` | `static inline int wm_paint_order(const int *present, int nterms, int focus, int *order, int cap)` |
+| `wm_window_active` | function | `headers/wm_window.h:41` | `static inline int wm_window_active(const wm_window_t *w)` |
+| `wm_window_contains` | function | `headers/wm_window.h:58` | `static inline int wm_window_contains(const wm_window_t *w, int px, int py)` |
+| `wm_window_rect` | function | `headers/wm_window.h:47` | `static inline wm_rect_t wm_window_rect(const wm_window_t *w)` |
+| `wm_window_t` | struct | `headers/wm_window.h:29` | `` |
+| `wm_window_title_hits` | function | `headers/wm_window.h:68` | `static inline int wm_window_title_hits(const wm_geom_config_t *cfg, const wm_window_t *w, int px,...` |
+| `ZIP_H` | macro | `headers/zip.h:2` | `#define ZIP_H` |
+| `miniz` | function | `headers/zip.h:6` | `* * The shell builtins over miniz (see zip.c) are declared here so kernel.c's * shell dispatcher can route the...` |
+| `shell_cmd_zip` | function | `headers/zip.h:15` | `void shell_cmd_zip(int argc, char **argv);` |
+| `BOOTLOG_MAX` | macro | `kernel.c:194` | `#define BOOTLOG_MAX` |
+| `KSYM_MAX` | macro | `kernel.c:113` | `#define KSYM_MAX` |
+| `__attribute__` | function | `kernel.c:222` | `__attribute__((section(".init.text"))) void kmain(void)` |
+| `bootlog_mark` | function | `kernel.c:198` | `void bootlog_mark(const char *name)` |
+| `bootlog_report` | function | `kernel.c:205` | `void bootlog_report(void)` |
+| `kstack` | function | `kernel.c:152` | `* Reading gs:8 instead resolves every thread to the wrong kstack (0 on * the BSP, 1 on APs): harmless while a single...` |
+| `ksyscall` | function | `kernel.c:136` | `extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);` |
+| `ms` | function | `kernel.c:191` | `* 0 ms (TSC ticks since power-on divided down, still monotonic);` |
+| `ramdisk_end` | variable | `kernel.c:186` | `extern char ramdisk_end[];` |
+| `ramdisk_start` | variable | `kernel.c:185` | `extern char ramdisk_start[];` |
+| `size` | function | `kernel.c:284` | `* image size (see kernel.ld);` |
+| `syscall_init` | function | `kernel.c:123` | `void syscall_init(void)` |
+| `syscall_kstack` | variable | `kernel.c:121` | `extern unsigned long syscall_kstack;` |
+| `table` | function | `kernel.c:110` | `* Symbol table (for resolving program references) * ================================================================...` |
+| `tables` | function | `kernel.c:306` | `* tables (already built above) for its uncached register window and the      * heap for its rings...` |
+| `tty_console_putc` | function | `kernel.c:214` | `static void tty_console_putc(int c)` |
+| `tty_console_sig_pgrp` | function | `kernel.c:218` | `static void tty_console_sig_pgrp(int pgid, int sig)` |
 
 Next: [SYMBOLS_p12.md](SYMBOLS_p12.md)

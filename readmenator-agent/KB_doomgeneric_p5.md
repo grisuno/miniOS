@@ -42,7 +42,7 @@ Previous: [KB_doomgeneric_p4.md](KB_doomgeneric_p4.md)
   - `MIN_RAM` (macro, line 59) `#define MIN_RAM`
   - `ZENITY_BINARY` (macro, line 268) `#define ZENITY_BINARY`
   - `DOS_MEM_DUMP_SIZE` (macro, line 490) `#define DOS_MEM_DUMP_SIZE`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/config.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`, `progs/pokemon/minios_stubs/SDL.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`, `progs/pokemon/minios_stubs/SDL.h`
 
 ## progs/doomgeneric/i_system.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -127,7 +127,7 @@ Previous: [KB_doomgeneric_p4.md](KB_doomgeneric_p4.md)
   - `GFX_RGB565_R` (macro, line 311) `#define GFX_RGB565_R(color)`
   - `GFX_RGB565_G` (macro, line 312) `#define GFX_RGB565_G(color)`
   - `GFX_RGB565_B` (macro, line 313) `#define GFX_RGB565_B(color)`
-- Depends on: `progs/doomgeneric/config.h`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/tables.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/sys/types.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/tables.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/i_video.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -261,7 +261,7 @@ Previous: [KB_doomgeneric_p4.md](KB_doomgeneric_p4.md)
   - `A_SpawnSound` (function, line 122) `void A_SpawnSound();`
   - `A_SpawnFly` (function, line 123) `void A_SpawnFly();`
   - `A_BrainExplode` (function, line 124) `void A_BrainExplode();`
-- Depends on: `progs/doomgeneric/info.h`, `progs/doomgeneric/m_fixed.h`, `progs/doomgeneric/p_mobj.h`, `progs/doomgeneric/sounds.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/info.h`, `progs/doomgeneric/m_fixed.h`, `progs/doomgeneric/p_mobj.h`, `progs/doomgeneric/sounds.h`
 
 ## progs/doomgeneric/info.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -289,7 +289,7 @@ Previous: [KB_doomgeneric_p4.md](KB_doomgeneric_p4.md)
   - `M_FindResponseFile` (function, line 235) `void M_FindResponseFile(void)`
   - `M_GetExecutableName` (function, line 250) `char *M_GetExecutableName(void)`
   - `MAXARGVS` (macro, line 73) `#define MAXARGVS`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_misc.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_misc.h`
 
 ## progs/doomgeneric/m_argv.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -343,7 +343,7 @@ cht_CheckCheat
 cht_GetParam
 ( cheatseq_t*	cht,
   char*		buffer )`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/m_cheat.h`
+- Depends on: `arch/arm64/libc/string.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/m_cheat.h`
 
 ## progs/doomgeneric/m_cheat.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -390,7 +390,7 @@ cht_GetParam
   - `CONFIG_VARIABLE_INT_HEX` (macro, line 102) `#define CONFIG_VARIABLE_INT_HEX(name)`
   - `CONFIG_VARIABLE_FLOAT` (macro, line 104) `#define CONFIG_VARIABLE_FLOAT(name)`
   - `CONFIG_VARIABLE_STRING` (macro, line 106) `#define CONFIG_VARIABLE_STRING(name)`
-- Depends on: `kernel/string.c`, `progs/doomgeneric/config.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/m_config.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -426,7 +426,7 @@ cht_GetParam
   - `M_BindMenuControls` (function, line 344) `void M_BindMenuControls(void)`
   - `M_BindChatControls` (function, line 375) `void M_BindChatControls(unsigned int num_players)`
   - `M_ApplyPlatformDefaults` (function, line 394) `void M_ApplyPlatformDefaults(void)`
-- Depends on: `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`
 
 
 Next: [KB_doomgeneric_p6.md](KB_doomgeneric_p6.md)

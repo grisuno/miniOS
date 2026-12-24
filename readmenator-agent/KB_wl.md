@@ -66,10 +66,10 @@
   - `wl_cfg_t` (struct, line 63)
   - `wl_surface_t` (struct, line 251)
   - `wl_comp_t` (struct, line 264)
-  - `wl_ev_t` (struct, line 968)
-  - `wl_client_t` (struct, line 1086)
-  - `wl_stream_t` (struct, line 1124)
-  - `wl_iface_t` (struct, line 1179)
+  - `wl_ev_t` (struct, line 1017)
+  - `wl_client_t` (struct, line 1135)
+  - `wl_stream_t` (struct, line 1173)
+  - `wl_iface_t` (struct, line 1228)
   - `wl_hdr_encode` (function, line 71) `static inline int wl_hdr_encode(unsigned char *dst, int cap,
         unsigned int id, unsigned in...`
   - `wl_hdr_decode` (function, line 99) `static inline int wl_hdr_decode(const unsigned char *src, int len,
@@ -108,38 +108,40 @@
  * the exact rect wl_ev_map ...`
   - `wl_scale_nearest` (function, line 793) `static inline int wl_scale_nearest(unsigned char *dst, int dw, int dh,
         const unsigned cha...`
-  - `wl_attach_encode` (function, line 823) `static inline int wl_attach_encode(unsigned char *dst, int cap,
+  - `rounded` (function, line 823) `* result is rounded (v + 128) >> 8 per stage. Same fail-closed bounds
+ * as the nearest path: nul...`
+  - `wl_attach_encode` (function, line 872) `static inline int wl_attach_encode(unsigned char *dst, int cap,
         unsigned int pool, int w,...`
-  - `wl_attach_decode` (function, line 842) `static inline int wl_attach_decode(const unsigned char *src, int len,
+  - `wl_attach_decode` (function, line 891) `static inline int wl_attach_decode(const unsigned char *src, int len,
         unsigned int *pool,...`
-  - `wl_commit_encode` (function, line 870) `static inline int wl_commit_encode(unsigned char *dst, int cap,
+  - `wl_commit_encode` (function, line 919) `static inline int wl_commit_encode(unsigned char *dst, int cap,
         unsigned int id)`
-  - `wl_commit_decode` (function, line 883) `static inline int wl_commit_decode(const unsigned char *src, int len,
+  - `wl_commit_decode` (function, line 932) `static inline int wl_commit_decode(const unsigned char *src, int len,
         unsigned int *id)`
-  - `wl_clip_encode` (function, line 907) `static inline int wl_clip_encode(unsigned char *dst, int cap,
+  - `wl_clip_encode` (function, line 956) `static inline int wl_clip_encode(unsigned char *dst, int cap,
         const unsigned char *text, ...`
-  - `wl_clip_decode` (function, line 930) `static inline int wl_clip_decode(const unsigned char *src, int len,
+  - `wl_clip_decode` (function, line 979) `static inline int wl_clip_decode(const unsigned char *src, int len,
         unsigned char *dst, i...`
-  - `wl_ev_encode` (function, line 978) `static inline int wl_ev_encode(unsigned char *dst, int cap,
+  - `wl_ev_encode` (function, line 1027) `static inline int wl_ev_encode(unsigned char *dst, int cap,
         const wl_ev_t *ev)`
-  - `wl_ev_decode` (function, line 1008) `static inline int wl_ev_decode(const unsigned char *src, int len,
+  - `wl_ev_decode` (function, line 1057) `static inline int wl_ev_decode(const unsigned char *src, int len,
         wl_ev_t *ev)`
-  - `wl_ev_map` (function, line 1051) `static inline int wl_ev_map(int fx, int fy, int sx, int sy, int sw,
+  - `wl_ev_map` (function, line 1100) `static inline int wl_ev_map(int fx, int fy, int sx, int sy, int sw,
         int sh, int rw, int r...`
-  - `wl_client_init` (function, line 1092) `static inline void wl_client_init(wl_client_t *cl)`
-  - `wl_client_surface` (function, line 1100) `static inline int wl_client_surface(wl_client_t *cl, unsigned int *id)`
-  - `wl_client_pool` (function, line 1109) `static inline int wl_client_pool(wl_client_t *cl, unsigned int *id)`
-  - `wl_stream_init` (function, line 1129) `static inline void wl_stream_init(wl_stream_t *s)`
-  - `wl_stream_feed` (function, line 1135) `static inline int wl_stream_feed(wl_stream_t *s, const unsigned char *src,
+  - `wl_client_init` (function, line 1141) `static inline void wl_client_init(wl_client_t *cl)`
+  - `wl_client_surface` (function, line 1149) `static inline int wl_client_surface(wl_client_t *cl, unsigned int *id)`
+  - `wl_client_pool` (function, line 1158) `static inline int wl_client_pool(wl_client_t *cl, unsigned int *id)`
+  - `wl_stream_init` (function, line 1178) `static inline void wl_stream_init(wl_stream_t *s)`
+  - `wl_stream_feed` (function, line 1184) `static inline int wl_stream_feed(wl_stream_t *s, const unsigned char *src,
         int n)`
-  - `wl_stream_next` (function, line 1150) `static inline int wl_stream_next(wl_stream_t *s, int *size)`
-  - `wl_stream_consume` (function, line 1166) `static inline int wl_stream_consume(wl_stream_t *s, int n)`
-  - `wl_iface_find` (function, line 1187) `static inline int wl_iface_find(const char *name)`
-  - `wl_comp_attach_buf` (function, line 1218) `static inline int wl_comp_attach_buf(wl_comp_t *c, unsigned int id,
+  - `wl_stream_next` (function, line 1199) `static inline int wl_stream_next(wl_stream_t *s, int *size)`
+  - `wl_stream_consume` (function, line 1215) `static inline int wl_stream_consume(wl_stream_t *s, int n)`
+  - `wl_iface_find` (function, line 1236) `static inline int wl_iface_find(const char *name)`
+  - `wl_comp_attach_buf` (function, line 1267) `static inline int wl_comp_attach_buf(wl_comp_t *c, unsigned int id,
         unsigned int pool, in...`
-  - `wl_dispatch` (function, line 1245) `static inline int wl_dispatch(wl_comp_t *c, wl_client_t *cl,
+  - `wl_dispatch` (function, line 1294) `static inline int wl_dispatch(wl_comp_t *c, wl_client_t *cl,
         unsigned int id, unsigned in...`
-  - `coords` (function, line 959) `* coords (mapped by wl_ev_map, -1 when outside), wheel is a * monotonic total the client diffs, scancodes are raw...`
+  - `coords` (function, line 1008) `* coords (mapped by wl_ev_map, -1 when outside), wheel is a * monotonic total the client diffs, scancodes are raw...`
   - `WL_MINI_H` (macro, line 18) `#define WL_MINI_H`
   - `WL_MAX_MSG` (macro, line 20) `#define WL_MAX_MSG`
   - `WL_MAX_STR` (macro, line 21) `#define WL_MAX_STR`
@@ -188,15 +190,15 @@
   - `WL_HIT_RESIZE` (macro, line 249) `#define WL_HIT_RESIZE`
   - `WLCOMP_BG` (macro, line 509) `#define WLCOMP_BG`
   - `WLCOMP_BORDER` (macro, line 510) `#define WLCOMP_BORDER`
-  - `WL_ID_CLIPBOARD` (macro, line 902) `#define WL_ID_CLIPBOARD`
-  - `WL_OP_CLIPBOARD_SET` (macro, line 903) `#define WL_OP_CLIPBOARD_SET`
-  - `WL_OP_CLIPBOARD_GET` (macro, line 904) `#define WL_OP_CLIPBOARD_GET`
-  - `WL_CLIP_MAX` (macro, line 905) `#define WL_CLIP_MAX`
-  - `WL_EV_MAGIC` (macro, line 964) `#define WL_EV_MAGIC`
-  - `WL_EV_SC_MAX` (macro, line 965) `#define WL_EV_SC_MAX`
-  - `WL_EV_SZ` (macro, line 966) `#define WL_EV_SZ`
-  - `WL_STREAM_CAP` (macro, line 1122) `#define WL_STREAM_CAP`
-  - `WL_IFACE_COUNT` (macro, line 1185) `#define WL_IFACE_COUNT`
+  - `WL_ID_CLIPBOARD` (macro, line 951) `#define WL_ID_CLIPBOARD`
+  - `WL_OP_CLIPBOARD_SET` (macro, line 952) `#define WL_OP_CLIPBOARD_SET`
+  - `WL_OP_CLIPBOARD_GET` (macro, line 953) `#define WL_OP_CLIPBOARD_GET`
+  - `WL_CLIP_MAX` (macro, line 954) `#define WL_CLIP_MAX`
+  - `WL_EV_MAGIC` (macro, line 1013) `#define WL_EV_MAGIC`
+  - `WL_EV_SC_MAX` (macro, line 1014) `#define WL_EV_SC_MAX`
+  - `WL_EV_SZ` (macro, line 1015) `#define WL_EV_SZ`
+  - `WL_STREAM_CAP` (macro, line 1171) `#define WL_STREAM_CAP`
+  - `WL_IFACE_COUNT` (macro, line 1234) `#define WL_IFACE_COUNT`
 - Imported by: `progs/src/freedom_wl.c`, `progs/wl/wl_mbox.h`, `progs/wl/wlcomp.c`, `tests/test_wl.c`
 
 ## progs/wl/wl_pixbuf.h
@@ -222,7 +224,7 @@
   - `WPIX_MAX_H` (macro, line 36) `#define WPIX_MAX_H`
   - `WPIX_SLOT_MAX` (macro, line 40) `#define WPIX_SLOT_MAX`
   - `WPIX_BUDGET_MAX` (macro, line 44) `#define WPIX_BUDGET_MAX`
-- Depends on: `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
 - Imported by: `progs/wl/wlcomp.c`, `tests/test_wl.c`
 
 ## progs/wl/wlcomp.c
@@ -280,4 +282,4 @@
   - `WLCOMP_W` (macro, line 39) `#define WLCOMP_W`
   - `WLCOMP_H` (macro, line 40) `#define WLCOMP_H`
   - `WLCOMP_CFG_DEFAULT` (macro, line 53) `#define WLCOMP_CFG_DEFAULT`
-- Depends on: `kernel/string.c`, `progs/minios_abi.h`, `progs/nk_palette.h`, `progs/wl/wl_client.h`, `progs/wl/wl_mbox.h`, `progs/wl/wl_mini.h`, `progs/wl/wl_pixbuf.h`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`, `progs/nk_palette.h`, `progs/wl/wl_client.h`, `progs/wl/wl_mbox.h`, `progs/wl/wl_mini.h`, `progs/wl/wl_pixbuf.h`

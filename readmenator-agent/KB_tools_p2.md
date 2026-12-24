@@ -1,6 +1,82 @@
 # Subsystem: tools (page 2 of 3)
 Previous: [KB_tools.md](KB_tools.md)
 
+## tools/minios_hyper.py
+- Doc: host-side ring-minus-one debugger for MiniOS.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `HyperConfig` (class, line 50) `class HyperConfig`
+  - `RspCodec` (class, line 73) `class RspCodec`
+  - `QmpChannel` (class, line 96) `class QmpChannel`
+  - `GdbChannel` (class, line 152) `class GdbChannel`
+  - `Guest` (class, line 211) `class Guest`
+  - `FrameDiff` (class, line 339) `class FrameDiff`
+  - `HyperChecks` (class, line 409) `class HyperChecks`
+  - `run_selftest` (function, line 491) `def run_selftest()`
+  - `run_boot` (function, line 523) `def run_boot(checks, extra_shell, interactive)`
+  - `repl` (function, line 561) `def repl(guest)`
+  - `main` (function, line 591) `def main(argv)`
+  - `encode` (method, line 77) `def encode(payload)`
+  - `decode` (method, line 85) `def decode(frame)`
+  - `__init__` (method, line 99) `def __init__(self, path)`
+  - `_roundtrip` (method, line 109) `def _roundtrip(self, obj)`
+  - `raw` (method, line 117) `def raw(self, obj)`
+  - `screendump` (method, line 121) `def screendump(self, path)`
+  - `rel` (method, line 126) `def rel(self, dx, dy)`
+  - `key` (method, line 132) `def key(self, qcode)`
+  - `status` (method, line 141) `def status(self)`
+  - `close` (method, line 145) `def close(self)`
+  - `__init__` (method, line 155) `def __init__(self, port)`
+  - `_drain` (method, line 162) `def _drain(self)`
+  - `_cmd` (method, line 168) `def _cmd(self, payload)`
+  - `regs` (method, line 181) `def regs(self)`
+  - `read_mem` (method, line 185) `def read_mem(self, addr, length)`
+  - `halt` (method, line 195) `def halt(self)`
+  - `cont` (method, line 201) `def cont(self)`
+  - `close` (method, line 204) `def close(self)`
+  - `__init__` (method, line 214) `def __init__(self, with_gdb)`
+  - `_ser` (method, line 248) `def _ser(self)`
+  - `_reader` (method, line 260) `def _reader(self)`
+  - `snapshot` (method, line 276) `def snapshot(self)`
+  - `wait_for` (method, line 280) `def wait_for(self, marker, timeout)`
+  - `send` (method, line 288) `def send(self, line, settle)`
+  - `qmp_chan` (method, line 298) `def qmp_chan(self)`
+  - `gdb_chan` (method, line 303) `def gdb_chan(self)`
+  - `dump` (method, line 308) `def dump(self, name)`
+  - `stop` (method, line 314) `def stop(self)`
+  - `mean_diff` (method, line 343) `def mean_diff(a_path, b_path)`
+  - `cursor_positions` (method, line 356) `def cursor_positions(shot_path)`
+  - `count_cursors` (method, line 394) `def count_cursors(shot_path)`
+  - `moved_cursors` (method, line 399) `def moved_cursors(before_path, after_path)`
+  - `__init__` (method, line 412) `def __init__(self, guest)`
+  - `vga_idle` (method, line 415) `def vga_idle(self)`
+  - `vga_cursor` (method, line 427) `def vga_cursor(self)`
+  - `gfx_frames` (method, line 439) `def gfx_frames(self)`
+  - `pixel_oob` (method, line 452) `def pixel_oob(self)`
+  - `sys_trace` (method, line 465) `def sys_trace(self)`
+  - `_last_frames` (method, line 476) `def _last_frames(self)`
+  - `check` (function, line 495) `def check(ok, msg)`
+
+## tools/mk_ui_font.py
+- Doc: bake a TrueType face into the desktop's UI font file.
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `Config` (class, line 23) `class Config`
+  - `rasterize` (function, line 34) `def rasterize(face_path, size, fixed)`
+  - `encode` (function, line 56) `def encode(height, baseline, glyphs)`
+  - `parse_cell` (function, line 69) `def parse_cell(text)`
+  - `main` (function, line 77) `def main()`
+
+## tools/mkcpyzip.py
+- Doc: pack a CPython Lib tree into a zipimport stdlib.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `build_zip` (function, line 22) `def build_zip(lib_dir, out_zip, skip)`
+  - `main` (function, line 41) `def main()`
+
 ## tools/mkfs.minifs.py
 - Doc: Create a MiniFS filesystem image for MiniOS.
 - Layer: utility
@@ -13,7 +89,8 @@ Previous: [KB_tools.md](KB_tools.md)
   - `count_free` (function, line 50) `def count_free(bitmap, count)`
   - `MiniFS` (class, line 56) `class MiniFS`
   - `file_mode` (function, line 280) `def file_mode(data)`
-  - `main` (function, line 289) `def main()`
+  - `write_sparse` (function, line 292) `def write_sparse(output, image)`
+  - `main` (function, line 310) `def main()`
   - `__init__` (method, line 57) `def __init__(self, total_blocks)`
   - `mark_inodes_used` (method, line 80) `def mark_inodes_used(self, start, count)`
   - `mark_blocks_used` (method, line 84) `def mark_blocks_used(self, start, count)`
@@ -29,7 +106,7 @@ Previous: [KB_tools.md](KB_tools.md)
   - `write_file` (method, line 205) `def write_file(self, parent_ino, name, data, mode)`
   - `write_dir` (method, line 224) `def write_dir(self, parent_ino, name)`
   - `serialize` (method, line 236) `def serialize(self)`
-  - `pack_tree` (function, line 319) `def pack_tree(parent_ino, path, rel)`
+  - `pack_tree` (function, line 340) `def pack_tree(parent_ino, path, rel)`
 
 ## tools/mkpak1.py
 - Doc: Build baseq2/pak1.pak carrying the player model.
@@ -66,10 +143,10 @@ Previous: [KB_tools.md](KB_tools.md)
 - Language: sh
 - Symbols:
   - `usage` (function, line 51)
-  - `restore_sources` (function, line 144)
-  - `cleanup` (function, line 151)
-  - `record` (function, line 616)
-  - `find_index` (function, line 622)
+  - `restore_sources` (function, line 145)
+  - `cleanup` (function, line 152)
+  - `record` (function, line 646)
+  - `find_index` (function, line 652)
 
 ## tools/probe_compute_vga.py
 - Doc: Docstring: VGA liveness probe during CPU-bound ring-3 compute.
@@ -82,7 +159,6 @@ Previous: [KB_tools.md](KB_tools.md)
   - `qmp` (function, line 88) `def qmp(obj)`
   - `rel` (function, line 97) `def rel(dx, dy)`
   - `dump` (function, line 104) `def dump(name)`
-- Depends on: `kernel/time.c`
 
 ## tools/probe_minicraft.py
 - Doc: numeric minicraft probe without any PNG.
@@ -95,7 +171,6 @@ Previous: [KB_tools.md](KB_tools.md)
   - `grab` (function, line 85) `def grab(pat, timeout)`
   - `qkey` (function, line 143) `def qkey(qcode, down)`
   - `pos` (function, line 154) `def pos(tag)`
-- Depends on: `kernel/time.c`
 
 ## tools/qga_client.py
 - Doc: Minimal QEMU guest agent client for MiniOS.
@@ -106,7 +181,6 @@ Previous: [KB_tools.md](KB_tools.md)
   - `read_reply` (function, line 41) `def read_reply(sock, timeout)`
   - `connect` (function, line 57) `def connect(path)`
   - `main` (function, line 74) `def main(argv)`
-- Depends on: `kernel/time.c`
 
 ## tools/qga_test.sh
 - Doc: Quick standalone smoke test for the QEMU guest agent: boots os.img once with the agent socket...
@@ -132,7 +206,7 @@ Previous: [KB_tools.md](KB_tools.md)
   - `key` (method, line 87) `def key(self, qcode, down)`
   - `send` (function, line 113) `def send(line)`
   - `mouse_state` (function, line 118) `def mouse_state()`
-- Depends on: `kernel/time.c`
+- Depends on: `kernel/select.c`
 
 ## tools/sign_elf.py
 - Doc: Sign MiniOS user binaries with Ed25519 (development key). .
@@ -163,6 +237,30 @@ Previous: [KB_tools.md](KB_tools.md)
   - `points_equal` (function, line 447) `def points_equal(p, q)`
   - `main` (function, line 454) `def main(argv)`
 
+## tools/test_arm64.py
+- Doc: boots arm64.img on QEMU virt and checks the port.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `Config` (class, line 27) `class Config`
+  - `Guest` (class, line 59) `class Guest`
+  - `Suite` (class, line 113) `class Suite`
+  - `main` (function, line 259) `def main()`
+  - `__init__` (method, line 62) `def __init__(self, extra)`
+  - `_read` (method, line 75) `def _read(self)`
+  - `text` (method, line 79) `def text(self, since)`
+  - `wait_prompt` (method, line 83) `def wait_prompt(self, since, timeout)`
+  - `raw` (method, line 95) `def raw(self, data)`
+  - `run` (method, line 100) `def run(self, line)`
+  - `stop` (method, line 106) `def stop(self)`
+  - `__init__` (method, line 116) `def __init__(self)`
+  - `check` (method, line 119) `def check(self, ok, what, detail)`
+  - `heap_kb` (method, line 128) `def heap_kb(guest)`
+  - `several` (method, line 133) `def several(self, guest)`
+  - `browser` (method, line 159) `def browser(self, guest)`
+  - `processes` (method, line 171) `def processes(self, guest)`
+  - `machine` (method, line 199) `def machine(self, name, extra)`
+
 ## tools/test_bdd.sh
 - Doc: BDD suite for MiniOS: boots the disk image in QEMU and drives the shell over the serial console...
 - Layer: testing
@@ -179,13 +277,14 @@ Previous: [KB_tools.md](KB_tools.md)
   - `expect_exited` (function, line 187)
   - `refute` (function, line 205)
   - `scenario_uefi` (function, line 230)
-  - `usb_stick_ready` (function, line 769)
-  - `http_server_start` (function, line 1674)
-  - `http_server_stop` (function, line 1681)
-  - `http_fixture_start` (function, line 1686)
-  - `http_fixture_stop` (function, line 1693)
-  - `net_fixture_start` (function, line 1698)
-  - `net_fixture_stop` (function, line 1705)
+  - `usb_stick_ready` (function, line 781)
+  - `hybrid_boot` (function, line 1305)
+  - `http_server_start` (function, line 1891)
+  - `http_server_stop` (function, line 1898)
+  - `http_fixture_start` (function, line 1903)
+  - `http_fixture_stop` (function, line 1910)
+  - `net_fixture_start` (function, line 1915)
+  - `net_fixture_stop` (function, line 1922)
 
 ## tools/test_call_align.py
 - Doc: verify stack alignment at call sites, both parities.
@@ -225,44 +324,44 @@ Previous: [KB_tools.md](KB_tools.md)
   - `rel` (method, line 161) `def rel(self, dx, dy)`
   - `dump` (method, line 168) `def dump(self, name)`
   - `stop` (method, line 175) `def stop(self)`
-- Depends on: `kernel/time.c`
 
 ## tools/test_gui_freedom.py
 - Doc: GUI proof that freedom-gui takes real input.
 - Layer: testing
 - Language: py
 - Symbols:
-  - `Config` (class, line 45) `class Config`
-  - `note` (function, line 98) `def note(ok, msg)`
-  - `Guest` (class, line 105) `class Guest`
-  - `region_diff` (function, line 256) `def region_diff(a_path, b_path, box)`
-  - `content_origin` (function, line 264) `def content_origin(listing)`
-  - `changed_pixels` (function, line 273) `def changed_pixels(a_path, b_path, box)`
-  - `around` (function, line 283) `def around(point)`
-  - `walk` (function, line 289) `def walk(g, delta)`
-  - `foreground_phase` (function, line 300) `def foreground_phase(g)`
-  - `screen_box` (function, line 332) `def screen_box(origin, box)`
-  - `move_to` (function, line 337) `def move_to(g, frame_size, target)`
-  - `fb_move` (function, line 343) `def fb_move(g, pos, target)`
-  - `main` (function, line 350) `def main()`
-  - `__init__` (method, line 108) `def __init__(self, work)`
-  - `_connect` (method, line 132) `def _connect(self, path)`
-  - `_serial` (method, line 141) `def _serial(self)`
-  - `_reader` (method, line 146) `def _reader(self)`
-  - `snapshot` (method, line 157) `def snapshot(self)`
-  - `wait_for` (method, line 161) `def wait_for(self, text, timeout, since)`
-  - `send` (method, line 170) `def send(self, line, settle)`
-  - `qmp_cmd` (method, line 181) `def qmp_cmd(self, obj)`
-  - `_qmp` (method, line 188) `def _qmp(self, obj)`
-  - `keys` (method, line 196) `def keys(self, events)`
-  - `tap` (method, line 204) `def tap(self, qcode)`
-  - `chord` (method, line 207) `def chord(self, mod, qcode)`
-  - `rel` (method, line 210) `def rel(self, dx, dy)`
-  - `button` (method, line 215) `def button(self, down)`
-  - `wheel` (method, line 221) `def wheel(self, up)`
-  - `dump` (method, line 231) `def dump(self, name)`
-  - `stop` (method, line 237) `def stop(self)`
-- Depends on: `kernel/time.c`
+  - `Config` (class, line 46) `class Config`
+  - `note` (function, line 96) `def note(ok, msg)`
+  - `Guest` (class, line 103) `class Guest`
+  - `region_diff` (function, line 254) `def region_diff(a_path, b_path, box)`
+  - `content_origin` (function, line 262) `def content_origin(listing)`
+  - `changed_pixels` (function, line 271) `def changed_pixels(a_path, b_path, box)`
+  - `around` (function, line 281) `def around(point)`
+  - `walk` (function, line 287) `def walk(g, delta)`
+  - `foreground_phase` (function, line 298) `def foreground_phase(g)`
+  - `surface_size` (function, line 330) `def surface_size(text)`
+  - `resolve` (function, line 336) `def resolve(width, x, edge)`
+  - `screen_box` (function, line 341) `def screen_box(origin, width, box)`
+  - `move_to` (function, line 348) `def move_to(g, frame_size, target)`
+  - `fb_move` (function, line 354) `def fb_move(g, pos, target)`
+  - `main` (function, line 361) `def main()`
+  - `__init__` (method, line 106) `def __init__(self, work)`
+  - `_connect` (method, line 130) `def _connect(self, path)`
+  - `_serial` (method, line 139) `def _serial(self)`
+  - `_reader` (method, line 144) `def _reader(self)`
+  - `snapshot` (method, line 155) `def snapshot(self)`
+  - `wait_for` (method, line 159) `def wait_for(self, text, timeout, since)`
+  - `send` (method, line 168) `def send(self, line, settle)`
+  - `qmp_cmd` (method, line 179) `def qmp_cmd(self, obj)`
+  - `_qmp` (method, line 186) `def _qmp(self, obj)`
+  - `keys` (method, line 194) `def keys(self, events)`
+  - `tap` (method, line 202) `def tap(self, qcode)`
+  - `chord` (method, line 205) `def chord(self, mod, qcode)`
+  - `rel` (method, line 208) `def rel(self, dx, dy)`
+  - `button` (method, line 213) `def button(self, down)`
+  - `wheel` (method, line 219) `def wheel(self, up)`
+  - `dump` (method, line 229) `def dump(self, name)`
+  - `stop` (method, line 235) `def stop(self)`
 
 ## tools/test_gui_gfxview.py
 - Doc: pixel + serial proof of the graphics view contract.
@@ -276,7 +375,7 @@ Previous: [KB_tools.md](KB_tools.md)
   - `dark_share` (function, line 85) `def dark_share(img, box)`
   - `wait_frames` (function, line 95) `def wait_frames(g, want)`
   - `main` (function, line 110) `def main()`
-- Depends on: `kernel/time.c`, `tools/test_gui_wm.py`
+- Depends on: `tools/test_gui_wm.py`
 
 ## tools/test_gui_icon_cwd.py
 - Doc: GUI proof that dock launches ignore shell cwd.
@@ -300,7 +399,6 @@ Previous: [KB_tools.md](KB_tools.md)
   - `click` (method, line 145) `def click(self)`
   - `dump` (method, line 155) `def dump(self, name)`
   - `stop` (method, line 162) `def stop(self)`
-- Depends on: `kernel/time.c`
 
 ## tools/test_gui_menu.py
 - Doc: serial proof that the minicraft pause menu works.
@@ -308,7 +406,33 @@ Previous: [KB_tools.md](KB_tools.md)
 - Language: py
 - Symbols:
   - `main` (function, line 20) `def main()`
-- Depends on: `kernel/time.c`, `tools/test_gui_wm.py`
+- Depends on: `tools/test_gui_wm.py`
+
+## tools/test_gui_pointer.py
+- Doc: mouse buttons and wheel, and the options over them.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `Config` (class, line 22) `class Config`
+  - `Pointer` (class, line 38) `class Pointer`
+  - `check` (function, line 74) `def check(pointer)`
+  - `main` (function, line 98) `def main()`
+  - `__init__` (method, line 41) `def __init__(self, guest)`
+  - `button` (method, line 44) `def button(self, name, down)`
+  - `click` (method, line 49) `def click(self, name)`
+  - `turn` (method, line 56) `def turn(self, name, notches)`
+  - `changes` (method, line 64) `def changes(self, area, action)`
+- Depends on: `tools/test_gui_wm.py`
+
+## tools/test_gui_term.py
+- Doc: the desktop stays live under a busy program.
+- Layer: testing
+- Language: py
+- Symbols:
+  - `Config` (class, line 24) `class Config`
+  - `full_lines` (function, line 40) `def full_lines(frame)`
+  - `main` (function, line 54) `def main()`
+- Depends on: `tools/test_gui_wm.py`
 
 ## tools/test_gui_wm.py
 - Doc: GUI proof that graphics windows survive the WM.
@@ -332,8 +456,7 @@ Previous: [KB_tools.md](KB_tools.md)
   - `btn` (method, line 170) `def btn(self, down)`
   - `dump` (method, line 176) `def dump(self, name)`
   - `stop` (method, line 183) `def stop(self)`
-- Depends on: `kernel/time.c`
-- Imported by: `tools/test_gui_gfxview.py`, `tools/test_gui_menu.py`, `tools/test_gui_zoom.py`, `tools/test_readme_shot.py`
+- Imported by: `tools/test_gui_gfxview.py`, `tools/test_gui_menu.py`, `tools/test_gui_pointer.py`, `tools/test_gui_term.py`, `tools/test_gui_zoom.py`, `tools/test_readme_shot.py`
 
 ## tools/test_gui_zoom.py
 - Doc: pixel proof that GFX_ZOOM doubles the game window.
@@ -341,7 +464,7 @@ Previous: [KB_tools.md](KB_tools.md)
 - Language: py
 - Symbols:
   - `main` (function, line 22) `def main()`
-- Depends on: `kernel/time.c`, `tools/test_gui_wm.py`
+- Depends on: `tools/test_gui_wm.py`
 
 ## tools/test_http_server.py
 - Layer: testing
@@ -350,7 +473,6 @@ Previous: [KB_tools.md](KB_tools.md)
   - `Handler` (class, line 21) `class Handler(BaseHTTPRequestHandler)`
   - `do_GET` (method, line 24) `def do_GET(self)`
   - `log_message` (method, line 114) `def log_message(self, fmt)`
-- Depends on: `kernel/time.c`
 
 ## tools/test_lisp.py
 - Doc: Host test suite for the MiniOS Lisp interpreter.
@@ -373,111 +495,6 @@ Previous: [KB_tools.md](KB_tools.md)
   - `check_suite_language_only` (method, line 159) `def check_suite_language_only(self)`
   - `check_minigcc_subset` (method, line 177) `def check_minigcc_subset(self)`
   - `report` (method, line 300) `def report(self)`
-
-## tools/test_net_fixture.py
-- Doc: host-side UDP and TCP echo fixture for lxnet.
-- Layer: testing
-- Language: py
-- Symbols:
-  - `Config` (class, line 26) `class Config`
-  - `serve_udp` (function, line 34) `def serve_udp(port)`
-  - `echo_stream` (function, line 43) `def echo_stream(conn)`
-  - `serve_tcp` (function, line 53) `def serve_tcp(port)`
-  - `main` (function, line 64) `def main()`
-
-## tools/test_readme_shot.py
-- Doc: verify the desktop and refresh the README image.
-- Layer: testing
-- Language: py
-- Symbols:
-  - `Config` (class, line 43) `class Config`
-  - `crop_box` (function, line 66) `def crop_box(size, fractions)`
-  - `pixels` (function, line 73) `def pixels(img)`
-  - `count_pixels` (function, line 79) `def count_pixels(img, box, predicate)`
-  - `check_frame` (function, line 84) `def check_frame(img)`
-  - `write_atomic` (function, line 115) `def write_atomic(img, path)`
-  - `stage_scene` (function, line 131) `def stage_scene(guest)`
-  - `main` (function, line 140) `def main(argv)`
-- Depends on: `kernel/time.c`, `tools/test_gui_wm.py`
-
-## tools/test_sb16.sh
-- Doc: — targeted BDD harness for the SB16 audio path.
-- Layer: testing
-- Language: sh
-- Symbols:
-  - `fail_msg` (function, line 45)
-
-## tools/tls_test.py
-- Doc: Host-side TLS test driver for the MiniOS kernel TLS client.
-- Layer: testing
-- Language: py
-- Symbols:
-  - `run` (function, line 32) `def run(cmd)`
-  - `check` (function, line 36) `def check(cmd)`
-  - `gen_certs` (function, line 43) `def gen_certs()`
-  - `der_bytes` (function, line 160) `def der_bytes(pem_path)`
-  - `rsa_params` (function, line 168) `def rsa_params(key_path)`
-  - `ec_pub` (function, line 178) `def ec_pub(key_path)`
-  - `c_bytes` (function, line 189) `def c_bytes(data, name)`
-  - `gen_header` (function, line 197) `def gen_header(p)`
-  - `Server` (class, line 247) `class Server(Thread)`
-  - `serve` (function, line 286) `def serve(cert, key)`
-  - `serve_openssl` (function, line 294) `def serve_openssl(cert, key, chain)`
-  - `expect` (function, line 312) `def expect(bin_path, args, want_zero, marker)`
-  - `main` (function, line 325) `def main()`
-  - `server_cert` (function, line 67) `def server_cert(name, algo, curve, ca_name, ca_algo, curve_ca, extra, subj)`
-  - `__init__` (method, line 248) `def __init__(self, cert, key, tls13_ok)`
-  - `run` (method, line 254) `def run(self)`
-- Depends on: `kernel/time.c`
-
-## tools/update_sources.py
-- Doc: Update the sibling source checkouts MiniOS builds against.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `Repo` (class, line 96) `class Repo`
-  - `GitResult` (class, line 203) `class GitResult`
-  - `Outcome` (class, line 216) `class Outcome`
-  - `GitError` (class, line 232) `class GitError(RuntimeError)`
-  - `run_git` (function, line 236) `def run_git(git, cwd)`
-  - `git_out` (function, line 253) `def git_out(git, cwd)`
-  - `head_sha` (function, line 261) `def head_sha(git, path)`
-  - `short_sha` (function, line 266) `def short_sha(sha)`
-  - `current_branch` (function, line 271) `def current_branch(git, path)`
-  - `is_dirty` (function, line 276) `def is_dirty(git, path)`
-  - `is_shallow` (function, line 281) `def is_shallow(git, path)`
-  - `resolve_path` (function, line 286) `def resolve_path(directory)`
-  - `fetch_upstream` (function, line 294) `def fetch_upstream(git, path, branch, shallow_depth)`
-  - `deepen_upstream` (function, line 306) `def deepen_upstream(git, path, branch, commits)`
-  - `upstream_target` (function, line 316) `def upstream_target(git, path, branch)`
-  - `ahead_behind` (function, line 325) `def ahead_behind(git, path, branch)`
-  - `fast_forward` (function, line 339) `def fast_forward(git, path, target)`
-  - `reconcile` (function, line 344) `def reconcile(git, path, target, strategy)`
-  - `abort_reconcile` (function, line 351) `def abort_reconcile(git, path, strategy)`
-  - `conflicted_files` (function, line 359) `def conflicted_files(git, path)`
-  - `update_submodules` (function, line 365) `def update_submodules(git, path, submodules)`
-  - `handle_tracked` (function, line 375) `def handle_tracked(git, repo, path, dry_run, fetch_enabled, strategy)`
-  - `handle_pinned` (function, line 446) `def handle_pinned(git, repo, path, dry_run, fetch_enabled)`
-  - `handle_repo` (function, line 493) `def handle_repo(git, repo, directory, dry_run, fetch_enabled, strategy)`
-  - `write_snapshot` (function, line 513) `def write_snapshot(path, outcomes)`
-  - `rollback` (function, line 535) `def rollback(git, snapshot_path, directories)`
-  - `print_status` (function, line 572) `def print_status(git, selected, directories)`
-  - `print_outcome` (function, line 594) `def print_outcome(outcome)`
-  - `select_repos` (function, line 599) `def select_repos(names)`
-  - `parse_overrides` (function, line 614) `def parse_overrides(pairs)`
-  - `main` (function, line 634) `def main(argv)`
-  - `ok` (method, line 211) `def ok(self)`
-  - `changed` (method, line 228) `def changed(self)`
-
-## tools/wl_scoped.sh
-- Doc: Docstring: Scoped Wayland-mini validation for the tiled ring-3 compositor.
-- Layer: utility
-- Language: sh
-- Symbols:
-  - `say` (function, line 8)
-  - `die` (function, line 9)
-  - `mut` (function, line 77)
-  - `mutm` (function, line 84)
 
 
 Next: [KB_tools_p3.md](KB_tools_p3.md)

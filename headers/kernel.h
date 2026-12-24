@@ -18,10 +18,11 @@
 
 /* ========== Port I/O helpers ========== */
 #define ALIGN_UP(x, a) (((x) + (a) - 1) & ~((a) - 1))
-#include "arch/x86/port_io.h"
+#include "arch/port_io.h"
+#include "arch/platform.h"
 
 /* ========== VGA text mode ========== */
-#define VGA_BASE    ((volatile char *)0xB8000)
+#define VGA_BASE    ARCH_TEXT_BASE
 #define VGA_COLS    80
 #define VGA_ROWS    25
 
@@ -37,6 +38,20 @@ void vga_cursor_enable(int on);
  * across CPUs. Held across the whole vga_putc body; try-or-race so an ISR
  * dump prints rather than deadlocks on a lock held by interrupted context. */
 extern spinlock_t console_lock;
+
+/** Docstring: One whole message on the console. console_lock keeps single
+ * bytes intact; a turn keeps a kprintf or a program's write together when
+ * several CPUs or a program and the kernel print at once. Interrupts stay off
+ * for its duration, so turns are short. The wait is bounded: a fault raised
+ * while this CPU holds the turn must still be able to print its report. */
+typedef struct {
+    irqflags_t flags;
+    int held;
+} console_turn_t;
+/* Paint terminal text still waiting to be shown; now 1 ignores the pace. */
+void console_flush(int now);
+void console_turn_begin(console_turn_t *turn);
+void console_turn_end(const console_turn_t *turn);
 
 /* VGA state getters (kernel/console.c, for scrollback renderer) */
 int  vga_get_x(void);
@@ -135,7 +150,7 @@ void vga_cursor_enable(int on);
 #define SYS_KSTK_TOP    0x00088000UL
 #define SYS_KSTK_BASE   (SYS_KSTK_TOP - 0x8000)
 
-#define HEAP_BASE  MINIOS_HEAP_BASE
+#define HEAP_BASE  ARCH_HEAP_BASE
 #define HEAP_SIZE  MINIOS_HEAP_SIZE
 
 /* Kernel-owned virtual window for PCI MMIO BARs, and the largest BAR the
@@ -436,6 +451,12 @@ KFILE *kfopen(const char *path, const char *mode);
  * so open(2) on a directory takes this path instead. resolved must be a
  * directory path; trailing '/' is added by the helper. */
 KFILE *kfopen_dir(const char *resolved);
+/** Docstring: Fill out with Linux linux_dirent64 records from a directory
+ * handle, resuming where the last call stopped. Returns the bytes used, 0 at
+ * the end. The caller has validated out. */
+long  kfile_getdents64(KFILE *f, char *out, unsigned long cap);
+int  kfile_load_persistent(const char *path, char *buf, unsigned cap);
+int  kfile_save_persistent(const char *path, const char *tmp, const char *buf, unsigned len);
 int    kfclose(KFILE *f);
 /* POSIX codes reported through kerrno ("errno" for ET_REL toolchain
  * programs, which name it extern like stdout; glibc ELFs keep their
@@ -564,8 +585,10 @@ void clip_clear(void);
 int clip_len_get(void);
 int  shell_take_redirect(int *argc, char **argv, char **path, int *append_mode);
 int  shell_run_any(const char *name, int argc, char **argv);
+int  shell_read_elf_bytes(const char *name, unsigned char **out, unsigned *out_size);
 void shell_exec_builtin(int argc, char **argv);
 void shell_report_exit(int code);
+void shell_report_crash(const char *name);
 void shell_report(const char *what, const char *detail);
 
 /* ========== Symbol table and program registry ========== */
@@ -824,6 +847,11 @@ int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *rop
 /* poll(2) readiness bits of a non-socket descriptor (kernel/syscalls.c):
  * pipes, eventfds, files and the console; POLLNVAL for a closed fd. */
 int kfd_poll_revents(int fd);
+/** Docstring: kernel/kfd_io.c: Linux read, write and poll on an open
+ * description. They wait unless it is O_NONBLOCK. */
+long kfile_user_read(KFILE *f, char *buf, long cnt);
+long kfile_user_write(KFILE *f, const char *buf, long cnt);
+int kfile_revents(KFILE *f);
 /* eventfd(2) descriptions (docs/spec/smp-sched.md): create with an initial
  * counter, read (0 or -EAGAIN when the counter is 0), write (0, -EAGAIN on
  * overflow past KEVENT_MAX, -EINVAL for the all-ones value), and the

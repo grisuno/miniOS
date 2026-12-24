@@ -29,6 +29,15 @@ int main(void) {
     CHECK(rtc_days_from_civil(2099, 12, 31) == 47481, "cmos window end");
     CHECK(rtc_days_from_civil(2026, 9, 11) - rtc_days_from_civil(2026, 9, 10) == 1,
           "consecutive days differ by one");
+    {
+        long n;
+        int y, m, d;
+        for (n = 0; n <= 47481; n++) {
+            rtc_civil_from_days(n, &y, &m, &d);
+            if (rtc_days_from_civil(y, m, d) != n || m < 1 || m > 12 || d < 1 || d > 31) break;
+        }
+        CHECK(n == 47482, "every day from 1970 to 2099 converts back");
+    }
     if (!failures) printf("rtc: ok\n");
     return failures ? 1 : 0;
 }

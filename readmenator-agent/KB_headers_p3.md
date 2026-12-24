@@ -1,4 +1,4 @@
-# Subsystem: headers (page 3 of 7)
+# Subsystem: headers (page 3 of 8)
 Previous: [KB_headers_p2.md](KB_headers_p2.md)
 
 ## headers/ksignal.h
@@ -121,7 +121,7 @@ Previous: [KB_headers_p2.md](KB_headers_p2.md)
   - `KSIGNAL_FPSTATE_OFF` (macro, line 180) `#define KSIGNAL_FPSTATE_OFF`
   - `KSIGNAL_RFLAGS_KEEP` (macro, line 185) `#define KSIGNAL_RFLAGS_KEEP`
   - `KSIGNAL_RFLAGS_FORCE` (macro, line 186) `#define KSIGNAL_RFLAGS_FORCE`
-- Imported by: `kernel/sched.c`, `kernel/shell.c`, `kernel/signal.c`, `tests/test_signal.c`
+- Imported by: `arch/arm64/task.c`, `kernel/kfd_io.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/signal.c`, `tests/test_signal.c`
 
 ## headers/ktime.h
 - Doc: pure time-conversion helpers shared by the kernel clock
@@ -133,7 +133,7 @@ Previous: [KB_headers_p2.md](KB_headers_p2.md)
   - `wall_us_from_parts` (function, line 30) `static inline unsigned long wall_us_from_parts(unsigned long base_sec,
                           ...`
   - `KTIME_H` (macro, line 2) `#define KTIME_H`
-- Imported by: `kernel/syscalls.c`, `kernel/time.c`, `tests/test_ktime.c`
+- Imported by: `arch/arm64/clone.c`, `arch/arm64/linux_sys.c`, `arch/arm64/platform.c`, `arch/arm64/task.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `kernel/time.c`, `tests/test_ktime.c`
 
 ## headers/ldso.h
 - Doc: Docstring: headers/ldso.h -- minimal dynamic-linking (T8 ld.so) contract.
@@ -216,7 +216,7 @@ Previous: [KB_headers_p2.md](KB_headers_p2.md)
   - `malloc` (macro, line 235) `#define malloc(sz)`
   - `free` (macro, line 236) `#define free(p)`
   - `realloc` (macro, line 237) `#define realloc(p, sz)`
-- Depends on: `kernel/string.c`
+- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
 - Imported by: `progs/file/file.c`, `progs/vedit/vedit.c`, `tests/test_leakcheck.c`
 
 ## headers/lz4_kernel.h
@@ -327,57 +327,65 @@ Previous: [KB_headers_p2.md](KB_headers_p2.md)
   - `MINIFS_JOP_COMMIT` (macro, line 88) `#define MINIFS_JOP_COMMIT`
   - `MINIFS_JSTATE_CLEAN` (macro, line 90) `#define MINIFS_JSTATE_CLEAN`
   - `MINIFS_JSTATE_DIRTY` (macro, line 91) `#define MINIFS_JSTATE_DIRTY`
-- Imported by: `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/kfile.c`, `fs/minifs.c`, `fs/vfs.c`, `kernel.c`, `kernel/loader.c`, `kernel/minifetch.c`, `kernel/mm/paging.c`, `kernel/shell.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `tests/test_ext4.c`, `tests/test_fat32.c`
+- Imported by: `arch/arm64/linux_sys.c`, `arch/arm64/main.c`, `drivers/block.c`, `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/kfile.c`, `fs/minifs.c`, `fs/vfs.c`, `kernel.c`, `kernel/loader.c`, `kernel/minifetch.c`, `kernel/mm/paging.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `tests/test_ext4.c`, `tests/test_fat32.c`
 
 ## headers/net.h
-- Doc: net_sys_is_socket: net_connect / socket fds are NET_FD_BASE + index for Linux syscalls and *...
+- Doc: net_counters: net_connect / socket fds are NET_FD_BASE + index for Linux syscalls and *...
 - Layer: utility
 - Language: h
 - Symbols:
-  - `ring` (function, line 58) `* ring (below) is the rtl8139's 8 KB hardware ring, unrelated. */ #define NET_SOCK_RX_BUF 16384 #define...`
-  - `net_sys_is_socket` (function, line 101) `int net_sys_is_socket(long fd);`
-  - `net_sys_setsockopt` (function, line 102) `long net_sys_setsockopt(long fd, long level, long name, long val, long len);`
-  - `net_sys_getsockopt` (function, line 103) `long net_sys_getsockopt(long fd, long level, long name, long val, long lenp);`
-  - `net_sys_getsockname` (function, line 104) `long net_sys_getsockname(long fd, long addr, long lenp);`
-  - `net_sys_getpeername` (function, line 105) `long net_sys_getpeername(long fd, long addr, long lenp);`
-  - `net_sys_sendmsg` (function, line 106) `long net_sys_sendmsg(long fd, long msg, long flags);`
-  - `net_sys_sendmmsg` (function, line 107) `long net_sys_sendmmsg(long fd, long vec, long vlen, long flags);`
-  - `net_sys_fcntl` (function, line 108) `long net_sys_fcntl(long fd, long cmd, long arg);`
-  - `net_sys_ioctl` (function, line 109) `long net_sys_ioctl(long fd, long req, long arg);`
-  - `net_register_symbols` (function, line 110) `void net_register_symbols(void);`
-  - `net_cmd_status` (function, line 113) `void net_cmd_status(void);`
-  - `net_cmd_ping` (function, line 114) `void net_cmd_ping(const char *ip_text);`
-  - `net_get_addrs` (function, line 115) `void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4]);`
-  - `net_cmd_dns` (function, line 116) `void net_cmd_dns(const char *host);`
-  - `net_open` (function, line 119) `int net_open(void);`
-  - `net_connect` (function, line 120) `int net_connect(const char *host, unsigned short port);`
-  - `net_send` (function, line 121) `int net_send(int fd, const char *buf, int len);`
-  - `net_recv` (function, line 122) `int net_recv(int fd, char *buf, int len);`
-  - `net_recv_timeout` (function, line 124) `int net_recv_timeout(int fd, char *buf, int len, unsigned long timeout_ms);`
-  - `net_close` (function, line 125) `void net_close(int fd);`
-  - `demux` (function, line 131) `* segment through the production demux (httpd selftest). */ int net_listen(unsigned short port);`
-  - `net_accept_nb` (function, line 133) `int net_accept_nb(int fd);`
-  - `net_accept` (function, line 134) `int net_accept(int fd, unsigned long timeout_ms);`
-  - `net_sock_state` (function, line 135) `int net_sock_state(int fd);`
-  - `net_sock_seq` (function, line 136) `int net_sock_seq(int fd, unsigned *seq_out, unsigned *ack_out);`
-  - `net_test_inject_tcp` (function, line 137) `int net_test_inject_tcp(const unsigned char peer[4], unsigned short pport, unsigned short lport, unsigned char...`
-  - `net_sys_socket` (function, line 142) `long net_sys_socket(long a1, long a2, long a3);`
-  - `net_sys_connect` (function, line 143) `long net_sys_connect(long fd, long sockaddr, long addrlen);`
-  - `net_sys_bind` (function, line 144) `long net_sys_bind(long fd, long sockaddr, long addrlen);`
-  - `net_sys_listen` (function, line 145) `long net_sys_listen(long fd, long backlog);`
-  - `net_sys_accept` (function, line 146) `long net_sys_accept(long fd, long sockaddr, long addrlen);`
-  - `net_sys_sendto` (function, line 147) `long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen);`
-  - `net_sys_recvfrom` (function, line 148) `long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen);`
-  - `net_sys_shutdown` (function, line 149) `long net_sys_shutdown(long fd, long how);`
-  - `net_sys_close` (function, line 150) `long net_sys_close(long fd);`
-  - `net_sys_poll` (function, line 151) `long net_sys_poll(long fds, long nfds, long timeout_ms);`
-  - `net_sys_dns` (function, line 152) `long net_sys_dns(long host);`
-  - `net_time_ms` (function, line 155) `unsigned long net_time_ms(void);`
-  - `net_rx_handle_frame` (function, line 159) `void net_rx_handle_frame(const unsigned char *frame, unsigned len);`
-  - `stack` (function, line 162) `* the stack (dropped fragments);`
-  - `tls_free_fd` (function, line 170) `void tls_free_fd(int fd);`
-  - `net_rx_dropped` (variable, line 163) `extern unsigned int net_rx_dropped;`
-  - `net6_rx_dropped` (variable, line 164) `extern unsigned int net6_rx_dropped;`
+  - `net_init` (function, line 108) `void net_init(void);`
+  - `net_counters` (function, line 110) `void net_counters(unsigned int *tx_frames, unsigned int *rx_frames);`
+  - `net_sys_is_socket` (function, line 112) `int net_sys_is_socket(long fd);`
+  - `net_sys_setsockopt` (function, line 113) `long net_sys_setsockopt(long fd, long level, long name, long val, long len);`
+  - `net_sys_getsockopt` (function, line 114) `long net_sys_getsockopt(long fd, long level, long name, long val, long lenp);`
+  - `net_sys_getsockname` (function, line 115) `long net_sys_getsockname(long fd, long addr, long lenp);`
+  - `net_sys_getpeername` (function, line 116) `long net_sys_getpeername(long fd, long addr, long lenp);`
+  - `net_sys_sendmsg` (function, line 117) `long net_sys_sendmsg(long fd, long msg, long flags);`
+  - `net_sys_sendmmsg` (function, line 118) `long net_sys_sendmmsg(long fd, long vec, long vlen, long flags);`
+  - `net_sys_fcntl` (function, line 119) `long net_sys_fcntl(long fd, long cmd, long arg);`
+  - `net_sys_ioctl` (function, line 120) `long net_sys_ioctl(long fd, long req, long arg);`
+  - `net_sys_is_unix` (function, line 124) `int net_sys_is_unix(long fd);`
+  - `net_sys_unix_socketpair` (function, line 125) `long net_sys_unix_socketpair(long family, long type, long protocol, long sv);`
+  - `net_sys_unix_recv` (function, line 126) `long net_sys_unix_recv(long fd, long buf, long len, long flags);`
+  - `net_sys_unix_send` (function, line 127) `long net_sys_unix_send(long fd, long buf, long len, long flags);`
+  - `net_sys_unix_revents` (function, line 128) `int net_sys_unix_revents(long fd);`
+  - `net_sys_unix_fcntl` (function, line 129) `long net_sys_unix_fcntl(long fd, long cmd, long arg);`
+  - `net_sys_unix_ioctl` (function, line 130) `long net_sys_unix_ioctl(long fd, long req, long arg);`
+  - `net_register_symbols` (function, line 131) `void net_register_symbols(void);`
+  - `net_cmd_status` (function, line 134) `void net_cmd_status(void);`
+  - `net_cmd_ping` (function, line 135) `void net_cmd_ping(const char *ip_text);`
+  - `net_get_addrs` (function, line 136) `void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4]);`
+  - `net_cmd_dns` (function, line 137) `void net_cmd_dns(const char *host);`
+  - `net_open` (function, line 140) `int net_open(void);`
+  - `net_connect` (function, line 141) `int net_connect(const char *host, unsigned short port);`
+  - `net_send` (function, line 142) `int net_send(int fd, const char *buf, int len);`
+  - `net_recv` (function, line 143) `int net_recv(int fd, char *buf, int len);`
+  - `net_recv_timeout` (function, line 145) `int net_recv_timeout(int fd, char *buf, int len, unsigned long timeout_ms);`
+  - `net_close` (function, line 146) `void net_close(int fd);`
+  - `demux` (function, line 152) `* segment through the production demux (httpd selftest). */ int net_listen(unsigned short port);`
+  - `net_accept_nb` (function, line 154) `int net_accept_nb(int fd);`
+  - `net_accept` (function, line 155) `int net_accept(int fd, unsigned long timeout_ms);`
+  - `net_sock_state` (function, line 156) `int net_sock_state(int fd);`
+  - `net_sock_seq` (function, line 157) `int net_sock_seq(int fd, unsigned *seq_out, unsigned *ack_out);`
+  - `net_test_inject_tcp` (function, line 158) `int net_test_inject_tcp(const unsigned char peer[4], unsigned short pport, unsigned short lport, unsigned char...`
+  - `net_sys_socket` (function, line 163) `long net_sys_socket(long a1, long a2, long a3);`
+  - `net_sys_connect` (function, line 164) `long net_sys_connect(long fd, long sockaddr, long addrlen);`
+  - `net_sys_bind` (function, line 165) `long net_sys_bind(long fd, long sockaddr, long addrlen);`
+  - `net_sys_listen` (function, line 166) `long net_sys_listen(long fd, long backlog);`
+  - `net_sys_accept` (function, line 167) `long net_sys_accept(long fd, long sockaddr, long addrlen);`
+  - `net_sys_sendto` (function, line 168) `long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen);`
+  - `net_sys_recvfrom` (function, line 169) `long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen);`
+  - `net_sys_shutdown` (function, line 170) `long net_sys_shutdown(long fd, long how);`
+  - `net_sys_close` (function, line 171) `long net_sys_close(long fd);`
+  - `net_sys_poll` (function, line 172) `long net_sys_poll(long fds, long nfds, long timeout_ms);`
+  - `net_sys_dns` (function, line 173) `long net_sys_dns(long host);`
+  - `net_time_ms` (function, line 176) `unsigned long net_time_ms(void);`
+  - `net_rx_handle_frame` (function, line 180) `void net_rx_handle_frame(const unsigned char *frame, unsigned len);`
+  - `stack` (function, line 183) `* the stack (dropped fragments);`
+  - `tls_free_fd` (function, line 191) `void tls_free_fd(int fd);`
+  - `net_rx_dropped` (variable, line 184) `extern unsigned int net_rx_dropped;`
+  - `net6_rx_dropped` (variable, line 185) `extern unsigned int net6_rx_dropped;`
   - `NET_H` (macro, line 2) `#define NET_H`
   - `NET_IP_ADDR` (macro, line 5) `#define NET_IP_ADDR`
   - `NET_NETMASK` (macro, line 6) `#define NET_NETMASK`
@@ -407,37 +415,41 @@ Previous: [KB_headers_p2.md](KB_headers_p2.md)
   - `NET_ARP_REQUEST` (macro, line 51) `#define NET_ARP_REQUEST`
   - `NET_ARP_REPLY` (macro, line 52) `#define NET_ARP_REPLY`
   - `NET_TCP_MSS` (macro, line 55) `#define NET_TCP_MSS`
-  - `NET_TCP_WINDOW` (macro, line 56) `#define NET_TCP_WINDOW`
-  - `NET_SOCK_RX_BUF` (macro, line 59) `#define NET_SOCK_RX_BUF`
-  - `NET_RX_RING_SIZE` (macro, line 60) `#define NET_RX_RING_SIZE`
-  - `NET_SOCKETS` (macro, line 61) `#define NET_SOCKETS`
-  - `NET_DNS_PORT` (macro, line 62) `#define NET_DNS_PORT`
-  - `NET_EPHEMERAL_MIN` (macro, line 63) `#define NET_EPHEMERAL_MIN`
-  - `NET_DNS_TRIES` (macro, line 64) `#define NET_DNS_TRIES`
-  - `NET_DNS_TMO_MS` (macro, line 65) `#define NET_DNS_TMO_MS`
-  - `NET_CONNECT_TMO_S` (macro, line 66) `#define NET_CONNECT_TMO_S`
-  - `NET_RETRY_MS` (macro, line 67) `#define NET_RETRY_MS`
-  - `NET_ACCEPT_TMO_MS` (macro, line 68) `#define NET_ACCEPT_TMO_MS`
-  - `NET_TX_MAX` (macro, line 69) `#define NET_TX_MAX`
-  - `NET_FD_BASE` (macro, line 72) `#define NET_FD_BASE`
-  - `NET_UDP_SOCKETS` (macro, line 77) `#define NET_UDP_SOCKETS`
-  - `NET_UDP_QUEUE` (macro, line 78) `#define NET_UDP_QUEUE`
-  - `NET_UDP_DGRAM_MAX` (macro, line 79) `#define NET_UDP_DGRAM_MAX`
-  - `NET_UDP_FD_BASE` (macro, line 80) `#define NET_UDP_FD_BASE`
-  - `NET_UDP_EPHEMERAL_MIN` (macro, line 81) `#define NET_UDP_EPHEMERAL_MIN`
-  - `NET_UDP_EPHEMERAL_MAX` (macro, line 82) `#define NET_UDP_EPHEMERAL_MAX`
-  - `NET_SOCKADDR_IN_LEN` (macro, line 83) `#define NET_SOCKADDR_IN_LEN`
-  - `NET_MSGHDR_LEN` (macro, line 85) `#define NET_MSGHDR_LEN`
-  - `NET_MMSGHDR_LEN` (macro, line 86) `#define NET_MMSGHDR_LEN`
-  - `NET_MSGHDR_NAME_OFF` (macro, line 87) `#define NET_MSGHDR_NAME_OFF`
-  - `NET_MSGHDR_NAMELEN_OFF` (macro, line 88) `#define NET_MSGHDR_NAMELEN_OFF`
-  - `NET_MSGHDR_IOV_OFF` (macro, line 89) `#define NET_MSGHDR_IOV_OFF`
-  - `NET_MSGHDR_IOVLEN_OFF` (macro, line 90) `#define NET_MSGHDR_IOVLEN_OFF`
-  - `NET_MMSGHDR_LEN_OFF` (macro, line 91) `#define NET_MMSGHDR_LEN_OFF`
-  - `NET_IOV_LEN` (macro, line 92) `#define NET_IOV_LEN`
-  - `NET_IOV_MAX` (macro, line 93) `#define NET_IOV_MAX`
-  - `NET_MMSG_MAX` (macro, line 94) `#define NET_MMSG_MAX`
-- Imported by: `drivers/virtio_net.c`, `headers/net/rtl8139.h`, `headers/tls_port.h`, `kernel.c`, `kernel/minifetch.c`, `kernel/shell.c`, `kernel/syscalls.c`, `net/net.c`, `net/rtl8139.c`
+  - `NET_TCP_MSS_RX` (macro, line 57) `#define NET_TCP_MSS_RX`
+  - `NET_SOCK_RX_BUF` (macro, line 61) `#define NET_SOCK_RX_BUF`
+  - `NET_WINDOW_STEP` (macro, line 62) `#define NET_WINDOW_STEP`
+  - `NET_RX_RING_SIZE` (macro, line 63) `#define NET_RX_RING_SIZE`
+  - `NET_SOCKETS` (macro, line 64) `#define NET_SOCKETS`
+  - `NET_DNS_PORT` (macro, line 65) `#define NET_DNS_PORT`
+  - `NET_EPHEMERAL_MIN` (macro, line 66) `#define NET_EPHEMERAL_MIN`
+  - `NET_DNS_TRIES` (macro, line 67) `#define NET_DNS_TRIES`
+  - `NET_DNS_TMO_MS` (macro, line 68) `#define NET_DNS_TMO_MS`
+  - `NET_CONNECT_TMO_S` (macro, line 69) `#define NET_CONNECT_TMO_S`
+  - `NET_RETRY_MS` (macro, line 70) `#define NET_RETRY_MS`
+  - `NET_ACCEPT_TMO_MS` (macro, line 71) `#define NET_ACCEPT_TMO_MS`
+  - `NET_TX_MAX` (macro, line 72) `#define NET_TX_MAX`
+  - `NET_FD_BASE` (macro, line 75) `#define NET_FD_BASE`
+  - `NET_UDP_SOCKETS` (macro, line 80) `#define NET_UDP_SOCKETS`
+  - `NET_UDP_QUEUE` (macro, line 81) `#define NET_UDP_QUEUE`
+  - `NET_UDP_DGRAM_MAX` (macro, line 82) `#define NET_UDP_DGRAM_MAX`
+  - `NET_UDP_FD_BASE` (macro, line 83) `#define NET_UDP_FD_BASE`
+  - `NET_UDP_EPHEMERAL_MIN` (macro, line 84) `#define NET_UDP_EPHEMERAL_MIN`
+  - `NET_UDP_EPHEMERAL_MAX` (macro, line 85) `#define NET_UDP_EPHEMERAL_MAX`
+  - `NET_UNIX_PAIRS` (macro, line 89) `#define NET_UNIX_PAIRS`
+  - `NET_UNIX_FD_BASE` (macro, line 90) `#define NET_UNIX_FD_BASE`
+  - `NET_UNIX_BUF` (macro, line 91) `#define NET_UNIX_BUF`
+  - `NET_SOCKADDR_IN_LEN` (macro, line 92) `#define NET_SOCKADDR_IN_LEN`
+  - `NET_MSGHDR_LEN` (macro, line 94) `#define NET_MSGHDR_LEN`
+  - `NET_MMSGHDR_LEN` (macro, line 95) `#define NET_MMSGHDR_LEN`
+  - `NET_MSGHDR_NAME_OFF` (macro, line 96) `#define NET_MSGHDR_NAME_OFF`
+  - `NET_MSGHDR_NAMELEN_OFF` (macro, line 97) `#define NET_MSGHDR_NAMELEN_OFF`
+  - `NET_MSGHDR_IOV_OFF` (macro, line 98) `#define NET_MSGHDR_IOV_OFF`
+  - `NET_MSGHDR_IOVLEN_OFF` (macro, line 99) `#define NET_MSGHDR_IOVLEN_OFF`
+  - `NET_MMSGHDR_LEN_OFF` (macro, line 100) `#define NET_MMSGHDR_LEN_OFF`
+  - `NET_IOV_LEN` (macro, line 101) `#define NET_IOV_LEN`
+  - `NET_IOV_MAX` (macro, line 102) `#define NET_IOV_MAX`
+  - `NET_MMSG_MAX` (macro, line 103) `#define NET_MMSG_MAX`
+- Imported by: `arch/arm64/absent.c`, `arch/arm64/linux_sys.c`, `arch/arm64/main.c`, `arch/arm64/net_mmio.c`, `drivers/intel_nic.c`, `drivers/virtio_net.c`, `headers/net/rtl8139.h`, `headers/tls_port.h`, `kernel.c`, `kernel/kfd_io.c`, `kernel/minifetch.c`, `kernel/select.c`, `kernel/shell.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `net/net.c`, `net/net_config.c`, `net/rtl8139.c`
 
 ## headers/panic.h
 - Doc: Docstring: panic.h -- Kernel panic backtrace contract (header-only).
@@ -474,7 +486,7 @@ Previous: [KB_headers_p2.md](KB_headers_p2.md)
   - `PCACHE_H` (macro, line 17) `#define PCACHE_H`
   - `PCACHE_PAGES` (macro, line 20) `#define PCACHE_PAGES`
   - `PCACHE_PAGE` (macro, line 23) `#define PCACHE_PAGE`
-- Imported by: `fs/minifs.c`, `fs/pcache.c`, `kernel.c`, `kernel/loader.c`, `kernel/mm/paging.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/syscalls.c`, `tests/test_pcache.c`
+- Imported by: `arch/arm64/main.c`, `fs/minifs.c`, `fs/pcache.c`, `kernel.c`, `kernel/loader.c`, `kernel/mm/paging.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/syscalls.c`, `tests/test_pcache.c`
 
 
 Next: [KB_headers_p4.md](KB_headers_p4.md)

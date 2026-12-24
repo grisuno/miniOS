@@ -1,500 +1,500 @@
-# Symbols (page 8 of 29)
+# Symbols (page 8 of 33)
 Previous: [SYMBOLS_p7.md](SYMBOLS_p7.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `TLS_HS_SERVER_HELLO_DONE` | macro | `headers/tls.h:23` | `#define TLS_HS_SERVER_HELLO_DONE` |
-| `TLS_HS_SERVER_KEY_EXCHANGE` | macro | `headers/tls.h:22` | `#define TLS_HS_SERVER_KEY_EXCHANGE` |
-| `TLS_HS_TIMEOUT_MS` | macro | `headers/tls.h:50` | `#define TLS_HS_TIMEOUT_MS` |
-| `TLS_MSG_MAX` | macro | `headers/tls.h:13` | `#define TLS_MSG_MAX` |
-| `TLS_PLAIN_MAX` | macro | `headers/tls.h:14` | `#define TLS_PLAIN_MAX` |
-| `TLS_READ_TIMEOUT_MS` | macro | `headers/tls.h:51` | `#define TLS_READ_TIMEOUT_MS` |
-| `TLS_REC_HEADER` | macro | `headers/tls.h:11` | `#define TLS_REC_HEADER` |
-| `TLS_REC_MAX` | macro | `headers/tls.h:12` | `#define TLS_REC_MAX` |
-| `TLS_ROOT_COUNT` | macro | `headers/tls.h:68` | `#define TLS_ROOT_COUNT` |
-| `TLS_SIG_ECDSA_P256_SHA256` | macro | `headers/tls.h:33` | `#define TLS_SIG_ECDSA_P256_SHA256` |
-| `TLS_SIG_ECDSA_P384_SHA384` | macro | `headers/tls.h:34` | `#define TLS_SIG_ECDSA_P384_SHA384` |
-| `TLS_SIG_RSA_PKCS1_SHA256` | macro | `headers/tls.h:32` | `#define TLS_SIG_RSA_PKCS1_SHA256` |
-| `TLS_VERSION_TLS10` | macro | `headers/tls.h:16` | `#define TLS_VERSION_TLS10` |
-| `TLS_VERSION_TLS12` | macro | `headers/tls.h:15` | `#define TLS_VERSION_TLS12` |
-| `aes128_encrypt_block` | function | `headers/tls.h:184` | `void aes128_encrypt_block(const unsigned char key[16], const unsigned char in[16], unsigned char out[16]);` |
-| `aes128_gcm_open` | function | `headers/tls.h:197` | `int aes128_gcm_open(const unsigned char key[16], const unsigned char salt[4], unsigned long long seq, const unsigned...` |
-| `aes128_gcm_open_core` | function | `headers/tls.h:213` | `int aes128_gcm_open_core(const unsigned char key[16], const unsigned char nonce[12], const unsigned char *aad...` |
-| `aes128_gcm_seal` | function | `headers/tls.h:189` | `int aes128_gcm_seal(const unsigned char key[16], const unsigned char salt[4], unsigned long long seq, const unsigned...` |
-| `aes128_gcm_seal_core` | function | `headers/tls.h:208` | `int aes128_gcm_seal_core(const unsigned char key[16], const unsigned char nonce[12], const unsigned char *aad...` |
-| `ecdsa_verify` | function | `headers/tls.h:243` | `int ecdsa_verify(int curve, const unsigned char pub_x[], const unsigned char pub_y[], const unsigned char digest[]...` |
-| `hmac_sha256` | function | `headers/tls.h:174` | `void hmac_sha256(const unsigned char *key, unsigned klen, const unsigned char *data, unsigned dlen, unsigned char...` |
-| `now` | function | `headers/tls.h:267` | `* window against now (days since epoch). Returns 0 on success. */ int tls_x509_verify_chain(const unsigned char...` |
-| `p256_ecdh` | function | `headers/tls.h:231` | `int p256_ecdh(const unsigned char priv[32], const unsigned char peer_x[32], const unsigned char peer_y[32], unsigned...` |
-| `p256_point_valid` | function | `headers/tls.h:236` | `int p256_point_valid(const unsigned char x[32], const unsigned char y[32]);` |
-| `p256_pub` | function | `headers/tls.h:237` | `int p256_pub(const unsigned char priv[32], unsigned char x[32], unsigned char y[32]);` |
-| `p256_scalar_mult` | function | `headers/tls.h:222` | `int p256_scalar_mult(const unsigned char scalar[32], const unsigned char qx[32], const unsigned char qy[32]...` |
-| `p256_scalar_valid` | function | `headers/tls.h:239` | `int p256_scalar_valid(const unsigned char scalar[32]);` |
-| `p384_scalar_mult` | function | `headers/tls.h:225` | `int p384_scalar_mult(const unsigned char scalar[48], const unsigned char qx[48], const unsigned char qy[48]...` |
-| `rsa_pkcs1_verify_sha256` | function | `headers/tls.h:249` | `int rsa_pkcs1_verify_sha256(const unsigned char *n, unsigned n_len, const unsigned char *e, unsigned e_len, const...` |
-| `rsa_pkcs1_verify_sha384` | function | `headers/tls.h:253` | `int rsa_pkcs1_verify_sha384(const unsigned char *n, unsigned n_len, const unsigned char *e, unsigned e_len, const...` |
-| `sha256` | function | `headers/tls.h:171` | `void sha256(const unsigned char *data, unsigned len, unsigned char out[32]);` |
-| `sha256_ctx` | struct | `headers/tls.h:79` | `` |
-| `sha256_final` | function | `headers/tls.h:170` | `void sha256_final(struct sha256_ctx *c, unsigned char out[32]);` |
-| `sha256_init` | function | `headers/tls.h:168` | `void sha256_init(struct sha256_ctx *c);` |
-| `sha256_update` | function | `headers/tls.h:169` | `void sha256_update(struct sha256_ctx *c, const unsigned char *data, unsigned len);` |
-| `sha384` | function | `headers/tls.h:172` | `void sha384(const unsigned char *data, unsigned len, unsigned char out[48]);` |
-| `tls_free_fd` | function | `headers/tls.h:293` | `static inline void tls_free_fd(int fd)` |
-| `tls_handshake` | function | `headers/tls.h:277` | `int tls_handshake(int fd, const char *host);` |
-| `tls_prf` | function | `headers/tls.h:179` | `void tls_prf(const unsigned char *secret, unsigned secret_len, const char *label, const unsigned char *seed...` |
-| `tls_pubkey` | struct | `headers/tls.h:85` | `` |
-| `tls_recv` | function | `headers/tls.h:284` | `int tls_recv(int fd, char *buf, int len);` |
-| `tls_root` | struct | `headers/tls.h:70` | `` |
-| `tls_roots` | variable | `headers/tls.h:75` | `extern const struct tls_root tls_roots[TLS_ROOT_COUNT];` |
-| `tls_send` | function | `headers/tls.h:280` | `int tls_send(int fd, const char *buf, int len);` |
-| `tls_session` | struct | `headers/tls.h:95` | `` |
-| `tls_sys_handshake` | function | `headers/tls.h:297` | `long tls_sys_handshake(long fd, long host);` |
-| `tls_sys_recv` | function | `headers/tls.h:299` | `long tls_sys_recv(long fd, long buf, long len);` |
-| `tls_sys_send` | function | `headers/tls.h:298` | `long tls_sys_send(long fd, long buf, long len);` |
-| `tls_x509_parse_pubkey` | function | `headers/tls.h:261` | `int tls_x509_parse_pubkey(const unsigned char *der, unsigned len, struct tls_pubkey *pk);` |
-| `TLS_CLOSE` | macro | `headers/tls_port.h:38` | `#define TLS_CLOSE` |
-| `TLS_CLOSE` | macro | `headers/tls_port.h:89` | `#define TLS_CLOSE` |
-| `TLS_CLOSE` | macro | `headers/tls_port.h:114` | `#define TLS_CLOSE` |
-| `TLS_FD_MAX` | macro | `headers/tls_port.h:18` | `#define TLS_FD_MAX` |
-| `TLS_FD_MAX` | macro | `headers/tls_port.h:71` | `#define TLS_FD_MAX` |
-| `TLS_FD_MAX` | macro | `headers/tls_port.h:115` | `#define TLS_FD_MAX` |
-| `TLS_FREE` | macro | `headers/tls_port.h:22` | `#define TLS_FREE(p)` |
-| `TLS_FREE` | macro | `headers/tls_port.h:75` | `#define TLS_FREE(p)` |
-| `TLS_FREE` | macro | `headers/tls_port.h:105` | `#define TLS_FREE(p)` |
-| `TLS_MALLOC` | macro | `headers/tls_port.h:21` | `#define TLS_MALLOC(n)` |
-| `TLS_MALLOC` | macro | `headers/tls_port.h:74` | `#define TLS_MALLOC(n)` |
-| `TLS_MALLOC` | macro | `headers/tls_port.h:104` | `#define TLS_MALLOC(n)` |
-| `TLS_MEMCMP` | macro | `headers/tls_port.h:25` | `#define TLS_MEMCMP` |
-| `TLS_MEMCMP` | macro | `headers/tls_port.h:78` | `#define TLS_MEMCMP` |
-| `TLS_MEMCMP` | macro | `headers/tls_port.h:108` | `#define TLS_MEMCMP` |
-| `TLS_MEMCPY` | macro | `headers/tls_port.h:23` | `#define TLS_MEMCPY` |
-| `TLS_MEMCPY` | macro | `headers/tls_port.h:76` | `#define TLS_MEMCPY` |
-| `TLS_MEMCPY` | macro | `headers/tls_port.h:106` | `#define TLS_MEMCPY` |
-| `TLS_MEMSET` | macro | `headers/tls_port.h:24` | `#define TLS_MEMSET` |
-| `TLS_MEMSET` | macro | `headers/tls_port.h:77` | `#define TLS_MEMSET` |
-| `TLS_MEMSET` | macro | `headers/tls_port.h:107` | `#define TLS_MEMSET` |
-| `TLS_PORT_H` | macro | `headers/tls_port.h:2` | `#define TLS_PORT_H` |
-| `TLS_PRINTF` | macro | `headers/tls_port.h:20` | `#define TLS_PRINTF` |
-| `TLS_PRINTF` | macro | `headers/tls_port.h:73` | `#define TLS_PRINTF` |
-| `TLS_PRINTF` | macro | `headers/tls_port.h:103` | `#define TLS_PRINTF` |
-| `TLS_RECV` | macro | `headers/tls_port.h:36` | `#define TLS_RECV` |
-| `TLS_RECV` | macro | `headers/tls_port.h:87` | `#define TLS_RECV` |
-| `TLS_RECV` | macro | `headers/tls_port.h:112` | `#define TLS_RECV` |
-| `TLS_RECV_TIMEOUT` | macro | `headers/tls_port.h:37` | `#define TLS_RECV_TIMEOUT` |
-| `TLS_RECV_TIMEOUT` | macro | `headers/tls_port.h:88` | `#define TLS_RECV_TIMEOUT` |
-| `TLS_RECV_TIMEOUT` | macro | `headers/tls_port.h:113` | `#define TLS_RECV_TIMEOUT` |
-| `TLS_SEND` | macro | `headers/tls_port.h:35` | `#define TLS_SEND` |
-| `TLS_SEND` | macro | `headers/tls_port.h:86` | `#define TLS_SEND` |
-| `TLS_SEND` | macro | `headers/tls_port.h:111` | `#define TLS_SEND` |
-| `TLS_STRLEN` | macro | `headers/tls_port.h:26` | `#define TLS_STRLEN` |
-| `TLS_STRLEN` | macro | `headers/tls_port.h:79` | `#define TLS_STRLEN` |
-| `TLS_STRLEN` | macro | `headers/tls_port.h:109` | `#define TLS_STRLEN` |
-| `gettimeofday` | function | `headers/tls_port.h:64` | `* gettimeofday(96) and entropy from /dev/urandom with a time/pid * fallback. Session slots are indexed by raw OS fd...` |
-| `sockets` | function | `headers/tls_port.h:62` | `* sockets (glibc maps socket/connect/send/recv/poll onto the MiniOS * Linux ABI numbers the kernel implements);` |
-| `syscall` | function | `headers/tls_port.h:95` | `* the MiniOS DNS syscall (200, invoked sig-0-safe). 0 on success. */ int tls_u_resolve(const char *host, unsigned...` |
-| `these` | function | `headers/tls_port.h:29` | `* of these (tls_test.c). */ extern int tls_test_send(int fd, const char *buf, int len);` |
-| `tls_now_days` | function | `headers/tls_port.h:40` | `static inline long tls_now_days(void)` |
-| `tls_random` | function | `headers/tls_port.h:44` | `static inline void tls_random(unsigned char *out, unsigned len)` |
-| `tls_test_close` | function | `headers/tls_port.h:33` | `extern void tls_test_close(int fd);` |
-| `tls_test_recv` | function | `headers/tls_port.h:31` | `extern int tls_test_recv(int fd, char *buf, int len);` |
-| `tls_test_recv_timeout` | function | `headers/tls_port.h:32` | `extern int tls_test_recv_timeout(int fd, char *buf, int len, unsigned long ms);` |
-| `tls_u_close` | function | `headers/tls_port.h:84` | `void tls_u_close(int fd);` |
-| `tls_u_recv` | function | `headers/tls_port.h:82` | `int tls_u_recv(int fd, char *buf, int len);` |
-| `tls_u_recv_timeout` | function | `headers/tls_port.h:83` | `int tls_u_recv_timeout(int fd, char *buf, int len, unsigned long ms);` |
-| `TTY_ATTRS_LEN` | macro | `headers/tty.h:14` | `#define TTY_ATTRS_LEN` |
-| `TTY_ECHO` | macro | `headers/tty.h:26` | `#define TTY_ECHO` |
-| `TTY_ECHOCTL` | macro | `headers/tty.h:30` | `#define TTY_ECHOCTL` |
-| `TTY_ECHOE` | macro | `headers/tty.h:27` | `#define TTY_ECHOE` |
-| `TTY_ECHOK` | macro | `headers/tty.h:28` | `#define TTY_ECHOK` |
-| `TTY_ECHONL` | macro | `headers/tty.h:29` | `#define TTY_ECHONL` |
-| `TTY_H` | macro | `headers/tty.h:2` | `#define TTY_H` |
-| `TTY_ICANON` | macro | `headers/tty.h:25` | `#define TTY_ICANON` |
-| `TTY_ICRNL` | macro | `headers/tty.h:16` | `#define TTY_ICRNL` |
-| `TTY_ISIG` | macro | `headers/tty.h:24` | `#define TTY_ISIG` |
-| `TTY_LINE_MAX` | macro | `headers/tty.h:13` | `#define TTY_LINE_MAX` |
-| `TTY_NCCS` | macro | `headers/tty.h:12` | `#define TTY_NCCS` |
-| `TTY_SIGINT` | macro | `headers/tty.h:20` | `#define TTY_SIGINT` |
-| `TTY_SIGQUIT` | macro | `headers/tty.h:21` | `#define TTY_SIGQUIT` |
-| `TTY_SIGTSTP` | macro | `headers/tty.h:22` | `#define TTY_SIGTSTP` |
-| `TTY_VEOF` | macro | `headers/tty.h:36` | `#define TTY_VEOF` |
-| `TTY_VEOL` | macro | `headers/tty.h:42` | `#define TTY_VEOL` |
-| `TTY_VERASE` | macro | `headers/tty.h:34` | `#define TTY_VERASE` |
-| `TTY_VINTR` | macro | `headers/tty.h:32` | `#define TTY_VINTR` |
-| `TTY_VKILL` | macro | `headers/tty.h:35` | `#define TTY_VKILL` |
-| `TTY_VMIN` | macro | `headers/tty.h:38` | `#define TTY_VMIN` |
-| `TTY_VQUIT` | macro | `headers/tty.h:33` | `#define TTY_VQUIT` |
-| `TTY_VSTART` | macro | `headers/tty.h:39` | `#define TTY_VSTART` |
-| `TTY_VSTOP` | macro | `headers/tty.h:40` | `#define TTY_VSTOP` |
-| `TTY_VSUSP` | macro | `headers/tty.h:41` | `#define TTY_VSUSP` |
-| `TTY_VTIME` | macro | `headers/tty.h:37` | `#define TTY_VTIME` |
-| `TTY_VWERASE` | macro | `headers/tty.h:43` | `#define TTY_VWERASE` |
-| `console_tty` | variable | `headers/tty.h:64` | `extern tty_t console_tty;` |
-| `iflag` | type_alias | `headers/tty.h:44` | `typedef struct tty { unsigned iflag;` |
-| `programs` | function | `headers/tty.h:6` | `* programs (glibc, libc-less ones with raw syscalls) share one ABI: * [0..3] c_iflag [4..7] c_oflag [8..11] c_cflag...` |
-| `tty` | struct | `headers/tty.h:45` | `` |
-| `tty_eof` | function | `headers/tty.h:71` | `int tty_eof(tty_t *t);` |
-| `tty_feed` | function | `headers/tty.h:68` | `void tty_feed(tty_t *t, int c);` |
-| `tty_get_attrs` | function | `headers/tty.h:72` | `int tty_get_attrs(const tty_t *t, unsigned char *out);` |
-| `tty_init` | function | `headers/tty.h:66` | `void tty_init(tty_t *t, void (*putc)(int));` |
-| `tty_ready` | function | `headers/tty.h:69` | `unsigned tty_ready(const tty_t *t);` |
-| `tty_reset_input` | function | `headers/tty.h:67` | `void tty_reset_input(tty_t *t);` |
-| `tty_set_attrs` | function | `headers/tty.h:73` | `int tty_set_attrs(tty_t *t, const unsigned char *in);` |
-| `tty_take` | function | `headers/tty.h:70` | `unsigned tty_take(tty_t *t, char *buf, unsigned n);` |
-| `COL_BG` | macro | `headers/vga_fb.h:83` | `#define COL_BG` |
-| `COL_BLACK` | macro | `headers/vga_fb.h:82` | `#define COL_BLACK` |
-| `COL_BORDER` | macro | `headers/vga_fb.h:91` | `#define COL_BORDER` |
-| `COL_HIGHLIGHT` | macro | `headers/vga_fb.h:94` | `#define COL_HIGHLIGHT` |
-| `COL_SCROLLBAR` | macro | `headers/vga_fb.h:95` | `#define COL_SCROLLBAR` |
-| `COL_SCROLL_THUMB` | macro | `headers/vga_fb.h:96` | `#define COL_SCROLL_THUMB` |
-| `COL_SHADOW` | macro | `headers/vga_fb.h:93` | `#define COL_SHADOW` |
-| `COL_TASKBAR` | macro | `headers/vga_fb.h:84` | `#define COL_TASKBAR` |
-| `COL_TASKBAR_TXT` | macro | `headers/vga_fb.h:85` | `#define COL_TASKBAR_TXT` |
-| `COL_TERMINAL` | macro | `headers/vga_fb.h:88` | `#define COL_TERMINAL` |
-| `COL_TERM_CUR` | macro | `headers/vga_fb.h:90` | `#define COL_TERM_CUR` |
-| `COL_TERM_TXT` | macro | `headers/vga_fb.h:89` | `#define COL_TERM_TXT` |
-| `COL_TITLEBAR` | macro | `headers/vga_fb.h:86` | `#define COL_TITLEBAR` |
-| `COL_TITLE_TXT` | macro | `headers/vga_fb.h:87` | `#define COL_TITLE_TXT` |
-| `COL_WHITE` | macro | `headers/vga_fb.h:92` | `#define COL_WHITE` |
-| `DOOM_BACKBUF_ADDR` | macro | `headers/vga_fb.h:48` | `#define DOOM_BACKBUF_ADDR` |
-| `DOOM_H` | macro | `headers/vga_fb.h:47` | `#define DOOM_H` |
-| `DOOM_W` | macro | `headers/vga_fb.h:46` | `#define DOOM_W` |
-| `FB_ADDR` | macro | `headers/vga_fb.h:22` | `#define FB_ADDR` |
-| `FONT_H` | macro | `headers/vga_fb.h:108` | `#define FONT_H` |
-| `FONT_W` | macro | `headers/vga_fb.h:107` | `#define FONT_W` |
-| `GFX_TITLE_DEFAULT` | macro | `headers/vga_fb.h:52` | `#define GFX_TITLE_DEFAULT` |
-| `NK_BACKBUF_ADDR` | macro | `headers/vga_fb.h:69` | `#define NK_BACKBUF_ADDR` |
-| `NK_H` | macro | `headers/vga_fb.h:68` | `#define NK_H` |
-| `NK_RGB_ADDR` | macro | `headers/vga_fb.h:73` | `#define NK_RGB_ADDR` |
-| `NK_RGB_BYTES` | macro | `headers/vga_fb.h:74` | `#define NK_RGB_BYTES` |
-| `NK_W` | macro | `headers/vga_fb.h:67` | `#define NK_W` |
-| `SB_LINE_MAX` | macro | `headers/vga_fb.h:174` | `#define SB_LINE_MAX` |
-| `SB_MAX_LINES` | macro | `headers/vga_fb.h:173` | `#define SB_MAX_LINES` |
-| `SCROLLBAR_PAD` | macro | `headers/vga_fb.h:143` | `#define SCROLLBAR_PAD` |
-| `SCROLLBAR_W` | macro | `headers/vga_fb.h:142` | `#define SCROLLBAR_W` |
-| `SYS_DOOM_FRAME` | function | `headers/vga_fb.h:44` | `* and calls SYS_DOOM_FRAME (211) to have the kernel composite it onto the * desktop at its native resolution, so the...` |
-| `SYS_NK_FRAME` | function | `headers/vga_fb.h:63` | `* SYS_NK_FRAME (220);` |
-| `TASKBAR_BTN_W` | macro | `headers/vga_fb.h:123` | `#define TASKBAR_BTN_W` |
-| `TASKBAR_CLOCK_CH` | macro | `headers/vga_fb.h:119` | `#define TASKBAR_CLOCK_CH` |
-| `TASKBAR_H` | macro | `headers/vga_fb.h:117` | `#define TASKBAR_H` |
-| `TASKBAR_ICON_W` | macro | `headers/vga_fb.h:122` | `#define TASKBAR_ICON_W` |
-| `TASKBAR_KBD_CH` | macro | `headers/vga_fb.h:125` | `#define TASKBAR_KBD_CH` |
-| `TASKBAR_KBD_W` | macro | `headers/vga_fb.h:126` | `#define TASKBAR_KBD_W` |
-| `TASKBAR_PAD` | macro | `headers/vga_fb.h:118` | `#define TASKBAR_PAD` |
-| `TASKBAR_THEME_CH` | macro | `headers/vga_fb.h:128` | `#define TASKBAR_THEME_CH` |
-| `TASKBAR_THEME_W` | macro | `headers/vga_fb.h:129` | `#define TASKBAR_THEME_W` |
-| `TASKBAR_VOL_CH` | macro | `headers/vga_fb.h:120` | `#define TASKBAR_VOL_CH` |
-| `TASKBAR_VOL_STEP` | macro | `headers/vga_fb.h:121` | `#define TASKBAR_VOL_STEP` |
-| `TERM_MAX_COLS` | macro | `headers/vga_fb.h:113` | `#define TERM_MAX_COLS` |
-| `TERM_MAX_ROWS` | macro | `headers/vga_fb.h:114` | `#define TERM_MAX_ROWS` |
-| `TILING_BOTTOM` | macro | `headers/vga_fb.h:135` | `#define TILING_BOTTOM` |
-| `TILING_BOTTOM_LEFT` | macro | `headers/vga_fb.h:138` | `#define TILING_BOTTOM_LEFT` |
-| `TILING_BOTTOM_RIGHT` | macro | `headers/vga_fb.h:139` | `#define TILING_BOTTOM_RIGHT` |
-| `TILING_LEFT` | macro | `headers/vga_fb.h:132` | `#define TILING_LEFT` |
-| `TILING_RIGHT` | macro | `headers/vga_fb.h:133` | `#define TILING_RIGHT` |
-| `TILING_TOP` | macro | `headers/vga_fb.h:134` | `#define TILING_TOP` |
-| `TILING_TOP_LEFT` | macro | `headers/vga_fb.h:136` | `#define TILING_TOP_LEFT` |
-| `TILING_TOP_RIGHT` | macro | `headers/vga_fb.h:137` | `#define TILING_TOP_RIGHT` |
-| `VGA_FB_H` | macro | `headers/vga_fb.h:2` | `#define VGA_FB_H` |
-| `WALLPAPER_PATH` | macro | `headers/vga_fb.h:103` | `#define WALLPAPER_PATH` |
-| `WALL_PAL_BASE` | macro | `headers/vga_fb.h:104` | `#define WALL_PAL_BASE` |
-| `WALL_PAL_SIZE` | macro | `headers/vga_fb.h:105` | `#define WALL_PAL_SIZE` |
-| `WM_BTN_CLOSE` | macro | `headers/vga_fb.h:153` | `#define WM_BTN_CLOSE` |
-| `WM_BTN_H` | macro | `headers/vga_fb.h:149` | `#define WM_BTN_H` |
-| `WM_BTN_MAX` | macro | `headers/vga_fb.h:152` | `#define WM_BTN_MAX` |
-| `WM_BTN_MIN` | macro | `headers/vga_fb.h:151` | `#define WM_BTN_MIN` |
-| `WM_BTN_PAD` | macro | `headers/vga_fb.h:150` | `#define WM_BTN_PAD` |
-| `WM_BTN_W` | macro | `headers/vga_fb.h:148` | `#define WM_BTN_W` |
-| `WM_FOCUS_GFX` | macro | `headers/vga_fb.h:229` | `#define WM_FOCUS_GFX` |
-| `below` | function | `headers/vga_fb.h:99` | `* file below (800x600 RGB PNG on the ramdisk, produced by * tools/gen_desktop_pngs.py) is decoded once per boot via...` |
-| `chrome_blur_counts` | function | `headers/vga_fb.h:272` | `void chrome_blur_counts(int *active, unsigned long *panels);` |
-| `dock_bounce_counts` | function | `headers/vga_fb.h:264` | `void dock_bounce_counts(unsigned long *kicks, unsigned long *paints);` |
-| `dock_click_count` | function | `headers/vga_fb.h:265` | `void dock_click_count(unsigned long *edges);` |
-| `dock_mag_counts` | function | `headers/vga_fb.h:269` | `void dock_mag_counts(int *level, unsigned long *paints);` |
-| `dock_pending_active` | function | `headers/vga_fb.h:266` | `int dock_pending_active(void);` |
-| `fb_bpp` | variable | `headers/vga_fb.h:26` | `extern int fb_bpp;` |
-| `fb_bytes_per_pixel` | function | `headers/vga_fb.h:30` | `int fb_bytes_per_pixel(void);` |
-| `fb_height` | variable | `headers/vga_fb.h:24` | `extern int fb_height;` |
-| `fb_phys_base` | variable | `headers/vga_fb.h:27` | `extern unsigned long fb_phys_base;` |
-| `fb_pitch` | variable | `headers/vga_fb.h:25` | `extern int fb_pitch;` |
-| `fb_read_packed` | function | `headers/vga_fb.h:200` | `unsigned long fb_read_packed(int x, int y);` |
-| `fb_read_row_packed` | function | `headers/vga_fb.h:225` | `void fb_read_row_packed(int x, int y, unsigned int *dst, int n);` |
-| `fb_width` | variable | `headers/vga_fb.h:23` | `extern int fb_width;` |
-| `fb_write_packed` | function | `headers/vga_fb.h:201` | `void fb_write_packed(int x, int y, unsigned long rgb);` |
-| `fb_write_row_packed` | function | `headers/vga_fb.h:224` | `void fb_write_row_packed(int x, int y, const unsigned int *src, int n);` |
-| `fx_burns_completed` | variable | `headers/vga_fb.h:295` | `extern unsigned long fx_burns_completed;` |
-| `fx_genies_completed` | variable | `headers/vga_fb.h:296` | `extern unsigned long fx_genies_completed;` |
-| `fx_melts_completed` | variable | `headers/vga_fb.h:294` | `extern unsigned long fx_melts_completed;` |
-| `gfx_frames_composited` | variable | `headers/vga_fb.h:59` | `extern unsigned long gfx_frames_composited;` |
-| `gfx_win_title` | variable | `headers/vga_fb.h:50` | `extern const char *gfx_win_title;` |
-| `mouse_state` | variable | `headers/vga_fb.h:167` | `extern mouse_state_t mouse_state;` |
-| `mouse_state_t` | struct | `headers/vga_fb.h:159` | `` |
-| `nk_win_y` | variable | `headers/vga_fb.h:79` | `extern int nk_win_x, nk_win_y;` |
-| `pixels` | function | `headers/vga_fb.h:276` | `* are heap buffers of packed pixels (fb_read_packed order), 0 on OOM or a * degenerate rect. A disabled effect or a...` |
-| `term_clear` | function | `headers/vga_fb.h:195` | `void term_clear(void);` |
-| `term_rows` | variable | `headers/vga_fb.h:156` | `extern int term_x, term_y, term_cols, term_rows;` |
-| `vga_fb_active` | variable | `headers/vga_fb.h:305` | `extern int vga_fb_active;` |
-| `vga_fb_blit_nk_rgb_window` | function | `headers/vga_fb.h:76` | `void vga_fb_blit_nk_rgb_window(void);` |
-| `vga_fb_blit_nk_window` | function | `headers/vga_fb.h:75` | `void vga_fb_blit_nk_window(void);` |
-| `vga_fb_boot_config` | function | `headers/vga_fb.h:40` | `void vga_fb_boot_config(void);` |
-| `vga_fb_char` | function | `headers/vga_fb.h:191` | `void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg);` |
-| `vga_fb_clear` | function | `headers/vga_fb.h:185` | `void vga_fb_clear(void);` |
-| `vga_fb_close_active` | function | `headers/vga_fb.h:226` | `int vga_fb_close_active(void);` |
-| `vga_fb_draw_desktop` | function | `headers/vga_fb.h:202` | `void vga_fb_draw_desktop(void);` |
-| `vga_fb_focus_event` | function | `headers/vga_fb.h:235` | `const wm_notify_event_t *vga_fb_focus_event(void);` |
-| `vga_fb_focus_get` | function | `headers/vga_fb.h:232` | `int vga_fb_focus_get(void);` |
-| `vga_fb_focus_id` | function | `headers/vga_fb.h:231` | `int vga_fb_focus_id(int id);` |
-| `vga_fb_focus_next` | function | `headers/vga_fb.h:230` | `void vga_fb_focus_next(void);` |
-| `vga_fb_focus_report` | function | `headers/vga_fb.h:236` | `void vga_fb_focus_report(int before, int source);` |
-| `vga_fb_gfx_map_mouse` | function | `headers/vga_fb.h:222` | `void vga_fb_gfx_map_mouse(int *x, int *y);` |
-| `vga_fb_gfx_origin` | function | `headers/vga_fb.h:221` | `void vga_fb_gfx_origin(int *x, int *y);` |
-| `vga_fb_gfx_set_fullscreen` | function | `headers/vga_fb.h:218` | `int vga_fb_gfx_set_fullscreen(int on);` |
-| `vga_fb_gfx_set_hidden` | function | `headers/vga_fb.h:219` | `int vga_fb_gfx_set_hidden(int hide);` |
-| `vga_fb_gfx_view_name` | function | `headers/vga_fb.h:220` | `const char *vga_fb_gfx_view_name(void);` |
-| `vga_fb_hide_text_cursor` | function | `headers/vga_fb.h:197` | `void vga_fb_hide_text_cursor(void);` |
-| `vga_fb_history_page` | function | `headers/vga_fb.h:184` | `void vga_fb_history_page(int dir);` |
-| `vga_fb_init` | function | `headers/vga_fb.h:177` | `void vga_fb_init(void);` |
-| `vga_fb_is_fullscreen` | function | `headers/vga_fb.h:210` | `int vga_fb_is_fullscreen(void);` |
-| `vga_fb_is_minimized` | function | `headers/vga_fb.h:209` | `int vga_fb_is_minimized(void);` |
-| `vga_fb_layout_cycle` | function | `headers/vga_fb.h:249` | `void vga_fb_layout_cycle(void);` |
-| `vga_fb_layout_get` | function | `headers/vga_fb.h:250` | `int vga_fb_layout_get(void);` |
-| `vga_fb_layout_name` | function | `headers/vga_fb.h:251` | `const char *vga_fb_layout_name(void);` |
-| `vga_fb_layout_set` | function | `headers/vga_fb.h:248` | `int vga_fb_layout_set(int mode);` |
-| `vga_fb_list_windows` | function | `headers/vga_fb.h:252` | `void vga_fb_list_windows(void);` |
-| `vga_fb_mouse_init` | function | `headers/vga_fb.h:261` | `void vga_fb_mouse_init(void);` |
-| `vga_fb_mouse_tick` | function | `headers/vga_fb.h:256` | `void vga_fb_mouse_tick(void);` |
-| `vga_fb_move_terminal` | function | `headers/vga_fb.h:204` | `void vga_fb_move_terminal(int dx, int dy);` |
-| `vga_fb_nterms_get` | function | `headers/vga_fb.h:244` | `int vga_fb_nterms_get(void);` |
-| `vga_fb_pixel` | function | `headers/vga_fb.h:186` | `void vga_fb_pixel(int x, int y, uint8_t color);` |
-| `vga_fb_pixel_rgb` | function | `headers/vga_fb.h:189` | `void vga_fb_pixel_rgb(int x, int y, uint8_t r, uint8_t g, uint8_t b);` |
-| `vga_fb_ps2_owner` | function | `headers/vga_fb.h:243` | `int vga_fb_ps2_owner(int pid);` |
-| `vga_fb_putc_term` | function | `headers/vga_fb.h:193` | `void vga_fb_putc_term(char c);` |
-| `vga_fb_puts_term` | function | `headers/vga_fb.h:194` | `void vga_fb_puts_term(const char *s);` |
-| `vga_fb_read_rgb` | function | `headers/vga_fb.h:34` | `unsigned long vga_fb_read_rgb(int x, int y);` |
-| `vga_fb_rect` | function | `headers/vga_fb.h:187` | `void vga_fb_rect(int x, int y, int w, int h, uint8_t color);` |
-| `vga_fb_rect_rgb` | function | `headers/vga_fb.h:190` | `void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b);` |
-| `vga_fb_reset_default` | function | `headers/vga_fb.h:207` | `void vga_fb_reset_default(void);` |
-| `vga_fb_resize` | function | `headers/vga_fb.h:206` | `void vga_fb_resize(int dcols, int drows);` |
-| `vga_fb_set_gfx_mode` | function | `headers/vga_fb.h:303` | `void vga_fb_set_gfx_mode(int on);` |
-| `vga_fb_set_gfx_palette` | function | `headers/vga_fb.h:38` | `void vga_fb_set_gfx_palette(const unsigned char *pal);` |
-| `vga_fb_snap_window` | function | `headers/vga_fb.h:205` | `void vga_fb_snap_window(int zone);` |
-| `vga_fb_str` | function | `headers/vga_fb.h:192` | `void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg);` |
-| `vga_fb_term_close_focused` | function | `headers/vga_fb.h:246` | `int vga_fb_term_close_focused(void);` |
-| `vga_fb_term_feed` | function | `headers/vga_fb.h:183` | `void vga_fb_term_feed(const char *line, int len);` |
-| `vga_fb_term_ring_init` | function | `headers/vga_fb.h:182` | `void vga_fb_term_ring_init(void);` |
-| `vga_fb_term_split` | function | `headers/vga_fb.h:245` | `int vga_fb_term_split(void);` |
-| `vga_fb_text_cursor` | function | `headers/vga_fb.h:196` | `void vga_fb_text_cursor(int col);` |
-| `vga_fb_theme_name` | function | `headers/vga_fb.h:237` | `int vga_fb_theme_name(char *dst, int cap);` |
-| `vga_fb_tile_all` | function | `headers/vga_fb.h:247` | `void vga_fb_tile_all(void);` |
-| `vga_fb_toggle_fullscreen` | function | `headers/vga_fb.h:203` | `void vga_fb_toggle_fullscreen(void);` |
-| `vga_fb_toggle_minimize` | function | `headers/vga_fb.h:208` | `void vga_fb_toggle_minimize(void);` |
-| `vga_fb_wait_tick` | function | `headers/vga_fb.h:260` | `void vga_fb_wait_tick(void);` |
-| `vga_fx_burn_rect` | function | `headers/vga_fb.h:287` | `void vga_fx_burn_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb, int stride);` |
-| `vga_fx_enabled` | function | `headers/vga_fb.h:280` | `int vga_fx_enabled(void);` |
-| `vga_fx_free` | function | `headers/vga_fb.h:283` | `void vga_fx_free(unsigned int *buf);` |
-| `vga_fx_genie_rect` | function | `headers/vga_fb.h:289` | `void vga_fx_genie_rect(int wx, int wy, int ww, int wh, int tx, int ty, const unsigned int *bgb, const unsigned int...` |
-| `vga_fx_melt_from_black` | function | `headers/vga_fb.h:286` | `void vga_fx_melt_from_black(int x, int y, int w, int h, const unsigned int *newb);` |
-| `vga_fx_melt_rect` | function | `headers/vga_fb.h:284` | `void vga_fx_melt_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb);` |
-| `vga_fx_restore_rect` | function | `headers/vga_fb.h:282` | `void vga_fx_restore_rect(int x, int y, int w, int h, const unsigned int *buf);` |
-| `vga_fx_snap_rect` | function | `headers/vga_fb.h:281` | `unsigned int *vga_fx_snap_rect(int x, int y, int w, int h);` |
-| `wm_clear_close` | function | `headers/vga_fb.h:254` | `void wm_clear_close(void);` |
-| `wm_close_pending` | function | `headers/vga_fb.h:253` | `int wm_close_pending(void);` |
-| `wm_gfx_mode_active` | function | `headers/vga_fb.h:255` | `int wm_gfx_mode_active(void);` |
-| `VGA_FX_COLS_MAX` | macro | `headers/vga_fx.h:27` | `#define VGA_FX_COLS_MAX` |
-| `VGA_FX_CONFIG_DEFAULT` | macro | `headers/vga_fx.h:24` | `#define VGA_FX_CONFIG_DEFAULT` |
-| `VGA_FX_FRAME_MS` | macro | `headers/vga_fx.h:140` | `#define VGA_FX_FRAME_MS` |
-| `VGA_FX_H` | macro | `headers/vga_fx.h:13` | `#define VGA_FX_H` |
-| `VGA_FX_HEAT_MAX` | macro | `headers/vga_fx.h:146` | `#define VGA_FX_HEAT_MAX` |
-| `VGA_FX_HEAT_STEP` | macro | `headers/vga_fx.h:143` | `#define VGA_FX_HEAT_STEP` |
-| `VGA_FX_MOTION_DEFAULT` | macro | `headers/vga_fx.h:173` | `#define VGA_FX_MOTION_DEFAULT` |
-| `VGA_FX_PROG_ONE` | macro | `headers/vga_fx.h:136` | `#define VGA_FX_PROG_ONE` |
-| `longer` | function | `headers/vga_fx.h:353` | `* longer (the lag), every row follows the same smoothstep toward the  * target and narrows to gen...` |
-| `vga_fx_advance` | function | `headers/vga_fx.h:71` | `static inline int vga_fx_advance(const vga_fx_config_t *cfg, int *cols, int w, int h)` |
-| `vga_fx_burn_compose` | function | `headers/vga_fx.h:340` | `static inline unsigned int vga_fx_burn_compose(unsigned int base, int heat)` |
-| `vga_fx_burn_pixel` | function | `headers/vga_fx.h:260` | `static inline int vga_fx_burn_pixel(const vga_fx_motion_t *cfg, int thr, int prog, int *heat)` |
-| `vga_fx_burn_span` | function | `headers/vga_fx.h:230` | `static inline int vga_fx_burn_span(const vga_fx_motion_t *cfg)` |
-| `vga_fx_burn_threshold` | function | `headers/vga_fx.h:241` | `static inline int vga_fx_burn_threshold(const vga_fx_motion_t *cfg, int lx, int ly, int w, int h)` |
-| `vga_fx_clamp_rect` | function | `headers/vga_fx.h:109` | `static inline int vga_fx_clamp_rect(int *x, int *y, int *w, int *h, int fb_w, int fb_h)` |
-| `vga_fx_config_t` | struct | `headers/vga_fx.h:16` | `` |
-| `vga_fx_fire_color` | function | `headers/vga_fx.h:289` | `static inline unsigned int vga_fx_fire_color(int heat)` |
-| `vga_fx_front` | function | `headers/vga_fx.h:97` | `static inline int vga_fx_front(int col_y, int h)` |
-| `vga_fx_hash2` | function | `headers/vga_fx.h:191` | `static inline unsigned long vga_fx_hash2(int x, int y, unsigned long seed)` |
-| `vga_fx_init_cols` | function | `headers/vga_fx.h:47` | `static inline int vga_fx_init_cols(const vga_fx_config_t *cfg, int *cols, int w)` |
-| `vga_fx_mix` | function | `headers/vga_fx.h:319` | `static inline unsigned int vga_fx_mix(unsigned int a, unsigned int b, int alpha)` |
-| `vga_fx_motion_t` | struct | `headers/vga_fx.h:155` | `` |
-| `vga_fx_noise` | function | `headers/vga_fx.h:204` | `static inline int vga_fx_noise(int x, int y, int cell, unsigned long seed)` |
-| `vga_fx_rand` | function | `headers/vga_fx.h:30` | `static inline unsigned long vga_fx_rand(unsigned long *s)` |
-| `vga_fx_smooth` | function | `headers/vga_fx.h:177` | `static inline int vga_fx_smooth(int q)` |
-| `VMA_H` | macro | `headers/vma.h:2` | `#define VMA_H` |
-| `VMA_MAX` | macro | `headers/vma.h:31` | `#define VMA_MAX` |
-| `VMA_NIL` | variable | `headers/vma.h:55` | `extern vma_node_t *VMA_NIL;` |
-| `base` | type_alias | `headers/vma.h:20` | `typedef struct vma_node { unsigned long base;` |
-| `vma_ctx_alloc` | function | `headers/vma.h:90` | `vma_ctx_t *vma_ctx_alloc(void);` |
-| `vma_ctx_bind` | function | `headers/vma.h:70` | `void vma_ctx_bind(vma_ctx_t *c);` |
-| `vma_ctx_free` | function | `headers/vma.h:91` | `void vma_ctx_free(vma_ctx_t *c);` |
-| `vma_ctx_init` | function | `headers/vma.h:69` | `void vma_ctx_init(vma_ctx_t *c, vma_node_t *pool);` |
-| `vma_ctx_save` | function | `headers/vma.h:71` | `void vma_ctx_save(vma_ctx_t *c);` |
-| `vma_ctx_t` | struct | `headers/vma.h:44` | `` |
-| `vma_free_root` | variable | `headers/vma.h:57` | `extern vma_node_t *vma_free_root;` |
-| `vma_legacy` | variable | `headers/vma.h:62` | `extern vma_ctx_t vma_legacy;` |
-| `vma_live_root` | variable | `headers/vma.h:56` | `extern vma_node_t *vma_live_root;` |
-| `vma_node` | struct | `headers/vma.h:21` | `` |
-| `vma_pool` | variable | `headers/vma.h:58` | `extern vma_node_t vma_pool[VMA_MAX];` |
-| `vma_pool_n` | variable | `headers/vma.h:59` | `extern int vma_pool_n;` |
-| `vma_pool_ptr` | variable | `headers/vma.h:61` | `extern vma_node_t *vma_pool_ptr;` |
-| `vma_spare` | variable | `headers/vma.h:60` | `extern vma_node_t *vma_spare;` |
-| `vma_tree_delete` | function | `headers/vma.h:68` | `int vma_tree_delete(vma_node_t **root, unsigned long base);` |
-| `vma_tree_find` | function | `headers/vma.h:66` | `vma_node_t *vma_tree_find(vma_node_t *root, unsigned long base);` |
-| `vma_tree_find_containing` | function | `headers/vma.h:67` | `vma_node_t *vma_tree_find_containing(vma_node_t *root, unsigned long va);` |
-| `vma_tree_init` | function | `headers/vma.h:64` | `void vma_tree_init(void);` |
-| `vma_tree_insert` | function | `headers/vma.h:65` | `vma_node_t *vma_tree_insert(vma_node_t **root, unsigned long base, unsigned long len);` |
-| `vma_view_load` | function | `headers/vma.h:87` | `void vma_view_load(const vma_view_t *v);` |
-| `vma_view_save` | function | `headers/vma.h:86` | `void vma_view_save(vma_view_t *v);` |
-| `vma_view_t` | struct | `headers/vma.h:76` | `` |
-| `WM_BLUR_CHANNEL_MASK` | macro | `headers/wm_blur.h:36` | `#define WM_BLUR_CHANNEL_MASK` |
-| `WM_BLUR_CONFIG_DEFAULT` | macro | `headers/wm_blur.h:47` | `#define WM_BLUR_CONFIG_DEFAULT` |
-| `WM_BLUR_H` | macro | `headers/wm_blur.h:21` | `#define WM_BLUR_H` |
-| `WM_BLUR_PASSES_MAX` | macro | `headers/wm_blur.h:28` | `#define WM_BLUR_PASSES_MAX` |
-| `WM_BLUR_RADIUS_MAX` | macro | `headers/wm_blur.h:25` | `#define WM_BLUR_RADIUS_MAX` |
-| `WM_BLUR_RECIP_SHIFT` | macro | `headers/wm_blur.h:33` | `#define WM_BLUR_RECIP_SHIFT` |
-| `wm_blur_config_t` | struct | `headers/wm_blur.h:39` | `` |
-| `wm_blur_config_valid` | function | `headers/wm_blur.h:50` | `static inline int wm_blur_config_valid(const wm_blur_config_t *cfg)` |
-| `wm_blur_edge` | function | `headers/wm_blur.h:84` | `static inline int wm_blur_edge(int i, int n)` |
-| `wm_blur_line` | function | `headers/wm_blur.h:93` | `static inline void wm_blur_line(unsigned int *px, long stride, int n, int radius,                ...` |
-| `wm_blur_line_len` | function | `headers/wm_blur.h:58` | `static inline unsigned long wm_blur_line_len(int w, int h)` |
-| `wm_blur_recip` | function | `headers/wm_blur.h:68` | `static inline unsigned long wm_blur_recip(int win)` |
-| `WM_CHROME_ALPHA_OPAQUE` | macro | `headers/wm_chrome.h:15` | `#define WM_CHROME_ALPHA_OPAQUE` |
-| `WM_CHROME_CONFIG_DEFAULT` | macro | `headers/wm_chrome.h:35` | `#define WM_CHROME_CONFIG_DEFAULT` |
-| `WM_CHROME_H` | macro | `headers/wm_chrome.h:12` | `#define WM_CHROME_H` |
-| `WM_CHROME_RADIUS_MAX` | macro | `headers/wm_chrome.h:38` | `#define WM_CHROME_RADIUS_MAX` |
-| `by` | function | `headers/wm_chrome.h:107` | `* The shadow is the window rect shifted by (dx,dy);` |
-| `wm_chrome_blend` | function | `headers/wm_chrome.h:76` | `static inline unsigned long wm_chrome_blend(unsigned long dst, unsigned long src, int alpha)` |
-| `wm_chrome_blend_channel` | function | `headers/wm_chrome.h:67` | `static inline int wm_chrome_blend_channel(int dst, int src, int alpha)` |
-| `wm_chrome_clamp` | function | `headers/wm_chrome.h:61` | `static inline int wm_chrome_clamp(int v)` |
-| `wm_chrome_config_t` | struct | `headers/wm_chrome.h:18` | `` |
-| `wm_chrome_corner_coverage` | function | `headers/wm_chrome.h:141` | `static inline int wm_chrome_corner_coverage(int radius, int x, int y)` |
-| `wm_chrome_disc_coverage` | function | `headers/wm_chrome.h:162` | `static inline int wm_chrome_disc_coverage(int radius, int x, int y)` |
-| `wm_chrome_gradient` | function | `headers/wm_chrome.h:95` | `static inline unsigned long wm_chrome_gradient(unsigned long base, int row, int span,            ...` |
-| `wm_chrome_isqrt` | function | `headers/wm_chrome.h:41` | `static inline unsigned long wm_chrome_isqrt(unsigned long v)` |
-| `wm_chrome_shadow_alpha` | function | `headers/wm_chrome.h:110` | `static inline int wm_chrome_shadow_alpha(const wm_chrome_config_t *cfg, int px, int py,          ...` |
-| `wm_chrome_shift` | function | `headers/wm_chrome.h:85` | `static inline unsigned long wm_chrome_shift(unsigned long px, int delta)` |
-| `WM_DOCK_ALPHA_OPAQUE` | macro | `headers/wm_dock.h:34` | `#define WM_DOCK_ALPHA_OPAQUE` |
-| `WM_DOCK_FRAC_ONE` | macro | `headers/wm_dock.h:31` | `#define WM_DOCK_FRAC_ONE` |
-| `WM_DOCK_H` | macro | `headers/wm_dock.h:18` | `#define WM_DOCK_H` |
-| `WM_DOCK_LEVEL_ONE` | macro | `headers/wm_dock.h:21` | `#define WM_DOCK_LEVEL_ONE` |
-| `WM_DOCK_REACH_MAX` | macro | `headers/wm_dock.h:25` | `#define WM_DOCK_REACH_MAX` |
-| `WM_DOCK_SIZE_MAX` | macro | `headers/wm_dock.h:28` | `#define WM_DOCK_SIZE_MAX` |
-| `wm_dock_abs` | function | `headers/wm_dock.h:46` | `static inline long wm_dock_abs(long v)` |
-| `wm_dock_config_t` | struct | `headers/wm_dock.h:39` | `` |
-| `wm_dock_level` | function | `headers/wm_dock.h:61` | `static inline int wm_dock_level(int from, int rising, unsigned long elapsed,                     ...` |
-| `wm_dock_level_clamp` | function | `headers/wm_dock.h:52` | `static inline int wm_dock_level_clamp(long level)` |
-| `wm_dock_mag_size` | function | `headers/wm_dock.h:78` | `static inline int wm_dock_mag_size(const wm_dock_config_t *cfg, long dist, int level)` |
-| `wm_dock_sample` | function | `headers/wm_dock.h:120` | `static inline unsigned long wm_dock_sample(const unsigned char *rgba, int sw, int sh,            ...` |
-| `wm_dock_src_coord` | function | `headers/wm_dock.h:104` | `static inline long wm_dock_src_coord(int o, int d, int s)` |
-| `WM_COMBOS_N` | macro | `headers/wm_events.h:198` | `#define WM_COMBOS_N` |
-| `WM_EVENTS_H` | macro | `headers/wm_events.h:11` | `#define WM_EVENTS_H` |
-| `WM_EVENT_CONFIG_DEFAULT` | macro | `headers/wm_events.h:49` | `#define WM_EVENT_CONFIG_DEFAULT` |
-| `WM_PATH_COOKED` | macro | `headers/wm_events.h:138` | `#define WM_PATH_COOKED` |
-| `WM_PATH_RAW` | macro | `headers/wm_events.h:139` | `#define WM_PATH_RAW` |
-| `WM_SC_DOWN` | macro | `headers/wm_events.h:121` | `#define WM_SC_DOWN` |
-| `WM_SC_END` | macro | `headers/wm_events.h:125` | `#define WM_SC_END` |
-| `WM_SC_ENTER` | macro | `headers/wm_events.h:111` | `#define WM_SC_ENTER` |
-| `WM_SC_EQUAL` | macro | `headers/wm_events.h:113` | `#define WM_SC_EQUAL` |
-| `WM_SC_HOME` | macro | `headers/wm_events.h:124` | `#define WM_SC_HOME` |
-| `WM_SC_LBRACKET` | macro | `headers/wm_events.h:116` | `#define WM_SC_LBRACKET` |
-| `WM_SC_LEFT` | macro | `headers/wm_events.h:122` | `#define WM_SC_LEFT` |
-| `WM_SC_M` | macro | `headers/wm_events.h:118` | `#define WM_SC_M` |
-| `WM_SC_MINUS` | macro | `headers/wm_events.h:112` | `#define WM_SC_MINUS` |
-| `WM_SC_Q` | macro | `headers/wm_events.h:115` | `#define WM_SC_Q` |
-| `WM_SC_RBRACKET` | macro | `headers/wm_events.h:117` | `#define WM_SC_RBRACKET` |
-| `WM_SC_RIGHT` | macro | `headers/wm_events.h:123` | `#define WM_SC_RIGHT` |
-| `WM_SC_TAB` | macro | `headers/wm_events.h:110` | `#define WM_SC_TAB` |
-| `WM_SC_UP` | macro | `headers/wm_events.h:120` | `#define WM_SC_UP` |
-| `WM_SC_X` | macro | `headers/wm_events.h:119` | `#define WM_SC_X` |
-| `WM_SC_ZERO` | macro | `headers/wm_events.h:114` | `#define WM_SC_ZERO` |
-| `WM_SNAP_BOTTOM` | macro | `headers/wm_events.h:131` | `#define WM_SNAP_BOTTOM` |
-| `WM_SNAP_BOTTOM_LEFT` | macro | `headers/wm_events.h:134` | `#define WM_SNAP_BOTTOM_LEFT` |
-| `WM_SNAP_BOTTOM_RIGHT` | macro | `headers/wm_events.h:135` | `#define WM_SNAP_BOTTOM_RIGHT` |
-| `WM_SNAP_LEFT` | macro | `headers/wm_events.h:128` | `#define WM_SNAP_LEFT` |
-| `WM_SNAP_RIGHT` | macro | `headers/wm_events.h:129` | `#define WM_SNAP_RIGHT` |
-| `WM_SNAP_TOP` | macro | `headers/wm_events.h:130` | `#define WM_SNAP_TOP` |
-| `WM_SNAP_TOP_LEFT` | macro | `headers/wm_events.h:132` | `#define WM_SNAP_TOP_LEFT` |
-| `WM_SNAP_TOP_RIGHT` | macro | `headers/wm_events.h:133` | `#define WM_SNAP_TOP_RIGHT` |
-| `wm_combo_lookup` | function | `headers/wm_events.h:201` | `static inline int wm_combo_lookup(int alt, int altgr, int sup, int e0, int sc, int path, int *zon...` |
-| `wm_combo_lookup_mods` | function | `headers/wm_events.h:238` | `static inline int wm_combo_lookup_mods(const modifier_state_t *st, int e0, int sc, int path, int ...` |
-| `wm_combo_t` | struct | `headers/wm_events.h:158` | `` |
-| `wm_event_config_t` | struct | `headers/wm_events.h:43` | `` |
-| `wm_event_suppresses_drag` | function | `headers/wm_events.h:104` | `static inline int wm_event_suppresses_drag(const wm_event_t *evt)` |
-| `wm_event_t` | struct | `headers/wm_events.h:34` | `` |
-| `wm_is_click_edge` | function | `headers/wm_events.h:52` | `static inline int wm_is_click_edge(const wm_event_config_t *cfg, int prev_buttons, int curr_buttons)` |
-| `wm_is_release_edge` | function | `headers/wm_events.h:59` | `static inline int wm_is_release_edge(const wm_event_config_t *cfg, int prev_buttons, int curr_but...` |
-| `wm_mouse_t` | struct | `headers/wm_events.h:25` | `` |
-| `wm_translate_event` | function | `headers/wm_events.h:66` | `static inline wm_event_t wm_translate_event(const wm_event_config_t *cfg, const wm_mouse_t *prev,...` |
-| `WM_FOCUS_H` | macro | `headers/wm_focus.h:10` | `#define WM_FOCUS_H` |
-| `wm_focus_next` | function | `headers/wm_focus.h:38` | `static inline int wm_focus_next(const wm_focus_state_t *st)` |
-| `wm_focus_selectable` | function | `headers/wm_focus.h:23` | `static inline int wm_focus_selectable(const wm_focus_state_t *st, int id)` |
-| `wm_focus_set` | function | `headers/wm_focus.h:55` | `static inline int wm_focus_set(const wm_focus_state_t *st, int id)` |
-| `wm_focus_state_t` | struct | `headers/wm_focus.h:15` | `` |
-| `WM_GEOM_CONFIG_DEFAULT` | macro | `headers/wm_geom.h:22` | `#define WM_GEOM_CONFIG_DEFAULT` |
-| `WM_GEOM_H` | macro | `headers/wm_geom.h:11` | `#define WM_GEOM_H` |
-| `wm_clamp_point` | function | `headers/wm_geom.h:91` | `static inline void wm_clamp_point(int *px, int *py, int fb_w, int fb_h)` |
-| `wm_content_rect` | function | `headers/wm_geom.h:59` | `static inline wm_rect_t wm_content_rect(const wm_geom_config_t *cfg, int px, int py, int w, int h)` |
-| `wm_geom_config_t` | struct | `headers/wm_geom.h:14` | `` |
-| `wm_hit_title_bar` | function | `headers/wm_geom.h:84` | `static inline int wm_hit_title_bar(const wm_geom_config_t *cfg, int wx, int wy, int w, int px, in...` |
-| `wm_rect_contains` | function | `headers/wm_geom.h:39` | `static inline int wm_rect_contains(const wm_rect_t *r, int px, int py)` |
-| `wm_rect_t` | struct | `headers/wm_geom.h:25` | `` |
-| `wm_rect_valid` | function | `headers/wm_geom.h:33` | `static inline int wm_rect_valid(const wm_rect_t *r)` |
-| `wm_scrollbar_rect` | function | `headers/wm_geom.h:71` | `static inline wm_rect_t wm_scrollbar_rect(const wm_geom_config_t *cfg, int px, int py, int conten...` |
-| `wm_title_bar_rect` | function | `headers/wm_geom.h:48` | `static inline wm_rect_t wm_title_bar_rect(const wm_geom_config_t *cfg, int px, int py, int w)` |
-| `Downscale` | function | `headers/wm_gfxview.h:88` | `* Downscale (fit below 1x) always takes the exact fit. Returns 1 on  * success, 0 on degenerate i...` |
-| `WM_GFXVIEW_CONFIG_DEFAULT` | macro | `headers/wm_gfxview.h:41` | `#define WM_GFXVIEW_CONFIG_DEFAULT` |
-| `WM_GFXVIEW_DIM_MAX` | macro | `headers/wm_gfxview.h:44` | `#define WM_GFXVIEW_DIM_MAX` |
-| `WM_GFXVIEW_H` | macro | `headers/wm_gfxview.h:21` | `#define WM_GFXVIEW_H` |
-| `wm_gfxview_clamp` | function | `headers/wm_gfxview.h:134` | `static inline void wm_gfxview_clamp(wm_gfxview_rect_t *r, int fb_w, int fb_h)` |
-| `wm_gfxview_config_t` | struct | `headers/wm_gfxview.h:31` | `` |
-| `wm_gfxview_dims_ok` | function | `headers/wm_gfxview.h:79` | `static inline int wm_gfxview_dims_ok(int w, int h)` |
-| `wm_gfxview_ease` | function | `headers/wm_gfxview.h:291` | `static inline long wm_gfxview_ease(int t, int n, long den)` |
-| `wm_gfxview_lerp_rect` | function | `headers/wm_gfxview.h:313` | `static inline int wm_gfxview_lerp_rect(const wm_gfxview_rect_t *a, const wm_gfxview_rect_t *b,   ...` |
-| `wm_gfxview_map_point` | function | `headers/wm_gfxview.h:255` | `static inline int wm_gfxview_map_point(const wm_gfxview_t *v, int sw, int sh,                    ...` |
-| `wm_gfxview_mode_name` | function | `headers/wm_gfxview.h:64` | `static inline const char *wm_gfxview_mode_name(int mode)` |
-| `wm_gfxview_place_content` | function | `headers/wm_gfxview.h:160` | `static inline int wm_gfxview_place_content(const wm_gfxview_config_t *cfg, int sw, int sh,       ...` |
-| `wm_gfxview_rect_same` | function | `headers/wm_gfxview.h:336` | `static inline int wm_gfxview_rect_same(const wm_gfxview_rect_t *a, const wm_gfxview_rect_t *b)` |
-| `wm_gfxview_rect_t` | struct | `headers/wm_gfxview.h:47` | `` |
-| `wm_gfxview_t` | struct | `headers/wm_gfxview.h:56` | `` |
-| `WM_JELLY_CONFIG_DEFAULT` | macro | `headers/wm_jelly.h:48` | `#define WM_JELLY_CONFIG_DEFAULT` |
-| `WM_JELLY_FP` | macro | `headers/wm_jelly.h:22` | `#define WM_JELLY_FP` |
-| `WM_JELLY_GRID` | macro | `headers/wm_jelly.h:19` | `#define WM_JELLY_GRID` |
-| `WM_JELLY_H` | macro | `headers/wm_jelly.h:16` | `#define WM_JELLY_H` |
-| `WM_JELLY_WEIGHT_ONE` | macro | `headers/wm_jelly.h:25` | `#define WM_JELLY_WEIGHT_ONE` |
-| `wm_jelly_abs` | function | `headers/wm_jelly.h:71` | `static inline int wm_jelly_abs(int v)` |
-| `wm_jelly_at_rest` | function | `headers/wm_jelly.h:186` | `static inline int wm_jelly_at_rest(const wm_jelly_config_t *cfg, const wm_jelly_t *j)` |
-| `wm_jelly_clamp` | function | `headers/wm_jelly.h:59` | `static inline int wm_jelly_clamp(int v, int lim)` |
-| `wm_jelly_config_t` | struct | `headers/wm_jelly.h:33` | `` |
-| `wm_jelly_neighbours` | function | `headers/wm_jelly.h:130` | `static inline int wm_jelly_neighbours(const int *d, int r, int c)` |
-| `wm_jelly_reset` | function | `headers/wm_jelly.h:77` | `static inline void wm_jelly_reset(wm_jelly_t *j)` |
-| `wm_jelly_sample` | function | `headers/wm_jelly.h:203` | `static inline void wm_jelly_sample(const wm_jelly_t *j, int x, int y, int w, int h,              ...` |
-| `wm_jelly_step` | function | `headers/wm_jelly.h:155` | `static inline void wm_jelly_step(const wm_jelly_config_t *cfg, wm_jelly_t *j)` |
-| `wm_jelly_t` | struct | `headers/wm_jelly.h:51` | `` |
-| `WM_LAYOUT_CONFIG_DEFAULT` | macro | `headers/wm_layout.h:45` | `#define WM_LAYOUT_CONFIG_DEFAULT` |
-| `WM_LAYOUT_H` | macro | `headers/wm_layout.h:12` | `#define WM_LAYOUT_H` |
-| `WM_LAYOUT_MODE_COUNT` | macro | `headers/wm_layout.h:24` | `#define WM_LAYOUT_MODE_COUNT` |
-| `wm_layout_cell_t` | struct | `headers/wm_layout.h:48` | `` |
-| `wm_layout_clamp_cell` | function | `headers/wm_layout.h:82` | `static inline int wm_layout_clamp_cell(wm_layout_cell_t *cell, int max_cols, int max_rows)` |
-| `wm_layout_compute` | function | `headers/wm_layout.h:361` | `static inline int wm_layout_compute(const wm_layout_config_t *cfg, const wm_layout_window_t *wins...` |
-| `wm_layout_compute_bsp` | function | `headers/wm_layout.h:182` | `static inline int wm_layout_compute_bsp(const wm_layout_window_t *wins, int nwin, int max_cols, i...` |
-| `wm_layout_compute_cascade` | function | `headers/wm_layout.h:250` | `static inline int wm_layout_compute_cascade(const wm_layout_config_t *cfg, const wm_layout_window...` |
-| `wm_layout_compute_fibonacci` | function | `headers/wm_layout.h:285` | `static inline int wm_layout_compute_fibonacci(const wm_layout_config_t *cfg, const wm_layout_wind...` |
-| `wm_layout_compute_tile` | function | `headers/wm_layout.h:135` | `static inline int wm_layout_compute_tile(const wm_layout_window_t *wins, int nwin, int max_cols, ...` |
-| `wm_layout_config_t` | struct | `headers/wm_layout.h:36` | `` |
-| `wm_layout_fullscreen_cell` | function | `headers/wm_layout.h:118` | `static inline int wm_layout_fullscreen_cell(int max_cols, int max_rows, wm_layout_cell_t *out)` |
-| `wm_layout_mode_name` | function | `headers/wm_layout.h:57` | `static inline const char *wm_layout_mode_name(int mode)` |
-| `wm_layout_mode_valid` | function | `headers/wm_layout.h:76` | `static inline int wm_layout_mode_valid(int mode)` |
-| `wm_layout_same` | function | `headers/wm_layout.h:443` | `static inline int wm_layout_same(const wm_layout_cell_t *a, const wm_layout_cell_t *b, int n)` |
-| `wm_layout_window_t` | struct | `headers/wm_layout.h:27` | `` |
-| `WM_NOTIFY_H` | macro | `headers/wm_notify.h:2` | `#define WM_NOTIFY_H` |
-| `WM_NOTIFY_MAX_HANDLERS` | macro | `headers/wm_notify.h:41` | `#define WM_NOTIFY_MAX_HANDLERS` |
-| `wm_notify_bus_t` | struct | `headers/wm_notify.h:43` | `` |
-| `wm_notify_emit` | function | `headers/wm_notify.h:76` | `static inline void wm_notify_emit(wm_notify_bus_t *bus,                                   const w...` |
-| `wm_notify_event_t` | struct | `headers/wm_notify.h:30` | `` |
-| `wm_notify_last` | function | `headers/wm_notify.h:90` | `static inline const wm_notify_event_t *wm_notify_last(     const wm_notify_bus_t *bus)` |
+| `kstrcmp` | function | `headers/kernel.h:519` | `int kstrcmp(const char *a, const char *b);` |
+| `kstrcpy` | function | `headers/kernel.h:516` | `char *kstrcpy(char *dst, const char *src);` |
+| `kstrlen` | function | `headers/kernel.h:515` | `unsigned long kstrlen(const char *s);` |
+| `kstrncat` | function | `headers/kernel.h:518` | `char *kstrncat(char *dst, const char *src, unsigned long n);` |
+| `kstrncmp` | function | `headers/kernel.h:520` | `int kstrncmp(const char *a, const char *b, unsigned long n);` |
+| `kstrncpy` | function | `headers/kernel.h:517` | `char *kstrncpy(char *dst, const char *src, unsigned long n);` |
+| `kstrstr` | function | `headers/kernel.h:522` | `char *kstrstr(const char *hay, const char *ndl);` |
+| `ksym_count` | variable | `headers/kernel.h:613` | `extern int ksym_count;` |
+| `ksym_resolve` | function | `headers/kernel.h:619` | `void *ksym_resolve(const char *name);` |
+| `ksym_table` | variable | `headers/kernel.h:612` | `extern KSym ksym_table[];` |
+| `ksyscall` | function | `headers/kernel.h:811` | `long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);` |
+| `ktime_ms` | function | `headers/kernel.h:890` | `unsigned long ktime_ms(void);` |
+| `ktime_us` | function | `headers/kernel.h:891` | `unsigned long ktime_us(void);` |
+| `ldso_bind_into` | function | `headers/kernel.h:751` | `int ldso_bind_into(void *data, unsigned size, unsigned long base, unsigned long cr3, vma_ctx_t *vma);` |
+| `ldso_pseudo_read` | function | `headers/kernel.h:754` | `int ldso_pseudo_read(int ino, void *dst, unsigned long off, unsigned len);` |
+| `ldso_pseudo_stat` | function | `headers/kernel.h:753` | `int ldso_pseudo_stat(int ino, unsigned long *size_out);` |
+| `load_exec_elf` | function | `headers/kernel.h:740` | `void *load_exec_elf(void *data, unsigned size);` |
+| `load_exec_elf_into` | function | `headers/kernel.h:742` | `void *load_exec_elf_into(void *data, unsigned size, unsigned long cr3, unsigned long *brk_out, unsigned long *base_out);` |
+| `minfo_sleep_init` | function | `headers/kernel.h:65` | `void minfo_sleep_init(int tick_ok);` |
+| `minfo_tick_wake` | function | `headers/kernel.h:66` | `void minfo_tick_wake(void *ctx);` |
+| `minifs_mkdir_p` | function | `headers/kernel.h:384` | `int minifs_mkdir_p(const char *resolved);` |
+| `mm_anon_fault` | function | `headers/kernel.h:781` | `int mm_anon_fault(unsigned long cr3, unsigned long va, int write);` |
+| `mm_anon_release` | function | `headers/kernel.h:783` | `void mm_anon_release(unsigned long cr3, unsigned long base, unsigned long len);` |
+| `mm_anon_reserve` | function | `headers/kernel.h:779` | `int mm_anon_reserve(unsigned long cr3, unsigned long base, unsigned long len, unsigned long prot);` |
+| `mm_copy_user_page` | function | `headers/kernel.h:793` | `int mm_copy_user_page(unsigned long dst_cr3, unsigned long src_cr3, unsigned long va);` |
+| `mm_demand_pte` | function | `headers/kernel.h:778` | `unsigned long mm_demand_pte(unsigned long prot);` |
+| `mm_file_break` | function | `headers/kernel.h:760` | `int mm_file_break(unsigned long cr3, unsigned long va);` |
+| `mm_file_fault` | function | `headers/kernel.h:759` | `int mm_file_fault(unsigned long cr3, unsigned long va);` |
+| `mm_file_page_phys` | function | `headers/kernel.h:761` | `unsigned long mm_file_page_phys(unsigned long cr3, unsigned long va);` |
+| `mm_file_range_release` | function | `headers/kernel.h:762` | `void mm_file_range_release(unsigned long cr3, unsigned long base, unsigned long len, int ino, unsigned long off, int...` |
+| `mm_setup_protections` | function | `headers/kernel.h:685` | `void mm_setup_protections(void);` |
+| `mm_user_ensure_page` | function | `headers/kernel.h:756` | `int mm_user_ensure_page(unsigned long cr3, unsigned long va);` |
+| `mm_user_map_page` | function | `headers/kernel.h:757` | `int mm_user_map_page(unsigned long cr3, unsigned long va, unsigned long phys, int write, int exec);` |
+| `mm_user_pte_update` | function | `headers/kernel.h:688` | `void mm_user_pte_update(unsigned long vaddr, int exec, unsigned long cr3);` |
+| `mm_user_set_exec` | function | `headers/kernel.h:689` | `void mm_user_set_exec(unsigned long start, unsigned long end, unsigned long cr3);` |
+| `name` | type_alias | `headers/kernel.h:332` | `typedef struct vfs_dirent { char name[VFS_NAME_MAX + 1];` |
+| `panic_screen` | function | `headers/kernel.h:578` | `void panic_screen(unsigned long vector, unsigned long err, unsigned long rip, unsigned long rsp, unsigned long rbp...` |
+| `pcspk_get_volume` | function | `headers/kernel.h:903` | `unsigned pcspk_get_volume(void);` |
+| `pcspk_init` | function | `headers/kernel.h:899` | `void pcspk_init(void);` |
+| `pcspk_off` | function | `headers/kernel.h:901` | `void pcspk_off(void);` |
+| `pcspk_set_volume` | function | `headers/kernel.h:902` | `void pcspk_set_volume(unsigned volume);` |
+| `pcspk_tone` | function | `headers/kernel.h:900` | `void pcspk_tone(unsigned freq);` |
+| `pt_clone_user_empty` | function | `headers/kernel.h:755` | `unsigned long pt_clone_user_empty(void);` |
+| `pt_page_alloc` | function | `headers/kernel.h:686` | `void *pt_page_alloc(void);` |
+| `pt_page_free` | function | `headers/kernel.h:687` | `void pt_page_free(void *ptr);` |
+| `pt_page_owned` | function | `headers/kernel.h:782` | `int pt_page_owned(unsigned long phys);` |
+| `ramdisk_count` | function | `headers/kernel.h:249` | `int ramdisk_count(void);` |
+| `ramdisk_create` | function | `headers/kernel.h:240` | `RDFile *ramdisk_create(const char *name, unsigned size);` |
+| `ramdisk_delete` | function | `headers/kernel.h:242` | `int ramdisk_delete(RDFile *f);` |
+| `ramdisk_end` | variable | `headers/kernel.h:874` | `extern char ramdisk_end[];` |
+| `ramdisk_file_name` | function | `headers/kernel.h:250` | `const char *ramdisk_file_name(int idx);` |
+| `ramdisk_init` | function | `headers/kernel.h:236` | `void ramdisk_init(void);` |
+| `ramdisk_list` | function | `headers/kernel.h:247` | `int ramdisk_list(RDFile **out, int max);` |
+| `ramdisk_open` | function | `headers/kernel.h:237` | `RDFile *ramdisk_open(const char *name);` |
+| `ramdisk_read` | function | `headers/kernel.h:238` | `int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len);` |
+| `ramdisk_rename` | function | `headers/kernel.h:246` | `int ramdisk_rename(const char *oldname, const char *newname);` |
+| `ramdisk_resize` | function | `headers/kernel.h:241` | `int ramdisk_resize(RDFile *f, unsigned newsize);` |
+| `ramdisk_setup_from` | function | `headers/kernel.h:248` | `void ramdisk_setup_from(void *data, unsigned size);` |
+| `ramdisk_size` | variable | `headers/kernel.h:875` | `extern char ramdisk_size[];` |
+| `ramdisk_start` | variable | `headers/kernel.h:873` | `extern char ramdisk_start[];` |
+| `ramdisk_usage` | function | `headers/kernel.h:252` | `void ramdisk_usage(unsigned *used, unsigned *cap, unsigned *max);` |
+| `ramdisk_write` | function | `headers/kernel.h:239` | `int ramdisk_write(RDFile *f, const void *buf, unsigned offset, unsigned len);` |
+| `redirect_active` | function | `headers/kernel.h:572` | `int redirect_active(void);` |
+| `redirect_begin` | function | `headers/kernel.h:565` | `int redirect_begin(void);` |
+| `redirect_commit` | function | `headers/kernel.h:566` | `int redirect_commit(const char *path, int append_mode);` |
+| `redirect_discard` | function | `headers/kernel.h:571` | `void redirect_discard(void);` |
+| `redirect_pending` | function | `headers/kernel.h:568` | `unsigned long redirect_pending(void);` |
+| `redirect_resume` | function | `headers/kernel.h:564` | `void redirect_resume(int was);` |
+| `redirect_suspend` | function | `headers/kernel.h:563` | `int redirect_suspend(void);` |
+| `redirect_take` | function | `headers/kernel.h:567` | `char *redirect_take(unsigned long *len_out);` |
+| `redirect_take_into` | function | `headers/kernel.h:569` | `unsigned long redirect_take_into(char *dst, unsigned long cap, unsigned long *len_out);` |
+| `refused` | function | `headers/kernel.h:790` | `* refused (see kernel/mm/paging.c for the fail-closed list). */ unsigned long kmm_map_device(unsigned long phys...` |
+| `register_libc_symbols` | function | `headers/kernel.h:627` | `void register_libc_symbols(void);` |
+| `rtc_read_tod` | function | `headers/kernel.h:906` | `int rtc_read_tod(int *hour, int *min, int *sec);` |
+| `sb_capture_row0` | function | `headers/kernel.h:70` | `void sb_capture_row0(void);` |
+| `sb_get_char` | function | `headers/kernel.h:74` | `char sb_get_char(int row, int col);` |
+| `sb_get_count` | function | `headers/kernel.h:72` | `int sb_get_count(void);` |
+| `sb_get_head` | function | `headers/kernel.h:73` | `int sb_get_head(void);` |
+| `sb_init` | function | `headers/kernel.h:69` | `void sb_init(void);` |
+| `sb_reset` | function | `headers/kernel.h:71` | `void sb_reset(void);` |
+| `sc_record_dump` | function | `headers/kernel.h:80` | `void sc_record_dump(int pid);` |
+| `ser_e_cpu` | variable | `headers/kernel.h:82` | `extern unsigned long ser_e_ra, ser_e_cpu;` |
+| `serial_available` | function | `headers/kernel.h:83` | `int serial_available(void);` |
+| `serial_e_count` | function | `headers/kernel.h:81` | `unsigned long serial_e_count(void);` |
+| `serial_getc` | function | `headers/kernel.h:84` | `int serial_getc(void);` |
+| `serial_init` | function | `headers/kernel.h:77` | `void serial_init(void);` |
+| `serial_putc` | function | `headers/kernel.h:78` | `void serial_putc(char c);` |
+| `serial_puts` | function | `headers/kernel.h:79` | `void serial_puts(const char *s);` |
+| `setup_user_stack` | function | `headers/kernel.h:644` | `unsigned long *setup_user_stack(char *sbase, unsigned long ssize, int argc, char **argv);` |
+| `shell_exec_builtin` | function | `headers/kernel.h:589` | `void shell_exec_builtin(int argc, char **argv);` |
+| `shell_fg_active` | variable | `headers/kernel.h:678` | `extern volatile int shell_fg_active;` |
+| `shell_focus_park` | function | `headers/kernel.h:675` | `void shell_focus_park(void);` |
+| `shell_focus_restore` | function | `headers/kernel.h:676` | `void shell_focus_restore(void);` |
+| `shell_init` | function | `headers/kernel.h:558` | `void shell_init(void);` |
+| `shell_queue_launch` | function | `headers/kernel.h:652` | `void shell_queue_launch(const char *cmd);` |
+| `shell_read_elf_bytes` | function | `headers/kernel.h:588` | `int shell_read_elf_bytes(const char *name, unsigned char **out, unsigned *out_size);` |
+| `shell_readline_active` | function | `headers/kernel.h:674` | `int shell_readline_active(void);` |
+| `shell_report` | function | `headers/kernel.h:592` | `void shell_report(const char *what, const char *detail);` |
+| `shell_report_crash` | function | `headers/kernel.h:591` | `void shell_report_crash(const char *name);` |
+| `shell_report_exit` | function | `headers/kernel.h:590` | `void shell_report_exit(int code);` |
+| `shell_run` | function | `headers/kernel.h:559` | `void shell_run(void);` |
+| `shell_run_any` | function | `headers/kernel.h:587` | `int shell_run_any(const char *name, int argc, char **argv);` |
+| `shell_take_redirect` | function | `headers/kernel.h:586` | `int shell_take_redirect(int *argc, char **argv, char **path, int *append_mode);` |
+| `swap_in` | function | `headers/kernel.h:693` | `int swap_in(void);` |
+| `swap_out` | function | `headers/kernel.h:692` | `int swap_out(unsigned long window_sz);` |
+| `syscall_init` | function | `headers/kernel.h:807` | `void syscall_init(void);` |
+| `syscall_name` | function | `headers/kernel.h:817` | `const char *syscall_name(long n);` |
+| `syscall_trace_enabled` | function | `headers/kernel.h:812` | `long syscall_trace_enabled(void);` |
+| `syscall_trace_set` | function | `headers/kernel.h:813` | `void syscall_trace_set(int on);` |
+| `syscall_trace_shown` | function | `headers/kernel.h:816` | `unsigned long syscall_trace_shown(void);` |
+| `syscall_trace_verbose_enabled` | function | `headers/kernel.h:814` | `long syscall_trace_verbose_enabled(void);` |
+| `syscall_trace_verbose_set` | function | `headers/kernel.h:815` | `void syscall_trace_verbose_set(int on);` |
+| `today` | function | `headers/kernel.h:465` | `* cell is correct today (single shared ET_REL window, no miniGCC * threads);` |
+| `user_mmap_cur` | variable | `headers/kernel.h:698` | `extern unsigned long user_mmap_cur;` |
+| `user_page_present` | function | `headers/kernel.h:801` | `int user_page_present(unsigned long cr3, unsigned long va);` |
+| `user_range_ok` | function | `headers/kernel.h:681` | `int user_range_ok(unsigned long p, unsigned long len);` |
+| `user_str_ok` | function | `headers/kernel.h:682` | `int user_str_ok(unsigned long p, unsigned long maxlen);` |
+| `vfs_close` | function | `headers/kernel.h:378` | `int vfs_close(vfs_file_t *f);` |
+| `vfs_dirent` | struct | `headers/kernel.h:332` | `` |
+| `vfs_file` | struct | `headers/kernel.h:348` | `` |
+| `vfs_fstat` | function | `headers/kernel.h:379` | `int vfs_fstat(vfs_file_t *f, unsigned long *size_out);` |
+| `vfs_init` | function | `headers/kernel.h:382` | `void vfs_init(void);` |
+| `vfs_list` | function | `headers/kernel.h:372` | `int vfs_list(char prefixes[][VFS_PREFIX_LEN], char drivers[][VFS_DRIVER_LEN], int refs[], int cap);` |
+| `vfs_mount_driver` | function | `headers/kernel.h:374` | `int vfs_mount_driver(const char *prefix, const char *driver);` |
+| `vfs_open` | function | `headers/kernel.h:375` | `int vfs_open(const char *path, int mode, vfs_file_t *f);` |
+| `vfs_ops` | struct | `headers/kernel.h:337` | `` |
+| `vfs_owner` | function | `headers/kernel.h:380` | `int vfs_owner(vfs_file_t *f, unsigned *uid, unsigned *gid);` |
+| `vfs_read` | function | `headers/kernel.h:376` | `int vfs_read(vfs_file_t *f, void *buf, unsigned long len);` |
+| `vfs_readdir` | function | `headers/kernel.h:381` | `int vfs_readdir(const char *path, vfs_dirent_t *ents, int cap);` |
+| `vfs_register` | function | `headers/kernel.h:367` | `int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver);` |
+| `vfs_register_builtins` | function | `headers/kernel.h:383` | `void vfs_register_builtins(void);` |
+| `vfs_unregister` | function | `headers/kernel.h:368` | `int vfs_unregister(const char *prefix);` |
+| `vfs_write` | function | `headers/kernel.h:377` | `int vfs_write(vfs_file_t *f, const void *buf, unsigned long len);` |
+| `vga_clear` | function | `headers/kernel.h:29` | `void vga_clear(void);` |
+| `vga_cursor_enable` | function | `headers/kernel.h:35` | `void vga_cursor_enable(int on);` |
+| `vga_fb_act_empty` | function | `headers/kernel.h:666` | `int vga_fb_act_empty(void);` |
+| `vga_fb_clear_prompt` | function | `headers/kernel.h:669` | `void vga_fb_clear_prompt(void);` |
+| `vga_fb_focus_get` | function | `headers/kernel.h:657` | `int vga_fb_focus_get(void);` |
+| `vga_fb_focus_id` | function | `headers/kernel.h:656` | `int vga_fb_focus_id(int id);` |
+| `vga_fb_focus_next` | function | `headers/kernel.h:655` | `void vga_fb_focus_next(void);` |
+| `vga_fb_list_windows` | function | `headers/kernel.h:662` | `void vga_fb_list_windows(void);` |
+| `vga_fb_note_prompt` | function | `headers/kernel.h:668` | `void vga_fb_note_prompt(void);` |
+| `vga_fb_nterms_get` | function | `headers/kernel.h:658` | `int vga_fb_nterms_get(void);` |
+| `vga_fb_park_line` | function | `headers/kernel.h:663` | `void vga_fb_park_line(const char *b, int p);` |
+| `vga_fb_prompt_live` | function | `headers/kernel.h:667` | `int vga_fb_prompt_live(void);` |
+| `vga_fb_prompted` | function | `headers/kernel.h:670` | `int vga_fb_prompted(void);` |
+| `vga_fb_set_gfx_program` | function | `headers/kernel.h:665` | `void vga_fb_set_gfx_program(const char *name);` |
+| `vga_fb_term_close_focused` | function | `headers/kernel.h:660` | `int vga_fb_term_close_focused(void);` |
+| `vga_fb_term_split` | function | `headers/kernel.h:659` | `int vga_fb_term_split(void);` |
+| `vga_fb_tile_all` | function | `headers/kernel.h:661` | `void vga_fb_tile_all(void);` |
+| `vga_fb_unpark_line` | function | `headers/kernel.h:664` | `int vga_fb_unpark_line(char *b, int *p);` |
+| `vga_get_color` | function | `headers/kernel.h:60` | `char vga_get_color(void);` |
+| `vga_get_x` | function | `headers/kernel.h:57` | `int vga_get_x(void);` |
+| `vga_get_y` | function | `headers/kernel.h:58` | `int vga_get_y(void);` |
+| `vga_gfx_ran_set` | function | `headers/kernel.h:648` | `void vga_gfx_ran_set(int on);` |
+| `vga_mode_is_active` | function | `headers/kernel.h:647` | `int vga_mode_is_active(void);` |
+| `vga_mode_set` | function | `headers/kernel.h:646` | `void vga_mode_set(int on);` |
+| `vga_newline` | function | `headers/kernel.h:34` | `void vga_newline(void);` |
+| `vga_putc` | function | `headers/kernel.h:30` | `void vga_putc(char c);` |
+| `vga_puts` | function | `headers/kernel.h:31` | `void vga_puts(const char *s);` |
+| `vga_scroll` | function | `headers/kernel.h:32` | `void vga_scroll(void);` |
+| `vga_set_cursor` | function | `headers/kernel.h:33` | `void vga_set_cursor(int x, int y);` |
+| `vga_set_xy` | function | `headers/kernel.h:59` | `void vga_set_xy(int x, int y);` |
+| `vnode_t` | type_alias | `headers/kernel.h:365` | `typedef vfs_file_t vnode_t;` |
+| `wall_us_now` | function | `headers/kernel.h:892` | `unsigned long wall_us_now(void);` |
+| `CONSOLE_IN_H` | macro | `headers/kernel/console_in.h:2` | `#define CONSOLE_IN_H` |
+| `Consumers` | function | `headers/kernel/console_in.h:7` | `* Consumers (shell prompt, editor, SPAWN waits, GETC_RAW syscall) include * this header instead of reaching into...` |
+| `console_history_page` | function | `headers/kernel/console_in.h:19` | `void console_history_page(int dir);` |
+| `console_job_get` | function | `headers/kernel/console_in.h:31` | `int console_job_get(void);` |
+| `console_job_try` | function | `headers/kernel/console_in.h:30` | `int console_job_try(void);` |
+| `console_peek` | function | `headers/kernel/console_in.h:22` | `int console_peek(void);` |
+| `console_raw_get` | function | `headers/kernel/console_in.h:27` | `int console_raw_get(void);` |
+| `console_raw_try` | function | `headers/kernel/console_in.h:26` | `int console_raw_try(void);` |
+| `console_stdin_active` | function | `headers/kernel/console_in.h:44` | `int console_stdin_active(void);` |
+| `console_stdin_clear` | function | `headers/kernel/console_in.h:43` | `void console_stdin_clear(void);` |
+| `console_stdin_push` | function | `headers/kernel/console_in.h:42` | `int console_stdin_push(const char *data, unsigned long len);` |
+| `console_ungetc` | function | `headers/kernel/console_in.h:35` | `void console_ungetc(unsigned char c);` |
+| `CURSOR_H` | macro | `headers/kernel/vga_cursor.h:13` | `#define CURSOR_H` |
+| `CURSOR_W` | macro | `headers/kernel/vga_cursor.h:12` | `#define CURSOR_W` |
+| `VGA_CURSOR_H` | macro | `headers/kernel/vga_cursor.h:2` | `#define VGA_CURSOR_H` |
+| `cursor_erase` | function | `headers/kernel/vga_cursor.h:25` | `void cursor_erase(void);` |
+| `cursor_invalidate` | function | `headers/kernel/vga_cursor.h:29` | `void cursor_invalidate(void);` |
+| `cursor_move` | function | `headers/kernel/vga_cursor.h:22` | `void cursor_move(int mx, int my);` |
+| `cursor_note_repaint` | function | `headers/kernel/vga_cursor.h:32` | `void cursor_note_repaint(int x0, int y0, int w, int h);` |
+| `cursor_on_screen` | function | `headers/kernel/vga_cursor.h:26` | `int cursor_on_screen(int *x, int *y);` |
+| `cursor_over` | function | `headers/kernel/vga_cursor.h:16` | `int cursor_over(int x0, int y0, int w, int h);` |
+| `cursor_place` | function | `headers/kernel/vga_cursor.h:19` | `void cursor_place(int mx, int my);` |
+| `KERNEL_SIGACTION_BYTES` | macro | `headers/ksignal.h:96` | `#define KERNEL_SIGACTION_BYTES` |
+| `KSIGNAL_FPSTATE_BYTES` | macro | `headers/ksignal.h:162` | `#define KSIGNAL_FPSTATE_BYTES` |
+| `KSIGNAL_FPSTATE_MXCSR_OFF` | macro | `headers/ksignal.h:163` | `#define KSIGNAL_FPSTATE_MXCSR_OFF` |
+| `KSIGNAL_FPSTATE_OFF` | macro | `headers/ksignal.h:180` | `#define KSIGNAL_FPSTATE_OFF` |
+| `KSIGNAL_FRAME_BYTES` | macro | `headers/ksignal.h:173` | `#define KSIGNAL_FRAME_BYTES` |
+| `KSIGNAL_FRAME_SLACK` | macro | `headers/ksignal.h:174` | `#define KSIGNAL_FRAME_SLACK` |
+| `KSIGNAL_H` | macro | `headers/ksignal.h:2` | `#define KSIGNAL_H` |
+| `KSIGNAL_INFO_CHLD_STATUS_OFF` | macro | `headers/ksignal.h:155` | `#define KSIGNAL_INFO_CHLD_STATUS_OFF` |
+| `KSIGNAL_INFO_FAULT_ADDR_OFF` | macro | `headers/ksignal.h:156` | `#define KSIGNAL_INFO_FAULT_ADDR_OFF` |
+| `KSIGNAL_INFO_KILL_PID_OFF` | macro | `headers/ksignal.h:153` | `#define KSIGNAL_INFO_KILL_PID_OFF` |
+| `KSIGNAL_INFO_KILL_UID_OFF` | macro | `headers/ksignal.h:154` | `#define KSIGNAL_INFO_KILL_UID_OFF` |
+| `KSIGNAL_INFO_OFF` | macro | `headers/ksignal.h:179` | `#define KSIGNAL_INFO_OFF` |
+| `KSIGNAL_MCONTEXT_OFF` | macro | `headers/ksignal.h:177` | `#define KSIGNAL_MCONTEXT_OFF` |
+| `KSIGNAL_MXCSR_VALID` | macro | `headers/ksignal.h:164` | `#define KSIGNAL_MXCSR_VALID` |
+| `KSIGNAL_PRETCODE_BYTES` | macro | `headers/ksignal.h:175` | `#define KSIGNAL_PRETCODE_BYTES` |
+| `KSIGNAL_RFLAGS_FORCE` | macro | `headers/ksignal.h:186` | `#define KSIGNAL_RFLAGS_FORCE` |
+| `KSIGNAL_RFLAGS_KEEP` | macro | `headers/ksignal.h:185` | `#define KSIGNAL_RFLAGS_KEEP` |
+| `KSIGNAL_SIGINFO_BYTES` | macro | `headers/ksignal.h:152` | `#define KSIGNAL_SIGINFO_BYTES` |
+| `KSIGNAL_SIGMASK_OFF` | macro | `headers/ksignal.h:178` | `#define KSIGNAL_SIGMASK_OFF` |
+| `KSIGNAL_UCONTEXT_BYTES` | macro | `headers/ksignal.h:141` | `#define KSIGNAL_UCONTEXT_BYTES` |
+| `KSIGNAL_UC_OFF` | macro | `headers/ksignal.h:176` | `#define KSIGNAL_UC_OFF` |
+| `KSIGNAL_UC_SIGMASK_OFF` | macro | `headers/ksignal.h:142` | `#define KSIGNAL_UC_SIGMASK_OFF` |
+| `LINUX_CLD_CONTINUED` | macro | `headers/ksignal.h:85` | `#define LINUX_CLD_CONTINUED` |
+| `LINUX_CLD_DUMPED` | macro | `headers/ksignal.h:83` | `#define LINUX_CLD_DUMPED` |
+| `LINUX_CLD_EXITED` | macro | `headers/ksignal.h:81` | `#define LINUX_CLD_EXITED` |
+| `LINUX_CLD_KILLED` | macro | `headers/ksignal.h:82` | `#define LINUX_CLD_KILLED` |
+| `LINUX_CLD_STOPPED` | macro | `headers/ksignal.h:84` | `#define LINUX_CLD_STOPPED` |
+| `LINUX_NSIG` | macro | `headers/ksignal.h:24` | `#define LINUX_NSIG` |
+| `LINUX_SA_NOCLDSTOP` | macro | `headers/ksignal.h:57` | `#define LINUX_SA_NOCLDSTOP` |
+| `LINUX_SA_NOCLDWAIT` | macro | `headers/ksignal.h:58` | `#define LINUX_SA_NOCLDWAIT` |
+| `LINUX_SA_NODEFER` | macro | `headers/ksignal.h:63` | `#define LINUX_SA_NODEFER` |
+| `LINUX_SA_ONSTACK` | macro | `headers/ksignal.h:61` | `#define LINUX_SA_ONSTACK` |
+| `LINUX_SA_RESETHAND` | macro | `headers/ksignal.h:64` | `#define LINUX_SA_RESETHAND` |
+| `LINUX_SA_RESTART` | macro | `headers/ksignal.h:62` | `#define LINUX_SA_RESTART` |
+| `LINUX_SA_RESTORER` | macro | `headers/ksignal.h:60` | `#define LINUX_SA_RESTORER` |
+| `LINUX_SA_SIGINFO` | macro | `headers/ksignal.h:59` | `#define LINUX_SA_SIGINFO` |
+| `LINUX_SIGABRT` | macro | `headers/ksignal.h:33` | `#define LINUX_SIGABRT` |
+| `LINUX_SIGALRM` | macro | `headers/ksignal.h:41` | `#define LINUX_SIGALRM` |
+| `LINUX_SIGBUS` | macro | `headers/ksignal.h:34` | `#define LINUX_SIGBUS` |
+| `LINUX_SIGCHLD` | macro | `headers/ksignal.h:43` | `#define LINUX_SIGCHLD` |
+| `LINUX_SIGCONT` | macro | `headers/ksignal.h:44` | `#define LINUX_SIGCONT` |
+| `LINUX_SIGFPE` | macro | `headers/ksignal.h:35` | `#define LINUX_SIGFPE` |
+| `LINUX_SIGHUP` | macro | `headers/ksignal.h:28` | `#define LINUX_SIGHUP` |
+| `LINUX_SIGILL` | macro | `headers/ksignal.h:31` | `#define LINUX_SIGILL` |
+| `LINUX_SIGINT` | macro | `headers/ksignal.h:29` | `#define LINUX_SIGINT` |
+| `LINUX_SIGKILL` | macro | `headers/ksignal.h:36` | `#define LINUX_SIGKILL` |
+| `LINUX_SIGNAL_MAX` | macro | `headers/ksignal.h:25` | `#define LINUX_SIGNAL_MAX` |
+| `LINUX_SIGPIPE` | macro | `headers/ksignal.h:40` | `#define LINUX_SIGPIPE` |
+| `LINUX_SIGQUIT` | macro | `headers/ksignal.h:30` | `#define LINUX_SIGQUIT` |
+| `LINUX_SIGRTMIN` | macro | `headers/ksignal.h:52` | `#define LINUX_SIGRTMIN` |
+| `LINUX_SIGSEGV` | macro | `headers/ksignal.h:38` | `#define LINUX_SIGSEGV` |
+| `LINUX_SIGSET_BYTES` | macro | `headers/ksignal.h:26` | `#define LINUX_SIGSET_BYTES` |
+| `LINUX_SIGSTOP` | macro | `headers/ksignal.h:45` | `#define LINUX_SIGSTOP` |
+| `LINUX_SIGSYS` | macro | `headers/ksignal.h:51` | `#define LINUX_SIGSYS` |
+| `LINUX_SIGTERM` | macro | `headers/ksignal.h:42` | `#define LINUX_SIGTERM` |
+| `LINUX_SIGTRAP` | macro | `headers/ksignal.h:32` | `#define LINUX_SIGTRAP` |
+| `LINUX_SIGTSTP` | macro | `headers/ksignal.h:46` | `#define LINUX_SIGTSTP` |
+| `LINUX_SIGTTIN` | macro | `headers/ksignal.h:47` | `#define LINUX_SIGTTIN` |
+| `LINUX_SIGTTOU` | macro | `headers/ksignal.h:48` | `#define LINUX_SIGTTOU` |
+| `LINUX_SIGURG` | macro | `headers/ksignal.h:49` | `#define LINUX_SIGURG` |
+| `LINUX_SIGUSR1` | macro | `headers/ksignal.h:37` | `#define LINUX_SIGUSR1` |
+| `LINUX_SIGUSR2` | macro | `headers/ksignal.h:39` | `#define LINUX_SIGUSR2` |
+| `LINUX_SIGWINCH` | macro | `headers/ksignal.h:50` | `#define LINUX_SIGWINCH` |
+| `LINUX_SIG_BLOCK` | macro | `headers/ksignal.h:66` | `#define LINUX_SIG_BLOCK` |
+| `LINUX_SIG_DFL` | macro | `headers/ksignal.h:54` | `#define LINUX_SIG_DFL` |
+| `LINUX_SIG_IGN` | macro | `headers/ksignal.h:55` | `#define LINUX_SIG_IGN` |
+| `LINUX_SIG_SETMASK` | macro | `headers/ksignal.h:68` | `#define LINUX_SIG_SETMASK` |
+| `LINUX_SIG_UNBLOCK` | macro | `headers/ksignal.h:67` | `#define LINUX_SIG_UNBLOCK` |
+| `LINUX_SI_KERNEL` | macro | `headers/ksignal.h:79` | `#define LINUX_SI_KERNEL` |
+| `LINUX_SI_TKILL` | macro | `headers/ksignal.h:80` | `#define LINUX_SI_TKILL` |
+| `LINUX_SI_USER` | macro | `headers/ksignal.h:78` | `#define LINUX_SI_USER` |
+| `SIGDEF_CONT` | macro | `headers/ksignal.h:75` | `#define SIGDEF_CONT` |
+| `SIGDEF_CORE` | macro | `headers/ksignal.h:72` | `#define SIGDEF_CORE` |
+| `SIGDEF_IGNORE` | macro | `headers/ksignal.h:73` | `#define SIGDEF_IGNORE` |
+| `SIGDEF_STOP` | macro | `headers/ksignal.h:74` | `#define SIGDEF_STOP` |
+| `SIGDEF_TERM` | macro | `headers/ksignal.h:71` | `#define SIGDEF_TERM` |
+| `SIGREG_CR2` | macro | `headers/ksignal.h:121` | `#define SIGREG_CR2` |
+| `SIGREG_CSGSFS` | macro | `headers/ksignal.h:117` | `#define SIGREG_CSGSFS` |
+| `SIGREG_EFL` | macro | `headers/ksignal.h:116` | `#define SIGREG_EFL` |
+| `SIGREG_ERR` | macro | `headers/ksignal.h:118` | `#define SIGREG_ERR` |
+| `SIGREG_NGREG` | macro | `headers/ksignal.h:122` | `#define SIGREG_NGREG` |
+| `SIGREG_OLDMASK` | macro | `headers/ksignal.h:120` | `#define SIGREG_OLDMASK` |
+| `SIGREG_R10` | macro | `headers/ksignal.h:101` | `#define SIGREG_R10` |
+| `SIGREG_R11` | macro | `headers/ksignal.h:102` | `#define SIGREG_R11` |
+| `SIGREG_R12` | macro | `headers/ksignal.h:103` | `#define SIGREG_R12` |
+| `SIGREG_R13` | macro | `headers/ksignal.h:104` | `#define SIGREG_R13` |
+| `SIGREG_R14` | macro | `headers/ksignal.h:105` | `#define SIGREG_R14` |
+| `SIGREG_R15` | macro | `headers/ksignal.h:106` | `#define SIGREG_R15` |
+| `SIGREG_R8` | macro | `headers/ksignal.h:99` | `#define SIGREG_R8` |
+| `SIGREG_R9` | macro | `headers/ksignal.h:100` | `#define SIGREG_R9` |
+| `SIGREG_RAX` | macro | `headers/ksignal.h:112` | `#define SIGREG_RAX` |
+| `SIGREG_RBP` | macro | `headers/ksignal.h:109` | `#define SIGREG_RBP` |
+| `SIGREG_RBX` | macro | `headers/ksignal.h:110` | `#define SIGREG_RBX` |
+| `SIGREG_RCX` | macro | `headers/ksignal.h:113` | `#define SIGREG_RCX` |
+| `SIGREG_RDI` | macro | `headers/ksignal.h:107` | `#define SIGREG_RDI` |
+| `SIGREG_RDX` | macro | `headers/ksignal.h:111` | `#define SIGREG_RDX` |
+| `SIGREG_RIP` | macro | `headers/ksignal.h:115` | `#define SIGREG_RIP` |
+| `SIGREG_RSI` | macro | `headers/ksignal.h:108` | `#define SIGREG_RSI` |
+| `SIGREG_RSP` | macro | `headers/ksignal.h:114` | `#define SIGREG_RSP` |
+| `SIGREG_TRAPNO` | macro | `headers/ksignal.h:119` | `#define SIGREG_TRAPNO` |
+| `kernel_sigaction_t` | struct | `headers/ksignal.h:89` | `` |
+| `ksignal_frame_t` | struct | `headers/ksignal.h:166` | `` |
+| `ksignal_mcontext_t` | struct | `headers/ksignal.h:124` | `` |
+| `ksignal_siginfo_t` | struct | `headers/ksignal.h:144` | `` |
+| `ksignal_ucontext_t` | struct | `headers/ksignal.h:130` | `` |
+| `signal_bit` | function | `headers/ksignal.h:192` | `static inline uint64_t signal_bit(int sig)` |
+| `signal_default_action` | function | `headers/ksignal.h:226` | `static inline int signal_default_action(int sig)` |
+| `signal_handler_mask` | function | `headers/ksignal.h:256` | `static inline uint64_t signal_handler_mask(uint64_t blocked, int sig,                            ...` |
+| `signal_next_pending` | function | `headers/ksignal.h:214` | `static inline int signal_next_pending(uint64_t pending, uint64_t blocked)` |
+| `signal_rflags_restore` | function | `headers/ksignal.h:265` | `static inline uint64_t signal_rflags_restore(uint64_t saved)` |
+| `signal_set_add` | function | `headers/ksignal.h:200` | `static inline uint64_t signal_set_add(uint64_t set, int sig)` |
+| `signal_set_del` | function | `headers/ksignal.h:204` | `static inline uint64_t signal_set_del(uint64_t set, int sig)` |
+| `signal_set_member` | function | `headers/ksignal.h:196` | `static inline int signal_set_member(uint64_t set, int sig)` |
+| `signal_set_normalize` | function | `headers/ksignal.h:209` | `static inline uint64_t signal_set_normalize(uint64_t set)` |
+| `KTIME_H` | macro | `headers/ktime.h:2` | `#define KTIME_H` |
+| `ktime_us_from_delta` | function | `headers/ktime.h:19` | `static inline unsigned long ktime_us_from_delta(unsigned long delta_ticks,                       ...` |
+| `wall_us_from_parts` | function | `headers/ktime.h:30` | `static inline unsigned long wall_us_from_parts(unsigned long base_sec,                           ...` |
+| `LDSO_DT_HASH` | macro | `headers/ldso.h:33` | `#define LDSO_DT_HASH` |
+| `LDSO_DT_NEEDED` | macro | `headers/ldso.h:32` | `#define LDSO_DT_NEEDED` |
+| `LDSO_DT_NULL` | macro | `headers/ldso.h:31` | `#define LDSO_DT_NULL` |
+| `LDSO_DT_RELA` | macro | `headers/ldso.h:36` | `#define LDSO_DT_RELA` |
+| `LDSO_DT_RELAENT` | macro | `headers/ldso.h:38` | `#define LDSO_DT_RELAENT` |
+| `LDSO_DT_RELASZ` | macro | `headers/ldso.h:37` | `#define LDSO_DT_RELASZ` |
+| `LDSO_DT_SONAME` | macro | `headers/ldso.h:41` | `#define LDSO_DT_SONAME` |
+| `LDSO_DT_STRSZ` | macro | `headers/ldso.h:39` | `#define LDSO_DT_STRSZ` |
+| `LDSO_DT_STRTAB` | macro | `headers/ldso.h:34` | `#define LDSO_DT_STRTAB` |
+| `LDSO_DT_SYMENT` | macro | `headers/ldso.h:40` | `#define LDSO_DT_SYMENT` |
+| `LDSO_DT_SYMTAB` | macro | `headers/ldso.h:35` | `#define LDSO_DT_SYMTAB` |
+| `LDSO_EM_X86_64` | macro | `headers/ldso.h:26` | `#define LDSO_EM_X86_64` |
+| `LDSO_ET_DYN` | macro | `headers/ldso.h:25` | `#define LDSO_ET_DYN` |
+| `LDSO_ET_EXEC` | macro | `headers/ldso.h:24` | `#define LDSO_ET_EXEC` |
+| `LDSO_FILE_MAX` | macro | `headers/ldso.h:21` | `#define LDSO_FILE_MAX` |
+| `LDSO_H` | macro | `headers/ldso.h:15` | `#define LDSO_H` |
+| `LDSO_INO_BASE` | macro | `headers/ldso.h:22` | `#define LDSO_INO_BASE` |
+| `LDSO_MAX_DYN` | macro | `headers/ldso.h:20` | `#define LDSO_MAX_DYN` |
+| `LDSO_MAX_LIBS` | macro | `headers/ldso.h:17` | `#define LDSO_MAX_LIBS` |
+| `LDSO_MAX_NEEDED` | macro | `headers/ldso.h:18` | `#define LDSO_MAX_NEEDED` |
+| `LDSO_NAME_LEN` | macro | `headers/ldso.h:19` | `#define LDSO_NAME_LEN` |
+| `LDSO_PF_X` | macro | `headers/ldso.h:29` | `#define LDSO_PF_X` |
+| `LDSO_PT_DYNAMIC` | macro | `headers/ldso.h:28` | `#define LDSO_PT_DYNAMIC` |
+| `LDSO_PT_LOAD` | macro | `headers/ldso.h:27` | `#define LDSO_PT_LOAD` |
+| `LDSO_RELA_SIZE` | macro | `headers/ldso.h:51` | `#define LDSO_RELA_SIZE` |
+| `LDSO_R_GLOB_DAT` | macro | `headers/ldso.h:43` | `#define LDSO_R_GLOB_DAT` |
+| `LDSO_R_JUMP_SLOT` | macro | `headers/ldso.h:44` | `#define LDSO_R_JUMP_SLOT` |
+| `LDSO_SHN_UNDEF` | macro | `headers/ldso.h:49` | `#define LDSO_SHN_UNDEF` |
+| `LDSO_STB_GLOBAL` | macro | `headers/ldso.h:46` | `#define LDSO_STB_GLOBAL` |
+| `LDSO_STT_FUNC` | macro | `headers/ldso.h:48` | `#define LDSO_STT_FUNC` |
+| `LDSO_STT_NOTYPE` | macro | `headers/ldso.h:47` | `#define LDSO_STT_NOTYPE` |
+| `LDSO_SYM_SIZE` | macro | `headers/ldso.h:50` | `#define LDSO_SYM_SIZE` |
+| `LdsoDynInfo` | struct | `headers/ldso.h:61` | `` |
+| `LdsoRelaRow` | struct | `headers/ldso.h:77` | `` |
+| `LdsoSeg` | struct | `headers/ldso.h:53` | `` |
+| `ldso_basename` | function | `headers/ldso.h:144` | `void ldso_basename(char *out, const char *src);` |
+| `ldso_copy_str` | function | `headers/ldso.h:116` | `int ldso_copy_str(const unsigned char *file, unsigned long long fsize, unsigned long long strtab_off, unsigned long...` |
+| `ldso_find_dynamic` | function | `headers/ldso.h:86` | `int ldso_find_dynamic(const unsigned char *file, unsigned long long fsize, unsigned long long *dyn_off, unsigned...` |
+| `ldso_read_rela` | function | `headers/ldso.h:137` | `int ldso_read_rela(const unsigned char *file, unsigned long long fsize, unsigned long long rela_off, unsigned nrela...` |
+| `ldso_rela_count` | function | `headers/ldso.h:132` | `int ldso_rela_count(const LdsoDynInfo *info, unsigned *nrela);` |
+| `ldso_scan_dynamic` | function | `headers/ldso.h:103` | `int ldso_scan_dynamic(const unsigned char *file, unsigned long long fsize, unsigned long long dyn_off, unsigned long...` |
+| `ldso_segments` | function | `headers/ldso.h:97` | `int ldso_segments(const unsigned char *file, unsigned long long fsize, LdsoSeg *segs, unsigned ncap, unsigned *nseg);` |
+| `ldso_sym_count` | function | `headers/ldso.h:110` | `int ldso_sym_count(const unsigned char *file, unsigned long long fsize, unsigned long long hash_off, unsigned *nsyms);` |
+| `ldso_sym_lookup` | function | `headers/ldso.h:124` | `int ldso_sym_lookup(const unsigned char *file, unsigned long long fsize, unsigned long long symtab_off, unsigned...` |
+| `ldso_vaddr_to_offset` | function | `headers/ldso.h:92` | `int ldso_vaddr_to_offset(const unsigned char *file, unsigned long long fsize, unsigned long long va, unsigned long...` |
+| `MINIOS_LEAKCHECK_H` | macro | `headers/leakcheck.h:28` | `#define MINIOS_LEAKCHECK_H` |
+| `MINIOS_LK_PIPE` | macro | `headers/leakcheck.h:42` | `#define MINIOS_LK_PIPE` |
+| `MINIOS_LK_PIPE` | macro | `headers/leakcheck.h:44` | `#define MINIOS_LK_PIPE` |
+| `MINIOS_LK_RAW_ALLOC` | macro | `headers/leakcheck.h:82` | `#define MINIOS_LK_RAW_ALLOC(sz)` |
+| `MINIOS_LK_RAW_ALLOC` | macro | `headers/leakcheck.h:88` | `#define MINIOS_LK_RAW_ALLOC(sz)` |
+| `MINIOS_LK_RAW_FREE` | macro | `headers/leakcheck.h:83` | `#define MINIOS_LK_RAW_FREE(p)` |
+| `MINIOS_LK_RAW_FREE` | macro | `headers/leakcheck.h:89` | `#define MINIOS_LK_RAW_FREE(p)` |
+| `free` | macro | `headers/leakcheck.h:236` | `#define free(p)` |
+| `kfree` | function | `headers/leakcheck.h:80` | `extern void kfree(void *ptr);` |
+| `kmalloc` | function | `headers/leakcheck.h:79` | `extern void *kmalloc(unsigned long size);` |
+| `kprintf` | function | `headers/leakcheck.h:81` | `extern int kprintf(const char *fmt, ...);` |
+| `lk_block` | struct | `headers/leakcheck.h:50` | `` |
+| `lk_block_t` | type_alias | `headers/leakcheck.h:49` | `typedef struct lk_block lk_block_t;` |
+| `lk_dumpmem` | function | `headers/leakcheck.h:197` | `void lk_dumpmem(void)` |
+| `lk_find` | function | `headers/leakcheck.h:120` | `static lk_block_t *lk_find(void *ptr)` |
+| `lk_free` | function | `headers/leakcheck.h:130` | `void lk_free(void *ptr)` |
+| `lk_live_bytes` | function | `headers/leakcheck.h:217` | `unsigned long lk_live_bytes(void)` |
+| `lk_live_count` | function | `headers/leakcheck.h:206` | `unsigned long lk_live_count(void)` |
+| `lk_malloc` | function | `headers/leakcheck.h:96` | `void *lk_malloc(size_t size, const char *file, int line)` |
+| `lk_print` | function | `headers/leakcheck.h:186` | `static void lk_print(const char *reason, const lk_block_t *b)` |
+| `lk_realloc` | function | `headers/leakcheck.h:143` | `void *lk_realloc(void *ptr, size_t size, const char *file, int line)` |
+| `lk_unlink` | function | `headers/leakcheck.h:110` | `static void lk_unlink(lk_block_t *b)` |
+| `malloc` | macro | `headers/leakcheck.h:235` | `#define malloc(sz)` |
+| `realloc` | macro | `headers/leakcheck.h:237` | `#define realloc(p, sz)` |
+| `LZ4_KERNEL_H` | macro | `headers/lz4_kernel.h:2` | `#define LZ4_KERNEL_H` |
+| `LZ4_compressBound` | function | `headers/lz4_kernel.h:5` | `int LZ4_compressBound(int inputSize);` |
+| `LZ4_compress_default` | function | `headers/lz4_kernel.h:4` | `int LZ4_compress_default(const char *src, char *dst, int srcSize, int dstCapacity);` |
+| `LZ4_decompress_safe` | function | `headers/lz4_kernel.h:6` | `int LZ4_decompress_safe(const char *src, char *dst, int compressedSize, int dstCapacity);` |
+| `MINIFETCH_H` | macro | `headers/minifetch.h:12` | `#define MINIFETCH_H` |
+| `shell_cmd_minifetch` | function | `headers/minifetch.h:14` | `void shell_cmd_minifetch(void);` |
+| `MINIFS_BLOCK_SIZE` | macro | `headers/minifs.h:10` | `#define MINIFS_BLOCK_SIZE` |
+| `MINIFS_DIR_ENTRIES_PER_BLOCK` | macro | `headers/minifs.h:14` | `#define MINIFS_DIR_ENTRIES_PER_BLOCK` |
+| `MINIFS_DIR_ENTRY_HDR_SIZE` | macro | `headers/minifs.h:78` | `#define MINIFS_DIR_ENTRY_HDR_SIZE` |
+| `MINIFS_FT_DIR` | macro | `headers/minifs.h:27` | `#define MINIFS_FT_DIR` |
+| `MINIFS_FT_FILE` | macro | `headers/minifs.h:26` | `#define MINIFS_FT_FILE` |
+| `MINIFS_FT_SYMLINK` | macro | `headers/minifs.h:28` | `#define MINIFS_FT_SYMLINK` |
+| `MINIFS_H` | macro | `headers/minifs.h:2` | `#define MINIFS_H` |
+| `MINIFS_INODES_PER_BLOCK` | macro | `headers/minifs.h:13` | `#define MINIFS_INODES_PER_BLOCK` |
+| `MINIFS_INODE_COMPRESSED` | macro | `headers/minifs.h:30` | `#define MINIFS_INODE_COMPRESSED` |
+| `MINIFS_JOP_COMMIT` | macro | `headers/minifs.h:88` | `#define MINIFS_JOP_COMMIT` |
+| `MINIFS_JOP_CREATE` | macro | `headers/minifs.h:83` | `#define MINIFS_JOP_CREATE` |
+| `MINIFS_JOP_DELETE` | macro | `headers/minifs.h:84` | `#define MINIFS_JOP_DELETE` |
+| `MINIFS_JOP_MKDIR` | macro | `headers/minifs.h:85` | `#define MINIFS_JOP_MKDIR` |
+| `MINIFS_JOP_RMDIR` | macro | `headers/minifs.h:86` | `#define MINIFS_JOP_RMDIR` |
+| `MINIFS_JOP_TRUNCATE` | macro | `headers/minifs.h:87` | `#define MINIFS_JOP_TRUNCATE` |
+| `MINIFS_JOP_WRITE` | macro | `headers/minifs.h:82` | `#define MINIFS_JOP_WRITE` |
+| `MINIFS_JOURNAL_BLOCKS` | macro | `headers/minifs.h:80` | `#define MINIFS_JOURNAL_BLOCKS` |
+| `MINIFS_JOURNAL_MAX_ENTRIES` | macro | `headers/minifs.h:81` | `#define MINIFS_JOURNAL_MAX_ENTRIES` |
+| `MINIFS_JSTATE_CLEAN` | macro | `headers/minifs.h:90` | `#define MINIFS_JSTATE_CLEAN` |
+| `MINIFS_JSTATE_DIRTY` | macro | `headers/minifs.h:91` | `#define MINIFS_JSTATE_DIRTY` |
+| `MINIFS_MAGIC` | macro | `headers/minifs.h:8` | `#define MINIFS_MAGIC` |
+| `MINIFS_MAX_FILENAME` | macro | `headers/minifs.h:11` | `#define MINIFS_MAX_FILENAME` |
+| `MINIFS_PERM_MASK` | macro | `headers/minifs.h:24` | `#define MINIFS_PERM_MASK` |
+| `MINIFS_ROOT_INODE` | macro | `headers/minifs.h:12` | `#define MINIFS_ROOT_INODE` |
+| `MINIFS_S_IFDIR` | macro | `headers/minifs.h:18` | `#define MINIFS_S_IFDIR` |
+| `MINIFS_S_IFLNK` | macro | `headers/minifs.h:19` | `#define MINIFS_S_IFLNK` |
+| `MINIFS_S_IFMT` | macro | `headers/minifs.h:16` | `#define MINIFS_S_IFMT` |
+| `MINIFS_S_IFREG` | macro | `headers/minifs.h:17` | `#define MINIFS_S_IFREG` |
+| `MINIFS_S_IRWXG` | macro | `headers/minifs.h:21` | `#define MINIFS_S_IRWXG` |
+| `MINIFS_S_IRWXO` | macro | `headers/minifs.h:22` | `#define MINIFS_S_IRWXO` |
+| `MINIFS_S_IRWXU` | macro | `headers/minifs.h:20` | `#define MINIFS_S_IRWXU` |
+| `MINIFS_S_ISVTX` | macro | `headers/minifs.h:23` | `#define MINIFS_S_ISVTX` |
+| `MINIFS_VERSION` | macro | `headers/minifs.h:9` | `#define MINIFS_VERSION` |
+| `MiniFSDirEntry` | struct | `headers/minifs.h:71` | `` |
+| `MiniFSFile` | struct | `headers/minifs.h:113` | `` |
+| `MiniFSInode` | struct | `headers/minifs.h:54` | `` |
+| `MiniFSJournalEntry` | struct | `headers/minifs.h:101` | `` |
+| `MiniFSJournalSuper` | struct | `headers/minifs.h:93` | `` |
+| `MiniFSSuper` | struct | `headers/minifs.h:35` | `` |
+| `minifs_access` | function | `headers/minifs.h:138` | `int minifs_access(const char *path);` |
+| `minifs_access_ino` | function | `headers/minifs.h:139` | `int minifs_access_ino(int inode_num, int want);` |
+| `minifs_alloc_block` | function | `headers/minifs.h:151` | `int minifs_alloc_block(void);` |
+| `minifs_alloc_inode` | function | `headers/minifs.h:153` | `int minifs_alloc_inode(void);` |
+| `minifs_chmod` | function | `headers/minifs.h:140` | `int minifs_chmod(const char *path, unsigned short mode);` |
+| `minifs_chmod_ino` | function | `headers/minifs.h:142` | `int minifs_chmod_ino(int ino, unsigned short mode);` |
+| `minifs_chown` | function | `headers/minifs.h:141` | `int minifs_chown(const char *path, unsigned int uid, unsigned int gid);` |
+| `minifs_chown_ino` | function | `headers/minifs.h:143` | `int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid);` |
+| `minifs_compress` | function | `headers/minifs.h:32` | `unsigned int minifs_compress(const void *src, unsigned int src_len, void *dst, unsigned int dst_cap);` |
+| `minifs_create` | function | `headers/minifs.h:125` | `int minifs_create(const char *path, unsigned short mode);` |
+| `minifs_decompress` | function | `headers/minifs.h:33` | `unsigned int minifs_decompress(const void *src, unsigned int src_len, void *dst, unsigned int dst_cap);` |
+| `minifs_dir_add_entry` | function | `headers/minifs.h:147` | `int minifs_dir_add_entry(int dir_inode, const char *name, int child_inode, unsigned char type);` |
+| `minifs_dir_lookup` | function | `headers/minifs.h:146` | `int minifs_dir_lookup(int dir_inode, const char *name);` |
+| `minifs_dir_read` | function | `headers/minifs.h:149` | `int minifs_dir_read(int dir_inode, int index, MiniFSDirEntry *out, char *name_out);` |
+| `minifs_dir_remove_entry` | function | `headers/minifs.h:148` | `int minifs_dir_remove_entry(int dir_inode, const char *name);` |
+| `minifs_file_close` | function | `headers/minifs.h:167` | `int minifs_file_close(MiniFSFile *f);` |
+| `minifs_file_open` | function | `headers/minifs.h:166` | `MiniFSFile *minifs_file_open(int inode_num, int flags);` |
+| `minifs_free_block` | function | `headers/minifs.h:152` | `void minifs_free_block(unsigned int block);` |
+| `minifs_free_inode` | function | `headers/minifs.h:154` | `void minifs_free_inode(int inode_num);` |
+| `minifs_get_lba_start` | function | `headers/minifs.h:169` | `unsigned int minifs_get_lba_start(void);` |
+| `minifs_get_total_blocks` | function | `headers/minifs.h:170` | `unsigned int minifs_get_total_blocks(void);` |
+| `minifs_init` | function | `headers/minifs.h:120` | `void minifs_init(void);` |
+| `minifs_inode_alloc_block` | function | `headers/minifs.h:156` | `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logical_block);` |
+| `minifs_inode_get_block` | function | `headers/minifs.h:155` | `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logical_block, unsigned int *phys_block);` |
+| `minifs_is_mounted` | function | `headers/minifs.h:123` | `int minifs_is_mounted(void);` |
+| `minifs_journal_abort` | function | `headers/minifs.h:163` | `void minifs_journal_abort(void);` |
+| `minifs_journal_add_block` | function | `headers/minifs.h:159` | `void minifs_journal_add_block(unsigned int block);` |
+| `minifs_journal_begin` | function | `headers/minifs.h:158` | `void minifs_journal_begin(unsigned int txn_id);` |
+| `minifs_journal_clear` | function | `headers/minifs.h:162` | `void minifs_journal_clear(void);` |
+| `minifs_journal_commit` | function | `headers/minifs.h:161` | `int minifs_journal_commit(unsigned int txn_id);` |
+| `minifs_journal_recover` | function | `headers/minifs.h:164` | `void minifs_journal_recover(void);` |
+| `minifs_journal_touch` | function | `headers/minifs.h:160` | `void minifs_journal_touch(unsigned int phys);` |
+| `minifs_mkdir` | function | `headers/minifs.h:126` | `int minifs_mkdir(const char *path, unsigned short mode);` |
+| `minifs_mount` | function | `headers/minifs.h:121` | `int minifs_mount(void);` |
+| `minifs_read` | function | `headers/minifs.h:134` | `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len);` |
+| `minifs_rename` | function | `headers/minifs.h:133` | `int minifs_rename(const char *oldpath, const char *newpath);` |
+| `minifs_resolve_path` | function | `headers/minifs.h:145` | `int minifs_resolve_path(const char *path);` |
+| `minifs_rmdir` | function | `headers/minifs.h:128` | `int minifs_rmdir(const char *path);` |
+| `minifs_stat` | function | `headers/minifs.h:137` | `int minifs_stat(int inode_num, MiniFSInode *out);` |
+| `minifs_sync` | function | `headers/minifs.h:122` | `int minifs_sync(void);` |
+| `minifs_truncate` | function | `headers/minifs.h:136` | `int minifs_truncate(int inode_num, unsigned int new_size);` |
+| `minifs_unlink` | function | `headers/minifs.h:127` | `int minifs_unlink(const char *path);` |
+| `minifs_usage` | function | `headers/minifs.h:172` | `void minifs_usage(unsigned int *free_b, unsigned int *total_b, unsigned int *free_i, unsigned int *total_i);` |
+| `minifs_write` | function | `headers/minifs.h:135` | `int minifs_write(int inode_num, const void *buf, unsigned int offset, unsigned int len);` |
+| `refuses` | function | `headers/minifs.h:131` | `* An existing file dst refuses (no silent overwrite);` |
+| `NET_ACCEPT_TMO_MS` | macro | `headers/net.h:71` | `#define NET_ACCEPT_TMO_MS` |
+| `NET_ARP_CACHE` | macro | `headers/net.h:50` | `#define NET_ARP_CACHE` |
+| `NET_ARP_REPLY` | macro | `headers/net.h:52` | `#define NET_ARP_REPLY` |
+| `NET_ARP_REQUEST` | macro | `headers/net.h:51` | `#define NET_ARP_REQUEST` |
+| `NET_CONNECT_TMO_S` | macro | `headers/net.h:69` | `#define NET_CONNECT_TMO_S` |
+| `NET_DNS` | macro | `headers/net.h:8` | `#define NET_DNS` |
+| `NET_DNS_PORT` | macro | `headers/net.h:65` | `#define NET_DNS_PORT` |
+| `NET_DNS_TMO_MS` | macro | `headers/net.h:68` | `#define NET_DNS_TMO_MS` |
+| `NET_DNS_TRIES` | macro | `headers/net.h:67` | `#define NET_DNS_TRIES` |
+| `NET_EPHEMERAL_MIN` | macro | `headers/net.h:66` | `#define NET_EPHEMERAL_MIN` |
+| `NET_ETHERTYPE_ARP` | macro | `headers/net.h:41` | `#define NET_ETHERTYPE_ARP` |
+| `NET_ETHERTYPE_IP` | macro | `headers/net.h:40` | `#define NET_ETHERTYPE_IP` |
+| `NET_ETHERTYPE_IPV6` | macro | `headers/net.h:42` | `#define NET_ETHERTYPE_IPV6` |
+| `NET_ETH_ALEN` | macro | `headers/net.h:39` | `#define NET_ETH_ALEN` |
+| `NET_FD_BASE` | macro | `headers/net.h:75` | `#define NET_FD_BASE` |
+| `NET_GATEWAY` | macro | `headers/net.h:7` | `#define NET_GATEWAY` |
+| `NET_H` | macro | `headers/net.h:2` | `#define NET_H` |
+| `NET_IOV_LEN` | macro | `headers/net.h:101` | `#define NET_IOV_LEN` |
+| `NET_IOV_MAX` | macro | `headers/net.h:102` | `#define NET_IOV_MAX` |
+| `NET_IP_ADDR` | macro | `headers/net.h:5` | `#define NET_IP_ADDR` |
+| `NET_MAX_FRAME` | macro | `headers/net.h:35` | `#define NET_MAX_FRAME` |
+| `NET_MMSGHDR_LEN` | macro | `headers/net.h:95` | `#define NET_MMSGHDR_LEN` |
+| `NET_MMSGHDR_LEN_OFF` | macro | `headers/net.h:100` | `#define NET_MMSGHDR_LEN_OFF` |
+| `NET_MMSG_MAX` | macro | `headers/net.h:103` | `#define NET_MMSG_MAX` |
+| `NET_MSGHDR_IOVLEN_OFF` | macro | `headers/net.h:99` | `#define NET_MSGHDR_IOVLEN_OFF` |
+| `NET_MSGHDR_IOV_OFF` | macro | `headers/net.h:98` | `#define NET_MSGHDR_IOV_OFF` |
+| `NET_MSGHDR_LEN` | macro | `headers/net.h:94` | `#define NET_MSGHDR_LEN` |
+| `NET_MSGHDR_NAMELEN_OFF` | macro | `headers/net.h:97` | `#define NET_MSGHDR_NAMELEN_OFF` |
+| `NET_MSGHDR_NAME_OFF` | macro | `headers/net.h:96` | `#define NET_MSGHDR_NAME_OFF` |
+| `NET_NETMASK` | macro | `headers/net.h:6` | `#define NET_NETMASK` |
 
 Next: [SYMBOLS_p9.md](SYMBOLS_p9.md)

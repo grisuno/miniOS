@@ -1,6 +1,7 @@
 /** Docstring: boot/uefi_stub.c -- Minimal MiniOS UEFI stub (Phase 1).
  *
- * A freestanding x86-64 PE/COFF application (BOOTX64.EFI) proving the
+ * A freestanding PE/COFF application (BOOTX64.EFI, and BOOTIA32.EFI for
+ * 32-bit firmware on a 64-bit processor) proving the
  * UEFI firmware handshake MiniOS needs: entry through efi_main with
  * the system table, console + COM1 banner, GOP mode query (reported
  * when the firmware ships a video driver, unavailable on headless
@@ -28,7 +29,10 @@ typedef unsigned long long u64;
 typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
-typedef u64 efi_status;
+/** Docstring: The firmware's own word: 8 bytes, or 4 under 32-bit firmware,
+ * which some machines with a 64-bit processor carry (BOOTIA32.EFI). */
+typedef unsigned long uintn;
+typedef uintn efi_status;
 typedef void *efi_handle;
 typedef u64 efi_physical_addr;
 typedef u64 efi_virtual_addr;
@@ -39,8 +43,13 @@ typedef u64 efi_virtual_addr;
  * call jumps wild (proven by a silent hang after the COM1 banner,
  * which needs no tables at all). */
 #include "bootdefs.h"
+#include "uefi_tramp.h"
 
+#ifdef __i386__
+#define EFIABI
+#else
 #define EFIABI __attribute__((ms_abi))
+#endif
 
 #define EFI_SUCCESS 0
 
@@ -93,15 +102,16 @@ typedef struct {
     u32 max_mode;
     u32 mode;
     efi_gop_mode_info *info;
-    u64 info_size;
+    uintn info_size;
     efi_physical_addr fb_base;
-    u64 fb_size;
+    uintn fb_size;
 } efi_gop_mode;
 
 typedef struct efi_gop efi_gop;
 struct efi_gop {
-    void *query_mode;
-    void *set_mode;
+    efi_status (EFIABI *query_mode)(efi_gop *self, u32 mode, uintn *size,
+        efi_gop_mode_info **info);
+    efi_status (EFIABI *set_mode)(efi_gop *self, u32 mode);
     void *blt;
     efi_gop_mode *mode;
 };
@@ -121,14 +131,14 @@ typedef struct {
      * magic itself (#GP with RIP="BOOTSERV", the signature failure
      * of hand-rolled headers). */
     efi_table_header hdr;
-    u64 (EFIABI *raise_tpl)(u64 tpl);
-    void (EFIABI *restore_tpl)(u64 old);
-    efi_status (EFIABI *allocate_pages)(int type, int mem, u64 pages,
+    uintn (EFIABI *raise_tpl)(uintn tpl);
+    void (EFIABI *restore_tpl)(uintn old);
+    efi_status (EFIABI *allocate_pages)(int type, int mem, uintn pages,
         u64 *addr);
     void *free_pages;
-    efi_status (EFIABI *get_memory_map)(u64 *size, efi_mem_desc *map, u64 *key,
-        u64 *desc_size, u32 *desc_ver);
-    efi_status (EFIABI *allocate_pool)(int type, u64 size, void **buf);
+    efi_status (EFIABI *get_memory_map)(uintn *size, efi_mem_desc *map, uintn *key,
+        uintn *desc_size, u32 *desc_ver);
+    efi_status (EFIABI *allocate_pool)(int type, uintn size, void **buf);
     efi_status (EFIABI *free_pool)(void *buf);
     void *create_event;
     void *set_timer;
@@ -141,7 +151,7 @@ typedef struct {
     void *uninstall_protocol;
     efi_status (EFIABI *handle_protocol)(efi_handle handle, u8 *guid,
         void **iface);
-    char _pad1[8];
+    void *reserved;
     void *register_notify;
     void *locate_handle;
     void *locate_device_path;
@@ -150,9 +160,9 @@ typedef struct {
     void *start_image;
     void *exit;
     void *unload_image;
-    efi_status (EFIABI *exit_boot_services)(efi_handle image, u64 key);
+    efi_status (EFIABI *exit_boot_services)(efi_handle image, uintn key);
     efi_status (EFIABI *get_next_mono)(u64 *count);
-    efi_status (EFIABI *stall)(u64 us);
+    efi_status (EFIABI *stall)(uintn us);
     void *set_watchdog;
     void *connect_controller;
     void *disconnect_controller;
@@ -165,7 +175,7 @@ typedef struct {
     void *install_mult_protocols;
     void *uninstall_mult_protocols;
     void *calc_crc32;
-    void (EFIABI *copy_mem)(void *dst, void *src, u64 len);
+    void (EFIABI *copy_mem)(void *dst, void *src, uintn len);
     void *set_mem;
     void *create_event_ex;
 } efi_boot_services;
@@ -189,28 +199,50 @@ typedef struct {
     efi_simple_text_output *stderr_out;
     void *runtime;
     efi_boot_services *boot;
-    u64 num_tables;
+    uintn num_tables;
     efi_config_table *tables;
 } efi_system_table;
 
 static efi_system_table *st;
 static efi_boot_services *bs;
 
+/** Docstring: Set while the firmware's text console may be called. */
+static int firmware_console;
+
+/** Docstring: Polls of the UART before a byte is dropped, so a machine whose
+ * serial port never answers still boots. */
+#define COM1_POLLS 100000u
+
 static void com1_putc(char c) {
     unsigned short port = 0x3F8;
     unsigned char s;
+    unsigned polls = COM1_POLLS;
     do {
         __asm__ volatile("inb %1, %0" : "=a"(s) : "Nd"((unsigned short)(port + 5)));
-    } while (!(s & 0x20));
+    } while (!(s & 0x20) && --polls);
     __asm__ volatile("outb %0, %1" : : "a"((unsigned char)c), "Nd"(port));
 }
 
+static void console_putc(char c) {
+    u16 text[2];
+    if (!firmware_console || !st->con_out || !st->con_out->output_string) return;
+    text[0] = (u16)(unsigned char)c;
+    text[1] = 0;
+    st->con_out->output_string(st->con_out, text);
+}
+
+/** Docstring: Print on the firmware's console, then on COM1. The whole text
+ * each time: firmware often shows its console on COM1 too, and alternating
+ * letters would make both copies unreadable. */
 static void puts_both(const char *s) {
-    while (*s) {
-        if (*s == '\n')
-            com1_putc('\r');
-        com1_putc(*s++);
-    }
+    void (*const put[])(char) = { console_putc, com1_putc };
+    unsigned i;
+    const char *p;
+    for (i = 0; i < 2; i++)
+        for (p = s; *p; p++) {
+            if (*p == '\n') put[i]('\r');
+            put[i](*p);
+        }
 }
 
 static void puts_con(const u16 *s) {
@@ -218,32 +250,28 @@ static void puts_con(const u16 *s) {
         st->con_out->output_string(st->con_out, (u16 *)s);
 }
 
-static void put_u64(u64 v) {
-    char buf[20];
-    int i = 0, k;
-    if (v == 0) {
-        puts_both("0");
-        return;
-    }
-    while (v > 0 && i < 19) {
-        buf[i++] = (char)('0' + (v % 10));
+static void put_number(uintn v) {
+    char buf[21];
+    int i = 20;
+    buf[i] = '\0';
+    do {
+        buf[--i] = (char)('0' + v % 10);
         v /= 10;
-    }
-    for (k = i - 1; k >= 0; k--) {
-        char c = buf[k];
-        com1_putc(c);
-    }
+    } while (v);
+    puts_both(buf + i);
 }
 
 static void put_hex(u64 v) {
+    char buf[17];
     int i;
+    for (i = 0; i < 16; i++) buf[i] = "0123456789abcdef"[(v >> ((15 - i) * 4)) & 0xF];
+    buf[16] = '\0';
     puts_both("0x");
-    for (i = 15; i >= 0; i--)
-        com1_putc("0123456789abcdef"[(v >> (i * 4)) & 0xF]);
+    puts_both(buf);
 }
 
 static u8 gop_guid[16] = { 0xDE, 0xA9, 0x42, 0x90, 0xDC, 0x23, 0x38, 0x4A,
-    0x96, 0xFB, 0x7A, 0xDE, 0xD8, 0x05, 0x16, 0x0A };
+    0x96, 0xFB, 0x7A, 0xDE, 0xD0, 0x80, 0x51, 0x6A };
 
 /* Block I/O protocol (boot disk proof): Revision, Media pointer,
  * Reset, ReadBlocks, WriteBlocks, FlushBlocks. Only Media->BlockSize
@@ -253,7 +281,7 @@ typedef struct {
     void *media;
     void *reset;
     efi_status (EFIABI *read_blocks)(void *self, u32 media_id, u64 lba,
-        u64 buf_size, void *buf);
+        uintn buf_size, void *buf);
     void *write_blocks;
     void *flush_blocks;
 } efi_block_io;
@@ -273,16 +301,20 @@ typedef struct {
 static u8 blk_guid[16] = { 0x21, 0x5B, 0x4E, 0x96, 0x59, 0x64, 0xD2, 0x11,
     0x8E, 0x39, 0x00, 0xA0, 0xC9, 0x69, 0x72, 0x3B };
 
-static u8 mmap_buf[16384];
+/** Docstring: Memory map snapshot. Laptop firmware reports hundreds of
+ * 48-byte descriptors, far past the few dozen of a virtual machine. */
+static u8 mmap_buf[65536];
+static uintn mmap_size;
+static uintn mmap_key;
+static uintn desc_size;
 
 #define EFI_LOADER_DATA 2
 #define EFI_FILE_MODE_READ 1u
-#define EFI_BUFFER_TOO_SMALL 0x8000000000000005ULL
+#define EFI_BUFFER_TOO_SMALL (((uintn)1 << (sizeof(uintn) * 8u - 1u)) | 5u)
 #define UEFI_KERNEL_MAX (32u * 1024u * 1024u)
 
 typedef struct {
     u32 rev;
-    u32 _pad;
     efi_handle parent;
     void *systab;
     efi_handle dev;
@@ -291,10 +323,10 @@ typedef struct {
 typedef struct efi_file efi_file;
 typedef efi_status (EFIABI *efi_file_open)(efi_file *self, efi_file **nh,
     u16 *name, u64 mode, u64 attr);
-typedef efi_status (EFIABI *efi_file_read)(efi_file *self, u64 *size,
+typedef efi_status (EFIABI *efi_file_read)(efi_file *self, uintn *size,
     void *buf);
 typedef efi_status (EFIABI *efi_file_getinfo)(efi_file *self, u8 *guid,
-    u64 *size, void *buf);
+    uintn *size, void *buf);
 
 struct efi_file {
     u64 rev;
@@ -324,33 +356,18 @@ static u8 loaded_guid[16] = { 0xA1, 0x31, 0x1B, 0x5B, 0x62, 0x95, 0xD2, 0x11,
 static u8 fileinfo_guid[16] = { 0x92, 0x6E, 0x57, 0x09, 0x3F, 0x6D, 0xD2, 0x11,
     0x8E, 0x39, 0x00, 0xA0, 0xC9, 0x69, 0x72, 0x3B };
 
-#define UBOOT_LOW_PAGES 160u
-#define UBOOT_KERN_PAGES 768u
+/** Docstring: Loader and kernel low-memory zone: page tables, boot blocks,
+ * user tables, AP stub and boot stack (physical map in boot-memory.md). */
+#define UBOOT_LOW_START 0x1000UL
+#define UBOOT_LOW_END 0x90000UL
+#define UBOOT_EXIT_TRIES 8u
+#define UBOOT_MIN_W 1024u
+#define UBOOT_MIN_H 768u
+#define UBOOT_MAX_W 1920u
+#define UBOOT_MAX_H 1200u
+#define GOP_FORMAT_BGR 1
 #define UBOOT_KERN_SPAN 0x300000UL
-#define UBOOT_KERN_BASE 0x100000UL
-#define UBOOT_TRAMP 0x7000UL
-#define TRAMP_LGDT_OFF 53u
-#define TRAMP_LEN 70u
 #define UBOOT_GDT 0x8000UL
-#define UBOOT_GDT_DESC 0x7E40UL
-
-/* Trampoline copied to 0x7000 and called post-exit: CLI, PAE/LME/PG
- * onto our identity tables, RSP, LGDT (/2 is 0x15, /3 would load the
- * IDT instead), then REX.W RETF with CS 0x08 pushed (EA ptr16:32 and
- * FF/5 m16:64 both fault in long mode: #UD and #GP respectively).
- * Position-free: the only memory operand (LGDT) is RIP-relative with
- * its displacement patched at copy time. */
-static const unsigned char tramp_template[TRAMP_LEN] = {
-    0xFA,
-    0x0F, 0x20, 0xE0, 0x83, 0xC8, 0x20, 0x0F, 0x22, 0xE0,
-    0xB9, 0x80, 0x00, 0x00, 0xC0, 0x0F, 0x32,
-    0x0D, 0x00, 0x01, 0x00, 0x00, 0x0F, 0x30,
-    0xB8, 0x00, 0x10, 0x00, 0x00, 0x0F, 0x22, 0xD8,
-    0x0F, 0x20, 0xC0, 0x0D, 0x00, 0x00, 0x00, 0x80, 0x0F, 0x22, 0xC0,
-    0x48, 0xBC, 0x00, 0x00, 0x90, 0x00, 0x00, 0x00, 0x00, 0x00,
-    0x0F, 0x01, 0x15, 0x00, 0x00, 0x00, 0x00,
-    0x6A, 0x08, 0xB8, 0x00, 0x00, 0x10, 0x00, 0x50, 0x48, 0xCB
-};
 
 /* ACPI RSDP GUIDs, byte order as stored (Data1..3 little-endian):
  * ACPI 2.0 8868E871-E4F1-11D3-BC22-0080C73C8881 and
@@ -366,7 +383,7 @@ static u64 ursdp;
  * 2.0 entry (it carries the XSDT). The kernel validates whatever is
  * handed over, so this is a hint, never a trusted pointer. */
 static u64 find_rsdp(void) {
-    u64 i;
+    uintn i;
     u64 v1 = 0;
     unsigned k;
     if (!st->tables) return 0;
@@ -410,13 +427,95 @@ static void w_u64(unsigned long addr, unsigned long long v) {
         p[i] = (unsigned char)((v >> (i * 8)) & 0xFFu);
 }
 
+/** Docstring: Report a fatal condition where the user can read it and stop. */
+static void halt_with(const char *why) {
+    puts_both(why);
+    for (;;)
+        __asm__ volatile("hlt");
+}
+
+/** Docstring: Refresh the memory map snapshot; 0 when it does not fit. */
+static int read_memory_map(void) {
+    u32 ver = 0;
+    mmap_size = sizeof(mmap_buf);
+    desc_size = 0;
+    return bs->get_memory_map(&mmap_size, (efi_mem_desc *)mmap_buf, &mmap_key,
+                              &desc_size, &ver) == EFI_SUCCESS && desc_size != 0;
+}
+
+/** Docstring: True when the firmware releases all of [start, end) once boot
+ * services end: loader, boot-services and conventional memory. Descriptors
+ * may come unsorted, so covered bytes are summed; they never overlap. */
+static int range_is_ram(u64 start, u64 end) {
+    uintn off;
+    u64 covered = 0;
+    for (off = 0; off + desc_size <= mmap_size; off += desc_size) {
+        const efi_mem_desc *d = (const efi_mem_desc *)(mmap_buf + off);
+        u64 a = d->phys;
+        u64 b = d->phys + d->pages * 4096u;
+        if (d->type != 1 && d->type != 2 && d->type != 3 && d->type != 4 && d->type != 7)
+            continue;
+        if (a < start) a = start;
+        if (b > end) b = end;
+        if (a < b) covered += b - a;
+    }
+    return covered == end - start;
+}
+
+/** Docstring: True when p lies past the memory the kernel copy overwrites. */
+static int above_kernel(const void *p) {
+    return (unsigned long)p >= UBOOT_KERN_BASE + UBOOT_KERN_SPAN;
+}
+
+/** Docstring: End boot services. Reading the map and leaving must use the
+ * same key, and a timer event between both calls changes it, so a stale key
+ * is answered with a fresh map as the specification asks. The console is
+ * gone from the first attempt on: no firmware call may follow it except
+ * these two. */
+static int leave_firmware(efi_handle image) {
+    unsigned tries;
+    firmware_console = 0;
+    for (tries = 0; tries < UBOOT_EXIT_TRIES; tries++) {
+        if (!read_memory_map()) return 0;
+        if (bs->exit_boot_services(image, mmap_key) == EFI_SUCCESS) return 1;
+    }
+    return 0;
+}
+
+/** Docstring: Prefer a mode the desktop is designed for. A firmware that
+ * already runs the panel between the two bounds is left alone; outside them
+ * the largest direct-colour mode that fits is set, and a refusal keeps the
+ * current one. */
+static void choose_mode(efi_gop *gop) {
+    const efi_gop_mode_info *now = gop->mode->info;
+    u32 best = gop->mode->mode;
+    u64 best_px = 0;
+    u32 m;
+    if (now->horizontal >= UBOOT_MIN_W && now->vertical >= UBOOT_MIN_H &&
+            now->horizontal <= UBOOT_MAX_W && now->vertical <= UBOOT_MAX_H)
+        return;
+    for (m = 0; m < gop->mode->max_mode; m++) {
+        efi_gop_mode_info *i = 0;
+        uintn size = 0;
+        u64 px;
+        if (gop->query_mode(gop, m, &size, &i) != EFI_SUCCESS || !i) continue;
+        px = (u64)i->horizontal * i->vertical;
+        if (i->pixel_format == GOP_FORMAT_BGR && i->horizontal <= UBOOT_MAX_W &&
+                i->vertical <= UBOOT_MAX_H && px > best_px) {
+            best = m;
+            best_px = px;
+        }
+    }
+    if (best_px && best != gop->mode->mode)
+        (void)gop->set_mode(gop, best);
+}
+
 static void boot_kernel(unsigned long src, unsigned long len) {
     unsigned char *d = (unsigned char *)UBOOT_KERN_BASE;
     unsigned char *s = (unsigned char *)src;
     unsigned char *t = (unsigned char *)UBOOT_TRAMP;
     unsigned long n;
     unsigned i;
-    unsigned disp;
     for (n = 0; n < len; n++) d[n] = s[n];
     for (n = len; n < UBOOT_KERN_SPAN; n++) d[n] = 0;
     puts_both("uefi: copied\n");
@@ -424,11 +523,12 @@ static void boot_kernel(unsigned long src, unsigned long len) {
     w_u64(BOOT_RSDP_ADDR, ursdp);
     w_u32(BOOT_RSDP_MAGIC_ADDR, ursdp ? BOOT_RSDP_MAGIC : 0u);
     if (ugop_ok) {
-        w_u32(0x7E20u, (unsigned long)ugop_fb);
+        w_u32(0x7E20u, (unsigned long)(ugop_fb & 0xFFFFFFFFUL));
         w_u16(0x7E24u, ugop_pitch);
         w_u16(0x7E26u, ugop_w);
         w_u16(0x7E28u, ugop_h);
-        *(volatile unsigned char *)0x7E2Au = 1;
+        *(volatile unsigned char *)(VBE_INFO_ADDR + VBE_INFO_VALID_OFF) = VBE_INFO_VALID_64;
+        w_u32(VBE_INFO_ADDR + VBE_INFO_BASE_HI_OFF, (unsigned long)(ugop_fb >> 32));
         *(volatile unsigned char *)0x7E2Bu = 32;
     } else {
         for (i = 0; i < 12; i++)
@@ -448,32 +548,25 @@ static void boot_kernel(unsigned long src, unsigned long len) {
     for (i = 0; i < 512; i++)
         w_u64(0x3000u + (unsigned long)i * 8u,
                 ((unsigned long long)i << 21) | 0x83u);
-    for (i = 0; i < TRAMP_LEN; i++) t[i] = tramp_template[i];
-    disp = 0x7E40u - (UBOOT_TRAMP + TRAMP_LGDT_OFF + 7u);
-    t[TRAMP_LGDT_OFF + 3u] = (unsigned char)(disp & 0xFFu);
-    t[TRAMP_LGDT_OFF + 4u] = (unsigned char)((disp >> 8) & 0xFFu);
-    t[TRAMP_LGDT_OFF + 5u] = (unsigned char)((disp >> 16) & 0xFFu);
-    t[TRAMP_LGDT_OFF + 6u] = (unsigned char)((disp >> 24) & 0xFFu);
+    for (i = 0; uefi_tramp + i < uefi_tramp_end; i++) t[i] = uefi_tramp[i];
     ((void (*)(void))(UBOOT_TRAMP))();
 }
 
 efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab) {
     efi_gop *gop = 0;
     efi_status rc;
-    u64 mmap_size = 0;
-    u64 mmap_key = 0;
-    u64 desc_size = 0;
-    u32 desc_ver = 0;
-    (void)image;
     st = systab;
     bs = systab->boot;
+    firmware_console = 1;
     puts_con((u16 *)L"MiniOS UEFI stub\r\n");
     puts_both("uefi: MiniOS stub alive\n");
+    if (!processor_ok()) halt_with("uefi: this processor is 32-bit; MiniOS needs a 64-bit one\n");
     ursdp = find_rsdp();
     puts_both(ursdp ? "uefi: ACPI RSDP found\n" : "uefi: no ACPI RSDP\n");
     rc = bs->locate_protocol(gop_guid, 0, (void **)&gop);
     if (rc == EFI_SUCCESS && gop && gop->mode && gop->mode->info) {
         puts_both("uefi: GOP ok\n");
+        choose_mode(gop);
         if (gop->mode->fb_base != 0 &&
                 gop->mode->info->pixel_format >= 0 &&
                 gop->mode->info->pixel_format <= 2 &&
@@ -486,40 +579,25 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab) {
             ugop_ok = (ugop_w > 0 && ugop_h > 0) ? 1 : 0;
         }
         puts_both("uefi: mode ");
-        put_u64(gop->mode->mode);
+        put_number(gop->mode->mode);
         puts_both(" ");
-        put_u64(gop->mode->info->horizontal);
+        put_number(gop->mode->info->horizontal);
         puts_both("x");
-        put_u64(gop->mode->info->vertical);
+        put_number(gop->mode->info->vertical);
         puts_both(" fb=");
         put_hex(gop->mode->fb_base);
         puts_both(" pitch=");
-        put_u64(gop->mode->info->pixels_per_line);
+        put_number(gop->mode->info->pixels_per_line);
         puts_both("\n");
     } else {
         puts_both("uefi: GOP unavailable\n");
     }
-    rc = bs->get_memory_map(&mmap_size, 0, &mmap_key, &desc_size, &desc_ver);
-    if (mmap_size == 0 || mmap_size > sizeof(mmap_buf)) {
-        puts_both("uefi: mmap probe failed\n");
-        for (;;) {
-            __asm__ volatile("hlt");
-        }
-    }
-    if (mmap_size > 0 && mmap_size <= sizeof(mmap_buf)) {
-        rc = bs->get_memory_map(&mmap_size, (efi_mem_desc *)mmap_buf,
-            &mmap_key, &desc_size, &desc_ver);
-        if (rc != EFI_SUCCESS || desc_size == 0) {
-            puts_both("uefi: mmap read failed\n");
-            for (;;) {
-                __asm__ volatile("hlt");
-            }
-        }
-        puts_both("uefi: mmap entries=");
-        put_u64(mmap_size / desc_size);
-        puts_both("\n");
-    }
-    puts_both("uefi: stub ok (GOP+mmap proven, kernel handoff is Phase 2)\n");
+    if (!read_memory_map())
+        halt_with("uefi: mmap read failed\n");
+    puts_both("uefi: mmap entries=");
+    put_number(mmap_size / desc_size);
+    puts_both("\n");
+    puts_both("uefi: stub ok\n");
     {
         /* Boot-disk proof: the Block I/O protocol must exist (we
          * booted from this disk), and LBA 0 must carry the MBR
@@ -547,8 +625,8 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab) {
         efi_sfs *fs = 0;
         efi_file *root = 0;
         efi_file *kfile = 0;
-        u64 info_size = 0;
-        u64 fsize = 0;
+        uintn info_size = 0;
+        uintn fsize = 0;
         void *kbuf = 0;
         unsigned char *magic = 0;
         rc = bs->handle_protocol(image, loaded_guid, (void **)&loaded);
@@ -566,152 +644,69 @@ efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab) {
         else
             rc = 1;
         if (rc != EFI_SUCCESS || !kfile || !kfile->get_info || !kfile->read) {
-            puts_both("uefi: SFS unavailable\n");
-            for (;;) {
-                __asm__ volatile("hlt");
-            }
+            halt_with("uefi: SFS unavailable\n");
         }
         puts_both("uefi: SFS ok\n");
         rc = kfile->get_info(kfile, fileinfo_guid, &info_size, (void *)0);
         if ((rc != EFI_SUCCESS && rc != EFI_BUFFER_TOO_SMALL) ||
                 info_size < 16 || info_size > 4096) {
-            puts_both("uefi: kernel.bin unreadable\n");
-            for (;;) {
-                __asm__ volatile("hlt");
-            }
+            halt_with("uefi: kernel.bin unreadable\n");
         }
         {
             void *ibuf = 0;
             unsigned char *ib = 0;
+            u64 size = 0;
             unsigned i;
             rc = bs->allocate_pool(EFI_LOADER_DATA, info_size, &ibuf);
             if (rc != EFI_SUCCESS || !ibuf) {
-                puts_both("uefi: kernel.bin unreadable\n");
-                for (;;) {
-                    __asm__ volatile("hlt");
-                }
+                halt_with("uefi: kernel.bin unreadable\n");
             }
             rc = kfile->get_info(kfile, fileinfo_guid, &info_size, ibuf);
             if (rc != EFI_SUCCESS) {
-                puts_both("uefi: kernel.bin unreadable\n");
-                for (;;) {
-                    __asm__ volatile("hlt");
-                }
+                halt_with("uefi: kernel.bin unreadable\n");
             }
             ib = (unsigned char *)ibuf;
-            fsize = 0;
             for (i = 0; i < 8; i++)
-                fsize |= (u64)ib[8 + i] << (i * 8);
+                size |= (u64)ib[8 + i] << (i * 8);
+            fsize = size > UEFI_KERNEL_MAX ? 0 : (uintn)size;
             bs->free_pool(ibuf);
         }
         if (fsize < 4096 || fsize > UEFI_KERNEL_MAX) {
-            puts_both("uefi: kernel.bin unreadable\n");
-            for (;;) {
-                __asm__ volatile("hlt");
-            }
+            halt_with("uefi: kernel.bin unreadable\n");
         }
         rc = bs->allocate_pool(EFI_LOADER_DATA, fsize, &kbuf);
         if (rc != EFI_SUCCESS || !kbuf) {
-            puts_both("uefi: kernel.bin unreadable\n");
-            for (;;) {
-                __asm__ volatile("hlt");
-            }
+            halt_with("uefi: kernel.bin unreadable\n");
         }
         {
-            u64 want = fsize;
+            uintn want = fsize;
             rc = kfile->read(kfile, &fsize, kbuf);
             if (rc != EFI_SUCCESS || fsize != want) {
-                puts_both("uefi: kernel.bin unreadable\n");
-                for (;;) {
-                    __asm__ volatile("hlt");
-                }
+                halt_with("uefi: kernel.bin unreadable\n");
             }
         }
         puts_both("uefi: kernel ");
-        put_u64(fsize);
+        put_number(fsize);
         puts_both(" bytes\n");
         magic = (unsigned char *)kbuf;
         if (fsize < 4096 || (magic[0] | magic[1] | magic[2] | magic[3]) == 0) {
-            puts_both("uefi: image mismatch\n");
-            for (;;) {
-                __asm__ volatile("hlt");
-            }
+            halt_with("uefi: image mismatch\n");
         }
         puts_both("uefi: image ok\n");
+        if (!range_is_ram(UBOOT_KERN_BASE, UBOOT_KERN_BASE + UBOOT_KERN_SPAN))
+            halt_with("uefi: kernel memory unavailable\n");
+        if (!range_is_ram(UBOOT_LOW_START, UBOOT_LOW_END))
+            puts_both("uefi: warning, firmware keeps part of low memory\n");
+        if (!above_kernel(kbuf) || !above_kernel(&info_size) ||
+                !above_kernel(uefi_tramp))
+            halt_with("uefi: loader sits on the kernel's memory\n");
+        puts_both("uefi: handoff kernel=");
+        put_number(fsize);
+        puts_both("\nuefi: jumping to kernel\n");
+        if (!leave_firmware(image))
+            halt_with("uefi: exit failed\n");
+        puts_both("uefi: exited boot services\n");
         {
-            u64 kb = (u64)UBOOT_KERN_BASE;
-            u64 r1 = 0x1000u;
-            u64 r2 = 0x10000u;
-            rc = bs->allocate_pages(2, 2, 8u, &r1);
-            if (rc != EFI_SUCCESS || r1 != 0x1000u) {
-                puts_both("uefi: low tables unavailable\n");
-                for (;;) {
-                    __asm__ volatile("hlt");
-                }
-            }
-            rc = bs->allocate_pages(2, 2, 96u, &r2);
-            if (rc != EFI_SUCCESS || r2 != 0x10000u) {
-                puts_both("uefi: user tables unavailable\n");
-                for (;;) {
-                    __asm__ volatile("hlt");
-                }
-            }
-            {
-                u64 off;
-                int ok = 1;
-                for (off = 0; off + desc_size <= mmap_size; off += desc_size) {
-                    efi_mem_desc *d = (efi_mem_desc *)(mmap_buf + off);
-                    u64 start = d->phys;
-                    u64 end = d->phys + d->pages * 4096u;
-                    unsigned t;
-                    if (desc_size == 0 || end <= 0x80000u || start >= 0x9F000u)
-                        continue;
-                    t = d->type;
-                    if (t != 1 && t != 2 && t != 3 && t != 4 && t != 7 &&
-                            t != 9)
-                        ok = 0;
-                }
-                if (!ok) {
-                    puts_both("uefi: stack memory reserved\n");
-                    for (;;) {
-                        __asm__ volatile("hlt");
-                    }
-                }
-                puts_both("uefi: stack zone borrowed post-exit\n");
-            }
-            rc = bs->allocate_pages(2, 2, UBOOT_KERN_PAGES, &kb);
-            if (rc != EFI_SUCCESS || kb != (u64)UBOOT_KERN_BASE) {
-                puts_both("uefi: kernel memory unavailable\n");
-                for (;;) {
-                    __asm__ volatile("hlt");
-                }
-            }
-        }
-        mmap_size = sizeof(mmap_buf);
-        rc = bs->get_memory_map(&mmap_size, (efi_mem_desc *)mmap_buf,
-            &mmap_key, &desc_size, &desc_ver);
-        if (rc != EFI_SUCCESS || desc_size == 0) {
-            puts_both("uefi: mmap read failed\n");
-            for (;;) {
-                __asm__ volatile("hlt");
-            }
-        }
-        {
-            u64 entries = mmap_size / desc_size;
-            rc = bs->exit_boot_services(image, mmap_key);
-            if (rc != EFI_SUCCESS) {
-                puts_both("uefi: exit failed\n");
-                for (;;) {
-                    __asm__ volatile("hlt");
-                }
-            }
-            puts_both("uefi: exited boot services\n");
-            puts_both("uefi: handoff kernel=");
-            put_u64(fsize);
-            puts_both(" mmap=");
-            put_u64(entries);
-            puts_both("\n");
-            puts_both("uefi: jumping to kernel\n");
             boot_kernel((unsigned long)kbuf, (unsigned long)fsize);
             puts_both("uefi: jump failed\n");
         }

@@ -27,8 +27,6 @@ flowchart LR
     n_headers_arena_h__arena_alloc["arena.arena_alloc"]
     n_headers_arena_h__arena_bytes_for["arena.arena_bytes_for"]
     n_headers_arena_h__arena_init["arena.arena_init"]
-    n_kernel_spawn_c__spawn_validate_argv(["spawn_validate_argv"])
-    n_headers_kernel_h__user_str_ok["kernel.user_str_ok"]
     n_kernel_spawn_c__spawn_load_image(["spawn_load_image"])
     n_headers_minifs_h__minifs_access_ino["minifs.minifs_access_ino"]
     n_headers_minifs_h__minifs_is_mounted["minifs.minifs_is_mounted"]
@@ -50,7 +48,7 @@ flowchart LR
     n_kernel_spawn_c__spawn_copy_argv -.-> n_headers_arena_h__arena_init
     n_kernel_spawn_c__spawn_copy_argv -.-> n_headers_arena_h__kfree
     n_kernel_spawn_c__spawn_copy_argv -.-> n_headers_arena_h__kmalloc
-    n_kernel_spawn_c__spawn_validate_argv -.-> n_headers_kernel_h__user_str_ok
+    n_kernel_spawn_c__spawn_load_image -.-> n_headers_arena_h__kfree
     n_kernel_spawn_c__spawn_load_image -.-> n_headers_arena_h__kmalloc
     n_kernel_spawn_c__spawn_load_image -.-> n_headers_minifs_h__minifs_access_ino
     n_kernel_spawn_c__spawn_load_image -.-> n_headers_minifs_h__minifs_is_mounted
@@ -183,8 +181,6 @@ Docstring: Validate user argv words against the user window.
 
 **Returns:** `int`
 
-*Calls:* [`user_str_ok`](headers.kernel.h.md#user_str_ok)
-
 ---
 
 <a id="spawn_load_image"></a>
@@ -208,7 +204,7 @@ Docstring: Snapshot a resolved path into a kernel buffer.
 
 **Returns:** `unsigned char *`
 
-*Calls:* [`kmalloc`](headers.arena.h.md#kmalloc), [`minifs_access_ino`](headers.minifs.h.md#minifs_access_ino), [`minifs_is_mounted`](headers.minifs.h.md#minifs_is_mounted), [`minifs_read`](headers.minifs.h.md#minifs_read), [`minifs_resolve_path`](headers.minifs.h.md#minifs_resolve_path), [`minifs_stat`](headers.minifs.h.md#minifs_stat)
+*Calls:* [`kfree`](headers.arena.h.md#kfree), [`kmalloc`](headers.arena.h.md#kmalloc), [`minifs_access_ino`](headers.minifs.h.md#minifs_access_ino), [`minifs_is_mounted`](headers.minifs.h.md#minifs_is_mounted), [`minifs_read`](headers.minifs.h.md#minifs_read), [`minifs_resolve_path`](headers.minifs.h.md#minifs_resolve_path), [`minifs_stat`](headers.minifs.h.md#minifs_stat)
 
 ---
 
@@ -216,7 +212,7 @@ Docstring: Snapshot a resolved path into a kernel buffer.
 
 ### `spawn_image_owner`
 
-`function` | [kernel/spawn.c:201](../../kernel/spawn.c#L201)
+`function` | [kernel/spawn.c:205](../../kernel/spawn.c#L205)
 
 ```c
 int spawn_image_owner(const char *resolved, uint32_t *uid, uint32_t *gid, uint32_t *mode)
@@ -245,7 +241,7 @@ MiniFS reports the recorded uid/gid/mode (the setid bits live there); a ramdisk-
 
 ### `spawn_execute`
 
-`function` | [kernel/spawn.c:303](../../kernel/spawn.c#L303)
+`function` | [kernel/spawn.c:307](../../kernel/spawn.c#L307)
 
 ```c
 int spawn_execute(const char *resolved, const char *redirect, unsigned char *data, unsigned data_size, int argc, char **kargv, const char **uargv_fallback)

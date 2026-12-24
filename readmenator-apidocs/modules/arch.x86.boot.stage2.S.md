@@ -1,12 +1,12 @@
 # `arch/x86/boot/stage2.S`
 
-> Source: [arch/x86/boot/stage2.S:1](../../arch/x86/boot/stage2.S#L1) | language `S` | coverage 12.2% | [API index](../index.md)
+> Source: [arch/x86/boot/stage2.S:1](../../arch/x86/boot/stage2.S#L1) | language `S` | coverage 11.6% | [API index](../index.md)
 
 stage2.S - MiniOS second-stage loader.
 
 ## Contents
 
-- **Functions:** [`stage2_main`](#stage2_main), [`a20_ready`](#a20_ready), [`load_chunk`](#load_chunk), [`chunk_size_ready`](#chunk_size_ready), [`read_piece`](#read_piece), [`piece_size_ready`](#piece_size_ready), [`chunk_copy`](#chunk_copy), [`chunk_leave_pm`](#chunk_leave_pm), [`chunk_resume`](#chunk_resume), [`enter_long_mode`](#enter_long_mode), [`fill_pt0_low`](#fill_pt0_low), [`dma_uncache`](#dma_uncache), [`fill_pt0_kernel`](#fill_pt0_kernel), [`fill_pt1_kernel`](#fill_pt1_kernel), [`fill_pt1_bss`](#fill_pt1_bss), [`fill_page_directory`](#fill_page_directory), [`read_failed`](#read_failed), [`halt`](#halt), [`puts`](#puts), [`puts_next`](#puts_next), [`puts_done`](#puts_done), [`msg_read`](#msg_read), [`vbe_probe`](#vbe_probe), [`vbe_try_mode`](#vbe_try_mode), [`vbe_try_bpp_ok`](#vbe_try_bpp_ok), [`vbe_set_fail`](#vbe_set_fail), [`vbe_try_fail`](#vbe_try_fail), [`vbe_ok`](#vbe_ok), [`kaslr_pick`](#kaslr_pick), [`gdt32_start`](#gdt32_start), [`gdt32_end`](#gdt32_end), [`gdt32_ptr`](#gdt32_ptr), [`gdt64_image`](#gdt64_image), [`gdt64_ptr`](#gdt64_ptr), [`saved_gdtr`](#saved_gdtr), [`sectors_left`](#sectors_left), [`chunk_sectors`](#chunk_sectors), [`next_lba`](#next_lba), [`dest_addr`](#dest_addr), [`kaslr_dest`](#kaslr_dest)
+- **Functions:** [`stage2_main`](#stage2_main), [`a20_ready`](#a20_ready), [`load_chunk`](#load_chunk), [`chunk_size_ready`](#chunk_size_ready), [`read_piece`](#read_piece), [`piece_size_ready`](#piece_size_ready), [`chunk_copy`](#chunk_copy), [`chunk_leave_pm`](#chunk_leave_pm), [`chunk_resume`](#chunk_resume), [`enter_long_mode`](#enter_long_mode), [`fill_pt0_low`](#fill_pt0_low), [`dma_uncache`](#dma_uncache), [`fill_pt0_kernel`](#fill_pt0_kernel), [`fill_pt1_kernel`](#fill_pt1_kernel), [`fill_pt1_bss`](#fill_pt1_bss), [`fill_page_directory`](#fill_page_directory), [`cpu_too_old`](#cpu_too_old), [`read_failed`](#read_failed), [`halt`](#halt), [`puts`](#puts), [`puts_next`](#puts_next), [`puts_done`](#puts_done), [`msg_read`](#msg_read), [`msg_cpu`](#msg_cpu), [`vbe_probe`](#vbe_probe), [`vbe_try_mode`](#vbe_try_mode), [`vbe_try_bpp_ok`](#vbe_try_bpp_ok), [`vbe_set_fail`](#vbe_set_fail), [`vbe_try_fail`](#vbe_try_fail), [`vbe_ok`](#vbe_ok), [`kaslr_pick`](#kaslr_pick), [`gdt32_start`](#gdt32_start), [`gdt32_end`](#gdt32_end), [`gdt32_ptr`](#gdt32_ptr), [`gdt64_image`](#gdt64_image), [`gdt64_ptr`](#gdt64_ptr), [`saved_gdtr`](#saved_gdtr), [`sectors_left`](#sectors_left), [`chunk_sectors`](#chunk_sectors), [`next_lba`](#next_lba), [`dest_addr`](#dest_addr), [`kaslr_dest`](#kaslr_dest)
 
 ## Call Graph
 
@@ -70,7 +70,7 @@ a20_ready:
 
 ### `load_chunk`
 
-`function` | [arch/x86/boot/stage2.S:69](../../arch/x86/boot/stage2.S#L69)
+`function` | [arch/x86/boot/stage2.S:90](../../arch/x86/boot/stage2.S#L90)
 
 ```asm
 load_chunk:
@@ -82,7 +82,7 @@ load_chunk:
 
 ### `chunk_size_ready`
 
-`function` | [arch/x86/boot/stage2.S:74](../../arch/x86/boot/stage2.S#L74)
+`function` | [arch/x86/boot/stage2.S:95](../../arch/x86/boot/stage2.S#L95)
 
 ```asm
 chunk_size_ready:
@@ -94,7 +94,7 @@ chunk_size_ready:
 
 ### `read_piece`
 
-`function` | [arch/x86/boot/stage2.S:81](../../arch/x86/boot/stage2.S#L81)
+`function` | [arch/x86/boot/stage2.S:102](../../arch/x86/boot/stage2.S#L102)
 
 ```asm
 read_piece:
@@ -106,7 +106,7 @@ read_piece:
 
 ### `piece_size_ready`
 
-`function` | [arch/x86/boot/stage2.S:86](../../arch/x86/boot/stage2.S#L86)
+`function` | [arch/x86/boot/stage2.S:107](../../arch/x86/boot/stage2.S#L107)
 
 ```asm
 piece_size_ready:
@@ -120,7 +120,7 @@ piece_size_ready:
 
 ### `chunk_copy`
 
-`function` | [arch/x86/boot/stage2.S:118](../../arch/x86/boot/stage2.S#L118)
+`function` | [arch/x86/boot/stage2.S:139](../../arch/x86/boot/stage2.S#L139)
 
 ```asm
 chunk_copy:
@@ -132,7 +132,7 @@ chunk_copy:
 
 ### `chunk_leave_pm`
 
-`function` | [arch/x86/boot/stage2.S:131](../../arch/x86/boot/stage2.S#L131)
+`function` | [arch/x86/boot/stage2.S:152](../../arch/x86/boot/stage2.S#L152)
 
 ```asm
 chunk_leave_pm:
@@ -144,7 +144,7 @@ chunk_leave_pm:
 
 ### `chunk_resume`
 
-`function` | [arch/x86/boot/stage2.S:141](../../arch/x86/boot/stage2.S#L141)
+`function` | [arch/x86/boot/stage2.S:162](../../arch/x86/boot/stage2.S#L162)
 
 ```asm
 chunk_resume:
@@ -156,7 +156,7 @@ chunk_resume:
 
 ### `enter_long_mode`
 
-`function` | [arch/x86/boot/stage2.S:162](../../arch/x86/boot/stage2.S#L162)
+`function` | [arch/x86/boot/stage2.S:183](../../arch/x86/boot/stage2.S#L183)
 
 ```asm
 enter_long_mode:
@@ -168,7 +168,7 @@ enter_long_mode:
 
 ### `fill_pt0_low`
 
-`function` | [arch/x86/boot/stage2.S:190](../../arch/x86/boot/stage2.S#L190)
+`function` | [arch/x86/boot/stage2.S:211](../../arch/x86/boot/stage2.S#L211)
 
 ```asm
 fill_pt0_low:
@@ -180,7 +180,7 @@ fill_pt0_low:
 
 ### `dma_uncache`
 
-`function` | [arch/x86/boot/stage2.S:208](../../arch/x86/boot/stage2.S#L208)
+`function` | [arch/x86/boot/stage2.S:229](../../arch/x86/boot/stage2.S#L229)
 
 ```asm
 dma_uncache:
@@ -192,7 +192,7 @@ dma_uncache:
 
 ### `fill_pt0_kernel`
 
-`function` | [arch/x86/boot/stage2.S:216](../../arch/x86/boot/stage2.S#L216)
+`function` | [arch/x86/boot/stage2.S:237](../../arch/x86/boot/stage2.S#L237)
 
 ```asm
 fill_pt0_kernel:
@@ -204,7 +204,7 @@ fill_pt0_kernel:
 
 ### `fill_pt1_kernel`
 
-`function` | [arch/x86/boot/stage2.S:235](../../arch/x86/boot/stage2.S#L235)
+`function` | [arch/x86/boot/stage2.S:256](../../arch/x86/boot/stage2.S#L256)
 
 ```asm
 fill_pt1_kernel:
@@ -216,7 +216,7 @@ fill_pt1_kernel:
 
 ### `fill_pt1_bss`
 
-`function` | [arch/x86/boot/stage2.S:244](../../arch/x86/boot/stage2.S#L244)
+`function` | [arch/x86/boot/stage2.S:265](../../arch/x86/boot/stage2.S#L265)
 
 ```asm
 fill_pt1_bss:
@@ -228,7 +228,7 @@ fill_pt1_bss:
 
 ### `fill_page_directory`
 
-`function` | [arch/x86/boot/stage2.S:260](../../arch/x86/boot/stage2.S#L260)
+`function` | [arch/x86/boot/stage2.S:281](../../arch/x86/boot/stage2.S#L281)
 
 ```asm
 fill_page_directory:
@@ -238,11 +238,23 @@ endif
 
 ---
 
+<a id="cpu_too_old"></a>
+
+### `cpu_too_old`
+
+`function` | [arch/x86/boot/stage2.S:310](../../arch/x86/boot/stage2.S#L310)
+
+```asm
+cpu_too_old:
+```
+
+---
+
 <a id="read_failed"></a>
 
 ### `read_failed`
 
-`function` | [arch/x86/boot/stage2.S:289](../../arch/x86/boot/stage2.S#L289)
+`function` | [arch/x86/boot/stage2.S:315](../../arch/x86/boot/stage2.S#L315)
 
 ```asm
 read_failed:
@@ -254,7 +266,7 @@ read_failed:
 
 ### `halt`
 
-`function` | [arch/x86/boot/stage2.S:293](../../arch/x86/boot/stage2.S#L293)
+`function` | [arch/x86/boot/stage2.S:319](../../arch/x86/boot/stage2.S#L319)
 
 ```asm
 halt:
@@ -266,7 +278,7 @@ halt:
 
 ### `puts`
 
-`function` | [arch/x86/boot/stage2.S:298](../../arch/x86/boot/stage2.S#L298)
+`function` | [arch/x86/boot/stage2.S:324](../../arch/x86/boot/stage2.S#L324)
 
 ```asm
 puts:
@@ -278,7 +290,7 @@ puts:
 
 ### `puts_next`
 
-`function` | [arch/x86/boot/stage2.S:302](../../arch/x86/boot/stage2.S#L302)
+`function` | [arch/x86/boot/stage2.S:328](../../arch/x86/boot/stage2.S#L328)
 
 ```asm
 puts_next:
@@ -290,7 +302,7 @@ puts_next:
 
 ### `puts_done`
 
-`function` | [arch/x86/boot/stage2.S:308](../../arch/x86/boot/stage2.S#L308)
+`function` | [arch/x86/boot/stage2.S:334](../../arch/x86/boot/stage2.S#L334)
 
 ```asm
 puts_done:
@@ -302,10 +314,22 @@ puts_done:
 
 ### `msg_read`
 
-`function` | [arch/x86/boot/stage2.S:312](../../arch/x86/boot/stage2.S#L312)
+`function` | [arch/x86/boot/stage2.S:338](../../arch/x86/boot/stage2.S#L338)
 
 ```asm
 msg_read:
+```
+
+---
+
+<a id="msg_cpu"></a>
+
+### `msg_cpu`
+
+`function` | [arch/x86/boot/stage2.S:340](../../arch/x86/boot/stage2.S#L340)
+
+```asm
+msg_cpu:
 ```
 
 ---
@@ -314,7 +338,7 @@ msg_read:
 
 ### `vbe_probe`
 
-`function` | [arch/x86/boot/stage2.S:325](../../arch/x86/boot/stage2.S#L325)
+`function` | [arch/x86/boot/stage2.S:353](../../arch/x86/boot/stage2.S#L353)
 
 ```asm
 vbe_probe:
@@ -330,7 +354,7 @@ Tries 1024x768 (true color first, then 8-bit palette), then 800x600x32, 800x600x
 
 ### `vbe_try_mode`
 
-`function` | [arch/x86/boot/stage2.S:364](../../arch/x86/boot/stage2.S#L364)
+`function` | [arch/x86/boot/stage2.S:392](../../arch/x86/boot/stage2.S#L392)
 
 ```asm
 vbe_try_mode:
@@ -348,7 +372,7 @@ On success the mode is set with the linear framebuffer bit and carry is cleared;
 
 ### `vbe_try_bpp_ok`
 
-`function` | [arch/x86/boot/stage2.S:395](../../arch/x86/boot/stage2.S#L395)
+`function` | [arch/x86/boot/stage2.S:423](../../arch/x86/boot/stage2.S#L423)
 
 ```asm
 vbe_try_bpp_ok:
@@ -362,7 +386,7 @@ vbe_try_bpp_ok:
 
 ### `vbe_set_fail`
 
-`function` | [arch/x86/boot/stage2.S:420](../../arch/x86/boot/stage2.S#L420)
+`function` | [arch/x86/boot/stage2.S:448](../../arch/x86/boot/stage2.S#L448)
 
 ```asm
 vbe_set_fail:
@@ -374,7 +398,7 @@ vbe_set_fail:
 
 ### `vbe_try_fail`
 
-`function` | [arch/x86/boot/stage2.S:423](../../arch/x86/boot/stage2.S#L423)
+`function` | [arch/x86/boot/stage2.S:451](../../arch/x86/boot/stage2.S#L451)
 
 ```asm
 vbe_try_fail:
@@ -386,7 +410,7 @@ vbe_try_fail:
 
 ### `vbe_ok`
 
-`function` | [arch/x86/boot/stage2.S:429](../../arch/x86/boot/stage2.S#L429)
+`function` | [arch/x86/boot/stage2.S:457](../../arch/x86/boot/stage2.S#L457)
 
 ```asm
 vbe_ok:
@@ -398,7 +422,7 @@ vbe_ok:
 
 ### `kaslr_pick`
 
-`function` | [arch/x86/boot/stage2.S:438](../../arch/x86/boot/stage2.S#L438)
+`function` | [arch/x86/boot/stage2.S:466](../../arch/x86/boot/stage2.S#L466)
 
 ```asm
 kaslr_pick:
@@ -414,7 +438,7 @@ Returns the base in eax. The virtual base stays at the link-time 0x100000, which
 
 ### `gdt32_start`
 
-`function` | [arch/x86/boot/stage2.S:475](../../arch/x86/boot/stage2.S#L475)
+`function` | [arch/x86/boot/stage2.S:503](../../arch/x86/boot/stage2.S#L503)
 
 ```asm
 gdt32_start:
@@ -426,7 +450,7 @@ gdt32_start:
 
 ### `gdt32_end`
 
-`function` | [arch/x86/boot/stage2.S:481](../../arch/x86/boot/stage2.S#L481)
+`function` | [arch/x86/boot/stage2.S:509](../../arch/x86/boot/stage2.S#L509)
 
 ```asm
 gdt32_end:
@@ -438,7 +462,7 @@ gdt32_end:
 
 ### `gdt32_ptr`
 
-`function` | [arch/x86/boot/stage2.S:482](../../arch/x86/boot/stage2.S#L482)
+`function` | [arch/x86/boot/stage2.S:510](../../arch/x86/boot/stage2.S#L510)
 
 ```asm
 gdt32_ptr:
@@ -450,7 +474,7 @@ gdt32_ptr:
 
 ### `gdt64_image`
 
-`function` | [arch/x86/boot/stage2.S:487](../../arch/x86/boot/stage2.S#L487)
+`function` | [arch/x86/boot/stage2.S:515](../../arch/x86/boot/stage2.S#L515)
 
 ```asm
 gdt64_image:
@@ -462,7 +486,7 @@ gdt64_image:
 
 ### `gdt64_ptr`
 
-`function` | [arch/x86/boot/stage2.S:493](../../arch/x86/boot/stage2.S#L493)
+`function` | [arch/x86/boot/stage2.S:521](../../arch/x86/boot/stage2.S#L521)
 
 ```asm
 gdt64_ptr:
@@ -474,7 +498,7 @@ gdt64_ptr:
 
 ### `saved_gdtr`
 
-`function` | [arch/x86/boot/stage2.S:497](../../arch/x86/boot/stage2.S#L497)
+`function` | [arch/x86/boot/stage2.S:525](../../arch/x86/boot/stage2.S#L525)
 
 ```asm
 saved_gdtr:
@@ -486,7 +510,7 @@ saved_gdtr:
 
 ### `sectors_left`
 
-`function` | [arch/x86/boot/stage2.S:500](../../arch/x86/boot/stage2.S#L500)
+`function` | [arch/x86/boot/stage2.S:528](../../arch/x86/boot/stage2.S#L528)
 
 ```asm
 sectors_left:
@@ -498,7 +522,7 @@ sectors_left:
 
 ### `chunk_sectors`
 
-`function` | [arch/x86/boot/stage2.S:502](../../arch/x86/boot/stage2.S#L502)
+`function` | [arch/x86/boot/stage2.S:530](../../arch/x86/boot/stage2.S#L530)
 
 ```asm
 chunk_sectors:
@@ -510,7 +534,7 @@ chunk_sectors:
 
 ### `next_lba`
 
-`function` | [arch/x86/boot/stage2.S:504](../../arch/x86/boot/stage2.S#L504)
+`function` | [arch/x86/boot/stage2.S:532](../../arch/x86/boot/stage2.S#L532)
 
 ```asm
 next_lba:
@@ -522,7 +546,7 @@ next_lba:
 
 ### `dest_addr`
 
-`function` | [arch/x86/boot/stage2.S:506](../../arch/x86/boot/stage2.S#L506)
+`function` | [arch/x86/boot/stage2.S:534](../../arch/x86/boot/stage2.S#L534)
 
 ```asm
 dest_addr:
@@ -534,7 +558,7 @@ dest_addr:
 
 ### `kaslr_dest`
 
-`function` | [arch/x86/boot/stage2.S:508](../../arch/x86/boot/stage2.S#L508)
+`function` | [arch/x86/boot/stage2.S:536](../../arch/x86/boot/stage2.S#L536)
 
 ```asm
 kaslr_dest:

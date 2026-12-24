@@ -93,7 +93,7 @@ Fails closed on a null buffer or a zero/oversize capacity.
 
 **Returns:** `int`
 
-*Called by:* [`kpipe_pair`](fs.kfile.c.md#kpipe_pair)
+*Called by:* [`kpipe_pair`](fs.kfile.c.md#kpipe_pair), [`pty_kfopen`](kernel.pty.c.md#pty_kfopen), [`net_sys_unix_socketpair`](net.net.c.md#net_sys_unix_socketpair)
 
 ---
 
@@ -145,7 +145,7 @@ Zero on a null ring.
 
 **Returns:** `unsigned`
 
-*Called by:* [`kpipe_state`](fs.kfile.c.md#kpipe_state)
+*Called by:* [`kpipe_state`](fs.kfile.c.md#kpipe_state), [`pty_poll`](kernel.pty.c.md#pty_poll), [`net_sys_unix_revents`](net.net.c.md#net_sys_unix_revents), [`net_sys_unix_send`](net.net.c.md#net_sys_unix_send)
 
 ---
 
@@ -173,7 +173,7 @@ Partial on a full ring, never overrun. Zero on null input or a closed writer.
 
 **Returns:** `unsigned`
 
-*Called by:* [`kfwrite`](fs.kfile.c.md#kfwrite)
+*Called by:* [`kfwrite`](fs.kfile.c.md#kfwrite), [`pointer`](kernel.pty.c.md#pointer), [`pty_write`](kernel.pty.c.md#pty_write), [`net_sys_unix_send`](net.net.c.md#net_sys_unix_send)
 
 ---
 
@@ -199,7 +199,7 @@ Later reads drain then report EOF. Idempotent; null ring is a no-op returning PI
 
 **Returns:** `int`
 
-*Called by:* [`kfclose`](fs.kfile.c.md#kfclose)
+*Called by:* [`kfclose`](fs.kfile.c.md#kfclose), [`pty_release`](kernel.pty.c.md#pty_release)
 
 ---
 
@@ -225,7 +225,7 @@ Later writes store nothing (the syscall layer answers EPIPE). Idempotent; null r
 
 **Returns:** `int`
 
-*Called by:* [`kfclose`](fs.kfile.c.md#kfclose)
+*Called by:* [`kfclose`](fs.kfile.c.md#kfclose), [`pty_release`](kernel.pty.c.md#pty_release)
 
 ---
 
