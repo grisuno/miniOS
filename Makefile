@@ -175,6 +175,9 @@ CFLAGS_KERN = -m64 -ffreestanding -nostdlib -nostartfiles -nodefaultlibs \
 # run on generous stacks (boot/selftest/ring-3 image decode), never on
 # 16 KB proc slots; see the stack discipline contract in CLAUDE.md.
 CFLAGS_UPSTREAM = $(CFLAGS_KERN) -Wframe-larger-than=32768
+# KHEAP_GUARD=1 marks and quarantines every heap block (docs/spec/testing.md,
+# "Heap guard"): rm -f mm.o syscalls.o && make KHEAP_GUARD=1.
+CFLAGS_KERN += $(if $(KHEAP_GUARD),-DKHEAP_GUARD)
 
 PROGS_DIR = progs
 OBJ_DIR   = $(PROGS_DIR)/objects
@@ -1404,7 +1407,7 @@ $(BIN_DIR)/settings: $(SETTINGS_SRCS) $(PROGS_DIR)/minios_call.h $(NUKLEAR_DIR)/
 PAINT_SRCS = $(PROGS_DIR)/paint/paint.c \
              $(NUKLEAR_PLATFORM)
 
-$(BIN_DIR)/paint.elf: $(PAINT_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h
+$(BIN_DIR)/paint.elf: $(PAINT_SRCS) $(PROGS_DIR)/bsdsec.h $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h
 	$(CC) -static -no-pie -std=c99 -D_DEFAULT_SOURCE -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear \
 	      -I$(PROGS_DIR) -Ithird_party/stb \
@@ -1463,7 +1466,7 @@ TLSU_SRCS = $(PROGS_DIR)/tls_u/tls_u_main.c \
             $(PROGS_DIR)/tls_u/tls_u_port.c \
             net/tls.c net/tls_crypto.c net/tls_x509.c
 
-$(BIN_DIR)/tlsget: $(TLSU_SRCS) tls_port.h tls.h tls_roots.h
+$(BIN_DIR)/tlsget: $(TLSU_SRCS) $(PROGS_DIR)/bsdsec.h $(PROGS_DIR)/minios_call.h tls_port.h tls.h tls_roots.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wall -DTLS_RING3 -I. -Iheaders -I$(PROGS_DIR) \
 	      -o $@ $(TLSU_SRCS)
 	chmod +x $@
@@ -1484,7 +1487,7 @@ FREEDOM3_SRCS = $(SRC_DIR)/freedom.c \
                 $(PROGS_DIR)/tls_u/tls_u_port.c \
                 net/tls.c net/tls_crypto.c net/tls_x509.c
 
-$(BIN_DIR)/freedom: $(FREEDOM3_SRCS) tls_port.h tls.h tls_roots.h
+$(BIN_DIR)/freedom: $(FREEDOM3_SRCS) $(PROGS_DIR)/bsdsec.h $(PROGS_DIR)/minios_call.h tls_port.h tls.h tls_roots.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wall -DFREEDOM_RING3_LIBC -DTLS_RING3 \
 	      -I. -Iheaders -I$(PROGS_DIR) -o $@ $(FREEDOM3_SRCS)
 	chmod +x $@
@@ -1511,6 +1514,10 @@ $(BIN_DIR)/lxproc: $(SRC_DIR)/lxproc.c $(PROGS_DIR)/minios_abi.h
 
 $(BIN_DIR)/lxframe: $(SRC_DIR)/lxproc.c $(PROGS_DIR)/minios_abi.h
 	$(CC) -static -no-pie -std=gnu11 -O2 -Wall -Wextra -Werror -I$(PROGS_DIR) -o $@ $(SRC_DIR)/lxproc.c
+
+# bsdsec: pledge and unveil probe (docs/spec/philosophy.md).
+$(BIN_DIR)/bsdsec: $(SRC_DIR)/bsdsec.c $(PROGS_DIR)/bsdsec.h $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/minios_abi.h
+	$(CC) -static -no-pie -std=gnu11 -O2 -Wall -Wextra -Werror -o $@ $(SRC_DIR)/bsdsec.c
 
 # lxsecc: Linux seccomp-bpf, prctl and /proc/self/exe probe (docs/spec/kernel.md).
 $(BIN_DIR)/lxsecc: $(SRC_DIR)/lxsecc.c
@@ -1586,10 +1593,11 @@ FREEDOMUI_SRCS = $(FREEDOMUI_DIR)/freedomui_minios.c \
                  $(FREEDOM_DIR)/src/url.c \
                  $(FREEDOM_DIR)/src/link_nav.c \
                  $(FREEDOM_DIR)/src/html_parse.c \
+                 $(FREEDOM_DIR)/src/csp.c \
                  $(FREEDOM_DIR)/src/ui_layout.c
 
 ifeq ($(FREEDOMUI_AVAILABLE),1)
-$(BIN_DIR)/freedomui: $(FREEDOMUI_SRCS) $(PROGS_DIR)/minios_call.h tls_port.h tls.h tls_roots.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h
+$(BIN_DIR)/freedomui: $(FREEDOMUI_SRCS) $(PROGS_DIR)/bsdsec.h $(PROGS_DIR)/minios_call.h tls_port.h tls.h tls_roots.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h
 	$(CC) -static -no-pie -std=c11 -O2 -Wall -DFREEDOM_RING3_LIBC -DTLS_RING3 \
 	      -D_POSIX_C_SOURCE=200809L \
 	      -I. -Iheaders -I$(PROGS_DIR) -I$(PROGS_DIR)/nuklear -I$(FREEDOM_DIR)/include \
@@ -1604,7 +1612,7 @@ freedomui_test: tests/test_freedomui.c $(FREEDOMUI_DIR)/freedomui_minios.c | $(T
 	$(CC) $(CFLAGS_HOST) -std=c11 -D_POSIX_C_SOURCE=200809L -I. -Iheaders -I$(PROGS_DIR) -I$(FREEDOM_DIR)/include \
 	      -o $(TOOLS_DIR)/freedomui_test tests/test_freedomui.c \
 	      $(FREEDOM_DIR)/src/url.c $(FREEDOM_DIR)/src/link_nav.c \
-	      $(FREEDOM_DIR)/src/html_parse.c $(FREEDOM_DIR)/src/ui_layout.c \
+	      $(FREEDOM_DIR)/src/html_parse.c $(FREEDOM_DIR)/src/csp.c $(FREEDOM_DIR)/src/ui_layout.c \
 	      $(shell pkg-config --cflags --libs lexbor 2>/dev/null || echo -llexbor)
 
 test-freedomui: freedomui_test
@@ -1789,6 +1797,7 @@ MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) 
                $(BIN_DIR)/thdemo $(SRC_DIR)/thdemo.c $(SRC_DIR)/mthreads.h \
                $(BIN_DIR)/lxabi $(SRC_DIR)/lxabi.c \
                $(BIN_DIR)/lxsecc $(SRC_DIR)/lxsecc.c \
+               $(BIN_DIR)/bsdsec $(SRC_DIR)/bsdsec.c \
                $(BIN_DIR)/lxsel $(SRC_DIR)/lxsel.c \
                $(BIN_DIR)/lxproc $(BIN_DIR)/lxframe $(SRC_DIR)/lxproc.c \
                $(BIN_DIR)/apsse $(SRC_DIR)/apsse.c \
@@ -2503,7 +2512,7 @@ shell.o: kernel/shell.c net/net_config.h settings.h startmenu.h acpi_hw.h acpi.h
 editor.o: kernel/editor.c kernel.h shell.h editor.h vga_fb.h kernel/console_in.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-console_in.o: kernel/console_in.c settings.h kernel.h drivers/kbd.h drivers/xhci.h drivers/usbhid.h vga_fb.h kernel/console_in.h tty.h $(PROGS_DIR)/minios_abi.h
+console_in.o: kernel/console_in.c sched.h settings.h kernel.h drivers/kbd.h drivers/xhci.h drivers/usbhid.h vga_fb.h kernel/console_in.h tty.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 pty.o: kernel/pty.c kernel.h pty.h tty.h pipe.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
@@ -2568,6 +2577,9 @@ printf.o: kernel/printf.c kernel.h $(PROGS_DIR)/minios_abi.h
 klog.o: kernel/klog.c kernel.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
+exec_image.o: kernel/exec_image.c exec_image.h kernel.h minifs.h perm.h sched.h spawn.h vma.h $(PROGS_DIR)/minios_abi.h
+	$(CC) $(CFLAGS_KERN) -c $< -o $@
+
 exec.o: kernel/exec.c kernel.h $(BOOTDEFS) arch/x86/msr.h vga_fb.h sched.h drivers/kbd.h proc_sec.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
@@ -2577,10 +2589,10 @@ kfd_io.o: kernel/kfd_io.c kernel.h sched.h ksignal.h net.h pty.h
 select.o: kernel/select.c kernel.h sanitize.h net.h select_map.h syscalls_desktop.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
 
-syscalls_desktop.o: kernel/syscalls_desktop.c kernel/console_in.h syscalls_desktop.h settings.h settings_model.h kernel.h sched.h minifs.h net.h vga_fb.h drivers/kbd.h arch/x86/hal_io.h sanitize.h sync.h ktime.h $(PROGS_DIR)/minios_abi.h
+syscalls_desktop.o: kernel/syscalls_desktop.c pledge.h kernel/console_in.h syscalls_desktop.h settings.h settings_model.h kernel.h sched.h minifs.h net.h vga_fb.h drivers/kbd.h arch/x86/hal_io.h sanitize.h sync.h ktime.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
 
-syscalls.o: kernel/syscalls.c syscalls_desktop.h kernel.h tty.h pty.h net.h tls.h $(BOOTDEFS) minifs.h ide.h block.h sched.h vga_fb.h pcspk.h sb16.h pcm2.h rtc.h lz4_kernel.h drivers/kbd.h arch/x86/hal_io.h arch/x86/msr.h zip.h futex.h batch.h rcu.h percpu_rq.h sanitize.h select_map.h syscalls_proc.h shell.h spawn.h driver.h pipe.h ktime.h randmix.h proc_sec.h tlb.h $(PROGS_DIR)/minios_abi.h
+syscalls.o: kernel/syscalls.c pledge.h syscalls_desktop.h kernel.h tty.h pty.h net.h tls.h $(BOOTDEFS) minifs.h ide.h block.h sched.h vga_fb.h pcspk.h sb16.h pcm2.h rtc.h lz4_kernel.h drivers/kbd.h arch/x86/hal_io.h arch/x86/msr.h zip.h futex.h batch.h rcu.h percpu_rq.h sanitize.h select_map.h syscalls_proc.h shell.h spawn.h driver.h pipe.h ktime.h randmix.h proc_sec.h tlb.h $(PROGS_DIR)/minios_abi.h
 # NOTE: -Os, same pattern as shell.o (measured -3.5 KB vs -O1). The
 # dispatcher is a large switch, cold paths dominate; revalidate with
 # test_all.sh plus the syscall-heavy BDD scenarios after any change here.
@@ -2589,7 +2601,7 @@ syscalls.o: kernel/syscalls.c syscalls_desktop.h kernel.h tty.h pty.h net.h tls.
 spawn.o: kernel/spawn.c spawn.h kernel.h sched.h vma.h arch/x86/msr.h arena.h minifs.h vga_fb.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-syscalls_proc.o: kernel/syscalls_proc.c kernel.h sched.h syscalls_proc.h proc_sec.h $(PROGS_DIR)/minios_abi.h
+syscalls_proc.o: kernel/syscalls_proc.c pledge.h kernel.h sched.h syscalls_proc.h proc_sec.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 vfs.o: fs/vfs.c kernel.h fs/ramdisk.c
@@ -2604,7 +2616,10 @@ ext4.o: fs/ext4.c kernel.h minifs.h ext4.h fsimg.h block.h
 fsimg.o: fs/fsimg.c kernel.h minifs.h fsimg.h block.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-kfile.o: fs/kfile.c kernel.h pipe.h pty.h
+procfs.o: fs/procfs.c procfs.h kernel.h sched.h proc_sec.h $(PROGS_DIR)/minios_abi.h
+	$(CC) $(CFLAGS_KERN) -c $< -o $@
+
+kfile.o: fs/kfile.c kernel.h pipe.h pty.h procfs.h sched.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 pcache.o: fs/pcache.c kernel.h pcache.h
@@ -2718,7 +2733,7 @@ zip.o: fs/zip.c zip.h kernel.h third_party/miniz/miniz.h
 # over the fixed heap (HAVE_MORECORE/HAVE_MMAP disabled, ONLY_MSPACES so no
 # global malloc/free symbols are emitted). kernel.c delegates kmalloc/kfree/
 # realloc/calloc to it via the dlmalloc_* accessors in dlmalloc_impl.c.
-dlmalloc_impl.o: third_party/dlmalloc/dlmalloc_impl.c third_party/dlmalloc/malloc.c kernel.h
+dlmalloc_impl.o: third_party/dlmalloc/dlmalloc_impl.c third_party/dlmalloc/malloc.c kernel.h spinlock.h
 	$(CC) $(CFLAGS_UPSTREAM) -Wno-unused-but-set-variable -c $< -o $@
 
 # Desktop icon PNGs: terminal is pixel art generated from
@@ -2812,7 +2827,7 @@ $(PROGS_DIR)/etc/ext4.img:
 # the caller's set survives every voluntary switch by construction.
 # Removing a flag reopens the lost-waitpid-pid hang; check_abi_numbers
 # does not cover it, the thdemo/fptest BDD scenarios do.
-sched.o: kernel/sched.c settings.h sched.h ksignal.h kernel.h $(BOOTDEFS) arch/x86/hal_io.h drivers/mouse.h tick.h vga_fb.h sb16.h pcm2.h pcspk.h futex.h percpu_rq.h rcu.h proc_sec.h tlb.h $(PROGS_DIR)/minios_abi.h
+sched.o: kernel/sched.c pledge.h exec_image.h procfs.h settings.h sched.h ksignal.h kernel.h $(BOOTDEFS) arch/x86/hal_io.h drivers/mouse.h tick.h vga_fb.h sb16.h pcm2.h pcspk.h futex.h percpu_rq.h rcu.h proc_sec.h tlb.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -ffixed-rbx -ffixed-r12 -ffixed-r13 -ffixed-r14 -ffixed-r15 -c $< -o $@
 
 tick.o: kernel/tick.c tick.h drivers/xhci.h drivers/usbhid.h
@@ -2905,7 +2920,10 @@ futex.o: kernel/futex.c futex.h sync.h sched.h spinlock.h
 seccomp_bpf.o: kernel/seccomp_bpf.c seccomp_bpf.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-proc_sec.o: kernel/proc_sec.c proc_sec.h seccomp_bpf.h kernel.h sched.h sanitize.h syscalls_proc.h $(PROGS_DIR)/minios_abi.h
+pledge.o: kernel/pledge.c pledge.h pledge_calls.h kernel.h sched.h sanitize.h syscalls_proc.h $(PROGS_DIR)/minios_abi.h
+	$(CC) $(CFLAGS_KERN) -c $< -o $@
+
+proc_sec.o: kernel/proc_sec.c proc_sec.h pledge.h seccomp_bpf.h kernel.h sched.h sanitize.h syscalls_proc.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 signal.o: kernel/signal.c ksignal.h kernel.h sched.h sanitize.h $(PROGS_DIR)/minios_abi.h
@@ -2932,11 +2950,11 @@ acpi_hw.o: kernel/acpi_hw.c acpi.h acpi_hw.h kernel.h arch/x86/boot/bootdefs.h
 minifetch.o: kernel/minifetch.c minifetch.h kernel.h net.h minifs.h sched.h stb_api.h vga_fb.h rtc.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-kernel.elf: kernel.o cred.o perm.o console.o console_in.o tty.o pty.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o syscalls_desktop.o select.o kfd_io.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o net_config.o rtl8139.o virtio_net.o intel_nic.o pcache.o $(KERN_TLS_OBJS) ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o ui_font.o startmenu.o settings.o bochs_vbe.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o signal.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o kernel.ld
-	$(LD) -m elf_x86_64 -T kernel.ld kernel.o cred.o perm.o console.o console_in.o tty.o pty.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o syscalls.o syscalls_desktop.o select.o kfd_io.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o redirect.o panic.o clip.o symtab.o net.o net_config.o rtl8139.o virtio_net.o intel_nic.o pcache.o $(KERN_TLS_OBJS) \
+kernel.elf: kernel.o cred.o perm.o console.o console_in.o tty.o pty.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o exec_image.o syscalls.o syscalls_desktop.o select.o kfd_io.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o procfs.o redirect.o panic.o clip.o symtab.o net.o net_config.o rtl8139.o virtio_net.o intel_nic.o pcache.o $(KERN_TLS_OBJS) ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o ui_font.o startmenu.o settings.o bochs_vbe.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o pledge.o proc_sec.o signal.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o kernel.ld
+	$(LD) -m elf_x86_64 -T kernel.ld kernel.o cred.o perm.o console.o console_in.o tty.o pty.o serial.o string.o loader.o ldso_parse.o vma.o mm.o scrollback.o paging.o cow.o tlb.o tlb_nmi.o swap.o ramdisk.o time.o kbd.o mouse.o printf.o klog.o exec.o exec_image.o syscalls.o syscalls_desktop.o select.o kfd_io.o spawn.o syscalls_proc.o shell.o editor.o vfs.o kfile.o procfs.o redirect.o panic.o clip.o symtab.o net.o net_config.o rtl8139.o virtio_net.o intel_nic.o pcache.o $(KERN_TLS_OBJS) \
 	      ramdisk_data.o ide.o virtio_blk.o nvme.o ahci.o xhci.o usbhid.o usbblk.o block.o driver.o minifs.o fat32.o fsimg.o ext4.o lz4_kernel.o \
 	      sched.o tick.o isr_stubs.o ctx_sw.o syscall_entry.o vga_fb.o ui_font.o startmenu.o settings.o bochs_vbe.o vga_fx.o vga_cursor.o pcspk.o sb16.o pcm2.o rtc.o xxhash.o \
-	      stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o proc_sec.o signal.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o -o $@
+	      stb_impl.o miniz_impl.o zip.o dlmalloc_impl.o smp.o sync.o futex.o seccomp_bpf.o pledge.o proc_sec.o signal.o percpu_rq.o batch.o rcu.o abi.o minifetch.o ed25519.o acpi.o acpi_hw.o -o $@
 
 kernel.bin: kernel.elf | check-size
 	$(OBJCOPY) -O binary $< $@
@@ -3339,4 +3357,4 @@ minifs-fsck:
         update update-status update-list update-rollback \
         minifs-mkfs minifs-dump minifs-fsck saves-backup os.iso usb usb-list vdi os.usb.img pendrive.img
 
-include arch/arm64/arm64.mk
+include arch/common/port.mk

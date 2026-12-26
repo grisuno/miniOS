@@ -359,8 +359,10 @@ int pf_display_wait(pf_display *d, struct pollfd *extra, int n, int timeout_ms) 
         if (handled) return PF_WAIT_EVENTS;
         long elapsed = now_ms() - start;
         if (timeout_ms >= 0 && elapsed >= (long)timeout_ms) return PF_WAIT_TIMEOUT;
-        long slice_end = now_ms() + FREEDOM_GUI_TICK_MS;
-        while (now_ms() < slice_end) (void)minios_call1(MINIOS_SYS_SCHED_YIELD, 0L);
+        /* The descriptors end the pause early; input is polled each slice. */
+        long slice = FREEDOM_GUI_TICK_MS;
+        if (timeout_ms >= 0 && (long)timeout_ms - elapsed < slice) slice = (long)timeout_ms - elapsed;
+        (void)poll(extra, (nfds_t)n, (int)slice);
     }
 }
 
@@ -375,6 +377,12 @@ pf_status pf_clipboard_set_text(pf_display *d, const char *text) {
     size_t len = strlen(text);
     if (len > (size_t)FREEDOM_GUI_CLIP_MAX) return PF_ERR_IO;
     return minios_call2(MINIOS_SYS_CLIP_SET, text, (long)len) == 0 ? PF_OK : PF_ERR_IO;
+}
+
+/* The kernel clipboard carries text only. */
+pf_status pf_clipboard_set_png(pf_display *d, const char *png, size_t len) {
+    if (d == NULL || png == NULL || len == 0) return PF_ERR_NULL_ARG;
+    return PF_ERR_UNSUPPORTED;
 }
 
 pf_status pf_clipboard_get_text(pf_display *d, char **out, size_t *out_len) {

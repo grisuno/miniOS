@@ -40,10 +40,10 @@
 /** Docstring: 32 vector registers, FPSR and FPCR. */
 #define ARM64_FP_BYTES 528
 /** Docstring: Everything an entry from EL0 stores. */
-#define ARM64_USER_BYTES (ARM64_FRAME_BYTES + ARM64_FP_BYTES)
+#define PORT_USER_BYTES (ARM64_FRAME_BYTES + ARM64_FP_BYTES)
 
-/** Docstring: Frame of arm64_switch and the slot of its return address. */
-#define ARM64_SWITCH_BYTES 176
-#define ARM64_SWITCH_LR 11
+/** Docstring: Frame of port_switch and the slot of its return address. */
+#define PORT_SWITCH_BYTES 176
+#define PORT_SWITCH_LR 11
 
 #endif

@@ -5859,8 +5859,7 @@ void vga_fb_mouse_tick(void) {
     if (startmenu_is_open()) {
         int wheel;
         irqflags_t flags = spin_save_irq();
-        wheel = mouse_state.wheel;
-        mouse_state.wheel = 0;
+        wheel = __atomic_exchange_n(&mouse_state.wheel, 0, __ATOMIC_RELAXED);
         spin_restore_irq(flags);
         wm_clamp_point(&mouse_state.x, &mouse_state.y, fb_width, fb_height);
         if (!gfx_covers_screen()) taskbar_tick();
@@ -5936,8 +5935,7 @@ void vga_fb_mouse_tick(void) {
     if (!vga_fb_gfx_mode || wm_focus != WM_FOCUS_GFX) {
         int wheel;
         irqflags_t flags = spin_save_irq();
-        wheel = mouse_state.wheel;
-        mouse_state.wheel = 0;
+        wheel = __atomic_exchange_n(&mouse_state.wheel, 0, __ATOMIC_RELAXED);
         spin_restore_irq(flags);
         mouse_apply_wheel(wheel, ecfg.wheel_step);
     }

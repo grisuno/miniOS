@@ -81,6 +81,7 @@ void sc_record_dump(int pid);
 unsigned long serial_e_count(void);          /* E-flood tracer (serial.c) */
 extern unsigned long ser_e_ra, ser_e_cpu;    /* first 'E' writer's RA/CPU */
 int  serial_available(void);
+void serial_irq_enable(void);
 int  serial_getc(void);
 
 /* ========== Keyboard (PS/2) ========== */
@@ -160,6 +161,11 @@ void vga_cursor_enable(int on);
 #define PCI_MMIO_SIZE  MINIOS_PCI_MMIO_SIZE
 
 void *kmalloc(unsigned long size);
+#ifdef KHEAP_GUARD
+void kheap_guard_scan(long call);
+#else
+#define kheap_guard_scan(call) ((void)0)
+#endif
 extern long kmalloc_fail_after;
 void  kfree(void *ptr);
 void *kcalloc(unsigned long nmemb, unsigned long size);
@@ -444,6 +450,8 @@ typedef struct kfile {
     int      is_pty;      /* 1 = end of a pty pair (kernel/pty.c) */
     int      pty_idx;     /* pair index when is_pty */
     int      pty_master;  /* 1 = master end, 0 = slave (tty) end */
+    char    *text;        /* read-only snapshot (fs/procfs.c), owned */
+    unsigned text_len;
 } KFILE;
 
 KFILE *kfopen(const char *path, const char *mode);
@@ -560,6 +568,7 @@ void shell_run(void);
 int  console_getc(void);
 long console_tty_read(char *buf, unsigned cnt);
 int  console_peek(void);
+int  console_input_pending(void);
 int  redirect_suspend(void);
 void redirect_resume(int was);
 int  redirect_begin(void);
@@ -739,6 +748,8 @@ typedef struct {
 void *elf_load(void *data, unsigned size, void **base_out);       /* ET_REL relocatable .o */
 void *load_exec_elf(void *data, unsigned size);  /* ET_EXEC / ET_DYN */
 int elf_wants_process(const void *data, unsigned size);  /* process note */
+unsigned long exec_initial_brk(unsigned long end);
+unsigned long elf_static_end(const void *data);
 void *load_exec_elf_into(void *data, unsigned size, unsigned long cr3,
                          unsigned long *brk_out, unsigned long *base_out);
 
@@ -815,7 +826,7 @@ long syscall_trace_verbose_enabled(void);
 void syscall_trace_verbose_set(int on);
 unsigned long syscall_trace_shown(void);
 const char *syscall_name(long n);
-#define KFD_MAX 32
+#define KFD_MAX 64
 /** Docstring: Per-process file-descriptor view.
  *
  * Each process owns one view (heap-allocated, shared on CLONE_FILES with
@@ -827,7 +838,7 @@ const char *syscall_name(long n);
  * freed. All membership mutates only under fd_lock. */
 typedef struct kfd_view {
     KFILE   *f[KFD_MAX];
-    unsigned cloexec;
+    unsigned long cloexec;
     int      ref;
 } kfd_view_t;
 /* Leaf lock for every view's membership plus KFILE refcounts (never
@@ -873,6 +884,9 @@ extern unsigned long kernel_end;
 extern char ramdisk_start[];
 extern char ramdisk_end[];
 extern char ramdisk_size[];
+/* The same bytes on the device-tree ports (arch/common/ramdisk.S), which run
+ * where they are linked and so can subtract. */
+extern char port_ramdisk[], port_ramdisk_end[];
 
 /* ramdisk_size is an absolute linker symbol (kernel.ld computes it as
  * ramdisk_end - ramdisk_start, where the subtraction is legal). Its
@@ -883,7 +897,11 @@ extern char ramdisk_size[];
  * ramdisk_start and ramdisk_end move together inside the contiguous
  * image span. */
 static inline unsigned long ramdisk_image_size(void) {
+#if defined(__x86_64__)
     return (unsigned long)ramdisk_size;
+#else
+    return (unsigned long)port_ramdisk_end - (unsigned long)port_ramdisk;
+#endif
 }
 
 /* ========== Kernel clock ========== */

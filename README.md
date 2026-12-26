@@ -39,6 +39,28 @@ miniOS> run sign bin/p.elf
 miniOS> run bin/p.elf
 ```
 
+## What is new
+
+- **Three processors.** The same kernel, desktop and programs run on x86-64,
+  arm64 and, now, RISC-V. The last two are tested on QEMU only, not on boards.
+- **A BSD-style sandbox.** With `pledge` a program says what it needs and loses the
+  rest; with `unveil` it says which files exist for it. Breaking a promise ends
+  the program. `tlsget`, `freedom`, `freedomui` and `paint` already run that way.
+- **FreeDom opens web pages in its sandbox.** The browser is updated and each page
+  is read by a separate, confined process. Page styles and JavaScript start off;
+  turn them on in its settings.
+
+```bash
+make riscv64 && make run-riscv64    # needs clang, lld and qemu-system-riscv64
+make arm64 && make run-arm64        # the same for arm64
+
+miniOS> mrun bin/bsdsec             # checks pledge and unveil, one line each
+miniOS> freedom-gui https://example.com
+```
+
+Details: [other processors](docs/spec/portability.md),
+[pledge and unveil](docs/spec/philosophy.md), [the browser](docs/spec/network.md).
+
 ## Documentation
 
 Every section below has one document with the complete implementation.
@@ -53,6 +75,8 @@ and indexes the same documents.
 | Kernel contracts: ABI layout, loaders, program formats, CVM JIT, ramdisk, user isolation, overflow and syscall hardening | [docs/spec/kernel.md](docs/spec/kernel.md) |
 | SMP, per-CPU views, threads, futexes, tick bus, HAL, preemption, job control, execve | [docs/spec/smp-sched.md](docs/spec/smp-sched.md) |
 | Architectural abstractions: VFS, page cache, dynamic linking, mounts, pipes, clipboard, fork, httpd, governance plan | [docs/spec/architecture.md](docs/spec/architecture.md) |
+| BSD-first design, pledge and unveil, Linux as a compatibility layer, roadmap | [docs/spec/philosophy.md](docs/spec/philosophy.md) |
+| Users, credentials and file permissions | [docs/spec/users.md](docs/spec/users.md) |
 | ABI manual for ring-3 programmers | [docs/ABI.md](docs/ABI.md) |
 
 ### Building and running
@@ -61,6 +85,7 @@ and indexes the same documents.
 |---------|----------|
 | Source contract: the sibling repositories, the toolchain bootstrap, the codec and utility tools, repository layout | [docs/spec/source.md](docs/spec/source.md) |
 | Build, make targets, KVM versus TCG, USB images, other hypervisors and real hardware | [docs/spec/build-run.md](docs/spec/build-run.md) |
+| Other processors: the arm64 and RISC-V ports | [docs/spec/portability.md](docs/spec/portability.md) |
 | Performance work: every measured optimization with the mechanism behind it | [docs/spec/performance.md](docs/spec/performance.md) |
 
 ### The system

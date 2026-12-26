@@ -765,6 +765,45 @@ and its BDD scenario.
   Auto-reaped threads are never reported. The old MiniOS shape (the raw code
   as both result and status) broke every glibc `waitpid` caller; `forktest`
   and `execho` now assert the Linux shape.
+- **Children belong to the process, not to the thread that forked.** The
+  parent recorded by fork is the caller's thread-group leader, `wait4` in any
+  thread matches the children of its whole group, and a child's end wakes
+  every thread of that group sleeping in `wait4` (`wait_child` in the PCB,
+  set under `sched_lock` in the same critical section as the scan, so an exit
+  between the scan and the sleep is never lost). Matching the calling thread
+  only made a live child look like `-ECHILD` from a sibling thread: FreeDom
+  checks its tab worker from the page-load thread, declared it dead and
+  answered "Failed to render page in sandbox." for every remote page.
+- **Fork from any thread.** The child is a copy of the process with the
+  calling thread as its only one: the break, the map cursor and the VMA tree
+  come from the live view of the address space (`mm_owner`), never from the
+  shadows a PCB keeps while it does not run. A thread of the pid-0 frame
+  still gets `-ENOSYS`, like the frame itself. `getppid` (110) answers the
+  parent process, 0 when it is the shell.
+- **Naps.** A process waiting on a pipe, an eventfd, `poll` without
+  sockets, `pause` or a sleep longer than a tick leaves the CPU instead of
+  yielding in a loop: it reads `io_event_seq`, tests its condition and calls
+  `io_event_nap(seq)`. Every pipe or eventfd transfer, last close and queued
+  signal calls `io_event_post`, which wakes the nappers; each checks its own
+  condition again. The slot becomes `PROC_BLOCKED` inside `schedule()` after
+  its context is saved, and compares the sequence once more after that, so no
+  post is lost and no CPU resumes a half-saved context. The timer ends every
+  nap too, which bounds a wait on something nobody posts to 10 ms. pid 0
+  rests instead (it paints the desktop), and `poll` with a socket yields (the
+  waiting side reads the network card).
+- **Halting.** A loop that must keep looking (the prompt, a foreground wait,
+  the shell's `sleep`, pid 0 in a nap) calls `idle_rest(pending)` once per
+  round. If another process has work it yields to it. If every other ready
+  process rests too, it asks `pending` with interrupts off and then runs
+  `sti; hlt`, which leaves no gap where a key could be missed. The round after a
+  halt yields, so every resting process sees what the interrupt brought. The
+  tick bounds a halt to 10 ms. Keyboard and mouse raise IRQ1 and IRQ12, and the
+  serial port raises IRQ4 on receive, whose handler only acknowledges. A USB
+  keyboard has no interrupt (`usb.md`): with one attached the prompt polls and
+  the processor stays busy. The device-tree ports keep their own `arch_wait`.
+  Pinned by `tools/test_idle.py`.
+- **64 descriptors** (`KFD_MAX`) per view, below the socket range that
+  starts at 100.
 - **Futex.** `FUTEX_WAIT_BITSET` (9) and `FUTEX_WAKE_BITSET` (10) with
   `FUTEX_BITSET_MATCH_ANY` map to WAIT/WAKE; any other bitset is `-EINVAL`.
   `FUTEX_CLOCK_REALTIME` is accepted. A WAIT with a timeout (relative for

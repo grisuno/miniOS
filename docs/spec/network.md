@@ -515,10 +515,8 @@ that seam, nothing else in FreeDom changes.
   the URL bar, Ctrl+V pastes the kernel clipboard (`clip abc`) after it and
   Ctrl+C copies the bar back (`clip` prints `xabc`), and a click on the toolbar
   menu button paints the options panel, with the pointer walked to the
-  content origin `wm list` reports. Pages render once the tab worker can
-  start: that needs the Linux thread, descriptor and sandbox syscalls listed
-  in the FreeDom readiness plan (`clone`/`clone3`, `fcntl`, `pipe2`,
-  `getdents64`, `prctl` seccomp, `/proc/self/exe`).
+  content origin `wm list` reports. Pages render in
+  the confined tab worker; see "The page sandbox" below.
 
 #### freedom-gui on the decomposed FreeDom GUI
 FreeDom upstream split `gui/browser_ui.c` into the `gui/bui_*.c` units. The
@@ -535,14 +533,37 @@ Three build facts follow from the newer upstream:
   360 KB), far past the 1 MB MiniOS user stack. `progs/freedomui/big_stack.c`
   wraps `ui_run_browser` (`-Wl,--wrap=ui_run_browser`) and switches the main
   thread to a mapped 16 MB stack (`swapcontext`); the kernel layout is
-  untouched. It must stay the main thread: pages run in forked workers and
-  `fork` from a `CLONE_VM` thread is `-ENOSYS`.
+  untouched.
 - WebGL links EGL and GLES, which MiniOS does not have.
   `progs/freedomui/gpu_unavailable.c` replaces `gpu_exec.c` (`GPU_OBJ=`), so
   `gpu_exec_open` returns NULL and the GPU fails closed, as video does.
 - The options menu compresses its rows on a short window (`am_compute` with
   `max_h`) instead of scrolling, so `tools/test_gui_freedom.py` checks that
   Esc dismisses it; F11 and Alt+Enter toggle fullscreen.
+
+F11 opens and closes full screen; Esc leaves only the full screen a page asked
+for (FreeDom `spec/fullscreen.md`).
+
+#### The page sandbox
+FreeDom shows a page only after a separate process has read it: the browser
+re-executes `/proc/self/exe` as a tab worker, which installs a seccomp-bpf filter
+before it touches the page. When any step fails the browser refuses the page
+with "Failed to spawn sandboxed tab." or "Failed to render page in sandbox."
+
+Every remote page used to end in the second message. The worker was alive: a
+thread other than the one that forked it asked `wait4` about it, and the kernel
+matched the children of the calling thread only, so the answer was "no such
+child". Children now belong to the process (`smp-sched.md`). Workers also need
+`/proc/self/cmdline` (`kernel.md`), and share the browser's program image
+instead of reading 22 MB again for each tab (`performance.md`).
+
+`python3 tools/test_gui_freedom_page.py` proves the whole chain from pixels only
+a working worker can paint; given addresses, it opens them and leaves a picture
+of each. example.com, wikipedia.org and news.ycombinator.com were opened that way.
+
+FreeDom keeps page styles and JavaScript off until the person turns them on, and
+raises `http` to `https`: a plain-looking first visit is its default, not a
+failure of the port.
 
 `FREEDOM_GUI_SEAM` is detected from `gui/browser_ui.c` or `gui/bui_window.h`
 including `platform.h`; the stale `progs/freedomui/build` objects of a

@@ -20,24 +20,26 @@ long kfile_user_read(KFILE *f, char *buf, long cnt) {
         unsigned long long v = 0;
         if (cnt < LINUX_EVENTFD_WORD) return -22;
         for (;;) {
+            unsigned seq = io_event_seq();
             if (kevent_read(f, &v) == 0) {
                 kmemcpy(buf, &v, LINUX_EVENTFD_WORD);
                 return LINUX_EVENTFD_WORD;
             }
             if (f->nonblock) return -11;
             if (signal_pending_current()) return -4;
-            yield();
+            io_event_nap(seq);
         }
     }
     if (cnt <= 0) return 0;
     if (f->is_pipe && !f->pipe_write) {
         for (;;) {
+            unsigned seq = io_event_seq();
             long r = (long)kfread(buf, 1, (unsigned long)cnt, f);
             if (r > 0) return r;
             if (!kpipe_empty_wopen(f)) return 0;
             if (f->nonblock) return -11;
             if (signal_pending_current()) return -4;
-            yield();
+            io_event_nap(seq);
         }
     }
     return (long)kfread(buf, 1, (unsigned long)cnt, f);
@@ -54,17 +56,19 @@ long kfile_user_write(KFILE *f, const char *buf, long cnt) {
         if (cnt < LINUX_EVENTFD_WORD) return -22;
         kmemcpy(&v, buf, LINUX_EVENTFD_WORD);
         for (;;) {
+            unsigned seq = io_event_seq();
             rc = kevent_write(f, v);
             if (rc == 0) return LINUX_EVENTFD_WORD;
             if (rc != -11 || f->nonblock) return rc;
             if (signal_pending_current()) return -4;
-            yield();
+            io_event_nap(seq);
         }
     }
     if (cnt <= 0) return 0;
     if (f->is_pipe && f->pipe_write) {
         long done = 0;
         for (;;) {
+            unsigned seq = io_event_seq();
             int wopen = 0, ropen = 0;
             if (kpipe_state(f, 0, 0, &wopen, &ropen) != 0) return -5;
             if (!ropen) return done > 0 ? done : -32;
@@ -72,7 +76,7 @@ long kfile_user_write(KFILE *f, const char *buf, long cnt) {
             if (done >= cnt) return done;
             if (f->nonblock) return done > 0 ? done : -11;
             if (signal_pending_current()) return done > 0 ? done : -4;
-            yield();
+            io_event_nap(seq);
         }
     }
     return (long)kfwrite(buf, 1, (unsigned long)cnt, f);

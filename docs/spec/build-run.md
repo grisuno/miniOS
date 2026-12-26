@@ -57,6 +57,10 @@ the validation gate.
 | `progs/bin/quake2generic.elf` | build the Quake 2 engine |
 | `progs/bin/doomgeneric.elf` | build the DOOM engine |
 | `pokemon-fetch` / `pokemon-clean` | fetch the gb-recompiled tool / remove `progs/pokemon/build/` |
+| `arm64` / `riscv64` | build `arm64.img` / `riscv64.img`, the kernel for the other processors (`portability.md`) |
+| `run-arm64` / `run-riscv64` | boot them on QEMU `virt` with `os.img` as the disk |
+| `test-arm64` / `test-riscv64` | boot each on four machine variants (`tools/test_port.py`) |
+| `test-fdt` | host device-tree reader suite: truncated and corrupted blobs |
 | `lint` | cppcheck, `-Wextra` (ring-3), clang-tidy, `bash -n`, abi-numbers, fork-stubs, sanitize, addons, anchors |
 | `clean` | remove every build product (snapshots `saves/` into `saves-backup/` first) |
 

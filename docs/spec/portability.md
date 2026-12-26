@@ -1,6 +1,6 @@
-# Portability (x86-64 today, RISC-V and BSD-style next)
+# Portability (x86-64, arm64 and RISC-V)
 
-Goal: MiniOS runs on a laptop, resembles BSD in structure and can host a second
+Goal: MiniOS runs on a laptop, resembles BSD in structure and hosts more than one
 architecture without a rewrite. Linux compatibility stays a hard requirement for
 user programs (see `kernel.md`).
 
@@ -18,40 +18,93 @@ New code reaches hardware only through `headers/arch/<arch>/` (HAL) or
 `arch/<arch>/`. A change that moves lines from a kernel file into the HAL lowers
 its baseline in the same commit.
 
-## AArch64 port (`arch/arm64`, `make arm64`, `make run-arm64`)
-`arm64.img` is a kernel in the arm64 Linux Image format, cross-compiled by clang
-and lld. It is the same kernel, not a second one: shell, desktop, start menu,
-settings, MiniFS, FAT/ext4 readers, VFS and the TCP/IP stack are the files the
-x86 build uses. What the port adds:
+## Device-tree ports (`arch/common`, `arch/arm64`, `arch/riscv64`)
+`arm64.img` and `riscv64.img` are kernels in the Linux Image format of their
+processor, cross-compiled by clang and lld. They are the same kernel, not a
+second one: shell, desktop, start menu, settings, MiniFS, FAT/ext4 readers, VFS
+and the TCP/IP stack are the files the x86 build uses. Both ports share nearly
+all of what they add; a port of its own is four files.
 
 | File | Role |
 |------|------|
-| `start.S` | Image header, EL2 to EL1, vectors, MMU enable |
-| `platform.c` | identity map (kernel text read-only, the rest no-execute), PL011, GICv2 and GICv3, generic timer, PL031, PSCI |
-| `devices.c`, `net_mmio.c` | virtio disk, keyboard, pointer and network; `ramfb` display |
-| `process.c` | the process services that do not exist yet, each failing with a reason |
-| `absent.c` | PC devices, all "not present" |
+| `arch/<port>/start.S` | image header, entry, trap vector, translation on, task switch |
+| `arch/<port>/platform.c` | traps, serial line, timer, wall clock, firmware calls |
+| `arch/<port>/kernel.ld`, `config.mk` | link address; compiler flags and library paths |
+| `headers/arch/<port>/` | HAL plus `machine.h`: trap frame, page-table entries, TLB and cache upkeep |
+| `arch/common/memory.c`, `clock.c`, `main.c` | boot memory map, time, boot sequence |
+| `arch/common/user.c`, `task.c`, `clone.c`, `linux_sys.c` | address spaces and ELF loader, turns, fork/exec/threads, system calls |
+| `arch/common/devices.c`, `net_mmio.c` | virtio disk, keyboard, pointer and network; `ramfb` display |
+| `arch/common/process.c`, `absent.c` | process services that do not exist yet, each failing with a reason; PC devices, all "not present" |
+| `arch/common/port.h`, `port.mk` | interface between the shared part and a port; build rules for both |
 | `drivers/fdt.c` | device tree reader; every base address comes from it |
 | `drivers/virtio_mmio.c` | transport, register versions 1 and 2 |
 
-Verified on QEMU `virt`: entry at EL1 and EL2, GICv2 and GICv3, Cortex-A72 and
-Neoverse N1, 256 MB to 4 GB, both virtio versions, ping, DNS, settings that
-survive a restart, power-off. `make test-fdt` runs the tree reader against
-truncated and corrupted blobs under AddressSanitizer.
+Shared code includes `headers/arch/machine.h`, which selects the port's own, and
+names nothing after a processor (`port_*`, `PORT_*`).
 
-### Programs on arm64
-`user.c` runs static AArch64 Linux executables at EL0, started from the shell
-like any other command; `linux_sys.c` answers the asm-generic system
+### Build, run, test
+```bash
+make                                # os.img, the disk both ports use
+make arm64 riscv64                  # arm64.img, riscv64.img
+make run-arm64                      # or run-riscv64: QEMU virt with a display
+make test-arm64 test-riscv64        # four machines each (tools/test_port.py)
+python3 tools/test_port.py riscv64 --only "256 MB"
+make test-fdt                       # tree reader against hostile blobs (host)
+```
+`QEMU_ARM64` and `QEMU_RISCV64` name the emulators; without one the suite prints
+`SKIP` and exits 0, which is not a pass. `ARM64_SYSROOT`/`RISCV64_SYSROOT` and
+`ARM64_GCC_DIR`/`RISCV64_GCC_DIR` locate the cross C library and libgcc (Debian:
+`libc6-dev-<arch>-cross`, `libgcc-*-dev-<arch>-cross`); without them the image is
+built with the self test only, and the suite skips the missing programs.
+`ARM64_PROGRAMS` and `RISCV64_PROGRAMS` add static executables.
+
+Verified on QEMU only, 152 checks passed on each port over its four machines:
+- arm64: entry at EL1 and EL2, GICv2 and GICv3, Cortex-A72 and Neoverse N1,
+  256 MB to 4 GB, both virtio versions.
+- riscv64: 256 MB, 1 GB and 4 GB, both virtio versions, and four harts without
+  the `sstc` and vector extensions.
+
+No real board of either kind has been tried.
+
+### RISC-V (`arch/riscv64`)
+- **Entry** as the RISC-V Linux boot protocol says: supervisor mode, translation
+  off, hart in `a0`, device tree in `a1`, 0x80200000 under OpenSBI. The firmware
+  starts one hart and the others stay with it.
+- **Memory**: Sv39, 4 KB pages, RAM at its own address. Static executables are
+  linked at 0x10000, so the low program window starts there and the high one is
+  at 200 GB. The first gigabyte, where QEMU keeps its clock, is mapped a second
+  time at 128 GB because programs occupy its low addresses.
+- **Firmware**: the timer and power-off go through SBI (`TIME`, `SRST`). The
+  timer is the only interrupt; devices are polled on the tick and the PLIC is
+  left alone.
+- **Console and clock**: `ns16550a`, polled, and the Goldfish clock.
+- **Registers**: `sscratch` is 0 while the kernel runs and its stack pointer
+  while a program does, which tells a trap where it came from. `tp` is the
+  per-CPU pointer in the kernel. The kernel is built without floating point,
+  except for the PNG decoder.
+- **Not there**: the full FreeDom (`freedom-gui`). Its own sandbox knows the
+  x86-64 and AArch64 call numbers only, and there is no script that builds its
+  libraries for RISC-V. `freedomui` is built when a riscv64 lexbor is given;
+  that has not been tried. The kernel side is ready: seccomp filters see
+  `AUDIT_ARCH_RISCV64`, and `pledge` and `unveil` work.
+
+### Programs on the ports
+`user.c` runs static Linux executables of the processor, unprivileged, started
+from the shell like any other command; `linux_sys.c` answers the asm-generic system
 calls (files, directories, terminal, memory, time, TCP/UDP sockets). A Debian
 arm64 `busybox-static` runs unmodified, including `wget`, `awk` and `ls`.
 
 - Two windows of the address space belong to the program: image and heap at
-  0x400000-0x8000000, mappings and stack at 300 GB. Pages are allocated on first
+  0x400000-0x8000000, mappings and stack at 300 GB (arm64; RISC-V above). Pages are allocated on first
   touch and all returned at exit.
-- A page is never writable and executable. Kernel memory has no EL0 permission.
+- A page is never writable and executable. Kernel memory has no program permission.
   A bad access ends the program (139), an illegal instruction 132, Ctrl+C 130.
 - `make arm64 ARM64_PROGRAMS=/path/to/busybox` adds executables to the image;
-  `progs/arm64/a64test.c` is always there and checks the environment from inside.
+  `progs/port/porttest.c` is always there and checks the environment from
+  inside, and `progs/port/portproc.c` checks fork, exec and threads through the
+  C library.
+- `pledge`, `unveil` and seccomp filters judge every call as on x86-64
+  (`philosophy.md`, `kernel.md`).
 
 ### Several programs at once
 `task.c` gives the programs turns on the one processor. `run x &`, `mrun`,
@@ -93,23 +146,21 @@ Linux's meaning for what the C library asks: `fork`, `vfork`/`posix_spawn` and
 - One graphics window at a time. Another program that asks for it ends with a
   message, unless the window's owner started it and waits for it.
 
-### Desktop programs on arm64
+### Desktop programs on the ports
 `kernel/syscalls_desktop.c` holds the display, input, clipboard, settings and
-directory calls for both architectures. A program reaches them through
-`progs/minios_call.h`, which adds `MINIOS_ARM64_CALL_BASE` to the number on
-arm64: Linux gives 200-291 another meaning there. The drawing buffers keep their
+directory calls for every architecture. A program reaches them through
+`progs/minios_call.h`, which adds `MINIOS_PORT_CALL_BASE` to the number on
+the ports: Linux gives 200-291 another meaning there. The drawing buffers keep their
 ABI addresses, as program memory with no execute permission.
 
-With the cross C library installed (Debian: `libc6-dev-arm64-cross` and
-`libgcc-*-dev-arm64-cross`) `make arm64` also builds and ships `settings`,
+With the cross C library installed a port also builds and ships `settings`,
 `vedit`, `file`, `paint`, `minicraft`, `lisp`, `lua`, `micropython` and DOOM
-(silent: there is no sound device; its WAD comes from the disk); with an arm64 `liblexbor_static.a`
+(silent: there is no sound device; its WAD comes from the disk); with `liblexbor_static.a`
 (`ARM64_LEXBOR`, `ARM64_LEXBOR_CFLAGS`) it adds `freedomui`, the light FreeDom
-over HTTP and HTTPS. `ARM64_SYSROOT` and `ARM64_GCC_DIR` move the paths. Without
-them the image is built without those programs. `tools/filter_menu.py` leaves
+over HTTP and HTTPS. `tools/filter_menu.py` leaves
 only programs that exist in the dock and the start menu.
 
-The full FreeDom (`freedom-gui`) needs cairo, curl, harfbuzz and others.
+On arm64 the full FreeDom (`freedom-gui`) can be built too. It needs cairo, curl, harfbuzz and others.
 `tools/arm64_deps.sh` fetches pinned Debian packages, checks their SHA-256 and
 builds the rest into `build/arm64-deps`, which `make arm64` then uses, also for
 libgcc and lexbor. It is FreeDom's own Makefile with another compiler;
@@ -125,27 +176,25 @@ it in ordinary memory, which the heap hands out: the first program big enough
 used to overwrite it, and devices looked up later were gone.
 
 While a program runs in the shell's place nobody waits for a key, so
-`arm64_desktop_turn` runs the desktop at the end of system calls, in waits and
+`port_desktop_turn` runs the desktop at the end of system calls, in waits and
 on timer interrupts. Otherwise the clock, dock and task buttons freeze.
 
 Nuklear memory is declared `NK_MINIOS_MEMORY`: an unaligned block draws an empty
 window, and only x86-64 compilers align a large array by themselves.
 
-Random numbers come from the processor (`RNDR`) or a virtio entropy device
+Random numbers come from the processor (arm64 `RNDR`) or a virtio entropy device
 (`-device virtio-rng-device`). Without either, `getrandom` fails and HTTPS is
 refused: guessable keys would look secure and not be.
-
-`make test-arm64` boots four machine variants and checks all of the above
-(`QEMU_ARM64` names the emulator).
 
 Limits today:
 - No signal handlers, no Ctrl+Z, and no dynamic linking. A signal sent to a
   program ends it unless Linux ignores it by default.
 - CPython and Quake 2 stay x86-64 only. x86-64 programs on the disk are refused
   with a message.
-- One CPU. The kernel is linked for RAM at 0x40000000 (QEMU `virt`); a board
-  with another map needs a relocatable image.
-- No PCI, so no NVMe or USB on Arm.
+- One CPU. The kernels are linked for the RAM of QEMU `virt` (0x40000000 on
+  arm64, 0x80000000 on RISC-V); a board with another map needs a relocatable
+  image.
+- No PCI, so no NVMe or USB.
 
 Architecture selectors: `headers/arch/{cpu_ops,port_io,platform,hal_io}.h` pick
 the port; neutral code includes those, never `arch/<arch>/` directly.
@@ -154,8 +203,9 @@ the port; neutral code includes those, never `arch/<arch>/` directly.
 1. Split `kernel/sched.c`, `kernel/exec.c`, `kernel/signal.c` and
    `kernel/mm/paging.c` into neutral logic and `arch/` primitives (context
    switch, trap frame, page-table format).
-2. An arm64 backend in miniGCC, and CPython on arm64.
-3. PCI over ECAM on arm64, which brings NVMe and xHCI with the drivers as they
+2. arm64 and RISC-V backends in miniGCC, and CPython on the ports.
+3. PCI over ECAM on the ports, which brings NVMe and xHCI with the drivers as they
    are (they use MMIO and `drivers/pci.h`).
-4. A relocatable arm64 image and a UEFI entry, for boards other than `virt`.
-5. RISC-V (boot, trap entry, Sv39, SBI timer) on the same selectors.
+4. Relocatable images and a UEFI entry, for boards other than `virt`.
+5. RISC-V on the same selectors: done. Next there: the full FreeDom, which needs
+   its sandbox taught the RISC-V call numbers, and more than one hart.

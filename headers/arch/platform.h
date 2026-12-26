@@ -5,6 +5,8 @@
 
 #if defined(__aarch64__)
 #include "arch/arm64/platform.h"
+#elif defined(__riscv)
+#include "arch/riscv64/platform.h"
 #else
 #include "arch/x86/platform.h"
 #endif

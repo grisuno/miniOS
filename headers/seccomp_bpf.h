@@ -48,6 +48,7 @@ typedef struct {
 
 #define SBPF_AUDIT_ARCH_X86_64 0xC000003Eu
 #define SBPF_AUDIT_ARCH_AARCH64 0xC00000B7u
+#define SBPF_AUDIT_ARCH_RISCV64 0xC00000F3u
 
 /* Classic BPF opcode fields. */
 #define SBPF_CLASS(c) ((c) & 0x07u)

@@ -131,6 +131,7 @@ static struct sigstate *sigstate_ensure_locked(proc_t *p) {
 void signal_notify_locked(proc_t *parent, int sig) {
     if (!parent || !parent->sigs || !signal_valid(sig)) return;
     parent->sigs->pending |= signal_bit(sig);
+    io_event_post();
 }
 
 /* Terminate the caller by sig through the normal exit path, so wait4
@@ -154,6 +155,7 @@ static void signal_stop_self(int sig) {
         proc_t *par = proc_get(cur->parent_pid);
         signal_notify_locked(par, LINUX_SIGCHLD);
         if (par && par->state == PROC_BLOCKED) par->state = PROC_READY;
+        wake_child_waiters_locked(cur->parent_pid);
     }
     cur->state = PROC_STOPPED;
     spin_unlock_irqrestore(&sched_lock, sflags);
@@ -191,6 +193,7 @@ int signal_send(int pid, int sig) {
             proc_t *par = proc_get(t->parent_pid);
             signal_notify_locked(par, LINUX_SIGCHLD);
             if (par && par->state == PROC_BLOCKED) par->state = PROC_READY;
+            wake_child_waiters_locked(t->parent_pid);
         }
     }
     st = t->sigs;
@@ -202,13 +205,17 @@ int signal_send(int pid, int sig) {
         if (st) {
             st->pending |= signal_bit(sig);
             queued = 1;
+            if (t->state == PROC_BLOCKED && t->wait_child) t->state = PROC_READY;
         } else {
             spin_unlock(&sched_lock);
             return SIGSTATE_ENOMEM;
         }
     }
     spin_unlock(&sched_lock);
-    if (queued) return 0;
+    if (queued) {
+        io_event_post();
+        return 0;
+    }
     if (sig == LINUX_SIGKILL || action == SIGDEF_TERM || action == SIGDEF_CORE)
         return do_kill_code(pid, -sig) == 0 ? 0 : SIGSTATE_ESRCH;
     return 0;
@@ -240,19 +247,22 @@ int signal_send_pgrp(int pgid, int sig) {
  * pending, unblocked one that will have an effect (a user handler, or a
  * default terminate/stop). A default-ignored pending signal (SIGCHLD) is
  * consumed at the syscall return without interrupting the wait. */
-int signal_pending_current(void) {
-    proc_t *cur = proc_get(current_pid);
+int signal_pending_locked(const proc_t *cur) {
+    uint64_t handler;
     int sig;
     if (!cur || !cur->sigs) return 0;
-    spin_lock(&sched_lock);
     sig = signal_next_pending(cur->sigs->pending, cur->sigs->blocked);
-    if (sig) {
-        uint64_t handler = cur->sigs->shared->handler[sig];
-        if (handler == LINUX_SIG_IGN
-            || (handler == LINUX_SIG_DFL
-                && signal_default_action(sig) == SIGDEF_IGNORE))
-            sig = 0;
-    }
+    if (!sig) return 0;
+    handler = cur->sigs->shared->handler[sig];
+    if (handler == LINUX_SIG_IGN) return 0;
+    if (handler == LINUX_SIG_DFL && signal_default_action(sig) == SIGDEF_IGNORE) return 0;
+    return sig;
+}
+
+int signal_pending_current(void) {
+    int sig;
+    spin_lock(&sched_lock);
+    sig = signal_pending_locked(proc_get(current_pid));
     spin_unlock(&sched_lock);
     return sig;
 }

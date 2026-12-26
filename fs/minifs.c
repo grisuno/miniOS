@@ -12,6 +12,20 @@
 #include "ide.h"
 #include "lz4_kernel.h"
 #include "pcache.h"
+
+/* Bumped by every write, truncate and unlink. Inodes sharing a counter only
+ * cost an extra reload of a program that did not change. */
+#define CONTENT_VERSIONS 256U
+static unsigned content_version[CONTENT_VERSIONS];
+
+unsigned minifs_content_version(int ino) {
+    return __atomic_load_n(&content_version[(unsigned)ino % CONTENT_VERSIONS], __ATOMIC_ACQUIRE);
+}
+
+static void content_changed(int ino) {
+    __atomic_fetch_add(&content_version[(unsigned)ino % CONTENT_VERSIONS], 1U, __ATOMIC_RELEASE);
+}
+
 #define DE_NAME(de) ((const char *)((de) + 1))
 #define DE_NAME_W(de) ((char *)((de) + 1))
 
@@ -1138,6 +1152,7 @@ int minifs_unlink(const char *path) {
     fs_write_inode((unsigned int)ino, &inode);
     minifs_free_inode(ino);
     pcache_invalidate_ino(ino);
+    content_changed(ino);
 
     char parent_buf[RAMDISK_FNAME_LEN];
     char *name_start;
@@ -1447,6 +1462,7 @@ int minifs_write(int inode_num, const void *buf, unsigned int offset,
     int rc;
     if (!blkbuf) return -1;
     if (fs_read_inode((unsigned int)inode_num, &inode) < 0) { kfree(blkbuf); return -1; }
+    content_changed(inode_num);
     while (done < len) {
         unsigned int logblk = (offset + done) / MINIFS_BLOCK_SIZE;
         unsigned int blkoff = (offset + done) % MINIFS_BLOCK_SIZE;
@@ -1481,6 +1497,7 @@ int minifs_write(int inode_num, const void *buf, unsigned int offset,
     inode.mtime = 0;
     fs_write_inode((unsigned int)inode_num, &inode);
     rc = (int)done;
+    content_changed(inode_num);
     kfree(blkbuf);
     return rc;
 }
@@ -1536,6 +1553,7 @@ int minifs_truncate(int inode_num, unsigned int new_size) {
     inode.size = new_size;
     if (fs_write_inode((unsigned int)inode_num, &inode) < 0) return -1;
     pcache_invalidate_ino((int)inode_num);
+    content_changed((int)inode_num);
     return 0;
 }
 

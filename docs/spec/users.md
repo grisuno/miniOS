@@ -61,6 +61,11 @@ Privileged means `euid == 0`. A call succeeds with 0 or fails with
   `uint32_t` values through `SANITIZE_*` and answer `-EFAULT` on a bad
   pointer.
 
+## Beside credentials: pledge and unveil
+Owner and mode say what a user may do; a program can give up more than that with
+`pledge` and `unveil` (`philosophy.md`). Both are checked for root too, the path
+check before the owner check, so neither ever grants what a mode denies.
+
 ## VFS enforcement (landed for MiniFS)
 
 - Every MiniFS inode records `uid`, `gid` and mode (`gid` lives in the

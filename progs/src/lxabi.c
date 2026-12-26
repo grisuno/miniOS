@@ -58,6 +58,10 @@
 #define LXABI_MKDIR_FILE       "/tmp/lxabi_dir/probe.txt"
 #define LXABI_CLOSE_RANGE_NR   436
 #define LXABI_PAGE             4096
+#define LXABI_THREAD_HEAP      (1024 * 1024)
+#define LXABI_THREAD_FILL      0x5a
+#define LXABI_PROC_BUF         4096
+#define LXABI_MANY_FDS         48
 #define LXABI_COW_WORD         4
 
 static int failures;
@@ -786,7 +790,119 @@ static void check_getdents64(void) {
     }
 }
 
-int main(void) {
+static pid_t thread_child;
+static int thread_wait_live;
+static int thread_wait_status;
+static pid_t thread_wait_pid;
+
+/* waitpid from a thread that is not the one that forked. */
+static void *foreign_waiter(void *arg) {
+    int st = 0;
+    (void)arg;
+    thread_wait_live = waitpid(thread_child, &st, WNOHANG) == 0;
+    kill(thread_child, SIGTERM);
+    thread_wait_pid = waitpid(thread_child, &st, 0);
+    thread_wait_status = st;
+    return NULL;
+}
+
+/* fork from a thread, with heap memory the child must find intact. */
+static void *forking_thread(void *arg) {
+    int st = 0;
+    char *mark = malloc(LXABI_THREAD_HEAP);
+    pid_t pid;
+    (void)arg;
+    if (!mark) return (void *)"malloc failed";
+    memset(mark, LXABI_THREAD_FILL, LXABI_THREAD_HEAP);
+    pid = fork();
+    if (pid < 0) return (void *)"fork refused in a thread";
+    if (pid == 0) {
+        char *more = malloc(LXABI_THREAD_HEAP);
+        int good = more && mark[LXABI_THREAD_HEAP - 1] == LXABI_THREAD_FILL &&
+                   getppid() == main_pid;
+        if (more) memset(more, 0, LXABI_THREAD_HEAP);
+        _exit(good && mark[0] == LXABI_THREAD_FILL ? LXABI_GROUP_EXIT_CODE : LXABI_CHILD_BAD);
+    }
+    if (waitpid(pid, &st, 0) != pid) return (void *)"waitpid did not return the child";
+    free(mark);
+    return WIFEXITED(st) && WEXITSTATUS(st) == LXABI_GROUP_EXIT_CODE ? NULL :
+           (void *)"child saw damaged memory or a wrong parent";
+}
+
+/* Children belong to the process: any thread may fork, probe and reap. */
+static void check_thread_children(void) {
+    pthread_t t;
+    void *why = (void *)"pthread_create failed";
+    thread_child = fork();
+    if (thread_child == 0) {
+        for (;;) pause();
+    }
+    if (thread_child > 0 && pthread_create(&t, NULL, foreign_waiter, NULL) == 0)
+        pthread_join(t, NULL);
+    report("wait-from-sibling-thread", thread_child > 0 && thread_wait_live,
+           "waitpid in another thread denied a live child");
+    report("reap-from-sibling-thread", thread_child > 0 && thread_wait_pid == thread_child &&
+           WIFSIGNALED(thread_wait_status) && WTERMSIG(thread_wait_status) == SIGTERM,
+           "another thread could not reap the child");
+    if (pthread_create(&t, NULL, forking_thread, NULL) == 0) pthread_join(t, &why);
+    report("fork-from-thread", why == NULL, why ? (const char *)why : "");
+}
+
+/* Read a whole /proc file; -1 when it cannot be opened. */
+static long read_proc(const char *path, char *buf, size_t cap) {
+    long n, got = 0;
+    int fd = open(path, O_RDONLY);
+    if (fd < 0) return -1;
+    while (got < (long)cap - 1 && (n = read(fd, buf + got, cap - 1 - (size_t)got)) > 0) got += n;
+    close(fd);
+    buf[got] = 0;
+    return got;
+}
+
+/* The /proc files Linux programs read at startup (docs/spec/kernel.md). */
+static void check_procfs(const char *argv0) {
+    static char buf[LXABI_PROC_BUF];
+    pthread_attr_t attr;
+    void *stack = NULL;
+    size_t size = 0;
+    char *here = (char *)&attr;
+    long n = read_proc("/proc/self/cmdline", buf, sizeof buf);
+    report("proc-self-cmdline", n == (long)strlen(argv0) + 1 && strcmp(buf, argv0) == 0,
+           n < 0 ? "cannot open" : "not argv joined by NULs");
+    n = read_proc("/proc/meminfo", buf, sizeof buf);
+    report("proc-meminfo", n > 0 && strncmp(buf, "MemTotal:", 9) == 0, "no MemTotal line");
+    n = read_proc("/proc/self/status", buf, sizeof buf);
+    report("proc-self-status", n > 0 && strstr(buf, "\nPid:\t") != NULL, "no Pid line");
+    int found = pthread_getattr_np(pthread_self(), &attr) == 0 &&
+                pthread_attr_getstack(&attr, &stack, &size) == 0;
+    report("proc-self-maps-stack", found && here >= (char *)stack && here < (char *)stack + size,
+           "glibc cannot find the main stack in /proc/self/maps");
+    errno = 0;
+    report("proc-read-only", open("/proc/meminfo", O_WRONLY) < 0 && errno == EACCES,
+           "a write open was not refused with EACCES");
+    errno = 0;
+    report("proc-unknown-name", open("/proc/self/nothing", O_RDONLY) < 0 && errno == ENOENT,
+           "an unknown name was not refused with ENOENT");
+}
+
+/* A browser holds more descriptors than the historical 32. */
+static void check_many_fds(void) {
+    int fds[LXABI_MANY_FDS];
+    int n = 0, i;
+    while (n < LXABI_MANY_FDS && (fds[n] = eventfd(0, EFD_CLOEXEC)) >= 0) n++;
+    int high = n == LXABI_MANY_FDS && fcntl(fds[n - 1], F_GETFD) == FD_CLOEXEC;
+    report("many-descriptors", high, "fewer than 48 descriptors, or close-on-exec lost");
+    if (n == LXABI_MANY_FDS) {
+        close(fds[n - 1]);
+        dup2(fds[0], fds[n - 2]);
+        report("close-keeps-neighbours", fcntl(fds[n - 3], F_GETFD) == FD_CLOEXEC &&
+               fcntl(fds[0], F_GETFD) == FD_CLOEXEC, "closing one descriptor changed another's close-on-exec");
+    }
+    for (i = 0; i < n; i++) close(fds[i]);
+}
+
+int main(int argc, char **argv) {
+    (void)argc;
     main_pid = getpid();
     check_time();
     check_fork_registers();
@@ -809,6 +925,9 @@ int main(void) {
     check_condvar();
     check_detached_reaped();
     check_fatal_signals();
+    check_thread_children();
+    check_procfs(argv[0]);
+    check_many_fds();
     check_sleep();
     check_limits();
     if (failures == 0) {

@@ -151,6 +151,13 @@ typedef struct {
      * signals to the foreground group. */
     int         pgid;
     int         sid;
+    /* 1 while asleep in wait4: a child of the thread group ending wakes
+     * the slot, whichever thread forked it. */
+    int         wait_child;
+    /* What a parked slot waits for (NAP_*), 0 when it does not nap. */
+    int         nap;
+    /* Inside idle_rest: runnable, with nothing to do (IDLE_*, sched.c). */
+    int         resting;
 } proc_t;
 /* Single source of truth for the PCB footprint (review fix for the
  * 0a92118 imulq drift): the syscall_entry trampoline in
@@ -161,7 +168,24 @@ typedef struct {
  * macros' values automatically on rebuild -- no asm hunt. procs[] itself
  * is a static 64-entry .bss array (~25 KB at 400 B/entry), far below the
  * USER_LOAD_BASE budget enforced by `make check-size`. */
-#define PROC_T_SIZE 488
+#define PROC_T_SIZE 504
+void wake_child_waiters_locked(int parent);
+/* Waiting without spinning (docs/spec/smp-sched.md, "Naps"): read the
+ * sequence, test the condition, then nap on that sequence. An event posted
+ * in between makes the nap return at once; every nap also ends at the next
+ * timer tick, so a condition nobody posts is only noticed later. */
+#define NAP_IO   1
+#define NAP_TIME 2
+unsigned io_event_seq(void);
+void io_event_post(void);
+void io_event_nap(unsigned seq);
+/* Sleep to the next timer tick, whatever is posted meanwhile. */
+void tick_nap(void);
+/* One round of a loop that waits and must keep polling: let a ready process
+ * run or, when every other one waits too, halt the processor to the next
+ * interrupt. pending (may be null) is asked with interrupts off just before
+ * halting; true skips the halt. Returns 1 when it halted. */
+int idle_rest(int (*pending)(void));
 /* Per-process fd-view lifecycle (owned by kernel/syscalls.c, where
  * fd_lock lives): share bumps the view ref for a thread, copy forks a
  * private view with one KFILE ref per live entry (0 on OOM), release
@@ -452,6 +476,8 @@ long     do_fork_ex(uint64_t set_tid, uint64_t clear_tid);
 long     do_linux_clone(unsigned long flags, unsigned long newsp, unsigned long ptid,
                         unsigned long ctid, unsigned long tls);
 void     do_group_exit(int code);
+/* First thread of pid's process; a slot that is no thread answers itself. */
+int      proc_group_of(int pid);
 void     mm_view_claim_current(void);
 int      do_kill_code(int pid, int code);
 /* Signals (kernel/signal.c): lifecycle of the per-process state and the
@@ -463,6 +489,8 @@ void     sigstate_exec(struct sigstate *st);
 int      signal_send(int pid, int sig);
 int      signal_send_pgrp(int pgid, int sig);
 int      signal_pending_current(void);
+/* The same question for a slot whose sched_lock the caller holds. */
+int      signal_pending_locked(const proc_t *p);
 void     signal_notify_locked(proc_t *parent, int sig);
 void     signal_deliver_at_return(void);
 long     sys_linux_sigaction(long a1, long a2, long a3, long a4, long a5, long a6);

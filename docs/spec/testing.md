@@ -211,6 +211,8 @@ per point and `lx<name>: all ok`:
   `gcc -static -O2 -Wall -Wextra -Werror progs/src/lxabi.c -lpthread`.
 - `bin/lxsecc` (`mrun`): seccomp-bpf, prctl, `/proc/self/exe`
   (docs/spec/kernel.md).
+- `bin/bsdsec` (`mrun`): pledge and unveil, 23 checks each in a child of its
+  own (docs/spec/philosophy.md). Not a Linux program: the calls are native.
 - `bin/lxnet <ip> <port>` against `tools/test_net_fixture.py`: the socket
   ABI (docs/spec/network.md); `lxnet --dial <host> <port>` resolves through
   glibc and dials like libcurl.
@@ -222,6 +224,37 @@ When a ring-3 program misbehaves, `sclog <pid>` prints its last syscalls
 from the kernel flight recorder (live or exited) without the timing change
 `trace` causes, and `ps` shows the exit code of finished processes. A ring-3
 crash dump carries the same log plus a census of every kernel stack slot.
+
+### Other processors (`tools/test_port.py arm64|riscv64`)
+Boots `<port>.img` on four QEMU `virt` variants with `os.img` behind a throwaway overlay
+and checks, on each: boot, display, disk, network and clock; the self tests
+`porttest` and `portproc`; `bsdsec`; programs that misbehave; background jobs and
+Ctrl+C; that all program memory comes back; the desktop applications' self tests;
+Lisp, Lua, MicroPython and DOOM; ping and power-off. `--only TEXT` picks the
+machines whose name contains it. `QEMU_ARM64` and `QEMU_RISCV64` name the
+emulators. An absent emulator, or a program not built for lack of a cross C
+library, is printed as `SKIP`: read the output, exit 0 alone proves nothing then.
+
+### Where the kernel spends its time (`tools/profile_guest.py`)
+`tools/profile_guest.py idle|drag|type|scroll` runs one desktop scenario under KVM
+and samples the instruction pointer through the QEMU monitor, so the kernel is
+neither changed nor slowed. It prints the share of each kernel function, of
+programs and of the halted processor.
+
+### Idle and profiling (KVM)
+- `tools/test_idle.py`: a guest with nothing to do must halt. It fails above 15%
+  of a host processor, and also times how soon a halted prompt answers.
+- `tools/profile_guest.py idle|drag|type|scroll`: samples the guest's
+  instruction pointer over QMP and prints where the time goes by function.
+
+### Heap guard (`make KHEAP_GUARD=1`)
+A debug build of the kernel heap: every block carries its size and owner, marks
+at both ends and a table slot; after each system call all live blocks are looked
+over, and freed ones wait in quarantine under a pattern. The first damage prints
+`KHEAP_GUARD: <what>: at .. block .. owner .. freed by ..` on the serial line
+(for a damaged live block the last field is the system call number); look the
+owner up with `addr2line -e kernel.elf`. Build it with
+`rm -f mm.o syscalls.o && make KHEAP_GUARD=1` and rebuild both without it after.
 
 ### Performance and audio diagnostics (`perf`, `sbtone`, `sb16`)
 
@@ -374,7 +407,8 @@ python3 tools/test_gui_icon_cwd.py  # QMP pixel proof: dock launch ignores shell
 python3 tools/test_gui_fashion.py  # QMP pixel proof: one cursor, stable frames, ESC quit
 python3 tools/test_gui_term.py  # QMP pixel proof: a busy program leaves its last lines on screen and the clock running
 python3 tools/test_gui_gfxview.py  # QMP pixel proof: fullscreen DOOM, Alt+Enter, tile, minimize, close
-python3 tools/test_gui_freedom.py  # QMP pixel proof: foreground run (pointer follows, no dead arrow, Ctrl+C), typing, clipboard, menu click
+python3 tools/test_gui_freedom.py  # QMP pixel proof: foreground run (pointer follows, no dead arrow, Ctrl+C), typing, clipboard, F11 in and out, menu click
+python3 tools/test_gui_freedom_page.py  # QMP pixel proof: pages render in the confined tab worker
 ./tools/test_codecs.sh   # lzss/lz4/aes roundtrips (pass=3)
 ./tools/mutate.sh    # every mutant killed (BDD + host TLS + host VMA + host Lisp suites)
 make test-tls       # host-side crypto + full-handshake suite green
@@ -398,6 +432,8 @@ make test-doomedit   # doom PWAD writer + C/Python roundtrip green
 make test-theme      # shared Nuklear theme suite green
 make test-wm         # WM geometry + event translator suite green
 make test-fx         # DOOM-melt column contract suite green
+make arm64 riscv64 test-fdt      # both ports build; device tree reader vs hostile blobs
+make test-arm64 test-riscv64     # four QEMU machines each (SKIP without the emulator)
 python3 -m unittest -v mcp/test_minios_mcp.py   # unit + QEMU BDD green
 mcp/mutate_mcp.sh                                # every MCP mutant killed
 ```

@@ -2,6 +2,8 @@
 #include "minifs.h"
 #include "perm.h"
 #include "pty.h"
+#include "procfs.h"
+#include "sched.h"
 
 /* ================================================================
  *  KFILE — Buffered file I/O over ramdisk and MiniFS
@@ -178,6 +180,7 @@ long kevent_read(KFILE *f, unsigned long long *out) {
         rc = 0;
     }
     fs_drop(flags);
+    if (rc == 0) io_event_post();
     return rc;
 }
 
@@ -194,6 +197,7 @@ long kevent_write(KFILE *f, unsigned long long v) {
         rc = 0;
     }
     fs_drop(flags);
+    if (rc == 0) io_event_post();
     return rc;
 }
 
@@ -270,6 +274,8 @@ KFILE *kfopen(const char *path, const char *mode) {
     KFILE *f = 0;
     if (!path || !mode || !mode[0]) { kerrno = EINVAL; return 0; }
     if (pty_kfopen(path, &f))
+        return f;
+    if (procfs_kfopen(path, mode[0] == 'r', &f))
         return f;
     if (kstrlen(path) >= RAMDISK_FNAME_LEN) { kerrno = ENAMETOOLONG; return 0; }
     if (!fs_resolve(path, resolved, sizeof(resolved))) { kerrno = ENOENT; return 0; }
@@ -480,6 +486,11 @@ int kfclose(KFILE *f) {
     int rc = 0;
     irqflags_t flags;
     if (!f) return 0;
+    if (f->text) {
+        kfree(f->text);
+        kfree(f);
+        return 0;
+    }
     if (f->is_console) {
         if (f->wbuf) kfree(f->wbuf);
         kfree(f);
@@ -511,6 +522,7 @@ int kfclose(KFILE *f) {
             if (f->pring_ref) kfree(f->pring_ref);
         }
         fs_drop(flags);
+        io_event_post();
         kfree(f);
         return 0;
     }
@@ -533,6 +545,8 @@ int kfgetc(KFILE *f) {
         if (c == '\r') c = '\n';
         return c;
     }
+    if (f->text)
+        return f->pos < f->text_len ? (int)(unsigned char)f->text[f->pos++] : EOF;
     if (f->is_pty) {
         unsigned char c = 0;
         return pty_read(f, &c, 1) == 1 ? (int)c : EOF;
@@ -548,6 +562,7 @@ int kfgetc(KFILE *f) {
         fs_drop(flags);
         if (n == PIPE_EMPTY) return EOF;
         if (n <= 0) return EOF;
+        io_event_post();
         return c;
     }
     if (f->minifs_ino >= 0) {
@@ -606,6 +621,12 @@ unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f) {
     }
     if (f->is_pty)
         return pty_read(f, ptr, total) / size;
+    if (f->text) {
+        if (total > f->text_len - f->pos) total = f->text_len - f->pos;
+        kmemcpy(ptr, f->text + f->pos, total);
+        f->pos += (unsigned)total;
+        return total / size;
+    }
     if (f->is_pipe) {
         /* Read end drains, write end reads nothing. Empty with the
          * writer open is EAGAIN-style (0 items, not EOF): the caller
@@ -619,6 +640,7 @@ unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f) {
         fs_drop(flags);
         if (n == PIPE_EMPTY) return 0;
         if (n <= 0) return 0;
+        io_event_post();
         return (unsigned long)n / size;
     }
     fs_take(&flags);
@@ -673,6 +695,7 @@ unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFIL
             }
             fs_drop(flags);
         }
+        if (wrote) io_event_post();
         return wrote / size;
     }
     if (f->mode != 1 && f->mode != 2) { kerrno = EBADF; return 0; }
@@ -717,7 +740,7 @@ int kfseek(KFILE *f, long offset, int whence) {
         kerrno = EIO;
         return -1;
     }
-    unsigned filesize = f->minifs_ino >= 0 ? f->minifs_size : (f->rf ? f->rf->size : 0);
+    unsigned filesize = f->text ? f->text_len : f->minifs_ino >= 0 ? f->minifs_size : (f->rf ? f->rf->size : 0);
     unsigned base;
     if (whence == 0) base = 0;
     else if (whence == 1) base = f->pos;

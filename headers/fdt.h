@@ -26,6 +26,10 @@ int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth,
 int fdt_find_memory(const void *blob, unsigned reg_index,
                     unsigned long *base, unsigned long *size);
 
+/** Docstring: The first property of this name anywhere in the tree that is one
+ * 32-bit number. Returns 1 and fills value, or 0. */
+int fdt_first_cell(const void *blob, const char *name, unsigned *value);
+
 /** Docstring: Copy /chosen/bootargs, always terminated. Returns its length,
  * 0 when absent. */
 unsigned fdt_bootargs(const void *blob, char *out, unsigned cap);

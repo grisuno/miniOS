@@ -7,6 +7,7 @@
  */
 #include "kernel.h"
 #include "sched.h"
+#include "pledge.h"
 #include "minifs.h"
 #include "net.h"
 #include "vga_fb.h"
@@ -370,6 +371,10 @@ long sys_minios_dir_list(long a1, long a2, long a3, long a4, long a5, long a6) {
     cap = (unsigned long)a3;
     SANITIZE_RANGE(a2, cap);
     if (!fs_resolve((const char *)a1, resolved, sizeof(resolved))) return -36;
+    {
+        long veiled = unveil_check(resolved, UNVEIL_R);
+        if (veiled) return veiled;
+    }
     {
         unsigned len = (unsigned)kstrlen(resolved);
         if (len + 2 >= sizeof(dir)) return -36;

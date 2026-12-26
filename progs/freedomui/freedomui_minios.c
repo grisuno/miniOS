@@ -28,6 +28,7 @@
  */
 #include "minios_abi.h"
 #include "minios_call.h"
+#include "bsdsec.h"
 #include "nk_palette.h"
 #include "ps2_keymap.h"
 
@@ -1186,6 +1187,12 @@ int main(int argc, char **argv) {
     if (argc > qi && argv[qi][0] == '-' && argv[qi][1] == '-') {
         printf("freedomui: unknown flag %s\nusage: freedomui [--once] [address]\n", argv[qi]);
         return 2;
+    }
+    /* Pages come from strangers and are parsed in this process, so it keeps
+     * the network and its window and gives up every file. */
+    if (pledge("stdio inet dns video", 0) != 0) {
+        printf("freedomui: pledge refused\n");
+        return 1;
     }
     freedomui_sys_vga_mode(1L);
     freedomui_sys_kbd_raw(1L);

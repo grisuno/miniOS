@@ -50,11 +50,10 @@
 #include "ktime.h"
 #include "randmix.h"
 #include "proc_sec.h"
+#include "pledge.h"
 #include "tlb.h"
 
 /* ---- Per-process file-descriptor views (open/read/write/close) -------- */
-
-#define KFD_MAX 32
 
 /* Root view for the shell and every pid without its own (pid 0, AP
  * idle): .bss-zeroed entries, never freed, so NULL proc->kfd and an
@@ -203,7 +202,7 @@ void kfd_view_cloexec(void) {
     irqflags_t flags;
     kfd_view_t *v = kfd_view_current();
     KFILE *drop[KFD_MAX];
-    unsigned mask;
+    uint64_t mask;
     int i, ndrop = 0;
     proc_t *cp = (current_pid >= 0 && current_pid < MAX_PROCS)
         ? &procs[current_pid] : 0;
@@ -211,14 +210,14 @@ void kfd_view_cloexec(void) {
     mask = v->cloexec;
     v->cloexec = 0;
     for (i = 0; i < KFD_MAX && mask; i++) {
-        if ((mask & (1u << (unsigned)i)) && v->f[i]) {
+        if ((mask & (1ULL << (unsigned)i)) && v->f[i]) {
             KFILE *f = v->f[i];
             v->f[i] = 0;
             f->ref--;
             if (f->ref <= 0 && ndrop < KFD_MAX) drop[ndrop++] = f;
             if (cp && cp->open_files > 0) cp->open_files--;
         }
-        mask &= ~(1u << (unsigned)i);
+        mask &= ~(1ULL << (unsigned)i);
     }
     spin_unlock_irqrestore(&fd_lock, flags);
     for (i = 0; i < ndrop; i++) kfclose(drop[i]);
@@ -604,6 +603,24 @@ static long sys_minios_login(long a1, long a2, long a3, long a4, long a5, long a
     return 0;
 }
 
+static long sys_minios_pledge(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    return sys_pledge(a1, a2);
+}
+
+static long sys_minios_unveil(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    return sys_unveil(a1, a2);
+}
+
+/* A program's path to the kernel's name, checked against what the program
+ * unveiled. Every handler that opens, looks at or changes a path by name
+ * passes here with what it is about to do. */
+static long path_for(const char *path, char *out, unsigned want) {
+    if (!fs_resolve(path, out, RAMDISK_FNAME_LEN)) return -36;
+    return unveil_check(out, want);
+}
+
 static const minios_syscall_entry_t minios_syscall_table[MINIOS_SYSCALL_COUNT] = {
     [MINIOS_SYS_DNS - MINIOS_SYSCALL_BASE]         = { sys_minios_dns,         "dns" },
     [MINIOS_SYS_TLS_HANDSHAKE - MINIOS_SYSCALL_BASE] = { sys_linux_time, "time" },
@@ -653,6 +670,8 @@ static const minios_syscall_entry_t minios_syscall_table[MINIOS_SYSCALL_COUNT] =
     [MINIOS_SYS_MINFO - MINIOS_SYSCALL_BASE] = { sys_minios_minfo, "minfo" },
     [MINIOS_SYS_LOGIN - MINIOS_SYSCALL_BASE] = { sys_minios_login, "login" },
     [MINIOS_SYS_SETTING - MINIOS_SYSCALL_BASE] = { sys_minios_setting, "setting" },
+    [MINIOS_SYS_PLEDGE - MINIOS_SYSCALL_BASE] = { sys_minios_pledge, "pledge" },
+    [MINIOS_SYS_UNVEIL - MINIOS_SYSCALL_BASE] = { sys_minios_unveil, "unveil" },
 };
 
 struct kiovec { const char *iov_base; unsigned long iov_len; };
@@ -858,7 +877,7 @@ static long kfd_install(KFILE *f, int cloexec) {
         return -24;
     }
     v->f[fd] = f;
-    if (cloexec) v->cloexec |= (1u << (unsigned)fd);
+    if (cloexec) v->cloexec |= (1ULL << (unsigned)fd);
     spin_unlock_irqrestore(&fd_lock, flags_irq);
     {
         proc_t *op = (current_pid >= 0 && current_pid < MAX_PROCS) ? &procs[current_pid] : 0;
@@ -867,9 +886,18 @@ static long kfd_install(KFILE *f, int cloexec) {
     return fd;
 }
 
+/* What an open does to its path, in unveil's terms. */
+static unsigned open_wants(long flags) {
+    unsigned want = (flags & 3) != 1 ? UNVEIL_R : 0;
+    if (flags & 3) want |= UNVEIL_W;
+    if (flags & 0x40) want |= UNVEIL_C;
+    return want;
+}
+
 /* Trusted core: `path` is already a kernel string (syscall argument that
  * passed SANITIZE_STR, or an *at(2) join built in kernel memory). */
 static long do_open_kpath(const char *path, long flags) {
+    char resolved[RAMDISK_FNAME_LEN];
     int cloexec = (flags & 0x80000) ? 1 : 0;
     {
         proc_t *op = (current_pid >= 0 && current_pid < MAX_PROCS) ? &procs[current_pid] : 0;
@@ -879,9 +907,10 @@ static long do_open_kpath(const char *path, long flags) {
     /* Directories open read-only as a listing handle for getdents64
      * (opendir's exact sequence: open, fstat must say S_IFDIR). A write
      * intent on a directory still fails EISDIR through kfopen. */
+    long rc = path_for(path, resolved, open_wants(flags));
+    if (rc) return rc;
     if (!(flags & (1 | 2 | 0x40))) {
-        char resolved[RAMDISK_FNAME_LEN];
-        if (fs_resolve(path, resolved, sizeof(resolved)) && fs_is_dir(resolved)) {
+        if (fs_is_dir(resolved)) {
             KFILE *d = kfopen_dir(resolved);
             if (!d) return -2;
             return kfd_install(d, cloexec);
@@ -991,8 +1020,8 @@ static long kfd_claim_from(KFILE *f, long minfd, int cloexec) {
         return -24;
     }
     v->f[fd] = f;
-    if (cloexec) v->cloexec |= (1u << (unsigned)fd);
-    else v->cloexec &= ~(1u << (unsigned)fd);
+    if (cloexec) v->cloexec |= (1ULL << (unsigned)fd);
+    else v->cloexec &= ~(1ULL << (unsigned)fd);
     spin_unlock_irqrestore(&fd_lock, flags_irq);
     {
         proc_t *op = (current_pid >= 0 && current_pid < MAX_PROCS) ? &procs[current_pid] : 0;
@@ -1064,7 +1093,7 @@ static int kfd_cloexec_get(long fd) {
     kfd_view_t *v = kfd_view_current();
     int on;
     spin_lock_irqsave(&fd_lock, &flags_irq);
-    on = (v->cloexec & (1u << (unsigned)fd)) ? 1 : 0;
+    on = (v->cloexec & (1ULL << (unsigned)fd)) ? 1 : 0;
     spin_unlock_irqrestore(&fd_lock, flags_irq);
     return on;
 }
@@ -1073,8 +1102,8 @@ static void kfd_cloexec_set(long fd, int on) {
     irqflags_t flags_irq;
     kfd_view_t *v = kfd_view_current();
     spin_lock_irqsave(&fd_lock, &flags_irq);
-    if (on) v->cloexec |= (1u << (unsigned)fd);
-    else v->cloexec &= ~(1u << (unsigned)fd);
+    if (on) v->cloexec |= (1ULL << (unsigned)fd);
+    else v->cloexec &= ~(1ULL << (unsigned)fd);
     spin_unlock_irqrestore(&fd_lock, flags_irq);
 }
 
@@ -1153,7 +1182,7 @@ static long sys_linux_close_range(long a1, long a2, long a3, long a4, long a5, l
         kfd_view_t *v = kfd_view_current();
         spin_lock_irqsave(&fd_lock, &flags_irq);
         for (fd = lo; fd <= hi && fd < KFD_MAX; fd++)
-            if (v->f[fd]) v->cloexec |= (1u << (unsigned)fd);
+            if (v->f[fd]) v->cloexec |= (1ULL << (unsigned)fd);
         spin_unlock_irqrestore(&fd_lock, flags_irq);
         return 0;
     }
@@ -1245,7 +1274,7 @@ static long sys_linux_dup2(long a1, long a2, long a3, long a4, long a5, long a6)
     spin_lock_irqsave(&fd_lock, &flags_irq);
     old = v->f[(int)a2];
     v->f[(int)a2] = f;
-    v->cloexec &= ~(1u << (unsigned)a2);
+    v->cloexec &= ~(1UL << (unsigned)a2);
     spin_unlock_irqrestore(&fd_lock, flags_irq);
     if (old) kfd_put(old);
     return a2;
@@ -1262,7 +1291,7 @@ static long sys_linux_close(long a1, long a2, long a3, long a4, long a5, long a6
         if (a1 >= 0 && a1 < KFD_MAX && v->f[a1]) {
             f = v->f[a1];
             v->f[a1] = 0;
-            v->cloexec &= ~(1u << (unsigned)a1);
+            v->cloexec &= ~(1UL << (unsigned)a1);
         }
         spin_unlock_irqrestore(&fd_lock, flags_irq);
         if (f) {
@@ -1990,6 +2019,7 @@ static int kfile_readable_bytes(KFILE *f) {
         if (kpipe_state(f, &avail, 0, 0, 0) != 0) return 0;
         return (int)avail;
     }
+    if (f->text) return (int)(f->text_len - f->pos);
     if (f->rf) return f->pos < f->rf->size ? (int)(f->rf->size - f->pos) : 0;
     if (f->minifs_ino >= 0) return f->pos < f->minifs_size ? (int)(f->minifs_size - f->pos) : 0;
     return 0;
@@ -2056,7 +2086,8 @@ static long sys_linux_ioctl(long a1, long a2, long a3, long a4, long a5, long a6
  * from the recorded owner and mode. */
 static long access_kpath(const char *path, long want) {
     char resolved[RAMDISK_FNAME_LEN];
-    if (!fs_resolve(path, resolved, sizeof(resolved))) return -2;
+    long rc = path_for(path, resolved, 0);
+    if (rc) return rc;
     if (ramdisk_open(resolved)) return (want & PERM_W) ? -1 : 0;
     if (minifs_is_mounted()) {
         int ino = minifs_resolve_path(resolved);
@@ -2241,11 +2272,15 @@ static long linux_timespec_us(long ts) {
 /* Wait, yielding, until the clock read by now() reaches deadline_us. No
  * signal handlers exist, so nothing interrupts the wait: rem is never
  * written (Linux writes it only on EINTR). */
+/* One period of the 100 Hz timer that ends a tick_nap. */
+#define NAP_TICK_US 10000UL
+
 /* Sleep until the deadline; 1 when a pending signal cut it short. */
 static int linux_sleep_until(unsigned long (*now)(void), unsigned long deadline_us) {
     while (now() < deadline_us) {
         if (signal_pending_current()) return 1;
-        yield();
+        if (deadline_us - now() > NAP_TICK_US) tick_nap();
+        else yield();
     }
     return 0;
 }
@@ -2256,8 +2291,9 @@ static int linux_sleep_until(unsigned long (*now)(void), unsigned long deadline_
 static long sys_linux_pause(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
     for (;;) {
+        unsigned seq = io_event_seq();
         if (signal_pending_current()) return -4;
-        yield();
+        io_event_nap(seq);
     }
 }
 
@@ -2389,7 +2425,8 @@ static long sys_linux_getcwd(long a1, long a2, long a3, long a4, long a5, long a
 /* Trusted core: `path` is already a kernel string. */
 static long unlink_kpath(const char *path) {
     char resolved[RAMDISK_FNAME_LEN];
-    if (!fs_resolve(path, resolved, sizeof(resolved))) return -36;
+    long rc = path_for(path, resolved, UNVEIL_C);
+    if (rc) return rc;
     if (fs_is_dir(resolved)) return -21;
     {
         irqflags_t flags;
@@ -2466,8 +2503,9 @@ static long sys_linux_rename(long a1, long a2, long a3, long a4, long a5, long a
     SANITIZE_STR(newp, RAMDISK_FNAME_LEN);
     {
         char oldr[RAMDISK_FNAME_LEN], newr[RAMDISK_FNAME_LEN];
-        if (!fs_resolve(oldp, oldr, sizeof(oldr))) return -36;
-        if (!fs_resolve(newp, newr, sizeof(newr))) return -36;
+        long rc = path_for(oldp, oldr, UNVEIL_R | UNVEIL_W | UNVEIL_C);
+        if (!rc) rc = path_for(newp, newr, UNVEIL_W | UNVEIL_C);
+        if (rc) return rc;
         return fs_rename(oldr, newr);
     }
 }
@@ -2712,9 +2750,11 @@ static long sys_linux_mkdir(long a1, long a2, long a3, long a4, long a5, long a6
     unsigned len, cut;
     irqflags_t flags;
     int r;
+    long rc;
     (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
     SANITIZE_STR(path, RAMDISK_FNAME_LEN);
-    if (!fs_resolve(path, resolved, sizeof(resolved))) return -36;
+    rc = path_for(path, resolved, UNVEIL_C);
+    if (rc) return rc;
     len = (unsigned)kstrlen(resolved);
     while (len > 0 && resolved[len - 1] == '/') resolved[--len] = 0;
     if (len == 0) return -17;
@@ -2746,7 +2786,9 @@ static long rmdir_kpath(const char *path) {
     unsigned len;
     irqflags_t flags;
     int r;
-    if (!fs_resolve(path, resolved, sizeof(resolved))) return -36;
+    long rc;
+    rc = path_for(path, resolved, UNVEIL_C);
+    if (rc) return rc;
     len = (unsigned)kstrlen(resolved);
     while (len > 0 && resolved[len - 1] == '/') resolved[--len] = 0;
     if (len == 0) return -39;              /* the root: ENOTEMPTY, like Linux */
@@ -2787,7 +2829,8 @@ static long fs_meta_kpath(const char *path, int op, unsigned int a, unsigned int
     char resolved[RAMDISK_FNAME_LEN];
     irqflags_t flags;
     int r;
-    if (!fs_resolve(path, resolved, sizeof(resolved))) return -36;
+    long rc = path_for(path, resolved, UNVEIL_W);
+    if (rc) return rc;
     if (!minifs_is_mounted()) return -30;
     if (minifs_resolve_path(resolved) >= 0) {
         spin_lock_irqsave(&fs_lock, &flags);
@@ -2923,6 +2966,7 @@ static const minios_syscall_entry_t linux_syscall_table[LINUX_SYSCALL_COUNT] = {
     [106] = { sys_linux_setgid,       "setgid" },
     [107] = { sys_linux_geteuid,      "geteuid" },
     [108] = { sys_linux_getegid,      "getegid" },
+    [110] = { sys_linux_getppid,      "getppid" },
     [109] = { sys_linux_setpgid,      "setpgid" },
     [111] = { sys_linux_getpgrp,      "getpgrp" },
     [112] = { sys_linux_setsid,       "setsid" },
@@ -3099,6 +3143,7 @@ long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6) {
         if (nm) hint = trace_hint_snapshot(n, a1, a2, path_hint);
     }
     ret = ksyscall_dispatch(n, a1, a2, a3, a4, a5, a6);
+    kheap_guard_scan(n);
     sc_record(n, a1, a2, a3, ret);
     if (show) {
         __sync_fetch_and_add(&s_trace_shown, 1);
@@ -3194,6 +3239,7 @@ static long ksyscall_dispatch(long n, long a1, long a2, long a3, long a4, long a
     {
         long sec_ret = 0;
         if (proc_sec_filter(n, a1, a2, a3, a4, a5, a6, &sec_ret)) return sec_ret;
+        if (pledge_check(n, a1, a2, a3, &sec_ret)) return sec_ret;
     }
     /* Linux ABI syscalls (0-199): table-driven dispatch.  A miss falls
      * through to the switch below (default ENOSYS), exactly like an
@@ -3256,7 +3302,7 @@ static long ksyscall_dispatch(long n, long a1, long a2, long a3, long a4, long a
     case 231: /* exit_group (exit/60 is table-driven): the rest of the
         * thread group dies first, then the caller exits. */
         do_group_exit((int)(a1 & LINUX_EXIT_STATUS_MASK));
-        return do_proc_exit(a1);
+        return do_proc_exit(a1 & LINUX_EXIT_STATUS_MASK);
     case 435: /* clone3: -ENOSYS, which glibc treats as "use clone" (56). */
         return -38;
     case 284: /* eventfd */
@@ -3386,7 +3432,8 @@ static long ksyscall_dispatch(long n, long a1, long a2, long a3, long a4, long a
         if (!resolve_at_path(a1, path, at_path, sizeof(at_path))) return -20;
         for (int i = 0; i < 18; i++) st[i] = 0;
         char resolved[RAMDISK_FNAME_LEN];
-        if (!fs_resolve(at_path, resolved, sizeof(resolved))) return -2;
+        long rc = path_for(at_path, resolved, 0);
+        if (rc) return rc;
         if (fs_is_dir(resolved)) {
             ((unsigned int *)(unsigned long)st)[6] = 0040755;
         } else {
@@ -3444,6 +3491,12 @@ static long ksyscall_dispatch(long n, long a1, long a2, long a3, long a4, long a
 static int k_syscall_spawn(const char *path, const char *redirect,
                              int child_argc, const char **child_argv);
 
+/* 1 when a spawn may not write the file its output goes to. */
+static int redirect_veiled(const char *redirect) {
+    char resolved[RAMDISK_FNAME_LEN];
+    return redirect && redirect[0] && path_for(redirect, resolved, UNVEIL_W | UNVEIL_C) != 0;
+}
+
 static int k_syscall_spawn(const char *path, const char *redirect,
                              int child_argc, const char **child_argv) {
     char resolved[RAMDISK_FNAME_LEN];
@@ -3457,7 +3510,7 @@ static int k_syscall_spawn(const char *path, const char *redirect,
     if (!spawn_validate_argv(child_argc, child_argv)) return EFAULT;
     kargv = spawn_copy_argv(child_argc, child_argv);
     if (child_argc > 0 && child_argv && !kargv) return EFAULT;
-    if (!fs_resolve(path, resolved, sizeof(resolved))) {
+    if (path_for(path, resolved, UNVEIL_X) || redirect_veiled(redirect)) {
         spawn_free_argv(kargv, child_argc);
         return EFAULT;
     }
@@ -3471,6 +3524,11 @@ static int k_syscall_spawn(const char *path, const char *redirect,
         kfree(data);
         spawn_free_argv(kargv, child_argc);
         return EFAULT;
+    }
+    if (pledge_active() && ((const Elf64_Ehdr *)data)->e_type == ET_REL) {
+        kfree(data);
+        spawn_free_argv(kargv, child_argc);
+        return -EPERM;
     }
     if (!spawn_backup(&ctx)) {
         kprintf("SPAWN: out of memory\n");

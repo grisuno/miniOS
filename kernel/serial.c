@@ -16,23 +16,39 @@
  */
 
 #define COM1 0x3F8
+#define SERIAL_ABSENT 0xFF
+#define SERIAL_IER_RX 0x01
+
+static void reg_write(int reg, unsigned char value) {
+    outb((unsigned short)(COM1 + reg), value);
+}
 
 void serial_init(void) {
-    outb(COM1 + 1, 0x00);
-    outb(COM1 + 3, 0x80);
-    outb(COM1 + 0, 0x01);
-    outb(COM1 + 1, 0x00);
-    outb(COM1 + 3, 0x03);
-    outb(COM1 + 2, 0xC7);
-    outb(COM1 + 4, 0x0B);
+    reg_write(1, 0x00);
+    reg_write(3, 0x80);
+    reg_write(0, 0x01);
+    reg_write(1, 0x00);
+    reg_write(3, 0x03);
+    reg_write(2, 0xC7);
+    reg_write(4, 0x0B);
 }
 
 static int serial_tx_ready(void) { return inb(COM1 + 5) & 0x20; }
-static int serial_rx_ready(void) { return inb(COM1 + 5) & 0x01; }
+/* A missing port reads as all ones, which is not a byte. */
+static int serial_rx_ready(void) {
+    unsigned char s = inb(COM1 + 5);
+    return s != SERIAL_ABSENT && (s & 0x01);
+}
+
+/** Docstring: Let received bytes raise IRQ4. Its handler only acknowledges:
+ * the interrupt is there to end a halt, and the readers poll as ever. */
+void serial_irq_enable(void) {
+    reg_write(1, SERIAL_IER_RX);
+}
 
 void serial_putc(char c) {
     while (!serial_tx_ready());
-    outb(COM1, (unsigned char)c);
+    reg_write(0, (unsigned char)c);
 }
 
 unsigned long serial_e_count(void) { return 0; }

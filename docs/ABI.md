@@ -59,6 +59,12 @@ The rest of the custom window: 200 `DNS`, 201 `time` (Linux time(2)),
 open/write/close, 251 `minfo`, 252/253 SB16 stream open/close, 254
 `time` (milliseconds since boot), 255 `lz4_decompress`.
 
+Above the window: 340 `setting` (system settings, v16), 341 `pledge` and 342
+`unveil` (v17), the native sandbox. C programs call the last two through
+`progs/bsdsec.h`; the contract is in `docs/spec/philosophy.md`. On arm64 and
+riscv64 every native number is offset by `MINIOS_PORT_CALL_BASE`, which
+`progs/minios_call.h` adds.
+
 v12 moved three numbers out of the Linux table: `TIME` from 204
 (`sched_getaffinity`), `SB16_STREAM_OPEN`/`SB16_STREAM_CLOSE` from
 229/230 (`clock_getres`/`clock_nanosleep`). 204, 229 and 230 answer the

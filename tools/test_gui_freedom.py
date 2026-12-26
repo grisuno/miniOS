@@ -66,7 +66,7 @@ class Config:
     DIFF_TYPED_MIN = 0.5
     DIFF_MENU_MIN = 4.0
     # Fullscreen phase: F11 (or Alt+Enter) scales the browser over the whole
-    # display; Esc hands the desktop back. The top strip carries the change.
+    # display; F11 again hands the desktop back. The top strip carries the change.
     FS_SETTLE_S = 3.0
     DIFF_FS_MIN = 8.0
     # Content-local geometry of FreeDom's chrome without CSD: the URL bar
@@ -103,7 +103,7 @@ def note(ok, msg):
 class Guest:
     """QEMU guest with a unix-socket serial console and a QMP socket."""
 
-    def __init__(self, work):
+    def __init__(self, work, extra=()):
         self.work = work
         self.qmp_sock = os.path.join(work, "qmp.sock")
         self.ser_sock = os.path.join(work, "ser.sock")
@@ -117,7 +117,7 @@ class Guest:
                 "-display", "none",
                 "-serial", "unix:%s,server=on,wait=off" % self.ser_sock,
                 "-qmp", "unix:%s,server=on,wait=off" % self.qmp_sock,
-                "-no-reboot"]
+                "-no-reboot", *extra]
         self.proc = subprocess.Popen(qemu, stdin=self._stdin_hold,
                                      stdout=subprocess.DEVNULL,
                                      stderr=subprocess.DEVNULL)
@@ -402,17 +402,19 @@ def main():
         pasted = g.dump("pasted")
 
         # Fullscreen lives behind F11 (Alt+Enter is the wayland twin): the
-        # gfx window scales over the display, Esc hands the desktop back.
+        # gfx window scales over the display, F11 again hands the desktop back.
         g.tap("f11")
         time.sleep(Config.FS_SETTLE_S)
         fs = g.dump("fullscreen")
         d = region_diff(pasted, fs, (0, 0, frame_size[0], 64))
         note(d > Config.DIFF_FS_MIN, "F11 stretches the window over the display (diff %.2f)" % d)
-        g.tap("esc")
+        # What F11 opened only F11 closes; Esc is for a page's own full
+        # screen (FreeDom spec/fullscreen.md).
+        g.tap("f11")
         time.sleep(Config.FS_SETTLE_S)
         back = g.dump("back")
         d = region_diff(fs, back, (0, 0, frame_size[0], 64))
-        note(d > Config.DIFF_FS_MIN, "Esc returns the full desktop (diff %.2f)" % d)
+        note(d > Config.DIFF_FS_MIN, "F11 again returns the full desktop (diff %.2f)" % d)
         # Left of and above the window the desktop must be what it was: the
         # program shrinks its surface, and the larger one must not stay.
         d = region_diff(pasted, back, (0, 0, origin[0], frame_size[1] - Config.TASKBAR_STRIP))
@@ -425,7 +427,7 @@ def main():
         mark = len(g.snapshot())
         g.send("wm list", settle=2.0)
         reuse = content_origin(g.snapshot()[mark:])
-        note(reuse is not None, "wm list after Esc reports origin %s" % (reuse,))
+        note(reuse is not None, "wm list after F11 reports origin %s" % (reuse,))
         if reuse is not None:
             origin = reuse
         pointer = [frame_size[0] // 2, frame_size[1] // 2]

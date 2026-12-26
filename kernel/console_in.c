@@ -8,6 +8,7 @@
  * Reaches the rest of the kernel through kernel.h plus drivers/kbd.h
  * and vga_fb.h only. */
 #include "kernel.h"
+#include "sched.h"
 #include "settings.h"
 #include "drivers/kbd.h"
 #include "drivers/xhci.h"
@@ -110,15 +111,25 @@ static int console_ps2_live(void) {
     return kbd_available();
 }
 
+/** Docstring: 1 when the hardware holds input no interrupt will announce
+ * again, so a waiting loop must look instead of halting. A USB keyboard has no
+ * interrupt at all: with one, waiting stays a poll. Once the pushback FIFO holds
+ * a byte the waiters only peek at that one and leave the hardware alone, so
+ * what was typed ahead must not keep the machine awake. */
+int console_input_pending(void) {
+    if (usbhid_keyboard_present()) return 1;
+    return pb_empty() && (!kbd_q_empty() || serial_available() || console_ps2_live());
+}
+
 /** Docstring: Next raw byte (kbd queue, then serial, then USB, then PS/2)
  * without touching the pushback FIFO; blocks until one is available.
  *
- * USB is serviced here, not only on the tick, because the shell prompt is a
- * spin loop: polling it in place gives a keystroke the next iteration rather
- * than up to ten milliseconds later, which is the difference between typing
- * and feeling the machine lag. */
+ * Between rounds the processor halts to the next interrupt (idle_rest). A USB
+ * keyboard has no interrupt, so it is polled here in place: a keystroke shows
+ * on the next iteration rather than up to ten milliseconds later, which is the
+ * difference between typing and feeling the machine lag. */
 static int raw_blocking_getc(void) {
-    static unsigned mouse_tick_cnt;
+    static unsigned long last_turn;
     console_flush(1);
     for (;;) {
         console_flush(0);
@@ -133,11 +144,11 @@ static int raw_blocking_getc(void) {
             int c = kbd_read();
             if (c >= 0) return c;
         }
-        if ((++mouse_tick_cnt & 0xFF) == 0) {
+        if (idle_rest(console_input_pending) || last_turn != (unsigned long)sys_ticks) {
+            last_turn = (unsigned long)sys_ticks;
             if (vga_fb_active) vga_fb_mouse_tick();
             settings_poll(0);
         }
-        arch_wait();
     }
 }
 
@@ -323,7 +334,7 @@ int console_job_get(void) {
     for (;;) {
         int c = console_job_try();
         if (c >= 0) return c;
-        arch_wait();
+        (void)idle_rest(console_input_pending);
     }
 }
 

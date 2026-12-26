@@ -13,7 +13,7 @@ _start:
     b       1f
     .long   0
     .quad   ARM64_TEXT_OFFSET
-    .quad   arm64_image_size
+    .quad   port_image_size
     .quad   ARM64_IMAGE_FLAGS
     .quad   0
     .quad   0
@@ -56,7 +56,7 @@ _start:
     eret
 at_el1:
     msr     spsel, #1
-    ldr     x1, =arm64_stack_top
+    ldr     x1, =port_stack_top
     mov     sp, x1
     ldr     x1, =__bss_start
     ldr     x2, =__bss_end
@@ -65,24 +65,25 @@ at_el1:
     stp     xzr, xzr, [x1], #16
     b       2b
 3:
-    ldr     x1, =arm64_vectors
+    ldr     x1, =port_vectors
     msr     vbar_el1, x1
     mov     x1, #CPACR_FP_ON
     msr     cpacr_el1, x1
     isb
     mov     x29, xzr
     mov     x30, xzr
+    ldr     x1, =arm64_entry_level
+    str     x20, [x1]
     mov     x0, x19
-    mov     x1, x20
-    bl      arm64_main
+    bl      port_main
 park:
     wfe
     b       park
 
 /** Docstring: Turn the MMU and both caches on. x0 = translation table. */
     .text
-    .global arm64_mmu_on
-arm64_mmu_on:
+    .global port_mmu_on
+port_mmu_on:
     ldr     x1, =MAIR_VALUE
     msr     mair_el1, x1
     ldr     x1, =TCR_VALUE
@@ -103,7 +104,7 @@ arm64_mmu_on:
     ret
 
 /** Docstring: Save every general register plus the return state; the frame
- * layout is arm64_frame_t in trap.c. */
+ * layout is port_frame_t in machine.h. */
     .macro  SAVE_FRAME
     sub     sp, sp, #ARM64_FRAME_BYTES
     stp     x0, x1, [sp, #0]
@@ -153,7 +154,7 @@ arm64_mmu_on:
 irq_entry:
     SAVE_FRAME
     mov     x0, sp
-    bl      arm64_irq
+    bl      port_irq
     RESTORE_FRAME
     eret
 
@@ -204,21 +205,21 @@ user_sync_entry:
     mov     x0, sp
     mrs     x1, esr_el1
     mrs     x2, far_el1
-    bl      arm64_user_sync
+    bl      port_user_sync
     RESTORE_USER
     eret
 
 user_irq_entry:
     SAVE_USER
     mov     x0, sp
-    bl      arm64_user_irq
+    bl      port_user_irq
     RESTORE_USER
     eret
 
-/** Docstring: long arm64_user_enter(entry, sp): run a program at EL0. Returns
- * the value given to arm64_user_leave. */
-    .global arm64_user_enter
-arm64_user_enter:
+/** Docstring: long port_user_enter(entry, sp): run a program at EL0. Returns
+ * the value given to port_user_leave. */
+    .global port_user_enter
+port_user_enter:
     stp     x19, x20, [sp, #-96]!
     stp     x21, x22, [sp, #16]
     stp     x23, x24, [sp, #32]
@@ -226,7 +227,7 @@ arm64_user_enter:
     stp     x27, x28, [sp, #64]
     stp     x29, x30, [sp, #80]
     msr     daifset, #0xf
-    ldr     x9, =arm64_user_ksp
+    ldr     x9, =port_user_ksp
     mov     x10, sp
     str     x10, [x9]
     msr     elr_el1, x0
@@ -243,11 +244,11 @@ arm64_user_enter:
     .endr
     eret
 
-/** Docstring: long arm64_user_resume(frame, sp, tls): like arm64_user_enter,
+/** Docstring: long port_user_resume(frame, sp, tls): like port_user_enter,
  * from a copy of the registers SAVE_USER stores: a forked task goes on where
  * its parent called the kernel. */
-    .global arm64_user_resume
-arm64_user_resume:
+    .global port_user_resume
+port_user_resume:
     stp     x19, x20, [sp, #-96]!
     stp     x21, x22, [sp, #16]
     stp     x23, x24, [sp, #32]
@@ -255,14 +256,14 @@ arm64_user_resume:
     stp     x27, x28, [sp, #64]
     stp     x29, x30, [sp, #80]
     msr     daifset, #0xf
-    ldr     x9, =arm64_user_ksp
+    ldr     x9, =port_user_ksp
     mov     x10, sp
     str     x10, [x9]
     msr     sp_el0, x1
     msr     tpidr_el0, x2
-    sub     sp, sp, #ARM64_USER_BYTES
+    sub     sp, sp, #PORT_USER_BYTES
     mov     x3, sp
-    mov     x4, #ARM64_USER_BYTES
+    mov     x4, #PORT_USER_BYTES
 1:  ldp     x5, x6, [x0], #16
     stp     x5, x6, [x3], #16
     subs    x4, x4, #16
@@ -270,11 +271,11 @@ arm64_user_resume:
     RESTORE_USER
     eret
 
-/** Docstring: void arm64_user_leave(code): drop everything above the last
- * arm64_user_enter and return from it. Interrupts stay masked. */
-    .global arm64_user_leave
-arm64_user_leave:
-    ldr     x9, =arm64_user_ksp
+/** Docstring: void port_user_leave(code): drop everything above the last
+ * port_user_enter and return from it. Interrupts stay masked. */
+    .global port_user_leave
+port_user_leave:
+    ldr     x9, =port_user_ksp
     ldr     x10, [x9]
     mov     sp, x10
     ldp     x21, x22, [sp, #16]
@@ -285,12 +286,12 @@ arm64_user_leave:
     ldp     x19, x20, [sp], #96
     ret
 
-/** Docstring: void arm64_switch(save, next): the registers a C call keeps,
+/** Docstring: void port_switch(save, next): the registers a C call keeps,
  * plus the program's stack pointer and thread pointer, which the vectors do
  * not save. A new task starts from a frame of the same shape (task.c). */
-    .global arm64_switch
-arm64_switch:
-    sub     sp, sp, #ARM64_SWITCH_BYTES
+    .global port_switch
+port_switch:
+    sub     sp, sp, #PORT_SWITCH_BYTES
     stp     x19, x20, [sp, #0]
     stp     x21, x22, [sp, #16]
     stp     x23, x24, [sp, #32]
@@ -320,13 +321,13 @@ arm64_switch:
     ldp     x23, x24, [sp, #32]
     ldp     x21, x22, [sp, #16]
     ldp     x19, x20, [sp, #0]
-    add     sp, sp, #ARM64_SWITCH_BYTES
+    add     sp, sp, #PORT_SWITCH_BYTES
     ret
 
-    .global arm64_user_ksp
+    .global port_user_ksp
     .pushsection .bss
     .balign 8
-arm64_user_ksp:
+port_user_ksp:
     .skip   8
     .popsection
 
@@ -335,7 +336,7 @@ fault_entry:
     mov     x0, sp
     mrs     x1, esr_el1
     mrs     x2, far_el1
-    bl      arm64_fault
+    bl      port_fault
     b       park
 
     .macro  VECTOR target
@@ -344,8 +345,8 @@ fault_entry:
     .endm
 
     .balign 2048
-    .global arm64_vectors
-arm64_vectors:
+    .global port_vectors
+port_vectors:
     VECTOR fault_entry
     VECTOR fault_entry
     VECTOR fault_entry

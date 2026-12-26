@@ -295,7 +295,7 @@ static int spawn_run_exec(const char *resolved, const char *redirect,
                 rc = 130;
                 break;
             }
-            yield();
+            (void)idle_rest(console_input_pending);
         }
     }
     if (did_redirect && redirect_commit(redirect, 0) != 0)

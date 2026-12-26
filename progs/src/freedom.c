@@ -38,6 +38,10 @@
 #include <string.h>
 #include <unistd.h>
 #include <sys/socket.h>
+
+#ifdef FREEDOM_RING3_LIBC
+#include "bsdsec.h"
+#endif
 int net_dns_resolve(const char *host);
 int tls_handshake(int fd, char *host);
 int tls_send(int fd, char *buf, int len);
@@ -1139,6 +1143,13 @@ int main(int argc, char **argv) {
     f_domlen = 0;
     f_linkn = 0;
     argidx = 1;
+#ifdef FREEDOM_RING3_LIBC
+    /* Pages come from strangers: sockets and names, never a file. */
+    if (pledge("stdio inet dns", 0) != 0) {
+        puts("freedom: pledge refused");
+        return 1;
+    }
+#endif
     if (argc < 2) {
         puts("usage: freedom [--dump-css|--dump-dom] [url-or-query]");
         return 1;

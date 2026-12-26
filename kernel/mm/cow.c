@@ -288,23 +288,25 @@ unsigned long cow_fork_window(unsigned long parent_cr3) {
     irqflags_t cow_irq;
     unsigned long child;
     unsigned long saved;
+    int failed;
     if (!parent_cr3) return 0;
     cow_table_ensure();
     child = pt_clone_user_empty();
     if (!child) return 0;
-    cow_fork_parent = parent_cr3;
-    cow_fork_child = child;
-    cow_fork_failed = 0;
     saved = arch_mmu_root();
     /* The walk switches CR3, so interrupts stay off across it; the
      * caller's interrupt state comes back afterwards (do_fork runs this
      * with interrupts already off and must not have them re-enabled). */
     spin_lock_irqsave(&cow_lock, &cow_irq);
+    cow_fork_parent = parent_cr3;
+    cow_fork_child = child;
+    cow_fork_failed = 0;
     cow_walk(parent_cr3, cow_fork_one);
-    if (!cow_fork_failed) cow_copy_demand(parent_cr3, child);
+    failed = cow_fork_failed;
+    if (!failed) cow_copy_demand(parent_cr3, child);
     arch_mmu_set_root(saved);
     spin_unlock_irqrestore(&cow_lock, cow_irq);
-    if (cow_fork_failed) {
+    if (failed) {
         cow_release_window(child);
         pt_free_user(child);
         return 0;

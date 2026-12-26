@@ -83,6 +83,7 @@ static unsigned char *sample(unsigned *total) {
     node("");
     prop_cells("#address-cells", two, 1);
     prop_cells("#size-cells", two, 1);
+    node("cpus"); prop_cells("timebase-frequency", (const unsigned[]){ 10000000u }, 1); end();
     node("chosen"); prop("bootargs", "quiet a=b", 10); end();
     node("memory@40000000"); prop("device_type", "memory", 7); prop_cells("reg", mem, 4); end();
     node("intc"); prop("compatible", "x,y\0arm,cortex-a15-gic", 23); prop_cells("reg", gic, 8); end();
@@ -102,16 +103,19 @@ static unsigned char *sample(unsigned *total) {
 static void exercise(const unsigned char *b) {
     unsigned long base, size;
     char args[8];
+    unsigned cell = 0;
     (void)fdt_find_memory(b, 0, &base, &size);
     (void)fdt_find_compatible(b, "virtio,mmio", 1, 0, &base, &size);
     (void)fdt_find_compatible(b, "arm,cortex-a15-gic", 0, 1, &base, &size);
     (void)fdt_bootargs(b, args, sizeof(args));
+    (void)fdt_first_cell(b, "timebase-frequency", &cell);
 }
 
 int main(void) {
     unsigned total, i, v;
     unsigned long base = 0, size = 0;
     char args[32];
+    unsigned cell = 0;
     unsigned char *b = sample(&total);
     check(fdt_check(b) == total, "valid header");
     check(fdt_find_memory(b, 0, &base, &size) && base == 0x40000000UL && size == 0x100000000UL, "memory");
@@ -123,6 +127,8 @@ int main(void) {
     check(!fdt_find_compatible(b, "virtio", 0, 0, &base, &size), "prefix is not a match");
     check(fdt_find_compatible(b, "acme,child", 0, 0, &base, &size) && base == 0x1234 && size == 0x10, "parent cell counts");
     check(fdt_bootargs(b, args, sizeof(args)) == 9 && strcmp(args, "quiet a=b") == 0, "bootargs");
+    check(fdt_first_cell(b, "timebase-frequency", &cell) == 1 && cell == 10000000u, "a number anywhere");
+    check(fdt_first_cell(b, "bootargs", &cell) == 0 && fdt_first_cell(b, "absent", &cell) == 0, "no such number");
     check(fdt_bootargs(b, args, 4) == 3 && strcmp(args, "qui") == 0, "bootargs truncated");
     check(!fdt_check(0), "null blob");
     for (i = HEADER; i < total; i++) {

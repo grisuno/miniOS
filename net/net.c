@@ -2047,11 +2047,14 @@ long net_sys_poll(long fds, long nfds, long timeout_ms) {
      * sockets report through net_socket_revents and every other
      * descriptor (pipes, eventfds, files, console) through
      * kfd_poll_revents; POLLERR, POLLHUP and POLLNVAL are reported even
-     * when not requested, like Linux. The wait yields between rounds so
-     * the writer it waits for can run. */
+     * when not requested, like Linux. Descriptors sleep
+     * until something is posted; a set with a socket yields instead,
+     * since the network card is read by the waiting side. */
     unsigned long deadline = net_time_ms() + (timeout_ms > 0 ? (unsigned long)timeout_ms : 0);
     long n, ready;
     for (;;) {
+        unsigned seq = io_event_seq();
+        int sockets = 0;
         ready = 0;
         for (n = 0; n < nfds; n++) {
             /* Host order: pollfd is a CPU struct, not a wire format. */
@@ -2062,6 +2065,7 @@ long net_sys_poll(long fds, long nfds, long timeout_ms) {
             kmemcpy(&fd, entry, 4);
             kmemcpy(&events, entry + 4, 2);
             if (fd >= NET_FD_BASE && fd < NET_UNIX_FD_BASE + 2 * NET_UNIX_PAIRS) {
+                sockets = 1;
                 int rev = net_fd_unix(fd) ? net_sys_unix_revents(fd)
                                          : net_socket_revents(fd);
                 revents = (unsigned short)(rev &
@@ -2077,7 +2081,8 @@ long net_sys_poll(long fds, long nfds, long timeout_ms) {
         if (timeout_ms == 0) return 0;
         net_drv_poll();
         if (timeout_ms > 0 && net_time_ms() > deadline) return 0;
-        yield();
+        if (sockets) yield();
+        else io_event_nap(seq);
     }
 }
 

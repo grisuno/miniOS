@@ -1274,6 +1274,7 @@ static int shell_run_elf_buf_path(const char *data, unsigned size, int argc,
         void *entry = load_exec_elf((void *)data, size);
         if (!entry) return -1;
         if (srcpath) proc_sec_set_exe(0, srcpath);
+        proc_sec_set_args(0, argc, argv);
         return k_exec_user(entry, argc, argv);
     }
     return -1;
@@ -1575,7 +1576,7 @@ static int shell_wait_fg(int *pids, int n, int kill_on_int) {
             continue;
         }
         vga_fb_wait_tick();
-        yield();
+        (void)idle_rest(console_input_pending);
     }
 }
 
@@ -2282,7 +2283,7 @@ static void shell_cmd_wait(int argc, char **argv) {
             shell_fg_active = 0;
             return;
         }
-        yield();
+        (void)idle_rest(console_input_pending);
     }
 }
 
@@ -2809,7 +2810,7 @@ static void shell_httpd_serve(unsigned short port, const char *root,
         }
         child = net_accept_nb(lfd);
         if (child < 0) {
-            yield();
+            (void)idle_rest(console_input_pending);
             continue;
         }
         shell_httpd_one(child, root);
@@ -4315,7 +4316,7 @@ void shell_exec_builtin(int argc, char **argv) {
         end = (long)ktime_ms() + secs * 1000;
         while ((long)ktime_ms() < end) {
             if (console_peek() == 0x03) { console_getc(); kprintf("^C\n"); return; }
-            yield();
+            (void)idle_rest(console_input_pending);
         }
     }
     else if (kstrcmp(argv[0], "sh") == 0) {

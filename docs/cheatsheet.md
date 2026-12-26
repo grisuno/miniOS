@@ -141,6 +141,9 @@ Full target list (every target and its purpose): `docs/spec/build-run.md`.
 | `make test` | behavioural suite |
 | `make test-host` | all fast host suites at once |
 | `make test-sync test-vma test-futex test-percpu-rq test-batch test-rcu test-sanitize test-tick test-hal` | individual host suites |
+| `make arm64 riscv64` | kernels for the other processors |
+| `make run-arm64` / `make run-riscv64` | boot them on QEMU |
+| `make test-arm64 test-riscv64` | four QEMU machines each |
 | `make test-tls` | crypto vectors + OpenSSL-driven TLS 1.2 handshakes |
 | `make selfhost` | bootstrap fixed-point check (`g3.s == g4.s`) |
 | `make clean` | remove every build product (snapshots `saves/` into `saves-backup/` first) |
@@ -179,4 +182,4 @@ Linux ABI `0-199`; MiniOS `200-299`: 201 Linux time, 202 Linux futex,
 216/255 LZ4 compress/decompress, 219 mouse, 220 Nuklear frame, 221/222
 SB16 open/submit, 223 graphics window title, 226/227 futex wait/wake,
 235 batch submit (NOP/YIELD/TIME/GETPID only), 246/247 PCM2 open/write,
-249/250 clipboard set/get, 254 time.
+249/250 clipboard set/get, 254 time, 340 settings, 341 pledge, 342 unveil.

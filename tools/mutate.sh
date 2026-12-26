@@ -116,7 +116,7 @@ SOURCES="$SOURCES kernel/cvm_host.c"
 # the kernel glue (acpi BDD slice, UEFI handoff included).
 SOURCES="$SOURCES kernel/acpi.c headers/acpi.h kernel/acpi_hw.c tests/test_acpi.c"
 SOURCES="$SOURCES progs/src/lxabi.c tools/mkfs.minifs.py tools/minifs_fsck.py"
-SOURCES="$SOURCES kernel/proc_sec.c kernel/seccomp_bpf.c progs/src/lxsecc.c"
+SOURCES="$SOURCES kernel/pledge.c kernel/proc_sec.c kernel/seccomp_bpf.c progs/src/lxsecc.c"
 SOURCES="$SOURCES progs/lisp/lisp.c headers/httpd.h"
 SOURCES="$SOURCES kernel/vga_fx.c kernel/vga_fb.c headers/vga_fx.h tests/test_fx.c"
 SOURCES="$SOURCES headers/wm_chrome.h tests/test_chrome.c"
@@ -530,6 +530,19 @@ ps2-pause-tail-short | s/#define PS2_PAUSE_TAIL      5/#define PS2_PAUSE_TAIL   
 ps2-release-keeps-mod | s/    else      s->held \&= ~bit;/    else      s->held \&= bit;/ | progs/freedomui/ps2_keymap.c
 freedom-gui-frame-proof-lost | s/    if (!d->frame_reported) {/    if (0) {/ | progs/freedomui/platform_minios.c
 process-note-ignored | s/        if (srcpath \&\& elf_wants_process(data, size))/        if (0 \&\& srcpath \&\& elf_wants_process(data, size))/ | kernel/shell.c
+bsdsec-check-skipped | s/    if (!s->pledged) return 0;/    return 0;/ | kernel/pledge.c
+bsdsec-unclassified-allowed | s/    if (!c) return PLEDGE_ALWAYS;/    if (!c) return 0;/ | kernel/pledge.c
+bsdsec-widening-allowed | s/    if ((promises && s->pledged && (now & ~s->promises)) ||/    if (0 ||/ | kernel/pledge.c
+bsdsec-exec-promises-lost | s/    s->promises = s->exec_promises;/    s->promises = ~0u;/ | kernel/pledge.c
+bsdsec-prefix-without-slash | s/    return n == 0 || path\[n\] == 0 || path\[n\] == '\/' ? n : -1;/    return n;/ | kernel/pledge.c
+bsdsec-unveil-permission-ignored | s/    return (want & ~allow) ? ERR_ACCES : 0;/    return 0;/ | kernel/pledge.c
+bsdsec-shortest-prefix | s/        if (n > best) {/        if (n >= 0 \&\& best < 0) {/ | kernel/pledge.c
+bsdsec-unveil-regrows | s/    if (i < set->count && (allow & ~set->entry\[i\].allow)) return ERR_PERM;// | kernel/pledge.c
+bsdsec-pledge-leaves-unveil-open | s/            if (!(now & P_UNVEIL)) s->closed = 1;// | kernel/pledge.c
+bsdsec-fork-unconfined | s/    pledge_inherit(child, parent);// | kernel/proc_sec.c
+bsdsec-open-not-veiled | s/    return unveil_check(out, want);/    return 0;/ | kernel/syscalls.c
+bsdsec-exec-not-veiled | s/    rc = unveil_check(resolved, UNVEIL_X);/    rc = 0;/ | kernel/syscalls_proc.c
+bsdsec-frame-death-code | s/    exec_exit_code = code < 0 ? LINUX_SIGNAL_EXIT_BASE - (int)code : (int)code;/    exec_exit_code = (int)code;/ | kernel/syscalls_proc.c
 process-note-frame-exe-lost | s/        if (srcpath) proc_sec_set_exe(0, srcpath);/        (void)srcpath;/ | kernel/shell.c
 process-note-type-flip | s/namesz == namesz_want \&\& type == MINIOS_NOTE_PROCESS \&\&/namesz == namesz_want \&\& type != MINIOS_NOTE_PROCESS \&\&/ | kernel/loader.c
 process-note-name-flip | s/MINIOS_NOTE_NAME, namesz_want) == 0 \&\&/MINIOS_NOTE_NAME, namesz_want) != 0 \&\&/ | kernel/loader.c
@@ -738,6 +751,7 @@ for (( i = START; i < ${#NAMES[@]}; i++ )); do
     case "$name" in
         lxabi-*) suite_key="lxabi-probe" ;;
         lxsecc-*) suite_key="lxsecc-probe" ;;
+        bsdsec-*) suite_key="bsdsec-probe" ;;
         lxsel-*) suite_key="lxsel-probe" ;;
         lxnet-*) suite_key="lxnet-probe" ;;
         tcp-window-*) suite_key="drivers/intel_nic.c" ;;
@@ -749,6 +763,9 @@ for (( i = START; i < ${#NAMES[@]}; i++ )); do
             ;;
         lxsecc-probe)
             MATCH="lxsecc" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1
+            ;;
+        bsdsec-probe)
+            MATCH="bsdsec" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1
             ;;
         lxsel-probe)
             MATCH="lxsel" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1

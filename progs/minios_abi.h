@@ -45,8 +45,9 @@
  * native shell.
  * v15: GFX_PRESENT buffer id 3, a caller-sized XRGB8888 surface at
  * MINIOS_GFX_XRGB_ADDR (large windows; the 800x360 buffers are unchanged).
- * v16: MINIOS_SYS_SETTING (340), the system settings call. */
-#define MINIOS_ABI_VERSION 16
+ * v16: MINIOS_SYS_SETTING (340), the system settings call.
+ * v17: MINIOS_SYS_PLEDGE (341) and MINIOS_SYS_UNVEIL (342). */
+#define MINIOS_ABI_VERSION 17
 
 /* Compile-time checksum: XOR-fold of all layout constants.
  * Recomputed by the kernel at load time for verification. */
@@ -96,6 +97,8 @@
     MINIOS_SYS_MINFO               ^ \
     MINIOS_SYS_LOGIN               ^ \
     MINIOS_SYS_SETTING             ^ \
+    MINIOS_SYS_PLEDGE              ^ \
+    MINIOS_SYS_UNVEIL              ^ \
     MINIOS_SYS_RENAME              \
 )
 
@@ -284,9 +287,9 @@
  * at the end of their section.  Gaps are reserved and must not be reused.
  * ========================================================================= */
 
-/* Added to every native number on arm64, where Linux uses 200-291 for its own
+/* Added to every native number on arm64 and riscv64, where Linux uses 200-291 for its own
  * calls (progs/minios_call.h). */
-#define MINIOS_ARM64_CALL_BASE   0x10000
+#define MINIOS_PORT_CALL_BASE   0x10000
 
 /* --- Linux ABI compatible syscalls (0-199) --- */
 #define MINIOS_SYS_READ          0
@@ -453,6 +456,12 @@
  * the spec directory), spec, min, max, step, value. SET(key, value)
  * validates, applies and saves. */
 #define MINIOS_SYS_SETTING       340
+
+/* The native sandbox (v17; docs/spec/philosophy.md, "pledge and unveil"):
+ * PLEDGE(promises, execpromises) and UNVEIL(path, permissions), all strings,
+ * null for "unchanged"; UNVEIL(0, 0) closes the list of paths. */
+#define MINIOS_SYS_PLEDGE        341
+#define MINIOS_SYS_UNVEIL        342
 #define MINIOS_SETTING_ROW       0
 #define MINIOS_SETTING_SET       1
 /* Login session (docs/spec/users.md): args uid, gid, groups pointer,

@@ -232,7 +232,9 @@ had no lock or ownership (now `fd_lock` plus `KFILE` refcounts),
 fill plus atomic install), whole `kf*` bodies and `unlink` plus
 `dir_list` ran unlocked against each other (now `fs_lock`), and
 dlmalloc ran with `USE_LOCKS` off despite concurrent allocators
-(now on, built-in CAS spin). What remains open is narrower than it
+(turned on then, but the kernel's heap was created with its lock
+flag clear, so it stayed unlocked until December 2026; now
+`heap_lock` in `dlmalloc_impl.c` covers every entry). What remains open is narrower than it
 was: image bytes verify clean at load, the initial stack verifies
 healthy, yet glibc init still jumps wild under sustained overlap,
 so the next audit layer is the preempt park/resume path and the

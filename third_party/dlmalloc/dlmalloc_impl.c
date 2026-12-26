@@ -20,14 +20,11 @@
 #define ONLY_MSPACES 1
 #define HAVE_MORECORE 0
 #define HAVE_MMAP 0
-/* Two processes allocating at once tore the bins apart (a background
- * server draining mailboxes while a program image loads faulted both
- * sides with wandering rips). Upstream is explicit: NOT thread-safe
- * unless USE_LOCKS. The built-in CAS spin is enough here: sections
- * are pure heap math (no IO, no yields), spinners keep interrupts on
- * so the preempted holder always resumes, and the single mspace makes
- * the per-space lock effectively global. */
-#define USE_LOCKS 1
+/* Upstream's own lock stays off: it is a plain spin that leaves interrupts
+ * alone, so a caller that allocates with them off (under fs_lock, or in an
+ * interrupt) would wait forever for a holder it had interrupted. heap_lock below
+ * covers every entry instead. */
+#define USE_LOCKS 0
 #define MALLOC_ALIGNMENT ((size_t)16U)
 #define LACKS_STDLIB_H
 #define LACKS_STRING_H
@@ -59,45 +56,84 @@
 
 #include "malloc.c"
 
+#include "spinlock.h"
+
 /* Kernel adapter: keep the mspace handle in one place. kallocator_init calls
  * dlmalloc_init to build the space over the kernel heap; every kmalloc/kfree
- * call below is a thin mspace_* pass-through. */
+ * call below is an mspace_* call under heap_lock. An allocator that two
+ * processes, a processor and another, or an interrupt can enter at once tears
+ * its free lists apart. The sections are pure heap arithmetic; copies and
+ * clears of block contents happen outside the lock. */
 static mspace kheap_mspace = 0;
+static spinlock_t heap_lock = SPINLOCK_INIT;
 
 void dlmalloc_init(unsigned long size) {
     kheap_mspace = create_mspace_with_base((void *)HEAP_BASE, (size_t)size, 0);
 }
 
 void *dlmalloc_malloc(unsigned long size) {
+    irqflags_t flags;
+    void *p;
     if (!kheap_mspace) return 0;
-    return mspace_malloc(kheap_mspace, (size_t)size);
+    spin_lock_irqsave(&heap_lock, &flags);
+    p = mspace_malloc(kheap_mspace, (size_t)size);
+    spin_unlock_irqrestore(&heap_lock, flags);
+    return p;
 }
 
 void *dlmalloc_memalign(unsigned long align, unsigned long size) {
+    irqflags_t flags;
+    void *p;
     if (!kheap_mspace) return 0;
-    return mspace_memalign(kheap_mspace, (size_t)align, (size_t)size);
+    spin_lock_irqsave(&heap_lock, &flags);
+    p = mspace_memalign(kheap_mspace, (size_t)align, (size_t)size);
+    spin_unlock_irqrestore(&heap_lock, flags);
+    return p;
 }
 
 void dlmalloc_free(void *ptr) {
-    if (kheap_mspace) mspace_free(kheap_mspace, ptr);
+    irqflags_t flags;
+    if (!kheap_mspace) return;
+    spin_lock_irqsave(&heap_lock, &flags);
+    mspace_free(kheap_mspace, ptr);
+    spin_unlock_irqrestore(&heap_lock, flags);
 }
 
 void *dlmalloc_calloc(unsigned long nmemb, unsigned long size) {
-    if (!kheap_mspace) return 0;
-    return mspace_calloc(kheap_mspace, (size_t)nmemb, (size_t)size);
+    void *p;
+    if (size != 0 && nmemb > ~0UL / size) return 0;
+    p = dlmalloc_malloc(nmemb * size);
+    if (p) kmemset(p, 0, nmemb * size);
+    return p;
 }
 
 void *dlmalloc_realloc(void *ptr, unsigned long size) {
+    irqflags_t flags;
+    unsigned long old;
+    void *p;
     if (!kheap_mspace) return 0;
-    return mspace_realloc(kheap_mspace, ptr, (size_t)size);
+    if (!ptr) return dlmalloc_malloc(size);
+    spin_lock_irqsave(&heap_lock, &flags);
+    p = mspace_realloc_in_place(kheap_mspace, ptr, (size_t)size);
+    spin_unlock_irqrestore(&heap_lock, flags);
+    if (p) return p;
+    old = (unsigned long)mspace_usable_size(ptr);
+    p = dlmalloc_malloc(size);
+    if (!p) return 0;
+    kmemcpy(p, ptr, old < size ? old : size);
+    dlmalloc_free(ptr);
+    return p;
 }
 
 /** Docstring: Heap usage snapshot for the mem builtin. */
 void dlmalloc_usage(unsigned long *used, unsigned long *free_b, unsigned long *arena) {
 #if !NO_MALLINFO
     struct mallinfo mi;
+    irqflags_t flags;
     if (!kheap_mspace) return;
+    spin_lock_irqsave(&heap_lock, &flags);
     mi = mspace_mallinfo(kheap_mspace);
+    spin_unlock_irqrestore(&heap_lock, flags);
     if (used != 0) *used = (unsigned long)mi.uordblks;
     if (free_b != 0) *free_b = (unsigned long)mi.fordblks;
     if (arena != 0) *arena = (unsigned long)mi.arena;

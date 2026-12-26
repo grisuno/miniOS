@@ -23,6 +23,9 @@ typedef struct {
     unsigned long size;
     const char *args;
     unsigned args_len;
+    const char *cell_name;
+    unsigned cell;
+    int cell_found;
 } fdt_query_t;
 
 /** Docstring: One open node: the cell counts its children use, and the
@@ -111,6 +114,10 @@ static int fdt_node_done(const fdt_level_t *node, const fdt_level_t *parent, fdt
 /** Docstring: Record one property of the open node. */
 static void fdt_node_prop(fdt_level_t *node, const char *name, unsigned name_max,
                           const unsigned char *val, unsigned len, fdt_query_t *q) {
+    if (q->cell_name && !q->cell_found && len == 4 && fdt_streq(name, q->cell_name, name_max)) {
+        q->cell = fdt_be32(val);
+        q->cell_found = 1;
+    }
     if (fdt_streq(name, "#address-cells", name_max) && len == 4) {
         node->addr_cells = fdt_be32(val);
     } else if (fdt_streq(name, "#size-cells", name_max) && len == 4) {
@@ -183,7 +190,7 @@ static int fdt_walk(const void *blob, fdt_query_t *q) {
 
 int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth,
                         unsigned reg_index, unsigned long *base, unsigned long *size) {
-    fdt_query_t q = { compatible, nth, reg_index, 0, 0, 0, 0 };
+    fdt_query_t q = { compatible, nth, reg_index, 0, 0, 0, 0, 0, 0, 0 };
     if (!compatible || !fdt_walk(blob, &q)) return 0;
     *base = q.base;
     *size = q.size;
@@ -192,15 +199,23 @@ int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth,
 
 int fdt_find_memory(const void *blob, unsigned reg_index,
                     unsigned long *base, unsigned long *size) {
-    fdt_query_t q = { 0, 0, reg_index, 0, 0, 0, 0 };
+    fdt_query_t q = { 0, 0, reg_index, 0, 0, 0, 0, 0, 0, 0 };
     if (!fdt_walk(blob, &q)) return 0;
     *base = q.base;
     *size = q.size;
     return 1;
 }
 
+int fdt_first_cell(const void *blob, const char *name, unsigned *value) {
+    fdt_query_t q = { "", ~0u, 0, 0, 0, 0, 0, name, 0, 0 };
+    if (!name || !value) return 0;
+    (void)fdt_walk(blob, &q);
+    if (q.cell_found) *value = q.cell;
+    return q.cell_found;
+}
+
 unsigned fdt_bootargs(const void *blob, char *out, unsigned cap) {
-    fdt_query_t q = { "", ~0u, 0, 0, 0, 0, 0 };
+    fdt_query_t q = { "", ~0u, 0, 0, 0, 0, 0, 0, 0, 0 };
     unsigned i;
     if (!out || !cap) return 0;
     out[0] = 0;

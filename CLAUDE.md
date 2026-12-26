@@ -45,9 +45,9 @@ copying it onto the ramdisk, with no translation.
 | `docs/spec/testing.md` | `boot_run.sh`, render proofs, `test_all.sh`, in-OS suites, TLS host gate |
 | `docs/spec/mcp.md` | MCP bridge, tools, addon marketplace and doctrine |
 | `docs/spec/architecture.md` | VFS, mounts/pipes/fork/httpd, mutation-harness record, VMA, ABI versioning, decomposition |
-| `docs/spec/philosophy.md` | BSD-first native design vs Linux compatibility, security lineage, provenance policy, Unix roadmap |
+| `docs/spec/philosophy.md` | BSD-first native design vs Linux compatibility, pledge and unveil, security lineage, provenance policy, Unix roadmap |
 | `docs/spec/users.md` | Credential state and transitions, thread-group sharing, VFS permission model, login plan |
-| `docs/spec/portability.md` | x86 coupling ratchet (`check_arch_coupling.py`), HAL rule, arm64 port (`make arm64`), roadmap |
+| `docs/spec/portability.md` | x86 coupling ratchet (`check_arch_coupling.py`), HAL rule, device-tree ports (`arch/common`, `make arm64`, `make riscv64`), roadmap |
 
 ## Hard rules and hazards (always in force)
 - **Sibling sources**: `make update` (or `make update <repo>`) refreshes the
@@ -101,6 +101,12 @@ copying it onto the ramdisk, with no translation.
   pledge/unveil (OpenBSD) + Capsicum (FreeBSD), enforced explicitly in the
   syscall dispatcher and VFS. `seccomp-bpf` is Linux ABI compatibility only,
   never the native model.
+- **pledge/unveil** (`philosophy.md`): a new system call needs its row in
+  `headers/pledge_calls.h` or pledged programs die on it; a handler that turns a
+  program's path into a file goes through `path_for` (x86-64) or `at_resolve`
+  (`arch/common`), or calls `unveil_check` itself; a bare `fs_resolve` is a hole.
+- **Ports**: what arm64 and riscv64 share lives in `arch/common` and names no
+  processor; only `arch/<port>` and `headers/arch/<port>` do.
 - **Provenance**: a new or updated vendored dependency lands its entry in
   `PROVENANCE.json` (origin, license, upstream) in the same change;
   `tools/check_provenance.py` gates it in `make lint`.
@@ -135,13 +141,15 @@ make                        # zero warnings
 make lint                   # cppcheck, -Wextra ring-3, clang-tidy, bash -n, abi-numbers, fork-stubs, sanitize, addons, anchors
 sh src/test_all.sh          # one-boot non-interactive suite (117 PASS)
 ./tools/test_bdd.sh         # full interactive suite
+python3 tools/test_idle.py          # an idle guest halts: under 15% of a host CPU (needs KVM)
 python3 tools/test_gui_wm.py        # gfx survives Alt+Tab/tile, taskbar refocus
 python3 tools/test_gui_icon_cwd.py  # dock launch ignores shell cwd
 python3 tools/test_gui_fashion.py   # one cursor, stable frames, ESC quit
 python3 tools/test_gui_term.py      # busy program: last lines painted, clock runs
 python3 tools/test_gui_pointer.py   # buttons, wheel, left_handed, natural_scroll
 python3 tools/test_gui_gfxview.py   # fullscreen DOOM, Alt+Enter, tile, minimize, close
-python3 tools/test_gui_freedom.py   # freedom-gui: typing, Ctrl+V/Ctrl+C clipboard, menu click
+python3 tools/test_gui_freedom.py   # freedom-gui: typing, Ctrl+V/Ctrl+C clipboard, F11, menu click
+python3 tools/test_gui_freedom_page.py   # pages render in the confined tab worker
 ./tools/test_codecs.sh      # lzss/lz4/aes roundtrips (pass=3)
 ./tools/mutate.sh           # every mutant killed
 make test-tls test-vma test-lisp test-wl test-freedom-wl test-freedomui
@@ -156,12 +164,12 @@ make test-mip test-select-map  # mip HTTP install vectors + live ELF install; fd
 python3 tools/test_net_cards.py     # each card: DHCP, ping, 3 MB whole; no cable
 make test-dhcp                 # DHCP replies, damaged and hostile
 make test-startmenu test-settings test-percpu-rq   # menu parser/filter, settings table, run queues
-make arm64 && make test-fdt    # arm64 kernel builds; device tree reader vs hostile blobs
+make arm64 riscv64 && make test-fdt   # both ports build; device tree reader vs hostile blobs
 make test-seccomp-bpf test-minifs-tools   # seccomp-bpf checker/interpreter; mkfs counters, merge, fsck
 python3 tools/check_abi_numbers.py
 python3 -m unittest -v mcp/test_minios_mcp.py
 mcp/mutate_mcp.sh
-make test-arm64                # boots arm64.img on four QEMU virt variants
+make test-arm64 test-riscv64   # four QEMU virt variants each; SKIP is not a pass
 python3 tools/check_cohesion.py KNOWLEDGE_BASE.jsonld
 python3 tools/check_complexity.py --policy ARCH_POLICY.yaml
 python3 tools/check_surprising.py KNOWLEDGE_BASE.jsonld

@@ -45,6 +45,12 @@ static inline void arch_irq_enable(void) {
     __asm__ volatile("sti");
 }
 
+/** Docstring: Enable interrupts and halt to the next one, with no gap between
+ * the two where an interrupt could be missed. */
+static inline void arch_irq_enable_halt(void) {
+    __asm__ volatile("sti; hlt");
+}
+
 /** Docstring: Read the per-CPU base word: the first qword at the GS base,
  * which the scheduler sets to a self-pointer to the executing CPU's record. */
 static inline unsigned long arch_percpu_self(void) {

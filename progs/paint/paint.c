@@ -20,6 +20,7 @@
 #include <unistd.h>
 #include <stdint.h>
 #include "minios_abi.h"
+#include "bsdsec.h"
 #include "nuklear.h"
 #include "nuklear_minios.h"
 #include "nuklear_theme.h"
@@ -1005,6 +1006,11 @@ int main(int argc, char **argv) {
             strcpy(paint_path, argv[1]);
             paint_autoload = 1;
         }
+    }
+    /* A picture may be hostile: files and the window, no network, no programs. */
+    if (pledge("stdio rpath wpath cpath video", 0) != 0) {
+        printf("paint: pledge refused\n");
+        return 1;
     }
     paint_gui_run();
     return 0;

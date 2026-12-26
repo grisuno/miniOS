@@ -395,6 +395,14 @@ kernel heap exhausted it after a few threads (FreeDom runs many), so:
   ownership bitmap marks which heap frames the page allocator owns, so only
   those are ever freed as pages. A failed allocation is reported on the
   serial line (`kheap: allocation of N bytes failed`) where it happens.
+- **Heap lock.** Every heap entry runs under `heap_lock` in
+  `third_party/dlmalloc/dlmalloc_impl.c`, with interrupts off: a processor that
+  interrupted the holder and then allocated would wait for itself. Upstream's
+  own lock is compiled out for that reason. Copying and clearing block contents
+  stays outside the lock. Without it, two processes allocating at once tore the
+  free lists; it showed as a rare panic or endless loop in `mspace_free` when
+  FreeDom started on a fresh disk. `make KHEAP_GUARD=1` (testing.md) is the
+  debug build that finds the next one.
 - **Copy-on-write table.** Open addressing over the frame number, 65536
   entries (heap, created on the first fork), tombstones on delete, reset
   when empty and rehashed when tombstones pile up. The old 512-entry table
@@ -657,7 +665,7 @@ returns `-EFAULT`. `arch_prctl` accepts only canonical bases. Faulting user
 code still resets the machine (no IDT): interrupt delivery, fault handlers
 and a scheduler are the preemption track, not part of this contract.
 
-### ABI versions 15 and 16
+### ABI versions 15 to 17
 - **15**: `SYS_GFX_PRESENT` accepts `MINIOS_GFX_BUF_XRGB`, a surface of up to
   6 MB of 32-bit pixels with the size chosen by the program. The call returns
   the content origin and area of the window and the capacity in bytes, so a
@@ -665,6 +673,11 @@ and a scheduler are the preemption track, not part of this contract.
 - **16**: syscall 340 `MINIOS_SYS_SETTING`. `MINIOS_SETTING_ROW` copies the
   description of one setting (key, type, value, range) into a user buffer;
   `MINIOS_SETTING_SET` validates, applies and saves one (`desktop.md`).
+- **17**: 341 `MINIOS_SYS_PLEDGE` and 342 `MINIOS_SYS_UNVEIL`, the native
+  sandbox (`philosophy.md`, "pledge and unveil").
+- **Exit codes**: `exit` and `exit_group` keep the low 8 bits, as Linux does, so
+  `exit(-1)` is 255 and never looks like a signal. A foreground program ended by
+  a signal is reported as 128 + signal (a pledge violation is 134).
 - `link` and `symlink` answer `-EPERM`: MiniFS cannot create links, and a
   pretended success made programs lose files.
 
@@ -723,6 +736,18 @@ plus `make test-seccomp-bpf` for the interpreter.
   `execve` did, and a foreground `readlink` answered `-ENOENT`.
   `execve` of `/proc/self/exe` runs that path; `readlink` of
   `/proc/self/exe` answers it (no NUL, truncated to the buffer like Linux).
+- **`/proc` (`fs/procfs.c`).** Read-only text files built whole when they
+  are opened, so a reader sees one consistent snapshot: `/proc/self/` and
+  `/proc/<pid>/` with `cmdline`, `comm`, `stat`, `statm`, `status` and
+  `maps`, plus `/proc/meminfo`, `cpuinfo`, `uptime`, `loadavg`, `version`
+  and `filesystems`. `cmdline` is a kernel copy of argv taken at spawn and
+  `execve` (first `PROC_SEC_ARGS_MAX` bytes), inherited by fork, never read
+  from user memory. `maps` answers the caller's own process only (`-EACCES`
+  otherwise): another process's layout would defeat its ASLR. Opening for
+  writing is `-EACCES`; an unknown name is `-ENOENT`. FreeDom refuses to
+  start a worker when it cannot read `/proc/self/cmdline`, and glibc finds
+  the main thread's stack in `maps`. Mapped regions report `rw-p` and the
+  image `rwxp`: the VMA tree does not record protections.
 - **Best-effort isolation answers.** `unshare` (272) and the Landlock calls
   (444-446) answer `-ENOSYS` without the UNIMPL trace: FreeDom treats both as
   defense in depth and keeps seccomp as the mandatory boundary.

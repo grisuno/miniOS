@@ -13,6 +13,7 @@
 #include "sched.h"
 #include "sanitize.h"
 #include "proc_sec.h"
+#include "pledge.h"
 #include "syscalls_proc.h"
 
 long sys_minios_clone(long flags, long newsp, long a3, long a4, long a5, long a6) {
@@ -79,6 +80,14 @@ long sys_linux_getpid(long a1, long a2, long a3, long a4, long a5, long a6) {
     return current_pid > 0 ? current_pid : 1;
 }
 
+/* getppid (110): the parent process, 0 when that is the shell. */
+long sys_linux_getppid(long a1, long a2, long a3, long a4, long a5, long a6) {
+    proc_t *p = proc_get(current_pid);
+    (void)a1; (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
+    if (p && p->autoreap) p = proc_get(p->tgid);
+    return p && p->parent_pid > 0 ? p->parent_pid : 0;
+}
+
 /* Linux clone(2): (flags, newsp, parent_tid, child_tid, tls). */
 long sys_linux_clone(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a6;
@@ -119,6 +128,8 @@ long sys_linux_execve(long a1, long a2, long a3, long a4, long a5, long a6) {
     } else if (!fs_resolve(upath, resolved, sizeof(resolved))) {
         return -36;
     }
+    rc = unveil_check(resolved, UNVEIL_X);
+    if (rc) return rc;
     if (uargv) {
         if (!user_range_ok((unsigned long)uargv, sizeof(char *)))
             return EFAULT;
@@ -176,14 +187,14 @@ long do_proc_exit(long code) {
         do_exit((int)code);
         return 0;
     }
-    exec_exit_code = (int)code;
+    exec_exit_code = code < 0 ? LINUX_SIGNAL_EXIT_BASE - (int)code : (int)code;
     klongjmp(&exec_return, 1);
     return 0;
 }
 
 long sys_linux_exit(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
-    return do_proc_exit(a1);
+    return do_proc_exit(a1 & LINUX_EXIT_STATUS_MASK);
 }
 
 /* Linux wait status words (docs/spec/smp-sched.md): a normal exit carries

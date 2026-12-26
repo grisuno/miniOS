@@ -8,6 +8,8 @@
 
 #if defined(__aarch64__)
 #include "arch/arm64/cpu_ops.h"
+#elif defined(__riscv)
+#include "arch/riscv64/cpu_ops.h"
 #else
 #include "arch/x86/cpu_ops.h"
 #endif

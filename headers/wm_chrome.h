@@ -72,13 +72,27 @@ static inline int wm_chrome_blend_channel(int dst, int src, int alpha)
     return (src * a + dst * (255 - a) + 127) / 255;
 }
 
+/** Docstring: Two channels of a packed pixel, 16 bits apart. */
+#define WM_CHROME_PAIR_MASK 0x00FF00FFUL
+/** Docstring: Half of 255 and one, in both channels of a pair. */
+#define WM_CHROME_PAIR_HALF 0x007F007FUL
+#define WM_CHROME_PAIR_ONE  0x00010001UL
+
+/** Docstring: Blend two channels at once, a in 0..255. Each sum t is at most
+ * 255 * 255 + 127, where (t + 1 + t / 256) / 256 equals t / 255 exactly and
+ * stays inside its 16 bits, so the result is wm_chrome_blend_channel's. */
+static inline unsigned long wm_chrome_blend_pair(unsigned long dst, unsigned long src, unsigned long a)
+{
+    unsigned long t = (src & WM_CHROME_PAIR_MASK) * a + (dst & WM_CHROME_PAIR_MASK) * (255UL - a) +
+                      WM_CHROME_PAIR_HALF;
+    return ((t + WM_CHROME_PAIR_ONE + ((t >> 8) & WM_CHROME_PAIR_MASK)) >> 8) & WM_CHROME_PAIR_MASK;
+}
+
 /** Docstring: Blend a packed src pixel over a packed dst pixel. */
 static inline unsigned long wm_chrome_blend(unsigned long dst, unsigned long src, int alpha)
 {
-    int r = wm_chrome_blend_channel((int)((dst >> 16) & 0xFF), (int)((src >> 16) & 0xFF), alpha);
-    int g = wm_chrome_blend_channel((int)((dst >> 8) & 0xFF), (int)((src >> 8) & 0xFF), alpha);
-    int b = wm_chrome_blend_channel((int)(dst & 0xFF), (int)(src & 0xFF), alpha);
-    return ((unsigned long)r << 16) | ((unsigned long)g << 8) | (unsigned long)b;
+    unsigned long a = (unsigned long)wm_chrome_clamp(alpha);
+    return wm_chrome_blend_pair(dst, src, a) | ((wm_chrome_blend_pair(dst >> 8, src >> 8, a) & 0xFFUL) << 8);
 }
 
 /** Docstring: Add a signed delta to every channel of a packed pixel. */

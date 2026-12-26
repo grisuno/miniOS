@@ -246,3 +246,40 @@ on an absent PS/2 mouse" holds the `sched` mark under 1000 ms, the mutant
 phase of `test_gui_freedom.py` guards the other direction.
 `bootlog` also marks `minifs-mounted`, `fb-init` and `sb16` now, so the next
 slow phase shows up by name.
+
+### Shared program images (`kernel/exec_image.c`)
+`execve` of a large static program read the whole file from disk, checked
+its signature, copied it into a new window and then compared the copy byte by
+byte (a leftover diagnostic). FreeDom does this for every tab: 203 ms and 22
+MB per worker, with interrupts off for the copy. Now the first `execve` keeps
+the pristine window and continues in a copy-on-write fork of it, and later
+ones fork the kept window: 0.24 to 0.42 ms, sharing every page not written.
+
+- **Key**: MiniFS inode and content version, a counter bumped by each write
+  (start and end), truncate and unlink. The version is read before the file
+  is, so a program rewritten meanwhile is never kept as the new one.
+- **Life**: counted by process (`exec_image_bind`, inherited by fork,
+  released at reap or at the next `execve`); the last user frees the window.
+- **Not kept**: position-independent and dynamic programs (each process
+  draws its own base), ramdisk files, and anything past `EXEC_IMAGES` slots.
+  Break and stack slides are still drawn per process, and the execute
+  permission is checked on every open.
+
+### The idle machine (`kernel/sched.c`, `kernel/console_in.c`)
+Found with `tools/profile_guest.py idle`: at the prompt every sample was a read
+of the keyboard or serial status port. The shell polled without pause, and under
+a hypervisor each read is an exit. `idle_rest` (`smp-sched.md`, "Halting") halts
+instead. Host processor used by the guest under KVM (`tools/test_idle.py`):
+
+| Situation | Before | After |
+|-----------|--------|-------|
+| prompt | 100% | 1% |
+| FreeDom open on a still page | 100% | 1% |
+| prompt, 4 processors | 100% | 1% |
+
+A halted prompt answers a line in about 5 ms.
+
+### Alpha blending (`headers/wm_chrome.h`)
+`tools/profile_guest.py drag` put 19% of a window drag in `wm_chrome_blend`. It
+now blends red and blue in one multiplication and gives the same bits: 130 ms to
+37 ms for the same work in a host benchmark, 7% of the drag profile.

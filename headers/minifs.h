@@ -132,6 +132,7 @@ int  minifs_rmdir(const char *path);
  * parent refuses. Returns 0 on success, -1 on any failure. */
 int  minifs_rename(const char *oldpath, const char *newpath);
 int  minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len);
+unsigned minifs_content_version(int ino);
 int  minifs_write(int inode_num, const void *buf, unsigned int offset, unsigned int len);
 int  minifs_truncate(int inode_num, unsigned int new_size);
 int  minifs_stat(int inode_num, MiniFSInode *out);

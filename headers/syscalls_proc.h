@@ -14,6 +14,7 @@ long sys_minios_clone(long flags, long newsp, long a3, long a4, long a5, long a6
 long sys_minios_thread_spawn(long a1, long a2, long a3, long a4, long a5, long a6);
 long sys_linux_yield(long a1, long a2, long a3, long a4, long a5, long a6);
 long sys_linux_getpid(long a1, long a2, long a3, long a4, long a5, long a6);
+long sys_linux_getppid(long a1, long a2, long a3, long a4, long a5, long a6);
 long sys_linux_gettid(long a1, long a2, long a3, long a4, long a5, long a6);
 long sys_linux_fork(long a1, long a2, long a3, long a4, long a5, long a6);
 long sys_linux_clone(long a1, long a2, long a3, long a4, long a5, long a6);

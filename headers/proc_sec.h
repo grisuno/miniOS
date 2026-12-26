@@ -27,6 +27,14 @@ void proc_sec_set_exe(int pid, const char *resolved);
 /* Resolved image path of pid ("" when unknown). */
 const char *proc_sec_exe(int pid);
 
+/* Bytes of argv kept for /proc/<pid>/cmdline. */
+#define PROC_SEC_ARGS_MAX 4096u
+/* Keep a copy of a new image's argv (kernel strings). Without memory for
+ * it the process runs and its cmdline reads empty. */
+void proc_sec_set_args(int pid, int argc, char *const *argv);
+/* Copy pid's argv, each string NUL-terminated, into out; the length. */
+unsigned proc_sec_args(int pid, char *out, unsigned cap);
+
 /* Run the caller's filters for syscall n. Returns 1 and stores the value
  * the syscall must answer in *ret when a filter decided it (ERRNO, TRACE,
  * USER_NOTIF); kills the caller for KILL and TRAP; returns 0 to let the

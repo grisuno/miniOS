@@ -1,29 +1,12 @@
-/** Docstring: AArch64 platform: memory map, PL011 serial line, GICv2, the
- * generic timer and PSCI. Every base address comes from the device tree. */
+/** Docstring: AArch64 platform: PL011 serial line, GIC, the generic timer
+ * and PSCI. Every base address comes from the device tree. */
 #include "kernel.h"
-#include "rtc.h"
 #include "sched.h"
 #include "fdt.h"
 #include "ktime.h"
 #include "arch/hal_io.h"
 #include "arch/arm64/regs.h"
-#include "arch/arm64/user.h"
-
-#define GB (1UL << 30)
-#define MB2 (2UL << 20)
-#define TABLE_ENTRIES 512
-/** Docstring: Gigabytes the identity map covers (39-bit addresses). */
-#define MAP_GB 512UL
-
-#define PTE_BLOCK 0x1UL
-#define PTE_TABLE 0x3UL
-#define PTE_ATTR(i) ((unsigned long)(i) << 2)
-#define PTE_RO (2UL << 6)
-#define PTE_INNER_SHARED (3UL << 8)
-#define PTE_ACCESSED (1UL << 10)
-#define PTE_NOEXEC (3UL << 53)
-#define PTE_NORMAL (PTE_ATTR(ATTR_NORMAL) | PTE_INNER_SHARED | PTE_ACCESSED)
-#define PTE_DEVICE (PTE_ATTR(ATTR_DEVICE) | PTE_ACCESSED | PTE_NOEXEC)
+#include "arch/common/user.h"
 
 #define UART_DR 0x00
 #define UART_FR 0x18
@@ -54,62 +37,23 @@
 /** Docstring: Private interrupt of the virtual timer, fixed by the Arm base
  * system architecture. */
 #define TIMER_INTID 27u
-#define TICK_HZ 100UL
 /** Docstring: Exception class of a data abort taken in the kernel. */
 #define EC_DATA_ABORT_EL1 0x25UL
+#define EC_SVC 0x15UL
+#define EC_INSN_ABORT 0x20UL
+#define EC_DATA_ABORT 0x24UL
+#define ESR_WNR (1UL << 6)
 
-extern char arm64_text_end[], arm64_image_start[];
+#define PSCI_SYSTEM_OFF 0x84000008UL
+#define PSCI_SYSTEM_RESET 0x84000009UL
 
-const void *arm64_fdt;
+/** Docstring: Set by start.S. Exception level the loader entered at: 2 means
+ * the kernel owns the hypervisor level and firmware calls go to EL3 (SMC), 1
+ * that a hypervisor answers them (HVC). */
 unsigned long arm64_entry_level;
-volatile char arm64_text_cells[ARCH_TEXT_CELLS * 2];
-static unsigned long ram_start;
-static unsigned long ram_end;
-static unsigned long l1_table[TABLE_ENTRIES] __attribute__((aligned(4096)));
-static unsigned long l2_kernel[TABLE_ENTRIES] __attribute__((aligned(4096)));
 static volatile unsigned char *uart;
 static volatile unsigned char *gic_dist;
 static volatile unsigned char *gic_cpu;
-static unsigned long timer_hz;
-static unsigned long timer_start;
-
-unsigned long arch_ram_top(void) {
-    return ram_end;
-}
-
-unsigned long arm64_ram_bytes(void) {
-    return ram_end - ram_start;
-}
-
-int arm64_memory_init(const void *fdt) {
-    unsigned long base = 0, size = 0, here = (unsigned long)arm64_image_start;
-    unsigned long g, i;
-    unsigned bank;
-    int found = 0;
-    for (g = 0; g < MAP_GB; g++) l1_table[g] = (g * GB) | PTE_DEVICE | PTE_BLOCK;
-    for (bank = 0; fdt_find_memory(fdt, bank, &base, &size); bank++) {
-        unsigned long end = base + size;
-        if (end < base || end > MAP_GB * GB) continue;
-        for (g = base / GB; g * GB < end; g++)
-            l1_table[g] = (g * GB) | PTE_NORMAL | PTE_NOEXEC | PTE_BLOCK;
-        if (here >= base && here < end) {
-            ram_start = base;
-            ram_end = end;
-            found = 1;
-        }
-    }
-    if (!found) return 0;
-    g = here / GB;
-    for (i = 0; i < TABLE_ENTRIES; i++) {
-        unsigned long pa = g * GB + i * MB2;
-        int code = pa >= here && pa < (unsigned long)arm64_text_end;
-        l2_kernel[i] = pa | PTE_NORMAL | PTE_BLOCK | (code ? PTE_RO : PTE_NOEXEC);
-    }
-    l1_table[g] = (unsigned long)l2_kernel | PTE_TABLE;
-    arm64_user_tables(l1_table);
-    arm64_mmu_on((unsigned long)l1_table);
-    return 1;
-}
 
 static unsigned rd(volatile unsigned char *base, unsigned off) {
     return hal_mmio_read32((const volatile unsigned *)(base + off));
@@ -119,14 +63,14 @@ static void wr(volatile unsigned char *base, unsigned off, unsigned v) {
     hal_mmio_write32((volatile unsigned *)(base + off), v);
 }
 
-void arm64_uart_init(void) {
+void port_uart_init(void) {
     unsigned long base, size;
-    if (fdt_find_compatible(arm64_fdt, "arm,pl011", 0, 0, &base, &size))
+    if (fdt_find_compatible(port_fdt, "arm,pl011", 0, 0, &base, &size))
         uart = (volatile unsigned char *)base;
 }
 
 void serial_init(void) {
-    arm64_uart_init();
+    port_uart_init();
 }
 
 void serial_putc(char c) {
@@ -151,7 +95,7 @@ int serial_getc(void) {
 /** Docstring: Program the next tick one period after the previous deadline,
  * so a late interrupt does not stretch the clock. */
 static void timer_rearm(int first) {
-    unsigned long period = timer_hz / TICK_HZ;
+    unsigned long period = port_tick_period();
     if (first) {
         __asm__ volatile("msr cntv_tval_el0, %0" : : "r"(period));
         __asm__ volatile("msr cntv_ctl_el0, %0" : : "r"(1UL));
@@ -169,11 +113,11 @@ static void timer_rearm(int first) {
 static int gic_v2_start(void) {
     unsigned long dist, cpu, size;
     const char *name = "arm,cortex-a15-gic";
-    if (!fdt_find_compatible(arm64_fdt, name, 0, 0, &dist, &size)) {
+    if (!fdt_find_compatible(port_fdt, name, 0, 0, &dist, &size)) {
         name = "arm,gic-400";
-        if (!fdt_find_compatible(arm64_fdt, name, 0, 0, &dist, &size)) return 0;
+        if (!fdt_find_compatible(port_fdt, name, 0, 0, &dist, &size)) return 0;
     }
-    if (!fdt_find_compatible(arm64_fdt, name, 0, 1, &cpu, &size)) return 0;
+    if (!fdt_find_compatible(port_fdt, name, 0, 1, &cpu, &size)) return 0;
     gic_dist = (volatile unsigned char *)dist;
     gic_cpu = (volatile unsigned char *)cpu;
     hal_mmio_write8(gic_dist + GICD_IPRIORITYR + TIMER_INTID, GIC_PRIORITY);
@@ -189,8 +133,8 @@ static int gic_v2_start(void) {
 static int gic_v3_start(void) {
     unsigned long dist, redist, size, deadline;
     volatile unsigned char *r;
-    if (!fdt_find_compatible(arm64_fdt, "arm,gic-v3", 0, 0, &dist, &size) ||
-        !fdt_find_compatible(arm64_fdt, "arm,gic-v3", 0, 1, &redist, &size)) return 0;
+    if (!fdt_find_compatible(port_fdt, "arm,gic-v3", 0, 0, &dist, &size) ||
+        !fdt_find_compatible(port_fdt, "arm,gic-v3", 0, 1, &redist, &size)) return 0;
     gic_dist = (volatile unsigned char *)dist;
     r = (volatile unsigned char *)redist;
     wr(gic_dist, GICD_CTLR, GICD_V3_ENABLE_G1NS);
@@ -207,15 +151,14 @@ static int gic_v3_start(void) {
     return 1;
 }
 
-int arm64_tick_start(void) {
+int port_tick_start(void) {
     if (!gic_v2_start() && !gic_v3_start()) return 0;
-    (void)ktime_ms();
     timer_rearm(1);
     arch_irq_enable();
     return 1;
 }
 
-void arm64_irq(arm64_frame_t *f) {
+void port_irq(port_frame_t *f) {
     unsigned long iar;
     unsigned id;
     (void)f;
@@ -225,46 +168,44 @@ void arm64_irq(arm64_frame_t *f) {
     if (id >= GIC_SPURIOUS) return;
     if (id == TIMER_INTID) {
         timer_rearm(0);
-        sys_ticks++;
-        arm64_input_poll();
+        port_tick();
     }
     if (gic_cpu) wr(gic_cpu, GICC_EOIR, (unsigned)iar);
     else __asm__ volatile("msr S3_0_C12_C12_1, %0" : : "r"(iar));
 }
 
 /** Docstring: Fatal exception: report on the serial line and stop. */
-void arm64_fault(arm64_frame_t *f, unsigned long esr, unsigned long far) {
+void port_fault(port_frame_t *f, unsigned long esr, unsigned long far) {
     int i;
     arch_irq_disable();
-    if (((esr >> 26) & 0x3FUL) == EC_DATA_ABORT_EL1 && arm64_user_owns(far)) {
+    if (((esr >> 26) & 0x3FUL) == EC_DATA_ABORT_EL1 && port_user_owns(far)) {
         kprintf("\nprogram stopped: the kernel could not use its address 0x%lx\n", far);
-        arm64_user_exit(UEXIT_FAULT);
+        port_user_exit(UEXIT_FAULT);
     }
     kprintf("\narm64: fatal exception class 0x%lx esr 0x%lx\n", (esr >> 26) & 0x3FUL, esr);
-    kprintf("arm64: pc 0x%lx address 0x%lx lr 0x%lx\n", f->elr, far, f->x[30]);
+    kprintf("arm64: pc 0x%lx address 0x%lx lr 0x%lx\n", f->pc, far, PORT_RETURN_ADDRESS(f));
     for (i = 0; i < 30; i += 3)
         kprintf("arm64: x%d 0x%lx 0x%lx 0x%lx\n", i, f->x[i], f->x[i + 1], f->x[i + 2]);
     for (;;) arch_halt();
 }
 
-static void ktime_init(void) {
-    __asm__ volatile("mrs %0, cntfrq_el0" : "=r"(timer_hz));
-    if (timer_hz < 1000UL) timer_hz = 1000UL;
-    timer_start = arch_cycle_counter();
+/** Docstring: System call, first touch of a page, or an error. */
+void port_user_sync(port_frame_t *f, unsigned long esr, unsigned long far) {
+    unsigned long ec = (esr >> 26) & 0x3FUL;
+    if (ec == EC_SVC) port_user_call(f);
+    else if (ec == EC_INSN_ABORT) port_user_touch(f, ec, far, UPROT_EXEC);
+    else if (ec == EC_DATA_ABORT) port_user_touch(f, ec, far, (esr & ESR_WNR) ? UPROT_WRITE : UPROT_READ);
+    else port_user_fault(f, ec, far, UEXIT_ILLEGAL);
 }
 
-unsigned long ktime_ms(void) {
-    if (!timer_hz) ktime_init();
-    return (arch_cycle_counter() - timer_start) / (timer_hz / 1000UL);
+unsigned long port_timer_hz(void) {
+    unsigned long hz;
+    __asm__ volatile("mrs %0, cntfrq_el0" : "=r"(hz));
+    return hz;
 }
 
-unsigned long ktime_us(void) {
-    if (!timer_hz) ktime_init();
-    return ktime_us_from_delta(arch_cycle_counter() - timer_start, timer_hz / 1000UL);
-}
-
-void arm64_psci(unsigned long function) {
-    register unsigned long x0 __asm__("x0") = function;
+void port_firmware_stop(int restart) {
+    register unsigned long x0 __asm__("x0") = restart ? PSCI_SYSTEM_RESET : PSCI_SYSTEM_OFF;
     if (arm64_entry_level == 2)
         __asm__ volatile("smc #0" : "+r"(x0) : : "x1", "x2", "x3", "memory");
     else
@@ -272,40 +213,8 @@ void arm64_psci(unsigned long function) {
 }
 
 /** Docstring: Seconds since 1970 from the PL031 clock, 0 without one. */
-static unsigned long rtc_seconds(void) {
+unsigned long port_rtc_seconds(void) {
     unsigned long base, size;
-    if (!fdt_find_compatible(arm64_fdt, "arm,pl031", 0, 0, &base, &size)) return 0;
+    if (!fdt_find_compatible(port_fdt, "arm,pl031", 0, 0, &base, &size)) return 0;
     return hal_mmio_read32((const volatile unsigned *)base);
-}
-
-int rtc_read_tod(int *hour, int *min, int *sec) {
-    unsigned long t = rtc_seconds();
-    if (!t || !hour || !min || !sec) return 0;
-    *hour = (int)(t / 3600UL % 24UL);
-    *min = (int)(t / 60UL % 60UL);
-    *sec = (int)(t % 60UL);
-    return 1;
-}
-
-int rtc_read_date(int *year, int *mon, int *day) {
-    unsigned long t = rtc_seconds();
-    if (!t || !year || !mon || !day) return 0;
-    rtc_civil_from_days((long)(t / 86400UL), year, mon, day);
-    return 1;
-}
-
-unsigned long wall_us_now(void) {
-    static unsigned long boot_seconds;
-    if (!boot_seconds) boot_seconds = rtc_seconds() - ktime_ms() / 1000UL;
-    return boot_seconds * 1000000UL + ktime_us();
-}
-
-void platform_poweroff(void) {
-    arm64_psci(PSCI_SYSTEM_OFF);
-    for (;;) arch_halt();
-}
-
-void platform_reboot(void) {
-    arm64_psci(PSCI_SYSTEM_RESET);
-    for (;;) arch_halt();
 }

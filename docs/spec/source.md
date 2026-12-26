@@ -189,6 +189,12 @@ self-hosted compiler drives the same edit/compile/link/run loop as
 | `kernel/editor.c` / `headers/editor.h` | line editor (nano-like: status, goto, search, range listing) |
 | `kernel/syscalls.c` | Linux ABI syscall dispatcher, user pointer validation |
 | `kernel/syscalls_proc.c` / `headers/syscalls_proc.h` | process syscalls: clone, seccomp, nice, yield, getpid/tid, exit, wait4, kill |
+| `kernel/pledge.c` / `headers/pledge.h`, `headers/pledge_calls.h` | pledge and unveil; which promise each system call needs |
+| `kernel/exec_image.c` | copy-on-write program images shared between processes |
+| `fs/procfs.c` | read-only `/proc` text files |
+| `arch/common/`, `arch/arm64/`, `arch/riscv64/` | the device-tree ports: shared part and what each processor adds |
+| `progs/bsdsec.h` | `pledge()` and `unveil()` for C programs |
+| `progs/port/` | self tests of the ports |
 | `kernel/redirect.c` | shell I/O redirection (`>`, `>>`) |
 | `kernel/sched.c` | process management, timer ISR, desktop tick |
 | `kernel/vga_fb.c` | VESA framebuffer desktop, windowed terminal, mouse, WM |

@@ -27,6 +27,7 @@
 
 #include "tls_port.h"
 #include "tls.h"
+#include "bsdsec.h"
 
 /* cert-err33-c: every diagnostic write is checked. stderr carries only
  * diagnostics here (the page body goes to stdout, itself checked at the
@@ -83,6 +84,11 @@ int main(int argc, char **argv) {
     if (argc - argi < 1) {
         diag("usage: tlsget [-q] <host-or-ip> [path] [port]\n");
         return 2;
+    }
+    /* Everything below reads what a stranger sent: sockets and names only. */
+    if (pledge("stdio inet dns", 0) != 0) {
+        diag("tlsget: pledge refused\n");
+        return 1;
     }
     host = argv[argi];
     if (argc - argi > 1) path = argv[argi + 1];

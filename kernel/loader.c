@@ -80,6 +80,8 @@ typedef struct {
 
 #define EM_X86_64  62
 #define PT_LOAD     1
+#define PT_DYNAMIC  2
+#define PT_INTERP   3
 #define PT_NOTE     4
 
 /* ELF note header (namesz, descsz, type); name and descriptor follow, each
@@ -1453,6 +1455,33 @@ int elf_wants_process(const void *data, unsigned size) {
     return 0;
 }
 
+/* End of the highest segment of a fixed-address static program, 0 for any
+ * other kind. load_exec_elf_into has validated the headers. */
+unsigned long elf_static_end(const void *data) {
+    const Elf64_Ehdr *e = (const Elf64_Ehdr *)data;
+    unsigned long end = 0;
+    unsigned i;
+    if (e->e_type != ET_EXEC) return 0;
+    for (i = 0; i < e->e_phnum; i++) {
+        const Elf64_Phdr *ph = (const Elf64_Phdr *)((const char *)data + e->e_phoff +
+                                                    (unsigned long)i * e->e_phentsize);
+        if (ph->p_type == PT_DYNAMIC || ph->p_type == PT_INTERP) return 0;
+        if (ph->p_type == PT_LOAD && ph->p_vaddr + ph->p_memsz > end) end = ph->p_vaddr + ph->p_memsz;
+    }
+    return end;
+}
+
+/* First program break after an image that ends at end: page aligned and
+ * slid by a random number of pages. 0 when the image reaches the heap cap. */
+unsigned long exec_initial_brk(unsigned long end) {
+    unsigned long b = ALIGN_UP(end, 0x1000);
+    unsigned long lim = USER_HEAP_CEIL;
+    unsigned long pad = aslr_brk_pages() * 0x1000UL;
+    if (DOOM_BACKBUF_ADDR < lim) lim = DOOM_BACKBUF_ADDR;
+    if (b > lim) return 0;
+    return b + pad <= lim && b + pad >= b ? b + pad : b;
+}
+
 void *load_exec_elf_into(void *data, unsigned size, unsigned long cr3,
                          unsigned long *brk_out, unsigned long *base_out) {
     Elf64_Ehdr *e = (Elf64_Ehdr *)data;
@@ -1513,41 +1542,8 @@ void *load_exec_elf_into(void *data, unsigned size, unsigned long cr3,
     if (max_end == 0) { kprintf("exec_into: no segments\n"); goto fail; }
     for (i = 0; i < nxr; i++)
         mm_user_set_exec(xr[i].start, xr[i].end, cr3);
-    /* TEMPORARY torn-load probe (diagnosing concurrent-spawn #UD root
-     * cause; removed once the writer is found): re-read every byte of
-     * every PT_LOAD under the child CR3 and compare with the file
-     * image. A mismatch names a torn copy or torn file buffer at load
-     * time (with the failing offset); a full match proves the
-     * corruption lands after publish (post-spawn writer). */
-    for (i = 0; i < e->e_phnum; i++) {
-        unsigned long dst;
-        unsigned long want;
-        unsigned long k;
-        unsigned long badat = 0;
-        int bad = 0;
-        if (ph[i].p_type != PT_LOAD) continue;
-        if (ph[i].p_filesz == 0) continue;
-        dst = base + ph[i].p_vaddr;
-        want = ph[i].p_filesz;
-        { irqflags_t vflags = spin_save_irq();
-        __asm__ volatile("mov %0, %%cr3" :: "r"((unsigned long)cr3) : "memory");
-        for (k = 0; k < want; k++)
-            if (((unsigned char *)dst)[k] != ((unsigned char *)data)[ph[i].p_offset + k]) { bad = 1; badat = k; break; }
-        __asm__ volatile("mov %0, %%cr3" :: "r"(saved_cr3) : "memory");
-        spin_restore_irq(vflags); }
-        if (bad) kprintf("exec_into: VERIFY-FAIL seg %u dst %lx off %lx\n",
-                         i, dst, badat);
-    }
-    {
-        unsigned long b = ALIGN_UP(max_end, 0x1000);
-        unsigned long lim = USER_HEAP_CEIL;
-        unsigned long pad;
-        if (DOOM_BACKBUF_ADDR < lim) lim = DOOM_BACKBUF_ADDR;
-        if (b > lim) { kprintf("exec_into: brk over cap\n"); goto fail; }
-        pad = aslr_brk_pages() * 0x1000UL;
-        if (b + pad <= lim && b + pad >= b) b += pad;
-        *brk_out = b;
-    }
+    *brk_out = exec_initial_brk(max_end);
+    if (!*brk_out) { kprintf("exec_into: brk over cap\n"); goto fail; }
     if (base_out) *base_out = base;
     return (void *)(base + e->e_entry);
 fail:

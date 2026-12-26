@@ -14,6 +14,7 @@
 #include "syscalls_proc.h"
 #include "seccomp_bpf.h"
 #include "proc_sec.h"
+#include "pledge.h"
 
 #define LINUX_PR_GET_DUMPABLE      3
 #define LINUX_PR_SET_DUMPABLE      4
@@ -30,8 +31,12 @@
 #define LINUX_SECCOMP_SET_MODE_FILTER  1
 #define LINUX_SECCOMP_GET_ACTION_AVAIL 2
 /* The system call table programs use, for filters and strict mode. */
-#if defined(__aarch64__)
+#if defined(__aarch64__) || defined(__riscv)
+#if defined(__riscv)
+#define SEC_AUDIT_ARCH         SBPF_AUDIT_ARCH_RISCV64
+#else
 #define SEC_AUDIT_ARCH         SBPF_AUDIT_ARCH_AARCH64
+#endif
 #define LINUX_NR_READ          63
 #define LINUX_NR_WRITE         64
 #define LINUX_NR_RT_SIGRETURN  139
@@ -69,6 +74,17 @@ static unsigned char sec_undumpable[MAX_PROCS];
 static unsigned char sec_mode[MAX_PROCS];
 static char          sec_exe[MAX_PROCS][RAMDISK_FNAME_LEN];
 
+/* argv of the running image, shared by the processes forked from it. */
+typedef struct {
+    int      ref;
+    unsigned len;
+    char     text[];
+} sec_args_t;
+
+static sec_args_t *sec_args[MAX_PROCS];
+/* Leaf lock of sec_args and the reference counts behind it. */
+static spinlock_t  sec_args_lock = SPINLOCK_INIT;
+
 /* The strict-mode program: read, write, exit and rt_sigreturn only. */
 static const sbpf_insn sec_strict_prog[] = {
     { SBPF_LD | SBPF_W | SBPF_ABS, 0, 0, 0 },
@@ -94,10 +110,66 @@ static void chain_put(sec_filter_t *f) {
     }
 }
 
+/* Point pid at fresh (0 drops it), taking over the caller's reference. */
+static void args_replace(int pid, sec_args_t *fresh) {
+    irqflags_t flags;
+    sec_args_t *old;
+    spin_lock_irqsave(&sec_args_lock, &flags);
+    old = sec_args[pid];
+    sec_args[pid] = fresh;
+    if (old && --old->ref > 0) old = 0;
+    spin_unlock_irqrestore(&sec_args_lock, flags);
+    kfree(old);
+}
+
+static void args_share(int child, int parent) {
+    irqflags_t flags;
+    spin_lock_irqsave(&sec_args_lock, &flags);
+    sec_args[child] = sec_args[parent];
+    if (sec_args[child]) sec_args[child]->ref++;
+    spin_unlock_irqrestore(&sec_args_lock, flags);
+}
+
+void proc_sec_set_args(int pid, int argc, char *const *argv) {
+    sec_args_t *a;
+    unsigned len = 0, n;
+    int i;
+    if (!pid_ok(pid)) return;
+    for (i = 0; argv && i < argc && argv[i] && len < PROC_SEC_ARGS_MAX; i++)
+        len += (unsigned)kstrlen(argv[i]) + 1U;
+    if (len > PROC_SEC_ARGS_MAX) len = PROC_SEC_ARGS_MAX;
+    a = len ? kmalloc(sizeof(*a) + len) : 0;
+    if (a) {
+        a->ref = 1;
+        a->len = 0;
+        for (i = 0; i < argc && argv[i] && a->len < len; i++) {
+            n = (unsigned)kstrlen(argv[i]) + 1U;
+            if (n > len - a->len) n = len - a->len;
+            kmemcpy(a->text + a->len, argv[i], n);
+            a->len += n;
+        }
+    }
+    args_replace(pid, a);
+}
+
+unsigned proc_sec_args(int pid, char *out, unsigned cap) {
+    irqflags_t flags;
+    unsigned n = 0;
+    if (!pid_ok(pid)) return 0;
+    spin_lock_irqsave(&sec_args_lock, &flags);
+    if (sec_args[pid]) {
+        n = sec_args[pid]->len < cap ? sec_args[pid]->len : cap;
+        kmemcpy(out, sec_args[pid]->text, n);
+    }
+    spin_unlock_irqrestore(&sec_args_lock, flags);
+    return n;
+}
+
 void proc_sec_inherit(int child, int parent) {
     sec_filter_t *f;
     if (!pid_ok(child)) return;
     proc_sec_release(child);
+    pledge_inherit(child, parent);
     if (!pid_ok(parent)) return;
     f = sec_chain[parent];
     if (f) __sync_fetch_and_add(&f->ref, 1);
@@ -106,6 +178,7 @@ void proc_sec_inherit(int child, int parent) {
     sec_undumpable[child] = sec_undumpable[parent];
     sec_mode[child] = sec_mode[parent];
     kmemcpy(sec_exe[child], sec_exe[parent], RAMDISK_FNAME_LEN);
+    args_share(child, parent);
 }
 
 void proc_sec_release(int pid) {
@@ -118,12 +191,16 @@ void proc_sec_release(int pid) {
     sec_undumpable[pid] = 0;
     sec_mode[pid] = LINUX_SECCOMP_MODE_DISABLED;
     sec_exe[pid][0] = 0;
+    args_replace(pid, 0);
+    pledge_release(pid);
 }
 
 /* execve keeps the filters and no_new_privs (Linux) and makes the fresh
  * image dumpable again. */
 void proc_sec_exec(int pid) {
-    if (pid_ok(pid)) sec_undumpable[pid] = 0;
+    if (!pid_ok(pid)) return;
+    sec_undumpable[pid] = 0;
+    pledge_exec(proc_group_of(pid));
 }
 
 void proc_sec_set_exe(int pid, const char *resolved) {

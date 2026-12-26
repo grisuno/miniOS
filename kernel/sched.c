@@ -12,6 +12,9 @@
 #include "percpu_rq.h"
 #include "rcu.h"
 #include "proc_sec.h"
+#include "pledge.h"
+#include "procfs.h"
+#include "exec_image.h"
 #include "ksignal.h"
 #include "bootdefs.h"
 #include "vga_fb.h"
@@ -807,7 +810,7 @@ static void pic_init(void) {
     hal_outb(HAL_PIC1_DATA, 0x04); hal_outb(HAL_PIC2_DATA, 0x02);
     hal_outb(HAL_PIC1_DATA, 0x01); hal_outb(HAL_PIC2_DATA, 0x01);
     /* Master: unmask IRQ0 (timer) + IRQ1 (keyboard) + IRQ2 (cascade) +
-     * IRQ4 (COM1, UART IER stays 0 so it never fires) +
+     * IRQ4 (COM1 receive, only to end a halt) +
      * IRQ5 (Sound Blaster 16 DMA done).  In the mask register a bit set
      * means masked, so 0xC8 masks only IRQ3, IRQ6 and IRQ7.  Masking IRQ5
      * here starves the SB16 completion interrupt and leaves audio on the
@@ -1064,7 +1067,7 @@ void smp_ap_idle_loop(void) {
     int cpu = this_cpu()->cpu_id;
     int vm_only = !this_cpu()->is_bsp;
     for (;;) {
-        __asm__ volatile("cli");
+        arch_irq_disable();
         __sync_fetch_and_add(&smp_idle_polls[cpu], 1);
         int pid = smp_claim_thread_v(vm_only);
         if (pid < 0) {
@@ -1217,6 +1220,8 @@ static cpu_t *cpu_or_null(void) {
     return (cpu_t *)v;
 }
 
+static void end_naps(int kinds);
+
 void isr_dispatch(int vector, trap_frame_t *frame) {
     if (vector == 32) {
         cpu_t *cpu = cpu_or_null();
@@ -1245,6 +1250,7 @@ void isr_dispatch(int vector, trap_frame_t *frame) {
             __sync_fetch_and_add(&cpu_idle_ticks[cpu->cpu_id], 1);
         if (cpu->is_bsp) {
             pic_eoi(0);
+            end_naps(NAP_IO | NAP_TIME);
             tick_run_usb();
             tick_run_audio();
             rcu_note_tick(cpu->cpu_id);
@@ -2095,12 +2101,16 @@ static int proc_spawn_elf_inner(const char *name, void *data, unsigned size,
             child->mmap_cur -= mp;
     }
     kstrncpy(child->name, name, sizeof(child->name) - 1);
-    /* A spawned image starts unconfined, with its own resolved path for
+    /* A spawned image starts with what its creator pledged for an exec, with its own resolved path for
      * /proc/self/exe (docs/spec/kernel.md). */
     proc_sec_release(pid);
+    pledge_inherit(pid, current_pid);
+    pledge_exec(pid);
+    exec_image_release(pid);
     {
         char exe[RAMDISK_FNAME_LEN];
         if (fs_resolve(name, exe, sizeof(exe))) proc_sec_set_exe(pid, exe);
+        proc_sec_set_args(pid, argc, argv);
     }
     kstack_top = alloc_kstack();
     if (!kstack_top) {
@@ -2231,6 +2241,111 @@ static inline void sched_park_as_returned(proc_t *cur) {
     sched_park_capture(cur);
 }
 
+/* Posted events so far, and what each napping slot saw before it tested
+ * its condition. */
+static volatile unsigned io_seq;
+static unsigned nap_seq[MAX_PROCS];
+
+unsigned io_event_seq(void) {
+    return __atomic_load_n(&io_seq, __ATOMIC_ACQUIRE);
+}
+
+/* Make napping slots runnable. Takes no lock, so any path may post: a slot
+ * shows PROC_BLOCKED with a nap only once its context is saved. */
+static void end_naps(int kinds) {
+    int i;
+    for (i = 1; i < MAX_PROCS; i++)
+        if (procs[i].state == PROC_BLOCKED && (procs[i].nap & kinds))
+            (void)__sync_bool_compare_and_swap(&procs[i].state, PROC_BLOCKED, PROC_READY);
+}
+
+void io_event_post(void) {
+    __atomic_add_fetch(&io_seq, 1U, __ATOMIC_SEQ_CST);
+    end_naps(NAP_IO);
+}
+
+/* Publish a slot whose context is complete: runnable after a plain yield,
+ * asleep for a nap. Seeing the sequence move after publishing covers a post
+ * whose scan ran just before. */
+static void publish_parked(proc_t *p) {
+    if (!p->nap) {
+        p->state = PROC_READY;
+        return;
+    }
+    __atomic_store_n(&p->state, PROC_BLOCKED, __ATOMIC_SEQ_CST);
+    if (p->nap == NAP_IO && __atomic_load_n(&io_seq, __ATOMIC_SEQ_CST) != nap_seq[p->pid])
+        (void)__sync_bool_compare_and_swap(&p->state, PROC_BLOCKED, PROC_READY);
+}
+
+/* pid 0 is the shell and the foreground frame: the desktop is painted from
+ * its loops, so it rests a round at a time instead of leaving the run queue. */
+/* What pid 0 saw posted before it tested its condition. */
+static unsigned frame_seq;
+static int frame_posted(void) {
+    return io_event_seq() != frame_seq;
+}
+
+static void nap(int kind, unsigned seq) {
+    proc_t *cur = proc_get(current_pid);
+    if (!cur || cur->pid == 0) {
+        frame_seq = seq;
+        (void)idle_rest(kind == NAP_IO ? frame_posted : 0);
+        return;
+    }
+    arch_irq_disable();
+    nap_seq[cur->pid] = seq;
+    cur->nap = kind;
+    cur->state = PROC_SWITCHING;
+    schedule();
+    cur->nap = 0;
+}
+
+void io_event_nap(unsigned seq) {
+    nap(NAP_IO, seq);
+}
+
+void tick_nap(void) {
+    nap(NAP_TIME, 0);
+}
+
+/* proc_t.resting: set while inside idle_rest, and left behind by a halt. */
+#define IDLE_RESTS  1
+#define IDLE_HALTED 2
+
+/* 1 when a process other than the caller has work: ready and not itself in
+ * idle_rest. A hint, read without the lock. */
+static int others_ready(void) {
+    int i;
+    for (i = 0; i < MAX_PROCS; i++)
+        if (i != current_pid && procs[i].state == PROC_READY && !(procs[i].resting & IDLE_RESTS)) return 1;
+    return 0;
+}
+
+/* Several processes may rest at once, each waiting for something of its own,
+ * so the round after a halt yields: every one gets to look at what the
+ * interrupt brought. */
+int idle_rest(int (*pending)(void)) {
+    proc_t *cur = proc_get(current_pid);
+    int halted = 0;
+    if (!cur || !sched_ready) {
+        arch_cpu_relax();
+        return 0;
+    }
+    if (cur->resting == IDLE_HALTED || others_ready()) {
+        cur->resting = IDLE_RESTS;
+        yield();
+        cur->resting = 0;
+    } else {
+        cur->resting = IDLE_RESTS;
+        arch_irq_disable();
+        halted = !pending || !pending();
+        if (halted) arch_irq_enable_halt();
+        else arch_irq_enable();
+        cur->resting = halted ? IDLE_HALTED : 0;
+    }
+    return halted;
+}
+
 void schedule(void) {
     /* Callee-saved discipline (ADR-0014, enforced by -ffixed-rbx/r12-r15
      * on this TU in the Makefile): the voluntary switch below saves the
@@ -2259,7 +2374,7 @@ void schedule(void) {
          * cost an AP thread the wait for the next tick, or for the next
          * full scan, on every sched_yield. A blocked or dead context
          * still parks. */
-        if (cur->state == PROC_SWITCHING) {
+        if (cur->state == PROC_SWITCHING && !cur->nap) {
             cur->state = PROC_RUNNING;
             spin_unlock(&sched_lock);
             return;
@@ -2270,6 +2385,7 @@ void schedule(void) {
          * it until a wake), then set the resume point and publish. */
         switch_save_only(cur);
         sched_park_as_returned(cur);
+        if (cur->state == PROC_SWITCHING) publish_parked(cur);
         current_pid = -1;
         spin_unlock_keep_irq(&sched_lock);
         sched_rearm_kgs();
@@ -2313,7 +2429,7 @@ void schedule(void) {
      * later resumes a valid context. */
     switch_save_only(cur);
     sched_park_as_returned(cur);
-    if (cur->state == PROC_SWITCHING) cur->state = PROC_READY;
+    if (cur->state == PROC_SWITCHING) publish_parked(cur);
     spin_unlock_keep_irq(&sched_lock);
     sched_rearm_kgs();
     switch_to_notrap(cur, nxt);
@@ -2328,7 +2444,7 @@ void yield(void) {
          * makes the thread unclaimable; schedule() publishes it READY
          * only after the save.  schedule() re-enables on every path
          * that returns (and the resumed thread returns with IF=1). */
-        __asm__ volatile("cli");
+        arch_irq_disable();
         cur->state = PROC_SWITCHING;
         schedule();
     }
@@ -2368,6 +2484,7 @@ void do_exit(int code) {
         signal_notify_locked(parent, LINUX_SIGCHLD);
         if (parent && parent->state == PROC_BLOCKED)
             parent->state = PROC_READY;
+        wake_child_waiters_locked(cur->parent_pid);
     }
     /* A dead leader stays unreaped until its last thread is gone
      * (waitpid_scan), so a thread's exit is also news for the parent
@@ -2378,6 +2495,7 @@ void do_exit(int code) {
             proc_t *lp = proc_get(lead->parent_pid);
             signal_notify_locked(lp, LINUX_SIGCHLD);
             if (lp && lp->state == PROC_BLOCKED) lp->state = PROC_READY;
+            wake_child_waiters_locked(lead->parent_pid);
         }
     }
     spin_unlock(&sched_lock);
@@ -2690,6 +2808,87 @@ static void fork_report(const char *what) {
             what, current_pid, used / 1024, free_b / 1024);
 }
 
+/* Thread group a slot belongs to: the leader's pid for a CLONE_THREAD
+ * member, the slot itself otherwise. Children are recorded under it. */
+static int proc_group(const proc_t *p) {
+    return p->autoreap ? p->tgid : p->pid;
+}
+
+int proc_group_of(int pid) {
+    const proc_t *p = proc_get(pid);
+    const int group = p ? proc_group(p) : pid;
+    return group >= 0 && group < MAX_PROCS ? group : pid;
+}
+
+/* 1 when child belongs to the caller's process: recorded under its thread
+ * group, or created by this very thread (SYS_THREAD_SPAWN joins). */
+static int child_of_current(const proc_t *child) {
+    const proc_t *cur = proc_get(current_pid);
+    if (child->parent_pid == current_pid) return 1;
+    return cur && cur->autoreap && child->parent_pid == proc_group(cur);
+}
+
+/* Wake the threads of a process sleeping in wait4: a child may be waited
+ * for by any of them. Caller holds sched_lock. */
+void wake_child_waiters_locked(int parent) {
+    int i;
+    for (i = 0; i < MAX_PROCS; i++) {
+        proc_t *p = &procs[i];
+        if (p->state != PROC_BLOCKED || !p->wait_child) continue;
+        if (i == parent || (p->autoreap && p->tgid == parent)) p->state = PROC_READY;
+    }
+}
+
+/* Give a fork child its parent's break, map cursor and VMA tree. The
+ * running address space lives in the globals (mm_view_enter); the PCB
+ * fields are what it was when it last left the CPU, and a thread's PCB
+ * never held it at all. child->vma is 0 when memory ran out. */
+static void fork_copy_mm(proc_t *child, proc_t *cur) {
+    proc_t *owner = mm_owner(cur);
+    irqflags_t mflags;
+    spin_lock_irqsave(&mm_lock, &mflags);
+    if (owner == mm_view_holder) {
+        child->brk = g_brk;
+        child->brk_limit = g_brk_limit;
+        child->mmap_cur = user_mmap_cur;
+    } else {
+        child->brk = owner->brk;
+        child->brk_limit = owner->brk_limit;
+        child->mmap_cur = owner->mmap_cur;
+    }
+    child->vma = vma_ctx_copy(cur->vma);
+    spin_unlock_irqrestore(&mm_lock, mflags);
+}
+
+/* One line per region of the caller's address space, lowest address first
+ * within each group: the image with its break, the mappings, the stack. */
+unsigned arch_proc_maps(char *buf, unsigned cap) {
+    vma_node_t *stack[VMA_WALK_DEPTH];
+    vma_node_t *x;
+    irqflags_t mflags;
+    unsigned n = 0;
+    int sp = 0;
+    if (cap < PROC_MAPS_LINE * 2U) return 0;
+    spin_lock_irqsave(&mm_lock, &mflags);
+    n += (unsigned)ksnprintf(buf, cap, "%lx-%lx rwxp 00000000 00:00 0 %s\n",
+                             (unsigned long)USER_LOAD_BASE, g_brk, "[heap]");
+    x = vma_live_root;
+    while ((x != VMA_NIL || sp > 0) && cap - n > PROC_MAPS_LINE * 2U) {
+        while (x != VMA_NIL && sp < VMA_WALK_DEPTH) {
+            stack[sp++] = x;
+            x = x->left;
+        }
+        x = stack[--sp];
+        n += (unsigned)ksnprintf(buf + n, cap - n, "%lx-%lx rw-p %lx 00:00 0\n",
+                                 x->base, x->base + x->len, x->f_file ? x->f_off : 0UL);
+        x = x->right;
+    }
+    spin_unlock_irqrestore(&mm_lock, mflags);
+    n += (unsigned)ksnprintf(buf + n, cap - n, "%lx-%lx rw-p 00000000 00:00 0 [stack]\n",
+                             (unsigned long)USER_STACK_BASE, (unsigned long)USER_STACK_TOP);
+    return n;
+}
+
 long do_fork_ex(uint64_t set_tid, uint64_t clear_tid) {
     proc_t *cur = proc_get(current_pid);
     proc_t *child;
@@ -2701,7 +2900,7 @@ long do_fork_ex(uint64_t set_tid, uint64_t clear_tid) {
     unsigned long ursp;
     if (!cur) return -38;
     if (current_pid == 0) return -38;
-    if (cur->clone_flags & CLONE_VM) return -38;
+    if ((cur->clone_flags & CLONE_VM) && cur->vma == &vma_legacy) return -38;
     if (!cur->ctx.cr3) return -38;
     irqflags_t fflags = spin_save_irq();
     new_cr3 = cow_fork_window(cur->ctx.cr3);
@@ -2734,7 +2933,7 @@ long do_fork_ex(uint64_t set_tid, uint64_t clear_tid) {
     kmemset(child, 0, sizeof(proc_t));
     child->pid = pid;
     child->state = PROC_SWITCHING;
-    child->parent_pid = current_pid;
+    child->parent_pid = proc_group(cur);
     proc_inherit_ids(child, cur);
     child->clone_flags = 0;
     child->rl_as_max = cur->rl_as_max;
@@ -2743,9 +2942,6 @@ long do_fork_ex(uint64_t set_tid, uint64_t clear_tid) {
     child->cpu_ticks = 0;
     child->cpu_kill_pending = 0;
     kstrncpy(child->name, cur->name, sizeof(child->name) - 1);
-    child->brk = cur->brk;
-    child->brk_limit = cur->brk_limit;
-    child->mmap_cur = cur->mmap_cur;
     child->cred = cur->cred;
     child->umask = cur->umask;
     /* Live bases, not PCB shadows: the running parent's FSBASE lives
@@ -2779,7 +2975,7 @@ long do_fork_ex(uint64_t set_tid, uint64_t clear_tid) {
         return -12;
     }
     __asm__ volatile("fxsave (%0)" :: "r"(child->fpu_save) : "memory");
-    child->vma = vma_ctx_copy(cur->vma);
+    fork_copy_mm(child, cur);
     if (!child->vma) {
         fpu_free_proc(child);
         free_kstack(kstack_top);
@@ -2793,6 +2989,7 @@ long do_fork_ex(uint64_t set_tid, uint64_t clear_tid) {
         return -12;
     }
     proc_sec_inherit(pid, current_pid);
+    exec_image_inherit(pid, proc_group(cur));
     /* Fork copies the fd view like the VMA context: the child closes
      * without touching the parent's handles and vice versa. */
     if (!kfd_view_copy(child, cur)) {
@@ -3020,6 +3217,7 @@ void do_group_exit(int code) {
                 proc_t *par = proc_get(lead->parent_pid);
                 signal_notify_locked(par, LINUX_SIGCHLD);
                 if (par && par->state == PROC_BLOCKED) par->state = PROC_READY;
+                wake_child_waiters_locked(lead->parent_pid);
             }
         }
     }
@@ -3074,19 +3272,16 @@ unsigned long aslr_dyn_base(void) {
  * environment. */
 long do_execve(char *kpath, int kargc, char **kargv) {
     proc_t *cur = proc_get(current_pid);
-    unsigned char *data = 0;
-    unsigned data_size = 0;
+    exec_image_t img;
+    long rc;
     uint64_t new_cr3 = 0;
     uint64_t old_cr3 = 0;
     uint64_t fresh_top = 0;
-    void *entry = 0;
     void *new_fpu = 0;
     vma_ctx_t *new_vma = 0;
     unsigned long saved_cr3 = 0;
     unsigned long va;
     unsigned long *sp = 0;
-    unsigned long brk = 0;
-    unsigned long imgbase = 0;
     irqflags_t sflags, mflags;
     uint32_t img_uid = 0, img_gid = 0, img_mode = 0;
     int img_owned = 0;
@@ -3097,78 +3292,38 @@ long do_execve(char *kpath, int kargc, char **kargv) {
     if (!cur->ctx.cr3) return -38;
     if (!kpath) return -14;
     if (kargc < 0 || kargc > EXECVE_MAX_ARGS) return -7;
-    data = spawn_load_image(kpath, &data_size);
-    if (!data) return -2;
+    rc = exec_image_open(kpath, &img);
+    if (rc) return rc;
     img_owned = spawn_image_owner(kpath, &img_uid, &img_gid, &img_mode);
-    if (data_size < 4 ||
-        !(data[0] == 0x7F && data[1] == 'E' &&
-          data[2] == 'L' && data[3] == 'F')) {
-        kfree(data);
-        return -8;
-    }
-    if (data_size >= 18 && data[16] == 1 && data[17] == 0) {
-        kfree(data);
-        return -8;
-    }
     /* Success path never restores: exec_enter iretqs with IF=1. Every
      * early exit restores the saved flags instead of a bare sti. */
     irqflags_t eflags = spin_save_irq();
-    new_cr3 = pt_clone_user_empty();
-    if (!new_cr3) { spin_restore_irq(eflags); kfree(data); return -12; }
-    entry = load_exec_elf_into(data, data_size, new_cr3, &brk, &imgbase);
-    if (!entry) { pt_free_user(new_cr3); spin_restore_irq(eflags); kfree(data); return -8; }
-    for (va = USER_STACK_BASE; va < USER_STACK_TOP; va += 0x1000) {
-        if (mm_user_ensure_page(new_cr3, va)) {
-            pt_free_user(new_cr3);
-            spin_restore_irq(eflags);
-            kfree(data);
-            return -12;
-        }
-    }
+    rc = exec_image_map(&img);
+    if (rc) goto refuse;
+    new_cr3 = img.window;
+    rc = -12;
+    for (va = USER_STACK_BASE; va < USER_STACK_TOP; va += 0x1000)
+        if (mm_user_ensure_page(new_cr3, va)) goto refuse;
     __asm__ volatile("mov %%cr3, %0" : "=r"(saved_cr3));
     __asm__ volatile("mov %0, %%cr3" :: "r"((unsigned long)new_cr3) : "memory");
     sp = setup_user_stack((char *)USER_STACK_BASE,
                           USER_STACK_SIZE - aslr_stack_bytes(),
                           kargc, kargv);
     __asm__ volatile("mov %0, %%cr3" :: "r"(saved_cr3) : "memory");
-    if (!sp) { pt_free_user(new_cr3); spin_restore_irq(eflags); kfree(data); return -12; }
+    if (!sp) goto refuse;
     fresh_top = alloc_kstack();
-    if (!fresh_top) {
-        pt_free_user(new_cr3);
-        spin_restore_irq(eflags);
-        kfree(data);
-        return -12;
-    }
+    if (!fresh_top) goto refuse;
     new_fpu = fpu_alloc_clean();
-    if (!new_fpu) {
-        free_kstack(fresh_top);
-        pt_free_user(new_cr3);
-        spin_restore_irq(eflags);
-        kfree(data);
-        return -12;
-    }
+    if (!new_fpu) goto refuse;
     new_vma = vma_ctx_alloc();
-    if (!new_vma) {
-        kfree(new_fpu);
-        free_kstack(fresh_top);
-        pt_free_user(new_cr3);
-        spin_restore_irq(eflags);
-        kfree(data);
-        return -12;
-    }
+    if (!new_vma) goto refuse;
     /* Dynamic binding while the old window still runs (clean unwind:
      * static images return at once). The image bytes leave after. */
-    if (ldso_bind_into(data, data_size, imgbase, new_cr3, new_vma)) {
-        vma_ctx_free(new_vma);
-        kfree(new_fpu);
-        free_kstack(fresh_top);
-        pt_free_user(new_cr3);
-        spin_restore_irq(eflags);
-        kfree(data);
-        return -8;
+    if (img.data && ldso_bind_into(img.data, img.size, img.base, new_cr3, new_vma)) {
+        rc = -8;
+        goto refuse;
     }
-    kfree(data);
-    data = 0;
+    exec_image_close(&img, 1);
     old_cr3 = cur->ctx.cr3;
     spin_lock_irqsave(&sched_lock, &sflags);
     /* Linux semantics: sibling threads die with the old image. Any
@@ -3198,7 +3353,7 @@ long do_execve(char *kpath, int kargc, char **kargv) {
     }
     cur->vma = new_vma;
     vma_load_proc(cur);
-    cur->brk = brk;
+    cur->brk = img.brk;
     cur->brk_limit = USER_HEAP_CEIL;
     if (DOOM_BACKBUF_ADDR < cur->brk_limit)
         cur->brk_limit = DOOM_BACKBUF_ADDR;
@@ -3217,7 +3372,9 @@ long do_execve(char *kpath, int kargc, char **kargv) {
     kstrncpy(cur->name, kpath, sizeof(cur->name) - 1);
     cur->name[sizeof(cur->name) - 1] = 0;
     proc_sec_exec(current_pid);
+    exec_image_bind(current_pid, &img);
     proc_sec_set_exe(current_pid, kpath);
+    proc_sec_set_args(current_pid, kargc, kargv);
     cred_exec(&cur->cred, img_uid, img_gid,
               img_owned && (img_mode & 04000), img_owned && (img_mode & 02000));
     /* Linux drops both tid words on exec: they point into the old image,
@@ -3230,7 +3387,7 @@ long do_execve(char *kpath, int kargc, char **kargv) {
     cur->fpu_save = new_fpu;
     {
         unsigned long *frame = (unsigned long *)(fresh_top - 40);
-        frame[0] = (unsigned long)entry;
+        frame[0] = (unsigned long)img.entry;
         frame[1] = (unsigned long)(GDT64_USER_CODE_SEL | 3);
         frame[2] = 0x202;
         frame[3] = (unsigned long)sp;
@@ -3260,6 +3417,13 @@ long do_execve(char *kpath, int kargc, char **kargv) {
     sigstate_exec(cur->sigs);
     exec_enter(fresh_top - 40);
     __builtin_unreachable();
+refuse:
+    if (new_vma) vma_ctx_free(new_vma);
+    kfree(new_fpu);
+    if (fresh_top) free_kstack(fresh_top);
+    exec_image_close(&img, 0);
+    spin_restore_irq(eflags);
+    return rc;
 }
 
 /* Reap one zombie child of current_pid matching pid (-1 = any). Returns
@@ -3301,6 +3465,7 @@ static void proc_reap_slot_locked(int i) {
         procs[i].sigs = 0;
     }
     proc_sec_release(i);
+    exec_image_release(i);
     /* A proc that died inside a syscall (exit, exit_group) still has its
      * user rsp parked in PCB.kstack by the entry xchg; the stack top the
      * entry saved for it is the slot end to free. */
@@ -3364,7 +3529,7 @@ static int waitpid_scan(int pid, int *found) {
     for (i = 0; i < MAX_PROCS; i++) {
         if (procs[i].state != PROC_FREE
             && !procs[i].autoreap
-            && procs[i].parent_pid == current_pid
+            && child_of_current(&procs[i])
             && procs[i].state == PROC_ZOMBIE
             && !proc_running_anywhere(i)
             && !group_threads_live_locked(procs[i].pid)
@@ -3380,6 +3545,13 @@ static int waitpid_scan(int pid, int *found) {
     return WAITPID_NONE;
 }
 
+/* Mark the caller asleep in wait4. Done under the sched_lock of the scan
+ * that found nothing: a child ending right after it finds the sleeper. */
+static void child_wait_sleep_locked(proc_t *cur) {
+    cur->wait_child = 1;
+    cur->state = PROC_BLOCKED;
+}
+
 int do_waitpid(int pid) {
     proc_t *cur = proc_get(current_pid);
     if (!cur) return -1;
@@ -3387,10 +3559,11 @@ int do_waitpid(int pid) {
         int rc;
         spin_lock(&sched_lock);
         rc = waitpid_scan(pid, 0);
+        if (rc == WAITPID_NONE) child_wait_sleep_locked(cur);
         spin_unlock(&sched_lock);
         if (rc != WAITPID_NONE) return rc;
-        cur->state = PROC_BLOCKED;
         schedule();
+        cur->wait_child = 0;
     }
 }
 
@@ -3401,7 +3574,7 @@ static int waitpid_has_child(int pid) {
     int i;
     for (i = 1; i < MAX_PROCS; i++) {
         if (procs[i].state == PROC_FREE || procs[i].autoreap) continue;
-        if (procs[i].parent_pid != current_pid) continue;
+        if (!child_of_current(&procs[i])) continue;
         if (pid == -1 || pid == procs[i].pid) return 1;
     }
     return 0;
@@ -3420,7 +3593,7 @@ static int waitpid_scan_event(int pid, int options, int *found, int *kind) {
     for (i = 0; i < MAX_PROCS; i++) {
         proc_t *p = &procs[i];
         if (p->state == PROC_FREE || p->autoreap) continue;
-        if (p->parent_pid != current_pid) continue;
+        if (!child_of_current(p)) continue;
         if (pid != -1 && pid != p->pid) continue;
         if (p->state == PROC_ZOMBIE && !proc_running_anywhere(i)
             && !group_threads_live_locked(p->pid)) {
@@ -3457,12 +3630,14 @@ int do_waitpid_linux(int pid, int options, int *found, int *kind) {
         spin_lock(&sched_lock);
         rc = waitpid_scan_event(pid, options, found, kind);
         if (rc == WAITPID_NONE && !waitpid_has_child(pid)) rc = WAITPID_NOCHILD;
+        if (rc == WAITPID_NONE && !(options & LINUX_WNOHANG)) {
+            if (signal_pending_locked(cur)) rc = WAITPID_EINTR;
+            else child_wait_sleep_locked(cur);
+        }
         spin_unlock(&sched_lock);
-        if (rc != WAITPID_NONE) return rc;
-        if (options & LINUX_WNOHANG) return WAITPID_NONE;
-        if (signal_pending_current()) return WAITPID_EINTR;
-        cur->state = PROC_BLOCKED;
+        if (rc != WAITPID_NONE || (options & LINUX_WNOHANG)) return rc;
         schedule();
+        cur->wait_child = 0;
     }
 }
 
@@ -3549,6 +3724,7 @@ int do_kill_code(int pid, int code) {
         signal_notify_locked(par, LINUX_SIGCHLD);
         if (par && par->state == PROC_BLOCKED)
             par->state = PROC_READY;
+        wake_child_waiters_locked(tgt->parent_pid);
     }
     spin_unlock(&sched_lock);
     return 0;
@@ -3603,7 +3779,7 @@ int do_setpgid(int pid, int pgid) {
     }
     caller = proc_get(current_pid);
     if (!caller || t->sid != caller->sid || t->sid == t->pid
-        || (pid != current_pid && t->parent_pid != current_pid)) {
+        || (pid != current_pid && !child_of_current(t))) {
         spin_unlock(&sched_lock);
         return -EPERM;
     }
@@ -3734,6 +3910,7 @@ void sched_init(void) {
     tick_register_usb(sched_tick_usb, 0);
     pic_init();
     pit_init();
+    serial_irq_enable();
     mouse_hw_init();
     __asm__ volatile("sti");
     sched_ready = 1;
