@@ -8,6 +8,8 @@
 #include "net.h"
 #include "select_map.h"
 #include "syscalls_desktop.h"
+#include "sched.h"
+#include "ksignal.h"
 
 #define SELECT_EINVAL (-22)
 #define SELECT_ENOMEM (-12)
@@ -115,4 +117,319 @@ long select_common(long nfds, long rp, long wp, long ep, long tp, int pselect) {
         ((long *)tp)[1] = (remaining % 1000) * 1000;
     }
     return (long)ready;
+}
+
+#define EPOLL_MAX_ITEMS        128
+#define EPOLL_MAX_EVENTS       1024
+#define EPOLL_EVENT_BYTES      12
+#define EPOLL_CTL_ADD          1
+#define EPOLL_CTL_DEL          2
+#define EPOLL_CTL_MOD          3
+#define EPOLL_CLOEXEC          0x80000
+#define EPOLLIN                0x001u
+#define EPOLLPRI               0x002u
+#define EPOLLOUT               0x004u
+#define EPOLLERR               0x008u
+#define EPOLLHUP               0x010u
+#define EPOLLNVAL              0x020u
+#define EPOLLRDNORM            0x040u
+#define EPOLLRDBAND            0x080u
+#define EPOLLWRNORM            0x100u
+#define EPOLLWRBAND            0x200u
+#define EPOLLMSG               0x400u
+#define EPOLLRDHUP             0x2000u
+#define EPOLLWAKEUP            0x20000000u
+#define EPOLLEXCLUSIVE         0x10000000u
+#define EPOLLONESHOT           0x40000000u
+#define EPOLLET                0x80000000u
+#define EPOLL_VALID_MASK       (EPOLLIN | EPOLLPRI | EPOLLOUT | EPOLLERR | \
+                                EPOLLHUP | EPOLLRDNORM | EPOLLRDBAND | \
+                                EPOLLWRNORM | EPOLLWRBAND | EPOLLMSG | \
+                                EPOLLRDHUP | EPOLLWAKEUP | EPOLLEXCLUSIVE | \
+                                EPOLLONESHOT | EPOLLET)
+#define EPOLL_ERR_MASK         (EPOLLERR | EPOLLHUP | EPOLLRDHUP)
+
+struct epoll_item {
+    long fd;
+    unsigned int events;
+    unsigned long long data;
+    unsigned int last_ready;
+    unsigned int disabled;
+};
+
+struct epoll_state {
+    int count;
+    struct epoll_item items[EPOLL_MAX_ITEMS];
+};
+
+struct linux_epoll_event {
+    unsigned int events;
+    unsigned long long data;
+} __attribute__((packed));
+
+_Static_assert(sizeof(struct linux_epoll_event) == EPOLL_EVENT_BYTES,
+               "linux epoll_event layout");
+
+/** Docstring: Translate poll(2) bits into the requested epoll event set
+ * plus the always-reported error/hangup bits. */
+static unsigned int epoll_map_poll(int poll_rev, unsigned int want) {
+    unsigned int ev = 0;
+    if (poll_rev & NET_POLLIN) ev |= EPOLLIN | EPOLLRDNORM;
+    if (poll_rev & NET_POLLOUT) ev |= EPOLLOUT | EPOLLWRNORM;
+    if (poll_rev & NET_POLLERR) ev |= EPOLLERR;
+    if (poll_rev & NET_POLLHUP) ev |= EPOLLHUP | EPOLLRDHUP;
+    if (poll_rev & NET_POLLNVAL) ev |= EPOLLERR | EPOLLHUP | EPOLLRDHUP;
+    return ev & (want | EPOLL_ERR_MASK);
+}
+
+/** Docstring: Create one epoll instance descriptor, close-on-exec when
+ * EPOLL_CLOEXEC is set. */
+long sys_linux_epoll_create1(long a1, long a2, long a3, long a4,
+                             long a5, long a6) {
+    struct epoll_state *st;
+    KFILE *f;
+    long fd;
+    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
+    if (a1 & ~(long)EPOLL_CLOEXEC) return -22;
+    st = (struct epoll_state *)kmalloc(sizeof(*st));
+    if (!st) return -12;
+    kmemset(st, 0, sizeof(*st));
+    f = (KFILE *)kmalloc(sizeof(*f));
+    if (!f) { kfree(st); return -12; }
+    kmemset(f, 0, sizeof(*f));
+    f->minifs_ino = -1;
+    f->is_epoll = 1;
+    f->epoll = st;
+    f->ref = 1;
+    fd = kfd_claim_file(f, (a1 & EPOLL_CLOEXEC) != 0);
+    if (fd < 0) {
+        kfree(st);
+        kfree(f);
+        return fd;
+    }
+    return fd;
+}
+
+void epoll_release(struct epoll_state *st) {
+    if (st) kfree(st);
+}
+
+/** Docstring: epoll_ctl core after the handler copied the event. */
+static long epoll_ctl_file(long epfd, long op, long fd,
+                           unsigned int events, unsigned long long data) {
+    KFILE *epf;
+    struct epoll_state *st;
+    int i, found = -1;
+    long rc = 0;
+    if (fd < 0 || fd == epfd) return -22;
+    epf = kfd_get((int)epfd);
+    if (!epf) return -9;
+    if (!epf->is_epoll || !epf->epoll) { kfd_put(epf); return -22; }
+    st = epf->epoll;
+    if (!net_sys_is_socket(fd) && !net_sys_is_unix(fd)) {
+        KFILE *tf = kfd_get((int)fd);
+        if (!tf) { kfd_put(epf); return -9; }
+        kfd_put(tf);
+    }
+    for (i = 0; i < st->count; i++)
+        if (st->items[i].fd == fd) { found = i; break; }
+    if (op == EPOLL_CTL_ADD) {
+        if (found >= 0) rc = -17;
+        else if (st->count >= EPOLL_MAX_ITEMS) rc = -28;
+        else {
+            st->items[st->count].fd = fd;
+            st->items[st->count].events = events;
+            st->items[st->count].data = data;
+            st->items[st->count].last_ready = 0;
+            st->items[st->count].disabled = 0;
+            st->count++;
+        }
+    } else if (op == EPOLL_CTL_MOD) {
+        if (found < 0) rc = -2;
+        else {
+            st->items[found].events = events;
+            st->items[found].data = data;
+            st->items[found].last_ready = 0;
+            st->items[found].disabled = 0;
+        }
+    } else if (op == EPOLL_CTL_DEL) {
+        if (found < 0) rc = -2;
+        else {
+            for (i = found; i + 1 < st->count; i++)
+                st->items[i] = st->items[i + 1];
+            st->count--;
+        }
+    } else {
+        rc = -22;
+    }
+    kfd_put(epf);
+    return rc;
+}
+
+/** Docstring: epoll_wait core: scans the interest set, honors level, edge
+ * and oneshot semantics, and waits on io_event_nap or yield for sockets. */
+static long epoll_wait_file(long epfd, long out, long maxevents, long timeout_ms) {
+    KFILE *epf;
+    struct epoll_state *st;
+    unsigned long start;
+    if (maxevents <= 0) return -22;
+    if (maxevents > EPOLL_MAX_EVENTS) maxevents = EPOLL_MAX_EVENTS;
+    epf = kfd_get((int)epfd);
+    if (!epf) return -9;
+    if (!epf->is_epoll || !epf->epoll) { kfd_put(epf); return -22; }
+    st = epf->epoll;
+    start = net_time_ms();
+    for (;;) {
+        unsigned seq = io_event_seq();
+        long n = 0;
+        int i, sockets = 0;
+        for (i = 0; i < st->count && n < maxevents; i++) {
+            struct epoll_item *it = &st->items[i];
+            unsigned int raw, ready;
+            int poll_rev;
+            if (it->disabled) continue;
+            if (it->fd >= NET_FD_BASE) sockets = 1;
+            poll_rev = net_fd_revents(it->fd);
+            raw = epoll_map_poll(poll_rev, it->events);
+            if (it->events & EPOLLET) {
+                ready = (raw && !it->last_ready) ? raw : 0;
+                it->last_ready = raw ? 1 : 0;
+            } else {
+                ready = raw;
+            }
+            if (ready) {
+                struct linux_epoll_event ev;
+                ev.events = ready;
+                ev.data = it->data;
+                kmemcpy((void *)(out + n * EPOLL_EVENT_BYTES), &ev, sizeof(ev));
+                n++;
+                if (it->events & EPOLLONESHOT) it->disabled = 1;
+            }
+        }
+        if (n > 0) { kfd_put(epf); return n; }
+        if (timeout_ms == 0) { kfd_put(epf); return 0; }
+        if (signal_pending_current()) { kfd_put(epf); return -4; }
+        if (timeout_ms > 0 &&
+            net_time_ms() - start >= (unsigned long)timeout_ms) {
+            kfd_put(epf);
+            return 0;
+        }
+        if (sockets) yield();
+        else io_event_nap(seq);
+    }
+}
+
+/** Docstring: Readiness of the epoll descriptor itself for poll/epoll. */
+int epoll_poll_revents(KFILE *f) {
+    struct epoll_state *st;
+    int i;
+    if (!f || !f->is_epoll || !f->epoll) return NET_POLLNVAL;
+    st = f->epoll;
+    for (i = 0; i < st->count; i++) {
+        if (st->items[i].disabled) continue;
+        if (epoll_map_poll(net_fd_revents(st->items[i].fd),
+                           st->items[i].events))
+            return NET_POLLIN;
+    }
+    return 0;
+}
+
+/** Docstring: epoll_ctl(233): validate and copy one epoll_event then
+ * call the instance mutator. DEL ignores the event pointer. */
+long sys_linux_epoll_ctl(long a1, long a2, long a3, long a4,
+                         long a5, long a6) {
+    unsigned int events = 0;
+    unsigned long long data = 0;
+    (void)a5; (void)a6;
+    if (a2 == EPOLL_CTL_ADD || a2 == EPOLL_CTL_MOD) {
+        const unsigned char *ev = (const unsigned char *)a4;
+        unsigned char raw[EPOLL_EVENT_BYTES];
+        SANITIZE_RANGE(ev, EPOLL_EVENT_BYTES);
+        kmemcpy(raw, ev, EPOLL_EVENT_BYTES);
+        kmemcpy(&events, raw, sizeof(events));
+        kmemcpy(&data, raw + 4, sizeof(data));
+        if (events & ~(unsigned int)EPOLL_VALID_MASK) return -22;
+        if ((events & EPOLLEXCLUSIVE) &&
+            (events & (EPOLLONESHOT | EPOLLET))) return -22;
+    } else if (a2 != EPOLL_CTL_DEL) {
+        return -22;
+    }
+    return epoll_ctl_file(a1, a2, a3, events, data);
+}
+
+/** Docstring: epoll_wait(232): wait for ready events on an epoll fd. */
+long sys_linux_epoll_wait(long a1, long a2, long a3, long a4,
+                          long a5, long a6) {
+    long cap = a3;
+    void *out = (void *)a2;
+    (void)a5; (void)a6;
+    if (a3 <= 0) return -22;
+    if (cap > EPOLL_MAX_EVENTS) cap = EPOLL_MAX_EVENTS;
+    SANITIZE_RANGE(out, (unsigned long)cap * EPOLL_EVENT_BYTES);
+    return epoll_wait_file(a1, (long)out, a3, a4);
+}
+
+/** Docstring: epoll_pwait(281): epoll_wait with a temporary signal mask. */
+long sys_linux_epoll_pwait(long a1, long a2, long a3, long a4,
+                           long a5, long a6) {
+    long cap = a3;
+    void *out = (void *)a2;
+    uint64_t oldmask = 0, set = 0;
+    int swapped = 0;
+    long rc;
+    if (a3 <= 0) return -22;
+    if (cap > EPOLL_MAX_EVENTS) cap = EPOLL_MAX_EVENTS;
+    SANITIZE_RANGE(out, (unsigned long)cap * EPOLL_EVENT_BYTES);
+    if (a5) {
+        const unsigned char *sm = (const unsigned char *)a5;
+        if (a6 != (long)LINUX_SIGSET_BYTES) return -22;
+        SANITIZE_RANGE(sm, LINUX_SIGSET_BYTES);
+        kmemcpy(&set, sm, sizeof(set));
+        rc = signal_blocked_set(set, &oldmask);
+        if (rc) return rc;
+        swapped = 1;
+    }
+    rc = epoll_wait_file(a1, (long)out, a3, a4);
+    if (swapped) signal_blocked_set(oldmask, 0);
+    return rc;
+}
+
+/** Docstring: ppoll(271): poll(2) with a timespec timeout and optional
+ * temporary signal mask. */
+long sys_linux_ppoll(long a1, long a2, long a3, long a4, long a5, long a6) {
+    long timeout_ms = -1;
+    uint64_t oldmask = 0, set = 0;
+    int swapped = 0;
+    long rc;
+    (void)a6;
+    if (a2 < 0 || (unsigned long)a2 > (USER_LOAD_END - USER_LOAD_BASE) / 8)
+        return -22;
+    if (a2 > 0) SANITIZE_RANGE(a1, (unsigned long)a2 * 8);
+    if (a3) {
+        const long *ts = (const long *)a3;
+        unsigned long ms;
+        SANITIZE_RANGE(ts, 16);
+        if (ts[0] < 0 || ts[1] < 0 || ts[1] > 999999999L) return -22;
+        if (ts[0] > SELECT_TIMEOUT_MS_MAX / 1000L) {
+            timeout_ms = SELECT_TIMEOUT_MS_MAX;
+        } else {
+            ms = (unsigned long)ts[0] * 1000UL;
+            if (ts[1]) ms += ((unsigned long)ts[1] + 999999UL) / 1000000UL;
+            if (ms > (unsigned long)SELECT_TIMEOUT_MS_MAX)
+                ms = (unsigned long)SELECT_TIMEOUT_MS_MAX;
+            timeout_ms = (long)ms;
+        }
+    }
+    if (a4) {
+        const unsigned char *sm = (const unsigned char *)a4;
+        if (a5 != (long)LINUX_SIGSET_BYTES) return -22;
+        SANITIZE_RANGE(sm, LINUX_SIGSET_BYTES);
+        kmemcpy(&set, sm, sizeof(set));
+        rc = signal_blocked_set(set, &oldmask);
+        if (rc) return rc;
+        swapped = 1;
+    }
+    rc = net_sys_poll(a1, a2, timeout_ms);
+    if (swapped) signal_blocked_set(oldmask, 0);
+    return rc;
 }

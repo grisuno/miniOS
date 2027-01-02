@@ -3064,7 +3064,7 @@ void shell_exec_builtin(int argc, char **argv) {
         vga_puts("  ext4 ls|cat       read-only ext4 loopback/partition browser\n");
         vga_puts("  rlimit [k] [v]     caps: as bytes, cpu ticks, nofile count\n");
         vga_puts("  nice [n]           scheduler niceness -20..19\n");
-        vga_puts("  seccomp <op> [n]   deny/allow MiniOS syscalls 200..231\n");
+        vga_puts("  seccomp <op> [n]   deny/allow MiniOS syscalls 200..343\n");
         vga_puts("  ps                 list live processes (pid/ppid/state)\n");
         vga_puts("  smp                per-CPU state and thread dispatches\n");
         vga_puts("  kstack             kernel-stack high-water marks + canary\n");
@@ -4066,7 +4066,8 @@ void shell_exec_builtin(int argc, char **argv) {
             int n = (int)nv;
             kprintf("seccomp: allow %d -> %d", n, seccomp_allow_one(pid, n));
         } else {
-            kprintf("seccomp: mask=%lx", (unsigned long)procs[pid].seccomp_deny);
+            kprintf("seccomp: mask=%lx,%lx,%lx", seccomp_mask_word(pid, 0),
+                    seccomp_mask_word(pid, 1), seccomp_mask_word(pid, 2));
         }
     }
     else if (kstrcmp(argv[0], "rlimit") == 0) {

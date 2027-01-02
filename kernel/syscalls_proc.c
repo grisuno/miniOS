@@ -12,6 +12,7 @@
 #include "kernel.h"
 #include "sched.h"
 #include "sanitize.h"
+#include "ksignal.h"
 #include "proc_sec.h"
 #include "pledge.h"
 #include "syscalls_proc.h"
@@ -34,19 +35,13 @@ long sys_minios_thread_spawn(long a1, long a2, long a3, long a4, long a5, long a
 
 /* Seccomp-basic (238): a1 = op (1 deny-one, 2 allow-one, 3 deny-all),
  * a2 = syscall number (ops 1-2). Applies to current_pid only; the
- * 200..231 window is filterable, Linux numbers never are. */
+ * 200..343 MiniOS window is filterable, Linux numbers never are. */
 long sys_minios_seccomp(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a3; (void)a4; (void)a5; (void)a6;
     int pid = current_pid;
     if (a1 == SECCOMP_OP_DENY_ONE) return seccomp_deny_one(pid, (int)a2);
     if (a1 == SECCOMP_OP_ALLOW_ONE) return seccomp_allow_one(pid, (int)a2);
-    if (a1 == SECCOMP_OP_DENY_ALL) {
-        int n;
-        if (pid < 0 || pid >= MAX_PROCS) return -1;
-        if (procs[pid].state == PROC_FREE) return -1;
-        for (n = SECCOMP_MIN; n <= SECCOMP_MAX; n++) procs[pid].seccomp_deny |= SECCOMP_BIT(n);
-        return 0;
-    }
+    if (a1 == SECCOMP_OP_DENY_ALL) return seccomp_deny_all(pid);
     return -22;
 }
 
@@ -218,10 +213,24 @@ static int linux_wait_status(int code) {
     return (code & LINUX_STATUS_CODE) << LINUX_STATUS_SHIFT;
 }
 
+#define LINUX_RUSAGE_BYTES 144UL
+#define LINUX_RUSAGE_WORDS (LINUX_RUSAGE_BYTES / sizeof(unsigned long))
+#define LINUX_SIGINFO_BYTES 128UL
+#define LINUX_TICK_HZ 100UL
+#define LINUX_SIGCHLD_NR 17
+
+/** Docstring: Fill one Linux x86-64 rusage buffer from CPU ticks at 100 Hz. */
+static void rusage_fill(unsigned long *ru, unsigned long ticks) {
+    unsigned i;
+    for (i = 0; i < LINUX_RUSAGE_WORDS; i++) ru[i] = 0;
+    ru[0] = ticks / LINUX_TICK_HZ;
+    ru[1] = (ticks % LINUX_TICK_HZ) * (1000000UL / LINUX_TICK_HZ);
+}
+
 /* wait4(pid, status, options, rusage): returns the reaped child's pid and
  * stores the Linux status word; WNOHANG returns 0 while nothing has
- * exited; -ECHILD with no matching child. pid -1 is any child; process
- * groups (pid 0 and < -1) are not modelled and wait for any child. */
+ * exited; -ECHILD with no matching child. The optional rusage pointer gets
+ * the reaped child's CPU time. */
 long sys_linux_wait4(long a1, long a2, long a3, long a4, long a5, long a6) {
     int *status = (int *)a2;
     int options = (int)a3;
@@ -229,12 +238,14 @@ long sys_linux_wait4(long a1, long a2, long a3, long a4, long a5, long a6) {
     int found = 0;
     int kind = WAIT_KIND_NONE;
     int code;
-    (void)a4; (void)a5; (void)a6;
+    unsigned long cpu = 0;
+    (void)a5; (void)a6;
     if (a2 && !user_range_ok((unsigned long)a2, sizeof(int))) return EFAULT;
+    if (a4 && !user_range_ok((unsigned long)a4, LINUX_RUSAGE_BYTES)) return EFAULT;
     if (options & ~(LINUX_WNOHANG | LINUX_WUNTRACED | LINUX_WCONTINUED))
         return LINUX_EINVAL;
     if (pid == 0 || pid < -1) pid = -1;
-    code = do_waitpid_linux(pid, options, &found, &kind);
+    code = do_waitpid_linux(pid, options, &found, &kind, &cpu);
     if (code == WAITPID_NOCHILD) return LINUX_ECHILD;
     if (code == WAITPID_NONE) return 0;
     if (code == WAITPID_EINTR) return -4;
@@ -243,7 +254,108 @@ long sys_linux_wait4(long a1, long a2, long a3, long a4, long a5, long a6) {
         else if (kind == WAIT_KIND_CONTINUED) *status = 0xffff;
         else *status = linux_wait_status(code);
     }
+    if (a4) {
+        unsigned long ru[LINUX_RUSAGE_WORDS];
+        rusage_fill(ru, kind == WAIT_KIND_NONE ? cpu : 0);
+        kmemcpy((void *)(unsigned long)a4, ru, LINUX_RUSAGE_BYTES);
+    }
     return found;
+}
+
+/** Docstring: getrusage(98): own or children CPU time from scheduler
+ * tick accounting; unsupported metrics remain zero, never invented. */
+long sys_linux_getrusage(long a1, long a2, long a3, long a4,
+                         long a5, long a6) {
+    unsigned long ru[LINUX_RUSAGE_WORDS];
+    proc_t *p;
+    unsigned long ticks = 0;
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    if (a2 && !user_range_ok((unsigned long)a2, LINUX_RUSAGE_BYTES))
+        return EFAULT;
+    if ((int)a1 != 0 && (int)a1 != -1 && (int)a1 != 1) return LINUX_EINVAL;
+    p = proc_get(current_pid);
+    if (!p) return -3;
+    if ((int)a1 == -1) ticks = p->child_cpu_ticks;
+    else ticks = p->cpu_ticks;
+    rusage_fill(ru, ticks);
+    if (a2) kmemcpy((void *)(unsigned long)a2, ru, LINUX_RUSAGE_BYTES);
+    return 0;
+}
+
+/** Docstring: waitid(247): extended wait reporting a siginfo_t, including
+ * WNOWAIT peek and P_PGID/P_PIDFD selection. */
+long sys_linux_waitid(long a1, long a2, long a3, long a4, long a5,
+                      long a6) {
+    int idtype = (int)a1;
+    long id = a2;
+    int options = (int)a4;
+    int found = 0, kind = 0, code = 0;
+    unsigned int uid = 0;
+    unsigned long cpu = 0;
+    unsigned char info[LINUX_SIGINFO_BYTES];
+    unsigned long ru[LINUX_RUSAGE_WORDS];
+    long rc;
+    (void)a6;
+    if (a3 && !user_range_ok((unsigned long)a3, LINUX_SIGINFO_BYTES))
+        return EFAULT;
+    if (a5 && !user_range_ok((unsigned long)a5, LINUX_RUSAGE_BYTES))
+        return EFAULT;
+    if (idtype != LINUX_P_ALL && idtype != LINUX_P_PID &&
+        idtype != LINUX_P_PGID && idtype != LINUX_P_PIDFD) return LINUX_EINVAL;
+    if (options & ~(LINUX_WNOHANG | LINUX_WSTOPPED | LINUX_WEXITED |
+                    LINUX_WCONTINUED | LINUX_WNOWAIT)) return LINUX_EINVAL;
+    if (!(options & (LINUX_WSTOPPED | LINUX_WEXITED | LINUX_WCONTINUED)))
+        return LINUX_EINVAL;
+    if (idtype == LINUX_P_PIDFD) {
+        KFILE *f;
+        if (id < 0) return -9;
+        f = kfd_get((int)id);
+        if (!f || !f->is_pidfd) {
+            if (f) kfd_put(f);
+            return -9;
+        }
+        id = f->pidfd_pid;
+        kfd_put(f);
+        idtype = LINUX_P_PID;
+    } else if (idtype == LINUX_P_PID && id <= 0) {
+        return LINUX_EINVAL;
+    } else if (idtype == LINUX_P_PGID && id < 0) {
+        return LINUX_EINVAL;
+    }
+    rc = do_waitid_linux(idtype, id, options, &found, &kind, &code, &uid,
+                         &cpu, (options & LINUX_WNOWAIT) != 0);
+    if (rc == WAITPID_NOCHILD) return LINUX_ECHILD;
+    if (rc == WAITPID_EINTR) return -4;
+    if (rc == WAITPID_NONE) return 0;
+    if (rc < 0) return rc;
+    kmemset(info, 0, sizeof(info));
+    if (found > 0) {
+        int si_code, status;
+        if (kind == WAIT_KIND_STOPPED) {
+            si_code = LINUX_CLD_STOPPED;
+            status = code;
+        } else if (kind == WAIT_KIND_CONTINUED) {
+            si_code = LINUX_CLD_CONTINUED;
+            status = code;
+        } else if (code < 0) {
+            si_code = LINUX_CLD_KILLED;
+            status = (code == -1) ? LINUX_SIGKILL : -code;
+        } else {
+            si_code = LINUX_CLD_EXITED;
+            status = code & 0xff;
+        }
+        ((int *)info)[0] = LINUX_SIGCHLD_NR;
+        ((int *)info)[2] = si_code;
+        ((int *)info)[4] = found;
+        ((unsigned int *)info)[5] = uid;
+        ((int *)info)[6] = status;
+    }
+    if (a3) kmemcpy((void *)(unsigned long)a3, info, LINUX_SIGINFO_BYTES);
+    if (a5) {
+        rusage_fill(ru, (found > 0 && kind == WAIT_KIND_NONE) ? cpu : 0);
+        kmemcpy((void *)(unsigned long)a5, ru, LINUX_RUSAGE_BYTES);
+    }
+    return 0;
 }
 
 /* Signals whose default action terminates the process, for the legacy

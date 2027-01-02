@@ -24,6 +24,11 @@
 #define LINUX_NSIG          64
 #define LINUX_SIGNAL_MAX    64
 #define LINUX_SIGSET_BYTES  8
+#define LINUX_SS_ONSTACK    1
+#define LINUX_SS_DISABLE    2
+#define LINUX_SS_AUTODISARM (1u << 31)
+#define LINUX_STACK_T_BYTES 24UL
+#define LINUX_MINSIGSTKSZ   2048UL
 
 #define LINUX_SIGHUP        1
 #define LINUX_SIGINT        2
@@ -92,6 +97,13 @@ typedef struct {
     uint64_t restorer;
     uint64_t mask;
 } kernel_sigaction_t;
+
+typedef struct {
+    uint64_t sp;
+    int32_t  flags;
+    uint32_t pad;
+    uint64_t size;
+} signal_altstack_t;
 
 #define KERNEL_SIGACTION_BYTES 32
 

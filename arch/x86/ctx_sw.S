@@ -22,7 +22,7 @@
  * FPU/SSE (Phase 0.1, ADR-0014): the save path fxsave's prev's image
  * and the restore path fxrstor's next's, so float-heavy threads keep
  * their XMM/x87 registers across preempts. The image pointer lives at
- * byte 304 of the PCB (PROC_FPU_OFF in sched.h; the C _Static_assert
+ * byte 296 of the PCB (PROC_FPU_OFF in sched.h; the C _Static_assert
  * pins the offset, this file mirrors it like the ctx offsets above).
  * A null image is skipped: idle contexts own none, and a skip is always
  * safe (nothing was ever saved there). resume_iretq needs no FPU work:
@@ -116,7 +116,7 @@ switch_to:
         movq    %rax, 136(%rdi)     /* rflags */
         movq    %cr3, %rax
         movq    %rax, 144(%rdi)     /* cr3 */
-        movq    304(%rdi), %rax     /* fpu_save (PROC_FPU_OFF); 0 skips */
+        movq    296(%rdi), %rax     /* fpu_save (PROC_FPU_OFF); 0 skips */
         testq   %rax, %rax
         jz      4f
         fxsave  (%rax)
@@ -124,7 +124,7 @@ switch_to:
         pushq   %rcx
         movl    $0xc0000100, %ecx
         rdmsr
-        movl    %eax, 320(%rdi)     /* fsbase (PROC_FSBASE_OFF) */
+        movl    %eax, 312(%rdi)     /* fsbase (PROC_FSBASE_OFF) */
         movl    %edx, 324(%rdi)
         popq    %rcx
         testl   %r11d, %r11d
@@ -141,7 +141,7 @@ switch_to_notrap:
         /* 1b. FPU image: rsi still holds &next, so the pointer load can
          * be re-derived after fxrstor clobbers rax. Null skips. */
         movq    %rsi, %rax
-        movq    304(%rax), %rax
+        movq    296(%rax), %rax
         testq   %rax, %rax
         jz      5f
         fxrstor (%rax)
@@ -179,7 +179,7 @@ switch_to_notrap:
         pushq   %rax
         pushq   %rdx
         movl    $0xc0000100, %ecx
-        movq    320(%rax), %rax     /* rax = fsbase */
+        movq    312(%rax), %rax     /* rax = fsbase */
         movq    %rax, %rdx
         shrq    $32, %rdx           /* edx = high, eax = low */
         wrmsr

@@ -429,7 +429,7 @@ cvm-sprintf-nul-dropped | s/    buf\[k.len\] = 0;/    (void)k;/ | kernel/cvm_hos
 cvm-buffer-cap-ignored | s/        if (k->len + 1 < k->cap) k->buf\[k->len\] = c;/        if (k->len + 1 < 1000000u) k->buf[k->len] = c;/ | kernel/cvm_host.c
 fpu-no-save | s/fxsave  (%rax)/\\/* mutant: no save *\\// | arch/x86/ctx_sw.S
 fpu-no-restore | s/fxrstor (%rax)/\\/* mutant: no restore *\\// | arch/x86/ctx_sw.S
-fsbase-restore-corrupted | s/movq    320(%rax), %rax/movq    320(%rax), %rdx/ | arch/x86/ctx_sw.S
+fsbase-restore-corrupted | s/movq    312(%rax), %rax/movq    312(%rax), %rdx/ | arch/x86/ctx_sw.S
 fpu-preempt-no-save | s/if (cur->fpu_save) fpu_save_to(cur->fpu_save);/if (0) {}/ | kernel/sched.c
 fpu-mxcsr-zero | s/a\\[FPU_MXCSR_OFF\\] = (unsigned char)(FPU_MXCSR_DEFAULT & 0xFF);/a[FPU_MXCSR_OFF] = 0;/ | kernel/sched.c
 fpu-cw-single | s/a\\[0\\] = 0x7F; a\\[1\\] = 0x03;/a[0] = 0; a[1] = 0;/ | kernel/sched.c
@@ -495,7 +495,7 @@ lxnet-soerror-sticky | s/^                s->so_error = 0;/                (void
 lxnet-pollout-lost | s/        if (s->state == NET_TCP_ESTABLISHED \&\& !s->tx_pending) rev |= LNX_POLLOUT;/        (void)0;/ | net/net.c
 lxnet-peer-name-wrong | s/        return net_store_sockaddr(addr, lenp, s->dip, s->dport);/        return net_store_sockaddr(addr, lenp, net_our_ip, s->dport);/ | net/net.c
 lxnet-sendmmsg-len-lost | s/        \*(unsigned int \*)(m + NET_MMSGHDR_LEN_OFF) = (unsigned int)rc;/        (void)0;/ | net/net.c
-lxnet-udp-from-lost | s/            long rc = net_store_sockaddr(from, fromlen, g->sip, g->sport);/            long rc = 0;/ | net/net.c
+lxnet-udp-from-lost | s/            kmemcpy(ip, g->sip, 4);/            (void)0;/ | net/net.c
 lxnet-inet6-wrong-errno | s/    if (a1 != LNX_AF_INET) return -LNX_EAFNOSUPPORT;/    if (a1 != LNX_AF_INET) return -LNX_EINVAL;/ | net/net.c
 lxnet-socket-read-unrouted | s/        return net_sys_recvfrom(a1, a2, a3, 0, 0, 0);/        return -9;/ | kernel/syscalls.c
 lxnet-socket-write-unrouted | s/    if (net_sys_is_socket(fd)) return net_sys_sendto(fd, (long)buf, cnt, 0, 0, 0);/    (void)0;/ | kernel/syscalls.c
@@ -507,6 +507,10 @@ minifs-fsck-counters-unchecked | s/^        self.check_counters()$/        pass/
 lxnet-ip-recverr-refused | s/        case LNX_IP_RECVERR:/        case 0x7fe:/ | net/net.c
 lxabi-group-exit-code-lost | s/            lead->exit_code = code;/            lead->exit_code = 0;/ | kernel/sched.c
 lxabi-sigterm-not-fatal | s/14, 15, 24, 25,/14, 24, 25,/ | kernel/syscalls_proc.c
+lxsys-getcwd-relative | s/    buf\[0\] = '\/';/    buf[0] = 0;/ | kernel/syscalls.c
+lxsys-epoll-mod-as-del | s/#define EPOLL_CTL_MOD          3/#define EPOLL_CTL_MOD          2/ | kernel/select.c
+lxsys-altstack-ignored | s/    use_alt = (sa_flags \& LINUX_SA_ONSTACK) \&\& cur->sigs \&\&/    use_alt = 0 \&\& (sa_flags \& LINUX_SA_ONSTACK) \&\& cur->sigs \&\&/ | kernel/signal.c
+lxsys-utimens-mtime-lost | s/    in.mtime = mtime;/    in.mtime = 0;/ | fs/minifs.c
 lxabi-relative-sleep-skipped | s/    } else if (linux_sleep_until(ktime_us, ktime_us() + (unsigned long)us)) {/    } else if (0) {/ | kernel/syscalls.c
 lxabi-abstime-ignored | s/        if (linux_sleep_until(now, (unsigned long)us)) return -4;/        if (0) return -4;/ | kernel/syscalls.c
 lxabi-timespec-unchecked | s/    if (sec < 0 || nsec < 0 || nsec >= LINUX_NS_PER_S) return -22;/    if (sec < 0) return -22;/ | kernel/syscalls.c
@@ -753,6 +757,7 @@ for (( i = START; i < ${#NAMES[@]}; i++ )); do
         lxsecc-*) suite_key="lxsecc-probe" ;;
         bsdsec-*) suite_key="bsdsec-probe" ;;
         lxsel-*) suite_key="lxsel-probe" ;;
+        lxsys-*) suite_key="lxsys-probe" ;;
         lxnet-*) suite_key="lxnet-probe" ;;
         tcp-window-*) suite_key="drivers/intel_nic.c" ;;
         minifs-*) suite_key="minifs-tools" ;;
@@ -769,6 +774,9 @@ for (( i = START; i < ${#NAMES[@]}; i++ )); do
             ;;
         lxsel-probe)
             MATCH="lxsel" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1
+            ;;
+        lxsys-probe)
+            MATCH="lxsys" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1
             ;;
         lxnet-probe)
             MATCH="lxnet" FAIL_FAST=1 "$HERE/tools/test_bdd.sh" > "$BACKUP/suite.log" 2>&1

@@ -74,23 +74,19 @@ void do_group_exit(int code) {
     port_user_exit(128 - code);
 }
 
-int seccomp_allow_one(int pid, int n) {
-    (void)pid; (void)n;
-    return ESRCH_NOPROC;
-}
-
-int seccomp_deny_one(int pid, int n) {
-    (void)pid; (void)n;
-    return ESRCH_NOPROC;
-}
-
 KFILE *kfd_override(int fd, KFILE *f) {
     (void)fd; (void)f;
     return 0;
 }
 
 void kfd_put(KFILE *f) {
-    if (f) kfclose(f);
+    if (f && --f->ref <= 0) kfclose(f);
+}
+
+int signal_blocked_set(uint64_t mask, uint64_t *oldmask) {
+    (void)mask;
+    if (oldmask) *oldmask = 0;
+    return 0;
 }
 
 void syscall_trace_set(int on) { (void)on; }

@@ -33,6 +33,7 @@ typedef struct sig_shared {
 struct sigstate {
     uint64_t     pending;
     uint64_t     blocked;
+    signal_altstack_t alt;
     sig_shared_t *shared;
 };
 
@@ -59,6 +60,7 @@ static struct sigstate *sigstate_alloc(void) {
     }
     st->pending = 0;
     st->blocked = 0;
+    kmemset(&st->alt, 0, sizeof(st->alt));
     return st;
 }
 
@@ -80,6 +82,7 @@ struct sigstate *sigstate_fork(struct sigstate *parent) {
     if (!st) return 0;
     st->pending = parent->pending;
     st->blocked = parent->blocked;
+    st->alt = parent->alt;
     st->shared = kmalloc(sizeof(*parent->shared));
     if (!st->shared) {
         kfree(st);
@@ -99,6 +102,7 @@ struct sigstate *sigstate_share(struct sigstate *parent) {
     if (!st) return 0;
     st->pending = parent->pending;
     st->blocked = parent->blocked;
+    st->alt = parent->alt;
     st->shared = parent->shared;
     st->shared->refcount++;
     return st;
@@ -267,6 +271,69 @@ int signal_pending_current(void) {
     return sig;
 }
 
+/** Docstring: True when the thread's parked ring-3 stack pointer is
+ * inside its enabled alternate signal stack. */
+static int signal_on_altstack(const proc_t *cur) {
+    unsigned long sp;
+    if (!cur || !cur->sigs || cur->sigs->alt.size == 0) return 0;
+    sp = (unsigned long)cur->kstack;
+    return sp >= cur->sigs->alt.sp &&
+           sp < cur->sigs->alt.sp + cur->sigs->alt.size;
+}
+
+/** Docstring: sigaltstack(131): query or replace one thread's alternate
+ * signal stack enforcing SS_DISABLE, size and SS_ONSTACK rules. */
+long sys_linux_sigaltstack(long a1, long a2, long a3, long a4,
+                           long a5, long a6) {
+    signal_altstack_t in, out;
+    struct sigstate *st;
+    proc_t *cur;
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    if (a1 && !user_range_ok((unsigned long)a1, LINUX_STACK_T_BYTES)) return -14;
+    if (a2 && !user_range_ok((unsigned long)a2, LINUX_STACK_T_BYTES)) return -14;
+    if (a1) kmemcpy(&in, (const void *)(unsigned long)a1, sizeof(in));
+    spin_lock(&sched_lock);
+    cur = proc_get(current_pid);
+    if (!cur) { spin_unlock(&sched_lock); return -3; }
+    st = cur->sigs;
+    out.sp = st ? st->alt.sp : 0;
+    out.size = st ? st->alt.size : 0;
+    if (!st || st->alt.size == 0) out.flags = LINUX_SS_DISABLE;
+    else if (signal_on_altstack(cur)) out.flags = LINUX_SS_ONSTACK;
+    else out.flags = 0;
+    if (a1) {
+        if (in.flags & ~(LINUX_SS_DISABLE | LINUX_SS_AUTODISARM)) {
+            spin_unlock(&sched_lock);
+            return -22;
+        }
+        if (in.flags & LINUX_SS_AUTODISARM) {
+            spin_unlock(&sched_lock);
+            return -22;
+        }
+        st = sigstate_ensure_locked(cur);
+        if (!st) { spin_unlock(&sched_lock); return -12; }
+        if (signal_on_altstack(cur)) { spin_unlock(&sched_lock); return -1; }
+        if (in.flags & LINUX_SS_DISABLE) {
+            st->alt.sp = 0;
+            st->alt.size = 0;
+            st->alt.flags = LINUX_SS_DISABLE;
+        } else {
+            if (in.flags & LINUX_SS_ONSTACK) { spin_unlock(&sched_lock); return -22; }
+            if (in.size < LINUX_MINSIGSTKSZ) { spin_unlock(&sched_lock); return -12; }
+            if (!in.sp || !user_range_ok(in.sp, in.size)) {
+                spin_unlock(&sched_lock);
+                return -12;
+            }
+            st->alt.sp = in.sp;
+            st->alt.size = in.size;
+            st->alt.flags = 0;
+        }
+    }
+    spin_unlock(&sched_lock);
+    if (a2) kmemcpy((void *)(unsigned long)a2, &out, sizeof(out));
+    return 0;
+}
+
 /* Build the Linux x86-64 signal frame below the parked user rsp and
  * redirect the returning syscall frame to the handler. Returns 0 when
  * the stack pointer leaves the mapped stack. */
@@ -274,19 +341,30 @@ static int signal_build_frame(syscall_frame_t *f, int sig, uint64_t handler,
                               uint64_t restorer, uint64_t oldmask,
                               uint64_t sa_flags) {
     proc_t *cur = proc_get(current_pid);
-    unsigned long rsp, base;
+    unsigned long rsp, frame_top, base;
+    int use_alt = 0;
     ksignal_frame_t *fr;
     ksignal_mcontext_t *mc;
     if (!cur) return 0;
     rsp = (unsigned long)cur->kstack;
-    if (rsp < USER_LOAD_BASE + KSIGNAL_FRAME_BYTES + 16) return 0;
+    use_alt = (sa_flags & LINUX_SA_ONSTACK) && cur->sigs &&
+              cur->sigs->alt.size > 0 && !signal_on_altstack(cur);
+    frame_top = use_alt ? cur->sigs->alt.sp + cur->sigs->alt.size : rsp;
+    if (frame_top < KSIGNAL_FRAME_BYTES + KSIGNAL_FRAME_SLACK + 16) return 0;
     /* The handler is entered by sysret, not call, so the frame leaves rsp
      * 8 mod 16: the System V ABI contract every C handler (glibc's too)
      * is compiled against. */
-    base = ((rsp - KSIGNAL_FRAME_BYTES - KSIGNAL_FRAME_SLACK) & ~15UL) - 8;
+    base = ((frame_top - KSIGNAL_FRAME_BYTES - KSIGNAL_FRAME_SLACK) & ~15UL) - 8;
     if (!user_range_ok(base, KSIGNAL_FRAME_BYTES)) return 0;
-    if (rsp > USER_STACK_BASE && rsp <= USER_STACK_TOP
-        && base < USER_STACK_BASE) return 0;
+    if (use_alt) {
+        if (base < cur->sigs->alt.sp ||
+            base + KSIGNAL_FRAME_BYTES > cur->sigs->alt.sp + cur->sigs->alt.size)
+            return 0;
+    } else {
+        if (rsp < USER_LOAD_BASE + KSIGNAL_FRAME_BYTES + 16) return 0;
+        if (rsp > USER_STACK_BASE && rsp <= USER_STACK_TOP
+            && base < USER_STACK_BASE) return 0;
+    }
     fr = (ksignal_frame_t *)base;
     kmemset(fr, 0, sizeof(*fr));
     fr->pretcode = restorer;
@@ -307,6 +385,11 @@ static int signal_build_frame(syscall_frame_t *f, int sig, uint64_t handler,
     mc->gregs[SIGREG_RIP] = f->rip;
     mc->gregs[SIGREG_EFL] = f->rflags;
     fr->uc.uc_sigmask = oldmask;
+    if (use_alt) {
+        fr->uc.uc_stack_ss_sp = cur->sigs->alt.sp;
+        fr->uc.uc_stack_ss_size = cur->sigs->alt.size;
+        fr->uc.uc_stack_ss_flags = 0;
+    }
     fr->info.si_signo = sig;
     fr->info.si_code = LINUX_SI_USER;
     arch_fpu_save(fr->fpstate);
@@ -447,6 +530,24 @@ long sys_linux_sigprocmask(long a1, long a2, long a3, long a4,
     }
     spin_unlock(&sched_lock);
     if (a3) kmemcpy((void *)(unsigned long)a3, &old, sizeof(old));
+    return 0;
+}
+
+/** Docstring: Replace the caller's blocked signal mask atomically for
+ * ppoll/epoll_pwait; returns the previous mask through oldmask. */
+int signal_blocked_set(uint64_t mask, uint64_t *oldmask) {
+    struct sigstate *st;
+    proc_t *cur;
+    uint64_t old;
+    spin_lock(&sched_lock);
+    cur = proc_get(current_pid);
+    if (!cur) { spin_unlock(&sched_lock); return -3; }
+    st = sigstate_ensure_locked(cur);
+    if (!st) { spin_unlock(&sched_lock); return -12; }
+    old = st->blocked;
+    st->blocked = signal_set_normalize(mask);
+    spin_unlock(&sched_lock);
+    if (oldmask) *oldmask = old;
     return 0;
 }
 

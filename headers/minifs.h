@@ -142,6 +142,7 @@ int  minifs_chmod(const char *path, unsigned short mode);
 int  minifs_chown(const char *path, unsigned int uid, unsigned int gid);
 int  minifs_chmod_ino(int ino, unsigned short mode);
 int  minifs_chown_ino(int ino, unsigned int uid, unsigned int gid);
+int  minifs_set_times(int ino, unsigned int atime, unsigned int mtime);
 
 int  minifs_resolve_path(const char *path);
 int  minifs_dir_lookup(int dir_inode, const char *name);

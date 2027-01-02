@@ -641,8 +641,9 @@ point and `lxnet: all ok`.
   message's byte count in `msg_len` and returns the number sent (an error on
   the first message is returned as the error). glibc's resolver sends its
   `A` and `AAAA` queries through `sendmmsg` and treats `ENOSYS` as a failed
-  lookup. `recvmsg` and `accept4` stay unimplemented: neither libcurl's
-  client path nor the resolver uses them.
+  lookup. `recvmsg` (47) scatters into user iovecs through one bounded
+  heap buffer and clears `msg_control` (no SCM_RIGHTS); `accept4` (288)
+  accepts `SOCK_NONBLOCK` and `SOCK_CLOEXEC` on the child socket.
 - **MiniFS payload.** Committed in `progs/netroot/etc`: `etc/resolv.conf` (`nameserver 10.0.2.3`, the slirp
   resolver), `etc/hosts` (`localhost`), `etc/nsswitch.conf` (`hosts: files
   dns`), and `etc/ssl/certs/ca-certificates.crt`, the Mozilla root store

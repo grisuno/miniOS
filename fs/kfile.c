@@ -350,6 +350,7 @@ KFILE *kfopen(const char *path, const char *mode) {
         f->wbuf = kmalloc(4096);
         f->wcap = 4096;
         f->wsize = 0;
+        f->wbase = f->pos;
         if (!f->wbuf) { kfree(f); fs_drop(flags); kerrno = ENOMEM; return 0; }
     }
     f->ref = 1;
@@ -500,6 +501,11 @@ int kfclose(KFILE *f) {
         kfree(f);
         return 0;
     }
+    if (f->is_epoll) {
+        epoll_release(f->epoll);
+        kfree(f);
+        return 0;
+    }
     if (f->is_pty) {
         pty_release(f);
         kfree(f);
@@ -644,6 +650,7 @@ unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f) {
         return (unsigned long)n / size;
     }
     fs_take(&flags);
+    if (f->mode != 0) kfflush(f);
     if (f->minifs_ino >= 0) {
         if (f->pos + total > f->minifs_size) total = f->minifs_size - f->pos;
         minifs_read(f->minifs_ino, ptr, f->pos, (unsigned)total);
@@ -709,6 +716,10 @@ unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFIL
             f->wsize = 0;
             if (!f->wbuf) { fs_drop(flags); kerrno = ENOMEM; return 0; }
         }
+        if (f->wsize > 0 && f->pos != f->wbase + f->wsize) {
+            if (kfflush(f) != 0) { fs_drop(flags); return 0; }
+        }
+        if (f->wsize == 0) f->wbase = f->pos;
         while (f->wsize + bytes > f->wcap) {
             unsigned oldcap = f->wcap;
             void *grown;
@@ -756,27 +767,144 @@ long kftell(KFILE *f) {
     return f ? (long)f->pos : -1;
 }
 
+static int kfile_nonseekable(const KFILE *f) {
+    return f->is_pipe || f->is_pty || f->is_eventfd || f->is_console || f->is_dir;
+}
+
+/** Docstring: Positional read without moving the file offset. Pipes,
+ * ttys, eventfds, console and directories are ESPIPE/EISDIR; regular
+ * files flush pending buffered writes first so the answer is coherent. */
+long kfile_pread(KFILE *f, char *buf, long cnt, unsigned long long off) {
+    irqflags_t flags;
+    long rc;
+    if (!f || !buf || cnt < 0) return -22;
+    if (cnt == 0) return 0;
+    if (f->is_dir) return -21;
+    if (kfile_nonseekable(f)) return -29;
+    if (f->text) {
+        unsigned long n;
+        if (f->is_dir) return -21;
+        if (off >= f->text_len) return 0;
+        n = f->text_len - (unsigned long)off;
+        if (n > (unsigned long)cnt) n = (unsigned long)cnt;
+        kmemcpy(buf, f->text + (unsigned long)off, n);
+        return (long)n;
+    }
+    fs_take(&flags);
+    if (f->mode != 0) kfflush(f);
+    if (f->minifs_ino >= 0) {
+        if (off >= f->minifs_size) rc = 0;
+        else {
+            unsigned long n = (unsigned long)(f->minifs_size - off);
+            if (n > (unsigned long)cnt) n = (unsigned long)cnt;
+            rc = minifs_read(f->minifs_ino, buf, (unsigned)off, (unsigned)n);
+            if (rc < 0) { kerrno = EIO; rc = -5; }
+        }
+    } else if (f->rf && !kfile_corrupt(f)) {
+        if (off >= f->rf->size) rc = 0;
+        else {
+            unsigned long n = (unsigned long)(f->rf->size - off);
+            if (n > (unsigned long)cnt) n = (unsigned long)cnt;
+            ramdisk_read(f->rf, buf, (unsigned)off, (unsigned)n);
+            rc = (long)n;
+        }
+    } else if (f->vfs && f->vfs->ops && f->vfs->ops->read) {
+        rc = f->vfs->ops->read(f->vfs->handle, buf, (unsigned long)off, (unsigned long)cnt);
+        if (rc < 0) rc = -5;
+    } else {
+        rc = -9;
+    }
+    fs_drop(flags);
+    return rc;
+}
+
+/** Docstring: Positional write without moving the file offset. Buffered
+ * writes are flushed first, the backing store is extended when needed,
+ * and the write-buffer base is re-anchored at the unchanged file offset. */
+long kfile_pwrite(KFILE *f, const char *buf, long cnt, unsigned long long off) {
+    irqflags_t flags;
+    long rc;
+    if (!f || !buf || cnt < 0) return -22;
+    if (cnt == 0) return 0;
+    if (f->is_dir || kfile_nonseekable(f)) return -29;
+    if (f->mode == 0) return -9;
+    if (off > RD_DATA_MAX || (unsigned long long)cnt > RD_DATA_MAX - off) return -27;
+    fs_take(&flags);
+    kfflush(f);
+    if (f->minifs_ino >= 0) {
+        if (minifs_write(f->minifs_ino, buf, (unsigned)off, (unsigned)cnt) < 0) rc = -5;
+        else {
+            unsigned long end = (unsigned long)(off + (unsigned long long)cnt);
+            if (end > f->minifs_size) f->minifs_size = (unsigned)end;
+            rc = cnt;
+        }
+    } else if (f->rf && !kfile_corrupt(f)) {
+        unsigned long end = (unsigned long)(off + (unsigned long long)cnt);
+        if (end > f->rf->size && !ramdisk_resize(f->rf, (unsigned)end)) rc = -27;
+        else if (ramdisk_write(f->rf, buf, (unsigned)off, (unsigned)cnt) != cnt) rc = -5;
+        else rc = cnt;
+    } else if (f->vfs && f->vfs->ops && f->vfs->ops->write) {
+        rc = f->vfs->ops->write(f->vfs->handle, buf, (unsigned long)off, (unsigned long)cnt);
+        if (rc < 0) rc = -5;
+    } else {
+        rc = -9;
+    }
+    f->wbase = f->pos;
+    f->wsize = 0;
+    fs_drop(flags);
+    return rc;
+}
+
+/** Docstring: Truncate or extend one open regular description. Pending
+ * buffered writes are flushed first; the file offset is left alone. */
+long kfile_truncate(KFILE *f, unsigned long long size) {
+    irqflags_t flags;
+    long rc = 0;
+    if (!f || size > RD_DATA_MAX) return -22;
+    if (f->is_dir) return -21;
+    if (kfile_nonseekable(f)) return -29;
+    if (f->mode == 0) return -9;
+    fs_take(&flags);
+    kfflush(f);
+    if (f->minifs_ino >= 0) {
+        if (minifs_truncate(f->minifs_ino, (unsigned)size) < 0) rc = -5;
+        else f->minifs_size = (unsigned)size;
+    } else if (f->rf && !kfile_corrupt(f)) {
+        if (!ramdisk_resize(f->rf, (unsigned)size)) rc = -27;
+    } else if (f->vfs && f->vfs->ops && f->vfs->ops->truncate) {
+        if (f->vfs->ops->truncate(f->vfs->handle, (unsigned long)size) < 0) rc = -5;
+    } else {
+        rc = -9;
+    }
+    f->wbase = f->pos;
+    f->wsize = 0;
+    fs_drop(flags);
+    return rc;
+}
+
 int kfflush(KFILE *f) {
     if (!f) { kerrno = EBADF; return -1; }
     if (f->mode == 0) return 0;
     if (f->minifs_ino >= 0) {
         if (f->wbuf && f->wsize > 0) {
-            unsigned base = (f->mode == 2) ? (unsigned)(f->pos - f->wsize) : 0;
+            unsigned base = f->wbase;
             if (minifs_write(f->minifs_ino, f->wbuf, base, f->wsize) < 0) {
                 kerrno = EIO;
                 return -1;
             }
             if (base + f->wsize > f->minifs_size)
                 f->minifs_size = base + f->wsize;
+            f->wbase = base + f->wsize;
             f->wsize = 0;
         }
         return 0;
     }
     if (!f->rf || kfile_corrupt(f)) { kerrno = EIO; return -1; }
     if (f->wbuf && f->wsize > 0) {
-        unsigned base = (f->mode == 2) ? (unsigned)(f->pos - f->wsize) : 0;
+        unsigned base = f->wbase;
         if (!ramdisk_resize(f->rf, base + f->wsize)) { kerrno = EIO; return -1; }
         ramdisk_write(f->rf, f->wbuf, base, f->wsize);
+        f->wbase = base + f->wsize;
         f->wsize = 0;
     }
     return 0;

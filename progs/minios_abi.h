@@ -46,8 +46,12 @@
  * v15: GFX_PRESENT buffer id 3, a caller-sized XRGB8888 surface at
  * MINIOS_GFX_XRGB_ADDR (large windows; the 800x360 buffers are unchanged).
  * v16: MINIOS_SYS_SETTING (340), the system settings call.
- * v17: MINIOS_SYS_PLEDGE (341) and MINIOS_SYS_UNVEIL (342). */
-#define MINIOS_ABI_VERSION 17
+ * v17: MINIOS_SYS_PLEDGE (341) and MINIOS_SYS_UNVEIL (342).
+ * v18: mouse (219 -> 335), sb16_open (221 -> 336), sb16_stream_submit
+ * (232 -> 337), sb16_stream_volume (233 -> 338) and pcm2_write (247 ->
+ * 339) leave the Linux numbers for restart_syscall, fadvise64, epoll_wait,
+ * epoll_ctl and waitid. */
+#define MINIOS_ABI_VERSION 18
 
 /* Compile-time checksum: XOR-fold of all layout constants.
  * Recomputed by the kernel at load time for verification. */
@@ -99,7 +103,11 @@
     MINIOS_SYS_SETTING             ^ \
     MINIOS_SYS_PLEDGE              ^ \
     MINIOS_SYS_UNVEIL              ^ \
-    MINIOS_SYS_RENAME              \
+    MINIOS_SYS_RENAME              ^ \
+    MINIOS_SYS_MOUSE               ^ \
+    MINIOS_SYS_SB16_OPEN           ^ \
+    MINIOS_SYS_SB16_STREAM_SUBMIT  ^ \
+    MINIOS_SYS_SB16_STREAM_VOLUME  \
 )
 
 /* =========================================================================
@@ -385,9 +393,9 @@
  * CPython's os.scandir; see docs/spec/python.md). 255 is a free x86-64
  * number inside the MiniOS window and outside the pcm2 range (246-248). */
 #define MINIOS_SYS_LZ4_DECOMPRESS 255
-#define MINIOS_SYS_MOUSE       219
+#define MINIOS_SYS_MOUSE       335
 #define MINIOS_SYS_NK_FRAME    220
-#define MINIOS_SYS_SB16_OPEN   221
+#define MINIOS_SYS_SB16_OPEN   336
 #define MINIOS_SYS_SB16_SUBMIT 222
 #define MINIOS_SYS_GFX_SET_TITLE 223
 #define MINIOS_SYS_SB16_PUMP   224
@@ -395,8 +403,8 @@
  * clock_nanosleep (static glibc's sleep, usleep and nanosleep). */
 #define MINIOS_SYS_SB16_STREAM_OPEN   252
 #define MINIOS_SYS_SB16_STREAM_CLOSE  253
-#define MINIOS_SYS_SB16_STREAM_SUBMIT 232
-#define MINIOS_SYS_SB16_STREAM_VOLUME 233
+#define MINIOS_SYS_SB16_STREAM_SUBMIT 337
+#define MINIOS_SYS_SB16_STREAM_VOLUME 338
 #define MINIOS_SYS_THREAD_SPAWN  225
 #define MINIOS_SYS_FUTEX_WAIT    226
 #define MINIOS_SYS_FUTEX_WAKE    227
@@ -421,7 +429,7 @@
  * free in Linux x86-64 (no table entry), so no DEVIATION is needed.
  * The pcm2 range is exclusive: 255 carries lz4_decompress (v13). */
 #define MINIOS_SYS_PCM2_OPEN     246
-#define MINIOS_SYS_PCM2_WRITE    247
+#define MINIOS_SYS_PCM2_WRITE   339
 #define MINIOS_SYS_PCM2_CLOSE    248
 /* Shared text clipboard (terminal copy, vedit paste): SET copies len
  * bytes in (refused past 4096, never truncated), GET copies out up to

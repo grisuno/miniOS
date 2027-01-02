@@ -184,7 +184,9 @@ VFS lookup. Pinned by `progs/src/lxpty.c` in the one-boot suite
 
 ## Non-goals
 
-- Linux capabilities, SELinux/AppArmor-style labels, ACLs.
+- Linux capabilities, SELinux/AppArmor-style labels, ACLs. `capget` (125)
+  and `capset` (126) are explicit `-ENOSYS` stubs so probes and libcap
+  fail closed instead of reading forged masks.
 - Per-thread credentials that diverge inside a thread group.
 
 ## Acceptance

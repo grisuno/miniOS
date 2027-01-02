@@ -1379,7 +1379,7 @@ $(BIN_DIR)/vedit: $(BIN_DIR)/vedit.elf
 FILE_SRCS = $(PROGS_DIR)/file/file.c \
             $(NUKLEAR_PLATFORM)
 
-$(BIN_DIR)/file.elf: $(FILE_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/file/file_assoc.h headers/leakcheck.h headers/arena.h
+$(BIN_DIR)/file.elf: $(FILE_SRCS) $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/minios_abi.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h $(PROGS_DIR)/file/file_assoc.h headers/leakcheck.h headers/arena.h
 	$(CC) -static -no-pie -std=c99 -D_DEFAULT_SOURCE -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear \
 	      -I$(PROGS_DIR) -Ithird_party/stb -Iheaders \
@@ -1407,7 +1407,7 @@ $(BIN_DIR)/settings: $(SETTINGS_SRCS) $(PROGS_DIR)/minios_call.h $(NUKLEAR_DIR)/
 PAINT_SRCS = $(PROGS_DIR)/paint/paint.c \
              $(NUKLEAR_PLATFORM)
 
-$(BIN_DIR)/paint.elf: $(PAINT_SRCS) $(PROGS_DIR)/bsdsec.h $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h
+$(BIN_DIR)/paint.elf: $(PAINT_SRCS) $(PROGS_DIR)/bsdsec.h $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/minios_abi.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h
 	$(CC) -static -no-pie -std=c99 -D_DEFAULT_SOURCE -O2 -Wno-unused-result \
 	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear \
 	      -I$(PROGS_DIR) -Ithird_party/stb \
@@ -1466,7 +1466,7 @@ TLSU_SRCS = $(PROGS_DIR)/tls_u/tls_u_main.c \
             $(PROGS_DIR)/tls_u/tls_u_port.c \
             net/tls.c net/tls_crypto.c net/tls_x509.c
 
-$(BIN_DIR)/tlsget: $(TLSU_SRCS) $(PROGS_DIR)/bsdsec.h $(PROGS_DIR)/minios_call.h tls_port.h tls.h tls_roots.h
+$(BIN_DIR)/tlsget: $(TLSU_SRCS) $(PROGS_DIR)/bsdsec.h $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/minios_abi.h tls_port.h tls.h tls_roots.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wall -DTLS_RING3 -I. -Iheaders -I$(PROGS_DIR) \
 	      -o $@ $(TLSU_SRCS)
 	chmod +x $@
@@ -1487,7 +1487,7 @@ FREEDOM3_SRCS = $(SRC_DIR)/freedom.c \
                 $(PROGS_DIR)/tls_u/tls_u_port.c \
                 net/tls.c net/tls_crypto.c net/tls_x509.c
 
-$(BIN_DIR)/freedom: $(FREEDOM3_SRCS) $(PROGS_DIR)/bsdsec.h $(PROGS_DIR)/minios_call.h tls_port.h tls.h tls_roots.h
+$(BIN_DIR)/freedom: $(FREEDOM3_SRCS) $(PROGS_DIR)/bsdsec.h $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/minios_abi.h tls_port.h tls.h tls_roots.h
 	$(CC) -static -no-pie -std=c99 -O2 -Wall -DFREEDOM_RING3_LIBC -DTLS_RING3 \
 	      -I. -Iheaders -I$(PROGS_DIR) -o $@ $(FREEDOM3_SRCS)
 	chmod +x $@
@@ -1528,6 +1528,10 @@ $(BIN_DIR)/lxsecc: $(SRC_DIR)/lxsecc.c
 # rides it), so this pins the kernel contract the Python port leans on.
 $(BIN_DIR)/lxsel: $(SRC_DIR)/lxsel.c
 	$(CC) -static -no-pie -std=gnu11 -O2 -Wall -Wextra -Werror -o $@ $(SRC_DIR)/lxsel.c
+
+# lxsys: Linux syscall completion probe (docs/spec/kernel.md).
+$(BIN_DIR)/lxsys: $(SRC_DIR)/lxsys.c
+	$(CC) -static -no-pie -std=gnu11 -O2 -Wall -Wextra -Werror -o $@ $(SRC_DIR)/lxsys.c
 
 # lxnet: Linux socket ABI probe (docs/spec/network.md). The linker notes
 # that static getaddrinfo needs glibc's NSS at runtime; the probe resolves
@@ -1597,7 +1601,7 @@ FREEDOMUI_SRCS = $(FREEDOMUI_DIR)/freedomui_minios.c \
                  $(FREEDOM_DIR)/src/ui_layout.c
 
 ifeq ($(FREEDOMUI_AVAILABLE),1)
-$(BIN_DIR)/freedomui: $(FREEDOMUI_SRCS) $(PROGS_DIR)/bsdsec.h $(PROGS_DIR)/minios_call.h tls_port.h tls.h tls_roots.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h
+$(BIN_DIR)/freedomui: $(FREEDOMUI_SRCS) $(PROGS_DIR)/bsdsec.h $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/minios_abi.h tls_port.h tls.h tls_roots.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h
 	$(CC) -static -no-pie -std=c11 -O2 -Wall -DFREEDOM_RING3_LIBC -DTLS_RING3 \
 	      -D_POSIX_C_SOURCE=200809L \
 	      -I. -Iheaders -I$(PROGS_DIR) -I$(PROGS_DIR)/nuklear -I$(FREEDOM_DIR)/include \
@@ -1802,6 +1806,7 @@ MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) 
                $(BIN_DIR)/lxproc $(BIN_DIR)/lxframe $(SRC_DIR)/lxproc.c \
                $(BIN_DIR)/apsse $(SRC_DIR)/apsse.c \
                $(BIN_DIR)/lxnet $(SRC_DIR)/lxnet.c \
+               $(BIN_DIR)/lxsys $(SRC_DIR)/lxsys.c \
                $(BIN_DIR)/fptest $(SRC_DIR)/fptest.c \
                $(BIN_DIR)/aes $(BIN_DIR)/unaes $(SRC_DIR)/aes.c \
                $(BIN_DIR)/sign $(SRC_DIR)/sign.c $(ASM_DIR)/sign.s \
@@ -2129,8 +2134,8 @@ test-acpi: acpi_test
 # USB HID host test (tests/test_usbhid.c + drivers/usbhid.c against the
 # tests/stubs kernel header, so the usage table, the report differ and the
 # mouse decoder run on the host with no QEMU boot).
-usbhid_test: tests/test_usbhid.c drivers/usbhid.c drivers/xhci.c tests/stubs/kernel.h | $(TOOLS_DIR)
-	$(CC) -Itests/stubs $(CFLAGS_HOST) -I. -Iprogs -o $(TOOLS_DIR)/usbhid_test tests/test_usbhid.c
+usbhid_test: tests/test_usbhid.c tests/stubs/settings_stub.c drivers/usbhid.c drivers/xhci.c tests/stubs/kernel.h | $(TOOLS_DIR)
+	$(CC) -Itests/stubs $(CFLAGS_HOST) -I. -Iprogs -o $(TOOLS_DIR)/usbhid_test tests/test_usbhid.c tests/stubs/settings_stub.c
 
 test-usbhid: usbhid_test
 	$(TOOLS_DIR)/usbhid_test
@@ -2586,7 +2591,7 @@ exec.o: kernel/exec.c kernel.h $(BOOTDEFS) arch/x86/msr.h vga_fb.h sched.h drive
 kfd_io.o: kernel/kfd_io.c kernel.h sched.h ksignal.h net.h pty.h
 	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
 
-select.o: kernel/select.c kernel.h sanitize.h net.h select_map.h syscalls_desktop.h $(PROGS_DIR)/minios_abi.h
+select.o: kernel/select.c kernel.h sanitize.h net.h select_map.h syscalls_desktop.h sched.h ksignal.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -Os -c $< -o $@
 
 syscalls_desktop.o: kernel/syscalls_desktop.c pledge.h kernel/console_in.h syscalls_desktop.h settings.h settings_model.h kernel.h sched.h minifs.h net.h vga_fb.h drivers/kbd.h arch/x86/hal_io.h sanitize.h sync.h ktime.h $(PROGS_DIR)/minios_abi.h
@@ -2601,7 +2606,7 @@ syscalls.o: kernel/syscalls.c pledge.h syscalls_desktop.h kernel.h tty.h pty.h n
 spawn.o: kernel/spawn.c spawn.h kernel.h sched.h vma.h arch/x86/msr.h arena.h minifs.h vga_fb.h $(PROGS_DIR)/minios_abi.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
-syscalls_proc.o: kernel/syscalls_proc.c pledge.h kernel.h sched.h syscalls_proc.h proc_sec.h $(PROGS_DIR)/minios_abi.h
+syscalls_proc.o: kernel/syscalls_proc.c pledge.h kernel.h sched.h syscalls_proc.h proc_sec.h $(PROGS_DIR)/minios_abi.h ksignal.h
 	$(CC) $(CFLAGS_KERN) -c $< -o $@
 
 vfs.o: fs/vfs.c kernel.h fs/ramdisk.c
@@ -2869,7 +2874,7 @@ rtc.o: drivers/rtc.c rtc.h kernel.h
 isr_stubs.o: arch/x86/isr_stubs.S
 	$(CC) -c -m64 $< -o $@
 
-ctx_sw.o: arch/x86/ctx_sw.S
+ctx_sw.o: arch/x86/ctx_sw.S headers/sched.h
 	$(CC) -c -m64 $< -o $@
 
 # TLB shootdown (docs/spec/smp-sched.md): the NMI receiver and the issuer.
@@ -3302,7 +3307,7 @@ clean: saves-backup
 	rm -f .kaslrflag .kaslrflag-* .mutate-state Makefile.bak
 	rm -f *.log qemu.log qemu_trace.log qemu_trace2.log test_bdd.log
 	rm -f $(OBJ_DIR)/*.o
-	rm -f $(BIN_DIR)/lxhello.elf $(BIN_DIR)/lxpair.elf $(BIN_DIR)/lxpty.elf $(BIN_DIR)/ldhello.elf \
+	rm -f $(BIN_DIR)/lxhello.elf $(BIN_DIR)/lxpair.elf $(BIN_DIR)/lxpty.elf $(BIN_DIR)/lxsys $(BIN_DIR)/ldhello.elf \
 	      $(BIN_DIR)/w1.elf $(BIN_DIR)/fib.elf $(BIN_DIR)/minigcc.elf \
 	      $(BIN_DIR)/cpl.elf $(BIN_DIR)/kmem.elf $(BIN_DIR)/nx.elf $(BIN_DIR)/mprot.elf $(BIN_DIR)/pcmap.elf $(BIN_DIR)/scfuzz.elf $(BIN_DIR)/forktest.elf $(BIN_DIR)/sigtest.elf $(BIN_DIR)/idtest.elf $(BIN_DIR)/pgrptest.elf \
 	      $(BIN_DIR)/mvrn.elf $(BIN_DIR)/execho.elf $(BIN_DIR)/aslr.elf $(BIN_DIR)/burn.elf $(BIN_DIR)/execthr.elf $(BIN_DIR)/mtop.elf \

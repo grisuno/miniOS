@@ -73,6 +73,8 @@ static unsigned char sec_nnp[MAX_PROCS];
 static unsigned char sec_undumpable[MAX_PROCS];
 static unsigned char sec_mode[MAX_PROCS];
 static char          sec_exe[MAX_PROCS][RAMDISK_FNAME_LEN];
+/* Seccomp-basic deny bitmap: three 64-bit words cover 200..343. */
+static unsigned long long sec_deny[MAX_PROCS][SECCOMP_WORDS];
 
 /* argv of the running image, shared by the processes forked from it. */
 typedef struct {
@@ -177,6 +179,7 @@ void proc_sec_inherit(int child, int parent) {
     sec_nnp[child] = sec_nnp[parent];
     sec_undumpable[child] = sec_undumpable[parent];
     sec_mode[child] = sec_mode[parent];
+    kmemcpy(sec_deny[child], sec_deny[parent], sizeof(sec_deny[child]));
     kmemcpy(sec_exe[child], sec_exe[parent], RAMDISK_FNAME_LEN);
     args_share(child, parent);
 }
@@ -190,6 +193,7 @@ void proc_sec_release(int pid) {
     sec_nnp[pid] = 0;
     sec_undumpable[pid] = 0;
     sec_mode[pid] = LINUX_SECCOMP_MODE_DISABLED;
+    kmemset(sec_deny[pid], 0, sizeof(sec_deny[pid]));
     sec_exe[pid][0] = 0;
     args_replace(pid, 0);
     pledge_release(pid);
@@ -211,6 +215,51 @@ void proc_sec_set_exe(int pid, const char *resolved) {
 
 const char *proc_sec_exe(int pid) {
     return pid_ok(pid) ? sec_exe[pid] : "";
+}
+
+
+static int sec_bit(int n, int *word, unsigned long long *bit) {
+    if (n < SECCOMP_MIN || n > SECCOMP_MAX) return 0;
+    *word = (n - SECCOMP_MIN) / 64;
+    *bit = 1ULL << ((unsigned)(n - SECCOMP_MIN) % 64);
+    return 1;
+}
+
+int seccomp_deny_one(int pid, int n) {
+    int w;
+    unsigned long long b;
+    if (!pid_ok(pid) || procs[pid].state == PROC_FREE) return -1;
+    if (!sec_bit(n, &w, &b)) return -1;
+    sec_deny[pid][w] |= b;
+    return 0;
+}
+
+int seccomp_allow_one(int pid, int n) {
+    int w;
+    unsigned long long b;
+    if (!pid_ok(pid) || procs[pid].state == PROC_FREE) return -1;
+    if (!sec_bit(n, &w, &b)) return -1;
+    sec_deny[pid][w] &= ~b;
+    return 0;
+}
+
+int seccomp_deny_all(int pid) {
+    if (!pid_ok(pid) || procs[pid].state == PROC_FREE) return -1;
+    kmemset(sec_deny[pid], 0xff, sizeof(sec_deny[pid]));
+    return 0;
+}
+
+int seccomp_denied(int pid, int n) {
+    int w;
+    unsigned long long b;
+    if (!pid_ok(pid)) return 0;
+    if (!sec_bit(n, &w, &b)) return 0;
+    return (sec_deny[pid][w] & b) != 0;
+}
+
+unsigned long seccomp_mask_word(int pid, int word) {
+    if (!pid_ok(pid) || word < 0 || word >= SECCOMP_WORDS) return 0;
+    return (unsigned long)sec_deny[pid][word];
 }
 
 /* Kill per the action: the calling thread, or its whole thread group. */

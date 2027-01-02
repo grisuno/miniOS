@@ -53,9 +53,8 @@ Fixed: flock 74->73, fsync/fdatasync added at 74/75, statx 267->332,
 set_robust_list 301->273 (301 stays a fossil alias answering 0).
 Deviations (the 200-block shadows, 202-as-futex, 213, 238-240, 300-302)
 are listed in the script with justification; the REAL conflicts
-(getdents64/217, clock_getres/229, clock_nanosleep/230,
-epoll_wait/232, epoll_ctl/233) are marked with their Phase 1.A/1.B/2.2
-fix schedule instead of being silently accepted.
+(getdents64/217, clock_getres/229, clock_nanosleep/230) were fixed in
+later versions and epoll_wait/232, epoll_ctl/233 were fixed in v18.
 
 **v12 (2026-10).** clock_getres/229 and clock_nanosleep/230 are Linux
 again: static glibc implements `sleep`, `usleep` and `nanosleep` through
@@ -63,6 +62,23 @@ again: static glibc implements `sleep`, `usleep` and `nanosleep` through
 The SB16 stream calls moved to 252/253 (Linux ioprio_get and inotify_init,
 which no program MiniOS runs uses; recorded in the script) and the ABI
 version went to 12.
+
+**v18 (2026-12, syscall gap closure).** The remaining measured gap from
+the LazyOwn trace (docs/spec/kernel.md, "Syscall gap closure") is closed:
+`MINIOS_SYS_MOUSE` 219 -> 335, `MINIOS_SYS_SB16_OPEN` 221 -> 336,
+`MINIOS_SYS_SB16_STREAM_SUBMIT` 232 -> 337, `MINIOS_SYS_SB16_STREAM_VOLUME`
+233 -> 338 and `MINIOS_SYS_PCM2_WRITE` 247 -> 339 free the Linux numbers
+for restart_syscall, fadvise64, epoll_wait, epoll_ctl and waitid; the ABI
+version went to 18. The MiniOS seccomp-basic deny map moved out of
+`proc_t` into three 64-bit words in `proc_sec.c`, covering the whole
+200..343 window instead of 200..231, and the shell prints all three words.
+New real handlers cover pread64/pwrite64, ftruncate, stat, statx, statfs,
+fstatfs, fchownat, utimensat, listxattr, faccessat2, copy_file_range,
+fadvise64, mlock, recvmsg, accept4, sigaltstack, ppoll, epoll_create1/
+ctl/wait/pwait, chdir, getrusage, waitid, sysinfo, pidfd_open/
+pidfd_send_signal and restart_syscall; rseq, clone3, capget and capset
+answer explicit -ENOSYS stubs. The asm-generic numbers are wired in
+`arch/common/linux_sys.c` for arm64/riscv64 parity.
 
 ## Bugs found on the way (fixed in the same pass)
 

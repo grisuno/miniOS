@@ -104,7 +104,11 @@ arm64 `busybox-static` runs unmodified, including `wget`, `awk` and `ls`.
   inside, and `progs/port/portproc.c` checks fork, exec and threads through the
   C library.
 - `pledge`, `unveil` and seccomp filters judge every call as on x86-64
-  (`philosophy.md`, `kernel.md`).
+  (`philosophy.md`, `kernel.md`). The ABI v18 syscall set (positional file
+  I/O, stat/statx/statfs, metadata updates, copy_file_range, recvmsg,
+  accept4, ppoll, epoll, getrusage, sysinfo, waitid, pidfd, sigaltstack,
+  chdir, restart_syscall) is wired on the asm-generic numbers; signals
+  beyond ending a program remain a documented port limit.
 
 ### Several programs at once
 `task.c` gives the programs turns on the one processor. `run x &`, `mrun`,

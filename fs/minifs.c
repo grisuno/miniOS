@@ -1591,6 +1591,21 @@ int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid) {
     return fs_write_inode((unsigned int)ino, &in);
 }
 
+/** Docstring: Set atime/mtime on one MiniFS inode (utimensat). Only the
+ * owner or root may change timestamps; ctime follows the wall clock. */
+int minifs_set_times(int ino, unsigned int atime, unsigned int mtime) {
+    MiniFSInode in;
+    if (ino < 0) return -1;
+    if (fs_read_inode((unsigned int)ino, &in) < 0) return -1;
+    if (!fs_root() && fs_uid() != in.uid) return -1;
+    in.atime = atime;
+    in.mtime = mtime;
+    in.ctime = (unsigned int)(wall_us_now() / 1000000UL);
+    if (fs_write_inode((unsigned int)ino, &in) < 0) return -1;
+    content_changed(ino);
+    return 0;
+}
+
 int minifs_chmod(const char *path, unsigned short mode) {
     return minifs_chmod_ino(minifs_resolve_path(path), mode);
 }

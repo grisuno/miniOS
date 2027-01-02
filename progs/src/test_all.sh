@@ -312,6 +312,8 @@ run cvm/fib.cvm
 echo PASS: heap-stability-ok
 
 # === PYTHON AND SELECT ABI (docs/spec/python.md) ===
+mrun bin/lxsys
+echo PASS: lxsys-ok
 run bin/lxsel
 echo PASS: lxsel-ok
 micropython src/test_py.py

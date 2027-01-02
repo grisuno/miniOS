@@ -33,6 +33,7 @@ struct sigstate;
 #define MAX_PROCS       64
 #define PROC_UMASK_DEFAULT 0022u
 #define PROC_KSTACK_SZ  (16UL * 1024)
+#define PROC_CWD_LEN    96
 
 /* ---- SMP limits ---- */
 #define MAX_CPUS        8
@@ -71,7 +72,6 @@ typedef struct {
     int         exited;         /* do_exit ran: kstack/pt already freed */
     int         nice;           /* -20 (high prio) .. +19 (low prio), default 0 */
     unsigned long vruntime;     /* fair-share virtual runtime for sched_next */
-    unsigned int seccomp_deny;  /* bit (n-200) denies MiniOS syscall n 200..231 */
     unsigned long rl_as_max;
     unsigned long rl_cpu_max;
     unsigned long rl_nofile_max;
@@ -158,6 +158,10 @@ typedef struct {
     int         nap;
     /* Inside idle_rest: runnable, with nothing to do (IDLE_*, sched.c). */
     int         resting;
+    /* Current working directory view, swapped with fs_cwd on task switch. */
+    char        cwd[PROC_CWD_LEN];
+    /* Accumulated CPU ticks of reaped children for getrusage(CHILDREN). */
+    unsigned long child_cpu_ticks;
 } proc_t;
 /* Single source of truth for the PCB footprint (review fix for the
  * 0a92118 imulq drift): the syscall_entry trampoline in
@@ -168,7 +172,7 @@ typedef struct {
  * macros' values automatically on rebuild -- no asm hunt. procs[] itself
  * is a static 64-entry .bss array (~25 KB at 400 B/entry), far below the
  * USER_LOAD_BASE budget enforced by `make check-size`. */
-#define PROC_T_SIZE 504
+#define PROC_T_SIZE 600
 void wake_child_waiters_locked(int parent);
 /* Waiting without spinning (docs/spec/smp-sched.md, "Naps"): read the
  * sequence, test the condition, then nap on that sequence. An event posted
@@ -208,7 +212,7 @@ kfd_view_t *kfd_view_root(void);
  * address it as imm(proc) without C, so it is named here beside
  * PROC_T_SIZE (same imulq-drift lesson: the _Static_asserts in
  * kernel/sched.c prove offset and size against the struct). */
-#define PROC_FPU_OFF 304
+#define PROC_FPU_OFF 296
 /* TLS base offset inside proc_t (saved/restored by ctx_sw.S; the
  * pid field at 152 selects kernel contexts that keep live bases).
  * Only FSBASE rides the switch: the user GS slot is re-armed to the
@@ -216,17 +220,17 @@ kfd_view_t *kfd_view_root(void);
  * the guest ABI consumes a persistent user GS, so storing it would
  * only risk landing a stale user value in the entry swapgs. */
 #define PROC_PID_OFF 152
-#define PROC_FSBASE_OFF 320
+#define PROC_FSBASE_OFF 312
 /* fxsave/fxrstor image footprint; MXCSR lives at byte 24 of it. */
 #define FPU_SAVE_SZ 512
 #define FPU_MXCSR_OFF 24
 #define FPU_MXCSR_DEFAULT 0x1F80
-/* Seccomp-basic: bit for MiniOS syscall n in proc_t.seccomp_deny. Only the
- * 200..231 window is filterable (the framebuffer/audio/spawn/TLS surface);
- * Linux-ABI numbers are never filtered so a filter cannot break exit. */
+/* Seccomp-basic: one bit per MiniOS syscall in the side table owned by
+ * proc_sec.c (200..343, three 64-bit words). Linux-ABI numbers stay
+ * unfiltered so a filter cannot break exit. */
 #define SECCOMP_MIN 200
-#define SECCOMP_MAX 231
-#define SECCOMP_BIT(n) (1u << ((unsigned)(n) - SECCOMP_MIN))
+#define SECCOMP_MAX 343
+#define SECCOMP_WORDS 3
 /* Seccomp modes for SYS_SECCOMP (238): deny one syscall, allow one back,
  * or deny the whole filterable window except an explicit keep mask. */
 #define SECCOMP_OP_DENY_ONE  1
@@ -455,7 +459,9 @@ void     schedule(void);
 int      sched_set_nice(int pid, int nice);
 int      seccomp_deny_one(int pid, int n);
 int      seccomp_allow_one(int pid, int n);
+int      seccomp_deny_all(int pid);
 int      seccomp_denied(int pid, int n);
+unsigned long seccomp_mask_word(int pid, int word);
 int      rlimit_cpu_exceeded(int pid);
 void     rlimit_cpu_tick(int pid);
 void     switch_to(proc_t *prev, proc_t *next);
@@ -489,11 +495,13 @@ void     sigstate_exec(struct sigstate *st);
 int      signal_send(int pid, int sig);
 int      signal_send_pgrp(int pgid, int sig);
 int      signal_pending_current(void);
+int      signal_blocked_set(uint64_t mask, uint64_t *oldmask);
 /* The same question for a slot whose sched_lock the caller holds. */
 int      signal_pending_locked(const proc_t *p);
 void     signal_notify_locked(proc_t *parent, int sig);
 void     signal_deliver_at_return(void);
 long     sys_linux_sigaction(long a1, long a2, long a3, long a4, long a5, long a6);
+long     sys_linux_sigaltstack(long a1, long a2, long a3, long a4, long a5, long a6);
 long     sys_linux_sigprocmask(long a1, long a2, long a3, long a4, long a5, long a6);
 long     sys_linux_sigreturn(long a1, long a2, long a3, long a4, long a5, long a6);
 /* Signal a ring-3 fault reports through wait4 (SIGSEGV). */
@@ -536,7 +544,17 @@ int      shell_nchildren(void);
 #define LINUX_WUNTRACED     2
 #define LINUX_WCONTINUED    8
 #define WAITPID_NOCHILD (-0x7FFE)
-int do_waitpid_linux(int pid, int options, int *found, int *kind);
+#define LINUX_WEXITED   4
+#define LINUX_WNOWAIT   0x01000000
+#define LINUX_WSTOPPED  2
+#define LINUX_P_ALL     0
+#define LINUX_P_PID     1
+#define LINUX_P_PGID    2
+#define LINUX_P_PIDFD   3
+int do_waitpid_linux(int pid, int options, int *found, int *kind,
+                     unsigned long *cpu_out);
+int do_waitid_linux(int idtype, long id, int options, int *found, int *kind,
+                    int *code, unsigned int *uid, unsigned long *cpu, int peek);
 int      do_kill(int pid);
 /* Process groups and sessions (POSIX job control): 0 means the caller
  * for the pid argument and "the target's own pid" for a new group. The

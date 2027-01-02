@@ -751,3 +751,44 @@ plus `make test-seccomp-bpf` for the interpreter.
 - **Best-effort isolation answers.** `unshare` (272) and the Landlock calls
   (444-446) answer `-ENOSYS` without the UNIMPL trace: FreeDom treats both as
   defense in depth and keeps seccomp as the mandatory boundary.
+
+### Syscall gap closure (ABI v18)
+
+The measured LazyOwn trace left 33 Linux x86-64 syscalls missing. ABI v18
+closes them while keeping the MiniOS window inside 200..343:
+
+- **Number relocations.** `MINIOS_SYS_MOUSE` 219 -> 335,
+  `MINIOS_SYS_SB16_OPEN` 221 -> 336, `MINIOS_SYS_SB16_STREAM_SUBMIT`
+  232 -> 337, `MINIOS_SYS_SB16_STREAM_VOLUME` 233 -> 338 and
+  `MINIOS_SYS_PCM2_WRITE` 247 -> 339 (Linux restart_syscall, fadvise64,
+  epoll_wait, epoll_ctl, waitid). `tools/check_abi_numbers.py` enforces
+  the table; `MINIOS_ABI_VERSION` is 18.
+- **Seccomp-basic.** The per-process deny map is three 64-bit words in
+  `proc_sec.c` (not `proc_t`), covers 200..343, is inherited across
+  fork/clone and is printed by the shell as three masks.
+- **Files and metadata.** `pread64` (17), `pwrite64` (18) and `ftruncate`
+  (77) use the positional `kfile_*` core (flush-coherent write buffer,
+  ESPIPE on pipes/sockets/ttys); `stat` (4), `statx` (332), `statfs` (137),
+  `fstatfs` (138), `fchownat` (260), `utimensat` (280, MiniFS timestamps),
+  `listxattr` (194, empty list), `faccessat2` (439), `copy_file_range`
+  (326), `fadvise64` (221) and `mlock` (149) follow Linux returns.
+- **Network and polling.** `recvmsg` (47) scatters into iovecs with an
+  empty control list; `accept4` (288) carries NONBLOCK/CLOEXEC;
+  `ppoll` (271) takes a timespec and temporary signal mask; epoll
+  (`291`, `233`, `232`, `281`) is a heap instance behind a KFILE
+  descriptor with level, EPOLLET and EPOLLONESHOT semantics.
+- **Signals and processes.** `sigaltstack` (131) switches SA_ONSTACK
+  frames to the alternate stack and reports SS_ONSTACK while inside it;
+  `chdir` (80) is per address-space via the cwd view swapped on task
+  switch; `getrusage` (98), `waitid` (247), `sysinfo` (99),
+  `pidfd_open` (434), `pidfd_send_signal` (424) and `restart_syscall`
+  (219, -EINTR) answer from scheduler and heap accounting.
+- **Intentional ENOSYS.** `rseq` (334), `clone3` (435), `capget` (125)
+  and `capset` (126) are explicit stubs (`-ENOSYS`); glibc falls back,
+  and capabilities remain a non-goal (`users.md`).
+- **Ports.** The asm-generic numbers are wired in
+  `arch/common/linux_sys.c`; the same KFILE/select/net cores serve
+  arm64 and riscv64.
+- **Proof.** `progs/src/lxsys.c` (`mrun bin/lxsys`) pins every check;
+  host/guest suite `src/test_all.sh` runs it, and `make lint` keeps the
+  ABI and sanitize gates green.

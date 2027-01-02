@@ -319,11 +319,11 @@ rejects moving a directory into its own subtree. `unlinkat`'s
 
 Named, not hidden:
 
-- **No `epoll`.** `epoll_create1` (291) is not registered, so a library
-  that insists on epoll gets `-ENOSYS` and a `UNIMPL SYSCALL` line on the
-  console (pip itself survives). The legacy `epoll_create` (213) is
-  worse: that number belongs to MiniOS's own `fb_info` syscall, which
-  `tools/check_abi_numbers.py` records as a documented deviation.
+- **`epoll`.** `epoll_create1` (291), `epoll_ctl` (233), `epoll_wait`
+  (232) and `epoll_pwait` (281) are implemented (level, edge and oneshot
+  events over pipes, eventfds, ttys and sockets). The legacy
+  `epoll_create` (213) still belongs to MiniOS's own `fb_info` syscall,
+  recorded as a documented deviation in `tools/check_abi_numbers.py`.
 - **No dynamic extension modules.** The guest has no shared libraries and
   no dynamic loader, so pip can install pure-Python wheels only; a wheel
   carrying a `.so` installs its files but the extension never imports.
@@ -405,7 +405,5 @@ Next candidates, in dependency order:
 2. **Dynamic extension modules.** pip can install pure-Python wheels
    today; anything with a `.so` needs `dlopen`/`mmap`-exec and a loader
    path contract (MiniOS has no shared libraries).
-3. **`epoll` (291).** `ENOSYS` is survivable but libraries that require
-   an epoll loop (rather than falling back to poll) cannot run.
-4. **REPL quality.** No terminal attributes are stored, so `python3` runs
+3. **REPL quality.** No terminal attributes are stored, so `python3` runs
    scripts and `-c`; interactive editing stays in `vedit`/`edit`.

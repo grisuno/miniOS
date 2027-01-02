@@ -82,7 +82,7 @@ QEMU boot.  Every command prints a `PASS:` marker; the host runner greps the
 serial log for these markers.  The script ships on the ramdisk (`progs/src/`)
 and is added to both `PROGS` and `MINIFS_FILES` in the Makefile.
 
-Categories tested (117 PASS):
+Categories tested (118 PASS):
 - **Boot/help**: boot banner, help, clear
 - **Filesystem**: ls (root, objects, bin), mkdir, cd, pwd, rm, cp
 - **Movements**: `mv` on the ramdisk, `mv` on MiniFS, missing source, existing destination
@@ -211,6 +211,9 @@ per point and `lx<name>: all ok`:
   `gcc -static -O2 -Wall -Wextra -Werror progs/src/lxabi.c -lpthread`.
 - `bin/lxsecc` (`mrun`): seccomp-bpf, prctl, `/proc/self/exe`
   (docs/spec/kernel.md).
+- `bin/lxsys` (`mrun`): syscall gap closure, 47 checks over positional I/O,
+  metadata, recvmsg/accept4, sigaltstack, epoll/ppoll, rusage/waitid/sysinfo
+  and pidfd (docs/spec/kernel.md).
 - `bin/bsdsec` (`mrun`): pledge and unveil, 23 checks each in a child of its
   own (docs/spec/philosophy.md). Not a Linux program: the calls are native.
 - `bin/lxnet <ip> <port>` against `tools/test_net_fixture.py`: the socket
@@ -400,7 +403,7 @@ beat repair (a future per-CPU allocator starts from `kmalloc_aligned`).
 ```bash
 make                # zero warnings
 make lint           # cppcheck + -Wextra (ring-3) + clang-tidy curated + bash -n + abi-numbers + fork-stubs + sanitize-audit + addons, all green
-sh src/test_all.sh  # one-boot comprehensive non-interactive suite (117 PASS)
+sh src/test_all.sh  # one-boot comprehensive non-interactive suite (118 PASS)
 ./tools/test_bdd.sh  # all scenarios green (full interactive suite)
 python3 tools/test_gui_wm.py  # QMP pixel proof: gfx survives Alt+Tab/tile, taskbar button refocuses
 python3 tools/test_gui_icon_cwd.py  # QMP pixel proof: dock launch ignores shell cwd
@@ -469,7 +472,7 @@ one shot (`Makefile:2052`); it excludes `test-tls` (it drives OpenSSL
 servers) and the QEMU-backed BDD/MCP suites.
 
 The order is part of the contract: `make` (zero warnings) first, then the
-one-boot suite (`sh src/test_all.sh`, 117 PASS), then the full interactive
+one-boot suite (`sh src/test_all.sh`, 118 PASS), then the full interactive
 suite (`./tools/test_bdd.sh`), then the host suites and the mutation gate.
 The methodology behind that order (SDD, TDD, BDD, mutation testing, Boy
 Scout) lives in `CLAUDE.md` ("Development Methodology"); this file is the

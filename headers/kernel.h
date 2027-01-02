@@ -424,11 +424,14 @@ extern char fs_cwd[];
  * ========================================================================= */
 #define EOF (-1)
 
+struct epoll_state;
+
 typedef struct kfile {
     RDFile  *rf;
     unsigned pos;
     char    *wbuf;    /* write buffer for created files */
     unsigned wsize;
+    unsigned wbase;   /* file offset of wbuf[0] */
     unsigned wcap;
     int      mode;       /* 0=read, 1=write (truncate), 2=append */
     int      is_console; /* 1 = stdin/stdout/stderr, routed to the console */
@@ -452,6 +455,11 @@ typedef struct kfile {
     int      pty_master;  /* 1 = master end, 0 = slave (tty) end */
     char    *text;        /* read-only snapshot (fs/procfs.c), owned */
     unsigned text_len;
+    int      is_epoll;    /* 1 = epoll instance descriptor */
+    struct epoll_state *epoll;
+    int      is_pidfd;    /* 1 = pidfd descriptor */
+    int      pidfd_pid;
+    int      pidfd_nonblock;
 } KFILE;
 
 KFILE *kfopen(const char *path, const char *mode);
@@ -848,6 +856,14 @@ typedef struct kfd_view {
 extern spinlock_t fd_lock;
 KFILE *kfd_get(int fd);
 void kfd_put(KFILE *f);
+long kfd_claim_file(KFILE *f, int cloexec);
+int epoll_poll_revents(KFILE *f);
+void epoll_release(struct epoll_state *st);
+long sys_linux_ppoll(long a1, long a2, long a3, long a4, long a5, long a6);
+long sys_linux_epoll_create1(long a1, long a2, long a3, long a4, long a5, long a6);
+long sys_linux_epoll_ctl(long a1, long a2, long a3, long a4, long a5, long a6);
+long sys_linux_epoll_wait(long a1, long a2, long a3, long a4, long a5, long a6);
+long sys_linux_epoll_pwait(long a1, long a2, long a3, long a4, long a5, long a6);
 KFILE *kfd_override(int fd, KFILE *f);
 int kpipe_pair(KFILE **rend_out, KFILE **wend_out);
 int kpipe_empty_wopen(KFILE *f);
@@ -862,6 +878,9 @@ int kfd_poll_revents(int fd);
  * description. They wait unless it is O_NONBLOCK. */
 long kfile_user_read(KFILE *f, char *buf, long cnt);
 long kfile_user_write(KFILE *f, const char *buf, long cnt);
+long kfile_pread(KFILE *f, char *buf, long cnt, unsigned long long off);
+long kfile_pwrite(KFILE *f, const char *buf, long cnt, unsigned long long off);
+long kfile_truncate(KFILE *f, unsigned long long size);
 int kfile_revents(KFILE *f);
 /* eventfd(2) descriptions (docs/spec/smp-sched.md): create with an initial
  * counter, read (0 or -EAGAIN when the counter is 0), write (0, -EAGAIN on

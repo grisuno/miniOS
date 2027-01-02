@@ -735,6 +735,25 @@ expect "bsdsec: all ok"
 expect "pledge: pid 2 (bin/bsdsec): socket (41) needs \"inet\""
 refute "FAIL"
 
+# Syscall gap closure (docs/spec/kernel.md, ABI v18): lxsys pins file
+# positional I/O, metadata, recvmsg/accept4, sigaltstack, epoll/ppoll,
+# rusage/waitid/sysinfo and pidfd. It kills the lxsys-* mutants.
+scenario "lxsys probes the syscall gap closure" "mrun bin/lxsys
+poweroff"
+expect "lxsys: pread64 ok"
+expect "lxsys: pwrite64 ok"
+expect "lxsys: ftruncate ok"
+expect "lxsys: statx ok"
+expect "lxsys: recvmsg ok"
+expect "lxsys: sigaltstack-delivery ok"
+expect "lxsys: epoll_ctl-add ok"
+expect "lxsys: epoll_ctl-mod ok"
+expect "lxsys: waitid ok"
+expect "lxsys: all ok"
+expect "exit code: 0"
+refute "FAIL"
+refute "UNIMPL"
+
 # Linux seccomp-bpf, prctl and /proc/self/exe (docs/spec/kernel.md): every
 # check of progs/src/lxsecc.c passes, filters live in forked children.
 scenario "lxsecc probes seccomp-bpf, prctl and /proc/self/exe" "mrun bin/lxsecc

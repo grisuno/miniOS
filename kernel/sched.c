@@ -111,6 +111,7 @@ _Static_assert(__builtin_offsetof(proc_t, fpu_save) == PROC_FPU_OFF, "proc fpu o
 _Static_assert(__builtin_offsetof(proc_t, pid) == PROC_PID_OFF, "proc pid off");
 _Static_assert(__builtin_offsetof(proc_t, fsbase) == PROC_FSBASE_OFF, "proc fsbase off");
 _Static_assert(sizeof(proc_t) == PROC_T_SIZE, "proc size");
+_Static_assert(PROC_CWD_LEN == RAMDISK_FNAME_LEN, "proc cwd len");
 /* The AP stub loads the GDT with the SMP limit; it must cover one TSS
  * descriptor (two slots) per CPU past the 5 stage-2 entries. */
 _Static_assert((5 + 2 * MAX_CPUS) * 8 == GDT64_SMP_BYTES, "GDT SMP size");
@@ -517,13 +518,28 @@ static void mm_view_enter(proc_t *nxt) {
         ho->brk = g_brk;
         ho->brk_limit = g_brk_limit;
         ho->mmap_cur = user_mmap_cur;
+        kmemcpy(ho->cwd, fs_cwd, PROC_CWD_LEN);
         vma_save_proc(ho);
     }
     g_brk = no->brk;
     g_brk_limit = no->brk_limit;
     user_mmap_cur = no->mmap_cur;
+    kmemcpy(fs_cwd, no->cwd, PROC_CWD_LEN);
     vma_load_proc(no);
     mm_view_holder = no;
+}
+
+/** Docstring: Flush the live fs_cwd into the address-space owner before
+ * creating a child, since cwd edits happen in the global view between
+ * context switches. Caller holds sched_lock. */
+static void cwd_sync_current_locked(void) {
+    proc_t *cur;
+    proc_t *own;
+    if (current_pid < 0 || current_pid >= MAX_PROCS) return;
+    cur = &procs[current_pid];
+    if (cur->state == PROC_FREE) return;
+    own = mm_owner(cur);
+    if (own) kmemcpy(own->cwd, fs_cwd, PROC_CWD_LEN);
 }
 
 /* The running process installed a fresh view itself (execve, spawn
@@ -973,27 +989,6 @@ int sched_set_nice(int pid, int nice) {
     procs[pid].nice = nice;
     return 0;
 }
-/* Seccomp-basic helpers: deny/allow one MiniOS syscall for pid. */
-int seccomp_deny_one(int pid, int n) {
-    if (pid < 0 || pid >= MAX_PROCS) return -1;
-    if (procs[pid].state == PROC_FREE) return -1;
-    if (n < SECCOMP_MIN || n > SECCOMP_MAX) return -1;
-    procs[pid].seccomp_deny |= SECCOMP_BIT(n);
-    return 0;
-}
-int seccomp_allow_one(int pid, int n) {
-    if (pid < 0 || pid >= MAX_PROCS) return -1;
-    if (procs[pid].state == PROC_FREE) return -1;
-    if (n < SECCOMP_MIN || n > SECCOMP_MAX) return -1;
-    procs[pid].seccomp_deny &= ~SECCOMP_BIT(n);
-    return 0;
-}
-int seccomp_denied(int pid, int n) {
-    if (pid < 0 || pid >= MAX_PROCS) return 0;
-    if (n < SECCOMP_MIN || n > SECCOMP_MAX) return 0;
-    return (procs[pid].seccomp_deny & SECCOMP_BIT(n)) != 0;
-}
-
 /* Claim one READY thread for this CPU's idle loop (the AP only claims
  * CLONE_VM threads): marks it RUNNING under lock and installs it as the
  * CPU's current pid.  Returns the pid, or -1 when nothing is ready. */
@@ -1851,6 +1846,7 @@ proc_t *proc_get(int pid) {
 
 int proc_create(const char *name, int parent_pid) {
     spin_lock(&sched_lock);
+    cwd_sync_current_locked();
     int pid;
     for (pid = 1; pid < MAX_PROCS; pid++)
         if (procs[pid].state == PROC_FREE) break;
@@ -1860,7 +1856,6 @@ int proc_create(const char *name, int parent_pid) {
     kmemset(p, 0, sizeof(proc_t));
     p->nice = 0;
     p->vruntime = 0;
-    p->seccomp_deny = 0;
     p->rl_as_max = 0;
     p->rl_cpu_max = 0;
     p->rl_nofile_max = 0;
@@ -1884,6 +1879,7 @@ int proc_create(const char *name, int parent_pid) {
         p->mmap_cur = parent->mmap_cur;
         p->cred = parent->cred;
         p->umask = parent->umask;
+        kmemcpy(p->cwd, parent->cwd, PROC_CWD_LEN);
         proc_inherit_ids(p, parent);
     } else {
         p->brk = 0;
@@ -1891,6 +1887,7 @@ int proc_create(const char *name, int parent_pid) {
         p->mmap_cur = USER_HEAP_CEIL;
         cred_root(&p->cred);
         p->umask = PROC_UMASK_DEFAULT;
+        p->cwd[0] = 0;
         proc_inherit_ids(p, 0);
     }
 
@@ -2525,6 +2522,7 @@ long do_thread_spawn(unsigned long fn, unsigned long stack,
     if (!fn || !stack) return -1;
 
     spin_lock(&sched_lock);
+    cwd_sync_current_locked();
     int pid;
     for (pid = 1; pid < MAX_PROCS; pid++)
         if (procs[pid].state == PROC_FREE) break;
@@ -2549,6 +2547,7 @@ long do_thread_spawn(unsigned long fn, unsigned long stack,
     child->rl_nofile_max = cur->rl_nofile_max;
     child->cpu_ticks = 0;
     child->cpu_kill_pending = 0;
+    kmemcpy(child->cwd, cur->cwd, PROC_CWD_LEN);
     kstrncpy(child->name, cur->name, sizeof(child->name) - 1);
 
     uint64_t kstack_top = alloc_kstack();
@@ -2616,6 +2615,7 @@ long do_clone(long flags, long newsp) {
     if (!cur) return -1;
 
     spin_lock(&sched_lock);
+    cwd_sync_current_locked();
     int pid;
     for (pid = 1; pid < MAX_PROCS; pid++)
         if (procs[pid].state == PROC_FREE) break;
@@ -2628,6 +2628,7 @@ long do_clone(long flags, long newsp) {
     child->parent_pid = current_pid;
     proc_inherit_ids(child, cur);
     child->clone_flags = cflags;
+    kmemcpy(child->cwd, cur->cwd, PROC_CWD_LEN);
     child->rl_as_max = cur->rl_as_max;
     child->rl_cpu_max = cur->rl_cpu_max;
     child->rl_nofile_max = cur->rl_nofile_max;
@@ -3072,6 +3073,7 @@ static long do_clone_thread(unsigned long flags, unsigned long newsp,
         !user_range_ok(ctid, sizeof(int)))
         return -14;
     spin_lock_irqsave(&sched_lock, &sflags);
+    cwd_sync_current_locked();
     pid = alloc_pid_locked();
     if (pid < 0) { spin_unlock_irqrestore(&sched_lock, sflags); return -11; }
     child = &procs[pid];
@@ -3088,6 +3090,7 @@ static long do_clone_thread(unsigned long flags, unsigned long newsp,
     child->rl_nofile_max = cur->rl_nofile_max;
     child->cred = cur->cred;
     child->umask = cur->umask;
+    kmemcpy(child->cwd, cur->cwd, PROC_CWD_LEN);
     kstrncpy(child->name, cur->name, sizeof(child->name) - 1);
     kstack_top = alloc_kstack();
     if (!kstack_top) {
@@ -3474,6 +3477,12 @@ static void proc_reap_slot_locked(int i) {
     procs[i].kstack = 0;
     fpu_free_proc(&procs[i]);
     futex_forget(i);
+    if (!procs[i].autoreap && procs[i].parent_pid >= 0 &&
+        procs[i].parent_pid < MAX_PROCS && procs[i].parent_pid != i) {
+        proc_t *par = &procs[procs[i].parent_pid];
+        if (par->state != PROC_FREE)
+            par->child_cpu_ticks += procs[i].cpu_ticks;
+    }
     procs[i].state = PROC_FREE;
 }
 
@@ -3588,7 +3597,8 @@ static int waitpid_has_child(int pid) {
  * raw exit code returned), a stopped child is reported once when WUNTRACED
  * is set (kind STOPPED, the stop signal returned), a continued one when
  * WCONTINUED is set (kind CONTINUED). Caller holds sched_lock. */
-static int waitpid_scan_event(int pid, int options, int *found, int *kind) {
+static int waitpid_scan_event(int pid, int options, int *found, int *kind,
+                              unsigned long *cpu_out) {
     int i;
     for (i = 0; i < MAX_PROCS; i++) {
         proc_t *p = &procs[i];
@@ -3600,6 +3610,7 @@ static int waitpid_scan_event(int pid, int options, int *found, int *kind) {
             int code = p->exit_code;
             if (found) *found = p->pid;
             if (kind) *kind = WAIT_KIND_NONE;
+            if (cpu_out) *cpu_out = p->cpu_ticks;
             reap_autoreap_locked(p->pid);
             proc_reap_slot_locked(i);
             return code;
@@ -3622,15 +3633,114 @@ static int waitpid_scan_event(int pid, int options, int *found, int *kind) {
     return WAITPID_NONE;
 }
 
-int do_waitpid_linux(int pid, int options, int *found, int *kind) {
+int do_waitpid_linux(int pid, int options, int *found, int *kind,
+                     unsigned long *cpu_out) {
     proc_t *cur = proc_get(current_pid);
     if (!cur) return WAITPID_NOCHILD;
+    if (cpu_out) *cpu_out = 0;
     for (;;) {
         int rc;
         spin_lock(&sched_lock);
-        rc = waitpid_scan_event(pid, options, found, kind);
+        rc = waitpid_scan_event(pid, options, found, kind, cpu_out);
         if (rc == WAITPID_NONE && !waitpid_has_child(pid)) rc = WAITPID_NOCHILD;
         if (rc == WAITPID_NONE && !(options & LINUX_WNOHANG)) {
+            if (signal_pending_locked(cur)) rc = WAITPID_EINTR;
+            else child_wait_sleep_locked(cur);
+        }
+        spin_unlock(&sched_lock);
+        if (rc != WAITPID_NONE || (options & LINUX_WNOHANG)) return rc;
+        schedule();
+        cur->wait_child = 0;
+    }
+}
+
+/** Docstring: Whether a child matches waitid's idtype/id filter. */
+static int waitid_match(const proc_t *p, int idtype, long id) {
+    proc_t *cur = proc_get(current_pid);
+    if (!cur) return 0;
+    if (idtype == LINUX_P_ALL) return 1;
+    if (idtype == LINUX_P_PID) return p->pid == (int)id;
+    if (idtype == LINUX_P_PGID) {
+        int pg = id == 0 ? cur->pgid : (int)id;
+        return p->pgid == pg;
+    }
+    return 0;
+}
+
+/** Docstring: Scan children for waitid under sched_lock; returns 1 when
+ * one matched, filling pid/kind/code/uid/cpu; peek leaves it waitable. */
+static int waitid_scan_locked(int idtype, long id, int options, int *found,
+                              int *kind, int *code_out, unsigned int *uid_out,
+                              unsigned long *cpu_out, int peek) {
+    int i;
+    for (i = 0; i < MAX_PROCS; i++) {
+        proc_t *p = &procs[i];
+        if (p->state == PROC_FREE || p->autoreap) continue;
+        if (!child_of_current(p)) continue;
+        if (!waitid_match(p, idtype, id)) continue;
+        if (p->state == PROC_ZOMBIE && !proc_running_anywhere(i)
+            && !group_threads_live_locked(p->pid)) {
+            if (!(options & LINUX_WEXITED)) continue;
+            if (found) *found = p->pid;
+            if (kind) *kind = WAIT_KIND_NONE;
+            if (code_out) *code_out = p->exit_code;
+            if (uid_out) *uid_out = p->cred.uid;
+            if (cpu_out) *cpu_out = p->cpu_ticks;
+            if (!peek) {
+                reap_autoreap_locked(p->pid);
+                proc_reap_slot_locked(i);
+            }
+            return 1;
+        }
+        if ((options & LINUX_WSTOPPED) && p->state == PROC_STOPPED &&
+            p->wait_kind == WAIT_KIND_STOPPED) {
+            if (found) *found = p->pid;
+            if (kind) *kind = WAIT_KIND_STOPPED;
+            if (code_out) *code_out = p->wait_sig;
+            if (uid_out) *uid_out = p->cred.uid;
+            if (cpu_out) *cpu_out = p->cpu_ticks;
+            if (!peek) p->wait_kind = WAIT_KIND_NONE;
+            return 1;
+        }
+        if ((options & LINUX_WCONTINUED) &&
+            p->wait_kind == WAIT_KIND_CONTINUED) {
+            if (found) *found = p->pid;
+            if (kind) *kind = WAIT_KIND_CONTINUED;
+            if (code_out) *code_out = LINUX_SIGCONT;
+            if (uid_out) *uid_out = p->cred.uid;
+            if (cpu_out) *cpu_out = p->cpu_ticks;
+            if (!peek) p->wait_kind = WAIT_KIND_NONE;
+            return 1;
+        }
+    }
+    return 0;
+}
+
+static int waitid_has_child(int idtype, long id) {
+    int i;
+    for (i = 0; i < MAX_PROCS; i++) {
+        if (procs[i].state == PROC_FREE || procs[i].autoreap) continue;
+        if (!child_of_current(&procs[i])) continue;
+        if (waitid_match(&procs[i], idtype, id)) return 1;
+    }
+    return 0;
+}
+
+int do_waitid_linux(int idtype, long id, int options, int *found, int *kind,
+                    int *code, unsigned int *uid, unsigned long *cpu, int peek) {
+    proc_t *cur = proc_get(current_pid);
+    if (!cur) return WAITPID_NOCHILD;
+    if (found) *found = 0;
+    if (cpu) *cpu = 0;
+    for (;;) {
+        int matched;
+        int rc = WAITPID_NONE;
+        spin_lock(&sched_lock);
+        matched = waitid_scan_locked(idtype, id, options, found, kind, code,
+                                     uid, cpu, peek);
+        if (matched) rc = 0;
+        else if (!waitid_has_child(idtype, id)) rc = WAITPID_NOCHILD;
+        else if (!(options & LINUX_WNOHANG)) {
             if (signal_pending_locked(cur)) rc = WAITPID_EINTR;
             else child_wait_sleep_locked(cur);
         }

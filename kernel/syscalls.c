@@ -1034,6 +1034,12 @@ static long kfd_claim(KFILE *f) {
     return kfd_claim_from(f, FD_STD_COUNT, 0);
 }
 
+/** Docstring: Claim the lowest free fd >= 3 for a kernel-created
+ * description (epoll), recording close-on-exec when asked. */
+long kfd_claim_file(KFILE *f, int cloexec) {
+    return kfd_claim_from(f, FD_STD_COUNT, cloexec);
+}
+
 /** Docstring: Install f as the live mapping for fd 0..KFD_MAX (dup2
  * target or pipeline override), returning the previous mapping without
  * dropping its reference (the caller restores or closes it). Fail-closed
@@ -1226,7 +1232,12 @@ int kfd_poll_revents(int fd) {
         if (fd >= FD_STD_COUNT) return NET_POLLNVAL;
         return fd == 0 ? 0 : NET_POLLOUT;
     }
-    rev = kfile_revents(f);
+    if (f->is_epoll) rev = epoll_poll_revents(f);
+    else if (f->is_pidfd) {
+        proc_t *tp = proc_get(f->pidfd_pid);
+        rev = (!tp || tp->state == PROC_ZOMBIE) ? (NET_POLLIN | NET_POLLHUP) : 0;
+    }
+    else rev = kfile_revents(f);
     kfd_put(f);
     return rev;
 }
@@ -2084,11 +2095,8 @@ static long sys_linux_ioctl(long a1, long a2, long a3, long a4, long a5, long a6
  * (docs/spec/users.md). The ramdisk is a read-only root-owned carrier,
  * so read and exec succeed there and write is refused; MiniFS answers
  * from the recorded owner and mode. */
-static long access_kpath(const char *path, long want) {
-    char resolved[RAMDISK_FNAME_LEN];
-    long rc = path_for(path, resolved, 0);
-    if (rc) return rc;
-    if (ramdisk_open(resolved)) return (want & PERM_W) ? -1 : 0;
+static long access_resolved(const char *resolved, long want, int effective) {
+    if (ramdisk_open(resolved)) return (want & PERM_W) ? -13 : 0;
     if (minifs_is_mounted()) {
         int ino = minifs_resolve_path(resolved);
         if (ino < 0 && kstrchr(resolved, '/')) {
@@ -2101,15 +2109,24 @@ static long access_kpath(const char *path, long want) {
         if (ino >= 0) {
             MiniFSInode mi;
             cred_t c = procs[current_pid].cred;
+            uint32_t uid = effective ? c.euid : c.uid;
+            uint32_t gid = effective ? c.egid : c.gid;
             if ((want & ~(PERM_R | PERM_W | PERM_X)) != 0) return -22;
             if (minifs_stat(ino, &mi) < 0) return -2;
             return perm_check_groups(mi.mode, mi.uid, mi.gid,
-                                     c.uid, c.gid, c.groups, c.ngroups,
-                                     (int)want) == 0 ? 0 : -1;
+                                     uid, gid, c.groups, c.ngroups,
+                                     (int)want) == 0 ? 0 : -13;
         }
     }
-    if (fs_is_dir(resolved)) return (want & PERM_W) ? -1 : 0;
+    if (fs_is_dir(resolved)) return (want & PERM_W) ? -13 : 0;
     return -2;
+}
+
+static long access_kpath(const char *path, long want) {
+    char resolved[RAMDISK_FNAME_LEN];
+    long rc = path_for(path, resolved, 0);
+    if (rc) return rc;
+    return access_resolved(resolved, want, 0);
 }
 
 static long sys_linux_access(long a1, long a2, long a3, long a4, long a5, long a6) {
@@ -2374,6 +2391,22 @@ static long sys_linux_sendmmsg(long a1, long a2, long a3, long a4, long a5, long
     return net_sys_sendmmsg(a1, a2, a3, a4);
 }
 
+/** Docstring: recvmsg(47): validate the msghdr before the net layer
+ * scatters received bytes into the caller's iovecs. */
+static long sys_linux_recvmsg(long a1, long a2, long a3, long a4,
+                              long a5, long a6) {
+    (void)a4; (void)a5; (void)a6;
+    SANITIZE_RANGE(a2, NET_MSGHDR_LEN);
+    return net_sys_recvmsg(a1, a2, a3);
+}
+
+/** Docstring: accept4(288): accept with SOCK_NONBLOCK/SOCK_CLOEXEC flags. */
+static long sys_linux_accept4(long a1, long a2, long a3, long a4,
+                              long a5, long a6) {
+    (void)a5; (void)a6;
+    return net_sys_accept4(a1, a2, a3, a4);
+}
+
 static long sys_linux_poll(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a4; (void)a5; (void)a6;
     if (a2 < 0 || (unsigned long)a2 > (USER_LOAD_END - USER_LOAD_BASE) / 8) return -22;
@@ -2417,9 +2450,10 @@ static long sys_linux_getcwd(long a1, long a2, long a3, long a4, long a5, long a
     if (!buf || sz == 0) return -22;
     SANITIZE_RANGE(buf, sz);
     unsigned long cwd_len = (unsigned long)kstrlen(fs_cwd);
-    if (sz < cwd_len + 1) return -34;
-    for (unsigned long i = 0; i <= cwd_len; i++) buf[i] = fs_cwd[i];
-    return (long)(cwd_len + 1);
+    if (sz < cwd_len + 2) return -34;
+    buf[0] = '/';
+    for (unsigned long i = 0; i <= cwd_len; i++) buf[i + 1] = fs_cwd[i];
+    return (long)(cwd_len + 2);
 }
 
 /* Trusted core: `path` is already a kernel string. */
@@ -2889,6 +2923,787 @@ static long sys_linux_fchown(long a1, long a2, long a3, long a4, long a5, long a
     return fd_meta(a1, 1, (unsigned int)a2, (unsigned int)a3);
 }
 
+
+#define LINUX_STAT_BYTES        144UL
+#define LINUX_STAT_WORDS        (LINUX_STAT_BYTES / sizeof(unsigned long))
+#define LINUX_STATX_BYTES       256UL
+#define LINUX_STATFS_BYTES      120UL
+#define LINUX_STAT_BLOCK        512UL
+#define LINUX_STAT_BLKSIZE      4096UL
+#define LINUX_STATX_BASIC_STATS 0x7ffU
+#define LINUX_STATX_SYNC_MASK   0x6000U
+#define LINUX_AT_EACCESS        0x200
+#define LINUX_AT_EMPTY_PATH     0x1000
+#define LINUX_AT_SYMLINK_NOFOLLOW 0x100
+#define LINUX_UTIME_NOW         0x3fffffffL
+#define LINUX_UTIME_OMIT        0x3ffffffeL
+#define LINUX_RAMFS_MAGIC       0x858458F6UL
+#define LINUX_ADVICE_MAX        5
+#define LINUX_S_IFCHR_DEV       0020666U
+#define LINUX_S_IFDIR_MODE      0040755U
+#define LINUX_S_IFREG_MODE      0100666U
+#define LINUX_S_IFLNK_MODE      0120777U
+#define LINUX_S_IFSOCK_MODE     0140777U
+#define LINUX_S_IFIFO_MODE      0010600U
+#define LINUX_S_IFCHR_MODE      0020620U
+
+struct linux_timespec {
+    long tv_sec;
+    long tv_nsec;
+};
+
+struct linux_statx_ts {
+    long long sec;
+    unsigned int nsec;
+    int reserved;
+};
+
+struct linux_statx_buf {
+    unsigned int mask;
+    unsigned int blksize;
+    unsigned long long attributes;
+    unsigned int nlink;
+    unsigned int uid;
+    unsigned int gid;
+    unsigned short mode;
+    unsigned short spare0;
+    unsigned long long ino;
+    unsigned long long size;
+    unsigned long long blocks;
+    unsigned long long attributes_mask;
+    struct linux_statx_ts atime;
+    struct linux_statx_ts btime;
+    struct linux_statx_ts ctime;
+    struct linux_statx_ts mtime;
+    unsigned int rdev_major;
+    unsigned int rdev_minor;
+    unsigned int dev_major;
+    unsigned int dev_minor;
+    unsigned long long mnt_id;
+    unsigned int dio_mem_align;
+    unsigned int dio_offset_align;
+    unsigned long long spare3[12];
+};
+
+struct linux_statfs_buf {
+    long f_type;
+    long f_bsize;
+    unsigned long f_blocks;
+    unsigned long f_bfree;
+    unsigned long f_bavail;
+    unsigned long f_files;
+    unsigned long f_ffree;
+    int f_fsid[2];
+    long f_namelen;
+    long f_frsize;
+    long f_flags;
+    long f_spare[4];
+};
+
+_Static_assert(sizeof(struct linux_statx_buf) == LINUX_STATX_BYTES,
+               "linux statx layout");
+_Static_assert(sizeof(struct linux_statfs_buf) == LINUX_STATFS_BYTES,
+               "linux statfs layout");
+
+/** Docstring: Zero one Linux x86-64 stat buffer. */
+static void kstat_clear(unsigned long *st) {
+    unsigned i;
+    for (i = 0; i < LINUX_STAT_WORDS; i++) st[i] = 0;
+}
+
+/** Docstring: Fill common Linux stat fields; nlink, size and blocks follow. */
+static void kstat_common(unsigned long *st, unsigned mode, unsigned uid,
+                         unsigned gid, unsigned long ino, unsigned long size,
+                         unsigned long nlink, unsigned long blksize) {
+    kstat_clear(st);
+    ((unsigned int *)st)[6] = mode;
+    ((unsigned int *)st)[7] = uid;
+    ((unsigned int *)st)[8] = gid;
+    st[1] = ino;
+    st[2] = nlink;
+    st[6] = size;
+    st[7] = blksize ? blksize : LINUX_STAT_BLKSIZE;
+    st[8] = (size + LINUX_STAT_BLOCK - 1) / LINUX_STAT_BLOCK;
+}
+
+/** Docstring: Fill Linux stat for one resolved path; -2 when missing. */
+static long kstat_fill_path(const char *resolved, unsigned long *st) {
+    if (resolved[0] == 0 || fs_is_dir(resolved)) {
+        if (minifs_is_mounted()) {
+            int ino = minifs_resolve_path(resolved);
+            MiniFSInode mi;
+            if (ino >= 0 && minifs_stat(ino, &mi) >= 0) {
+                kstat_common(st, mi.mode, mi.uid, mi.gid, (unsigned long)ino,
+                             mi.size, mi.link_count, LINUX_STAT_BLKSIZE);
+                st[9] = mi.atime;
+                st[11] = mi.mtime;
+                st[13] = mi.ctime;
+                return 0;
+            }
+        }
+        kstat_common(st, LINUX_S_IFDIR_MODE, 0, 0, 0, 0, 2,
+                     LINUX_STAT_BLKSIZE);
+        return 0;
+    }
+    {
+        RDFile *rf = ramdisk_open(resolved);
+        if (rf) {
+            kstat_common(st, LINUX_S_IFREG_MODE, 0, 0, 0, rf->size, 1,
+                         LINUX_STAT_BLKSIZE);
+            return 0;
+        }
+    }
+    if (minifs_is_mounted()) {
+        int ino = minifs_resolve_path(resolved);
+        MiniFSInode mi;
+        if (ino >= 0 && minifs_stat(ino, &mi) >= 0) {
+            kstat_common(st, mi.mode, mi.uid, mi.gid, (unsigned long)ino,
+                         mi.size, mi.link_count, LINUX_STAT_BLKSIZE);
+            st[9] = mi.atime;
+            st[11] = mi.mtime;
+            st[13] = mi.ctime;
+            return 0;
+        }
+    }
+    return -2;
+}
+
+/** Docstring: Fill Linux stat for one open descriptor; -9 when closed. */
+static long kstat_fill_fd(long fd, unsigned long *st) {
+    KFILE *f;
+    if (fd >= 0 && fd <= 2) {
+        kstat_common(st, LINUX_S_IFCHR_DEV, 0, 0, 0, 0, 1,
+                     LINUX_STAT_BLKSIZE);
+        return 0;
+    }
+    if (net_sys_is_socket(fd) || net_sys_is_unix(fd)) {
+        kstat_common(st, LINUX_S_IFSOCK_MODE, 0, 0, 0, 0, 1,
+                     LINUX_STAT_BLKSIZE);
+        return 0;
+    }
+    f = kfd_get((int)fd);
+    if (!f) return -9;
+    if (f->is_dir) {
+        kstat_common(st, LINUX_S_IFDIR_MODE, 0, 0, 0, 0, 2,
+                     LINUX_STAT_BLKSIZE);
+    } else if (f->text) {
+        kstat_common(st, 0100444U, 0, 0, 0, f->text_len, 1, LINUX_STAT_BLKSIZE);
+    } else if (f->is_pipe) {
+        kstat_common(st, LINUX_S_IFIFO_MODE, 0, 0, 0, 0, 1, LINUX_STAT_BLKSIZE);
+    } else if (f->is_pty) {
+        kstat_common(st, LINUX_S_IFCHR_MODE, 0, 0, 0, 0, 1, LINUX_STAT_BLKSIZE);
+    } else if (f->is_eventfd) {
+        kstat_common(st, LINUX_S_IFCHR_MODE, 0, 0, 0, 0, 1, LINUX_STAT_BLKSIZE);
+    } else if (f->minifs_ino >= 0) {
+        MiniFSInode mi;
+        if (minifs_stat(f->minifs_ino, &mi) < 0) {
+            kfd_put(f);
+            return -5;
+        }
+        kstat_common(st, mi.mode, mi.uid, mi.gid,
+                     (unsigned long)f->minifs_ino, mi.size, mi.link_count,
+                     LINUX_STAT_BLKSIZE);
+        st[9] = mi.atime;
+        st[11] = mi.mtime;
+        st[13] = mi.ctime;
+    } else if (f->rf) {
+        kstat_common(st, LINUX_S_IFREG_MODE, 0, 0, 0, f->rf->size, 1,
+                     LINUX_STAT_BLKSIZE);
+    } else if (f->vfs) {
+        unsigned long sz = 0;
+        unsigned ouid = 0, ogid = 0;
+        vfs_fstat(f->vfs, &sz);
+        vfs_owner(f->vfs, &ouid, &ogid);
+        kstat_common(st, LINUX_S_IFREG_MODE, ouid, ogid, 0, sz, 1,
+                     LINUX_STAT_BLKSIZE);
+    } else {
+        kstat_common(st, LINUX_S_IFREG_MODE, 0, 0, 0, 0, 1,
+                     LINUX_STAT_BLKSIZE);
+    }
+    kfd_put(f);
+    return 0;
+}
+
+/** Docstring: Translate one Linux stat into the statx buffer. */
+static void kstatx_fill(const unsigned long *st, struct linux_statx_buf *x) {
+    kmemset(x, 0, sizeof(*x));
+    x->mask = LINUX_STATX_BASIC_STATS;
+    x->blksize = (unsigned int)st[7];
+    x->nlink = (unsigned int)st[2];
+    x->mode = (unsigned short)(((unsigned int *)st)[6] & 0xffffU);
+    x->uid = ((unsigned int *)st)[7];
+    x->gid = ((unsigned int *)st)[8];
+    x->ino = st[1];
+    x->size = st[6];
+    x->blocks = st[8];
+    x->atime.sec = (long long)st[9];
+    x->atime.nsec = (unsigned int)st[10];
+    x->mtime.sec = (long long)st[11];
+    x->mtime.nsec = (unsigned int)st[12];
+    x->ctime.sec = (long long)st[13];
+    x->ctime.nsec = (unsigned int)st[14];
+}
+
+/** Docstring: Fill Linux statfs from the MiniFS superblock snapshot. */
+static void kstatfs_fill_minifs(struct linux_statfs_buf *fs) {
+    unsigned int free_b = 0, total_b = 0, free_i = 0, total_i = 0;
+    kmemset(fs, 0, sizeof(*fs));
+    minifs_usage(&free_b, &total_b, &free_i, &total_i);
+    fs->f_type = (long)MINIFS_MAGIC;
+    fs->f_bsize = MINIFS_BLOCK_SIZE;
+    fs->f_frsize = MINIFS_BLOCK_SIZE;
+    fs->f_blocks = total_b;
+    fs->f_bfree = free_b;
+    fs->f_bavail = free_b;
+    fs->f_files = total_i;
+    fs->f_ffree = free_i;
+    fs->f_namelen = MINIFS_MAX_FILENAME;
+}
+
+/** Docstring: Fill Linux statfs from the live ramdisk accounting. */
+static void kstatfs_fill_ramdisk(struct linux_statfs_buf *fs) {
+    unsigned used = 0, cap = 0;
+    kmemset(fs, 0, sizeof(*fs));
+    ramdisk_usage(&used, &cap, 0);
+    fs->f_type = (long)LINUX_RAMFS_MAGIC;
+    fs->f_bsize = MINIFS_BLOCK_SIZE;
+    fs->f_frsize = MINIFS_BLOCK_SIZE;
+    fs->f_blocks = cap / MINIFS_BLOCK_SIZE;
+    fs->f_bfree = (cap - used) / MINIFS_BLOCK_SIZE;
+    fs->f_bavail = fs->f_bfree;
+    fs->f_namelen = RAMDISK_FNAME_LEN;
+}
+
+/** Docstring: stat(4): path stat, Linux x86-64 struct stat. */
+static long sys_linux_stat(long a1, long a2, long a3, long a4, long a5, long a6) {
+    char resolved[RAMDISK_FNAME_LEN];
+    unsigned long st[LINUX_STAT_WORDS];
+    const char *path = (const char *)a1;
+    long rc;
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    SANITIZE_STR(path, RAMDISK_FNAME_LEN);
+    SANITIZE_RANGE(a2, LINUX_STAT_BYTES);
+    rc = path_for(path, resolved, 0);
+    if (rc) return rc;
+    rc = kstat_fill_path(resolved, st);
+    if (rc) return rc;
+    kmemcpy((void *)(unsigned long)a2, st, LINUX_STAT_BYTES);
+    return 0;
+}
+
+/** Docstring: statx(332): extended stat with AT_EMPTY_PATH and AT_STATX sync flags. */
+static long sys_linux_statx(long a1, long a2, long a3, long a4, long a5, long a6) {
+    const char *name = (const char *)a2;
+    unsigned long st[LINUX_STAT_WORDS];
+    struct linux_statx_buf x;
+    long rc;
+    (void)a4; (void)a6;
+    if ((unsigned long)a3 & ~(unsigned long)(LINUX_AT_EMPTY_PATH |
+            LINUX_AT_SYMLINK_NOFOLLOW | LINUX_STATX_SYNC_MASK)) return -22;
+    if (((unsigned long)a3 & LINUX_STATX_SYNC_MASK) == LINUX_STATX_SYNC_MASK)
+        return -22;
+    SANITIZE_STR(name, RAMDISK_FNAME_LEN);
+    SANITIZE_RANGE(a5, LINUX_STATX_BYTES);
+    if (name[0] == 0) {
+        if (!((unsigned long)a3 & LINUX_AT_EMPTY_PATH)) return -2;
+        if (a1 == LINUX_AT_FDCWD) return -9;
+        rc = kstat_fill_fd(a1, st);
+        if (rc) return rc;
+    } else {
+        char at_path[RAMDISK_FNAME_LEN];
+        char resolved[RAMDISK_FNAME_LEN];
+        if (!resolve_at_path(a1, name, at_path, sizeof(at_path))) return -20;
+        rc = path_for(at_path, resolved, 0);
+        if (rc) return rc;
+        rc = kstat_fill_path(resolved, st);
+        if (rc) return rc;
+    }
+    kstatx_fill(st, &x);
+    kmemcpy((void *)(unsigned long)a5, &x, sizeof(x));
+    return 0;
+}
+
+/** Docstring: statfs(137): filesystem usage for a path. */
+static long sys_linux_statfs(long a1, long a2, long a3, long a4, long a5, long a6) {
+    const char *path = (const char *)a1;
+    char resolved[RAMDISK_FNAME_LEN];
+    struct linux_statfs_buf fs;
+    long rc;
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    SANITIZE_STR(path, RAMDISK_FNAME_LEN);
+    SANITIZE_RANGE(a2, LINUX_STATFS_BYTES);
+    rc = path_for(path, resolved, 0);
+    if (rc) return rc;
+    if (resolved[0] == 0) {
+        if (minifs_is_mounted()) kstatfs_fill_minifs(&fs);
+        else kstatfs_fill_ramdisk(&fs);
+    } else if (minifs_is_mounted() && minifs_resolve_path(resolved) >= 0) {
+        kstatfs_fill_minifs(&fs);
+    } else if (ramdisk_open(resolved) || fs_is_dir(resolved)) {
+        kstatfs_fill_ramdisk(&fs);
+    } else {
+        return -2;
+    }
+    kmemcpy((void *)(unsigned long)a2, &fs, sizeof(fs));
+    return 0;
+}
+
+/** Docstring: fstatfs(138): filesystem usage for an open descriptor. */
+static long sys_linux_fstatfs(long a1, long a2, long a3, long a4, long a5, long a6) {
+    struct linux_statfs_buf fs;
+    KFILE *f;
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    SANITIZE_RANGE(a2, LINUX_STATFS_BYTES);
+    if (a1 >= 0 && a1 <= 2) {
+        kstatfs_fill_ramdisk(&fs);
+    } else if (net_sys_is_socket(a1) || net_sys_is_unix(a1)) {
+        kstatfs_fill_ramdisk(&fs);
+    } else {
+        f = kfd_get((int)a1);
+        if (!f) return -9;
+        if (f->minifs_ino >= 0 && minifs_is_mounted())
+            kstatfs_fill_minifs(&fs);
+        else
+            kstatfs_fill_ramdisk(&fs);
+        kfd_put(f);
+    }
+    kmemcpy((void *)(unsigned long)a2, &fs, sizeof(fs));
+    return 0;
+}
+
+/** Docstring: pread64(17): positional read without moving the file offset. */
+static long sys_linux_pread64(long a1, long a2, long a3, long a4, long a5, long a6) {
+    char *buf = (char *)a2;
+    KFILE *f;
+    long rc;
+    (void)a5; (void)a6;
+    if (a4 < 0 || a3 < 0) return -22;
+    if (a3 > 0) { SANITIZE_RANGE(buf, (unsigned long)a3); }
+    if (net_sys_is_socket(a1) || net_sys_is_unix(a1)) return -29;
+    f = kfd_get((int)a1);
+    if (!f) return (a1 >= 0 && a1 <= 2) ? -29 : -9;
+    rc = kfile_pread(f, buf, a3, (unsigned long long)a4);
+    kfd_put(f);
+    return rc;
+}
+
+/** Docstring: pwrite64(18): positional write without moving the file offset. */
+static long sys_linux_pwrite64(long a1, long a2, long a3, long a4, long a5, long a6) {
+    const char *buf = (const char *)a2;
+    KFILE *f;
+    long rc;
+    (void)a5; (void)a6;
+    if (a4 < 0 || a3 < 0) return -22;
+    if (a3 > 0) { SANITIZE_RANGE(buf, (unsigned long)a3); }
+    if (net_sys_is_socket(a1) || net_sys_is_unix(a1)) return -29;
+    f = kfd_get((int)a1);
+    if (!f) return (a1 >= 0 && a1 <= 2) ? -29 : -9;
+    rc = kfile_pwrite(f, buf, a3, (unsigned long long)a4);
+    kfd_put(f);
+    return rc;
+}
+
+/** Docstring: ftruncate(77): resize one open regular description. */
+static long sys_linux_ftruncate(long a1, long a2, long a3, long a4, long a5, long a6) {
+    KFILE *f;
+    long rc;
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    if (a2 < 0) return -22;
+    if (net_sys_is_socket(a1) || net_sys_is_unix(a1)) return -29;
+    f = kfd_get((int)a1);
+    if (!f) return (a1 >= 0 && a1 <= 2) ? -29 : -9;
+    rc = kfile_truncate(f, (unsigned long long)a2);
+    kfd_put(f);
+    return rc;
+}
+
+/** Docstring: fchownat(260): owner/group change relative to a directory fd. */
+static long sys_linux_fchownat(long a1, long a2, long a3, long a4, long a5, long a6) {
+    const char *name = (const char *)a2;
+    char at_path[RAMDISK_FNAME_LEN];
+    char resolved[RAMDISK_FNAME_LEN];
+    long rc;
+    (void)a6;
+    if ((unsigned long)a5 & ~(unsigned long)(LINUX_AT_SYMLINK_NOFOLLOW |
+            LINUX_AT_EMPTY_PATH)) return -22;
+    SANITIZE_STR(name, RAMDISK_FNAME_LEN);
+    if (name[0] == 0 && ((unsigned long)a5 & LINUX_AT_EMPTY_PATH))
+        return fd_meta(a1, 1, (unsigned int)a3, (unsigned int)a4);
+    if (!resolve_at_path(a1, name, at_path, sizeof(at_path))) return -20;
+    rc = path_for(at_path, resolved, UNVEIL_W);
+    if (rc) return rc;
+    if (!minifs_is_mounted()) return -30;
+    if (minifs_resolve_path(resolved) >= 0) {
+        irqflags_t flags;
+        int r;
+        spin_lock_irqsave(&fs_lock, &flags);
+        r = minifs_chown(resolved, (unsigned int)a3, (unsigned int)a4);
+        if (r == 0) minifs_sync();
+        spin_unlock_irqrestore(&fs_lock, flags);
+        return r == 0 ? 0 : -1;
+    }
+    if (fs_is_dir(resolved) || ramdisk_open(resolved)) return 0;
+    return -2;
+}
+
+/** Docstring: Decode one utimensat timespec against the current timestamp. */
+static long utimens_pick(const struct linux_timespec *ts, unsigned int cur,
+                         unsigned int *out) {
+    if (ts->tv_nsec == LINUX_UTIME_OMIT) {
+        *out = cur;
+        return 0;
+    }
+    if (ts->tv_nsec == LINUX_UTIME_NOW) {
+        *out = (unsigned int)(wall_us_now() / 1000000UL);
+        return 0;
+    }
+    if (ts->tv_nsec < 0 || ts->tv_nsec > 999999999L || ts->tv_sec < 0 ||
+        (unsigned long)ts->tv_sec > 0xffffffffUL) return -22;
+    *out = (unsigned int)ts->tv_sec;
+    return 0;
+}
+
+/** Docstring: utimensat(280): set atime/mtime on a MiniFS path or fd. */
+static long sys_linux_utimensat(long a1, long a2, long a3, long a4,
+                                long a5, long a6) {
+    const char *name = (const char *)a2;
+    struct linux_timespec ts[2];
+    unsigned int atime = 0, mtime = 0, cur_a = 0, cur_m = 0;
+    int have_times = a3 != 0;
+    long rc;
+    (void)a5; (void)a6;
+    if ((unsigned long)a4 & ~(unsigned long)(LINUX_AT_SYMLINK_NOFOLLOW |
+            LINUX_AT_EMPTY_PATH)) return -22;
+    SANITIZE_STR(name, RAMDISK_FNAME_LEN);
+    if (have_times) {
+        SANITIZE_RANGE(a3, 2 * sizeof(struct linux_timespec));
+        kmemcpy(ts, (const void *)(unsigned long)a3, sizeof(ts));
+    }
+    if (name[0] == 0 && ((unsigned long)a4 & LINUX_AT_EMPTY_PATH)) {
+        KFILE *f;
+        int ino;
+        MiniFSInode mi;
+        if (a1 == LINUX_AT_FDCWD || a1 < 0) return -9;
+        if (a1 <= 2) return 0;
+        f = kfd_get((int)a1);
+        if (!f) return -9;
+        ino = f->minifs_ino;
+        kfd_put(f);
+        if (ino < 0) return 0;
+        if (minifs_stat(ino, &mi) >= 0) { cur_a = mi.atime; cur_m = mi.mtime; }
+        if (!have_times) {
+            atime = mtime = (unsigned int)(wall_us_now() / 1000000UL);
+        } else {
+            rc = utimens_pick(&ts[0], cur_a, &atime);
+            if (!rc) rc = utimens_pick(&ts[1], cur_m, &mtime);
+            if (rc) return rc;
+        }
+        return minifs_set_times(ino, atime, mtime) == 0 ? 0 : -1;
+    }
+    {
+        char at_path[RAMDISK_FNAME_LEN];
+        char resolved[RAMDISK_FNAME_LEN];
+        int ino;
+        MiniFSInode mi;
+        if (!resolve_at_path(a1, name, at_path, sizeof(at_path))) return -20;
+        rc = path_for(at_path, resolved, UNVEIL_W);
+        if (rc) return rc;
+        if (!minifs_is_mounted()) return -30;
+        ino = minifs_resolve_path(resolved);
+        if (ino < 0) {
+            if (ramdisk_open(resolved) || fs_is_dir(resolved)) return 0;
+            return -2;
+        }
+        if (minifs_stat(ino, &mi) >= 0) { cur_a = mi.atime; cur_m = mi.mtime; }
+        if (!have_times) {
+            atime = mtime = (unsigned int)(wall_us_now() / 1000000UL);
+        } else {
+            rc = utimens_pick(&ts[0], cur_a, &atime);
+            if (!rc) rc = utimens_pick(&ts[1], cur_m, &mtime);
+            if (rc) return rc;
+        }
+        if (minifs_set_times(ino, atime, mtime) < 0) return -1;
+        minifs_sync();
+        return 0;
+    }
+}
+
+/** Docstring: listxattr(194): MiniOS has no extended attributes, so an
+ * existing path answers an empty list (0 bytes). */
+static long sys_linux_listxattr(long a1, long a2, long a3, long a4,
+                                long a5, long a6) {
+    const char *path = (const char *)a1;
+    char resolved[RAMDISK_FNAME_LEN];
+    long rc;
+    (void)a4; (void)a5; (void)a6;
+    if (a3 < 0) return -22;
+    SANITIZE_STR(path, RAMDISK_FNAME_LEN);
+    if (a3 > 0) SANITIZE_RANGE(a2, (unsigned long)a3);
+    rc = path_for(path, resolved, 0);
+    if (rc) return rc;
+    if (resolved[0] == 0) return 0;
+    if (minifs_is_mounted() && minifs_resolve_path(resolved) >= 0) return 0;
+    if (ramdisk_open(resolved) || fs_is_dir(resolved)) return 0;
+    return -2;
+}
+
+/** Docstring: faccessat2(439): faccessat with AT_EACCESS/EMPTY_PATH flags. */
+static long sys_linux_faccessat2(long a1, long a2, long a3, long a4,
+                                 long a5, long a6) {
+    const char *name = (const char *)a2;
+    char at_path[RAMDISK_FNAME_LEN];
+    char resolved[RAMDISK_FNAME_LEN];
+    long rc;
+    (void)a5; (void)a6;
+    if ((unsigned long)a4 & ~(unsigned long)(LINUX_AT_EACCESS |
+            LINUX_AT_SYMLINK_NOFOLLOW | LINUX_AT_EMPTY_PATH)) return -22;
+    if (a3 & ~(long)(PERM_R | PERM_W | PERM_X)) return -22;
+    SANITIZE_STR(name, RAMDISK_FNAME_LEN);
+    if (name[0] == 0 && ((unsigned long)a4 & LINUX_AT_EMPTY_PATH)) {
+        KFILE *f;
+        int ino;
+        MiniFSInode mi;
+        cred_t c = procs[current_pid].cred;
+        uint32_t uid = ((unsigned long)a4 & LINUX_AT_EACCESS) ? c.euid : c.uid;
+        uint32_t gid = ((unsigned long)a4 & LINUX_AT_EACCESS) ? c.egid : c.gid;
+        if (a1 == LINUX_AT_FDCWD || a1 < 0) return -9;
+        if (a1 <= 2) return 0;
+        f = kfd_get((int)a1);
+        if (!f) return -9;
+        ino = f->minifs_ino;
+        kfd_put(f);
+        if (ino < 0) return 0;
+        if (minifs_stat(ino, &mi) < 0) return -2;
+        return perm_check_groups(mi.mode, mi.uid, mi.gid, uid, gid,
+                                 c.groups, c.ngroups, (int)a3) == 0 ? 0 : -13;
+    }
+    if (!resolve_at_path(a1, name, at_path, sizeof(at_path))) return -20;
+    rc = path_for(at_path, resolved, 0);
+    if (rc) return rc;
+    return access_resolved(resolved, a3,
+                           ((unsigned long)a4 & LINUX_AT_EACCESS) != 0);
+}
+
+/** Docstring: copy_file_range(326): copy regular-file bytes between two
+ * descriptions with optional explicit offsets, using a heap bounce buffer. */
+static long sys_linux_copy_file_range(long a1, long a2, long a3, long a4,
+                                      long a5, long a6) {
+    KFILE *fin, *fout;
+    char *kbuf;
+    long long in_off = 0, out_off = 0;
+    long long done = 0;
+    long len = a5;
+    long rc = 0;
+    int in_explicit = a2 != 0;
+    int out_explicit = a4 != 0;
+    if (a6 != 0 || len < 0) return -22;
+    if (len == 0) return 0;
+    if (in_explicit) {
+        long long *p = (long long *)a2;
+        SANITIZE_RANGE(a2, sizeof(long long));
+        in_off = *p;
+        if (in_off < 0) return -22;
+    }
+    if (out_explicit) {
+        long long *p = (long long *)a4;
+        SANITIZE_RANGE(a4, sizeof(long long));
+        out_off = *p;
+        if (out_off < 0) return -22;
+    }
+    if (net_sys_is_socket(a1) || net_sys_is_unix(a1) ||
+        net_sys_is_socket(a3) || net_sys_is_unix(a3)) return -22;
+    fin = kfd_get((int)a1);
+    if (!fin) return -9;
+    fout = kfd_get((int)a3);
+    if (!fout) { kfd_put(fin); return -9; }
+    if (fin->is_pipe || fin->is_pty || fin->is_eventfd || fin->is_console ||
+        fin->is_dir || fout->is_pipe || fout->is_pty || fout->is_eventfd ||
+        fout->is_console || fout->is_dir) {
+        kfd_put(fin);
+        kfd_put(fout);
+        return -22;
+    }
+    kbuf = (char *)kmalloc(4096);
+    if (!kbuf) {
+        kfd_put(fin);
+        kfd_put(fout);
+        return -12;
+    }
+    if (!in_explicit) in_off = (long long)fin->pos;
+    if (!out_explicit) out_off = (long long)fout->pos;
+    while (done < len) {
+        long chunk = len - done;
+        long r, w;
+        if (chunk > 4096) chunk = 4096;
+        r = kfile_pread(fin, kbuf, chunk, (unsigned long long)in_off);
+        if (r < 0) { rc = r; break; }
+        if (r == 0) break;
+        w = kfile_pwrite(fout, kbuf, r, (unsigned long long)out_off);
+        if (w < 0) { rc = w; break; }
+        in_off += w;
+        out_off += w;
+        done += w;
+        if (w < r) break;
+    }
+    kfree(kbuf);
+    if (done > 0) rc = done;
+    if (!in_explicit) fin->pos = (unsigned)in_off;
+    if (!out_explicit) fout->pos = (unsigned)out_off;
+    if (in_explicit) *(long long *)(unsigned long)a2 = in_off;
+    if (out_explicit) *(long long *)(unsigned long)a4 = out_off;
+    kfd_put(fin);
+    kfd_put(fout);
+    return rc;
+}
+
+/** Docstring: fadvise64(221): advisory only; regular files accept any
+ * advice, pipes/sockets answer ESPIPE. */
+static long sys_linux_fadvise64(long a1, long a2, long a3, long a4,
+                                long a5, long a6) {
+    KFILE *f;
+    long rc = 0;
+    (void)a3; (void)a5; (void)a6;
+    if (a4 < 0 || a4 > LINUX_ADVICE_MAX) return -22;
+    if (a2 < 0) return -22;
+    if (net_sys_is_socket(a1) || net_sys_is_unix(a1)) return -29;
+    f = kfd_get((int)a1);
+    if (!f) return (a1 >= 0 && a1 <= 2) ? 0 : -9;
+    if (f->is_pipe || f->is_pty || f->is_eventfd) rc = -29;
+    kfd_put(f);
+    return rc;
+}
+
+/** Docstring: mlock(149): ranges stay resident because MiniOS never swaps
+ * user pages; validate the window and report success. */
+static long sys_linux_mlock(long a1, long a2, long a3, long a4, long a5, long a6) {
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    if (a2 < 0) return -22;
+    if (a2 == 0) return 0;
+    if (!user_range_ok((unsigned long)a1, (unsigned long)a2)) return -12;
+    return 0;
+}
+
+#define LINUX_PIDFD_NONBLOCK        0x800
+#define LINUX_PIDFD_SIGNAL_THREAD   0x1
+#define LINUX_PIDFD_SIGNAL_TGROUP   0x2
+#define LINUX_SYSINFO_BYTES         112UL
+#define LINUX_SIGINFO_BYTES         128UL
+
+struct linux_sysinfo_buf {
+    long uptime;
+    unsigned long loads[3];
+    unsigned long totalram;
+    unsigned long freeram;
+    unsigned long sharedram;
+    unsigned long bufferram;
+    unsigned long totalswap;
+    unsigned long freeswap;
+    unsigned short procs;
+    unsigned short pad;
+    unsigned long totalhigh;
+    unsigned long freehigh;
+    unsigned int mem_unit;
+    char spare[0];
+};
+
+_Static_assert(sizeof(struct linux_sysinfo_buf) == 112,
+               "linux sysinfo layout");
+
+/** Docstring: chdir(80): change the calling address space's cwd. */
+static long sys_linux_chdir(long a1, long a2, long a3, long a4, long a5, long a6) {
+    const char *path = (const char *)a1;
+    char resolved[RAMDISK_FNAME_LEN];
+    long rc;
+    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
+    SANITIZE_STR(path, RAMDISK_FNAME_LEN);
+    rc = path_for(path, resolved, 0);
+    if (rc) return rc;
+    if (resolved[0] != 0 && !fs_is_dir(resolved)) {
+        if (minifs_is_mounted() && minifs_resolve_path(resolved) >= 0) return -20;
+        if (ramdisk_open(resolved)) return -20;
+        return -2;
+    }
+    kmemset(fs_cwd, 0, RAMDISK_FNAME_LEN);
+    kmemcpy(fs_cwd, resolved, kstrlen(resolved) + 1);
+    return 0;
+}
+
+/** Docstring: sysinfo(99): uptime, load, heap-backed RAM and live processes. */
+static long sys_linux_sysinfo(long a1, long a2, long a3, long a4,
+                              long a5, long a6) {
+    struct linux_sysinfo_buf si;
+    unsigned long used = 0, free_b = 0, arena = 0;
+    unsigned long live = 0, runnable = 0;
+    int i;
+    (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
+    SANITIZE_RANGE(a1, LINUX_SYSINFO_BYTES);
+    kmemset(&si, 0, sizeof(si));
+    dlmalloc_usage(&used, &free_b, &arena);
+    for (i = 0; i < MAX_PROCS; i++) {
+        if (procs[i].state == PROC_FREE) continue;
+        live++;
+        if (procs[i].state == PROC_READY || procs[i].state == PROC_RUNNING)
+            runnable++;
+    }
+    si.uptime = (long)(sys_ticks / 100UL);
+    si.loads[0] = runnable << 16;
+    si.loads[1] = runnable << 16;
+    si.loads[2] = runnable << 16;
+    si.totalram = kheap_size;
+    si.freeram = free_b + (kheap_size > arena ? kheap_size - arena : 0);
+    si.procs = (unsigned short)(live > 65535 ? 65535 : live);
+    si.mem_unit = 1;
+    kmemcpy((void *)(unsigned long)a1, &si, sizeof(si));
+    return 0;
+}
+
+/** Docstring: pidfd_open(434): descriptor referring to one live process. */
+static long sys_linux_pidfd_open(long a1, long a2, long a3, long a4,
+                                 long a5, long a6) {
+    KFILE *f;
+    long fd;
+    (void)a3; (void)a4; (void)a5; (void)a6;
+    if (a2 & ~(long)LINUX_PIDFD_NONBLOCK) return -22;
+    if (a1 <= 0 || a1 >= MAX_PROCS) return -3;
+    if (!proc_get((int)a1)) return -3;
+    f = (KFILE *)kmalloc(sizeof(*f));
+    if (!f) return -12;
+    kmemset(f, 0, sizeof(*f));
+    f->minifs_ino = -1;
+    f->is_pidfd = 1;
+    f->pidfd_pid = (int)a1;
+    f->pidfd_nonblock = (a2 & LINUX_PIDFD_NONBLOCK) != 0;
+    f->ref = 1;
+    fd = kfd_claim_file(f, 1);
+    if (fd < 0) kfree(f);
+    return fd;
+}
+
+/** Docstring: pidfd_send_signal(424): signal the process named by a pidfd. */
+static long sys_linux_pidfd_send_signal(long a1, long a2, long a3, long a4,
+                                        long a5, long a6) {
+    KFILE *f;
+    int pid;
+    (void)a5; (void)a6;
+    if (a4 & ~(long)(LINUX_PIDFD_SIGNAL_THREAD |
+                     LINUX_PIDFD_SIGNAL_TGROUP)) return -22;
+    if (a2 < 0 || a2 > LINUX_SIGNAL_MAX) return -22;
+    if (a3) SANITIZE_RANGE(a3, LINUX_SIGINFO_BYTES);
+    f = kfd_get((int)a1);
+    if (!f || !f->is_pidfd) {
+        if (f) kfd_put(f);
+        return -9;
+    }
+    pid = f->pidfd_pid;
+    kfd_put(f);
+    if (a2 == 0) {
+        proc_t *tp = proc_get(pid);
+        return (tp && tp->state != PROC_FREE && tp->state != PROC_ZOMBIE)
+                   ? 0 : -3;
+    }
+    return signal_send(pid, (int)a2);
+}
+
 #define LINUX_SYSCALL_COUNT 200
 
 static const minios_syscall_entry_t linux_syscall_table[LINUX_SYSCALL_COUNT] = {
@@ -2896,6 +3711,7 @@ static const minios_syscall_entry_t linux_syscall_table[LINUX_SYSCALL_COUNT] = {
     [1]   = { sys_linux_write,        "write" },
     [2]   = { sys_linux_open,         "open" },
     [3]   = { sys_linux_close,        "close" },
+    [4]   = { sys_linux_stat,         "stat" },
     [5]   = { sys_linux_fstat,        "fstat" },
     [7]   = { sys_linux_poll,         "poll" },
     [8]   = { sys_linux_lseek,        "lseek" },
@@ -2907,6 +3723,8 @@ static const minios_syscall_entry_t linux_syscall_table[LINUX_SYSCALL_COUNT] = {
     [14]  = { sys_linux_sigprocmask,  "sigprocmask" },
     [15]  = { sys_linux_sigreturn,    "rt_sigreturn" },
     [16]  = { sys_linux_ioctl,        "ioctl" },
+    [17]  = { sys_linux_pread64,      "pread64" },
+    [18]  = { sys_linux_pwrite64,     "pwrite64" },
     [20]  = { sys_linux_writev,       "writev" },
     [21]  = { sys_linux_access,       "access" },
     [22]  = { sys_linux_pipe,         "pipe" },
@@ -2925,6 +3743,7 @@ static const minios_syscall_entry_t linux_syscall_table[LINUX_SYSCALL_COUNT] = {
     [34]  = { sys_linux_pause,        "pause" },
     [35]  = { sys_linux_nanosleep,    "nanosleep" },
     [46]  = { sys_linux_sendmsg,      "sendmsg" },
+    [47]  = { sys_linux_recvmsg,      "recvmsg" },
     [48]  = { sys_linux_shutdown,     "shutdown" },
     [49]  = { sys_linux_bind,         "bind" },
     [50]  = { sys_linux_listen,       "listen" },
@@ -2945,7 +3764,9 @@ static const minios_syscall_entry_t linux_syscall_table[LINUX_SYSCALL_COUNT] = {
     [73]  = { sys_linux_flock,        "flock" },
     [74]  = { sys_linux_fsync,        "fsync" },
     [75]  = { sys_linux_fdatasync,    "fdatasync" },
+    [77]  = { sys_linux_ftruncate,    "ftruncate" },
     [79]  = { sys_linux_getcwd,       "getcwd" },
+    [80]  = { sys_linux_chdir,        "chdir" },
     [82]  = { sys_linux_rename,       "rename" },
     [83]  = { sys_linux_mkdir,        "mkdir" },
     [84]  = { sys_linux_rmdir,        "rmdir" },
@@ -2960,6 +3781,8 @@ static const minios_syscall_entry_t linux_syscall_table[LINUX_SYSCALL_COUNT] = {
     [94]  = { sys_linux_chown,        "lchown" },
     [95]  = { sys_linux_umask,        "umask" },
     [96]  = { sys_linux_gettimeofday, "gettimeofday" },
+    [98]  = { sys_linux_getrusage,    "getrusage" },
+    [99]  = { sys_linux_sysinfo,      "sysinfo" },
     [102] = { sys_linux_getuid,       "getuid" },
     [104] = { sys_linux_getgid,       "getgid" },
     [105] = { sys_linux_setuid,       "setuid" },
@@ -2982,6 +3805,9 @@ static const minios_syscall_entry_t linux_syscall_table[LINUX_SYSCALL_COUNT] = {
     [122] = { sys_linux_setfsuid,     "setfsuid" },
     [123] = { sys_linux_setfsgid,     "setfsgid" },
     [124] = { sys_linux_getsid,       "getsid" },
+    [131] = { sys_linux_sigaltstack,  "sigaltstack" },
+    [149] = { sys_linux_mlock,        "mlock" },
+    [194] = { sys_linux_listxattr,    "listxattr" },
     [157] = { sys_linux_prctl,        "prctl" },
     [158] = { sys_linux_arch_prctl,   "arch_prctl" },
     [186] = { sys_linux_gettid,       "gettid" },
@@ -3010,12 +3836,19 @@ static const struct sc_extra_name sc_extra_names[] = {
     { 97, "getrlimit" }, { 102, "getuid" }, { 104, "getgid" },
     { 107, "geteuid" }, { 108, "getegid" },
     { 159, "getcpu" }, { 218, "set_tid_address" },
-    { 228, "clock_gettime" }, { 231, "exit_group" }, { 234, "tgkill" },
+    { 219, "restart_syscall" }, { 228, "clock_gettime" },
+    { 231, "exit_group" }, { 232, "epoll_wait" },
+    { 233, "epoll_ctl" }, { 234, "tgkill" }, { 247, "waitid" },
+    { 271, "ppoll" }, { 281, "epoll_pwait" }, { 291, "epoll_create1" },
+    { 424, "pidfd_send_signal" }, { 434, "pidfd_open" },
+    { 288, "accept4" },
     { 257, "openat" }, { 262, "newfstatat" }, { 267, "readlinkat" },
     { 270, "pselect6" },
     { 217, "getdents64" },
     { 273, "set_robust_list" }, { 302, "prlimit64" }, { 318, "getrandom" },
-    { 332, "statx" }, { 334, "rseq" },
+    { 221, "fadvise64" }, { 260, "fchownat" }, { 280, "utimensat" },
+    { 326, "copy_file_range" }, { 332, "statx" }, { 334, "rseq" },
+    { 439, "faccessat2" },
 };
 #define SC_EXTRA_COUNT (sizeof(sc_extra_names) / sizeof(sc_extra_names[0]))
 const char *syscall_name(long n) {
@@ -3278,6 +4111,10 @@ static long ksyscall_dispatch(long n, long a1, long a2, long a3, long a4, long a
             return do_open_kpath(at_path, a3);
         }
     /* 12, 9, 11, 158 now live in linux_syscall_table. */
+    case 125: /* capget: capabilities are a documented non-goal */
+        return -38;
+    case 126: /* capset */
+        return -38;
     case 218: /* set_tid_address: record nothing (single robust-list slot
         * arrives in Phase 1.B); return the caller tid like Linux. */
         return (long)current_pid;
@@ -3321,10 +4158,30 @@ static long ksyscall_dispatch(long n, long a1, long a2, long a3, long a4, long a
         return sys_linux_clock_nanosleep(a1, a2, a3, a4, a5, a6);
     case 217: /* getdents64: readdir(3) and CPython's os.scandir */
         return sys_linux_getdents64(a1, a2, a3, a4, a5, a6);
+    case 219: /* restart_syscall: MiniOS returns EINTR instead of restarting */
+        return -4;
+    case 247: /* waitid */
+        return sys_linux_waitid(a1, a2, a3, a4, a5, a6);
+    case 424: /* pidfd_send_signal */
+        return sys_linux_pidfd_send_signal(a1, a2, a3, a4, a5, a6);
+    case 434: /* pidfd_open */
+        return sys_linux_pidfd_open(a1, a2, a3, a4, a5, a6);
     case 270: /* pselect6: glibc's select() enters this number on x86-64 */
         return sys_linux_pselect6(a1, a2, a3, a4, a5, a6);
     case 307: /* sendmmsg: glibc's resolver sends A and AAAA together */
         return sys_linux_sendmmsg(a1, a2, a3, a4, a5, a6);
+    case 232: /* epoll_wait */
+        return sys_linux_epoll_wait(a1, a2, a3, a4, a5, a6);
+    case 233: /* epoll_ctl */
+        return sys_linux_epoll_ctl(a1, a2, a3, a4, a5, a6);
+    case 271: /* ppoll */
+        return sys_linux_ppoll(a1, a2, a3, a4, a5, a6);
+    case 281: /* epoll_pwait */
+        return sys_linux_epoll_pwait(a1, a2, a3, a4, a5, a6);
+    case 288: /* accept4 */
+        return sys_linux_accept4(a1, a2, a3, a4, a5, a6);
+    case 291: /* epoll_create1 */
+        return sys_linux_epoll_create1(a1, a2, a3, a4, a5, a6);
     case 290: /* eventfd2 */
         return sys_linux_eventfd2(a1, a2, a3, a4, a5, a6);
     case 292: /* dup3 */
@@ -3333,11 +4190,10 @@ static long ksyscall_dispatch(long n, long a1, long a2, long a3, long a4, long a
         return sys_linux_pipe2(a1, a2, a3, a4, a5, a6);
     case 436: /* close_range */
         return sys_linux_close_range(a1, a2, a3, a4, a5, a6);
-    case 137: /* statfs: MiniOS has no filesystem statistics; callers
-        * (glibc, the selinux probe) fall back on ENOSYS. */
-        return -38;
+    case 137: /* statfs */
+        return sys_linux_statfs(a1, a2, a3, a4, a5, a6);
     case 138: /* fstatfs */
-        return -38;
+        return sys_linux_fstatfs(a1, a2, a3, a4, a5, a6);
     case 234: /* tgkill: queue to the target thread (defaults apply at
         * delivery); the legacy pid-0 shell context still unwinds its
         * exec frame on a fatal signal */
@@ -3420,8 +4276,20 @@ static long ksyscall_dispatch(long n, long a1, long a2, long a3, long a4, long a
         return (long)cnt;
     }
     case 334: /* rseq: restartable sequences unsupported; glibc probes,
-        * sees an error and runs without them. -1, never a forged area. */
-        return -1;
+        * sees -ENOSYS and runs without them, never a forged area. */
+        return -38;
+    case 332: /* statx */
+        return sys_linux_statx(a1, a2, a3, a4, a5, a6);
+    case 221: /* fadvise64 */
+        return sys_linux_fadvise64(a1, a2, a3, a4, a5, a6);
+    case 260: /* fchownat */
+        return sys_linux_fchownat(a1, a2, a3, a4, a5, a6);
+    case 280: /* utimensat */
+        return sys_linux_utimensat(a1, a2, a3, a4, a5, a6);
+    case 326: /* copy_file_range */
+        return sys_linux_copy_file_range(a1, a2, a3, a4, a5, a6);
+    case 439: /* faccessat2 */
+        return sys_linux_faccessat2(a1, a2, a3, a4, a5, a6);
     /* 79 now lives in linux_syscall_table. */
     case 262: { /* newfstatat */
         const char *path = (const char *)a2;

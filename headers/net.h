@@ -97,6 +97,9 @@
 #define NET_MSGHDR_NAMELEN_OFF 8
 #define NET_MSGHDR_IOV_OFF    16
 #define NET_MSGHDR_IOVLEN_OFF 24
+#define NET_MSGHDR_CONTROL_OFF 32
+#define NET_MSGHDR_CONTROLLEN_OFF 40
+#define NET_MSGHDR_FLAGS_OFF  48
 #define NET_MMSGHDR_LEN_OFF   56
 #define NET_IOV_LEN           16
 #define NET_IOV_MAX           1024
@@ -115,6 +118,7 @@ long net_sys_getsockopt(long fd, long level, long name, long val, long lenp);
 long net_sys_getsockname(long fd, long addr, long lenp);
 long net_sys_getpeername(long fd, long addr, long lenp);
 long net_sys_sendmsg(long fd, long msg, long flags);
+long net_sys_recvmsg(long fd, long msg, long flags);
 long net_sys_sendmmsg(long fd, long vec, long vlen, long flags);
 long net_sys_fcntl(long fd, long cmd, long arg);
 long net_sys_ioctl(long fd, long req, long arg);
@@ -165,11 +169,13 @@ long net_sys_connect(long fd, long sockaddr, long addrlen);
 long net_sys_bind(long fd, long sockaddr, long addrlen);
 long net_sys_listen(long fd, long backlog);
 long net_sys_accept(long fd, long sockaddr, long addrlen);
+long net_sys_accept4(long fd, long sockaddr, long addrlen, long flags);
 long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen);
 long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen);
 long net_sys_shutdown(long fd, long how);
 long net_sys_close(long fd);
 long net_sys_poll(long fds, long nfds, long timeout_ms);
+int  net_fd_revents(long fd);
 long net_sys_dns(long host);
 
 /* Milliseconds since net_init (PIT-calibrated TSC). */
