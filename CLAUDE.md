@@ -38,6 +38,7 @@ copying it onto the ramdisk, with no translation.
 | `docs/spec/apps.md` | vedit, file, paint, themes, Lua, MicroPython, Lisp, Nuklear, doomedit |
 | `docs/spec/python.md` | MicroPython sockets/mip/select/time/asyncio, static CPython 3.12 + pip, Linux fd/dir syscalls |
 | `docs/spec/games.md` | DOOM, Quake 2 and the memory-map bugs it uncovered, Minicraft, Pokemon, BX3D tile-view engine and ports (Ride, Trench Run, Mario 64), tile-map generator |
+| `docs/spec/msdos.md` | ring-3 16-bit CPU interpreter, MZ/COM loader, DOS/BIOS services, VGA/VESA presentation, Win16 plan |
 | `docs/spec/topogpt3.md` | TopoGPT3 inference engine, weight formats, interactive commands |
 | `docs/spec/audio.md` | PC speaker, SB16, pcm2, Doom MUS, FM piano, OPL3 |
 | `docs/spec/performance.md` | measured optimizations: IDE, block cache, console, SB16, trace, LAPIC |
