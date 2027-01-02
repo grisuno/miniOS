@@ -1398,6 +1398,17 @@ $(BIN_DIR)/settings: $(SETTINGS_SRCS) $(PROGS_DIR)/minios_call.h $(NUKLEAR_DIR)/
 	      -o $@ $(SETTINGS_SRCS) -lm
 	chmod +x $@
 
+# ── dosrun (16-bit MS-DOS interpreter, ring 3) ────────────────────
+MSDOS_RUN_SRCS = $(PROGS_DIR)/msdos/cpu16.c $(PROGS_DIR)/msdos/dos.c \
+                 $(PROGS_DIR)/msdos/platform_minios.c $(PROGS_DIR)/msdos/dosrun.c
+$(BIN_DIR)/dosrun.elf: $(MSDOS_RUN_SRCS) $(PROGS_DIR)/msdos/cpu16.h $(PROGS_DIR)/msdos/dos.h $(PROGS_DIR)/msdos/platform_minios.h $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/minios_abi.h
+	$(CC) -static -no-pie -std=c99 -D_DEFAULT_SOURCE -O2 -Wall -Wextra -Werror \
+	      -I$(PROGS_DIR) -I$(PROGS_DIR)/msdos -o $@ $(MSDOS_RUN_SRCS)
+	chmod +x $@
+
+$(BIN_DIR)/dosrun: $(BIN_DIR)/dosrun.elf
+	cp $< $@
+
 # ── paint (Nuklear canvas paint: PNG save/load, ring 3) ──────────
 # A Nuklear paint program over the unified filesystem: toolbar (brush,
 # line, rect, circle, fill, eraser), 16-swatch picker on exact hybrid
@@ -1783,7 +1794,11 @@ MINIFS_TMP_DIR = $(TOOLS_DIR)/minifs-root/tmp
 $(MINIFS_TMP_DIR):
 	mkdir -p $@
 
-MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) $(MINIFS_FREEDOM_GUI_FILES) $(MINIFS_TMP_DIR) $(MINIFS_NET_ETC) $(MINIFS_AUTH_ETC) $(BIN_DIR)/micropython.elf $(BIN_DIR)/micropython \
+# Optional external MS-DOS media tree packed into MiniFS for local installer
+# runs; production images leave DOS_MEDIA empty.
+DOS_MEDIA ?=
+
+MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) $(MINIFS_FREEDOM_GUI_FILES) $(MINIFS_TMP_DIR) $(MINIFS_NET_ETC) $(MINIFS_AUTH_ETC) $(if $(DOS_MEDIA),$(DOS_MEDIA),) $(BIN_DIR)/micropython.elf $(BIN_DIR)/micropython \
                $(CPYTHON_FILES) \
                $(BIN_DIR)/lua.elf $(BIN_DIR)/lua \
                $(PROGS_DIR)/lua/minios.c $(PROGS_DIR)/lua/lua_main.c \
@@ -1828,7 +1843,8 @@ MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) 
                $(PROGS_DIR)/doomedit/doomedit.c \
                 $(BIN_DIR)/file.elf $(BIN_DIR)/file \
                 $(PROGS_DIR)/file/file.c \
-                 $(BIN_DIR)/paint.elf $(BIN_DIR)/paint $(BIN_DIR)/settings \
+                 $(BIN_DIR)/dosrun.elf $(BIN_DIR)/dosrun $(PROGS_DIR)/dos/HELLO.COM \
+               $(BIN_DIR)/paint.elf $(BIN_DIR)/paint $(BIN_DIR)/settings \
                  $(PROGS_DIR)/paint/paint.c \
                  $(BIN_DIR)/wlcomp.elf $(BIN_DIR)/wlcomp \
                  $(PROGS_DIR)/wl/wlcomp.c $(PROGS_DIR)/wl/wl_mini.h \
@@ -2080,6 +2096,20 @@ tick_test: tests/test_tick.c kernel/tick.c tick.h | $(TOOLS_DIR)
 
 test-tick: tick_test
 	$(TOOLS_DIR)/tick_test
+
+# 16-bit CPU interpreter host test (progs/msdos/cpu16.c).
+cpu16_test: tests/test_cpu16.c progs/msdos/cpu16.c progs/msdos/cpu16.h | $(TOOLS_DIR)
+	$(CC) $(CFLAGS_HOST) -Werror -Iprogs/msdos -o $(TOOLS_DIR)/cpu16_test tests/test_cpu16.c progs/msdos/cpu16.c
+
+test-msdos-cpu: cpu16_test
+	$(TOOLS_DIR)/cpu16_test
+
+# MS-DOS machine host test (progs/msdos/dos.c).
+dos_test: tests/test_dos.c progs/msdos/dos.c progs/msdos/dos.h progs/msdos/cpu16.c progs/msdos/cpu16.h | $(TOOLS_DIR)
+	$(CC) $(CFLAGS_HOST) -Werror -Iprogs/msdos -o $(TOOLS_DIR)/dos_test tests/test_dos.c progs/msdos/dos.c progs/msdos/cpu16.c
+
+test-msdos-dos: dos_test
+	$(TOOLS_DIR)/dos_test
 
 # Pipe ring host test (tests/test_pipe.c + headers/pipe.h, header-only).
 pipe_test: tests/test_pipe.c headers/pipe.h | $(TOOLS_DIR)
@@ -2368,7 +2398,7 @@ wl: os.img
 
 # Fast host unit suites, one command for CI (excludes test-tls, which
 # drives openssl servers, and the QEMU-backed BDD/MCP suites).
-test-host: sync_test cred_test perm_test vma_test futex_test percpu_rq_test batch_test rcu_test sanitize_test tick_test pipe_test panic_test pci_test httpd_test sign_test hal_test driver_test ktime_test randmix_test wm_test fx_test jelly_test chrome_test blur_test dock_test utf8_test modifiers_test notify_test abi_test wl_test fat_test ext4_test lisp-host
+test-host: sync_test cred_test perm_test vma_test futex_test percpu_rq_test batch_test rcu_test sanitize_test tick_test cpu16_test pipe_test panic_test pci_test httpd_test sign_test hal_test driver_test ktime_test randmix_test wm_test fx_test jelly_test chrome_test blur_test dock_test utf8_test modifiers_test notify_test abi_test wl_test fat_test ext4_test lisp-host
 	$(TOOLS_DIR)/sync_test
 	$(TOOLS_DIR)/cred_test
 	$(TOOLS_DIR)/perm_test
@@ -2379,6 +2409,8 @@ test-host: sync_test cred_test perm_test vma_test futex_test percpu_rq_test batc
 	$(TOOLS_DIR)/rcu_test
 	$(TOOLS_DIR)/sanitize_test
 	$(TOOLS_DIR)/tick_test
+	$(TOOLS_DIR)/cpu16_test
+	$(TOOLS_DIR)/dos_test
 	$(TOOLS_DIR)/hal_test
 	$(TOOLS_DIR)/driver_test
 	$(TOOLS_DIR)/ktime_test
