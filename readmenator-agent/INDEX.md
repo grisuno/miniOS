@@ -3,29 +3,33 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 
 | File | Purpose | Subsystem | Symbols | Used by |
 |------|---------|-----------|---------|---------|
-| `arch/arm64/absent.c` | Docstring: Devices a device-tree Arm machine does not have. | arm64 | 61 | 0 |
-| `arch/arm64/arm64.h` | Docstring: Interfaces between the files of the AArch64 port. | arm64 | 17 | 4 |
-| `arch/arm64/clone.c` | Docstring: Linux process calls of the AArch64 port: clone, execve, wait4, | arm64 | 50 | 0 |
-| `arch/arm64/devices.c` | Docstring: Devices of a device-tree machine: virtio disk, keyboard and pointer, and the ramfb... | arm64 | 65 | 0 |
-| `arch/arm64/libc/assert.h` | Docstring: Freestanding stand-in for vendored code: asserts compile away. | libc | 2 | 2 |
-| `arch/arm64/libc/errno.h` | Docstring: Error codes vendored code names. | libc | 3 | 14 |
-| `arch/arm64/libc/stdio.h` | Docstring: Names vendored code declares but never calls. | libc | 2 | 160 |
-| `arch/arm64/libc/stdlib.h` | Docstring: Allocator names vendored code redirects to the kernel heap. | libc | 7 | 80 |
-| `arch/arm64/libc/string.h` | Docstring: Memory and string functions the kernel provides (kernel/string.c). | libc | 6 | 101 |
-| `arch/arm64/libc/strings.h` | Docstring: Present because vendored code includes it. | libc | 1 | 1 |
-| `arch/arm64/libc/sys/types.h` | Docstring: Size types for vendored code. | misc | 1 | 6 |
-| `arch/arm64/libc/time.h` | Docstring: Time type for archive headers. | libc | 2 | 8 |
-| `arch/arm64/linux_sys.c` | Docstring: Linux system calls of the AArch64 port. | arm64 | 152 | 0 |
-| `arch/arm64/main.c` | Docstring: AArch64 boot sequence: the counterpart of kmain in kernel.c. | arm64 | 6 | 0 |
-| `arch/arm64/net_mmio.c` | Docstring: virtio-net over memory-mapped registers: the vnet_* verbs of | arm64 | 24 | 0 |
-| `arch/arm64/platform.c` | Docstring: AArch64 platform: memory map, PL011 serial line, GICv2, the generic timer and PSCI. | arm64 | 66 | 0 |
-| `arch/arm64/process.c` | Docstring: Process services of the AArch64 port that are data or refusals. | arm64 | 33 | 0 |
-| `arch/arm64/ramdisk.S` | Docstring: The data files every boot needs (font, start menu, aliases), packed by... | arm64 | 2 | 0 |
-| `arch/arm64/start.S` | Docstring: AArch64 entry, exception vectors and early mapping. | arm64 | 14 | 0 |
-| `arch/arm64/task.c` | Docstring: Several EL0 programs in turns, on one processor. | arm64 | 56 | 0 |
-| `arch/arm64/task.h` | Docstring: State of the task slots, shared by task.c (turns, ends) and clone.c (Linux process... | arm64 | 16 | 2 |
-| `arch/arm64/user.c` | Docstring: EL0 address space, ELF loader and exceptions of the AArch64 | arm64 | 96 | 0 |
-| `arch/arm64/user.h` | Docstring: EL0 programs: address spaces (user.c), system calls | arm64 | 71 | 6 |
+| `arch/arm64/platform.c` | Docstring: AArch64 platform: PL011 serial line, GIC, the generic timer and PSCI. | arch_arm64 | 48 | 0 |
+| `arch/arm64/start.S` | Docstring: AArch64 entry, exception vectors and early mapping. | arch_arm64 | 14 | 0 |
+| `arch/common/absent.c` | Docstring: Devices a device-tree machine does not have. | common | 66 | 0 |
+| `arch/common/clock.c` | Docstring: Time on a device-tree machine: a free-running counter whose rate port_timer_hz... | common | 11 | 0 |
+| `arch/common/clone.c` | Docstring: Linux process calls of the device-tree ports: clone, execve, wait4, | common | 54 | 0 |
+| `arch/common/devices.c` | Docstring: Devices of a device-tree machine: virtio disk, keyboard and pointer, and the ramfb... | common | 61 | 0 |
+| `arch/common/libc/assert.h` | Docstring: Freestanding stand-in for vendored code: asserts compile away. | libc | 2 | 2 |
+| `arch/common/libc/errno.h` | Docstring: Error codes vendored code names. | libc | 3 | 17 |
+| `arch/common/libc/stdio.h` | Docstring: Names vendored code declares but never calls. | libc | 2 | 164 |
+| `arch/common/libc/stdlib.h` | Docstring: Allocator names vendored code redirects to the kernel heap. | libc | 7 | 84 |
+| `arch/common/libc/string.h` | Docstring: Memory and string functions the kernel provides (kernel/string.c). | libc | 6 | 105 |
+| `arch/common/libc/strings.h` | Docstring: Present because vendored code includes it. | libc | 1 | 1 |
+| `arch/common/libc/sys/types.h` | Docstring: Size types for vendored code. | misc | 1 | 7 |
+| `arch/common/libc/time.h` | Docstring: Time type for archive headers. | libc | 2 | 9 |
+| `arch/common/linux_sys.c` | Docstring: Linux system calls of the device-tree ports. | common | 201 | 0 |
+| `arch/common/main.c` | Docstring: Boot sequence of a device-tree machine: the counterpart of kmain | common | 6 | 0 |
+| `arch/common/memory.c` | Docstring: Boot memory map of a device-tree machine: every gigabyte is | common | 7 | 0 |
+| `arch/common/net_mmio.c` | Docstring: virtio-net over memory-mapped registers: the vnet_* verbs of | common | 24 | 0 |
+| `arch/common/port.h` | Docstring: Interfaces between the shared part of the device-tree ports (arch/common) and each... | common | 18 | 5 |
+| `arch/common/process.c` | Docstring: Process services of the device-tree ports that are data or refusals. | common | 32 | 0 |
+| `arch/common/ramdisk.S` | Docstring: The data files every boot needs (font, start menu, aliases), packed by... | common | 2 | 0 |
+| `arch/common/task.c` | Docstring: Several user programs in turns, on one processor. | common | 62 | 0 |
+| `arch/common/task.h` | Docstring: State of the task slots, shared by task.c (turns, ends) and clone.c (Linux process... | common | 17 | 3 |
+| `arch/common/user.c` | Docstring: Address space, ELF loader and faults of programs on the | common | 78 | 0 |
+| `arch/common/user.h` | Docstring: Programs: address spaces (user.c), system calls | common | 76 | 8 |
+| `arch/riscv64/platform.c` | Docstring: RISC-V platform: traps, SBI firmware calls, the 16550 serial | arch_riscv64 | 36 | 0 |
+| `arch/riscv64/start.S` | Docstring: RISC-V entry, trap vector and program entry. | arch_riscv64 | 10 | 0 |
 | `arch/x86/ap_entry.S` | SMP application-processor bootstrap stub. | arch_x86 | 9 | 0 |
 | `arch/x86/bochs_vbe.c` | Docstring: bochs_vbe.c - mode setting for the emulated display. | arch_x86 | 17 | 0 |
 | `arch/x86/boot/stage1.S` | MiniOS boot sector. | boot | 11 | 0 |
@@ -39,14 +43,14 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `drivers/ahci.c` | Docstring: drivers/ahci.c -- Polled AHCI (SATA) disk driver. | drivers | 130 | 0 |
 | `drivers/block.c` | Block device layer for MiniFS. | drivers | 24 | 0 |
 | `drivers/driver.c` | Device registry for the Strategy-pattern driver layer. | drivers | 8 | 0 |
-| `drivers/fdt.c` | Docstring: Flattened device tree reader; see fdt.h for the contract. | drivers | 26 | 0 |
+| `drivers/fdt.c` | Docstring: Flattened device tree reader; see fdt.h for the contract. | drivers | 27 | 0 |
 | `drivers/ide.c` | IDE/ATA driver for MiniOS. | drivers | 52 | 0 |
 | `drivers/intel_nic.c` | Docstring: intel_nic.c -- Intel Gigabit Ethernet, polled | drivers | 85 | 0 |
 | `drivers/kbd.c` | kbd_drop_counts: #define kbd_altgr (kbd_mods.altgr) #define KBD_QUEUE_LEN 8 #define KBD_SCAN_ESC... | drivers | 38 | 0 |
 | `drivers/mouse.c` | Docstring: PS/2 mouse device driver (drivers/mouse.c). | drivers | 10 | 0 |
 | `drivers/nvme.c` | Docstring: Staging pages: one 32 KB command, the block layer's largest. | drivers | 69 | 0 |
 | `drivers/pcm2.c` | drivers/pcm2.c -- low-latency PCM audio over SB16 single-cycle DMA. | drivers | 43 | 0 |
-| `drivers/pcspk.c` | PC speaker driver with a software master volume. | drivers | 18 | 0 |
+| `drivers/pcspk.c` | PC speaker driver with a software master volume. | drivers | 21 | 0 |
 | `drivers/rtc.c` | CMOS RTC time-of-day reader. | drivers | 25 | 0 |
 | `drivers/sb16.c` | Sound Blaster 16 DMA audio driver. | drivers | 64 | 0 |
 | `drivers/usbblk.c` | USB mass storage, Bulk-Only Transport over SCSI. | drivers | 44 | 1 |
@@ -58,28 +62,38 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `fs/ext4.c` | ext_geo_t: Filesystem geometry from the superblock. | fs | 39 | 1 |
 | `fs/fat32.c` | fat_geo_t: Parsed BPB plus derived geometry. secs = total data clusters + 2 (cluster numbers 0/1... | fs | 31 | 1 |
 | `fs/fsimg.c` | fsimg_dev_read: Docstring: Sector reads off the active backend through the block layer, so a... | fs | 5 | 2 |
-| `fs/kfile.c` | kpipe_pair: Docstring: Create a connected pipe pair sharing one ring. | fs | 38 | 0 |
-| `fs/minifs.c` | MiniFS: minimal Unix-like filesystem for MiniOS. | fs | 80 | 0 |
+| `fs/kfile.c` | kpipe_pair: Docstring: Create a connected pipe pair sharing one ring. | fs | 42 | 0 |
+| `fs/minifs.c` | MiniFS: minimal Unix-like filesystem for MiniOS. | fs | 84 | 0 |
 | `fs/pcache.c` | Docstring: fs/pcache.c -- page cache store for MiniFS (T5 slice 1). | fs | 16 | 1 |
+| `fs/procfs.c` | Docstring: procfs.c -- the /proc files Linux programs read about | fs | 31 | 0 |
 | `fs/ramdisk.c` | ramdisk_usage: int ramdisk_list(RDFile **out, int max) { if (!rd) return 0; int n =... | fs | 25 | 0 |
-| `fs/vfs.c` | ramdisk_vfs_readdir: Docstring: List ramdisk leaves under dir ("" or "/" is root). | fs | 45 | 0 |
+| `fs/vfs.c` | ramdisk_vfs_readdir: Docstring: List ramdisk leaves under dir ("" or "/" is root). | fs | 45 | 1 |
 | `fs/zip.c` | — the unzip/zip shell builtins over the miniz zip library. | fs | 10 | 0 |
 | `headers/abi.h` | Docstring: abi.h -- Boot-time ABI manifest gate contract. | headers | 10 | 3 |
 | `headers/acpi.h` | Docstring: ACPI platform discovery contract. | headers | 34 | 4 |
 | `headers/acpi_hw.h` | Docstring: Kernel-side ACPI platform contract (kernel/acpi_hw.c). | headers | 8 | 4 |
 | `headers/ap_stub.h` | generated from ap_stub.bin - do not edit | headers | 0 | 1 |
-| `headers/arch/arm64/cpu_ops.h` | Docstring: AArch64 CPU primitives behind architecture-neutral names. | headers_arch_arm64 | 13 | 1 |
-| `headers/arch/arm64/hal_io.h` | Docstring: AArch64 device access: register loads and stores plus barriers. | headers_arch_arm64 | 6 | 1 |
-| `headers/arch/arm64/platform.h` | Docstring: AArch64 platform services behind architecture-neutral names. | headers_arch_arm64 | 14 | 1 |
-| `headers/arch/arm64/regs.h` | Docstring: AArch64 system-register values shared by assembly and C. | headers_arch_arm64 | 23 | 5 |
-| `headers/arch/cpu_ops.h` | Docstring: CPU primitives of the architecture being compiled. | arch | 1 | 1 |
-| `headers/arch/hal_io.h` | Docstring: Device register access of the architecture being compiled. | arch | 1 | 11 |
-| `headers/arch/mmio.h` | Docstring: Device register load and store, the same on every architecture. | arch | 9 | 2 |
+| `headers/arch/arm64/cpu_ops.h` | Docstring: AArch64 CPU primitives behind architecture-neutral names. | arm64 | 13 | 1 |
+| `headers/arch/arm64/hal_io.h` | Docstring: AArch64 device access: register loads and stores plus barriers. | arm64 | 4 | 1 |
+| `headers/arch/arm64/machine.h` | Docstring: AArch64 behind the names of headers/arch/machine.h. | arm64 | 45 | 1 |
+| `headers/arch/arm64/platform.h` | Docstring: AArch64 platform services behind architecture-neutral names. | arm64 | 3 | 1 |
+| `headers/arch/arm64/regs.h` | Docstring: AArch64 system-register values shared by assembly and C. | arm64 | 23 | 3 |
+| `headers/arch/common/no_ports.h` | Docstring: Port access on a machine without a port space. | headers_arch_common | 3 | 2 |
+| `headers/arch/common/platform.h` | Docstring: Platform services every device-tree port shares. | headers_arch_common | 12 | 2 |
+| `headers/arch/cpu_ops.h` | Docstring: CPU primitives of the architecture being compiled. | arch | 1 | 2 |
+| `headers/arch/hal_io.h` | Docstring: Device register access of the architecture being compiled. | arch | 1 | 12 |
+| `headers/arch/machine.h` | Docstring: What the device-tree ports (arch/common) need to know about the | arch | 1 | 3 |
+| `headers/arch/mmio.h` | Docstring: Device register load and store, the same on every architecture. | arch | 9 | 3 |
 | `headers/arch/platform.h` | Docstring: Platform services of the architecture being compiled: text cursor, palette, installed... | arch | 1 | 1 |
 | `headers/arch/port_io.h` | Docstring: Port I/O of the architecture being compiled. | arch | 1 | 1 |
+| `headers/arch/riscv64/cpu_ops.h` | Docstring: RISC-V CPU primitives behind architecture-neutral names. | riscv64 | 14 | 1 |
+| `headers/arch/riscv64/hal_io.h` | Docstring: RISC-V device access: register loads and stores plus fences that order memory and... | riscv64 | 4 | 1 |
+| `headers/arch/riscv64/machine.h` | Docstring: RISC-V (RV64GC, Sv39) behind the names of headers/arch/machine.h. | riscv64 | 46 | 1 |
+| `headers/arch/riscv64/platform.h` | Docstring: RISC-V platform services behind architecture-neutral names. | riscv64 | 3 | 1 |
+| `headers/arch/riscv64/regs.h` | Docstring: RISC-V register values shared by assembly and C. | riscv64 | 29 | 2 |
 | `headers/arch/x86/boot/bootdefs.h` | centralized configuration for the MiniOS two-stage boot path. | headers_arch_x86_boot | 180 | 17 |
 | `headers/arch/x86/boot/uefi_tramp.h` | Docstring: uefi_tramp.h -- the x86 half of the UEFI loader: the jump into | headers_arch_x86_boot | 8 | 1 |
-| `headers/arch/x86/cpu_ops.h` | Docstring: x86 CPU primitives behind architecture-neutral names. | x86 | 15 | 1 |
+| `headers/arch/x86/cpu_ops.h` | Docstring: x86 CPU primitives behind architecture-neutral names. | x86 | 16 | 1 |
 | `headers/arch/x86/cpu_setup.h` | per-CPU control-register setup shared by the BSP (kmain) | x86 | 3 | 2 |
 | `headers/arch/x86/hal_io.h` | Docstring: x86 port I/O hardware abstraction contract. | x86 | 30 | 6 |
 | `headers/arch/x86/mmu_ops.h` | Docstring: x86 MMU primitives behind architecture-neutral names. | x86 | 6 | 2 |
@@ -104,7 +118,7 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `headers/drivers/mouse.h` | Docstring: mouse.h -- boundary of the PS/2 mouse device driver | headers_drivers | 4 | 2 |
 | `headers/drivers/nvme.h` | nvme_read_sectors: Docstring: Any count is accepted and split into device commands. | headers_drivers | 9 | 4 |
 | `headers/drivers/pci.h` | Docstring: drivers/pci.h -- PCI configuration-space access. | headers_drivers | 55 | 9 |
-| `headers/drivers/ps2_regs.h` | Docstring: Register, command and packet constants of the PS/2 controller | headers_drivers | 34 | 2 |
+| `headers/drivers/ps2_regs.h` | Docstring: Register, command and packet constants of the PS/2 controller | headers_drivers | 34 | 3 |
 | `headers/drivers/usbblk.h` | Docstring: drivers/usbblk.h -- boundary of the USB mass-storage driver. | headers_drivers | 13 | 6 |
 | `headers/drivers/usbhid.h` | Docstring: drivers/usbhid.h -- boundary of the USB HID boot-protocol driver. | headers_drivers | 33 | 6 |
 | `headers/drivers/virtio_blk.h` | Docstring: drivers/virtio_blk.h -- virtio-blk boundary. | headers_drivers | 7 | 5 |
@@ -112,58 +126,62 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `headers/drivers/virtio_net.h` | Docstring: drivers/virtio_net.h -- virtio-net boundary. | headers_drivers | 9 | 4 |
 | `headers/drivers/xhci.h` | Docstring: drivers/xhci.h -- boundary of the xHCI host controller driver. | headers_drivers | 51 | 9 |
 | `headers/editor.h` | the built-in line editor contract. | headers | 2 | 2 |
+| `headers/exec_image.h` | Docstring: exec_image.h -- the image half of execve (kernel/exec_image.c, | headers | 8 | 2 |
 | `headers/ext4.h` | Read-only ext4 loopback/device driver. | headers | 16 | 4 |
 | `headers/fat32.h` | Read-only FAT32 loopback driver over ramdisk/MiniFS images. | headers | 16 | 4 |
-| `headers/fdt.h` | Docstring: Flattened device tree reader (drivers/fdt.c). | headers | 6 | 6 |
+| `headers/fdt.h` | Docstring: Flattened device tree reader (drivers/fdt.c). | headers | 7 | 8 |
 | `headers/fsimg.h` | One image backend for read-only filesystem drivers. | headers | 6 | 5 |
 | `headers/futex.h` | Docstring: futex.h -- Fast userspace mutex sleep/wake contract. | headers | 28 | 5 |
 | `headers/httpd.h` | Docstring: httpd.h -- Minimal static HTTP/1.0 server contract. | headers | 10 | 2 |
 | `headers/ide.h` | IDE/ATA PIO driver for MiniOS. | headers | 35 | 7 |
-| `headers/kernel.h` | The user-window memory layout (load base, stack, brk cap, graphics | headers | 428 | 4 |
+| `headers/kernel.h` | The user-window memory layout (load base, stack, brk cap, graphics | headers | 450 | 6 |
 | `headers/kernel/console_in.h` | Docstring: console_in.h -- boundary of the console input device | headers_kernel | 12 | 4 |
 | `headers/kernel/vga_cursor.h` | Docstring: vga_cursor.h -- boundary of the pointer sprite layer | headers_kernel | 10 | 2 |
-| `headers/ksignal.h` | Docstring: ksignal.h -- Linux x86-64 signal ABI and pure helpers. | headers | 114 | 6 |
-| `headers/ktime.h` | pure time-conversion helpers shared by the kernel clock | headers | 3 | 8 |
+| `headers/ksignal.h` | Docstring: ksignal.h -- Linux x86-64 signal ABI and pure helpers. | headers | 120 | 8 |
+| `headers/ktime.h` | pure time-conversion helpers shared by the kernel clock | headers | 3 | 9 |
 | `headers/ldso.h` | Docstring: headers/ldso.h -- minimal dynamic-linking (T8 ld.so) contract. | headers | 45 | 5 |
 | `headers/leakcheck.h` | Docstring: allocation tracker for MiniOS, STB leakcheck lineage. | headers | 24 | 3 |
 | `headers/lz4_kernel.h` | - | headers | 4 | 4 |
 | `headers/minifetch.h` | Docstring: minifetch.h -- neofetch-style system screen contract. | headers | 2 | 2 |
-| `headers/minifs.h` | MiniFS: a minimal Unix-like filesystem for MiniOS. | headers | 84 | 20 |
-| `headers/net.h` | net_counters: net_connect / socket fds are NET_FD_BASE + index for Linux syscalls and *... | headers | 115 | 18 |
+| `headers/minifs.h` | MiniFS: a minimal Unix-like filesystem for MiniOS. | headers | 86 | 21 |
+| `headers/net.h` | net_counters: net_connect / socket fds are NET_FD_BASE + index for Linux syscalls and *... | headers | 122 | 18 |
 | `headers/net/net_config.h` | Docstring: net_config.h - this machine's IPv4 configuration | headers_net | 16 | 6 |
 | `headers/net/rtl8139.h` | rtl_present: rtl8139 NIC driver interface. | headers_net | 8 | 2 |
 | `headers/panic.h` | Docstring: panic.h -- Kernel panic backtrace contract (header-only). | headers | 5 | 2 |
 | `headers/pcache.h` | Docstring: pcache.h -- page cache for MiniFS, slice 1 (store only). | headers | 17 | 10 |
 | `headers/pcm2.h` | low-latency PCM audio path over SB16 single-cycle DMA. | headers | 21 | 6 |
 | `headers/pcm_ring.h` | single-producer/single-consumer byte ring for PCM audio. | headers | 7 | 2 |
-| `headers/pcspk.h` | - | headers | 9 | 4 |
+| `headers/pcspk.h` | - | headers | 11 | 5 |
 | `headers/percpu_rq.h` | Docstring: percpu_rq.h -- Per-CPU runqueues with work stealing. | headers | 15 | 5 |
-| `headers/perm.h` | Docstring: perm.h -- Unix permission bits, checked once. | headers | 11 | 7 |
+| `headers/perm.h` | Docstring: perm.h -- Unix permission bits, checked once. | headers | 11 | 8 |
 | `headers/pipe.h` | Docstring: pipe.h -- Kernel pipe ring contract (header-only). | headers | 17 | 4 |
-| `headers/proc_sec.h` | Docstring: proc_sec.h -- per-process security state behind the Linux | headers | 12 | 9 |
+| `headers/pledge.h` | Docstring: pledge.h -- the native sandbox: promises and unveiled paths | headers | 15 | 8 |
+| `headers/pledge_calls.h` | Docstring: pledge_calls.h -- which promise each system call needs, for the | headers | 25 | 1 |
+| `headers/proc_sec.h` | Docstring: proc_sec.h -- per-process security state behind the Linux | headers | 15 | 10 |
+| `headers/procfs.h` | Docstring: procfs.h -- the read-only /proc files (fs/procfs.c, | headers | 6 | 3 |
 | `headers/pty.h` | Docstring: Pseudo-terminal pair contract (/dev/ptmx, /dev/pts/N), the | headers | 20 | 5 |
 | `headers/qga.h` | - | headers | 29 | 1 |
 | `headers/randmix.h` | entropy mixer for getrandom (318). | headers | 2 | 4 |
 | `headers/rcu.h` | Docstring: rcu.h -- Read-copy-update, lite epoch edition. | headers | 17 | 4 |
 | `headers/rtc.h` | rtc_days_from_civil: Days since 1970-01-01 for a civil date (Howard Hinnant's algorithm, pure... | headers | 7 | 8 |
-| `headers/sanitize.h` | Docstring: sanitize.h -- Single choke point for syscall argument checks. | headers | 5 | 10 |
+| `headers/sanitize.h` | Docstring: sanitize.h -- Single choke point for syscall argument checks. | headers | 5 | 11 |
 | `headers/sb16.h` | Sound Blaster 16 DMA audio driver contract. | headers | 28 | 7 |
-| `headers/sched.h` | Forward: full view lives in kernel.h (needs KFILE first); the PCB | headers | 187 | 41 |
-| `headers/seccomp_bpf.h` | Docstring: seccomp_bpf.h -- classic BPF checker and interpreter for | headers | 59 | 3 |
+| `headers/sched.h` | Forward: full view lives in kernel.h (needs KFILE first); the PCB | headers | 211 | 49 |
+| `headers/seccomp_bpf.h` | Docstring: seccomp_bpf.h -- classic BPF checker and interpreter for | headers | 60 | 3 |
 | `headers/select_map.h` | Docstring: select_map.h -- fd_set <-> pollfd translation for select(2). | headers | 16 | 3 |
 | `headers/settings.h` | Docstring: settings.h - system settings, live and persistent. | headers | 15 | 11 |
 | `headers/settings_model.h` | Docstring: settings_model.h - pure rules of the system settings. | headers | 22 | 6 |
 | `headers/shell.h` | shared shell constants and the line reader/parser reused by | headers | 9 | 3 |
 | `headers/sign.h` | Docstring: sign.h -- MiniOS binary signing contract. | headers | 14 | 3 |
 | `headers/smp.h` | SMP bring-up: wake the application processors (APs) via the LAPIC INIT/SIPI | headers | 12 | 5 |
-| `headers/spawn.h` | Docstring: Scalar shared-window view saved across a child run. | headers | 10 | 7 |
+| `headers/spawn.h` | Docstring: Scalar shared-window view saved across a child run. | headers | 10 | 8 |
 | `headers/spinlock.h` | Lightweight spinlock for MiniOS kernel. | headers | 19 | 9 |
 | `headers/startmenu.h` | Docstring: startmenu.h -- the desktop's start menu (docs/spec/desktop.md, "Start menu"). | headers | 12 | 4 |
 | `headers/startmenu_model.h` | Docstring: startmenu_model.h -- the start menu without pixels | headers | 26 | 2 |
 | `headers/sync.h` | Blocking synchronization primitives (roadmap Phase 3.1). | headers | 38 | 8 |
 | `headers/syscall_asm.h` | numeric contract for arch/x86/syscall_entry.S. | headers | 13 | 2 |
-| `headers/syscalls_desktop.h` | Docstring: Desktop system calls shared by the architectures | headers | 23 | 4 |
-| `headers/syscalls_proc.h` | process-management syscall handlers shared with the | headers | 25 | 3 |
+| `headers/syscalls_desktop.h` | Docstring: Desktop system calls shared by the architectures | headers | 23 | 5 |
+| `headers/syscalls_proc.h` | process-management syscall handlers shared with the | headers | 28 | 4 |
 | `headers/tick.h` | Docstring: Tick listener bus contract. | headers | 16 | 3 |
 | `headers/tlb.h` | cross-CPU TLB shootdown (docs/spec/smp-sched.md, "TLB shootdown"). | headers | 7 | 6 |
 | `headers/tls.h` | tls_free_fd: Kernel built without the TLS engine (net/tls*.c unlinked): no session can ever... | headers | 73 | 6 |
@@ -175,7 +193,7 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `headers/vga_fx.h` | Docstring: DOOM-melt desktop effect contract for MiniOS. | headers | 25 | 3 |
 | `headers/vma.h` | vma_ctx_t: Per-process VMA context (multitask foundation): every non-CLONE_VM process owns its... | headers | 26 | 8 |
 | `headers/wm_blur.h` | Docstring: Frosted-glass box blur for the MiniOS desktop. | headers | 12 | 2 |
-| `headers/wm_chrome.h` | Docstring: Window chrome pixel math for the MiniOS desktop. | headers | 15 | 3 |
+| `headers/wm_chrome.h` | Docstring: Window chrome pixel math for the MiniOS desktop. | headers | 19 | 3 |
 | `headers/wm_dock.h` | Docstring: Dock magnification math for the MiniOS desktop. | headers | 13 | 2 |
 | `headers/wm_events.h` | Docstring: Window event contract for the MiniOS desktop. | headers | 39 | 3 |
 | `headers/wm_focus.h` | Docstring: Focus manager contract for the MiniOS desktop. | headers | 5 | 2 |
@@ -197,18 +215,19 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `kernel/console.c` | Execution-context output: text console, capture, libc names. | kernel | 33 | 0 |
 | `kernel/console_in.c` | Docstring: Console input device (kernel/console_in.c). | kernel | 33 | 0 |
 | `kernel/cred.c` | Docstring: cred.c -- Unix credential transitions shared by the syscall | kernel | 14 | 0 |
-| `kernel/cvm_host.c` | kout_sink: Output sink for kformat: a stream (FILE*) or a bounded buffer. | kernel | 45 | 0 |
+| `kernel/cvm_host.c` | kout_sink: Output sink for kformat: a stream (FILE*) or a bounded buffer. | kernel | 70 | 0 |
 | `kernel/ed25519.c` | Docstring: kernel/ed25519.c -- Ed25519 signature verification. | kernel | 36 | 0 |
 | `kernel/editor.c` | edit_list: List a (possibly empty) range [start, end], both 1-based inclusive. | kernel | 22 | 0 |
 | `kernel/exec.c` | Process execution: setjmp/longjmp, k_exec_user, k_run_rel, kexit. | kernel | 10 | 0 |
+| `kernel/exec_image.c` | Docstring: exec_image.c -- program windows shared between processes. | kernel | 18 | 0 |
 | `kernel/futex.c` | Docstring: kernel/futex.c -- Kernel side of the futex contract. | kernel | 10 | 0 |
 | `kernel/kfd_io.c` | Docstring: Linux read, write and poll on an open description, for every | kernel | 4 | 0 |
 | `kernel/klog.c` | Structured kernel logging with levels and subsystems. | kernel | 6 | 0 |
 | `kernel/ldso_parse.c` | Docstring: kernel/ldso_parse.c -- pure dynamic-table parsing (T8 ld.so). | kernel | 20 | 1 |
-| `kernel/loader.c` | ldso_read_file: Read a whole library file by DT_NEEDED name: exact path first, then the... | kernel | 60 | 0 |
+| `kernel/loader.c` | ldso_read_file: Read a whole library file by DT_NEEDED name: exact path first, then the... | kernel | 63 | 0 |
 | `kernel/lz4_kernel.c` | - | kernel | 10 | 0 |
 | `kernel/minifetch.c` | Docstring: kernel/minifetch.c -- neofetch-style system screen. | kernel | 6 | 0 |
-| `kernel/mm.c` | kallocator_init: Build the heap over [HEAP_BASE, HEAP_BASE + kheap_size): the layout maximum... | kernel | 10 | 0 |
+| `kernel/mm.c` | kallocator_init: Build the heap over [HEAP_BASE, HEAP_BASE + kheap_size): the layout maximum... | kernel | 33 | 0 |
 | `kernel/mm/cow.c` | Docstring: kernel/mm/cow.c -- Copy-on-write fork support. | mm | 28 | 0 |
 | `kernel/mm/paging.c` | Page table management for the user window and per-process KPTI. | mm | 35 | 0 |
 | `kernel/mm/swap.c` | Swap-out/swap-in for the user window (LZ4-compressed disk swap). | mm | 19 | 0 |
@@ -216,27 +235,28 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `kernel/panic.c` | Docstring: kernel/panic.c -- Kernel panic screen. | kernel | 4 | 0 |
 | `kernel/percpu_rq.c` | Docstring: kernel/percpu_rq.c -- Per-CPU runqueue hints and stealing. | kernel | 9 | 0 |
 | `kernel/perm.c` | Docstring: perm.c -- Unix permission decision shared by the VFS and the | kernel | 3 | 0 |
+| `kernel/pledge.c` | Docstring: pledge.c -- promises and unveiled paths (headers/pledge.h, | kernel | 64 | 0 |
 | `kernel/printf.c` | - | kernel | 10 | 0 |
-| `kernel/proc_sec.c` | Docstring: proc_sec.c -- per-process security state: the Linux seccomp | kernel | 49 | 0 |
+| `kernel/proc_sec.c` | Docstring: proc_sec.c -- per-process security state: the Linux seccomp | kernel | 61 | 0 |
 | `kernel/pty.c` | Docstring: kernel/pty.c -- pseudo-terminal pairs (/dev/ptmx, /dev/pts/N). | kernel | 30 | 0 |
 | `kernel/rcu.c` | Docstring: kernel/rcu.c -- Epoch grace periods over scheduler ticks. | kernel | 14 | 0 |
 | `kernel/redirect.c` | - | kernel | 5 | 0 |
-| `kernel/sched.c` | trap_frame_t: 1 when cpu's idle context runs on the kernel tables (the `smp` builtin * reports... | kernel | 143 | 0 |
+| `kernel/sched.c` | trap_frame_t: 1 when cpu's idle context runs on the kernel tables (the `smp` builtin * reports... | kernel | 165 | 0 |
 | `kernel/scrollback.c` | Console scrollback ring buffer. | kernel | 8 | 0 |
 | `kernel/seccomp_bpf.c` | Docstring: seccomp_bpf.c -- classic BPF checker and interpreter for Linux | kernel | 12 | 0 |
-| `kernel/select.c` | Docstring: select(2) and pselect6(2) over net_sys_poll, for every port. | kernel | 8 | 11 |
-| `kernel/serial.c` | COM1 16550 UART driver. | kernel | 9 | 0 |
+| `kernel/select.c` | Docstring: select(2) and pselect6(2) over net_sys_poll, for every port. | kernel | 46 | 11 |
+| `kernel/serial.c` | COM1 16550 UART driver. | kernel | 13 | 0 |
 | `kernel/settings.c` | Docstring: settings.c - live system settings (docs/spec/desktop.md). | kernel | 48 | 0 |
 | `kernel/shell.c` | ShellRunDir: Runnable-file lookup: a bare name is mapped to a toolchain directory by its suffix... | kernel | 104 | 0 |
-| `kernel/signal.c` | Docstring: signal.c -- per-process signal state and Linux ABI delivery. | kernel | 25 | 3 |
+| `kernel/signal.c` | Docstring: signal.c -- per-process signal state and Linux ABI delivery. | kernel | 29 | 6 |
 | `kernel/spawn.c` | Docstring: Save the caller shared-window view into ctx. | kernel | 10 | 0 |
 | `kernel/startmenu.c` | Docstring: startmenu.c -- draws and drives the start menu | kernel | 31 | 0 |
 | `kernel/string.c` | Kernel string and memory functions. | kernel | 21 | 0 |
 | `kernel/symtab.c` | - | kernel | 7 | 0 |
 | `kernel/sync.c` | Blocking synchronization primitives (roadmap Phase 3.1). | kernel | 28 | 0 |
-| `kernel/syscalls.c` | Linux x86-64 syscall dispatcher and SYS_SPAWN. | kernel | 252 | 0 |
+| `kernel/syscalls.c` | Linux x86-64 syscall dispatcher and SYS_SPAWN. | kernel | 318 | 0 |
 | `kernel/syscalls_desktop.c` | Docstring: Native system calls of a desktop program: display, keyboard, | kernel | 26 | 0 |
-| `kernel/syscalls_proc.c` | Process-management syscall handlers. | kernel | 29 | 0 |
+| `kernel/syscalls_proc.c` | Process-management syscall handlers. | kernel | 38 | 0 |
 | `kernel/tick.c` | Docstring: Tick listener bus implementation. | kernel | 11 | 0 |
 | `kernel/time.c` | ktime_us: Microsecond resolution over the same calibrated ratio (Phase 0.2/0.3: clock_gettime... | kernel | 4 | 0 |
 | `kernel/tty.c` | - | kernel | 14 | 0 |
@@ -251,14 +271,12 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `mcp/minios_mcp.py` | MiniOS MCP bridge. | mcp | 51 | 0 |
 | `mcp/mutate_mcp.sh` | Mutation testing for the MiniOS MCP bridge. | mcp | 1 | 0 |
 | `mcp/test_minios_mcp.py` | Unit and BDD suite for the MiniOS MCP bridge. | mcp | 107 | 0 |
-| `net/net.c` | MiniOS network stack: virtio-net preferred, rtl8139 fallback, under | net | 184 | 0 |
+| `net/net.c` | MiniOS network stack: virtio-net preferred, rtl8139 fallback, under | net | 191 | 0 |
 | `net/net_config.c` | Docstring: net_config.c - IPv4 configuration over DHCP. | net | 27 | 0 |
 | `net/rtl8139.c` | outl_port: Byte/word port I/O comes from kernel.h (outb/inb/outw/inw, same asm). * Only the... | net | 29 | 0 |
 | `net/tls.c` | TLS 1.2 client sessions for MiniOS. | net | 27 | 0 |
 | `net/tls_crypto.c` | the crypto behind the kernel TLS 1.2 client. | net | 78 | 0 |
 | `net/tls_x509.c` | minimal X.509 DER parsing and chain verification. | net | 23 | 0 |
-| `progs/arm64/a64proc.c` | Docstring: Self test of processes and threads for the AArch64 port, built | progs_arm64 | 22 | 0 |
-| `progs/arm64/a64test.c` | Docstring: a64test -- checks the arm64 program environment from inside | progs_arm64 | 45 | 0 |
 | `progs/asm/aes.s` | - | asm | 30 | 0 |
 | `progs/asm/cp.s` | - | asm | 2 | 0 |
 | `progs/asm/cvmfmt.s` | - | asm | 4 | 0 |
@@ -279,6 +297,9 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `progs/asm/uniq.s` | - | asm | 3 | 0 |
 | `progs/asm/w1.s` | - | asm | 2 | 0 |
 | `progs/asm/wc.s` | - | asm | 5 | 0 |
+| `progs/bsdsec.h` | Docstring: bsdsec.h -- pledge(2) and unveil(2) for C programs | progs | 3 | 5 |
+| `progs/bx3dedit/bx3dedit.c` | BX3D tile-map editor for MiniOS. | misc | 58 | 0 |
+| `progs/bxplay/bxplay.c` | live BX3D map player for the BXM1 text grids (ring 3, ELF). | misc | 74 | 0 |
 | `progs/doomedit/doomedit.c` | tile map editor that builds playable Doom PWADs. | misc | 108 | 0 |
 | `progs/doomgeneric/am_map.c` | Copyright(C) 1993-1996 Id Software, Inc. | doomgeneric | 87 | 0 |
 | `progs/doomgeneric/am_map.h` | Copyright(C) 1993-1996 Id Software, Inc. | doomgeneric | 8 | 5 |
@@ -473,28 +494,7 @@ Pages: [INDEX.md](INDEX.md), [INDEX_p2.md](INDEX_p2.md)
 | `progs/freedomui/freedomui_minios.c` | freedomui_minios - Real FreeDom browser on MiniOS, DOOM/Q2G pattern. | freedomui | 62 | 1 |
 | `progs/freedomui/gpu_unavailable.c` | FreeDom GPU executor entry points for a build without | freedomui | 2 | 0 |
 | `progs/freedomui/media_unavailable.c` | FreeDom media decoder entry points for a build | freedomui | 2 | 0 |
-| `progs/freedomui/platform_minios.c` | MiniOS implementation of FreeDom's gui/platform.h. | freedomui | 53 | 0 |
+| `progs/freedomui/platform_minios.c` | MiniOS implementation of FreeDom's gui/platform.h. | freedomui | 54 | 0 |
 | `progs/freedomui/ps2_keymap.c` | pure PS/2 set 1 scancode to keysym translator (US layout). | freedomui | 82 | 0 |
-| `progs/freedomui/ps2_keymap.h` | pure PS/2 set 1 scancode to keysym translator (US layout). | freedomui | 13 | 4 |
-| `progs/freedomui/wasm_call_arm64.S` | Docstring: void invokeNative(func, argv, stack_args): call a C function on | freedomui | 1 | 0 |
-| `progs/lisp/lisp.c` | Node: Runtime value node with one payload per type. | lisp | 105 | 0 |
-| `progs/lisp/tin.c` | - | lisp | 1 | 0 |
-| `progs/lua/lua_main.c` | - | lua | 7 | 0 |
-| `progs/lua/minios.c` | msys5: minios.run(path[,args][,redirect]) -> run a program via SYS_SPAWN (215)  #include "lua.h"... | lua | 17 | 4 |
-| `progs/micropython/variants/minios/lib/__init__.py` | MiniOS frozen library package. | lib | 0 | 0 |
-| `progs/micropython/variants/minios/lib/hello.py` | frozen demo: runs at import time as a smoke test. | lib | 0 | 0 |
-| `progs/micropython/variants/minios/lib/mip.py` | MiniOS package installer (frozen module). | lib | 15 | 1 |
-| `progs/micropython/variants/minios/manifest.py` | frozen modules for the MiniOS MicroPython variant. | minios | 0 | 0 |
-| `progs/micropython/variants/minios/minios_module.c` | msys5: by the unix port wildcard rule on VARIANT_DIR .c files.  #include "py/runtime.h" #include... | minios | 21 | 0 |
-| `progs/micropython/variants/minios/mpconfigvariant.h` | - | minios | 46 | 0 |
-| `progs/minicraft/minicraft.c` | Minecraft-like voxel walker for MiniOS (ring 3, static ELF). | misc | 237 | 0 |
-| `progs/minios_abi.h` | Single source of truth for the MiniOS user-kernel ABI. | progs | 174 | 33 |
-| `progs/minios_call.h` | Docstring: Native MiniOS system calls (progs/minios_abi.h) from a ring-3 | progs | 8 | 13 |
-| `progs/minios_png.h` | Docstring: shared ring-3 PNG helpers for MiniOS apps (progs/minios_png.h). | progs | 21 | 3 |
-| `progs/nk_palette.h` | one shared hybrid palette for every NK-window app. | progs | 9 | 5 |
-| `progs/nuklear/cvm_emit.c` | — node-graph to CVM bytecode compiler. | nuklear | 56 | 0 |
-| `progs/nuklear/cvm_emit.h` | — node-graph compiler for CVM (cvm2 module format v2). | nuklear | 6 | 2 |
-| `progs/nuklear/font8x8.c` | font8x8 - shared 8x8 bitmap font for MiniOS ring-3 graphics programs. | nuklear | 1 | 0 |
-| `progs/nuklear/node_editor.c` | — visual low-code editor that compiles to CVM bytecode. | nuklear | 34 | 0 |
 
 Next: [INDEX_p2.md](INDEX_p2.md)

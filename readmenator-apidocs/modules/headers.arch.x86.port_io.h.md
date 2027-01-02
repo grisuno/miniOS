@@ -60,7 +60,7 @@ static inline void outb(unsigned short port, unsigned char val)
 | `port` | `unsigned short` |  |  |
 | `val` | `unsigned char` |  |  |
 
-*Called by:* [`pcspk_init`](drivers.pcspk.c.md#pcspk_init), [`pcspk_off`](drivers.pcspk.c.md#pcspk_off), [`pcspk_tone`](drivers.pcspk.c.md#pcspk_tone), [`RTC_UPDATE_WAIT`](drivers.rtc.c.md#rtc_update_wait), [`arch_palette_read`](headers.arch.x86.platform.h.md#arch_palette_read), [`arch_palette_write`](headers.arch.x86.platform.h.md#arch_palette_write), [`arch_ram_top`](headers.arch.x86.platform.h.md#arch_ram_top), [`arch_text_cursor_move`](headers.arch.x86.platform.h.md#arch_text_cursor_move), [`arch_text_cursor_show`](headers.arch.x86.platform.h.md#arch_text_cursor_show), [`__attribute__`](kernel.c.md#__attribute__), [`acpi_reset`](kernel.acpi_hw.c.md#acpi_reset), [`platform_reboot`](kernel.acpi_hw.c.md#platform_reboot) and 3 more
+*Called by:* [`pcspk_tone`](drivers.pcspk.c.md#pcspk_tone), [`RTC_UPDATE_WAIT`](drivers.rtc.c.md#rtc_update_wait), [`arch_palette_read`](headers.arch.x86.platform.h.md#arch_palette_read), [`arch_palette_write`](headers.arch.x86.platform.h.md#arch_palette_write), [`arch_ram_top`](headers.arch.x86.platform.h.md#arch_ram_top), [`arch_text_cursor_move`](headers.arch.x86.platform.h.md#arch_text_cursor_move), [`arch_text_cursor_show`](headers.arch.x86.platform.h.md#arch_text_cursor_show), [`__attribute__`](kernel.c.md#__attribute__), [`acpi_reset`](kernel.acpi_hw.c.md#acpi_reset), [`platform_reboot`](kernel.acpi_hw.c.md#platform_reboot), [`SERIAL_IER_RX`](kernel.serial.c.md#serial_ier_rx), [`qga_init`](qga.c.md#qga_init)
 
 ---
 
@@ -82,7 +82,7 @@ static inline unsigned char inb(unsigned short port)
 
 **Returns:** `unsigned char`
 
-*Called by:* [`pcm2_irq`](drivers.pcm2.c.md#pcm2_irq), [`pcspk_init`](drivers.pcspk.c.md#pcspk_init), [`pcspk_off`](drivers.pcspk.c.md#pcspk_off), [`pcspk_tone`](drivers.pcspk.c.md#pcspk_tone), [`RTC_UPDATE_WAIT`](drivers.rtc.c.md#rtc_update_wait), [`sb16_irq`](drivers.sb16.c.md#sb16_irq), [`arch_palette_read`](headers.arch.x86.platform.h.md#arch_palette_read), [`arch_ram_top`](headers.arch.x86.platform.h.md#arch_ram_top), [`arch_text_cursor_show`](headers.arch.x86.platform.h.md#arch_text_cursor_show), [`waits`](#waits), [`platform_reboot`](kernel.acpi_hw.c.md#platform_reboot), [`serial_getc`](kernel.serial.c.md#serial_getc) and 1 more
+*Called by:* [`pcm2_irq`](drivers.pcm2.c.md#pcm2_irq), [`RTC_UPDATE_WAIT`](drivers.rtc.c.md#rtc_update_wait), [`sb16_irq`](drivers.sb16.c.md#sb16_irq), [`arch_palette_read`](headers.arch.x86.platform.h.md#arch_palette_read), [`arch_ram_top`](headers.arch.x86.platform.h.md#arch_ram_top), [`arch_text_cursor_show`](headers.arch.x86.platform.h.md#arch_text_cursor_show), [`waits`](#waits), [`platform_reboot`](kernel.acpi_hw.c.md#platform_reboot), [`serial_getc`](kernel.serial.c.md#serial_getc), [`qga_poll`](qga.c.md#qga_poll)
 
 ---
 

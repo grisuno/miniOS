@@ -567,7 +567,7 @@ $(OBJ_DIR)/cvm.o: $(CVM_DIR)/cvm.c $(CVM_DIR)/cvm.h kernel/cvm_host.c kernel.h \
 	      -o $(OBJ_DIR)/cvm_core.o $(CVM_DIR)/cvm.c
 	$(CC) -c -ffreestanding -nostdlib -D_GNU_SOURCE -DCVM_NO_MAIN -DCVM_JIT \
 	      -DCVM_FREESTANDING -m64 -mno-red-zone \
-	      -fno-pic -Os -I$(CVM_DIR) \
+	      -fno-pic -Os -I. -Iheaders -I$(CVM_DIR) -I$(PROGS_DIR) \
 	      -o $(OBJ_DIR)/cvm_host.o kernel/cvm_host.c
 	$(CC) -c -ffreestanding -nostdlib -D_GNU_SOURCE -DCVM_NO_MAIN -DCVM_JIT \
 	      -DCVM_FREESTANDING -m64 -mno-red-zone \
@@ -618,6 +618,51 @@ $(CVMOD_DIR)/cvmfmt.cvm: $(ASM_DIR)/cvmfmt.s $(LD_TOOL) | $(CVMOD_DIR)
 
 $(CVMOD_DIR)/minigcc.cvm: $(TOOLS_DIR)/g2.s $(LD_TOOL) | $(CVMOD_DIR)
 	$(LD_TOOL) -f cvm -o $@ $<
+
+# ── BX3D pre-rendered tile-view games (miniGCC -> ld -f cvm) ──────
+# Sources and packs ship on MiniFS too, so the same compile/link/run
+# pipeline works from inside the OS with objects/minigcc.o and ld.o.
+BX3D_PACKS = $(PROGS_DIR)/bx3d_ride.bx3d $(PROGS_DIR)/bx3d_trench.bx3d \
+             $(PROGS_DIR)/bx3d_bob.bx3d $(PROGS_DIR)/bx3d_level.bx3d \
+             $(PROGS_DIR)/bx3d_test.bx3d
+BX3D_CVMS  = $(CVMOD_DIR)/ride.cvm $(CVMOD_DIR)/trench.cvm \
+             $(CVMOD_DIR)/bob.cvm $(CVMOD_DIR)/bxexplore.cvm \
+             $(CVMOD_DIR)/bx3d_probe.cvm
+BX3D_SRCS  = $(SRC_DIR)/bx3d.h $(SRC_DIR)/bxfont.h $(SRC_DIR)/bobmap.h \
+             $(SRC_DIR)/ride.c $(SRC_DIR)/trench.c $(SRC_DIR)/bob.c \
+             $(SRC_DIR)/bxexplore.c $(SRC_DIR)/bx3d_probe.c
+
+$(TOOLS_DIR)/bx3d_ride.s: $(SRC_DIR)/ride.c $(SRC_DIR)/bx3d.h $(SRC_DIR)/bxfont.h | $(TOOLS_DIR)
+	$(MINIGCC_BIN) $< > $@.tmp && mv $@.tmp $@
+
+$(CVMOD_DIR)/ride.cvm: $(TOOLS_DIR)/bx3d_ride.s $(LD_TOOL) | $(CVMOD_DIR)
+	$(LD_TOOL) -f cvm -o $@ $<
+
+$(TOOLS_DIR)/bx3d_trench.s: $(SRC_DIR)/trench.c $(SRC_DIR)/bx3d.h $(SRC_DIR)/bxfont.h | $(TOOLS_DIR)
+	$(MINIGCC_BIN) $< > $@.tmp && mv $@.tmp $@
+
+$(CVMOD_DIR)/trench.cvm: $(TOOLS_DIR)/bx3d_trench.s $(LD_TOOL) | $(CVMOD_DIR)
+	$(LD_TOOL) -f cvm -o $@ $<
+
+$(TOOLS_DIR)/bx3d_bob.s: $(SRC_DIR)/bob.c $(SRC_DIR)/bx3d.h $(SRC_DIR)/bxfont.h $(SRC_DIR)/bobmap.h | $(TOOLS_DIR)
+	$(MINIGCC_BIN) $< > $@.tmp && mv $@.tmp $@
+
+$(CVMOD_DIR)/bob.cvm: $(TOOLS_DIR)/bx3d_bob.s $(LD_TOOL) | $(CVMOD_DIR)
+	$(LD_TOOL) -f cvm -o $@ $<
+
+$(TOOLS_DIR)/bx3d_explore.s: $(SRC_DIR)/bxexplore.c $(SRC_DIR)/bx3d.h $(SRC_DIR)/bxfont.h | $(TOOLS_DIR)
+	$(MINIGCC_BIN) $< > $@.tmp && mv $@.tmp $@
+
+$(CVMOD_DIR)/bxexplore.cvm: $(TOOLS_DIR)/bx3d_explore.s $(LD_TOOL) | $(CVMOD_DIR)
+	$(LD_TOOL) -f cvm -o $@ $<
+
+$(TOOLS_DIR)/bx3d_probe.s: $(SRC_DIR)/bx3d_probe.c $(SRC_DIR)/bx3d.h $(SRC_DIR)/bxfont.h | $(TOOLS_DIR)
+	$(MINIGCC_BIN) $< > $@.tmp && mv $@.tmp $@
+
+$(CVMOD_DIR)/bx3d_probe.cvm: $(TOOLS_DIR)/bx3d_probe.s $(LD_TOOL) | $(CVMOD_DIR)
+	$(LD_TOOL) -f cvm -o $@ $<
+
+bx3d-cvms: $(BX3D_CVMS)
 
 $(TOOLS_DIR)/ld.s: $(LD_DIR)/ld.c $(MINIGCC_BIN)
 	$(MINIGCC_BIN) $< > $@.tmp && mv $@.tmp $@
@@ -1313,6 +1358,23 @@ $(BIN_DIR)/doomedit.elf: $(DOOMEDIT_SRCS) $(PROGS_DIR)/minios_call.h $(NUKLEAR_D
 $(BIN_DIR)/doomedit: $(BIN_DIR)/doomedit.elf
 	cp $< $@
 
+# ── bx3dedit (BX3D BXM1 tile-map editor) ───────────────────────────────
+# DoomEdit-style Nuklear editor for the BX3D tile engine: paints the grid
+# consumed by tools/bx3d_tilegen.py, validates it with the compiler rules,
+# shows a DDA preview and saves /saves/bmapN.txt. Static ring-3, MiniFS.
+BX3DEDIT_SRCS = $(NUKLEAR_PLATFORM) \
+                $(PROGS_DIR)/bx3dedit/bx3dedit.c
+
+$(BIN_DIR)/bx3dedit.elf: $(BX3DEDIT_SRCS) $(PROGS_DIR)/minios_call.h $(NUKLEAR_DIR)/nuklear.h $(PROGS_DIR)/minios_abi.h $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h $(PROGS_DIR)/wl/wl_mbox.h
+	$(CC) -static -no-pie -std=c99 -O2 -Wno-unused-result \
+	      -I$(NUKLEAR_DIR) -I$(PROGS_DIR)/nuklear -I$(PROGS_DIR) \
+	      -o $@ $(BX3DEDIT_SRCS) -lm
+	chmod +x $@
+
+# Bare-name alias so `bx3dedit` works without the .elf suffix.
+$(BIN_DIR)/bx3dedit: $(BIN_DIR)/bx3dedit.elf
+	cp $< $@
+
 # ── wlcomp (Wayland-mini ring-3 compositor, ADR-0024) ────────────────
 # Header-only wl_mini.h plus thin wlcomp.c: max 8 surfaces, focus
 # z-order, presents through GFX_PRESENT BUF_NK. Static ring-3, MiniFS.
@@ -1416,6 +1478,31 @@ $(BIN_DIR)/paint.elf: $(PAINT_SRCS) $(PROGS_DIR)/bsdsec.h $(NUKLEAR_DIR)/nuklear
 
 $(BIN_DIR)/paint: $(BIN_DIR)/paint.elf
 	cp $< $@
+
+# ── bxplay (live BXM1 grid player spawned by bx3dedit) ──────────────
+# Same 320x200 game-buffer contract as DOOM/minicraft: validates the grid
+# with the compiler rules and runs a textured real-time raycaster, so the
+# editor's Run button plays the current map without an offline pack.
+BXPLAY_SRCS = $(PROGS_DIR)/bxplay/bxplay.c
+
+$(BIN_DIR)/bxplay.elf: $(BXPLAY_SRCS) $(PROGS_DIR)/minios_call.h $(PROGS_DIR)/minios_abi.h $(SRC_DIR)/bxfont.h
+	$(CC) -static -no-pie -std=c99 -O2 -Wall -Wno-unused-function \
+	      -I$(PROGS_DIR) -I$(SRC_DIR) -o $@ $(BXPLAY_SRCS) -lm
+	chmod +x $@
+
+$(BIN_DIR)/bxplay: $(BIN_DIR)/bxplay.elf
+	cp $< $@
+
+bxplay-host: $(BXPLAY_SRCS) | $(TOOLS_DIR)
+	$(CC) $(CFLAGS_HOST) -DBXPLAY_HOST_TEST -I$(PROGS_DIR) -I$(SRC_DIR) \
+	      -o $(TOOLS_DIR)/bxplay_test $(BXPLAY_SRCS) -lm
+
+test-bxplay: $(BIN_DIR)/bx3dedit.elf bxplay-host
+	$(BIN_DIR)/bx3dedit.elf --demo $(TOOLS_DIR)/bxplay_demo.txt
+	$(BIN_DIR)/bx3dedit.elf --random 42 $(TOOLS_DIR)/bxplay_rand.txt
+	$(TOOLS_DIR)/bxplay_test --check $(TOOLS_DIR)/bxplay_demo.txt
+	$(TOOLS_DIR)/bxplay_test --check $(TOOLS_DIR)/bxplay_rand.txt
+	$(TOOLS_DIR)/bxplay_test $(TOOLS_DIR)/bxplay_demo.txt autoframes 3
 
 # ── minicraft (voxel walker: DDA raycaster, 320x200 game buffer) ───
 # Minecraft-like ring-3 game like DOOM/Q2G: host gcc -static, ET_EXEC,
@@ -1826,6 +1913,10 @@ MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) 
                $(PROGS_DIR)/vedit/vedit.c \
                $(BIN_DIR)/doomedit.elf $(BIN_DIR)/doomedit \
                $(PROGS_DIR)/doomedit/doomedit.c \
+               $(BIN_DIR)/bx3dedit.elf $(BIN_DIR)/bx3dedit \
+               $(PROGS_DIR)/bx3dedit/bx3dedit.c \
+               $(BIN_DIR)/bxplay.elf $(BIN_DIR)/bxplay \
+               $(PROGS_DIR)/bxplay/bxplay.c \
                 $(BIN_DIR)/file.elf $(BIN_DIR)/file \
                 $(PROGS_DIR)/file/file.c \
                  $(BIN_DIR)/paint.elf $(BIN_DIR)/paint $(BIN_DIR)/settings \
@@ -1836,6 +1927,7 @@ MINIFS_FILES = $(MINIFS_DOOM_FILES) $(MINIFS_Q2G_FILES) $(MINIFS_POKEMON_FILES) 
                  $(PROGS_DIR)/nk_palette.h $(PROGS_DIR)/utf8.h $(PROGS_DIR)/font_ext.h \
                  $(BIN_DIR)/minicraft.elf $(BIN_DIR)/minicraft \
                  $(PROGS_DIR)/minicraft/minicraft.c \
+               $(BX3D_PACKS) $(BX3D_CVMS) $(BX3D_SRCS) \
                 $(PROGS_DIR)/etc/association \
                $(PROGS_DIR)/etc/shortcuts \
                $(BIN_DIR)/lzss $(BIN_DIR)/unlzss $(SRC_DIR)/lzss.c $(ASM_DIR)/lzss.s \
@@ -2249,6 +2341,24 @@ test-doomedit: $(BIN_DIR)/doomedit.elf
 	    $(BIN_DIR)/doomedit.elf --preset $$i $(TOOLS_DIR)/doomedit_level$$i.wad || exit 1; \
 	    python3 tools/doom_pwad.py check $(TOOLS_DIR)/doomedit_level$$i.wad || exit 1; \
 	done
+
+# BX3D codec and tile-map generator host tests. The boot-side proof is
+# `MATCH=BX3D ./tools/test_bdd.sh` (x86-64 ABI JIT words on the host gate
+# with the other host suites).
+test-bx3dedit: $(BIN_DIR)/bx3dedit.elf
+	$(BIN_DIR)/bx3dedit.elf --demo $(TOOLS_DIR)/bx3dedit_demo.txt
+	$(BIN_DIR)/bx3dedit.elf --check $(TOOLS_DIR)/bx3dedit_demo.txt
+	$(BIN_DIR)/bx3dedit.elf --preset "Stone Halls" $(TOOLS_DIR)/bx3dedit_p0.txt
+	$(BIN_DIR)/bx3dedit.elf --check $(TOOLS_DIR)/bx3dedit_p0.txt
+	$(BIN_DIR)/bx3dedit.elf --random 42 $(TOOLS_DIR)/bx3dedit_r.txt
+	$(BIN_DIR)/bx3dedit.elf --check $(TOOLS_DIR)/bx3dedit_r.txt
+	python3 tools/bx3d_tilegen.py check $(TOOLS_DIR)/bx3dedit_demo.txt
+	python3 tools/bx3d_tilegen.py check $(TOOLS_DIR)/bx3dedit_p0.txt
+	python3 tools/bx3d_tilegen.py check $(TOOLS_DIR)/bx3dedit_r.txt
+
+test-bx3d:
+	python3 tools/bx3d_pack.py selftest
+	python3 tools/test_bx3d.py
 
 # Shared Nuklear theme host test (tests/test_theme.c, spec pin).
 theme_test: tests/test_theme.c progs/nuklear/nuklear_theme.h | $(TOOLS_DIR)
@@ -3323,7 +3433,9 @@ clean: saves-backup
 	      $(BIN_DIR)/nuklear.elf $(BIN_DIR)/nuklear \
 	      $(BIN_DIR)/quake2generic.elf \
 	      $(BIN_DIR)/doomgeneric.elf \
-	      $(BIN_DIR)/doomedit.elf $(BIN_DIR)/doomedit
+	      $(BIN_DIR)/doomedit.elf $(BIN_DIR)/doomedit \
+	      $(BIN_DIR)/bx3dedit.elf $(BIN_DIR)/bx3dedit \
+	      $(BIN_DIR)/bxplay.elf $(BIN_DIR)/bxplay
 	rm -rf $(DOOM_DIR)/build $(Q2G_DIR)/build
 	rm -f $(BIN_DIR)/opl3
 	rm -f $(BIN_DIR)/sbtone
@@ -3332,6 +3444,8 @@ clean: saves-backup
 	rm -f $(BIN_DIR)/piano.elf $(BIN_DIR)/piano
 	rm -f $(PROGS_DIR)/icons/piano.png
 	rm -f $(CVMOD_DIR)/fib.cvm $(CVMOD_DIR)/w1.cvm $(CVMOD_DIR)/minigcc.cvm
+	rm -f $(CVMOD_DIR)/ride.cvm $(CVMOD_DIR)/trench.cvm $(CVMOD_DIR)/bob.cvm \
+	      $(CVMOD_DIR)/bxexplore.cvm $(CVMOD_DIR)/bx3d_probe.cvm
 	rm -f $(ASM_DIR)/fib.s $(ASM_DIR)/ldhello.s $(ASM_DIR)/w1.s \
 	      $(ASM_DIR)/http.s $(ASM_DIR)/mtop.s $(ASM_DIR)/cp.s $(ASM_DIR)/lzss.s \
 	      $(ASM_DIR)/lz4.s $(ASM_DIR)/json.s $(ASM_DIR)/aes.s \

@@ -55,10 +55,10 @@ flowchart LR
     n_progs_lisp_lisp_c__arity(["arity"])
     n_tools_mutate_sh__cleanup["mutate.cleanup"]
     n_progs_lisp_lisp_c__main(["main"])
-    n_arch_arm64_libc_stdlib_h__free["stdlib.free"]
+    n_arch_common_libc_stdlib_h__free["stdlib.free"]
     n_tools_minios_hyper_py__repl["minios_hyper.repl"]
     n_progs_lisp_lisp_c__arity -.-> n_tools_mutate_sh__cleanup
-    n_progs_lisp_lisp_c__main -.-> n_arch_arm64_libc_stdlib_h__free
+    n_progs_lisp_lisp_c__main -.-> n_arch_common_libc_stdlib_h__free
     n_progs_lisp_lisp_c__main -.-> n_tools_minios_hyper_py__repl
     n_progs_lisp_lisp_c__main -.-> n_tools_mutate_sh__cleanup
 ```
@@ -336,6 +336,6 @@ Entry point with -e, script and REPL modes plus bounded arguments.
 
 **Returns:** `int`
 
-*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free), [`repl`](tools.minios_hyper.py.md#repl), [`cleanup`](tools.mutate.sh.md#cleanup)
+*Calls:* [`free`](arch.common.libc.stdlib.h.md#free), [`repl`](tools.minios_hyper.py.md#repl), [`cleanup`](tools.mutate.sh.md#cleanup)
 
 ---

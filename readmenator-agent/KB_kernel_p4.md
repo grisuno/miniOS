@@ -1,438 +1,179 @@
-# Subsystem: kernel (page 4 of 5)
+# Subsystem: kernel (page 4 of 6)
 Previous: [KB_kernel_p3.md](KB_kernel_p3.md)
 
-## kernel/syscalls.c
-- Doc: Linux x86-64 syscall dispatcher and SYS_SPAWN.
+## kernel/signal.c
+- Doc: Docstring: signal.c -- per-process signal state and Linux ABI delivery.
 - Layer: utility
 - Language: c
 - Symbols:
-  - `kiovec` (struct, line 658)
-  - `sc_extra_name` (struct, line 2960)
-  - `sc_record` (struct, line 3038)
-  - `sc_log` (struct, line 3039)
-  - `minios_syscall_entry_t` (struct, line 243)
-  - `kfd_view_current` (function, line 66) `static kfd_view_t *kfd_view_current(void)`
-  - `kfd_view_root` (function, line 76) `kfd_view_t *kfd_view_root(void)`
-  - `kfd_get` (function, line 95) `KFILE *kfd_get(int fd)`
-  - `kfd_put` (function, line 108) `void kfd_put(KFILE *f)`
-  - `kfd_view_count` (function, line 120) `static int kfd_view_count(kfd_view_t *v)`
-  - `untouched` (function, line 144) `* child untouched (caller refuses fail-closed). */
-int kfd_view_copy(proc_t *child, proc_t *parent)`
-  - `NULL` (function, line 171) `* on NULL (already released or never owned). */
-void kfd_view_release(proc_t *p)`
-  - `kfd_view_cloexec` (function, line 202) `void kfd_view_cloexec(void)`
-  - `wall_us_now` (function, line 261) `unsigned long wall_us_now(void)`
-  - `sys_minios_tls_retired` (function, line 271) `static long sys_minios_tls_retired(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_time` (function, line 284) `static long sys_linux_time(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_futex` (function, line 293) `static long sys_linux_futex(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_pcspk_init` (function, line 342) `static long sys_minios_pcspk_init(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_pcspk_tone` (function, line 346) `static long sys_minios_pcspk_tone(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_spawn` (function, line 350) `static long sys_minios_spawn(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_lz4_compress` (function, line 361) `static long sys_minios_lz4_compress(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_lz4_decompress` (function, line 374) `static long sys_minios_lz4_decompress(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sb16_audio_device` (function, line 389) `static device_t *sb16_audio_device(void)`
-  - `sys_minios_sb16_open` (function, line 395) `static long sys_minios_sb16_open(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_sb16_submit` (function, line 407) `static long sys_minios_sb16_submit(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_sb16_pump` (function, line 418) `static long sys_minios_sb16_pump(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_sb16_stream_open` (function, line 422) `static long sys_minios_sb16_stream_open(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_sb16_stream_close` (function, line 426) `static long sys_minios_sb16_stream_close(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_sb16_stream_submit` (function, line 430) `static long sys_minios_sb16_stream_submit(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_pcm2_open` (function, line 443) `static long sys_minios_pcm2_open(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_pcm2_write` (function, line 448) `static long sys_minios_pcm2_write(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_pcm2_close` (function, line 456) `static long sys_minios_pcm2_close(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_sb16_stream_vol` (function, line 461) `static long sys_minios_sb16_stream_vol(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_futex_wait` (function, line 474) `static long sys_minios_futex_wait(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_futex_wake` (function, line 480) `static long sys_minios_futex_wake(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `batch_kdispatch` (function, line 489) `static long batch_kdispatch(uint32_t opcode)`
-  - `sys_minios_submit_batch` (function, line 501) `static long sys_minios_submit_batch(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_rlimit` (function, line 524) `static long sys_minios_rlimit(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_getdents64` (function, line 566) `static long sys_linux_getdents64(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `syscall_trace_enabled` (function, line 670) `long syscall_trace_enabled(void)`
-  - `syscall_trace_set` (function, line 671) `void syscall_trace_set(int on)`
-  - `syscall_trace_verbose_enabled` (function, line 672) `long syscall_trace_verbose_enabled(void)`
-  - `syscall_trace_verbose_set` (function, line 673) `void syscall_trace_verbose_set(int on)`
-  - `syscall_trace_shown` (function, line 674) `unsigned long syscall_trace_shown(void)`
-  - `sys_linux_read` (function, line 698) `static long sys_linux_read(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `console_user_write` (function, line 751) `static void console_user_write(const char *buf, long cnt)`
-  - `fd_write` (function, line 770) `static long fd_write(long fd, const char *buf, long cnt)`
-  - `sys_linux_write` (function, line 797) `static long sys_linux_write(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_writev` (function, line 804) `static long sys_linux_writev(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `kfd_install` (function, line 849) `static long kfd_install(KFILE *f, int cloexec)`
-  - `do_open_kpath` (function, line 872) `static long do_open_kpath(const char *path, long flags)`
-  - `do_open_path` (function, line 903) `static long do_open_path(const char *path, long flags)`
-  - `sys_linux_open` (function, line 908) `static long sys_linux_open(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `cwd` (function, line 917) `* ENAMETOOLONG instead of silently resolving against the cwd (the bug
- * that broke shutil.rmtree...`
-  - `kfd_claim_from` (function, line 979) `static long kfd_claim_from(KFILE *f, long minfd, int cloexec)`
-  - `kfd_claim` (function, line 1004) `static long kfd_claim(KFILE *f)`
-  - `sys_linux_pipe2` (function, line 1028) `static long sys_linux_pipe2(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_pipe` (function, line 1056) `static long sys_linux_pipe(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `kfd_cloexec_get` (function, line 1062) `static int kfd_cloexec_get(long fd)`
-  - `kfd_cloexec_set` (function, line 1072) `static void kfd_cloexec_set(long fd, int on)`
-  - `kfile_status_flags` (function, line 1083) `static long kfile_status_flags(KFILE *f)`
-  - `sys_linux_dup3` (function, line 1134) `static long sys_linux_dup3(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_close_range` (function, line 1144) `static long sys_linux_close_range(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_eventfd2` (function, line 1170) `static long sys_linux_eventfd2(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_eventfd` (function, line 1183) `static long sys_linux_eventfd(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `kfd_poll_revents` (function, line 1191) `int kfd_poll_revents(int fd)`
-  - `sys_linux_dup` (function, line 1205) `static long sys_linux_dup(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_dup2` (function, line 1220) `static long sys_linux_dup2(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_close` (function, line 1254) `static long sys_linux_close(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_lseek` (function, line 1277) `static long sys_linux_lseek(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `mm_ensure_cur` (function, line 1295) `static int mm_ensure_cur(unsigned long start, unsigned long end)`
-  - `sys_linux_brk` (function, line 1304) `static long sys_linux_brk(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `mmap_tag_file` (function, line 1345) `static int mmap_tag_file(unsigned long base, int ino, unsigned long off)`
-  - `mmap_range_free` (function, line 1360) `static int mmap_range_free(unsigned long base, unsigned long len)`
-  - `sys_linux_mmap` (function, line 1369) `static long sys_linux_mmap(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `vma_live_first_overlap` (function, line 1467) `static vma_node_t *vma_live_first_overlap(unsigned long base, unsigned long end)`
-  - `vma_live_remainder` (function, line 1484) `static int vma_live_remainder(unsigned long base, unsigned long len,
-        int file, int ino, u...`
-  - `split` (function, line 1498) `* hold a split (the mapping is restored untouched). */
-static long sys_linux_munmap(long a1, long...`
-  - `mprotect_pte` (function, line 1548) `static volatile unsigned long *mprotect_pte(unsigned long cr3,
-        unsigned long va)`
-  - `first` (function, line 1572) `* passes under mm_lock: validate every page first (present, user,
- * private), then apply, so a h...`
-  - `vma_free_cover` (function, line 1653) `static vma_node_t *vma_free_cover(unsigned long base, unsigned long len)`
-  - `vma_live_overlap` (function, line 1672) `static int vma_live_overlap(unsigned long base, unsigned long len)`
-  - `sys_linux_mremap` (function, line 1699) `static long sys_linux_mremap(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `kfile_readable_bytes` (function, line 1985) `static int kfile_readable_bytes(KFILE *f)`
-  - `FIONREAD` (function, line 2002) `* descriptor answers FIONREAD (bytes readable now), FIONBIO (O_NONBLOCK),
- * FIOCLEX/FIONCLEX (FD...`
-  - `access_kpath` (function, line 2057) `static long access_kpath(const char *path, long want)`
-  - `sys_linux_access` (function, line 2084) `static long sys_linux_access(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_faccessat` (function, line 2090) `static long sys_linux_faccessat(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_socket` (function, line 2099) `static long sys_linux_socket(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_socketpair` (function, line 2104) `static long sys_linux_socketpair(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_connect` (function, line 2110) `static long sys_linux_connect(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_bind` (function, line 2116) `static long sys_linux_bind(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_listen` (function, line 2122) `static long sys_linux_listen(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_accept` (function, line 2127) `static long sys_linux_accept(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_sendto` (function, line 2133) `static long sys_linux_sendto(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_recvfrom` (function, line 2138) `static long sys_linux_recvfrom(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_shutdown` (function, line 2143) `static long sys_linux_shutdown(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_prlimit64` (function, line 2178) `static long sys_linux_prlimit64(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_sched_getaffinity` (function, line 2211) `static long sys_linux_sched_getaffinity(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `linux_timespec_us` (function, line 2233) `static long linux_timespec_us(long ts)`
-  - `linux_sleep_until` (function, line 2245) `static int linux_sleep_until(unsigned long (*now)(void), unsigned long deadline_us)`
-  - `sys_linux_nanosleep` (function, line 2266) `static long sys_linux_nanosleep(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `clock_gettime` (function, line 2281) `* clock_gettime(1) reads. */
-static long sys_linux_clock_nanosleep(long a1, long a2, long a3, lon...`
-  - `sys_linux_setsockopt` (function, line 2301) `static long sys_linux_setsockopt(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_getsockopt` (function, line 2308) `static long sys_linux_getsockopt(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_getsockname` (function, line 2315) `static long sys_linux_getsockname(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_getpeername` (function, line 2321) `static long sys_linux_getpeername(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_sendmsg` (function, line 2327) `static long sys_linux_sendmsg(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_sendmmsg` (function, line 2333) `static long sys_linux_sendmmsg(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_poll` (function, line 2341) `static long sys_linux_poll(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_select` (function, line 2348) `static long sys_linux_select(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_pselect6` (function, line 2353) `static long sys_linux_pselect6(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_flock` (function, line 2358) `static long sys_linux_flock(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_fsync` (function, line 2367) `static long sys_linux_fsync(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_fdatasync` (function, line 2372) `static long sys_linux_fdatasync(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_getcwd` (function, line 2377) `static long sys_linux_getcwd(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `unlink_kpath` (function, line 2390) `static long unlink_kpath(const char *path)`
-  - `sys_linux_unlink` (function, line 2406) `static long sys_linux_unlink(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `readlink_path` (function, line 2430) `static long readlink_path(const char *path, char *buf, long bufsz)`
-  - `sys_linux_readlink` (function, line 2446) `static long sys_linux_readlink(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_prctl` (function, line 2452) `static long sys_linux_prctl(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_rename` (function, line 2461) `static long sys_linux_rename(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_fstat` (function, line 2475) `static long sys_linux_fstat(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_gettimeofday` (function, line 2515) `static long sys_linux_gettimeofday(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_arch_prctl` (function, line 2538) `static long sys_linux_arch_prctl(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_uname` (function, line 2550) `static long sys_linux_uname(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `cred_syscall` (function, line 2574) `static long cred_syscall(cred_op_t op, long a1, long a2, long a3)`
-  - `sys_linux_getuid` (function, line 2582) `static long sys_linux_getuid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_getgid` (function, line 2587) `static long sys_linux_getgid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_geteuid` (function, line 2592) `static long sys_linux_geteuid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_getegid` (function, line 2597) `static long sys_linux_getegid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_setuid` (function, line 2602) `static long sys_linux_setuid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_setgid` (function, line 2607) `static long sys_linux_setgid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_setreuid` (function, line 2612) `static long sys_linux_setreuid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_setregid` (function, line 2617) `static long sys_linux_setregid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_setresuid` (function, line 2622) `static long sys_linux_setresuid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_setresgid` (function, line 2627) `static long sys_linux_setresgid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_getgroups` (function, line 2632) `static long sys_linux_getgroups(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_setgroups` (function, line 2648) `static long sys_linux_setgroups(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_getresuid` (function, line 2662) `static long sys_linux_getresuid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_getresgid` (function, line 2675) `static long sys_linux_getresgid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_setfsuid` (function, line 2688) `static long sys_linux_setfsuid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_setfsgid` (function, line 2693) `static long sys_linux_setfsgid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_madvise` (function, line 2700) `static long sys_linux_madvise(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_mkdir` (function, line 2708) `static long sys_linux_mkdir(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `rmdir_kpath` (function, line 2744) `static long rmdir_kpath(const char *path)`
-  - `sys_linux_rmdir` (function, line 2765) `static long sys_linux_rmdir(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_umask` (function, line 2775) `static long sys_linux_umask(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `fs_meta_kpath` (function, line 2786) `static long fs_meta_kpath(const char *path, int op, unsigned int a, unsigned int b)`
-  - `sys_linux_chmod` (function, line 2804) `static long sys_linux_chmod(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_chown` (function, line 2811) `static long sys_linux_chown(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `fd_meta` (function, line 2822) `static long fd_meta(long fd, int op, unsigned int a, unsigned int b)`
-  - `sys_linux_fchmod` (function, line 2839) `static long sys_linux_fchmod(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_fchown` (function, line 2844) `static long sys_linux_fchown(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `trace_is_noisy` (function, line 2948) `static int trace_is_noisy(long n)`
-  - `syscall_name` (function, line 2977) `const char *syscall_name(long n)`
-  - `trace_hint_print` (function, line 3018) `static void trace_hint_print(long n, int kind, const char *path,
-                             lon...`
-  - `sc_record` (function, line 3042) `static void sc_record(long n, long a1, long a2, long a3, long ret)`
-  - `sc_hex` (function, line 3062) `static void sc_hex(unsigned long v)`
-  - `sc_record_dump` (function, line 3072) `void sc_record_dump(int pid)`
-  - `ksyscall` (function, line 3090) `long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `user_range_ok` (function, line 3133) `int user_range_ok(unsigned long p, unsigned long len)`
-  - `products` (function, line 3150) `* products (writev cnt*sizeof, poll a2*8, spawn (argc+1)*sizeof) are
- * pre-bounded against (END-...`
-  - `ksyscall_dispatch` (function, line 3163) `static long ksyscall_dispatch(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `k_syscall_spawn` (function, line 3447) `static int k_syscall_spawn(const char *path, const char *redirect,
-                             i...`
-  - `by` (function, line 230) `* is indexed by (syscall_number - 200). New syscalls are added by: * 1. Adding a MINIOS_SYS_* constant to...`
-  - `unchanged` (function, line 689) `* unchanged (same code, same order of checks). Numbers >= 200 that * overlap real Linux ABIs stay in the switch as...`
-  - `EAGAIN` (function, line 715) `* writer open is EAGAIN (-11, retry);`
-  - `EOF` (function, line 716) `* is EOF (0). */ KFILE *o = kfd_get(0);`
-  - `node` (function, line 1694) `* mapping is one exact live VMA node (what mmap inserts);`
-  - `clock` (function, line 2277) `* clock (the monotonic TSC clock times it, as Linux does: glibc sends * every nanosleep here as a relative...`
-  - `long` (function, line 2283) `unsigned long (*now)(void);`
-  - `Discipline` (function, line 3146) `* * Discipline (audit 2026-09, kept as comment, not a deprecation: both * primitives are legitimate): user_range_ok...`
-  - `readlink` (function, line 3312) `* readlink (89). */ return readlink_path((const char *)a2, (char *)a3, a4);`
-  - `proc_spawn_elf` (function, line 3438) `* proc_spawn_elf (the same path mrun uses) and the caller blocks in * do_waitpid, so the parent address space is...`
-  - `KFD_MAX` (macro, line 57) `#define KFD_MAX`
-  - `MINIOS_SYSCALL_BASE` (macro, line 248) `#define MINIOS_SYSCALL_BASE`
-  - `MINIOS_SYSCALL_COUNT` (macro, line 249) `#define MINIOS_SYSCALL_COUNT`
-  - `SYSCALL_TRACE` (macro, line 660) `#define SYSCALL_TRACE`
-  - `SYS_NOISY_TIME` (macro, line 680) `#define SYS_NOISY_TIME`
-  - `SYS_NOISY_KBD` (macro, line 681) `#define SYS_NOISY_KBD`
-  - `SYS_NOISY_MOUSE` (macro, line 682) `#define SYS_NOISY_MOUSE`
-  - `SYS_NOISY_GETC_RAW` (macro, line 683) `#define SYS_NOISY_GETC_RAW`
-  - `CONSOLE_WRITE_CHUNK` (macro, line 746) `#define CONSOLE_WRITE_CHUNK`
-  - `LINUX_AT_FDCWD` (macro, line 919) `#define LINUX_AT_FDCWD`
-  - `LINUX_O_RDONLY` (macro, line 954) `#define LINUX_O_RDONLY`
-  - `LINUX_O_WRONLY` (macro, line 955) `#define LINUX_O_WRONLY`
-  - `LINUX_O_RDWR` (macro, line 956) `#define LINUX_O_RDWR`
-  - `LINUX_O_APPEND` (macro, line 957) `#define LINUX_O_APPEND`
-  - `LINUX_O_NONBLOCK` (macro, line 958) `#define LINUX_O_NONBLOCK`
-  - `LINUX_O_DIRECT` (macro, line 959) `#define LINUX_O_DIRECT`
-  - `LINUX_O_CLOEXEC` (macro, line 960) `#define LINUX_O_CLOEXEC`
-  - `LINUX_FD_CLOEXEC` (macro, line 961) `#define LINUX_FD_CLOEXEC`
-  - `LINUX_F_DUPFD` (macro, line 962) `#define LINUX_F_DUPFD`
-  - `LINUX_F_GETFD` (macro, line 963) `#define LINUX_F_GETFD`
-  - `LINUX_F_SETFD` (macro, line 964) `#define LINUX_F_SETFD`
-  - `LINUX_F_GETFL` (macro, line 965) `#define LINUX_F_GETFL`
-  - `LINUX_F_SETFL` (macro, line 966) `#define LINUX_F_SETFL`
-  - `LINUX_F_DUPFD_CLOEXEC` (macro, line 967) `#define LINUX_F_DUPFD_CLOEXEC`
-  - `LINUX_CLOSE_RANGE_UNSHARE` (macro, line 968) `#define LINUX_CLOSE_RANGE_UNSHARE`
-  - `LINUX_CLOSE_RANGE_CLOEXEC` (macro, line 969) `#define LINUX_CLOSE_RANGE_CLOEXEC`
-  - `LINUX_EFD_SEMAPHORE` (macro, line 970) `#define LINUX_EFD_SEMAPHORE`
-  - `LINUX_EFD_NONBLOCK` (macro, line 971) `#define LINUX_EFD_NONBLOCK`
-  - `LINUX_EFD_CLOEXEC` (macro, line 972) `#define LINUX_EFD_CLOEXEC`
-  - `FD_STD_COUNT` (macro, line 973) `#define FD_STD_COUNT`
-  - `LINUX_MAP_SHARED` (macro, line 1337) `#define LINUX_MAP_SHARED`
-  - `LINUX_MAP_PRIVATE` (macro, line 1338) `#define LINUX_MAP_PRIVATE`
-  - `LINUX_MAP_FIXED` (macro, line 1339) `#define LINUX_MAP_FIXED`
-  - `LINUX_MAP_ANONYMOUS` (macro, line 1340) `#define LINUX_MAP_ANONYMOUS`
-  - `LINUX_MREMAP_MAYMOVE` (macro, line 1648) `#define LINUX_MREMAP_MAYMOVE`
-  - `LINUX_MREMAP_FIXED` (macro, line 1649) `#define LINUX_MREMAP_FIXED`
-  - `LINUX_TCGETS` (macro, line 1965) `#define LINUX_TCGETS`
-  - `LINUX_TCSETS` (macro, line 1966) `#define LINUX_TCSETS`
-  - `LINUX_TCSETSW` (macro, line 1967) `#define LINUX_TCSETSW`
-  - `LINUX_TCSETSF` (macro, line 1968) `#define LINUX_TCSETSF`
-  - `LINUX_TIOCGWINSZ` (macro, line 1969) `#define LINUX_TIOCGWINSZ`
-  - `LINUX_FIONREAD` (macro, line 1970) `#define LINUX_FIONREAD`
-  - `LINUX_FIONBIO` (macro, line 1971) `#define LINUX_FIONBIO`
-  - `LINUX_FIONCLEX` (macro, line 1972) `#define LINUX_FIONCLEX`
-  - `LINUX_FIOCLEX` (macro, line 1973) `#define LINUX_FIOCLEX`
-  - `LINUX_TCGETS2` (macro, line 1974) `#define LINUX_TCGETS2`
-  - `LINUX_TCSETS2` (macro, line 1975) `#define LINUX_TCSETS2`
-  - `LINUX_TCSETSW2` (macro, line 1976) `#define LINUX_TCSETSW2`
-  - `LINUX_TCSETSF2` (macro, line 1977) `#define LINUX_TCSETSF2`
-  - `LINUX_ENOTTY` (macro, line 1978) `#define LINUX_ENOTTY`
-  - `LINUX_WINSIZE_LEN` (macro, line 1979) `#define LINUX_WINSIZE_LEN`
-  - `LINUX_TERMIOS_LEN` (macro, line 1980) `#define LINUX_TERMIOS_LEN`
-  - `LINUX_TERMIOS2_LEN` (macro, line 1981) `#define LINUX_TERMIOS2_LEN`
-  - `LINUX_IOCTL_INT` (macro, line 1982) `#define LINUX_IOCTL_INT`
-  - `LINUX_RLIMIT_CPU` (macro, line 2148) `#define LINUX_RLIMIT_CPU`
-  - `LINUX_RLIMIT_STACK` (macro, line 2149) `#define LINUX_RLIMIT_STACK`
-  - `LINUX_RLIMIT_NOFILE` (macro, line 2150) `#define LINUX_RLIMIT_NOFILE`
-  - `LINUX_RLIMIT_AS` (macro, line 2151) `#define LINUX_RLIMIT_AS`
-  - `LINUX_RLIMIT_NLIMITS` (macro, line 2152) `#define LINUX_RLIMIT_NLIMITS`
-  - `LINUX_RLIM_INFINITY` (macro, line 2153) `#define LINUX_RLIM_INFINITY`
-  - `LINUX_RLIMIT_PAIR` (macro, line 2154) `#define LINUX_RLIMIT_PAIR`
-  - `LINUX_RLIMIT_TICKS_PER_S` (macro, line 2156) `#define LINUX_RLIMIT_TICKS_PER_S`
-  - `LINUX_CPUMASK_BYTES` (macro, line 2157) `#define LINUX_CPUMASK_BYTES`
-  - `LINUX_CLOCK_REALTIME` (macro, line 2222) `#define LINUX_CLOCK_REALTIME`
-  - `LINUX_CLOCK_MONOTONIC` (macro, line 2223) `#define LINUX_CLOCK_MONOTONIC`
-  - `LINUX_CLOCK_BOOTTIME` (macro, line 2224) `#define LINUX_CLOCK_BOOTTIME`
-  - `LINUX_TIMER_ABSTIME` (macro, line 2225) `#define LINUX_TIMER_ABSTIME`
-  - `LINUX_NS_PER_US` (macro, line 2226) `#define LINUX_NS_PER_US`
-  - `LINUX_US_PER_S` (macro, line 2227) `#define LINUX_US_PER_S`
-  - `LINUX_NS_PER_S` (macro, line 2228) `#define LINUX_NS_PER_S`
-  - `LINUX_SLEEP_MAX_S` (macro, line 2229) `#define LINUX_SLEEP_MAX_S`
-  - `PROC_SELF_EXE` (macro, line 2425) `#define PROC_SELF_EXE`
-  - `LINUX_SYSCALL_COUNT` (macro, line 2849) `#define LINUX_SYSCALL_COUNT`
-  - `SC_EXTRA_COUNT` (macro, line 2976) `#define SC_EXTRA_COUNT`
-  - `TRACE_HINT_NONE` (macro, line 2998) `#define TRACE_HINT_NONE`
-  - `TRACE_HINT_PATH` (macro, line 2999) `#define TRACE_HINT_PATH`
-  - `SC_RECORD_LEN` (macro, line 3037) `#define SC_RECORD_LEN`
-- Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/hal_io.h`, `headers/arch/x86/msr.h`, `headers/batch.h`, `headers/block.h`, `headers/driver.h`, `headers/drivers/kbd.h`, `headers/futex.h`, `headers/ide.h`, `headers/ktime.h`, `headers/lz4_kernel.h`, `headers/minifs.h`, `headers/net.h`, `headers/pcache.h`, `headers/pcm2.h`, `headers/pcspk.h`, `headers/percpu_rq.h`, `headers/perm.h`, `headers/proc_sec.h`, `headers/pty.h`, `headers/randmix.h`, `headers/rcu.h`, `headers/rtc.h`, `headers/sanitize.h`, `headers/sb16.h`, `headers/sched.h`, `headers/settings.h`, `headers/settings_model.h`, `headers/shell.h`, `headers/spawn.h`, `headers/sync.h`, `headers/syscalls_desktop.h`, `headers/syscalls_proc.h`, `headers/tlb.h`, `headers/tty.h`, `headers/vga_fb.h`, `headers/zip.h`
+  - `sig_shared` (struct, line 25)
+  - `sigstate` (struct, line 33)
+  - `refcount` (type_alias, line 24) `typedef struct sig_shared { int refcount;`
+  - `sig_shared_alloc` (function, line 45) `static sig_shared_t *sig_shared_alloc(void)`
+  - `sigstate_alloc` (function, line 53) `static struct sigstate *sigstate_alloc(void)`
+  - `sig_shared_release` (function, line 67) `static void sig_shared_release(sig_shared_t *sh)`
+  - `sigstate_release` (function, line 71) `void sigstate_release(struct sigstate *st)`
+  - `sigstate_fork` (function, line 78) `struct sigstate *sigstate_fork(struct sigstate *parent)`
+  - `sigstate_share` (function, line 98) `struct sigstate *sigstate_share(struct sigstate *parent)`
+  - `sigstate_exec` (function, line 113) `void sigstate_exec(struct sigstate *st)`
+  - `sigstate_ensure_locked` (function, line 126) `static struct sigstate *sigstate_ensure_locked(proc_t *p)`
+  - `signal_terminate_self` (function, line 143) `static void signal_terminate_self(int sig)`
+  - `signal_stop_self` (function, line 151) `static void signal_stop_self(int sig)`
+  - `signal_send` (function, line 180) `int signal_send(int pid, int sig)`
+  - `signal_send_pgrp` (function, line 233) `int signal_send_pgrp(int pgid, int sig)`
+  - `signal_pending_locked` (function, line 254) `int signal_pending_locked(const proc_t *cur)`
+  - `signal_pending_current` (function, line 266) `int signal_pending_current(void)`
+  - `signal_on_altstack` (function, line 276) `static int signal_on_altstack(const proc_t *cur)`
+  - `sys_linux_sigaltstack` (function, line 286) `long sys_linux_sigaltstack(long a1, long a2, long a3, long a4,
+                           long a5...`
+  - `signal_build_frame` (function, line 340) `static int signal_build_frame(syscall_frame_t *f, int sig, uint64_t handler,
+                    ...`
+  - `signal_deliver_at_return` (function, line 412) `void signal_deliver_at_return(void)`
+  - `sys_linux_sigaction` (function, line 460) `long sys_linux_sigaction(long a1, long a2, long a3, long a4,
+                         long a5, lo...`
+  - `sys_linux_sigprocmask` (function, line 506) `long sys_linux_sigprocmask(long a1, long a2, long a3, long a4,
+                           long a5...`
+  - `signal_blocked_set` (function, line 538) `int signal_blocked_set(uint64_t mask, uint64_t *oldmask)`
+  - `sys_linux_sigreturn` (function, line 562) `long sys_linux_sigreturn(long a1, long a2, long a3, long a4, long a5, long a6)`
+  - `SIGSTATE_EFAULT` (macro, line 40) `#define SIGSTATE_EFAULT`
+  - `SIGSTATE_EINVAL` (macro, line 41) `#define SIGSTATE_EINVAL`
+  - `SIGSTATE_ESRCH` (macro, line 42) `#define SIGSTATE_ESRCH`
+  - `SIGSTATE_ENOMEM` (macro, line 43) `#define SIGSTATE_ENOMEM`
+- Depends on: `headers/ksignal.h`, `headers/sanitize.h`, `headers/sched.h`
+- Imported by: `mcp/minios_mcp.py`, `progs/port/portproc.c`, `progs/src/bsdsec.c`, `progs/src/lxabi.c`, `progs/src/lxsys.c`, `tools/syscall_gap.py`
 
-## kernel/syscalls_desktop.c
-- Doc: Docstring: Native system calls of a desktop program: display, keyboard,
+## kernel/spawn.c
+- Doc: Docstring: Save the caller shared-window view into ctx.
 - Layer: utility
 - Language: c
 - Symbols:
-  - `sys_minios_time` (function, line 34) `long sys_minios_time(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_kbd` (function, line 39) `long sys_minios_kbd(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_palette` (function, line 60) `long sys_minios_palette(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_kbd_raw` (function, line 73) `long sys_minios_kbd_raw(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_vga_mode` (function, line 80) `long sys_minios_vga_mode(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_doom_frame` (function, line 88) `long sys_minios_doom_frame(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_gfx_zoom` (function, line 100) `long sys_minios_gfx_zoom(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_fb_info` (function, line 110) `long sys_minios_fb_info(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `minfo_sleep_init` (function, line 147) `void minfo_sleep_init(int tick_ok)`
-  - `minfo_tick_wake` (function, line 152) `void minfo_tick_wake(void *ctx)`
-  - `view` (function, line 163) `* view (same as the `clear` builtin). Anything else is -EINVAL. Each
- * out-word is range-checked...`
-  - `sys_minios_mouse` (function, line 255) `long sys_minios_mouse(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_nk_frame` (function, line 280) `long sys_minios_nk_frame(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_gfx_title` (function, line 293) `long sys_minios_gfx_title(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `DOOM_FRAME` (function, line 313) `* DOOM_FRAME (211) and NK_FRAME (220) stay as compat aliases. */
-long sys_minios_gfx_present(long...`
-  - `sys_minios_dir_list` (function, line 358) `long sys_minios_dir_list(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_clip_set` (function, line 474) `long sys_minios_clip_set(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_clip_get` (function, line 485) `long sys_minios_clip_get(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_setting` (function, line 505) `long sys_minios_setting(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_dns` (function, line 534) `long sys_minios_dns(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_getc_raw` (function, line 545) `long sys_minios_getc_raw(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_rtc` (function, line 556) `long sys_minios_rtc(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_pcspk_vol` (function, line 570) `long sys_minios_pcspk_vol(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `boot` (function, line 140) `* boot (minfo_sleep_init from sched_init);`
-  - `gfx_zoom_2x` (variable, line 102) `extern int gfx_zoom_2x;`
-  - `gfx_win_title` (variable, line 298) `extern const char *gfx_win_title;`
-- Depends on: `headers/arch/hal_io.h`, `headers/drivers/kbd.h`, `headers/kernel/console_in.h`, `headers/ktime.h`, `headers/minifs.h`, `headers/net.h`, `headers/sanitize.h`, `headers/sched.h`, `headers/settings.h`, `headers/settings_model.h`, `headers/sync.h`, `headers/syscalls_desktop.h`, `headers/vga_fb.h`
+  - `spawn_backup` (function, line 12) `int spawn_backup(spawn_ctx_t *ctx)`
+  - `spawn_restore` (function, line 39) `void spawn_restore(spawn_ctx_t *ctx)`
+  - `spawn_free_argv` (function, line 88) `void spawn_free_argv(char **kargv, int argc)`
+  - `spawn_copy_argv` (function, line 100) `char **spawn_copy_argv(int argc, const char **uargv)`
+  - `spawn_validate_argv` (function, line 144) `int spawn_validate_argv(int argc, const char **uargv)`
+  - `spawn_load_image` (function, line 162) `unsigned char *spawn_load_image(const char *resolved, unsigned *size_out)`
+  - `spawn_image_owner` (function, line 205) `int spawn_image_owner(const char *resolved, uint32_t *uid, uint32_t *gid,
+                      u...`
+  - `spawn_run_rel` (function, line 235) `static int spawn_run_rel(const char *resolved, const char *redirect,
+                         uns...`
+  - `spawn_run_exec` (function, line 261) `static int spawn_run_exec(const char *resolved, const char *redirect,
+                           ...`
+  - `spawn_execute` (function, line 307) `int spawn_execute(const char *resolved, const char *redirect,
+                  unsigned char *da...`
+- Depends on: `headers/arch/x86/msr.h`, `headers/arena.h`, `headers/minifs.h`, `headers/perm.h`, `headers/sched.h`, `headers/spawn.h`, `headers/vga_fb.h`, `headers/vma.h`
 
-## kernel/syscalls_proc.c
-- Doc: Process-management syscall handlers.
+## kernel/startmenu.c
+- Doc: Docstring: startmenu.c -- draws and drives the start menu
 - Layer: utility
 - Language: c
 - Symbols:
-  - `sys_minios_clone` (function, line 18) `long sys_minios_clone(long flags, long newsp, long a3, long a4, long a5, long a6)`
-  - `sys_minios_thread_spawn` (function, line 24) `long sys_minios_thread_spawn(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_seccomp` (function, line 37) `long sys_minios_seccomp(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_minios_nice` (function, line 53) `long sys_minios_nice(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_yield` (function, line 66) `long sys_linux_yield(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_getpid` (function, line 75) `long sys_linux_getpid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_clone` (function, line 83) `long sys_linux_clone(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_fork` (function, line 89) `long sys_linux_fork(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_vfork` (function, line 94) `long sys_linux_vfork(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_execve` (function, line 99) `long sys_linux_execve(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_exit` (function, line 184) `long sys_linux_exit(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `kill` (function, line 192) `* historic kill (SIGKILL), -N is signal N (a seccomp kill is -SIGSYS). */
-#define LINUX_WNOHANG  ...`
-  - `groups` (function, line 213) `* groups (pid 0 and < -1) are not modelled and wait for any child. */
-long sys_linux_wait4(long a...`
-  - `linux_signal_fatal` (function, line 242) `int linux_signal_fatal(long sig)`
-  - `sig` (function, line 254) `* signal ends it as killed by sig (wait4 reports WTERMSIG), and an
- * ignored default is a no-op....`
-  - `sys_linux_setpgid` (function, line 277) `long sys_linux_setpgid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_getpgrp` (function, line 282) `long sys_linux_getpgrp(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_getpgid` (function, line 287) `long sys_linux_getpgid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_setsid` (function, line 292) `long sys_linux_setsid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_getsid` (function, line 297) `long sys_linux_getsid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `sys_linux_gettid` (function, line 302) `long sys_linux_gettid(long a1, long a2, long a3, long a4, long a5, long a6)`
-  - `state` (function, line 5) `* touches only scheduler state (current_pid, procs[], do_* / * seccomp_* / yield) plus the kernel-wide user_range_ok...`
-  - `LINUX_WNOHANG` (macro, line 193) `#define LINUX_WNOHANG`
-  - `LINUX_SIGKILL` (macro, line 194) `#define LINUX_SIGKILL`
-  - `LINUX_STATUS_SHIFT` (macro, line 195) `#define LINUX_STATUS_SHIFT`
-  - `LINUX_STATUS_CODE` (macro, line 196) `#define LINUX_STATUS_CODE`
-  - `LINUX_ECHILD` (macro, line 197) `#define LINUX_ECHILD`
-  - `LINUX_EINVAL` (macro, line 198) `#define LINUX_EINVAL`
-  - `LINUX_ESRCH` (macro, line 199) `#define LINUX_ESRCH`
-- Depends on: `headers/proc_sec.h`, `headers/sanitize.h`, `headers/sched.h`, `headers/syscalls_proc.h`
+  - `startmenu_is_open` (function, line 47) `int startmenu_is_open(void)`
+  - `startmenu_init` (function, line 51) `void startmenu_init(void)`
+  - `startmenu_icon` (function, line 74) `const unsigned char *startmenu_icon(const char *name)`
+  - `sm_refilter` (function, line 81) `static void sm_refilter(void)`
+  - `sm_place` (function, line 87) `static int sm_place(sm_layout_t *l)`
+  - `sm_fill` (function, line 92) `static void sm_fill(int x, int y, int w, int h, unsigned long rgb)`
+  - `sm_icon` (function, line 98) `static void sm_icon(int x, int y, const unsigned char *px)`
+  - `sm_draw_search` (function, line 112) `static void sm_draw_search(const sm_layout_t *l, int th)`
+  - `sm_draw_rows` (function, line 125) `static void sm_draw_rows(const sm_layout_t *l, int th)`
+  - `sm_draw_footer` (function, line 149) `static void sm_draw_footer(const sm_layout_t *l, int th)`
+  - `startmenu_draw` (function, line 162) `void startmenu_draw(void)`
+  - `sm_repaint` (function, line 174) `static void sm_repaint(void)`
+  - `startmenu_close` (function, line 180) `void startmenu_close(void)`
+  - `startmenu_toggle` (function, line 186) `void startmenu_toggle(void)`
+  - `sm_choose` (function, line 204) `static void sm_choose(const char *cmd)`
+  - `startmenu_take` (function, line 215) `int startmenu_take(char *out, int cap)`
+  - `sm_move` (function, line 223) `static void sm_move(int delta, int rows)`
+  - `startmenu_key` (function, line 228) `void startmenu_key(int key)`
+  - `startmenu_pointer` (function, line 256) `void startmenu_pointer(int x, int y, int wheel, int click)`
+  - `startmenu_report` (function, line 290) `void startmenu_report(void)`
+  - `SM_CATALOGUE` (macro, line 16) `#define SM_CATALOGUE`
+  - `SM_LINE_LEN` (macro, line 17) `#define SM_LINE_LEN`
+  - `SM_ICON_PX` (macro, line 18) `#define SM_ICON_PX`
+  - `SM_ICON_SRC` (macro, line 19) `#define SM_ICON_SRC`
+  - `SM_RGB_PANEL` (macro, line 20) `#define SM_RGB_PANEL`
+  - `SM_RGB_FIELD` (macro, line 21) `#define SM_RGB_FIELD`
+  - `SM_RGB_EDGE` (macro, line 22) `#define SM_RGB_EDGE`
+  - `SM_RGB_SELECT` (macro, line 23) `#define SM_RGB_SELECT`
+  - `SM_RGB_TEXT` (macro, line 24) `#define SM_RGB_TEXT`
+  - `SM_RGB_DIM` (macro, line 25) `#define SM_RGB_DIM`
+  - `SM_WHEEL_ROWS` (macro, line 26) `#define SM_WHEEL_ROWS`
+- Depends on: `headers/startmenu.h`, `headers/startmenu_model.h`, `headers/ui_font.h`, `headers/vga_fb.h`
 
-## kernel/tick.c
-- Doc: Docstring: Tick listener bus implementation.
+## kernel/string.c
+- Doc: Kernel string and memory functions.
 - Layer: utility
 - Language: c
 - Symbols:
-  - `tick_slot_t` (struct, line 15)
-  - `tick_reset` (function, line 34) `void tick_reset(void)`
-  - `tick_register_audio` (function, line 58) `int tick_register_audio(tick_fn_t fn, void *ctx)`
-  - `tick_register_desktop` (function, line 76) `int tick_register_desktop(tick_fn_t fn, void *ctx)`
-  - `tick_register_usb` (function, line 89) `int tick_register_usb(tick_fn_t fn, void *ctx)`
-  - `tick_run_usb` (function, line 103) `void tick_run_usb(void)`
-  - `tick_run_audio` (function, line 113) `void tick_run_audio(void)`
-  - `tick_run_desktop` (function, line 123) `void tick_run_desktop(void)`
-  - `tick_audio_count` (function, line 133) `int tick_audio_count(void)`
-  - `tick_desktop_count` (function, line 144) `int tick_desktop_count(void)`
-  - `tick_desktop_due` (function, line 160) `int tick_desktop_due(unsigned long long ticks, unsigned interval)`
-- Depends on: `headers/tick.h`
+  - `kstrlen` (function, line 17) `unsigned long kstrlen(const char *s)`
+  - `kstrcpy` (function, line 23) `char *kstrcpy(char *dst, const char *src)`
+  - `kstrncpy` (function, line 29) `char *kstrncpy(char *dst, const char *src, unsigned long n)`
+  - `kstrncat` (function, line 35) `char *kstrncat(char *dst, const char *src, unsigned long n)`
+  - `kstrcmp` (function, line 43) `int kstrcmp(const char *a, const char *b)`
+  - `kstrncmp` (function, line 48) `int kstrncmp(const char *a, const char *b, unsigned long n)`
+  - `kstrchr` (function, line 53) `char *kstrchr(const char *s, int c)`
+  - `kstrstr` (function, line 58) `char *kstrstr(const char *hay, const char *ndl)`
+  - `kmemcpy` (function, line 84) `NO_LOOP_IDIOM void *kmemcpy(void *dst, const void *src, unsigned long n)`
+  - `kmemset` (function, line 95) `NO_LOOP_IDIOM void *kmemset(void *dst, int c, unsigned long n)`
+  - `kmemcmp` (function, line 105) `int kmemcmp(const void *a, const void *b, unsigned long n)`
+  - `kmemmove` (function, line 111) `NO_LOOP_IDIOM void *kmemmove(void *dst, const void *src, unsigned long n)`
+  - `memcpy` (function, line 123) `void *memcpy(void *dst, const void *src, unsigned long n)`
+  - `memmove` (function, line 127) `void *memmove(void *dst, const void *src, unsigned long n)`
+  - `memset` (function, line 131) `void *memset(void *dst, int c, unsigned long n)`
+  - `memcmp` (function, line 135) `int memcmp(const void *a, const void *b, unsigned long n)`
+  - `katol` (function, line 139) `long katol(const char *s)`
+  - `NO_LOOP_IDIOM` (macro, line 69) `#define NO_LOOP_IDIOM`
+  - `NO_LOOP_IDIOM` (macro, line 71) `#define NO_LOOP_IDIOM`
+  - `BULK_MIN` (macro, line 77) `#define BULK_MIN`
+  - `BYTE_LANES` (macro, line 79) `#define BYTE_LANES`
 
-## kernel/time.c
-- Doc: ktime_us: Microsecond resolution over the same calibrated ratio (Phase 0.2/0.3: clock_gettime...
+## kernel/symtab.c
 - Layer: utility
 - Language: c
 - Symbols:
-  - `ktime_rdtsc` (function, line 13) `static unsigned long ktime_rdtsc(void)`
-  - `ktime_init` (function, line 17) `static void ktime_init(void)`
-  - `ktime_ms` (function, line 31) `unsigned long ktime_ms(void)`
-  - `ktime_us` (function, line 39) `unsigned long ktime_us(void)`
-- Depends on: `headers/ktime.h`
+  - `k_register_symbol` (function, line 10) `void k_register_symbol(const char *name, void *addr)`
+  - `ksym_resolve` (function, line 18) `void *ksym_resolve(const char *name)`
+  - `kprog_slot` (function, line 34) `KProg *kprog_slot(const char *name)`
+  - `kprog_lookup` (function, line 42) `KProg *kprog_lookup(const char *name)`
+  - `k_register_program` (function, line 49) `void k_register_program(const char *name, prog_entry_t entry)`
+  - `k_register_process` (function, line 57) `void k_register_process(const char *name, void *proc_entry)`
+  - `k_spawn` (function, line 65) `int k_spawn(const char *name, int argc, char **argv)`
 
-## kernel/tty.c
+## kernel/sync.c
+- Doc: Blocking synchronization primitives (roadmap Phase 3.1).
 - Layer: utility
 - Language: c
 - Symbols:
-  - `put32` (function, line 21) `static void put32(unsigned char *p, unsigned v)`
-  - `get32` (function, line 28) `static unsigned get32(const unsigned char *p)`
-  - `tty_init` (function, line 33) `void tty_init(tty_t *t, void (*putc)(int))`
-  - `tty_reset_input` (function, line 51) `void tty_reset_input(tty_t *t)`
-  - `push_ready` (function, line 57) `static void push_ready(tty_t *t, int c)`
-  - `echo_char` (function, line 61) `static void echo_char(tty_t *t, int c)`
-  - `echo_erase` (function, line 71) `static void echo_erase(tty_t *t)`
-  - `flush_canon` (function, line 80) `static void flush_canon(tty_t *t, int newline)`
-  - `tty_feed` (function, line 87) `void tty_feed(tty_t *t, int c)`
-  - `tty_ready` (function, line 142) `unsigned tty_ready(const tty_t *t)`
-  - `tty_take` (function, line 146) `unsigned tty_take(tty_t *t, char *buf, unsigned n)`
-  - `tty_eof` (function, line 155) `int tty_eof(tty_t *t)`
-  - `tty_get_attrs` (function, line 161) `int tty_get_attrs(const tty_t *t, unsigned char *out)`
-  - `tty_set_attrs` (function, line 174) `int tty_set_attrs(tty_t *t, const unsigned char *in)`
-- Depends on: `headers/tty.h`
-
-## kernel/ui_font.c
-- Doc: Docstring: ui_font.c -- interface text for the desktop (ui_font.h).
-- Layer: presentation
-- Language: c
-- Symbols:
-  - `font_ready` (function, line 22) `static int font_ready(const char *path, ui_font_t *font, int *state)`
-  - `ui_font_ready` (function, line 45) `static int ui_font_ready(void)`
-  - `term_font_glyph` (function, line 49) `const unsigned char *term_font_glyph(unsigned long cp)`
-  - `ui_text_height` (function, line 59) `int ui_text_height(void)`
-  - `ui_text_width` (function, line 63) `int ui_text_width(const char *s)`
-  - `ui_glyph_blend` (function, line 79) `static void ui_glyph_blend(int x, int y, const unsigned char *rows, unsigned adv, unsigned long rgb)`
-  - `ui_glyph_bitmap` (function, line 92) `static void ui_glyph_bitmap(int x, int y, unsigned long cp, unsigned long rgb)`
-  - `ui_text` (function, line 100) `int ui_text(int x, int y, int max_w, const char *s, unsigned long rgb)`
-  - `UI_FONT_UNTRIED` (macro, line 16) `#define UI_FONT_UNTRIED`
-  - `UI_FONT_READY` (macro, line 17) `#define UI_FONT_READY`
-  - `UI_FONT_ABSENT` (macro, line 18) `#define UI_FONT_ABSENT`
-- Depends on: `headers/ui_font.h`, `headers/vga_fb.h`, `headers/wm_chrome.h`, `progs/utf8.h`
-
-## kernel/vga_cursor.c
-- Doc: Docstring: Hardware pointer sprite layer (kernel/vga_cursor.c).
-- Layer: utility
-- Language: c
-- Symbols:
-  - `cursor_save_bg` (function, line 40) `static void cursor_save_bg(int mx, int my)`
-  - `cursor_is_set` (function, line 50) `static int cursor_is_set(int i, int j)`
-  - `cursor_has_set_neighbour` (function, line 57) `static int cursor_has_set_neighbour(int i, int j)`
-  - `cursor_draw` (function, line 68) `static void cursor_draw(int mx, int my)`
-  - `cursor_restore` (function, line 81) `static void cursor_restore(int mx, int my)`
-  - `cursor_over` (function, line 96) `int cursor_over(int x0, int y0, int w, int h)`
-  - `cursor_place` (function, line 106) `void cursor_place(int mx, int my)`
-  - `cursor_move` (function, line 116) `void cursor_move(int mx, int my)`
-  - `cursor_erase` (function, line 133) `void cursor_erase(void)`
-  - `cursor_on_screen` (function, line 140) `int cursor_on_screen(int *x, int *y)`
-  - `cursor_invalidate` (function, line 148) `void cursor_invalidate(void)`
-  - `cursor_note_repaint` (function, line 154) `void cursor_note_repaint(int x0, int y0, int w, int h)`
-  - `CURSOR_TIP_X` (macro, line 28) `#define CURSOR_TIP_X`
-  - `CURSOR_TIP_Y` (macro, line 29) `#define CURSOR_TIP_Y`
-- Depends on: `headers/kernel/vga_cursor.h`, `headers/vga_fb.h`
+  - `wq_init` (function, line 29) `void wq_init(wait_queue_t *q)`
+  - `sleep_on` (function, line 35) `void sleep_on(wait_queue_t *q)`
+  - `wake_up` (function, line 56) `int wake_up(wait_queue_t *q)`
+  - `wake_up_all` (function, line 72) `int wake_up_all(wait_queue_t *q)`
+  - `mutex_init` (function, line 78) `void mutex_init(mutex_t *m)`
+  - `pi_valid` (function, line 95) `static int pi_valid(int pid)`
+  - `pi_set_base` (function, line 101) `void pi_set_base(int pid, int prio)`
+  - `pi_get_eff` (function, line 110) `int pi_get_eff(int pid)`
+  - `pi_recompute` (function, line 115) `static void pi_recompute(int pid)`
+  - `pi_boost` (function, line 126) `static void pi_boost(int waiter, int owner)`
+  - `mutex_lock` (function, line 152) `void mutex_lock(mutex_t *m)`
+  - `mutex_trylock` (function, line 172) `int mutex_trylock(mutex_t *m)`
+  - `mutex_unlock` (function, line 188) `void mutex_unlock(mutex_t *m)`
+  - `sem_init` (function, line 209) `void sem_init(sem_t *s, int value)`
+  - `sem_wait` (function, line 215) `void sem_wait(sem_t *s)`
+  - `sem_post` (function, line 229) `void sem_post(sem_t *s)`
+  - `cond_init` (function, line 237) `void cond_init(cond_t *c)`
+  - `cond_wait` (function, line 241) `void cond_wait(cond_t *c, mutex_t *m)`
+  - `cond_signal` (function, line 247) `void cond_signal(cond_t *c)`
+  - `cond_broadcast` (function, line 251) `void cond_broadcast(cond_t *c)`
+  - `rwlock_init` (function, line 255) `void rwlock_init(rwlock_t *rw)`
+  - `rwlock_read_trylock` (function, line 263) `int rwlock_read_trylock(rwlock_t *rw)`
+  - `rwlock_write_trylock` (function, line 277) `int rwlock_write_trylock(rwlock_t *rw)`
+  - `rwlock_read_lock` (function, line 289) `void rwlock_read_lock(rwlock_t *rw)`
+  - `rwlock_read_unlock` (function, line 296) `void rwlock_read_unlock(rwlock_t *rw)`
+  - `rwlock_write_lock` (function, line 306) `void rwlock_write_lock(rwlock_t *rw)`
+  - `rwlock_write_unlock` (function, line 328) `void rwlock_write_unlock(rwlock_t *rw)`
+  - `t_cur_pid` (variable, line 26) `extern int t_cur_pid;`
+- Depends on: `headers/sync.h`
 
 
 Next: [KB_kernel_p5.md](KB_kernel_p5.md)

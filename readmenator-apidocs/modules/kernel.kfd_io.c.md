@@ -17,18 +17,21 @@ Solid arrows stay in this module, dashed arrows leave it.
 flowchart LR
     n_kernel_kfd_io_c__kfile_user_read(["kfile_user_read"])
     n_headers_kernel_h__kpipe_empty_wopen["kernel.kpipe_empty_wopen"]
+    n_headers_sched_h__io_event_nap["sched.io_event_nap"]
+    n_headers_sched_h__io_event_seq["sched.io_event_seq"]
     n_headers_sched_h__signal_pending_current["sched.signal_pending_current"]
-    n_headers_sched_h__yield["sched.yield"]
     n_kernel_kfd_io_c__kfile_user_write(["kfile_user_write"])
     n_headers_kernel_h__kevent_write["kernel.kevent_write"]
     n_kernel_kfd_io_c__kfile_revents(["kfile_revents"])
     n_headers_pty_h__pty_poll["pty.pty_poll"]
     n_kernel_kfd_io_c__kfile_user_read -.-> n_headers_kernel_h__kpipe_empty_wopen
+    n_kernel_kfd_io_c__kfile_user_read -.-> n_headers_sched_h__io_event_nap
+    n_kernel_kfd_io_c__kfile_user_read -.-> n_headers_sched_h__io_event_seq
     n_kernel_kfd_io_c__kfile_user_read -.-> n_headers_sched_h__signal_pending_current
-    n_kernel_kfd_io_c__kfile_user_read -.-> n_headers_sched_h__yield
     n_kernel_kfd_io_c__kfile_user_write -.-> n_headers_kernel_h__kevent_write
+    n_kernel_kfd_io_c__kfile_user_write -.-> n_headers_sched_h__io_event_nap
+    n_kernel_kfd_io_c__kfile_user_write -.-> n_headers_sched_h__io_event_seq
     n_kernel_kfd_io_c__kfile_user_write -.-> n_headers_sched_h__signal_pending_current
-    n_kernel_kfd_io_c__kfile_user_write -.-> n_headers_sched_h__yield
     n_kernel_kfd_io_c__kfile_revents -.-> n_headers_pty_h__pty_poll
 ```
 
@@ -56,7 +59,7 @@ Linux read on a description: an eventfd takes its counter, a pipe read end block
 
 **Returns:** `long`
 
-*Calls:* [`kpipe_empty_wopen`](headers.kernel.h.md#kpipe_empty_wopen), [`signal_pending_current`](headers.sched.h.md#signal_pending_current), [`yield`](headers.sched.h.md#yield)
+*Calls:* [`kpipe_empty_wopen`](headers.kernel.h.md#kpipe_empty_wopen), [`io_event_nap`](headers.sched.h.md#io_event_nap), [`io_event_seq`](headers.sched.h.md#io_event_seq), [`signal_pending_current`](headers.sched.h.md#signal_pending_current)
 
 ---
 
@@ -64,7 +67,7 @@ Linux read on a description: an eventfd takes its counter, a pipe read end block
 
 ### `kfile_user_write`
 
-`function` | [kernel/kfd_io.c:50](../../kernel/kfd_io.c#L50)
+`function` | [kernel/kfd_io.c:52](../../kernel/kfd_io.c#L52)
 
 ```c
 long kfile_user_write(KFILE *f, const char *buf, long cnt)
@@ -82,7 +85,7 @@ Linux write on a description: an eventfd adds to its counter, a pipe write end b
 
 **Returns:** `long`
 
-*Calls:* [`kevent_write`](headers.kernel.h.md#kevent_write), [`signal_pending_current`](headers.sched.h.md#signal_pending_current), [`yield`](headers.sched.h.md#yield)
+*Calls:* [`kevent_write`](headers.kernel.h.md#kevent_write), [`io_event_nap`](headers.sched.h.md#io_event_nap), [`io_event_seq`](headers.sched.h.md#io_event_seq), [`signal_pending_current`](headers.sched.h.md#signal_pending_current)
 
 ---
 
@@ -90,7 +93,7 @@ Linux write on a description: an eventfd adds to its counter, a pipe write end b
 
 ### `kfile_revents`
 
-`function` | [kernel/kfd_io.c:82](../../kernel/kfd_io.c#L82)
+`function` | [kernel/kfd_io.c:86](../../kernel/kfd_io.c#L86)
 
 ```c
 int kfile_revents(KFILE *f)

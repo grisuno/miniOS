@@ -37,7 +37,7 @@ copying it onto the ramdisk, with no translation.
 | `docs/spec/wayland.md` | `wlcomp`, mailbox transport, chrome, desktop builtin |
 | `docs/spec/apps.md` | vedit, file, paint, themes, Lua, MicroPython, Lisp, Nuklear, doomedit |
 | `docs/spec/python.md` | MicroPython sockets/mip/select/time/asyncio, static CPython 3.12 + pip, Linux fd/dir syscalls |
-| `docs/spec/games.md` | DOOM, Quake 2 and the memory-map bugs it uncovered, Minicraft, Pokemon |
+| `docs/spec/games.md` | DOOM, Quake 2 and the memory-map bugs it uncovered, Minicraft, Pokemon, BX3D tile-view engine and ports (Ride, Trench Run, Mario 64), tile-map generator |
 | `docs/spec/topogpt3.md` | TopoGPT3 inference engine, weight formats, interactive commands |
 | `docs/spec/audio.md` | PC speaker, SB16, pcm2, Doom MUS, FM piano, OPL3 |
 | `docs/spec/performance.md` | measured optimizations: IDE, block cache, console, SB16, trace, LAPIC |
@@ -150,6 +150,7 @@ python3 tools/test_gui_pointer.py   # buttons, wheel, left_handed, natural_scrol
 python3 tools/test_gui_gfxview.py   # fullscreen DOOM, Alt+Enter, tile, minimize, close
 python3 tools/test_gui_freedom.py   # freedom-gui: typing, Ctrl+V/Ctrl+C clipboard, F11, menu click
 python3 tools/test_gui_freedom_page.py   # pages render in the confined tab worker
+python3 tools/test_gui_bx3d.py       # BX3D CVM games animate, take PS/2 keys, quit on Q, launch from Start
 ./tools/test_codecs.sh      # lzss/lz4/aes roundtrips (pass=3)
 ./tools/mutate.sh           # every mutant killed
 make test-tls test-vma test-lisp test-wl test-freedom-wl test-freedomui
@@ -157,7 +158,7 @@ make test-futex test-percpu-rq test-batch test-rcu test-sanitize test-tick test-
 make test-cred test-perm
 make test-driver test-sync test-pcm test-rtc test-vedit test-file test-paint test-png
 make test-arena test-leakcheck test-pcache
-make test-doomedit test-theme test-wm test-fx test-pipe test-panic test-pci test-httpd
+make test-doomedit test-bx3dedit test-bxplay test-theme test-wm test-fx test-pipe test-panic test-pci test-httpd
 make test-freedom-gui         # PS/2 keymap behind the full FreeDom GUI port
 make test-fat test-ext4 test-ktime test-randmix
 make test-mip test-select-map  # mip HTTP install vectors + live ELF install; fd_set<->pollfd mapping

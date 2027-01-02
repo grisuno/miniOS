@@ -1,500 +1,500 @@
-# Symbols (page 20 of 33)
+# Symbols (page 20 of 36)
 Previous: [SYMBOLS_p19.md](SYMBOLS_p19.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `HU_FONTSTART` | macro | `progs/doomgeneric/hu_stuff.h:27` | `#define HU_FONTSTART` |
-| `HU_Init` | function | `progs/doomgeneric/hu_stuff.h:46` | `void HU_Init(void);` |
-| `HU_MSGHEIGHT` | macro | `progs/doomgeneric/hu_stuff.h:38` | `#define HU_MSGHEIGHT` |
-| `HU_MSGTIMEOUT` | macro | `progs/doomgeneric/hu_stuff.h:40` | `#define HU_MSGTIMEOUT` |
-| `HU_MSGWIDTH` | macro | `progs/doomgeneric/hu_stuff.h:37` | `#define HU_MSGWIDTH` |
-| `HU_MSGX` | macro | `progs/doomgeneric/hu_stuff.h:35` | `#define HU_MSGX` |
-| `HU_MSGY` | macro | `progs/doomgeneric/hu_stuff.h:36` | `#define HU_MSGY` |
-| `HU_Start` | function | `progs/doomgeneric/hu_stuff.h:47` | `void HU_Start(void);` |
-| `HU_Ticker` | function | `progs/doomgeneric/hu_stuff.h:51` | `void HU_Ticker(void);` |
-| `HU_dequeueChatChar` | function | `progs/doomgeneric/hu_stuff.h:53` | `char HU_dequeueChatChar(void);` |
-| `__HU_STUFF_H__` | macro | `progs/doomgeneric/hu_stuff.h:19` | `#define __HU_STUFF_H__` |
-| `chat_macros` | variable | `progs/doomgeneric/hu_stuff.h:56` | `extern char *chat_macros[10];` |
-| `I_CDMusFirstTrack` | function | `progs/doomgeneric/i_cdmus.c:169` | `int I_CDMusFirstTrack(void)` |
-| `I_CDMusInit` | function | `progs/doomgeneric/i_cdmus.c:38` | `int I_CDMusInit(void)` |
-| `I_CDMusLastTrack` | function | `progs/doomgeneric/i_cdmus.c:202` | `int I_CDMusLastTrack(void)` |
-| `I_CDMusPlay` | function | `progs/doomgeneric/i_cdmus.c:107` | `int I_CDMusPlay(int track)` |
-| `I_CDMusPrintStartup` | function | `progs/doomgeneric/i_cdmus.c:92` | `void I_CDMusPrintStartup(void)` |
-| `I_CDMusResume` | function | `progs/doomgeneric/i_cdmus.c:145` | `int I_CDMusResume(void)` |
-| `I_CDMusSetVolume` | function | `progs/doomgeneric/i_cdmus.c:160` | `int I_CDMusSetVolume(int volume)` |
-| `I_CDMusStop` | function | `progs/doomgeneric/i_cdmus.c:130` | `int I_CDMusStop(void)` |
-| `I_CDMusTrackLength` | function | `progs/doomgeneric/i_cdmus.c:219` | `int I_CDMusTrackLength(int track_num)` |
-| `CDERR_BADDRIVE` | macro | `progs/doomgeneric/i_cdmus.h:24` | `#define CDERR_BADDRIVE` |
-| `CDERR_BADTRACK` | macro | `progs/doomgeneric/i_cdmus.h:25` | `#define CDERR_BADTRACK` |
-| `CDERR_DEVREQBASE` | macro | `progs/doomgeneric/i_cdmus.h:27` | `#define CDERR_DEVREQBASE` |
-| `CDERR_IOCTLBUFFMEM` | macro | `progs/doomgeneric/i_cdmus.h:26` | `#define CDERR_IOCTLBUFFMEM` |
-| `CDERR_NOAUDIOSUPPORT` | macro | `progs/doomgeneric/i_cdmus.h:22` | `#define CDERR_NOAUDIOSUPPORT` |
-| `CDERR_NOAUDIOTRACKS` | macro | `progs/doomgeneric/i_cdmus.h:23` | `#define CDERR_NOAUDIOTRACKS` |
-| `CDERR_NOTINSTALLED` | macro | `progs/doomgeneric/i_cdmus.h:21` | `#define CDERR_NOTINSTALLED` |
-| `I_CDMusFirstTrack` | function | `progs/doomgeneric/i_cdmus.h:37` | `int I_CDMusFirstTrack(void);` |
-| `I_CDMusInit` | function | `progs/doomgeneric/i_cdmus.h:31` | `int I_CDMusInit(void);` |
-| `I_CDMusLastTrack` | function | `progs/doomgeneric/i_cdmus.h:38` | `int I_CDMusLastTrack(void);` |
-| `I_CDMusPlay` | function | `progs/doomgeneric/i_cdmus.h:33` | `int I_CDMusPlay(int track);` |
-| `I_CDMusPrintStartup` | function | `progs/doomgeneric/i_cdmus.h:32` | `void I_CDMusPrintStartup(void);` |
-| `I_CDMusResume` | function | `progs/doomgeneric/i_cdmus.h:35` | `int I_CDMusResume(void);` |
-| `I_CDMusSetVolume` | function | `progs/doomgeneric/i_cdmus.h:36` | `int I_CDMusSetVolume(int volume);` |
-| `I_CDMusStop` | function | `progs/doomgeneric/i_cdmus.h:34` | `int I_CDMusStop(void);` |
-| `I_CDMusTrackLength` | function | `progs/doomgeneric/i_cdmus.h:39` | `int I_CDMusTrackLength(int track);` |
-| `__ICDMUS__` | macro | `progs/doomgeneric/i_cdmus.h:19` | `#define __ICDMUS__` |
-| `cd_Error` | variable | `progs/doomgeneric/i_cdmus.h:29` | `extern int cd_Error;` |
-| `ENDOOM_H` | macro | `progs/doomgeneric/i_endoom.c:30` | `#define ENDOOM_H` |
-| `ENDOOM_W` | macro | `progs/doomgeneric/i_endoom.c:29` | `#define ENDOOM_W` |
-| `I_Endoom` | function | `progs/doomgeneric/i_endoom.c:36` | `void I_Endoom(byte *endoom_data)` |
-| `I_Endoom` | function | `progs/doomgeneric/i_endoom.h:26` | `void I_Endoom(byte *data);` |
-| `__I_ENDOOM__` | macro | `progs/doomgeneric/i_endoom.h:21` | `#define __I_ENDOOM__` |
-| `GetTypedChar` | function | `progs/doomgeneric/i_input.c:242` | `static unsigned char GetTypedChar(unsigned char key)` |
-| `I_GetEvent` | function | `progs/doomgeneric/i_input.c:279` | `void I_GetEvent(void)` |
-| `I_InitInput` | function | `progs/doomgeneric/i_input.c:338` | `void I_InitInput(void)` |
-| `TranslateKey` | function | `progs/doomgeneric/i_input.c:225` | `static unsigned char TranslateKey(unsigned char key)` |
-| `UpdateShiftStatus` | function | `progs/doomgeneric/i_input.c:263` | `static void UpdateShiftStatus(int pressed, unsigned char key)` |
-| `DEAD_ZONE` | macro | `progs/doomgeneric/i_joystick.c:38` | `#define DEAD_ZONE` |
-| `GetAxisState` | function | `progs/doomgeneric/i_joystick.c:248` | `static int GetAxisState(int axis, int invert)` |
-| `GetButtonsState` | function | `progs/doomgeneric/i_joystick.c:228` | `static int GetButtonsState(void)` |
-| `I_BindJoystickVariables` | function | `progs/doomgeneric/i_joystick.c:339` | `void I_BindJoystickVariables(void)` |
-| `I_InitJoystick` | function | `progs/doomgeneric/i_joystick.c:115` | `void I_InitJoystick(void)` |
-| `I_ShutdownJoystick` | function | `progs/doomgeneric/i_joystick.c:77` | `void I_ShutdownJoystick(void)` |
-| `I_UpdateJoystick` | function | `progs/doomgeneric/i_joystick.c:321` | `void I_UpdateJoystick(void)` |
-| `IsAxisButton` | function | `progs/doomgeneric/i_joystick.c:171` | `static boolean IsAxisButton(int physbutton)` |
-| `IsValidAxis` | function | `progs/doomgeneric/i_joystick.c:90` | `static boolean IsValidAxis(int axis)` |
-| `ReadButtonState` | function | `progs/doomgeneric/i_joystick.c:203` | `static int ReadButtonState(int vbutton)` |
-| `BUTTON_AXIS` | macro | `progs/doomgeneric/i_joystick.h:33` | `#define BUTTON_AXIS` |
-| `BUTTON_AXIS_NEG` | macro | `progs/doomgeneric/i_joystick.h:39` | `#define BUTTON_AXIS_NEG(axis)` |
-| `BUTTON_AXIS_POS` | macro | `progs/doomgeneric/i_joystick.h:40` | `#define BUTTON_AXIS_POS(axis)` |
-| `CREATE_BUTTON_AXIS` | macro | `progs/doomgeneric/i_joystick.h:43` | `#define CREATE_BUTTON_AXIS(neg, pos)` |
-| `CREATE_HAT_AXIS` | macro | `progs/doomgeneric/i_joystick.h:57` | `#define CREATE_HAT_AXIS(hat, direction)` |
-| `HAT_AXIS` | macro | `progs/doomgeneric/i_joystick.h:48` | `#define HAT_AXIS` |
-| `HAT_AXIS_DIRECTION` | macro | `progs/doomgeneric/i_joystick.h:55` | `#define HAT_AXIS_DIRECTION(axis)` |
-| `HAT_AXIS_HAT` | macro | `progs/doomgeneric/i_joystick.h:53` | `#define HAT_AXIS_HAT(axis)` |
-| `HAT_AXIS_HORIZONTAL` | macro | `progs/doomgeneric/i_joystick.h:60` | `#define HAT_AXIS_HORIZONTAL` |
-| `HAT_AXIS_VERTICAL` | macro | `progs/doomgeneric/i_joystick.h:61` | `#define HAT_AXIS_VERTICAL` |
-| `IS_BUTTON_AXIS` | macro | `progs/doomgeneric/i_joystick.h:36` | `#define IS_BUTTON_AXIS(axis)` |
-| `IS_HAT_AXIS` | macro | `progs/doomgeneric/i_joystick.h:50` | `#define IS_HAT_AXIS(axis)` |
-| `I_BindJoystickVariables` | function | `progs/doomgeneric/i_joystick.h:67` | `void I_BindJoystickVariables(void);` |
-| `I_InitJoystick` | function | `progs/doomgeneric/i_joystick.h:63` | `void I_InitJoystick(void);` |
-| `I_ShutdownJoystick` | function | `progs/doomgeneric/i_joystick.h:64` | `void I_ShutdownJoystick(void);` |
-| `I_UpdateJoystick` | function | `progs/doomgeneric/i_joystick.h:65` | `void I_UpdateJoystick(void);` |
-| `NUM_VIRTUAL_BUTTONS` | macro | `progs/doomgeneric/i_joystick.h:25` | `#define NUM_VIRTUAL_BUTTONS` |
-| `__I_JOYSTICK__` | macro | `progs/doomgeneric/i_joystick.h:20` | `#define __I_JOYSTICK__` |
-| `D_DoomMain` | function | `progs/doomgeneric/i_main.c:33` | `void D_DoomMain (void);` |
-| `M_FindResponseFile` | function | `progs/doomgeneric/i_main.c:35` | `void M_FindResponseFile(void);` |
-| `dg_Create` | function | `progs/doomgeneric/i_main.c:37` | `void dg_Create();` |
-| `main` | function | `progs/doomgeneric/i_main.c:40` | `int main(int argc, char **argv)` |
-| `DOOM_PCM_DRUM_SMP` | macro | `progs/doomgeneric/i_minios_sound.c:126` | `#define DOOM_PCM_DRUM_SMP` |
-| `DOOM_PCM_RATE` | macro | `progs/doomgeneric/i_minios_sound.c:56` | `#define DOOM_PCM_RATE` |
-| `DOOM_PCM_VOL` | macro | `progs/doomgeneric/i_minios_sound.c:57` | `#define DOOM_PCM_VOL` |
-| `MUS_ARP_MAX` | macro | `progs/doomgeneric/i_minios_sound.c:124` | `#define MUS_ARP_MAX` |
-| `MUS_ARP_SLOT_MS` | macro | `progs/doomgeneric/i_minios_sound.c:121` | `#define MUS_ARP_SLOT_MS` |
-| `MUS_BASS_HOLD_MS` | macro | `progs/doomgeneric/i_minios_sound.c:122` | `#define MUS_BASS_HOLD_MS` |
-| `MUS_BASS_LINE_MIDI` | macro | `progs/doomgeneric/i_minios_sound.c:123` | `#define MUS_BASS_LINE_MIDI` |
-| `MUS_Init` | function | `progs/doomgeneric/i_minios_sound.c:411` | `static boolean MUS_Init(void)` |
-| `MUS_MusicIsPlaying` | function | `progs/doomgeneric/i_minios_sound.c:475` | `static boolean MUS_MusicIsPlaying(void)` |
-| `MUS_PERCUSSION_CHAN` | macro | `progs/doomgeneric/i_minios_sound.c:120` | `#define MUS_PERCUSSION_CHAN` |
-| `MUS_Pause` | function | `progs/doomgeneric/i_minios_sound.c:425` | `static void MUS_Pause(void)` |
-| `MUS_PlaySong` | function | `progs/doomgeneric/i_minios_sound.c:449` | `static void MUS_PlaySong(void *handle, boolean looping)` |
-| `MUS_Poll` | function | `progs/doomgeneric/i_minios_sound.c:479` | `static void MUS_Poll(void)` |
-| `MUS_RegisterSong` | function | `progs/doomgeneric/i_minios_sound.c:428` | `static void *MUS_RegisterSong(void *data, int len)` |
-| `MUS_Resume` | function | `progs/doomgeneric/i_minios_sound.c:426` | `static void MUS_Resume(void)` |
-| `MUS_SetMusicVolume` | function | `progs/doomgeneric/i_minios_sound.c:423` | `static void MUS_SetMusicVolume(int volume)` |
-| `MUS_Shutdown` | function | `progs/doomgeneric/i_minios_sound.c:416` | `static void MUS_Shutdown(void)` |
-| `MUS_StopSong` | function | `progs/doomgeneric/i_minios_sound.c:470` | `static void MUS_StopSong(void)` |
-| `MUS_TICKS_PER_SEC` | macro | `progs/doomgeneric/i_minios_sound.c:119` | `#define MUS_TICKS_PER_SEC` |
-| `MUS_UnRegisterSong` | function | `progs/doomgeneric/i_minios_sound.c:443` | `static void MUS_UnRegisterSong(void *handle)` |
-| `PCSPK_CHANNELS` | macro | `progs/doomgeneric/i_minios_sound.c:13` | `#define PCSPK_CHANNELS` |
-| `PCSPK_CacheSounds` | function | `progs/doomgeneric/i_minios_sound.c:654` | `static void PCSPK_CacheSounds(sfxinfo_t *s, int n)` |
-| `PCSPK_GetSfxLumpNum` | function | `progs/doomgeneric/i_minios_sound.c:530` | `static int PCSPK_GetSfxLumpNum(sfxinfo_t *sfx)` |
-| `PCSPK_Init` | function | `progs/doomgeneric/i_minios_sound.c:513` | `static boolean PCSPK_Init(boolean use_sfx_prefix)` |
-| `PCSPK_Shutdown` | function | `progs/doomgeneric/i_minios_sound.c:520` | `static void PCSPK_Shutdown(void)` |
-| `PCSPK_SoundIsPlaying` | function | `progs/doomgeneric/i_minios_sound.c:648` | `static boolean PCSPK_SoundIsPlaying(int channel)` |
-| `PCSPK_StartSound` | function | `progs/doomgeneric/i_minios_sound.c:592` | `static int PCSPK_StartSound(sfxinfo_t *sfx, int channel, int vol, int sep)` |
-| `PCSPK_StopSound` | function | `progs/doomgeneric/i_minios_sound.c:642` | `static void PCSPK_StopSound(int channel)` |
-| `PCSPK_TICK_MS` | macro | `progs/doomgeneric/i_minios_sound.c:14` | `#define PCSPK_TICK_MS` |
-| `PCSPK_Update` | function | `progs/doomgeneric/i_minios_sound.c:550` | `static void PCSPK_Update(void)` |
-| `PCSPK_UpdateSoundParams` | function | `progs/doomgeneric/i_minios_sound.c:588` | `static void PCSPK_UpdateSoundParams(int ch, int v, int s)` |
-| `audio_close` | function | `progs/doomgeneric/i_minios_sound.c:93` | `static void audio_close(void)` |
-| `audio_ensure` | function | `progs/doomgeneric/i_minios_sound.c:69` | `static void audio_ensure(void)` |
-| `audio_pump` | function | `progs/doomgeneric/i_minios_sound.c:78` | `static void audio_pump(void)` |
-| `audio_tone` | function | `progs/doomgeneric/i_minios_sound.c:86` | `static void audio_tone(unsigned freq)` |
-| `free_channel` | function | `progs/doomgeneric/i_minios_sound.c:541` | `static void free_channel(int i)` |
-| `mus_advance` | function | `progs/doomgeneric/i_minios_sound.c:289` | `static void mus_advance(mus_player_t *m, unsigned long ms)` |
-| `mus_advance_pcm` | function | `progs/doomgeneric/i_minios_sound.c:370` | `static void mus_advance_pcm(mus_player_t *m)` |
-| `mus_build_chord` | function | `progs/doomgeneric/i_minios_sound.c:237` | `static void mus_build_chord(mus_player_t *m)` |
-| `mus_hold_tone` | function | `progs/doomgeneric/i_minios_sound.c:262` | `static void mus_hold_tone(unsigned freq, unsigned long ms)` |
-| `mus_next_block` | function | `progs/doomgeneric/i_minios_sound.c:184` | `static int mus_next_block(mus_player_t *m, unsigned long *out)` |
-| `mus_note_cmp` | function | `progs/doomgeneric/i_minios_sound.c:229` | `static int mus_note_cmp(const void *a, const void *b)` |
-| `mus_play_chord` | function | `progs/doomgeneric/i_minios_sound.c:275` | `static void mus_play_chord(mus_player_t *m)` |
-| `mus_player_t` | struct | `progs/doomgeneric/i_minios_sound.c:147` | `` |
-| `mus_read_varlen` | function | `progs/doomgeneric/i_minios_sound.c:170` | `static int mus_read_varlen(mus_player_t *m, unsigned long *out)` |
-| `mus_render_pcm` | function | `progs/doomgeneric/i_minios_sound.c:321` | `static void mus_render_pcm(mus_player_t *m, unsigned char *out, unsigned n)` |
-| `mus_render_push` | function | `progs/doomgeneric/i_minios_sound.c:360` | `static void mus_render_push(mus_player_t *m, unsigned n)` |
-| `muted` | function | `progs/doomgeneric/i_minios_sound.c:52` | `* pcm2 while sfx stay muted (effect tones ruined the melody);` |
-| `pcspk_channel_t` | struct | `progs/doomgeneric/i_minios_sound.c:18` | `` |
-| `sys_pcm2_close` | function | `progs/doomgeneric/i_minios_sound.c:45` | `static void sys_pcm2_close(void)` |
-| `sys_pcm2_open` | function | `progs/doomgeneric/i_minios_sound.c:39` | `static long sys_pcm2_open(long flags)` |
-| `sys_pcm2_write` | function | `progs/doomgeneric/i_minios_sound.c:42` | `static long sys_pcm2_write(const void *buf, long len)` |
-| `sys_time` | function | `progs/doomgeneric/i_minios_sound.c:36` | `static long sys_time(void)` |
-| `sys_tone_hw` | function | `progs/doomgeneric/i_minios_sound.c:33` | `static long sys_tone_hw(unsigned f)` |
-| `DRAW_PIXEL2` | macro | `progs/doomgeneric/i_scale.c:1099` | `#define DRAW_PIXEL2` |
-| `DRAW_PIXEL3` | macro | `progs/doomgeneric/i_scale.c:1194` | `#define DRAW_PIXEL3` |
-| `DRAW_PIXEL4` | macro | `progs/doomgeneric/i_scale.c:1276` | `#define DRAW_PIXEL4` |
-| `DRAW_PIXEL5` | macro | `progs/doomgeneric/i_scale.c:1387` | `#define DRAW_PIXEL5` |
-| `FindNearestColor` | function | `progs/doomgeneric/i_scale.c:295` | `static int FindNearestColor(byte *palette, int r, int g, int b)` |
-| `GenerateStretchTable` | function | `progs/doomgeneric/i_scale.c:332` | `static byte *GenerateStretchTable(byte *palette, int pct)` |
-| `I_InitScale` | function | `progs/doomgeneric/i_scale.c:61` | `void I_InitScale(byte *_src_buffer, byte *_dest_buffer, int _dest_pitch)` |
-| `I_InitSquashTable` | function | `progs/doomgeneric/i_scale.c:387` | `static void I_InitSquashTable(byte *palette)` |
-| `I_InitStretchTables` | function | `progs/doomgeneric/i_scale.c:361` | `static void I_InitStretchTables(byte *palette)` |
-| `I_ResetScaleTables` | function | `progs/doomgeneric/i_scale.c:404` | `void I_ResetScaleTables(byte *palette)` |
-| `I_Scale1x` | function | `progs/doomgeneric/i_scale.c:75` | `static boolean I_Scale1x(int x1, int y1, int x2, int y2)` |
-| `I_Scale2x` | function | `progs/doomgeneric/i_scale.c:105` | `static boolean I_Scale2x(int x1, int y1, int x2, int y2)` |
-| `I_Scale3x` | function | `progs/doomgeneric/i_scale.c:146` | `static boolean I_Scale3x(int x1, int y1, int x2, int y2)` |
-| `I_Scale4x` | function | `progs/doomgeneric/i_scale.c:191` | `static boolean I_Scale4x(int x1, int y1, int x2, int y2)` |
-| `I_Scale5x` | function | `progs/doomgeneric/i_scale.c:240` | `static boolean I_Scale5x(int x1, int y1, int x2, int y2)` |
-| `I_Squash1x` | function | `progs/doomgeneric/i_scale.c:1061` | `static boolean I_Squash1x(int x1, int y1, int x2, int y2)` |
-| `I_Squash2x` | function | `progs/doomgeneric/i_scale.c:1160` | `static boolean I_Squash2x(int x1, int y1, int x2, int y2)` |
-| `I_Squash3x` | function | `progs/doomgeneric/i_scale.c:1243` | `static boolean I_Squash3x(int x1, int y1, int x2, int y2)` |
-| `I_Squash4x` | function | `progs/doomgeneric/i_scale.c:1354` | `static boolean I_Squash4x(int x1, int y1, int x2, int y2)` |
-| `I_Squash5x` | function | `progs/doomgeneric/i_scale.c:1419` | `static boolean I_Squash5x(int x1, int y1, int x2, int y2)` |
-| `I_Stretch1x` | function | `progs/doomgeneric/i_scale.c:450` | `static boolean I_Stretch1x(int x1, int y1, int x2, int y2)` |
-| `I_Stretch2x` | function | `progs/doomgeneric/i_scale.c:539` | `static boolean I_Stretch2x(int x1, int y1, int x2, int y2)` |
-| `I_Stretch3x` | function | `progs/doomgeneric/i_scale.c:654` | `static boolean I_Stretch3x(int x1, int y1, int x2, int y2)` |
-| `I_Stretch4x` | function | `progs/doomgeneric/i_scale.c:795` | `static boolean I_Stretch4x(int x1, int y1, int x2, int y2)` |
-| `I_Stretch5x` | function | `progs/doomgeneric/i_scale.c:942` | `static boolean I_Stretch5x(int x1, int y1, int x2, int y2)` |
-| `WriteBlendedLine1x` | function | `progs/doomgeneric/i_scale.c:434` | `static inline void WriteBlendedLine1x(byte *dest, byte *src1, byte *src2,                        ...` |
-| `WriteBlendedLine2x` | function | `progs/doomgeneric/i_scale.c:520` | `static inline void WriteBlendedLine2x(byte *dest, byte *src1, byte *src2,                        ...` |
-| `WriteBlendedLine3x` | function | `progs/doomgeneric/i_scale.c:634` | `static inline void WriteBlendedLine3x(byte *dest, byte *src1, byte *src2,                        ...` |
-| `WriteBlendedLine4x` | function | `progs/doomgeneric/i_scale.c:774` | `static inline void WriteBlendedLine4x(byte *dest, byte *src1, byte *src2,                        ...` |
-| `WriteLine2x` | function | `progs/doomgeneric/i_scale.c:507` | `static inline void WriteLine2x(byte *dest, byte *src)` |
-| `WriteLine3x` | function | `progs/doomgeneric/i_scale.c:620` | `static inline void WriteLine3x(byte *dest, byte *src)` |
-| `WriteLine4x` | function | `progs/doomgeneric/i_scale.c:759` | `static inline void WriteLine4x(byte *dest, byte *src)` |
-| `WriteLine5x` | function | `progs/doomgeneric/i_scale.c:924` | `static inline void WriteLine5x(byte *dest, byte *src)` |
-| `WriteSquashedLine1x` | function | `progs/doomgeneric/i_scale.c:1030` | `static inline void WriteSquashedLine1x(byte *dest, byte *src)` |
-| `WriteSquashedLine2x` | function | `progs/doomgeneric/i_scale.c:1102` | `static inline void WriteSquashedLine2x(byte *dest, byte *src)` |
-| `WriteSquashedLine3x` | function | `progs/doomgeneric/i_scale.c:1197` | `static inline void WriteSquashedLine3x(byte *dest, byte *src)` |
-| `WriteSquashedLine4x` | function | `progs/doomgeneric/i_scale.c:1279` | `static inline void WriteSquashedLine4x(byte *dest, byte *src)` |
-| `WriteSquashedLine5x` | function | `progs/doomgeneric/i_scale.c:1390` | `static inline void WriteSquashedLine5x(byte *dest, byte *src)` |
-| `inline` | macro | `progs/doomgeneric/i_scale.c:32` | `#define inline` |
-| `I_InitScale` | function | `progs/doomgeneric/i_scale.h:25` | `void I_InitScale(byte *_src_buffer, byte *_dest_buffer, int _dest_pitch);` |
-| `I_ResetScaleTables` | function | `progs/doomgeneric/i_scale.h:26` | `void I_ResetScaleTables(byte *palette);` |
-| `__I_SCALE__` | macro | `progs/doomgeneric/i_scale.h:21` | `#define __I_SCALE__` |
-| `mode_scale_1x` | variable | `progs/doomgeneric/i_scale.h:30` | `extern screen_mode_t mode_scale_1x;` |
-| `mode_scale_2x` | variable | `progs/doomgeneric/i_scale.h:31` | `extern screen_mode_t mode_scale_2x;` |
-| `mode_scale_3x` | variable | `progs/doomgeneric/i_scale.h:32` | `extern screen_mode_t mode_scale_3x;` |
-| `mode_scale_4x` | variable | `progs/doomgeneric/i_scale.h:33` | `extern screen_mode_t mode_scale_4x;` |
-| `mode_scale_5x` | variable | `progs/doomgeneric/i_scale.h:34` | `extern screen_mode_t mode_scale_5x;` |
-| `mode_squash_1x` | variable | `progs/doomgeneric/i_scale.h:46` | `extern screen_mode_t mode_squash_1x;` |
-| `mode_squash_2x` | variable | `progs/doomgeneric/i_scale.h:47` | `extern screen_mode_t mode_squash_2x;` |
-| `mode_squash_3x` | variable | `progs/doomgeneric/i_scale.h:48` | `extern screen_mode_t mode_squash_3x;` |
-| `mode_squash_4x` | variable | `progs/doomgeneric/i_scale.h:49` | `extern screen_mode_t mode_squash_4x;` |
-| `mode_squash_5x` | variable | `progs/doomgeneric/i_scale.h:50` | `extern screen_mode_t mode_squash_5x;` |
-| `mode_stretch_1x` | variable | `progs/doomgeneric/i_scale.h:38` | `extern screen_mode_t mode_stretch_1x;` |
-| `mode_stretch_2x` | variable | `progs/doomgeneric/i_scale.h:39` | `extern screen_mode_t mode_stretch_2x;` |
-| `mode_stretch_3x` | variable | `progs/doomgeneric/i_scale.h:40` | `extern screen_mode_t mode_stretch_3x;` |
-| `mode_stretch_4x` | variable | `progs/doomgeneric/i_scale.h:41` | `extern screen_mode_t mode_stretch_4x;` |
-| `mode_stretch_5x` | variable | `progs/doomgeneric/i_scale.h:42` | `extern screen_mode_t mode_stretch_5x;` |
-| `CheckVolumeSeparation` | function | `progs/doomgeneric/i_sound.c:288` | `static void CheckVolumeSeparation(int *vol, int *sep)` |
-| `I_BindSoundVariables` | function | `progs/doomgeneric/i_sound.c:440` | `void I_BindSoundVariables(void)` |
-| `I_GetSfxLumpNum` | function | `progs/doomgeneric/i_sound.c:263` | `int I_GetSfxLumpNum(sfxinfo_t *sfxinfo)` |
-| `I_InitMusic` | function | `progs/doomgeneric/i_sound.c:359` | `void I_InitMusic(void)` |
-| `I_InitSound` | function | `progs/doomgeneric/i_sound.c:195` | `void I_InitSound(boolean use_sfx_prefix)` |
-| `I_InitTimidityConfig` | function | `progs/doomgeneric/i_sound.c:65` | `extern void I_InitTimidityConfig(void);` |
-| `I_MusicIsPlaying` | function | `progs/doomgeneric/i_sound.c:428` | `boolean I_MusicIsPlaying(void)` |
-| `I_PauseSong` | function | `progs/doomgeneric/i_sound.c:376` | `void I_PauseSong(void)` |
-| `I_PlaySong` | function | `progs/doomgeneric/i_sound.c:412` | `void I_PlaySong(void *handle, boolean looping)` |
-| `I_PrecacheSounds` | function | `progs/doomgeneric/i_sound.c:351` | `void I_PrecacheSounds(sfxinfo_t *sounds, int num_sounds)` |
-| `I_RegisterSong` | function | `progs/doomgeneric/i_sound.c:392` | `void *I_RegisterSong(void *data, int len)` |
-| `I_ResumeSong` | function | `progs/doomgeneric/i_sound.c:384` | `void I_ResumeSong(void)` |
-| `I_SetMusicVolume` | function | `progs/doomgeneric/i_sound.c:368` | `void I_SetMusicVolume(int volume)` |
-| `I_ShutdownMusic` | function | `progs/doomgeneric/i_sound.c:363` | `void I_ShutdownMusic(void)` |
-| `I_ShutdownSound` | function | `progs/doomgeneric/i_sound.c:250` | `void I_ShutdownSound(void)` |
-| `I_SoundIsPlaying` | function | `progs/doomgeneric/i_sound.c:339` | `boolean I_SoundIsPlaying(int channel)` |
-| `I_StartSound` | function | `progs/doomgeneric/i_sound.c:318` | `int I_StartSound(sfxinfo_t *sfxinfo, int channel, int vol, int sep)` |
-| `I_StopSong` | function | `progs/doomgeneric/i_sound.c:420` | `void I_StopSong(void)` |
-| `I_StopSound` | function | `progs/doomgeneric/i_sound.c:331` | `void I_StopSound(int channel)` |
-| `I_UnRegisterSong` | function | `progs/doomgeneric/i_sound.c:404` | `void I_UnRegisterSong(void *handle)` |
-| `I_UpdateSound` | function | `progs/doomgeneric/i_sound.c:275` | `void I_UpdateSound(void)` |
-| `I_UpdateSoundParams` | function | `progs/doomgeneric/i_sound.c:309` | `void I_UpdateSoundParams(int channel, int vol, int sep)` |
-| `InitMusicModule` | function | `progs/doomgeneric/i_sound.c:163` | `static void InitMusicModule(void)` |
-| `InitSfxModule` | function | `progs/doomgeneric/i_sound.c:135` | `static void InitSfxModule(boolean use_sfx_prefix)` |
-| `SndDeviceInList` | function | `progs/doomgeneric/i_sound.c:116` | `static boolean SndDeviceInList(snddevice_t device, snddevice_t *list,                            ...` |
-| `libsamplerate_scale` | variable | `progs/doomgeneric/i_sound.c:444` | `extern float libsamplerate_scale;` |
-| `music_opl_module` | variable | `progs/doomgeneric/i_sound.c:69` | `extern music_module_t music_opl_module;` |
-| `music_pcspeaker_module` | variable | `progs/doomgeneric/i_sound.c:70` | `extern music_module_t music_pcspeaker_module;` |
-| `music_sdl_module` | variable | `progs/doomgeneric/i_sound.c:68` | `extern music_module_t music_sdl_module;` |
-| `opl_io_port` | variable | `progs/doomgeneric/i_sound.c:74` | `extern int opl_io_port;` |
-| `sound_pcsound_module` | variable | `progs/doomgeneric/i_sound.c:67` | `extern sound_module_t sound_pcsound_module;` |
-| `sound_sdl_module` | variable | `progs/doomgeneric/i_sound.c:66` | `extern sound_module_t sound_sdl_module;` |
-| `timidity_cfg_path` | variable | `progs/doomgeneric/i_sound.c:78` | `extern char *timidity_cfg_path;` |
-| `use_libsamplerate` | variable | `progs/doomgeneric/i_sound.c:443` | `extern int use_libsamplerate;` |
-| `I_BindSoundVariables` | function | `progs/doomgeneric/i_sound.h:235` | `void I_BindSoundVariables(void);` |
-| `I_GetSfxLumpNum` | function | `progs/doomgeneric/i_sound.h:154` | `int I_GetSfxLumpNum(sfxinfo_t *sfxinfo);` |
-| `I_InitMusic` | function | `progs/doomgeneric/i_sound.h:217` | `void I_InitMusic(void);` |
-| `I_InitSound` | function | `progs/doomgeneric/i_sound.h:152` | `void I_InitSound(boolean use_sfx_prefix);` |
-| `I_PauseSong` | function | `progs/doomgeneric/i_sound.h:220` | `void I_PauseSong(void);` |
-| `I_PlaySong` | function | `progs/doomgeneric/i_sound.h:224` | `void I_PlaySong(void *handle, boolean looping);` |
-| `I_PrecacheSounds` | function | `progs/doomgeneric/i_sound.h:160` | `void I_PrecacheSounds(sfxinfo_t *sounds, int num_sounds);` |
-| `I_RegisterSong` | function | `progs/doomgeneric/i_sound.h:222` | `void *I_RegisterSong(void *data, int len);` |
-| `I_ResumeSong` | function | `progs/doomgeneric/i_sound.h:221` | `void I_ResumeSong(void);` |
-| `I_SetMusicVolume` | function | `progs/doomgeneric/i_sound.h:219` | `void I_SetMusicVolume(int volume);` |
-| `I_ShutdownMusic` | function | `progs/doomgeneric/i_sound.h:218` | `void I_ShutdownMusic(void);` |
-| `I_ShutdownSound` | function | `progs/doomgeneric/i_sound.h:153` | `void I_ShutdownSound(void);` |
-| `I_StartSound` | function | `progs/doomgeneric/i_sound.h:157` | `int I_StartSound(sfxinfo_t *sfxinfo, int channel, int vol, int sep);` |
-| `I_StopSong` | function | `progs/doomgeneric/i_sound.h:225` | `void I_StopSong(void);` |
-| `I_StopSound` | function | `progs/doomgeneric/i_sound.h:158` | `void I_StopSound(int channel);` |
-| `I_UnRegisterSong` | function | `progs/doomgeneric/i_sound.h:223` | `void I_UnRegisterSong(void *handle);` |
-| `I_UpdateSound` | function | `progs/doomgeneric/i_sound.h:155` | `void I_UpdateSound(void);` |
-| `I_UpdateSoundParams` | function | `progs/doomgeneric/i_sound.h:156` | `void I_UpdateSoundParams(int channel, int vol, int sep);` |
-| `__I_SOUND__` | macro | `progs/doomgeneric/i_sound.h:21` | `#define __I_SOUND__` |
-| `music_module_t` | struct | `progs/doomgeneric/i_sound.h:164` | `` |
-| `musicinfo_t` | struct | `progs/doomgeneric/i_sound.h:72` | `` |
-| `sfxinfo_struct` | struct | `progs/doomgeneric/i_sound.h:31` | `` |
-| `sfxinfo_t` | type_alias | `progs/doomgeneric/i_sound.h:29` | `typedef struct sfxinfo_struct sfxinfo_t;` |
-| `snd_cachesize` | variable | `progs/doomgeneric/i_sound.h:231` | `extern int snd_cachesize;` |
-| `snd_maxslicetime_ms` | variable | `progs/doomgeneric/i_sound.h:232` | `extern int snd_maxslicetime_ms;` |
-| `snd_musiccmd` | variable | `progs/doomgeneric/i_sound.h:233` | `extern char *snd_musiccmd;` |
-| `snd_musicdevice` | variable | `progs/doomgeneric/i_sound.h:229` | `extern int snd_musicdevice;` |
-| `snd_samplerate` | variable | `progs/doomgeneric/i_sound.h:230` | `extern int snd_samplerate;` |
-| `snd_sfxdevice` | variable | `progs/doomgeneric/i_sound.h:228` | `extern int snd_sfxdevice;` |
-| `sound_module_t` | struct | `progs/doomgeneric/i_sound.h:105` | `` |
-| `LONG` | macro | `progs/doomgeneric/i_swap.h:35` | `#define LONG(x)` |
-| `LONG` | macro | `progs/doomgeneric/i_swap.h:48` | `#define LONG(x)` |
-| `SHORT` | macro | `progs/doomgeneric/i_swap.h:34` | `#define SHORT(x)` |
-| `SHORT` | macro | `progs/doomgeneric/i_swap.h:47` | `#define SHORT(x)` |
-| `SYS_BIG_ENDIAN` | macro | `progs/doomgeneric/i_swap.h:42` | `#define SYS_BIG_ENDIAN` |
-| `SYS_LITTLE_ENDIAN` | macro | `progs/doomgeneric/i_swap.h:40` | `#define SYS_LITTLE_ENDIAN` |
-| `SYS_LITTLE_ENDIAN` | macro | `progs/doomgeneric/i_swap.h:50` | `#define SYS_LITTLE_ENDIAN` |
-| `__I_SWAP__` | macro | `progs/doomgeneric/i_swap.h:21` | `#define __I_SWAP__` |
-| `AutoAllocMemory` | function | `progs/doomgeneric/i_system.c:95` | `static byte *AutoAllocMemory(int *size, int default_ram, int min_ram)` |
-| `DEFAULT_RAM` | macro | `progs/doomgeneric/i_system.c:58` | `#define DEFAULT_RAM` |
-| `DOS_MEM_DUMP_SIZE` | macro | `progs/doomgeneric/i_system.c:490` | `#define DOS_MEM_DUMP_SIZE` |
-| `EscapeShellString` | function | `progs/doomgeneric/i_system.c:280` | `static char *EscapeShellString(char *string)` |
-| `I_AtExit` | function | `progs/doomgeneric/i_system.c:73` | `void I_AtExit(atexit_func_t func, boolean run_on_error)` |
-| `I_ConsoleStdout` | function | `progs/doomgeneric/i_system.c:210` | `boolean I_ConsoleStdout(void)` |
-| `I_Error` | function | `progs/doomgeneric/i_system.c:359` | `void I_Error (char *error, ...)` |
-| `I_GetMemoryValue` | function | `progs/doomgeneric/i_system.c:502` | `boolean I_GetMemoryValue(unsigned int offset, void *value, int size)` |
-| `I_PrintBanner` | function | `progs/doomgeneric/i_system.c:166` | `void I_PrintBanner(char *msg)` |
-| `I_PrintDivider` | function | `progs/doomgeneric/i_system.c:177` | `void I_PrintDivider(void)` |
-| `I_PrintStartupBanner` | function | `progs/doomgeneric/i_system.c:189` | `void I_PrintStartupBanner(char *gamedescription)` |
-| `I_Quit` | function | `progs/doomgeneric/i_system.c:246` | `void I_Quit (void)` |
-| `I_Tactile` | function | `progs/doomgeneric/i_system.c:87` | `void I_Tactile(int on, int off, int total)` |
-| `I_ZoneBase` | function | `progs/doomgeneric/i_system.c:133` | `byte *I_ZoneBase (int *size)` |
-| `MIN_RAM` | macro | `progs/doomgeneric/i_system.c:59` | `#define MIN_RAM` |
-| `WIN32_LEAN_AND_MEAN` | macro | `progs/doomgeneric/i_system.c:27` | `#define WIN32_LEAN_AND_MEAN` |
-| `ZENITY_BINARY` | macro | `progs/doomgeneric/i_system.c:268` | `#define ZENITY_BINARY` |
-| `ZenityAvailable` | function | `progs/doomgeneric/i_system.c:272` | `static int ZenityAvailable(void)` |
-| `ZenityErrorBox` | function | `progs/doomgeneric/i_system.c:323` | `static int ZenityErrorBox(char *message)` |
-| `atexit_listentry_s` | struct | `progs/doomgeneric/i_system.c:64` | `` |
-| `atexit_listentry_t` | type_alias | `progs/doomgeneric/i_system.c:60` | `typedef struct atexit_listentry_s atexit_listentry_t;` |
-| `I_AtExit` | function | `progs/doomgeneric/i_system.h:65` | `void I_AtExit(atexit_func_t func, boolean run_if_error);` |
-| `I_BaseTiccmd` | function | `progs/doomgeneric/i_system.h:48` | `ticcmd_t* I_BaseTiccmd (void);` |
-| `I_BindVariables` | function | `progs/doomgeneric/i_system.h:69` | `void I_BindVariables(void);` |
-| `I_Error` | function | `progs/doomgeneric/i_system.h:55` | `void I_Error (char *error, ...);` |
-| `I_Init` | function | `progs/doomgeneric/i_system.h:30` | `void I_Init (void);` |
-| `I_PrintBanner` | function | `progs/doomgeneric/i_system.h:77` | `void I_PrintBanner(char *text);` |
-| `I_PrintDivider` | function | `progs/doomgeneric/i_system.h:81` | `void I_PrintDivider(void);` |
-| `I_PrintStartupBanner` | function | `progs/doomgeneric/i_system.h:73` | `void I_PrintStartupBanner(char *gamedescription);` |
-| `I_Quit` | function | `progs/doomgeneric/i_system.h:53` | `void I_Quit (void);` |
-| `I_Tactile` | function | `progs/doomgeneric/i_system.h:57` | `void I_Tactile (int on, int off, int total);` |
-| `I_ZoneBase` | function | `progs/doomgeneric/i_system.h:35` | `byte* I_ZoneBase (int *size);` |
-| `__I_SYSTEM__` | macro | `progs/doomgeneric/i_system.h:21` | `#define __I_SYSTEM__` |
-| `I_GetTicks` | function | `progs/doomgeneric/i_timer.c:37` | `int I_GetTicks(void)` |
-| `I_GetTime` | function | `progs/doomgeneric/i_timer.c:42` | `int  I_GetTime (void)` |
-| `I_GetTimeMS` | function | `progs/doomgeneric/i_timer.c:61` | `int I_GetTimeMS(void)` |
-| `I_InitTimer` | function | `progs/doomgeneric/i_timer.c:89` | `void I_InitTimer(void)` |
-| `I_Sleep` | function | `progs/doomgeneric/i_timer.c:75` | `void I_Sleep(int ms)` |
-| `I_WaitVBL` | function | `progs/doomgeneric/i_timer.c:83` | `void I_WaitVBL(int count)` |
-| `I_GetTime` | function | `progs/doomgeneric/i_timer.h:27` | `int I_GetTime (void);` |
-| `I_GetTimeMS` | function | `progs/doomgeneric/i_timer.h:30` | `int I_GetTimeMS (void);` |
-| `I_InitTimer` | function | `progs/doomgeneric/i_timer.h:36` | `void I_InitTimer(void);` |
-| `I_Sleep` | function | `progs/doomgeneric/i_timer.h:33` | `void I_Sleep(int ms);` |
-| `I_WaitVBL` | function | `progs/doomgeneric/i_timer.h:39` | `void I_WaitVBL(int count);` |
-| `TICRATE` | macro | `progs/doomgeneric/i_timer.h:23` | `#define TICRATE` |
-| `__I_TIMER__` | macro | `progs/doomgeneric/i_timer.h:21` | `#define __I_TIMER__` |
-| `FB_BitField` | struct | `progs/doomgeneric/i_video.c:54` | `` |
-| `FB_ScreenInfo` | struct | `progs/doomgeneric/i_video.c:60` | `` |
-| `GFX_RGB565` | macro | `progs/doomgeneric/i_video.c:310` | `#define GFX_RGB565(r, g, b)` |
-| `GFX_RGB565_B` | macro | `progs/doomgeneric/i_video.c:313` | `#define GFX_RGB565_B(color)` |
-| `GFX_RGB565_G` | macro | `progs/doomgeneric/i_video.c:312` | `#define GFX_RGB565_G(color)` |
-| `GFX_RGB565_R` | macro | `progs/doomgeneric/i_video.c:311` | `#define GFX_RGB565_R(color)` |
-| `I_BeginRead` | function | `progs/doomgeneric/i_video.c:369` | `void I_BeginRead (void)` |
-| `I_BindVideoVariables` | function | `progs/doomgeneric/i_video.c:394` | `void I_BindVideoVariables (void)` |
-| `I_CheckIsScreensaver` | function | `progs/doomgeneric/i_video.c:402` | `void I_CheckIsScreensaver (void)` |
-| `I_DisplayFPSDots` | function | `progs/doomgeneric/i_video.c:398` | `void I_DisplayFPSDots (boolean dots_on)` |
-| `I_EnableLoadingDisk` | function | `progs/doomgeneric/i_video.c:390` | `void I_EnableLoadingDisk(void)` |
-| `I_EndRead` | function | `progs/doomgeneric/i_video.c:373` | `void I_EndRead (void)` |
-| `I_FinishUpdate` | function | `progs/doomgeneric/i_video.c:255` | `void I_FinishUpdate (void)` |
-| `I_GetEvent` | function | `progs/doomgeneric/i_video.c:89` | `void I_GetEvent(void);` |
-| `I_GetPaletteIndex` | function | `progs/doomgeneric/i_video.c:333` | `int I_GetPaletteIndex (int r, int g, int b)` |
-| `I_GraphicsCheckCommandLine` | function | `progs/doomgeneric/i_video.c:382` | `void I_GraphicsCheckCommandLine (void)` |
-| `I_InitGraphics` | function | `progs/doomgeneric/i_video.c:179` | `void I_InitGraphics (void)` |
-| `I_InitInput` | function | `progs/doomgeneric/i_video.c:228` | `extern int I_InitInput(void);` |
-| `I_ReadScreen` | function | `progs/doomgeneric/i_video.c:302` | `void I_ReadScreen (byte* scr)` |
-| `I_SetGrabMouseCallback` | function | `progs/doomgeneric/i_video.c:386` | `void I_SetGrabMouseCallback (grabmouse_callback_t func)` |
-| `I_SetPalette` | function | `progs/doomgeneric/i_video.c:315` | `void I_SetPalette (byte* palette)` |
-| `I_SetWindowTitle` | function | `progs/doomgeneric/i_video.c:377` | `void I_SetWindowTitle (char *title)` |
-| `I_ShutdownGraphics` | function | `progs/doomgeneric/i_video.c:232` | `void I_ShutdownGraphics (void)` |
-| `I_StartFrame` | function | `progs/doomgeneric/i_video.c:237` | `void I_StartFrame (void)` |
-| `I_StartTic` | function | `progs/doomgeneric/i_video.c:242` | `void I_StartTic (void)` |
-| `I_UpdateNoBlit` | function | `progs/doomgeneric/i_video.c:247` | `void I_UpdateNoBlit (void)` |
-| `cmap_to_fb` | function | `progs/doomgeneric/i_video.c:152` | `void cmap_to_fb(uint8_t * out, uint8_t * in, int in_pixels)` |
-| `cmap_to_rgb565` | function | `progs/doomgeneric/i_video.c:131` | `void cmap_to_rgb565(uint16_t * out, uint8_t * in, int in_pixels)` |
-| `col_t` | struct | `progs/doomgeneric/i_video.c:120` | `` |
-| `color` | struct | `progs/doomgeneric/i_video.c:80` | `` |
-| `minios_palette_dirty` | variable | `progs/doomgeneric/i_video.c:52` | `extern volatile int minios_palette_dirty;` |
-| `I_BeginRead` | function | `progs/doomgeneric/i_video.h:112` | `void I_BeginRead (void);` |
-| `I_BindVideoVariables` | function | `progs/doomgeneric/i_video.h:120` | `void I_BindVideoVariables(void);` |
-| `I_CheckIsScreensaver` | function | `progs/doomgeneric/i_video.h:116` | `void I_CheckIsScreensaver(void);` |
-| `I_DisplayFPSDots` | function | `progs/doomgeneric/i_video.h:119` | `void I_DisplayFPSDots(boolean dots_on);` |
-| `I_EnableLoadingDisk` | function | `progs/doomgeneric/i_video.h:137` | `void I_EnableLoadingDisk(void);` |
-| `I_FinishUpdate` | function | `progs/doomgeneric/i_video.h:108` | `void I_FinishUpdate (void);` |
-| `I_GetPaletteIndex` | function | `progs/doomgeneric/i_video.h:105` | `int I_GetPaletteIndex(int r, int g, int b);` |
-| `I_GraphicsCheckCommandLine` | function | `progs/doomgeneric/i_video.h:99` | `void I_GraphicsCheckCommandLine(void);` |
-| `I_InitGraphics` | function | `progs/doomgeneric/i_video.h:97` | `void I_InitGraphics (void);` |
-| `I_InitWindowIcon` | function | `progs/doomgeneric/i_video.h:123` | `void I_InitWindowIcon(void);` |
-| `I_InitWindowTitle` | function | `progs/doomgeneric/i_video.h:122` | `void I_InitWindowTitle(void);` |
-| `I_ReadScreen` | function | `progs/doomgeneric/i_video.h:110` | `void I_ReadScreen (byte* scr);` |
-| `I_SetGrabMouseCallback` | function | `progs/doomgeneric/i_video.h:117` | `void I_SetGrabMouseCallback(grabmouse_callback_t func);` |
-| `I_SetPalette` | function | `progs/doomgeneric/i_video.h:104` | `void I_SetPalette (byte* palette);` |
-| `I_SetWindowTitle` | function | `progs/doomgeneric/i_video.h:114` | `void I_SetWindowTitle(char *title);` |
-| `I_ShutdownGraphics` | function | `progs/doomgeneric/i_video.h:101` | `void I_ShutdownGraphics(void);` |
-| `I_StartFrame` | function | `progs/doomgeneric/i_video.h:128` | `void I_StartFrame (void);` |
-| `I_StartTic` | function | `progs/doomgeneric/i_video.h:133` | `void I_StartTic (void);` |
-| `I_UpdateNoBlit` | function | `progs/doomgeneric/i_video.h:107` | `void I_UpdateNoBlit (void);` |
-| `I_VideoBuffer` | variable | `progs/doomgeneric/i_video.h:147` | `extern byte *I_VideoBuffer;` |
-| `MAX_MOUSE_BUTTONS` | macro | `progs/doomgeneric/i_video.h:38` | `#define MAX_MOUSE_BUTTONS` |
-| `SCREENHEIGHT` | macro | `progs/doomgeneric/i_video.h:28` | `#define SCREENHEIGHT` |
-| `SCREENHEIGHT_4_3` | macro | `progs/doomgeneric/i_video.h:36` | `#define SCREENHEIGHT_4_3` |
-| `SCREENWIDTH` | macro | `progs/doomgeneric/i_video.h:27` | `#define SCREENWIDTH` |
-| `SCREENWIDTH_4_3` | macro | `progs/doomgeneric/i_video.h:32` | `#define SCREENWIDTH_4_3` |
-| `__I_VIDEO__` | macro | `progs/doomgeneric/i_video.h:21` | `#define __I_VIDEO__` |
-| `aspect_ratio_correct` | variable | `progs/doomgeneric/i_video.h:153` | `extern int aspect_ratio_correct;` |
-| `diskicon_readbytes` | variable | `progs/doomgeneric/i_video.h:156` | `extern int diskicon_readbytes;` |
-| `fullscreen` | variable | `progs/doomgeneric/i_video.h:152` | `extern int fullscreen;` |
-| `mouse_acceleration` | variable | `progs/doomgeneric/i_video.h:142` | `extern float mouse_acceleration;` |
-| `mouse_threshold` | variable | `progs/doomgeneric/i_video.h:143` | `extern int mouse_threshold;` |
-| `screen_bpp` | variable | `progs/doomgeneric/i_video.h:151` | `extern int screen_bpp;` |
-| `screen_height` | variable | `progs/doomgeneric/i_video.h:150` | `extern int screen_height;` |
-| `screen_mode_t` | struct | `progs/doomgeneric/i_video.h:40` | `` |
-| `screen_width` | variable | `progs/doomgeneric/i_video.h:149` | `extern int screen_width;` |
-| `screensaver_mode` | variable | `progs/doomgeneric/i_video.h:145` | `extern boolean screensaver_mode;` |
-| `screenvisible` | variable | `progs/doomgeneric/i_video.h:140` | `extern boolean screenvisible;` |
-| `show_diskicon` | variable | `progs/doomgeneric/i_video.h:155` | `extern int show_diskicon;` |
-| `usegamma` | variable | `progs/doomgeneric/i_video.h:146` | `extern int usegamma;` |
-| `vanilla_keyboard_mapping` | variable | `progs/doomgeneric/i_video.h:144` | `extern int vanilla_keyboard_mapping;` |
-| `video_driver` | variable | `progs/doomgeneric/i_video.h:139` | `extern char *video_driver;` |
-| `A_BFGSpray` | function | `progs/doomgeneric/info.c:73` | `void A_BFGSpray();` |
-| `A_BFGsound` | function | `progs/doomgeneric/info.c:71` | `void A_BFGsound();` |
-| `A_BabyMetal` | function | `progs/doomgeneric/info.c:110` | `void A_BabyMetal();` |
-| `A_BossDeath` | function | `progs/doomgeneric/info.c:100` | `void A_BossDeath();` |
-| `A_BrainAwake` | function | `progs/doomgeneric/info.c:120` | `void A_BrainAwake();` |
-| `A_BrainDie` | function | `progs/doomgeneric/info.c:119` | `void A_BrainDie();` |
-| `A_BrainExplode` | function | `progs/doomgeneric/info.c:124` | `void A_BrainExplode();` |
-| `A_BrainPain` | function | `progs/doomgeneric/info.c:117` | `void A_BrainPain();` |
-| `A_BrainScream` | function | `progs/doomgeneric/info.c:118` | `void A_BrainScream();` |
-| `A_BrainSpit` | function | `progs/doomgeneric/info.c:121` | `void A_BrainSpit();` |
-| `A_BruisAttack` | function | `progs/doomgeneric/info.c:106` | `void A_BruisAttack();` |
-| `A_BspiAttack` | function | `progs/doomgeneric/info.c:111` | `void A_BspiAttack();` |
-| `A_CPosAttack` | function | `progs/doomgeneric/info.c:101` | `void A_CPosAttack();` |
-| `A_CPosRefire` | function | `progs/doomgeneric/info.c:102` | `void A_CPosRefire();` |
-| `A_Chase` | function | `progs/doomgeneric/info.c:80` | `void A_Chase();` |
-| `A_CheckReload` | function | `progs/doomgeneric/info.c:62` | `void A_CheckReload();` |
-| `A_CloseShotgun2` | function | `progs/doomgeneric/info.c:65` | `void A_CloseShotgun2();` |
-| `A_CyberAttack` | function | `progs/doomgeneric/info.c:113` | `void A_CyberAttack();` |
-| `A_Explode` | function | `progs/doomgeneric/info.c:74` | `void A_Explode();` |
-| `A_FaceTarget` | function | `progs/doomgeneric/info.c:81` | `void A_FaceTarget();` |
-| `A_Fall` | function | `progs/doomgeneric/info.c:77` | `void A_Fall();` |
-| `A_FatAttack1` | function | `progs/doomgeneric/info.c:97` | `void A_FatAttack1();` |
-| `A_FatAttack2` | function | `progs/doomgeneric/info.c:98` | `void A_FatAttack2();` |
-| `A_FatAttack3` | function | `progs/doomgeneric/info.c:99` | `void A_FatAttack3();` |
-| `A_FatRaise` | function | `progs/doomgeneric/info.c:96` | `void A_FatRaise();` |
-| `A_Fire` | function | `progs/doomgeneric/info.c:90` | `void A_Fire();` |
-| `A_FireBFG` | function | `progs/doomgeneric/info.c:72` | `void A_FireBFG();` |
-| `A_FireCGun` | function | `progs/doomgeneric/info.c:66` | `void A_FireCGun();` |
-| `A_FireCrackle` | function | `progs/doomgeneric/info.c:91` | `void A_FireCrackle();` |
-| `A_FireMissile` | function | `progs/doomgeneric/info.c:68` | `void A_FireMissile();` |
-| `A_FirePistol` | function | `progs/doomgeneric/info.c:57` | `void A_FirePistol();` |
-| `A_FirePlasma` | function | `progs/doomgeneric/info.c:70` | `void A_FirePlasma();` |
-| `A_FireShotgun` | function | `progs/doomgeneric/info.c:59` | `void A_FireShotgun();` |
-| `A_FireShotgun2` | function | `progs/doomgeneric/info.c:61` | `void A_FireShotgun2();` |
-| `A_GunFlash` | function | `progs/doomgeneric/info.c:67` | `void A_GunFlash();` |
-| `A_HeadAttack` | function | `progs/doomgeneric/info.c:105` | `void A_HeadAttack();` |
-| `A_Hoof` | function | `progs/doomgeneric/info.c:112` | `void A_Hoof();` |
-| `A_KeenDie` | function | `progs/doomgeneric/info.c:116` | `void A_KeenDie();` |
-| `A_Light0` | function | `progs/doomgeneric/info.c:51` | `void A_Light0();` |
-| `A_Light1` | function | `progs/doomgeneric/info.c:58` | `void A_Light1();` |
-| `A_Light2` | function | `progs/doomgeneric/info.c:60` | `void A_Light2();` |
-| `A_LoadShotgun2` | function | `progs/doomgeneric/info.c:64` | `void A_LoadShotgun2();` |
-| `A_Look` | function | `progs/doomgeneric/info.c:79` | `void A_Look();` |
-| `A_Lower` | function | `progs/doomgeneric/info.c:53` | `void A_Lower();` |
-| `A_Metal` | function | `progs/doomgeneric/info.c:108` | `void A_Metal();` |
-| `A_OpenShotgun2` | function | `progs/doomgeneric/info.c:63` | `void A_OpenShotgun2();` |
-| `A_Pain` | function | `progs/doomgeneric/info.c:75` | `void A_Pain();` |
-| `A_PainAttack` | function | `progs/doomgeneric/info.c:114` | `void A_PainAttack();` |
-| `A_PainDie` | function | `progs/doomgeneric/info.c:115` | `void A_PainDie();` |
-| `A_PlayerScream` | function | `progs/doomgeneric/info.c:76` | `void A_PlayerScream();` |
-| `A_PosAttack` | function | `progs/doomgeneric/info.c:82` | `void A_PosAttack();` |
-| `A_Punch` | function | `progs/doomgeneric/info.c:55` | `void A_Punch();` |
-| `A_Raise` | function | `progs/doomgeneric/info.c:54` | `void A_Raise();` |
-| `A_ReFire` | function | `progs/doomgeneric/info.c:56` | `void A_ReFire();` |
-| `A_SPosAttack` | function | `progs/doomgeneric/info.c:84` | `void A_SPosAttack();` |
-| `A_SargAttack` | function | `progs/doomgeneric/info.c:104` | `void A_SargAttack();` |
-| `A_Saw` | function | `progs/doomgeneric/info.c:69` | `void A_Saw();` |
-| `A_Scream` | function | `progs/doomgeneric/info.c:83` | `void A_Scream();` |
-| `A_SkelFist` | function | `progs/doomgeneric/info.c:94` | `void A_SkelFist();` |
-| `A_SkelMissile` | function | `progs/doomgeneric/info.c:95` | `void A_SkelMissile();` |
-| `A_SkelWhoosh` | function | `progs/doomgeneric/info.c:93` | `void A_SkelWhoosh();` |
-| `A_SkullAttack` | function | `progs/doomgeneric/info.c:107` | `void A_SkullAttack();` |
-| `A_SpawnFly` | function | `progs/doomgeneric/info.c:123` | `void A_SpawnFly();` |
-| `A_SpawnSound` | function | `progs/doomgeneric/info.c:122` | `void A_SpawnSound();` |
-| `A_SpidRefire` | function | `progs/doomgeneric/info.c:109` | `void A_SpidRefire();` |
-| `A_StartFire` | function | `progs/doomgeneric/info.c:89` | `void A_StartFire();` |
-| `A_Tracer` | function | `progs/doomgeneric/info.c:92` | `void A_Tracer();` |
-| `A_TroopAttack` | function | `progs/doomgeneric/info.c:103` | `void A_TroopAttack();` |
-| `A_VileAttack` | function | `progs/doomgeneric/info.c:88` | `void A_VileAttack();` |
-| `A_VileChase` | function | `progs/doomgeneric/info.c:85` | `void A_VileChase();` |
-| `A_VileStart` | function | `progs/doomgeneric/info.c:86` | `void A_VileStart();` |
-| `A_VileTarget` | function | `progs/doomgeneric/info.c:87` | `void A_VileTarget();` |
-| `A_WeaponReady` | function | `progs/doomgeneric/info.c:52` | `void A_WeaponReady();` |
-| `A_XScream` | function | `progs/doomgeneric/info.c:78` | `void A_XScream();` |
-| `__INFO__` | macro | `progs/doomgeneric/info.h:22` | `#define __INFO__` |
-| `mobjinfo` | variable | `progs/doomgeneric/info.h:1329` | `extern mobjinfo_t mobjinfo[NUMMOBJTYPES];` |
-| `mobjinfo_t` | struct | `progs/doomgeneric/info.h:1301` | `` |
-| `sprnames` | variable | `progs/doomgeneric/info.h:1157` | `extern char *sprnames[];` |
-| `state_t` | struct | `progs/doomgeneric/info.h:1144` | `` |
-| `states` | variable | `progs/doomgeneric/info.h:1156` | `extern state_t states[NUMSTATES];` |
-| `LoadResponseFile` | function | `progs/doomgeneric/m_argv.c:75` | `static void LoadResponseFile(int argv_index)` |
-| `MAXARGVS` | macro | `progs/doomgeneric/m_argv.c:73` | `#define MAXARGVS` |
-| `M_CheckParm` | function | `progs/doomgeneric/m_argv.c:68` | `int M_CheckParm(char *check)` |
-| `M_CheckParmWithArgs` | function | `progs/doomgeneric/m_argv.c:43` | `int M_CheckParmWithArgs(char *check, int num_args)` |
-| `M_FindResponseFile` | function | `progs/doomgeneric/m_argv.c:235` | `void M_FindResponseFile(void)` |
-| `M_GetExecutableName` | function | `progs/doomgeneric/m_argv.c:250` | `char *M_GetExecutableName(void)` |
-| `M_ParmExists` | function | `progs/doomgeneric/m_argv.c:63` | `boolean M_ParmExists(char *check)` |
-| `M_CheckParm` | function | `progs/doomgeneric/m_argv.h:33` | `int M_CheckParm (char* check);` |
-| `M_CheckParmWithArgs` | function | `progs/doomgeneric/m_argv.h:37` | `int M_CheckParmWithArgs(char *check, int num_args);` |
-| `M_FindResponseFile` | function | `progs/doomgeneric/m_argv.h:39` | `void M_FindResponseFile(void);` |
-| `M_GetExecutableName` | function | `progs/doomgeneric/m_argv.h:47` | `char *M_GetExecutableName(void);` |
-| `__M_ARGV__` | macro | `progs/doomgeneric/m_argv.h:21` | `#define __M_ARGV__` |
-| `myargc` | variable | `progs/doomgeneric/m_argv.h:28` | `extern int myargc;` |
-| `myargv` | variable | `progs/doomgeneric/m_argv.h:29` | `extern char** myargv;` |
-| `M_AddToBox` | function | `progs/doomgeneric/m_bbox.c:36` | `void M_AddToBox ( fixed_t*	box,   fixed_t	x,   fixed_t	y )` |
-| `M_ClearBox` | function | `progs/doomgeneric/m_bbox.c:29` | `void M_ClearBox (fixed_t *box)` |
-| `M_AddToBox` | function | `progs/doomgeneric/m_bbox.h:41` | `void M_AddToBox ( fixed_t* box, fixed_t x, fixed_t y );` |
-| `M_ClearBox` | function | `progs/doomgeneric/m_bbox.h:38` | `void M_ClearBox (fixed_t* box);` |
-| `__M_BBOX__` | macro | `progs/doomgeneric/m_bbox.h:21` | `#define __M_BBOX__` |
-| `cht_CheckCheat` | function | `progs/doomgeneric/m_cheat.c:35` | `int cht_CheckCheat ( cheatseq_t*	cht,   char		key )` |
-| `cht_GetParam` | function | `progs/doomgeneric/m_cheat.c:82` | `void cht_GetParam ( cheatseq_t*	cht,   char*		buffer )` |
-| `CHEAT` | macro | `progs/doomgeneric/m_cheat.h:29` | `#define CHEAT(value, parameters)` |
-| `MAX_CHEAT_LEN` | macro | `progs/doomgeneric/m_cheat.h:32` | `#define MAX_CHEAT_LEN` |
-| `MAX_CHEAT_PARAMS` | macro | `progs/doomgeneric/m_cheat.h:33` | `#define MAX_CHEAT_PARAMS` |
-| `__M_CHEAT__` | macro | `progs/doomgeneric/m_cheat.h:21` | `#define __M_CHEAT__` |
-| `cheatseq_t` | struct | `progs/doomgeneric/m_cheat.h:35` | `` |
-| `cht_CheckCheat` | function | `progs/doomgeneric/m_cheat.h:51` | `int cht_CheckCheat ( cheatseq_t* cht, char key );` |
-| `cht_GetParam` | function | `progs/doomgeneric/m_cheat.h:57` | `void cht_GetParam ( cheatseq_t* cht, char* buffer );` |
-| `CONFIG_VARIABLE_FLOAT` | macro | `progs/doomgeneric/m_config.c:104` | `#define CONFIG_VARIABLE_FLOAT(name)` |
-| `CONFIG_VARIABLE_GENERIC` | macro | `progs/doomgeneric/m_config.c:95` | `#define CONFIG_VARIABLE_GENERIC(name, type)` |
-| `CONFIG_VARIABLE_INT` | macro | `progs/doomgeneric/m_config.c:100` | `#define CONFIG_VARIABLE_INT(name)` |
+| `PHUSTR_10` | macro | `progs/doomgeneric/d_englsh.h:224` | `#define PHUSTR_10` |
+| `PHUSTR_11` | macro | `progs/doomgeneric/d_englsh.h:225` | `#define PHUSTR_11` |
+| `PHUSTR_12` | macro | `progs/doomgeneric/d_englsh.h:227` | `#define PHUSTR_12` |
+| `PHUSTR_13` | macro | `progs/doomgeneric/d_englsh.h:228` | `#define PHUSTR_13` |
+| `PHUSTR_14` | macro | `progs/doomgeneric/d_englsh.h:229` | `#define PHUSTR_14` |
+| `PHUSTR_15` | macro | `progs/doomgeneric/d_englsh.h:230` | `#define PHUSTR_15` |
+| `PHUSTR_16` | macro | `progs/doomgeneric/d_englsh.h:231` | `#define PHUSTR_16` |
+| `PHUSTR_17` | macro | `progs/doomgeneric/d_englsh.h:232` | `#define PHUSTR_17` |
+| `PHUSTR_18` | macro | `progs/doomgeneric/d_englsh.h:233` | `#define PHUSTR_18` |
+| `PHUSTR_19` | macro | `progs/doomgeneric/d_englsh.h:234` | `#define PHUSTR_19` |
+| `PHUSTR_2` | macro | `progs/doomgeneric/d_englsh.h:216` | `#define PHUSTR_2` |
+| `PHUSTR_20` | macro | `progs/doomgeneric/d_englsh.h:235` | `#define PHUSTR_20` |
+| `PHUSTR_21` | macro | `progs/doomgeneric/d_englsh.h:237` | `#define PHUSTR_21` |
+| `PHUSTR_22` | macro | `progs/doomgeneric/d_englsh.h:238` | `#define PHUSTR_22` |
+| `PHUSTR_23` | macro | `progs/doomgeneric/d_englsh.h:239` | `#define PHUSTR_23` |
+| `PHUSTR_24` | macro | `progs/doomgeneric/d_englsh.h:240` | `#define PHUSTR_24` |
+| `PHUSTR_25` | macro | `progs/doomgeneric/d_englsh.h:241` | `#define PHUSTR_25` |
+| `PHUSTR_26` | macro | `progs/doomgeneric/d_englsh.h:242` | `#define PHUSTR_26` |
+| `PHUSTR_27` | macro | `progs/doomgeneric/d_englsh.h:243` | `#define PHUSTR_27` |
+| `PHUSTR_28` | macro | `progs/doomgeneric/d_englsh.h:244` | `#define PHUSTR_28` |
+| `PHUSTR_29` | macro | `progs/doomgeneric/d_englsh.h:245` | `#define PHUSTR_29` |
+| `PHUSTR_3` | macro | `progs/doomgeneric/d_englsh.h:217` | `#define PHUSTR_3` |
+| `PHUSTR_30` | macro | `progs/doomgeneric/d_englsh.h:246` | `#define PHUSTR_30` |
+| `PHUSTR_31` | macro | `progs/doomgeneric/d_englsh.h:248` | `#define PHUSTR_31` |
+| `PHUSTR_32` | macro | `progs/doomgeneric/d_englsh.h:249` | `#define PHUSTR_32` |
+| `PHUSTR_4` | macro | `progs/doomgeneric/d_englsh.h:218` | `#define PHUSTR_4` |
+| `PHUSTR_5` | macro | `progs/doomgeneric/d_englsh.h:219` | `#define PHUSTR_5` |
+| `PHUSTR_6` | macro | `progs/doomgeneric/d_englsh.h:220` | `#define PHUSTR_6` |
+| `PHUSTR_7` | macro | `progs/doomgeneric/d_englsh.h:221` | `#define PHUSTR_7` |
+| `PHUSTR_8` | macro | `progs/doomgeneric/d_englsh.h:222` | `#define PHUSTR_8` |
+| `PHUSTR_9` | macro | `progs/doomgeneric/d_englsh.h:223` | `#define PHUSTR_9` |
+| `PRESSKEY` | macro | `progs/doomgeneric/d_englsh.h:36` | `#define PRESSKEY` |
+| `PRESSYN` | macro | `progs/doomgeneric/d_englsh.h:37` | `#define PRESSYN` |
+| `QLOADNET` | macro | `progs/doomgeneric/d_englsh.h:40` | `#define QLOADNET` |
+| `QLPROMPT` | macro | `progs/doomgeneric/d_englsh.h:44` | `#define QLPROMPT` |
+| `QSAVESPOT` | macro | `progs/doomgeneric/d_englsh.h:41` | `#define QSAVESPOT` |
+| `QSPROMPT` | macro | `progs/doomgeneric/d_englsh.h:43` | `#define QSPROMPT` |
+| `QUITMSG` | macro | `progs/doomgeneric/d_englsh.h:38` | `#define QUITMSG` |
+| `SAVEDEAD` | macro | `progs/doomgeneric/d_englsh.h:42` | `#define SAVEDEAD` |
+| `STSTR_BEHOLD` | macro | `progs/doomgeneric/d_englsh.h:347` | `#define STSTR_BEHOLD` |
+| `STSTR_BEHOLDX` | macro | `progs/doomgeneric/d_englsh.h:348` | `#define STSTR_BEHOLDX` |
+| `STSTR_CHOPPERS` | macro | `progs/doomgeneric/d_englsh.h:350` | `#define STSTR_CHOPPERS` |
+| `STSTR_CLEV` | macro | `progs/doomgeneric/d_englsh.h:351` | `#define STSTR_CLEV` |
+| `STSTR_DQDOFF` | macro | `progs/doomgeneric/d_englsh.h:339` | `#define STSTR_DQDOFF` |
+| `STSTR_DQDON` | macro | `progs/doomgeneric/d_englsh.h:338` | `#define STSTR_DQDON` |
+| `STSTR_FAADDED` | macro | `progs/doomgeneric/d_englsh.h:342` | `#define STSTR_FAADDED` |
+| `STSTR_KFAADDED` | macro | `progs/doomgeneric/d_englsh.h:341` | `#define STSTR_KFAADDED` |
+| `STSTR_MUS` | macro | `progs/doomgeneric/d_englsh.h:336` | `#define STSTR_MUS` |
+| `STSTR_NCOFF` | macro | `progs/doomgeneric/d_englsh.h:345` | `#define STSTR_NCOFF` |
+| `STSTR_NCON` | macro | `progs/doomgeneric/d_englsh.h:344` | `#define STSTR_NCON` |
+| `STSTR_NOMUS` | macro | `progs/doomgeneric/d_englsh.h:337` | `#define STSTR_NOMUS` |
+| `SWSTRING` | macro | `progs/doomgeneric/d_englsh.h:54` | `#define SWSTRING` |
+| `T1TEXT` | macro | `progs/doomgeneric/d_englsh.h:598` | `#define T1TEXT` |
+| `T2TEXT` | macro | `progs/doomgeneric/d_englsh.h:613` | `#define T2TEXT` |
+| `T3TEXT` | macro | `progs/doomgeneric/d_englsh.h:625` | `#define T3TEXT` |
+| `T4TEXT` | macro | `progs/doomgeneric/d_englsh.h:635` | `#define T4TEXT` |
+| `T5TEXT` | macro | `progs/doomgeneric/d_englsh.h:649` | `#define T5TEXT` |
+| `T6TEXT` | macro | `progs/doomgeneric/d_englsh.h:657` | `#define T6TEXT` |
+| `THUSTR_1` | macro | `progs/doomgeneric/d_englsh.h:251` | `#define THUSTR_1` |
+| `THUSTR_10` | macro | `progs/doomgeneric/d_englsh.h:260` | `#define THUSTR_10` |
+| `THUSTR_11` | macro | `progs/doomgeneric/d_englsh.h:261` | `#define THUSTR_11` |
+| `THUSTR_12` | macro | `progs/doomgeneric/d_englsh.h:263` | `#define THUSTR_12` |
+| `THUSTR_13` | macro | `progs/doomgeneric/d_englsh.h:264` | `#define THUSTR_13` |
+| `THUSTR_14` | macro | `progs/doomgeneric/d_englsh.h:265` | `#define THUSTR_14` |
+| `THUSTR_15` | macro | `progs/doomgeneric/d_englsh.h:266` | `#define THUSTR_15` |
+| `THUSTR_16` | macro | `progs/doomgeneric/d_englsh.h:267` | `#define THUSTR_16` |
+| `THUSTR_17` | macro | `progs/doomgeneric/d_englsh.h:268` | `#define THUSTR_17` |
+| `THUSTR_18` | macro | `progs/doomgeneric/d_englsh.h:269` | `#define THUSTR_18` |
+| `THUSTR_19` | macro | `progs/doomgeneric/d_englsh.h:270` | `#define THUSTR_19` |
+| `THUSTR_2` | macro | `progs/doomgeneric/d_englsh.h:252` | `#define THUSTR_2` |
+| `THUSTR_20` | macro | `progs/doomgeneric/d_englsh.h:271` | `#define THUSTR_20` |
+| `THUSTR_21` | macro | `progs/doomgeneric/d_englsh.h:273` | `#define THUSTR_21` |
+| `THUSTR_22` | macro | `progs/doomgeneric/d_englsh.h:274` | `#define THUSTR_22` |
+| `THUSTR_23` | macro | `progs/doomgeneric/d_englsh.h:275` | `#define THUSTR_23` |
+| `THUSTR_24` | macro | `progs/doomgeneric/d_englsh.h:276` | `#define THUSTR_24` |
+| `THUSTR_25` | macro | `progs/doomgeneric/d_englsh.h:277` | `#define THUSTR_25` |
+| `THUSTR_26` | macro | `progs/doomgeneric/d_englsh.h:278` | `#define THUSTR_26` |
+| `THUSTR_27` | macro | `progs/doomgeneric/d_englsh.h:279` | `#define THUSTR_27` |
+| `THUSTR_28` | macro | `progs/doomgeneric/d_englsh.h:280` | `#define THUSTR_28` |
+| `THUSTR_29` | macro | `progs/doomgeneric/d_englsh.h:281` | `#define THUSTR_29` |
+| `THUSTR_3` | macro | `progs/doomgeneric/d_englsh.h:253` | `#define THUSTR_3` |
+| `THUSTR_30` | macro | `progs/doomgeneric/d_englsh.h:282` | `#define THUSTR_30` |
+| `THUSTR_31` | macro | `progs/doomgeneric/d_englsh.h:284` | `#define THUSTR_31` |
+| `THUSTR_32` | macro | `progs/doomgeneric/d_englsh.h:285` | `#define THUSTR_32` |
+| `THUSTR_4` | macro | `progs/doomgeneric/d_englsh.h:254` | `#define THUSTR_4` |
+| `THUSTR_5` | macro | `progs/doomgeneric/d_englsh.h:255` | `#define THUSTR_5` |
+| `THUSTR_6` | macro | `progs/doomgeneric/d_englsh.h:256` | `#define THUSTR_6` |
+| `THUSTR_7` | macro | `progs/doomgeneric/d_englsh.h:257` | `#define THUSTR_7` |
+| `THUSTR_8` | macro | `progs/doomgeneric/d_englsh.h:258` | `#define THUSTR_8` |
+| `THUSTR_9` | macro | `progs/doomgeneric/d_englsh.h:259` | `#define THUSTR_9` |
+| `__D_ENGLSH__` | macro | `progs/doomgeneric/d_englsh.h:21` | `#define __D_ENGLSH__` |
+| `D_PopEvent` | function | `progs/doomgeneric/d_event.c:43` | `event_t *D_PopEvent(void)` |
+| `D_PostEvent` | function | `progs/doomgeneric/d_event.c:35` | `void D_PostEvent (event_t* ev)` |
+| `MAXEVENTS` | macro | `progs/doomgeneric/d_event.c:25` | `#define MAXEVENTS` |
+| `D_PopEvent` | function | `progs/doomgeneric/d_event.h:133` | `event_t *D_PopEvent(void);` |
+| `D_PostEvent` | function | `progs/doomgeneric/d_event.h:129` | `void D_PostEvent (event_t *ev);` |
+| `__D_EVENT__` | macro | `progs/doomgeneric/d_event.h:21` | `#define __D_EVENT__` |
+| `event_t` | struct | `progs/doomgeneric/d_event.h:42` | `` |
+| `__D_ITEMS__` | macro | `progs/doomgeneric/d_items.h:21` | `#define __D_ITEMS__` |
+| `weaponinfo` | variable | `progs/doomgeneric/d_items.h:39` | `extern weaponinfo_t weaponinfo[NUMWEAPONS];` |
+| `weaponinfo_t` | struct | `progs/doomgeneric/d_items.h:28` | `` |
+| `AddDoomWadPath` | function | `progs/doomgeneric/d_iwad.c:518` | `static void AddDoomWadPath(void)` |
+| `AddIWADDir` | function | `progs/doomgeneric/d_iwad.c:64` | `static void AddIWADDir(char *dir)` |
+| `BuildIWADDirList` | function | `progs/doomgeneric/d_iwad.c:569` | `static void BuildIWADDirList(void)` |
+| `CheckCollectorsEdition` | function | `progs/doomgeneric/d_iwad.c:270` | `static void CheckCollectorsEdition(void)` |
+| `CheckDOSDefaults` | function | `progs/doomgeneric/d_iwad.c:364` | `static void CheckDOSDefaults(void)` |
+| `CheckDirectoryHasIWAD` | function | `progs/doomgeneric/d_iwad.c:408` | `static char *CheckDirectoryHasIWAD(char *dir, char *iwadname)` |
+| `CheckSteamEdition` | function | `progs/doomgeneric/d_iwad.c:297` | `static void CheckSteamEdition(void)` |
+| `CheckSteamGUSPatches` | function | `progs/doomgeneric/d_iwad.c:324` | `static void CheckSteamGUSPatches(void)` |
+| `CheckUninstallStrings` | function | `progs/doomgeneric/d_iwad.c:236` | `static void CheckUninstallStrings(void)` |
+| `D_FindAllIWADs` | function | `progs/doomgeneric/d_iwad.c:757` | `const iwad_t **D_FindAllIWADs(int mask)` |
+| `D_FindIWAD` | function | `progs/doomgeneric/d_iwad.c:704` | `char *D_FindIWAD(int mask, GameMission_t *mission)` |
+| `D_FindWADByName` | function | `progs/doomgeneric/d_iwad.c:630` | `char *D_FindWADByName(char *name)` |
+| `D_SaveGameIWADName` | function | `progs/doomgeneric/d_iwad.c:796` | `char *D_SaveGameIWADName(GameMission_t gamemission)` |
+| `D_SuggestGameName` | function | `progs/doomgeneric/d_iwad.c:835` | `char *D_SuggestGameName(GameMission_t mission, GameMode_t mode)` |
+| `D_SuggestIWADName` | function | `progs/doomgeneric/d_iwad.c:820` | `char *D_SuggestIWADName(GameMission_t mission, GameMode_t mode)` |
+| `D_TryFindWADByName` | function | `progs/doomgeneric/d_iwad.c:681` | `char *D_TryFindWADByName(char *filename)` |
+| `DirIsFile` | function | `progs/doomgeneric/d_iwad.c:391` | `static boolean DirIsFile(char *path, char *filename)` |
+| `GetRegistryString` | function | `progs/doomgeneric/d_iwad.c:192` | `static char *GetRegistryString(registry_value_t *reg_val)` |
+| `IdentifyIWADByName` | function | `progs/doomgeneric/d_iwad.c:477` | `static GameMission_t IdentifyIWADByName(char *name, int mask)` |
+| `MAX_IWAD_DIRS` | macro | `progs/doomgeneric/d_iwad.c:58` | `#define MAX_IWAD_DIRS` |
+| `SOFTWARE_KEY` | macro | `progs/doomgeneric/d_iwad.c:102` | `#define SOFTWARE_KEY` |
+| `SOFTWARE_KEY` | macro | `progs/doomgeneric/d_iwad.c:104` | `#define SOFTWARE_KEY` |
+| `STEAM_BFG_GUS_PATCHES` | macro | `progs/doomgeneric/d_iwad.c:189` | `#define STEAM_BFG_GUS_PATCHES` |
+| `SearchDirectoryForIWAD` | function | `progs/doomgeneric/d_iwad.c:449` | `static char *SearchDirectoryForIWAD(char *dir, int mask, GameMission_t *mission)` |
+| `UNINSTALLER_STRING` | macro | `progs/doomgeneric/d_iwad.c:90` | `#define UNINSTALLER_STRING` |
+| `WIN32_LEAN_AND_MEAN` | macro | `progs/doomgeneric/d_iwad.c:80` | `#define WIN32_LEAN_AND_MEAN` |
+| `registry_value_t` | struct | `progs/doomgeneric/d_iwad.c:83` | `` |
+| `D_CheckCorrectIWAD` | function | `progs/doomgeneric/d_iwad.h:49` | `void D_CheckCorrectIWAD(GameMission_t mission);` |
+| `D_FindAllIWADs` | function | `progs/doomgeneric/d_iwad.h:45` | `const iwad_t **D_FindAllIWADs(int mask);` |
+| `D_FindIWAD` | function | `progs/doomgeneric/d_iwad.h:44` | `char *D_FindIWAD(int mask, GameMission_t *mission);` |
+| `D_FindWADByName` | function | `progs/doomgeneric/d_iwad.h:42` | `char *D_FindWADByName(char *filename);` |
+| `D_SaveGameIWADName` | function | `progs/doomgeneric/d_iwad.h:46` | `char *D_SaveGameIWADName(GameMission_t gamemission);` |
+| `D_SuggestGameName` | function | `progs/doomgeneric/d_iwad.h:48` | `char *D_SuggestGameName(GameMission_t mission, GameMode_t mode);` |
+| `D_SuggestIWADName` | function | `progs/doomgeneric/d_iwad.h:47` | `char *D_SuggestIWADName(GameMission_t mission, GameMode_t mode);` |
+| `D_TryFindWADByName` | function | `progs/doomgeneric/d_iwad.h:43` | `char *D_TryFindWADByName(char *filename);` |
+| `IWAD_MASK_DOOM` | macro | `progs/doomgeneric/d_iwad.h:24` | `#define IWAD_MASK_DOOM` |
+| `IWAD_MASK_HERETIC` | macro | `progs/doomgeneric/d_iwad.h:30` | `#define IWAD_MASK_HERETIC` |
+| `IWAD_MASK_HEXEN` | macro | `progs/doomgeneric/d_iwad.h:31` | `#define IWAD_MASK_HEXEN` |
+| `IWAD_MASK_STRIFE` | macro | `progs/doomgeneric/d_iwad.h:32` | `#define IWAD_MASK_STRIFE` |
+| `__D_IWAD__` | macro | `progs/doomgeneric/d_iwad.h:20` | `#define __D_IWAD__` |
+| `iwad_t` | struct | `progs/doomgeneric/d_iwad.h:34` | `` |
+| `BlockUntilStart` | function | `progs/doomgeneric/d_loop.c:315` | `static void BlockUntilStart(net_gamesettings_t *settings,                             netgame_sta...` |
+| `BuildNewTic` | function | `progs/doomgeneric/d_loop.c:136` | `static boolean BuildNewTic(void)` |
+| `D_Disconnected` | function | `progs/doomgeneric/d_loop.c:252` | `static void D_Disconnected(void)` |
+| `D_InitNetGame` | function | `progs/doomgeneric/d_loop.c:452` | `boolean D_InitNetGame(net_connect_data_t *connect_data)` |
+| `D_QuitNetGame` | function | `progs/doomgeneric/d_loop.c:560` | `void D_QuitNetGame (void)` |
+| `D_ReceiveTic` | function | `progs/doomgeneric/d_loop.c:271` | `void D_ReceiveTic(ticcmd_t *ticcmds, boolean *players_mask)` |
+| `D_RegisterLoopCallbacks` | function | `progs/doomgeneric/d_loop.c:822` | `void D_RegisterLoopCallbacks(loop_interface_t *i)` |
+| `D_StartGameLoop` | function | `progs/doomgeneric/d_loop.c:305` | `void D_StartGameLoop(void)` |
+| `D_StartNetGame` | function | `progs/doomgeneric/d_loop.c:340` | `void D_StartNetGame(net_gamesettings_t *settings,                     netgame_startup_callback_t ...` |
+| `GetAdjustedTime` | function | `progs/doomgeneric/d_loop.c:119` | `static int GetAdjustedTime(void)` |
+| `GetLowTic` | function | `progs/doomgeneric/d_loop.c:568` | `static int GetLowTic(void)` |
+| `NetUpdate` | function | `progs/doomgeneric/d_loop.c:203` | `void NetUpdate (void)` |
+| `OldNetSync` | function | `progs/doomgeneric/d_loop.c:591` | `static void OldNetSync(void)` |
+| `PlayersInGame` | function | `progs/doomgeneric/d_loop.c:642` | `static boolean PlayersInGame(void)` |
+| `SinglePlayerClear` | function | `progs/doomgeneric/d_loop.c:689` | `static void SinglePlayerClear(ticcmd_set_t *set)` |
+| `TicdupSquash` | function | `progs/doomgeneric/d_loop.c:672` | `static void TicdupSquash(ticcmd_set_t *set)` |
+| `TryRunTics` | function | `progs/doomgeneric/d_loop.c:706` | `void TryRunTics (void)` |
+| `ticcmd_set_t` | struct | `progs/doomgeneric/d_loop.c:45` | `` |
+| `D_QuitNetGame` | function | `progs/doomgeneric/d_loop.h:59` | `void D_QuitNetGame (void);` |
+| `D_RegisterLoopCallbacks` | function | `progs/doomgeneric/d_loop.h:52` | `void D_RegisterLoopCallbacks(loop_interface_t *i);` |
+| `D_StartGameLoop` | function | `progs/doomgeneric/d_loop.h:65` | `void D_StartGameLoop(void);` |
+| `D_StartNetGame` | function | `progs/doomgeneric/d_loop.h:74` | `void D_StartNetGame(net_gamesettings_t *settings, netgame_startup_callback_t callback);` |
+| `NetUpdate` | function | `progs/doomgeneric/d_loop.h:55` | `void NetUpdate (void);` |
+| `TryRunTics` | function | `progs/doomgeneric/d_loop.h:62` | `void TryRunTics (void);` |
+| `__D_LOOP__` | macro | `progs/doomgeneric/d_loop.h:20` | `#define __D_LOOP__` |
+| `loop_interface_t` | struct | `progs/doomgeneric/d_loop.h:31` | `` |
+| `singletics` | variable | `progs/doomgeneric/d_loop.h:77` | `extern boolean singletics;` |
+| `ticdup` | variable | `progs/doomgeneric/d_loop.h:78` | `extern int gametic, ticdup;` |
+| `D_AddFile` | function | `progs/doomgeneric/d_main.c:883` | `static boolean D_AddFile(char *filename)` |
+| `D_AdvanceDemo` | function | `progs/doomgeneric/d_main.c:511` | `void D_AdvanceDemo (void)` |
+| `D_BindVariables` | function | `progs/doomgeneric/d_main.c:335` | `void D_BindVariables(void)` |
+| `D_CheckNetGame` | function | `progs/doomgeneric/d_main.c:132` | `void D_CheckNetGame(void);` |
+| `D_ConnectNetGame` | function | `progs/doomgeneric/d_main.c:131` | `void D_ConnectNetGame(void);` |
+| `D_Display` | function | `progs/doomgeneric/d_main.c:169` | `void D_Display (void)` |
+| `D_DoAdvanceDemo` | function | `progs/doomgeneric/d_main.c:521` | `void D_DoAdvanceDemo (void)` |
+| `D_DoomLoop` | function | `progs/doomgeneric/d_main.c:408` | `void D_DoomLoop (void)` |
+| `D_DoomMain` | function | `progs/doomgeneric/d_main.c:1178` | `void D_DoomMain (void)` |
+| `D_Endoom` | function | `progs/doomgeneric/d_main.c:1082` | `static void D_Endoom(void)` |
+| `D_GrabMouseCallback` | function | `progs/doomgeneric/d_main.c:388` | `boolean D_GrabMouseCallback(void)` |
+| `D_IdentifyVersion` | function | `progs/doomgeneric/d_main.c:737` | `void D_IdentifyVersion(void)` |
+| `D_PageDrawer` | function | `progs/doomgeneric/d_main.c:501` | `void D_PageDrawer (void)` |
+| `D_PageTicker` | function | `progs/doomgeneric/d_main.c:490` | `void D_PageTicker (void)` |
+| `D_ProcessEvents` | function | `progs/doomgeneric/d_main.c:139` | `void D_ProcessEvents (void)` |
+| `D_SetGameDescription` | function | `progs/doomgeneric/d_main.c:820` | `void D_SetGameDescription(void)` |
+| `D_StartTitle` | function | `progs/doomgeneric/d_main.c:609` | `void D_StartTitle (void)` |
+| `GetGameName` | function | `progs/doomgeneric/d_main.c:658` | `static char *GetGameName(char *gamename)` |
+| `InitGameVersion` | function | `progs/doomgeneric/d_main.c:963` | `static void InitGameVersion(void)` |
+| `LoadIwadDeh` | function | `progs/doomgeneric/d_main.c:1105` | `static void LoadIwadDeh(void)` |
+| `PrintDehackedBanners` | function | `progs/doomgeneric/d_main.c:918` | `void PrintDehackedBanners(void)` |
+| `PrintGameVersion` | function | `progs/doomgeneric/d_main.c:1065` | `void PrintGameVersion(void)` |
+| `R_ExecuteSetViewSize` | function | `progs/doomgeneric/d_main.c:167` | `void R_ExecuteSetViewSize (void);` |
+| `SetMissionForPackName` | function | `progs/doomgeneric/d_main.c:701` | `static void SetMissionForPackName(char *pack_name)` |
+| `forwardmove` | variable | `progs/doomgeneric/d_main.c:1351` | `extern int forwardmove[2];` |
+| `inhelpscreens` | variable | `progs/doomgeneric/d_main.c:106` | `extern boolean inhelpscreens;` |
+| `setsizeneeded` | variable | `progs/doomgeneric/d_main.c:165` | `extern boolean setsizeneeded;` |
+| `showMessages` | variable | `progs/doomgeneric/d_main.c:166` | `extern int showMessages;` |
+| `sidemove` | variable | `progs/doomgeneric/d_main.c:1352` | `extern int sidemove[2];` |
+| `D_AdvanceDemo` | function | `progs/doomgeneric/d_main.h:38` | `void D_AdvanceDemo (void);` |
+| `D_DoAdvanceDemo` | function | `progs/doomgeneric/d_main.h:39` | `void D_DoAdvanceDemo (void);` |
+| `D_PageDrawer` | function | `progs/doomgeneric/d_main.h:37` | `void D_PageDrawer (void);` |
+| `D_PageTicker` | function | `progs/doomgeneric/d_main.h:36` | `void D_PageTicker (void);` |
+| `D_ProcessEvents` | function | `progs/doomgeneric/d_main.h:30` | `void D_ProcessEvents (void);` |
+| `D_StartTitle` | function | `progs/doomgeneric/d_main.h:40` | `void D_StartTitle (void);` |
+| `__D_MAIN__` | macro | `progs/doomgeneric/d_main.h:21` | `#define __D_MAIN__` |
+| `gameaction` | variable | `progs/doomgeneric/d_main.h:46` | `extern gameaction_t gameaction;` |
+| `D_GameMissionString` | function | `progs/doomgeneric/d_mode.c:182` | `char *D_GameMissionString(GameMission_t mission)` |
+| `D_GetNumEpisodes` | function | `progs/doomgeneric/d_mode.c:103` | `int D_GetNumEpisodes(GameMission_t mission, GameMode_t mode)` |
+| `D_IsEpisodeMap` | function | `progs/doomgeneric/d_mode.c:161` | `boolean D_IsEpisodeMap(GameMission_t mission)` |
+| `D_ValidEpisodeMap` | function | `progs/doomgeneric/d_mode.c:65` | `boolean D_ValidEpisodeMap(GameMission_t mission, GameMode_t mode,                           int e...` |
+| `D_ValidGameMode` | function | `progs/doomgeneric/d_mode.c:50` | `boolean D_ValidGameMode(GameMission_t mission, GameMode_t mode)` |
+| `D_ValidGameVersion` | function | `progs/doomgeneric/d_mode.c:135` | `boolean D_ValidGameVersion(GameMission_t mission, GameVersion_t version)` |
+| `D_GameMissionString` | function | `progs/doomgeneric/d_mode.h:95` | `char *D_GameMissionString(GameMission_t mission);` |
+| `D_GetNumEpisodes` | function | `progs/doomgeneric/d_mode.h:93` | `int D_GetNumEpisodes(GameMission_t mission, GameMode_t mode);` |
+| `__D_MODE__` | macro | `progs/doomgeneric/d_mode.h:21` | `#define __D_MODE__` |
+| `D_CheckNetGame` | function | `progs/doomgeneric/d_net.c:240` | `void D_CheckNetGame (void)` |
+| `D_ConnectNetGame` | function | `progs/doomgeneric/d_net.c:215` | `void D_ConnectNetGame(void)` |
+| `InitConnectData` | function | `progs/doomgeneric/d_net.c:159` | `static void InitConnectData(net_connect_data_t *connect_data)` |
+| `LoadGameSettings` | function | `progs/doomgeneric/d_net.c:108` | `static void LoadGameSettings(net_gamesettings_t *settings)` |
+| `PlayerQuitGame` | function | `progs/doomgeneric/d_net.c:45` | `static void PlayerQuitGame(player_t *player)` |
+| `RunTic` | function | `progs/doomgeneric/d_net.c:71` | `static void RunTic(ticcmd_t *cmds, boolean *ingame)` |
+| `SaveGameSettings` | function | `progs/doomgeneric/d_net.c:139` | `static void SaveGameSettings(net_gamesettings_t *settings)` |
+| `advancedemo` | variable | `progs/doomgeneric/d_net.c:73` | `extern boolean advancedemo;` |
+| `__D_PLAYER__` | macro | `progs/doomgeneric/d_player.h:21` | `#define __D_PLAYER__` |
+| `mo` | type_alias | `progs/doomgeneric/d_player.h:78` | `typedef struct player_s { mobj_t* mo;` |
+| `player_s` | struct | `progs/doomgeneric/d_player.h:78` | `` |
+| `wbplayerstruct_t` | struct | `progs/doomgeneric/d_player.h:168` | `` |
+| `wbstartstruct_t` | struct | `progs/doomgeneric/d_player.h:182` | `` |
+| `__D_TEXTUR__` | macro | `progs/doomgeneric/d_textur.h:22` | `#define __D_TEXTUR__` |
+| `pic_t` | struct | `progs/doomgeneric/d_textur.h:33` | `` |
+| `__D_THINK__` | macro | `progs/doomgeneric/d_think.h:23` | `#define __D_THINK__` |
+| `prev` | type_alias | `progs/doomgeneric/d_think.h:58` | `typedef struct thinker_s { struct thinker_s* prev;` |
+| `think_t` | type_alias | `progs/doomgeneric/d_think.h:54` | `typedef actionf_t think_t;` |
+| `thinker_s` | struct | `progs/doomgeneric/d_think.h:58` | `` |
+| `__D_TICCMD__` | macro | `progs/doomgeneric/d_ticcmd.h:22` | `#define __D_TICCMD__` |
+| `ticcmd_t` | struct | `progs/doomgeneric/d_ticcmd.h:32` | `` |
+| `DEH_Checksum` | function | `progs/doomgeneric/deh_main.h:40` | `void DEH_Checksum(sha1_digest_t digest);` |
+| `DEH_LoadFile` | function | `progs/doomgeneric/deh_main.h:34` | `int DEH_LoadFile(char *filename);` |
+| `DEH_LoadLump` | function | `progs/doomgeneric/deh_main.h:35` | `int DEH_LoadLump(int lumpnum, boolean allow_long, boolean allow_error);` |
+| `DEH_LoadLumpByName` | function | `progs/doomgeneric/deh_main.h:36` | `int DEH_LoadLumpByName(char *name, boolean allow_long, boolean allow_error);` |
+| `DEH_MAIN_H` | macro | `progs/doomgeneric/deh_main.h:19` | `#define DEH_MAIN_H` |
+| `DEH_ParseCommandLine` | function | `progs/doomgeneric/deh_main.h:33` | `void DEH_ParseCommandLine(void);` |
+| `DEH_VANILLA_NUMSFX` | macro | `progs/doomgeneric/deh_main.h:31` | `#define DEH_VANILLA_NUMSFX` |
+| `DEH_VANILLA_NUMSTATES` | macro | `progs/doomgeneric/deh_main.h:30` | `#define DEH_VANILLA_NUMSTATES` |
+| `deh_allow_extended_strings` | variable | `progs/doomgeneric/deh_main.h:42` | `extern boolean deh_allow_extended_strings;` |
+| `deh_allow_long_cheats` | variable | `progs/doomgeneric/deh_main.h:44` | `extern boolean deh_allow_long_cheats;` |
+| `deh_allow_long_strings` | variable | `progs/doomgeneric/deh_main.h:43` | `extern boolean deh_allow_long_strings;` |
+| `deh_apply_cheats` | variable | `progs/doomgeneric/deh_main.h:45` | `extern boolean deh_apply_cheats;` |
+| `DEH_DEFAULT_BFG_CELLS_PER_SHOT` | macro | `progs/doomgeneric/deh_misc.h:37` | `#define DEH_DEFAULT_BFG_CELLS_PER_SHOT` |
+| `DEH_DEFAULT_BLUE_ARMOR_CLASS` | macro | `progs/doomgeneric/deh_misc.h:28` | `#define DEH_DEFAULT_BLUE_ARMOR_CLASS` |
+| `DEH_DEFAULT_GOD_MODE_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:32` | `#define DEH_DEFAULT_GOD_MODE_HEALTH` |
+| `DEH_DEFAULT_GREEN_ARMOR_CLASS` | macro | `progs/doomgeneric/deh_misc.h:27` | `#define DEH_DEFAULT_GREEN_ARMOR_CLASS` |
+| `DEH_DEFAULT_IDFA_ARMOR` | macro | `progs/doomgeneric/deh_misc.h:33` | `#define DEH_DEFAULT_IDFA_ARMOR` |
+| `DEH_DEFAULT_IDFA_ARMOR_CLASS` | macro | `progs/doomgeneric/deh_misc.h:34` | `#define DEH_DEFAULT_IDFA_ARMOR_CLASS` |
+| `DEH_DEFAULT_IDKFA_ARMOR` | macro | `progs/doomgeneric/deh_misc.h:35` | `#define DEH_DEFAULT_IDKFA_ARMOR` |
+| `DEH_DEFAULT_IDKFA_ARMOR_CLASS` | macro | `progs/doomgeneric/deh_misc.h:36` | `#define DEH_DEFAULT_IDKFA_ARMOR_CLASS` |
+| `DEH_DEFAULT_INITIAL_BULLETS` | macro | `progs/doomgeneric/deh_misc.h:24` | `#define DEH_DEFAULT_INITIAL_BULLETS` |
+| `DEH_DEFAULT_INITIAL_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:23` | `#define DEH_DEFAULT_INITIAL_HEALTH` |
+| `DEH_DEFAULT_MAX_ARMOR` | macro | `progs/doomgeneric/deh_misc.h:26` | `#define DEH_DEFAULT_MAX_ARMOR` |
+| `DEH_DEFAULT_MAX_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:25` | `#define DEH_DEFAULT_MAX_HEALTH` |
+| `DEH_DEFAULT_MAX_SOULSPHERE` | macro | `progs/doomgeneric/deh_misc.h:29` | `#define DEH_DEFAULT_MAX_SOULSPHERE` |
+| `DEH_DEFAULT_MEGASPHERE_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:31` | `#define DEH_DEFAULT_MEGASPHERE_HEALTH` |
+| `DEH_DEFAULT_SOULSPHERE_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:30` | `#define DEH_DEFAULT_SOULSPHERE_HEALTH` |
+| `DEH_DEFAULT_SPECIES_INFIGHTING` | macro | `progs/doomgeneric/deh_misc.h:38` | `#define DEH_DEFAULT_SPECIES_INFIGHTING` |
+| `DEH_MISC_H` | macro | `progs/doomgeneric/deh_misc.h:19` | `#define DEH_MISC_H` |
+| `deh_bfg_cells_per_shot` | variable | `progs/doomgeneric/deh_misc.h:56` | `extern int deh_bfg_cells_per_shot;` |
+| `deh_bfg_cells_per_shot` | macro | `progs/doomgeneric/deh_misc.h:77` | `#define deh_bfg_cells_per_shot` |
+| `deh_blue_armor_class` | variable | `progs/doomgeneric/deh_misc.h:47` | `extern int deh_blue_armor_class;` |
+| `deh_blue_armor_class` | macro | `progs/doomgeneric/deh_misc.h:68` | `#define deh_blue_armor_class` |
+| `deh_god_mode_health` | variable | `progs/doomgeneric/deh_misc.h:51` | `extern int deh_god_mode_health;` |
+| `deh_god_mode_health` | macro | `progs/doomgeneric/deh_misc.h:72` | `#define deh_god_mode_health` |
+| `deh_green_armor_class` | variable | `progs/doomgeneric/deh_misc.h:46` | `extern int deh_green_armor_class;` |
+| `deh_green_armor_class` | macro | `progs/doomgeneric/deh_misc.h:67` | `#define deh_green_armor_class` |
+| `deh_idfa_armor` | variable | `progs/doomgeneric/deh_misc.h:52` | `extern int deh_idfa_armor;` |
+| `deh_idfa_armor` | macro | `progs/doomgeneric/deh_misc.h:73` | `#define deh_idfa_armor` |
+| `deh_idfa_armor_class` | variable | `progs/doomgeneric/deh_misc.h:53` | `extern int deh_idfa_armor_class;` |
+| `deh_idfa_armor_class` | macro | `progs/doomgeneric/deh_misc.h:74` | `#define deh_idfa_armor_class` |
+| `deh_idkfa_armor` | variable | `progs/doomgeneric/deh_misc.h:54` | `extern int deh_idkfa_armor;` |
+| `deh_idkfa_armor` | macro | `progs/doomgeneric/deh_misc.h:75` | `#define deh_idkfa_armor` |
+| `deh_idkfa_armor_class` | variable | `progs/doomgeneric/deh_misc.h:55` | `extern int deh_idkfa_armor_class;` |
+| `deh_idkfa_armor_class` | macro | `progs/doomgeneric/deh_misc.h:76` | `#define deh_idkfa_armor_class` |
+| `deh_initial_bullets` | variable | `progs/doomgeneric/deh_misc.h:43` | `extern int deh_initial_bullets;` |
+| `deh_initial_bullets` | macro | `progs/doomgeneric/deh_misc.h:64` | `#define deh_initial_bullets` |
+| `deh_initial_health` | variable | `progs/doomgeneric/deh_misc.h:42` | `extern int deh_initial_health;` |
+| `deh_initial_health` | macro | `progs/doomgeneric/deh_misc.h:63` | `#define deh_initial_health` |
+| `deh_max_armor` | variable | `progs/doomgeneric/deh_misc.h:45` | `extern int deh_max_armor;` |
+| `deh_max_armor` | macro | `progs/doomgeneric/deh_misc.h:66` | `#define deh_max_armor` |
+| `deh_max_health` | variable | `progs/doomgeneric/deh_misc.h:44` | `extern int deh_max_health;` |
+| `deh_max_health` | macro | `progs/doomgeneric/deh_misc.h:65` | `#define deh_max_health` |
+| `deh_max_soulsphere` | variable | `progs/doomgeneric/deh_misc.h:48` | `extern int deh_max_soulsphere;` |
+| `deh_max_soulsphere` | macro | `progs/doomgeneric/deh_misc.h:69` | `#define deh_max_soulsphere` |
+| `deh_megasphere_health` | variable | `progs/doomgeneric/deh_misc.h:50` | `extern int deh_megasphere_health;` |
+| `deh_megasphere_health` | macro | `progs/doomgeneric/deh_misc.h:71` | `#define deh_megasphere_health` |
+| `deh_soulsphere_health` | variable | `progs/doomgeneric/deh_misc.h:49` | `extern int deh_soulsphere_health;` |
+| `deh_soulsphere_health` | macro | `progs/doomgeneric/deh_misc.h:70` | `#define deh_soulsphere_health` |
+| `deh_species_infighting` | variable | `progs/doomgeneric/deh_misc.h:57` | `extern int deh_species_infighting;` |
+| `deh_species_infighting` | macro | `progs/doomgeneric/deh_misc.h:78` | `#define deh_species_infighting` |
+| `DEH_AddStringReplacement` | function | `progs/doomgeneric/deh_str.h:33` | `void DEH_AddStringReplacement(char *from_text, char *to_text);` |
+| `DEH_AddStringReplacement` | macro | `progs/doomgeneric/deh_str.h:42` | `#define DEH_AddStringReplacement(x, y)` |
+| `DEH_STR_H` | macro | `progs/doomgeneric/deh_str.h:19` | `#define DEH_STR_H` |
+| `DEH_String` | function | `progs/doomgeneric/deh_str.h:29` | `char *DEH_String(char *s);` |
+| `DEH_String` | macro | `progs/doomgeneric/deh_str.h:38` | `#define DEH_String(x)` |
+| `DEH_fprintf` | function | `progs/doomgeneric/deh_str.h:31` | `void DEH_fprintf(FILE *fstream, char *fmt, ...);` |
+| `DEH_fprintf` | macro | `progs/doomgeneric/deh_str.h:40` | `#define DEH_fprintf` |
+| `DEH_printf` | function | `progs/doomgeneric/deh_str.h:30` | `void DEH_printf(char *fmt, ...);` |
+| `DEH_printf` | macro | `progs/doomgeneric/deh_str.h:39` | `#define DEH_printf` |
+| `DEH_snprintf` | function | `progs/doomgeneric/deh_str.h:32` | `void DEH_snprintf(char *buffer, size_t len, char *fmt, ...);` |
+| `DEH_snprintf` | macro | `progs/doomgeneric/deh_str.h:41` | `#define DEH_snprintf` |
+| `D_DoomMain` | function | `progs/doomgeneric/doom.h:28` | `void D_DoomMain (void);` |
+| `SRC_CHOCDOOM_DOOM_H_` | macro | `progs/doomgeneric/doom.h:10` | `#define SRC_CHOCDOOM_DOOM_H_` |
+| `ML_BLOCKING` | macro | `progs/doomgeneric/doomdata.h:98` | `#define ML_BLOCKING` |
+| `ML_BLOCKMONSTERS` | macro | `progs/doomgeneric/doomdata.h:101` | `#define ML_BLOCKMONSTERS` |
+| `ML_DONTDRAW` | macro | `progs/doomgeneric/doomdata.h:129` | `#define ML_DONTDRAW` |
+| `ML_DONTPEGBOTTOM` | macro | `progs/doomgeneric/doomdata.h:120` | `#define ML_DONTPEGBOTTOM` |
+| `ML_DONTPEGTOP` | macro | `progs/doomgeneric/doomdata.h:117` | `#define ML_DONTPEGTOP` |
+| `ML_MAPPED` | macro | `progs/doomgeneric/doomdata.h:132` | `#define ML_MAPPED` |
+| `ML_SECRET` | macro | `progs/doomgeneric/doomdata.h:123` | `#define ML_SECRET` |
+| `ML_SOUNDBLOCK` | macro | `progs/doomgeneric/doomdata.h:126` | `#define ML_SOUNDBLOCK` |
+| `ML_TWOSIDED` | macro | `progs/doomgeneric/doomdata.h:105` | `#define ML_TWOSIDED` |
+| `NF_SUBSECTOR` | macro | `progs/doomgeneric/doomdata.h:175` | `#define	NF_SUBSECTOR` |
+| `__DOOMDATA__` | macro | `progs/doomgeneric/doomdata.h:22` | `#define __DOOMDATA__` |
+| `DOOM_191_VERSION` | macro | `progs/doomgeneric/doomdef.h:37` | `#define DOOM_191_VERSION` |
+| `DOOM_VERSION` | macro | `progs/doomgeneric/doomdef.h:34` | `#define DOOM_VERSION` |
+| `MAXPLAYERS` | macro | `progs/doomgeneric/doomdef.h:45` | `#define MAXPLAYERS` |
+| `MTF_AMBUSH` | macro | `progs/doomgeneric/doomdef.h:82` | `#define	MTF_AMBUSH` |
+| `MTF_EASY` | macro | `progs/doomgeneric/doomdef.h:77` | `#define	MTF_EASY` |
+| `MTF_HARD` | macro | `progs/doomgeneric/doomdef.h:79` | `#define	MTF_HARD` |
+| `MTF_NORMAL` | macro | `progs/doomgeneric/doomdef.h:78` | `#define	MTF_NORMAL` |
+| `RANGECHECK` | macro | `progs/doomgeneric/doomdef.h:42` | `#define RANGECHECK` |
+| `__DOOMDEF__` | macro | `progs/doomgeneric/doomdef.h:21` | `#define __DOOMDEF__` |
+| `DOOM_FEATURES_H` | macro | `progs/doomgeneric/doomfeatures.h:20` | `#define DOOM_FEATURES_H` |
+| `FEATURE_SOUND` | macro | `progs/doomgeneric/doomfeatures.h:36` | `#define FEATURE_SOUND` |
+| `dg_Create` | function | `progs/doomgeneric/doomgeneric.c:6` | `void dg_Create()` |
+| `DG_DrawFrame` | function | `progs/doomgeneric/doomgeneric.h:15` | `void DG_DrawFrame();` |
+| `DG_GetKey` | function | `progs/doomgeneric/doomgeneric.h:18` | `int DG_GetKey(int* pressed, unsigned char* key);` |
+| `DG_GetTicksMs` | function | `progs/doomgeneric/doomgeneric.h:17` | `uint32_t DG_GetTicksMs();` |
+| `DG_Init` | function | `progs/doomgeneric/doomgeneric.h:14` | `void DG_Init();` |
+| `DG_ScreenBuffer` | variable | `progs/doomgeneric/doomgeneric.h:11` | `extern uint32_t* DG_ScreenBuffer;` |
+| `DG_SetWindowTitle` | function | `progs/doomgeneric/doomgeneric.h:19` | `void DG_SetWindowTitle(const char * title);` |
+| `DG_SleepMs` | function | `progs/doomgeneric/doomgeneric.h:16` | `void DG_SleepMs(uint32_t ms);` |
+| `DOOMGENERIC_RESX` | macro | `progs/doomgeneric/doomgeneric.h:7` | `#define DOOMGENERIC_RESX` |
+| `DOOMGENERIC_RESY` | macro | `progs/doomgeneric/doomgeneric.h:8` | `#define DOOMGENERIC_RESY` |
+| `DOOM_GENERIC` | macro | `progs/doomgeneric/doomgeneric.h:2` | `#define DOOM_GENERIC` |
+| `DG_DrawFrame` | function | `progs/doomgeneric/doomgeneric_minios.c:230` | `void DG_DrawFrame(void)` |
+| `DG_GetKey` | function | `progs/doomgeneric/doomgeneric_minios.c:271` | `int DG_GetKey(int *pressed, unsigned char *key)` |
+| `DG_GetTicksMs` | function | `progs/doomgeneric/doomgeneric_minios.c:267` | `uint32_t DG_GetTicksMs(void)` |
+| `DG_Init` | function | `progs/doomgeneric/doomgeneric_minios.c:219` | `void DG_Init(void)` |
+| `DG_SetWindowTitle` | function | `progs/doomgeneric/doomgeneric_minios.c:282` | `void DG_SetWindowTitle(const char *title)` |
+| `DG_SleepMs` | function | `progs/doomgeneric/doomgeneric_minios.c:261` | `void DG_SleepMs(uint32_t ms)` |
+| `FB_ADDR` | macro | `progs/doomgeneric/doomgeneric_minios.c:83` | `#define FB_ADDR` |
+| `FB_HEIGHT` | macro | `progs/doomgeneric/doomgeneric_minios.c:85` | `#define FB_HEIGHT` |
+| `FB_WIDTH` | macro | `progs/doomgeneric/doomgeneric_minios.c:84` | `#define FB_WIDTH` |
+| `I_VideoBuffer` | variable | `progs/doomgeneric/doomgeneric_minios.c:217` | `extern unsigned char *I_VideoBuffer;` |
+| `KBD_QUEUE_SIZE` | macro | `progs/doomgeneric/doomgeneric_minios.c:165` | `#define KBD_QUEUE_SIZE` |
+| `MINIOS_DOOM_BACKBUF_ADDR` | function | `progs/doomgeneric/doomgeneric_minios.c:4` | `* MINIOS_DOOM_BACKBUF_ADDR (minios_abi.h);` |
+| `color` | struct | `progs/doomgeneric/doomgeneric_minios.c:90` | `` |
+| `colors` | variable | `progs/doomgeneric/doomgeneric_minios.c:91` | `extern struct color colors[256];` |
+| `kbd_enqueue` | function | `progs/doomgeneric/doomgeneric_minios.c:169` | `static void kbd_enqueue(unsigned char doom_key, int pressed)` |
+| `kbd_poll` | function | `progs/doomgeneric/doomgeneric_minios.c:176` | `static void kbd_poll(void)` |
+| `load_vga_palette` | function | `progs/doomgeneric/doomgeneric_minios.c:97` | `static void load_vga_palette(void)` |
+| `mini_parse_autoframes` | function | `progs/doomgeneric/doomgeneric_minios.c:25` | `static void mini_parse_autoframes(int argc, char **argv)` |
+| `mini_parse_windowed` | function | `progs/doomgeneric/doomgeneric_minios.c:44` | `static void mini_parse_windowed(int argc, char **argv)` |
+| `myargc` | variable | `progs/doomgeneric/doomgeneric_minios.c:220` | `extern int myargc;` |
+| `myargv` | variable | `progs/doomgeneric/doomgeneric_minios.c:221` | `extern char **myargv;` |
+| `scancode_to_doom` | function | `progs/doomgeneric/doomgeneric_minios.c:110` | `static unsigned char scancode_to_doom(unsigned char raw)` |
+| `sys_doom_frame` | function | `progs/doomgeneric/doomgeneric_minios.c:75` | `static long sys_doom_frame(void)` |
+| `sys_gfx_zoom` | function | `progs/doomgeneric/doomgeneric_minios.c:72` | `static long sys_gfx_zoom(long mode)` |
+| `sys_kbd` | function | `progs/doomgeneric/doomgeneric_minios.c:60` | `static long sys_kbd(void)` |
+| `sys_kbd_raw` | function | `progs/doomgeneric/doomgeneric_minios.c:66` | `static long sys_kbd_raw(int on)` |
+| `sys_palette` | function | `progs/doomgeneric/doomgeneric_minios.c:63` | `static long sys_palette(const unsigned char *pal)` |
+| `sys_time_ms` | function | `progs/doomgeneric/doomgeneric_minios.c:57` | `static long sys_time_ms(void)` |
+| `sys_vga_mode` | function | `progs/doomgeneric/doomgeneric_minios.c:69` | `static long sys_vga_mode(int on)` |
+| `DG_DrawFrame` | function | `progs/doomgeneric/doomgeneric_sdl.c:112` | `void DG_DrawFrame()` |
+| `DG_GetKey` | function | `progs/doomgeneric/doomgeneric_sdl.c:133` | `int DG_GetKey(int* pressed, unsigned char* doomKey)` |
+| `DG_GetTicksMs` | function | `progs/doomgeneric/doomgeneric_sdl.c:128` | `uint32_t DG_GetTicksMs()` |
+| `DG_Init` | function | `progs/doomgeneric/doomgeneric_sdl.c:93` | `void DG_Init()` |
+| `DG_SetWindowTitle` | function | `progs/doomgeneric/doomgeneric_sdl.c:152` | `void DG_SetWindowTitle(const char * title)` |
+| `DG_SleepMs` | function | `progs/doomgeneric/doomgeneric_sdl.c:123` | `void DG_SleepMs(uint32_t ms)` |
+| `KEYQUEUE_SIZE` | macro | `progs/doomgeneric/doomgeneric_sdl.c:17` | `#define KEYQUEUE_SIZE` |
+| `addKeyToQueue` | function | `progs/doomgeneric/doomgeneric_sdl.c:63` | `static void addKeyToQueue(int pressed, unsigned int keyCode)` |
+| `convertToDoomKey` | function | `progs/doomgeneric/doomgeneric_sdl.c:23` | `static unsigned char convertToDoomKey(unsigned int key)` |
+| `handleKeyInput` | function | `progs/doomgeneric/doomgeneric_sdl.c:72` | `static void handleKeyInput()` |
+| `DG_DrawFrame` | function | `progs/doomgeneric/doomgeneric_soso.c:214` | `void DG_DrawFrame()` |
+| `DG_GetKey` | function | `progs/doomgeneric/doomgeneric_soso.c:237` | `int DG_GetKey(int* pressed, unsigned char* doomKey)` |
+| `DG_GetTicksMs` | function | `progs/doomgeneric/doomgeneric_soso.c:232` | `uint32_t DG_GetTicksMs()` |
+| `DG_Init` | function | `progs/doomgeneric/doomgeneric_soso.c:124` | `void DG_Init()` |
+| `DG_SetWindowTitle` | function | `progs/doomgeneric/doomgeneric_soso.c:258` | `void DG_SetWindowTitle(const char * title)` |
+| `DG_SleepMs` | function | `progs/doomgeneric/doomgeneric_soso.c:227` | `void DG_SleepMs(uint32_t ms)` |
+| `EnFrameBuferIoctl` | enum | `progs/doomgeneric/doomgeneric_soso.c:36` | `` |
+| `KEYQUEUE_SIZE` | macro | `progs/doomgeneric/doomgeneric_soso.c:24` | `#define KEYQUEUE_SIZE` |
+| `addKeyToQueue` | function | `progs/doomgeneric/doomgeneric_soso.c:92` | `static void addKeyToQueue(int pressed, unsigned char keyCode)` |
+| `convertToDoomKey` | function | `progs/doomgeneric/doomgeneric_soso.c:43` | `static unsigned char convertToDoomKey(unsigned char scancode)` |
+| `disableRawMode` | function | `progs/doomgeneric/doomgeneric_soso.c:108` | `void disableRawMode()` |
+| `enableRawMode` | function | `progs/doomgeneric/doomgeneric_soso.c:114` | `void enableRawMode()` |
+| `handleKeyInput` | function | `progs/doomgeneric/doomgeneric_soso.c:186` | `static void handleKeyInput()` |
+| `DG_DrawFrame` | function | `progs/doomgeneric/doomgeneric_sosox.c:187` | `void DG_DrawFrame()` |
+| `DG_GetKey` | function | `progs/doomgeneric/doomgeneric_sosox.c:235` | `int DG_GetKey(int* pressed, unsigned char* doomKey)` |
+| `DG_GetTicksMs` | function | `progs/doomgeneric/doomgeneric_sosox.c:230` | `uint32_t DG_GetTicksMs()` |
+| `DG_Init` | function | `progs/doomgeneric/doomgeneric_sosox.c:117` | `void DG_Init()` |
+| `DG_SetWindowTitle` | function | `progs/doomgeneric/doomgeneric_sosox.c:256` | `void DG_SetWindowTitle(const char * title)` |
+| `DG_SleepMs` | function | `progs/doomgeneric/doomgeneric_sosox.c:225` | `void DG_SleepMs(uint32_t ms)` |
+| `KEYQUEUE_SIZE` | macro | `progs/doomgeneric/doomgeneric_sosox.c:24` | `#define KEYQUEUE_SIZE` |
+| `add_key_to_queue` | function | `progs/doomgeneric/doomgeneric_sosox.c:88` | `static void add_key_to_queue(int pressed, unsigned char key_code)` |
+| `convert_to_doom_key` | function | `progs/doomgeneric/doomgeneric_sosox.c:39` | `static unsigned char convert_to_doom_key(unsigned char scancode)` |
+| `disable_raw_mode` | function | `progs/doomgeneric/doomgeneric_sosox.c:102` | `void disable_raw_mode()` |
+| `enable_raw_mode` | function | `progs/doomgeneric/doomgeneric_sosox.c:107` | `void enable_raw_mode()` |
+| `handle_key_input` | function | `progs/doomgeneric/doomgeneric_sosox.c:159` | `static void handle_key_input()` |
+| `DG_DrawFrame` | function | `progs/doomgeneric/doomgeneric_win.c:146` | `void DG_DrawFrame()` |
+| `DG_GetKey` | function | `progs/doomgeneric/doomgeneric_win.c:172` | `int DG_GetKey(int* pressed, unsigned char* doomKey)` |
+| `DG_GetTicksMs` | function | `progs/doomgeneric/doomgeneric_win.c:167` | `uint32_t DG_GetTicksMs()` |
+| `DG_Init` | function | `progs/doomgeneric/doomgeneric_win.c:95` | `void DG_Init()` |
+| `DG_SetWindowTitle` | function | `progs/doomgeneric/doomgeneric_win.c:193` | `void DG_SetWindowTitle(const char * title)` |
+| `DG_SleepMs` | function | `progs/doomgeneric/doomgeneric_win.c:162` | `void DG_SleepMs(uint32_t ms)` |
+| `KEYQUEUE_SIZE` | macro | `progs/doomgeneric/doomgeneric_win.c:14` | `#define KEYQUEUE_SIZE` |
+| `addKeyToQueue` | function | `progs/doomgeneric/doomgeneric_win.c:59` | `static void addKeyToQueue(int pressed, unsigned char keyCode)` |
+| `convertToDoomKey` | function | `progs/doomgeneric/doomgeneric_win.c:20` | `static unsigned char convertToDoomKey(unsigned char key)` |
+| `wndProc` | function | `progs/doomgeneric/doomgeneric_win.c:70` | `static LRESULT CALLBACK wndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)` |
+| `DG_DrawFrame` | function | `progs/doomgeneric/doomgeneric_xlib.c:127` | `void DG_DrawFrame()` |
+| `DG_GetKey` | function | `progs/doomgeneric/doomgeneric_xlib.c:187` | `int DG_GetKey(int* pressed, unsigned char* doomKey)` |
+| `DG_GetTicksMs` | function | `progs/doomgeneric/doomgeneric_xlib.c:177` | `uint32_t DG_GetTicksMs()` |
+| `DG_Init` | function | `progs/doomgeneric/doomgeneric_xlib.c:79` | `void DG_Init()` |
+| `DG_SetWindowTitle` | function | `progs/doomgeneric/doomgeneric_xlib.c:208` | `void DG_SetWindowTitle(const char * title)` |
+| `DG_SleepMs` | function | `progs/doomgeneric/doomgeneric_xlib.c:172` | `void DG_SleepMs(uint32_t ms)` |
+| `KEYQUEUE_SIZE` | macro | `progs/doomgeneric/doomgeneric_xlib.c:21` | `#define KEYQUEUE_SIZE` |
+| `addKeyToQueue` | function | `progs/doomgeneric/doomgeneric_xlib.c:68` | `static void addKeyToQueue(int pressed, unsigned int keyCode)` |
+| `convertToDoomKey` | function | `progs/doomgeneric/doomgeneric_xlib.c:27` | `static unsigned char convertToDoomKey(unsigned int key)` |
+| `KEYP_0` | macro | `progs/doomgeneric/doomkeys.h:77` | `#define KEYP_0` |
+| `KEYP_1` | macro | `progs/doomgeneric/doomkeys.h:78` | `#define KEYP_1` |
+| `KEYP_2` | macro | `progs/doomgeneric/doomkeys.h:79` | `#define KEYP_2` |
+| `KEYP_3` | macro | `progs/doomgeneric/doomkeys.h:80` | `#define KEYP_3` |
+| `KEYP_4` | macro | `progs/doomgeneric/doomkeys.h:81` | `#define KEYP_4` |
+| `KEYP_5` | macro | `progs/doomgeneric/doomkeys.h:82` | `#define KEYP_5` |
+| `KEYP_6` | macro | `progs/doomgeneric/doomkeys.h:83` | `#define KEYP_6` |
+| `KEYP_7` | macro | `progs/doomgeneric/doomkeys.h:84` | `#define KEYP_7` |
+| `KEYP_8` | macro | `progs/doomgeneric/doomkeys.h:85` | `#define KEYP_8` |
+| `KEYP_9` | macro | `progs/doomgeneric/doomkeys.h:86` | `#define KEYP_9` |
+| `KEYP_DIVIDE` | macro | `progs/doomgeneric/doomkeys.h:88` | `#define KEYP_DIVIDE` |
+| `KEYP_ENTER` | macro | `progs/doomgeneric/doomkeys.h:94` | `#define KEYP_ENTER` |
+| `KEYP_EQUALS` | macro | `progs/doomgeneric/doomkeys.h:93` | `#define KEYP_EQUALS` |
+| `KEYP_MINUS` | macro | `progs/doomgeneric/doomkeys.h:90` | `#define KEYP_MINUS` |
+| `KEYP_MULTIPLY` | macro | `progs/doomgeneric/doomkeys.h:91` | `#define KEYP_MULTIPLY` |
+| `KEYP_PERIOD` | macro | `progs/doomgeneric/doomkeys.h:92` | `#define KEYP_PERIOD` |
+| `KEYP_PLUS` | macro | `progs/doomgeneric/doomkeys.h:89` | `#define KEYP_PLUS` |
+| `KEY_BACKSPACE` | macro | `progs/doomgeneric/doomkeys.h:51` | `#define KEY_BACKSPACE` |
+| `KEY_CAPSLOCK` | macro | `progs/doomgeneric/doomkeys.h:65` | `#define KEY_CAPSLOCK` |
+| `KEY_DEL` | macro | `progs/doomgeneric/doomkeys.h:75` | `#define KEY_DEL` |
+| `KEY_DOWNARROW` | macro | `progs/doomgeneric/doomkeys.h:30` | `#define KEY_DOWNARROW` |
+| `KEY_END` | macro | `progs/doomgeneric/doomkeys.h:71` | `#define KEY_END` |
+| `KEY_ENTER` | macro | `progs/doomgeneric/doomkeys.h:36` | `#define KEY_ENTER` |
+| `KEY_EQUALS` | macro | `progs/doomgeneric/doomkeys.h:54` | `#define KEY_EQUALS` |
+| `KEY_ESCAPE` | macro | `progs/doomgeneric/doomkeys.h:35` | `#define KEY_ESCAPE` |
+| `KEY_F1` | macro | `progs/doomgeneric/doomkeys.h:38` | `#define KEY_F1` |
+| `KEY_F10` | macro | `progs/doomgeneric/doomkeys.h:47` | `#define KEY_F10` |
+| `KEY_F11` | macro | `progs/doomgeneric/doomkeys.h:48` | `#define KEY_F11` |
+| `KEY_F12` | macro | `progs/doomgeneric/doomkeys.h:49` | `#define KEY_F12` |
+| `KEY_F2` | macro | `progs/doomgeneric/doomkeys.h:39` | `#define KEY_F2` |
+| `KEY_F3` | macro | `progs/doomgeneric/doomkeys.h:40` | `#define KEY_F3` |
+| `KEY_F4` | macro | `progs/doomgeneric/doomkeys.h:41` | `#define KEY_F4` |
+| `KEY_F5` | macro | `progs/doomgeneric/doomkeys.h:42` | `#define KEY_F5` |
+| `KEY_F6` | macro | `progs/doomgeneric/doomkeys.h:43` | `#define KEY_F6` |
+| `KEY_F7` | macro | `progs/doomgeneric/doomkeys.h:44` | `#define KEY_F7` |
+| `KEY_F8` | macro | `progs/doomgeneric/doomkeys.h:45` | `#define KEY_F8` |
+| `KEY_F9` | macro | `progs/doomgeneric/doomkeys.h:46` | `#define KEY_F9` |
+| `KEY_FIRE` | macro | `progs/doomgeneric/doomkeys.h:34` | `#define KEY_FIRE` |
+| `KEY_HOME` | macro | `progs/doomgeneric/doomkeys.h:70` | `#define KEY_HOME` |
+| `KEY_INS` | macro | `progs/doomgeneric/doomkeys.h:74` | `#define KEY_INS` |
+| `KEY_LALT` | macro | `progs/doomgeneric/doomkeys.h:61` | `#define KEY_LALT` |
+| `KEY_LEFTARROW` | macro | `progs/doomgeneric/doomkeys.h:28` | `#define KEY_LEFTARROW` |
+| `KEY_MINUS` | macro | `progs/doomgeneric/doomkeys.h:55` | `#define KEY_MINUS` |
+| `KEY_NUMLOCK` | macro | `progs/doomgeneric/doomkeys.h:66` | `#define KEY_NUMLOCK` |
+| `KEY_PAUSE` | macro | `progs/doomgeneric/doomkeys.h:52` | `#define KEY_PAUSE` |
+| `KEY_PGDN` | macro | `progs/doomgeneric/doomkeys.h:73` | `#define KEY_PGDN` |
+| `KEY_PGUP` | macro | `progs/doomgeneric/doomkeys.h:72` | `#define KEY_PGUP` |
+| `KEY_PRTSCR` | macro | `progs/doomgeneric/doomkeys.h:68` | `#define KEY_PRTSCR` |
+| `KEY_RALT` | macro | `progs/doomgeneric/doomkeys.h:59` | `#define KEY_RALT` |
+| `KEY_RCTRL` | macro | `progs/doomgeneric/doomkeys.h:58` | `#define KEY_RCTRL` |
+| `KEY_RIGHTARROW` | macro | `progs/doomgeneric/doomkeys.h:27` | `#define KEY_RIGHTARROW` |
+| `KEY_RSHIFT` | macro | `progs/doomgeneric/doomkeys.h:57` | `#define KEY_RSHIFT` |
+| `KEY_SCRLCK` | macro | `progs/doomgeneric/doomkeys.h:67` | `#define KEY_SCRLCK` |
+| `KEY_STRAFE_L` | macro | `progs/doomgeneric/doomkeys.h:31` | `#define KEY_STRAFE_L` |
+| `KEY_STRAFE_R` | macro | `progs/doomgeneric/doomkeys.h:32` | `#define KEY_STRAFE_R` |
+| `KEY_TAB` | macro | `progs/doomgeneric/doomkeys.h:37` | `#define KEY_TAB` |
+| `KEY_UPARROW` | macro | `progs/doomgeneric/doomkeys.h:29` | `#define KEY_UPARROW` |
+| `KEY_USE` | macro | `progs/doomgeneric/doomkeys.h:33` | `#define KEY_USE` |
+| `__DOOMKEYS__` | macro | `progs/doomgeneric/doomkeys.h:20` | `#define __DOOMKEYS__` |
+| `MAX_DM_STARTS` | macro | `progs/doomgeneric/doomstat.h:227` | `#define MAX_DM_STARTS` |
+| `__D_STATE__` | macro | `progs/doomgeneric/doomstat.h:26` | `#define __D_STATE__` |
+| `automapactive` | variable | `progs/doomgeneric/doomstat.h:143` | `extern boolean automapactive;` |
+| `autostart` | variable | `progs/doomgeneric/doomstat.h:91` | `extern boolean autostart;` |
+| `basedefault` | variable | `progs/doomgeneric/doomstat.h:250` | `extern char basedefault[1024];` |
+| `bfgedition` | variable | `progs/doomgeneric/doomstat.h:62` | `extern boolean bfgedition;` |
+| `bodyqueslot` | variable | `progs/doomgeneric/doomstat.h:262` | `extern int bodyqueslot;` |
 
 Next: [SYMBOLS_p21.md](SYMBOLS_p21.md)

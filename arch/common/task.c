@@ -333,6 +333,18 @@ void port_task_first(void) {
     t->space = port_space_shell();
     t->borrows = 0;
     procs[me].exit_code = code;
+    {
+        int grp = t->group;
+        if (grp >= 0 && grp < MAX_PROCS && grp != me &&
+            procs[grp].state != PROC_FREE) {
+            procs[grp].cpu_ticks += procs[me].cpu_ticks;
+        } else {
+            int pp = procs[me].parent_pid;
+            if (pp >= 0 && pp < MAX_PROCS && pp != me &&
+                procs[pp].state != PROC_FREE)
+                procs[pp].child_cpu_ticks += procs[me].cpu_ticks;
+        }
+    }
     procs[me].state = PROC_ZOMBIE;
     for (;;) yield();
 }
@@ -382,6 +394,8 @@ int port_slot_new(const char *name) {
     procs[pid].nice = procs[current_pid].nice;
     procs[pid].exit_code = 0;
     procs[pid].pgid = pid;
+    procs[pid].cpu_ticks = 0;
+    procs[pid].child_cpu_ticks = 0;
     return pid;
 }
 

@@ -21,13 +21,24 @@ classDiagram
     <<type_alias>> FreedomUiConfig_present_buf
 ```
 
+## Call Graph
+
+Solid arrows stay in this module, dashed arrows leave it.
+
+```mermaid
+flowchart LR
+    n_progs_freedomui_freedomui_minios_c__main(["main"])
+    n_progs_bsdsec_h__pledge["bsdsec.pledge"]
+    n_progs_freedomui_freedomui_minios_c__main -.-> n_progs_bsdsec_h__pledge
+```
+
 ## Structs
 
 <a id="freedomuiconfig"></a>
 
 ### `FreedomUiConfig`
 
-`struct` | [progs/freedomui/freedomui_minios.c:90](../../progs/freedomui/freedomui_minios.c#L90)
+`struct` | [progs/freedomui/freedomui_minios.c:91](../../progs/freedomui/freedomui_minios.c#L91)
 
 ```c
 typedef struct FreedomUiConfig
@@ -45,7 +56,7 @@ Centralized configuration for the MiniOS backend.
 
 #### `FreedomUiConfig.present_buf`
 
-`type_alias` | [progs/freedomui/freedomui_minios.c:90](../../progs/freedomui/freedomui_minios.c#L90)
+`type_alias` | [progs/freedomui/freedomui_minios.c:91](../../progs/freedomui/freedomui_minios.c#L91)
 
 ```c
 typedef struct FreedomUiConfig { long present_buf;
@@ -61,7 +72,7 @@ Centralized configuration for the MiniOS backend.
 
 ### `net_dns_resolve`
 
-`function` | [progs/freedomui/freedomui_minios.c:47](../../progs/freedomui/freedomui_minios.c#L47)
+`function` | [progs/freedomui/freedomui_minios.c:48](../../progs/freedomui/freedomui_minios.c#L48)
 
 ```c
 int net_dns_resolve(const char *host);
@@ -81,7 +92,7 @@ int net_dns_resolve(const char *host);
 
 ### `tls_handshake`
 
-`function` | [progs/freedomui/freedomui_minios.c:48](../../progs/freedomui/freedomui_minios.c#L48)
+`function` | [progs/freedomui/freedomui_minios.c:49](../../progs/freedomui/freedomui_minios.c#L49)
 
 ```c
 int tls_handshake(int fd, char *host);
@@ -108,7 +119,7 @@ Returns 0 on success, -1 with a diagnostic on the console. The session lives on 
 
 ### `tls_send`
 
-`function` | [progs/freedomui/freedomui_minios.c:49](../../progs/freedomui/freedomui_minios.c#L49)
+`function` | [progs/freedomui/freedomui_minios.c:50](../../progs/freedomui/freedomui_minios.c#L50)
 
 ```c
 int tls_send(int fd, char *buf, int len);
@@ -136,7 +147,7 @@ All-or-error.
 
 ### `tls_recv`
 
-`function` | [progs/freedomui/freedomui_minios.c:50](../../progs/freedomui/freedomui_minios.c#L50)
+`function` | [progs/freedomui/freedomui_minios.c:51](../../progs/freedomui/freedomui_minios.c#L51)
 
 ```c
 int tls_recv(int fd, char *buf, int len);
@@ -164,7 +175,7 @@ Receive decrypted application bytes.
 
 ### `tls_close`
 
-`function` | [progs/freedomui/freedomui_minios.c:51](../../progs/freedomui/freedomui_minios.c#L51)
+`function` | [progs/freedomui/freedomui_minios.c:52](../../progs/freedomui/freedomui_minios.c#L52)
 
 ```c
 void tls_close(int fd);
@@ -182,7 +193,7 @@ void tls_close(int fd);
 
 ### `freedomui_host_entry`
 
-`function` | [progs/freedomui/freedomui_minios.c:1170](../../progs/freedomui/freedomui_minios.c#L1170)
+`function` | [progs/freedomui/freedomui_minios.c:1171](../../progs/freedomui/freedomui_minios.c#L1171)
 
 ```c
 int freedomui_host_entry(FreedomUiConfig *c)
@@ -204,7 +215,7 @@ Host harness entry for pure backend logic plus engine linkage.
 
 ### `main`
 
-`function` | [progs/freedomui/freedomui_minios.c:1175](../../progs/freedomui/freedomui_minios.c#L1175)
+`function` | [progs/freedomui/freedomui_minios.c:1176](../../progs/freedomui/freedomui_minios.c#L1176)
 
 ```c
 int main(int argc, char **argv)
@@ -221,6 +232,8 @@ Guest entry point shared by the MiniFS binary.
 
 **Returns:** `int`
 
+*Calls:* [`pledge`](progs.bsdsec.h.md#pledge)
+
 ---
 
 ## Macros
@@ -229,7 +242,7 @@ Guest entry point shared by the MiniFS binary.
 
 ### `FUI_COLS`
 
-`macro` | [progs/freedomui/freedomui_minios.c:54](../../progs/freedomui/freedomui_minios.c#L54)
+`macro` | [progs/freedomui/freedomui_minios.c:55](../../progs/freedomui/freedomui_minios.c#L55)
 
 ```c
 #define FUI_COLS
@@ -243,7 +256,7 @@ Named limits for the browser.
 
 ### `FUI_TEXT_ROWS`
 
-`macro` | [progs/freedomui/freedomui_minios.c:55](../../progs/freedomui/freedomui_minios.c#L55)
+`macro` | [progs/freedomui/freedomui_minios.c:56](../../progs/freedomui/freedomui_minios.c#L56)
 
 ```c
 #define FUI_TEXT_ROWS
@@ -255,7 +268,7 @@ Named limits for the browser.
 
 ### `FUI_BODY_CAP`
 
-`macro` | [progs/freedomui/freedomui_minios.c:56](../../progs/freedomui/freedomui_minios.c#L56)
+`macro` | [progs/freedomui/freedomui_minios.c:57](../../progs/freedomui/freedomui_minios.c#L57)
 
 ```c
 #define FUI_BODY_CAP
@@ -267,7 +280,7 @@ Named limits for the browser.
 
 ### `FUI_HDR_MAX`
 
-`macro` | [progs/freedomui/freedomui_minios.c:57](../../progs/freedomui/freedomui_minios.c#L57)
+`macro` | [progs/freedomui/freedomui_minios.c:58](../../progs/freedomui/freedomui_minios.c#L58)
 
 ```c
 #define FUI_HDR_MAX
@@ -279,7 +292,7 @@ Named limits for the browser.
 
 ### `FUI_NET_BUF`
 
-`macro` | [progs/freedomui/freedomui_minios.c:58](../../progs/freedomui/freedomui_minios.c#L58)
+`macro` | [progs/freedomui/freedomui_minios.c:59](../../progs/freedomui/freedomui_minios.c#L59)
 
 ```c
 #define FUI_NET_BUF
@@ -291,7 +304,7 @@ Named limits for the browser.
 
 ### `FUI_REQ_MAX`
 
-`macro` | [progs/freedomui/freedomui_minios.c:59](../../progs/freedomui/freedomui_minios.c#L59)
+`macro` | [progs/freedomui/freedomui_minios.c:60](../../progs/freedomui/freedomui_minios.c#L60)
 
 ```c
 #define FUI_REQ_MAX
@@ -303,7 +316,7 @@ Named limits for the browser.
 
 ### `FUI_HOST_MAX`
 
-`macro` | [progs/freedomui/freedomui_minios.c:60](../../progs/freedomui/freedomui_minios.c#L60)
+`macro` | [progs/freedomui/freedomui_minios.c:61](../../progs/freedomui/freedomui_minios.c#L61)
 
 ```c
 #define FUI_HOST_MAX
@@ -315,7 +328,7 @@ Named limits for the browser.
 
 ### `FUI_PATH_MAX`
 
-`macro` | [progs/freedomui/freedomui_minios.c:61](../../progs/freedomui/freedomui_minios.c#L61)
+`macro` | [progs/freedomui/freedomui_minios.c:62](../../progs/freedomui/freedomui_minios.c#L62)
 
 ```c
 #define FUI_PATH_MAX
@@ -327,7 +340,7 @@ Named limits for the browser.
 
 ### `FUI_URL_MAX`
 
-`macro` | [progs/freedomui/freedomui_minios.c:62](../../progs/freedomui/freedomui_minios.c#L62)
+`macro` | [progs/freedomui/freedomui_minios.c:63](../../progs/freedomui/freedomui_minios.c#L63)
 
 ```c
 #define FUI_URL_MAX
@@ -339,7 +352,7 @@ Named limits for the browser.
 
 ### `FUI_HOPS_MAX`
 
-`macro` | [progs/freedomui/freedomui_minios.c:63](../../progs/freedomui/freedomui_minios.c#L63)
+`macro` | [progs/freedomui/freedomui_minios.c:64](../../progs/freedomui/freedomui_minios.c#L64)
 
 ```c
 #define FUI_HOPS_MAX
@@ -351,7 +364,7 @@ Named limits for the browser.
 
 ### `FUI_FONT_W`
 
-`macro` | [progs/freedomui/freedomui_minios.c:64](../../progs/freedomui/freedomui_minios.c#L64)
+`macro` | [progs/freedomui/freedomui_minios.c:65](../../progs/freedomui/freedomui_minios.c#L65)
 
 ```c
 #define FUI_FONT_W
@@ -363,7 +376,7 @@ Named limits for the browser.
 
 ### `FUI_TITLE_MAX`
 
-`macro` | [progs/freedomui/freedomui_minios.c:66](../../progs/freedomui/freedomui_minios.c#L66)
+`macro` | [progs/freedomui/freedomui_minios.c:67](../../progs/freedomui/freedomui_minios.c#L67)
 
 ```c
 #define FUI_TITLE_MAX
@@ -375,7 +388,7 @@ Named limits for the browser.
 
 ### `FUI_NOTE_MAX`
 
-`macro` | [progs/freedomui/freedomui_minios.c:67](../../progs/freedomui/freedomui_minios.c#L67)
+`macro` | [progs/freedomui/freedomui_minios.c:68](../../progs/freedomui/freedomui_minios.c#L68)
 
 ```c
 #define FUI_NOTE_MAX
@@ -387,7 +400,7 @@ Named limits for the browser.
 
 ### `FUI_IDLE_NS`
 
-`macro` | [progs/freedomui/freedomui_minios.c:68](../../progs/freedomui/freedomui_minios.c#L68)
+`macro` | [progs/freedomui/freedomui_minios.c:69](../../progs/freedomui/freedomui_minios.c#L69)
 
 ```c
 #define FUI_IDLE_NS
@@ -399,7 +412,7 @@ Named limits for the browser.
 
 ### `FUI_SYM_BACKSPACE`
 
-`macro` | [progs/freedomui/freedomui_minios.c:69](../../progs/freedomui/freedomui_minios.c#L69)
+`macro` | [progs/freedomui/freedomui_minios.c:70](../../progs/freedomui/freedomui_minios.c#L70)
 
 ```c
 #define FUI_SYM_BACKSPACE
@@ -411,7 +424,7 @@ Named limits for the browser.
 
 ### `FUI_SYM_ENTER`
 
-`macro` | [progs/freedomui/freedomui_minios.c:70](../../progs/freedomui/freedomui_minios.c#L70)
+`macro` | [progs/freedomui/freedomui_minios.c:71](../../progs/freedomui/freedomui_minios.c#L71)
 
 ```c
 #define FUI_SYM_ENTER
@@ -423,7 +436,7 @@ Named limits for the browser.
 
 ### `FUI_SYM_ESCAPE`
 
-`macro` | [progs/freedomui/freedomui_minios.c:71](../../progs/freedomui/freedomui_minios.c#L71)
+`macro` | [progs/freedomui/freedomui_minios.c:72](../../progs/freedomui/freedomui_minios.c#L72)
 
 ```c
 #define FUI_SYM_ESCAPE
@@ -435,7 +448,7 @@ Named limits for the browser.
 
 ### `FUI_SYM_HOME`
 
-`macro` | [progs/freedomui/freedomui_minios.c:72](../../progs/freedomui/freedomui_minios.c#L72)
+`macro` | [progs/freedomui/freedomui_minios.c:73](../../progs/freedomui/freedomui_minios.c#L73)
 
 ```c
 #define FUI_SYM_HOME
@@ -447,7 +460,7 @@ Named limits for the browser.
 
 ### `FUI_SYM_UP`
 
-`macro` | [progs/freedomui/freedomui_minios.c:73](../../progs/freedomui/freedomui_minios.c#L73)
+`macro` | [progs/freedomui/freedomui_minios.c:74](../../progs/freedomui/freedomui_minios.c#L74)
 
 ```c
 #define FUI_SYM_UP
@@ -459,7 +472,7 @@ Named limits for the browser.
 
 ### `FUI_SYM_DOWN`
 
-`macro` | [progs/freedomui/freedomui_minios.c:74](../../progs/freedomui/freedomui_minios.c#L74)
+`macro` | [progs/freedomui/freedomui_minios.c:75](../../progs/freedomui/freedomui_minios.c#L75)
 
 ```c
 #define FUI_SYM_DOWN
@@ -471,7 +484,7 @@ Named limits for the browser.
 
 ### `FUI_SYM_PAGE_UP`
 
-`macro` | [progs/freedomui/freedomui_minios.c:75](../../progs/freedomui/freedomui_minios.c#L75)
+`macro` | [progs/freedomui/freedomui_minios.c:76](../../progs/freedomui/freedomui_minios.c#L76)
 
 ```c
 #define FUI_SYM_PAGE_UP
@@ -483,7 +496,7 @@ Named limits for the browser.
 
 ### `FUI_SYM_PAGE_DOWN`
 
-`macro` | [progs/freedomui/freedomui_minios.c:76](../../progs/freedomui/freedomui_minios.c#L76)
+`macro` | [progs/freedomui/freedomui_minios.c:77](../../progs/freedomui/freedomui_minios.c#L77)
 
 ```c
 #define FUI_SYM_PAGE_DOWN
@@ -495,7 +508,7 @@ Named limits for the browser.
 
 ### `FUI_SYM_END`
 
-`macro` | [progs/freedomui/freedomui_minios.c:77](../../progs/freedomui/freedomui_minios.c#L77)
+`macro` | [progs/freedomui/freedomui_minios.c:78](../../progs/freedomui/freedomui_minios.c#L78)
 
 ```c
 #define FUI_SYM_END
@@ -507,7 +520,7 @@ Named limits for the browser.
 
 ### `FUI_SYM_KP_ENTER`
 
-`macro` | [progs/freedomui/freedomui_minios.c:78](../../progs/freedomui/freedomui_minios.c#L78)
+`macro` | [progs/freedomui/freedomui_minios.c:79](../../progs/freedomui/freedomui_minios.c#L79)
 
 ```c
 #define FUI_SYM_KP_ENTER
@@ -519,7 +532,7 @@ Named limits for the browser.
 
 ### `FUI_HOME_HTML`
 
-`macro` | [progs/freedomui/freedomui_minios.c:81](../../progs/freedomui/freedomui_minios.c#L81)
+`macro` | [progs/freedomui/freedomui_minios.c:82](../../progs/freedomui/freedomui_minios.c#L82)
 
 ```c
 #define FUI_HOME_HTML

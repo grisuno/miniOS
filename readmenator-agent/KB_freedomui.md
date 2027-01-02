@@ -16,69 +16,69 @@
 - Layer: utility
 - Language: c
 - Symbols:
-  - `FreedomUiConfig` (struct, line 90)
-  - `present_buf` (type_alias, line 90) `typedef struct FreedomUiConfig { long present_buf;`
-  - `freedomui_default` (function, line 118) `static FreedomUiConfig freedomui_default(void)`
-  - `freedomui_build_palette` (function, line 151) `static long freedomui_build_palette(unsigned char *pal, long cap)`
-  - `freedomui_engine_text` (function, line 166) `static long freedomui_engine_text(char *body, long n, char **title, char **text)`
-  - `fui_tidy` (function, line 197) `static void fui_tidy(char *text)`
-  - `fui_header_value` (function, line 224) `static const char *fui_header_value(const char *line, const char *name)`
-  - `fui_parse_headers` (function, line 238) `static long fui_parse_headers(FreedomUiConfig *c, char *hdr, long *status, long *clen, long *hasc...`
-  - `freedomui_sys_present` (function, line 322) `static long freedomui_sys_present(long buf, long origin)`
-  - `freedomui_sys_title` (function, line 329) `static long freedomui_sys_title(char *t)`
-  - `freedomui_sys_palette` (function, line 336) `static long freedomui_sys_palette(unsigned char *pal)`
-  - `freedomui_sys_mouse` (function, line 343) `static long freedomui_sys_mouse(long *m)`
-  - `freedomui_sys_kbd` (function, line 350) `static long freedomui_sys_kbd(void)`
-  - `freedomui_sys_vga_mode` (function, line 357) `static long freedomui_sys_vga_mode(long on)`
-  - `freedomui_sys_kbd_raw` (function, line 364) `static long freedomui_sys_kbd_raw(long on)`
-  - `fui_append` (function, line 371) `static long fui_append(char *dst, long pos, char *src, long cap)`
-  - `fui_strlen` (function, line 389) `static long fui_strlen(char *s, long cap)`
-  - `fui_has_scheme` (function, line 407) `static int fui_has_scheme(const char *s, const char *scheme)`
-  - `fui_is_http_scheme` (function, line 431) `static int fui_is_http_scheme(const char *s)`
-  - `fui_split_url` (function, line 436) `static long fui_split_url(FreedomUiConfig *c, char *url, char *host, char *path, long *port, long...`
-  - `fui_fetch_raw` (function, line 506) `static long fui_fetch_raw(FreedomUiConfig *c, char *host, char *path, long port, long secure)`
-  - `fui_render` (function, line 734) `static long fui_render(FreedomUiConfig *c, size_t off)`
-  - `fui_show` (function, line 854) `static int fui_show(FreedomUiConfig *c, char *body, long n, const char *name)`
-  - `fui_fail` (function, line 885) `static int fui_fail(int code, const char *why, const char *what)`
-  - `fui_open` (function, line 898) `static int fui_open(FreedomUiConfig *c, const char *input)`
-  - `fui_address_key` (function, line 928) `static int fui_address_key(char *address, size_t cap, const ps2_key *k)`
-  - `fui_browse` (function, line 942) `static long fui_browse(FreedomUiConfig *c)`
-  - `freedomui_selftest` (function, line 999) `static long freedomui_selftest(void)`
-  - `freedomui_host_probe` (function, line 1087) `static long freedomui_host_probe(FreedomUiConfig *c)`
-  - `freedomui_host_entry` (function, line 1170) `int freedomui_host_entry(FreedomUiConfig *c)`
-  - `main` (function, line 1175) `int main(int argc, char **argv)`
-  - `net_dns_resolve` (function, line 47) `int net_dns_resolve(const char *host);`
-  - `tls_handshake` (function, line 48) `int tls_handshake(int fd, char *host);`
-  - `tls_send` (function, line 49) `int tls_send(int fd, char *buf, int len);`
-  - `tls_recv` (function, line 50) `int tls_recv(int fd, char *buf, int len);`
-  - `tls_close` (function, line 51) `void tls_close(int fd);`
-  - `FUI_COLS` (macro, line 54) `#define FUI_COLS`
-  - `FUI_TEXT_ROWS` (macro, line 55) `#define FUI_TEXT_ROWS`
-  - `FUI_BODY_CAP` (macro, line 56) `#define FUI_BODY_CAP`
-  - `FUI_HDR_MAX` (macro, line 57) `#define FUI_HDR_MAX`
-  - `FUI_NET_BUF` (macro, line 58) `#define FUI_NET_BUF`
-  - `FUI_REQ_MAX` (macro, line 59) `#define FUI_REQ_MAX`
-  - `FUI_HOST_MAX` (macro, line 60) `#define FUI_HOST_MAX`
-  - `FUI_PATH_MAX` (macro, line 61) `#define FUI_PATH_MAX`
-  - `FUI_URL_MAX` (macro, line 62) `#define FUI_URL_MAX`
-  - `FUI_HOPS_MAX` (macro, line 63) `#define FUI_HOPS_MAX`
-  - `FUI_FONT_W` (macro, line 64) `#define FUI_FONT_W`
-  - `FUI_FONT_H` (macro, line 65) `#define FUI_FONT_H`
-  - `FUI_TITLE_MAX` (macro, line 66) `#define FUI_TITLE_MAX`
-  - `FUI_NOTE_MAX` (macro, line 67) `#define FUI_NOTE_MAX`
-  - `FUI_IDLE_NS` (macro, line 68) `#define FUI_IDLE_NS`
-  - `FUI_SYM_BACKSPACE` (macro, line 69) `#define FUI_SYM_BACKSPACE`
-  - `FUI_SYM_ENTER` (macro, line 70) `#define FUI_SYM_ENTER`
-  - `FUI_SYM_ESCAPE` (macro, line 71) `#define FUI_SYM_ESCAPE`
-  - `FUI_SYM_HOME` (macro, line 72) `#define FUI_SYM_HOME`
-  - `FUI_SYM_UP` (macro, line 73) `#define FUI_SYM_UP`
-  - `FUI_SYM_DOWN` (macro, line 74) `#define FUI_SYM_DOWN`
-  - `FUI_SYM_PAGE_UP` (macro, line 75) `#define FUI_SYM_PAGE_UP`
-  - `FUI_SYM_PAGE_DOWN` (macro, line 76) `#define FUI_SYM_PAGE_DOWN`
-  - `FUI_SYM_END` (macro, line 77) `#define FUI_SYM_END`
-  - `FUI_SYM_KP_ENTER` (macro, line 78) `#define FUI_SYM_KP_ENTER`
-  - `FUI_HOME_HTML` (macro, line 81) `#define FUI_HOME_HTML`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/time.h`, `progs/freedomui/ps2_keymap.h`, `progs/minios_abi.h`, `progs/minios_call.h`, `progs/nk_palette.h`
+  - `FreedomUiConfig` (struct, line 91)
+  - `present_buf` (type_alias, line 91) `typedef struct FreedomUiConfig { long present_buf;`
+  - `freedomui_default` (function, line 119) `static FreedomUiConfig freedomui_default(void)`
+  - `freedomui_build_palette` (function, line 152) `static long freedomui_build_palette(unsigned char *pal, long cap)`
+  - `freedomui_engine_text` (function, line 167) `static long freedomui_engine_text(char *body, long n, char **title, char **text)`
+  - `fui_tidy` (function, line 198) `static void fui_tidy(char *text)`
+  - `fui_header_value` (function, line 225) `static const char *fui_header_value(const char *line, const char *name)`
+  - `fui_parse_headers` (function, line 239) `static long fui_parse_headers(FreedomUiConfig *c, char *hdr, long *status, long *clen, long *hasc...`
+  - `freedomui_sys_present` (function, line 323) `static long freedomui_sys_present(long buf, long origin)`
+  - `freedomui_sys_title` (function, line 330) `static long freedomui_sys_title(char *t)`
+  - `freedomui_sys_palette` (function, line 337) `static long freedomui_sys_palette(unsigned char *pal)`
+  - `freedomui_sys_mouse` (function, line 344) `static long freedomui_sys_mouse(long *m)`
+  - `freedomui_sys_kbd` (function, line 351) `static long freedomui_sys_kbd(void)`
+  - `freedomui_sys_vga_mode` (function, line 358) `static long freedomui_sys_vga_mode(long on)`
+  - `freedomui_sys_kbd_raw` (function, line 365) `static long freedomui_sys_kbd_raw(long on)`
+  - `fui_append` (function, line 372) `static long fui_append(char *dst, long pos, char *src, long cap)`
+  - `fui_strlen` (function, line 390) `static long fui_strlen(char *s, long cap)`
+  - `fui_has_scheme` (function, line 408) `static int fui_has_scheme(const char *s, const char *scheme)`
+  - `fui_is_http_scheme` (function, line 432) `static int fui_is_http_scheme(const char *s)`
+  - `fui_split_url` (function, line 437) `static long fui_split_url(FreedomUiConfig *c, char *url, char *host, char *path, long *port, long...`
+  - `fui_fetch_raw` (function, line 507) `static long fui_fetch_raw(FreedomUiConfig *c, char *host, char *path, long port, long secure)`
+  - `fui_render` (function, line 735) `static long fui_render(FreedomUiConfig *c, size_t off)`
+  - `fui_show` (function, line 855) `static int fui_show(FreedomUiConfig *c, char *body, long n, const char *name)`
+  - `fui_fail` (function, line 886) `static int fui_fail(int code, const char *why, const char *what)`
+  - `fui_open` (function, line 899) `static int fui_open(FreedomUiConfig *c, const char *input)`
+  - `fui_address_key` (function, line 929) `static int fui_address_key(char *address, size_t cap, const ps2_key *k)`
+  - `fui_browse` (function, line 943) `static long fui_browse(FreedomUiConfig *c)`
+  - `freedomui_selftest` (function, line 1000) `static long freedomui_selftest(void)`
+  - `freedomui_host_probe` (function, line 1088) `static long freedomui_host_probe(FreedomUiConfig *c)`
+  - `freedomui_host_entry` (function, line 1171) `int freedomui_host_entry(FreedomUiConfig *c)`
+  - `main` (function, line 1176) `int main(int argc, char **argv)`
+  - `net_dns_resolve` (function, line 48) `int net_dns_resolve(const char *host);`
+  - `tls_handshake` (function, line 49) `int tls_handshake(int fd, char *host);`
+  - `tls_send` (function, line 50) `int tls_send(int fd, char *buf, int len);`
+  - `tls_recv` (function, line 51) `int tls_recv(int fd, char *buf, int len);`
+  - `tls_close` (function, line 52) `void tls_close(int fd);`
+  - `FUI_COLS` (macro, line 55) `#define FUI_COLS`
+  - `FUI_TEXT_ROWS` (macro, line 56) `#define FUI_TEXT_ROWS`
+  - `FUI_BODY_CAP` (macro, line 57) `#define FUI_BODY_CAP`
+  - `FUI_HDR_MAX` (macro, line 58) `#define FUI_HDR_MAX`
+  - `FUI_NET_BUF` (macro, line 59) `#define FUI_NET_BUF`
+  - `FUI_REQ_MAX` (macro, line 60) `#define FUI_REQ_MAX`
+  - `FUI_HOST_MAX` (macro, line 61) `#define FUI_HOST_MAX`
+  - `FUI_PATH_MAX` (macro, line 62) `#define FUI_PATH_MAX`
+  - `FUI_URL_MAX` (macro, line 63) `#define FUI_URL_MAX`
+  - `FUI_HOPS_MAX` (macro, line 64) `#define FUI_HOPS_MAX`
+  - `FUI_FONT_W` (macro, line 65) `#define FUI_FONT_W`
+  - `FUI_FONT_H` (macro, line 66) `#define FUI_FONT_H`
+  - `FUI_TITLE_MAX` (macro, line 67) `#define FUI_TITLE_MAX`
+  - `FUI_NOTE_MAX` (macro, line 68) `#define FUI_NOTE_MAX`
+  - `FUI_IDLE_NS` (macro, line 69) `#define FUI_IDLE_NS`
+  - `FUI_SYM_BACKSPACE` (macro, line 70) `#define FUI_SYM_BACKSPACE`
+  - `FUI_SYM_ENTER` (macro, line 71) `#define FUI_SYM_ENTER`
+  - `FUI_SYM_ESCAPE` (macro, line 72) `#define FUI_SYM_ESCAPE`
+  - `FUI_SYM_HOME` (macro, line 73) `#define FUI_SYM_HOME`
+  - `FUI_SYM_UP` (macro, line 74) `#define FUI_SYM_UP`
+  - `FUI_SYM_DOWN` (macro, line 75) `#define FUI_SYM_DOWN`
+  - `FUI_SYM_PAGE_UP` (macro, line 76) `#define FUI_SYM_PAGE_UP`
+  - `FUI_SYM_PAGE_DOWN` (macro, line 77) `#define FUI_SYM_PAGE_DOWN`
+  - `FUI_SYM_END` (macro, line 78) `#define FUI_SYM_END`
+  - `FUI_SYM_KP_ENTER` (macro, line 79) `#define FUI_SYM_KP_ENTER`
+  - `FUI_HOME_HTML` (macro, line 82) `#define FUI_HOME_HTML`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `arch/common/libc/time.h`, `progs/bsdsec.h`, `progs/freedomui/ps2_keymap.h`, `progs/minios_abi.h`, `progs/minios_call.h`, `progs/nk_palette.h`
 - Imported by: `tests/test_freedomui.c`
 
 ## progs/freedomui/gpu_unavailable.c
@@ -97,7 +97,7 @@
 - Symbols:
   - `write_all` (function, line 20) `static void write_all(int fd, const void *buf, size_t len)`
   - `media_decoder_run` (function, line 41) `void media_decoder_run(int out_fd, int cmd_fd)`
-- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/sys/types.h`
+- Depends on: `arch/common/libc/errno.h`, `arch/common/libc/string.h`, `arch/common/libc/sys/types.h`
 
 ## progs/freedomui/platform_minios.c
 - Doc: MiniOS implementation of FreeDom's gui/platform.h.
@@ -123,22 +123,23 @@
   - `pump_keyboard` (function, line 285) `static int pump_keyboard(pf_display *d)`
   - `pump_mouse` (function, line 299) `static int pump_mouse(pf_display *d)`
   - `pf_display_wait` (function, line 343) `int pf_display_wait(pf_display *d, struct pollfd *extra, int n, int timeout_ms)`
-  - `pf_clipboard_available` (function, line 369) `int pf_clipboard_available(const pf_display *d)`
-  - `pf_clipboard_set_text` (function, line 373) `pf_status pf_clipboard_set_text(pf_display *d, const char *text)`
-  - `pf_clipboard_get_text` (function, line 380) `pf_status pf_clipboard_get_text(pf_display *d, char **out, size_t *out_len)`
-  - `pf_window_open` (function, line 396) `pf_status pf_window_open(pf_display *d, const pf_window_opts *o,
+  - `pf_clipboard_available` (function, line 371) `int pf_clipboard_available(const pf_display *d)`
+  - `pf_clipboard_set_text` (function, line 375) `pf_status pf_clipboard_set_text(pf_display *d, const char *text)`
+  - `pf_clipboard_set_png` (function, line 383) `pf_status pf_clipboard_set_png(pf_display *d, const char *png, size_t len)`
+  - `pf_clipboard_get_text` (function, line 388) `pf_status pf_clipboard_get_text(pf_display *d, char **out, size_t *out_len)`
+  - `pf_window_open` (function, line 404) `pf_status pf_window_open(pf_display *d, const pf_window_opts *o,
                          const p...`
-  - `pf_window_close` (function, line 418) `void pf_window_close(pf_window *w)`
-  - `pf_window_surface` (function, line 435) `cairo_surface_t *pf_window_surface(pf_window *w, int width, int height)`
-  - `pf_window_busy` (function, line 450) `int pf_window_busy(const pf_window *w)`
-  - `pf_window_present` (function, line 455) `void pf_window_present(pf_window *w)`
-  - `pf_window_set_title` (function, line 482) `void pf_window_set_title(pf_window *w, const char *title)`
-  - `set_zoom_state` (function, line 488) `static void set_zoom_state(pf_window *w, unsigned bit, int on)`
-  - `pf_window_set_maximized` (function, line 498) `void pf_window_set_maximized(pf_window *w, int on)`
-  - `pf_window_set_fullscreen` (function, line 502) `void pf_window_set_fullscreen(pf_window *w, int on)`
-  - `pf_window_minimize` (function, line 506) `void pf_window_minimize(pf_window *w)`
-  - `pf_window_begin_move` (function, line 510) `void pf_window_begin_move(pf_window *w)`
-  - `pf_window_begin_resize` (function, line 514) `void pf_window_begin_resize(pf_window *w, pf_edge edge)`
+  - `pf_window_close` (function, line 426) `void pf_window_close(pf_window *w)`
+  - `pf_window_surface` (function, line 443) `cairo_surface_t *pf_window_surface(pf_window *w, int width, int height)`
+  - `pf_window_busy` (function, line 458) `int pf_window_busy(const pf_window *w)`
+  - `pf_window_present` (function, line 463) `void pf_window_present(pf_window *w)`
+  - `pf_window_set_title` (function, line 490) `void pf_window_set_title(pf_window *w, const char *title)`
+  - `set_zoom_state` (function, line 496) `static void set_zoom_state(pf_window *w, unsigned bit, int on)`
+  - `pf_window_set_maximized` (function, line 506) `void pf_window_set_maximized(pf_window *w, int on)`
+  - `pf_window_set_fullscreen` (function, line 510) `void pf_window_set_fullscreen(pf_window *w, int on)`
+  - `pf_window_minimize` (function, line 514) `void pf_window_minimize(pf_window *w)`
+  - `pf_window_begin_move` (function, line 518) `void pf_window_begin_move(pf_window *w)`
+  - `pf_window_begin_resize` (function, line 522) `void pf_window_begin_resize(pf_window *w, pf_edge edge)`
   - `_GNU_SOURCE` (macro, line 14) `#define _GNU_SOURCE`
   - `FREEDOM_GUI_TICK_MS` (macro, line 30) `#define FREEDOM_GUI_TICK_MS`
   - `FREEDOM_GUI_KBD_DRAIN_MAX` (macro, line 32) `#define FREEDOM_GUI_KBD_DRAIN_MAX`
@@ -158,7 +159,7 @@
   - `FREEDOM_GUI_MIN_H` (macro, line 57) `#define FREEDOM_GUI_MIN_H`
   - `FREEDOM_GUI_FIT_NUM` (macro, line 61) `#define FREEDOM_GUI_FIT_NUM`
   - `FREEDOM_GUI_FIT_DEN` (macro, line 62) `#define FREEDOM_GUI_FIT_DEN`
-- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/freedomui/ps2_keymap.h`, `progs/minios_call.h`
+- Depends on: `arch/common/libc/errno.h`, `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/freedomui/ps2_keymap.h`, `progs/minios_call.h`
 
 ## progs/freedomui/ps2_keymap.c
 - Doc: pure PS/2 set 1 scancode to keysym translator (US layout).
@@ -247,7 +248,7 @@
   - `ASCII_CR` (macro, line 86) `#define ASCII_CR`
   - `ASCII_ESC` (macro, line 87) `#define ASCII_ESC`
   - `ASCII_DEL` (macro, line 88) `#define ASCII_DEL`
-- Depends on: `arch/arm64/libc/string.h`, `progs/freedomui/ps2_keymap.h`
+- Depends on: `arch/common/libc/string.h`, `progs/freedomui/ps2_keymap.h`
 
 ## progs/freedomui/ps2_keymap.h
 - Doc: pure PS/2 set 1 scancode to keysym translator (US layout).

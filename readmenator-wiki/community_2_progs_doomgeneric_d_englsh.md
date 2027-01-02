@@ -1,14 +1,14 @@
 # progs/doomgeneric: d_englsh
 
-*Community 2 | 135 files | cohesion 0.79*
+*Community 2 | 139 files | cohesion 0.80*
 
 ## Definition
 
-This community groups 135 file(s) rooted at `progs/doomgeneric` with dominant language h (cohesion 0.79). Central symbols: `AMSTR_FOLLOWOFF`, `AMSTR_FOLLOWON`, `AMSTR_GRIDOFF`, `AMSTR_GRIDON`, `AMSTR_MARKEDSPOT`, `AMSTR_MARKSCLEARED`, `AM_Drawer`, `AM_LevelInit`. Core file: `progs/doomgeneric/d_englsh.h` (286 symbols). Documented purpose: Docstring: Present because vendored code includes it..
+This community groups 139 file(s) rooted at `progs/doomgeneric` with dominant language h (cohesion 0.80). Central symbols: `AMSTR_FOLLOWOFF`, `AMSTR_FOLLOWON`, `AMSTR_GRIDOFF`, `AMSTR_GRIDON`, `AMSTR_MARKEDSPOT`, `AMSTR_MARKSCLEARED`, `AM_Drawer`, `AM_LevelInit`. Core file: `progs/doomgeneric/d_englsh.h` (286 symbols). Documented purpose: Docstring: Present because vendored code includes it..
 
 ## Files
 
-### `progs/doomgeneric` (134 files)
+### `progs/doomgeneric` (137 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
@@ -30,20 +30,25 @@ This community groups 135 file(s) rooted at `progs/doomgeneric` with dominant la
 | `progs/doomgeneric/deh_misc.h` | h | utility | 49 | yes |
 | `progs/doomgeneric/deh_str.h` | h | utility | 11 | yes |
 | `progs/doomgeneric/doomdef.c` | c | utility | 0 | yes |
-| `progs/doomgeneric/doomdef.h` | h | utility | 9 | yes |
 
-### `arch/arm64/libc` (1 files)
+### `arch/common/libc` (1 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
-| `arch/arm64/libc/strings.h` | h | utility | 1 | yes |
+| `arch/common/libc/strings.h` | h | utility | 1 | yes |
 
-*... and 115 more files in this community.*
+### `progs/pokemon/minios_stubs` (1 files)
+
+| File | Language | Layer | Symbols | Doc |
+|------|----------|-------|---------|-----|
+| `progs/pokemon/minios_stubs/SDL.h` | h | testing | 10 | yes |
+
+*... and 119 more files in this community.*
 
 
 ## Key Symbols
 
-- `ARM64_LIBC_STRINGS_H` (macro, `arch/arm64/libc/strings.h:3`) `#define ARM64_LIBC_STRINGS_H`
+- `PORT_LIBC_STRINGS_H` (macro, `arch/common/libc/strings.h:3`) `#define PORT_LIBC_STRINGS_H`
 - `REDS` (macro, `progs/doomgeneric/am_map.c:50`) `#define REDS`
 - `REDRANGE` (macro, `progs/doomgeneric/am_map.c:51`) `#define REDRANGE`
 - `BLUES` (macro, `progs/doomgeneric/am_map.c:52`) `#define BLUES`
@@ -76,14 +81,14 @@ This community groups 135 file(s) rooted at `progs/doomgeneric` with dominant la
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 635
-- Cross-boundary resolved imports (EXTRACTED): 165
+- Internal resolved imports (EXTRACTED): 639
+- Cross-boundary resolved imports (EXTRACTED): 163
 
 ## Connections
 
-- [EXTRACTED] depends_on community 2 <-> 1 (strength 0.9): Extracted import edge crosses communities: progs/doomgeneric/am_map.c imports arch/arm64/libc/stdio.h.
+- [EXTRACTED] depends_on community 2 <-> 1 (strength 0.9): Extracted import edge crosses communities: progs/doomgeneric/am_map.c imports arch/common/libc/stdio.h.
 - [EXTRACTED] depends_on community 4 <-> 2 (strength 0.9): Extracted import edge crosses communities: progs/doomgeneric/d_items.h imports progs/doomgeneric/doomdef.h.
-- [EXTRACTED] depends_on community 8 <-> 2 (strength 0.9): Extracted import edge crosses communities: progs/doomgeneric/doomgeneric_sdl.c imports progs/doomgeneric/doomkeys.h.
+- [INFERRED] shares_context community 0 <-> 2 (strength 0.5): Inferred shared context (language h and layer utility) with no import path between community 0 (headers: kernel) and community 2 (progs/doomgeneric: d_englsh).
 
 ## Risks
 
@@ -98,11 +103,11 @@ This community groups 135 file(s) rooted at `progs/doomgeneric` with dominant la
 - Why do 2 file(s) lack file-level docs (e.g. `progs/doomgeneric/dummy.c`)? What purpose do they serve?
 - Can the cycle `progs/doomgeneric/r_data.h` -> `progs/doomgeneric/r_state.h` be broken with an interface?
 - What would break if the most connected file in progs/doomgeneric: d_englsh changed?
-- Should progs/doomgeneric: d_englsh be split, given cohesion 0.79?
+- Should progs/doomgeneric: d_englsh be split, given cohesion 0.80?
 
 ## Sources
 
-- `arch/arm64/libc/strings.h`
+- `arch/common/libc/strings.h`
 - `progs/doomgeneric/am_map.c`
 - `progs/doomgeneric/am_map.h`
 - `progs/doomgeneric/config.h`
@@ -122,4 +127,4 @@ This community groups 135 file(s) rooted at `progs/doomgeneric` with dominant la
 - `progs/doomgeneric/deh_str.h`
 - `progs/doomgeneric/doomdef.c`
 - `progs/doomgeneric/doomdef.h`
-- *... and 115 more*
+- *... and 119 more*

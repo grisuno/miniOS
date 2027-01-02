@@ -48,12 +48,12 @@
   - `sched_park_capture` (function, line 70)
   - `switch_save_only` (function, line 82)
   - `switch_to` (function, line 91)
-  - `switch_to_notrap` (function, line 134)
-  - `user_trampoline` (function, line 221)
-  - `fork_trampoline` (function, line 233)
-  - `exec_enter` (function, line 273)
-  - `resume_iretq` (function, line 302)
-  - `k_run_on_stack` (function, line 342)
+  - `switch_to_notrap` (function, line 135)
+  - `user_trampoline` (function, line 222)
+  - `fork_trampoline` (function, line 234)
+  - `exec_enter` (function, line 274)
+  - `resume_iretq` (function, line 303)
+  - `k_run_on_stack` (function, line 343)
 
 ## arch/x86/isr_stubs.S
 - Layer: testing

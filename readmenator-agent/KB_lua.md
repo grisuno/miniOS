@@ -12,7 +12,7 @@
   - `repl` (function, line 61) `static int repl(lua_State *L)`
   - `main` (function, line 105) `int main(int argc, char **argv)`
   - `module` (function, line 5) `* C module (minios.c) can be registered globally before any script runs: * `minios.run(...)`, `minios.time_ms()`...`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`
 
 ## progs/lua/minios.c
 - Doc: msys5: minios.run(path[,args][,redirect]) -> run a program via SYS_SPAWN (215)  #include "lua.h"...

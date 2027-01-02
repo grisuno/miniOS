@@ -1,5 +1,16 @@
 # Subsystem: progs
 
+## progs/bsdsec.h
+- Doc: Docstring: bsdsec.h -- pledge(2) and unveil(2) for C programs
+- Layer: utility
+- Language: h
+- Symbols:
+  - `pledge` (function, line 22) `static inline int pledge(const char *promises, const char *execpromises)`
+  - `unveil` (function, line 26) `static inline int unveil(const char *path, const char *permissions)`
+  - `BSDSEC_H` (macro, line 9) `#define BSDSEC_H`
+- Depends on: `arch/common/libc/errno.h`, `progs/minios_abi.h`, `progs/minios_call.h`
+- Imported by: `progs/freedomui/freedomui_minios.c`, `progs/paint/paint.c`, `progs/src/bsdsec.c`, `progs/src/freedom.c`, `progs/tls_u/tls_u_main.c`
+
 ## progs/font_ext.h
 - Doc: Docstring: Extended 8x8 glyphs shared by the kernel text renderer and
 - Layer: utility
@@ -15,184 +26,183 @@
 - Layer: utility
 - Language: h
 - Symbols:
-  - `MINIOS_SYS_SETTING` (function, line 48) `* v16: MINIOS_SYS_SETTING (340), the system settings call. */
-#define MINIOS_ABI_VERSION 16
-
-/* C...`
-  - `DOOM_BACKBUF_ADDR` (function, line 167) `* * All three sit in the reserved tail above DOOM_BACKBUF_ADDR (the brk cap), * so a growing heap or mmap region can...`
-  - `range` (function, line 383) `* number inside the MiniOS window and outside the pcm2 range (246-248). */ #define MINIOS_SYS_LZ4_DECOMPRESS 255...`
-  - `ioprio` (function, line 444) `* MiniOS runs traps ioprio (no ionice port, glibc never calls it * implicitly), and a trapped call fails closed on...`
-  - `time` (function, line 461) `* pending request or active session at a time (-EBUSY);`
+  - `MINIOS_SYS_SETTING` (function, line 48) `* v16: MINIOS_SYS_SETTING (340), the system settings call.
+ * v17: MINIOS_SYS_PLEDGE (341) and MI...`
+  - `DOOM_BACKBUF_ADDR` (function, line 178) `* * All three sit in the reserved tail above DOOM_BACKBUF_ADDR (the brk cap), * so a growing heap or mmap region can...`
+  - `range` (function, line 394) `* number inside the MiniOS window and outside the pcm2 range (246-248). */ #define MINIOS_SYS_LZ4_DECOMPRESS 255...`
+  - `time` (function, line 478) `* pending request or active session at a time (-EBUSY);`
   - `MINIOS_ABI_H` (macro, line 2) `#define MINIOS_ABI_H`
-  - `MINIOS_ABI_VERSION` (macro, line 49) `#define MINIOS_ABI_VERSION`
-  - `MINIOS_ABI_CHECKSUM` (macro, line 53) `#define MINIOS_ABI_CHECKSUM`
-  - `MINIOS_ENTRY` (macro, line 116) `#define MINIOS_ENTRY(fn)`
-  - `MINIOS_USER_LOAD_BASE` (macro, line 152) `#define MINIOS_USER_LOAD_BASE`
-  - `MINIOS_USER_LOAD_END` (macro, line 153) `#define MINIOS_USER_LOAD_END`
-  - `MINIOS_USER_STACK_SIZE` (macro, line 154) `#define MINIOS_USER_STACK_SIZE`
-  - `MINIOS_USER_STACK_TOP` (macro, line 155) `#define MINIOS_USER_STACK_TOP`
-  - `MINIOS_USER_STACK_BASE` (macro, line 156) `#define MINIOS_USER_STACK_BASE`
-  - `MINIOS_USER_BRK_END` (macro, line 157) `#define MINIOS_USER_BRK_END`
-  - `MINIOS_DOOM_BACKBUF_ADDR` (macro, line 174) `#define MINIOS_DOOM_BACKBUF_ADDR`
-  - `MINIOS_DOOM_W` (macro, line 175) `#define MINIOS_DOOM_W`
-  - `MINIOS_DOOM_H` (macro, line 176) `#define MINIOS_DOOM_H`
-  - `MINIOS_FB_ADDR` (macro, line 177) `#define MINIOS_FB_ADDR`
-  - `MINIOS_NK_BACKBUF_ADDR` (macro, line 178) `#define MINIOS_NK_BACKBUF_ADDR`
-  - `MINIOS_NK_W` (macro, line 179) `#define MINIOS_NK_W`
-  - `MINIOS_NK_H` (macro, line 180) `#define MINIOS_NK_H`
-  - `MINIOS_LDSO_BASE` (macro, line 195) `#define MINIOS_LDSO_BASE`
-  - `MINIOS_LDSO_SIZE` (macro, line 196) `#define MINIOS_LDSO_SIZE`
-  - `MINIOS_LDSO_END` (macro, line 197) `#define MINIOS_LDSO_END`
-  - `MINIOS_NK_RGB_ADDR` (macro, line 205) `#define MINIOS_NK_RGB_ADDR`
-  - `MINIOS_NK_RGB_BYTES` (macro, line 206) `#define MINIOS_NK_RGB_BYTES`
-  - `MINIOS_GFX_XRGB_ADDR` (macro, line 215) `#define MINIOS_GFX_XRGB_ADDR`
-  - `MINIOS_GFX_XRGB_MAX_BYTES` (macro, line 216) `#define MINIOS_GFX_XRGB_MAX_BYTES`
-  - `MINIOS_GFX_XRGB_BPP` (macro, line 217) `#define MINIOS_GFX_XRGB_BPP`
-  - `MINIOS_HEAP_BASE` (macro, line 222) `#define MINIOS_HEAP_BASE`
-  - `MINIOS_HEAP_SIZE` (macro, line 228) `#define MINIOS_HEAP_SIZE`
-  - `MINIOS_PCI_MMIO_SIZE` (macro, line 252) `#define MINIOS_PCI_MMIO_SIZE`
-  - `MINIOS_DEV_MMIO_VBASE` (macro, line 264) `#define MINIOS_DEV_MMIO_VBASE`
-  - `MINIOS_FB_WIDTH_MAX` (macro, line 269) `#define MINIOS_FB_WIDTH_MAX`
-  - `MINIOS_FB_HEIGHT_MAX` (macro, line 270) `#define MINIOS_FB_HEIGHT_MAX`
-  - `MINIOS_ARM64_CALL_BASE` (macro, line 289) `#define MINIOS_ARM64_CALL_BASE`
-  - `MINIOS_SYS_READ` (macro, line 292) `#define MINIOS_SYS_READ`
-  - `MINIOS_SYS_WRITE` (macro, line 293) `#define MINIOS_SYS_WRITE`
-  - `MINIOS_SYS_OPEN` (macro, line 294) `#define MINIOS_SYS_OPEN`
-  - `MINIOS_SYS_CLOSE` (macro, line 295) `#define MINIOS_SYS_CLOSE`
-  - `MINIOS_SYS_FSTAT` (macro, line 296) `#define MINIOS_SYS_FSTAT`
-  - `MINIOS_SYS_POLL` (macro, line 297) `#define MINIOS_SYS_POLL`
-  - `MINIOS_SYS_LSEEK` (macro, line 298) `#define MINIOS_SYS_LSEEK`
-  - `MINIOS_SYS_MMAP` (macro, line 299) `#define MINIOS_SYS_MMAP`
-  - `MINIOS_SYS_MPROTECT` (macro, line 300) `#define MINIOS_SYS_MPROTECT`
-  - `MINIOS_SYS_MUNMAP` (macro, line 301) `#define MINIOS_SYS_MUNMAP`
-  - `MINIOS_SYS_BRK` (macro, line 302) `#define MINIOS_SYS_BRK`
-  - `MINIOS_SYS_RT_SIGACTION` (macro, line 303) `#define MINIOS_SYS_RT_SIGACTION`
-  - `MINIOS_SYS_RT_SIGPROCMASK` (macro, line 304) `#define MINIOS_SYS_RT_SIGPROCMASK`
-  - `MINIOS_SYS_IOCTL` (macro, line 305) `#define MINIOS_SYS_IOCTL`
-  - `MINIOS_SYS_WRITEV` (macro, line 306) `#define MINIOS_SYS_WRITEV`
-  - `MINIOS_SYS_ACCESS` (macro, line 307) `#define MINIOS_SYS_ACCESS`
-  - `MINIOS_SYS_SCHED_YIELD` (macro, line 308) `#define MINIOS_SYS_SCHED_YIELD`
-  - `MINIOS_SYS_GETPID` (macro, line 309) `#define MINIOS_SYS_GETPID`
-  - `MINIOS_SYS_SOCKET` (macro, line 310) `#define MINIOS_SYS_SOCKET`
-  - `MINIOS_SYS_CONNECT` (macro, line 311) `#define MINIOS_SYS_CONNECT`
-  - `MINIOS_SYS_SENDTO` (macro, line 312) `#define MINIOS_SYS_SENDTO`
-  - `MINIOS_SYS_RECVFROM` (macro, line 313) `#define MINIOS_SYS_RECVFROM`
-  - `MINIOS_SYS_SHUTDOWN` (macro, line 314) `#define MINIOS_SYS_SHUTDOWN`
-  - `MINIOS_SYS_FORK` (macro, line 315) `#define MINIOS_SYS_FORK`
-  - `MINIOS_SYS_VFORK` (macro, line 316) `#define MINIOS_SYS_VFORK`
-  - `MINIOS_SYS_EXECVE` (macro, line 317) `#define MINIOS_SYS_EXECVE`
-  - `MINIOS_SYS_EXIT` (macro, line 318) `#define MINIOS_SYS_EXIT`
-  - `MINIOS_SYS_WAIT4` (macro, line 319) `#define MINIOS_SYS_WAIT4`
-  - `MINIOS_SYS_KILL` (macro, line 320) `#define MINIOS_SYS_KILL`
-  - `MINIOS_SYS_UNAME` (macro, line 321) `#define MINIOS_SYS_UNAME`
-  - `MINIOS_SYS_UNLINK` (macro, line 322) `#define MINIOS_SYS_UNLINK`
-  - `MINIOS_SYS_RENAME` (macro, line 323) `#define MINIOS_SYS_RENAME`
-  - `MINIOS_SYS_READLINK` (macro, line 324) `#define MINIOS_SYS_READLINK`
-  - `MINIOS_SYS_GETTID` (macro, line 325) `#define MINIOS_SYS_GETTID`
-  - `MINIOS_SYS_FLOCK` (macro, line 329) `#define MINIOS_SYS_FLOCK`
-  - `MINIOS_SYS_FSYNC` (macro, line 330) `#define MINIOS_SYS_FSYNC`
-  - `MINIOS_SYS_FDATASYNC` (macro, line 331) `#define MINIOS_SYS_FDATASYNC`
-  - `MINIOS_SYS_GETCWD` (macro, line 332) `#define MINIOS_SYS_GETCWD`
-  - `MINIOS_SYS_GETTIMEOFDAY` (macro, line 333) `#define MINIOS_SYS_GETTIMEOFDAY`
-  - `MINIOS_SYS_ARCH_PRCTL` (macro, line 334) `#define MINIOS_SYS_ARCH_PRCTL`
-  - `MINIOS_SYS_OPENAT` (macro, line 335) `#define MINIOS_SYS_OPENAT`
-  - `MINIOS_SYS_NEWFSTATAT` (macro, line 336) `#define MINIOS_SYS_NEWFSTATAT`
-  - `MINIOS_SYS_STATX` (macro, line 339) `#define MINIOS_SYS_STATX`
-  - `MINIOS_SYS_SET_ROBUST_LIST` (macro, line 343) `#define MINIOS_SYS_SET_ROBUST_LIST`
-  - `MINIOS_SYS_PRLIMIT64` (macro, line 347) `#define MINIOS_SYS_PRLIMIT64`
-  - `MINIOS_SYS_GETRANDOM` (macro, line 348) `#define MINIOS_SYS_GETRANDOM`
-  - `MINIOS_SYS_RSEQ` (macro, line 349) `#define MINIOS_SYS_RSEQ`
-  - `MINIOS_SYS_EXIT_GROUP` (macro, line 350) `#define MINIOS_SYS_EXIT_GROUP`
-  - `MINIOS_SYS_SET_TID_ADDRESS` (macro, line 351) `#define MINIOS_SYS_SET_TID_ADDRESS`
-  - `MINIOS_SYS_CLOCK_GETTIME` (macro, line 352) `#define MINIOS_SYS_CLOCK_GETTIME`
-  - `MINIOS_SYS_TGKILL` (macro, line 353) `#define MINIOS_SYS_TGKILL`
-  - `MINIOS_SYS_DNS` (macro, line 356) `#define MINIOS_SYS_DNS`
-  - `MINIOS_SYS_TLS_HANDSHAKE` (macro, line 362) `#define MINIOS_SYS_TLS_HANDSHAKE`
-  - `MINIOS_SYS_TLS_SEND` (macro, line 363) `#define MINIOS_SYS_TLS_SEND`
-  - `MINIOS_SYS_TLS_RECV` (macro, line 364) `#define MINIOS_SYS_TLS_RECV`
-  - `MINIOS_SYS_TIME` (macro, line 367) `#define MINIOS_SYS_TIME`
-  - `MINIOS_SYS_KBD` (macro, line 368) `#define MINIOS_SYS_KBD`
-  - `MINIOS_SYS_PALETTE` (macro, line 369) `#define MINIOS_SYS_PALETTE`
-  - `MINIOS_SYS_KBD_RAW` (macro, line 370) `#define MINIOS_SYS_KBD_RAW`
-  - `MINIOS_SYS_VGA_MODE` (macro, line 371) `#define MINIOS_SYS_VGA_MODE`
-  - `MINIOS_SYS_PCSPK_INIT` (macro, line 372) `#define MINIOS_SYS_PCSPK_INIT`
-  - `MINIOS_SYS_PCSPK_TONE` (macro, line 373) `#define MINIOS_SYS_PCSPK_TONE`
-  - `MINIOS_SYS_DOOM_FRAME` (macro, line 374) `#define MINIOS_SYS_DOOM_FRAME`
-  - `MINIOS_SYS_RTC` (macro, line 375) `#define MINIOS_SYS_RTC`
-  - `MINIOS_SYS_FB_INFO` (macro, line 376) `#define MINIOS_SYS_FB_INFO`
-  - `MINIOS_SYS_PCSPK_VOL` (macro, line 377) `#define MINIOS_SYS_PCSPK_VOL`
-  - `MINIOS_SYS_SPAWN` (macro, line 378) `#define MINIOS_SYS_SPAWN`
-  - `MINIOS_SYS_LZ4_COMPRESS` (macro, line 379) `#define MINIOS_SYS_LZ4_COMPRESS`
-  - `MINIOS_SYS_LZ4_DECOMPRESS` (macro, line 384) `#define MINIOS_SYS_LZ4_DECOMPRESS`
-  - `MINIOS_SYS_MOUSE` (macro, line 385) `#define MINIOS_SYS_MOUSE`
-  - `MINIOS_SYS_NK_FRAME` (macro, line 386) `#define MINIOS_SYS_NK_FRAME`
-  - `MINIOS_SYS_SB16_OPEN` (macro, line 387) `#define MINIOS_SYS_SB16_OPEN`
-  - `MINIOS_SYS_SB16_SUBMIT` (macro, line 388) `#define MINIOS_SYS_SB16_SUBMIT`
-  - `MINIOS_SYS_GFX_SET_TITLE` (macro, line 389) `#define MINIOS_SYS_GFX_SET_TITLE`
-  - `MINIOS_SYS_SB16_PUMP` (macro, line 390) `#define MINIOS_SYS_SB16_PUMP`
-  - `MINIOS_SYS_SB16_STREAM_OPEN` (macro, line 393) `#define MINIOS_SYS_SB16_STREAM_OPEN`
-  - `MINIOS_SYS_SB16_STREAM_CLOSE` (macro, line 394) `#define MINIOS_SYS_SB16_STREAM_CLOSE`
-  - `MINIOS_SYS_SB16_STREAM_SUBMIT` (macro, line 395) `#define MINIOS_SYS_SB16_STREAM_SUBMIT`
-  - `MINIOS_SYS_SB16_STREAM_VOLUME` (macro, line 396) `#define MINIOS_SYS_SB16_STREAM_VOLUME`
-  - `MINIOS_SYS_THREAD_SPAWN` (macro, line 397) `#define MINIOS_SYS_THREAD_SPAWN`
-  - `MINIOS_SYS_FUTEX_WAIT` (macro, line 398) `#define MINIOS_SYS_FUTEX_WAIT`
-  - `MINIOS_SYS_FUTEX_WAKE` (macro, line 399) `#define MINIOS_SYS_FUTEX_WAKE`
-  - `MINIOS_SYS_SUBMIT_BATCH` (macro, line 400) `#define MINIOS_SYS_SUBMIT_BATCH`
-  - `MINIOS_SYS_GETC_RAW` (macro, line 401) `#define MINIOS_SYS_GETC_RAW`
-  - `MINIOS_SYS_GFX_PRESENT` (macro, line 402) `#define MINIOS_SYS_GFX_PRESENT`
-  - `MINIOS_SYS_SECCOMP` (macro, line 403) `#define MINIOS_SYS_SECCOMP`
-  - `MINIOS_SYS_NICE` (macro, line 404) `#define MINIOS_SYS_NICE`
-  - `MINIOS_SYS_RLIMIT` (macro, line 405) `#define MINIOS_SYS_RLIMIT`
-  - `MINIOS_SYS_DIR_LIST` (macro, line 406) `#define MINIOS_SYS_DIR_LIST`
-  - `MINIOS_SYS_GFX_ZOOM` (macro, line 407) `#define MINIOS_SYS_GFX_ZOOM`
-  - `MINIOS_SYS_WL_ATTACH` (macro, line 412) `#define MINIOS_SYS_WL_ATTACH`
-  - `MINIOS_SYS_WL_COMMIT` (macro, line 413) `#define MINIOS_SYS_WL_COMMIT`
-  - `MINIOS_SYS_WL_INPUT` (macro, line 414) `#define MINIOS_SYS_WL_INPUT`
-  - `MINIOS_SYS_PCM2_OPEN` (macro, line 420) `#define MINIOS_SYS_PCM2_OPEN`
-  - `MINIOS_SYS_PCM2_WRITE` (macro, line 421) `#define MINIOS_SYS_PCM2_WRITE`
-  - `MINIOS_SYS_PCM2_CLOSE` (macro, line 422) `#define MINIOS_SYS_PCM2_CLOSE`
-  - `MINIOS_SYS_CLIP_SET` (macro, line 430) `#define MINIOS_SYS_CLIP_SET`
-  - `MINIOS_SYS_CLIP_GET` (macro, line 431) `#define MINIOS_SYS_CLIP_GET`
-  - `MINIOS_SYS_MINFO` (macro, line 448) `#define MINIOS_SYS_MINFO`
-  - `MINIOS_SYS_SETTING` (macro, line 455) `#define MINIOS_SYS_SETTING`
-  - `MINIOS_SETTING_ROW` (macro, line 456) `#define MINIOS_SETTING_ROW`
-  - `MINIOS_SETTING_SET` (macro, line 457) `#define MINIOS_SETTING_SET`
-  - `MINIOS_SYS_LOGIN` (macro, line 464) `#define MINIOS_SYS_LOGIN`
-  - `MINIOS_PCM2_NONBLOCK` (macro, line 465) `#define MINIOS_PCM2_NONBLOCK`
-  - `MINIOS_PCM2_RATE` (macro, line 469) `#define MINIOS_PCM2_RATE`
-  - `MINIOS_PCM2_FRAG` (macro, line 470) `#define MINIOS_PCM2_FRAG`
-  - `MINIOS_SYS_CLONE` (macro, line 472) `#define MINIOS_SYS_CLONE`
-  - `MINIOS_GFX_BUF_GAME` (macro, line 481) `#define MINIOS_GFX_BUF_GAME`
-  - `MINIOS_GFX_BUF_NK` (macro, line 482) `#define MINIOS_GFX_BUF_NK`
-  - `MINIOS_GFX_BUF_NK_RGB` (macro, line 483) `#define MINIOS_GFX_BUF_NK_RGB`
-  - `MINIOS_GFX_BUF_XRGB` (macro, line 493) `#define MINIOS_GFX_BUF_XRGB`
-  - `MINIOS_GFX_VIEW_WORDS` (macro, line 494) `#define MINIOS_GFX_VIEW_WORDS`
-  - `MINIOS_GFX_VIEW_X` (macro, line 495) `#define MINIOS_GFX_VIEW_X`
-  - `MINIOS_GFX_VIEW_Y` (macro, line 496) `#define MINIOS_GFX_VIEW_Y`
-  - `MINIOS_GFX_VIEW_W` (macro, line 497) `#define MINIOS_GFX_VIEW_W`
-  - `MINIOS_GFX_VIEW_H` (macro, line 498) `#define MINIOS_GFX_VIEW_H`
-  - `MINIOS_SYS_FRAMEBUFFER_COMMIT` (macro, line 499) `#define MINIOS_SYS_FRAMEBUFFER_COMMIT`
-  - `MINIOS_SYS_WINDOW_PRESENT` (macro, line 500) `#define MINIOS_SYS_WINDOW_PRESENT`
-  - `MINIOS_SYS_WINDOW_TITLE` (macro, line 501) `#define MINIOS_SYS_WINDOW_TITLE`
-  - `MINIOS_GFX_ZOOM_NATIVE` (macro, line 508) `#define MINIOS_GFX_ZOOM_NATIVE`
-  - `MINIOS_GFX_ZOOM_2X` (macro, line 509) `#define MINIOS_GFX_ZOOM_2X`
-  - `MINIOS_GFX_ZOOM_FULLSCREEN` (macro, line 510) `#define MINIOS_GFX_ZOOM_FULLSCREEN`
-  - `MINIOS_GFX_ZOOM_WINDOWED` (macro, line 511) `#define MINIOS_GFX_ZOOM_WINDOWED`
-  - `SYS_TIME_MS` (macro, line 514) `#define SYS_TIME_MS`
-  - `SYS_PALETTE` (macro, line 515) `#define SYS_PALETTE`
-  - `SYS_PCSPK_INIT` (macro, line 516) `#define SYS_PCSPK_INIT`
-  - `SYS_PCSPK_TONE` (macro, line 517) `#define SYS_PCSPK_TONE`
-  - `SYS_RTC` (macro, line 518) `#define SYS_RTC`
-  - `SYS_FB_INFO` (macro, line 519) `#define SYS_FB_INFO`
-  - `SYS_PCSPK_VOL` (macro, line 520) `#define SYS_PCSPK_VOL`
-  - `SYS_SPAWN` (macro, line 521) `#define SYS_SPAWN`
-  - `SYS_TIME` (macro, line 522) `#define SYS_TIME`
-  - `SYS_WRITE` (macro, line 523) `#define SYS_WRITE`
-  - `MINIOS_EABI_MISMATCH` (macro, line 530) `#define MINIOS_EABI_MISMATCH`
-  - `MINIOS_NOTE_NAME` (macro, line 543) `#define MINIOS_NOTE_NAME`
-  - `MINIOS_NOTE_PROCESS` (macro, line 544) `#define MINIOS_NOTE_PROCESS`
-  - `MINIOS_NOTE_SIGN` (macro, line 545) `#define MINIOS_NOTE_SIGN`
-- Imported by: `headers/kernel.h`, `headers/vga_fb.h`, `progs/arm64/a64test.c`, `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/freedomui/freedomui_minios.c`, `progs/minicraft/minicraft.c`, `progs/minios_call.h`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_minios.h`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/pokemon/platform_minios.c`, `progs/quake2generic/q2generic_minios.c`, `progs/quake2generic/snddma_minios.c`, `progs/settings/settings.c`, `progs/src/audio.c`, `progs/src/fptest.c`, `progs/src/freedom_wl.c`, `progs/src/getty.c`, `progs/src/login.c`, `progs/src/lxproc.c`, `progs/src/mthreads.h`, `progs/src/opl3.c`, `progs/src/pip.c`, `progs/src/sbtone.c`, `progs/src/secprobe.c`, `progs/src/sh.c`, `progs/src/thdemo.c`, `progs/wl/wlcomp.c`, `tests/test_abi.c`, `tests/test_wl.c`, `tools/abi_stamp.c`
+  - `MINIOS_ABI_VERSION` (macro, line 54) `#define MINIOS_ABI_VERSION`
+  - `MINIOS_ABI_CHECKSUM` (macro, line 58) `#define MINIOS_ABI_CHECKSUM`
+  - `MINIOS_ENTRY` (macro, line 127) `#define MINIOS_ENTRY(fn)`
+  - `MINIOS_USER_LOAD_BASE` (macro, line 163) `#define MINIOS_USER_LOAD_BASE`
+  - `MINIOS_USER_LOAD_END` (macro, line 164) `#define MINIOS_USER_LOAD_END`
+  - `MINIOS_USER_STACK_SIZE` (macro, line 165) `#define MINIOS_USER_STACK_SIZE`
+  - `MINIOS_USER_STACK_TOP` (macro, line 166) `#define MINIOS_USER_STACK_TOP`
+  - `MINIOS_USER_STACK_BASE` (macro, line 167) `#define MINIOS_USER_STACK_BASE`
+  - `MINIOS_USER_BRK_END` (macro, line 168) `#define MINIOS_USER_BRK_END`
+  - `MINIOS_DOOM_BACKBUF_ADDR` (macro, line 185) `#define MINIOS_DOOM_BACKBUF_ADDR`
+  - `MINIOS_DOOM_W` (macro, line 186) `#define MINIOS_DOOM_W`
+  - `MINIOS_DOOM_H` (macro, line 187) `#define MINIOS_DOOM_H`
+  - `MINIOS_FB_ADDR` (macro, line 188) `#define MINIOS_FB_ADDR`
+  - `MINIOS_NK_BACKBUF_ADDR` (macro, line 189) `#define MINIOS_NK_BACKBUF_ADDR`
+  - `MINIOS_NK_W` (macro, line 190) `#define MINIOS_NK_W`
+  - `MINIOS_NK_H` (macro, line 191) `#define MINIOS_NK_H`
+  - `MINIOS_LDSO_BASE` (macro, line 206) `#define MINIOS_LDSO_BASE`
+  - `MINIOS_LDSO_SIZE` (macro, line 207) `#define MINIOS_LDSO_SIZE`
+  - `MINIOS_LDSO_END` (macro, line 208) `#define MINIOS_LDSO_END`
+  - `MINIOS_NK_RGB_ADDR` (macro, line 216) `#define MINIOS_NK_RGB_ADDR`
+  - `MINIOS_NK_RGB_BYTES` (macro, line 217) `#define MINIOS_NK_RGB_BYTES`
+  - `MINIOS_GFX_XRGB_ADDR` (macro, line 226) `#define MINIOS_GFX_XRGB_ADDR`
+  - `MINIOS_GFX_XRGB_MAX_BYTES` (macro, line 227) `#define MINIOS_GFX_XRGB_MAX_BYTES`
+  - `MINIOS_GFX_XRGB_BPP` (macro, line 228) `#define MINIOS_GFX_XRGB_BPP`
+  - `MINIOS_HEAP_BASE` (macro, line 233) `#define MINIOS_HEAP_BASE`
+  - `MINIOS_HEAP_SIZE` (macro, line 239) `#define MINIOS_HEAP_SIZE`
+  - `MINIOS_PCI_MMIO_SIZE` (macro, line 263) `#define MINIOS_PCI_MMIO_SIZE`
+  - `MINIOS_DEV_MMIO_VBASE` (macro, line 275) `#define MINIOS_DEV_MMIO_VBASE`
+  - `MINIOS_FB_WIDTH_MAX` (macro, line 280) `#define MINIOS_FB_WIDTH_MAX`
+  - `MINIOS_FB_HEIGHT_MAX` (macro, line 281) `#define MINIOS_FB_HEIGHT_MAX`
+  - `MINIOS_PORT_CALL_BASE` (macro, line 300) `#define MINIOS_PORT_CALL_BASE`
+  - `MINIOS_SYS_READ` (macro, line 303) `#define MINIOS_SYS_READ`
+  - `MINIOS_SYS_WRITE` (macro, line 304) `#define MINIOS_SYS_WRITE`
+  - `MINIOS_SYS_OPEN` (macro, line 305) `#define MINIOS_SYS_OPEN`
+  - `MINIOS_SYS_CLOSE` (macro, line 306) `#define MINIOS_SYS_CLOSE`
+  - `MINIOS_SYS_FSTAT` (macro, line 307) `#define MINIOS_SYS_FSTAT`
+  - `MINIOS_SYS_POLL` (macro, line 308) `#define MINIOS_SYS_POLL`
+  - `MINIOS_SYS_LSEEK` (macro, line 309) `#define MINIOS_SYS_LSEEK`
+  - `MINIOS_SYS_MMAP` (macro, line 310) `#define MINIOS_SYS_MMAP`
+  - `MINIOS_SYS_MPROTECT` (macro, line 311) `#define MINIOS_SYS_MPROTECT`
+  - `MINIOS_SYS_MUNMAP` (macro, line 312) `#define MINIOS_SYS_MUNMAP`
+  - `MINIOS_SYS_BRK` (macro, line 313) `#define MINIOS_SYS_BRK`
+  - `MINIOS_SYS_RT_SIGACTION` (macro, line 314) `#define MINIOS_SYS_RT_SIGACTION`
+  - `MINIOS_SYS_RT_SIGPROCMASK` (macro, line 315) `#define MINIOS_SYS_RT_SIGPROCMASK`
+  - `MINIOS_SYS_IOCTL` (macro, line 316) `#define MINIOS_SYS_IOCTL`
+  - `MINIOS_SYS_WRITEV` (macro, line 317) `#define MINIOS_SYS_WRITEV`
+  - `MINIOS_SYS_ACCESS` (macro, line 318) `#define MINIOS_SYS_ACCESS`
+  - `MINIOS_SYS_SCHED_YIELD` (macro, line 319) `#define MINIOS_SYS_SCHED_YIELD`
+  - `MINIOS_SYS_GETPID` (macro, line 320) `#define MINIOS_SYS_GETPID`
+  - `MINIOS_SYS_SOCKET` (macro, line 321) `#define MINIOS_SYS_SOCKET`
+  - `MINIOS_SYS_CONNECT` (macro, line 322) `#define MINIOS_SYS_CONNECT`
+  - `MINIOS_SYS_SENDTO` (macro, line 323) `#define MINIOS_SYS_SENDTO`
+  - `MINIOS_SYS_RECVFROM` (macro, line 324) `#define MINIOS_SYS_RECVFROM`
+  - `MINIOS_SYS_SHUTDOWN` (macro, line 325) `#define MINIOS_SYS_SHUTDOWN`
+  - `MINIOS_SYS_FORK` (macro, line 326) `#define MINIOS_SYS_FORK`
+  - `MINIOS_SYS_VFORK` (macro, line 327) `#define MINIOS_SYS_VFORK`
+  - `MINIOS_SYS_EXECVE` (macro, line 328) `#define MINIOS_SYS_EXECVE`
+  - `MINIOS_SYS_EXIT` (macro, line 329) `#define MINIOS_SYS_EXIT`
+  - `MINIOS_SYS_WAIT4` (macro, line 330) `#define MINIOS_SYS_WAIT4`
+  - `MINIOS_SYS_KILL` (macro, line 331) `#define MINIOS_SYS_KILL`
+  - `MINIOS_SYS_UNAME` (macro, line 332) `#define MINIOS_SYS_UNAME`
+  - `MINIOS_SYS_UNLINK` (macro, line 333) `#define MINIOS_SYS_UNLINK`
+  - `MINIOS_SYS_RENAME` (macro, line 334) `#define MINIOS_SYS_RENAME`
+  - `MINIOS_SYS_READLINK` (macro, line 335) `#define MINIOS_SYS_READLINK`
+  - `MINIOS_SYS_GETTID` (macro, line 336) `#define MINIOS_SYS_GETTID`
+  - `MINIOS_SYS_FLOCK` (macro, line 340) `#define MINIOS_SYS_FLOCK`
+  - `MINIOS_SYS_FSYNC` (macro, line 341) `#define MINIOS_SYS_FSYNC`
+  - `MINIOS_SYS_FDATASYNC` (macro, line 342) `#define MINIOS_SYS_FDATASYNC`
+  - `MINIOS_SYS_GETCWD` (macro, line 343) `#define MINIOS_SYS_GETCWD`
+  - `MINIOS_SYS_GETTIMEOFDAY` (macro, line 344) `#define MINIOS_SYS_GETTIMEOFDAY`
+  - `MINIOS_SYS_ARCH_PRCTL` (macro, line 345) `#define MINIOS_SYS_ARCH_PRCTL`
+  - `MINIOS_SYS_OPENAT` (macro, line 346) `#define MINIOS_SYS_OPENAT`
+  - `MINIOS_SYS_NEWFSTATAT` (macro, line 347) `#define MINIOS_SYS_NEWFSTATAT`
+  - `MINIOS_SYS_STATX` (macro, line 350) `#define MINIOS_SYS_STATX`
+  - `MINIOS_SYS_SET_ROBUST_LIST` (macro, line 354) `#define MINIOS_SYS_SET_ROBUST_LIST`
+  - `MINIOS_SYS_PRLIMIT64` (macro, line 358) `#define MINIOS_SYS_PRLIMIT64`
+  - `MINIOS_SYS_GETRANDOM` (macro, line 359) `#define MINIOS_SYS_GETRANDOM`
+  - `MINIOS_SYS_RSEQ` (macro, line 360) `#define MINIOS_SYS_RSEQ`
+  - `MINIOS_SYS_EXIT_GROUP` (macro, line 361) `#define MINIOS_SYS_EXIT_GROUP`
+  - `MINIOS_SYS_SET_TID_ADDRESS` (macro, line 362) `#define MINIOS_SYS_SET_TID_ADDRESS`
+  - `MINIOS_SYS_CLOCK_GETTIME` (macro, line 363) `#define MINIOS_SYS_CLOCK_GETTIME`
+  - `MINIOS_SYS_TGKILL` (macro, line 364) `#define MINIOS_SYS_TGKILL`
+  - `MINIOS_SYS_DNS` (macro, line 367) `#define MINIOS_SYS_DNS`
+  - `MINIOS_SYS_TLS_HANDSHAKE` (macro, line 373) `#define MINIOS_SYS_TLS_HANDSHAKE`
+  - `MINIOS_SYS_TLS_SEND` (macro, line 374) `#define MINIOS_SYS_TLS_SEND`
+  - `MINIOS_SYS_TLS_RECV` (macro, line 375) `#define MINIOS_SYS_TLS_RECV`
+  - `MINIOS_SYS_TIME` (macro, line 378) `#define MINIOS_SYS_TIME`
+  - `MINIOS_SYS_KBD` (macro, line 379) `#define MINIOS_SYS_KBD`
+  - `MINIOS_SYS_PALETTE` (macro, line 380) `#define MINIOS_SYS_PALETTE`
+  - `MINIOS_SYS_KBD_RAW` (macro, line 381) `#define MINIOS_SYS_KBD_RAW`
+  - `MINIOS_SYS_VGA_MODE` (macro, line 382) `#define MINIOS_SYS_VGA_MODE`
+  - `MINIOS_SYS_PCSPK_INIT` (macro, line 383) `#define MINIOS_SYS_PCSPK_INIT`
+  - `MINIOS_SYS_PCSPK_TONE` (macro, line 384) `#define MINIOS_SYS_PCSPK_TONE`
+  - `MINIOS_SYS_DOOM_FRAME` (macro, line 385) `#define MINIOS_SYS_DOOM_FRAME`
+  - `MINIOS_SYS_RTC` (macro, line 386) `#define MINIOS_SYS_RTC`
+  - `MINIOS_SYS_FB_INFO` (macro, line 387) `#define MINIOS_SYS_FB_INFO`
+  - `MINIOS_SYS_PCSPK_VOL` (macro, line 388) `#define MINIOS_SYS_PCSPK_VOL`
+  - `MINIOS_SYS_SPAWN` (macro, line 389) `#define MINIOS_SYS_SPAWN`
+  - `MINIOS_SYS_LZ4_COMPRESS` (macro, line 390) `#define MINIOS_SYS_LZ4_COMPRESS`
+  - `MINIOS_SYS_LZ4_DECOMPRESS` (macro, line 395) `#define MINIOS_SYS_LZ4_DECOMPRESS`
+  - `MINIOS_SYS_MOUSE` (macro, line 396) `#define MINIOS_SYS_MOUSE`
+  - `MINIOS_SYS_NK_FRAME` (macro, line 397) `#define MINIOS_SYS_NK_FRAME`
+  - `MINIOS_SYS_SB16_OPEN` (macro, line 398) `#define MINIOS_SYS_SB16_OPEN`
+  - `MINIOS_SYS_SB16_SUBMIT` (macro, line 399) `#define MINIOS_SYS_SB16_SUBMIT`
+  - `MINIOS_SYS_GFX_SET_TITLE` (macro, line 400) `#define MINIOS_SYS_GFX_SET_TITLE`
+  - `MINIOS_SYS_SB16_PUMP` (macro, line 401) `#define MINIOS_SYS_SB16_PUMP`
+  - `MINIOS_SYS_SB16_STREAM_OPEN` (macro, line 404) `#define MINIOS_SYS_SB16_STREAM_OPEN`
+  - `MINIOS_SYS_SB16_STREAM_CLOSE` (macro, line 405) `#define MINIOS_SYS_SB16_STREAM_CLOSE`
+  - `MINIOS_SYS_SB16_STREAM_SUBMIT` (macro, line 406) `#define MINIOS_SYS_SB16_STREAM_SUBMIT`
+  - `MINIOS_SYS_SB16_STREAM_VOLUME` (macro, line 407) `#define MINIOS_SYS_SB16_STREAM_VOLUME`
+  - `MINIOS_SYS_THREAD_SPAWN` (macro, line 408) `#define MINIOS_SYS_THREAD_SPAWN`
+  - `MINIOS_SYS_FUTEX_WAIT` (macro, line 409) `#define MINIOS_SYS_FUTEX_WAIT`
+  - `MINIOS_SYS_FUTEX_WAKE` (macro, line 410) `#define MINIOS_SYS_FUTEX_WAKE`
+  - `MINIOS_SYS_SUBMIT_BATCH` (macro, line 411) `#define MINIOS_SYS_SUBMIT_BATCH`
+  - `MINIOS_SYS_GETC_RAW` (macro, line 412) `#define MINIOS_SYS_GETC_RAW`
+  - `MINIOS_SYS_GFX_PRESENT` (macro, line 413) `#define MINIOS_SYS_GFX_PRESENT`
+  - `MINIOS_SYS_SECCOMP` (macro, line 414) `#define MINIOS_SYS_SECCOMP`
+  - `MINIOS_SYS_NICE` (macro, line 415) `#define MINIOS_SYS_NICE`
+  - `MINIOS_SYS_RLIMIT` (macro, line 416) `#define MINIOS_SYS_RLIMIT`
+  - `MINIOS_SYS_DIR_LIST` (macro, line 417) `#define MINIOS_SYS_DIR_LIST`
+  - `MINIOS_SYS_GFX_ZOOM` (macro, line 418) `#define MINIOS_SYS_GFX_ZOOM`
+  - `MINIOS_SYS_WL_ATTACH` (macro, line 423) `#define MINIOS_SYS_WL_ATTACH`
+  - `MINIOS_SYS_WL_COMMIT` (macro, line 424) `#define MINIOS_SYS_WL_COMMIT`
+  - `MINIOS_SYS_WL_INPUT` (macro, line 425) `#define MINIOS_SYS_WL_INPUT`
+  - `MINIOS_SYS_PCM2_OPEN` (macro, line 431) `#define MINIOS_SYS_PCM2_OPEN`
+  - `MINIOS_SYS_PCM2_WRITE` (macro, line 432) `#define MINIOS_SYS_PCM2_WRITE`
+  - `MINIOS_SYS_PCM2_CLOSE` (macro, line 433) `#define MINIOS_SYS_PCM2_CLOSE`
+  - `MINIOS_SYS_CLIP_SET` (macro, line 441) `#define MINIOS_SYS_CLIP_SET`
+  - `MINIOS_SYS_CLIP_GET` (macro, line 442) `#define MINIOS_SYS_CLIP_GET`
+  - `MINIOS_SYS_MINFO` (macro, line 459) `#define MINIOS_SYS_MINFO`
+  - `MINIOS_SYS_SETTING` (macro, line 466) `#define MINIOS_SYS_SETTING`
+  - `MINIOS_SYS_PLEDGE` (macro, line 471) `#define MINIOS_SYS_PLEDGE`
+  - `MINIOS_SYS_UNVEIL` (macro, line 472) `#define MINIOS_SYS_UNVEIL`
+  - `MINIOS_SETTING_ROW` (macro, line 473) `#define MINIOS_SETTING_ROW`
+  - `MINIOS_SETTING_SET` (macro, line 474) `#define MINIOS_SETTING_SET`
+  - `MINIOS_SYS_LOGIN` (macro, line 481) `#define MINIOS_SYS_LOGIN`
+  - `MINIOS_PCM2_NONBLOCK` (macro, line 482) `#define MINIOS_PCM2_NONBLOCK`
+  - `MINIOS_PCM2_RATE` (macro, line 486) `#define MINIOS_PCM2_RATE`
+  - `MINIOS_PCM2_FRAG` (macro, line 487) `#define MINIOS_PCM2_FRAG`
+  - `MINIOS_SYS_CLONE` (macro, line 489) `#define MINIOS_SYS_CLONE`
+  - `MINIOS_GFX_BUF_GAME` (macro, line 498) `#define MINIOS_GFX_BUF_GAME`
+  - `MINIOS_GFX_BUF_NK` (macro, line 499) `#define MINIOS_GFX_BUF_NK`
+  - `MINIOS_GFX_BUF_NK_RGB` (macro, line 500) `#define MINIOS_GFX_BUF_NK_RGB`
+  - `MINIOS_GFX_BUF_XRGB` (macro, line 510) `#define MINIOS_GFX_BUF_XRGB`
+  - `MINIOS_GFX_VIEW_WORDS` (macro, line 511) `#define MINIOS_GFX_VIEW_WORDS`
+  - `MINIOS_GFX_VIEW_X` (macro, line 512) `#define MINIOS_GFX_VIEW_X`
+  - `MINIOS_GFX_VIEW_Y` (macro, line 513) `#define MINIOS_GFX_VIEW_Y`
+  - `MINIOS_GFX_VIEW_W` (macro, line 514) `#define MINIOS_GFX_VIEW_W`
+  - `MINIOS_GFX_VIEW_H` (macro, line 515) `#define MINIOS_GFX_VIEW_H`
+  - `MINIOS_SYS_FRAMEBUFFER_COMMIT` (macro, line 516) `#define MINIOS_SYS_FRAMEBUFFER_COMMIT`
+  - `MINIOS_SYS_WINDOW_PRESENT` (macro, line 517) `#define MINIOS_SYS_WINDOW_PRESENT`
+  - `MINIOS_SYS_WINDOW_TITLE` (macro, line 518) `#define MINIOS_SYS_WINDOW_TITLE`
+  - `MINIOS_GFX_ZOOM_NATIVE` (macro, line 525) `#define MINIOS_GFX_ZOOM_NATIVE`
+  - `MINIOS_GFX_ZOOM_2X` (macro, line 526) `#define MINIOS_GFX_ZOOM_2X`
+  - `MINIOS_GFX_ZOOM_FULLSCREEN` (macro, line 527) `#define MINIOS_GFX_ZOOM_FULLSCREEN`
+  - `MINIOS_GFX_ZOOM_WINDOWED` (macro, line 528) `#define MINIOS_GFX_ZOOM_WINDOWED`
+  - `SYS_TIME_MS` (macro, line 531) `#define SYS_TIME_MS`
+  - `SYS_PALETTE` (macro, line 532) `#define SYS_PALETTE`
+  - `SYS_PCSPK_INIT` (macro, line 533) `#define SYS_PCSPK_INIT`
+  - `SYS_PCSPK_TONE` (macro, line 534) `#define SYS_PCSPK_TONE`
+  - `SYS_RTC` (macro, line 535) `#define SYS_RTC`
+  - `SYS_FB_INFO` (macro, line 536) `#define SYS_FB_INFO`
+  - `SYS_PCSPK_VOL` (macro, line 537) `#define SYS_PCSPK_VOL`
+  - `SYS_SPAWN` (macro, line 538) `#define SYS_SPAWN`
+  - `SYS_TIME` (macro, line 539) `#define SYS_TIME`
+  - `SYS_WRITE` (macro, line 540) `#define SYS_WRITE`
+  - `MINIOS_EABI_MISMATCH` (macro, line 547) `#define MINIOS_EABI_MISMATCH`
+  - `MINIOS_NOTE_NAME` (macro, line 560) `#define MINIOS_NOTE_NAME`
+  - `MINIOS_NOTE_PROCESS` (macro, line 561) `#define MINIOS_NOTE_PROCESS`
+  - `MINIOS_NOTE_SIGN` (macro, line 562) `#define MINIOS_NOTE_SIGN`
+- Imported by: `headers/kernel.h`, `headers/pledge_calls.h`, `headers/vga_fb.h`, `kernel/cvm_host.c`, `progs/bsdsec.h`, `progs/bx3dedit/bx3dedit.c`, `progs/bxplay/bxplay.c`, `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/freedomui/freedomui_minios.c`, `progs/minicraft/minicraft.c`, `progs/minios_call.h`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_minios.h`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/pokemon/platform_minios.c`, `progs/port/porttest.c`, `progs/quake2generic/q2generic_minios.c`, `progs/quake2generic/snddma_minios.c`, `progs/settings/settings.c`, `progs/src/audio.c`, `progs/src/fptest.c`, `progs/src/freedom_wl.c`, `progs/src/getty.c`, `progs/src/login.c`, `progs/src/lxproc.c`, `progs/src/mthreads.h`, `progs/src/opl3.c`, `progs/src/pip.c`, `progs/src/sbtone.c`, `progs/src/secprobe.c`, `progs/src/sh.c`, `progs/src/thdemo.c`, `progs/wl/wlcomp.c`, `tests/test_abi.c`, `tests/test_wl.c`, `tools/abi_stamp.c`
 
 ## progs/minios_call.h
 - Doc: Docstring: Native MiniOS system calls (progs/minios_abi.h) from a ring-3
@@ -201,14 +211,15 @@
 - Symbols:
   - `minios_call5` (function, line 15) `static inline long minios_call5(long nr, long a, long b, long c, long d, long e)`
   - `minios_call5` (function, line 23) `static inline long minios_call5(long nr, long a, long b, long c, long d, long e)`
+  - `minios_call5` (function, line 33) `static inline long minios_call5(long nr, long a, long b, long c, long d, long e)`
   - `MINIOS_CALL_H` (macro, line 10) `#define MINIOS_CALL_H`
-  - `minios_call0` (macro, line 36) `#define minios_call0(nr)`
-  - `minios_call1` (macro, line 37) `#define minios_call1(nr, a)`
-  - `minios_call2` (macro, line 38) `#define minios_call2(nr, a, b)`
-  - `minios_call3` (macro, line 39) `#define minios_call3(nr, a, b, c)`
-  - `minios_call4` (macro, line 40) `#define minios_call4(nr, a, b, c, d)`
+  - `minios_call0` (macro, line 46) `#define minios_call0(nr)`
+  - `minios_call1` (macro, line 47) `#define minios_call1(nr, a)`
+  - `minios_call2` (macro, line 48) `#define minios_call2(nr, a, b)`
+  - `minios_call3` (macro, line 49) `#define minios_call3(nr, a, b, c)`
+  - `minios_call4` (macro, line 50) `#define minios_call4(nr, a, b, c, d)`
 - Depends on: `progs/minios_abi.h`
-- Imported by: `progs/doomgeneric/doomgeneric_minios.c`, `progs/doomgeneric/i_minios_sound.c`, `progs/file/file.c`, `progs/freedomui/freedomui_minios.c`, `progs/freedomui/platform_minios.c`, `progs/lisp/lisp.c`, `progs/lua/minios.c`, `progs/micropython/variants/minios/minios_module.c`, `progs/minicraft/minicraft.c`, `progs/nuklear/nuklear_minios.c`, `progs/settings/settings.c`, `progs/tls_u/tls_u_port.c`, `progs/vedit/vedit.c`
+- Imported by: `progs/bsdsec.h`, `progs/bx3dedit/bx3dedit.c`, `progs/bxplay/bxplay.c`, `progs/doomgeneric/doomgeneric_minios.c`, `progs/doomgeneric/i_minios_sound.c`, `progs/file/file.c`, `progs/freedomui/freedomui_minios.c`, `progs/freedomui/platform_minios.c`, `progs/lisp/lisp.c`, `progs/lua/minios.c`, `progs/micropython/variants/minios/minios_module.c`, `progs/minicraft/minicraft.c`, `progs/nuklear/nuklear_minios.c`, `progs/settings/settings.c`, `progs/tls_u/tls_u_port.c`, `progs/vedit/vedit.c`
 
 ## progs/minios_png.h
 - Doc: Docstring: shared ring-3 PNG helpers for MiniOS apps (progs/minios_png.h).
@@ -242,7 +253,7 @@
   - `MPNG_ERR_OK` (macro, line 39) `#define MPNG_ERR_OK`
   - `MPNG_ERR_BOUND` (macro, line 40) `#define MPNG_ERR_BOUND`
   - `MPNG_ERR_EMPTY` (macro, line 41) `#define MPNG_ERR_EMPTY`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`
 - Imported by: `progs/file/file.c`, `progs/pokemon/platform_minios.c`, `tests/test_minios_png.c`
 
 ## progs/nk_palette.h

@@ -18,15 +18,15 @@ Solid arrows stay in this module, dashed arrows leave it.
 flowchart LR
     n_progs_nuklear_cvm_emit_c__cvm_compile(["cvm_compile"])
     n_progs_nuklear_cvm_emit_c__w32(["w32"])
-    n_arch_arm64_libc_stdlib_h__calloc["stdlib.calloc"]
-    n_arch_arm64_libc_stdlib_h__free["stdlib.free"]
-    n_arch_arm64_libc_string_h__memcpy["string.memcpy"]
-    n_arch_arm64_libc_string_h__strlen["string.strlen"]
+    n_arch_common_libc_stdlib_h__calloc["stdlib.calloc"]
+    n_arch_common_libc_stdlib_h__free["stdlib.free"]
+    n_arch_common_libc_string_h__memcpy["string.memcpy"]
+    n_arch_common_libc_string_h__strlen["string.strlen"]
     n_progs_nuklear_cvm_emit_c__cvm_compile --> n_progs_nuklear_cvm_emit_c__w32
-    n_progs_nuklear_cvm_emit_c__cvm_compile -.-> n_arch_arm64_libc_stdlib_h__calloc
-    n_progs_nuklear_cvm_emit_c__cvm_compile -.-> n_arch_arm64_libc_stdlib_h__free
-    n_progs_nuklear_cvm_emit_c__cvm_compile -.-> n_arch_arm64_libc_string_h__memcpy
-    n_progs_nuklear_cvm_emit_c__cvm_compile -.-> n_arch_arm64_libc_string_h__strlen
+    n_progs_nuklear_cvm_emit_c__cvm_compile -.-> n_arch_common_libc_stdlib_h__calloc
+    n_progs_nuklear_cvm_emit_c__cvm_compile -.-> n_arch_common_libc_stdlib_h__free
+    n_progs_nuklear_cvm_emit_c__cvm_compile -.-> n_arch_common_libc_string_h__memcpy
+    n_progs_nuklear_cvm_emit_c__cvm_compile -.-> n_arch_common_libc_string_h__strlen
 ```
 
 ## Structs
@@ -109,7 +109,7 @@ int cvm_compile(const struct cvm_node *nodes, int n, unsigned char **out, size_t
 
 **Returns:** `int`
 
-*Calls:* [`calloc`](arch.arm64.libc.stdlib.h.md#calloc), [`free`](arch.arm64.libc.stdlib.h.md#free), [`memcpy`](arch.arm64.libc.string.h.md#memcpy), [`strlen`](arch.arm64.libc.string.h.md#strlen), [`w32`](#w32)
+*Calls:* [`calloc`](arch.common.libc.stdlib.h.md#calloc), [`free`](arch.common.libc.stdlib.h.md#free), [`memcpy`](arch.common.libc.string.h.md#memcpy), [`strlen`](arch.common.libc.string.h.md#strlen), [`w32`](#w32)
 
 ---
 

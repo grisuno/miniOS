@@ -48,6 +48,9 @@
 #ifndef SYS_copy_file_range
 #define SYS_copy_file_range 326
 #endif
+#ifndef P_PIDFD
+#define P_PIDFD 3
+#endif
 
 static int failures;
 static unsigned char alt_stack[LXSYS_ALT_SZ] __attribute__((aligned(16)));
@@ -137,6 +140,24 @@ static void check_files(void) {
     rc = (int)syscall(SYS_statx, AT_FDCWD, LXSYS_FILE_A, 0, 0, &stx);
     report("utimensat-stored", rc == 0 && stx.stx_mtime.tv_sec == 200,
            "statx did not see the new mtime");
+    ts[0].tv_nsec = UTIME_OMIT;
+    ts[1].tv_nsec = UTIME_OMIT;
+    rc = (int)syscall(SYS_utimensat, AT_FDCWD, LXSYS_FILE_A, ts, 0);
+    memset(&stx, 0, sizeof stx);
+    {
+        int rt = (int)syscall(SYS_statx, AT_FDCWD, LXSYS_FILE_A, 0, 0, &stx);
+        report("utimensat-omit", rc == 0 && rt == 0 && stx.stx_mtime.tv_sec == 200,
+               "UTIME_OMIT changed mtime");
+    }
+    ts[0].tv_nsec = UTIME_NOW;
+    ts[1].tv_nsec = UTIME_NOW;
+    rc = (int)syscall(SYS_utimensat, AT_FDCWD, LXSYS_FILE_A, ts, 0);
+    memset(&stx, 0, sizeof stx);
+    {
+        int rt = (int)syscall(SYS_statx, AT_FDCWD, LXSYS_FILE_A, 0, 0, &stx);
+        report("utimensat-now", rc == 0 && rt == 0 && stx.stx_mtime.tv_sec > 200,
+               "UTIME_NOW did not update mtime");
+    }
     rc = (int)syscall(SYS_listxattr, LXSYS_FILE_A, buf, sizeof buf);
     report("listxattr", rc == 0, "listxattr failed");
     rc = (int)syscall(SYS_fadvise64, fd, 0, 5, POSIX_FADV_NORMAL);
@@ -152,6 +173,12 @@ static void check_files(void) {
         if (out >= 0) (void)!pread(out, buf, 5, 0);
         report("copy_file_range", rc == 5 && memcmp(buf, "hello", 5) == 0 &&
                in_off == 5 && out_off == 5, "copy_file_range failed");
+        in_off = 0;
+        out_off = 1;
+        errno = 0;
+        rc = (int)syscall(SYS_copy_file_range, fd, &in_off, fd, &out_off, 3, 0);
+        report("copy_file_range-overlap", rc == -1 && errno == EINVAL,
+               "overlapping ranges not EINVAL");
         if (out >= 0) close(out);
     }
     close(fd);
@@ -263,6 +290,87 @@ static void check_poll(void) {
     close(ep);
     close(p[0]);
     close(p[1]);
+    {
+        int q[2], e2, rc2, r[2], e3, eA, eB;
+        struct epoll_event ev2, out2;
+        char c;
+        if (pipe(q) != 0 || (e2 = epoll_create1(0)) < 0) {
+            report("epoll-close-purge", 0, "setup failed");
+        } else {
+            memset(&ev2, 0, sizeof ev2);
+            ev2.events = EPOLLIN;
+            ev2.data.u64 = 0x55;
+            (void)syscall(SYS_epoll_ctl, e2, EPOLL_CTL_ADD, q[0], &ev2);
+            close(q[0]);
+            memset(&out2, 0, sizeof out2);
+            rc2 = (int)syscall(SYS_epoll_wait, e2, &out2, 1, 0);
+            report("epoll-close-purge", rc2 == 0, "closed fd still reported");
+            close(q[1]);
+            close(e2);
+        }
+        if (pipe(q) != 0 || (e3 = epoll_create1(0)) < 0) {
+            report("epoll-reuse-purge", 0, "setup failed");
+        } else {
+            memset(&ev2, 0, sizeof ev2);
+            ev2.events = EPOLLIN;
+            ev2.data.u64 = 0x66;
+            (void)syscall(SYS_epoll_ctl, e3, EPOLL_CTL_ADD, q[0], &ev2);
+            close(q[0]);
+            if (pipe(r) != 0) {
+                report("epoll-reuse-purge", 0, "second pipe failed");
+            } else {
+                (void)!write(r[1], "y", 1);
+                memset(&out2, 0, sizeof out2);
+                rc2 = (int)syscall(SYS_epoll_wait, e3, &out2, 1, 0);
+                report("epoll-reuse-purge", rc2 == 0, "reused fd reported stale item");
+                close(r[0]);
+                close(r[1]);
+            }
+            close(q[1]);
+            close(e3);
+        }
+        eA = epoll_create1(0);
+        eB = epoll_create1(0);
+        if (eA < 0 || eB < 0) {
+            report("epoll-nested-loop", 0, "create failed");
+        } else {
+            int rc_n;
+            memset(&ev2, 0, sizeof ev2);
+            ev2.events = EPOLLIN;
+            rc_n = (int)syscall(SYS_epoll_ctl, eA, EPOLL_CTL_ADD, eB, &ev2);
+            if (rc_n == 0) rc_n = (int)syscall(SYS_epoll_ctl, eB, EPOLL_CTL_ADD, eA, &ev2);
+            report("epoll-nested-loop", rc_n == -1 &&
+                   (errno == EINVAL || errno == ELOOP), "nested cycle accepted");
+        }
+        if (eA >= 0) close(eA);
+        if (eB >= 0) close(eB);
+        {
+            int t[2], e4;
+            if (pipe(t) != 0 || (e4 = epoll_create1(0)) < 0) {
+                report("epoll-edge-drain", 0, "setup failed");
+            } else {
+                memset(&ev2, 0, sizeof ev2);
+                ev2.events = EPOLLIN | EPOLLET;
+                ev2.data.u64 = 7;
+                (void)syscall(SYS_epoll_ctl, e4, EPOLL_CTL_ADD, t[0], &ev2);
+                (void)!write(t[1], "z", 1);
+                memset(&out2, 0, sizeof out2);
+                rc2 = (int)syscall(SYS_epoll_wait, e4, &out2, 1, 100);
+                if (rc2 == 1) (void)!read(t[0], &c, 1);
+                memset(&out2, 0, sizeof out2);
+                if (rc2 == 1)
+                    rc2 = (int)syscall(SYS_epoll_wait, e4, &out2, 1, 0);
+                if (rc2 == 0) {
+                    (void)!write(t[1], "w", 1);
+                    rc2 = (int)syscall(SYS_epoll_wait, e4, &out2, 1, 100);
+                }
+                report("epoll-edge-drain", rc2 == 1, "edge not rearmed after drain");
+                close(t[0]);
+                close(t[1]);
+                close(e4);
+            }
+        }
+    }
 }
 
 static void check_process(void) {
@@ -318,6 +426,45 @@ static void check_process(void) {
                info.si_status == 7 && info.si_pid == child, detail);
     }
     (void)st;
+    {
+        char before[128], after[128];
+        pid_t ch = fork();
+        if (ch == 0) {
+            (void)chdir(LXSYS_DIR);
+            _exit(0);
+        }
+        if (ch > 0) (void)waitpid(ch, &st, 0);
+        report("chdir-isolated",
+               ch > 0 && getcwd(before, sizeof before) != 0 &&
+               getcwd(after, sizeof after) != 0 &&
+               strcmp(before, after) == 0, "child cwd leaked to parent");
+    }
+    child = fork();
+    if (child == 0) _exit(11);
+    memset(&info, 0, sizeof info);
+    rc = child < 0 ? -1 : (int)syscall(SYS_waitid, P_PID, (long)child,
+                                       &info, WEXITED | WNOWAIT, 0);
+    report("waitid-nowait", rc == 0 && info.si_pid == child &&
+           info.si_code == CLD_EXITED && info.si_status == 11,
+           "waitid WNOWAIT peek failed");
+    memset(&info, 0, sizeof info);
+    rc = child < 0 ? -1 : (int)syscall(SYS_waitid, P_PID, (long)child,
+                                       &info, WEXITED, 0);
+    report("waitid-nowait-reap", rc == 0 && info.si_pid == child &&
+           info.si_status == 11, "waitid reap after peek failed");
+    child = fork();
+    if (child == 0) _exit(13);
+    if (child > 0) {
+        int pfd2 = (int)syscall(SYS_pidfd_open, child, 0);
+        memset(&info, 0, sizeof info);
+        rc = pfd2 < 0 ? -1 : (int)syscall(SYS_waitid, P_PIDFD, (long)pfd2,
+                                          &info, WEXITED, 0);
+        report("waitid-pidfd", rc == 0 && info.si_pid == child &&
+               info.si_status == 13, "waitid P_PIDFD failed");
+        if (pfd2 >= 0) close(pfd2);
+    } else {
+        report("waitid-pidfd", 0, "fork failed");
+    }
 }
 
 int main(void) {

@@ -15,8 +15,8 @@ Solid arrows stay in this module, dashed arrows leave it.
 ```mermaid
 flowchart LR
     n_progs_src_apsse_c__main(["main"])
-    n_arch_arm64_libc_string_h__memset["string.memset"]
-    n_progs_src_apsse_c__main -.-> n_arch_arm64_libc_string_h__memset
+    n_arch_common_libc_string_h__memset["string.memset"]
+    n_progs_src_apsse_c__main -.-> n_arch_common_libc_string_h__memset
 ```
 
 ## Structs
@@ -47,7 +47,7 @@ int main(void)
 
 **Returns:** `int`
 
-*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset)
+*Calls:* [`memset`](arch.common.libc.string.h.md#memset)
 
 ---
 

@@ -241,6 +241,63 @@ static void idle(void) {
     if (port_task_alone()) arch_halt();
 }
 
+/** Docstring: Whether child pid matches waitid's idtype/id filter. */
+static int port_waitid_match(int pid, int idtype, long id) {
+    if (idtype == LINUX_P_ALL) return 1;
+    if (idtype == LINUX_P_PID) return pid == (int)id;
+    if (idtype == LINUX_P_PGID) {
+        int pg = id == 0 ? procs[task_group()].pgid : (int)id;
+        return procs[pid].pgid == pg;
+    }
+    return 0;
+}
+
+/** Docstring: 1 while any matching child exists for waitid. */
+static int port_waitid_has_child(int idtype, long id, int options) {
+    int i;
+    for (i = FIRST_TASK; i < MAX_PROCS; i++) {
+        if (procs[i].state == PROC_FREE) continue;
+        if (procs[i].parent_pid != task_group()) continue;
+        if (!port_tasks[i].forked || port_tasks[i].orphan) continue;
+        if (procs[i].state == PROC_ZOMBIE && !(options & LINUX_WEXITED)) continue;
+        if (!port_waitid_match(i, idtype, id)) continue;
+        return 1;
+    }
+    return 0;
+}
+
+long port_waitid(int idtype, long id, int options, int *pid_out,
+                 int *code_out, int *exited_out, int *uid_out) {
+    for (;;) {
+        int i;
+        for (i = FIRST_TASK; i < MAX_PROCS; i++) {
+            int code = 0, exited = 0;
+            if (procs[i].state != PROC_ZOMBIE ||
+                procs[i].parent_pid != task_group()) continue;
+            if (!port_tasks[i].forked || port_tasks[i].orphan) continue;
+            if (!(options & LINUX_WEXITED)) continue;
+            if (!port_waitid_match(i, idtype, id)) continue;
+            if (pid_out) *pid_out = i;
+            if (uid_out) *uid_out = procs[i].cred.uid;
+            if (options & LINUX_WNOWAIT) {
+                if (code_out) *code_out = procs[i].exit_code;
+                if (exited_out) *exited_out = port_tasks[i].exited ? 1 : 0;
+                return 0;
+            }
+            if (port_reap(i, 1, &code, &exited) != i) return E_CHILD;
+            if (code_out) *code_out = code;
+            if (exited_out) *exited_out = exited ? 1 : 0;
+            return 0;
+        }
+        if (!port_waitid_has_child(idtype, id, options)) return E_CHILD;
+        if (options & LINUX_WNOHANG) {
+            if (pid_out) *pid_out = 0;
+            return 0;
+        }
+        idle();
+    }
+}
+
 long port_wait4(long pid, int *status, long options) {
     int code = 0, exited = 0, got;
     if (options & ~(long)(WNOHANG | WUNTRACED)) return E_INVAL;

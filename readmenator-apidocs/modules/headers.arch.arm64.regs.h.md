@@ -6,7 +6,7 @@ Docstring: AArch64 system-register values shared by assembly and C.
 
 ## Contents
 
-- **Macros:** [`ARM64_TEXT_OFFSET`](#arm64_text_offset), [`ARM64_IMAGE_FLAGS`](#arm64_image_flags), [`ARM64_IMAGE_MAGIC`](#arm64_image_magic), [`HCR_RW`](#hcr_rw), [`SPSR_EL1H_MASKED`](#spsr_el1h_masked), [`CPACR_FP_ON`](#cpacr_fp_on), [`SCTLR_EL1_RES1`](#sctlr_el1_res1), [`SCTLR_EL1_MMU`](#sctlr_el1_mmu), [`SCTLR_EL1_EL0`](#sctlr_el1_el0), [`SCTLR_EL1_ON`](#sctlr_el1_on), [`SCTLR_EL1_A`](#sctlr_el1_a), [`MAIR_VALUE`](#mair_value), [`ATTR_DEVICE`](#attr_device), [`ATTR_NORMAL`](#attr_normal), [`TCR_T0SZ`](#tcr_t0sz), [`TCR_VALUE`](#tcr_value), [`ICC_SRE_ON`](#icc_sre_on), [`ARM64_FRAME_BYTES`](#arm64_frame_bytes), [`ARM64_FP_BYTES`](#arm64_fp_bytes), [`ARM64_USER_BYTES`](#arm64_user_bytes), [`ARM64_SWITCH_BYTES`](#arm64_switch_bytes), [`ARM64_SWITCH_LR`](#arm64_switch_lr)
+- **Macros:** [`ARM64_TEXT_OFFSET`](#arm64_text_offset), [`ARM64_IMAGE_FLAGS`](#arm64_image_flags), [`ARM64_IMAGE_MAGIC`](#arm64_image_magic), [`HCR_RW`](#hcr_rw), [`SPSR_EL1H_MASKED`](#spsr_el1h_masked), [`CPACR_FP_ON`](#cpacr_fp_on), [`SCTLR_EL1_RES1`](#sctlr_el1_res1), [`SCTLR_EL1_MMU`](#sctlr_el1_mmu), [`SCTLR_EL1_EL0`](#sctlr_el1_el0), [`SCTLR_EL1_ON`](#sctlr_el1_on), [`SCTLR_EL1_A`](#sctlr_el1_a), [`MAIR_VALUE`](#mair_value), [`ATTR_DEVICE`](#attr_device), [`ATTR_NORMAL`](#attr_normal), [`TCR_T0SZ`](#tcr_t0sz), [`TCR_VALUE`](#tcr_value), [`ICC_SRE_ON`](#icc_sre_on), [`ARM64_FRAME_BYTES`](#arm64_frame_bytes), [`ARM64_FP_BYTES`](#arm64_fp_bytes), [`PORT_USER_BYTES`](#port_user_bytes), [`PORT_SWITCH_BYTES`](#port_switch_bytes), [`PORT_SWITCH_LR`](#port_switch_lr)
 
 ## Macros
 
@@ -256,42 +256,42 @@ Docstring: 32 vector registers, FPSR and FPCR.
 
 ---
 
-<a id="arm64_user_bytes"></a>
+<a id="port_user_bytes"></a>
 
-### `ARM64_USER_BYTES`
+### `PORT_USER_BYTES`
 
 `macro` | [headers/arch/arm64/regs.h:43](../../headers/arch/arm64/regs.h#L43)
 
 ```c
-#define ARM64_USER_BYTES
+#define PORT_USER_BYTES
 ```
 
 Docstring: Everything an entry from EL0 stores.
 
 ---
 
-<a id="arm64_switch_bytes"></a>
+<a id="port_switch_bytes"></a>
 
-### `ARM64_SWITCH_BYTES`
+### `PORT_SWITCH_BYTES`
 
 `macro` | [headers/arch/arm64/regs.h:46](../../headers/arch/arm64/regs.h#L46)
 
 ```c
-#define ARM64_SWITCH_BYTES
+#define PORT_SWITCH_BYTES
 ```
 
-Docstring: Frame of arm64_switch and the slot of its return address.
+Docstring: Frame of port_switch and the slot of its return address.
 
 ---
 
-<a id="arm64_switch_lr"></a>
+<a id="port_switch_lr"></a>
 
-### `ARM64_SWITCH_LR`
+### `PORT_SWITCH_LR`
 
 `macro` | [headers/arch/arm64/regs.h:47](../../headers/arch/arm64/regs.h#L47)
 
 ```c
-#define ARM64_SWITCH_LR
+#define PORT_SWITCH_LR
 ```
 
 ---

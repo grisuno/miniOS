@@ -1,500 +1,500 @@
-# Symbols (page 18 of 33)
+# Symbols (page 18 of 36)
 Previous: [SYMBOLS_p17.md](SYMBOLS_p17.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `cheat_amap` | variable | `progs/doomgeneric/am_map.h:46` | `extern cheatseq_t cheat_amap;` |
-| `FILES_DIR` | macro | `progs/doomgeneric/config.h:100` | `#define FILES_DIR` |
-| `HAVE_INTTYPES_H` | macro | `progs/doomgeneric/config.h:10` | `#define HAVE_INTTYPES_H` |
-| `HAVE_STDINT_H` | macro | `progs/doomgeneric/config.h:46` | `#define HAVE_STDINT_H` |
-| `HAVE_STDLIB_H` | macro | `progs/doomgeneric/config.h:49` | `#define HAVE_STDLIB_H` |
-| `HAVE_STRINGS_H` | macro | `progs/doomgeneric/config.h:52` | `#define HAVE_STRINGS_H` |
-| `HAVE_STRING_H` | macro | `progs/doomgeneric/config.h:55` | `#define HAVE_STRING_H` |
-| `HAVE_SYS_TYPES_H` | macro | `progs/doomgeneric/config.h:61` | `#define HAVE_SYS_TYPES_H` |
-| `PACKAGE` | macro | `progs/doomgeneric/config.h:67` | `#define PACKAGE` |
-| `PACKAGE_NAME` | macro | `progs/doomgeneric/config.h:73` | `#define PACKAGE_NAME` |
-| `PACKAGE_STRING` | macro | `progs/doomgeneric/config.h:76` | `#define PACKAGE_STRING` |
-| `PACKAGE_TARNAME` | macro | `progs/doomgeneric/config.h:79` | `#define PACKAGE_TARNAME` |
-| `PACKAGE_URL` | macro | `progs/doomgeneric/config.h:82` | `#define PACKAGE_URL` |
-| `PACKAGE_VERSION` | macro | `progs/doomgeneric/config.h:85` | `#define PACKAGE_VERSION` |
-| `PROGRAM_PREFIX` | macro | `progs/doomgeneric/config.h:88` | `#define PROGRAM_PREFIX` |
-| `STDC_HEADERS` | macro | `progs/doomgeneric/config.h:91` | `#define STDC_HEADERS` |
-| `VERSION` | macro | `progs/doomgeneric/config.h:94` | `#define VERSION` |
-| `AMSTR_FOLLOWOFF` | macro | `progs/doomgeneric/d_englsh.h:324` | `#define AMSTR_FOLLOWOFF` |
-| `AMSTR_FOLLOWON` | macro | `progs/doomgeneric/d_englsh.h:323` | `#define AMSTR_FOLLOWON` |
-| `AMSTR_GRIDOFF` | macro | `progs/doomgeneric/d_englsh.h:327` | `#define AMSTR_GRIDOFF` |
-| `AMSTR_GRIDON` | macro | `progs/doomgeneric/d_englsh.h:326` | `#define AMSTR_GRIDON` |
-| `AMSTR_MARKEDSPOT` | macro | `progs/doomgeneric/d_englsh.h:329` | `#define AMSTR_MARKEDSPOT` |
-| `AMSTR_MARKSCLEARED` | macro | `progs/doomgeneric/d_englsh.h:330` | `#define AMSTR_MARKSCLEARED` |
-| `C1TEXT` | macro | `progs/doomgeneric/d_englsh.h:435` | `#define C1TEXT` |
-| `C2TEXT` | macro | `progs/doomgeneric/d_englsh.h:451` | `#define C2TEXT` |
-| `C3TEXT` | macro | `progs/doomgeneric/d_englsh.h:473` | `#define C3TEXT` |
-| `C4TEXT` | macro | `progs/doomgeneric/d_englsh.h:487` | `#define C4TEXT` |
-| `C5TEXT` | macro | `progs/doomgeneric/d_englsh.h:508` | `#define C5TEXT` |
-| `C6TEXT` | macro | `progs/doomgeneric/d_englsh.h:518` | `#define C6TEXT` |
-| `CC_ARACH` | macro | `progs/doomgeneric/d_englsh.h:683` | `#define CC_ARACH` |
-| `CC_ARCH` | macro | `progs/doomgeneric/d_englsh.h:687` | `#define CC_ARCH` |
-| `CC_BARON` | macro | `progs/doomgeneric/d_englsh.h:682` | `#define CC_BARON` |
-| `CC_CACO` | macro | `progs/doomgeneric/d_englsh.h:680` | `#define CC_CACO` |
-| `CC_CYBER` | macro | `progs/doomgeneric/d_englsh.h:689` | `#define CC_CYBER` |
-| `CC_DEMON` | macro | `progs/doomgeneric/d_englsh.h:678` | `#define CC_DEMON` |
-| `CC_HEAVY` | macro | `progs/doomgeneric/d_englsh.h:676` | `#define CC_HEAVY` |
-| `CC_HELL` | macro | `progs/doomgeneric/d_englsh.h:681` | `#define CC_HELL` |
-| `CC_HERO` | macro | `progs/doomgeneric/d_englsh.h:690` | `#define CC_HERO` |
-| `CC_IMP` | macro | `progs/doomgeneric/d_englsh.h:677` | `#define CC_IMP` |
-| `CC_LOST` | macro | `progs/doomgeneric/d_englsh.h:679` | `#define CC_LOST` |
-| `CC_MANCU` | macro | `progs/doomgeneric/d_englsh.h:686` | `#define CC_MANCU` |
-| `CC_PAIN` | macro | `progs/doomgeneric/d_englsh.h:684` | `#define CC_PAIN` |
-| `CC_REVEN` | macro | `progs/doomgeneric/d_englsh.h:685` | `#define CC_REVEN` |
-| `CC_SHOTGUN` | macro | `progs/doomgeneric/d_englsh.h:675` | `#define CC_SHOTGUN` |
-| `CC_SPIDER` | macro | `progs/doomgeneric/d_englsh.h:688` | `#define CC_SPIDER` |
-| `CC_ZOMBIE` | macro | `progs/doomgeneric/d_englsh.h:674` | `#define CC_ZOMBIE` |
-| `DETAILHI` | macro | `progs/doomgeneric/d_englsh.h:65` | `#define DETAILHI` |
-| `DETAILLO` | macro | `progs/doomgeneric/d_englsh.h:66` | `#define DETAILLO` |
-| `DOSY` | macro | `progs/doomgeneric/d_englsh.h:63` | `#define DOSY` |
-| `D_CDROM` | macro | `progs/doomgeneric/d_englsh.h:31` | `#define D_CDROM` |
-| `D_DEVSTR` | macro | `progs/doomgeneric/d_englsh.h:30` | `#define D_DEVSTR` |
-| `E1TEXT` | macro | `progs/doomgeneric/d_englsh.h:356` | `#define E1TEXT` |
-| `E2TEXT` | macro | `progs/doomgeneric/d_englsh.h:374` | `#define E2TEXT` |
-| `E3TEXT` | macro | `progs/doomgeneric/d_englsh.h:394` | `#define E3TEXT` |
-| `E4TEXT` | macro | `progs/doomgeneric/d_englsh.h:414` | `#define E4TEXT` |
-| `EMPTYSTRING` | macro | `progs/doomgeneric/d_englsh.h:72` | `#define EMPTYSTRING` |
-| `ENDGAME` | macro | `progs/doomgeneric/d_englsh.h:61` | `#define ENDGAME` |
-| `GAMMALVL0` | macro | `progs/doomgeneric/d_englsh.h:67` | `#define GAMMALVL0` |
-| `GAMMALVL1` | macro | `progs/doomgeneric/d_englsh.h:68` | `#define GAMMALVL1` |
-| `GAMMALVL2` | macro | `progs/doomgeneric/d_englsh.h:69` | `#define GAMMALVL2` |
-| `GAMMALVL3` | macro | `progs/doomgeneric/d_englsh.h:70` | `#define GAMMALVL3` |
-| `GAMMALVL4` | macro | `progs/doomgeneric/d_englsh.h:71` | `#define GAMMALVL4` |
-| `GGSAVED` | macro | `progs/doomgeneric/d_englsh.h:132` | `#define GGSAVED` |
-| `GOTARMBONUS` | macro | `progs/doomgeneric/d_englsh.h:80` | `#define GOTARMBONUS` |
-| `GOTARMOR` | macro | `progs/doomgeneric/d_englsh.h:77` | `#define GOTARMOR` |
-| `GOTBACKPACK` | macro | `progs/doomgeneric/d_englsh.h:109` | `#define GOTBACKPACK` |
-| `GOTBERSERK` | macro | `progs/doomgeneric/d_englsh.h:94` | `#define GOTBERSERK` |
-| `GOTBFG9000` | macro | `progs/doomgeneric/d_englsh.h:111` | `#define GOTBFG9000` |
-| `GOTBLUECARD` | macro | `progs/doomgeneric/d_englsh.h:86` | `#define GOTBLUECARD` |
-| `GOTBLUESKUL` | macro | `progs/doomgeneric/d_englsh.h:89` | `#define GOTBLUESKUL` |
-| `GOTCELL` | macro | `progs/doomgeneric/d_englsh.h:105` | `#define GOTCELL` |
-| `GOTCELLBOX` | macro | `progs/doomgeneric/d_englsh.h:106` | `#define GOTCELLBOX` |
-| `GOTCHAINGUN` | macro | `progs/doomgeneric/d_englsh.h:112` | `#define GOTCHAINGUN` |
-| `GOTCHAINSAW` | macro | `progs/doomgeneric/d_englsh.h:113` | `#define GOTCHAINSAW` |
-| `GOTCLIP` | macro | `progs/doomgeneric/d_englsh.h:101` | `#define GOTCLIP` |
-| `GOTCLIPBOX` | macro | `progs/doomgeneric/d_englsh.h:102` | `#define GOTCLIPBOX` |
-| `GOTHTHBONUS` | macro | `progs/doomgeneric/d_englsh.h:79` | `#define GOTHTHBONUS` |
-| `GOTINVIS` | macro | `progs/doomgeneric/d_englsh.h:95` | `#define GOTINVIS` |
-| `GOTINVUL` | macro | `progs/doomgeneric/d_englsh.h:93` | `#define GOTINVUL` |
-| `GOTLAUNCHER` | macro | `progs/doomgeneric/d_englsh.h:114` | `#define GOTLAUNCHER` |
-| `GOTMAP` | macro | `progs/doomgeneric/d_englsh.h:97` | `#define GOTMAP` |
-| `GOTMEDIKIT` | macro | `progs/doomgeneric/d_englsh.h:83` | `#define GOTMEDIKIT` |
-| `GOTMEDINEED` | macro | `progs/doomgeneric/d_englsh.h:82` | `#define GOTMEDINEED` |
-| `GOTMEGA` | macro | `progs/doomgeneric/d_englsh.h:78` | `#define GOTMEGA` |
-| `GOTMSPHERE` | macro | `progs/doomgeneric/d_englsh.h:99` | `#define GOTMSPHERE` |
-| `GOTPLASMA` | macro | `progs/doomgeneric/d_englsh.h:115` | `#define GOTPLASMA` |
-| `GOTREDCARD` | macro | `progs/doomgeneric/d_englsh.h:88` | `#define GOTREDCARD` |
-| `GOTREDSKULL` | macro | `progs/doomgeneric/d_englsh.h:91` | `#define GOTREDSKULL` |
-| `GOTROCKBOX` | macro | `progs/doomgeneric/d_englsh.h:104` | `#define GOTROCKBOX` |
-| `GOTROCKET` | macro | `progs/doomgeneric/d_englsh.h:103` | `#define GOTROCKET` |
-| `GOTSHELLBOX` | macro | `progs/doomgeneric/d_englsh.h:108` | `#define GOTSHELLBOX` |
-| `GOTSHELLS` | macro | `progs/doomgeneric/d_englsh.h:107` | `#define GOTSHELLS` |
-| `GOTSHOTGUN` | macro | `progs/doomgeneric/d_englsh.h:116` | `#define GOTSHOTGUN` |
-| `GOTSHOTGUN2` | macro | `progs/doomgeneric/d_englsh.h:117` | `#define GOTSHOTGUN2` |
-| `GOTSTIM` | macro | `progs/doomgeneric/d_englsh.h:81` | `#define GOTSTIM` |
-| `GOTSUIT` | macro | `progs/doomgeneric/d_englsh.h:96` | `#define GOTSUIT` |
-| `GOTSUPER` | macro | `progs/doomgeneric/d_englsh.h:84` | `#define GOTSUPER` |
-| `GOTVISOR` | macro | `progs/doomgeneric/d_englsh.h:98` | `#define GOTVISOR` |
-| `GOTYELWCARD` | macro | `progs/doomgeneric/d_englsh.h:87` | `#define GOTYELWCARD` |
-| `GOTYELWSKUL` | macro | `progs/doomgeneric/d_englsh.h:90` | `#define GOTYELWSKUL` |
-| `HUSTR_1` | macro | `progs/doomgeneric/d_englsh.h:179` | `#define HUSTR_1` |
-| `HUSTR_10` | macro | `progs/doomgeneric/d_englsh.h:188` | `#define HUSTR_10` |
-| `HUSTR_11` | macro | `progs/doomgeneric/d_englsh.h:189` | `#define HUSTR_11` |
-| `HUSTR_12` | macro | `progs/doomgeneric/d_englsh.h:191` | `#define HUSTR_12` |
-| `HUSTR_13` | macro | `progs/doomgeneric/d_englsh.h:192` | `#define HUSTR_13` |
-| `HUSTR_14` | macro | `progs/doomgeneric/d_englsh.h:193` | `#define HUSTR_14` |
-| `HUSTR_15` | macro | `progs/doomgeneric/d_englsh.h:194` | `#define HUSTR_15` |
-| `HUSTR_16` | macro | `progs/doomgeneric/d_englsh.h:195` | `#define HUSTR_16` |
-| `HUSTR_17` | macro | `progs/doomgeneric/d_englsh.h:196` | `#define HUSTR_17` |
-| `HUSTR_18` | macro | `progs/doomgeneric/d_englsh.h:197` | `#define HUSTR_18` |
-| `HUSTR_19` | macro | `progs/doomgeneric/d_englsh.h:198` | `#define HUSTR_19` |
-| `HUSTR_2` | macro | `progs/doomgeneric/d_englsh.h:180` | `#define HUSTR_2` |
-| `HUSTR_20` | macro | `progs/doomgeneric/d_englsh.h:199` | `#define HUSTR_20` |
-| `HUSTR_21` | macro | `progs/doomgeneric/d_englsh.h:201` | `#define HUSTR_21` |
-| `HUSTR_22` | macro | `progs/doomgeneric/d_englsh.h:202` | `#define HUSTR_22` |
-| `HUSTR_23` | macro | `progs/doomgeneric/d_englsh.h:203` | `#define HUSTR_23` |
-| `HUSTR_24` | macro | `progs/doomgeneric/d_englsh.h:204` | `#define HUSTR_24` |
-| `HUSTR_25` | macro | `progs/doomgeneric/d_englsh.h:205` | `#define HUSTR_25` |
-| `HUSTR_26` | macro | `progs/doomgeneric/d_englsh.h:206` | `#define HUSTR_26` |
-| `HUSTR_27` | macro | `progs/doomgeneric/d_englsh.h:207` | `#define HUSTR_27` |
-| `HUSTR_28` | macro | `progs/doomgeneric/d_englsh.h:208` | `#define HUSTR_28` |
-| `HUSTR_29` | macro | `progs/doomgeneric/d_englsh.h:209` | `#define HUSTR_29` |
-| `HUSTR_3` | macro | `progs/doomgeneric/d_englsh.h:181` | `#define HUSTR_3` |
-| `HUSTR_30` | macro | `progs/doomgeneric/d_englsh.h:210` | `#define HUSTR_30` |
-| `HUSTR_31` | macro | `progs/doomgeneric/d_englsh.h:212` | `#define HUSTR_31` |
-| `HUSTR_32` | macro | `progs/doomgeneric/d_englsh.h:213` | `#define HUSTR_32` |
-| `HUSTR_4` | macro | `progs/doomgeneric/d_englsh.h:182` | `#define HUSTR_4` |
-| `HUSTR_5` | macro | `progs/doomgeneric/d_englsh.h:183` | `#define HUSTR_5` |
-| `HUSTR_6` | macro | `progs/doomgeneric/d_englsh.h:184` | `#define HUSTR_6` |
-| `HUSTR_7` | macro | `progs/doomgeneric/d_englsh.h:185` | `#define HUSTR_7` |
-| `HUSTR_8` | macro | `progs/doomgeneric/d_englsh.h:186` | `#define HUSTR_8` |
-| `HUSTR_9` | macro | `progs/doomgeneric/d_englsh.h:187` | `#define HUSTR_9` |
-| `HUSTR_CHATMACRO0` | macro | `progs/doomgeneric/d_englsh.h:296` | `#define HUSTR_CHATMACRO0` |
-| `HUSTR_CHATMACRO1` | macro | `progs/doomgeneric/d_englsh.h:287` | `#define HUSTR_CHATMACRO1` |
-| `HUSTR_CHATMACRO2` | macro | `progs/doomgeneric/d_englsh.h:288` | `#define HUSTR_CHATMACRO2` |
-| `HUSTR_CHATMACRO3` | macro | `progs/doomgeneric/d_englsh.h:289` | `#define HUSTR_CHATMACRO3` |
-| `HUSTR_CHATMACRO4` | macro | `progs/doomgeneric/d_englsh.h:290` | `#define HUSTR_CHATMACRO4` |
-| `HUSTR_CHATMACRO5` | macro | `progs/doomgeneric/d_englsh.h:291` | `#define HUSTR_CHATMACRO5` |
-| `HUSTR_CHATMACRO6` | macro | `progs/doomgeneric/d_englsh.h:292` | `#define HUSTR_CHATMACRO6` |
-| `HUSTR_CHATMACRO7` | macro | `progs/doomgeneric/d_englsh.h:293` | `#define HUSTR_CHATMACRO7` |
-| `HUSTR_CHATMACRO8` | macro | `progs/doomgeneric/d_englsh.h:294` | `#define HUSTR_CHATMACRO8` |
-| `HUSTR_CHATMACRO9` | macro | `progs/doomgeneric/d_englsh.h:295` | `#define HUSTR_CHATMACRO9` |
-| `HUSTR_E1M1` | macro | `progs/doomgeneric/d_englsh.h:139` | `#define HUSTR_E1M1` |
-| `HUSTR_E1M2` | macro | `progs/doomgeneric/d_englsh.h:140` | `#define HUSTR_E1M2` |
-| `HUSTR_E1M3` | macro | `progs/doomgeneric/d_englsh.h:141` | `#define HUSTR_E1M3` |
-| `HUSTR_E1M4` | macro | `progs/doomgeneric/d_englsh.h:142` | `#define HUSTR_E1M4` |
-| `HUSTR_E1M5` | macro | `progs/doomgeneric/d_englsh.h:143` | `#define HUSTR_E1M5` |
-| `HUSTR_E1M6` | macro | `progs/doomgeneric/d_englsh.h:144` | `#define HUSTR_E1M6` |
-| `HUSTR_E1M7` | macro | `progs/doomgeneric/d_englsh.h:145` | `#define HUSTR_E1M7` |
-| `HUSTR_E1M8` | macro | `progs/doomgeneric/d_englsh.h:146` | `#define HUSTR_E1M8` |
-| `HUSTR_E1M9` | macro | `progs/doomgeneric/d_englsh.h:147` | `#define HUSTR_E1M9` |
-| `HUSTR_E2M1` | macro | `progs/doomgeneric/d_englsh.h:149` | `#define HUSTR_E2M1` |
-| `HUSTR_E2M2` | macro | `progs/doomgeneric/d_englsh.h:150` | `#define HUSTR_E2M2` |
-| `HUSTR_E2M3` | macro | `progs/doomgeneric/d_englsh.h:151` | `#define HUSTR_E2M3` |
-| `HUSTR_E2M4` | macro | `progs/doomgeneric/d_englsh.h:152` | `#define HUSTR_E2M4` |
-| `HUSTR_E2M5` | macro | `progs/doomgeneric/d_englsh.h:153` | `#define HUSTR_E2M5` |
-| `HUSTR_E2M6` | macro | `progs/doomgeneric/d_englsh.h:154` | `#define HUSTR_E2M6` |
-| `HUSTR_E2M7` | macro | `progs/doomgeneric/d_englsh.h:155` | `#define HUSTR_E2M7` |
-| `HUSTR_E2M8` | macro | `progs/doomgeneric/d_englsh.h:156` | `#define HUSTR_E2M8` |
-| `HUSTR_E2M9` | macro | `progs/doomgeneric/d_englsh.h:157` | `#define HUSTR_E2M9` |
-| `HUSTR_E3M1` | macro | `progs/doomgeneric/d_englsh.h:159` | `#define HUSTR_E3M1` |
-| `HUSTR_E3M2` | macro | `progs/doomgeneric/d_englsh.h:160` | `#define HUSTR_E3M2` |
-| `HUSTR_E3M3` | macro | `progs/doomgeneric/d_englsh.h:161` | `#define HUSTR_E3M3` |
-| `HUSTR_E3M4` | macro | `progs/doomgeneric/d_englsh.h:162` | `#define HUSTR_E3M4` |
-| `HUSTR_E3M5` | macro | `progs/doomgeneric/d_englsh.h:163` | `#define HUSTR_E3M5` |
-| `HUSTR_E3M6` | macro | `progs/doomgeneric/d_englsh.h:164` | `#define HUSTR_E3M6` |
-| `HUSTR_E3M7` | macro | `progs/doomgeneric/d_englsh.h:165` | `#define HUSTR_E3M7` |
-| `HUSTR_E3M8` | macro | `progs/doomgeneric/d_englsh.h:166` | `#define HUSTR_E3M8` |
-| `HUSTR_E3M9` | macro | `progs/doomgeneric/d_englsh.h:167` | `#define HUSTR_E3M9` |
-| `HUSTR_E4M1` | macro | `progs/doomgeneric/d_englsh.h:169` | `#define HUSTR_E4M1` |
-| `HUSTR_E4M2` | macro | `progs/doomgeneric/d_englsh.h:170` | `#define HUSTR_E4M2` |
-| `HUSTR_E4M3` | macro | `progs/doomgeneric/d_englsh.h:171` | `#define HUSTR_E4M3` |
-| `HUSTR_E4M4` | macro | `progs/doomgeneric/d_englsh.h:172` | `#define HUSTR_E4M4` |
-| `HUSTR_E4M5` | macro | `progs/doomgeneric/d_englsh.h:173` | `#define HUSTR_E4M5` |
-| `HUSTR_E4M6` | macro | `progs/doomgeneric/d_englsh.h:174` | `#define HUSTR_E4M6` |
-| `HUSTR_E4M7` | macro | `progs/doomgeneric/d_englsh.h:175` | `#define HUSTR_E4M7` |
-| `HUSTR_E4M8` | macro | `progs/doomgeneric/d_englsh.h:176` | `#define HUSTR_E4M8` |
-| `HUSTR_E4M9` | macro | `progs/doomgeneric/d_englsh.h:177` | `#define HUSTR_E4M9` |
-| `HUSTR_KEYBROWN` | macro | `progs/doomgeneric/d_englsh.h:316` | `#define HUSTR_KEYBROWN` |
-| `HUSTR_KEYGREEN` | macro | `progs/doomgeneric/d_englsh.h:314` | `#define HUSTR_KEYGREEN` |
-| `HUSTR_KEYINDIGO` | macro | `progs/doomgeneric/d_englsh.h:315` | `#define HUSTR_KEYINDIGO` |
-| `HUSTR_KEYRED` | macro | `progs/doomgeneric/d_englsh.h:317` | `#define HUSTR_KEYRED` |
-| `HUSTR_MESSAGESENT` | macro | `progs/doomgeneric/d_englsh.h:304` | `#define HUSTR_MESSAGESENT` |
-| `HUSTR_MSGU` | macro | `progs/doomgeneric/d_englsh.h:137` | `#define HUSTR_MSGU` |
-| `HUSTR_PLRBROWN` | macro | `progs/doomgeneric/d_englsh.h:311` | `#define HUSTR_PLRBROWN` |
-| `HUSTR_PLRGREEN` | macro | `progs/doomgeneric/d_englsh.h:309` | `#define HUSTR_PLRGREEN` |
-| `HUSTR_PLRINDIGO` | macro | `progs/doomgeneric/d_englsh.h:310` | `#define HUSTR_PLRINDIGO` |
-| `HUSTR_PLRRED` | macro | `progs/doomgeneric/d_englsh.h:312` | `#define HUSTR_PLRRED` |
-| `HUSTR_TALKTOSELF1` | macro | `progs/doomgeneric/d_englsh.h:298` | `#define HUSTR_TALKTOSELF1` |
-| `HUSTR_TALKTOSELF2` | macro | `progs/doomgeneric/d_englsh.h:299` | `#define HUSTR_TALKTOSELF2` |
-| `HUSTR_TALKTOSELF3` | macro | `progs/doomgeneric/d_englsh.h:300` | `#define HUSTR_TALKTOSELF3` |
-| `HUSTR_TALKTOSELF4` | macro | `progs/doomgeneric/d_englsh.h:301` | `#define HUSTR_TALKTOSELF4` |
-| `HUSTR_TALKTOSELF5` | macro | `progs/doomgeneric/d_englsh.h:302` | `#define HUSTR_TALKTOSELF5` |
-| `LOADNET` | macro | `progs/doomgeneric/d_englsh.h:39` | `#define LOADNET` |
-| `MSGOFF` | macro | `progs/doomgeneric/d_englsh.h:58` | `#define MSGOFF` |
-| `MSGON` | macro | `progs/doomgeneric/d_englsh.h:59` | `#define MSGON` |
-| `NETEND` | macro | `progs/doomgeneric/d_englsh.h:60` | `#define NETEND` |
-| `NEWGAME` | macro | `progs/doomgeneric/d_englsh.h:46` | `#define NEWGAME` |
-| `NIGHTMARE` | macro | `progs/doomgeneric/d_englsh.h:50` | `#define NIGHTMARE` |
-| `P1TEXT` | macro | `progs/doomgeneric/d_englsh.h:526` | `#define P1TEXT` |
-| `P2TEXT` | macro | `progs/doomgeneric/d_englsh.h:543` | `#define P2TEXT` |
-| `P3TEXT` | macro | `progs/doomgeneric/d_englsh.h:554` | `#define P3TEXT` |
-| `P4TEXT` | macro | `progs/doomgeneric/d_englsh.h:568` | `#define P4TEXT` |
-| `P5TEXT` | macro | `progs/doomgeneric/d_englsh.h:584` | `#define P5TEXT` |
-| `P6TEXT` | macro | `progs/doomgeneric/d_englsh.h:592` | `#define P6TEXT` |
-| `PD_BLUEK` | macro | `progs/doomgeneric/d_englsh.h:125` | `#define PD_BLUEK` |
-| `PD_BLUEO` | macro | `progs/doomgeneric/d_englsh.h:122` | `#define PD_BLUEO` |
-| `PD_REDK` | macro | `progs/doomgeneric/d_englsh.h:126` | `#define PD_REDK` |
-| `PD_REDO` | macro | `progs/doomgeneric/d_englsh.h:123` | `#define PD_REDO` |
-| `PD_YELLOWK` | macro | `progs/doomgeneric/d_englsh.h:127` | `#define PD_YELLOWK` |
-| `PD_YELLOWO` | macro | `progs/doomgeneric/d_englsh.h:124` | `#define PD_YELLOWO` |
-| `PHUSTR_1` | macro | `progs/doomgeneric/d_englsh.h:215` | `#define PHUSTR_1` |
-| `PHUSTR_10` | macro | `progs/doomgeneric/d_englsh.h:224` | `#define PHUSTR_10` |
-| `PHUSTR_11` | macro | `progs/doomgeneric/d_englsh.h:225` | `#define PHUSTR_11` |
-| `PHUSTR_12` | macro | `progs/doomgeneric/d_englsh.h:227` | `#define PHUSTR_12` |
-| `PHUSTR_13` | macro | `progs/doomgeneric/d_englsh.h:228` | `#define PHUSTR_13` |
-| `PHUSTR_14` | macro | `progs/doomgeneric/d_englsh.h:229` | `#define PHUSTR_14` |
-| `PHUSTR_15` | macro | `progs/doomgeneric/d_englsh.h:230` | `#define PHUSTR_15` |
-| `PHUSTR_16` | macro | `progs/doomgeneric/d_englsh.h:231` | `#define PHUSTR_16` |
-| `PHUSTR_17` | macro | `progs/doomgeneric/d_englsh.h:232` | `#define PHUSTR_17` |
-| `PHUSTR_18` | macro | `progs/doomgeneric/d_englsh.h:233` | `#define PHUSTR_18` |
-| `PHUSTR_19` | macro | `progs/doomgeneric/d_englsh.h:234` | `#define PHUSTR_19` |
-| `PHUSTR_2` | macro | `progs/doomgeneric/d_englsh.h:216` | `#define PHUSTR_2` |
-| `PHUSTR_20` | macro | `progs/doomgeneric/d_englsh.h:235` | `#define PHUSTR_20` |
-| `PHUSTR_21` | macro | `progs/doomgeneric/d_englsh.h:237` | `#define PHUSTR_21` |
-| `PHUSTR_22` | macro | `progs/doomgeneric/d_englsh.h:238` | `#define PHUSTR_22` |
-| `PHUSTR_23` | macro | `progs/doomgeneric/d_englsh.h:239` | `#define PHUSTR_23` |
-| `PHUSTR_24` | macro | `progs/doomgeneric/d_englsh.h:240` | `#define PHUSTR_24` |
-| `PHUSTR_25` | macro | `progs/doomgeneric/d_englsh.h:241` | `#define PHUSTR_25` |
-| `PHUSTR_26` | macro | `progs/doomgeneric/d_englsh.h:242` | `#define PHUSTR_26` |
-| `PHUSTR_27` | macro | `progs/doomgeneric/d_englsh.h:243` | `#define PHUSTR_27` |
-| `PHUSTR_28` | macro | `progs/doomgeneric/d_englsh.h:244` | `#define PHUSTR_28` |
-| `PHUSTR_29` | macro | `progs/doomgeneric/d_englsh.h:245` | `#define PHUSTR_29` |
-| `PHUSTR_3` | macro | `progs/doomgeneric/d_englsh.h:217` | `#define PHUSTR_3` |
-| `PHUSTR_30` | macro | `progs/doomgeneric/d_englsh.h:246` | `#define PHUSTR_30` |
-| `PHUSTR_31` | macro | `progs/doomgeneric/d_englsh.h:248` | `#define PHUSTR_31` |
-| `PHUSTR_32` | macro | `progs/doomgeneric/d_englsh.h:249` | `#define PHUSTR_32` |
-| `PHUSTR_4` | macro | `progs/doomgeneric/d_englsh.h:218` | `#define PHUSTR_4` |
-| `PHUSTR_5` | macro | `progs/doomgeneric/d_englsh.h:219` | `#define PHUSTR_5` |
-| `PHUSTR_6` | macro | `progs/doomgeneric/d_englsh.h:220` | `#define PHUSTR_6` |
-| `PHUSTR_7` | macro | `progs/doomgeneric/d_englsh.h:221` | `#define PHUSTR_7` |
-| `PHUSTR_8` | macro | `progs/doomgeneric/d_englsh.h:222` | `#define PHUSTR_8` |
-| `PHUSTR_9` | macro | `progs/doomgeneric/d_englsh.h:223` | `#define PHUSTR_9` |
-| `PRESSKEY` | macro | `progs/doomgeneric/d_englsh.h:36` | `#define PRESSKEY` |
-| `PRESSYN` | macro | `progs/doomgeneric/d_englsh.h:37` | `#define PRESSYN` |
-| `QLOADNET` | macro | `progs/doomgeneric/d_englsh.h:40` | `#define QLOADNET` |
-| `QLPROMPT` | macro | `progs/doomgeneric/d_englsh.h:44` | `#define QLPROMPT` |
-| `QSAVESPOT` | macro | `progs/doomgeneric/d_englsh.h:41` | `#define QSAVESPOT` |
-| `QSPROMPT` | macro | `progs/doomgeneric/d_englsh.h:43` | `#define QSPROMPT` |
-| `QUITMSG` | macro | `progs/doomgeneric/d_englsh.h:38` | `#define QUITMSG` |
-| `SAVEDEAD` | macro | `progs/doomgeneric/d_englsh.h:42` | `#define SAVEDEAD` |
-| `STSTR_BEHOLD` | macro | `progs/doomgeneric/d_englsh.h:347` | `#define STSTR_BEHOLD` |
-| `STSTR_BEHOLDX` | macro | `progs/doomgeneric/d_englsh.h:348` | `#define STSTR_BEHOLDX` |
-| `STSTR_CHOPPERS` | macro | `progs/doomgeneric/d_englsh.h:350` | `#define STSTR_CHOPPERS` |
-| `STSTR_CLEV` | macro | `progs/doomgeneric/d_englsh.h:351` | `#define STSTR_CLEV` |
-| `STSTR_DQDOFF` | macro | `progs/doomgeneric/d_englsh.h:339` | `#define STSTR_DQDOFF` |
-| `STSTR_DQDON` | macro | `progs/doomgeneric/d_englsh.h:338` | `#define STSTR_DQDON` |
-| `STSTR_FAADDED` | macro | `progs/doomgeneric/d_englsh.h:342` | `#define STSTR_FAADDED` |
-| `STSTR_KFAADDED` | macro | `progs/doomgeneric/d_englsh.h:341` | `#define STSTR_KFAADDED` |
-| `STSTR_MUS` | macro | `progs/doomgeneric/d_englsh.h:336` | `#define STSTR_MUS` |
-| `STSTR_NCOFF` | macro | `progs/doomgeneric/d_englsh.h:345` | `#define STSTR_NCOFF` |
-| `STSTR_NCON` | macro | `progs/doomgeneric/d_englsh.h:344` | `#define STSTR_NCON` |
-| `STSTR_NOMUS` | macro | `progs/doomgeneric/d_englsh.h:337` | `#define STSTR_NOMUS` |
-| `SWSTRING` | macro | `progs/doomgeneric/d_englsh.h:54` | `#define SWSTRING` |
-| `T1TEXT` | macro | `progs/doomgeneric/d_englsh.h:598` | `#define T1TEXT` |
-| `T2TEXT` | macro | `progs/doomgeneric/d_englsh.h:613` | `#define T2TEXT` |
-| `T3TEXT` | macro | `progs/doomgeneric/d_englsh.h:625` | `#define T3TEXT` |
-| `T4TEXT` | macro | `progs/doomgeneric/d_englsh.h:635` | `#define T4TEXT` |
-| `T5TEXT` | macro | `progs/doomgeneric/d_englsh.h:649` | `#define T5TEXT` |
-| `T6TEXT` | macro | `progs/doomgeneric/d_englsh.h:657` | `#define T6TEXT` |
-| `THUSTR_1` | macro | `progs/doomgeneric/d_englsh.h:251` | `#define THUSTR_1` |
-| `THUSTR_10` | macro | `progs/doomgeneric/d_englsh.h:260` | `#define THUSTR_10` |
-| `THUSTR_11` | macro | `progs/doomgeneric/d_englsh.h:261` | `#define THUSTR_11` |
-| `THUSTR_12` | macro | `progs/doomgeneric/d_englsh.h:263` | `#define THUSTR_12` |
-| `THUSTR_13` | macro | `progs/doomgeneric/d_englsh.h:264` | `#define THUSTR_13` |
-| `THUSTR_14` | macro | `progs/doomgeneric/d_englsh.h:265` | `#define THUSTR_14` |
-| `THUSTR_15` | macro | `progs/doomgeneric/d_englsh.h:266` | `#define THUSTR_15` |
-| `THUSTR_16` | macro | `progs/doomgeneric/d_englsh.h:267` | `#define THUSTR_16` |
-| `THUSTR_17` | macro | `progs/doomgeneric/d_englsh.h:268` | `#define THUSTR_17` |
-| `THUSTR_18` | macro | `progs/doomgeneric/d_englsh.h:269` | `#define THUSTR_18` |
-| `THUSTR_19` | macro | `progs/doomgeneric/d_englsh.h:270` | `#define THUSTR_19` |
-| `THUSTR_2` | macro | `progs/doomgeneric/d_englsh.h:252` | `#define THUSTR_2` |
-| `THUSTR_20` | macro | `progs/doomgeneric/d_englsh.h:271` | `#define THUSTR_20` |
-| `THUSTR_21` | macro | `progs/doomgeneric/d_englsh.h:273` | `#define THUSTR_21` |
-| `THUSTR_22` | macro | `progs/doomgeneric/d_englsh.h:274` | `#define THUSTR_22` |
-| `THUSTR_23` | macro | `progs/doomgeneric/d_englsh.h:275` | `#define THUSTR_23` |
-| `THUSTR_24` | macro | `progs/doomgeneric/d_englsh.h:276` | `#define THUSTR_24` |
-| `THUSTR_25` | macro | `progs/doomgeneric/d_englsh.h:277` | `#define THUSTR_25` |
-| `THUSTR_26` | macro | `progs/doomgeneric/d_englsh.h:278` | `#define THUSTR_26` |
-| `THUSTR_27` | macro | `progs/doomgeneric/d_englsh.h:279` | `#define THUSTR_27` |
-| `THUSTR_28` | macro | `progs/doomgeneric/d_englsh.h:280` | `#define THUSTR_28` |
-| `THUSTR_29` | macro | `progs/doomgeneric/d_englsh.h:281` | `#define THUSTR_29` |
-| `THUSTR_3` | macro | `progs/doomgeneric/d_englsh.h:253` | `#define THUSTR_3` |
-| `THUSTR_30` | macro | `progs/doomgeneric/d_englsh.h:282` | `#define THUSTR_30` |
-| `THUSTR_31` | macro | `progs/doomgeneric/d_englsh.h:284` | `#define THUSTR_31` |
-| `THUSTR_32` | macro | `progs/doomgeneric/d_englsh.h:285` | `#define THUSTR_32` |
-| `THUSTR_4` | macro | `progs/doomgeneric/d_englsh.h:254` | `#define THUSTR_4` |
-| `THUSTR_5` | macro | `progs/doomgeneric/d_englsh.h:255` | `#define THUSTR_5` |
-| `THUSTR_6` | macro | `progs/doomgeneric/d_englsh.h:256` | `#define THUSTR_6` |
-| `THUSTR_7` | macro | `progs/doomgeneric/d_englsh.h:257` | `#define THUSTR_7` |
-| `THUSTR_8` | macro | `progs/doomgeneric/d_englsh.h:258` | `#define THUSTR_8` |
-| `THUSTR_9` | macro | `progs/doomgeneric/d_englsh.h:259` | `#define THUSTR_9` |
-| `__D_ENGLSH__` | macro | `progs/doomgeneric/d_englsh.h:21` | `#define __D_ENGLSH__` |
-| `D_PopEvent` | function | `progs/doomgeneric/d_event.c:43` | `event_t *D_PopEvent(void)` |
-| `D_PostEvent` | function | `progs/doomgeneric/d_event.c:35` | `void D_PostEvent (event_t* ev)` |
-| `MAXEVENTS` | macro | `progs/doomgeneric/d_event.c:25` | `#define MAXEVENTS` |
-| `D_PopEvent` | function | `progs/doomgeneric/d_event.h:133` | `event_t *D_PopEvent(void);` |
-| `D_PostEvent` | function | `progs/doomgeneric/d_event.h:129` | `void D_PostEvent (event_t *ev);` |
-| `__D_EVENT__` | macro | `progs/doomgeneric/d_event.h:21` | `#define __D_EVENT__` |
-| `event_t` | struct | `progs/doomgeneric/d_event.h:42` | `` |
-| `__D_ITEMS__` | macro | `progs/doomgeneric/d_items.h:21` | `#define __D_ITEMS__` |
-| `weaponinfo` | variable | `progs/doomgeneric/d_items.h:39` | `extern weaponinfo_t weaponinfo[NUMWEAPONS];` |
-| `weaponinfo_t` | struct | `progs/doomgeneric/d_items.h:28` | `` |
-| `AddDoomWadPath` | function | `progs/doomgeneric/d_iwad.c:518` | `static void AddDoomWadPath(void)` |
-| `AddIWADDir` | function | `progs/doomgeneric/d_iwad.c:64` | `static void AddIWADDir(char *dir)` |
-| `BuildIWADDirList` | function | `progs/doomgeneric/d_iwad.c:569` | `static void BuildIWADDirList(void)` |
-| `CheckCollectorsEdition` | function | `progs/doomgeneric/d_iwad.c:270` | `static void CheckCollectorsEdition(void)` |
-| `CheckDOSDefaults` | function | `progs/doomgeneric/d_iwad.c:364` | `static void CheckDOSDefaults(void)` |
-| `CheckDirectoryHasIWAD` | function | `progs/doomgeneric/d_iwad.c:408` | `static char *CheckDirectoryHasIWAD(char *dir, char *iwadname)` |
-| `CheckSteamEdition` | function | `progs/doomgeneric/d_iwad.c:297` | `static void CheckSteamEdition(void)` |
-| `CheckSteamGUSPatches` | function | `progs/doomgeneric/d_iwad.c:324` | `static void CheckSteamGUSPatches(void)` |
-| `CheckUninstallStrings` | function | `progs/doomgeneric/d_iwad.c:236` | `static void CheckUninstallStrings(void)` |
-| `D_FindAllIWADs` | function | `progs/doomgeneric/d_iwad.c:757` | `const iwad_t **D_FindAllIWADs(int mask)` |
-| `D_FindIWAD` | function | `progs/doomgeneric/d_iwad.c:704` | `char *D_FindIWAD(int mask, GameMission_t *mission)` |
-| `D_FindWADByName` | function | `progs/doomgeneric/d_iwad.c:630` | `char *D_FindWADByName(char *name)` |
-| `D_SaveGameIWADName` | function | `progs/doomgeneric/d_iwad.c:796` | `char *D_SaveGameIWADName(GameMission_t gamemission)` |
-| `D_SuggestGameName` | function | `progs/doomgeneric/d_iwad.c:835` | `char *D_SuggestGameName(GameMission_t mission, GameMode_t mode)` |
-| `D_SuggestIWADName` | function | `progs/doomgeneric/d_iwad.c:820` | `char *D_SuggestIWADName(GameMission_t mission, GameMode_t mode)` |
-| `D_TryFindWADByName` | function | `progs/doomgeneric/d_iwad.c:681` | `char *D_TryFindWADByName(char *filename)` |
-| `DirIsFile` | function | `progs/doomgeneric/d_iwad.c:391` | `static boolean DirIsFile(char *path, char *filename)` |
-| `GetRegistryString` | function | `progs/doomgeneric/d_iwad.c:192` | `static char *GetRegistryString(registry_value_t *reg_val)` |
-| `IdentifyIWADByName` | function | `progs/doomgeneric/d_iwad.c:477` | `static GameMission_t IdentifyIWADByName(char *name, int mask)` |
-| `MAX_IWAD_DIRS` | macro | `progs/doomgeneric/d_iwad.c:58` | `#define MAX_IWAD_DIRS` |
-| `SOFTWARE_KEY` | macro | `progs/doomgeneric/d_iwad.c:102` | `#define SOFTWARE_KEY` |
-| `SOFTWARE_KEY` | macro | `progs/doomgeneric/d_iwad.c:104` | `#define SOFTWARE_KEY` |
-| `STEAM_BFG_GUS_PATCHES` | macro | `progs/doomgeneric/d_iwad.c:189` | `#define STEAM_BFG_GUS_PATCHES` |
-| `SearchDirectoryForIWAD` | function | `progs/doomgeneric/d_iwad.c:449` | `static char *SearchDirectoryForIWAD(char *dir, int mask, GameMission_t *mission)` |
-| `UNINSTALLER_STRING` | macro | `progs/doomgeneric/d_iwad.c:90` | `#define UNINSTALLER_STRING` |
-| `WIN32_LEAN_AND_MEAN` | macro | `progs/doomgeneric/d_iwad.c:80` | `#define WIN32_LEAN_AND_MEAN` |
-| `registry_value_t` | struct | `progs/doomgeneric/d_iwad.c:83` | `` |
-| `D_CheckCorrectIWAD` | function | `progs/doomgeneric/d_iwad.h:49` | `void D_CheckCorrectIWAD(GameMission_t mission);` |
-| `D_FindAllIWADs` | function | `progs/doomgeneric/d_iwad.h:45` | `const iwad_t **D_FindAllIWADs(int mask);` |
-| `D_FindIWAD` | function | `progs/doomgeneric/d_iwad.h:44` | `char *D_FindIWAD(int mask, GameMission_t *mission);` |
-| `D_FindWADByName` | function | `progs/doomgeneric/d_iwad.h:42` | `char *D_FindWADByName(char *filename);` |
-| `D_SaveGameIWADName` | function | `progs/doomgeneric/d_iwad.h:46` | `char *D_SaveGameIWADName(GameMission_t gamemission);` |
-| `D_SuggestGameName` | function | `progs/doomgeneric/d_iwad.h:48` | `char *D_SuggestGameName(GameMission_t mission, GameMode_t mode);` |
-| `D_SuggestIWADName` | function | `progs/doomgeneric/d_iwad.h:47` | `char *D_SuggestIWADName(GameMission_t mission, GameMode_t mode);` |
-| `D_TryFindWADByName` | function | `progs/doomgeneric/d_iwad.h:43` | `char *D_TryFindWADByName(char *filename);` |
-| `IWAD_MASK_DOOM` | macro | `progs/doomgeneric/d_iwad.h:24` | `#define IWAD_MASK_DOOM` |
-| `IWAD_MASK_HERETIC` | macro | `progs/doomgeneric/d_iwad.h:30` | `#define IWAD_MASK_HERETIC` |
-| `IWAD_MASK_HEXEN` | macro | `progs/doomgeneric/d_iwad.h:31` | `#define IWAD_MASK_HEXEN` |
-| `IWAD_MASK_STRIFE` | macro | `progs/doomgeneric/d_iwad.h:32` | `#define IWAD_MASK_STRIFE` |
-| `__D_IWAD__` | macro | `progs/doomgeneric/d_iwad.h:20` | `#define __D_IWAD__` |
-| `iwad_t` | struct | `progs/doomgeneric/d_iwad.h:34` | `` |
-| `BlockUntilStart` | function | `progs/doomgeneric/d_loop.c:315` | `static void BlockUntilStart(net_gamesettings_t *settings,                             netgame_sta...` |
-| `BuildNewTic` | function | `progs/doomgeneric/d_loop.c:136` | `static boolean BuildNewTic(void)` |
-| `D_Disconnected` | function | `progs/doomgeneric/d_loop.c:252` | `static void D_Disconnected(void)` |
-| `D_InitNetGame` | function | `progs/doomgeneric/d_loop.c:452` | `boolean D_InitNetGame(net_connect_data_t *connect_data)` |
-| `D_QuitNetGame` | function | `progs/doomgeneric/d_loop.c:560` | `void D_QuitNetGame (void)` |
-| `D_ReceiveTic` | function | `progs/doomgeneric/d_loop.c:271` | `void D_ReceiveTic(ticcmd_t *ticcmds, boolean *players_mask)` |
-| `D_RegisterLoopCallbacks` | function | `progs/doomgeneric/d_loop.c:822` | `void D_RegisterLoopCallbacks(loop_interface_t *i)` |
-| `D_StartGameLoop` | function | `progs/doomgeneric/d_loop.c:305` | `void D_StartGameLoop(void)` |
-| `D_StartNetGame` | function | `progs/doomgeneric/d_loop.c:340` | `void D_StartNetGame(net_gamesettings_t *settings,                     netgame_startup_callback_t ...` |
-| `GetAdjustedTime` | function | `progs/doomgeneric/d_loop.c:119` | `static int GetAdjustedTime(void)` |
-| `GetLowTic` | function | `progs/doomgeneric/d_loop.c:568` | `static int GetLowTic(void)` |
-| `NetUpdate` | function | `progs/doomgeneric/d_loop.c:203` | `void NetUpdate (void)` |
-| `OldNetSync` | function | `progs/doomgeneric/d_loop.c:591` | `static void OldNetSync(void)` |
-| `PlayersInGame` | function | `progs/doomgeneric/d_loop.c:642` | `static boolean PlayersInGame(void)` |
-| `SinglePlayerClear` | function | `progs/doomgeneric/d_loop.c:689` | `static void SinglePlayerClear(ticcmd_set_t *set)` |
-| `TicdupSquash` | function | `progs/doomgeneric/d_loop.c:672` | `static void TicdupSquash(ticcmd_set_t *set)` |
-| `TryRunTics` | function | `progs/doomgeneric/d_loop.c:706` | `void TryRunTics (void)` |
-| `ticcmd_set_t` | struct | `progs/doomgeneric/d_loop.c:45` | `` |
-| `D_QuitNetGame` | function | `progs/doomgeneric/d_loop.h:59` | `void D_QuitNetGame (void);` |
-| `D_RegisterLoopCallbacks` | function | `progs/doomgeneric/d_loop.h:52` | `void D_RegisterLoopCallbacks(loop_interface_t *i);` |
-| `D_StartGameLoop` | function | `progs/doomgeneric/d_loop.h:65` | `void D_StartGameLoop(void);` |
-| `D_StartNetGame` | function | `progs/doomgeneric/d_loop.h:74` | `void D_StartNetGame(net_gamesettings_t *settings, netgame_startup_callback_t callback);` |
-| `NetUpdate` | function | `progs/doomgeneric/d_loop.h:55` | `void NetUpdate (void);` |
-| `TryRunTics` | function | `progs/doomgeneric/d_loop.h:62` | `void TryRunTics (void);` |
-| `__D_LOOP__` | macro | `progs/doomgeneric/d_loop.h:20` | `#define __D_LOOP__` |
-| `loop_interface_t` | struct | `progs/doomgeneric/d_loop.h:31` | `` |
-| `singletics` | variable | `progs/doomgeneric/d_loop.h:77` | `extern boolean singletics;` |
-| `ticdup` | variable | `progs/doomgeneric/d_loop.h:78` | `extern int gametic, ticdup;` |
-| `D_AddFile` | function | `progs/doomgeneric/d_main.c:883` | `static boolean D_AddFile(char *filename)` |
-| `D_AdvanceDemo` | function | `progs/doomgeneric/d_main.c:511` | `void D_AdvanceDemo (void)` |
-| `D_BindVariables` | function | `progs/doomgeneric/d_main.c:335` | `void D_BindVariables(void)` |
-| `D_CheckNetGame` | function | `progs/doomgeneric/d_main.c:132` | `void D_CheckNetGame(void);` |
-| `D_ConnectNetGame` | function | `progs/doomgeneric/d_main.c:131` | `void D_ConnectNetGame(void);` |
-| `D_Display` | function | `progs/doomgeneric/d_main.c:169` | `void D_Display (void)` |
-| `D_DoAdvanceDemo` | function | `progs/doomgeneric/d_main.c:521` | `void D_DoAdvanceDemo (void)` |
-| `D_DoomLoop` | function | `progs/doomgeneric/d_main.c:408` | `void D_DoomLoop (void)` |
-| `D_DoomMain` | function | `progs/doomgeneric/d_main.c:1178` | `void D_DoomMain (void)` |
-| `D_Endoom` | function | `progs/doomgeneric/d_main.c:1082` | `static void D_Endoom(void)` |
-| `D_GrabMouseCallback` | function | `progs/doomgeneric/d_main.c:388` | `boolean D_GrabMouseCallback(void)` |
-| `D_IdentifyVersion` | function | `progs/doomgeneric/d_main.c:737` | `void D_IdentifyVersion(void)` |
-| `D_PageDrawer` | function | `progs/doomgeneric/d_main.c:501` | `void D_PageDrawer (void)` |
-| `D_PageTicker` | function | `progs/doomgeneric/d_main.c:490` | `void D_PageTicker (void)` |
-| `D_ProcessEvents` | function | `progs/doomgeneric/d_main.c:139` | `void D_ProcessEvents (void)` |
-| `D_SetGameDescription` | function | `progs/doomgeneric/d_main.c:820` | `void D_SetGameDescription(void)` |
-| `D_StartTitle` | function | `progs/doomgeneric/d_main.c:609` | `void D_StartTitle (void)` |
-| `GetGameName` | function | `progs/doomgeneric/d_main.c:658` | `static char *GetGameName(char *gamename)` |
-| `InitGameVersion` | function | `progs/doomgeneric/d_main.c:963` | `static void InitGameVersion(void)` |
-| `LoadIwadDeh` | function | `progs/doomgeneric/d_main.c:1105` | `static void LoadIwadDeh(void)` |
-| `PrintDehackedBanners` | function | `progs/doomgeneric/d_main.c:918` | `void PrintDehackedBanners(void)` |
-| `PrintGameVersion` | function | `progs/doomgeneric/d_main.c:1065` | `void PrintGameVersion(void)` |
-| `R_ExecuteSetViewSize` | function | `progs/doomgeneric/d_main.c:167` | `void R_ExecuteSetViewSize (void);` |
-| `SetMissionForPackName` | function | `progs/doomgeneric/d_main.c:701` | `static void SetMissionForPackName(char *pack_name)` |
-| `forwardmove` | variable | `progs/doomgeneric/d_main.c:1351` | `extern int forwardmove[2];` |
-| `inhelpscreens` | variable | `progs/doomgeneric/d_main.c:106` | `extern boolean inhelpscreens;` |
-| `setsizeneeded` | variable | `progs/doomgeneric/d_main.c:165` | `extern boolean setsizeneeded;` |
-| `showMessages` | variable | `progs/doomgeneric/d_main.c:166` | `extern int showMessages;` |
-| `sidemove` | variable | `progs/doomgeneric/d_main.c:1352` | `extern int sidemove[2];` |
-| `D_AdvanceDemo` | function | `progs/doomgeneric/d_main.h:38` | `void D_AdvanceDemo (void);` |
-| `D_DoAdvanceDemo` | function | `progs/doomgeneric/d_main.h:39` | `void D_DoAdvanceDemo (void);` |
-| `D_PageDrawer` | function | `progs/doomgeneric/d_main.h:37` | `void D_PageDrawer (void);` |
-| `D_PageTicker` | function | `progs/doomgeneric/d_main.h:36` | `void D_PageTicker (void);` |
-| `D_ProcessEvents` | function | `progs/doomgeneric/d_main.h:30` | `void D_ProcessEvents (void);` |
-| `D_StartTitle` | function | `progs/doomgeneric/d_main.h:40` | `void D_StartTitle (void);` |
-| `__D_MAIN__` | macro | `progs/doomgeneric/d_main.h:21` | `#define __D_MAIN__` |
-| `gameaction` | variable | `progs/doomgeneric/d_main.h:46` | `extern gameaction_t gameaction;` |
-| `D_GameMissionString` | function | `progs/doomgeneric/d_mode.c:182` | `char *D_GameMissionString(GameMission_t mission)` |
-| `D_GetNumEpisodes` | function | `progs/doomgeneric/d_mode.c:103` | `int D_GetNumEpisodes(GameMission_t mission, GameMode_t mode)` |
-| `D_IsEpisodeMap` | function | `progs/doomgeneric/d_mode.c:161` | `boolean D_IsEpisodeMap(GameMission_t mission)` |
-| `D_ValidEpisodeMap` | function | `progs/doomgeneric/d_mode.c:65` | `boolean D_ValidEpisodeMap(GameMission_t mission, GameMode_t mode,                           int e...` |
-| `D_ValidGameMode` | function | `progs/doomgeneric/d_mode.c:50` | `boolean D_ValidGameMode(GameMission_t mission, GameMode_t mode)` |
-| `D_ValidGameVersion` | function | `progs/doomgeneric/d_mode.c:135` | `boolean D_ValidGameVersion(GameMission_t mission, GameVersion_t version)` |
-| `D_GameMissionString` | function | `progs/doomgeneric/d_mode.h:95` | `char *D_GameMissionString(GameMission_t mission);` |
-| `D_GetNumEpisodes` | function | `progs/doomgeneric/d_mode.h:93` | `int D_GetNumEpisodes(GameMission_t mission, GameMode_t mode);` |
-| `__D_MODE__` | macro | `progs/doomgeneric/d_mode.h:21` | `#define __D_MODE__` |
-| `D_CheckNetGame` | function | `progs/doomgeneric/d_net.c:240` | `void D_CheckNetGame (void)` |
-| `D_ConnectNetGame` | function | `progs/doomgeneric/d_net.c:215` | `void D_ConnectNetGame(void)` |
-| `InitConnectData` | function | `progs/doomgeneric/d_net.c:159` | `static void InitConnectData(net_connect_data_t *connect_data)` |
-| `LoadGameSettings` | function | `progs/doomgeneric/d_net.c:108` | `static void LoadGameSettings(net_gamesettings_t *settings)` |
-| `PlayerQuitGame` | function | `progs/doomgeneric/d_net.c:45` | `static void PlayerQuitGame(player_t *player)` |
-| `RunTic` | function | `progs/doomgeneric/d_net.c:71` | `static void RunTic(ticcmd_t *cmds, boolean *ingame)` |
-| `SaveGameSettings` | function | `progs/doomgeneric/d_net.c:139` | `static void SaveGameSettings(net_gamesettings_t *settings)` |
-| `advancedemo` | variable | `progs/doomgeneric/d_net.c:73` | `extern boolean advancedemo;` |
-| `__D_PLAYER__` | macro | `progs/doomgeneric/d_player.h:21` | `#define __D_PLAYER__` |
-| `mo` | type_alias | `progs/doomgeneric/d_player.h:78` | `typedef struct player_s { mobj_t* mo;` |
-| `player_s` | struct | `progs/doomgeneric/d_player.h:78` | `` |
-| `wbplayerstruct_t` | struct | `progs/doomgeneric/d_player.h:168` | `` |
-| `wbstartstruct_t` | struct | `progs/doomgeneric/d_player.h:182` | `` |
-| `__D_TEXTUR__` | macro | `progs/doomgeneric/d_textur.h:22` | `#define __D_TEXTUR__` |
-| `pic_t` | struct | `progs/doomgeneric/d_textur.h:33` | `` |
-| `__D_THINK__` | macro | `progs/doomgeneric/d_think.h:23` | `#define __D_THINK__` |
-| `prev` | type_alias | `progs/doomgeneric/d_think.h:58` | `typedef struct thinker_s { struct thinker_s* prev;` |
-| `think_t` | type_alias | `progs/doomgeneric/d_think.h:54` | `typedef actionf_t think_t;` |
-| `thinker_s` | struct | `progs/doomgeneric/d_think.h:58` | `` |
-| `__D_TICCMD__` | macro | `progs/doomgeneric/d_ticcmd.h:22` | `#define __D_TICCMD__` |
-| `ticcmd_t` | struct | `progs/doomgeneric/d_ticcmd.h:32` | `` |
-| `DEH_Checksum` | function | `progs/doomgeneric/deh_main.h:40` | `void DEH_Checksum(sha1_digest_t digest);` |
-| `DEH_LoadFile` | function | `progs/doomgeneric/deh_main.h:34` | `int DEH_LoadFile(char *filename);` |
-| `DEH_LoadLump` | function | `progs/doomgeneric/deh_main.h:35` | `int DEH_LoadLump(int lumpnum, boolean allow_long, boolean allow_error);` |
-| `DEH_LoadLumpByName` | function | `progs/doomgeneric/deh_main.h:36` | `int DEH_LoadLumpByName(char *name, boolean allow_long, boolean allow_error);` |
-| `DEH_MAIN_H` | macro | `progs/doomgeneric/deh_main.h:19` | `#define DEH_MAIN_H` |
-| `DEH_ParseCommandLine` | function | `progs/doomgeneric/deh_main.h:33` | `void DEH_ParseCommandLine(void);` |
-| `DEH_VANILLA_NUMSFX` | macro | `progs/doomgeneric/deh_main.h:31` | `#define DEH_VANILLA_NUMSFX` |
-| `DEH_VANILLA_NUMSTATES` | macro | `progs/doomgeneric/deh_main.h:30` | `#define DEH_VANILLA_NUMSTATES` |
-| `deh_allow_extended_strings` | variable | `progs/doomgeneric/deh_main.h:42` | `extern boolean deh_allow_extended_strings;` |
-| `deh_allow_long_cheats` | variable | `progs/doomgeneric/deh_main.h:44` | `extern boolean deh_allow_long_cheats;` |
-| `deh_allow_long_strings` | variable | `progs/doomgeneric/deh_main.h:43` | `extern boolean deh_allow_long_strings;` |
-| `deh_apply_cheats` | variable | `progs/doomgeneric/deh_main.h:45` | `extern boolean deh_apply_cheats;` |
-| `DEH_DEFAULT_BFG_CELLS_PER_SHOT` | macro | `progs/doomgeneric/deh_misc.h:37` | `#define DEH_DEFAULT_BFG_CELLS_PER_SHOT` |
-| `DEH_DEFAULT_BLUE_ARMOR_CLASS` | macro | `progs/doomgeneric/deh_misc.h:28` | `#define DEH_DEFAULT_BLUE_ARMOR_CLASS` |
-| `DEH_DEFAULT_GOD_MODE_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:32` | `#define DEH_DEFAULT_GOD_MODE_HEALTH` |
-| `DEH_DEFAULT_GREEN_ARMOR_CLASS` | macro | `progs/doomgeneric/deh_misc.h:27` | `#define DEH_DEFAULT_GREEN_ARMOR_CLASS` |
-| `DEH_DEFAULT_IDFA_ARMOR` | macro | `progs/doomgeneric/deh_misc.h:33` | `#define DEH_DEFAULT_IDFA_ARMOR` |
-| `DEH_DEFAULT_IDFA_ARMOR_CLASS` | macro | `progs/doomgeneric/deh_misc.h:34` | `#define DEH_DEFAULT_IDFA_ARMOR_CLASS` |
-| `DEH_DEFAULT_IDKFA_ARMOR` | macro | `progs/doomgeneric/deh_misc.h:35` | `#define DEH_DEFAULT_IDKFA_ARMOR` |
-| `DEH_DEFAULT_IDKFA_ARMOR_CLASS` | macro | `progs/doomgeneric/deh_misc.h:36` | `#define DEH_DEFAULT_IDKFA_ARMOR_CLASS` |
-| `DEH_DEFAULT_INITIAL_BULLETS` | macro | `progs/doomgeneric/deh_misc.h:24` | `#define DEH_DEFAULT_INITIAL_BULLETS` |
-| `DEH_DEFAULT_INITIAL_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:23` | `#define DEH_DEFAULT_INITIAL_HEALTH` |
-| `DEH_DEFAULT_MAX_ARMOR` | macro | `progs/doomgeneric/deh_misc.h:26` | `#define DEH_DEFAULT_MAX_ARMOR` |
-| `DEH_DEFAULT_MAX_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:25` | `#define DEH_DEFAULT_MAX_HEALTH` |
-| `DEH_DEFAULT_MAX_SOULSPHERE` | macro | `progs/doomgeneric/deh_misc.h:29` | `#define DEH_DEFAULT_MAX_SOULSPHERE` |
-| `DEH_DEFAULT_MEGASPHERE_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:31` | `#define DEH_DEFAULT_MEGASPHERE_HEALTH` |
-| `DEH_DEFAULT_SOULSPHERE_HEALTH` | macro | `progs/doomgeneric/deh_misc.h:30` | `#define DEH_DEFAULT_SOULSPHERE_HEALTH` |
-| `DEH_DEFAULT_SPECIES_INFIGHTING` | macro | `progs/doomgeneric/deh_misc.h:38` | `#define DEH_DEFAULT_SPECIES_INFIGHTING` |
-| `DEH_MISC_H` | macro | `progs/doomgeneric/deh_misc.h:19` | `#define DEH_MISC_H` |
-| `deh_bfg_cells_per_shot` | variable | `progs/doomgeneric/deh_misc.h:56` | `extern int deh_bfg_cells_per_shot;` |
-| `deh_bfg_cells_per_shot` | macro | `progs/doomgeneric/deh_misc.h:77` | `#define deh_bfg_cells_per_shot` |
-| `deh_blue_armor_class` | variable | `progs/doomgeneric/deh_misc.h:47` | `extern int deh_blue_armor_class;` |
-| `deh_blue_armor_class` | macro | `progs/doomgeneric/deh_misc.h:68` | `#define deh_blue_armor_class` |
-| `deh_god_mode_health` | variable | `progs/doomgeneric/deh_misc.h:51` | `extern int deh_god_mode_health;` |
-| `deh_god_mode_health` | macro | `progs/doomgeneric/deh_misc.h:72` | `#define deh_god_mode_health` |
-| `deh_green_armor_class` | variable | `progs/doomgeneric/deh_misc.h:46` | `extern int deh_green_armor_class;` |
-| `deh_green_armor_class` | macro | `progs/doomgeneric/deh_misc.h:67` | `#define deh_green_armor_class` |
-| `deh_idfa_armor` | variable | `progs/doomgeneric/deh_misc.h:52` | `extern int deh_idfa_armor;` |
-| `deh_idfa_armor` | macro | `progs/doomgeneric/deh_misc.h:73` | `#define deh_idfa_armor` |
-| `deh_idfa_armor_class` | variable | `progs/doomgeneric/deh_misc.h:53` | `extern int deh_idfa_armor_class;` |
-| `deh_idfa_armor_class` | macro | `progs/doomgeneric/deh_misc.h:74` | `#define deh_idfa_armor_class` |
-| `deh_idkfa_armor` | variable | `progs/doomgeneric/deh_misc.h:54` | `extern int deh_idkfa_armor;` |
-| `deh_idkfa_armor` | macro | `progs/doomgeneric/deh_misc.h:75` | `#define deh_idkfa_armor` |
-| `deh_idkfa_armor_class` | variable | `progs/doomgeneric/deh_misc.h:55` | `extern int deh_idkfa_armor_class;` |
+| `der_parse_sig` | function | `net/tls_crypto.c:1129` | `static int der_parse_sig(const unsigned char *sig, unsigned sig_len,                          con...` |
+| `ec_boot` | function | `net/tls_crypto.c:1080` | `static void ec_boot(void)` |
+| `ec_curve` | struct | `net/tls_crypto.c:838` | `` |
+| `ec_curve_by_id` | function | `net/tls_crypto.c:1076` | `static struct ec_curve *ec_curve_by_id(int curve)` |
+| `ec_init` | function | `net/tls_crypto.c:848` | `static void ec_init(struct ec_curve *c, const unsigned char *p,                     const unsigne...` |
+| `ecdsa_verify` | function | `net/tls_crypto.c:1163` | `int ecdsa_verify(int curve, const unsigned char pub_x[], const unsigned char pub_y[],            ...` |
+| `gcm_ctr` | function | `net/tls_crypto.c:467` | `static void gcm_ctr(const unsigned char key[16], const unsigned char salt[4],                    ...` |
+| `gcm_ctr_core` | function | `net/tls_crypto.c:427` | `static void gcm_ctr_core(const unsigned char key[16],                          const unsigned cha...` |
+| `gcm_tag` | function | `net/tls_crypto.c:457` | `static void gcm_tag(const unsigned char key[16], const unsigned char salt[4],                    ...` |
+| `gcm_tag_core` | function | `net/tls_crypto.c:384` | `static void gcm_tag_core(const unsigned char key[16],                          const unsigned cha...` |
+| `gf128` | struct | `net/tls_crypto.c:316` | `` |
+| `gf_mul` | function | `net/tls_crypto.c:334` | `static gf128 gf_mul(gf128 z, gf128 h)` |
+| `gf_put` | function | `net/tls_crypto.c:351` | `static gf128 gf_put(const unsigned char *p)` |
+| `gf_shift_right` | function | `net/tls_crypto.c:321` | `static gf128 gf_shift_right(gf128 v)` |
+| `ghash_blocks` | function | `net/tls_crypto.c:361` | `static gf128 ghash_blocks(gf128 z, gf128 h, const unsigned char *data, unsigned len)` |
+| `hmac_sha256` | function | `net/tls_crypto.c:135` | `void hmac_sha256(const unsigned char *key, unsigned klen,                  const unsigned char *d...` |
+| `jpt` | struct | `net/tls_crypto.c:859` | `` |
+| `jpt_add` | function | `net/tls_crypto.c:936` | `static void jpt_add(struct ec_curve *c, const struct jpt *p1, const struct jpt *p2,              ...` |
+| `jpt_copy` | function | `net/tls_crypto.c:875` | `static void jpt_copy(struct jpt *d, const struct jpt *s, int nw)` |
+| `jpt_cswap` | function | `net/tls_crypto.c:885` | `static void jpt_cswap(struct jpt *a, struct jpt *b, unsigned mask, int nw)` |
+| `jpt_dbl` | function | `net/tls_crypto.c:896` | `static void jpt_dbl(struct ec_curve *c, const struct jpt *p1, struct jpt *p3)` |
+| `jpt_from_affine` | function | `net/tls_crypto.c:1032` | `static int jpt_from_affine(struct ec_curve *c, const unsigned char *x_bytes,                     ...` |
+| `jpt_is_inf` | function | `net/tls_crypto.c:865` | `static int jpt_is_inf(const struct jpt *p, int nw)` |
+| `jpt_scalar_mult` | function | `net/tls_crypto.c:980` | `static void jpt_scalar_mult(struct ec_curve *c, const struct jpt *base,                          ...` |
+| `jpt_set_inf` | function | `net/tls_crypto.c:869` | `static void jpt_set_inf(struct jpt *p, int nw)` |
+| `jpt_to_affine` | function | `net/tls_crypto.c:1007` | `static void jpt_to_affine(struct ec_curve *c, const struct jpt *p,                           unsi...` |
+| `mont_add` | function | `net/tls_crypto.c:712` | `static void mont_add(struct mont_ctx *m, const unsigned *a, const unsigned *b,                   ...` |
+| `mont_ctx` | struct | `net/tls_crypto.c:655` | `` |
+| `mont_from` | function | `net/tls_crypto.c:693` | `static void mont_from(struct mont_ctx *m, const unsigned *a, unsigned *r)` |
+| `mont_init` | function | `net/tls_crypto.c:677` | `static void mont_init(struct mont_ctx *m, const unsigned char *p_bytes,                       uns...` |
+| `mont_inv` | function | `net/tls_crypto.c:736` | `static void mont_inv(struct mont_ctx *m, const unsigned *a, unsigned *r)` |
+| `mont_mul` | function | `net/tls_crypto.c:700` | `static void mont_mul(struct mont_ctx *m, const unsigned *a, const unsigned *b,                   ...` |
+| `mont_sqr` | function | `net/tls_crypto.c:705` | `static void mont_sqr(struct mont_ctx *m, const unsigned *a, unsigned *r)` |
+| `mont_sub` | function | `net/tls_crypto.c:721` | `static void mont_sub(struct mont_ctx *m, const unsigned *a, const unsigned *b,                   ...` |
+| `mont_to` | function | `net/tls_crypto.c:689` | `static void mont_to(struct mont_ctx *m, const unsigned *a, unsigned *r)` |
+| `p256_ecdh` | function | `net/tls_crypto.c:1114` | `int p256_ecdh(const unsigned char priv[32],               const unsigned char peer_x[32], const u...` |
+| `p256_point_valid` | function | `net/tls_crypto.c:1512` | `int p256_point_valid(const unsigned char x[32], const unsigned char y[32])` |
+| `p256_pub` | function | `net/tls_crypto.c:1520` | `int p256_pub(const unsigned char priv[32],              unsigned char x[32], unsigned char y[32])` |
+| `p256_scalar_mult` | function | `net/tls_crypto.c:1088` | `int p256_scalar_mult(const unsigned char scalar[32],                      const unsigned char qx[...` |
+| `p256_scalar_valid` | function | `net/tls_crypto.c:1539` | `int p256_scalar_valid(const unsigned char scalar[32])` |
+| `p384_scalar_mult` | function | `net/tls_crypto.c:1101` | `int p384_scalar_mult(const unsigned char scalar[48],                      const unsigned char qx[...` |
+| `p_hash` | function | `net/tls_crypto.c:165` | `static void p_hash(const unsigned char *secret, unsigned secret_len,                    const uns...` |
+| `rsa_pkcs1_verify_raw` | function | `net/tls_crypto.c:1285` | `static int rsa_pkcs1_verify_raw(const unsigned char *n, unsigned n_len,                          ...` |
+| `rsa_pkcs1_verify_sha256` | function | `net/tls_crypto.c:1326` | `int rsa_pkcs1_verify_sha256(const unsigned char *n, unsigned n_len,                             c...` |
+| `rsa_pkcs1_verify_sha384` | function | `net/tls_crypto.c:1340` | `int rsa_pkcs1_verify_sha384(const unsigned char *n, unsigned n_len,                             c...` |
+| `rsa_verify_digestinfo` | function | `net/tls_crypto.c:1261` | `static int rsa_verify_digestinfo(const unsigned char *em, unsigned em_len,                       ...` |
+| `sha256` | function | `net/tls_crypto.c:126` | `void sha256(const unsigned char *data, unsigned len, unsigned char out[32])` |
+| `sha256_block` | function | `net/tls_crypto.c:50` | `static void sha256_block(struct sha256_ctx *c, const unsigned char *p)` |
+| `sha256_final` | function | `net/tls_crypto.c:105` | `void sha256_final(struct sha256_ctx *c, unsigned char out[32])` |
+| `sha256_init` | function | `net/tls_crypto.c:37` | `void sha256_init(struct sha256_ctx *c)` |
+| `sha256_rotr` | function | `net/tls_crypto.c:33` | `static unsigned sha256_rotr(unsigned x, unsigned n)` |
+| `sha256_update` | function | `net/tls_crypto.c:80` | `void sha256_update(struct sha256_ctx *c, const unsigned char *data, unsigned len)` |
+| `sha384` | function | `net/tls_crypto.c:1506` | `void sha384(const unsigned char *data, unsigned len, unsigned char out[48])` |
+| `sha384_raw` | function | `net/tls_crypto.c:1390` | `static void sha384_raw(const unsigned char *data, unsigned len,                        unsigned c...` |
+| `sha384_rotr` | function | `net/tls_crypto.c:1386` | `static unsigned long long sha384_rotr(unsigned long long x, unsigned n)` |
+| `tls_nonce` | function | `net/tls_crypto.c:450` | `static void tls_nonce(const unsigned char salt[4], unsigned long long seq,                       ...` |
+| `tls_prf` | function | `net/tls_crypto.c:188` | `void tls_prf(const unsigned char *secret, unsigned secret_len,              const char *label, co...` |
+| `word` | function | `net/tls_crypto.c:326` | `* of the low word (hi holds bits 64..127, lo bits 0..63). Masked in, * so the shift never branches on key bits. */...` |
+| `TLS_SAN_MAX` | macro | `net/tls_x509.c:170` | `#define TLS_SAN_MAX` |
+| `ascii_lower` | function | `net/tls_x509.c:392` | `static int ascii_lower(int c)` |
+| `cert_parse` | function | `net/tls_x509.c:279` | `static int cert_parse(const unsigned char *der, unsigned len,                       struct x509_c...` |
+| `cert_verify_signature` | function | `net/tls_x509.c:479` | `static int cert_verify_signature(const struct x509_cert *cert,                                  c...` |
+| `days_from_civil` | function | `net/tls_x509.c:94` | `static long days_from_civil(int y, int m, int d)` |
+| `der_container` | function | `net/tls_x509.c:82` | `static int der_container(const unsigned char *p, unsigned limit, unsigned *pos,                  ...` |
+| `der_next` | function | `net/tls_x509.c:51` | `static int der_next(const unsigned char *p, unsigned limit, unsigned *pos,                     st...` |
+| `der_time_to_days` | function | `net/tls_x509.c:106` | `static long der_time_to_days(const struct der_tlv *t)` |
+| `der_tlv` | struct | `net/tls_x509.c:43` | `` |
+| `host_match_exact` | function | `net/tls_x509.c:397` | `static int host_match_exact(const char *host, const unsigned char *name,                         ...` |
+| `host_match_wildcard` | function | `net/tls_x509.c:410` | `static int host_match_wildcard(const char *host, const unsigned char *name,                      ...` |
+| `host_matches` | function | `net/tls_x509.c:431` | `static int host_matches(const char *host, const struct x509_cert *leaf)` |
+| `name_find_cn` | function | `net/tls_x509.c:135` | `static int name_find_cn(const unsigned char *p, unsigned limit,                         struct x5...` |
+| `oid_eq` | function | `net/tls_x509.c:36` | `static int oid_eq(const unsigned char *bytes, unsigned len,                   const unsigned char...` |
+| `pubkey_equal` | function | `net/tls_x509.c:468` | `static int pubkey_equal(const struct tls_pubkey *a, const struct tls_pubkey *b)` |
+| `san_add` | function | `net/tls_x509.c:178` | `static void san_add(struct x509_sans *out, const unsigned char *v, unsigned len)` |
+| `san_parse` | function | `net/tls_x509.c:186` | `static void san_parse(const unsigned char *p, unsigned limit,                       struct x509_s...` |
+| `spki_parse` | function | `net/tls_x509.c:203` | `static int spki_parse(const unsigned char *p, unsigned limit,                       struct tls_pu...` |
+| `tls_x509_parse_pubkey` | function | `net/tls_x509.c:452` | `int tls_x509_parse_pubkey(const unsigned char *der, unsigned len,                           struc...` |
+| `tls_x509_verify_chain` | function | `net/tls_x509.c:521` | `int tls_x509_verify_chain(const unsigned char *chain, unsigned chain_len,                        ...` |
+| `x509_cert` | struct | `net/tls_x509.c:265` | `` |
+| `x509_name` | struct | `net/tls_x509.c:129` | `` |
+| `x509_sans` | struct | `net/tls_x509.c:172` | `` |
+| `__sl_3` | function | `progs/asm/aes.s:3087` | `` |
+| `__sl_4` | function | `progs/asm/aes.s:3091` | `` |
+| `_start` | function | `progs/asm/aes.s:4113` | `` |
+| `aes_add_round_key` | function | `progs/asm/aes.s:1646` | `` |
+| `aes_cipher` | function | `progs/asm/aes.s:2466` | `` |
+| `aes_ctr_crypt` | function | `progs/asm/aes.s:2648` | `` |
+| `aes_gf_mul` | function | `progs/asm/aes.s:783` | `` |
+| `aes_has` | function | `progs/asm/aes.s:345` | `` |
+| `aes_hdr_get` | function | `progs/asm/aes.s:2906` | `` |
+| `aes_hdr_put` | function | `progs/asm/aes.s:2791` | `` |
+| `aes_init_tables` | function | `progs/asm/aes.s:970` | `` |
+| `aes_iv` | function | `progs/asm/aes.s:19` | `` |
+| `aes_iv_increment` | function | `progs/asm/aes.s:2565` | `` |
+| `aes_key_expand` | function | `progs/asm/aes.s:1197` | `` |
+| `aes_mix_columns` | function | `progs/asm/aes.s:1993` | `` |
+| `aes_parse_hex` | function | `progs/asm/aes.s:620` | `` |
+| `aes_rc` | function | `progs/asm/aes.s:11` | `` |
+| `aes_read_all` | function | `progs/asm/aes.s:23` | `` |
+| `aes_rk` | function | `progs/asm/aes.s:3` | `` |
+| `aes_rotl8` | function | `progs/asm/aes.s:933` | `` |
+| `aes_run` | function | `progs/asm/aes.s:3077` | `` |
+| `aes_sb` | function | `progs/asm/aes.s:7` | `` |
+| `aes_shift_rows` | function | `progs/asm/aes.s:1774` | `` |
+| `aes_st` | function | `progs/asm/aes.s:15` | `` |
+| `aes_sub_bytes` | function | `progs/asm/aes.s:1721` | `` |
+| `aes_tool_name` | function | `progs/asm/aes.s:3059` | `` |
+| `aes_write_all` | function | `progs/asm/aes.s:238` | `` |
+| `aes_xtime` | function | `progs/asm/aes.s:884` | `` |
+| `hex_val` | function | `progs/asm/aes.s:498` | `` |
+| `main` | function | `progs/asm/aes.s:3807` | `` |
+| `_start` | function | `progs/asm/cp.s:322` | `` |
+| `main` | function | `progs/asm/cp.s:3` | `` |
+| `_start` | function | `progs/asm/cvmfmt.s:245` | `` |
+| `fcanary` | function | `progs/asm/cvmfmt.s:7` | `` |
+| `fwin` | function | `progs/asm/cvmfmt.s:3` | `` |
+| `main` | function | `progs/asm/cvmfmt.s:11` | `` |
+| `_start` | function | `progs/asm/fib.s:82` | `` |
+| `fib` | function | `progs/asm/fib.s:3` | `` |
+| `main` | function | `progs/asm/fib.s:61` | `` |
+| `_start` | function | `progs/asm/freedom.s:11761` | `` |
+| `append` | function | `progs/asm/freedom.s:338` | `` |
+| `atoi` | function | `progs/asm/freedom.s:252` | `` |
+| `body_byte` | function | `progs/asm/freedom.s:5961` | `` |
+| `ci_eq` | function | `progs/asm/freedom.s:559` | `` |
+| `ci_index` | function | `progs/asm/freedom.s:656` | `` |
+| `ci_lower` | function | `progs/asm/freedom.s:437` | `` |
+| `ci_starts` | function | `progs/asm/freedom.s:486` | `` |
+| `classify_tag` | function | `progs/asm/freedom.s:4757` | `` |
+| `css_append` | function | `progs/asm/freedom.s:3849` | `` |
+| `css_line` | function | `progs/asm/freedom.s:3920` | `` |
+| `dom_append` | function | `progs/asm/freedom.s:3978` | `` |
+| `dom_nl` | function | `progs/asm/freedom.s:4083` | `` |
+| `dom_space` | function | `progs/asm/freedom.s:4049` | `` |
+| `f_attr` | function | `progs/asm/freedom.s:136` | `` |
+| `f_attr_on` | function | `progs/asm/freedom.s:120` | `` |
+| `f_attrlen` | function | `progs/asm/freedom.s:140` | `` |
+| `f_bdone` | function | `progs/asm/freedom.s:248` | `` |
+| `f_chunked` | function | `progs/asm/freedom.s:60` | `` |
+| `f_clen` | function | `progs/asm/freedom.s:52` | `` |
+| `f_cls` | function | `progs/asm/freedom.s:160` | `` |
+| `f_clslen` | function | `progs/asm/freedom.s:164` | `` |
+| `f_cmdash` | function | `progs/asm/freedom.s:84` | `` |
+| `f_comment` | function | `progs/asm/freedom.s:80` | `` |
+| `f_crem` | function | `progs/asm/freedom.s:244` | `` |
+| `f_csize` | function | `progs/asm/freedom.s:240` | `` |
+| `f_css` | function | `progs/asm/freedom.s:216` | `` |
+| `f_csslen` | function | `progs/asm/freedom.s:220` | `` |
+| `f_cstage` | function | `progs/asm/freedom.s:236` | `` |
+| `f_depth` | function | `progs/asm/freedom.s:204` | `` |
+| `f_dom` | function | `progs/asm/freedom.s:208` | `` |
+| `f_domlen` | function | `progs/asm/freedom.s:212` | `` |
+| `f_dump_css` | function | `progs/asm/freedom.s:188` | `` |
+| `f_dump_dom` | function | `progs/asm/freedom.s:192` | `` |
+| `f_ent` | function | `progs/asm/freedom.s:96` | `` |
+| `f_entlen` | function | `progs/asm/freedom.s:100` | `` |
+| `f_has_clen` | function | `progs/asm/freedom.s:56` | `` |
+| `f_hdr` | function | `progs/asm/freedom.s:64` | `` |
+| `f_hlen` | function | `progs/asm/freedom.s:68` | `` |
+| `f_host` | function | `progs/asm/freedom.s:24` | `` |
+| `f_href` | function | `progs/asm/freedom.s:168` | `` |
+| `f_hreflen` | function | `progs/asm/freedom.s:172` | `` |
+| `f_id` | function | `progs/asm/freedom.s:152` | `` |
+| `f_idlen` | function | `progs/asm/freedom.s:156` | `` |
+| `f_inval` | function | `progs/asm/freedom.s:128` | `` |
+| `f_inval2` | function | `progs/asm/freedom.s:132` | `` |
+| `f_linkhost` | function | `progs/asm/freedom.s:224` | `` |
+| `f_linkn` | function | `progs/asm/freedom.s:232` | `` |
+| `f_linkpath` | function | `progs/asm/freedom.s:228` | `` |
+| `f_loc` | function | `progs/asm/freedom.s:40` | `` |
+| `f_mode` | function | `progs/asm/freedom.s:196` | `` |
+| `f_path` | function | `progs/asm/freedom.s:28` | `` |
+| `f_port` | function | `progs/asm/freedom.s:32` | `` |
+| `f_rawcap` | function | `progs/asm/freedom.s:200` | `` |
+| `f_redir` | function | `progs/asm/freedom.s:44` | `` |
+| `f_rel_ss` | function | `progs/asm/freedom.s:176` | `` |
+| `f_secure` | function | `progs/asm/freedom.s:36` | `` |
+| `f_status` | function | `progs/asm/freedom.s:48` | `` |
+| `f_styleattr` | function | `progs/asm/freedom.s:180` | `` |
+| `f_stylelen` | function | `progs/asm/freedom.s:184` | `` |
+| `f_suppress` | function | `progs/asm/freedom.s:76` | `` |
+| `f_tag` | function | `progs/asm/freedom.s:72` | `` |
+| `f_tagn` | function | `progs/asm/freedom.s:88` | `` |
+| `f_tagnlen` | function | `progs/asm/freedom.s:92` | `` |
+| `f_utbuf` | function | `progs/asm/freedom.s:108` | `` |
+| `f_utlen` | function | `progs/asm/freedom.s:112` | `` |
+| `f_utrem` | function | `progs/asm/freedom.s:116` | `` |
+| `f_val` | function | `progs/asm/freedom.s:144` | `` |
+| `f_vallen` | function | `progs/asm/freedom.s:148` | `` |
+| `f_waitq` | function | `progs/asm/freedom.s:124` | `` |
+| `f_ws` | function | `progs/asm/freedom.s:104` | `` |
+| `fetch` | function | `progs/asm/freedom.s:7810` | `` |
+| `fetch_css` | function | `progs/asm/freedom.s:9293` | `` |
+| `has_scheme` | function | `progs/asm/freedom.s:789` | `` |
+| `head_line` | function | `progs/asm/freedom.s:7203` | `` |
+| `is_void_tag` | function | `progs/asm/freedom.s:4449` | `` |
+| `looks_like_url` | function | `progs/asm/freedom.s:715` | `` |
+| `main` | function | `progs/asm/freedom.s:10291` | `` |
+| `make_search` | function | `progs/asm/freedom.s:1064` | `` |
+| `parse_head` | function | `progs/asm/freedom.s:7460` | `` |
+| `print_css_dump` | function | `progs/asm/freedom.s:10112` | `` |
+| `print_dom_dump` | function | `progs/asm/freedom.s:10212` | `` |
+| `put_entity` | function | `progs/asm/freedom.s:3018` | `` |
+| `put_text` | function | `progs/asm/freedom.s:2915` | `` |
+| `put_utf` | function | `progs/asm/freedom.s:2379` | `` |
+| `put_ws` | function | `progs/asm/freedom.s:2333` | `` |
+| `record_attr` | function | `progs/asm/freedom.s:4117` | `` |
+| `recv_body` | function | `progs/asm/freedom.s:7676` | `` |
+| `resolve_redirect` | function | `progs/asm/freedom.s:1810` | `` |
+| `send_all` | function | `progs/asm/freedom.s:7736` | `` |
+| `split_url` | function | `progs/asm/freedom.s:1295` | `` |
+| `tls_close` | function | `progs/asm/freedom.s:3` | `` |
+| `_start` | function | `progs/asm/grep.s:1204` | `` |
+| `grep_contains` | function | `progs/asm/grep.s:47` | `` |
+| `grep_line` | function | `progs/asm/grep.s:225` | `` |
+| `grep_lower` | function | `progs/asm/grep.s:3` | `` |
+| `main` | function | `progs/asm/grep.s:351` | `` |
+| `_start` | function | `progs/asm/head.s:681` | `` |
+| `head_file` | function | `progs/asm/head.s:142` | `` |
+| `head_parse` | function | `progs/asm/head.s:3` | `` |
+| `main` | function | `progs/asm/head.s:410` | `` |
+| `_start` | function | `progs/asm/http.s:709` | `` |
+| `atoi` | function | `progs/asm/http.s:3` | `` |
+| `main` | function | `progs/asm/http.s:89` | `` |
+| `_start` | function | `progs/asm/json.s:4169` | `` |
+| `js_array_at` | function | `progs/asm/json.s:3391` | `` |
+| `js_count` | function | `progs/asm/json.s:23` | `` |
+| `js_err` | function | `progs/asm/json.s:55` | `` |
+| `js_find_member` | function | `progs/asm/json.s:3313` | `` |
+| `js_first` | function | `progs/asm/json.s:19` | `` |
+| `js_indent` | function | `progs/asm/json.s:2481` | `` |
+| `js_key` | function | `progs/asm/json.s:3` | `` |
+| `js_key_match` | function | `progs/asm/json.s:947` | `` |
+| `js_len` | function | `progs/asm/json.s:51` | `` |
+| `js_n` | function | `progs/asm/json.s:31` | `` |
+| `js_new` | function | `progs/asm/json.s:274` | `` |
+| `js_next` | function | `progs/asm/json.s:27` | `` |
+| `js_num` | function | `progs/asm/json.s:15` | `` |
+| `js_parse_array` | function | `progs/asm/json.s:1335` | `` |
+| `js_parse_number` | function | `progs/asm/json.s:851` | `` |
+| `js_parse_object` | function | `progs/asm/json.s:983` | `` |
+| `js_parse_string` | function | `progs/asm/json.s:437` | `` |
+| `js_parse_value` | function | `progs/asm/json.s:1594` | `` |
+| `js_peek` | function | `progs/asm/json.s:397` | `` |
+| `js_plen` | function | `progs/asm/json.s:39` | `` |
+| `js_pool` | function | `progs/asm/json.s:35` | `` |
+| `js_pos` | function | `progs/asm/json.s:47` | `` |
+| `js_print_str` | function | `progs/asm/json.s:2524` | `` |
+| `js_print_value` | function | `progs/asm/json.s:2747` | `` |
+| `js_query` | function | `progs/asm/json.s:3460` | `` |
+| `js_read_all` | function | `progs/asm/json.s:59` | `` |
+| `js_skip_ws` | function | `progs/asm/json.s:306` | `` |
+| `js_src` | function | `progs/asm/json.s:43` | `` |
+| `js_str` | function | `progs/asm/json.s:7` | `` |
+| `js_type` | function | `progs/asm/json.s:11` | `` |
+| `main` | function | `progs/asm/json.s:3772` | `` |
+| `_start` | function | `progs/asm/ldhello.s:14` | `` |
+| `main` | function | `progs/asm/ldhello.s:3` | `` |
+| `_start` | function | `progs/asm/lz4.s:1535` | `` |
+| `lz4_compress_file` | function | `progs/asm/lz4.s:478` | `` |
+| `lz4_decompress_file` | function | `progs/asm/lz4.s:791` | `` |
+| `lz4_has` | function | `progs/asm/lz4.s:3` | `` |
+| `lz4_read_all` | function | `progs/asm/lz4.s:156` | `` |
+| `lz4_write_all` | function | `progs/asm/lz4.s:371` | `` |
+| `main` | function | `progs/asm/lz4.s:1228` | `` |
+| `_start` | function | `progs/asm/lzss.s:3497` | `` |
+| `lz_buf` | function | `progs/asm/lzss.s:35` | `` |
+| `lz_compress` | function | `progs/asm/lzss.s:2257` | `` |
+| `lz_decode` | function | `progs/asm/lzss.s:1171` | `` |
+| `lz_decompress` | function | `progs/asm/lzss.s:2628` | `` |
+| `lz_dst` | function | `progs/asm/lzss.s:19` | `` |
+| `lz_dstcap` | function | `progs/asm/lzss.s:23` | `` |
+| `lz_dstlen` | function | `progs/asm/lzss.s:27` | `` |
+| `lz_encode` | function | `progs/asm/lzss.s:451` | `` |
+| `lz_err` | function | `progs/asm/lzss.s:31` | `` |
+| `lz_flush_bits` | function | `progs/asm/lzss.s:223` | `` |
+| `lz_getbit` | function | `progs/asm/lzss.s:1051` | `` |
+| `lz_has` | function | `progs/asm/lzss.s:1782` | `` |
+| `lz_hdr_get` | function | `progs/asm/lzss.s:1629` | `` |
+| `lz_hdr_put` | function | `progs/asm/lzss.s:1514` | `` |
+| `lz_in_getc` | function | `progs/asm/lzss.s:43` | `` |
+| `lz_mask` | function | `progs/asm/lzss.s:39` | `` |
+| `lz_next_mb` | function | `progs/asm/lzss.s:447` | `` |
+| `lz_out_literal` | function | `progs/asm/lzss.s:251` | `` |
+| `lz_out_pair` | function | `progs/asm/lzss.s:321` | `` |
+| `lz_out_put` | function | `progs/asm/lzss.s:79` | `` |
+| `lz_putbit0` | function | `progs/asm/lzss.s:174` | `` |
+| `lz_putbit1` | function | `progs/asm/lzss.s:116` | `` |
+| `lz_read_all` | function | `progs/asm/lzss.s:1935` | `` |
+| `lz_src` | function | `progs/asm/lzss.s:7` | `` |
+| `lz_srclen` | function | `progs/asm/lzss.s:11` | `` |
+| `lz_srcpos` | function | `progs/asm/lzss.s:15` | `` |
+| `lz_win` | function | `progs/asm/lzss.s:3` | `` |
+| `lz_write_all` | function | `progs/asm/lzss.s:2150` | `` |
+| `main` | function | `progs/asm/lzss.s:3178` | `` |
+| `_start` | function | `progs/asm/mtop.s:4781` | `` |
+| `disk_f` | function | `progs/asm/mtop.s:39` | `` |
+| `disk_path` | function | `progs/asm/mtop.s:43` | `` |
+| `emit` | function | `progs/asm/mtop.s:206` | `` |
+| `h_cpu` | function | `progs/asm/mtop.s:3` | `` |
+| `h_fill` | function | `progs/asm/mtop.s:11` | `` |
+| `h_mem` | function | `progs/asm/mtop.s:7` | `` |
+| `have_prev` | function | `progs/asm/mtop.s:35` | `` |
+| `last_dns` | function | `progs/asm/mtop.s:15` | `` |
+| `last_dns_ms` | function | `progs/asm/mtop.s:19` | `` |
+| `last_sock` | function | `progs/asm/mtop.s:23` | `` |
+| `main` | function | `progs/asm/mtop.s:3831` | `` |
+| `mtop_atoi` | function | `progs/asm/mtop.s:443` | `` |
+| `mtop_bar` | function | `progs/asm/mtop.s:887` | `` |
+| `mtop_clear` | function | `progs/asm/mtop.s:401` | `` |
+| `mtop_clear_ansi` | function | `progs/asm/mtop.s:317` | `` |
+| `mtop_cpu` | function | `progs/asm/mtop.s:1556` | `` |
+| `mtop_disk_open` | function | `progs/asm/mtop.s:1842` | `` |
+| `mtop_disk_read` | function | `progs/asm/mtop.s:1966` | `` |
+| `mtop_frame` | function | `progs/asm/mtop.s:2275` | `` |
+| `mtop_hist_max` | function | `progs/asm/mtop.s:1038` | `` |
+| `mtop_hist_push` | function | `progs/asm/mtop.s:1106` | `` |
+| `mtop_key` | function | `progs/asm/mtop.s:137` | `` |
+| `mtop_mem` | function | `progs/asm/mtop.s:1452` | `` |
+| `mtop_minfo` | function | `progs/asm/mtop.s:165` | `` |
+| `mtop_net_probe` | function | `progs/asm/mtop.s:2128` | `` |
+| `mtop_put2` | function | `progs/asm/mtop.s:725` | `` |
+| `mtop_put_kb` | function | `progs/asm/mtop.s:765` | `` |
+| `mtop_putu` | function | `progs/asm/mtop.s:569` | `` |
+| `mtop_quit_key` | function | `progs/asm/mtop.s:241` | `` |
+| `mtop_rtc` | function | `progs/asm/mtop.s:106` | `` |
+| `mtop_spark` | function | `progs/asm/mtop.s:1201` | `` |
+| `mtop_time` | function | `progs/asm/mtop.s:78` | `` |
+| `prev_idle` | function | `progs/asm/mtop.s:31` | `` |
+| `prev_total` | function | `progs/asm/mtop.s:27` | `` |
+| `sc3` | function | `progs/asm/mtop.s:47` | `` |
+| `_start` | function | `progs/asm/sign.s:14926` | `` |
+| `fe_add` | function | `progs/asm/sign.s:4837` | `` |
+| `fe_cmov` | function | `progs/asm/sign.s:4505` | `` |
+| `fe_copy` | function | `progs/asm/sign.s:4387` | `` |
+| `fe_curved` | function | `progs/asm/sign.s:6586` | `` |
+| `fe_foldadd` | function | `progs/asm/sign.s:5426` | `` |
+| `fe_frombytes` | function | `progs/asm/sign.s:6284` | `` |
+| `fe_ge` | function | `progs/asm/sign.s:4589` | `` |
+| `fe_inv` | function | `progs/asm/sign.s:6135` | `` |
+| `fe_mul` | function | `progs/asm/sign.s:5481` | `` |
+| `fe_off` | function | `progs/asm/sign.s:6760` | `` |
+| `fe_one` | function | `progs/asm/sign.s:4476` | `` |
+| `fe_rawsub` | function | `progs/asm/sign.s:4713` | `` |
+| `fe_rowadd` | function | `progs/asm/sign.s:5297` | `` |
+| `fe_sq` | function | `progs/asm/sign.s:6109` | `` |
+| `fe_sub` | function | `progs/asm/sign.s:5031` | `` |
+| `fe_tobytes` | function | `progs/asm/sign.s:6432` | `` |
+| `fe_zero` | function | `progs/asm/sign.s:4435` | `` |
+| `ge_add` | function | `progs/asm/sign.s:6864` | `` |
+| `ge_cmov` | function | `progs/asm/sign.s:6780` | `` |
+| `ge_copy` | function | `progs/asm/sign.s:6712` | `` |
+| `ge_double` | function | `progs/asm/sign.s:7325` | `` |
+| `ge_scalarmult` | function | `progs/asm/sign.s:7701` | `` |
+| `main` | function | `progs/asm/sign.s:14647` | `` |
+| `sc_mod_l` | function | `progs/asm/sign.s:7916` | `` |
+| `sc_mul_add` | function | `progs/asm/sign.s:8461` | `` |
+| `sign_add3` | function | `progs/asm/sign.s:1218` | `` |
+| `sign_append` | function | `progs/asm/sign.s:12154` | `` |
+| `sign_ax_hex` | function | `progs/asm/sign.s:47` | `` |
+| `sign_ay_hex` | function | `progs/asm/sign.s:51` | `` |
+| `sign_be32` | function | `progs/asm/sign.s:1292` | `` |
+| `sign_block` | function | `progs/asm/sign.s:1394` | `` |
+| `sign_borrow2` | function | `progs/asm/sign.s:1158` | `` |
+| `sign_buf` | function | `progs/asm/sign.s:79` | `` |
+| `sign_bx_hex` | function | `progs/asm/sign.s:39` | `` |
+| `sign_by_hex` | function | `progs/asm/sign.s:43` | `` |
+| `sign_byte` | function | `progs/asm/sign.s:325` | `` |
+| `sign_carry2` | function | `progs/asm/sign.s:1099` | `` |
+| `sign_copy` | function | `progs/asm/sign.s:363` | `` |
+| `sign_digest` | function | `progs/asm/sign.s:9485` | `` |
+| `sign_digest_of` | function | `progs/asm/sign.s:11374` | `` |
+| `sign_feed32` | function | `progs/asm/sign.s:3871` | `` |
+| `sign_file` | function | `progs/asm/sign.s:13433` | `` |
+| `sign_ga` | function | `progs/asm/sign.s:107` | `` |
+| `sign_gb` | function | `progs/asm/sign.s:103` | `` |
+| `sign_h` | function | `progs/asm/sign.s:71` | `` |
+| `sign_hexout` | function | `progs/asm/sign.s:688` | `` |
+| `sign_hexval` | function | `progs/asm/sign.s:111` | `` |
+| `sign_k` | function | `progs/asm/sign.s:67` | `` |
+| `sign_k0` | function | `progs/asm/sign.s:3` | `` |
+| `sign_k1` | function | `progs/asm/sign.s:7` | `` |
+| `sign_k2` | function | `progs/asm/sign.s:11` | `` |
+| `sign_k3` | function | `progs/asm/sign.s:15` | `` |
+| `sign_k4` | function | `progs/asm/sign.s:19` | `` |
+| `sign_k5` | function | `progs/asm/sign.s:23` | `` |
+| `sign_k6` | function | `progs/asm/sign.s:27` | `` |
+| `sign_k7` | function | `progs/asm/sign.s:31` | `` |
+| `sign_key_init` | function | `progs/asm/sign.s:3962` | `` |
+| `sign_l8` | function | `progs/asm/sign.s:99` | `` |
+| `sign_le16` | function | `progs/asm/sign.s:444` | `` |
+| `sign_le32` | function | `progs/asm/sign.s:494` | `` |
+| `sign_nhi` | function | `progs/asm/sign.s:91` | `` |
+| `sign_nlo` | function | `progs/asm/sign.s:87` | `` |
+| `sign_note_name` | function | `progs/asm/sign.s:59` | `` |
+| `sign_note_span` | function | `progs/asm/sign.s:11061` | `` |
+| `sign_offok` | function | `progs/asm/sign.s:866` | `` |
+| `sign_patch_notes` | function | `progs/asm/sign.s:11834` | `` |
+| `sign_points_init` | function | `progs/asm/sign.s:9084` | `` |
+| `sign_pub_hex` | function | `progs/asm/sign.s:55` | `` |
+| `sign_put32` | function | `progs/asm/sign.s:596` | `` |
+| `sign_q4` | function | `progs/asm/sign.s:95` | `` |
+| `sign_read` | function | `progs/asm/sign.s:10733` | `` |
+| `sign_rev32` | function | `progs/asm/sign.s:9013` | `` |
+| `sign_rotr` | function | `progs/asm/sign.s:927` | `` |
+| `sign_section_name` | function | `progs/asm/sign.s:63` | `` |
+| `sign_seed_hex` | function | `progs/asm/sign.s:35` | `` |
+| `sign_selftest` | function | `progs/asm/sign.s:14501` | `` |
+| `sign_sha_final` | function | `progs/asm/sign.s:3477` | `` |
+| `sign_sha_init` | function | `progs/asm/sign.s:3105` | `` |
+| `sign_sha_update` | function | `progs/asm/sign.s:3287` | `` |
+| `sign_strlen` | function | `progs/asm/sign.s:405` | `` |
+| `sign_unhex` | function | `progs/asm/sign.s:232` | `` |
+| `sign_used` | function | `progs/asm/sign.s:83` | `` |
+| `sign_w` | function | `progs/asm/sign.s:75` | `` |
+| `sign_write` | function | `progs/asm/sign.s:10972` | `` |
+| `_start` | function | `progs/asm/sort.s:1342` | `` |
+| `main` | function | `progs/asm/sort.s:433` | `` |
+| `sort_cmp` | function | `progs/asm/sort.s:138` | `` |
+| `sort_load` | function | `progs/asm/sort.s:218` | `` |
+| `sort_num` | function | `progs/asm/sort.s:3` | `` |
+| `_start` | function | `progs/asm/tail.s:1091` | `` |
+| `main` | function | `progs/asm/tail.s:808` | `` |
+| `tail_file` | function | `progs/asm/tail.s:142` | `` |
+| `tail_parse` | function | `progs/asm/tail.s:3` | `` |
+| `_start` | function | `progs/asm/tee.s:391` | `` |
+| `main` | function | `progs/asm/tee.s:3` | `` |
+| `_start` | function | `progs/asm/uniq.s:831` | `` |
+| `main` | function | `progs/asm/uniq.s:66` | `` |
+| `uniq_emit` | function | `progs/asm/uniq.s:3` | `` |
+| `_start` | function | `progs/asm/w1.s:37` | `` |
+| `main` | function | `progs/asm/w1.s:3` | `` |
+| `_start` | function | `progs/asm/wc.s:803` | `` |
+| `main` | function | `progs/asm/wc.s:242` | `` |
+| `wc_flag` | function | `progs/asm/wc.s:68` | `` |
+| `wc_is_space` | function | `progs/asm/wc.s:3` | `` |
+| `wc_print` | function | `progs/asm/wc.s:154` | `` |
+| `BSDSEC_H` | macro | `progs/bsdsec.h:9` | `#define BSDSEC_H` |
+| `pledge` | function | `progs/bsdsec.h:22` | `static inline int pledge(const char *promises, const char *execpromises)` |
+| `unveil` | function | `progs/bsdsec.h:26` | `static inline int unveil(const char *path, const char *permissions)` |
+| `BMAP_BRUSH_COUNT` | macro | `progs/bx3dedit/bx3dedit.c:74` | `#define BMAP_BRUSH_COUNT` |
+| `BMAP_CANVAS_W` | macro | `progs/bx3dedit/bx3dedit.c:34` | `#define BMAP_CANVAS_W` |
+| `BMAP_CELL_PX` | macro | `progs/bx3dedit/bx3dedit.c:33` | `#define BMAP_CELL_PX` |
+| `BMAP_DEF_H` | macro | `progs/bx3dedit/bx3dedit.c:32` | `#define BMAP_DEF_H` |
+| `BMAP_DEF_W` | macro | `progs/bx3dedit/bx3dedit.c:31` | `#define BMAP_DEF_W` |
+| `BMAP_FNAME_MAX` | macro | `progs/bx3dedit/bx3dedit.c:39` | `#define BMAP_FNAME_MAX` |
+| `BMAP_FOV_PLANE` | macro | `progs/bx3dedit/bx3dedit.c:47` | `#define BMAP_FOV_PLANE` |
+| `BMAP_FRAME_MS` | macro | `progs/bx3dedit/bx3dedit.c:44` | `#define BMAP_FRAME_MS` |
+| `BMAP_HISTORY` | macro | `progs/bx3dedit/bx3dedit.c:43` | `#define BMAP_HISTORY` |
+| `BMAP_MAX` | macro | `progs/bx3dedit/bx3dedit.c:30` | `#define BMAP_MAX` |
+| `BMAP_MOVE_STEP` | macro | `progs/bx3dedit/bx3dedit.c:46` | `#define BMAP_MOVE_STEP` |
+| `BMAP_PANEL_MIN_H` | macro | `progs/bx3dedit/bx3dedit.c:35` | `#define BMAP_PANEL_MIN_H` |
+| `BMAP_PRESET_COUNT` | macro | `progs/bx3dedit/bx3dedit.c:42` | `#define BMAP_PRESET_COUNT` |
+| `BMAP_PREV_H` | macro | `progs/bx3dedit/bx3dedit.c:37` | `#define BMAP_PREV_H` |
+| `BMAP_PREV_W` | macro | `progs/bx3dedit/bx3dedit.c:36` | `#define BMAP_PREV_W` |
+| `BMAP_SAVE_TXT` | macro | `progs/bx3dedit/bx3dedit.c:48` | `#define BMAP_SAVE_TXT` |
+| `BMAP_SLOTS` | macro | `progs/bx3dedit/bx3dedit.c:41` | `#define BMAP_SLOTS` |
+| `BMAP_STATUS_MAX` | macro | `progs/bx3dedit/bx3dedit.c:40` | `#define BMAP_STATUS_MAX` |
+| `BMAP_TITLE` | macro | `progs/bx3dedit/bx3dedit.c:50` | `#define BMAP_TITLE` |
+| `BMAP_TOOL_FILL` | macro | `progs/bx3dedit/bx3dedit.c:54` | `#define BMAP_TOOL_FILL` |
+| `BMAP_TOOL_LINE` | macro | `progs/bx3dedit/bx3dedit.c:52` | `#define BMAP_TOOL_LINE` |
+| `BMAP_TOOL_PAINT` | macro | `progs/bx3dedit/bx3dedit.c:51` | `#define BMAP_TOOL_PAINT` |
+| `BMAP_TOOL_PLAY` | macro | `progs/bx3dedit/bx3dedit.c:49` | `#define BMAP_TOOL_PLAY` |
+| `BMAP_TOOL_RECT` | macro | `progs/bx3dedit/bx3dedit.c:53` | `#define BMAP_TOOL_RECT` |
+| `BMAP_TURN_STEP` | macro | `progs/bx3dedit/bx3dedit.c:45` | `#define BMAP_TURN_STEP` |
+| `BMAP_UI_MEMORY` | macro | `progs/bx3dedit/bx3dedit.c:38` | `#define BMAP_UI_MEMORY` |
+| `bmap_apply_cell` | function | `progs/bx3dedit/bx3dedit.c:131` | `static void bmap_apply_cell(int r, int c, int brush)` |
+| `bmap_brush_combo` | function | `progs/bx3dedit/bx3dedit.c:599` | `static void bmap_brush_combo(struct nk_context *ctx)` |
+| `bmap_build` | function | `progs/bx3dedit/bx3dedit.c:840` | `static void bmap_build(struct nk_context *ctx)` |
+| `bmap_canvas` | function | `progs/bx3dedit/bx3dedit.c:608` | `static void bmap_canvas(struct nk_context *ctx)` |
+| `bmap_cell_color` | function | `progs/bx3dedit/bx3dedit.c:586` | `static struct nk_color bmap_cell_color(unsigned char ch)` |
+| `bmap_demo` | function | `progs/bx3dedit/bx3dedit.c:423` | `static void bmap_demo(void)` |
+| `bmap_draw_line` | function | `progs/bx3dedit/bx3dedit.c:239` | `static void bmap_draw_line(int r0, int c0, int r1, int c1, int cell)` |
+| `bmap_draw_rect` | function | `progs/bx3dedit/bx3dedit.c:264` | `static void bmap_draw_rect(int r0, int c0, int r1, int c1, int cell)` |
+| `bmap_flood_fill` | function | `progs/bx3dedit/bx3dedit.c:202` | `static void bmap_flood_fill(int sr, int sc, int new_cell)` |
+| `bmap_gui_run` | function | `progs/bx3dedit/bx3dedit.c:956` | `static void bmap_gui_run(void)` |
+| `bmap_load_preset` | function | `progs/bx3dedit/bx3dedit.c:393` | `static int bmap_load_preset(int idx)` |
+| `bmap_load_slot` | function | `progs/bx3dedit/bx3dedit.c:524` | `static int bmap_load_slot(void)` |
+| `bmap_load_txt` | function | `progs/bx3dedit/bx3dedit.c:461` | `static int bmap_load_txt(const char *path)` |
+| `bmap_new` | function | `progs/bx3dedit/bx3dedit.c:414` | `static void bmap_new(void)` |
+| `bmap_next` | function | `progs/bx3dedit/bx3dedit.c:537` | `static unsigned bmap_next(void)` |
+| `bmap_preview` | function | `progs/bx3dedit/bx3dedit.c:707` | `static void bmap_preview(struct nk_command_buffer *canvas, struct nk_rect area)` |
+| `bmap_preview_row` | function | `progs/bx3dedit/bx3dedit.c:783` | `static void bmap_preview_row(struct nk_context *ctx)` |
+| `bmap_push_history` | function | `progs/bx3dedit/bx3dedit.c:148` | `static void bmap_push_history(void)` |
+| `bmap_random` | function | `progs/bx3dedit/bx3dedit.c:542` | `static void bmap_random(unsigned seed)` |
+| `bmap_reach_map` | function | `progs/bx3dedit/bx3dedit.c:293` | `static void bmap_reach_map(int seen[BMAP_MAX][BMAP_MAX])` |
+| `bmap_recenter` | function | `progs/bx3dedit/bx3dedit.c:382` | `static void bmap_recenter(void)` |
+| `bmap_redo` | function | `progs/bx3dedit/bx3dedit.c:183` | `static int bmap_redo(void)` |
+| `bmap_run_map` | function | `progs/bx3dedit/bx3dedit.c:815` | `static void bmap_run_map(void)` |
+| `bmap_save_slot` | function | `progs/bx3dedit/bx3dedit.c:505` | `static int bmap_save_slot(void)` |
+| `bmap_save_txt` | function | `progs/bx3dedit/bx3dedit.c:441` | `static int bmap_save_txt(const char *path)` |
+| `bmap_scancode` | function | `progs/bx3dedit/bx3dedit.c:942` | `static void bmap_scancode(int code, int make, int e0, void *ud)` |
+| `bmap_selftest` | function | `progs/bx3dedit/bx3dedit.c:1013` | `static int bmap_selftest(void)` |
 
 Next: [SYMBOLS_p19.md](SYMBOLS_p19.md)

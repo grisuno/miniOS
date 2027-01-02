@@ -1,11 +1,11 @@
 # `progs/freedomui/platform_minios.c`
 
-> Source: [progs/freedomui/platform_minios.c:1](../../progs/freedomui/platform_minios.c#L1) | language `c` | coverage 31.0% | [API index](../index.md)
+> Source: [progs/freedomui/platform_minios.c:1](../../progs/freedomui/platform_minios.c#L1) | language `c` | coverage 32.6% | [API index](../index.md)
 
 ## Contents
 
 - **Structs:** [`pf_window`](#pf_window), [`pf_display`](#pf_display), [`minios_process_note`](#minios_process_note)
-- **Functions:** [`pf_display_open`](#pf_display_open), [`pf_display_close`](#pf_display_close), [`pf_display_mods`](#pf_display_mods), [`pf_display_flush`](#pf_display_flush), [`pf_display_set_cursor`](#pf_display_set_cursor), [`pf_display_wait`](#pf_display_wait), [`pf_clipboard_available`](#pf_clipboard_available), [`pf_clipboard_set_text`](#pf_clipboard_set_text), [`pf_clipboard_get_text`](#pf_clipboard_get_text), [`pf_window_open`](#pf_window_open), [`pf_window_close`](#pf_window_close), [`pf_window_surface`](#pf_window_surface), [`pf_window_busy`](#pf_window_busy), [`pf_window_present`](#pf_window_present), [`pf_window_set_title`](#pf_window_set_title), [`pf_window_set_maximized`](#pf_window_set_maximized), [`pf_window_set_fullscreen`](#pf_window_set_fullscreen), [`pf_window_minimize`](#pf_window_minimize), [`pf_window_begin_move`](#pf_window_begin_move), [`pf_window_begin_resize`](#pf_window_begin_resize)
+- **Functions:** [`pf_display_open`](#pf_display_open), [`pf_display_close`](#pf_display_close), [`pf_display_mods`](#pf_display_mods), [`pf_display_flush`](#pf_display_flush), [`pf_display_set_cursor`](#pf_display_set_cursor), [`pf_display_wait`](#pf_display_wait), [`pf_clipboard_available`](#pf_clipboard_available), [`pf_clipboard_set_text`](#pf_clipboard_set_text), [`pf_clipboard_set_png`](#pf_clipboard_set_png), [`pf_clipboard_get_text`](#pf_clipboard_get_text), [`pf_window_open`](#pf_window_open), [`pf_window_close`](#pf_window_close), [`pf_window_surface`](#pf_window_surface), [`pf_window_busy`](#pf_window_busy), [`pf_window_present`](#pf_window_present), [`pf_window_set_title`](#pf_window_set_title), [`pf_window_set_maximized`](#pf_window_set_maximized), [`pf_window_set_fullscreen`](#pf_window_set_fullscreen), [`pf_window_minimize`](#pf_window_minimize), [`pf_window_begin_move`](#pf_window_begin_move), [`pf_window_begin_resize`](#pf_window_begin_resize)
 - **Macros:** [`_GNU_SOURCE`](#_gnu_source), [`FREEDOM_GUI_TICK_MS`](#freedom_gui_tick_ms), [`FREEDOM_GUI_KBD_DRAIN_MAX`](#freedom_gui_kbd_drain_max), [`FREEDOM_GUI_TITLE_MAX`](#freedom_gui_title_max), [`FREEDOM_GUI_CLIP_MAX`](#freedom_gui_clip_max), [`FREEDOM_GUI_MALLOC_ARENAS`](#freedom_gui_malloc_arenas), [`FREEDOM_GUI_MOUSE_WORDS`](#freedom_gui_mouse_words), [`FREEDOM_GUI_MOUSE_X`](#freedom_gui_mouse_x), [`FREEDOM_GUI_MOUSE_Y`](#freedom_gui_mouse_y), [`FREEDOM_GUI_MOUSE_BUTTONS`](#freedom_gui_mouse_buttons), [`FREEDOM_GUI_MOUSE_WHEEL`](#freedom_gui_mouse_wheel), [`FREEDOM_GUI_BUTTONS`](#freedom_gui_buttons), [`FREEDOM_GUI_KEY_F4`](#freedom_gui_key_f4), [`FREEDOM_GUI_FLOAT_MARGIN_X`](#freedom_gui_float_margin_x), [`FREEDOM_GUI_FLOAT_MARGIN_Y`](#freedom_gui_float_margin_y), [`FREEDOM_GUI_MIN_W`](#freedom_gui_min_w), [`FREEDOM_GUI_FIT_NUM`](#freedom_gui_fit_num), [`FREEDOM_GUI_FIT_DEN`](#freedom_gui_fit_den)
 
 ## Type Diagram
@@ -30,40 +30,38 @@ flowchart LR
     n_progs_freedomui_platform_minios_c__pf_display_close(["pf_display_close"])
     n_progs_freedomui_platform_minios_c__pf_window_close(["pf_window_close"])
     n_progs_freedomui_platform_minios_c__pf_display_open(["pf_display_open"])
-    n_arch_arm64_libc_stdlib_h__calloc["stdlib.calloc"]
+    n_arch_common_libc_stdlib_h__calloc["stdlib.calloc"]
     n_progs_freedomui_ps2_keymap_h__ps2_init["ps2_keymap.ps2_init"]
     n_progs_minios_call_h__minios_call1["minios_call.minios_call1"]
     n_progs_minios_call_h__minios_call4["minios_call.minios_call4"]
-    n_arch_arm64_libc_stdlib_h__free["stdlib.free"]
-    n_progs_freedomui_platform_minios_c__pf_display_wait(["pf_display_wait"])
+    n_arch_common_libc_stdlib_h__free["stdlib.free"]
     n_progs_freedomui_platform_minios_c__pf_clipboard_set_text(["pf_clipboard_set_text"])
-    n_arch_arm64_libc_string_h__strlen["string.strlen"]
+    n_arch_common_libc_string_h__strlen["string.strlen"]
     n_progs_minios_call_h__minios_call2["minios_call.minios_call2"]
     n_progs_freedomui_platform_minios_c__pf_clipboard_get_text(["pf_clipboard_get_text"])
-    n_arch_arm64_libc_stdlib_h__malloc["stdlib.malloc"]
+    n_arch_common_libc_stdlib_h__malloc["stdlib.malloc"]
     n_progs_freedomui_platform_minios_c__pf_window_open(["pf_window_open"])
-    n_arch_arm64_libc_string_h__memset["string.memset"]
+    n_arch_common_libc_string_h__memset["string.memset"]
     n_progs_freedomui_platform_minios_c__pf_window_present(["pf_window_present"])
-    n_arch_arm64_libc_string_h__memcpy["string.memcpy"]
+    n_arch_common_libc_string_h__memcpy["string.memcpy"]
     n_progs_topogpt3_topogpt3_c__fflush["topogpt3.fflush"]
     n_tools_update_sources_py__GitResult_ok["update_sources.GitResult.ok"]
     n_progs_freedomui_platform_minios_c__pf_display_close --> n_progs_freedomui_platform_minios_c__pf_window_close
-    n_progs_freedomui_platform_minios_c__pf_display_open -.-> n_arch_arm64_libc_stdlib_h__calloc
+    n_progs_freedomui_platform_minios_c__pf_display_open -.-> n_arch_common_libc_stdlib_h__calloc
     n_progs_freedomui_platform_minios_c__pf_display_open -.-> n_progs_freedomui_ps2_keymap_h__ps2_init
     n_progs_freedomui_platform_minios_c__pf_display_open -.-> n_progs_minios_call_h__minios_call1
     n_progs_freedomui_platform_minios_c__pf_display_open -.-> n_progs_minios_call_h__minios_call4
-    n_progs_freedomui_platform_minios_c__pf_display_close -.-> n_arch_arm64_libc_stdlib_h__free
+    n_progs_freedomui_platform_minios_c__pf_display_close -.-> n_arch_common_libc_stdlib_h__free
     n_progs_freedomui_platform_minios_c__pf_display_close -.-> n_progs_minios_call_h__minios_call1
-    n_progs_freedomui_platform_minios_c__pf_display_wait -.-> n_progs_minios_call_h__minios_call1
-    n_progs_freedomui_platform_minios_c__pf_clipboard_set_text -.-> n_arch_arm64_libc_string_h__strlen
+    n_progs_freedomui_platform_minios_c__pf_clipboard_set_text -.-> n_arch_common_libc_string_h__strlen
     n_progs_freedomui_platform_minios_c__pf_clipboard_set_text -.-> n_progs_minios_call_h__minios_call2
-    n_progs_freedomui_platform_minios_c__pf_clipboard_get_text -.-> n_arch_arm64_libc_stdlib_h__free
-    n_progs_freedomui_platform_minios_c__pf_clipboard_get_text -.-> n_arch_arm64_libc_stdlib_h__malloc
+    n_progs_freedomui_platform_minios_c__pf_clipboard_get_text -.-> n_arch_common_libc_stdlib_h__free
+    n_progs_freedomui_platform_minios_c__pf_clipboard_get_text -.-> n_arch_common_libc_stdlib_h__malloc
     n_progs_freedomui_platform_minios_c__pf_clipboard_get_text -.-> n_progs_minios_call_h__minios_call2
-    n_progs_freedomui_platform_minios_c__pf_window_open -.-> n_arch_arm64_libc_stdlib_h__calloc
-    n_progs_freedomui_platform_minios_c__pf_window_close -.-> n_arch_arm64_libc_stdlib_h__free
-    n_progs_freedomui_platform_minios_c__pf_window_close -.-> n_arch_arm64_libc_string_h__memset
-    n_progs_freedomui_platform_minios_c__pf_window_present -.-> n_arch_arm64_libc_string_h__memcpy
+    n_progs_freedomui_platform_minios_c__pf_window_open -.-> n_arch_common_libc_stdlib_h__calloc
+    n_progs_freedomui_platform_minios_c__pf_window_close -.-> n_arch_common_libc_stdlib_h__free
+    n_progs_freedomui_platform_minios_c__pf_window_close -.-> n_arch_common_libc_string_h__memset
+    n_progs_freedomui_platform_minios_c__pf_window_present -.-> n_arch_common_libc_string_h__memcpy
     n_progs_freedomui_platform_minios_c__pf_window_present -.-> n_progs_topogpt3_topogpt3_c__fflush
     n_progs_freedomui_platform_minios_c__pf_window_present -.-> n_tools_update_sources_py__GitResult_ok
 ```
@@ -128,7 +126,7 @@ pf_status pf_display_open(pf_display **out)
 
 **Returns:** `pf_status`
 
-*Calls:* [`calloc`](arch.arm64.libc.stdlib.h.md#calloc), [`ps2_init`](progs.freedomui.ps2_keymap.h.md#ps2_init), [`minios_call1`](progs.minios_call.h.md#minios_call1), [`minios_call4`](progs.minios_call.h.md#minios_call4)
+*Calls:* [`calloc`](arch.common.libc.stdlib.h.md#calloc), [`ps2_init`](progs.freedomui.ps2_keymap.h.md#ps2_init), [`minios_call1`](progs.minios_call.h.md#minios_call1), [`minios_call4`](progs.minios_call.h.md#minios_call4)
 
 ---
 
@@ -148,7 +146,7 @@ void pf_display_close(pf_display *d)
 |---|---|---|---|
 | `d` | `pf_display *` |  |  |
 
-*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free), [`pf_window_close`](#pf_window_close), [`minios_call1`](progs.minios_call.h.md#minios_call1)
+*Calls:* [`free`](arch.common.libc.stdlib.h.md#free), [`pf_window_close`](#pf_window_close), [`minios_call1`](progs.minios_call.h.md#minios_call1)
 
 ---
 
@@ -230,15 +228,13 @@ int pf_display_wait(pf_display *d, struct pollfd *extra, int n, int timeout_ms)
 
 **Returns:** `int`
 
-*Calls:* [`minios_call1`](progs.minios_call.h.md#minios_call1)
-
 ---
 
 <a id="pf_clipboard_available"></a>
 
 ### `pf_clipboard_available`
 
-`function` | [progs/freedomui/platform_minios.c:369](../../progs/freedomui/platform_minios.c#L369)
+`function` | [progs/freedomui/platform_minios.c:371](../../progs/freedomui/platform_minios.c#L371)
 
 ```c
 int pf_clipboard_available(const pf_display *d)
@@ -258,7 +254,7 @@ int pf_clipboard_available(const pf_display *d)
 
 ### `pf_clipboard_set_text`
 
-`function` | [progs/freedomui/platform_minios.c:373](../../progs/freedomui/platform_minios.c#L373)
+`function` | [progs/freedomui/platform_minios.c:375](../../progs/freedomui/platform_minios.c#L375)
 
 ```c
 pf_status pf_clipboard_set_text(pf_display *d, const char *text)
@@ -273,7 +269,31 @@ pf_status pf_clipboard_set_text(pf_display *d, const char *text)
 
 **Returns:** `pf_status`
 
-*Calls:* [`strlen`](arch.arm64.libc.string.h.md#strlen), [`minios_call2`](progs.minios_call.h.md#minios_call2)
+*Calls:* [`strlen`](arch.common.libc.string.h.md#strlen), [`minios_call2`](progs.minios_call.h.md#minios_call2)
+
+---
+
+<a id="pf_clipboard_set_png"></a>
+
+### `pf_clipboard_set_png`
+
+`function` | [progs/freedomui/platform_minios.c:383](../../progs/freedomui/platform_minios.c#L383)
+
+```c
+pf_status pf_clipboard_set_png(pf_display *d, const char *png, size_t len)
+```
+
+The kernel clipboard carries text only.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `d` | `pf_display *` |  |  |
+| `png` | `char *` |  |  |
+| `len` | `size_t` |  |  |
+
+**Returns:** `pf_status`
 
 ---
 
@@ -281,7 +301,7 @@ pf_status pf_clipboard_set_text(pf_display *d, const char *text)
 
 ### `pf_clipboard_get_text`
 
-`function` | [progs/freedomui/platform_minios.c:380](../../progs/freedomui/platform_minios.c#L380)
+`function` | [progs/freedomui/platform_minios.c:388](../../progs/freedomui/platform_minios.c#L388)
 
 ```c
 pf_status pf_clipboard_get_text(pf_display *d, char **out, size_t *out_len)
@@ -297,7 +317,7 @@ pf_status pf_clipboard_get_text(pf_display *d, char **out, size_t *out_len)
 
 **Returns:** `pf_status`
 
-*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free), [`malloc`](arch.arm64.libc.stdlib.h.md#malloc), [`minios_call2`](progs.minios_call.h.md#minios_call2)
+*Calls:* [`free`](arch.common.libc.stdlib.h.md#free), [`malloc`](arch.common.libc.stdlib.h.md#malloc), [`minios_call2`](progs.minios_call.h.md#minios_call2)
 
 ---
 
@@ -305,7 +325,7 @@ pf_status pf_clipboard_get_text(pf_display *d, char **out, size_t *out_len)
 
 ### `pf_window_open`
 
-`function` | [progs/freedomui/platform_minios.c:396](../../progs/freedomui/platform_minios.c#L396)
+`function` | [progs/freedomui/platform_minios.c:404](../../progs/freedomui/platform_minios.c#L404)
 
 ```c
 pf_status pf_window_open(pf_display *d, const pf_window_opts *o, const pf_window_handlers *h, void *ud, pf_window **out)
@@ -323,7 +343,7 @@ pf_status pf_window_open(pf_display *d, const pf_window_opts *o, const pf_window
 
 **Returns:** `pf_status`
 
-*Calls:* [`calloc`](arch.arm64.libc.stdlib.h.md#calloc)
+*Calls:* [`calloc`](arch.common.libc.stdlib.h.md#calloc)
 
 ---
 
@@ -331,7 +351,7 @@ pf_status pf_window_open(pf_display *d, const pf_window_opts *o, const pf_window
 
 ### `pf_window_close`
 
-`function` | [progs/freedomui/platform_minios.c:418](../../progs/freedomui/platform_minios.c#L418)
+`function` | [progs/freedomui/platform_minios.c:426](../../progs/freedomui/platform_minios.c#L426)
 
 ```c
 void pf_window_close(pf_window *w)
@@ -343,7 +363,7 @@ void pf_window_close(pf_window *w)
 |---|---|---|---|
 | `w` | `pf_window *` |  |  |
 
-*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free), [`memset`](arch.arm64.libc.string.h.md#memset)
+*Calls:* [`free`](arch.common.libc.stdlib.h.md#free), [`memset`](arch.common.libc.string.h.md#memset)
 
 *Called by:* [`pf_display_close`](#pf_display_close)
 
@@ -353,7 +373,7 @@ void pf_window_close(pf_window *w)
 
 ### `pf_window_surface`
 
-`function` | [progs/freedomui/platform_minios.c:435](../../progs/freedomui/platform_minios.c#L435)
+`function` | [progs/freedomui/platform_minios.c:443](../../progs/freedomui/platform_minios.c#L443)
 
 ```c
 cairo_surface_t *pf_window_surface(pf_window *w, int width, int height)
@@ -375,7 +395,7 @@ cairo_surface_t *pf_window_surface(pf_window *w, int width, int height)
 
 ### `pf_window_busy`
 
-`function` | [progs/freedomui/platform_minios.c:450](../../progs/freedomui/platform_minios.c#L450)
+`function` | [progs/freedomui/platform_minios.c:458](../../progs/freedomui/platform_minios.c#L458)
 
 ```c
 int pf_window_busy(const pf_window *w)
@@ -395,7 +415,7 @@ int pf_window_busy(const pf_window *w)
 
 ### `pf_window_present`
 
-`function` | [progs/freedomui/platform_minios.c:455](../../progs/freedomui/platform_minios.c#L455)
+`function` | [progs/freedomui/platform_minios.c:463](../../progs/freedomui/platform_minios.c#L463)
 
 ```c
 void pf_window_present(pf_window *w)
@@ -407,7 +427,7 @@ void pf_window_present(pf_window *w)
 |---|---|---|---|
 | `w` | `pf_window *` |  |  |
 
-*Calls:* [`memcpy`](arch.arm64.libc.string.h.md#memcpy), [`fflush`](progs.topogpt3.topogpt3.c.md#fflush), [`GitResult.ok`](tools.update_sources.py.md#gitresult-ok)
+*Calls:* [`memcpy`](arch.common.libc.string.h.md#memcpy), [`fflush`](progs.topogpt3.topogpt3.c.md#fflush), [`GitResult.ok`](tools.update_sources.py.md#gitresult-ok)
 
 ---
 
@@ -415,7 +435,7 @@ void pf_window_present(pf_window *w)
 
 ### `pf_window_set_title`
 
-`function` | [progs/freedomui/platform_minios.c:482](../../progs/freedomui/platform_minios.c#L482)
+`function` | [progs/freedomui/platform_minios.c:490](../../progs/freedomui/platform_minios.c#L490)
 
 ```c
 void pf_window_set_title(pf_window *w, const char *title)
@@ -434,7 +454,7 @@ void pf_window_set_title(pf_window *w, const char *title)
 
 ### `pf_window_set_maximized`
 
-`function` | [progs/freedomui/platform_minios.c:498](../../progs/freedomui/platform_minios.c#L498)
+`function` | [progs/freedomui/platform_minios.c:506](../../progs/freedomui/platform_minios.c#L506)
 
 ```c
 void pf_window_set_maximized(pf_window *w, int on)
@@ -453,7 +473,7 @@ void pf_window_set_maximized(pf_window *w, int on)
 
 ### `pf_window_set_fullscreen`
 
-`function` | [progs/freedomui/platform_minios.c:502](../../progs/freedomui/platform_minios.c#L502)
+`function` | [progs/freedomui/platform_minios.c:510](../../progs/freedomui/platform_minios.c#L510)
 
 ```c
 void pf_window_set_fullscreen(pf_window *w, int on)
@@ -472,7 +492,7 @@ void pf_window_set_fullscreen(pf_window *w, int on)
 
 ### `pf_window_minimize`
 
-`function` | [progs/freedomui/platform_minios.c:506](../../progs/freedomui/platform_minios.c#L506)
+`function` | [progs/freedomui/platform_minios.c:514](../../progs/freedomui/platform_minios.c#L514)
 
 ```c
 void pf_window_minimize(pf_window *w)
@@ -490,7 +510,7 @@ void pf_window_minimize(pf_window *w)
 
 ### `pf_window_begin_move`
 
-`function` | [progs/freedomui/platform_minios.c:510](../../progs/freedomui/platform_minios.c#L510)
+`function` | [progs/freedomui/platform_minios.c:518](../../progs/freedomui/platform_minios.c#L518)
 
 ```c
 void pf_window_begin_move(pf_window *w)
@@ -508,7 +528,7 @@ void pf_window_begin_move(pf_window *w)
 
 ### `pf_window_begin_resize`
 
-`function` | [progs/freedomui/platform_minios.c:514](../../progs/freedomui/platform_minios.c#L514)
+`function` | [progs/freedomui/platform_minios.c:522](../../progs/freedomui/platform_minios.c#L522)
 
 ```c
 void pf_window_begin_resize(pf_window *w, pf_edge edge)

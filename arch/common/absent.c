@@ -19,6 +19,8 @@
 
 static const char absent_note[] = "no PCI on this machine";
 
+volatile int cvm_foreground_active;
+
 void ide_init(void) {}
 unsigned int ide_total_sectors(void) { return 0; }
 int ide_read_sectors(unsigned int lba, unsigned int count, void *buf) {
@@ -97,8 +99,13 @@ unsigned sb16_ring_free(void) { return 0; }
 void sb16_counters(sb16_counters_t *out) { kmemset(out, 0, sizeof(*out)); }
 
 static unsigned volume = 100;
+void pcspk_init(void) {}
+void pcspk_tone(unsigned freq) { (void)freq; }
+void pcspk_off(void) {}
 unsigned pcspk_get_volume(void) { return volume; }
 void pcspk_set_volume(unsigned v) { volume = v; }
+void pcspk_set_owner(int pid) { (void)pid; }
+void pcspk_release(int pid) { (void)pid; }
 
 int intel_nic_init(void) { return 0; }
 int intel_nic_send(const unsigned char *frame, unsigned len) { (void)frame; (void)len; return 0; }

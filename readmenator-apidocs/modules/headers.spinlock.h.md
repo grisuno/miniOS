@@ -30,14 +30,7 @@ Solid arrows stay in this module, dashed arrows leave it.
 flowchart LR
     n_headers_spinlock_h__spin_unlock_irqrestore_150(["spin_unlock_irqrestore"])
     n_headers_spinlock_h__spin_restore_irq(["spin_restore_irq"])
-    n_headers_spinlock_h__spin_lock(["spin_lock"])
-    n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax["cpu_ops.arch_cpu_relax"]
-    n_headers_spinlock_h__spin_lock_irqsave(["spin_lock_irqsave"])
-    n_headers_spinlock_h__spin_lock_107(["spin_lock"])
     n_headers_spinlock_h__spin_unlock_irqrestore_150 --> n_headers_spinlock_h__spin_restore_irq
-    n_headers_spinlock_h__spin_lock -.-> n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax
-    n_headers_spinlock_h__spin_lock_irqsave -.-> n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax
-    n_headers_spinlock_h__spin_lock_107 -.-> n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax
 ```
 
 ## Structs
@@ -86,7 +79,7 @@ static inline void spin_init(spinlock_t *lock)
 |---|---|---|---|
 | `lock` | `spinlock_t *` |  |  |
 
-*Called by:* [`futex_init`](kernel.futex.c.md#futex_init), [`rq_init`](kernel.percpu_rq.c.md#rq_init), [`rcu_init`](kernel.rcu.c.md#rcu_init), [`mutex_init`](kernel.sync.c.md#mutex_init), [`rwlock_init`](kernel.sync.c.md#rwlock_init), [`sem_init`](kernel.sync.c.md#sem_init), [`wq_init`](kernel.sync.c.md#wq_init)
+*Called by:* [`futex_init`](kernel.futex.c.md#futex_init), [`rq_init`](kernel.percpu_rq.c.md#rq_init), [`rcu_init`](kernel.rcu.c.md#rcu_init), [`sys_linux_epoll_create1`](kernel.select.c.md#sys_linux_epoll_create1), [`mutex_init`](kernel.sync.c.md#mutex_init), [`rwlock_init`](kernel.sync.c.md#rwlock_init), [`sem_init`](kernel.sync.c.md#sem_init), [`wq_init`](kernel.sync.c.md#wq_init)
 
 ---
 
@@ -106,7 +99,7 @@ Kernel builds never define SYNC_HOST_TEST and always take the real path in the #
 
 **Returns:** `irqflags_t`
 
-*Called by:* [`vnet_send`](arch.arm64.net_mmio.c.md#vnet_send), [`console_turn_begin`](kernel.console.c.md#console_turn_begin), [`ldso_bind_into`](kernel.loader.c.md#ldso_bind_into), [`load_exec_elf`](kernel.loader.c.md#load_exec_elf), [`load_exec_elf_into`](kernel.loader.c.md#load_exec_elf_into), [`time`](kernel.loader.c.md#time), [`mm_copy_user_page`](kernel.mm.paging.c.md#mm_copy_user_page), [`do_execve`](kernel.sched.c.md#do_execve), [`do_fork_ex`](kernel.sched.c.md#do_fork_ex), [`isr_dispatch`](kernel.sched.c.md#isr_dispatch), [`proc_spawn_elf`](kernel.sched.c.md#proc_spawn_elf), [`sys_minios_mouse`](kernel.syscalls_desktop.c.md#sys_minios_mouse) and 2 more
+*Called by:* [`vnet_send`](arch.common.net_mmio.c.md#vnet_send), [`console_turn_begin`](kernel.console.c.md#console_turn_begin), [`ldso_bind_into`](kernel.loader.c.md#ldso_bind_into), [`load_exec_elf`](kernel.loader.c.md#load_exec_elf), [`load_exec_elf_into`](kernel.loader.c.md#load_exec_elf_into), [`mm_copy_user_page`](kernel.mm.paging.c.md#mm_copy_user_page), [`do_execve`](kernel.sched.c.md#do_execve), [`do_fork_ex`](kernel.sched.c.md#do_fork_ex), [`isr_dispatch`](kernel.sched.c.md#isr_dispatch), [`proc_spawn_elf`](kernel.sched.c.md#proc_spawn_elf), [`sys_minios_mouse`](kernel.syscalls_desktop.c.md#sys_minios_mouse), [`vga_fb_overlay_paint`](kernel.vga_fb.c.md#vga_fb_overlay_paint) and 1 more
 
 ---
 
@@ -130,7 +123,7 @@ Restore RFLAGS (including IF) from a saved value.
 
 > **Inherited:** Documentation from [`spin_restore_irq`](#spin_restore_irq) (headers/spinlock.h:99).
 
-*Called by:* [`vnet_send`](arch.arm64.net_mmio.c.md#vnet_send), [`spin_unlock_irqrestore`](#spin_unlock_irqrestore), [`console_turn_end`](kernel.console.c.md#console_turn_end), [`ldso_bind_into`](kernel.loader.c.md#ldso_bind_into), [`load_exec_elf`](kernel.loader.c.md#load_exec_elf), [`load_exec_elf_into`](kernel.loader.c.md#load_exec_elf_into), [`time`](kernel.loader.c.md#time), [`mm_copy_user_page`](kernel.mm.paging.c.md#mm_copy_user_page), [`do_execve`](kernel.sched.c.md#do_execve), [`do_fork_ex`](kernel.sched.c.md#do_fork_ex), [`isr_dispatch`](kernel.sched.c.md#isr_dispatch), [`proc_spawn_elf`](kernel.sched.c.md#proc_spawn_elf) and 3 more
+*Called by:* [`vnet_send`](arch.common.net_mmio.c.md#vnet_send), [`spin_unlock_irqrestore`](#spin_unlock_irqrestore), [`console_turn_end`](kernel.console.c.md#console_turn_end), [`ldso_bind_into`](kernel.loader.c.md#ldso_bind_into), [`load_exec_elf`](kernel.loader.c.md#load_exec_elf), [`load_exec_elf_into`](kernel.loader.c.md#load_exec_elf_into), [`mm_copy_user_page`](kernel.mm.paging.c.md#mm_copy_user_page), [`do_execve`](kernel.sched.c.md#do_execve), [`do_fork_ex`](kernel.sched.c.md#do_fork_ex), [`isr_dispatch`](kernel.sched.c.md#isr_dispatch), [`proc_spawn_elf`](kernel.sched.c.md#proc_spawn_elf), [`sys_minios_mouse`](kernel.syscalls_desktop.c.md#sys_minios_mouse) and 2 more
 
 ---
 
@@ -156,9 +149,7 @@ Interrupts are disabled before the CAS loop to prevent ISR re-entry. The memory 
 
 > **Inherited:** Documentation from [`spin_lock`](#spin_lock) (headers/spinlock.h:107).
 
-*Calls:* [`arch_cpu_relax`](headers.arch.arm64.cpu_ops.h.md#arch_cpu_relax)
-
-*Called by:* [`PTY_TERMIOS2_LEN`](kernel.pty.c.md#pty_termios2_len), [`pty_at_eof`](kernel.pty.c.md#pty_at_eof), [`pty_poll`](kernel.pty.c.md#pty_poll), [`pty_read`](kernel.pty.c.md#pty_read), [`pty_readable`](kernel.pty.c.md#pty_readable), [`pty_release`](kernel.pty.c.md#pty_release), [`pty_write`](kernel.pty.c.md#pty_write), [`do_exit`](kernel.sched.c.md#do_exit), [`do_getpgid`](kernel.sched.c.md#do_getpgid), [`do_getsid`](kernel.sched.c.md#do_getsid), [`do_kill_code`](kernel.sched.c.md#do_kill_code), [`do_setpgid`](kernel.sched.c.md#do_setpgid) and 18 more
+*Called by:* [`PTY_TERMIOS2_LEN`](kernel.pty.c.md#pty_termios2_len), [`pty_at_eof`](kernel.pty.c.md#pty_at_eof), [`pty_poll`](kernel.pty.c.md#pty_poll), [`pty_read`](kernel.pty.c.md#pty_read), [`pty_readable`](kernel.pty.c.md#pty_readable), [`pty_release`](kernel.pty.c.md#pty_release), [`pty_write`](kernel.pty.c.md#pty_write), [`do_exit`](kernel.sched.c.md#do_exit), [`do_getpgid`](kernel.sched.c.md#do_getpgid), [`do_getsid`](kernel.sched.c.md#do_getsid), [`do_kill_code`](kernel.sched.c.md#do_kill_code), [`do_setpgid`](kernel.sched.c.md#do_setpgid) and 21 more
 
 ---
 
@@ -184,7 +175,7 @@ The release uses __sync_lock_release which is a store-release with the correct m
 
 > **Inherited:** Documentation from [`spin_unlock`](#spin_unlock) (headers/spinlock.h:118).
 
-*Called by:* [`rq_steal_once`](kernel.percpu_rq.c.md#rq_steal_once), [`PTY_TERMIOS2_LEN`](kernel.pty.c.md#pty_termios2_len), [`pty_at_eof`](kernel.pty.c.md#pty_at_eof), [`pty_poll`](kernel.pty.c.md#pty_poll), [`pty_read`](kernel.pty.c.md#pty_read), [`pty_readable`](kernel.pty.c.md#pty_readable), [`pty_release`](kernel.pty.c.md#pty_release), [`pty_write`](kernel.pty.c.md#pty_write), [`do_exit`](kernel.sched.c.md#do_exit), [`do_getpgid`](kernel.sched.c.md#do_getpgid), [`do_getsid`](kernel.sched.c.md#do_getsid), [`do_kill_code`](kernel.sched.c.md#do_kill_code) and 19 more
+*Called by:* [`rq_steal_once`](kernel.percpu_rq.c.md#rq_steal_once), [`PTY_TERMIOS2_LEN`](kernel.pty.c.md#pty_termios2_len), [`pty_at_eof`](kernel.pty.c.md#pty_at_eof), [`pty_poll`](kernel.pty.c.md#pty_poll), [`pty_read`](kernel.pty.c.md#pty_read), [`pty_readable`](kernel.pty.c.md#pty_readable), [`pty_release`](kernel.pty.c.md#pty_release), [`pty_write`](kernel.pty.c.md#pty_write), [`do_exit`](kernel.sched.c.md#do_exit), [`do_getpgid`](kernel.sched.c.md#do_getpgid), [`do_getsid`](kernel.sched.c.md#do_getsid), [`do_kill_code`](kernel.sched.c.md#do_kill_code) and 22 more
 
 ---
 
@@ -205,9 +196,7 @@ static inline void spin_lock_irqsave(spinlock_t *lock, irqflags_t *flags)
 | `lock` | `spinlock_t *` |  |  |
 | `flags` | `irqflags_t *` |  |  |
 
-*Calls:* [`arch_cpu_relax`](headers.arch.arm64.cpu_ops.h.md#arch_cpu_relax)
-
-*Called by:* [`ahci_read_sectors`](drivers.ahci.c.md#ahci_read_sectors), [`ahci_write_sectors`](drivers.ahci.c.md#ahci_write_sectors), [`BLOCK_CMD_SECTORS`](drivers.block.c.md#block_cmd_sectors), [`block_read`](drivers.block.c.md#block_read), [`block_write_multi`](drivers.block.c.md#block_write_multi), [`nvme_read_sectors`](drivers.nvme.c.md#nvme_read_sectors), [`nvme_write_sectors`](drivers.nvme.c.md#nvme_write_sectors), [`pcm2_close`](drivers.pcm2.c.md#pcm2_close), [`pcm2_irq`](drivers.pcm2.c.md#pcm2_irq), [`pcm2_open`](drivers.pcm2.c.md#pcm2_open), [`pcm2_poll`](drivers.pcm2.c.md#pcm2_poll), [`pcm2_write`](drivers.pcm2.c.md#pcm2_write) and 67 more
+*Called by:* [`ahci_read_sectors`](drivers.ahci.c.md#ahci_read_sectors), [`ahci_write_sectors`](drivers.ahci.c.md#ahci_write_sectors), [`BLOCK_CMD_SECTORS`](drivers.block.c.md#block_cmd_sectors), [`block_read`](drivers.block.c.md#block_read), [`block_write_multi`](drivers.block.c.md#block_write_multi), [`nvme_read_sectors`](drivers.nvme.c.md#nvme_read_sectors), [`nvme_write_sectors`](drivers.nvme.c.md#nvme_write_sectors), [`pcm2_close`](drivers.pcm2.c.md#pcm2_close), [`pcm2_irq`](drivers.pcm2.c.md#pcm2_irq), [`pcm2_open`](drivers.pcm2.c.md#pcm2_open), [`pcm2_poll`](drivers.pcm2.c.md#pcm2_poll), [`pcm2_write`](drivers.pcm2.c.md#pcm2_write) and 78 more
 
 ---
 
@@ -234,7 +223,7 @@ If the caller's interrupts were enabled before spin_lock_irqsave, they are re-en
 
 > **Inherited:** Documentation from [`spin_unlock_irqrestore`](#spin_unlock_irqrestore) (headers/spinlock.h:150).
 
-*Called by:* [`ahci_read_sectors`](drivers.ahci.c.md#ahci_read_sectors), [`ahci_write_sectors`](drivers.ahci.c.md#ahci_write_sectors), [`BLOCK_CMD_SECTORS`](drivers.block.c.md#block_cmd_sectors), [`block_read`](drivers.block.c.md#block_read), [`block_write_multi`](drivers.block.c.md#block_write_multi), [`nvme_read_sectors`](drivers.nvme.c.md#nvme_read_sectors), [`nvme_write_sectors`](drivers.nvme.c.md#nvme_write_sectors), [`pcm2_close`](drivers.pcm2.c.md#pcm2_close), [`pcm2_irq`](drivers.pcm2.c.md#pcm2_irq), [`pcm2_open`](drivers.pcm2.c.md#pcm2_open), [`pcm2_poll`](drivers.pcm2.c.md#pcm2_poll), [`pcm2_write`](drivers.pcm2.c.md#pcm2_write) and 67 more
+*Called by:* [`ahci_read_sectors`](drivers.ahci.c.md#ahci_read_sectors), [`ahci_write_sectors`](drivers.ahci.c.md#ahci_write_sectors), [`BLOCK_CMD_SECTORS`](drivers.block.c.md#block_cmd_sectors), [`block_read`](drivers.block.c.md#block_read), [`block_write_multi`](drivers.block.c.md#block_write_multi), [`nvme_read_sectors`](drivers.nvme.c.md#nvme_read_sectors), [`nvme_write_sectors`](drivers.nvme.c.md#nvme_write_sectors), [`pcm2_close`](drivers.pcm2.c.md#pcm2_close), [`pcm2_irq`](drivers.pcm2.c.md#pcm2_irq), [`pcm2_open`](drivers.pcm2.c.md#pcm2_open), [`pcm2_poll`](drivers.pcm2.c.md#pcm2_poll), [`pcm2_write`](drivers.pcm2.c.md#pcm2_write) and 78 more
 
 ---
 
@@ -341,8 +330,6 @@ Interrupts are disabled before the CAS loop to prevent ISR re-entry. The memory 
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `lock` | `spinlock_t *` |  |  |
-
-*Calls:* [`arch_cpu_relax`](headers.arch.arm64.cpu_ops.h.md#arch_cpu_relax)
 
 ---
 

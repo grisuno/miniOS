@@ -174,11 +174,11 @@
 - [`abi_verify`](modules/headers.abi.h.md#abi_verify) function in `headers/abi.h`
 - [`abi_verify`](modules/kernel.abi.c.md#abi_verify) function in `kernel/abi.c`
 - [`ABI_VERSION_MISMATCH`](modules/headers.abi.h.md#abi_version_mismatch) macro in `headers/abi.h`
-- [`abort`](modules/arch.arm64.libc.stdlib.h.md#abort) function in `arch/arm64/libc/stdlib.h`
+- [`abort`](modules/arch.common.libc.stdlib.h.md#abort) function in `arch/common/libc/stdlib.h`
 - [`abort_reconcile`](modules/tools.update_sources.py.md#abort_reconcile) function in `tools.update_sources`
 - [`ABOUT_NAME`](modules/progs.settings.settings.c.md#about_name) macro in `progs/settings/settings.c`
-- [`abs`](modules/arch.arm64.libc.stdlib.h.md#abs) function in `arch/arm64/libc/stdlib.h`
-- [`ABS_RANGE`](modules/arch.arm64.devices.c.md#abs_range) macro in `arch/arm64/devices.c`
+- [`abs`](modules/arch.common.libc.stdlib.h.md#abs) function in `arch/common/libc/stdlib.h`
+- [`ABS_RANGE`](modules/arch.common.devices.c.md#abs_range) macro in `arch/common/devices.c`
 - [`absolute_url`](modules/progs.micropython.variants.minios.lib.mip.py.md#absolute_url) function in `progs.micropython.variants.minios.lib.mip`
 - [`ACPI_BOOT_ARCH_8042`](modules/headers.acpi.h.md#acpi_boot_arch_8042) macro in `headers/acpi.h`
 - [`acpi_checksum`](modules/headers.acpi.h.md#acpi_checksum) function in `headers/acpi.h`
@@ -249,7 +249,7 @@
 - [`ACPI_PORT_MAX`](modules/kernel.acpi_hw.c.md#acpi_port_max) macro in `kernel/acpi_hw.c`
 - [`acpi_poweroff`](modules/headers.acpi_hw.h.md#acpi_poweroff) function in `headers/acpi_hw.h`
 - [`acpi_poweroff`](modules/kernel.acpi_hw.c.md#acpi_poweroff) function in `kernel/acpi_hw.c`
-- [`acpi_report`](modules/arch.arm64.process.c.md#acpi_report) function in `arch/arm64/process.c`
+- [`acpi_report`](modules/arch.common.process.c.md#acpi_report) function in `arch/common/process.c`
 - [`acpi_report`](modules/headers.acpi_hw.h.md#acpi_report) function in `headers/acpi_hw.h`
 - [`acpi_report`](modules/kernel.acpi_hw.c.md#acpi_report) function in `kernel/acpi_hw.c`
 - [`acpi_reset`](modules/headers.acpi_hw.h.md#acpi_reset) function in `headers/acpi_hw.h`
@@ -392,27 +392,27 @@
 - [`AHCI_FIS_TYPE_H2D`](modules/drivers.ahci.c.md#ahci_fis_type_h2d) macro in `drivers/ahci.c`
 - [`AHCI_GHC_AE`](modules/drivers.ahci.c.md#ahci_ghc_ae) macro in `drivers/ahci.c`
 - [`AHCI_GHC_IE`](modules/drivers.ahci.c.md#ahci_ghc_ie) macro in `drivers/ahci.c`
-- [`ahci_init`](modules/arch.arm64.absent.c.md#ahci_init) function in `arch/arm64/absent.c`
+- [`ahci_init`](modules/arch.common.absent.c.md#ahci_init) function in `arch/common/absent.c`
 - [`ahci_init`](modules/drivers.ahci.c.md#ahci_init) function in `drivers/ahci.c`
 - [`ahci_init`](modules/headers.drivers.ahci.h.md#ahci_init) function in `headers/drivers/ahci.h`
 - [`AHCI_IS_TFES`](modules/drivers.ahci.c.md#ahci_is_tfes) macro in `drivers/ahci.c`
 - [`AHCI_LBA48_LIMIT`](modules/drivers.ahci.c.md#ahci_lba48_limit) macro in `drivers/ahci.c`
 - [`AHCI_MAX_PORTS`](modules/drivers.ahci.c.md#ahci_max_ports) macro in `drivers/ahci.c`
 - [`AHCI_MAX_SECTORS`](modules/drivers.ahci.c.md#ahci_max_sectors) macro in `drivers/ahci.c`
-- [`ahci_note`](modules/arch.arm64.absent.c.md#ahci_note) function in `arch/arm64/absent.c`
+- [`ahci_note`](modules/arch.common.absent.c.md#ahci_note) function in `arch/common/absent.c`
 - [`ahci_note`](modules/drivers.ahci.c.md#ahci_note) function in `drivers/ahci.c`
 - [`ahci_note`](modules/headers.drivers.ahci.h.md#ahci_note) function in `headers/drivers/ahci.h`
-- [`ahci_port`](modules/arch.arm64.absent.c.md#ahci_port) function in `arch/arm64/absent.c`
+- [`ahci_port`](modules/arch.common.absent.c.md#ahci_port) function in `arch/common/absent.c`
 - [`ahci_port`](modules/drivers.ahci.c.md#ahci_port) function in `drivers/ahci.c`
 - [`ahci_port`](modules/headers.drivers.ahci.h.md#ahci_port) function in `headers/drivers/ahci.h`
 - [`AHCI_PORT_BASE`](modules/drivers.ahci.c.md#ahci_port_base) macro in `drivers/ahci.c`
 - [`AHCI_PORT_STRIDE`](modules/drivers.ahci.c.md#ahci_port_stride) macro in `drivers/ahci.c`
-- [`ahci_ports_implemented`](modules/arch.arm64.absent.c.md#ahci_ports_implemented) function in `arch/arm64/absent.c`
+- [`ahci_ports_implemented`](modules/arch.common.absent.c.md#ahci_ports_implemented) function in `arch/common/absent.c`
 - [`ahci_ports_implemented`](modules/drivers.ahci.c.md#ahci_ports_implemented) function in `drivers/ahci.c`
 - [`ahci_ports_implemented`](modules/headers.drivers.ahci.h.md#ahci_ports_implemented) function in `headers/drivers/ahci.h`
 - [`AHCI_PRD_BYTES`](modules/drivers.ahci.c.md#ahci_prd_bytes) macro in `drivers/ahci.c`
 - [`AHCI_PRD_DBC_MASK`](modules/drivers.ahci.c.md#ahci_prd_dbc_mask) macro in `drivers/ahci.c`
-- [`ahci_present`](modules/arch.arm64.absent.c.md#ahci_present) function in `arch/arm64/absent.c`
+- [`ahci_present`](modules/arch.common.absent.c.md#ahci_present) function in `arch/common/absent.c`
 - [`ahci_present`](modules/drivers.ahci.c.md#ahci_present) function in `drivers/ahci.c`
 - [`ahci_present`](modules/headers.drivers.ahci.h.md#ahci_present) function in `headers/drivers/ahci.h`
 - [`AHCI_PX_CI`](modules/drivers.ahci.c.md#ahci_px_ci) macro in `drivers/ahci.c`
@@ -428,7 +428,7 @@
 - [`AHCI_PX_SIG`](modules/drivers.ahci.c.md#ahci_px_sig) macro in `drivers/ahci.c`
 - [`AHCI_PX_SSTS`](modules/drivers.ahci.c.md#ahci_px_ssts) macro in `drivers/ahci.c`
 - [`AHCI_PX_TFD`](modules/drivers.ahci.c.md#ahci_px_tfd) macro in `drivers/ahci.c`
-- [`ahci_read_sectors`](modules/arch.arm64.absent.c.md#ahci_read_sectors) function in `arch/arm64/absent.c`
+- [`ahci_read_sectors`](modules/arch.common.absent.c.md#ahci_read_sectors) function in `arch/common/absent.c`
 - [`ahci_read_sectors`](modules/drivers.ahci.c.md#ahci_read_sectors) function in `drivers/ahci.c`
 - [`ahci_read_sectors`](modules/headers.drivers.ahci.h.md#ahci_read_sectors) function in `headers/drivers/ahci.h`
 - [`AHCI_REG_BOHC`](modules/drivers.ahci.c.md#ahci_reg_bohc) macro in `drivers/ahci.c`
@@ -438,13 +438,13 @@
 - [`AHCI_REG_IS`](modules/drivers.ahci.c.md#ahci_reg_is) macro in `drivers/ahci.c`
 - [`AHCI_REG_PI`](modules/drivers.ahci.c.md#ahci_reg_pi) macro in `drivers/ahci.c`
 - [`AHCI_REG_VS`](modules/drivers.ahci.c.md#ahci_reg_vs) macro in `drivers/ahci.c`
-- [`ahci_register_device`](modules/arch.arm64.absent.c.md#ahci_register_device) function in `arch/arm64/absent.c`
+- [`ahci_register_device`](modules/arch.common.absent.c.md#ahci_register_device) function in `arch/common/absent.c`
 - [`ahci_register_device`](modules/drivers.ahci.c.md#ahci_register_device) function in `drivers/ahci.c`
 - [`ahci_register_device`](modules/headers.drivers.ahci.h.md#ahci_register_device) function in `headers/drivers/ahci.h`
 - [`AHCI_SCTL_DET_COMRESET`](modules/drivers.ahci.c.md#ahci_sctl_det_comreset) macro in `drivers/ahci.c`
 - [`AHCI_SCTL_DET_MASK`](modules/drivers.ahci.c.md#ahci_sctl_det_mask) macro in `drivers/ahci.c`
 - [`AHCI_SECTOR`](modules/drivers.ahci.c.md#ahci_sector) macro in `drivers/ahci.c`
-- [`ahci_sectors`](modules/arch.arm64.absent.c.md#ahci_sectors) function in `arch/arm64/absent.c`
+- [`ahci_sectors`](modules/arch.common.absent.c.md#ahci_sectors) function in `arch/common/absent.c`
 - [`ahci_sectors`](modules/drivers.ahci.c.md#ahci_sectors) function in `drivers/ahci.c`
 - [`ahci_sectors`](modules/headers.drivers.ahci.h.md#ahci_sectors) function in `headers/drivers/ahci.h`
 - [`AHCI_SIG_ATA`](modules/drivers.ahci.c.md#ahci_sig_ata) macro in `drivers/ahci.c`
@@ -464,13 +464,15 @@
 - [`AHCI_TMO_ENGINE_MS`](modules/drivers.ahci.c.md#ahci_tmo_engine_ms) macro in `drivers/ahci.c`
 - [`AHCI_TMO_HANDOFF_MS`](modules/drivers.ahci.c.md#ahci_tmo_handoff_ms) macro in `drivers/ahci.c`
 - [`AHCI_TMO_LINK_MS`](modules/drivers.ahci.c.md#ahci_tmo_link_ms) macro in `drivers/ahci.c`
-- [`ahci_version`](modules/arch.arm64.absent.c.md#ahci_version) function in `arch/arm64/absent.c`
+- [`ahci_version`](modules/arch.common.absent.c.md#ahci_version) function in `arch/common/absent.c`
 - [`ahci_version`](modules/drivers.ahci.c.md#ahci_version) function in `drivers/ahci.c`
 - [`ahci_version`](modules/headers.drivers.ahci.h.md#ahci_version) function in `headers/drivers/ahci.h`
-- [`ahci_write_sectors`](modules/arch.arm64.absent.c.md#ahci_write_sectors) function in `arch/arm64/absent.c`
+- [`ahci_write_sectors`](modules/arch.common.absent.c.md#ahci_write_sectors) function in `arch/common/absent.c`
 - [`ahci_write_sectors`](modules/drivers.ahci.c.md#ahci_write_sectors) function in `drivers/ahci.c`
 - [`ahci_write_sectors`](modules/headers.drivers.ahci.h.md#ahci_write_sectors) function in `headers/drivers/ahci.h`
 - [`ahead_behind`](modules/tools.update_sources.py.md#ahead_behind) function in `tools.update_sources`
+- [`ALIAS_BASE`](modules/arch.riscv64.platform.c.md#alias_base) macro in `arch/riscv64/platform.c`
+- [`ALIAS_BYTES`](modules/arch.riscv64.platform.c.md#alias_bytes) macro in `arch/riscv64/platform.c`
 - [`alias_pattern`](modules/tools.check_syscall_sanitize.py.md#config-alias_pattern) attribute of `Config` in `tools.check_syscall_sanitize`
 - [`ALIGN_UP`](modules/headers.kernel.h.md#align_up) macro in `headers/kernel.h`
 - [`ALL_ONES`](modules/drivers.intel_nic.c.md#all_ones) macro in `drivers/intel_nic.c`
@@ -587,57 +589,76 @@
 - [`APSSE_SEED`](modules/progs.src.apsse.c.md#apsse_seed) macro in `progs/src/apsse.c`
 - [`APSSE_THREADS`](modules/progs.src.apsse.c.md#apsse_threads) macro in `progs/src/apsse.c`
 - [`arch_copy_bytes`](modules/headers.arch.arm64.platform.h.md#arch_copy_bytes) function in `headers/arch/arm64/platform.h`
+- [`arch_copy_bytes`](modules/headers.arch.riscv64.platform.h.md#arch_copy_bytes) function in `headers/arch/riscv64/platform.h`
 - [`arch_copy_bytes`](modules/headers.arch.x86.platform.h.md#arch_copy_bytes) function in `headers/arch/x86/platform.h`
 - [`arch_cpu_nop`](modules/headers.arch.arm64.cpu_ops.h.md#arch_cpu_nop) function in `headers/arch/arm64/cpu_ops.h`
+- [`arch_cpu_nop`](modules/headers.arch.riscv64.cpu_ops.h.md#arch_cpu_nop) function in `headers/arch/riscv64/cpu_ops.h`
 - [`arch_cpu_nop`](modules/headers.arch.x86.cpu_ops.h.md#arch_cpu_nop) function in `headers/arch/x86/cpu_ops.h`
 - [`arch_cpu_relax`](modules/headers.arch.arm64.cpu_ops.h.md#arch_cpu_relax) function in `headers/arch/arm64/cpu_ops.h`
+- [`arch_cpu_relax`](modules/headers.arch.riscv64.cpu_ops.h.md#arch_cpu_relax) function in `headers/arch/riscv64/cpu_ops.h`
 - [`arch_cycle_counter`](modules/headers.arch.arm64.cpu_ops.h.md#arch_cycle_counter) function in `headers/arch/arm64/cpu_ops.h`
+- [`arch_cycle_counter`](modules/headers.arch.riscv64.cpu_ops.h.md#arch_cycle_counter) function in `headers/arch/riscv64/cpu_ops.h`
 - [`arch_cycle_counter`](modules/headers.arch.x86.cpu_ops.h.md#arch_cycle_counter) function in `headers/arch/x86/cpu_ops.h`
-- [`arch_fill_quads`](modules/headers.arch.arm64.platform.h.md#arch_fill_quads) function in `headers/arch/arm64/platform.h`
+- [`arch_fill_quads`](modules/headers.arch.common.platform.h.md#arch_fill_quads) function in `headers/arch/common/platform.h`
 - [`arch_fill_quads`](modules/headers.arch.x86.platform.h.md#arch_fill_quads) function in `headers/arch/x86/platform.h`
 - [`arch_fpu_restore`](modules/headers.arch.x86.cpu_ops.h.md#arch_fpu_restore) function in `headers/arch/x86/cpu_ops.h`
 - [`arch_fpu_save`](modules/headers.arch.x86.cpu_ops.h.md#arch_fpu_save) function in `headers/arch/x86/cpu_ops.h`
 - [`arch_halt`](modules/headers.arch.arm64.cpu_ops.h.md#arch_halt) function in `headers/arch/arm64/cpu_ops.h`
+- [`arch_halt`](modules/headers.arch.riscv64.cpu_ops.h.md#arch_halt) function in `headers/arch/riscv64/cpu_ops.h`
 - [`arch_halt`](modules/headers.arch.x86.cpu_ops.h.md#arch_halt) function in `headers/arch/x86/cpu_ops.h`
-- [`ARCH_HEAP_BASE`](modules/headers.arch.arm64.platform.h.md#arch_heap_base) macro in `headers/arch/arm64/platform.h`
+- [`ARCH_HEAP_BASE`](modules/headers.arch.common.platform.h.md#arch_heap_base) macro in `headers/arch/common/platform.h`
 - [`ARCH_HEAP_BASE`](modules/headers.arch.x86.platform.h.md#arch_heap_base) macro in `headers/arch/x86/platform.h`
 - [`arch_irq_disable`](modules/headers.arch.arm64.cpu_ops.h.md#arch_irq_disable) function in `headers/arch/arm64/cpu_ops.h`
+- [`arch_irq_disable`](modules/headers.arch.riscv64.cpu_ops.h.md#arch_irq_disable) function in `headers/arch/riscv64/cpu_ops.h`
 - [`arch_irq_disable`](modules/headers.arch.x86.cpu_ops.h.md#arch_irq_disable) function in `headers/arch/x86/cpu_ops.h`
 - [`arch_irq_enable`](modules/headers.arch.arm64.cpu_ops.h.md#arch_irq_enable) function in `headers/arch/arm64/cpu_ops.h`
+- [`arch_irq_enable`](modules/headers.arch.riscv64.cpu_ops.h.md#arch_irq_enable) function in `headers/arch/riscv64/cpu_ops.h`
 - [`arch_irq_enable`](modules/headers.arch.x86.cpu_ops.h.md#arch_irq_enable) function in `headers/arch/x86/cpu_ops.h`
+- [`arch_irq_enable_halt`](modules/headers.arch.x86.cpu_ops.h.md#arch_irq_enable_halt) function in `headers/arch/x86/cpu_ops.h`
 - [`arch_irq_restore`](modules/headers.arch.arm64.cpu_ops.h.md#arch_irq_restore) function in `headers/arch/arm64/cpu_ops.h`
+- [`arch_irq_restore`](modules/headers.arch.riscv64.cpu_ops.h.md#arch_irq_restore) function in `headers/arch/riscv64/cpu_ops.h`
 - [`arch_irq_restore`](modules/headers.arch.x86.cpu_ops.h.md#arch_irq_restore) function in `headers/arch/x86/cpu_ops.h`
 - [`arch_irq_save`](modules/headers.arch.arm64.cpu_ops.h.md#arch_irq_save) function in `headers/arch/arm64/cpu_ops.h`
+- [`arch_irq_save`](modules/headers.arch.riscv64.cpu_ops.h.md#arch_irq_save) function in `headers/arch/riscv64/cpu_ops.h`
 - [`arch_irq_save`](modules/headers.arch.x86.cpu_ops.h.md#arch_irq_save) function in `headers/arch/x86/cpu_ops.h`
 - [`arch_mem_fence`](modules/headers.arch.x86.mmu_ops.h.md#arch_mem_fence) function in `headers/arch/x86/mmu_ops.h`
 - [`arch_mmu_root`](modules/headers.arch.x86.mmu_ops.h.md#arch_mmu_root) function in `headers/arch/x86/mmu_ops.h`
 - [`arch_mmu_set_root`](modules/headers.arch.x86.mmu_ops.h.md#arch_mmu_set_root) function in `headers/arch/x86/mmu_ops.h`
 - [`ARCH_NAME`](modules/headers.arch.arm64.platform.h.md#arch_name) macro in `headers/arch/arm64/platform.h`
+- [`ARCH_NAME`](modules/headers.arch.riscv64.platform.h.md#arch_name) macro in `headers/arch/riscv64/platform.h`
 - [`ARCH_NAME`](modules/headers.arch.x86.platform.h.md#arch_name) macro in `headers/arch/x86/platform.h`
-- [`arch_palette_read`](modules/headers.arch.arm64.platform.h.md#arch_palette_read) function in `headers/arch/arm64/platform.h`
+- [`arch_palette_read`](modules/headers.arch.common.platform.h.md#arch_palette_read) function in `headers/arch/common/platform.h`
 - [`arch_palette_read`](modules/headers.arch.x86.platform.h.md#arch_palette_read) function in `headers/arch/x86/platform.h`
-- [`arch_palette_write`](modules/headers.arch.arm64.platform.h.md#arch_palette_write) function in `headers/arch/arm64/platform.h`
+- [`arch_palette_write`](modules/headers.arch.common.platform.h.md#arch_palette_write) function in `headers/arch/common/platform.h`
 - [`arch_palette_write`](modules/headers.arch.x86.platform.h.md#arch_palette_write) function in `headers/arch/x86/platform.h`
 - [`arch_percpu_self`](modules/headers.arch.arm64.cpu_ops.h.md#arch_percpu_self) function in `headers/arch/arm64/cpu_ops.h`
+- [`arch_percpu_self`](modules/headers.arch.riscv64.cpu_ops.h.md#arch_percpu_self) function in `headers/arch/riscv64/cpu_ops.h`
 - [`arch_percpu_self`](modules/headers.arch.x86.cpu_ops.h.md#arch_percpu_self) function in `headers/arch/x86/cpu_ops.h`
+- [`arch_proc_maps`](modules/arch.common.task.c.md#arch_proc_maps) function in `arch/common/task.c`
+- [`arch_proc_maps`](modules/headers.procfs.h.md#arch_proc_maps) function in `headers/procfs.h`
+- [`arch_proc_maps`](modules/kernel.sched.c.md#arch_proc_maps) function in `kernel/sched.c`
 - [`arch_program_counter`](modules/headers.arch.arm64.cpu_ops.h.md#arch_program_counter) function in `headers/arch/arm64/cpu_ops.h`
+- [`arch_program_counter`](modules/headers.arch.riscv64.cpu_ops.h.md#arch_program_counter) function in `headers/arch/riscv64/cpu_ops.h`
 - [`arch_program_counter`](modules/headers.arch.x86.cpu_ops.h.md#arch_program_counter) function in `headers/arch/x86/cpu_ops.h`
-- [`arch_ram_top`](modules/arch.arm64.platform.c.md#arch_ram_top) function in `arch/arm64/platform.c`
-- [`arch_ram_top`](modules/headers.arch.arm64.platform.h.md#arch_ram_top) function in `headers/arch/arm64/platform.h`
+- [`arch_ram_top`](modules/arch.common.memory.c.md#arch_ram_top) function in `arch/common/memory.c`
+- [`arch_ram_top`](modules/headers.arch.common.platform.h.md#arch_ram_top) function in `headers/arch/common/platform.h`
 - [`arch_ram_top`](modules/headers.arch.x86.platform.h.md#arch_ram_top) function in `headers/arch/x86/platform.h`
+- [`ARCH_SSTATUS_SIE`](modules/headers.arch.riscv64.cpu_ops.h.md#arch_sstatus_sie) macro in `headers/arch/riscv64/cpu_ops.h`
 - [`arch_stack_pointer`](modules/headers.arch.arm64.cpu_ops.h.md#arch_stack_pointer) function in `headers/arch/arm64/cpu_ops.h`
+- [`arch_stack_pointer`](modules/headers.arch.riscv64.cpu_ops.h.md#arch_stack_pointer) function in `headers/arch/riscv64/cpu_ops.h`
 - [`arch_stack_pointer`](modules/headers.arch.x86.cpu_ops.h.md#arch_stack_pointer) function in `headers/arch/x86/cpu_ops.h`
-- [`ARCH_TEXT_BASE`](modules/headers.arch.arm64.platform.h.md#arch_text_base) macro in `headers/arch/arm64/platform.h`
+- [`ARCH_TEXT_BASE`](modules/headers.arch.common.platform.h.md#arch_text_base) macro in `headers/arch/common/platform.h`
 - [`ARCH_TEXT_BASE`](modules/headers.arch.x86.platform.h.md#arch_text_base) macro in `headers/arch/x86/platform.h`
-- [`ARCH_TEXT_CELLS`](modules/headers.arch.arm64.platform.h.md#arch_text_cells) macro in `headers/arch/arm64/platform.h`
-- [`arch_text_cursor_move`](modules/headers.arch.arm64.platform.h.md#arch_text_cursor_move) function in `headers/arch/arm64/platform.h`
+- [`ARCH_TEXT_CELLS`](modules/headers.arch.common.platform.h.md#arch_text_cells) macro in `headers/arch/common/platform.h`
+- [`arch_text_cursor_move`](modules/headers.arch.common.platform.h.md#arch_text_cursor_move) function in `headers/arch/common/platform.h`
 - [`arch_text_cursor_move`](modules/headers.arch.x86.platform.h.md#arch_text_cursor_move) function in `headers/arch/x86/platform.h`
-- [`arch_text_cursor_show`](modules/headers.arch.arm64.platform.h.md#arch_text_cursor_show) function in `headers/arch/arm64/platform.h`
+- [`arch_text_cursor_show`](modules/headers.arch.common.platform.h.md#arch_text_cursor_show) function in `headers/arch/common/platform.h`
 - [`arch_text_cursor_show`](modules/headers.arch.x86.platform.h.md#arch_text_cursor_show) function in `headers/arch/x86/platform.h`
 - [`arch_tlb_flush_all`](modules/headers.arch.x86.mmu_ops.h.md#arch_tlb_flush_all) function in `headers/arch/x86/mmu_ops.h`
 - [`arch_tlb_flush_page`](modules/headers.arch.x86.mmu_ops.h.md#arch_tlb_flush_page) function in `headers/arch/x86/mmu_ops.h`
-- [`arch_wait`](modules/arch.arm64.task.c.md#arch_wait) function in `arch/arm64/task.c`
+- [`arch_wait`](modules/arch.common.task.c.md#arch_wait) function in `arch/common/task.c`
 - [`arch_wait`](modules/headers.arch.arm64.cpu_ops.h.md#arch_wait) function in `headers/arch/arm64/cpu_ops.h`
+- [`arch_wait`](modules/headers.arch.riscv64.cpu_ops.h.md#arch_wait) function in `headers/arch/riscv64/cpu_ops.h`
 - [`arch_wait`](modules/headers.arch.x86.cpu_ops.h.md#arch_wait) function in `headers/arch/x86/cpu_ops.h`
 - [`areas`](modules/progs.doomedit.doomedit.c.md#areas) function in `progs/doomedit/doomedit.c`
 - [`arena_align_up`](modules/headers.arena.h.md#arena_align_up) function in `headers/arena.h`
@@ -652,188 +673,14 @@
 - [`arena_rewind`](modules/headers.arena.h.md#arena_rewind) function in `headers/arena.h`
 - [`arena_used`](modules/headers.arena.h.md#arena_used) function in `headers/arena.h`
 - [`arguments`](modules/progs.freedomui.ps2_keymap.h.md#arguments) function in `progs/freedomui/ps2_keymap.h`
-- [`ARGV_BYTES_MAX`](modules/arch.arm64.user.c.md#argv_bytes_max) macro in `arch/arm64/user.c`
-- [`ARGV_COUNT_MAX`](modules/arch.arm64.user.c.md#argv_count_max) macro in `arch/arm64/user.c`
+- [`ARGV_BYTES_MAX`](modules/arch.common.user.c.md#argv_bytes_max) macro in `arch/common/user.c`
+- [`ARGV_COUNT_MAX`](modules/arch.common.user.c.md#argv_count_max) macro in `arch/common/user.c`
 - [`arity`](modules/progs.lisp.lisp.c.md#arity) function in `progs/lisp/lisp.c`
-- [`arm64_alive`](modules/arch.arm64.task.c.md#arm64_alive) function in `arch/arm64/task.c`
-- [`arm64_alive`](modules/arch.arm64.task.h.md#arm64_alive) function in `arch/arm64/task.h`
-- [`arm64_check_interrupt`](modules/arch.arm64.task.c.md#arm64_check_interrupt) function in `arch/arm64/task.c`
-- [`arm64_check_interrupt`](modules/arch.arm64.user.h.md#arm64_check_interrupt) function in `arch/arm64/user.h`
-- [`arm64_clear_tid`](modules/arch.arm64.clone.c.md#arm64_clear_tid) function in `arch/arm64/clone.c`
-- [`arm64_clear_tid`](modules/arch.arm64.user.h.md#arm64_clear_tid) function in `arch/arm64/user.h`
-- [`arm64_clone`](modules/arch.arm64.clone.c.md#arm64_clone) function in `arch/arm64/clone.c`
-- [`arm64_clone`](modules/arch.arm64.user.h.md#arm64_clone) function in `arch/arm64/user.h`
-- [`arm64_cwd_changed`](modules/arch.arm64.task.c.md#arm64_cwd_changed) function in `arch/arm64/task.c`
-- [`arm64_cwd_changed`](modules/arch.arm64.user.h.md#arm64_cwd_changed) function in `arch/arm64/user.h`
-- [`arm64_desktop_turn`](modules/arch.arm64.task.c.md#arm64_desktop_turn) function in `arch/arm64/task.c`
-- [`arm64_desktop_turn`](modules/arch.arm64.user.h.md#arm64_desktop_turn) function in `arch/arm64/user.h`
-- [`arm64_display_init`](modules/arch.arm64.arm64.h.md#arm64_display_init) function in `arch/arm64/arm64.h`
-- [`arm64_display_init`](modules/arch.arm64.devices.c.md#arm64_display_init) function in `arch/arm64/devices.c`
-- [`arm64_end_group`](modules/arch.arm64.task.c.md#arm64_end_group) function in `arch/arm64/task.c`
-- [`arm64_end_group`](modules/arch.arm64.task.h.md#arm64_end_group) function in `arch/arm64/task.h`
-- [`arm64_entropy`](modules/arch.arm64.arm64.h.md#arm64_entropy) function in `arch/arm64/arm64.h`
-- [`arm64_entropy`](modules/arch.arm64.devices.c.md#arm64_entropy) function in `arch/arm64/devices.c`
-- [`arm64_entry_level`](modules/arch.arm64.arm64.h.md#arm64_entry_level) variable in `arch/arm64/arm64.h`
-- [`arm64_exe_path`](modules/arch.arm64.clone.c.md#arm64_exe_path) function in `arch/arm64/clone.c`
-- [`arm64_exe_path`](modules/arch.arm64.user.h.md#arm64_exe_path) function in `arch/arm64/user.h`
-- [`arm64_exec`](modules/arch.arm64.clone.c.md#arm64_exec) function in `arch/arm64/clone.c`
-- [`arm64_exec`](modules/arch.arm64.user.h.md#arm64_exec) function in `arch/arm64/user.h`
-- [`arm64_fault`](modules/arch.arm64.platform.c.md#arm64_fault) function in `arch/arm64/platform.c`
-- [`arm64_fdt`](modules/arch.arm64.arm64.h.md#arm64_fdt) variable in `arch/arm64/arm64.h`
-- [`arm64_files_drop`](modules/arch.arm64.linux_sys.c.md#arm64_files_drop) function in `arch/arm64/linux_sys.c`
-- [`arm64_files_drop`](modules/arch.arm64.user.h.md#arm64_files_drop) function in `arch/arm64/user.h`
-- [`arm64_files_exec`](modules/arch.arm64.linux_sys.c.md#arm64_files_exec) function in `arch/arm64/linux_sys.c`
-- [`arm64_files_exec`](modules/arch.arm64.user.h.md#arm64_files_exec) function in `arch/arm64/user.h`
-- [`arm64_files_fork`](modules/arch.arm64.linux_sys.c.md#arm64_files_fork) function in `arch/arm64/linux_sys.c`
-- [`arm64_files_fork`](modules/arch.arm64.user.h.md#arm64_files_fork) function in `arch/arm64/user.h`
-- [`arm64_files_new`](modules/arch.arm64.linux_sys.c.md#arm64_files_new) function in `arch/arm64/linux_sys.c`
-- [`arm64_files_new`](modules/arch.arm64.user.h.md#arm64_files_new) function in `arch/arm64/user.h`
-- [`arm64_files_share`](modules/arch.arm64.linux_sys.c.md#arm64_files_share) function in `arch/arm64/linux_sys.c`
-- [`arm64_files_share`](modules/arch.arm64.user.h.md#arm64_files_share) function in `arch/arm64/user.h`
 - [`ARM64_FP_BYTES`](modules/headers.arch.arm64.regs.h.md#arm64_fp_bytes) macro in `headers/arch/arm64/regs.h`
 - [`ARM64_FRAME_BYTES`](modules/headers.arch.arm64.regs.h.md#arm64_frame_bytes) macro in `headers/arch/arm64/regs.h`
-- [`arm64_frame_t`](modules/arch.arm64.arm64.h.md#arm64_frame_t) struct in `arch/arm64/arm64.h`
-- [`arm64_futex`](modules/arch.arm64.clone.c.md#arm64_futex) function in `arch/arm64/clone.c`
-- [`arm64_futex`](modules/arch.arm64.user.h.md#arm64_futex) function in `arch/arm64/user.h`
-- [`arm64_futex_wake`](modules/arch.arm64.task.c.md#arm64_futex_wake) function in `arch/arm64/task.c`
-- [`arm64_futex_wake`](modules/arch.arm64.task.h.md#arm64_futex_wake) function in `arch/arm64/task.h`
-- [`arm64_graphics_claim`](modules/arch.arm64.task.c.md#arm64_graphics_claim) function in `arch/arm64/task.c`
-- [`arm64_graphics_claim`](modules/arch.arm64.user.h.md#arm64_graphics_claim) function in `arch/arm64/user.h`
-- [`arm64_graphics_mine`](modules/arch.arm64.task.c.md#arm64_graphics_mine) function in `arch/arm64/task.c`
-- [`arm64_graphics_release`](modules/arch.arm64.task.c.md#arm64_graphics_release) function in `arch/arm64/task.c`
-- [`arm64_graphics_release`](modules/arch.arm64.user.h.md#arm64_graphics_release) function in `arch/arm64/user.h`
-- [`arm64_group_others`](modules/arch.arm64.task.c.md#arm64_group_others) function in `arch/arm64/task.c`
-- [`arm64_group_others`](modules/arch.arm64.task.h.md#arm64_group_others) function in `arch/arm64/task.h`
-- [`arm64_group_pid`](modules/arch.arm64.clone.c.md#arm64_group_pid) function in `arch/arm64/clone.c`
-- [`arm64_group_pid`](modules/arch.arm64.user.h.md#arm64_group_pid) function in `arch/arm64/user.h`
-- [`arm64_heap_start`](modules/headers.arch.arm64.platform.h.md#arm64_heap_start) variable in `headers/arch/arm64/platform.h`
 - [`ARM64_IMAGE_FLAGS`](modules/headers.arch.arm64.regs.h.md#arm64_image_flags) macro in `headers/arch/arm64/regs.h`
 - [`ARM64_IMAGE_MAGIC`](modules/headers.arch.arm64.regs.h.md#arm64_image_magic) macro in `headers/arch/arm64/regs.h`
-- [`arm64_image_start`](modules/arch.arm64.platform.c.md#arm64_image_start) variable in `arch/arm64/platform.c`
-- [`arm64_input_init`](modules/arch.arm64.arm64.h.md#arm64_input_init) function in `arch/arm64/arm64.h`
-- [`arm64_input_init`](modules/arch.arm64.devices.c.md#arm64_input_init) function in `arch/arm64/devices.c`
-- [`arm64_input_poll`](modules/arch.arm64.arm64.h.md#arm64_input_poll) function in `arch/arm64/arm64.h`
-- [`arm64_input_poll`](modules/arch.arm64.devices.c.md#arm64_input_poll) function in `arch/arm64/devices.c`
-- [`arm64_irq`](modules/arch.arm64.arm64.h.md#arm64_irq) function in `arch/arm64/arm64.h`
-- [`arm64_irq`](modules/arch.arm64.platform.c.md#arm64_irq) function in `arch/arm64/platform.c`
-- [`arm64_kill`](modules/arch.arm64.clone.c.md#arm64_kill) function in `arch/arm64/clone.c`
-- [`arm64_kill`](modules/arch.arm64.user.h.md#arm64_kill) function in `arch/arm64/user.h`
-- [`arm64_main`](modules/arch.arm64.main.c.md#arm64_main) function in `arch/arm64/main.c`
-- [`arm64_memory_init`](modules/arch.arm64.arm64.h.md#arm64_memory_init) function in `arch/arm64/arm64.h`
-- [`arm64_memory_init`](modules/arch.arm64.platform.c.md#arm64_memory_init) function in `arch/arm64/platform.c`
-- [`arm64_mmu_on`](modules/arch.arm64.arm64.h.md#arm64_mmu_on) function in `arch/arm64/arm64.h`
-- [`arm64_mmu_on`](modules/arch.arm64.start.S.md#arm64_mmu_on) function in `arch/arm64/start.S`
-- [`arm64_parent_pid`](modules/arch.arm64.clone.c.md#arm64_parent_pid) function in `arch/arm64/clone.c`
-- [`arm64_parent_pid`](modules/arch.arm64.user.h.md#arm64_parent_pid) function in `arch/arm64/user.h`
-- [`arm64_program_begin`](modules/arch.arm64.clone.c.md#arm64_program_begin) function in `arch/arm64/clone.c`
-- [`arm64_program_begin`](modules/arch.arm64.user.h.md#arm64_program_begin) function in `arch/arm64/user.h`
-- [`arm64_program_end`](modules/arch.arm64.task.c.md#arm64_program_end) function in `arch/arm64/task.c`
-- [`arm64_program_end`](modules/arch.arm64.user.h.md#arm64_program_end) function in `arch/arm64/user.h`
-- [`arm64_psci`](modules/arch.arm64.arm64.h.md#arm64_psci) function in `arch/arm64/arm64.h`
-- [`arm64_psci`](modules/arch.arm64.platform.c.md#arm64_psci) function in `arch/arm64/platform.c`
-- [`arm64_ram_bytes`](modules/arch.arm64.arm64.h.md#arm64_ram_bytes) function in `arch/arm64/arm64.h`
-- [`arm64_ram_bytes`](modules/arch.arm64.platform.c.md#arm64_ram_bytes) function in `arch/arm64/platform.c`
-- [`arm64_ramdisk`](modules/arch.arm64.main.c.md#arm64_ramdisk) variable in `arch/arm64/main.c`
-- [`arm64_ramdisk`](modules/arch.arm64.ramdisk.S.md#arm64_ramdisk) function in `arch/arm64/ramdisk.S`
-- [`arm64_ramdisk_end`](modules/arch.arm64.ramdisk.S.md#arm64_ramdisk_end) function in `arch/arm64/ramdisk.S`
-- [`arm64_reap`](modules/arch.arm64.task.c.md#arm64_reap) function in `arch/arm64/task.c`
-- [`arm64_reap`](modules/arch.arm64.task.h.md#arm64_reap) function in `arch/arm64/task.h`
-- [`arm64_slot_cancel`](modules/arch.arm64.task.c.md#arm64_slot_cancel) function in `arch/arm64/task.c`
-- [`arm64_slot_cancel`](modules/arch.arm64.task.h.md#arm64_slot_cancel) function in `arch/arm64/task.h`
-- [`arm64_slot_new`](modules/arch.arm64.task.c.md#arm64_slot_new) function in `arch/arm64/task.c`
-- [`arm64_slot_new`](modules/arch.arm64.task.h.md#arm64_slot_new) function in `arch/arm64/task.h`
-- [`arm64_slot_start`](modules/arch.arm64.task.c.md#arm64_slot_start) function in `arch/arm64/task.c`
-- [`arm64_slot_start`](modules/arch.arm64.task.h.md#arm64_slot_start) function in `arch/arm64/task.h`
-- [`arm64_space_current`](modules/arch.arm64.user.c.md#arm64_space_current) function in `arch/arm64/user.c`
-- [`arm64_space_current`](modules/arch.arm64.user.h.md#arm64_space_current) function in `arch/arm64/user.h`
-- [`arm64_space_delete`](modules/arch.arm64.user.c.md#arm64_space_delete) function in `arch/arm64/user.c`
-- [`arm64_space_delete`](modules/arch.arm64.user.h.md#arm64_space_delete) function in `arch/arm64/user.h`
-- [`arm64_space_empty_shell`](modules/arch.arm64.user.c.md#arm64_space_empty_shell) function in `arch/arm64/user.c`
-- [`arm64_space_empty_shell`](modules/arch.arm64.user.h.md#arm64_space_empty_shell) function in `arch/arm64/user.h`
-- [`arm64_space_fork`](modules/arch.arm64.user.c.md#arm64_space_fork) function in `arch/arm64/user.c`
-- [`arm64_space_fork`](modules/arch.arm64.user.h.md#arm64_space_fork) function in `arch/arm64/user.h`
-- [`arm64_space_new`](modules/arch.arm64.user.c.md#arm64_space_new) function in `arch/arm64/user.c`
-- [`arm64_space_new`](modules/arch.arm64.user.h.md#arm64_space_new) function in `arch/arm64/user.h`
-- [`arm64_space_share`](modules/arch.arm64.user.c.md#arm64_space_share) function in `arch/arm64/user.c`
-- [`arm64_space_share`](modules/arch.arm64.user.h.md#arm64_space_share) function in `arch/arm64/user.h`
-- [`arm64_space_shell`](modules/arch.arm64.user.c.md#arm64_space_shell) function in `arch/arm64/user.c`
-- [`arm64_space_shell`](modules/arch.arm64.user.h.md#arm64_space_shell) function in `arch/arm64/user.h`
-- [`arm64_space_use`](modules/arch.arm64.user.c.md#arm64_space_use) function in `arch/arm64/user.c`
-- [`arm64_space_use`](modules/arch.arm64.user.h.md#arm64_space_use) function in `arch/arm64/user.h`
-- [`arm64_switch`](modules/arch.arm64.start.S.md#arm64_switch) function in `arch/arm64/start.S`
-- [`arm64_switch`](modules/arch.arm64.user.h.md#arm64_switch) function in `arch/arm64/user.h`
-- [`ARM64_SWITCH_BYTES`](modules/headers.arch.arm64.regs.h.md#arm64_switch_bytes) macro in `headers/arch/arm64/regs.h`
-- [`ARM64_SWITCH_LR`](modules/headers.arch.arm64.regs.h.md#arm64_switch_lr) macro in `headers/arch/arm64/regs.h`
-- [`arm64_syscall`](modules/arch.arm64.linux_sys.c.md#arm64_syscall) function in `arch/arm64/linux_sys.c`
-- [`arm64_syscall`](modules/arch.arm64.user.h.md#arm64_syscall) function in `arch/arm64/user.h`
-- [`arm64_syscall_finish`](modules/arch.arm64.linux_sys.c.md#arm64_syscall_finish) function in `arch/arm64/linux_sys.c`
-- [`arm64_syscall_finish`](modules/arch.arm64.user.h.md#arm64_syscall_finish) function in `arch/arm64/user.h`
-- [`arm64_syscall_start`](modules/arch.arm64.linux_sys.c.md#arm64_syscall_start) function in `arch/arm64/linux_sys.c`
-- [`arm64_syscall_start`](modules/arch.arm64.user.h.md#arm64_syscall_start) function in `arch/arm64/user.h`
-- [`arm64_task_alone`](modules/arch.arm64.task.c.md#arm64_task_alone) function in `arch/arm64/task.c`
-- [`arm64_task_alone`](modules/arch.arm64.user.h.md#arm64_task_alone) function in `arch/arm64/user.h`
-- [`arm64_task_exit`](modules/arch.arm64.task.c.md#arm64_task_exit) function in `arch/arm64/task.c`
-- [`arm64_task_exit`](modules/arch.arm64.user.h.md#arm64_task_exit) function in `arch/arm64/user.h`
-- [`arm64_task_first`](modules/arch.arm64.task.c.md#arm64_task_first) function in `arch/arm64/task.c`
-- [`arm64_task_first`](modules/arch.arm64.user.h.md#arm64_task_first) function in `arch/arm64/user.h`
-- [`arm64_task_has_terminal`](modules/arch.arm64.task.c.md#arm64_task_has_terminal) function in `arch/arm64/task.c`
-- [`arm64_task_has_terminal`](modules/arch.arm64.user.h.md#arm64_task_has_terminal) function in `arch/arm64/user.h`
-- [`arm64_task_wait`](modules/arch.arm64.task.c.md#arm64_task_wait) function in `arch/arm64/task.c`
-- [`arm64_task_wait`](modules/arch.arm64.user.h.md#arm64_task_wait) function in `arch/arm64/user.h`
-- [`arm64_tasks`](modules/arch.arm64.task.h.md#arm64_tasks) variable in `arch/arm64/task.h`
-- [`arm64_tasks_init`](modules/arch.arm64.task.c.md#arm64_tasks_init) function in `arch/arm64/task.c`
-- [`arm64_tasks_init`](modules/arch.arm64.user.h.md#arm64_tasks_init) function in `arch/arm64/user.h`
-- [`arm64_terminal_signal`](modules/arch.arm64.task.c.md#arm64_terminal_signal) function in `arch/arm64/task.c`
-- [`arm64_terminal_signal`](modules/arch.arm64.user.h.md#arm64_terminal_signal) function in `arch/arm64/user.h`
-- [`arm64_text_cells`](modules/headers.arch.arm64.platform.h.md#arm64_text_cells) variable in `headers/arch/arm64/platform.h`
 - [`ARM64_TEXT_OFFSET`](modules/headers.arch.arm64.regs.h.md#arm64_text_offset) macro in `headers/arch/arm64/regs.h`
-- [`arm64_thread_id`](modules/arch.arm64.clone.c.md#arm64_thread_id) function in `arch/arm64/clone.c`
-- [`arm64_thread_id`](modules/arch.arm64.user.h.md#arm64_thread_id) function in `arch/arm64/user.h`
-- [`arm64_tick_start`](modules/arch.arm64.arm64.h.md#arm64_tick_start) function in `arch/arm64/arm64.h`
-- [`arm64_tick_start`](modules/arch.arm64.platform.c.md#arm64_tick_start) function in `arch/arm64/platform.c`
-- [`arm64_uart_init`](modules/arch.arm64.arm64.h.md#arm64_uart_init) function in `arch/arm64/arm64.h`
-- [`arm64_uart_init`](modules/arch.arm64.platform.c.md#arm64_uart_init) function in `arch/arm64/platform.c`
-- [`arm64_user_brk`](modules/arch.arm64.user.c.md#arm64_user_brk) function in `arch/arm64/user.c`
-- [`arm64_user_brk`](modules/arch.arm64.user.h.md#arm64_user_brk) function in `arch/arm64/user.h`
-- [`ARM64_USER_BYTES`](modules/headers.arch.arm64.regs.h.md#arm64_user_bytes) macro in `headers/arch/arm64/regs.h`
-- [`arm64_user_data_max`](modules/arch.arm64.user.c.md#arm64_user_data_max) function in `arch/arm64/user.c`
-- [`arm64_user_data_max`](modules/arch.arm64.user.h.md#arm64_user_data_max) function in `arch/arm64/user.h`
-- [`arm64_user_discard`](modules/arch.arm64.user.c.md#arm64_user_discard) function in `arch/arm64/user.c`
-- [`arm64_user_enter`](modules/arch.arm64.start.S.md#arm64_user_enter) function in `arch/arm64/start.S`
-- [`arm64_user_enter`](modules/arch.arm64.user.h.md#arm64_user_enter) function in `arch/arm64/user.h`
-- [`arm64_user_exit`](modules/arch.arm64.task.c.md#arm64_user_exit) function in `arch/arm64/task.c`
-- [`arm64_user_exit`](modules/arch.arm64.user.h.md#arm64_user_exit) function in `arch/arm64/user.h`
-- [`arm64_user_irq`](modules/arch.arm64.user.c.md#arm64_user_irq) function in `arch/arm64/user.c`
-- [`arm64_user_ksp`](modules/arch.arm64.start.S.md#arm64_user_ksp) function in `arch/arm64/start.S`
-- [`arm64_user_ksp`](modules/arch.arm64.user.h.md#arm64_user_ksp) variable in `arch/arm64/user.h`
-- [`arm64_user_leave`](modules/arch.arm64.start.S.md#arm64_user_leave) function in `arch/arm64/start.S`
-- [`arm64_user_leave`](modules/arch.arm64.user.h.md#arm64_user_leave) function in `arch/arm64/user.h`
-- [`arm64_user_map`](modules/arch.arm64.user.c.md#arm64_user_map) function in `arch/arm64/user.c`
-- [`arm64_user_map`](modules/arch.arm64.user.h.md#arm64_user_map) function in `arch/arm64/user.h`
-- [`arm64_user_mark_file`](modules/arch.arm64.user.c.md#arm64_user_mark_file) function in `arch/arm64/user.c`
-- [`arm64_user_mark_file`](modules/arch.arm64.user.h.md#arm64_user_mark_file) function in `arch/arm64/user.h`
-- [`arm64_user_out_ok`](modules/arch.arm64.linux_sys.c.md#arm64_user_out_ok) function in `arch/arm64/linux_sys.c`
-- [`arm64_user_out_ok`](modules/arch.arm64.user.h.md#arm64_user_out_ok) function in `arch/arm64/user.h`
-- [`arm64_user_owns`](modules/arch.arm64.user.c.md#arm64_user_owns) function in `arch/arm64/user.c`
-- [`arm64_user_owns`](modules/arch.arm64.user.h.md#arm64_user_owns) function in `arch/arm64/user.h`
-- [`arm64_user_poke`](modules/arch.arm64.user.c.md#arm64_user_poke) function in `arch/arm64/user.c`
-- [`arm64_user_poke`](modules/arch.arm64.user.h.md#arm64_user_poke) function in `arch/arm64/user.h`
-- [`arm64_user_protect`](modules/arch.arm64.user.c.md#arm64_user_protect) function in `arch/arm64/user.c`
-- [`arm64_user_protect`](modules/arch.arm64.user.h.md#arm64_user_protect) function in `arch/arm64/user.h`
-- [`arm64_user_resume`](modules/arch.arm64.start.S.md#arm64_user_resume) function in `arch/arm64/start.S`
-- [`arm64_user_resume`](modules/arch.arm64.user.h.md#arm64_user_resume) function in `arch/arm64/user.h`
-- [`arm64_user_stack`](modules/arch.arm64.user.c.md#arm64_user_stack) function in `arch/arm64/user.c`
-- [`arm64_user_stack`](modules/arch.arm64.user.h.md#arm64_user_stack) function in `arch/arm64/user.h`
-- [`arm64_user_sync`](modules/arch.arm64.user.c.md#arm64_user_sync) function in `arch/arm64/user.c`
-- [`arm64_user_tables`](modules/arch.arm64.user.c.md#arm64_user_tables) function in `arch/arm64/user.c`
-- [`arm64_user_tables`](modules/arch.arm64.user.h.md#arm64_user_tables) function in `arch/arm64/user.h`
-- [`arm64_user_unmap`](modules/arch.arm64.user.c.md#arm64_user_unmap) function in `arch/arm64/user.c`
-- [`arm64_user_unmap`](modules/arch.arm64.user.h.md#arm64_user_unmap) function in `arch/arm64/user.h`
-- [`arm64_user_writable`](modules/arch.arm64.user.c.md#arm64_user_writable) function in `arch/arm64/user.c`
-- [`arm64_user_writable`](modules/arch.arm64.user.h.md#arm64_user_writable) function in `arch/arm64/user.h`
-- [`arm64_vectors`](modules/arch.arm64.start.S.md#arm64_vectors) function in `arch/arm64/start.S`
-- [`arm64_wait4`](modules/arch.arm64.clone.c.md#arm64_wait4) function in `arch/arm64/clone.c`
-- [`arm64_wait4`](modules/arch.arm64.user.h.md#arm64_wait4) function in `arch/arm64/user.h`
 - [`arrlen`](modules/progs.doomgeneric.doomtype.h.md#arrlen) macro in `progs/doomgeneric/doomtype.h`
 - [`ASCII_BS`](modules/progs.freedomui.ps2_keymap.c.md#ascii_bs) macro in `progs/freedomui/ps2_keymap.c`
 - [`ASCII_CR`](modules/progs.freedomui.ps2_keymap.c.md#ascii_cr) macro in `progs/freedomui/ps2_keymap.c`
@@ -852,12 +699,12 @@
 - [`ASM_TEXT`](modules/headers.arch.x86.boot.uefi_tramp.h.md#asm_text) macro in `headers/arch/x86/boot/uefi_tramp.h`
 - [`ASM_TEXT_1`](modules/headers.arch.x86.boot.uefi_tramp.h.md#asm_text_1) macro in `headers/arch/x86/boot/uefi_tramp.h`
 - [`aspect_ratio_correct`](modules/progs.doomgeneric.i_video.h.md#aspect_ratio_correct) variable in `progs/doomgeneric/i_video.h`
-- [`assert`](modules/arch.arm64.libc.assert.h.md#assert) macro in `arch/arm64/libc/assert.h`
+- [`assert`](modules/arch.common.libc.assert.h.md#assert) macro in `arch/common/libc/assert.h`
 - [`at_el1`](modules/arch.arm64.start.S.md#at_el1) function in `arch/arm64/start.S`
-- [`AT_EMPTY_PATH`](modules/arch.arm64.linux_sys.c.md#at_empty_path) macro in `arch/arm64/linux_sys.c`
-- [`AT_FDCWD`](modules/arch.arm64.linux_sys.c.md#at_fdcwd) macro in `arch/arm64/linux_sys.c`
-- [`AT_FDCWD`](modules/progs.arm64.a64test.c.md#at_fdcwd) macro in `progs/arm64/a64test.c`
-- [`AT_REMOVEDIR`](modules/arch.arm64.linux_sys.c.md#at_removedir) macro in `arch/arm64/linux_sys.c`
+- [`AT_EMPTY_PATH`](modules/arch.common.linux_sys.c.md#at_empty_path) macro in `arch/common/linux_sys.c`
+- [`AT_FDCWD`](modules/arch.common.linux_sys.c.md#at_fdcwd) macro in `arch/common/linux_sys.c`
+- [`AT_FDCWD`](modules/progs.port.porttest.c.md#at_fdcwd) macro in `progs/port/porttest.c`
+- [`AT_REMOVEDIR`](modules/arch.common.linux_sys.c.md#at_removedir) macro in `arch/common/linux_sys.c`
 - [`ATA_CMD_FLUSH_EXT`](modules/drivers.ahci.c.md#ata_cmd_flush_ext) macro in `drivers/ahci.c`
 - [`ATA_CMD_IDENTIFY`](modules/drivers.ahci.c.md#ata_cmd_identify) macro in `drivers/ahci.c`
 - [`ATA_CMD_READ_DMA_EXT`](modules/drivers.ahci.c.md#ata_cmd_read_dma_ext) macro in `drivers/ahci.c`
@@ -878,12 +725,13 @@
 - [`attackrange`](modules/progs.doomgeneric.p_mobj.c.md#attackrange) variable in `progs/doomgeneric/p_mobj.c`
 - [`ATTR_DEVICE`](modules/headers.arch.arm64.regs.h.md#attr_device) macro in `headers/arch/arm64/regs.h`
 - [`ATTR_NORMAL`](modules/headers.arch.arm64.regs.h.md#attr_normal) macro in `headers/arch/arm64/regs.h`
+- [`attribute`](modules/progs.src.bx3d.h.md#attribute) function in `progs/src/bx3d.h`
 - [`__attribute__`](modules/headers.sched.h.md#__attribute__) function in `headers/sched.h`
 - [`__attribute__`](modules/kernel.c.md#__attribute__) function in `kernel.c`
 - [`__attribute__`](modules/kernel.acpi_hw.c.md#__attribute__) function in `kernel/acpi_hw.c`
 - [`__attribute__`](modules/kernel.sched.c.md#__attribute__) function in `kernel/sched.c`
 - [`__attribute__`](modules/kernel.sched.c.md#__attribute__) function in `kernel/sched.c`
-- [`__attribute__`](modules/progs.arm64.a64test.c.md#__attribute__) function in `progs/arm64/a64test.c`
+- [`__attribute__`](modules/progs.port.porttest.c.md#__attribute__) function in `progs/port/porttest.c`
 - [`__attribute__`](modules/progs.src.idtest.c.md#__attribute__) function in `progs/src/idtest.c`
 - [`audio`](modules/progs.pokemon.platform_minios.c.md#audio) function in `progs/pokemon/platform_minios.c`
 - [`AUDIO_CHANNELS_MONO`](modules/headers.audio.h.md#audio_channels_mono) macro in `headers/audio.h`
@@ -923,7 +771,7 @@
 - [`automapactive`](modules/progs.doomgeneric.hu_lib.c.md#automapactive) variable in `progs/doomgeneric/hu_lib.c`
 - [`automapactive`](modules/progs.doomgeneric.st_lib.c.md#automapactive) variable in `progs/doomgeneric/st_lib.c`
 - [`autostart`](modules/progs.doomgeneric.doomstat.h.md#autostart) variable in `progs/doomgeneric/doomstat.h`
-- [`AUX_PAIRS`](modules/arch.arm64.user.c.md#aux_pairs) macro in `arch/arm64/user.c`
+- [`AUX_PAIRS`](modules/arch.common.user.c.md#aux_pairs) macro in `arch/common/user.c`
 - [`AVATAR_SIZE`](modules/headers.avatar_data.h.md#avatar_size) macro in `headers/avatar_data.h`
 - [`AvatarConfig`](modules/tools.gen_avatar.py.md#avatarconfig) class in `tools.gen_avatar`
 - [`AvatarPainter`](modules/tools.gen_avatar.py.md#avatarpainter) class in `tools.gen_avatar`
@@ -932,6 +780,8 @@
 
 ## B
 
+- [`BACKBUF`](modules/progs.bxplay.bxplay.c.md#backbuf) macro in `progs/bxplay/bxplay.c`
+- [`BACKBUF`](modules/progs.bxplay.bxplay.c.md#backbuf) macro in `progs/bxplay/bxplay.c`
 - [`BACKBUF`](modules/progs.minicraft.minicraft.c.md#backbuf) macro in `progs/minicraft/minicraft.c`
 - [`BACKBUF`](modules/progs.minicraft.minicraft.c.md#backbuf) macro in `progs/minicraft/minicraft.c`
 - [`background`](modules/tools.gen_avatar.py.md#avatarpainter-background) method of `AvatarPainter` in `tools.gen_avatar`
@@ -961,6 +811,7 @@
 - [`batch_op_t`](modules/headers.batch.h.md#batch_op_t) struct in `headers/batch.h`
 - [`BATCH_OP_TIME`](modules/headers.batch.h.md#batch_op_time) macro in `headers/batch.h`
 - [`BATCH_OP_YIELD`](modules/headers.batch.h.md#batch_op_yield) macro in `headers/batch.h`
+- [`BAYER4`](modules/tools.bx3d_pack.py.md#bayer4) constant in `tools.bx3d_pack`
 - [`BC_LINE`](modules/drivers.block.c.md#bc_line) macro in `drivers/block.c`
 - [`BC_MASK`](modules/drivers.block.c.md#bc_mask) macro in `drivers/block.c`
 - [`BC_WAYS`](modules/drivers.block.c.md#bc_ways) macro in `drivers/block.c`
@@ -972,8 +823,9 @@
 - [`bfs_min_hops`](modules/tools.check_surprising.py.md#bfs_min_hops) function in `tools.check_surprising`
 - [`BG_BOTTOM`](modules/tools.gen_avatar.py.md#avatarconfig-bg_bottom) attribute of `AvatarConfig` in `tools.gen_avatar`
 - [`BG_TOP`](modules/tools.gen_avatar.py.md#avatarconfig-bg_top) attribute of `AvatarConfig` in `tools.gen_avatar`
-- [`BIG`](modules/progs.arm64.a64test.c.md#big) macro in `progs/arm64/a64test.c`
-- [`BIG_BYTES`](modules/progs.arm64.a64proc.c.md#big_bytes) macro in `progs/arm64/a64proc.c`
+- [`BIG`](modules/progs.port.porttest.c.md#big) macro in `progs/port/porttest.c`
+- [`BIG_BYTES`](modules/progs.port.portproc.c.md#big_bytes) macro in `progs/port/portproc.c`
+- [`bilinear`](modules/tools.bx3d_render_ride.py.md#bilinear) function in `tools.bx3d_render_ride`
 - [`Binding`](modules/progs.lisp.lisp.c.md#binding) type_alias in `progs/lisp/lisp.c`
 - [`Binding`](modules/progs.lisp.lisp.c.md#binding) struct in `progs/lisp/lisp.c`
 - [`BIOS_DISK_EXT_ACK_MAGIC`](modules/headers.arch.x86.boot.bootdefs.h.md#bios_disk_ext_ack_magic) macro in `headers/arch/x86/boot/bootdefs.h`
@@ -1003,14 +855,14 @@
 - [`blk`](modules/tools.minifs_dump.py.md#fs-blk) method of `FS` in `tools.minifs_dump`
 - [`blk`](modules/tools.minifs_fsck.py.md#fsck-blk) method of `FSCK` in `tools.minifs_fsck`
 - [`blk`](modules/tools.minifs_saves.py.md#image-blk) method of `Image` in `tools.minifs_saves`
-- [`BLK_F_FLUSH`](modules/arch.arm64.devices.c.md#blk_f_flush) macro in `arch/arm64/devices.c`
-- [`blk_header_t`](modules/arch.arm64.devices.c.md#blk_header_t) struct in `arch/arm64/devices.c`
-- [`BLK_QUEUE`](modules/arch.arm64.devices.c.md#blk_queue) macro in `arch/arm64/devices.c`
-- [`BLK_STATUS_NONE`](modules/arch.arm64.devices.c.md#blk_status_none) macro in `arch/arm64/devices.c`
-- [`BLK_T_FLUSH`](modules/arch.arm64.devices.c.md#blk_t_flush) macro in `arch/arm64/devices.c`
-- [`BLK_T_IN`](modules/arch.arm64.devices.c.md#blk_t_in) macro in `arch/arm64/devices.c`
-- [`BLK_T_OUT`](modules/arch.arm64.devices.c.md#blk_t_out) macro in `arch/arm64/devices.c`
-- [`BLK_TMO_MS`](modules/arch.arm64.devices.c.md#blk_tmo_ms) macro in `arch/arm64/devices.c`
+- [`BLK_F_FLUSH`](modules/arch.common.devices.c.md#blk_f_flush) macro in `arch/common/devices.c`
+- [`blk_header_t`](modules/arch.common.devices.c.md#blk_header_t) struct in `arch/common/devices.c`
+- [`BLK_QUEUE`](modules/arch.common.devices.c.md#blk_queue) macro in `arch/common/devices.c`
+- [`BLK_STATUS_NONE`](modules/arch.common.devices.c.md#blk_status_none) macro in `arch/common/devices.c`
+- [`BLK_T_FLUSH`](modules/arch.common.devices.c.md#blk_t_flush) macro in `arch/common/devices.c`
+- [`BLK_T_IN`](modules/arch.common.devices.c.md#blk_t_in) macro in `arch/common/devices.c`
+- [`BLK_T_OUT`](modules/arch.common.devices.c.md#blk_t_out) macro in `arch/common/devices.c`
+- [`BLK_TMO_MS`](modules/arch.common.devices.c.md#blk_tmo_ms) macro in `arch/common/devices.c`
 - [`BLOCK_CMD_SECTORS`](modules/drivers.block.c.md#block_cmd_sectors) macro in `drivers/block.c`
 - [`block_disk_sectors`](modules/drivers.block.c.md#block_disk_sectors) function in `drivers/block.c`
 - [`block_disk_sectors`](modules/headers.block.h.md#block_disk_sectors) function in `headers/block.h`
@@ -1049,6 +901,7 @@
 - [`block_write_multi`](modules/headers.block.h.md#block_write_multi) function in `headers/block.h`
 - [`block_write_multi`](modules/headers.kernel.h.md#block_write_multi) function in `headers/kernel.h`
 - [`block_write_sectors`](modules/headers.block.h.md#block_write_sectors) function in `headers/block.h`
+- [`blocked`](modules/tools.bx3d_tilegen.py.md#grid-blocked) method of `Grid` in `tools.bx3d_tilegen`
 - [`blocklinks`](modules/progs.doomgeneric.p_local.h.md#blocklinks) variable in `progs/doomgeneric/p_local.h`
 - [`blockmap`](modules/progs.doomgeneric.p_local.h.md#blockmap) variable in `progs/doomgeneric/p_local.h`
 - [`blockmaplump`](modules/progs.doomgeneric.p_local.h.md#blockmaplump) variable in `progs/doomgeneric/p_local.h`
@@ -1056,14 +909,87 @@
 - [`BLOCKS_PER_MIB`](modules/progs.settings.settings.c.md#blocks_per_mib) macro in `progs/settings/settings.c`
 - [`BLUERANGE`](modules/progs.doomgeneric.am_map.c.md#bluerange) macro in `progs/doomgeneric/am_map.c`
 - [`BLUES`](modules/progs.doomgeneric.am_map.c.md#blues) macro in `progs/doomgeneric/am_map.c`
+- [`blur_sigma`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-blur_sigma) attribute of `BX3DPackConfig` in `tools.bx3d_pack`
+- [`blur_weight`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-blur_weight) attribute of `BX3DPackConfig` in `tools.bx3d_pack`
 - [`BLUSH`](modules/tools.gen_avatar.py.md#avatarconfig-blush) attribute of `AvatarConfig` in `tools.gen_avatar`
+- [`BMAP_BRUSH_COUNT`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_brush_count) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_CANVAS_W`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_canvas_w) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_CELL_PX`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_cell_px) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_DEF_W`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_def_w) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_FNAME_MAX`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_fname_max) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_FOV_PLANE`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_fov_plane) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_FRAME_MS`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_frame_ms) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_HISTORY`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_history) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_MAX`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_max) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_MOVE_STEP`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_move_step) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_PRESET_COUNT`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_preset_count) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_PREV_W`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_prev_w) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_SAVE_TXT`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_save_txt) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_SLOTS`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_slots) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_STATUS_MAX`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_status_max) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_TITLE`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_title) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_TOOL_FILL`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_tool_fill) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_TOOL_LINE`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_tool_line) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_TOOL_PAINT`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_tool_paint) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_TOOL_PLAY`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_tool_play) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_TOOL_RECT`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_tool_rect) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_TURN_STEP`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_turn_step) macro in `progs/bx3dedit/bx3dedit.c`
+- [`BMAP_UI_MEMORY`](modules/progs.bx3dedit.bx3dedit.c.md#bmap_ui_memory) macro in `progs/bx3dedit/bx3dedit.c`
 - [`bmapheight`](modules/progs.doomgeneric.p_local.h.md#bmapheight) variable in `progs/doomgeneric/p_local.h`
 - [`bmaporgx`](modules/progs.doomgeneric.p_local.h.md#bmaporgx) variable in `progs/doomgeneric/p_local.h`
 - [`bmaporgy`](modules/progs.doomgeneric.p_local.h.md#bmaporgy) variable in `progs/doomgeneric/p_local.h`
 - [`bmapwidth`](modules/progs.doomgeneric.p_local.h.md#bmapwidth) variable in `progs/doomgeneric/p_local.h`
+- [`BOB_ACT_COOLDOWN`](modules/progs.src.bob.c.md#bob_act_cooldown) macro in `progs/src/bob.c`
+- [`bob_action`](modules/progs.src.bob.c.md#bob_action) function in `progs/src/bob.c`
+- [`BOB_CELL`](modules/progs.src.bobmap.h.md#bob_cell) macro in `progs/src/bobmap.h`
+- [`bob_cell_x`](modules/progs.src.bob.c.md#bob_cell_x) function in `progs/src/bob.c`
+- [`bob_cell_z`](modules/progs.src.bob.c.md#bob_cell_z) function in `progs/src/bob.c`
+- [`BOB_CELLS`](modules/progs.src.bobmap.h.md#bob_cells) macro in `progs/src/bobmap.h`
+- [`BOB_CHOMP_BASE`](modules/progs.src.bob.c.md#bob_chomp_base) macro in `progs/src/bob.c`
+- [`BOB_CHOMP_CELL`](modules/progs.src.bobmap.h.md#bob_chomp_cell) macro in `progs/src/bobmap.h`
+- [`BOB_CHOMP_FRAMES`](modules/progs.src.bob.c.md#bob_chomp_frames) macro in `progs/src/bob.c`
+- [`BOB_CHOMP_TIERS`](modules/progs.src.bob.c.md#bob_chomp_tiers) macro in `progs/src/bob.c`
+- [`BOB_CHOMP_WORK1`](modules/progs.src.bobmap.h.md#bob_chomp_work1) macro in `progs/src/bobmap.h`
+- [`BOB_CHOMP_WORK2`](modules/progs.src.bobmap.h.md#bob_chomp_work2) macro in `progs/src/bobmap.h`
+- [`BOB_COIN_BASE`](modules/progs.src.bob.c.md#bob_coin_base) macro in `progs/src/bob.c`
+- [`BOB_COIN_FRAMES`](modules/progs.src.bob.c.md#bob_coin_frames) macro in `progs/src/bob.c`
+- [`BOB_COIN_STAR_CELL`](modules/progs.src.bobmap.h.md#bob_coin_star_cell) macro in `progs/src/bobmap.h`
+- [`BOB_COIN_TIERS`](modules/progs.src.bob.c.md#bob_coin_tiers) macro in `progs/src/bob.c`
+- [`BOB_COINS`](modules/progs.src.bobmap.h.md#bob_coins) macro in `progs/src/bobmap.h`
+- [`bob_draw_entities`](modules/progs.src.bob.c.md#bob_draw_entities) function in `progs/src/bob.c`
+- [`BOB_FOCAL_PX`](modules/progs.src.bob.c.md#bob_focal_px) macro in `progs/src/bob.c`
+- [`bob_heading_ok`](modules/progs.src.bob.c.md#bob_heading_ok) function in `progs/src/bob.c`
+- [`BOB_HORIZON_Y`](modules/progs.src.bob.c.md#bob_horizon_y) macro in `progs/src/bob.c`
+- [`bob_hud`](modules/progs.src.bob.c.md#bob_hud) function in `progs/src/bob.c`
+- [`BOB_KING_BASE`](modules/progs.src.bob.c.md#bob_king_base) macro in `progs/src/bob.c`
+- [`BOB_KING_CELL`](modules/progs.src.bobmap.h.md#bob_king_cell) macro in `progs/src/bobmap.h`
+- [`BOB_KING_TIERS`](modules/progs.src.bob.c.md#bob_king_tiers) macro in `progs/src/bob.c`
+- [`BOB_MARIO_FRAMES`](modules/progs.src.bob.c.md#bob_mario_frames) macro in `progs/src/bob.c`
+- [`BOB_MID_F`](modules/progs.src.bob.c.md#bob_mid_f) macro in `progs/src/bob.c`
+- [`BOB_MOVE_COOLDOWN`](modules/progs.src.bob.c.md#bob_move_cooldown) macro in `progs/src/bob.c`
+- [`BOB_N`](modules/progs.src.bobmap.h.md#bob_n) macro in `progs/src/bobmap.h`
+- [`BOB_NEAR_F`](modules/progs.src.bob.c.md#bob_near_f) macro in `progs/src/bob.c`
+- [`bob_pickups`](modules/progs.src.bob.c.md#bob_pickups) function in `progs/src/bob.c`
+- [`bob_project`](modules/progs.src.bob.c.md#bob_project) function in `progs/src/bob.c`
+- [`bob_reset`](modules/progs.src.bob.c.md#bob_reset) function in `progs/src/bob.c`
+- [`bob_selftest`](modules/progs.src.bob.c.md#bob_selftest) function in `progs/src/bob.c`
+- [`bob_set_msg`](modules/progs.src.bob.c.md#bob_set_msg) function in `progs/src/bob.c`
+- [`BOB_SPR_COUNT`](modules/progs.src.bob.c.md#bob_spr_count) macro in `progs/src/bob.c`
+- [`BOB_SPR_MARIO`](modules/progs.src.bob.c.md#bob_spr_mario) macro in `progs/src/bob.c`
+- [`BOB_STAR_BASE`](modules/progs.src.bob.c.md#bob_star_base) macro in `progs/src/bob.c`
+- [`BOB_STAR_TIERS`](modules/progs.src.bob.c.md#bob_star_tiers) macro in `progs/src/bob.c`
+- [`BOB_START_CELL`](modules/progs.src.bobmap.h.md#bob_start_cell) macro in `progs/src/bobmap.h`
+- [`BOB_START_HEADING`](modules/progs.src.bobmap.h.md#bob_start_heading) macro in `progs/src/bobmap.h`
+- [`bob_step_move`](modules/progs.src.bob.c.md#bob_step_move) function in `progs/src/bob.c`
+- [`bob_tier`](modules/progs.src.bob.c.md#bob_tier) function in `progs/src/bob.c`
+- [`BOB_VIEWS`](modules/progs.src.bobmap.h.md#bob_views) macro in `progs/src/bobmap.h`
+- [`BOB_VIS_STRIDE`](modules/progs.src.bobmap.h.md#bob_vis_stride) macro in `progs/src/bobmap.h`
+- [`bob_visible`](modules/progs.src.bob.c.md#bob_visible) function in `progs/src/bob.c`
+- [`bob_world_x`](modules/progs.src.bob.c.md#bob_world_x) function in `progs/src/bob.c`
+- [`bob_world_z`](modules/progs.src.bob.c.md#bob_world_z) function in `progs/src/bob.c`
 - [`bochs_vbe_present`](modules/arch.x86.bochs_vbe.c.md#bochs_vbe_present) function in `arch/x86/bochs_vbe.c`
 - [`bochs_vbe_present`](modules/headers.drivers.bochs_vbe.h.md#bochs_vbe_present) function in `headers/drivers/bochs_vbe.h`
-- [`bochs_vbe_set`](modules/arch.arm64.absent.c.md#bochs_vbe_set) function in `arch/arm64/absent.c`
+- [`bochs_vbe_set`](modules/arch.common.absent.c.md#bochs_vbe_set) function in `arch/common/absent.c`
 - [`bochs_vbe_set`](modules/arch.x86.bochs_vbe.c.md#bochs_vbe_set) function in `arch/x86/bochs_vbe.c`
 - [`bochs_vbe_set`](modules/headers.drivers.bochs_vbe.h.md#bochs_vbe_set) function in `headers/drivers/bochs_vbe.h`
 - [`body`](modules/progs.wl.wl_mini.h.md#body) function in `progs/wl/wl_mini.h`
@@ -1109,25 +1035,43 @@
 - [`BOOT_STAGE2_SEG`](modules/headers.arch.x86.boot.bootdefs.h.md#boot_stage2_seg) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`BOOT_TIMEOUT`](modules/tools.minios_hyper.py.md#hyperconfig-boot_timeout) attribute of `HyperConfig` in `tools.minios_hyper`
 - [`boot_timeout`](modules/tools.boot_wl.py.md#wlbootconfig-boot_timeout) attribute of `WlBootConfig` in `tools.boot_wl`
+- [`BOOT_TIMEOUT_S`](modules/tools.profile_guest.py.md#config-boot_timeout_s) attribute of `Config` in `tools.profile_guest`
 - [`booted`](modules/mcp.minios_mcp.py.md#miniossession-booted) method of `MiniOSSession` in `mcp.minios_mcp`
 - [`bootlog_mark`](modules/headers.kernel.h.md#bootlog_mark) function in `headers/kernel.h`
 - [`bootlog_mark`](modules/kernel.c.md#bootlog_mark) function in `kernel.c`
 - [`BOOTLOG_MAX`](modules/kernel.c.md#bootlog_max) macro in `kernel.c`
-- [`bootlog_report`](modules/arch.arm64.process.c.md#bootlog_report) function in `arch/arm64/process.c`
+- [`bootlog_report`](modules/arch.common.process.c.md#bootlog_report) function in `arch/common/process.c`
 - [`bootlog_report`](modules/headers.kernel.h.md#bootlog_report) function in `headers/kernel.h`
 - [`bootlog_report`](modules/kernel.c.md#bootlog_report) function in `kernel.c`
 - [`bottomslope`](modules/progs.doomgeneric.p_map.c.md#bottomslope) variable in `progs/doomgeneric/p_map.c`
 - [`bound`](modules/progs.minios_png.h.md#bound) function in `progs/minios_png.h`
+- [`BP_COIN_R`](modules/progs.bxplay.bxplay.c.md#bp_coin_r) macro in `progs/bxplay/bxplay.c`
+- [`BP_EYE`](modules/progs.bxplay.bxplay.c.md#bp_eye) macro in `progs/bxplay/bxplay.c`
+- [`BP_FOCAL`](modules/progs.bxplay.bxplay.c.md#bp_focal) macro in `progs/bxplay/bxplay.c`
+- [`BP_FOV`](modules/progs.bxplay.bxplay.c.md#bp_fov) macro in `progs/bxplay/bxplay.c`
+- [`BP_FRAME_MS`](modules/progs.bxplay.bxplay.c.md#bp_frame_ms) macro in `progs/bxplay/bxplay.c`
+- [`BP_HORIZON`](modules/progs.bxplay.bxplay.c.md#bp_horizon) macro in `progs/bxplay/bxplay.c`
+- [`BP_MAX`](modules/progs.bxplay.bxplay.c.md#bp_max) macro in `progs/bxplay/bxplay.c`
+- [`BP_PAL_BYTES`](modules/progs.bxplay.bxplay.c.md#bp_pal_bytes) macro in `progs/bxplay/bxplay.c`
+- [`BP_RADIUS`](modules/progs.bxplay.bxplay.c.md#bp_radius) macro in `progs/bxplay/bxplay.c`
+- [`BP_SPEED`](modules/progs.bxplay.bxplay.c.md#bp_speed) macro in `progs/bxplay/bxplay.c`
+- [`BP_TURN`](modules/progs.bxplay.bxplay.c.md#bp_turn) macro in `progs/bxplay/bxplay.c`
+- [`BP_W`](modules/progs.bxplay.bxplay.c.md#bp_w) macro in `progs/bxplay/bxplay.c`
 - [`branch`](modules/tools.update_sources.py.md#outcome-branch) attribute of `Outcome` in `tools.update_sources`
 - [`BROWNRANGE`](modules/progs.doomgeneric.am_map.c.md#brownrange) macro in `progs/doomgeneric/am_map.c`
 - [`BROWNS`](modules/progs.doomgeneric.am_map.c.md#browns) macro in `progs/doomgeneric/am_map.c`
+- [`browser`](modules/tools.profile_guest.py.md#browser) function in `tools.profile_guest`
+- [`BROWSER_SETTLE_S`](modules/tools.profile_guest.py.md#config-browser_settle_s) attribute of `Config` in `tools.profile_guest`
 - [`BSP`](modules/kernel.sched.c.md#bsp) function in `kernel/sched.c`
 - [`BSP`](modules/smp.c.md#bsp) function in `smp.c`
 - [`bsp_idtr`](modules/headers.sched.h.md#bsp_idtr) variable in `headers/sched.h`
 - [`BTN_GAP`](modules/progs.piano.piano.c.md#btn_gap) macro in `progs/piano/piano.c`
-- [`BTN_LEFT`](modules/arch.arm64.devices.c.md#btn_left) macro in `arch/arm64/devices.c`
-- [`BTN_MIDDLE`](modules/arch.arm64.devices.c.md#btn_middle) macro in `arch/arm64/devices.c`
+- [`BTN_LEFT`](modules/arch.common.devices.c.md#btn_left) macro in `arch/common/devices.c`
+- [`BTN_MIDDLE`](modules/arch.common.devices.c.md#btn_middle) macro in `arch/common/devices.c`
 - [`BTN_W`](modules/progs.piano.piano.c.md#btn_w) macro in `progs/piano/piano.c`
+- [`BUCKET_OF`](modules/tools.syscall_gap.py.md#bucket_of) constant in `tools.syscall_gap`
+- [`bucket_of`](modules/tools.syscall_gap.py.md#bucket_of) function in `tools.syscall_gap`
+- [`BUCKETS`](modules/tools.syscall_gap.py.md#buckets) constant in `tools.syscall_gap`
 - [`BUF`](modules/progs.src.sbtone.c.md#buf) macro in `progs/src/sbtone.c`
 - [`BUF_LEN`](modules/drivers.intel_nic.c.md#buf_len) macro in `drivers/intel_nic.c`
 - [`BUF_MS`](modules/progs.src.opl3.c.md#buf_ms) macro in `progs/src/opl3.c`
@@ -1135,9 +1079,17 @@
 - [`buffers`](modules/progs.src.sbtone.c.md#buffers) function in `progs/src/sbtone.c`
 - [`BUFSZ`](modules/progs.src.thdemo.c.md#bufsz) macro in `progs/src/thdemo.c`
 - [`build_graph`](modules/tools.check_surprising.py.md#build_graph) function in `tools.check_surprising`
+- [`build_library`](modules/tools.bx3d_pack.py.md#build_library) function in `tools.bx3d_pack`
 - [`build_lumps`](modules/tools.doom_pwad.py.md#build_lumps) function in `tools.doom_pwad`
+- [`build_metadata`](modules/tools.bx3d_tilegen.py.md#build_metadata) function in `tools.bx3d_tilegen`
+- [`build_objects`](modules/tools.bx3d_render_bob.py.md#build_objects) function in `tools.bx3d_render_bob`
+- [`build_pack`](modules/tools.bx3d_tilegen.py.md#build_pack) function in `tools.bx3d_tilegen`
 - [`build_plan`](modules/tools.clip_bridge.py.md#build_plan) function in `tools.clip_bridge`
 - [`build_pwad`](modules/tools.doom_pwad.py.md#build_pwad) function in `tools.doom_pwad`
+- [`build_sprites`](modules/tools.bx3d_render_bob.py.md#build_sprites) function in `tools.bx3d_render_bob`
+- [`build_sprites`](modules/tools.bx3d_render_trench.py.md#build_sprites) function in `tools.bx3d_render_trench`
+- [`build_visibility`](modules/tools.bx3d_render_bob.py.md#build_visibility) function in `tools.bx3d_render_bob`
+- [`build_world`](modules/tools.bx3d_render_ride.py.md#build_world) function in `tools.bx3d_render_ride`
 - [`build_zip`](modules/tools.mkcpyzip.py.md#build_zip) function in `tools.mkcpyzip`
 - [`builtins`](modules/tools.filter_menu.py.md#config-builtins) attribute of `Config` in `tools.filter_menu`
 - [`BULK_MIN`](modules/kernel.string.c.md#bulk_min) macro in `kernel/string.c`
@@ -1147,6 +1099,85 @@
 - [`BUTTON_AXIS_POS`](modules/progs.doomgeneric.i_joystick.h.md#button_axis_pos) macro in `progs/doomgeneric/i_joystick.h`
 - [`BUTTON_LEFT`](modules/kernel.settings.c.md#button_left) macro in `kernel/settings.c`
 - [`BUTTON_RIGHT`](modules/kernel.settings.c.md#button_right) macro in `kernel/settings.c`
+- [`BX3DPackConfig`](modules/tools.bx3d_pack.py.md#bx3dpackconfig) class in `tools.bx3d_pack`
+- [`BX_ATTR_ALT`](modules/progs.src.bx3d.h.md#bx_attr_alt) macro in `progs/src/bx3d.h`
+- [`BX_ATTR_REV`](modules/progs.src.bx3d.h.md#bx_attr_rev) macro in `progs/src/bx3d.h`
+- [`BX_CELLS`](modules/progs.src.bx3d.h.md#bx_cells) macro in `progs/src/bx3d.h`
+- [`BX_CH`](modules/progs.src.bx3d.h.md#bx_ch) macro in `progs/src/bx3d.h`
+- [`bx_clear`](modules/progs.src.bx3d.h.md#bx_clear) function in `progs/src/bx3d.h`
+- [`BX_CW`](modules/progs.src.bx3d.h.md#bx_cw) macro in `progs/src/bx3d.h`
+- [`bx_down`](modules/progs.src.bx3d.h.md#bx_down) function in `progs/src/bx3d.h`
+- [`bx_drain_keys`](modules/progs.src.bx3d.h.md#bx_drain_keys) function in `progs/src/bx3d.h`
+- [`bx_draw_sprite`](modules/progs.src.bx3d.h.md#bx_draw_sprite) function in `progs/src/bx3d.h`
+- [`bx_fill`](modules/progs.src.bx3d.h.md#bx_fill) function in `progs/src/bx3d.h`
+- [`bx_flush_hits`](modules/progs.src.bx3d.h.md#bx_flush_hits) function in `progs/src/bx3d.h`
+- [`bx_framebuffer`](modules/progs.src.bx3d.h.md#bx_framebuffer) function in `progs/src/bx3d.h`
+- [`bx_gfx_blit`](modules/progs.src.bx3d.h.md#bx_gfx_blit) function in `progs/src/bx3d.h`
+- [`bx_gfx_palette`](modules/progs.src.bx3d.h.md#bx_gfx_palette) function in `progs/src/bx3d.h`
+- [`bx_gfx_present`](modules/progs.src.bx3d.h.md#bx_gfx_present) function in `progs/src/bx3d.h`
+- [`bx_gfx_title`](modules/progs.src.bx3d.h.md#bx_gfx_title) function in `progs/src/bx3d.h`
+- [`bx_gfx_zoom`](modules/progs.src.bx3d.h.md#bx_gfx_zoom) function in `progs/src/bx3d.h`
+- [`BX_GLYPH_BYTES`](modules/progs.src.bx3d.h.md#bx_glyph_bytes) macro in `progs/src/bx3d.h`
+- [`BX_GLYPHS`](modules/progs.src.bx3d.h.md#bx_glyphs) macro in `progs/src/bx3d.h`
+- [`BX_HDR_BYTES`](modules/progs.src.bx3d.h.md#bx_hdr_bytes) macro in `progs/src/bx3d.h`
+- [`bx_hit`](modules/progs.src.bx3d.h.md#bx_hit) function in `progs/src/bx3d.h`
+- [`bx_init`](modules/progs.src.bx3d.h.md#bx_init) function in `progs/src/bx3d.h`
+- [`bx_kbd_raw`](modules/progs.src.bx3d.h.md#bx_kbd_raw) function in `progs/src/bx3d.h`
+- [`BX_KEY_1`](modules/progs.src.bx3d.h.md#bx_key_1) macro in `progs/src/bx3d.h`
+- [`BX_KEY_2`](modules/progs.src.bx3d.h.md#bx_key_2) macro in `progs/src/bx3d.h`
+- [`BX_KEY_3`](modules/progs.src.bx3d.h.md#bx_key_3) macro in `progs/src/bx3d.h`
+- [`BX_KEY_4`](modules/progs.src.bx3d.h.md#bx_key_4) macro in `progs/src/bx3d.h`
+- [`BX_KEY_5`](modules/progs.src.bx3d.h.md#bx_key_5) macro in `progs/src/bx3d.h`
+- [`BX_KEY_A`](modules/progs.src.bx3d.h.md#bx_key_a) macro in `progs/src/bx3d.h`
+- [`BX_KEY_D`](modules/progs.src.bx3d.h.md#bx_key_d) macro in `progs/src/bx3d.h`
+- [`BX_KEY_DOWN`](modules/progs.src.bx3d.h.md#bx_key_down) macro in `progs/src/bx3d.h`
+- [`BX_KEY_E`](modules/progs.src.bx3d.h.md#bx_key_e) macro in `progs/src/bx3d.h`
+- [`BX_KEY_ENTER`](modules/progs.src.bx3d.h.md#bx_key_enter) macro in `progs/src/bx3d.h`
+- [`BX_KEY_ESC`](modules/progs.src.bx3d.h.md#bx_key_esc) macro in `progs/src/bx3d.h`
+- [`BX_KEY_F`](modules/progs.src.bx3d.h.md#bx_key_f) macro in `progs/src/bx3d.h`
+- [`BX_KEY_LEFT`](modules/progs.src.bx3d.h.md#bx_key_left) macro in `progs/src/bx3d.h`
+- [`BX_KEY_Q`](modules/progs.src.bx3d.h.md#bx_key_q) macro in `progs/src/bx3d.h`
+- [`BX_KEY_R`](modules/progs.src.bx3d.h.md#bx_key_r) macro in `progs/src/bx3d.h`
+- [`BX_KEY_RIGHT`](modules/progs.src.bx3d.h.md#bx_key_right) macro in `progs/src/bx3d.h`
+- [`BX_KEY_S`](modules/progs.src.bx3d.h.md#bx_key_s) macro in `progs/src/bx3d.h`
+- [`BX_KEY_SPACE`](modules/progs.src.bx3d.h.md#bx_key_space) macro in `progs/src/bx3d.h`
+- [`BX_KEY_UP`](modules/progs.src.bx3d.h.md#bx_key_up) macro in `progs/src/bx3d.h`
+- [`BX_KEY_W`](modules/progs.src.bx3d.h.md#bx_key_w) macro in `progs/src/bx3d.h`
+- [`BX_LIB_BYTES`](modules/progs.src.bx3d.h.md#bx_lib_bytes) macro in `progs/src/bx3d.h`
+- [`bx_libs`](modules/progs.src.bx3d.h.md#bx_libs) function in `progs/src/bx3d.h`
+- [`bx_meta`](modules/progs.src.bx3d.h.md#bx_meta) function in `progs/src/bx3d.h`
+- [`bx_now`](modules/progs.src.bx3d.h.md#bx_now) function in `progs/src/bx3d.h`
+- [`BX_PAL_BYTES`](modules/progs.src.bx3d.h.md#bx_pal_bytes) macro in `progs/src/bx3d.h`
+- [`bx_palette`](modules/progs.src.bx3d.h.md#bx_palette) function in `progs/src/bx3d.h`
+- [`bx_parse_int`](modules/progs.src.bx3d.h.md#bx_parse_int) function in `progs/src/bx3d.h`
+- [`bx_pcspk_init`](modules/progs.src.bx3d.h.md#bx_pcspk_init) function in `progs/src/bx3d.h`
+- [`bx_pcspk_tone`](modules/progs.src.bx3d.h.md#bx_pcspk_tone) function in `progs/src/bx3d.h`
+- [`bx_pcspk_vol`](modules/progs.src.bx3d.h.md#bx_pcspk_vol) function in `progs/src/bx3d.h`
+- [`bx_poll`](modules/progs.src.bx3d.h.md#bx_poll) function in `progs/src/bx3d.h`
+- [`bx_present`](modules/progs.src.bx3d.h.md#bx_present) function in `progs/src/bx3d.h`
+- [`bx_quit`](modules/progs.src.bx3d.h.md#bx_quit) function in `progs/src/bx3d.h`
+- [`bx_rd16`](modules/progs.src.bx3d.h.md#bx_rd16) function in `progs/src/bx3d.h`
+- [`bx_rd32`](modules/progs.src.bx3d.h.md#bx_rd32) function in `progs/src/bx3d.h`
+- [`bx_render_view`](modules/progs.src.bx3d.h.md#bx_render_view) function in `progs/src/bx3d.h`
+- [`bx_sfx`](modules/progs.src.bx3d.h.md#bx_sfx) function in `progs/src/bx3d.h`
+- [`bx_sfx_active`](modules/progs.src.bx3d.h.md#bx_sfx_active) function in `progs/src/bx3d.h`
+- [`bx_sfx_poll`](modules/progs.src.bx3d.h.md#bx_sfx_poll) function in `progs/src/bx3d.h`
+- [`bx_sfx_stop`](modules/progs.src.bx3d.h.md#bx_sfx_stop) function in `progs/src/bx3d.h`
+- [`bx_sprite_pixels`](modules/progs.src.bx3d.h.md#bx_sprite_pixels) function in `progs/src/bx3d.h`
+- [`bx_sprites`](modules/progs.src.bx3d.h.md#bx_sprites) function in `progs/src/bx3d.h`
+- [`bx_start`](modules/progs.src.bx3d.h.md#bx_start) function in `progs/src/bx3d.h`
+- [`bx_stop`](modules/progs.src.bx3d.h.md#bx_stop) function in `progs/src/bx3d.h`
+- [`bx_text`](modules/progs.src.bx3d.h.md#bx_text) function in `progs/src/bx3d.h`
+- [`bx_text_centered`](modules/progs.src.bx3d.h.md#bx_text_centered) function in `progs/src/bx3d.h`
+- [`bx_time`](modules/progs.src.bx3d.h.md#bx_time) function in `progs/src/bx3d.h`
+- [`BX_TRANSPARENT`](modules/progs.src.bx3d.h.md#bx_transparent) macro in `progs/src/bx3d.h`
+- [`bx_vga_mode`](modules/progs.src.bx3d.h.md#bx_vga_mode) function in `progs/src/bx3d.h`
+- [`BX_VIEW_BYTES`](modules/progs.src.bx3d.h.md#bx_view_bytes) macro in `progs/src/bx3d.h`
+- [`bx_views`](modules/progs.src.bx3d.h.md#bx_views) function in `progs/src/bx3d.h`
+- [`bx_views_per_lib`](modules/progs.src.bx3d.h.md#bx_views_per_lib) function in `progs/src/bx3d.h`
+- [`BX_W`](modules/progs.src.bx3d.h.md#bx_w) macro in `progs/src/bx3d.h`
+- [`bx_wait`](modules/progs.src.bx3d.h.md#bx_wait) function in `progs/src/bx3d.h`
+- [`bx_wait_until`](modules/progs.src.bx3d.h.md#bx_wait_until) function in `progs/src/bx3d.h`
 - [`by`](modules/headers.wm_chrome.h.md#by) function in `headers/wm_chrome.h`
 - [`by`](modules/kernel.syscalls.c.md#by) function in `kernel/syscalls.c`
 - [`byte`](modules/progs.doomgeneric.doomtype.h.md#byte) type_alias in `progs/doomgeneric/doomtype.h`
@@ -1167,20 +1198,46 @@
 - [`C4TEXT`](modules/progs.doomgeneric.d_englsh.h.md#c4text) macro in `progs/doomgeneric/d_englsh.h`
 - [`C5TEXT`](modules/progs.doomgeneric.d_englsh.h.md#c5text) macro in `progs/doomgeneric/d_englsh.h`
 - [`C6TEXT`](modules/progs.doomgeneric.d_englsh.h.md#c6text) macro in `progs/doomgeneric/d_englsh.h`
+- [`C_BLACK`](modules/progs.bxplay.bxplay.c.md#c_black) macro in `progs/bxplay/bxplay.c`
+- [`C_BLUE`](modules/progs.bxplay.bxplay.c.md#c_blue) macro in `progs/bxplay/bxplay.c`
+- [`C_BROWN`](modules/progs.bxplay.bxplay.c.md#c_brown) macro in `progs/bxplay/bxplay.c`
+- [`C_CYAN`](modules/progs.bxplay.bxplay.c.md#c_cyan) macro in `progs/bxplay/bxplay.c`
+- [`C_DARK`](modules/progs.bxplay.bxplay.c.md#c_dark) macro in `progs/bxplay/bxplay.c`
+- [`C_DBROWN`](modules/progs.bxplay.bxplay.c.md#c_dbrown) macro in `progs/bxplay/bxplay.c`
+- [`C_DGREEN`](modules/progs.bxplay.bxplay.c.md#c_dgreen) macro in `progs/bxplay/bxplay.c`
+- [`C_GREEN`](modules/progs.bxplay.bxplay.c.md#c_green) macro in `progs/bxplay/bxplay.c`
+- [`C_LIGHT`](modules/progs.bxplay.bxplay.c.md#c_light) macro in `progs/bxplay/bxplay.c`
+- [`C_ORANGE`](modules/progs.bxplay.bxplay.c.md#c_orange) macro in `progs/bxplay/bxplay.c`
+- [`C_RED`](modules/progs.bxplay.bxplay.c.md#c_red) macro in `progs/bxplay/bxplay.c`
+- [`C_SKY`](modules/progs.bxplay.bxplay.c.md#c_sky) macro in `progs/bxplay/bxplay.c`
+- [`C_STONE`](modules/progs.bxplay.bxplay.c.md#c_stone) macro in `progs/bxplay/bxplay.c`
+- [`C_TEAL`](modules/progs.bxplay.bxplay.c.md#c_teal) macro in `progs/bxplay/bxplay.c`
+- [`C_WHITE`](modules/progs.bxplay.bxplay.c.md#c_white) macro in `progs/bxplay/bxplay.c`
+- [`C_YELLOW`](modules/progs.bxplay.bxplay.c.md#c_yellow) macro in `progs/bxplay/bxplay.c`
 - [`CABLE_MS`](modules/net.net_config.c.md#cable_ms) macro in `net/net_config.c`
-- [`call3`](modules/progs.arm64.a64test.c.md#call3) macro in `progs/arm64/a64test.c`
-- [`CALL_SPAWN`](modules/progs.arm64.a64test.c.md#call_spawn) macro in `progs/arm64/a64test.c`
+- [`call`](modules/tools.profile_guest.py.md#monitor-call) method of `Monitor` in `tools.profile_guest`
+- [`call`](modules/arch.common.user.h.md#call) function in `arch/common/user.h`
+- [`call3`](modules/progs.port.porttest.c.md#call3) macro in `progs/port/porttest.c`
+- [`CALL_SPAWN`](modules/progs.port.porttest.c.md#call_spawn) macro in `progs/port/porttest.c`
 - [`callee_ptr_params`](modules/tools.check_syscall_sanitize.py.md#config-callee_ptr_params) attribute of `Config` in `tools.check_syscall_sanitize`
 - [`caller`](modules/headers.sched.h.md#caller) function in `headers/sched.h`
-- [`calloc`](modules/arch.arm64.libc.stdlib.h.md#calloc) function in `arch/arm64/libc/stdlib.h`
+- [`calloc`](modules/arch.common.libc.stdlib.h.md#calloc) function in `arch/common/libc/stdlib.h`
 - [`canonical_digest`](modules/tools.sign_elf.py.md#canonical_digest) function in `tools.sign_elf`
+- [`car_sprite`](modules/tools.bx3d_render_ride.py.md#car_sprite) function in `tools.bx3d_render_ride`
 - [`card_t`](modules/drivers.intel_nic.c.md#card_t) struct in `drivers/intel_nic.c`
 - [`CARDS_MAX`](modules/drivers.intel_nic.c.md#cards_max) macro in `drivers/intel_nic.c`
 - [`CASE_RE`](modules/tools.check_abi_numbers.py.md#case_re) constant in `tools.check_abi_numbers`
 - [`cast_pattern`](modules/tools.check_syscall_sanitize.py.md#config-cast_pattern) attribute of `Config` in `tools.check_syscall_sanitize`
 - [`castinfo_t`](modules/progs.doomgeneric.f_finale.c.md#castinfo_t) struct in `progs/doomgeneric/f_finale.c`
+- [`CASTLE_Z`](modules/tools.bx3d_render_bob.py.md#castle_z) constant in `tools.bx3d_render_bob`
 - [`cat`](modules/mcp.minios_mcp.py.md#miniossession-cat) method of `MiniOSSession` in `mcp.minios_mcp`
 - [`cat_body`](modules/mcp.minios_mcp.py.md#miniossession-cat_body) method of `MiniOSSession` in `mcp.minios_mcp`
+- [`CAUSE_BREAKPOINT`](modules/headers.arch.riscv64.regs.h.md#cause_breakpoint) macro in `headers/arch/riscv64/regs.h`
+- [`CAUSE_ECALL_USER`](modules/headers.arch.riscv64.regs.h.md#cause_ecall_user) macro in `headers/arch/riscv64/regs.h`
+- [`CAUSE_ILLEGAL`](modules/headers.arch.riscv64.regs.h.md#cause_illegal) macro in `headers/arch/riscv64/regs.h`
+- [`CAUSE_PAGE_EXEC`](modules/headers.arch.riscv64.regs.h.md#cause_page_exec) macro in `headers/arch/riscv64/regs.h`
+- [`CAUSE_PAGE_LOAD`](modules/headers.arch.riscv64.regs.h.md#cause_page_load) macro in `headers/arch/riscv64/regs.h`
+- [`CAUSE_PAGE_STORE`](modules/headers.arch.riscv64.regs.h.md#cause_page_store) macro in `headers/arch/riscv64/regs.h`
 - [`Cbuf_AddText`](modules/progs.quake2generic.q2generic_minios.c.md#cbuf_addtext) function in `progs/quake2generic/q2generic_minios.c`
 - [`CC_ARACH`](modules/progs.doomgeneric.d_englsh.h.md#cc_arach) macro in `progs/doomgeneric/d_englsh.h`
 - [`CC_ARCH`](modules/progs.doomgeneric.d_englsh.h.md#cc_arch) macro in `progs/doomgeneric/d_englsh.h`
@@ -1215,13 +1272,26 @@
 - [`ceilingfunc_t`](modules/progs.doomgeneric.r_plane.h.md#ceilingfunc_t) variable in `progs/doomgeneric/r_plane.h`
 - [`ceilingline`](modules/progs.doomgeneric.p_local.h.md#ceilingline) variable in `progs/doomgeneric/p_local.h`
 - [`ceilingplane`](modules/progs.doomgeneric.r_state.h.md#ceilingplane) variable in `progs/doomgeneric/r_state.h`
+- [`cell`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-cell) attribute of `BX3DPackConfig` in `tools.bx3d_pack`
+- [`CELL`](modules/tools.bx3d_render_bob.py.md#cell) constant in `tools.bx3d_render_bob`
+- [`cell`](modules/tools.bx3d_tilegen.py.md#tilegenconfig-cell) attribute of `TileGenConfig` in `tools.bx3d_tilegen`
 - [`cell_class`](modules/tools.doom_pwad.py.md#cell_class) function in `tools.doom_pwad`
 - [`cell_corners`](modules/tools.doom_pwad.py.md#cell_corners) function in `tools.doom_pwad`
+- [`cell_index`](modules/tools.bx3d_render_bob.py.md#cell_index) function in `tools.bx3d_render_bob`
+- [`cell_xy`](modules/tools.bx3d_render_bob.py.md#cell_xy) function in `tools.bx3d_render_bob`
+- [`cells_h`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-cells_h) property of `BX3DPackConfig` in `tools.bx3d_pack`
+- [`cells_of`](modules/tools.bx3d_pack.py.md#cells_of) function in `tools.bx3d_pack`
+- [`cells_w`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-cells_w) property of `BX3DPackConfig` in `tools.bx3d_pack`
 - [`centerx`](modules/progs.doomgeneric.r_main.h.md#centerx) variable in `progs/doomgeneric/r_main.h`
 - [`centerxfrac`](modules/progs.doomgeneric.r_main.h.md#centerxfrac) variable in `progs/doomgeneric/r_main.h`
 - [`CENTERY`](modules/progs.doomgeneric.v_video.h.md#centery) macro in `progs/doomgeneric/v_video.h`
 - [`centery`](modules/progs.doomgeneric.r_main.h.md#centery) variable in `progs/doomgeneric/r_main.h`
 - [`centeryfrac`](modules/progs.doomgeneric.r_main.h.md#centeryfrac) variable in `progs/doomgeneric/r_main.h`
+- [`CFG`](modules/tools.bx3d_render_bob.py.md#cfg) constant in `tools.bx3d_render_bob`
+- [`CFG`](modules/tools.bx3d_render_ride.py.md#cfg) constant in `tools.bx3d_render_ride`
+- [`CFG`](modules/tools.bx3d_render_trench.py.md#cfg) constant in `tools.bx3d_render_trench`
+- [`CFG`](modules/tools.bx3d_tilegen.py.md#cfg) constant in `tools.bx3d_tilegen`
+- [`CFG_COLORS`](modules/tools.bx3d_render_bob.py.md#cfg_colors) constant in `tools.bx3d_render_bob`
 - [`CFG_EDIT_LINE_MAX`](modules/mcp.minios_mcp.py.md#cfg_edit_line_max) constant in `mcp.minios_mcp`
 - [`CFG_EDIT_MAX_LINES`](modules/mcp.minios_mcp.py.md#cfg_edit_max_lines) constant in `mcp.minios_mcp`
 - [`CFG_EDITOR_APPEND`](modules/mcp.minios_mcp.py.md#cfg_editor_append) constant in `mcp.minios_mcp`
@@ -1283,9 +1353,10 @@
 - [`check_stubs`](modules/tools.check_fork_stubs.py.md#check_stubs) function in `tools.check_fork_stubs`
 - [`checked_names`](modules/tools.check_syscall_sanitize.py.md#checked_names) function in `tools.check_syscall_sanitize`
 - [`CHECKS`](modules/tools.minios_hyper.py.md#hyperconfig-checks) attribute of `HyperConfig` in `tools.minios_hyper`
-- [`CHILD_OUTPUT`](modules/progs.arm64.a64test.c.md#child_output) macro in `progs/arm64/a64test.c`
+- [`CHILD_OUTPUT`](modules/progs.port.porttest.c.md#child_output) macro in `progs/port/porttest.c`
 - [`CHOICE_LEN`](modules/progs.settings.settings.c.md#choice_len) macro in `progs/settings/settings.c`
 - [`CHOICES_MAX`](modules/progs.settings.settings.c.md#choices_max) macro in `progs/settings/settings.c`
+- [`chomp_sprite`](modules/tools.bx3d_render_bob.py.md#chomp_sprite) function in `tools.bx3d_render_bob`
 - [`chrome_blur_counts`](modules/headers.vga_fb.h.md#chrome_blur_counts) function in `headers/vga_fb.h`
 - [`chrome_blur_counts`](modules/kernel.vga_fb.c.md#chrome_blur_counts) function in `kernel/vga_fb.c`
 - [`chrome_tint_t`](modules/kernel.vga_fb.c.md#chrome_tint_t) struct in `kernel/vga_fb.c`
@@ -1299,6 +1370,7 @@
 - [`chunk_leave_pm`](modules/arch.x86.boot.stage2.S.md#chunk_leave_pm) function in `arch/x86/boot/stage2.S`
 - [`chunk_resume`](modules/arch.x86.boot.stage2.S.md#chunk_resume) function in `arch/x86/boot/stage2.S`
 - [`chunk_sectors`](modules/arch.x86.boot.stage2.S.md#chunk_sectors) function in `arch/x86/boot/stage2.S`
+- [`CHUNK_SIZE`](modules/kernel.mm.c.md#chunk_size) macro in `kernel/mm.c`
 - [`chunk_size_ready`](modules/arch.x86.boot.stage2.S.md#chunk_size_ready) function in `arch/x86/boot/stage2.S`
 - [`ChunkHeader`](modules/progs.minicraft.minicraft.c.md#chunkheader) struct in `progs/minicraft/minicraft.c`
 - [`ci_eq`](modules/progs.asm.freedom.s.md#ci_eq) function in `progs/asm/freedom.s`
@@ -1333,28 +1405,29 @@
 - [`CLOCK_HALF_CHARS`](modules/kernel.settings.c.md#clock_half_chars) macro in `kernel/settings.c`
 - [`CLOCK_HZ_MAX`](modules/kernel.shell.c.md#clock_hz_max) macro in `kernel/shell.c`
 - [`CLOCK_HZ_MIN`](modules/kernel.shell.c.md#clock_hz_min) macro in `kernel/shell.c`
-- [`CLOCK_MAX`](modules/arch.arm64.linux_sys.c.md#clock_max) macro in `arch/arm64/linux_sys.c`
+- [`CLOCK_MAX`](modules/arch.common.linux_sys.c.md#clock_max) macro in `arch/common/linux_sys.c`
 - [`CLOCK_PROBE_US`](modules/kernel.shell.c.md#clock_probe_us) macro in `kernel/shell.c`
-- [`CLOCK_REALTIME`](modules/arch.arm64.linux_sys.c.md#clock_realtime) macro in `arch/arm64/linux_sys.c`
-- [`CLOCK_REALTIME_COARSE`](modules/arch.arm64.linux_sys.c.md#clock_realtime_coarse) macro in `arch/arm64/linux_sys.c`
+- [`CLOCK_REALTIME`](modules/arch.common.linux_sys.c.md#clock_realtime) macro in `arch/common/linux_sys.c`
+- [`CLOCK_REALTIME_COARSE`](modules/arch.common.linux_sys.c.md#clock_realtime_coarse) macro in `arch/common/linux_sys.c`
 - [`CLOCK_SECONDS_CHARS`](modules/kernel.settings.c.md#clock_seconds_chars) macro in `kernel/settings.c`
 - [`CLOCK_TIME_CHARS`](modules/kernel.settings.c.md#clock_time_chars) macro in `kernel/settings.c`
-- [`CLONE_CHILD_CLEARTID`](modules/arch.arm64.clone.c.md#clone_child_cleartid) macro in `arch/arm64/clone.c`
-- [`CLONE_CHILD_SETTID`](modules/arch.arm64.clone.c.md#clone_child_settid) macro in `arch/arm64/clone.c`
-- [`CLONE_CHILD_TID`](modules/arch.arm64.linux_sys.c.md#clone_child_tid) macro in `arch/arm64/linux_sys.c`
-- [`CLONE_DETACHED`](modules/arch.arm64.clone.c.md#clone_detached) macro in `arch/arm64/clone.c`
+- [`CLONE_CHILD_CLEARTID`](modules/arch.common.clone.c.md#clone_child_cleartid) macro in `arch/common/clone.c`
+- [`CLONE_CHILD_SETTID`](modules/arch.common.clone.c.md#clone_child_settid) macro in `arch/common/clone.c`
+- [`CLONE_CHILD_TID`](modules/arch.common.linux_sys.c.md#clone_child_tid) macro in `arch/common/linux_sys.c`
+- [`CLONE_DETACHED`](modules/arch.common.clone.c.md#clone_detached) macro in `arch/common/clone.c`
 - [`CLONE_FILES`](modules/headers.sched.h.md#clone_files) macro in `headers/sched.h`
-- [`CLONE_FS`](modules/arch.arm64.clone.c.md#clone_fs) macro in `arch/arm64/clone.c`
-- [`CLONE_KNOWN`](modules/arch.arm64.clone.c.md#clone_known) macro in `arch/arm64/clone.c`
-- [`CLONE_PARENT_SETTID`](modules/arch.arm64.clone.c.md#clone_parent_settid) macro in `arch/arm64/clone.c`
-- [`CLONE_PARENT_TID`](modules/arch.arm64.linux_sys.c.md#clone_parent_tid) macro in `arch/arm64/linux_sys.c`
-- [`CLONE_SETTLS`](modules/arch.arm64.clone.c.md#clone_settls) macro in `arch/arm64/clone.c`
-- [`CLONE_SIGHAND`](modules/arch.arm64.clone.c.md#clone_sighand) macro in `arch/arm64/clone.c`
-- [`CLONE_SIGNAL_MASK`](modules/arch.arm64.clone.c.md#clone_signal_mask) macro in `arch/arm64/clone.c`
-- [`CLONE_SYSVSEM`](modules/arch.arm64.clone.c.md#clone_sysvsem) macro in `arch/arm64/clone.c`
-- [`CLONE_THREAD`](modules/arch.arm64.clone.c.md#clone_thread) macro in `arch/arm64/clone.c`
-- [`CLONE_THREAD_NEEDS`](modules/arch.arm64.clone.c.md#clone_thread_needs) macro in `arch/arm64/clone.c`
-- [`CLONE_VFORK`](modules/arch.arm64.clone.c.md#clone_vfork) macro in `arch/arm64/clone.c`
+- [`CLONE_FS`](modules/arch.common.clone.c.md#clone_fs) macro in `arch/common/clone.c`
+- [`CLONE_KNOWN`](modules/arch.common.clone.c.md#clone_known) macro in `arch/common/clone.c`
+- [`CLONE_PARENT_SETTID`](modules/arch.common.clone.c.md#clone_parent_settid) macro in `arch/common/clone.c`
+- [`CLONE_PARENT_TID`](modules/arch.common.linux_sys.c.md#clone_parent_tid) macro in `arch/common/linux_sys.c`
+- [`CLONE_SETTLS`](modules/arch.common.clone.c.md#clone_settls) macro in `arch/common/clone.c`
+- [`CLONE_SIGHAND`](modules/arch.common.clone.c.md#clone_sighand) macro in `arch/common/clone.c`
+- [`CLONE_SIGNAL_MASK`](modules/arch.common.clone.c.md#clone_signal_mask) macro in `arch/common/clone.c`
+- [`CLONE_SYSVSEM`](modules/arch.common.clone.c.md#clone_sysvsem) macro in `arch/common/clone.c`
+- [`CLONE_THREAD`](modules/arch.common.clone.c.md#clone_thread) macro in `arch/common/clone.c`
+- [`CLONE_THREAD_FLAG`](modules/kernel.pledge.c.md#clone_thread_flag) macro in `kernel/pledge.c`
+- [`CLONE_THREAD_NEEDS`](modules/arch.common.clone.c.md#clone_thread_needs) macro in `arch/common/clone.c`
+- [`CLONE_VFORK`](modules/arch.common.clone.c.md#clone_vfork) macro in `arch/common/clone.c`
 - [`CLONE_VM`](modules/headers.sched.h.md#clone_vm) macro in `headers/sched.h`
 - [`close`](modules/mcp.mcp_dbg_driver.py.md#client-close) method of `Client` in `mcp.mcp_dbg_driver`
 - [`close`](modules/mcp.mcp_dogfood.py.md#client-close) method of `Client` in `mcp.mcp_dogfood`
@@ -1367,7 +1440,7 @@
 - [`close`](modules/progs.src.freedom.c.md#close) function in `progs/src/freedom.c`
 - [`close`](modules/progs.src.http.c.md#close) function in `progs/src/http.c`
 - [`close`](modules/progs.src.mtop.c.md#close) function in `progs/src/mtop.c`
-- [`CLOSE_RANGE_CLOEXEC`](modules/arch.arm64.linux_sys.c.md#close_range_cloexec) macro in `arch/arm64/linux_sys.c`
+- [`CLOSE_RANGE_CLOEXEC`](modules/arch.common.linux_sys.c.md#close_range_cloexec) macro in `arch/common/linux_sys.c`
 - [`cmap_to_fb`](modules/progs.doomgeneric.i_video.c.md#cmap_to_fb) function in `progs/doomgeneric/i_video.c`
 - [`cmap_to_rgb565`](modules/progs.doomgeneric.i_video.c.md#cmap_to_rgb565) function in `progs/doomgeneric/i_video.c`
 - [`cmd`](modules/tools.minios_gui.py.md#qmp-cmd) method of `QMP` in `tools.minios_gui`
@@ -1376,7 +1449,11 @@
 - [`CMD_BUF_SZ`](modules/headers.shell.h.md#cmd_buf_sz) macro in `headers/shell.h`
 - [`cmd_build`](modules/tools.doom_pwad.py.md#cmd_build) function in `tools.doom_pwad`
 - [`cmd_check`](modules/tools.doom_pwad.py.md#cmd_check) function in `tools.doom_pwad`
+- [`cmd_diff`](modules/tools.syscall_gap.py.md#cmd_diff) function in `tools.syscall_gap`
+- [`cmd_extract`](modules/tools.syscall_gap.py.md#cmd_extract) function in `tools.syscall_gap`
 - [`CMD_TIMEOUT`](modules/tools.minios_hyper.py.md#hyperconfig-cmd_timeout) attribute of `HyperConfig` in `tools.minios_hyper`
+- [`cmd_trace`](modules/tools.syscall_gap.py.md#cmd_trace) function in `tools.syscall_gap`
+- [`cmd_verify`](modules/tools.syscall_gap.py.md#cmd_verify) function in `tools.syscall_gap`
 - [`CMOS_DATA_PORT`](modules/headers.arch.x86.boot.bootdefs.h.md#cmos_data_port) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`CMOS_EXTMEM_BASE`](modules/headers.arch.x86.boot.bootdefs.h.md#cmos_extmem_base) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`CMOS_EXTMEM_UNIT`](modules/headers.arch.x86.boot.bootdefs.h.md#cmos_extmem_unit) macro in `headers/arch/x86/boot/bootdefs.h`
@@ -1391,6 +1468,7 @@
 - [`code`](modules/progs.nuklear.cvm_emit.c.md#code) function in `progs/nuklear/cvm_emit.c`
 - [`codebuf`](modules/progs.nuklear.cvm_emit.c.md#codebuf) struct in `progs/nuklear/cvm_emit.c`
 - [`coherent`](modules/kernel.mm.paging.c.md#coherent) function in `kernel/mm/paging.c`
+- [`coin_sprite`](modules/tools.bx3d_render_bob.py.md#coin_sprite) function in `tools.bx3d_render_bob`
 - [`COL_BG`](modules/headers.vga_fb.h.md#col_bg) macro in `headers/vga_fb.h`
 - [`COL_BLACK`](modules/headers.vga_fb.h.md#col_black) macro in `headers/vga_fb.h`
 - [`COL_BORDER`](modules/headers.vga_fb.h.md#col_border) macro in `headers/vga_fb.h`
@@ -1407,6 +1485,7 @@
 - [`COL_TITLE_TXT`](modules/headers.vga_fb.h.md#col_title_txt) macro in `headers/vga_fb.h`
 - [`COL_TITLEBAR`](modules/headers.vga_fb.h.md#col_titlebar) macro in `headers/vga_fb.h`
 - [`COL_WHITE`](modules/headers.vga_fb.h.md#col_white) macro in `headers/vga_fb.h`
+- [`collect_source_files`](modules/tools.syscall_gap.py.md#collect_source_files) function in `tools.syscall_gap`
 - [`color`](modules/progs.doomgeneric.doomgeneric_minios.c.md#color) struct in `progs/doomgeneric/doomgeneric_minios.c`
 - [`color`](modules/progs.doomgeneric.i_video.c.md#color) struct in `progs/doomgeneric/i_video.c`
 - [`colormaps`](modules/progs.doomgeneric.r_state.h.md#colormaps) variable in `progs/doomgeneric/r_state.h`
@@ -1441,7 +1520,9 @@
 - [`Config`](modules/tools.filter_menu.py.md#config) class in `tools.filter_menu`
 - [`Config`](modules/tools.mbr_table.py.md#config) class in `tools.mbr_table`
 - [`Config`](modules/tools.mk_ui_font.py.md#config) class in `tools.mk_ui_font`
+- [`Config`](modules/tools.profile_guest.py.md#config) class in `tools.profile_guest`
 - [`Config`](modules/tools.sign_elf.py.md#config) class in `tools.sign_elf`
+- [`Config`](modules/tools.syscall_gap.py.md#config) class in `tools.syscall_gap`
 - [`CONFIG_VARIABLE_FLOAT`](modules/progs.doomgeneric.m_config.c.md#config_variable_float) macro in `progs/doomgeneric/m_config.c`
 - [`CONFIG_VARIABLE_GENERIC`](modules/progs.doomgeneric.m_config.c.md#config_variable_generic) macro in `progs/doomgeneric/m_config.c`
 - [`CONFIG_VARIABLE_INT`](modules/progs.doomgeneric.m_config.c.md#config_variable_int) macro in `progs/doomgeneric/m_config.c`
@@ -1463,6 +1544,8 @@
 - [`console_getc`](modules/kernel.console_in.c.md#console_getc) function in `kernel/console_in.c`
 - [`console_history_page`](modules/headers.kernel.console_in.h.md#console_history_page) function in `headers/kernel/console_in.h`
 - [`console_history_page`](modules/kernel.console_in.c.md#console_history_page) function in `kernel/console_in.c`
+- [`console_input_pending`](modules/headers.kernel.h.md#console_input_pending) function in `headers/kernel.h`
+- [`console_input_pending`](modules/kernel.console_in.c.md#console_input_pending) function in `kernel/console_in.c`
 - [`console_job_get`](modules/headers.kernel.console_in.h.md#console_job_get) function in `headers/kernel/console_in.h`
 - [`console_job_get`](modules/kernel.console_in.c.md#console_job_get) function in `kernel/console_in.c`
 - [`console_job_try`](modules/headers.kernel.console_in.h.md#console_job_try) function in `headers/kernel/console_in.h`
@@ -1500,8 +1583,10 @@
 - [`Consumers`](modules/headers.kernel.console_in.h.md#consumers) function in `headers/kernel/console_in.h`
 - [`cont`](modules/tools.minios_hyper.py.md#gdbchannel-cont) method of `GdbChannel` in `tools.minios_hyper`
 - [`content`](modules/kernel.vga_fb.c.md#content) function in `kernel/vga_fb.c`
+- [`CONTENT_VERSIONS`](modules/fs.minifs.c.md#content_versions) macro in `fs/minifs.c`
 - [`context`](modules/kernel.sched.c.md#context) function in `kernel/sched.c`
 - [`context`](modules/kernel.shell.c.md#context) function in `kernel/shell.c`
+- [`convert_view`](modules/tools.bx3d_render_trench.py.md#convert_view) function in `tools.bx3d_render_trench`
 - [`coordinates`](modules/kernel.vga_fb.c.md#coordinates) function in `kernel/vga_fb.c`
 - [`coords`](modules/progs.wl.wl_mini.h.md#coords) function in `progs/wl/wl_mini.h`
 - [`copy`](modules/kernel.sched.c.md#copy) function in `kernel/sched.c`
@@ -1637,6 +1722,7 @@
 - [`CURSOR_W`](modules/headers.kernel.vga_cursor.h.md#cursor_w) macro in `headers/kernel/vga_cursor.h`
 - [`curve_d`](modules/tools.sign_elf.py.md#config-curve_d) attribute of `Config` in `tools.sign_elf`
 - [`cvm_compile`](modules/progs.nuklear.cvm_emit.c.md#cvm_compile) function in `progs/nuklear/cvm_emit.c`
+- [`cvm_foreground_active`](modules/headers.sched.h.md#cvm_foreground_active) variable in `headers/sched.h`
 - [`CVM_FUNC_ENTRY_SIZE`](modules/progs.nuklear.cvm_emit.c.md#cvm_func_entry_size) macro in `progs/nuklear/cvm_emit.c`
 - [`CVM_GLOBAL_ENTRY_SIZE`](modules/progs.nuklear.cvm_emit.c.md#cvm_global_entry_size) macro in `progs/nuklear/cvm_emit.c`
 - [`CVM_MAGIC_0`](modules/progs.nuklear.cvm_emit.c.md#cvm_magic_0) macro in `progs/nuklear/cvm_emit.c`
@@ -1762,16 +1848,21 @@
 - [`decision`](modules/headers.perm.h.md#decision) function in `headers/perm.h`
 - [`decode`](modules/tools.minios_hyper.py.md#rspcodec-decode) staticmethod of `RspCodec` in `tools.minios_hyper`
 - [`decode_point`](modules/tools.sign_elf.py.md#decode_point) function in `tools.sign_elf`
+- [`decode_view`](modules/tools.bx3d_pack.py.md#decode_view) function in `tools.bx3d_pack`
 - [`DEEPEN_STEP_COMMITS`](modules/tools.update_sources.py.md#deepen_step_commits) constant in `tools.update_sources`
 - [`deepen_upstream`](modules/tools.update_sources.py.md#deepen_upstream) function in `tools.update_sources`
+- [`DEFAULT_CFG`](modules/tools.bx3d_pack.py.md#default_cfg) constant in `tools.bx3d_pack`
 - [`default_collection_t`](modules/progs.doomgeneric.m_config.c.md#default_collection_t) struct in `progs/doomgeneric/m_config.c`
 - [`DEFAULT_CPG_PATH`](modules/tools.check_cohesion.py.md#default_cpg_path) constant in `tools.check_cohesion`
 - [`DEFAULT_CPG_PATH`](modules/tools.check_surprising.py.md#default_cpg_path) constant in `tools.check_surprising`
 - [`DEFAULT_DEST`](modules/progs.micropython.variants.minios.lib.mip.py.md#default_dest) constant in `progs.micropython.variants.minios.lib.mip`
 - [`default_dir`](modules/tools.update_sources.py.md#repo-default_dir) attribute of `Repo` in `tools.update_sources`
+- [`default_dispatch_files`](modules/tools.syscall_gap.py.md#config-default_dispatch_files) attribute of `Config` in `tools.syscall_gap`
 - [`DEFAULT_KB`](modules/tools.check_kb_sync.py.md#default_kb) constant in `tools.check_kb_sync`
 - [`DEFAULT_MIN_HOPS`](modules/tools.check_surprising.py.md#default_min_hops) constant in `tools.check_surprising`
+- [`default_minios`](modules/tools.syscall_gap.py.md#config-default_minios) attribute of `Config` in `tools.syscall_gap`
 - [`DEFAULT_OUT`](modules/tools.gen_avatar.py.md#avatarconfig-default_out) attribute of `AvatarConfig` in `tools.gen_avatar`
+- [`default_out`](modules/tools.syscall_gap.py.md#config-default_out) attribute of `Config` in `tools.syscall_gap`
 - [`DEFAULT_RAM`](modules/progs.doomgeneric.i_system.c.md#default_ram) macro in `progs/doomgeneric/i_system.c`
 - [`DEFAULT_SIZE`](modules/tools.mk_ui_font.py.md#config-default_size) attribute of `Config` in `tools.mk_ui_font`
 - [`DEFAULT_SNAPSHOT`](modules/tools.update_sources.py.md#default_snapshot) constant in `tools.update_sources`
@@ -1780,8 +1871,10 @@
 - [`_DEFAULT_SOURCE`](modules/progs.tls_u.tls_u_port.c.md#_default_source) macro in `progs/tls_u/tls_u_port.c`
 - [`DEFAULT_SPECHIT_MAGIC`](modules/progs.doomgeneric.p_map.c.md#default_spechit_magic) macro in `progs/doomgeneric/p_map.c`
 - [`default_t`](modules/progs.doomgeneric.m_config.c.md#default_t) struct in `progs/doomgeneric/m_config.c`
+- [`default_target`](modules/tools.syscall_gap.py.md#config-default_target) attribute of `Config` in `tools.syscall_gap`
 - [`DEFAULT_THRESHOLD`](modules/tools.check_cohesion.py.md#default_threshold) constant in `tools.check_cohesion`
 - [`DEFAULT_THRESHOLD`](modules/tools.check_complexity.py.md#default_threshold) constant in `tools.check_complexity`
+- [`default_timeout_s`](modules/tools.syscall_gap.py.md#config-default_timeout_s) attribute of `Config` in `tools.syscall_gap`
 - [`definitions`](modules/progs.vedit.vedit.c.md#definitions) function in `progs/vedit/vedit.c`
 - [`DEFLATE_LEVEL`](modules/tools.mkramdisk.py.md#deflate_level) constant in `tools.mkramdisk`
 - [`degenmobj_t`](modules/progs.doomgeneric.r_defs.h.md#degenmobj_t) struct in `progs/doomgeneric/r_defs.h`
@@ -1861,28 +1954,16 @@
 - [`demoplayback`](modules/progs.doomgeneric.doomstat.h.md#demoplayback) variable in `progs/doomgeneric/doomstat.h`
 - [`demorecording`](modules/progs.doomgeneric.doomstat.h.md#demorecording) variable in `progs/doomgeneric/doomstat.h`
 - [`demux`](modules/headers.net.h.md#demux) function in `headers/net.h`
-- [`DENTS_MAX`](modules/arch.arm64.linux_sys.c.md#dents_max) macro in `arch/arm64/linux_sys.c`
+- [`DENTS_MAX`](modules/arch.common.linux_sys.c.md#dents_max) macro in `arch/common/linux_sys.c`
 - [`dependencies`](modules/headers.fdt.h.md#dependencies) function in `headers/fdt.h`
 - [`der_tlv`](modules/net.tls_x509.c.md#der_tlv) struct in `net/tls_x509.c`
 - [`deref_template`](modules/tools.check_syscall_sanitize.py.md#config-deref_template) attribute of `Config` in `tools.check_syscall_sanitize`
 - [`dereferencing_callees`](modules/tools.check_syscall_sanitize.py.md#config-dereferencing_callees) attribute of `Config` in `tools.check_syscall_sanitize`
-- [`DESC_ADDR`](modules/arch.arm64.user.c.md#desc_addr) macro in `arch/arm64/user.c`
-- [`DESC_AF`](modules/arch.arm64.user.c.md#desc_af) macro in `arch/arm64/user.c`
-- [`DESC_ATTR`](modules/arch.arm64.user.c.md#desc_attr) macro in `arch/arm64/user.c`
-- [`DESC_BLOCK`](modules/arch.arm64.user.c.md#desc_block) macro in `arch/arm64/user.c`
-- [`DESC_BORROWED`](modules/arch.arm64.user.c.md#desc_borrowed) macro in `arch/arm64/user.c`
 - [`desc_bytes`](modules/tools.sign_elf.py.md#config-desc_bytes) attribute of `Config` in `tools.sign_elf`
 - [`DESC_DONE`](modules/drivers.intel_nic.c.md#desc_done) macro in `drivers/intel_nic.c`
-- [`DESC_EL0`](modules/arch.arm64.user.c.md#desc_el0) macro in `arch/arm64/user.c`
 - [`DESC_END`](modules/drivers.intel_nic.c.md#desc_end) macro in `drivers/intel_nic.c`
-- [`DESC_INNER`](modules/arch.arm64.user.c.md#desc_inner) macro in `arch/arm64/user.c`
 - [`DESC_LEN`](modules/drivers.intel_nic.c.md#desc_len) macro in `drivers/intel_nic.c`
 - [`desc_padded`](modules/tools.sign_elf.py.md#config-desc_padded) attribute of `Config` in `tools.sign_elf`
-- [`DESC_PAGE`](modules/arch.arm64.user.c.md#desc_page) macro in `arch/arm64/user.c`
-- [`DESC_PXN`](modules/arch.arm64.user.c.md#desc_pxn) macro in `arch/arm64/user.c`
-- [`DESC_RO`](modules/arch.arm64.user.c.md#desc_ro) macro in `arch/arm64/user.c`
-- [`DESC_TABLE`](modules/arch.arm64.user.c.md#desc_table) macro in `arch/arm64/user.c`
-- [`DESC_UXN`](modules/arch.arm64.user.c.md#desc_uxn) macro in `arch/arm64/user.c`
 - [`descriptor`](modules/kernel.sched.c.md#descriptor) function in `kernel/sched.c`
 - [`DESK_PAL_SIZE`](modules/kernel.vga_fb.c.md#desk_pal_size) macro in `kernel/vga_fb.c`
 - [`desktop_launch`](modules/headers.kernel.h.md#desktop_launch) function in `headers/kernel.h`
@@ -2007,6 +2088,7 @@
 - [`DIR_HDR`](modules/tools.minifs_fsck.py.md#dir_hdr) constant in `tools.minifs_fsck`
 - [`DIR_HDR`](modules/tools.minifs_saves.py.md#dir_hdr) constant in `tools.minifs_saves`
 - [`DIR_LIST_CAP`](modules/progs.settings.settings.c.md#dir_list_cap) macro in `progs/settings/settings.c`
+- [`DIR_MODE`](modules/progs.src.bsdsec.c.md#dir_mode) macro in `progs/src/bsdsec.c`
 - [`DIR_SEPARATOR`](modules/progs.doomgeneric.doomtype.h.md#dir_separator) macro in `progs/doomgeneric/doomtype.h`
 - [`DIR_SEPARATOR`](modules/progs.doomgeneric.doomtype.h.md#dir_separator) macro in `progs/doomgeneric/doomtype.h`
 - [`DIR_SEPARATOR_S`](modules/progs.doomgeneric.doomtype.h.md#dir_separator_s) macro in `progs/doomgeneric/doomtype.h`
@@ -2037,10 +2119,12 @@
 - [`DISPI_REG_YRES`](modules/arch.x86.bochs_vbe.c.md#dispi_reg_yres) macro in `arch/x86/bochs_vbe.c`
 - [`DISPLAY`](modules/tools.minios_gui.py.md#display) constant in `tools.minios_gui`
 - [`display`](modules/tools.boot_wl.py.md#wlbootconfig-display) attribute of `WlBootConfig` in `tools.boot_wl`
-- [`DISPLAY_W`](modules/arch.arm64.main.c.md#display_w) macro in `arch/arm64/main.c`
+- [`DISPLAY_W`](modules/arch.common.main.c.md#display_w) macro in `arch/common/main.c`
 - [`displayplayer`](modules/progs.doomgeneric.doomstat.h.md#displayplayer) variable in `progs/doomgeneric/doomstat.h`
+- [`dist_path`](modules/tools.bx3d_render_bob.py.md#dist_path) function in `tools.bx3d_render_bob`
 - [`DISTMAP`](modules/progs.doomgeneric.r_main.c.md#distmap) macro in `progs/doomgeneric/r_main.c`
 - [`distscale`](modules/progs.doomgeneric.r_plane.h.md#distscale) variable in `progs/doomgeneric/r_plane.h`
+- [`dither_cells`](modules/tools.bx3d_pack.py.md#dither_cells) function in `tools.bx3d_pack`
 - [`div_round_up`](modules/tools.mkfs.minifs.py.md#div_round_up) function in `tools.mkfs.minifs`
 - [`divline_t`](modules/progs.doomgeneric.p_local.h.md#divline_t) struct in `progs/doomgeneric/p_local.h`
 - [`_dl_argv`](modules/progs.pokemon.platform_minios.c.md#_dl_argv) function in `progs/pokemon/platform_minios.c`
@@ -2138,24 +2222,26 @@
 - [`do_getpgid`](modules/kernel.sched.c.md#do_getpgid) function in `kernel/sched.c`
 - [`do_getsid`](modules/headers.sched.h.md#do_getsid) function in `headers/sched.h`
 - [`do_getsid`](modules/kernel.sched.c.md#do_getsid) function in `kernel/sched.c`
-- [`do_group_exit`](modules/arch.arm64.process.c.md#do_group_exit) function in `arch/arm64/process.c`
+- [`do_group_exit`](modules/arch.common.process.c.md#do_group_exit) function in `arch/common/process.c`
 - [`do_group_exit`](modules/headers.sched.h.md#do_group_exit) function in `headers/sched.h`
 - [`do_group_exit`](modules/kernel.sched.c.md#do_group_exit) function in `kernel/sched.c`
-- [`do_kill`](modules/arch.arm64.task.c.md#do_kill) function in `arch/arm64/task.c`
+- [`do_kill`](modules/arch.common.task.c.md#do_kill) function in `arch/common/task.c`
 - [`do_kill`](modules/headers.sched.h.md#do_kill) function in `headers/sched.h`
 - [`do_kill`](modules/kernel.sched.c.md#do_kill) function in `kernel/sched.c`
 - [`do_kill_code`](modules/headers.sched.h.md#do_kill_code) function in `headers/sched.h`
 - [`do_kill_code`](modules/kernel.sched.c.md#do_kill_code) function in `kernel/sched.c`
 - [`do_linux_clone`](modules/headers.sched.h.md#do_linux_clone) function in `headers/sched.h`
-- [`do_proc_exit`](modules/arch.arm64.process.c.md#do_proc_exit) function in `arch/arm64/process.c`
+- [`do_proc_exit`](modules/arch.common.process.c.md#do_proc_exit) function in `arch/common/process.c`
 - [`do_proc_exit`](modules/headers.syscalls_proc.h.md#do_proc_exit) function in `headers/syscalls_proc.h`
-- [`do_setpgid`](modules/arch.arm64.task.c.md#do_setpgid) function in `arch/arm64/task.c`
+- [`do_setpgid`](modules/arch.common.task.c.md#do_setpgid) function in `arch/common/task.c`
 - [`do_setpgid`](modules/headers.sched.h.md#do_setpgid) function in `headers/sched.h`
 - [`do_setpgid`](modules/kernel.sched.c.md#do_setpgid) function in `kernel/sched.c`
 - [`do_setsid`](modules/headers.sched.h.md#do_setsid) function in `headers/sched.h`
 - [`do_setsid`](modules/kernel.sched.c.md#do_setsid) function in `kernel/sched.c`
 - [`do_thread_spawn`](modules/headers.sched.h.md#do_thread_spawn) function in `headers/sched.h`
 - [`do_thread_spawn`](modules/kernel.sched.c.md#do_thread_spawn) function in `kernel/sched.c`
+- [`do_waitid_linux`](modules/headers.sched.h.md#do_waitid_linux) function in `headers/sched.h`
+- [`do_waitid_linux`](modules/kernel.sched.c.md#do_waitid_linux) function in `kernel/sched.c`
 - [`do_waitpid`](modules/headers.sched.h.md#do_waitpid) function in `headers/sched.h`
 - [`do_waitpid`](modules/kernel.sched.c.md#do_waitpid) function in `kernel/sched.c`
 - [`do_waitpid_linux`](modules/headers.sched.h.md#do_waitpid_linux) function in `headers/sched.h`
@@ -2182,6 +2268,7 @@
 - [`dom_append`](modules/progs.asm.freedom.s.md#dom_append) function in `progs/asm/freedom.s`
 - [`dom_nl`](modules/progs.asm.freedom.s.md#dom_nl) function in `progs/asm/freedom.s`
 - [`dom_space`](modules/progs.asm.freedom.s.md#dom_space) function in `progs/asm/freedom.s`
+- [`DOMAIN_UNIX`](modules/kernel.pledge.c.md#domain_unix) macro in `kernel/pledge.c`
 - [`DONE`](modules/tools.check_one_boot.py.md#config-done) attribute of `Config` in `tools.check_one_boot`
 - [`doom1_endmsg`](modules/progs.doomgeneric.dstrings.h.md#doom1_endmsg) variable in `progs/doomgeneric/dstrings.h`
 - [`doom2_endmsg`](modules/progs.doomgeneric.dstrings.h.md#doom2_endmsg) variable in `progs/doomgeneric/dstrings.h`
@@ -2210,6 +2297,9 @@
 - [`DOS_MEM_DUMP_SIZE`](modules/progs.doomgeneric.i_system.c.md#dos_mem_dump_size) macro in `progs/doomgeneric/i_system.c`
 - [`DOSY`](modules/progs.doomgeneric.d_englsh.h.md#dosy) macro in `progs/doomgeneric/d_englsh.h`
 - [`Downscale`](modules/headers.wm_gfxview.h.md#downscale) function in `headers/wm_gfxview.h`
+- [`drag`](modules/tools.profile_guest.py.md#drag) function in `tools.profile_guest`
+- [`DRAG_RADIUS`](modules/tools.profile_guest.py.md#config-drag_radius) attribute of `Config` in `tools.profile_guest`
+- [`DRAG_STEPS`](modules/tools.profile_guest.py.md#config-drag_steps) attribute of `Config` in `tools.profile_guest`
 - [`DRAW_PIXEL2`](modules/progs.doomgeneric.i_scale.c.md#draw_pixel2) macro in `progs/doomgeneric/i_scale.c`
 - [`DRAW_PIXEL3`](modules/progs.doomgeneric.i_scale.c.md#draw_pixel3) macro in `progs/doomgeneric/i_scale.c`
 - [`DRAW_PIXEL4`](modules/progs.doomgeneric.i_scale.c.md#draw_pixel4) macro in `progs/doomgeneric/i_scale.c`
@@ -2242,51 +2332,54 @@
 - [`E2TEXT`](modules/progs.doomgeneric.d_englsh.h.md#e2text) macro in `progs/doomgeneric/d_englsh.h`
 - [`E3TEXT`](modules/progs.doomgeneric.d_englsh.h.md#e3text) macro in `progs/doomgeneric/d_englsh.h`
 - [`E4TEXT`](modules/progs.doomgeneric.d_englsh.h.md#e4text) macro in `progs/doomgeneric/d_englsh.h`
-- [`E_ACCES`](modules/arch.arm64.linux_sys.c.md#e_acces) macro in `arch/arm64/linux_sys.c`
-- [`E_ACCES`](modules/arch.arm64.user.c.md#e_acces) macro in `arch/arm64/user.c`
-- [`E_AGAIN`](modules/arch.arm64.clone.c.md#e_again) macro in `arch/arm64/clone.c`
-- [`E_AGAIN`](modules/arch.arm64.linux_sys.c.md#e_again) macro in `arch/arm64/linux_sys.c`
-- [`E_AGAIN`](modules/arch.arm64.task.c.md#e_again) macro in `arch/arm64/task.c`
-- [`E_BADF`](modules/arch.arm64.linux_sys.c.md#e_badf) macro in `arch/arm64/linux_sys.c`
-- [`E_CHILD`](modules/arch.arm64.clone.c.md#e_child) macro in `arch/arm64/clone.c`
-- [`E_INVAL`](modules/arch.arm64.clone.c.md#e_inval) macro in `arch/arm64/clone.c`
-- [`E_INVAL`](modules/arch.arm64.linux_sys.c.md#e_inval) macro in `arch/arm64/linux_sys.c`
-- [`E_INVAL`](modules/arch.arm64.user.c.md#e_inval) macro in `arch/arm64/user.c`
-- [`E_ISDIR`](modules/arch.arm64.linux_sys.c.md#e_isdir) macro in `arch/arm64/linux_sys.c`
+- [`E_ACCES`](modules/arch.common.linux_sys.c.md#e_acces) macro in `arch/common/linux_sys.c`
+- [`E_ACCES`](modules/arch.common.user.c.md#e_acces) macro in `arch/common/user.c`
+- [`E_AGAIN`](modules/arch.common.clone.c.md#e_again) macro in `arch/common/clone.c`
+- [`E_AGAIN`](modules/arch.common.linux_sys.c.md#e_again) macro in `arch/common/linux_sys.c`
+- [`E_AGAIN`](modules/arch.common.task.c.md#e_again) macro in `arch/common/task.c`
+- [`E_BADF`](modules/arch.common.linux_sys.c.md#e_badf) macro in `arch/common/linux_sys.c`
+- [`E_CHILD`](modules/arch.common.clone.c.md#e_child) macro in `arch/common/clone.c`
+- [`E_CHILD`](modules/arch.common.linux_sys.c.md#e_child) macro in `arch/common/linux_sys.c`
+- [`E_INVAL`](modules/arch.common.clone.c.md#e_inval) macro in `arch/common/clone.c`
+- [`E_INVAL`](modules/arch.common.linux_sys.c.md#e_inval) macro in `arch/common/linux_sys.c`
+- [`E_INVAL`](modules/arch.common.user.c.md#e_inval) macro in `arch/common/user.c`
+- [`E_IO`](modules/arch.common.linux_sys.c.md#e_io) macro in `arch/common/linux_sys.c`
+- [`E_ISDIR`](modules/arch.common.linux_sys.c.md#e_isdir) macro in `arch/common/linux_sys.c`
 - [`e_machine_x86_64`](modules/tools.sign_elf.py.md#config-e_machine_x86_64) attribute of `Config` in `tools.sign_elf`
-- [`E_MFILE`](modules/arch.arm64.linux_sys.c.md#e_mfile) macro in `arch/arm64/linux_sys.c`
-- [`E_NAMETOOLONG`](modules/arch.arm64.linux_sys.c.md#e_nametoolong) macro in `arch/arm64/linux_sys.c`
-- [`E_NOENT`](modules/arch.arm64.clone.c.md#e_noent) macro in `arch/arm64/clone.c`
-- [`E_NOENT`](modules/arch.arm64.linux_sys.c.md#e_noent) macro in `arch/arm64/linux_sys.c`
-- [`E_NOEXEC`](modules/arch.arm64.clone.c.md#e_noexec) macro in `arch/arm64/clone.c`
-- [`E_NOMEM`](modules/arch.arm64.clone.c.md#e_nomem) macro in `arch/arm64/clone.c`
-- [`E_NOMEM`](modules/arch.arm64.linux_sys.c.md#e_nomem) macro in `arch/arm64/linux_sys.c`
-- [`E_NOMEM`](modules/arch.arm64.task.c.md#e_nomem) macro in `arch/arm64/task.c`
-- [`E_NOMEM`](modules/arch.arm64.user.c.md#e_nomem) macro in `arch/arm64/user.c`
-- [`E_NOSYS`](modules/arch.arm64.clone.c.md#e_nosys) macro in `arch/arm64/clone.c`
-- [`E_NOSYS`](modules/arch.arm64.linux_sys.c.md#e_nosys) macro in `arch/arm64/linux_sys.c`
-- [`E_NOTDIR`](modules/arch.arm64.linux_sys.c.md#e_notdir) macro in `arch/arm64/linux_sys.c`
-- [`E_NOTEMPTY`](modules/arch.arm64.linux_sys.c.md#e_notempty) macro in `arch/arm64/linux_sys.c`
-- [`E_NOTTY`](modules/arch.arm64.linux_sys.c.md#e_notty) macro in `arch/arm64/linux_sys.c`
-- [`E_PERM`](modules/arch.arm64.task.c.md#e_perm) macro in `arch/arm64/task.c`
-- [`E_RANGE`](modules/arch.arm64.linux_sys.c.md#e_range) macro in `arch/arm64/linux_sys.c`
-- [`E_ROFS`](modules/arch.arm64.linux_sys.c.md#e_rofs) macro in `arch/arm64/linux_sys.c`
-- [`E_SPIPE`](modules/arch.arm64.linux_sys.c.md#e_spipe) macro in `arch/arm64/linux_sys.c`
-- [`E_SRCH`](modules/arch.arm64.clone.c.md#e_srch) macro in `arch/arm64/clone.c`
-- [`E_SRCH`](modules/arch.arm64.task.c.md#e_srch) macro in `arch/arm64/task.c`
-- [`E_TIMEDOUT`](modules/arch.arm64.clone.c.md#e_timedout) macro in `arch/arm64/clone.c`
+- [`E_MFILE`](modules/arch.common.linux_sys.c.md#e_mfile) macro in `arch/common/linux_sys.c`
+- [`E_NAMETOOLONG`](modules/arch.common.linux_sys.c.md#e_nametoolong) macro in `arch/common/linux_sys.c`
+- [`E_NOENT`](modules/arch.common.clone.c.md#e_noent) macro in `arch/common/clone.c`
+- [`E_NOENT`](modules/arch.common.linux_sys.c.md#e_noent) macro in `arch/common/linux_sys.c`
+- [`E_NOEXEC`](modules/arch.common.clone.c.md#e_noexec) macro in `arch/common/clone.c`
+- [`E_NOMEM`](modules/arch.common.clone.c.md#e_nomem) macro in `arch/common/clone.c`
+- [`E_NOMEM`](modules/arch.common.linux_sys.c.md#e_nomem) macro in `arch/common/linux_sys.c`
+- [`E_NOMEM`](modules/arch.common.task.c.md#e_nomem) macro in `arch/common/task.c`
+- [`E_NOMEM`](modules/arch.common.user.c.md#e_nomem) macro in `arch/common/user.c`
+- [`E_NOSYS`](modules/arch.common.clone.c.md#e_nosys) macro in `arch/common/clone.c`
+- [`E_NOSYS`](modules/arch.common.linux_sys.c.md#e_nosys) macro in `arch/common/linux_sys.c`
+- [`E_NOTDIR`](modules/arch.common.linux_sys.c.md#e_notdir) macro in `arch/common/linux_sys.c`
+- [`E_NOTEMPTY`](modules/arch.common.linux_sys.c.md#e_notempty) macro in `arch/common/linux_sys.c`
+- [`E_NOTTY`](modules/arch.common.linux_sys.c.md#e_notty) macro in `arch/common/linux_sys.c`
+- [`E_OPNOTSUPP`](modules/arch.common.linux_sys.c.md#e_opnotsupp) macro in `arch/common/linux_sys.c`
+- [`E_PERM`](modules/arch.common.task.c.md#e_perm) macro in `arch/common/task.c`
+- [`E_RANGE`](modules/arch.common.linux_sys.c.md#e_range) macro in `arch/common/linux_sys.c`
+- [`E_ROFS`](modules/arch.common.linux_sys.c.md#e_rofs) macro in `arch/common/linux_sys.c`
+- [`E_SPIPE`](modules/arch.common.linux_sys.c.md#e_spipe) macro in `arch/common/linux_sys.c`
+- [`E_SRCH`](modules/arch.common.clone.c.md#e_srch) macro in `arch/common/clone.c`
+- [`E_SRCH`](modules/arch.common.linux_sys.c.md#e_srch) macro in `arch/common/linux_sys.c`
+- [`E_SRCH`](modules/arch.common.task.c.md#e_srch) macro in `arch/common/task.c`
+- [`E_TIMEDOUT`](modules/arch.common.clone.c.md#e_timedout) macro in `arch/common/clone.c`
 - [`EACCES`](modules/headers.kernel.h.md#eacces) macro in `headers/kernel.h`
-- [`EACCES`](modules/progs.arm64.a64test.c.md#eacces) macro in `progs/arm64/a64test.c`
+- [`EACCES`](modules/progs.port.porttest.c.md#eacces) macro in `progs/port/porttest.c`
 - [`EAGAIN`](modules/headers.kernel.h.md#eagain) macro in `headers/kernel.h`
 - [`EAGAIN`](modules/kernel.syscalls.c.md#eagain) function in `kernel/syscalls.c`
 - [`EBADF`](modules/headers.kernel.h.md#ebadf) macro in `headers/kernel.h`
 - [`EBUSY`](modules/headers.kernel.h.md#ebusy) macro in `headers/kernel.h`
 - [`ec_curve`](modules/net.tls_crypto.c.md#ec_curve) struct in `net/tls_crypto.c`
-- [`EC_DATA_ABORT`](modules/arch.arm64.user.c.md#ec_data_abort) macro in `arch/arm64/user.c`
+- [`EC_DATA_ABORT`](modules/arch.arm64.platform.c.md#ec_data_abort) macro in `arch/arm64/platform.c`
 - [`EC_DATA_ABORT_EL1`](modules/arch.arm64.platform.c.md#ec_data_abort_el1) macro in `arch/arm64/platform.c`
-- [`EC_ILLEGAL`](modules/arch.arm64.user.c.md#ec_illegal) macro in `arch/arm64/user.c`
-- [`EC_INSN_ABORT`](modules/arch.arm64.user.c.md#ec_insn_abort) macro in `arch/arm64/user.c`
-- [`EC_SVC`](modules/arch.arm64.user.c.md#ec_svc) macro in `arch/arm64/user.c`
+- [`EC_INSN_ABORT`](modules/arch.arm64.platform.c.md#ec_insn_abort) macro in `arch/arm64/platform.c`
+- [`EC_SVC`](modules/arch.arm64.platform.c.md#ec_svc) macro in `arch/arm64/platform.c`
 - [`ecdsa_verify`](modules/headers.tls.h.md#ecdsa_verify) function in `headers/tls.h`
 - [`ecdsa_verify`](modules/net.tls_crypto.c.md#ecdsa_verify) function in `net/tls_crypto.c`
 - [`ed25519_verify`](modules/headers.sign.h.md#ed25519_verify) function in `headers/sign.h`
@@ -2312,9 +2405,9 @@
 - [`EEXIST`](modules/headers.kernel.h.md#eexist) macro in `headers/kernel.h`
 - [`EEXIST`](modules/progs.micropython.variants.minios.lib.mip.py.md#eexist) constant in `progs.micropython.variants.minios.lib.mip`
 - [`EFAULT`](modules/headers.kernel.h.md#efault) macro in `headers/kernel.h`
-- [`EFAULT`](modules/progs.arm64.a64test.c.md#efault) macro in `progs/arm64/a64test.c`
+- [`EFAULT`](modules/progs.port.porttest.c.md#efault) macro in `progs/port/porttest.c`
 - [`EFBIG`](modules/headers.kernel.h.md#efbig) macro in `headers/kernel.h`
-- [`EFD_SEMAPHORE`](modules/arch.arm64.linux_sys.c.md#efd_semaphore) macro in `arch/arm64/linux_sys.c`
+- [`EFD_SEMAPHORE`](modules/arch.common.linux_sys.c.md#efd_semaphore) macro in `arch/common/linux_sys.c`
 - [`EFER_LME`](modules/headers.arch.x86.boot.bootdefs.h.md#efer_lme) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`EFER_NXE`](modules/headers.arch.x86.boot.bootdefs.h.md#efer_nxe) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`efi_block_io`](modules/boot.uefi_stub.c.md#efi_block_io) struct in `boot/uefi_stub.c`
@@ -2349,7 +2442,7 @@
 - [`EFLAGS_ID`](modules/headers.arch.x86.boot.bootdefs.h.md#eflags_id) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`ehdr_size`](modules/tools.sign_elf.py.md#config-ehdr_size) attribute of `Config` in `tools.sign_elf`
 - [`EI_NIDENT`](modules/headers.kernel.h.md#ei_nident) macro in `headers/kernel.h`
-- [`EINVAL`](modules/arch.arm64.libc.errno.h.md#einval) macro in `arch/arm64/libc/errno.h`
+- [`EINVAL`](modules/arch.common.libc.errno.h.md#einval) macro in `arch/common/libc/errno.h`
 - [`EINVAL`](modules/headers.kernel.h.md#einval) macro in `headers/kernel.h`
 - [`EIO`](modules/headers.kernel.h.md#eio) macro in `headers/kernel.h`
 - [`EISDIR`](modules/headers.kernel.h.md#eisdir) macro in `headers/kernel.h`
@@ -2357,7 +2450,7 @@
 - [`Elf64_Ehdr`](modules/headers.kernel.h.md#elf64_ehdr) struct in `headers/kernel.h`
 - [`Elf64_Half`](modules/headers.kernel.h.md#elf64_half) type_alias in `headers/kernel.h`
 - [`Elf64_Off`](modules/headers.kernel.h.md#elf64_off) type_alias in `headers/kernel.h`
-- [`Elf64_Phdr`](modules/arch.arm64.user.c.md#elf64_phdr) struct in `arch/arm64/user.c`
+- [`Elf64_Phdr`](modules/arch.common.user.c.md#elf64_phdr) struct in `arch/common/user.c`
 - [`Elf64_Phdr`](modules/kernel.loader.c.md#elf64_phdr) struct in `kernel/loader.c`
 - [`ELF64_R_SYM`](modules/kernel.loader.c.md#elf64_r_sym) macro in `kernel/loader.c`
 - [`ELF64_R_TYPE`](modules/kernel.loader.c.md#elf64_r_type) macro in `kernel/loader.c`
@@ -2367,17 +2460,20 @@
 - [`Elf64_Sym`](modules/kernel.loader.c.md#elf64_sym) struct in `kernel/loader.c`
 - [`Elf64_Word`](modules/headers.kernel.h.md#elf64_word) type_alias in `headers/kernel.h`
 - [`Elf64_Xword`](modules/headers.kernel.h.md#elf64_xword) type_alias in `headers/kernel.h`
-- [`elf_load`](modules/arch.arm64.process.c.md#elf_load) function in `arch/arm64/process.c`
+- [`ELF_IDENT_BYTES`](modules/kernel.exec_image.c.md#elf_ident_bytes) macro in `kernel/exec_image.c`
+- [`elf_load`](modules/arch.common.process.c.md#elf_load) function in `arch/common/process.c`
 - [`elf_load`](modules/headers.kernel.h.md#elf_load) function in `headers/kernel.h`
 - [`elf_load`](modules/kernel.loader.c.md#elf_load) function in `kernel/loader.c`
 - [`ELF_MAX_SEGMENTS`](modules/kernel.loader.c.md#elf_max_segments) macro in `kernel/loader.c`
 - [`ELF_NAME_MAX`](modules/kernel.loader.c.md#elf_name_max) macro in `kernel/loader.c`
 - [`ELF_NOTE_ALIGN`](modules/kernel.loader.c.md#elf_note_align) macro in `kernel/loader.c`
 - [`ELF_NOTE_HDR`](modules/kernel.loader.c.md#elf_note_hdr) macro in `kernel/loader.c`
-- [`elf_wants_process`](modules/arch.arm64.process.c.md#elf_wants_process) function in `arch/arm64/process.c`
+- [`elf_static_end`](modules/headers.kernel.h.md#elf_static_end) function in `headers/kernel.h`
+- [`elf_static_end`](modules/kernel.loader.c.md#elf_static_end) function in `kernel/loader.c`
+- [`elf_wants_process`](modules/arch.common.process.c.md#elf_wants_process) function in `arch/common/process.c`
 - [`elf_wants_process`](modules/headers.kernel.h.md#elf_wants_process) function in `headers/kernel.h`
 - [`elf_wants_process`](modules/kernel.loader.c.md#elf_wants_process) function in `kernel/loader.c`
-- [`EM_AARCH64`](modules/arch.arm64.user.c.md#em_aarch64) macro in `arch/arm64/user.c`
+- [`ellipse`](modules/tools.bx3d_render_trench.py.md#spriteart-ellipse) method of `SpriteArt` in `tools.bx3d_render_trench`
 - [`EM_X86_64`](modules/kernel.loader.c.md#em_x86_64) macro in `kernel/loader.c`
 - [`EMBED_INNER`](modules/progs.topogpt3.topogpt3.c.md#embed_inner) macro in `progs/topogpt3/topogpt3.c`
 - [`EMFILE`](modules/headers.kernel.h.md#emfile) macro in `headers/kernel.h`
@@ -2388,6 +2484,7 @@
 - [`ENAMETOOLONG`](modules/headers.kernel.h.md#enametoolong) macro in `headers/kernel.h`
 - [`encode`](modules/tools.minios_hyper.py.md#rspcodec-encode) staticmethod of `RspCodec` in `tools.minios_hyper`
 - [`encode`](modules/tools.mk_ui_font.py.md#encode) function in `tools.mk_ui_font`
+- [`encode_views`](modules/tools.bx3d_pack.py.md#encode_views) function in `tools.bx3d_pack`
 - [`encodepoint_raw`](modules/tools.sign_elf.py.md#encodepoint_raw) function in `tools.sign_elf`
 - [`encoding`](modules/tools.check_no_telemetry.py.md#config-encoding) attribute of `Config` in `tools.check_no_telemetry`
 - [`ENDGAME`](modules/progs.doomgeneric.d_englsh.h.md#endgame) macro in `progs/doomgeneric/d_englsh.h`
@@ -2396,11 +2493,11 @@
 - [`EnFrameBuferIoctl`](modules/progs.doomgeneric.doomgeneric_soso.c.md#enframebuferioctl) enum in `progs/doomgeneric/doomgeneric_soso.c`
 - [`ENODEV`](modules/headers.kernel.h.md#enodev) macro in `headers/kernel.h`
 - [`ENOENT`](modules/headers.kernel.h.md#enoent) macro in `headers/kernel.h`
-- [`ENOMEM`](modules/arch.arm64.libc.errno.h.md#enomem) macro in `arch/arm64/libc/errno.h`
+- [`ENOMEM`](modules/arch.common.libc.errno.h.md#enomem) macro in `arch/common/libc/errno.h`
 - [`ENOMEM`](modules/headers.kernel.h.md#enomem) macro in `headers/kernel.h`
 - [`ENOMEM`](modules/progs.src.mmreuse.c.md#enomem) function in `progs/src/mmreuse.c`
 - [`ENOSPC`](modules/headers.kernel.h.md#enospc) macro in `headers/kernel.h`
-- [`ENOSYS`](modules/progs.arm64.a64test.c.md#enosys) macro in `progs/arm64/a64test.c`
+- [`ENOSYS`](modules/progs.port.porttest.c.md#enosys) macro in `progs/port/porttest.c`
 - [`enosys_literal`](modules/tools.check_fork_stubs.py.md#config-enosys_literal) attribute of `Config` in `tools.check_fork_stubs`
 - [`ENOTDIR`](modules/headers.kernel.h.md#enotdir) macro in `headers/kernel.h`
 - [`ENOTTY`](modules/headers.kernel.h.md#enotty) macro in `headers/kernel.h`
@@ -2412,28 +2509,71 @@
 - [`Env`](modules/progs.lisp.lisp.c.md#env) type_alias in `progs/lisp/lisp.c`
 - [`Env`](modules/progs.lisp.lisp.c.md#env) struct in `progs/lisp/lisp.c`
 - [`env_config`](modules/mcp.minios_mcp.py.md#env_config) function in `mcp.minios_mcp`
-- [`environ`](modules/progs.arm64.a64proc.c.md#environ) variable in `progs/arm64/a64proc.c`
+- [`environ`](modules/progs.port.portproc.c.md#environ) variable in `progs/port/portproc.c`
 - [`EOF`](modules/headers.kernel.h.md#eof) macro in `headers/kernel.h`
 - [`EOF`](modules/kernel.syscalls.c.md#eof) function in `kernel/syscalls.c`
 - [`EOS_TOKEN`](modules/progs.topogpt3.topogpt3.c.md#eos_token) macro in `progs/topogpt3/topogpt3.c`
 - [`EPERM`](modules/headers.kernel.h.md#eperm) macro in `headers/kernel.h`
-- [`EPERM_NOPROC`](modules/arch.arm64.process.c.md#eperm_noproc) macro in `arch/arm64/process.c`
+- [`EPERM_NOPROC`](modules/arch.common.process.c.md#eperm_noproc) macro in `arch/common/process.c`
 - [`EPIPE`](modules/headers.kernel.h.md#epipe) macro in `headers/kernel.h`
+- [`EPOLL_CLOEXEC`](modules/kernel.select.c.md#epoll_cloexec) macro in `kernel/select.c`
+- [`EPOLL_CTL_ADD`](modules/kernel.select.c.md#epoll_ctl_add) macro in `kernel/select.c`
+- [`EPOLL_CTL_DEL`](modules/kernel.select.c.md#epoll_ctl_del) macro in `kernel/select.c`
+- [`EPOLL_CTL_MOD`](modules/kernel.select.c.md#epoll_ctl_mod) macro in `kernel/select.c`
+- [`EPOLL_ERR_MASK`](modules/kernel.select.c.md#epoll_err_mask) macro in `kernel/select.c`
+- [`EPOLL_EVENT_BYTES`](modules/kernel.select.c.md#epoll_event_bytes) macro in `kernel/select.c`
+- [`epoll_item`](modules/kernel.select.c.md#epoll_item) struct in `kernel/select.c`
+- [`EPOLL_MAX_EVENTS`](modules/kernel.select.c.md#epoll_max_events) macro in `kernel/select.c`
+- [`EPOLL_MAX_ITEMS`](modules/kernel.select.c.md#epoll_max_items) macro in `kernel/select.c`
+- [`epoll_poll_revents`](modules/headers.kernel.h.md#epoll_poll_revents) function in `headers/kernel.h`
+- [`epoll_poll_revents`](modules/kernel.select.c.md#epoll_poll_revents) function in `kernel/select.c`
+- [`epoll_release`](modules/headers.kernel.h.md#epoll_release) function in `headers/kernel.h`
+- [`epoll_release`](modules/kernel.select.c.md#epoll_release) function in `kernel/select.c`
+- [`epoll_state`](modules/headers.kernel.h.md#epoll_state) struct in `headers/kernel.h`
+- [`epoll_state`](modules/kernel.select.c.md#epoll_state) struct in `kernel/select.c`
+- [`EPOLL_VALID_MASK`](modules/kernel.select.c.md#epoll_valid_mask) macro in `kernel/select.c`
+- [`EPOLLERR`](modules/kernel.select.c.md#epollerr) macro in `kernel/select.c`
+- [`EPOLLET`](modules/kernel.select.c.md#epollet) macro in `kernel/select.c`
+- [`EPOLLEXCLUSIVE`](modules/kernel.select.c.md#epollexclusive) macro in `kernel/select.c`
+- [`EPOLLHUP`](modules/kernel.select.c.md#epollhup) macro in `kernel/select.c`
+- [`EPOLLIN`](modules/kernel.select.c.md#epollin) macro in `kernel/select.c`
+- [`EPOLLMSG`](modules/kernel.select.c.md#epollmsg) macro in `kernel/select.c`
+- [`EPOLLNVAL`](modules/kernel.select.c.md#epollnval) macro in `kernel/select.c`
+- [`EPOLLONESHOT`](modules/kernel.select.c.md#epolloneshot) macro in `kernel/select.c`
+- [`EPOLLOUT`](modules/kernel.select.c.md#epollout) macro in `kernel/select.c`
+- [`EPOLLPRI`](modules/kernel.select.c.md#epollpri) macro in `kernel/select.c`
+- [`EPOLLRDBAND`](modules/kernel.select.c.md#epollrdband) macro in `kernel/select.c`
+- [`EPOLLRDHUP`](modules/kernel.select.c.md#epollrdhup) macro in `kernel/select.c`
+- [`EPOLLRDNORM`](modules/kernel.select.c.md#epollrdnorm) macro in `kernel/select.c`
+- [`EPOLLWAKEUP`](modules/kernel.select.c.md#epollwakeup) macro in `kernel/select.c`
+- [`EPOLLWRBAND`](modules/kernel.select.c.md#epollwrband) macro in `kernel/select.c`
+- [`EPOLLWRNORM`](modules/kernel.select.c.md#epollwrnorm) macro in `kernel/select.c`
 - [`EPS_RMS`](modules/progs.topogpt3.topogpt3.c.md#eps_rms) macro in `progs/topogpt3/topogpt3.c`
 - [`err`](modules/tools.minifs_fsck.py.md#fsck-err) method of `FSCK` in `tools.minifs_fsck`
 - [`err`](modules/progs.nuklear.cvm_emit.h.md#err) function in `progs/nuklear/cvm_emit.h`
+- [`ERR_2BIG`](modules/kernel.pledge.c.md#err_2big) macro in `kernel/pledge.c`
+- [`ERR_ACCES`](modules/kernel.pledge.c.md#err_acces) macro in `kernel/pledge.c`
 - [`ERR_EACCES`](modules/kernel.proc_sec.c.md#err_eacces) macro in `kernel/proc_sec.c`
 - [`ERR_EINVAL`](modules/kernel.proc_sec.c.md#err_einval) macro in `kernel/proc_sec.c`
 - [`ERR_ENOMEM`](modules/kernel.proc_sec.c.md#err_enomem) macro in `kernel/proc_sec.c`
 - [`ERR_ENOSYS`](modules/kernel.proc_sec.c.md#err_enosys) macro in `kernel/proc_sec.c`
 - [`ERR_EOPNOTSUPP`](modules/kernel.proc_sec.c.md#err_eopnotsupp) macro in `kernel/proc_sec.c`
+- [`ERR_INVAL`](modules/kernel.pledge.c.md#err_inval) macro in `kernel/pledge.c`
+- [`ERR_NAMETOOLONG`](modules/kernel.pledge.c.md#err_nametoolong) macro in `kernel/pledge.c`
+- [`ERR_NOENT`](modules/kernel.exec_image.c.md#err_noent) macro in `kernel/exec_image.c`
+- [`ERR_NOENT`](modules/kernel.pledge.c.md#err_noent) macro in `kernel/pledge.c`
+- [`ERR_NOEXEC`](modules/kernel.exec_image.c.md#err_noexec) macro in `kernel/exec_image.c`
+- [`ERR_NOMEM`](modules/kernel.exec_image.c.md#err_nomem) macro in `kernel/exec_image.c`
+- [`ERR_NOMEM`](modules/kernel.pledge.c.md#err_nomem) macro in `kernel/pledge.c`
+- [`ERR_NOSYS`](modules/kernel.pledge.c.md#err_nosys) macro in `kernel/pledge.c`
+- [`ERR_PERM`](modules/kernel.pledge.c.md#err_perm) macro in `kernel/pledge.c`
 - [`errno`](modules/progs.src.ftest.c.md#errno) variable in `progs/src/ftest.c`
 - [`ESC`](modules/kernel.console_in.c.md#esc) function in `kernel/console_in.c`
 - [`escapes`](modules/kernel.vga_fb.c.md#escapes) function in `kernel/vga_fb.c`
 - [`ESPIPE`](modules/headers.kernel.h.md#espipe) macro in `headers/kernel.h`
-- [`ESR_WNR`](modules/arch.arm64.user.c.md#esr_wnr) macro in `arch/arm64/user.c`
+- [`ESR_WNR`](modules/arch.arm64.platform.c.md#esr_wnr) macro in `arch/arm64/platform.c`
 - [`ESRCH`](modules/headers.kernel.h.md#esrch) macro in `headers/kernel.h`
-- [`ESRCH_NOPROC`](modules/arch.arm64.process.c.md#esrch_noproc) macro in `arch/arm64/process.c`
+- [`ESRCH_NOPROC`](modules/arch.common.process.c.md#esrch_noproc) macro in `arch/common/process.c`
 - [`et_dyn`](modules/tools.sign_elf.py.md#config-et_dyn) attribute of `Config` in `tools.sign_elf`
 - [`ET_DYN`](modules/headers.kernel.h.md#et_dyn) macro in `headers/kernel.h`
 - [`et_exec`](modules/tools.sign_elf.py.md#config-et_exec) attribute of `Config` in `tools.sign_elf`
@@ -2444,7 +2584,7 @@
 - [`ETREL_IMAGE_MAX`](modules/kernel.loader.c.md#etrel_image_max) macro in `kernel/loader.c`
 - [`ETREL_TRUSTED_DIR`](modules/headers.kernel.h.md#etrel_trusted_dir) macro in `headers/kernel.h`
 - [`ETREL_TRUSTED_LEN`](modules/headers.kernel.h.md#etrel_trusted_len) macro in `headers/kernel.h`
-- [`EV_ABS`](modules/arch.arm64.devices.c.md#ev_abs) macro in `arch/arm64/devices.c`
+- [`EV_ABS`](modules/arch.common.devices.c.md#ev_abs) macro in `arch/common/devices.c`
 - [`EV_BuildStairs`](modules/progs.doomgeneric.p_floor.c.md#ev_buildstairs) function in `progs/doomgeneric/p_floor.c`
 - [`EV_CeilingCrushStop`](modules/progs.doomgeneric.p_ceilng.c.md#ev_ceilingcrushstop) function in `progs/doomgeneric/p_ceilng.c`
 - [`EV_DoCeiling`](modules/progs.doomgeneric.p_ceilng.c.md#ev_doceiling) function in `progs/doomgeneric/p_ceilng.c`
@@ -2452,9 +2592,9 @@
 - [`EV_DoFloor`](modules/progs.doomgeneric.p_floor.c.md#ev_dofloor) function in `progs/doomgeneric/p_floor.c`
 - [`EV_DoLockedDoor`](modules/progs.doomgeneric.p_doors.c.md#ev_dolockeddoor) function in `progs/doomgeneric/p_doors.c`
 - [`EV_DoPlat`](modules/progs.doomgeneric.p_plats.c.md#ev_doplat) function in `progs/doomgeneric/p_plats.c`
-- [`EV_KEY`](modules/arch.arm64.devices.c.md#ev_key) macro in `arch/arm64/devices.c`
+- [`EV_KEY`](modules/arch.common.devices.c.md#ev_key) macro in `arch/common/devices.c`
 - [`EV_LightTurnOn`](modules/progs.doomgeneric.p_lights.c.md#ev_lightturnon) function in `progs/doomgeneric/p_lights.c`
-- [`EV_REL`](modules/arch.arm64.devices.c.md#ev_rel) macro in `arch/arm64/devices.c`
+- [`EV_REL`](modules/arch.common.devices.c.md#ev_rel) macro in `arch/common/devices.c`
 - [`EV_SlidingDoor`](modules/progs.doomgeneric.p_doors.c.md#ev_slidingdoor) function in `progs/doomgeneric/p_doors.c`
 - [`EV_StartLightStrobing`](modules/progs.doomgeneric.p_lights.c.md#ev_startlightstrobing) function in `progs/doomgeneric/p_lights.c`
 - [`EV_StopPlat`](modules/progs.doomgeneric.p_plats.c.md#ev_stopplat) function in `progs/doomgeneric/p_plats.c`
@@ -2462,11 +2602,46 @@
 - [`EV_TurnTagLightsOff`](modules/progs.doomgeneric.p_lights.c.md#ev_turntaglightsoff) function in `progs/doomgeneric/p_lights.c`
 - [`EV_VerticalDoor`](modules/progs.doomgeneric.p_doors.c.md#ev_verticaldoor) function in `progs/doomgeneric/p_doors.c`
 - [`event_t`](modules/progs.doomgeneric.d_event.h.md#event_t) struct in `progs/doomgeneric/d_event.h`
+- [`ex_blocked`](modules/progs.src.bxexplore.c.md#ex_blocked) function in `progs/src/bxexplore.c`
+- [`EX_CELL`](modules/progs.src.bxexplore.c.md#ex_cell) macro in `progs/src/bxexplore.c`
+- [`ex_draw_sprites`](modules/progs.src.bxexplore.c.md#ex_draw_sprites) function in `progs/src/bxexplore.c`
+- [`EX_EYE`](modules/progs.src.bxexplore.c.md#ex_eye) macro in `progs/src/bxexplore.c`
+- [`EX_FOCAL`](modules/progs.src.bxexplore.c.md#ex_focal) macro in `progs/src/bxexplore.c`
+- [`EX_FRAME_MS`](modules/progs.src.bxexplore.c.md#ex_frame_ms) macro in `progs/src/bxexplore.c`
+- [`EX_HORIZON`](modules/progs.src.bxexplore.c.md#ex_horizon) macro in `progs/src/bxexplore.c`
+- [`ex_hud`](modules/progs.src.bxexplore.c.md#ex_hud) function in `progs/src/bxexplore.c`
+- [`EX_MAX`](modules/progs.src.bxexplore.c.md#ex_max) macro in `progs/src/bxexplore.c`
+- [`EX_MOVE_CD`](modules/progs.src.bxexplore.c.md#ex_move_cd) macro in `progs/src/bxexplore.c`
+- [`ex_parse_args`](modules/progs.src.bxexplore.c.md#ex_parse_args) function in `progs/src/bxexplore.c`
+- [`ex_project`](modules/progs.src.bxexplore.c.md#ex_project) function in `progs/src/bxexplore.c`
+- [`EX_SLOTS`](modules/progs.src.bxexplore.c.md#ex_slots) macro in `progs/src/bxexplore.c`
+- [`EX_SPR_COIN`](modules/progs.src.bxexplore.c.md#ex_spr_coin) macro in `progs/src/bxexplore.c`
+- [`EX_SPR_STAR`](modules/progs.src.bxexplore.c.md#ex_spr_star) macro in `progs/src/bxexplore.c`
+- [`ex_step`](modules/progs.src.bxexplore.c.md#ex_step) function in `progs/src/bxexplore.c`
+- [`ex_world_x`](modules/progs.src.bxexplore.c.md#ex_world_x) function in `progs/src/bxexplore.c`
+- [`ex_world_z`](modules/progs.src.bxexplore.c.md#ex_world_z) function in `progs/src/bxexplore.c`
 - [`exchange`](modules/net.tls.c.md#exchange) function in `net/tls.c`
 - [`EXCLUDED_PREFIXES`](modules/tools.check_arch_coupling.py.md#config-excluded_prefixes) attribute of `Config` in `tools.check_arch_coupling`
 - [`exec_enter`](modules/arch.x86.ctx_sw.S.md#exec_enter) function in `arch/x86/ctx_sw.S`
 - [`exec_enter`](modules/kernel.sched.c.md#exec_enter) function in `kernel/sched.c`
 - [`exec_exit_code`](modules/headers.kernel.h.md#exec_exit_code) variable in `headers/kernel.h`
+- [`exec_image_bind`](modules/headers.exec_image.h.md#exec_image_bind) function in `headers/exec_image.h`
+- [`exec_image_bind`](modules/kernel.exec_image.c.md#exec_image_bind) function in `kernel/exec_image.c`
+- [`exec_image_close`](modules/headers.exec_image.h.md#exec_image_close) function in `headers/exec_image.h`
+- [`exec_image_close`](modules/kernel.exec_image.c.md#exec_image_close) function in `kernel/exec_image.c`
+- [`exec_image_inherit`](modules/headers.exec_image.h.md#exec_image_inherit) function in `headers/exec_image.h`
+- [`exec_image_inherit`](modules/kernel.exec_image.c.md#exec_image_inherit) function in `kernel/exec_image.c`
+- [`exec_image_map`](modules/headers.exec_image.h.md#exec_image_map) function in `headers/exec_image.h`
+- [`exec_image_map`](modules/kernel.exec_image.c.md#exec_image_map) function in `kernel/exec_image.c`
+- [`EXEC_IMAGE_NONE`](modules/kernel.exec_image.c.md#exec_image_none) macro in `kernel/exec_image.c`
+- [`exec_image_open`](modules/headers.exec_image.h.md#exec_image_open) function in `headers/exec_image.h`
+- [`exec_image_open`](modules/kernel.exec_image.c.md#exec_image_open) function in `kernel/exec_image.c`
+- [`exec_image_release`](modules/headers.exec_image.h.md#exec_image_release) function in `headers/exec_image.h`
+- [`exec_image_release`](modules/kernel.exec_image.c.md#exec_image_release) function in `kernel/exec_image.c`
+- [`exec_image_t`](modules/headers.exec_image.h.md#exec_image_t) struct in `headers/exec_image.h`
+- [`EXEC_IMAGES`](modules/kernel.exec_image.c.md#exec_images) macro in `kernel/exec_image.c`
+- [`exec_initial_brk`](modules/headers.kernel.h.md#exec_initial_brk) function in `headers/kernel.h`
+- [`exec_initial_brk`](modules/kernel.loader.c.md#exec_initial_brk) function in `kernel/loader.c`
 - [`EXEC_KSTACK_SZ`](modules/kernel.exec.c.md#exec_kstack_sz) macro in `kernel/exec.c`
 - [`exec_range`](modules/kernel.loader.c.md#exec_range) struct in `kernel/loader.c`
 - [`exec_return`](modules/headers.kernel.h.md#exec_return) variable in `headers/kernel.h`
@@ -2475,13 +2650,14 @@
 - [`EXIT`](modules/tools.check_one_boot.py.md#config-exit) attribute of `Config` in `tools.check_one_boot`
 - [`exit`](modules/progs.src.ftest.c.md#exit) function in `progs/src/ftest.c`
 - [`EXIT_BAD_INPUT`](modules/tools.check_arch_coupling.py.md#config-exit_bad_input) attribute of `Config` in `tools.check_arch_coupling`
-- [`EXIT_CHILD`](modules/progs.arm64.a64proc.c.md#exit_child) macro in `progs/arm64/a64proc.c`
+- [`EXIT_CHILD`](modules/progs.port.portproc.c.md#exit_child) macro in `progs/port/portproc.c`
 - [`exit_code_of`](modules/mcp.minios_addons.py.md#exit_code_of) function in `mcp.minios_addons`
 - [`exit_dirs`](modules/tools.doom_pwad.py.md#doompwadconfig-exit_dirs) attribute of `DoomPwadConfig` in `tools.doom_pwad`
 - [`EXIT_GROWN`](modules/tools.check_arch_coupling.py.md#config-exit_grown) attribute of `Config` in `tools.check_arch_coupling`
-- [`EXIT_KILLED`](modules/arch.arm64.task.c.md#exit_killed) macro in `arch/arm64/task.c`
+- [`EXIT_KILLED`](modules/arch.common.task.c.md#exit_killed) macro in `arch/common/task.c`
 - [`exit_mid`](modules/tools.doom_pwad.py.md#doompwadconfig-exit_mid) attribute of `DoomPwadConfig` in `tools.doom_pwad`
 - [`EXIT_OK`](modules/tools.check_arch_coupling.py.md#config-exit_ok) attribute of `Config` in `tools.check_arch_coupling`
+- [`EXIT_RAN`](modules/progs.src.bsdsec.c.md#exit_ran) macro in `progs/src/bsdsec.c`
 - [`expand`](modules/progs.src.shell.py.md#expand) function in `progs.src.shell`
 - [`expand_scan`](modules/tools.check_provenance.py.md#expand_scan) function in `tools.check_provenance`
 - [`expect`](modules/mcp.minios_mcp.py.md#miniossession-expect) method of `MiniOSSession` in `mcp.minios_mcp`
@@ -2537,6 +2713,9 @@
 - [`extract_communities`](modules/tools.check_cohesion.py.md#extract_communities) function in `tools.check_cohesion`
 - [`extralight`](modules/progs.doomgeneric.r_main.h.md#extralight) variable in `progs/doomgeneric/r_main.h`
 - [`eye`](modules/tools.gen_avatar.py.md#avatarpainter-eye) method of `AvatarPainter` in `tools.gen_avatar`
+- [`EYE`](modules/tools.bx3d_render_bob.py.md#eye) constant in `tools.bx3d_render_bob`
+- [`EYE`](modules/tools.bx3d_render_ride.py.md#eye) constant in `tools.bx3d_render_ride`
+- [`eye`](modules/tools.bx3d_tilegen.py.md#tilegenconfig-eye) attribute of `TileGenConfig` in `tools.bx3d_tilegen`
 - [`eyes`](modules/tools.gen_avatar.py.md#avatarpainter-eyes) method of `AvatarPainter` in `tools.gen_avatar`
 
 <a id="f"></a>
@@ -2575,13 +2754,13 @@
 - [`F_DrawPatchCol`](modules/progs.doomgeneric.f_finale.c.md#f_drawpatchcol) function in `progs/doomgeneric/f_finale.c`
 - [`f_dump_css`](modules/progs.asm.freedom.s.md#f_dump_css) function in `progs/asm/freedom.s`
 - [`f_dump_dom`](modules/progs.asm.freedom.s.md#f_dump_dom) function in `progs/asm/freedom.s`
-- [`F_DUPFD`](modules/arch.arm64.linux_sys.c.md#f_dupfd) macro in `arch/arm64/linux_sys.c`
-- [`F_DUPFD_CLOEXEC`](modules/arch.arm64.linux_sys.c.md#f_dupfd_cloexec) macro in `arch/arm64/linux_sys.c`
+- [`F_DUPFD`](modules/arch.common.linux_sys.c.md#f_dupfd) macro in `arch/common/linux_sys.c`
+- [`F_DUPFD_CLOEXEC`](modules/arch.common.linux_sys.c.md#f_dupfd_cloexec) macro in `arch/common/linux_sys.c`
 - [`f_ent`](modules/progs.asm.freedom.s.md#f_ent) function in `progs/asm/freedom.s`
 - [`f_entlen`](modules/progs.asm.freedom.s.md#f_entlen) function in `progs/asm/freedom.s`
 - [`__F_FINALE__`](modules/progs.doomgeneric.f_finale.h.md#__f_finale__) macro in `progs/doomgeneric/f_finale.h`
-- [`F_GETFD`](modules/arch.arm64.linux_sys.c.md#f_getfd) macro in `arch/arm64/linux_sys.c`
-- [`F_GETFL`](modules/arch.arm64.linux_sys.c.md#f_getfl) macro in `arch/arm64/linux_sys.c`
+- [`F_GETFD`](modules/arch.common.linux_sys.c.md#f_getfd) macro in `arch/common/linux_sys.c`
+- [`F_GETFL`](modules/arch.common.linux_sys.c.md#f_getfl) macro in `arch/common/linux_sys.c`
 - [`f_has_clen`](modules/progs.asm.freedom.s.md#f_has_clen) function in `progs/asm/freedom.s`
 - [`f_hdr`](modules/progs.asm.freedom.s.md#f_hdr) function in `progs/asm/freedom.s`
 - [`f_hlen`](modules/progs.asm.freedom.s.md#f_hlen) function in `progs/asm/freedom.s`
@@ -2606,8 +2785,8 @@
 - [`f_rel_ss`](modules/progs.asm.freedom.s.md#f_rel_ss) function in `progs/asm/freedom.s`
 - [`F_Responder`](modules/progs.doomgeneric.f_finale.c.md#f_responder) function in `progs/doomgeneric/f_finale.c`
 - [`f_secure`](modules/progs.asm.freedom.s.md#f_secure) function in `progs/asm/freedom.s`
-- [`F_SETFD`](modules/arch.arm64.linux_sys.c.md#f_setfd) macro in `arch/arm64/linux_sys.c`
-- [`F_SETFL`](modules/arch.arm64.linux_sys.c.md#f_setfl) macro in `arch/arm64/linux_sys.c`
+- [`F_SETFD`](modules/arch.common.linux_sys.c.md#f_setfd) macro in `arch/common/linux_sys.c`
+- [`F_SETFL`](modules/arch.common.linux_sys.c.md#f_setfl) macro in `arch/common/linux_sys.c`
 - [`F_StartCast`](modules/progs.doomgeneric.f_finale.c.md#f_startcast) function in `progs/doomgeneric/f_finale.c`
 - [`F_StartFinale`](modules/progs.doomgeneric.f_finale.c.md#f_startfinale) function in `progs/doomgeneric/f_finale.c`
 - [`F_StartFinale`](modules/progs.doomgeneric.f_finale.h.md#f_startfinale) function in `progs/doomgeneric/f_finale.h`
@@ -2689,10 +2868,10 @@
 - [`FB_ADDR`](modules/headers.vga_fb.h.md#fb_addr) macro in `headers/vga_fb.h`
 - [`FB_ADDR`](modules/progs.doomgeneric.doomgeneric_minios.c.md#fb_addr) macro in `progs/doomgeneric/doomgeneric_minios.c`
 - [`FB_ADDR`](modules/progs.pokemon.platform_minios.c.md#fb_addr) macro in `progs/pokemon/platform_minios.c`
-- [`FB_ALIGN`](modules/arch.arm64.devices.c.md#fb_align) macro in `arch/arm64/devices.c`
+- [`FB_ALIGN`](modules/arch.common.devices.c.md#fb_align) macro in `arch/common/devices.c`
 - [`FB_BitField`](modules/progs.doomgeneric.i_video.c.md#fb_bitfield) struct in `progs/doomgeneric/i_video.c`
 - [`fb_bpp`](modules/headers.vga_fb.h.md#fb_bpp) variable in `headers/vga_fb.h`
-- [`FB_BPP_BYTES`](modules/arch.arm64.devices.c.md#fb_bpp_bytes) macro in `arch/arm64/devices.c`
+- [`FB_BPP_BYTES`](modules/arch.common.devices.c.md#fb_bpp_bytes) macro in `arch/common/devices.c`
 - [`fb_bytes_per_pixel`](modules/headers.vga_fb.h.md#fb_bytes_per_pixel) function in `headers/vga_fb.h`
 - [`fb_bytes_per_pixel`](modules/kernel.vga_fb.c.md#fb_bytes_per_pixel) function in `kernel/vga_fb.c`
 - [`FB_HEIGHT`](modules/progs.doomgeneric.doomgeneric_minios.c.md#fb_height) macro in `progs/doomgeneric/doomgeneric_minios.c`
@@ -2722,6 +2901,7 @@
 - [`FBT`](modules/kernel.vga_fb.c.md#fbt) macro in `kernel/vga_fb.c`
 - [`fcanary`](modules/progs.asm.cvmfmt.s.md#fcanary) function in `progs/asm/cvmfmt.s`
 - [`fclose`](modules/progs.src.aes.c.md#fclose) function in `progs/src/aes.c`
+- [`fclose`](modules/progs.src.bx3d.h.md#fclose) function in `progs/src/bx3d.h`
 - [`fclose`](modules/progs.src.cp.c.md#fclose) function in `progs/src/cp.c`
 - [`fclose`](modules/progs.src.grep.c.md#fclose) function in `progs/src/grep.c`
 - [`fclose`](modules/progs.src.head.c.md#fclose) function in `progs/src/head.c`
@@ -2736,7 +2916,7 @@
 - [`fclose`](modules/progs.src.uniq.c.md#fclose) function in `progs/src/uniq.c`
 - [`fclose`](modules/progs.src.wc.c.md#fclose) function in `progs/src/wc.c`
 - [`fclose`](modules/progs.topogpt3.topogpt3.c.md#fclose) function in `progs/topogpt3/topogpt3.c`
-- [`FD_CLOEXEC`](modules/arch.arm64.linux_sys.c.md#fd_cloexec) macro in `arch/arm64/linux_sys.c`
+- [`FD_CLOEXEC`](modules/arch.common.linux_sys.c.md#fd_cloexec) macro in `arch/common/linux_sys.c`
 - [`fd_lock`](modules/headers.kernel.h.md#fd_lock) variable in `headers/kernel.h`
 - [`fd_lock`](modules/headers.kernel.h.md#fd_lock) function in `headers/kernel.h`
 - [`FD_STD_COUNT`](modules/kernel.syscalls.c.md#fd_std_count) macro in `kernel/syscalls.c`
@@ -2753,6 +2933,8 @@
 - [`fdt_find_compatible`](modules/headers.fdt.h.md#fdt_find_compatible) function in `headers/fdt.h`
 - [`fdt_find_memory`](modules/drivers.fdt.c.md#fdt_find_memory) function in `drivers/fdt.c`
 - [`fdt_find_memory`](modules/headers.fdt.h.md#fdt_find_memory) function in `headers/fdt.h`
+- [`fdt_first_cell`](modules/drivers.fdt.c.md#fdt_first_cell) function in `drivers/fdt.c`
+- [`fdt_first_cell`](modules/headers.fdt.h.md#fdt_first_cell) function in `headers/fdt.h`
 - [`FDT_HEADER_BYTES`](modules/drivers.fdt.c.md#fdt_header_bytes) macro in `drivers/fdt.c`
 - [`fdt_level_t`](modules/drivers.fdt.c.md#fdt_level_t) struct in `drivers/fdt.c`
 - [`FDT_MAGIC`](modules/drivers.fdt.c.md#fdt_magic) macro in `drivers/fdt.c`
@@ -2795,7 +2977,7 @@
 - [`field_p`](modules/tools.sign_elf.py.md#config-field_p) attribute of `Config` in `tools.sign_elf`
 - [`FIELDOFVIEW`](modules/progs.doomgeneric.r_main.c.md#fieldofview) macro in `progs/doomgeneric/r_main.c`
 - [`FIELDS`](modules/progs.settings.settings.c.md#fields) macro in `progs/settings/settings.c`
-- [`FILE`](modules/arch.arm64.libc.stdio.h.md#file) type_alias in `arch/arm64/libc/stdio.h`
+- [`FILE`](modules/arch.common.libc.stdio.h.md#file) type_alias in `arch/common/libc/stdio.h`
 - [`FILE`](modules/progs.topogpt3.topogpt3.c.md#file) struct in `progs/topogpt3/topogpt3.c`
 - [`file`](modules/headers.fat32.h.md#file) function in `headers/fat32.h`
 - [`FILE_ACT_INTERNAL`](modules/progs.file.file.c.md#file_act_internal) macro in `progs/file/file.c`
@@ -2818,12 +3000,16 @@
 - [`FILE_ICON_PATH_IMAGE`](modules/progs.file.file.c.md#file_icon_path_image) macro in `progs/file/file.c`
 - [`FILE_ICON_PATH_OBJECT`](modules/progs.file.file.c.md#file_icon_path_object) macro in `progs/file/file.c`
 - [`FILE_ICON_SMALL`](modules/progs.file.file.c.md#file_icon_small) macro in `progs/file/file.c`
+- [`FILE_IN`](modules/progs.src.bsdsec.c.md#file_in) macro in `progs/src/bsdsec.c`
+- [`FILE_LIKE`](modules/progs.src.bsdsec.c.md#file_like) macro in `progs/src/bsdsec.c`
 - [`FILE_LIST_CAP`](modules/progs.file.file.c.md#file_list_cap) macro in `progs/file/file.c`
 - [`FILE_LOG_LINE`](modules/progs.file.file.c.md#file_log_line) macro in `progs/file/file.c`
 - [`FILE_MAX_ENTRIES`](modules/progs.file.file.c.md#file_max_entries) macro in `progs/file/file.c`
 - [`FILE_MAX_PATH`](modules/progs.file.file.c.md#file_max_path) macro in `progs/file/file.c`
+- [`FILE_MODE`](modules/progs.src.bsdsec.c.md#file_mode) macro in `progs/src/bsdsec.c`
 - [`file_mode`](modules/tools.mkfs.minifs.py.md#file_mode) function in `tools.mkfs.minifs`
 - [`FILE_NAME_MAX`](modules/progs.file.file.c.md#file_name_max) macro in `progs/file/file.c`
+- [`FILE_NEW`](modules/progs.src.bsdsec.c.md#file_new) macro in `progs/src/bsdsec.c`
 - [`file_operations`](modules/headers.kernel.h.md#file_operations) type_alias in `headers/kernel.h`
 - [`FILE_PREVIEW_FILE_MAX`](modules/progs.file.file.c.md#file_preview_file_max) macro in `progs/file/file.c`
 - [`FILE_PREVIEW_W`](modules/progs.file.file.c.md#file_preview_w) macro in `progs/file/file.c`
@@ -2835,7 +3021,7 @@
 - [`FILE_UI_MEMORY`](modules/progs.file.file.c.md#file_ui_memory) macro in `progs/file/file.c`
 - [`FILES`](modules/tools.mkpak1.py.md#files) constant in `tools.mkpak1`
 - [`FILES_DIR`](modules/progs.doomgeneric.config.h.md#files_dir) macro in `progs/doomgeneric/config.h`
-- [`files_t`](modules/arch.arm64.linux_sys.c.md#files_t) struct in `arch/arm64/linux_sys.c`
+- [`files_t`](modules/arch.common.linux_sys.c.md#files_t) struct in `arch/common/linux_sys.c`
 - [`fill_page_directory`](modules/arch.x86.boot.stage2.S.md#fill_page_directory) function in `arch/x86/boot/stage2.S`
 - [`fill_pt0_kernel`](modules/arch.x86.boot.stage2.S.md#fill_pt0_kernel) function in `arch/x86/boot/stage2.S`
 - [`fill_pt0_low`](modules/arch.x86.boot.stage2.S.md#fill_pt0_low) function in `arch/x86/boot/stage2.S`
@@ -2855,15 +3041,17 @@
 - [`FINEMASK`](modules/progs.doomgeneric.tables.h.md#finemask) macro in `progs/doomgeneric/tables.h`
 - [`finesine`](modules/progs.doomgeneric.tables.h.md#finesine) variable in `progs/doomgeneric/tables.h`
 - [`finetangent`](modules/progs.doomgeneric.tables.h.md#finetangent) variable in `progs/doomgeneric/tables.h`
+- [`finish`](modules/tools.bx3d_render_bob.py.md#finish) function in `tools.bx3d_render_bob`
 - [`FIONREAD`](modules/kernel.syscalls.c.md#fionread) function in `kernel/syscalls.c`
 - [`first`](modules/fs.minifs.c.md#first) function in `fs/minifs.c`
 - [`first`](modules/headers.ext4.h.md#first) function in `headers/ext4.h`
 - [`first`](modules/headers.sched.h.md#first) function in `headers/sched.h`
 - [`first`](modules/kernel.syscalls.c.md#first) function in `kernel/syscalls.c`
 - [`first`](modules/kernel.vga_fb.c.md#first) function in `kernel/vga_fb.c`
-- [`FIRST_TASK`](modules/arch.arm64.task.h.md#first_task) macro in `arch/arm64/task.h`
+- [`FIRST_TASK`](modules/arch.common.task.h.md#first_task) macro in `arch/common/task.h`
 - [`firstflat`](modules/progs.doomgeneric.r_state.h.md#firstflat) variable in `progs/doomgeneric/r_state.h`
 - [`firstspritelump`](modules/progs.doomgeneric.r_state.h.md#firstspritelump) variable in `progs/doomgeneric/r_state.h`
+- [`fit_palette`](modules/tools.bx3d_pack.py.md#fit_palette) function in `tools.bx3d_pack`
 - [`fit_wallpaper`](modules/tools.gen_desktop_pngs.py.md#fit_wallpaper) function in `tools.gen_desktop_pngs`
 - [`fits`](modules/headers.pty.h.md#fits) function in `headers/pty.h`
 - [`fixed_t`](modules/progs.doomgeneric.m_fixed.h.md#fixed_t) type_alias in `progs/doomgeneric/m_fixed.h`
@@ -2883,6 +3071,7 @@
 - [`floatok`](modules/progs.doomgeneric.p_local.h.md#floatok) variable in `progs/doomgeneric/p_local.h`
 - [`FLOATSPEED`](modules/progs.doomgeneric.p_local.h.md#floatspeed) macro in `progs/doomgeneric/p_local.h`
 - [`flood_reachable`](modules/tools.doom_pwad.py.md#flood_reachable) function in `tools.doom_pwad`
+- [`FLOOR`](modules/tools.bx3d_tilegen.py.md#floor) constant in `tools.bx3d_tilegen`
 - [`floor_chars`](modules/tools.doom_pwad.py.md#doompwadconfig-floor_chars) attribute of `DoomPwadConfig` in `tools.doom_pwad`
 - [`floor_flat`](modules/tools.doom_pwad.py.md#doompwadconfig-floor_flat) attribute of `DoomPwadConfig` in `tools.doom_pwad`
 - [`floor_height`](modules/tools.doom_pwad.py.md#doompwadconfig-floor_height) attribute of `DoomPwadConfig` in `tools.doom_pwad`
@@ -2893,10 +3082,14 @@
 - [`FNAME_BYTES`](modules/tools.mkramdisk.py.md#fname_bytes) constant in `tools.mkramdisk`
 - [`FNAME_MAX`](modules/tools.clip_bridge.py.md#clipbridgeconfig-fname_max) attribute of `ClipBridgeConfig` in `tools.clip_bridge`
 - [`FNPTR_DECL_RE`](modules/tools.kernel_feature_survey.py.md#surveyconfig-fnptr_decl_re) attribute of `SurveyConfig` in `tools.kernel_feature_survey`
+- [`FOCAL`](modules/tools.bx3d_render_bob.py.md#focal) constant in `tools.bx3d_render_bob`
+- [`FOCAL`](modules/tools.bx3d_render_ride.py.md#focal) constant in `tools.bx3d_render_ride`
+- [`focal`](modules/tools.bx3d_tilegen.py.md#tilegenconfig-focal) attribute of `TileGenConfig` in `tools.bx3d_tilegen`
 - [`font_ext_glyph_t`](modules/progs.font_ext.h.md#font_ext_glyph_t) struct in `progs/font_ext.h`
 - [`font_ext_lookup`](modules/progs.font_ext.h.md#font_ext_lookup) function in `progs/font_ext.h`
 - [`FONT_W`](modules/headers.vga_fb.h.md#font_w) macro in `headers/vga_fb.h`
 - [`fopen`](modules/progs.src.aes.c.md#fopen) function in `progs/src/aes.c`
+- [`fopen`](modules/progs.src.bx3d.h.md#fopen) function in `progs/src/bx3d.h`
 - [`fopen`](modules/progs.src.cp.c.md#fopen) function in `progs/src/cp.c`
 - [`fopen`](modules/progs.src.ftest.c.md#fopen) function in `progs/src/ftest.c`
 - [`fopen`](modules/progs.src.grep.c.md#fopen) function in `progs/src/grep.c`
@@ -2916,13 +3109,13 @@
 - [`forever`](modules/progs.wl.wlcomp.c.md#forever) function in `progs/wl/wlcomp.c`
 - [`fork_child_settid`](modules/headers.sched.h.md#fork_child_settid) function in `headers/sched.h`
 - [`fork_child_settid`](modules/kernel.sched.c.md#fork_child_settid) function in `kernel/sched.c`
-- [`FORK_ROUNDS`](modules/progs.arm64.a64proc.c.md#fork_rounds) macro in `progs/arm64/a64proc.c`
+- [`FORK_ROUNDS`](modules/progs.port.portproc.c.md#fork_rounds) macro in `progs/port/portproc.c`
 - [`fork_trampoline`](modules/arch.x86.ctx_sw.S.md#fork_trampoline) function in `arch/x86/ctx_sw.S`
 - [`fork_trampoline`](modules/kernel.sched.c.md#fork_trampoline) function in `kernel/sched.c`
 - [`FORMAT_2K`](modules/drivers.intel_nic.c.md#format_2k) macro in `drivers/intel_nic.c`
 - [`FORMAT_ONE_BUFFER`](modules/drivers.intel_nic.c.md#format_one_buffer) macro in `drivers/intel_nic.c`
 - [`forwardmove`](modules/progs.doomgeneric.d_main.c.md#forwardmove) variable in `progs/doomgeneric/d_main.c`
-- [`FOURCC_XR24`](modules/arch.arm64.devices.c.md#fourcc_xr24) macro in `arch/arm64/devices.c`
+- [`FOURCC_XR24`](modules/arch.common.devices.c.md#fourcc_xr24) macro in `arch/common/devices.c`
 - [`FP_ITERS`](modules/progs.src.fptest.c.md#fp_iters) macro in `progs/src/fptest.c`
 - [`fp_slot_t`](modules/progs.src.fptest.c.md#fp_slot_t) struct in `progs/src/fptest.c`
 - [`fpoint_t`](modules/progs.doomgeneric.am_map.c.md#fpoint_t) struct in `progs/doomgeneric/am_map.c`
@@ -2943,6 +3136,7 @@
 - [`FrameDiff`](modules/tools.minios_hyper.py.md#framediff) class in `tools.minios_hyper`
 - [`frames`](modules/progs.pokemon.platform_minios.c.md#frames) function in `progs/pokemon/platform_minios.c`
 - [`fread`](modules/progs.src.aes.c.md#fread) function in `progs/src/aes.c`
+- [`fread`](modules/progs.src.bx3d.h.md#fread) function in `progs/src/bx3d.h`
 - [`fread`](modules/progs.src.cp.c.md#fread) function in `progs/src/cp.c`
 - [`fread`](modules/progs.src.grep.c.md#fread) function in `progs/src/grep.c`
 - [`fread`](modules/progs.src.head.c.md#fread) function in `progs/src/head.c`
@@ -2956,9 +3150,10 @@
 - [`fread`](modules/progs.src.uniq.c.md#fread) function in `progs/src/uniq.c`
 - [`fread`](modules/progs.src.wc.c.md#fread) function in `progs/src/wc.c`
 - [`fread`](modules/progs.topogpt3.topogpt3.c.md#fread) function in `progs/topogpt3/topogpt3.c`
-- [`free`](modules/arch.arm64.libc.stdlib.h.md#free) function in `arch/arm64/libc/stdlib.h`
+- [`free`](modules/arch.common.libc.stdlib.h.md#free) function in `arch/common/libc/stdlib.h`
 - [`free`](modules/headers.leakcheck.h.md#free) macro in `headers/leakcheck.h`
 - [`free`](modules/progs.src.aes.c.md#free) function in `progs/src/aes.c`
+- [`free`](modules/progs.src.bx3d.h.md#free) function in `progs/src/bx3d.h`
 - [`free`](modules/progs.src.json.c.md#free) function in `progs/src/json.c`
 - [`free`](modules/progs.src.lz4.c.md#free) function in `progs/src/lz4.c`
 - [`free`](modules/progs.src.lzss.c.md#free) function in `progs/src/lzss.c`
@@ -3001,6 +3196,7 @@
 - [`FREQ_W`](modules/progs.topogpt3.topogpt3.c.md#freq_w) macro in `progs/topogpt3/topogpt3.c`
 - [`FRICTION`](modules/progs.doomgeneric.p_mobj.c.md#friction) macro in `progs/doomgeneric/p_mobj.c`
 - [`from`](modules/kernel.vga_fb.c.md#from) function in `kernel/vga_fb.c`
+- [`from_program`](modules/arch.riscv64.start.S.md#from_program) function in `arch/riscv64/start.S`
 - [`front_sector`](modules/tools.doom_pwad.py.md#doompwadconfig-front_sector) attribute of `DoomPwadConfig` in `tools.doom_pwad`
 - [`frontsector`](modules/progs.doomgeneric.r_bsp.h.md#frontsector) variable in `progs/doomgeneric/r_bsp.h`
 - [`FS`](modules/tools.minifs_dump.py.md#fs) class in `tools.minifs_dump`
@@ -3008,6 +3204,7 @@
 - [`fs_cwd`](modules/headers.kernel.h.md#fs_cwd) variable in `headers/kernel.h`
 - [`fs_dir_exists`](modules/fs.vfs.c.md#fs_dir_exists) function in `fs/vfs.c`
 - [`fs_dir_exists`](modules/headers.kernel.h.md#fs_dir_exists) function in `headers/kernel.h`
+- [`FS_HINT`](modules/tools.syscall_gap.py.md#fs_hint) constant in `tools.syscall_gap`
 - [`fs_is_dir`](modules/fs.vfs.c.md#fs_is_dir) function in `fs/vfs.c`
 - [`fs_is_dir`](modules/headers.kernel.h.md#fs_is_dir) function in `headers/kernel.h`
 - [`fs_lock`](modules/headers.kernel.h.md#fs_lock) variable in `headers/kernel.h`
@@ -3017,6 +3214,7 @@
 - [`FSBASE`](modules/kernel.sched.c.md#fsbase) function in `kernel/sched.c`
 - [`FSCK`](modules/tools.minifs_fsck.py.md#fsck) class in `tools.minifs_fsck`
 - [`fseek`](modules/progs.src.aes.c.md#fseek) function in `progs/src/aes.c`
+- [`fseek`](modules/progs.src.bx3d.h.md#fseek) function in `progs/src/bx3d.h`
 - [`fseek`](modules/progs.src.json.c.md#fseek) function in `progs/src/json.c`
 - [`fseek`](modules/progs.src.lz4.c.md#fseek) function in `progs/src/lz4.c`
 - [`fseek`](modules/progs.src.lzss.c.md#fseek) function in `progs/src/lzss.c`
@@ -3036,6 +3234,7 @@
 - [`FT_DIR`](modules/tools.mkfs.minifs.py.md#ft_dir) constant in `tools.mkfs.minifs`
 - [`FT_FILE`](modules/tools.mkfs.minifs.py.md#ft_file) constant in `tools.mkfs.minifs`
 - [`ftell`](modules/progs.src.aes.c.md#ftell) function in `progs/src/aes.c`
+- [`ftell`](modules/progs.src.bx3d.h.md#ftell) function in `progs/src/bx3d.h`
 - [`ftell`](modules/progs.src.json.c.md#ftell) function in `progs/src/json.c`
 - [`ftell`](modules/progs.src.lz4.c.md#ftell) function in `progs/src/lz4.c`
 - [`ftell`](modules/progs.src.lzss.c.md#ftell) function in `progs/src/lzss.c`
@@ -3100,17 +3299,17 @@
 - [`FUTEX_WAKE_ALL`](modules/headers.futex.h.md#futex_wake_all) macro in `headers/futex.h`
 - [`FUZZOFF`](modules/progs.doomgeneric.r_draw.c.md#fuzzoff) macro in `progs/doomgeneric/r_draw.c`
 - [`FUZZTABLE`](modules/progs.doomgeneric.r_draw.c.md#fuzztable) macro in `progs/doomgeneric/r_draw.c`
-- [`FWCFG_DMA`](modules/arch.arm64.devices.c.md#fwcfg_dma) macro in `arch/arm64/devices.c`
-- [`FWCFG_DMA_ERROR`](modules/arch.arm64.devices.c.md#fwcfg_dma_error) macro in `arch/arm64/devices.c`
-- [`FWCFG_DMA_READ`](modules/arch.arm64.devices.c.md#fwcfg_dma_read) macro in `arch/arm64/devices.c`
-- [`FWCFG_DMA_SELECT`](modules/arch.arm64.devices.c.md#fwcfg_dma_select) macro in `arch/arm64/devices.c`
-- [`fwcfg_dma_t`](modules/arch.arm64.devices.c.md#fwcfg_dma_t) struct in `arch/arm64/devices.c`
-- [`FWCFG_DMA_WRITE`](modules/arch.arm64.devices.c.md#fwcfg_dma_write) macro in `arch/arm64/devices.c`
-- [`FWCFG_FILE_DIR`](modules/arch.arm64.devices.c.md#fwcfg_file_dir) macro in `arch/arm64/devices.c`
-- [`fwcfg_file_t`](modules/arch.arm64.devices.c.md#fwcfg_file_t) struct in `arch/arm64/devices.c`
-- [`FWCFG_MAX_FILES`](modules/arch.arm64.devices.c.md#fwcfg_max_files) macro in `arch/arm64/devices.c`
-- [`FWCFG_NAME_LEN`](modules/arch.arm64.devices.c.md#fwcfg_name_len) macro in `arch/arm64/devices.c`
-- [`FWCFG_TMO_MS`](modules/arch.arm64.devices.c.md#fwcfg_tmo_ms) macro in `arch/arm64/devices.c`
+- [`FWCFG_DMA`](modules/arch.common.devices.c.md#fwcfg_dma) macro in `arch/common/devices.c`
+- [`FWCFG_DMA_ERROR`](modules/arch.common.devices.c.md#fwcfg_dma_error) macro in `arch/common/devices.c`
+- [`FWCFG_DMA_READ`](modules/arch.common.devices.c.md#fwcfg_dma_read) macro in `arch/common/devices.c`
+- [`FWCFG_DMA_SELECT`](modules/arch.common.devices.c.md#fwcfg_dma_select) macro in `arch/common/devices.c`
+- [`fwcfg_dma_t`](modules/arch.common.devices.c.md#fwcfg_dma_t) struct in `arch/common/devices.c`
+- [`FWCFG_DMA_WRITE`](modules/arch.common.devices.c.md#fwcfg_dma_write) macro in `arch/common/devices.c`
+- [`FWCFG_FILE_DIR`](modules/arch.common.devices.c.md#fwcfg_file_dir) macro in `arch/common/devices.c`
+- [`fwcfg_file_t`](modules/arch.common.devices.c.md#fwcfg_file_t) struct in `arch/common/devices.c`
+- [`FWCFG_MAX_FILES`](modules/arch.common.devices.c.md#fwcfg_max_files) macro in `arch/common/devices.c`
+- [`FWCFG_NAME_LEN`](modules/arch.common.devices.c.md#fwcfg_name_len) macro in `arch/common/devices.c`
+- [`FWCFG_TMO_MS`](modules/arch.common.devices.c.md#fwcfg_tmo_ms) macro in `arch/common/devices.c`
 - [`fwin`](modules/progs.asm.cvmfmt.s.md#fwin) function in `progs/asm/cvmfmt.s`
 - [`fwrite`](modules/progs.src.aes.c.md#fwrite) function in `progs/src/aes.c`
 - [`fwrite`](modules/progs.src.cp.c.md#fwrite) function in `progs/src/cp.c`
@@ -3190,7 +3389,11 @@
 - [`G_WorldDone`](modules/progs.doomgeneric.g_game.h.md#g_worlddone) function in `progs/doomgeneric/g_game.h`
 - [`G_WriteDemoTiccmd`](modules/progs.doomgeneric.g_game.c.md#g_writedemoticcmd) function in `progs/doomgeneric/g_game.c`
 - [`gain`](modules/progs.pokemon.platform_minios.c.md#gain) function in `progs/pokemon/platform_minios.c`
-- [`GAME_BUFFER_BYTES`](modules/arch.arm64.linux_sys.c.md#game_buffer_bytes) macro in `arch/arm64/linux_sys.c`
+- [`GAME_BUFFER_BYTES`](modules/arch.common.linux_sys.c.md#game_buffer_bytes) macro in `arch/common/linux_sys.c`
+- [`GAME_WINDOW_H`](modules/tools.bx3d_render_trench.py.md#game_window_h) constant in `tools.bx3d_render_trench`
+- [`GAME_WINDOW_W`](modules/tools.bx3d_render_trench.py.md#game_window_w) constant in `tools.bx3d_render_trench`
+- [`GAME_WINDOW_X`](modules/tools.bx3d_render_trench.py.md#game_window_x) constant in `tools.bx3d_render_trench`
+- [`GAME_WINDOW_Y`](modules/tools.bx3d_render_trench.py.md#game_window_y) constant in `tools.bx3d_render_trench`
 - [`gameaction`](modules/progs.doomgeneric.d_main.h.md#gameaction) variable in `progs/doomgeneric/d_main.h`
 - [`gamedescription`](modules/progs.doomgeneric.doomstat.h.md#gamedescription) variable in `progs/doomgeneric/doomstat.h`
 - [`gameepisode`](modules/progs.doomgeneric.doomstat.h.md#gameepisode) variable in `progs/doomgeneric/doomstat.h`
@@ -3205,8 +3408,9 @@
 - [`GAMMALVL2`](modules/progs.doomgeneric.d_englsh.h.md#gammalvl2) macro in `progs/doomgeneric/d_englsh.h`
 - [`GAMMALVL3`](modules/progs.doomgeneric.d_englsh.h.md#gammalvl3) macro in `progs/doomgeneric/d_englsh.h`
 - [`GAMMALVL4`](modules/progs.doomgeneric.d_englsh.h.md#gammalvl4) macro in `progs/doomgeneric/d_englsh.h`
-- [`GB`](modules/arch.arm64.platform.c.md#gb) macro in `arch/arm64/platform.c`
-- [`GB`](modules/arch.arm64.user.c.md#gb) macro in `arch/arm64/user.c`
+- [`GATES`](modules/tools.bx3d_render_ride.py.md#gates) constant in `tools.bx3d_render_ride`
+- [`GB`](modules/arch.common.memory.c.md#gb) macro in `arch/common/memory.c`
+- [`GB`](modules/arch.common.user.c.md#gb) macro in `arch/common/user.c`
 - [`GB_DST_W`](modules/progs.pokemon.platform_minios.c.md#gb_dst_w) macro in `progs/pokemon/platform_minios.c`
 - [`GB_DST_X0`](modules/progs.pokemon.platform_minios.c.md#gb_dst_x0) macro in `progs/pokemon/platform_minios.c`
 - [`GB_DST_Y0`](modules/progs.pokemon.platform_minios.c.md#gb_dst_y0) macro in `progs/pokemon/platform_minios.c`
@@ -3239,11 +3443,11 @@
 - [`GB_SCALE`](modules/progs.pokemon.platform_minios.c.md#gb_scale) macro in `progs/pokemon/platform_minios.c`
 - [`gb_voice_t`](modules/progs.pokemon.platform_minios.c.md#gb_voice_t) struct in `progs/pokemon/platform_minios.c`
 - [`gdb_chan`](modules/tools.minios_hyper.py.md#guest-gdb_chan) method of `Guest` in `tools.minios_hyper`
-- [`gdb_dump_report`](modules/arch.arm64.process.c.md#gdb_dump_report) function in `arch/arm64/process.c`
+- [`gdb_dump_report`](modules/arch.common.process.c.md#gdb_dump_report) function in `arch/common/process.c`
 - [`gdb_dump_report`](modules/headers.sched.h.md#gdb_dump_report) function in `headers/sched.h`
 - [`gdb_dump_report`](modules/kernel.sched.c.md#gdb_dump_report) function in `kernel/sched.c`
 - [`GDB_PORT`](modules/tools.minios_hyper.py.md#hyperconfig-gdb_port) attribute of `HyperConfig` in `tools.minios_hyper`
-- [`gdb_regs_report`](modules/arch.arm64.process.c.md#gdb_regs_report) function in `arch/arm64/process.c`
+- [`gdb_regs_report`](modules/arch.common.process.c.md#gdb_regs_report) function in `arch/common/process.c`
 - [`gdb_regs_report`](modules/headers.sched.h.md#gdb_regs_report) function in `headers/sched.h`
 - [`GDB_TIMEOUT`](modules/tools.minios_hyper.py.md#hyperconfig-gdb_timeout) attribute of `HyperConfig` in `tools.minios_hyper`
 - [`GdbChannel`](modules/tools.minios_hyper.py.md#gdbchannel) class in `tools.minios_hyper`
@@ -3300,6 +3504,7 @@
 - [`GFX_SRC_XRGB`](modules/kernel.vga_fb.c.md#gfx_src_xrgb) macro in `kernel/vga_fb.c`
 - [`GFX_TITLE_DEFAULT`](modules/headers.vga_fb.h.md#gfx_title_default) macro in `headers/vga_fb.h`
 - [`gfx_win_title`](modules/headers.vga_fb.h.md#gfx_win_title) variable in `headers/vga_fb.h`
+- [`gfx_win_title`](modules/kernel.cvm_host.c.md#gfx_win_title) variable in `kernel/cvm_host.c`
 - [`gfx_win_title`](modules/kernel.syscalls_desktop.c.md#gfx_win_title) variable in `kernel/syscalls_desktop.c`
 - [`GFX_XRGB_ADDR`](modules/headers.vga_fb.h.md#gfx_xrgb_addr) macro in `headers/vga_fb.h`
 - [`gfx_xrgb_bytes`](modules/headers.vga_fb.h.md#gfx_xrgb_bytes) variable in `headers/vga_fb.h`
@@ -3324,14 +3529,18 @@
 - [`GICR_WAKER`](modules/arch.arm64.platform.c.md#gicr_waker) macro in `arch/arm64/platform.c`
 - [`GICR_WAKER_ASLEEP`](modules/arch.arm64.platform.c.md#gicr_waker_asleep) macro in `arch/arm64/platform.c`
 - [`GICR_WAKER_SLEEP`](modules/arch.arm64.platform.c.md#gicr_waker_sleep) macro in `arch/arm64/platform.c`
+- [`git_info`](modules/tools.syscall_gap.py.md#git_info) function in `tools.syscall_gap`
 - [`git_out`](modules/tools.update_sources.py.md#git_out) function in `tools.update_sources`
 - [`GitError`](modules/tools.update_sources.py.md#giterror) exception in `tools.update_sources`
 - [`GitResult`](modules/tools.update_sources.py.md#gitresult) class in `tools.update_sources`
+- [`globals`](modules/kernel.sched.c.md#globals) function in `kernel/sched.c`
 - [`GLYPH`](modules/tools.mk_ui_font.py.md#config-glyph) attribute of `Config` in `tools.mk_ui_font`
+- [`glyphs`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-glyphs) attribute of `BX3DPackConfig` in `tools.bx3d_pack`
 - [`gnode`](modules/progs.nuklear.node_editor.c.md#gnode) struct in `progs/nuklear/node_editor.c`
-- [`_GNU_SOURCE`](modules/progs.arm64.a64proc.c.md#_gnu_source) macro in `progs/arm64/a64proc.c`
 - [`_GNU_SOURCE`](modules/progs.freedomui.platform_minios.c.md#_gnu_source) macro in `progs/freedomui/platform_minios.c`
+- [`_GNU_SOURCE`](modules/progs.port.portproc.c.md#_gnu_source) macro in `progs/port/portproc.c`
 - [`_GNU_SOURCE`](modules/progs.src.apsse.c.md#_gnu_source) macro in `progs/src/apsse.c`
+- [`_GNU_SOURCE`](modules/progs.src.bsdsec.c.md#_gnu_source) macro in `progs/src/bsdsec.c`
 - [`_GNU_SOURCE`](modules/progs.src.lxabi.c.md#_gnu_source) macro in `progs/src/lxabi.c`
 - [`_GNU_SOURCE`](modules/progs.src.lxnet.c.md#_gnu_source) macro in `progs/src/lxnet.c`
 - [`_GNU_SOURCE`](modules/progs.src.lxpair.c.md#_gnu_source) macro in `progs/src/lxpair.c`
@@ -3339,6 +3548,8 @@
 - [`_GNU_SOURCE`](modules/progs.src.lxpty.c.md#_gnu_source) macro in `progs/src/lxpty.c`
 - [`_GNU_SOURCE`](modules/progs.src.lxsecc.c.md#_gnu_source) macro in `progs/src/lxsecc.c`
 - [`_GNU_SOURCE`](modules/progs.src.lxsel.c.md#_gnu_source) macro in `progs/src/lxsel.c`
+- [`_GNU_SOURCE`](modules/progs.src.lxsys.c.md#_gnu_source) macro in `progs/src/lxsys.c`
+- [`GOLDEN`](modules/tools.syscall_gap.py.md#golden) constant in `tools.syscall_gap`
 - [`GOP_FORMAT_BGR`](modules/boot.uefi_stub.c.md#gop_format_bgr) macro in `boot/uefi_stub.c`
 - [`GOTARMBONUS`](modules/progs.doomgeneric.d_englsh.h.md#gotarmbonus) macro in `progs/doomgeneric/d_englsh.h`
 - [`GOTARMOR`](modules/progs.doomgeneric.d_englsh.h.md#gotarmor) macro in `progs/doomgeneric/d_englsh.h`
@@ -3402,13 +3613,14 @@
 - [`GREP_OPT_I`](modules/progs.src.grep.c.md#grep_opt_i) macro in `progs/src/grep.c`
 - [`GREP_OPT_N`](modules/progs.src.grep.c.md#grep_opt_n) macro in `progs/src/grep.c`
 - [`GREP_OPT_V`](modules/progs.src.grep.c.md#grep_opt_v) macro in `progs/src/grep.c`
+- [`GRID`](modules/tools.bx3d_render_ride.py.md#grid) constant in `tools.bx3d_render_ride`
+- [`Grid`](modules/tools.bx3d_tilegen.py.md#grid) class in `tools.bx3d_tilegen`
 - [`grid_extents`](modules/tools.doom_pwad.py.md#grid_extents) function in `tools.doom_pwad`
 - [`GRID_SIZE`](modules/progs.nuklear.node_editor.c.md#grid_size) macro in `progs/nuklear/node_editor.c`
 - [`GRIDCOLORS`](modules/progs.doomgeneric.am_map.c.md#gridcolors) macro in `progs/doomgeneric/am_map.c`
 - [`GRIDRANGE`](modules/progs.doomgeneric.am_map.c.md#gridrange) macro in `progs/doomgeneric/am_map.c`
 - [`group`](modules/headers.sched.h.md#proc_t-group) method of `proc_t` in `headers/sched.h`
 - [`group_l`](modules/tools.sign_elf.py.md#config-group_l) attribute of `Config` in `tools.sign_elf`
-- [`groups`](modules/kernel.syscalls_proc.c.md#groups) function in `kernel/syscalls_proc.c`
 - [`gt_entry`](modules/progs.src.getty.c.md#gt_entry) function in `progs/src/getty.c`
 - [`gt_note`](modules/progs.src.getty.c.md#gt_note) struct in `progs/src/getty.c`
 - [`GT_SYS_execve`](modules/progs.src.getty.c.md#gt_sys_execve) macro in `progs/src/getty.c`
@@ -3417,6 +3629,14 @@
 - [`GT_SYS_nanosleep`](modules/progs.src.getty.c.md#gt_sys_nanosleep) macro in `progs/src/getty.c`
 - [`GT_SYS_read`](modules/progs.src.getty.c.md#gt_sys_read) macro in `progs/src/getty.c`
 - [`GT_SYS_write`](modules/progs.src.getty.c.md#gt_sys_write) macro in `progs/src/getty.c`
+- [`GUARD_BYTES`](modules/kernel.mm.c.md#guard_bytes) macro in `kernel/mm.c`
+- [`GUARD_FREED`](modules/kernel.mm.c.md#guard_freed) macro in `kernel/mm.c`
+- [`GUARD_HEAD`](modules/kernel.mm.c.md#guard_head) macro in `kernel/mm.c`
+- [`guard_head_t`](modules/kernel.mm.c.md#guard_head_t) struct in `kernel/mm.c`
+- [`GUARD_LIVE`](modules/kernel.mm.c.md#guard_live) macro in `kernel/mm.c`
+- [`GUARD_PAD`](modules/kernel.mm.c.md#guard_pad) macro in `kernel/mm.c`
+- [`GUARD_SLOTS`](modules/kernel.mm.c.md#guard_slots) macro in `kernel/mm.c`
+- [`GUARD_TAIL`](modules/kernel.mm.c.md#guard_tail) macro in `kernel/mm.c`
 - [`Guest`](modules/tools.minios_hyper.py.md#guest) class in `tools.minios_hyper`
 - [`guest`](modules/progs.src.scfuzz.c.md#guest) function in `progs/src/scfuzz.c`
 - [`gus_config_t`](modules/progs.doomgeneric.gusconf.c.md#gus_config_t) struct in `progs/doomgeneric/gusconf.c`
@@ -3435,7 +3655,7 @@
 - [`hair_back`](modules/tools.gen_avatar.py.md#avatarpainter-hair_back) method of `AvatarPainter` in `tools.gen_avatar`
 - [`HAIR_LIGHT`](modules/tools.gen_avatar.py.md#avatarconfig-hair_light) attribute of `AvatarConfig` in `tools.gen_avatar`
 - [`HAIR_SHADE`](modules/tools.gen_avatar.py.md#avatarconfig-hair_shade) attribute of `AvatarConfig` in `tools.gen_avatar`
-- [`hal_inb`](modules/headers.arch.arm64.hal_io.h.md#hal_inb) function in `headers/arch/arm64/hal_io.h`
+- [`hal_inb`](modules/headers.arch.common.no_ports.h.md#hal_inb) function in `headers/arch/common/no_ports.h`
 - [`hal_inb`](modules/headers.arch.x86.hal_io.h.md#hal_inb) function in `headers/arch/x86/hal_io.h`
 - [`hal_inb`](modules/headers.arch.x86.hal_io.h.md#hal_inb) function in `headers/arch/x86/hal_io.h`
 - [`hal_inl`](modules/headers.arch.x86.hal_io.h.md#hal_inl) function in `headers/arch/x86/hal_io.h`
@@ -3450,14 +3670,17 @@
 - [`hal_lapic_eoi`](modules/headers.arch.x86.hal_io.h.md#hal_lapic_eoi) function in `headers/arch/x86/hal_io.h`
 - [`HAL_LAPIC_EOI_ADDR`](modules/headers.arch.x86.hal_io.h.md#hal_lapic_eoi_addr) macro in `headers/arch/x86/hal_io.h`
 - [`hal_mmio_mb`](modules/headers.arch.arm64.hal_io.h.md#hal_mmio_mb) function in `headers/arch/arm64/hal_io.h`
+- [`hal_mmio_mb`](modules/headers.arch.riscv64.hal_io.h.md#hal_mmio_mb) function in `headers/arch/riscv64/hal_io.h`
 - [`hal_mmio_mb`](modules/headers.arch.x86.hal_io.h.md#hal_mmio_mb) function in `headers/arch/x86/hal_io.h`
 - [`hal_mmio_read16`](modules/headers.arch.mmio.h.md#hal_mmio_read16) function in `headers/arch/mmio.h`
 - [`hal_mmio_read32`](modules/headers.arch.mmio.h.md#hal_mmio_read32) function in `headers/arch/mmio.h`
 - [`hal_mmio_read64`](modules/headers.arch.mmio.h.md#hal_mmio_read64) function in `headers/arch/mmio.h`
 - [`hal_mmio_read8`](modules/headers.arch.mmio.h.md#hal_mmio_read8) function in `headers/arch/mmio.h`
 - [`hal_mmio_rmb`](modules/headers.arch.arm64.hal_io.h.md#hal_mmio_rmb) function in `headers/arch/arm64/hal_io.h`
+- [`hal_mmio_rmb`](modules/headers.arch.riscv64.hal_io.h.md#hal_mmio_rmb) function in `headers/arch/riscv64/hal_io.h`
 - [`hal_mmio_rmb`](modules/headers.arch.x86.hal_io.h.md#hal_mmio_rmb) function in `headers/arch/x86/hal_io.h`
 - [`hal_mmio_wmb`](modules/headers.arch.arm64.hal_io.h.md#hal_mmio_wmb) function in `headers/arch/arm64/hal_io.h`
+- [`hal_mmio_wmb`](modules/headers.arch.riscv64.hal_io.h.md#hal_mmio_wmb) function in `headers/arch/riscv64/hal_io.h`
 - [`hal_mmio_wmb`](modules/headers.arch.x86.hal_io.h.md#hal_mmio_wmb) function in `headers/arch/x86/hal_io.h`
 - [`hal_mmio_write16`](modules/headers.arch.mmio.h.md#hal_mmio_write16) function in `headers/arch/mmio.h`
 - [`hal_mmio_write32`](modules/headers.arch.mmio.h.md#hal_mmio_write32) function in `headers/arch/mmio.h`
@@ -3479,7 +3702,7 @@
 - [`HAL_MOUSE_RATE_KNOCK_80`](modules/headers.drivers.ps2_regs.h.md#hal_mouse_rate_knock_80) macro in `headers/drivers/ps2_regs.h`
 - [`HAL_MOUSE_SCALE`](modules/headers.drivers.ps2_regs.h.md#hal_mouse_scale) macro in `headers/drivers/ps2_regs.h`
 - [`HAL_MOUSE_SYNC_BIT`](modules/headers.drivers.ps2_regs.h.md#hal_mouse_sync_bit) macro in `headers/drivers/ps2_regs.h`
-- [`hal_outb`](modules/headers.arch.arm64.hal_io.h.md#hal_outb) function in `headers/arch/arm64/hal_io.h`
+- [`hal_outb`](modules/headers.arch.common.no_ports.h.md#hal_outb) function in `headers/arch/common/no_ports.h`
 - [`hal_outb`](modules/headers.arch.x86.hal_io.h.md#hal_outb) function in `headers/arch/x86/hal_io.h`
 - [`hal_outb`](modules/headers.arch.x86.hal_io.h.md#hal_outb) function in `headers/arch/x86/hal_io.h`
 - [`hal_outw`](modules/headers.arch.x86.hal_io.h.md#hal_outw) function in `headers/arch/x86/hal_io.h`
@@ -3528,6 +3751,7 @@
 - [`HAT_AXIS_HORIZONTAL`](modules/progs.doomgeneric.i_joystick.h.md#hat_axis_horizontal) macro in `progs/doomgeneric/i_joystick.h`
 - [`HAT_AXIS_VERTICAL`](modules/progs.doomgeneric.i_joystick.h.md#hat_axis_vertical) macro in `progs/doomgeneric/i_joystick.h`
 - [`have_prev`](modules/progs.asm.mtop.s.md#have_prev) function in `progs/asm/mtop.s`
+- [`HAZARD`](modules/tools.bx3d_tilegen.py.md#hazard) constant in `tools.bx3d_tilegen`
 - [`HCR_RW`](modules/headers.arch.arm64.regs.h.md#hcr_rw) macro in `headers/arch/arm64/regs.h`
 - [`HEAD_BUF_SIZE`](modules/progs.src.head.c.md#head_buf_size) macro in `progs/src/head.c`
 - [`HEAD_DEFAULT_LINES`](modules/progs.src.head.c.md#head_default_lines) macro in `progs/src/head.c`
@@ -3545,7 +3769,15 @@
 - [`headless`](modules/tools.boot_wl.py.md#wlboot-headless) method of `WlBoot` in `tools.boot_wl`
 - [`headless`](modules/tools.boot_wl.py.md#wlbootconfig-headless) attribute of `WlBootConfig` in `tools.boot_wl`
 - [`HEAP_BASE`](modules/headers.kernel.h.md#heap_base) macro in `headers/kernel.h`
+- [`heap_drop`](modules/kernel.mm.c.md#heap_drop) macro in `kernel/mm.c`
+- [`heap_drop`](modules/kernel.mm.c.md#heap_drop) macro in `kernel/mm.c`
+- [`heap_new`](modules/kernel.mm.c.md#heap_new) macro in `kernel/mm.c`
+- [`heap_new`](modules/kernel.mm.c.md#heap_new) macro in `kernel/mm.c`
+- [`heap_new_page`](modules/kernel.mm.c.md#heap_new_page) macro in `kernel/mm.c`
+- [`heap_new_page`](modules/kernel.mm.c.md#heap_new_page) macro in `kernel/mm.c`
 - [`HEAP_SIZE`](modules/headers.kernel.h.md#heap_size) macro in `headers/kernel.h`
+- [`height`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-height) attribute of `BX3DPackConfig` in `tools.bx3d_pack`
+- [`height`](modules/tools.bx3d_tilegen.py.md#tilegenconfig-height) attribute of `TileGenConfig` in `tools.bx3d_tilegen`
 - [`HEIGHTBITS`](modules/progs.doomgeneric.r_segs.c.md#heightbits) macro in `progs/doomgeneric/r_segs.c`
 - [`HEIGHTUNIT`](modules/progs.doomgeneric.r_segs.c.md#heightunit) macro in `progs/doomgeneric/r_segs.c`
 - [`held`](modules/progs.freedomui.ps2_keymap.h.md#held) type_alias in `progs/freedomui/ps2_keymap.h`
@@ -3577,14 +3809,17 @@
 - [`HID_REQ_SET_PROTOCOL`](modules/headers.drivers.usbhid.h.md#hid_req_set_protocol) macro in `headers/drivers/usbhid.h`
 - [`HID_USAGE_MAX`](modules/headers.drivers.usbhid.h.md#hid_usage_max) macro in `headers/drivers/usbhid.h`
 - [`HID_USAGE_MIN`](modules/headers.drivers.usbhid.h.md#hid_usage_min) macro in `headers/drivers/usbhid.h`
-- [`HIGH_END`](modules/arch.arm64.user.c.md#high_end) macro in `arch/arm64/user.c`
-- [`HIGH_GB`](modules/arch.arm64.user.c.md#high_gb) macro in `arch/arm64/user.c`
-- [`HIGH_START`](modules/arch.arm64.user.c.md#high_start) macro in `arch/arm64/user.c`
+- [`HIGH_END`](modules/arch.common.user.c.md#high_end) macro in `arch/common/user.c`
+- [`HIGH_GB`](modules/arch.common.user.c.md#high_gb) macro in `arch/common/user.c`
+- [`HIGH_START`](modules/arch.common.user.c.md#high_start) macro in `arch/common/user.c`
 - [`hmac_sha256`](modules/headers.tls.h.md#hmac_sha256) function in `headers/tls.h`
 - [`hmac_sha256`](modules/net.tls_crypto.c.md#hmac_sha256) function in `net/tls_crypto.c`
 - [`HOLD`](modules/tools.probe_compute_vga.py.md#hold) constant in `tools.probe_compute_vga`
 - [`HOLD`](modules/tools.probe_minicraft.py.md#hold) constant in `tools.probe_minicraft`
 - [`honest`](modules/kernel.mm.paging.c.md#honest) function in `kernel/mm/paging.c`
+- [`HORIZON`](modules/tools.bx3d_render_ride.py.md#horizon) constant in `tools.bx3d_render_ride`
+- [`horizon`](modules/tools.bx3d_tilegen.py.md#tilegenconfig-horizon) attribute of `TileGenConfig` in `tools.bx3d_tilegen`
+- [`HORIZON_Y`](modules/tools.bx3d_render_bob.py.md#horizon_y) constant in `tools.bx3d_render_bob`
 - [`hscalelight`](modules/progs.doomgeneric.r_bsp.h.md#hscalelight) variable in `progs/doomgeneric/r_bsp.h`
 - [`http_get`](modules/progs.micropython.variants.minios.lib.mip.py.md#http_get) function in `progs.micropython.variants.minios.lib.mip`
 - [`HTTP_PORT_DEFAULT`](modules/progs.micropython.variants.minios.lib.mip.py.md#http_port_default) constant in `progs.micropython.variants.minios.lib.mip`
@@ -3994,7 +4229,7 @@
 - [`IDE_ID_MODE_SELECTED`](modules/drivers.ide.c.md#ide_id_mode_selected) macro in `drivers/ide.c`
 - [`IDE_ID_MWDMA`](modules/drivers.ide.c.md#ide_id_mwdma) macro in `drivers/ide.c`
 - [`IDE_ID_UDMA`](modules/drivers.ide.c.md#ide_id_udma) macro in `drivers/ide.c`
-- [`ide_init`](modules/arch.arm64.absent.c.md#ide_init) function in `arch/arm64/absent.c`
+- [`ide_init`](modules/arch.common.absent.c.md#ide_init) function in `arch/common/absent.c`
 - [`ide_init`](modules/drivers.ide.c.md#ide_init) function in `drivers/ide.c`
 - [`ide_init`](modules/headers.ide.h.md#ide_init) function in `headers/ide.h`
 - [`ide_init`](modules/headers.kernel.h.md#ide_init) function in `headers/kernel.h`
@@ -4013,7 +4248,7 @@
 - [`ide_read_sector`](modules/drivers.ide.c.md#ide_read_sector) function in `drivers/ide.c`
 - [`ide_read_sector`](modules/headers.ide.h.md#ide_read_sector) function in `headers/ide.h`
 - [`ide_read_sector`](modules/headers.kernel.h.md#ide_read_sector) function in `headers/kernel.h`
-- [`ide_read_sectors`](modules/arch.arm64.absent.c.md#ide_read_sectors) function in `arch/arm64/absent.c`
+- [`ide_read_sectors`](modules/arch.common.absent.c.md#ide_read_sectors) function in `arch/common/absent.c`
 - [`ide_read_sectors`](modules/drivers.ide.c.md#ide_read_sectors) function in `drivers/ide.c`
 - [`ide_read_sectors`](modules/headers.ide.h.md#ide_read_sectors) function in `headers/ide.h`
 - [`ide_read_sectors`](modules/headers.kernel.h.md#ide_read_sectors) function in `headers/kernel.h`
@@ -4037,19 +4272,26 @@
 - [`IDE_STATUS_RDY`](modules/headers.ide.h.md#ide_status_rdy) macro in `headers/ide.h`
 - [`IDE_STATUS_SRV`](modules/headers.ide.h.md#ide_status_srv) macro in `headers/ide.h`
 - [`IDE_TIMEOUT`](modules/headers.ide.h.md#ide_timeout) macro in `headers/ide.h`
-- [`ide_total_sectors`](modules/arch.arm64.absent.c.md#ide_total_sectors) function in `arch/arm64/absent.c`
+- [`ide_total_sectors`](modules/arch.common.absent.c.md#ide_total_sectors) function in `arch/common/absent.c`
 - [`ide_total_sectors`](modules/drivers.ide.c.md#ide_total_sectors) function in `drivers/ide.c`
 - [`ide_total_sectors`](modules/headers.ide.h.md#ide_total_sectors) function in `headers/ide.h`
 - [`ide_total_sectors`](modules/headers.kernel.h.md#ide_total_sectors) function in `headers/kernel.h`
 - [`ide_write_sector`](modules/drivers.ide.c.md#ide_write_sector) function in `drivers/ide.c`
 - [`ide_write_sector`](modules/headers.ide.h.md#ide_write_sector) function in `headers/ide.h`
 - [`ide_write_sector`](modules/headers.kernel.h.md#ide_write_sector) function in `headers/kernel.h`
-- [`ide_write_sectors`](modules/arch.arm64.absent.c.md#ide_write_sectors) function in `arch/arm64/absent.c`
+- [`ide_write_sectors`](modules/arch.common.absent.c.md#ide_write_sectors) function in `arch/common/absent.c`
 - [`ide_write_sectors`](modules/drivers.ide.c.md#ide_write_sectors) function in `drivers/ide.c`
 - [`ide_write_sectors`](modules/headers.ide.h.md#ide_write_sectors) function in `headers/ide.h`
 - [`ide_write_sectors`](modules/headers.kernel.h.md#ide_write_sectors) function in `headers/kernel.h`
 - [`IDLE_GAP`](modules/tools.minios_hyper.py.md#hyperconfig-idle_gap) attribute of `HyperConfig` in `tools.minios_hyper`
+- [`IDLE_HALTED`](modules/kernel.sched.c.md#idle_halted) macro in `kernel/sched.c`
+- [`idle_rest`](modules/arch.common.task.c.md#idle_rest) function in `arch/common/task.c`
+- [`idle_rest`](modules/headers.sched.h.md#idle_rest) function in `headers/sched.h`
+- [`idle_rest`](modules/kernel.sched.c.md#idle_rest) function in `kernel/sched.c`
+- [`IDLE_RESTS`](modules/kernel.sched.c.md#idle_rests) macro in `kernel/sched.c`
 - [`iflag`](modules/headers.tty.h.md#iflag) type_alias in `headers/tty.h`
+- [`ILLEGAL_INSTRUCTION`](modules/progs.port.porttest.c.md#illegal_instruction) macro in `progs/port/porttest.c`
+- [`ILLEGAL_INSTRUCTION`](modules/progs.port.porttest.c.md#illegal_instruction) macro in `progs/port/porttest.c`
 - [`IMAGE`](modules/tools.minios_cli.py.md#image) constant in `tools.minios_cli`
 - [`IMAGE`](modules/tools.minios_gui.py.md#image) constant in `tools.minios_gui`
 - [`IMAGE`](modules/tools.repro_gui.py.md#image) constant in `tools.repro_gui`
@@ -4058,6 +4300,7 @@
 - [`IMAGE_NAME`](modules/tools.minios_hyper.py.md#hyperconfig-image_name) attribute of `HyperConfig` in `tools.minios_hyper`
 - [`images`](modules/kernel.loader.c.md#images) function in `kernel/loader.c`
 - [`in`](modules/progs.src.sh.c.md#in) function in `progs/src/sh.c`
+- [`in_moat`](modules/tools.bx3d_render_bob.py.md#in_moat) function in `tools.bx3d_render_bob`
 - [`in_use`](modules/kernel.pty.c.md#in_use) type_alias in `kernel/pty.c`
 - [`inb`](modules/headers.arch.x86.port_io.h.md#inb) function in `headers/arch/x86/port_io.h`
 - [`__INFO__`](modules/progs.doomgeneric.info.h.md#__info__) macro in `progs/doomgeneric/info.h`
@@ -4073,6 +4316,7 @@
 - [`__init__`](modules/tools.minifs_saves.py.md#fs-__init__) constructor of `FS` in `tools.minifs_saves`
 - [`__init__`](modules/tools.minifs_fsck.py.md#fsck-__init__) constructor of `FSCK` in `tools.minifs_fsck`
 - [`__init__`](modules/tools.minios_hyper.py.md#gdbchannel-__init__) constructor of `GdbChannel` in `tools.minios_hyper`
+- [`__init__`](modules/tools.bx3d_tilegen.py.md#grid-__init__) constructor of `Grid` in `tools.bx3d_tilegen`
 - [`__init__`](modules/tools.minios_hyper.py.md#guest-__init__) constructor of `Guest` in `tools.minios_hyper`
 - [`__init__`](modules/tools.minios_hyper.py.md#hyperchecks-__init__) constructor of `HyperChecks` in `tools.minios_hyper`
 - [`__init__`](modules/tools.minifs_saves.py.md#image-__init__) constructor of `Image` in `tools.minifs_saves`
@@ -4080,10 +4324,13 @@
 - [`__init__`](modules/mcp.minios_mcp.py.md#mcpserver-__init__) constructor of `MCPServer` in `mcp.minios_mcp`
 - [`__init__`](modules/tools.mkfs.minifs.py.md#minifs-__init__) constructor of `MiniFS` in `tools.mkfs.minifs`
 - [`__init__`](modules/mcp.minios_mcp.py.md#miniossession-__init__) constructor of `MiniOSSession` in `mcp.minios_mcp`
+- [`__init__`](modules/tools.profile_guest.py.md#monitor-__init__) constructor of `Monitor` in `tools.profile_guest`
 - [`__init__`](modules/tools.minios_gui.py.md#qmp-__init__) constructor of `QMP` in `tools.minios_gui`
 - [`__init__`](modules/tools.repro_gui.py.md#qmp-__init__) constructor of `QMP` in `tools.repro_gui`
 - [`__init__`](modules/tools.minios_hyper.py.md#qmpchannel-__init__) constructor of `QmpChannel` in `tools.minios_hyper`
 - [`__init__`](modules/mcp.minios_mcp.py.md#rpcerror-__init__) constructor of `RPCError` in `mcp.minios_mcp`
+- [`__init__`](modules/tools.bx3d_render_trench.py.md#spriteart-__init__) constructor of `SpriteArt` in `tools.bx3d_render_trench`
+- [`__init__`](modules/tools.profile_guest.py.md#symbols-__init__) constructor of `Symbols` in `tools.profile_guest`
 - [`__init__`](modules/tools.boot_wl.py.md#wlboot-__init__) constructor of `WlBoot` in `tools.boot_wl`
 - [`__init__`](modules/tools.wm_layout_sync.py.md#wmlayoutsync-__init__) constructor of `WmLayoutSync` in `tools.wm_layout_sync`
 - [`__init__`](modules/tools.wm_layout_sync.py.md#wmlayoutsyncconfig-__init__) constructor of `WmLayoutSyncConfig` in `tools.wm_layout_sync`
@@ -4098,32 +4345,33 @@
 - [`inode_set_size`](modules/tools.mkfs.minifs.py.md#minifs-inode_set_size) method of `MiniFS` in `tools.mkfs.minifs`
 - [`INODE_TABLE_BLOCKS`](modules/tools.mkfs.minifs.py.md#inode_table_blocks) constant in `tools.mkfs.minifs`
 - [`inodes`](modules/kernel.loader.c.md#inodes) function in `kernel/loader.c`
-- [`input_event_t`](modules/arch.arm64.devices.c.md#input_event_t) struct in `arch/arm64/devices.c`
-- [`INPUT_EVENTS`](modules/arch.arm64.devices.c.md#input_events) macro in `arch/arm64/devices.c`
-- [`INPUT_MAX`](modules/arch.arm64.devices.c.md#input_max) macro in `arch/arm64/devices.c`
+- [`input_event_t`](modules/arch.common.devices.c.md#input_event_t) struct in `arch/common/devices.c`
+- [`INPUT_EVENTS`](modules/arch.common.devices.c.md#input_events) macro in `arch/common/devices.c`
+- [`INPUT_GAP_S`](modules/tools.profile_guest.py.md#config-input_gap_s) attribute of `Config` in `tools.profile_guest`
+- [`INPUT_MAX`](modules/arch.common.devices.c.md#input_max) macro in `arch/common/devices.c`
 - [`install`](modules/progs.micropython.variants.minios.lib.mip.py.md#install) function in `progs.micropython.variants.minios.lib.mip`
 - [`install_addon`](modules/mcp.minios_addons.py.md#install_addon) function in `mcp.minios_addons`
 - [`instead`](modules/fs.minifs.c.md#instead) function in `fs/minifs.c`
 - [`insw`](modules/headers.arch.x86.port_io.h.md#insw) function in `headers/arch/x86/port_io.h`
-- [`intel_nic_counters`](modules/arch.arm64.absent.c.md#intel_nic_counters) function in `arch/arm64/absent.c`
+- [`intel_nic_counters`](modules/arch.common.absent.c.md#intel_nic_counters) function in `arch/common/absent.c`
 - [`intel_nic_counters`](modules/drivers.intel_nic.c.md#intel_nic_counters) function in `drivers/intel_nic.c`
 - [`intel_nic_counters`](modules/headers.drivers.intel_nic.h.md#intel_nic_counters) function in `headers/drivers/intel_nic.h`
-- [`intel_nic_describe`](modules/arch.arm64.absent.c.md#intel_nic_describe) function in `arch/arm64/absent.c`
+- [`intel_nic_describe`](modules/arch.common.absent.c.md#intel_nic_describe) function in `arch/common/absent.c`
 - [`intel_nic_describe`](modules/drivers.intel_nic.c.md#intel_nic_describe) function in `drivers/intel_nic.c`
 - [`intel_nic_describe`](modules/headers.drivers.intel_nic.h.md#intel_nic_describe) function in `headers/drivers/intel_nic.h`
-- [`intel_nic_get_mac`](modules/arch.arm64.absent.c.md#intel_nic_get_mac) function in `arch/arm64/absent.c`
+- [`intel_nic_get_mac`](modules/arch.common.absent.c.md#intel_nic_get_mac) function in `arch/common/absent.c`
 - [`intel_nic_get_mac`](modules/drivers.intel_nic.c.md#intel_nic_get_mac) function in `drivers/intel_nic.c`
 - [`intel_nic_get_mac`](modules/headers.drivers.intel_nic.h.md#intel_nic_get_mac) function in `headers/drivers/intel_nic.h`
-- [`intel_nic_init`](modules/arch.arm64.absent.c.md#intel_nic_init) function in `arch/arm64/absent.c`
+- [`intel_nic_init`](modules/arch.common.absent.c.md#intel_nic_init) function in `arch/common/absent.c`
 - [`intel_nic_init`](modules/drivers.intel_nic.c.md#intel_nic_init) function in `drivers/intel_nic.c`
 - [`intel_nic_init`](modules/headers.drivers.intel_nic.h.md#intel_nic_init) function in `headers/drivers/intel_nic.h`
-- [`intel_nic_link_up`](modules/arch.arm64.absent.c.md#intel_nic_link_up) function in `arch/arm64/absent.c`
+- [`intel_nic_link_up`](modules/arch.common.absent.c.md#intel_nic_link_up) function in `arch/common/absent.c`
 - [`intel_nic_link_up`](modules/drivers.intel_nic.c.md#intel_nic_link_up) function in `drivers/intel_nic.c`
 - [`intel_nic_link_up`](modules/headers.drivers.intel_nic.h.md#intel_nic_link_up) function in `headers/drivers/intel_nic.h`
-- [`intel_nic_poll`](modules/arch.arm64.absent.c.md#intel_nic_poll) function in `arch/arm64/absent.c`
+- [`intel_nic_poll`](modules/arch.common.absent.c.md#intel_nic_poll) function in `arch/common/absent.c`
 - [`intel_nic_poll`](modules/drivers.intel_nic.c.md#intel_nic_poll) function in `drivers/intel_nic.c`
 - [`intel_nic_poll`](modules/headers.drivers.intel_nic.h.md#intel_nic_poll) function in `headers/drivers/intel_nic.h`
-- [`intel_nic_send`](modules/arch.arm64.absent.c.md#intel_nic_send) function in `arch/arm64/absent.c`
+- [`intel_nic_send`](modules/arch.common.absent.c.md#intel_nic_send) function in `arch/common/absent.c`
 - [`intel_nic_send`](modules/drivers.intel_nic.c.md#intel_nic_send) function in `drivers/intel_nic.c`
 - [`intel_nic_send`](modules/headers.drivers.intel_nic.h.md#intel_nic_send) function in `headers/drivers/intel_nic.h`
 - [`intercept_p`](modules/progs.doomgeneric.p_local.h.md#intercept_p) variable in `progs/doomgeneric/p_local.h`
@@ -4132,8 +4380,23 @@
 - [`INVERSECOLORMAP`](modules/progs.doomgeneric.p_user.c.md#inversecolormap) macro in `progs/doomgeneric/p_user.c`
 - [`invokeNative`](modules/progs.freedomui.wasm_call_arm64.S.md#invokenative) function in `progs/freedomui/wasm_call_arm64.S`
 - [`inw`](modules/headers.arch.x86.port_io.h.md#inw) function in `headers/arch/x86/port_io.h`
-- [`ioprio`](modules/progs.minios_abi.h.md#ioprio) function in `progs/minios_abi.h`
-- [`IOV_MAX`](modules/arch.arm64.linux_sys.c.md#iov_max) macro in `arch/arm64/linux_sys.c`
+- [`io_event_nap`](modules/arch.common.task.c.md#io_event_nap) function in `arch/common/task.c`
+- [`io_event_nap`](modules/headers.sched.h.md#io_event_nap) function in `headers/sched.h`
+- [`io_event_nap`](modules/kernel.sched.c.md#io_event_nap) function in `kernel/sched.c`
+- [`io_event_post`](modules/arch.common.task.c.md#io_event_post) function in `arch/common/task.c`
+- [`io_event_post`](modules/headers.sched.h.md#io_event_post) function in `headers/sched.h`
+- [`io_event_post`](modules/kernel.sched.c.md#io_event_post) function in `kernel/sched.c`
+- [`io_event_seq`](modules/arch.common.task.c.md#io_event_seq) function in `arch/common/task.c`
+- [`io_event_seq`](modules/headers.sched.h.md#io_event_seq) function in `headers/sched.h`
+- [`io_event_seq`](modules/kernel.sched.c.md#io_event_seq) function in `kernel/sched.c`
+- [`IOCTL_TCSETS`](modules/kernel.pledge.c.md#ioctl_tcsets) macro in `kernel/pledge.c`
+- [`IOCTL_TCSETS2`](modules/kernel.pledge.c.md#ioctl_tcsets2) macro in `kernel/pledge.c`
+- [`IOCTL_TCSETSF`](modules/kernel.pledge.c.md#ioctl_tcsetsf) macro in `kernel/pledge.c`
+- [`IOCTL_TCSETSF2`](modules/kernel.pledge.c.md#ioctl_tcsetsf2) macro in `kernel/pledge.c`
+- [`IOCTL_TIOCSPGRP`](modules/kernel.pledge.c.md#ioctl_tiocspgrp) macro in `kernel/pledge.c`
+- [`IOCTL_TIOCSTI`](modules/kernel.pledge.c.md#ioctl_tiocsti) macro in `kernel/pledge.c`
+- [`IOCTL_TIOCSWINSZ`](modules/kernel.pledge.c.md#ioctl_tiocswinsz) macro in `kernel/pledge.c`
+- [`IOV_MAX`](modules/arch.common.linux_sys.c.md#iov_max) macro in `arch/common/linux_sys.c`
 - [`IP_LEN`](modules/net.net_config.c.md#ip_len) macro in `net/net_config.c`
 - [`IP_TTL`](modules/net.net_config.c.md#ip_ttl) macro in `net/net_config.c`
 - [`iquehead`](modules/progs.doomgeneric.p_local.h.md#iquehead) variable in `progs/doomgeneric/p_local.h`
@@ -4143,8 +4406,9 @@
 - [`IRQ`](modules/drivers.sb16.c.md#irq) function in `drivers/sb16.c`
 - [`IRQ4`](modules/kernel.sched.c.md#irq4) function in `kernel/sched.c`
 - [`irq_entry`](modules/arch.arm64.start.S.md#irq_entry) function in `arch/arm64/start.S`
+- [`IRQ_TIMER`](modules/headers.arch.riscv64.regs.h.md#irq_timer) macro in `headers/arch/riscv64/regs.h`
 - [`irqflags_t`](modules/headers.spinlock.h.md#irqflags_t) type_alias in `headers/spinlock.h`
-- [`irqstat_report`](modules/arch.arm64.process.c.md#irqstat_report) function in `arch/arm64/process.c`
+- [`irqstat_report`](modules/arch.common.process.c.md#irqstat_report) function in `arch/common/process.c`
 - [`irqstat_report`](modules/headers.sched.h.md#irqstat_report) function in `headers/sched.h`
 - [`irqstat_report`](modules/kernel.sched.c.md#irqstat_report) function in `kernel/sched.c`
 - [`IS_BUTTON_AXIS`](modules/progs.doomgeneric.i_joystick.h.md#is_button_axis) macro in `progs/doomgeneric/i_joystick.h`
@@ -4154,8 +4418,8 @@
 - [`is_shallow`](modules/tools.update_sources.py.md#is_shallow) function in `tools.update_sources`
 - [`is_void_tag`](modules/progs.asm.freedom.s.md#is_void_tag) function in `progs/asm/freedom.s`
 - [`is_wall`](modules/tools.doom_pwad.py.md#is_wall) function in `tools.doom_pwad`
-- [`ISAR0_FIELD`](modules/arch.arm64.devices.c.md#isar0_field) macro in `arch/arm64/devices.c`
-- [`ISAR0_RNDR_SHIFT`](modules/arch.arm64.devices.c.md#isar0_rndr_shift) macro in `arch/arm64/devices.c`
+- [`ISAR0_FIELD`](modules/headers.arch.arm64.machine.h.md#isar0_field) macro in `headers/arch/arm64/machine.h`
+- [`ISAR0_RNDR_SHIFT`](modules/headers.arch.arm64.machine.h.md#isar0_rndr_shift) macro in `headers/arch/arm64/machine.h`
 - [`islope_t`](modules/progs.doomgeneric.am_map.c.md#islope_t) struct in `progs/doomgeneric/am_map.c`
 - [`isr_cnt_kbd`](modules/headers.sched.h.md#isr_cnt_kbd) variable in `headers/sched.h`
 - [`isr_cnt_mouse`](modules/headers.sched.h.md#isr_cnt_mouse) variable in `headers/sched.h`
@@ -4165,7 +4429,7 @@
 - [`isr_name`](modules/tools.check_spin_discipline.py.md#config-isr_name) attribute of `Config` in `tools.check_spin_discipline`
 - [`isr_stub_table`](modules/arch.x86.isr_stubs.S.md#isr_stub_table) function in `arch/x86/isr_stubs.S`
 - [`isr_stub_table`](modules/kernel.sched.c.md#isr_stub_table) variable in `kernel/sched.c`
-- [`it`](modules/arch.arm64.user.h.md#it) function in `arch/arm64/user.h`
+- [`it`](modules/arch.common.user.h.md#it) function in `arch/common/user.h`
 - [`it`](modules/headers.proc_sec.h.md#it) function in `headers/proc_sec.h`
 - [`it`](modules/kernel.sched.c.md#it) function in `kernel/sched.c`
 - [`ITEMQUESIZE`](modules/progs.doomgeneric.p_local.h.md#itemquesize) macro in `progs/doomgeneric/p_local.h`
@@ -4251,7 +4515,7 @@
 - [`K2`](modules/progs.doomgeneric.sha1.c.md#k2) macro in `progs/doomgeneric/sha1.c`
 - [`K3`](modules/progs.doomgeneric.sha1.c.md#k3) macro in `progs/doomgeneric/sha1.c`
 - [`K4`](modules/progs.doomgeneric.sha1.c.md#k4) macro in `progs/doomgeneric/sha1.c`
-- [`k_exec_user`](modules/arch.arm64.user.c.md#k_exec_user) function in `arch/arm64/user.c`
+- [`k_exec_user`](modules/arch.common.user.c.md#k_exec_user) function in `arch/common/user.c`
 - [`k_exec_user`](modules/headers.kernel.h.md#k_exec_user) function in `headers/kernel.h`
 - [`k_register_process`](modules/headers.kernel.h.md#k_register_process) function in `headers/kernel.h`
 - [`k_register_process`](modules/kernel.symtab.c.md#k_register_process) function in `kernel/symtab.c`
@@ -4261,7 +4525,7 @@
 - [`k_register_symbol`](modules/kernel.symtab.c.md#k_register_symbol) function in `kernel/symtab.c`
 - [`k_run_on_stack`](modules/arch.x86.ctx_sw.S.md#k_run_on_stack) function in `arch/x86/ctx_sw.S`
 - [`k_run_on_stack`](modules/headers.kernel.h.md#k_run_on_stack) function in `headers/kernel.h`
-- [`k_run_rel`](modules/arch.arm64.process.c.md#k_run_rel) function in `arch/arm64/process.c`
+- [`k_run_rel`](modules/arch.common.process.c.md#k_run_rel) function in `arch/common/process.c`
 - [`k_run_rel`](modules/headers.kernel.h.md#k_run_rel) function in `headers/kernel.h`
 - [`k_run_rel`](modules/kernel.exec.c.md#k_run_rel) function in `kernel/exec.c`
 - [`k_spawn`](modules/headers.kernel.h.md#k_spawn) function in `headers/kernel.h`
@@ -4343,11 +4607,15 @@
 - [`kcalloc`](modules/headers.kernel.h.md#kcalloc) function in `headers/kernel.h`
 - [`kcalloc`](modules/kernel.mm.c.md#kcalloc) function in `kernel/mm.c`
 - [`keep_rel`](modules/tools.check_spin_discipline.py.md#config-keep_rel) attribute of `Config` in `tools.check_spin_discipline`
-- [`KEEP_ROUNDS`](modules/progs.arm64.a64test.c.md#keep_rounds) macro in `progs/arm64/a64test.c`
-- [`KEEP_WORDS`](modules/progs.arm64.a64test.c.md#keep_words) macro in `progs/arm64/a64test.c`
+- [`KEEP_ROUNDS`](modules/progs.port.porttest.c.md#keep_rounds) macro in `progs/port/porttest.c`
+- [`KEEP_WORDS`](modules/progs.port.porttest.c.md#keep_words) macro in `progs/port/porttest.c`
+- [`kept_t`](modules/kernel.exec_image.c.md#kept_t) struct in `kernel/exec_image.c`
+- [`KERB`](modules/tools.bx3d_render_ride.py.md#kerb) constant in `tools.bx3d_render_ride`
+- [`KERNEL`](modules/tools.profile_guest.py.md#config-kernel) attribute of `Config` in `tools.profile_guest`
 - [`kernel`](modules/progs.src.http.c.md#kernel) function in `progs/src/http.c`
 - [`kernel`](modules/progs.src.lz4.c.md#kernel) function in `progs/src/lz4.c`
-- [`KERNEL_ADDRESS`](modules/progs.arm64.a64test.c.md#kernel_address) macro in `progs/arm64/a64test.c`
+- [`KERNEL_ADDRESS`](modules/progs.port.porttest.c.md#kernel_address) macro in `progs/port/porttest.c`
+- [`KERNEL_ADDRESS`](modules/progs.port.porttest.c.md#kernel_address) macro in `progs/port/porttest.c`
 - [`_kernel_end`](modules/kernel.mm.paging.c.md#_kernel_end) variable in `kernel/mm/paging.c`
 - [`kernel_end`](modules/headers.kernel.h.md#kernel_end) variable in `headers/kernel.h`
 - [`KERNEL_SIGACTION_BYTES`](modules/headers.ksignal.h.md#kernel_sigaction_bytes) macro in `headers/ksignal.h`
@@ -4364,7 +4632,7 @@
 - [`kevent_writable`](modules/fs.kfile.c.md#kevent_writable) function in `fs/kfile.c`
 - [`kevent_writable`](modules/headers.kernel.h.md#kevent_writable) function in `headers/kernel.h`
 - [`kevent_write`](modules/headers.kernel.h.md#kevent_write) function in `headers/kernel.h`
-- [`kexit`](modules/arch.arm64.process.c.md#kexit) function in `arch/arm64/process.c`
+- [`kexit`](modules/arch.common.process.c.md#kexit) function in `arch/common/process.c`
 - [`kexit`](modules/headers.kernel.h.md#kexit) function in `headers/kernel.h`
 - [`kexit`](modules/kernel.exec.c.md#kexit) function in `kernel/exec.c`
 - [`key`](modules/tools.minios_gui.py.md#qmp-key) method of `QMP` in `tools.minios_gui`
@@ -4388,7 +4656,7 @@
 - [`KEY_CAPS`](modules/headers.kernel.h.md#key_caps) macro in `headers/kernel.h`
 - [`KEY_CAPSLOCK`](modules/progs.doomgeneric.doomkeys.h.md#key_capslock) macro in `progs/doomgeneric/doomkeys.h`
 - [`KEY_CSI`](modules/headers.kernel.h.md#key_csi) macro in `headers/kernel.h`
-- [`KEY_CTRL_C`](modules/arch.arm64.task.c.md#key_ctrl_c) macro in `arch/arm64/task.c`
+- [`KEY_CTRL_C`](modules/arch.common.task.c.md#key_ctrl_c) macro in `arch/common/task.c`
 - [`KEY_DEL`](modules/progs.doomgeneric.doomkeys.h.md#key_del) macro in `progs/doomgeneric/doomkeys.h`
 - [`key_demo_quit`](modules/progs.doomgeneric.m_controls.h.md#key_demo_quit) variable in `progs/doomgeneric/m_controls.h`
 - [`key_dev`](modules/tools.sign_elf.py.md#config-key_dev) attribute of `Config` in `tools.sign_elf`
@@ -4492,7 +4760,7 @@
 - [`KEY_NUMLOCK`](modules/progs.doomgeneric.doomkeys.h.md#key_numlock) macro in `progs/doomgeneric/doomkeys.h`
 - [`KEY_PAUSE`](modules/progs.doomgeneric.doomkeys.h.md#key_pause) macro in `progs/doomgeneric/doomkeys.h`
 - [`key_pause`](modules/progs.doomgeneric.m_controls.h.md#key_pause) variable in `progs/doomgeneric/m_controls.h`
-- [`KEY_PC_LAST`](modules/arch.arm64.devices.c.md#key_pc_last) macro in `arch/arm64/devices.c`
+- [`KEY_PC_LAST`](modules/arch.common.devices.c.md#key_pc_last) macro in `arch/common/devices.c`
 - [`KEY_PGDN`](modules/headers.kernel.h.md#key_pgdn) macro in `headers/kernel.h`
 - [`KEY_PGDN`](modules/progs.doomgeneric.doomkeys.h.md#key_pgdn) macro in `progs/doomgeneric/doomkeys.h`
 - [`KEY_PGDN_SEQ`](modules/headers.kernel.h.md#key_pgdn_seq) macro in `headers/kernel.h`
@@ -4565,18 +4833,23 @@
 - [`KEYQUEUE_SIZE`](modules/progs.doomgeneric.doomgeneric_xlib.c.md#keyqueue_size) macro in `progs/doomgeneric/doomgeneric_xlib.c`
 - [`kfclose`](modules/fs.kfile.c.md#kfclose) function in `fs/kfile.c`
 - [`kfclose`](modules/headers.kernel.h.md#kfclose) function in `headers/kernel.h`
+- [`kfd_claim_file`](modules/arch.common.linux_sys.c.md#kfd_claim_file) function in `arch/common/linux_sys.c`
+- [`kfd_claim_file`](modules/headers.kernel.h.md#kfd_claim_file) function in `headers/kernel.h`
+- [`kfd_get`](modules/arch.common.linux_sys.c.md#kfd_get) function in `arch/common/linux_sys.c`
 - [`kfd_get`](modules/headers.kernel.h.md#kfd_get) function in `headers/kernel.h`
 - [`kfd_get`](modules/kernel.syscalls.c.md#kfd_get) function in `kernel/syscalls.c`
 - [`KFD_MAX`](modules/headers.kernel.h.md#kfd_max) macro in `headers/kernel.h`
-- [`KFD_MAX`](modules/kernel.syscalls.c.md#kfd_max) macro in `kernel/syscalls.c`
-- [`kfd_override`](modules/arch.arm64.process.c.md#kfd_override) function in `arch/arm64/process.c`
+- [`kfd_override`](modules/arch.common.process.c.md#kfd_override) function in `arch/common/process.c`
 - [`kfd_override`](modules/headers.kernel.h.md#kfd_override) function in `headers/kernel.h`
-- [`kfd_poll_revents`](modules/arch.arm64.linux_sys.c.md#kfd_poll_revents) function in `arch/arm64/linux_sys.c`
+- [`kfd_poll_revents`](modules/arch.common.linux_sys.c.md#kfd_poll_revents) function in `arch/common/linux_sys.c`
 - [`kfd_poll_revents`](modules/headers.kernel.h.md#kfd_poll_revents) function in `headers/kernel.h`
 - [`kfd_poll_revents`](modules/kernel.syscalls.c.md#kfd_poll_revents) function in `kernel/syscalls.c`
-- [`kfd_put`](modules/arch.arm64.process.c.md#kfd_put) function in `arch/arm64/process.c`
+- [`kfd_put`](modules/arch.common.process.c.md#kfd_put) function in `arch/common/process.c`
 - [`kfd_put`](modules/headers.kernel.h.md#kfd_put) function in `headers/kernel.h`
 - [`kfd_put`](modules/kernel.syscalls.c.md#kfd_put) function in `kernel/syscalls.c`
+- [`kfd_same_file`](modules/arch.common.linux_sys.c.md#kfd_same_file) function in `arch/common/linux_sys.c`
+- [`kfd_same_file`](modules/headers.kernel.h.md#kfd_same_file) function in `headers/kernel.h`
+- [`kfd_same_file`](modules/kernel.syscalls.c.md#kfd_same_file) function in `kernel/syscalls.c`
 - [`kfd_view`](modules/headers.kernel.h.md#kfd_view) struct in `headers/kernel.h`
 - [`kfd_view_cloexec`](modules/headers.sched.h.md#kfd_view_cloexec) function in `headers/sched.h`
 - [`kfd_view_cloexec`](modules/kernel.syscalls.c.md#kfd_view_cloexec) function in `kernel/syscalls.c`
@@ -4597,6 +4870,10 @@
 - [`kfile_getdents64`](modules/headers.kernel.h.md#kfile_getdents64) function in `headers/kernel.h`
 - [`kfile_load_persistent`](modules/fs.kfile.c.md#kfile_load_persistent) function in `fs/kfile.c`
 - [`kfile_load_persistent`](modules/headers.kernel.h.md#kfile_load_persistent) function in `headers/kernel.h`
+- [`kfile_pread`](modules/fs.kfile.c.md#kfile_pread) function in `fs/kfile.c`
+- [`kfile_pread`](modules/headers.kernel.h.md#kfile_pread) function in `headers/kernel.h`
+- [`kfile_pwrite`](modules/fs.kfile.c.md#kfile_pwrite) function in `fs/kfile.c`
+- [`kfile_pwrite`](modules/headers.kernel.h.md#kfile_pwrite) function in `headers/kernel.h`
 - [`kfile_revents`](modules/headers.kernel.h.md#kfile_revents) function in `headers/kernel.h`
 - [`kfile_revents`](modules/kernel.kfd_io.c.md#kfile_revents) function in `kernel/kfd_io.c`
 - [`kfile_save_persistent`](modules/fs.kfile.c.md#kfile_save_persistent) function in `fs/kfile.c`
@@ -4607,6 +4884,8 @@
 - [`kfile_stdin`](modules/headers.kernel.h.md#kfile_stdin) function in `headers/kernel.h`
 - [`kfile_stdout`](modules/fs.kfile.c.md#kfile_stdout) function in `fs/kfile.c`
 - [`kfile_stdout`](modules/headers.kernel.h.md#kfile_stdout) function in `headers/kernel.h`
+- [`kfile_truncate`](modules/fs.kfile.c.md#kfile_truncate) function in `fs/kfile.c`
+- [`kfile_truncate`](modules/headers.kernel.h.md#kfile_truncate) function in `headers/kernel.h`
 - [`kfile_user_read`](modules/headers.kernel.h.md#kfile_user_read) function in `headers/kernel.h`
 - [`kfile_user_read`](modules/kernel.kfd_io.c.md#kfile_user_read) function in `kernel/kfd_io.c`
 - [`kfile_user_write`](modules/headers.kernel.h.md#kfile_user_write) function in `headers/kernel.h`
@@ -4637,16 +4916,21 @@
 - [`kfungetc`](modules/headers.kernel.h.md#kfungetc) function in `headers/kernel.h`
 - [`kfwrite`](modules/fs.kfile.c.md#kfwrite) function in `fs/kfile.c`
 - [`kfwrite`](modules/headers.kernel.h.md#kfwrite) function in `headers/kernel.h`
+- [`kheap_guard_scan`](modules/headers.kernel.h.md#kheap_guard_scan) function in `headers/kernel.h`
+- [`kheap_guard_scan`](modules/headers.kernel.h.md#kheap_guard_scan) macro in `headers/kernel.h`
+- [`kheap_guard_scan`](modules/kernel.mm.c.md#kheap_guard_scan) function in `kernel/mm.c`
 - [`kheap_size`](modules/headers.kernel.h.md#kheap_size) variable in `headers/kernel.h`
 - [`KIB`](modules/progs.settings.settings.c.md#kib) macro in `progs/settings/settings.c`
 - [`kill`](modules/kernel.syscalls_proc.c.md#kill) function in `kernel/syscalls_proc.c`
 - [`kill`](modules/progs.src.pgrptest.c.md#kill) function in `progs/src/pgrptest.c`
-- [`KILL_CODE`](modules/arch.arm64.task.h.md#kill_code) macro in `arch/arm64/task.h`
-- [`KILL_MARK`](modules/arch.arm64.task.h.md#kill_mark) macro in `arch/arm64/task.h`
+- [`KILL_CODE`](modules/arch.common.task.h.md#kill_code) macro in `arch/common/task.h`
+- [`KILL_MARK`](modules/arch.common.task.h.md#kill_mark) macro in `arch/common/task.h`
+- [`kind`](modules/tools.bx3d_tilegen.py.md#grid-kind) method of `Grid` in `tools.bx3d_tilegen`
 - [`KIND_BOOL`](modules/progs.settings.settings.c.md#kind_bool) macro in `progs/settings/settings.c`
 - [`KIND_ENUM`](modules/progs.settings.settings.c.md#kind_enum) macro in `progs/settings/settings.c`
 - [`KIND_INT`](modules/progs.settings.settings.c.md#kind_int) macro in `progs/settings/settings.c`
 - [`KIND_NAME`](modules/progs.settings.settings.c.md#kind_name) macro in `progs/settings/settings.c`
+- [`king_sprite`](modules/tools.bx3d_render_bob.py.md#king_sprite) function in `tools.bx3d_render_bob`
 - [`kiovec`](modules/kernel.syscalls.c.md#kiovec) struct in `kernel/syscalls.c`
 - [`kjmpbuf`](modules/headers.kernel.h.md#kjmpbuf) struct in `headers/kernel.h`
 - [`klog`](modules/headers.kernel.h.md#klog) function in `headers/kernel.h`
@@ -4673,6 +4957,8 @@
 - [`kmalloc_page`](modules/headers.kernel.h.md#kmalloc_page) function in `headers/kernel.h`
 - [`kmalloc_page`](modules/kernel.mm.c.md#kmalloc_page) function in `kernel/mm.c`
 - [`KMALLOC_REPORT_EVERY`](modules/kernel.mm.c.md#kmalloc_report_every) macro in `kernel/mm.c`
+- [`kmeans_rounds`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-kmeans_rounds) attribute of `BX3DPackConfig` in `tools.bx3d_pack`
+- [`kmeans_rounds`](modules/tools.bx3d_tilegen.py.md#tilegenconfig-kmeans_rounds) attribute of `TileGenConfig` in `tools.bx3d_tilegen`
 - [`kmemcmp`](modules/headers.kernel.h.md#kmemcmp) function in `headers/kernel.h`
 - [`kmemcmp`](modules/kernel.string.c.md#kmemcmp) function in `kernel/string.c`
 - [`kmemcpy`](modules/headers.kernel.h.md#kmemcpy) function in `headers/kernel.h`
@@ -4764,13 +5050,13 @@
 - [`ksprintf`](modules/headers.kernel.h.md#ksprintf) function in `headers/kernel.h`
 - [`ksprintf`](modules/kernel.printf.c.md#ksprintf) function in `kernel/printf.c`
 - [`kstack`](modules/kernel.c.md#kstack) function in `kernel.c`
-- [`KSTACK_ALIGN`](modules/arch.arm64.task.c.md#kstack_align) macro in `arch/arm64/task.c`
+- [`KSTACK_ALIGN`](modules/arch.common.task.c.md#kstack_align) macro in `arch/common/task.c`
 - [`kstack_base`](modules/arch.x86.syscall_entry.S.md#kstack_base) function in `arch/x86/syscall_entry.S`
-- [`KSTACK_BYTES`](modules/arch.arm64.task.h.md#kstack_bytes) macro in `arch/arm64/task.h`
+- [`KSTACK_BYTES`](modules/arch.common.task.h.md#kstack_bytes) macro in `arch/common/task.h`
 - [`KSTACK_CANARY`](modules/kernel.sched.c.md#kstack_canary) macro in `kernel/sched.c`
-- [`KSTACK_MARK`](modules/arch.arm64.task.c.md#kstack_mark) macro in `arch/arm64/task.c`
+- [`KSTACK_MARK`](modules/arch.common.task.c.md#kstack_mark) macro in `arch/common/task.c`
 - [`KSTACK_PAINT`](modules/kernel.sched.c.md#kstack_paint) macro in `kernel/sched.c`
-- [`kstack_report`](modules/arch.arm64.process.c.md#kstack_report) function in `arch/arm64/process.c`
+- [`kstack_report`](modules/arch.common.process.c.md#kstack_report) function in `arch/common/process.c`
 - [`kstack_report`](modules/headers.sched.h.md#kstack_report) function in `headers/sched.h`
 - [`kstack_report`](modules/kernel.sched.c.md#kstack_report) function in `kernel/sched.c`
 - [`KSTACK_SZ`](modules/kernel.sched.c.md#kstack_sz) macro in `kernel/sched.c`
@@ -4803,11 +5089,11 @@
 - [`ksyscall`](modules/headers.kernel.h.md#ksyscall) function in `headers/kernel.h`
 - [`ksyscall`](modules/kernel.c.md#ksyscall) function in `kernel.c`
 - [`ksyscall`](modules/kernel.syscalls.c.md#ksyscall) function in `kernel/syscalls.c`
-- [`ktime_ms`](modules/arch.arm64.platform.c.md#ktime_ms) function in `arch/arm64/platform.c`
+- [`ktime_ms`](modules/arch.common.clock.c.md#ktime_ms) function in `arch/common/clock.c`
 - [`ktime_ms`](modules/headers.arch.x86.port_io.h.md#ktime_ms) function in `headers/arch/x86/port_io.h`
 - [`ktime_ms`](modules/headers.kernel.h.md#ktime_ms) function in `headers/kernel.h`
 - [`ktime_ms`](modules/kernel.time.c.md#ktime_ms) function in `kernel/time.c`
-- [`ktime_us`](modules/arch.arm64.platform.c.md#ktime_us) function in `arch/arm64/platform.c`
+- [`ktime_us`](modules/arch.common.clock.c.md#ktime_us) function in `arch/common/clock.c`
 - [`ktime_us`](modules/headers.kernel.h.md#ktime_us) function in `headers/kernel.h`
 - [`ktime_us`](modules/kernel.time.c.md#ktime_us) function in `kernel/time.c`
 - [`ktime_us_from_delta`](modules/headers.ktime.h.md#ktime_us_from_delta) function in `headers/ktime.h`
@@ -4975,7 +5261,11 @@
 - [`lines`](modules/progs.doomgeneric.r_state.h.md#lines) variable in `progs/doomgeneric/r_state.h`
 - [`lines`](modules/progs.src.tail.c.md#lines) function in `progs/src/tail.c`
 - [`linetarget`](modules/progs.doomgeneric.p_local.h.md#linetarget) variable in `progs/doomgeneric/p_local.h`
+- [`LINUX_ADVICE_MAX`](modules/kernel.syscalls.c.md#linux_advice_max) macro in `kernel/syscalls.c`
+- [`LINUX_AT_EACCESS`](modules/kernel.syscalls.c.md#linux_at_eaccess) macro in `kernel/syscalls.c`
+- [`LINUX_AT_EMPTY_PATH`](modules/kernel.syscalls.c.md#linux_at_empty_path) macro in `kernel/syscalls.c`
 - [`LINUX_AT_FDCWD`](modules/kernel.syscalls.c.md#linux_at_fdcwd) macro in `kernel/syscalls.c`
+- [`LINUX_AT_SYMLINK_NOFOLLOW`](modules/kernel.syscalls.c.md#linux_at_symlink_nofollow) macro in `kernel/syscalls.c`
 - [`LINUX_CLD_CONTINUED`](modules/headers.ksignal.h.md#linux_cld_continued) macro in `headers/ksignal.h`
 - [`LINUX_CLD_DUMPED`](modules/headers.ksignal.h.md#linux_cld_dumped) macro in `headers/ksignal.h`
 - [`LINUX_CLD_EXITED`](modules/headers.ksignal.h.md#linux_cld_exited) macro in `headers/ksignal.h`
@@ -5017,6 +5307,7 @@
 - [`LINUX_EFD_SEMAPHORE`](modules/kernel.syscalls.c.md#linux_efd_semaphore) macro in `kernel/syscalls.c`
 - [`LINUX_EINVAL`](modules/kernel.syscalls_proc.c.md#linux_einval) macro in `kernel/syscalls_proc.c`
 - [`LINUX_ENOTTY`](modules/kernel.syscalls.c.md#linux_enotty) macro in `kernel/syscalls.c`
+- [`linux_epoll_event`](modules/kernel.select.c.md#linux_epoll_event) struct in `kernel/select.c`
 - [`LINUX_ERRNO_MAX`](modules/kernel.proc_sec.c.md#linux_errno_max) macro in `kernel/proc_sec.c`
 - [`LINUX_ESRCH`](modules/kernel.syscalls_proc.c.md#linux_esrch) macro in `kernel/syscalls_proc.c`
 - [`LINUX_EVENTFD_WORD`](modules/kernel.kfd_io.c.md#linux_eventfd_word) macro in `kernel/kfd_io.c`
@@ -5044,6 +5335,7 @@
 - [`LINUX_MAP_FIXED`](modules/kernel.syscalls.c.md#linux_map_fixed) macro in `kernel/syscalls.c`
 - [`LINUX_MAP_PRIVATE`](modules/kernel.syscalls.c.md#linux_map_private) macro in `kernel/syscalls.c`
 - [`LINUX_MAP_SHARED`](modules/kernel.syscalls.c.md#linux_map_shared) macro in `kernel/syscalls.c`
+- [`LINUX_MINSIGSTKSZ`](modules/headers.ksignal.h.md#linux_minsigstksz) macro in `headers/ksignal.h`
 - [`LINUX_MREMAP_FIXED`](modules/kernel.syscalls.c.md#linux_mremap_fixed) macro in `kernel/syscalls.c`
 - [`LINUX_MREMAP_MAYMOVE`](modules/kernel.syscalls.c.md#linux_mremap_maymove) macro in `kernel/syscalls.c`
 - [`LINUX_NR_EXIT`](modules/kernel.proc_sec.c.md#linux_nr_exit) macro in `kernel/proc_sec.c`
@@ -5064,6 +5356,13 @@
 - [`LINUX_O_RDONLY`](modules/kernel.syscalls.c.md#linux_o_rdonly) macro in `kernel/syscalls.c`
 - [`LINUX_O_RDWR`](modules/kernel.syscalls.c.md#linux_o_rdwr) macro in `kernel/syscalls.c`
 - [`LINUX_O_WRONLY`](modules/kernel.syscalls.c.md#linux_o_wronly) macro in `kernel/syscalls.c`
+- [`LINUX_P_ALL`](modules/headers.sched.h.md#linux_p_all) macro in `headers/sched.h`
+- [`LINUX_P_PGID`](modules/headers.sched.h.md#linux_p_pgid) macro in `headers/sched.h`
+- [`LINUX_P_PID`](modules/headers.sched.h.md#linux_p_pid) macro in `headers/sched.h`
+- [`LINUX_P_PIDFD`](modules/headers.sched.h.md#linux_p_pidfd) macro in `headers/sched.h`
+- [`LINUX_PIDFD_NONBLOCK`](modules/kernel.syscalls.c.md#linux_pidfd_nonblock) macro in `kernel/syscalls.c`
+- [`LINUX_PIDFD_SIGNAL_TGROUP`](modules/kernel.syscalls.c.md#linux_pidfd_signal_tgroup) macro in `kernel/syscalls.c`
+- [`LINUX_PIDFD_SIGNAL_THREAD`](modules/kernel.syscalls.c.md#linux_pidfd_signal_thread) macro in `kernel/syscalls.c`
 - [`LINUX_PR_GET_DUMPABLE`](modules/kernel.proc_sec.c.md#linux_pr_get_dumpable) macro in `kernel/proc_sec.c`
 - [`LINUX_PR_GET_NAME`](modules/kernel.proc_sec.c.md#linux_pr_get_name) macro in `kernel/proc_sec.c`
 - [`LINUX_PR_GET_NO_NEW_PRIVS`](modules/kernel.proc_sec.c.md#linux_pr_get_no_new_privs) macro in `kernel/proc_sec.c`
@@ -5075,6 +5374,8 @@
 - [`LINUX_PROT_EXEC`](modules/headers.kernel.h.md#linux_prot_exec) macro in `headers/kernel.h`
 - [`LINUX_PROT_READ`](modules/headers.kernel.h.md#linux_prot_read) macro in `headers/kernel.h`
 - [`LINUX_PROT_WRITE`](modules/headers.kernel.h.md#linux_prot_write) macro in `headers/kernel.h`
+- [`LINUX_RAMFS_MAGIC`](modules/kernel.syscalls.c.md#linux_ramfs_magic) macro in `kernel/syscalls.c`
+- [`LINUX_RISCV_FLUSH_ICACHE`](modules/headers.arch.riscv64.machine.h.md#linux_riscv_flush_icache) macro in `headers/arch/riscv64/machine.h`
 - [`LINUX_RLIM_INFINITY`](modules/kernel.syscalls.c.md#linux_rlim_infinity) macro in `kernel/syscalls.c`
 - [`LINUX_RLIMIT_AS`](modules/kernel.syscalls.c.md#linux_rlimit_as) macro in `kernel/syscalls.c`
 - [`LINUX_RLIMIT_CPU`](modules/kernel.syscalls.c.md#linux_rlimit_cpu) macro in `kernel/syscalls.c`
@@ -5083,6 +5384,15 @@
 - [`LINUX_RLIMIT_PAIR`](modules/kernel.syscalls.c.md#linux_rlimit_pair) macro in `kernel/syscalls.c`
 - [`LINUX_RLIMIT_STACK`](modules/kernel.syscalls.c.md#linux_rlimit_stack) macro in `kernel/syscalls.c`
 - [`LINUX_RLIMIT_TICKS_PER_S`](modules/kernel.syscalls.c.md#linux_rlimit_ticks_per_s) macro in `kernel/syscalls.c`
+- [`LINUX_RUSAGE_BYTES`](modules/kernel.syscalls_proc.c.md#linux_rusage_bytes) macro in `kernel/syscalls_proc.c`
+- [`LINUX_RUSAGE_WORDS`](modules/kernel.syscalls_proc.c.md#linux_rusage_words) macro in `kernel/syscalls_proc.c`
+- [`LINUX_S_IFCHR_DEV`](modules/kernel.syscalls.c.md#linux_s_ifchr_dev) macro in `kernel/syscalls.c`
+- [`LINUX_S_IFCHR_MODE`](modules/kernel.syscalls.c.md#linux_s_ifchr_mode) macro in `kernel/syscalls.c`
+- [`LINUX_S_IFDIR_MODE`](modules/kernel.syscalls.c.md#linux_s_ifdir_mode) macro in `kernel/syscalls.c`
+- [`LINUX_S_IFIFO_MODE`](modules/kernel.syscalls.c.md#linux_s_ififo_mode) macro in `kernel/syscalls.c`
+- [`LINUX_S_IFLNK_MODE`](modules/kernel.syscalls.c.md#linux_s_iflnk_mode) macro in `kernel/syscalls.c`
+- [`LINUX_S_IFREG_MODE`](modules/kernel.syscalls.c.md#linux_s_ifreg_mode) macro in `kernel/syscalls.c`
+- [`LINUX_S_IFSOCK_MODE`](modules/kernel.syscalls.c.md#linux_s_ifsock_mode) macro in `kernel/syscalls.c`
 - [`LINUX_SA_NOCLDSTOP`](modules/headers.ksignal.h.md#linux_sa_nocldstop) macro in `headers/ksignal.h`
 - [`LINUX_SA_NOCLDWAIT`](modules/headers.ksignal.h.md#linux_sa_nocldwait) macro in `headers/ksignal.h`
 - [`LINUX_SA_NODEFER`](modules/headers.ksignal.h.md#linux_sa_nodefer) macro in `headers/ksignal.h`
@@ -5110,10 +5420,13 @@
 - [`LINUX_SIGBUS`](modules/headers.ksignal.h.md#linux_sigbus) macro in `headers/ksignal.h`
 - [`LINUX_SIGCHLD`](modules/headers.ksignal.h.md#linux_sigchld) macro in `headers/ksignal.h`
 - [`LINUX_SIGCHLD`](modules/headers.sched.h.md#linux_sigchld) macro in `headers/sched.h`
+- [`LINUX_SIGCHLD_NR`](modules/kernel.syscalls_proc.c.md#linux_sigchld_nr) macro in `kernel/syscalls_proc.c`
 - [`LINUX_SIGCONT`](modules/headers.ksignal.h.md#linux_sigcont) macro in `headers/ksignal.h`
 - [`LINUX_SIGFPE`](modules/headers.ksignal.h.md#linux_sigfpe) macro in `headers/ksignal.h`
 - [`LINUX_SIGHUP`](modules/headers.ksignal.h.md#linux_sighup) macro in `headers/ksignal.h`
 - [`LINUX_SIGILL`](modules/headers.ksignal.h.md#linux_sigill) macro in `headers/ksignal.h`
+- [`LINUX_SIGINFO_BYTES`](modules/kernel.syscalls.c.md#linux_siginfo_bytes) macro in `kernel/syscalls.c`
+- [`LINUX_SIGINFO_BYTES`](modules/kernel.syscalls_proc.c.md#linux_siginfo_bytes) macro in `kernel/syscalls_proc.c`
 - [`LINUX_SIGINT`](modules/headers.ksignal.h.md#linux_sigint) macro in `headers/ksignal.h`
 - [`LINUX_SIGKILL`](modules/headers.ksignal.h.md#linux_sigkill) macro in `headers/ksignal.h`
 - [`LINUX_SIGKILL`](modules/kernel.syscalls_proc.c.md#linux_sigkill) macro in `kernel/syscalls_proc.c`
@@ -5139,9 +5452,26 @@
 - [`LINUX_SIGUSR2`](modules/headers.ksignal.h.md#linux_sigusr2) macro in `headers/ksignal.h`
 - [`LINUX_SIGWINCH`](modules/headers.ksignal.h.md#linux_sigwinch) macro in `headers/ksignal.h`
 - [`LINUX_SLEEP_MAX_S`](modules/kernel.syscalls.c.md#linux_sleep_max_s) macro in `kernel/syscalls.c`
+- [`LINUX_SS_AUTODISARM`](modules/headers.ksignal.h.md#linux_ss_autodisarm) macro in `headers/ksignal.h`
+- [`LINUX_SS_DISABLE`](modules/headers.ksignal.h.md#linux_ss_disable) macro in `headers/ksignal.h`
+- [`LINUX_SS_ONSTACK`](modules/headers.ksignal.h.md#linux_ss_onstack) macro in `headers/ksignal.h`
+- [`LINUX_STACK_T_BYTES`](modules/headers.ksignal.h.md#linux_stack_t_bytes) macro in `headers/ksignal.h`
+- [`LINUX_STAT_BLKSIZE`](modules/kernel.syscalls.c.md#linux_stat_blksize) macro in `kernel/syscalls.c`
+- [`LINUX_STAT_BLOCK`](modules/kernel.syscalls.c.md#linux_stat_block) macro in `kernel/syscalls.c`
+- [`LINUX_STAT_BYTES`](modules/kernel.syscalls.c.md#linux_stat_bytes) macro in `kernel/syscalls.c`
+- [`LINUX_STAT_WORDS`](modules/kernel.syscalls.c.md#linux_stat_words) macro in `kernel/syscalls.c`
+- [`linux_statfs_buf`](modules/kernel.syscalls.c.md#linux_statfs_buf) struct in `kernel/syscalls.c`
+- [`LINUX_STATFS_BYTES`](modules/kernel.syscalls.c.md#linux_statfs_bytes) macro in `kernel/syscalls.c`
 - [`LINUX_STATUS_CODE`](modules/kernel.syscalls_proc.c.md#linux_status_code) macro in `kernel/syscalls_proc.c`
 - [`LINUX_STATUS_SHIFT`](modules/kernel.syscalls_proc.c.md#linux_status_shift) macro in `kernel/syscalls_proc.c`
+- [`LINUX_STATX_BASIC_STATS`](modules/kernel.syscalls.c.md#linux_statx_basic_stats) macro in `kernel/syscalls.c`
+- [`linux_statx_buf`](modules/kernel.syscalls.c.md#linux_statx_buf) struct in `kernel/syscalls.c`
+- [`LINUX_STATX_BYTES`](modules/kernel.syscalls.c.md#linux_statx_bytes) macro in `kernel/syscalls.c`
+- [`LINUX_STATX_SYNC_MASK`](modules/kernel.syscalls.c.md#linux_statx_sync_mask) macro in `kernel/syscalls.c`
+- [`linux_statx_ts`](modules/kernel.syscalls.c.md#linux_statx_ts) struct in `kernel/syscalls.c`
 - [`LINUX_SYSCALL_COUNT`](modules/kernel.syscalls.c.md#linux_syscall_count) macro in `kernel/syscalls.c`
+- [`linux_sysinfo_buf`](modules/kernel.syscalls.c.md#linux_sysinfo_buf) struct in `kernel/syscalls.c`
+- [`LINUX_SYSINFO_BYTES`](modules/kernel.syscalls.c.md#linux_sysinfo_bytes) macro in `kernel/syscalls.c`
 - [`LINUX_TASK_COMM_LEN`](modules/kernel.proc_sec.c.md#linux_task_comm_len) macro in `kernel/proc_sec.c`
 - [`LINUX_TCGETS`](modules/kernel.syscalls.c.md#linux_tcgets) macro in `kernel/syscalls.c`
 - [`LINUX_TCGETS2`](modules/kernel.syscalls.c.md#linux_tcgets2) macro in `kernel/syscalls.c`
@@ -5153,13 +5483,20 @@
 - [`LINUX_TCSETSW2`](modules/kernel.syscalls.c.md#linux_tcsetsw2) macro in `kernel/syscalls.c`
 - [`LINUX_TERMIOS2_LEN`](modules/kernel.syscalls.c.md#linux_termios2_len) macro in `kernel/syscalls.c`
 - [`LINUX_TERMIOS_LEN`](modules/kernel.syscalls.c.md#linux_termios_len) macro in `kernel/syscalls.c`
+- [`LINUX_TICK_HZ`](modules/kernel.syscalls_proc.c.md#linux_tick_hz) macro in `kernel/syscalls_proc.c`
 - [`LINUX_TIMER_ABSTIME`](modules/kernel.syscalls.c.md#linux_timer_abstime) macro in `kernel/syscalls.c`
+- [`linux_timespec`](modules/kernel.syscalls.c.md#linux_timespec) struct in `kernel/syscalls.c`
 - [`LINUX_TIOCGWINSZ`](modules/kernel.syscalls.c.md#linux_tiocgwinsz) macro in `kernel/syscalls.c`
 - [`LINUX_US_PER_S`](modules/kernel.syscalls.c.md#linux_us_per_s) macro in `kernel/syscalls.c`
+- [`LINUX_UTIME_NOW`](modules/kernel.syscalls.c.md#linux_utime_now) macro in `kernel/syscalls.c`
+- [`LINUX_UTIME_OMIT`](modules/kernel.syscalls.c.md#linux_utime_omit) macro in `kernel/syscalls.c`
 - [`LINUX_WCONTINUED`](modules/headers.sched.h.md#linux_wcontinued) macro in `headers/sched.h`
+- [`LINUX_WEXITED`](modules/headers.sched.h.md#linux_wexited) macro in `headers/sched.h`
 - [`LINUX_WINSIZE_LEN`](modules/kernel.syscalls.c.md#linux_winsize_len) macro in `kernel/syscalls.c`
 - [`LINUX_WNOHANG`](modules/headers.sched.h.md#linux_wnohang) macro in `headers/sched.h`
 - [`LINUX_WNOHANG`](modules/kernel.syscalls_proc.c.md#linux_wnohang) macro in `kernel/syscalls_proc.c`
+- [`LINUX_WNOWAIT`](modules/headers.sched.h.md#linux_wnowait) macro in `headers/sched.h`
+- [`LINUX_WSTOPPED`](modules/headers.sched.h.md#linux_wstopped) macro in `headers/sched.h`
 - [`LINUX_WUNTRACED`](modules/headers.sched.h.md#linux_wuntraced) macro in `headers/sched.h`
 - [`LINUX_X86_64`](modules/tools.check_abi_numbers.py.md#linux_x86_64) constant in `tools.check_abi_numbers`
 - [`lisp_mut`](modules/tools.lisp_scoped.sh.md#lisp_mut) function in `tools/lisp_scoped.sh`
@@ -5226,6 +5563,7 @@
 - [`LNX_MSG_DONTWAIT`](modules/net.net.c.md#lnx_msg_dontwait) macro in `net/net.c`
 - [`LNX_MSG_NOSIGNAL`](modules/net.net.c.md#lnx_msg_nosignal) macro in `net/net.c`
 - [`LNX_MSG_PEEK`](modules/net.net.c.md#lnx_msg_peek) macro in `net/net.c`
+- [`LNX_MSG_TRUNC`](modules/net.net.c.md#lnx_msg_trunc) macro in `net/net.c`
 - [`LNX_O_NONBLOCK`](modules/net.net.c.md#lnx_o_nonblock) macro in `net/net.c`
 - [`LNX_O_RDWR`](modules/net.net.c.md#lnx_o_rdwr) macro in `net/net.c`
 - [`LNX_POLLERR`](modules/net.net.c.md#lnx_pollerr) macro in `net/net.c`
@@ -5257,16 +5595,20 @@
 - [`load_approval`](modules/tools.check_complexity.py.md#load_approval) function in `tools.check_complexity`
 - [`load_baseline`](modules/tools.check_arch_coupling.py.md#load_baseline) function in `tools.check_arch_coupling`
 - [`load_chunk`](modules/arch.x86.boot.stage2.S.md#load_chunk) function in `arch/x86/boot/stage2.S`
+- [`load_commands`](modules/tools.syscall_gap.py.md#load_commands) function in `tools.syscall_gap`
 - [`load_cpg`](modules/tools.check_cohesion.py.md#load_cpg) function in `tools.check_cohesion`
 - [`load_cpg`](modules/tools.check_surprising.py.md#load_cpg) function in `tools.check_surprising`
-- [`load_exec_elf`](modules/arch.arm64.user.c.md#load_exec_elf) function in `arch/arm64/user.c`
+- [`load_exec_elf`](modules/arch.common.user.c.md#load_exec_elf) function in `arch/common/user.c`
 - [`load_exec_elf`](modules/headers.kernel.h.md#load_exec_elf) function in `headers/kernel.h`
 - [`load_exec_elf`](modules/kernel.loader.c.md#load_exec_elf) function in `kernel/loader.c`
 - [`load_exec_elf_into`](modules/headers.kernel.h.md#load_exec_elf_into) function in `headers/kernel.h`
 - [`load_exec_elf_into`](modules/kernel.loader.c.md#load_exec_elf_into) function in `kernel/loader.c`
+- [`load_grid_file`](modules/tools.bx3d_tilegen.py.md#load_grid_file) function in `tools.bx3d_tilegen`
 - [`load_manifest`](modules/tools.check_provenance.py.md#load_manifest) function in `tools.check_provenance`
+- [`load_nr_table`](modules/tools.syscall_gap.py.md#load_nr_table) function in `tools.syscall_gap`
 - [`load_parser`](modules/tools.check_addons.py.md#load_parser) function in `tools.check_addons`
 - [`load_portrait`](modules/tools.gen_avatar.py.md#load_portrait) function in `tools.gen_avatar`
+- [`load_views`](modules/tools.bx3d_render_trench.py.md#load_views) function in `tools.bx3d_render_trench`
 - [`LOADNET`](modules/progs.doomgeneric.d_englsh.h.md#loadnet) macro in `progs/doomgeneric/d_englsh.h`
 - [`LogBuffer`](modules/mcp.minios_mcp.py.md#logbuffer) class in `mcp.minios_mcp`
 - [`logical_gamemission`](modules/progs.doomgeneric.doomstat.h.md#logical_gamemission) macro in `progs/doomgeneric/doomstat.h`
@@ -5279,8 +5621,8 @@
 - [`loop`](modules/drivers.pcm2.c.md#loop) function in `drivers/pcm2.c`
 - [`loop_interface_t`](modules/progs.doomgeneric.d_loop.h.md#loop_interface_t) struct in `progs/doomgeneric/d_loop.h`
 - [`loopcount`](modules/progs.doomgeneric.r_main.h.md#loopcount) variable in `progs/doomgeneric/r_main.h`
-- [`LOW_END`](modules/arch.arm64.user.c.md#low_end) macro in `arch/arm64/user.c`
-- [`LOW_START`](modules/arch.arm64.user.c.md#low_start) macro in `arch/arm64/user.c`
+- [`LOW_END`](modules/arch.common.user.c.md#low_end) macro in `arch/common/user.c`
+- [`LOW_START`](modules/arch.common.user.c.md#low_start) macro in `arch/common/user.c`
 - [`LOWERSPEED`](modules/progs.doomgeneric.p_pspr.c.md#lowerspeed) macro in `progs/doomgeneric/p_pspr.c`
 - [`lowfloor`](modules/progs.doomgeneric.p_local.h.md#lowfloor) variable in `progs/doomgeneric/p_local.h`
 - [`lowres_turn`](modules/progs.doomgeneric.doomstat.h.md#lowres_turn) variable in `progs/doomgeneric/doomstat.h`
@@ -5300,13 +5642,17 @@
 - [`LXABI_DETACHED`](modules/progs.src.lxabi.c.md#lxabi_detached) macro in `progs/src/lxabi.c`
 - [`LXABI_EPOCH_2023`](modules/progs.src.lxabi.c.md#lxabi_epoch_2023) macro in `progs/src/lxabi.c`
 - [`LXABI_GROUP_EXIT_CODE`](modules/progs.src.lxabi.c.md#lxabi_group_exit_code) macro in `progs/src/lxabi.c`
+- [`LXABI_MANY_FDS`](modules/progs.src.lxabi.c.md#lxabi_many_fds) macro in `progs/src/lxabi.c`
 - [`LXABI_MAX_SANE_CPUS`](modules/progs.src.lxabi.c.md#lxabi_max_sane_cpus) macro in `progs/src/lxabi.c`
 - [`LXABI_MKDIR_FILE`](modules/progs.src.lxabi.c.md#lxabi_mkdir_file) macro in `progs/src/lxabi.c`
 - [`LXABI_MKDIR_PATH`](modules/progs.src.lxabi.c.md#lxabi_mkdir_path) macro in `progs/src/lxabi.c`
 - [`LXABI_PAGE`](modules/progs.src.lxabi.c.md#lxabi_page) macro in `progs/src/lxabi.c`
+- [`LXABI_PROC_BUF`](modules/progs.src.lxabi.c.md#lxabi_proc_buf) macro in `progs/src/lxabi.c`
 - [`LXABI_REG_PROBE_WORDS`](modules/progs.src.lxabi.c.md#lxabi_reg_probe_words) macro in `progs/src/lxabi.c`
 - [`LXABI_SIGCHLD`](modules/progs.src.lxabi.c.md#lxabi_sigchld) macro in `progs/src/lxabi.c`
 - [`LXABI_SLEEP_MS`](modules/progs.src.lxabi.c.md#lxabi_sleep_ms) macro in `progs/src/lxabi.c`
+- [`LXABI_THREAD_FILL`](modules/progs.src.lxabi.c.md#lxabi_thread_fill) macro in `progs/src/lxabi.c`
+- [`LXABI_THREAD_HEAP`](modules/progs.src.lxabi.c.md#lxabi_thread_heap) macro in `progs/src/lxabi.c`
 - [`LXABI_THREAD_ITERS`](modules/progs.src.lxabi.c.md#lxabi_thread_iters) macro in `progs/src/lxabi.c`
 - [`LXABI_THREADS`](modules/progs.src.lxabi.c.md#lxabi_threads) macro in `progs/src/lxabi.c`
 - [`LXABI_TIMEDWAIT_MS`](modules/progs.src.lxabi.c.md#lxabi_timedwait_ms) macro in `progs/src/lxabi.c`
@@ -5340,6 +5686,12 @@
 - [`LXSEL_PSELECT_TIMEOUT_NS`](modules/progs.src.lxsel.c.md#lxsel_pselect_timeout_ns) macro in `progs/src/lxsel.c`
 - [`LXSEL_TIMEOUT_MS_MIN`](modules/progs.src.lxsel.c.md#lxsel_timeout_ms_min) macro in `progs/src/lxsel.c`
 - [`LXSEL_TIMEOUT_US`](modules/progs.src.lxsel.c.md#lxsel_timeout_us) macro in `progs/src/lxsel.c`
+- [`LXSYS_ALT_SZ`](modules/progs.src.lxsys.c.md#lxsys_alt_sz) macro in `progs/src/lxsys.c`
+- [`LXSYS_DIR`](modules/progs.src.lxsys.c.md#lxsys_dir) macro in `progs/src/lxsys.c`
+- [`LXSYS_FILE_A`](modules/progs.src.lxsys.c.md#lxsys_file_a) macro in `progs/src/lxsys.c`
+- [`LXSYS_FILE_B`](modules/progs.src.lxsys.c.md#lxsys_file_b) macro in `progs/src/lxsys.c`
+- [`LXSYS_MSG`](modules/progs.src.lxsys.c.md#lxsys_msg) macro in `progs/src/lxsys.c`
+- [`LXSYS_MSG_LEN`](modules/progs.src.lxsys.c.md#lxsys_msg_len) macro in `progs/src/lxsys.c`
 - [`LXTLS_CA_BUNDLE`](modules/progs.src.lxtls.c.md#lxtls_ca_bundle) macro in `progs/src/lxtls.c`
 - [`LXTLS_CONNECT_S`](modules/progs.src.lxtls.c.md#lxtls_connect_s) macro in `progs/src/lxtls.c`
 - [`LXTLS_MAX_REDIRECTS`](modules/progs.src.lxtls.c.md#lxtls_max_redirects) macro in `progs/src/lxtls.c`
@@ -5576,7 +5928,8 @@
 - [`M_WriteText`](modules/progs.doomgeneric.m_menu.c.md#m_writetext) function in `progs/doomgeneric/m_menu.c`
 - [`M_ZOOMIN`](modules/progs.doomgeneric.am_map.c.md#m_zoomin) macro in `progs/doomgeneric/am_map.c`
 - [`M_ZOOMOUT`](modules/progs.doomgeneric.am_map.c.md#m_zoomout) macro in `progs/doomgeneric/am_map.c`
-- [`MADV_DONTNEED`](modules/arch.arm64.linux_sys.c.md#madv_dontneed) macro in `arch/arm64/linux_sys.c`
+- [`MADV_DONTNEED`](modules/arch.common.linux_sys.c.md#madv_dontneed) macro in `arch/common/linux_sys.c`
+- [`magic`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-magic) attribute of `BX3DPackConfig` in `tools.bx3d_pack`
 - [`MAGIC`](modules/tools.mk_ui_font.py.md#config-magic) attribute of `Config` in `tools.mk_ui_font`
 - [`magic`](modules/tools.doom_pwad.py.md#doompwadconfig-magic) attribute of `DoomPwadConfig` in `tools.doom_pwad`
 - [`MAGIC`](modules/tools.minifs_dump.py.md#magic) constant in `tools.minifs_dump`
@@ -5589,7 +5942,6 @@
 - [`main`](modules/mcp.mcp_dbg_driver.py.md#main) function in `mcp.mcp_dbg_driver`
 - [`main`](modules/mcp.mcp_dogfood.py.md#main) function in `mcp.mcp_dogfood`
 - [`main`](modules/mcp.minios_mcp.py.md#main) function in `mcp.minios_mcp`
-- [`main`](modules/progs.arm64.a64proc.c.md#main) function in `progs/arm64/a64proc.c`
 - [`main`](modules/progs.asm.aes.s.md#main) function in `progs/asm/aes.s`
 - [`main`](modules/progs.asm.cp.s.md#main) function in `progs/asm/cp.s`
 - [`main`](modules/progs.asm.cvmfmt.s.md#main) function in `progs/asm/cvmfmt.s`
@@ -5610,6 +5962,8 @@
 - [`main`](modules/progs.asm.uniq.s.md#main) function in `progs/asm/uniq.s`
 - [`main`](modules/progs.asm.w1.s.md#main) function in `progs/asm/w1.s`
 - [`main`](modules/progs.asm.wc.s.md#main) function in `progs/asm/wc.s`
+- [`main`](modules/progs.bx3dedit.bx3dedit.c.md#main) function in `progs/bx3dedit/bx3dedit.c`
+- [`main`](modules/progs.bxplay.bxplay.c.md#main) function in `progs/bxplay/bxplay.c`
 - [`main`](modules/progs.doomedit.doomedit.c.md#main) function in `progs/doomedit/doomedit.c`
 - [`main`](modules/progs.doomgeneric.i_main.c.md#main) function in `progs/doomgeneric/i_main.c`
 - [`main`](modules/progs.file.file.c.md#main) function in `progs/file/file.c`
@@ -5622,10 +5976,15 @@
 - [`main`](modules/progs.nuklear.node_editor.c.md#main) function in `progs/nuklear/node_editor.c`
 - [`main`](modules/progs.paint.paint.c.md#main) function in `progs/paint/paint.c`
 - [`main`](modules/progs.piano.piano.c.md#main) function in `progs/piano/piano.c`
+- [`main`](modules/progs.port.portproc.c.md#main) function in `progs/port/portproc.c`
 - [`main`](modules/progs.quake2generic.q2generic_minios.c.md#main) function in `progs/quake2generic/q2generic_minios.c`
 - [`main`](modules/progs.settings.settings.c.md#main) function in `progs/settings/settings.c`
 - [`main`](modules/progs.src.aes.c.md#main) function in `progs/src/aes.c`
 - [`main`](modules/progs.src.apsse.c.md#main) function in `progs/src/apsse.c`
+- [`main`](modules/progs.src.bob.c.md#main) function in `progs/src/bob.c`
+- [`main`](modules/progs.src.bsdsec.c.md#main) function in `progs/src/bsdsec.c`
+- [`main`](modules/progs.src.bx3d_probe.c.md#main) function in `progs/src/bx3d_probe.c`
+- [`main`](modules/progs.src.bxexplore.c.md#main) function in `progs/src/bxexplore.c`
 - [`main`](modules/progs.src.cp.c.md#main) function in `progs/src/cp.c`
 - [`main`](modules/progs.src.cvmfmt.c.md#main) function in `progs/src/cvmfmt.c`
 - [`main`](modules/progs.src.fib.c.md#main) function in `progs/src/fib.c`
@@ -5646,12 +6005,14 @@
 - [`main`](modules/progs.src.lxpty.c.md#main) function in `progs/src/lxpty.c`
 - [`main`](modules/progs.src.lxsecc.c.md#main) function in `progs/src/lxsecc.c`
 - [`main`](modules/progs.src.lxsel.c.md#main) function in `progs/src/lxsel.c`
+- [`main`](modules/progs.src.lxsys.c.md#main) function in `progs/src/lxsys.c`
 - [`main`](modules/progs.src.lxtls.c.md#main) function in `progs/src/lxtls.c`
 - [`main`](modules/progs.src.lz4.c.md#main) function in `progs/src/lz4.c`
 - [`main`](modules/progs.src.lzss.c.md#main) function in `progs/src/lzss.c`
 - [`main`](modules/progs.src.mtop.c.md#main) function in `progs/src/mtop.c`
 - [`main`](modules/progs.src.opl3.c.md#main) function in `progs/src/opl3.c`
 - [`main`](modules/progs.src.pip.c.md#main) function in `progs/src/pip.c`
+- [`main`](modules/progs.src.ride.c.md#main) function in `progs/src/ride.c`
 - [`main`](modules/progs.src.sbtone.c.md#main) function in `progs/src/sbtone.c`
 - [`main`](modules/progs.src.shell.py.md#main) function in `progs.src.shell`
 - [`main`](modules/progs.src.sign.c.md#main) function in `progs/src/sign.c`
@@ -5659,6 +6020,7 @@
 - [`main`](modules/progs.src.tail.c.md#main) function in `progs/src/tail.c`
 - [`main`](modules/progs.src.tee.c.md#main) function in `progs/src/tee.c`
 - [`main`](modules/progs.src.thdemo.c.md#main) function in `progs/src/thdemo.c`
+- [`main`](modules/progs.src.trench.c.md#main) function in `progs/src/trench.c`
 - [`main`](modules/progs.src.uniq.c.md#main) function in `progs/src/uniq.c`
 - [`main`](modules/progs.src.w1.c.md#main) function in `progs/src/w1.c`
 - [`main`](modules/progs.src.wc.c.md#main) function in `progs/src/wc.c`
@@ -5668,6 +6030,11 @@
 - [`main`](modules/progs.wl.wlcomp.c.md#main) function in `progs/wl/wlcomp.c`
 - [`main`](modules/tools.abi_stamp.c.md#main) function in `tools/abi_stamp.c`
 - [`main`](modules/tools.boot_wl.py.md#main) function in `tools.boot_wl`
+- [`main`](modules/tools.bx3d_pack.py.md#main) function in `tools.bx3d_pack`
+- [`main`](modules/tools.bx3d_render_bob.py.md#main) function in `tools.bx3d_render_bob`
+- [`main`](modules/tools.bx3d_render_ride.py.md#main) function in `tools.bx3d_render_ride`
+- [`main`](modules/tools.bx3d_render_trench.py.md#main) function in `tools.bx3d_render_trench`
+- [`main`](modules/tools.bx3d_tilegen.py.md#main) function in `tools.bx3d_tilegen`
 - [`main`](modules/tools.check_abi_numbers.py.md#main) function in `tools.check_abi_numbers`
 - [`main`](modules/tools.check_addons.py.md#main) function in `tools.check_addons`
 - [`main`](modules/tools.check_arch_coupling.py.md#main) function in `tools.check_arch_coupling`
@@ -5706,33 +6073,41 @@
 - [`main`](modules/tools.mkvocab.py.md#main) function in `tools.mkvocab`
 - [`main`](modules/tools.probe_compute_vga.py.md#main) function in `tools.probe_compute_vga`
 - [`main`](modules/tools.probe_minicraft.py.md#main) function in `tools.probe_minicraft`
+- [`main`](modules/tools.profile_guest.py.md#main) function in `tools.profile_guest`
 - [`main`](modules/tools.qga_client.py.md#main) function in `tools.qga_client`
 - [`main`](modules/tools.repro_gui.py.md#main) function in `tools.repro_gui`
 - [`main`](modules/tools.sign_elf.py.md#main) function in `tools.sign_elf`
+- [`main`](modules/tools.syscall_gap.py.md#main) function in `tools.syscall_gap`
 - [`main`](modules/tools.update_sources.py.md#main) function in `tools.update_sources`
 - [`main`](modules/tools.wm_layout_sync.py.md#main) function in `tools.wm_layout_sync`
 - [`MAIR_VALUE`](modules/headers.arch.arm64.regs.h.md#mair_value) macro in `headers/arch/arm64/regs.h`
 - [`make_chunk`](modules/tools.gen_icons.py.md#make_chunk) function in `tools.gen_icons`
 - [`make_png`](modules/tools.gen_icons.py.md#make_png) function in `tools.gen_icons`
 - [`make_search`](modules/progs.asm.freedom.s.md#make_search) function in `progs/asm/freedom.s`
-- [`malloc`](modules/arch.arm64.libc.stdlib.h.md#malloc) function in `arch/arm64/libc/stdlib.h`
+- [`make_sprites`](modules/tools.bx3d_tilegen.py.md#make_sprites) function in `tools.bx3d_tilegen`
+- [`malloc`](modules/arch.common.libc.stdlib.h.md#malloc) function in `arch/common/libc/stdlib.h`
 - [`malloc`](modules/headers.leakcheck.h.md#malloc) macro in `headers/leakcheck.h`
 - [`malloc`](modules/progs.src.aes.c.md#malloc) function in `progs/src/aes.c`
+- [`malloc`](modules/progs.src.bx3d.h.md#malloc) function in `progs/src/bx3d.h`
 - [`malloc`](modules/progs.src.lzss.c.md#malloc) function in `progs/src/lzss.c`
 - [`malloc`](modules/progs.src.sign.c.md#malloc) function in `progs/src/sign.c`
 - [`malloc`](modules/progs.src.sort.c.md#malloc) function in `progs/src/sort.c`
 - [`malloc`](modules/progs.topogpt3.topogpt3.c.md#malloc) function in `progs/topogpt3/topogpt3.c`
 - [`manifest`](modules/tools.check_provenance.py.md#config-manifest) attribute of `Config` in `tools.check_provenance`
 - [`map`](modules/kernel.acpi_hw.c.md#map) function in `kernel/acpi_hw.c`
-- [`MAP_ANONYMOUS`](modules/arch.arm64.linux_sys.c.md#map_anonymous) macro in `arch/arm64/linux_sys.c`
-- [`MAP_FIXED`](modules/arch.arm64.linux_sys.c.md#map_fixed) macro in `arch/arm64/linux_sys.c`
-- [`MAP_GB`](modules/arch.arm64.platform.c.md#map_gb) macro in `arch/arm64/platform.c`
+- [`MAP_ANONYMOUS`](modules/arch.common.linux_sys.c.md#map_anonymous) macro in `arch/common/linux_sys.c`
+- [`MAP_FIXED`](modules/arch.common.linux_sys.c.md#map_fixed) macro in `arch/common/linux_sys.c`
 - [`map_label`](modules/tools.doom_pwad.py.md#doompwadconfig-map_label) attribute of `DoomPwadConfig` in `tools.doom_pwad`
 - [`MAPBLOCKSHIFT`](modules/progs.doomgeneric.p_local.h.md#mapblockshift) macro in `progs/doomgeneric/p_local.h`
 - [`MAPBLOCKSIZE`](modules/progs.doomgeneric.p_local.h.md#mapblocksize) macro in `progs/doomgeneric/p_local.h`
 - [`MAPBLOCKUNITS`](modules/progs.doomgeneric.p_local.h.md#mapblockunits) macro in `progs/doomgeneric/p_local.h`
 - [`MAPBMASK`](modules/progs.doomgeneric.p_local.h.md#mapbmask) macro in `progs/doomgeneric/p_local.h`
 - [`MAPBTOFRAC`](modules/progs.doomgeneric.p_local.h.md#mapbtofrac) macro in `progs/doomgeneric/p_local.h`
+- [`MARIO_ICON_BOX`](modules/tools.bx3d_render_bob.py.md#mario_icon_box) constant in `tools.bx3d_render_bob`
+- [`MARIO_REF_BOXES`](modules/tools.bx3d_render_bob.py.md#mario_ref_boxes) constant in `tools.bx3d_render_bob`
+- [`mario_sprite`](modules/tools.bx3d_render_bob.py.md#mario_sprite) function in `tools.bx3d_render_bob`
+- [`MARIO_SPRITE_H`](modules/tools.bx3d_render_bob.py.md#mario_sprite_h) constant in `tools.bx3d_render_bob`
+- [`MARIO_SPRITE_W`](modules/tools.bx3d_render_bob.py.md#mario_sprite_w) constant in `tools.bx3d_render_bob`
 - [`mark_block`](modules/tools.minifs_fsck.py.md#fsck-mark_block) method of `FSCK` in `tools.minifs_fsck`
 - [`mark_blocks_used`](modules/tools.mkfs.minifs.py.md#minifs-mark_blocks_used) method of `MiniFS` in `tools.mkfs.minifs`
 - [`mark_inodes_used`](modules/tools.mkfs.minifs.py.md#minifs-mark_inodes_used) method of `MiniFS` in `tools.mkfs.minifs`
@@ -5757,6 +6132,7 @@
 - [`MAX_ENTRIES`](modules/tools.minifs_saves.py.md#max_entries) constant in `tools.minifs_saves`
 - [`MAX_FILE_BYTES`](modules/tools.minifs_saves.py.md#max_file_bytes) constant in `tools.minifs_saves`
 - [`MAX_FILES`](modules/tools.mkramdisk.py.md#max_files) constant in `tools.mkramdisk`
+- [`max_grid`](modules/tools.bx3d_tilegen.py.md#tilegenconfig-max_grid) attribute of `TileGenConfig` in `tools.bx3d_tilegen`
 - [`MAX_HEAD_BYTES`](modules/progs.micropython.variants.minios.lib.mip.py.md#max_head_bytes) constant in `progs.micropython.variants.minios.lib.mip`
 - [`MAX_INSTRUMENTS`](modules/progs.doomgeneric.gusconf.c.md#max_instruments) macro in `progs/doomgeneric/gusconf.c`
 - [`MAX_IWAD_DIRS`](modules/progs.doomgeneric.d_iwad.c.md#max_iwad_dirs) macro in `progs/doomgeneric/d_iwad.c`
@@ -5804,8 +6180,8 @@
 - [`MAXVISPLANES`](modules/progs.doomgeneric.r_plane.c.md#maxvisplanes) macro in `progs/doomgeneric/r_plane.c`
 - [`MAXVISSPRITES`](modules/progs.doomgeneric.r_things.h.md#maxvissprites) macro in `progs/doomgeneric/r_things.h`
 - [`MAXWIDTH`](modules/progs.doomgeneric.r_draw.c.md#maxwidth) macro in `progs/doomgeneric/r_draw.c`
-- [`MB2`](modules/arch.arm64.platform.c.md#mb2) macro in `arch/arm64/platform.c`
-- [`MB2`](modules/arch.arm64.user.c.md#mb2) macro in `arch/arm64/user.c`
+- [`MB2`](modules/arch.common.memory.c.md#mb2) macro in `arch/common/memory.c`
+- [`MB2`](modules/arch.common.user.c.md#mb2) macro in `arch/common/user.c`
 - [`MBR_COUNT_OFF`](modules/kernel.mm.swap.c.md#mbr_count_off) macro in `kernel/mm/swap.c`
 - [`MBR_ENTRIES`](modules/kernel.mm.swap.c.md#mbr_entries) macro in `kernel/mm/swap.c`
 - [`MBR_ENTRY_BYTES`](modules/kernel.mm.swap.c.md#mbr_entry_bytes) macro in `kernel/mm/swap.c`
@@ -5908,20 +6284,23 @@
 - [`mem_get_buf`](modules/progs.doomgeneric.memio.c.md#mem_get_buf) function in `progs/doomgeneric/memio.c`
 - [`mem_get_buf`](modules/progs.doomgeneric.memio.h.md#mem_get_buf) function in `progs/doomgeneric/memio.h`
 - [`memblock_s`](modules/progs.doomgeneric.z_zone.c.md#memblock_s) struct in `progs/doomgeneric/z_zone.c`
-- [`memcmp`](modules/arch.arm64.libc.string.h.md#memcmp) function in `arch/arm64/libc/string.h`
+- [`memcmp`](modules/arch.common.libc.string.h.md#memcmp) function in `arch/common/libc/string.h`
 - [`memcmp`](modules/kernel.string.c.md#memcmp) function in `kernel/string.c`
-- [`memcpy`](modules/arch.arm64.libc.string.h.md#memcpy) function in `arch/arm64/libc/string.h`
+- [`memcmp`](modules/progs.src.bx3d.h.md#memcmp) function in `progs/src/bx3d.h`
+- [`memcpy`](modules/arch.common.libc.string.h.md#memcpy) function in `arch/common/libc/string.h`
 - [`memcpy`](modules/kernel.string.c.md#memcpy) function in `kernel/string.c`
+- [`memcpy`](modules/progs.src.bx3d.h.md#memcpy) function in `progs/src/bx3d.h`
 - [`memcpy`](modules/progs.src.freedom.c.md#memcpy) function in `progs/src/freedom.c`
 - [`memcpy`](modules/progs.topogpt3.topogpt3.c.md#memcpy) function in `progs/topogpt3/topogpt3.c`
 - [`MEMFILE`](modules/progs.doomgeneric.memio.h.md#memfile) type_alias in `progs/doomgeneric/memio.h`
 - [`_MEMFILE`](modules/progs.doomgeneric.memio.c.md#_memfile) struct in `progs/doomgeneric/memio.c`
-- [`memmove`](modules/arch.arm64.libc.string.h.md#memmove) function in `arch/arm64/libc/string.h`
+- [`memmove`](modules/arch.common.libc.string.h.md#memmove) function in `arch/common/libc/string.h`
 - [`memmove`](modules/kernel.string.c.md#memmove) function in `kernel/string.c`
-- [`memory`](modules/arch.arm64.user.h.md#memory) function in `arch/arm64/user.h`
+- [`memory`](modules/arch.common.user.h.md#memory) function in `arch/common/user.h`
 - [`MEMORY_FAULT`](modules/tools.check_one_boot.py.md#config-memory_fault) attribute of `Config` in `tools.check_one_boot`
-- [`memset`](modules/arch.arm64.libc.string.h.md#memset) function in `arch/arm64/libc/string.h`
+- [`memset`](modules/arch.common.libc.string.h.md#memset) function in `arch/common/libc/string.h`
 - [`memset`](modules/kernel.string.c.md#memset) function in `kernel/string.c`
+- [`memset`](modules/progs.src.bx3d.h.md#memset) function in `progs/src/bx3d.h`
 - [`memset`](modules/progs.src.freedom.c.md#memset) function in `progs/src/freedom.c`
 - [`memset`](modules/progs.topogpt3.topogpt3.c.md#memset) function in `progs/topogpt3/topogpt3.c`
 - [`memzone_t`](modules/progs.doomgeneric.z_zone.c.md#memzone_t) struct in `progs/doomgeneric/z_zone.c`
@@ -5939,6 +6318,7 @@
 - [`menuactive`](modules/progs.doomgeneric.doomstat.h.md#menuactive) variable in `progs/doomgeneric/doomstat.h`
 - [`menuitem_t`](modules/progs.doomgeneric.m_menu.c.md#menuitem_t) struct in `progs/doomgeneric/m_menu.c`
 - [`message_dontfuckwithme`](modules/progs.doomgeneric.m_menu.c.md#message_dontfuckwithme) variable in `progs/doomgeneric/m_menu.c`
+- [`meta_magic`](modules/tools.bx3d_tilegen.py.md#tilegenconfig-meta_magic) attribute of `TileGenConfig` in `tools.bx3d_tilegen`
 - [`mfloorclip`](modules/progs.doomgeneric.r_things.h.md#mfloorclip) variable in `progs/doomgeneric/r_things.h`
 - [`mfutex_wait`](modules/progs.src.mthreads.h.md#mfutex_wait) function in `progs/src/mthreads.h`
 - [`mfutex_wake`](modules/progs.src.mthreads.h.md#mfutex_wake) function in `progs/src/mthreads.h`
@@ -5990,6 +6370,7 @@
 - [`MICROPY_WARNINGS`](modules/progs.micropython.variants.minios.mpconfigvariant.h.md#micropy_warnings) macro in `progs/micropython/variants/minios/mpconfigvariant.h`
 - [`MIN_RAM`](modules/progs.doomgeneric.i_system.c.md#min_ram) macro in `progs/doomgeneric/i_system.c`
 - [`min_side`](modules/tools.doom_pwad.py.md#doompwadconfig-min_side) attribute of `DoomPwadConfig` in `tools.doom_pwad`
+- [`MIN_TIMER_HZ`](modules/arch.common.clock.c.md#min_timer_hz) macro in `arch/common/clock.c`
 - [`minfo_sleep_init`](modules/headers.kernel.h.md#minfo_sleep_init) function in `headers/kernel.h`
 - [`minfo_sleep_init`](modules/kernel.syscalls_desktop.c.md#minfo_sleep_init) function in `kernel/syscalls_desktop.c`
 - [`minfo_tick_wake`](modules/headers.kernel.h.md#minfo_tick_wake) function in `headers/kernel.h`
@@ -6016,6 +6397,8 @@
 - [`minifs_chown_ino`](modules/headers.minifs.h.md#minifs_chown_ino) function in `headers/minifs.h`
 - [`minifs_compress`](modules/fs.minifs.c.md#minifs_compress) function in `fs/minifs.c`
 - [`minifs_compress`](modules/headers.minifs.h.md#minifs_compress) function in `headers/minifs.h`
+- [`minifs_content_version`](modules/fs.minifs.c.md#minifs_content_version) function in `fs/minifs.c`
+- [`minifs_content_version`](modules/headers.minifs.h.md#minifs_content_version) function in `headers/minifs.h`
 - [`minifs_create`](modules/fs.minifs.c.md#minifs_create) function in `fs/minifs.c`
 - [`minifs_create`](modules/headers.minifs.h.md#minifs_create) function in `headers/minifs.h`
 - [`minifs_decompress`](modules/fs.minifs.c.md#minifs_decompress) function in `fs/minifs.c`
@@ -6109,6 +6492,8 @@
 - [`MINIFS_S_IRWXO`](modules/headers.minifs.h.md#minifs_s_irwxo) macro in `headers/minifs.h`
 - [`MINIFS_S_IRWXU`](modules/headers.minifs.h.md#minifs_s_irwxu) macro in `headers/minifs.h`
 - [`MINIFS_S_ISVTX`](modules/headers.minifs.h.md#minifs_s_isvtx) macro in `headers/minifs.h`
+- [`minifs_set_times`](modules/fs.minifs.c.md#minifs_set_times) function in `fs/minifs.c`
+- [`minifs_set_times`](modules/headers.minifs.h.md#minifs_set_times) function in `headers/minifs.h`
 - [`minifs_stat`](modules/fs.minifs.c.md#minifs_stat) function in `fs/minifs.c`
 - [`minifs_stat`](modules/headers.minifs.h.md#minifs_stat) function in `headers/minifs.h`
 - [`minifs_sync`](modules/fs.minifs.c.md#minifs_sync) function in `fs/minifs.c`
@@ -6131,7 +6516,6 @@
 - [`MINIOS_ABI_CHECKSUM`](modules/progs.minios_abi.h.md#minios_abi_checksum) macro in `progs/minios_abi.h`
 - [`MINIOS_ABI_VERSION`](modules/progs.minios_abi.h.md#minios_abi_version) macro in `progs/minios_abi.h`
 - [`minios_arena`](modules/headers.arena.h.md#minios_arena) struct in `headers/arena.h`
-- [`MINIOS_ARM64_CALL_BASE`](modules/progs.minios_abi.h.md#minios_arm64_call_base) macro in `progs/minios_abi.h`
 - [`MINIOS_ARP_BASS_MS`](modules/progs.pokemon.platform_minios.c.md#minios_arp_bass_ms) macro in `progs/pokemon/platform_minios.c`
 - [`MINIOS_ARP_MEL_MS`](modules/progs.pokemon.platform_minios.c.md#minios_arp_mel_ms) macro in `progs/pokemon/platform_minios.c`
 - [`MINIOS_AUDIO_MAX_HZ`](modules/progs.pokemon.platform_minios.c.md#minios_audio_max_hz) macro in `progs/pokemon/platform_minios.c`
@@ -6144,6 +6528,7 @@
 - [`minios_call2`](modules/progs.minios_call.h.md#minios_call2) macro in `progs/minios_call.h`
 - [`minios_call3`](modules/progs.minios_call.h.md#minios_call3) macro in `progs/minios_call.h`
 - [`minios_call4`](modules/progs.minios_call.h.md#minios_call4) macro in `progs/minios_call.h`
+- [`minios_call5`](modules/progs.minios_call.h.md#minios_call5) function in `progs/minios_call.h`
 - [`minios_call5`](modules/progs.minios_call.h.md#minios_call5) function in `progs/minios_call.h`
 - [`minios_call5`](modules/progs.minios_call.h.md#minios_call5) function in `progs/minios_call.h`
 - [`MINIOS_DEV_MMIO_VBASE`](modules/progs.minios_abi.h.md#minios_dev_mmio_vbase) macro in `progs/minios_abi.h`
@@ -6200,6 +6585,7 @@
 - [`MINIOS_PCM2_FRAG`](modules/progs.minios_abi.h.md#minios_pcm2_frag) macro in `progs/minios_abi.h`
 - [`MINIOS_PCM2_NONBLOCK`](modules/progs.minios_abi.h.md#minios_pcm2_nonblock) macro in `progs/minios_abi.h`
 - [`MINIOS_PCM2_RATE`](modules/progs.minios_abi.h.md#minios_pcm2_rate) macro in `progs/minios_abi.h`
+- [`MINIOS_PORT_CALL_BASE`](modules/progs.minios_abi.h.md#minios_port_call_base) macro in `progs/minios_abi.h`
 - [`minios_process_note`](modules/progs.freedomui.platform_minios.c.md#minios_process_note) struct in `progs/freedomui/platform_minios.c`
 - [`MINIOS_SETTING_ROW`](modules/progs.minios_abi.h.md#minios_setting_row) macro in `progs/minios_abi.h`
 - [`MINIOS_SETTING_SET`](modules/progs.minios_abi.h.md#minios_setting_set) macro in `progs/minios_abi.h`
@@ -6261,6 +6647,7 @@
 - [`MINIOS_SYS_PCSPK_INIT`](modules/progs.minios_abi.h.md#minios_sys_pcspk_init) macro in `progs/minios_abi.h`
 - [`MINIOS_SYS_PCSPK_TONE`](modules/progs.minios_abi.h.md#minios_sys_pcspk_tone) macro in `progs/minios_abi.h`
 - [`MINIOS_SYS_PCSPK_VOL`](modules/progs.minios_abi.h.md#minios_sys_pcspk_vol) macro in `progs/minios_abi.h`
+- [`MINIOS_SYS_PLEDGE`](modules/progs.minios_abi.h.md#minios_sys_pledge) macro in `progs/minios_abi.h`
 - [`MINIOS_SYS_POLL`](modules/progs.minios_abi.h.md#minios_sys_poll) macro in `progs/minios_abi.h`
 - [`MINIOS_SYS_PRLIMIT64`](modules/progs.minios_abi.h.md#minios_sys_prlimit64) macro in `progs/minios_abi.h`
 - [`MINIOS_SYS_READ`](modules/progs.minios_abi.h.md#minios_sys_read) macro in `progs/minios_abi.h`
@@ -6299,6 +6686,7 @@
 - [`MINIOS_SYS_TLS_SEND`](modules/progs.minios_abi.h.md#minios_sys_tls_send) macro in `progs/minios_abi.h`
 - [`MINIOS_SYS_UNAME`](modules/progs.minios_abi.h.md#minios_sys_uname) macro in `progs/minios_abi.h`
 - [`MINIOS_SYS_UNLINK`](modules/progs.minios_abi.h.md#minios_sys_unlink) macro in `progs/minios_abi.h`
+- [`MINIOS_SYS_UNVEIL`](modules/progs.minios_abi.h.md#minios_sys_unveil) macro in `progs/minios_abi.h`
 - [`MINIOS_SYS_VFORK`](modules/progs.minios_abi.h.md#minios_sys_vfork) macro in `progs/minios_abi.h`
 - [`MINIOS_SYS_VGA_MODE`](modules/progs.minios_abi.h.md#minios_sys_vga_mode) macro in `progs/minios_abi.h`
 - [`MINIOS_SYS_WAIT4`](modules/progs.minios_abi.h.md#minios_sys_wait4) macro in `progs/minios_abi.h`
@@ -6409,6 +6797,7 @@
 - [`module`](modules/progs.nuklear.cvm_emit.c.md#module) function in `progs/nuklear/cvm_emit.c`
 - [`module_name`](modules/progs.micropython.variants.minios.lib.mip.py.md#module_name) function in `progs.micropython.variants.minios.lib.mip`
 - [`MOE_TOP_K`](modules/progs.topogpt3.topogpt3.c.md#moe_top_k) macro in `progs/topogpt3/topogpt3.c`
+- [`Monitor`](modules/tools.profile_guest.py.md#monitor) class in `tools.profile_guest`
 - [`MONO_BYTES`](modules/progs.src.opl3.c.md#mono_bytes) macro in `progs/src/opl3.c`
 - [`mont_ctx`](modules/net.tls_crypto.c.md#mont_ctx) struct in `net/tls_crypto.c`
 - [`mouse`](modules/tools.minios_gui.py.md#qmp-mouse) method of `QMP` in `tools.minios_gui`
@@ -6572,8 +6961,14 @@
 - [`N_SPECTRAL_LAYERS`](modules/progs.topogpt3.topogpt3.c.md#n_spectral_layers) macro in `progs/topogpt3/topogpt3.c`
 - [`name`](modules/tools.update_sources.py.md#outcome-name) attribute of `Outcome` in `tools.update_sources`
 - [`name`](modules/tools.update_sources.py.md#repo-name) attribute of `Repo` in `tools.update_sources`
+- [`name`](modules/tools.profile_guest.py.md#symbols-name) method of `Symbols` in `tools.profile_guest`
 - [`name`](modules/headers.kernel.h.md#name) type_alias in `headers/kernel.h`
 - [`NAME_MAX`](modules/tools.mkramdisk.py.md#name_max) constant in `tools.mkramdisk`
+- [`NAP_IO`](modules/headers.sched.h.md#nap_io) macro in `headers/sched.h`
+- [`NAP_TICK_US`](modules/kernel.syscalls.c.md#nap_tick_us) macro in `kernel/syscalls.c`
+- [`NAP_TIME`](modules/headers.sched.h.md#nap_time) macro in `headers/sched.h`
+- [`NATIVE`](modules/headers.pledge_calls.h.md#native) macro in `headers/pledge_calls.h`
+- [`NATIVE`](modules/headers.pledge_calls.h.md#native) macro in `headers/pledge_calls.h`
 - [`NCONS`](modules/progs.src.thdemo.c.md#ncons) macro in `progs/src/thdemo.c`
 - [`NCTRLS`](modules/progs.piano.piano.c.md#nctrls) macro in `progs/piano/piano.c`
 - [`needs`](modules/headers.pty.h.md#needs) function in `headers/pty.h`
@@ -6593,7 +6988,7 @@
 - [`NET_ARP_REQUEST`](modules/headers.net.h.md#net_arp_request) macro in `headers/net.h`
 - [`NET_BindVariables`](modules/progs.doomgeneric.net_client.h.md#net_bindvariables) function in `progs/doomgeneric/net_client.h`
 - [`net_broadcast_addr`](modules/progs.doomgeneric.net_io.h.md#net_broadcast_addr) variable in `progs/doomgeneric/net_io.h`
-- [`NET_BUF_BYTES`](modules/arch.arm64.net_mmio.c.md#net_buf_bytes) macro in `arch/arm64/net_mmio.c`
+- [`NET_BUF_BYTES`](modules/arch.common.net_mmio.c.md#net_buf_bytes) macro in `arch/common/net_mmio.c`
 - [`net_checksum`](modules/headers.net.net_config.h.md#net_checksum) function in `headers/net/net_config.h`
 - [`net_checksum`](modules/net.net.c.md#net_checksum) function in `net/net.c`
 - [`NET_CL_Disconnect`](modules/progs.doomgeneric.net_client.h.md#net_cl_disconnect) function in `progs/doomgeneric/net_client.h`
@@ -6653,12 +7048,16 @@
 - [`NET_ETHERTYPE_ARP`](modules/headers.net.h.md#net_ethertype_arp) macro in `headers/net.h`
 - [`NET_ETHERTYPE_IP`](modules/headers.net.h.md#net_ethertype_ip) macro in `headers/net.h`
 - [`NET_ETHERTYPE_IPV6`](modules/headers.net.h.md#net_ethertype_ipv6) macro in `headers/net.h`
-- [`NET_F_MAC`](modules/arch.arm64.net_mmio.c.md#net_f_mac) macro in `arch/arm64/net_mmio.c`
-- [`NET_F_STATUS`](modules/arch.arm64.net_mmio.c.md#net_f_status) macro in `arch/arm64/net_mmio.c`
+- [`NET_F_MAC`](modules/arch.common.net_mmio.c.md#net_f_mac) macro in `arch/common/net_mmio.c`
+- [`NET_F_STATUS`](modules/arch.common.net_mmio.c.md#net_f_status) macro in `arch/common/net_mmio.c`
 - [`NET_FD_BASE`](modules/headers.net.h.md#net_fd_base) macro in `headers/net.h`
+- [`net_fd_cookie`](modules/headers.net.h.md#net_fd_cookie) function in `headers/net.h`
+- [`net_fd_cookie`](modules/net.net.c.md#net_fd_cookie) function in `net/net.c`
+- [`net_fd_revents`](modules/headers.net.h.md#net_fd_revents) function in `headers/net.h`
+- [`net_fd_revents`](modules/net.net.c.md#net_fd_revents) function in `net/net.c`
 - [`NET_FindLANServer`](modules/progs.doomgeneric.net_query.h.md#net_findlanserver) function in `progs/doomgeneric/net_query.h`
-- [`NET_FRAME_MAX`](modules/arch.arm64.net_mmio.c.md#net_frame_max) macro in `arch/arm64/net_mmio.c`
-- [`NET_FRAME_MIN`](modules/arch.arm64.net_mmio.c.md#net_frame_min) macro in `arch/arm64/net_mmio.c`
+- [`NET_FRAME_MAX`](modules/arch.common.net_mmio.c.md#net_frame_max) macro in `arch/common/net_mmio.c`
+- [`NET_FRAME_MIN`](modules/arch.common.net_mmio.c.md#net_frame_min) macro in `arch/common/net_mmio.c`
 - [`NET_FreeAddress`](modules/progs.doomgeneric.net_io.h.md#net_freeaddress) function in `progs/doomgeneric/net_io.h`
 - [`NET_FreePacket`](modules/progs.doomgeneric.net_packet.h.md#net_freepacket) function in `progs/doomgeneric/net_packet.h`
 - [`net_full_ticcmd_t`](modules/progs.doomgeneric.net_defs.h.md#net_full_ticcmd_t) struct in `progs/doomgeneric/net_defs.h`
@@ -6666,8 +7065,8 @@
 - [`NET_GATEWAY`](modules/headers.net.h.md#net_gateway) macro in `headers/net.h`
 - [`net_get_addrs`](modules/headers.net.h.md#net_get_addrs) function in `headers/net.h`
 - [`net_get_addrs`](modules/net.net.c.md#net_get_addrs) function in `net/net.c`
-- [`NET_HDR_LEGACY`](modules/arch.arm64.net_mmio.c.md#net_hdr_legacy) macro in `arch/arm64/net_mmio.c`
-- [`NET_HDR_MODERN`](modules/arch.arm64.net_mmio.c.md#net_hdr_modern) macro in `arch/arm64/net_mmio.c`
+- [`NET_HDR_LEGACY`](modules/arch.common.net_mmio.c.md#net_hdr_legacy) macro in `arch/common/net_mmio.c`
+- [`NET_HDR_MODERN`](modules/arch.common.net_mmio.c.md#net_hdr_modern) macro in `arch/common/net_mmio.c`
 - [`NET_Init`](modules/progs.doomgeneric.net_client.h.md#net_init) function in `progs/doomgeneric/net_client.h`
 - [`net_init`](modules/headers.net.h.md#net_init) function in `headers/net.h`
 - [`net_init`](modules/net.net.c.md#net_init) function in `net/net.c`
@@ -6684,7 +7083,7 @@
 - [`net_link_poll`](modules/net.net.c.md#net_link_poll) function in `net/net.c`
 - [`net_link_send`](modules/headers.net.net_config.h.md#net_link_send) function in `headers/net/net_config.h`
 - [`net_link_send`](modules/net.net.c.md#net_link_send) function in `net/net.c`
-- [`NET_LINK_UP`](modules/arch.arm64.net_mmio.c.md#net_link_up) macro in `arch/arm64/net_mmio.c`
+- [`NET_LINK_UP`](modules/arch.common.net_mmio.c.md#net_link_up) macro in `arch/common/net_mmio.c`
 - [`net_link_up`](modules/headers.net.net_config.h.md#net_link_up) function in `headers/net/net_config.h`
 - [`net_link_up`](modules/net.net.c.md#net_link_up) function in `net/net.c`
 - [`net_listen`](modules/net.net.c.md#net_listen) function in `net/net.c`
@@ -6702,6 +7101,9 @@
 - [`NET_MMSGHDR_LEN_OFF`](modules/headers.net.h.md#net_mmsghdr_len_off) macro in `headers/net.h`
 - [`_net_module_s`](modules/progs.doomgeneric.net_defs.h.md#_net_module_s) struct in `progs/doomgeneric/net_defs.h`
 - [`net_module_t`](modules/progs.doomgeneric.net_defs.h.md#net_module_t) type_alias in `progs/doomgeneric/net_defs.h`
+- [`NET_MSGHDR_CONTROL_OFF`](modules/headers.net.h.md#net_msghdr_control_off) macro in `headers/net.h`
+- [`NET_MSGHDR_CONTROLLEN_OFF`](modules/headers.net.h.md#net_msghdr_controllen_off) macro in `headers/net.h`
+- [`NET_MSGHDR_FLAGS_OFF`](modules/headers.net.h.md#net_msghdr_flags_off) macro in `headers/net.h`
 - [`NET_MSGHDR_IOV_OFF`](modules/headers.net.h.md#net_msghdr_iov_off) macro in `headers/net.h`
 - [`NET_MSGHDR_IOVLEN_OFF`](modules/headers.net.h.md#net_msghdr_iovlen_off) macro in `headers/net.h`
 - [`NET_MSGHDR_LEN`](modules/headers.net.h.md#net_msghdr_len) macro in `headers/net.h`
@@ -6733,8 +7135,8 @@
 - [`NET_Query_ResolveMaster`](modules/progs.doomgeneric.net_query.h.md#net_query_resolvemaster) function in `progs/doomgeneric/net_query.h`
 - [`NET_QueryAddress`](modules/progs.doomgeneric.net_query.h.md#net_queryaddress) function in `progs/doomgeneric/net_query.h`
 - [`net_querydata_t`](modules/progs.doomgeneric.net_defs.h.md#net_querydata_t) struct in `progs/doomgeneric/net_defs.h`
-- [`NET_QUEUE_RX`](modules/arch.arm64.net_mmio.c.md#net_queue_rx) macro in `arch/arm64/net_mmio.c`
-- [`NET_QUEUE_TX`](modules/arch.arm64.net_mmio.c.md#net_queue_tx) macro in `arch/arm64/net_mmio.c`
+- [`NET_QUEUE_RX`](modules/arch.common.net_mmio.c.md#net_queue_rx) macro in `arch/common/net_mmio.c`
+- [`NET_QUEUE_TX`](modules/arch.common.net_mmio.c.md#net_queue_tx) macro in `arch/common/net_mmio.c`
 - [`NET_RCR`](modules/headers.net.h.md#net_rcr) macro in `headers/net.h`
 - [`NET_ReadString`](modules/progs.doomgeneric.net_packet.h.md#net_readstring) function in `progs/doomgeneric/net_packet.h`
 - [`net_recv`](modules/headers.net.h.md#net_recv) function in `headers/net.h`
@@ -6749,7 +7151,7 @@
 - [`NET_RETRY_MS`](modules/headers.net.h.md#net_retry_ms) macro in `headers/net.h`
 - [`NET_RX_ALIGN`](modules/headers.net.h.md#net_rx_align) macro in `headers/net.h`
 - [`NET_RX_BUF_LEN`](modules/headers.net.h.md#net_rx_buf_len) macro in `headers/net.h`
-- [`NET_RX_BUFS`](modules/arch.arm64.net_mmio.c.md#net_rx_bufs) macro in `arch/arm64/net_mmio.c`
+- [`NET_RX_BUFS`](modules/arch.common.net_mmio.c.md#net_rx_bufs) macro in `arch/common/net_mmio.c`
 - [`net_rx_dropped`](modules/headers.net.h.md#net_rx_dropped) variable in `headers/net.h`
 - [`net_rx_dropped`](modules/kernel.sched.c.md#net_rx_dropped) variable in `kernel/sched.c`
 - [`net_rx_handle_frame`](modules/headers.net.h.md#net_rx_handle_frame) function in `headers/net.h`
@@ -6781,6 +7183,8 @@
 - [`NET_SV_Shutdown`](modules/progs.doomgeneric.net_server.h.md#net_sv_shutdown) function in `progs/doomgeneric/net_server.h`
 - [`net_sys_accept`](modules/headers.net.h.md#net_sys_accept) function in `headers/net.h`
 - [`net_sys_accept`](modules/net.net.c.md#net_sys_accept) function in `net/net.c`
+- [`net_sys_accept4`](modules/headers.net.h.md#net_sys_accept4) function in `headers/net.h`
+- [`net_sys_accept4`](modules/net.net.c.md#net_sys_accept4) function in `net/net.c`
 - [`net_sys_bind`](modules/headers.net.h.md#net_sys_bind) function in `headers/net.h`
 - [`net_sys_bind`](modules/net.net.c.md#net_sys_bind) function in `net/net.c`
 - [`net_sys_close`](modules/headers.net.h.md#net_sys_close) function in `headers/net.h`
@@ -6809,6 +7213,7 @@
 - [`net_sys_poll`](modules/net.net.c.md#net_sys_poll) function in `net/net.c`
 - [`net_sys_recvfrom`](modules/headers.net.h.md#net_sys_recvfrom) function in `headers/net.h`
 - [`net_sys_recvfrom`](modules/net.net.c.md#net_sys_recvfrom) function in `net/net.c`
+- [`net_sys_recvmsg`](modules/headers.net.h.md#net_sys_recvmsg) function in `headers/net.h`
 - [`net_sys_sendmmsg`](modules/headers.net.h.md#net_sys_sendmmsg) function in `headers/net.h`
 - [`net_sys_sendmmsg`](modules/net.net.c.md#net_sys_sendmmsg) function in `net/net.c`
 - [`net_sys_sendmsg`](modules/headers.net.h.md#net_sys_sendmsg) function in `headers/net.h`
@@ -6853,12 +7258,12 @@
 - [`NET_TICDIFF_STRIFE`](modules/progs.doomgeneric.net_defs.h.md#net_ticdiff_strife) macro in `progs/doomgeneric/net_defs.h`
 - [`net_ticdiff_t`](modules/progs.doomgeneric.net_defs.h.md#net_ticdiff_t) struct in `progs/doomgeneric/net_defs.h`
 - [`NET_TICDIFF_TURN`](modules/progs.doomgeneric.net_defs.h.md#net_ticdiff_turn) macro in `progs/doomgeneric/net_defs.h`
-- [`net_time_ms`](modules/arch.arm64.net_mmio.c.md#net_time_ms) function in `arch/arm64/net_mmio.c`
+- [`net_time_ms`](modules/arch.common.net_mmio.c.md#net_time_ms) function in `arch/common/net_mmio.c`
 - [`net_time_ms`](modules/headers.net.h.md#net_time_ms) function in `headers/net.h`
-- [`NET_TX_BUFS`](modules/arch.arm64.net_mmio.c.md#net_tx_bufs) macro in `arch/arm64/net_mmio.c`
+- [`NET_TX_BUFS`](modules/arch.common.net_mmio.c.md#net_tx_bufs) macro in `arch/common/net_mmio.c`
 - [`NET_TX_MAX`](modules/headers.net.h.md#net_tx_max) macro in `headers/net.h`
 - [`NET_TX_SLOTS`](modules/headers.net.h.md#net_tx_slots) macro in `headers/net.h`
-- [`NET_TX_TMO_MS`](modules/arch.arm64.net_mmio.c.md#net_tx_tmo_ms) macro in `arch/arm64/net_mmio.c`
+- [`NET_TX_TMO_MS`](modules/arch.common.net_mmio.c.md#net_tx_tmo_ms) macro in `arch/common/net_mmio.c`
 - [`net_udp_dgram`](modules/net.net.c.md#net_udp_dgram) struct in `net/net.c`
 - [`NET_UDP_DGRAM_MAX`](modules/headers.net.h.md#net_udp_dgram_max) macro in `headers/net.h`
 - [`NET_UDP_EPHEMERAL_MAX`](modules/headers.net.h.md#net_udp_ephemeral_max) macro in `headers/net.h`
@@ -6891,6 +7296,7 @@
 - [`NG_SPACINGX`](modules/progs.doomgeneric.wi_stuff.c.md#ng_spacingx) macro in `progs/doomgeneric/wi_stuff.c`
 - [`NG_STATSX`](modules/progs.doomgeneric.wi_stuff.c.md#ng_statsx) macro in `progs/doomgeneric/wi_stuff.c`
 - [`NG_STATSY`](modules/progs.doomgeneric.wi_stuff.c.md#ng_statsy) macro in `progs/doomgeneric/wi_stuff.c`
+- [`NGRID`](modules/tools.bx3d_render_bob.py.md#ngrid) constant in `tools.bx3d_render_bob`
 - [`NICE_DEFAULT`](modules/headers.sched.h.md#nice_default) macro in `headers/sched.h`
 - [`NICE_MAX`](modules/headers.sched.h.md#nice_max) macro in `headers/sched.h`
 - [`NICE_MIN`](modules/headers.sched.h.md#nice_min) macro in `headers/sched.h`
@@ -6981,7 +7387,7 @@
 - [`NMI_IST_SLOT`](modules/kernel.sched.c.md#nmi_ist_slot) macro in `kernel/sched.c`
 - [`NMI_IST_STACK_SZ`](modules/kernel.sched.c.md#nmi_ist_stack_sz) macro in `kernel/sched.c`
 - [`NMI_VECTOR`](modules/kernel.sched.c.md#nmi_vector) macro in `kernel/sched.c`
-- [`NO_DEADLINE`](modules/arch.arm64.clone.c.md#no_deadline) macro in `arch/arm64/clone.c`
+- [`NO_DEADLINE`](modules/arch.common.clone.c.md#no_deadline) macro in `arch/common/clone.c`
 - [`no_extensions`](modules/arch.x86.boot.stage1.S.md#no_extensions) function in `arch/x86/boot/stage1.S`
 - [`NO_LOOP_IDIOM`](modules/kernel.string.c.md#no_loop_idiom) macro in `kernel/string.c`
 - [`NO_LOOP_IDIOM`](modules/kernel.string.c.md#no_loop_idiom) macro in `kernel/string.c`
@@ -6997,6 +7403,7 @@
 - [`nodes`](modules/progs.doomgeneric.r_state.h.md#nodes) variable in `progs/doomgeneric/r_state.h`
 - [`nodrawers`](modules/progs.doomgeneric.doomstat.h.md#nodrawers) variable in `progs/doomgeneric/doomstat.h`
 - [`nomonsters`](modules/progs.doomgeneric.doomstat.h.md#nomonsters) variable in `progs/doomgeneric/doomstat.h`
+- [`norm_name`](modules/tools.syscall_gap.py.md#norm_name) function in `tools.syscall_gap`
 - [`NORM_PITCH`](modules/progs.doomgeneric.s_sound.c.md#norm_pitch) macro in `progs/doomgeneric/s_sound.c`
 - [`NORM_PRIORITY`](modules/progs.doomgeneric.s_sound.c.md#norm_priority) macro in `progs/doomgeneric/s_sound.c`
 - [`NORM_SEP`](modules/progs.doomgeneric.s_sound.c.md#norm_sep) macro in `progs/doomgeneric/s_sound.c`
@@ -7012,8 +7419,31 @@
 - [`noterased`](modules/progs.doomgeneric.hu_lib.c.md#noterased) macro in `progs/doomgeneric/hu_lib.c`
 - [`now`](modules/headers.sync.h.md#now) function in `headers/sync.h`
 - [`now`](modules/headers.tls.h.md#now) function in `headers/tls.h`
+- [`now`](modules/tools.syscall_gap.py.md#now) function in `tools.syscall_gap`
 - [`NPROD`](modules/progs.src.thdemo.c.md#nprod) macro in `progs/src/thdemo.c`
-- [`NS_PER_US`](modules/arch.arm64.linux_sys.c.md#ns_per_us) macro in `arch/arm64/linux_sys.c`
+- [`NR_CLONE`](modules/headers.pledge_calls.h.md#nr_clone) macro in `headers/pledge_calls.h`
+- [`NR_CLONE`](modules/headers.pledge_calls.h.md#nr_clone) macro in `headers/pledge_calls.h`
+- [`NR_FALLBACK`](modules/tools.syscall_gap.py.md#nr_fallback) constant in `tools.syscall_gap`
+- [`NR_IOCTL`](modules/headers.pledge_calls.h.md#nr_ioctl) macro in `headers/pledge_calls.h`
+- [`NR_IOCTL`](modules/headers.pledge_calls.h.md#nr_ioctl) macro in `headers/pledge_calls.h`
+- [`NR_KILL`](modules/headers.pledge_calls.h.md#nr_kill) macro in `headers/pledge_calls.h`
+- [`NR_KILL`](modules/headers.pledge_calls.h.md#nr_kill) macro in `headers/pledge_calls.h`
+- [`NR_MMAP`](modules/headers.pledge_calls.h.md#nr_mmap) macro in `headers/pledge_calls.h`
+- [`NR_MMAP`](modules/headers.pledge_calls.h.md#nr_mmap) macro in `headers/pledge_calls.h`
+- [`NR_MPROTECT`](modules/headers.pledge_calls.h.md#nr_mprotect) macro in `headers/pledge_calls.h`
+- [`NR_MPROTECT`](modules/headers.pledge_calls.h.md#nr_mprotect) macro in `headers/pledge_calls.h`
+- [`NR_OPEN`](modules/headers.pledge_calls.h.md#nr_open) macro in `headers/pledge_calls.h`
+- [`NR_OPEN`](modules/headers.pledge_calls.h.md#nr_open) macro in `headers/pledge_calls.h`
+- [`NR_OPENAT`](modules/headers.pledge_calls.h.md#nr_openat) macro in `headers/pledge_calls.h`
+- [`NR_OPENAT`](modules/headers.pledge_calls.h.md#nr_openat) macro in `headers/pledge_calls.h`
+- [`NR_SOCKET`](modules/headers.pledge_calls.h.md#nr_socket) macro in `headers/pledge_calls.h`
+- [`NR_SOCKET`](modules/headers.pledge_calls.h.md#nr_socket) macro in `headers/pledge_calls.h`
+- [`NR_TGKILL`](modules/headers.pledge_calls.h.md#nr_tgkill) macro in `headers/pledge_calls.h`
+- [`NR_TGKILL`](modules/headers.pledge_calls.h.md#nr_tgkill) macro in `headers/pledge_calls.h`
+- [`NR_TKILL`](modules/headers.pledge_calls.h.md#nr_tkill) macro in `headers/pledge_calls.h`
+- [`NR_TKILL`](modules/headers.pledge_calls.h.md#nr_tkill) macro in `headers/pledge_calls.h`
+- [`NS_PER_S`](modules/arch.riscv64.platform.c.md#ns_per_s) macro in `arch/riscv64/platform.c`
+- [`NS_PER_US`](modules/arch.common.linux_sys.c.md#ns_per_us) macro in `arch/common/linux_sys.c`
 - [`nukage_char`](modules/tools.doom_pwad.py.md#doompwadconfig-nukage_char) attribute of `DoomPwadConfig` in `tools.doom_pwad`
 - [`nukage_flat`](modules/tools.doom_pwad.py.md#doompwadconfig-nukage_flat) attribute of `DoomPwadConfig` in `tools.doom_pwad`
 - [`nukage_floor`](modules/tools.doom_pwad.py.md#doompwadconfig-nukage_floor) attribute of `DoomPwadConfig` in `tools.doom_pwad`
@@ -7061,11 +7491,11 @@
 - [`NVME_CSTS_RDY`](modules/drivers.nvme.c.md#nvme_csts_rdy) macro in `drivers/nvme.c`
 - [`NVME_DB_BASE`](modules/drivers.nvme.c.md#nvme_db_base) macro in `drivers/nvme.c`
 - [`NVME_ID_MDTS`](modules/drivers.nvme.c.md#nvme_id_mdts) macro in `drivers/nvme.c`
-- [`nvme_init`](modules/arch.arm64.absent.c.md#nvme_init) function in `arch/arm64/absent.c`
+- [`nvme_init`](modules/arch.common.absent.c.md#nvme_init) function in `arch/common/absent.c`
 - [`nvme_init`](modules/drivers.nvme.c.md#nvme_init) function in `drivers/nvme.c`
 - [`nvme_init`](modules/headers.drivers.nvme.h.md#nvme_init) function in `headers/drivers/nvme.h`
 - [`NVME_LBADS_512`](modules/drivers.nvme.c.md#nvme_lbads_512) macro in `drivers/nvme.c`
-- [`nvme_note`](modules/arch.arm64.absent.c.md#nvme_note) function in `arch/arm64/absent.c`
+- [`nvme_note`](modules/arch.common.absent.c.md#nvme_note) function in `arch/common/absent.c`
 - [`nvme_note`](modules/drivers.nvme.c.md#nvme_note) function in `drivers/nvme.c`
 - [`nvme_note`](modules/headers.drivers.nvme.h.md#nvme_note) function in `headers/drivers/nvme.h`
 - [`NVME_NSID`](modules/drivers.nvme.c.md#nvme_nsid) macro in `drivers/nvme.c`
@@ -7077,12 +7507,12 @@
 - [`NVME_OPC_WRITE`](modules/drivers.nvme.c.md#nvme_opc_write) macro in `drivers/nvme.c`
 - [`NVME_PAGE`](modules/drivers.nvme.c.md#nvme_page) macro in `drivers/nvme.c`
 - [`NVME_PAGE_SECTORS`](modules/drivers.nvme.c.md#nvme_page_sectors) macro in `drivers/nvme.c`
-- [`nvme_present`](modules/arch.arm64.absent.c.md#nvme_present) function in `arch/arm64/absent.c`
+- [`nvme_present`](modules/arch.common.absent.c.md#nvme_present) function in `arch/common/absent.c`
 - [`nvme_present`](modules/drivers.nvme.c.md#nvme_present) function in `drivers/nvme.c`
 - [`nvme_present`](modules/headers.drivers.nvme.h.md#nvme_present) function in `headers/drivers/nvme.h`
 - [`NVME_QPAGES`](modules/drivers.nvme.c.md#nvme_qpages) macro in `drivers/nvme.c`
 - [`NVME_QSIZE`](modules/drivers.nvme.c.md#nvme_qsize) macro in `drivers/nvme.c`
-- [`nvme_read_sectors`](modules/arch.arm64.absent.c.md#nvme_read_sectors) function in `arch/arm64/absent.c`
+- [`nvme_read_sectors`](modules/arch.common.absent.c.md#nvme_read_sectors) function in `arch/common/absent.c`
 - [`nvme_read_sectors`](modules/drivers.nvme.c.md#nvme_read_sectors) function in `drivers/nvme.c`
 - [`nvme_read_sectors`](modules/headers.drivers.nvme.h.md#nvme_read_sectors) function in `headers/drivers/nvme.h`
 - [`NVME_REG_ACQ`](modules/drivers.nvme.c.md#nvme_reg_acq) macro in `drivers/nvme.c`
@@ -7092,20 +7522,20 @@
 - [`NVME_REG_CC`](modules/drivers.nvme.c.md#nvme_reg_cc) macro in `drivers/nvme.c`
 - [`NVME_REG_CSTS`](modules/drivers.nvme.c.md#nvme_reg_csts) macro in `drivers/nvme.c`
 - [`NVME_REG_VS`](modules/drivers.nvme.c.md#nvme_reg_vs) macro in `drivers/nvme.c`
-- [`nvme_register_device`](modules/arch.arm64.absent.c.md#nvme_register_device) function in `arch/arm64/absent.c`
+- [`nvme_register_device`](modules/arch.common.absent.c.md#nvme_register_device) function in `arch/common/absent.c`
 - [`nvme_register_device`](modules/drivers.nvme.c.md#nvme_register_device) function in `drivers/nvme.c`
 - [`nvme_register_device`](modules/headers.drivers.nvme.h.md#nvme_register_device) function in `headers/drivers/nvme.h`
 - [`NVME_SECTOR`](modules/drivers.nvme.c.md#nvme_sector) macro in `drivers/nvme.c`
-- [`nvme_sectors`](modules/arch.arm64.absent.c.md#nvme_sectors) function in `arch/arm64/absent.c`
+- [`nvme_sectors`](modules/arch.common.absent.c.md#nvme_sectors) function in `arch/common/absent.c`
 - [`nvme_sectors`](modules/drivers.nvme.c.md#nvme_sectors) function in `drivers/nvme.c`
 - [`nvme_sectors`](modules/headers.drivers.nvme.h.md#nvme_sectors) function in `headers/drivers/nvme.h`
 - [`NVME_SQE_LEN`](modules/drivers.nvme.c.md#nvme_sqe_len) macro in `drivers/nvme.c`
 - [`NVME_STAGE_PAGES`](modules/drivers.nvme.c.md#nvme_stage_pages) macro in `drivers/nvme.c`
 - [`NVME_TMO_MS`](modules/drivers.nvme.c.md#nvme_tmo_ms) macro in `drivers/nvme.c`
-- [`nvme_version`](modules/arch.arm64.absent.c.md#nvme_version) function in `arch/arm64/absent.c`
+- [`nvme_version`](modules/arch.common.absent.c.md#nvme_version) function in `arch/common/absent.c`
 - [`nvme_version`](modules/drivers.nvme.c.md#nvme_version) function in `drivers/nvme.c`
 - [`nvme_version`](modules/headers.drivers.nvme.h.md#nvme_version) function in `headers/drivers/nvme.h`
-- [`nvme_write_sectors`](modules/arch.arm64.absent.c.md#nvme_write_sectors) function in `arch/arm64/absent.c`
+- [`nvme_write_sectors`](modules/arch.common.absent.c.md#nvme_write_sectors) function in `arch/common/absent.c`
 - [`nvme_write_sectors`](modules/drivers.nvme.c.md#nvme_write_sectors) function in `drivers/nvme.c`
 - [`nvme_write_sectors`](modules/headers.drivers.nvme.h.md#nvme_write_sectors) function in `headers/drivers/nvme.h`
 
@@ -7113,15 +7543,16 @@
 
 ## O
 
-- [`O_APPEND`](modules/arch.arm64.linux_sys.c.md#o_append) macro in `arch/arm64/linux_sys.c`
-- [`O_CLOEXEC`](modules/arch.arm64.linux_sys.c.md#o_cloexec) macro in `arch/arm64/linux_sys.c`
-- [`O_CREAT`](modules/arch.arm64.linux_sys.c.md#o_creat) macro in `arch/arm64/linux_sys.c`
-- [`O_NONBLOCK`](modules/arch.arm64.linux_sys.c.md#o_nonblock) macro in `arch/arm64/linux_sys.c`
-- [`O_RDWR`](modules/arch.arm64.linux_sys.c.md#o_rdwr) macro in `arch/arm64/linux_sys.c`
-- [`O_WRONLY`](modules/arch.arm64.linux_sys.c.md#o_wronly) macro in `arch/arm64/linux_sys.c`
+- [`O_APPEND`](modules/arch.common.linux_sys.c.md#o_append) macro in `arch/common/linux_sys.c`
+- [`O_CLOEXEC`](modules/arch.common.linux_sys.c.md#o_cloexec) macro in `arch/common/linux_sys.c`
+- [`O_CREAT`](modules/arch.common.linux_sys.c.md#o_creat) macro in `arch/common/linux_sys.c`
+- [`O_NONBLOCK`](modules/arch.common.linux_sys.c.md#o_nonblock) macro in `arch/common/linux_sys.c`
+- [`O_RDWR`](modules/arch.common.linux_sys.c.md#o_rdwr) macro in `arch/common/linux_sys.c`
+- [`O_WRONLY`](modules/arch.common.linux_sys.c.md#o_wronly) macro in `arch/common/linux_sys.c`
 - [`off_lo`](modules/kernel.sched.c.md#off_lo) type_alias in `kernel/sched.c`
 - [`ok`](modules/tools.update_sources.py.md#gitresult-ok) property of `GitResult` in `tools.update_sources`
 - [`ok_message`](modules/tools.check_no_telemetry.py.md#config-ok_message) attribute of `Config` in `tools.check_no_telemetry`
+- [`on_bridge`](modules/tools.bx3d_render_bob.py.md#on_bridge) function in `tools.bx3d_render_bob`
 - [`once`](modules/kernel.vga_fx.c.md#once) function in `kernel/vga_fx.c`
 - [`ONCEILINGZ`](modules/progs.doomgeneric.p_local.h.md#onceilingz) macro in `progs/doomgeneric/p_local.h`
 - [`ONFLOORZ`](modules/progs.doomgeneric.p_local.h.md#onfloorz) macro in `progs/doomgeneric/p_local.h`
@@ -7157,10 +7588,13 @@
 - [`OP_SUB`](modules/progs.nuklear.cvm_emit.c.md#op_sub) macro in `progs/nuklear/cvm_emit.c`
 - [`OP_XOR`](modules/progs.nuklear.cvm_emit.c.md#op_xor) macro in `progs/nuklear/cvm_emit.c`
 - [`open`](modules/fs.vfs.c.md#open) function in `fs/vfs.c`
+- [`OPEN_CREATE`](modules/kernel.pledge.c.md#open_create) macro in `kernel/pledge.c`
+- [`OPEN_WRITE`](modules/kernel.pledge.c.md#open_write) macro in `kernel/pledge.c`
 - [`openbottom`](modules/progs.doomgeneric.p_local.h.md#openbottom) variable in `progs/doomgeneric/p_local.h`
 - [`openrange`](modules/progs.doomgeneric.p_local.h.md#openrange) variable in `progs/doomgeneric/p_local.h`
 - [`opentop`](modules/progs.doomgeneric.p_local.h.md#opentop) variable in `progs/doomgeneric/p_local.h`
 - [`opl_io_port`](modules/progs.doomgeneric.i_sound.c.md#opl_io_port) variable in `progs/doomgeneric/i_sound.c`
+- [`orb_sprite`](modules/tools.bx3d_render_trench.py.md#orb_sprite) function in `tools.bx3d_render_trench`
 - [`otherwise`](modules/headers.acpi.h.md#otherwise) function in `headers/acpi.h`
 - [`OUT`](modules/tools.gen_minifs.py.md#out) constant in `tools.gen_minifs`
 - [`OUT`](modules/tools.mkpak1.py.md#out) constant in `tools.mkpak1`
@@ -7168,11 +7602,14 @@
 - [`Outcome`](modules/tools.update_sources.py.md#outcome) class in `tools.update_sources`
 - [`outsw`](modules/headers.arch.x86.port_io.h.md#outsw) function in `headers/arch/x86/port_io.h`
 - [`outw`](modules/headers.arch.x86.port_io.h.md#outw) function in `headers/arch/x86/port_io.h`
+- [`OWN_AUDIT_ARCH`](modules/progs.port.portproc.c.md#own_audit_arch) macro in `progs/port/portproc.c`
+- [`OWN_AUDIT_ARCH`](modules/progs.port.portproc.c.md#own_audit_arch) macro in `progs/port/portproc.c`
 
 <a id="p"></a>
 
 ## P
 
+- [`P`](modules/tools.bx3d_render_bob.py.md#p) constant in `tools.bx3d_render_bob`
 - [`P1TEXT`](modules/progs.doomgeneric.d_englsh.h.md#p1text) macro in `progs/doomgeneric/d_englsh.h`
 - [`p256_ecdh`](modules/headers.tls.h.md#p256_ecdh) function in `headers/tls.h`
 - [`p256_ecdh`](modules/net.tls_crypto.c.md#p256_ecdh) function in `net/tls_crypto.c`
@@ -7210,6 +7647,7 @@
 - [`P_ArchiveThinkers`](modules/progs.doomgeneric.p_saveg.h.md#p_archivethinkers) function in `progs/doomgeneric/p_saveg.h`
 - [`P_ArchiveWorld`](modules/progs.doomgeneric.p_saveg.c.md#p_archiveworld) function in `progs/doomgeneric/p_saveg.c`
 - [`P_ArchiveWorld`](modules/progs.doomgeneric.p_saveg.h.md#p_archiveworld) function in `progs/doomgeneric/p_saveg.h`
+- [`P_AUDIO`](modules/kernel.pledge.c.md#p_audio) macro in `kernel/pledge.c`
 - [`P_BlockLinesIterator`](modules/progs.doomgeneric.p_maputl.c.md#p_blocklinesiterator) function in `progs/doomgeneric/p_maputl.c`
 - [`P_BlockThingsIterator`](modules/progs.doomgeneric.p_maputl.c.md#p_blockthingsiterator) function in `progs/doomgeneric/p_maputl.c`
 - [`P_BoxOnLineSide`](modules/progs.doomgeneric.p_local.h.md#p_boxonlineside) function in `progs/doomgeneric/p_local.h`
@@ -7226,15 +7664,21 @@
 - [`P_CheckMissileSpawn`](modules/progs.doomgeneric.p_mobj.c.md#p_checkmissilespawn) function in `progs/doomgeneric/p_mobj.c`
 - [`P_CheckPosition`](modules/progs.doomgeneric.p_map.c.md#p_checkposition) function in `progs/doomgeneric/p_map.c`
 - [`P_CheckSight`](modules/progs.doomgeneric.p_sight.c.md#p_checksight) function in `progs/doomgeneric/p_sight.c`
+- [`P_CHOWN`](modules/kernel.pledge.c.md#p_chown) macro in `kernel/pledge.c`
+- [`P_CPATH`](modules/kernel.pledge.c.md#p_cpath) macro in `kernel/pledge.c`
 - [`P_CrossBSPNode`](modules/progs.doomgeneric.p_sight.c.md#p_crossbspnode) function in `progs/doomgeneric/p_sight.c`
 - [`P_CrossSubsector`](modules/progs.doomgeneric.p_sight.c.md#p_crosssubsector) function in `progs/doomgeneric/p_sight.c`
 - [`P_DamageMobj`](modules/progs.doomgeneric.p_inter.c.md#p_damagemobj) function in `progs/doomgeneric/p_inter.c`
 - [`P_DamageMobj`](modules/progs.doomgeneric.p_local.h.md#p_damagemobj) function in `progs/doomgeneric/p_local.h`
 - [`P_DeathThink`](modules/progs.doomgeneric.p_user.c.md#p_deaththink) function in `progs/doomgeneric/p_user.c`
 - [`P_DivlineSide`](modules/progs.doomgeneric.p_sight.c.md#p_divlineside) function in `progs/doomgeneric/p_sight.c`
+- [`P_DNS`](modules/kernel.pledge.c.md#p_dns) macro in `kernel/pledge.c`
 - [`P_DropWeapon`](modules/progs.doomgeneric.p_local.h.md#p_dropweapon) function in `progs/doomgeneric/p_local.h`
 - [`P_DropWeapon`](modules/progs.doomgeneric.p_pspr.c.md#p_dropweapon) function in `progs/doomgeneric/p_pspr.c`
+- [`P_ERROR`](modules/kernel.pledge.c.md#p_error) macro in `kernel/pledge.c`
+- [`P_EXEC`](modules/kernel.pledge.c.md#p_exec) macro in `kernel/pledge.c`
 - [`P_ExplodeMissile`](modules/progs.doomgeneric.p_mobj.c.md#p_explodemissile) function in `progs/doomgeneric/p_mobj.c`
+- [`P_FATTR`](modules/kernel.pledge.c.md#p_fattr) macro in `kernel/pledge.c`
 - [`P_FindSlidingDoorType`](modules/progs.doomgeneric.p_doors.c.md#p_findslidingdoortype) function in `progs/doomgeneric/p_doors.c`
 - [`P_FireWeapon`](modules/progs.doomgeneric.p_pspr.c.md#p_fireweapon) function in `progs/doomgeneric/p_pspr.c`
 - [`P_GiveAmmo`](modules/progs.doomgeneric.p_inter.c.md#p_giveammo) function in `progs/doomgeneric/p_inter.c`
@@ -7246,6 +7690,8 @@
 - [`P_GroupLines`](modules/progs.doomgeneric.p_setup.c.md#p_grouplines) function in `progs/doomgeneric/p_setup.c`
 - [`P_GunShot`](modules/progs.doomgeneric.p_pspr.c.md#p_gunshot) function in `progs/doomgeneric/p_pspr.c`
 - [`P_HitSlideLine`](modules/progs.doomgeneric.p_map.c.md#p_hitslideline) function in `progs/doomgeneric/p_map.c`
+- [`P_ID`](modules/kernel.pledge.c.md#p_id) macro in `kernel/pledge.c`
+- [`P_INET`](modules/kernel.pledge.c.md#p_inet) macro in `kernel/pledge.c`
 - [`P_Init`](modules/progs.doomgeneric.p_setup.c.md#p_init) function in `progs/doomgeneric/p_setup.c`
 - [`P_Init`](modules/progs.doomgeneric.p_setup.h.md#p_init) function in `progs/doomgeneric/p_setup.h`
 - [`P_InitSlidingDoorFrames`](modules/progs.doomgeneric.p_doors.c.md#p_initslidingdoorframes) function in `progs/doomgeneric/p_doors.c`
@@ -7286,12 +7732,15 @@
 - [`P_NoiseAlert`](modules/progs.doomgeneric.p_enemy.c.md#p_noisealert) function in `progs/doomgeneric/p_enemy.c`
 - [`P_NoiseAlert`](modules/progs.doomgeneric.p_local.h.md#p_noisealert) function in `progs/doomgeneric/p_local.h`
 - [`P_PathTraverse`](modules/progs.doomgeneric.p_maputl.c.md#p_pathtraverse) function in `progs/doomgeneric/p_maputl.c`
+- [`P_PIDFD`](modules/progs.src.lxsys.c.md#p_pidfd) macro in `progs/src/lxsys.c`
 - [`P_PlayerThink`](modules/progs.doomgeneric.p_local.h.md#p_playerthink) function in `progs/doomgeneric/p_local.h`
 - [`P_PlayerThink`](modules/progs.doomgeneric.p_user.c.md#p_playerthink) function in `progs/doomgeneric/p_user.c`
 - [`P_PointOnDivlineSide`](modules/progs.doomgeneric.p_local.h.md#p_pointondivlineside) function in `progs/doomgeneric/p_local.h`
 - [`P_PointOnDivlineSide`](modules/progs.doomgeneric.p_maputl.c.md#p_pointondivlineside) function in `progs/doomgeneric/p_maputl.c`
 - [`P_PointOnLineSide`](modules/progs.doomgeneric.p_local.h.md#p_pointonlineside) function in `progs/doomgeneric/p_local.h`
 - [`P_PointOnLineSide`](modules/progs.doomgeneric.p_maputl.c.md#p_pointonlineside) function in `progs/doomgeneric/p_maputl.c`
+- [`P_PROC`](modules/kernel.pledge.c.md#p_proc) macro in `kernel/pledge.c`
+- [`P_PROT_EXEC`](modules/kernel.pledge.c.md#p_prot_exec) macro in `kernel/pledge.c`
 - [`__P_PSPR__`](modules/progs.doomgeneric.p_pspr.h.md#__p_pspr__) macro in `progs/doomgeneric/p_pspr.h`
 - [`P_RadiusAttack`](modules/progs.doomgeneric.p_local.h.md#p_radiusattack) function in `progs/doomgeneric/p_local.h`
 - [`P_RadiusAttack`](modules/progs.doomgeneric.p_map.c.md#p_radiusattack) function in `progs/doomgeneric/p_map.c`
@@ -7308,6 +7757,7 @@
 - [`P_RemoveThinker`](modules/progs.doomgeneric.p_tick.c.md#p_removethinker) function in `progs/doomgeneric/p_tick.c`
 - [`P_RespawnSpecials`](modules/progs.doomgeneric.p_local.h.md#p_respawnspecials) function in `progs/doomgeneric/p_local.h`
 - [`P_RespawnSpecials`](modules/progs.doomgeneric.p_mobj.c.md#p_respawnspecials) function in `progs/doomgeneric/p_mobj.c`
+- [`P_RPATH`](modules/kernel.pledge.c.md#p_rpath) macro in `kernel/pledge.c`
 - [`P_RunThinkers`](modules/progs.doomgeneric.p_tick.c.md#p_runthinkers) function in `progs/doomgeneric/p_tick.c`
 - [`__P_SAVEG__`](modules/progs.doomgeneric.p_saveg.h.md#__p_saveg__) macro in `progs/doomgeneric/p_saveg.h`
 - [`P_SaveGameFile`](modules/progs.doomgeneric.p_saveg.c.md#p_savegamefile) function in `progs/doomgeneric/p_saveg.c`
@@ -7323,6 +7773,7 @@
 - [`P_SetupPsprites`](modules/progs.doomgeneric.p_pspr.c.md#p_setuppsprites) function in `progs/doomgeneric/p_pspr.c`
 - [`P_SlideMove`](modules/progs.doomgeneric.p_local.h.md#p_slidemove) function in `progs/doomgeneric/p_local.h`
 - [`P_SlideMove`](modules/progs.doomgeneric.p_map.c.md#p_slidemove) function in `progs/doomgeneric/p_map.c`
+- [`P_SOCKET`](modules/headers.pledge_calls.h.md#p_socket) macro in `headers/pledge_calls.h`
 - [`P_SpawnBlood`](modules/progs.doomgeneric.p_local.h.md#p_spawnblood) function in `progs/doomgeneric/p_local.h`
 - [`P_SpawnBlood`](modules/progs.doomgeneric.p_mobj.c.md#p_spawnblood) function in `progs/doomgeneric/p_mobj.c`
 - [`P_SpawnDoorCloseIn30`](modules/progs.doomgeneric.p_doors.c.md#p_spawndoorclosein30) function in `progs/doomgeneric/p_doors.c`
@@ -7344,6 +7795,7 @@
 - [`P_SpawnPuff`](modules/progs.doomgeneric.p_mobj.c.md#p_spawnpuff) function in `progs/doomgeneric/p_mobj.c`
 - [`P_SpawnStrobeFlash`](modules/progs.doomgeneric.p_lights.c.md#p_spawnstrobeflash) function in `progs/doomgeneric/p_lights.c`
 - [`P_StartButton`](modules/progs.doomgeneric.p_switch.c.md#p_startbutton) function in `progs/doomgeneric/p_switch.c`
+- [`P_STDIO`](modules/kernel.pledge.c.md#p_stdio) macro in `kernel/pledge.c`
 - [`P_SubstNullMobj`](modules/progs.doomgeneric.p_local.h.md#p_substnullmobj) function in `progs/doomgeneric/p_local.h`
 - [`P_SubstNullMobj`](modules/progs.doomgeneric.p_mobj.c.md#p_substnullmobj) function in `progs/doomgeneric/p_mobj.c`
 - [`P_TeleportMove`](modules/progs.doomgeneric.p_map.c.md#p_teleportmove) function in `progs/doomgeneric/p_map.c`
@@ -7359,6 +7811,7 @@
 - [`P_TraverseIntercepts`](modules/progs.doomgeneric.p_maputl.c.md#p_traverseintercepts) function in `progs/doomgeneric/p_maputl.c`
 - [`P_TryMove`](modules/progs.doomgeneric.p_map.c.md#p_trymove) function in `progs/doomgeneric/p_map.c`
 - [`P_TryWalk`](modules/progs.doomgeneric.p_enemy.c.md#p_trywalk) function in `progs/doomgeneric/p_enemy.c`
+- [`P_TTY`](modules/kernel.pledge.c.md#p_tty) macro in `kernel/pledge.c`
 - [`P_UnArchivePlayers`](modules/progs.doomgeneric.p_saveg.c.md#p_unarchiveplayers) function in `progs/doomgeneric/p_saveg.c`
 - [`P_UnArchivePlayers`](modules/progs.doomgeneric.p_saveg.h.md#p_unarchiveplayers) function in `progs/doomgeneric/p_saveg.h`
 - [`P_UnArchiveSpecials`](modules/progs.doomgeneric.p_saveg.c.md#p_unarchivespecials) function in `progs/doomgeneric/p_saveg.c`
@@ -7367,17 +7820,23 @@
 - [`P_UnArchiveThinkers`](modules/progs.doomgeneric.p_saveg.h.md#p_unarchivethinkers) function in `progs/doomgeneric/p_saveg.h`
 - [`P_UnArchiveWorld`](modules/progs.doomgeneric.p_saveg.c.md#p_unarchiveworld) function in `progs/doomgeneric/p_saveg.c`
 - [`P_UnArchiveWorld`](modules/progs.doomgeneric.p_saveg.h.md#p_unarchiveworld) function in `progs/doomgeneric/p_saveg.h`
+- [`P_UNIX`](modules/kernel.pledge.c.md#p_unix) macro in `kernel/pledge.c`
 - [`P_UnsetThingPosition`](modules/progs.doomgeneric.p_local.h.md#p_unsetthingposition) function in `progs/doomgeneric/p_local.h`
 - [`P_UnsetThingPosition`](modules/progs.doomgeneric.p_maputl.c.md#p_unsetthingposition) function in `progs/doomgeneric/p_maputl.c`
+- [`P_UNVEIL`](modules/kernel.pledge.c.md#p_unveil) macro in `kernel/pledge.c`
 - [`P_UseLines`](modules/progs.doomgeneric.p_local.h.md#p_uselines) function in `progs/doomgeneric/p_local.h`
 - [`P_UseLines`](modules/progs.doomgeneric.p_map.c.md#p_uselines) function in `progs/doomgeneric/p_map.c`
 - [`P_UseSpecialLine`](modules/progs.doomgeneric.p_switch.c.md#p_usespecialline) function in `progs/doomgeneric/p_switch.c`
+- [`P_VIDEO`](modules/kernel.pledge.c.md#p_video) macro in `kernel/pledge.c`
+- [`P_WPATH`](modules/kernel.pledge.c.md#p_wpath) macro in `kernel/pledge.c`
 - [`P_WriteSaveGameEOF`](modules/progs.doomgeneric.p_saveg.c.md#p_writesavegameeof) function in `progs/doomgeneric/p_saveg.c`
 - [`P_WriteSaveGameEOF`](modules/progs.doomgeneric.p_saveg.h.md#p_writesavegameeof) function in `progs/doomgeneric/p_saveg.h`
 - [`P_WriteSaveGameHeader`](modules/progs.doomgeneric.p_saveg.c.md#p_writesavegameheader) function in `progs/doomgeneric/p_saveg.c`
 - [`P_WriteSaveGameHeader`](modules/progs.doomgeneric.p_saveg.h.md#p_writesavegameheader) function in `progs/doomgeneric/p_saveg.h`
 - [`P_XYMovement`](modules/progs.doomgeneric.p_mobj.c.md#p_xymovement) function in `progs/doomgeneric/p_mobj.c`
 - [`P_ZMovement`](modules/progs.doomgeneric.p_mobj.c.md#p_zmovement) function in `progs/doomgeneric/p_mobj.c`
+- [`pack_cfg`](modules/tools.bx3d_tilegen.py.md#tilegenconfig-pack_cfg) property of `TileGenConfig` in `tools.bx3d_tilegen`
+- [`pack_glyphs`](modules/tools.bx3d_pack.py.md#pack_glyphs) function in `tools.bx3d_pack`
 - [`pack_name`](modules/tools.mkramdisk.py.md#pack_name) function in `tools.mkramdisk`
 - [`PACKAGE`](modules/progs.doomgeneric.config.h.md#package) macro in `progs/doomgeneric/config.h`
 - [`PACKAGE_NAME`](modules/progs.doomgeneric.config.h.md#package_name) macro in `progs/doomgeneric/config.h`
@@ -7389,7 +7848,8 @@
 - [`PACKEDATTR`](modules/progs.doomgeneric.doomtype.h.md#packedattr) macro in `progs/doomgeneric/doomtype.h`
 - [`pad_tex`](modules/tools.doom_pwad.py.md#pad_tex) function in `tools.doom_pwad`
 - [`pad_to`](modules/tools.sign_elf.py.md#pad_to) function in `tools.sign_elf`
-- [`PAGE`](modules/progs.arm64.a64test.c.md#page) macro in `progs/arm64/a64test.c`
+- [`PAGE`](modules/progs.port.porttest.c.md#page) macro in `progs/port/porttest.c`
+- [`PAGE`](modules/progs.src.bsdsec.c.md#page) macro in `progs/src/bsdsec.c`
 - [`pagename`](modules/progs.doomgeneric.g_game.c.md#pagename) variable in `progs/doomgeneric/g_game.c`
 - [`PAINT_DEFAULT_PATH`](modules/progs.paint.paint.c.md#paint_default_path) macro in `progs/paint/paint.c`
 - [`PAINT_FILE_BTN_W`](modules/progs.paint.paint.c.md#paint_file_btn_w) macro in `progs/paint/paint.c`
@@ -7415,7 +7875,10 @@
 - [`PAINT_UI_MEMORY`](modules/progs.paint.paint.c.md#paint_ui_memory) macro in `progs/paint/paint.c`
 - [`PAINT_W`](modules/progs.paint.paint.c.md#paint_w) macro in `progs/paint/paint.c`
 - [`painted`](modules/headers.vga_fb.h.md#painted) function in `headers/vga_fb.h`
+- [`PALETTE`](modules/tools.bx3d_render_bob.py.md#palette) constant in `tools.bx3d_render_bob`
+- [`PALETTE`](modules/tools.bx3d_tilegen.py.md#palette) constant in `tools.bx3d_tilegen`
 - [`PALETTE`](modules/tools.gen_icons.py.md#palette) constant in `tools.gen_icons`
+- [`palette_colors`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-palette_colors) attribute of `BX3DPackConfig` in `tools.bx3d_pack`
 - [`panic_backtrace`](modules/headers.panic.h.md#panic_backtrace) function in `headers/panic.h`
 - [`PANIC_BT_MAX`](modules/headers.panic.h.md#panic_bt_max) macro in `headers/panic.h`
 - [`PANIC_HEX_MAX_DIGITS`](modules/headers.panic.h.md#panic_hex_max_digits) macro in `headers/panic.h`
@@ -7438,8 +7901,10 @@
 - [`parse_ld_stubs`](modules/tools.check_abi_numbers.py.md#parse_ld_stubs) function in `tools.check_abi_numbers`
 - [`parse_mutations`](modules/tools.check_mutant_anchors.py.md#parse_mutations) function in `tools.check_mutant_anchors`
 - [`parse_overrides`](modules/tools.update_sources.py.md#parse_overrides) function in `tools.update_sources`
+- [`parse_pack`](modules/tools.bx3d_tilegen.py.md#parse_pack) function in `tools.bx3d_tilegen`
 - [`parse_phdrs`](modules/tools.sign_elf.py.md#parse_phdrs) function in `tools.sign_elf`
 - [`parse_response`](modules/progs.micropython.variants.minios.lib.mip.py.md#parse_response) function in `progs.micropython.variants.minios.lib.mip`
+- [`parse_trace`](modules/tools.syscall_gap.py.md#parse_trace) function in `tools.syscall_gap`
 - [`parse_url`](modules/progs.micropython.variants.minios.lib.mip.py.md#parse_url) function in `progs.micropython.variants.minios.lib.mip`
 - [`ParseResult`](modules/progs.lisp.lisp.c.md#parseresult) struct in `progs/lisp/lisp.c`
 - [`PAT_ENTRY1_SHIFT`](modules/headers.arch.x86.boot.bootdefs.h.md#pat_entry1_shift) macro in `headers/arch/x86/boot/bootdefs.h`
@@ -7539,7 +8004,7 @@
 - [`PCI_RESET_SOFT`](modules/kernel.acpi_hw.c.md#pci_reset_soft) macro in `kernel/acpi_hw.c`
 - [`PCI_SUBCLASS_PCI_BRIDGE`](modules/headers.drivers.pci.h.md#pci_subclass_pci_bridge) macro in `headers/drivers/pci.h`
 - [`PCI_SUBCLASS_XHCI`](modules/headers.drivers.pci.h.md#pci_subclass_xhci) macro in `headers/drivers/pci.h`
-- [`pcm2_active`](modules/arch.arm64.absent.c.md#pcm2_active) function in `arch/arm64/absent.c`
+- [`pcm2_active`](modules/arch.common.absent.c.md#pcm2_active) function in `arch/common/absent.c`
 - [`pcm2_active`](modules/drivers.pcm2.c.md#pcm2_active) function in `drivers/pcm2.c`
 - [`pcm2_active`](modules/headers.pcm2.h.md#pcm2_active) function in `headers/pcm2.h`
 - [`PCM2_BASE_PORT`](modules/drivers.pcm2.c.md#pcm2_base_port) macro in `drivers/pcm2.c`
@@ -7551,7 +8016,7 @@
 - [`PCM2_CMD_SET_FREQ`](modules/drivers.pcm2.c.md#pcm2_cmd_set_freq) macro in `drivers/pcm2.c`
 - [`PCM2_CMD_SPK_ON`](modules/drivers.pcm2.c.md#pcm2_cmd_spk_on) macro in `drivers/pcm2.c`
 - [`PCM2_CMD_STOP_NOW`](modules/drivers.pcm2.c.md#pcm2_cmd_stop_now) macro in `drivers/pcm2.c`
-- [`pcm2_counters`](modules/arch.arm64.absent.c.md#pcm2_counters) function in `arch/arm64/absent.c`
+- [`pcm2_counters`](modules/arch.common.absent.c.md#pcm2_counters) function in `arch/common/absent.c`
 - [`pcm2_counters`](modules/drivers.pcm2.c.md#pcm2_counters) function in `drivers/pcm2.c`
 - [`pcm2_counters`](modules/headers.pcm2.h.md#pcm2_counters) function in `headers/pcm2.h`
 - [`pcm2_counters_t`](modules/headers.pcm2.h.md#pcm2_counters_t) struct in `headers/pcm2.h`
@@ -7603,26 +8068,39 @@
 - [`pcm_ring_write`](modules/headers.pcm_ring.h.md#pcm_ring_write) function in `headers/pcm_ring.h`
 - [`pcspk_channel_t`](modules/progs.doomgeneric.i_minios_sound.c.md#pcspk_channel_t) struct in `progs/doomgeneric/i_minios_sound.c`
 - [`PCSPK_CHANNELS`](modules/progs.doomgeneric.i_minios_sound.c.md#pcspk_channels) macro in `progs/doomgeneric/i_minios_sound.c`
-- [`pcspk_get_volume`](modules/arch.arm64.absent.c.md#pcspk_get_volume) function in `arch/arm64/absent.c`
+- [`pcspk_get_volume`](modules/arch.common.absent.c.md#pcspk_get_volume) function in `arch/common/absent.c`
 - [`pcspk_get_volume`](modules/drivers.pcspk.c.md#pcspk_get_volume) function in `drivers/pcspk.c`
 - [`pcspk_get_volume`](modules/headers.kernel.h.md#pcspk_get_volume) function in `headers/kernel.h`
 - [`pcspk_get_volume`](modules/headers.pcspk.h.md#pcspk_get_volume) function in `headers/pcspk.h`
+- [`pcspk_init`](modules/arch.common.absent.c.md#pcspk_init) function in `arch/common/absent.c`
 - [`pcspk_init`](modules/drivers.pcspk.c.md#pcspk_init) function in `drivers/pcspk.c`
 - [`pcspk_init`](modules/headers.kernel.h.md#pcspk_init) function in `headers/kernel.h`
 - [`pcspk_init`](modules/headers.pcspk.h.md#pcspk_init) function in `headers/pcspk.h`
+- [`pcspk_init`](modules/kernel.cvm_host.c.md#pcspk_init) function in `kernel/cvm_host.c`
 - [`PCSPK_MAX_FREQ`](modules/drivers.pcspk.c.md#pcspk_max_freq) macro in `drivers/pcspk.c`
 - [`PCSPK_MIN_FREQ`](modules/drivers.pcspk.c.md#pcspk_min_freq) macro in `drivers/pcspk.c`
+- [`pcspk_off`](modules/arch.common.absent.c.md#pcspk_off) function in `arch/common/absent.c`
 - [`pcspk_off`](modules/drivers.pcspk.c.md#pcspk_off) function in `drivers/pcspk.c`
 - [`pcspk_off`](modules/headers.kernel.h.md#pcspk_off) function in `headers/kernel.h`
 - [`pcspk_off`](modules/headers.pcspk.h.md#pcspk_off) function in `headers/pcspk.h`
-- [`pcspk_set_volume`](modules/arch.arm64.absent.c.md#pcspk_set_volume) function in `arch/arm64/absent.c`
+- [`pcspk_release`](modules/arch.common.absent.c.md#pcspk_release) function in `arch/common/absent.c`
+- [`pcspk_release`](modules/drivers.pcspk.c.md#pcspk_release) function in `drivers/pcspk.c`
+- [`pcspk_release`](modules/headers.kernel.h.md#pcspk_release) function in `headers/kernel.h`
+- [`pcspk_release`](modules/headers.pcspk.h.md#pcspk_release) function in `headers/pcspk.h`
+- [`pcspk_set_owner`](modules/arch.common.absent.c.md#pcspk_set_owner) function in `arch/common/absent.c`
+- [`pcspk_set_owner`](modules/drivers.pcspk.c.md#pcspk_set_owner) function in `drivers/pcspk.c`
+- [`pcspk_set_owner`](modules/headers.kernel.h.md#pcspk_set_owner) function in `headers/kernel.h`
+- [`pcspk_set_owner`](modules/headers.pcspk.h.md#pcspk_set_owner) function in `headers/pcspk.h`
+- [`pcspk_set_volume`](modules/arch.common.absent.c.md#pcspk_set_volume) function in `arch/common/absent.c`
 - [`pcspk_set_volume`](modules/drivers.pcspk.c.md#pcspk_set_volume) function in `drivers/pcspk.c`
 - [`pcspk_set_volume`](modules/headers.kernel.h.md#pcspk_set_volume) function in `headers/kernel.h`
 - [`pcspk_set_volume`](modules/headers.pcspk.h.md#pcspk_set_volume) function in `headers/pcspk.h`
 - [`PCSPK_TICK_MS`](modules/progs.doomgeneric.i_minios_sound.c.md#pcspk_tick_ms) macro in `progs/doomgeneric/i_minios_sound.c`
+- [`pcspk_tone`](modules/arch.common.absent.c.md#pcspk_tone) function in `arch/common/absent.c`
 - [`pcspk_tone`](modules/drivers.pcspk.c.md#pcspk_tone) function in `drivers/pcspk.c`
 - [`pcspk_tone`](modules/headers.kernel.h.md#pcspk_tone) function in `headers/kernel.h`
 - [`pcspk_tone`](modules/headers.pcspk.h.md#pcspk_tone) function in `headers/pcspk.h`
+- [`pcspk_tone`](modules/kernel.cvm_host.c.md#pcspk_tone) function in `kernel/cvm_host.c`
 - [`PCSPK_VOL_DEFAULT`](modules/headers.pcspk.h.md#pcspk_vol_default) macro in `headers/pcspk.h`
 - [`PCSPK_VOL_MAX`](modules/headers.pcspk.h.md#pcspk_vol_max) macro in `headers/pcspk.h`
 - [`PCSPK_VOL_MIN`](modules/headers.pcspk.h.md#pcspk_vol_min) macro in `headers/pcspk.h`
@@ -7632,6 +8110,7 @@
 - [`PD_REDO`](modules/progs.doomgeneric.d_englsh.h.md#pd_redo) macro in `progs/doomgeneric/d_englsh.h`
 - [`PD_YELLOWK`](modules/progs.doomgeneric.d_englsh.h.md#pd_yellowk) macro in `progs/doomgeneric/d_englsh.h`
 - [`PD_YELLOWO`](modules/progs.doomgeneric.d_englsh.h.md#pd_yellowo) macro in `progs/doomgeneric/d_englsh.h`
+- [`PEN`](modules/tools.bx3d_render_bob.py.md#pen) constant in `tools.bx3d_render_bob`
 - [`pending`](modules/drivers.sb16.c.md#pending) function in `drivers/sb16.c`
 - [`PER_INDIRECT`](modules/tools.minifs_saves.py.md#per_indirect) constant in `tools.minifs_saves`
 - [`PER_PROD`](modules/progs.src.thdemo.c.md#per_prod) macro in `progs/src/thdemo.c`
@@ -7651,6 +8130,7 @@
 - [`PERSIST_SUFFIXES`](modules/tools.minifs_saves.py.md#persist_suffixes) constant in `tools.minifs_saves`
 - [`pf_clipboard_available`](modules/progs.freedomui.platform_minios.c.md#pf_clipboard_available) function in `progs/freedomui/platform_minios.c`
 - [`pf_clipboard_get_text`](modules/progs.freedomui.platform_minios.c.md#pf_clipboard_get_text) function in `progs/freedomui/platform_minios.c`
+- [`pf_clipboard_set_png`](modules/progs.freedomui.platform_minios.c.md#pf_clipboard_set_png) function in `progs/freedomui/platform_minios.c`
 - [`pf_clipboard_set_text`](modules/progs.freedomui.platform_minios.c.md#pf_clipboard_set_text) function in `progs/freedomui/platform_minios.c`
 - [`pf_display`](modules/progs.freedomui.platform_minios.c.md#pf_display) struct in `progs/freedomui/platform_minios.c`
 - [`pf_display_close`](modules/progs.freedomui.platform_minios.c.md#pf_display_close) function in `progs/freedomui/platform_minios.c`
@@ -7659,8 +8139,8 @@
 - [`pf_display_open`](modules/progs.freedomui.platform_minios.c.md#pf_display_open) function in `progs/freedomui/platform_minios.c`
 - [`pf_display_set_cursor`](modules/progs.freedomui.platform_minios.c.md#pf_display_set_cursor) function in `progs/freedomui/platform_minios.c`
 - [`pf_display_wait`](modules/progs.freedomui.platform_minios.c.md#pf_display_wait) function in `progs/freedomui/platform_minios.c`
-- [`PF_R`](modules/arch.arm64.user.c.md#pf_r) macro in `arch/arm64/user.c`
-- [`PF_W`](modules/arch.arm64.user.c.md#pf_w) macro in `arch/arm64/user.c`
+- [`PF_R`](modules/arch.common.user.c.md#pf_r) macro in `arch/common/user.c`
+- [`PF_W`](modules/arch.common.user.c.md#pf_w) macro in `arch/common/user.c`
 - [`pf_window`](modules/progs.freedomui.platform_minios.c.md#pf_window) struct in `progs/freedomui/platform_minios.c`
 - [`pf_window_begin_move`](modules/progs.freedomui.platform_minios.c.md#pf_window_begin_move) function in `progs/freedomui/platform_minios.c`
 - [`pf_window_begin_resize`](modules/progs.freedomui.platform_minios.c.md#pf_window_begin_resize) function in `progs/freedomui/platform_minios.c`
@@ -7673,7 +8153,7 @@
 - [`pf_window_set_maximized`](modules/progs.freedomui.platform_minios.c.md#pf_window_set_maximized) function in `progs/freedomui/platform_minios.c`
 - [`pf_window_set_title`](modules/progs.freedomui.platform_minios.c.md#pf_window_set_title) function in `progs/freedomui/platform_minios.c`
 - [`pf_window_surface`](modules/progs.freedomui.platform_minios.c.md#pf_window_surface) function in `progs/freedomui/platform_minios.c`
-- [`PF_X`](modules/arch.arm64.user.c.md#pf_x) macro in `arch/arm64/user.c`
+- [`PF_X`](modules/arch.common.user.c.md#pf_x) macro in `arch/common/user.c`
 - [`PF_X`](modules/kernel.loader.c.md#pf_x) macro in `kernel/loader.c`
 - [`phdr_size`](modules/tools.sign_elf.py.md#config-phdr_size) attribute of `Config` in `tools.sign_elf`
 - [`PHUSTR_1`](modules/progs.doomgeneric.d_englsh.h.md#phustr_1) macro in `progs/doomgeneric/d_englsh.h`
@@ -7719,7 +8199,7 @@
 - [`PIANO_OCTAVES`](modules/progs.piano.piano.c.md#piano_octaves) macro in `progs/piano/piano.c`
 - [`pic_t`](modules/progs.doomgeneric.d_textur.h.md#pic_t) struct in `progs/doomgeneric/d_textur.h`
 - [`PIDFILE`](modules/tools.minios_cli.py.md#pidfile) constant in `tools.minios_cli`
-- [`PIE_BASE`](modules/arch.arm64.user.c.md#pie_base) macro in `arch/arm64/user.c`
+- [`PIE_BASE`](modules/arch.common.user.c.md#pie_base) macro in `arch/common/user.c`
 - [`piece_size_ready`](modules/arch.x86.boot.stage2.S.md#piece_size_ready) function in `arch/x86/boot/stage2.S`
 - [`Pig`](modules/progs.minicraft.minicraft.c.md#pig) struct in `progs/minicraft/minicraft.c`
 - [`PIN_DIAM`](modules/progs.nuklear.node_editor.c.md#pin_diam) macro in `progs/nuklear/node_editor.c`
@@ -7758,14 +8238,15 @@
 - [`PIT_RadiusAttack`](modules/progs.doomgeneric.p_map.c.md#pit_radiusattack) function in `progs/doomgeneric/p_map.c`
 - [`PIT_StompThing`](modules/progs.doomgeneric.p_map.c.md#pit_stompthing) function in `progs/doomgeneric/p_map.c`
 - [`PIT_VileCheck`](modules/progs.doomgeneric.p_enemy.c.md#pit_vilecheck) function in `progs/doomgeneric/p_enemy.c`
+- [`PIXEL_ASPECT`](modules/tools.bx3d_render_ride.py.md#pixel_aspect) constant in `tools.bx3d_render_ride`
 - [`pixel_oob`](modules/tools.minios_hyper.py.md#hyperchecks-pixel_oob) method of `HyperChecks` in `tools.minios_hyper`
 - [`pixels`](modules/headers.vga_fb.h.md#pixels) function in `headers/vga_fb.h`
 - [`plain_acq`](modules/tools.check_spin_discipline.py.md#config-plain_acq) attribute of `Config` in `tools.check_spin_discipline`
 - [`plain_rel`](modules/tools.check_spin_discipline.py.md#config-plain_rel) attribute of `Config` in `tools.check_spin_discipline`
-- [`platform_poweroff`](modules/arch.arm64.platform.c.md#platform_poweroff) function in `arch/arm64/platform.c`
+- [`platform_poweroff`](modules/arch.common.clock.c.md#platform_poweroff) function in `arch/common/clock.c`
 - [`platform_poweroff`](modules/headers.acpi_hw.h.md#platform_poweroff) function in `headers/acpi_hw.h`
 - [`platform_poweroff`](modules/kernel.acpi_hw.c.md#platform_poweroff) function in `kernel/acpi_hw.c`
-- [`platform_reboot`](modules/arch.arm64.platform.c.md#platform_reboot) function in `arch/arm64/platform.c`
+- [`platform_reboot`](modules/arch.common.clock.c.md#platform_reboot) function in `arch/common/clock.c`
 - [`platform_reboot`](modules/headers.acpi_hw.h.md#platform_reboot) function in `headers/acpi_hw.h`
 - [`platform_reboot`](modules/kernel.acpi_hw.c.md#platform_reboot) function in `kernel/acpi_hw.c`
 - [`player_angle`](modules/tools.doom_pwad.py.md#doompwadconfig-player_angle) attribute of `DoomPwadConfig` in `tools.doom_pwad`
@@ -7775,7 +8256,24 @@
 - [`PLAYERRADIUS`](modules/progs.doomgeneric.p_local.h.md#playerradius) macro in `progs/doomgeneric/p_local.h`
 - [`players`](modules/progs.doomgeneric.doomstat.h.md#players) variable in `progs/doomgeneric/doomstat.h`
 - [`playerstarts`](modules/progs.doomgeneric.doomstat.h.md#playerstarts) variable in `progs/doomgeneric/doomstat.h`
+- [`pledge`](modules/progs.bsdsec.h.md#pledge) function in `progs/bsdsec.h`
+- [`pledge_active`](modules/headers.pledge.h.md#pledge_active) function in `headers/pledge.h`
+- [`pledge_active`](modules/kernel.pledge.c.md#pledge_active) function in `kernel/pledge.c`
+- [`PLEDGE_ALWAYS`](modules/kernel.pledge.c.md#pledge_always) macro in `kernel/pledge.c`
+- [`pledge_call_t`](modules/headers.pledge_calls.h.md#pledge_call_t) struct in `headers/pledge_calls.h`
+- [`pledge_check`](modules/headers.pledge.h.md#pledge_check) function in `headers/pledge.h`
+- [`pledge_check`](modules/kernel.pledge.c.md#pledge_check) function in `kernel/pledge.c`
+- [`pledge_exec`](modules/headers.pledge.h.md#pledge_exec) function in `headers/pledge.h`
+- [`pledge_exec`](modules/kernel.pledge.c.md#pledge_exec) function in `kernel/pledge.c`
+- [`pledge_inherit`](modules/headers.pledge.h.md#pledge_inherit) function in `headers/pledge.h`
+- [`pledge_inherit`](modules/kernel.pledge.c.md#pledge_inherit) function in `kernel/pledge.c`
+- [`PLEDGE_KILL_EXIT`](modules/kernel.pledge.c.md#pledge_kill_exit) macro in `kernel/pledge.c`
+- [`pledge_release`](modules/headers.pledge.h.md#pledge_release) function in `headers/pledge.h`
+- [`pledge_release`](modules/kernel.pledge.c.md#pledge_release) function in `kernel/pledge.c`
+- [`pledge_state_t`](modules/kernel.pledge.c.md#pledge_state_t) struct in `kernel/pledge.c`
+- [`PLEDGE_STRING_MAX`](modules/headers.pledge.h.md#pledge_string_max) macro in `headers/pledge.h`
 - [`png_screenshots`](modules/progs.doomgeneric.v_video.c.md#png_screenshots) variable in `progs/doomgeneric/v_video.c`
+- [`pod_sprite`](modules/tools.bx3d_render_trench.py.md#pod_sprite) function in `tools.bx3d_render_trench`
 - [`point`](modules/kernel.sched.c.md#point) function in `kernel/sched.c`
 - [`point_t`](modules/progs.doomgeneric.wi_stuff.c.md#point_t) struct in `progs/doomgeneric/wi_stuff.c`
 - [`pointer`](modules/kernel.pty.c.md#pointer) function in `kernel/pty.c`
@@ -7784,11 +8282,285 @@
 - [`points_equal`](modules/tools.sign_elf.py.md#points_equal) function in `tools.sign_elf`
 - [`POLICY_FILE`](modules/tools.check_complexity.py.md#policy_file) constant in `tools.check_complexity`
 - [`policy_key`](modules/tools.check_provenance.py.md#config-policy_key) attribute of `Config` in `tools.check_provenance`
-- [`POLL_IN`](modules/arch.arm64.linux_sys.c.md#poll_in) macro in `arch/arm64/linux_sys.c`
-- [`POLL_MAX`](modules/arch.arm64.linux_sys.c.md#poll_max) macro in `arch/arm64/linux_sys.c`
-- [`POLL_NVAL`](modules/arch.arm64.linux_sys.c.md#poll_nval) macro in `arch/arm64/linux_sys.c`
-- [`POLL_OUT`](modules/arch.arm64.linux_sys.c.md#poll_out) macro in `arch/arm64/linux_sys.c`
+- [`POLL_IN`](modules/arch.common.linux_sys.c.md#poll_in) macro in `arch/common/linux_sys.c`
+- [`POLL_MAX`](modules/arch.common.linux_sys.c.md#poll_max) macro in `arch/common/linux_sys.c`
+- [`POLL_NVAL`](modules/arch.common.linux_sys.c.md#poll_nval) macro in `arch/common/linux_sys.c`
+- [`POLL_OUT`](modules/arch.common.linux_sys.c.md#poll_out) macro in `arch/common/linux_sys.c`
 - [`polling`](modules/net.net.c.md#polling) function in `net/net.c`
+- [`poly`](modules/tools.bx3d_render_trench.py.md#spriteart-poly) method of `SpriteArt` in `tools.bx3d_render_trench`
+- [`POND`](modules/tools.bx3d_render_bob.py.md#pond) constant in `tools.bx3d_render_bob`
+- [`PORT_ALIAS_GB`](modules/headers.arch.riscv64.machine.h.md#port_alias_gb) macro in `headers/arch/riscv64/machine.h`
+- [`port_alive`](modules/arch.common.task.c.md#port_alive) function in `arch/common/task.c`
+- [`port_alive`](modules/arch.common.task.h.md#port_alive) function in `arch/common/task.h`
+- [`PORT_ARGS`](modules/headers.arch.arm64.machine.h.md#port_args) macro in `headers/arch/arm64/machine.h`
+- [`PORT_ARGS`](modules/headers.arch.riscv64.machine.h.md#port_args) macro in `headers/arch/riscv64/machine.h`
+- [`PORT_AT_EACCESS`](modules/arch.common.linux_sys.c.md#port_at_eaccess) macro in `arch/common/linux_sys.c`
+- [`PORT_AT_SYMLINK_NOFOLLOW`](modules/arch.common.linux_sys.c.md#port_at_symlink_nofollow) macro in `arch/common/linux_sys.c`
+- [`port_check_interrupt`](modules/arch.common.task.c.md#port_check_interrupt) function in `arch/common/task.c`
+- [`port_check_interrupt`](modules/arch.common.user.h.md#port_check_interrupt) function in `arch/common/user.h`
+- [`port_clear_tid`](modules/arch.common.clone.c.md#port_clear_tid) function in `arch/common/clone.c`
+- [`port_clear_tid`](modules/arch.common.user.h.md#port_clear_tid) function in `arch/common/user.h`
+- [`port_clone`](modules/arch.common.clone.c.md#port_clone) function in `arch/common/clone.c`
+- [`port_clone`](modules/arch.common.user.h.md#port_clone) function in `arch/common/user.h`
+- [`port_code_clean`](modules/headers.arch.arm64.machine.h.md#port_code_clean) function in `headers/arch/arm64/machine.h`
+- [`port_code_clean`](modules/headers.arch.riscv64.machine.h.md#port_code_clean) function in `headers/arch/riscv64/machine.h`
+- [`port_code_sync`](modules/headers.arch.arm64.machine.h.md#port_code_sync) function in `headers/arch/arm64/machine.h`
+- [`port_code_sync`](modules/headers.arch.riscv64.machine.h.md#port_code_sync) function in `headers/arch/riscv64/machine.h`
+- [`port_cpu_random`](modules/headers.arch.arm64.machine.h.md#port_cpu_random) function in `headers/arch/arm64/machine.h`
+- [`port_cpu_random`](modules/headers.arch.riscv64.machine.h.md#port_cpu_random) function in `headers/arch/riscv64/machine.h`
+- [`port_cpu_random_present`](modules/headers.arch.arm64.machine.h.md#port_cpu_random_present) function in `headers/arch/arm64/machine.h`
+- [`port_cpu_random_present`](modules/headers.arch.riscv64.machine.h.md#port_cpu_random_present) function in `headers/arch/riscv64/machine.h`
+- [`port_cwd_changed`](modules/arch.common.task.c.md#port_cwd_changed) function in `arch/common/task.c`
+- [`port_cwd_changed`](modules/arch.common.user.h.md#port_cwd_changed) function in `arch/common/user.h`
+- [`port_desktop_turn`](modules/arch.common.task.c.md#port_desktop_turn) function in `arch/common/task.c`
+- [`port_desktop_turn`](modules/arch.common.user.h.md#port_desktop_turn) function in `arch/common/user.h`
+- [`port_display_init`](modules/arch.common.devices.c.md#port_display_init) function in `arch/common/devices.c`
+- [`port_display_init`](modules/arch.common.port.h.md#port_display_init) function in `arch/common/port.h`
+- [`PORT_EM_MACHINE`](modules/headers.arch.arm64.machine.h.md#port_em_machine) macro in `headers/arch/arm64/machine.h`
+- [`PORT_EM_MACHINE`](modules/headers.arch.riscv64.machine.h.md#port_em_machine) macro in `headers/arch/riscv64/machine.h`
+- [`port_end_group`](modules/arch.common.task.c.md#port_end_group) function in `arch/common/task.c`
+- [`port_end_group`](modules/arch.common.task.h.md#port_end_group) function in `arch/common/task.h`
+- [`port_entropy`](modules/arch.common.devices.c.md#port_entropy) function in `arch/common/devices.c`
+- [`port_entropy`](modules/arch.common.port.h.md#port_entropy) function in `arch/common/port.h`
+- [`port_exe_path`](modules/arch.common.clone.c.md#port_exe_path) function in `arch/common/clone.c`
+- [`port_exe_path`](modules/arch.common.user.h.md#port_exe_path) function in `arch/common/user.h`
+- [`port_exec`](modules/arch.common.clone.c.md#port_exec) function in `arch/common/clone.c`
+- [`port_exec`](modules/arch.common.user.h.md#port_exec) function in `arch/common/user.h`
+- [`port_fault`](modules/arch.arm64.platform.c.md#port_fault) function in `arch/arm64/platform.c`
+- [`port_fdt`](modules/arch.common.port.h.md#port_fdt) variable in `arch/common/port.h`
+- [`port_files_drop`](modules/arch.common.linux_sys.c.md#port_files_drop) function in `arch/common/linux_sys.c`
+- [`port_files_drop`](modules/arch.common.user.h.md#port_files_drop) function in `arch/common/user.h`
+- [`port_files_exec`](modules/arch.common.linux_sys.c.md#port_files_exec) function in `arch/common/linux_sys.c`
+- [`port_files_exec`](modules/arch.common.user.h.md#port_files_exec) function in `arch/common/user.h`
+- [`port_files_fork`](modules/arch.common.linux_sys.c.md#port_files_fork) function in `arch/common/linux_sys.c`
+- [`port_files_fork`](modules/arch.common.user.h.md#port_files_fork) function in `arch/common/user.h`
+- [`port_files_new`](modules/arch.common.linux_sys.c.md#port_files_new) function in `arch/common/linux_sys.c`
+- [`port_files_new`](modules/arch.common.user.h.md#port_files_new) function in `arch/common/user.h`
+- [`port_files_share`](modules/arch.common.linux_sys.c.md#port_files_share) function in `arch/common/linux_sys.c`
+- [`port_files_share`](modules/arch.common.user.h.md#port_files_share) function in `arch/common/user.h`
+- [`port_firmware_stop`](modules/arch.arm64.platform.c.md#port_firmware_stop) function in `arch/arm64/platform.c`
+- [`port_firmware_stop`](modules/arch.common.port.h.md#port_firmware_stop) function in `arch/common/port.h`
+- [`port_firmware_stop`](modules/arch.riscv64.platform.c.md#port_firmware_stop) function in `arch/riscv64/platform.c`
+- [`PORT_FRAME_SP`](modules/headers.arch.riscv64.machine.h.md#port_frame_sp) macro in `headers/arch/riscv64/machine.h`
+- [`port_frame_t`](modules/headers.arch.arm64.machine.h.md#port_frame_t) struct in `headers/arch/arm64/machine.h`
+- [`port_frame_t`](modules/headers.arch.riscv64.machine.h.md#port_frame_t) struct in `headers/arch/riscv64/machine.h`
+- [`PORT_FRAME_TP`](modules/headers.arch.riscv64.machine.h.md#port_frame_tp) macro in `headers/arch/riscv64/machine.h`
+- [`port_futex`](modules/arch.common.clone.c.md#port_futex) function in `arch/common/clone.c`
+- [`port_futex`](modules/arch.common.user.h.md#port_futex) function in `arch/common/user.h`
+- [`port_futex_wake`](modules/arch.common.task.c.md#port_futex_wake) function in `arch/common/task.c`
+- [`port_futex_wake`](modules/arch.common.task.h.md#port_futex_wake) function in `arch/common/task.h`
+- [`port_graphics_claim`](modules/arch.common.task.c.md#port_graphics_claim) function in `arch/common/task.c`
+- [`port_graphics_claim`](modules/arch.common.user.h.md#port_graphics_claim) function in `arch/common/user.h`
+- [`port_graphics_mine`](modules/arch.common.task.c.md#port_graphics_mine) function in `arch/common/task.c`
+- [`port_graphics_release`](modules/arch.common.task.c.md#port_graphics_release) function in `arch/common/task.c`
+- [`port_graphics_release`](modules/arch.common.user.h.md#port_graphics_release) function in `arch/common/user.h`
+- [`port_group_others`](modules/arch.common.task.c.md#port_group_others) function in `arch/common/task.c`
+- [`port_group_others`](modules/arch.common.task.h.md#port_group_others) function in `arch/common/task.h`
+- [`port_group_pid`](modules/arch.common.clone.c.md#port_group_pid) function in `arch/common/clone.c`
+- [`port_group_pid`](modules/arch.common.user.h.md#port_group_pid) function in `arch/common/user.h`
+- [`port_heap_start`](modules/headers.arch.common.platform.h.md#port_heap_start) variable in `headers/arch/common/platform.h`
+- [`PORT_HIGH_GB`](modules/headers.arch.arm64.machine.h.md#port_high_gb) macro in `headers/arch/arm64/machine.h`
+- [`PORT_HIGH_GB`](modules/headers.arch.riscv64.machine.h.md#port_high_gb) macro in `headers/arch/riscv64/machine.h`
+- [`PORT_HWCAP`](modules/headers.arch.arm64.machine.h.md#port_hwcap) macro in `headers/arch/arm64/machine.h`
+- [`PORT_HWCAP`](modules/headers.arch.riscv64.machine.h.md#port_hwcap) macro in `headers/arch/riscv64/machine.h`
+- [`port_image_start`](modules/arch.common.memory.c.md#port_image_start) variable in `arch/common/memory.c`
+- [`port_input_init`](modules/arch.common.devices.c.md#port_input_init) function in `arch/common/devices.c`
+- [`port_input_init`](modules/arch.common.port.h.md#port_input_init) function in `arch/common/port.h`
+- [`port_input_poll`](modules/arch.common.devices.c.md#port_input_poll) function in `arch/common/devices.c`
+- [`port_input_poll`](modules/arch.common.port.h.md#port_input_poll) function in `arch/common/port.h`
+- [`port_irq`](modules/arch.arm64.platform.c.md#port_irq) function in `arch/arm64/platform.c`
+- [`port_irq`](modules/arch.common.port.h.md#port_irq) function in `arch/common/port.h`
+- [`port_irq`](modules/arch.riscv64.platform.c.md#port_irq) function in `arch/riscv64/platform.c`
+- [`port_kernel_trap`](modules/arch.riscv64.platform.c.md#port_kernel_trap) function in `arch/riscv64/platform.c`
+- [`port_kill`](modules/arch.common.clone.c.md#port_kill) function in `arch/common/clone.c`
+- [`port_kill`](modules/arch.common.user.h.md#port_kill) function in `arch/common/user.h`
+- [`PORT_LOW_START`](modules/headers.arch.arm64.machine.h.md#port_low_start) macro in `headers/arch/arm64/machine.h`
+- [`PORT_LOW_START`](modules/headers.arch.riscv64.machine.h.md#port_low_start) macro in `headers/arch/riscv64/machine.h`
+- [`port_main`](modules/arch.common.main.c.md#port_main) function in `arch/common/main.c`
+- [`PORT_MAP_GB`](modules/headers.arch.arm64.machine.h.md#port_map_gb) macro in `headers/arch/arm64/machine.h`
+- [`PORT_MAP_GB`](modules/headers.arch.riscv64.machine.h.md#port_map_gb) macro in `headers/arch/riscv64/machine.h`
+- [`port_memory_init`](modules/arch.common.memory.c.md#port_memory_init) function in `arch/common/memory.c`
+- [`port_memory_init`](modules/arch.common.port.h.md#port_memory_init) function in `arch/common/port.h`
+- [`port_mmu_on`](modules/arch.arm64.start.S.md#port_mmu_on) function in `arch/arm64/start.S`
+- [`port_mmu_on`](modules/arch.common.port.h.md#port_mmu_on) function in `arch/common/port.h`
+- [`port_mmu_on`](modules/arch.riscv64.start.S.md#port_mmu_on) function in `arch/riscv64/start.S`
+- [`PORT_NR_ARG`](modules/headers.arch.arm64.machine.h.md#port_nr_arg) macro in `headers/arch/arm64/machine.h`
+- [`PORT_NR_ARG`](modules/headers.arch.riscv64.machine.h.md#port_nr_arg) macro in `headers/arch/riscv64/machine.h`
+- [`port_own_call`](modules/headers.arch.arm64.machine.h.md#port_own_call) function in `headers/arch/arm64/machine.h`
+- [`port_own_call`](modules/headers.arch.riscv64.machine.h.md#port_own_call) function in `headers/arch/riscv64/machine.h`
+- [`port_parent_pid`](modules/arch.common.clone.c.md#port_parent_pid) function in `arch/common/clone.c`
+- [`port_parent_pid`](modules/arch.common.user.h.md#port_parent_pid) function in `arch/common/user.h`
+- [`port_percpu_set`](modules/headers.arch.arm64.machine.h.md#port_percpu_set) function in `headers/arch/arm64/machine.h`
+- [`port_percpu_set`](modules/headers.arch.riscv64.machine.h.md#port_percpu_set) function in `headers/arch/riscv64/machine.h`
+- [`PORT_PIDFD_NONBLOCK`](modules/arch.common.linux_sys.c.md#port_pidfd_nonblock) macro in `arch/common/linux_sys.c`
+- [`port_program_begin`](modules/arch.common.clone.c.md#port_program_begin) function in `arch/common/clone.c`
+- [`port_program_begin`](modules/arch.common.user.h.md#port_program_begin) function in `arch/common/user.h`
+- [`port_program_end`](modules/arch.common.task.c.md#port_program_end) function in `arch/common/task.c`
+- [`port_program_end`](modules/arch.common.user.h.md#port_program_end) function in `arch/common/user.h`
+- [`port_program_trap`](modules/arch.riscv64.platform.c.md#port_program_trap) function in `arch/riscv64/platform.c`
+- [`port_pte_sync`](modules/headers.arch.arm64.machine.h.md#port_pte_sync) function in `headers/arch/arm64/machine.h`
+- [`port_pte_sync`](modules/headers.arch.riscv64.machine.h.md#port_pte_sync) function in `headers/arch/riscv64/machine.h`
+- [`port_ram_bytes`](modules/arch.common.memory.c.md#port_ram_bytes) function in `arch/common/memory.c`
+- [`port_ram_bytes`](modules/arch.common.port.h.md#port_ram_bytes) function in `arch/common/port.h`
+- [`port_ramdisk`](modules/arch.common.main.c.md#port_ramdisk) variable in `arch/common/main.c`
+- [`port_ramdisk`](modules/arch.common.ramdisk.S.md#port_ramdisk) function in `arch/common/ramdisk.S`
+- [`port_ramdisk_end`](modules/arch.common.ramdisk.S.md#port_ramdisk_end) function in `arch/common/ramdisk.S`
+- [`port_ramdisk_end`](modules/headers.kernel.h.md#port_ramdisk_end) variable in `headers/kernel.h`
+- [`PORT_RAMFS_MAGIC`](modules/arch.common.linux_sys.c.md#port_ramfs_magic) macro in `arch/common/linux_sys.c`
+- [`port_reap`](modules/arch.common.task.c.md#port_reap) function in `arch/common/task.c`
+- [`port_reap`](modules/arch.common.task.h.md#port_reap) function in `arch/common/task.h`
+- [`PORT_RETURN_ADDRESS`](modules/headers.arch.arm64.machine.h.md#port_return_address) macro in `headers/arch/arm64/machine.h`
+- [`PORT_RETURN_ADDRESS`](modules/headers.arch.riscv64.machine.h.md#port_return_address) macro in `headers/arch/riscv64/machine.h`
+- [`PORT_RLIMIT_HZ`](modules/arch.common.linux_sys.c.md#port_rlimit_hz) macro in `arch/common/linux_sys.c`
+- [`port_rtc_seconds`](modules/arch.arm64.platform.c.md#port_rtc_seconds) function in `arch/arm64/platform.c`
+- [`port_rtc_seconds`](modules/arch.common.port.h.md#port_rtc_seconds) function in `arch/common/port.h`
+- [`port_rtc_seconds`](modules/arch.riscv64.platform.c.md#port_rtc_seconds) function in `arch/riscv64/platform.c`
+- [`PORT_RUSAGE_BYTES`](modules/arch.common.linux_sys.c.md#port_rusage_bytes) macro in `arch/common/linux_sys.c`
+- [`PORT_SIGINFO_BYTES`](modules/arch.common.linux_sys.c.md#port_siginfo_bytes) macro in `arch/common/linux_sys.c`
+- [`port_slot_cancel`](modules/arch.common.task.c.md#port_slot_cancel) function in `arch/common/task.c`
+- [`port_slot_cancel`](modules/arch.common.task.h.md#port_slot_cancel) function in `arch/common/task.h`
+- [`port_slot_new`](modules/arch.common.task.c.md#port_slot_new) function in `arch/common/task.c`
+- [`port_slot_new`](modules/arch.common.task.h.md#port_slot_new) function in `arch/common/task.h`
+- [`port_slot_start`](modules/arch.common.task.c.md#port_slot_start) function in `arch/common/task.c`
+- [`port_slot_start`](modules/arch.common.task.h.md#port_slot_start) function in `arch/common/task.h`
+- [`port_space_current`](modules/arch.common.user.c.md#port_space_current) function in `arch/common/user.c`
+- [`port_space_current`](modules/arch.common.user.h.md#port_space_current) function in `arch/common/user.h`
+- [`port_space_delete`](modules/arch.common.user.c.md#port_space_delete) function in `arch/common/user.c`
+- [`port_space_delete`](modules/arch.common.user.h.md#port_space_delete) function in `arch/common/user.h`
+- [`port_space_empty_shell`](modules/arch.common.user.c.md#port_space_empty_shell) function in `arch/common/user.c`
+- [`port_space_empty_shell`](modules/arch.common.user.h.md#port_space_empty_shell) function in `arch/common/user.h`
+- [`port_space_fork`](modules/arch.common.user.c.md#port_space_fork) function in `arch/common/user.c`
+- [`port_space_fork`](modules/arch.common.user.h.md#port_space_fork) function in `arch/common/user.h`
+- [`port_space_new`](modules/arch.common.user.c.md#port_space_new) function in `arch/common/user.c`
+- [`port_space_new`](modules/arch.common.user.h.md#port_space_new) function in `arch/common/user.h`
+- [`port_space_share`](modules/arch.common.user.c.md#port_space_share) function in `arch/common/user.c`
+- [`port_space_share`](modules/arch.common.user.h.md#port_space_share) function in `arch/common/user.h`
+- [`port_space_shell`](modules/arch.common.user.c.md#port_space_shell) function in `arch/common/user.c`
+- [`port_space_shell`](modules/arch.common.user.h.md#port_space_shell) function in `arch/common/user.h`
+- [`port_space_use`](modules/arch.common.user.c.md#port_space_use) function in `arch/common/user.c`
+- [`port_space_use`](modules/arch.common.user.h.md#port_space_use) function in `arch/common/user.h`
+- [`port_statfs`](modules/arch.common.linux_sys.c.md#port_statfs) struct in `arch/common/linux_sys.c`
+- [`PORT_STATFS_BYTES`](modules/arch.common.linux_sys.c.md#port_statfs_bytes) macro in `arch/common/linux_sys.c`
+- [`port_statx`](modules/arch.common.linux_sys.c.md#port_statx) struct in `arch/common/linux_sys.c`
+- [`PORT_STATX_BYTES`](modules/arch.common.linux_sys.c.md#port_statx_bytes) macro in `arch/common/linux_sys.c`
+- [`port_statx_ts`](modules/arch.common.linux_sys.c.md#port_statx_ts) struct in `arch/common/linux_sys.c`
+- [`port_switch`](modules/arch.arm64.start.S.md#port_switch) function in `arch/arm64/start.S`
+- [`port_switch`](modules/arch.common.user.h.md#port_switch) function in `arch/common/user.h`
+- [`port_switch`](modules/arch.riscv64.start.S.md#port_switch) function in `arch/riscv64/start.S`
+- [`PORT_SWITCH_BYTES`](modules/headers.arch.arm64.regs.h.md#port_switch_bytes) macro in `headers/arch/arm64/regs.h`
+- [`PORT_SWITCH_BYTES`](modules/headers.arch.riscv64.regs.h.md#port_switch_bytes) macro in `headers/arch/riscv64/regs.h`
+- [`PORT_SWITCH_LR`](modules/headers.arch.arm64.regs.h.md#port_switch_lr) macro in `headers/arch/arm64/regs.h`
+- [`PORT_SWITCH_LR`](modules/headers.arch.riscv64.regs.h.md#port_switch_lr) macro in `headers/arch/riscv64/regs.h`
+- [`port_syscall`](modules/arch.common.linux_sys.c.md#port_syscall) function in `arch/common/linux_sys.c`
+- [`port_syscall`](modules/arch.common.user.h.md#port_syscall) function in `arch/common/user.h`
+- [`port_syscall_finish`](modules/arch.common.linux_sys.c.md#port_syscall_finish) function in `arch/common/linux_sys.c`
+- [`port_syscall_finish`](modules/arch.common.user.h.md#port_syscall_finish) function in `arch/common/user.h`
+- [`port_syscall_start`](modules/arch.common.linux_sys.c.md#port_syscall_start) function in `arch/common/linux_sys.c`
+- [`port_syscall_start`](modules/arch.common.user.h.md#port_syscall_start) function in `arch/common/user.h`
+- [`port_sysinfo`](modules/arch.common.linux_sys.c.md#port_sysinfo) struct in `arch/common/linux_sys.c`
+- [`PORT_SYSINFO_BYTES`](modules/arch.common.linux_sys.c.md#port_sysinfo_bytes) macro in `arch/common/linux_sys.c`
+- [`port_task_alone`](modules/arch.common.task.c.md#port_task_alone) function in `arch/common/task.c`
+- [`port_task_alone`](modules/arch.common.user.h.md#port_task_alone) function in `arch/common/user.h`
+- [`port_task_exit`](modules/arch.common.task.c.md#port_task_exit) function in `arch/common/task.c`
+- [`port_task_exit`](modules/arch.common.user.h.md#port_task_exit) function in `arch/common/user.h`
+- [`port_task_first`](modules/arch.common.task.c.md#port_task_first) function in `arch/common/task.c`
+- [`port_task_first`](modules/arch.common.user.h.md#port_task_first) function in `arch/common/user.h`
+- [`port_task_has_terminal`](modules/arch.common.task.c.md#port_task_has_terminal) function in `arch/common/task.c`
+- [`port_task_has_terminal`](modules/arch.common.user.h.md#port_task_has_terminal) function in `arch/common/user.h`
+- [`port_task_wait`](modules/arch.common.task.c.md#port_task_wait) function in `arch/common/task.c`
+- [`port_task_wait`](modules/arch.common.user.h.md#port_task_wait) function in `arch/common/user.h`
+- [`port_tasks`](modules/arch.common.task.h.md#port_tasks) variable in `arch/common/task.h`
+- [`port_tasks_init`](modules/arch.common.task.c.md#port_tasks_init) function in `arch/common/task.c`
+- [`port_tasks_init`](modules/arch.common.user.h.md#port_tasks_init) function in `arch/common/user.h`
+- [`port_terminal_signal`](modules/arch.common.task.c.md#port_terminal_signal) function in `arch/common/task.c`
+- [`port_terminal_signal`](modules/arch.common.user.h.md#port_terminal_signal) function in `arch/common/user.h`
+- [`port_text_cells`](modules/headers.arch.common.platform.h.md#port_text_cells) variable in `headers/arch/common/platform.h`
+- [`port_thread_id`](modules/arch.common.clone.c.md#port_thread_id) function in `arch/common/clone.c`
+- [`port_thread_id`](modules/arch.common.user.h.md#port_thread_id) function in `arch/common/user.h`
+- [`port_tick`](modules/arch.common.clock.c.md#port_tick) function in `arch/common/clock.c`
+- [`port_tick`](modules/arch.common.port.h.md#port_tick) function in `arch/common/port.h`
+- [`PORT_TICK_HZ`](modules/arch.common.port.h.md#port_tick_hz) macro in `arch/common/port.h`
+- [`port_tick_period`](modules/arch.common.clock.c.md#port_tick_period) function in `arch/common/clock.c`
+- [`port_tick_period`](modules/arch.common.port.h.md#port_tick_period) function in `arch/common/port.h`
+- [`port_tick_start`](modules/arch.arm64.platform.c.md#port_tick_start) function in `arch/arm64/platform.c`
+- [`port_tick_start`](modules/arch.common.port.h.md#port_tick_start) function in `arch/common/port.h`
+- [`port_tick_start`](modules/arch.riscv64.platform.c.md#port_tick_start) function in `arch/riscv64/platform.c`
+- [`port_timer_hz`](modules/arch.arm64.platform.c.md#port_timer_hz) function in `arch/arm64/platform.c`
+- [`port_timer_hz`](modules/arch.common.port.h.md#port_timer_hz) function in `arch/common/port.h`
+- [`port_timer_hz`](modules/arch.riscv64.platform.c.md#port_timer_hz) function in `arch/riscv64/platform.c`
+- [`port_timespec`](modules/arch.common.linux_sys.c.md#port_timespec) struct in `arch/common/linux_sys.c`
+- [`port_tlb_flush_all`](modules/headers.arch.arm64.machine.h.md#port_tlb_flush_all) function in `headers/arch/arm64/machine.h`
+- [`port_tlb_flush_all`](modules/headers.arch.riscv64.machine.h.md#port_tlb_flush_all) function in `headers/arch/riscv64/machine.h`
+- [`port_tlb_flush_page`](modules/headers.arch.arm64.machine.h.md#port_tlb_flush_page) function in `headers/arch/arm64/machine.h`
+- [`port_tlb_flush_page`](modules/headers.arch.riscv64.machine.h.md#port_tlb_flush_page) function in `headers/arch/riscv64/machine.h`
+- [`port_translate_with`](modules/headers.arch.arm64.machine.h.md#port_translate_with) function in `headers/arch/arm64/machine.h`
+- [`port_translate_with`](modules/headers.arch.riscv64.machine.h.md#port_translate_with) function in `headers/arch/riscv64/machine.h`
+- [`port_uart_init`](modules/arch.arm64.platform.c.md#port_uart_init) function in `arch/arm64/platform.c`
+- [`port_uart_init`](modules/arch.common.port.h.md#port_uart_init) function in `arch/common/port.h`
+- [`port_uart_init`](modules/arch.riscv64.platform.c.md#port_uart_init) function in `arch/riscv64/platform.c`
+- [`port_user_brk`](modules/arch.common.user.c.md#port_user_brk) function in `arch/common/user.c`
+- [`port_user_brk`](modules/arch.common.user.h.md#port_user_brk) function in `arch/common/user.h`
+- [`PORT_USER_BYTES`](modules/headers.arch.arm64.regs.h.md#port_user_bytes) macro in `headers/arch/arm64/regs.h`
+- [`PORT_USER_BYTES`](modules/headers.arch.riscv64.regs.h.md#port_user_bytes) macro in `headers/arch/riscv64/regs.h`
+- [`port_user_call`](modules/arch.common.user.c.md#port_user_call) function in `arch/common/user.c`
+- [`port_user_call`](modules/arch.common.user.h.md#port_user_call) function in `arch/common/user.h`
+- [`port_user_data_max`](modules/arch.common.user.c.md#port_user_data_max) function in `arch/common/user.c`
+- [`port_user_data_max`](modules/arch.common.user.h.md#port_user_data_max) function in `arch/common/user.h`
+- [`port_user_discard`](modules/arch.common.user.c.md#port_user_discard) function in `arch/common/user.c`
+- [`port_user_enter`](modules/arch.arm64.start.S.md#port_user_enter) function in `arch/arm64/start.S`
+- [`port_user_enter`](modules/arch.common.user.h.md#port_user_enter) function in `arch/common/user.h`
+- [`port_user_enter`](modules/arch.riscv64.start.S.md#port_user_enter) function in `arch/riscv64/start.S`
+- [`port_user_exit`](modules/arch.common.task.c.md#port_user_exit) function in `arch/common/task.c`
+- [`port_user_exit`](modules/arch.common.user.h.md#port_user_exit) function in `arch/common/user.h`
+- [`port_user_fault`](modules/arch.common.user.c.md#port_user_fault) function in `arch/common/user.c`
+- [`port_user_fault`](modules/arch.common.user.h.md#port_user_fault) function in `arch/common/user.h`
+- [`port_user_irq`](modules/arch.common.user.c.md#port_user_irq) function in `arch/common/user.c`
+- [`port_user_irq`](modules/arch.common.user.h.md#port_user_irq) function in `arch/common/user.h`
+- [`port_user_ksp`](modules/arch.arm64.start.S.md#port_user_ksp) function in `arch/arm64/start.S`
+- [`port_user_ksp`](modules/arch.common.user.h.md#port_user_ksp) variable in `arch/common/user.h`
+- [`port_user_ksp`](modules/arch.riscv64.start.S.md#port_user_ksp) function in `arch/riscv64/start.S`
+- [`port_user_leave`](modules/arch.arm64.start.S.md#port_user_leave) function in `arch/arm64/start.S`
+- [`port_user_leave`](modules/arch.common.user.h.md#port_user_leave) function in `arch/common/user.h`
+- [`port_user_leave`](modules/arch.riscv64.start.S.md#port_user_leave) function in `arch/riscv64/start.S`
+- [`port_user_map`](modules/arch.common.user.c.md#port_user_map) function in `arch/common/user.c`
+- [`port_user_map`](modules/arch.common.user.h.md#port_user_map) function in `arch/common/user.h`
+- [`port_user_mark_file`](modules/arch.common.user.c.md#port_user_mark_file) function in `arch/common/user.c`
+- [`port_user_mark_file`](modules/arch.common.user.h.md#port_user_mark_file) function in `arch/common/user.h`
+- [`port_user_out_ok`](modules/arch.common.linux_sys.c.md#port_user_out_ok) function in `arch/common/linux_sys.c`
+- [`port_user_out_ok`](modules/arch.common.user.h.md#port_user_out_ok) function in `arch/common/user.h`
+- [`port_user_owns`](modules/arch.common.user.c.md#port_user_owns) function in `arch/common/user.c`
+- [`port_user_owns`](modules/arch.common.user.h.md#port_user_owns) function in `arch/common/user.h`
+- [`port_user_poke`](modules/arch.common.user.c.md#port_user_poke) function in `arch/common/user.c`
+- [`port_user_poke`](modules/arch.common.user.h.md#port_user_poke) function in `arch/common/user.h`
+- [`port_user_protect`](modules/arch.common.user.c.md#port_user_protect) function in `arch/common/user.c`
+- [`port_user_protect`](modules/arch.common.user.h.md#port_user_protect) function in `arch/common/user.h`
+- [`port_user_regs_get`](modules/headers.arch.arm64.machine.h.md#port_user_regs_get) function in `headers/arch/arm64/machine.h`
+- [`port_user_regs_get`](modules/headers.arch.riscv64.machine.h.md#port_user_regs_get) function in `headers/arch/riscv64/machine.h`
+- [`port_user_regs_start`](modules/headers.arch.arm64.machine.h.md#port_user_regs_start) function in `headers/arch/arm64/machine.h`
+- [`port_user_regs_start`](modules/headers.arch.riscv64.machine.h.md#port_user_regs_start) function in `headers/arch/riscv64/machine.h`
+- [`port_user_resume`](modules/arch.arm64.start.S.md#port_user_resume) function in `arch/arm64/start.S`
+- [`port_user_resume`](modules/arch.common.user.h.md#port_user_resume) function in `arch/common/user.h`
+- [`port_user_resume`](modules/arch.riscv64.start.S.md#port_user_resume) function in `arch/riscv64/start.S`
+- [`port_user_stack`](modules/arch.common.user.c.md#port_user_stack) function in `arch/common/user.c`
+- [`port_user_stack`](modules/arch.common.user.h.md#port_user_stack) function in `arch/common/user.h`
+- [`port_user_sync`](modules/arch.arm64.platform.c.md#port_user_sync) function in `arch/arm64/platform.c`
+- [`port_user_tables`](modules/arch.common.user.c.md#port_user_tables) function in `arch/common/user.c`
+- [`port_user_tables`](modules/arch.common.user.h.md#port_user_tables) function in `arch/common/user.h`
+- [`port_user_touch`](modules/arch.common.user.c.md#port_user_touch) function in `arch/common/user.c`
+- [`port_user_touch`](modules/arch.common.user.h.md#port_user_touch) function in `arch/common/user.h`
+- [`port_user_unmap`](modules/arch.common.user.c.md#port_user_unmap) function in `arch/common/user.c`
+- [`port_user_unmap`](modules/arch.common.user.h.md#port_user_unmap) function in `arch/common/user.h`
+- [`port_user_writable`](modules/arch.common.user.c.md#port_user_writable) function in `arch/common/user.c`
+- [`port_user_writable`](modules/arch.common.user.h.md#port_user_writable) function in `arch/common/user.h`
+- [`PORT_UTIME_NOW`](modules/arch.common.linux_sys.c.md#port_utime_now) macro in `arch/common/linux_sys.c`
+- [`PORT_UTIME_OMIT`](modules/arch.common.linux_sys.c.md#port_utime_omit) macro in `arch/common/linux_sys.c`
+- [`PORT_UTS_MACHINE`](modules/headers.arch.arm64.machine.h.md#port_uts_machine) macro in `headers/arch/arm64/machine.h`
+- [`PORT_UTS_MACHINE`](modules/headers.arch.riscv64.machine.h.md#port_uts_machine) macro in `headers/arch/riscv64/machine.h`
+- [`port_vectors`](modules/arch.arm64.start.S.md#port_vectors) function in `arch/arm64/start.S`
+- [`port_wait4`](modules/arch.common.clone.c.md#port_wait4) function in `arch/common/clone.c`
+- [`port_wait4`](modules/arch.common.user.h.md#port_wait4) function in `arch/common/user.h`
+- [`port_waitid`](modules/arch.common.clone.c.md#port_waitid) function in `arch/common/clone.c`
+- [`port_waitid`](modules/arch.common.task.h.md#port_waitid) function in `arch/common/task.h`
 - [`_POSIX_C_SOURCE`](modules/progs.tls_u.tls_u_main.c.md#_posix_c_source) macro in `progs/tls_u/tls_u_main.c`
 - [`_POSIX_C_SOURCE`](modules/progs.tls_u.tls_u_port.c.md#_posix_c_source) macro in `progs/tls_u/tls_u_port.c`
 - [`posix_wad_file`](modules/progs.doomgeneric.w_file.c.md#posix_wad_file) variable in `progs/doomgeneric/w_file.c`
@@ -7797,6 +8569,7 @@
 - [`precache`](modules/progs.doomgeneric.doomstat.h.md#precache) variable in `progs/doomgeneric/doomstat.h`
 - [`present_buf`](modules/progs.freedomui.freedomui_minios.c.md#freedomuiconfig-present_buf) type_alias of `FreedomUiConfig` in `progs/freedomui/freedomui_minios.c`
 - [`present_buf`](modules/progs.src.freedom_wl.c.md#freedomwlconfig-present_buf) type_alias of `FreedomWlConfig` in `progs/src/freedom_wl.c`
+- [`PRESETS`](modules/tools.bx3d_tilegen.py.md#presets) constant in `tools.bx3d_tilegen`
 - [`PRESSKEY`](modules/progs.doomgeneric.d_englsh.h.md#presskey) macro in `progs/doomgeneric/d_englsh.h`
 - [`PRESSYN`](modules/progs.doomgeneric.d_englsh.h.md#pressyn) macro in `progs/doomgeneric/d_englsh.h`
 - [`prev`](modules/progs.doomgeneric.d_think.h.md#prev) type_alias in `progs/doomgeneric/d_think.h`
@@ -7834,18 +8607,28 @@
 - [`proc_count`](modules/headers.sched.h.md#proc_count) variable in `headers/sched.h`
 - [`proc_create`](modules/headers.sched.h.md#proc_create) function in `headers/sched.h`
 - [`proc_create`](modules/kernel.sched.c.md#proc_create) function in `kernel/sched.c`
+- [`PROC_CWD_LEN`](modules/headers.sched.h.md#proc_cwd_len) macro in `headers/sched.h`
+- [`proc_entry_t`](modules/fs.procfs.c.md#proc_entry_t) struct in `fs/procfs.c`
+- [`proc_facts_t`](modules/fs.procfs.c.md#proc_facts_t) struct in `fs/procfs.c`
 - [`PROC_FPU_OFF`](modules/headers.sched.h.md#proc_fpu_off) macro in `headers/sched.h`
 - [`PROC_FREE`](modules/headers.sched.h.md#proc_free) macro in `headers/sched.h`
 - [`PROC_FSBASE_OFF`](modules/headers.sched.h.md#proc_fsbase_off) macro in `headers/sched.h`
-- [`proc_get`](modules/arch.arm64.task.c.md#proc_get) function in `arch/arm64/task.c`
+- [`proc_get`](modules/arch.common.task.c.md#proc_get) function in `arch/common/task.c`
 - [`proc_get`](modules/headers.sched.h.md#proc_get) function in `headers/sched.h`
 - [`proc_get`](modules/kernel.sched.c.md#proc_get) function in `kernel/sched.c`
+- [`proc_group_of`](modules/arch.common.clone.c.md#proc_group_of) function in `arch/common/clone.c`
+- [`proc_group_of`](modules/headers.sched.h.md#proc_group_of) function in `headers/sched.h`
+- [`proc_group_of`](modules/kernel.sched.c.md#proc_group_of) function in `kernel/sched.c`
 - [`PROC_KSTACK_OFF`](modules/headers.sched.h.md#proc_kstack_off) macro in `headers/sched.h`
 - [`PROC_KSTACK_OFF`](modules/kernel.sched.c.md#proc_kstack_off) function in `kernel/sched.c`
 - [`PROC_KSTACK_SZ`](modules/headers.sched.h.md#proc_kstack_sz) macro in `headers/sched.h`
+- [`PROC_MAPS_LINE`](modules/headers.procfs.h.md#proc_maps_line) macro in `headers/procfs.h`
 - [`PROC_PID_OFF`](modules/headers.sched.h.md#proc_pid_off) macro in `headers/sched.h`
 - [`PROC_READY`](modules/headers.sched.h.md#proc_ready) macro in `headers/sched.h`
 - [`PROC_RUNNING`](modules/headers.sched.h.md#proc_running) macro in `headers/sched.h`
+- [`proc_sec_args`](modules/headers.proc_sec.h.md#proc_sec_args) function in `headers/proc_sec.h`
+- [`proc_sec_args`](modules/kernel.proc_sec.c.md#proc_sec_args) function in `kernel/proc_sec.c`
+- [`PROC_SEC_ARGS_MAX`](modules/headers.proc_sec.h.md#proc_sec_args_max) macro in `headers/proc_sec.h`
 - [`proc_sec_exe`](modules/headers.proc_sec.h.md#proc_sec_exe) function in `headers/proc_sec.h`
 - [`proc_sec_exe`](modules/kernel.proc_sec.c.md#proc_sec_exe) function in `kernel/proc_sec.c`
 - [`proc_sec_exec`](modules/headers.proc_sec.h.md#proc_sec_exec) function in `headers/proc_sec.h`
@@ -7860,23 +8643,36 @@
 - [`proc_sec_release`](modules/kernel.proc_sec.c.md#proc_sec_release) function in `kernel/proc_sec.c`
 - [`proc_sec_seccomp`](modules/headers.proc_sec.h.md#proc_sec_seccomp) function in `headers/proc_sec.h`
 - [`proc_sec_seccomp`](modules/kernel.proc_sec.c.md#proc_sec_seccomp) function in `kernel/proc_sec.c`
+- [`proc_sec_set_args`](modules/headers.proc_sec.h.md#proc_sec_set_args) function in `headers/proc_sec.h`
+- [`proc_sec_set_args`](modules/kernel.proc_sec.c.md#proc_sec_set_args) function in `kernel/proc_sec.c`
 - [`proc_sec_set_exe`](modules/headers.proc_sec.h.md#proc_sec_set_exe) function in `headers/proc_sec.h`
 - [`proc_sec_set_exe`](modules/kernel.proc_sec.c.md#proc_sec_set_exe) function in `kernel/proc_sec.c`
-- [`PROC_SELF_EXE`](modules/arch.arm64.clone.c.md#proc_self_exe) macro in `arch/arm64/clone.c`
+- [`PROC_SELF_EXE`](modules/arch.common.clone.c.md#proc_self_exe) macro in `arch/common/clone.c`
 - [`PROC_SELF_EXE`](modules/kernel.syscalls.c.md#proc_self_exe) macro in `kernel/syscalls.c`
-- [`proc_spawn_elf`](modules/arch.arm64.task.c.md#proc_spawn_elf) function in `arch/arm64/task.c`
+- [`proc_spawn_elf`](modules/arch.common.task.c.md#proc_spawn_elf) function in `arch/common/task.c`
 - [`proc_spawn_elf`](modules/kernel.sched.c.md#proc_spawn_elf) function in `kernel/sched.c`
 - [`proc_spawn_elf`](modules/kernel.syscalls.c.md#proc_spawn_elf) function in `kernel/syscalls.c`
 - [`PROC_STOPPED`](modules/headers.sched.h.md#proc_stopped) macro in `headers/sched.h`
 - [`PROC_SWITCHING`](modules/headers.sched.h.md#proc_switching) macro in `headers/sched.h`
 - [`proc_t`](modules/headers.sched.h.md#proc_t) struct in `headers/sched.h`
 - [`PROC_T_SIZE`](modules/headers.sched.h.md#proc_t_size) macro in `headers/sched.h`
+- [`proc_text_t`](modules/fs.procfs.c.md#proc_text_t) struct in `fs/procfs.c`
 - [`PROC_UMASK_DEFAULT`](modules/headers.sched.h.md#proc_umask_default) macro in `headers/sched.h`
 - [`PROC_ZOMBIE`](modules/headers.sched.h.md#proc_zombie) macro in `headers/sched.h`
 - [`process`](modules/kernel.loader.c.md#process) function in `kernel/loader.c`
 - [`process`](modules/progs.src.lxabi.c.md#process) function in `progs/src/lxabi.c`
 - [`process`](modules/tools.sign_elf.py.md#process) function in `tools.sign_elf`
 - [`processor_ok`](modules/headers.arch.x86.boot.uefi_tramp.h.md#processor_ok) function in `headers/arch/x86/boot/uefi_tramp.h`
+- [`PROCFS_DECIMAL`](modules/fs.procfs.c.md#procfs_decimal) macro in `fs/procfs.c`
+- [`PROCFS_FILE_MAX`](modules/fs.procfs.c.md#procfs_file_max) macro in `fs/procfs.c`
+- [`PROCFS_KB`](modules/fs.procfs.c.md#procfs_kb) macro in `fs/procfs.c`
+- [`procfs_kfopen`](modules/fs.procfs.c.md#procfs_kfopen) function in `fs/procfs.c`
+- [`procfs_kfopen`](modules/headers.procfs.h.md#procfs_kfopen) function in `headers/procfs.h`
+- [`PROCFS_PAGE`](modules/fs.procfs.c.md#procfs_page) macro in `fs/procfs.c`
+- [`PROCFS_ROOT`](modules/fs.procfs.c.md#procfs_root) macro in `fs/procfs.c`
+- [`PROCFS_SELF`](modules/fs.procfs.c.md#procfs_self) macro in `fs/procfs.c`
+- [`PROCFS_USEC`](modules/fs.procfs.c.md#procfs_usec) macro in `fs/procfs.c`
+- [`PROCFS_USEC_CENTI`](modules/fs.procfs.c.md#procfs_usec_centi) macro in `fs/procfs.c`
 - [`procs`](modules/headers.sched.h.md#procs) variable in `headers/sched.h`
 - [`products`](modules/kernel.syscalls.c.md#products) function in `kernel/syscalls.c`
 - [`PROFILE_MARGIN`](modules/kernel.vga_fb.c.md#profile_margin) macro in `kernel/vga_fb.c`
@@ -7888,8 +8684,10 @@
 - [`PROGRAM_PREFIX`](modules/progs.doomgeneric.config.h.md#program_prefix) macro in `progs/doomgeneric/config.h`
 - [`programs`](modules/headers.tty.h.md#programs) function in `headers/tty.h`
 - [`projection`](modules/progs.doomgeneric.r_main.h.md#projection) variable in `progs/doomgeneric/r_main.h`
+- [`PROMISE_WORDS`](modules/kernel.pledge.c.md#promise_words) macro in `kernel/pledge.c`
 - [`PROMPT`](modules/tools.minios_hyper.py.md#hyperconfig-prompt) attribute of `HyperConfig` in `tools.minios_hyper`
 - [`prompt`](modules/tools.boot_wl.py.md#wlbootconfig-prompt) attribute of `WlBootConfig` in `tools.boot_wl`
+- [`PROTECT_EXEC`](modules/kernel.pledge.c.md#protect_exec) macro in `kernel/pledge.c`
 - [`proxy`](modules/tools.boot_wl.py.md#wlboot-proxy) method of `WlBoot` in `tools.boot_wl`
 - [`PS2_BREAK_BIT`](modules/progs.freedomui.ps2_keymap.c.md#ps2_break_bit) macro in `progs/freedomui/ps2_keymap.c`
 - [`PS2_CODE_EXTENDED`](modules/progs.freedomui.ps2_keymap.h.md#ps2_code_extended) macro in `progs/freedomui/ps2_keymap.h`
@@ -7916,8 +8714,8 @@
 - [`PS2_TABLE_SIZE`](modules/progs.freedomui.ps2_keymap.c.md#ps2_table_size) macro in `progs/freedomui/ps2_keymap.c`
 - [`PS2_TEXT_MAX`](modules/progs.freedomui.ps2_keymap.h.md#ps2_text_max) macro in `progs/freedomui/ps2_keymap.h`
 - [`ps_row`](modules/kernel.shell.c.md#ps_row) struct in `kernel/shell.c`
-- [`PSCI_SYSTEM_OFF`](modules/arch.arm64.arm64.h.md#psci_system_off) macro in `arch/arm64/arm64.h`
-- [`PSCI_SYSTEM_RESET`](modules/arch.arm64.arm64.h.md#psci_system_reset) macro in `arch/arm64/arm64.h`
+- [`PSCI_SYSTEM_OFF`](modules/arch.arm64.platform.c.md#psci_system_off) macro in `arch/arm64/platform.c`
+- [`PSCI_SYSTEM_RESET`](modules/arch.arm64.platform.c.md#psci_system_reset) macro in `arch/arm64/platform.c`
 - [`pspdef_t`](modules/progs.doomgeneric.p_pspr.h.md#pspdef_t) struct in `progs/doomgeneric/p_pspr.h`
 - [`pspriteiscale`](modules/progs.doomgeneric.r_things.h.md#pspriteiscale) variable in `progs/doomgeneric/r_things.h`
 - [`pspritescale`](modules/progs.doomgeneric.r_things.h.md#pspritescale) variable in `progs/doomgeneric/r_things.h`
@@ -7928,6 +8726,7 @@
 - [`pt_clone_user`](modules/kernel.mm.paging.c.md#pt_clone_user) function in `kernel/mm/paging.c`
 - [`pt_clone_user_empty`](modules/headers.kernel.h.md#pt_clone_user_empty) function in `headers/kernel.h`
 - [`pt_clone_user_empty`](modules/kernel.mm.paging.c.md#pt_clone_user_empty) function in `kernel/mm/paging.c`
+- [`PT_DYNAMIC`](modules/kernel.loader.c.md#pt_dynamic) macro in `kernel/loader.c`
 - [`PT_EARLYOUT`](modules/progs.doomgeneric.p_local.h.md#pt_earlyout) macro in `progs/doomgeneric/p_local.h`
 - [`PT_ENTRY_PRESENT`](modules/headers.arch.x86.boot.bootdefs.h.md#pt_entry_present) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`PT_ENTRY_USER`](modules/headers.arch.x86.boot.bootdefs.h.md#pt_entry_user) macro in `headers/arch/x86/boot/bootdefs.h`
@@ -7945,9 +8744,10 @@
 - [`PT_FLAGS_WC`](modules/headers.arch.x86.boot.bootdefs.h.md#pt_flags_wc) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`pt_free_user`](modules/headers.sched.h.md#pt_free_user) function in `headers/sched.h`
 - [`pt_free_user`](modules/kernel.mm.paging.c.md#pt_free_user) function in `kernel/mm/paging.c`
-- [`PT_INTERP`](modules/arch.arm64.user.c.md#pt_interp) macro in `arch/arm64/user.c`
+- [`PT_INTERP`](modules/arch.common.user.c.md#pt_interp) macro in `arch/common/user.c`
+- [`PT_INTERP`](modules/kernel.loader.c.md#pt_interp) macro in `kernel/loader.c`
 - [`pt_load`](modules/tools.sign_elf.py.md#config-pt_load) attribute of `Config` in `tools.sign_elf`
-- [`PT_LOAD`](modules/arch.arm64.user.c.md#pt_load) macro in `arch/arm64/user.c`
+- [`PT_LOAD`](modules/arch.common.user.c.md#pt_load) macro in `arch/common/user.c`
 - [`PT_LOAD`](modules/kernel.loader.c.md#pt_load) macro in `kernel/loader.c`
 - [`pt_note`](modules/tools.sign_elf.py.md#config-pt_note) attribute of `Config` in `tools.sign_elf`
 - [`PT_NOTE`](modules/kernel.loader.c.md#pt_note) macro in `kernel/loader.c`
@@ -7976,19 +8776,49 @@
 - [`PT_USER_TABLES_BYTES`](modules/headers.arch.x86.boot.bootdefs.h.md#pt_user_tables_bytes) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`PT_ZERO_DWORDS`](modules/headers.arch.x86.boot.bootdefs.h.md#pt_zero_dwords) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`PTE`](modules/kernel.mm.paging.c.md#pte) function in `kernel/mm/paging.c`
-- [`PTE_ACCESSED`](modules/arch.arm64.platform.c.md#pte_accessed) macro in `arch/arm64/platform.c`
-- [`PTE_ATTR`](modules/arch.arm64.platform.c.md#pte_attr) macro in `arch/arm64/platform.c`
-- [`PTE_BLOCK`](modules/arch.arm64.platform.c.md#pte_block) macro in `arch/arm64/platform.c`
+- [`PTE_ACCESSED`](modules/headers.arch.arm64.machine.h.md#pte_accessed) macro in `headers/arch/arm64/machine.h`
+- [`PTE_ADDR_BITS`](modules/headers.arch.arm64.machine.h.md#pte_addr_bits) macro in `headers/arch/arm64/machine.h`
+- [`pte_address`](modules/headers.arch.arm64.machine.h.md#pte_address) function in `headers/arch/arm64/machine.h`
+- [`pte_address`](modules/headers.arch.riscv64.machine.h.md#pte_address) function in `headers/arch/riscv64/machine.h`
+- [`PTE_ATTR`](modules/headers.arch.arm64.machine.h.md#pte_attr) macro in `headers/arch/arm64/machine.h`
+- [`PTE_BORROWED`](modules/headers.arch.arm64.machine.h.md#pte_borrowed) macro in `headers/arch/arm64/machine.h`
+- [`PTE_BORROWED`](modules/headers.arch.riscv64.machine.h.md#pte_borrowed) macro in `headers/arch/riscv64/machine.h`
 - [`PTE_DEMAND`](modules/headers.kernel.h.md#pte_demand) macro in `headers/kernel.h`
 - [`PTE_DEMAND_EXEC`](modules/headers.kernel.h.md#pte_demand_exec) macro in `headers/kernel.h`
 - [`PTE_DEMAND_READ`](modules/headers.kernel.h.md#pte_demand_read) macro in `headers/kernel.h`
 - [`PTE_DEMAND_WRITE`](modules/headers.kernel.h.md#pte_demand_write) macro in `headers/kernel.h`
-- [`PTE_DEVICE`](modules/arch.arm64.platform.c.md#pte_device) macro in `arch/arm64/platform.c`
-- [`PTE_INNER_SHARED`](modules/arch.arm64.platform.c.md#pte_inner_shared) macro in `arch/arm64/platform.c`
-- [`PTE_NOEXEC`](modules/arch.arm64.platform.c.md#pte_noexec) macro in `arch/arm64/platform.c`
-- [`PTE_NORMAL`](modules/arch.arm64.platform.c.md#pte_normal) macro in `arch/arm64/platform.c`
-- [`PTE_RO`](modules/arch.arm64.platform.c.md#pte_ro) macro in `arch/arm64/platform.c`
-- [`PTE_TABLE`](modules/arch.arm64.platform.c.md#pte_table) macro in `arch/arm64/platform.c`
+- [`PTE_EXEC`](modules/headers.arch.riscv64.machine.h.md#pte_exec) macro in `headers/arch/riscv64/machine.h`
+- [`pte_executable`](modules/headers.arch.arm64.machine.h.md#pte_executable) function in `headers/arch/arm64/machine.h`
+- [`pte_executable`](modules/headers.arch.riscv64.machine.h.md#pte_executable) function in `headers/arch/riscv64/machine.h`
+- [`PTE_FLAG_BITS`](modules/headers.arch.riscv64.machine.h.md#pte_flag_bits) macro in `headers/arch/riscv64/machine.h`
+- [`pte_frame`](modules/headers.arch.riscv64.machine.h.md#pte_frame) function in `headers/arch/riscv64/machine.h`
+- [`PTE_FRAME_BITS`](modules/headers.arch.riscv64.machine.h.md#pte_frame_bits) macro in `headers/arch/riscv64/machine.h`
+- [`PTE_GLOBAL`](modules/headers.arch.riscv64.machine.h.md#pte_global) macro in `headers/arch/riscv64/machine.h`
+- [`PTE_INNER_SHARED`](modules/headers.arch.arm64.machine.h.md#pte_inner_shared) macro in `headers/arch/arm64/machine.h`
+- [`pte_kernel_code`](modules/headers.arch.arm64.machine.h.md#pte_kernel_code) function in `headers/arch/arm64/machine.h`
+- [`pte_kernel_code`](modules/headers.arch.riscv64.machine.h.md#pte_kernel_code) function in `headers/arch/riscv64/machine.h`
+- [`pte_kernel_data`](modules/headers.arch.arm64.machine.h.md#pte_kernel_data) function in `headers/arch/arm64/machine.h`
+- [`pte_kernel_data`](modules/headers.arch.riscv64.machine.h.md#pte_kernel_data) function in `headers/arch/riscv64/machine.h`
+- [`pte_kernel_device`](modules/headers.arch.arm64.machine.h.md#pte_kernel_device) function in `headers/arch/arm64/machine.h`
+- [`pte_kernel_device`](modules/headers.arch.riscv64.machine.h.md#pte_kernel_device) function in `headers/arch/riscv64/machine.h`
+- [`pte_move`](modules/headers.arch.arm64.machine.h.md#pte_move) function in `headers/arch/arm64/machine.h`
+- [`pte_move`](modules/headers.arch.riscv64.machine.h.md#pte_move) function in `headers/arch/riscv64/machine.h`
+- [`PTE_NORMAL`](modules/headers.arch.arm64.machine.h.md#pte_normal) macro in `headers/arch/arm64/machine.h`
+- [`PTE_PXN`](modules/headers.arch.arm64.machine.h.md#pte_pxn) macro in `headers/arch/arm64/machine.h`
+- [`PTE_READ`](modules/headers.arch.riscv64.machine.h.md#pte_read) macro in `headers/arch/riscv64/machine.h`
+- [`PTE_READONLY`](modules/headers.arch.arm64.machine.h.md#pte_readonly) macro in `headers/arch/arm64/machine.h`
+- [`pte_table`](modules/headers.arch.arm64.machine.h.md#pte_table) function in `headers/arch/arm64/machine.h`
+- [`pte_table`](modules/headers.arch.riscv64.machine.h.md#pte_table) function in `headers/arch/riscv64/machine.h`
+- [`PTE_TABLE_BITS`](modules/headers.arch.arm64.machine.h.md#pte_table_bits) macro in `headers/arch/arm64/machine.h`
+- [`PTE_USED`](modules/headers.arch.riscv64.machine.h.md#pte_used) macro in `headers/arch/riscv64/machine.h`
+- [`PTE_USER`](modules/headers.arch.arm64.machine.h.md#pte_user) macro in `headers/arch/arm64/machine.h`
+- [`PTE_USER`](modules/headers.arch.riscv64.machine.h.md#pte_user) macro in `headers/arch/riscv64/machine.h`
+- [`pte_user_page`](modules/headers.arch.arm64.machine.h.md#pte_user_page) function in `headers/arch/arm64/machine.h`
+- [`pte_user_page`](modules/headers.arch.riscv64.machine.h.md#pte_user_page) function in `headers/arch/riscv64/machine.h`
+- [`PTE_UXN`](modules/headers.arch.arm64.machine.h.md#pte_uxn) macro in `headers/arch/arm64/machine.h`
+- [`PTE_VALID`](modules/headers.arch.arm64.machine.h.md#pte_valid) macro in `headers/arch/arm64/machine.h`
+- [`PTE_VALID`](modules/headers.arch.riscv64.machine.h.md#pte_valid) macro in `headers/arch/riscv64/machine.h`
+- [`PTE_WRITE`](modules/headers.arch.riscv64.machine.h.md#pte_write) macro in `headers/arch/riscv64/machine.h`
 - [`PTR_AimTraverse`](modules/progs.doomgeneric.p_map.c.md#ptr_aimtraverse) function in `progs/doomgeneric/p_map.c`
 - [`PTR_ShootTraverse`](modules/progs.doomgeneric.p_map.c.md#ptr_shoottraverse) function in `progs/doomgeneric/p_map.c`
 - [`PTR_SlideTraverse`](modules/progs.doomgeneric.p_map.c.md#ptr_slidetraverse) function in `progs/doomgeneric/p_map.c`
@@ -8206,9 +9036,11 @@
 - [`R_DrawViewBorder`](modules/progs.doomgeneric.r_draw.c.md#r_drawviewborder) function in `progs/doomgeneric/r_draw.c`
 - [`R_DrawViewBorder`](modules/progs.doomgeneric.r_draw.h.md#r_drawviewborder) function in `progs/doomgeneric/r_draw.h`
 - [`R_DrawVisSprite`](modules/progs.doomgeneric.r_things.c.md#r_drawvissprite) function in `progs/doomgeneric/r_things.c`
+- [`R_ERR`](modules/tools.syscall_gap.py.md#r_err) constant in `tools.syscall_gap`
 - [`R_ExecuteSetViewSize`](modules/progs.doomgeneric.d_main.c.md#r_executesetviewsize) function in `progs/doomgeneric/d_main.c`
 - [`R_ExecuteSetViewSize`](modules/progs.doomgeneric.g_game.c.md#r_executesetviewsize) function in `progs/doomgeneric/g_game.c`
 - [`R_ExecuteSetViewSize`](modules/progs.doomgeneric.r_main.c.md#r_executesetviewsize) function in `progs/doomgeneric/r_main.c`
+- [`R_EXIT`](modules/tools.syscall_gap.py.md#r_exit) constant in `tools.syscall_gap`
 - [`R_FillBackScreen`](modules/progs.doomgeneric.r_draw.c.md#r_fillbackscreen) function in `progs/doomgeneric/r_draw.c`
 - [`R_FillBackScreen`](modules/progs.doomgeneric.r_draw.h.md#r_fillbackscreen) function in `progs/doomgeneric/r_draw.h`
 - [`R_FindPlane`](modules/progs.doomgeneric.r_plane.c.md#r_findplane) function in `progs/doomgeneric/r_plane.c`
@@ -8250,6 +9082,7 @@
 - [`R_MapPlane`](modules/progs.doomgeneric.r_plane.c.md#r_mapplane) function in `progs/doomgeneric/r_plane.c`
 - [`R_MapPlane`](modules/progs.doomgeneric.r_plane.h.md#r_mapplane) function in `progs/doomgeneric/r_plane.h`
 - [`R_NewVisSprite`](modules/progs.doomgeneric.r_things.c.md#r_newvissprite) function in `progs/doomgeneric/r_things.c`
+- [`R_PID`](modules/tools.syscall_gap.py.md#r_pid) constant in `tools.syscall_gap`
 - [`__R_PLANE__`](modules/progs.doomgeneric.r_plane.h.md#__r_plane__) macro in `progs/doomgeneric/r_plane.h`
 - [`R_PointInSubsector`](modules/progs.doomgeneric.r_main.c.md#r_pointinsubsector) function in `progs/doomgeneric/r_main.c`
 - [`R_PointInSubsector`](modules/progs.doomgeneric.r_main.h.md#r_pointinsubsector) function in `progs/doomgeneric/r_main.h`
@@ -8273,6 +9106,7 @@
 - [`R_RenderPlayerView`](modules/progs.doomgeneric.r_main.c.md#r_renderplayerview) function in `progs/doomgeneric/r_main.c`
 - [`R_RenderPlayerView`](modules/progs.doomgeneric.r_main.h.md#r_renderplayerview) function in `progs/doomgeneric/r_main.h`
 - [`R_RenderSegLoop`](modules/progs.doomgeneric.r_segs.c.md#r_rendersegloop) function in `progs/doomgeneric/r_segs.c`
+- [`R_RESUME`](modules/tools.syscall_gap.py.md#r_resume) constant in `tools.syscall_gap`
 - [`R_ScaleFromGlobalAngle`](modules/progs.doomgeneric.r_main.c.md#r_scalefromglobalangle) function in `progs/doomgeneric/r_main.c`
 - [`R_ScaleFromGlobalAngle`](modules/progs.doomgeneric.r_main.h.md#r_scalefromglobalangle) function in `progs/doomgeneric/r_main.h`
 - [`__R_SEGS__`](modules/progs.doomgeneric.r_segs.h.md#__r_segs__) macro in `progs/doomgeneric/r_segs.h`
@@ -8282,6 +9116,7 @@
 - [`__R_SKY__`](modules/progs.doomgeneric.r_sky.h.md#__r_sky__) macro in `progs/doomgeneric/r_sky.h`
 - [`R_SortVisSprites`](modules/progs.doomgeneric.r_things.c.md#r_sortvissprites) function in `progs/doomgeneric/r_things.c`
 - [`R_SortVisSprites`](modules/progs.doomgeneric.r_things.h.md#r_sortvissprites) function in `progs/doomgeneric/r_things.h`
+- [`R_START`](modules/tools.syscall_gap.py.md#r_start) constant in `tools.syscall_gap`
 - [`__R_STATE__`](modules/progs.doomgeneric.r_state.h.md#__r_state__) macro in `progs/doomgeneric/r_state.h`
 - [`R_StoreWallRange`](modules/progs.doomgeneric.r_bsp.c.md#r_storewallrange) function in `progs/doomgeneric/r_bsp.c`
 - [`R_StoreWallRange`](modules/progs.doomgeneric.r_segs.c.md#r_storewallrange) function in `progs/doomgeneric/r_segs.c`
@@ -8337,6 +9172,8 @@
 - [`ramdisk_usage`](modules/headers.kernel.h.md#ramdisk_usage) function in `headers/kernel.h`
 - [`ramdisk_write`](modules/fs.ramdisk.c.md#ramdisk_write) function in `fs/ramdisk.c`
 - [`ramdisk_write`](modules/headers.kernel.h.md#ramdisk_write) function in `headers/kernel.h`
+- [`random_attempts`](modules/tools.bx3d_tilegen.py.md#tilegenconfig-random_attempts) attribute of `TileGenConfig` in `tools.bx3d_tilegen`
+- [`random_grid`](modules/tools.bx3d_tilegen.py.md#random_grid) function in `tools.bx3d_tilegen`
 - [`range`](modules/progs.minios_abi.h.md#range) function in `progs/minios_abi.h`
 - [`RANGECHECK`](modules/progs.doomgeneric.doomdef.h.md#rangecheck) macro in `progs/doomgeneric/doomdef.h`
 - [`RANGECHECK`](modules/progs.doomgeneric.v_video.c.md#rangecheck) macro in `progs/doomgeneric/v_video.c`
@@ -8389,6 +9226,14 @@
 - [`RDFile`](modules/headers.kernel.h.md#rdfile) struct in `headers/kernel.h`
 - [`rdmsr`](modules/headers.arch.x86.msr.h.md#rdmsr) function in `headers/arch/x86/msr.h`
 - [`RDSuper`](modules/fs.ramdisk.c.md#rdsuper) struct in `fs/ramdisk.c`
+- [`RE_CASE`](modules/tools.syscall_gap.py.md#re_case) constant in `tools.syscall_gap`
+- [`RE_CASE_BLOCK_END`](modules/tools.syscall_gap.py.md#re_case_block_end) constant in `tools.syscall_gap`
+- [`RE_CASE_NUM`](modules/tools.syscall_gap.py.md#re_case_num) constant in `tools.syscall_gap`
+- [`RE_DEF`](modules/tools.syscall_gap.py.md#re_def) constant in `tools.syscall_gap`
+- [`RE_DEF_MACRO`](modules/tools.syscall_gap.py.md#re_def_macro) constant in `tools.syscall_gap`
+- [`RE_HANDLER`](modules/tools.syscall_gap.py.md#re_handler) constant in `tools.syscall_gap`
+- [`RE_HANDLER_CALL`](modules/tools.syscall_gap.py.md#re_handler_call) constant in `tools.syscall_gap`
+- [`RE_TABLE_ENTRY`](modules/tools.syscall_gap.py.md#re_table_entry) constant in `tools.syscall_gap`
 - [`read`](modules/tools.minifs_dump.py.md#fs-read) method of `FS` in `tools.minifs_dump`
 - [`read`](modules/tools.minifs_fsck.py.md#fsck-read) method of `FSCK` in `tools.minifs_fsck`
 - [`read`](modules/progs.src.grep.c.md#read) function in `progs/src/grep.c`
@@ -8417,13 +9262,14 @@
 - [`readlink`](modules/kernel.syscalls.c.md#readlink) function in `kernel/syscalls.c`
 - [`READMENATOR`](modules/tools.check_kb_sync.py.md#readmenator) constant in `tools.check_kb_sync`
 - [`READOUT_INNER`](modules/progs.topogpt3.topogpt3.c.md#readout_inner) macro in `progs/topogpt3/topogpt3.c`
-- [`realloc`](modules/arch.arm64.libc.stdlib.h.md#realloc) function in `arch/arm64/libc/stdlib.h`
+- [`realloc`](modules/arch.common.libc.stdlib.h.md#realloc) function in `arch/common/libc/stdlib.h`
 - [`realloc`](modules/headers.leakcheck.h.md#realloc) macro in `headers/leakcheck.h`
 - [`Recipe`](modules/progs.minicraft.minicraft.c.md#recipe) struct in `progs/minicraft/minicraft.c`
 - [`reconcile`](modules/tools.update_sources.py.md#reconcile) function in `tools.update_sources`
 - [`record`](modules/tools.mutate.sh.md#record) function in `tools/mutate.sh`
 - [`record_attr`](modules/progs.asm.freedom.s.md#record_attr) function in `progs/asm/freedom.s`
 - [`recovery`](modules/fs.kfile.c.md#recovery) function in `fs/kfile.c`
+- [`rect`](modules/tools.bx3d_render_trench.py.md#spriteart-rect) method of `SpriteArt` in `tools.bx3d_render_trench`
 - [`recv_body`](modules/progs.asm.freedom.s.md#recv_body) function in `progs/asm/freedom.s`
 - [`recvfrom`](modules/progs.src.freedom.c.md#recvfrom) function in `progs/src/freedom.c`
 - [`recvfrom`](modules/progs.src.http.c.md#recvfrom) function in `progs/src/http.c`
@@ -8451,6 +9297,8 @@
 - [`REDS`](modules/progs.doomgeneric.am_map.c.md#reds) macro in `progs/doomgeneric/am_map.c`
 - [`ref`](modules/tools.update_sources.py.md#repo-ref) attribute of `Repo` in `tools.update_sources`
 - [`ref`](modules/kernel.proc_sec.c.md#ref) type_alias in `kernel/proc_sec.c`
+- [`REF_BG_TOLERANCE`](modules/tools.bx3d_render_bob.py.md#ref_bg_tolerance) constant in `tools.bx3d_render_bob`
+- [`REF_SHEET`](modules/tools.bx3d_render_bob.py.md#ref_sheet) constant in `tools.bx3d_render_bob`
 - [`refcount`](modules/kernel.signal.c.md#refcount) type_alias in `kernel/signal.c`
 - [`refused`](modules/headers.kernel.h.md#refused) function in `headers/kernel.h`
 - [`refuses`](modules/headers.minifs.h.md#refuses) function in `headers/minifs.h`
@@ -8467,18 +9315,25 @@
 - [`REG_TIPG`](modules/drivers.intel_nic.c.md#reg_tipg) macro in `drivers/intel_nic.c`
 - [`regenerate_kb`](modules/tools.check_kb_sync.py.md#regenerate_kb) function in `tools.check_kb_sync`
 - [`region_sector`](modules/tools.doom_pwad.py.md#region_sector) function in `tools.doom_pwad`
-- [`REGIONS_MAX`](modules/arch.arm64.user.c.md#regions_max) macro in `arch/arm64/user.c`
+- [`REGIONS_MAX`](modules/arch.common.user.c.md#regions_max) macro in `arch/common/user.c`
 - [`register_libc_symbols`](modules/headers.kernel.h.md#register_libc_symbols) function in `headers/kernel.h`
 - [`register_libc_symbols`](modules/kernel.console.c.md#register_libc_symbols) function in `kernel/console.c`
+- [`REGISTERS`](modules/tools.profile_guest.py.md#config-registers) attribute of `Config` in `tools.profile_guest`
+- [`registers`](modules/tools.profile_guest.py.md#monitor-registers) method of `Monitor` in `tools.profile_guest`
+- [`REGISTERS`](modules/arch.riscv64.platform.c.md#registers) macro in `arch/riscv64/platform.c`
 - [`registers`](modules/kernel.sched.c.md#registers) function in `kernel/sched.c`
 - [`registry_value_t`](modules/progs.doomgeneric.d_iwad.c.md#registry_value_t) struct in `progs/doomgeneric/d_iwad.c`
 - [`regs`](modules/tools.minios_hyper.py.md#gdbchannel-regs) method of `GdbChannel` in `tools.minios_hyper`
 - [`rejectmatrix`](modules/progs.doomgeneric.p_local.h.md#rejectmatrix) variable in `progs/doomgeneric/p_local.h`
 - [`rel`](modules/tools.minios_hyper.py.md#qmpchannel-rel) method of `QmpChannel` in `tools.minios_hyper`
-- [`REL_WHEEL`](modules/arch.arm64.devices.c.md#rel_wheel) macro in `arch/arm64/devices.c`
+- [`REL_WHEEL`](modules/arch.common.devices.c.md#rel_wheel) macro in `arch/common/devices.c`
 - [`render`](modules/tools.gen_avatar.py.md#avatarpainter-render) method of `AvatarPainter` in `tools.gen_avatar`
 - [`render`](modules/tools.wm_layout_sync.py.md#wmlayoutsync-render) method of `WmLayoutSync` in `tools.wm_layout_sync`
+- [`render`](modules/tools.bx3d_render_ride.py.md#render) function in `tools.bx3d_render_ride`
+- [`render_cell_view`](modules/tools.bx3d_tilegen.py.md#render_cell_view) function in `tools.bx3d_tilegen`
 - [`render_text`](modules/tools.kernel_feature_survey.py.md#render_text) function in `tools.kernel_feature_survey`
+- [`render_view`](modules/tools.bx3d_render_bob.py.md#render_view) function in `tools.bx3d_render_bob`
+- [`render_views`](modules/tools.bx3d_tilegen.py.md#render_views) function in `tools.bx3d_tilegen`
 - [`RENEW_MAX_S`](modules/net.net_config.c.md#renew_max_s) macro in `net/net_config.c`
 - [`repl`](modules/tools.minios_hyper.py.md#repl) function in `tools.minios_hyper`
 - [`repo`](modules/tools.check_mutant_anchors.py.md#config-repo) attribute of `Config` in `tools.check_mutant_anchors`
@@ -8504,6 +9359,7 @@
 - [`respawnmonsters`](modules/progs.doomgeneric.doomstat.h.md#respawnmonsters) variable in `progs/doomgeneric/doomstat.h`
 - [`respawnparm`](modules/progs.doomgeneric.doomstat.h.md#respawnparm) variable in `progs/doomgeneric/doomstat.h`
 - [`restore_sources`](modules/tools.mutate.sh.md#restore_sources) function in `tools/mutate.sh`
+- [`result`](modules/tools.bx3d_render_trench.py.md#spriteart-result) method of `SpriteArt` in `tools.bx3d_render_trench`
 - [`resume_iretq`](modules/arch.x86.ctx_sw.S.md#resume_iretq) function in `arch/x86/ctx_sw.S`
 - [`resume_iretq`](modules/headers.sched.h.md#resume_iretq) function in `headers/sched.h`
 - [`retirement`](modules/headers.rcu.h.md#retirement) function in `headers/rcu.h`
@@ -8512,6 +9368,7 @@
 - [`returns`](modules/fs.minifs.c.md#returns) function in `fs/minifs.c`
 - [`returns`](modules/kernel.sched.c.md#returns) function in `kernel/sched.c`
 - [`rewind`](modules/progs.src.aes.c.md#rewind) function in `progs/src/aes.c`
+- [`rewind`](modules/progs.src.bx3d.h.md#rewind) function in `progs/src/bx3d.h`
 - [`rewind`](modules/progs.src.json.c.md#rewind) function in `progs/src/json.c`
 - [`rewind`](modules/progs.src.lz4.c.md#rewind) function in `progs/src/lz4.c`
 - [`rewind`](modules/progs.src.lzss.c.md#rewind) function in `progs/src/lzss.c`
@@ -8520,28 +9377,47 @@
 - [`rewrite_command`](modules/tools.filter_menu.py.md#rewrite_command) function in `tools.filter_menu`
 - [`RIBBON`](modules/tools.gen_avatar.py.md#avatarconfig-ribbon) attribute of `AvatarConfig` in `tools.gen_avatar`
 - [`ribbon`](modules/tools.gen_avatar.py.md#avatarpainter-ribbon) method of `AvatarPainter` in `tools.gen_avatar`
+- [`RIDE_CAR_MAX`](modules/progs.src.ride.c.md#ride_car_max) macro in `progs/src/ride.c`
+- [`RIDE_CAR_MIN`](modules/progs.src.ride.c.md#ride_car_min) macro in `progs/src/ride.c`
+- [`RIDE_CAR_W`](modules/progs.src.ride.c.md#ride_car_w) macro in `progs/src/ride.c`
+- [`RIDE_CAR_Y`](modules/progs.src.ride.c.md#ride_car_y) macro in `progs/src/ride.c`
+- [`RIDE_COLS`](modules/progs.src.ride.c.md#ride_cols) macro in `progs/src/ride.c`
+- [`RIDE_FRAME_MS`](modules/progs.src.ride.c.md#ride_frame_ms) macro in `progs/src/ride.c`
+- [`RIDE_SPEED_ACC`](modules/progs.src.ride.c.md#ride_speed_acc) macro in `progs/src/ride.c`
+- [`RIDE_SPEED_MAX`](modules/progs.src.ride.c.md#ride_speed_max) macro in `progs/src/ride.c`
+- [`RIDE_STEP_MS`](modules/progs.src.ride.c.md#ride_step_ms) macro in `progs/src/ride.c`
 - [`RING_ALIGN`](modules/drivers.intel_nic.c.md#ring_align) macro in `drivers/intel_nic.c`
+- [`RISCV_FP_BYTES`](modules/headers.arch.riscv64.regs.h.md#riscv_fp_bytes) macro in `headers/arch/riscv64/regs.h`
+- [`RISCV_FRAME_BYTES`](modules/headers.arch.riscv64.regs.h.md#riscv_frame_bytes) macro in `headers/arch/riscv64/regs.h`
+- [`RISCV_FRAME_PC`](modules/headers.arch.riscv64.regs.h.md#riscv_frame_pc) macro in `headers/arch/riscv64/regs.h`
+- [`RISCV_FRAME_STATUS`](modules/headers.arch.riscv64.regs.h.md#riscv_frame_status) macro in `headers/arch/riscv64/regs.h`
+- [`RISCV_IMAGE_MAGIC`](modules/headers.arch.riscv64.regs.h.md#riscv_image_magic) macro in `headers/arch/riscv64/regs.h`
+- [`RISCV_IMAGE_MAGIC2`](modules/headers.arch.riscv64.regs.h.md#riscv_image_magic2) macro in `headers/arch/riscv64/regs.h`
+- [`RISCV_IMAGE_VERSION`](modules/headers.arch.riscv64.regs.h.md#riscv_image_version) macro in `headers/arch/riscv64/regs.h`
+- [`RISCV_TEXT_OFFSET`](modules/headers.arch.riscv64.regs.h.md#riscv_text_offset) macro in `headers/arch/riscv64/regs.h`
 - [`RLIM_AS`](modules/headers.sched.h.md#rlim_as) macro in `headers/sched.h`
 - [`RLIM_CPU`](modules/headers.sched.h.md#rlim_cpu) macro in `headers/sched.h`
 - [`RLIM_EXIT_CPU`](modules/headers.sched.h.md#rlim_exit_cpu) macro in `headers/sched.h`
 - [`RLIM_NOFILE`](modules/headers.sched.h.md#rlim_nofile) macro in `headers/sched.h`
 - [`RLIM_OP_GET`](modules/headers.sched.h.md#rlim_op_get) macro in `headers/sched.h`
 - [`RLIM_OP_SET`](modules/headers.sched.h.md#rlim_op_set) macro in `headers/sched.h`
-- [`RLIMIT_CORE`](modules/arch.arm64.linux_sys.c.md#rlimit_core) macro in `arch/arm64/linux_sys.c`
+- [`RLIMIT_CORE`](modules/arch.common.linux_sys.c.md#rlimit_core) macro in `arch/common/linux_sys.c`
 - [`rlimit_cpu_exceeded`](modules/headers.sched.h.md#rlimit_cpu_exceeded) function in `headers/sched.h`
 - [`rlimit_cpu_exceeded`](modules/kernel.sched.c.md#rlimit_cpu_exceeded) function in `kernel/sched.c`
 - [`rlimit_cpu_tick`](modules/headers.sched.h.md#rlimit_cpu_tick) function in `headers/sched.h`
-- [`RLIMIT_DATA`](modules/arch.arm64.linux_sys.c.md#rlimit_data) macro in `arch/arm64/linux_sys.c`
-- [`RLIMIT_NOFILE`](modules/arch.arm64.linux_sys.c.md#rlimit_nofile) macro in `arch/arm64/linux_sys.c`
-- [`RLIMIT_STACK`](modules/arch.arm64.linux_sys.c.md#rlimit_stack) macro in `arch/arm64/linux_sys.c`
-- [`RLIMIT_STACK_BYTES`](modules/arch.arm64.linux_sys.c.md#rlimit_stack_bytes) macro in `arch/arm64/linux_sys.c`
+- [`RLIMIT_DATA`](modules/arch.common.linux_sys.c.md#rlimit_data) macro in `arch/common/linux_sys.c`
+- [`RLIMIT_NOFILE`](modules/arch.common.linux_sys.c.md#rlimit_nofile) macro in `arch/common/linux_sys.c`
+- [`RLIMIT_STACK`](modules/arch.common.linux_sys.c.md#rlimit_stack) macro in `arch/common/linux_sys.c`
+- [`RLIMIT_STACK_BYTES`](modules/arch.common.linux_sys.c.md#rlimit_stack_bytes) macro in `arch/common/linux_sys.c`
 - [`rndindex`](modules/progs.doomgeneric.doomstat.h.md#rndindex) variable in `progs/doomgeneric/doomstat.h`
-- [`RNG_BYTES`](modules/arch.arm64.devices.c.md#rng_bytes) macro in `arch/arm64/devices.c`
-- [`RNG_TMO_MS`](modules/arch.arm64.devices.c.md#rng_tmo_ms) macro in `arch/arm64/devices.c`
-- [`RNG_TRIES`](modules/arch.arm64.devices.c.md#rng_tries) macro in `arch/arm64/devices.c`
+- [`RNG_BYTES`](modules/arch.common.devices.c.md#rng_bytes) macro in `arch/common/devices.c`
+- [`RNG_TMO_MS`](modules/arch.common.devices.c.md#rng_tmo_ms) macro in `arch/common/devices.c`
+- [`RNG_TRIES`](modules/arch.common.devices.c.md#rng_tries) macro in `arch/common/devices.c`
+- [`ROAD`](modules/tools.bx3d_render_ride.py.md#road) constant in `tools.bx3d_render_ride`
 - [`rol`](modules/progs.doomgeneric.sha1.c.md#rol) macro in `progs/doomgeneric/sha1.c`
 - [`rollback`](modules/tools.update_sources.py.md#rollback) function in `tools.update_sources`
 - [`ROOT`](modules/tools.check_arch_coupling.py.md#config-root) attribute of `Config` in `tools.check_arch_coupling`
+- [`ROOT`](modules/tools.profile_guest.py.md#config-root) attribute of `Config` in `tools.profile_guest`
 - [`root`](modules/fs.zip.c.md#root) function in `fs/zip.c`
 - [`root`](modules/kernel.shell.c.md#root) function in `kernel/shell.c`
 - [`root`](modules/progs.src.getty.c.md#root) function in `progs/src/getty.c`
@@ -8551,7 +9427,7 @@
 - [`ROOT_INODE`](modules/tools.mkfs.minifs.py.md#root_inode) constant in `tools.mkfs.minifs`
 - [`roots`](modules/tools.check_spin_discipline.py.md#config-roots) attribute of `Config` in `tools.check_spin_discipline`
 - [`rounded`](modules/progs.wl.wl_mini.h.md#rounded) function in `progs/wl/wl_mini.h`
-- [`ROUNDS`](modules/progs.arm64.a64proc.c.md#rounds) macro in `progs/arm64/a64proc.c`
+- [`ROUNDS`](modules/progs.port.portproc.c.md#rounds) macro in `progs/port/portproc.c`
 - [`roundup4`](modules/tools.mkfs.minifs.py.md#roundup4) function in `tools.mkfs.minifs`
 - [`routine`](modules/smp.c.md#routine) function in `smp.c`
 - [`row_t`](modules/progs.settings.settings.c.md#row_t) struct in `progs/settings/settings.c`
@@ -8592,10 +9468,10 @@
 - [`RTC_HOUR_MIN`](modules/drivers.rtc.c.md#rtc_hour_min) macro in `drivers/rtc.c`
 - [`RTC_MIN_MAX`](modules/drivers.rtc.c.md#rtc_min_max) macro in `drivers/rtc.c`
 - [`RTC_MIN_MIN`](modules/drivers.rtc.c.md#rtc_min_min) macro in `drivers/rtc.c`
-- [`rtc_read_date`](modules/arch.arm64.platform.c.md#rtc_read_date) function in `arch/arm64/platform.c`
+- [`rtc_read_date`](modules/arch.common.clock.c.md#rtc_read_date) function in `arch/common/clock.c`
 - [`rtc_read_date`](modules/drivers.rtc.c.md#rtc_read_date) function in `drivers/rtc.c`
 - [`rtc_read_date`](modules/headers.rtc.h.md#rtc_read_date) function in `headers/rtc.h`
-- [`rtc_read_tod`](modules/arch.arm64.platform.c.md#rtc_read_tod) function in `arch/arm64/platform.c`
+- [`rtc_read_tod`](modules/arch.common.clock.c.md#rtc_read_tod) function in `arch/common/clock.c`
 - [`rtc_read_tod`](modules/drivers.rtc.c.md#rtc_read_tod) function in `drivers/rtc.c`
 - [`rtc_read_tod`](modules/headers.kernel.h.md#rtc_read_tod) function in `headers/kernel.h`
 - [`rtc_read_tod`](modules/headers.rtc.h.md#rtc_read_tod) function in `headers/rtc.h`
@@ -8609,26 +9485,28 @@
 - [`RTC_REG_YEAR`](modules/drivers.rtc.c.md#rtc_reg_year) macro in `drivers/rtc.c`
 - [`RTC_SEC_MAX`](modules/drivers.rtc.c.md#rtc_sec_max) macro in `drivers/rtc.c`
 - [`RTC_SEC_MIN`](modules/drivers.rtc.c.md#rtc_sec_min) macro in `drivers/rtc.c`
+- [`RTC_TIME_HIGH`](modules/arch.riscv64.platform.c.md#rtc_time_high) macro in `arch/riscv64/platform.c`
+- [`RTC_TIME_LOW`](modules/arch.riscv64.platform.c.md#rtc_time_low) macro in `arch/riscv64/platform.c`
 - [`RTC_UPDATE_IN_PROGRESS`](modules/drivers.rtc.c.md#rtc_update_in_progress) macro in `drivers/rtc.c`
 - [`RTC_UPDATE_WAIT`](modules/drivers.rtc.c.md#rtc_update_wait) macro in `drivers/rtc.c`
 - [`rtc_wall_seconds`](modules/drivers.rtc.c.md#rtc_wall_seconds) function in `drivers/rtc.c`
 - [`rtc_wall_seconds`](modules/headers.rtc.h.md#rtc_wall_seconds) function in `headers/rtc.h`
-- [`rtl_counters`](modules/arch.arm64.absent.c.md#rtl_counters) function in `arch/arm64/absent.c`
+- [`rtl_counters`](modules/arch.common.absent.c.md#rtl_counters) function in `arch/common/absent.c`
 - [`rtl_counters`](modules/headers.net.rtl8139.h.md#rtl_counters) function in `headers/net/rtl8139.h`
 - [`rtl_counters`](modules/net.rtl8139.c.md#rtl_counters) function in `net/rtl8139.c`
-- [`rtl_get_mac`](modules/arch.arm64.absent.c.md#rtl_get_mac) function in `arch/arm64/absent.c`
+- [`rtl_get_mac`](modules/arch.common.absent.c.md#rtl_get_mac) function in `arch/common/absent.c`
 - [`rtl_get_mac`](modules/headers.net.rtl8139.h.md#rtl_get_mac) function in `headers/net/rtl8139.h`
 - [`rtl_get_mac`](modules/net.rtl8139.c.md#rtl_get_mac) function in `net/rtl8139.c`
-- [`rtl_init`](modules/arch.arm64.absent.c.md#rtl_init) function in `arch/arm64/absent.c`
+- [`rtl_init`](modules/arch.common.absent.c.md#rtl_init) function in `arch/common/absent.c`
 - [`rtl_init`](modules/headers.net.rtl8139.h.md#rtl_init) function in `headers/net/rtl8139.h`
 - [`rtl_init`](modules/net.rtl8139.c.md#rtl_init) function in `net/rtl8139.c`
-- [`rtl_iobase`](modules/arch.arm64.absent.c.md#rtl_iobase) function in `arch/arm64/absent.c`
+- [`rtl_iobase`](modules/arch.common.absent.c.md#rtl_iobase) function in `arch/common/absent.c`
 - [`rtl_iobase`](modules/headers.net.rtl8139.h.md#rtl_iobase) function in `headers/net/rtl8139.h`
 - [`rtl_iobase`](modules/net.rtl8139.c.md#rtl_iobase) function in `net/rtl8139.c`
 - [`RTL_MIN_FRAME`](modules/net.rtl8139.c.md#rtl_min_frame) macro in `net/rtl8139.c`
-- [`rtl_poll`](modules/arch.arm64.absent.c.md#rtl_poll) function in `arch/arm64/absent.c`
+- [`rtl_poll`](modules/arch.common.absent.c.md#rtl_poll) function in `arch/common/absent.c`
 - [`rtl_poll`](modules/net.rtl8139.c.md#rtl_poll) function in `net/rtl8139.c`
-- [`rtl_present`](modules/arch.arm64.absent.c.md#rtl_present) function in `arch/arm64/absent.c`
+- [`rtl_present`](modules/arch.common.absent.c.md#rtl_present) function in `arch/common/absent.c`
 - [`rtl_present`](modules/headers.net.rtl8139.h.md#rtl_present) function in `headers/net/rtl8139.h`
 - [`rtl_present`](modules/net.rtl8139.c.md#rtl_present) function in `net/rtl8139.c`
 - [`RTL_REG_9346CR`](modules/net.rtl8139.c.md#rtl_reg_9346cr) macro in `net/rtl8139.c`
@@ -8639,7 +9517,7 @@
 - [`RTL_REG_RBSTART`](modules/net.rtl8139.c.md#rtl_reg_rbstart) macro in `net/rtl8139.c`
 - [`RTL_REG_TSAD0`](modules/net.rtl8139.c.md#rtl_reg_tsad0) macro in `net/rtl8139.c`
 - [`RTL_REG_TSD0`](modules/net.rtl8139.c.md#rtl_reg_tsd0) macro in `net/rtl8139.c`
-- [`rtl_send`](modules/arch.arm64.absent.c.md#rtl_send) function in `arch/arm64/absent.c`
+- [`rtl_send`](modules/arch.common.absent.c.md#rtl_send) function in `arch/common/absent.c`
 - [`rtl_send`](modules/headers.net.rtl8139.h.md#rtl_send) function in `headers/net/rtl8139.h`
 - [`rtl_send`](modules/net.rtl8139.c.md#rtl_send) function in `net/rtl8139.c`
 - [`RTL_TX_YIELD_EVERY`](modules/net.rtl8139.c.md#rtl_tx_yield_every) macro in `net/rtl8139.c`
@@ -8652,6 +9530,7 @@
 - [`run_python`](modules/mcp.minios_mcp.py.md#miniossession-run_python) method of `MiniOSSession` in `mcp.minios_mcp`
 - [`run_selftest`](modules/tools.minios_hyper.py.md#run_selftest) function in `tools.minios_hyper`
 - [`run_test`](modules/mcp.minios_mcp.py.md#miniossession-run_test) method of `MiniOSSession` in `mcp.minios_mcp`
+- [`run_traced`](modules/tools.syscall_gap.py.md#run_traced) function in `tools.syscall_gap`
 - [`Runtime`](modules/progs.lisp.lisp.c.md#runtime) type_alias in `progs/lisp/lisp.c`
 - [`Runtime`](modules/progs.lisp.lisp.c.md#runtime) struct in `progs/lisp/lisp.c`
 - [`rw_angle1`](modules/progs.doomgeneric.r_state.h.md#rw_angle1) variable in `progs/doomgeneric/r_state.h`
@@ -8682,24 +9561,25 @@
 
 ## S
 
+- [`S`](modules/tools.bx3d_render_trench.py.md#spriteart-s) attribute of `SpriteArt` in `tools.bx3d_render_trench`
 - [`S_ATTENUATOR`](modules/progs.doomgeneric.s_sound.c.md#s_attenuator) macro in `progs/doomgeneric/s_sound.c`
 - [`S_ChangeMusic`](modules/progs.doomgeneric.s_sound.c.md#s_changemusic) function in `progs/doomgeneric/s_sound.c`
 - [`S_ChangeMusic`](modules/progs.doomgeneric.s_sound.h.md#s_changemusic) function in `progs/doomgeneric/s_sound.h`
 - [`S_CLIPPING_DIST`](modules/progs.doomgeneric.s_sound.c.md#s_clipping_dist) macro in `progs/doomgeneric/s_sound.c`
 - [`S_CLOSE_DIST`](modules/progs.doomgeneric.s_sound.c.md#s_close_dist) macro in `progs/doomgeneric/s_sound.c`
-- [`S_IFCHR_TTY`](modules/arch.arm64.linux_sys.c.md#s_ifchr_tty) macro in `arch/arm64/linux_sys.c`
+- [`S_IFCHR_TTY`](modules/arch.common.linux_sys.c.md#s_ifchr_tty) macro in `arch/common/linux_sys.c`
 - [`S_IFDIR`](modules/tools.minifs_dump.py.md#s_ifdir) constant in `tools.minifs_dump`
 - [`S_IFDIR`](modules/tools.minifs_fsck.py.md#s_ifdir) constant in `tools.minifs_fsck`
 - [`S_IFDIR`](modules/tools.minifs_saves.py.md#s_ifdir) constant in `tools.minifs_saves`
 - [`S_IFDIR`](modules/tools.mkfs.minifs.py.md#s_ifdir) constant in `tools.mkfs.minifs`
-- [`S_IFDIR_DEFAULT`](modules/arch.arm64.linux_sys.c.md#s_ifdir_default) macro in `arch/arm64/linux_sys.c`
-- [`S_IFIFO_PIPE`](modules/arch.arm64.linux_sys.c.md#s_ififo_pipe) macro in `arch/arm64/linux_sys.c`
+- [`S_IFDIR_DEFAULT`](modules/arch.common.linux_sys.c.md#s_ifdir_default) macro in `arch/common/linux_sys.c`
+- [`S_IFIFO_PIPE`](modules/arch.common.linux_sys.c.md#s_ififo_pipe) macro in `arch/common/linux_sys.c`
 - [`S_IFMT`](modules/tools.minifs_dump.py.md#s_ifmt) constant in `tools.minifs_dump`
 - [`S_IFMT`](modules/tools.minifs_fsck.py.md#s_ifmt) constant in `tools.minifs_fsck`
 - [`S_IFMT`](modules/tools.minifs_saves.py.md#s_ifmt) constant in `tools.minifs_saves`
 - [`S_IFREG`](modules/tools.mkfs.minifs.py.md#s_ifreg) constant in `tools.mkfs.minifs`
-- [`S_IFREG_DEFAULT`](modules/arch.arm64.linux_sys.c.md#s_ifreg_default) macro in `arch/arm64/linux_sys.c`
-- [`S_IFREG_EXEC`](modules/arch.arm64.linux_sys.c.md#s_ifreg_exec) macro in `arch/arm64/linux_sys.c`
+- [`S_IFREG_DEFAULT`](modules/arch.common.linux_sys.c.md#s_ifreg_default) macro in `arch/common/linux_sys.c`
+- [`S_IFREG_EXEC`](modules/arch.common.linux_sys.c.md#s_ifreg_exec) macro in `arch/common/linux_sys.c`
 - [`S_Init`](modules/progs.doomgeneric.s_sound.c.md#s_init) function in `progs/doomgeneric/s_sound.c`
 - [`S_Init`](modules/progs.doomgeneric.s_sound.h.md#s_init) function in `progs/doomgeneric/s_sound.h`
 - [`S_music`](modules/progs.doomgeneric.sounds.h.md#s_music) variable in `progs/doomgeneric/sounds.h`
@@ -8729,11 +9609,13 @@
 - [`S_StopSound`](modules/progs.doomgeneric.s_sound.h.md#s_stopsound) function in `progs/doomgeneric/s_sound.h`
 - [`S_UpdateSounds`](modules/progs.doomgeneric.s_sound.c.md#s_updatesounds) function in `progs/doomgeneric/s_sound.c`
 - [`S_UpdateSounds`](modules/progs.doomgeneric.s_sound.h.md#s_updatesounds) function in `progs/doomgeneric/s_sound.h`
+- [`SAMPLE_GAP_S`](modules/tools.profile_guest.py.md#config-sample_gap_s) attribute of `Config` in `tools.profile_guest`
 - [`SAMPLE_RATE`](modules/progs.src.opl3.c.md#sample_rate) macro in `progs/src/opl3.c`
 - [`SANITIZE_COPY_IN`](modules/headers.sanitize.h.md#sanitize_copy_in) macro in `headers/sanitize.h`
 - [`SANITIZE_LEN_NEG`](modules/headers.sanitize.h.md#sanitize_len_neg) macro in `headers/sanitize.h`
 - [`SANITIZE_RANGE`](modules/headers.sanitize.h.md#sanitize_range) macro in `headers/sanitize.h`
 - [`SANITIZE_STR`](modules/headers.sanitize.h.md#sanitize_str) macro in `headers/sanitize.h`
+- [`SATP_SV39`](modules/headers.arch.riscv64.regs.h.md#satp_sv39) macro in `headers/arch/riscv64/regs.h`
 - [`save`](modules/mcp.minios_addons.py.md#addonstate-save) method of `AddonState` in `mcp.minios_addons`
 - [`save_acq`](modules/tools.check_spin_discipline.py.md#config-save_acq) attribute of `Config` in `tools.check_spin_discipline`
 - [`SAVE_PATH`](modules/progs.minicraft.minicraft.c.md#save_path) macro in `progs/minicraft/minicraft.c`
@@ -8765,7 +9647,7 @@
 - [`SB16_CMD_SET_FREQ`](modules/drivers.sb16.c.md#sb16_cmd_set_freq) macro in `drivers/sb16.c`
 - [`SB16_CMD_SPK_OFF`](modules/drivers.sb16.c.md#sb16_cmd_spk_off) macro in `drivers/sb16.c`
 - [`SB16_CMD_SPK_ON`](modules/drivers.sb16.c.md#sb16_cmd_spk_on) macro in `drivers/sb16.c`
-- [`sb16_counters`](modules/arch.arm64.absent.c.md#sb16_counters) function in `arch/arm64/absent.c`
+- [`sb16_counters`](modules/arch.common.absent.c.md#sb16_counters) function in `arch/common/absent.c`
 - [`sb16_counters`](modules/drivers.sb16.c.md#sb16_counters) function in `drivers/sb16.c`
 - [`sb16_counters`](modules/headers.sb16.h.md#sb16_counters) function in `headers/sb16.h`
 - [`sb16_counters_t`](modules/headers.sb16.h.md#sb16_counters_t) struct in `headers/sb16.h`
@@ -8787,7 +9669,7 @@
 - [`SB16_IRQ_ACK`](modules/drivers.sb16.c.md#sb16_irq_ack) macro in `drivers/sb16.c`
 - [`sb16_legacy_busy`](modules/drivers.sb16.c.md#sb16_legacy_busy) function in `drivers/sb16.c`
 - [`sb16_legacy_busy`](modules/headers.sb16.h.md#sb16_legacy_busy) function in `headers/sb16.h`
-- [`sb16_mode_active`](modules/arch.arm64.absent.c.md#sb16_mode_active) function in `arch/arm64/absent.c`
+- [`sb16_mode_active`](modules/arch.common.absent.c.md#sb16_mode_active) function in `arch/common/absent.c`
 - [`sb16_mode_active`](modules/drivers.sb16.c.md#sb16_mode_active) function in `drivers/sb16.c`
 - [`sb16_mode_active`](modules/headers.sb16.h.md#sb16_mode_active) function in `headers/sb16.h`
 - [`SB16_MODE_PCM`](modules/drivers.sb16.c.md#sb16_mode_pcm) macro in `drivers/sb16.c`
@@ -8802,13 +9684,13 @@
 - [`sb16_pcm_submit`](modules/headers.sb16.h.md#sb16_pcm_submit) function in `headers/sb16.h`
 - [`sb16_poll`](modules/drivers.sb16.c.md#sb16_poll) function in `drivers/sb16.c`
 - [`sb16_poll`](modules/headers.sb16.h.md#sb16_poll) function in `headers/sb16.h`
-- [`sb16_present`](modules/arch.arm64.absent.c.md#sb16_present) function in `arch/arm64/absent.c`
+- [`sb16_present`](modules/arch.common.absent.c.md#sb16_present) function in `arch/common/absent.c`
 - [`sb16_present`](modules/drivers.sb16.c.md#sb16_present) function in `drivers/sb16.c`
 - [`sb16_present`](modules/headers.sb16.h.md#sb16_present) function in `headers/sb16.h`
 - [`sb16_pump`](modules/drivers.sb16.c.md#sb16_pump) function in `drivers/sb16.c`
 - [`sb16_pump`](modules/headers.sb16.h.md#sb16_pump) function in `headers/sb16.h`
 - [`SB16_RING_CAP`](modules/headers.sb16.h.md#sb16_ring_cap) macro in `headers/sb16.h`
-- [`sb16_ring_free`](modules/arch.arm64.absent.c.md#sb16_ring_free) function in `arch/arm64/absent.c`
+- [`sb16_ring_free`](modules/arch.common.absent.c.md#sb16_ring_free) function in `arch/common/absent.c`
 - [`sb16_ring_free`](modules/drivers.sb16.c.md#sb16_ring_free) function in `drivers/sb16.c`
 - [`sb16_ring_free`](modules/headers.sb16.h.md#sb16_ring_free) function in `headers/sb16.h`
 - [`SB16_SILENCE_SLOT`](modules/drivers.sb16.c.md#sb16_silence_slot) macro in `drivers/sb16.c`
@@ -8817,7 +9699,7 @@
 - [`SB16_STREAM_BUF`](modules/headers.sb16.h.md#sb16_stream_buf) macro in `headers/sb16.h`
 - [`sb16_stream_close`](modules/drivers.sb16.c.md#sb16_stream_close) function in `drivers/sb16.c`
 - [`sb16_stream_close`](modules/headers.sb16.h.md#sb16_stream_close) function in `headers/sb16.h`
-- [`sb16_stream_count`](modules/arch.arm64.absent.c.md#sb16_stream_count) function in `arch/arm64/absent.c`
+- [`sb16_stream_count`](modules/arch.common.absent.c.md#sb16_stream_count) function in `arch/common/absent.c`
 - [`sb16_stream_count`](modules/drivers.sb16.c.md#sb16_stream_count) function in `drivers/sb16.c`
 - [`sb16_stream_count`](modules/headers.sb16.h.md#sb16_stream_count) function in `headers/sb16.h`
 - [`sb16_stream_open`](modules/drivers.sb16.c.md#sb16_stream_open) function in `drivers/sb16.c`
@@ -8849,6 +9731,13 @@
 - [`sb_reset`](modules/headers.kernel.h.md#sb_reset) function in `headers/kernel.h`
 - [`sb_reset`](modules/kernel.scrollback.c.md#sb_reset) function in `kernel/scrollback.c`
 - [`SBARHEIGHT`](modules/progs.doomgeneric.r_draw.c.md#sbarheight) macro in `progs/doomgeneric/r_draw.c`
+- [`SBI_BASE_PROBE`](modules/arch.riscv64.platform.c.md#sbi_base_probe) macro in `arch/riscv64/platform.c`
+- [`SBI_EXT_BASE`](modules/arch.riscv64.platform.c.md#sbi_ext_base) macro in `arch/riscv64/platform.c`
+- [`SBI_EXT_RESET`](modules/arch.riscv64.platform.c.md#sbi_ext_reset) macro in `arch/riscv64/platform.c`
+- [`SBI_EXT_TIME`](modules/arch.riscv64.platform.c.md#sbi_ext_time) macro in `arch/riscv64/platform.c`
+- [`SBI_RESET_COLD`](modules/arch.riscv64.platform.c.md#sbi_reset_cold) macro in `arch/riscv64/platform.c`
+- [`SBI_RESET_SHUTDOWN`](modules/arch.riscv64.platform.c.md#sbi_reset_shutdown) macro in `arch/riscv64/platform.c`
+- [`sbi_result_t`](modules/arch.riscv64.platform.c.md#sbi_result_t) struct in `arch/riscv64/platform.c`
 - [`SBPF_A`](modules/headers.seccomp_bpf.h.md#sbpf_a) macro in `headers/seccomp_bpf.h`
 - [`SBPF_ABS`](modules/headers.seccomp_bpf.h.md#sbpf_abs) macro in `headers/seccomp_bpf.h`
 - [`sbpf_action_rank`](modules/headers.seccomp_bpf.h.md#sbpf_action_rank) function in `headers/seccomp_bpf.h`
@@ -8857,6 +9746,7 @@
 - [`SBPF_ALU`](modules/headers.seccomp_bpf.h.md#sbpf_alu) macro in `headers/seccomp_bpf.h`
 - [`SBPF_AND`](modules/headers.seccomp_bpf.h.md#sbpf_and) macro in `headers/seccomp_bpf.h`
 - [`SBPF_AUDIT_ARCH_AARCH64`](modules/headers.seccomp_bpf.h.md#sbpf_audit_arch_aarch64) macro in `headers/seccomp_bpf.h`
+- [`SBPF_AUDIT_ARCH_RISCV64`](modules/headers.seccomp_bpf.h.md#sbpf_audit_arch_riscv64) macro in `headers/seccomp_bpf.h`
 - [`SBPF_AUDIT_ARCH_X86_64`](modules/headers.seccomp_bpf.h.md#sbpf_audit_arch_x86_64) macro in `headers/seccomp_bpf.h`
 - [`sbpf_check`](modules/headers.seccomp_bpf.h.md#sbpf_check) function in `headers/seccomp_bpf.h`
 - [`sbpf_check`](modules/kernel.seccomp_bpf.c.md#sbpf_check) function in `kernel/seccomp_bpf.c`
@@ -8981,7 +9871,7 @@
 - [`SC_Q`](modules/progs.minicraft.minicraft.c.md#sc_q) macro in `progs/minicraft/minicraft.c`
 - [`SC_R`](modules/progs.minicraft.minicraft.c.md#sc_r) macro in `progs/minicraft/minicraft.c`
 - [`sc_record`](modules/kernel.syscalls.c.md#sc_record) struct in `kernel/syscalls.c`
-- [`sc_record_dump`](modules/arch.arm64.process.c.md#sc_record_dump) function in `arch/arm64/process.c`
+- [`sc_record_dump`](modules/arch.common.process.c.md#sc_record_dump) function in `arch/common/process.c`
 - [`sc_record_dump`](modules/headers.kernel.h.md#sc_record_dump) function in `headers/kernel.h`
 - [`sc_record_dump`](modules/kernel.syscalls.c.md#sc_record_dump) function in `kernel/syscalls.c`
 - [`SC_RECORD_LEN`](modules/kernel.syscalls.c.md#sc_record_len) macro in `kernel/syscalls.c`
@@ -9009,14 +9899,17 @@
 - [`scalelightfixed`](modules/progs.doomgeneric.r_main.h.md#scalelightfixed) variable in `progs/doomgeneric/r_main.h`
 - [`scan`](modules/tools.check_arch_coupling.py.md#scan) function in `tools.check_arch_coupling`
 - [`scan_dir`](modules/tools.minifs_fsck.py.md#fsck-scan_dir) method of `FSCK` in `tools.minifs_fsck`
-- [`SCAN_EXTENDED`](modules/arch.arm64.devices.c.md#scan_extended) macro in `arch/arm64/devices.c`
+- [`SCAN_EXTENDED`](modules/arch.common.devices.c.md#scan_extended) macro in `arch/common/devices.c`
 - [`scan_files`](modules/tools.check_no_telemetry.py.md#scan_files) function in `tools.check_no_telemetry`
 - [`scan_globs`](modules/tools.check_no_telemetry.py.md#config-scan_globs) attribute of `Config` in `tools.check_no_telemetry`
 - [`scan_inode`](modules/tools.minifs_fsck.py.md#fsck-scan_inode) method of `FSCK` in `tools.minifs_fsck`
 - [`scan_key`](modules/tools.check_provenance.py.md#config-scan_key) attribute of `Config` in `tools.check_provenance`
-- [`SCAN_RELEASE`](modules/arch.arm64.devices.c.md#scan_release) macro in `arch/arm64/devices.c`
+- [`SCAN_RELEASE`](modules/arch.common.devices.c.md#scan_release) macro in `arch/common/devices.c`
+- [`SCAUSE_INTERRUPT`](modules/headers.arch.riscv64.regs.h.md#scause_interrupt) macro in `headers/arch/riscv64/regs.h`
+- [`SCENE_H`](modules/tools.bx3d_render_trench.py.md#scene_h) constant in `tools.bx3d_render_trench`
+- [`scenery`](modules/tools.bx3d_render_ride.py.md#scenery) function in `tools.bx3d_render_ride`
 - [`SCHED_BASE_QUANTUM`](modules/headers.sched.h.md#sched_base_quantum) macro in `headers/sched.h`
-- [`sched_idle_on_kernel_cr3`](modules/arch.arm64.process.c.md#sched_idle_on_kernel_cr3) function in `arch/arm64/process.c`
+- [`sched_idle_on_kernel_cr3`](modules/arch.common.process.c.md#sched_idle_on_kernel_cr3) function in `arch/common/process.c`
 - [`sched_idle_on_kernel_cr3`](modules/headers.sched.h.md#sched_idle_on_kernel_cr3) function in `headers/sched.h`
 - [`sched_idle_on_kernel_cr3`](modules/kernel.sched.c.md#sched_idle_on_kernel_cr3) function in `kernel/sched.c`
 - [`sched_init`](modules/headers.sched.h.md#sched_init) function in `headers/sched.h`
@@ -9031,15 +9924,18 @@
 - [`sched_ready`](modules/headers.sched.h.md#sched_ready) variable in `headers/sched.h`
 - [`sched_set_nice`](modules/headers.sched.h.md#sched_set_nice) function in `headers/sched.h`
 - [`sched_set_nice`](modules/kernel.sched.c.md#sched_set_nice) function in `kernel/sched.c`
-- [`schedtop_report`](modules/arch.arm64.process.c.md#schedtop_report) function in `arch/arm64/process.c`
+- [`schedtop_report`](modules/arch.common.process.c.md#schedtop_report) function in `arch/common/process.c`
 - [`schedtop_report`](modules/headers.sched.h.md#schedtop_report) function in `headers/sched.h`
 - [`schedtop_report`](modules/kernel.sched.c.md#schedtop_report) function in `kernel/sched.c`
-- [`schedule`](modules/arch.arm64.task.c.md#schedule) function in `arch/arm64/task.c`
+- [`schedule`](modules/arch.common.task.c.md#schedule) function in `arch/common/task.c`
 - [`schedule`](modules/headers.sched.h.md#schedule) function in `headers/sched.h`
 - [`schedule`](modules/kernel.sched.c.md#schedule) function in `kernel/sched.c`
 - [`schedule`](modules/kernel.sched.c.md#schedule) function in `kernel/sched.c`
+- [`schema`](modules/tools.syscall_gap.py.md#config-schema) attribute of `Config` in `tools.syscall_gap`
+- [`SCHEMA`](modules/tools.syscall_gap.py.md#schema) constant in `tools.syscall_gap`
 - [`schema_key`](modules/tools.check_provenance.py.md#config-schema_key) attribute of `Config` in `tools.check_provenance`
 - [`schema_version`](modules/tools.check_provenance.py.md#config-schema_version) attribute of `Config` in `tools.check_provenance`
+- [`SCOUNTEREN_TIME`](modules/headers.arch.riscv64.regs.h.md#scounteren_time) macro in `headers/arch/riscv64/regs.h`
 - [`screen_bpp`](modules/progs.doomgeneric.i_video.h.md#screen_bpp) variable in `progs/doomgeneric/i_video.h`
 - [`screen_height`](modules/progs.doomgeneric.i_video.h.md#screen_height) variable in `progs/doomgeneric/i_video.h`
 - [`screen_mode_t`](modules/progs.doomgeneric.i_video.h.md#screen_mode_t) struct in `progs/doomgeneric/i_video.h`
@@ -9054,6 +9950,7 @@
 - [`screenvisible`](modules/progs.doomgeneric.i_video.h.md#screenvisible) variable in `progs/doomgeneric/i_video.h`
 - [`SCREENWIDTH`](modules/progs.doomgeneric.i_video.h.md#screenwidth) macro in `progs/doomgeneric/i_video.h`
 - [`SCREENWIDTH_4_3`](modules/progs.doomgeneric.i_video.h.md#screenwidth_4_3) macro in `progs/doomgeneric/i_video.h`
+- [`scroll`](modules/tools.profile_guest.py.md#scroll) function in `tools.profile_guest`
 - [`SCROLLBACK_ROWS`](modules/kernel.scrollback.c.md#scrollback_rows) macro in `kernel/scrollback.c`
 - [`SCROLLBAR_PAD`](modules/headers.vga_fb.h.md#scrollbar_pad) macro in `headers/vga_fb.h`
 - [`SCROLLBAR_W`](modules/headers.vga_fb.h.md#scrollbar_w) macro in `headers/vga_fb.h`
@@ -9068,32 +9965,37 @@
 - [`SDL_GetTicks`](modules/progs.pokemon.minios_stubs.SDL.h.md#sdl_getticks) function in `progs/pokemon/minios_stubs/SDL.h`
 - [`SDL_H_STUB_MINIOS`](modules/progs.pokemon.minios_stubs.SDL.h.md#sdl_h_stub_minios) macro in `progs/pokemon/minios_stubs/SDL.h`
 - [`seal_inode`](modules/tools.mkfs.minifs.py.md#minifs-seal_inode) method of `MiniFS` in `tools.mkfs.minifs`
+- [`sec_args_t`](modules/kernel.proc_sec.c.md#sec_args_t) struct in `kernel/proc_sec.c`
+- [`SEC_AUDIT_ARCH`](modules/kernel.proc_sec.c.md#sec_audit_arch) macro in `kernel/proc_sec.c`
 - [`SEC_AUDIT_ARCH`](modules/kernel.proc_sec.c.md#sec_audit_arch) macro in `kernel/proc_sec.c`
 - [`SEC_AUDIT_ARCH`](modules/kernel.proc_sec.c.md#sec_audit_arch) macro in `kernel/proc_sec.c`
 - [`sec_filter`](modules/kernel.proc_sec.c.md#sec_filter) struct in `kernel/proc_sec.c`
 - [`SEC_STRICT_LEN`](modules/kernel.proc_sec.c.md#sec_strict_len) macro in `kernel/proc_sec.c`
-- [`seccomp_allow_one`](modules/arch.arm64.process.c.md#seccomp_allow_one) function in `arch/arm64/process.c`
 - [`seccomp_allow_one`](modules/headers.sched.h.md#seccomp_allow_one) function in `headers/sched.h`
-- [`seccomp_allow_one`](modules/kernel.sched.c.md#seccomp_allow_one) function in `kernel/sched.c`
-- [`SECCOMP_BIT`](modules/headers.sched.h.md#seccomp_bit) macro in `headers/sched.h`
+- [`seccomp_allow_one`](modules/kernel.proc_sec.c.md#seccomp_allow_one) function in `kernel/proc_sec.c`
 - [`seccomp_denied`](modules/headers.sched.h.md#seccomp_denied) function in `headers/sched.h`
-- [`seccomp_denied`](modules/kernel.sched.c.md#seccomp_denied) function in `kernel/sched.c`
-- [`seccomp_deny_one`](modules/arch.arm64.process.c.md#seccomp_deny_one) function in `arch/arm64/process.c`
+- [`seccomp_denied`](modules/kernel.proc_sec.c.md#seccomp_denied) function in `kernel/proc_sec.c`
+- [`seccomp_deny_all`](modules/headers.sched.h.md#seccomp_deny_all) function in `headers/sched.h`
+- [`seccomp_deny_all`](modules/kernel.proc_sec.c.md#seccomp_deny_all) function in `kernel/proc_sec.c`
 - [`seccomp_deny_one`](modules/headers.sched.h.md#seccomp_deny_one) function in `headers/sched.h`
-- [`seccomp_deny_one`](modules/kernel.sched.c.md#seccomp_deny_one) function in `kernel/sched.c`
+- [`seccomp_deny_one`](modules/kernel.proc_sec.c.md#seccomp_deny_one) function in `kernel/proc_sec.c`
 - [`SECCOMP_FILTERS_MAX`](modules/headers.proc_sec.h.md#seccomp_filters_max) macro in `headers/proc_sec.h`
 - [`SECCOMP_KILL_EXIT`](modules/headers.proc_sec.h.md#seccomp_kill_exit) macro in `headers/proc_sec.h`
+- [`seccomp_mask_word`](modules/headers.sched.h.md#seccomp_mask_word) function in `headers/sched.h`
+- [`seccomp_mask_word`](modules/kernel.proc_sec.c.md#seccomp_mask_word) function in `kernel/proc_sec.c`
 - [`SECCOMP_MAX`](modules/headers.sched.h.md#seccomp_max) macro in `headers/sched.h`
 - [`SECCOMP_MIN`](modules/headers.sched.h.md#seccomp_min) macro in `headers/sched.h`
 - [`SECCOMP_OP_ALLOW_ONE`](modules/headers.sched.h.md#seccomp_op_allow_one) macro in `headers/sched.h`
 - [`SECCOMP_OP_DENY_ALL`](modules/headers.sched.h.md#seccomp_op_deny_all) macro in `headers/sched.h`
 - [`SECCOMP_OP_DENY_ONE`](modules/headers.sched.h.md#seccomp_op_deny_one) macro in `headers/sched.h`
+- [`SECCOMP_WORDS`](modules/headers.sched.h.md#seccomp_words) macro in `headers/sched.h`
+- [`SECONDS`](modules/tools.profile_guest.py.md#config-seconds) attribute of `Config` in `tools.profile_guest`
 - [`SECRETWALLCOLORS`](modules/progs.doomgeneric.am_map.c.md#secretwallcolors) macro in `progs/doomgeneric/am_map.c`
 - [`SECRETWALLRANGE`](modules/progs.doomgeneric.am_map.c.md#secretwallrange) macro in `progs/doomgeneric/am_map.c`
 - [`SECTION_RE`](modules/tools.kernel_feature_survey.py.md#surveyconfig-section_re) attribute of `SurveyConfig` in `tools.kernel_feature_survey`
 - [`SECTIONS_MAX`](modules/progs.settings.settings.c.md#sections_max) macro in `progs/settings/settings.c`
 - [`SECTOR`](modules/tools.mbr_table.py.md#config-sector) attribute of `Config` in `tools.mbr_table`
-- [`SECTOR`](modules/arch.arm64.devices.c.md#sector) macro in `arch/arm64/devices.c`
+- [`SECTOR`](modules/arch.common.devices.c.md#sector) macro in `arch/common/devices.c`
 - [`sector`](modules/progs.doomgeneric.r_defs.h.md#sector) type_alias in `progs/doomgeneric/r_defs.h`
 - [`SECTOR_BYTES`](modules/headers.arch.x86.boot.bootdefs.h.md#sector_bytes) macro in `headers/arch/x86/boot/bootdefs.h`
 - [`SECTOR_DWORD_SHIFT`](modules/headers.arch.x86.boot.bootdefs.h.md#sector_dword_shift) macro in `headers/arch/x86/boot/bootdefs.h`
@@ -9105,6 +10007,8 @@
 - [`sectors`](modules/progs.doomgeneric.r_state.h.md#sectors) variable in `progs/doomgeneric/r_state.h`
 - [`sectors_left`](modules/arch.x86.boot.stage2.S.md#sectors_left) function in `arch/x86/boot/stage2.S`
 - [`SECTORS_PER_BLOCK`](modules/headers.block.h.md#sectors_per_block) macro in `headers/block.h`
+- [`seed`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-seed) attribute of `BX3DPackConfig` in `tools.bx3d_pack`
+- [`seed`](modules/tools.bx3d_tilegen.py.md#tilegenconfig-seed) attribute of `TileGenConfig` in `tools.bx3d_tilegen`
 - [`SEEK_CUR`](modules/progs.topogpt3.topogpt3.c.md#seek_cur) macro in `progs/topogpt3/topogpt3.c`
 - [`SEEK_END`](modules/progs.topogpt3.topogpt3.c.md#seek_end) macro in `progs/topogpt3/topogpt3.c`
 - [`SEEK_SET`](modules/progs.topogpt3.topogpt3.c.md#seek_set) macro in `progs/topogpt3/topogpt3.c`
@@ -9137,6 +10041,7 @@
 - [`SELECT_TIMEOUT_MS_MAX`](modules/kernel.select.c.md#select_timeout_ms_max) macro in `kernel/select.c`
 - [`SELECT_TIMESPEC_BYTES`](modules/kernel.select.c.md#select_timespec_bytes) macro in `kernel/select.c`
 - [`SELECT_TIMEVAL_BYTES`](modules/kernel.select.c.md#select_timeval_bytes) macro in `kernel/select.c`
+- [`SELF`](modules/progs.src.bsdsec.c.md#self) macro in `progs/src/bsdsec.c`
 - [`selftest`](modules/tools.check_one_boot.py.md#selftest) function in `tools.check_one_boot`
 - [`SEM_INIT`](modules/headers.sync.h.md#sem_init) macro in `headers/sync.h`
 - [`sem_init`](modules/headers.sync.h.md#sem_init) function in `headers/sync.h`
@@ -9163,25 +10068,35 @@
 - [`SER`](modules/tools.probe_minicraft.py.md#ser) constant in `tools.probe_minicraft`
 - [`ser_e_cpu`](modules/headers.kernel.h.md#ser_e_cpu) variable in `headers/kernel.h`
 - [`SER_STASH_CAP`](modules/progs.minicraft.minicraft.c.md#ser_stash_cap) macro in `progs/minicraft/minicraft.c`
+- [`SERIAL_ABSENT`](modules/kernel.serial.c.md#serial_absent) macro in `kernel/serial.c`
 - [`serial_available`](modules/arch.arm64.platform.c.md#serial_available) function in `arch/arm64/platform.c`
+- [`serial_available`](modules/arch.riscv64.platform.c.md#serial_available) function in `arch/riscv64/platform.c`
 - [`serial_available`](modules/headers.kernel.h.md#serial_available) function in `headers/kernel.h`
 - [`serial_available`](modules/kernel.serial.c.md#serial_available) function in `kernel/serial.c`
 - [`serial_e_count`](modules/headers.kernel.h.md#serial_e_count) function in `headers/kernel.h`
 - [`serial_e_count`](modules/kernel.serial.c.md#serial_e_count) function in `kernel/serial.c`
 - [`serial_getc`](modules/arch.arm64.platform.c.md#serial_getc) function in `arch/arm64/platform.c`
+- [`serial_getc`](modules/arch.riscv64.platform.c.md#serial_getc) function in `arch/riscv64/platform.c`
 - [`serial_getc`](modules/headers.kernel.h.md#serial_getc) function in `headers/kernel.h`
 - [`serial_getc`](modules/kernel.serial.c.md#serial_getc) function in `kernel/serial.c`
+- [`SERIAL_IER_RX`](modules/kernel.serial.c.md#serial_ier_rx) macro in `kernel/serial.c`
 - [`serial_init`](modules/arch.arm64.platform.c.md#serial_init) function in `arch/arm64/platform.c`
+- [`serial_init`](modules/arch.riscv64.platform.c.md#serial_init) function in `arch/riscv64/platform.c`
 - [`serial_init`](modules/headers.kernel.h.md#serial_init) function in `headers/kernel.h`
 - [`serial_init`](modules/kernel.serial.c.md#serial_init) function in `kernel/serial.c`
+- [`serial_irq_enable`](modules/headers.kernel.h.md#serial_irq_enable) function in `headers/kernel.h`
+- [`serial_irq_enable`](modules/kernel.serial.c.md#serial_irq_enable) function in `kernel/serial.c`
 - [`serial_putc`](modules/arch.arm64.platform.c.md#serial_putc) function in `arch/arm64/platform.c`
+- [`serial_putc`](modules/arch.riscv64.platform.c.md#serial_putc) function in `arch/riscv64/platform.c`
 - [`serial_putc`](modules/headers.kernel.h.md#serial_putc) function in `headers/kernel.h`
 - [`serial_putc`](modules/kernel.serial.c.md#serial_putc) function in `kernel/serial.c`
 - [`serial_puts`](modules/arch.arm64.platform.c.md#serial_puts) function in `arch/arm64/platform.c`
+- [`serial_puts`](modules/arch.riscv64.platform.c.md#serial_puts) function in `arch/riscv64/platform.c`
 - [`serial_puts`](modules/headers.kernel.h.md#serial_puts) function in `headers/kernel.h`
 - [`serial_puts`](modules/kernel.serial.c.md#serial_puts) function in `kernel/serial.c`
 - [`serialize`](modules/tools.mkfs.minifs.py.md#minifs-serialize) method of `MiniFS` in `tools.mkfs.minifs`
 - [`server_settle`](modules/tools.boot_wl.py.md#wlbootconfig-server_settle) attribute of `WlBootConfig` in `tools.boot_wl`
+- [`set`](modules/headers.procfs.h.md#set) function in `headers/procfs.h`
 - [`set`](modules/progs.nuklear.nuklear_minios.h.md#set) function in `progs/nuklear/nuklear_minios.h`
 - [`SET_BOOL`](modules/headers.settings_model.h.md#set_bool) macro in `headers/settings_model.h`
 - [`set_def_t`](modules/headers.settings_model.h.md#set_def_t) struct in `headers/settings_model.h`
@@ -9287,6 +10202,7 @@
 - [`SHA1_UpdateString`](modules/progs.doomgeneric.sha1.h.md#sha1_updatestring) function in `progs/doomgeneric/sha1.h`
 - [`sha256`](modules/headers.tls.h.md#sha256) function in `headers/tls.h`
 - [`sha256`](modules/net.tls_crypto.c.md#sha256) function in `net/tls_crypto.c`
+- [`sha256`](modules/tools.syscall_gap.py.md#sha256) function in `tools.syscall_gap`
 - [`sha256_ctx`](modules/headers.tls.h.md#sha256_ctx) struct in `headers/tls.h`
 - [`sha256_final`](modules/headers.tls.h.md#sha256_final) function in `headers/tls.h`
 - [`sha256_final`](modules/net.tls_crypto.c.md#sha256_final) function in `net/tls_crypto.c`
@@ -9298,6 +10214,7 @@
 - [`sha384`](modules/net.tls_crypto.c.md#sha384) function in `net/tls_crypto.c`
 - [`sha512`](modules/tools.sign_elf.py.md#sha512) function in `tools.sign_elf`
 - [`shares`](modules/kernel.sched.c.md#shares) function in `kernel/sched.c`
+- [`sharp_weight`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-sharp_weight) attribute of `BX3DPackConfig` in `tools.bx3d_pack`
 - [`shdr_size`](modules/tools.sign_elf.py.md#config-shdr_size) attribute of `Config` in `tools.sign_elf`
 - [`SHELL_BUILTIN_COUNT`](modules/kernel.shell.c.md#shell_builtin_count) macro in `kernel/shell.c`
 - [`shell_cmd_edit`](modules/headers.editor.h.md#shell_cmd_edit) function in `headers/editor.h`
@@ -9322,8 +10239,8 @@
 - [`shell_login_post`](modules/headers.shell.h.md#shell_login_post) function in `headers/shell.h`
 - [`shell_login_post`](modules/kernel.shell.c.md#shell_login_post) function in `kernel/shell.c`
 - [`SHELL_LS_CAP`](modules/kernel.shell.c.md#shell_ls_cap) macro in `kernel/shell.c`
-- [`SHELL_NAME`](modules/arch.arm64.task.c.md#shell_name) macro in `arch/arm64/task.c`
-- [`shell_nchildren`](modules/arch.arm64.task.c.md#shell_nchildren) function in `arch/arm64/task.c`
+- [`SHELL_NAME`](modules/arch.common.task.c.md#shell_name) macro in `arch/common/task.c`
+- [`shell_nchildren`](modules/arch.common.task.c.md#shell_nchildren) function in `arch/common/task.c`
 - [`shell_nchildren`](modules/headers.sched.h.md#shell_nchildren) function in `headers/sched.h`
 - [`shell_nchildren`](modules/kernel.sched.c.md#shell_nchildren) function in `kernel/sched.c`
 - [`shell_parse`](modules/headers.shell.h.md#shell_parse) function in `headers/shell.h`
@@ -9340,10 +10257,10 @@
 - [`shell_readline_active`](modules/kernel.shell.c.md#shell_readline_active) function in `kernel/shell.c`
 - [`shell_readline_buf`](modules/headers.shell.h.md#shell_readline_buf) function in `headers/shell.h`
 - [`shell_readline_buf`](modules/kernel.shell.c.md#shell_readline_buf) function in `kernel/shell.c`
-- [`shell_reap_nb`](modules/arch.arm64.task.c.md#shell_reap_nb) function in `arch/arm64/task.c`
+- [`shell_reap_nb`](modules/arch.common.task.c.md#shell_reap_nb) function in `arch/common/task.c`
 - [`shell_reap_nb`](modules/headers.sched.h.md#shell_reap_nb) function in `headers/sched.h`
 - [`shell_reap_nb`](modules/kernel.sched.c.md#shell_reap_nb) function in `kernel/sched.c`
-- [`shell_reap_one`](modules/arch.arm64.task.c.md#shell_reap_one) function in `arch/arm64/task.c`
+- [`shell_reap_one`](modules/arch.common.task.c.md#shell_reap_one) function in `arch/common/task.c`
 - [`shell_reap_one`](modules/headers.sched.h.md#shell_reap_one) function in `headers/sched.h`
 - [`shell_reap_one`](modules/kernel.sched.c.md#shell_reap_one) function in `kernel/sched.c`
 - [`shell_report`](modules/headers.kernel.h.md#shell_report) function in `headers/kernel.h`
@@ -9362,10 +10279,11 @@
 - [`ShellRunDir`](modules/kernel.shell.c.md#shellrundir) struct in `kernel/shell.c`
 - [`SHF_ALLOC`](modules/kernel.loader.c.md#shf_alloc) macro in `kernel/loader.c`
 - [`SHF_EXECINSTR`](modules/kernel.loader.c.md#shf_execinstr) macro in `kernel/loader.c`
+- [`ship_sprite`](modules/tools.bx3d_render_trench.py.md#ship_sprite) function in `tools.bx3d_render_trench`
 - [`SHN_UNDEF`](modules/kernel.loader.c.md#shn_undef) macro in `kernel/loader.c`
 - [`SHORT`](modules/progs.doomgeneric.i_swap.h.md#short) macro in `progs/doomgeneric/i_swap.h`
 - [`SHORT`](modules/progs.doomgeneric.i_swap.h.md#short) macro in `progs/doomgeneric/i_swap.h`
-- [`SHORT_MS`](modules/progs.arm64.a64proc.c.md#short_ms) macro in `progs/arm64/a64proc.c`
+- [`SHORT_MS`](modules/progs.port.portproc.c.md#short_ms) macro in `progs/port/portproc.c`
 - [`short_sha`](modules/tools.update_sources.py.md#short_sha) function in `tools.update_sources`
 - [`SHORTCUT_CMD_LEN`](modules/headers.desktop_shortcuts.h.md#shortcut_cmd_len) macro in `headers/desktop_shortcuts.h`
 - [`SHORTCUT_NAME_LEN`](modules/headers.desktop_shortcuts.h.md#shortcut_name_len) macro in `headers/desktop_shortcuts.h`
@@ -9389,14 +10307,15 @@
 - [`sidedef_fmt`](modules/tools.doom_pwad.py.md#doompwadconfig-sidedef_fmt) attribute of `DoomPwadConfig` in `tools.doom_pwad`
 - [`sidemove`](modules/progs.doomgeneric.d_main.c.md#sidemove) variable in `progs/doomgeneric/d_main.c`
 - [`sides`](modules/progs.doomgeneric.r_state.h.md#sides) variable in `progs/doomgeneric/r_state.h`
+- [`SIE_TIMER`](modules/headers.arch.riscv64.regs.h.md#sie_timer) macro in `headers/arch/riscv64/regs.h`
 - [`sig`](modules/kernel.syscalls_proc.c.md#sig) function in `kernel/syscalls_proc.c`
 - [`sig_bytes`](modules/tools.sign_elf.py.md#config-sig_bytes) attribute of `Config` in `tools.sign_elf`
-- [`SIG_CHLD`](modules/arch.arm64.clone.c.md#sig_chld) macro in `arch/arm64/clone.c`
-- [`SIG_CONT`](modules/arch.arm64.clone.c.md#sig_cont) macro in `arch/arm64/clone.c`
-- [`SIG_MAX`](modules/arch.arm64.clone.c.md#sig_max) macro in `arch/arm64/clone.c`
+- [`SIG_CHLD`](modules/arch.common.clone.c.md#sig_chld) macro in `arch/common/clone.c`
+- [`SIG_CONT`](modules/arch.common.clone.c.md#sig_cont) macro in `arch/common/clone.c`
+- [`SIG_MAX`](modules/arch.common.clone.c.md#sig_max) macro in `arch/common/clone.c`
 - [`sig_shared`](modules/kernel.signal.c.md#sig_shared) struct in `kernel/signal.c`
-- [`SIG_URG`](modules/arch.arm64.clone.c.md#sig_urg) macro in `arch/arm64/clone.c`
-- [`SIG_WINCH`](modules/arch.arm64.clone.c.md#sig_winch) macro in `arch/arm64/clone.c`
+- [`SIG_URG`](modules/arch.common.clone.c.md#sig_urg) macro in `arch/common/clone.c`
+- [`SIG_WINCH`](modules/arch.common.clone.c.md#sig_winch) macro in `arch/common/clone.c`
 - [`SIGDEF_CONT`](modules/headers.ksignal.h.md#sigdef_cont) macro in `headers/ksignal.h`
 - [`SIGDEF_CORE`](modules/headers.ksignal.h.md#sigdef_core) macro in `headers/ksignal.h`
 - [`SIGDEF_IGNORE`](modules/headers.ksignal.h.md#sigdef_ignore) macro in `headers/ksignal.h`
@@ -9489,20 +10408,26 @@
 - [`sign_used`](modules/progs.asm.sign.s.md#sign_used) function in `progs/asm/sign.s`
 - [`sign_w`](modules/progs.asm.sign.s.md#sign_w) function in `progs/asm/sign.s`
 - [`sign_write`](modules/progs.asm.sign.s.md#sign_write) function in `progs/asm/sign.s`
+- [`signal_altstack_t`](modules/headers.ksignal.h.md#signal_altstack_t) struct in `headers/ksignal.h`
 - [`signal_bit`](modules/headers.ksignal.h.md#signal_bit) function in `headers/ksignal.h`
+- [`signal_blocked_set`](modules/arch.common.process.c.md#signal_blocked_set) function in `arch/common/process.c`
+- [`signal_blocked_set`](modules/headers.sched.h.md#signal_blocked_set) function in `headers/sched.h`
+- [`signal_blocked_set`](modules/kernel.signal.c.md#signal_blocked_set) function in `kernel/signal.c`
 - [`signal_default_action`](modules/headers.ksignal.h.md#signal_default_action) function in `headers/ksignal.h`
 - [`signal_deliver_at_return`](modules/headers.sched.h.md#signal_deliver_at_return) function in `headers/sched.h`
 - [`signal_deliver_at_return`](modules/kernel.signal.c.md#signal_deliver_at_return) function in `kernel/signal.c`
 - [`signal_handler_mask`](modules/headers.ksignal.h.md#signal_handler_mask) function in `headers/ksignal.h`
 - [`signal_next_pending`](modules/headers.ksignal.h.md#signal_next_pending) function in `headers/ksignal.h`
 - [`signal_notify_locked`](modules/headers.sched.h.md#signal_notify_locked) function in `headers/sched.h`
-- [`signal_pending_current`](modules/arch.arm64.process.c.md#signal_pending_current) function in `arch/arm64/process.c`
+- [`signal_pending_current`](modules/arch.common.process.c.md#signal_pending_current) function in `arch/common/process.c`
 - [`signal_pending_current`](modules/headers.sched.h.md#signal_pending_current) function in `headers/sched.h`
 - [`signal_pending_current`](modules/kernel.signal.c.md#signal_pending_current) function in `kernel/signal.c`
+- [`signal_pending_locked`](modules/headers.sched.h.md#signal_pending_locked) function in `headers/sched.h`
+- [`signal_pending_locked`](modules/kernel.signal.c.md#signal_pending_locked) function in `kernel/signal.c`
 - [`signal_rflags_restore`](modules/headers.ksignal.h.md#signal_rflags_restore) function in `headers/ksignal.h`
 - [`signal_send`](modules/headers.sched.h.md#signal_send) function in `headers/sched.h`
 - [`signal_send`](modules/kernel.signal.c.md#signal_send) function in `kernel/signal.c`
-- [`signal_send_pgrp`](modules/arch.arm64.task.c.md#signal_send_pgrp) function in `arch/arm64/task.c`
+- [`signal_send_pgrp`](modules/arch.common.task.c.md#signal_send_pgrp) function in `arch/common/task.c`
 - [`signal_send_pgrp`](modules/headers.sched.h.md#signal_send_pgrp) function in `headers/sched.h`
 - [`signal_send_pgrp`](modules/kernel.signal.c.md#signal_send_pgrp) function in `kernel/signal.c`
 - [`signal_set_add`](modules/headers.ksignal.h.md#signal_set_add) function in `headers/ksignal.h`
@@ -9565,8 +10490,11 @@
 - [`SKIP_DIRS`](modules/tools.kernel_feature_survey.py.md#surveyconfig-skip_dirs) attribute of `SurveyConfig` in `tools.kernel_feature_survey`
 - [`SKIP_TENSOR`](modules/progs.topogpt3.topogpt3.c.md#skip_tensor) macro in `progs/topogpt3/topogpt3.c`
 - [`SKIP_TENSOR16`](modules/progs.topogpt3.topogpt3.c.md#skip_tensor16) macro in `progs/topogpt3/topogpt3.c`
+- [`SKIPDIR`](modules/tools.syscall_gap.py.md#skipdir) constant in `tools.syscall_gap`
 - [`SKULLSPEED`](modules/progs.doomgeneric.p_enemy.c.md#skullspeed) macro in `progs/doomgeneric/p_enemy.c`
 - [`SKULLXOFF`](modules/progs.doomgeneric.m_menu.c.md#skullxoff) macro in `progs/doomgeneric/m_menu.c`
+- [`sky`](modules/tools.bx3d_render_ride.py.md#sky) function in `tools.bx3d_render_ride`
+- [`sky_colors`](modules/tools.bx3d_render_bob.py.md#sky_colors) function in `tools.bx3d_render_bob`
 - [`SKYFLATNAME`](modules/progs.doomgeneric.r_sky.h.md#skyflatname) macro in `progs/doomgeneric/r_sky.h`
 - [`skyflatnum`](modules/progs.doomgeneric.doomstat.h.md#skyflatnum) variable in `progs/doomgeneric/doomstat.h`
 - [`skymap`](modules/progs.doomgeneric.r_bsp.h.md#skymap) variable in `progs/doomgeneric/r_bsp.h`
@@ -9616,6 +10544,7 @@
 - [`sm_rows_y`](modules/headers.startmenu_model.h.md#sm_rows_y) function in `headers/startmenu_model.h`
 - [`SM_W`](modules/headers.startmenu_model.h.md#sm_w) macro in `headers/startmenu_model.h`
 - [`SM_WHEEL_ROWS`](modules/kernel.startmenu.c.md#sm_wheel_rows) macro in `kernel/startmenu.c`
+- [`smooth`](modules/tools.bx3d_render_ride.py.md#smooth) function in `tools.bx3d_render_ride`
 - [`smp_ap_entry`](modules/headers.smp.h.md#smp_ap_entry) function in `headers/smp.h`
 - [`smp_ap_idle_loop`](modules/headers.sched.h.md#smp_ap_idle_loop) function in `headers/sched.h`
 - [`smp_ap_idle_loop`](modules/kernel.sched.c.md#smp_ap_idle_loop) function in `kernel/sched.c`
@@ -9662,7 +10591,7 @@
 - [`socket`](modules/progs.src.freedom.c.md#socket) function in `progs/src/freedom.c`
 - [`socket`](modules/progs.src.mtop.c.md#socket) function in `progs/src/mtop.c`
 - [`SOCKET_TIMEOUT_S`](modules/progs.micropython.variants.minios.lib.mip.py.md#socket_timeout_s) constant in `progs.micropython.variants.minios.lib.mip`
-- [`SOCKETS`](modules/arch.arm64.linux_sys.c.md#sockets) macro in `arch/arm64/linux_sys.c`
+- [`SOCKETS`](modules/arch.common.linux_sys.c.md#sockets) macro in `arch/common/linux_sys.c`
 - [`sockets`](modules/headers.tls_port.h.md#sockets) function in `headers/tls_port.h`
 - [`sockets`](modules/progs.tls_u.tls_u_port.c.md#sockets) function in `progs/tls_u/tls_u_port.c`
 - [`SOFTWARE_KEY`](modules/progs.doomgeneric.d_iwad.c.md#software_key) macro in `progs/doomgeneric/d_iwad.c`
@@ -9685,6 +10614,7 @@
 - [`__SOUNDS__`](modules/progs.doomgeneric.sounds.h.md#__sounds__) macro in `progs/doomgeneric/sounds.h`
 - [`source`](modules/headers.randmix.h.md#source) function in `headers/randmix.h`
 - [`SOURCE_SUFFIXES`](modules/tools.kernel_feature_survey.py.md#surveyconfig-source_suffixes) attribute of `SurveyConfig` in `tools.kernel_feature_survey`
+- [`sp_ellipse`](modules/tools.bx3d_render_bob.py.md#sp_ellipse) function in `tools.bx3d_render_bob`
 - [`sp_entry`](modules/progs.src.secprobe.c.md#sp_entry) function in `progs/src/secprobe.c`
 - [`SP_FRAGS`](modules/progs.doomgeneric.wi_stuff.c.md#sp_frags) macro in `progs/doomgeneric/wi_stuff.c`
 - [`SP_ITEMS`](modules/progs.doomgeneric.wi_stuff.c.md#sp_items) macro in `progs/doomgeneric/wi_stuff.c`
@@ -9692,6 +10622,8 @@
 - [`sp_note`](modules/progs.src.secprobe.c.md#sp_note) struct in `progs/src/secprobe.c`
 - [`SP_PAR`](modules/progs.doomgeneric.wi_stuff.c.md#sp_par) macro in `progs/doomgeneric/wi_stuff.c`
 - [`SP_PAUSE`](modules/progs.doomgeneric.wi_stuff.c.md#sp_pause) macro in `progs/doomgeneric/wi_stuff.c`
+- [`sp_poly`](modules/tools.bx3d_render_bob.py.md#sp_poly) function in `tools.bx3d_render_bob`
+- [`sp_rect`](modules/tools.bx3d_render_bob.py.md#sp_rect) function in `tools.bx3d_render_bob`
 - [`SP_SECRET`](modules/progs.doomgeneric.wi_stuff.c.md#sp_secret) macro in `progs/doomgeneric/wi_stuff.c`
 - [`SP_STATSX`](modules/progs.doomgeneric.wi_stuff.c.md#sp_statsx) macro in `progs/doomgeneric/wi_stuff.c`
 - [`SP_STATSY`](modules/progs.doomgeneric.wi_stuff.c.md#sp_statsy) macro in `progs/doomgeneric/wi_stuff.c`
@@ -9706,13 +10638,13 @@
 - [`SP_TIMEY`](modules/progs.doomgeneric.wi_stuff.c.md#sp_timey) macro in `progs/doomgeneric/wi_stuff.c`
 - [`space`](modules/headers.tlb.h.md#space) function in `headers/tlb.h`
 - [`SPARSE_CHUNK`](modules/tools.mkfs.minifs.py.md#sparse_chunk) constant in `tools.mkfs.minifs`
-- [`SPAWN_ARGS_MAX`](modules/arch.arm64.linux_sys.c.md#spawn_args_max) macro in `arch/arm64/linux_sys.c`
+- [`SPAWN_ARGS_MAX`](modules/arch.common.linux_sys.c.md#spawn_args_max) macro in `arch/common/linux_sys.c`
 - [`spawn_backup`](modules/headers.spawn.h.md#spawn_backup) function in `headers/spawn.h`
 - [`spawn_backup`](modules/kernel.spawn.c.md#spawn_backup) function in `kernel/spawn.c`
 - [`spawn_copy_argv`](modules/headers.spawn.h.md#spawn_copy_argv) function in `headers/spawn.h`
 - [`spawn_copy_argv`](modules/kernel.spawn.c.md#spawn_copy_argv) function in `kernel/spawn.c`
 - [`spawn_ctx_t`](modules/headers.spawn.h.md#spawn_ctx_t) struct in `headers/spawn.h`
-- [`spawn_execute`](modules/arch.arm64.task.c.md#spawn_execute) function in `arch/arm64/task.c`
+- [`spawn_execute`](modules/arch.common.task.c.md#spawn_execute) function in `arch/common/task.c`
 - [`spawn_execute`](modules/headers.spawn.h.md#spawn_execute) function in `headers/spawn.h`
 - [`spawn_execute`](modules/kernel.spawn.c.md#spawn_execute) function in `kernel/spawn.c`
 - [`spawn_free_argv`](modules/headers.spawn.h.md#spawn_free_argv) function in `headers/spawn.h`
@@ -9723,7 +10655,7 @@
 - [`spawn_load_image`](modules/kernel.spawn.c.md#spawn_load_image) function in `kernel/spawn.c`
 - [`spawn_restore`](modules/headers.spawn.h.md#spawn_restore) function in `headers/spawn.h`
 - [`spawn_restore`](modules/kernel.spawn.c.md#spawn_restore) function in `kernel/spawn.c`
-- [`SPAWN_TEXT_MAX`](modules/arch.arm64.linux_sys.c.md#spawn_text_max) macro in `arch/arm64/linux_sys.c`
+- [`SPAWN_TEXT_MAX`](modules/arch.common.linux_sys.c.md#spawn_text_max) macro in `arch/common/linux_sys.c`
 - [`spawn_validate_argv`](modules/headers.spawn.h.md#spawn_validate_argv) function in `headers/spawn.h`
 - [`spawn_validate_argv`](modules/kernel.spawn.c.md#spawn_validate_argv) function in `kernel/spawn.c`
 - [`SPEAKER_DATA_BIT`](modules/drivers.pcspk.c.md#speaker_data_bit) macro in `drivers/pcspk.c`
@@ -9765,6 +10697,10 @@
 - [`split_url`](modules/progs.asm.freedom.s.md#split_url) function in `progs/asm/freedom.s`
 - [`split_url`](modules/progs.micropython.variants.minios.lib.mip.py.md#split_url) function in `progs.micropython.variants.minios.lib.mip`
 - [`sprintf`](modules/progs.topogpt3.topogpt3.c.md#sprintf) function in `progs/topogpt3/topogpt3.c`
+- [`sprite_canvas`](modules/tools.bx3d_render_bob.py.md#sprite_canvas) function in `tools.bx3d_render_bob`
+- [`sprite_from_image`](modules/tools.bx3d_pack.py.md#sprite_from_image) function in `tools.bx3d_pack`
+- [`sprite_from_indexed`](modules/tools.bx3d_pack.py.md#sprite_from_indexed) function in `tools.bx3d_pack`
+- [`SpriteArt`](modules/tools.bx3d_render_trench.py.md#spriteart) class in `tools.bx3d_render_trench`
 - [`spritedef_t`](modules/progs.doomgeneric.r_defs.h.md#spritedef_t) struct in `progs/doomgeneric/r_defs.h`
 - [`spriteframe_t`](modules/progs.doomgeneric.r_defs.h.md#spriteframe_t) struct in `progs/doomgeneric/r_defs.h`
 - [`spriteoffset`](modules/progs.doomgeneric.r_state.h.md#spriteoffset) variable in `progs/doomgeneric/r_state.h`
@@ -9777,6 +10713,12 @@
 - [`SPSR_EL1H_MASKED`](modules/headers.arch.arm64.regs.h.md#spsr_el1h_masked) macro in `headers/arch/arm64/regs.h`
 - [`SRC`](modules/tools.mkpak1.py.md#src) constant in `tools.mkpak1`
 - [`sscount`](modules/progs.doomgeneric.r_state.h.md#sscount) variable in `progs/doomgeneric/r_state.h`
+- [`SSTATUS_FS_DIRTY`](modules/headers.arch.riscv64.regs.h.md#sstatus_fs_dirty) macro in `headers/arch/riscv64/regs.h`
+- [`SSTATUS_SIE`](modules/headers.arch.riscv64.regs.h.md#sstatus_sie) macro in `headers/arch/riscv64/regs.h`
+- [`SSTATUS_SPIE`](modules/headers.arch.riscv64.regs.h.md#sstatus_spie) macro in `headers/arch/riscv64/regs.h`
+- [`SSTATUS_SPP`](modules/headers.arch.riscv64.regs.h.md#sstatus_spp) macro in `headers/arch/riscv64/regs.h`
+- [`SSTATUS_SUM`](modules/headers.arch.riscv64.regs.h.md#sstatus_sum) macro in `headers/arch/riscv64/regs.h`
+- [`SSTATUS_USER`](modules/headers.arch.riscv64.regs.h.md#sstatus_user) macro in `headers/arch/riscv64/regs.h`
 - [`ST_ACK`](modules/drivers.virtio_mmio.c.md#st_ack) macro in `drivers/virtio_mmio.c`
 - [`ST_AMMO0HEIGHT`](modules/progs.doomgeneric.st_stuff.c.md#st_ammo0height) macro in `progs/doomgeneric/st_stuff.c`
 - [`ST_AMMO0WIDTH`](modules/progs.doomgeneric.st_stuff.c.md#st_ammo0width) macro in `progs/doomgeneric/st_stuff.c`
@@ -9925,11 +10867,13 @@
 - [`ST_Y`](modules/progs.doomgeneric.st_stuff.h.md#st_y) macro in `progs/doomgeneric/st_stuff.h`
 - [`STABLE_MEAN_MAX`](modules/tools.minios_hyper.py.md#hyperconfig-stable_mean_max) attribute of `HyperConfig` in `tools.minios_hyper`
 - [`stack`](modules/headers.net.h.md#stack) function in `headers/net.h`
-- [`STACK_BYTES`](modules/arch.arm64.user.c.md#stack_bytes) macro in `arch/arm64/user.c`
-- [`STACK_GUARD`](modules/arch.arm64.user.c.md#stack_guard) macro in `arch/arm64/user.c`
-- [`STACK_TOP`](modules/arch.arm64.user.c.md#stack_top) macro in `arch/arm64/user.c`
+- [`STACK_BYTES`](modules/arch.common.user.c.md#stack_bytes) macro in `arch/common/user.c`
+- [`STACK_GUARD`](modules/arch.common.user.c.md#stack_guard) macro in `arch/common/user.c`
+- [`STACK_TOP`](modules/arch.common.user.c.md#stack_top) macro in `arch/common/user.c`
 - [`stage2_main`](modules/arch.x86.boot.stage2.S.md#stage2_main) function in `arch/x86/boot/stage2.S`
+- [`star_sprite`](modules/tools.bx3d_render_bob.py.md#star_sprite) function in `tools.bx3d_render_bob`
 - [`_start`](modules/arch.arm64.start.S.md#_start) function in `arch/arm64/start.S`
+- [`_start`](modules/arch.riscv64.start.S.md#_start) function in `arch/riscv64/start.S`
 - [`_start`](modules/progs.asm.aes.s.md#_start) function in `progs/asm/aes.s`
 - [`_start`](modules/progs.asm.cp.s.md#_start) function in `progs/asm/cp.s`
 - [`_start`](modules/progs.asm.cvmfmt.s.md#_start) function in `progs/asm/cvmfmt.s`
@@ -9987,8 +10931,8 @@
 - [`startmenu_toggle`](modules/kernel.startmenu.c.md#startmenu_toggle) function in `kernel/startmenu.c`
 - [`STARTREDPALS`](modules/progs.doomgeneric.st_stuff.c.md#startredpals) macro in `progs/doomgeneric/st_stuff.c`
 - [`startskill`](modules/progs.doomgeneric.doomstat.h.md#startskill) variable in `progs/doomgeneric/doomstat.h`
-- [`STAT_BLOCK`](modules/arch.arm64.linux_sys.c.md#stat_block) macro in `arch/arm64/linux_sys.c`
-- [`STAT_BYTES`](modules/arch.arm64.linux_sys.c.md#stat_bytes) macro in `arch/arm64/linux_sys.c`
+- [`STAT_BLOCK`](modules/arch.common.linux_sys.c.md#stat_block) macro in `arch/common/linux_sys.c`
+- [`STAT_BYTES`](modules/arch.common.linux_sys.c.md#stat_bytes) macro in `arch/common/linux_sys.c`
 - [`StatCopy`](modules/progs.doomgeneric.statdump.c.md#statcopy) function in `progs/doomgeneric/statdump.c`
 - [`StatCopy`](modules/progs.doomgeneric.statdump.h.md#statcopy) function in `progs/doomgeneric/statdump.h`
 - [`StatDump`](modules/progs.doomgeneric.statdump.c.md#statdump) function in `progs/doomgeneric/statdump.c`
@@ -10086,7 +11030,7 @@
 - [`stream`](modules/headers.acpi.h.md#stream) function in `headers/acpi.h`
 - [`strict_name`](modules/tools.minifs_saves.py.md#strict_name) function in `tools.minifs_saves`
 - [`StringBuilder`](modules/progs.lisp.lisp.c.md#stringbuilder) struct in `progs/lisp/lisp.c`
-- [`strlen`](modules/arch.arm64.libc.string.h.md#strlen) function in `arch/arm64/libc/string.h`
+- [`strlen`](modules/arch.common.libc.string.h.md#strlen) function in `arch/common/libc/string.h`
 - [`strlen`](modules/progs.src.aes.c.md#strlen) function in `progs/src/aes.c`
 - [`strlen`](modules/progs.src.freedom.c.md#strlen) function in `progs/src/freedom.c`
 - [`strlen`](modules/progs.src.grep.c.md#strlen) function in `progs/src/grep.c`
@@ -10125,9 +11069,13 @@
 - [`SUFFIXES`](modules/tools.check_arch_coupling.py.md#config-suffixes) attribute of `Config` in `tools.check_arch_coupling`
 - [`suite`](modules/headers.rtc.h.md#suite) function in `headers/rtc.h`
 - [`summary`](modules/tools.update_sources.py.md#repo-summary) attribute of `Repo` in `tools.update_sources`
+- [`SUMMIT`](modules/tools.bx3d_render_bob.py.md#summit) constant in `tools.bx3d_render_bob`
+- [`SUN_AZ`](modules/tools.bx3d_render_bob.py.md#sun_az) constant in `tools.bx3d_render_bob`
+- [`SUN_DIR`](modules/tools.bx3d_render_bob.py.md#sun_dir) constant in `tools.bx3d_render_bob`
+- [`SUN_ELEV`](modules/tools.bx3d_render_bob.py.md#sun_elev) constant in `tools.bx3d_render_bob`
 - [`SUPERSAMPLE`](modules/tools.gen_avatar.py.md#avatarconfig-supersample) attribute of `AvatarConfig` in `tools.gen_avatar`
-- [`SURFACE_END`](modules/arch.arm64.user.c.md#surface_end) macro in `arch/arm64/user.c`
-- [`SURFACE_START`](modules/arch.arm64.user.c.md#surface_start) macro in `arch/arm64/user.c`
+- [`SURFACE_END`](modules/arch.common.user.c.md#surface_end) macro in `arch/common/user.c`
+- [`SURFACE_START`](modules/arch.common.user.c.md#surface_start) macro in `arch/common/user.c`
 - [`survey`](modules/tools.kernel_feature_survey.py.md#survey) function in `tools.kernel_feature_survey`
 - [`SurveyConfig`](modules/tools.kernel_feature_survey.py.md#surveyconfig) class in `tools.kernel_feature_survey`
 - [`SWAP_CHUNK_CMP`](modules/kernel.mm.swap.c.md#swap_chunk_cmp) macro in `kernel/mm/swap.c`
@@ -10155,34 +11103,45 @@
 - [`switch_to_notrap`](modules/headers.sched.h.md#switch_to_notrap) function in `headers/sched.h`
 - [`SWSTRING`](modules/progs.doomgeneric.d_englsh.h.md#swstring) macro in `progs/doomgeneric/d_englsh.h`
 - [`sym`](modules/progs.freedomui.ps2_keymap.h.md#ps2_key-sym) type_alias of `ps2_key` in `progs/freedomui/ps2_keymap.h`
+- [`Symbols`](modules/tools.profile_guest.py.md#symbols) class in `tools.profile_guest`
 - [`synchronize`](modules/tools.wm_layout_sync.py.md#wmlayoutsync-synchronize) method of `WmLayoutSync` in `tools.wm_layout_sync`
 - [`SYS_BIG_ENDIAN`](modules/progs.doomgeneric.i_swap.h.md#sys_big_endian) macro in `progs/doomgeneric/i_swap.h`
-- [`SYS_brk`](modules/progs.arm64.a64test.c.md#sys_brk) macro in `progs/arm64/a64test.c`
-- [`SYS_clock_gettime`](modules/progs.arm64.a64test.c.md#sys_clock_gettime) macro in `progs/arm64/a64test.c`
-- [`SYS_close`](modules/progs.arm64.a64test.c.md#sys_close) macro in `progs/arm64/a64test.c`
+- [`SYS_brk`](modules/progs.port.porttest.c.md#sys_brk) macro in `progs/port/porttest.c`
+- [`SYS_clock_gettime`](modules/progs.port.porttest.c.md#sys_clock_gettime) macro in `progs/port/porttest.c`
+- [`SYS_close`](modules/progs.port.porttest.c.md#sys_close) macro in `progs/port/porttest.c`
 - [`SYS_close`](modules/progs.src.forktest.c.md#sys_close) macro in `progs/src/forktest.c`
+- [`SYS_copy_file_range`](modules/progs.src.lxsys.c.md#sys_copy_file_range) macro in `progs/src/lxsys.c`
 - [`SYS_DOOM_FRAME`](modules/headers.vga_fb.h.md#sys_doom_frame) function in `headers/vga_fb.h`
-- [`SYS_exit`](modules/progs.arm64.a64test.c.md#sys_exit) macro in `progs/arm64/a64test.c`
+- [`SYS_exit`](modules/progs.port.porttest.c.md#sys_exit) macro in `progs/port/porttest.c`
 - [`SYS_exit`](modules/progs.src.forktest.c.md#sys_exit) macro in `progs/src/forktest.c`
 - [`SYS_exit`](modules/progs.src.lxhello.c.md#sys_exit) macro in `progs/src/lxhello.c`
 - [`SYS_exit`](modules/progs.src.pgrptest.c.md#sys_exit) macro in `progs/src/pgrptest.c`
+- [`SYS_faccessat2`](modules/progs.src.lxsys.c.md#sys_faccessat2) macro in `progs/src/lxsys.c`
 - [`SYS_FB_INFO`](modules/progs.lua.minios.c.md#sys_fb_info) macro in `progs/lua/minios.c`
 - [`SYS_FB_INFO`](modules/progs.micropython.variants.minios.minios_module.c.md#sys_fb_info) macro in `progs/micropython/variants/minios/minios_module.c`
 - [`SYS_FB_INFO`](modules/progs.minios_abi.h.md#sys_fb_info) macro in `progs/minios_abi.h`
 - [`SYS_fork`](modules/progs.src.forktest.c.md#sys_fork) macro in `progs/src/forktest.c`
 - [`SYS_fork`](modules/progs.src.pgrptest.c.md#sys_fork) macro in `progs/src/pgrptest.c`
-- [`SYS_getcwd`](modules/progs.arm64.a64test.c.md#sys_getcwd) macro in `progs/arm64/a64test.c`
+- [`SYS_getcwd`](modules/progs.port.porttest.c.md#sys_getcwd) macro in `progs/port/porttest.c`
 - [`SYS_getpgid`](modules/progs.src.pgrptest.c.md#sys_getpgid) macro in `progs/src/pgrptest.c`
 - [`SYS_getpgrp`](modules/progs.src.pgrptest.c.md#sys_getpgrp) macro in `progs/src/pgrptest.c`
-- [`SYS_getpid`](modules/progs.arm64.a64test.c.md#sys_getpid) macro in `progs/arm64/a64test.c`
+- [`SYS_getpid`](modules/progs.port.porttest.c.md#sys_getpid) macro in `progs/port/porttest.c`
 - [`SYS_getpid`](modules/progs.src.pgrptest.c.md#sys_getpid) macro in `progs/src/pgrptest.c`
-- [`SYS_getrandom`](modules/progs.arm64.a64test.c.md#sys_getrandom) macro in `progs/arm64/a64test.c`
+- [`SYS_getrandom`](modules/progs.port.porttest.c.md#sys_getrandom) macro in `progs/port/porttest.c`
 - [`SYS_getsid`](modules/progs.src.pgrptest.c.md#sys_getsid) macro in `progs/src/pgrptest.c`
 - [`SYS_kill`](modules/progs.src.pgrptest.c.md#sys_kill) macro in `progs/src/pgrptest.c`
 - [`SYS_KSTK_BASE`](modules/headers.kernel.h.md#sys_kstk_base) macro in `headers/kernel.h`
 - [`SYS_KSTK_TOP`](modules/headers.kernel.h.md#sys_kstk_top) macro in `headers/kernel.h`
 - [`sys_linux_clone`](modules/headers.syscalls_proc.h.md#sys_linux_clone) function in `headers/syscalls_proc.h`
 - [`sys_linux_clone`](modules/kernel.syscalls_proc.c.md#sys_linux_clone) function in `kernel/syscalls_proc.c`
+- [`sys_linux_epoll_create1`](modules/headers.kernel.h.md#sys_linux_epoll_create1) function in `headers/kernel.h`
+- [`sys_linux_epoll_create1`](modules/kernel.select.c.md#sys_linux_epoll_create1) function in `kernel/select.c`
+- [`sys_linux_epoll_ctl`](modules/headers.kernel.h.md#sys_linux_epoll_ctl) function in `headers/kernel.h`
+- [`sys_linux_epoll_ctl`](modules/kernel.select.c.md#sys_linux_epoll_ctl) function in `kernel/select.c`
+- [`sys_linux_epoll_pwait`](modules/headers.kernel.h.md#sys_linux_epoll_pwait) function in `headers/kernel.h`
+- [`sys_linux_epoll_pwait`](modules/kernel.select.c.md#sys_linux_epoll_pwait) function in `kernel/select.c`
+- [`sys_linux_epoll_wait`](modules/headers.kernel.h.md#sys_linux_epoll_wait) function in `headers/kernel.h`
+- [`sys_linux_epoll_wait`](modules/kernel.select.c.md#sys_linux_epoll_wait) function in `kernel/select.c`
 - [`sys_linux_execve`](modules/headers.syscalls_proc.h.md#sys_linux_execve) function in `headers/syscalls_proc.h`
 - [`sys_linux_execve`](modules/kernel.syscalls_proc.c.md#sys_linux_execve) function in `kernel/syscalls_proc.c`
 - [`sys_linux_exit`](modules/headers.syscalls_proc.h.md#sys_linux_exit) function in `headers/syscalls_proc.h`
@@ -10195,17 +11154,25 @@
 - [`sys_linux_getpgrp`](modules/kernel.syscalls_proc.c.md#sys_linux_getpgrp) function in `kernel/syscalls_proc.c`
 - [`sys_linux_getpid`](modules/headers.syscalls_proc.h.md#sys_linux_getpid) function in `headers/syscalls_proc.h`
 - [`sys_linux_getpid`](modules/kernel.syscalls_proc.c.md#sys_linux_getpid) function in `kernel/syscalls_proc.c`
+- [`sys_linux_getppid`](modules/headers.syscalls_proc.h.md#sys_linux_getppid) function in `headers/syscalls_proc.h`
+- [`sys_linux_getppid`](modules/kernel.syscalls_proc.c.md#sys_linux_getppid) function in `kernel/syscalls_proc.c`
+- [`sys_linux_getrusage`](modules/headers.syscalls_proc.h.md#sys_linux_getrusage) function in `headers/syscalls_proc.h`
+- [`sys_linux_getrusage`](modules/kernel.syscalls_proc.c.md#sys_linux_getrusage) function in `kernel/syscalls_proc.c`
 - [`sys_linux_getsid`](modules/headers.syscalls_proc.h.md#sys_linux_getsid) function in `headers/syscalls_proc.h`
 - [`sys_linux_getsid`](modules/kernel.syscalls_proc.c.md#sys_linux_getsid) function in `kernel/syscalls_proc.c`
 - [`sys_linux_gettid`](modules/headers.syscalls_proc.h.md#sys_linux_gettid) function in `headers/syscalls_proc.h`
 - [`sys_linux_gettid`](modules/kernel.syscalls_proc.c.md#sys_linux_gettid) function in `kernel/syscalls_proc.c`
 - [`sys_linux_kill`](modules/headers.syscalls_proc.h.md#sys_linux_kill) function in `headers/syscalls_proc.h`
+- [`sys_linux_ppoll`](modules/headers.kernel.h.md#sys_linux_ppoll) function in `headers/kernel.h`
+- [`sys_linux_ppoll`](modules/kernel.select.c.md#sys_linux_ppoll) function in `kernel/select.c`
 - [`sys_linux_setpgid`](modules/headers.syscalls_proc.h.md#sys_linux_setpgid) function in `headers/syscalls_proc.h`
 - [`sys_linux_setpgid`](modules/kernel.syscalls_proc.c.md#sys_linux_setpgid) function in `kernel/syscalls_proc.c`
 - [`sys_linux_setsid`](modules/headers.syscalls_proc.h.md#sys_linux_setsid) function in `headers/syscalls_proc.h`
 - [`sys_linux_setsid`](modules/kernel.syscalls_proc.c.md#sys_linux_setsid) function in `kernel/syscalls_proc.c`
 - [`sys_linux_sigaction`](modules/headers.sched.h.md#sys_linux_sigaction) function in `headers/sched.h`
 - [`sys_linux_sigaction`](modules/kernel.signal.c.md#sys_linux_sigaction) function in `kernel/signal.c`
+- [`sys_linux_sigaltstack`](modules/headers.sched.h.md#sys_linux_sigaltstack) function in `headers/sched.h`
+- [`sys_linux_sigaltstack`](modules/kernel.signal.c.md#sys_linux_sigaltstack) function in `kernel/signal.c`
 - [`sys_linux_sigprocmask`](modules/headers.sched.h.md#sys_linux_sigprocmask) function in `headers/sched.h`
 - [`sys_linux_sigprocmask`](modules/kernel.signal.c.md#sys_linux_sigprocmask) function in `kernel/signal.c`
 - [`sys_linux_sigreturn`](modules/headers.sched.h.md#sys_linux_sigreturn) function in `headers/sched.h`
@@ -10213,11 +11180,14 @@
 - [`sys_linux_vfork`](modules/headers.syscalls_proc.h.md#sys_linux_vfork) function in `headers/syscalls_proc.h`
 - [`sys_linux_vfork`](modules/kernel.syscalls_proc.c.md#sys_linux_vfork) function in `kernel/syscalls_proc.c`
 - [`sys_linux_wait4`](modules/headers.syscalls_proc.h.md#sys_linux_wait4) function in `headers/syscalls_proc.h`
+- [`sys_linux_wait4`](modules/kernel.syscalls_proc.c.md#sys_linux_wait4) function in `kernel/syscalls_proc.c`
+- [`sys_linux_waitid`](modules/headers.syscalls_proc.h.md#sys_linux_waitid) function in `headers/syscalls_proc.h`
+- [`sys_linux_waitid`](modules/kernel.syscalls_proc.c.md#sys_linux_waitid) function in `kernel/syscalls_proc.c`
 - [`sys_linux_yield`](modules/headers.syscalls_proc.h.md#sys_linux_yield) function in `headers/syscalls_proc.h`
 - [`sys_linux_yield`](modules/kernel.syscalls_proc.c.md#sys_linux_yield) function in `kernel/syscalls_proc.c`
 - [`SYS_LITTLE_ENDIAN`](modules/progs.doomgeneric.i_swap.h.md#sys_little_endian) macro in `progs/doomgeneric/i_swap.h`
 - [`SYS_LITTLE_ENDIAN`](modules/progs.doomgeneric.i_swap.h.md#sys_little_endian) macro in `progs/doomgeneric/i_swap.h`
-- [`SYS_lseek`](modules/progs.arm64.a64test.c.md#sys_lseek) macro in `progs/arm64/a64test.c`
+- [`SYS_lseek`](modules/progs.port.porttest.c.md#sys_lseek) macro in `progs/port/porttest.c`
 - [`sys_minios_clip_get`](modules/headers.syscalls_desktop.h.md#sys_minios_clip_get) function in `headers/syscalls_desktop.h`
 - [`sys_minios_clip_get`](modules/kernel.syscalls_desktop.c.md#sys_minios_clip_get) function in `kernel/syscalls_desktop.c`
 - [`sys_minios_clip_set`](modules/headers.syscalls_desktop.h.md#sys_minios_clip_set) function in `headers/syscalls_desktop.h`
@@ -10235,13 +11205,17 @@
 - [`sys_minios_getc_raw`](modules/headers.syscalls_desktop.h.md#sys_minios_getc_raw) function in `headers/syscalls_desktop.h`
 - [`sys_minios_getc_raw`](modules/kernel.syscalls_desktop.c.md#sys_minios_getc_raw) function in `kernel/syscalls_desktop.c`
 - [`sys_minios_gfx_present`](modules/headers.syscalls_desktop.h.md#sys_minios_gfx_present) function in `headers/syscalls_desktop.h`
+- [`sys_minios_gfx_present`](modules/kernel.cvm_host.c.md#sys_minios_gfx_present) function in `kernel/cvm_host.c`
 - [`sys_minios_gfx_title`](modules/headers.syscalls_desktop.h.md#sys_minios_gfx_title) function in `headers/syscalls_desktop.h`
 - [`sys_minios_gfx_title`](modules/kernel.syscalls_desktop.c.md#sys_minios_gfx_title) function in `kernel/syscalls_desktop.c`
 - [`sys_minios_gfx_zoom`](modules/headers.syscalls_desktop.h.md#sys_minios_gfx_zoom) function in `headers/syscalls_desktop.h`
+- [`sys_minios_gfx_zoom`](modules/kernel.cvm_host.c.md#sys_minios_gfx_zoom) function in `kernel/cvm_host.c`
 - [`sys_minios_gfx_zoom`](modules/kernel.syscalls_desktop.c.md#sys_minios_gfx_zoom) function in `kernel/syscalls_desktop.c`
 - [`sys_minios_kbd`](modules/headers.syscalls_desktop.h.md#sys_minios_kbd) function in `headers/syscalls_desktop.h`
+- [`sys_minios_kbd`](modules/kernel.cvm_host.c.md#sys_minios_kbd) function in `kernel/cvm_host.c`
 - [`sys_minios_kbd`](modules/kernel.syscalls_desktop.c.md#sys_minios_kbd) function in `kernel/syscalls_desktop.c`
 - [`sys_minios_kbd_raw`](modules/headers.syscalls_desktop.h.md#sys_minios_kbd_raw) function in `headers/syscalls_desktop.h`
+- [`sys_minios_kbd_raw`](modules/kernel.cvm_host.c.md#sys_minios_kbd_raw) function in `kernel/cvm_host.c`
 - [`sys_minios_kbd_raw`](modules/kernel.syscalls_desktop.c.md#sys_minios_kbd_raw) function in `kernel/syscalls_desktop.c`
 - [`sys_minios_minfo`](modules/headers.syscalls_desktop.h.md#sys_minios_minfo) function in `headers/syscalls_desktop.h`
 - [`sys_minios_mouse`](modules/headers.syscalls_desktop.h.md#sys_minios_mouse) function in `headers/syscalls_desktop.h`
@@ -10253,6 +11227,7 @@
 - [`sys_minios_palette`](modules/headers.syscalls_desktop.h.md#sys_minios_palette) function in `headers/syscalls_desktop.h`
 - [`sys_minios_palette`](modules/kernel.syscalls_desktop.c.md#sys_minios_palette) function in `kernel/syscalls_desktop.c`
 - [`sys_minios_pcspk_vol`](modules/headers.syscalls_desktop.h.md#sys_minios_pcspk_vol) function in `headers/syscalls_desktop.h`
+- [`sys_minios_pcspk_vol`](modules/kernel.cvm_host.c.md#sys_minios_pcspk_vol) function in `kernel/cvm_host.c`
 - [`sys_minios_pcspk_vol`](modules/kernel.syscalls_desktop.c.md#sys_minios_pcspk_vol) function in `kernel/syscalls_desktop.c`
 - [`sys_minios_rtc`](modules/headers.syscalls_desktop.h.md#sys_minios_rtc) function in `headers/syscalls_desktop.h`
 - [`sys_minios_rtc`](modules/kernel.syscalls_desktop.c.md#sys_minios_rtc) function in `kernel/syscalls_desktop.c`
@@ -10264,20 +11239,21 @@
 - [`sys_minios_time`](modules/headers.syscalls_desktop.h.md#sys_minios_time) function in `headers/syscalls_desktop.h`
 - [`sys_minios_time`](modules/kernel.syscalls_desktop.c.md#sys_minios_time) function in `kernel/syscalls_desktop.c`
 - [`sys_minios_vga_mode`](modules/headers.syscalls_desktop.h.md#sys_minios_vga_mode) function in `headers/syscalls_desktop.h`
+- [`sys_minios_vga_mode`](modules/kernel.cvm_host.c.md#sys_minios_vga_mode) function in `kernel/cvm_host.c`
 - [`sys_minios_vga_mode`](modules/kernel.syscalls_desktop.c.md#sys_minios_vga_mode) function in `kernel/syscalls_desktop.c`
-- [`SYS_mkdirat`](modules/progs.arm64.a64test.c.md#sys_mkdirat) macro in `progs/arm64/a64test.c`
-- [`SYS_mmap`](modules/progs.arm64.a64test.c.md#sys_mmap) macro in `progs/arm64/a64test.c`
-- [`SYS_mprotect`](modules/progs.arm64.a64test.c.md#sys_mprotect) macro in `progs/arm64/a64test.c`
-- [`SYS_munmap`](modules/progs.arm64.a64test.c.md#sys_munmap) macro in `progs/arm64/a64test.c`
-- [`SYS_nanosleep`](modules/progs.arm64.a64test.c.md#sys_nanosleep) macro in `progs/arm64/a64test.c`
+- [`SYS_mkdirat`](modules/progs.port.porttest.c.md#sys_mkdirat) macro in `progs/port/porttest.c`
+- [`SYS_mmap`](modules/progs.port.porttest.c.md#sys_mmap) macro in `progs/port/porttest.c`
+- [`SYS_mprotect`](modules/progs.port.porttest.c.md#sys_mprotect) macro in `progs/port/porttest.c`
+- [`SYS_munmap`](modules/progs.port.porttest.c.md#sys_munmap) macro in `progs/port/porttest.c`
+- [`SYS_nanosleep`](modules/progs.port.porttest.c.md#sys_nanosleep) macro in `progs/port/porttest.c`
 - [`SYS_NK_FRAME`](modules/headers.vga_fb.h.md#sys_nk_frame) function in `headers/vga_fb.h`
 - [`SYS_NK_FRAME`](modules/progs.nuklear.nuklear_minios.h.md#sys_nk_frame) function in `progs/nuklear/nuklear_minios.h`
 - [`SYS_NOISY_GETC_RAW`](modules/kernel.syscalls.c.md#sys_noisy_getc_raw) macro in `kernel/syscalls.c`
 - [`SYS_NOISY_KBD`](modules/kernel.syscalls.c.md#sys_noisy_kbd) macro in `kernel/syscalls.c`
 - [`SYS_NOISY_MOUSE`](modules/kernel.syscalls.c.md#sys_noisy_mouse) macro in `kernel/syscalls.c`
 - [`SYS_NOISY_TIME`](modules/kernel.syscalls.c.md#sys_noisy_time) macro in `kernel/syscalls.c`
-- [`SYS_nosuch`](modules/progs.arm64.a64test.c.md#sys_nosuch) macro in `progs/arm64/a64test.c`
-- [`SYS_openat`](modules/progs.arm64.a64test.c.md#sys_openat) macro in `progs/arm64/a64test.c`
+- [`SYS_nosuch`](modules/progs.port.porttest.c.md#sys_nosuch) macro in `progs/port/porttest.c`
+- [`SYS_openat`](modules/progs.port.porttest.c.md#sys_openat) macro in `progs/port/porttest.c`
 - [`SYS_PALETTE`](modules/progs.lua.minios.c.md#sys_palette) macro in `progs/lua/minios.c`
 - [`SYS_PALETTE`](modules/progs.micropython.variants.minios.minios_module.c.md#sys_palette) macro in `progs/micropython/variants/minios/minios_module.c`
 - [`SYS_PALETTE`](modules/progs.minios_abi.h.md#sys_palette) macro in `progs/minios_abi.h`
@@ -10293,9 +11269,13 @@
 - [`SYS_PCSPK_VOL`](modules/progs.lua.minios.c.md#sys_pcspk_vol) macro in `progs/lua/minios.c`
 - [`SYS_PCSPK_VOL`](modules/progs.micropython.variants.minios.minios_module.c.md#sys_pcspk_vol) macro in `progs/micropython/variants/minios/minios_module.c`
 - [`SYS_PCSPK_VOL`](modules/progs.minios_abi.h.md#sys_pcspk_vol) macro in `progs/minios_abi.h`
+- [`SYS_pidfd_open`](modules/progs.src.lxsys.c.md#sys_pidfd_open) macro in `progs/src/lxsys.c`
+- [`SYS_pidfd_send_signal`](modules/progs.src.lxsys.c.md#sys_pidfd_send_signal) macro in `progs/src/lxsys.c`
 - [`SYS_pipe`](modules/progs.src.forktest.c.md#sys_pipe) macro in `progs/src/forktest.c`
+- [`sys_pledge`](modules/headers.pledge.h.md#sys_pledge) function in `headers/pledge.h`
+- [`sys_pledge`](modules/kernel.pledge.c.md#sys_pledge) function in `kernel/pledge.c`
 - [`Sys_Quit`](modules/progs.quake2generic.q2generic_minios.c.md#sys_quit) function in `progs/quake2generic/q2generic_minios.c`
-- [`SYS_read`](modules/progs.arm64.a64test.c.md#sys_read) macro in `progs/arm64/a64test.c`
+- [`SYS_read`](modules/progs.port.porttest.c.md#sys_read) macro in `progs/port/porttest.c`
 - [`SYS_read`](modules/progs.src.forktest.c.md#sys_read) macro in `progs/src/forktest.c`
 - [`SYS_RTC`](modules/progs.lua.minios.c.md#sys_rtc) macro in `progs/lua/minios.c`
 - [`SYS_RTC`](modules/progs.micropython.variants.minios.minios_module.c.md#sys_rtc) macro in `progs/micropython/variants/minios/minios_module.c`
@@ -10318,13 +11298,15 @@
 - [`SYS_TIME_MS`](modules/progs.micropython.variants.minios.minios_module.c.md#sys_time_ms) macro in `progs/micropython/variants/minios/minios_module.c`
 - [`SYS_TIME_MS`](modules/progs.minios_abi.h.md#sys_time_ms) macro in `progs/minios_abi.h`
 - [`sys_trace`](modules/tools.minios_hyper.py.md#hyperchecks-sys_trace) method of `HyperChecks` in `tools.minios_hyper`
-- [`SYS_uname`](modules/progs.arm64.a64test.c.md#sys_uname) macro in `progs/arm64/a64test.c`
-- [`SYS_unlinkat`](modules/progs.arm64.a64test.c.md#sys_unlinkat) macro in `progs/arm64/a64test.c`
+- [`SYS_uname`](modules/progs.port.porttest.c.md#sys_uname) macro in `progs/port/porttest.c`
+- [`SYS_unlinkat`](modules/progs.port.porttest.c.md#sys_unlinkat) macro in `progs/port/porttest.c`
+- [`sys_unveil`](modules/headers.pledge.h.md#sys_unveil) function in `headers/pledge.h`
+- [`sys_unveil`](modules/kernel.pledge.c.md#sys_unveil) function in `kernel/pledge.c`
 - [`SYS_wait4`](modules/progs.src.forktest.c.md#sys_wait4) macro in `progs/src/forktest.c`
 - [`SYS_wait4`](modules/progs.src.pgrptest.c.md#sys_wait4) macro in `progs/src/pgrptest.c`
 - [`SYS_WRITE`](modules/progs.minios_abi.h.md#sys_write) macro in `progs/minios_abi.h`
 - [`SYS_WRITE`](modules/progs.src.opl3.c.md#sys_write) macro in `progs/src/opl3.c`
-- [`SYS_write`](modules/progs.arm64.a64test.c.md#sys_write) macro in `progs/arm64/a64test.c`
+- [`SYS_write`](modules/progs.port.porttest.c.md#sys_write) macro in `progs/port/porttest.c`
 - [`SYS_write`](modules/progs.src.forktest.c.md#sys_write) macro in `progs/src/forktest.c`
 - [`SYS_write`](modules/progs.src.lxhello.c.md#sys_write) macro in `progs/src/lxhello.c`
 - [`SYS_write`](modules/progs.src.pgrptest.c.md#sys_write) macro in `progs/src/pgrptest.c`
@@ -10341,7 +11323,7 @@
 - [`SYSCALL_CPU_SC_TMP_OFF`](modules/headers.syscall_asm.h.md#syscall_cpu_sc_tmp_off) macro in `headers/syscall_asm.h`
 - [`syscall_entry`](modules/arch.x86.syscall_entry.S.md#syscall_entry) function in `arch/x86/syscall_entry.S`
 - [`syscall_entry`](modules/smp.c.md#syscall_entry) function in `smp.c`
-- [`syscall_frame_current`](modules/arch.arm64.process.c.md#syscall_frame_current) function in `arch/arm64/process.c`
+- [`syscall_frame_current`](modules/arch.common.process.c.md#syscall_frame_current) function in `arch/common/process.c`
 - [`syscall_frame_current`](modules/headers.sched.h.md#syscall_frame_current) function in `headers/sched.h`
 - [`syscall_frame_t`](modules/headers.sched.h.md#syscall_frame_t) struct in `headers/sched.h`
 - [`SYSCALL_FRAME_WORDS`](modules/headers.syscall_asm.h.md#syscall_frame_words) macro in `headers/syscall_asm.h`
@@ -10356,23 +11338,24 @@
 - [`SYSCALL_PROC_KSTACK_OFF`](modules/headers.syscall_asm.h.md#syscall_proc_kstack_off) macro in `headers/syscall_asm.h`
 - [`SYSCALL_PROC_T_SIZE`](modules/headers.syscall_asm.h.md#syscall_proc_t_size) macro in `headers/syscall_asm.h`
 - [`SYSCALL_TRACE`](modules/kernel.syscalls.c.md#syscall_trace) macro in `kernel/syscalls.c`
-- [`syscall_trace_enabled`](modules/arch.arm64.process.c.md#syscall_trace_enabled) function in `arch/arm64/process.c`
+- [`syscall_trace_enabled`](modules/arch.common.process.c.md#syscall_trace_enabled) function in `arch/common/process.c`
 - [`syscall_trace_enabled`](modules/headers.kernel.h.md#syscall_trace_enabled) function in `headers/kernel.h`
 - [`syscall_trace_enabled`](modules/kernel.syscalls.c.md#syscall_trace_enabled) function in `kernel/syscalls.c`
-- [`syscall_trace_set`](modules/arch.arm64.process.c.md#syscall_trace_set) function in `arch/arm64/process.c`
+- [`syscall_trace_set`](modules/arch.common.process.c.md#syscall_trace_set) function in `arch/common/process.c`
 - [`syscall_trace_set`](modules/headers.kernel.h.md#syscall_trace_set) function in `headers/kernel.h`
 - [`syscall_trace_set`](modules/kernel.syscalls.c.md#syscall_trace_set) function in `kernel/syscalls.c`
-- [`syscall_trace_shown`](modules/arch.arm64.process.c.md#syscall_trace_shown) function in `arch/arm64/process.c`
+- [`syscall_trace_shown`](modules/arch.common.process.c.md#syscall_trace_shown) function in `arch/common/process.c`
 - [`syscall_trace_shown`](modules/headers.kernel.h.md#syscall_trace_shown) function in `headers/kernel.h`
 - [`syscall_trace_shown`](modules/kernel.syscalls.c.md#syscall_trace_shown) function in `kernel/syscalls.c`
-- [`syscall_trace_verbose_enabled`](modules/arch.arm64.process.c.md#syscall_trace_verbose_enabled) function in `arch/arm64/process.c`
+- [`syscall_trace_verbose_enabled`](modules/arch.common.process.c.md#syscall_trace_verbose_enabled) function in `arch/common/process.c`
 - [`syscall_trace_verbose_enabled`](modules/headers.kernel.h.md#syscall_trace_verbose_enabled) function in `headers/kernel.h`
 - [`syscall_trace_verbose_enabled`](modules/kernel.syscalls.c.md#syscall_trace_verbose_enabled) function in `kernel/syscalls.c`
-- [`syscall_trace_verbose_set`](modules/arch.arm64.process.c.md#syscall_trace_verbose_set) function in `arch/arm64/process.c`
+- [`syscall_trace_verbose_set`](modules/arch.common.process.c.md#syscall_trace_verbose_set) function in `arch/common/process.c`
 - [`syscall_trace_verbose_set`](modules/headers.kernel.h.md#syscall_trace_verbose_set) function in `headers/kernel.h`
 - [`syscall_trace_verbose_set`](modules/kernel.syscalls.c.md#syscall_trace_verbose_set) function in `kernel/syscalls.c`
 - [`SYSCALL_USER_WIN_HI`](modules/headers.syscall_asm.h.md#syscall_user_win_hi) macro in `headers/syscall_asm.h`
 - [`SYSCALL_USER_WIN_LO`](modules/headers.syscall_asm.h.md#syscall_user_win_lo) macro in `headers/syscall_asm.h`
+- [`SYSCALLISH`](modules/tools.syscall_gap.py.md#syscallish) constant in `tools.syscall_gap`
 
 <a id="t"></a>
 
@@ -10400,8 +11383,8 @@
 - [`table`](modules/drivers.block.c.md#table) function in `drivers/block.c`
 - [`table`](modules/kernel.c.md#table) function in `kernel.c`
 - [`table_end_marker`](modules/tools.check_mutant_anchors.py.md#config-table_end_marker) attribute of `Config` in `tools.check_mutant_anchors`
-- [`TABLE_ENTRIES`](modules/arch.arm64.platform.c.md#table_entries) macro in `arch/arm64/platform.c`
-- [`TABLE_ENTRIES`](modules/arch.arm64.user.c.md#table_entries) macro in `arch/arm64/user.c`
+- [`TABLE_ENTRIES`](modules/arch.common.memory.c.md#table_entries) macro in `arch/common/memory.c`
+- [`TABLE_ENTRIES`](modules/arch.common.user.c.md#table_entries) macro in `arch/common/user.c`
 - [`TABLE_RE`](modules/tools.check_abi_numbers.py.md#table_re) constant in `tools.check_abi_numbers`
 - [`table_start_marker`](modules/tools.check_mutant_anchors.py.md#config-table_start_marker) attribute of `Config` in `tools.check_mutant_anchors`
 - [`tables`](modules/kernel.c.md#tables) function in `kernel.c`
@@ -10420,8 +11403,8 @@
 - [`tantoangle`](modules/progs.doomgeneric.tables.h.md#tantoangle) variable in `progs/doomgeneric/tables.h`
 - [`target_file`](modules/tools.check_fork_stubs.py.md#config-target_file) attribute of `Config` in `tools.check_fork_stubs`
 - [`target_files`](modules/tools.check_syscall_sanitize.py.md#config-target_files) attribute of `Config` in `tools.check_syscall_sanitize`
-- [`task_group`](modules/arch.arm64.task.h.md#task_group) function in `arch/arm64/task.h`
-- [`task_t`](modules/arch.arm64.task.h.md#task_t) struct in `arch/arm64/task.h`
+- [`task_group`](modules/arch.common.task.h.md#task_group) function in `arch/common/task.h`
+- [`task_t`](modules/arch.common.task.h.md#task_t) struct in `arch/common/task.h`
 - [`taskbar`](modules/kernel.vga_fb.c.md#taskbar) function in `kernel/vga_fb.c`
 - [`TASKBAR_BTN_W`](modules/headers.vga_fb.h.md#taskbar_btn_w) macro in `headers/vga_fb.h`
 - [`TASKBAR_CLOCK_CH`](modules/headers.vga_fb.h.md#taskbar_clock_ch) macro in `headers/vga_fb.h`
@@ -10437,16 +11420,16 @@
 - [`TASKBAR_THEME_W`](modules/headers.vga_fb.h.md#taskbar_theme_w) macro in `headers/vga_fb.h`
 - [`TASKBAR_VOL_CH`](modules/headers.vga_fb.h.md#taskbar_vol_ch) macro in `headers/vga_fb.h`
 - [`TASKBAR_VOL_STEP`](modules/headers.vga_fb.h.md#taskbar_vol_step) macro in `headers/vga_fb.h`
-- [`tasks`](modules/arch.arm64.task.c.md#tasks) macro in `arch/arm64/task.c`
+- [`tasks`](modules/arch.common.task.c.md#tasks) macro in `arch/common/task.c`
 - [`TB_GFX_TITLE_PX`](modules/kernel.vga_fb.c.md#tb_gfx_title_px) macro in `kernel/vga_fb.c`
-- [`TCGETS`](modules/arch.arm64.linux_sys.c.md#tcgets) macro in `arch/arm64/linux_sys.c`
-- [`TCGETS2`](modules/arch.arm64.linux_sys.c.md#tcgets2) macro in `arch/arm64/linux_sys.c`
+- [`TCGETS`](modules/arch.common.linux_sys.c.md#tcgets) macro in `arch/common/linux_sys.c`
+- [`TCGETS2`](modules/arch.common.linux_sys.c.md#tcgets2) macro in `arch/common/linux_sys.c`
 - [`TCR_T0SZ`](modules/headers.arch.arm64.regs.h.md#tcr_t0sz) macro in `headers/arch/arm64/regs.h`
 - [`TCR_VALUE`](modules/headers.arch.arm64.regs.h.md#tcr_value) macro in `headers/arch/arm64/regs.h`
-- [`TCSETS`](modules/arch.arm64.linux_sys.c.md#tcsets) macro in `arch/arm64/linux_sys.c`
-- [`TCSETS2`](modules/arch.arm64.linux_sys.c.md#tcsets2) macro in `arch/arm64/linux_sys.c`
-- [`TCSETSF`](modules/arch.arm64.linux_sys.c.md#tcsetsf) macro in `arch/arm64/linux_sys.c`
-- [`TCSETSF2`](modules/arch.arm64.linux_sys.c.md#tcsetsf2) macro in `arch/arm64/linux_sys.c`
+- [`TCSETS`](modules/arch.common.linux_sys.c.md#tcsets) macro in `arch/common/linux_sys.c`
+- [`TCSETS2`](modules/arch.common.linux_sys.c.md#tcsets2) macro in `arch/common/linux_sys.c`
+- [`TCSETSF`](modules/arch.common.linux_sys.c.md#tcsetsf) macro in `arch/common/linux_sys.c`
+- [`TCSETSF2`](modules/arch.common.linux_sys.c.md#tcsetsf2) macro in `arch/common/linux_sys.c`
 - [`TCTL_COLLISIONS`](modules/drivers.intel_nic.c.md#tctl_collisions) macro in `drivers/intel_nic.c`
 - [`TCTL_ENABLE`](modules/drivers.intel_nic.c.md#tctl_enable) macro in `drivers/intel_nic.c`
 - [`TCTL_PAD`](modules/drivers.intel_nic.c.md#tctl_pad) macro in `drivers/intel_nic.c`
@@ -10463,14 +11446,15 @@
 - [`term_rows`](modules/headers.vga_fb.h.md#term_rows) variable in `headers/vga_fb.h`
 - [`TERM_SCROLL_TICKS`](modules/kernel.vga_fb.c.md#term_scroll_ticks) macro in `kernel/vga_fb.c`
 - [`terminal`](modules/kernel.shell.c.md#terminal) function in `kernel/shell.c`
-- [`TERMINAL_SPEED`](modules/arch.arm64.linux_sys.c.md#terminal_speed) macro in `arch/arm64/linux_sys.c`
+- [`TERMINAL_SPEED`](modules/arch.common.linux_sys.c.md#terminal_speed) macro in `arch/common/linux_sys.c`
 - [`terminate`](modules/mcp.minios_mcp.py.md#miniossession-terminate) method of `MiniOSSession` in `mcp.minios_mcp`
-- [`TERMIOS2_BYTES`](modules/arch.arm64.linux_sys.c.md#termios2_bytes) macro in `arch/arm64/linux_sys.c`
-- [`TERMIOS2_SPEED_AT`](modules/arch.arm64.linux_sys.c.md#termios2_speed_at) macro in `arch/arm64/linux_sys.c`
-- [`TERMIOS_BYTES`](modules/arch.arm64.linux_sys.c.md#termios_bytes) macro in `arch/arm64/linux_sys.c`
+- [`TERMIOS2_BYTES`](modules/arch.common.linux_sys.c.md#termios2_bytes) macro in `arch/common/linux_sys.c`
+- [`TERMIOS2_SPEED_AT`](modules/arch.common.linux_sys.c.md#termios2_speed_at) macro in `arch/common/linux_sys.c`
+- [`TERMIOS_BYTES`](modules/arch.common.linux_sys.c.md#termios_bytes) macro in `arch/common/linux_sys.c`
 - [`termwin_t`](modules/kernel.vga_fb.c.md#termwin_t) struct in `kernel/vga_fb.c`
-- [`TEST_FILE`](modules/progs.arm64.a64test.c.md#test_file) macro in `progs/arm64/a64test.c`
-- [`TEST_FILE_DIGITS`](modules/progs.arm64.a64test.c.md#test_file_digits) macro in `progs/arm64/a64test.c`
+- [`terrain_h`](modules/tools.bx3d_render_bob.py.md#terrain_h) function in `tools.bx3d_render_bob`
+- [`TEST_FILE`](modules/progs.port.porttest.c.md#test_file) macro in `progs/port/porttest.c`
+- [`TEST_FILE_DIGITS`](modules/progs.port.porttest.c.md#test_file_digits) macro in `progs/port/porttest.c`
 - [`testcontrols`](modules/progs.doomgeneric.doomstat.h.md#testcontrols) variable in `progs/doomgeneric/doomstat.h`
 - [`testcontrols_mousespeed`](modules/progs.doomgeneric.doomstat.h.md#testcontrols_mousespeed) variable in `progs/doomgeneric/doomstat.h`
 - [`texpatch_t`](modules/progs.doomgeneric.r_data.c.md#texpatch_t) struct in `progs/doomgeneric/r_data.c`
@@ -10481,6 +11465,7 @@
 - [`TEXTSPEED`](modules/progs.doomgeneric.f_finale.c.md#textspeed) macro in `progs/doomgeneric/f_finale.c`
 - [`texture_s`](modules/progs.doomgeneric.r_data.c.md#texture_s) struct in `progs/doomgeneric/r_data.c`
 - [`texture_t`](modules/progs.doomgeneric.r_data.c.md#texture_t) type_alias in `progs/doomgeneric/r_data.c`
+- [`texture_weight`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-texture_weight) attribute of `BX3DPackConfig` in `tools.bx3d_pack`
 - [`textureheight`](modules/progs.doomgeneric.r_state.h.md#textureheight) variable in `progs/doomgeneric/r_state.h`
 - [`texturetranslation`](modules/progs.doomgeneric.r_state.h.md#texturetranslation) variable in `progs/doomgeneric/r_state.h`
 - [`TEXTWAIT`](modules/progs.doomgeneric.f_finale.c.md#textwait) macro in `progs/doomgeneric/f_finale.c`
@@ -10522,7 +11507,7 @@
 - [`this`](modules/kernel.shell.c.md#this) function in `kernel/shell.c`
 - [`this`](modules/progs.src.forktest.c.md#this) function in `progs/src/forktest.c`
 - [`thread_result`](modules/progs.src.lxabi.c.md#thread_result) struct in `progs/src/lxabi.c`
-- [`THREADS`](modules/progs.arm64.a64proc.c.md#threads) macro in `progs/arm64/a64proc.c`
+- [`THREADS`](modules/progs.port.portproc.c.md#threads) macro in `progs/port/portproc.c`
 - [`threads`](modules/progs.src.thdemo.c.md#threads) function in `progs/src/thdemo.c`
 - [`THUSTR_1`](modules/progs.doomgeneric.d_englsh.h.md#thustr_1) macro in `progs/doomgeneric/d_englsh.h`
 - [`THUSTR_10`](modules/progs.doomgeneric.d_englsh.h.md#thustr_10) macro in `progs/doomgeneric/d_englsh.h`
@@ -10567,10 +11552,12 @@
 - [`tick_desktop_count`](modules/kernel.tick.c.md#tick_desktop_count) function in `kernel/tick.c`
 - [`tick_desktop_due`](modules/headers.tick.h.md#tick_desktop_due) function in `headers/tick.h`
 - [`tick_desktop_due`](modules/kernel.tick.c.md#tick_desktop_due) function in `kernel/tick.c`
-- [`TICK_HZ`](modules/arch.arm64.platform.c.md#tick_hz) macro in `arch/arm64/platform.c`
 - [`TICK_MAX_AUDIO_LISTENERS`](modules/headers.tick.h.md#tick_max_audio_listeners) macro in `headers/tick.h`
 - [`TICK_MAX_DESKTOP_LISTENERS`](modules/headers.tick.h.md#tick_max_desktop_listeners) macro in `headers/tick.h`
 - [`TICK_MAX_USB_LISTENERS`](modules/headers.tick.h.md#tick_max_usb_listeners) macro in `headers/tick.h`
+- [`tick_nap`](modules/arch.common.task.c.md#tick_nap) function in `arch/common/task.c`
+- [`tick_nap`](modules/headers.sched.h.md#tick_nap) function in `headers/sched.h`
+- [`tick_nap`](modules/kernel.sched.c.md#tick_nap) function in `kernel/sched.c`
 - [`tick_register_audio`](modules/headers.tick.h.md#tick_register_audio) function in `headers/tick.h`
 - [`tick_register_audio`](modules/kernel.tick.c.md#tick_register_audio) function in `kernel/tick.c`
 - [`tick_register_desktop`](modules/headers.tick.h.md#tick_register_desktop) function in `headers/tick.h`
@@ -10586,9 +11573,10 @@
 - [`tick_run_usb`](modules/headers.tick.h.md#tick_run_usb) function in `headers/tick.h`
 - [`tick_run_usb`](modules/kernel.tick.c.md#tick_run_usb) function in `kernel/tick.c`
 - [`tick_slot_t`](modules/kernel.tick.c.md#tick_slot_t) struct in `kernel/tick.c`
-- [`TICK_US`](modules/arch.arm64.clone.c.md#tick_us) macro in `arch/arm64/clone.c`
+- [`TICK_US`](modules/arch.common.clone.c.md#tick_us) macro in `arch/common/clone.c`
 - [`TICRATE`](modules/progs.doomgeneric.i_timer.h.md#ticrate) macro in `progs/doomgeneric/i_timer.h`
 - [`tile_units`](modules/tools.doom_pwad.py.md#doompwadconfig-tile_units) attribute of `DoomPwadConfig` in `tools.doom_pwad`
+- [`TileGenConfig`](modules/tools.bx3d_tilegen.py.md#tilegenconfig) class in `tools.bx3d_tilegen`
 - [`TILING_BOTTOM`](modules/headers.vga_fb.h.md#tiling_bottom) macro in `headers/vga_fb.h`
 - [`TILING_BOTTOM_LEFT`](modules/headers.vga_fb.h.md#tiling_bottom_left) macro in `headers/vga_fb.h`
 - [`TILING_BOTTOM_RIGHT`](modules/headers.vga_fb.h.md#tiling_bottom_right) macro in `headers/vga_fb.h`
@@ -10597,28 +11585,29 @@
 - [`TILING_TOP`](modules/headers.vga_fb.h.md#tiling_top) macro in `headers/vga_fb.h`
 - [`TILING_TOP_LEFT`](modules/headers.vga_fb.h.md#tiling_top_left) macro in `headers/vga_fb.h`
 - [`TILING_TOP_RIGHT`](modules/headers.vga_fb.h.md#tiling_top_right) macro in `headers/vga_fb.h`
-- [`time`](modules/kernel.loader.c.md#time) function in `kernel/loader.c`
 - [`time`](modules/progs.minios_abi.h.md#time) function in `progs/minios_abi.h`
-- [`time_t`](modules/arch.arm64.libc.time.h.md#time_t) type_alias in `arch/arm64/libc/time.h`
+- [`time_t`](modules/arch.common.libc.time.h.md#time_t) type_alias in `arch/common/libc/time.h`
 - [`timelimit`](modules/progs.doomgeneric.doomstat.h.md#timelimit) variable in `progs/doomgeneric/doomstat.h`
 - [`TIMER_INTID`](modules/arch.arm64.platform.c.md#timer_intid) macro in `arch/arm64/platform.c`
 - [`timer_tick`](modules/headers.sched.h.md#timer_tick) function in `headers/sched.h`
 - [`timer_tick`](modules/kernel.sched.c.md#timer_tick) function in `kernel/sched.c`
 - [`timidity_cfg_path`](modules/progs.doomgeneric.i_sound.c.md#timidity_cfg_path) variable in `progs/doomgeneric/i_sound.c`
 - [`tinttable`](modules/progs.doomgeneric.v_video.h.md#tinttable) variable in `progs/doomgeneric/v_video.h`
-- [`TIOCGWINSZ`](modules/arch.arm64.linux_sys.c.md#tiocgwinsz) macro in `arch/arm64/linux_sys.c`
+- [`TIOCGWINSZ`](modules/arch.common.linux_sys.c.md#tiocgwinsz) macro in `arch/common/linux_sys.c`
 - [`TIPG_COPPER`](modules/drivers.intel_nic.c.md#tipg_copper) macro in `drivers/intel_nic.c`
+- [`title_bar`](modules/tools.profile_guest.py.md#title_bar) function in `tools.profile_guest`
 - [`TITLE_PAD`](modules/headers.vga_fb.h.md#title_pad) macro in `headers/vga_fb.h`
+- [`TITLE_POINT`](modules/tools.profile_guest.py.md#config-title_point) attribute of `Config` in `tools.profile_guest`
 - [`tlb_nmi_entry`](modules/arch.x86.tlb_nmi.S.md#tlb_nmi_entry) function in `arch/x86/tlb_nmi.S`
 - [`tlb_nmi_entry`](modules/headers.tlb.h.md#tlb_nmi_entry) function in `headers/tlb.h`
 - [`TLB_RELEASE_BATCH`](modules/headers.tlb.h.md#tlb_release_batch) macro in `headers/tlb.h`
 - [`tlb_shoot_acks`](modules/headers.tlb.h.md#tlb_shoot_acks) variable in `headers/tlb.h`
 - [`TLB_SHOOT_SPIN_MAX`](modules/kernel.mm.tlb.c.md#tlb_shoot_spin_max) macro in `kernel/mm/tlb.c`
 - [`tlb_shootdown`](modules/kernel.mm.tlb.c.md#tlb_shootdown) function in `kernel/mm/tlb.c`
-- [`tlb_shootdown_count`](modules/arch.arm64.process.c.md#tlb_shootdown_count) function in `arch/arm64/process.c`
+- [`tlb_shootdown_count`](modules/arch.common.process.c.md#tlb_shootdown_count) function in `arch/common/process.c`
 - [`tlb_shootdown_count`](modules/headers.tlb.h.md#tlb_shootdown_count) function in `headers/tlb.h`
 - [`tlb_shootdown_count`](modules/kernel.mm.tlb.c.md#tlb_shootdown_count) function in `kernel/mm/tlb.c`
-- [`tlb_shootdown_timeouts`](modules/arch.arm64.process.c.md#tlb_shootdown_timeouts) function in `arch/arm64/process.c`
+- [`tlb_shootdown_timeouts`](modules/arch.common.process.c.md#tlb_shootdown_timeouts) function in `arch/common/process.c`
 - [`tlb_shootdown_timeouts`](modules/headers.tlb.h.md#tlb_shootdown_timeouts) function in `headers/tlb.h`
 - [`tlb_shootdown_timeouts`](modules/kernel.mm.tlb.c.md#tlb_shootdown_timeouts) function in `kernel/mm/tlb.c`
 - [`TLS_ALERT_LEVEL_FATAL`](modules/headers.tls.h.md#tls_alert_level_fatal) macro in `headers/tls.h`
@@ -10651,7 +11640,7 @@
 - [`TLS_FREE`](modules/headers.tls_port.h.md#tls_free) macro in `headers/tls_port.h`
 - [`TLS_FREE`](modules/headers.tls_port.h.md#tls_free) macro in `headers/tls_port.h`
 - [`TLS_FREE`](modules/headers.tls_port.h.md#tls_free) macro in `headers/tls_port.h`
-- [`tls_free_fd`](modules/arch.arm64.process.c.md#tls_free_fd) function in `arch/arm64/process.c`
+- [`tls_free_fd`](modules/arch.common.process.c.md#tls_free_fd) function in `arch/common/process.c`
 - [`tls_free_fd`](modules/headers.net.h.md#tls_free_fd) function in `headers/net.h`
 - [`tls_free_fd`](modules/headers.tls.h.md#tls_free_fd) function in `headers/tls.h`
 - [`tls_free_fd`](modules/net.tls.c.md#tls_free_fd) function in `net/tls.c`
@@ -10761,6 +11750,7 @@
 - [`TMO`](modules/tools.minios_cli.py.md#tmo) constant in `tools.minios_cli`
 - [`TMP`](modules/progs.src.shell.py.md#tmp) constant in `progs.src.shell`
 - [`to`](modules/kernel.shell.c.md#to) function in `kernel/shell.c`
+- [`to_program`](modules/arch.riscv64.start.S.md#to_program) function in `arch/riscv64/start.S`
 - [`today`](modules/headers.kernel.h.md#today) function in `headers/kernel.h`
 - [`TOK_TAB_SIZE`](modules/progs.topogpt3.topogpt3.c.md#tok_tab_size) macro in `progs/topogpt3/topogpt3.c`
 - [`TOK_VOCAB_SIZE`](modules/progs.topogpt3.topogpt3.c.md#tok_vocab_size) macro in `progs/topogpt3/topogpt3.c`
@@ -10770,18 +11760,79 @@
 - [`tool`](modules/tools.minios_cli.py.md#client-tool) method of `Client` in `tools.minios_cli`
 - [`ToolError`](modules/mcp.minios_mcp.py.md#toolerror) exception in `mcp.minios_mcp`
 - [`TOOLS`](modules/mcp.minios_mcp.py.md#tools) constant in `mcp.minios_mcp`
+- [`TOP`](modules/tools.profile_guest.py.md#config-top) attribute of `Config` in `tools.profile_guest`
 - [`topslope`](modules/progs.doomgeneric.p_map.c.md#topslope) variable in `progs/doomgeneric/p_map.c`
 - [`TORUS_GRID_W`](modules/progs.topogpt3.topogpt3.c.md#torus_grid_w) macro in `progs/topogpt3/topogpt3.c`
 - [`TORUS_TEMP`](modules/progs.topogpt3.topogpt3.c.md#torus_temp) macro in `progs/topogpt3/topogpt3.c`
 - [`totalitems`](modules/progs.doomgeneric.doomstat.h.md#totalitems) variable in `progs/doomgeneric/doomstat.h`
 - [`totalkills`](modules/progs.doomgeneric.doomstat.h.md#totalkills) variable in `progs/doomgeneric/doomstat.h`
 - [`totalsecret`](modules/progs.doomgeneric.doomstat.h.md#totalsecret) variable in `progs/doomgeneric/doomstat.h`
+- [`tr_advance_phase`](modules/progs.src.trench.c.md#tr_advance_phase) function in `progs/src/trench.c`
+- [`TR_BARRIER_BASE`](modules/progs.src.trench.c.md#tr_barrier_base) macro in `progs/src/trench.c`
+- [`TR_BARRIER_K`](modules/progs.src.trench.c.md#tr_barrier_k) macro in `progs/src/trench.c`
+- [`TR_BARRIERS`](modules/progs.src.trench.c.md#tr_barriers) macro in `progs/src/trench.c`
+- [`TR_BOLT_FAR`](modules/progs.src.trench.c.md#tr_bolt_far) macro in `progs/src/trench.c`
+- [`TR_BOLT_STEP`](modules/progs.src.trench.c.md#tr_bolt_step) macro in `progs/src/trench.c`
+- [`tr_controls`](modules/progs.src.trench.c.md#tr_controls) function in `progs/src/trench.c`
+- [`tr_current_view`](modules/progs.src.trench.c.md#tr_current_view) function in `progs/src/trench.c`
+- [`tr_damage`](modules/progs.src.trench.c.md#tr_damage) function in `progs/src/trench.c`
+- [`tr_draw_bolts`](modules/progs.src.trench.c.md#tr_draw_bolts) function in `progs/src/trench.c`
+- [`tr_draw_orbs`](modules/progs.src.trench.c.md#tr_draw_orbs) function in `progs/src/trench.c`
+- [`tr_draw_pods`](modules/progs.src.trench.c.md#tr_draw_pods) function in `progs/src/trench.c`
+- [`tr_draw_vent`](modules/progs.src.trench.c.md#tr_draw_vent) function in `progs/src/trench.c`
+- [`tr_fire_bolt`](modules/progs.src.trench.c.md#tr_fire_bolt) function in `progs/src/trench.c`
+- [`TR_FIRE_COOL`](modules/progs.src.trench.c.md#tr_fire_cool) macro in `progs/src/trench.c`
+- [`TR_FRAME_MS`](modules/progs.src.trench.c.md#tr_frame_ms) macro in `progs/src/trench.c`
+- [`tr_held_fire`](modules/progs.src.trench.c.md#tr_held_fire) function in `progs/src/trench.c`
+- [`tr_hud`](modules/progs.src.trench.c.md#tr_hud) function in `progs/src/trench.c`
+- [`TR_HUD_Y`](modules/progs.src.trench.c.md#tr_hud_y) macro in `progs/src/trench.c`
+- [`TR_HULL_MAX`](modules/progs.src.trench.c.md#tr_hull_max) macro in `progs/src/trench.c`
+- [`TR_INTRO_BASE`](modules/progs.src.trench.c.md#tr_intro_base) macro in `progs/src/trench.c`
+- [`TR_INTRO_N`](modules/progs.src.trench.c.md#tr_intro_n) macro in `progs/src/trench.c`
+- [`tr_level`](modules/progs.src.trench.c.md#tr_level) function in `progs/src/trench.c`
+- [`TR_MAX_BOLTS`](modules/progs.src.trench.c.md#tr_max_bolts) macro in `progs/src/trench.c`
+- [`TR_MAX_ORBS`](modules/progs.src.trench.c.md#tr_max_orbs) macro in `progs/src/trench.c`
+- [`TR_MAX_PODS`](modules/progs.src.trench.c.md#tr_max_pods) macro in `progs/src/trench.c`
+- [`tr_new_game`](modules/progs.src.trench.c.md#tr_new_game) function in `progs/src/trench.c`
+- [`TR_ORB_STEP`](modules/progs.src.trench.c.md#tr_orb_step) macro in `progs/src/trench.c`
+- [`TR_PAIR_BASE`](modules/progs.src.trench.c.md#tr_pair_base) macro in `progs/src/trench.c`
+- [`tr_pair_index`](modules/progs.src.trench.c.md#tr_pair_index) function in `progs/src/trench.c`
+- [`TR_PAIRS`](modules/progs.src.trench.c.md#tr_pairs) macro in `progs/src/trench.c`
+- [`TR_PHASE_MS`](modules/progs.src.trench.c.md#tr_phase_ms) macro in `progs/src/trench.c`
+- [`TR_PHASES`](modules/progs.src.trench.c.md#tr_phases) macro in `progs/src/trench.c`
+- [`tr_pod_hit_check`](modules/progs.src.trench.c.md#tr_pod_hit_check) function in `progs/src/trench.c`
+- [`TR_POD_STEP`](modules/progs.src.trench.c.md#tr_pod_step) macro in `progs/src/trench.c`
+- [`TR_POD_Z`](modules/progs.src.trench.c.md#tr_pod_z) macro in `progs/src/trench.c`
+- [`tr_rand`](modules/progs.src.trench.c.md#tr_rand) function in `progs/src/trench.c`
+- [`TR_SAFE_HIGH_Y`](modules/progs.src.trench.c.md#tr_safe_high_y) macro in `progs/src/trench.c`
+- [`TR_SAFE_LEFT_X`](modules/progs.src.trench.c.md#tr_safe_left_x) macro in `progs/src/trench.c`
+- [`TR_SAFE_LOW_Y`](modules/progs.src.trench.c.md#tr_safe_low_y) macro in `progs/src/trench.c`
+- [`TR_SAFE_RIGHT_X`](modules/progs.src.trench.c.md#tr_safe_right_x) macro in `progs/src/trench.c`
+- [`TR_SECTION_LEN`](modules/progs.src.trench.c.md#tr_section_len) macro in `progs/src/trench.c`
+- [`TR_SECTORS`](modules/progs.src.trench.c.md#tr_sectors) macro in `progs/src/trench.c`
+- [`TR_SECTORS_END`](modules/progs.src.trench.c.md#tr_sectors_end) macro in `progs/src/trench.c`
+- [`tr_selftest`](modules/progs.src.trench.c.md#tr_selftest) function in `progs/src/trench.c`
+- [`tr_sfx`](modules/progs.src.trench.c.md#tr_sfx) function in `progs/src/trench.c`
+- [`tr_sfx_poll`](modules/progs.src.trench.c.md#tr_sfx_poll) function in `progs/src/trench.c`
+- [`tr_spawn_orb`](modules/progs.src.trench.c.md#tr_spawn_orb) function in `progs/src/trench.c`
+- [`tr_spawn_pod`](modules/progs.src.trench.c.md#tr_spawn_pod) function in `progs/src/trench.c`
+- [`TR_SPR_FLOOR_POD`](modules/progs.src.trench.c.md#tr_spr_floor_pod) macro in `progs/src/trench.c`
+- [`TR_SPR_ORB`](modules/progs.src.trench.c.md#tr_spr_orb) macro in `progs/src/trench.c`
+- [`TR_SPR_SHIP`](modules/progs.src.trench.c.md#tr_spr_ship) macro in `progs/src/trench.c`
+- [`TR_SPR_VENT`](modules/progs.src.trench.c.md#tr_spr_vent) macro in `progs/src/trench.c`
+- [`TR_SPR_WALL_POD`](modules/progs.src.trench.c.md#tr_spr_wall_pod) macro in `progs/src/trench.c`
+- [`TR_TOTAL_SECTIONS`](modules/progs.src.trench.c.md#tr_total_sections) macro in `progs/src/trench.c`
+- [`TR_VENT_Z`](modules/progs.src.trench.c.md#tr_vent_z) macro in `progs/src/trench.c`
 - [`trace`](modules/progs.doomgeneric.p_local.h.md#trace) variable in `progs/doomgeneric/p_local.h`
 - [`TRACE_HINT_NONE`](modules/kernel.syscalls.c.md#trace_hint_none) macro in `kernel/syscalls.c`
 - [`TRACE_HINT_PATH`](modules/kernel.syscalls.c.md#trace_hint_path) macro in `kernel/syscalls.c`
+- [`track`](modules/tools.bx3d_render_ride.py.md#track) function in `tools.bx3d_render_ride`
+- [`TRAIL`](modules/tools.bx3d_render_bob.py.md#trail) constant in `tools.bx3d_render_bob`
 - [`translationtables`](modules/progs.doomgeneric.r_draw.h.md#translationtables) variable in `progs/doomgeneric/r_draw.h`
+- [`trap_entry`](modules/arch.riscv64.start.S.md#trap_entry) function in `arch/riscv64/start.S`
 - [`trap_frame_t`](modules/kernel.sched.c.md#trap_frame_t) struct in `kernel/sched.c`
 - [`tree`](modules/kernel.shell.c.md#tree) function in `kernel/shell.c`
+- [`trench_palette`](modules/tools.bx3d_render_trench.py.md#trench_palette) function in `tools.bx3d_render_trench`
 - [`TRIES_BOOT`](modules/net.net_config.c.md#tries_boot) macro in `net/net_config.c`
 - [`TRIES_LATER`](modules/net.net_config.c.md#tries_later) macro in `net/net_config.c`
 - [`TROUBLE`](modules/tools.check_one_boot.py.md#config-trouble) attribute of `Config` in `tools.check_one_boot`
@@ -10844,6 +11895,7 @@
 - [`TXQ_CONTROL_EXPRESS`](modules/drivers.intel_nic.c.md#txq_control_express) macro in `drivers/intel_nic.c`
 - [`TXQ_FIRST`](modules/drivers.intel_nic.c.md#txq_first) macro in `drivers/intel_nic.c`
 - [`TXQ_MOVED`](modules/drivers.intel_nic.c.md#txq_moved) macro in `drivers/intel_nic.c`
+- [`typing`](modules/tools.profile_guest.py.md#typing) function in `tools.profile_guest`
 
 <a id="u"></a>
 
@@ -10859,11 +11911,16 @@
 - [`u32`](modules/tools.minifs_saves.py.md#u32) function in `tools.minifs_saves`
 - [`u64`](modules/boot.uefi_stub.c.md#u64) type_alias in `boot/uefi_stub.c`
 - [`u8`](modules/boot.uefi_stub.c.md#u8) type_alias in `boot/uefi_stub.c`
+- [`UART_DATA`](modules/arch.riscv64.platform.c.md#uart_data) macro in `arch/riscv64/platform.c`
 - [`UART_DR`](modules/arch.arm64.platform.c.md#uart_dr) macro in `arch/arm64/platform.c`
 - [`UART_FR`](modules/arch.arm64.platform.c.md#uart_fr) macro in `arch/arm64/platform.c`
 - [`UART_FR_RXFE`](modules/arch.arm64.platform.c.md#uart_fr_rxfe) macro in `arch/arm64/platform.c`
 - [`UART_FR_TXFF`](modules/arch.arm64.platform.c.md#uart_fr_txff) macro in `arch/arm64/platform.c`
+- [`UART_LSR`](modules/arch.riscv64.platform.c.md#uart_lsr) macro in `arch/riscv64/platform.c`
+- [`UART_LSR_RX_READY`](modules/arch.riscv64.platform.c.md#uart_lsr_rx_ready) macro in `arch/riscv64/platform.c`
+- [`UART_LSR_TX_EMPTY`](modules/arch.riscv64.platform.c.md#uart_lsr_tx_empty) macro in `arch/riscv64/platform.c`
 - [`UART_POLLS`](modules/arch.arm64.platform.c.md#uart_polls) macro in `arch/arm64/platform.c`
+- [`UART_POLLS`](modules/arch.riscv64.platform.c.md#uart_polls) macro in `arch/riscv64/platform.c`
 - [`UBK_BLOCK_SIZE`](modules/headers.drivers.usbblk.h.md#ubk_block_size) macro in `headers/drivers/usbblk.h`
 - [`ubk_build_cbw`](modules/drivers.usbblk.c.md#ubk_build_cbw) function in `drivers/usbblk.c`
 - [`ubk_build_cbw`](modules/headers.drivers.usbblk.h.md#ubk_build_cbw) function in `headers/drivers/usbblk.h`
@@ -10877,7 +11934,7 @@
 - [`ubk_check_csw`](modules/drivers.usbblk.c.md#ubk_check_csw) function in `drivers/usbblk.c`
 - [`ubk_check_csw`](modules/headers.drivers.usbblk.h.md#ubk_check_csw) function in `headers/drivers/usbblk.h`
 - [`UBK_CLEAR_FEATURE`](modules/drivers.usbblk.c.md#ubk_clear_feature) macro in `drivers/usbblk.c`
-- [`ubk_counters`](modules/arch.arm64.absent.c.md#ubk_counters) function in `arch/arm64/absent.c`
+- [`ubk_counters`](modules/arch.common.absent.c.md#ubk_counters) function in `arch/common/absent.c`
 - [`ubk_counters`](modules/drivers.usbblk.c.md#ubk_counters) function in `drivers/usbblk.c`
 - [`ubk_counters`](modules/headers.drivers.usbblk.h.md#ubk_counters) function in `headers/drivers/usbblk.h`
 - [`ubk_counters_t`](modules/headers.drivers.usbblk.h.md#ubk_counters_t) struct in `headers/drivers/usbblk.h`
@@ -10887,14 +11944,14 @@
 - [`UBK_CSW_STATUS_PASSED`](modules/drivers.usbblk.c.md#ubk_csw_status_passed) macro in `drivers/usbblk.c`
 - [`ubk_disk_t`](modules/drivers.usbblk.c.md#ubk_disk_t) struct in `drivers/usbblk.c`
 - [`UBK_ENDP_HALT`](modules/drivers.usbblk.c.md#ubk_endp_halt) macro in `drivers/usbblk.c`
-- [`ubk_init`](modules/arch.arm64.absent.c.md#ubk_init) function in `arch/arm64/absent.c`
+- [`ubk_init`](modules/arch.common.absent.c.md#ubk_init) function in `arch/common/absent.c`
 - [`ubk_init`](modules/drivers.usbblk.c.md#ubk_init) function in `drivers/usbblk.c`
 - [`ubk_init`](modules/headers.drivers.usbblk.h.md#ubk_init) function in `headers/drivers/usbblk.h`
 - [`UBK_MAX_BLOCKS`](modules/headers.drivers.usbblk.h.md#ubk_max_blocks) macro in `headers/drivers/usbblk.h`
 - [`UBK_MAX_SECTORS`](modules/headers.drivers.usbblk.h.md#ubk_max_sectors) macro in `headers/drivers/usbblk.h`
 - [`UBK_MAX_XFER_BLOCKS`](modules/drivers.usbblk.c.md#ubk_max_xfer_blocks) macro in `drivers/usbblk.c`
 - [`UBK_MS_RESET`](modules/drivers.usbblk.c.md#ubk_ms_reset) macro in `drivers/usbblk.c`
-- [`ubk_present`](modules/arch.arm64.absent.c.md#ubk_present) function in `arch/arm64/absent.c`
+- [`ubk_present`](modules/arch.common.absent.c.md#ubk_present) function in `arch/common/absent.c`
 - [`ubk_present`](modules/drivers.usbblk.c.md#ubk_present) function in `drivers/usbblk.c`
 - [`ubk_present`](modules/headers.drivers.usbblk.h.md#ubk_present) function in `headers/drivers/usbblk.h`
 - [`ubk_read_sectors`](modules/drivers.usbblk.c.md#ubk_read_sectors) function in `drivers/usbblk.c`
@@ -10906,7 +11963,7 @@
 - [`UBK_SCSI_REQUEST_SENSE`](modules/drivers.usbblk.c.md#ubk_scsi_request_sense) macro in `drivers/usbblk.c`
 - [`UBK_SCSI_TEST_UNIT_READY`](modules/drivers.usbblk.c.md#ubk_scsi_test_unit_ready) macro in `drivers/usbblk.c`
 - [`UBK_SCSI_WRITE10`](modules/drivers.usbblk.c.md#ubk_scsi_write10) macro in `drivers/usbblk.c`
-- [`ubk_sectors`](modules/arch.arm64.absent.c.md#ubk_sectors) function in `arch/arm64/absent.c`
+- [`ubk_sectors`](modules/arch.common.absent.c.md#ubk_sectors) function in `arch/common/absent.c`
 - [`ubk_sectors`](modules/drivers.usbblk.c.md#ubk_sectors) function in `drivers/usbblk.c`
 - [`ubk_sectors`](modules/headers.drivers.usbblk.h.md#ubk_sectors) function in `headers/drivers/usbblk.h`
 - [`UBK_SENSE_LEN`](modules/drivers.usbblk.c.md#ubk_sense_len) macro in `drivers/usbblk.c`
@@ -10925,13 +11982,13 @@
 - [`UDP_LEN`](modules/net.net_config.c.md#udp_len) macro in `net/net_config.c`
 - [`UEFI_KERNEL_MAX`](modules/boot.uefi_stub.c.md#uefi_kernel_max) macro in `boot/uefi_stub.c`
 - [`uefi_tramp_end`](modules/headers.arch.x86.boot.uefi_tramp.h.md#uefi_tramp_end) variable in `headers/arch/x86/boot/uefi_tramp.h`
-- [`UEXIT_FAULT`](modules/arch.arm64.user.h.md#uexit_fault) macro in `arch/arm64/user.h`
-- [`UEXIT_ILLEGAL`](modules/arch.arm64.user.h.md#uexit_illegal) macro in `arch/arm64/user.h`
-- [`UEXIT_INTERRUPT`](modules/arch.arm64.user.h.md#uexit_interrupt) macro in `arch/arm64/user.h`
-- [`UEXIT_NO_MEMORY`](modules/arch.arm64.user.h.md#uexit_no_memory) macro in `arch/arm64/user.h`
-- [`ufd`](modules/arch.arm64.linux_sys.c.md#ufd) macro in `arch/arm64/linux_sys.c`
-- [`UFD_MAX`](modules/arch.arm64.linux_sys.c.md#ufd_max) macro in `arch/arm64/linux_sys.c`
-- [`ufd_t`](modules/arch.arm64.linux_sys.c.md#ufd_t) struct in `arch/arm64/linux_sys.c`
+- [`UEXIT_FAULT`](modules/arch.common.user.h.md#uexit_fault) macro in `arch/common/user.h`
+- [`UEXIT_ILLEGAL`](modules/arch.common.user.h.md#uexit_illegal) macro in `arch/common/user.h`
+- [`UEXIT_INTERRUPT`](modules/arch.common.user.h.md#uexit_interrupt) macro in `arch/common/user.h`
+- [`UEXIT_NO_MEMORY`](modules/arch.common.user.h.md#uexit_no_memory) macro in `arch/common/user.h`
+- [`ufd`](modules/arch.common.linux_sys.c.md#ufd) macro in `arch/common/linux_sys.c`
+- [`UFD_MAX`](modules/arch.common.linux_sys.c.md#ufd_max) macro in `arch/common/linux_sys.c`
+- [`ufd_t`](modules/arch.common.linux_sys.c.md#ufd_t) struct in `arch/common/linux_sys.c`
 - [`UI_FONT_ABSENT`](modules/kernel.ui_font.c.md#ui_font_absent) macro in `kernel/ui_font.c`
 - [`UI_FONT_ASCII_FIRST`](modules/headers.ui_font.h.md#ui_font_ascii_first) macro in `headers/ui_font.h`
 - [`ui_font_glyph`](modules/headers.ui_font.h.md#ui_font_glyph) function in `headers/ui_font.h`
@@ -10962,6 +12019,7 @@
 - [`Uint8`](modules/progs.pokemon.minios_stubs.SDL.h.md#uint8) type_alias in `progs/pokemon/minios_stubs/SDL.h`
 - [`uintn`](modules/boot.uefi_stub.c.md#uintn) type_alias in `boot/uefi_stub.c`
 - [`unchanged`](modules/kernel.syscalls.c.md#unchanged) function in `kernel/syscalls.c`
+- [`UNCLASSIFIED_CALL`](modules/progs.src.bsdsec.c.md#unclassified_call) macro in `progs/src/bsdsec.c`
 - [`unescaped_quote`](modules/tools.check_mutant_anchors.py.md#unescaped_quote) function in `tools.check_mutant_anchors`
 - [`UNINSTALLER_STRING`](modules/progs.doomgeneric.d_iwad.c.md#uninstaller_string) macro in `progs/doomgeneric/d_iwad.c`
 - [`UNION_RE`](modules/tools.kernel_feature_survey.py.md#surveyconfig-union_re) attribute of `SurveyConfig` in `tools.kernel_feature_survey`
@@ -10975,23 +12033,31 @@
 - [`untouched`](modules/kernel.syscalls.c.md#untouched) function in `kernel/syscalls.c`
 - [`unusable`](modules/drivers.virtio_net.c.md#unusable) function in `drivers/virtio_net.c`
 - [`unused_tex`](modules/tools.doom_pwad.py.md#doompwadconfig-unused_tex) attribute of `DoomPwadConfig` in `tools.doom_pwad`
+- [`unveil`](modules/progs.bsdsec.h.md#unveil) function in `progs/bsdsec.h`
+- [`UNVEIL_C`](modules/headers.pledge.h.md#unveil_c) macro in `headers/pledge.h`
+- [`unveil_check`](modules/headers.pledge.h.md#unveil_check) function in `headers/pledge.h`
+- [`unveil_check`](modules/kernel.pledge.c.md#unveil_check) function in `kernel/pledge.c`
+- [`UNVEIL_MAX`](modules/headers.pledge.h.md#unveil_max) macro in `headers/pledge.h`
+- [`UNVEIL_R`](modules/headers.pledge.h.md#unveil_r) macro in `headers/pledge.h`
+- [`UNVEIL_W`](modules/headers.pledge.h.md#unveil_w) macro in `headers/pledge.h`
+- [`UNVEIL_X`](modules/headers.pledge.h.md#unveil_x) macro in `headers/pledge.h`
 - [`unwired`](modules/kernel.mm.swap.c.md#unwired) function in `kernel/mm/swap.c`
-- [`UPAGE`](modules/arch.arm64.user.h.md#upage) macro in `arch/arm64/user.h`
-- [`UPAGE_UP`](modules/arch.arm64.user.h.md#upage_up) macro in `arch/arm64/user.h`
+- [`UPAGE`](modules/arch.common.user.h.md#upage) macro in `arch/common/user.h`
+- [`UPAGE_UP`](modules/arch.common.user.h.md#upage_up) macro in `arch/common/user.h`
 - [`update_submodules`](modules/tools.update_sources.py.md#update_submodules) function in `tools.update_sources`
-- [`UPROT_EXEC`](modules/arch.arm64.user.h.md#uprot_exec) macro in `arch/arm64/user.h`
-- [`UPROT_FILE`](modules/arch.arm64.user.c.md#uprot_file) macro in `arch/arm64/user.c`
-- [`UPROT_READ`](modules/arch.arm64.user.h.md#uprot_read) macro in `arch/arm64/user.h`
-- [`UPROT_WRITE`](modules/arch.arm64.user.h.md#uprot_write) macro in `arch/arm64/user.h`
+- [`UPROT_EXEC`](modules/arch.common.user.h.md#uprot_exec) macro in `arch/common/user.h`
+- [`UPROT_FILE`](modules/arch.common.user.c.md#uprot_file) macro in `arch/common/user.c`
+- [`UPROT_READ`](modules/arch.common.user.h.md#uprot_read) macro in `arch/common/user.h`
+- [`UPROT_WRITE`](modules/arch.common.user.h.md#uprot_write) macro in `arch/common/user.h`
 - [`upstream_target`](modules/tools.update_sources.py.md#upstream_target) function in `tools.update_sources`
-- [`uregion_t`](modules/arch.arm64.user.c.md#uregion_t) struct in `arch/arm64/user.c`
+- [`uregion_t`](modules/arch.common.user.c.md#uregion_t) struct in `arch/common/user.c`
 - [`url`](modules/tools.update_sources.py.md#repo-url) attribute of `Repo` in `tools.update_sources`
 - [`url_pattern`](modules/tools.check_no_telemetry.py.md#config-url_pattern) attribute of `Config` in `tools.check_no_telemetry`
-- [`US_PER_S`](modules/arch.arm64.linux_sys.c.md#us_per_s) macro in `arch/arm64/linux_sys.c`
+- [`US_PER_S`](modules/arch.common.linux_sys.c.md#us_per_s) macro in `arch/common/linux_sys.c`
 - [`usage`](modules/tools.arm64_deps.sh.md#usage) function in `tools/arm64_deps.sh`
 - [`usage`](modules/tools.make_usb.sh.md#usage) function in `tools/make_usb.sh`
 - [`usage`](modules/tools.mutate.sh.md#usage) function in `tools/mutate.sh`
-- [`usbhid_counters`](modules/arch.arm64.absent.c.md#usbhid_counters) function in `arch/arm64/absent.c`
+- [`usbhid_counters`](modules/arch.common.absent.c.md#usbhid_counters) function in `arch/common/absent.c`
 - [`usbhid_counters`](modules/drivers.usbhid.c.md#usbhid_counters) function in `drivers/usbhid.c`
 - [`usbhid_counters`](modules/headers.drivers.usbhid.h.md#usbhid_counters) function in `headers/drivers/usbhid.h`
 - [`usbhid_counters_t`](modules/headers.drivers.usbhid.h.md#usbhid_counters_t) struct in `headers/drivers/usbhid.h`
@@ -11001,7 +12067,7 @@
 - [`USBHID_INTERVAL`](modules/drivers.usbhid.c.md#usbhid_interval) macro in `drivers/usbhid.c`
 - [`usbhid_kbd_scancodes`](modules/drivers.usbhid.c.md#usbhid_kbd_scancodes) function in `drivers/usbhid.c`
 - [`usbhid_kbd_scancodes`](modules/headers.drivers.usbhid.h.md#usbhid_kbd_scancodes) function in `headers/drivers/usbhid.h`
-- [`usbhid_keyboard_present`](modules/arch.arm64.absent.c.md#usbhid_keyboard_present) function in `arch/arm64/absent.c`
+- [`usbhid_keyboard_present`](modules/arch.common.absent.c.md#usbhid_keyboard_present) function in `arch/common/absent.c`
 - [`usbhid_keyboard_present`](modules/drivers.usbhid.c.md#usbhid_keyboard_present) function in `drivers/usbhid.c`
 - [`usbhid_keyboard_present`](modules/headers.drivers.usbhid.h.md#usbhid_keyboard_present) function in `headers/drivers/usbhid.h`
 - [`USBHID_MAX_DEVS`](modules/drivers.usbhid.c.md#usbhid_max_devs) macro in `drivers/usbhid.c`
@@ -11009,10 +12075,10 @@
 - [`USBHID_MAX_SCANCODES`](modules/drivers.usbhid.c.md#usbhid_max_scancodes) macro in `drivers/usbhid.c`
 - [`usbhid_mouse_decode`](modules/drivers.usbhid.c.md#usbhid_mouse_decode) function in `drivers/usbhid.c`
 - [`usbhid_mouse_decode`](modules/headers.drivers.usbhid.h.md#usbhid_mouse_decode) function in `headers/drivers/usbhid.h`
-- [`usbhid_mouse_present`](modules/arch.arm64.absent.c.md#usbhid_mouse_present) function in `arch/arm64/absent.c`
+- [`usbhid_mouse_present`](modules/arch.common.absent.c.md#usbhid_mouse_present) function in `arch/common/absent.c`
 - [`usbhid_mouse_present`](modules/drivers.usbhid.c.md#usbhid_mouse_present) function in `drivers/usbhid.c`
 - [`usbhid_mouse_present`](modules/headers.drivers.usbhid.h.md#usbhid_mouse_present) function in `headers/drivers/usbhid.h`
-- [`usbhid_poll`](modules/arch.arm64.absent.c.md#usbhid_poll) function in `arch/arm64/absent.c`
+- [`usbhid_poll`](modules/arch.common.absent.c.md#usbhid_poll) function in `arch/common/absent.c`
 - [`usbhid_poll`](modules/drivers.usbhid.c.md#usbhid_poll) function in `drivers/usbhid.c`
 - [`usbhid_poll`](modules/headers.drivers.usbhid.h.md#usbhid_poll) function in `headers/drivers/usbhid.h`
 - [`usbhid_poll_keyboard`](modules/drivers.usbhid.c.md#usbhid_poll_keyboard) function in `drivers/usbhid.c`
@@ -11037,21 +12103,21 @@
 - [`user_mmap_cur`](modules/headers.kernel.h.md#user_mmap_cur) variable in `headers/kernel.h`
 - [`user_page_present`](modules/headers.kernel.h.md#user_page_present) function in `headers/kernel.h`
 - [`user_program_active`](modules/headers.sched.h.md#user_program_active) variable in `headers/sched.h`
-- [`user_range_ok`](modules/arch.arm64.user.c.md#user_range_ok) function in `arch/arm64/user.c`
+- [`user_range_ok`](modules/arch.common.user.c.md#user_range_ok) function in `arch/common/user.c`
 - [`user_range_ok`](modules/headers.kernel.h.md#user_range_ok) function in `headers/kernel.h`
 - [`user_range_ok`](modules/kernel.syscalls.c.md#user_range_ok) function in `kernel/syscalls.c`
 - [`USER_STACK_BASE`](modules/headers.kernel.h.md#user_stack_base) macro in `headers/kernel.h`
 - [`USER_STACK_SIZE`](modules/headers.kernel.h.md#user_stack_size) macro in `headers/kernel.h`
 - [`USER_STACK_TOP`](modules/headers.kernel.h.md#user_stack_top) macro in `headers/kernel.h`
-- [`user_str_ok`](modules/arch.arm64.user.c.md#user_str_ok) function in `arch/arm64/user.c`
+- [`user_str_ok`](modules/arch.common.user.c.md#user_str_ok) function in `arch/common/user.c`
 - [`user_str_ok`](modules/headers.kernel.h.md#user_str_ok) function in `headers/kernel.h`
 - [`user_sync_entry`](modules/arch.arm64.start.S.md#user_sync_entry) function in `arch/arm64/start.S`
 - [`user_trampoline`](modules/arch.x86.ctx_sw.S.md#user_trampoline) function in `arch/x86/ctx_sw.S`
 - [`user_trampoline`](modules/kernel.sched.c.md#user_trampoline) function in `kernel/sched.c`
 - [`USERANGE`](modules/progs.doomgeneric.p_local.h.md#userange) macro in `progs/doomgeneric/p_local.h`
 - [`usergame`](modules/progs.doomgeneric.doomstat.h.md#usergame) variable in `progs/doomgeneric/doomstat.h`
-- [`uspace`](modules/arch.arm64.user.c.md#uspace) struct in `arch/arm64/user.c`
-- [`uspace_t`](modules/arch.arm64.user.h.md#uspace_t) type_alias in `arch/arm64/user.h`
+- [`uspace`](modules/arch.common.user.c.md#uspace) struct in `arch/common/user.c`
+- [`uspace_t`](modules/arch.common.user.h.md#uspace_t) type_alias in `arch/common/user.h`
 - [`UTF8_2_MIN`](modules/progs.utf8.h.md#utf8_2_min) macro in `progs/utf8.h`
 - [`UTF8_3_MIN`](modules/progs.utf8.h.md#utf8_3_min) macro in `progs/utf8.h`
 - [`UTF8_4_MIN`](modules/progs.utf8.h.md#utf8_4_min) macro in `progs/utf8.h`
@@ -11062,7 +12128,7 @@
 - [`utf8_next`](modules/progs.utf8.h.md#utf8_next) function in `progs/utf8.h`
 - [`UTF8_SURR_MAX`](modules/progs.utf8.h.md#utf8_surr_max) macro in `progs/utf8.h`
 - [`UTF8_SURR_MIN`](modules/progs.utf8.h.md#utf8_surr_min) macro in `progs/utf8.h`
-- [`UTS_FIELD`](modules/arch.arm64.linux_sys.c.md#uts_field) macro in `arch/arm64/linux_sys.c`
+- [`UTS_FIELD`](modules/arch.common.linux_sys.c.md#uts_field) macro in `arch/common/linux_sys.c`
 
 <a id="v"></a>
 
@@ -11122,10 +12188,12 @@
 - [`validate_addon`](modules/mcp.minios_addons.py.md#validate_addon) function in `mcp.minios_addons`
 - [`validate_addon_path`](modules/mcp.minios_addons.py.md#validate_addon_path) function in `mcp.minios_addons`
 - [`validate_content`](modules/mcp.minios_mcp.py.md#validate_content) function in `mcp.minios_mcp`
+- [`validate_grid`](modules/tools.bx3d_tilegen.py.md#validate_grid) function in `tools.bx3d_tilegen`
 - [`validate_grid`](modules/tools.doom_pwad.py.md#validate_grid) function in `tools.doom_pwad`
 - [`validate_path`](modules/mcp.minios_mcp.py.md#validate_path) function in `mcp.minios_mcp`
 - [`validate_shell_line`](modules/mcp.minios_addons.py.md#validate_shell_line) function in `mcp.minios_addons`
 - [`validcount`](modules/progs.doomgeneric.r_main.h.md#validcount) variable in `progs/doomgeneric/r_main.h`
+- [`value_noise`](modules/tools.bx3d_render_ride.py.md#value_noise) function in `tools.bx3d_render_ride`
 - [`vanilla_demo_limit`](modules/progs.doomgeneric.g_game.h.md#vanilla_demo_limit) variable in `progs/doomgeneric/g_game.h`
 - [`vanilla_keyboard_mapping`](modules/progs.doomgeneric.i_video.h.md#vanilla_keyboard_mapping) variable in `progs/doomgeneric/i_video.h`
 - [`vanilla_savegame_limit`](modules/progs.doomgeneric.g_game.h.md#vanilla_savegame_limit) variable in `progs/doomgeneric/g_game.h`
@@ -11173,30 +12241,30 @@
 - [`VBLK_F_DRIVER`](modules/drivers.virtio_blk.c.md#vblk_f_driver) macro in `drivers/virtio_blk.c`
 - [`VBLK_F_DRIVER_OK`](modules/drivers.virtio_blk.c.md#vblk_f_driver_ok) macro in `drivers/virtio_blk.c`
 - [`VBLK_F_OK`](modules/drivers.virtio_blk.c.md#vblk_f_ok) macro in `drivers/virtio_blk.c`
-- [`vblk_init`](modules/arch.arm64.devices.c.md#vblk_init) function in `arch/arm64/devices.c`
+- [`vblk_init`](modules/arch.common.devices.c.md#vblk_init) function in `arch/common/devices.c`
 - [`vblk_init`](modules/drivers.virtio_blk.c.md#vblk_init) function in `drivers/virtio_blk.c`
 - [`vblk_init`](modules/headers.drivers.virtio_blk.h.md#vblk_init) function in `headers/drivers/virtio_blk.h`
-- [`vblk_present`](modules/arch.arm64.devices.c.md#vblk_present) function in `arch/arm64/devices.c`
+- [`vblk_present`](modules/arch.common.devices.c.md#vblk_present) function in `arch/common/devices.c`
 - [`vblk_present`](modules/drivers.virtio_blk.c.md#vblk_present) function in `drivers/virtio_blk.c`
 - [`vblk_present`](modules/headers.drivers.virtio_blk.h.md#vblk_present) function in `headers/drivers/virtio_blk.h`
 - [`VBLK_QAREA`](modules/drivers.virtio_blk.c.md#vblk_qarea) macro in `drivers/virtio_blk.c`
 - [`VBLK_QNUM`](modules/drivers.virtio_blk.c.md#vblk_qnum) macro in `drivers/virtio_blk.c`
-- [`vblk_read_sectors`](modules/arch.arm64.devices.c.md#vblk_read_sectors) function in `arch/arm64/devices.c`
+- [`vblk_read_sectors`](modules/arch.common.devices.c.md#vblk_read_sectors) function in `arch/common/devices.c`
 - [`vblk_read_sectors`](modules/headers.drivers.virtio_blk.h.md#vblk_read_sectors) function in `headers/drivers/virtio_blk.h`
-- [`vblk_register_device`](modules/arch.arm64.devices.c.md#vblk_register_device) function in `arch/arm64/devices.c`
+- [`vblk_register_device`](modules/arch.common.devices.c.md#vblk_register_device) function in `arch/common/devices.c`
 - [`vblk_register_device`](modules/drivers.virtio_blk.c.md#vblk_register_device) function in `drivers/virtio_blk.c`
 - [`vblk_register_device`](modules/headers.drivers.virtio_blk.h.md#vblk_register_device) function in `headers/drivers/virtio_blk.h`
 - [`VBLK_REQ_IN`](modules/drivers.virtio_blk.c.md#vblk_req_in) macro in `drivers/virtio_blk.c`
 - [`VBLK_REQ_OUT`](modules/drivers.virtio_blk.c.md#vblk_req_out) macro in `drivers/virtio_blk.c`
 - [`vblk_req_t`](modules/drivers.virtio_blk.c.md#vblk_req_t) struct in `drivers/virtio_blk.c`
 - [`VBLK_SECTOR`](modules/drivers.virtio_blk.c.md#vblk_sector) macro in `drivers/virtio_blk.c`
-- [`vblk_sectors`](modules/arch.arm64.devices.c.md#vblk_sectors) function in `arch/arm64/devices.c`
+- [`vblk_sectors`](modules/arch.common.devices.c.md#vblk_sectors) function in `arch/common/devices.c`
 - [`vblk_sectors`](modules/drivers.virtio_blk.c.md#vblk_sectors) function in `drivers/virtio_blk.c`
 - [`vblk_sectors`](modules/headers.drivers.virtio_blk.h.md#vblk_sectors) function in `headers/drivers/virtio_blk.h`
 - [`VBLK_TMO_MS`](modules/drivers.virtio_blk.c.md#vblk_tmo_ms) macro in `drivers/virtio_blk.c`
 - [`VBLK_USED_OFF`](modules/drivers.virtio_blk.c.md#vblk_used_off) macro in `drivers/virtio_blk.c`
 - [`VBLK_VENDOR`](modules/drivers.virtio_blk.c.md#vblk_vendor) macro in `drivers/virtio_blk.c`
-- [`vblk_write_sectors`](modules/arch.arm64.devices.c.md#vblk_write_sectors) function in `arch/arm64/devices.c`
+- [`vblk_write_sectors`](modules/arch.common.devices.c.md#vblk_write_sectors) function in `arch/common/devices.c`
 - [`vblk_write_sectors`](modules/drivers.virtio_blk.c.md#vblk_write_sectors) function in `drivers/virtio_blk.c`
 - [`vblk_write_sectors`](modules/headers.drivers.virtio_blk.h.md#vblk_write_sectors) function in `headers/drivers/virtio_blk.h`
 - [`VEDIT_BASE_MAX`](modules/progs.vedit.vedit.c.md#vedit_base_max) macro in `progs/vedit/vedit.c`
@@ -11310,11 +12378,13 @@
 - [`vedit_used`](modules/progs.vedit.vedit.c.md#vedit_used) macro in `progs/vedit/vedit.c`
 - [`VEDIT_WORD_MAX`](modules/progs.vedit.vedit.c.md#vedit_word_max) macro in `progs/vedit/vedit.c`
 - [`VENDOR_INTEL`](modules/drivers.intel_nic.c.md#vendor_intel) macro in `drivers/intel_nic.c`
+- [`vent_sprite`](modules/tools.bx3d_render_trench.py.md#vent_sprite) function in `tools.bx3d_render_trench`
 - [`verify_external`](modules/tools.sign_elf.py.md#verify_external) function in `tools.sign_elf`
+- [`version`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-version) attribute of `BX3DPackConfig` in `tools.bx3d_pack`
 - [`VERSION`](modules/progs.doomgeneric.config.h.md#version) macro in `progs/doomgeneric/config.h`
 - [`VERSION`](modules/tools.minifs_saves.py.md#version) constant in `tools.minifs_saves`
 - [`VERSION`](modules/tools.mkfs.minifs.py.md#version) constant in `tools.mkfs.minifs`
-- [`VERSION_LEGACY`](modules/arch.arm64.net_mmio.c.md#version_legacy) macro in `arch/arm64/net_mmio.c`
+- [`VERSION_LEGACY`](modules/arch.common.net_mmio.c.md#version_legacy) macro in `arch/common/net_mmio.c`
 - [`VERSIONSIZE`](modules/progs.doomgeneric.g_game.c.md#versionsize) macro in `progs/doomgeneric/g_game.c`
 - [`VERSIONSIZE`](modules/progs.doomgeneric.p_saveg.c.md#versionsize) macro in `progs/doomgeneric/p_saveg.c`
 - [`vertex_fmt`](modules/tools.doom_pwad.py.md#doompwadconfig-vertex_fmt) attribute of `DoomPwadConfig` in `tools.doom_pwad`
@@ -11492,6 +12562,7 @@
 - [`vga_fb_set_gfx_mode`](modules/headers.vga_fb.h.md#vga_fb_set_gfx_mode) function in `headers/vga_fb.h`
 - [`vga_fb_set_gfx_mode`](modules/kernel.vga_fb.c.md#vga_fb_set_gfx_mode) function in `kernel/vga_fb.c`
 - [`vga_fb_set_gfx_palette`](modules/headers.vga_fb.h.md#vga_fb_set_gfx_palette) function in `headers/vga_fb.h`
+- [`vga_fb_set_gfx_palette`](modules/kernel.cvm_host.c.md#vga_fb_set_gfx_palette) function in `kernel/cvm_host.c`
 - [`vga_fb_set_gfx_palette`](modules/kernel.vga_fb.c.md#vga_fb_set_gfx_palette) function in `kernel/vga_fb.c`
 - [`vga_fb_set_gfx_program`](modules/headers.kernel.h.md#vga_fb_set_gfx_program) function in `headers/kernel.h`
 - [`vga_fb_set_gfx_program`](modules/kernel.vga_fb.c.md#vga_fb_set_gfx_program) function in `kernel/vga_fb.c`
@@ -11588,15 +12659,15 @@
 - [`vga_get_x`](modules/kernel.console.c.md#vga_get_x) function in `kernel/console.c`
 - [`vga_get_y`](modules/headers.kernel.h.md#vga_get_y) function in `headers/kernel.h`
 - [`vga_get_y`](modules/kernel.console.c.md#vga_get_y) function in `kernel/console.c`
-- [`vga_gfx_ran_set`](modules/arch.arm64.process.c.md#vga_gfx_ran_set) function in `arch/arm64/process.c`
+- [`vga_gfx_ran_set`](modules/arch.common.process.c.md#vga_gfx_ran_set) function in `arch/common/process.c`
 - [`vga_gfx_ran_set`](modules/headers.kernel.h.md#vga_gfx_ran_set) function in `headers/kernel.h`
 - [`vga_gfx_ran_set`](modules/kernel.exec.c.md#vga_gfx_ran_set) function in `kernel/exec.c`
 - [`vga_idle`](modules/tools.minios_hyper.py.md#hyperchecks-vga_idle) method of `HyperChecks` in `tools.minios_hyper`
 - [`VGA_LINE_MAX`](modules/kernel.console.c.md#vga_line_max) macro in `kernel/console.c`
-- [`vga_mode_is_active`](modules/arch.arm64.task.c.md#vga_mode_is_active) function in `arch/arm64/task.c`
+- [`vga_mode_is_active`](modules/arch.common.task.c.md#vga_mode_is_active) function in `arch/common/task.c`
 - [`vga_mode_is_active`](modules/headers.kernel.h.md#vga_mode_is_active) function in `headers/kernel.h`
 - [`vga_mode_is_active`](modules/kernel.exec.c.md#vga_mode_is_active) function in `kernel/exec.c`
-- [`vga_mode_set`](modules/arch.arm64.task.c.md#vga_mode_set) function in `arch/arm64/task.c`
+- [`vga_mode_set`](modules/arch.common.task.c.md#vga_mode_set) function in `arch/common/task.c`
 - [`vga_mode_set`](modules/headers.kernel.h.md#vga_mode_set) function in `headers/kernel.h`
 - [`vga_mode_set`](modules/kernel.exec.c.md#vga_mode_set) function in `kernel/exec.c`
 - [`vga_newline`](modules/headers.kernel.h.md#vga_newline) function in `headers/kernel.h`
@@ -11623,6 +12694,10 @@
 - [`VIEWHEIGHT`](modules/progs.doomgeneric.p_local.h.md#viewheight) macro in `progs/doomgeneric/p_local.h`
 - [`viewheight`](modules/progs.doomgeneric.r_state.h.md#viewheight) variable in `progs/doomgeneric/r_state.h`
 - [`viewplayer`](modules/progs.doomgeneric.r_state.h.md#viewplayer) variable in `progs/doomgeneric/r_state.h`
+- [`VIEWS`](modules/tools.bx3d_render_bob.py.md#views) constant in `tools.bx3d_render_bob`
+- [`VIEWS`](modules/tools.bx3d_render_ride.py.md#views) constant in `tools.bx3d_render_ride`
+- [`views_per_lib`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-views_per_lib) attribute of `BX3DPackConfig` in `tools.bx3d_pack`
+- [`views_per_lib`](modules/tools.bx3d_tilegen.py.md#tilegenconfig-views_per_lib) attribute of `TileGenConfig` in `tools.bx3d_tilegen`
 - [`viewsin`](modules/progs.doomgeneric.r_main.h.md#viewsin) variable in `progs/doomgeneric/r_main.h`
 - [`viewwidth`](modules/progs.doomgeneric.r_state.h.md#viewwidth) variable in `progs/doomgeneric/r_state.h`
 - [`viewwindowx`](modules/progs.doomgeneric.r_main.h.md#viewwindowx) variable in `progs/doomgeneric/r_main.h`
@@ -11701,6 +12776,7 @@
 - [`vma_view_save`](modules/headers.vma.h.md#vma_view_save) function in `headers/vma.h`
 - [`vma_view_save`](modules/vma.c.md#vma_view_save) function in `vma.c`
 - [`vma_view_t`](modules/headers.vma.h.md#vma_view_t) struct in `headers/vma.h`
+- [`VMA_WALK_DEPTH`](modules/headers.procfs.h.md#vma_walk_depth) macro in `headers/procfs.h`
 - [`vmmio_config32`](modules/drivers.virtio_mmio.c.md#vmmio_config32) function in `drivers/virtio_mmio.c`
 - [`vmmio_config32`](modules/headers.drivers.virtio_mmio.h.md#vmmio_config32) function in `headers/drivers/virtio_mmio.h`
 - [`VMMIO_DESC_NEXT`](modules/headers.drivers.virtio_mmio.h.md#vmmio_desc_next) macro in `headers/drivers/virtio_mmio.h`
@@ -11722,7 +12798,7 @@
 - [`VNET_AVAIL_OFF`](modules/drivers.virtio_net.c.md#vnet_avail_off) macro in `drivers/virtio_net.c`
 - [`VNET_CFG_MAC`](modules/drivers.virtio_net.c.md#vnet_cfg_mac) macro in `drivers/virtio_net.c`
 - [`VNET_CFG_STATUS`](modules/drivers.virtio_net.c.md#vnet_cfg_status) macro in `drivers/virtio_net.c`
-- [`vnet_counters`](modules/arch.arm64.net_mmio.c.md#vnet_counters) function in `arch/arm64/net_mmio.c`
+- [`vnet_counters`](modules/arch.common.net_mmio.c.md#vnet_counters) function in `arch/common/net_mmio.c`
 - [`vnet_counters`](modules/drivers.virtio_net.c.md#vnet_counters) function in `drivers/virtio_net.c`
 - [`vnet_counters`](modules/headers.drivers.virtio_net.h.md#vnet_counters) function in `headers/drivers/virtio_net.h`
 - [`VNET_DESC_NEXT`](modules/drivers.virtio_net.c.md#vnet_desc_next) macro in `drivers/virtio_net.c`
@@ -11734,25 +12810,25 @@
 - [`VNET_F_DRIVER`](modules/drivers.virtio_net.c.md#vnet_f_driver) macro in `drivers/virtio_net.c`
 - [`VNET_F_DRIVER_OK`](modules/drivers.virtio_net.c.md#vnet_f_driver_ok) macro in `drivers/virtio_net.c`
 - [`VNET_F_OK`](modules/drivers.virtio_net.c.md#vnet_f_ok) macro in `drivers/virtio_net.c`
-- [`vnet_get_mac`](modules/arch.arm64.net_mmio.c.md#vnet_get_mac) function in `arch/arm64/net_mmio.c`
+- [`vnet_get_mac`](modules/arch.common.net_mmio.c.md#vnet_get_mac) function in `arch/common/net_mmio.c`
 - [`vnet_get_mac`](modules/drivers.virtio_net.c.md#vnet_get_mac) function in `drivers/virtio_net.c`
 - [`vnet_get_mac`](modules/headers.drivers.virtio_net.h.md#vnet_get_mac) function in `headers/drivers/virtio_net.h`
 - [`VNET_HDR_LEN`](modules/drivers.virtio_net.c.md#vnet_hdr_len) macro in `drivers/virtio_net.c`
-- [`vnet_init`](modules/arch.arm64.net_mmio.c.md#vnet_init) function in `arch/arm64/net_mmio.c`
+- [`vnet_init`](modules/arch.common.net_mmio.c.md#vnet_init) function in `arch/common/net_mmio.c`
 - [`vnet_init`](modules/headers.drivers.virtio_net.h.md#vnet_init) function in `headers/drivers/virtio_net.h`
-- [`vnet_iobase`](modules/arch.arm64.net_mmio.c.md#vnet_iobase) function in `arch/arm64/net_mmio.c`
+- [`vnet_iobase`](modules/arch.common.net_mmio.c.md#vnet_iobase) function in `arch/common/net_mmio.c`
 - [`vnet_iobase`](modules/drivers.virtio_net.c.md#vnet_iobase) function in `drivers/virtio_net.c`
 - [`vnet_iobase`](modules/headers.drivers.virtio_net.h.md#vnet_iobase) function in `headers/drivers/virtio_net.h`
-- [`vnet_link_up`](modules/arch.arm64.net_mmio.c.md#vnet_link_up) function in `arch/arm64/net_mmio.c`
+- [`vnet_link_up`](modules/arch.common.net_mmio.c.md#vnet_link_up) function in `arch/common/net_mmio.c`
 - [`vnet_link_up`](modules/drivers.virtio_net.c.md#vnet_link_up) function in `drivers/virtio_net.c`
 - [`vnet_link_up`](modules/headers.drivers.virtio_net.h.md#vnet_link_up) function in `headers/drivers/virtio_net.h`
 - [`VNET_MAX_FRAME`](modules/drivers.virtio_net.c.md#vnet_max_frame) macro in `drivers/virtio_net.c`
 - [`VNET_MIN_FRAME`](modules/drivers.virtio_net.c.md#vnet_min_frame) macro in `drivers/virtio_net.c`
-- [`vnet_poll`](modules/arch.arm64.net_mmio.c.md#vnet_poll) function in `arch/arm64/net_mmio.c`
+- [`vnet_poll`](modules/arch.common.net_mmio.c.md#vnet_poll) function in `arch/common/net_mmio.c`
 - [`vnet_poll`](modules/drivers.virtio_net.c.md#vnet_poll) function in `drivers/virtio_net.c`
 - [`vnet_poll`](modules/headers.drivers.virtio_net.h.md#vnet_poll) function in `headers/drivers/virtio_net.h`
 - [`VNET_POLL_MAX`](modules/drivers.virtio_net.c.md#vnet_poll_max) macro in `drivers/virtio_net.c`
-- [`vnet_present`](modules/arch.arm64.net_mmio.c.md#vnet_present) function in `arch/arm64/net_mmio.c`
+- [`vnet_present`](modules/arch.common.net_mmio.c.md#vnet_present) function in `arch/common/net_mmio.c`
 - [`vnet_present`](modules/drivers.virtio_net.c.md#vnet_present) function in `drivers/virtio_net.c`
 - [`vnet_present`](modules/headers.drivers.virtio_net.h.md#vnet_present) function in `headers/drivers/virtio_net.h`
 - [`VNET_Q_RX`](modules/drivers.virtio_net.c.md#vnet_q_rx) macro in `drivers/virtio_net.c`
@@ -11761,7 +12837,7 @@
 - [`VNET_QNUM`](modules/drivers.virtio_net.c.md#vnet_qnum) macro in `drivers/virtio_net.c`
 - [`VNET_RX_BUFS`](modules/drivers.virtio_net.c.md#vnet_rx_bufs) macro in `drivers/virtio_net.c`
 - [`VNET_RX_SIZE`](modules/drivers.virtio_net.c.md#vnet_rx_size) macro in `drivers/virtio_net.c`
-- [`vnet_send`](modules/arch.arm64.net_mmio.c.md#vnet_send) function in `arch/arm64/net_mmio.c`
+- [`vnet_send`](modules/arch.common.net_mmio.c.md#vnet_send) function in `arch/common/net_mmio.c`
 - [`VNET_ST_LINK_UP`](modules/drivers.virtio_net.c.md#vnet_st_link_up) macro in `drivers/virtio_net.c`
 - [`VNET_TMO_MS`](modules/drivers.virtio_net.c.md#vnet_tmo_ms) macro in `drivers/virtio_net.c`
 - [`VNET_TX_SIZE`](modules/drivers.virtio_net.c.md#vnet_tx_size) macro in `drivers/virtio_net.c`
@@ -11840,6 +12916,8 @@
 - [`WAITPID_NOCHILD`](modules/headers.sched.h.md#waitpid_nochild) macro in `headers/sched.h`
 - [`WAITPID_NONE`](modules/headers.sched.h.md#waitpid_none) macro in `headers/sched.h`
 - [`waits`](modules/headers.arch.x86.port_io.h.md#waits) function in `headers/arch/x86/port_io.h`
+- [`wake_child_waiters_locked`](modules/headers.sched.h.md#wake_child_waiters_locked) function in `headers/sched.h`
+- [`wake_child_waiters_locked`](modules/kernel.sched.c.md#wake_child_waiters_locked) function in `kernel/sched.c`
 - [`wake_up`](modules/headers.sync.h.md#wake_up) function in `headers/sync.h`
 - [`wake_up`](modules/kernel.sync.c.md#wake_up) function in `kernel/sync.c`
 - [`wake_up_all`](modules/headers.sync.h.md#wake_up_all) function in `headers/sync.h`
@@ -11847,13 +12925,15 @@
 - [`WALL_BACKDROP_BLUR`](modules/tools.gen_desktop_pngs.py.md#wall_backdrop_blur) constant in `tools.gen_desktop_pngs`
 - [`WALL_BACKDROP_DIM`](modules/tools.gen_desktop_pngs.py.md#wall_backdrop_dim) constant in `tools.gen_desktop_pngs`
 - [`wall_chars`](modules/tools.doom_pwad.py.md#doompwadconfig-wall_chars) attribute of `DoomPwadConfig` in `tools.doom_pwad`
+- [`wall_h`](modules/tools.bx3d_tilegen.py.md#tilegenconfig-wall_h) attribute of `TileGenConfig` in `tools.bx3d_tilegen`
+- [`WALL_KINDS`](modules/tools.bx3d_tilegen.py.md#wall_kinds) constant in `tools.bx3d_tilegen`
 - [`WALL_LEVELS`](modules/kernel.vga_fb.c.md#wall_levels) macro in `kernel/vga_fb.c`
 - [`wall_mid`](modules/tools.doom_pwad.py.md#doompwadconfig-wall_mid) attribute of `DoomPwadConfig` in `tools.doom_pwad`
 - [`WALL_PAL_BASE`](modules/headers.vga_fb.h.md#wall_pal_base) macro in `headers/vga_fb.h`
 - [`WALL_PAL_SIZE`](modules/headers.vga_fb.h.md#wall_pal_size) macro in `headers/vga_fb.h`
 - [`WALL_SRC`](modules/tools.gen_desktop_pngs.py.md#wall_src) constant in `tools.gen_desktop_pngs`
 - [`wall_us_from_parts`](modules/headers.ktime.h.md#wall_us_from_parts) function in `headers/ktime.h`
-- [`wall_us_now`](modules/arch.arm64.platform.c.md#wall_us_now) function in `arch/arm64/platform.c`
+- [`wall_us_now`](modules/arch.common.clock.c.md#wall_us_now) function in `arch/common/clock.c`
 - [`wall_us_now`](modules/headers.kernel.h.md#wall_us_now) function in `headers/kernel.h`
 - [`wall_us_now`](modules/kernel.syscalls.c.md#wall_us_now) function in `kernel/syscalls.c`
 - [`WALLCOLORS`](modules/progs.doomgeneric.am_map.c.md#wallcolors) macro in `progs/doomgeneric/am_map.c`
@@ -11922,6 +13002,8 @@
 - [`WI_updateNoState`](modules/progs.doomgeneric.wi_stuff.c.md#wi_updatenostate) function in `progs/doomgeneric/wi_stuff.c`
 - [`WI_updateShowNextLoc`](modules/progs.doomgeneric.wi_stuff.c.md#wi_updateshownextloc) function in `progs/doomgeneric/wi_stuff.c`
 - [`WI_updateStats`](modules/progs.doomgeneric.wi_stuff.c.md#wi_updatestats) function in `progs/doomgeneric/wi_stuff.c`
+- [`width`](modules/tools.bx3d_pack.py.md#bx3dpackconfig-width) attribute of `BX3DPackConfig` in `tools.bx3d_pack`
+- [`width`](modules/tools.bx3d_tilegen.py.md#tilegenconfig-width) attribute of `TileGenConfig` in `tools.bx3d_tilegen`
 - [`WIN32_LEAN_AND_MEAN`](modules/progs.doomgeneric.d_iwad.c.md#win32_lean_and_mean) macro in `progs/doomgeneric/d_iwad.c`
 - [`WIN32_LEAN_AND_MEAN`](modules/progs.doomgeneric.i_system.c.md#win32_lean_and_mean) macro in `progs/doomgeneric/i_system.c`
 - [`WIN32_LEAN_AND_MEAN`](modules/progs.doomgeneric.m_misc.c.md#win32_lean_and_mean) macro in `progs/doomgeneric/m_misc.c`
@@ -12127,6 +13209,7 @@
 - [`WM_CHROME_ALPHA_OPAQUE`](modules/headers.wm_chrome.h.md#wm_chrome_alpha_opaque) macro in `headers/wm_chrome.h`
 - [`wm_chrome_blend`](modules/headers.wm_chrome.h.md#wm_chrome_blend) function in `headers/wm_chrome.h`
 - [`wm_chrome_blend_channel`](modules/headers.wm_chrome.h.md#wm_chrome_blend_channel) function in `headers/wm_chrome.h`
+- [`wm_chrome_blend_pair`](modules/headers.wm_chrome.h.md#wm_chrome_blend_pair) function in `headers/wm_chrome.h`
 - [`wm_chrome_clamp`](modules/headers.wm_chrome.h.md#wm_chrome_clamp) function in `headers/wm_chrome.h`
 - [`WM_CHROME_CONFIG_DEFAULT`](modules/headers.wm_chrome.h.md#wm_chrome_config_default) macro in `headers/wm_chrome.h`
 - [`wm_chrome_config_t`](modules/headers.wm_chrome.h.md#wm_chrome_config_t) struct in `headers/wm_chrome.h`
@@ -12134,6 +13217,9 @@
 - [`wm_chrome_disc_coverage`](modules/headers.wm_chrome.h.md#wm_chrome_disc_coverage) function in `headers/wm_chrome.h`
 - [`wm_chrome_gradient`](modules/headers.wm_chrome.h.md#wm_chrome_gradient) function in `headers/wm_chrome.h`
 - [`wm_chrome_isqrt`](modules/headers.wm_chrome.h.md#wm_chrome_isqrt) function in `headers/wm_chrome.h`
+- [`WM_CHROME_PAIR_HALF`](modules/headers.wm_chrome.h.md#wm_chrome_pair_half) macro in `headers/wm_chrome.h`
+- [`WM_CHROME_PAIR_MASK`](modules/headers.wm_chrome.h.md#wm_chrome_pair_mask) macro in `headers/wm_chrome.h`
+- [`WM_CHROME_PAIR_ONE`](modules/headers.wm_chrome.h.md#wm_chrome_pair_one) macro in `headers/wm_chrome.h`
 - [`WM_CHROME_RADIUS_MAX`](modules/headers.wm_chrome.h.md#wm_chrome_radius_max) macro in `headers/wm_chrome.h`
 - [`wm_chrome_shadow_alpha`](modules/headers.wm_chrome.h.md#wm_chrome_shadow_alpha) function in `headers/wm_chrome.h`
 - [`wm_chrome_shift`](modules/headers.wm_chrome.h.md#wm_chrome_shift) function in `headers/wm_chrome.h`
@@ -12282,12 +13368,14 @@
 - [`WmLayoutSync`](modules/tools.wm_layout_sync.py.md#wmlayoutsync) class in `tools.wm_layout_sync`
 - [`WmLayoutSyncConfig`](modules/tools.wm_layout_sync.py.md#wmlayoutsyncconfig) class in `tools.wm_layout_sync`
 - [`WmLayoutSyncResult`](modules/tools.wm_layout_sync.py.md#wmlayoutsyncresult) class in `tools.wm_layout_sync`
-- [`WNOHANG`](modules/arch.arm64.clone.c.md#wnohang) macro in `arch/arm64/clone.c`
+- [`WNOHANG`](modules/arch.common.clone.c.md#wnohang) macro in `arch/common/clone.c`
 - [`word`](modules/net.tls_crypto.c.md#word) function in `net/tls_crypto.c`
 - [`WORK`](modules/tools.minios_gui.py.md#work) constant in `tools.minios_gui`
 - [`WORK`](modules/tools.probe_compute_vga.py.md#work) constant in `tools.probe_compute_vga`
 - [`WORK`](modules/tools.probe_minicraft.py.md#work) constant in `tools.probe_minicraft`
 - [`WORK`](modules/tools.repro_gui.py.md#work) constant in `tools.repro_gui`
+- [`WORLD`](modules/tools.bx3d_render_ride.py.md#world) constant in `tools.bx3d_render_ride`
+- [`world_cell`](modules/tools.bx3d_render_bob.py.md#world_cell) function in `tools.bx3d_render_bob`
 - [`WPIX_BUDGET_MAX`](modules/progs.wl.wl_pixbuf.h.md#wpix_budget_max) macro in `progs/wl/wl_pixbuf.h`
 - [`wpix_commit`](modules/progs.wl.wl_pixbuf.h.md#wpix_commit) function in `progs/wl/wl_pixbuf.h`
 - [`wpix_drop`](modules/progs.wl.wl_pixbuf.h.md#wpix_drop) function in `progs/wl/wl_pixbuf.h`
@@ -12312,10 +13400,13 @@
 - [`write`](modules/mcp.minios_mcp.py.md#miniossession-write) method of `MiniOSSession` in `mcp.minios_mcp`
 - [`write`](modules/progs.src.w1.c.md#write) function in `progs/src/w1.c`
 - [`write_atomic`](modules/tools.gen_desktop_pngs.py.md#write_atomic) function in `tools.gen_desktop_pngs`
+- [`write_bobmap`](modules/tools.bx3d_render_bob.py.md#write_bobmap) function in `tools.bx3d_render_bob`
 - [`write_dir`](modules/tools.mkfs.minifs.py.md#minifs-write_dir) method of `MiniFS` in `tools.mkfs.minifs`
 - [`write_driver`](modules/tools.arm64_deps.sh.md#write_driver) function in `tools/arm64_deps.sh`
 - [`write_file`](modules/tools.mkfs.minifs.py.md#minifs-write_file) method of `MiniFS` in `tools.mkfs.minifs`
 - [`write_header`](modules/tools.gen_avatar.py.md#write_header) function in `tools.gen_avatar`
+- [`write_mario_icon`](modules/tools.bx3d_render_bob.py.md#write_mario_icon) function in `tools.bx3d_render_bob`
+- [`write_pack`](modules/tools.bx3d_pack.py.md#write_pack) function in `tools.bx3d_pack`
 - [`write_snapshot`](modules/tools.update_sources.py.md#write_snapshot) function in `tools.update_sources`
 - [`write_sparse`](modules/tools.mkfs.minifs.py.md#write_sparse) function in `tools.mkfs.minifs`
 - [`write_table`](modules/tools.mbr_table.py.md#write_table) function in `tools.mbr_table`
@@ -12324,7 +13415,7 @@
 - [`WritePNGfile`](modules/progs.doomgeneric.v_video.c.md#writepngfile) function in `progs/doomgeneric/v_video.c`
 - [`wrmsr`](modules/headers.arch.x86.msr.h.md#wrmsr) function in `headers/arch/x86/msr.h`
 - [`wrong`](modules/drivers.mouse.c.md#wrong) function in `drivers/mouse.c`
-- [`WUNTRACED`](modules/arch.arm64.clone.c.md#wuntraced) macro in `arch/arm64/clone.c`
+- [`WUNTRACED`](modules/arch.common.clone.c.md#wuntraced) macro in `arch/common/clone.c`
 
 <a id="x"></a>
 
@@ -12359,7 +13450,7 @@
 - [`xhc_control`](modules/drivers.xhci.c.md#xhc_control) function in `drivers/xhci.c`
 - [`xhc_control`](modules/headers.drivers.xhci.h.md#xhc_control) function in `headers/drivers/xhci.h`
 - [`XHC_CONTROL_TRIES`](modules/drivers.xhci.c.md#xhc_control_tries) macro in `drivers/xhci.c`
-- [`xhc_counters`](modules/arch.arm64.absent.c.md#xhc_counters) function in `arch/arm64/absent.c`
+- [`xhc_counters`](modules/arch.common.absent.c.md#xhc_counters) function in `arch/common/absent.c`
 - [`xhc_counters`](modules/drivers.xhci.c.md#xhc_counters) function in `drivers/xhci.c`
 - [`xhc_counters`](modules/headers.drivers.xhci.h.md#xhc_counters) function in `headers/drivers/xhci.h`
 - [`xhc_counters_t`](modules/headers.drivers.xhci.h.md#xhc_counters_t) struct in `headers/drivers/xhci.h`
@@ -12374,10 +13465,10 @@
 - [`XHC_DEV_DESC_NUM_CFG_OFF`](modules/drivers.xhci.c.md#xhc_dev_desc_num_cfg_off) macro in `drivers/xhci.c`
 - [`XHC_DEV_DESC_TYPE_OFF`](modules/drivers.xhci.c.md#xhc_dev_desc_type_off) macro in `drivers/xhci.c`
 - [`xhc_dev_t`](modules/headers.drivers.xhci.h.md#xhc_dev_t) struct in `headers/drivers/xhci.h`
-- [`xhc_device_count`](modules/arch.arm64.absent.c.md#xhc_device_count) function in `arch/arm64/absent.c`
+- [`xhc_device_count`](modules/arch.common.absent.c.md#xhc_device_count) function in `arch/common/absent.c`
 - [`xhc_device_count`](modules/drivers.xhci.c.md#xhc_device_count) function in `drivers/xhci.c`
 - [`xhc_device_count`](modules/headers.drivers.xhci.h.md#xhc_device_count) function in `headers/drivers/xhci.h`
-- [`xhc_device_info`](modules/arch.arm64.absent.c.md#xhc_device_info) function in `arch/arm64/absent.c`
+- [`xhc_device_info`](modules/arch.common.absent.c.md#xhc_device_info) function in `arch/common/absent.c`
 - [`xhc_device_info`](modules/drivers.xhci.c.md#xhc_device_info) function in `drivers/xhci.c`
 - [`xhc_device_info`](modules/headers.drivers.xhci.h.md#xhc_device_info) function in `headers/drivers/xhci.h`
 - [`xhc_devrec_t`](modules/drivers.xhci.c.md#xhc_devrec_t) struct in `drivers/xhci.c`
@@ -12441,7 +13532,7 @@
 - [`xhc_iface_t`](modules/headers.drivers.xhci.h.md#xhc_iface_t) struct in `headers/drivers/xhci.h`
 - [`XHC_IMAN_IE`](modules/drivers.xhci.c.md#xhc_iman_ie) macro in `drivers/xhci.c`
 - [`XHC_IMAN_IP`](modules/drivers.xhci.c.md#xhc_iman_ip) macro in `drivers/xhci.c`
-- [`xhc_info`](modules/arch.arm64.absent.c.md#xhc_info) function in `arch/arm64/absent.c`
+- [`xhc_info`](modules/arch.common.absent.c.md#xhc_info) function in `arch/common/absent.c`
 - [`xhc_info`](modules/drivers.xhci.c.md#xhc_info) function in `drivers/xhci.c`
 - [`xhc_info`](modules/headers.drivers.xhci.h.md#xhc_info) function in `headers/drivers/xhci.h`
 - [`xhc_init`](modules/drivers.xhci.c.md#xhc_init) function in `drivers/xhci.c`
@@ -12461,7 +13552,7 @@
 - [`xhc_open_interface`](modules/drivers.xhci.c.md#xhc_open_interface) function in `drivers/xhci.c`
 - [`xhc_open_interface`](modules/headers.drivers.xhci.h.md#xhc_open_interface) function in `headers/drivers/xhci.h`
 - [`xhc_pending_t`](modules/drivers.xhci.c.md#xhc_pending_t) struct in `drivers/xhci.c`
-- [`xhc_poll`](modules/arch.arm64.absent.c.md#xhc_poll) function in `arch/arm64/absent.c`
+- [`xhc_poll`](modules/arch.common.absent.c.md#xhc_poll) function in `arch/common/absent.c`
 - [`xhc_poll`](modules/drivers.xhci.c.md#xhc_poll) function in `drivers/xhci.c`
 - [`xhc_poll`](modules/headers.drivers.xhci.h.md#xhc_poll) function in `headers/drivers/xhci.h`
 - [`xhc_poll_token`](modules/drivers.xhci.c.md#xhc_poll_token) function in `drivers/xhci.c`
@@ -12480,12 +13571,12 @@
 - [`xhc_port_reset`](modules/headers.drivers.xhci.h.md#xhc_port_reset) function in `headers/drivers/xhci.h`
 - [`XHC_PORT_SPEED_MASK`](modules/drivers.xhci.c.md#xhc_port_speed_mask) macro in `drivers/xhci.c`
 - [`XHC_PORT_SPEED_SHIFT`](modules/drivers.xhci.c.md#xhc_port_speed_shift) macro in `drivers/xhci.c`
-- [`xhc_port_state`](modules/arch.arm64.absent.c.md#xhc_port_state) function in `arch/arm64/absent.c`
+- [`xhc_port_state`](modules/arch.common.absent.c.md#xhc_port_state) function in `arch/common/absent.c`
 - [`xhc_port_state`](modules/drivers.xhci.c.md#xhc_port_state) function in `drivers/xhci.c`
 - [`xhc_port_state`](modules/headers.drivers.xhci.h.md#xhc_port_state) function in `headers/drivers/xhci.h`
 - [`XHC_PORT_STRIDE`](modules/drivers.xhci.c.md#xhc_port_stride) macro in `drivers/xhci.c`
 - [`xhc_port_t`](modules/headers.drivers.xhci.h.md#xhc_port_t) struct in `headers/drivers/xhci.h`
-- [`xhc_probe_note`](modules/arch.arm64.absent.c.md#xhc_probe_note) function in `arch/arm64/absent.c`
+- [`xhc_probe_note`](modules/arch.common.absent.c.md#xhc_probe_note) function in `arch/common/absent.c`
 - [`xhc_probe_note`](modules/drivers.xhci.c.md#xhc_probe_note) function in `drivers/xhci.c`
 - [`xhc_probe_note`](modules/headers.drivers.xhci.h.md#xhc_probe_note) function in `headers/drivers/xhci.h`
 - [`XHC_PROTOCOL_BULK_ONLY`](modules/headers.drivers.xhci.h.md#xhc_protocol_bulk_only) macro in `headers/drivers/xhci.h`
@@ -12556,7 +13647,7 @@
 
 - [`YELLOWRANGE`](modules/progs.doomgeneric.am_map.c.md#yellowrange) macro in `progs/doomgeneric/am_map.c`
 - [`YELLOWS`](modules/progs.doomgeneric.am_map.c.md#yellows) macro in `progs/doomgeneric/am_map.c`
-- [`yield`](modules/arch.arm64.task.c.md#yield) function in `arch/arm64/task.c`
+- [`yield`](modules/arch.common.task.c.md#yield) function in `arch/common/task.c`
 - [`yield`](modules/headers.sched.h.md#yield) function in `headers/sched.h`
 - [`yield`](modules/kernel.sched.c.md#yield) function in `kernel/sched.c`
 - [`YOURCOLORS`](modules/progs.doomgeneric.am_map.c.md#yourcolors) macro in `progs/doomgeneric/am_map.c`

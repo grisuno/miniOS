@@ -321,9 +321,17 @@ Named, not hidden:
 
 - **`epoll`.** `epoll_create1` (291), `epoll_ctl` (233), `epoll_wait`
   (232) and `epoll_pwait` (281) are implemented (level, edge and oneshot
-  events over pipes, eventfds, ttys and sockets). The legacy
-  `epoll_create` (213) still belongs to MiniOS's own `fb_info` syscall,
-  recorded as a documented deviation in `tools/check_abi_numbers.py`.
+  events over pipes, eventfds, ttys and sockets). Watched items carry a
+  pinned `KFILE` or a socket generation cookie, so closing or reusing a
+  watched fd removes the entry on the next scan instead of returning
+  ghost `EPOLLERR|EPOLLHUP` events; `dup(fd)` followed by `close(fd)`
+  still drops the watch (the entry follows the fd number, documented
+  deviation). Nested epoll is refused (`ADD` of an epoll fd gives
+  `-EINVAL`), `EPOLLEXCLUSIVE` is ADD-only and a no-op, and edge state
+  is a readiness mask updated by polling, so activity between two scans
+  does not produce a separate edge. The legacy `epoll_create` (213)
+  still belongs to MiniOS's own `fb_info` syscall, recorded as a
+  documented deviation in `tools/check_abi_numbers.py`.
 - **No dynamic extension modules.** The guest has no shared libraries and
   no dynamic loader, so pip can install pure-Python wheels only; a wheel
   carrying a `.so` installs its files but the extension never imports.

@@ -1,0 +1,77 @@
+# Subsystem: arch_arm64
+
+## arch/arm64/platform.c
+- Doc: Docstring: AArch64 platform: PL011 serial line, GIC, the generic timer and PSCI.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `rd` (function, line 58) `static unsigned rd(volatile unsigned char *base, unsigned off)`
+  - `wr` (function, line 62) `static void wr(volatile unsigned char *base, unsigned off, unsigned v)`
+  - `port_uart_init` (function, line 66) `void port_uart_init(void)`
+  - `serial_init` (function, line 72) `void serial_init(void)`
+  - `serial_putc` (function, line 76) `void serial_putc(char c)`
+  - `serial_puts` (function, line 83) `void serial_puts(const char *s)`
+  - `serial_available` (function, line 87) `int serial_available(void)`
+  - `serial_getc` (function, line 91) `int serial_getc(void)`
+  - `timer_rearm` (function, line 97) `static void timer_rearm(int first)`
+  - `gic_v2_start` (function, line 113) `static int gic_v2_start(void)`
+  - `port_tick_start` (function, line 154) `int port_tick_start(void)`
+  - `port_irq` (function, line 161) `void port_irq(port_frame_t *f)`
+  - `port_fault` (function, line 178) `void port_fault(port_frame_t *f, unsigned long esr, unsigned long far)`
+  - `port_user_sync` (function, line 193) `void port_user_sync(port_frame_t *f, unsigned long esr, unsigned long far)`
+  - `port_timer_hz` (function, line 201) `unsigned long port_timer_hz(void)`
+  - `port_firmware_stop` (function, line 207) `void port_firmware_stop(int restart)`
+  - `port_rtc_seconds` (function, line 216) `unsigned long port_rtc_seconds(void)`
+  - `UART_DR` (macro, line 11) `#define UART_DR`
+  - `UART_FR` (macro, line 12) `#define UART_FR`
+  - `UART_FR_RXFE` (macro, line 13) `#define UART_FR_RXFE`
+  - `UART_FR_TXFF` (macro, line 14) `#define UART_FR_TXFF`
+  - `UART_POLLS` (macro, line 16) `#define UART_POLLS`
+  - `GICD_CTLR` (macro, line 18) `#define GICD_CTLR`
+  - `GICD_ISENABLER` (macro, line 19) `#define GICD_ISENABLER`
+  - `GICD_IPRIORITYR` (macro, line 20) `#define GICD_IPRIORITYR`
+  - `GICC_CTLR` (macro, line 21) `#define GICC_CTLR`
+  - `GICC_PMR` (macro, line 22) `#define GICC_PMR`
+  - `GICC_IAR` (macro, line 23) `#define GICC_IAR`
+  - `GICC_EOIR` (macro, line 24) `#define GICC_EOIR`
+  - `GICD_V3_ENABLE_G1NS` (macro, line 25) `#define GICD_V3_ENABLE_G1NS`
+  - `GICR_WAKER` (macro, line 26) `#define GICR_WAKER`
+  - `GICR_WAKER_SLEEP` (macro, line 27) `#define GICR_WAKER_SLEEP`
+  - `GICR_WAKER_ASLEEP` (macro, line 28) `#define GICR_WAKER_ASLEEP`
+  - `GICR_SGI` (macro, line 30) `#define GICR_SGI`
+  - `GICR_IGROUPR0` (macro, line 31) `#define GICR_IGROUPR0`
+  - `GICR_ISENABLER0` (macro, line 32) `#define GICR_ISENABLER0`
+  - `GICR_IPRIORITYR` (macro, line 33) `#define GICR_IPRIORITYR`
+  - `GIC_WAKE_TMO_MS` (macro, line 34) `#define GIC_WAKE_TMO_MS`
+  - `GIC_SPURIOUS` (macro, line 35) `#define GIC_SPURIOUS`
+  - `GIC_PRIORITY` (macro, line 36) `#define GIC_PRIORITY`
+  - `TIMER_INTID` (macro, line 39) `#define TIMER_INTID`
+  - `EC_DATA_ABORT_EL1` (macro, line 41) `#define EC_DATA_ABORT_EL1`
+  - `EC_SVC` (macro, line 42) `#define EC_SVC`
+  - `EC_INSN_ABORT` (macro, line 43) `#define EC_INSN_ABORT`
+  - `EC_DATA_ABORT` (macro, line 44) `#define EC_DATA_ABORT`
+  - `ESR_WNR` (macro, line 45) `#define ESR_WNR`
+  - `PSCI_SYSTEM_OFF` (macro, line 47) `#define PSCI_SYSTEM_OFF`
+  - `PSCI_SYSTEM_RESET` (macro, line 48) `#define PSCI_SYSTEM_RESET`
+- Depends on: `arch/common/user.h`, `headers/arch/arm64/regs.h`, `headers/arch/hal_io.h`, `headers/fdt.h`, `headers/ktime.h`, `headers/sched.h`
+
+## arch/arm64/start.S
+- Doc: Docstring: AArch64 entry, exception vectors and early mapping.
+- Layer: utility
+- Language: S
+- Symbols:
+  - `_start` (function, line 12)
+  - `at_el1` (function, line 57)
+  - `park` (function, line 79)
+  - `port_mmu_on` (function, line 86)
+  - `irq_entry` (function, line 154)
+  - `user_sync_entry` (function, line 203)
+  - `user_irq_entry` (function, line 212)
+  - `port_user_enter` (function, line 222)
+  - `port_user_resume` (function, line 251)
+  - `port_user_leave` (function, line 277)
+  - `port_switch` (function, line 293)
+  - `port_user_ksp` (function, line 330)
+  - `fault_entry` (function, line 334)
+  - `port_vectors` (function, line 349)
+- Depends on: `headers/arch/arm64/regs.h`

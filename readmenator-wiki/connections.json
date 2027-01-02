@@ -1,17 +1,17 @@
 [
   {
     "community_a": 0,
-    "community_b": 3,
+    "community_b": 5,
     "connection_type": "depends_on",
-    "explanation": "Extracted import edge crosses communities: arch/arm64/absent.c imports headers/drivers/bochs_vbe.h.",
+    "explanation": "Extracted import edge crosses communities: arch/common/linux_sys.c imports headers/select_map.h.",
     "strength": 0.9,
     "confidence": "EXTRACTED"
   },
   {
-    "community_a": 0,
-    "community_b": 5,
+    "community_a": 3,
+    "community_b": 0,
     "connection_type": "depends_on",
-    "explanation": "Extracted import edge crosses communities: arch/arm64/linux_sys.c imports headers/select_map.h.",
+    "explanation": "Extracted import edge crosses communities: drivers/kbd.c imports headers/sched.h.",
     "strength": 0.9,
     "confidence": "EXTRACTED"
   },
@@ -27,23 +27,23 @@
     "community_a": 6,
     "community_b": 0,
     "connection_type": "depends_on",
-    "explanation": "Extracted import edge crosses communities: headers/arch/x86/platform.h imports headers/arch/x86/boot/bootdefs.h.",
-    "strength": 0.9,
-    "confidence": "EXTRACTED"
-  },
-  {
-    "community_a": 6,
-    "community_b": 1,
-    "connection_type": "depends_on",
-    "explanation": "Extracted import edge crosses communities: headers/kernel.h imports progs/minios_abi.h.",
+    "explanation": "Extracted import edge crosses communities: fs/ext4.c imports headers/minifs.h.",
     "strength": 0.9,
     "confidence": "EXTRACTED"
   },
   {
     "community_a": 0,
-    "community_b": 9,
+    "community_b": 13,
     "connection_type": "depends_on",
-    "explanation": "Extracted import edge crosses communities: headers/spinlock.h imports headers/arch/cpu_ops.h.",
+    "explanation": "Extracted import edge crosses communities: headers/arch/machine.h imports headers/arch/riscv64/machine.h.",
+    "strength": 0.9,
+    "confidence": "EXTRACTED"
+  },
+  {
+    "community_a": 8,
+    "community_b": 0,
+    "connection_type": "depends_on",
+    "explanation": "Extracted import edge crosses communities: headers/arch/x86/platform.h imports headers/arch/x86/boot/bootdefs.h.",
     "strength": 0.9,
     "confidence": "EXTRACTED"
   },
@@ -51,13 +51,29 @@
     "community_a": 0,
     "community_b": 11,
     "connection_type": "depends_on",
+    "explanation": "Extracted import edge crosses communities: headers/spinlock.h imports headers/arch/cpu_ops.h.",
+    "strength": 0.9,
+    "confidence": "EXTRACTED"
+  },
+  {
+    "community_a": 11,
+    "community_b": 1,
+    "connection_type": "depends_on",
+    "explanation": "Extracted import edge crosses communities: kernel/cvm_host.c imports progs/minios_abi.h.",
+    "strength": 0.9,
+    "confidence": "EXTRACTED"
+  },
+  {
+    "community_a": 0,
+    "community_b": 15,
+    "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: kernel/sched.c imports headers/tick.h.",
     "strength": 0.9,
     "confidence": "EXTRACTED"
   },
   {
     "community_a": 0,
-    "community_b": 10,
+    "community_b": 14,
     "connection_type": "depends_on",
     "explanation": "Extracted import edge crosses communities: kernel/syscalls.c imports headers/batch.h.",
     "strength": 0.9,
@@ -72,10 +88,18 @@
     "confidence": "EXTRACTED"
   },
   {
+    "community_a": 1,
+    "community_b": 7,
+    "connection_type": "depends_on",
+    "explanation": "Extracted import edge crosses communities: progs/bxplay/bxplay.c imports progs/src/bxfont.h.",
+    "strength": 0.9,
+    "confidence": "EXTRACTED"
+  },
+  {
     "community_a": 2,
     "community_b": 1,
     "connection_type": "depends_on",
-    "explanation": "Extracted import edge crosses communities: progs/doomgeneric/am_map.c imports arch/arm64/libc/stdio.h.",
+    "explanation": "Extracted import edge crosses communities: progs/doomgeneric/am_map.c imports arch/common/libc/stdio.h.",
     "strength": 0.9,
     "confidence": "EXTRACTED"
   },
@@ -91,23 +115,7 @@
     "community_a": 4,
     "community_b": 1,
     "connection_type": "depends_on",
-    "explanation": "Extracted import edge crosses communities: progs/doomgeneric/d_loop.c imports arch/arm64/libc/stdlib.h.",
-    "strength": 0.9,
-    "confidence": "EXTRACTED"
-  },
-  {
-    "community_a": 8,
-    "community_b": 2,
-    "connection_type": "depends_on",
-    "explanation": "Extracted import edge crosses communities: progs/doomgeneric/doomgeneric_sdl.c imports progs/doomgeneric/doomkeys.h.",
-    "strength": 0.9,
-    "confidence": "EXTRACTED"
-  },
-  {
-    "community_a": 8,
-    "community_b": 1,
-    "connection_type": "depends_on",
-    "explanation": "Extracted import edge crosses communities: progs/doomgeneric/doomgeneric_sdl.c imports progs/doomgeneric/doomgeneric.h.",
+    "explanation": "Extracted import edge crosses communities: progs/doomgeneric/d_loop.c imports arch/common/libc/stdlib.h.",
     "strength": 0.9,
     "confidence": "EXTRACTED"
   },
@@ -120,42 +128,34 @@
     "confidence": "EXTRACTED"
   },
   {
-    "community_a": 10,
-    "community_b": 1,
-    "connection_type": "depends_on",
-    "explanation": "Extracted import edge crosses communities: tests/test_batch.c imports arch/arm64/libc/stdio.h.",
-    "strength": 0.9,
-    "confidence": "EXTRACTED"
-  },
-  {
-    "community_a": 11,
-    "community_b": 1,
-    "connection_type": "depends_on",
-    "explanation": "Extracted import edge crosses communities: tests/test_tick.c imports arch/arm64/libc/stdio.h.",
-    "strength": 0.9,
-    "confidence": "EXTRACTED"
-  },
-  {
-    "community_a": 0,
-    "community_b": 8,
-    "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (headers: syscalls) and community 8 (progs/doomgeneric: i_cdmus).",
-    "strength": 0.5,
-    "confidence": "INFERRED"
-  },
-  {
-    "community_a": 0,
-    "community_b": 13,
-    "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer utility) with no import path between community 0 (headers: syscalls) and community 13 (orphans).",
-    "strength": 0.5,
-    "confidence": "INFERRED"
-  },
-  {
     "community_a": 1,
-    "community_b": 9,
+    "community_b": 6,
+    "connection_type": "depends_on",
+    "explanation": "Extracted import edge crosses communities: progs/src/lxsys.c imports fs/vfs.c.",
+    "strength": 0.9,
+    "confidence": "EXTRACTED"
+  },
+  {
+    "community_a": 14,
+    "community_b": 1,
+    "connection_type": "depends_on",
+    "explanation": "Extracted import edge crosses communities: tests/test_batch.c imports arch/common/libc/stdio.h.",
+    "strength": 0.9,
+    "confidence": "EXTRACTED"
+  },
+  {
+    "community_a": 15,
+    "community_b": 1,
+    "connection_type": "depends_on",
+    "explanation": "Extracted import edge crosses communities: tests/test_tick.c imports arch/common/libc/stdio.h.",
+    "strength": 0.9,
+    "confidence": "EXTRACTED"
+  },
+  {
+    "community_a": 0,
+    "community_b": 2,
     "connection_type": "shares_context",
-    "explanation": "Inferred shared context (layer utility) with no import path between community 1 (progs/src) and community 9 (headers/arch/arm64).",
+    "explanation": "Inferred shared context (language h and layer utility) with no import path between community 0 (headers: kernel) and community 2 (progs/doomgeneric: d_englsh).",
     "strength": 0.5,
     "confidence": "INFERRED"
   }

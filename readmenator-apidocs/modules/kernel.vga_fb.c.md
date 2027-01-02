@@ -1292,7 +1292,7 @@ Docstring: PS/2 owner check with pid range validation, focus routed.
 
 ### `taskbar`
 
-`function` | [kernel/vga_fb.c:2800](../../kernel/vga_fb.c#L2800)
+`function` | [kernel/vga_fb.c:2803](../../kernel/vga_fb.c#L2803)
 
 ```c
 * minimize hides the app to the taskbar (it never closes it), maximize * toggles true fullscreen...
@@ -1314,7 +1314,7 @@ Docstring: PS/2 owner check with pid range validation, focus routed.
 
 ### `directly`
 
-`function` | [kernel/vga_fb.c:2848](../../kernel/vga_fb.c#L2848)
+`function` | [kernel/vga_fb.c:2851](../../kernel/vga_fb.c#L2851)
 
 ```c
 * RGB sources pack directly (quantized to the wallpaper cube in 8-bit). */ static void gfx_scale_...
@@ -1334,7 +1334,7 @@ Docstring: PS/2 owner check with pid range validation, focus routed.
 
 ### `vga_fb_blit_gfx_window`
 
-`function` | [kernel/vga_fb.c:3223](../../kernel/vga_fb.c#L3223)
+`function` | [kernel/vga_fb.c:3226](../../kernel/vga_fb.c#L3226)
 
 ```c
 void vga_fb_blit_gfx_window(void)
@@ -1348,7 +1348,7 @@ void vga_fb_blit_gfx_window(void)
 
 ### `vga_fb_blit_nk_window`
 
-`function` | [kernel/vga_fb.c:3232](../../kernel/vga_fb.c#L3232)
+`function` | [kernel/vga_fb.c:3235](../../kernel/vga_fb.c#L3235)
 
 ```c
 void vga_fb_blit_nk_window(void)
@@ -1360,7 +1360,7 @@ void vga_fb_blit_nk_window(void)
 
 ### `vga_fb_blit_nk_rgb_window`
 
-`function` | [kernel/vga_fb.c:3238](../../kernel/vga_fb.c#L3238)
+`function` | [kernel/vga_fb.c:3241](../../kernel/vga_fb.c#L3241)
 
 ```c
 void vga_fb_blit_nk_rgb_window(void)
@@ -1374,7 +1374,7 @@ Composite the Nuklear RGB back-buffer (NK_RGB_ADDR, NK_W x NK_H x 3 bytes) throu
 
 ### `vga_fb_blit_xrgb_window`
 
-`function` | [kernel/vga_fb.c:3242](../../kernel/vga_fb.c#L3242)
+`function` | [kernel/vga_fb.c:3245](../../kernel/vga_fb.c#L3245)
 
 ```c
 int vga_fb_blit_xrgb_window(long w, long h)
@@ -1401,7 +1401,7 @@ Returns 1 when composited, 0 when the size is degenerate or larger than the back
 
 ### `vga_fb_gfx_area`
 
-`function` | [kernel/vga_fb.c:3249](../../kernel/vga_fb.c#L3249)
+`function` | [kernel/vga_fb.c:3252](../../kernel/vga_fb.c#L3252)
 
 ```c
 void vga_fb_gfx_area(int *w, int *h)
@@ -1424,7 +1424,7 @@ Docstring: Content area the WM gives the graphics window: the tiled cell or the 
 
 ### `vga_fb_theme_name`
 
-`function` | [kernel/vga_fb.c:3476](../../kernel/vga_fb.c#L3476)
+`function` | [kernel/vga_fb.c:3479](../../kernel/vga_fb.c#L3479)
 
 ```c
 int vga_fb_theme_name(char *dst, int cap)
@@ -1450,7 +1450,7 @@ overlong read falls back to "dark", never a stale or partial name.
 
 ### `vga_fb_theme_set`
 
-`function` | [kernel/vga_fb.c:3494](../../kernel/vga_fb.c#L3494)
+`function` | [kernel/vga_fb.c:3497](../../kernel/vga_fb.c#L3497)
 
 ```c
 int vga_fb_theme_set(const char *name)
@@ -1470,7 +1470,7 @@ int vga_fb_theme_set(const char *name)
 
 ### `vga_fb_term_stale`
 
-`function` | [kernel/vga_fb.c:3782](../../kernel/vga_fb.c#L3782)
+`function` | [kernel/vga_fb.c:3785](../../kernel/vga_fb.c#L3785)
 
 ```c
 int vga_fb_term_stale(int now)
@@ -1492,7 +1492,7 @@ int vga_fb_term_stale(int now)
 
 ### `vga_fb_term_flush`
 
-`function` | [kernel/vga_fb.c:3786](../../kernel/vga_fb.c#L3786)
+`function` | [kernel/vga_fb.c:3789](../../kernel/vga_fb.c#L3789)
 
 ```c
 void vga_fb_term_flush(void)
@@ -1504,7 +1504,7 @@ void vga_fb_term_flush(void)
 
 ### `buffer`
 
-`function` | [kernel/vga_fb.c:3795](../../kernel/vga_fb.c#L3795)
+`function` | [kernel/vga_fb.c:3798](../../kernel/vga_fb.c#L3798)
 
 ```c
 * owns the buffer (indices reset, render reads an empty ring). */ void term_clear(void)
@@ -1529,7 +1529,7 @@ void vga_fb_term_flush(void)
 
 ### `line`
 
-`function` | [kernel/vga_fb.c:3864](../../kernel/vga_fb.c#L3864)
+`function` | [kernel/vga_fb.c:3867](../../kernel/vga_fb.c#L3867)
 
 ```c
 * display stale bytes left over from a longer previous line (e.g. the prompt * would show the tail of the previous command's last output line stuck after * it). */ void vga_fb_putc_term(char c)
@@ -1551,7 +1551,7 @@ void vga_fb_term_flush(void)
 
 ### `escapes`
 
-`function` | [kernel/vga_fb.c:3873](../../kernel/vga_fb.c#L3873)
+`function` | [kernel/vga_fb.c:3876](../../kernel/vga_fb.c#L3876)
 
 ```c
 * swallowing them here keeps the escapes (which the serial side needs) * from printing as li...
@@ -1571,7 +1571,7 @@ void vga_fb_term_flush(void)
 
 ### `vga_fb_puts_term`
 
-`function` | [kernel/vga_fb.c:3930](../../kernel/vga_fb.c#L3930)
+`function` | [kernel/vga_fb.c:3933](../../kernel/vga_fb.c#L3933)
 
 ```c
 void vga_fb_puts_term(const char *s)
@@ -1591,7 +1591,7 @@ void vga_fb_puts_term(const char *s)
 
 ### `vga_fb_text_cursor`
 
-`function` | [kernel/vga_fb.c:3936](../../kernel/vga_fb.c#L3936)
+`function` | [kernel/vga_fb.c:3939](../../kernel/vga_fb.c#L3939)
 
 ```c
 void vga_fb_text_cursor(int col)
@@ -1613,7 +1613,7 @@ The cursor is a block rendered by render_row.
 
 ### `vga_fb_hide_text_cursor`
 
-`function` | [kernel/vga_fb.c:3944](../../kernel/vga_fb.c#L3944)
+`function` | [kernel/vga_fb.c:3947](../../kernel/vga_fb.c#L3947)
 
 ```c
 void vga_fb_hide_text_cursor(void)
@@ -1627,7 +1627,7 @@ Hide the text cursor (used when a live edit starts or the window redraws).
 
 ### `vga_fb_draw_desktop`
 
-`function` | [kernel/vga_fb.c:4220](../../kernel/vga_fb.c#L4220)
+`function` | [kernel/vga_fb.c:4223](../../kernel/vga_fb.c#L4223)
 
 ```c
 void vga_fb_draw_desktop(void)
@@ -1647,7 +1647,7 @@ The whole frame composes off-screen (see the render-target section) and is prese
 
 ### `from`
 
-`function` | [kernel/vga_fb.c:4451](../../kernel/vga_fb.c#L4451)
+`function` | [kernel/vga_fb.c:4454](../../kernel/vga_fb.c#L4454)
 
 ```c
 * leaving returns to the view it came from (floating or tiled). Returns * 0 on success, -1 witho...
@@ -1669,7 +1669,7 @@ The whole frame composes off-screen (see the render-target section) and is prese
 
 ### `vga_fb_gfx_set_hidden`
 
-`function` | [kernel/vga_fb.c:4485](../../kernel/vga_fb.c#L4485)
+`function` | [kernel/vga_fb.c:4488](../../kernel/vga_fb.c#L4488)
 
 ```c
 int vga_fb_gfx_set_hidden(int hide)
@@ -1697,7 +1697,7 @@ The app keeps running; a hidden window paints nothing, drops the keyboard to the
 
 ### `vga_fb_gfx_view_name`
 
-`function` `const` | [kernel/vga_fb.c:4535](../../kernel/vga_fb.c#L4535)
+`function` `const` | [kernel/vga_fb.c:4538](../../kernel/vga_fb.c#L4538)
 
 ```c
 const char *vga_fb_gfx_view_name(void)
@@ -1715,7 +1715,7 @@ Docstring: Graphics view state for `wm state`/`wm list`.
 
 ### `vga_fb_toggle_fullscreen`
 
-`function` | [kernel/vga_fb.c:4559](../../kernel/vga_fb.c#L4559)
+`function` | [kernel/vga_fb.c:4562](../../kernel/vga_fb.c#L4562)
 
 ```c
 void vga_fb_toggle_fullscreen(void)
@@ -1731,7 +1731,7 @@ Docstring: Toggle fullscreen on the focused window: the graphics window scales t
 
 ### `vga_fb_toggle_minimize`
 
-`function` | [kernel/vga_fb.c:4592](../../kernel/vga_fb.c#L4592)
+`function` | [kernel/vga_fb.c:4595](../../kernel/vga_fb.c#L4595)
 
 ```c
 void vga_fb_toggle_minimize(void)
@@ -1747,7 +1747,7 @@ Docstring: Minimize/restore the focused window (graphics or terminal).
 
 ### `vga_fb_is_minimized`
 
-`function` | [kernel/vga_fb.c:4600](../../kernel/vga_fb.c#L4600)
+`function` | [kernel/vga_fb.c:4603](../../kernel/vga_fb.c#L4603)
 
 ```c
 int vga_fb_is_minimized(void)
@@ -1761,7 +1761,7 @@ int vga_fb_is_minimized(void)
 
 ### `vga_fb_is_fullscreen`
 
-`function` | [kernel/vga_fb.c:4601](../../kernel/vga_fb.c#L4601)
+`function` | [kernel/vga_fb.c:4604](../../kernel/vga_fb.c#L4604)
 
 ```c
 int vga_fb_is_fullscreen(void)
@@ -1775,7 +1775,7 @@ int vga_fb_is_fullscreen(void)
 
 ### `vga_fb_close_active`
 
-`function` | [kernel/vga_fb.c:4655](../../kernel/vga_fb.c#L4655)
+`function` | [kernel/vga_fb.c:4658](../../kernel/vga_fb.c#L4658)
 
 ```c
 int vga_fb_close_active(void)
@@ -1793,7 +1793,7 @@ For the graphics window (focused) this arms the close request that the syscall d
 
 ### `vga_fb_move_terminal`
 
-`function` | [kernel/vga_fb.c:4669](../../kernel/vga_fb.c#L4669)
+`function` | [kernel/vga_fb.c:4672](../../kernel/vga_fb.c#L4672)
 
 ```c
 void vga_fb_move_terminal(int dx, int dy)
@@ -1814,7 +1814,7 @@ void vga_fb_move_terminal(int dx, int dy)
 
 ### `vga_fb_snap_window`
 
-`function` | [kernel/vga_fb.c:4729](../../kernel/vga_fb.c#L4729)
+`function` | [kernel/vga_fb.c:4732](../../kernel/vga_fb.c#L4732)
 
 ```c
 void vga_fb_snap_window(int zone)
@@ -1832,7 +1832,7 @@ void vga_fb_snap_window(int zone)
 
 ### `vga_fb_resize`
 
-`function` | [kernel/vga_fb.c:4757](../../kernel/vga_fb.c#L4757)
+`function` | [kernel/vga_fb.c:4760](../../kernel/vga_fb.c#L4760)
 
 ```c
 void vga_fb_resize(int dcols, int drows)
@@ -1851,7 +1851,7 @@ void vga_fb_resize(int dcols, int drows)
 
 ### `vga_fb_reset_default`
 
-`function` | [kernel/vga_fb.c:4777](../../kernel/vga_fb.c#L4777)
+`function` | [kernel/vga_fb.c:4780](../../kernel/vga_fb.c#L4780)
 
 ```c
 void vga_fb_reset_default(void)
@@ -1865,7 +1865,7 @@ Docstring: Restore defaults on the focused window plus graphics offset.
 
 ### `vga_fb_wallpaper_name`
 
-`function` `const` | [kernel/vga_fb.c:4836](../../kernel/vga_fb.c#L4836)
+`function` `const` | [kernel/vga_fb.c:4839](../../kernel/vga_fb.c#L4839)
 
 ```c
 const char *vga_fb_wallpaper_name(void)
@@ -1879,7 +1879,7 @@ const char *vga_fb_wallpaper_name(void)
 
 ### `vga_fb_wallpaper_set`
 
-`function` | [kernel/vga_fb.c:4897](../../kernel/vga_fb.c#L4897)
+`function` | [kernel/vga_fb.c:4900](../../kernel/vga_fb.c#L4900)
 
 ```c
 int vga_fb_wallpaper_set(const char *name)
@@ -1901,7 +1901,7 @@ int vga_fb_wallpaper_set(const char *name)
 
 ### `vga_fb_icon`
 
-`function` `const` | [kernel/vga_fb.c:5043](../../kernel/vga_fb.c#L5043)
+`function` `const` | [kernel/vga_fb.c:5046](../../kernel/vga_fb.c#L5046)
 
 ```c
 const unsigned char *vga_fb_icon(const char *path)
@@ -1925,7 +1925,7 @@ Returns a heap buffer or 0 when exhausted.
 
 ### `vga_fb_dock_shown`
 
-`function` | [kernel/vga_fb.c:5078](../../kernel/vga_fb.c#L5078)
+`function` | [kernel/vga_fb.c:5081](../../kernel/vga_fb.c#L5081)
 
 ```c
 int vga_fb_dock_shown(void)
@@ -1945,7 +1945,7 @@ The setters return 0, or -1 leaving the previous choice when the file is missing
 
 ### `vga_fb_dock_show`
 
-`function` | [kernel/vga_fb.c:5079](../../kernel/vga_fb.c#L5079)
+`function` | [kernel/vga_fb.c:5082](../../kernel/vga_fb.c#L5082)
 
 ```c
 void vga_fb_dock_show(int on)
@@ -1965,7 +1965,7 @@ void vga_fb_dock_show(int on)
 
 ### `vga_fb_card_shown`
 
-`function` | [kernel/vga_fb.c:5084](../../kernel/vga_fb.c#L5084)
+`function` | [kernel/vga_fb.c:5087](../../kernel/vga_fb.c#L5087)
 
 ```c
 int vga_fb_card_shown(void)
@@ -1983,7 +1983,7 @@ Docstring: The profile card, the terminal text colour (by its place in the termi
 
 ### `vga_fb_card_show`
 
-`function` | [kernel/vga_fb.c:5085](../../kernel/vga_fb.c#L5085)
+`function` | [kernel/vga_fb.c:5088](../../kernel/vga_fb.c#L5088)
 
 ```c
 void vga_fb_card_show(int on)
@@ -2003,7 +2003,7 @@ void vga_fb_card_show(int on)
 
 ### `vga_fb_term_color_get`
 
-`function` | [kernel/vga_fb.c:5099](../../kernel/vga_fb.c#L5099)
+`function` | [kernel/vga_fb.c:5102](../../kernel/vga_fb.c#L5102)
 
 ```c
 int vga_fb_term_color_get(void)
@@ -2017,7 +2017,7 @@ int vga_fb_term_color_get(void)
 
 ### `vga_fb_term_color`
 
-`function` | [kernel/vga_fb.c:5100](../../kernel/vga_fb.c#L5100)
+`function` | [kernel/vga_fb.c:5103](../../kernel/vga_fb.c#L5103)
 
 ```c
 void vga_fb_term_color(int choice)
@@ -2037,7 +2037,7 @@ void vga_fb_term_color(int choice)
 
 ### `vga_fb_term_font_get`
 
-`function` | [kernel/vga_fb.c:5110](../../kernel/vga_fb.c#L5110)
+`function` | [kernel/vga_fb.c:5113](../../kernel/vga_fb.c#L5113)
 
 ```c
 int vga_fb_term_font_get(void)
@@ -2051,7 +2051,7 @@ int vga_fb_term_font_get(void)
 
 ### `vga_fb_term_font`
 
-`function` | [kernel/vga_fb.c:5111](../../kernel/vga_fb.c#L5111)
+`function` | [kernel/vga_fb.c:5114](../../kernel/vga_fb.c#L5114)
 
 ```c
 void vga_fb_term_font(int small)
@@ -2069,7 +2069,7 @@ void vga_fb_term_font(int small)
 
 ### `vga_fb_term_default`
 
-`function` | [kernel/vga_fb.c:5119](../../kernel/vga_fb.c#L5119)
+`function` | [kernel/vga_fb.c:5122](../../kernel/vga_fb.c#L5122)
 
 ```c
 void vga_fb_term_default(int cols, int rows)
@@ -2088,7 +2088,7 @@ void vga_fb_term_default(int cols, int rows)
 
 ### `desktop_shortcuts_load`
 
-`function` | [kernel/vga_fb.c:5162](../../kernel/vga_fb.c#L5162)
+`function` | [kernel/vga_fb.c:5165](../../kernel/vga_fb.c#L5165)
 
 ```c
 void desktop_shortcuts_load(void)
@@ -2108,7 +2108,7 @@ Called once from vga_fb_draw_desktop on first draw.
 
 ### `dock_bounce_counts`
 
-`function` | [kernel/vga_fb.c:5284](../../kernel/vga_fb.c#L5284)
+`function` | [kernel/vga_fb.c:5287](../../kernel/vga_fb.c#L5287)
 
 ```c
 void dock_bounce_counts(unsigned long *kicks, unsigned long *paints)
@@ -2131,7 +2131,7 @@ Dock click bounce (Mac style): arm count and strip repaints while live, for the 
 
 ### `dock_click_count`
 
-`function` | [kernel/vga_fb.c:5294](../../kernel/vga_fb.c#L5294)
+`function` | [kernel/vga_fb.c:5297](../../kernel/vga_fb.c#L5297)
 
 ```c
 void dock_click_count(unsigned long *edges)
@@ -2149,7 +2149,7 @@ void dock_click_count(unsigned long *edges)
 
 ### `dock_pending_active`
 
-`function` | [kernel/vga_fb.c:5358](../../kernel/vga_fb.c#L5358)
+`function` | [kernel/vga_fb.c:5361](../../kernel/vga_fb.c#L5361)
 
 ```c
 int dock_pending_active(void)
@@ -2163,7 +2163,7 @@ int dock_pending_active(void)
 
 ### `dock_mag_counts`
 
-`function` | [kernel/vga_fb.c:5419](../../kernel/vga_fb.c#L5419)
+`function` | [kernel/vga_fb.c:5422](../../kernel/vga_fb.c#L5422)
 
 ```c
 void dock_mag_counts(int *level, unsigned long *paints)
@@ -2184,7 +2184,7 @@ Docstring: Serial-observable magnification proof for `wm state`: the live level 
 
 ### `desktop_shortcuts_draw`
 
-`function` | [kernel/vga_fb.c:5486](../../kernel/vga_fb.c#L5486)
+`function` | [kernel/vga_fb.c:5489](../../kernel/vga_fb.c#L5489)
 
 ```c
 void desktop_shortcuts_draw(void)
@@ -2202,7 +2202,7 @@ Draw all shortcut icons and labels onto the framebuffer.
 
 ### `vga_fb_overlay_paint`
 
-`function` | [kernel/vga_fb.c:5563](../../kernel/vga_fb.c#L5563)
+`function` | [kernel/vga_fb.c:5566](../../kernel/vga_fb.c#L5566)
 
 ```c
 void vga_fb_overlay_paint(int x, int y, int w, int h, void (*paint)(void))
@@ -2230,7 +2230,7 @@ Docstring: Repaint one rect off screen through paint() and present it in one cop
 
 ### `command`
 
-`function` | [kernel/vga_fb.c:5609](../../kernel/vga_fb.c#L5609)
+`function` | [kernel/vga_fb.c:5612](../../kernel/vga_fb.c#L5612)
 
 ```c
 * its launch command (config-driven, covers apps that never set a window * title);
@@ -2253,7 +2253,7 @@ Docstring: Repaint one rect off screen through paint() and present it in one cop
 
 ### `desktop_shortcuts_hit_test`
 
-`function` `const` | [kernel/vga_fb.c:5635](../../kernel/vga_fb.c#L5635)
+`function` `const` | [kernel/vga_fb.c:5638](../../kernel/vga_fb.c#L5638)
 
 ```c
 const char *desktop_shortcuts_hit_test(int mx, int my)
@@ -2280,7 +2280,7 @@ Returns the command string if the click hit an icon, or NULL otherwise.
 
 ### `pointer`
 
-`function` | [kernel/vga_fb.c:5698](../../kernel/vga_fb.c#L5698)
+`function` | [kernel/vga_fb.c:5701](../../kernel/vga_fb.c#L5701)
 
 ```c
 * tiled window floats it at native size under the pointer (the grab point * keeps its relative position along the title);
@@ -2300,7 +2300,7 @@ Returns the command string if the click hit an icon, or NULL otherwise.
 
 ### `vga_fb_wait_tick`
 
-`function` | [kernel/vga_fb.c:5810](../../kernel/vga_fb.c#L5810)
+`function` | [kernel/vga_fb.c:5813](../../kernel/vga_fb.c#L5813)
 
 ```c
 void vga_fb_wait_tick(void)
@@ -2316,7 +2316,7 @@ While the shell waits for a foreground process nothing else runs vga_fb_mouse_ti
 
 ### `vga_fb_poll_tick`
 
-`function` | [kernel/vga_fb.c:5814](../../kernel/vga_fb.c#L5814)
+`function` | [kernel/vga_fb.c:5817](../../kernel/vga_fb.c#L5817)
 
 ```c
 void vga_fb_poll_tick(void)
@@ -2332,7 +2332,7 @@ The same whoever owns the desktop, for a port whose timer interrupt does not run
 
 ### `vga_fb_mouse_tick`
 
-`function` | [kernel/vga_fb.c:5824](../../kernel/vga_fb.c#L5824)
+`function` | [kernel/vga_fb.c:5827](../../kernel/vga_fb.c#L5827)
 
 ```c
 void vga_fb_mouse_tick(void)
@@ -2346,7 +2346,7 @@ Docstring: Per-tick mouse dispatch over unified geometry and events.
 
 ### `path`
 
-`function` | [kernel/vga_fb.c:5846](../../kernel/vga_fb.c#L5846)
+`function` | [kernel/vga_fb.c:5849](../../kernel/vga_fb.c#L5849)
 
 ```c
 * present path (blit_gfx_buf) is the sole cursor painter. The tick * used to share the sprite state with it and raced every present * (~60fps vs 25Hz): stale restores painted trails and flicker, worst
@@ -2360,7 +2360,7 @@ Docstring: Per-tick mouse dispatch over unified geometry and events.
 
 ### `state`
 
-`function` | [kernel/vga_fb.c:5978](../../kernel/vga_fb.c#L5978)
+`function` | [kernel/vga_fb.c:5979](../../kernel/vga_fb.c#L5979)
 
 ```c
 * ignores the button state (the arming press is consumed) and settles * once on expiry, so t...
@@ -2380,7 +2380,7 @@ Docstring: Per-tick mouse dispatch over unified geometry and events.
 
 ### `vga_fb_mouse_init`
 
-`function` | [kernel/vga_fb.c:6059](../../kernel/vga_fb.c#L6059)
+`function` | [kernel/vga_fb.c:6060](../../kernel/vga_fb.c#L6060)
 
 ```c
 void vga_fb_mouse_init(void)
@@ -2392,7 +2392,7 @@ void vga_fb_mouse_init(void)
 
 ### `vga_fb_history_page`
 
-`function` | [kernel/vga_fb.c:6118](../../kernel/vga_fb.c#L6118)
+`function` | [kernel/vga_fb.c:6119](../../kernel/vga_fb.c#L6119)
 
 ```c
 void vga_fb_history_page(int dir)
@@ -2414,7 +2414,7 @@ The framebuffer terminal keeps its own logical ring, so the page keys move that 
 
 ### `vga_fb_init`
 
-`function` | [kernel/vga_fb.c:6130](../../kernel/vga_fb.c#L6130)
+`function` | [kernel/vga_fb.c:6131](../../kernel/vga_fb.c#L6131)
 
 ```c
 void vga_fb_init(void)
@@ -2766,7 +2766,7 @@ Docstring: Profile card geometry: padding, avatar ring width, margin from the sc
 
 ### `GFX_HEAL_TICKS`
 
-`macro` | [kernel/vga_fb.c:3073](../../kernel/vga_fb.c#L3073)
+`macro` | [kernel/vga_fb.c:3076](../../kernel/vga_fb.c#L3076)
 
 ```c
 #define GFX_HEAL_TICKS
@@ -2780,7 +2780,7 @@ Docstring: Ticks between presents that repaint everything whether or not it chan
 
 ### `TB_GFX_TITLE_PX`
 
-`macro` | [kernel/vga_fb.c:3319](../../kernel/vga_fb.c#L3319)
+`macro` | [kernel/vga_fb.c:3322](../../kernel/vga_fb.c#L3322)
 
 ```c
 #define TB_GFX_TITLE_PX
@@ -2796,7 +2796,7 @@ Widest title shown on the running-app taskbar button, in pixels.
 
 ### `JELLY_BLOCK`
 
-`macro` | [kernel/vga_fb.c:3979](../../kernel/vga_fb.c#L3979)
+`macro` | [kernel/vga_fb.c:3982](../../kernel/vga_fb.c#L3982)
 
 ```c
 #define JELLY_BLOCK
@@ -2826,7 +2826,7 @@ armed, so the end state is byte-identical with the effect on or off;
 
 ### `JELLY_SUBSTEPS`
 
-`macro` | [kernel/vga_fb.c:3980](../../kernel/vga_fb.c#L3980)
+`macro` | [kernel/vga_fb.c:3983](../../kernel/vga_fb.c#L3983)
 
 ```c
 #define JELLY_SUBSTEPS
@@ -2838,7 +2838,7 @@ armed, so the end state is byte-identical with the effect on or off;
 
 ### `JELLY_ROW_MAX`
 
-`macro` | [kernel/vga_fb.c:3981](../../kernel/vga_fb.c#L3981)
+`macro` | [kernel/vga_fb.c:3984](../../kernel/vga_fb.c#L3984)
 
 ```c
 #define JELLY_ROW_MAX

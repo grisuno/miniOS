@@ -159,7 +159,7 @@ Docstring: Snapshot a resolved path into a kernel buffer.
 
 **Returns:** `unsigned char *`
 
-*Called by:* [`do_execve`](kernel.sched.c.md#do_execve)
+*Called by:* [`exec_image_open`](kernel.exec_image.c.md#exec_image_open)
 
 ---
 

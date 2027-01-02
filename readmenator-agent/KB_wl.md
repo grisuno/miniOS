@@ -224,7 +224,7 @@
   - `WPIX_MAX_H` (macro, line 36) `#define WPIX_MAX_H`
   - `WPIX_SLOT_MAX` (macro, line 40) `#define WPIX_SLOT_MAX`
   - `WPIX_BUDGET_MAX` (macro, line 44) `#define WPIX_BUDGET_MAX`
-- Depends on: `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
+- Depends on: `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`
 - Imported by: `progs/wl/wlcomp.c`, `tests/test_wl.c`
 
 ## progs/wl/wlcomp.c
@@ -282,4 +282,4 @@
   - `WLCOMP_W` (macro, line 39) `#define WLCOMP_W`
   - `WLCOMP_H` (macro, line 40) `#define WLCOMP_H`
   - `WLCOMP_CFG_DEFAULT` (macro, line 53) `#define WLCOMP_CFG_DEFAULT`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`, `progs/nk_palette.h`, `progs/wl/wl_client.h`, `progs/wl/wl_mbox.h`, `progs/wl/wl_mini.h`, `progs/wl/wl_pixbuf.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/minios_abi.h`, `progs/nk_palette.h`, `progs/wl/wl_client.h`, `progs/wl/wl_mbox.h`, `progs/wl/wl_mini.h`, `progs/wl/wl_pixbuf.h`

@@ -1,0 +1,396 @@
+# Subsystem: kernel (page 6 of 6)
+Previous: [KB_kernel_p5.md](KB_kernel_p5.md)
+
+## kernel/ui_font.c
+- Doc: Docstring: ui_font.c -- interface text for the desktop (ui_font.h).
+- Layer: presentation
+- Language: c
+- Symbols:
+  - `font_ready` (function, line 22) `static int font_ready(const char *path, ui_font_t *font, int *state)`
+  - `ui_font_ready` (function, line 45) `static int ui_font_ready(void)`
+  - `term_font_glyph` (function, line 49) `const unsigned char *term_font_glyph(unsigned long cp)`
+  - `ui_text_height` (function, line 59) `int ui_text_height(void)`
+  - `ui_text_width` (function, line 63) `int ui_text_width(const char *s)`
+  - `ui_glyph_blend` (function, line 79) `static void ui_glyph_blend(int x, int y, const unsigned char *rows, unsigned adv, unsigned long rgb)`
+  - `ui_glyph_bitmap` (function, line 92) `static void ui_glyph_bitmap(int x, int y, unsigned long cp, unsigned long rgb)`
+  - `ui_text` (function, line 100) `int ui_text(int x, int y, int max_w, const char *s, unsigned long rgb)`
+  - `UI_FONT_UNTRIED` (macro, line 16) `#define UI_FONT_UNTRIED`
+  - `UI_FONT_READY` (macro, line 17) `#define UI_FONT_READY`
+  - `UI_FONT_ABSENT` (macro, line 18) `#define UI_FONT_ABSENT`
+- Depends on: `headers/ui_font.h`, `headers/vga_fb.h`, `headers/wm_chrome.h`, `progs/utf8.h`
+
+## kernel/vga_cursor.c
+- Doc: Docstring: Hardware pointer sprite layer (kernel/vga_cursor.c).
+- Layer: utility
+- Language: c
+- Symbols:
+  - `cursor_save_bg` (function, line 40) `static void cursor_save_bg(int mx, int my)`
+  - `cursor_is_set` (function, line 50) `static int cursor_is_set(int i, int j)`
+  - `cursor_has_set_neighbour` (function, line 57) `static int cursor_has_set_neighbour(int i, int j)`
+  - `cursor_draw` (function, line 68) `static void cursor_draw(int mx, int my)`
+  - `cursor_restore` (function, line 81) `static void cursor_restore(int mx, int my)`
+  - `cursor_over` (function, line 96) `int cursor_over(int x0, int y0, int w, int h)`
+  - `cursor_place` (function, line 106) `void cursor_place(int mx, int my)`
+  - `cursor_move` (function, line 116) `void cursor_move(int mx, int my)`
+  - `cursor_erase` (function, line 133) `void cursor_erase(void)`
+  - `cursor_on_screen` (function, line 140) `int cursor_on_screen(int *x, int *y)`
+  - `cursor_invalidate` (function, line 148) `void cursor_invalidate(void)`
+  - `cursor_note_repaint` (function, line 154) `void cursor_note_repaint(int x0, int y0, int w, int h)`
+  - `CURSOR_TIP_X` (macro, line 28) `#define CURSOR_TIP_X`
+  - `CURSOR_TIP_Y` (macro, line 29) `#define CURSOR_TIP_Y`
+- Depends on: `headers/kernel/vga_cursor.h`, `headers/vga_fb.h`
+
+## kernel/vga_fb.c
+- Doc: chrome_tint_t: Docstring: Translucent terminal backdrop: the desktop behind a window's content...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `chrome_tint_t` (struct, line 460)
+  - `termwin_t` (struct, line 1116)
+  - `chrome_win_t` (struct, line 2428)
+  - `wm_geom_cfg` (function, line 67) `static wm_geom_config_t wm_geom_cfg(void)`
+  - `wm_event_cfg` (function, line 78) `static wm_event_config_t wm_event_cfg(void)`
+  - `wm_drag_reset` (function, line 87) `static void wm_drag_reset(void)`
+  - `fb_user_bytes` (function, line 110) `unsigned long fb_user_bytes(void)`
+  - `vga_fb_set_resolution` (function, line 114) `int vga_fb_set_resolution(int w, int h)`
+  - `vga_fb_clamp_mode` (function, line 126) `void vga_fb_clamp_mode(void)`
+  - `vga_fb_boot_config` (function, line 134) `void vga_fb_boot_config(void)`
+  - `fb_bytes_per_pixel` (function, line 163) `int fb_bytes_per_pixel(void)`
+  - `fb_copy_bytes` (function, line 197) `static void fb_copy_bytes(volatile void *dst, const volatile void *src, unsigned long n)`
+  - `fb_fill_u32` (function, line 204) `static void fb_fill_u32(volatile void *dst, unsigned int v, unsigned long n)`
+  - `fb_frame_bytes` (function, line 213) `static unsigned long fb_frame_bytes(void)`
+  - `fb_shadow_ready` (function, line 219) `static int fb_shadow_ready(void)`
+  - `fb_present_shadow` (function, line 243) `static void fb_present_shadow(void)`
+  - `fb_compose_begin` (function, line 257) `static int fb_compose_begin(void)`
+  - `fb_compose_end` (function, line 270) `static void fb_compose_end(int owner)`
+  - `lg_get` (function, line 345) `static const char *lg_get(int i)`
+  - `lg_push` (function, line 352) `static void lg_push(const char *line, int len)`
+  - `lg_alloc` (function, line 373) `static void lg_alloc(void)`
+  - `vga_fb_term_ring_init` (function, line 389) `void vga_fb_term_ring_init(void)`
+  - `vga_fb_term_feed` (function, line 397) `void vga_fb_term_feed(const char *line, int len)`
+  - `line_nrows` (function, line 404) `static int line_nrows(int len)`
+  - `act_nrows` (function, line 411) `static int act_nrows(void)`
+  - `total_rows` (function, line 414) `static int total_rows(void)`
+  - `disp_clamp` (function, line 422) `static void disp_clamp(void)`
+  - `line_at` (function, line 440) `static const char *line_at(int abs, int *off)`
+  - `fx_plan_burn` (function, line 527) `static void fx_plan_burn(int x, int y, int w, int h)`
+  - `fx_plan_genie` (function, line 533) `static void fx_plan_genie(int x, int y, int w, int h, int tx, int ty, int reverse)`
+  - `first` (function, line 545) `* screen ever showing it whole first (the old flash-then-melt). */
+static unsigned int *fx_start_...`
+  - `gfx_view_cfg` (function, line 679) `static wm_gfxview_config_t gfx_view_cfg(void)`
+  - `gfx_covers_screen` (function, line 688) `static int gfx_covers_screen(void)`
+  - `gfx_src_bpp` (function, line 694) `static unsigned long gfx_src_bpp(int kind)`
+  - `gfx_keep_bytes` (function, line 702) `static unsigned long gfx_keep_bytes(void)`
+  - `vga_fb_xrgb_want` (function, line 708) `unsigned long vga_fb_xrgb_want(void)`
+  - `gfx_keep_save` (function, line 714) `static void gfx_keep_save(const volatile uint8_t *src, int kind, int sw, int sh)`
+  - `vga_fb_set_gfx_program` (function, line 740) `void vga_fb_set_gfx_program(const char *name)`
+  - `shcmd_base` (function, line 759) `static void shcmd_base(const char *cmd, char *out, unsigned long cap)`
+  - `ci_eq` (function, line 776) `static int ci_eq(const char *a, const char *b)`
+  - `gfx_prog_icon` (function, line 789) `static const uint8_t *gfx_prog_icon(void)`
+  - `vga_fb_set_gfx_mode` (function, line 802) `void vga_fb_set_gfx_mode(int on)`
+  - `gfx_view_for` (function, line 860) `static int gfx_view_for(int sw, int sh, wm_gfxview_t *v)`
+  - `gfx_view_publish` (function, line 872) `static void gfx_view_publish(const wm_gfxview_t *v)`
+  - `gfx_float_frame` (function, line 886) `static int gfx_float_frame(wm_gfxview_rect_t *out)`
+  - `vga_fb_gfx_origin` (function, line 902) `void vga_fb_gfx_origin(int *x, int *y)`
+  - `vga_fb_gfx_map_mouse` (function, line 919) `void vga_fb_gfx_map_mouse(int *x, int *y)`
+  - `vga_fb_gfx_cursor_erase` (function, line 934) `static void vga_fb_gfx_cursor_erase(void)`
+  - `vga_fb_gfx_cursor_draw` (function, line 944) `static void vga_fb_gfx_cursor_draw(void)`
+  - `wm_focus_cursor_sync` (function, line 1139) `static void wm_focus_cursor_sync(const wm_notify_event_t *e)`
+  - `wm_emit_focus_moved` (function, line 1146) `static void wm_emit_focus_moved(int before, int source)`
+  - `vga_fb_focus_event` (function, line 1158) `const wm_notify_event_t *vga_fb_focus_event(void)`
+  - `vga_fb_focus_report` (function, line 1164) `void vga_fb_focus_report(int before, int source)`
+  - `tw_park` (function, line 1173) `static void tw_park(int i)`
+  - `tw_unpark` (function, line 1204) `static void tw_unpark(int i)`
+  - `wm_init_once` (function, line 1239) `static void wm_init_once(void)`
+  - `tw_select` (function, line 1264) `static void tw_select(int i)`
+  - `vga_fb_focus_get` (function, line 1276) `int vga_fb_focus_get(void)`
+  - `vga_fb_nterms_get` (function, line 1277) `int vga_fb_nterms_get(void)`
+  - `wm_snapshot_state` (function, line 1280) `static void wm_snapshot_state(wm_focus_state_t *st)`
+  - `vga_fb_focus_next` (function, line 1293) `void vga_fb_focus_next(void)`
+  - `wm_gfx_focus_sync` (function, line 1339) `static void wm_gfx_focus_sync(int on)`
+  - `vga_fb_focus_id` (function, line 1358) `int vga_fb_focus_id(int id)`
+  - `vga_fb_boot_history_to_active` (function, line 1393) `static void vga_fb_boot_history_to_active(void)`
+  - `content` (function, line 1408) `* windows would share content (same prompt/output on both) and a park
+ * would alias src == dst. ...`
+  - `vga_fb_layout_set` (function, line 1498) `int vga_fb_layout_set(int mode)`
+  - `vga_fb_layout_cycle` (function, line 1509) `void vga_fb_layout_cycle(void)`
+  - `vga_fb_layout_get` (function, line 1525) `int vga_fb_layout_get(void)`
+  - `vga_fb_layout_name` (function, line 1531) `const char *vga_fb_layout_name(void)`
+  - `alone` (function, line 1543) `* window alone (an unfocused graphics window minimizes to the taskbar,
+ * exactly like the hidden...`
+  - `vga_fb_list_windows` (function, line 1673) `void vga_fb_list_windows(void)`
+  - `vga_fb_act_empty` (function, line 1731) `int vga_fb_act_empty(void)`
+  - `vga_fb_note_prompt` (function, line 1735) `void vga_fb_note_prompt(void)`
+  - `vga_fb_clear_prompt` (function, line 1740) `void vga_fb_clear_prompt(void)`
+  - `vga_fb_prompted` (function, line 1745) `int vga_fb_prompted(void)`
+  - `vga_fb_prompt_live` (function, line 1754) `int vga_fb_prompt_live(void)`
+  - `vga_fb_park_line` (function, line 1761) `void vga_fb_park_line(const char *b, int p)`
+  - `vga_fb_unpark_line` (function, line 1776) `int vga_fb_unpark_line(char *b, int *p)`
+  - `tw_hit` (function, line 1791) `static int tw_hit(int i, int mx, int my)`
+  - `vga_fb_set_gfx_palette` (function, line 1897) `void vga_fb_set_gfx_palette(const unsigned char *pal)`
+  - `fb_pack_idx` (function, line 1911) `static unsigned long fb_pack_idx(unsigned idx)`
+  - `fb_write_packed` (function, line 1927) `void fb_write_packed(int x, int y, unsigned long rgb)`
+  - `fb_read_packed` (function, line 1947) `unsigned long fb_read_packed(int x, int y)`
+  - `vga_fb_read_rgb` (function, line 1971) `unsigned long vga_fb_read_rgb(int x, int y)`
+  - `fb_write_row_packed` (function, line 1976) `void fb_write_row_packed(int x, int y, const unsigned int *src, int n)`
+  - `fb_read_row_packed` (function, line 2006) `void fb_read_row_packed(int x, int y, unsigned int *dst, int n)`
+  - `fb_fill_run` (function, line 2028) `static void fb_fill_run(int x, int y, int n, unsigned long px)`
+  - `wall_level` (function, line 2054) `static int wall_level(int v)`
+  - `vga_fb_set_palette` (function, line 2068) `static void vga_fb_set_palette(void)`
+  - `fb_glyph` (function, line 2088) `static const uint8_t *fb_glyph(unsigned char c)`
+  - `fb_glyph_cp` (function, line 2102) `static const uint8_t *fb_glyph_cp(unsigned long cp)`
+  - `vga_fb_glyph` (function, line 2111) `const unsigned char *vga_fb_glyph(unsigned long cp)`
+  - `vga_fb_pixel` (function, line 2114) `void vga_fb_pixel(int x, int y, uint8_t color)`
+  - `vga_fb_clear` (function, line 2124) `void vga_fb_clear(void)`
+  - `vga_fb_rect` (function, line 2134) `void vga_fb_rect(int x, int y, int w, int h, uint8_t color)`
+  - `vga_fb_pixel_rgb` (function, line 2149) `void vga_fb_pixel_rgb(int x, int y, uint8_t r, uint8_t g, uint8_t b)`
+  - `vga_fb_rect_rgb` (function, line 2158) `void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b)`
+  - `vga_fb_cp` (function, line 2168) `static void vga_fb_cp(int col, int row, unsigned long cp, uint8_t fg, uint8_t bg)`
+  - `vga_fb_char` (function, line 2202) `void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg)`
+  - `vga_fb_str` (function, line 2208) `void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg)`
+  - `title_text` (function, line 2235) `static void title_text(int x, int y, int w, const char *title)`
+  - `wm_draw_buttons` (function, line 2242) `static void wm_draw_buttons(int px, int py, int win_w, uint8_t fg, uint8_t bg)`
+  - `chrome_blur_counts` (function, line 2291) `void chrome_blur_counts(int *active, unsigned long *panels)`
+  - `blur_reserve` (function, line 2299) `static void blur_reserve(void)`
+  - `blur_usable` (function, line 2317) `static int blur_usable(int w, int h)`
+  - `chrome_frost_buffer` (function, line 2326) `static void chrome_frost_buffer(unsigned int *px, int w, int h)`
+  - `chrome_frost_begin` (function, line 2339) `static const unsigned int *chrome_frost_begin(int x, int y, int w, int h)`
+  - `chrome_frost_end` (function, line 2357) `static void chrome_frost_end(const unsigned int *frost)`
+  - `chrome_color` (function, line 2372) `static unsigned long chrome_color(unsigned idx)`
+  - `chrome_title_strip` (function, line 2412) `static int chrome_title_strip(int x, int y, int w, int focused)`
+  - `chrome_win_rect` (function, line 2439) `static int chrome_win_rect(int id, int *x, int *y, int *w, int *h)`
+  - `chrome_corner_origin` (function, line 2451) `static void chrome_corner_origin(const chrome_win_t *c, int k, int *ox, int *oy)`
+  - `chrome_wins_reset` (function, line 2459) `static void chrome_wins_reset(void)`
+  - `chrome_win_capture` (function, line 2470) `static void chrome_win_capture(int idx, int x, int y, int w, int h)`
+  - `chrome_win_cut` (function, line 2500) `static void chrome_win_cut(const chrome_win_t *c, int k)`
+  - `chrome_win_live` (function, line 2521) `static chrome_win_t *chrome_win_live(void)`
+  - `chrome_win_recut_bottom` (function, line 2536) `static void chrome_win_recut_bottom(int corner)`
+  - `chrome_tint_capture` (function, line 2550) `static void chrome_tint_capture(int idx, int x, int y, int w, int h)`
+  - `chrome_tint_live` (function, line 2583) `static const chrome_tint_t *chrome_tint_live(void)`
+  - `chrome_term_fill` (function, line 2597) `static int chrome_term_fill(void)`
+  - `chrome_panel_coverage` (function, line 2613) `static int chrome_panel_coverage(int xx, int yy, int x, int y, int w, int h)`
+  - `chrome_glass` (function, line 2627) `static void chrome_glass(int x, int y, int w, int h)`
+  - `chrome_disc` (function, line 2665) `static void chrome_disc(int cx2, int cy2, int r2, unsigned long color, int alpha)`
+  - `chrome_traffic_lights` (function, line 2687) `static int chrome_traffic_lights(int bx, int by)`
+  - `chrome_glow` (function, line 2703) `static void chrome_glow(int x, int y, int w, int h)`
+  - `chrome_profile_card` (function, line 2724) `static void chrome_profile_card(void)`
+  - `wm_buttons_hit` (function, line 2754) `static int wm_buttons_hit(int mx, int my, int win_x, int win_y, int win_w)`
+  - `wm_close_pending` (function, line 2769) `int wm_close_pending(void)`
+  - `wm_clear_close` (function, line 2770) `void wm_clear_close(void)`
+  - `wm_gfx_mode_active` (function, line 2771) `int wm_gfx_mode_active(void)`
+  - `vga_fb_ps2_owner` (function, line 2774) `int vga_fb_ps2_owner(int pid)`
+  - `taskbar` (function, line 2803) `* minimize hides the app to the taskbar (it never closes it), maximize
+ * toggles true fullscreen...`
+  - `directly` (function, line 2851) `* RGB sources pack directly (quantized to the wallpaper cube in 8-bit). */
+static void gfx_scale_...`
+  - `gfx_scale_row_xrgb` (function, line 2909) `static void gfx_scale_row_xrgb(volatile uint8_t *row, const volatile unsigned *srow,
+            ...`
+  - `gfx_scale_blit` (function, line 3010) `static void gfx_scale_blit(const volatile uint8_t *src, int kind, int sw, int sh,
+               ...`
+  - `gfx_letterbox` (function, line 3018) `static void gfx_letterbox(const wm_gfxview_t *v)`
+  - `gfx_title` (function, line 3037) `static void gfx_title(const wm_gfxview_t *v)`
+  - `gfx_compose` (function, line 3051) `static void gfx_compose(const volatile uint8_t *src, int kind, int sw, int sh,
+                  ...`
+  - `gfx_changed_rows` (function, line 3080) `static void gfx_changed_rows(const volatile uint8_t *bb, int kind, int sw, int sh, int *r0, int *r1)`
+  - `gfx_present_damage` (function, line 3103) `static int gfx_present_damage(const volatile uint8_t *bb, int kind, int sw, int sh, const wm_gfxv...`
+  - `gfx_present` (function, line 3197) `static void gfx_present(const volatile uint8_t *bb, int kind, int sw, int sh)`
+  - `gfx_cursor_follow_idle` (function, line 3213) `static void gfx_cursor_follow_idle(void)`
+  - `vga_fb_blit_gfx_window` (function, line 3226) `void vga_fb_blit_gfx_window(void)`
+  - `vga_fb_blit_nk_window` (function, line 3235) `void vga_fb_blit_nk_window(void)`
+  - `vga_fb_blit_nk_rgb_window` (function, line 3241) `void vga_fb_blit_nk_rgb_window(void)`
+  - `vga_fb_blit_xrgb_window` (function, line 3245) `int vga_fb_blit_xrgb_window(long w, long h)`
+  - `vga_fb_gfx_area` (function, line 3252) `void vga_fb_gfx_area(int *w, int *h)`
+  - `term_recalc` (function, line 3269) `static void term_recalc(void)`
+  - `draw_title_win` (function, line 3295) `static void draw_title_win(int idx, int focused)`
+  - `taskbar_layout` (function, line 3324) `static void taskbar_layout(void)`
+  - `draw_speaker_icon` (function, line 3365) `static void draw_speaker_icon(int x, int y, uint8_t color)`
+  - `taskbar_text` (function, line 3375) `static void taskbar_text(int x, int max_w, const char *t, uint8_t col)`
+  - `taskbar_plate` (function, line 3381) `static void taskbar_plate(int x, int w, int active)`
+  - `taskbar_logo` (function, line 3388) `static void taskbar_logo(int x, int y)`
+  - `taskbar_app_icon` (function, line 3396) `static void taskbar_app_icon(int x, int y, const uint8_t *px)`
+  - `taskbar_render_buttons` (function, line 3414) `static void taskbar_render_buttons(int y)`
+  - `taskbar_render` (function, line 3437) `static void taskbar_render(void)`
+  - `taskbar_tick` (function, line 3463) `static void taskbar_tick(void)`
+  - `vga_fb_theme_name` (function, line 3479) `int vga_fb_theme_name(char *dst, int cap)`
+  - `vga_fb_theme_set` (function, line 3497) `int vga_fb_theme_set(const char *name)`
+  - `taskbar_theme_cycle` (function, line 3519) `static void taskbar_theme_cycle(void)`
+  - `taskbar_handle_click` (function, line 3551) `static void taskbar_handle_click(int mx, int my)`
+  - `draw_scrollbar` (function, line 3618) `static void draw_scrollbar(void)`
+  - `render_blank_row` (function, line 3654) `static void render_blank_row(int vrow)`
+  - `render_row` (function, line 3664) `static void render_row(int vrow, int abs)`
+  - `term_under_gfx` (function, line 3708) `static int term_under_gfx(void)`
+  - `term_paint_begin` (function, line 3729) `static int term_paint_begin(void)`
+  - `term_paint_end` (function, line 3738) `static void term_paint_end(int state, int x, int y, int w, int h)`
+  - `term_render` (function, line 3761) `static void term_render(void)`
+  - `term_render_paced` (function, line 3780) `static void term_render_paced(void)`
+  - `vga_fb_term_stale` (function, line 3785) `int vga_fb_term_stale(int now)`
+  - `vga_fb_term_flush` (function, line 3789) `void vga_fb_term_flush(void)`
+  - `buffer` (function, line 3798) `* owns the buffer (indices reset, render reads an empty ring). */
+void term_clear(void)`
+  - `term_render_active` (function, line 3815) `static void term_render_active(void)`
+  - `line` (function, line 3867) `* display stale bytes left over from a longer previous line (e.g. the prompt
+ * would show the ta...`
+  - `escapes` (function, line 3876) `* swallowing them here keeps the escapes (which the serial side needs)
+     * from printing as li...`
+  - `vga_fb_puts_term` (function, line 3933) `void vga_fb_puts_term(const char *s)`
+  - `vga_fb_text_cursor` (function, line 3939) `void vga_fb_text_cursor(int col)`
+  - `vga_fb_hide_text_cursor` (function, line 3947) `void vga_fb_hide_text_cursor(void)`
+  - `jelly_cancel` (function, line 4000) `static void jelly_cancel(void)`
+  - `jelly_begin` (function, line 4009) `static void jelly_begin(int kind, int gx, int gy)`
+  - `jelly_rect` (function, line 4021) `static int jelly_rect(int *x, int *y, int *w, int *h)`
+  - `jelly_kick` (function, line 4044) `static void jelly_kick(int mx, int my)`
+  - `jelly_live` (function, line 4053) `static int jelly_live(void)`
+  - `jelly_arm` (function, line 4061) `static void jelly_arm(void)`
+  - `jelly_shadow_px` (function, line 4087) `static unsigned int jelly_shadow_px(int x, int y)`
+  - `jelly_put_row` (function, line 4097) `static void jelly_put_row(int x, int y, const unsigned int *src, int n)`
+  - `jelly_warp_band` (function, line 4119) `static void jelly_warp_band(void)`
+  - `jelly_present` (function, line 4152) `static void jelly_present(void)`
+  - `jelly_try_present` (function, line 4176) `static int jelly_try_present(void)`
+  - `jelly_advance` (function, line 4187) `static void jelly_advance(void)`
+  - `jelly_tick` (function, line 4200) `static void jelly_tick(int held)`
+  - `vga_fb_draw_desktop` (function, line 4223) `void vga_fb_draw_desktop(void)`
+  - `gfx_view_in_rect` (function, line 4337) `static void gfx_view_in_rect(const wm_gfxview_rect_t *r, int titled, wm_gfxview_t *v)`
+  - `gfx_animate` (function, line 4356) `static void gfx_animate(const wm_gfxview_rect_t *from, const wm_gfxview_rect_t *to,
+             ...`
+  - `gfx_taskbar_rect` (function, line 4406) `static void gfx_taskbar_rect(wm_gfxview_rect_t *r)`
+  - `gfx_drop_focus` (function, line 4443) `static void gfx_drop_focus(int source)`
+  - `from` (function, line 4454) `* leaving returns to the view it came from (floating or tiled). Returns
+ * 0 on success, -1 witho...`
+  - `vga_fb_gfx_set_hidden` (function, line 4488) `int vga_fb_gfx_set_hidden(int hide)`
+  - `vga_fb_gfx_view_name` (function, line 4538) `const char *vga_fb_gfx_view_name(void)`
+  - `term_toggle_fullscreen` (function, line 4550) `static void term_toggle_fullscreen(void)`
+  - `vga_fb_toggle_fullscreen` (function, line 4562) `void vga_fb_toggle_fullscreen(void)`
+  - `term_toggle_minimize` (function, line 4573) `static void term_toggle_minimize(void)`
+  - `vga_fb_toggle_minimize` (function, line 4595) `void vga_fb_toggle_minimize(void)`
+  - `vga_fb_is_minimized` (function, line 4603) `int vga_fb_is_minimized(void)`
+  - `vga_fb_is_fullscreen` (function, line 4604) `int vga_fb_is_fullscreen(void)`
+  - `gfx_snap` (function, line 4609) `static void gfx_snap(int zone)`
+  - `term_close_default` (function, line 4642) `static void term_close_default(void)`
+  - `vga_fb_close_active` (function, line 4658) `int vga_fb_close_active(void)`
+  - `vga_fb_move_terminal` (function, line 4672) `void vga_fb_move_terminal(int dx, int dy)`
+  - `term_max_cols` (function, line 4717) `static int term_max_cols(void)`
+  - `term_max_rows` (function, line 4721) `static int term_max_rows(void)`
+  - `term_finish_layout` (function, line 4726) `static void term_finish_layout(void)`
+  - `vga_fb_snap_window` (function, line 4732) `void vga_fb_snap_window(int zone)`
+  - `vga_fb_resize` (function, line 4760) `void vga_fb_resize(int dcols, int drows)`
+  - `vga_fb_reset_default` (function, line 4780) `void vga_fb_reset_default(void)`
+  - `vga_fb_wallpaper_name` (function, line 4839) `const char *vga_fb_wallpaper_name(void)`
+  - `wallpaper_ensure` (function, line 4841) `static void wallpaper_ensure(void)`
+  - `wallpaper_usable` (function, line 4895) `static int wallpaper_usable(void)`
+  - `vga_fb_wallpaper_set` (function, line 4900) `int vga_fb_wallpaper_set(const char *name)`
+  - `wallpaper_draw` (function, line 4920) `static void wallpaper_draw(void)`
+  - `wallpaper_packed` (function, line 4936) `static int wallpaper_packed(int x, int y, unsigned int *out)`
+  - `pipe_field` (function, line 4958) `static const char *pipe_field(const char *line, int idx, char *buf, int buflen)`
+  - `icon_nearest` (function, line 4976) `static int icon_nearest(int r, int g, int b)`
+  - `icon_embedded` (function, line 4992) `static const uint8_t *icon_embedded(const char *name)`
+  - `icon_decode` (function, line 5012) `static const uint8_t *icon_decode(const char *path)`
+  - `vga_fb_icon` (function, line 5046) `const unsigned char *vga_fb_icon(const char *path)`
+  - `icon_embedded_rgba` (function, line 5048) `static const uint8_t *icon_embedded_rgba(const uint8_t *idx)`
+  - `dock_label_px` (function, line 5076) `static int dock_label_px(const struct desktop_shortcut *sc)`
+  - `vga_fb_dock_shown` (function, line 5081) `int vga_fb_dock_shown(void)`
+  - `vga_fb_dock_show` (function, line 5082) `void vga_fb_dock_show(int on)`
+  - `vga_fb_card_shown` (function, line 5087) `int vga_fb_card_shown(void)`
+  - `vga_fb_card_show` (function, line 5088) `void vga_fb_card_show(int on)`
+  - `vga_fb_term_color_get` (function, line 5102) `int vga_fb_term_color_get(void)`
+  - `vga_fb_term_color` (function, line 5103) `void vga_fb_term_color(int choice)`
+  - `vga_fb_term_font_get` (function, line 5113) `int vga_fb_term_font_get(void)`
+  - `vga_fb_term_font` (function, line 5114) `void vga_fb_term_font(int small)`
+  - `vga_fb_term_default` (function, line 5122) `void vga_fb_term_default(int cols, int rows)`
+  - `shortcuts_layout` (function, line 5140) `static void shortcuts_layout(void)`
+  - `shortcut_cell_left` (function, line 5158) `static int shortcut_cell_left(int i)`
+  - `desktop_shortcuts_load` (function, line 5165) `void desktop_shortcuts_load(void)`
+  - `shortcut_draw_scaled` (function, line 5221) `static void shortcut_draw_scaled(const struct desktop_shortcut *sc,
+                             ...`
+  - `dock_hover_index` (function, line 5260) `static int dock_hover_index(int mx, int my)`
+  - `dock_bounce_counts` (function, line 5287) `void dock_bounce_counts(unsigned long *kicks, unsigned long *paints)`
+  - `dock_click_count` (function, line 5297) `void dock_click_count(unsigned long *edges)`
+  - `dock_bounce_elapsed` (function, line 5303) `static unsigned long dock_bounce_elapsed(void)`
+  - `dock_bounce_live` (function, line 5311) `static int dock_bounce_live(void)`
+  - `dock_pending_active` (function, line 5361) `int dock_pending_active(void)`
+  - `dock_mag_level` (function, line 5379) `static int dock_mag_level(void)`
+  - `dock_mag_track` (function, line 5388) `static void dock_mag_track(int hover, int mx)`
+  - `dock_icon_size` (function, line 5400) `static int dock_icon_size(int i, int level)`
+  - `dock_mag_dirty` (function, line 5411) `static int dock_mag_dirty(void)`
+  - `dock_mag_counts` (function, line 5422) `void dock_mag_counts(int *level, unsigned long *paints)`
+  - `dock_paint_icon` (function, line 5430) `static void dock_paint_icon(int i, int hover, int size)`
+  - `dock_paint_icons` (function, line 5462) `static void dock_paint_icons(int hover)`
+  - `dock_paint_backing` (function, line 5482) `static void dock_paint_backing(int x0, int y0, int dock_w, int dock_h, int with_shadow)`
+  - `desktop_shortcuts_draw` (function, line 5489) `void desktop_shortcuts_draw(void)`
+  - `wallpaper_rect` (function, line 5510) `static void wallpaper_rect(int x0, int y0, int w, int h)`
+  - `strip_compose_begin` (function, line 5537) `static int strip_compose_begin(void)`
+  - `strip_compose_end` (function, line 5548) `static void strip_compose_end(int owner, int x, int y, int w, int h)`
+  - `vga_fb_overlay_paint` (function, line 5566) `void vga_fb_overlay_paint(int x, int y, int w, int h, void (*paint)(void))`
+  - `dock_paint_hover` (function, line 5585) `static void dock_paint_hover(int hover)`
+  - `gfx_task_icon` (function, line 5617) `static const uint8_t *gfx_task_icon(void)`
+  - `desktop_shortcuts_hit_test` (function, line 5638) `const char *desktop_shortcuts_hit_test(int mx, int my)`
+  - `mouse_focus_topmost` (function, line 5653) `static int mouse_focus_topmost(int mx, int my)`
+  - `mouse_apply_wheel` (function, line 5680) `static void mouse_apply_wheel(int wheel, int step)`
+  - `mouse_drag_gfx` (function, line 5704) `static void mouse_drag_gfx(const wm_geom_config_t *gcfg, int mx, int my)`
+  - `mouse_drag_term` (function, line 5761) `static void mouse_drag_term(const wm_geom_config_t *gcfg, int win_w, int mx, int my, int gfx_cursor)`
+  - `mouse_scrollbar` (function, line 5784) `static void mouse_scrollbar(const wm_geom_config_t *gcfg, int mx, int my)`
+  - `vga_fb_wait_tick` (function, line 5813) `void vga_fb_wait_tick(void)`
+  - `vga_fb_poll_tick` (function, line 5817) `void vga_fb_poll_tick(void)`
+  - `vga_fb_mouse_tick` (function, line 5827) `void vga_fb_mouse_tick(void)`
+  - `state` (function, line 5979) `* ignores the button state (the arming press is consumed) and settles
+     * once on expiry, so t...`
+  - `vga_fb_mouse_init` (function, line 6060) `void vga_fb_mouse_init(void)`
+  - `vga_fb_history_page` (function, line 6119) `void vga_fb_history_page(int dir)`
+  - `vga_fb_init` (function, line 6131) `void vga_fb_init(void)`
+  - `compositions` (function, line 179) `* compositions (an ISR tick composing inside a syscall composition) draw * into the same shadow and leave the...`
+  - `flag` (function, line 640) `* is the minimized flag (the program keeps running, nothing composites);`
+  - `letterbox` (function, line 644) `* present to repaint chrome plus letterbox (after a desktop redraw or a * view change);`
+  - `coordinates` (function, line 916) `* windows keep the exact historical coordinates (including outside the * window);`
+  - `gfx_transition` (function, line 1114) `static void gfx_transition(const wm_gfxview_rect_t *from, int from_titled);`
+  - `app` (function, line 1334) `* a gfx child spawned from another gfx app (file -> vedit) keeps the * terminal focused, so its keys and wheel keep...`
+  - `command` (function, line 5612) `* its launch command (config-driven, covers apps that never set a window * title);`
+  - `pointer` (function, line 5701) `* tiled window floats it at native size under the pointer (the grab point * keeps its relative position along the...`
+  - `path` (function, line 5849) `* present path (blit_gfx_buf) is the sole cursor painter. The tick * used to share the sprite state with it and...`
+  - `FBT` (macro, line 191) `#define FBT`
+  - `LG_LINE` (macro, line 336) `#define LG_LINE(a)`
+  - `TERM_SCROLL_TICKS` (macro, line 476) `#define TERM_SCROLL_TICKS`
+  - `GFX_SRC_IDX` (macro, line 630) `#define GFX_SRC_IDX`
+  - `GFX_SRC_RGB` (macro, line 631) `#define GFX_SRC_RGB`
+  - `GFX_SRC_XRGB` (macro, line 632) `#define GFX_SRC_XRGB`
+  - `GFX_CURSOR_IDLE_TICKS` (macro, line 659) `#define GFX_CURSOR_IDLE_TICKS`
+  - `GFX_CURSOR_FOLLOW_TICKS` (macro, line 665) `#define GFX_CURSOR_FOLLOW_TICKS`
+  - `GFX_PROG_LEN` (macro, line 737) `#define GFX_PROG_LEN`
+  - `WIN_DEF_COLS` (macro, line 1070) `#define WIN_DEF_COLS`
+  - `WIN_DEF_ROWS` (macro, line 1071) `#define WIN_DEF_ROWS`
+  - `WIN_DEF_X` (macro, line 1072) `#define WIN_DEF_X`
+  - `WIN_DEF_Y_PX` (macro, line 1073) `#define WIN_DEF_Y_PX`
+  - `WM_MAX_TERMS` (macro, line 1104) `#define WM_MAX_TERMS`
+  - `WM_ELINE_SZ` (macro, line 1106) `#define WM_ELINE_SZ`
+  - `FB_OFFSET` (macro, line 1834) `#define FB_OFFSET(x,y)`
+  - `WALL_LEVELS` (macro, line 2065) `#define WALL_LEVELS`
+  - `DESK_PAL_SIZE` (macro, line 2066) `#define DESK_PAL_SIZE`
+  - `TEXT_BG_NONE` (macro, line 2223) `#define TEXT_BG_NONE`
+  - `DOCK_GLOW_PAD` (macro, line 2365) `#define DOCK_GLOW_PAD`
+  - `PROFILE_PAD` (macro, line 2366) `#define PROFILE_PAD`
+  - `PROFILE_RING` (macro, line 2367) `#define PROFILE_RING`
+  - `PROFILE_MARGIN` (macro, line 2368) `#define PROFILE_MARGIN`
+  - `PROFILE_TEXT_COLS` (macro, line 2369) `#define PROFILE_TEXT_COLS`
+  - `GFX_HEAL_TICKS` (macro, line 3076) `#define GFX_HEAL_TICKS`
+  - `TB_GFX_TITLE_PX` (macro, line 3322) `#define TB_GFX_TITLE_PX`
+  - `JELLY_BLOCK` (macro, line 3982) `#define JELLY_BLOCK`
+  - `JELLY_SUBSTEPS` (macro, line 3983) `#define JELLY_SUBSTEPS`
+  - `JELLY_ROW_MAX` (macro, line 3984) `#define JELLY_ROW_MAX`
+- Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/avatar_data.h`, `headers/desktop_icons.h`, `headers/desktop_shortcuts.h`, `headers/drivers/bochs_vbe.h`, `headers/drivers/kbd.h`, `headers/kernel/vga_cursor.h`, `headers/sched.h`, `headers/settings.h`, `headers/settings_model.h`, `headers/startmenu.h`, `headers/ui_font.h`, `headers/vga_fb.h`, `headers/vga_fx.h`, `headers/wm_blur.h`, `headers/wm_chrome.h`, `headers/wm_dock.h`, `headers/wm_events.h`, `headers/wm_focus.h`, `headers/wm_geom.h`, `headers/wm_gfxview.h`, `headers/wm_jelly.h`, `headers/wm_layout.h`, `headers/wm_notify.h`, `headers/wm_render.h`, `headers/wm_tiling.h`, `headers/wm_window.h`, `progs/font_ext.h`, `progs/utf8.h`
+
+## kernel/vga_fx.c
+- Doc: DOOM-melt desktop effects (see headers/vga_fx.h for the contract).
+- Layer: utility
+- Language: c
+- Symbols:
+  - `vga_fx_set_enabled` (function, line 27) `void vga_fx_set_enabled(int on)`
+  - `vga_fx_enabled` (function, line 32) `int vga_fx_enabled(void)`
+  - `fx_wait_until` (function, line 40) `static void fx_wait_until(unsigned long deadline)`
+  - `vga_fx_snap_rect` (function, line 46) `unsigned int *vga_fx_snap_rect(int x, int y, int w, int h)`
+  - `vga_fx_restore_rect` (function, line 68) `void vga_fx_restore_rect(int x, int y, int w, int h, const unsigned int *buf)`
+  - `vga_fx_free` (function, line 82) `void vga_fx_free(unsigned int *buf)`
+  - `once` (function, line 95) `* once (prev[] tracks the revealed frontier per column), then the final
+ * restore guarantees the...`
+  - `vga_fx_melt_rect` (function, line 155) `void vga_fx_melt_rect(int x, int y, int w, int h,
+    const unsigned int *oldb, const unsigned in...`
+  - `vga_fx_melt_from_black` (function, line 164) `void vga_fx_melt_from_black(int x, int y, int w, int h, const unsigned int *newb)`
+- Depends on: `headers/vga_fb.h`, `headers/vga_fx.h`
+

@@ -8,7 +8,11 @@ The kernel owns the QEMU PC speaker through two syscalls: 209 `pcspk_init`
 and 210 `pcspk_tone(freq)` (0 = off). The driver programs PIT channel 2
 (ports 0x42/0x43, divisor `1193182/freq`) and gates the speaker on/off via
 bit 1 of port 0x61; frequencies are clamped to the audible 20..20000 Hz
-range and no other sound device is emulated. QEMU does **not** route the
+range and no other sound device is emulated. `pcspk_init` is idempotent and
+preserves the user volume; retriggering a tone closes the gate before
+rewriting the PIT divisor, `pcspk_release(pid)` silences the speaker when a
+ring-3 owner exits, and the shell silences and restores the volume after a
+CVM returns, so a stuck input or aborted game cannot leave a sustained tone. QEMU does **not** route the
 PC speaker to the host with a bare `-audiodev`: the machine option
 `-machine pc,pcspk-audiodev=<id>` is required in addition. The Makefile's
 `QEMU_AUDIO` carries both (`-audiodev pa,id=snd0 -machine pc,pcspk-audiodev=snd0`).

@@ -1,10 +1,10 @@
 # `headers/pcspk.h`
 
-> Source: [headers/pcspk.h:1](../../headers/pcspk.h#L1) | language `h` | coverage 11.1% | [API index](../index.md)
+> Source: [headers/pcspk.h:1](../../headers/pcspk.h#L1) | language `h` | coverage 9.1% | [API index](../index.md)
 
 ## Contents
 
-- **Functions:** [`pcspk_init`](#pcspk_init), [`pcspk_tone`](#pcspk_tone), [`pcspk_off`](#pcspk_off), [`pcspk_set_volume`](#pcspk_set_volume), [`pcspk_get_volume`](#pcspk_get_volume)
+- **Functions:** [`pcspk_init`](#pcspk_init), [`pcspk_tone`](#pcspk_tone), [`pcspk_off`](#pcspk_off), [`pcspk_set_volume`](#pcspk_set_volume), [`pcspk_get_volume`](#pcspk_get_volume), [`pcspk_set_owner`](#pcspk_set_owner), [`pcspk_release`](#pcspk_release)
 - **Macros:** [`PCSPK_VOL_MIN`](#pcspk_vol_min), [`PCSPK_VOL_MAX`](#pcspk_vol_max), [`PCSPK_VOL_DEFAULT`](#pcspk_vol_default)
 
 ## Functions
@@ -21,7 +21,7 @@ void pcspk_init(void);
 
 ========== PC speaker ==========
 
-> **Inherited:** Documentation from [`pcspk_init`](#pcspk_init) (headers/kernel.h:899).
+> **Inherited:** Documentation from [`pcspk_init`](#pcspk_init) (headers/kernel.h:938).
 
 ---
 
@@ -84,6 +84,44 @@ unsigned pcspk_get_volume(void);
 ```
 
 **Returns:** `unsigned`
+
+---
+
+<a id="pcspk_set_owner"></a>
+
+### `pcspk_set_owner`
+
+`function` | [headers/pcspk.h:13](../../headers/pcspk.h#L13)
+
+```c
+void pcspk_set_owner(int pid);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `pid` | `int` |  |  |
+
+---
+
+<a id="pcspk_release"></a>
+
+### `pcspk_release`
+
+`function` | [headers/pcspk.h:14](../../headers/pcspk.h#L14)
+
+```c
+void pcspk_release(int pid);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `pid` | `int` |  |  |
+
+*Called by:* [`do_exit`](kernel.sched.c.md#do_exit)
 
 ---
 

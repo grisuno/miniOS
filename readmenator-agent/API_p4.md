@@ -1,8 +1,70 @@
-# API (page 4 of 25)
+# API (page 4 of 27)
 Previous: [API_p3.md](API_p3.md)
+
+## fs/pcache.c
+Depends on: `headers/pcache.h`
+Imported by: `tests/test_pcache.c`
+- `pcache_init` (function) `fs/pcache.c:42` `void pcache_init(void)`
+- `pcache_lookup` (function) `fs/pcache.c:54` `int pcache_lookup(int ino, unsigned index)`
+- `pcache_get` (function) `fs/pcache.c:71` `int pcache_get(int ino, unsigned index, int *is_new)`
+- `pcache_publish` (function) `fs/pcache.c:128` `int pcache_publish(int ino, unsigned index, const unsigned char *data)` -- Docstring: Publish a privately filled page into the cache atomically.
+- `pcache_put` (function) `fs/pcache.c:179` `void pcache_put(int slot)`
+- `pcache_ref` (function) `fs/pcache.c:192` `int pcache_ref(int ino, unsigned index)` -- Docstring: Take one more ref on a cached page without allocating.
+- `pcache_unmap` (function) `fs/pcache.c:216` `void pcache_unmap(int ino, unsigned index)` -- Docstring: Drop the ref a mapping holds on one cached page.
+- `pcache_slot_phys` (function) `fs/pcache.c:222` `static unsigned long pcache_slot_phys(int slot)` -- Docstring: Drop the ref a mapping holds on one cached page.
+- `match` (function) `fs/pcache.c:230` `* a phys match (owned, ref dropped unless already zero), 0
+ * otherwise. */
+int pcache_put_if(int...`
+- `pcache_ref_if` (function) `fs/pcache.c:255` `int pcache_ref_if(int ino, unsigned index, unsigned long phys)` -- Docstring: Take one more ref only when the cached page is the exact phys the caller shares.
+- `pcache_owns_phys` (function) `fs/pcache.c:277` `int pcache_owns_phys(unsigned long phys)` -- Docstring: True when phys is a cache pool page.
+- `pcache_data` (function) `fs/pcache.c:285` `unsigned char *pcache_data(int slot)`
+- `pcache_mark_dirty` (function) `fs/pcache.c:291` `void pcache_mark_dirty(int slot)`
+- `pcache_invalidate_ino` (function) `fs/pcache.c:299` `void pcache_invalidate_ino(int ino)`
+- `pcache_stats` (function) `fs/pcache.c:314` `void pcache_stats(unsigned long *pages_out, unsigned long *hits_out,
+        unsigned long *miss_...`
+
+## fs/procfs.c
+Depends on: `headers/proc_sec.h`, `headers/procfs.h`, `headers/sched.h`
+- `state_letter` (function) `fs/procfs.c:45` `static char state_letter(int state)`
+- `facts_of` (function) `fs/procfs.c:54` `static void facts_of(int pid, proc_facts_t *out)`
+- `write_cmdline` (function) `fs/procfs.c:76` `static unsigned write_cmdline(const proc_text_t *t)`
+- `write_comm` (function) `fs/procfs.c:80` `static unsigned write_comm(const proc_text_t *t)`
+- `write_stat` (function) `fs/procfs.c:87` `static unsigned write_stat(const proc_text_t *t)` -- spin_unlock_irqrestore(&sched_lock, flags); } static unsigned write_cmdline(const proc_text_t *t) { return...
+- `write_statm` (function) `fs/procfs.c:102` `static unsigned write_statm(const proc_text_t *t)`
+- `write_status` (function) `fs/procfs.c:110` `static unsigned write_status(const proc_text_t *t)`
+- `write_maps` (function) `fs/procfs.c:121` `static unsigned write_maps(const proc_text_t *t)`
+- `write_meminfo` (function) `fs/procfs.c:125` `static unsigned write_meminfo(const proc_text_t *t)`
+- `write_cpuinfo` (function) `fs/procfs.c:134` `static unsigned write_cpuinfo(const proc_text_t *t)`
+- `write_uptime` (function) `fs/procfs.c:148` `static unsigned write_uptime(const proc_text_t *t)`
+- `write_loadavg` (function) `fs/procfs.c:154` `static unsigned write_loadavg(const proc_text_t *t)`
+- `write_version` (function) `fs/procfs.c:164` `static unsigned write_version(const proc_text_t *t)`
+- `write_filesystems` (function) `fs/procfs.c:168` `static unsigned write_filesystems(const proc_text_t *t)`
+- `entry_find` (function) `fs/procfs.c:184` `static const proc_entry_t *entry_find(const proc_entry_t *list, unsigned count, const char *name)`
+- `own_process` (function) `fs/procfs.c:192` `static int own_process(void)` -- static const proc_entry_t machine_files[] = { { "meminfo", write_meminfo, 0 }, { "cpuinfo", write_cpuinfo, 0 }, {...
+- `parse_pid` (function) `fs/procfs.c:197` `static const char *parse_pid(const char *s, int *pid)` -- static const proc_entry_t *entry_find(const proc_entry_t *list, unsigned count, const char *name) { unsigned i; for...
+- `lookup` (function) `fs/procfs.c:209` `static const proc_entry_t *lookup(const char *name, int *pid)`
+- `snapshot` (function) `fs/procfs.c:221` `static KFILE *snapshot(const proc_entry_t *e, int pid)` -- } static const proc_entry_t *lookup(const char *name, int *pid) { const char *rest; pid = own_process(); if...
+- `procfs_kfopen` (function) `fs/procfs.c:240` `int procfs_kfopen(const char *path, int reading, KFILE **out)`
+
+## fs/ramdisk.c
+- `ramdisk_reserve` (function) `fs/ramdisk.c:37` `static int ramdisk_reserve(unsigned long want)`
+- `ramdisk_setup_from` (function) `fs/ramdisk.c:55` `void ramdisk_setup_from(void *data, unsigned size)`
+- `ramdisk_init` (function) `fs/ramdisk.c:128` `void ramdisk_init(void)`
+- `ramdisk_open` (function) `fs/ramdisk.c:145` `RDFile *ramdisk_open(const char *name)`
+- `ramdisk_read` (function) `fs/ramdisk.c:155` `int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len)`
+- `ramdisk_write` (function) `fs/ramdisk.c:163` `int ramdisk_write(RDFile *f, const void *buf, unsigned offset, unsigned len)`
+- `ramdisk_create` (function) `fs/ramdisk.c:171` `RDFile *ramdisk_create(const char *name, unsigned size)`
+- `ramdisk_resize` (function) `fs/ramdisk.c:185` `int ramdisk_resize(RDFile *f, unsigned newsize)`
+- `ramdisk_list` (function) `fs/ramdisk.c:222` `int ramdisk_list(RDFile **out, int max)`
+- `ramdisk_count` (function) `fs/ramdisk.c:230` `int ramdisk_count(void)`
+- `ramdisk_usage` (function) `fs/ramdisk.c:236` `void ramdisk_usage(unsigned *used, unsigned *cap, unsigned *max)` -- int ramdisk_list(RDFile **out, int max) { if (!rd) return 0; int n = (int)rd->count < max ?
+- `ramdisk_file_name` (function) `fs/ramdisk.c:242` `const char *ramdisk_file_name(int idx)`
+- `ramdisk_delete` (function) `fs/ramdisk.c:247` `int ramdisk_delete(RDFile *f)`
+- `ramdisk_rename` (function) `fs/ramdisk.c:269` `int ramdisk_rename(const char *oldname, const char *newname)`
 
 ## fs/vfs.c
 Depends on: `headers/ext4.h`, `headers/fat32.h`, `headers/minifs.h`, `headers/perm.h`
+Imported by: `progs/src/lxsys.c`
 - `vfs_init` (function) `fs/vfs.c:23` `void vfs_init(void)`
 - `vfs_register` (function) `fs/vfs.c:28` `int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver)`
 - `vfs_unregister` (function) `fs/vfs.c:63` `int vfs_unregister(const char *prefix)`
@@ -100,26 +162,57 @@ Imported by: `headers/arch/cpu_ops.h`
 - `arch_cpu_nop` (function) `headers/arch/arm64/cpu_ops.h:74` `static inline void arch_cpu_nop(void)` -- static inline unsigned long arch_stack_pointer(void) { unsigned long sp; __asm__ volatile("mov %0, sp" : "=r"(sp))...
 
 ## headers/arch/arm64/hal_io.h
-Depends on: `headers/arch/mmio.h`, `headers/drivers/ps2_regs.h`
+Depends on: `headers/arch/common/no_ports.h`, `headers/arch/mmio.h`, `headers/drivers/ps2_regs.h`
 Imported by: `headers/arch/hal_io.h`
-- `hal_mmio_wmb` (function) `headers/arch/arm64/hal_io.h:14` `static inline void hal_mmio_wmb(void)` -- Docstring: AArch64 device access: register loads and stores plus barriers.
-- `hal_mmio_rmb` (function) `headers/arch/arm64/hal_io.h:19` `static inline void hal_mmio_rmb(void)` -- zero, which every status register reads as "nothing pending".  #ifndef ARCH_ARM64_HAL_IO_H #define...
-- `hal_mmio_mb` (function) `headers/arch/arm64/hal_io.h:24` `static inline void hal_mmio_mb(void)` -- #include "drivers/ps2_regs.h" #include "arch/mmio.h" /** Docstring: Orders prior stores before later stores, memory...
-- `hal_outb` (function) `headers/arch/arm64/hal_io.h:28` `static inline void hal_outb(unsigned short port, unsigned char val)`
-- `hal_inb` (function) `headers/arch/arm64/hal_io.h:33` `static inline unsigned char hal_inb(unsigned short port)`
+- `hal_mmio_wmb` (function) `headers/arch/arm64/hal_io.h:10` `static inline void hal_mmio_wmb(void)` -- /** Docstring: AArch64 device access: register loads and stores plus barriers. #ifndef ARCH_ARM64_HAL_IO_H #define...
+- `hal_mmio_rmb` (function) `headers/arch/arm64/hal_io.h:15` `static inline void hal_mmio_rmb(void)` -- /** Docstring: AArch64 device access: register loads and stores plus barriers. #ifndef ARCH_ARM64_HAL_IO_H #define...
+- `hal_mmio_mb` (function) `headers/arch/arm64/hal_io.h:20` `static inline void hal_mmio_mb(void)` -- #include "arch/mmio.h" #include "arch/common/no_ports.h" /** Docstring: Orders prior stores before later stores...
+
+## headers/arch/arm64/machine.h
+Depends on: `headers/arch/arm64/regs.h`
+Imported by: `headers/arch/machine.h`
+- `port_user_regs_get` (function) `headers/arch/arm64/machine.h:32` `static inline void port_user_regs_get(const port_frame_t *f, unsigned long *sp, unsigned long *tls)` -- /** Docstring: Registers saved by the vectors (start.S SAVE_FRAME). typedef struct { unsigned long x[31]; unsigned...
+- `port_user_regs_start` (function) `headers/arch/arm64/machine.h:38` `static inline void port_user_regs_start(port_frame_t *f, unsigned long entry, unsigned long sp)` -- } port_frame_t; /** Docstring: Arguments of a system call, and the place of its number. #define PORT_ARGS(f)...
+- `pte_address` (function) `headers/arch/arm64/machine.h:58` `static inline unsigned long pte_address(unsigned long pte)`
+- `pte_table` (function) `headers/arch/arm64/machine.h:63` `static inline unsigned long pte_table(const void *table)` -- Docstring: Software bit: the page is the screen's, not the program's.
+- `pte_move` (function) `headers/arch/arm64/machine.h:68` `static inline unsigned long pte_move(unsigned long pte, const void *page)` -- never freed with the program and never writable. #define PTE_BORROWED (1UL << 55) #define PTE_NORMAL...
+- `pte_executable` (function) `headers/arch/arm64/machine.h:72` `static inline int pte_executable(unsigned long pte)`
+- `pte_user_page` (function) `headers/arch/arm64/machine.h:77` `static inline unsigned long pte_user_page(unsigned long pa, int read, int write, int exec)` -- static inline unsigned long pte_table(const void *table) { return (unsigned long)table | PTE_TABLE_BITS; } /**...
+- `pte_kernel_device` (function) `headers/arch/arm64/machine.h:86` `static inline unsigned long pte_kernel_device(unsigned long pa)` -- static inline int pte_executable(unsigned long pte) { return !(pte & PTE_UXN); } /** Docstring: Program page...
+- `pte_kernel_data` (function) `headers/arch/arm64/machine.h:89` `static inline unsigned long pte_kernel_data(unsigned long pa)`
+- `pte_kernel_code` (function) `headers/arch/arm64/machine.h:92` `static inline unsigned long pte_kernel_code(unsigned long pa)`
+- `port_pte_sync` (function) `headers/arch/arm64/machine.h:97` `static inline void port_pte_sync(void)` -- } /** Docstring: Kernel blocks of any size a table level offers. static inline unsigned long...
+- `port_tlb_flush_page` (function) `headers/arch/arm64/machine.h:101` `static inline void port_tlb_flush_page(unsigned long va)`
+- `port_tlb_flush_all` (function) `headers/arch/arm64/machine.h:105` `static inline void port_tlb_flush_all(void)`
+- `port_translate_with` (function) `headers/arch/arm64/machine.h:111` `static inline void port_translate_with(const unsigned long *l1)` -- Docstring: Translate with another table.
+- `port_code_clean` (function) `headers/arch/arm64/machine.h:118` `static inline void port_code_clean(const unsigned char *page, unsigned long bytes)` -- Docstring: Make written instructions visible: clean each page, then once * port_code_sync.
+- `port_code_sync` (function) `headers/arch/arm64/machine.h:122` `static inline void port_code_sync(void)`
+- `port_percpu_set` (function) `headers/arch/arm64/machine.h:127` `static inline void port_percpu_set(const void *self)` -- Docstring: Make written instructions visible: clean each page, then once * port_code_sync. static inline void...
+- `port_cpu_random_present` (function) `headers/arch/arm64/machine.h:134` `static inline int port_cpu_random_present(void)`
+- `port_cpu_random` (function) `headers/arch/arm64/machine.h:143` `static inline int port_cpu_random(unsigned long *out)` -- Docstring: One word from the processor's generator.
+- `port_own_call` (function) `headers/arch/arm64/machine.h:151` `static inline int port_own_call(long nr, long *result)` -- Docstring: One word from the processor's generator.
 
 ## headers/arch/arm64/platform.h
+Depends on: `headers/arch/common/platform.h`
 Imported by: `headers/arch/platform.h`
-- `arch_ram_top` (function) `headers/arch/arm64/platform.h:24` `unsigned long arch_ram_top(void);` -- /** Docstring: Name reported by minifetch and uname. #define ARCH_NAME "arm64" #define ARCH_TEXT_CELLS (80 * 25) /**...
-- `arch_text_cursor_move` (function) `headers/arch/arm64/platform.h:26` `static inline void arch_text_cursor_move(unsigned short pos)`
-- `arch_text_cursor_show` (function) `headers/arch/arm64/platform.h:30` `static inline void arch_text_cursor_show(int on)`
-- `arch_palette_read` (function) `headers/arch/arm64/platform.h:35` `static inline void arch_palette_read(unsigned char pal[768])` -- #define ARCH_HEAP_BASE ((unsigned long)arm64_heap_start) /** Docstring: End of the RAM bank the kernel runs in...
-- `arch_palette_write` (function) `headers/arch/arm64/platform.h:41` `static inline void arch_palette_write(int first, const unsigned char *rgb, int count)` -- (void)pos; } static inline void arch_text_cursor_show(int on) { (void)on; } /** Docstring: No indexed display mode...
-- `arch_copy_bytes` (function) `headers/arch/arm64/platform.h:50` `static inline void arch_copy_bytes(void *dst, const void *src, unsigned long n)` -- Docstring: Copy n bytes between areas that do not overlap, 16 at a time when both are aligned: the display memory...
-- `arch_fill_quads` (function) `headers/arch/arm64/platform.h:73` `static inline void *arch_fill_quads(void *dst, unsigned long pat, unsigned long q)` -- Docstring: Store q copies of a 64-bit pattern; returns the end.
+- `arch_copy_bytes` (function) `headers/arch/arm64/platform.h:13` `static inline void arch_copy_bytes(void *dst, const void *src, unsigned long n)` -- Docstring: Copy n bytes between areas that do not overlap, 16 at a time when both are aligned: the display memory...
+
+## headers/arch/common/no_ports.h
+Imported by: `headers/arch/arm64/hal_io.h`, `headers/arch/riscv64/hal_io.h`
+- `hal_outb` (function) `headers/arch/common/no_ports.h:10` `static inline void hal_outb(unsigned short port, unsigned char val)`
+- `hal_inb` (function) `headers/arch/common/no_ports.h:15` `static inline unsigned char hal_inb(unsigned short port)`
+
+## headers/arch/common/platform.h
+Imported by: `headers/arch/arm64/platform.h`, `headers/arch/riscv64/platform.h`
+- `arch_ram_top` (function) `headers/arch/common/platform.h:21` `unsigned long arch_ram_top(void);` -- #ifndef ARCH_COMMON_PLATFORM_H #define ARCH_COMMON_PLATFORM_H #define ARCH_TEXT_CELLS (80 * 25) /** Docstring...
+- `arch_text_cursor_move` (function) `headers/arch/common/platform.h:23` `static inline void arch_text_cursor_move(unsigned short pos)`
+- `arch_text_cursor_show` (function) `headers/arch/common/platform.h:27` `static inline void arch_text_cursor_show(int on)`
+- `arch_palette_read` (function) `headers/arch/common/platform.h:32` `static inline void arch_palette_read(unsigned char pal[768])` -- #define ARCH_HEAP_BASE ((unsigned long)port_heap_start) /** Docstring: End of the RAM bank the kernel runs in...
+- `arch_palette_write` (function) `headers/arch/common/platform.h:38` `static inline void arch_palette_write(int first, const unsigned char *rgb, int count)` -- (void)pos; } static inline void arch_text_cursor_show(int on) { (void)on; } /** Docstring: No indexed display mode...
+- `arch_fill_quads` (function) `headers/arch/common/platform.h:46` `static inline void *arch_fill_quads(void *dst, unsigned long pat, unsigned long q)` -- Docstring: Store q copies of a 64-bit pattern; returns the end.
 
 ## headers/arch/mmio.h
-Imported by: `headers/arch/arm64/hal_io.h`, `headers/arch/x86/hal_io.h`
+Imported by: `headers/arch/arm64/hal_io.h`, `headers/arch/riscv64/hal_io.h`, `headers/arch/x86/hal_io.h`
 - `hal_mmio_read32` (function) `headers/arch/mmio.h:10` `static inline unsigned hal_mmio_read32(const volatile unsigned *addr)` -- Docstring: Device register load and store, the same on every architecture.
 - `hal_mmio_write32` (function) `headers/arch/mmio.h:15` `static inline void hal_mmio_write32(volatile unsigned *addr, unsigned val)` -- Docstring: Device register load and store, the same on every architecture.
 - `hal_mmio_read64` (function) `headers/arch/mmio.h:20` `static inline unsigned long long hal_mmio_read64(const volatile unsigned long long *addr)` -- #ifndef ARCH_MMIO_H #define ARCH_MMIO_H /** Docstring: Read a 32-bit device register. static inline unsigned...
@@ -131,6 +224,58 @@ Imported by: `headers/arch/arm64/hal_io.h`, `headers/arch/x86/hal_io.h`
 - `hal_mmio_read8` (function) `headers/arch/mmio.h:42` `static inline unsigned char hal_mmio_read8(const volatile unsigned char *addr)` -- } /** Docstring: Read a 16-bit device register. static inline unsigned short hal_mmio_read16(const volatile unsigned...
 - `hal_mmio_write8` (function) `headers/arch/mmio.h:47` `static inline void hal_mmio_write8(volatile unsigned char *addr,
                                 ...` -- } /** Docstring: Write a 16-bit device register. static inline void hal_mmio_write16(volatile unsigned short *addr...
+
+## headers/arch/riscv64/cpu_ops.h
+Imported by: `headers/arch/cpu_ops.h`
+- `arch_cpu_relax` (function) `headers/arch/riscv64/cpu_ops.h:13` `static inline void arch_cpu_relax(void)` -- Docstring: Hint that the caller is in a spin-wait loop: the pause * instruction, a fence that does nothing on...
+- `arch_wait` (function) `headers/arch/riscv64/cpu_ops.h:19` `void arch_wait(void);` -- Docstring: One round of a loop that waits for input or a device; the kernel * is not preempted here, so this is...
+- `arch_irq_save` (function) `headers/arch/riscv64/cpu_ops.h:22` `static inline unsigned long arch_irq_save(void)` -- Docstring: One round of a loop that waits for input or a device; the kernel * is not preempted here, so this is...
+- `arch_irq_restore` (function) `headers/arch/riscv64/cpu_ops.h:29` `static inline void arch_irq_restore(unsigned long flags)` -- Docstring: One round of a loop that waits for input or a device; the kernel * is not preempted here, so this is...
+- `arch_irq_disable` (function) `headers/arch/riscv64/cpu_ops.h:35` `static inline void arch_irq_disable(void)` -- /** Docstring: Return the interrupt mask and disable interrupts. static inline unsigned long arch_irq_save(void) {...
+- `arch_irq_enable` (function) `headers/arch/riscv64/cpu_ops.h:40` `static inline void arch_irq_enable(void)` -- } /** Docstring: Restore the mask arch_irq_save returned. static inline void arch_irq_restore(unsigned long flags) {...
+- `arch_percpu_self` (function) `headers/arch/riscv64/cpu_ops.h:45` `static inline unsigned long arch_percpu_self(void)` -- else __asm__ volatile("csrci sstatus, 2" ::: "memory"); } /** Docstring: Disable interrupts on this CPU. static...
+- `arch_cycle_counter` (function) `headers/arch/riscv64/cpu_ops.h:52` `static inline unsigned long arch_cycle_counter(void)` -- /** Docstring: Enable interrupts on this CPU. static inline void arch_irq_enable(void) { __asm__ volatile("csrsi...
+- `arch_halt` (function) `headers/arch/riscv64/cpu_ops.h:59` `static inline void arch_halt(void)` -- static inline unsigned long arch_percpu_self(void) { unsigned long val; __asm__ volatile("mv %0, tp" : "=r"(val))...
+- `arch_stack_pointer` (function) `headers/arch/riscv64/cpu_ops.h:64` `static inline unsigned long arch_stack_pointer(void)` -- /** Docstring: Read the free-running time register. static inline unsigned long arch_cycle_counter(void) { unsigned...
+- `arch_program_counter` (function) `headers/arch/riscv64/cpu_ops.h:71` `static inline unsigned long arch_program_counter(void)` -- /** Docstring: Stop this CPU until the next interrupt. static inline void arch_halt(void) { __asm__ volatile("wfi"...
+- `arch_cpu_nop` (function) `headers/arch/riscv64/cpu_ops.h:78` `static inline void arch_cpu_nop(void)` -- static inline unsigned long arch_stack_pointer(void) { unsigned long sp; __asm__ volatile("mv %0, sp" : "=r"(sp))...
+
+## headers/arch/riscv64/hal_io.h
+Depends on: `headers/arch/common/no_ports.h`, `headers/arch/mmio.h`, `headers/drivers/ps2_regs.h`
+Imported by: `headers/arch/hal_io.h`
+- `hal_mmio_wmb` (function) `headers/arch/riscv64/hal_io.h:11` `static inline void hal_mmio_wmb(void)` -- Docstring: RISC-V device access: register loads and stores plus fences that * order memory and device accesses....
+- `hal_mmio_rmb` (function) `headers/arch/riscv64/hal_io.h:16` `static inline void hal_mmio_rmb(void)` -- order memory and device accesses. #ifndef ARCH_RISCV64_HAL_IO_H #define ARCH_RISCV64_HAL_IO_H #include...
+- `hal_mmio_mb` (function) `headers/arch/riscv64/hal_io.h:21` `static inline void hal_mmio_mb(void)` -- #include "arch/mmio.h" #include "arch/common/no_ports.h" /** Docstring: Orders prior stores before later stores...
+
+## headers/arch/riscv64/machine.h
+Depends on: `headers/arch/riscv64/regs.h`
+Imported by: `headers/arch/machine.h`
+- `port_user_regs_get` (function) `headers/arch/riscv64/machine.h:41` `static inline void port_user_regs_get(const port_frame_t *f, unsigned long *sp, unsigned long *tls)` -- Docstring: Arguments of a system call (a0) and the place of its number * (a7). #define PORT_ARGS(f) (&(f)->x[10])...
+- `port_user_regs_start` (function) `headers/arch/riscv64/machine.h:47` `static inline void port_user_regs_start(port_frame_t *f, unsigned long entry, unsigned long sp)` -- (a7). #define PORT_ARGS(f) (&(f)->x[10]) #define PORT_NR_ARG 7 #define PORT_RETURN_ADDRESS(f) ((f)->x[1]) #define...
+- `pte_address` (function) `headers/arch/riscv64/machine.h:68` `static inline unsigned long pte_address(unsigned long pte)`
+- `pte_frame` (function) `headers/arch/riscv64/machine.h:72` `static inline unsigned long pte_frame(unsigned long pa)`
+- `pte_table` (function) `headers/arch/riscv64/machine.h:77` `static inline unsigned long pte_table(const void *table)` -- never freed with the program and never writable. #define PTE_BORROWED 0x100UL #define PTE_FLAG_BITS 0x3FFUL #define...
+- `pte_move` (function) `headers/arch/riscv64/machine.h:82` `static inline unsigned long pte_move(unsigned long pte, const void *page)` -- static inline unsigned long pte_address(unsigned long pte) { return (pte & PTE_FRAME_BITS) << 2; } static inline...
+- `pte_executable` (function) `headers/arch/riscv64/machine.h:86` `static inline int pte_executable(unsigned long pte)`
+- `pte_user_page` (function) `headers/arch/riscv64/machine.h:93` `static inline unsigned long pte_user_page(unsigned long pa, int read, int write, int exec)` -- Docstring: Program page; without any permission only the kernel reads it.
+- `pte_kernel_data` (function) `headers/arch/riscv64/machine.h:104` `static inline unsigned long pte_kernel_data(unsigned long pa)` -- Docstring: Kernel blocks of any size a table level offers.
+- `pte_kernel_device` (function) `headers/arch/riscv64/machine.h:107` `static inline unsigned long pte_kernel_device(unsigned long pa)`
+- `pte_kernel_code` (function) `headers/arch/riscv64/machine.h:110` `static inline unsigned long pte_kernel_code(unsigned long pa)`
+- `port_tlb_flush_page` (function) `headers/arch/riscv64/machine.h:114` `static inline void port_tlb_flush_page(unsigned long va)`
+- `port_tlb_flush_all` (function) `headers/arch/riscv64/machine.h:118` `static inline void port_tlb_flush_all(void)`
+- `port_pte_sync` (function) `headers/arch/riscv64/machine.h:124` `static inline void port_pte_sync(void)` -- Docstring: Entries went from nothing to something.
+- `port_translate_with` (function) `headers/arch/riscv64/machine.h:130` `static inline void port_translate_with(const unsigned long *l1)` -- Docstring: Translate with another table.
+- `port_code_clean` (function) `headers/arch/riscv64/machine.h:137` `static inline void port_code_clean(const unsigned char *page, unsigned long bytes)` -- Docstring: Make written instructions visible: clean each page, then once * port_code_sync. fence.i does both here.
+- `port_code_sync` (function) `headers/arch/riscv64/machine.h:141` `static inline void port_code_sync(void)`
+- `port_percpu_set` (function) `headers/arch/riscv64/machine.h:146` `static inline void port_percpu_set(const void *self)` -- Docstring: Make written instructions visible: clean each page, then once * port_code_sync. fence.i does both here....
+- `port_cpu_random_present` (function) `headers/arch/riscv64/machine.h:152` `static inline int port_cpu_random_present(void)` -- Docstring: The entropy register belongs to the firmware unless it says * otherwise, so randomness comes from a...
+- `port_cpu_random` (function) `headers/arch/riscv64/machine.h:155` `static inline int port_cpu_random(unsigned long *out)`
+- `port_own_call` (function) `headers/arch/riscv64/machine.h:162` `static inline int port_own_call(long nr, long *result)` -- Docstring: The entropy register belongs to the firmware unless it says * otherwise, so randomness comes from a...
+
+## headers/arch/riscv64/platform.h
+Depends on: `headers/arch/common/platform.h`
+Imported by: `headers/arch/platform.h`
+- `arch_copy_bytes` (function) `headers/arch/riscv64/platform.h:12` `static inline void arch_copy_bytes(void *dst, const void *src, unsigned long n)` -- Docstring: Copy n bytes between areas that do not overlap, 32 at a time * when both are aligned: the kernel is built...
 
 ## headers/arch/x86/boot/bootdefs.h
 Imported by: `arch/x86/ap_entry.S`, `arch/x86/boot/stage1.S`, `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/pcm2.c`, `headers/arch/x86/cpu_setup.h`, `headers/arch/x86/platform.h`, `kernel.c`, `kernel/acpi_hw.c`, `kernel/exec.c`, `kernel/mm.c`, `kernel/mm/cow.c`, `kernel/mm/paging.c`, `kernel/sched.c`, `kernel/syscalls.c`, `kernel/vga_fb.c`, `smp.c`
@@ -149,14 +294,15 @@ Imported by: `headers/arch/cpu_ops.h`
 - `arch_irq_restore` (function) `headers/arch/x86/cpu_ops.h:34` `static inline void arch_irq_restore(unsigned long flags)` -- Docstring: One round of a loop that waits for input or a device.
 - `arch_irq_disable` (function) `headers/arch/x86/cpu_ops.h:39` `static inline void arch_irq_disable(void)` -- /** Docstring: Return RFLAGS and disable interrupts. static inline unsigned long arch_irq_save(void) { unsigned long...
 - `arch_irq_enable` (function) `headers/arch/x86/cpu_ops.h:44` `static inline void arch_irq_enable(void)` -- return flags; } /** Docstring: Restore RFLAGS, including the interrupt flag, from a saved value. static inline void...
-- `arch_percpu_self` (function) `headers/arch/x86/cpu_ops.h:50` `static inline unsigned long arch_percpu_self(void)` -- Docstring: Read the per-CPU base word: the first qword at the GS base, * which the scheduler sets to a self-pointer...
-- `arch_cycle_counter` (function) `headers/arch/x86/cpu_ops.h:57` `static inline unsigned long arch_cycle_counter(void)` -- Docstring: Read the per-CPU base word: the first qword at the GS base, * which the scheduler sets to a self-pointer...
-- `arch_halt` (function) `headers/arch/x86/cpu_ops.h:64` `static inline void arch_halt(void)` -- static inline unsigned long arch_percpu_self(void) { unsigned long val; __asm__ volatile("mov %%gs:0, %0"...
-- `arch_stack_pointer` (function) `headers/arch/x86/cpu_ops.h:69` `static inline unsigned long arch_stack_pointer(void)` -- /** Docstring: Read the free-running cycle counter (the TSC). static inline unsigned long arch_cycle_counter(void) {...
-- `arch_fpu_save` (function) `headers/arch/x86/cpu_ops.h:76` `static inline void arch_fpu_save(void *area)` -- /** Docstring: Stop this CPU until the next interrupt. static inline void arch_halt(void) { __asm__ volatile("hlt")...
-- `arch_fpu_restore` (function) `headers/arch/x86/cpu_ops.h:81` `static inline void arch_fpu_restore(const void *area)` -- /** Docstring: Return the current stack pointer. static inline unsigned long arch_stack_pointer(void) { unsigned...
-- `arch_program_counter` (function) `headers/arch/x86/cpu_ops.h:86` `static inline unsigned long arch_program_counter(void)` -- return sp; } /** Docstring: Save the FPU/SSE state into a 512-byte, 16-byte aligned area. static inline void...
-- `arch_cpu_nop` (function) `headers/arch/x86/cpu_ops.h:93` `static inline void arch_cpu_nop(void)` -- /** Docstring: Restore the FPU/SSE state from an area written by arch_fpu_save. static inline void...
+- `arch_irq_enable_halt` (function) `headers/arch/x86/cpu_ops.h:50` `static inline void arch_irq_enable_halt(void)` -- Docstring: Enable interrupts and halt to the next one, with no gap between * the two where an interrupt could be missed.
+- `arch_percpu_self` (function) `headers/arch/x86/cpu_ops.h:56` `static inline unsigned long arch_percpu_self(void)` -- Docstring: Read the per-CPU base word: the first qword at the GS base, * which the scheduler sets to a self-pointer...
+- `arch_cycle_counter` (function) `headers/arch/x86/cpu_ops.h:63` `static inline unsigned long arch_cycle_counter(void)` -- Docstring: Read the per-CPU base word: the first qword at the GS base, * which the scheduler sets to a self-pointer...
+- `arch_halt` (function) `headers/arch/x86/cpu_ops.h:70` `static inline void arch_halt(void)` -- static inline unsigned long arch_percpu_self(void) { unsigned long val; __asm__ volatile("mov %%gs:0, %0"...
+- `arch_stack_pointer` (function) `headers/arch/x86/cpu_ops.h:75` `static inline unsigned long arch_stack_pointer(void)` -- /** Docstring: Read the free-running cycle counter (the TSC). static inline unsigned long arch_cycle_counter(void) {...
+- `arch_fpu_save` (function) `headers/arch/x86/cpu_ops.h:82` `static inline void arch_fpu_save(void *area)` -- /** Docstring: Stop this CPU until the next interrupt. static inline void arch_halt(void) { __asm__ volatile("hlt")...
+- `arch_fpu_restore` (function) `headers/arch/x86/cpu_ops.h:87` `static inline void arch_fpu_restore(const void *area)` -- /** Docstring: Return the current stack pointer. static inline unsigned long arch_stack_pointer(void) { unsigned...
+- `arch_program_counter` (function) `headers/arch/x86/cpu_ops.h:92` `static inline unsigned long arch_program_counter(void)` -- return sp; } /** Docstring: Save the FPU/SSE state into a 512-byte, 16-byte aligned area. static inline void...
+- `arch_cpu_nop` (function) `headers/arch/x86/cpu_ops.h:99` `static inline void arch_cpu_nop(void)` -- /** Docstring: Restore the FPU/SSE state from an area written by arch_fpu_save. static inline void...
 
 ## headers/arch/x86/cpu_setup.h
 Depends on: `headers/arch/x86/boot/bootdefs.h`
@@ -258,7 +404,7 @@ Imported by: `kernel/batch.c`, `kernel/syscalls.c`, `tests/test_batch.c`
 - `batch_exec` (function) `headers/batch.h:62` `long batch_exec(const batch_op_t *ops, long *results, int count, int *completed, batch_handler_t dispatch);`
 
 ## headers/block.h
-Imported by: `arch/arm64/main.c`, `drivers/block.c`, `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/minifs.c`, `kernel.c`, `kernel/mm/swap.c`, `kernel/syscalls.c`
+Imported by: `arch/common/main.c`, `drivers/block.c`, `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/minifs.c`, `kernel.c`, `kernel/mm/swap.c`, `kernel/syscalls.c`
 - `block_init` (function) `headers/block.h:12` `void block_init(void);` -- Block device abstraction for MiniFS. * Maps 4096-byte logical blocks to 512-byte IDE sectors. #define BLOCK_SIZE...
 - `block_set_base` (function) `headers/block.h:15` `void block_set_base(unsigned int lba_base);` -- Block device abstraction for MiniFS. * Maps 4096-byte logical blocks to 512-byte IDE sectors. #define BLOCK_SIZE...
 - `block_read` (function) `headers/block.h:18` `int block_read(unsigned int block_num, void *buf);` -- Block device abstraction for MiniFS. * Maps 4096-byte logical blocks to 512-byte IDE sectors. #define BLOCK_SIZE...
@@ -307,7 +453,7 @@ Imported by: `net/net.c`, `net/net_config.c`, `tests/test_dhcp.c`
             ...` -- Docstring: Read a reply to transaction xid of machine mac.
 
 ## headers/driver.h
-Imported by: `arch/arm64/devices.c`, `drivers/ahci.c`, `drivers/block.c`, `drivers/driver.c`, `drivers/ide.c`, `drivers/nvme.c`, `drivers/pcspk.c`, `drivers/sb16.c`, `drivers/usbblk.c`, `drivers/virtio_blk.c`, `kernel/syscalls.c`, `tests/test_driver.c`, `tests/test_usbblk.c`
+Imported by: `arch/common/devices.c`, `drivers/ahci.c`, `drivers/block.c`, `drivers/driver.c`, `drivers/ide.c`, `drivers/nvme.c`, `drivers/pcspk.c`, `drivers/sb16.c`, `drivers/usbblk.c`, `drivers/virtio_blk.c`, `kernel/syscalls.c`, `tests/test_driver.c`, `tests/test_usbblk.c`
 - `device_register` (function) `headers/driver.h:56` `int device_register(device_t *dev);`
 - `device_find` (function) `headers/driver.h:57` `device_t *device_find(const char *name);`
 - `device_find_by_type` (function) `headers/driver.h:58` `device_t *device_find_by_type(int type);`
@@ -315,7 +461,7 @@ Imported by: `arch/arm64/devices.c`, `drivers/ahci.c`, `drivers/block.c`, `drive
 - `device_reset` (function) `headers/driver.h:60` `void device_reset(void);`
 
 ## headers/drivers/ahci.h
-Imported by: `arch/arm64/absent.c`, `drivers/ahci.c`, `drivers/block.c`, `kernel.c`, `kernel/shell.c`
+Imported by: `arch/common/absent.c`, `drivers/ahci.c`, `drivers/block.c`, `kernel.c`, `kernel/shell.c`
 - `ahci_init` (function) `headers/drivers/ahci.h:16` `int ahci_init(void);` -- Docstring: Probe PCI for an AHCI function and bring up the first ATA disk.
 - `ahci_present` (function) `headers/drivers/ahci.h:19` `int ahci_present(void);` -- Docstring: Probe PCI for an AHCI function and bring up the first ATA disk.
 - `ahci_version` (function) `headers/drivers/ahci.h:22` `unsigned ahci_version(void);` -- Docstring: Probe PCI for an AHCI function and bring up the first ATA disk.
@@ -328,7 +474,7 @@ Imported by: `arch/arm64/absent.c`, `drivers/ahci.c`, `drivers/block.c`, `kernel
 - `ahci_register_device` (function) `headers/drivers/ahci.h:48` `void ahci_register_device(void);` -- Docstring: Write count sectors starting at lba from buf, followed by FLUSH CACHE EXT so the data survives a power cut.
 
 ## headers/drivers/bochs_vbe.h
-Imported by: `arch/arm64/absent.c`, `arch/x86/bochs_vbe.c`, `kernel/vga_fb.c`
+Imported by: `arch/common/absent.c`, `arch/x86/bochs_vbe.c`, `kernel/vga_fb.c`
 - `bochs_vbe_present` (function) `headers/drivers/bochs_vbe.h:6` `int bochs_vbe_present(void);` -- /** Docstring: bochs_vbe.h - DISPI mode setting (QEMU, Bochs, VirtualBox). #ifndef BOCHS_VBE_H #define BOCHS_VBE_H...
 - `bochs_vbe_set` (function) `headers/drivers/bochs_vbe.h:9` `int bochs_vbe_set(int w, int h, int *pitch);` -- Docstring: Switch to w x h at 32 bits.
 
@@ -341,148 +487,6 @@ Imported by: `drivers/intel_nic.c`, `net/net.c`
 - `intel_nic_counters` (function) `headers/drivers/intel_nic.h:17` `void intel_nic_counters(unsigned int *tx_frames, unsigned int *rx_frames);`
 - `intel_nic_link_up` (function) `headers/drivers/intel_nic.h:19` `int intel_nic_link_up(void);` -- Docstring: Send one frame, padded to the Ethernet minimum.
 - `intel_nic_describe` (function) `headers/drivers/intel_nic.h:21` `void intel_nic_describe(void);` -- Docstring: Send one frame, padded to the Ethernet minimum.
-
-## headers/drivers/kbd.h
-Imported by: `arch/arm64/devices.c`, `arch/arm64/task.c`, `arch/arm64/user.c`, `drivers/kbd.c`, `drivers/usbhid.c`, `kernel/console_in.c`, `kernel/exec.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `kernel/vga_fb.c`
-- `kbd_available` (function) `headers/drivers/kbd.h:9` `int kbd_available(void);`
-- `kbd_read` (function) `headers/drivers/kbd.h:10` `int kbd_read(void);`
-- `kbd_feed_scancode` (function) `headers/drivers/kbd.h:11` `int kbd_feed_scancode(unsigned char sc);`
-- `kbd_reset_for_shell` (function) `headers/drivers/kbd.h:12` `void kbd_reset_for_shell(void);`
-- `kbd_get_layout` (function) `headers/drivers/kbd.h:15` `int kbd_get_layout(void);` -- Keyboard layout: US qwerty (default) or Spanish (Spain) qwerty.
-- `kbd_set_layout` (function) `headers/drivers/kbd.h:16` `void kbd_set_layout(int layout);`
-- `kbd_toggle_layout` (function) `headers/drivers/kbd.h:17` `void kbd_toggle_layout(void);`
-- `kbd_q_empty` (function) `headers/drivers/kbd.h:27` `int kbd_q_empty(void);` -- Printable test for console input: ASCII 32..126 plus Latin-1 160..255 (the ES layout emits single-byte Latin-1 for ñ...
-- `kbd_q_pop` (function) `headers/drivers/kbd.h:28` `int kbd_q_pop(void);`
-- `kbd_q_push` (function) `headers/drivers/kbd.h:29` `void kbd_q_push(unsigned char c);`
-- `kbd_drop_counts` (function) `headers/drivers/kbd.h:32` `void kbd_drop_counts(unsigned long *cooked, unsigned long *raw);` -- Printable test for console input: ASCII 32..126 plus Latin-1 160..255 (the ES layout emits single-byte Latin-1 for ñ...
-- `kbd_raw_mode_get` (function) `headers/drivers/kbd.h:35` `int kbd_raw_mode_get(void);` -- DEL (127) and the C1 controls (128..159) are never input. static inline int kbd_is_printable(int c) { return (c >=...
-- `kbd_raw_mode_set` (function) `headers/drivers/kbd.h:36` `void kbd_raw_mode_set(int on);`
-- `kbd_raw_empty` (function) `headers/drivers/kbd.h:37` `int kbd_raw_empty(void);`
-- `kbd_raw_pop` (function) `headers/drivers/kbd.h:38` `int kbd_raw_pop(void);`
-- `kbd_raw_push_byte` (function) `headers/drivers/kbd.h:39` `void kbd_raw_push_byte(unsigned char c);`
-- `kbd_e0_get` (function) `headers/drivers/kbd.h:40` `int kbd_e0_get(void);`
-- `kbd_e0_set` (function) `headers/drivers/kbd.h:41` `void kbd_e0_set(int v);`
-- `kbd_flush_all` (function) `headers/drivers/kbd.h:42` `void kbd_flush_all(void);`
-- `kbd_raw_flush` (function) `headers/drivers/kbd.h:43` `void kbd_raw_flush(void);`
-- `kbd_sys_raw_filter` (function) `headers/drivers/kbd.h:50` `int kbd_sys_raw_filter(unsigned char sc);` -- Raw-path WM filter for the SYS_KBD direct-port read (DOOM/Quake/Nuklear read scancodes one byte per syscall...
-
-## headers/drivers/modifiers.h
-Imported by: `drivers/kbd.c`, `drivers/usbhid.c`, `headers/wm_events.h`, `tests/test_modifiers.c`
-- `modifiers_init` (function) `headers/drivers/modifiers.h:37` `static inline void modifiers_init(modifier_state_t *st)` -- int ctrl_r; int alt_l; int alt_r; int super_l; int super_r; } modifier_keys_t; #define MOD_SHIFT (1 << 0) #define...
-- `modifiers_update` (function) `headers/drivers/modifiers.h:54` `static inline int modifiers_update(const modifier_keys_t *keys,
-                                 ...` -- Docstring: Track one make or break code, 1 when consumed.
-- `modifiers_match` (function) `headers/drivers/modifiers.h:92` `static inline int modifiers_match(const modifier_state_t *st, int mask)` -- return 1; } if (code == keys->alt_r) { st->altgr = pressed; return 1; } if (code == keys->super_l || code ==...
-
-## headers/drivers/mouse.h
-Imported by: `drivers/mouse.c`, `kernel/sched.c`
-- `mouse_hw_init` (function) `headers/drivers/mouse.h:11` `void mouse_hw_init(void);` -- Docstring: mouse.h -- boundary of the PS/2 mouse device driver (drivers/mouse.c).
-- `mouse_disable` (function) `headers/drivers/mouse.h:14` `void mouse_disable(void);` -- Docstring: mouse.h -- boundary of the PS/2 mouse device driver (drivers/mouse.c).
-- `mouse_enable` (function) `headers/drivers/mouse.h:17` `void mouse_enable(void);` -- Docstring: mouse.h -- boundary of the PS/2 mouse device driver (drivers/mouse.c).
-
-## headers/drivers/nvme.h
-Imported by: `arch/arm64/absent.c`, `drivers/block.c`, `drivers/nvme.c`, `kernel/shell.c`
-- `nvme_init` (function) `headers/drivers/nvme.h:4` `int nvme_init(void);`
-- `nvme_present` (function) `headers/drivers/nvme.h:5` `int nvme_present(void);`
-- `nvme_version` (function) `headers/drivers/nvme.h:6` `unsigned nvme_version(void);`
-- `nvme_note` (function) `headers/drivers/nvme.h:7` `const char *nvme_note(void);`
-- `nvme_sectors` (function) `headers/drivers/nvme.h:8` `unsigned long nvme_sectors(void);`
-- `nvme_read_sectors` (function) `headers/drivers/nvme.h:11` `int nvme_read_sectors(unsigned lba, unsigned count, void *buf);` -- Docstring: Any count is accepted and split into device commands.
-- `nvme_write_sectors` (function) `headers/drivers/nvme.h:14` `int nvme_write_sectors(unsigned lba, unsigned count, const void *buf);` -- Docstring: Same contract; ends with FLUSH so the data survives a power * cut.
-- `nvme_register_device` (function) `headers/drivers/nvme.h:16` `void nvme_register_device(void);` -- Docstring: Same contract; ends with FLUSH so the data survives a power * cut. int nvme_write_sectors(unsigned lba...
-
-## headers/drivers/pci.h
-Imported by: `drivers/ahci.c`, `drivers/ide.c`, `drivers/intel_nic.c`, `drivers/nvme.c`, `drivers/virtio_blk.c`, `drivers/virtio_net.c`, `drivers/xhci.c`, `net/rtl8139.c`, `tests/test_pci.c`
-- `pci_cfg_read` (function) `headers/drivers/pci.h:80` `static inline unsigned pci_cfg_read(unsigned bus, unsigned dev,
-        unsigned func, unsigned r...` -- Docstring: Read one config dword.
-- `pci_cfg_write` (function) `headers/drivers/pci.h:90` `static inline void pci_cfg_write(unsigned bus, unsigned dev,
-        unsigned func, unsigned reg,...` -- Docstring: Read one config dword.
-- `pci_cfg_read8` (function) `headers/drivers/pci.h:100` `static inline unsigned char pci_cfg_read8(unsigned bus, unsigned dev,
-        unsigned func, unsi...` -- Docstring: Read a config byte.
-- `pci_cfg_write8` (function) `headers/drivers/pci.h:109` `static inline void pci_cfg_write8(unsigned bus, unsigned dev,
-        unsigned func, unsigned reg...` -- Docstring: Read a config byte.
-- `pci_present` (function) `headers/drivers/pci.h:122` `static inline int pci_present(unsigned bus, unsigned dev, unsigned func,
-        void (*outl)(uns...` -- Docstring: True when a function is populated.
-- `xHCI` (function) `headers/drivers/pci.h:134` `* base class: an xHCI (0x0C/0x03/0x30) would look for class 0x03, and a PCI
- * bridge (0x06/0x04)...`
-- `pci_is_multifunction` (function) `headers/drivers/pci.h:156` `static inline int pci_is_multifunction(unsigned bus, unsigned dev,
-        void (*outl)(unsigned ...` -- Docstring: True when a function advertises more than one function in its slot, so the walk must visit every function...
-- `pci_find` (function) `headers/drivers/pci.h:170` `static inline int pci_find(unsigned vendor, unsigned device,
-        unsigned (*inl)(unsigned sho...` -- Docstring: Find a device by vendor/device ID on bus 0.
-- `number` (function) `headers/drivers/pci.h:186` `* bus number (a bridge on any function, since PCIe root ports are functions
- * of one multifuncti...`
-- `pci_find_class` (function) `headers/drivers/pci.h:255` `static inline int pci_find_class(pci_bdf_t *out,
-        unsigned cls, unsigned subclass, unsigne...` -- PCI_REG_BRIDGE_SECONDARY, outl, inl); if (sec != 0u && sec < PCI_MAX_BUS && !(seen[sec >> 6] & (1ULL << (sec &...
-- `pci_bar_count` (function) `headers/drivers/pci.h:263` `static inline unsigned pci_bar_count(unsigned bus, unsigned dev, unsigned func,
-        void (*ou...` -- if (!progress) break; } return 0; } /** Docstring: The first match of pci_find_class_nth. static inline int...
-- `pci_bar_is_io` (function) `headers/drivers/pci.h:278` `static inline int pci_bar_is_io(unsigned bus, unsigned dev, unsigned func,
-        unsigned bar,
-...` -- void (*outl)(unsigned short, unsigned), unsigned (*inl)(unsigned short)) { unsigned n = 0; while (n <...
-- `pci_bar_is_64bit` (function) `headers/drivers/pci.h:289` `static inline int pci_bar_is_64bit(unsigned bus, unsigned dev, unsigned func,
-        unsigned ba...` -- Docstring: True when a BAR is a 64-bit memory BAR, so its high dword is * the next BAR slot and must be programmed...
-- `pci_bar_ctz32` (function) `headers/drivers/pci.h:299` `static inline unsigned pci_bar_ctz32(unsigned val)` -- Docstring: True when a BAR is a 64-bit memory BAR, so its high dword is * the next BAR slot and must be programmed...
-- `pci_bar_size_from_mask` (function) `headers/drivers/pci.h:330` `static inline unsigned long long pci_bar_size_from_mask(unsigned long long mask)` -- A BAR that fits below 4 GB has its unimplemented lines in the low half and an all-ones high half.
-- `pci_bar_size` (function) `headers/drivers/pci.h:361` `static inline unsigned long long pci_bar_size(unsigned bus, unsigned dev,
-        unsigned func, ...` -- The mask is what proves the region is big enough; a size is never assumed from a spec table because a wrong answer...
-- `pci_bar_relocate` (function) `headers/drivers/pci.h:397` `static inline int pci_bar_relocate(unsigned bus, unsigned dev, unsigned func,
-        unsigned ba...` -- Docstring: Program a memory BAR with a physical base address.
-- `pci_bar_base` (function) `headers/drivers/pci.h:421` `static inline unsigned long long pci_bar_base(unsigned bus, unsigned dev,
-        unsigned func, ...` -- Docstring: Physical base a memory BAR is programmed with, read back from the device.
-- `pci_bar_restore` (function) `headers/drivers/pci.h:439` `static inline void pci_bar_restore(unsigned bus, unsigned dev,
-        unsigned func, unsigned ba...` -- Docstring: Restore a BAR pair to previously saved raw values.
-
-## headers/drivers/usbblk.h
-Imported by: `arch/arm64/absent.c`, `drivers/block.c`, `drivers/usbblk.c`, `kernel.c`, `kernel/shell.c`, `tests/test_usbblk.c`
-- `ubk_init` (function) `headers/drivers/usbblk.h:21` `int ubk_init(void);` -- Docstring: Bring up mass storage on every enumerated device.
-- `ubk_present` (function) `headers/drivers/usbblk.h:24` `int ubk_present(void);` -- Docstring: Bring up mass storage on every enumerated device.
-- `ubk_sectors` (function) `headers/drivers/usbblk.h:27` `unsigned long ubk_sectors(void);` -- Docstring: Bring up mass storage on every enumerated device.
-- `ubk_read_sectors` (function) `headers/drivers/usbblk.h:32` `int ubk_read_sectors(unsigned long lba, unsigned count, void *buf);` -- Docstring: Read or write whole 512-byte sectors.
-- `ubk_write_sectors` (function) `headers/drivers/usbblk.h:33` `int ubk_write_sectors(unsigned long lba, unsigned count, const void *buf);`
-- `ubk_counters` (function) `headers/drivers/usbblk.h:46` `void ubk_counters(ubk_counters_t *out);` -- Docstring: Counters, so a disk that is absent is distinguishable from a * driver that is broken. typedef struct {...
-- `ubk_build_cbw` (function) `headers/drivers/usbblk.h:52` `void ubk_build_cbw(unsigned char *out, unsigned tag, unsigned long lba, unsigned blocks, int read, int data_len);` -- Docstring: Build a Command Block Wrapper into out, which must have room for UBK_CBW_LEN bytes.
-- `ubk_check_csw` (function) `headers/drivers/usbblk.h:60` `int ubk_check_csw(const unsigned char *csw, unsigned tag, unsigned expect_len);` -- Docstring: Check a Command Status Wrapper.
-
-## headers/drivers/usbhid.h
-Imported by: `arch/arm64/absent.c`, `drivers/usbhid.c`, `kernel.c`, `kernel/console_in.c`, `kernel/shell.c`, `tests/test_usbhid.c`
-- `usbhid_init` (function) `headers/drivers/usbhid.h:60` `int usbhid_init(void);` -- Docstring: Bring up HID on every enumerated device and report what was found.
-- `usbhid_poll_keyboard` (function) `headers/drivers/usbhid.h:64` `int usbhid_poll_keyboard(void);` -- Docstring: Service the interrupt endpoint of a claimed keyboard.
-- `usbhid_poll_mouse` (function) `headers/drivers/usbhid.h:68` `int usbhid_poll_mouse(void);` -- Docstring: Service the interrupt endpoint of a claimed mouse.
-- `usbhid_poll` (function) `headers/drivers/usbhid.h:71` `int usbhid_poll(void);` -- Docstring: Service the interrupt endpoint of a claimed mouse.
-- `usbhid_keyboard_present` (function) `headers/drivers/usbhid.h:76` `int usbhid_keyboard_present(void);` -- Docstring: True when a USB keyboard is driving the input path, so the keyboard driver can skip the PS/2 port instead...
-- `usbhid_mouse_present` (function) `headers/drivers/usbhid.h:79` `int usbhid_mouse_present(void);` -- Docstring: True when a USB keyboard is driving the input path, so the keyboard driver can skip the PS/2 port instead...
-- `usbhid_press_kbd_report` (function) `headers/drivers/usbhid.h:84` `int usbhid_press_kbd_report(const unsigned char report[HID_KBD_REPORT_LEN]);` -- Docstring: Feed a boot keyboard report through the differ, for the host test and the in-OS self test.
-- `usbhid_kbd_scancodes` (function) `headers/drivers/usbhid.h:94` `int usbhid_kbd_scancodes(const unsigned char prev[HID_KBD_REPORT_LEN], const unsigned char cur[HID_KBD_REPORT_LEN]...` -- Docstring: Set-1 scancode stream for one keyboard report transition.
-- `usbhid_mouse_decode` (function) `headers/drivers/usbhid.h:102` `void usbhid_mouse_decode(const unsigned char prev[HID_MOUSE_REPORT_LEN], const unsigned char...` -- Docstring: Decode one boot mouse report transition into screen-space motion, buttons and wheel.
-- `usbhid_counters` (function) `headers/drivers/usbhid.h:116` `void usbhid_counters(usbhid_counters_t *out);` -- Docstring: Counters, so a device that is absent is distinguishable from a * driver that is broken. typedef struct {...
-- `usbhid_set1_from_usage` (function) `headers/drivers/usbhid.h:127` `int usbhid_set1_from_usage(unsigned usage, unsigned char *sc, int *e0);` -- Docstring: Translate a HID usage code to its PS/2 set-1 make code and whether it needs the 0xE0 prefix.
-
-## headers/drivers/virtio_blk.h
-Imported by: `arch/arm64/devices.c`, `drivers/block.c`, `drivers/virtio_blk.c`, `kernel.c`, `kernel/shell.c`
-- `vblk_init` (function) `headers/drivers/virtio_blk.h:11` `int vblk_init(void);`
-- `vblk_present` (function) `headers/drivers/virtio_blk.h:12` `int vblk_present(void);`
-- `vblk_sectors` (function) `headers/drivers/virtio_blk.h:13` `unsigned long vblk_sectors(void);`
-- `vblk_read_sectors` (function) `headers/drivers/virtio_blk.h:14` `int vblk_read_sectors(unsigned lba, unsigned count, void *buf);`
-- `vblk_write_sectors` (function) `headers/drivers/virtio_blk.h:15` `int vblk_write_sectors(unsigned lba, unsigned count, const void *buf);`
-- `vblk_register_device` (function) `headers/drivers/virtio_blk.h:18` `void vblk_register_device(void);` -- sector contract: probe once, then read/write 512-byte sectors by LBA.
-
-## headers/drivers/virtio_mmio.h
-Imported by: `arch/arm64/devices.c`, `arch/arm64/net_mmio.c`, `drivers/virtio_mmio.c`
-- `vmmio_open` (function) `headers/drivers/virtio_mmio.h:47` `int vmmio_open(vmmio_t *v, unsigned long base, unsigned device_id, unsigned want, unsigned num);` -- Docstring: Reset the device behind base and claim it when its type is device_id, accepting the offered subset of the...
-- `vmmio_queue` (function) `headers/drivers/virtio_mmio.h:50` `int vmmio_queue(vmmio_t *v, unsigned index, unsigned num);` -- Docstring: Reset the device behind base and claim it when its type is device_id, accepting the offered subset of the...
-- `vmmio_start` (function) `headers/drivers/virtio_mmio.h:53` `void vmmio_start(const vmmio_t *v);` -- Docstring: Reset the device behind base and claim it when its type is device_id, accepting the offered subset of the...
-- `vmmio_submit` (function) `headers/drivers/virtio_mmio.h:56` `void vmmio_submit(vmmio_t *v, unsigned short head);` -- Docstring: Reset the device behind base and claim it when its type is device_id, accepting the offered subset of the...
-- `vmmio_take` (function) `headers/drivers/virtio_mmio.h:59` `int vmmio_take(vmmio_t *v, unsigned *head, unsigned *len);` -- Sets up queue 0 with up to num entries.
-- `vmmio_config32` (function) `headers/drivers/virtio_mmio.h:62` `unsigned vmmio_config32(const vmmio_t *v, unsigned off);` -- /** Docstring: Give v (a copy of an opened device) queue index.
-
-## headers/drivers/virtio_net.h
-Imported by: `arch/arm64/net_mmio.c`, `drivers/virtio_net.c`, `kernel/shell.c`, `net/net.c`
-- `vnet_init` (function) `headers/drivers/virtio_net.h:16` `int vnet_init(void);` -- Docstring: Probe PCI for a virtio-net device and bring both queues up.
-- `vnet_present` (function) `headers/drivers/virtio_net.h:19` `int vnet_present(void);` -- Docstring: Probe PCI for a virtio-net device and bring both queues up.
-- `failure` (function) `headers/drivers/virtio_net.h:22` `* 0 on failure (no device, oversize, or TX deadline expiry). Pads * short frames to 60 bytes like the rtl8139 path....`
-- `vnet_poll` (function) `headers/drivers/virtio_net.h:28` `void vnet_poll(void);` -- Docstring: Drain completed RX buffers into net_rx_handle_frame, * reposting every descriptor.
-- `vnet_get_mac` (function) `headers/drivers/virtio_net.h:31` `void vnet_get_mac(unsigned char out[6]);` -- Docstring: Drain completed RX buffers into net_rx_handle_frame, * reposting every descriptor.
-- `vnet_iobase` (function) `headers/drivers/virtio_net.h:34` `unsigned short vnet_iobase(void);` -- Docstring: Drain completed RX buffers into net_rx_handle_frame, * reposting every descriptor.
-- `vnet_counters` (function) `headers/drivers/virtio_net.h:37` `void vnet_counters(unsigned int *tx_frames, unsigned int *rx_frames);` -- Docstring: Drain completed RX buffers into net_rx_handle_frame, * reposting every descriptor.
-- `vnet_link_up` (function) `headers/drivers/virtio_net.h:40` `int vnet_link_up(void);` -- Docstring: Drain completed RX buffers into net_rx_handle_frame, * reposting every descriptor.
 
 
 Next: [API_p5.md](API_p5.md)

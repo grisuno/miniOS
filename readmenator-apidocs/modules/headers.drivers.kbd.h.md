@@ -137,7 +137,7 @@ Translated queue (shell input)
 
 **Returns:** `int`
 
-*Called by:* [`sys_minios_kbd`](kernel.syscalls_desktop.c.md#sys_minios_kbd)
+*Called by:* [`console_input_pending`](kernel.console_in.c.md#console_input_pending), [`sys_minios_kbd`](kernel.syscalls_desktop.c.md#sys_minios_kbd)
 
 ---
 
@@ -232,7 +232,7 @@ void kbd_raw_mode_set(int on);
 |---|---|---|---|
 | `on` | `int` |  |  |
 
-*Called by:* [`arm64_graphics_release`](arch.arm64.task.c.md#arm64_graphics_release), [`sys_minios_kbd_raw`](kernel.syscalls_desktop.c.md#sys_minios_kbd_raw)
+*Called by:* [`port_graphics_release`](arch.common.task.c.md#port_graphics_release), [`sys_minios_kbd_raw`](kernel.syscalls_desktop.c.md#sys_minios_kbd_raw)
 
 ---
 
@@ -328,7 +328,7 @@ void kbd_e0_set(int v);
 void kbd_flush_all(void);
 ```
 
-*Called by:* [`arm64_graphics_release`](arch.arm64.task.c.md#arm64_graphics_release), [`sys_minios_kbd_raw`](kernel.syscalls_desktop.c.md#sys_minios_kbd_raw)
+*Called by:* [`port_graphics_release`](arch.common.task.c.md#port_graphics_release), [`sys_minios_kbd_raw`](kernel.syscalls_desktop.c.md#sys_minios_kbd_raw)
 
 ---
 

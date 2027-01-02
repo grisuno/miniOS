@@ -30,7 +30,7 @@ int rtc_read_tod(int *hour, int *min, int *sec);
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`rtc_read_tod`](#rtc_read_tod) (headers/kernel.h:906).
+> **Inherited:** Documentation from [`rtc_read_tod`](#rtc_read_tod) (headers/kernel.h:947).
 
 *Called by:* [`settings_clock_text`](kernel.settings.c.md#settings_clock_text)
 
@@ -135,7 +135,7 @@ Docstring: The inverse for days since 1970-01-01, 0 or later.
 | `m` | `int *` |  |  |
 | `d` | `int *` |  |  |
 
-*Called by:* [`rtc_read_date`](arch.arm64.platform.c.md#rtc_read_date)
+*Called by:* [`rtc_read_date`](arch.common.clock.c.md#rtc_read_date)
 
 ---
 

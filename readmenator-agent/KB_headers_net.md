@@ -21,7 +21,7 @@
   - `net_checksum` (function, line 43) `unsigned short net_checksum(const void *data, unsigned len);`
   - `net_config` (variable, line 18) `extern net_config_t net_config;`
   - `NET_CONFIG_H` (macro, line 8) `#define NET_CONFIG_H`
-- Imported by: `arch/arm64/main.c`, `kernel.c`, `kernel/settings.c`, `kernel/shell.c`, `net/net.c`, `net/net_config.c`
+- Imported by: `arch/common/main.c`, `kernel.c`, `kernel/settings.c`, `kernel/shell.c`, `net/net.c`, `net/net_config.c`
 
 ## headers/net/rtl8139.h
 - Doc: rtl_present: rtl8139 NIC driver interface.

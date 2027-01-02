@@ -1,414 +1,387 @@
-# API (page 12 of 25)
+# API (page 12 of 27)
 Previous: [API_p11.md](API_p11.md)
 
-## net/net.c
-Depends on: `headers/dhcp_msg.h`, `headers/drivers/intel_nic.h`, `headers/drivers/virtio_net.h`, `headers/net.h`, `headers/net/net_config.h`, `headers/net/rtl8139.h`, `headers/sched.h`, `headers/tls.h`
-- `rtl_start` (function) `net/net.c:45` `static int rtl_start(void)`
-- `rtl_describe` (function) `net/net.c:46` `static void rtl_describe(void)`
-- `vnet_describe` (function) `net/net.c:47` `static void vnet_describe(void)`
-- `net_drv_send` (function) `net/net.c:59` `static int net_drv_send(const unsigned char *frame, unsigned len)`
-- `net_drv_poll` (function) `net/net.c:63` `static void net_drv_poll(void)`
-- `net_drv_present` (function) `net/net.c:67` `static int net_drv_present(void)`
-- `net_counters` (function) `net/net.c:71` `void net_counters(unsigned int *tx_frames, unsigned int *rx_frames)`
-- `net_put16` (function) `net/net.c:80` `static void net_put16(unsigned char *p, unsigned short v)`
-- `net_put32` (function) `net/net.c:85` `static void net_put32(unsigned char *p, unsigned int v)`
-- `net_get16` (function) `net/net.c:92` `static unsigned short net_get16(const unsigned char *p)`
-- `net_get32` (function) `net/net.c:96` `static unsigned int net_get32(const unsigned char *p)`
-- `net_checksum` (function) `net/net.c:101` `unsigned short net_checksum(const void *data, unsigned len)`
-- `net_arp_store` (function) `net/net.c:126` `static void net_arp_store(const unsigned char *ip, const unsigned char *mac)`
-- `net_arp_lookup` (function) `net/net.c:141` `static int net_arp_lookup(const unsigned char *ip, unsigned char *mac_out)`
-- `net_arp_request` (function) `net/net.c:152` `static void net_arp_request(const unsigned char *ip)`
-- `net_link_mac` (function) `net/net.c:169` `const unsigned char *net_link_mac(void)`
-- `net_link_send` (function) `net/net.c:170` `int net_link_send(const unsigned char *frame, unsigned len)`
-- `net_link_poll` (function) `net/net.c:171` `void net_link_poll(void)`
-- `net_link_up` (function) `net/net.c:172` `int net_link_up(void)`
-- `net_link_forget` (function) `net/net.c:173` `void net_link_forget(void)`
-- `net_arp_resolve` (function) `net/net.c:176` `static int net_arp_resolve(const unsigned char *ip, unsigned char *mac_out)` -- net_put16(frame + 20, NET_ARP_REQUEST); kmemcpy(frame + 22, net_mac, NET_ETH_ALEN); kmemcpy(frame + 28...
-- `net_ip_send` (function) `net/net.c:203` `static int net_ip_send(const unsigned char *dip, unsigned char proto,
-                       cons...`
-- `net_udp_send` (function) `net/net.c:240` `static int net_udp_send(const unsigned char *dip, unsigned short sport,
-                        u...`
-- `net_dns_parse` (function) `net/net.c:262` `static void net_dns_parse(const unsigned char *data, unsigned len)` -- net_put16(pkt + 6, 0);                    /* checksum optional for UDP kmemcpy(pkt + 8, data, len); return...
-- `net_dns_resolve` (function) `net/net.c:300` `static int net_dns_resolve(const char *host, unsigned char ip_out[4])` -- rtype = net_get16(data + pos); rdlen = net_get16(data + pos + 8); pos += 10; if (pos + rdlen > len) return; if...
-- `net_icmp_rx` (function) `net/net.c:382` `static void net_icmp_rx(const unsigned char *ip, unsigned len)`
-- `net_ping` (function) `net/net.c:411` `static int net_ping(const unsigned char ip[4])`
-- `net_fd_unix` (function) `net/net.c:514` `static int net_fd_unix(long fd);`
-- `net_sock_alloc` (function) `net/net.c:523` `static struct net_tcp_sock *net_sock_alloc(void)`
-- `net_sock_index` (function) `net/net.c:538` `static int net_sock_index(const struct net_tcp_sock *s)`
-- `net_tcp_checksum` (function) `net/net.c:547` `static unsigned short net_tcp_checksum(const unsigned char *src, const unsigned char *dst,
-      ...` -- } } return 0; } static int net_sock_index(const struct net_tcp_sock *s) { int i; if (!net_sockets) return -1; for (i...
-- `net_udp_checksum_ok` (function) `net/net.c:563` `static int net_udp_checksum_ok(const unsigned char *src, const unsigned char *dst,
-              ...` -- const unsigned char *seg, unsigned len) { unsigned char buf[NET_TX_MAX + 12]; unsigned total = 12 + len...
-- `net_tcp_window` (function) `net/net.c:580` `static unsigned net_tcp_window(const struct net_tcp_sock *s)` -- unsigned total = 12 + len; unsigned short csum = net_get16(udp + 6); if (csum == 0) return 1; kmemcpy(buf, src, 4)...
-- `net_tcp_xmit` (function) `net/net.c:584` `static int net_tcp_xmit(struct net_tcp_sock *s, unsigned flags,
-                        const uns...`
-- `net_tcp_consumed` (function) `net/net.c:621` `static void net_tcp_consumed(struct net_tcp_sock *s, unsigned n)` -- Docstring: Drop n bytes the program has read.
-- `net_tcp_rx` (function) `net/net.c:628` `static void net_tcp_rx(const unsigned char *ip, unsigned len)`
-- `net_tcp_passive_open` (function) `net/net.c:761` `static int net_tcp_passive_open(struct net_tcp_sock *ls,
-        const unsigned char peer[4], uns...` -- Passive open: park a SYN_RCVD child on a LISTEN socket and answer SYN-ACK.
-- `net_tcp_connect_into` (function) `net/net.c:785` `static int net_tcp_connect_into(struct net_tcp_sock *s, const unsigned char ip[4],
-              ...` -- kmemcpy(c->dip, peer, 4); c->dport = pport; c->sport = lport; c->seq = net_tcp_seq; net_tcp_seq += 0x1000...
-- `net_tcp_send` (function) `net/net.c:812` `static int net_tcp_send(struct net_tcp_sock *s, const char *buf, int len)` -- unsigned long retry = net_time_ms() + NET_RETRY_MS; while (net_time_ms() < retry && s->state == NET_TCP_SYN_SENT)...
-- `net_tcp_recv` (function) `net/net.c:838` `static int net_tcp_recv(struct net_tcp_sock *s, char *buf, int len)` -- net_time_ms() < deadline) { unsigned long retry = net_time_ms() + NET_RETRY_MS; while (net_time_ms() < retry &&...
-- `net_tcp_close` (function) `net/net.c:874` `static void net_tcp_close(struct net_tcp_sock *s)`
-- `net_rx_handle_frame` (function) `net/net.c:894` `void net_rx_handle_frame(const unsigned char *frame, unsigned len)`
-- `net_open` (function) `net/net.c:965` `int net_open(void)`
-- `net_connect` (function) `net/net.c:971` `int net_connect(const char *host, unsigned short port)`
-- `net_send` (function) `net/net.c:980` `int net_send(int fd, const char *buf, int len)`
-- `net_recv` (function) `net/net.c:985` `int net_recv(int fd, char *buf, int len)`
-- `net_recv_timeout` (function) `net/net.c:990` `int net_recv_timeout(int fd, char *buf, int len, unsigned long timeout_ms)`
-- `net_close` (function) `net/net.c:995` `void net_close(int fd)`
-- `net_listen` (function) `net/net.c:1006` `int net_listen(unsigned short port)` -- Docstring: Allocate a socket bound to a local port and listening. * Returns the socket index, or -1 when the table...
-- `net_accept_nb` (function) `net/net.c:1021` `int net_accept_nb(int fd)` -- Docstring: Take a pending child off a LISTEN socket without waiting.
-- `polling` (function) `net/net.c:1038` `* without polling (the peer's ACK arrives through the driver poll). */
-int net_accept(int fd, uns...`
-- `net_sock_state` (function) `net/net.c:1055` `int net_sock_state(int fd)` -- Docstring: Socket state for diagnostics (the `net` builtin and the * httpd selftest). -1 on a wild fd.
-- `net_fd_udp` (function) `net/net.c:1178` `static int net_fd_udp(long fd)`
-- `net_sys_is_socket` (function) `net/net.c:1184` `int net_sys_is_socket(long fd)`
-- `net_udp_alloc` (function) `net/net.c:1188` `static struct net_udp_sock *net_udp_alloc(void)`
-- `net_udp_ephemeral` (function) `net/net.c:1202` `static unsigned short net_udp_ephemeral(void)` -- static struct net_udp_sock *net_udp_alloc(void) { int i; if (!net_udp_sockets) return 0; for (i = 0; i <...
-- `net_udp_deliver` (function) `net/net.c:1218` `static int net_udp_deliver(const unsigned char sip[4], unsigned short sport,
-                    ...` -- Queue a received datagram on the user socket bound to dport (and, when connected, from that peer only).
-- `net_put_sockaddr` (function) `net/net.c:1240` `static void net_put_sockaddr(unsigned char *sa, const unsigned char ip[4], unsigned short port)`
-- `net_store_sockaddr` (function) `net/net.c:1250` `static long net_store_sockaddr(long addr, long lenp, const unsigned char ip[4],
-                 ...` -- Store a sockaddr_in at a user address with a user socklen_t length * pointer, truncating like Linux and reporting...
-- `net_load_sockaddr` (function) `net/net.c:1267` `static long net_load_sockaddr(long addr, long len, unsigned char ip[4], unsigned short *port)` -- int len; if (!addr || !lenp) return 0; if (!user_range_ok((unsigned long)lenp, sizeof(int))) return -LNX_EFAULT; len...
-- `net_sys_socket` (function) `net/net.c:1304` `long net_sys_socket(long a1, long a2, long a3)`
-- `net_sys_connect` (function) `net/net.c:1331` `long net_sys_connect(long fd, long sockaddr, long addrlen)`
-- `net_sys_bind` (function) `net/net.c:1379` `long net_sys_bind(long fd, long sockaddr, long addrlen)`
-- `net_sys_listen` (function) `net/net.c:1401` `long net_sys_listen(long fd, long backlog)`
-- `net_sys_accept` (function) `net/net.c:1412` `long net_sys_accept(long fd, long sockaddr, long addrlen)`
-- `net_send_bytes` (function) `net/net.c:1430` `static long net_send_bytes(long fd, const unsigned char *buf, long len,
-                         ...` -- Send len validated bytes: a stream sends synchronously (stop-and-wait), * a datagram goes out as one UDP datagram to...
-- `net_sys_sendto` (function) `net/net.c:1458` `long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen)`
-- `net_sys_recvfrom` (function) `net/net.c:1474` `long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen)`
-- `net_gather_msg` (function) `net/net.c:1537` `static long net_gather_msg(long msg, unsigned char *kbuf, long cap)` -- long rc = net_store_sockaddr(from, fromlen, s->dip, s->dport); if (rc) return rc; } return (long)take; } if...
-- `net_sys_sendmsg` (function) `net/net.c:1557` `long net_sys_sendmsg(long fd, long msg, long flags)`
-- `net_sys_sendmmsg` (function) `net/net.c:1585` `long net_sys_sendmmsg(long fd, long vec, long vlen, long flags)` -- sendmmsg (307): glibc's resolver sends its A and AAAA queries together and treats ENOSYS as a failed lookup.
-- `net_sys_shutdown` (function) `net/net.c:1601` `long net_sys_shutdown(long fd, long how)`
-- `net_sys_close` (function) `net/net.c:1611` `long net_sys_close(long fd)`
-- `net_sys_setsockopt` (function) `net/net.c:1623` `long net_sys_setsockopt(long fd, long level, long name, long val, long len)`
-- `net_sys_getsockopt` (function) `net/net.c:1658` `long net_sys_getsockopt(long fd, long level, long name, long val, long lenp)`
-- `net_sys_getsockname` (function) `net/net.c:1705` `long net_sys_getsockname(long fd, long addr, long lenp)`
-- `net_sys_getpeername` (function) `net/net.c:1714` `long net_sys_getpeername(long fd, long addr, long lenp)`
-- `net_sys_fcntl` (function) `net/net.c:1732` `long net_sys_fcntl(long fd, long cmd, long arg)` -- fcntl on a socket: O_NONBLOCK through F_GETFL/F_SETFL, FD_CLOEXEC recorded through F_GETFD/F_SETFD (sockets live in...
-- `net_sys_ioctl` (function) `net/net.c:1764` `long net_sys_ioctl(long fd, long req, long arg)` -- ioctl on a socket: FIONREAD answers the bytes a read would return now (a stream's buffered bytes, the size of a...
-- `net_socket_revents` (function) `net/net.c:1798` `static unsigned short net_socket_revents(long fd)` -- return 0; } } else { return -LNX_EBADF; } switch (req) { case LNX_FIONBIO: *nb = *(const int *)arg != 0; return 0...
-- `net_sys_is_unix` (function) `net/net.c:1831` `int net_sys_is_unix(long fd)`
-- `net_unix_of` (function) `net/net.c:1836` `static struct net_unix_pair *net_unix_of(long fd)` -- /** Docstring: 1 when fd names a live end of an anonymous socket pair. static int net_fd_unix(long fd) { if...
-- `net_unix_end` (function) `net/net.c:1842` `static int net_unix_end(long fd)` -- .open_end[(fd - NET_UNIX_FD_BASE) & 1]; } int net_sys_is_unix(long fd) { return net_fd_unix(fd); } /** Docstring...
-- `net_sys_unix_socketpair` (function) `net/net.c:1846` `long net_sys_unix_socketpair(long family, long type, long protocol, long sv)`
-- `net_unix_take` (function) `net/net.c:1893` `static unsigned net_unix_take(pipe_ring_t *r, unsigned char *dst,
-                              u...` -- Docstring: Copy up to take bytes out of ring r into dst, restoring the ring afterwards when consume is 0 (MSG_PEEK).
-- `net_sys_unix_recv` (function) `net/net.c:1902` `long net_sys_unix_recv(long fd, long buf, long len, long flags)`
-- `net_sys_unix_send` (function) `net/net.c:1937` `long net_sys_unix_send(long fd, long buf, long len, long flags)`
-- `net_sys_unix_revents` (function) `net/net.c:1976` `int net_sys_unix_revents(long fd)`
-- `net_unix_close` (function) `net/net.c:1992` `static long net_unix_close(long fd)` -- Docstring: Release one end: the peer sees EOF on its read side and * EPIPE on its write side; the last end frees the...
-- `net_sys_unix_fcntl` (function) `net/net.c:2010` `long net_sys_unix_fcntl(long fd, long cmd, long arg)`
-- `net_sys_unix_ioctl` (function) `net/net.c:2024` `long net_sys_unix_ioctl(long fd, long req, long arg)`
-- `net_sys_poll` (function) `net/net.c:2044` `long net_sys_poll(long fds, long nfds, long timeout_ms)`
-- `net_sys_dns` (function) `net/net.c:2086` `long net_sys_dns(long host)` -- MiniOS syscall 200: resolve a hostname, returned as a network-order * 32-bit address (like inet_addr), or -1 on failure.
-- `net_parse_ip` (function) `net/net.c:2097` `static int net_parse_ip(const char *text, unsigned char ip[4])`
-- `net_cmd_status` (function) `net/net.c:2122` `void net_cmd_status(void)`
-- `net_get_addrs` (function) `net/net.c:2148` `void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4])` -- const unsigned char *dns = net_config_dns(); int bits = 0; unsigned int mask; for (mask = net_get32(c->mask); mask...
-- `net_cmd_ping` (function) `net/net.c:2154` `void net_cmd_ping(const char *ip_text)`
-- `net_cmd_dns` (function) `net/net.c:2165` `void net_cmd_dns(const char *host)`
-- `net_register_symbols` (function) `net/net.c:2178` `void net_register_symbols(void)`
-- `net_init` (function) `net/net.c:2186` `void net_init(void)`
+## kernel/vga_fb.c
+Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/avatar_data.h`, `headers/desktop_icons.h`, `headers/desktop_shortcuts.h`, `headers/drivers/bochs_vbe.h`, `headers/drivers/kbd.h`, `headers/kernel/vga_cursor.h`, `headers/sched.h`, `headers/settings.h`, `headers/settings_model.h`, `headers/startmenu.h`, `headers/ui_font.h`, `headers/vga_fb.h`, `headers/vga_fx.h`, `headers/wm_blur.h`, `headers/wm_chrome.h`, `headers/wm_dock.h`, `headers/wm_events.h`, `headers/wm_focus.h`, `headers/wm_geom.h`, `headers/wm_gfxview.h`, `headers/wm_jelly.h`, `headers/wm_layout.h`, `headers/wm_notify.h`, `headers/wm_render.h`, `headers/wm_tiling.h`, `headers/wm_window.h`, `progs/font_ext.h`, `progs/utf8.h`
+- `wm_geom_cfg` (function) `kernel/vga_fb.c:67` `static wm_geom_config_t wm_geom_cfg(void)` -- Docstring: Height of a terminal row, also the vertical step of terminal * windows: TERM_FONT_H for the large font...
+- `wm_event_cfg` (function) `kernel/vga_fb.c:78` `static wm_event_config_t wm_event_cfg(void)` -- static int term_ch = TERM_FONT_H; /** Docstring: Geometry config derived once from the font layout. static...
+- `wm_drag_reset` (function) `kernel/vga_fb.c:87` `static void wm_drag_reset(void)` -- cfg.title_h = TITLE_H; return cfg; } /** Docstring: Event config for the PS/2 mouse button mask. static...
+- `fb_user_bytes` (function) `kernel/vga_fb.c:110` `unsigned long fb_user_bytes(void)`
+- `vga_fb_set_resolution` (function) `kernel/vga_fb.c:114` `int vga_fb_set_resolution(int w, int h)`
+- `vga_fb_clamp_mode` (function) `kernel/vga_fb.c:126` `void vga_fb_clamp_mode(void)`
+- `vga_fb_boot_config` (function) `kernel/vga_fb.c:134` `void vga_fb_boot_config(void)`
+- `fb_bytes_per_pixel` (function) `kernel/vga_fb.c:163` `int fb_bytes_per_pixel(void)`
+- `compositions` (function) `kernel/vga_fb.c:179` `* compositions (an ISR tick composing inside a syscall composition) draw * into the same shadow and leave the...`
+- `fb_copy_bytes` (function) `kernel/vga_fb.c:197` `static void fb_copy_bytes(volatile void *dst, const volatile void *src, unsigned long n)` -- Docstring: Bulk copy through the string engine: quadwords first (rep movsq, an eighth of the iterations, which is...
+- `fb_fill_u32` (function) `kernel/vga_fb.c:204` `static void fb_fill_u32(volatile void *dst, unsigned int v, unsigned long n)` -- Docstring: Fill n 32-bit words with one value: pairs as quadwords * (rep stosq), then the odd word.
+- `fb_frame_bytes` (function) `kernel/vga_fb.c:213` `static unsigned long fb_frame_bytes(void)` -- Docstring: Fill n 32-bit words with one value: pairs as quadwords * (rep stosq), then the odd word. static void...
+- `fb_shadow_ready` (function) `kernel/vga_fb.c:219` `static int fb_shadow_ready(void)` -- { unsigned long pat = ((unsigned long)v << 32) | (unsigned long)v; void *d = arch_fill_quads((void *)dst, pat, n >>...
+- `fb_present_shadow` (function) `kernel/vga_fb.c:243` `static void fb_present_shadow(void)` -- Docstring: Copy the whole shadow onto the visible framebuffer; an * armed wobble band is presented through its mesh...
+- `fb_compose_begin` (function) `kernel/vga_fb.c:257` `static int fb_compose_begin(void)` -- Docstring: Enter a composition.
+- `fb_compose_end` (function) `kernel/vga_fb.c:270` `static void fb_compose_end(int owner)` -- entry that must not present. static int fb_compose_begin(void) { if (fb_compose_depth++ > 0) { return 0; } if...
+- `lg_get` (function) `kernel/vga_fb.c:345` `static const char *lg_get(int i)` -- Docstring: Completed-logical-lines ring, heap-owned since the .bss diet (256 x TERM_MAX_COLS).
+- `lg_push` (function) `kernel/vga_fb.c:352` `static void lg_push(const char *line, int len)` -- Append a completed logical line to the ring.
+- `lg_alloc` (function) `kernel/vga_fb.c:373` `static void lg_alloc(void)`
+- `vga_fb_term_ring_init` (function) `kernel/vga_fb.c:389` `void vga_fb_term_ring_init(void)` -- Docstring: Create the terminal history ring.
+- `vga_fb_term_feed` (function) `kernel/vga_fb.c:397` `void vga_fb_term_feed(const char *line, int len)` -- Docstring: Feed one completed console line into the terminal history.
+- `line_nrows` (function) `kernel/vga_fb.c:404` `static int line_nrows(int len)` -- Docstring: Feed one completed console line into the terminal history.
+- `act_nrows` (function) `kernel/vga_fb.c:411` `static int act_nrows(void)`
+- `total_rows` (function) `kernel/vga_fb.c:414` `static int total_rows(void)` -- lg_push(line, len); } /* Display rows a logical line of `len` characters occupies at term_cols. static int...
+- `disp_clamp` (function) `kernel/vga_fb.c:422` `static void disp_clamp(void)` -- return n; } static int act_nrows(void) { return line_nrows(act_len); } /* Total display rows of the whole history...
+- `line_at` (function) `kernel/vga_fb.c:440` `static const char *line_at(int abs, int *off)` -- Locate the logical line contributing the display row `abs`, and set *off to the character offset where that display...
+- `fx_plan_burn` (function) `kernel/vga_fb.c:527` `static void fx_plan_burn(int x, int y, int w, int h)`
+- `fx_plan_genie` (function) `kernel/vga_fb.c:533` `static void fx_plan_genie(int x, int y, int w, int h, int tx, int ty, int reverse)`
+- `first` (function) `kernel/vga_fb.c:545` `* screen ever showing it whole first (the old flash-then-melt). */
+static unsigned int *fx_start_...`
+- `flag` (function) `kernel/vga_fb.c:640` `* is the minimized flag (the program keeps running, nothing composites);`
+- `letterbox` (function) `kernel/vga_fb.c:644` `* present to repaint chrome plus letterbox (after a desktop redraw or a * view change);`
+- `gfx_view_cfg` (function) `kernel/vga_fb.c:679` `static wm_gfxview_config_t gfx_view_cfg(void)` -- Handshake between the present path and the desktop tick, the two painters of the graphics-mode pointer.
+- `gfx_covers_screen` (function) `kernel/vga_fb.c:688` `static int gfx_covers_screen(void)` -- Docstring: 1 while a visible fullscreen graphics window owns every * pixel: the terminals, taskbar and dock must not...
+- `gfx_src_bpp` (function) `kernel/vga_fb.c:694` `static unsigned long gfx_src_bpp(int kind)` -- Docstring: 1 while a visible fullscreen graphics window owns every * pixel: the terminals, taskbar and dock must not...
+- `gfx_keep_bytes` (function) `kernel/vga_fb.c:702` `static unsigned long gfx_keep_bytes(void)` -- Docstring: Size of the persistent layer: the largest source any app can * present, the RGB Nuklear buffer or the...
+- `vga_fb_xrgb_want` (function) `kernel/vga_fb.c:708` `unsigned long vga_fb_xrgb_want(void)`
+- `gfx_keep_save` (function) `kernel/vga_fb.c:714` `static void gfx_keep_save(const volatile uint8_t *src, int kind, int sw, int sh)` -- Docstring: Size of the persistent layer: the largest source any app can * present, the RGB Nuklear buffer or the...
+- `vga_fb_set_gfx_program` (function) `kernel/vga_fb.c:740` `void vga_fb_set_gfx_program(const char *name)`
+- `shcmd_base` (function) `kernel/vga_fb.c:759` `static void shcmd_base(const char *cmd, char *out, unsigned long cap)` -- Basename of a shortcut command's program: first token after an optional `run`, then past the last '/'. "run...
+- `ci_eq` (function) `kernel/vga_fb.c:776` `static int ci_eq(const char *a, const char *b)`
+- `gfx_prog_icon` (function) `kernel/vga_fb.c:789` `static const uint8_t *gfx_prog_icon(void)` -- Icon of the running program via the shortcuts config: whoever composited * last, resolved through its launch command.
+- `vga_fb_set_gfx_mode` (function) `kernel/vga_fb.c:802` `void vga_fb_set_gfx_mode(int on)`
+- `gfx_view_for` (function) `kernel/vga_fb.c:860` `static int gfx_view_for(int sw, int sh, wm_gfxview_t *v)` -- Docstring: Compute the view for a sw x sh source under the current mode.
+- `gfx_view_publish` (function) `kernel/vga_fb.c:872` `static void gfx_view_publish(const wm_gfxview_t *v)` -- mode.
+- `gfx_float_frame` (function) `kernel/vga_fb.c:886` `static int gfx_float_frame(wm_gfxview_rect_t *out)` -- Docstring: Floating-mode frame of the current source, used by the * snap and drag math, which move the native...
+- `vga_fb_gfx_origin` (function) `kernel/vga_fb.c:902` `void vga_fb_gfx_origin(int *x, int *y)` -- Docstring: Content origin of the graphics window (the point an app * subtracts from SYS_MOUSE coordinates), for the...
+- `coordinates` (function) `kernel/vga_fb.c:916` `* windows keep the exact historical coordinates (including outside the * window);`
+- `vga_fb_gfx_map_mouse` (function) `kernel/vga_fb.c:919` `void vga_fb_gfx_map_mouse(int *x, int *y)` -- Docstring: Map a desktop pointer into the graphics app's back-buffer space when its view is scaled.
+- `vga_fb_gfx_cursor_erase` (function) `kernel/vga_fb.c:934` `static void vga_fb_gfx_cursor_erase(void)` -- Restore the last composite's pointer before the new frame covers it.
+- `vga_fb_gfx_cursor_draw` (function) `kernel/vga_fb.c:944` `static void vga_fb_gfx_cursor_draw(void)` -- Clamp the mouse into the framebuffer (the idle loop that normally clamps never runs in graphics mode) and draw the...
+- `gfx_transition` (function) `kernel/vga_fb.c:1114` `static void gfx_transition(const wm_gfxview_rect_t *from, int from_titled);`
+- `wm_focus_cursor_sync` (function) `kernel/vga_fb.c:1139` `static void wm_focus_cursor_sync(const wm_notify_event_t *e)` -- char eline[WM_ELINE_SZ]; int epos, has_line; int prompted; } termwin_t; static termwin_t twins[WM_MAX_TERMS]; static...
+- `wm_emit_focus_moved` (function) `kernel/vga_fb.c:1146` `static void wm_emit_focus_moved(int before, int source)` -- static int wm_term; static int wm_inited; /** Docstring: Single focus event bus owned by the desktop. static...
+- `vga_fb_focus_event` (function) `kernel/vga_fb.c:1158` `const wm_notify_event_t *vga_fb_focus_event(void)` -- /** Docstring: Emit one focus event when the id actually moved. static void wm_emit_focus_moved(int before, int...
+- `vga_fb_focus_report` (function) `kernel/vga_fb.c:1164` `void vga_fb_focus_report(int before, int source)` -- e.type = WM_NOTIFY_FOCUS; e.old_focus = before; e.new_focus = wm_focus; e.source = source; wm_notify_emit(&wm_bus...
+- `tw_park` (function) `kernel/vga_fb.c:1173` `static void tw_park(int i)`
+- `tw_unpark` (function) `kernel/vga_fb.c:1204` `static void tw_unpark(int i)`
+- `wm_init_once` (function) `kernel/vga_fb.c:1239` `static void wm_init_once(void)`
+- `tw_select` (function) `kernel/vga_fb.c:1264` `static void tw_select(int i)` -- twins[k].has_line = 0; twins[k].eline[0] = '\0'; twins[k].epos = 0; twins[k].prompted = 0; } twins[0].lg = lg; if...
+- `vga_fb_focus_get` (function) `kernel/vga_fb.c:1276` `int vga_fb_focus_get(void)`
+- `vga_fb_nterms_get` (function) `kernel/vga_fb.c:1277` `int vga_fb_nterms_get(void)`
+- `wm_snapshot_state` (function) `kernel/vga_fb.c:1280` `static void wm_snapshot_state(wm_focus_state_t *st)` -- if (!twins[i].present) return; if (shell_readline_active()) shell_focus_park(); tw_park(wm_term); wm_focus = i...
+- `vga_fb_focus_next` (function) `kernel/vga_fb.c:1293` `void vga_fb_focus_next(void)` -- /** Docstring: Single snapshot of every window for focus decisions. static void wm_snapshot_state(wm_focus_state_t...
+- `app` (function) `kernel/vga_fb.c:1334` `* a gfx child spawned from another gfx app (file -> vedit) keeps the * terminal focused, so its keys and wheel keep...`
+- `wm_gfx_focus_sync` (function) `kernel/vga_fb.c:1339` `static void wm_gfx_focus_sync(int on)` -- Docstring: Route WM focus with the graphics mode switch.
+- `vga_fb_focus_id` (function) `kernel/vga_fb.c:1358` `int vga_fb_focus_id(int id)` -- tw_park(wm_term); wm_focus = WM_FOCUS_GFX; kbd_raw_flush(); wm_emit_focus_moved(before, WM_FOCUS_SRC_MODE); } } else...
+- `vga_fb_boot_history_to_active` (function) `kernel/vga_fb.c:1393` `static void vga_fb_boot_history_to_active(void)` -- Docstring: Copy the boot-time history into the terminal that owns the screen after the desktop comes up.
+- `content` (function) `kernel/vga_fb.c:1408` `* windows would share content (same prompt/output on both) and a park
+ * would alias src == dst. ...`
+- `vga_fb_layout_set` (function) `kernel/vga_fb.c:1498` `int vga_fb_layout_set(int mode)` -- twins[1].lg = 0; twins[1].present = 0; twins[1].has_line = 0; twins[1].eline[0] = '\0'; twins[1].epos = 0...
+- `vga_fb_layout_cycle` (function) `kernel/vga_fb.c:1509` `void vga_fb_layout_cycle(void)` -- /** Docstring: Tile terminals through the tiling contract, graphics right. /** Docstring: Set active layout mode...
+- `vga_fb_layout_get` (function) `kernel/vga_fb.c:1525` `int vga_fb_layout_get(void)` -- if (wm_layout_mode == WM_LAYOUT_TILE) { wm_layout_mode = WM_LAYOUT_BSP; } else if (wm_layout_mode == WM_LAYOUT_BSP)...
+- `vga_fb_layout_name` (function) `kernel/vga_fb.c:1531` `const char *vga_fb_layout_name(void)` -- } else { wm_layout_mode = WM_LAYOUT_TILE; } wm_last_n = -1; vga_fb_tile_all(); } /** Docstring: Active layout mode...
+- `alone` (function) `kernel/vga_fb.c:1543` `* window alone (an unfocused graphics window minimizes to the taskbar,
+ * exactly like the hidden...`
+- `vga_fb_list_windows` (function) `kernel/vga_fb.c:1673` `void vga_fb_list_windows(void)`
+- `vga_fb_act_empty` (function) `kernel/vga_fb.c:1731` `int vga_fb_act_empty(void)` -- vn ? vn : "floating", gfx_view_valid ? gfx_view.content.x : gfx_win_x, gfx_view_valid ? gfx_view.content.y...
+- `vga_fb_note_prompt` (function) `kernel/vga_fb.c:1735` `void vga_fb_note_prompt(void)` -- The shell loop calls note after printing a prompt (it is live in the * focused window) and clear once the line is...
+- `vga_fb_clear_prompt` (function) `kernel/vga_fb.c:1740` `void vga_fb_clear_prompt(void)`
+- `vga_fb_prompted` (function) `kernel/vga_fb.c:1745` `int vga_fb_prompted(void)`
+- `vga_fb_prompt_live` (function) `kernel/vga_fb.c:1754` `int vga_fb_prompt_live(void)` -- 1 when the active line is empty or holds exactly a fresh prompt, so printing another one would stack duplicate...
+- `vga_fb_park_line` (function) `kernel/vga_fb.c:1761` `void vga_fb_park_line(const char *b, int p)` -- 1 when the active line is empty or holds exactly a fresh prompt, so printing another one would stack duplicate...
+- `vga_fb_unpark_line` (function) `kernel/vga_fb.c:1776` `int vga_fb_unpark_line(char *b, int *p)` -- A fresh prompt parks empty: record no line, so `wm list` does not * claim a half-typed command that never existed....
+- `tw_hit` (function) `kernel/vga_fb.c:1791` `static int tw_hit(int i, int mx, int my)` -- termwin_t *t; int k; wm_init_once(); if (wm_focus < 0 || wm_focus >= WM_MAX_TERMS) return 0; t = &twins[wm_focus]...
+- `vga_fb_set_gfx_palette` (function) `kernel/vga_fb.c:1897` `void vga_fb_set_gfx_palette(const unsigned char *pal)`
+- `fb_pack_idx` (function) `kernel/vga_fb.c:1911` `static unsigned long fb_pack_idx(unsigned idx)` -- --- True-color pixel layer ---- VBE true-color framebuffers store pixels natively as B,G,R(,X) bytes, so the DAC is...
+- `fb_write_packed` (function) `kernel/vga_fb.c:1927` `void fb_write_packed(int x, int y, unsigned long rgb)`
+- `fb_read_packed` (function) `kernel/vga_fb.c:1947` `unsigned long fb_read_packed(int x, int y)`
+- `vga_fb_read_rgb` (function) `kernel/vga_fb.c:1971` `unsigned long vga_fb_read_rgb(int x, int y)`
+- `fb_write_row_packed` (function) `kernel/vga_fb.c:1976` `void fb_write_row_packed(int x, int y, const unsigned int *src, int n)` -- Docstring: Write n packed pixels (0x00RRGGBB, or raw indices in 8-bit mode) to row y from column x, clipped once.
+- `fb_read_row_packed` (function) `kernel/vga_fb.c:2006` `void fb_read_row_packed(int x, int y, unsigned int *dst, int n)` -- Docstring: Read n packed pixels of row y from column x into dst, * clipped once; pixels outside the screen read as 0.
+- `fb_fill_run` (function) `kernel/vga_fb.c:2028` `static void fb_fill_run(int x, int y, int n, unsigned long px)` -- int xx = x + i; if (xx < 0 || xx >= fb_width) continue; if (fb_bpp == 32) { dst[i] = *(volatile unsigned int *)(p +...
+- `wall_level` (function) `kernel/vga_fb.c:2054` `static int wall_level(int v)` -- for (i = 0; i < n; i++) { q[0] = (uint8_t)(px & 0xFF); q[1] = (uint8_t)((px >> 8) & 0xFF); q[2] = (uint8_t)((px >>...
+- `vga_fb_set_palette` (function) `kernel/vga_fb.c:2068` `static void vga_fb_set_palette(void)`
+- `fb_glyph` (function) `kernel/vga_fb.c:2088` `static const uint8_t *fb_glyph(unsigned char c)` -- Resolve one byte to its 8-row glyph: ASCII through font8x8, anything else as a blank.
+- `fb_glyph_cp` (function) `kernel/vga_fb.c:2102` `static const uint8_t *fb_glyph_cp(unsigned long cp)` -- Docstring: Resolve one code point to its 8-row glyph: ASCII and the Latin-1 set through fb_glyph, the shared...
+- `vga_fb_glyph` (function) `kernel/vga_fb.c:2111` `const unsigned char *vga_fb_glyph(unsigned long cp)`
+- `vga_fb_pixel` (function) `kernel/vga_fb.c:2114` `void vga_fb_pixel(int x, int y, uint8_t color)` -- Latin-1 set through fb_glyph, the shared extended set first for anything * it carries, and '?' for an unknown code...
+- `vga_fb_clear` (function) `kernel/vga_fb.c:2124` `void vga_fb_clear(void)` -- const unsigned char *vga_fb_glyph(unsigned long cp) { return fb_glyph_cp(cp); } /* ---- Drawing primitives ---- void...
+- `vga_fb_rect` (function) `kernel/vga_fb.c:2134` `void vga_fb_rect(int x, int y, int w, int h, uint8_t color)` -- Docstring: Solid rectangle: the color resolves once, every row is one * clipped run fill instead of a per-pixel...
+- `vga_fb_pixel_rgb` (function) `kernel/vga_fb.c:2149` `void vga_fb_pixel_rgb(int x, int y, uint8_t r, uint8_t g, uint8_t b)` -- Direct RGB pixel: full color depth in true-color modes, best-effort quantization in 8-bit mode.
+- `vga_fb_rect_rgb` (function) `kernel/vga_fb.c:2158` `void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b)`
+- `vga_fb_cp` (function) `kernel/vga_fb.c:2168` `static void vga_fb_cp(int col, int row, unsigned long cp, uint8_t fg, uint8_t bg)` -- Docstring: Draw one code point at a terminal cell.
+- `vga_fb_char` (function) `kernel/vga_fb.c:2202` `void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg)`
+- `vga_fb_str` (function) `kernel/vga_fb.c:2208` `void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg)` -- Docstring: Draw a UTF-8 string a code point per cell, stopping at the * right edge.
+- `title_text` (function) `kernel/vga_fb.c:2235` `static void title_text(int x, int y, int w, const char *title)` -- --- Window controls ---- Three glyph buttons at the right end of a window's title bar: minimize (_), maximize...
+- `wm_draw_buttons` (function) `kernel/vga_fb.c:2242` `static void wm_draw_buttons(int px, int py, int win_w, uint8_t fg, uint8_t bg)` -- the composited graphics windows (DOOM/Nuklear), so hit-testing must work on * any titled window.
+- `chrome_blur_counts` (function) `kernel/vga_fb.c:2291` `void chrome_blur_counts(int *active, unsigned long *panels)` -- Docstring: Serial-observable frost proof for `wm state`: whether panels * are frosted right now and how many have...
+- `blur_reserve` (function) `kernel/vga_fb.c:2299` `static void blur_reserve(void)` -- Docstring: Reserve the frost scratch once.
+- `blur_usable` (function) `kernel/vga_fb.c:2317` `static int blur_usable(int w, int h)` -- return; px_cap = (unsigned long)fb_width * (unsigned long)fb_height; line_cap = wm_blur_line_len(fb_width...
+- `chrome_frost_buffer` (function) `kernel/vga_fb.c:2326` `static void chrome_frost_buffer(unsigned int *px, int w, int h)` -- Docstring: Frost a caller-owned w by h backdrop in place; untouched * when frost is unavailable.
+- `chrome_frost_begin` (function) `kernel/vga_fb.c:2339` `static const unsigned int *chrome_frost_begin(int x, int y, int w, int h)` -- Docstring: Frosted copy of the on-screen rect, w pixels per row, or null when frost is unavailable or the rect...
+- `chrome_frost_end` (function) `kernel/vga_fb.c:2357` `static void chrome_frost_end(const unsigned int *frost)` -- (unsigned long)w * (unsigned long)h > blur_px_cap) return 0; blur_busy = 1; for (r = 0; r < h; r++)...
+- `chrome_color` (function) `kernel/vga_fb.c:2372` `static unsigned long chrome_color(unsigned idx)` -- Docstring: Profile card geometry: padding, avatar ring width, margin * from the screen corner and the name column...
+- `chrome_title_strip` (function) `kernel/vga_fb.c:2412` `static int chrome_title_strip(int x, int y, int w, int focused)` -- Docstring: Gradient title strip for a window of width w.
+- `chrome_win_rect` (function) `kernel/vga_fb.c:2439` `static int chrome_win_rect(int id, int *x, int *y, int *w, int *h)` -- Docstring: Last composed rect of terminal window id; 0 when the window * was never composed or id is out of range.
+- `chrome_corner_origin` (function) `kernel/vga_fb.c:2451` `static void chrome_corner_origin(const chrome_win_t *c, int k, int *ox, int *oy)` -- Docstring: Last composed rect of terminal window id; 0 when the window * was never composed or id is out of range....
+- `chrome_wins_reset` (function) `kernel/vga_fb.c:2459` `static void chrome_wins_reset(void)` -- w = chrome_wins[id].w; h = chrome_wins[id].h; return 1; } /** Docstring: Outer pixel of corner k of a window rect....
+- `chrome_win_capture` (function) `kernel/vga_fb.c:2470` `static void chrome_win_capture(int idx, int x, int y, int w, int h)` -- Docstring: Save the pixels under the corners of window slot idx before * it paints.
+- `chrome_win_cut` (function) `kernel/vga_fb.c:2500` `static void chrome_win_cut(const chrome_win_t *c, int k)` -- Docstring: Cut corner k of a slot with the anti-aliased arc, blending the painted window pixel over the saved...
+- `chrome_win_live` (function) `kernel/vga_fb.c:2521` `static chrome_win_t *chrome_win_live(void)` -- Docstring: Slot whose window origin and width match the live terminal, * or null when the window was not captured by...
+- `chrome_win_recut_bottom` (function) `kernel/vga_fb.c:2536` `static void chrome_win_recut_bottom(int corner)` -- Docstring: Re-cut a bottom corner after its pixels were repainted by an incremental update: the last-row first cell...
+- `chrome_tint_capture` (function) `kernel/vga_fb.c:2550` `static void chrome_tint_capture(int idx, int x, int y, int w, int h)` -- Docstring: Build the tinted backdrop of window slot idx over its content rect, from what the composition has painted...
+- `chrome_tint_live` (function) `kernel/vga_fb.c:2583` `static const chrome_tint_t *chrome_tint_live(void)` -- Docstring: Tinted backdrop whose rect is exactly the live terminal's * content rect, or null when the last...
+- `chrome_term_fill` (function) `kernel/vga_fb.c:2597` `static int chrome_term_fill(void)` -- Docstring: Paint the live terminal's content rect from its tinted * backdrop.
+- `chrome_panel_coverage` (function) `kernel/vga_fb.c:2613` `static int chrome_panel_coverage(int xx, int yy, int x, int y, int w, int h)` -- Docstring: Coverage of pixel (xx,yy) of a w by h panel at (x,y) with all * four corners rounded by the chrome radius.
+- `chrome_glass` (function) `kernel/vga_fb.c:2627` `static void chrome_glass(int x, int y, int w, int h)` -- Docstring: Translucent rounded glass panel over whatever is already painted: the backdrop is frosted when the...
+- `chrome_disc` (function) `kernel/vga_fb.c:2665` `static void chrome_disc(int cx2, int cy2, int r2, unsigned long color, int alpha)` -- Docstring: Anti-aliased filled disc of radius r (in 1/2 pixel units * of the pixel centre) blended over the target...
+- `chrome_traffic_lights` (function) `kernel/vga_fb.c:2687` `static int chrome_traffic_lights(int bx, int by)` -- Docstring: macOS-style window buttons in the existing three 8x8 hit cells: minimize amber, maximize green, close red.
+- `chrome_glow` (function) `kernel/vga_fb.c:2703` `static void chrome_glow(int x, int y, int w, int h)` -- static const unsigned long lights[3] = { 0xFFBD2EUL, 0x27C93FUL, 0xFF5F56UL }; int i; if (fb_bpp == 8) return 0; for...
+- `chrome_profile_card` (function) `kernel/vga_fb.c:2724` `static void chrome_profile_card(void)`
+- `wm_buttons_hit` (function) `kernel/vga_fb.c:2754` `static int wm_buttons_hit(int mx, int my, int win_x, int win_y, int win_w)` -- for (j = 0; j < AVATAR_SIZE; j++) for (i = 0; i < AVATAR_SIZE; i++) { int cov = wm_chrome_disc_coverage(AVATAR_SIZE...
+- `wm_close_pending` (function) `kernel/vga_fb.c:2769` `int wm_close_pending(void)` -- Close request bridge: the syscall dispatcher polls this so a graphics * program's next syscall exits it on the...
+- `wm_clear_close` (function) `kernel/vga_fb.c:2770` `void wm_clear_close(void)`
+- `wm_gfx_mode_active` (function) `kernel/vga_fb.c:2771` `int wm_gfx_mode_active(void)`
+- `vga_fb_ps2_owner` (function) `kernel/vga_fb.c:2774` `int vga_fb_ps2_owner(int pid)` -- Close request bridge: the syscall dispatcher polls this so a graphics * program's next syscall exits it on the...
+- `taskbar` (function) `kernel/vga_fb.c:2803` `* minimize hides the app to the taskbar (it never closes it), maximize
+ * toggles true fullscreen...`
+- `directly` (function) `kernel/vga_fb.c:2851` `* RGB sources pack directly (quantized to the wallpaper cube in 8-bit). */
+static void gfx_scale_...`
+- `gfx_scale_row_xrgb` (function) `kernel/vga_fb.c:2909` `static void gfx_scale_row_xrgb(volatile uint8_t *row, const volatile unsigned *srow,
+            ...` -- Docstring: Convert one XRGB source row into the target.
+- `gfx_scale_blit` (function) `kernel/vga_fb.c:3010` `static void gfx_scale_blit(const volatile uint8_t *src, int kind, int sw, int sh,
+               ...` -- gfx_src_bpp(kind); if (kind == GFX_SRC_XRGB) gfx_scale_row_xrgb(row, (const volatile unsigned *)srow, sw, x1 - x0...
+- `gfx_letterbox` (function) `kernel/vga_fb.c:3018` `static void gfx_letterbox(const wm_gfxview_t *v)` -- Docstring: Clear the frame area the content does not cover (the * letterbox bars of a tiled or fullscreen view) to...
+- `gfx_title` (function) `kernel/vga_fb.c:3037` `static void gfx_title(const wm_gfxview_t *v)` -- int ah = v->frame.h - v->title_h; const wm_gfxview_rect_t *c = &v->content; if (aw <= 0 || ah <= 0) return; if (c->y...
+- `gfx_compose` (function) `kernel/vga_fb.c:3051` `static void gfx_compose(const volatile uint8_t *src, int kind, int sw, int sh,
+                  ...` -- Docstring: Compose one graphics frame at a view into the render target: * title, letterbox (when full is set) and...
+- `gfx_changed_rows` (function) `kernel/vga_fb.c:3080` `static void gfx_changed_rows(const volatile uint8_t *bb, int kind, int sw, int sh, int *r0, int *r1)` -- Docstring: Source rows [*r0, *r1) of a frame that differ from the kept * one; empty when the program presented the...
+- `gfx_present_damage` (function) `kernel/vga_fb.c:3103` `static int gfx_present_damage(const volatile uint8_t *bb, int kind, int sw, int sh, const wm_gfxv...` -- Docstring: Repaint only what changed, with the pointer missing for no longer than its own eight rows take: the rows...
+- `gfx_present` (function) `kernel/vga_fb.c:3197` `static void gfx_present(const volatile uint8_t *bb, int kind, int sw, int sh)` -- Docstring: Present under the pointer handshake: wait out a desktop tick that is moving the sprite, composite, then...
+- `gfx_cursor_follow_idle` (function) `kernel/vga_fb.c:3213` `static void gfx_cursor_follow_idle(void)` -- Docstring: Move the graphics-mode pointer from the desktop tick while the app is idle.
+- `vga_fb_blit_gfx_window` (function) `kernel/vga_fb.c:3226` `void vga_fb_blit_gfx_window(void)`
+- `vga_fb_blit_nk_window` (function) `kernel/vga_fb.c:3235` `void vga_fb_blit_nk_window(void)`
+- `vga_fb_blit_nk_rgb_window` (function) `kernel/vga_fb.c:3241` `void vga_fb_blit_nk_rgb_window(void)` -- Composite the Nuklear RGB back-buffer (NK_RGB_ADDR, NK_W x NK_H x 3 bytes) * through the same present path as the...
+- `vga_fb_blit_xrgb_window` (function) `kernel/vga_fb.c:3245` `int vga_fb_blit_xrgb_window(long w, long h)`
+- `vga_fb_gfx_area` (function) `kernel/vga_fb.c:3252` `void vga_fb_gfx_area(int *w, int *h)`
+- `term_recalc` (function) `kernel/vga_fb.c:3269` `static void term_recalc(void)`
+- `draw_title_win` (function) `kernel/vga_fb.c:3295` `static void draw_title_win(int idx, int focused)` -- Preserve the current window position, clamping it into range so a * drag or Ctrl+arrow move is not undone by the...
+- `taskbar_layout` (function) `kernel/vga_fb.c:3324` `static void taskbar_layout(void)`
+- `draw_speaker_icon` (function) `kernel/vga_fb.c:3365` `static void draw_speaker_icon(int x, int y, uint8_t color)` -- Running-app button after them: icon + title while a graphics program owns the display.
+- `taskbar_text` (function) `kernel/vga_fb.c:3375` `static void taskbar_text(int x, int max_w, const char *t, uint8_t col)` -- } } /* 8x8 speaker glyph: body on the left, two sound arcs to the right. static void draw_speaker_icon(int x, int y...
+- `taskbar_plate` (function) `kernel/vga_fb.c:3381` `static void taskbar_plate(int x, int w, int active)` -- vga_fb_rect(x + 2, y + 3, 2, 2, color); vga_fb_pixel(x + 4, y + 3, color); vga_fb_pixel(x + 5, y + 2, color)...
+- `taskbar_logo` (function) `kernel/vga_fb.c:3388` `static void taskbar_logo(int x, int y)` -- /** Docstring: Text vertically centred in the taskbar, in a palette colour. static void taskbar_text(int x, int...
+- `taskbar_app_icon` (function) `kernel/vga_fb.c:3396` `static void taskbar_app_icon(int x, int y, const uint8_t *px)` -- int y = fb_height - TASKBAR_H; vga_fb_rect(x, y + 2, w, TASKBAR_H - 4, active ?
+- `taskbar_render_buttons` (function) `kernel/vga_fb.c:3414` `static void taskbar_render_buttons(int y)` -- Docstring: Left side: start button, one button per terminal, the * running graphics program.
+- `taskbar_render` (function) `kernel/vga_fb.c:3437` `static void taskbar_render(void)`
+- `taskbar_tick` (function) `kernel/vga_fb.c:3463` `static void taskbar_tick(void)` -- Redraw the clock only when the wall-clock second changes.
+- `vga_fb_theme_name` (function) `kernel/vga_fb.c:3479` `int vga_fb_theme_name(char *dst, int cap)` -- Docstring: Active Nuklear theme name for the taskbar widget.
+- `vga_fb_theme_set` (function) `kernel/vga_fb.c:3497` `int vga_fb_theme_set(const char *name)`
+- `taskbar_theme_cycle` (function) `kernel/vga_fb.c:3519` `static void taskbar_theme_cycle(void)` -- Cycle the active theme to the next etc/themes/ entry (ramdisk).
+- `taskbar_handle_click` (function) `kernel/vga_fb.c:3551` `static void taskbar_handle_click(int mx, int my)` -- Click handling for the keyboard widget, the speaker icon and -/+ buttons, plus the start button and one button per...
+- `draw_scrollbar` (function) `kernel/vga_fb.c:3618` `static void draw_scrollbar(void)` -- return; } if (mx >= tb_minus_x && mx < tb_minus_x + TASKBAR_BTN_W) { v = pcspk_get_volume(); pcspk_set_volume(v >...
+- `render_blank_row` (function) `kernel/vga_fb.c:3654` `static void render_blank_row(int vrow)` -- Blank one viewport row: every cell is repainted with the terminal background. vga_fb_str with an empty string would...
+- `render_row` (function) `kernel/vga_fb.c:3664` `static void render_row(int vrow, int abs)` -- Render one display row at viewport row `vrow` for the absolute display row `abs`.
+- `term_under_gfx` (function) `kernel/vga_fb.c:3708` `static int term_under_gfx(void)` -- Docstring: 1 when a visible graphics window overlaps the live terminal.
+- `term_paint_begin` (function) `kernel/vga_fb.c:3729` `static int term_paint_begin(void)` -- Docstring: Open a terminal repaint.
+- `term_paint_end` (function) `kernel/vga_fb.c:3738` `static void term_paint_end(int state, int x, int y, int w, int h)` -- Docstring: Close a terminal repaint of one rect, which must have been * painted whole: the bands around the graphics...
+- `term_render` (function) `kernel/vga_fb.c:3761` `static void term_render(void)`
+- `term_render_paced` (function) `kernel/vga_fb.c:3780` `static void term_render_paced(void)` -- Docstring: Repaint after output that moved the text, or leave it for the * next flush when the last repaint is too...
+- `vga_fb_term_stale` (function) `kernel/vga_fb.c:3785` `int vga_fb_term_stale(int now)`
+- `vga_fb_term_flush` (function) `kernel/vga_fb.c:3789` `void vga_fb_term_flush(void)`
+- `buffer` (function) `kernel/vga_fb.c:3798` `* owns the buffer (indices reset, render reads an empty ring). */
+void term_clear(void)`
+- `term_render_active` (function) `kernel/vga_fb.c:3815` `static void term_render_active(void)` -- Repaint only the bottom region that a live edit touches: from the active line's first visible display row to the...
+- `line` (function) `kernel/vga_fb.c:3867` `* display stale bytes left over from a longer previous line (e.g. the prompt
+ * would show the ta...`
+- `escapes` (function) `kernel/vga_fb.c:3876` `* swallowing them here keeps the escapes (which the serial side needs)
+     * from printing as li...`
+- `vga_fb_puts_term` (function) `kernel/vga_fb.c:3933` `void vga_fb_puts_term(const char *s)`
+- `vga_fb_text_cursor` (function) `kernel/vga_fb.c:3939` `void vga_fb_text_cursor(int col)` -- Show the text cursor at character column `col` of the active line, or hide * it with a negative column.
+- `vga_fb_hide_text_cursor` (function) `kernel/vga_fb.c:3947` `void vga_fb_hide_text_cursor(void)` -- Show the text cursor at character column `col` of the active line, or hide * it with a negative column.
+- `jelly_cancel` (function) `kernel/vga_fb.c:4000` `static void jelly_cancel(void)` -- enum { JELLY_NONE = 0, JELLY_TERM = 1, JELLY_GFX = 2 }; static wm_jelly_config_t jelly_cfg =...
+- `jelly_begin` (function) `kernel/vga_fb.c:4009` `static void jelly_begin(int kind, int gx, int gy)` -- Docstring: Start wobbling the dragged window (kind, grab point inside * the window).
+- `jelly_rect` (function) `kernel/vga_fb.c:4021` `static int jelly_rect(int *x, int *y, int *w, int *h)` -- Docstring: Start wobbling the dragged window (kind, grab point inside * the window).
+- `jelly_kick` (function) `kernel/vga_fb.c:4044` `static void jelly_kick(int mx, int my)` -- return 1; } if (jelly_kind == JELLY_GFX && vga_fb_gfx_mode && !gfx_hidden && gfx_view_valid && gfx_view_mode !=...
+- `jelly_live` (function) `kernel/vga_fb.c:4053` `static int jelly_live(void)` -- } return 0; } /** Docstring: The pointer moved the window by (mx, my): shove the mesh. static void jelly_kick(int...
+- `jelly_arm` (function) `kernel/vga_fb.c:4061` `static void jelly_arm(void)` -- Docstring: Record the wobble band of a finished outermost composition so the present can warp it.
+- `jelly_shadow_px` (function) `kernel/vga_fb.c:4087` `static unsigned int jelly_shadow_px(int x, int y)` -- jelly_bx1 = jelly_rx + jelly_rw + reach; jelly_by0 = jelly_ry - reach; jelly_by1 = jelly_ry + jelly_rh + reach; if...
+- `jelly_put_row` (function) `kernel/vga_fb.c:4097` `static void jelly_put_row(int x, int y, const unsigned int *src, int n)` -- jelly_armed = 1; } /** Docstring: Packed pixel of the shadow at (x, y), 24 and 32-bit only. static unsigned int...
+- `jelly_warp_band` (function) `kernel/vga_fb.c:4119` `static void jelly_warp_band(void)` -- Docstring: Write the wobble band to the framebuffer: every pixel takes the shadow pixel the mesh displaces onto it...
+- `jelly_present` (function) `kernel/vga_fb.c:4152` `static void jelly_present(void)` -- Docstring: Present the shadow, warping the armed band.
+- `jelly_try_present` (function) `kernel/vga_fb.c:4176` `static int jelly_try_present(void)` -- Docstring: Present through the mesh when a band is armed; 1 when the * frame was presented here.
+- `jelly_advance` (function) `kernel/vga_fb.c:4187` `static void jelly_advance(void)` -- Docstring: Advance the spring at most once per desktop tick, in * JELLY_SUBSTEPS finer steps so the wobble stays...
+- `jelly_tick` (function) `kernel/vga_fb.c:4200` `static void jelly_tick(int held)` -- Docstring: Desktop-tick driver.
+- `vga_fb_draw_desktop` (function) `kernel/vga_fb.c:4223` `void vga_fb_draw_desktop(void)` -- Docstring: Repaint the desktop through the shared render plan.
+- `gfx_view_in_rect` (function) `kernel/vga_fb.c:4337` `static void gfx_view_in_rect(const wm_gfxview_rect_t *r, int titled, wm_gfxview_t *v)` -- Docstring: View of the persistent source inside an arbitrary frame, * titled when the frame is tall enough to carry...
+- `gfx_animate` (function) `kernel/vga_fb.c:4356` `static void gfx_animate(const wm_gfxview_rect_t *from, const wm_gfxview_rect_t *to,
+             ...` -- Docstring: Glide the persistent source frame from one rect to * another over the desktop, then settle with a plain...
+- `gfx_taskbar_rect` (function) `kernel/vga_fb.c:4406` `static void gfx_taskbar_rect(wm_gfxview_rect_t *r)` -- fb_tgt = fb_shadow; gfx_compose(gfx_keep, gfx_keep_kind, gfx_keep_sw, gfx_keep_sh, &v, 0); fb_tgt = 0...
+- `gfx_drop_focus` (function) `kernel/vga_fb.c:4443` `static void gfx_drop_focus(int source)` -- Docstring: Hand keyboard focus to the graphics window without a * redraw (callers repaint once afterwards). static...
+- `from` (function) `kernel/vga_fb.c:4454` `* leaving returns to the view it came from (floating or tiled). Returns
+ * 0 on success, -1 witho...`
+- `vga_fb_gfx_set_hidden` (function) `kernel/vga_fb.c:4488` `int vga_fb_gfx_set_hidden(int hide)` -- Docstring: Minimize (hide) or restore the graphics window.
+- `vga_fb_gfx_view_name` (function) `kernel/vga_fb.c:4538` `const char *vga_fb_gfx_view_name(void)` -- gfx_hidden = 0; gfx_take_focus(WM_FOCUS_SRC_TASKBAR); wm_last_n = -1; if (fx_old) { gfx_frame_dirty = 1...
+- `term_toggle_fullscreen` (function) `kernel/vga_fb.c:4550` `static void term_toggle_fullscreen(void)` -- /** Docstring: Graphics view state for `wm state`/`wm list`. const char *vga_fb_gfx_view_name(void) { const char *n...
+- `vga_fb_toggle_fullscreen` (function) `kernel/vga_fb.c:4562` `void vga_fb_toggle_fullscreen(void)` -- Docstring: Toggle fullscreen on the focused window: the graphics * window scales to the whole display, a terminal...
+- `term_toggle_minimize` (function) `kernel/vga_fb.c:4573` `static void term_toggle_minimize(void)` -- Minimize/restore the terminal window.
+- `vga_fb_toggle_minimize` (function) `kernel/vga_fb.c:4595` `void vga_fb_toggle_minimize(void)` -- fx_plan_genie(term_px_x, term_px_y, term_px_w + SCROLLBAR_W, term_px_h + TITLE_H, tx, ty, 0); fx_old =...
+- `vga_fb_is_minimized` (function) `kernel/vga_fb.c:4603` `int vga_fb_is_minimized(void)`
+- `vga_fb_is_fullscreen` (function) `kernel/vga_fb.c:4604` `int vga_fb_is_fullscreen(void)`
+- `gfx_snap` (function) `kernel/vga_fb.c:4609` `static void gfx_snap(int zone)` -- Snap the focused graphics window into a screen region (halves place it against that edge, quadrants into that...
+- `term_close_default` (function) `kernel/vga_fb.c:4642` `static void term_close_default(void)` -- Docstring: Terminal close button: restore the default geometry (the * shell cannot be closed).
+- `vga_fb_close_active` (function) `kernel/vga_fb.c:4658` `int vga_fb_close_active(void)` -- Close the focused window.
+- `vga_fb_move_terminal` (function) `kernel/vga_fb.c:4672` `void vga_fb_move_terminal(int dx, int dy)`
+- `term_max_cols` (function) `kernel/vga_fb.c:4717` `static int term_max_cols(void)` -- --- Tiling window operations (Alt = WM modifier) ---- Snap places the window in a screen half or quadrant and sizes...
+- `term_max_rows` (function) `kernel/vga_fb.c:4721` `static int term_max_rows(void)`
+- `term_finish_layout` (function) `kernel/vga_fb.c:4726` `static void term_finish_layout(void)`
+- `vga_fb_snap_window` (function) `kernel/vga_fb.c:4732` `void vga_fb_snap_window(int zone)`
+- `vga_fb_resize` (function) `kernel/vga_fb.c:4760` `void vga_fb_resize(int dcols, int drows)`
+- `vga_fb_reset_default` (function) `kernel/vga_fb.c:4780` `void vga_fb_reset_default(void)` -- int ncol = term_sz_cols + dcols; int nrow = term_sz_rows + drows; if (ncol < 1) ncol = 1; if (nrow < 1) nrow = 1; if...
+- `vga_fb_wallpaper_name` (function) `kernel/vga_fb.c:4839` `const char *vga_fb_wallpaper_name(void)`
+- `wallpaper_ensure` (function) `kernel/vga_fb.c:4841` `static void wallpaper_ensure(void)`
+- `wallpaper_usable` (function) `kernel/vga_fb.c:4895` `static int wallpaper_usable(void)` -- d[2] = px[0]; if (bpx == 4) d[3] = 0; } } } stbi_image_free(img); wall_native = cache; wall_cw = fb_width; wall_ch =...
+- `vga_fb_wallpaper_set` (function) `kernel/vga_fb.c:4900` `int vga_fb_wallpaper_set(const char *name)`
+- `wallpaper_draw` (function) `kernel/vga_fb.c:4920` `static void wallpaper_draw(void)`
+- `wallpaper_packed` (function) `kernel/vga_fb.c:4936` `static int wallpaper_packed(int x, int y, unsigned int *out)` -- Docstring: Packed 0x00RRGGBB wallpaper pixel at (x, y); 0 when the * cache is unusable, the coordinate is off screen...
+- `pipe_field` (function) `kernel/vga_fb.c:4958` `static const char *pipe_field(const char *line, int idx, char *buf, int buflen)` -- --- Desktop shortcut icons ---- Shortcuts are defined in etc/shortcuts on the ramdisk, one per line...
+- `icon_nearest` (function) `kernel/vga_fb.c:4976` `static int icon_nearest(int r, int g, int b)` -- Nearest entry in the 16-colour icon palette (squared RGB distance, * integer-only: at most 3*255*255 per entry, far...
+- `icon_embedded` (function) `kernel/vga_fb.c:4992` `static const uint8_t *icon_embedded(const char *name)` -- for (i = 0; i < ICON_PAL_SIZE; i++) { int dr = r - icon_pal[i][0]; int dg = g - icon_pal[i][1]; int db = b...
+- `icon_decode` (function) `kernel/vga_fb.c:5012` `static const uint8_t *icon_decode(const char *path)` -- Decode a shortcut's PNG to raw 32x32 RGBA pixels.
+- `vga_fb_icon` (function) `kernel/vga_fb.c:5046` `const unsigned char *vga_fb_icon(const char *path)` -- Expand an embedded index icon (desktop_icons.h, transparent 0) to RGBA through the icon palette, so fallback art...
+- `icon_embedded_rgba` (function) `kernel/vga_fb.c:5048` `static const uint8_t *icon_embedded_rgba(const uint8_t *idx)`
+- `dock_label_px` (function) `kernel/vga_fb.c:5076` `static int dock_label_px(const struct desktop_shortcut *sc)` -- Width of the longest shortcut label in pixels (cached after load).
+- `vga_fb_dock_shown` (function) `kernel/vga_fb.c:5081` `int vga_fb_dock_shown(void)`
+- `vga_fb_dock_show` (function) `kernel/vga_fb.c:5082` `void vga_fb_dock_show(int on)`
+- `vga_fb_card_shown` (function) `kernel/vga_fb.c:5087` `int vga_fb_card_shown(void)`
+- `vga_fb_card_show` (function) `kernel/vga_fb.c:5088` `void vga_fb_card_show(int on)`
+- `vga_fb_term_color_get` (function) `kernel/vga_fb.c:5102` `int vga_fb_term_color_get(void)`
+- `vga_fb_term_color` (function) `kernel/vga_fb.c:5103` `void vga_fb_term_color(int choice)`
+- `vga_fb_term_font_get` (function) `kernel/vga_fb.c:5113` `int vga_fb_term_font_get(void)`
+- `vga_fb_term_font` (function) `kernel/vga_fb.c:5114` `void vga_fb_term_font(int small)`
+- `vga_fb_term_default` (function) `kernel/vga_fb.c:5122` `void vga_fb_term_default(int cols, int rows)`
+- `shortcuts_layout` (function) `kernel/vga_fb.c:5140` `static void shortcuts_layout(void)` -- Dock layout: one centred row just above the taskbar.
+- `shortcut_cell_left` (function) `kernel/vga_fb.c:5158` `static int shortcut_cell_left(int i)` -- dock_h = ICON_H + DOCK_LABEL_GAP + ICON_LABEL_H + 2 * DOCK_PAD_Y; x0 = (fb_width - dock_w) / 2; if (x0 < 0) x0 = 0...
+- `desktop_shortcuts_load` (function) `kernel/vga_fb.c:5165` `void desktop_shortcuts_load(void)`
+- `shortcut_draw_scaled` (function) `kernel/vga_fb.c:5221` `static void shortcut_draw_scaled(const struct desktop_shortcut *sc,
+                             ...` -- Blit one shortcut icon scaled to dw x dh at (dx, dy), nearest neighbour from the cached 32x32 RGBA source.
+- `dock_hover_index` (function) `kernel/vga_fb.c:5260` `static int dock_hover_index(int mx, int my)` -- Index of the shortcut column under (mx, my), or -1.
+- `dock_bounce_counts` (function) `kernel/vga_fb.c:5287` `void dock_bounce_counts(unsigned long *kicks, unsigned long *paints)`
+- `dock_click_count` (function) `kernel/vga_fb.c:5297` `void dock_click_count(unsigned long *edges)`
+- `dock_bounce_elapsed` (function) `kernel/vga_fb.c:5303` `static unsigned long dock_bounce_elapsed(void)` -- Ticks elapsed since the bounce click, capped so the subtraction can * never wrap on a late read.
+- `dock_bounce_live` (function) `kernel/vga_fb.c:5311` `static int dock_bounce_live(void)` -- Ticks elapsed since the bounce click, capped so the subtraction can * never wrap on a late read. static unsigned...
+- `dock_pending_active` (function) `kernel/vga_fb.c:5361` `int dock_pending_active(void)`
+- `dock_mag_level` (function) `kernel/vga_fb.c:5379` `static int dock_mag_level(void)` -- Docstring: Fluid magnification state (wm_dock.h).
+- `dock_mag_track` (function) `kernel/vga_fb.c:5388` `static void dock_mag_track(int hover, int mx)` -- Docstring: Follow the pointer: recentre the bell while it is over the dock and restart the ramp from the current...
+- `dock_icon_size` (function) `kernel/vga_fb.c:5400` `static int dock_icon_size(int i, int level)` -- dock and restart the ramp from the current level when it enters or * leaves. static void dock_mag_track(int hover...
+- `dock_mag_dirty` (function) `kernel/vga_fb.c:5411` `static int dock_mag_dirty(void)` -- Docstring: 1 when some icon would paint at a size other than the one * on screen.
+- `dock_mag_counts` (function) `kernel/vga_fb.c:5422` `void dock_mag_counts(int *level, unsigned long *paints)` -- Docstring: Serial-observable magnification proof for `wm state`: the * live level and the strip repaints that drew a...
+- `dock_paint_icon` (function) `kernel/vga_fb.c:5430` `static void dock_paint_icon(int i, int hover, int size)` -- Docstring: Paint shortcut i and its label at the given side.
+- `dock_paint_icons` (function) `kernel/vga_fb.c:5462` `static void dock_paint_icons(int hover)` -- Docstring: Paint every shortcut at its magnified size and record the sizes drawn.
+- `dock_paint_backing` (function) `kernel/vga_fb.c:5482` `static void dock_paint_backing(int x0, int y0, int dock_w, int dock_h, int with_shadow)` -- Docstring: Paint the dock backing: soft shadow first when requested (the hover repaint skips it, it lies outside the...
+- `desktop_shortcuts_draw` (function) `kernel/vga_fb.c:5489` `void desktop_shortcuts_draw(void)`
+- `wallpaper_rect` (function) `kernel/vga_fb.c:5510` `static void wallpaper_rect(int x0, int y0, int w, int h)` -- Paint one wallpaper rectangle from the cache (solid fill when the cache * is absent or stale): the strip-erase...
+- `strip_compose_begin` (function) `kernel/vga_fb.c:5537` `static int strip_compose_begin(void)` -- Docstring: Redirect drawing into the composition shadow for a strip repaint, so the erase-then-draw never reaches...
+- `strip_compose_end` (function) `kernel/vga_fb.c:5548` `static void strip_compose_end(int owner, int x, int y, int w, int h)` -- Docstring: Leave a strip composition: the owner copies the finished * rect, clipped to the screen, from the shadow...
+- `vga_fb_overlay_paint` (function) `kernel/vga_fb.c:5566` `void vga_fb_overlay_paint(int x, int y, int w, int h, void (*paint)(void))`
+- `dock_paint_hover` (function) `kernel/vga_fb.c:5585` `static void dock_paint_hover(int hover)` -- Hover repaint without the fullscreen flash: erase only the dock strip (bar plus the overflow the magnified icons...
+- `command` (function) `kernel/vga_fb.c:5612` `* its launch command (config-driven, covers apps that never set a window * title);`
+- `gfx_task_icon` (function) `kernel/vga_fb.c:5617` `static const uint8_t *gfx_task_icon(void)` -- Icon for the taskbar running-app button.
+- `desktop_shortcuts_hit_test` (function) `kernel/vga_fb.c:5638` `const char *desktop_shortcuts_hit_test(int mx, int my)`
+- `mouse_focus_topmost` (function) `kernel/vga_fb.c:5653` `static int mouse_focus_topmost(int mx, int my)` -- if (dock_hidden) return 0; shortcuts_layout(); for (int i = 0; i < shortcut_count; i++) { struct desktop_shortcut...
+- `mouse_apply_wheel` (function) `kernel/vga_fb.c:5680` `static void mouse_apply_wheel(int wheel, int step)` -- Docstring: Scroll the focused terminal from a wheel sample: a negative * one is the wheel turned up, towards older text.
+- `pointer` (function) `kernel/vga_fb.c:5701` `* tiled window floats it at native size under the pointer (the grab point * keeps its relative position along the...`
+- `mouse_drag_gfx` (function) `kernel/vga_fb.c:5704` `static void mouse_drag_gfx(const wm_geom_config_t *gcfg, int mx, int my)` -- Docstring: Title-bar drag of the graphics window.
+- `mouse_drag_term` (function) `kernel/vga_fb.c:5761` `static void mouse_drag_term(const wm_geom_config_t *gcfg, int win_w, int mx, int my, int gfx_cursor)` -- Docstring: Title-bar drag of the focused terminal window.
+- `mouse_scrollbar` (function) `kernel/vga_fb.c:5784` `static void mouse_scrollbar(const wm_geom_config_t *gcfg, int mx, int my)` -- wm_grab_cx = (mx - term_px_x) / FONT_W; } } else { wm_dragging = 0; } if (wm_dragging) { vga_fb_drag_terminal(mx...
+- `vga_fb_wait_tick` (function) `kernel/vga_fb.c:5813` `void vga_fb_wait_tick(void)` -- Docstring: Drive the desktop from a kernel wait loop.
+- `vga_fb_poll_tick` (function) `kernel/vga_fb.c:5817` `void vga_fb_poll_tick(void)`
+- `vga_fb_mouse_tick` (function) `kernel/vga_fb.c:5827` `void vga_fb_mouse_tick(void)` -- void vga_fb_wait_tick(void) { if (!user_program_active) vga_fb_poll_tick(); } void vga_fb_poll_tick(void) { static...
+- `path` (function) `kernel/vga_fb.c:5849` `* present path (blit_gfx_buf) is the sole cursor painter. The tick * used to share the sprite state with it and...`
+- `state` (function) `kernel/vga_fb.c:5979` `* ignores the button state (the arming press is consumed) and settles
+     * once on expiry, so t...`
+- `vga_fb_mouse_init` (function) `kernel/vga_fb.c:6060` `void vga_fb_mouse_init(void)`
+- `vga_fb_history_page` (function) `kernel/vga_fb.c:6119` `void vga_fb_history_page(int dir)` -- Docstring: Page the terminal history by one screen (dir -1 up, +1 down).
+- `vga_fb_init` (function) `kernel/vga_fb.c:6131` `void vga_fb_init(void)`
 
-## net/net_config.c
-Depends on: `headers/dhcp_msg.h`, `headers/net.h`, `headers/net/net_config.h`, `headers/randmix.h`
-- `is_zero` (function) `net/net_config.c:45` `static int is_zero(const unsigned char ip[4])`
-- `net_config_dns` (function) `net/net_config.c:49` `const unsigned char *net_config_dns(void)`
-- `publish_dns` (function) `net/net_config.c:55` `static void publish_dns(void)` -- Docstring: Tell C library programs which name server is in use.
-- `net_config_prefer_dns` (function) `net/net_config.c:68` `void net_config_prefer_dns(const unsigned char ip[4])`
-- `net_config_waiting` (function) `net/net_config.c:73` `int net_config_waiting(void)`
-- `net_config_rx` (function) `net/net_config.c:77` `void net_config_rx(const unsigned char *data, unsigned len)`
-- `send_request` (function) `net/net_config.c:87` `static int send_request(int type, const unsigned char *want, const unsigned char *server)` -- int net_config_waiting(void) { return waiting; } void net_config_rx(const unsigned char *data, unsigned len) {...
-- `exchange` (function) `net/net_config.c:121` `static int exchange(int type, int reply_type, const unsigned char *want, const unsigned char *ser...` -- Docstring: Send a request and wait for its answer.
-- `adopt` (function) `net/net_config.c:136` `static void adopt(void)` -- unsigned long deadline; wanted_type = reply_type; if (server) kmemcpy(wanted_server, server, 4); answered = 0...
-- `acquire` (function) `net/net_config.c:147` `static int acquire(int tries)` -- } /** Docstring: Take over what the server confirmed. static void adopt(void) { if (kmemcmp(net_config.ip...
-- `report` (function) `net/net_config.c:168` `static void report(void)`
-- `net_config_update` (function) `net/net_config.c:179` `void net_config_update(int boot)`
-- `net_config_renew` (function) `net/net_config.c:191` `int net_config_renew(void)`
+## kernel/vga_fx.c
+Depends on: `headers/vga_fb.h`, `headers/vga_fx.h`
+- `vga_fx_set_enabled` (function) `kernel/vga_fx.c:27` `void vga_fx_set_enabled(int on)`
+- `vga_fx_enabled` (function) `kernel/vga_fx.c:32` `int vga_fx_enabled(void)`
+- `fx_wait_until` (function) `kernel/vga_fx.c:40` `static void fx_wait_until(unsigned long deadline)` -- Deadline pacing over the PIT-calibrated TSC clock.
+- `vga_fx_snap_rect` (function) `kernel/vga_fx.c:46` `unsigned int *vga_fx_snap_rect(int x, int y, int w, int h)`
+- `vga_fx_restore_rect` (function) `kernel/vga_fx.c:68` `void vga_fx_restore_rect(int x, int y, int w, int h, const unsigned int *buf)`
+- `vga_fx_free` (function) `kernel/vga_fx.c:82` `void vga_fx_free(unsigned int *buf)`
+- `once` (function) `kernel/vga_fx.c:95` `* once (prev[] tracks the revealed frontier per column), then the final
+ * restore guarantees the...`
+- `vga_fx_melt_rect` (function) `kernel/vga_fx.c:155` `void vga_fx_melt_rect(int x, int y, int w, int h,
+    const unsigned int *oldb, const unsigned in...` -- Drive one old->new melt.
+- `vga_fx_melt_from_black` (function) `kernel/vga_fx.c:164` `void vga_fx_melt_from_black(int x, int y, int w, int h, const unsigned int *newb)` -- Boot melt: the framebuffer is already cleared to black on entry, so no * old snapshot is needed; the new frame...
 
-## net/rtl8139.c
-Depends on: `headers/drivers/pci.h`, `headers/net.h`, `headers/net/rtl8139.h`, `headers/sched.h`
-- `outl_port` (function) `net/rtl8139.c:29` `static void outl_port(unsigned short port, unsigned int val)` -- Byte/word port I/O comes from kernel.h (outb/inb/outw/inw, same asm). * Only the dword pair stays local: the shared...
-- `inl_port` (function) `net/rtl8139.c:33` `static unsigned int inl_port(unsigned short port)`
-- `rtl_reg8` (function) `net/rtl8139.c:39` `static unsigned char rtl_reg8(unsigned short off)`
-- `rtl_reg8_w` (function) `net/rtl8139.c:40` `static void rtl_reg8_w(unsigned short off, unsigned char v)`
-- `rtl_reg16` (function) `net/rtl8139.c:41` `static unsigned short rtl_reg16(unsigned short off)`
-- `rtl_reg16_w` (function) `net/rtl8139.c:42` `static void rtl_reg16_w(unsigned short off, unsigned short v)`
-- `rtl_reg32` (function) `net/rtl8139.c:43` `static unsigned int rtl_reg32(unsigned short off)`
-- `rtl_reg32_w` (function) `net/rtl8139.c:44` `static void rtl_reg32_w(unsigned short off, unsigned int v)`
-- `rtl_find` (function) `net/rtl8139.c:58` `static unsigned short rtl_find(void)` -- PCI config space lives in drivers/pci.h now (shared with virtio-blk and future devices); only the dword port pair...
-- `deleted` (function) `net/rtl8139.c:79` `* been deleted (a second base/per-ms pair beside ktime's is a second
- * clock, and drivers must n...`
-- `rtl_present` (function) `net/rtl8139.c:107` `int rtl_present(void)`
-- `rtl_reset` (function) `net/rtl8139.c:111` `static void rtl_reset(void)`
-- `rtl_init` (function) `net/rtl8139.c:120` `void rtl_init(void)`
-- `rtl_tx_wait` (function) `net/rtl8139.c:168` `static int rtl_tx_wait(unsigned slot, unsigned long deadline)`
-- `rtl_send` (function) `net/rtl8139.c:177` `int rtl_send(const unsigned char *frame, unsigned len)`
-- `rtl_get_mac` (function) `net/rtl8139.c:205` `void rtl_get_mac(unsigned char out[NET_ETH_ALEN])`
-- `rtl_iobase` (function) `net/rtl8139.c:210` `unsigned short rtl_iobase(void)`
-- `rtl_counters` (function) `net/rtl8139.c:214` `void rtl_counters(unsigned int *tx_frames, unsigned int *rx_frames)`
-- `rtl_poll` (function) `net/rtl8139.c:238` `void rtl_poll(void)`
+## mcp/mcp_dbg_driver.py
+Depends on: `kernel/select.c`
+- `Client.__init__` (method) `mcp/mcp_dbg_driver.py:16` `def __init__(self)`
+- `Client.request` (method) `mcp/mcp_dbg_driver.py:28` `def request(self, method, params)`
+- `Client.tool` (method) `mcp/mcp_dbg_driver.py:46` `def tool(self, name, params)`
+- `Client.close` (method) `mcp/mcp_dbg_driver.py:54` `def close(self)`
+- `main` (function) `mcp/mcp_dbg_driver.py:64` `def main()`
 
-## net/tls.c
-Depends on: `headers/tls.h`, `headers/tls_port.h`, `headers/tls_roots.h`
-- `tls_fail` (function) `net/tls.c:25` `static void tls_fail(struct tls_session *s, const char *stage, const char *reason)`
-- `tls_fd_of` (function) `net/tls.c:33` `static int tls_fd_of(const struct tls_session *s)`
-- `tls_free_fd` (function) `net/tls.c:40` `void tls_free_fd(int fd)`
-- `tls_aad` (function) `net/tls.c:52` `static void tls_aad(unsigned char aad[13], int type, unsigned long long seq,
-                    ...` -- Build the TLS 1.2 AEAD additional data: seq(8) || type || 0303 || * TLSCompressed.length (the plaintext length, RFC...
-- `number` (function) `net/tls.c:64` `* The nonce_explicit is the sequence number (RFC 5288 allows it and * OpenSSL uses it);`
-- `tls_send_record` (function) `net/tls.c:66` `static int tls_send_record(struct tls_session *s, int type,
-                           const unsi...` -- Send one record: header || nonce_explicit(8) || ciphertext || tag.
-- `tls_send_raw_record` (function) `net/tls.c:95` `static int tls_send_raw_record(struct tls_session *s, int type,
-                               co...` -- for (i = 0; i < 8; i++) buf[5 + i] = (unsigned char)(s->cli_seq >> (56 - i * 8)); TLS_MEMCPY(nonce, s->cli_salt, 4)...
-- `tls_read_record` (function) `net/tls.c:114` `static int tls_read_record(struct tls_session *s, int fd, int deadline_ms)` -- Read one record: header into s->rec_hdr, payload into s->rec.
-- `exchange` (function) `net/tls.c:173` `* key exchange (ClientHello, ClientKeyExchange) go out in plaintext
- * records, as TLS 1.2 requir...`
-- `build_client_hello` (function) `net/tls.c:190` `static int build_client_hello(struct tls_session *s, unsigned char *out)` -- const unsigned char *body, int len) { if (len < 0 || len > 1024) return -1; s->pt[0] = (unsigned char)type; s->pt[1]...
-- `client_finish_flight` (function) `net/tls.c:244` `static int client_finish_flight(struct tls_session *s)` -- out[pos++] = 0x00; out[pos++] = 0x06; out[pos++] = 0x04; out[pos++] = 0x01;   /* rsa_pkcs1_sha256 out[pos++] = 0x04...
-- `parse_server_hello` (function) `net/tls.c:340` `static int parse_server_hello(struct tls_session *s,
-                              const unsigned...`
-- `parse_certificate` (function) `net/tls.c:370` `static int parse_certificate(struct tls_session *s,
-                             const unsigned c...`
-- `parse_server_key_exchange` (function) `net/tls.c:401` `static int parse_server_key_exchange(struct tls_session *s,
-                                     ...`
-- `tls_handshake` (function) `net/tls.c:466` `int tls_handshake(int fd, const char *host)`
-- `tls_send` (function) `net/tls.c:687` `int tls_send(int fd, const char *buf, int len)`
-- `tls_recv` (function) `net/tls.c:696` `int tls_recv(int fd, char *buf, int len)`
-- `tls_sys_handshake` (function) `net/tls.c:772` `long tls_sys_handshake(long fd, long host)` -- if !defined(TLS_TEST) && !defined(TLS_RING3)
-- `tls_sys_send` (function) `net/tls.c:777` `long tls_sys_send(long fd, long buf, long len)`
-- `tls_sys_recv` (function) `net/tls.c:782` `long tls_sys_recv(long fd, long buf, long len)`
-- `tls_rdtsc` (function) `net/tls.c:789` `static inline unsigned long long tls_rdtsc(void)`
-- `tls_random` (function) `net/tls.c:795` `void tls_random(unsigned char *out, unsigned len)`
-- `outb` (function) `net/tls.c:810` `static inline void outb(unsigned short port, unsigned char v)` -- unsigned long long seed = tls_rdtsc() ^ ((unsigned long long)net_time_ms() << 33); unsigned i; static unsigned long...
-- `inb` (function) `net/tls.c:813` `static inline unsigned char inb(unsigned short port)`
-- `cmos_read` (function) `net/tls.c:821` `static inline unsigned char cmos_read(unsigned char reg)` -- /* The port helpers in net.c are static; these live here for the RTC. #ifndef PORT_IO_DEFINED #define...
-- `tls_now_days` (function) `net/tls.c:826` `long tls_now_days(void)`
+## mcp/mcp_dogfood.py
+Depends on: `kernel/select.c`
+- `Client.__init__` (method) `mcp/mcp_dogfood.py:20` `def __init__(self, addons_dir)`
+- `Client.request` (method) `mcp/mcp_dogfood.py:40` `def request(self, method, params)`
+- `Client.tool` (method) `mcp/mcp_dogfood.py:58` `def tool(self, name, params)`
+- `Client.close` (method) `mcp/mcp_dogfood.py:68` `def close(self)`
+- `main` (function) `mcp/mcp_dogfood.py:78` `def main()`
 
-## net/tls_crypto.c
-Depends on: `headers/tls.h`, `headers/tls_port.h`
-- `sha256_rotr` (function) `net/tls_crypto.c:33` `static unsigned sha256_rotr(unsigned x, unsigned n)`
-- `sha256_init` (function) `net/tls_crypto.c:37` `void sha256_init(struct sha256_ctx *c)`
-- `sha256_block` (function) `net/tls_crypto.c:50` `static void sha256_block(struct sha256_ctx *c, const unsigned char *p)`
-- `sha256_update` (function) `net/tls_crypto.c:80` `void sha256_update(struct sha256_ctx *c, const unsigned char *data, unsigned len)`
-- `sha256_final` (function) `net/tls_crypto.c:105` `void sha256_final(struct sha256_ctx *c, unsigned char out[32])`
-- `sha256` (function) `net/tls_crypto.c:126` `void sha256(const unsigned char *data, unsigned len, unsigned char out[32])`
-- `hmac_sha256` (function) `net/tls_crypto.c:135` `void hmac_sha256(const unsigned char *key, unsigned klen,
-                 const unsigned char *d...`
-- `p_hash` (function) `net/tls_crypto.c:165` `static void p_hash(const unsigned char *secret, unsigned secret_len,
-                   const uns...`
-- `tls_prf` (function) `net/tls_crypto.c:188` `void tls_prf(const unsigned char *secret, unsigned secret_len,
-             const char *label, co...`
-- `aes_xtime` (function) `net/tls_crypto.c:230` `static unsigned aes_xtime(unsigned x)`
-- `aes_key_expand` (function) `net/tls_crypto.c:235` `static void aes_key_expand(const unsigned char key[16], unsigned rk[44])`
-- `aes_mixcol` (function) `net/tls_crypto.c:253` `static void aes_mixcol(unsigned a0, unsigned a1, unsigned a2, unsigned a3,
-                      ...`
-- `aes128_encrypt_block` (function) `net/tls_crypto.c:263` `void aes128_encrypt_block(const unsigned char key[16],
-                          const unsigned c...`
-- `gf_shift_right` (function) `net/tls_crypto.c:321` `static gf128 gf_shift_right(gf128 v)`
-- `word` (function) `net/tls_crypto.c:326` `* of the low word (hi holds bits 64..127, lo bits 0..63). Masked in, * so the shift never branches on key bits. */...`
-- `gf_mul` (function) `net/tls_crypto.c:334` `static gf128 gf_mul(gf128 z, gf128 h)` -- z = z * h, in GF(2^128), MSB-first.
-- `gf_put` (function) `net/tls_crypto.c:351` `static gf128 gf_put(const unsigned char *p)`
-- `ghash_blocks` (function) `net/tls_crypto.c:361` `static gf128 ghash_blocks(gf128 z, gf128 h, const unsigned char *data, unsigned len)`
-- `gcm_tag_core` (function) `net/tls_crypto.c:384` `static void gcm_tag_core(const unsigned char key[16],
-                         const unsigned cha...` -- if (len > 0) { unsigned char pad[16]; gf128 b; TLS_MEMSET(pad, 0, 16); TLS_MEMCPY(pad, data, len); b = gf_put(pad)...
-- `gcm_ctr_core` (function) `net/tls_crypto.c:427` `static void gcm_ctr_core(const unsigned char key[16],
-                         const unsigned cha...`
-- `tls_nonce` (function) `net/tls_crypto.c:450` `static void tls_nonce(const unsigned char salt[4], unsigned long long seq,
-                      ...` -- TLS_MEMCPY(blk, nonce, 12); blk[12] = (unsigned char)(ctr >> 24); blk[13] = (unsigned char)(ctr >> 16); blk[14] =...
-- `gcm_tag` (function) `net/tls_crypto.c:457` `static void gcm_tag(const unsigned char key[16], const unsigned char salt[4],
-                   ...`
-- `gcm_ctr` (function) `net/tls_crypto.c:467` `static void gcm_ctr(const unsigned char key[16], const unsigned char salt[4],
-                   ...`
-- `aes128_gcm_seal` (function) `net/tls_crypto.c:475` `int aes128_gcm_seal(const unsigned char key[16],
-                    const unsigned char salt[4],...`
-- `aes128_gcm_open` (function) `net/tls_crypto.c:487` `int aes128_gcm_open(const unsigned char key[16],
-                    const unsigned char salt[4],...`
-- `aes128_gcm_seal_core` (function) `net/tls_crypto.c:505` `int aes128_gcm_seal_core(const unsigned char key[16],
-                         const unsigned cha...`
-- `aes128_gcm_open_core` (function) `net/tls_crypto.c:516` `int aes128_gcm_open_core(const unsigned char key[16],
-                         const unsigned cha...`
-- `bn_zero` (function) `net/tls_crypto.c:537` `static void bn_zero(unsigned *a, int nw)`
-- `bn_is_zero` (function) `net/tls_crypto.c:542` `static int bn_is_zero(const unsigned *a, int nw)`
-- `bn_cmp` (function) `net/tls_crypto.c:549` `static int bn_cmp(const unsigned *a, const unsigned *b, int nw)`
-- `bn_add` (function) `net/tls_crypto.c:559` `static unsigned bn_add(const unsigned *a, const unsigned *b, unsigned *r, int nw)` -- for (i = 0; i < nw; i++) v |= a[i]; return v == 0; } static int bn_cmp(const unsigned *a, const unsigned *b, int nw)...
-- `bn_sub` (function) `net/tls_crypto.c:571` `static unsigned bn_sub(const unsigned *a, const unsigned *b, unsigned *r, int nw)` -- /* r = a + b; returns carry out. static unsigned bn_add(const unsigned *a, const unsigned *b, unsigned *r, int nw) {...
-- `bn_dbl_mod` (function) `net/tls_crypto.c:584` `static void bn_dbl_mod(const unsigned *a, const unsigned *n, const unsigned *v,
-                 ...` -- r = 2a mod n, for a < n. v = 2^(32nw) mod n = 2^(32nw) - n (the * Montgomery "one"): 2a + carry means 2a - 2^(32nw)...
-- `bn_mont_mul` (function) `net/tls_crypto.c:596` `static void bn_mont_mul(const unsigned *a, const unsigned *b, const unsigned *n,
-                ...` -- Montgomery multiplication. n is odd, n0inv = -n^(-1) mod 2^32. r = a*b*R^-1 mod n, R = 2^(32nw). * a, b < n.
-- `bn_mont_n0inv` (function) `net/tls_crypto.c:635` `static unsigned bn_mont_n0inv(unsigned n0)` -- carry = v >> 32; } s = (unsigned long long)t[nw] + carry; t[nw - 1] = (unsigned)s; t[nw] = t[nw + 1] + (unsigned)(s...
-- `bn_mont_r2` (function) `net/tls_crypto.c:643` `static void bn_mont_r2(const unsigned *n, const unsigned *v, int nw,
-                       unsig...` -- } else { for (i = 0; i < nw; i++) r[i] = t[i]; } } /* -n^(-1) mod 2^32 via Newton iteration (n0 must be odd). static...
-- `bn_from_be` (function) `net/tls_crypto.c:663` `static void bn_from_be(const unsigned char *bytes, unsigned len,
-                       unsigned ...`
-- `bn_to_be` (function) `net/tls_crypto.c:671` `static void bn_to_be(const unsigned *a, unsigned char *out, unsigned len)`
-- `mont_init` (function) `net/tls_crypto.c:677` `static void mont_init(struct mont_ctx *m, const unsigned char *p_bytes,
-                      uns...`
-- `mont_to` (function) `net/tls_crypto.c:689` `static void mont_to(struct mont_ctx *m, const unsigned *a, unsigned *r)`
-- `mont_from` (function) `net/tls_crypto.c:693` `static void mont_from(struct mont_ctx *m, const unsigned *a, unsigned *r)`
-- `mont_mul` (function) `net/tls_crypto.c:700` `static void mont_mul(struct mont_ctx *m, const unsigned *a, const unsigned *b,
-                  ...`
-- `mont_sqr` (function) `net/tls_crypto.c:705` `static void mont_sqr(struct mont_ctx *m, const unsigned *a, unsigned *r)`
-- `mont_add` (function) `net/tls_crypto.c:712` `static void mont_add(struct mont_ctx *m, const unsigned *a, const unsigned *b,
-                  ...` -- Field add/sub over the mont modulus (in Montgomery domain).
-- `mont_sub` (function) `net/tls_crypto.c:721` `static void mont_sub(struct mont_ctx *m, const unsigned *a, const unsigned *b,
-                  ...`
-- `mont_inv` (function) `net/tls_crypto.c:736` `static void mont_inv(struct mont_ctx *m, const unsigned *a, unsigned *r)` -- Field inverse via Fermat: a^(p-2) mod p (a in Montgomery domain; * the result stays in Montgomery domain).
-- `ec_init` (function) `net/tls_crypto.c:848` `static void ec_init(struct ec_curve *c, const unsigned char *p,
-                    const unsigne...`
-- `jpt_is_inf` (function) `net/tls_crypto.c:865` `static int jpt_is_inf(const struct jpt *p, int nw)`
-- `jpt_set_inf` (function) `net/tls_crypto.c:869` `static void jpt_set_inf(struct jpt *p, int nw)`
-- `jpt_copy` (function) `net/tls_crypto.c:875` `static void jpt_copy(struct jpt *d, const struct jpt *s, int nw)`
-- `jpt_cswap` (function) `net/tls_crypto.c:885` `static void jpt_cswap(struct jpt *a, struct jpt *b, unsigned mask, int nw)` -- bn_zero(p->y, nw); bn_zero(p->z, nw); } static void jpt_copy(struct jpt *d, const struct jpt *s, int nw) { int i...
-- `jpt_dbl` (function) `net/tls_crypto.c:896` `static void jpt_dbl(struct ec_curve *c, const struct jpt *p1, struct jpt *p3)` -- } /* Constant-time swap of two points on a 0/~0 mask. static void jpt_cswap(struct jpt *a, struct jpt *b, unsigned...
-- `jpt_add` (function) `net/tls_crypto.c:936` `static void jpt_add(struct ec_curve *c, const struct jpt *p1, const struct jpt *p2,
-             ...` -- mont_sqr(m, E, F); mont_add(m, D, D, t);          /* 2D mont_sub(m, F, t, p3->x);      /* X3 = F - 2D mont_sub(m, D...
-- `jpt_scalar_mult` (function) `net/tls_crypto.c:980` `static void jpt_scalar_mult(struct ec_curve *c, const struct jpt *base,
-                         ...` -- Constant-iteration scalar multiplication: the classic ladder. * Fixed iteration count, no table lookups indexed by...
-- `jpt_to_affine` (function) `net/tls_crypto.c:1007` `static void jpt_to_affine(struct ec_curve *c, const struct jpt *p,
-                          unsi...` -- Affine from Jacobian: x = X/Z^2, y = Y/Z^3.
-- `jpt_from_affine` (function) `net/tls_crypto.c:1032` `static int jpt_from_affine(struct ec_curve *c, const unsigned char *x_bytes,
-                    ...` -- Affine from bytes with on-curve validation.
-- `ec_curve_by_id` (function) `net/tls_crypto.c:1076` `static struct ec_curve *ec_curve_by_id(int curve)`
-- `ec_boot` (function) `net/tls_crypto.c:1080` `static void ec_boot(void)`
-- `p256_scalar_mult` (function) `net/tls_crypto.c:1088` `int p256_scalar_mult(const unsigned char scalar[32],
-                     const unsigned char qx[...`
-- `p384_scalar_mult` (function) `net/tls_crypto.c:1101` `int p384_scalar_mult(const unsigned char scalar[48],
-                     const unsigned char qx[...`
-- `p256_ecdh` (function) `net/tls_crypto.c:1114` `int p256_ecdh(const unsigned char priv[32],
-              const unsigned char peer_x[32], const u...`
-- `der_parse_sig` (function) `net/tls_crypto.c:1129` `static int der_parse_sig(const unsigned char *sig, unsigned sig_len,
-                         con...`
-- `ecdsa_verify` (function) `net/tls_crypto.c:1163` `int ecdsa_verify(int curve, const unsigned char pub_x[], const unsigned char pub_y[],
-           ...`
-- `rsa_verify_digestinfo` (function) `net/tls_crypto.c:1261` `static int rsa_verify_digestinfo(const unsigned char *em, unsigned em_len,
-                      ...` -- EMSA-PKCS1-v1_5 DigestInfo check for an arbitrary hash: the encoding is 00 01 FF..
-- `rsa_pkcs1_verify_raw` (function) `net/tls_crypto.c:1285` `static int rsa_pkcs1_verify_raw(const unsigned char *n, unsigned n_len,
-                         ...` -- diff |= em[i] ^ 0xff; } if (i >= em_len) return -1;         /* no separator if (i < 10) return -1;              /*...
-- `rsa_pkcs1_verify_sha256` (function) `net/tls_crypto.c:1326` `int rsa_pkcs1_verify_sha256(const unsigned char *n, unsigned n_len,
-                            c...`
-- `rsa_pkcs1_verify_sha384` (function) `net/tls_crypto.c:1340` `int rsa_pkcs1_verify_sha384(const unsigned char *n, unsigned n_len,
-                            c...`
-- `sha384_rotr` (function) `net/tls_crypto.c:1386` `static unsigned long long sha384_rotr(unsigned long long x, unsigned n)`
-- `sha384_raw` (function) `net/tls_crypto.c:1390` `static void sha384_raw(const unsigned char *data, unsigned len,
-                       unsigned c...`
-- `sha384` (function) `net/tls_crypto.c:1506` `void sha384(const unsigned char *data, unsigned len, unsigned char out[48])`
-- `p256_point_valid` (function) `net/tls_crypto.c:1512` `int p256_point_valid(const unsigned char x[32], const unsigned char y[32])`
-- `p256_pub` (function) `net/tls_crypto.c:1520` `int p256_pub(const unsigned char priv[32],
-             unsigned char x[32], unsigned char y[32])`
-- `p256_scalar_valid` (function) `net/tls_crypto.c:1539` `int p256_scalar_valid(const unsigned char scalar[32])`
+## mcp/minios_addons.py
+Imported by: `mcp/minios_mcp.py`
+- `parse_addon_yaml` (function) `mcp/minios_addons.py:73` `def parse_addon_yaml(text)` -- Parse the strict YAML subset.
+- `fail` (function) `mcp/minios_addons.py:85` `def fail(lineno, why)`
+- `validate_addon` (function) `mcp/minios_addons.py:205` `def validate_addon(addon, source)` -- Check bounds and character sets.
+- `validate_addon_path` (function) `mcp/minios_addons.py:295` `def validate_addon_path(path)` -- dst paths live on the ramdisk: relative, no '..', bounded charset.
+- `validate_shell_line` (function) `mcp/minios_addons.py:309` `def validate_shell_line(line)` -- Build/verify lines are single printable-ASCII shell commands.
+- `load_addons_dir` (function) `mcp/minios_addons.py:323` `def load_addons_dir(addons_dir)` -- Load every addon yaml; each entry is a dict or an error string.
+- `split_for_editor` (function) `mcp/minios_addons.py:347` `def split_for_editor(text)` -- Split a source into editor-sized chunks.
+- `exit_code_of` (function) `mcp/minios_addons.py:372` `def exit_code_of(text)`
+- `AddonState.__init__` (method) `mcp/minios_addons.py:380` `def __init__(self, path)`
+- `AddonState.load` (method) `mcp/minios_addons.py:383` `def load(self)`
+- `AddonState.save` (method) `mcp/minios_addons.py:393` `def save(self, addons)`
+- `install_addon` (function) `mcp/minios_addons.py:401` `def install_addon(session, addon, cfg)` -- Install one validated addon into the booted MiniOS session.
 
-## net/tls_x509.c
-Depends on: `headers/tls.h`, `headers/tls_port.h`
-- `oid_eq` (function) `net/tls_x509.c:36` `static int oid_eq(const unsigned char *bytes, unsigned len,
-                  const unsigned char...`
-- `der_next` (function) `net/tls_x509.c:51` `static int der_next(const unsigned char *p, unsigned limit, unsigned *pos,
-                    st...` -- Parse the TLV at p[pos]; advances pos to the first byte after it. * Returns 0 on success, -1 on any bound violation.
-- `der_container` (function) `net/tls_x509.c:82` `static int der_container(const unsigned char *p, unsigned limit, unsigned *pos,
-                 ...` -- len = (len << 8) | p[(*pos)++]; } } else { len = p[(*pos)++]; } if (len > limit - *pos) return -1; out->val = p +...
-- `days_from_civil` (function) `net/tls_x509.c:94` `static long days_from_civil(int y, int m, int d)`
-- `der_time_to_days` (function) `net/tls_x509.c:106` `static long der_time_to_days(const struct der_tlv *t)` -- /* ---- Time ---- static long days_from_civil(int y, int m, int d) { long era, doe, yoe; int doy; y -= m <= 2 ?
-- `name_find_cn` (function) `net/tls_x509.c:135` `static int name_find_cn(const unsigned char *p, unsigned limit,
-                        struct x5...` -- } if (mon < 1 || mon > 12 || day < 1 || day > 31 || year < 1970 || year > 2100) return -1; return...
-- `san_add` (function) `net/tls_x509.c:178` `static void san_add(struct x509_sans *out, const unsigned char *v, unsigned len)`
-- `san_parse` (function) `net/tls_x509.c:186` `static void san_parse(const unsigned char *p, unsigned limit,
-                      struct x509_s...` -- struct x509_sans { unsigned char dns[TLS_SAN_MAX][64]; unsigned      len[TLS_SAN_MAX]; int           count; }...
-- `spki_parse` (function) `net/tls_x509.c:203` `static int spki_parse(const unsigned char *p, unsigned limit,
-                      struct tls_pu...` -- unsigned seq_len, pos = 0; out->count = 0; if (der_container(p, limit, &pos, &seq, &seq_len) != 0) return; pos = 0...
-- `cert_parse` (function) `net/tls_x509.c:279` `static int cert_parse(const unsigned char *der, unsigned len,
-                      struct x509_c...`
-- `ascii_lower` (function) `net/tls_x509.c:392` `static int ascii_lower(int c)`
-- `host_match_exact` (function) `net/tls_x509.c:397` `static int host_match_exact(const char *host, const unsigned char *name,
-                        ...` -- } } } } return 0; } /* ---- Hostname matching ---- static int ascii_lower(int c) { return (c >= 'A' && c <= 'Z') ? c...
-- `host_match_wildcard` (function) `net/tls_x509.c:410` `static int host_match_wildcard(const char *host, const unsigned char *name,
-                     ...` -- Wildcard: "*.example.com" matches exactly one label ("a.example.com", * never "a.b.example.com" nor "example.com").
-- `host_matches` (function) `net/tls_x509.c:431` `static int host_matches(const char *host, const struct x509_cert *leaf)`
-- `tls_x509_parse_pubkey` (function) `net/tls_x509.c:452` `int tls_x509_parse_pubkey(const unsigned char *der, unsigned len,
-                          struc...`
-- `pubkey_equal` (function) `net/tls_x509.c:468` `static int pubkey_equal(const struct tls_pubkey *a, const struct tls_pubkey *b)` -- Trust anchors are matched by public key, not by self-signature: a presented root is often a cross-signed copy...
-- `cert_verify_signature` (function) `net/tls_x509.c:479` `static int cert_verify_signature(const struct x509_cert *cert,
-                                 c...` -- signature-verified: an attacker cannot present a top cert carrying an embedded root's public key unless the chain...
-- `tls_x509_verify_chain` (function) `net/tls_x509.c:521` `int tls_x509_verify_chain(const unsigned char *chain, unsigned chain_len,
-                       ...`
+## mcp/minios_mcp.py
+Depends on: `kernel/signal.c`, `mcp/minios_addons.py`
+- `env_config` (function) `mcp/minios_mcp.py:71` `def env_config()` -- Resolve the configuration: defaults overridden by the environment.
+- `clamp_timeout` (function) `mcp/minios_mcp.py:89` `def clamp_timeout(ms)` -- Clamp a requested wait to the bounded timeout range.
+- `validate_path` (function) `mcp/minios_mcp.py:102` `def validate_path(name)` -- Reject file names the ramdisk or the shell would mishandle.
+- `validate_content` (function) `mcp/minios_mcp.py:118` `def validate_content(text)` -- Reject lines the kernel readline cannot carry (printable ASCII).
+- `RPCError.__init__` (method) `mcp/minios_mcp.py:140` `def __init__(self, code, message)`
+- `LogBuffer.__init__` (method) `mcp/minios_mcp.py:149` `def __init__(self, cap)`
+- `LogBuffer.append` (method) `mcp/minios_mcp.py:155` `def append(self, data)`
+- `LogBuffer.bytes_from` (method) `mcp/minios_mcp.py:163` `def bytes_from(self, pos)`
+- `LogBuffer.text_from` (method) `mcp/minios_mcp.py:168` `def text_from(self, pos, end)`
+- `LogBuffer.find` (method) `mcp/minios_mcp.py:175` `def find(self, marker, start)`
+- `LogBuffer.wait_for` (method) `mcp/minios_mcp.py:179` `def wait_for(self, marker, start, timeout_ms)` -- Block until marker appears at or after start; return position.
+- `LogBuffer.wait_for_any` (method) `mcp/minios_mcp.py:192` `def wait_for_any(self, markers, start, timeout_ms)` -- Block until any of markers appears at or after start; return the earliest position found, or -1 when the timeout...
+- `MiniOSSession.__init__` (method) `mcp/minios_mcp.py:219` `def __init__(self, cfg)`
+- `MiniOSSession.booted` (method) `mcp/minios_mcp.py:230` `def booted(self)`
+- `MiniOSSession.status` (method) `mcp/minios_mcp.py:233` `def status(self)`
+- `MiniOSSession.boot` (method) `mcp/minios_mcp.py:284` `def boot(self, timeout_ms)`
+- `MiniOSSession.send` (method) `mcp/minios_mcp.py:356` `def send(self, line, timeout_ms)`
+- `MiniOSSession.expect` (method) `mcp/minios_mcp.py:367` `def expect(self, marker, timeout_ms)`
+- `MiniOSSession.snapshot` (method) `mcp/minios_mcp.py:381` `def snapshot(self, max_bytes)`
+- `MiniOSSession.run_test` (method) `mcp/minios_mcp.py:391` `def run_test(self, commands, expect, refute, timeout_ms)` -- Run a generic scenario: send a list of shell commands, then assert that each expected marker appears (and each...
+- `MiniOSSession.cat` (method) `mcp/minios_mcp.py:447` `def cat(self, path)`
+- `MiniOSSession.run_python` (method) `mcp/minios_mcp.py:453` `def run_python(self, script, args, timeout_ms)` -- Run a MicroPython script (or `-c` code) inside MiniOS and return its output, including the `exit code: N` line.
+- `MiniOSSession.cat_body` (method) `mcp/minios_mcp.py:464` `def cat_body(self, path, missing_ok)` -- Read a ramdisk file and return exactly its bytes.
+- `MiniOSSession.write` (method) `mcp/minios_mcp.py:500` `def write(self, path, content)`
+- `MiniOSSession.poweroff` (method) `mcp/minios_mcp.py:537` `def poweroff(self, timeout_ms)`
+- `MiniOSSession.terminate` (method) `mcp/minios_mcp.py:557` `def terminate(self)`
+- `MiniOSSession.close` (method) `mcp/minios_mcp.py:576` `def close(self)`
+- `subprocess_launch` (function) `mcp/minios_mcp.py:580` `def subprocess_launch(cfg, slave_fd)`
+- `MCPServer.__init__` (method) `mcp/minios_mcp.py:734` `def __init__(self, cfg)`
+- `MCPServer.run` (method) `mcp/minios_mcp.py:738` `def run(self)`
+- `main` (function) `mcp/minios_mcp.py:888` `def main()`
 
-## progs/arm64/a64proc.c
-Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/time.h`, `headers/spawn.h`, `kernel/signal.c`
-- `check` (function) `progs/arm64/a64proc.c:42` `static void check(int ok, const char *what)`
-- `wait_for` (function) `progs/arm64/a64proc.c:48` `static int wait_for(pid_t pid)`
-- `forks` (function) `progs/arm64/a64proc.c:53` `static void forks(void)`
-- `big_pipe` (function) `progs/arm64/a64proc.c:97` `static void big_pipe(void)`
-- `execs` (function) `progs/arm64/a64proc.c:123` `static void execs(const char *self)`
-- `count` (function) `progs/arm64/a64proc.c:167` `static void *count(void *arg)`
-- `late_write` (function) `progs/arm64/a64proc.c:182` `static void *late_write(void *arg)`
-- `leave_program` (function) `progs/arm64/a64proc.c:188` `static void *leave_program(void *arg)`
-- `work_memory` (function) `progs/arm64/a64proc.c:194` `static void *work_memory(void *arg)`
-- `threads` (function) `progs/arm64/a64proc.c:206` `static void threads(void)`
-- `confine` (function) `progs/arm64/a64proc.c:267` `static int confine(void)` -- Docstring: Install a filter that ends getuid, refuses getgid and lets the * rest pass.
-- `limits` (function) `progs/arm64/a64proc.c:284` `static void limits(void)`
-- `forever` (function) `progs/arm64/a64proc.c:310` `static void *forever(void *arg)`
-- `main` (function) `progs/arm64/a64proc.c:316` `int main(int argc, char **argv)`
-
-## progs/arm64/a64test.c
-Depends on: `progs/minios_abi.h`
-- `call6` (function) `progs/arm64/a64test.c:47` `static long call6(long n, long a, long b, long c, long d, long e, long f)`
-- `length` (function) `progs/arm64/a64test.c:64` `static long length(const char *s)`
-- `print` (function) `progs/arm64/a64test.c:70` `static void print(const char *s)`
-- `check` (function) `progs/arm64/a64test.c:74` `static void check(int ok, const char *what)`
-- `same` (function) `progs/arm64/a64test.c:81` `static int same(const char *a, const char *b)`
-- `files` (function) `progs/arm64/a64test.c:86` `static void files(void)`
-- `memory` (function) `progs/arm64/a64test.c:111` `static void memory(void)`
-- `registers` (function) `progs/arm64/a64test.c:131` `static void registers(void)` -- Docstring: Vector registers and callee state across system calls and * timer interrupts.
-- `keep` (function) `progs/arm64/a64test.c:144` `static int keep(long n)` -- Docstring: Memory, registers and descriptors belong to this program alone * while others run between the rounds.
-- `child` (function) `progs/arm64/a64test.c:160` `static int child(char *self)` -- long own = call3(SYS_getpid, 0, 0, 0), round, i, bad = 0, nap[2] = { 0, 2000000 }; double x = (double)n, y = x; for...
-- `run` (function) `progs/arm64/a64test.c:178` `static long run(long argc, char **argv)`
-
-## progs/asm/aes.s
-- `aes_rk` (function) `progs/asm/aes.s:3`
-- `aes_sb` (function) `progs/asm/aes.s:7`
-- `aes_rc` (function) `progs/asm/aes.s:11`
-- `aes_st` (function) `progs/asm/aes.s:15`
-- `aes_iv` (function) `progs/asm/aes.s:19`
-- `aes_read_all` (function) `progs/asm/aes.s:23`
-- `aes_write_all` (function) `progs/asm/aes.s:238`
-- `aes_has` (function) `progs/asm/aes.s:345`
-- `hex_val` (function) `progs/asm/aes.s:498`
-- `aes_parse_hex` (function) `progs/asm/aes.s:620`
-- `aes_gf_mul` (function) `progs/asm/aes.s:783`
-- `aes_xtime` (function) `progs/asm/aes.s:884`
-- `aes_rotl8` (function) `progs/asm/aes.s:933`
-- `aes_init_tables` (function) `progs/asm/aes.s:970`
-- `aes_key_expand` (function) `progs/asm/aes.s:1197`
-- `aes_add_round_key` (function) `progs/asm/aes.s:1646`
-- `aes_sub_bytes` (function) `progs/asm/aes.s:1721`
-- `aes_shift_rows` (function) `progs/asm/aes.s:1774`
-- `aes_mix_columns` (function) `progs/asm/aes.s:1993`
-- `aes_cipher` (function) `progs/asm/aes.s:2466`
-- `aes_iv_increment` (function) `progs/asm/aes.s:2565`
-- `aes_ctr_crypt` (function) `progs/asm/aes.s:2648`
-- `aes_hdr_put` (function) `progs/asm/aes.s:2791`
-- `aes_hdr_get` (function) `progs/asm/aes.s:2906`
-- `aes_tool_name` (function) `progs/asm/aes.s:3059`
-- `aes_run` (function) `progs/asm/aes.s:3077`
-- `main` (function) `progs/asm/aes.s:3807`
-
-## progs/asm/cp.s
-- `main` (function) `progs/asm/cp.s:3`
-
-## progs/asm/cvmfmt.s
-- `fwin` (function) `progs/asm/cvmfmt.s:3`
-- `fcanary` (function) `progs/asm/cvmfmt.s:7`
-- `main` (function) `progs/asm/cvmfmt.s:11`
-
-## progs/asm/fib.s
-- `fib` (function) `progs/asm/fib.s:3`
-- `main` (function) `progs/asm/fib.s:61`
+## mcp/mutate_mcp.sh
+- `run_one` (function) `mcp/mutate_mcp.sh:116` -- Each mutant runs the suite in its own directory with its own pid file and addon state, so the runs are independent...
 
 
 Next: [API_p13.md](API_p13.md)

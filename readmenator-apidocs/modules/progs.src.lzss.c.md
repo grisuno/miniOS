@@ -40,11 +40,11 @@ flowchart LR
 void *malloc();
 ```
 
-/** Docstring: Allocator names vendored code redirects to the kernel heap. ifndef ARM64_LIBC_STDLIB_H define ARM64_LIBC_STDLIB_H include <stddef.h>
+/** Docstring: Allocator names vendored code redirects to the kernel heap. ifndef PORT_LIBC_STDLIB_H define PORT_LIBC_STDLIB_H include <stddef.h>
 
 **Returns:** `void *`
 
-> **Inherited:** Documentation from [`malloc`](#malloc) (arch/arm64/libc/stdlib.h:5).
+> **Inherited:** Documentation from [`malloc`](#malloc) (arch/common/libc/stdlib.h:5).
 
 ---
 

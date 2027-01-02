@@ -466,6 +466,7 @@ struct net_tcp_sock {
     int           so_error;   /* pending error for SO_ERROR (positive errno) */
     unsigned long syn_deadline;
     unsigned long syn_retry;
+    unsigned long long cookie;
 };
 
 /* One received datagram. */
@@ -487,6 +488,7 @@ struct net_udp_sock {
     unsigned short pport;
     unsigned       head, count;
     struct net_udp_dgram q[NET_UDP_QUEUE];
+    unsigned long long cookie;
 };
 
 /** Docstring: One anonymous AF_UNIX socket pair (socketpair(2)): two ends,
@@ -503,6 +505,7 @@ struct net_unix_pair {
     int cloexec[2];
     unsigned char *buf[2];
     pipe_ring_t ring[2];
+    unsigned long long cookie;
 };
 
 /** Docstring: Socket table, heap-owned since the .bss diet: 16 x 18 KB.
@@ -519,6 +522,11 @@ static int net_udp_deliver(const unsigned char sip[4], unsigned short sport,
 static unsigned short net_udp_sport = NET_UDP_EPHEMERAL_MIN;
 static unsigned short net_tcp_sport = NET_EPHEMERAL_MIN;
 static unsigned int   net_tcp_seq = 0x6D696E69;
+static unsigned long long net_cookie_seq = 1;
+
+static unsigned long long net_next_cookie(void) {
+    return net_cookie_seq++;
+}
 
 static struct net_tcp_sock *net_sock_alloc(void) {
     int i;
@@ -529,6 +537,7 @@ static struct net_tcp_sock *net_sock_alloc(void) {
             net_sockets[i].in_use = 1;
             net_sockets[i].state = NET_TCP_CLOSED;
             net_sockets[i].pending = -1;
+            net_sockets[i].cookie = net_next_cookie();
             return &net_sockets[i];
         }
     }
@@ -1114,6 +1123,7 @@ int net_test_inject_tcp(const unsigned char peer[4], unsigned short pport,
 #define LNX_IPPROTO_TCP      6
 #define LNX_IPPROTO_UDP      17
 #define LNX_MSG_PEEK         0x2
+#define LNX_MSG_TRUNC        0x20
 #define LNX_MSG_DONTWAIT     0x40
 #define LNX_MSG_NOSIGNAL     0x4000
 #define LNX_SOL_SOCKET       1
@@ -1192,6 +1202,7 @@ static struct net_udp_sock *net_udp_alloc(void) {
         if (!net_udp_sockets[i].in_use) {
             kmemset(&net_udp_sockets[i], 0, sizeof(net_udp_sockets[i]));
             net_udp_sockets[i].in_use = 1;
+            net_udp_sockets[i].cookie = net_next_cookie();
             return &net_udp_sockets[i];
         }
     }
@@ -1495,11 +1506,12 @@ long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen
  * pointer validation lives here: callers validate their own buffers. */
 static long net_socket_recv_core(long fd, long buf, long len, long flags,
                                  unsigned char ip[4], unsigned short *port,
-                                 int *have_addr) {
+                                 int *have_addr, int *truncated) {
     int nonblock;
     if (!net_sys_is_socket(fd)) return -LNX_EBADF;
     if (flags & ~(long)NET_RECV_FLAGS_OK) return -LNX_EOPNOTSUPP;
     if (len < 0) return -LNX_EINVAL;
+    if (truncated) *truncated = 0;
     if (net_fd_udp(fd)) {
         struct net_udp_sock *u = &net_udp_sockets[fd - NET_UDP_FD_BASE];
         struct net_udp_dgram *g;
@@ -1512,6 +1524,7 @@ static long net_socket_recv_core(long fd, long buf, long len, long flags,
             yield();
         }
         g = &u->q[u->head];
+        if (g->len > len && truncated) *truncated = 1;
         n = g->len < len ? g->len : len;
         kmemcpy((void *)buf, g->data, (unsigned long)n);
         if (have_addr) {
@@ -1567,7 +1580,8 @@ long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long f
     if (flags & ~(long)NET_RECV_FLAGS_OK) return -LNX_EOPNOTSUPP;
     if (len < 0) return -LNX_EINVAL;
     if (len > 0 && !user_range_ok((unsigned long)buf, (unsigned long)len)) return -LNX_EFAULT;
-    rc = net_socket_recv_core(fd, buf, len, flags, ip, &port, from ? &have : 0);
+    rc = net_socket_recv_core(fd, buf, len, flags, ip, &port,
+                              from ? &have : 0, 0);
     if (rc < 0) return rc;
     if (from && have) {
         long sr = net_store_sockaddr(from, fromlen, ip, port);
@@ -1622,25 +1636,37 @@ long net_sys_sendmsg(long fd, long msg, long flags) {
     return rc;
 }
 
-static long net_unix_recv_core(long fd, long buf, long len, long flags);
+static long net_unix_recv_core(long fd, long buf, long len, long flags,
+                               int *truncated);
 
 /** Docstring: recvmsg(47): receive into a scatter of user iovecs. The
  * kernel copies through one bounded heap buffer, reports the peer into
- * msg_name when requested, and clears msg_control because MiniOS carries
+ * msg_name when requested (including unconnected UDP peers), reports
+ * truncation in msg_flags, and clears msg_control because MiniOS carries
  * no SCM_RIGHTS ancillary data. */
 long net_sys_recvmsg(long fd, long msg, long flags) {
-    long iov, iovlen, i, total = 0, name, namelen, n, copied = 0;
+    long iov, iovlen, i, total = 0, name, n, copied = 0;
+    unsigned int namelen;
     unsigned char *kbuf;
+    unsigned char ip[4];
+    unsigned short port = 0;
+    int have = 0, truncated = 0, unix_fd;
     long cap = net_fd_udp(fd) ? NET_UDP_DGRAM_MAX : NET_SOCK_RX_BUF;
     if (!net_sys_is_socket(fd) && !net_fd_unix(fd)) return -LNX_EBADF;
     if (!user_range_ok((unsigned long)msg, NET_MSGHDR_LEN)) return -LNX_EFAULT;
     iov = *(const long *)(msg + NET_MSGHDR_IOV_OFF);
     iovlen = *(const long *)(msg + NET_MSGHDR_IOVLEN_OFF);
     name = *(const long *)(msg + NET_MSGHDR_NAME_OFF);
-    namelen = *(const int *)(msg + NET_MSGHDR_NAMELEN_OFF);
+    namelen = *(const unsigned int *)(msg + NET_MSGHDR_NAMELEN_OFF);
+    unix_fd = net_fd_unix(fd);
     if (iovlen < 0 || iovlen > NET_IOV_MAX) return -LNX_EMSGSIZE;
     if (iovlen && !user_range_ok((unsigned long)iov, (unsigned long)iovlen * NET_IOV_LEN))
         return -LNX_EFAULT;
+    if (name && namelen > 0) {
+        unsigned int need = unix_fd ? 2U : (unsigned int)NET_SOCKADDR_IN_LEN;
+        unsigned int copy = namelen < need ? namelen : need;
+        if (!user_range_ok((unsigned long)name, copy)) return -LNX_EFAULT;
+    }
     for (i = 0; i < iovlen; i++) {
         long base = *(const long *)(iov + i * NET_IOV_LEN);
         long len = *(const long *)(iov + i * NET_IOV_LEN + 8);
@@ -1653,13 +1679,11 @@ long net_sys_recvmsg(long fd, long msg, long flags) {
     if (total <= 0) return 0;
     kbuf = (unsigned char *)kmalloc((unsigned long)total);
     if (!kbuf) return -12;
-    if (net_fd_unix(fd)) {
-        n = net_unix_recv_core(fd, (long)kbuf, total, flags);
+    if (unix_fd) {
+        n = net_unix_recv_core(fd, (long)kbuf, total, flags, &truncated);
     } else {
-        unsigned char ip[4];
-        unsigned short port = 0;
-        int have = 0;
-        n = net_socket_recv_core(fd, (long)kbuf, total, flags, ip, &port, &have);
+        n = net_socket_recv_core(fd, (long)kbuf, total, flags, ip, &port,
+                                 &have, &truncated);
     }
     if (n < 0) { kfree(kbuf); return n; }
     for (i = 0; i < iovlen && copied < n; i++) {
@@ -1675,23 +1699,25 @@ long net_sys_recvmsg(long fd, long msg, long flags) {
     kfree(kbuf);
     if (name && namelen > 0) {
         unsigned char sa[NET_SOCKADDR_IN_LEN];
-        int out_len = namelen < NET_SOCKADDR_IN_LEN ? (int)namelen : NET_SOCKADDR_IN_LEN;
+        unsigned int actual = 0;
         kmemset(sa, 0, sizeof(sa));
-        if (net_fd_tcp(fd)) {
-            struct net_tcp_sock *st = &net_sockets[fd - NET_FD_BASE];
-            net_put_sockaddr(sa, st->dip, st->dport);
-        } else if (net_fd_udp(fd)) {
-            struct net_udp_sock *u = &net_udp_sockets[fd - NET_UDP_FD_BASE];
-            if (u->connected) net_put_sockaddr(sa, u->pip, u->pport);
-        } else {
-            out_len = 0;
+        if (unix_fd) {
+            sa[0] = LNX_AF_UNIX;
+            sa[1] = 0;
+            actual = 2U;
+        } else if (have) {
+            net_put_sockaddr(sa, ip, port);
+            actual = (unsigned int)NET_SOCKADDR_IN_LEN;
         }
-        if (out_len > 0) kmemcpy((void *)name, sa, (unsigned long)out_len);
-        *(int *)(msg + NET_MSGHDR_NAMELEN_OFF) = NET_SOCKADDR_IN_LEN;
+        if (actual > 0) {
+            unsigned int copy = namelen < actual ? namelen : actual;
+            kmemcpy((void *)name, sa, (unsigned long)copy);
+        }
+        *(unsigned int *)(msg + NET_MSGHDR_NAMELEN_OFF) = actual;
     } else if (name) {
-        *(int *)(msg + NET_MSGHDR_NAMELEN_OFF) = 0;
+        *(unsigned int *)(msg + NET_MSGHDR_NAMELEN_OFF) = 0;
     }
-    *(int *)(msg + NET_MSGHDR_FLAGS_OFF) = 0;
+    *(int *)(msg + NET_MSGHDR_FLAGS_OFF) = truncated ? LNX_MSG_TRUNC : 0;
     *(long *)(msg + NET_MSGHDR_CONTROL_OFF) = 0;
     *(long *)(msg + NET_MSGHDR_CONTROLLEN_OFF) = 0;
     return copied;
@@ -1727,15 +1753,19 @@ long net_sys_shutdown(long fd, long how) {
 }
 
 long net_sys_close(long fd) {
-    if (net_fd_unix(fd)) return net_unix_close(fd);
-    if (net_fd_udp(fd)) {
+    long rc;
+    if (net_fd_unix(fd)) rc = net_unix_close(fd);
+    else if (net_fd_udp(fd)) {
         net_udp_sockets[fd - NET_UDP_FD_BASE].in_use = 0;
-        return 0;
+        rc = 0;
+    } else if (!net_fd_tcp(fd)) rc = -LNX_EBADF;
+    else {
+        tls_free_fd((int)(fd - NET_FD_BASE));
+        net_tcp_close(&net_sockets[fd - NET_FD_BASE]);
+        rc = 0;
     }
-    if (!net_fd_tcp(fd)) return -LNX_EBADF;
-    tls_free_fd((int)(fd - NET_FD_BASE));
-    net_tcp_close(&net_sockets[fd - NET_FD_BASE]);
-    return 0;
+    if (rc == 0) io_event_post();
+    return rc;
 }
 
 long net_sys_setsockopt(long fd, long level, long name, long val, long len) {
@@ -1981,6 +2011,7 @@ long net_sys_unix_socketpair(long family, long type, long protocol, long sv) {
     if (idx < 0) return -LNX_EMFILE;
     p = &net_unix_pairs[idx];
     kmemset(p, 0, sizeof(*p));
+    p->cookie = net_next_cookie();
     p->buf[0] = (unsigned char *)kmalloc(NET_UNIX_BUF);
     p->buf[1] = (unsigned char *)kmalloc(NET_UNIX_BUF);
     if (!p->buf[0] || !p->buf[1]) {
@@ -2018,7 +2049,8 @@ static unsigned net_unix_take(pipe_ring_t *r, unsigned char *dst,
 }
 
 /** Docstring: Kernel-buffer AF_UNIX receive core, no user-range checks. */
-static long net_unix_recv_core(long fd, long buf, long len, long flags) {
+static long net_unix_recv_core(long fd, long buf, long len, long flags,
+                               int *truncated) {
     struct net_unix_pair *p = net_unix_of(fd);
     pipe_ring_t *r;
     unsigned char *dst = (unsigned char *)buf;
@@ -2026,6 +2058,7 @@ static long net_unix_recv_core(long fd, long buf, long len, long flags) {
     if (!p) return -LNX_EBADF;
     if (flags & ~(long)NET_UNIX_FLAGS_OK) return -LNX_EOPNOTSUPP;
     if (len < 0) return -LNX_EINVAL;
+    if (truncated) *truncated = 0;
     end = net_unix_end(fd);
     r = &p->ring[end ^ 1];
     nonblock = p->nonblock[end] || (flags & LNX_MSG_DONTWAIT);
@@ -2040,6 +2073,7 @@ static long net_unix_recv_core(long fd, long buf, long len, long flags) {
         unsigned mlen, take, i;
         net_unix_take(r, two, 2, 1);
         mlen = (unsigned)two[0] | ((unsigned)two[1] << 8);
+        if (mlen > (unsigned)len && truncated) *truncated = 1;
         take = mlen < (unsigned)len ? mlen : (unsigned)len;
         if (take && net_unix_take(r, dst, take, !(flags & LNX_MSG_PEEK)) != take)
             return -LNX_EINVAL;
@@ -2057,7 +2091,7 @@ long net_sys_unix_recv(long fd, long buf, long len, long flags) {
     if (len < 0) return -LNX_EINVAL;
     if (len > 0 && !user_range_ok((unsigned long)buf, (unsigned long)len))
         return -LNX_EFAULT;
-    return net_unix_recv_core(fd, buf, len, flags);
+    return net_unix_recv_core(fd, buf, len, flags, 0);
 }
 
 long net_sys_unix_send(long fd, long buf, long len, long flags) {
@@ -2165,6 +2199,19 @@ long net_sys_unix_ioctl(long fd, long req, long arg) {
     if (req == LNX_FIOCLEX) { p->cloexec[end] = 1; return 0; }
     if (req == LNX_FIONCLEX) { p->cloexec[end] = 0; return 0; }
     return -LNX_ENOTTY;
+}
+
+/** Docstring: Generation cookie of a live socket descriptor, 0 when dead.
+ * Epoll stores it so reuse of the same fd number is detected. */
+unsigned long long net_fd_cookie(long fd) {
+    if (net_sockets && net_fd_tcp(fd))
+        return net_sockets[fd - NET_FD_BASE].cookie;
+    if (net_udp_sockets && net_fd_udp(fd))
+        return net_udp_sockets[fd - NET_UDP_FD_BASE].cookie;
+    if (net_unix_pairs && net_fd_unix(fd))
+        return (net_unix_pairs[(fd - NET_UNIX_FD_BASE) / 2].cookie << 1) |
+               (unsigned long long)net_unix_end(fd);
+    return 0;
 }
 
 /** Docstring: Unified poll readiness for any descriptor (sockets, UNIX

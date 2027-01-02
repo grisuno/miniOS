@@ -1,13 +1,13 @@
 # `kernel/sched.c`
 
-> Source: [kernel/sched.c:1](../../kernel/sched.c#L1) | language `c` | coverage 36.8% | [API index](../index.md)
+> Source: [kernel/sched.c:1](../../kernel/sched.c#L1) | language `c` | coverage 39.4% | [API index](../index.md)
 
 ## Contents
 
 - **Structs:** [`stop_row`](#stop_row), [`trap_frame_t`](#trap_frame_t)
 - **Type Aliases:** [`res0`](#res0), [`off_lo`](#off_lo)
-- **Functions:** [`user_trampoline`](#user_trampoline), [`fork_trampoline`](#fork_trampoline), [`exec_enter`](#exec_enter), [`PROC_KSTACK_OFF`](#proc_kstack_off), [`descriptor`](#descriptor), [`__attribute__`](#__attribute__), [`here`](#here), [`__attribute__`](#__attribute__), [`live`](#live), [`MXCSR`](#mxcsr), [`vma_ctx_alloc`](#vma_ctx_alloc), [`vma_ctx_free`](#vma_ctx_free), [`copy`](#copy), [`sched_lock`](#sched_lock), [`mm_view_claim_current`](#mm_view_claim_current), [`kstack_report`](#kstack_report), [`schedtop_report`](#schedtop_report), [`slot`](#slot), [`sys_ticks`](#sys_ticks), [`irqstat_report`](#irqstat_report), [`net_counters`](#net_counters), [`stub`](#stub), [`gdb_dump_report`](#gdb_dump_report), [`sched_idle_on_kernel_cr3`](#sched_idle_on_kernel_cr3), [`IRQ4`](#irq4), [`tss_init_ap`](#tss_init_ap), [`context`](#context), [`point`](#point), [`FSBASE`](#fsbase), [`sched_set_nice`](#sched_set_nice), [`seccomp_deny_one`](#seccomp_deny_one), [`seccomp_allow_one`](#seccomp_allow_one), [`seccomp_denied`](#seccomp_denied), [`smp_ap_idle_loop`](#smp_ap_idle_loop), [`rlimit_cpu_exceeded`](#rlimit_cpu_exceeded), [`isr_dispatch`](#isr_dispatch), [`syscall`](#syscall), [`BSP`](#bsp), [`proc_get`](#proc_get), [`proc_create`](#proc_create), [`cred_group_apply`](#cred_group_apply), [`cred_group_setgroups`](#cred_group_setgroups), [`cred_group_get`](#cred_group_get), [`proc_spawn_elf`](#proc_spawn_elf), [`schedule`](#schedule), [`schedule`](#schedule), [`yield`](#yield), [`returns`](#returns), [`do_exit`](#do_exit), [`do_thread_spawn`](#do_thread_spawn), [`registers`](#registers), [`itself`](#itself), [`fork_child_settid`](#fork_child_settid), [`do_fork`](#do_fork), [`do_fork_ex`](#do_fork_ex), [`shares`](#shares), [`MSR`](#msr), [`do_group_exit`](#do_group_exit), [`aslr_stack_bytes`](#aslr_stack_bytes), [`aslr_brk_pages`](#aslr_brk_pages), [`aslr_mmap_pages`](#aslr_mmap_pages), [`aslr_dyn_base`](#aslr_dyn_base), [`cli`](#cli), [`adopt`](#adopt), [`do_execve`](#do_execve), [`do_waitpid`](#do_waitpid), [`do_waitpid_linux`](#do_waitpid_linux), [`shell_reap_nb`](#shell_reap_nb), [`shell_reap_one`](#shell_reap_one), [`shell_nchildren`](#shell_nchildren), [`do_kill`](#do_kill), [`do_kill_code`](#do_kill_code), [`do_getpgid`](#do_getpgid), [`do_getsid`](#do_getsid), [`do_setpgid`](#do_setpgid), [`do_setsid`](#do_setsid), [`timer_tick`](#timer_tick), [`sched_init`](#sched_init), [`it`](#it), [`park`](#park), [`zeroed`](#zeroed)
-- **Macros:** [`MY_SYS_KSTK_TOP`](#my_sys_kstk_top), [`MY_USER_STACK_TOP`](#my_user_stack_top), [`MY_USER_LOAD_BASE`](#my_user_load_base), [`NMI_IST_STACK_SZ`](#nmi_ist_stack_sz), [`NMI_VECTOR`](#nmi_vector), [`NMI_IST_SLOT`](#nmi_ist_slot), [`KSTACK_SZ`](#kstack_sz), [`KSTACK_PAINT`](#kstack_paint), [`KSTACK_CANARY`](#kstack_canary)
+- **Functions:** [`user_trampoline`](#user_trampoline), [`fork_trampoline`](#fork_trampoline), [`exec_enter`](#exec_enter), [`PROC_KSTACK_OFF`](#proc_kstack_off), [`descriptor`](#descriptor), [`__attribute__`](#__attribute__), [`here`](#here), [`__attribute__`](#__attribute__), [`live`](#live), [`MXCSR`](#mxcsr), [`vma_ctx_alloc`](#vma_ctx_alloc), [`vma_ctx_free`](#vma_ctx_free), [`copy`](#copy), [`sched_lock`](#sched_lock), [`mm_view_claim_current`](#mm_view_claim_current), [`kstack_report`](#kstack_report), [`schedtop_report`](#schedtop_report), [`slot`](#slot), [`sys_ticks`](#sys_ticks), [`irqstat_report`](#irqstat_report), [`net_counters`](#net_counters), [`stub`](#stub), [`gdb_dump_report`](#gdb_dump_report), [`sched_idle_on_kernel_cr3`](#sched_idle_on_kernel_cr3), [`IRQ4`](#irq4), [`tss_init_ap`](#tss_init_ap), [`context`](#context), [`point`](#point), [`FSBASE`](#fsbase), [`sched_set_nice`](#sched_set_nice), [`smp_ap_idle_loop`](#smp_ap_idle_loop), [`rlimit_cpu_exceeded`](#rlimit_cpu_exceeded), [`isr_dispatch`](#isr_dispatch), [`syscall`](#syscall), [`BSP`](#bsp), [`proc_get`](#proc_get), [`proc_create`](#proc_create), [`cred_group_apply`](#cred_group_apply), [`cred_group_setgroups`](#cred_group_setgroups), [`cred_group_get`](#cred_group_get), [`proc_spawn_elf`](#proc_spawn_elf), [`schedule`](#schedule), [`io_event_seq`](#io_event_seq), [`io_event_post`](#io_event_post), [`io_event_nap`](#io_event_nap), [`tick_nap`](#tick_nap), [`idle_rest`](#idle_rest), [`schedule`](#schedule), [`yield`](#yield), [`returns`](#returns), [`do_exit`](#do_exit), [`do_thread_spawn`](#do_thread_spawn), [`registers`](#registers), [`itself`](#itself), [`fork_child_settid`](#fork_child_settid), [`do_fork`](#do_fork), [`proc_group_of`](#proc_group_of), [`wake_child_waiters_locked`](#wake_child_waiters_locked), [`globals`](#globals), [`arch_proc_maps`](#arch_proc_maps), [`do_fork_ex`](#do_fork_ex), [`shares`](#shares), [`MSR`](#msr), [`do_group_exit`](#do_group_exit), [`aslr_stack_bytes`](#aslr_stack_bytes), [`aslr_brk_pages`](#aslr_brk_pages), [`aslr_mmap_pages`](#aslr_mmap_pages), [`aslr_dyn_base`](#aslr_dyn_base), [`cli`](#cli), [`adopt`](#adopt), [`do_execve`](#do_execve), [`do_waitpid`](#do_waitpid), [`do_waitpid_linux`](#do_waitpid_linux), [`do_waitid_linux`](#do_waitid_linux), [`shell_reap_nb`](#shell_reap_nb), [`shell_reap_one`](#shell_reap_one), [`shell_nchildren`](#shell_nchildren), [`do_kill`](#do_kill), [`do_kill_code`](#do_kill_code), [`do_getpgid`](#do_getpgid), [`do_getsid`](#do_getsid), [`do_setpgid`](#do_setpgid), [`do_setsid`](#do_setsid), [`timer_tick`](#timer_tick), [`sched_init`](#sched_init), [`it`](#it), [`park`](#park), [`zeroed`](#zeroed)
+- **Macros:** [`MY_SYS_KSTK_TOP`](#my_sys_kstk_top), [`MY_USER_STACK_TOP`](#my_user_stack_top), [`MY_USER_LOAD_BASE`](#my_user_load_base), [`NMI_IST_STACK_SZ`](#nmi_ist_stack_sz), [`NMI_VECTOR`](#nmi_vector), [`NMI_IST_SLOT`](#nmi_ist_slot), [`KSTACK_SZ`](#kstack_sz), [`KSTACK_PAINT`](#kstack_paint), [`KSTACK_CANARY`](#kstack_canary), [`IDLE_RESTS`](#idle_rests), [`IDLE_HALTED`](#idle_halted)
 - **Variables:** [`sc_top_save`](#sc_top_save), [`isr_stub_table`](#isr_stub_table), [`net_rx_dropped`](#net_rx_dropped), [`mm_lock`](#mm_lock)
 
 ## Type Diagram
@@ -31,7 +31,7 @@ Solid arrows stay in this module, dashed arrows leave it.
 
 ```mermaid
 flowchart LR
-    n_kernel_sched_c____attribute___158(["__attribute__"])
+    n_kernel_sched_c____attribute___164(["__attribute__"])
     n_kernel_sched_c____attribute__(["__attribute__"])
     n_kernel_sched_c__mm_view_claim_current(["mm_view_claim_current"])
     n_kernel_sched_c__proc_get(["proc_get"])
@@ -47,13 +47,12 @@ flowchart LR
     n_kernel_sched_c__vma_ctx_alloc(["vma_ctx_alloc"])
     n_kernel_sched_c__vma_ctx_free(["vma_ctx_free"])
     n_kernel_sched_c__schedule(["schedule"])
-    n_kernel_sched_c__schedule_2234(["schedule"])
+    n_kernel_sched_c__idle_rest(["idle_rest"])
     n_kernel_sched_c__yield(["yield"])
+    n_kernel_sched_c__schedule_2348(["schedule"])
+    n_kernel_sched_c__wake_child_waiters_locked(["wake_child_waiters_locked"])
     n_kernel_sched_c__do_thread_spawn(["do_thread_spawn"])
-    n_kernel_sched_c__fork_child_settid(["fork_child_settid"])
-    n_kernel_sched_c__do_fork(["do_fork"])
-    n_kernel_sched_c__do_fork_ex(["do_fork_ex"])
-    n_kernel_sched_c____attribute___158 --> n_kernel_sched_c____attribute__
+    n_kernel_sched_c____attribute___164 --> n_kernel_sched_c____attribute__
     n_kernel_sched_c__mm_view_claim_current --> n_kernel_sched_c__proc_get
     n_kernel_sched_c__irqstat_report --> n_kernel_sched_c__net_counters
     n_kernel_sched_c__smp_ap_idle_loop --> n_kernel_sched_c__proc_get
@@ -67,16 +66,16 @@ flowchart LR
     n_kernel_sched_c__proc_create --> n_kernel_sched_c__vma_ctx_alloc
     n_kernel_sched_c__proc_create --> n_kernel_sched_c__vma_ctx_free
     n_kernel_sched_c__schedule --> n_kernel_sched_c____attribute__
-    n_kernel_sched_c__schedule_2234 --> n_kernel_sched_c__proc_get
-    n_kernel_sched_c__schedule_2234 --> n_kernel_sched_c__schedule
+    n_kernel_sched_c__idle_rest --> n_kernel_sched_c__proc_get
+    n_kernel_sched_c__idle_rest --> n_kernel_sched_c__yield
+    n_kernel_sched_c__schedule_2348 --> n_kernel_sched_c__proc_get
+    n_kernel_sched_c__schedule_2348 --> n_kernel_sched_c__schedule
     n_kernel_sched_c__yield --> n_kernel_sched_c__proc_get
     n_kernel_sched_c__yield --> n_kernel_sched_c__schedule
     n_kernel_sched_c__do_exit --> n_kernel_sched_c__proc_get
     n_kernel_sched_c__do_exit --> n_kernel_sched_c__schedule
+    n_kernel_sched_c__do_exit --> n_kernel_sched_c__wake_child_waiters_locked
     n_kernel_sched_c__do_thread_spawn --> n_kernel_sched_c__proc_get
-    n_kernel_sched_c__fork_child_settid --> n_kernel_sched_c__proc_get
-    n_kernel_sched_c__do_fork --> n_kernel_sched_c__do_fork_ex
-    n_kernel_sched_c__do_fork_ex --> n_kernel_sched_c__proc_get
 ```
 
 ## Structs
@@ -85,7 +84,7 @@ flowchart LR
 
 ### `stop_row`
 
-`struct` | [kernel/sched.c:579](../../kernel/sched.c#L579)
+`struct` | [kernel/sched.c:600](../../kernel/sched.c#L600)
 
 ```c
 struct stop_row { int pid; int tgid; int is_thr; int ppid; int state; int nice;
@@ -97,7 +96,7 @@ struct stop_row { int pid; int tgid; int is_thr; int ppid; int state; int nice;
 
 ### `trap_frame_t`
 
-`struct` | [kernel/sched.c:743](../../kernel/sched.c#L743)
+`struct` | [kernel/sched.c:764](../../kernel/sched.c#L764)
 
 ```c
 typedef struct
@@ -113,7 +112,7 @@ typedef struct
 
 ### `res0`
 
-`type_alias` | [kernel/sched.c:124](../../kernel/sched.c#L124)
+`type_alias` | [kernel/sched.c:130](../../kernel/sched.c#L130)
 
 ```c
 typedef struct __attribute__((packed)) { uint32_t res0;
@@ -135,7 +134,7 @@ entries; CPU 0 keeps selector 0x28 exactly as before.  The GDT lives at
 
 ### `off_lo`
 
-`type_alias` | [kernel/sched.c:158](../../kernel/sched.c#L158)
+`type_alias` | [kernel/sched.c:164](../../kernel/sched.c#L164)
 
 ```c
 typedef struct __attribute__((packed)) { uint16_t off_lo;
@@ -151,7 +150,7 @@ typedef struct __attribute__((packed)) { uint16_t off_lo;
 
 ### `user_trampoline`
 
-`function` `extern` | [kernel/sched.c:68](../../kernel/sched.c#L68)
+`function` `extern` | [kernel/sched.c:73](../../kernel/sched.c#L73)
 
 ```c
 extern void user_trampoline(void);
@@ -163,7 +162,7 @@ extern void user_trampoline(void);
 
 ### `fork_trampoline`
 
-`function` `extern` | [kernel/sched.c:69](../../kernel/sched.c#L69)
+`function` `extern` | [kernel/sched.c:74](../../kernel/sched.c#L74)
 
 ```c
 extern void fork_trampoline(void);
@@ -175,7 +174,7 @@ extern void fork_trampoline(void);
 
 ### `exec_enter`
 
-`function` `extern` | [kernel/sched.c:87](../../kernel/sched.c#L87)
+`function` `extern` | [kernel/sched.c:92](../../kernel/sched.c#L92)
 
 ```c
 extern void exec_enter(unsigned long frame);
@@ -195,7 +194,7 @@ extern void exec_enter(unsigned long frame);
 
 ### `PROC_KSTACK_OFF`
 
-`function` | [kernel/sched.c:97](../../kernel/sched.c#L97)
+`function` | [kernel/sched.c:102](../../kernel/sched.c#L102)
 
 ```c
 * PROC_KSTACK_OFF (it cannot use C here). The asm derives both * immediates from headers/syscall_asm.h, so this assert is the single * check: if it fires, the struct changed and the macros in sched.h
@@ -215,7 +214,7 @@ extern void exec_enter(unsigned long frame);
 
 ### `descriptor`
 
-`function` | [kernel/sched.c:112](../../kernel/sched.c#L112)
+`function` | [kernel/sched.c:118](../../kernel/sched.c#L118)
 
 ```c
 * descriptor (two slots) per CPU past the 5 stage-2 entries. */ _Static_assert((5 + 2 * MAX_CPUS) * 8 == GDT64_SMP_BYTES, "GDT SMP size");
@@ -235,7 +234,7 @@ extern void exec_enter(unsigned long frame);
 
 ### `__attribute__`
 
-`function` | [kernel/sched.c:124](../../kernel/sched.c#L124)
+`function` | [kernel/sched.c:130](../../kernel/sched.c#L130)
 
 ```c
 typedef struct __attribute__((packed))
@@ -267,7 +266,7 @@ entries; CPU 0 keeps selector 0x28 exactly as before.  The GDT lives at
 
 ### `here`
 
-`function` | [kernel/sched.c:143](../../kernel/sched.c#L143)
+`function` | [kernel/sched.c:149](../../kernel/sched.c#L149)
 
 ```c
 * smp_ap_idle_loop here (idle_proc ctx.rsp points at the top). */ static char ap_idle_stack[MAX_CPUS][4096] __attribute__((aligned(16)));
@@ -287,7 +286,7 @@ entries; CPU 0 keeps selector 0x28 exactly as before.  The GDT lives at
 
 ### `__attribute__`
 
-`function` | [kernel/sched.c:158](../../kernel/sched.c#L158)
+`function` | [kernel/sched.c:164](../../kernel/sched.c#L164)
 
 ```c
 typedef struct __attribute__((packed))
@@ -311,7 +310,7 @@ typedef struct __attribute__((packed))
 
 ### `live`
 
-`function` | [kernel/sched.c:301](../../kernel/sched.c#L301)
+`function` | [kernel/sched.c:307](../../kernel/sched.c#L307)
 
 ```c
 * still be live (two procs on one kernel stack). Anything that is not * exactly a slot end is ignored, never freed. */ static int free_kstack(uint64_t top)
@@ -331,7 +330,7 @@ typedef struct __attribute__((packed))
 
 ### `MXCSR`
 
-`function` | [kernel/sched.c:321](../../kernel/sched.c#L321)
+`function` | [kernel/sched.c:327](../../kernel/sched.c#L327)
 
 ```c
 * A fresh image is explicit zeros plus the default MXCSR (0x1F80, all * exceptions masked): fxsa...
@@ -352,7 +351,7 @@ typedef struct __attribute__((packed))
 
 ### `vma_ctx_alloc`
 
-`function` | [kernel/sched.c:357](../../kernel/sched.c#L357)
+`function` | [kernel/sched.c:363](../../kernel/sched.c#L363)
 
 ```c
 vma_ctx_t *vma_ctx_alloc(void)
@@ -372,7 +371,7 @@ A private pool is VMA_MAX nodes from the kernel heap.
 
 ### `vma_ctx_free`
 
-`function` | [kernel/sched.c:367](../../kernel/sched.c#L367)
+`function` | [kernel/sched.c:373](../../kernel/sched.c#L373)
 
 ```c
 void vma_ctx_free(vma_ctx_t *c)
@@ -392,7 +391,7 @@ void vma_ctx_free(vma_ctx_t *c)
 
 ### `copy`
 
-`function` | [kernel/sched.c:377](../../kernel/sched.c#L377)
+`function` | [kernel/sched.c:383](../../kernel/sched.c#L383)
 
 ```c
 * copy (fail closed, fork refuses) instead of forging pointers. */ /* Name the link a fork could ...
@@ -415,7 +414,7 @@ void vma_ctx_free(vma_ctx_t *c)
 
 ### `sched_lock`
 
-`function` | [kernel/sched.c:467](../../kernel/sched.c#L467)
+`function` | [kernel/sched.c:473](../../kernel/sched.c#L473)
 
 ```c
 * hold sched_lock (+mm_lock at the swap sites);
@@ -435,7 +434,7 @@ void vma_ctx_free(vma_ctx_t *c)
 
 ### `mm_view_claim_current`
 
-`function` | [kernel/sched.c:528](../../kernel/sched.c#L528)
+`function` | [kernel/sched.c:549](../../kernel/sched.c#L549)
 
 ```c
 void mm_view_claim_current(void)
@@ -453,7 +452,7 @@ The running process installed a fresh view itself (execve, spawn restore): it is
 
 ### `kstack_report`
 
-`function` | [kernel/sched.c:535](../../kernel/sched.c#L535)
+`function` | [kernel/sched.c:556](../../kernel/sched.c#L556)
 
 ```c
 void kstack_report(void)
@@ -471,7 +470,7 @@ The shell [`kstack`](kernel.c.md#kstack) builtin calls this.
 
 ### `schedtop_report`
 
-`function` | [kernel/sched.c:578](../../kernel/sched.c#L578)
+`function` | [kernel/sched.c:599](../../kernel/sched.c#L599)
 
 ```c
 void schedtop_report(void)
@@ -489,7 +488,7 @@ Threads are CLONE_VM procs sharing an address space: the T/P column names them, 
 
 ### `slot`
 
-`function` | [kernel/sched.c:582](../../kernel/sched.c#L582)
+`function` | [kernel/sched.c:603](../../kernel/sched.c#L603)
 
 ```c
 * must not eat a quarter of a 16 KB slot (see the stack discipline * contract in CLAUDE.md). Fail-closed on OOM. */ struct stop_row *snap = (struct stop_row *)kmalloc(sizeof(struct stop_row) * MAX_PRO
@@ -509,7 +508,7 @@ Threads are CLONE_VM procs sharing an address space: the T/P column names them, 
 
 ### `sys_ticks`
 
-`function` | [kernel/sched.c:642](../../kernel/sched.c#L642)
+`function` | [kernel/sched.c:663](../../kernel/sched.c#L663)
 
 ```c
 * sys_ticks (PIT 100 Hz on the BSP, broadcast as IPIs to APs);
@@ -530,7 +529,7 @@ Threads are CLONE_VM procs sharing an address space: the T/P column names them, 
 
 ### `irqstat_report`
 
-`function` | [kernel/sched.c:646](../../kernel/sched.c#L646)
+`function` | [kernel/sched.c:667](../../kernel/sched.c#L667)
 
 ```c
 void irqstat_report(void)
@@ -548,7 +547,7 @@ Timer ticks come from sys_ticks (PIT 100 Hz on the BSP, broadcast as IPIs to APs
 
 ### `net_counters`
 
-`function` `extern` | [kernel/sched.c:649](../../kernel/sched.c#L649)
+`function` `extern` | [kernel/sched.c:670](../../kernel/sched.c#L670)
 
 ```c
 extern void net_counters(unsigned int *tx_frames, unsigned int *rx_frames);
@@ -563,7 +562,7 @@ Docstring: Frames sent and received by the card in use.
 | `tx_frames` | `unsigned int *` |  |  |
 | `rx_frames` | `unsigned int *` |  |  |
 
-> **Inherited:** Documentation from [`net_counters`](#net_counters) (headers/net.h:110).
+> **Inherited:** Documentation from [`net_counters`](#net_counters) (headers/net.h:113).
 
 *Called by:* [`irqstat_report`](#irqstat_report)
 
@@ -573,7 +572,7 @@ Docstring: Frames sent and received by the card in use.
 
 ### `stub`
 
-`function` | [kernel/sched.c:664](../../kernel/sched.c#L664)
+`function` | [kernel/sched.c:685](../../kernel/sched.c#L685)
 
 ```c
 * gdb stub (`make gdb`, then `target remote :1234` from the host). These * helpers are the seria...
@@ -596,7 +595,7 @@ Docstring: Frames sent and received by the card in use.
 
 ### `gdb_dump_report`
 
-`function` | [kernel/sched.c:711](../../kernel/sched.c#L711)
+`function` | [kernel/sched.c:732](../../kernel/sched.c#L732)
 
 ```c
 void gdb_dump_report(unsigned long addr, unsigned long len)
@@ -615,7 +614,7 @@ void gdb_dump_report(unsigned long addr, unsigned long len)
 
 ### `sched_idle_on_kernel_cr3`
 
-`function` | [kernel/sched.c:737](../../kernel/sched.c#L737)
+`function` | [kernel/sched.c:758](../../kernel/sched.c#L758)
 
 ```c
 int sched_idle_on_kernel_cr3(int cpu)
@@ -637,17 +636,18 @@ int sched_idle_on_kernel_cr3(int cpu)
 
 ### `IRQ4`
 
-`function` | [kernel/sched.c:810](../../kernel/sched.c#L810)
+`function` | [kernel/sched.c:831](../../kernel/sched.c#L831)
 
 ```c
-* IRQ4 (COM1, UART IER stays 0 so it never fires) + * IRQ5 (Sound Blaster 16 DMA done). In the mask register a bit set * means masked, so 0xC8 masks only IRQ3, IRQ6 and IRQ7. Masking IRQ5 * here starv
+* IRQ4 (COM1 receive, only to end a halt) + * IRQ5 (Sound Blaster 16 DMA done). In the mask register a bit set * means masked, so 0xC8 masks only IRQ3, IRQ6 and IRQ7. Masking IRQ5 * here starves the S
 ```
 
 **Parameters**
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `fires` | `UART IER stays 0 so it never` |  |  |
+| `receive` | `COM1` |  |  |
+| `halt` | `only to end a` |  |  |
 
 **Returns:** `*`
 
@@ -657,7 +657,7 @@ int sched_idle_on_kernel_cr3(int cpu)
 
 ### `tss_init_ap`
 
-`function` | [kernel/sched.c:884](../../kernel/sched.c#L884)
+`function` | [kernel/sched.c:905](../../kernel/sched.c#L905)
 
 ```c
 void tss_init_ap(int cpu)
@@ -681,7 +681,7 @@ The BSP wrote every descriptor in tss_init before the APs were woken, so the AP 
 
 ### `context`
 
-`function` | [kernel/sched.c:902](../../kernel/sched.c#L902)
+`function` | [kernel/sched.c:923](../../kernel/sched.c#L923)
 
 ```c
 * context (anything entered via k_exec_user) is inside a syscall * (entry swapped 0 in), and a c...
@@ -703,7 +703,7 @@ The BSP wrote every descriptor in tss_init before the APs were woken, so the AP 
 
 ### `point`
 
-`function` | [kernel/sched.c:915](../../kernel/sched.c#L915)
+`function` | [kernel/sched.c:936](../../kernel/sched.c#L936)
 
 ```c
 * return address as the resume point ("continue the ISR"), which * required the stranded ISR fra...
@@ -725,7 +725,7 @@ The BSP wrote every descriptor in tss_init before the APs were woken, so the AP 
 
 ### `FSBASE`
 
-`function` | [kernel/sched.c:927](../../kernel/sched.c#L927)
+`function` | [kernel/sched.c:948](../../kernel/sched.c#L948)
 
 ```c
 * for FSBASE (per-proc TLS): a thread preempted after arch_prctl * would otherwise resume with whatever base the next thread left * behind. GSBASE is deliberately untouched (live kernel per-CPU). */ i
@@ -745,7 +745,7 @@ The BSP wrote every descriptor in tss_init before the APs were woken, so the AP 
 
 ### `sched_set_nice`
 
-`function` | [kernel/sched.c:965](../../kernel/sched.c#L965)
+`function` | [kernel/sched.c:986](../../kernel/sched.c#L986)
 
 ```c
 int sched_set_nice(int pid, int nice)
@@ -763,77 +763,6 @@ Returns 0 or -1.
 | `nice` | `int` |  |  |
 
 **Returns:** `int`
-
----
-
-<a id="seccomp_deny_one"></a>
-
-### `seccomp_deny_one`
-
-`function` | [kernel/sched.c:974](../../kernel/sched.c#L974)
-
-```c
-int seccomp_deny_one(int pid, int n)
-```
-
-Seccomp-basic helpers: deny/allow one MiniOS syscall for pid.
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `pid` | `int` |  |  |
-| `n` | `int` |  |  |
-
-**Returns:** `int`
-
-*Calls:* [`SECCOMP_BIT`](headers.sched.h.md#seccomp_bit)
-
----
-
-<a id="seccomp_allow_one"></a>
-
-### `seccomp_allow_one`
-
-`function` | [kernel/sched.c:981](../../kernel/sched.c#L981)
-
-```c
-int seccomp_allow_one(int pid, int n)
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `pid` | `int` |  |  |
-| `n` | `int` |  |  |
-
-**Returns:** `int`
-
-*Calls:* [`SECCOMP_BIT`](headers.sched.h.md#seccomp_bit)
-
----
-
-<a id="seccomp_denied"></a>
-
-### `seccomp_denied`
-
-`function` | [kernel/sched.c:988](../../kernel/sched.c#L988)
-
-```c
-int seccomp_denied(int pid, int n)
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `pid` | `int` |  |  |
-| `n` | `int` |  |  |
-
-**Returns:** `int`
-
-*Calls:* [`SECCOMP_BIT`](headers.sched.h.md#seccomp_bit)
 
 ---
 
@@ -887,7 +816,7 @@ int rlimit_cpu_exceeded(int pid)
 
 ### `isr_dispatch`
 
-`function` | [kernel/sched.c:1220](../../kernel/sched.c#L1220)
+`function` | [kernel/sched.c:1222](../../kernel/sched.c#L1222)
 
 ```c
 void isr_dispatch(int vector, trap_frame_t *frame)
@@ -908,7 +837,7 @@ void isr_dispatch(int vector, trap_frame_t *frame)
 
 ### `syscall`
 
-`function` | [kernel/sched.c:1339](../../kernel/sched.c#L1339)
+`function` | [kernel/sched.c:1342](../../kernel/sched.c#L1342)
 
 ```c
 * outgoing syscall (see sched_rearm_kgs). Without * this the next entry swapgs puts garbage under GS * and the pid math faults. */ sched_rearm_kgs();
@@ -928,7 +857,7 @@ void isr_dispatch(int vector, trap_frame_t *frame)
 
 ### `BSP`
 
-`function` | [kernel/sched.c:1799](../../kernel/sched.c#L1799)
+`function` | [kernel/sched.c:1802](../../kernel/sched.c#L1802)
 
 ```c
 * CPU believe it is the BSP (wrong per-CPU identity, two CPUs * running the shell context) — the thread dies through the * scheduler instead and its parent reaps it with waitpid. */ if ((frame->cs & 3) == 3 && frame->rip >= 0x400000 && frame->rip < 0x0C000000)
@@ -951,7 +880,7 @@ void isr_dispatch(int vector, trap_frame_t *frame)
 
 ### `proc_get`
 
-`function` | [kernel/sched.c:1840](../../kernel/sched.c#L1840)
+`function` | [kernel/sched.c:1843](../../kernel/sched.c#L1843)
 
 ```c
 proc_t *proc_get(int pid)
@@ -965,7 +894,7 @@ proc_t *proc_get(int pid)
 
 **Returns:** `proc_t *`
 
-*Called by:* [`do_execve`](#do_execve), [`do_exit`](#do_exit), [`do_fork_ex`](#do_fork_ex), [`do_getpgid`](#do_getpgid), [`do_getsid`](#do_getsid), [`do_group_exit`](#do_group_exit), [`do_kill_code`](#do_kill_code), [`do_setpgid`](#do_setpgid), [`do_setsid`](#do_setsid), [`do_thread_spawn`](#do_thread_spawn), [`do_waitpid`](#do_waitpid), [`do_waitpid_linux`](#do_waitpid_linux) and 9 more
+*Called by:* [`do_execve`](#do_execve), [`do_exit`](#do_exit), [`do_fork_ex`](#do_fork_ex), [`do_getpgid`](#do_getpgid), [`do_getsid`](#do_getsid), [`do_group_exit`](#do_group_exit), [`do_kill_code`](#do_kill_code), [`do_setpgid`](#do_setpgid), [`do_setsid`](#do_setsid), [`do_thread_spawn`](#do_thread_spawn), [`do_waitid_linux`](#do_waitid_linux), [`do_waitpid`](#do_waitpid) and 12 more
 
 ---
 
@@ -973,7 +902,7 @@ proc_t *proc_get(int pid)
 
 ### `proc_create`
 
-`function` | [kernel/sched.c:1846](../../kernel/sched.c#L1846)
+`function` | [kernel/sched.c:1849](../../kernel/sched.c#L1849)
 
 ```c
 int proc_create(const char *name, int parent_pid)
@@ -996,7 +925,7 @@ int proc_create(const char *name, int parent_pid)
 
 ### `cred_group_apply`
 
-`function` | [kernel/sched.c:1947](../../kernel/sched.c#L1947)
+`function` | [kernel/sched.c:1952](../../kernel/sched.c#L1952)
 
 ```c
 int cred_group_apply(cred_op_t op, uint32_t a, uint32_t b, uint32_t c, uint32_t *old_id)
@@ -1018,7 +947,7 @@ The snapshot is consistent for handlers that return several ids at once.
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`cred_group_apply`](#cred_group_apply) (headers/sched.h:176).
+> **Inherited:** Documentation from [`cred_group_apply`](#cred_group_apply) (headers/sched.h:204).
 
 *Calls:* [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore)
 
@@ -1028,7 +957,7 @@ The snapshot is consistent for handlers that return several ids at once.
 
 ### `cred_group_setgroups`
 
-`function` | [kernel/sched.c:1966](../../kernel/sched.c#L1966)
+`function` | [kernel/sched.c:1971](../../kernel/sched.c#L1971)
 
 ```c
 int cred_group_setgroups(uint32_t n, const uint32_t *list)
@@ -1051,7 +980,7 @@ int cred_group_setgroups(uint32_t n, const uint32_t *list)
 
 ### `cred_group_get`
 
-`function` | [kernel/sched.c:1984](../../kernel/sched.c#L1984)
+`function` | [kernel/sched.c:1989](../../kernel/sched.c#L1989)
 
 ```c
 void cred_group_get(cred_t *out)
@@ -1071,7 +1000,7 @@ void cred_group_get(cred_t *out)
 
 ### `proc_spawn_elf`
 
-`function` | [kernel/sched.c:2185](../../kernel/sched.c#L2185)
+`function` | [kernel/sched.c:2194](../../kernel/sched.c#L2194)
 
 ```c
 int proc_spawn_elf(const char *name, void *data, unsigned size, int argc, char **argv)
@@ -1101,7 +1030,7 @@ See the inner note for why the newcomer paid. Flags saved/restored (not bare cli
 
 ### `schedule`
 
-`function` | [kernel/sched.c:2227](../../kernel/sched.c#L2227)
+`function` | [kernel/sched.c:2236](../../kernel/sched.c#L2236)
 
 ```c
 * that keeps schedule()'s own rbp runs the caller's frame accesses * (locals, leave/ret) on the ...
@@ -1111,7 +1040,97 @@ See the inner note for why the newcomer paid. Flags saved/restored (not bare cli
 
 *Calls:* [`sched_park_capture`](arch.x86.ctx_sw.S.md#sched_park_capture), [`__attribute__`](#__attribute__)
 
-*Called by:* [`do_exit`](#do_exit), [`do_waitpid`](#do_waitpid), [`do_waitpid_linux`](#do_waitpid_linux), [`schedule`](#schedule), [`yield`](#yield)
+*Called by:* [`do_exit`](#do_exit), [`do_waitid_linux`](#do_waitid_linux), [`do_waitpid`](#do_waitpid), [`do_waitpid_linux`](#do_waitpid_linux), [`schedule`](#schedule), [`yield`](#yield)
+
+---
+
+<a id="io_event_seq"></a>
+
+### `io_event_seq`
+
+`function` | [kernel/sched.c:2248](../../kernel/sched.c#L2248)
+
+```c
+unsigned io_event_seq(void)
+```
+
+Waiting without spinning (docs/spec/smp-sched.md, "Naps"): read the sequence, test the condition, then nap on that sequence.
+
+An event posted in between makes the nap return at once; every nap also ends at the next * timer tick, so a condition nobody posts is only noticed later. define NAP_IO   1 define NAP_TIME 2
+
+**Returns:** `unsigned`
+
+> **Inherited:** Documentation from [`io_event_seq`](#io_event_seq) (headers/sched.h:183).
+
+---
+
+<a id="io_event_post"></a>
+
+### `io_event_post`
+
+`function` | [kernel/sched.c:2261](../../kernel/sched.c#L2261)
+
+```c
+void io_event_post(void)
+```
+
+---
+
+<a id="io_event_nap"></a>
+
+### `io_event_nap`
+
+`function` | [kernel/sched.c:2302](../../kernel/sched.c#L2302)
+
+```c
+void io_event_nap(unsigned seq)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `seq` | `unsigned` |  |  |
+
+---
+
+<a id="tick_nap"></a>
+
+### `tick_nap`
+
+`function` | [kernel/sched.c:2306](../../kernel/sched.c#L2306)
+
+```c
+void tick_nap(void)
+```
+
+Sleep to the next timer tick, whatever is posted meanwhile.
+
+> **Inherited:** Documentation from [`tick_nap`](#tick_nap) (headers/sched.h:187).
+
+---
+
+<a id="idle_rest"></a>
+
+### `idle_rest`
+
+`function` | [kernel/sched.c:2326](../../kernel/sched.c#L2326)
+
+```c
+int idle_rest(int (*pending)(void))
+```
+
+Several processes may rest at once, each waiting for something of its own, so the round after a halt yields: every one gets to look at what the interrupt brought.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `void` | `int (*pending)( )` |  |  |
+
+**Returns:** `int`
+
+*Calls:* [`pending`](drivers.sb16.c.md#pending), [`arch_irq_enable_halt`](headers.arch.x86.cpu_ops.h.md#arch_irq_enable_halt), [`proc_get`](#proc_get), [`yield`](#yield)
 
 ---
 
@@ -1119,7 +1138,7 @@ See the inner note for why the newcomer paid. Flags saved/restored (not bare cli
 
 ### `schedule`
 
-`function` | [kernel/sched.c:2234](../../kernel/sched.c#L2234)
+`function` | [kernel/sched.c:2348](../../kernel/sched.c#L2348)
 
 ```c
 void schedule(void)
@@ -1133,7 +1152,7 @@ void schedule(void)
 
 ### `yield`
 
-`function` | [kernel/sched.c:2322](../../kernel/sched.c#L2322)
+`function` | [kernel/sched.c:2437](../../kernel/sched.c#L2437)
 
 ```c
 void yield(void)
@@ -1141,16 +1160,18 @@ void yield(void)
 
 *Calls:* [`proc_get`](#proc_get), [`schedule`](#schedule)
 
+*Called by:* [`idle_rest`](#idle_rest)
+
 ---
 
 <a id="returns"></a>
 
 ### `returns`
 
-`function` | [kernel/sched.c:2330](../../kernel/sched.c#L2330)
+`function` | [kernel/sched.c:2445](../../kernel/sched.c#L2445)
 
 ```c
-* that returns (and the resumed thread returns with IF=1). */ __asm__ volatile("cli");
+* that returns (and the resumed thread returns with IF=1). */ arch_irq_disable();
 ```
 
 **Parameters**
@@ -1167,7 +1188,7 @@ void yield(void)
 
 ### `do_exit`
 
-`function` | [kernel/sched.c:2337](../../kernel/sched.c#L2337)
+`function` | [kernel/sched.c:2452](../../kernel/sched.c#L2452)
 
 ```c
 void do_exit(int code)
@@ -1179,7 +1200,7 @@ void do_exit(int code)
 |---|---|---|---|
 | `code` | `int` |  |  |
 
-*Calls:* [`futex_wake`](headers.futex.h.md#futex_wake), [`user_page_present`](headers.kernel.h.md#user_page_present), [`kfd_view_release`](headers.sched.h.md#kfd_view_release), [`signal_notify_locked`](headers.sched.h.md#signal_notify_locked), [`spin_lock`](headers.spinlock.h.md#spin_lock), [`spin_unlock`](headers.spinlock.h.md#spin_unlock), [`proc_get`](#proc_get), [`schedule`](#schedule)
+*Calls:* [`futex_wake`](headers.futex.h.md#futex_wake), [`user_page_present`](headers.kernel.h.md#user_page_present), [`pcspk_release`](headers.pcspk.h.md#pcspk_release), [`kfd_view_release`](headers.sched.h.md#kfd_view_release), [`signal_notify_locked`](headers.sched.h.md#signal_notify_locked), [`spin_lock`](headers.spinlock.h.md#spin_lock), [`spin_unlock`](headers.spinlock.h.md#spin_unlock), [`proc_get`](#proc_get), [`schedule`](#schedule), [`wake_child_waiters_locked`](#wake_child_waiters_locked)
 
 *Called by:* [`BSP`](#bsp), [`do_kill_code`](#do_kill_code), [`isr_dispatch`](#isr_dispatch)
 
@@ -1189,7 +1210,7 @@ void do_exit(int code)
 
 ### `do_thread_spawn`
 
-`function` | [kernel/sched.c:2403](../../kernel/sched.c#L2403)
+`function` | [kernel/sched.c:2535](../../kernel/sched.c#L2535)
 
 ```c
 long do_thread_spawn(unsigned long fn, unsigned long stack, unsigned long arg)
@@ -1229,7 +1250,7 @@ Returns the child PID, or -1 when no slot or stack is usable.
 
 ### `registers`
 
-`function` | [kernel/sched.c:2441](../../kernel/sched.c#L2441)
+`function` | [kernel/sched.c:2575](../../kernel/sched.c#L2575)
 
 ```c
 * registers (float args would need XMM inheritance, which the * arg-passing contract does not carry: fn takes one integer arg). */ child->fpu_save = fpu_alloc_clean();
@@ -1250,7 +1271,7 @@ Returns the child PID, or -1 when no slot or stack is usable.
 
 ### `itself`
 
-`function` | [kernel/sched.c:2630](../../kernel/sched.c#L2630)
+`function` | [kernel/sched.c:2766](../../kernel/sched.c#L2766)
 
 ```c
 * the shell itself (use mrun first), and a CLONE_VM thread forking * would duplicate shared stat...
@@ -1272,7 +1293,7 @@ Returns the child PID, or -1 when no slot or stack is usable.
 
 ### `fork_child_settid`
 
-`function` | [kernel/sched.c:2671](../../kernel/sched.c#L2671)
+`function` | [kernel/sched.c:2807](../../kernel/sched.c#L2807)
 
 ```c
 void fork_child_settid(void)
@@ -1290,7 +1311,7 @@ A copy-on-write page privatizes through the #PF path, never touching the parent'
 
 ### `do_fork`
 
-`function` | [kernel/sched.c:2680](../../kernel/sched.c#L2680)
+`function` | [kernel/sched.c:2816](../../kernel/sched.c#L2816)
 
 ```c
 long do_fork(void)
@@ -1302,11 +1323,102 @@ long do_fork(void)
 
 ---
 
+<a id="proc_group_of"></a>
+
+### `proc_group_of`
+
+`function` | [kernel/sched.c:2835](../../kernel/sched.c#L2835)
+
+```c
+int proc_group_of(int pid)
+```
+
+First thread of pid's process; a slot that is no thread answers itself.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `pid` | `int` |  |  |
+
+**Returns:** `int`
+
+> **Inherited:** Documentation from [`proc_group_of`](#proc_group_of) (headers/sched.h:490).
+
+*Calls:* [`proc_get`](#proc_get)
+
+---
+
+<a id="wake_child_waiters_locked"></a>
+
+### `wake_child_waiters_locked`
+
+`function` | [kernel/sched.c:2851](../../kernel/sched.c#L2851)
+
+```c
+void wake_child_waiters_locked(int parent)
+```
+
+Wake the threads of a process sleeping in wait4: a child may be waited for by any of them.
+
+Caller holds sched_lock.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `parent` | `int` |  |  |
+
+*Called by:* [`do_exit`](#do_exit), [`do_group_exit`](#do_group_exit), [`do_kill_code`](#do_kill_code)
+
+---
+
+<a id="globals"></a>
+
+### `globals`
+
+`function` | [kernel/sched.c:2861](../../kernel/sched.c#L2861)
+
+```c
+* running address space lives in the globals (mm_view_enter);
+```
+
+**Returns:** `* running address space lives in the`
+
+*Calls:* [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore)
+
+---
+
+<a id="arch_proc_maps"></a>
+
+### `arch_proc_maps`
+
+`function` | [kernel/sched.c:2883](../../kernel/sched.c#L2883)
+
+```c
+unsigned arch_proc_maps(char *buf, unsigned cap)
+```
+
+One line per region of the caller's address space, lowest address first within each group: the image with its break, the mappings, the stack.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `buf` | `char *` |  |  |
+| `cap` | `unsigned` |  |  |
+
+**Returns:** `unsigned`
+
+*Calls:* [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore)
+
+---
+
 <a id="do_fork_ex"></a>
 
 ### `do_fork_ex`
 
-`function` | [kernel/sched.c:2693](../../kernel/sched.c#L2693)
+`function` | [kernel/sched.c:2910](../../kernel/sched.c#L2910)
 
 ```c
 long do_fork_ex(uint64_t set_tid, uint64_t clear_tid)
@@ -1321,7 +1433,7 @@ long do_fork_ex(uint64_t set_tid, uint64_t clear_tid)
 
 **Returns:** `long`
 
-*Calls:* [`rdmsr`](headers.arch.x86.msr.h.md#rdmsr), [`proc_sec_inherit`](headers.proc_sec.h.md#proc_sec_inherit), [`kfd_view_copy`](headers.sched.h.md#kfd_view_copy), [`kfd_view_release`](headers.sched.h.md#kfd_view_release), [`pt_free_user`](headers.sched.h.md#pt_free_user), [`sigstate_fork`](headers.sched.h.md#sigstate_fork), [`syscall_frame_current`](headers.sched.h.md#syscall_frame_current), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_restore_irq`](headers.spinlock.h.md#spin_restore_irq), [`spin_save_irq`](headers.spinlock.h.md#spin_save_irq), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore), [`tlb_shootdown`](kernel.mm.tlb.c.md#tlb_shootdown) and 2 more
+*Calls:* [`rdmsr`](headers.arch.x86.msr.h.md#rdmsr), [`exec_image_inherit`](headers.exec_image.h.md#exec_image_inherit), [`proc_sec_inherit`](headers.proc_sec.h.md#proc_sec_inherit), [`kfd_view_copy`](headers.sched.h.md#kfd_view_copy), [`kfd_view_release`](headers.sched.h.md#kfd_view_release), [`pt_free_user`](headers.sched.h.md#pt_free_user), [`sigstate_fork`](headers.sched.h.md#sigstate_fork), [`syscall_frame_current`](headers.sched.h.md#syscall_frame_current), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_restore_irq`](headers.spinlock.h.md#spin_restore_irq), [`spin_save_irq`](headers.spinlock.h.md#spin_save_irq), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore) and 3 more
 
 *Called by:* [`do_fork`](#do_fork)
 
@@ -1331,7 +1443,7 @@ long do_fork_ex(uint64_t set_tid, uint64_t clear_tid)
 
 ### `shares`
 
-`function` | [kernel/sched.c:2711](../../kernel/sched.c#L2711)
+`function` | [kernel/sched.c:2928](../../kernel/sched.c#L2928)
 
 ```c
 * thread on another CPU kept its writable translation and wrote straight * into frames the child now shares (the forked FreeDom renderer read the * parent's later pointers as garbage), so its TLB is s
@@ -1351,7 +1463,7 @@ long do_fork_ex(uint64_t set_tid, uint64_t clear_tid)
 
 ### `MSR`
 
-`function` | [kernel/sched.c:2752](../../kernel/sched.c#L2752)
+`function` | [kernel/sched.c:2966](../../kernel/sched.c#L2966)
 
 ```c
 * in the MSR (the PCB field refreshes on switch-out) and its FPU * regs live in the CPU (the PCB image refreshes on switch-out). * The child resumes user code directly, never through glibc init, * so
@@ -1371,7 +1483,7 @@ long do_fork_ex(uint64_t set_tid, uint64_t clear_tid)
 
 ### `do_group_exit`
 
-`function` | [kernel/sched.c:3007](../../kernel/sched.c#L3007)
+`function` | [kernel/sched.c:3224](../../kernel/sched.c#L3224)
 
 ```c
 void do_group_exit(int code)
@@ -1387,7 +1499,7 @@ A foreground leader (pid 0) is the shell context and cannot be zombified; its wo
 |---|---|---|---|
 | `code` | `int` |  |  |
 
-*Calls:* [`signal_notify_locked`](headers.sched.h.md#signal_notify_locked), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore), [`proc_get`](#proc_get)
+*Calls:* [`signal_notify_locked`](headers.sched.h.md#signal_notify_locked), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore), [`proc_get`](#proc_get), [`wake_child_waiters_locked`](#wake_child_waiters_locked)
 
 *Called by:* [`BSP`](#bsp), [`do_kill_code`](#do_kill_code), [`isr_dispatch`](#isr_dispatch)
 
@@ -1397,7 +1509,7 @@ A foreground leader (pid 0) is the shell context and cannot be zombified; its wo
 
 ### `aslr_stack_bytes`
 
-`function` | [kernel/sched.c:3045](../../kernel/sched.c#L3045)
+`function` | [kernel/sched.c:3263](../../kernel/sched.c#L3263)
 
 ```c
 unsigned long aslr_stack_bytes(void)
@@ -1407,7 +1519,7 @@ ASLR jitter, fresh per exec (TSC + ticks + per-exec counter, never zero for stac
 
 **Returns:** `unsigned long`
 
-> **Inherited:** Documentation from [`aslr_stack_bytes`](#aslr_stack_bytes) (headers/sched.h:483).
+> **Inherited:** Documentation from [`aslr_stack_bytes`](#aslr_stack_bytes) (headers/sched.h:523).
 
 *Called by:* [`do_execve`](#do_execve)
 
@@ -1417,7 +1529,7 @@ ASLR jitter, fresh per exec (TSC + ticks + per-exec counter, never zero for stac
 
 ### `aslr_brk_pages`
 
-`function` | [kernel/sched.c:3046](../../kernel/sched.c#L3046)
+`function` | [kernel/sched.c:3264](../../kernel/sched.c#L3264)
 
 ```c
 unsigned long aslr_brk_pages(void)
@@ -1431,7 +1543,7 @@ unsigned long aslr_brk_pages(void)
 
 ### `aslr_mmap_pages`
 
-`function` | [kernel/sched.c:3047](../../kernel/sched.c#L3047)
+`function` | [kernel/sched.c:3265](../../kernel/sched.c#L3265)
 
 ```c
 unsigned long aslr_mmap_pages(void)
@@ -1447,7 +1559,7 @@ unsigned long aslr_mmap_pages(void)
 
 ### `aslr_dyn_base`
 
-`function` | [kernel/sched.c:3048](../../kernel/sched.c#L3048)
+`function` | [kernel/sched.c:3266](../../kernel/sched.c#L3266)
 
 ```c
 unsigned long aslr_dyn_base(void)
@@ -1461,7 +1573,7 @@ unsigned long aslr_dyn_base(void)
 
 ### `cli`
 
-`function` | [kernel/sched.c:3057](../../kernel/sched.c#L3057)
+`function` | [kernel/sched.c:3275](../../kernel/sched.c#L3275)
 
 ```c
 * cli (disk PIO must never run with the timer held off);
@@ -1481,7 +1593,7 @@ unsigned long aslr_dyn_base(void)
 
 ### `adopt`
 
-`function` | [kernel/sched.c:3071](../../kernel/sched.c#L3071)
+`function` | [kernel/sched.c:3289](../../kernel/sched.c#L3289)
 
 ```c
 * adopt (armed by Linux O_CLOEXEC on open);
@@ -1501,7 +1613,7 @@ unsigned long aslr_dyn_base(void)
 
 ### `do_execve`
 
-`function` | [kernel/sched.c:3075](../../kernel/sched.c#L3075)
+`function` | [kernel/sched.c:3293](../../kernel/sched.c#L3293)
 
 ```c
 long do_execve(char *kpath, int kargc, char **kargv)
@@ -1541,7 +1653,7 @@ environment.
 
 **Returns:** `long`
 
-*Calls:* [`wrmsr`](headers.arch.x86.msr.h.md#wrmsr), [`proc_sec_exec`](headers.proc_sec.h.md#proc_sec_exec), [`proc_sec_set_exe`](headers.proc_sec.h.md#proc_sec_set_exe), [`kfd_view_cloexec`](headers.sched.h.md#kfd_view_cloexec), [`pt_free_user`](headers.sched.h.md#pt_free_user), [`sigstate_exec`](headers.sched.h.md#sigstate_exec), [`spawn_image_owner`](headers.spawn.h.md#spawn_image_owner), [`spawn_load_image`](headers.spawn.h.md#spawn_load_image), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_restore_irq`](headers.spinlock.h.md#spin_restore_irq), [`spin_save_irq`](headers.spinlock.h.md#spin_save_irq), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore) and 7 more
+*Calls:* [`wrmsr`](headers.arch.x86.msr.h.md#wrmsr), [`exec_image_bind`](headers.exec_image.h.md#exec_image_bind), [`exec_image_close`](headers.exec_image.h.md#exec_image_close), [`exec_image_map`](headers.exec_image.h.md#exec_image_map), [`exec_image_open`](headers.exec_image.h.md#exec_image_open), [`proc_sec_exec`](headers.proc_sec.h.md#proc_sec_exec), [`proc_sec_set_args`](headers.proc_sec.h.md#proc_sec_set_args), [`proc_sec_set_exe`](headers.proc_sec.h.md#proc_sec_set_exe), [`kfd_view_cloexec`](headers.sched.h.md#kfd_view_cloexec), [`pt_free_user`](headers.sched.h.md#pt_free_user), [`sigstate_exec`](headers.sched.h.md#sigstate_exec), [`spawn_image_owner`](headers.spawn.h.md#spawn_image_owner) and 11 more
 
 ---
 
@@ -1549,7 +1661,7 @@ environment.
 
 ### `do_waitpid`
 
-`function` | [kernel/sched.c:3383](../../kernel/sched.c#L3383)
+`function` | [kernel/sched.c:3575](../../kernel/sched.c#L3575)
 
 ```c
 int do_waitpid(int pid)
@@ -1571,13 +1683,13 @@ int do_waitpid(int pid)
 
 ### `do_waitpid_linux`
 
-`function` | [kernel/sched.c:3452](../../kernel/sched.c#L3452)
+`function` | [kernel/sched.c:3647](../../kernel/sched.c#L3647)
 
 ```c
-int do_waitpid_linux(int pid, int options, int *found, int *kind)
+int do_waitpid_linux(int pid, int options, int *found, int *kind, unsigned long *cpu_out)
 ```
 
-int      shell_reap_nb(int *pid_out, int *code_out); int      shell_reap_one(int pid, int *code_out); int      shell_nchildren(void); #define WAITPID_NONE (-0x7FFF) /* do_waitpid_linux: the caller has no matching child at all (-ECHILD). /* Job-control report kinds and the wait4 option bits that request them. define LINUX_WNOHANG       1 define WAITPID_EINTR       (-0x7FFD) define WAIT_KIND_NONE      0 define WAIT_KIND_STOPPED   1 define WAIT_KIND_CONTINUED 2 define LINUX_WUNTRACED     2 define LINUX_WCONTINUED    8 define WAITPID_NOCHILD (-0x7FFE)
+define WAITPID_EINTR       (-0x7FFD) define WAIT_KIND_NONE      0 define WAIT_KIND_STOPPED   1 define WAIT_KIND_CONTINUED 2 define LINUX_WUNTRACED     2 define LINUX_WCONTINUED    8 define WAITPID_NOCHILD (-0x7FFE) define LINUX_WEXITED   4 define LINUX_WNOWAIT   0x01000000 define LINUX_WSTOPPED  2 define LINUX_P_ALL     0 define LINUX_P_PID     1 define LINUX_P_PGID    2 define LINUX_P_PIDFD   3
 
 **Parameters**
 
@@ -1587,12 +1699,43 @@ int      shell_reap_nb(int *pid_out, int *code_out); int      shell_reap_one(int
 | `options` | `int` |  |  |
 | `found` | `int *` |  |  |
 | `kind` | `int *` |  |  |
+| `cpu_out` | `unsigned long *` |  |  |
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`do_waitpid_linux`](#do_waitpid_linux) (headers/sched.h:511).
+> **Inherited:** Documentation from [`do_waitpid_linux`](#do_waitpid_linux) (headers/sched.h:558).
 
-*Calls:* [`signal_pending_current`](headers.sched.h.md#signal_pending_current), [`spin_lock`](headers.spinlock.h.md#spin_lock), [`spin_unlock`](headers.spinlock.h.md#spin_unlock), [`proc_get`](#proc_get), [`schedule`](#schedule)
+*Calls:* [`signal_pending_locked`](headers.sched.h.md#signal_pending_locked), [`spin_lock`](headers.spinlock.h.md#spin_lock), [`spin_unlock`](headers.spinlock.h.md#spin_unlock), [`proc_get`](#proc_get), [`schedule`](#schedule)
+
+---
+
+<a id="do_waitid_linux"></a>
+
+### `do_waitid_linux`
+
+`function` | [kernel/sched.c:3740](../../kernel/sched.c#L3740)
+
+```c
+int do_waitid_linux(int idtype, long id, int options, int *found, int *kind, int *code, unsigned int *uid, unsigned long *cpu, int peek)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `idtype` | `int` |  |  |
+| `id` | `long` |  |  |
+| `options` | `int` |  |  |
+| `found` | `int *` |  |  |
+| `kind` | `int *` |  |  |
+| `code` | `int *` |  |  |
+| `uid` | `unsigned int *` |  |  |
+| `cpu` | `unsigned long *` |  |  |
+| `peek` | `int` |  |  |
+
+**Returns:** `int`
+
+*Calls:* [`signal_pending_locked`](headers.sched.h.md#signal_pending_locked), [`spin_lock`](headers.spinlock.h.md#spin_lock), [`spin_unlock`](headers.spinlock.h.md#spin_unlock), [`proc_get`](#proc_get), [`schedule`](#schedule)
 
 ---
 
@@ -1600,7 +1743,7 @@ int      shell_reap_nb(int *pid_out, int *code_out); int      shell_reap_one(int
 
 ### `shell_reap_nb`
 
-`function` | [kernel/sched.c:3471](../../kernel/sched.c#L3471)
+`function` | [kernel/sched.c:3767](../../kernel/sched.c#L3767)
 
 ```c
 int shell_reap_nb(int *pid_out, int *code_out)
@@ -1627,7 +1770,7 @@ Never blocks.
 
 ### `shell_reap_one`
 
-`function` | [kernel/sched.c:3485](../../kernel/sched.c#L3485)
+`function` | [kernel/sched.c:3781](../../kernel/sched.c#L3781)
 
 ```c
 int shell_reap_one(int pid, int *code_out)
@@ -1654,7 +1797,7 @@ Returns 1 with the code, or 0 when that pid is not a reaped zombie right now.
 
 ### `shell_nchildren`
 
-`function` | [kernel/sched.c:3497](../../kernel/sched.c#L3497)
+`function` | [kernel/sched.c:3793](../../kernel/sched.c#L3793)
 
 ```c
 int shell_nchildren(void)
@@ -1672,7 +1815,7 @@ Live non-free children of the caller (shell job table size).
 
 ### `do_kill`
 
-`function` | [kernel/sched.c:3523](../../kernel/sched.c#L3523)
+`function` | [kernel/sched.c:3819](../../kernel/sched.c#L3819)
 
 ```c
 int do_kill(int pid)
@@ -1698,7 +1841,7 @@ Killing self keeps the old do_exit path. A zombie on an AP is abandoned by the A
 
 ### `do_kill_code`
 
-`function` | [kernel/sched.c:3529](../../kernel/sched.c#L3529)
+`function` | [kernel/sched.c:3825](../../kernel/sched.c#L3825)
 
 ```c
 int do_kill_code(int pid, int code)
@@ -1717,7 +1860,7 @@ Killing the caller is a group exit.
 
 **Returns:** `int`
 
-*Calls:* [`signal_notify_locked`](headers.sched.h.md#signal_notify_locked), [`spin_lock`](headers.spinlock.h.md#spin_lock), [`spin_unlock`](headers.spinlock.h.md#spin_unlock), [`do_exit`](#do_exit), [`do_group_exit`](#do_group_exit), [`proc_get`](#proc_get)
+*Calls:* [`signal_notify_locked`](headers.sched.h.md#signal_notify_locked), [`spin_lock`](headers.spinlock.h.md#spin_lock), [`spin_unlock`](headers.spinlock.h.md#spin_unlock), [`do_exit`](#do_exit), [`do_group_exit`](#do_group_exit), [`proc_get`](#proc_get), [`wake_child_waiters_locked`](#wake_child_waiters_locked)
 
 *Called by:* [`do_kill`](#do_kill)
 
@@ -1727,7 +1870,7 @@ Killing the caller is a group exit.
 
 ### `do_getpgid`
 
-`function` | [kernel/sched.c:3561](../../kernel/sched.c#L3561)
+`function` | [kernel/sched.c:3858](../../kernel/sched.c#L3858)
 
 ```c
 int do_getpgid(int pid)
@@ -1753,7 +1896,7 @@ Errors are negative errno values, ready to return to ring 3.
 
 ### `do_getsid`
 
-`function` | [kernel/sched.c:3577](../../kernel/sched.c#L3577)
+`function` | [kernel/sched.c:3874](../../kernel/sched.c#L3874)
 
 ```c
 int do_getsid(int pid)
@@ -1775,7 +1918,7 @@ int do_getsid(int pid)
 
 ### `do_setpgid`
 
-`function` | [kernel/sched.c:3593](../../kernel/sched.c#L3593)
+`function` | [kernel/sched.c:3890](../../kernel/sched.c#L3890)
 
 ```c
 int do_setpgid(int pid, int pgid)
@@ -1798,7 +1941,7 @@ int do_setpgid(int pid, int pgid)
 
 ### `do_setsid`
 
-`function` | [kernel/sched.c:3625](../../kernel/sched.c#L3625)
+`function` | [kernel/sched.c:3922](../../kernel/sched.c#L3922)
 
 ```c
 int do_setsid(void)
@@ -1814,7 +1957,7 @@ int do_setsid(void)
 
 ### `timer_tick`
 
-`function` | [kernel/sched.c:3641](../../kernel/sched.c#L3641)
+`function` | [kernel/sched.c:3938](../../kernel/sched.c#L3938)
 
 ```c
 void timer_tick(void)
@@ -1826,7 +1969,7 @@ void timer_tick(void)
 
 ### `sched_init`
 
-`function` | [kernel/sched.c:3646](../../kernel/sched.c#L3646)
+`function` | [kernel/sched.c:3943](../../kernel/sched.c#L3943)
 
 ```c
 void sched_init(void)
@@ -1834,7 +1977,7 @@ void sched_init(void)
 
 ---- Functions ----
 
-> **Inherited:** Documentation from [`sched_init`](#sched_init) (headers/sched.h:417).
+> **Inherited:** Documentation from [`sched_init`](#sched_init) (headers/sched.h:449).
 
 *Calls:* [`wrmsr`](headers.arch.x86.msr.h.md#wrmsr), [`mouse_hw_init`](headers.drivers.mouse.h.md#mouse_hw_init), [`futex_init`](headers.futex.h.md#futex_init), [`rq_init`](headers.percpu_rq.h.md#rq_init), [`rcu_init`](headers.rcu.h.md#rcu_init), [`tick_register_audio`](headers.tick.h.md#tick_register_audio), [`tick_register_desktop`](headers.tick.h.md#tick_register_desktop), [`tick_register_usb`](headers.tick.h.md#tick_register_usb), [`tick_reset`](headers.tick.h.md#tick_reset)
 
@@ -1844,7 +1987,7 @@ void sched_init(void)
 
 ### `it`
 
-`function` | [kernel/sched.c:3656](../../kernel/sched.c#L3656)
+`function` | [kernel/sched.c:3953](../../kernel/sched.c#L3953)
 
 ```c
 * it (SPAWN/exec point proc 0 here transiently);
@@ -1864,7 +2007,7 @@ void sched_init(void)
 
 ### `park`
 
-`function` | [kernel/sched.c:3709](../../kernel/sched.c#L3709)
+`function` | [kernel/sched.c:4006](../../kernel/sched.c#L4006)
 
 ```c
 * an image its live FPU registers would be dropped by the preempt * park (the save path skips a null area). */ procs[0].fpu_save = fpu_alloc_clean();
@@ -1884,7 +2027,7 @@ void sched_init(void)
 
 ### `zeroed`
 
-`function` | [kernel/sched.c:3720](../../kernel/sched.c#L3720)
+`function` | [kernel/sched.c:4017](../../kernel/sched.c#L4017)
 
 ```c
 * still zeroed (kmemset happens inside idt_init) faults through a * null gate. Handlers for 32/33/44 are safe pre-mouse-init. */ idt_init();
@@ -1906,7 +2049,7 @@ void sched_init(void)
 
 ### `MY_SYS_KSTK_TOP`
 
-`macro` | [kernel/sched.c:55](../../kernel/sched.c#L55)
+`macro` | [kernel/sched.c:59](../../kernel/sched.c#L59)
 
 ```c
 #define MY_SYS_KSTK_TOP
@@ -1922,7 +2065,7 @@ Do not copy a bare address here: the historical MY_USER_STACK_TOP (0x07400000) w
 
 ### `MY_USER_STACK_TOP`
 
-`macro` | [kernel/sched.c:56](../../kernel/sched.c#L56)
+`macro` | [kernel/sched.c:60](../../kernel/sched.c#L60)
 
 ```c
 #define MY_USER_STACK_TOP
@@ -1934,7 +2077,7 @@ Do not copy a bare address here: the historical MY_USER_STACK_TOP (0x07400000) w
 
 ### `MY_USER_LOAD_BASE`
 
-`macro` | [kernel/sched.c:57](../../kernel/sched.c#L57)
+`macro` | [kernel/sched.c:61](../../kernel/sched.c#L61)
 
 ```c
 #define MY_USER_LOAD_BASE
@@ -1946,7 +2089,7 @@ Do not copy a bare address here: the historical MY_USER_STACK_TOP (0x07400000) w
 
 ### `NMI_IST_STACK_SZ`
 
-`macro` | [kernel/sched.c:138](../../kernel/sched.c#L138)
+`macro` | [kernel/sched.c:144](../../kernel/sched.c#L144)
 
 ```c
 #define NMI_IST_STACK_SZ
@@ -1960,7 +2103,7 @@ Private NMI stacks (TSS.ist1), one per CPU: the TLB shootdown NMI may land in th
 
 ### `NMI_VECTOR`
 
-`macro` | [kernel/sched.c:139](../../kernel/sched.c#L139)
+`macro` | [kernel/sched.c:145](../../kernel/sched.c#L145)
 
 ```c
 #define NMI_VECTOR
@@ -1972,7 +2115,7 @@ Private NMI stacks (TSS.ist1), one per CPU: the TLB shootdown NMI may land in th
 
 ### `NMI_IST_SLOT`
 
-`macro` | [kernel/sched.c:140](../../kernel/sched.c#L140)
+`macro` | [kernel/sched.c:146](../../kernel/sched.c#L146)
 
 ```c
 #define NMI_IST_SLOT
@@ -1984,7 +2127,7 @@ Private NMI stacks (TSS.ist1), one per CPU: the TLB shootdown NMI may land in th
 
 ### `KSTACK_SZ`
 
-`macro` | [kernel/sched.c:170](../../kernel/sched.c#L170)
+`macro` | [kernel/sched.c:176](../../kernel/sched.c#L176)
 
 ```c
 #define KSTACK_SZ
@@ -1998,7 +2141,7 @@ Private NMI stacks (TSS.ist1), one per CPU: the TLB shootdown NMI may land in th
 
 ### `KSTACK_PAINT`
 
-`macro` | [kernel/sched.c:183](../../kernel/sched.c#L183)
+`macro` | [kernel/sched.c:189](../../kernel/sched.c#L189)
 
 ```c
 #define KSTACK_PAINT
@@ -2020,10 +2163,36 @@ allocation rate only, never in the ISR path; the report is fail-closed
 
 ### `KSTACK_CANARY`
 
-`macro` | [kernel/sched.c:184](../../kernel/sched.c#L184)
+`macro` | [kernel/sched.c:190](../../kernel/sched.c#L190)
 
 ```c
 #define KSTACK_CANARY
+```
+
+---
+
+<a id="idle_rests"></a>
+
+### `IDLE_RESTS`
+
+`macro` | [kernel/sched.c:2311](../../kernel/sched.c#L2311)
+
+```c
+#define IDLE_RESTS
+```
+
+proc_t.resting: set while inside idle_rest, and left behind by a halt.
+
+---
+
+<a id="idle_halted"></a>
+
+### `IDLE_HALTED`
+
+`macro` | [kernel/sched.c:2312](../../kernel/sched.c#L2312)
+
+```c
+#define IDLE_HALTED
 ```
 
 ---
@@ -2034,7 +2203,7 @@ allocation rate only, never in the ISR path; the report is fail-closed
 
 ### `sc_top_save`
 
-`variable` `extern` | [kernel/sched.c:71](../../kernel/sched.c#L71)
+`variable` `extern` | [kernel/sched.c:76](../../kernel/sched.c#L76)
 
 ```c
 extern unsigned long sc_top_save[];
@@ -2048,7 +2217,7 @@ Per-pid kernel-stack tops the syscall entry saves (syscall_entry.S).
 
 ### `isr_stub_table`
 
-`variable` `extern` | [kernel/sched.c:167](../../kernel/sched.c#L167)
+`variable` `extern` | [kernel/sched.c:173](../../kernel/sched.c#L173)
 
 ```c
 extern void *isr_stub_table[];
@@ -2060,7 +2229,7 @@ extern void *isr_stub_table[];
 
 ### `net_rx_dropped`
 
-`variable` `extern` | [kernel/sched.c:650](../../kernel/sched.c#L650)
+`variable` `extern` | [kernel/sched.c:671](../../kernel/sched.c#L671)
 
 ```c
 extern unsigned int net_rx_dropped;
@@ -2072,7 +2241,7 @@ extern unsigned int net_rx_dropped;
 
 ### `mm_lock`
 
-`variable` `extern` | [kernel/sched.c:896](../../kernel/sched.c#L896)
+`variable` `extern` | [kernel/sched.c:917](../../kernel/sched.c#L917)
 
 ```c
 extern spinlock_t mm_lock;

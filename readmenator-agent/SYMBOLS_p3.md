@@ -1,8 +1,102 @@
-# Symbols (page 3 of 33)
+# Symbols (page 3 of 36)
 Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `console_putc` | function | `boot/uefi_stub.c:226` | `static void console_putc(char c)` |
+| `efi_block_io` | struct | `boot/uefi_stub.c:279` | `` |
+| `efi_block_media` | struct | `boot/uefi_stub.c:289` | `` |
+| `efi_boot_services` | struct | `boot/uefi_stub.c:127` | `` |
+| `efi_config_table` | struct | `boot/uefi_stub.c:185` | `` |
+| `efi_file` | type_alias | `boot/uefi_stub.c:322` | `typedef struct efi_file efi_file;` |
+| `efi_file` | struct | `boot/uefi_stub.c:331` | `` |
+| `efi_gop` | type_alias | `boot/uefi_stub.c:109` | `typedef struct efi_gop efi_gop;` |
+| `efi_gop` | struct | `boot/uefi_stub.c:111` | `` |
+| `efi_gop_mode` | struct | `boot/uefi_stub.c:101` | `` |
+| `efi_gop_mode_info` | struct | `boot/uefi_stub.c:92` | `` |
+| `efi_input_key` | struct | `boot/uefi_stub.c:64` | `` |
+| `efi_loaded_image` | struct | `boot/uefi_stub.c:316` | `` |
+| `efi_main` | function | `boot/uefi_stub.c:555` | `efi_status EFIABI efi_main(efi_handle image, efi_system_table *systab)` |
+| `efi_mem_desc` | struct | `boot/uefi_stub.c:119` | `` |
+| `efi_physical_addr` | type_alias | `boot/uefi_stub.c:37` | `typedef u64 efi_physical_addr;` |
+| `efi_pixel_bitmask` | struct | `boot/uefi_stub.c:85` | `` |
+| `efi_sfs` | struct | `boot/uefi_stub.c:345` | `` |
+| `efi_simple_text_output` | type_alias | `boot/uefi_stub.c:68` | `typedef struct efi_simple_text_output efi_simple_text_output;` |
+| `efi_simple_text_output` | struct | `boot/uefi_stub.c:72` | `` |
+| `efi_status` | type_alias | `boot/uefi_stub.c:35` | `typedef uintn efi_status;` |
+| `efi_system_table` | struct | `boot/uefi_stub.c:190` | `` |
+| `efi_table_header` | struct | `boot/uefi_stub.c:56` | `` |
+| `efi_virtual_addr` | type_alias | `boot/uefi_stub.c:38` | `typedef u64 efi_virtual_addr;` |
+| `find_rsdp` | function | `boot/uefi_stub.c:385` | `static u64 find_rsdp(void)` |
+| `halt_with` | function | `boot/uefi_stub.c:431` | `static void halt_with(const char *why)` |
+| `leave_firmware` | function | `boot/uefi_stub.c:475` | `static int leave_firmware(efi_handle image)` |
+| `put_hex` | function | `boot/uefi_stub.c:264` | `static void put_hex(u64 v)` |
+| `put_number` | function | `boot/uefi_stub.c:253` | `static void put_number(uintn v)` |
+| `puts_both` | function | `boot/uefi_stub.c:237` | `static void puts_both(const char *s)` |
+| `puts_con` | function | `boot/uefi_stub.c:248` | `static void puts_con(const u16 *s)` |
+| `range_is_ram` | function | `boot/uefi_stub.c:449` | `static int range_is_ram(u64 start, u64 end)` |
+| `read_memory_map` | function | `boot/uefi_stub.c:438` | `static int read_memory_map(void)` |
+| `u16` | type_alias | `boot/uefi_stub.c:30` | `typedef unsigned short u16;` |
+| `u32` | type_alias | `boot/uefi_stub.c:29` | `typedef unsigned int u32;` |
+| `u64` | type_alias | `boot/uefi_stub.c:27` | `typedef unsigned long long u64;` |
+| `u8` | type_alias | `boot/uefi_stub.c:31` | `typedef unsigned char u8;` |
+| `uintn` | type_alias | `boot/uefi_stub.c:34` | `typedef unsigned long uintn;` |
+| `w_u16` | function | `boot/uefi_stub.c:409` | `static void w_u16(unsigned long addr, unsigned v)` |
+| `w_u32` | function | `boot/uefi_stub.c:415` | `static void w_u32(unsigned long addr, unsigned long v)` |
+| `w_u64` | function | `boot/uefi_stub.c:423` | `static void w_u64(unsigned long addr, unsigned long long v)` |
+| `KSECTORS` | macro | `bootloader.c:19` | `#define KSECTORS` |
+| `main` | function | `bootloader.c:21` | `void main(void)` |
+| `AHCI_ABAR_INDEX` | macro | `drivers/ahci.c:41` | `#define AHCI_ABAR_INDEX` |
+| `AHCI_ALL_ONES` | macro | `drivers/ahci.c:90` | `#define AHCI_ALL_ONES` |
+| `AHCI_BOHC_BB` | macro | `drivers/ahci.c:58` | `#define AHCI_BOHC_BB` |
+| `AHCI_BOHC_BOS` | macro | `drivers/ahci.c:56` | `#define AHCI_BOHC_BOS` |
+| `AHCI_BOHC_OOS` | macro | `drivers/ahci.c:57` | `#define AHCI_BOHC_OOS` |
+| `AHCI_CAP2_BOH` | macro | `drivers/ahci.c:55` | `#define AHCI_CAP2_BOH` |
+| `AHCI_CAP_S64A` | macro | `drivers/ahci.c:51` | `#define AHCI_CAP_S64A` |
+| `AHCI_CAP_SSS` | macro | `drivers/ahci.c:52` | `#define AHCI_CAP_SSS` |
+| `AHCI_CH_BYTES` | macro | `drivers/ahci.c:111` | `#define AHCI_CH_BYTES` |
+| `AHCI_CH_CFL_H2D` | macro | `drivers/ahci.c:113` | `#define AHCI_CH_CFL_H2D` |
+| `AHCI_CH_PRDTL_SHIFT` | macro | `drivers/ahci.c:115` | `#define AHCI_CH_PRDTL_SHIFT` |
+| `AHCI_CH_WRITE` | macro | `drivers/ahci.c:114` | `#define AHCI_CH_WRITE` |
+| `AHCI_CLASS_BASE` | macro | `drivers/ahci.c:38` | `#define AHCI_CLASS_BASE` |
+| `AHCI_CLASS_PI` | macro | `drivers/ahci.c:40` | `#define AHCI_CLASS_PI` |
+| `AHCI_CLASS_SUB` | macro | `drivers/ahci.c:39` | `#define AHCI_CLASS_SUB` |
+| `AHCI_CL_ALIGN` | macro | `drivers/ahci.c:104` | `#define AHCI_CL_ALIGN` |
+| `AHCI_CL_BYTES` | macro | `drivers/ahci.c:103` | `#define AHCI_CL_BYTES` |
+| `AHCI_CMD_CR` | macro | `drivers/ahci.c:82` | `#define AHCI_CMD_CR` |
+| `AHCI_CMD_FR` | macro | `drivers/ahci.c:81` | `#define AHCI_CMD_FR` |
+| `AHCI_CMD_FRE` | macro | `drivers/ahci.c:80` | `#define AHCI_CMD_FRE` |
+| `AHCI_CMD_ICC_ACTIVE` | macro | `drivers/ahci.c:84` | `#define AHCI_CMD_ICC_ACTIVE` |
+| `AHCI_CMD_ICC_MASK` | macro | `drivers/ahci.c:83` | `#define AHCI_CMD_ICC_MASK` |
+| `AHCI_CMD_POD` | macro | `drivers/ahci.c:79` | `#define AHCI_CMD_POD` |
+| `AHCI_CMD_ST` | macro | `drivers/ahci.c:77` | `#define AHCI_CMD_ST` |
+| `AHCI_CMD_SUD` | macro | `drivers/ahci.c:78` | `#define AHCI_CMD_SUD` |
+| `AHCI_CT_ALIGN` | macro | `drivers/ahci.c:108` | `#define AHCI_CT_ALIGN` |
+| `AHCI_CT_BYTES` | macro | `drivers/ahci.c:107` | `#define AHCI_CT_BYTES` |
+| `AHCI_CT_PRDT_OFF` | macro | `drivers/ahci.c:109` | `#define AHCI_CT_PRDT_OFF` |
+| `AHCI_DMA_LIMIT_32` | macro | `drivers/ahci.c:142` | `#define AHCI_DMA_LIMIT_32` |
+| `AHCI_FIS_ALIGN` | macro | `drivers/ahci.c:106` | `#define AHCI_FIS_ALIGN` |
+| `AHCI_FIS_BYTES` | macro | `drivers/ahci.c:105` | `#define AHCI_FIS_BYTES` |
+| `AHCI_FIS_BYTES_H2D` | macro | `drivers/ahci.c:121` | `#define AHCI_FIS_BYTES_H2D` |
+| `AHCI_FIS_DEV_LBA` | macro | `drivers/ahci.c:120` | `#define AHCI_FIS_DEV_LBA` |
+| `AHCI_FIS_H2D_CMD` | macro | `drivers/ahci.c:119` | `#define AHCI_FIS_H2D_CMD` |
+| `AHCI_FIS_TYPE_H2D` | macro | `drivers/ahci.c:118` | `#define AHCI_FIS_TYPE_H2D` |
+| `AHCI_GHC_AE` | macro | `drivers/ahci.c:53` | `#define AHCI_GHC_AE` |
+| `AHCI_GHC_IE` | macro | `drivers/ahci.c:54` | `#define AHCI_GHC_IE` |
+| `AHCI_IS_TFES` | macro | `drivers/ahci.c:89` | `#define AHCI_IS_TFES` |
+| `AHCI_LBA48_LIMIT` | macro | `drivers/ahci.c:141` | `#define AHCI_LBA48_LIMIT` |
+| `AHCI_MAX_PORTS` | macro | `drivers/ahci.c:60` | `#define AHCI_MAX_PORTS` |
+| `AHCI_MAX_SECTORS` | macro | `drivers/ahci.c:138` | `#define AHCI_MAX_SECTORS` |
+| `AHCI_PORT_BASE` | macro | `drivers/ahci.c:61` | `#define AHCI_PORT_BASE` |
+| `AHCI_PORT_STRIDE` | macro | `drivers/ahci.c:62` | `#define AHCI_PORT_STRIDE` |
+| `AHCI_PRD_BYTES` | macro | `drivers/ahci.c:110` | `#define AHCI_PRD_BYTES` |
+| `AHCI_PRD_DBC_MASK` | macro | `drivers/ahci.c:116` | `#define AHCI_PRD_DBC_MASK` |
+| `AHCI_PX_CI` | macro | `drivers/ahci.c:75` | `#define AHCI_PX_CI` |
+| `AHCI_PX_CLB` | macro | `drivers/ahci.c:63` | `#define AHCI_PX_CLB` |
+| `AHCI_PX_CLBU` | macro | `drivers/ahci.c:64` | `#define AHCI_PX_CLBU` |
+| `AHCI_PX_CMD` | macro | `drivers/ahci.c:69` | `#define AHCI_PX_CMD` |
+| `AHCI_PX_FB` | macro | `drivers/ahci.c:65` | `#define AHCI_PX_FB` |
+| `AHCI_PX_FBU` | macro | `drivers/ahci.c:66` | `#define AHCI_PX_FBU` |
 | `AHCI_PX_IE` | macro | `drivers/ahci.c:68` | `#define AHCI_PX_IE` |
 | `AHCI_PX_IS` | macro | `drivers/ahci.c:67` | `#define AHCI_PX_IS` |
 | `AHCI_PX_SCTL` | macro | `drivers/ahci.c:73` | `#define AHCI_PX_SCTL` |
@@ -126,20 +220,21 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `FDT_MAX_DEPTH` | macro | `drivers/fdt.c:12` | `#define FDT_MAX_DEPTH` |
 | `FDT_NOP` | macro | `drivers/fdt.c:10` | `#define FDT_NOP` |
 | `FDT_PROP` | macro | `drivers/fdt.c:9` | `#define FDT_PROP` |
-| `fdt_be32` | function | `drivers/fdt.c:39` | `static unsigned fdt_be32(const unsigned char *p)` |
-| `fdt_bootargs` | function | `drivers/fdt.c:202` | `unsigned fdt_bootargs(const void *blob, char *out, unsigned cap)` |
-| `fdt_cells` | function | `drivers/fdt.c:69` | `static unsigned long fdt_cells(const unsigned char *p, unsigned cells)` |
-| `fdt_check` | function | `drivers/fdt.c:78` | `unsigned fdt_check(const void *blob)` |
-| `fdt_find_compatible` | function | `drivers/fdt.c:184` | `int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth,                  ...` |
-| `fdt_find_memory` | function | `drivers/fdt.c:193` | `int fdt_find_memory(const void *blob, unsigned reg_index,                     unsigned long *base...` |
-| `fdt_level_t` | struct | `drivers/fdt.c:30` | `` |
-| `fdt_list_has` | function | `drivers/fdt.c:60` | `static int fdt_list_has(const char *list, unsigned len, const char *want)` |
-| `fdt_node_done` | function | `drivers/fdt.c:96` | `static int fdt_node_done(const fdt_level_t *node, const fdt_level_t *parent, fdt_query_t *q)` |
-| `fdt_node_prop` | function | `drivers/fdt.c:112` | `static void fdt_node_prop(fdt_level_t *node, const char *name, unsigned name_max,                ...` |
+| `fdt_be32` | function | `drivers/fdt.c:42` | `static unsigned fdt_be32(const unsigned char *p)` |
+| `fdt_bootargs` | function | `drivers/fdt.c:217` | `unsigned fdt_bootargs(const void *blob, char *out, unsigned cap)` |
+| `fdt_cells` | function | `drivers/fdt.c:72` | `static unsigned long fdt_cells(const unsigned char *p, unsigned cells)` |
+| `fdt_check` | function | `drivers/fdt.c:81` | `unsigned fdt_check(const void *blob)` |
+| `fdt_find_compatible` | function | `drivers/fdt.c:191` | `int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth,                  ...` |
+| `fdt_find_memory` | function | `drivers/fdt.c:200` | `int fdt_find_memory(const void *blob, unsigned reg_index,                     unsigned long *base...` |
+| `fdt_first_cell` | function | `drivers/fdt.c:209` | `int fdt_first_cell(const void *blob, const char *name, unsigned *value)` |
+| `fdt_level_t` | struct | `drivers/fdt.c:33` | `` |
+| `fdt_list_has` | function | `drivers/fdt.c:63` | `static int fdt_list_has(const char *list, unsigned len, const char *want)` |
+| `fdt_node_done` | function | `drivers/fdt.c:99` | `static int fdt_node_done(const fdt_level_t *node, const fdt_level_t *parent, fdt_query_t *q)` |
+| `fdt_node_prop` | function | `drivers/fdt.c:115` | `static void fdt_node_prop(fdt_level_t *node, const char *name, unsigned name_max,                ...` |
 | `fdt_query_t` | struct | `drivers/fdt.c:18` | `` |
-| `fdt_streq` | function | `drivers/fdt.c:50` | `static int fdt_streq(const char *a, const char *b, unsigned limit)` |
-| `fdt_strnlen` | function | `drivers/fdt.c:44` | `static unsigned fdt_strnlen(const char *s, unsigned limit)` |
-| `fdt_walk` | function | `drivers/fdt.c:133` | `static int fdt_walk(const void *blob, fdt_query_t *q)` |
+| `fdt_streq` | function | `drivers/fdt.c:53` | `static int fdt_streq(const char *a, const char *b, unsigned limit)` |
+| `fdt_strnlen` | function | `drivers/fdt.c:47` | `static unsigned fdt_strnlen(const char *s, unsigned limit)` |
+| `fdt_walk` | function | `drivers/fdt.c:140` | `static int fdt_walk(const void *blob, fdt_query_t *q)` |
 | `IDE_BM_CMD_START` | macro | `drivers/ide.c:24` | `#define IDE_BM_CMD_START` |
 | `IDE_BM_CMD_TO_MEMORY` | macro | `drivers/ide.c:25` | `#define IDE_BM_CMD_TO_MEMORY` |
 | `IDE_BM_IO_MASK` | macro | `drivers/ide.c:20` | `#define IDE_BM_IO_MASK` |
@@ -401,100 +496,5 @@ Previous: [SYMBOLS_p2.md](SYMBOLS_p2.md)
 | `PCM2_CMD_SET_FREQ` | macro | `drivers/pcm2.c:32` | `#define PCM2_CMD_SET_FREQ` |
 | `PCM2_CMD_SPK_ON` | macro | `drivers/pcm2.c:33` | `#define PCM2_CMD_SPK_ON` |
 | `PCM2_CMD_STOP_NOW` | macro | `drivers/pcm2.c:35` | `#define PCM2_CMD_STOP_NOW` |
-| `PCM2_DMA_ADDR` | macro | `drivers/pcm2.c:52` | `#define PCM2_DMA_ADDR` |
-| `PCM2_DMA_CH1_ADDR` | macro | `drivers/pcm2.c:44` | `#define PCM2_DMA_CH1_ADDR` |
-| `PCM2_DMA_CH1_CNT` | macro | `drivers/pcm2.c:45` | `#define PCM2_DMA_CH1_CNT` |
-| `PCM2_DMA_CH1_MASK` | macro | `drivers/pcm2.c:49` | `#define PCM2_DMA_CH1_MASK` |
-| `PCM2_DMA_CH1_PAGE` | macro | `drivers/pcm2.c:46` | `#define PCM2_DMA_CH1_PAGE` |
-| `PCM2_DMA_CH1_SINGLE` | macro | `drivers/pcm2.c:43` | `#define PCM2_DMA_CH1_SINGLE` |
-| `PCM2_DMA_CH1_UNMASK` | macro | `drivers/pcm2.c:50` | `#define PCM2_DMA_CH1_UNMASK` |
-| `PCM2_DMA_COUNT` | macro | `drivers/pcm2.c:53` | `#define PCM2_DMA_COUNT` |
-| `PCM2_DMA_FF_CLR` | macro | `drivers/pcm2.c:48` | `#define PCM2_DMA_FF_CLR` |
-| `PCM2_DMA_MASK` | macro | `drivers/pcm2.c:47` | `#define PCM2_DMA_MASK` |
-| `PCM2_DMA_MODE_PORT` | macro | `drivers/pcm2.c:42` | `#define PCM2_DMA_MODE_PORT` |
-| `PCM2_DSP_RESET` | macro | `drivers/pcm2.c:27` | `#define PCM2_DSP_RESET` |
-| `PCM2_DSP_STATUS` | macro | `drivers/pcm2.c:29` | `#define PCM2_DSP_STATUS` |
-| `PCM2_DSP_WRITE_DATA` | macro | `drivers/pcm2.c:28` | `#define PCM2_DSP_WRITE_DATA` |
-| `PCM2_IRQ_ACK` | macro | `drivers/pcm2.c:30` | `#define PCM2_IRQ_ACK` |
-| `PCM2_PROBE_WAIT` | macro | `drivers/pcm2.c:55` | `#define PCM2_PROBE_WAIT` |
-| `PCM2_READY_MASK` | macro | `drivers/pcm2.c:54` | `#define PCM2_READY_MASK` |
-| `PCM2_SILENCE` | macro | `drivers/pcm2.c:56` | `#define PCM2_SILENCE` |
-| `loop` | function | `drivers/pcm2.c:150` | `* loop (the auto-init livelock is structurally impossible here). The IRQ  * path rejects a stray ...` |
-| `pcm2_active` | function | `drivers/pcm2.c:179` | `int pcm2_active(void)` |
-| `pcm2_arm_block` | function | `drivers/pcm2.c:135` | `static void pcm2_arm_block(void)` |
-| `pcm2_close` | function | `drivers/pcm2.c:282` | `void pcm2_close(int owner)` |
-| `pcm2_cmd` | function | `drivers/pcm2.c:90` | `static void pcm2_cmd(unsigned char c)` |
-| `pcm2_counters` | function | `drivers/pcm2.c:318` | `void pcm2_counters(pcm2_counters_t *out)` |
-| `pcm2_dma` | function | `drivers/pcm2.c:79` | `static unsigned char *pcm2_dma(void)` |
-| `pcm2_dma_program` | function | `drivers/pcm2.c:95` | `static void pcm2_dma_program(void)` |
-| `pcm2_dma_stop` | function | `drivers/pcm2.c:108` | `static void pcm2_dma_stop(void)` |
-| `pcm2_dsp_play` | function | `drivers/pcm2.c:112` | `static void pcm2_dsp_play(void)` |
-| `pcm2_irq` | function | `drivers/pcm2.c:293` | `void pcm2_irq(void)` |
-| `pcm2_open` | function | `drivers/pcm2.c:183` | `int pcm2_open(unsigned flags, int owner)` |
-| `pcm2_owner_live` | function | `drivers/pcm2.c:221` | `static int pcm2_owner_live(void)` |
-| `pcm2_poll` | function | `drivers/pcm2.c:306` | `void pcm2_poll(void)` |
-| `pcm2_release_locked` | function | `drivers/pcm2.c:226` | `static void pcm2_release_locked(void)` |
-| `pcm2_wait_write` | function | `drivers/pcm2.c:83` | `static int pcm2_wait_write(void)` |
-| `pcm2_wake_owner` | function | `drivers/pcm2.c:122` | `static void pcm2_wake_owner(void)` |
-| `pcm2_write` | function | `drivers/pcm2.c:235` | `int pcm2_write(const unsigned char *user, unsigned len, int owner)` |
-| `PCSPK_MAX_FREQ` | macro | `drivers/pcspk.c:20` | `#define PCSPK_MAX_FREQ` |
-| `PCSPK_MIN_FREQ` | macro | `drivers/pcspk.c:19` | `#define PCSPK_MIN_FREQ` |
-| `PIT_CH2_CMD` | macro | `drivers/pcspk.c:15` | `#define PIT_CH2_CMD` |
-| `PIT_CH2_DATA` | macro | `drivers/pcspk.c:14` | `#define PIT_CH2_DATA` |
-| `PIT_FREQ` | macro | `drivers/pcspk.c:17` | `#define PIT_FREQ` |
-| `SPEAKER_DATA_BIT` | macro | `drivers/pcspk.c:22` | `#define SPEAKER_DATA_BIT` |
-| `SPEAKER_ENABLE_BITS` | macro | `drivers/pcspk.c:24` | `#define SPEAKER_ENABLE_BITS` |
-| `SPEAKER_GATE_BIT` | macro | `drivers/pcspk.c:23` | `#define SPEAKER_GATE_BIT` |
-| `SPEAKER_PORT` | macro | `drivers/pcspk.c:16` | `#define SPEAKER_PORT` |
-| `pcspk_get_volume` | function | `drivers/pcspk.c:82` | `unsigned pcspk_get_volume(void)` |
-| `pcspk_init` | function | `drivers/pcspk.c:72` | `void pcspk_init(void)` |
-| `pcspk_off` | function | `drivers/pcspk.c:104` | `void pcspk_off(void)` |
-| `pcspk_ops_get_volume` | function | `drivers/pcspk.c:48` | `static unsigned pcspk_ops_get_volume(device_t *dev)` |
-| `pcspk_ops_off` | function | `drivers/pcspk.c:38` | `static void pcspk_ops_off(device_t *dev)` |
-| `pcspk_ops_set_volume` | function | `drivers/pcspk.c:43` | `static void pcspk_ops_set_volume(device_t *dev, unsigned vol)` |
-| `pcspk_ops_tone` | function | `drivers/pcspk.c:33` | `static void pcspk_ops_tone(device_t *dev, unsigned freq)` |
-| `pcspk_set_volume` | function | `drivers/pcspk.c:78` | `void pcspk_set_volume(unsigned volume)` |
-| `pcspk_tone` | function | `drivers/pcspk.c:86` | `void pcspk_tone(unsigned freq)` |
-| `RTC_BCD_FLAG` | macro | `drivers/rtc.c:22` | `#define RTC_BCD_FLAG` |
-| `RTC_CMOS_ADDR` | macro | `drivers/rtc.c:9` | `#define RTC_CMOS_ADDR` |
-| `RTC_CMOS_DATA` | macro | `drivers/rtc.c:10` | `#define RTC_CMOS_DATA` |
-| `RTC_HOUR_MAX` | macro | `drivers/rtc.c:25` | `#define RTC_HOUR_MAX` |
-| `RTC_HOUR_MIN` | macro | `drivers/rtc.c:24` | `#define RTC_HOUR_MIN` |
-| `RTC_MIN_MAX` | macro | `drivers/rtc.c:27` | `#define RTC_MIN_MAX` |
-| `RTC_MIN_MIN` | macro | `drivers/rtc.c:26` | `#define RTC_MIN_MIN` |
-| `RTC_REG_DAY` | macro | `drivers/rtc.c:15` | `#define RTC_REG_DAY` |
-| `RTC_REG_HOUR` | macro | `drivers/rtc.c:14` | `#define RTC_REG_HOUR` |
-| `RTC_REG_MIN` | macro | `drivers/rtc.c:13` | `#define RTC_REG_MIN` |
-| `RTC_REG_MON` | macro | `drivers/rtc.c:16` | `#define RTC_REG_MON` |
-| `RTC_REG_SEC` | macro | `drivers/rtc.c:12` | `#define RTC_REG_SEC` |
-| `RTC_REG_STATUS_A` | macro | `drivers/rtc.c:18` | `#define RTC_REG_STATUS_A` |
-| `RTC_REG_STATUS_B` | macro | `drivers/rtc.c:19` | `#define RTC_REG_STATUS_B` |
-| `RTC_REG_YEAR` | macro | `drivers/rtc.c:17` | `#define RTC_REG_YEAR` |
-| `RTC_SEC_MAX` | macro | `drivers/rtc.c:29` | `#define RTC_SEC_MAX` |
-| `RTC_SEC_MIN` | macro | `drivers/rtc.c:28` | `#define RTC_SEC_MIN` |
-| `RTC_UPDATE_IN_PROGRESS` | macro | `drivers/rtc.c:21` | `#define RTC_UPDATE_IN_PROGRESS` |
-| `RTC_UPDATE_WAIT` | macro | `drivers/rtc.c:33` | `#define RTC_UPDATE_WAIT` |
-| `rtc_cmos_read` | function | `drivers/rtc.c:35` | `static inline unsigned char rtc_cmos_read(unsigned char reg)` |
-| `rtc_from_bcd` | function | `drivers/rtc.c:40` | `static int rtc_from_bcd(unsigned char v)` |
-| `rtc_month_len` | function | `drivers/rtc.c:68` | `static int rtc_month_len(long full_year, long mon)` |
-| `rtc_read_date` | function | `drivers/rtc.c:78` | `int rtc_read_date(int *year, int *mon, int *day)` |
-| `rtc_read_tod` | function | `drivers/rtc.c:44` | `int rtc_read_tod(int *hour, int *min, int *sec)` |
-| `rtc_wall_seconds` | function | `drivers/rtc.c:102` | `int rtc_wall_seconds(unsigned long *out)` |
-| `DMA_CH1_ADDR` | macro | `drivers/sb16.c:75` | `#define DMA_CH1_ADDR` |
-| `DMA_CH1_CNT` | macro | `drivers/sb16.c:76` | `#define DMA_CH1_CNT` |
-| `DMA_CH1_MASK` | macro | `drivers/sb16.c:81` | `#define DMA_CH1_MASK` |
-| `DMA_CH1_PAGE` | macro | `drivers/sb16.c:77` | `#define DMA_CH1_PAGE` |
-| `DMA_CH1_SINGLE_READ` | macro | `drivers/sb16.c:68` | `#define DMA_CH1_SINGLE_READ` |
-| `DMA_CH1_UNMASK` | macro | `drivers/sb16.c:80` | `#define DMA_CH1_UNMASK` |
-| `DMA_FF_CLR` | macro | `drivers/sb16.c:79` | `#define DMA_FF_CLR` |
-| `DMA_MASK` | macro | `drivers/sb16.c:78` | `#define DMA_MASK` |
-| `DMA_MODE_PORT` | macro | `drivers/sb16.c:67` | `#define DMA_MODE_PORT` |
-| `IRQ` | function | `drivers/sb16.c:22` | `* QEMU audio backends never raise the completion IRQ (they only consume once * their engine buffer drains, which a...` |
-| `SB16_BASE_PORT` | macro | `drivers/sb16.c:48` | `#define SB16_BASE_PORT` |
-| `SB16_BUF` | macro | `drivers/sb16.c:85` | `#define SB16_BUF` |
-| `SB16_CMD_PLAY8` | macro | `drivers/sb16.c:57` | `#define SB16_CMD_PLAY8` |
-| `SB16_CMD_READ_VER` | macro | `drivers/sb16.c:55` | `#define SB16_CMD_READ_VER` |
-| `SB16_CMD_SET_FREQ` | macro | `drivers/sb16.c:56` | `#define SB16_CMD_SET_FREQ` |
-| `SB16_CMD_SPK_OFF` | macro | `drivers/sb16.c:59` | `#define SB16_CMD_SPK_OFF` |
 
 Next: [SYMBOLS_p4.md](SYMBOLS_p4.md)

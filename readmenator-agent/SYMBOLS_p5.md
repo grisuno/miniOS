@@ -1,8 +1,106 @@
-# Symbols (page 5 of 33)
+# Symbols (page 5 of 36)
 Previous: [SYMBOLS_p4.md](SYMBOLS_p4.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `xhc_ep_ctx` | function | `drivers/xhci.c:404` | `static unsigned char *xhc_ep_ctx(int slot, int ep)` |
+| `xhc_ep_ctx_build` | function | `drivers/xhci.c:418` | `static void xhc_ep_ctx_build(unsigned char *ep, unsigned type,                              unsig...` |
+| `xhc_ep_post` | function | `drivers/xhci.c:1162` | `static int xhc_ep_post(int index, int ep_index, void *buf, unsigned len)` |
+| `xhc_evt_advance` | function | `drivers/xhci.c:559` | `static void xhc_evt_advance(void)` |
+| `xhc_evt_next` | function | `drivers/xhci.c:535` | `static xhc_trb_t *xhc_evt_next(void)` |
+| `xhc_evt_trb_ptr` | function | `drivers/xhci.c:552` | `static xhc_trb_t *xhc_evt_trb_ptr(xhc_trb_t *ev)` |
+| `xhc_flush` | function | `drivers/xhci.c:386` | `static void xhc_flush(const void *p, unsigned long len)` |
+| `xhc_free_all` | function | `drivers/xhci.c:1464` | `static void xhc_free_all(void)` |
+| `xhc_get32` | function | `drivers/xhci.c:334` | `static unsigned xhc_get32(const unsigned char *base, unsigned off)` |
+| `xhc_get_config_desc` | function | `drivers/xhci.c:1333` | `static int xhc_get_config_desc(int index, unsigned char *buf, unsigned *len)` |
+| `xhc_get_device_desc` | function | `drivers/xhci.c:1316` | `static int xhc_get_device_desc(int index, unsigned char *buf)` |
+| `xhc_got` | function | `drivers/xhci.c:1197` | `static int xhc_got(int token)` |
+| `xhc_idle` | function | `drivers/xhci.c:393` | `static void xhc_idle(unsigned spin)` |
+| `xhc_in_ep` | function | `drivers/xhci.c:413` | `static unsigned char *xhc_in_ep(int ci)` |
+| `xhc_in_slot` | function | `drivers/xhci.c:409` | `static unsigned char *xhc_in_slot(void)` |
+| `xhc_info` | function | `drivers/xhci.c:1798` | `int xhc_info(unsigned *version, unsigned *slots, unsigned *ports,              unsigned *caplength)` |
+| `xhc_init` | function | `drivers/xhci.c:1658` | `int xhc_init(void)` |
+| `xhc_inl` | function | `drivers/xhci.c:1458` | `static unsigned xhc_inl(unsigned short port)` |
+| `xhc_now_ms` | function | `drivers/xhci.c:375` | `static unsigned long xhc_now_ms(void)` |
+| `xhc_op_read32` | function | `drivers/xhci.c:359` | `static unsigned xhc_op_read32(unsigned off)` |
+| `xhc_op_write32` | function | `drivers/xhci.c:363` | `static void xhc_op_write32(unsigned off, unsigned val)` |
+| `xhc_open_interface` | function | `drivers/xhci.c:863` | `int xhc_open_interface(int index, unsigned cls, unsigned sub, unsigned proto,                    ...` |
+| `xhc_outl` | function | `drivers/xhci.c:1454` | `static void xhc_outl(unsigned short port, unsigned val)` |
+| `xhc_pending_claim` | function | `drivers/xhci.c:586` | `static int xhc_pending_claim(xhc_trb_t *trb)` |
+| `xhc_pending_claim_len` | function | `drivers/xhci.c:570` | `static int xhc_pending_claim_len(xhc_trb_t *trb, unsigned len)` |
+| `xhc_pending_drop` | function | `drivers/xhci.c:590` | `static void xhc_pending_drop(int token)` |
+| `xhc_pending_t` | struct | `drivers/xhci.c:264` | `` |
+| `xhc_poll` | function | `drivers/xhci.c:595` | `int xhc_poll(void)` |
+| `xhc_poll_token` | function | `drivers/xhci.c:1252` | `int xhc_poll_token(int token)` |
+| `xhc_poll_token_limit` | function | `drivers/xhci.c:1233` | `int xhc_poll_token_limit(int token, unsigned budget_ms)` |
+| `xhc_port_count` | function | `drivers/xhci.c:749` | `int xhc_port_count(void)` |
+| `xhc_port_reset` | function | `drivers/xhci.c:776` | `int xhc_port_reset(int port)` |
+| `xhc_port_state` | function | `drivers/xhci.c:753` | `int xhc_port_state(int port, xhc_port_t *out)` |
+| `xhc_probe_note` | function | `drivers/xhci.c:1794` | `const char *xhc_probe_note(void)` |
+| `xhc_put16` | function | `drivers/xhci.c:345` | `static void xhc_put16(unsigned char *base, unsigned off, unsigned val)` |
+| `xhc_put32` | function | `drivers/xhci.c:327` | `static void xhc_put32(unsigned char *base, unsigned off, unsigned val)` |
+| `xhc_put64` | function | `drivers/xhci.c:339` | `static void xhc_put64(unsigned char *base, unsigned off,                       unsigned long long...` |
+| `xhc_puttrb` | function | `drivers/xhci.c:350` | `static void xhc_puttrb(xhc_trb_t *trb, unsigned long long param,                        unsigned ...` |
+| `xhc_reset_endpoint` | function | `drivers/xhci.c:723` | `int xhc_reset_endpoint(int index, int ep_index)` |
+| `xhc_ring_maybe_arm` | function | `drivers/xhci.c:949` | `static void xhc_ring_maybe_arm(xhc_ring_t *ring)` |
+| `xhc_ring_t` | struct | `drivers/xhci.c:250` | `` |
+| `xhc_ring_wrap` | function | `drivers/xhci.c:936` | `static void xhc_ring_wrap(int index, xhc_ring_t *ring, int ep)` |
+| `xhc_run_read32` | function | `drivers/xhci.c:371` | `static unsigned xhc_run_read32(unsigned off)` |
+| `xhc_run_write32` | function | `drivers/xhci.c:367` | `static void xhc_run_write32(unsigned off, unsigned val)` |
+| `xhc_setup_data` | function | `drivers/xhci.c:1082` | `static void xhc_setup_data(unsigned char *setup, unsigned char type,                            u...` |
+| `xhc_setup_nodata` | function | `drivers/xhci.c:1069` | `static void xhc_setup_nodata(unsigned char *setup, unsigned char type,                           ...` |
+| `xhc_slot_ctx` | function | `drivers/xhci.c:400` | `static unsigned char *xhc_slot_ctx(int slot)` |
+| `xhc_slot_ctx_build` | function | `drivers/xhci.c:439` | `static void xhc_slot_ctx_build(unsigned char *sc, unsigned speed,                                ...` |
+| `xhc_slot_doorbell` | function | `drivers/xhci.c:519` | `static void xhc_slot_doorbell(int slot, int ep)` |
+| `xhc_start` | function | `drivers/xhci.c:1593` | `static int xhc_start(unsigned contexts)` |
+| `xhc_status` | function | `drivers/xhci.c:654` | `static int xhc_status(int token)` |
+| `xhc_stride` | function | `drivers/xhci.c:300` | `static unsigned xhc_stride(void)` |
+| `xhc_transfer` | function | `drivers/xhci.c:1202` | `int xhc_transfer(int index, int ep_index, void *buf, unsigned len, int *got)` |
+| `xhc_transfer_async` | function | `drivers/xhci.c:1222` | `int xhc_transfer_async(int index, int ep_index, void *buf, unsigned len)` |
+| `xhc_trb_t` | struct | `drivers/xhci.c:239` | `` |
+| `xhc_wait` | function | `drivers/xhci.c:638` | `static int xhc_wait(int token, unsigned budget_ms)` |
+| `EXT4_ENCRYPT_FL` | macro | `fs/ext4.c:27` | `#define EXT4_ENCRYPT_FL` |
+| `EXT4_EXTENTS_FL` | macro | `fs/ext4.c:25` | `#define EXT4_EXTENTS_FL` |
+| `EXT4_EXT_MAGIC` | macro | `fs/ext4.c:20` | `#define EXT4_EXT_MAGIC` |
+| `EXT4_EXT_UNINIT` | macro | `fs/ext4.c:29` | `#define EXT4_EXT_UNINIT` |
+| `EXT4_INDEX_FL` | macro | `fs/ext4.c:26` | `#define EXT4_INDEX_FL` |
+| `EXT4_INLINE_FL` | macro | `fs/ext4.c:28` | `#define EXT4_INLINE_FL` |
+| `EXT4_MAGIC` | macro | `fs/ext4.c:19` | `#define EXT4_MAGIC` |
+| `EXT4_MBR_LINUX` | macro | `fs/ext4.c:30` | `#define EXT4_MBR_LINUX` |
+| `EXT4_SUPER_OFF` | macro | `fs/ext4.c:18` | `#define EXT4_SUPER_OFF` |
+| `EXT4_S_IFDIR` | macro | `fs/ext4.c:23` | `#define EXT4_S_IFDIR` |
+| `EXT4_S_IFLNK` | macro | `fs/ext4.c:24` | `#define EXT4_S_IFLNK` |
+| `EXT4_S_IFMT` | macro | `fs/ext4.c:21` | `#define EXT4_S_IFMT` |
+| `EXT4_S_IFREG` | macro | `fs/ext4.c:22` | `#define EXT4_S_IFREG` |
+| `ext4_list` | function | `fs/ext4.c:489` | `int ext4_list(const char *imgpath, const char *dirpath,               char names[][EXT4_NAME_MAX ...` |
+| `ext4_vfs_close` | function | `fs/ext4.c:688` | `int ext4_vfs_close(void *handle)` |
+| `ext4_vfs_fstat` | function | `fs/ext4.c:693` | `int ext4_vfs_fstat(void *handle, unsigned long *size_out)` |
+| `ext4_vfs_open` | function | `fs/ext4.c:589` | `int ext4_vfs_open(const char *path, int mode, void **handle)` |
+| `ext4_vfs_owner` | function | `fs/ext4.c:700` | `int ext4_vfs_owner(void *handle, unsigned *uid, unsigned *gid)` |
+| `ext4_vfs_read` | function | `fs/ext4.c:639` | `int ext4_vfs_read(void *handle, void *buf, unsigned long pos,                   unsigned long len)` |
+| `ext4_vfs_readdir` | function | `fs/ext4.c:717` | `static int ext4_vfs_readdir(const char *path, vfs_dirent_t *ents,         int cap)` |
+| `ext4_vfs_truncate` | function | `fs/ext4.c:708` | `int ext4_vfs_truncate(void *handle, unsigned long size)` |
+| `ext4_vfs_write` | function | `fs/ext4.c:679` | `int ext4_vfs_write(void *handle, const void *buf, unsigned long pos,                    unsigned ...` |
+| `ext_dev_base` | function | `fs/ext4.c:813` | `long ext_dev_base(void)` |
+| `ext_file_block` | function | `fs/ext4.c:468` | `static int ext_file_block(const fsimg_t *img, const ext_geo_t *g,                           const...` |
+| `ext_geo_t` | struct | `fs/ext4.c:44` | `` |
+| `ext_ino_t` | struct | `fs/ext4.c:115` | `` |
+| `ext_inode_off` | function | `fs/ext4.c:92` | `static int ext_inode_off(const fsimg_t *img, const ext_geo_t *g,                          unsigne...` |
+| `ext_ld16` | function | `fs/ext4.c:32` | `static unsigned ext_ld16(const unsigned char *p)` |
+| `ext_ld32` | function | `fs/ext4.c:36` | `static unsigned long ext_ld32(const unsigned char *p)` |
+| `ext_map` | function | `fs/ext4.c:175` | `static int ext_map(const fsimg_t *img, const ext_geo_t *g,                    const unsigned char...` |
+| `ext_map_down` | function | `fs/ext4.c:172` | `static int ext_map_down(const fsimg_t *img, const ext_geo_t *g, const unsigned char *root, unsigned nent, unsigned...` |
+| `ext_map_leaf` | function | `fs/ext4.c:215` | `static int ext_map_leaf(const fsimg_t *img, const ext_geo_t *g,                         const uns...` |
+| `ext_mbr_entry` | function | `fs/ext4.c:767` | `static int ext_mbr_entry(const unsigned char *mbr, int idx,                          unsigned lon...` |
+| `ext_parse_sb` | function | `fs/ext4.c:55` | `static int ext_parse_sb(const fsimg_t *img, ext_geo_t *g)` |
+| `ext_read_inode` | function | `fs/ext4.c:124` | `static int ext_read_inode(const fsimg_t *img, const ext_geo_t *g,                           unsig...` |
+| `ext_resolve` | function | `fs/ext4.c:360` | `static int ext_resolve(const fsimg_t *img, const ext_geo_t *g,                        const char ...` |
+| `ext_scan_dev` | function | `fs/ext4.c:792` | `static int ext_scan_dev(unsigned long total_sec,                         unsigned long *base_out)` |
+| `ext_split` | function | `fs/ext4.c:584` | `static int ext_split(const char *path, char *img, char *extp)` |
+| `only` | function | `fs/ext4.c:356` | `* listings only ('.' skipped, '..' refused). "" or "/" is root (2). */ static int ext_file_block(const fsimg_t *img...` |
+| `FAT_MBR_COUNT_OFF` | macro | `fs/fat32.c:117` | `#define FAT_MBR_COUNT_OFF` |
+| `FAT_MBR_ENTRY_SZ` | macro | `fs/fat32.c:113` | `#define FAT_MBR_ENTRY_SZ` |
+| `FAT_MBR_GPT_PROT` | macro | `fs/fat32.c:118` | `#define FAT_MBR_GPT_PROT` |
 | `FAT_MBR_NENTRY` | macro | `fs/fat32.c:114` | `#define FAT_MBR_NENTRY` |
 | `FAT_MBR_SIG_OFF` | macro | `fs/fat32.c:111` | `#define FAT_MBR_SIG_OFF` |
 | `FAT_MBR_START_OFF` | macro | `fs/fat32.c:116` | `#define FAT_MBR_START_OFF` |
@@ -36,124 +134,132 @@ Previous: [SYMBOLS_p4.md](SYMBOLS_p4.md)
 | `fsimg_open_file` | function | `fs/fsimg.c:15` | `int fsimg_open_file(const char *resolved, fsimg_t *img)` |
 | `fsimg_read` | function | `fs/fsimg.c:96` | `int fsimg_read(const fsimg_t *img, unsigned long off, void *buf,                unsigned long len)` |
 | `fsimg_split` | function | `fs/fsimg.c:112` | `int fsimg_split(const char *path, char *left, unsigned llen,                 char *right, unsigne...` |
-| `GETDENTS64_ALIGN` | macro | `fs/kfile.c:787` | `#define GETDENTS64_ALIGN` |
-| `GETDENTS64_NAME_OFF` | macro | `fs/kfile.c:786` | `#define GETDENTS64_NAME_OFF` |
-| `LINUX_DT_DIR` | macro | `fs/kfile.c:784` | `#define LINUX_DT_DIR` |
-| `LINUX_DT_REG` | macro | `fs/kfile.c:785` | `#define LINUX_DT_REG` |
-| `directory` | function | `fs/kfile.c:390` | `* empty directory by a directory (-20/-21 for a kind mismatch, -39 for a  * non-empty directory)....` |
-| `fs_drop` | function | `fs/kfile.c:72` | `static inline void fs_drop(irqflags_t flags)` |
-| `fs_rename_on_minifs` | function | `fs/kfile.c:372` | `static int fs_rename_on_minifs(const char *dst)` |
-| `fs_take` | function | `fs/kfile.c:68` | `static inline void fs_take(irqflags_t *flags)` |
-| `kevent_create` | function | `fs/kfile.c:150` | `KFILE *kevent_create(unsigned long long initval, int semaphore)` |
-| `kevent_read` | function | `fs/kfile.c:165` | `long kevent_read(KFILE *f, unsigned long long *out)` |
-| `kevent_readable` | function | `fs/kfile.c:201` | `int kevent_readable(KFILE *f)` |
-| `kevent_writable` | function | `fs/kfile.c:206` | `int kevent_writable(KFILE *f)` |
-| `kfclose` | function | `fs/kfile.c:479` | `int kfclose(KFILE *f)` |
-| `kfflush` | function | `fs/kfile.c:736` | `int kfflush(KFILE *f)` |
-| `kfgetc` | function | `fs/kfile.c:529` | `int kfgetc(KFILE *f)` |
-| `kfgets` | function | `fs/kfile.c:574` | `char *kfgets(char *buf, int size, KFILE *f)` |
-| `kfile_corrupt` | function | `fs/kfile.c:35` | `static int kfile_corrupt(const KFILE *f)` |
-| `kfile_getdents64` | function | `fs/kfile.c:813` | `long kfile_getdents64(KFILE *f, char *out, unsigned long cap)` |
-| `kfile_load_persistent` | function | `fs/kfile.c:446` | `int kfile_load_persistent(const char *path, char *buf, unsigned cap)` |
-| `kfile_save_persistent` | function | `fs/kfile.c:463` | `int kfile_save_persistent(const char *path, const char *tmp, const char *buf, unsigned len)` |
-| `kfile_stderr` | function | `fs/kfile.c:19` | `KFILE *kfile_stderr(void)` |
-| `kfile_stdin` | function | `fs/kfile.c:17` | `KFILE *kfile_stdin(void)` |
-| `kfile_stdout` | function | `fs/kfile.c:18` | `KFILE *kfile_stdout(void)` |
-| `kfopen` | function | `fs/kfile.c:266` | `KFILE *kfopen(const char *path, const char *mode)` |
-| `kfopen_dir` | function | `fs/kfile.c:245` | `KFILE *kfopen_dir(const char *resolved)` |
-| `kfputc` | function | `fs/kfile.c:768` | `int kfputc(int c, KFILE *f)` |
-| `kfputs` | function | `fs/kfile.c:762` | `int kfputs(const char *s, KFILE *f)` |
-| `kfread` | function | `fs/kfile.c:595` | `unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f)` |
-| `kfseek` | function | `fs/kfile.c:711` | `int kfseek(KFILE *f, long offset, int whence)` |
-| `kftell` | function | `fs/kfile.c:732` | `long kftell(KFILE *f)` |
-| `kfungetc` | function | `fs/kfile.c:588` | `int kfungetc(int c, KFILE *f)` |
-| `kfwrite` | function | `fs/kfile.c:643` | `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFILE *f)` |
-| `kpipe_grow` | function | `fs/kfile.c:218` | `static int kpipe_grow(pipe_ring_t *ring)` |
-| `kpipe_is_write_end` | function | `fs/kfile.c:211` | `int kpipe_is_write_end(KFILE *f)` |
-| `kpipe_pair` | function | `fs/kfile.c:80` | `int kpipe_pair(KFILE **rend_out, KFILE **wend_out)` |
-| `kpipe_state` | function | `fs/kfile.c:132` | `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen)` |
-| `krewind` | function | `fs/kfile.c:773` | `void krewind(KFILE *f)` |
-| `recovery` | function | `fs/kfile.c:30` | `* halts the machine with no recovery (the DOOM ABI-drift black screen),  * so every public KFILE ...` |
-| `DE_NAME` | macro | `fs/minifs.c:15` | `#define DE_NAME(de)` |
-| `DE_NAME_W` | macro | `fs/minifs.c:16` | `#define DE_NAME_W(de)` |
-| `MINIFS_INODE_CRC_OFF` | macro | `fs/minifs.c:134` | `#define MINIFS_INODE_CRC_OFF` |
-| `MINIFS_RUN_BLOCKS` | macro | `fs/minifs.c:1323` | `#define MINIFS_RUN_BLOCKS` |
-| `blk_free` | function | `fs/minifs.c:104` | `static void blk_free(unsigned char *b)` |
-| `blk_new` | function | `fs/minifs.c:24` | `static unsigned char *blk_new(void);` |
-| `blocks` | function | `fs/minifs.c:559` | `* blocks (self-protection);` |
-| `bm_clear` | function | `fs/minifs.c:213` | `static void bm_clear(unsigned char *bm, unsigned int bit)` |
-| `bm_set` | function | `fs/minifs.c:209` | `static void bm_set(unsigned char *bm, unsigned int bit)` |
-| `bm_test` | function | `fs/minifs.c:205` | `static int bm_test(unsigned char *bm, unsigned int bit)` |
-| `div_round_up` | function | `fs/minifs.c:87` | `static unsigned int div_round_up(unsigned int n, unsigned int d)` |
-| `first` | function | `fs/minifs.c:560` | `* keep the first (oldest) snapshot. */ void minifs_journal_touch(unsigned int phys)` |
-| `fs_access` | function | `fs/minifs.c:988` | `static int fs_access(const MiniFSInode *in, int want)` |
-| `fs_dir_perm` | function | `fs/minifs.c:994` | `static int fs_dir_perm(int pin, const MiniFSInode *child, int want)` |
-| `fs_gid` | function | `fs/minifs.c:985` | `static uint32_t fs_gid(void)` |
-| `fs_inode_check` | function | `fs/minifs.c:146` | `static int fs_inode_check(const MiniFSInode *in)` |
-| `fs_inode_free_all_blocks` | function | `fs/minifs.c:368` | `static void fs_inode_free_all_blocks(MiniFSInode *inode)` |
-| `fs_inode_set_block` | function | `fs/minifs.c:293` | `static int fs_inode_set_block(MiniFSInode *inode, unsigned int logblk,                           ...` |
-| `fs_namecmp` | function | `fs/minifs.c:687` | `static int fs_namecmp(const char *a, unsigned char alen, const char *b)` |
-| `fs_path_parent` | function | `fs/minifs.c:1005` | `static int fs_path_parent(const char *path, int *pin, char *name)` |
-| `fs_read_inode` | function | `fs/minifs.c:171` | `static int fs_read_inode(unsigned int num, MiniFSInode *out)` |
-| `fs_root` | function | `fs/minifs.c:986` | `static int fs_root(void)` |
-| `fs_uid` | function | `fs/minifs.c:984` | `static uint32_t fs_uid(void)` |
-| `fs_write_inode` | function | `fs/minifs.c:183` | `static int fs_write_inode(unsigned int num, const MiniFSInode *in)` |
-| `fs_write_super` | function | `fs/minifs.c:111` | `static int fs_write_super(void)` |
-| `instead` | function | `fs/minifs.c:131` | `* kernel stored the same crc at offset 76 instead (byte order the old  * write path used), so a r...` |
-| `journal_load_super` | function | `fs/minifs.c:450` | `static void journal_load_super(void)` |
-| `journal_save_entries` | function | `fs/minifs.c:482` | `static void journal_save_entries(void)` |
-| `journal_save_super` | function | `fs/minifs.c:468` | `static void journal_save_super(unsigned int state)` |
-| `minifs_access` | function | `fs/minifs.c:1546` | `int minifs_access(const char *path)` |
-| `minifs_access_ino` | function | `fs/minifs.c:1550` | `int minifs_access_ino(int inode_num, int want)` |
-| `minifs_alloc_block` | function | `fs/minifs.c:219` | `int minifs_alloc_block(void)` |
-| `minifs_alloc_inode` | function | `fs/minifs.c:244` | `int minifs_alloc_inode(void)` |
-| `minifs_chmod` | function | `fs/minifs.c:1576` | `int minifs_chmod(const char *path, unsigned short mode)` |
-| `minifs_chmod_ino` | function | `fs/minifs.c:1556` | `int minifs_chmod_ino(int ino, unsigned short mode)` |
-| `minifs_chown` | function | `fs/minifs.c:1580` | `int minifs_chown(const char *path, unsigned int uid, unsigned int gid)` |
-| `minifs_chown_ino` | function | `fs/minifs.c:1566` | `int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid)` |
-| `minifs_compress` | function | `fs/minifs.c:39` | `unsigned int minifs_compress(const void *src, unsigned int src_len,                              ...` |
-| `minifs_crc16` | function | `fs/minifs.c:61` | `static unsigned short minifs_crc16(const void *data, unsigned int len)` |
-| `minifs_crc32` | function | `fs/minifs.c:73` | `static unsigned int minifs_crc32(const void *data, unsigned int len)` |
-| `minifs_create` | function | `fs/minifs.c:1014` | `int minifs_create(const char *path, unsigned short mode)` |
-| `minifs_decompress` | function | `fs/minifs.c:50` | `unsigned int minifs_decompress(const void *src, unsigned int src_len,                            ...` |
-| `minifs_dir_add_entry` | function | `fs/minifs.c:726` | `int minifs_dir_add_entry(int dir_ino, const char *name, int child_ino,                           ...` |
-| `minifs_dir_is_empty` | function | `fs/minifs.c:1198` | `static int minifs_dir_is_empty(int dir_ino)` |
-| `minifs_dir_lookup` | function | `fs/minifs.c:696` | `int minifs_dir_lookup(int dir_ino, const char *name)` |
-| `minifs_dir_read` | function | `fs/minifs.c:895` | `int minifs_dir_read(int dir_ino, int index, MiniFSDirEntry *out, char *name_out)` |
-| `minifs_dir_remove_entry` | function | `fs/minifs.c:864` | `int minifs_dir_remove_entry(int dir_ino, const char *name)` |
-| `minifs_file_close` | function | `fs/minifs.c:1782` | `int minifs_file_close(MiniFSFile *f)` |
-| `minifs_file_open` | function | `fs/minifs.c:1768` | `MiniFSFile *minifs_file_open(int inode_num, int flags)` |
-| `minifs_free_block` | function | `fs/minifs.c:236` | `void minifs_free_block(unsigned int block)` |
-| `minifs_free_inode` | function | `fs/minifs.c:256` | `void minifs_free_inode(int num)` |
-| `minifs_get_lba_start` | function | `fs/minifs.c:1594` | `unsigned int minifs_get_lba_start(void)` |
-| `minifs_get_total_blocks` | function | `fs/minifs.c:1789` | `unsigned int minifs_get_total_blocks(void)` |
-| `minifs_init` | function | `fs/minifs.c:1586` | `void minifs_init(void)` |
-| `minifs_inode_alloc_block` | function | `fs/minifs.c:347` | `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logblk)` |
-| `minifs_inode_get_block` | function | `fs/minifs.c:264` | `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logblk,                            un...` |
-| `minifs_is_mounted` | function | `fs/minifs.c:1595` | `int minifs_is_mounted(void)` |
-| `minifs_journal_abort` | function | `fs/minifs.c:535` | `void minifs_journal_abort(void)` |
-| `minifs_journal_add_block` | function | `fs/minifs.c:508` | `void minifs_journal_add_block(unsigned int block)` |
-| `minifs_journal_begin` | function | `fs/minifs.c:499` | `void minifs_journal_begin(unsigned int txn_id)` |
-| `minifs_journal_clear` | function | `fs/minifs.c:525` | `void minifs_journal_clear(void)` |
-| `minifs_journal_commit` | function | `fs/minifs.c:515` | `int minifs_journal_commit(unsigned int txn_id)` |
-| `minifs_journal_recover` | function | `fs/minifs.c:601` | `void minifs_journal_recover(void)` |
-| `minifs_journal_touch` | function | `fs/minifs.c:18` | `void minifs_journal_touch(unsigned int phys);` |
-| `minifs_mkdir` | function | `fs/minifs.c:1070` | `int minifs_mkdir(const char *path, unsigned short mode)` |
-| `minifs_mount` | function | `fs/minifs.c:1603` | `int minifs_mount(void)` |
-| `minifs_read` | function | `fs/minifs.c:1361` | `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)` |
-| `minifs_read_runs` | function | `fs/minifs.c:1345` | `static int minifs_read_runs(MiniFSInode *inode, unsigned char *dst,                             u...` |
-| `minifs_rename` | function | `fs/minifs.c:1225` | `int minifs_rename(const char *oldpath, const char *newpath)` |
-| `minifs_resolve_path` | function | `fs/minifs.c:945` | `int minifs_resolve_path(const char *path)` |
-| `minifs_rmdir` | function | `fs/minifs.c:1277` | `int minifs_rmdir(const char *path)` |
-| `minifs_split_parent` | function | `fs/minifs.c:1169` | `static int minifs_split_parent(const char *path, char *parent_out,                               ...` |
-| `minifs_stat` | function | `fs/minifs.c:1542` | `int minifs_stat(int inode_num, MiniFSInode *out)` |
-| `minifs_sync` | function | `fs/minifs.c:1753` | `int minifs_sync(void)` |
-| `minifs_truncate` | function | `fs/minifs.c:1525` | `int minifs_truncate(int inode_num, unsigned int new_size)` |
-| `minifs_unlink` | function | `fs/minifs.c:1122` | `int minifs_unlink(const char *path)` |
-| `minifs_usage` | function | `fs/minifs.c:1794` | `void minifs_usage(unsigned int *free_b, unsigned int *total_b,                   unsigned int *fr...` |
-| `minifs_write` | function | `fs/minifs.c:1438` | `int minifs_write(int inode_num, const void *buf, unsigned int offset,                  unsigned i...` |
-| `returns` | function | `fs/minifs.c:96` | `* overflowed the slot and smashed returns (measured ring-0 #UD on  * lua->lua->cp). Every scratch...` |
-| `roundup4` | function | `fs/minifs.c:85` | `static unsigned int roundup4(unsigned int v)` |
+| `GETDENTS64_ALIGN` | macro | `fs/kfile.c:938` | `#define GETDENTS64_ALIGN` |
+| `GETDENTS64_NAME_OFF` | macro | `fs/kfile.c:937` | `#define GETDENTS64_NAME_OFF` |
+| `LINUX_DT_DIR` | macro | `fs/kfile.c:935` | `#define LINUX_DT_DIR` |
+| `LINUX_DT_REG` | macro | `fs/kfile.c:936` | `#define LINUX_DT_REG` |
+| `directory` | function | `fs/kfile.c:397` | `* empty directory by a directory (-20/-21 for a kind mismatch, -39 for a  * non-empty directory)....` |
+| `fs_drop` | function | `fs/kfile.c:74` | `static inline void fs_drop(irqflags_t flags)` |
+| `fs_rename_on_minifs` | function | `fs/kfile.c:379` | `static int fs_rename_on_minifs(const char *dst)` |
+| `fs_take` | function | `fs/kfile.c:70` | `static inline void fs_take(irqflags_t *flags)` |
+| `kevent_create` | function | `fs/kfile.c:152` | `KFILE *kevent_create(unsigned long long initval, int semaphore)` |
+| `kevent_read` | function | `fs/kfile.c:167` | `long kevent_read(KFILE *f, unsigned long long *out)` |
+| `kevent_readable` | function | `fs/kfile.c:205` | `int kevent_readable(KFILE *f)` |
+| `kevent_writable` | function | `fs/kfile.c:210` | `int kevent_writable(KFILE *f)` |
+| `kfclose` | function | `fs/kfile.c:486` | `int kfclose(KFILE *f)` |
+| `kfflush` | function | `fs/kfile.c:885` | `int kfflush(KFILE *f)` |
+| `kfgetc` | function | `fs/kfile.c:547` | `int kfgetc(KFILE *f)` |
+| `kfgets` | function | `fs/kfile.c:595` | `char *kfgets(char *buf, int size, KFILE *f)` |
+| `kfile_corrupt` | function | `fs/kfile.c:37` | `static int kfile_corrupt(const KFILE *f)` |
+| `kfile_getdents64` | function | `fs/kfile.c:964` | `long kfile_getdents64(KFILE *f, char *out, unsigned long cap)` |
+| `kfile_load_persistent` | function | `fs/kfile.c:453` | `int kfile_load_persistent(const char *path, char *buf, unsigned cap)` |
+| `kfile_nonseekable` | function | `fs/kfile.c:770` | `static int kfile_nonseekable(const KFILE *f)` |
+| `kfile_pread` | function | `fs/kfile.c:777` | `long kfile_pread(KFILE *f, char *buf, long cnt, unsigned long long off)` |
+| `kfile_pwrite` | function | `fs/kfile.c:824` | `long kfile_pwrite(KFILE *f, const char *buf, long cnt, unsigned long long off)` |
+| `kfile_save_persistent` | function | `fs/kfile.c:470` | `int kfile_save_persistent(const char *path, const char *tmp, const char *buf, unsigned len)` |
+| `kfile_stderr` | function | `fs/kfile.c:21` | `KFILE *kfile_stderr(void)` |
+| `kfile_stdin` | function | `fs/kfile.c:19` | `KFILE *kfile_stdin(void)` |
+| `kfile_stdout` | function | `fs/kfile.c:20` | `KFILE *kfile_stdout(void)` |
+| `kfile_truncate` | function | `fs/kfile.c:860` | `long kfile_truncate(KFILE *f, unsigned long long size)` |
+| `kfopen` | function | `fs/kfile.c:270` | `KFILE *kfopen(const char *path, const char *mode)` |
+| `kfopen_dir` | function | `fs/kfile.c:249` | `KFILE *kfopen_dir(const char *resolved)` |
+| `kfputc` | function | `fs/kfile.c:919` | `int kfputc(int c, KFILE *f)` |
+| `kfputs` | function | `fs/kfile.c:913` | `int kfputs(const char *s, KFILE *f)` |
+| `kfread` | function | `fs/kfile.c:616` | `unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f)` |
+| `kfseek` | function | `fs/kfile.c:745` | `int kfseek(KFILE *f, long offset, int whence)` |
+| `kftell` | function | `fs/kfile.c:766` | `long kftell(KFILE *f)` |
+| `kfungetc` | function | `fs/kfile.c:609` | `int kfungetc(int c, KFILE *f)` |
+| `kfwrite` | function | `fs/kfile.c:672` | `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFILE *f)` |
+| `kpipe_grow` | function | `fs/kfile.c:222` | `static int kpipe_grow(pipe_ring_t *ring)` |
+| `kpipe_is_write_end` | function | `fs/kfile.c:215` | `int kpipe_is_write_end(KFILE *f)` |
+| `kpipe_pair` | function | `fs/kfile.c:82` | `int kpipe_pair(KFILE **rend_out, KFILE **wend_out)` |
+| `kpipe_state` | function | `fs/kfile.c:134` | `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen)` |
+| `krewind` | function | `fs/kfile.c:924` | `void krewind(KFILE *f)` |
+| `recovery` | function | `fs/kfile.c:32` | `* halts the machine with no recovery (the DOOM ABI-drift black screen),  * so every public KFILE ...` |
+| `CONTENT_VERSIONS` | macro | `fs/minifs.c:18` | `#define CONTENT_VERSIONS` |
+| `DE_NAME` | macro | `fs/minifs.c:29` | `#define DE_NAME(de)` |
+| `DE_NAME_W` | macro | `fs/minifs.c:30` | `#define DE_NAME_W(de)` |
+| `MINIFS_INODE_CRC_OFF` | macro | `fs/minifs.c:148` | `#define MINIFS_INODE_CRC_OFF` |
+| `MINIFS_RUN_BLOCKS` | macro | `fs/minifs.c:1338` | `#define MINIFS_RUN_BLOCKS` |
+| `blk_free` | function | `fs/minifs.c:118` | `static void blk_free(unsigned char *b)` |
+| `blk_new` | function | `fs/minifs.c:38` | `static unsigned char *blk_new(void);` |
+| `blocks` | function | `fs/minifs.c:573` | `* blocks (self-protection);` |
+| `bm_clear` | function | `fs/minifs.c:227` | `static void bm_clear(unsigned char *bm, unsigned int bit)` |
+| `bm_set` | function | `fs/minifs.c:223` | `static void bm_set(unsigned char *bm, unsigned int bit)` |
+| `bm_test` | function | `fs/minifs.c:219` | `static int bm_test(unsigned char *bm, unsigned int bit)` |
+| `content_changed` | function | `fs/minifs.c:25` | `static void content_changed(int ino)` |
+| `div_round_up` | function | `fs/minifs.c:101` | `static unsigned int div_round_up(unsigned int n, unsigned int d)` |
+| `first` | function | `fs/minifs.c:574` | `* keep the first (oldest) snapshot. */ void minifs_journal_touch(unsigned int phys)` |
+| `fs_access` | function | `fs/minifs.c:1002` | `static int fs_access(const MiniFSInode *in, int want)` |
+| `fs_dir_perm` | function | `fs/minifs.c:1008` | `static int fs_dir_perm(int pin, const MiniFSInode *child, int want)` |
+| `fs_gid` | function | `fs/minifs.c:999` | `static uint32_t fs_gid(void)` |
+| `fs_inode_check` | function | `fs/minifs.c:160` | `static int fs_inode_check(const MiniFSInode *in)` |
+| `fs_inode_free_all_blocks` | function | `fs/minifs.c:382` | `static void fs_inode_free_all_blocks(MiniFSInode *inode)` |
+| `fs_inode_set_block` | function | `fs/minifs.c:307` | `static int fs_inode_set_block(MiniFSInode *inode, unsigned int logblk,                           ...` |
+| `fs_namecmp` | function | `fs/minifs.c:701` | `static int fs_namecmp(const char *a, unsigned char alen, const char *b)` |
+| `fs_path_parent` | function | `fs/minifs.c:1019` | `static int fs_path_parent(const char *path, int *pin, char *name)` |
+| `fs_read_inode` | function | `fs/minifs.c:185` | `static int fs_read_inode(unsigned int num, MiniFSInode *out)` |
+| `fs_root` | function | `fs/minifs.c:1000` | `static int fs_root(void)` |
+| `fs_uid` | function | `fs/minifs.c:998` | `static uint32_t fs_uid(void)` |
+| `fs_write_inode` | function | `fs/minifs.c:197` | `static int fs_write_inode(unsigned int num, const MiniFSInode *in)` |
+| `fs_write_super` | function | `fs/minifs.c:125` | `static int fs_write_super(void)` |
+| `instead` | function | `fs/minifs.c:145` | `* kernel stored the same crc at offset 76 instead (byte order the old  * write path used), so a r...` |
+| `journal_load_super` | function | `fs/minifs.c:464` | `static void journal_load_super(void)` |
+| `journal_save_entries` | function | `fs/minifs.c:496` | `static void journal_save_entries(void)` |
+| `journal_save_super` | function | `fs/minifs.c:482` | `static void journal_save_super(unsigned int state)` |
+| `minifs_access` | function | `fs/minifs.c:1564` | `int minifs_access(const char *path)` |
+| `minifs_access_ino` | function | `fs/minifs.c:1568` | `int minifs_access_ino(int inode_num, int want)` |
+| `minifs_alloc_block` | function | `fs/minifs.c:233` | `int minifs_alloc_block(void)` |
+| `minifs_alloc_inode` | function | `fs/minifs.c:258` | `int minifs_alloc_inode(void)` |
+| `minifs_chmod` | function | `fs/minifs.c:1609` | `int minifs_chmod(const char *path, unsigned short mode)` |
+| `minifs_chmod_ino` | function | `fs/minifs.c:1574` | `int minifs_chmod_ino(int ino, unsigned short mode)` |
+| `minifs_chown` | function | `fs/minifs.c:1613` | `int minifs_chown(const char *path, unsigned int uid, unsigned int gid)` |
+| `minifs_chown_ino` | function | `fs/minifs.c:1584` | `int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid)` |
+| `minifs_compress` | function | `fs/minifs.c:53` | `unsigned int minifs_compress(const void *src, unsigned int src_len,                              ...` |
+| `minifs_content_version` | function | `fs/minifs.c:21` | `unsigned minifs_content_version(int ino)` |
+| `minifs_crc16` | function | `fs/minifs.c:75` | `static unsigned short minifs_crc16(const void *data, unsigned int len)` |
+| `minifs_crc32` | function | `fs/minifs.c:87` | `static unsigned int minifs_crc32(const void *data, unsigned int len)` |
+| `minifs_create` | function | `fs/minifs.c:1028` | `int minifs_create(const char *path, unsigned short mode)` |
+| `minifs_decompress` | function | `fs/minifs.c:64` | `unsigned int minifs_decompress(const void *src, unsigned int src_len,                            ...` |
+| `minifs_dir_add_entry` | function | `fs/minifs.c:740` | `int minifs_dir_add_entry(int dir_ino, const char *name, int child_ino,                           ...` |
+| `minifs_dir_is_empty` | function | `fs/minifs.c:1213` | `static int minifs_dir_is_empty(int dir_ino)` |
+| `minifs_dir_lookup` | function | `fs/minifs.c:710` | `int minifs_dir_lookup(int dir_ino, const char *name)` |
+| `minifs_dir_read` | function | `fs/minifs.c:909` | `int minifs_dir_read(int dir_ino, int index, MiniFSDirEntry *out, char *name_out)` |
+| `minifs_dir_remove_entry` | function | `fs/minifs.c:878` | `int minifs_dir_remove_entry(int dir_ino, const char *name)` |
+| `minifs_file_close` | function | `fs/minifs.c:1815` | `int minifs_file_close(MiniFSFile *f)` |
+| `minifs_file_open` | function | `fs/minifs.c:1801` | `MiniFSFile *minifs_file_open(int inode_num, int flags)` |
+| `minifs_free_block` | function | `fs/minifs.c:250` | `void minifs_free_block(unsigned int block)` |
+| `minifs_free_inode` | function | `fs/minifs.c:270` | `void minifs_free_inode(int num)` |
+| `minifs_get_lba_start` | function | `fs/minifs.c:1627` | `unsigned int minifs_get_lba_start(void)` |
+| `minifs_get_total_blocks` | function | `fs/minifs.c:1822` | `unsigned int minifs_get_total_blocks(void)` |
+| `minifs_init` | function | `fs/minifs.c:1619` | `void minifs_init(void)` |
+| `minifs_inode_alloc_block` | function | `fs/minifs.c:361` | `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logblk)` |
+| `minifs_inode_get_block` | function | `fs/minifs.c:278` | `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logblk,                            un...` |
+| `minifs_is_mounted` | function | `fs/minifs.c:1628` | `int minifs_is_mounted(void)` |
+| `minifs_journal_abort` | function | `fs/minifs.c:549` | `void minifs_journal_abort(void)` |
+| `minifs_journal_add_block` | function | `fs/minifs.c:522` | `void minifs_journal_add_block(unsigned int block)` |
+| `minifs_journal_begin` | function | `fs/minifs.c:513` | `void minifs_journal_begin(unsigned int txn_id)` |
+| `minifs_journal_clear` | function | `fs/minifs.c:539` | `void minifs_journal_clear(void)` |
+| `minifs_journal_commit` | function | `fs/minifs.c:529` | `int minifs_journal_commit(unsigned int txn_id)` |
+| `minifs_journal_recover` | function | `fs/minifs.c:615` | `void minifs_journal_recover(void)` |
+| `minifs_journal_touch` | function | `fs/minifs.c:32` | `void minifs_journal_touch(unsigned int phys);` |
+| `minifs_mkdir` | function | `fs/minifs.c:1084` | `int minifs_mkdir(const char *path, unsigned short mode)` |
+| `minifs_mount` | function | `fs/minifs.c:1636` | `int minifs_mount(void)` |
+| `minifs_read` | function | `fs/minifs.c:1376` | `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)` |
+| `minifs_read_runs` | function | `fs/minifs.c:1360` | `static int minifs_read_runs(MiniFSInode *inode, unsigned char *dst,                             u...` |
+| `minifs_rename` | function | `fs/minifs.c:1240` | `int minifs_rename(const char *oldpath, const char *newpath)` |
+| `minifs_resolve_path` | function | `fs/minifs.c:959` | `int minifs_resolve_path(const char *path)` |
+| `minifs_rmdir` | function | `fs/minifs.c:1292` | `int minifs_rmdir(const char *path)` |
+| `minifs_set_times` | function | `fs/minifs.c:1596` | `int minifs_set_times(int ino, unsigned int atime, unsigned int mtime)` |
+| `minifs_split_parent` | function | `fs/minifs.c:1184` | `static int minifs_split_parent(const char *path, char *parent_out,                               ...` |
+| `minifs_stat` | function | `fs/minifs.c:1560` | `int minifs_stat(int inode_num, MiniFSInode *out)` |
+| `minifs_sync` | function | `fs/minifs.c:1786` | `int minifs_sync(void)` |
+| `minifs_truncate` | function | `fs/minifs.c:1542` | `int minifs_truncate(int inode_num, unsigned int new_size)` |
+| `minifs_unlink` | function | `fs/minifs.c:1136` | `int minifs_unlink(const char *path)` |
+| `minifs_usage` | function | `fs/minifs.c:1827` | `void minifs_usage(unsigned int *free_b, unsigned int *total_b,                   unsigned int *fr...` |
+| `minifs_write` | function | `fs/minifs.c:1453` | `int minifs_write(int inode_num, const void *buf, unsigned int offset,                  unsigned i...` |
+| `returns` | function | `fs/minifs.c:110` | `* overflowed the slot and smashed returns (measured ring-0 #UD on  * lua->lua->cp). Every scratch...` |
+| `roundup4` | function | `fs/minifs.c:99` | `static unsigned int roundup4(unsigned int v)` |
 | `match` | function | `fs/pcache.c:230` | `* a phys match (owned, ref dropped unless already zero), 0  * otherwise. */ int pcache_put_if(int...` |
 | `pcache_data` | function | `fs/pcache.c:285` | `unsigned char *pcache_data(int slot)` |
 | `pcache_get` | function | `fs/pcache.c:71` | `int pcache_get(int ino, unsigned index, int *is_new)` |
@@ -170,6 +276,37 @@ Previous: [SYMBOLS_p4.md](SYMBOLS_p4.md)
 | `pcache_slot_t` | struct | `fs/pcache.c:17` | `` |
 | `pcache_stats` | function | `fs/pcache.c:314` | `void pcache_stats(unsigned long *pages_out, unsigned long *hits_out,         unsigned long *miss_...` |
 | `pcache_unmap` | function | `fs/pcache.c:216` | `void pcache_unmap(int ino, unsigned index)` |
+| `PROCFS_DECIMAL` | macro | `fs/procfs.c:20` | `#define PROCFS_DECIMAL` |
+| `PROCFS_FILE_MAX` | macro | `fs/procfs.c:15` | `#define PROCFS_FILE_MAX` |
+| `PROCFS_KB` | macro | `fs/procfs.c:17` | `#define PROCFS_KB` |
+| `PROCFS_PAGE` | macro | `fs/procfs.c:16` | `#define PROCFS_PAGE` |
+| `PROCFS_ROOT` | macro | `fs/procfs.c:13` | `#define PROCFS_ROOT` |
+| `PROCFS_SELF` | macro | `fs/procfs.c:14` | `#define PROCFS_SELF` |
+| `PROCFS_USEC` | macro | `fs/procfs.c:18` | `#define PROCFS_USEC` |
+| `PROCFS_USEC_CENTI` | macro | `fs/procfs.c:19` | `#define PROCFS_USEC_CENTI` |
+| `entry_find` | function | `fs/procfs.c:184` | `static const proc_entry_t *entry_find(const proc_entry_t *list, unsigned count, const char *name)` |
+| `facts_of` | function | `fs/procfs.c:54` | `static void facts_of(int pid, proc_facts_t *out)` |
+| `lookup` | function | `fs/procfs.c:209` | `static const proc_entry_t *lookup(const char *name, int *pid)` |
+| `own_process` | function | `fs/procfs.c:192` | `static int own_process(void)` |
+| `parse_pid` | function | `fs/procfs.c:197` | `static const char *parse_pid(const char *s, int *pid)` |
+| `proc_entry_t` | struct | `fs/procfs.c:30` | `` |
+| `proc_facts_t` | struct | `fs/procfs.c:37` | `` |
+| `proc_text_t` | struct | `fs/procfs.c:22` | `` |
+| `procfs_kfopen` | function | `fs/procfs.c:240` | `int procfs_kfopen(const char *path, int reading, KFILE **out)` |
+| `snapshot` | function | `fs/procfs.c:221` | `static KFILE *snapshot(const proc_entry_t *e, int pid)` |
+| `state_letter` | function | `fs/procfs.c:45` | `static char state_letter(int state)` |
+| `write_cmdline` | function | `fs/procfs.c:76` | `static unsigned write_cmdline(const proc_text_t *t)` |
+| `write_comm` | function | `fs/procfs.c:80` | `static unsigned write_comm(const proc_text_t *t)` |
+| `write_cpuinfo` | function | `fs/procfs.c:134` | `static unsigned write_cpuinfo(const proc_text_t *t)` |
+| `write_filesystems` | function | `fs/procfs.c:168` | `static unsigned write_filesystems(const proc_text_t *t)` |
+| `write_loadavg` | function | `fs/procfs.c:154` | `static unsigned write_loadavg(const proc_text_t *t)` |
+| `write_maps` | function | `fs/procfs.c:121` | `static unsigned write_maps(const proc_text_t *t)` |
+| `write_meminfo` | function | `fs/procfs.c:125` | `static unsigned write_meminfo(const proc_text_t *t)` |
+| `write_stat` | function | `fs/procfs.c:87` | `static unsigned write_stat(const proc_text_t *t)` |
+| `write_statm` | function | `fs/procfs.c:102` | `static unsigned write_statm(const proc_text_t *t)` |
+| `write_status` | function | `fs/procfs.c:110` | `static unsigned write_status(const proc_text_t *t)` |
+| `write_uptime` | function | `fs/procfs.c:148` | `static unsigned write_uptime(const proc_text_t *t)` |
+| `write_version` | function | `fs/procfs.c:164` | `static unsigned write_version(const proc_text_t *t)` |
 | `RDSuper` | struct | `fs/ramdisk.c:26` | `` |
 | `RD_DATA_MIN` | macro | `fs/ramdisk.c:18` | `#define RD_DATA_MIN` |
 | `RD_DATA_SPARE` | macro | `fs/ramdisk.c:19` | `#define RD_DATA_SPARE` |
@@ -315,186 +452,49 @@ Previous: [SYMBOLS_p4.md](SYMBOLS_p4.md)
 | `arch_program_counter` | function | `headers/arch/arm64/cpu_ops.h:67` | `static inline unsigned long arch_program_counter(void)` |
 | `arch_stack_pointer` | function | `headers/arch/arm64/cpu_ops.h:60` | `static inline unsigned long arch_stack_pointer(void)` |
 | `arch_wait` | function | `headers/arch/arm64/cpu_ops.h:16` | `void arch_wait(void);` |
-| `ARCH_ARM64_HAL_IO_H` | macro | `headers/arch/arm64/hal_io.h:8` | `#define ARCH_ARM64_HAL_IO_H` |
-| `hal_inb` | function | `headers/arch/arm64/hal_io.h:33` | `static inline unsigned char hal_inb(unsigned short port)` |
-| `hal_mmio_mb` | function | `headers/arch/arm64/hal_io.h:24` | `static inline void hal_mmio_mb(void)` |
-| `hal_mmio_rmb` | function | `headers/arch/arm64/hal_io.h:19` | `static inline void hal_mmio_rmb(void)` |
-| `hal_mmio_wmb` | function | `headers/arch/arm64/hal_io.h:14` | `static inline void hal_mmio_wmb(void)` |
-| `hal_outb` | function | `headers/arch/arm64/hal_io.h:28` | `static inline void hal_outb(unsigned short port, unsigned char val)` |
-| `ARCH_ARM64_PLATFORM_H` | macro | `headers/arch/arm64/platform.h:8` | `#define ARCH_ARM64_PLATFORM_H` |
-| `ARCH_HEAP_BASE` | macro | `headers/arch/arm64/platform.h:21` | `#define ARCH_HEAP_BASE` |
-| `ARCH_NAME` | macro | `headers/arch/arm64/platform.h:11` | `#define ARCH_NAME` |
-| `ARCH_TEXT_BASE` | macro | `headers/arch/arm64/platform.h:17` | `#define ARCH_TEXT_BASE` |
-| `ARCH_TEXT_CELLS` | macro | `headers/arch/arm64/platform.h:13` | `#define ARCH_TEXT_CELLS` |
-| `arch_copy_bytes` | function | `headers/arch/arm64/platform.h:50` | `static inline void arch_copy_bytes(void *dst, const void *src, unsigned long n)` |
-| `arch_fill_quads` | function | `headers/arch/arm64/platform.h:73` | `static inline void *arch_fill_quads(void *dst, unsigned long pat, unsigned long q)` |
-| `arch_palette_read` | function | `headers/arch/arm64/platform.h:35` | `static inline void arch_palette_read(unsigned char pal[768])` |
-| `arch_palette_write` | function | `headers/arch/arm64/platform.h:41` | `static inline void arch_palette_write(int first, const unsigned char *rgb, int count)` |
-| `arch_ram_top` | function | `headers/arch/arm64/platform.h:24` | `unsigned long arch_ram_top(void);` |
-| `arch_text_cursor_move` | function | `headers/arch/arm64/platform.h:26` | `static inline void arch_text_cursor_move(unsigned short pos)` |
-| `arch_text_cursor_show` | function | `headers/arch/arm64/platform.h:30` | `static inline void arch_text_cursor_show(int on)` |
-| `arm64_heap_start` | variable | `headers/arch/arm64/platform.h:20` | `extern char arm64_heap_start[];` |
-| `arm64_text_cells` | variable | `headers/arch/arm64/platform.h:16` | `extern volatile char arm64_text_cells[ARCH_TEXT_CELLS * 2];` |
-| `ARCH_ARM64_REGS_H` | macro | `headers/arch/arm64/regs.h:3` | `#define ARCH_ARM64_REGS_H` |
-| `ARM64_FP_BYTES` | macro | `headers/arch/arm64/regs.h:41` | `#define ARM64_FP_BYTES` |
-| `ARM64_FRAME_BYTES` | macro | `headers/arch/arm64/regs.h:39` | `#define ARM64_FRAME_BYTES` |
-| `ARM64_IMAGE_FLAGS` | macro | `headers/arch/arm64/regs.h:8` | `#define ARM64_IMAGE_FLAGS` |
-| `ARM64_IMAGE_MAGIC` | macro | `headers/arch/arm64/regs.h:9` | `#define ARM64_IMAGE_MAGIC` |
-| `ARM64_SWITCH_BYTES` | macro | `headers/arch/arm64/regs.h:46` | `#define ARM64_SWITCH_BYTES` |
-| `ARM64_SWITCH_LR` | macro | `headers/arch/arm64/regs.h:47` | `#define ARM64_SWITCH_LR` |
-| `ARM64_TEXT_OFFSET` | macro | `headers/arch/arm64/regs.h:7` | `#define ARM64_TEXT_OFFSET` |
-| `ARM64_USER_BYTES` | macro | `headers/arch/arm64/regs.h:43` | `#define ARM64_USER_BYTES` |
-| `ATTR_DEVICE` | macro | `headers/arch/arm64/regs.h:27` | `#define ATTR_DEVICE` |
-| `ATTR_NORMAL` | macro | `headers/arch/arm64/regs.h:28` | `#define ATTR_NORMAL` |
-| `CPACR_FP_ON` | macro | `headers/arch/arm64/regs.h:15` | `#define CPACR_FP_ON` |
-| `HCR_RW` | macro | `headers/arch/arm64/regs.h:11` | `#define HCR_RW` |
-| `ICC_SRE_ON` | macro | `headers/arch/arm64/regs.h:36` | `#define ICC_SRE_ON` |
-| `MAIR_VALUE` | macro | `headers/arch/arm64/regs.h:26` | `#define MAIR_VALUE` |
-| `SCTLR_EL1_A` | macro | `headers/arch/arm64/regs.h:23` | `#define SCTLR_EL1_A` |
-| `SCTLR_EL1_EL0` | macro | `headers/arch/arm64/regs.h:21` | `#define SCTLR_EL1_EL0` |
-| `SCTLR_EL1_MMU` | macro | `headers/arch/arm64/regs.h:18` | `#define SCTLR_EL1_MMU` |
-| `SCTLR_EL1_ON` | macro | `headers/arch/arm64/regs.h:22` | `#define SCTLR_EL1_ON` |
-| `SCTLR_EL1_RES1` | macro | `headers/arch/arm64/regs.h:16` | `#define SCTLR_EL1_RES1` |
-| `SPSR_EL1H_MASKED` | macro | `headers/arch/arm64/regs.h:12` | `#define SPSR_EL1H_MASKED` |
-| `TCR_T0SZ` | macro | `headers/arch/arm64/regs.h:32` | `#define TCR_T0SZ` |
-| `TCR_VALUE` | macro | `headers/arch/arm64/regs.h:33` | `#define TCR_VALUE` |
-| `ARCH_CPU_OPS_H` | macro | `headers/arch/cpu_ops.h:7` | `#define ARCH_CPU_OPS_H` |
-| `ARCH_HAL_IO_H` | macro | `headers/arch/hal_io.h:3` | `#define ARCH_HAL_IO_H` |
-| `ARCH_MMIO_H` | macro | `headers/arch/mmio.h:7` | `#define ARCH_MMIO_H` |
-| `hal_mmio_read16` | function | `headers/arch/mmio.h:31` | `static inline unsigned short hal_mmio_read16(const volatile unsigned short *addr)` |
-| `hal_mmio_read32` | function | `headers/arch/mmio.h:10` | `static inline unsigned hal_mmio_read32(const volatile unsigned *addr)` |
-| `hal_mmio_read64` | function | `headers/arch/mmio.h:20` | `static inline unsigned long long hal_mmio_read64(const volatile unsigned long long *addr)` |
-| `hal_mmio_read8` | function | `headers/arch/mmio.h:42` | `static inline unsigned char hal_mmio_read8(const volatile unsigned char *addr)` |
-| `hal_mmio_write16` | function | `headers/arch/mmio.h:36` | `static inline void hal_mmio_write16(volatile unsigned short *addr,                               ...` |
-| `hal_mmio_write32` | function | `headers/arch/mmio.h:15` | `static inline void hal_mmio_write32(volatile unsigned *addr, unsigned val)` |
-| `hal_mmio_write64` | function | `headers/arch/mmio.h:25` | `static inline void hal_mmio_write64(volatile unsigned long long *addr,                           ...` |
-| `hal_mmio_write8` | function | `headers/arch/mmio.h:47` | `static inline void hal_mmio_write8(volatile unsigned char *addr,                                 ...` |
-| `ARCH_PLATFORM_H` | macro | `headers/arch/platform.h:4` | `#define ARCH_PLATFORM_H` |
-| `ARCH_PORT_IO_H` | macro | `headers/arch/port_io.h:7` | `#define ARCH_PORT_IO_H` |
-| `A20_CONTROL_PORT` | macro | `headers/arch/x86/boot/bootdefs.h:181` | `#define A20_CONTROL_PORT` |
-| `A20_ENABLE_BIT` | macro | `headers/arch/x86/boot/bootdefs.h:182` | `#define A20_ENABLE_BIT` |
-| `A20_RESET_CLEAR_MASK` | macro | `headers/arch/x86/boot/bootdefs.h:183` | `#define A20_RESET_CLEAR_MASK` |
-| `AP_STUB_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:230` | `#define AP_STUB_ADDR` |
-| `BIOS_DISK_EXT_ACK_MAGIC` | macro | `headers/arch/x86/boot/bootdefs.h:118` | `#define BIOS_DISK_EXT_ACK_MAGIC` |
-| `BIOS_DISK_EXT_CHECK` | macro | `headers/arch/x86/boot/bootdefs.h:116` | `#define BIOS_DISK_EXT_CHECK` |
-| `BIOS_DISK_EXT_PACKET_BIT` | macro | `headers/arch/x86/boot/bootdefs.h:119` | `#define BIOS_DISK_EXT_PACKET_BIT` |
-| `BIOS_DISK_EXT_REQ_MAGIC` | macro | `headers/arch/x86/boot/bootdefs.h:117` | `#define BIOS_DISK_EXT_REQ_MAGIC` |
-| `BIOS_DISK_INT` | macro | `headers/arch/x86/boot/bootdefs.h:115` | `#define BIOS_DISK_INT` |
-| `BIOS_DISK_READ_EXT` | macro | `headers/arch/x86/boot/bootdefs.h:120` | `#define BIOS_DISK_READ_EXT` |
-| `BIOS_EBDA_MAX` | macro | `headers/arch/x86/boot/bootdefs.h:91` | `#define BIOS_EBDA_MAX` |
-| `BIOS_EBDA_MIN` | macro | `headers/arch/x86/boot/bootdefs.h:90` | `#define BIOS_EBDA_MIN` |
-| `BIOS_EBDA_SCAN_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:89` | `#define BIOS_EBDA_SCAN_BYTES` |
-| `BIOS_EBDA_SEG_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:87` | `#define BIOS_EBDA_SEG_ADDR` |
-| `BIOS_EBDA_SEG_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:88` | `#define BIOS_EBDA_SEG_SHIFT` |
-| `BIOS_ROM_SCAN_END` | macro | `headers/arch/x86/boot/bootdefs.h:93` | `#define BIOS_ROM_SCAN_END` |
-| `BIOS_ROM_SCAN_START` | macro | `headers/arch/x86/boot/bootdefs.h:92` | `#define BIOS_ROM_SCAN_START` |
-| `BIOS_VBE_GET_MODE_INFO` | macro | `headers/arch/x86/boot/bootdefs.h:137` | `#define BIOS_VBE_GET_MODE_INFO` |
-| `BIOS_VBE_SET_MODE` | macro | `headers/arch/x86/boot/bootdefs.h:138` | `#define BIOS_VBE_SET_MODE` |
-| `BIOS_VIDEO_INT` | macro | `headers/arch/x86/boot/bootdefs.h:122` | `#define BIOS_VIDEO_INT` |
-| `BIOS_VIDEO_SET_MODE` | macro | `headers/arch/x86/boot/bootdefs.h:125` | `#define BIOS_VIDEO_SET_MODE` |
-| `BIOS_VIDEO_TTY_ATTR` | macro | `headers/arch/x86/boot/bootdefs.h:124` | `#define BIOS_VIDEO_TTY_ATTR` |
-| `BIOS_VIDEO_TTY_WRITE` | macro | `headers/arch/x86/boot/bootdefs.h:123` | `#define BIOS_VIDEO_TTY_WRITE` |
-| `BOOTDEFS_H` | macro | `headers/arch/x86/boot/bootdefs.h:55` | `#define BOOTDEFS_H` |
-| `BOOT_BIOS_MAX_SECTORS` | macro | `headers/arch/x86/boot/bootdefs.h:106` | `#define BOOT_BIOS_MAX_SECTORS` |
-| `BOOT_CHUNK_SECTORS` | macro | `headers/arch/x86/boot/bootdefs.h:105` | `#define BOOT_CHUNK_SECTORS` |
-| `BOOT_DAP_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:67` | `#define BOOT_DAP_ADDR` |
-| `BOOT_DAP_OFF_COUNT` | macro | `headers/arch/x86/boot/bootdefs.h:69` | `#define BOOT_DAP_OFF_COUNT` |
-| `BOOT_DAP_OFF_LBA_HI` | macro | `headers/arch/x86/boot/bootdefs.h:73` | `#define BOOT_DAP_OFF_LBA_HI` |
-| `BOOT_DAP_OFF_LBA_LO` | macro | `headers/arch/x86/boot/bootdefs.h:72` | `#define BOOT_DAP_OFF_LBA_LO` |
-| `BOOT_DAP_OFF_OFFSET` | macro | `headers/arch/x86/boot/bootdefs.h:70` | `#define BOOT_DAP_OFF_OFFSET` |
-| `BOOT_DAP_OFF_SEGMENT` | macro | `headers/arch/x86/boot/bootdefs.h:71` | `#define BOOT_DAP_OFF_SEGMENT` |
-| `BOOT_DAP_SIZE` | macro | `headers/arch/x86/boot/bootdefs.h:68` | `#define BOOT_DAP_SIZE` |
-| `BOOT_DRIVE_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:74` | `#define BOOT_DRIVE_ADDR` |
-| `BOOT_KASLR_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:75` | `#define BOOT_KASLR_ADDR` |
-| `BOOT_KERNEL_BUF_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:101` | `#define BOOT_KERNEL_BUF_ADDR` |
-| `BOOT_KERNEL_BUF_SEG` | macro | `headers/arch/x86/boot/bootdefs.h:102` | `#define BOOT_KERNEL_BUF_SEG` |
-| `BOOT_KERNEL_LBA` | macro | `headers/arch/x86/boot/bootdefs.h:100` | `#define BOOT_KERNEL_LBA` |
-| `BOOT_KERNEL_PHYS_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:103` | `#define BOOT_KERNEL_PHYS_ADDR` |
-| `BOOT_PCM2_DMA_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:112` | `#define BOOT_PCM2_DMA_ADDR` |
-| `BOOT_PCM2_DMA_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:113` | `#define BOOT_PCM2_DMA_BYTES` |
-| `BOOT_PM_STACK_TOP` | macro | `headers/arch/x86/boot/bootdefs.h:108` | `#define BOOT_PM_STACK_TOP` |
-| `BOOT_RSDP_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:84` | `#define BOOT_RSDP_ADDR` |
-| `BOOT_RSDP_MAGIC` | macro | `headers/arch/x86/boot/bootdefs.h:86` | `#define BOOT_RSDP_MAGIC` |
-| `BOOT_RSDP_MAGIC_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:85` | `#define BOOT_RSDP_MAGIC_ADDR` |
-| `BOOT_SB16_DMA_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:110` | `#define BOOT_SB16_DMA_ADDR` |
-| `BOOT_SB16_DMA_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:111` | `#define BOOT_SB16_DMA_BYTES` |
-| `BOOT_SEG_NULL` | macro | `headers/arch/x86/boot/bootdefs.h:64` | `#define BOOT_SEG_NULL` |
-| `BOOT_SIGNATURE` | macro | `headers/arch/x86/boot/bootdefs.h:61` | `#define BOOT_SIGNATURE` |
-| `BOOT_SIGNATURE_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:62` | `#define BOOT_SIGNATURE_BYTES` |
-| `BOOT_STACK_TOP` | macro | `headers/arch/x86/boot/bootdefs.h:65` | `#define BOOT_STACK_TOP` |
-| `BOOT_STAGE2_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:97` | `#define BOOT_STAGE2_ADDR` |
-| `BOOT_STAGE2_LBA` | macro | `headers/arch/x86/boot/bootdefs.h:95` | `#define BOOT_STAGE2_LBA` |
-| `BOOT_STAGE2_SECTORS` | macro | `headers/arch/x86/boot/bootdefs.h:96` | `#define BOOT_STAGE2_SECTORS` |
-| `BOOT_STAGE2_SEG` | macro | `headers/arch/x86/boot/bootdefs.h:98` | `#define BOOT_STAGE2_SEG` |
-| `CMOS_DATA_PORT` | macro | `headers/arch/x86/boot/bootdefs.h:335` | `#define CMOS_DATA_PORT` |
-| `CMOS_EXTMEM_BASE` | macro | `headers/arch/x86/boot/bootdefs.h:340` | `#define CMOS_EXTMEM_BASE` |
-| `CMOS_EXTMEM_UNIT` | macro | `headers/arch/x86/boot/bootdefs.h:341` | `#define CMOS_EXTMEM_UNIT` |
-| `CMOS_INDEX_PORT` | macro | `headers/arch/x86/boot/bootdefs.h:334` | `#define CMOS_INDEX_PORT` |
-| `CMOS_NMI_DISABLE` | macro | `headers/arch/x86/boot/bootdefs.h:336` | `#define CMOS_NMI_DISABLE` |
-| `CMOS_REG_EXTMEM_HI` | macro | `headers/arch/x86/boot/bootdefs.h:339` | `#define CMOS_REG_EXTMEM_HI` |
-| `CMOS_REG_EXTMEM_LO` | macro | `headers/arch/x86/boot/bootdefs.h:338` | `#define CMOS_REG_EXTMEM_LO` |
-| `CMOS_REG_HOURS` | macro | `headers/arch/x86/boot/bootdefs.h:344` | `#define CMOS_REG_HOURS` |
-| `CMOS_REG_MINUTES` | macro | `headers/arch/x86/boot/bootdefs.h:343` | `#define CMOS_REG_MINUTES` |
-| `CMOS_REG_SECONDS` | macro | `headers/arch/x86/boot/bootdefs.h:342` | `#define CMOS_REG_SECONDS` |
-| `CPUID_EXT_FEATURES` | macro | `headers/arch/x86/boot/bootdefs.h:202` | `#define CPUID_EXT_FEATURES` |
-| `CPUID_EXT_MAX` | macro | `headers/arch/x86/boot/bootdefs.h:201` | `#define CPUID_EXT_MAX` |
-| `CPUID_NEEDED_EDX` | macro | `headers/arch/x86/boot/bootdefs.h:203` | `#define CPUID_NEEDED_EDX` |
-| `CR0_CD` | macro | `headers/arch/x86/boot/bootdefs.h:193` | `#define CR0_CD` |
-| `CR0_EM` | macro | `headers/arch/x86/boot/bootdefs.h:191` | `#define CR0_EM` |
-| `CR0_MP` | macro | `headers/arch/x86/boot/bootdefs.h:190` | `#define CR0_MP` |
-| `CR0_NW` | macro | `headers/arch/x86/boot/bootdefs.h:192` | `#define CR0_NW` |
-| `CR0_PE` | macro | `headers/arch/x86/boot/bootdefs.h:185` | `#define CR0_PE` |
-| `CR0_PE_CLEAR_MASK` | macro | `headers/arch/x86/boot/bootdefs.h:186` | `#define CR0_PE_CLEAR_MASK` |
-| `CR0_PG` | macro | `headers/arch/x86/boot/bootdefs.h:187` | `#define CR0_PG` |
-| `CR0_WP` | macro | `headers/arch/x86/boot/bootdefs.h:188` | `#define CR0_WP` |
-| `CR4_OSFXSR` | macro | `headers/arch/x86/boot/bootdefs.h:194` | `#define CR4_OSFXSR` |
-| `CR4_OSXMMEXCPT` | macro | `headers/arch/x86/boot/bootdefs.h:195` | `#define CR4_OSXMMEXCPT` |
-| `CR4_PAE` | macro | `headers/arch/x86/boot/bootdefs.h:189` | `#define CR4_PAE` |
-| `EFER_LME` | macro | `headers/arch/x86/boot/bootdefs.h:205` | `#define EFER_LME` |
-| `EFER_NXE` | macro | `headers/arch/x86/boot/bootdefs.h:206` | `#define EFER_NXE` |
-| `EFLAGS_ID` | macro | `headers/arch/x86/boot/bootdefs.h:200` | `#define EFLAGS_ID` |
-| `GDT32_CODE16_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:210` | `#define GDT32_CODE16_SEL` |
-| `GDT32_CODE32_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:208` | `#define GDT32_CODE32_SEL` |
-| `GDT32_DATA16_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:211` | `#define GDT32_DATA16_SEL` |
-| `GDT32_DATA32_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:209` | `#define GDT32_DATA32_SEL` |
-| `GDT32_DESC_CODE16` | macro | `headers/arch/x86/boot/bootdefs.h:216` | `#define GDT32_DESC_CODE16` |
-| `GDT32_DESC_CODE32` | macro | `headers/arch/x86/boot/bootdefs.h:214` | `#define GDT32_DESC_CODE32` |
-| `GDT32_DESC_DATA16` | macro | `headers/arch/x86/boot/bootdefs.h:217` | `#define GDT32_DESC_DATA16` |
-| `GDT32_DESC_DATA32` | macro | `headers/arch/x86/boot/bootdefs.h:215` | `#define GDT32_DESC_DATA32` |
-| `GDT32_DESC_NULL` | macro | `headers/arch/x86/boot/bootdefs.h:213` | `#define GDT32_DESC_NULL` |
-| `GDT64_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:219` | `#define GDT64_ADDR` |
-| `GDT64_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:220` | `#define GDT64_BYTES` |
-| `GDT64_CODE_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:231` | `#define GDT64_CODE_SEL` |
-| `GDT64_DATA_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:232` | `#define GDT64_DATA_SEL` |
-| `GDT64_DESC_CODE` | macro | `headers/arch/x86/boot/bootdefs.h:236` | `#define GDT64_DESC_CODE` |
-| `GDT64_DESC_DATA` | macro | `headers/arch/x86/boot/bootdefs.h:237` | `#define GDT64_DESC_DATA` |
-| `GDT64_DESC_NULL` | macro | `headers/arch/x86/boot/bootdefs.h:235` | `#define GDT64_DESC_NULL` |
-| `GDT64_DESC_UCODE` | macro | `headers/arch/x86/boot/bootdefs.h:239` | `#define GDT64_DESC_UCODE` |
-| `GDT64_DESC_UDATA` | macro | `headers/arch/x86/boot/bootdefs.h:238` | `#define GDT64_DESC_UDATA` |
-| `GDT64_SMP_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:225` | `#define GDT64_SMP_BYTES` |
-| `GDT64_USER_CODE_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:234` | `#define GDT64_USER_CODE_SEL` |
-| `GDT64_USER_DATA_SEL` | macro | `headers/arch/x86/boot/bootdefs.h:233` | `#define GDT64_USER_DATA_SEL` |
-| `KASLR_ALIGN_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:328` | `#define KASLR_ALIGN_SHIFT` |
-| `KASLR_IMAGE_SPAN` | macro | `headers/arch/x86/boot/bootdefs.h:332` | `#define KASLR_IMAGE_SPAN` |
-| `KASLR_IMG_OFF_1MB` | macro | `headers/arch/x86/boot/bootdefs.h:330` | `#define KASLR_IMG_OFF_1MB` |
-| `KASLR_IMG_OFF_2MB` | macro | `headers/arch/x86/boot/bootdefs.h:331` | `#define KASLR_IMG_OFF_2MB` |
-| `KASLR_MAX_UNITS` | macro | `headers/arch/x86/boot/bootdefs.h:329` | `#define KASLR_MAX_UNITS` |
-| `KASLR_MIN_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:327` | `#define KASLR_MIN_ADDR` |
-| `KMM_DEVICE_PDPT_SLOT` | macro | `headers/arch/x86/boot/bootdefs.h:276` | `#define KMM_DEVICE_PDPT_SLOT` |
-| `KMM_FB_MAX_BYTES` | macro | `headers/arch/x86/boot/bootdefs.h:280` | `#define KMM_FB_MAX_BYTES` |
-| `KMM_FB_PDPT_SLOT` | macro | `headers/arch/x86/boot/bootdefs.h:279` | `#define KMM_FB_PDPT_SLOT` |
-| `MSR_EFER` | macro | `headers/arch/x86/boot/bootdefs.h:197` | `#define MSR_EFER` |
-| `MSR_PAT` | macro | `headers/arch/x86/boot/bootdefs.h:283` | `#define MSR_PAT` |
-| `PAT_ENTRY1_SHIFT` | macro | `headers/arch/x86/boot/bootdefs.h:284` | `#define PAT_ENTRY1_SHIFT` |
-| `PAT_ENTRY_MASK` | macro | `headers/arch/x86/boot/bootdefs.h:285` | `#define PAT_ENTRY_MASK` |
-| `PAT_WRITE_COMBINING` | macro | `headers/arch/x86/boot/bootdefs.h:286` | `#define PAT_WRITE_COMBINING` |
-| `PT_ADDR_MASK` | macro | `headers/arch/x86/boot/bootdefs.h:254` | `#define PT_ADDR_MASK` |
-| `PT_ENTRY_PRESENT` | macro | `headers/arch/x86/boot/bootdefs.h:257` | `#define PT_ENTRY_PRESENT` |
-| `PT_ENTRY_USER` | macro | `headers/arch/x86/boot/bootdefs.h:258` | `#define PT_ENTRY_USER` |
-| `PT_FILL_ENTRIES` | macro | `headers/arch/x86/boot/bootdefs.h:294` | `#define PT_FILL_ENTRIES` |
-| `PT_FILL_START_ADDR` | macro | `headers/arch/x86/boot/bootdefs.h:293` | `#define PT_FILL_START_ADDR` |
-| `PT_FILL_START_INDEX` | macro | `headers/arch/x86/boot/bootdefs.h:292` | `#define PT_FILL_START_INDEX` |
-| `PT_FLAGS_NX` | macro | `headers/arch/x86/boot/bootdefs.h:253` | `#define PT_FLAGS_NX` |
-| `PT_FLAGS_PCD` | macro | `headers/arch/x86/boot/bootdefs.h:251` | `#define PT_FLAGS_PCD` |
+| `ARCH_ARM64_HAL_IO_H` | macro | `headers/arch/arm64/hal_io.h:3` | `#define ARCH_ARM64_HAL_IO_H` |
+| `hal_mmio_mb` | function | `headers/arch/arm64/hal_io.h:20` | `static inline void hal_mmio_mb(void)` |
+| `hal_mmio_rmb` | function | `headers/arch/arm64/hal_io.h:15` | `static inline void hal_mmio_rmb(void)` |
+| `hal_mmio_wmb` | function | `headers/arch/arm64/hal_io.h:10` | `static inline void hal_mmio_wmb(void)` |
+| `ARCH_ARM64_MACHINE_H` | macro | `headers/arch/arm64/machine.h:3` | `#define ARCH_ARM64_MACHINE_H` |
+| `ISAR0_FIELD` | macro | `headers/arch/arm64/machine.h:132` | `#define ISAR0_FIELD` |
+| `ISAR0_RNDR_SHIFT` | macro | `headers/arch/arm64/machine.h:131` | `#define ISAR0_RNDR_SHIFT` |
+| `PORT_ARGS` | macro | `headers/arch/arm64/machine.h:27` | `#define PORT_ARGS(f)` |
+| `PORT_EM_MACHINE` | macro | `headers/arch/arm64/machine.h:7` | `#define PORT_EM_MACHINE` |
+| `PORT_HIGH_GB` | macro | `headers/arch/arm64/machine.h:15` | `#define PORT_HIGH_GB` |
+| `PORT_HWCAP` | macro | `headers/arch/arm64/machine.h:10` | `#define PORT_HWCAP` |
+| `PORT_LOW_START` | macro | `headers/arch/arm64/machine.h:17` | `#define PORT_LOW_START` |
+| `PORT_MAP_GB` | macro | `headers/arch/arm64/machine.h:14` | `#define PORT_MAP_GB` |
+| `PORT_NR_ARG` | macro | `headers/arch/arm64/machine.h:28` | `#define PORT_NR_ARG` |
+| `PORT_RETURN_ADDRESS` | macro | `headers/arch/arm64/machine.h:29` | `#define PORT_RETURN_ADDRESS(f)` |
+| `PORT_UTS_MACHINE` | macro | `headers/arch/arm64/machine.h:8` | `#define PORT_UTS_MACHINE` |
+| `PTE_ACCESSED` | macro | `headers/arch/arm64/machine.h:50` | `#define PTE_ACCESSED` |
+| `PTE_ADDR_BITS` | macro | `headers/arch/arm64/machine.h:45` | `#define PTE_ADDR_BITS` |
+| `PTE_ATTR` | macro | `headers/arch/arm64/machine.h:46` | `#define PTE_ATTR(i)` |
+| `PTE_BORROWED` | macro | `headers/arch/arm64/machine.h:55` | `#define PTE_BORROWED` |
+| `PTE_INNER_SHARED` | macro | `headers/arch/arm64/machine.h:49` | `#define PTE_INNER_SHARED` |
+| `PTE_NORMAL` | macro | `headers/arch/arm64/machine.h:56` | `#define PTE_NORMAL` |
+| `PTE_PXN` | macro | `headers/arch/arm64/machine.h:51` | `#define PTE_PXN` |
+| `PTE_READONLY` | macro | `headers/arch/arm64/machine.h:48` | `#define PTE_READONLY` |
+| `PTE_TABLE_BITS` | macro | `headers/arch/arm64/machine.h:44` | `#define PTE_TABLE_BITS` |
+| `PTE_USER` | macro | `headers/arch/arm64/machine.h:47` | `#define PTE_USER` |
+| `PTE_UXN` | macro | `headers/arch/arm64/machine.h:52` | `#define PTE_UXN` |
+| `PTE_VALID` | macro | `headers/arch/arm64/machine.h:43` | `#define PTE_VALID` |
+| `port_code_clean` | function | `headers/arch/arm64/machine.h:118` | `static inline void port_code_clean(const unsigned char *page, unsigned long bytes)` |
+| `port_code_sync` | function | `headers/arch/arm64/machine.h:122` | `static inline void port_code_sync(void)` |
+| `port_cpu_random` | function | `headers/arch/arm64/machine.h:143` | `static inline int port_cpu_random(unsigned long *out)` |
+| `port_cpu_random_present` | function | `headers/arch/arm64/machine.h:134` | `static inline int port_cpu_random_present(void)` |
+| `port_frame_t` | struct | `headers/arch/arm64/machine.h:20` | `` |
+| `port_own_call` | function | `headers/arch/arm64/machine.h:151` | `static inline int port_own_call(long nr, long *result)` |
+| `port_percpu_set` | function | `headers/arch/arm64/machine.h:127` | `static inline void port_percpu_set(const void *self)` |
+| `port_pte_sync` | function | `headers/arch/arm64/machine.h:97` | `static inline void port_pte_sync(void)` |
+| `port_tlb_flush_all` | function | `headers/arch/arm64/machine.h:105` | `static inline void port_tlb_flush_all(void)` |
+| `port_tlb_flush_page` | function | `headers/arch/arm64/machine.h:101` | `static inline void port_tlb_flush_page(unsigned long va)` |
+| `port_translate_with` | function | `headers/arch/arm64/machine.h:111` | `static inline void port_translate_with(const unsigned long *l1)` |
+| `port_user_regs_get` | function | `headers/arch/arm64/machine.h:32` | `static inline void port_user_regs_get(const port_frame_t *f, unsigned long *sp, unsigned long *tls)` |
+| `port_user_regs_start` | function | `headers/arch/arm64/machine.h:38` | `static inline void port_user_regs_start(port_frame_t *f, unsigned long entry, unsigned long sp)` |
+| `pte_address` | function | `headers/arch/arm64/machine.h:58` | `static inline unsigned long pte_address(unsigned long pte)` |
+| `pte_executable` | function | `headers/arch/arm64/machine.h:72` | `static inline int pte_executable(unsigned long pte)` |
+| `pte_kernel_code` | function | `headers/arch/arm64/machine.h:92` | `static inline unsigned long pte_kernel_code(unsigned long pa)` |
 
 Next: [SYMBOLS_p6.md](SYMBOLS_p6.md)

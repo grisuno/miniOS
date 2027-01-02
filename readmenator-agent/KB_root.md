@@ -156,7 +156,7 @@ void kmain(void)`
   - `scenario_expired` (function, line 339) `static int scenario_expired(int port)`
   - `main` (function, line 349) `int main(int argc, char **argv)`
   - `CHECK` (macro, line 62) `#define CHECK(name, cond)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `headers/tls.h`, `headers/tls_port.h`, `kernel/select.c`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `headers/tls.h`, `headers/tls_port.h`, `kernel/select.c`
 
 ## vma.c
 - Doc: vma_node_in_tree: 1 when node n hangs in the tree rooted at root (live and free trees * share...

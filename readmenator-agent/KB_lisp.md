@@ -113,7 +113,7 @@
   - `main` (function, line 2176) `int main(int argc, char **argv)`
   - `numbers` (function, line 9) `* * Language surface: numbers (int64), strings, symbols, cons cells, closures * with lexical scope, and the special...`
   - `arity` (function, line 1286) `* * Variable arity (0 or 1);`
-- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_call.h`
+- Depends on: `arch/common/libc/errno.h`, `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/minios_call.h`
 
 ## progs/lisp/tin.c
 - Layer: utility

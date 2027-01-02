@@ -1,13 +1,13 @@
 # `kernel/serial.c`
 
-> Source: [kernel/serial.c:1](../../kernel/serial.c#L1) | language `c` | coverage 37.5% | [API index](../index.md)
+> Source: [kernel/serial.c:1](../../kernel/serial.c#L1) | language `c` | coverage 36.4% | [API index](../index.md)
 
 serial.c -- COM1 16550 UART driver.
 
 ## Contents
 
-- **Functions:** [`serial_init`](#serial_init), [`serial_putc`](#serial_putc), [`serial_e_count`](#serial_e_count), [`serial_puts`](#serial_puts), [`serial_available`](#serial_available), [`serial_getc`](#serial_getc)
-- **Macros:** [`COM1`](#com1)
+- **Functions:** [`serial_init`](#serial_init), [`serial_irq_enable`](#serial_irq_enable), [`serial_putc`](#serial_putc), [`serial_e_count`](#serial_e_count), [`serial_puts`](#serial_puts), [`serial_available`](#serial_available), [`serial_getc`](#serial_getc)
+- **Macros:** [`COM1`](#com1), [`SERIAL_ABSENT`](#serial_absent), [`SERIAL_IER_RX`](#serial_ier_rx)
 
 ## Call Graph
 
@@ -17,13 +17,12 @@ Solid arrows stay in this module, dashed arrows leave it.
 flowchart LR
     n_kernel_serial_c__serial_puts(["serial_puts"])
     n_kernel_serial_c__serial_putc(["serial_putc"])
-    n_kernel_serial_c__serial_init(["serial_init"])
+    n_kernel_serial_c__SERIAL_IER_RX(["SERIAL_IER_RX"])
     n_headers_arch_x86_port_io_h__outb["port_io.outb"]
     n_kernel_serial_c__serial_getc(["serial_getc"])
     n_headers_arch_x86_port_io_h__inb["port_io.inb"]
     n_kernel_serial_c__serial_puts --> n_kernel_serial_c__serial_putc
-    n_kernel_serial_c__serial_init -.-> n_headers_arch_x86_port_io_h__outb
-    n_kernel_serial_c__serial_putc -.-> n_headers_arch_x86_port_io_h__outb
+    n_kernel_serial_c__SERIAL_IER_RX -.-> n_headers_arch_x86_port_io_h__outb
     n_kernel_serial_c__serial_getc -.-> n_headers_arch_x86_port_io_h__inb
 ```
 
@@ -33,7 +32,7 @@ flowchart LR
 
 ### `serial_init`
 
-`function` | [kernel/serial.c:20](../../kernel/serial.c#L20)
+`function` | [kernel/serial.c:26](../../kernel/serial.c#L26)
 
 ```c
 void serial_init(void)
@@ -43,7 +42,21 @@ void serial_init(void)
 
 > **Inherited:** Documentation from [`serial_init`](#serial_init) (headers/kernel.h:77).
 
-*Calls:* [`outb`](headers.arch.x86.port_io.h.md#outb)
+---
+
+<a id="serial_irq_enable"></a>
+
+### `serial_irq_enable`
+
+`function` | [kernel/serial.c:45](../../kernel/serial.c#L45)
+
+```c
+void serial_irq_enable(void)
+```
+
+Docstring: Let received bytes raise IRQ4.
+
+Its handler only acknowledges: the interrupt is there to end a halt, and the readers poll as ever.
 
 ---
 
@@ -51,7 +64,7 @@ void serial_init(void)
 
 ### `serial_putc`
 
-`function` | [kernel/serial.c:33](../../kernel/serial.c#L33)
+`function` | [kernel/serial.c:49](../../kernel/serial.c#L49)
 
 ```c
 void serial_putc(char c)
@@ -63,8 +76,6 @@ void serial_putc(char c)
 |---|---|---|---|
 | `c` | `char` |  |  |
 
-*Calls:* [`outb`](headers.arch.x86.port_io.h.md#outb)
-
 *Called by:* [`serial_puts`](#serial_puts)
 
 ---
@@ -73,7 +84,7 @@ void serial_putc(char c)
 
 ### `serial_e_count`
 
-`function` | [kernel/serial.c:38](../../kernel/serial.c#L38)
+`function` | [kernel/serial.c:54](../../kernel/serial.c#L54)
 
 ```c
 unsigned long serial_e_count(void)
@@ -87,7 +98,7 @@ unsigned long serial_e_count(void)
 
 ### `serial_puts`
 
-`function` | [kernel/serial.c:40](../../kernel/serial.c#L40)
+`function` | [kernel/serial.c:56](../../kernel/serial.c#L56)
 
 ```c
 void serial_puts(const char *s)
@@ -107,7 +118,7 @@ void serial_puts(const char *s)
 
 ### `serial_available`
 
-`function` | [kernel/serial.c:42](../../kernel/serial.c#L42)
+`function` | [kernel/serial.c:58](../../kernel/serial.c#L58)
 
 ```c
 int serial_available(void)
@@ -125,7 +136,7 @@ first 'E' writer's RA/CPU
 
 ### `serial_getc`
 
-`function` | [kernel/serial.c:44](../../kernel/serial.c#L44)
+`function` | [kernel/serial.c:60](../../kernel/serial.c#L60)
 
 ```c
 int serial_getc(void)
@@ -148,5 +159,31 @@ int serial_getc(void)
 ```c
 #define COM1
 ```
+
+---
+
+<a id="serial_absent"></a>
+
+### `SERIAL_ABSENT`
+
+`macro` | [kernel/serial.c:19](../../kernel/serial.c#L19)
+
+```c
+#define SERIAL_ABSENT
+```
+
+---
+
+<a id="serial_ier_rx"></a>
+
+### `SERIAL_IER_RX`
+
+`macro` | [kernel/serial.c:20](../../kernel/serial.c#L20)
+
+```c
+#define SERIAL_IER_RX
+```
+
+*Calls:* [`outb`](headers.arch.x86.port_io.h.md#outb)
 
 ---

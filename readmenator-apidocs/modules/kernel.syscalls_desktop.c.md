@@ -79,7 +79,7 @@ flowchart LR
 
 ### `sys_minios_time`
 
-`function` | [kernel/syscalls_desktop.c:34](../../kernel/syscalls_desktop.c#L34)
+`function` | [kernel/syscalls_desktop.c:35](../../kernel/syscalls_desktop.c#L35)
 
 ```c
 long sys_minios_time(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -104,7 +104,7 @@ long sys_minios_time(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `sys_minios_kbd`
 
-`function` | [kernel/syscalls_desktop.c:39](../../kernel/syscalls_desktop.c#L39)
+`function` | [kernel/syscalls_desktop.c:40](../../kernel/syscalls_desktop.c#L40)
 
 ```c
 long sys_minios_kbd(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -131,7 +131,7 @@ long sys_minios_kbd(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `sys_minios_palette`
 
-`function` | [kernel/syscalls_desktop.c:60](../../kernel/syscalls_desktop.c#L60)
+`function` | [kernel/syscalls_desktop.c:61](../../kernel/syscalls_desktop.c#L61)
 
 ```c
 long sys_minios_palette(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -158,7 +158,7 @@ long sys_minios_palette(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `sys_minios_kbd_raw`
 
-`function` | [kernel/syscalls_desktop.c:73](../../kernel/syscalls_desktop.c#L73)
+`function` | [kernel/syscalls_desktop.c:74](../../kernel/syscalls_desktop.c#L74)
 
 ```c
 long sys_minios_kbd_raw(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -185,7 +185,7 @@ long sys_minios_kbd_raw(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `sys_minios_vga_mode`
 
-`function` | [kernel/syscalls_desktop.c:80](../../kernel/syscalls_desktop.c#L80)
+`function` | [kernel/syscalls_desktop.c:81](../../kernel/syscalls_desktop.c#L81)
 
 ```c
 long sys_minios_vga_mode(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -212,7 +212,7 @@ long sys_minios_vga_mode(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `sys_minios_doom_frame`
 
-`function` | [kernel/syscalls_desktop.c:88](../../kernel/syscalls_desktop.c#L88)
+`function` | [kernel/syscalls_desktop.c:89](../../kernel/syscalls_desktop.c#L89)
 
 ```c
 long sys_minios_doom_frame(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -239,7 +239,7 @@ long sys_minios_doom_frame(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `sys_minios_gfx_zoom`
 
-`function` | [kernel/syscalls_desktop.c:100](../../kernel/syscalls_desktop.c#L100)
+`function` | [kernel/syscalls_desktop.c:101](../../kernel/syscalls_desktop.c#L101)
 
 ```c
 long sys_minios_gfx_zoom(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -270,7 +270,7 @@ Scalar only, no pointer to validate; anything else is EINVAL, and 2/3 without a 
 
 ### `sys_minios_fb_info`
 
-`function` | [kernel/syscalls_desktop.c:110](../../kernel/syscalls_desktop.c#L110)
+`function` | [kernel/syscalls_desktop.c:111](../../kernel/syscalls_desktop.c#L111)
 
 ```c
 long sys_minios_fb_info(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -297,7 +297,7 @@ long sys_minios_fb_info(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `boot`
 
-`function` | [kernel/syscalls_desktop.c:140](../../kernel/syscalls_desktop.c#L140)
+`function` | [kernel/syscalls_desktop.c:141](../../kernel/syscalls_desktop.c#L141)
 
 ```c
 * boot (minfo_sleep_init from sched_init);
@@ -317,7 +317,7 @@ long sys_minios_fb_info(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `minfo_sleep_init`
 
-`function` | [kernel/syscalls_desktop.c:147](../../kernel/syscalls_desktop.c#L147)
+`function` | [kernel/syscalls_desktop.c:148](../../kernel/syscalls_desktop.c#L148)
 
 ```c
 void minfo_sleep_init(int tick_ok)
@@ -341,7 +341,7 @@ MINFO sleep support (kernel/syscalls.c): timed park for ring-3 monitors. sched_i
 
 ### `minfo_tick_wake`
 
-`function` | [kernel/syscalls_desktop.c:152](../../kernel/syscalls_desktop.c#L152)
+`function` | [kernel/syscalls_desktop.c:153](../../kernel/syscalls_desktop.c#L153)
 
 ```c
 void minfo_tick_wake(void *ctx)
@@ -361,7 +361,7 @@ void minfo_tick_wake(void *ctx)
 
 ### `view`
 
-`function` | [kernel/syscalls_desktop.c:163](../../kernel/syscalls_desktop.c#L163)
+`function` | [kernel/syscalls_desktop.c:164](../../kernel/syscalls_desktop.c#L164)
 
 ```c
 * view (same as the `clear` builtin). Anything else is -EINVAL. Each * out-word is range-checked...
@@ -385,7 +385,7 @@ void minfo_tick_wake(void *ctx)
 
 ### `sys_minios_mouse`
 
-`function` | [kernel/syscalls_desktop.c:255](../../kernel/syscalls_desktop.c#L255)
+`function` | [kernel/syscalls_desktop.c:256](../../kernel/syscalls_desktop.c#L256)
 
 ```c
 long sys_minios_mouse(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -412,7 +412,7 @@ long sys_minios_mouse(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `sys_minios_nk_frame`
 
-`function` | [kernel/syscalls_desktop.c:280](../../kernel/syscalls_desktop.c#L280)
+`function` | [kernel/syscalls_desktop.c:281](../../kernel/syscalls_desktop.c#L281)
 
 ```c
 long sys_minios_nk_frame(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -439,7 +439,7 @@ long sys_minios_nk_frame(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `sys_minios_gfx_title`
 
-`function` | [kernel/syscalls_desktop.c:293](../../kernel/syscalls_desktop.c#L293)
+`function` | [kernel/syscalls_desktop.c:294](../../kernel/syscalls_desktop.c#L294)
 
 ```c
 long sys_minios_gfx_title(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -466,7 +466,7 @@ long sys_minios_gfx_title(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `DOOM_FRAME`
 
-`function` | [kernel/syscalls_desktop.c:313](../../kernel/syscalls_desktop.c#L313)
+`function` | [kernel/syscalls_desktop.c:314](../../kernel/syscalls_desktop.c#L314)
 
 ```c
 * DOOM_FRAME (211) and NK_FRAME (220) stay as compat aliases. */ long sys_minios_gfx_present(long...
@@ -488,7 +488,7 @@ long sys_minios_gfx_title(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `sys_minios_dir_list`
 
-`function` | [kernel/syscalls_desktop.c:358](../../kernel/syscalls_desktop.c#L358)
+`function` | [kernel/syscalls_desktop.c:359](../../kernel/syscalls_desktop.c#L359)
 
 ```c
 long sys_minios_dir_list(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -507,7 +507,7 @@ long sys_minios_dir_list(long a1, long a2, long a3, long a4, long a5, long a6)
 
 **Returns:** `long`
 
-*Calls:* [`minifs_dir_read`](headers.minifs.h.md#minifs_dir_read), [`minifs_is_mounted`](headers.minifs.h.md#minifs_is_mounted), [`minifs_resolve_path`](headers.minifs.h.md#minifs_resolve_path), [`minifs_stat`](headers.minifs.h.md#minifs_stat), [`SANITIZE_RANGE`](headers.sanitize.h.md#sanitize_range), [`SANITIZE_STR`](headers.sanitize.h.md#sanitize_str), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore)
+*Calls:* [`minifs_dir_read`](headers.minifs.h.md#minifs_dir_read), [`minifs_is_mounted`](headers.minifs.h.md#minifs_is_mounted), [`minifs_resolve_path`](headers.minifs.h.md#minifs_resolve_path), [`minifs_stat`](headers.minifs.h.md#minifs_stat), [`unveil_check`](headers.pledge.h.md#unveil_check), [`SANITIZE_RANGE`](headers.sanitize.h.md#sanitize_range), [`SANITIZE_STR`](headers.sanitize.h.md#sanitize_str), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`spin_unlock_irqrestore`](headers.spinlock.h.md#spin_unlock_irqrestore)
 
 ---
 
@@ -515,7 +515,7 @@ long sys_minios_dir_list(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `sys_minios_clip_set`
 
-`function` | [kernel/syscalls_desktop.c:474](../../kernel/syscalls_desktop.c#L474)
+`function` | [kernel/syscalls_desktop.c:479](../../kernel/syscalls_desktop.c#L479)
 
 ```c
 long sys_minios_clip_set(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -546,7 +546,7 @@ All pointers validated at the boundary; kernel addresses fail with -EFAULT befor
 
 ### `sys_minios_clip_get`
 
-`function` | [kernel/syscalls_desktop.c:485](../../kernel/syscalls_desktop.c#L485)
+`function` | [kernel/syscalls_desktop.c:490](../../kernel/syscalls_desktop.c#L490)
 
 ```c
 long sys_minios_clip_get(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -573,7 +573,7 @@ long sys_minios_clip_get(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `sys_minios_setting`
 
-`function` | [kernel/syscalls_desktop.c:505](../../kernel/syscalls_desktop.c#L505)
+`function` | [kernel/syscalls_desktop.c:510](../../kernel/syscalls_desktop.c#L510)
 
 ```c
 long sys_minios_setting(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -602,7 +602,7 @@ Docstring: System settings (340). a1 = MINIOS_SETTING_ROW: a2 row, a3 buffer of 
 
 ### `sys_minios_dns`
 
-`function` | [kernel/syscalls_desktop.c:534](../../kernel/syscalls_desktop.c#L534)
+`function` | [kernel/syscalls_desktop.c:539](../../kernel/syscalls_desktop.c#L539)
 
 ```c
 long sys_minios_dns(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -629,7 +629,7 @@ long sys_minios_dns(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `sys_minios_getc_raw`
 
-`function` | [kernel/syscalls_desktop.c:545](../../kernel/syscalls_desktop.c#L545)
+`function` | [kernel/syscalls_desktop.c:550](../../kernel/syscalls_desktop.c#L550)
 
 ```c
 long sys_minios_getc_raw(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -660,7 +660,7 @@ Bytes are the same CSI form both consoles carry, PS/2 included.
 
 ### `sys_minios_rtc`
 
-`function` | [kernel/syscalls_desktop.c:556](../../kernel/syscalls_desktop.c#L556)
+`function` | [kernel/syscalls_desktop.c:561](../../kernel/syscalls_desktop.c#L561)
 
 ```c
 long sys_minios_rtc(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -687,7 +687,7 @@ long sys_minios_rtc(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `sys_minios_pcspk_vol`
 
-`function` | [kernel/syscalls_desktop.c:570](../../kernel/syscalls_desktop.c#L570)
+`function` | [kernel/syscalls_desktop.c:575](../../kernel/syscalls_desktop.c#L575)
 
 ```c
 long sys_minios_pcspk_vol(long a1, long a2, long a3, long a4, long a5, long a6)
@@ -714,7 +714,7 @@ long sys_minios_pcspk_vol(long a1, long a2, long a3, long a4, long a5, long a6)
 
 ### `gfx_zoom_2x`
 
-`variable` `extern` | [kernel/syscalls_desktop.c:102](../../kernel/syscalls_desktop.c#L102)
+`variable` `extern` | [kernel/syscalls_desktop.c:103](../../kernel/syscalls_desktop.c#L103)
 
 ```c
 extern int gfx_zoom_2x;
@@ -726,7 +726,7 @@ extern int gfx_zoom_2x;
 
 ### `gfx_win_title`
 
-`variable` `const` `extern` | [kernel/syscalls_desktop.c:298](../../kernel/syscalls_desktop.c#L298)
+`variable` `const` `extern` | [kernel/syscalls_desktop.c:299](../../kernel/syscalls_desktop.c#L299)
 
 ```c
 extern const char *gfx_win_title;

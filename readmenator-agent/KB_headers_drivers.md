@@ -16,7 +16,7 @@
   - `ahci_write_sectors` (function, line 45) `int ahci_write_sectors(unsigned lba, unsigned count, const void *buf);`
   - `ahci_register_device` (function, line 48) `void ahci_register_device(void);`
   - `DRIVERS_AHCI_H` (macro, line 11) `#define DRIVERS_AHCI_H`
-- Imported by: `arch/arm64/absent.c`, `drivers/ahci.c`, `drivers/block.c`, `kernel.c`, `kernel/shell.c`
+- Imported by: `arch/common/absent.c`, `drivers/ahci.c`, `drivers/block.c`, `kernel.c`, `kernel/shell.c`
 
 ## headers/drivers/bochs_vbe.h
 - Doc: Docstring: bochs_vbe.h - DISPI mode setting (QEMU, Bochs, VirtualBox).
@@ -26,7 +26,7 @@
   - `bochs_vbe_present` (function, line 6) `int bochs_vbe_present(void);`
   - `bochs_vbe_set` (function, line 9) `int bochs_vbe_set(int w, int h, int *pitch);`
   - `BOCHS_VBE_H` (macro, line 3) `#define BOCHS_VBE_H`
-- Imported by: `arch/arm64/absent.c`, `arch/x86/bochs_vbe.c`, `kernel/vga_fb.c`
+- Imported by: `arch/common/absent.c`, `arch/x86/bochs_vbe.c`, `kernel/vga_fb.c`
 
 ## headers/drivers/intel_nic.h
 - Doc: Docstring: drivers/intel_nic.h -- Intel Gigabit Ethernet boundary
@@ -72,7 +72,7 @@
   - `KBD_H` (macro, line 2) `#define KBD_H`
   - `KBD_LAYOUT_EN` (macro, line 6) `#define KBD_LAYOUT_EN`
   - `KBD_LAYOUT_ES` (macro, line 7) `#define KBD_LAYOUT_ES`
-- Imported by: `arch/arm64/devices.c`, `arch/arm64/task.c`, `arch/arm64/user.c`, `drivers/kbd.c`, `drivers/usbhid.c`, `kernel/console_in.c`, `kernel/exec.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `kernel/vga_fb.c`
+- Imported by: `arch/common/devices.c`, `arch/common/task.c`, `arch/common/user.c`, `drivers/kbd.c`, `drivers/usbhid.c`, `kernel/console_in.c`, `kernel/exec.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `kernel/vga_fb.c`
 
 ## headers/drivers/modifiers.h
 - Doc: Docstring: Unified modifier tracking for cooked and raw paths.
@@ -118,7 +118,7 @@
   - `nvme_write_sectors` (function, line 14) `int nvme_write_sectors(unsigned lba, unsigned count, const void *buf);`
   - `nvme_register_device` (function, line 16) `void nvme_register_device(void);`
   - `DRIVERS_NVME_H` (macro, line 2) `#define DRIVERS_NVME_H`
-- Imported by: `arch/arm64/absent.c`, `drivers/block.c`, `drivers/nvme.c`, `kernel/shell.c`
+- Imported by: `arch/common/absent.c`, `drivers/block.c`, `drivers/nvme.c`, `kernel/shell.c`
 
 ## headers/drivers/pci.h
 - Doc: Docstring: drivers/pci.h -- PCI configuration-space access.
@@ -239,7 +239,7 @@
   - `HAL_MOUSE_BUTTON_MASK` (macro, line 70) `#define HAL_MOUSE_BUTTON_MASK`
   - `HAL_MOUSE_PACKET_LEN` (macro, line 72) `#define HAL_MOUSE_PACKET_LEN`
   - `HAL_MOUSE_SCALE` (macro, line 74) `#define HAL_MOUSE_SCALE`
-- Imported by: `headers/arch/arm64/hal_io.h`, `headers/arch/x86/hal_io.h`
+- Imported by: `headers/arch/arm64/hal_io.h`, `headers/arch/riscv64/hal_io.h`, `headers/arch/x86/hal_io.h`
 
 ## headers/drivers/usbblk.h
 - Doc: Docstring: drivers/usbblk.h -- boundary of the USB mass-storage driver.
@@ -259,7 +259,7 @@
   - `UBK_BLOCK_SIZE` (macro, line 14) `#define UBK_BLOCK_SIZE`
   - `UBK_MAX_BLOCKS` (macro, line 15) `#define UBK_MAX_BLOCKS`
   - `UBK_MAX_SECTORS` (macro, line 16) `#define UBK_MAX_SECTORS`
-- Imported by: `arch/arm64/absent.c`, `drivers/block.c`, `drivers/usbblk.c`, `kernel.c`, `kernel/shell.c`, `tests/test_usbblk.c`
+- Imported by: `arch/common/absent.c`, `drivers/block.c`, `drivers/usbblk.c`, `kernel.c`, `kernel/shell.c`, `tests/test_usbblk.c`
 
 ## headers/drivers/usbhid.h
 - Doc: Docstring: drivers/usbhid.h -- boundary of the USB HID boot-protocol driver.
@@ -299,7 +299,7 @@
   - `USBHID_PROTO_NONE` (macro, line 51) `#define USBHID_PROTO_NONE`
   - `HID_REQ_SET_PROTOCOL` (macro, line 54) `#define HID_REQ_SET_PROTOCOL`
   - `HID_PROTOCOL_BOOT` (macro, line 55) `#define HID_PROTOCOL_BOOT`
-- Imported by: `arch/arm64/absent.c`, `drivers/usbhid.c`, `kernel.c`, `kernel/console_in.c`, `kernel/shell.c`, `tests/test_usbhid.c`
+- Imported by: `arch/common/absent.c`, `drivers/usbhid.c`, `kernel.c`, `kernel/console_in.c`, `kernel/shell.c`, `tests/test_usbhid.c`
 
 ## headers/drivers/virtio_blk.h
 - Doc: Docstring: drivers/virtio_blk.h -- virtio-blk boundary.
@@ -313,7 +313,7 @@
   - `vblk_write_sectors` (function, line 15) `int vblk_write_sectors(unsigned lba, unsigned count, const void *buf);`
   - `vblk_register_device` (function, line 18) `void vblk_register_device(void);`
   - `DRIVERS_VIRTIO_BLK_H` (macro, line 9) `#define DRIVERS_VIRTIO_BLK_H`
-- Imported by: `arch/arm64/devices.c`, `drivers/block.c`, `drivers/virtio_blk.c`, `kernel.c`, `kernel/shell.c`
+- Imported by: `arch/common/devices.c`, `drivers/block.c`, `drivers/virtio_blk.c`, `kernel.c`, `kernel/shell.c`
 
 ## headers/drivers/virtio_mmio.h
 - Doc: Docstring: Polled virtio over memory-mapped registers.
@@ -337,7 +337,7 @@
   - `VMMIO_QUEUE_MAX` (macro, line 15) `#define VMMIO_QUEUE_MAX`
   - `VMMIO_DESC_NEXT` (macro, line 16) `#define VMMIO_DESC_NEXT`
   - `VMMIO_DESC_WRITE` (macro, line 17) `#define VMMIO_DESC_WRITE`
-- Imported by: `arch/arm64/devices.c`, `arch/arm64/net_mmio.c`, `drivers/virtio_mmio.c`
+- Imported by: `arch/common/devices.c`, `arch/common/net_mmio.c`, `drivers/virtio_mmio.c`
 
 ## headers/drivers/virtio_net.h
 - Doc: Docstring: drivers/virtio_net.h -- virtio-net boundary.
@@ -353,7 +353,7 @@
   - `vnet_counters` (function, line 37) `void vnet_counters(unsigned int *tx_frames, unsigned int *rx_frames);`
   - `vnet_link_up` (function, line 40) `int vnet_link_up(void);`
   - `DRIVERS_VIRTIO_NET_H` (macro, line 10) `#define DRIVERS_VIRTIO_NET_H`
-- Imported by: `arch/arm64/net_mmio.c`, `drivers/virtio_net.c`, `kernel/shell.c`, `net/net.c`
+- Imported by: `arch/common/net_mmio.c`, `drivers/virtio_net.c`, `kernel/shell.c`, `net/net.c`
 
 ## headers/drivers/xhci.h
 - Doc: Docstring: drivers/xhci.h -- boundary of the xHCI host controller driver.
@@ -411,4 +411,4 @@
   - `XHC_CLASS_MASS_STORAGE` (macro, line 88) `#define XHC_CLASS_MASS_STORAGE`
   - `XHC_SUBCLASS_SCSI` (macro, line 89) `#define XHC_SUBCLASS_SCSI`
   - `XHC_PROTOCOL_BULK_ONLY` (macro, line 90) `#define XHC_PROTOCOL_BULK_ONLY`
-- Imported by: `arch/arm64/absent.c`, `drivers/usbblk.c`, `drivers/usbhid.c`, `drivers/xhci.c`, `kernel.c`, `kernel/console_in.c`, `kernel/sched.c`, `kernel/shell.c`, `tests/test_xhci.c`
+- Imported by: `arch/common/absent.c`, `drivers/usbblk.c`, `drivers/usbhid.c`, `drivers/xhci.c`, `kernel.c`, `kernel/console_in.c`, `kernel/sched.c`, `kernel/shell.c`, `tests/test_xhci.c`

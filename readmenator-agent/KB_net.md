@@ -9,9 +9,9 @@
   - `net_arp_entry` (struct, line 118)
   - `net_dns_state` (struct, line 253)
   - `net_tcp_sock` (struct, line 442)
-  - `net_udp_dgram` (struct, line 472)
-  - `net_udp_sock` (struct, line 480)
-  - `net_unix_pair` (struct, line 497)
+  - `net_udp_dgram` (struct, line 473)
+  - `net_udp_sock` (struct, line 481)
+  - `net_unix_pair` (struct, line 499)
   - `rtl_start` (function, line 45) `static int rtl_start(void)`
   - `rtl_describe` (function, line 46) `static void rtl_describe(void)`
   - `vnet_describe` (function, line 47) `static void vnet_describe(void)`
@@ -41,89 +41,97 @@
   - `net_dns_resolve` (function, line 300) `static int net_dns_resolve(const char *host, unsigned char ip_out[4])`
   - `net_icmp_rx` (function, line 382) `static void net_icmp_rx(const unsigned char *ip, unsigned len)`
   - `net_ping` (function, line 411) `static int net_ping(const unsigned char ip[4])`
-  - `net_sock_alloc` (function, line 523) `static struct net_tcp_sock *net_sock_alloc(void)`
-  - `net_sock_index` (function, line 538) `static int net_sock_index(const struct net_tcp_sock *s)`
-  - `net_tcp_checksum` (function, line 547) `static unsigned short net_tcp_checksum(const unsigned char *src, const unsigned char *dst,
+  - `net_next_cookie` (function, line 527) `static unsigned long long net_next_cookie(void)`
+  - `net_sock_alloc` (function, line 531) `static struct net_tcp_sock *net_sock_alloc(void)`
+  - `net_sock_index` (function, line 547) `static int net_sock_index(const struct net_tcp_sock *s)`
+  - `net_tcp_checksum` (function, line 556) `static unsigned short net_tcp_checksum(const unsigned char *src, const unsigned char *dst,
       ...`
-  - `net_udp_checksum_ok` (function, line 563) `static int net_udp_checksum_ok(const unsigned char *src, const unsigned char *dst,
+  - `net_udp_checksum_ok` (function, line 572) `static int net_udp_checksum_ok(const unsigned char *src, const unsigned char *dst,
               ...`
-  - `net_tcp_window` (function, line 580) `static unsigned net_tcp_window(const struct net_tcp_sock *s)`
-  - `net_tcp_xmit` (function, line 584) `static int net_tcp_xmit(struct net_tcp_sock *s, unsigned flags,
+  - `net_tcp_window` (function, line 589) `static unsigned net_tcp_window(const struct net_tcp_sock *s)`
+  - `net_tcp_xmit` (function, line 593) `static int net_tcp_xmit(struct net_tcp_sock *s, unsigned flags,
                         const uns...`
-  - `net_tcp_consumed` (function, line 621) `static void net_tcp_consumed(struct net_tcp_sock *s, unsigned n)`
-  - `net_tcp_rx` (function, line 628) `static void net_tcp_rx(const unsigned char *ip, unsigned len)`
-  - `net_tcp_passive_open` (function, line 761) `static int net_tcp_passive_open(struct net_tcp_sock *ls,
+  - `net_tcp_consumed` (function, line 630) `static void net_tcp_consumed(struct net_tcp_sock *s, unsigned n)`
+  - `net_tcp_rx` (function, line 637) `static void net_tcp_rx(const unsigned char *ip, unsigned len)`
+  - `net_tcp_passive_open` (function, line 770) `static int net_tcp_passive_open(struct net_tcp_sock *ls,
         const unsigned char peer[4], uns...`
-  - `net_tcp_connect_into` (function, line 785) `static int net_tcp_connect_into(struct net_tcp_sock *s, const unsigned char ip[4],
+  - `net_tcp_connect_into` (function, line 794) `static int net_tcp_connect_into(struct net_tcp_sock *s, const unsigned char ip[4],
               ...`
-  - `net_tcp_send` (function, line 812) `static int net_tcp_send(struct net_tcp_sock *s, const char *buf, int len)`
-  - `net_tcp_recv` (function, line 838) `static int net_tcp_recv(struct net_tcp_sock *s, char *buf, int len)`
-  - `net_tcp_close` (function, line 874) `static void net_tcp_close(struct net_tcp_sock *s)`
-  - `net_rx_handle_frame` (function, line 894) `void net_rx_handle_frame(const unsigned char *frame, unsigned len)`
-  - `net_open` (function, line 965) `int net_open(void)`
-  - `net_connect` (function, line 971) `int net_connect(const char *host, unsigned short port)`
-  - `net_send` (function, line 980) `int net_send(int fd, const char *buf, int len)`
-  - `net_recv` (function, line 985) `int net_recv(int fd, char *buf, int len)`
-  - `net_recv_timeout` (function, line 990) `int net_recv_timeout(int fd, char *buf, int len, unsigned long timeout_ms)`
-  - `net_close` (function, line 995) `void net_close(int fd)`
-  - `net_listen` (function, line 1006) `int net_listen(unsigned short port)`
-  - `net_accept_nb` (function, line 1021) `int net_accept_nb(int fd)`
-  - `polling` (function, line 1038) `* without polling (the peer's ACK arrives through the driver poll). */
+  - `net_tcp_send` (function, line 821) `static int net_tcp_send(struct net_tcp_sock *s, const char *buf, int len)`
+  - `net_tcp_recv` (function, line 847) `static int net_tcp_recv(struct net_tcp_sock *s, char *buf, int len)`
+  - `net_tcp_close` (function, line 883) `static void net_tcp_close(struct net_tcp_sock *s)`
+  - `net_rx_handle_frame` (function, line 903) `void net_rx_handle_frame(const unsigned char *frame, unsigned len)`
+  - `net_open` (function, line 974) `int net_open(void)`
+  - `net_connect` (function, line 980) `int net_connect(const char *host, unsigned short port)`
+  - `net_send` (function, line 989) `int net_send(int fd, const char *buf, int len)`
+  - `net_recv` (function, line 994) `int net_recv(int fd, char *buf, int len)`
+  - `net_recv_timeout` (function, line 999) `int net_recv_timeout(int fd, char *buf, int len, unsigned long timeout_ms)`
+  - `net_close` (function, line 1004) `void net_close(int fd)`
+  - `net_listen` (function, line 1015) `int net_listen(unsigned short port)`
+  - `net_accept_nb` (function, line 1030) `int net_accept_nb(int fd)`
+  - `polling` (function, line 1047) `* without polling (the peer's ACK arrives through the driver poll). */
 int net_accept(int fd, uns...`
-  - `net_sock_state` (function, line 1055) `int net_sock_state(int fd)`
-  - `net_fd_udp` (function, line 1178) `static int net_fd_udp(long fd)`
-  - `net_sys_is_socket` (function, line 1184) `int net_sys_is_socket(long fd)`
-  - `net_udp_alloc` (function, line 1188) `static struct net_udp_sock *net_udp_alloc(void)`
-  - `net_udp_ephemeral` (function, line 1202) `static unsigned short net_udp_ephemeral(void)`
-  - `net_udp_deliver` (function, line 1218) `static int net_udp_deliver(const unsigned char sip[4], unsigned short sport,
+  - `net_sock_state` (function, line 1064) `int net_sock_state(int fd)`
+  - `net_fd_udp` (function, line 1188) `static int net_fd_udp(long fd)`
+  - `net_sys_is_socket` (function, line 1194) `int net_sys_is_socket(long fd)`
+  - `net_udp_alloc` (function, line 1198) `static struct net_udp_sock *net_udp_alloc(void)`
+  - `net_udp_ephemeral` (function, line 1213) `static unsigned short net_udp_ephemeral(void)`
+  - `net_udp_deliver` (function, line 1229) `static int net_udp_deliver(const unsigned char sip[4], unsigned short sport,
                     ...`
-  - `net_put_sockaddr` (function, line 1240) `static void net_put_sockaddr(unsigned char *sa, const unsigned char ip[4], unsigned short port)`
-  - `net_store_sockaddr` (function, line 1250) `static long net_store_sockaddr(long addr, long lenp, const unsigned char ip[4],
+  - `net_put_sockaddr` (function, line 1251) `static void net_put_sockaddr(unsigned char *sa, const unsigned char ip[4], unsigned short port)`
+  - `net_store_sockaddr` (function, line 1261) `static long net_store_sockaddr(long addr, long lenp, const unsigned char ip[4],
                  ...`
-  - `net_load_sockaddr` (function, line 1267) `static long net_load_sockaddr(long addr, long len, unsigned char ip[4], unsigned short *port)`
-  - `net_sys_socket` (function, line 1304) `long net_sys_socket(long a1, long a2, long a3)`
-  - `net_sys_connect` (function, line 1331) `long net_sys_connect(long fd, long sockaddr, long addrlen)`
-  - `net_sys_bind` (function, line 1379) `long net_sys_bind(long fd, long sockaddr, long addrlen)`
-  - `net_sys_listen` (function, line 1401) `long net_sys_listen(long fd, long backlog)`
-  - `net_sys_accept` (function, line 1412) `long net_sys_accept(long fd, long sockaddr, long addrlen)`
-  - `net_send_bytes` (function, line 1430) `static long net_send_bytes(long fd, const unsigned char *buf, long len,
+  - `net_load_sockaddr` (function, line 1278) `static long net_load_sockaddr(long addr, long len, unsigned char ip[4], unsigned short *port)`
+  - `net_sys_socket` (function, line 1315) `long net_sys_socket(long a1, long a2, long a3)`
+  - `net_sys_connect` (function, line 1342) `long net_sys_connect(long fd, long sockaddr, long addrlen)`
+  - `net_sys_bind` (function, line 1390) `long net_sys_bind(long fd, long sockaddr, long addrlen)`
+  - `net_sys_listen` (function, line 1412) `long net_sys_listen(long fd, long backlog)`
+  - `net_sys_accept` (function, line 1423) `long net_sys_accept(long fd, long sockaddr, long addrlen)`
+  - `net_sys_accept4` (function, line 1441) `long net_sys_accept4(long fd, long sockaddr, long addrlen, long flags)`
+  - `net_send_bytes` (function, line 1460) `static long net_send_bytes(long fd, const unsigned char *buf, long len,
                          ...`
-  - `net_sys_sendto` (function, line 1458) `long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen)`
-  - `net_sys_recvfrom` (function, line 1474) `long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen)`
-  - `net_gather_msg` (function, line 1537) `static long net_gather_msg(long msg, unsigned char *kbuf, long cap)`
-  - `net_sys_sendmsg` (function, line 1557) `long net_sys_sendmsg(long fd, long msg, long flags)`
-  - `net_sys_sendmmsg` (function, line 1585) `long net_sys_sendmmsg(long fd, long vec, long vlen, long flags)`
-  - `net_sys_shutdown` (function, line 1601) `long net_sys_shutdown(long fd, long how)`
-  - `net_sys_close` (function, line 1611) `long net_sys_close(long fd)`
-  - `net_sys_setsockopt` (function, line 1623) `long net_sys_setsockopt(long fd, long level, long name, long val, long len)`
-  - `net_sys_getsockopt` (function, line 1658) `long net_sys_getsockopt(long fd, long level, long name, long val, long lenp)`
-  - `net_sys_getsockname` (function, line 1705) `long net_sys_getsockname(long fd, long addr, long lenp)`
-  - `net_sys_getpeername` (function, line 1714) `long net_sys_getpeername(long fd, long addr, long lenp)`
-  - `net_sys_fcntl` (function, line 1732) `long net_sys_fcntl(long fd, long cmd, long arg)`
-  - `net_sys_ioctl` (function, line 1764) `long net_sys_ioctl(long fd, long req, long arg)`
-  - `net_socket_revents` (function, line 1798) `static unsigned short net_socket_revents(long fd)`
-  - `net_sys_is_unix` (function, line 1831) `int net_sys_is_unix(long fd)`
-  - `net_unix_of` (function, line 1836) `static struct net_unix_pair *net_unix_of(long fd)`
-  - `net_unix_end` (function, line 1842) `static int net_unix_end(long fd)`
-  - `net_sys_unix_socketpair` (function, line 1846) `long net_sys_unix_socketpair(long family, long type, long protocol, long sv)`
-  - `net_unix_take` (function, line 1893) `static unsigned net_unix_take(pipe_ring_t *r, unsigned char *dst,
+  - `net_sys_sendto` (function, line 1488) `long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen)`
+  - `net_socket_recv_core` (function, line 1507) `static long net_socket_recv_core(long fd, long buf, long len, long flags,
+                       ...`
+  - `net_sys_recvfrom` (function, line 1570) `long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen)`
+  - `net_gather_msg` (function, line 1594) `static long net_gather_msg(long msg, unsigned char *kbuf, long cap)`
+  - `net_sys_sendmsg` (function, line 1614) `long net_sys_sendmsg(long fd, long msg, long flags)`
+  - `net_sys_sendmmsg` (function, line 1729) `long net_sys_sendmmsg(long fd, long vec, long vlen, long flags)`
+  - `net_sys_shutdown` (function, line 1745) `long net_sys_shutdown(long fd, long how)`
+  - `net_sys_close` (function, line 1755) `long net_sys_close(long fd)`
+  - `net_sys_setsockopt` (function, line 1771) `long net_sys_setsockopt(long fd, long level, long name, long val, long len)`
+  - `net_sys_getsockopt` (function, line 1806) `long net_sys_getsockopt(long fd, long level, long name, long val, long lenp)`
+  - `net_sys_getsockname` (function, line 1853) `long net_sys_getsockname(long fd, long addr, long lenp)`
+  - `net_sys_getpeername` (function, line 1862) `long net_sys_getpeername(long fd, long addr, long lenp)`
+  - `net_sys_fcntl` (function, line 1880) `long net_sys_fcntl(long fd, long cmd, long arg)`
+  - `net_sys_ioctl` (function, line 1912) `long net_sys_ioctl(long fd, long req, long arg)`
+  - `net_socket_revents` (function, line 1946) `static unsigned short net_socket_revents(long fd)`
+  - `net_sys_is_unix` (function, line 1979) `int net_sys_is_unix(long fd)`
+  - `net_unix_of` (function, line 1984) `static struct net_unix_pair *net_unix_of(long fd)`
+  - `net_unix_end` (function, line 1990) `static int net_unix_end(long fd)`
+  - `net_sys_unix_socketpair` (function, line 1994) `long net_sys_unix_socketpair(long family, long type, long protocol, long sv)`
+  - `net_unix_take` (function, line 2042) `static unsigned net_unix_take(pipe_ring_t *r, unsigned char *dst,
                               u...`
-  - `net_sys_unix_recv` (function, line 1902) `long net_sys_unix_recv(long fd, long buf, long len, long flags)`
-  - `net_sys_unix_send` (function, line 1937) `long net_sys_unix_send(long fd, long buf, long len, long flags)`
-  - `net_sys_unix_revents` (function, line 1976) `int net_sys_unix_revents(long fd)`
-  - `net_unix_close` (function, line 1992) `static long net_unix_close(long fd)`
-  - `net_sys_unix_fcntl` (function, line 2010) `long net_sys_unix_fcntl(long fd, long cmd, long arg)`
-  - `net_sys_unix_ioctl` (function, line 2024) `long net_sys_unix_ioctl(long fd, long req, long arg)`
-  - `net_sys_poll` (function, line 2044) `long net_sys_poll(long fds, long nfds, long timeout_ms)`
-  - `net_sys_dns` (function, line 2086) `long net_sys_dns(long host)`
-  - `net_parse_ip` (function, line 2097) `static int net_parse_ip(const char *text, unsigned char ip[4])`
-  - `net_cmd_status` (function, line 2122) `void net_cmd_status(void)`
-  - `net_get_addrs` (function, line 2148) `void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4])`
-  - `net_cmd_ping` (function, line 2154) `void net_cmd_ping(const char *ip_text)`
-  - `net_cmd_dns` (function, line 2165) `void net_cmd_dns(const char *host)`
-  - `net_register_symbols` (function, line 2178) `void net_register_symbols(void)`
-  - `net_init` (function, line 2186) `void net_init(void)`
-  - `net_fd_unix` (function, line 514) `static int net_fd_unix(long fd);`
+  - `net_unix_recv_core` (function, line 2052) `static long net_unix_recv_core(long fd, long buf, long len, long flags,
+                         ...`
+  - `net_sys_unix_recv` (function, line 2088) `long net_sys_unix_recv(long fd, long buf, long len, long flags)`
+  - `net_sys_unix_send` (function, line 2097) `long net_sys_unix_send(long fd, long buf, long len, long flags)`
+  - `net_sys_unix_revents` (function, line 2136) `int net_sys_unix_revents(long fd)`
+  - `net_unix_close` (function, line 2152) `static long net_unix_close(long fd)`
+  - `net_sys_unix_fcntl` (function, line 2170) `long net_sys_unix_fcntl(long fd, long cmd, long arg)`
+  - `net_sys_unix_ioctl` (function, line 2184) `long net_sys_unix_ioctl(long fd, long req, long arg)`
+  - `net_fd_cookie` (function, line 2206) `unsigned long long net_fd_cookie(long fd)`
+  - `net_fd_revents` (function, line 2220) `int net_fd_revents(long fd)`
+  - `net_sys_poll` (function, line 2233) `long net_sys_poll(long fds, long nfds, long timeout_ms)`
+  - `net_sys_dns` (function, line 2278) `long net_sys_dns(long host)`
+  - `net_parse_ip` (function, line 2289) `static int net_parse_ip(const char *text, unsigned char ip[4])`
+  - `net_cmd_status` (function, line 2314) `void net_cmd_status(void)`
+  - `net_get_addrs` (function, line 2340) `void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4])`
+  - `net_cmd_ping` (function, line 2346) `void net_cmd_ping(const char *ip_text)`
+  - `net_cmd_dns` (function, line 2357) `void net_cmd_dns(const char *host)`
+  - `net_register_symbols` (function, line 2370) `void net_register_symbols(void)`
+  - `net_init` (function, line 2378) `void net_init(void)`
+  - `net_fd_unix` (function, line 517) `static int net_fd_unix(long fd);`
   - `NET_TCP_CLOSED` (macro, line 434) `#define NET_TCP_CLOSED`
   - `NET_TCP_SYN_SENT` (macro, line 435) `#define NET_TCP_SYN_SENT`
   - `NET_TCP_ESTABLISHED` (macro, line 436) `#define NET_TCP_ESTABLISHED`
@@ -131,76 +139,77 @@ int net_accept(int fd, uns...`
   - `NET_TCP_DEAD` (macro, line 438) `#define NET_TCP_DEAD`
   - `NET_TCP_LISTEN` (macro, line 439) `#define NET_TCP_LISTEN`
   - `NET_TCP_SYN_RCVD` (macro, line 440) `#define NET_TCP_SYN_RCVD`
-  - `LNX_AF_UNIX` (macro, line 1107) `#define LNX_AF_UNIX`
-  - `LNX_AF_INET` (macro, line 1108) `#define LNX_AF_INET`
-  - `LNX_SOCK_STREAM` (macro, line 1109) `#define LNX_SOCK_STREAM`
-  - `LNX_SOCK_DGRAM` (macro, line 1110) `#define LNX_SOCK_DGRAM`
-  - `LNX_SOCK_TYPE_MASK` (macro, line 1111) `#define LNX_SOCK_TYPE_MASK`
-  - `LNX_SOCK_NONBLOCK` (macro, line 1112) `#define LNX_SOCK_NONBLOCK`
-  - `LNX_SOCK_CLOEXEC` (macro, line 1113) `#define LNX_SOCK_CLOEXEC`
-  - `LNX_IPPROTO_TCP` (macro, line 1114) `#define LNX_IPPROTO_TCP`
-  - `LNX_IPPROTO_UDP` (macro, line 1115) `#define LNX_IPPROTO_UDP`
-  - `LNX_MSG_PEEK` (macro, line 1116) `#define LNX_MSG_PEEK`
-  - `LNX_MSG_DONTWAIT` (macro, line 1117) `#define LNX_MSG_DONTWAIT`
-  - `LNX_MSG_NOSIGNAL` (macro, line 1118) `#define LNX_MSG_NOSIGNAL`
-  - `LNX_SOL_SOCKET` (macro, line 1119) `#define LNX_SOL_SOCKET`
-  - `LNX_SO_REUSEADDR` (macro, line 1120) `#define LNX_SO_REUSEADDR`
-  - `LNX_SO_TYPE` (macro, line 1121) `#define LNX_SO_TYPE`
-  - `LNX_SO_ERROR` (macro, line 1122) `#define LNX_SO_ERROR`
-  - `LNX_SO_SNDBUF` (macro, line 1123) `#define LNX_SO_SNDBUF`
-  - `LNX_SO_RCVBUF` (macro, line 1124) `#define LNX_SO_RCVBUF`
-  - `LNX_SO_KEEPALIVE` (macro, line 1125) `#define LNX_SO_KEEPALIVE`
-  - `LNX_SO_LINGER` (macro, line 1126) `#define LNX_SO_LINGER`
-  - `LNX_SO_RCVTIMEO` (macro, line 1127) `#define LNX_SO_RCVTIMEO`
-  - `LNX_SO_SNDTIMEO` (macro, line 1128) `#define LNX_SO_SNDTIMEO`
-  - `LNX_IPPROTO_IP` (macro, line 1129) `#define LNX_IPPROTO_IP`
-  - `LNX_IP_TOS` (macro, line 1130) `#define LNX_IP_TOS`
-  - `LNX_IP_TTL` (macro, line 1131) `#define LNX_IP_TTL`
-  - `LNX_IP_MTU_DISCOVER` (macro, line 1132) `#define LNX_IP_MTU_DISCOVER`
-  - `LNX_IP_RECVERR` (macro, line 1133) `#define LNX_IP_RECVERR`
-  - `NET_IP_DEFAULT_TTL` (macro, line 1134) `#define NET_IP_DEFAULT_TTL`
-  - `LNX_TCP_NODELAY` (macro, line 1135) `#define LNX_TCP_NODELAY`
-  - `LNX_TCP_KEEPIDLE` (macro, line 1136) `#define LNX_TCP_KEEPIDLE`
-  - `LNX_TCP_KEEPINTVL` (macro, line 1137) `#define LNX_TCP_KEEPINTVL`
-  - `LNX_TCP_KEEPCNT` (macro, line 1138) `#define LNX_TCP_KEEPCNT`
-  - `LNX_O_RDWR` (macro, line 1139) `#define LNX_O_RDWR`
-  - `LNX_O_NONBLOCK` (macro, line 1140) `#define LNX_O_NONBLOCK`
-  - `LNX_FD_CLOEXEC` (macro, line 1141) `#define LNX_FD_CLOEXEC`
-  - `LNX_F_GETFD` (macro, line 1142) `#define LNX_F_GETFD`
-  - `LNX_F_SETFD` (macro, line 1143) `#define LNX_F_SETFD`
-  - `LNX_F_GETFL` (macro, line 1144) `#define LNX_F_GETFL`
-  - `LNX_F_SETFL` (macro, line 1145) `#define LNX_F_SETFL`
-  - `LNX_POLLIN` (macro, line 1146) `#define LNX_POLLIN`
-  - `LNX_POLLOUT` (macro, line 1147) `#define LNX_POLLOUT`
-  - `LNX_POLLERR` (macro, line 1148) `#define LNX_POLLERR`
-  - `LNX_POLLHUP` (macro, line 1149) `#define LNX_POLLHUP`
-  - `LNX_POLLNVAL` (macro, line 1150) `#define LNX_POLLNVAL`
-  - `LNX_EBADF` (macro, line 1151) `#define LNX_EBADF`
-  - `LNX_EMFILE` (macro, line 1152) `#define LNX_EMFILE`
-  - `LNX_EAGAIN` (macro, line 1153) `#define LNX_EAGAIN`
-  - `LNX_EFAULT` (macro, line 1154) `#define LNX_EFAULT`
-  - `LNX_EINVAL` (macro, line 1155) `#define LNX_EINVAL`
-  - `LNX_EPIPE` (macro, line 1156) `#define LNX_EPIPE`
-  - `LNX_EDESTADDRREQ` (macro, line 1157) `#define LNX_EDESTADDRREQ`
-  - `LNX_EMSGSIZE` (macro, line 1158) `#define LNX_EMSGSIZE`
-  - `LNX_ENOPROTOOPT` (macro, line 1159) `#define LNX_ENOPROTOOPT`
-  - `LNX_EPROTONOSUPPORT` (macro, line 1160) `#define LNX_EPROTONOSUPPORT`
-  - `LNX_EOPNOTSUPP` (macro, line 1161) `#define LNX_EOPNOTSUPP`
-  - `LNX_EAFNOSUPPORT` (macro, line 1162) `#define LNX_EAFNOSUPPORT`
-  - `LNX_EISCONN` (macro, line 1163) `#define LNX_EISCONN`
-  - `LNX_ENOTCONN` (macro, line 1164) `#define LNX_ENOTCONN`
-  - `LNX_ETIMEDOUT` (macro, line 1165) `#define LNX_ETIMEDOUT`
-  - `LNX_ECONNREFUSED` (macro, line 1166) `#define LNX_ECONNREFUSED`
-  - `LNX_EALREADY` (macro, line 1167) `#define LNX_EALREADY`
-  - `LNX_EINPROGRESS` (macro, line 1168) `#define LNX_EINPROGRESS`
-  - `NET_SEND_FLAGS_OK` (macro, line 1169) `#define NET_SEND_FLAGS_OK`
-  - `NET_UNIX_FLAGS_OK` (macro, line 1170) `#define NET_UNIX_FLAGS_OK`
-  - `NET_RECV_FLAGS_OK` (macro, line 1171) `#define NET_RECV_FLAGS_OK`
-  - `LNX_FIONREAD` (macro, line 1753) `#define LNX_FIONREAD`
-  - `LNX_FIONBIO` (macro, line 1754) `#define LNX_FIONBIO`
-  - `LNX_FIONCLEX` (macro, line 1755) `#define LNX_FIONCLEX`
-  - `LNX_FIOCLEX` (macro, line 1756) `#define LNX_FIOCLEX`
-  - `LNX_ENOTTY` (macro, line 1757) `#define LNX_ENOTTY`
+  - `LNX_AF_UNIX` (macro, line 1116) `#define LNX_AF_UNIX`
+  - `LNX_AF_INET` (macro, line 1117) `#define LNX_AF_INET`
+  - `LNX_SOCK_STREAM` (macro, line 1118) `#define LNX_SOCK_STREAM`
+  - `LNX_SOCK_DGRAM` (macro, line 1119) `#define LNX_SOCK_DGRAM`
+  - `LNX_SOCK_TYPE_MASK` (macro, line 1120) `#define LNX_SOCK_TYPE_MASK`
+  - `LNX_SOCK_NONBLOCK` (macro, line 1121) `#define LNX_SOCK_NONBLOCK`
+  - `LNX_SOCK_CLOEXEC` (macro, line 1122) `#define LNX_SOCK_CLOEXEC`
+  - `LNX_IPPROTO_TCP` (macro, line 1123) `#define LNX_IPPROTO_TCP`
+  - `LNX_IPPROTO_UDP` (macro, line 1124) `#define LNX_IPPROTO_UDP`
+  - `LNX_MSG_PEEK` (macro, line 1125) `#define LNX_MSG_PEEK`
+  - `LNX_MSG_TRUNC` (macro, line 1126) `#define LNX_MSG_TRUNC`
+  - `LNX_MSG_DONTWAIT` (macro, line 1127) `#define LNX_MSG_DONTWAIT`
+  - `LNX_MSG_NOSIGNAL` (macro, line 1128) `#define LNX_MSG_NOSIGNAL`
+  - `LNX_SOL_SOCKET` (macro, line 1129) `#define LNX_SOL_SOCKET`
+  - `LNX_SO_REUSEADDR` (macro, line 1130) `#define LNX_SO_REUSEADDR`
+  - `LNX_SO_TYPE` (macro, line 1131) `#define LNX_SO_TYPE`
+  - `LNX_SO_ERROR` (macro, line 1132) `#define LNX_SO_ERROR`
+  - `LNX_SO_SNDBUF` (macro, line 1133) `#define LNX_SO_SNDBUF`
+  - `LNX_SO_RCVBUF` (macro, line 1134) `#define LNX_SO_RCVBUF`
+  - `LNX_SO_KEEPALIVE` (macro, line 1135) `#define LNX_SO_KEEPALIVE`
+  - `LNX_SO_LINGER` (macro, line 1136) `#define LNX_SO_LINGER`
+  - `LNX_SO_RCVTIMEO` (macro, line 1137) `#define LNX_SO_RCVTIMEO`
+  - `LNX_SO_SNDTIMEO` (macro, line 1138) `#define LNX_SO_SNDTIMEO`
+  - `LNX_IPPROTO_IP` (macro, line 1139) `#define LNX_IPPROTO_IP`
+  - `LNX_IP_TOS` (macro, line 1140) `#define LNX_IP_TOS`
+  - `LNX_IP_TTL` (macro, line 1141) `#define LNX_IP_TTL`
+  - `LNX_IP_MTU_DISCOVER` (macro, line 1142) `#define LNX_IP_MTU_DISCOVER`
+  - `LNX_IP_RECVERR` (macro, line 1143) `#define LNX_IP_RECVERR`
+  - `NET_IP_DEFAULT_TTL` (macro, line 1144) `#define NET_IP_DEFAULT_TTL`
+  - `LNX_TCP_NODELAY` (macro, line 1145) `#define LNX_TCP_NODELAY`
+  - `LNX_TCP_KEEPIDLE` (macro, line 1146) `#define LNX_TCP_KEEPIDLE`
+  - `LNX_TCP_KEEPINTVL` (macro, line 1147) `#define LNX_TCP_KEEPINTVL`
+  - `LNX_TCP_KEEPCNT` (macro, line 1148) `#define LNX_TCP_KEEPCNT`
+  - `LNX_O_RDWR` (macro, line 1149) `#define LNX_O_RDWR`
+  - `LNX_O_NONBLOCK` (macro, line 1150) `#define LNX_O_NONBLOCK`
+  - `LNX_FD_CLOEXEC` (macro, line 1151) `#define LNX_FD_CLOEXEC`
+  - `LNX_F_GETFD` (macro, line 1152) `#define LNX_F_GETFD`
+  - `LNX_F_SETFD` (macro, line 1153) `#define LNX_F_SETFD`
+  - `LNX_F_GETFL` (macro, line 1154) `#define LNX_F_GETFL`
+  - `LNX_F_SETFL` (macro, line 1155) `#define LNX_F_SETFL`
+  - `LNX_POLLIN` (macro, line 1156) `#define LNX_POLLIN`
+  - `LNX_POLLOUT` (macro, line 1157) `#define LNX_POLLOUT`
+  - `LNX_POLLERR` (macro, line 1158) `#define LNX_POLLERR`
+  - `LNX_POLLHUP` (macro, line 1159) `#define LNX_POLLHUP`
+  - `LNX_POLLNVAL` (macro, line 1160) `#define LNX_POLLNVAL`
+  - `LNX_EBADF` (macro, line 1161) `#define LNX_EBADF`
+  - `LNX_EMFILE` (macro, line 1162) `#define LNX_EMFILE`
+  - `LNX_EAGAIN` (macro, line 1163) `#define LNX_EAGAIN`
+  - `LNX_EFAULT` (macro, line 1164) `#define LNX_EFAULT`
+  - `LNX_EINVAL` (macro, line 1165) `#define LNX_EINVAL`
+  - `LNX_EPIPE` (macro, line 1166) `#define LNX_EPIPE`
+  - `LNX_EDESTADDRREQ` (macro, line 1167) `#define LNX_EDESTADDRREQ`
+  - `LNX_EMSGSIZE` (macro, line 1168) `#define LNX_EMSGSIZE`
+  - `LNX_ENOPROTOOPT` (macro, line 1169) `#define LNX_ENOPROTOOPT`
+  - `LNX_EPROTONOSUPPORT` (macro, line 1170) `#define LNX_EPROTONOSUPPORT`
+  - `LNX_EOPNOTSUPP` (macro, line 1171) `#define LNX_EOPNOTSUPP`
+  - `LNX_EAFNOSUPPORT` (macro, line 1172) `#define LNX_EAFNOSUPPORT`
+  - `LNX_EISCONN` (macro, line 1173) `#define LNX_EISCONN`
+  - `LNX_ENOTCONN` (macro, line 1174) `#define LNX_ENOTCONN`
+  - `LNX_ETIMEDOUT` (macro, line 1175) `#define LNX_ETIMEDOUT`
+  - `LNX_ECONNREFUSED` (macro, line 1176) `#define LNX_ECONNREFUSED`
+  - `LNX_EALREADY` (macro, line 1177) `#define LNX_EALREADY`
+  - `LNX_EINPROGRESS` (macro, line 1178) `#define LNX_EINPROGRESS`
+  - `NET_SEND_FLAGS_OK` (macro, line 1179) `#define NET_SEND_FLAGS_OK`
+  - `NET_UNIX_FLAGS_OK` (macro, line 1180) `#define NET_UNIX_FLAGS_OK`
+  - `NET_RECV_FLAGS_OK` (macro, line 1181) `#define NET_RECV_FLAGS_OK`
+  - `LNX_FIONREAD` (macro, line 1901) `#define LNX_FIONREAD`
+  - `LNX_FIONBIO` (macro, line 1902) `#define LNX_FIONBIO`
+  - `LNX_FIONCLEX` (macro, line 1903) `#define LNX_FIONCLEX`
+  - `LNX_FIOCLEX` (macro, line 1904) `#define LNX_FIOCLEX`
+  - `LNX_ENOTTY` (macro, line 1905) `#define LNX_ENOTTY`
 - Depends on: `headers/dhcp_msg.h`, `headers/drivers/intel_nic.h`, `headers/drivers/virtio_net.h`, `headers/net.h`, `headers/net/net_config.h`, `headers/net/rtl8139.h`, `headers/sched.h`, `headers/tls.h`
 
 ## net/net_config.c

@@ -1,14 +1,14 @@
 # progs/doomgeneric: info
 
-*Community 4 | 30 files | cohesion 0.43*
+*Community 4 | 27 files | cohesion 0.46*
 
 ## Definition
 
-This community groups 30 file(s) rooted at `progs/doomgeneric` with dominant language h (cohesion 0.43). Central symbols: `ANG1`, `ANG180`, `ANG1_X`, `ANG270`, `ANG45`, `ANG60`, `ANG90`, `ANGLETOFINESHIFT`. Core file: `progs/doomgeneric/info.c` (74 symbols). Documented purpose: Copyright(C) 1993-1996 Id Software, Inc. Copyright(C) 2005-2014 Simon Howard  This program is free software; you can redistribute it and/or modify it under the .
+This community groups 27 file(s) rooted at `progs/doomgeneric` with dominant language h (cohesion 0.46). Central symbols: `ANG1`, `ANG180`, `ANG1_X`, `ANG270`, `ANG45`, `ANG60`, `ANG90`, `ANGLETOFINESHIFT`. Core file: `progs/doomgeneric/info.c` (74 symbols). Documented purpose: Copyright(C) 1993-1996 Id Software, Inc. Copyright(C) 2005-2014 Simon Howard  This program is free software; you can redistribute it and/or modify it under the .
 
 ## Files
 
-### `progs/doomgeneric` (30 files)
+### `progs/doomgeneric` (27 files)
 
 | File | Language | Layer | Symbols | Doc |
 |------|----------|-------|---------|-----|
@@ -33,7 +33,7 @@ This community groups 30 file(s) rooted at `progs/doomgeneric` with dominant lan
 | `progs/doomgeneric/net_sdl.h` | h | utility | 2 | yes |
 | `progs/doomgeneric/net_server.h` | h | utility | 6 | yes |
 
-*... and 10 more files in this community.*
+*... and 7 more files in this community.*
 
 
 ## Key Symbols
@@ -71,13 +71,13 @@ This community groups 30 file(s) rooted at `progs/doomgeneric` with dominant lan
 
 ## Internal vs External Edges
 
-- Internal resolved imports (EXTRACTED): 48
-- Cross-boundary resolved imports (EXTRACTED): 63
+- Internal resolved imports (EXTRACTED): 45
+- Cross-boundary resolved imports (EXTRACTED): 52
 
 ## Connections
 
 - [EXTRACTED] depends_on community 4 <-> 2 (strength 0.9): Extracted import edge crosses communities: progs/doomgeneric/d_items.h imports progs/doomgeneric/doomdef.h.
-- [EXTRACTED] depends_on community 4 <-> 1 (strength 0.9): Extracted import edge crosses communities: progs/doomgeneric/d_loop.c imports arch/arm64/libc/stdlib.h.
+- [EXTRACTED] depends_on community 4 <-> 1 (strength 0.9): Extracted import edge crosses communities: progs/doomgeneric/d_loop.c imports arch/common/libc/stdlib.h.
 
 ## Risks
 
@@ -85,9 +85,8 @@ This community groups 30 file(s) rooted at `progs/doomgeneric` with dominant lan
 
 ## Open Questions
 
-- Why do 1 file(s) lack file-level docs (e.g. `progs/doomgeneric/statdump.c`)? What purpose do they serve?
 - What would break if the most connected file in progs/doomgeneric: info changed?
-- Should progs/doomgeneric: info be split, given cohesion 0.43?
+- Should progs/doomgeneric: info be split, given cohesion 0.46?
 
 ## Sources
 
@@ -111,4 +110,4 @@ This community groups 30 file(s) rooted at `progs/doomgeneric` with dominant lan
 - `progs/doomgeneric/net_query.h`
 - `progs/doomgeneric/net_sdl.h`
 - `progs/doomgeneric/net_server.h`
-- *... and 10 more*
+- *... and 7 more*

@@ -1,12 +1,12 @@
 # `headers/fdt.h`
 
-> Source: [headers/fdt.h:1](../../headers/fdt.h#L1) | language `h` | coverage 83.3% | [API index](../index.md)
+> Source: [headers/fdt.h:1](../../headers/fdt.h#L1) | language `h` | coverage 85.7% | [API index](../index.md)
 
 Docstring: Flattened device tree reader (drivers/fdt.c).
 
 ## Contents
 
-- **Functions:** [`dependencies`](#dependencies), [`fdt_find_compatible`](#fdt_find_compatible), [`fdt_find_memory`](#fdt_find_memory), [`fdt_bootargs`](#fdt_bootargs)
+- **Functions:** [`dependencies`](#dependencies), [`fdt_find_compatible`](#fdt_find_compatible), [`fdt_find_memory`](#fdt_find_memory), [`fdt_first_cell`](#fdt_first_cell), [`fdt_bootargs`](#fdt_bootargs)
 - **Macros:** [`FDT_MAX_BYTES`](#fdt_max_bytes)
 
 ## Functions
@@ -58,7 +58,7 @@ Returns 1 and fills base and size, 0 when there is no such node or region.
 
 **Returns:** `int`
 
-*Called by:* [`arm64_display_init`](arch.arm64.devices.c.md#arm64_display_init), [`arm64_input_init`](arch.arm64.devices.c.md#arm64_input_init), [`vblk_init`](arch.arm64.devices.c.md#vblk_init), [`vnet_init`](arch.arm64.net_mmio.c.md#vnet_init), [`arm64_uart_init`](arch.arm64.platform.c.md#arm64_uart_init)
+*Called by:* [`port_rtc_seconds`](arch.arm64.platform.c.md#port_rtc_seconds), [`port_uart_init`](arch.arm64.platform.c.md#port_uart_init), [`RNG_TRIES`](arch.common.devices.c.md#rng_tries), [`port_display_init`](arch.common.devices.c.md#port_display_init), [`port_input_init`](arch.common.devices.c.md#port_input_init), [`vblk_init`](arch.common.devices.c.md#vblk_init), [`vnet_init`](arch.common.net_mmio.c.md#vnet_init), [`port_rtc_seconds`](arch.riscv64.platform.c.md#port_rtc_seconds), [`port_uart_init`](arch.riscv64.platform.c.md#port_uart_init)
 
 ---
 
@@ -85,7 +85,35 @@ Docstring: Region reg_index of the first node with device_type "memory".
 
 **Returns:** `int`
 
-*Called by:* [`arm64_memory_init`](arch.arm64.platform.c.md#arm64_memory_init)
+*Called by:* [`port_memory_init`](arch.common.memory.c.md#port_memory_init)
+
+---
+
+<a id="fdt_first_cell"></a>
+
+### `fdt_first_cell`
+
+`function` | [headers/fdt.h:31](../../headers/fdt.h#L31)
+
+```c
+int fdt_first_cell(const void *blob, const char *name, unsigned *value);
+```
+
+Docstring: The first property of this name anywhere in the tree that is one 32-bit number.
+
+Returns 1 and fills value, or 0.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `blob` | `void *` |  |  |
+| `name` | `char *` |  |  |
+| `value` | `unsigned *` |  |  |
+
+**Returns:** `int`
+
+*Called by:* [`port_timer_hz`](arch.riscv64.platform.c.md#port_timer_hz)
 
 ---
 
@@ -93,7 +121,7 @@ Docstring: Region reg_index of the first node with device_type "memory".
 
 ### `fdt_bootargs`
 
-`function` | [headers/fdt.h:31](../../headers/fdt.h#L31)
+`function` | [headers/fdt.h:35](../../headers/fdt.h#L35)
 
 ```c
 unsigned fdt_bootargs(const void *blob, char *out, unsigned cap);

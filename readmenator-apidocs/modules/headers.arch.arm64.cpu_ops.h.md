@@ -22,8 +22,6 @@ static inline void arch_cpu_relax(void)
 
 Docstring: Hint that the caller is in a spin-wait loop.
 
-*Called by:* [`serial_putc`](arch.arm64.platform.c.md#serial_putc), [`arch_wait`](arch.arm64.task.c.md#arch_wait), [`yield`](arch.arm64.task.c.md#yield), [`kbd_read`](drivers.kbd.c.md#kbd_read), [`arch_wait`](headers.arch.x86.cpu_ops.h.md#arch_wait), [`header`](headers.arch.x86.cpu_ops.h.md#header), [`spin_lock`](headers.spinlock.h.md#spin_lock), [`spin_lock`](headers.spinlock.h.md#spin_lock), [`spin_lock_irqsave`](headers.spinlock.h.md#spin_lock_irqsave), [`console_turn_begin`](kernel.console.c.md#console_turn_begin), [`MAX_SEQ_POLL`](kernel.console_in.c.md#max_seq_poll)
-
 ---
 
 <a id="arch_wait"></a>

@@ -483,7 +483,7 @@ extern void free(void *);
 extern void *memcpy(void *, const void *, unsigned long);
 ```
 
-/** Docstring: Memory and string functions the kernel provides (kernel/string.c). ifndef ARM64_LIBC_STRING_H define ARM64_LIBC_STRING_H include <stddef.h>
+/** Docstring: Memory and string functions the kernel provides (kernel/string.c). ifndef PORT_LIBC_STRING_H define PORT_LIBC_STRING_H include <stddef.h>
 
 **Parameters**
 
@@ -495,7 +495,7 @@ extern void *memcpy(void *, const void *, unsigned long);
 
 **Returns:** `void *`
 
-> **Inherited:** Documentation from [`memcpy`](#memcpy) (arch/arm64/libc/string.h:5).
+> **Inherited:** Documentation from [`memcpy`](#memcpy) (arch/common/libc/string.h:5).
 
 ---
 

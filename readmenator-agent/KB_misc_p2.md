@@ -1,76 +1,325 @@
 # Subsystem: misc (page 2 of 3)
 Previous: [KB_misc.md](KB_misc.md)
 
+## progs/minicraft/minicraft.c
+- Doc: Minecraft-like voxel walker for MiniOS (ring 3, static ELF).
+- Layer: utility
+- Language: c
+- Symbols:
+  - `Recipe` (struct, line 217)
+  - `Pig` (struct, line 296)
+  - `RayHit` (struct, line 1651)
+  - `SaveHeaderV3` (struct, line 2879)
+  - `SaveHeader` (struct, line 2893)
+  - `ChunkHeader` (struct, line 2908)
+  - `best_tool_for` (function, line 232) `static int best_tool_for(unsigned char b)`
+  - `break_time_ms` (function, line 251) `static long break_time_ms(unsigned char b, int tool)`
+  - `break_beep_for` (function, line 276) `static long break_beep_for(unsigned char b)`
+  - `mc_toggle_zoom` (function, line 317) `static void mc_toggle_zoom(void)`
+  - `s_time_ms` (function, line 338) `static long s_time_ms(void)`
+  - `s_kbd` (function, line 343) `static long s_kbd(void)`
+  - `s_kbd_raw` (function, line 348) `static long s_kbd_raw(long on)`
+  - `s_getc_raw` (function, line 360) `static long s_getc_raw(void)`
+  - `ser_get` (function, line 374) `static long ser_get(void)`
+  - `ser_unget` (function, line 387) `static void ser_unget(unsigned char b)`
+  - `menu_ser_key` (function, line 392) `static long menu_ser_key(long b)`
+  - `kbd_drain` (function, line 429) `static void kbd_drain(void)`
+  - `s_vga` (function, line 434) `static long s_vga(long on)`
+  - `s_pal` (function, line 439) `static long s_pal(const unsigned char *p)`
+  - `s_present` (function, line 444) `static long s_present(void)`
+  - `s_title` (function, line 449) `static long s_title(const char *t)`
+  - `s_mouse` (function, line 454) `static long s_mouse(int *m)`
+  - `s_zoom` (function, line 459) `static long s_zoom(long on)`
+  - `s_yield` (function, line 464) `static void s_yield(void)`
+  - `s_pcspk_init` (function, line 469) `static long s_pcspk_init(void)`
+  - `__attribute__` (function, line 474) `static long __attribute__((unused)) s_tone(long f)`
+  - `beep` (function, line 479) `static void beep(long freq, long dur_ms)`
+  - `pal_set` (function, line 498) `static void pal_set(int i, int r, int g, int b)`
+  - `build_palette` (function, line 504) `static void build_palette(void)`
+  - `in_world` (function, line 563) `static int in_world(int x, int y, int z)`
+  - `chunk_of` (function, line 578) `static int chunk_of(int v)`
+  - `chunk_local` (function, line 582) `static int chunk_local(int v)`
+  - `chunk_lidx` (function, line 587) `static int chunk_lidx(int lx, int ly, int z)`
+  - `chunk_find` (function, line 593) `static int chunk_find(int cx, int cy)`
+  - `world_max_recompute` (function, line 607) `static void world_max_recompute(void)`
+  - `chunk_evict_slot` (function, line 616) `static int chunk_evict_slot(int cx, int cy)`
+  - `chunk_ensure` (function, line 636) `static int chunk_ensure(int cx, int cy)`
+  - `chunk_build_meta` (function, line 659) `static void chunk_build_meta(int slot)`
+  - `col_recompute` (function, line 704) `static void col_recompute(int x, int y)`
+  - `col_top_at` (function, line 729) `static int col_top_at(int x, int y)`
+  - `light_recompute_col` (function, line 736) `static void light_recompute_col(int x, int y)`
+  - `get_b` (function, line 765) `static unsigned char get_b(int x, int y, int z)`
+  - `set_b` (function, line 775) `static void set_b(int x, int y, int z, unsigned char b)`
+  - `set_b_raw` (function, line 791) `static void set_b_raw(int x, int y, int z, unsigned char b)`
+  - `sky_light` (function, line 802) `static float sky_light(int x, int y, int z)`
+  - `is_solid` (function, line 812) `static int is_solid(unsigned char b)`
+  - `in_water_at` (function, line 815) `static int in_water_at(float x, float y, float z)`
+  - `is_visible` (function, line 820) `static int is_visible(unsigned char b)`
+  - `hash2` (function, line 824) `static unsigned int hash2(int x, int y)`
+  - `hash2_seed` (function, line 831) `static unsigned int hash2_seed(int x, int y, unsigned int seed)`
+  - `mc_smoothstep` (function, line 840) `static float mc_smoothstep(float t)`
+  - `biome_fdiv` (function, line 847) `static int biome_fdiv(int v, int c)`
+  - `voro_site` (function, line 862) `static void voro_site(int cx, int cy, unsigned int seed, int cell,
+    int *sx, int *sy)`
+  - `biome_voro` (function, line 870) `static int biome_voro(int x, int y, unsigned int seed, int cell,
+    int ox, int oy, unsigned int...`
+  - `biome_desert` (function, line 894) `static int biome_desert(int x, int y, unsigned int seed)`
+  - `biome_snow` (function, line 898) `static int biome_snow(int x, int y, unsigned int seed)`
+  - `is_cave` (function, line 902) `static int is_cave(int x, int y, int z, unsigned int seed)`
+  - `ground_h_seed` (function, line 910) `static int ground_h_seed(int x, int y, unsigned int seed)`
+  - `inv_add` (function, line 932) `static int inv_add(int b, int n)`
+  - `inv_remove` (function, line 946) `static int inv_remove(int b, int n)`
+  - `decorate_column` (function, line 996) `static void decorate_column(int x, int y, unsigned int seed)`
+  - `gen_terrain_chunk` (function, line 1035) `static void gen_terrain_chunk(int slot)`
+  - `decorate_chunk` (function, line 1044) `static void decorate_chunk(int slot)`
+  - `ensure_around_px` (function, line 1057) `static void ensure_around_px(float px, float py)`
+  - `ensure_around` (function, line 1091) `static void ensure_around(void)`
+  - `new_world` (function, line 1096) `static void new_world(unsigned int seed)`
+  - `mob_spawn_one` (function, line 1192) `static void mob_spawn_one(Pig *m, int id, int hp, long now)`
+  - `pig_collides` (function, line 1244) `static int pig_collides(float x, float y, float z)`
+  - `creeper_explode` (function, line 1258) `static void creeper_explode(Pig *c, long now)`
+  - `creep_sense` (function, line 1326) `static void creep_sense(Pig *c, float *pdx, float *pdy, float *pdz, float *pd3)`
+  - `creep_has_los` (function, line 1338) `static int creep_has_los(Pig *c)`
+  - `creep_separate` (function, line 1362) `static void creep_separate(Pig *p, int id, float dt)`
+  - `tick_mob` (function, line 1387) `static void tick_mob(Pig *p, int id, float dt, long now)`
+  - `tick_pigs` (function, line 1513) `static void tick_pigs(float dt, long now)`
+  - `face_color` (function, line 1521) `static unsigned char face_color(unsigned char b, int face)`
+  - `sky_color` (function, line 1570) `static unsigned char sky_color(float dz, float sun_dot, int x, int y, float tsec)`
+  - `shade_block` (function, line 1603) `static unsigned char shade_block(unsigned char b, int face, int bx, int by, int bz,
+             ...`
+  - `cast_ray` (function, line 1660) `static RayHit cast_ray(float ox, float oy, float oz, float dx, float dy, float dz, float maxd)`
+  - `eye_z` (function, line 1751) `static float eye_z(void)`
+  - `mc_glyph` (function, line 1818) `static int mc_glyph(char ch)`
+  - `mc_pixel` (function, line 1826) `static void mc_pixel(int x, int y, unsigned char c)`
+  - `mc_text` (function, line 1832) `static void mc_text(int x, int y, const char *s, unsigned char fg)`
+  - `mc_text_bg` (function, line 1845) `static void mc_text_bg(int x, int y, const char *s, unsigned char fg, unsigned char bg)`
+  - `mc_block_name` (function, line 1858) `static const char *mc_block_name(unsigned char b)`
+  - `mc_facing` (function, line 1878) `static char mc_facing(void)`
+  - `cam_build` (function, line 1893) `static void cam_build(void)`
+  - `render_terrain` (function, line 1911) `static void render_terrain(RayHit tgt, float cyaw, float syaw, float cpit,
+                      ...`
+  - `mob_pixel` (function, line 1946) `static unsigned char mob_pixel(Pig *m, int id, int px, int py, int x0, int x1, int y0, int y1)`
+  - `render_mob_array` (function, line 1980) `static void render_mob_array(Pig *arr, int n, float fx, float fy, float fz,
+    float rx, float r...`
+  - `render_pigs` (function, line 2031) `static void render_pigs(float cyaw, float syaw, float cpit, float spit, float ez)`
+  - `render_frame` (function, line 2039) `static void render_frame(void)`
+  - `sc_hist_push` (function, line 2152) `static void sc_hist_push(unsigned char b)`
+  - `poll_kbd` (function, line 2163) `static void poll_kbd(void)`
+  - `player_collides` (function, line 2356) `static int player_collides(float x, float y, float z)`
+  - `move_x` (function, line 2380) `static void move_x(float nx)`
+  - `move_y` (function, line 2385) `static void move_y(float ny)`
+  - `move_z_abs` (function, line 2390) `static MoveResult move_z_abs(float nz)`
+  - `block_intersects_player` (function, line 2405) `static int block_intersects_player(int bx, int by, int bz)`
+  - `try_autostep` (function, line 2414) `static void try_autostep(float tx, float ty)`
+  - `hurt` (function, line 2425) `static void hurt(int dmg, const char *why)`
+  - `tick_player` (function, line 2450) `static void tick_player(float dt)`
+  - `tick_water` (function, line 2549) `static void tick_water(long now)`
+  - `tick_hunger` (function, line 2597) `static void tick_hunger(long now)`
+  - `goal_text` (function, line 2609) `static const char *goal_text(void)`
+  - `tick_goals` (function, line 2620) `static void tick_goals(void)`
+  - `tick_discover` (function, line 2631) `static void tick_discover(long now)`
+  - `tick_interact` (function, line 2669) `static void tick_interact(void)`
+  - `mc_crc32` (function, line 2920) `static uint32_t mc_crc32(const void *data, size_t len, uint32_t crc)`
+  - `save_compute_crc` (function, line 2933) `static uint32_t save_compute_crc(const SaveHeader *hd)`
+  - `chunk_path` (function, line 2939) `static void chunk_path(int cx, int cy, char *out, size_t n)`
+  - `save_chunk_file` (function, line 2943) `static int save_chunk_file(int slot)`
+  - `load_chunk_file` (function, line 2975) `static int load_chunk_file(int slot, int cx, int cy)`
+  - `save_validate_loaded` (function, line 3057) `static int save_validate_loaded(void)`
+  - `load_reset_runtime` (function, line 3076) `static void load_reset_runtime(void)`
+  - `carve_blob` (function, line 3109) `static void carve_blob(const unsigned char *blob)`
+  - `load_world_legacy` (function, line 3138) `static int load_world_legacy(FILE *f)`
+  - `load_apply_player` (function, line 3176) `static void load_apply_player(const SaveHeader *hd)`
+  - `load_world_v3` (function, line 3195) `static int load_world_v3(FILE *f, SaveHeader *hd)`
+  - `load_world_v2` (function, line 3235) `static int load_world_v2(FILE *f, SaveHeader *hd)`
+  - `load_world` (function, line 3272) `static int load_world(void)`
+  - `selftest` (function, line 3346) `static int selftest(void)`
+  - `census` (function, line 3607) `static int census(void)`
+  - `dumpstats` (function, line 3671) `static int dumpstats(void)`
+  - `title_menu` (function, line 3755) `static int title_menu(int have_save, int *seed_io)`
+  - `pause_menu` (function, line 3923) `static int pause_menu(int *seed_io)`
+  - `main` (function, line 4096) `int main(int argc, char **argv)`
+  - `save_world` (function, line 331) `static int save_world(void);`
+  - `MC_H` (macro, line 35) `#define MC_H`
+  - `MC_CHUNK` (macro, line 36) `#define MC_CHUNK`
+  - `MC_LOAD_R` (macro, line 37) `#define MC_LOAD_R`
+  - `MC_CHUNKS` (macro, line 38) `#define MC_CHUNKS`
+  - `MC_CVOL` (macro, line 39) `#define MC_CVOL`
+  - `MC_COLS` (macro, line 40) `#define MC_COLS`
+  - `FB_W` (macro, line 42) `#define FB_W`
+  - `FB_H` (macro, line 43) `#define FB_H`
+  - `BACKBUF` (macro, line 46) `#define BACKBUF`
+  - `BACKBUF` (macro, line 48) `#define BACKBUF`
+  - `SAVE_PATH` (macro, line 51) `#define SAVE_PATH`
+  - `SAVE_TMP_PATH` (macro, line 52) `#define SAVE_TMP_PATH`
+  - `MC_SAVE_MAGIC` (macro, line 53) `#define MC_SAVE_MAGIC`
+  - `MC_SAVE_VERSION` (macro, line 54) `#define MC_SAVE_VERSION`
+  - `MC_SAVE_CRC_SEED` (macro, line 55) `#define MC_SAVE_CRC_SEED`
+  - `MC_CHUNK_MAGIC` (macro, line 56) `#define MC_CHUNK_MAGIC`
+  - `MC_CHUNK_VERSION` (macro, line 57) `#define MC_CHUNK_VERSION`
+  - `MC_EYE` (macro, line 60) `#define MC_EYE`
+  - `MC_GRAV` (macro, line 61) `#define MC_GRAV`
+  - `MC_JUMP` (macro, line 62) `#define MC_JUMP`
+  - `MC_MAXFALL` (macro, line 63) `#define MC_MAXFALL`
+  - `MC_SPEED` (macro, line 64) `#define MC_SPEED`
+  - `MC_FLY_SPEED` (macro, line 65) `#define MC_FLY_SPEED`
+  - `MC_SPRINT` (macro, line 66) `#define MC_SPRINT`
+  - `MC_MOUSE` (macro, line 67) `#define MC_MOUSE`
+  - `MC_REACH` (macro, line 68) `#define MC_REACH`
+  - `MC_VIEW` (macro, line 69) `#define MC_VIEW`
+  - `MC_DDA_STEPS` (macro, line 70) `#define MC_DDA_STEPS`
+  - `MC_BREAK_MS` (macro, line 71) `#define MC_BREAK_MS`
+  - `MC_BREAK_GRACE_MS` (macro, line 72) `#define MC_BREAK_GRACE_MS`
+  - `MC_PLACE_MS` (macro, line 73) `#define MC_PLACE_MS`
+  - `MC_WATER_GRAV` (macro, line 74) `#define MC_WATER_GRAV`
+  - `MC_WATER_SINK` (macro, line 75) `#define MC_WATER_SINK`
+  - `MC_WATER_SWIM` (macro, line 76) `#define MC_WATER_SWIM`
+  - `MC_INV_MAX` (macro, line 77) `#define MC_INV_MAX`
+  - `MC_PITCH_MAX` (macro, line 78) `#define MC_PITCH_MAX`
+  - `MC_AUTOSTEP` (macro, line 79) `#define MC_AUTOSTEP`
+  - `MC_HP_MAX` (macro, line 80) `#define MC_HP_MAX`
+  - `MC_PIGS` (macro, line 81) `#define MC_PIGS`
+  - `MC_CREEPS_MAX` (macro, line 82) `#define MC_CREEPS_MAX`
+  - `MC_CREEPS_DEF` (macro, line 83) `#define MC_CREEPS_DEF`
+  - `MC_CREEP_HP` (macro, line 84) `#define MC_CREEP_HP`
+  - `MC_FUSE_MS` (macro, line 85) `#define MC_FUSE_MS`
+  - `MC_BOOM_R` (macro, line 86) `#define MC_BOOM_R`
+  - `MC_CREEP_SENSE` (macro, line 89) `#define MC_CREEP_SENSE`
+  - `MC_CREEP_DZ_MAX` (macro, line 90) `#define MC_CREEP_DZ_MAX`
+  - `MC_CREEP_FUSE_D` (macro, line 91) `#define MC_CREEP_FUSE_D`
+  - `MC_CREEP_DEFUSE_D` (macro, line 92) `#define MC_CREEP_DEFUSE_D`
+  - `MC_RESPAWN_MS` (macro, line 99) `#define MC_RESPAWN_MS`
+  - `MC_CREEP_NIGHT_MS` (macro, line 100) `#define MC_CREEP_NIGHT_MS`
+  - `MC_PIG_DAY_MS` (macro, line 101) `#define MC_PIG_DAY_MS`
+  - `MC_NIGHT_LIGHT` (macro, line 102) `#define MC_NIGHT_LIGHT`
+  - `MC_CREEP_SEP_D` (macro, line 103) `#define MC_CREEP_SEP_D`
+  - `MC_PORK_HEAL` (macro, line 104) `#define MC_PORK_HEAL`
+  - `MC_HUNGER_MAX` (macro, line 105) `#define MC_HUNGER_MAX`
+  - `MC_HUNGER_MS` (macro, line 106) `#define MC_HUNGER_MS`
+  - `MC_PIG_HP` (macro, line 107) `#define MC_PIG_HP`
+  - `MC_PIG_HURT_MS` (macro, line 108) `#define MC_PIG_HURT_MS`
+  - `MC_DAY_MS` (macro, line 109) `#define MC_DAY_MS`
+  - `MC_SAVE_SECS` (macro, line 110) `#define MC_SAVE_SECS`
+  - `MC_BAYER_N` (macro, line 111) `#define MC_BAYER_N`
+  - `MC_H_BASE` (macro, line 112) `#define MC_H_BASE`
+  - `MC_H_WT_DET` (macro, line 113) `#define MC_H_WT_DET`
+  - `MC_H_WT_MID` (macro, line 114) `#define MC_H_WT_MID`
+  - `MC_H_WT_COARSE` (macro, line 115) `#define MC_H_WT_COARSE`
+  - `SC_ESC` (macro, line 118) `#define SC_ESC`
+  - `SC_1` (macro, line 119) `#define SC_1`
+  - `SC_9` (macro, line 120) `#define SC_9`
+  - `SC_Q` (macro, line 121) `#define SC_Q`
+  - `SC_W` (macro, line 122) `#define SC_W`
+  - `SC_E` (macro, line 123) `#define SC_E`
+  - `SC_R` (macro, line 124) `#define SC_R`
+  - `SC_T` (macro, line 125) `#define SC_T`
+  - `SC_U` (macro, line 126) `#define SC_U`
+  - `SC_I` (macro, line 127) `#define SC_I`
+  - `SC_O` (macro, line 128) `#define SC_O`
+  - `SC_P` (macro, line 129) `#define SC_P`
+  - `SC_J` (macro, line 130) `#define SC_J`
+  - `SC_A` (macro, line 131) `#define SC_A`
+  - `SC_S` (macro, line 132) `#define SC_S`
+  - `SC_D` (macro, line 133) `#define SC_D`
+  - `SC_F` (macro, line 134) `#define SC_F`
+  - `SC_G` (macro, line 135) `#define SC_G`
+  - `SC_K` (macro, line 136) `#define SC_K`
+  - `SC_L` (macro, line 137) `#define SC_L`
+  - `SC_C` (macro, line 138) `#define SC_C`
+  - `SC_V` (macro, line 139) `#define SC_V`
+  - `SC_B` (macro, line 140) `#define SC_B`
+  - `SC_N` (macro, line 141) `#define SC_N`
+  - `SC_ENTER` (macro, line 142) `#define SC_ENTER`
+  - `SC_BACK` (macro, line 143) `#define SC_BACK`
+  - `SC_0` (macro, line 144) `#define SC_0`
+  - `MC_SEED_MAX` (macro, line 145) `#define MC_SEED_MAX`
+  - `MC_KBD_SEQ_SPINS` (macro, line 146) `#define MC_KBD_SEQ_SPINS`
+  - `SC_SPACE` (macro, line 147) `#define SC_SPACE`
+  - `SC_LSHIFT` (macro, line 148) `#define SC_LSHIFT`
+  - `SC_RSHIFT` (macro, line 149) `#define SC_RSHIFT`
+  - `SC_CTRL` (macro, line 150) `#define SC_CTRL`
+  - `EXT_UP` (macro, line 151) `#define EXT_UP`
+  - `EXT_DOWN` (macro, line 152) `#define EXT_DOWN`
+  - `EXT_LEFT` (macro, line 153) `#define EXT_LEFT`
+  - `EXT_RIGHT` (macro, line 154) `#define EXT_RIGHT`
+  - `EXT_F11` (macro, line 155) `#define EXT_F11`
+  - `MOB_PIG` (macro, line 309) `#define MOB_PIG`
+  - `MOB_CREEP` (macro, line 310) `#define MOB_CREEP`
+  - `SER_STASH_CAP` (macro, line 370) `#define SER_STASH_CAP`
+  - `MC_VORO_DESERT_CELL` (macro, line 859) `#define MC_VORO_DESERT_CELL`
+  - `MC_VORO_SNOW_CELL` (macro, line 860) `#define MC_VORO_SNOW_CELL`
+  - `MC_LEGACY_WORLD` (macro, line 2917) `#define MC_LEGACY_WORLD`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/minios_abi.h`, `progs/minios_call.h`
+
 ## progs/paint/paint.c
 - Doc: Docstring: MiniOS paint program (Nuklear ring-3 app, MiniFS: paint/paint.elf).
 - Layer: utility
 - Language: c
 - Symbols:
-  - `paint_clamp` (function, line 93) `static int paint_clamp(int v, int lo, int hi)`
-  - `paint_plot` (function, line 100) `static int paint_plot(unsigned char *buf, int w, int h, int x, int y,
+  - `paint_clamp` (function, line 94) `static int paint_clamp(int v, int lo, int hi)`
+  - `paint_plot` (function, line 101) `static int paint_plot(unsigned char *buf, int w, int h, int x, int y,
                       unsig...`
-  - `paint_dab` (function, line 109) `static void paint_dab(unsigned char *buf, int w, int h, int x, int y,
+  - `paint_dab` (function, line 110) `static void paint_dab(unsigned char *buf, int w, int h, int x, int y,
                       unsig...`
-  - `paint_line` (function, line 120) `static int paint_line(unsigned char *buf, int w, int h, int x0, int y0,
+  - `paint_line` (function, line 121) `static int paint_line(unsigned char *buf, int w, int h, int x0, int y0,
                       int...`
-  - `paint_rect_fill` (function, line 145) `static int paint_rect_fill(unsigned char *buf, int w, int h, int x0, int y0,
+  - `paint_rect_fill` (function, line 146) `static int paint_rect_fill(unsigned char *buf, int w, int h, int x0, int y0,
                     ...`
-  - `paint_circle_fill` (function, line 162) `static int paint_circle_fill(unsigned char *buf, int w, int h, int cx,
+  - `paint_circle_fill` (function, line 163) `static int paint_circle_fill(unsigned char *buf, int w, int h, int cx,
                           ...`
-  - `paint_flood` (function, line 180) `static int paint_flood(unsigned char *buf, int w, int h, int x, int y,
+  - `paint_flood` (function, line 181) `static int paint_flood(unsigned char *buf, int w, int h, int x, int y,
                        uns...`
-  - `paint_nearest` (function, line 224) `static int paint_nearest(const unsigned char *pal, unsigned r, unsigned g,
+  - `paint_nearest` (function, line 225) `static int paint_nearest(const unsigned char *pal, unsigned r, unsigned g,
                       ...`
-  - `paint_pal` (function, line 241) `static const unsigned char *paint_pal(void)`
-  - `paint_path_ok` (function, line 252) `static int paint_path_ok(const char *p)`
-  - `paint_crc_init` (function, line 273) `static void paint_crc_init(void)`
-  - `paint_crc_update` (function, line 286) `static unsigned long paint_crc_update(unsigned long c,
+  - `paint_pal` (function, line 242) `static const unsigned char *paint_pal(void)`
+  - `paint_path_ok` (function, line 253) `static int paint_path_ok(const char *p)`
+  - `paint_crc_init` (function, line 274) `static void paint_crc_init(void)`
+  - `paint_crc_update` (function, line 287) `static unsigned long paint_crc_update(unsigned long c,
                                       cons...`
-  - `paint_adler` (function, line 297) `static unsigned long paint_adler(const unsigned char *p, unsigned long n)`
-  - `paint_put_u32` (function, line 309) `static int paint_put_u32(unsigned char *dst, unsigned long cap,
+  - `paint_adler` (function, line 298) `static unsigned long paint_adler(const unsigned char *p, unsigned long n)`
+  - `paint_put_u32` (function, line 310) `static int paint_put_u32(unsigned char *dst, unsigned long cap,
                          unsigned...`
-  - `paint_put_bytes` (function, line 321) `static int paint_put_bytes(unsigned char *dst, unsigned long cap,
+  - `paint_put_bytes` (function, line 322) `static int paint_put_bytes(unsigned char *dst, unsigned long cap,
                            unsi...`
-  - `paint_png_encode` (function, line 334) `static long paint_png_encode(unsigned char *dst, unsigned long cap,
+  - `paint_png_encode` (function, line 335) `static long paint_png_encode(unsigned char *dst, unsigned long cap,
                              ...`
-  - `paint_load_file` (function, line 462) `static int paint_load_file(const char *path)`
-  - `paint_save_file` (function, line 515) `static int paint_save_file(const char *path)`
-  - `paint_blit` (function, line 550) `static void paint_blit(int ox, int oy)`
-  - `paint_ink` (function, line 571) `static unsigned char paint_ink(void)`
-  - `paint_handle_input` (function, line 578) `static void paint_handle_input(struct nk_context *ctx)`
-  - `paint_ui_build` (function, line 637) `static void paint_ui_build(struct nk_context *ctx)`
-  - `paint_pattern_present` (function, line 721) `static int paint_pattern_present(int fw, int fh, int fp, int *ox, int *oy)`
-  - `paint_selftest` (function, line 756) `static int paint_selftest(void)`
-  - `paint_gui_run` (function, line 943) `static void paint_gui_run(void)`
-  - `main` (function, line 993) `int main(int argc, char **argv)`
-  - `STB_IMAGE_IMPLEMENTATION` (macro, line 27) `#define STB_IMAGE_IMPLEMENTATION`
-  - `STBI_ONLY_PNG` (macro, line 28) `#define STBI_ONLY_PNG`
-  - `STBI_NO_STDIO` (macro, line 29) `#define STBI_NO_STDIO`
-  - `PAINT_W` (macro, line 33) `#define PAINT_W`
-  - `PAINT_H` (macro, line 34) `#define PAINT_H`
-  - `PAINT_N` (macro, line 35) `#define PAINT_N`
-  - `PAINT_PATH_MAX` (macro, line 36) `#define PAINT_PATH_MAX`
-  - `PAINT_FILE_MAX` (macro, line 37) `#define PAINT_FILE_MAX`
-  - `PAINT_STATUS_MAX` (macro, line 38) `#define PAINT_STATUS_MAX`
-  - `PAINT_UI_MEMORY` (macro, line 39) `#define PAINT_UI_MEMORY`
-  - `PAINT_PNG_MAX` (macro, line 40) `#define PAINT_PNG_MAX`
-  - `PAINT_PNG_MAX_DIM` (macro, line 41) `#define PAINT_PNG_MAX_DIM`
-  - `PAINT_TITLE` (macro, line 42) `#define PAINT_TITLE`
-  - `PAINT_DEFAULT_PATH` (macro, line 43) `#define PAINT_DEFAULT_PATH`
-  - `PAINT_PANEL_TITLE` (macro, line 44) `#define PAINT_PANEL_TITLE`
-  - `PAINT_FILE_BTN_W` (macro, line 45) `#define PAINT_FILE_BTN_W`
-  - `PAINT_FRAME_MS` (macro, line 46) `#define PAINT_FRAME_MS`
-  - `PAINT_FRAME_ATTEMPTS` (macro, line 47) `#define PAINT_FRAME_ATTEMPTS`
-  - `PAINT_NCOLORS` (macro, line 48) `#define PAINT_NCOLORS`
-  - `PAINT_NSIZES` (macro, line 49) `#define PAINT_NSIZES`
-  - `PAINT_NTOOLS` (macro, line 50) `#define PAINT_NTOOLS`
-  - `PAINT_TOOL_BRUSH` (macro, line 53) `#define PAINT_TOOL_BRUSH`
-  - `PAINT_TOOL_LINE` (macro, line 54) `#define PAINT_TOOL_LINE`
-  - `PAINT_TOOL_RECT` (macro, line 55) `#define PAINT_TOOL_RECT`
-  - `PAINT_TOOL_CIRCLE` (macro, line 56) `#define PAINT_TOOL_CIRCLE`
-  - `PAINT_TOOL_FILL` (macro, line 57) `#define PAINT_TOOL_FILL`
-  - `PAINT_TOOL_ERASER` (macro, line 58) `#define PAINT_TOOL_ERASER`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
+  - `paint_load_file` (function, line 463) `static int paint_load_file(const char *path)`
+  - `paint_save_file` (function, line 516) `static int paint_save_file(const char *path)`
+  - `paint_blit` (function, line 551) `static void paint_blit(int ox, int oy)`
+  - `paint_ink` (function, line 572) `static unsigned char paint_ink(void)`
+  - `paint_handle_input` (function, line 579) `static void paint_handle_input(struct nk_context *ctx)`
+  - `paint_ui_build` (function, line 638) `static void paint_ui_build(struct nk_context *ctx)`
+  - `paint_pattern_present` (function, line 722) `static int paint_pattern_present(int fw, int fh, int fp, int *ox, int *oy)`
+  - `paint_selftest` (function, line 757) `static int paint_selftest(void)`
+  - `paint_gui_run` (function, line 944) `static void paint_gui_run(void)`
+  - `main` (function, line 994) `int main(int argc, char **argv)`
+  - `STB_IMAGE_IMPLEMENTATION` (macro, line 28) `#define STB_IMAGE_IMPLEMENTATION`
+  - `STBI_ONLY_PNG` (macro, line 29) `#define STBI_ONLY_PNG`
+  - `STBI_NO_STDIO` (macro, line 30) `#define STBI_NO_STDIO`
+  - `PAINT_W` (macro, line 34) `#define PAINT_W`
+  - `PAINT_H` (macro, line 35) `#define PAINT_H`
+  - `PAINT_N` (macro, line 36) `#define PAINT_N`
+  - `PAINT_PATH_MAX` (macro, line 37) `#define PAINT_PATH_MAX`
+  - `PAINT_FILE_MAX` (macro, line 38) `#define PAINT_FILE_MAX`
+  - `PAINT_STATUS_MAX` (macro, line 39) `#define PAINT_STATUS_MAX`
+  - `PAINT_UI_MEMORY` (macro, line 40) `#define PAINT_UI_MEMORY`
+  - `PAINT_PNG_MAX` (macro, line 41) `#define PAINT_PNG_MAX`
+  - `PAINT_PNG_MAX_DIM` (macro, line 42) `#define PAINT_PNG_MAX_DIM`
+  - `PAINT_TITLE` (macro, line 43) `#define PAINT_TITLE`
+  - `PAINT_DEFAULT_PATH` (macro, line 44) `#define PAINT_DEFAULT_PATH`
+  - `PAINT_PANEL_TITLE` (macro, line 45) `#define PAINT_PANEL_TITLE`
+  - `PAINT_FILE_BTN_W` (macro, line 46) `#define PAINT_FILE_BTN_W`
+  - `PAINT_FRAME_MS` (macro, line 47) `#define PAINT_FRAME_MS`
+  - `PAINT_FRAME_ATTEMPTS` (macro, line 48) `#define PAINT_FRAME_ATTEMPTS`
+  - `PAINT_NCOLORS` (macro, line 49) `#define PAINT_NCOLORS`
+  - `PAINT_NSIZES` (macro, line 50) `#define PAINT_NSIZES`
+  - `PAINT_NTOOLS` (macro, line 51) `#define PAINT_NTOOLS`
+  - `PAINT_TOOL_BRUSH` (macro, line 54) `#define PAINT_TOOL_BRUSH`
+  - `PAINT_TOOL_LINE` (macro, line 55) `#define PAINT_TOOL_LINE`
+  - `PAINT_TOOL_RECT` (macro, line 56) `#define PAINT_TOOL_RECT`
+  - `PAINT_TOOL_CIRCLE` (macro, line 57) `#define PAINT_TOOL_CIRCLE`
+  - `PAINT_TOOL_FILL` (macro, line 58) `#define PAINT_TOOL_FILL`
+  - `PAINT_TOOL_ERASER` (macro, line 59) `#define PAINT_TOOL_ERASER`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/bsdsec.h`, `progs/minios_abi.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
 
 ## progs/piano/piano.c
 - Doc: — a Nuklear piano that plays FM sound through the SB16 driver.
@@ -143,7 +392,7 @@ Previous: [KB_misc.md](KB_misc.md)
   - `BTN_W` (macro, line 547) `#define BTN_W`
   - `BTN_GAP` (macro, line 548) `#define BTN_GAP`
   - `NCTRLS` (macro, line 561) `#define NCTRLS`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`, `progs/src/opl3.c`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/minios_abi.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`, `progs/src/opl3.c`
 
 ## progs/pokemon/minios_stubs/SDL.h
 - Doc: stub for MiniOS cross-compilation
@@ -203,157 +452,7 @@ Previous: [KB_misc.md](KB_misc.md)
   - `KIND_NAME` (macro, line 43) `#define KIND_NAME`
   - `KIB` (macro, line 44) `#define KIB`
   - `BLOCKS_PER_MIB` (macro, line 45) `#define BLOCKS_PER_MIB`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`, `progs/minios_call.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
-
-## progs/topogpt3/topogpt3.c
-- Doc: FILE: topogpt3 -p "prompt" [-n N] [-t T]   Headless mode topogpt3 -i...
-- Layer: utility
-- Language: c
-- Symbols:
-  - `FILE` (struct, line 24)
-  - `LayerWeights` (struct, line 176)
-  - `ModelWeights` (struct, line 224)
-  - `tg_exp` (function, line 114) `static float tg_exp(float x)`
-  - `tg_tanh` (function, line 128) `static float tg_tanh(float x)`
-  - `tg_sin` (function, line 135) `static float tg_sin(float x)`
-  - `tg_cos` (function, line 144) `static float tg_cos(float x)`
-  - `tg_fabs` (function, line 148) `static float tg_fabs(float x)`
-  - `tg_log` (function, line 152) `static float tg_log(float x)`
-  - `tg_fmax` (function, line 164) `static float tg_fmax(float a, float b)`
-  - `tg_fmin` (function, line 168) `static float tg_fmin(float a, float b)`
-  - `load_vocab` (function, line 255) `static void load_vocab(const char *path)`
-  - `build_torus_graph` (function, line 296) `static void build_torus_graph(void)`
-  - `precompute_rope` (function, line 327) `static void precompute_rope(void)`
-  - `matvec` (function, line 359) `static void matvec(const float *W, const float *x, float *y, int rows, int cols)`
-  - `matvec_bias` (function, line 370) `static void matvec_bias(const float *W, const float *b, const float *x, float *y,
-               ...`
-  - `rmsnorm` (function, line 382) `static void rmsnorm(const float *x, const float *w, float *y, int d)`
-  - `softmax` (function, line 391) `static void softmax(float *x, int n)`
-  - `gelu` (function, line 400) `static void gelu(float *x, int n)`
-  - `silu` (function, line 410) `static void silu(float *x, int n)`
-  - `swiglu` (function, line 418) `static void swiglu(const float *gate_w, const float *up_w, const float *down_w,
-                 ...`
-  - `quat_normalize` (function, line 435) `static void quat_normalize(float *q)`
-  - `quat_hamilton` (function, line 440) `static void quat_hamilton(const float *a, const float *b, float *c)`
-  - `quat_linear` (function, line 448) `static void quat_linear(const float *Ww, const float *Wx, const float *Wy, const float *Wz,
-     ...`
-  - `ifft_radix2` (function, line 505) `static void ifft_radix2(float *real, float *imag, int n)`
-  - `rfft` (function, line 513) `static void rfft(const float *x, float *Xr, float *Xi, int n)`
-  - `irfft` (function, line 522) `static void irfft(const float *Xr, const float *Xi, float *x, int n)`
-  - `filter1d` (function, line 537) `static void filter1d(const float *x, const float *kr, const float *ki,
-                      floa...`
-  - `ifft2d` (function, line 580) `static void ifft2d(float *data_r, float *data_i, int h, int w)`
-  - `rfft2d_real` (function, line 602) `static void rfft2d_real(const float *data, float *out_r, float *out_i,
-                         i...`
-  - `irfft2d` (function, line 629) `static void irfft2d(const float *in_r, const float *in_i, float *out,
-                     int h,...`
-  - `cmul` (function, line 664) `static void cmul(float ar, float ai, float cr, float di, float *rr, float *ri)`
-  - `spectral_contract` (function, line 670) `static void spectral_contract(const float *Wr, const float *Wi,
-                               co...`
-  - `quat_spectral_layer_2d` (function, line 695) `static void quat_spectral_layer_2d(
-    const float *x, float *y,
-    const float *kr_w, const fl...`
-  - `spectral_ae_encode` (function, line 785) `static void spectral_ae_encode(const float *x, float *z, const LayerWeights *lw)`
-  - `spectral_ae_decode` (function, line 793) `static void spectral_ae_decode(const float *z, float *x, const LayerWeights *lw)`
-  - `process_torus_grid` (function, line 800) `static void process_torus_grid(const float *grid, float *out, const LayerWeights *lw)`
-  - `torus_soft_assign` (function, line 821) `static void torus_soft_assign(const float *phi1, const float *phi2,
-                             ...`
-  - `message_passing` (function, line 843) `static void message_passing(const float *node_feat, float *out,
-                             cons...`
-  - `torus_brain_forward` (function, line 888) `static void torus_brain_forward(const float *x, float *out, float *recon_loss,
-                  ...`
-  - `attention_forward` (function, line 978) `static void attention_forward(const float *x, float *out, int layer_idx, int pos, int total_kv_co...`
-  - `moe_forward` (function, line 1078) `static void moe_forward(const float *x, float *out, const LayerWeights *lw)`
-  - `forward` (function, line 1128) `static void forward(const int *token_ids, int seq_len, float *logits_out)`
-  - `tokenize_string` (function, line 1195) `static int tokenize_string(const char *text, int *tokens, int max_tokens)`
-  - `apply_temperature` (function, line 1210) `static void apply_temperature(float *logits, int n, float temp)`
-  - `apply_repetition_penalty` (function, line 1216) `static void apply_repetition_penalty(float *logits, int n, const int *tokens,
-                   ...`
-  - `apply_top_k` (function, line 1229) `static void apply_top_k(float *logits, int n, int k)`
-  - `sample` (function, line 1248) `static int sample(const float *logits, int n)`
-  - `load_weights` (function, line 1282) `static int load_weights(const char *path)`
-  - `load_weights_fp16` (function, line 1452) `static int load_weights_fp16(const char *path)`
-  - `load_weights_auto` (function, line 1583) `static int load_weights_auto(const char *path)`
-  - `time_now_ms` (function, line 1600) `static double time_now_ms(void)`
-  - `decode_token` (function, line 1614) `static void decode_token(int tid)`
-  - `load_token_file` (function, line 1629) `static int load_token_file(const char *path, int *out_ids, int max_ids)`
-  - `decode_token_tiktoken` (function, line 1652) `static void decode_token_tiktoken(int tid)`
-  - `generate_tokens` (function, line 1661) `static void generate_tokens(int *prompt_tokens, int n_prompt, int max_new_tokens,
-               ...`
-  - `generate` (function, line 1725) `static void generate(const char *prompt, int max_new_tokens, float temperature,
-                 ...`
-  - `interactive_mode` (function, line 1736) `static void interactive_mode(void)`
-  - `print_help` (function, line 1850) `static void print_help(void)`
-  - `main` (function, line 1885) `int main(int argc, char **argv)`
-  - `printf` (function, line 28) `extern int printf(const char *, ...);`
-  - `fprintf` (function, line 29) `extern int fprintf(FILE *, const char *, ...);`
-  - `sprintf` (function, line 30) `extern int sprintf(char *, const char *, ...);`
-  - `snprintf` (function, line 31) `extern int snprintf(char *, unsigned long, const char *, ...);`
-  - `puts` (function, line 32) `extern int puts(const char *);`
-  - `putchar` (function, line 33) `extern int putchar(int);`
-  - `fputc` (function, line 34) `extern int fputc(int, FILE *);`
-  - `fputs` (function, line 35) `extern int fputs(const char *, FILE *);`
-  - `fopen` (function, line 36) `extern FILE *fopen(const char *, const char *);`
-  - `fclose` (function, line 37) `extern int fclose(FILE *);`
-  - `fread` (function, line 38) `extern unsigned long fread(void *, unsigned long, unsigned long, FILE *);`
-  - `fwrite` (function, line 39) `extern unsigned long fwrite(const void *, unsigned long, unsigned long, FILE *);`
-  - `fseek` (function, line 40) `extern int fseek(FILE *, long, int);`
-  - `ftell` (function, line 41) `extern long ftell(FILE *);`
-  - `fflush` (function, line 42) `extern int fflush(FILE *);`
-  - `malloc` (function, line 47) `extern void *malloc(unsigned long);`
-  - `free` (function, line 48) `extern void free(void *);`
-  - `memcpy` (function, line 49) `extern void *memcpy(void *, const void *, unsigned long);`
-  - `memset` (function, line 50) `extern void *memset(void *, int, unsigned long);`
-  - `strcmp` (function, line 51) `extern int strcmp(const char *, const char *);`
-  - `strncmp` (function, line 52) `extern int strncmp(const char *, const char *, unsigned long);`
-  - `strlen` (function, line 53) `extern unsigned long strlen(const char *);`
-  - `strstr` (function, line 54) `extern char *strstr(const char *, const char *);`
-  - `stdin` (variable, line 25) `extern FILE *stdin;`
-  - `stdout` (variable, line 26) `extern FILE *stdout;`
-  - `stderr` (variable, line 27) `extern FILE *stderr;`
-  - `NULL` (macro, line 43) `#define NULL`
-  - `SEEK_SET` (macro, line 44) `#define SEEK_SET`
-  - `SEEK_CUR` (macro, line 45) `#define SEEK_CUR`
-  - `SEEK_END` (macro, line 46) `#define SEEK_END`
-  - `VOCAB_SIZE` (macro, line 65) `#define VOCAB_SIZE`
-  - `D_MODEL` (macro, line 66) `#define D_MODEL`
-  - `N_HEADS` (macro, line 67) `#define N_HEADS`
-  - `N_KV_HEADS` (macro, line 68) `#define N_KV_HEADS`
-  - `GQA_GROUPS` (macro, line 69) `#define GQA_GROUPS`
-  - `D_HEAD` (macro, line 70) `#define D_HEAD`
-  - `D_QUAT` (macro, line 71) `#define D_QUAT`
-  - `N_LAYERS` (macro, line 72) `#define N_LAYERS`
-  - `MAX_SEQ_LEN` (macro, line 73) `#define MAX_SEQ_LEN`
-  - `N_EXPERTS` (macro, line 74) `#define N_EXPERTS`
-  - `MOE_TOP_K` (macro, line 75) `#define MOE_TOP_K`
-  - `N_NODES` (macro, line 76) `#define N_NODES`
-  - `N_RADIAL` (macro, line 77) `#define N_RADIAL`
-  - `N_ANGULAR` (macro, line 78) `#define N_ANGULAR`
-  - `N_EDGE_TYPES` (macro, line 79) `#define N_EDGE_TYPES`
-  - `N_EDGES` (macro, line 80) `#define N_EDGES`
-  - `SPECTRAL_LATENT_DIM` (macro, line 81) `#define SPECTRAL_LATENT_DIM`
-  - `D_LAT_Q` (macro, line 82) `#define D_LAT_Q`
-  - `TORUS_GRID_H` (macro, line 83) `#define TORUS_GRID_H`
-  - `TORUS_GRID_W` (macro, line 84) `#define TORUS_GRID_W`
-  - `FREQ_W` (macro, line 85) `#define FREQ_W`
-  - `N_SPECTRAL_LAYERS` (macro, line 86) `#define N_SPECTRAL_LAYERS`
-  - `EXPERT_INNER` (macro, line 87) `#define EXPERT_INNER`
-  - `READOUT_INNER` (macro, line 88) `#define READOUT_INNER`
-  - `EOS_TOKEN` (macro, line 89) `#define EOS_TOKEN`
-  - `EMBED_INNER` (macro, line 90) `#define EMBED_INNER`
-  - `PI` (macro, line 91) `#define PI`
-  - `EPS_RMS` (macro, line 92) `#define EPS_RMS`
-  - `TORUS_TEMP` (macro, line 93) `#define TORUS_TEMP`
-  - `MAX_TOKENS` (macro, line 94) `#define MAX_TOKENS`
-  - `MAX_PROMPT_LEN` (macro, line 95) `#define MAX_PROMPT_LEN`
-  - `MAX_LINE` (macro, line 96) `#define MAX_LINE`
-  - `TOK_TAB_SIZE` (macro, line 97) `#define TOK_TAB_SIZE`
-  - `TOK_VOCAB_SIZE` (macro, line 98) `#define TOK_VOCAB_SIZE`
-  - `SKIP_TENSOR` (macro, line 1300) `#define SKIP_TENSOR()`
-  - `READ_TENSOR` (macro, line 1310) `#define READ_TENSOR(dest, count)`
-  - `SKIP_TENSOR16` (macro, line 1470) `#define SKIP_TENSOR16()`
-  - `READ_TENSOR16` (macro, line 1480) `#define READ_TENSOR16(dest, count)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/minios_abi.h`, `progs/minios_call.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
 
 
 Next: [KB_misc_p3.md](KB_misc_p3.md)

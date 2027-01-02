@@ -138,15 +138,18 @@ Previous: [KB_drivers.md](KB_drivers.md)
 - Layer: infrastructure
 - Language: c
 - Symbols:
-  - `pcspk_ops_tone` (function, line 33) `static void pcspk_ops_tone(device_t *dev, unsigned freq)`
-  - `pcspk_ops_off` (function, line 38) `static void pcspk_ops_off(device_t *dev)`
-  - `pcspk_ops_set_volume` (function, line 43) `static void pcspk_ops_set_volume(device_t *dev, unsigned vol)`
-  - `pcspk_ops_get_volume` (function, line 48) `static unsigned pcspk_ops_get_volume(device_t *dev)`
-  - `pcspk_init` (function, line 72) `void pcspk_init(void)`
-  - `pcspk_set_volume` (function, line 78) `void pcspk_set_volume(unsigned volume)`
-  - `pcspk_get_volume` (function, line 82) `unsigned pcspk_get_volume(void)`
-  - `pcspk_tone` (function, line 86) `void pcspk_tone(unsigned freq)`
-  - `pcspk_off` (function, line 104) `void pcspk_off(void)`
+  - `pcspk_gate` (function, line 37) `static void pcspk_gate(unsigned on)`
+  - `pcspk_ops_tone` (function, line 43) `static void pcspk_ops_tone(device_t *dev, unsigned freq)`
+  - `pcspk_ops_off` (function, line 48) `static void pcspk_ops_off(device_t *dev)`
+  - `pcspk_ops_set_volume` (function, line 53) `static void pcspk_ops_set_volume(device_t *dev, unsigned vol)`
+  - `pcspk_ops_get_volume` (function, line 58) `static unsigned pcspk_ops_get_volume(device_t *dev)`
+  - `pcspk_init` (function, line 82) `void pcspk_init(void)`
+  - `pcspk_set_volume` (function, line 90) `void pcspk_set_volume(unsigned volume)`
+  - `pcspk_get_volume` (function, line 94) `unsigned pcspk_get_volume(void)`
+  - `pcspk_tone` (function, line 98) `void pcspk_tone(unsigned freq)`
+  - `pcspk_off` (function, line 114) `void pcspk_off(void)`
+  - `pcspk_set_owner` (function, line 119) `void pcspk_set_owner(int pid)`
+  - `pcspk_release` (function, line 123) `void pcspk_release(int pid)`
   - `PIT_CH2_DATA` (macro, line 14) `#define PIT_CH2_DATA`
   - `PIT_CH2_CMD` (macro, line 15) `#define PIT_CH2_CMD`
   - `SPEAKER_PORT` (macro, line 16) `#define SPEAKER_PORT`

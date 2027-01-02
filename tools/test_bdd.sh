@@ -1572,6 +1572,8 @@ expect "exit code: 0"
 
 scenario "kernel libc errno reaches loaded objects" "run objects/ftest.o
 poweroff"
+expect "stderr: argc=1 prog=objects/ftest.o"
+expect "stdout: snprintf=1/objects/ftest.o"
 expect "ftest: errno=2 (expect 2)"
 expect "exit code: 7"
 
@@ -2918,6 +2920,91 @@ poweroff"
 expect "stood 1500 frames"
 expect "stand saved"
 expect "exit code: 0"
+
+# ── BX3D pre-rendered tile-view engine and ports ───────────────────
+
+scenario "BX3D engine probe renders through the CVM host natives" "gfx frames
+run bx3d_probe.cvm 2
+gfx frames
+poweroff"
+expect "bxprobe: frames=2 views=3 libs=2 sprites=0"
+expect "gfx: frames composited 2"
+
+scenario "BX3D Ride port renders and counts frames" "gfx frames
+run ride.cvm 4
+gfx frames
+poweroff"
+expect "ride: frames 4"
+expect "gfx: frames composited 4"
+
+scenario "BX3D Trench Run port renders and counts frames" "gfx frames
+run trench.cvm 4
+gfx frames
+poweroff"
+expect "trench: frames 4"
+expect "gfx: frames composited 4"
+
+scenario "BX3D Bob-omb Battlefield renders and counts frames" "gfx frames
+run bob.cvm 4
+gfx frames
+poweroff"
+expect "bob: frames 4 coins 0 stars 0"
+expect "gfx: frames composited 4"
+
+scenario "BX3D tilegen sample level plays in the explorer" "gfx frames
+run bxexplore.cvm bx3d_level.bx3d 4
+gfx frames
+poweroff"
+expect "bxexplore: frames 4 coins 0 won 0"
+expect "gfx: frames composited 4"
+
+scenario "BX3D map editor selftest renders one UI frame" "bx3dedit --selftest
+poweroff"
+expect "bx3dedit: frame ok (800x360)"
+expect "bx3dedit: selftest ok (4 presets)"
+
+scenario "BX3D map editor saves and validates grids" "bx3dedit --demo /saves/bmap0.txt
+bx3dedit --check /saves/bmap0.txt
+bx3dedit --preset \"Stone Halls\" /saves/bmap1.txt
+bx3dedit --check /saves/bmap1.txt
+bx3dedit --export /saves/bmap1.txt /saves/bmap2.txt
+bx3dedit --check /saves/bmap2.txt
+poweroff"
+expect "bx3dedit: wrote /saves/bmap0.txt"
+expect "bx3dedit: /saves/bmap0.txt ok: 7x7 2 coins"
+expect "bx3dedit: wrote /saves/bmap1.txt (ok: 7x7 2 coins)"
+expect "bx3dedit: /saves/bmap1.txt ok: 7x7 2 coins"
+expect "bx3dedit: wrote /saves/bmap2.txt"
+expect "bx3dedit: /saves/bmap2.txt ok: 7x7 2 coins"
+
+scenario "BX3D editor maps play live with bxplay" "bx3dedit --demo /saves/bmap0.txt
+bxplay --check /saves/bmap0.txt
+bxplay /saves/bmap0.txt autoframes 4
+poweroff"
+expect "bxplay: /saves/bmap0.txt ok 7x7 coins=2"
+expect "bxplay: frames 4 coins 0 won 0"
+
+scenario "BX3D port logic selftests pass" "run bob.cvm selftest
+run trench.cvm selftest
+poweroff"
+expect "bob: selftest ok (0)"
+expect "trench: selftest ok (0)"
+
+scenario "BX3D games rebuild and run inside MiniOS with minigcc ld cvm" "run objects/minigcc.o ride.c > asm/ride_os.s
+run objects/ld.o -f cvm -o cvm/ride_os.cvm asm/ride_os.s
+run cvm/ride_os.cvm 2
+run objects/minigcc.o bob.c > asm/bob_os.s
+run objects/ld.o -f cvm -o cvm/bob_os.cvm asm/bob_os.s
+run cvm/bob_os.cvm 2
+run objects/minigcc.o trench.c > asm/trench_os.s
+run objects/ld.o -f cvm -o cvm/trench_os.cvm asm/trench_os.s
+run cvm/trench_os.cvm 2
+gfx frames
+poweroff"
+expect "ride: frames 2"
+expect "bob: frames 2 coins 0 stars 0"
+expect "trench: frames 2"
+expect "gfx: frames composited 6"
 
 echo ""
 echo "=== summary: $PASS passed, $FAIL failed ==="

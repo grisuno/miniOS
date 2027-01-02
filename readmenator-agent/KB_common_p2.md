@@ -1,0 +1,341 @@
+# Subsystem: common (page 2 of 2)
+Previous: [KB_common.md](KB_common.md)
+
+## arch/common/port.h
+- Doc: Docstring: Interfaces between the shared part of the device-tree ports (arch/common) and each...
+- Layer: utility
+- Language: h
+- Symbols:
+  - `port_irq` (function, line 12) `void port_irq(port_frame_t *f);`
+  - `port_tick` (function, line 14) `void port_tick(void);`
+  - `port_tick_period` (function, line 16) `unsigned long port_tick_period(void);`
+  - `port_timer_hz` (function, line 18) `unsigned long port_timer_hz(void);`
+  - `port_rtc_seconds` (function, line 20) `unsigned long port_rtc_seconds(void);`
+  - `port_firmware_stop` (function, line 22) `void port_firmware_stop(int restart);`
+  - `port_memory_init` (function, line 28) `int port_memory_init(const void *fdt);`
+  - `port_mmu_on` (function, line 29) `void port_mmu_on(unsigned long table);`
+  - `port_ram_bytes` (function, line 31) `unsigned long port_ram_bytes(void);`
+  - `port_uart_init` (function, line 34) `void port_uart_init(void);`
+  - `port_tick_start` (function, line 38) `int port_tick_start(void);`
+  - `port_display_init` (function, line 42) `int port_display_init(int width, int height);`
+  - `port_input_init` (function, line 45) `int port_input_init(void);`
+  - `port_entropy` (function, line 48) `int port_entropy(void *out, unsigned long len);`
+  - `port_input_poll` (function, line 50) `void port_input_poll(void);`
+  - `port_fdt` (variable, line 25) `extern const void *port_fdt;`
+  - `PORT_H` (macro, line 4) `#define PORT_H`
+  - `PORT_TICK_HZ` (macro, line 9) `#define PORT_TICK_HZ`
+- Depends on: `headers/arch/machine.h`
+- Imported by: `arch/common/clock.c`, `arch/common/devices.c`, `arch/common/main.c`, `arch/common/net_mmio.c`, `arch/common/user.h`
+
+## arch/common/process.c
+- Doc: Docstring: Process services of the device-tree ports that are data or refusals.
+- Layer: business_logic
+- Language: c
+- Symbols:
+  - `vga_gfx_ran_set` (function, line 20) `void vga_gfx_ran_set(int on)`
+  - `sched_idle_on_kernel_cr3` (function, line 33) `int sched_idle_on_kernel_cr3(int cpu)`
+  - `syscall_frame_current` (function, line 38) `const syscall_frame_t *syscall_frame_current(void)`
+  - `elf_load` (function, line 42) `void *elf_load(void *data, unsigned size, void **base_out)`
+  - `elf_wants_process` (function, line 49) `int elf_wants_process(const void *data, unsigned size)`
+  - `k_run_rel` (function, line 54) `int k_run_rel(prog_entry_t entry, int argc, char **argv)`
+  - `signal_pending_current` (function, line 59) `int signal_pending_current(void)`
+  - `kexit` (function, line 63) `void kexit(int code)`
+  - `do_proc_exit` (function, line 69) `long do_proc_exit(long code)`
+  - `do_group_exit` (function, line 73) `void do_group_exit(int code)`
+  - `kfd_override` (function, line 77) `KFILE *kfd_override(int fd, KFILE *f)`
+  - `kfd_put` (function, line 82) `void kfd_put(KFILE *f)`
+  - `signal_blocked_set` (function, line 86) `int signal_blocked_set(uint64_t mask, uint64_t *oldmask)`
+  - `syscall_trace_set` (function, line 92) `void syscall_trace_set(int on)`
+  - `syscall_trace_verbose_set` (function, line 93) `void syscall_trace_verbose_set(int on)`
+  - `syscall_trace_enabled` (function, line 94) `long syscall_trace_enabled(void)`
+  - `syscall_trace_verbose_enabled` (function, line 95) `long syscall_trace_verbose_enabled(void)`
+  - `syscall_trace_shown` (function, line 96) `unsigned long syscall_trace_shown(void)`
+  - `tlb_shootdown_count` (function, line 97) `unsigned long tlb_shootdown_count(void)`
+  - `tlb_shootdown_timeouts` (function, line 98) `unsigned long tlb_shootdown_timeouts(void)`
+  - `not_here` (function, line 100) `static void not_here(const char *what)`
+  - `sc_record_dump` (function, line 104) `void sc_record_dump(int pid)`
+  - `schedtop_report` (function, line 105) `void schedtop_report(void)`
+  - `kstack_report` (function, line 106) `void kstack_report(void)`
+  - `irqstat_report` (function, line 107) `void irqstat_report(void)`
+  - `gdb_regs_report` (function, line 108) `void gdb_regs_report(int pid)`
+  - `gdb_dump_report` (function, line 109) `void gdb_dump_report(unsigned long addr, unsigned long len)`
+  - `bootlog_report` (function, line 110) `void bootlog_report(void)`
+  - `acpi_report` (function, line 111) `void acpi_report(void)`
+  - `tls_free_fd` (function, line 114) `void tls_free_fd(int fd)`
+  - `EPERM_NOPROC` (macro, line 13) `#define EPERM_NOPROC`
+  - `ESRCH_NOPROC` (macro, line 14) `#define ESRCH_NOPROC`
+- Depends on: `arch/common/user.h`, `headers/sanitize.h`, `headers/sched.h`, `headers/spawn.h`
+
+## arch/common/ramdisk.S
+- Doc: Docstring: The data files every boot needs (font, start menu, aliases), packed by...
+- Layer: utility
+- Language: S
+- Symbols:
+  - `port_ramdisk` (function, line 7)
+  - `port_ramdisk_end` (function, line 9)
+
+## arch/common/task.c
+- Doc: Docstring: Several user programs in turns, on one processor.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `vga_mode_set` (function, line 37) `void vga_mode_set(int on)`
+  - `vga_mode_is_active` (function, line 38) `int vga_mode_is_active(void)`
+  - `port_alive` (function, line 40) `int port_alive(int pid)`
+  - `port_graphics_mine` (function, line 45) `int port_graphics_mine(void)`
+  - `port_graphics_claim` (function, line 49) `int port_graphics_claim(void)`
+  - `port_graphics_release` (function, line 61) `void port_graphics_release(void)`
+  - `port_tasks_init` (function, line 76) `void port_tasks_init(void)`
+  - `proc_get` (function, line 88) `proc_t *proc_get(int pid)`
+  - `wake_due` (function, line 94) `static void wake_due(void)`
+  - `next_ready` (function, line 104) `static int next_ready(void)`
+  - `port_task_alone` (function, line 114) `int port_task_alone(void)`
+  - `yield` (function, line 120) `void yield(void)`
+  - `schedule` (function, line 150) `void schedule(void)`
+  - `port_desktop_turn` (function, line 154) `void port_desktop_turn(void)`
+  - `idle_rest` (function, line 165) `int idle_rest(int (*pending)(void))`
+  - `arch_wait` (function, line 171) `void arch_wait(void)`
+  - `port_group_others` (function, line 181) `int port_group_others(void)`
+  - `port_end_group` (function, line 188) `void port_end_group(int group, int code, int exited)`
+  - `port_user_exit` (function, line 198) `void port_user_exit(int code)`
+  - `port_task_exit` (function, line 204) `void port_task_exit(int code, int whole_program)`
+  - `port_futex_wake` (function, line 211) `int port_futex_wake(unsigned long addr, int most)`
+  - `interrupt_waiting` (function, line 228) `static int interrupt_waiting(void)`
+  - `end_foreground` (function, line 238) `static void end_foreground(int code)`
+  - `port_check_interrupt` (function, line 245) `void port_check_interrupt(void)`
+  - `port_terminal_signal` (function, line 252) `void port_terminal_signal(int group, int sig)`
+  - `thread_gone` (function, line 259) `static void thread_gone(task_t *t)`
+  - `group_finish` (function, line 269) `static int group_finish(int code)`
+  - `port_program_end` (function, line 293) `int port_program_end(int code)`
+  - `port_cwd_changed` (function, line 304) `void port_cwd_changed(void)`
+  - `port_task_first` (function, line 313) `void port_task_first(void)`
+  - `slot_free` (function, line 352) `static void slot_free(int pid)`
+  - `bury` (function, line 360) `static void bury(void)`
+  - `port_slot_new` (function, line 367) `int port_slot_new(const char *name)`
+  - `port_slot_cancel` (function, line 402) `void port_slot_cancel(int pid)`
+  - `port_slot_start` (function, line 408) `void port_slot_start(int pid)`
+  - `proc_spawn_elf` (function, line 412) `int proc_spawn_elf(const char *name, void *data, unsigned size, int argc, char **argv)`
+  - `port_reap` (function, line 441) `int port_reap(int pid, int forked, int *code, int *exited)`
+  - `shell_nchildren` (function, line 455) `int shell_nchildren(void)`
+  - `shell_reap_nb` (function, line 464) `int shell_reap_nb(int *pid_out, int *code_out)`
+  - `shell_reap_one` (function, line 472) `int shell_reap_one(int pid, int *code_out)`
+  - `end_task` (function, line 480) `static int end_task(int pid, int code)`
+  - `do_kill` (function, line 487) `int do_kill(int pid)`
+  - `do_setpgid` (function, line 491) `int do_setpgid(int pid, int pgid)`
+  - `signal_send_pgrp` (function, line 499) `int signal_send_pgrp(int pgid, int sig)`
+  - `port_task_has_terminal` (function, line 509) `int port_task_has_terminal(void)`
+  - `port_task_wait` (function, line 517) `int port_task_wait(int pid, const char *redirect)`
+  - `spawn_execute` (function, line 544) `int spawn_execute(const char *resolved, const char *redirect, unsigned char *data,
+              ...`
+  - `io_event_seq` (function, line 554) `unsigned io_event_seq(void)`
+  - `io_event_post` (function, line 558) `void io_event_post(void)`
+  - `io_event_nap` (function, line 560) `void io_event_nap(unsigned seq)`
+  - `tick_nap` (function, line 565) `void tick_nap(void)`
+  - `arch_proc_maps` (function, line 570) `unsigned arch_proc_maps(char *buf, unsigned cap)`
+  - `KSTACK_ALIGN` (macro, line 21) `#define KSTACK_ALIGN`
+  - `KSTACK_MARK` (macro, line 24) `#define KSTACK_MARK`
+  - `EXIT_KILLED` (macro, line 25) `#define EXIT_KILLED`
+  - `E_PERM` (macro, line 26) `#define E_PERM`
+  - `E_SRCH` (macro, line 27) `#define E_SRCH`
+  - `E_AGAIN` (macro, line 28) `#define E_AGAIN`
+  - `E_NOMEM` (macro, line 29) `#define E_NOMEM`
+  - `KEY_CTRL_C` (macro, line 30) `#define KEY_CTRL_C`
+  - `SHELL_NAME` (macro, line 31) `#define SHELL_NAME`
+  - `tasks` (macro, line 34) `#define tasks`
+- Depends on: `arch/common/task.h`, `headers/drivers/kbd.h`, `headers/ksignal.h`, `headers/ktime.h`, `headers/pledge.h`, `headers/proc_sec.h`, `headers/spawn.h`, `headers/tty.h`, `headers/vga_fb.h`
+
+## arch/common/task.h
+- Doc: Docstring: State of the task slots, shared by task.c (turns, ends) and clone.c (Linux process...
+- Layer: utility
+- Language: h
+- Symbols:
+  - `task_t` (struct, line 17)
+  - `task_group` (function, line 56) `static inline int task_group(void)`
+  - `port_alive` (function, line 61) `int port_alive(int pid);`
+  - `port_slot_new` (function, line 65) `int port_slot_new(const char *name);`
+  - `port_slot_cancel` (function, line 66) `void port_slot_cancel(int pid);`
+  - `port_slot_start` (function, line 67) `void port_slot_start(int pid);`
+  - `port_reap` (function, line 70) `int port_reap(int pid, int forked, int *code, int *exited);`
+  - `port_waitid` (function, line 73) `long port_waitid(int idtype, long id, int options, int *pid_out, int *code_out, int *exited_out, int *uid_out);`
+  - `port_end_group` (function, line 76) `void port_end_group(int group, int code, int exited);`
+  - `port_futex_wake` (function, line 78) `int port_futex_wake(unsigned long addr, int most);`
+  - `port_group_others` (function, line 80) `int port_group_others(void);`
+  - `port_tasks` (variable, line 54) `extern task_t port_tasks[MAX_PROCS];`
+  - `PORT_TASK_H` (macro, line 4) `#define PORT_TASK_H`
+  - `FIRST_TASK` (macro, line 11) `#define FIRST_TASK`
+  - `KSTACK_BYTES` (macro, line 12) `#define KSTACK_BYTES`
+  - `KILL_MARK` (macro, line 14) `#define KILL_MARK`
+  - `KILL_CODE` (macro, line 15) `#define KILL_CODE(k)`
+- Depends on: `arch/common/user.h`, `headers/sched.h`
+- Imported by: `arch/common/clone.c`, `arch/common/linux_sys.c`, `arch/common/task.c`
+
+## arch/common/user.c
+- Doc: Docstring: Address space, ELF loader and faults of programs on the
+- Layer: utility
+- Language: c
+- Symbols:
+  - `uspace` (struct, line 77)
+  - `Elf64_Phdr` (struct, line 57)
+  - `uregion_t` (struct, line 68)
+  - `low_slot` (function, line 63) `static int low_slot(unsigned long va)`
+  - `space_tables` (function, line 101) `static void space_tables(uspace_t *sp, unsigned long *l1)`
+  - `port_user_tables` (function, line 111) `void port_user_tables(unsigned long *l1)`
+  - `port_space_shell` (function, line 116) `uspace_t *port_space_shell(void)`
+  - `port_space_new` (function, line 120) `uspace_t *port_space_new(void)`
+  - `port_space_share` (function, line 130) `uspace_t *port_space_share(uspace_t *sp)`
+  - `port_space_current` (function, line 135) `uspace_t *port_space_current(void)`
+  - `port_space_use` (function, line 141) `void port_space_use(uspace_t *sp)`
+  - `in_window` (function, line 147) `static int in_window(unsigned long start, unsigned long end)`
+  - `pte_of` (function, line 154) `static unsigned long *pte_of(unsigned long va, int create)`
+  - `page_entry` (function, line 170) `static unsigned long page_entry(unsigned long pa, unsigned prot)`
+  - `region_at` (function, line 174) `static uregion_t *region_at(unsigned long va)`
+  - `page_at` (function, line 183) `static unsigned char *page_at(unsigned long va, unsigned prot)`
+  - `page_drop` (function, line 196) `static void page_drop(unsigned long va)`
+  - `region_add` (function, line 206) `static int region_add(unsigned long start, unsigned long end, unsigned prot)`
+  - `regions_split` (function, line 217) `static int regions_split(unsigned long start, unsigned long end)`
+  - `data_allowed` (function, line 232) `static int data_allowed(unsigned long more)`
+  - `port_user_data_max` (function, line 244) `void port_user_data_max(unsigned long bytes)`
+  - `range_free` (function, line 248) `static int range_free(unsigned long start, unsigned long end)`
+  - `port_user_unmap` (function, line 255) `long port_user_unmap(unsigned long addr, unsigned long len)`
+  - `port_user_map` (function, line 271) `long port_user_map(unsigned long addr, unsigned long len, unsigned prot, int fixed)`
+  - `port_user_protect` (function, line 294) `long port_user_protect(unsigned long addr, unsigned long len, unsigned prot)`
+  - `port_user_mark_file` (function, line 318) `void port_user_mark_file(unsigned long addr)`
+  - `port_user_discard` (function, line 325) `long port_user_discard(unsigned long addr, unsigned long len)`
+  - `port_user_brk` (function, line 336) `long port_user_brk(unsigned long end)`
+  - `port_user_poke` (function, line 349) `int port_user_poke(unsigned long va, const void *src, unsigned long len)`
+  - `user_range_ok` (function, line 369) `int user_range_ok(unsigned long p, unsigned long len)`
+  - `port_user_writable` (function, line 379) `int port_user_writable(unsigned long p, unsigned long len)`
+  - `user_str_ok` (function, line 388) `int user_str_ok(unsigned long p, unsigned long maxlen)`
+  - `space_free` (function, line 398) `static void space_free(void)`
+  - `copy_pages` (function, line 417) `static int copy_pages(unsigned long *to, const unsigned long *from)`
+  - `copy_tables` (function, line 435) `static int copy_tables(unsigned long *to, const unsigned long *from, int low)`
+  - `port_space_fork` (function, line 449) `uspace_t *port_space_fork(void)`
+  - `port_space_empty_shell` (function, line 466) `void port_space_empty_shell(void)`
+  - `port_space_delete` (function, line 473) `void port_space_delete(uspace_t *sp)`
+  - `load_refuse` (function, line 482) `static void *load_refuse(const char *why)`
+  - `load_segment` (function, line 490) `static int load_segment(const unsigned char *data, unsigned size, const Elf64_Phdr *ph,
+         ...`
+  - `map_surfaces` (function, line 510) `static int map_surfaces(void)`
+  - `load_exec_elf` (function, line 525) `void *load_exec_elf(void *data, unsigned size)`
+  - `push_string` (function, line 567) `static unsigned long push_string(unsigned long *sp, const char *s)`
+  - `build_stack` (function, line 576) `static unsigned long build_stack(int argc, char **argv, int nenv, const char *const *env)`
+  - `port_user_stack` (function, line 613) `unsigned long port_user_stack(int argc, char **argv, char **envp)`
+  - `k_exec_user` (function, line 628) `int k_exec_user(void *entry, int argc, char **argv)`
+  - `port_user_owns` (function, line 652) `int port_user_owns(unsigned long va)`
+  - `port_user_fault` (function, line 656) `void port_user_fault(const port_frame_t *f, unsigned long cause, unsigned long addr, int code)`
+  - `port_user_call` (function, line 661) `void port_user_call(port_frame_t *f)`
+  - `port_user_touch` (function, line 668) `void port_user_touch(port_frame_t *f, unsigned long cause, unsigned long addr, unsigned need)`
+  - `port_user_irq` (function, line 679) `void port_user_irq(port_frame_t *f)`
+  - `TABLE_ENTRIES` (macro, line 20) `#define TABLE_ENTRIES`
+  - `GB` (macro, line 21) `#define GB`
+  - `MB2` (macro, line 22) `#define MB2`
+  - `LOW_START` (macro, line 24) `#define LOW_START`
+  - `LOW_END` (macro, line 25) `#define LOW_END`
+  - `PIE_BASE` (macro, line 27) `#define PIE_BASE`
+  - `HIGH_GB` (macro, line 28) `#define HIGH_GB`
+  - `SURFACE_START` (macro, line 30) `#define SURFACE_START`
+  - `SURFACE_END` (macro, line 31) `#define SURFACE_END`
+  - `HIGH_START` (macro, line 32) `#define HIGH_START`
+  - `HIGH_END` (macro, line 33) `#define HIGH_END`
+  - `STACK_BYTES` (macro, line 34) `#define STACK_BYTES`
+  - `STACK_TOP` (macro, line 35) `#define STACK_TOP`
+  - `STACK_GUARD` (macro, line 37) `#define STACK_GUARD`
+  - `UPROT_FILE` (macro, line 41) `#define UPROT_FILE`
+  - `PT_LOAD` (macro, line 43) `#define PT_LOAD`
+  - `PT_INTERP` (macro, line 44) `#define PT_INTERP`
+  - `PF_X` (macro, line 45) `#define PF_X`
+  - `PF_W` (macro, line 46) `#define PF_W`
+  - `PF_R` (macro, line 47) `#define PF_R`
+  - `ARGV_BYTES_MAX` (macro, line 48) `#define ARGV_BYTES_MAX`
+  - `ARGV_COUNT_MAX` (macro, line 49) `#define ARGV_COUNT_MAX`
+  - `AUX_PAIRS` (macro, line 50) `#define AUX_PAIRS`
+  - `E_NOMEM` (macro, line 52) `#define E_NOMEM`
+  - `E_ACCES` (macro, line 53) `#define E_ACCES`
+  - `E_INVAL` (macro, line 54) `#define E_INVAL`
+  - `REGIONS_MAX` (macro, line 72) `#define REGIONS_MAX`
+- Depends on: `arch/common/user.h`, `headers/arch/machine.h`, `headers/drivers/kbd.h`, `headers/randmix.h`, `headers/sanitize.h`, `headers/sched.h`, `headers/tty.h`, `headers/vga_fb.h`
+
+## arch/common/user.h
+- Doc: Docstring: Programs: address spaces (user.c), system calls
+- Layer: utility
+- Language: h
+- Symbols:
+  - `uspace_t` (type_alias, line 29) `typedef struct uspace uspace_t;`
+  - `port_user_tables` (function, line 25) `void port_user_tables(unsigned long *l1);`
+  - `port_space_shell` (function, line 30) `uspace_t *port_space_shell(void);`
+  - `port_space_new` (function, line 31) `uspace_t *port_space_new(void);`
+  - `port_space_current` (function, line 32) `uspace_t *port_space_current(void);`
+  - `port_space_use` (function, line 33) `void port_space_use(uspace_t *sp);`
+  - `port_space_share` (function, line 35) `uspace_t *port_space_share(uspace_t *sp);`
+  - `port_space_delete` (function, line 36) `void port_space_delete(uspace_t *sp);`
+  - `port_space_fork` (function, line 38) `uspace_t *port_space_fork(void);`
+  - `port_space_empty_shell` (function, line 40) `void port_space_empty_shell(void);`
+  - `port_user_stack` (function, line 43) `unsigned long port_user_stack(int argc, char **argv, char **envp);`
+  - `port_user_brk` (function, line 47) `long port_user_brk(unsigned long end);`
+  - `port_user_map` (function, line 48) `long port_user_map(unsigned long addr, unsigned long len, unsigned prot, int fixed);`
+  - `port_user_unmap` (function, line 49) `long port_user_unmap(unsigned long addr, unsigned long len);`
+  - `port_user_protect` (function, line 50) `long port_user_protect(unsigned long addr, unsigned long len, unsigned prot);`
+  - `memory` (function, line 52) `* limit writable memory (0 for none). */ long port_user_discard(unsigned long addr, unsigned long len);`
+  - `port_user_mark_file` (function, line 54) `void port_user_mark_file(unsigned long addr);`
+  - `port_user_data_max` (function, line 55) `void port_user_data_max(unsigned long bytes);`
+  - `port_user_writable` (function, line 57) `int port_user_writable(unsigned long p, unsigned long len);`
+  - `port_user_poke` (function, line 59) `int port_user_poke(unsigned long va, const void *src, unsigned long len);`
+  - `port_user_exit` (function, line 63) `void port_user_exit(int code) __attribute__((noreturn));`
+  - `port_task_exit` (function, line 67) `void port_task_exit(int code, int whole_program) __attribute__((noreturn));`
+  - `port_desktop_turn` (function, line 71) `void port_desktop_turn(void);`
+  - `port_check_interrupt` (function, line 74) `void port_check_interrupt(void);`
+  - `port_terminal_signal` (function, line 76) `void port_terminal_signal(int group, int sig);`
+  - `port_program_begin` (function, line 79) `void port_program_begin(const char *name);`
+  - `port_program_end` (function, line 80) `int port_program_end(int code);`
+  - `port_user_owns` (function, line 84) `int port_user_owns(unsigned long va);`
+  - `call` (function, line 87) `* call (interrupts are masked again on return);`
+  - `port_user_call` (function, line 90) `void port_user_call(port_frame_t *f);`
+  - `port_user_touch` (function, line 91) `void port_user_touch(port_frame_t *f, unsigned long cause, unsigned long addr, unsigned need);`
+  - `port_user_fault` (function, line 92) `void port_user_fault(const port_frame_t *f, unsigned long cause, unsigned long addr, int code)...`
+  - `port_user_irq` (function, line 96) `void port_user_irq(port_frame_t *f);`
+  - `port_syscall` (function, line 99) `long port_syscall(port_frame_t *f);`
+  - `port_syscall_start` (function, line 103) `void port_syscall_start(int terminal);`
+  - `port_syscall_finish` (function, line 104) `void port_syscall_finish(int terminal);`
+  - `port_files_new` (function, line 107) `int port_files_new(int pid);`
+  - `port_files_fork` (function, line 108) `int port_files_fork(int pid);`
+  - `port_files_share` (function, line 109) `void port_files_share(int pid);`
+  - `port_files_drop` (function, line 110) `void port_files_drop(int pid);`
+  - `port_files_exec` (function, line 112) `void port_files_exec(void);`
+  - `port_user_out_ok` (function, line 114) `int port_user_out_ok(unsigned long p, unsigned long len);`
+  - `port_tasks_init` (function, line 119) `void port_tasks_init(void);`
+  - `port_task_alone` (function, line 120) `int port_task_alone(void);`
+  - `port_task_wait` (function, line 122) `int port_task_wait(int pid, const char *redirect);`
+  - `port_task_has_terminal` (function, line 124) `int port_task_has_terminal(void);`
+  - `it` (function, line 126) `* claim it (0 when another has it), give it back. */ int port_graphics_mine(void);`
+  - `port_graphics_claim` (function, line 128) `int port_graphics_claim(void);`
+  - `port_graphics_release` (function, line 129) `void port_graphics_release(void);`
+  - `port_switch` (function, line 131) `void port_switch(unsigned long *save, unsigned long next);`
+  - `port_task_first` (function, line 132) `void port_task_first(void);`
+  - `port_clone` (function, line 137) `long port_clone(const port_frame_t *f, unsigned long flags, unsigned long stack, unsigned long parent_tid, unsigned...`
+  - `port_exec` (function, line 139) `long port_exec(port_frame_t *f, const char *path, int argc, char **argv, char **envp);`
+  - `port_wait4` (function, line 140) `long port_wait4(long pid, int *status, long options);`
+  - `port_futex` (function, line 141) `long port_futex(const unsigned long *a);`
+  - `port_kill` (function, line 142) `long port_kill(long pid, long sig);`
+  - `port_group_pid` (function, line 144) `long port_group_pid(void);`
+  - `port_thread_id` (function, line 145) `long port_thread_id(void);`
+  - `port_parent_pid` (function, line 146) `long port_parent_pid(void);`
+  - `port_clear_tid` (function, line 147) `void port_clear_tid(unsigned long addr);`
+  - `port_exe_path` (function, line 149) `const char *port_exe_path(void);`
+  - `port_cwd_changed` (function, line 151) `void port_cwd_changed(void);`
+  - `port_user_enter` (function, line 154) `long port_user_enter(unsigned long entry, unsigned long sp);`
+  - `port_user_resume` (function, line 155) `long port_user_resume(const void *frame, unsigned long sp, unsigned long tls);`
+  - `port_user_leave` (function, line 156) `void port_user_leave(long code) __attribute__((noreturn));`
+  - `port_user_ksp` (variable, line 133) `extern unsigned long port_user_ksp;`
+  - `PORT_USER_H` (macro, line 5) `#define PORT_USER_H`
+  - `UPAGE` (macro, line 9) `#define UPAGE`
+  - `UPAGE_UP` (macro, line 10) `#define UPAGE_UP(v)`
+  - `UPROT_READ` (macro, line 12) `#define UPROT_READ`
+  - `UPROT_WRITE` (macro, line 13) `#define UPROT_WRITE`
+  - `UPROT_EXEC` (macro, line 14) `#define UPROT_EXEC`
+  - `UEXIT_INTERRUPT` (macro, line 18) `#define UEXIT_INTERRUPT`
+  - `UEXIT_ILLEGAL` (macro, line 19) `#define UEXIT_ILLEGAL`
+  - `UEXIT_NO_MEMORY` (macro, line 20) `#define UEXIT_NO_MEMORY`
+  - `UEXIT_FAULT` (macro, line 21) `#define UEXIT_FAULT`
+- Depends on: `arch/common/port.h`
+- Imported by: `arch/arm64/platform.c`, `arch/common/linux_sys.c`, `arch/common/main.c`, `arch/common/memory.c`, `arch/common/process.c`, `arch/common/task.h`, `arch/common/user.c`, `arch/riscv64/platform.c`
+

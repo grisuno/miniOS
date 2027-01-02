@@ -1,13 +1,13 @@
 # `headers/minifs.h`
 
-> Source: [headers/minifs.h:1](../../headers/minifs.h#L1) | language `h` | coverage 3.6% | [API index](../index.md)
+> Source: [headers/minifs.h:1](../../headers/minifs.h#L1) | language `h` | coverage 3.5% | [API index](../index.md)
 
 MiniFS: a minimal Unix-like filesystem for MiniOS.
 
 ## Contents
 
 - **Structs:** [`MiniFSSuper`](#minifssuper), [`MiniFSInode`](#minifsinode), [`MiniFSDirEntry`](#minifsdirentry), [`MiniFSJournalSuper`](#minifsjournalsuper), [`MiniFSJournalEntry`](#minifsjournalentry), [`MiniFSFile`](#minifsfile)
-- **Functions:** [`minifs_compress`](#minifs_compress), [`minifs_decompress`](#minifs_decompress), [`minifs_init`](#minifs_init), [`minifs_mount`](#minifs_mount), [`minifs_sync`](#minifs_sync), [`minifs_is_mounted`](#minifs_is_mounted), [`minifs_create`](#minifs_create), [`minifs_mkdir`](#minifs_mkdir), [`minifs_unlink`](#minifs_unlink), [`minifs_rmdir`](#minifs_rmdir), [`refuses`](#refuses), [`minifs_rename`](#minifs_rename), [`minifs_read`](#minifs_read), [`minifs_write`](#minifs_write), [`minifs_truncate`](#minifs_truncate), [`minifs_stat`](#minifs_stat), [`minifs_access`](#minifs_access), [`minifs_access_ino`](#minifs_access_ino), [`minifs_chmod`](#minifs_chmod), [`minifs_chown`](#minifs_chown), [`minifs_chmod_ino`](#minifs_chmod_ino), [`minifs_chown_ino`](#minifs_chown_ino), [`minifs_resolve_path`](#minifs_resolve_path), [`minifs_dir_lookup`](#minifs_dir_lookup), [`minifs_dir_add_entry`](#minifs_dir_add_entry), [`minifs_dir_remove_entry`](#minifs_dir_remove_entry), [`minifs_dir_read`](#minifs_dir_read), [`minifs_alloc_block`](#minifs_alloc_block), [`minifs_free_block`](#minifs_free_block), [`minifs_alloc_inode`](#minifs_alloc_inode), [`minifs_free_inode`](#minifs_free_inode), [`minifs_inode_get_block`](#minifs_inode_get_block), [`minifs_inode_alloc_block`](#minifs_inode_alloc_block), [`minifs_journal_begin`](#minifs_journal_begin), [`minifs_journal_add_block`](#minifs_journal_add_block), [`minifs_journal_touch`](#minifs_journal_touch), [`minifs_journal_commit`](#minifs_journal_commit), [`minifs_journal_clear`](#minifs_journal_clear), [`minifs_journal_abort`](#minifs_journal_abort), [`minifs_journal_recover`](#minifs_journal_recover), [`minifs_file_open`](#minifs_file_open), [`minifs_file_close`](#minifs_file_close), [`minifs_get_lba_start`](#minifs_get_lba_start), [`minifs_get_total_blocks`](#minifs_get_total_blocks), [`minifs_usage`](#minifs_usage)
+- **Functions:** [`minifs_compress`](#minifs_compress), [`minifs_decompress`](#minifs_decompress), [`minifs_init`](#minifs_init), [`minifs_mount`](#minifs_mount), [`minifs_sync`](#minifs_sync), [`minifs_is_mounted`](#minifs_is_mounted), [`minifs_create`](#minifs_create), [`minifs_mkdir`](#minifs_mkdir), [`minifs_unlink`](#minifs_unlink), [`minifs_rmdir`](#minifs_rmdir), [`refuses`](#refuses), [`minifs_rename`](#minifs_rename), [`minifs_read`](#minifs_read), [`minifs_content_version`](#minifs_content_version), [`minifs_write`](#minifs_write), [`minifs_truncate`](#minifs_truncate), [`minifs_stat`](#minifs_stat), [`minifs_access`](#minifs_access), [`minifs_access_ino`](#minifs_access_ino), [`minifs_chmod`](#minifs_chmod), [`minifs_chown`](#minifs_chown), [`minifs_chmod_ino`](#minifs_chmod_ino), [`minifs_chown_ino`](#minifs_chown_ino), [`minifs_set_times`](#minifs_set_times), [`minifs_resolve_path`](#minifs_resolve_path), [`minifs_dir_lookup`](#minifs_dir_lookup), [`minifs_dir_add_entry`](#minifs_dir_add_entry), [`minifs_dir_remove_entry`](#minifs_dir_remove_entry), [`minifs_dir_read`](#minifs_dir_read), [`minifs_alloc_block`](#minifs_alloc_block), [`minifs_free_block`](#minifs_free_block), [`minifs_alloc_inode`](#minifs_alloc_inode), [`minifs_free_inode`](#minifs_free_inode), [`minifs_inode_get_block`](#minifs_inode_get_block), [`minifs_inode_alloc_block`](#minifs_inode_alloc_block), [`minifs_journal_begin`](#minifs_journal_begin), [`minifs_journal_add_block`](#minifs_journal_add_block), [`minifs_journal_touch`](#minifs_journal_touch), [`minifs_journal_commit`](#minifs_journal_commit), [`minifs_journal_clear`](#minifs_journal_clear), [`minifs_journal_abort`](#minifs_journal_abort), [`minifs_journal_recover`](#minifs_journal_recover), [`minifs_file_open`](#minifs_file_open), [`minifs_file_close`](#minifs_file_close), [`minifs_get_lba_start`](#minifs_get_lba_start), [`minifs_get_total_blocks`](#minifs_get_total_blocks), [`minifs_usage`](#minifs_usage)
 - **Macros:** [`MINIFS_MAGIC`](#minifs_magic), [`MINIFS_VERSION`](#minifs_version), [`MINIFS_BLOCK_SIZE`](#minifs_block_size), [`MINIFS_MAX_FILENAME`](#minifs_max_filename), [`MINIFS_ROOT_INODE`](#minifs_root_inode), [`MINIFS_INODES_PER_BLOCK`](#minifs_inodes_per_block), [`MINIFS_DIR_ENTRIES_PER_BLOCK`](#minifs_dir_entries_per_block), [`MINIFS_S_IFMT`](#minifs_s_ifmt), [`MINIFS_S_IFREG`](#minifs_s_ifreg), [`MINIFS_S_IFDIR`](#minifs_s_ifdir), [`MINIFS_S_IFLNK`](#minifs_s_iflnk), [`MINIFS_S_IRWXU`](#minifs_s_irwxu), [`MINIFS_S_IRWXG`](#minifs_s_irwxg), [`MINIFS_S_IRWXO`](#minifs_s_irwxo), [`MINIFS_S_ISVTX`](#minifs_s_isvtx), [`MINIFS_PERM_MASK`](#minifs_perm_mask), [`MINIFS_FT_FILE`](#minifs_ft_file), [`MINIFS_FT_DIR`](#minifs_ft_dir), [`MINIFS_FT_SYMLINK`](#minifs_ft_symlink), [`MINIFS_INODE_COMPRESSED`](#minifs_inode_compressed), [`MINIFS_DIR_ENTRY_HDR_SIZE`](#minifs_dir_entry_hdr_size), [`MINIFS_JOURNAL_BLOCKS`](#minifs_journal_blocks), [`MINIFS_JOURNAL_MAX_ENTRIES`](#minifs_journal_max_entries), [`MINIFS_JOP_WRITE`](#minifs_jop_write), [`MINIFS_JOP_CREATE`](#minifs_jop_create), [`MINIFS_JOP_DELETE`](#minifs_jop_delete), [`MINIFS_JOP_MKDIR`](#minifs_jop_mkdir), [`MINIFS_JOP_RMDIR`](#minifs_jop_rmdir), [`MINIFS_JOP_TRUNCATE`](#minifs_jop_truncate), [`MINIFS_JOP_COMMIT`](#minifs_jop_commit), [`MINIFS_JSTATE_CLEAN`](#minifs_jstate_clean), [`MINIFS_JSTATE_DIRTY`](#minifs_jstate_dirty)
 
 ## Type Diagram
@@ -161,7 +161,7 @@ unsigned int minifs_decompress(const void *src, unsigned int src_len, void *dst,
 void minifs_init(void);
 ```
 
-*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`__attribute__`](kernel.c.md#__attribute__)
+*Called by:* [`port_main`](arch.common.main.c.md#port_main), [`__attribute__`](kernel.c.md#__attribute__)
 
 ---
 
@@ -177,7 +177,7 @@ int minifs_mount(void);
 
 **Returns:** `int`
 
-*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`__attribute__`](kernel.c.md#__attribute__)
+*Called by:* [`port_main`](arch.common.main.c.md#port_main), [`__attribute__`](kernel.c.md#__attribute__)
 
 ---
 
@@ -369,7 +369,29 @@ int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)
 
 **Returns:** `int`
 
-*Called by:* [`fsimg_read`](fs.fsimg.c.md#fsimg_read), [`kfgetc`](fs.kfile.c.md#kfgetc), [`kfile_load_persistent`](fs.kfile.c.md#kfile_load_persistent), [`kfread`](fs.kfile.c.md#kfread), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin), [`shell_read_elf_bytes`](kernel.shell.c.md#shell_read_elf_bytes), [`spawn_load_image`](kernel.spawn.c.md#spawn_load_image)
+*Called by:* [`fsimg_read`](fs.fsimg.c.md#fsimg_read), [`kfgetc`](fs.kfile.c.md#kfgetc), [`kfile_load_persistent`](fs.kfile.c.md#kfile_load_persistent), [`kfile_pread`](fs.kfile.c.md#kfile_pread), [`kfread`](fs.kfile.c.md#kfread), [`shell_exec_builtin`](kernel.shell.c.md#shell_exec_builtin), [`shell_read_elf_bytes`](kernel.shell.c.md#shell_read_elf_bytes), [`spawn_load_image`](kernel.spawn.c.md#spawn_load_image)
+
+---
+
+<a id="minifs_content_version"></a>
+
+### `minifs_content_version`
+
+`function` | [headers/minifs.h:135](../../headers/minifs.h#L135)
+
+```c
+unsigned minifs_content_version(int ino);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `ino` | `int` |  |  |
+
+**Returns:** `unsigned`
+
+*Called by:* [`exec_image_open`](kernel.exec_image.c.md#exec_image_open)
 
 ---
 
@@ -377,7 +399,7 @@ int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)
 
 ### `minifs_write`
 
-`function` | [headers/minifs.h:135](../../headers/minifs.h#L135)
+`function` | [headers/minifs.h:136](../../headers/minifs.h#L136)
 
 ```c
 int minifs_write(int inode_num, const void *buf, unsigned int offset, unsigned int len);
@@ -394,7 +416,7 @@ int minifs_write(int inode_num, const void *buf, unsigned int offset, unsigned i
 
 **Returns:** `int`
 
-*Called by:* [`kfflush`](fs.kfile.c.md#kfflush), [`kfile_save_persistent`](fs.kfile.c.md#kfile_save_persistent)
+*Called by:* [`kfflush`](fs.kfile.c.md#kfflush), [`kfile_pwrite`](fs.kfile.c.md#kfile_pwrite), [`kfile_save_persistent`](fs.kfile.c.md#kfile_save_persistent)
 
 ---
 
@@ -402,7 +424,7 @@ int minifs_write(int inode_num, const void *buf, unsigned int offset, unsigned i
 
 ### `minifs_truncate`
 
-`function` | [headers/minifs.h:136](../../headers/minifs.h#L136)
+`function` | [headers/minifs.h:137](../../headers/minifs.h#L137)
 
 ```c
 int minifs_truncate(int inode_num, unsigned int new_size);
@@ -417,7 +439,7 @@ int minifs_truncate(int inode_num, unsigned int new_size);
 
 **Returns:** `int`
 
-*Called by:* [`kfile_save_persistent`](fs.kfile.c.md#kfile_save_persistent), [`kfopen`](fs.kfile.c.md#kfopen)
+*Called by:* [`kfile_save_persistent`](fs.kfile.c.md#kfile_save_persistent), [`kfile_truncate`](fs.kfile.c.md#kfile_truncate), [`kfopen`](fs.kfile.c.md#kfopen)
 
 ---
 
@@ -425,7 +447,7 @@ int minifs_truncate(int inode_num, unsigned int new_size);
 
 ### `minifs_stat`
 
-`function` | [headers/minifs.h:137](../../headers/minifs.h#L137)
+`function` | [headers/minifs.h:138](../../headers/minifs.h#L138)
 
 ```c
 int minifs_stat(int inode_num, MiniFSInode *out);
@@ -448,7 +470,7 @@ int minifs_stat(int inode_num, MiniFSInode *out);
 
 ### `minifs_access`
 
-`function` | [headers/minifs.h:138](../../headers/minifs.h#L138)
+`function` | [headers/minifs.h:139](../../headers/minifs.h#L139)
 
 ```c
 int minifs_access(const char *path);
@@ -468,7 +490,7 @@ int minifs_access(const char *path);
 
 ### `minifs_access_ino`
 
-`function` | [headers/minifs.h:139](../../headers/minifs.h#L139)
+`function` | [headers/minifs.h:140](../../headers/minifs.h#L140)
 
 ```c
 int minifs_access_ino(int inode_num, int want);
@@ -483,7 +505,7 @@ int minifs_access_ino(int inode_num, int want);
 
 **Returns:** `int`
 
-*Called by:* [`kfopen`](fs.kfile.c.md#kfopen), [`spawn_load_image`](kernel.spawn.c.md#spawn_load_image)
+*Called by:* [`kfopen`](fs.kfile.c.md#kfopen), [`exec_image_open`](kernel.exec_image.c.md#exec_image_open), [`spawn_load_image`](kernel.spawn.c.md#spawn_load_image)
 
 ---
 
@@ -491,7 +513,7 @@ int minifs_access_ino(int inode_num, int want);
 
 ### `minifs_chmod`
 
-`function` | [headers/minifs.h:140](../../headers/minifs.h#L140)
+`function` | [headers/minifs.h:141](../../headers/minifs.h#L141)
 
 ```c
 int minifs_chmod(const char *path, unsigned short mode);
@@ -514,7 +536,7 @@ int minifs_chmod(const char *path, unsigned short mode);
 
 ### `minifs_chown`
 
-`function` | [headers/minifs.h:141](../../headers/minifs.h#L141)
+`function` | [headers/minifs.h:142](../../headers/minifs.h#L142)
 
 ```c
 int minifs_chown(const char *path, unsigned int uid, unsigned int gid);
@@ -536,7 +558,7 @@ int minifs_chown(const char *path, unsigned int uid, unsigned int gid);
 
 ### `minifs_chmod_ino`
 
-`function` | [headers/minifs.h:142](../../headers/minifs.h#L142)
+`function` | [headers/minifs.h:143](../../headers/minifs.h#L143)
 
 ```c
 int minifs_chmod_ino(int ino, unsigned short mode);
@@ -557,7 +579,7 @@ int minifs_chmod_ino(int ino, unsigned short mode);
 
 ### `minifs_chown_ino`
 
-`function` | [headers/minifs.h:143](../../headers/minifs.h#L143)
+`function` | [headers/minifs.h:144](../../headers/minifs.h#L144)
 
 ```c
 int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid);
@@ -575,11 +597,33 @@ int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid);
 
 ---
 
+<a id="minifs_set_times"></a>
+
+### `minifs_set_times`
+
+`function` | [headers/minifs.h:145](../../headers/minifs.h#L145)
+
+```c
+int minifs_set_times(int ino, unsigned int atime, unsigned int mtime);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `ino` | `int` |  |  |
+| `atime` | `unsigned int` |  |  |
+| `mtime` | `unsigned int` |  |  |
+
+**Returns:** `int`
+
+---
+
 <a id="minifs_resolve_path"></a>
 
 ### `minifs_resolve_path`
 
-`function` | [headers/minifs.h:145](../../headers/minifs.h#L145)
+`function` | [headers/minifs.h:147](../../headers/minifs.h#L147)
 
 ```c
 int minifs_resolve_path(const char *path);
@@ -601,7 +645,7 @@ int minifs_resolve_path(const char *path);
 
 ### `minifs_dir_lookup`
 
-`function` | [headers/minifs.h:146](../../headers/minifs.h#L146)
+`function` | [headers/minifs.h:148](../../headers/minifs.h#L148)
 
 ```c
 int minifs_dir_lookup(int dir_inode, const char *name);
@@ -622,7 +666,7 @@ int minifs_dir_lookup(int dir_inode, const char *name);
 
 ### `minifs_dir_add_entry`
 
-`function` | [headers/minifs.h:147](../../headers/minifs.h#L147)
+`function` | [headers/minifs.h:149](../../headers/minifs.h#L149)
 
 ```c
 int minifs_dir_add_entry(int dir_inode, const char *name, int child_inode, unsigned char type);
@@ -645,7 +689,7 @@ int minifs_dir_add_entry(int dir_inode, const char *name, int child_inode, unsig
 
 ### `minifs_dir_remove_entry`
 
-`function` | [headers/minifs.h:148](../../headers/minifs.h#L148)
+`function` | [headers/minifs.h:150](../../headers/minifs.h#L150)
 
 ```c
 int minifs_dir_remove_entry(int dir_inode, const char *name);
@@ -666,7 +710,7 @@ int minifs_dir_remove_entry(int dir_inode, const char *name);
 
 ### `minifs_dir_read`
 
-`function` | [headers/minifs.h:149](../../headers/minifs.h#L149)
+`function` | [headers/minifs.h:151](../../headers/minifs.h#L151)
 
 ```c
 int minifs_dir_read(int dir_inode, int index, MiniFSDirEntry *out, char *name_out);
@@ -691,7 +735,7 @@ int minifs_dir_read(int dir_inode, int index, MiniFSDirEntry *out, char *name_ou
 
 ### `minifs_alloc_block`
 
-`function` | [headers/minifs.h:151](../../headers/minifs.h#L151)
+`function` | [headers/minifs.h:153](../../headers/minifs.h#L153)
 
 ```c
 int minifs_alloc_block(void);
@@ -705,7 +749,7 @@ int minifs_alloc_block(void);
 
 ### `minifs_free_block`
 
-`function` | [headers/minifs.h:152](../../headers/minifs.h#L152)
+`function` | [headers/minifs.h:154](../../headers/minifs.h#L154)
 
 ```c
 void minifs_free_block(unsigned int block);
@@ -723,7 +767,7 @@ void minifs_free_block(unsigned int block);
 
 ### `minifs_alloc_inode`
 
-`function` | [headers/minifs.h:153](../../headers/minifs.h#L153)
+`function` | [headers/minifs.h:155](../../headers/minifs.h#L155)
 
 ```c
 int minifs_alloc_inode(void);
@@ -737,7 +781,7 @@ int minifs_alloc_inode(void);
 
 ### `minifs_free_inode`
 
-`function` | [headers/minifs.h:154](../../headers/minifs.h#L154)
+`function` | [headers/minifs.h:156](../../headers/minifs.h#L156)
 
 ```c
 void minifs_free_inode(int inode_num);
@@ -755,7 +799,7 @@ void minifs_free_inode(int inode_num);
 
 ### `minifs_inode_get_block`
 
-`function` | [headers/minifs.h:155](../../headers/minifs.h#L155)
+`function` | [headers/minifs.h:157](../../headers/minifs.h#L157)
 
 ```c
 int minifs_inode_get_block(MiniFSInode *inode, unsigned int logical_block, unsigned int *phys_block);
@@ -777,7 +821,7 @@ int minifs_inode_get_block(MiniFSInode *inode, unsigned int logical_block, unsig
 
 ### `minifs_inode_alloc_block`
 
-`function` | [headers/minifs.h:156](../../headers/minifs.h#L156)
+`function` | [headers/minifs.h:158](../../headers/minifs.h#L158)
 
 ```c
 int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logical_block);
@@ -798,7 +842,7 @@ int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logical_block);
 
 ### `minifs_journal_begin`
 
-`function` | [headers/minifs.h:158](../../headers/minifs.h#L158)
+`function` | [headers/minifs.h:160](../../headers/minifs.h#L160)
 
 ```c
 void minifs_journal_begin(unsigned int txn_id);
@@ -816,7 +860,7 @@ void minifs_journal_begin(unsigned int txn_id);
 
 ### `minifs_journal_add_block`
 
-`function` | [headers/minifs.h:159](../../headers/minifs.h#L159)
+`function` | [headers/minifs.h:161](../../headers/minifs.h#L161)
 
 ```c
 void minifs_journal_add_block(unsigned int block);
@@ -834,7 +878,7 @@ void minifs_journal_add_block(unsigned int block);
 
 ### `minifs_journal_touch`
 
-`function` | [headers/minifs.h:160](../../headers/minifs.h#L160)
+`function` | [headers/minifs.h:162](../../headers/minifs.h#L162)
 
 ```c
 void minifs_journal_touch(unsigned int phys);
@@ -852,7 +896,7 @@ void minifs_journal_touch(unsigned int phys);
 
 ### `minifs_journal_commit`
 
-`function` | [headers/minifs.h:161](../../headers/minifs.h#L161)
+`function` | [headers/minifs.h:163](../../headers/minifs.h#L163)
 
 ```c
 int minifs_journal_commit(unsigned int txn_id);
@@ -872,7 +916,7 @@ int minifs_journal_commit(unsigned int txn_id);
 
 ### `minifs_journal_clear`
 
-`function` | [headers/minifs.h:162](../../headers/minifs.h#L162)
+`function` | [headers/minifs.h:164](../../headers/minifs.h#L164)
 
 ```c
 void minifs_journal_clear(void);
@@ -884,7 +928,7 @@ void minifs_journal_clear(void);
 
 ### `minifs_journal_abort`
 
-`function` | [headers/minifs.h:163](../../headers/minifs.h#L163)
+`function` | [headers/minifs.h:165](../../headers/minifs.h#L165)
 
 ```c
 void minifs_journal_abort(void);
@@ -896,7 +940,7 @@ void minifs_journal_abort(void);
 
 ### `minifs_journal_recover`
 
-`function` | [headers/minifs.h:164](../../headers/minifs.h#L164)
+`function` | [headers/minifs.h:166](../../headers/minifs.h#L166)
 
 ```c
 void minifs_journal_recover(void);
@@ -908,7 +952,7 @@ void minifs_journal_recover(void);
 
 ### `minifs_file_open`
 
-`function` | [headers/minifs.h:166](../../headers/minifs.h#L166)
+`function` | [headers/minifs.h:168](../../headers/minifs.h#L168)
 
 ```c
 MiniFSFile *minifs_file_open(int inode_num, int flags);
@@ -929,7 +973,7 @@ MiniFSFile *minifs_file_open(int inode_num, int flags);
 
 ### `minifs_file_close`
 
-`function` | [headers/minifs.h:167](../../headers/minifs.h#L167)
+`function` | [headers/minifs.h:169](../../headers/minifs.h#L169)
 
 ```c
 int minifs_file_close(MiniFSFile *f);
@@ -949,7 +993,7 @@ int minifs_file_close(MiniFSFile *f);
 
 ### `minifs_get_lba_start`
 
-`function` | [headers/minifs.h:169](../../headers/minifs.h#L169)
+`function` | [headers/minifs.h:171](../../headers/minifs.h#L171)
 
 ```c
 unsigned int minifs_get_lba_start(void);
@@ -963,7 +1007,7 @@ unsigned int minifs_get_lba_start(void);
 
 ### `minifs_get_total_blocks`
 
-`function` | [headers/minifs.h:170](../../headers/minifs.h#L170)
+`function` | [headers/minifs.h:172](../../headers/minifs.h#L172)
 
 ```c
 unsigned int minifs_get_total_blocks(void);
@@ -977,7 +1021,7 @@ unsigned int minifs_get_total_blocks(void);
 
 ### `minifs_usage`
 
-`function` | [headers/minifs.h:172](../../headers/minifs.h#L172)
+`function` | [headers/minifs.h:174](../../headers/minifs.h#L174)
 
 ```c
 void minifs_usage(unsigned int *free_b, unsigned int *total_b, unsigned int *free_i, unsigned int *total_i);

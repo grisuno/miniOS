@@ -68,6 +68,10 @@ void port_slot_start(int pid);
 /** Docstring: Collect an ended child of the current program: pid or -1 for
  * any; forked selects whose child it is. -1 when none has ended. */
 int port_reap(int pid, int forked, int *code, int *exited);
+/** Docstring: waitid core for the ports: WNOWAIT peek, P_PID/P_PGID/P_ALL,
+ * and exited-only reporting (the ports have no stopped state). */
+long port_waitid(int idtype, long id, int options, int *pid_out,
+                 int *code_out, int *exited_out, int *uid_out);
 /** Docstring: End every thread of a program, but not the caller. */
 void port_end_group(int group, int code, int exited);
 /** Docstring: Wake futex waiters of the current space; how many woke. */

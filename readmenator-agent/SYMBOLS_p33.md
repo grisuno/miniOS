@@ -1,469 +1,500 @@
-# Symbols (page 33 of 33)
+# Symbols (page 33 of 36)
 Previous: [SYMBOLS_p32.md](SYMBOLS_p32.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `close` | method | `tools/minifs_saves.py:72` | `def close(self)` |
-| `cmd_backup` | function | `tools/minifs_saves.py:271` | `def cmd_backup(img_path, stage)` |
-| `find_partition_base` | function | `tools/minifs_saves.py:233` | `def find_partition_base(fn)` |
-| `inode` | method | `tools/minifs_saves.py:95` | `def inode(self, i)` |
-| `is_dir` | method | `tools/minifs_saves.py:110` | `def is_dir(self, st)` |
-| `listdir` | method | `tools/minifs_saves.py:146` | `def listdir(self, ino)` |
-| `main` | function | `tools/minifs_saves.py:343` | `def main(argv)` |
-| `read_file` | method | `tools/minifs_saves.py:113` | `def read_file(self, ino)` |
-| `read_file_dir` | method | `tools/minifs_saves.py:165` | `def read_file_dir(self, ino)` |
-| `read_file_raw` | method | `tools/minifs_saves.py:173` | `def read_file_raw(self, st)` |
-| `resolve` | method | `tools/minifs_saves.py:197` | `def resolve(self, path)` |
-| `strict_name` | function | `tools/minifs_saves.py:224` | `def strict_name(nm)` |
-| `u16` | function | `tools/minifs_saves.py:53` | `def u16(d, o)` |
-| `u32` | function | `tools/minifs_saves.py:57` | `def u32(d, o)` |
-| `valid_name` | function | `tools/minifs_saves.py:216` | `def valid_name(nm)` |
-| `walk` | function | `tools/minifs_saves.py:293` | `def walk(dir_ino, rel)` |
-| `Client` | class | `tools/minios_cli.py:38` | `class Client` |
-| `__init__` | method | `tools/minios_cli.py:39` | `def __init__(self)` |
-| `close` | method | `tools/minios_cli.py:87` | `def close(self)` |
-| `main` | function | `tools/minios_cli.py:100` | `def main()` |
-| `request` | method | `tools/minios_cli.py:56` | `def request(self, method, params)` |
-| `tool` | method | `tools/minios_cli.py:77` | `def tool(self, name, params)` |
-| `QMP` | class | `tools/minios_gui.py:66` | `class QMP` |
-| `__init__` | method | `tools/minios_gui.py:67` | `def __init__(self, path)` |
-| `_recv` | method | `tools/minios_gui.py:83` | `def _recv(self)` |
-| `cmd` | method | `tools/minios_gui.py:79` | `def cmd(self, obj)` |
-| `key` | method | `tools/minios_gui.py:108` | `def key(self, qcode, up)` |
-| `main` | function | `tools/minios_gui.py:118` | `def main()` |
-| `mouse` | method | `tools/minios_gui.py:98` | `def mouse(self, dx, dy, click)` |
-| `read_serial` | function | `tools/minios_gui.py:50` | `def read_serial(master, timeout)` |
-| `screendump` | method | `tools/minios_gui.py:114` | `def screendump(self, path)` |
-| `FrameDiff` | class | `tools/minios_hyper.py:339` | `class FrameDiff` |
-| `GdbChannel` | class | `tools/minios_hyper.py:152` | `class GdbChannel` |
-| `Guest` | class | `tools/minios_hyper.py:211` | `class Guest` |
-| `HyperChecks` | class | `tools/minios_hyper.py:409` | `class HyperChecks` |
-| `HyperConfig` | class | `tools/minios_hyper.py:50` | `class HyperConfig` |
-| `QmpChannel` | class | `tools/minios_hyper.py:96` | `class QmpChannel` |
-| `RspCodec` | class | `tools/minios_hyper.py:73` | `class RspCodec` |
-| `__init__` | method | `tools/minios_hyper.py:99` | `def __init__(self, path)` |
-| `__init__` | method | `tools/minios_hyper.py:155` | `def __init__(self, port)` |
-| `__init__` | method | `tools/minios_hyper.py:214` | `def __init__(self, with_gdb)` |
-| `__init__` | method | `tools/minios_hyper.py:412` | `def __init__(self, guest)` |
-| `_cmd` | method | `tools/minios_hyper.py:168` | `def _cmd(self, payload)` |
-| `_drain` | method | `tools/minios_hyper.py:162` | `def _drain(self)` |
-| `_last_frames` | method | `tools/minios_hyper.py:476` | `def _last_frames(self)` |
-| `_reader` | method | `tools/minios_hyper.py:260` | `def _reader(self)` |
-| `_roundtrip` | method | `tools/minios_hyper.py:109` | `def _roundtrip(self, obj)` |
-| `_ser` | method | `tools/minios_hyper.py:248` | `def _ser(self)` |
-| `check` | function | `tools/minios_hyper.py:495` | `def check(ok, msg)` |
-| `close` | method | `tools/minios_hyper.py:145` | `def close(self)` |
-| `close` | method | `tools/minios_hyper.py:204` | `def close(self)` |
-| `cont` | method | `tools/minios_hyper.py:201` | `def cont(self)` |
-| `count_cursors` | method | `tools/minios_hyper.py:394` | `def count_cursors(shot_path)` |
-| `cursor_positions` | method | `tools/minios_hyper.py:356` | `def cursor_positions(shot_path)` |
-| `decode` | method | `tools/minios_hyper.py:85` | `def decode(frame)` |
-| `dump` | method | `tools/minios_hyper.py:308` | `def dump(self, name)` |
-| `encode` | method | `tools/minios_hyper.py:77` | `def encode(payload)` |
-| `gdb_chan` | method | `tools/minios_hyper.py:303` | `def gdb_chan(self)` |
-| `gfx_frames` | method | `tools/minios_hyper.py:439` | `def gfx_frames(self)` |
-| `halt` | method | `tools/minios_hyper.py:195` | `def halt(self)` |
-| `key` | method | `tools/minios_hyper.py:132` | `def key(self, qcode)` |
-| `main` | function | `tools/minios_hyper.py:591` | `def main(argv)` |
-| `mean_diff` | method | `tools/minios_hyper.py:343` | `def mean_diff(a_path, b_path)` |
-| `moved_cursors` | method | `tools/minios_hyper.py:399` | `def moved_cursors(before_path, after_path)` |
-| `pixel_oob` | method | `tools/minios_hyper.py:452` | `def pixel_oob(self)` |
-| `qmp_chan` | method | `tools/minios_hyper.py:298` | `def qmp_chan(self)` |
-| `raw` | method | `tools/minios_hyper.py:117` | `def raw(self, obj)` |
-| `read_mem` | method | `tools/minios_hyper.py:185` | `def read_mem(self, addr, length)` |
-| `regs` | method | `tools/minios_hyper.py:181` | `def regs(self)` |
-| `rel` | method | `tools/minios_hyper.py:126` | `def rel(self, dx, dy)` |
-| `repl` | function | `tools/minios_hyper.py:561` | `def repl(guest)` |
-| `run_boot` | function | `tools/minios_hyper.py:523` | `def run_boot(checks, extra_shell, interactive)` |
-| `run_selftest` | function | `tools/minios_hyper.py:491` | `def run_selftest()` |
-| `screendump` | method | `tools/minios_hyper.py:121` | `def screendump(self, path)` |
-| `send` | method | `tools/minios_hyper.py:288` | `def send(self, line, settle)` |
-| `snapshot` | method | `tools/minios_hyper.py:276` | `def snapshot(self)` |
-| `status` | method | `tools/minios_hyper.py:141` | `def status(self)` |
-| `stop` | method | `tools/minios_hyper.py:314` | `def stop(self)` |
-| `sys_trace` | method | `tools/minios_hyper.py:465` | `def sys_trace(self)` |
-| `vga_cursor` | method | `tools/minios_hyper.py:427` | `def vga_cursor(self)` |
-| `vga_idle` | method | `tools/minios_hyper.py:415` | `def vga_idle(self)` |
-| `wait_for` | method | `tools/minios_hyper.py:280` | `def wait_for(self, marker, timeout)` |
-| `Config` | class | `tools/mk_ui_font.py:23` | `class Config` |
-| `encode` | function | `tools/mk_ui_font.py:56` | `def encode(height, baseline, glyphs)` |
-| `main` | function | `tools/mk_ui_font.py:77` | `def main()` |
-| `parse_cell` | function | `tools/mk_ui_font.py:69` | `def parse_cell(text)` |
-| `rasterize` | function | `tools/mk_ui_font.py:34` | `def rasterize(face_path, size, fixed)` |
-| `build_zip` | function | `tools/mkcpyzip.py:22` | `def build_zip(lib_dir, out_zip, skip)` |
-| `main` | function | `tools/mkcpyzip.py:41` | `def main()` |
-| `MiniFS` | class | `tools/mkfs.minifs.py:56` | `class MiniFS` |
-| `__init__` | method | `tools/mkfs.minifs.py:57` | `def __init__(self, total_blocks)` |
-| `add_dir_entry` | method | `tools/mkfs.minifs.py:154` | `def add_dir_entry(self, dir_ino, name, child_ino, ftype)` |
-| `alloc_block` | method | `tools/mkfs.minifs.py:94` | `def alloc_block(self)` |
-| `alloc_inode` | method | `tools/mkfs.minifs.py:88` | `def alloc_inode(self)` |
-| `claim_name` | method | `tools/mkfs.minifs.py:192` | `def claim_name(self, parent_ino, name, is_dir)` |
-| `count_free` | function | `tools/mkfs.minifs.py:50` | `def count_free(bitmap, count)` |
-| `crc16` | function | `tools/mkfs.minifs.py:34` | `def crc16(data)` |
-| `crc32` | function | `tools/mkfs.minifs.py:42` | `def crc32(data)` |
-| `create_inode` | method | `tools/mkfs.minifs.py:113` | `def create_inode(self, mode, links)` |
-| `create_root` | method | `tools/mkfs.minifs.py:100` | `def create_root(self)` |
-| `div_round_up` | function | `tools/mkfs.minifs.py:31` | `def div_round_up(n, d)` |
-| `file_mode` | function | `tools/mkfs.minifs.py:280` | `def file_mode(data)` |
-| `inode_set_block` | method | `tools/mkfs.minifs.py:124` | `def inode_set_block(self, ino, logblk, phys)` |
-| `inode_set_size` | method | `tools/mkfs.minifs.py:120` | `def inode_set_size(self, ino, size)` |
-| `main` | function | `tools/mkfs.minifs.py:310` | `def main()` |
-| `mark_blocks_used` | method | `tools/mkfs.minifs.py:84` | `def mark_blocks_used(self, start, count)` |
-| `mark_inodes_used` | method | `tools/mkfs.minifs.py:80` | `def mark_inodes_used(self, start, count)` |
-| `pack_tree` | function | `tools/mkfs.minifs.py:340` | `def pack_tree(parent_ino, path, rel)` |
-| `roundup4` | function | `tools/mkfs.minifs.py:28` | `def roundup4(v)` |
-| `seal_inode` | method | `tools/mkfs.minifs.py:108` | `def seal_inode(self, ino)` |
-| `serialize` | method | `tools/mkfs.minifs.py:236` | `def serialize(self)` |
-| `write_dir` | method | `tools/mkfs.minifs.py:224` | `def write_dir(self, parent_ino, name)` |
-| `write_file` | method | `tools/mkfs.minifs.py:205` | `def write_file(self, parent_ino, name, data, mode)` |
-| `write_sparse` | function | `tools/mkfs.minifs.py:292` | `def write_sparse(output, image)` |
-| `main` | function | `tools/mkpak1.py:29` | `def main()` |
-| `main` | function | `tools/mkramdisk.py:74` | `def main()` |
-| `pack_name` | function | `tools/mkramdisk.py:64` | `def pack_name(path, common)` |
-| `read_fname_bytes` | function | `tools/mkramdisk.py:41` | `def read_fname_bytes(kernel_h_path)` |
-| `bytes_to_unicode` | function | `tools/mkvocab.py:18` | `def bytes_to_unicode()` |
-| `main` | function | `tools/mkvocab.py:35` | `def main(encoder_path, vocab_path)` |
-| `cleanup` | function | `tools/mutate.sh:152` | `` |
-| `find_index` | function | `tools/mutate.sh:652` | `` |
-| `record` | function | `tools/mutate.sh:646` | `` |
-| `restore_sources` | function | `tools/mutate.sh:145` | `` |
-| `usage` | function | `tools/mutate.sh:51` | `` |
-| `dump` | function | `tools/probe_compute_vga.py:104` | `def dump(name)` |
-| `main` | function | `tools/probe_compute_vga.py:22` | `def main()` |
-| `poll` | function | `tools/probe_compute_vga.py:61` | `def poll(timeout)` |
-| `qmp` | function | `tools/probe_compute_vga.py:88` | `def qmp(obj)` |
-| `rel` | function | `tools/probe_compute_vga.py:97` | `def rel(dx, dy)` |
-| `send` | function | `tools/probe_compute_vga.py:55` | `def send(line)` |
-| `grab` | function | `tools/probe_minicraft.py:85` | `def grab(pat, timeout)` |
-| `main` | function | `tools/probe_minicraft.py:34` | `def main()` |
-| `poll` | function | `tools/probe_minicraft.py:74` | `def poll(timeout)` |
-| `pos` | function | `tools/probe_minicraft.py:154` | `def pos(tag)` |
-| `qkey` | function | `tools/probe_minicraft.py:143` | `def qkey(qcode, down)` |
-| `send` | function | `tools/probe_minicraft.py:68` | `def send(line)` |
-| `connect` | function | `tools/qga_client.py:57` | `def connect(path)` |
-| `main` | function | `tools/qga_client.py:74` | `def main(argv)` |
-| `read_reply` | function | `tools/qga_client.py:41` | `def read_reply(sock, timeout)` |
-| `send_command` | function | `tools/qga_client.py:33` | `def send_command(sock, cmd, args)` |
-| `check` | function | `tools/qga_test.sh:31` | `` |
-| `cleanup` | function | `tools/qga_test.sh:25` | `` |
-| `expect_in` | function | `tools/qga_test.sh:43` | `` |
-| `QMP` | class | `tools/repro_gui.py:46` | `class QMP` |
-| `__init__` | method | `tools/repro_gui.py:47` | `def __init__(self, path)` |
-| `_recv` | method | `tools/repro_gui.py:63` | `def _recv(self)` |
-| `cmd` | method | `tools/repro_gui.py:59` | `def cmd(self, obj)` |
-| `key` | method | `tools/repro_gui.py:87` | `def key(self, qcode, down)` |
-| `main` | function | `tools/repro_gui.py:92` | `def main()` |
-| `mouse` | method | `tools/repro_gui.py:78` | `def mouse(self, dx, dy, left)` |
-| `mouse_state` | function | `tools/repro_gui.py:118` | `def mouse_state()` |
-| `read_serial` | function | `tools/repro_gui.py:30` | `def read_serial(master, timeout)` |
-| `send` | function | `tools/repro_gui.py:113` | `def send(line)` |
-| `Config` | class | `tools/sign_elf.py:31` | `class Config` |
-| `append_section` | function | `tools/sign_elf.py:257` | `def append_section(data, ehdr, desc)` |
-| `base_point` | function | `tools/sign_elf.py:99` | `def base_point()` |
-| `canonical_digest` | function | `tools/sign_elf.py:172` | `def canonical_digest(data, ehdr, phdrs)` |
-| `decode_point` | function | `tools/sign_elf.py:429` | `def decode_point(raw)` |
-| `edwards_add` | function | `tools/sign_elf.py:71` | `def edwards_add(p, q)` |
-| `encodepoint_raw` | function | `tools/sign_elf.py:66` | `def encodepoint_raw(x, y)` |
-| `fallback_verify` | function | `tools/sign_elf.py:408` | `def fallback_verify(sig, digest, pub)` |
-| `find_note_slots` | function | `tools/sign_elf.py:199` | `def find_note_slots(data, ehdr, phdrs)` |
-| `find_section_slot` | function | `tools/sign_elf.py:222` | `def find_section_slot(data, ehdr)` |
-| `key_material` | function | `tools/sign_elf.py:321` | `def key_material(key_id)` |
-| `main` | function | `tools/sign_elf.py:454` | `def main(argv)` |
-| `pad_to` | function | `tools/sign_elf.py:135` | `def pad_to(blob, alignment)` |
-| `parse_ehdr` | function | `tools/sign_elf.py:143` | `def parse_ehdr(data)` |
-| `parse_phdrs` | function | `tools/sign_elf.py:158` | `def parse_phdrs(data, ehdr)` |
-| `points_equal` | function | `tools/sign_elf.py:447` | `def points_equal(p, q)` |
-| `process` | function | `tools/sign_elf.py:341` | `def process(path, key_id, check_only)` |
-| `pub_for_key` | function | `tools/sign_elf.py:305` | `def pub_for_key(key_id)` |
-| `publickey` | function | `tools/sign_elf.py:112` | `def publickey(seed)` |
-| `scalarmult` | function | `tools/sign_elf.py:88` | `def scalarmult(p, e)` |
-| `sha512` | function | `tools/sign_elf.py:61` | `def sha512(data)` |
-| `sign_digest` | function | `tools/sign_elf.py:121` | `def sign_digest(digest, seed)` |
-| `verify_external` | function | `tools/sign_elf.py:395` | `def verify_external(sig, digest, pub)` |
-| `Config` | class | `tools/test_arm64.py:27` | `class Config` |
-| `Guest` | class | `tools/test_arm64.py:59` | `class Guest` |
-| `Suite` | class | `tools/test_arm64.py:113` | `class Suite` |
-| `__init__` | method | `tools/test_arm64.py:62` | `def __init__(self, extra)` |
-| `__init__` | method | `tools/test_arm64.py:116` | `def __init__(self)` |
-| `_read` | method | `tools/test_arm64.py:75` | `def _read(self)` |
-| `browser` | method | `tools/test_arm64.py:159` | `def browser(self, guest)` |
-| `check` | method | `tools/test_arm64.py:119` | `def check(self, ok, what, detail)` |
-| `heap_kb` | method | `tools/test_arm64.py:128` | `def heap_kb(guest)` |
-| `machine` | method | `tools/test_arm64.py:199` | `def machine(self, name, extra)` |
-| `main` | function | `tools/test_arm64.py:259` | `def main()` |
-| `processes` | method | `tools/test_arm64.py:171` | `def processes(self, guest)` |
-| `raw` | method | `tools/test_arm64.py:95` | `def raw(self, data)` |
-| `run` | method | `tools/test_arm64.py:100` | `def run(self, line)` |
-| `several` | method | `tools/test_arm64.py:133` | `def several(self, guest)` |
-| `stop` | method | `tools/test_arm64.py:106` | `def stop(self)` |
-| `text` | method | `tools/test_arm64.py:79` | `def text(self, since)` |
-| `wait_prompt` | method | `tools/test_arm64.py:83` | `def wait_prompt(self, since, timeout)` |
-| `cleanup_stale_qemu` | function | `tools/test_bdd.sh:53` | `` |
-| `expect` | function | `tools/test_bdd.sh:113` | `` |
-| `expect_count` | function | `tools/test_bdd.sh:161` | `` |
-| `expect_exited` | function | `tools/test_bdd.sh:187` | `` |
-| `expect_min` | function | `tools/test_bdd.sh:136` | `` |
-| `http_fixture_start` | function | `tools/test_bdd.sh:1903` | `` |
-| `http_fixture_stop` | function | `tools/test_bdd.sh:1910` | `` |
-| `http_server_start` | function | `tools/test_bdd.sh:1891` | `` |
-| `http_server_stop` | function | `tools/test_bdd.sh:1898` | `` |
-| `hybrid_boot` | function | `tools/test_bdd.sh:1305` | `` |
-| `net_fixture_start` | function | `tools/test_bdd.sh:1915` | `` |
-| `net_fixture_stop` | function | `tools/test_bdd.sh:1922` | `` |
-| `refute` | function | `tools/test_bdd.sh:205` | `` |
-| `scenario` | function | `tools/test_bdd.sh:66` | `` |
-| `scenario_smp` | function | `tools/test_bdd.sh:89` | `` |
-| `scenario_uefi` | function | `tools/test_bdd.sh:230` | `` |
-| `should_run` | function | `tools/test_bdd.sh:35` | `` |
-| `usb_stick_ready` | function | `tools/test_bdd.sh:781` | `` |
-| `wait_for` | function | `tools/test_bdd.sh:44` | `` |
-| `AlignConfig` | class | `tools/test_call_align.py:24` | `class AlignConfig` |
-| `find_minigcc` | function | `tools/test_call_align.py:59` | `def find_minigcc(explicit)` |
-| `main` | function | `tools/test_call_align.py:79` | `def main(argv)` |
-| `run` | function | `tools/test_call_align.py:74` | `def run(argv)` |
-| `Guest` | class | `tools/test_gui_fashion.py:45` | `class Guest` |
-| `__init__` | method | `tools/test_gui_fashion.py:46` | `def __init__(self)` |
-| `_qmp` | method | `tools/test_gui_fashion.py:141` | `def _qmp(self, obj)` |
-| `_reader` | method | `tools/test_gui_fashion.py:82` | `def _reader(self)` |
-| `_ser` | method | `tools/test_gui_fashion.py:70` | `def _ser(self)` |
-| `count_arrows` | function | `tools/test_gui_fashion.py:206` | `def count_arrows(shot_path)` |
-| `dump` | method | `tools/test_gui_fashion.py:168` | `def dump(self, name)` |
-| `key` | method | `tools/test_gui_fashion.py:149` | `def key(self, qcode, down, up)` |
-| `main` | function | `tools/test_gui_fashion.py:239` | `def main()` |
-| `meandiff` | function | `tools/test_gui_fashion.py:190` | `def meandiff(a_path, b_path)` |
-| `note` | function | `tools/test_gui_fashion.py:39` | `def note(ok, msg)` |
-| `qmp_cmd` | method | `tools/test_gui_fashion.py:128` | `def qmp_cmd(self, obj)` |
-| `rel` | method | `tools/test_gui_fashion.py:161` | `def rel(self, dx, dy)` |
-| `send` | method | `tools/test_gui_fashion.py:118` | `def send(self, line, settle)` |
-| `snapshot` | method | `tools/test_gui_fashion.py:98` | `def snapshot(self)` |
-| `stop` | method | `tools/test_gui_fashion.py:175` | `def stop(self)` |
-| `wait_for` | method | `tools/test_gui_fashion.py:110` | `def wait_for(self, marker, timeout)` |
-| `wait_prompt` | method | `tools/test_gui_fashion.py:102` | `def wait_prompt(self, timeout)` |
-| `Config` | class | `tools/test_gui_freedom.py:46` | `class Config` |
-| `Guest` | class | `tools/test_gui_freedom.py:103` | `class Guest` |
-| `__init__` | method | `tools/test_gui_freedom.py:106` | `def __init__(self, work)` |
-| `_connect` | method | `tools/test_gui_freedom.py:130` | `def _connect(self, path)` |
-| `_qmp` | method | `tools/test_gui_freedom.py:186` | `def _qmp(self, obj)` |
-| `_reader` | method | `tools/test_gui_freedom.py:144` | `def _reader(self)` |
-| `_serial` | method | `tools/test_gui_freedom.py:139` | `def _serial(self)` |
-| `around` | function | `tools/test_gui_freedom.py:281` | `def around(point)` |
-| `button` | method | `tools/test_gui_freedom.py:213` | `def button(self, down)` |
-| `changed_pixels` | function | `tools/test_gui_freedom.py:271` | `def changed_pixels(a_path, b_path, box)` |
-| `chord` | method | `tools/test_gui_freedom.py:205` | `def chord(self, mod, qcode)` |
-| `content_origin` | function | `tools/test_gui_freedom.py:262` | `def content_origin(listing)` |
-| `dump` | method | `tools/test_gui_freedom.py:229` | `def dump(self, name)` |
-| `fb_move` | function | `tools/test_gui_freedom.py:354` | `def fb_move(g, pos, target)` |
-| `foreground_phase` | function | `tools/test_gui_freedom.py:298` | `def foreground_phase(g)` |
-| `keys` | method | `tools/test_gui_freedom.py:194` | `def keys(self, events)` |
-| `main` | function | `tools/test_gui_freedom.py:361` | `def main()` |
-| `move_to` | function | `tools/test_gui_freedom.py:348` | `def move_to(g, frame_size, target)` |
-| `note` | function | `tools/test_gui_freedom.py:96` | `def note(ok, msg)` |
-| `qmp_cmd` | method | `tools/test_gui_freedom.py:179` | `def qmp_cmd(self, obj)` |
-| `region_diff` | function | `tools/test_gui_freedom.py:254` | `def region_diff(a_path, b_path, box)` |
-| `rel` | method | `tools/test_gui_freedom.py:208` | `def rel(self, dx, dy)` |
-| `resolve` | function | `tools/test_gui_freedom.py:336` | `def resolve(width, x, edge)` |
-| `screen_box` | function | `tools/test_gui_freedom.py:341` | `def screen_box(origin, width, box)` |
-| `send` | method | `tools/test_gui_freedom.py:168` | `def send(self, line, settle)` |
-| `snapshot` | method | `tools/test_gui_freedom.py:155` | `def snapshot(self)` |
-| `stop` | method | `tools/test_gui_freedom.py:235` | `def stop(self)` |
-| `surface_size` | function | `tools/test_gui_freedom.py:330` | `def surface_size(text)` |
-| `tap` | method | `tools/test_gui_freedom.py:202` | `def tap(self, qcode)` |
-| `wait_for` | method | `tools/test_gui_freedom.py:159` | `def wait_for(self, text, timeout, since)` |
-| `walk` | function | `tools/test_gui_freedom.py:287` | `def walk(g, delta)` |
-| `wheel` | method | `tools/test_gui_freedom.py:219` | `def wheel(self, up)` |
-| `Config` | class | `tools/test_gui_gfxview.py:39` | `class Config` |
-| `dark_share` | function | `tools/test_gui_gfxview.py:85` | `def dark_share(img, box)` |
-| `gfx_row` | function | `tools/test_gui_gfxview.py:73` | `def gfx_row(g)` |
-| `last_line` | function | `tools/test_gui_gfxview.py:63` | `def last_line(g, prefix)` |
-| `main` | function | `tools/test_gui_gfxview.py:110` | `def main()` |
-| `note` | function | `tools/test_gui_gfxview.py:56` | `def note(ok, msg)` |
-| `wait_frames` | function | `tools/test_gui_gfxview.py:95` | `def wait_frames(g, want)` |
-| `Guest` | class | `tools/test_gui_icon_cwd.py:42` | `class Guest` |
-| `__init__` | method | `tools/test_gui_icon_cwd.py:43` | `def __init__(self)` |
-| `_qmp` | method | `tools/test_gui_icon_cwd.py:130` | `def _qmp(self, obj)` |
-| `_reader` | method | `tools/test_gui_icon_cwd.py:79` | `def _reader(self)` |
-| `_ser` | method | `tools/test_gui_icon_cwd.py:67` | `def _ser(self)` |
-| `click` | method | `tools/test_gui_icon_cwd.py:145` | `def click(self)` |
-| `dump` | method | `tools/test_gui_icon_cwd.py:155` | `def dump(self, name)` |
-| `find_icon` | function | `tools/test_gui_icon_cwd.py:180` | `def find_icon(shot_path, icon_path)` |
-| `main` | function | `tools/test_gui_icon_cwd.py:228` | `def main()` |
-| `note` | function | `tools/test_gui_icon_cwd.py:36` | `def note(ok, msg)` |
-| `qmp_cmd` | method | `tools/test_gui_icon_cwd.py:117` | `def qmp_cmd(self, obj)` |
-| `rel` | method | `tools/test_gui_icon_cwd.py:138` | `def rel(self, dx, dy)` |
-| `send` | method | `tools/test_gui_icon_cwd.py:107` | `def send(self, line, settle)` |
-| `snapshot` | method | `tools/test_gui_icon_cwd.py:95` | `def snapshot(self)` |
-| `stop` | method | `tools/test_gui_icon_cwd.py:162` | `def stop(self)` |
-| `wait_prompt` | method | `tools/test_gui_icon_cwd.py:99` | `def wait_prompt(self, timeout)` |
-| `walk` | function | `tools/test_gui_icon_cwd.py:213` | `def walk(g, tx, ty, fw, fh)` |
-| `main` | function | `tools/test_gui_menu.py:20` | `def main()` |
-| `Config` | class | `tools/test_gui_pointer.py:22` | `class Config` |
-| `Pointer` | class | `tools/test_gui_pointer.py:38` | `class Pointer` |
-| `__init__` | method | `tools/test_gui_pointer.py:41` | `def __init__(self, guest)` |
-| `button` | method | `tools/test_gui_pointer.py:44` | `def button(self, name, down)` |
-| `changes` | method | `tools/test_gui_pointer.py:64` | `def changes(self, area, action)` |
-| `check` | function | `tools/test_gui_pointer.py:74` | `def check(pointer)` |
-| `click` | method | `tools/test_gui_pointer.py:49` | `def click(self, name)` |
-| `main` | function | `tools/test_gui_pointer.py:98` | `def main()` |
-| `turn` | method | `tools/test_gui_pointer.py:56` | `def turn(self, name, notches)` |
-| `Config` | class | `tools/test_gui_term.py:24` | `class Config` |
-| `full_lines` | function | `tools/test_gui_term.py:40` | `def full_lines(frame)` |
-| `main` | function | `tools/test_gui_term.py:54` | `def main()` |
-| `Guest` | class | `tools/test_gui_wm.py:46` | `class Guest` |
-| `__init__` | method | `tools/test_gui_wm.py:47` | `def __init__(self)` |
-| `_qmp` | method | `tools/test_gui_wm.py:143` | `def _qmp(self, obj)` |
-| `_reader` | method | `tools/test_gui_wm.py:87` | `def _reader(self)` |
-| `_ser` | method | `tools/test_gui_wm.py:75` | `def _ser(self)` |
-| `btn` | method | `tools/test_gui_wm.py:170` | `def btn(self, down)` |
-| `dump` | method | `tools/test_gui_wm.py:176` | `def dump(self, name)` |
-| `key` | method | `tools/test_gui_wm.py:151` | `def key(self, qcode, down, up)` |
-| `main` | function | `tools/test_gui_wm.py:214` | `def main()` |
-| `meandiff` | function | `tools/test_gui_wm.py:204` | `def meandiff(a_path, b_path)` |
-| `note` | function | `tools/test_gui_wm.py:40` | `def note(ok, msg)` |
-| `qmp_cmd` | method | `tools/test_gui_wm.py:130` | `def qmp_cmd(self, obj)` |
-| `rel` | method | `tools/test_gui_wm.py:163` | `def rel(self, dx, dy)` |
-| `send` | method | `tools/test_gui_wm.py:115` | `def send(self, line, settle)` |
-| `snapshot` | method | `tools/test_gui_wm.py:103` | `def snapshot(self)` |
-| `stop` | method | `tools/test_gui_wm.py:183` | `def stop(self)` |
-| `wait_prompt` | method | `tools/test_gui_wm.py:107` | `def wait_prompt(self, timeout)` |
-| `main` | function | `tools/test_gui_zoom.py:22` | `def main()` |
-| `Handler` | class | `tools/test_http_server.py:21` | `class Handler(BaseHTTPRequestHandler)` |
-| `do_GET` | method | `tools/test_http_server.py:24` | `def do_GET(self)` |
-| `log_message` | method | `tools/test_http_server.py:114` | `def log_message(self, fmt)` |
-| `LispConfig` | class | `tools/test_lisp.py:28` | `class LispConfig` |
-| `LispTest` | class | `tools/test_lisp.py:37` | `class LispTest` |
-| `__init__` | method | `tools/test_lisp.py:40` | `def __init__(self, binary, suite)` |
-| `build_binary` | function | `tools/test_lisp.py:308` | `def build_binary(source, output)` |
-| `check` | method | `tools/test_lisp.py:47` | `def check(self, name, actual, expected)` |
-| `check_cli` | method | `tools/test_lisp.py:142` | `def check_cli(self)` |
-| `check_error` | method | `tools/test_lisp.py:70` | `def check_error(self, name, code, fragment)` |
-| `check_eval` | method | `tools/test_lisp.py:65` | `def check_eval(self, name, code, stdout)` |
-| `check_exit_code` | method | `tools/test_lisp.py:135` | `def check_exit_code(self)` |
-| `check_file_roundtrip` | method | `tools/test_lisp.py:121` | `def check_file_roundtrip(self)` |
-| `check_minigcc_subset` | method | `tools/test_lisp.py:177` | `def check_minigcc_subset(self)` |
-| `check_suite_language_only` | method | `tools/test_lisp.py:159` | `def check_suite_language_only(self)` |
-| `main` | function | `tools/test_lisp.py:321` | `def main()` |
-| `report` | method | `tools/test_lisp.py:300` | `def report(self)` |
-| `run_all` | method | `tools/test_lisp.py:76` | `def run_all(self)` |
-| `run_expr` | method | `tools/test_lisp.py:58` | `def run_expr(self, code)` |
-| `Config` | class | `tools/test_net_cards.py:27` | `class Config` |
-| `Guest` | class | `tools/test_net_cards.py:82` | `class Guest` |
-| `Handler` | class | `tools/test_net_cards.py:53` | `class Handler(BaseHTTPRequestHandler)` |
-| `__init__` | method | `tools/test_net_cards.py:85` | `def __init__(self, card, plugged)` |
-| `check_card` | function | `tools/test_net_cards.py:145` | `def check_card(card, port, data)` |
-| `check_unplugged` | function | `tools/test_net_cards.py:164` | `def check_unplugged()` |
-| `do_GET` | method | `tools/test_net_cards.py:56` | `def do_GET(self)` |
-| `log_message` | method | `tools/test_net_cards.py:62` | `def log_message(self, format)` |
-| `main` | function | `tools/test_net_cards.py:174` | `def main()` |
-| `payload` | function | `tools/test_net_cards.py:46` | `def payload()` |
-| `run` | method | `tools/test_net_cards.py:129` | `def run(self, line, seconds)` |
-| `script` | function | `tools/test_net_cards.py:70` | `def script(port)` |
-| `serve` | function | `tools/test_net_cards.py:51` | `def serve(data)` |
-| `start` | method | `tools/test_net_cards.py:99` | `def start(self, path, plugged)` |
-| `stop` | method | `tools/test_net_cards.py:137` | `def stop(self)` |
-| `text` | method | `tools/test_net_cards.py:115` | `def text(self)` |
-| `wait` | method | `tools/test_net_cards.py:120` | `def wait(self, prompts, seconds)` |
-| `Config` | class | `tools/test_net_fixture.py:26` | `class Config` |
-| `echo_stream` | function | `tools/test_net_fixture.py:43` | `def echo_stream(conn)` |
-| `main` | function | `tools/test_net_fixture.py:64` | `def main()` |
-| `serve_tcp` | function | `tools/test_net_fixture.py:53` | `def serve_tcp(port)` |
-| `serve_udp` | function | `tools/test_net_fixture.py:34` | `def serve_udp(port)` |
-| `Config` | class | `tools/test_readme_shot.py:43` | `class Config` |
-| `check_frame` | function | `tools/test_readme_shot.py:84` | `def check_frame(img)` |
-| `count_pixels` | function | `tools/test_readme_shot.py:79` | `def count_pixels(img, box, predicate)` |
-| `crop_box` | function | `tools/test_readme_shot.py:66` | `def crop_box(size, fractions)` |
-| `main` | function | `tools/test_readme_shot.py:140` | `def main(argv)` |
-| `pixels` | function | `tools/test_readme_shot.py:73` | `def pixels(img)` |
-| `stage_scene` | function | `tools/test_readme_shot.py:131` | `def stage_scene(guest)` |
-| `write_atomic` | function | `tools/test_readme_shot.py:115` | `def write_atomic(img, path)` |
-| `fail_msg` | function | `tools/test_sb16.sh:45` | `` |
-| `Server` | class | `tools/tls_test.py:247` | `class Server(Thread)` |
-| `__init__` | method | `tools/tls_test.py:248` | `def __init__(self, cert, key, tls13_ok)` |
-| `c_bytes` | function | `tools/tls_test.py:189` | `def c_bytes(data, name)` |
-| `check` | function | `tools/tls_test.py:36` | `def check(cmd)` |
-| `der_bytes` | function | `tools/tls_test.py:160` | `def der_bytes(pem_path)` |
-| `ec_pub` | function | `tools/tls_test.py:178` | `def ec_pub(key_path)` |
-| `expect` | function | `tools/tls_test.py:312` | `def expect(bin_path, args, want_zero, marker)` |
-| `gen_certs` | function | `tools/tls_test.py:43` | `def gen_certs()` |
-| `gen_header` | function | `tools/tls_test.py:197` | `def gen_header(p)` |
-| `main` | function | `tools/tls_test.py:325` | `def main()` |
-| `rsa_params` | function | `tools/tls_test.py:168` | `def rsa_params(key_path)` |
-| `run` | function | `tools/tls_test.py:32` | `def run(cmd)` |
-| `run` | method | `tools/tls_test.py:254` | `def run(self)` |
-| `serve` | function | `tools/tls_test.py:286` | `def serve(cert, key)` |
-| `serve_openssl` | function | `tools/tls_test.py:294` | `def serve_openssl(cert, key, chain)` |
-| `server_cert` | function | `tools/tls_test.py:67` | `def server_cert(name, algo, curve, ca_name, ca_algo, curve_ca, extra, subj)` |
-| `GitError` | class | `tools/update_sources.py:232` | `class GitError(RuntimeError)` |
-| `GitResult` | class | `tools/update_sources.py:203` | `class GitResult` |
-| `Outcome` | class | `tools/update_sources.py:216` | `class Outcome` |
-| `Repo` | class | `tools/update_sources.py:96` | `class Repo` |
-| `abort_reconcile` | function | `tools/update_sources.py:351` | `def abort_reconcile(git, path, strategy)` |
-| `ahead_behind` | function | `tools/update_sources.py:325` | `def ahead_behind(git, path, branch)` |
-| `changed` | method | `tools/update_sources.py:228` | `def changed(self)` |
-| `conflicted_files` | function | `tools/update_sources.py:359` | `def conflicted_files(git, path)` |
-| `current_branch` | function | `tools/update_sources.py:271` | `def current_branch(git, path)` |
-| `deepen_upstream` | function | `tools/update_sources.py:306` | `def deepen_upstream(git, path, branch, commits)` |
-| `fast_forward` | function | `tools/update_sources.py:339` | `def fast_forward(git, path, target)` |
-| `fetch_upstream` | function | `tools/update_sources.py:294` | `def fetch_upstream(git, path, branch, shallow_depth)` |
-| `git_out` | function | `tools/update_sources.py:253` | `def git_out(git, cwd)` |
-| `handle_pinned` | function | `tools/update_sources.py:446` | `def handle_pinned(git, repo, path, dry_run, fetch_enabled)` |
-| `handle_repo` | function | `tools/update_sources.py:493` | `def handle_repo(git, repo, directory, dry_run, fetch_enabled, strategy)` |
-| `handle_tracked` | function | `tools/update_sources.py:375` | `def handle_tracked(git, repo, path, dry_run, fetch_enabled, strategy)` |
-| `head_sha` | function | `tools/update_sources.py:261` | `def head_sha(git, path)` |
-| `is_dirty` | function | `tools/update_sources.py:276` | `def is_dirty(git, path)` |
-| `is_shallow` | function | `tools/update_sources.py:281` | `def is_shallow(git, path)` |
-| `main` | function | `tools/update_sources.py:634` | `def main(argv)` |
-| `ok` | method | `tools/update_sources.py:211` | `def ok(self)` |
-| `parse_overrides` | function | `tools/update_sources.py:614` | `def parse_overrides(pairs)` |
-| `print_outcome` | function | `tools/update_sources.py:594` | `def print_outcome(outcome)` |
-| `print_status` | function | `tools/update_sources.py:572` | `def print_status(git, selected, directories)` |
-| `reconcile` | function | `tools/update_sources.py:344` | `def reconcile(git, path, target, strategy)` |
-| `resolve_path` | function | `tools/update_sources.py:286` | `def resolve_path(directory)` |
-| `rollback` | function | `tools/update_sources.py:535` | `def rollback(git, snapshot_path, directories)` |
-| `run_git` | function | `tools/update_sources.py:236` | `def run_git(git, cwd)` |
-| `select_repos` | function | `tools/update_sources.py:599` | `def select_repos(names)` |
-| `short_sha` | function | `tools/update_sources.py:266` | `def short_sha(sha)` |
-| `update_submodules` | function | `tools/update_sources.py:365` | `def update_submodules(git, path, submodules)` |
-| `upstream_target` | function | `tools/update_sources.py:316` | `def upstream_target(git, path, branch)` |
-| `write_snapshot` | function | `tools/update_sources.py:513` | `def write_snapshot(path, outcomes)` |
-| `die` | function | `tools/wl_scoped.sh:9` | `` |
-| `mut` | function | `tools/wl_scoped.sh:77` | `` |
-| `mutm` | function | `tools/wl_scoped.sh:84` | `` |
-| `say` | function | `tools/wl_scoped.sh:8` | `` |
-| `WmLayoutSync` | class | `tools/wm_layout_sync.py:46` | `class WmLayoutSync` |
-| `WmLayoutSyncConfig` | class | `tools/wm_layout_sync.py:17` | `class WmLayoutSyncConfig` |
-| `WmLayoutSyncResult` | class | `tools/wm_layout_sync.py:36` | `class WmLayoutSyncResult` |
-| `__init__` | method | `tools/wm_layout_sync.py:20` | `def __init__(self, root)` |
-| `__init__` | method | `tools/wm_layout_sync.py:39` | `def __init__(self, modes, symbols, checks)` |
-| `__init__` | method | `tools/wm_layout_sync.py:49` | `def __init__(self, config)` |
-| `_count_layout_checks` | method | `tools/wm_layout_sync.py:133` | `def _count_layout_checks(self, tests_text)` |
-| `_extract_modes` | method | `tools/wm_layout_sync.py:116` | `def _extract_modes(self, header_text)` |
-| `_extract_symbols` | method | `tools/wm_layout_sync.py:125` | `def _extract_symbols(self, header_text)` |
-| `_read_text` | method | `tools/wm_layout_sync.py:110` | `def _read_text(self, path)` |
-| `_require_modes` | method | `tools/wm_layout_sync.py:138` | `def _require_modes(self, modes)` |
-| `_require_symbols` | method | `tools/wm_layout_sync.py:144` | `def _require_symbols(self, symbols)` |
-| `discover` | method | `tools/wm_layout_sync.py:53` | `def discover(self)` |
-| `main` | function | `tools/wm_layout_sync.py:159` | `def main(argv)` |
-| `parse_args` | function | `tools/wm_layout_sync.py:151` | `def parse_args(argv)` |
-| `render` | method | `tools/wm_layout_sync.py:66` | `def render(self, result)` |
-| `synchronize` | method | `tools/wm_layout_sync.py:101` | `def synchronize(self, write)` |
-| `die` | function | `tools/wm_scoped.sh:9` | `` |
-| `say` | function | `tools/wm_scoped.sh:8` | `` |
-| `vma_alloc_node` | function | `vma.c:113` | `static vma_node_t *vma_alloc_node(void)` |
-| `vma_ctx_bind` | function | `vma.c:52` | `void vma_ctx_bind(vma_ctx_t *c)` |
-| `vma_ctx_init` | function | `vma.c:37` | `void vma_ctx_init(vma_ctx_t *c, vma_node_t *pool)` |
-| `vma_ctx_save` | function | `vma.c:64` | `void vma_ctx_save(vma_ctx_t *c)` |
-| `vma_delete_fixup` | function | `vma.c:264` | `static void vma_delete_fixup(vma_node_t **root, vma_node_t *x)` |
-| `vma_insert_fixup` | function | `vma.c:148` | `static void vma_insert_fixup(vma_node_t **root, vma_node_t *z)` |
-| `vma_node_in_tree` | function | `vma.c:215` | `static int vma_node_in_tree(vma_node_t *root, vma_node_t *n)` |
-| `vma_rotate_left` | function | `vma.c:124` | `static void vma_rotate_left(vma_node_t **root, vma_node_t *x)` |
-| `vma_rotate_right` | function | `vma.c:136` | `static void vma_rotate_right(vma_node_t **root, vma_node_t *x)` |
-| `vma_transplant` | function | `vma.c:252` | `static void vma_transplant(vma_node_t **root, vma_node_t *u, vma_node_t *v)` |
-| `vma_tree_delete` | function | `vma.c:319` | `int vma_tree_delete(vma_node_t **root, unsigned long base)` |
-| `vma_tree_find` | function | `vma.c:220` | `vma_node_t *vma_tree_find(vma_node_t *root, unsigned long base)` |
-| `vma_tree_find_containing` | function | `vma.c:238` | `vma_node_t *vma_tree_find_containing(vma_node_t *root, unsigned long va)` |
-| `vma_tree_init` | function | `vma.c:98` | `void vma_tree_init(void)` |
-| `vma_tree_insert` | function | `vma.c:187` | `vma_node_t *vma_tree_insert(vma_node_t **root, unsigned long base, unsigned long len)` |
-| `vma_tree_minimum` | function | `vma.c:259` | `static vma_node_t *vma_tree_minimum(vma_node_t *x)` |
-| `vma_view_load` | function | `vma.c:86` | `void vma_view_load(const vma_view_t *v)` |
-| `vma_view_save` | function | `vma.c:74` | `void vma_view_save(vma_view_t *v)` |
+| `vedit_lang_name` | function | `progs/vedit/vedit.c:464` | `static const char *vedit_lang_name(int lang)` |
+| `vedit_lang_of` | function | `progs/vedit/vedit.c:443` | `static int vedit_lang_of(const char *fname)` |
+| `vedit_link_fmt` | function | `progs/vedit/vedit.c:2296` | `static int vedit_link_fmt(const char *s)` |
+| `vedit_list_buffers` | function | `progs/vedit/vedit.c:2954` | `static void vedit_list_buffers(void)` |
+| `vedit_load` | function | `progs/vedit/vedit.c:2040` | `static int vedit_load(void)` |
+| `vedit_magic_atom` | function | `progs/vedit/vedit.c:1051` | `static int vedit_magic_atom(const char *pat, int c, int *atom_len)` |
+| `vedit_magic_class` | function | `progs/vedit/vedit.c:1029` | `static int vedit_magic_class(int c, const char *cls)` |
+| `vedit_magic_here` | function | `progs/vedit/vedit.c:1074` | `static int vedit_magic_here(const char *text, const char *pat, int *mlen)` |
+| `vedit_magic_match` | function | `progs/vedit/vedit.c:1135` | `static int vedit_magic_match(const char *text, const char *pat, int *mlen)` |
+| `vedit_match_at` | function | `progs/vedit/vedit.c:1611` | `static int vedit_match_at(int row, int col, const char *needle, int magic,                       ...` |
+| `vedit_msg` | macro | `progs/vedit/vedit.c:289` | `#define vedit_msg` |
+| `vedit_next_buffer` | function | `progs/vedit/vedit.c:1192` | `static int vedit_next_buffer(void)` |
+| `vedit_next_error` | function | `progs/vedit/vedit.c:3633` | `static void vedit_next_error(void)` |
+| `vedit_next_pane` | function | `progs/vedit/vedit.c:2830` | `static void vedit_next_pane(void)` |
+| `vedit_open_in_buffer` | function | `progs/vedit/vedit.c:2111` | `static int vedit_open_in_buffer(const char *fname, int ro)` |
+| `vedit_pane_load` | function | `progs/vedit/vedit.c:2790` | `static void vedit_pane_load(int p)` |
+| `vedit_pane_save` | function | `progs/vedit/vedit.c:2774` | `static void vedit_pane_save(int p)` |
+| `vedit_parse_key` | function | `progs/vedit/vedit.c:2878` | `static int vedit_parse_key(const char *s)` |
+| `vedit_parse_keyword` | function | `progs/vedit/vedit.c:426` | `static int vedit_parse_keyword(const char *t, int len, int i,                                cons...` |
+| `vedit_parse_number` | function | `progs/vedit/vedit.c:411` | `static int vedit_parse_number(const char *t, int len, int i, int allow_quote)` |
+| `vedit_pool` | macro | `progs/vedit/vedit.c:278` | `#define vedit_pool` |
+| `vedit_print_log` | function | `progs/vedit/vedit.c:2309` | `static void vedit_print_log(const char *path)` |
+| `vedit_prompt_find` | function | `progs/vedit/vedit.c:3784` | `static void vedit_prompt_find(void)` |
+| `vedit_prompt_isearch` | function | `progs/vedit/vedit.c:3788` | `static void vedit_prompt_isearch(int dir)` |
+| `vedit_prompt_key` | function | `progs/vedit/vedit.c:4237` | `static void vedit_prompt_key(int key)` |
+| `vedit_prompt_open` | function | `progs/vedit/vedit.c:3773` | `static void vedit_prompt_open(const char *label, int mode)` |
+| `vedit_prompt_saveas` | function | `progs/vedit/vedit.c:3849` | `static void vedit_prompt_saveas(void)` |
+| `vedit_qrep_answer` | function | `progs/vedit/vedit.c:3810` | `static void vedit_qrep_answer(int key)` |
+| `vedit_qrep_next` | function | `progs/vedit/vedit.c:3798` | `static void vedit_qrep_next(int r, int c)` |
+| `vedit_read_key_poll` | function | `progs/vedit/vedit.c:3681` | `static int vedit_read_key_poll(void)` |
+| `vedit_region` | function | `progs/vedit/vedit.c:1233` | `static int vedit_region(int *y0, int *x0, int *y1, int *x1)` |
+| `vedit_region_to_clip` | function | `progs/vedit/vedit.c:3372` | `static int vedit_region_to_clip(void)` |
+| `vedit_replace_all` | function | `progs/vedit/vedit.c:1750` | `static int vedit_replace_all(const char *old_s, const char *new_s,                              i...` |
+| `vedit_replace_at` | function | `progs/vedit/vedit.c:1730` | `static int vedit_replace_at(int row, int col, const char *old_s,                             cons...` |
+| `vedit_row_ptr` | function | `progs/vedit/vedit.c:754` | `static char *vedit_row_ptr(int idx)` |
+| `vedit_run_kind` | function | `progs/vedit/vedit.c:2379` | `static int vedit_run_kind(const char *fname)` |
+| `vedit_run_rc` | function | `progs/vedit/vedit.c:3203` | `static void vedit_run_rc(const char *path)` |
+| `vedit_save` | function | `progs/vedit/vedit.c:1977` | `static int vedit_save(void)` |
+| `vedit_scan_line` | function | `progs/vedit/vedit.c:474` | `static int vedit_scan_line(const char *t, int len, int st)` |
+| `vedit_search_fwd` | function | `progs/vedit/vedit.c:1648` | `static int vedit_search_fwd(int row, int col, const char *needle, int magic,                     ...` |
+| `vedit_search_rev` | function | `progs/vedit/vedit.c:1680` | `static int vedit_search_rev(int row, int col, const char *needle, int magic)` |
+| `vedit_sel_clear` | function | `progs/vedit/vedit.c:3281` | `static void vedit_sel_clear(void)` |
+| `vedit_sel_copy` | function | `progs/vedit/vedit.c:3299` | `static int vedit_sel_copy(void)` |
+| `vedit_sel_norm` | function | `progs/vedit/vedit.c:3286` | `static void vedit_sel_norm(void)` |
+| `vedit_selftest` | function | `progs/vedit/vedit.c:4752` | `static int vedit_selftest(void)` |
+| `vedit_selftest_build` | function | `progs/vedit/vedit.c:2521` | `static int vedit_selftest_build(void)` |
+| `vedit_selftest_leak` | function | `progs/vedit/vedit.c:2714` | `static int vedit_selftest_leak(void)` |
+| `vedit_set_mark` | function | `progs/vedit/vedit.c:1225` | `static void vedit_set_mark(void)` |
+| `vedit_set_msg` | function | `progs/vedit/vedit.c:346` | `static void vedit_set_msg(const char *s)` |
+| `vedit_set_title` | function | `progs/vedit/vedit.c:47` | `static long vedit_set_title(const char *t)` |
+| `vedit_sh_split` | function | `progs/vedit/vedit.c:3417` | `static int vedit_sh_split(const char *line, char *buf, const char **argv)` |
+| `vedit_shell_command` | function | `progs/vedit/vedit.c:3437` | `static void vedit_shell_command(const char *line)` |
+| `vedit_sign_elf` | function | `progs/vedit/vedit.c:2355` | `static void vedit_sign_elf(const char *out)` |
+| `vedit_spawn` | function | `progs/vedit/vedit.c:54` | `static long vedit_spawn(const char *path, const char *redir, int argc,                         co...` |
+| `vedit_spawn_visible` | function | `progs/vedit/vedit.c:2326` | `static long vedit_spawn_visible(const char *tool, const char *redir, int argc,                   ...` |
+| `vedit_split` | function | `progs/vedit/vedit.c:901` | `static void vedit_split(void)` |
+| `vedit_split_set` | function | `progs/vedit/vedit.c:2811` | `static void vedit_split_set(int on)` |
+| `vedit_state_at` | function | `progs/vedit/vedit.c:745` | `static int vedit_state_at(int row)` |
+| `vedit_str_case` | function | `progs/vedit/vedit.c:990` | `static void vedit_str_case(char *s, int mode)` |
+| `vedit_str_transpose` | function | `progs/vedit/vedit.c:1017` | `static void vedit_str_transpose(char *s, int len, int pos)` |
+| `vedit_sync_title` | function | `progs/vedit/vedit.c:4651` | `static void vedit_sync_title(void)` |
+| `vedit_tab` | function | `progs/vedit/vedit.c:954` | `static void vedit_tab(void)` |
+| `vedit_time_ms` | function | `progs/vedit/vedit.c:79` | `static unsigned long vedit_time_ms(void)` |
+| `vedit_top` | macro | `progs/vedit/vedit.c:283` | `#define vedit_top` |
+| `vedit_transpose` | function | `progs/vedit/vedit.c:1479` | `static int vedit_transpose(void)` |
+| `vedit_trunc` | macro | `progs/vedit/vedit.c:286` | `#define vedit_trunc` |
+| `vedit_used` | macro | `progs/vedit/vedit.c:279` | `#define vedit_used` |
+| `vedit_vga` | function | `progs/vedit/vedit.c:62` | `static long vedit_vga(int on)` |
+| `vedit_word_move` | function | `progs/vedit/vedit.c:1405` | `static int vedit_word_move(int dir)` |
+| `vedit_write_region` | function | `progs/vedit/vedit.c:3466` | `static int vedit_write_region(const char *path, int *y0o, int *x0o, int *y1o,                    ...` |
+| `vedit_yank` | function | `progs/vedit/vedit.c:1372` | `static int vedit_yank(void)` |
+| `WL_CLIENT_H` | macro | `progs/wl/wl_client.h:14` | `#define WL_CLIENT_H` |
+| `WL_CLIENT_MSGS` | macro | `progs/wl/wl_client.h:18` | `#define WL_CLIENT_MSGS` |
+| `wl_client_attach` | function | `progs/wl/wl_client.h:75` | `static inline int wl_client_attach(const char *box, unsigned int seq0,         const unsigned cha...` |
+| `wl_client_emit_file` | function | `progs/wl/wl_client.h:21` | `static inline int wl_client_emit_file(const char *box, unsigned int seq,         const unsigned c...` |
+| `wl_client_raw_file` | function | `progs/wl/wl_client.h:48` | `static inline int wl_client_raw_file(const char *box,         const unsigned char *px, int w, int h)` |
+| `WL_MBOX_BOX_MAX` | macro | `progs/wl/wl_mbox.h:23` | `#define WL_MBOX_BOX_MAX` |
+| `WL_MBOX_DIR` | macro | `progs/wl/wl_mbox.h:19` | `#define WL_MBOX_DIR` |
+| `WL_MBOX_EV_SUFFIX` | macro | `progs/wl/wl_mbox.h:22` | `#define WL_MBOX_EV_SUFFIX` |
+| `WL_MBOX_FRAME_HEAD` | macro | `progs/wl/wl_mbox.h:26` | `#define WL_MBOX_FRAME_HEAD` |
+| `WL_MBOX_H` | macro | `progs/wl/wl_mbox.h:15` | `#define WL_MBOX_H` |
+| `WL_MBOX_MAGIC` | macro | `progs/wl/wl_mbox.h:25` | `#define WL_MBOX_MAGIC` |
+| `WL_MBOX_NAME_MAX` | macro | `progs/wl/wl_mbox.h:24` | `#define WL_MBOX_NAME_MAX` |
+| `WL_MBOX_POLL_MAX` | macro | `progs/wl/wl_mbox.h:27` | `#define WL_MBOX_POLL_MAX` |
+| `WL_MBOX_RAW_SUFFIX` | macro | `progs/wl/wl_mbox.h:21` | `#define WL_MBOX_RAW_SUFFIX` |
+| `WL_MBOX_SEQ_HEX` | macro | `progs/wl/wl_mbox.h:28` | `#define WL_MBOX_SEQ_HEX` |
+| `WL_MBOX_SUFFIX` | macro | `progs/wl/wl_mbox.h:20` | `#define WL_MBOX_SUFFIX` |
+| `wl_client_box` | function | `progs/wl/wl_mbox.h:257` | `static inline int wl_client_box(const char *prog, long pid, char *dst,         int cap)` |
+| `wl_mbox_assign` | function | `progs/wl/wl_mbox.h:358` | `static inline int wl_mbox_assign(wl_mbox_box_t *boxes, const char *box)` |
+| `wl_mbox_box_ok` | function | `progs/wl/wl_mbox.h:51` | `static inline int wl_mbox_box_ok(const char *box)` |
+| `wl_mbox_box_t` | struct | `progs/wl/wl_mbox.h:30` | `` |
+| `wl_mbox_ev_name` | function | `progs/wl/wl_mbox.h:225` | `static inline int wl_mbox_ev_name(char *dst, int cap, const char *box)` |
+| `wl_mbox_frame_decode` | function | `progs/wl/wl_mbox.h:332` | `static inline int wl_mbox_frame_decode(const unsigned char *src, int len,         unsigned int *s...` |
+| `wl_mbox_frame_encode` | function | `progs/wl/wl_mbox.h:310` | `static inline int wl_mbox_frame_encode(unsigned char *dst, int cap,         unsigned int seq, con...` |
+| `wl_mbox_fresh` | function | `progs/wl/wl_mbox.h:394` | `static inline int wl_mbox_fresh(const wl_mbox_box_t *boxes, int slot,         unsigned int seq)` |
+| `wl_mbox_hex` | function | `progs/wl/wl_mbox.h:74` | `static inline int wl_mbox_hex(unsigned int v, char *dst)` |
+| `wl_mbox_init` | function | `progs/wl/wl_mbox.h:36` | `static inline void wl_mbox_init(wl_mbox_box_t *boxes)` |
+| `wl_mbox_name` | function | `progs/wl/wl_mbox.h:103` | `static inline int wl_mbox_name(char *dst, int cap, const char *box,         unsigned int seq)` |
+| `wl_mbox_parse` | function | `progs/wl/wl_mbox.h:147` | `static inline int wl_mbox_parse(const char *path, char *box, int boxcap,         unsigned int *seq)` |
+| `wl_mbox_raw_name` | function | `progs/wl/wl_mbox.h:194` | `static inline int wl_mbox_raw_name(char *dst, int cap, const char *box)` |
+| `wl_mbox_route` | function | `progs/wl/wl_mbox.h:409` | `static inline int wl_mbox_route(wl_comp_t *c, wl_mbox_box_t *boxes,         const char *box, unsi...` |
+| `wl_mbox_unhex` | function | `progs/wl/wl_mbox.h:87` | `static inline int wl_mbox_unhex(char ch, unsigned int *v)` |
+| `WLCOMP_BG` | macro | `progs/wl/wl_mini.h:509` | `#define WLCOMP_BG` |
+| `WLCOMP_BORDER` | macro | `progs/wl/wl_mini.h:510` | `#define WLCOMP_BORDER` |
+| `WL_ATTACH_SZ` | macro | `progs/wl/wl_mini.h:28` | `#define WL_ATTACH_SZ` |
+| `WL_CFG_DEFAULT` | macro | `progs/wl/wl_mini.h:69` | `#define WL_CFG_DEFAULT` |
+| `WL_CLIP_MAX` | macro | `progs/wl/wl_mini.h:954` | `#define WL_CLIP_MAX` |
+| `WL_CLOSE_INK` | macro | `progs/wl/wl_mini.h:243` | `#define WL_CLOSE_INK` |
+| `WL_CLOSE_W` | macro | `progs/wl/wl_mini.h:239` | `#define WL_CLOSE_W` |
+| `WL_COMMIT_SZ` | macro | `progs/wl/wl_mini.h:29` | `#define WL_COMMIT_SZ` |
+| `WL_ERR_BOUND` | macro | `progs/wl/wl_mini.h:32` | `#define WL_ERR_BOUND` |
+| `WL_ERR_ID` | macro | `progs/wl/wl_mini.h:35` | `#define WL_ERR_ID` |
+| `WL_ERR_MORE` | macro | `progs/wl/wl_mini.h:37` | `#define WL_ERR_MORE` |
+| `WL_ERR_OK` | macro | `progs/wl/wl_mini.h:31` | `#define WL_ERR_OK` |
+| `WL_ERR_SIZE` | macro | `progs/wl/wl_mini.h:34` | `#define WL_ERR_SIZE` |
+| `WL_ERR_STR` | macro | `progs/wl/wl_mini.h:36` | `#define WL_ERR_STR` |
+| `WL_ERR_TRUNC` | macro | `progs/wl/wl_mini.h:33` | `#define WL_ERR_TRUNC` |
+| `WL_EV_MAGIC` | macro | `progs/wl/wl_mini.h:1013` | `#define WL_EV_MAGIC` |
+| `WL_EV_SC_MAX` | macro | `progs/wl/wl_mini.h:1014` | `#define WL_EV_SC_MAX` |
+| `WL_EV_SZ` | macro | `progs/wl/wl_mini.h:1015` | `#define WL_EV_SZ` |
+| `WL_HDR_SZ` | macro | `progs/wl/wl_mini.h:27` | `#define WL_HDR_SZ` |
+| `WL_HIT_BODY` | macro | `progs/wl/wl_mini.h:246` | `#define WL_HIT_BODY` |
+| `WL_HIT_CLOSE` | macro | `progs/wl/wl_mini.h:248` | `#define WL_HIT_CLOSE` |
+| `WL_HIT_NONE` | macro | `progs/wl/wl_mini.h:245` | `#define WL_HIT_NONE` |
+| `WL_HIT_RESIZE` | macro | `progs/wl/wl_mini.h:249` | `#define WL_HIT_RESIZE` |
+| `WL_HIT_TITLE` | macro | `progs/wl/wl_mini.h:247` | `#define WL_HIT_TITLE` |
+| `WL_ID_BUFFER_BASE` | macro | `progs/wl/wl_mini.h:46` | `#define WL_ID_BUFFER_BASE` |
+| `WL_ID_CLIPBOARD` | macro | `progs/wl/wl_mini.h:951` | `#define WL_ID_CLIPBOARD` |
+| `WL_ID_COMPOSITOR` | macro | `progs/wl/wl_mini.h:41` | `#define WL_ID_COMPOSITOR` |
+| `WL_ID_DISPLAY` | macro | `progs/wl/wl_mini.h:39` | `#define WL_ID_DISPLAY` |
+| `WL_ID_POOL_BASE` | macro | `progs/wl/wl_mini.h:45` | `#define WL_ID_POOL_BASE` |
+| `WL_ID_REGISTRY` | macro | `progs/wl/wl_mini.h:40` | `#define WL_ID_REGISTRY` |
+| `WL_ID_SHM` | macro | `progs/wl/wl_mini.h:42` | `#define WL_ID_SHM` |
+| `WL_ID_SURFACE_BASE` | macro | `progs/wl/wl_mini.h:44` | `#define WL_ID_SURFACE_BASE` |
+| `WL_ID_XDG_BASE` | macro | `progs/wl/wl_mini.h:43` | `#define WL_ID_XDG_BASE` |
+| `WL_IFACE_COUNT` | macro | `progs/wl/wl_mini.h:1234` | `#define WL_IFACE_COUNT` |
+| `WL_MAX_MSG` | macro | `progs/wl/wl_mini.h:20` | `#define WL_MAX_MSG` |
+| `WL_MAX_POOLS` | macro | `progs/wl/wl_mini.h:23` | `#define WL_MAX_POOLS` |
+| `WL_MAX_STR` | macro | `progs/wl/wl_mini.h:21` | `#define WL_MAX_STR` |
+| `WL_MAX_SURFACES` | macro | `progs/wl/wl_mini.h:22` | `#define WL_MAX_SURFACES` |
+| `WL_MINI_H` | macro | `progs/wl/wl_mini.h:18` | `#define WL_MINI_H` |
+| `WL_OP_CLIPBOARD_GET` | macro | `progs/wl/wl_mini.h:953` | `#define WL_OP_CLIPBOARD_GET` |
+| `WL_OP_CLIPBOARD_SET` | macro | `progs/wl/wl_mini.h:952` | `#define WL_OP_CLIPBOARD_SET` |
+| `WL_OP_COMPOSITOR_CREATE_SURFACE` | macro | `progs/wl/wl_mini.h:50` | `#define WL_OP_COMPOSITOR_CREATE_SURFACE` |
+| `WL_OP_DISPLAY_GET_REGISTRY` | macro | `progs/wl/wl_mini.h:48` | `#define WL_OP_DISPLAY_GET_REGISTRY` |
+| `WL_OP_POOL_CREATE_BUFFER` | macro | `progs/wl/wl_mini.h:52` | `#define WL_OP_POOL_CREATE_BUFFER` |
+| `WL_OP_REGISTRY_BIND` | macro | `progs/wl/wl_mini.h:49` | `#define WL_OP_REGISTRY_BIND` |
+| `WL_OP_SHM_CREATE_POOL` | macro | `progs/wl/wl_mini.h:51` | `#define WL_OP_SHM_CREATE_POOL` |
+| `WL_OP_SURFACE_ATTACH` | macro | `progs/wl/wl_mini.h:53` | `#define WL_OP_SURFACE_ATTACH` |
+| `WL_OP_SURFACE_COMMIT` | macro | `progs/wl/wl_mini.h:54` | `#define WL_OP_SURFACE_COMMIT` |
+| `WL_OP_XDG_GET_TOPLEVEL` | macro | `progs/wl/wl_mini.h:55` | `#define WL_OP_XDG_GET_TOPLEVEL` |
+| `WL_POOL_MAX` | macro | `progs/wl/wl_mini.h:26` | `#define WL_POOL_MAX` |
+| `WL_RESIZE_EDGE` | macro | `progs/wl/wl_mini.h:240` | `#define WL_RESIZE_EDGE` |
+| `WL_STREAM_CAP` | macro | `progs/wl/wl_mini.h:1171` | `#define WL_STREAM_CAP` |
+| `WL_SURF_MAX_H` | macro | `progs/wl/wl_mini.h:25` | `#define WL_SURF_MAX_H` |
+| `WL_SURF_MAX_W` | macro | `progs/wl/wl_mini.h:24` | `#define WL_SURF_MAX_W` |
+| `WL_TITLE_ACTIVE` | macro | `progs/wl/wl_mini.h:241` | `#define WL_TITLE_ACTIVE` |
+| `WL_TITLE_H` | macro | `progs/wl/wl_mini.h:238` | `#define WL_TITLE_H` |
+| `WL_TITLE_INACTIVE` | macro | `progs/wl/wl_mini.h:242` | `#define WL_TITLE_INACTIVE` |
+| `body` | function | `progs/wl/wl_mini.h:698` | `* resampled into the body (inside the 1 px border, below the title),  * the exact rect wl_ev_map ...` |
+| `coords` | function | `progs/wl/wl_mini.h:1008` | `* coords (mapped by wl_ev_map, -1 when outside), wheel is a * monotonic total the client diffs, scancodes are raw...` |
+| `rounded` | function | `progs/wl/wl_mini.h:823` | `* result is rounded (v + 128) >> 8 per stage. Same fail-closed bounds  * as the nearest path: nul...` |
+| `wl_attach_decode` | function | `progs/wl/wl_mini.h:891` | `static inline int wl_attach_decode(const unsigned char *src, int len,         unsigned int *pool,...` |
+| `wl_attach_encode` | function | `progs/wl/wl_mini.h:872` | `static inline int wl_attach_encode(unsigned char *dst, int cap,         unsigned int pool, int w,...` |
+| `wl_cfg_t` | struct | `progs/wl/wl_mini.h:63` | `` |
+| `wl_client_init` | function | `progs/wl/wl_mini.h:1141` | `static inline void wl_client_init(wl_client_t *cl)` |
+| `wl_client_pool` | function | `progs/wl/wl_mini.h:1158` | `static inline int wl_client_pool(wl_client_t *cl, unsigned int *id)` |
+| `wl_client_surface` | function | `progs/wl/wl_mini.h:1149` | `static inline int wl_client_surface(wl_client_t *cl, unsigned int *id)` |
+| `wl_client_t` | struct | `progs/wl/wl_mini.h:1135` | `` |
+| `wl_clip_decode` | function | `progs/wl/wl_mini.h:979` | `static inline int wl_clip_decode(const unsigned char *src, int len,         unsigned char *dst, i...` |
+| `wl_clip_encode` | function | `progs/wl/wl_mini.h:956` | `static inline int wl_clip_encode(unsigned char *dst, int cap,         const unsigned char *text, ...` |
+| `wl_commit_decode` | function | `progs/wl/wl_mini.h:932` | `static inline int wl_commit_decode(const unsigned char *src, int len,         unsigned int *id)` |
+| `wl_commit_encode` | function | `progs/wl/wl_mini.h:919` | `static inline int wl_commit_encode(unsigned char *dst, int cap,         unsigned int id)` |
+| `wl_comp_add` | function | `progs/wl/wl_mini.h:309` | `static inline int wl_comp_add(wl_comp_t *c, unsigned int id, int w, int h)` |
+| `wl_comp_attach_buf` | function | `progs/wl/wl_mini.h:1267` | `static inline int wl_comp_attach_buf(wl_comp_t *c, unsigned int id,         unsigned int pool, in...` |
+| `wl_comp_focus` | function | `progs/wl/wl_mini.h:372` | `static inline int wl_comp_focus(wl_comp_t *c, unsigned int id)` |
+| `wl_comp_hit` | function | `progs/wl/wl_mini.h:397` | `static inline int wl_comp_hit(const wl_comp_t *c, int x, int y)` |
+| `wl_comp_init` | function | `progs/wl/wl_mini.h:271` | `static inline void wl_comp_init(wl_comp_t *c)` |
+| `wl_comp_layout_tile` | function | `progs/wl/wl_mini.h:577` | `static inline int wl_comp_layout_tile(wl_comp_t *c, int fb_w, int fb_h)` |
+| `wl_comp_refresh_active` | function | `progs/wl/wl_mini.h:289` | `static inline void wl_comp_refresh_active(wl_comp_t *c)` |
+| `wl_comp_remove` | function | `progs/wl/wl_mini.h:345` | `static inline int wl_comp_remove(wl_comp_t *c, unsigned int id)` |
+| `wl_comp_set_color` | function | `progs/wl/wl_mini.h:487` | `static inline int wl_comp_set_color(wl_comp_t *c, unsigned int id, int color)` |
+| `wl_comp_set_minimized` | function | `progs/wl/wl_mini.h:460` | `static inline int wl_comp_set_minimized(wl_comp_t *c, unsigned int id,         int minimized)` |
+| `wl_comp_set_rect` | function | `progs/wl/wl_mini.h:550` | `static inline int wl_comp_set_rect(wl_comp_t *c, unsigned int id,         int x, int y, int w, in...` |
+| `wl_comp_t` | struct | `progs/wl/wl_mini.h:264` | `` |
+| `wl_comp_top_visible` | function | `progs/wl/wl_mini.h:441` | `static inline int wl_comp_top_visible(const wl_comp_t *c)` |
+| `wl_dispatch` | function | `progs/wl/wl_mini.h:1294` | `static inline int wl_dispatch(wl_comp_t *c, wl_client_t *cl,         unsigned int id, unsigned in...` |
+| `wl_ev_decode` | function | `progs/wl/wl_mini.h:1057` | `static inline int wl_ev_decode(const unsigned char *src, int len,         wl_ev_t *ev)` |
+| `wl_ev_encode` | function | `progs/wl/wl_mini.h:1027` | `static inline int wl_ev_encode(unsigned char *dst, int cap,         const wl_ev_t *ev)` |
+| `wl_ev_map` | function | `progs/wl/wl_mini.h:1100` | `static inline int wl_ev_map(int fx, int fy, int sx, int sy, int sw,         int sh, int rw, int r...` |
+| `wl_ev_t` | struct | `progs/wl/wl_mini.h:1017` | `` |
+| `wl_hdr_decode` | function | `progs/wl/wl_mini.h:99` | `static inline int wl_hdr_decode(const unsigned char *src, int len,         wl_hdr_t *out)` |
+| `wl_hdr_encode` | function | `progs/wl/wl_mini.h:71` | `static inline int wl_hdr_encode(unsigned char *dst, int cap,         unsigned int id, unsigned in...` |
+| `wl_hdr_t` | struct | `progs/wl/wl_mini.h:57` | `` |
+| `wl_iface_find` | function | `progs/wl/wl_mini.h:1236` | `static inline int wl_iface_find(const char *name)` |
+| `wl_iface_t` | struct | `progs/wl/wl_mini.h:1228` | `` |
+| `wl_pool_fit` | function | `progs/wl/wl_mini.h:223` | `static inline int wl_pool_fit(int w, int h)` |
+| `wl_pool_id_valid` | function | `progs/wl/wl_mini.h:219` | `static inline int wl_pool_id_valid(unsigned int id)` |
+| `wl_scale_nearest` | function | `progs/wl/wl_mini.h:793` | `static inline int wl_scale_nearest(unsigned char *dst, int dw, int dh,         const unsigned cha...` |
+| `wl_str_decode` | function | `progs/wl/wl_mini.h:188` | `static inline int wl_str_decode(const unsigned char *src, int len, int off,         char *dst, in...` |
+| `wl_str_encode` | function | `progs/wl/wl_mini.h:163` | `static inline int wl_str_encode(unsigned char *dst, int cap, int off,         const char *s)` |
+| `wl_stream_consume` | function | `progs/wl/wl_mini.h:1215` | `static inline int wl_stream_consume(wl_stream_t *s, int n)` |
+| `wl_stream_feed` | function | `progs/wl/wl_mini.h:1184` | `static inline int wl_stream_feed(wl_stream_t *s, const unsigned char *src,         int n)` |
+| `wl_stream_init` | function | `progs/wl/wl_mini.h:1178` | `static inline void wl_stream_init(wl_stream_t *s)` |
+| `wl_stream_next` | function | `progs/wl/wl_mini.h:1199` | `static inline int wl_stream_next(wl_stream_t *s, int *size)` |
+| `wl_stream_t` | struct | `progs/wl/wl_mini.h:1173` | `` |
+| `wl_strlen_bounded` | function | `progs/wl/wl_mini.h:150` | `static inline int wl_strlen_bounded(const char *s)` |
+| `wl_surface_hit_zone` | function | `progs/wl/wl_mini.h:415` | `static inline int wl_surface_hit_zone(const wl_surface_t *s, int x, int y)` |
+| `wl_surface_id_valid` | function | `progs/wl/wl_mini.h:214` | `static inline int wl_surface_id_valid(unsigned int id)` |
+| `wl_surface_t` | struct | `progs/wl/wl_mini.h:251` | `` |
+| `wl_u32_decode` | function | `progs/wl/wl_mini.h:139` | `static inline int wl_u32_decode(const unsigned char *src, int len, int off,         unsigned int *v)` |
+| `wl_u32_encode` | function | `progs/wl/wl_mini.h:128` | `static inline int wl_u32_encode(unsigned char *dst, int cap, int off,         unsigned int v)` |
+| `wlcomp_blit` | function | `progs/wl/wl_mini.h:637` | `static inline int wlcomp_blit(const wl_comp_t *c, unsigned char *fb,         int fb_w, int fb_h, ...` |
+| `wlcomp_render` | function | `progs/wl/wl_mini.h:512` | `static inline int wlcomp_render(const wl_comp_t *c, unsigned char *fb,         int fb_w, int fb_h)` |
+| `MINIOS_WL_PIXBUF_H` | macro | `progs/wl/wl_pixbuf.h:17` | `#define MINIOS_WL_PIXBUF_H` |
+| `WPIX_BUDGET_MAX` | macro | `progs/wl/wl_pixbuf.h:44` | `#define WPIX_BUDGET_MAX` |
+| `WPIX_MAX_H` | macro | `progs/wl/wl_pixbuf.h:36` | `#define WPIX_MAX_H` |
+| `WPIX_MAX_SLOTS` | macro | `progs/wl/wl_pixbuf.h:28` | `#define WPIX_MAX_SLOTS` |
+| `WPIX_MAX_W` | macro | `progs/wl/wl_pixbuf.h:32` | `#define WPIX_MAX_W` |
+| `WPIX_SLOT_MAX` | macro | `progs/wl/wl_pixbuf.h:40` | `#define WPIX_SLOT_MAX` |
+| `wpix_commit` | function | `progs/wl/wl_pixbuf.h:175` | `static int wpix_commit(struct wpix_store *s, int idx, const unsigned char *src, int w, int h)` |
+| `wpix_drop` | function | `progs/wl/wl_pixbuf.h:127` | `static void wpix_drop(struct wpix_store *s, int idx)` |
+| `wpix_dst` | function | `progs/wl/wl_pixbuf.h:121` | `static unsigned char *wpix_dst(struct wpix_store *s)` |
+| `wpix_ensure` | function | `progs/wl/wl_pixbuf.h:153` | `static int wpix_ensure(struct wpix_store *s, int idx, int w, int h)` |
+| `wpix_free` | function | `progs/wl/wl_pixbuf.h:78` | `static void wpix_free(struct wpix_store *s)` |
+| `wpix_init` | function | `progs/wl/wl_pixbuf.h:63` | `static int wpix_init(struct wpix_store *s)` |
+| `wpix_ptr` | function | `progs/wl/wl_pixbuf.h:107` | `static unsigned char *wpix_ptr(struct wpix_store *s, int idx)` |
+| `wpix_raw` | function | `progs/wl/wl_pixbuf.h:115` | `static unsigned char *wpix_raw(struct wpix_store *s)` |
+| `wpix_slot` | struct | `progs/wl/wl_pixbuf.h:48` | `` |
+| `wpix_store` | struct | `progs/wl/wl_pixbuf.h:55` | `` |
+| `wpix_tmp` | function | `progs/wl/wl_pixbuf.h:136` | `static int wpix_tmp(struct wpix_store *s, size_t need)` |
+| `wpix_used` | function | `progs/wl/wl_pixbuf.h:95` | `static size_t wpix_used(const struct wpix_store *s)` |
+| `WLCOMP_CFG_DEFAULT` | macro | `progs/wl/wlcomp.c:53` | `#define WLCOMP_CFG_DEFAULT` |
+| `WLCOMP_H` | macro | `progs/wl/wlcomp.c:40` | `#define WLCOMP_H` |
+| `WLCOMP_W` | macro | `progs/wl/wlcomp.c:39` | `#define WLCOMP_W` |
+| `forever` | function | `progs/wl/wlcomp.c:844` | `* one of the WL_MAX_SURFACES slots forever (eight bad names used to lock  * every real client out...` |
+| `main` | function | `progs/wl/wlcomp.c:1467` | `int main(int argc, char **argv)` |
+| `wlclient_find` | function | `progs/wl/wlcomp.c:1005` | `static const wlclient_pat_t *wlclient_find(const char *name)` |
+| `wlclient_pat_t` | struct | `progs/wl/wlcomp.c:995` | `` |
+| `wlcomp_cfg_t` | struct | `progs/wl/wlcomp.c:43` | `` |
+| `wlcomp_clean` | function | `progs/wl/wlcomp.c:1137` | `static int wlcomp_clean(void)` |
+| `wlcomp_client` | function | `progs/wl/wlcomp.c:1034` | `static int wlcomp_client(const char *box, const char *pat)` |
+| `wlcomp_demo` | function | `progs/wl/wlcomp.c:189` | `static int wlcomp_demo(wl_comp_t *c)` |
+| `wlcomp_demo_blit` | function | `progs/wl/wlcomp.c:214` | `static int wlcomp_demo_blit(wl_comp_t *c, unsigned char *fb)` |
+| `wlcomp_emit` | function | `progs/wl/wlcomp.c:260` | `static int wlcomp_emit(unsigned char *s, int cap, int o, unsigned int id,         unsigned int op...` |
+| `wlcomp_once` | function | `progs/wl/wlcomp.c:1165` | `static int wlcomp_once(void)` |
+| `wlcomp_palette` | function | `progs/wl/wlcomp.c:139` | `static int wlcomp_palette(void)` |
+| `wlcomp_path` | function | `progs/wl/wlcomp.c:1103` | `static int wlcomp_path(char *dst, int cap, const char *name)` |
+| `wlcomp_pattern` | function | `progs/wl/wlcomp.c:150` | `static void wlcomp_pattern(unsigned char *dst, int w, int h,         unsigned char a, unsigned ch...` |
+| `wlcomp_selftest` | function | `progs/wl/wlcomp.c:345` | `static int wlcomp_selftest(void)` |
+| `wlcomp_server` | function | `progs/wl/wlcomp.c:1197` | `static int wlcomp_server(void)` |
+| `wlcomp_session` | function | `progs/wl/wlcomp.c:272` | `static int wlcomp_session(wl_comp_t *c, wl_client_t *cl)` |
+| `wlcomp_sys_dir_list` | function | `progs/wl/wlcomp.c:129` | `static long wlcomp_sys_dir_list(const char *path, char *buf, long cap)` |
+| `wlcomp_sys_kbd` | function | `progs/wl/wlcomp.c:97` | `static long wlcomp_sys_kbd(void)` |
+| `wlcomp_sys_kbd_raw` | function | `progs/wl/wlcomp.c:105` | `static long wlcomp_sys_kbd_raw(long on)` |
+| `wlcomp_sys_mouse` | function | `progs/wl/wlcomp.c:89` | `static long wlcomp_sys_mouse(int *m)` |
+| `wlcomp_sys_palette` | function | `progs/wl/wlcomp.c:81` | `static long wlcomp_sys_palette(unsigned char *pal)` |
+| `wlcomp_sys_present` | function | `progs/wl/wlcomp.c:65` | `static long wlcomp_sys_present(long buf)` |
+| `wlcomp_sys_present_origin` | function | `progs/wl/wlcomp.c:73` | `static long wlcomp_sys_present_origin(long buf, int *origin)` |
+| `wlcomp_sys_title` | function | `progs/wl/wlcomp.c:57` | `static long wlcomp_sys_title(const char *t)` |
+| `wlcomp_sys_vga_mode` | function | `progs/wl/wlcomp.c:113` | `static long wlcomp_sys_vga_mode(long on)` |
+| `wlcomp_sys_yield` | function | `progs/wl/wlcomp.c:121` | `static long wlcomp_sys_yield(void)` |
+| `wlserv_box_known` | function | `progs/wl/wlcomp.c:830` | `static int wlserv_box_known(const wlserv_t *s, const char *box)` |
+| `wlserv_clean_ev` | function | `progs/wl/wlcomp.c:765` | `static void wlserv_clean_ev(void)` |
+| `wlserv_close` | function | `progs/wl/wlcomp.c:798` | `static int wlserv_close(wlserv_t *s, unsigned int id)` |
+| `wlserv_drain` | function | `progs/wl/wlcomp.c:933` | `static int wlserv_drain(wlserv_t *s)` |
+| `wlserv_ev_clear` | function | `progs/wl/wlcomp.c:706` | `static void wlserv_ev_clear(wlserv_t *s, int b)` |
+| `wlserv_fit` | function | `progs/wl/wlcomp.c:547` | `static void wlserv_fit(wlserv_t *s)` |
+| `wlserv_focus_box` | function | `progs/wl/wlcomp.c:664` | `static int wlserv_focus_box(const wlserv_t *s)` |
+| `wlserv_gc_strays` | function | `progs/wl/wlcomp.c:609` | `static void wlserv_gc_strays(void)` |
+| `wlserv_init` | function | `progs/wl/wlcomp.c:418` | `static void wlserv_init(wlserv_t *s)` |
+| `wlserv_key` | function | `progs/wl/wlcomp.c:686` | `static void wlserv_key(wlserv_t *s, unsigned char byte)` |
+| `wlserv_load_raw` | function | `progs/wl/wlcomp.c:502` | `static int wlserv_load_raw(wlserv_t *s, int b, int idx)` |
+| `wlserv_present` | function | `progs/wl/wlcomp.c:467` | `static int wlserv_present(wlserv_t *s)` |
+| `wlserv_push_ev` | function | `progs/wl/wlcomp.c:717` | `static void wlserv_push_ev(wlserv_t *s, int fx, int fy, int buttons)` |
+| `wlserv_recolor` | function | `progs/wl/wlcomp.c:450` | `static void wlserv_recolor(wl_comp_t *c)` |
+| `wlserv_relayout_present` | function | `progs/wl/wlcomp.c:1123` | `static int wlserv_relayout_present(wlserv_t *s)` |
+| `wlserv_slot` | function | `progs/wl/wlcomp.c:437` | `static int wlserv_slot(const wl_comp_t *c, unsigned int id)` |
+| `wlserv_t` | struct | `progs/wl/wlcomp.c:406` | `` |
+| `channel` | function | `qga.c:10` | `* * Polled channel (no interrupt controller): qga_init sets up COM2 and * qga_poll, called from raw_blocking_getc...` |
+| `qga_b64_encode` | function | `qga.c:231` | `static void qga_b64_encode(const unsigned char *in, int n)` |
+| `qga_cmd_exec` | function | `qga.c:306` | `static void qga_cmd_exec(const struct qga_pair *pairs, int n)` |
+| `qga_cmd_file_close` | function | `qga.c:384` | `static void qga_cmd_file_close(const struct qga_pair *pairs, int n)` |
+| `qga_cmd_file_open` | function | `qga.c:334` | `static void qga_cmd_file_open(const struct qga_pair *pairs, int n)` |
+| `qga_cmd_file_read` | function | `qga.c:360` | `static void qga_cmd_file_read(const struct qga_pair *pairs, int n)` |
+| `qga_cmd_get_time` | function | `qga.c:281` | `static void qga_cmd_get_time(void)` |
+| `qga_cmd_shutdown` | function | `qga.c:316` | `static void qga_cmd_shutdown(const struct qga_pair *pairs, int n)` |
+| `qga_dispatch` | function | `qga.c:401` | `static void qga_dispatch(struct qga_pair *pairs, int n)` |
+| `qga_err` | function | `qga.c:210` | `static void qga_err(const char *klass, const char *desc)` |
+| `qga_file_size` | function | `qga.c:329` | `static int qga_file_size(const KFILE *f)` |
+| `qga_get_int` | function | `qga.c:166` | `static int qga_get_int(const struct qga_pair *pairs, int n, const char *key, long *out)` |
+| `qga_get_str` | function | `qga.c:158` | `static const char *qga_get_str(const struct qga_pair *pairs, int n, const char *key)` |
+| `qga_init` | function | `qga.c:35` | `void qga_init(void)` |
+| `qga_pair` | struct | `qga.c:49` | `` |
+| `qga_parse_flat` | function | `qga.c:147` | `static int qga_parse_flat(const char *s, struct qga_pair *out, int max)` |
+| `qga_parse_object` | function | `qga.c:65` | `static int qga_parse_object(const char **pp, struct qga_pair *out, int max,                      ...` |
+| `qga_poll` | function | `qga.c:446` | `void qga_poll(void)` |
+| `qga_putc` | function | `qga.c:30` | `static void qga_putc(char c)` |
+| `qga_puts_resp` | function | `qga.c:218` | `static void qga_puts_resp(void)` |
+| `qga_resp_put_long` | function | `qga.c:201` | `static void qga_resp_put_long(long v)` |
+| `qga_resp_putc_enc` | function | `qga.c:194` | `static void qga_resp_putc_enc(char c)` |
+| `qga_resp_puts` | function | `qga.c:186` | `static void qga_resp_puts(const char *s)` |
+| `qga_resp_reset` | function | `qga.c:184` | `static void qga_resp_reset(void)` |
+| `qga_rx_ready` | function | `qga.c:28` | `static int qga_rx_ready(void)` |
+| `qga_tx_ready` | function | `qga.c:27` | `static int qga_tx_ready(void)` |
+| `qga_ws` | function | `qga.c:56` | `static int qga_ws(char c)` |
+| `BSP` | function | `smp.c:286` | `* were programmed only on the BSP (syscall_init runs in kmain), so * an AP's first sysretq loaded SS from a zeroed...` |
+| `INIT` | function | `smp.c:475` | `* INIT (edge-triggered): resets APs to wait-for-SIPI state. * QEMU 11 drops level-triggered INIT (delivery status...` |
+| `LAPIC_BASE` | macro | `smp.c:30` | `#define LAPIC_BASE` |
+| `LAPIC_EOI_OFF` | macro | `smp.c:40` | `#define LAPIC_EOI_OFF` |
+| `LAPIC_ICR_ALL_EXC` | macro | `smp.c:49` | `#define LAPIC_ICR_ALL_EXC` |
+| `LAPIC_ICR_BUSY` | macro | `smp.c:46` | `#define LAPIC_ICR_BUSY` |
+| `LAPIC_ICR_DEST_SHIFT` | macro | `smp.c:55` | `#define LAPIC_ICR_DEST_SHIFT` |
+| `LAPIC_ICR_HI` | macro | `smp.c:33` | `#define LAPIC_ICR_HI` |
+| `LAPIC_ICR_IDLE_SPINS` | macro | `smp.c:54` | `#define LAPIC_ICR_IDLE_SPINS` |
+| `LAPIC_ICR_INIT` | macro | `smp.c:47` | `#define LAPIC_ICR_INIT` |
+| `LAPIC_ICR_LEVEL` | macro | `smp.c:50` | `#define LAPIC_ICR_LEVEL` |
+| `LAPIC_ICR_LO` | macro | `smp.c:34` | `#define LAPIC_ICR_LO` |
+| `LAPIC_ICR_NMI` | macro | `smp.c:52` | `#define LAPIC_ICR_NMI` |
+| `LAPIC_ICR_SIPI` | macro | `smp.c:48` | `#define LAPIC_ICR_SIPI` |
+| `LAPIC_ICR_TRIGGER` | macro | `smp.c:51` | `#define LAPIC_ICR_TRIGGER` |
+| `LAPIC_ID_OFF` | macro | `smp.c:31` | `#define LAPIC_ID_OFF` |
+| `LAPIC_LVT_EXTINT` | macro | `smp.c:39` | `#define LAPIC_LVT_EXTINT` |
+| `LAPIC_LVT_LINT0` | macro | `smp.c:36` | `#define LAPIC_LVT_LINT0` |
+| `LAPIC_LVT_LINT1` | macro | `smp.c:37` | `#define LAPIC_LVT_LINT1` |
+| `LAPIC_LVT_MASKED` | macro | `smp.c:38` | `#define LAPIC_LVT_MASKED` |
+| `LAPIC_LVT_TIMER` | macro | `smp.c:35` | `#define LAPIC_LVT_TIMER` |
+| `LAPIC_PDPT_SLOT` | macro | `smp.c:82` | `#define LAPIC_PDPT_SLOT` |
+| `LAPIC_PD_ADDR` | macro | `smp.c:81` | `#define LAPIC_PD_ADDR` |
+| `LAPIC_PD_IDX` | macro | `smp.c:83` | `#define LAPIC_PD_IDX` |
+| `LAPIC_SVR_ENABLE` | macro | `smp.c:45` | `#define LAPIC_SVR_ENABLE` |
+| `LAPIC_SVR_OFF` | macro | `smp.c:32` | `#define LAPIC_SVR_OFF` |
+| `LAPIC_TIMER_CUR` | macro | `smp.c:43` | `#define LAPIC_TIMER_CUR` |
+| `LAPIC_TIMER_DIV` | macro | `smp.c:41` | `#define LAPIC_TIMER_DIV` |
+| `LAPIC_TIMER_DIVIDE_16` | macro | `smp.c:72` | `#define LAPIC_TIMER_DIVIDE_16` |
+| `LAPIC_TIMER_INIT` | macro | `smp.c:42` | `#define LAPIC_TIMER_INIT` |
+| `LAPIC_TIMER_PERIODIC` | macro | `smp.c:73` | `#define LAPIC_TIMER_PERIODIC` |
+| `LAPIC_XAPIC_MAX_ID` | macro | `smp.c:56` | `#define LAPIC_XAPIC_MAX_ID` |
+| `PIT_HZ` | macro | `smp.c:69` | `#define PIT_HZ` |
+| `SIPI_VECTOR` | macro | `smp.c:66` | `#define SIPI_VECTOR` |
+| `SMP_AP_WAIT_MS` | macro | `smp.c:64` | `#define SMP_AP_WAIT_MS` |
+| `SMP_INIT_DELAY_MS` | macro | `smp.c:62` | `#define SMP_INIT_DELAY_MS` |
+| `SMP_SIPI_DELAY_MS` | macro | `smp.c:63` | `#define SMP_SIPI_DELAY_MS` |
+| `ap_delay` | function | `smp.c:160` | `static void ap_delay(void)` |
+| `ap_lapic_timer_init` | function | `smp.c:229` | `static void ap_lapic_timer_init(void)` |
+| `ap_lapic_timer_start` | function | `smp.c:223` | `static void ap_lapic_timer_start(void)` |
+| `lapic_calibrate` | function | `smp.c:189` | `static void lapic_calibrate(void)` |
+| `lapic_icr_wait` | function | `smp.c:373` | `static void lapic_icr_wait(void)` |
+| `lapic_read` | function | `smp.c:107` | `static unsigned lapic_read(unsigned off)` |
+| `lapic_send_to` | function | `smp.c:382` | `static void lapic_send_to(unsigned apic_id, unsigned icr_lo)` |
+| `lapic_write` | function | `smp.c:110` | `static void lapic_write(unsigned off, unsigned val)` |
+| `map_lapic` | function | `smp.c:147` | `static int map_lapic(void)` |
+| `routine` | function | `smp.c:314` | `* routine (FreeDom's fetch threads, under -smp 2). */ cpu_enable_caches();` |
+| `smp_init` | function | `smp.c:442` | `void smp_init(void)` |
+| `smp_nmi_broadcast` | function | `smp.c:132` | `void smp_nmi_broadcast(void)` |
+| `smp_start_ap` | function | `smp.c:397` | `static int smp_start_ap(unsigned apic_id)` |
+| `smp_start_from_madt` | function | `smp.c:420` | `static void smp_start_from_madt(const acpi_info_t *a)` |
+| `smp_wait_ms` | function | `smp.c:390` | `static void smp_wait_ms(unsigned long ms)` |
+| `syscall_entry` | function | `smp.c:105` | `extern void syscall_entry(void);` |
+| `bad` | function | `tests/host_aes.sh:24` | `` |
+| `ok` | function | `tests/host_aes.sh:23` | `` |
+| `rd` | function | `tests/host_aes.sh:25` | `` |
+| `bad` | function | `tests/host_codecs.sh:23` | `` |
+| `gen_input` | function | `tests/host_codecs.sh:27` | `` |
+| `ok` | function | `tests/host_codecs.sh:22` | `` |
+| `reject` | function | `tests/host_codecs.sh:40` | `` |
+| `roundtrip` | function | `tests/host_codecs.sh:31` | `` |
+| `PCI_MMIO_SIZE` | macro | `tests/stubs/kernel.h:22` | `#define PCI_MMIO_SIZE` |
+| `TEST_STUB_KERNEL_H` | macro | `tests/stubs/kernel.h:14` | `#define TEST_STUB_KERNEL_H` |
+| `__attribute__` | function | `tests/stubs/kernel.h:30` | `static __attribute__((unused)) void kfree(void *p)` |
+| `__attribute__` | function | `tests/stubs/kernel.h:34` | `static __attribute__((unused)) void *kmalloc_aligned(unsigned long size, unsigned long align)` |
+| `__attribute__` | function | `tests/stubs/kernel.h:51` | `static __attribute__((unused)) int kprintf(const char *fmt, ...)` |
+| `__attribute__` | function | `tests/stubs/kernel.h:60` | `static __attribute__((unused)) int kmm_make_uncached(unsigned long phys, unsigned long len)` |
+| `__attribute__` | function | `tests/stubs/kernel.h:66` | `static __attribute__((unused)) unsigned long kmm_map_device(unsigned long phys,                  ...` |
+| `__attribute__` | function | `tests/stubs/kernel.h:74` | `static __attribute__((unused)) unsigned long ktime_ms(void)` |
+| `__attribute__` | function | `tests/stubs/kernel.h:80` | `static __attribute__((unused)) irqflags_t spin_save_irq(void)` |
+| `__attribute__` | function | `tests/stubs/kernel.h:84` | `static __attribute__((unused)) void spin_restore_irq(irqflags_t flags)` |
+| `irqflags_t` | type_alias | `tests/stubs/kernel.h:77` | `typedef unsigned long irqflags_t;` |
+| `kmemcpy` | macro | `tests/stubs/kernel.h:49` | `#define kmemcpy` |
+| `kmemset` | macro | `tests/stubs/kernel.h:48` | `#define kmemset` |
+| `observe` | function | `tests/stubs/kernel.h:8` | `* the tests must observe (fed scancodes, queued bytes, registered devices)  * is recorded in vari...` |
+| `stub_ms_now` | variable | `tests/stubs/kernel.h:72` | `extern unsigned long stub_ms_now;` |
+| `settings_pointer_buttons` | function | `tests/stubs/settings_stub.c:9` | `int settings_pointer_buttons(int buttons)` |
+| `settings_pointer_scale` | function | `tests/stubs/settings_stub.c:13` | `int settings_pointer_scale(int axis, int delta)` |
+| `settings_pointer_wheel` | function | `tests/stubs/settings_stub.c:11` | `int settings_pointer_wheel(int ticks)` |
+| `expect` | function | `tests/test_abi.c:16` | `static void expect(const char *name, const char *manifest, int want)` |
+| `main` | function | `tests/test_abi.c:25` | `int main(void)` |
+| `CHECK` | macro | `tests/test_acpi.c:28` | `#define CHECK(c, m)` |
+| `DSDT_AT` | macro | `tests/test_acpi.c:18` | `#define DSDT_AT` |
+| `FADT_AT` | macro | `tests/test_acpi.c:17` | `#define FADT_AT` |
+| `FADT_LEN` | macro | `tests/test_acpi.c:19` | `#define FADT_LEN` |
+| `IOAPIC_ADDR` | macro | `tests/test_acpi.c:22` | `#define IOAPIC_ADDR` |
+| `LAPIC_DEFAULT` | macro | `tests/test_acpi.c:21` | `#define LAPIC_DEFAULT` |
+| `MADT_AT` | macro | `tests/test_acpi.c:16` | `#define MADT_AT` |
+| `MEM_SIZE` | macro | `tests/test_acpi.c:12` | `#define MEM_SIZE` |
+| `PM1A_CNT_PORT` | macro | `tests/test_acpi.c:20` | `#define PM1A_CNT_PORT` |
+| `RSDP_AT` | macro | `tests/test_acpi.c:13` | `#define RSDP_AT` |
+| `RSDT_AT` | macro | `tests/test_acpi.c:14` | `#define RSDT_AT` |
+| `XSDT_AT` | macro | `tests/test_acpi.c:15` | `#define XSDT_AT` |
+| `build_all` | function | `tests/test_acpi.c:135` | `static void build_all(int rev)` |
+| `build_dsdt` | function | `tests/test_acpi.c:108` | `static void build_dsdt(const unsigned char *aml, unsigned n)` |
+| `build_fadt` | function | `tests/test_acpi.c:90` | `static void build_fadt(void)` |
+| `build_madt` | function | `tests/test_acpi.c:70` | `static void build_madt(void)` |
+| `build_roots` | function | `tests/test_acpi.c:115` | `static void build_roots(int rev)` |
+| `fix_sum` | function | `tests/test_acpi.c:46` | `static void fix_sum(unsigned at, unsigned len, unsigned sum_off)` |
+| `main` | function | `tests/test_acpi.c:330` | `int main(void)` |
+| `put_sig` | function | `tests/test_acpi.c:37` | `static void put_sig(unsigned char *dst, const char *src, unsigned n)` |
+| `sdt` | function | `tests/test_acpi.c:51` | `static void sdt(unsigned at, const char *sig, unsigned len)` |
+| `seal` | function | `tests/test_acpi.c:58` | `static void seal(unsigned at)` |
+| `test_aml` | function | `tests/test_acpi.c:278` | `static void test_aml(void)` |
+| `test_fadt_variants` | function | `tests/test_acpi.c:250` | `static void test_fadt_variants(void)` |
+| `test_full_parse` | function | `tests/test_acpi.c:144` | `static void test_full_parse(void)` |
+| `test_madt_bounds` | function | `tests/test_acpi.c:210` | `static void test_madt_bounds(void)` |
+| `test_pm1_value` | function | `tests/test_acpi.c:301` | `static void test_pm1_value(void)` |
+| `test_rsdp_scan` | function | `tests/test_acpi.c:308` | `static void test_rsdp_scan(void)` |
+| `test_rsdt_fallbacks` | function | `tests/test_acpi.c:169` | `static void test_rsdt_fallbacks(void)` |
+| `test_table_rejects` | function | `tests/test_acpi.c:189` | `static void test_table_rejects(void)` |
+| `view` | function | `tests/test_acpi.c:30` | `static const void *view(uint64_t phys, uint32_t len, void *ctx)` |
+| `w16` | function | `tests/test_acpi.c:42` | `static void w16(unsigned at, unsigned v)` |
+| `w32` | function | `tests/test_acpi.c:43` | `static void w32(unsigned at, unsigned long v)` |
+| `w64` | function | `tests/test_acpi.c:44` | `static void w64(unsigned at, unsigned long long v)` |
+| `CHECK` | macro | `tests/test_arena.c:14` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_arena.c:23` | `int main(void)` |
+| `CHECK` | macro | `tests/test_batch.c:17` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_batch.c:31` | `int main(void)` |
+| `stub_dispatch` | function | `tests/test_batch.c:24` | `static long stub_dispatch(uint32_t opcode)` |
+| `CHECK` | macro | `tests/test_blur.c:19` | `#define CHECK(cond, msg)` |
+| `GRID_H` | macro | `tests/test_blur.c:27` | `#define GRID_H` |
+| `GRID_W` | macro | `tests/test_blur.c:26` | `#define GRID_W` |
+| `main` | function | `tests/test_blur.c:29` | `int main(void)` |
+| `CHECK` | macro | `tests/test_chrome.c:16` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_chrome.c:23` | `int main(void)` |
+| `CHECK` | macro | `tests/test_cred.c:17` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_cred.c:179` | `int main(void)` |
+| `make` | function | `tests/test_cred.c:24` | `static void make(cred_t *c, uint32_t r, uint32_t e, uint32_t s)` |
+| `test_exec_setid` | function | `tests/test_cred.c:137` | `static void test_exec_setid(void)` |
+| `test_groups` | function | `tests/test_cred.c:161` | `static void test_groups(void)` |
+| `test_root_default` | function | `tests/test_cred.c:36` | `static void test_root_default(void)` |
+| `test_setfsuid` | function | `tests/test_cred.c:124` | `static void test_setfsuid(void)` |
+| `test_setgid` | function | `tests/test_cred.c:67` | `static void test_setgid(void)` |
+| `test_setresgid` | function | `tests/test_cred.c:99` | `static void test_setresgid(void)` |
+| `test_setresuid` | function | `tests/test_cred.c:81` | `static void test_setresuid(void)` |
+| `test_setreuid_saved` | function | `tests/test_cred.c:111` | `static void test_setreuid_saved(void)` |
+| `test_setuid_root` | function | `tests/test_cred.c:44` | `static void test_setuid_root(void)` |
+| `test_setuid_unprivileged` | function | `tests/test_cred.c:54` | `static void test_setuid_unprivileged(void)` |
+| `CHECK` | macro | `tests/test_dhcp.c:13` | `#define CHECK(c, m)` |
+| `CHECK` | function | `tests/test_dhcp.c:52` | `CHECK(!dhcp_parse(p, n, XID, (unsigned char[])` |
+| `FUZZ_ROUNDS` | macro | `tests/test_dhcp.c:9` | `#define FUZZ_ROUNDS` |
+| `REPLY_MAX` | macro | `tests/test_dhcp.c:10` | `#define REPLY_MAX` |
+| `XID` | macro | `tests/test_dhcp.c:8` | `#define XID` |
+| `dhcp_build` | function | `tests/test_dhcp.c:45` | `dhcp_build(ask, DHCP_REQUEST, XID, mac, (unsigned char[])` |
+| `main` | function | `tests/test_dhcp.c:39` | `int main(void)` |
+| `memcpy` | function | `tests/test_dhcp.c:23` | `memcpy(p + 16, (unsigned char[])` |
+| `parse` | function | `tests/test_dhcp.c:30` | `static int parse(const unsigned char *p, unsigned n, dhcp_reply_t *r)` |
+| `reply` | function | `tests/test_dhcp.c:18` | `static unsigned reply(unsigned char *p, const unsigned char *options, unsigned n)` |
+| `CHECK` | macro | `tests/test_dock.c:17` | `#define CHECK(cond, msg)` |
+| `main` | function | `tests/test_dock.c:24` | `int main(void)` |
+| `ExtendedLegendTests` | class | `tests/test_doom_pwad.py:255` | `class ExtendedLegendTests(TestCase)` |
+| `GridValidationTests` | class | `tests/test_doom_pwad.py:29` | `class GridValidationTests(TestCase)` |
+| `MultiSectorMutationTests` | class | `tests/test_doom_pwad.py:388` | `class MultiSectorMutationTests(TestCase)` |
+| `MultiSectorTests` | class | `tests/test_doom_pwad.py:317` | `class MultiSectorTests(TestCase)` |
+| `PwadLayoutTests` | class | `tests/test_doom_pwad.py:82` | `class PwadLayoutTests(TestCase)` |
+| `PwadMutationTests` | class | `tests/test_doom_pwad.py:181` | `class PwadMutationTests(TestCase)` |
+| `door_line` | method | `tests/test_doom_pwad.py:406` | `def door_line(self)` |
+| `lump_blob` | function | `tests/test_doom_pwad.py:310` | `def lump_blob(blob, idx)` |
+| `mutate_line` | method | `tests/test_doom_pwad.py:395` | `def mutate_line(self, idx, field, value)` |
+| `setUp` | method | `tests/test_doom_pwad.py:184` | `def setUp(self)` |
+| `setUp` | method | `tests/test_doom_pwad.py:391` | `def setUp(self)` |
+| `test_bad_magic_dies` | method | `tests/test_doom_pwad.py:188` | `def test_bad_magic_dies(self)` |
+| `test_dark_and_nukage_sector_props` | method | `tests/test_doom_pwad.py:355` | `def test_dark_and_nukage_sector_props(self)` |
+| `test_door_lines_are_tagged_openers` | method | `tests/test_doom_pwad.py:327` | `def test_door_lines_are_tagged_openers(self)` |
+| `test_door_room_builds_two_sectors` | method | `tests/test_doom_pwad.py:320` | `def test_door_room_builds_two_sectors(self)` |
+| `test_door_tag_zero_dies` | method | `tests/test_doom_pwad.py:418` | `def test_door_tag_zero_dies(self)` |
+| `test_every_legend_char_builds` | method | `tests/test_doom_pwad.py:273` | `def test_every_legend_char_builds(self)` |
+| `test_every_thing_id_matches_engine` | method | `tests/test_doom_pwad.py:278` | `def test_every_thing_id_matches_engine(self)` |
+| `test_exit_needs_wall` | method | `tests/test_doom_pwad.py:66` | `def test_exit_needs_wall(self)` |
+| `test_exit_on_every_side` | method | `tests/test_doom_pwad.py:141` | `def test_exit_on_every_side(self)` |
+| `test_exit_switch_pin` | method | `tests/test_doom_pwad.py:129` | `def test_exit_switch_pin(self)` |
+| `test_exit_tagged_dies` | method | `tests/test_doom_pwad.py:433` | `def test_exit_tagged_dies(self)` |
+| `test_header_pin` | method | `tests/test_doom_pwad.py:96` | `def test_header_pin(self)` |
+| `test_illegal_char_refused` | method | `tests/test_doom_pwad.py:51` | `def test_illegal_char_refused(self)` |
+| `test_lump_order_pin` | method | `tests/test_doom_pwad.py:103` | `def test_lump_order_pin(self)` |
+| `test_missing_exit_dies` | method | `tests/test_doom_pwad.py:230` | `def test_missing_exit_dies(self)` |
+| `test_missing_exit_refused` | method | `tests/test_doom_pwad.py:46` | `def test_missing_exit_refused(self)` |
+| `test_missing_player_refused` | method | `tests/test_doom_pwad.py:41` | `def test_missing_player_refused(self)` |
+| `test_new_legend_chars_build` | method | `tests/test_doom_pwad.py:382` | `def test_new_legend_chars_build(self)` |
+| `test_onesided_with_back_dies` | method | `tests/test_doom_pwad.py:428` | `def test_onesided_with_back_dies(self)` |
+| `test_open_boundary_dies` | method | `tests/test_doom_pwad.py:168` | `def test_open_boundary_dies(self)` |
+| `test_partial_record_dies` | method | `tests/test_doom_pwad.py:212` | `def test_partial_record_dies(self)` |
+| `test_pillar_room_stays_closed` | method | `tests/test_doom_pwad.py:154` | `def test_pillar_room_stays_closed(self)` |
+| `test_ragged_rows_refused` | method | `tests/test_doom_pwad.py:36` | `def test_ragged_rows_refused(self)` |
+| `test_reject_scales_with_sector_count` | method | `tests/test_doom_pwad.py:374` | `def test_reject_scales_with_sector_count(self)` |
+| `test_roundtrip_check` | method | `tests/test_doom_pwad.py:85` | `def test_roundtrip_check(self)` |
 
+Next: [SYMBOLS_p34.md](SYMBOLS_p34.md)

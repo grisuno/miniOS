@@ -21,11 +21,11 @@ flowchart LR
     n_progs_tls_u_tls_u_port_c__tls_u_resolve(["tls_u_resolve"])
     n_progs_tls_u_tls_u_port_c__tls_now_days(["tls_now_days"])
     n_headers_tls_port_h__gettimeofday["tls_port.gettimeofday"]
-    n_arch_arm64_libc_string_h__memset["string.memset"]
+    n_arch_common_libc_string_h__memset["string.memset"]
     n_progs_tls_u_tls_u_port_c__tls_close --> n_progs_tls_u_tls_u_port_c__tls_free_fd
     n_progs_tls_u_tls_u_port_c__net_dns_resolve --> n_progs_tls_u_tls_u_port_c__tls_u_resolve
     n_progs_tls_u_tls_u_port_c__tls_now_days -.-> n_headers_tls_port_h__gettimeofday
-    n_progs_tls_u_tls_u_port_c__tls_u_resolve -.-> n_arch_arm64_libc_string_h__memset
+    n_progs_tls_u_tls_u_port_c__tls_u_resolve -.-> n_arch_common_libc_string_h__memset
 ```
 
 ## Functions
@@ -213,7 +213,7 @@ int tls_u_resolve(const char *host, unsigned *ip_out)
 
 **Returns:** `int`
 
-*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset)
+*Calls:* [`memset`](arch.common.libc.string.h.md#memset)
 
 *Called by:* [`main`](progs.tls_u.tls_u_main.c.md#main), [`net_dns_resolve`](#net_dns_resolve)
 

@@ -29,6 +29,7 @@ flowchart LR
     n_progs_asm_freedom_s__print_css_dump["freedom.print_css_dump"]
     n_progs_asm_freedom_s__print_dom_dump["freedom.print_dom_dump"]
     n_progs_asm_freedom_s__resolve_redirect["freedom.resolve_redirect"]
+    n_progs_bsdsec_h__pledge["bsdsec.pledge"]
     n_progs_src_freedom_c__main --> n_progs_src_freedom_c__memcpy
     n_progs_src_freedom_c__main --> n_progs_src_freedom_c__printf
     n_progs_src_freedom_c__main --> n_progs_src_freedom_c__puts
@@ -42,6 +43,7 @@ flowchart LR
     n_progs_src_freedom_c__main -.-> n_progs_asm_freedom_s__print_css_dump
     n_progs_src_freedom_c__main -.-> n_progs_asm_freedom_s__print_dom_dump
     n_progs_src_freedom_c__main -.-> n_progs_asm_freedom_s__resolve_redirect
+    n_progs_src_freedom_c__main -.-> n_progs_bsdsec_h__pledge
 ```
 
 ## Functions
@@ -70,13 +72,13 @@ flowchart LR
 
 ### `net_dns_resolve`
 
-`function` | [progs/src/freedom.c:41](../../progs/src/freedom.c#L41)
+`function` | [progs/src/freedom.c:45](../../progs/src/freedom.c#L45)
 
 ```c
 int net_dns_resolve(const char *host);
 ```
 
-Ring-3 TLS build (phase 2 of docs/TLS_MIGRATION.md): host libc for sockets/stdio/strings (identical ABI numbers inside the guest); net_dns_resolve and tls_* link from the shared ring-3 TLS objects (progs/tls_u) instead of trapping kernel syscalls 200-203. stdlib.h * is deliberately absent: this file defines its own static atoi. include <stdio.h> include <string.h> include <unistd.h> include <sys/socket.h>
+ifdef FREEDOM_RING3_LIBC include "bsdsec.h" endif
 
 **Parameters**
 
@@ -92,7 +94,7 @@ Ring-3 TLS build (phase 2 of docs/TLS_MIGRATION.md): host libc for sockets/stdio
 
 ### `tls_handshake`
 
-`function` | [progs/src/freedom.c:42](../../progs/src/freedom.c#L42)
+`function` | [progs/src/freedom.c:46](../../progs/src/freedom.c#L46)
 
 ```c
 int tls_handshake(int fd, char *host);
@@ -119,7 +121,7 @@ Returns 0 on success, -1 with a diagnostic on the console. The session lives on 
 
 ### `tls_send`
 
-`function` | [progs/src/freedom.c:43](../../progs/src/freedom.c#L43)
+`function` | [progs/src/freedom.c:47](../../progs/src/freedom.c#L47)
 
 ```c
 int tls_send(int fd, char *buf, int len);
@@ -147,7 +149,7 @@ All-or-error.
 
 ### `tls_recv`
 
-`function` | [progs/src/freedom.c:44](../../progs/src/freedom.c#L44)
+`function` | [progs/src/freedom.c:48](../../progs/src/freedom.c#L48)
 
 ```c
 int tls_recv(int fd, char *buf, int len);
@@ -175,7 +177,7 @@ Receive decrypted application bytes.
 
 ### `socket`
 
-`function` | [progs/src/freedom.c:52](../../progs/src/freedom.c#L52)
+`function` | [progs/src/freedom.c:56](../../progs/src/freedom.c#L56)
 
 ```c
 int socket(int domain, int type, int proto);
@@ -199,7 +201,7 @@ else
 
 ### `connect`
 
-`function` | [progs/src/freedom.c:53](../../progs/src/freedom.c#L53)
+`function` | [progs/src/freedom.c:57](../../progs/src/freedom.c#L57)
 
 ```c
 int connect(int fd, void *addr, int addrlen);
@@ -221,7 +223,7 @@ int connect(int fd, void *addr, int addrlen);
 
 ### `sendto`
 
-`function` | [progs/src/freedom.c:54](../../progs/src/freedom.c#L54)
+`function` | [progs/src/freedom.c:58](../../progs/src/freedom.c#L58)
 
 ```c
 int sendto(int fd, char *buf, int len, int flags, void *to, int tolen);
@@ -246,7 +248,7 @@ int sendto(int fd, char *buf, int len, int flags, void *to, int tolen);
 
 ### `recvfrom`
 
-`function` | [progs/src/freedom.c:55](../../progs/src/freedom.c#L55)
+`function` | [progs/src/freedom.c:59](../../progs/src/freedom.c#L59)
 
 ```c
 int recvfrom(int fd, char *buf, int len, int flags, void *from, int *fromlen);
@@ -271,7 +273,7 @@ int recvfrom(int fd, char *buf, int len, int flags, void *from, int *fromlen);
 
 ### `close`
 
-`function` | [progs/src/freedom.c:56](../../progs/src/freedom.c#L56)
+`function` | [progs/src/freedom.c:60](../../progs/src/freedom.c#L60)
 
 ```c
 int close(int fd);
@@ -291,7 +293,7 @@ int close(int fd);
 
 ### `printf`
 
-`function` | [progs/src/freedom.c:63](../../progs/src/freedom.c#L63)
+`function` | [progs/src/freedom.c:67](../../progs/src/freedom.c#L67)
 
 ```c
 int printf(char *fmt, ...);
@@ -314,7 +316,7 @@ int printf(char *fmt, ...);
 
 ### `puts`
 
-`function` | [progs/src/freedom.c:64](../../progs/src/freedom.c#L64)
+`function` | [progs/src/freedom.c:68](../../progs/src/freedom.c#L68)
 
 ```c
 int puts(char *s);
@@ -336,7 +338,7 @@ int puts(char *s);
 
 ### `strlen`
 
-`function` | [progs/src/freedom.c:65](../../progs/src/freedom.c#L65)
+`function` | [progs/src/freedom.c:69](../../progs/src/freedom.c#L69)
 
 ```c
 int strlen(char *s);
@@ -358,7 +360,7 @@ int strlen(char *s);
 
 ### `strchr`
 
-`function` | [progs/src/freedom.c:66](../../progs/src/freedom.c#L66)
+`function` | [progs/src/freedom.c:70](../../progs/src/freedom.c#L70)
 
 ```c
 char *strchr(char *s, int c);
@@ -379,7 +381,7 @@ char *strchr(char *s, int c);
 
 ### `strcmp`
 
-`function` | [progs/src/freedom.c:67](../../progs/src/freedom.c#L67)
+`function` | [progs/src/freedom.c:71](../../progs/src/freedom.c#L71)
 
 ```c
 int strcmp(char *a, char *b);
@@ -402,7 +404,7 @@ int strcmp(char *a, char *b);
 
 ### `strncmp`
 
-`function` | [progs/src/freedom.c:68](../../progs/src/freedom.c#L68)
+`function` | [progs/src/freedom.c:72](../../progs/src/freedom.c#L72)
 
 ```c
 int strncmp(char *a, char *b, int n);
@@ -426,13 +428,13 @@ int strncmp(char *a, char *b, int n);
 
 ### `memcpy`
 
-`function` | [progs/src/freedom.c:69](../../progs/src/freedom.c#L69)
+`function` | [progs/src/freedom.c:73](../../progs/src/freedom.c#L73)
 
 ```c
 int memcpy(char *dst, char *src, int n);
 ```
 
-/** Docstring: Memory and string functions the kernel provides (kernel/string.c). ifndef ARM64_LIBC_STRING_H define ARM64_LIBC_STRING_H include <stddef.h>
+/** Docstring: Memory and string functions the kernel provides (kernel/string.c). ifndef PORT_LIBC_STRING_H define PORT_LIBC_STRING_H include <stddef.h>
 
 **Parameters**
 
@@ -444,7 +446,7 @@ int memcpy(char *dst, char *src, int n);
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`memcpy`](#memcpy) (arch/arm64/libc/string.h:5).
+> **Inherited:** Documentation from [`memcpy`](#memcpy) (arch/common/libc/string.h:5).
 
 *Called by:* [`main`](#main)
 
@@ -454,7 +456,7 @@ int memcpy(char *dst, char *src, int n);
 
 ### `memset`
 
-`function` | [progs/src/freedom.c:70](../../progs/src/freedom.c#L70)
+`function` | [progs/src/freedom.c:74](../../progs/src/freedom.c#L74)
 
 ```c
 int memset(char *dst, int c, int n);
@@ -476,7 +478,7 @@ int memset(char *dst, int c, int n);
 
 ### `putchar`
 
-`function` | [progs/src/freedom.c:71](../../progs/src/freedom.c#L71)
+`function` | [progs/src/freedom.c:75](../../progs/src/freedom.c#L75)
 
 ```c
 int putchar(int c);
@@ -496,7 +498,7 @@ int putchar(int c);
 
 ### `main`
 
-`function` | [progs/src/freedom.c:1129](../../progs/src/freedom.c#L1129)
+`function` | [progs/src/freedom.c:1133](../../progs/src/freedom.c#L1133)
 
 ```c
 int main(int argc, char **argv)
@@ -511,7 +513,7 @@ int main(int argc, char **argv)
 
 **Returns:** `int`
 
-*Calls:* [`fetch_css`](progs.asm.freedom.s.md#fetch_css), [`has_scheme`](progs.asm.freedom.s.md#has_scheme), [`looks_like_url`](progs.asm.freedom.s.md#looks_like_url), [`make_search`](progs.asm.freedom.s.md#make_search), [`print_css_dump`](progs.asm.freedom.s.md#print_css_dump), [`print_dom_dump`](progs.asm.freedom.s.md#print_dom_dump), [`resolve_redirect`](progs.asm.freedom.s.md#resolve_redirect), [`memcpy`](#memcpy), [`printf`](#printf), [`puts`](#puts), [`strcmp`](#strcmp), [`strlen`](#strlen) and 1 more
+*Calls:* [`fetch_css`](progs.asm.freedom.s.md#fetch_css), [`has_scheme`](progs.asm.freedom.s.md#has_scheme), [`looks_like_url`](progs.asm.freedom.s.md#looks_like_url), [`make_search`](progs.asm.freedom.s.md#make_search), [`print_css_dump`](progs.asm.freedom.s.md#print_css_dump), [`print_dom_dump`](progs.asm.freedom.s.md#print_dom_dump), [`resolve_redirect`](progs.asm.freedom.s.md#resolve_redirect), [`pledge`](progs.bsdsec.h.md#pledge), [`memcpy`](#memcpy), [`printf`](#printf), [`puts`](#puts), [`strcmp`](#strcmp) and 2 more
 
 ---
 
@@ -521,7 +523,7 @@ int main(int argc, char **argv)
 
 ### `FREEDOM_HOPS_MAX`
 
-`macro` | [progs/src/freedom.c:74](../../progs/src/freedom.c#L74)
+`macro` | [progs/src/freedom.c:78](../../progs/src/freedom.c#L78)
 
 ```c
 #define FREEDOM_HOPS_MAX
@@ -533,7 +535,7 @@ int main(int argc, char **argv)
 
 ### `FREEDOM_HDR_MAX`
 
-`macro` | [progs/src/freedom.c:75](../../progs/src/freedom.c#L75)
+`macro` | [progs/src/freedom.c:79](../../progs/src/freedom.c#L79)
 
 ```c
 #define FREEDOM_HDR_MAX
@@ -545,7 +547,7 @@ int main(int argc, char **argv)
 
 ### `FREEDOM_BUF`
 
-`macro` | [progs/src/freedom.c:76](../../progs/src/freedom.c#L76)
+`macro` | [progs/src/freedom.c:80](../../progs/src/freedom.c#L80)
 
 ```c
 #define FREEDOM_BUF
@@ -557,7 +559,7 @@ int main(int argc, char **argv)
 
 ### `FREEDOM_CHUNK_MAX`
 
-`macro` | [progs/src/freedom.c:77](../../progs/src/freedom.c#L77)
+`macro` | [progs/src/freedom.c:81](../../progs/src/freedom.c#L81)
 
 ```c
 #define FREEDOM_CHUNK_MAX
@@ -569,7 +571,7 @@ int main(int argc, char **argv)
 
 ### `FREEDOM_CSS_MAX`
 
-`macro` | [progs/src/freedom.c:78](../../progs/src/freedom.c#L78)
+`macro` | [progs/src/freedom.c:82](../../progs/src/freedom.c#L82)
 
 ```c
 #define FREEDOM_CSS_MAX
@@ -581,7 +583,7 @@ int main(int argc, char **argv)
 
 ### `FREEDOM_CSS_BUF`
 
-`macro` | [progs/src/freedom.c:79](../../progs/src/freedom.c#L79)
+`macro` | [progs/src/freedom.c:83](../../progs/src/freedom.c#L83)
 
 ```c
 #define FREEDOM_CSS_BUF
@@ -593,7 +595,7 @@ int main(int argc, char **argv)
 
 ### `FREEDOM_DOM_BUF`
 
-`macro` | [progs/src/freedom.c:80](../../progs/src/freedom.c#L80)
+`macro` | [progs/src/freedom.c:84](../../progs/src/freedom.c#L84)
 
 ```c
 #define FREEDOM_DOM_BUF
@@ -605,7 +607,7 @@ int main(int argc, char **argv)
 
 ### `FREEDOM_ATTR_MAX`
 
-`macro` | [progs/src/freedom.c:81](../../progs/src/freedom.c#L81)
+`macro` | [progs/src/freedom.c:85](../../progs/src/freedom.c#L85)
 
 ```c
 #define FREEDOM_ATTR_MAX
@@ -617,7 +619,7 @@ int main(int argc, char **argv)
 
 ### `FREEDOM_LINE_MAX`
 
-`macro` | [progs/src/freedom.c:82](../../progs/src/freedom.c#L82)
+`macro` | [progs/src/freedom.c:86](../../progs/src/freedom.c#L86)
 
 ```c
 #define FREEDOM_LINE_MAX

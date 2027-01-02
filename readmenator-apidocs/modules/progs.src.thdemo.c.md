@@ -48,7 +48,7 @@ flowchart LR
 
 **Returns:** `* * Ten`
 
-*Called by:* [`main`](progs.arm64.a64proc.c.md#main)
+*Called by:* [`main`](progs.port.portproc.c.md#main)
 
 ---
 

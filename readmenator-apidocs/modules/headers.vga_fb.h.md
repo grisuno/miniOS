@@ -345,7 +345,7 @@ void vga_fb_init(void);
 
 ---- Public API ----
 
-*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`__attribute__`](kernel.c.md#__attribute__)
+*Called by:* [`port_main`](arch.common.main.c.md#port_main), [`__attribute__`](kernel.c.md#__attribute__)
 
 ---
 
@@ -363,7 +363,7 @@ Feed one completed console line into the terminal history (the text-mode console
 
 The page keys drive the paging when the framebuffer terminal is up.
 
-*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`__attribute__`](kernel.c.md#__attribute__)
+*Called by:* [`port_main`](arch.common.main.c.md#port_main), [`__attribute__`](kernel.c.md#__attribute__)
 
 ---
 
@@ -1293,7 +1293,7 @@ int wm_close_pending(void);
 
 **Returns:** `int`
 
-*Called by:* [`arm64_task_wait`](arch.arm64.task.c.md#arm64_task_wait)
+*Called by:* [`port_task_wait`](arch.common.task.c.md#port_task_wait)
 
 ---
 
@@ -1307,7 +1307,7 @@ int wm_close_pending(void);
 void wm_clear_close(void);
 ```
 
-*Called by:* [`arm64_task_wait`](arch.arm64.task.c.md#arm64_task_wait)
+*Called by:* [`port_task_wait`](arch.common.task.c.md#port_task_wait)
 
 ---
 
@@ -1349,7 +1349,7 @@ void vga_fb_wait_tick(void);
 
 Desktop tick for a kernel wait loop (foreground process wait, mrun): runs vga_fb_mouse_tick at DESKTOP_TICK_INTERVAL unless the exec frame's timer ISR already owns it.
 
-*Called by:* [`arm64_task_wait`](arch.arm64.task.c.md#arm64_task_wait)
+*Called by:* [`port_task_wait`](arch.common.task.c.md#port_task_wait)
 
 ---
 
@@ -1365,7 +1365,7 @@ void vga_fb_poll_tick(void);
 
 The same whoever owns the desktop, for a port whose timer interrupt does not run it.
 
-*Called by:* [`arm64_desktop_turn`](arch.arm64.task.c.md#arm64_desktop_turn)
+*Called by:* [`port_desktop_turn`](arch.common.task.c.md#port_desktop_turn)
 
 ---
 
@@ -1702,7 +1702,7 @@ SYS_VGA_MODE toggles vga_fb_set_gfx_mode; while a ring-3 graphics program owns t
 |---|---|---|---|
 | `on` | `int` |  |  |
 
-*Called by:* [`arm64_graphics_release`](arch.arm64.task.c.md#arm64_graphics_release), [`ETREL_CHILD_STACK_SZ`](kernel.exec.c.md#etrel_child_stack_sz), [`k_run_rel`](kernel.exec.c.md#k_run_rel), [`sys_minios_vga_mode`](kernel.syscalls_desktop.c.md#sys_minios_vga_mode)
+*Called by:* [`port_graphics_release`](arch.common.task.c.md#port_graphics_release), [`ETREL_CHILD_STACK_SZ`](kernel.exec.c.md#etrel_child_stack_sz), [`k_run_rel`](kernel.exec.c.md#k_run_rel), [`sys_minios_vga_mode`](kernel.syscalls_desktop.c.md#sys_minios_vga_mode)
 
 ---
 

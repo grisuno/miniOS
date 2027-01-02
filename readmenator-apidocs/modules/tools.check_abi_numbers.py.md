@@ -65,7 +65,7 @@ flowchart LR
 
 ### `normalize`
 
-`function` | [tools/check_abi_numbers.py:142](../../tools/check_abi_numbers.py#L142)
+`function` | [tools/check_abi_numbers.py:138](../../tools/check_abi_numbers.py#L138)
 
 ```python
 def normalize(minios_name)
@@ -85,7 +85,7 @@ def normalize(minios_name)
 
 ### `parse_abi`
 
-`function` | [tools/check_abi_numbers.py:146](../../tools/check_abi_numbers.py#L146)
+`function` | [tools/check_abi_numbers.py:142](../../tools/check_abi_numbers.py#L142)
 
 ```python
 def parse_abi(path)
@@ -105,7 +105,7 @@ def parse_abi(path)
 
 ### `parse_ld_stubs`
 
-`function` | [tools/check_abi_numbers.py:157](../../tools/check_abi_numbers.py#L157)
+`function` | [tools/check_abi_numbers.py:153](../../tools/check_abi_numbers.py#L153)
 
 ```python
 def parse_ld_stubs(path)
@@ -127,7 +127,7 @@ Read the sibling ld's built-in libc stubs: symbol -> syscall number.
 
 ### `parse_dispatch`
 
-`function` | [tools/check_abi_numbers.py:164](../../tools/check_abi_numbers.py#L164)
+`function` | [tools/check_abi_numbers.py:160](../../tools/check_abi_numbers.py#L160)
 
 ```python
 def parse_dispatch(path)
@@ -147,7 +147,7 @@ def parse_dispatch(path)
 
 ### `main`
 
-`function` | [tools/check_abi_numbers.py:177](../../tools/check_abi_numbers.py#L177)
+`function` | [tools/check_abi_numbers.py:173](../../tools/check_abi_numbers.py#L173)
 
 ```python
 def main()
@@ -187,7 +187,7 @@ DEVIATIONS
 
 ### `ABI_RE`
 
-`constant` | [tools/check_abi_numbers.py:134](../../tools/check_abi_numbers.py#L134)
+`constant` | [tools/check_abi_numbers.py:130](../../tools/check_abi_numbers.py#L130)
 
 ```python
 ABI_RE = re.compile('#define\\s+(MINIOS_SYS_[A-Z0-9_]+)\\s+(\\d+)')
@@ -199,7 +199,7 @@ ABI_RE = re.compile('#define\\s+(MINIOS_SYS_[A-Z0-9_]+)\\s+(\\d+)')
 
 ### `TABLE_RE`
 
-`constant` | [tools/check_abi_numbers.py:135](../../tools/check_abi_numbers.py#L135)
+`constant` | [tools/check_abi_numbers.py:131](../../tools/check_abi_numbers.py#L131)
 
 ```python
 TABLE_RE
@@ -211,7 +211,7 @@ TABLE_RE
 
 ### `CASE_RE`
 
-`constant` | [tools/check_abi_numbers.py:136](../../tools/check_abi_numbers.py#L136)
+`constant` | [tools/check_abi_numbers.py:132](../../tools/check_abi_numbers.py#L132)
 
 ```python
 CASE_RE = re.compile('^\\s*case\\s+(\\d+)\\s*:[^/]*(?:/\\*\\s*([a-z0-9_]+))?')
@@ -223,7 +223,7 @@ CASE_RE = re.compile('^\\s*case\\s+(\\d+)\\s*:[^/]*(?:/\\*\\s*([a-z0-9_]+))?')
 
 ### `LD_STUB_RE`
 
-`constant` | [tools/check_abi_numbers.py:137](../../tools/check_abi_numbers.py#L137)
+`constant` | [tools/check_abi_numbers.py:133](../../tools/check_abi_numbers.py#L133)
 
 ```python
 LD_STUB_RE

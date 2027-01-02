@@ -29,7 +29,7 @@ flowchart LR
     n_progs_doomgeneric_w_wad_c__W_GenerateHashTable(["W_GenerateHashTable"])
     n_progs_doomgeneric_w_wad_c__W_CheckCorrectIWAD(["W_CheckCorrectIWAD"])
     n_progs_doomgeneric_w_wad_c__W_AddFile(["W_AddFile"])
-    n_arch_arm64_libc_string_h__strlen["string.strlen"]
+    n_arch_common_libc_string_h__strlen["string.strlen"]
     n_progs_doomgeneric_doomtype_h__strcasecmp["doomtype.strcasecmp"]
     n_progs_doomgeneric_i_swap_h__LONG["i_swap.LONG"]
     n_progs_doomgeneric_i_system_h__I_Error["i_system.I_Error"]
@@ -49,7 +49,7 @@ flowchart LR
     n_progs_doomgeneric_w_wad_c__W_ReleaseLumpName --> n_progs_doomgeneric_w_wad_c__W_ReleaseLumpNum
     n_progs_doomgeneric_w_wad_c__W_GenerateHashTable --> n_progs_doomgeneric_w_wad_c__W_LumpNameHash
     n_progs_doomgeneric_w_wad_c__W_CheckCorrectIWAD --> n_progs_doomgeneric_w_wad_c__W_CheckNumForName
-    n_progs_doomgeneric_w_wad_c__W_AddFile -.-> n_arch_arm64_libc_string_h__strlen
+    n_progs_doomgeneric_w_wad_c__W_AddFile -.-> n_arch_common_libc_string_h__strlen
     n_progs_doomgeneric_w_wad_c__W_AddFile -.-> n_progs_doomgeneric_doomtype_h__strcasecmp
     n_progs_doomgeneric_w_wad_c__W_AddFile -.-> n_progs_doomgeneric_i_swap_h__LONG
     n_progs_doomgeneric_w_wad_c__W_AddFile -.-> n_progs_doomgeneric_i_system_h__I_Error
@@ -120,7 +120,7 @@ wad_file_t *W_AddFile (char *filename)
 
 **Returns:** `wad_file_t *`
 
-*Calls:* [`strlen`](arch.arm64.libc.string.h.md#strlen), [`strcasecmp`](progs.doomgeneric.doomtype.h.md#strcasecmp), [`LONG`](progs.doomgeneric.i_swap.h.md#long), [`I_Error`](progs.doomgeneric.i_system.h.md#i_error), [`M_ExtractFileBase`](progs.doomgeneric.m_misc.h.md#m_extractfilebase), [`Z_Free`](progs.doomgeneric.z_zone.h.md#z_free), [`Z_Malloc`](progs.doomgeneric.z_zone.h.md#z_malloc)
+*Calls:* [`strlen`](arch.common.libc.string.h.md#strlen), [`strcasecmp`](progs.doomgeneric.doomtype.h.md#strcasecmp), [`LONG`](progs.doomgeneric.i_swap.h.md#long), [`I_Error`](progs.doomgeneric.i_system.h.md#i_error), [`M_ExtractFileBase`](progs.doomgeneric.m_misc.h.md#m_extractfilebase), [`Z_Free`](progs.doomgeneric.z_zone.h.md#z_free), [`Z_Malloc`](progs.doomgeneric.z_zone.h.md#z_malloc)
 
 ---
 
@@ -343,7 +343,7 @@ void W_ReleaseLumpName(char *name)
 void W_Profile (void)
 ```
 
-*Calls:* [`memcpy`](arch.arm64.libc.string.h.md#memcpy)
+*Calls:* [`memcpy`](arch.common.libc.string.h.md#memcpy)
 
 ---
 
@@ -357,7 +357,7 @@ void W_Profile (void)
 void W_GenerateHashTable(void)
 ```
 
-*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset), [`W_LumpNameHash`](#w_lumpnamehash), [`Z_Free`](progs.doomgeneric.z_zone.h.md#z_free), [`Z_Malloc`](progs.doomgeneric.z_zone.h.md#z_malloc)
+*Calls:* [`memset`](arch.common.libc.string.h.md#memset), [`W_LumpNameHash`](#w_lumpnamehash), [`Z_Free`](progs.doomgeneric.z_zone.h.md#z_free), [`Z_Malloc`](progs.doomgeneric.z_zone.h.md#z_malloc)
 
 ---
 

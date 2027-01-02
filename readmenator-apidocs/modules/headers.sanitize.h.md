@@ -34,7 +34,7 @@ Docstring: sanitize.h -- Single choke point for syscall argument checks.
 #define SANITIZE_RANGE(ptr, len)
 ```
 
-*Called by:* [`proc_sec_prctl`](kernel.proc_sec.c.md#proc_sec_prctl), [`proc_sec_seccomp`](kernel.proc_sec.c.md#proc_sec_seccomp), [`FIONREAD`](kernel.syscalls.c.md#fionread), [`PROC_SELF_EXE`](kernel.syscalls.c.md#proc_self_exe), [`clock_gettime`](kernel.syscalls.c.md#clock_gettime), [`node`](kernel.syscalls.c.md#node), [`DOOM_FRAME`](kernel.syscalls_desktop.c.md#doom_frame), [`sys_minios_clip_get`](kernel.syscalls_desktop.c.md#sys_minios_clip_get), [`sys_minios_clip_set`](kernel.syscalls_desktop.c.md#sys_minios_clip_set), [`sys_minios_dir_list`](kernel.syscalls_desktop.c.md#sys_minios_dir_list), [`sys_minios_fb_info`](kernel.syscalls_desktop.c.md#sys_minios_fb_info), [`sys_minios_mouse`](kernel.syscalls_desktop.c.md#sys_minios_mouse) and 5 more
+*Called by:* [`proc_sec_prctl`](kernel.proc_sec.c.md#proc_sec_prctl), [`proc_sec_seccomp`](kernel.proc_sec.c.md#proc_sec_seccomp), [`sys_linux_epoll_ctl`](kernel.select.c.md#sys_linux_epoll_ctl), [`sys_linux_epoll_pwait`](kernel.select.c.md#sys_linux_epoll_pwait), [`sys_linux_epoll_wait`](kernel.select.c.md#sys_linux_epoll_wait), [`sys_linux_ppoll`](kernel.select.c.md#sys_linux_ppoll), [`FIONREAD`](kernel.syscalls.c.md#fionread), [`PROC_SELF_EXE`](kernel.syscalls.c.md#proc_self_exe), [`clock_gettime`](kernel.syscalls.c.md#clock_gettime), [`node`](kernel.syscalls.c.md#node), [`DOOM_FRAME`](kernel.syscalls_desktop.c.md#doom_frame), [`sys_minios_clip_get`](kernel.syscalls_desktop.c.md#sys_minios_clip_get) and 9 more
 
 ---
 
@@ -48,7 +48,7 @@ Docstring: sanitize.h -- Single choke point for syscall argument checks.
 #define SANITIZE_STR(ptr, maxlen)
 ```
 
-*Called by:* [`PROC_SELF_EXE`](kernel.syscalls.c.md#proc_self_exe), [`sys_minios_dir_list`](kernel.syscalls_desktop.c.md#sys_minios_dir_list), [`sys_minios_dns`](kernel.syscalls_desktop.c.md#sys_minios_dns), [`sys_minios_gfx_title`](kernel.syscalls_desktop.c.md#sys_minios_gfx_title), [`sys_minios_setting`](kernel.syscalls_desktop.c.md#sys_minios_setting), [`sys_linux_execve`](kernel.syscalls_proc.c.md#sys_linux_execve)
+*Called by:* [`sys_unveil`](kernel.pledge.c.md#sys_unveil), [`PROC_SELF_EXE`](kernel.syscalls.c.md#proc_self_exe), [`sys_minios_dir_list`](kernel.syscalls_desktop.c.md#sys_minios_dir_list), [`sys_minios_dns`](kernel.syscalls_desktop.c.md#sys_minios_dns), [`sys_minios_gfx_title`](kernel.syscalls_desktop.c.md#sys_minios_gfx_title), [`sys_minios_setting`](kernel.syscalls_desktop.c.md#sys_minios_setting), [`sys_linux_execve`](kernel.syscalls_proc.c.md#sys_linux_execve)
 
 ---
 

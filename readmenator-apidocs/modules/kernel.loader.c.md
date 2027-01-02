@@ -1,14 +1,14 @@
 # `kernel/loader.c`
 
-> Source: [kernel/loader.c:1](../../kernel/loader.c#L1) | language `c` | coverage 14.0% | [API index](../index.md)
+> Source: [kernel/loader.c:1](../../kernel/loader.c#L1) | language `c` | coverage 15.1% | [API index](../index.md)
 
 ================================================================
 
 ## Contents
 
 - **Structs:** [`Elf64_Shdr`](#elf64_shdr), [`Elf64_Sym`](#elf64_sym), [`Elf64_Rela`](#elf64_rela), [`Elf64_Phdr`](#elf64_phdr), [`exec_range`](#exec_range), [`LdsoLibEnt`](#ldsolibent)
-- **Functions:** [`elf_load`](#elf_load), [`inodes`](#inodes), [`ldso_pseudo_stat`](#ldso_pseudo_stat), [`ldso_pseudo_read`](#ldso_pseudo_read), [`consistent`](#consistent), [`images`](#images), [`ldso_bind_into`](#ldso_bind_into), [`load_exec_elf`](#load_exec_elf), [`process`](#process), [`base_out`](#base_out), [`elf_wants_process`](#elf_wants_process), [`load_exec_elf_into`](#load_exec_elf_into), [`time`](#time)
-- **Macros:** [`ELF64_R_SYM`](#elf64_r_sym), [`ELF64_R_TYPE`](#elf64_r_type), [`SHN_UNDEF`](#shn_undef), [`ETREL_IMAGE_MAX`](#etrel_image_max), [`SHT_SYMTAB`](#sht_symtab), [`SHT_STRTAB`](#sht_strtab), [`SHT_RELA`](#sht_rela), [`SHT_PROGBITS`](#sht_progbits), [`SHT_NOBITS`](#sht_nobits), [`SHF_ALLOC`](#shf_alloc), [`SHF_EXECINSTR`](#shf_execinstr), [`EM_X86_64`](#em_x86_64), [`PT_LOAD`](#pt_load), [`PT_NOTE`](#pt_note), [`ELF_NOTE_HDR`](#elf_note_hdr), [`ELF_NOTE_ALIGN`](#elf_note_align), [`R_X86_64_64`](#r_x86_64_64), [`R_X86_64_PC32`](#r_x86_64_pc32), [`R_X86_64_PLT32`](#r_x86_64_plt32), [`R_X86_64_GLOB_DAT`](#r_x86_64_glob_dat), [`R_X86_64_JUMP_SLOT`](#r_x86_64_jump_slot), [`R_X86_64_RELATIVE`](#r_x86_64_relative), [`R_X86_64_32`](#r_x86_64_32), [`R_X86_64_32S`](#r_x86_64_32s), [`R_X86_64_IRELATIVE`](#r_x86_64_irelative), [`PF_X`](#pf_x), [`ELF_MAX_SEGMENTS`](#elf_max_segments), [`ELF_NAME_MAX`](#elf_name_max), [`SHT_NOTE`](#sht_note), [`SIGN_NOTE_NAME`](#sign_note_name)
+- **Functions:** [`elf_load`](#elf_load), [`inodes`](#inodes), [`ldso_pseudo_stat`](#ldso_pseudo_stat), [`ldso_pseudo_read`](#ldso_pseudo_read), [`consistent`](#consistent), [`images`](#images), [`ldso_bind_into`](#ldso_bind_into), [`load_exec_elf`](#load_exec_elf), [`process`](#process), [`base_out`](#base_out), [`elf_wants_process`](#elf_wants_process), [`elf_static_end`](#elf_static_end), [`exec_initial_brk`](#exec_initial_brk), [`load_exec_elf_into`](#load_exec_elf_into)
+- **Macros:** [`ELF64_R_SYM`](#elf64_r_sym), [`ELF64_R_TYPE`](#elf64_r_type), [`SHN_UNDEF`](#shn_undef), [`ETREL_IMAGE_MAX`](#etrel_image_max), [`SHT_SYMTAB`](#sht_symtab), [`SHT_STRTAB`](#sht_strtab), [`SHT_RELA`](#sht_rela), [`SHT_PROGBITS`](#sht_progbits), [`SHT_NOBITS`](#sht_nobits), [`SHF_ALLOC`](#shf_alloc), [`SHF_EXECINSTR`](#shf_execinstr), [`EM_X86_64`](#em_x86_64), [`PT_LOAD`](#pt_load), [`PT_DYNAMIC`](#pt_dynamic), [`PT_INTERP`](#pt_interp), [`PT_NOTE`](#pt_note), [`ELF_NOTE_HDR`](#elf_note_hdr), [`ELF_NOTE_ALIGN`](#elf_note_align), [`R_X86_64_64`](#r_x86_64_64), [`R_X86_64_PC32`](#r_x86_64_pc32), [`R_X86_64_PLT32`](#r_x86_64_plt32), [`R_X86_64_GLOB_DAT`](#r_x86_64_glob_dat), [`R_X86_64_JUMP_SLOT`](#r_x86_64_jump_slot), [`R_X86_64_RELATIVE`](#r_x86_64_relative), [`R_X86_64_32`](#r_x86_64_32), [`R_X86_64_32S`](#r_x86_64_32s), [`R_X86_64_IRELATIVE`](#r_x86_64_irelative), [`PF_X`](#pf_x), [`ELF_MAX_SEGMENTS`](#elf_max_segments), [`ELF_NAME_MAX`](#elf_name_max), [`SHT_NOTE`](#sht_note), [`SIGN_NOTE_NAME`](#sign_note_name)
 
 ## Type Diagram
 
@@ -139,7 +139,7 @@ typedef struct
 
 ### `exec_range`
 
-`struct` | [kernel/loader.c:104](../../kernel/loader.c#L104)
+`struct` | [kernel/loader.c:106](../../kernel/loader.c#L106)
 
 ```c
 struct exec_range { unsigned long start, end; };
@@ -151,7 +151,7 @@ struct exec_range { unsigned long start, end; };
 
 ### `LdsoLibEnt`
 
-`struct` | [kernel/loader.c:388](../../kernel/loader.c#L388)
+`struct` | [kernel/loader.c:390](../../kernel/loader.c#L390)
 
 ```c
 typedef struct
@@ -165,7 +165,7 @@ typedef struct
 
 ### `elf_load`
 
-`function` | [kernel/loader.c:136](../../kernel/loader.c#L136)
+`function` | [kernel/loader.c:138](../../kernel/loader.c#L138)
 
 ```c
 void *elf_load(void *data, unsigned size, void **base_out)
@@ -189,7 +189,7 @@ void *elf_load(void *data, unsigned size, void **base_out)
 
 ### `inodes`
 
-`function` | [kernel/loader.c:381](../../kernel/loader.c#L381)
+`function` | [kernel/loader.c:383](../../kernel/loader.c#L383)
 
 ```c
 * Pseudo inodes (LDSO_INO_BASE + slot) keep registry pages apart from * MiniFS inodes in the shared cache. No unload in v1: slots and file * copies live for the machine's life, and the refcount names
@@ -209,7 +209,7 @@ void *elf_load(void *data, unsigned size, void **base_out)
 
 ### `ldso_pseudo_stat`
 
-`function` | [kernel/loader.c:402](../../kernel/loader.c#L402)
+`function` | [kernel/loader.c:404](../../kernel/loader.c#L404)
 
 ```c
 int ldso_pseudo_stat(int ino, unsigned long *size_out)
@@ -230,7 +230,7 @@ int ldso_pseudo_stat(int ino, unsigned long *size_out)
 
 ### `ldso_pseudo_read`
 
-`function` | [kernel/loader.c:416](../../kernel/loader.c#L416)
+`function` | [kernel/loader.c:418](../../kernel/loader.c#L418)
 
 ```c
 int ldso_pseudo_read(int ino, void *dst, unsigned long off, unsigned len)
@@ -253,7 +253,7 @@ int ldso_pseudo_read(int ino, void *dst, unsigned long off, unsigned len)
 
 ### `consistent`
 
-`function` | [kernel/loader.c:579](../../kernel/loader.c#L579)
+`function` | [kernel/loader.c:581](../../kernel/loader.c#L581)
 
 ```c
 * consistent (the next exec forgets them, a dying window frees them), * and only reports. */ sta...
@@ -276,7 +276,7 @@ int ldso_pseudo_read(int ino, void *dst, unsigned long off, unsigned len)
 
 ### `images`
 
-`function` | [kernel/loader.c:790](../../kernel/loader.c#L790)
+`function` | [kernel/loader.c:792](../../kernel/loader.c#L792)
 
 ```c
 * Static images (no dynamic section, or none needed) return 0 at * once, so the legacy paths never observe a difference. Live callers * pass cr3 0 and vma 0 (current tables, legacy view already bound)
@@ -297,7 +297,7 @@ int ldso_pseudo_read(int ino, void *dst, unsigned long off, unsigned len)
 
 ### `ldso_bind_into`
 
-`function` | [kernel/loader.c:794](../../kernel/loader.c#L794)
+`function` | [kernel/loader.c:796](../../kernel/loader.c#L796)
 
 ```c
 int ldso_bind_into(void *data, unsigned size, unsigned long base, unsigned long cr3, vma_ctx_t *vma)
@@ -329,7 +329,7 @@ Static images (no dynamic section, or none needed) return 0 at once, so the lega
 
 ### `load_exec_elf`
 
-`function` | [kernel/loader.c:1262](../../kernel/loader.c#L1262)
+`function` | [kernel/loader.c:1264](../../kernel/loader.c#L1264)
 
 ```c
 void *load_exec_elf(void *data, unsigned size)
@@ -346,7 +346,7 @@ ET_REL relocatable .o
 
 **Returns:** `void *`
 
-> **Inherited:** Documentation from [`load_exec_elf`](#load_exec_elf) (headers/kernel.h:740).
+> **Inherited:** Documentation from [`load_exec_elf`](#load_exec_elf) (headers/kernel.h:757).
 
 *Calls:* [`ALIGN_UP`](headers.kernel.h.md#align_up), [`aslr_brk_pages`](headers.sched.h.md#aslr_brk_pages), [`aslr_dyn_base`](headers.sched.h.md#aslr_dyn_base), [`aslr_mmap_pages`](headers.sched.h.md#aslr_mmap_pages), [`spin_restore_irq`](headers.spinlock.h.md#spin_restore_irq), [`spin_save_irq`](headers.spinlock.h.md#spin_save_irq), [`ldso_bind_into`](#ldso_bind_into), [`AddonState.load`](mcp.minios_addons.py.md#addonstate-load)
 
@@ -356,7 +356,7 @@ ET_REL relocatable .o
 
 ### `process`
 
-`function` | [kernel/loader.c:1288](../../kernel/loader.c#L1288)
+`function` | [kernel/loader.c:1290](../../kernel/loader.c#L1290)
 
 ```c
 * atomic section: a 100 Hz tick between two segments would switch * CR3 into another process (copies landing in its pages, NX marks * and brk carved from its view) and corrupt whoever loses. The * iso
@@ -377,7 +377,7 @@ ET_REL relocatable .o
 
 ### `base_out`
 
-`function` | [kernel/loader.c:1395](../../kernel/loader.c#L1395)
+`function` | [kernel/loader.c:1397](../../kernel/loader.c#L1397)
 
 ```c
 * the link base via base_out (0 when the caller runs static images * only: the dynamic binder needs the same base the segments used, * and ASLR never repeats it). Shared graphics slots are never * written. Returns the entry VA, or 0 with a diagnostic. Relocation * fixups stay with the caller: static images need none, and DT_NEEDED * images bind through ldso_bind_into once their VMA context exists. * No function symbol is ever resolved to a null address: * unresolvable imports stay zero and fault only if called. */ /* 1 when one PT_NOTE segment [off, off + len) of the image carries the * MiniOS process note with a nonzero descriptor. Every field is checked * against the segment before it is read. */
@@ -398,7 +398,7 @@ ET_REL relocatable .o
 
 ### `elf_wants_process`
 
-`function` | [kernel/loader.c:1432](../../kernel/loader.c#L1432)
+`function` | [kernel/loader.c:1434](../../kernel/loader.c#L1434)
 
 ```c
 int elf_wants_process(const void *data, unsigned size)
@@ -419,17 +419,63 @@ Header and program-header table are bounds checked like load_exec_elf_into; any 
 
 ---
 
+<a id="elf_static_end"></a>
+
+### `elf_static_end`
+
+`function` | [kernel/loader.c:1460](../../kernel/loader.c#L1460)
+
+```c
+unsigned long elf_static_end(const void *data)
+```
+
+End of the highest segment of a fixed-address static program, 0 for any other kind. load_exec_elf_into has validated the headers.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `data` | `void *` |  |  |
+
+**Returns:** `unsigned long`
+
+---
+
+<a id="exec_initial_brk"></a>
+
+### `exec_initial_brk`
+
+`function` | [kernel/loader.c:1476](../../kernel/loader.c#L1476)
+
+```c
+unsigned long exec_initial_brk(unsigned long end)
+```
+
+First program break after an image that ends at end: page aligned and slid by a random number of pages.
+
+0 when the image reaches the heap cap.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `end` | `unsigned long` |  |  |
+
+**Returns:** `unsigned long`
+
+*Calls:* [`ALIGN_UP`](headers.kernel.h.md#align_up), [`aslr_brk_pages`](headers.sched.h.md#aslr_brk_pages)
+
+---
+
 <a id="load_exec_elf_into"></a>
 
 ### `load_exec_elf_into`
 
-`function` | [kernel/loader.c:1456](../../kernel/loader.c#L1456)
+`function` | [kernel/loader.c:1485](../../kernel/loader.c#L1485)
 
 ```c
 void *load_exec_elf_into(void *data, unsigned size, unsigned long cr3, unsigned long *brk_out, unsigned long *base_out)
 ```
-
-process note
 
 **Parameters**
 
@@ -443,31 +489,7 @@ process note
 
 **Returns:** `void *`
 
-> **Inherited:** Documentation from [`load_exec_elf_into`](#load_exec_elf_into) (headers/kernel.h:742).
-
-*Calls:* [`ALIGN_UP`](headers.kernel.h.md#align_up), [`aslr_brk_pages`](headers.sched.h.md#aslr_brk_pages), [`aslr_dyn_base`](headers.sched.h.md#aslr_dyn_base), [`spin_restore_irq`](headers.spinlock.h.md#spin_restore_irq), [`spin_save_irq`](headers.spinlock.h.md#spin_save_irq)
-
----
-
-<a id="time"></a>
-
-### `time`
-
-`function` | [kernel/loader.c:1520](../../kernel/loader.c#L1520)
-
-```c
-* time (with the failing offset);
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `offset` | `with the failing` |  |  |
-
-**Returns:** `*`
-
-*Calls:* [`spin_restore_irq`](headers.spinlock.h.md#spin_restore_irq), [`spin_save_irq`](headers.spinlock.h.md#spin_save_irq)
+*Calls:* [`aslr_dyn_base`](headers.sched.h.md#aslr_dyn_base), [`spin_restore_irq`](headers.spinlock.h.md#spin_restore_irq), [`spin_save_irq`](headers.spinlock.h.md#spin_save_irq)
 
 ---
 
@@ -637,11 +659,35 @@ Measured need (2026-09, host gcc -O2): ld.o carries a 12.6 MB .bss and loads at 
 
 ---
 
+<a id="pt_dynamic"></a>
+
+### `PT_DYNAMIC`
+
+`macro` | [kernel/loader.c:83](../../kernel/loader.c#L83)
+
+```c
+#define PT_DYNAMIC
+```
+
+---
+
+<a id="pt_interp"></a>
+
+### `PT_INTERP`
+
+`macro` | [kernel/loader.c:84](../../kernel/loader.c#L84)
+
+```c
+#define PT_INTERP
+```
+
+---
+
 <a id="pt_note"></a>
 
 ### `PT_NOTE`
 
-`macro` | [kernel/loader.c:83](../../kernel/loader.c#L83)
+`macro` | [kernel/loader.c:85](../../kernel/loader.c#L85)
 
 ```c
 #define PT_NOTE
@@ -653,7 +699,7 @@ Measured need (2026-09, host gcc -O2): ld.o carries a 12.6 MB .bss and loads at 
 
 ### `ELF_NOTE_HDR`
 
-`macro` | [kernel/loader.c:87](../../kernel/loader.c#L87)
+`macro` | [kernel/loader.c:89](../../kernel/loader.c#L89)
 
 ```c
 #define ELF_NOTE_HDR
@@ -667,7 +713,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `ELF_NOTE_ALIGN`
 
-`macro` | [kernel/loader.c:88](../../kernel/loader.c#L88)
+`macro` | [kernel/loader.c:90](../../kernel/loader.c#L90)
 
 ```c
 #define ELF_NOTE_ALIGN
@@ -679,7 +725,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `R_X86_64_64`
 
-`macro` | [kernel/loader.c:90](../../kernel/loader.c#L90)
+`macro` | [kernel/loader.c:92](../../kernel/loader.c#L92)
 
 ```c
 #define R_X86_64_64
@@ -691,7 +737,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `R_X86_64_PC32`
 
-`macro` | [kernel/loader.c:91](../../kernel/loader.c#L91)
+`macro` | [kernel/loader.c:93](../../kernel/loader.c#L93)
 
 ```c
 #define R_X86_64_PC32
@@ -703,7 +749,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `R_X86_64_PLT32`
 
-`macro` | [kernel/loader.c:92](../../kernel/loader.c#L92)
+`macro` | [kernel/loader.c:94](../../kernel/loader.c#L94)
 
 ```c
 #define R_X86_64_PLT32
@@ -715,7 +761,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `R_X86_64_GLOB_DAT`
 
-`macro` | [kernel/loader.c:93](../../kernel/loader.c#L93)
+`macro` | [kernel/loader.c:95](../../kernel/loader.c#L95)
 
 ```c
 #define R_X86_64_GLOB_DAT
@@ -727,7 +773,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `R_X86_64_JUMP_SLOT`
 
-`macro` | [kernel/loader.c:94](../../kernel/loader.c#L94)
+`macro` | [kernel/loader.c:96](../../kernel/loader.c#L96)
 
 ```c
 #define R_X86_64_JUMP_SLOT
@@ -739,7 +785,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `R_X86_64_RELATIVE`
 
-`macro` | [kernel/loader.c:95](../../kernel/loader.c#L95)
+`macro` | [kernel/loader.c:97](../../kernel/loader.c#L97)
 
 ```c
 #define R_X86_64_RELATIVE
@@ -751,7 +797,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `R_X86_64_32`
 
-`macro` | [kernel/loader.c:96](../../kernel/loader.c#L96)
+`macro` | [kernel/loader.c:98](../../kernel/loader.c#L98)
 
 ```c
 #define R_X86_64_32
@@ -763,7 +809,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `R_X86_64_32S`
 
-`macro` | [kernel/loader.c:97](../../kernel/loader.c#L97)
+`macro` | [kernel/loader.c:99](../../kernel/loader.c#L99)
 
 ```c
 #define R_X86_64_32S
@@ -775,7 +821,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `R_X86_64_IRELATIVE`
 
-`macro` | [kernel/loader.c:98](../../kernel/loader.c#L98)
+`macro` | [kernel/loader.c:100](../../kernel/loader.c#L100)
 
 ```c
 #define R_X86_64_IRELATIVE
@@ -787,7 +833,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `PF_X`
 
-`macro` | [kernel/loader.c:100](../../kernel/loader.c#L100)
+`macro` | [kernel/loader.c:102](../../kernel/loader.c#L102)
 
 ```c
 #define PF_X
@@ -799,7 +845,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `ELF_MAX_SEGMENTS`
 
-`macro` | [kernel/loader.c:101](../../kernel/loader.c#L101)
+`macro` | [kernel/loader.c:103](../../kernel/loader.c#L103)
 
 ```c
 #define ELF_MAX_SEGMENTS
@@ -811,7 +857,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `ELF_NAME_MAX`
 
-`macro` | [kernel/loader.c:102](../../kernel/loader.c#L102)
+`macro` | [kernel/loader.c:104](../../kernel/loader.c#L104)
 
 ```c
 #define ELF_NAME_MAX
@@ -823,7 +869,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `SHT_NOTE`
 
-`macro` | [kernel/loader.c:1067](../../kernel/loader.c#L1067)
+`macro` | [kernel/loader.c:1069](../../kernel/loader.c#L1069)
 
 ```c
 #define SHT_NOTE
@@ -835,7 +881,7 @@ ELF note header (namesz, descsz, type); name and descriptor follow, each padded 
 
 ### `SIGN_NOTE_NAME`
 
-`macro` | [kernel/loader.c:1069](../../kernel/loader.c#L1069)
+`macro` | [kernel/loader.c:1071](../../kernel/loader.c#L1071)
 
 ```c
 #define SIGN_NOTE_NAME

@@ -1,497 +1,465 @@
-# API (page 22 of 25)
+# API (page 22 of 27)
 Previous: [API_p21.md](API_p21.md)
 
-## progs/src/json.c
-- `js_str` (function) `progs/src/json.c:5` `* members keep their key in js_str (the member value node) and their value * in the node itself, and object members...`
-- `free` (function) `progs/src/json.c:14` `void free();`
-- `printf` (function) `progs/src/json.c:15` `int printf();`
-- `putchar` (function) `progs/src/json.c:16` `int putchar();`
-- `puts` (function) `progs/src/json.c:17` `int puts();`
-- `strlen` (function) `progs/src/json.c:18` `int strlen();`
-- `strcmp` (function) `progs/src/json.c:19` `int strcmp();`
-- `fopen` (function) `progs/src/json.c:20` `void *fopen();`
-- `fclose` (function) `progs/src/json.c:21` `int fclose();`
-- `fread` (function) `progs/src/json.c:22` `int fread();`
-- `fseek` (function) `progs/src/json.c:23` `int fseek();`
-- `ftell` (function) `progs/src/json.c:24` `int ftell();`
-- `rewind` (function) `progs/src/json.c:25` `void rewind();`
-- `js_read_all` (function) `progs/src/json.c:58` `static char *js_read_all(const char *name, int *len)`
-- `js_new` (function) `progs/src/json.c:76` `static int js_new(void)`
-- `js_skip_ws` (function) `progs/src/json.c:81` `static void js_skip_ws(void)`
-- `js_peek` (function) `progs/src/json.c:89` `static int js_peek(void)`
-- `js_parse_string` (function) `progs/src/json.c:97` `static int js_parse_string(void)`
-- `js_parse_number` (function) `progs/src/json.c:133` `static int js_parse_number(void)`
-- `js_key_match` (function) `progs/src/json.c:143` `static int js_key_match(int child, const char *key)`
-- `js_parse_object` (function) `progs/src/json.c:147` `static int js_parse_object(void)`
-- `js_parse_array` (function) `progs/src/json.c:182` `static int js_parse_array(void)`
-- `js_parse_value` (function) `progs/src/json.c:211` `static int js_parse_value(void)`
-- `js_indent` (function) `progs/src/json.c:281` `static void js_indent(int n)`
-- `js_print_str` (function) `progs/src/json.c:286` `static void js_print_str(const char *s)`
-- `js_print_value` (function) `progs/src/json.c:303` `static void js_print_value(int node, int depth)`
-- `js_find_member` (function) `progs/src/json.c:347` `static int js_find_member(int obj, const char *key)`
-- `js_array_at` (function) `progs/src/json.c:357` `static int js_array_at(int arr, int idx)`
-- `js_query` (function) `progs/src/json.c:369` `static int js_query(int root, const char *path)`
-- `main` (function) `progs/src/json.c:401` `int main(int argc, char **argv)`
+## progs/pokemon/platform_minios.c
+Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `headers/audio.h`, `progs/minios_abi.h`, `progs/minios_png.h`
+- `sys_time_ms` (function) `progs/pokemon/platform_minios.c:70` `static long sys_time_ms(void)`
+- `sys_kbd` (function) `progs/pokemon/platform_minios.c:76` `static long sys_kbd(void)`
+- `sys_nk_frame` (function) `progs/pokemon/platform_minios.c:82` `static long sys_nk_frame(int *origin)`
+- `sys_mouse` (function) `progs/pokemon/platform_minios.c:88` `static long sys_mouse(int *xybw)`
+- `sys_vga_mode` (function) `progs/pokemon/platform_minios.c:94` `static long sys_vga_mode(int on)`
+- `sys_kbd_raw` (function) `progs/pokemon/platform_minios.c:100` `static long sys_kbd_raw(int on)`
+- `sys_palette` (function) `progs/pokemon/platform_minios.c:106` `static long sys_palette(const unsigned char *pal)`
+- `sys_gfx_title` (function) `progs/pokemon/platform_minios.c:112` `static long sys_gfx_title(const char *t)`
+- `sys_tone` (function) `progs/pokemon/platform_minios.c:118` `static long sys_tone(unsigned f)`
+- `sys_pcm2_open` (function) `progs/pokemon/platform_minios.c:124` `static long sys_pcm2_open(long flags)`
+- `sys_pcm2_write` (function) `progs/pokemon/platform_minios.c:130` `static long sys_pcm2_write(const void *buf, long len)`
+- `sys_pcm2_close` (function) `progs/pokemon/platform_minios.c:136` `static void sys_pcm2_close(void)`
+- `gain` (function) `progs/pokemon/platform_minios.c:143` `* timing gain (overshoot is microseconds against millisecond waits).
+ * Difference-based, so it s...`
+- `gb_platform_set_debug` (function) `progs/pokemon/platform_minios.c:191` `void gb_platform_set_debug(bool enabled)`
+- `audio` (function) `progs/pokemon/platform_minios.c:219` `* PC speaker audio (DOOM-style: sparse syscalls from poll points) * * Per rendered frame, live voice frequencies...`
+- `minios_audio_sample` (function) `progs/pokemon/platform_minios.c:263` `static void minios_audio_sample(GBContext *ctx, int16_t left, int16_t right)`
+- `gb_voice_in_range` (function) `progs/pokemon/platform_minios.c:307` `static bool gb_voice_in_range(unsigned f)`
+- `sample_apu_voices` (function) `progs/pokemon/platform_minios.c:311` `static void sample_apu_voices(gb_voice_t *v)`
+- `minios_audio_play` (function) `progs/pokemon/platform_minios.c:331` `static void minios_audio_play(const gb_voice_t *v, bool pcm_audible,
+                            ...`
+- `rebuild_joypad` (function) `progs/pokemon/platform_minios.c:403` `static void rebuild_joypad(void)`
+- `poll_keyboard` (function) `progs/pokemon/platform_minios.c:417` `static void poll_keyboard(void)`
+- `push_332_palette` (function) `progs/pokemon/platform_minios.c:456` `static void push_332_palette(void)` -- 3-3-2 RGB palette ramp, pushed ONCE at init (not per frame). * Pixel index = (R & 0xE0) | ((G & 0xE0) >> 3) | ((B &...
+- `menu` (function) `progs/pokemon/platform_minios.c:572` `* FILE menu (no Nuklear on purpose) * * A 16 px menu bar lives in the top margin the 2x GB image never touches * (it...`
+- `ui_fringe_dirty` (function) `progs/pokemon/platform_minios.c:621` `static bool ui_fringe_dirty(uint32_t now)`
+- `ui_fringe_sync` (function) `progs/pokemon/platform_minios.c:627` `static void ui_fringe_sync(uint32_t now)`
+- `menu_fill` (function) `progs/pokemon/platform_minios.c:633` `static void menu_fill(int x0, int y0, int w, int h, uint8_t idx)`
+- `menu_text` (function) `progs/pokemon/platform_minios.c:646` `static void menu_text(int x, int y, const char *s, uint8_t fg)`
+- `menu_osd` (function) `progs/pokemon/platform_minios.c:665` `static void menu_osd(const char *s)`
+- `menu_draw` (function) `progs/pokemon/platform_minios.c:671` `static void menu_draw(void)`
+- `menu_item_at` (function) `progs/pokemon/platform_minios.c:701` `static int menu_item_at(int lx, int ly)`
+- `menu_do_save` (function) `progs/pokemon/platform_minios.c:708` `static void menu_do_save(void)`
+- `menu_do_load` (function) `progs/pokemon/platform_minios.c:724` `static void menu_do_load(void)`
+- `menu_activate` (function) `progs/pokemon/platform_minios.c:743` `static void menu_activate(int it)`
+- `poll_menu` (function) `progs/pokemon/platform_minios.c:777` `static void poll_menu(void)` -- Esc toggles, Up/Down move, Enter activates; the mouse is a bonus. * PS/2 Set 1: Esc = 0x01, Up = 0x48, Down = 0x50...
+- `pokemon_art_load_one` (function) `progs/pokemon/platform_minios.c:845` `static int pokemon_art_load_one(const char *path, unsigned char **rgb,
+                          ...`
+- `pokemon_art_load` (function) `progs/pokemon/platform_minios.c:870` `static void pokemon_art_load(void)`
+- `pokemon_art_draw_one` (function) `progs/pokemon/platform_minios.c:888` `static void pokemon_art_draw_one(const unsigned char *rgb, int sw, int sh,
+                      ...`
+- `pokemon_art_draw` (function) `progs/pokemon/platform_minios.c:926` `static void pokemon_art_draw(void)`
+- `px_to_idx` (function) `progs/pokemon/platform_minios.c:957` `static uint8_t px_to_idx(uint32_t pixel)`
+- `upload_frame` (function) `progs/pokemon/platform_minios.c:976` `static void upload_frame(const uint32_t *framebuffer)`
+- `gb_platform_init` (function) `progs/pokemon/platform_minios.c:1057` `bool gb_platform_init(int scale)`
+- `minios_persist_path` (function) `progs/pokemon/platform_minios.c:1089` `static void minios_persist_path(char *out, size_t n, const GBContext *ctx,
+                      ...`
+- `minios_legacy_path` (function) `progs/pokemon/platform_minios.c:1098` `static void minios_legacy_path(char *out, size_t n, const GBContext *ctx,
+                       ...` -- Legacy ramdisk path (pre-MiniFS fix wrote bin/<id>.* onto volatile ramdisk).
+- `minios_load_helper` (function) `progs/pokemon/platform_minios.c:1104` `static bool minios_load_helper(const char *path, void *data, size_t size,
+                       ...`
+- `minios_save_helper` (function) `progs/pokemon/platform_minios.c:1122` `static bool minios_save_helper(const char *path, const void *data, size_t size)`
+- `minios_load_battery_ram` (function) `progs/pokemon/platform_minios.c:1133` `static bool minios_load_battery_ram(GBContext *ctx, const char *rom_name,
+                       ...`
+- `minios_save_battery_ram` (function) `progs/pokemon/platform_minios.c:1148` `static bool minios_save_battery_ram(GBContext *ctx, const char *rom_name,
+                       ...`
+- `minios_load_rtc_data` (function) `progs/pokemon/platform_minios.c:1158` `static bool minios_load_rtc_data(GBContext *ctx, const char *rom_name,
+                          ...`
+- `minios_save_rtc_data` (function) `progs/pokemon/platform_minios.c:1171` `static bool minios_save_rtc_data(GBContext *ctx, const char *rom_name,
+                          ...`
+- `minios_fast_forward` (function) `progs/pokemon/platform_minios.c:1209` `static inline bool minios_fast_forward(void)`
+- `minios_state_path` (function) `progs/pokemon/platform_minios.c:1213` `static void minios_state_path(char *out, size_t n, const GBContext *ctx)`
+- `minios_legacy_state_path` (function) `progs/pokemon/platform_minios.c:1218` `static void minios_legacy_state_path(char *out, size_t n, const GBContext *ctx)`
+- `minios_autosave` (function) `progs/pokemon/platform_minios.c:1223` `static void minios_autosave(uint32_t now)`
+- `poll_hotkeys` (function) `progs/pokemon/platform_minios.c:1237` `static void poll_hotkeys(void)` -- PS/2 Set 1: F5 = 0x3F, F8 = 0x42, Ctrl = 0x1D, S = 0x1F, L = 0x26, SPACE = 0x39, Shift = 0x2A/0x36.
+- `gb_platform_register_context` (function) `progs/pokemon/platform_minios.c:1289` `void gb_platform_register_context(GBContext *ctx)`
+- `gb_platform_shutdown` (function) `progs/pokemon/platform_minios.c:1311` `void gb_platform_shutdown(void)`
+- `gb_platform_poll_events` (function) `progs/pokemon/platform_minios.c:1322` `bool gb_platform_poll_events(GBContext *ctx)`
+- `gb_platform_render_frame` (function) `progs/pokemon/platform_minios.c:1331` `void gb_platform_render_frame(const uint32_t *framebuffer)`
+- `frames` (function) `progs/pokemon/platform_minios.c:1367` `* frames (menu bar not on screen yet) and any frame after the
+         * LCD-off path zeroed the ...`
+- `gb_platform_present_framebuffer` (function) `progs/pokemon/platform_minios.c:1400` `void gb_platform_present_framebuffer(const uint32_t *framebuffer)`
+- `gb_platform_render_lcd_off_frame` (function) `progs/pokemon/platform_minios.c:1412` `void gb_platform_render_lcd_off_frame(void)`
+- `gb_platform_vsync` (function) `progs/pokemon/platform_minios.c:1434` `void gb_platform_vsync(uint32_t frame_cycles)`
+- `gb_platform_set_benchmark_mode` (function) `progs/pokemon/platform_minios.c:1451` `void gb_platform_set_benchmark_mode(bool enabled)`
+- `gb_platform_set_input_script` (function) `progs/pokemon/platform_minios.c:1455` `bool gb_platform_set_input_script(const char *script)`
+- `gb_platform_set_input_record_file` (function) `progs/pokemon/platform_minios.c:1461` `void gb_platform_set_input_record_file(const char *path)`
+- `gb_platform_set_persistence_dir` (function) `progs/pokemon/platform_minios.c:1466` `bool gb_platform_set_persistence_dir(const char *path)`
+- `gb_platform_set_dump_frames` (function) `progs/pokemon/platform_minios.c:1475` `void gb_platform_set_dump_frames(const char *frames)`
+- `gb_platform_set_dump_present_frames` (function) `progs/pokemon/platform_minios.c:1497` `void gb_platform_set_dump_present_frames(const char *frames)`
+- `gb_platform_set_screenshot_prefix` (function) `progs/pokemon/platform_minios.c:1518` `void gb_platform_set_screenshot_prefix(const char *prefix)`
+- `gb_platform_get_timing_info` (function) `progs/pokemon/platform_minios.c:1524` `void gb_platform_get_timing_info(GBPlatformTimingInfo *out)`
+- `gb_platform_get_joypad` (function) `progs/pokemon/platform_minios.c:1531` `uint8_t gb_platform_get_joypad(void)`
+- `gb_platform_set_title` (function) `progs/pokemon/platform_minios.c:1535` `void gb_platform_set_title(const char *title)`
+- `gb_platform_get_smooth_lcd_transitions` (function) `progs/pokemon/platform_minios.c:1541` `bool gb_platform_get_smooth_lcd_transitions(void)`
+- `gb_platform_set_smooth_lcd_transitions` (function) `progs/pokemon/platform_minios.c:1545` `void gb_platform_set_smooth_lcd_transitions(bool enabled)`
+- `gb_platform_set_launcher_return_enabled` (function) `progs/pokemon/platform_minios.c:1549` `void gb_platform_set_launcher_return_enabled(bool enabled)`
+- `gb_platform_get_exit_action` (function) `progs/pokemon/platform_minios.c:1553` `GBPlatformExitAction gb_platform_get_exit_action(void)`
+- `gb_platform_submit_port_frame` (function) `progs/pokemon/platform_minios.c:1557` `void gb_platform_submit_port_frame(void *user, const GBPortFrame *frame)`
+- `gb_platform_test_audio_concurrency` (function) `progs/pokemon/platform_minios.c:1563` `bool gb_platform_test_audio_concurrency(uint32_t frames,
+                                        ...` -- void gb_platform_set_launcher_return_enabled(bool enabled) { (void)enabled; } GBPlatformExitAction...
+- `gb_platform_test_inject_persistence_fault` (function) `progs/pokemon/platform_minios.c:1572` `void gb_platform_test_inject_persistence_fault(
+    GBPersistenceTestTarget target,
+    GBPersist...`
 
-## progs/src/kmem.c
-- `syscall3` (function) `progs/src/kmem.c:7` `static long syscall3(long n, long a1, long a2, long a3)` -- Kernel-pointer rejection probe.
-- `exit_now` (function) `progs/src/kmem.c:14` `static void exit_now(long code)`
+## progs/port/portproc.c
+Depends on: `arch/common/libc/errno.h`, `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `arch/common/libc/time.h`, `headers/spawn.h`, `kernel/signal.c`
+- `check` (function) `progs/port/portproc.c:48` `static void check(int ok, const char *what)`
+- `wait_for` (function) `progs/port/portproc.c:54` `static int wait_for(pid_t pid)`
+- `forks` (function) `progs/port/portproc.c:59` `static void forks(void)`
+- `big_pipe` (function) `progs/port/portproc.c:103` `static void big_pipe(void)`
+- `execs` (function) `progs/port/portproc.c:129` `static void execs(const char *self)`
+- `count` (function) `progs/port/portproc.c:173` `static void *count(void *arg)`
+- `late_write` (function) `progs/port/portproc.c:188` `static void *late_write(void *arg)`
+- `leave_program` (function) `progs/port/portproc.c:194` `static void *leave_program(void *arg)`
+- `work_memory` (function) `progs/port/portproc.c:200` `static void *work_memory(void *arg)`
+- `threads` (function) `progs/port/portproc.c:212` `static void threads(void)`
+- `confine` (function) `progs/port/portproc.c:273` `static int confine(void)` -- Docstring: Install a filter that ends getuid, refuses getgid and lets the * rest pass.
+- `limits` (function) `progs/port/portproc.c:290` `static void limits(void)`
+- `forever` (function) `progs/port/portproc.c:316` `static void *forever(void *arg)`
+- `main` (function) `progs/port/portproc.c:322` `int main(int argc, char **argv)`
 
-## progs/src/ldhello.c
-- `main` (function) `progs/src/ldhello.c:1` `int main(void)`
-
-## progs/src/login.c
+## progs/port/porttest.c
 Depends on: `progs/minios_abi.h`
-- `lg_syscall6` (function) `progs/src/login.c:30` `static long lg_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
-- `lg_ror` (function) `progs/src/login.c:80` `static unsigned lg_ror(unsigned x, unsigned n)`
-- `lg_sha_block` (function) `progs/src/login.c:82` `static void lg_sha_block(struct lg_sha *c, const unsigned char *p)`
-- `lg_sha_init` (function) `progs/src/login.c:106` `static void lg_sha_init(struct lg_sha *c)`
-- `lg_sha_update` (function) `progs/src/login.c:113` `static void lg_sha_update(struct lg_sha *c, const void *data, unsigned long len)`
-- `lg_sha_final` (function) `progs/src/login.c:125` `static void lg_sha_final(struct lg_sha *c, unsigned char out[32])`
-- `lg_hmac` (function) `progs/src/login.c:143` `static void lg_hmac(const unsigned char *key, unsigned klen,
-                    const unsigned c...`
-- `lg_pbkdf2` (function) `progs/src/login.c:167` `static void lg_pbkdf2(const char *pass, unsigned plen,
-                      const unsigned char ...`
-- `lg_strlen` (function) `progs/src/login.c:183` `static unsigned long lg_strlen(const char *s)`
-- `lg_write` (function) `progs/src/login.c:189` `static void lg_write(const char *s)`
-- `lg_streq` (function) `progs/src/login.c:193` `static int lg_streq(const char *a, const char *b)`
-- `lg_hexval` (function) `progs/src/login.c:198` `static int lg_hexval(int c)`
-- `lg_hex2` (function) `progs/src/login.c:204` `static int lg_hex2(const char *s, unsigned char *out, unsigned cap, unsigned *len)`
-- `lg_read_file` (function) `progs/src/login.c:216` `static int lg_read_file(const char *path, char *buf, unsigned cap)`
-- `lg_lflag` (function) `progs/src/login.c:243` `static unsigned lg_lflag(const unsigned char *tio)`
-- `lg_set_lflag` (function) `progs/src/login.c:248` `static void lg_set_lflag(unsigned char *tio, unsigned v)`
-- `lg_get_tio` (function) `progs/src/login.c:255` `static int lg_get_tio(unsigned char *tio)`
-- `lg_set_tio` (function) `progs/src/login.c:259` `static void lg_set_tio(unsigned char *tio)`
-- `lg_read_line` (function) `progs/src/login.c:263` `static int lg_read_line(char *buf, unsigned cap, int secret)`
-- `lg_field` (function) `progs/src/login.c:292` `static const char *lg_field(const char *line, int idx, char *out, unsigned cap)` -- lg_syscall6(LG_SYS_nanosleep, 0, 0, 0, 0, 0, 0); } if (c == '\n') break; buf[n++] = c; } buf[n] = 0; if (restore) {...
-- `lg_parse_uint` (function) `progs/src/login.c:308` `static int lg_parse_uint(const char *s, unsigned *out)`
-- `lg_find_user` (function) `progs/src/login.c:320` `static int lg_find_user(const char *user, unsigned *uid, unsigned *gid,
-                        c...`
-- `lg_shadow_hash` (function) `progs/src/login.c:340` `static int lg_shadow_hash(const char *user, char *hash, unsigned cap)`
-- `lg_member` (function) `progs/src/login.c:357` `static int lg_member(const char *list, const char *user)`
-- `lg_collect_groups` (function) `progs/src/login.c:372` `static int lg_collect_groups(const char *user, unsigned primary,
-                             uns...`
-- `lg_verify` (function) `progs/src/login.c:395` `static int lg_verify(const char *user, const char *pass)`
-- `lg_entry` (function) `progs/src/login.c:437` `void lg_entry(long argc, char **argv)`
+- `call6` (function) `progs/port/porttest.c:53` `static long call6(long n, long a, long b, long c, long d, long e, long f)` -- if defined(__aarch64__)
+- `call6` (function) `progs/port/porttest.c:67` `static long call6(long n, long a, long b, long c, long d, long e, long f)` -- elif defined(__riscv)
+- `length` (function) `progs/port/porttest.c:87` `static long length(const char *s)`
+- `print` (function) `progs/port/porttest.c:93` `static void print(const char *s)`
+- `check` (function) `progs/port/porttest.c:97` `static void check(int ok, const char *what)`
+- `same` (function) `progs/port/porttest.c:104` `static int same(const char *a, const char *b)`
+- `files` (function) `progs/port/porttest.c:109` `static void files(void)`
+- `memory` (function) `progs/port/porttest.c:134` `static void memory(void)`
+- `registers` (function) `progs/port/porttest.c:154` `static void registers(void)` -- Docstring: Vector registers and callee state across system calls and * timer interrupts.
+- `keep` (function) `progs/port/porttest.c:167` `static int keep(long n)` -- Docstring: Memory, registers and descriptors belong to this program alone * while others run between the rounds.
+- `child` (function) `progs/port/porttest.c:183` `static int child(char *self)` -- long own = call3(SYS_getpid, 0, 0, 0), round, i, bad = 0, nap[2] = { 0, 2000000 }; double x = (double)n, y = x; for...
+- `run` (function) `progs/port/porttest.c:201` `static long run(long argc, char **argv)`
 
-## progs/src/lxabi.c
-Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/time.h`, `headers/sched.h`, `kernel/signal.c`
-- `report` (function) `progs/src/lxabi.c:65` `static void report(const char *name, int ok, const char *detail)`
-- `now_ms` (function) `progs/src/lxabi.c:75` `static long now_ms(void)`
-- `busy_wait_ms` (function) `progs/src/lxabi.c:81` `static void busy_wait_ms(long ms)`
-- `fork_probe` (function) `progs/src/lxabi.c:95` `static void fork_probe(uint64_t *out)` -- Raw clone(SIGCHLD) with known values in every callee-saved register and in * the argument registers; both sides...
-- `regs_match` (function) `progs/src/lxabi.c:132` `static int regs_match(const uint64_t *r)`
-- `check_fork_registers` (function) `progs/src/lxabi.c:138` `static void check_fork_registers(void)`
-- `check_fork_cow_kernel_write` (function) `progs/src/lxabi.c:160` `static void check_fork_cow_kernel_write(void)`
-- `worker` (function) `progs/src/lxabi.c:201` `static void *worker(void *arg)`
-- `check_threads` (function) `progs/src/lxabi.c:215` `static void check_threads(void)`
-- `detached_worker` (function) `progs/src/lxabi.c:245` `static void *detached_worker(void *arg)`
-- `check_detached_reaped` (function) `progs/src/lxabi.c:251` `static void check_detached_reaped(void)`
-- `signaller` (function) `progs/src/lxabi.c:275` `static void *signaller(void *arg)`
-- `check_condvar` (function) `progs/src/lxabi.c:285` `static void check_condvar(void)`
-- `check_pipe2_flags` (function) `progs/src/lxabi.c:307` `static void check_pipe2_flags(void)`
-- `check_pipe_blocking` (function) `progs/src/lxabi.c:334` `static void check_pipe_blocking(void)`
-- `check_pipe_epipe` (function) `progs/src/lxabi.c:356` `static void check_pipe_epipe(void)`
-- `check_writev_pipe` (function) `progs/src/lxabi.c:382` `static void check_writev_pipe(void)`
-- `check_poll` (function) `progs/src/lxabi.c:394` `static void check_poll(void)`
-- `check_eventfd` (function) `progs/src/lxabi.c:418` `static void check_eventfd(void)`
-- `check_close_range` (function) `progs/src/lxabi.c:443` `static void check_close_range(void)`
-- `check_time` (function) `progs/src/lxabi.c:455` `static void check_time(void)`
-- `check_mkdir` (function) `progs/src/lxabi.c:464` `static void check_mkdir(void)`
-- `check_limits` (function) `progs/src/lxabi.c:478` `static void check_limits(void)` -- The answers glibc sizes memory from: a finite stack limit (thread stacks default to it) and a CPU count that matches...
-- `mono_us` (function) `progs/src/lxabi.c:491` `static long mono_us(void)`
-- `check_sleep` (function) `progs/src/lxabi.c:500` `static void check_sleep(void)` -- Sleeps really wait: nanosleep for a relative interval, clock_nanosleep until an absolute monotonic deadline, and a...
-- `lxabi_sleeper` (function) `progs/src/lxabi.c:527` `static void *lxabi_sleeper(void *arg)` -- rc = clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &abs_t, NULL); waited = mono_us() - t0...
-- `child_status` (function) `progs/src/lxabi.c:535` `static int child_status(void (*body)(void))` -- Fork a child that runs body, wait for it with a bounded spin and return * its wait status, or -1 when it never ended...
-- `abort_from_worker_body` (function) `progs/src/lxabi.c:555` `static void abort_from_worker_body(void)`
-- `lxabi_exit_group_worker` (function) `progs/src/lxabi.c:561` `static void *lxabi_exit_group_worker(void *arg)`
-- `exit_group_from_worker_body` (function) `progs/src/lxabi.c:567` `static void exit_group_from_worker_body(void)`
-- `wild_jump_body` (function) `progs/src/lxabi.c:573` `static void wild_jump_body(void)`
-- `process` (function) `progs/src/lxabi.c:581` `* process (never a kernel panic), and kill(pid, 0) or a harmless signal
- * leaves the target aliv...`
-- `check_uid_gid` (function) `progs/src/lxabi.c:642` `static void check_uid_gid(void)` -- Every process runs as root (uid/gid 0); glibc and CPython's startup * read these, and -ENOSYS made them answer...
-- `check_rename_dir` (function) `progs/src/lxabi.c:649` `static void check_rename_dir(void)` -- Directory rename within one parent: Linux allows it, and pip's * uninstall stashes a whole dist-info/pycache...
-- `copy_dentry_name` (function) `progs/src/lxabi.c:715` `static void copy_dentry_name(char *dst, size_t cap, const char *src)` -- getdents64 (217): a directory fd enumerates MiniFS entries with the right d_type and resumes across calls; a regular...
-- `check_getdents64` (function) `progs/src/lxabi.c:722` `static void check_getdents64(void)`
-- `main` (function) `progs/src/lxabi.c:789` `int main(void)`
+## progs/quake2generic/q2generic_minios.c
+Depends on: `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/doomgeneric/r_local.h`, `progs/minios_abi.h`
+- `MINIOS_DOOM_BACKBUF_ADDR` (function) `progs/quake2generic/q2generic_minios.c:4` `* MINIOS_DOOM_BACKBUF_ADDR (minios_abi.h);`
+- `MINIOS_GFX_BUF_GAME` (function) `progs/quake2generic/q2generic_minios.c:5` `* MINIOS_SYS_GFX_PRESENT with MINIOS_GFX_BUF_GAME (211 stays as a kernel
+ * compat alias) and the...`
+- `sys_kbd` (function) `progs/quake2generic/q2generic_minios.c:30` `static long sys_kbd(void)`
+- `sys_palette` (function) `progs/quake2generic/q2generic_minios.c:36` `static long sys_palette(const unsigned char *pal)`
+- `sys_kbd_raw` (function) `progs/quake2generic/q2generic_minios.c:42` `static long sys_kbd_raw(int on)`
+- `sys_vga_mode` (function) `progs/quake2generic/q2generic_minios.c:48` `static long sys_vga_mode(int on)`
+- `sys_doom_frame` (function) `progs/quake2generic/q2generic_minios.c:54` `static long sys_doom_frame(void)`
+- `sys_mouse` (function) `progs/quake2generic/q2generic_minios.c:60` `static long sys_mouse(int *buf)`
+- `sys_set_title` (function) `progs/quake2generic/q2generic_minios.c:66` `static long sys_set_title(const char *t)`
+- `sys_gfx_zoom` (function) `progs/quake2generic/q2generic_minios.c:72` `static long sys_gfx_zoom(long mode)`
+- `q2g_parse_windowed` (function) `progs/quake2generic/q2generic_minios.c:86` `static void q2g_parse_windowed(int argc, char **argv)`
+- `Sys_Quit` (function) `progs/quake2generic/q2generic_minios.c:99` `extern void Sys_Quit(void);` -- Sys_Quit lives in the engine's system driver (other/q_system.c); not pulled * in through quake2.h, so declare it...
+- `Cbuf_AddText` (function) `progs/quake2generic/q2generic_minios.c:102` `extern void Cbuf_AddText(char *text);` -- Sys_Quit lives in the engine's system driver (other/q_system.c); not pulled * in through quake2.h, so declare it...
+- `q2snd_probe` (function) `progs/quake2generic/q2generic_minios.c:106` `extern int q2snd_probe(void);` -- Sound backend probe (snddma_minios.c): headless proof the DMA layer * reaches the pcm2 path, run with...
+- `q2g_parse_autoframes` (function) `progs/quake2generic/q2generic_minios.c:121` `static void q2g_parse_autoframes(int argc, char **argv)`
+- `QG_GetMouseDiff` (function) `progs/quake2generic/q2generic_minios.c:154` `void QG_GetMouseDiff(int *dx, int *dy)`
+- `QG_CaptureMouse` (function) `progs/quake2generic/q2generic_minios.c:168` `void QG_CaptureMouse(void)`
+- `QG_ReleaseMouse` (function) `progs/quake2generic/q2generic_minios.c:172` `void QG_ReleaseMouse(void)`
+- `QG_Mkdir` (function) `progs/quake2generic/q2generic_minios.c:175` `void QG_Mkdir(const char *path)`
+- `scancode_to_q2key` (function) `progs/quake2generic/q2generic_minios.c:179` `static unsigned char scancode_to_q2key(unsigned char raw)`
+- `extended_to_q2key` (function) `progs/quake2generic/q2generic_minios.c:262` `static unsigned char extended_to_q2key(unsigned char sc)`
+- `kbd_poll` (function) `progs/quake2generic/q2generic_minios.c:280` `static void kbd_poll(void)`
+- `SWimp_SetPalette` (function) `progs/quake2generic/q2generic_minios.c:310` `void SWimp_SetPalette(const unsigned char *palette)`
+- `SWimp_SetMode` (function) `progs/quake2generic/q2generic_minios.c:320` `rserr_t SWimp_SetMode(int *pwidth, int *pheight, int mode, qboolean fullscreen)`
+- `SWimp_Init` (function) `progs/quake2generic/q2generic_minios.c:337` `int SWimp_Init(void *hInstance, void *wndProc)`
+- `SWimp_Shutdown` (function) `progs/quake2generic/q2generic_minios.c:346` `void SWimp_Shutdown(void)`
+- `SWimp_BeginFrame` (function) `progs/quake2generic/q2generic_minios.c:349` `void SWimp_BeginFrame(float camera_separation)`
+- `SWimp_EndFrame` (function) `progs/quake2generic/q2generic_minios.c:352` `void SWimp_EndFrame(void)`
+- `SWimp_AppActivate` (function) `progs/quake2generic/q2generic_minios.c:381` `void SWimp_AppActivate(qboolean active)`
+- `QG_Milliseconds` (function) `progs/quake2generic/q2generic_minios.c:385` `int QG_Milliseconds(void)`
+- `main` (function) `progs/quake2generic/q2generic_minios.c:389` `int main(int argc, char **argv)`
 
-## progs/src/lxhello.c
-- `lx_syscall3` (function) `progs/src/lxhello.c:11` `static long lx_syscall3(long n, long a1, long a2, long a3)`
-- `lx_strlen` (function) `progs/src/lxhello.c:23` `static unsigned long lx_strlen(const char *s)`
-- `lx_write` (function) `progs/src/lxhello.c:29` `static void lx_write(const char *s)`
-- `lx_write_int` (function) `progs/src/lxhello.c:33` `static void lx_write_int(long v)`
-- `lmain` (function) `progs/src/lxhello.c:46` `int lmain(long argc, char **argv)` -- static void lx_write_int(long v) { char buf[24]; int i = (int)sizeof(buf); int neg = 0; buf[--i] = 0; if (v < 0) {...
+## progs/quake2generic/snddma_minios.c
+Depends on: `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/minios_abi.h`
+- `sys_pcm2_open` (function) `progs/quake2generic/snddma_minios.c:67` `static long sys_pcm2_open(long flags)`
+- `sys_pcm2_write` (function) `progs/quake2generic/snddma_minios.c:75` `static long sys_pcm2_write(const void *buf, long len)`
+- `sys_pcm2_close` (function) `progs/quake2generic/snddma_minios.c:83` `static void sys_pcm2_close(void)`
+- `sys_time_ms` (function) `progs/quake2generic/snddma_minios.c:89` `static long sys_time_ms(void)`
+- `q2_dma_push` (function) `progs/quake2generic/snddma_minios.c:104` `static int q2_dma_push(int end)` -- Push the freshly painted range [q2_dma_written, end) in ring order with NONBLOCK writes that take what the kernel...
+- `SNDDMA_Init` (function) `progs/quake2generic/snddma_minios.c:138` `qboolean SNDDMA_Init(void)`
+- `SNDDMA_GetDMAPos` (function) `progs/quake2generic/snddma_minios.c:182` `int SNDDMA_GetDMAPos(void)`
+- `SNDDMA_Shutdown` (function) `progs/quake2generic/snddma_minios.c:190` `void SNDDMA_Shutdown(void)`
+- `SNDDMA_BeginPainting` (function) `progs/quake2generic/snddma_minios.c:202` `void SNDDMA_BeginPainting(void)`
+- `SNDDMA_Submit` (function) `progs/quake2generic/snddma_minios.c:205` `void SNDDMA_Submit(void)`
+- `q2snd_probe` (function) `progs/quake2generic/snddma_minios.c:222` `int q2snd_probe(void)` -- Headless plumbing probe (BDD hook): open pcm2, stream one pattern, close, report.
 
-## progs/src/lxnet.c
-Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
-- `report` (function) `progs/src/lxnet.c:49` `static void report(const char *name, int ok, const char *detail)`
-- `wait_for` (function) `progs/src/lxnet.c:55` `static int wait_for(int fd, short events)`
-- `read_all` (function) `progs/src/lxnet.c:62` `static int read_all(int fd, char *buf, size_t len)` -- static void report(const char *name, int ok, const char *detail) { if (ok) printf("lxnet: %s ok\n", name); else {...
-- `check_udp` (function) `progs/src/lxnet.c:73` `static void check_udp(const struct sockaddr_in *peer)`
-- `check_refused` (function) `progs/src/lxnet.c:150` `static void check_refused(const struct sockaddr_in *peer)` -- A non-blocking connect to a port nobody listens on fails through poll * (POLLERR) with SO_ERROR = ECONNREFUSED...
-- `check_tcp` (function) `progs/src/lxnet.c:174` `static void check_tcp(const struct sockaddr_in *peer)`
-- `check_misc` (function) `progs/src/lxnet.c:217` `static void check_misc(void)`
-- `dial` (function) `progs/src/lxnet.c:236` `static int dial(const char *host, const char *port)` -- if (fd >= 0) close(fd); struct addrinfo hints, *res = NULL; memset(&hints, 0, sizeof hints); hints.ai_family =...
-- `main` (function) `progs/src/lxnet.c:280` `int main(int argc, char **argv)`
+## progs/settings/settings.c
+Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/minios_abi.h`, `progs/minios_call.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
+- `add_choice` (function) `progs/settings/settings.c:65` `static void add_choice(row_t *r, const char *s, size_t n)` -- char choice[CHOICES_MAX][CHOICE_LEN]; int choices; } row_t; enum { F_SECTION, F_KEY, F_LABEL, F_KIND, F_SPEC, F_MIN...
+- `load_names` (function) `progs/settings/settings.c:73` `static void load_names(row_t *r)` -- Docstring: Files of a name row's directory, without the marker that * holds the active theme.
+- `load_row` (function) `progs/settings/settings.c:88` `static int load_row(int id, row_t *r)` -- static char names[DIR_LIST_CAP]; char path[ROW_TEXT_MAX + 1]; long n, i; const char *p = names; snprintf(path...
+- `load_all` (function) `progs/settings/settings.c:124` `static void load_all(void)`
+- `apply` (function) `progs/settings/settings.c:139` `static long apply(int id, const char *value)` -- Docstring: Apply a value and re-read the row, so the window always shows * what the system really has.
+- `use_theme` (function) `progs/settings/settings.c:154` `static void use_theme(struct nk_context *ctx)` -- Docstring: Load the active theme.
+- `draw_row` (function) `progs/settings/settings.c:160` `static void draw_row(struct nk_context *ctx, int id)` -- Docstring: Load the active theme.
+- `about_line` (function) `progs/settings/settings.c:188` `static void about_line(struct nk_context *ctx, const char *name, const char *value)`
+- `draw_about` (function) `progs/settings/settings.c:195` `static void draw_about(struct nk_context *ctx)` -- if (pick >= 0 && pick != r->value) { int theme = strcmp(r->field[F_KEY], THEME_KEY) == 0; if (apply(id...
+- `draw_window` (function) `progs/settings/settings.c:225` `static void draw_window(struct nk_context *ctx)`
+- `selftest` (function) `progs/settings/settings.c:256` `static int selftest(void)` -- Docstring: Every row writes back its own value, a bad key, a bad value * and a bad pointer are refused.
+- `main` (function) `progs/settings/settings.c:274` `int main(int argc, char **argv)`
 
-## progs/src/lxpair.c
-Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`
-- `main` (function) `progs/src/lxpair.c:35` `int main(void)`
+## progs/src/aes.c
+- `GF` (function) `progs/src/aes.c:8` `* generated procedurally from the GF(2^8) multiplicative inverse plus the * FIPS-197 affine transform, so the file...`
+- `putchar` (function) `progs/src/aes.c:25` `int putchar();`
+- `strcmp` (function) `progs/src/aes.c:26` `int strcmp();`
+- `strlen` (function) `progs/src/aes.c:27` `int strlen();`
+- `fopen` (function) `progs/src/aes.c:28` `void *fopen();`
+- `fclose` (function) `progs/src/aes.c:29` `int fclose();`
+- `fread` (function) `progs/src/aes.c:30` `int fread();`
+- `fwrite` (function) `progs/src/aes.c:31` `int fwrite();`
+- `fseek` (function) `progs/src/aes.c:32` `int fseek();`
+- `ftell` (function) `progs/src/aes.c:33` `int ftell();`
+- `rewind` (function) `progs/src/aes.c:34` `void rewind();`
+- `malloc` (function) `progs/src/aes.c:35` `void *malloc();`
+- `free` (function) `progs/src/aes.c:36` `void free();`
+- `aes_read_all` (function) `progs/src/aes.c:69` `static char *aes_read_all(const char *name, int *len)`
+- `aes_write_all` (function) `progs/src/aes.c:86` `static int aes_write_all(const char *name, char *data, int len)`
+- `aes_has` (function) `progs/src/aes.c:96` `static int aes_has(const char *s, const char *needle)`
+- `hex_val` (function) `progs/src/aes.c:110` `static int hex_val(int c)`
+- `aes_parse_hex` (function) `progs/src/aes.c:117` `static int aes_parse_hex(const char *s, int want, int *out)`
+- `aes_gf_mul` (function) `progs/src/aes.c:130` `static int aes_gf_mul(int a, int b)` -- static int aes_parse_hex(const char *s, int want, int *out) { int i, hi, lo; if ((int)strlen(s) != want) return 0...
+- `aes_xtime` (function) `progs/src/aes.c:142` `static int aes_xtime(int x)`
+- `aes_rotl8` (function) `progs/src/aes.c:148` `static int aes_rotl8(int x, int n)`
+- `aes_init_tables` (function) `progs/src/aes.c:155` `static void aes_init_tables(void)` -- Build the S-box from first principles: multiplicative inverse in GF(2^8) composed with the FIPS-197 affine transform.
+- `aes_key_expand` (function) `progs/src/aes.c:174` `static void aes_key_expand(const int *key)` -- Expand the 32-byte key into AES_RK_LEN round-key bytes (FIPS-197 for Nk=8, Nr=14: RotWord plus SubWord every Nk...
+- `aes_add_round_key` (function) `progs/src/aes.c:209` `static void aes_add_round_key(int round)`
+- `aes_sub_bytes` (function) `progs/src/aes.c:215` `static void aes_sub_bytes(void)`
+- `aes_shift_rows` (function) `progs/src/aes.c:220` `static void aes_shift_rows(void)`
+- `aes_mix_columns` (function) `progs/src/aes.c:228` `static void aes_mix_columns(void)`
+- `aes_cipher` (function) `progs/src/aes.c:248` `static void aes_cipher(void)`
+- `aes_iv_increment` (function) `progs/src/aes.c:263` `static void aes_iv_increment(void)` -- int r; aes_add_round_key(0); for (r = 1; r < AES_ROUNDS; r++) { aes_sub_bytes(); aes_shift_rows()...
+- `aes_ctr_crypt` (function) `progs/src/aes.c:273` `static void aes_ctr_crypt(char *data, int len)` -- aes_add_round_key(AES_ROUNDS); } /* Big-endian increment of the whole counter block (SP 800-38A CTR). static void...
+- `aes_hdr_put` (function) `progs/src/aes.c:288` `static void aes_hdr_put(char *h, int size)`
+- `aes_hdr_get` (function) `progs/src/aes.c:299` `static int aes_hdr_get(char *h)`
+- `aes_tool_name` (function) `progs/src/aes.c:307` `static const char *aes_tool_name(int decode)`
+- `aes_run` (function) `progs/src/aes.c:312` `static int aes_run(int decode, const char *keyhex, const char *noncehex,
+                   const...`
+- `main` (function) `progs/src/aes.c:384` `int main(int argc, char **argv)`
 
-## progs/src/lxproc.c
-Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `progs/minios_abi.h`
-- `report_exe` (function) `progs/src/lxproc.c:50` `static int report_exe(void)` -- uint32_t namesz; uint32_t descsz; uint32_t type; char     name[sizeof MINIOS_NOTE_NAME]; uint32_t desc; }...
-- `report_fork` (function) `progs/src/lxproc.c:64` `static int report_fork(void)` -- Fork a child that exits with LXPROC_CHILD_CODE and reap it; 0 when the * outcome is one of the two the contract allows.
-- `main` (function) `progs/src/lxproc.c:91` `int main(void)`
+## progs/src/apsse.c
+Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`
+- `apsse_grind` (function) `progs/src/apsse.c:49` `static uint64_t apsse_grind(int id)` -- SSE2 integer lanes, a double accumulator and an SSE2 memchr per round; the folded value depends on every lane, so a...
+- `apsse_worker` (function) `progs/src/apsse.c:75` `static void *apsse_worker(void *arg)`
+- `main` (function) `progs/src/apsse.c:81` `int main(void)`
 
-## progs/src/lxpty.c
-Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
-- `main` (function) `progs/src/lxpty.c:32` `int main(void)`
+## progs/src/aslr.c
+- `as_sc` (function) `progs/src/aslr.c:10` `static long as_sc(long n, long a1, long a2, long a3)` -- aslr -- userspace ASLR probe (self-exec chain).  gen0 (no args) prints its stack pointer, brk and first-mmap...
+- `as_mmap` (function) `progs/src/aslr.c:18` `static long as_mmap(void)`
+- `as_write` (function) `progs/src/aslr.c:31` `static void as_write(const char *s, unsigned long len)`
+- `as_exit` (function) `progs/src/aslr.c:35` `static void as_exit(long code)`
+- `as_execve` (function) `progs/src/aslr.c:40` `static void as_execve(const char *path, const char **argv)`
+- `as_putu` (function) `progs/src/aslr.c:47` `static void as_putu(unsigned long v)`
+- `as_atou` (function) `progs/src/aslr.c:59` `static unsigned long as_atou(const char *s)`
+- `as_rsp` (function) `progs/src/aslr.c:68` `static unsigned long as_rsp(void)`
+- `as_fail` (function) `progs/src/aslr.c:74` `static void as_fail(int step)`
+- `lmain` (function) `progs/src/aslr.c:82` `int lmain(long argc, char **argv)`
 
-## progs/src/lxsecc.c
-Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
-- `report` (function) `progs/src/lxsecc.c:44` `static void report(const char *name, int ok, const char *detail)`
-- `exit_code_of` (function) `progs/src/lxsecc.c:53` `static int exit_code_of(int st)` -- Exit code of a reaped child under both encodings: Linux's status word (code << 8, signal in the low bits) and...
-- `run_child` (function) `progs/src/lxsecc.c:58` `static int run_child(void (*body)(void))`
-- `install_filter` (function) `progs/src/lxsecc.c:72` `static int install_filter(unsigned getpid_action)` -- Filter: arch guard, getpid -> ERRNO(err_getpid), write/exit/exit_group/ * rt_sigreturn/mprotect(no PROT_EXEC)/fork...
-- `child_errno_action` (function) `progs/src/lxsecc.c:100` `static void child_errno_action(void)`
-- `child_kill_action` (function) `progs/src/lxsecc.c:107` `static void child_kill_action(void)`
-- `child_wx` (function) `progs/src/lxsecc.c:116` `static void child_wx(void)` -- The page is the child's own anonymous mapping, made before the filter (which forbids mmap): a copy-on-write page...
-- `grandchild_inherits` (function) `progs/src/lxsecc.c:127` `static void grandchild_inherits(void)`
-- `child_inherit` (function) `progs/src/lxsecc.c:133` `static void child_inherit(void)`
-- `child_stacked` (function) `progs/src/lxsecc.c:142` `static void child_stacked(void)`
-- `child_strict` (function) `progs/src/lxsecc.c:150` `static void child_strict(void)`
-- `child_no_nnp` (function) `progs/src/lxsecc.c:157` `static void child_no_nnp(void)`
-- `child_bad_program` (function) `progs/src/lxsecc.c:165` `static void child_bad_program(void)`
-- `check_prctl_flags` (function) `progs/src/lxsecc.c:177` `static void check_prctl_flags(void)`
-- `check_proc_self_exe` (function) `progs/src/lxsecc.c:197` `static void check_proc_self_exe(const char *argv0)`
-- `main` (function) `progs/src/lxsecc.c:215` `int main(int argc, char **argv)`
-
-## progs/src/lxsel.c
-Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/time.h`, `kernel/select.c`
-- `report` (function) `progs/src/lxsel.c:36` `static void report(const char *name, int ok)`
-- `raw_select` (function) `progs/src/lxsel.c:45` `static long raw_select(long nfds, fd_set *r, fd_set *w, fd_set *e,
-                       struct ...`
-- `raw_pselect6` (function) `progs/src/lxsel.c:50` `static long raw_pselect6(long nfds, fd_set *r, fd_set *w, fd_set *e,
-                         str...`
-- `elapsed_ms` (function) `progs/src/lxsel.c:55` `static long elapsed_ms(struct timespec *a, struct timespec *b)`
-- `main` (function) `progs/src/lxsel.c:60` `int main(void)`
-
-## progs/src/lxtls.c
-Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`
-- `lxtls_sink` (function) `progs/src/lxtls.c:39` `static size_t lxtls_sink(char *data, size_t size, size_t nmemb, void *user)` -- Count the body without storing it: the probe proves transport, not * content.
-- `lxtls_debug` (function) `progs/src/lxtls.c:46` `static int lxtls_debug(CURL *h, curl_infotype type, char *data, size_t size, void *user)` -- Count the body without storing it: the probe proves transport, not * content. static size_t lxtls_sink(char *data...
-- `lxtls_step` (function) `progs/src/lxtls.c:65` `static int lxtls_step(const char *name, int ok)` -- return 0; for (i = 0; i <= size; i++) { if (i == size || data[i] == '\n') { size_t len = i - start; if (len > 0 &&...
-- `lxtls_rand` (function) `progs/src/lxtls.c:73` `static int lxtls_rand(void)` -- } fflush(stdout); return 0; } /* Report one RAND step and, on failure, OpenSSL's error queue. static int...
-- `main` (function) `progs/src/lxtls.c:87` `int main(int argc, char **argv)`
-
-## progs/src/lz4.c
-- `kernel` (function) `progs/src/lz4.c:6` `* * The codec lives in the kernel (lz4_kernel.c, the same one MiniFS uses), so * these tools are thin front-ends...`
-- `free` (function) `progs/src/lz4.c:15` `void free();`
-- `printf` (function) `progs/src/lz4.c:16` `int printf();`
-- `strcmp` (function) `progs/src/lz4.c:17` `int strcmp();`
-- `strlen` (function) `progs/src/lz4.c:18` `int strlen();`
-- `fopen` (function) `progs/src/lz4.c:19` `void *fopen();`
-- `fclose` (function) `progs/src/lz4.c:20` `int fclose();`
-- `fread` (function) `progs/src/lz4.c:21` `int fread();`
-- `fwrite` (function) `progs/src/lz4.c:22` `int fwrite();`
-- `fseek` (function) `progs/src/lz4.c:23` `int fseek();`
-- `ftell` (function) `progs/src/lz4.c:24` `int ftell();`
-- `rewind` (function) `progs/src/lz4.c:25` `void rewind();`
-- `lz4_compress` (function) `progs/src/lz4.c:27` `int lz4_compress(char *src, int srclen, char *dst, int dstcap);`
-- `lz4_decompress` (function) `progs/src/lz4.c:28` `int lz4_decompress(char *src, int srclen, char *dst, int dstcap);`
-- `lz4_has` (function) `progs/src/lz4.c:39` `static int lz4_has(const char *s, const char *needle)`
-- `lz4_read_all` (function) `progs/src/lz4.c:53` `static char *lz4_read_all(const char *name, int *len)`
-- `lz4_write_all` (function) `progs/src/lz4.c:70` `static int lz4_write_all(const char *name, char *data, int len)`
-- `lz4_compress_file` (function) `progs/src/lz4.c:80` `static int lz4_compress_file(const char *src, const char *dst)`
-- `lz4_decompress_file` (function) `progs/src/lz4.c:117` `static int lz4_decompress_file(const char *src, const char *dst)`
-- `main` (function) `progs/src/lz4.c:164` `int main(int argc, char **argv)`
-
-## progs/src/lzss.c
-- `malloc` (function) `progs/src/lzss.c:13` `void *malloc();`
-- `free` (function) `progs/src/lzss.c:14` `void free();`
-- `printf` (function) `progs/src/lzss.c:15` `int printf();`
-- `strcmp` (function) `progs/src/lzss.c:16` `int strcmp();`
-- `strlen` (function) `progs/src/lzss.c:17` `int strlen();`
-- `fopen` (function) `progs/src/lzss.c:18` `void *fopen();`
-- `fclose` (function) `progs/src/lzss.c:19` `int fclose();`
-- `fread` (function) `progs/src/lzss.c:20` `int fread();`
-- `fwrite` (function) `progs/src/lzss.c:21` `int fwrite();`
-- `fseek` (function) `progs/src/lzss.c:22` `int fseek();`
-- `ftell` (function) `progs/src/lzss.c:23` `int ftell();`
-- `rewind` (function) `progs/src/lzss.c:24` `void rewind();`
-- `lz_in_getc` (function) `progs/src/lzss.c:64` `static int lz_in_getc(void)`
-- `lz_out_put` (function) `progs/src/lzss.c:69` `static void lz_out_put(int c)`
-- `lz_putbit1` (function) `progs/src/lzss.c:74` `static void lz_putbit1(void)`
-- `lz_putbit0` (function) `progs/src/lzss.c:84` `static void lz_putbit0(void)`
-- `lz_flush_bits` (function) `progs/src/lzss.c:93` `static void lz_flush_bits(void)`
-- `lz_out_literal` (function) `progs/src/lzss.c:97` `static void lz_out_literal(int c)`
-- `lz_out_pair` (function) `progs/src/lzss.c:105` `static void lz_out_pair(int x, int y)`
-- `lz_encode` (function) `progs/src/lzss.c:118` `static int lz_encode(void)`
-- `lz_getbit` (function) `progs/src/lzss.c:173` `static int lz_getbit(int n)`
-- `lz_decode` (function) `progs/src/lzss.c:189` `static int lz_decode(void)`
-- `lz_hdr_put` (function) `progs/src/lzss.c:218` `static void lz_hdr_put(char *h, int size)`
-- `lz_hdr_get` (function) `progs/src/lzss.c:229` `static int lz_hdr_get(char *h)`
-- `lz_has` (function) `progs/src/lzss.c:237` `static int lz_has(const char *s, const char *needle)`
-- `lz_read_all` (function) `progs/src/lzss.c:251` `static char *lz_read_all(const char *name, int *len)`
-- `lz_write_all` (function) `progs/src/lzss.c:268` `static int lz_write_all(const char *name, char *data, int len)`
-- `lz_compress` (function) `progs/src/lzss.c:278` `static int lz_compress(const char *src, const char *dst)`
-- `lz_decompress` (function) `progs/src/lzss.c:325` `static int lz_decompress(const char *src, const char *dst)`
-- `main` (function) `progs/src/lzss.c:397` `int main(int argc, char **argv)`
-
-## progs/src/mmreuse.c
-- `ENOMEM` (function) `progs/src/mmreuse.c:3` `* downward mmap cursor drains until a map fails with ENOMEM (-12);`
-- `mmap_anon` (function) `progs/src/mmreuse.c:7` `static long mmap_anon(long len)` -- mmap/munmap reclaim stress test.
-- `munmap` (function) `progs/src/mmreuse.c:21` `static long munmap(long addr, long len)`
-- `exit_now` (function) `progs/src/mmreuse.c:31` `static void exit_now(long code)`
-
-## progs/src/mprot.c
-- `mmap_anon` (function) `progs/src/mprot.c:11` `static long mmap_anon(long len)`
-- `mprotect_sys` (function) `progs/src/mprot.c:25` `static long mprotect_sys(long addr, long len, long prot)`
-- `write_str` (function) `progs/src/mprot.c:36` `static long write_str(const char *s, long n)`
-- `exit_now` (function) `progs/src/mprot.c:44` `static void exit_now(long code)`
-
-## progs/src/mthreads.h
+## progs/src/audio.c
 Depends on: `progs/minios_abi.h`
-Imported by: `progs/src/fptest.c`, `progs/src/scfuzz.c`, `progs/src/thdemo.c`
-- `m_syscall6` (function) `progs/src/mthreads.h:50` `static inline long m_syscall6(long n, long a, long b, long c)`
-- `myield` (function) `progs/src/mthreads.h:59` `static inline void myield(void)`
-- `mfutex_wait` (function) `progs/src/mthreads.h:63` `static inline long mfutex_wait(volatile int *addr, int val)`
-- `mfutex_wake` (function) `progs/src/mthreads.h:67` `static inline long mfutex_wake(volatile int *addr, int n)`
-- `mmutex_init` (function) `progs/src/mthreads.h:71` `static inline void mmutex_init(mmutex_t *m)`
-- `mmutex_lock` (function) `progs/src/mthreads.h:75` `static inline void mmutex_lock(mmutex_t *m)`
-- `mmutex_unlock` (function) `progs/src/mthreads.h:90` `static inline void mmutex_unlock(mmutex_t *m)`
-- `mthread_entry` (function) `progs/src/mthreads.h:98` `static void mthread_entry(void *p)` -- Thread entry trampoline: runs fn(arg), stores the return, exits 0. * The exit code is always 0; join reads retval...
-- `mthread_create` (function) `progs/src/mthreads.h:117` `static int mthread_create(mthread_t *t, void *(*fn)(void *), void *arg)`
-- `mthread_join` (function) `progs/src/mthreads.h:144` `static int mthread_join(mthread_t t, void **retval)` -- Join: wait4 (Linux semantics) answers the reaped pid and stores the status word; the thread always exits 0, so a...
+- `syscall1` (function) `progs/src/audio.c:3` `static long syscall1(long n, long a1)`
+- `syscall2` (function) `progs/src/audio.c:9` `static long syscall2(long n, long a1, long a2)`
+- `syscall3` (function) `progs/src/audio.c:15` `static long syscall3(long n, long a1, long a2, long a3)`
+- `syscall0` (function) `progs/src/audio.c:21` `static long syscall0(long n)`
+- `audio_init` (function) `progs/src/audio.c:27` `int audio_init(void)`
+- `audio_tone` (function) `progs/src/audio.c:31` `void audio_tone(unsigned freq)`
+- `audio_pcm_open` (function) `progs/src/audio.c:35` `int audio_pcm_open(unsigned rate, unsigned channels, unsigned format)`
+- `audio_pcm_submit` (function) `progs/src/audio.c:40` `int audio_pcm_submit(const void *buf, unsigned len)`
+- `audio_pcm_pump` (function) `progs/src/audio.c:44` `void audio_pcm_pump(void)`
+- `audio_pcm_close` (function) `progs/src/audio.c:48` `void audio_pcm_close(void)`
+- `audio_set_volume` (function) `progs/src/audio.c:52` `void audio_set_volume(unsigned volume)`
+- `audio_get_volume` (function) `progs/src/audio.c:56` `unsigned audio_get_volume(void)`
+- `audio_sb16_present` (function) `progs/src/audio.c:60` `int audio_sb16_present(void)`
+- `audio_stream_open` (function) `progs/src/audio.c:64` `int audio_stream_open(void)`
+- `audio_stream_close` (function) `progs/src/audio.c:68` `void audio_stream_close(int id)`
+- `audio_stream_submit` (function) `progs/src/audio.c:72` `int audio_stream_submit(int id, const void *buf, unsigned len)`
+- `audio_stream_volume` (function) `progs/src/audio.c:76` `void audio_stream_volume(int id, unsigned char vol)`
 
-## progs/src/mtop.c
-- `syscall` (function) `progs/src/mtop.c:12` `* * All system figures come from the MINFO syscall (251): heap used / * free, ramdisk used / cap, MiniFS free /...`
-- `putchar` (function) `progs/src/mtop.c:35` `int putchar();`
-- `strlen` (function) `progs/src/mtop.c:36` `int strlen();`
-- `strcmp` (function) `progs/src/mtop.c:37` `int strcmp();`
-- `fopen` (function) `progs/src/mtop.c:38` `void *fopen();`
-- `fclose` (function) `progs/src/mtop.c:39` `int fclose();`
-- `fread` (function) `progs/src/mtop.c:40` `int fread();`
-- `rewind` (function) `progs/src/mtop.c:41` `void rewind();`
-- `socket` (function) `progs/src/mtop.c:42` `int socket();`
-- `close` (function) `progs/src/mtop.c:43` `int close();`
-- `net_dns_resolve` (function) `progs/src/mtop.c:44` `int net_dns_resolve();`
-- `sc3` (function) `progs/src/mtop.c:63` `static long sc3(long n, long a1, long a2, long a3)`
-- `mtop_time` (function) `progs/src/mtop.c:72` `static long mtop_time(void)`
-- `mtop_rtc` (function) `progs/src/mtop.c:76` `static long mtop_rtc(int *h, int *m, int *s)`
-- `mtop_key` (function) `progs/src/mtop.c:80` `static long mtop_key(void)`
-- `mtop_minfo` (function) `progs/src/mtop.c:84` `static long mtop_minfo(long sel, long *o1, long *o2)`
-- `emit` (function) `progs/src/mtop.c:90` `static void emit(char *s)`
-- `mtop_quit_key` (function) `progs/src/mtop.c:94` `static int mtop_quit_key(long k)`
-- `mtop_clear_ansi` (function) `progs/src/mtop.c:103` `static void mtop_clear_ansi(void)`
-- `mtop_clear` (function) `progs/src/mtop.c:113` `static void mtop_clear(void)`
-- `mtop_atoi` (function) `progs/src/mtop.c:117` `static int mtop_atoi(char *s)`
-- `mtop_putu` (function) `progs/src/mtop.c:136` `static void mtop_putu(long v)`
-- `mtop_put2` (function) `progs/src/mtop.c:158` `static void mtop_put2(int v)`
-- `mtop_put_kb` (function) `progs/src/mtop.c:163` `static void mtop_put_kb(long kb)`
-- `mtop_bar` (function) `progs/src/mtop.c:179` `static void mtop_bar(long v, long max, int w)`
-- `mtop_hist_max` (function) `progs/src/mtop.c:194` `static long mtop_hist_max(long *h, int n)`
-- `mtop_hist_push` (function) `progs/src/mtop.c:204` `static void mtop_hist_push(long *h, long v)`
-- `mtop_spark` (function) `progs/src/mtop.c:214` `static void mtop_spark(long *h, int n)`
-- `mtop_mem` (function) `progs/src/mtop.c:242` `static long mtop_mem(long *used, long *freeb, long *total)`
-- `mtop_cpu` (function) `progs/src/mtop.c:253` `static long mtop_cpu(long *count, long *busy)`
-- `mtop_disk_open` (function) `progs/src/mtop.c:289` `static void mtop_disk_open(void)`
-- `mtop_disk_read` (function) `progs/src/mtop.c:313` `static long mtop_disk_read(long *bytes)`
-- `mtop_net_probe` (function) `progs/src/mtop.c:337` `static long mtop_net_probe(long *dns_ms, long *sock_ok)`
-- `mtop_frame` (function) `progs/src/mtop.c:355` `static void mtop_frame(int n)`
-- `main` (function) `progs/src/mtop.c:531` `int main(int argc, char **argv)`
+## progs/src/bob.c
+Depends on: `progs/src/bobmap.h`, `progs/src/bx3d.h`
+- `bob_cell_x` (function) `progs/src/bob.c:54` `int bob_cell_x(int cell)`
+- `bob_cell_z` (function) `progs/src/bob.c:58` `int bob_cell_z(int cell)`
+- `bob_world_x` (function) `progs/src/bob.c:62` `int bob_world_x(int cell)`
+- `bob_world_z` (function) `progs/src/bob.c:66` `int bob_world_z(int cell)`
+- `bob_set_msg` (function) `progs/src/bob.c:70` `void bob_set_msg(int id, int t)`
+- `bob_visible` (function) `progs/src/bob.c:75` `int bob_visible(int from, int to)`
+- `bob_heading_ok` (function) `progs/src/bob.c:80` `int bob_heading_ok(int h, int cell, int target)`
+- `bob_pickups` (function) `progs/src/bob.c:91` `void bob_pickups(void)`
+- `bob_reset` (function) `progs/src/bob.c:128` `void bob_reset(void)`
+- `bob_step_move` (function) `progs/src/bob.c:154` `void bob_step_move(int dir)`
+- `bob_action` (function) `progs/src/bob.c:176` `void bob_action(void)`
+- `bob_project` (function) `progs/src/bob.c:209` `void bob_project(int ex, int ez, int ey, int *sx, int *sy, int *sf)`
+- `bob_tier` (function) `progs/src/bob.c:231` `int bob_tier(int f)`
+- `bob_draw_entities` (function) `progs/src/bob.c:237` `void bob_draw_entities(void)`
+- `bob_hud` (function) `progs/src/bob.c:353` `void bob_hud(void)`
+- `bob_selftest` (function) `progs/src/bob.c:412` `int bob_selftest(void)`
+- `main` (function) `progs/src/bob.c:449` `int main(int argc, char **argv)`
 
-## progs/src/mvrn.c
-- `mvrn_sc3` (function) `progs/src/mvrn.c:9` `static long mvrn_sc3(long n, long a1, long a2, long a3)` -- mvrn -- rename(82) syscall probe.
-- `mvrn_write` (function) `progs/src/mvrn.c:16` `static void mvrn_write(const char *s, unsigned long len)`
-- `mvrn_exit` (function) `progs/src/mvrn.c:20` `static void mvrn_exit(long code)`
-- `mvrn_fail` (function) `progs/src/mvrn.c:24` `static void mvrn_fail(int step)`
-- `lmain` (function) `progs/src/mvrn.c:32` `int lmain(void)`
+## progs/src/bsdsec.c
+Depends on: `arch/common/libc/errno.h`, `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `kernel/signal.c`, `progs/bsdsec.h`
+- `opens` (function) `progs/src/bsdsec.c:40` `static int opens(const char *path, int flags)`
+- `only_stdio_runs` (function) `progs/src/bsdsec.c:47` `static int only_stdio_runs(void)`
+- `open_without_rpath` (function) `progs/src/bsdsec.c:57` `static int open_without_rpath(void)`
+- `read_with_rpath` (function) `progs/src/bsdsec.c:61` `static int read_with_rpath(void)`
+- `write_without_wpath` (function) `progs/src/bsdsec.c:65` `static int write_without_wpath(void)`
+- `create_without_cpath` (function) `progs/src/bsdsec.c:69` `static int create_without_cpath(void)`
+- `socket_without_inet` (function) `progs/src/bsdsec.c:73` `static int socket_without_inet(void)`
+- `socket_with_inet` (function) `progs/src/bsdsec.c:77` `static int socket_with_inet(void)`
+- `fork_without_proc` (function) `progs/src/bsdsec.c:81` `static int fork_without_proc(void)`
+- `code_without_prot_exec` (function) `progs/src/bsdsec.c:85` `static int code_without_prot_exec(void)`
+- `unknown_call` (function) `progs/src/bsdsec.c:91` `static int unknown_call(void)`
+- `error_promise` (function) `progs/src/bsdsec.c:95` `static int error_promise(void)`
+- `never_widens` (function) `progs/src/bsdsec.c:100` `static int never_widens(void)`
+- `bad_word` (function) `progs/src/bsdsec.c:107` `static int bad_word(void)`
+- `thread_opens` (function) `progs/src/bsdsec.c:112` `static void *thread_opens(void *unused)`
+- `threads_share` (function) `progs/src/bsdsec.c:118` `static int threads_share(void)`
+- `run_self` (function) `progs/src/bsdsec.c:126` `static int run_self(const char *mode)`
+- `exec_restricted` (function) `progs/src/bsdsec.c:133` `static int exec_restricted(void)`
+- `exec_free` (function) `progs/src/bsdsec.c:137` `static int exec_free(void)`
+- `fork_inherits` (function) `progs/src/bsdsec.c:141` `static int fork_inherits(void)`
+- `unveil_hides` (function) `progs/src/bsdsec.c:151` `static int unveil_hides(void)`
+- `unveil_limits` (function) `progs/src/bsdsec.c:162` `static int unveil_limits(void)`
+- `unveil_longest` (function) `progs/src/bsdsec.c:171` `static int unveil_longest(void)`
+- `unveil_shrinks` (function) `progs/src/bsdsec.c:177` `static int unveil_shrinks(void)`
+- `unveil_exec` (function) `progs/src/bsdsec.c:184` `static int unveil_exec(void)`
+- `unveil_stays_closed` (function) `progs/src/bsdsec.c:191` `static int unveil_stays_closed(void)` -- What a program closed stays closed for the one it becomes, even when its * exec promises allow the call.
+- `pledge_closes_unveil` (function) `progs/src/bsdsec.c:196` `static int pledge_closes_unveil(void)`
+- `check` (function) `progs/src/bsdsec.c:234` `static void check(unsigned i)`
+- `write_file` (function) `progs/src/bsdsec.c:252` `static int write_file(const char *path)`
+- `main` (function) `progs/src/bsdsec.c:258` `int main(int argc, char **argv)`
 
-## progs/src/nx.c
-- `write_str` (function) `progs/src/nx.c:11` `static long write_str(const char *s, long n)`
-- `exit_now` (function) `progs/src/nx.c:19` `static void exit_now(long code)`
+## progs/src/burn.c
+- `bn_sc` (function) `progs/src/burn.c:6` `static long bn_sc(long n, long a1, long a2, long a3)` -- burn -- SMP mixed-workload probe: brk plus mmap plus CPU burn with a deterministic checksum.
+- `bn_mmap` (function) `progs/src/burn.c:14` `static long bn_mmap(unsigned long len)`
+- `bn_write` (function) `progs/src/burn.c:27` `static void bn_write(const char *s, unsigned long len)`
+- `bn_exit` (function) `progs/src/burn.c:31` `static void bn_exit(long code)`
+- `bn_report` (function) `progs/src/burn.c:38` `static void bn_report(unsigned long v)` -- Docstring: Prints "burn: done N" in one write, so that parallel copies * cannot mix their lines.
+- `bn_fail` (function) `progs/src/burn.c:54` `static void bn_fail(void)`
+- `lmain` (function) `progs/src/burn.c:59` `int lmain(void)`
 
-## progs/src/opl3.c
-Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`
-Imported by: `progs/piano/piano.c`
-- `sys_time` (function) `progs/src/opl3.c:36` `static long sys_time(void)`
-- `sys_open` (function) `progs/src/opl3.c:39` `static long sys_open(long on)`
-- `sys_submit` (function) `progs/src/opl3.c:42` `static long sys_submit(const void *buf, long len)`
-- `busy_ms` (function) `progs/src/opl3.c:46` `static void busy_ms(long ms)`
-- `opl3_set_instrument` (function) `progs/src/opl3.c:52` `static void opl3_set_instrument(opl3_chip *chip)` -- } static long sys_open(long on) { long r; __asm__ volatile("syscall":"=a"(r):"a"(SYS_SB16_OPEN),"D"(on):"rcx","r11","...
-- `opl3_note` (function) `progs/src/opl3.c:69` `static void opl3_note(opl3_chip *chip, unsigned block, unsigned fnum, int on)`
-- `render` (function) `progs/src/opl3.c:77` `static void render(opl3_chip *chip, long ms, long *fail)` -- Render `ms` of the current note and stream it to the SB16.
-- `main` (function) `progs/src/opl3.c:107` `int main(void)`
+## progs/src/bx3d.h
+Depends on: `progs/src/bxfont.h`
+Imported by: `progs/src/bob.c`, `progs/src/bx3d_probe.c`, `progs/src/bxexplore.c`, `progs/src/ride.c`, `progs/src/trench.c`
+- `attribute` (function) `progs/src/bx3d.h:5` `* shared glyph code plus one attribute (ink colour, inverted bit, glyph * page). A view is a 40x25 cell map, so...`
+- `bx_kbd_raw` (function) `progs/src/bx3d.h:67` `long bx_kbd_raw(long on);`
+- `bx_time` (function) `progs/src/bx3d.h:68` `long bx_time(void);`
+- `bx_wait` (function) `progs/src/bx3d.h:69` `long bx_wait(long deadline_ms);`
+- `bx_vga_mode` (function) `progs/src/bx3d.h:70` `long bx_vga_mode(long on);`
+- `bx_gfx_present` (function) `progs/src/bx3d.h:71` `long bx_gfx_present(void);`
+- `bx_gfx_zoom` (function) `progs/src/bx3d.h:72` `long bx_gfx_zoom(long v);`
+- `bx_gfx_palette` (function) `progs/src/bx3d.h:73` `long bx_gfx_palette(unsigned char *pal);`
+- `bx_gfx_blit` (function) `progs/src/bx3d.h:74` `long bx_gfx_blit(unsigned char *fb);`
+- `bx_gfx_title` (function) `progs/src/bx3d.h:75` `long bx_gfx_title(char *t);`
+- `bx_pcspk_init` (function) `progs/src/bx3d.h:76` `long bx_pcspk_init(void);`
+- `bx_pcspk_tone` (function) `progs/src/bx3d.h:77` `long bx_pcspk_tone(long f);`
+- `bx_pcspk_vol` (function) `progs/src/bx3d.h:78` `long bx_pcspk_vol(long v);`
+- `fopen` (function) `progs/src/bx3d.h:80` `void *fopen();`
+- `fclose` (function) `progs/src/bx3d.h:81` `int fclose();`
+- `fread` (function) `progs/src/bx3d.h:82` `int fread();`
+- `fseek` (function) `progs/src/bx3d.h:83` `int fseek();`
+- `ftell` (function) `progs/src/bx3d.h:84` `long ftell();`
+- `rewind` (function) `progs/src/bx3d.h:85` `void rewind();`
+- `malloc` (function) `progs/src/bx3d.h:86` `void *malloc();`
+- `free` (function) `progs/src/bx3d.h:87` `void free();`
+- `memcpy` (function) `progs/src/bx3d.h:88` `void *memcpy();`
+- `memset` (function) `progs/src/bx3d.h:89` `void *memset();`
+- `memcmp` (function) `progs/src/bx3d.h:90` `int memcmp();`
+- `bx_rd32` (function) `progs/src/bx3d.h:122` `unsigned int bx_rd32(unsigned char *p)`
+- `bx_rd16` (function) `progs/src/bx3d.h:127` `int bx_rd16(unsigned char *p)`
+- `bx_init` (function) `progs/src/bx3d.h:131` `int bx_init(char *path)`
+- `bx_views` (function) `progs/src/bx3d.h:210` `int bx_views(void)`
+- `bx_libs` (function) `progs/src/bx3d.h:211` `int bx_libs(void)`
+- `bx_views_per_lib` (function) `progs/src/bx3d.h:212` `int bx_views_per_lib(void)`
+- `bx_sprites` (function) `progs/src/bx3d.h:213` `int bx_sprites(void)`
+- `bx_framebuffer` (function) `progs/src/bx3d.h:214` `unsigned char *bx_framebuffer(void)`
+- `bx_palette` (function) `progs/src/bx3d.h:215` `unsigned char *bx_palette(void)`
+- `bx_meta` (function) `progs/src/bx3d.h:216` `unsigned char *bx_meta(void)`
+- `bx_start` (function) `progs/src/bx3d.h:221` `void bx_start(char *title)`
+- `bx_stop` (function) `progs/src/bx3d.h:238` `void bx_stop(void)`
+- `bx_sfx_stop` (function) `progs/src/bx3d.h:244` `void bx_sfx_stop(void)`
+- `bx_sfx` (function) `progs/src/bx3d.h:249` `void bx_sfx(long freq, long ms)`
+- `bx_sfx_poll` (function) `progs/src/bx3d.h:258` `void bx_sfx_poll(void)`
+- `bx_sfx_active` (function) `progs/src/bx3d.h:263` `int bx_sfx_active(void)`
+- `bx_quit` (function) `progs/src/bx3d.h:265` `int bx_quit(void)`
+- `bx_present` (function) `progs/src/bx3d.h:270` `void bx_present(void)`
+- `bx_now` (function) `progs/src/bx3d.h:275` `long bx_now(void)`
+- `bx_wait_until` (function) `progs/src/bx3d.h:276` `long bx_wait_until(long deadline_ms)`
+- `bx_drain_keys` (function) `progs/src/bx3d.h:278` `void bx_drain_keys(void)`
+- `bx_poll` (function) `progs/src/bx3d.h:287` `void bx_poll(void)`
+- `bx_down` (function) `progs/src/bx3d.h:324` `int bx_down(long code)`
+- `bx_hit` (function) `progs/src/bx3d.h:329` `int bx_hit(long code)`
+- `bx_flush_hits` (function) `progs/src/bx3d.h:335` `void bx_flush_hits(void)`
+- `bx_clear` (function) `progs/src/bx3d.h:340` `void bx_clear(int col)`
+- `bx_fill` (function) `progs/src/bx3d.h:344` `void bx_fill(int x0, int y0, int w, int h, int col)`
+- `bx_render_view` (function) `progs/src/bx3d.h:357` `void bx_render_view(int view)`
+- `bx_sprite_pixels` (function) `progs/src/bx3d.h:427` `unsigned char *bx_sprite_pixels(int id, int *pw, int *ph)`
+- `bx_draw_sprite` (function) `progs/src/bx3d.h:451` `void bx_draw_sprite(int id, int dx, int dy)`
+- `bx_text` (function) `progs/src/bx3d.h:469` `void bx_text(int x, int y, char *s, int col)`
+- `bx_text_centered` (function) `progs/src/bx3d.h:493` `void bx_text_centered(int y, char *s, int col)`
+- `bx_parse_int` (function) `progs/src/bx3d.h:500` `int bx_parse_int(char *s)`
 
-## progs/src/pcmap.c
-- `sc_open` (function) `progs/src/pcmap.c:12` `static long sc_open(const char *p)` -- pcmap probe: file-backed MAP_PRIVATE mmap shares text.
-- `sc_mmap` (function) `progs/src/pcmap.c:21` `static long sc_mmap(long len, long prot, long flags, long fd, long off)`
-- `sc_write` (function) `progs/src/pcmap.c:34` `static long sc_write(long fd, const char *s, long n)`
-- `sc_exit` (function) `progs/src/pcmap.c:42` `static void sc_exit(long code)`
-- `sc_fnv` (function) `progs/src/pcmap.c:46` `static unsigned long sc_fnv(const char *p, long n)`
-- `sc_hex8` (function) `progs/src/pcmap.c:56` `static void sc_hex8(unsigned long v, char *out)`
-- `sc_munmap` (function) `progs/src/pcmap.c:65` `static long sc_munmap(long addr, long len)`
+## progs/src/bx3d_probe.c
+Depends on: `progs/src/bx3d.h`
+- `main` (function) `progs/src/bx3d_probe.c:3` `int main(int argc, char **argv)`
 
-## progs/src/pgrptest.c
-- `kill` (function) `progs/src/pgrptest.c:9` `* its own group with kill(-pgrp, 0), a dead group with -ESRCH and rejects
- * a negative pgid with...`
-- `px_strlen` (function) `progs/src/pgrptest.c:39` `static unsigned long px_strlen(const char *s)`
-- `px_write` (function) `progs/src/pgrptest.c:45` `static void px_write(const char *s)`
-- `px_exit` (function) `progs/src/pgrptest.c:49` `static void px_exit(long code)`
+## progs/src/bxexplore.c
+Depends on: `progs/src/bx3d.h`
+- `ex_hud` (function) `progs/src/bxexplore.c:37` `void ex_hud(void)`
+- `ex_world_x` (function) `progs/src/bxexplore.c:66` `int ex_world_x(int cell)`
+- `ex_world_z` (function) `progs/src/bxexplore.c:71` `int ex_world_z(int cell)`
+- `ex_project` (function) `progs/src/bxexplore.c:76` `void ex_project(int ex, int ez, int ey, int *sx, int *sy, int *sf)`
+- `ex_draw_sprites` (function) `progs/src/bxexplore.c:97` `void ex_draw_sprites(void)`
+- `ex_blocked` (function) `progs/src/bxexplore.c:155` `int ex_blocked(int cell)`
+- `ex_step` (function) `progs/src/bxexplore.c:162` `void ex_step(int dir)`
+- `ex_parse_args` (function) `progs/src/bxexplore.c:196` `int ex_parse_args(int argc, char **argv)`
+- `main` (function) `progs/src/bxexplore.c:213` `int main(int argc, char **argv)`
 
-## progs/src/pip.c
-Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`
-- `main` (function) `progs/src/pip.c:45` `int main(int argc, char **argv)` -- uint32_t namesz; uint32_t descsz; uint32_t type; char     name[sizeof MINIOS_NOTE_NAME]; uint32_t desc; }...
+## progs/src/cp.c
+- `printf` (function) `progs/src/cp.c:1` `int printf();`
+- `fopen` (function) `progs/src/cp.c:2` `void *fopen();`
+- `fclose` (function) `progs/src/cp.c:3` `int fclose();`
+- `fread` (function) `progs/src/cp.c:4` `int fread();`
+- `fwrite` (function) `progs/src/cp.c:5` `int fwrite();`
+- `main` (function) `progs/src/cp.c:10` `int main(int argc, char **argv)`
 
-## progs/src/pollready.c
-- `p_write` (function) `progs/src/pollready.c:26` `static long p_write(long fd, const char *s, long n)`
-- `p_strlen` (function) `progs/src/pollready.c:30` `static unsigned long p_strlen(const char *s)`
-- `p_puts` (function) `progs/src/pollready.c:36` `static void p_puts(long fd, const char *s)`
-- `p_atoi` (function) `progs/src/pollready.c:40` `static int p_atoi(const char *s)`
-- `p_parse_ip` (function) `progs/src/pollready.c:46` `static int p_parse_ip(const char *s, unsigned char out[4])`
-- `lmain` (function) `progs/src/pollready.c:63` `int lmain(long argc, char **argv)` -- int v = 0; int digits = 0; while (*s >= '0' && *s <= '9') { v = v * 10 + (*s - '0'); s++; digits++; } if (!digits ||...
+## progs/src/cpl.c
+- `read_cpl` (function) `progs/src/cpl.c:6` `static long read_cpl(void)` -- Ring-3 privilege probe.
+- `exit_now` (function) `progs/src/cpl.c:12` `static void exit_now(long code)`
 
-## progs/src/sbtone.c
-Depends on: `arch/arm64/libc/stdio.h`, `progs/minios_abi.h`
-- `buffers` (function) `progs/src/sbtone.c:14` `*
- * Exit code is the number of submitted buffers (0 on failure to open).
- */
+## progs/src/cvmfmt.c
+Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`
+- `main` (function) `progs/src/cvmfmt.c:19` `int main(void)`
 
-#include <stdio.h>...`
-- `main` (function) `progs/src/sbtone.c:36` `int main(void)`
+## progs/src/execho.c
+- `program` (function) `progs/src/execho.c:5` `* * Proves the UNIX process composition the kernel lacked: a child * produced by fork replaces its image with execve...`
+- `path` (function) `progs/src/execho.c:7` `* execs a ghost path (must fail -2, exits 42). The parent checks
+ * both wait4 results with Linux...`
+- `ex_write` (function) `progs/src/execho.c:20` `static void ex_write(const char *s, unsigned long len)`
+- `ex_exit` (function) `progs/src/execho.c:24` `static void ex_exit(long code)`
+- `ex_fail` (function) `progs/src/execho.c:29` `static void ex_fail(int step)`
+- `lmain` (function) `progs/src/execho.c:37` `int lmain(void)`
 
-## progs/src/scfuzz.c
-Depends on: `progs/src/mthreads.h`
-- `guest` (function) `progs/src/scfuzz.c:7` `* the guest (the BDD timeout then talks). All fuzz maps stay inside
- * one private 4 MB arena (pa...`
-- `sc_mprotect` (function) `progs/src/scfuzz.c:38` `static long sc_mprotect(long addr, long len, long prot)`
-- `sc_munmap` (function) `progs/src/scfuzz.c:49` `static long sc_munmap(long addr, long len)`
-- `sc_write` (function) `progs/src/scfuzz.c:53` `static long sc_write(long fd, const char *s, long n)`
-- `sc_exit` (function) `progs/src/scfuzz.c:61` `static void sc_exit(long code)`
-- `sc_rng` (function) `progs/src/scfuzz.c:67` `static unsigned long sc_rng(unsigned long *s)`
-- `sc_fold` (function) `progs/src/scfuzz.c:76` `static unsigned long sc_fold(unsigned long h, unsigned long v)`
-- `sc_hex8` (function) `progs/src/scfuzz.c:88` `static void sc_hex8(unsigned long v, char *out)`
-- `sc_worker` (function) `progs/src/scfuzz.c:97` `static unsigned long sc_worker(int me, unsigned long seed)`
-- `sc_thread1` (function) `progs/src/scfuzz.c:161` `static void *sc_thread1(void *arg)`
+## progs/src/execthr.c
+- `et_sc` (function) `progs/src/execthr.c:11` `static long et_sc(long n, long a1, long a2, long a3)` -- execthr -- execve kills sibling threads (Linux semantics).
+- `et_exit` (function) `progs/src/execthr.c:19` `static void et_exit(long code)`
+- `et_thread` (function) `progs/src/execthr.c:27` `static void et_thread(void)`
+- `lmain` (function) `progs/src/execthr.c:33` `int lmain(void)`
 
-## progs/src/secprobe.c
-Depends on: `progs/minios_abi.h`
-- `sp_syscall6` (function) `progs/src/secprobe.c:10` `static long sp_syscall6(long n, long a, long b, long c, long d, long e, long f)`
-- `sp_write` (function) `progs/src/secprobe.c:22` `static void sp_write(const char *s)`
-- `sp_num` (function) `progs/src/secprobe.c:28` `static void sp_num(long v)`
-- `sp_entry` (function) `progs/src/secprobe.c:51` `void sp_entry(long argc, long argv)`
+## progs/src/fib.c
+- `fib` (function) `progs/src/fib.c:1` `int fib(int n)`
+- `main` (function) `progs/src/fib.c:6` `int main(void)`
 
-## progs/src/sh.c
-Depends on: `progs/minios_abi.h`
-- `in` (function) `progs/src/sh.c:6` `* Unix shell to land in (docs/spec/users.md);`
-- `sh_syscall6` (function) `progs/src/sh.c:27` `static long sh_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
-- `sh_strlen` (function) `progs/src/sh.c:51` `static unsigned long sh_strlen(const char *s)`
-- `sh_write` (function) `progs/src/sh.c:57` `static void sh_write(const char *s)`
-- `sh_streq` (function) `progs/src/sh.c:61` `static int sh_streq(const char *a, const char *b)`
-- `sh_line_mode` (function) `progs/src/sh.c:68` `static void sh_line_mode(void)` -- Canonical terminal mode: the kernel line discipline owns echo, * erase, kill and word erase (docs/spec/users.md).
-- `sh_read_line` (function) `progs/src/sh.c:82` `static void sh_read_line(char *buf, unsigned cap)`
-- `sh_tokenize` (function) `progs/src/sh.c:99` `static int sh_tokenize(char *line, char **argv, int cap)`
-- `sh_entry` (function) `progs/src/sh.c:114` `void sh_entry(long argc, char **argv)`
+## progs/src/forktest.c
+- `fx_syscall6` (function) `progs/src/forktest.c:17` `static long fx_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+- `fx_strlen` (function) `progs/src/forktest.c:41` `static unsigned long fx_strlen(const char *s)`
+- `fx_write` (function) `progs/src/forktest.c:47` `static void fx_write(const char *s)`
+- `fx_exit` (function) `progs/src/forktest.c:51` `static void fx_exit(long code)`
+- `this` (function) `progs/src/forktest.c:115` `* this (and the child's closes must survive below). */ fx_syscall6(SYS_close, pfd[1], 0, 0, 0, 0, 0);`
 
-## progs/src/shell.py
-Depends on: `progs/lua/minios.c`
-- `run_capture` (function) `progs/src/shell.py:20` `def run_capture(cmd, args)`
-- `expand` (function) `progs/src/shell.py:30` `def expand(line, env)`
-- `main` (function) `progs/src/shell.py:36` `def main()`
-
-## progs/src/sign.c
-- `printf` (function) `progs/src/sign.c:28` `int printf();`
-- `strcmp` (function) `progs/src/sign.c:29` `int strcmp();`
-- `fopen` (function) `progs/src/sign.c:30` `void *fopen();`
-- `fclose` (function) `progs/src/sign.c:31` `int fclose();`
-- `fread` (function) `progs/src/sign.c:32` `int fread();`
-- `fwrite` (function) `progs/src/sign.c:33` `int fwrite();`
-- `fseek` (function) `progs/src/sign.c:34` `int fseek();`
-- `ftell` (function) `progs/src/sign.c:35` `int ftell();`
-- `malloc` (function) `progs/src/sign.c:36` `void *malloc();`
-- `free` (function) `progs/src/sign.c:37` `void free();`
-- `sign_hexval` (function) `progs/src/sign.c:89` `static unsigned int sign_hexval(char c)` -- static unsigned int sign_k[160]; static unsigned int sign_h[16]; static unsigned int sign_w[160]; static char...
-- `sign_unhex` (function) `progs/src/sign.c:100` `static void sign_unhex(char *out, char *in, int n)` -- static unsigned int sign_ga[32]; /** Docstring: Hex digit value, 0 outside hex. static unsigned int sign_hexval(char...
-- `sign_byte` (function) `progs/src/sign.c:111` `static unsigned int sign_byte(char *p, int i)` -- } /** Docstring: Decode 2*n hex chars into n bytes. static void sign_unhex(char *out, char *in, int n) { int i = 0...
-- `sign_copy` (function) `progs/src/sign.c:119` `static void sign_copy(char *dst, char *src, int n)` -- out[i] = (char)((hi << 4) | lo); i++; } } /** Docstring: Unsigned byte at index, the aes.c masking idiom. static...
-- `sign_strlen` (function) `progs/src/sign.c:128` `static int sign_strlen(char *s)` -- v = v + 256; return (unsigned int)v; } /** Docstring: Copy n bytes. static void sign_copy(char *dst, char *src, int...
-- `sign_le16` (function) `progs/src/sign.c:136` `static unsigned int sign_le16(char *p, int off)` -- dst[i] = src[i]; i++; } } /** Docstring: String length. static int sign_strlen(char *s) { int n = 0; while (s[n] !=...
-- `sign_le32` (function) `progs/src/sign.c:141` `static unsigned int sign_le32(char *p, int off)` -- /** Docstring: String length. static int sign_strlen(char *s) { int n = 0; while (s[n] != 0) n = n + 1; return n; }...
-- `sign_put32` (function) `progs/src/sign.c:147` `static void sign_put32(char *p, int off, unsigned int v)` -- } /** Docstring: Little-endian u16 at offset. static unsigned int sign_le16(char *p, int off) { return sign_byte(p...
-- `sign_offok` (function) `progs/src/sign.c:180` `static int sign_offok(char *p, int off, int *lo)` -- if (hi < 10) out[2 * i] = (char)(48 + hi); else out[2 * i] = (char)(87 + hi); if (lo < 10) out[2 * i + 1] =...
-- `below` (function) `progs/src/sign.c:195` `* every other op below (`|`, `<<`) is low-32 exact. */
-static void sign_rotr(unsigned int *lo, un...`
-- `sign_borrow2` (function) `progs/src/sign.c:230` `static unsigned int sign_borrow2(unsigned int x, unsigned int y, unsigned int s)` -- Docstring: Borrow out of x minus y into s, without comparisons. * Same miniGCC rationale as sign_carry2: sanitize...
-- `sign_add3` (function) `progs/src/sign.c:237` `static unsigned int sign_add3(unsigned int *s, unsigned int a, unsigned int b, unsigned int c)` -- Docstring: Borrow out of x minus y into s, without comparisons. * Same miniGCC rationale as sign_carry2: sanitize...
-- `sign_be32` (function) `progs/src/sign.c:247` `static unsigned int sign_be32(char *p, int off)` -- return (t >> 31) & 1; } /** Docstring: Add three words with carry, returning the new carry. static unsigned int...
-- `sign_block` (function) `progs/src/sign.c:253` `static void sign_block(void)` -- unsigned int cy = sign_carry2(a, b, t); unsigned int u = t + c; cy = cy + sign_carry2(t, c, u); s = u; return cy; }...
-- `sign_sha_init` (function) `progs/src/sign.c:387` `static void sign_sha_init(void)` -- i = 0; while (i < 16) { unsigned int n = sign_h[i] + st[i]; unsigned int cy = 0; cy = sign_carry2(sign_h[i], st[i]...
-- `sign_sha_update` (function) `progs/src/sign.c:410` `static void sign_sha_update(char *data, int len)` -- sign_h[8] = 0xade682d1; sign_h[9] = 0x510e527f; sign_h[10] = 0x2b3e6c1f; sign_h[11] = 0x9b05688c; sign_h[12] =...
-- `sign_sha_final` (function) `progs/src/sign.c:442` `static void sign_sha_final(char *out)` -- Docstring: Finish the digest into 64 bytes.
-- `sign_feed32` (function) `progs/src/sign.c:490` `static void sign_feed32(unsigned int v)` -- while (s < 8) { int ww = 0; if (s < 4) ww = (int)((sign_h[2 * i + 1] >> (24 - 8 * s)) & 255); else ww =...
-- `sign_key_init` (function) `progs/src/sign.c:500` `static void sign_key_init(void)` -- } } /** Docstring: Feed a u32 into the digest little-endian. static void sign_feed32(unsigned int v) { char b[4]...
-- `fe_copy` (function) `progs/src/sign.c:549` `static void fe_copy(unsigned int *r, unsigned int *a)` -- sign_q4[5] = 4294967295; sign_q4[6] = 4294967295; sign_q4[7] = 2147483647; sign_l8[0] = 1559614445; sign_l8[1] =...
-- `fe_zero` (function) `progs/src/sign.c:558` `static void fe_zero(unsigned int *r)` -- sign_l8[6] = 0; sign_l8[7] = 268435456; } /** Docstring: Copy eight limbs. static void fe_copy(unsigned int *r...
-- `fe_one` (function) `progs/src/sign.c:567` `static void fe_one(unsigned int *r)` -- i = i + 1; } } /** Docstring: Zero eight limbs. static void fe_zero(unsigned int *r) { int i = 0; while (i < 8) {...
-- `fe_cmov` (function) `progs/src/sign.c:573` `static void fe_cmov(unsigned int *r, unsigned int *b, unsigned int flag)` -- int i = 0; while (i < 8) { r[i] = 0; i = i + 1; } } /** Docstring: One as eight limbs. static void fe_one(unsigned...
-- `fe_ge` (function) `progs/src/sign.c:586` `static unsigned int fe_ge(unsigned int *a, unsigned int *b)` -- Docstring: 1 when a holds at least b, else 0.
-- `fe_rawsub` (function) `progs/src/sign.c:601` `static void fe_rawsub(unsigned int *r, unsigned int *a, unsigned int *b)` -- unsigned int borrow = 0; int i = 0; while (i < 8) { unsigned int t1 = a[i] - borrow; unsigned int c0 =...
-- `fe_add` (function) `progs/src/sign.c:617` `static void fe_add(unsigned int *r, unsigned int *a, unsigned int *b)` -- int i = 0; while (i < 8) { unsigned int ai = a[i]; unsigned int t1 = ai - borrow; unsigned int c0 = sign_borrow2(ai...
-- `fe_sub` (function) `progs/src/sign.c:636` `static void fe_sub(unsigned int *r, unsigned int *a, unsigned int *b)` -- unsigned int s1 = a[i] + b[i]; unsigned int c0 = sign_carry2(a[i], b[i], s1); unsigned int s2 = s1 + carry; unsigned...
-- `bits` (function) `progs/src/sign.c:672` `* values here always fit 32 bits (limbs below 2^16, carries and
- * products below 2^32), so the s...`
-- `fe_foldadd` (function) `progs/src/sign.c:690` `static void fe_foldadd(unsigned int *row, int at, unsigned int x)` -- unsigned int carry = 0; carry = (v << 32) >> 32; while (i < 32 && carry != 0) { unsigned int rv = 0; unsigned int s...
-- `fe_mul` (function) `progs/src/sign.c:696` `static void fe_mul(unsigned int *r, unsigned int *a, unsigned int *b)` -- s = rv + carry; row[i] = s & 65535; carry = s >> 16; i = i + 1; } } /** Docstring: Fold 38 times a sub-2^16 limb...
-- `fe_sq` (function) `progs/src/sign.c:766` `static void fe_sq(unsigned int *r, unsigned int *a)` -- fe_zero(back); back[0] = acc[16] * 38; fe_add(t, t, back); k = 0; while (k < 3) { if (fe_ge(t, sign_q4) == 1)...
-- `fe_inv` (function) `progs/src/sign.c:771` `static void fe_inv(unsigned int *r, unsigned int *a)` -- if (fe_ge(t, sign_q4) == 1) fe_rawsub(t, t, sign_q4); k = k + 1; } fe_copy(r, t); } } /** Docstring: Square mod q....
-- `fe_frombytes` (function) `progs/src/sign.c:790` `static void fe_frombytes(unsigned int *r, char *b)` -- while (i < 255) { unsigned int bit = 1; if (i == 252 || i == 250) bit = 0; fe_sq(tmp, acc); fe_copy(acc, tmp)...
-- `fe_tobytes` (function) `progs/src/sign.c:800` `static void fe_tobytes(char *b, unsigned int *a)` -- fe_copy(r, acc); } /** Docstring: Load 32 bytes into eight limbs. static void fe_frombytes(unsigned int *r, char *b)...
-- `fe_curved` (function) `progs/src/sign.c:812` `static void fe_curved(unsigned int *d, unsigned int *d2)` -- /** Docstring: Store eight limbs as 32 bytes. static void fe_tobytes(char *b, unsigned int *a) { int i = 0; while (i...
-- `ge_copy` (function) `progs/src/sign.c:829` `static void ge_copy(unsigned int *r, unsigned int *a)` -- unsigned int inv[8]; unsigned int zero[8]; fe_zero(num); fe_zero(den); num[0] = 121665; den[0] = 121666; fe_inv(inv...
-- `fe_off` (function) `progs/src/sign.c:845` `static unsigned int *fe_off(unsigned int *p, int n)` -- Docstring: Address of limb n from a limb base.  miniGCC scales `a[i]` by 8 (its `unsigned int` slot) but adds raw...
-- `ge_cmov` (function) `progs/src/sign.c:850` `static void ge_cmov(unsigned int *r, unsigned int *b, unsigned int flag)` -- Docstring: Address of limb n from a limb base.  miniGCC scales `a[i]` by 8 (its `unsigned int` slot) but adds raw...
-- `ge_add` (function) `progs/src/sign.c:860` `static void ge_add(unsigned int *r, unsigned int *p, unsigned int *q, unsigned int *d2)` -- return p + n * 8; } /** Docstring: Masked point select, no secret branches. static void ge_cmov(unsigned int *r...
-- `ge_double` (function) `progs/src/sign.c:892` `static void ge_double(unsigned int *r, unsigned int *p)` -- fe_mul(c, t0, d2); fe_add(t0, fe_off(p, 16), fe_off(p, 16)); fe_mul(d, t0, fe_off(q, 16)); fe_sub(e, b, a)...
-- `ge_scalarmult` (function) `progs/src/sign.c:926` `static void ge_scalarmult(unsigned int *r, unsigned int *p, char *s, unsigned int *d2)` -- fe_zero(na); fe_sub(na, na, a); fe_add(g, na, b); fe_sub(f, g, c); fe_zero(nb); fe_sub(nb, nb, b); fe_add(h, na...
-- `sc_mod_l` (function) `progs/src/sign.c:951` `static void sc_mod_l(unsigned int *r, unsigned int *t16)` -- while (i >= 0) { unsigned int bit = 0; if (((sign_byte(s, i >> 3) >> (i & 7)) & 1) == 1) bit = 1; ge_double(dbl...
-- `sc_mul_add` (function) `progs/src/sign.c:1013` `static void sc_mul_add(unsigned int *r, unsigned int *a, unsigned int *b, unsigned int *c)` -- rem[8] = rem[8] - borrow; } s = s + 1; } b = b + 1; } k = 0; while (k < 8) { r[k] = rem[k]; k = k + 1; } } /**...
-- `sign_rev32` (function) `progs/src/sign.c:1070` `static void sign_rev32(char *b)` -- carry = c0 | c1; i = i + 1; } while (i < 16) { unsigned int s = t16[i] + carry; carry = sign_carry2(t16[i], carry...
-- `sign_points_init` (function) `progs/src/sign.c:1081` `static void sign_points_init(void)` -- } /** Docstring: Reverse 32 bytes in place, big-endian hex to limbs. static void sign_rev32(char *b) { int i = 0...
-- `sign_digest` (function) `progs/src/sign.c:1112` `static void sign_digest(char *sig, char *digest)` -- fe_copy(fe_off(sign_gb, 8), t); fe_one(fe_off(sign_gb, 16)); fe_mul(t, sign_gb, fe_off(sign_gb, 8))...
-- `sign_read` (function) `progs/src/sign.c:1232` `static char *sign_read(char *name, int *len)` -- while (i < 16) { t16[i] = sign_byte(hrambytes, 4 * i) | (sign_byte(hrambytes, 4 * i + 1) << 8) |...
-- `sign_write` (function) `progs/src/sign.c:1260` `static int sign_write(char *name, char *data, int len)` -- len = 1; buf = malloc(*len); if (buf == 0) { fclose(f); return 0; } got = fread(buf, 1, *len, f); fclose(f); if (got...
-- `sign_note_span` (function) `progs/src/sign.c:1273` `static int sign_note_span(char *img, int off, int len, int *desc)` -- /** Docstring: Write a whole file, 0 on success. static int sign_write(char *name, char *data, int len) { void *f =...
-- `sign_digest_of` (function) `progs/src/sign.c:1307` `static int sign_digest_of(char *img, int size, int entry, char *ph, int phnum, char *digest)` -- Docstring: Build the canonical digest over entry plus PT_LOADs.
-- `sign_patch_notes` (function) `progs/src/sign.c:1356` `static int sign_patch_notes(char *img, int size, char *ph, int phnum, char *desc)` -- sign_feed32(0); start = poff; if (start < SIGN_EHDR_SIZE) start = SIGN_EHDR_SIZE; end = poff + pfilesz; if (start <...
-- `sign_append` (function) `progs/src/sign.c:1393` `static int sign_append(char *name, char *img, int size, int shoff, int shnum, int shentsize,
-    ...` -- rc = sign_note_span(img, poff, pfilesz, &slot); if (rc == 1 && img[slot] == SIGN_KEY_ID) { while (k <...
-- `sign_file` (function) `progs/src/sign.c:1529` `static int sign_file(char *name)` -- int sn = shnum + 1; out[60] = (char)(sn & 255); out[61] = (char)((sn >> 8) & 255); } } if (sign_write(name, out...
-- `sign_selftest` (function) `progs/src/sign.c:1637` `static int sign_selftest(void)` -- Docstring: In-OS differential selftest, pinned by BDD.
-- `main` (function) `progs/src/sign.c:1657` `int main(int argc, char **argv)`
-
-## progs/src/sigtest.c
-- `sg_restorer` (function) `progs/src/sigtest.c:57` `static void sg_restorer(void)`
-- `sg_handler` (function) `progs/src/sigtest.c:61` `static void sg_handler(int sig)`
-- `sg_strlen` (function) `progs/src/sigtest.c:65` `static unsigned long sg_strlen(const char *s)`
-- `sg_write` (function) `progs/src/sigtest.c:71` `static void sg_write(const char *s)`
-- `sg_exit` (function) `progs/src/sigtest.c:75` `static void sg_exit(long code)`
-
-## progs/src/sort.c
-- `printf` (function) `progs/src/sort.c:8` `int printf();`
-- `strcmp` (function) `progs/src/sort.c:9` `int strcmp();`
-- `fopen` (function) `progs/src/sort.c:10` `void *fopen();`
-- `fclose` (function) `progs/src/sort.c:11` `int fclose();`
-- `fread` (function) `progs/src/sort.c:12` `int fread();`
-- `read` (function) `progs/src/sort.c:13` `int read();`
-- `putchar` (function) `progs/src/sort.c:14` `int putchar();`
-- `malloc` (function) `progs/src/sort.c:15` `void *malloc();`
-- `free` (function) `progs/src/sort.c:16` `void free();`
-- `sort_num` (function) `progs/src/sort.c:23` `int sort_num(char *s)`
-- `sort_cmp` (function) `progs/src/sort.c:36` `int sort_cmp(char *a, char *b, int numeric)`
-- `sort_load` (function) `progs/src/sort.c:45` `int sort_load(char *name, int use_stdin, char *buf, int used)`
-- `main` (function) `progs/src/sort.c:64` `int main(int argc, char **argv)`
+## progs/src/fptest.c
+Depends on: `arch/common/libc/stdio.h`, `progs/minios_abi.h`, `progs/src/mthreads.h`
+- `gettid` (function) `progs/src/fptest.c:21` `* * The same run smokes gettid (Phase 0.4: the two workers must observe * distinct tids, never the constant 1) and...`
+- `read_mxcsr` (function) `progs/src/fptest.c:42` `static unsigned int read_mxcsr(void)`
+- `raw_gettid` (function) `progs/src/fptest.c:48` `static long raw_gettid(void)`
+- `raw_getrandom` (function) `progs/src/fptest.c:52` `static long raw_getrandom(void *buf, unsigned long n)`
+- `stack_align_canary` (function) `progs/src/fptest.c:78` `static void stack_align_canary(void)` -- Stack-alignment canary: an aligned SSE store to a stack slot faults with #GP unless the thread entry stack satisfies...
+- `worker` (function) `progs/src/fptest.c:84` `static void *worker(void *p)`
+- `main` (function) `progs/src/fptest.c:148` `int main(void)`
 
 
 Next: [API_p23.md](API_p23.md)

@@ -15,9 +15,9 @@ Solid arrows stay in this module, dashed arrows leave it.
 flowchart LR
     n_progs_src_lxpair_c__main(["main"])
     n_progs_src_lxpair_c__CHECK(["CHECK"])
-    n_arch_arm64_libc_string_h__memcmp["string.memcmp"]
+    n_arch_common_libc_string_h__memcmp["string.memcmp"]
     n_progs_src_lxpair_c__main --> n_progs_src_lxpair_c__CHECK
-    n_progs_src_lxpair_c__main -.-> n_arch_arm64_libc_string_h__memcmp
+    n_progs_src_lxpair_c__main -.-> n_arch_common_libc_string_h__memcmp
 ```
 
 ## Functions
@@ -34,7 +34,7 @@ int main(void)
 
 **Returns:** `int`
 
-*Calls:* [`memcmp`](arch.arm64.libc.string.h.md#memcmp), [`CHECK`](#check)
+*Calls:* [`memcmp`](arch.common.libc.string.h.md#memcmp), [`CHECK`](#check)
 
 ---
 

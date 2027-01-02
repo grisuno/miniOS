@@ -29,7 +29,6 @@ flowchart LR
     n_headers_vga_fb_h__vga_fb_move_terminal["vga_fb.vga_fb_move_terminal"]
     n_headers_vga_fb_h__vga_fb_toggle_fullscreen["vga_fb.vga_fb_toggle_fullscreen"]
     n_headers_wm_events_h__wm_combo_lookup_mods["wm_events.wm_combo_lookup_mods"]
-    n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax["cpu_ops.arch_cpu_relax"]
     n_headers_vga_fb_h__vga_fb_ps2_owner["vga_fb.vga_fb_ps2_owner"]
     n_drivers_kbd_c__kbd_reset_for_shell(["kbd_reset_for_shell"])
     n_headers_drivers_modifiers_h__modifiers_init["modifiers.modifiers_init"]
@@ -45,7 +44,6 @@ flowchart LR
     n_drivers_kbd_c__key -.-> n_headers_vga_fb_h__vga_fb_move_terminal
     n_drivers_kbd_c__key -.-> n_headers_vga_fb_h__vga_fb_toggle_fullscreen
     n_drivers_kbd_c__key -.-> n_headers_wm_events_h__wm_combo_lookup_mods
-    n_drivers_kbd_c__kbd_read -.-> n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax
     n_drivers_kbd_c__kbd_read -.-> n_headers_drivers_kbd_h__kbd_feed_scancode
     n_drivers_kbd_c__kbd_read -.-> n_headers_vga_fb_h__vga_fb_ps2_owner
     n_drivers_kbd_c__kbd_reset_for_shell -.-> n_headers_drivers_modifiers_h__modifiers_init
@@ -399,6 +397,8 @@ Cooked shell keys stay.
 
 *Calls:* [`kbd_sys_raw_filter`](headers.drivers.kbd.h.md#kbd_sys_raw_filter), [`startmenu_is_open`](headers.startmenu.h.md#startmenu_is_open)
 
+*Called by:* [`unveil_check`](kernel.pledge.c.md#unveil_check)
+
 ---
 
 <a id="key"></a>
@@ -435,7 +435,7 @@ int kbd_read(void)
 
 **Returns:** `int`
 
-*Calls:* [`kbd_available`](#kbd_available), [`kbd_q_empty`](#kbd_q_empty), [`kbd_q_pop`](#kbd_q_pop), [`arch_cpu_relax`](headers.arch.arm64.cpu_ops.h.md#arch_cpu_relax), [`kbd_feed_scancode`](headers.drivers.kbd.h.md#kbd_feed_scancode), [`vga_fb_ps2_owner`](headers.vga_fb.h.md#vga_fb_ps2_owner)
+*Calls:* [`kbd_available`](#kbd_available), [`kbd_q_empty`](#kbd_q_empty), [`kbd_q_pop`](#kbd_q_pop), [`kbd_feed_scancode`](headers.drivers.kbd.h.md#kbd_feed_scancode), [`vga_fb_ps2_owner`](headers.vga_fb.h.md#vga_fb_ps2_owner)
 
 ---
 

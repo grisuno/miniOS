@@ -1,0 +1,61 @@
+# Subsystem: arch_riscv64
+
+## arch/riscv64/platform.c
+- Doc: Docstring: RISC-V platform: traps, SBI firmware calls, the 16550 serial
+- Layer: utility
+- Language: c
+- Symbols:
+  - `sbi_result_t` (struct, line 39)
+  - `sbi_call` (function, line 44) `static sbi_result_t sbi_call(unsigned long extension, unsigned long function, unsigned long arg0)`
+  - `sbi_has` (function, line 57) `static int sbi_has(unsigned long extension)`
+  - `port_uart_init` (function, line 62) `void port_uart_init(void)`
+  - `serial_init` (function, line 68) `void serial_init(void)`
+  - `serial_putc` (function, line 72) `void serial_putc(char c)`
+  - `serial_puts` (function, line 79) `void serial_puts(const char *s)`
+  - `serial_available` (function, line 83) `int serial_available(void)`
+  - `serial_getc` (function, line 87) `int serial_getc(void)`
+  - `timer_rearm` (function, line 93) `static void timer_rearm(void)`
+  - `port_tick_start` (function, line 100) `int port_tick_start(void)`
+  - `trap_cause` (function, line 109) `static unsigned long trap_cause(void)`
+  - `trap_value` (function, line 115) `static unsigned long trap_value(void)`
+  - `port_irq` (function, line 121) `void port_irq(port_frame_t *f)`
+  - `port_kernel_trap` (function, line 130) `void port_kernel_trap(port_frame_t *f)`
+  - `port_program_trap` (function, line 149) `void port_program_trap(port_frame_t *f)`
+  - `port_timer_hz` (function, line 169) `unsigned long port_timer_hz(void)`
+  - `port_rtc_seconds` (function, line 174) `unsigned long port_rtc_seconds(void)`
+  - `port_firmware_stop` (function, line 182) `void port_firmware_stop(int restart)`
+  - `UART_DATA` (macro, line 12) `#define UART_DATA`
+  - `UART_LSR` (macro, line 13) `#define UART_LSR`
+  - `UART_LSR_RX_READY` (macro, line 14) `#define UART_LSR_RX_READY`
+  - `UART_LSR_TX_EMPTY` (macro, line 15) `#define UART_LSR_TX_EMPTY`
+  - `UART_POLLS` (macro, line 17) `#define UART_POLLS`
+  - `SBI_EXT_BASE` (macro, line 19) `#define SBI_EXT_BASE`
+  - `SBI_BASE_PROBE` (macro, line 20) `#define SBI_BASE_PROBE`
+  - `SBI_EXT_TIME` (macro, line 21) `#define SBI_EXT_TIME`
+  - `SBI_EXT_RESET` (macro, line 22) `#define SBI_EXT_RESET`
+  - `SBI_RESET_SHUTDOWN` (macro, line 23) `#define SBI_RESET_SHUTDOWN`
+  - `SBI_RESET_COLD` (macro, line 24) `#define SBI_RESET_COLD`
+  - `RTC_TIME_LOW` (macro, line 28) `#define RTC_TIME_LOW`
+  - `RTC_TIME_HIGH` (macro, line 29) `#define RTC_TIME_HIGH`
+  - `NS_PER_S` (macro, line 30) `#define NS_PER_S`
+  - `ALIAS_BASE` (macro, line 31) `#define ALIAS_BASE`
+  - `ALIAS_BYTES` (macro, line 32) `#define ALIAS_BYTES`
+  - `REGISTERS` (macro, line 34) `#define REGISTERS`
+- Depends on: `arch/common/user.h`, `headers/arch/hal_io.h`, `headers/fdt.h`, `headers/sched.h`
+
+## arch/riscv64/start.S
+- Doc: Docstring: RISC-V entry, trap vector and program entry.
+- Layer: utility
+- Language: S
+- Symbols:
+  - `_start` (function, line 16)
+  - `port_mmu_on` (function, line 62)
+  - `trap_entry` (function, line 101)
+  - `from_program` (function, line 120)
+  - `to_program` (function, line 132)
+  - `port_user_enter` (function, line 172)
+  - `port_user_resume` (function, line 190)
+  - `port_user_leave` (function, line 207)
+  - `port_switch` (function, line 218)
+  - `port_user_ksp` (function, line 230)
+- Depends on: `headers/arch/riscv64/regs.h`

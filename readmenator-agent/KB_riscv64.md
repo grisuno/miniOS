@@ -1,0 +1,135 @@
+# Subsystem: riscv64
+
+## headers/arch/riscv64/cpu_ops.h
+- Doc: Docstring: RISC-V CPU primitives behind architecture-neutral names.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `arch_cpu_relax` (function, line 13) `static inline void arch_cpu_relax(void)`
+  - `arch_irq_save` (function, line 22) `static inline unsigned long arch_irq_save(void)`
+  - `arch_irq_restore` (function, line 29) `static inline void arch_irq_restore(unsigned long flags)`
+  - `arch_irq_disable` (function, line 35) `static inline void arch_irq_disable(void)`
+  - `arch_irq_enable` (function, line 40) `static inline void arch_irq_enable(void)`
+  - `arch_percpu_self` (function, line 45) `static inline unsigned long arch_percpu_self(void)`
+  - `arch_cycle_counter` (function, line 52) `static inline unsigned long arch_cycle_counter(void)`
+  - `arch_halt` (function, line 59) `static inline void arch_halt(void)`
+  - `arch_stack_pointer` (function, line 64) `static inline unsigned long arch_stack_pointer(void)`
+  - `arch_program_counter` (function, line 71) `static inline unsigned long arch_program_counter(void)`
+  - `arch_cpu_nop` (function, line 78) `static inline void arch_cpu_nop(void)`
+  - `arch_wait` (function, line 19) `void arch_wait(void);`
+  - `ARCH_RISCV64_CPU_OPS_H` (macro, line 7) `#define ARCH_RISCV64_CPU_OPS_H`
+  - `ARCH_SSTATUS_SIE` (macro, line 9) `#define ARCH_SSTATUS_SIE`
+- Imported by: `headers/arch/cpu_ops.h`
+
+## headers/arch/riscv64/hal_io.h
+- Doc: Docstring: RISC-V device access: register loads and stores plus fences that order memory and...
+- Layer: utility
+- Language: h
+- Symbols:
+  - `hal_mmio_wmb` (function, line 11) `static inline void hal_mmio_wmb(void)`
+  - `hal_mmio_rmb` (function, line 16) `static inline void hal_mmio_rmb(void)`
+  - `hal_mmio_mb` (function, line 21) `static inline void hal_mmio_mb(void)`
+  - `ARCH_RISCV64_HAL_IO_H` (macro, line 4) `#define ARCH_RISCV64_HAL_IO_H`
+- Depends on: `headers/arch/common/no_ports.h`, `headers/arch/mmio.h`, `headers/drivers/ps2_regs.h`
+- Imported by: `headers/arch/hal_io.h`
+
+## headers/arch/riscv64/machine.h
+- Doc: Docstring: RISC-V (RV64GC, Sv39) behind the names of headers/arch/machine.h.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `port_frame_t` (struct, line 26)
+  - `port_user_regs_get` (function, line 41) `static inline void port_user_regs_get(const port_frame_t *f, unsigned long *sp, unsigned long *tls)`
+  - `port_user_regs_start` (function, line 47) `static inline void port_user_regs_start(port_frame_t *f, unsigned long entry, unsigned long sp)`
+  - `pte_address` (function, line 68) `static inline unsigned long pte_address(unsigned long pte)`
+  - `pte_frame` (function, line 72) `static inline unsigned long pte_frame(unsigned long pa)`
+  - `pte_table` (function, line 77) `static inline unsigned long pte_table(const void *table)`
+  - `pte_move` (function, line 82) `static inline unsigned long pte_move(unsigned long pte, const void *page)`
+  - `pte_executable` (function, line 86) `static inline int pte_executable(unsigned long pte)`
+  - `pte_user_page` (function, line 93) `static inline unsigned long pte_user_page(unsigned long pa, int read, int write, int exec)`
+  - `pte_kernel_data` (function, line 104) `static inline unsigned long pte_kernel_data(unsigned long pa)`
+  - `pte_kernel_device` (function, line 107) `static inline unsigned long pte_kernel_device(unsigned long pa)`
+  - `pte_kernel_code` (function, line 110) `static inline unsigned long pte_kernel_code(unsigned long pa)`
+  - `port_tlb_flush_page` (function, line 114) `static inline void port_tlb_flush_page(unsigned long va)`
+  - `port_tlb_flush_all` (function, line 118) `static inline void port_tlb_flush_all(void)`
+  - `port_pte_sync` (function, line 124) `static inline void port_pte_sync(void)`
+  - `port_translate_with` (function, line 130) `static inline void port_translate_with(const unsigned long *l1)`
+  - `port_code_clean` (function, line 137) `static inline void port_code_clean(const unsigned char *page, unsigned long bytes)`
+  - `port_code_sync` (function, line 141) `static inline void port_code_sync(void)`
+  - `port_percpu_set` (function, line 146) `static inline void port_percpu_set(const void *self)`
+  - `port_cpu_random_present` (function, line 152) `static inline int port_cpu_random_present(void)`
+  - `port_cpu_random` (function, line 155) `static inline int port_cpu_random(unsigned long *out)`
+  - `port_own_call` (function, line 162) `static inline int port_own_call(long nr, long *result)`
+  - `ARCH_RISCV64_MACHINE_H` (macro, line 4) `#define ARCH_RISCV64_MACHINE_H`
+  - `PORT_EM_MACHINE` (macro, line 8) `#define PORT_EM_MACHINE`
+  - `PORT_UTS_MACHINE` (macro, line 9) `#define PORT_UTS_MACHINE`
+  - `PORT_HWCAP` (macro, line 12) `#define PORT_HWCAP`
+  - `PORT_MAP_GB` (macro, line 16) `#define PORT_MAP_GB`
+  - `PORT_HIGH_GB` (macro, line 17) `#define PORT_HIGH_GB`
+  - `PORT_LOW_START` (macro, line 20) `#define PORT_LOW_START`
+  - `PORT_ALIAS_GB` (macro, line 23) `#define PORT_ALIAS_GB`
+  - `PORT_ARGS` (macro, line 34) `#define PORT_ARGS(f)`
+  - `PORT_NR_ARG` (macro, line 35) `#define PORT_NR_ARG`
+  - `PORT_RETURN_ADDRESS` (macro, line 36) `#define PORT_RETURN_ADDRESS(f)`
+  - `PORT_FRAME_SP` (macro, line 37) `#define PORT_FRAME_SP`
+  - `PORT_FRAME_TP` (macro, line 38) `#define PORT_FRAME_TP`
+  - `PTE_VALID` (macro, line 53) `#define PTE_VALID`
+  - `PTE_READ` (macro, line 54) `#define PTE_READ`
+  - `PTE_WRITE` (macro, line 55) `#define PTE_WRITE`
+  - `PTE_EXEC` (macro, line 56) `#define PTE_EXEC`
+  - `PTE_USER` (macro, line 57) `#define PTE_USER`
+  - `PTE_GLOBAL` (macro, line 58) `#define PTE_GLOBAL`
+  - `PTE_USED` (macro, line 61) `#define PTE_USED`
+  - `PTE_BORROWED` (macro, line 64) `#define PTE_BORROWED`
+  - `PTE_FLAG_BITS` (macro, line 65) `#define PTE_FLAG_BITS`
+  - `PTE_FRAME_BITS` (macro, line 66) `#define PTE_FRAME_BITS`
+  - `LINUX_RISCV_FLUSH_ICACHE` (macro, line 161) `#define LINUX_RISCV_FLUSH_ICACHE`
+- Depends on: `headers/arch/riscv64/regs.h`
+- Imported by: `headers/arch/machine.h`
+
+## headers/arch/riscv64/platform.h
+- Doc: Docstring: RISC-V platform services behind architecture-neutral names.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `arch_copy_bytes` (function, line 12) `static inline void arch_copy_bytes(void *dst, const void *src, unsigned long n)`
+  - `ARCH_RISCV64_PLATFORM_H` (macro, line 3) `#define ARCH_RISCV64_PLATFORM_H`
+  - `ARCH_NAME` (macro, line 8) `#define ARCH_NAME`
+- Depends on: `headers/arch/common/platform.h`
+- Imported by: `headers/arch/platform.h`
+
+## headers/arch/riscv64/regs.h
+- Doc: Docstring: RISC-V register values shared by assembly and C.
+- Layer: utility
+- Language: h
+- Symbols:
+  - `ARCH_RISCV64_REGS_H` (macro, line 3) `#define ARCH_RISCV64_REGS_H`
+  - `RISCV_TEXT_OFFSET` (macro, line 7) `#define RISCV_TEXT_OFFSET`
+  - `RISCV_IMAGE_VERSION` (macro, line 8) `#define RISCV_IMAGE_VERSION`
+  - `RISCV_IMAGE_MAGIC` (macro, line 9) `#define RISCV_IMAGE_MAGIC`
+  - `RISCV_IMAGE_MAGIC2` (macro, line 10) `#define RISCV_IMAGE_MAGIC2`
+  - `SSTATUS_SIE` (macro, line 14) `#define SSTATUS_SIE`
+  - `SSTATUS_SPIE` (macro, line 15) `#define SSTATUS_SPIE`
+  - `SSTATUS_SPP` (macro, line 16) `#define SSTATUS_SPP`
+  - `SSTATUS_FS_DIRTY` (macro, line 17) `#define SSTATUS_FS_DIRTY`
+  - `SSTATUS_SUM` (macro, line 18) `#define SSTATUS_SUM`
+  - `SSTATUS_USER` (macro, line 19) `#define SSTATUS_USER`
+  - `SIE_TIMER` (macro, line 21) `#define SIE_TIMER`
+  - `SCOUNTEREN_TIME` (macro, line 23) `#define SCOUNTEREN_TIME`
+  - `SATP_SV39` (macro, line 24) `#define SATP_SV39`
+  - `SCAUSE_INTERRUPT` (macro, line 26) `#define SCAUSE_INTERRUPT`
+  - `IRQ_TIMER` (macro, line 27) `#define IRQ_TIMER`
+  - `CAUSE_ECALL_USER` (macro, line 28) `#define CAUSE_ECALL_USER`
+  - `CAUSE_BREAKPOINT` (macro, line 29) `#define CAUSE_BREAKPOINT`
+  - `CAUSE_ILLEGAL` (macro, line 30) `#define CAUSE_ILLEGAL`
+  - `CAUSE_PAGE_EXEC` (macro, line 31) `#define CAUSE_PAGE_EXEC`
+  - `CAUSE_PAGE_LOAD` (macro, line 32) `#define CAUSE_PAGE_LOAD`
+  - `CAUSE_PAGE_STORE` (macro, line 33) `#define CAUSE_PAGE_STORE`
+  - `RISCV_FRAME_BYTES` (macro, line 36) `#define RISCV_FRAME_BYTES`
+  - `RISCV_FRAME_PC` (macro, line 37) `#define RISCV_FRAME_PC`
+  - `RISCV_FRAME_STATUS` (macro, line 38) `#define RISCV_FRAME_STATUS`
+  - `RISCV_FP_BYTES` (macro, line 40) `#define RISCV_FP_BYTES`
+  - `PORT_USER_BYTES` (macro, line 42) `#define PORT_USER_BYTES`
+  - `PORT_SWITCH_BYTES` (macro, line 45) `#define PORT_SWITCH_BYTES`
+  - `PORT_SWITCH_LR` (macro, line 46) `#define PORT_SWITCH_LR`
+- Imported by: `arch/riscv64/start.S`, `headers/arch/riscv64/machine.h`

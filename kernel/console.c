@@ -4,6 +4,7 @@
 #define XXH_STATIC_LINKING_ONLY
 #include "xxhash.h"
 #include "stb/stb_api.h"
+#include "syscalls_desktop.h"
 
 /* console.c -- Execution-context output: text console, capture, libc names.
  *
@@ -356,4 +357,16 @@ void register_libc_symbols(void) {
     k_register_symbol("atol",     (void *)katol);
     k_register_symbol("strtol",   (void *)katol);
     k_register_symbol("abort",    (void *)kexit);
+
+    k_register_symbol("sys_minios_time",        (void *)sys_minios_time);
+    k_register_symbol("sys_minios_kbd",         (void *)sys_minios_kbd);
+    k_register_symbol("sys_minios_kbd_raw",     (void *)sys_minios_kbd_raw);
+    k_register_symbol("sys_minios_vga_mode",    (void *)sys_minios_vga_mode);
+    k_register_symbol("sys_minios_gfx_present", (void *)sys_minios_gfx_present);
+    k_register_symbol("sys_minios_gfx_zoom",    (void *)sys_minios_gfx_zoom);
+    k_register_symbol("sys_minios_pcspk_vol",   (void *)sys_minios_pcspk_vol);
+    k_register_symbol("vga_fb_set_gfx_palette", (void *)vga_fb_set_gfx_palette);
+    k_register_symbol("pcspk_init",             (void *)pcspk_init);
+    k_register_symbol("pcspk_tone",             (void *)pcspk_tone);
+    k_register_symbol("gfx_win_title",          (void *)&gfx_win_title);
 }

@@ -9,9 +9,141 @@
  */
 
 #include "cvm.h"
+#include "minios_abi.h"
+#include "arch/cpu_ops.h"
 #ifdef CVM_JIT
 #include "cvm_jit.h"
 #endif
+
+extern long sys_minios_time(long a1, long a2, long a3, long a4, long a5, long a6);
+extern long sys_minios_kbd(long a1, long a2, long a3, long a4, long a5, long a6);
+extern long sys_minios_kbd_raw(long a1, long a2, long a3, long a4, long a5, long a6);
+extern long sys_minios_vga_mode(long a1, long a2, long a3, long a4, long a5, long a6);
+extern long sys_minios_gfx_present(long a1, long a2, long a3, long a4, long a5, long a6);
+extern long sys_minios_gfx_zoom(long a1, long a2, long a3, long a4, long a5, long a6);
+extern long sys_minios_pcspk_vol(long a1, long a2, long a3, long a4, long a5, long a6);
+extern void pcspk_init(void);
+extern void pcspk_tone(unsigned freq);
+extern void vga_fb_set_gfx_palette(const unsigned char *pal);
+extern const char *gfx_win_title;
+
+static int bx_range_ok(const CvmState *vm, uint64_t a, size_t s) {
+    int ok = 0;
+    const uint8_t *base;
+    size_t len;
+    if (s == 0) return 1;
+    base = vm->heap; len = vm->heap_size;
+    if (base && a >= (uint64_t)(uintptr_t)base && s <= len &&
+        a - (uint64_t)(uintptr_t)base <= len - s) ok = 1;
+    base = vm->globals; len = vm->globals_size;
+    if (!ok && base && a >= (uint64_t)(uintptr_t)base && s <= len &&
+        a - (uint64_t)(uintptr_t)base <= len - s) ok = 1;
+    base = (const uint8_t *)vm->string_pool; len = vm->string_pool_size;
+    if (!ok && base && a >= (uint64_t)(uintptr_t)base && s <= len &&
+        a - (uint64_t)(uintptr_t)base <= len - s) ok = 1;
+    for (size_t i = 0; !ok && i < vm->frame_count; i++) {
+        const CvmFrame *f = &vm->frames[i];
+        base = (const uint8_t *)f->slots; len = f->capacity * sizeof(uint64_t);
+        if (base && a >= (uint64_t)(uintptr_t)base && s <= len &&
+            a - (uint64_t)(uintptr_t)base <= len - s) ok = 1;
+    }
+    return ok;
+}
+
+static int bx_str_ok(const CvmState *vm, uint64_t a, size_t maxlen) {
+    for (size_t i = 0; i < maxlen; i++) {
+        if (!bx_range_ok(vm, a + i, 1)) return 0;
+        if (((const char *)(uintptr_t)(a + i))[0] == 0) return 1;
+    }
+    return 0;
+}
+
+static int64_t n_bx_kbd(void *vm, int ac, uint64_t *av) {
+    (void)vm; (void)ac; (void)av;
+    return sys_minios_kbd(0, 0, 0, 0, 0, 0);
+}
+
+static int64_t n_bx_kbd_raw(void *vm, int ac, uint64_t *av) {
+    (void)vm;
+    return sys_minios_kbd_raw(ac > 0 ? (long)av[0] : 0, 0, 0, 0, 0, 0);
+}
+
+static int64_t n_bx_time(void *vm, int ac, uint64_t *av) {
+    (void)vm; (void)ac; (void)av;
+    return sys_minios_time(0, 0, 0, 0, 0, 0);
+}
+
+/* Frame pacing runs here, not as a CVM busy-loop: a game's while loop
+ * around bx_now() compiled to millions of JIT function calls/allocations
+ * per wait and could observe stale results under KVM. One native wait
+ * returns the current millisecond once the deadline is reached. */
+static int64_t n_bx_wait(void *vm, int ac, uint64_t *av) {
+    long deadline = ac > 0 ? (long)av[0] : 0;
+    long now;
+    (void)vm;
+    for (;;) {
+        now = sys_minios_time(0, 0, 0, 0, 0, 0);
+        if (now >= deadline) return now;
+        arch_cpu_relax();
+    }
+}
+
+static int64_t n_bx_vga_mode(void *vm, int ac, uint64_t *av) {
+    (void)vm;
+    return sys_minios_vga_mode(ac > 0 ? (long)av[0] : 0, 0, 0, 0, 0, 0);
+}
+
+static int64_t n_bx_gfx_present(void *vm, int ac, uint64_t *av) {
+    (void)vm; (void)ac; (void)av;
+    return sys_minios_gfx_present(MINIOS_GFX_BUF_GAME, 0, 0, 0, 0, 0);
+}
+
+static int64_t n_bx_gfx_zoom(void *vm, int ac, uint64_t *av) {
+    (void)vm;
+    return sys_minios_gfx_zoom(ac > 0 ? (long)av[0] : 0, 0, 0, 0, 0, 0);
+}
+
+static int64_t n_bx_gfx_palette(void *vm, int ac, uint64_t *av) {
+    if (ac < 1 || !bx_range_ok((const CvmState *)vm, av[0], 768)) return -1;
+    vga_fb_set_gfx_palette((const unsigned char *)(uintptr_t)av[0]);
+    return 0;
+}
+
+static int64_t n_bx_gfx_blit(void *vm, int ac, uint64_t *av) {
+    const size_t bytes = (size_t)MINIOS_DOOM_W * (size_t)MINIOS_DOOM_H;
+    if (ac < 1 || !bx_range_ok((const CvmState *)vm, av[0], bytes)) return -1;
+    memcpy((void *)(uintptr_t)MINIOS_DOOM_BACKBUF_ADDR,
+           (const void *)(uintptr_t)av[0], bytes);
+    return 0;
+}
+
+static int64_t n_bx_gfx_title(void *vm, int ac, uint64_t *av) {
+    static char title_buf[32];
+    int i;
+    if (ac < 1 || !bx_str_ok((const CvmState *)vm, av[0], 32)) return -1;
+    for (i = 0; i < 31 && ((const char *)(uintptr_t)av[0])[i]; i++)
+        title_buf[i] = ((const char *)(uintptr_t)av[0])[i];
+    title_buf[i] = 0;
+    gfx_win_title = title_buf;
+    return 0;
+}
+
+static int64_t n_bx_pcspk_init(void *vm, int ac, uint64_t *av) {
+    (void)vm; (void)ac; (void)av;
+    pcspk_init();
+    return 0;
+}
+
+static int64_t n_bx_pcspk_tone(void *vm, int ac, uint64_t *av) {
+    (void)vm;
+    pcspk_tone((unsigned)(ac > 0 ? av[0] : 0));
+    return 0;
+}
+
+static int64_t n_bx_pcspk_vol(void *vm, int ac, uint64_t *av) {
+    (void)vm;
+    return sys_minios_pcspk_vol(ac > 0 ? (long)av[0] : 0, 0, 0, 0, 0, 0);
+}
 
 static int64_t n_strlen(void *vm, int ac, uint64_t *av) {
     (void)vm;
@@ -492,6 +624,19 @@ static void register_host_natives(CvmState *vm) {
     cvm_register_native(vm, "stderr_addr", n_stderr_addr);
     cvm_register_native(vm, "stdout_addr", n_stdout_addr);
     cvm_register_native(vm, "stdin_addr", n_stdin_addr);
+    cvm_register_native(vm, "bx_kbd", n_bx_kbd);
+    cvm_register_native(vm, "bx_kbd_raw", n_bx_kbd_raw);
+    cvm_register_native(vm, "bx_time", n_bx_time);
+    cvm_register_native(vm, "bx_wait", n_bx_wait);
+    cvm_register_native(vm, "bx_vga_mode", n_bx_vga_mode);
+    cvm_register_native(vm, "bx_gfx_present", n_bx_gfx_present);
+    cvm_register_native(vm, "bx_gfx_zoom", n_bx_gfx_zoom);
+    cvm_register_native(vm, "bx_gfx_palette", n_bx_gfx_palette);
+    cvm_register_native(vm, "bx_gfx_blit", n_bx_gfx_blit);
+    cvm_register_native(vm, "bx_gfx_title", n_bx_gfx_title);
+    cvm_register_native(vm, "bx_pcspk_init", n_bx_pcspk_init);
+    cvm_register_native(vm, "bx_pcspk_tone", n_bx_pcspk_tone);
+    cvm_register_native(vm, "bx_pcspk_vol", n_bx_pcspk_vol);
 }
 
 int cvm_main(int argc, char **argv) {

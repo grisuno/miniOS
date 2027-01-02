@@ -1,10 +1,10 @@
 # miniOS API Reference
 
-> Generated offline by readmenator: 635 modules, 13097 documented entities, documentation coverage 30.4% (3673/12073 public items). Deterministic, zero tokens: signatures from source, docs parsed from Google, NumPy, reST, Javadoc/JSDoc/Doxygen, C# XML, and Rustdoc comments.
+> Generated offline by readmenator: 675 modules, 14228 documented entities, documentation coverage 30.0% (3926/13086 public items). Deterministic, zero tokens: signatures from source, docs parsed from Google, NumPy, reST, Javadoc/JSDoc/Doxygen, C# XML, and Rustdoc comments.
 
 Navigate: [Interactive architecture and flows](flows.html) | [Architecture and flows (Mermaid)](architecture.md) | [Class hierarchy](classes.md) | [General index](genindex.md) | [Coverage and warnings](COVERAGE.md) | [`api/index.json`](api/index.json) | [HTML browser](index.html)
 
-Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
+Languages: S (11), c (304), h (265), py (64), s (20), sh (11)
 
 ## Modules
 
@@ -22,39 +22,53 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 
 | Module | Summary | Types | Callables | Coverage |
 |---|---|---|---|---|
-| [`arch/arm64/absent.c`](modules/arch.arm64.absent.c.md) | Docstring: Devices a device-tree Arm machine does not have. | 0 | 61 | 69.4% |
-| [`arch/arm64/arm64.h`](modules/arch.arm64.arm64.h.md) | Docstring: Interfaces between the files of the AArch64 port. | 1 | 13 | 80.0% |
-| [`arch/arm64/clone.c`](modules/arch.arm64.clone.c.md) | Docstring: Linux process calls of the AArch64 port: clone, execve, wait4, | 0 | 43 | 13.6% |
-| [`arch/arm64/devices.c`](modules/arch.arm64.devices.c.md) | Docstring: Devices of a device-tree machine: virtio disk, keyboard and pointer, and the ramfb display of the emulator's configuration port. | 4 | 47 | 17.3% |
-| [`arch/arm64/linux_sys.c`](modules/arch.arm64.linux_sys.c.md) | Docstring: Linux system calls of the AArch64 port. | 2 | 90 | 12.9% |
-| [`arch/arm64/main.c`](modules/arch.arm64.main.c.md) | Docstring: AArch64 boot sequence: the counterpart of kmain in kernel.c. | 0 | 2 | 33.3% |
-| [`arch/arm64/net_mmio.c`](modules/arch.arm64.net_mmio.c.md) | Docstring: virtio-net over memory-mapped registers: the vnet_* verbs of | 0 | 23 | 41.7% |
-| [`arch/arm64/platform.c`](modules/arch.arm64.platform.c.md) | Docstring: AArch64 platform: memory map, PL011 serial line, GICv2, the generic timer and PSCI. | 0 | 59 | 31.7% |
-| [`arch/arm64/process.c`](modules/arch.arm64.process.c.md) | Docstring: Process services of the AArch64 port that are data or refusals. | 0 | 32 | 21.2% |
-| [`arch/arm64/ramdisk.S`](modules/arch.arm64.ramdisk.S.md) | Docstring: The data files every boot needs (font, start menu, aliases), packed by tools/mkramdisk.py and unpacked by fs/ramdisk.c. | 0 | 2 | 33.3% |
+| [`arch/arm64/platform.c`](modules/arch.arm64.platform.c.md) | Docstring: AArch64 platform: PL011 serial line, GIC, the generic timer and PSCI. | 0 | 44 | 33.3% |
 | [`arch/arm64/start.S`](modules/arch.arm64.start.S.md) | Docstring: AArch64 entry, exception vectors and early mapping. | 0 | 14 | 20.0% |
-| [`arch/arm64/task.c`](modules/arch.arm64.task.c.md) | Docstring: Several EL0 programs in turns, on one processor. | 0 | 47 | 47.9% |
-| [`arch/arm64/task.h`](modules/arch.arm64.task.h.md) | Docstring: State of the task slots, shared by task.c (turns, ends) and clone.c (Linux process calls). | 1 | 13 | 60.0% |
-| [`arch/arm64/user.c`](modules/arch.arm64.user.c.md) | Docstring: EL0 address space, ELF loader and exceptions of the AArch64 | 3 | 71 | 34.7% |
-| [`arch/arm64/user.h`](modules/arch.arm64.user.h.md) | Docstring: EL0 programs: address spaces (user.c), system calls | 1 | 68 | 45.7% |
 
-### `arch/arm64/libc`
+### `arch/common`
 
 | Module | Summary | Types | Callables | Coverage |
 |---|---|---|---|---|
-| [`arch/arm64/libc/assert.h`](modules/arch.arm64.libc.assert.h.md) | Docstring: Freestanding stand-in for vendored code: asserts compile away. | 0 | 1 | 50.0% |
-| [`arch/arm64/libc/errno.h`](modules/arch.arm64.libc.errno.h.md) | Docstring: Error codes vendored code names. | 0 | 2 | 33.3% |
-| [`arch/arm64/libc/stdio.h`](modules/arch.arm64.libc.stdio.h.md) | Docstring: Names vendored code declares but never calls. | 1 | 0 | 100.0% |
-| [`arch/arm64/libc/stdlib.h`](modules/arch.arm64.libc.stdlib.h.md) | Docstring: Allocator names vendored code redirects to the kernel heap. | 0 | 6 | 28.6% |
-| [`arch/arm64/libc/string.h`](modules/arch.arm64.libc.string.h.md) | Docstring: Memory and string functions the kernel provides (kernel/string.c). | 0 | 5 | 33.3% |
-| [`arch/arm64/libc/strings.h`](modules/arch.arm64.libc.strings.h.md) | Docstring: Present because vendored code includes it. | 0 | 0 | 100.0% |
-| [`arch/arm64/libc/time.h`](modules/arch.arm64.libc.time.h.md) | Docstring: Time type for archive headers. | 1 | 0 | 100.0% |
+| [`arch/common/absent.c`](modules/arch.common.absent.c.md) | Docstring: Devices a device-tree machine does not have. | 0 | 66 | 65.7% |
+| [`arch/common/clock.c`](modules/arch.common.clock.c.md) | Docstring: Time on a device-tree machine: a free-running counter whose rate port_timer_hz reports, and the wall clock port_rtc_seconds reads. | 0 | 10 | 63.6% |
+| [`arch/common/clone.c`](modules/arch.common.clone.c.md) | Docstring: Linux process calls of the device-tree ports: clone, execve, wait4, | 0 | 45 | 17.4% |
+| [`arch/common/devices.c`](modules/arch.common.devices.c.md) | Docstring: Devices of a device-tree machine: virtio disk, keyboard and pointer, and the ramfb display of the emulator's configuration port. | 4 | 45 | 18.0% |
+| [`arch/common/linux_sys.c`](modules/arch.common.linux_sys.c.md) | Docstring: Linux system calls of the device-tree ports. | 7 | 109 | 12.8% |
+| [`arch/common/main.c`](modules/arch.common.main.c.md) | Docstring: Boot sequence of a device-tree machine: the counterpart of kmain | 0 | 2 | 33.3% |
+| [`arch/common/memory.c`](modules/arch.common.memory.c.md) | Docstring: Boot memory map of a device-tree machine: every gigabyte is | 0 | 6 | 57.1% |
+| [`arch/common/net_mmio.c`](modules/arch.common.net_mmio.c.md) | Docstring: virtio-net over memory-mapped registers: the vnet_* verbs of | 0 | 23 | 41.7% |
+| [`arch/common/port.h`](modules/arch.common.port.h.md) | Docstring: Interfaces between the shared part of the device-tree ports (arch/common) and each port (arch/arm64, arch/riscv64). | 0 | 16 | 94.1% |
+| [`arch/common/process.c`](modules/arch.common.process.c.md) | Docstring: Process services of the device-tree ports that are data or refusals. | 0 | 31 | 21.9% |
+| [`arch/common/ramdisk.S`](modules/arch.common.ramdisk.S.md) | Docstring: The data files every boot needs (font, start menu, aliases), packed by tools/mkramdisk.py and unpacked by fs/ramdisk.c. | 0 | 2 | 33.3% |
+| [`arch/common/task.c`](modules/arch.common.task.c.md) | Docstring: Several user programs in turns, on one processor. | 0 | 53 | 50.0% |
+| [`arch/common/task.h`](modules/arch.common.task.h.md) | Docstring: State of the task slots, shared by task.c (turns, ends) and clone.c (Linux process calls). | 1 | 14 | 62.5% |
+| [`arch/common/user.c`](modules/arch.common.user.c.md) | Docstring: Address space, ELF loader and faults of programs on the | 3 | 55 | 40.7% |
+| [`arch/common/user.h`](modules/arch.common.user.h.md) | Docstring: Programs: address spaces (user.c), system calls | 1 | 73 | 45.3% |
 
-### `arch/arm64/libc/sys`
+### `arch/common/libc`
 
 | Module | Summary | Types | Callables | Coverage |
 |---|---|---|---|---|
-| [`arch/arm64/libc/sys/types.h`](modules/arch.arm64.libc.sys.types.h.md) | Docstring: Size types for vendored code. | 0 | 0 | 100.0% |
+| [`arch/common/libc/assert.h`](modules/arch.common.libc.assert.h.md) | Docstring: Freestanding stand-in for vendored code: asserts compile away. | 0 | 1 | 50.0% |
+| [`arch/common/libc/errno.h`](modules/arch.common.libc.errno.h.md) | Docstring: Error codes vendored code names. | 0 | 2 | 33.3% |
+| [`arch/common/libc/stdio.h`](modules/arch.common.libc.stdio.h.md) | Docstring: Names vendored code declares but never calls. | 1 | 0 | 100.0% |
+| [`arch/common/libc/stdlib.h`](modules/arch.common.libc.stdlib.h.md) | Docstring: Allocator names vendored code redirects to the kernel heap. | 0 | 6 | 28.6% |
+| [`arch/common/libc/string.h`](modules/arch.common.libc.string.h.md) | Docstring: Memory and string functions the kernel provides (kernel/string.c). | 0 | 5 | 33.3% |
+| [`arch/common/libc/strings.h`](modules/arch.common.libc.strings.h.md) | Docstring: Present because vendored code includes it. | 0 | 0 | 100.0% |
+| [`arch/common/libc/time.h`](modules/arch.common.libc.time.h.md) | Docstring: Time type for archive headers. | 1 | 0 | 100.0% |
+
+### `arch/common/libc/sys`
+
+| Module | Summary | Types | Callables | Coverage |
+|---|---|---|---|---|
+| [`arch/common/libc/sys/types.h`](modules/arch.common.libc.sys.types.h.md) | Docstring: Size types for vendored code. | 0 | 0 | 100.0% |
+
+### `arch/riscv64`
+
+| Module | Summary | Types | Callables | Coverage |
+|---|---|---|---|---|
+| [`arch/riscv64/platform.c`](modules/arch.riscv64.platform.c.md) | Docstring: RISC-V platform: traps, SBI firmware calls, the 16550 serial | 1 | 30 | 40.6% |
+| [`arch/riscv64/start.S`](modules/arch.riscv64.start.S.md) | Docstring: RISC-V entry, trap vector and program entry. | 0 | 10 | 36.4% |
 
 ### `arch/x86`
 
@@ -87,14 +101,14 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`drivers/ahci.c`](modules/drivers.ahci.c.md) | Docstring: drivers/ahci.c -- Polled AHCI (SATA) disk driver. | 0 | 107 | 10.2% |
 | [`drivers/block.c`](modules/drivers.block.c.md) | Block device layer for MiniFS. | 0 | 16 | 64.7% |
 | [`drivers/driver.c`](modules/drivers.driver.c.md) | driver.c -- Device registry for the Strategy-pattern driver layer. | 0 | 5 | 16.7% |
-| [`drivers/fdt.c`](modules/drivers.fdt.c.md) | Docstring: Flattened device tree reader; see fdt.h for the contract. | 2 | 16 | 31.6% |
+| [`drivers/fdt.c`](modules/drivers.fdt.c.md) | Docstring: Flattened device tree reader; see fdt.h for the contract. | 2 | 17 | 35.0% |
 | [`drivers/ide.c`](modules/drivers.ide.c.md) | IDE/ATA driver for MiniOS. | 0 | 35 | 27.8% |
 | [`drivers/intel_nic.c`](modules/drivers.intel_nic.c.md) | Docstring: intel_nic.c -- Intel Gigabit Ethernet, polled | 1 | 68 | 12.9% |
 | [`drivers/kbd.c`](modules/drivers.kbd.c.md) | ================================================================ | 0 | 32 | 18.2% |
 | [`drivers/mouse.c`](modules/drivers.mouse.c.md) | Docstring: PS/2 mouse device driver (drivers/mouse.c). | 0 | 6 | 71.4% |
 | [`drivers/nvme.c`](modules/drivers.nvme.c.md) | Docstring: Staging pages: one 32 KB command, the block layer's largest. | 0 | 47 | 14.6% |
 | [`drivers/pcm2.c`](modules/drivers.pcm2.c.md) | drivers/pcm2.c -- low-latency PCM audio over SB16 single-cycle DMA. | 0 | 33 | 8.8% |
-| [`drivers/pcspk.c`](modules/drivers.pcspk.c.md) | PC speaker driver with a software master volume. | 0 | 14 | 13.3% |
+| [`drivers/pcspk.c`](modules/drivers.pcspk.c.md) | PC speaker driver with a software master volume. | 0 | 16 | 11.8% |
 | [`drivers/rtc.c`](modules/drivers.rtc.c.md) | CMOS RTC time-of-day reader. | 0 | 22 | 21.7% |
 | [`drivers/sb16.c`](modules/drivers.sb16.c.md) | Sound Blaster 16 DMA audio driver. | 0 | 50 | 9.8% |
 | [`drivers/usbblk.c`](modules/drivers.usbblk.c.md) | usbblk.c -- USB mass storage, Bulk-Only Transport over SCSI. | 1 | 31 | 57.6% |
@@ -111,9 +125,10 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`fs/ext4.c`](modules/fs.ext4.c.md) | ================================================================ | 2 | 23 | 19.2% |
 | [`fs/fat32.c`](modules/fs.fat32.c.md) | ================================================================ | 1 | 16 | 33.3% |
 | [`fs/fsimg.c`](modules/fs.fsimg.c.md) | ================================================================ | 0 | 4 | 100.0% |
-| [`fs/kfile.c`](modules/fs.kfile.c.md) | ================================================================ | 0 | 33 | 38.2% |
-| [`fs/minifs.c`](modules/fs.minifs.c.md) | MiniFS: minimal Unix-like filesystem for MiniOS. | 0 | 52 | 22.6% |
+| [`fs/kfile.c`](modules/fs.kfile.c.md) | ================================================================ | 0 | 36 | 43.2% |
+| [`fs/minifs.c`](modules/fs.minifs.c.md) | MiniFS: minimal Unix-like filesystem for MiniOS. | 0 | 55 | 25.0% |
 | [`fs/pcache.c`](modules/fs.pcache.c.md) | Docstring: fs/pcache.c -- page cache store for MiniFS (T5 slice 1). | 1 | 14 | 87.5% |
+| [`fs/procfs.c`](modules/fs.procfs.c.md) | Docstring: procfs.c -- the /proc files Linux programs read about | 3 | 9 | 23.1% |
 | [`fs/ramdisk.c`](modules/fs.ramdisk.c.md) | ================================================================ | 1 | 23 | 12.0% |
 | [`fs/vfs.c`](modules/fs.vfs.c.md) | ================================================================ | 4 | 19 | 8.3% |
 | [`fs/zip.c`](modules/fs.zip.c.md) | zip.c — the unzip/zip shell builtins over the miniz zip library. | 0 | 6 | 42.9% |
@@ -137,31 +152,35 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`headers/dhcp_msg.h`](modules/headers.dhcp_msg.h.md) | Docstring: dhcp_msg.h - DHCP client messages (RFC 2131, RFC 2132). | 1 | 28 | 26.7% |
 | [`headers/driver.h`](modules/headers.driver.h.md) | driver.h -- Strategy pattern for hardware drivers (thesis correction 2). | 4 | 11 | 12.5% |
 | [`headers/editor.h`](modules/headers.editor.h.md) | editor.h -- the built-in line editor contract. | 0 | 1 | 50.0% |
+| [`headers/exec_image.h`](modules/headers.exec_image.h.md) | Docstring: exec_image.h -- the image half of execve (kernel/exec_image.c, | 1 | 6 | 62.5% |
 | [`headers/ext4.h`](modules/headers.ext4.h.md) | ext4.h -- Read-only ext4 loopback/device driver. | 1 | 13 | 26.7% |
 | [`headers/fat32.h`](modules/headers.fat32.h.md) | fat32.h -- Read-only FAT32 loopback driver over ramdisk/MiniFS images. | 1 | 13 | 33.3% |
-| [`headers/fdt.h`](modules/headers.fdt.h.md) | Docstring: Flattened device tree reader (drivers/fdt.c). | 0 | 5 | 83.3% |
+| [`headers/fdt.h`](modules/headers.fdt.h.md) | Docstring: Flattened device tree reader (drivers/fdt.c). | 0 | 6 | 85.7% |
 | [`headers/fsimg.h`](modules/headers.fsimg.h.md) | fsimg.h -- One image backend for read-only filesystem drivers. | 1 | 4 | 83.3% |
 | [`headers/futex.h`](modules/headers.futex.h.md) | Docstring: futex.h -- Fast userspace mutex sleep/wake contract. | 1 | 26 | 21.4% |
 | [`headers/httpd.h`](modules/headers.httpd.h.md) | Docstring: httpd.h -- Minimal static HTTP/1.0 server contract. | 0 | 9 | 30.0% |
 | [`headers/ide.h`](modules/headers.ide.h.md) | IDE/ATA PIO driver for MiniOS. | 0 | 34 | 77.1% |
-| [`headers/kernel.h`](modules/headers.kernel.h.md) | The user-window memory layout (load base, stack, brk cap, graphics | 20 | 382 | 20.3% |
-| [`headers/ksignal.h`](modules/headers.ksignal.h.md) | Docstring: ksignal.h -- Linux x86-64 signal ABI and pure helpers. | 5 | 108 | 11.4% |
+| [`headers/kernel.h`](modules/headers.kernel.h.md) | The user-window memory layout (load base, stack, brk cap, graphics | 21 | 402 | 20.0% |
+| [`headers/ksignal.h`](modules/headers.ksignal.h.md) | Docstring: ksignal.h -- Linux x86-64 signal ABI and pure helpers. | 6 | 113 | 10.8% |
 | [`headers/ktime.h`](modules/headers.ktime.h.md) | ktime.h -- pure time-conversion helpers shared by the kernel clock | 0 | 2 | 66.7% |
 | [`headers/ldso.h`](modules/headers.ldso.h.md) | Docstring: headers/ldso.h -- minimal dynamic-linking (T8 ld.so) contract. | 3 | 41 | 24.4% |
 | [`headers/leakcheck.h`](modules/headers.leakcheck.h.md) | Docstring: allocation tracker for MiniOS, STB leakcheck lineage. | 2 | 21 | 58.3% |
 | [`headers/lz4_kernel.h`](modules/headers.lz4_kernel.h.md) |  | 0 | 3 | 0.0% |
 | [`headers/minifetch.h`](modules/headers.minifetch.h.md) | Docstring: minifetch.h -- neofetch-style system screen contract. | 0 | 1 | 50.0% |
-| [`headers/minifs.h`](modules/headers.minifs.h.md) | MiniFS: a minimal Unix-like filesystem for MiniOS. | 6 | 77 | 3.6% |
-| [`headers/net.h`](modules/headers.net.h.md) |  | 0 | 112 | 23.0% |
+| [`headers/minifs.h`](modules/headers.minifs.h.md) | MiniFS: a minimal Unix-like filesystem for MiniOS. | 6 | 79 | 3.5% |
+| [`headers/net.h`](modules/headers.net.h.md) |  | 0 | 119 | 22.5% |
 | [`headers/panic.h`](modules/headers.panic.h.md) | Docstring: panic.h -- Kernel panic backtrace contract (header-only). | 0 | 4 | 80.0% |
 | [`headers/pcache.h`](modules/headers.pcache.h.md) | Docstring: pcache.h -- page cache for MiniFS, slice 1 (store only). | 0 | 16 | 94.1% |
 | [`headers/pcm2.h`](modules/headers.pcm2.h.md) | pcm2.h -- low-latency PCM audio path over SB16 single-cycle DMA. | 1 | 19 | 4.8% |
 | [`headers/pcm_ring.h`](modules/headers.pcm_ring.h.md) | pcm_ring.h -- single-producer/single-consumer byte ring for PCM audio. | 1 | 5 | 14.3% |
-| [`headers/pcspk.h`](modules/headers.pcspk.h.md) |  | 0 | 8 | 11.1% |
+| [`headers/pcspk.h`](modules/headers.pcspk.h.md) |  | 0 | 10 | 9.1% |
 | [`headers/percpu_rq.h`](modules/headers.percpu_rq.h.md) | Docstring: percpu_rq.h -- Per-CPU runqueues with work stealing. | 1 | 13 | 13.3% |
 | [`headers/perm.h`](modules/headers.perm.h.md) | Docstring: perm.h -- Unix permission bits, checked once. | 0 | 10 | 9.1% |
 | [`headers/pipe.h`](modules/headers.pipe.h.md) | Docstring: pipe.h -- Kernel pipe ring contract (header-only). | 2 | 14 | 52.9% |
-| [`headers/proc_sec.h`](modules/headers.proc_sec.h.md) | Docstring: proc_sec.h -- per-process security state behind the Linux | 0 | 11 | 50.0% |
+| [`headers/pledge.h`](modules/headers.pledge.h.md) | Docstring: pledge.h -- the native sandbox: promises and unveiled paths | 0 | 14 | 60.0% |
+| [`headers/pledge_calls.h`](modules/headers.pledge_calls.h.md) | Docstring: pledge_calls.h -- which promise each system call needs, for the | 1 | 23 | 4.0% |
+| [`headers/proc_sec.h`](modules/headers.proc_sec.h.md) | Docstring: proc_sec.h -- per-process security state behind the Linux | 0 | 14 | 60.0% |
+| [`headers/procfs.h`](modules/headers.procfs.h.md) | Docstring: procfs.h -- the read-only /proc files (fs/procfs.c, | 0 | 5 | 83.3% |
 | [`headers/pty.h`](modules/headers.pty.h.md) | Docstring: Pseudo-terminal pair contract (/dev/ptmx, /dev/pts/N), the | 1 | 18 | 85.0% |
 | [`headers/qga.h`](modules/headers.qga.h.md) |  | 0 | 28 | 72.4% |
 | [`headers/randmix.h`](modules/headers.randmix.h.md) | randmix.h -- entropy mixer for getrandom (318). | 0 | 1 | 50.0% |
@@ -169,8 +188,8 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`headers/rtc.h`](modules/headers.rtc.h.md) |  | 0 | 6 | 71.4% |
 | [`headers/sanitize.h`](modules/headers.sanitize.h.md) | Docstring: sanitize.h -- Single choke point for syscall argument checks. | 0 | 4 | 20.0% |
 | [`headers/sb16.h`](modules/headers.sb16.h.md) | Sound Blaster 16 DMA audio driver contract. | 2 | 25 | 35.7% |
-| [`headers/sched.h`](modules/headers.sched.h.md) |  | 7 | 161 | 27.2% |
-| [`headers/seccomp_bpf.h`](modules/headers.seccomp_bpf.h.md) | Docstring: seccomp_bpf.h -- classic BPF checker and interpreter for | 2 | 56 | 13.6% |
+| [`headers/sched.h`](modules/headers.sched.h.md) |  | 7 | 184 | 27.6% |
+| [`headers/seccomp_bpf.h`](modules/headers.seccomp_bpf.h.md) | Docstring: seccomp_bpf.h -- classic BPF checker and interpreter for | 2 | 57 | 13.3% |
 | [`headers/select_map.h`](modules/headers.select_map.h.md) | Docstring: select_map.h -- fd_set <-> pollfd translation for select(2). | 1 | 14 | 37.5% |
 | [`headers/settings.h`](modules/headers.settings.h.md) | Docstring: settings.h - system settings, live and persistent. | 0 | 14 | 73.3% |
 | [`headers/settings_model.h`](modules/headers.settings_model.h.md) | Docstring: settings_model.h - pure rules of the system settings. | 1 | 20 | 59.1% |
@@ -184,7 +203,7 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`headers/sync.h`](modules/headers.sync.h.md) | sync.h -- Blocking synchronization primitives (roadmap Phase 3.1). | 5 | 32 | 18.4% |
 | [`headers/syscall_asm.h`](modules/headers.syscall_asm.h.md) | syscall_asm.h -- numeric contract for arch/x86/syscall_entry.S. | 0 | 12 | 92.3% |
 | [`headers/syscalls_desktop.h`](modules/headers.syscalls_desktop.h.md) | Docstring: Desktop system calls shared by the architectures | 0 | 22 | 8.7% |
-| [`headers/syscalls_proc.h`](modules/headers.syscalls_proc.h.md) | syscalls_proc.h -- process-management syscall handlers shared with the | 0 | 24 | 16.0% |
+| [`headers/syscalls_proc.h`](modules/headers.syscalls_proc.h.md) | syscalls_proc.h -- process-management syscall handlers shared with the | 0 | 27 | 14.3% |
 | [`headers/tick.h`](modules/headers.tick.h.md) | Docstring: Tick listener bus contract. | 1 | 14 | 100.0% |
 | [`headers/tlb.h`](modules/headers.tlb.h.md) | tlb.h - cross-CPU TLB shootdown (docs/spec/smp-sched.md, "TLB shootdown"). | 0 | 5 | 66.7% |
 | [`headers/tls.h`](modules/headers.tls.h.md) | ========== TLS 1.2 client (RFC 5246) ========== | 4 | 67 | 40.3% |
@@ -196,7 +215,7 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`headers/vga_fx.h`](modules/headers.vga_fx.h.md) | Docstring: DOOM-melt desktop effect contract for MiniOS. | 2 | 22 | 96.0% |
 | [`headers/vma.h`](modules/headers.vma.h.md) |  | 4 | 13 | 22.2% |
 | [`headers/wm_blur.h`](modules/headers.wm_blur.h.md) | Docstring: Frosted-glass box blur for the MiniOS desktop. | 1 | 10 | 100.0% |
-| [`headers/wm_chrome.h`](modules/headers.wm_chrome.h.md) | Docstring: Window chrome pixel math for the MiniOS desktop. | 1 | 13 | 93.3% |
+| [`headers/wm_chrome.h`](modules/headers.wm_chrome.h.md) | Docstring: Window chrome pixel math for the MiniOS desktop. | 1 | 17 | 89.5% |
 | [`headers/wm_dock.h`](modules/headers.wm_dock.h.md) | Docstring: Dock magnification math for the MiniOS desktop. | 1 | 11 | 100.0% |
 | [`headers/wm_events.h`](modules/headers.wm_events.h.md) | Docstring: Window event contract for the MiniOS desktop. | 4 | 34 | 41.0% |
 | [`headers/wm_focus.h`](modules/headers.wm_focus.h.md) | Docstring: Focus manager contract for the MiniOS desktop. | 1 | 3 | 100.0% |
@@ -216,6 +235,7 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 |---|---|---|---|---|
 | [`headers/arch/cpu_ops.h`](modules/headers.arch.cpu_ops.h.md) | Docstring: CPU primitives of the architecture being compiled. | 0 | 0 | 100.0% |
 | [`headers/arch/hal_io.h`](modules/headers.arch.hal_io.h.md) | Docstring: Device register access of the architecture being compiled. | 0 | 0 | 100.0% |
+| [`headers/arch/machine.h`](modules/headers.arch.machine.h.md) | Docstring: What the device-tree ports (arch/common) need to know about the | 0 | 0 | 100.0% |
 | [`headers/arch/mmio.h`](modules/headers.arch.mmio.h.md) | Docstring: Device register load and store, the same on every architecture. | 0 | 8 | 100.0% |
 | [`headers/arch/platform.h`](modules/headers.arch.platform.h.md) | Docstring: Platform services of the architecture being compiled: text cursor, palette, installed memory, bulk copies and the heap window. | 0 | 0 | 100.0% |
 | [`headers/arch/port_io.h`](modules/headers.arch.port_io.h.md) | Docstring: Port I/O of the architecture being compiled. | 0 | 0 | 100.0% |
@@ -225,15 +245,33 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | Module | Summary | Types | Callables | Coverage |
 |---|---|---|---|---|
 | [`headers/arch/arm64/cpu_ops.h`](modules/headers.arch.arm64.cpu_ops.h.md) | Docstring: AArch64 CPU primitives behind architecture-neutral names. | 0 | 12 | 100.0% |
-| [`headers/arch/arm64/hal_io.h`](modules/headers.arch.arm64.hal_io.h.md) | Docstring: AArch64 device access: register loads and stores plus barriers. | 0 | 5 | 100.0% |
-| [`headers/arch/arm64/platform.h`](modules/headers.arch.arm64.platform.h.md) | Docstring: AArch64 platform services behind architecture-neutral names. | 0 | 11 | 91.7% |
+| [`headers/arch/arm64/hal_io.h`](modules/headers.arch.arm64.hal_io.h.md) | Docstring: AArch64 device access: register loads and stores plus barriers. | 0 | 3 | 100.0% |
+| [`headers/arch/arm64/machine.h`](modules/headers.arch.arm64.machine.h.md) | Docstring: AArch64 behind the names of headers/arch/machine.h. | 1 | 43 | 46.7% |
+| [`headers/arch/arm64/platform.h`](modules/headers.arch.arm64.platform.h.md) | Docstring: AArch64 platform services behind architecture-neutral names. | 0 | 2 | 100.0% |
 | [`headers/arch/arm64/regs.h`](modules/headers.arch.arm64.regs.h.md) | Docstring: AArch64 system-register values shared by assembly and C. | 0 | 22 | 52.2% |
+
+### `headers/arch/common`
+
+| Module | Summary | Types | Callables | Coverage |
+|---|---|---|---|---|
+| [`headers/arch/common/no_ports.h`](modules/headers.arch.common.no_ports.h.md) | Docstring: Port access on a machine without a port space. | 0 | 2 | 100.0% |
+| [`headers/arch/common/platform.h`](modules/headers.arch.common.platform.h.md) | Docstring: Platform services every device-tree port shares. | 0 | 9 | 90.0% |
+
+### `headers/arch/riscv64`
+
+| Module | Summary | Types | Callables | Coverage |
+|---|---|---|---|---|
+| [`headers/arch/riscv64/cpu_ops.h`](modules/headers.arch.riscv64.cpu_ops.h.md) | Docstring: RISC-V CPU primitives behind architecture-neutral names. | 0 | 13 | 92.9% |
+| [`headers/arch/riscv64/hal_io.h`](modules/headers.arch.riscv64.hal_io.h.md) | Docstring: RISC-V device access: register loads and stores plus fences that order memory and device accesses. | 0 | 3 | 100.0% |
+| [`headers/arch/riscv64/machine.h`](modules/headers.arch.riscv64.machine.h.md) | Docstring: RISC-V (RV64GC, Sv39) behind the names of headers/arch/machine.h. | 1 | 44 | 52.2% |
+| [`headers/arch/riscv64/platform.h`](modules/headers.arch.riscv64.platform.h.md) | Docstring: RISC-V platform services behind architecture-neutral names. | 0 | 2 | 100.0% |
+| [`headers/arch/riscv64/regs.h`](modules/headers.arch.riscv64.regs.h.md) | Docstring: RISC-V register values shared by assembly and C. | 0 | 28 | 27.6% |
 
 ### `headers/arch/x86`
 
 | Module | Summary | Types | Callables | Coverage |
 |---|---|---|---|---|
-| [`headers/arch/x86/cpu_ops.h`](modules/headers.arch.x86.cpu_ops.h.md) | Docstring: x86 CPU primitives behind architecture-neutral names. | 0 | 14 | 93.3% |
+| [`headers/arch/x86/cpu_ops.h`](modules/headers.arch.x86.cpu_ops.h.md) | Docstring: x86 CPU primitives behind architecture-neutral names. | 0 | 15 | 93.8% |
 | [`headers/arch/x86/cpu_setup.h`](modules/headers.arch.x86.cpu_setup.h.md) | cpu_setup.h - per-CPU control-register setup shared by the BSP (kmain) | 0 | 2 | 100.0% |
 | [`headers/arch/x86/hal_io.h`](modules/headers.arch.x86.hal_io.h.md) | Docstring: x86 port I/O hardware abstraction contract. | 0 | 24 | 100.0% |
 | [`headers/arch/x86/mmu_ops.h`](modules/headers.arch.x86.mmu_ops.h.md) | Docstring: x86 MMU primitives behind architecture-neutral names. | 0 | 5 | 100.0% |
@@ -292,44 +330,46 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`kernel/batch.c`](modules/kernel.batch.c.md) | Docstring: kernel/batch.c -- Ordered batch executor. | 0 | 1 | 100.0% |
 | [`kernel/clip.c`](modules/kernel.clip.c.md) | Docstring: kernel/clip.c -- Shared text clipboard. | 0 | 4 | 80.0% |
 | [`kernel/console.c`](modules/kernel.console.c.md) | console.c -- Execution-context output: text console, capture, libc names. | 0 | 28 | 34.5% |
-| [`kernel/console_in.c`](modules/kernel.console_in.c.md) | Docstring: Console input device (kernel/console_in.c). | 0 | 19 | 70.0% |
+| [`kernel/console_in.c`](modules/kernel.console_in.c.md) | Docstring: Console input device (kernel/console_in.c). | 0 | 20 | 71.4% |
 | [`kernel/cred.c`](modules/kernel.cred.c.md) | Docstring: cred.c -- Unix credential transitions shared by the syscall | 0 | 14 | 13.3% |
-| [`kernel/cvm_host.c`](modules/kernel.cvm_host.c.md) |  | 1 | 1 | 33.3% |
+| [`kernel/cvm_host.c`](modules/kernel.cvm_host.c.md) |  | 1 | 10 | 25.0% |
 | [`kernel/ed25519.c`](modules/kernel.ed25519.c.md) |  | 3 | 4 | 62.5% |
 | [`kernel/editor.c`](modules/kernel.editor.c.md) | ================================================================ | 2 | 4 | 14.3% |
 | [`kernel/exec.c`](modules/kernel.exec.c.md) | exec.c - Process execution: setjmp/longjmp, k_exec_user, k_run_rel, kexit. | 0 | 9 | 40.0% |
+| [`kernel/exec_image.c`](modules/kernel.exec_image.c.md) | Docstring: exec_image.c -- program windows shared between processes. | 1 | 12 | 35.7% |
 | [`kernel/futex.c`](modules/kernel.futex.c.md) | Docstring: kernel/futex.c -- Kernel side of the futex contract. | 1 | 5 | 85.7% |
 | [`kernel/kfd_io.c`](modules/kernel.kfd_io.c.md) | Docstring: Linux read, write and poll on an open description, for every | 0 | 4 | 80.0% |
 | [`kernel/klog.c`](modules/kernel.klog.c.md) | klog.c - Structured kernel logging with levels and subsystems. | 0 | 6 | 14.3% |
 | [`kernel/ldso_parse.c`](modules/kernel.ldso_parse.c.md) | Docstring: kernel/ldso_parse.c -- pure dynamic-table parsing (T8 ld.so). | 0 | 14 | 73.3% |
-| [`kernel/loader.c`](modules/kernel.loader.c.md) | ================================================================ | 6 | 43 | 14.0% |
+| [`kernel/loader.c`](modules/kernel.loader.c.md) | ================================================================ | 6 | 46 | 15.1% |
 | [`kernel/lz4_kernel.c`](modules/kernel.lz4_kernel.c.md) |  | 0 | 6 | 0.0% |
 | [`kernel/minifetch.c`](modules/kernel.minifetch.c.md) | Docstring: kernel/minifetch.c -- neofetch-style system screen. | 1 | 2 | 50.0% |
-| [`kernel/mm.c`](modules/kernel.mm.c.md) | ================================================================ | 0 | 9 | 70.0% |
+| [`kernel/mm.c`](modules/kernel.mm.c.md) | ================================================================ | 1 | 24 | 38.5% |
 | [`kernel/panic.c`](modules/kernel.panic.c.md) | Docstring: kernel/panic.c -- Kernel panic screen. | 0 | 1 | 100.0% |
 | [`kernel/percpu_rq.c`](modules/kernel.percpu_rq.c.md) | Docstring: kernel/percpu_rq.c -- Per-CPU runqueue hints and stealing. | 0 | 8 | 100.0% |
 | [`kernel/perm.c`](modules/kernel.perm.c.md) | Docstring: perm.c -- Unix permission decision shared by the VFS and the | 0 | 2 | 33.3% |
+| [`kernel/pledge.c`](modules/kernel.pledge.c.md) | Docstring: pledge.c -- promises and unveiled paths (headers/pledge.h, | 1 | 49 | 15.7% |
 | [`kernel/printf.c`](modules/kernel.printf.c.md) | ================================================================ | 1 | 3 | 20.0% |
-| [`kernel/proc_sec.c`](modules/kernel.proc_sec.c.md) | Docstring: proc_sec.c -- per-process security state: the Linux seccomp | 2 | 42 | 15.6% |
+| [`kernel/proc_sec.c`](modules/kernel.proc_sec.c.md) | Docstring: proc_sec.c -- per-process security state: the Linux seccomp | 3 | 50 | 18.5% |
 | [`kernel/pty.c`](modules/kernel.pty.c.md) | Docstring: kernel/pty.c -- pseudo-terminal pairs (/dev/ptmx, /dev/pts/N). | 2 | 20 | 56.5% |
 | [`kernel/rcu.c`](modules/kernel.rcu.c.md) | Docstring: kernel/rcu.c -- Epoch grace periods over scheduler ticks. | 2 | 9 | 75.0% |
 | [`kernel/redirect.c`](modules/kernel.redirect.c.md) | ================================================================ | 0 | 5 | 33.3% |
-| [`kernel/sched.c`](modules/kernel.sched.c.md) |  | 4 | 90 | 36.8% |
+| [`kernel/sched.c`](modules/kernel.sched.c.md) |  | 4 | 99 | 39.4% |
 | [`kernel/scrollback.c`](modules/kernel.scrollback.c.md) | scrollback.c - Console scrollback ring buffer. | 0 | 8 | 22.2% |
 | [`kernel/seccomp_bpf.c`](modules/kernel.seccomp_bpf.c.md) | Docstring: seccomp_bpf.c -- classic BPF checker and interpreter for Linux | 0 | 10 | 36.4% |
-| [`kernel/select.c`](modules/kernel.select.c.md) | Docstring: select(2) and pselect6(2) over net_sys_poll, for every port. | 0 | 7 | 25.0% |
-| [`kernel/serial.c`](modules/kernel.serial.c.md) | serial.c -- COM1 16550 UART driver. | 0 | 7 | 37.5% |
+| [`kernel/select.c`](modules/kernel.select.c.md) | Docstring: select(2) and pselect6(2) over net_sys_poll, for every port. | 3 | 39 | 18.6% |
+| [`kernel/serial.c`](modules/kernel.serial.c.md) | serial.c -- COM1 16550 UART driver. | 0 | 10 | 36.4% |
 | [`kernel/settings.c`](modules/kernel.settings.c.md) | Docstring: settings.c - live system settings (docs/spec/desktop.md). | 0 | 20 | 42.9% |
 | [`kernel/shell.c`](modules/kernel.shell.c.md) |  | 3 | 40 | 29.5% |
-| [`kernel/signal.c`](modules/kernel.signal.c.md) | Docstring: signal.c -- per-process signal state and Linux ABI delivery. | 3 | 15 | 63.2% |
+| [`kernel/signal.c`](modules/kernel.signal.c.md) | Docstring: signal.c -- per-process signal state and Linux ABI delivery. | 3 | 18 | 63.6% |
 | [`kernel/spawn.c`](modules/kernel.spawn.c.md) |  | 0 | 8 | 88.9% |
 | [`kernel/startmenu.c`](modules/kernel.startmenu.c.md) | Docstring: startmenu.c -- draws and drives the start menu | 0 | 21 | 50.0% |
 | [`kernel/string.c`](modules/kernel.string.c.md) | string.c -- Kernel string and memory functions. | 0 | 21 | 27.3% |
 | [`kernel/symtab.c`](modules/kernel.symtab.c.md) | ================================================================ | 0 | 7 | 12.5% |
 | [`kernel/sync.c`](modules/kernel.sync.c.md) | sync.c -- Blocking synchronization primitives (roadmap Phase 3.1). | 0 | 24 | 4.0% |
-| [`kernel/syscalls.c`](modules/kernel.syscalls.c.md) | syscalls.c - Linux x86-64 syscall dispatcher and SYS_SPAWN. | 5 | 110 | 17.2% |
+| [`kernel/syscalls.c`](modules/kernel.syscalls.c.md) | syscalls.c - Linux x86-64 syscall dispatcher and SYS_SPAWN. | 10 | 138 | 14.8% |
 | [`kernel/syscalls_desktop.c`](modules/kernel.syscalls_desktop.c.md) | Docstring: Native system calls of a desktop program: display, keyboard, | 0 | 24 | 24.0% |
-| [`kernel/syscalls_proc.c`](modules/kernel.syscalls_proc.c.md) | syscalls_proc.c - Process-management syscall handlers. | 0 | 29 | 23.3% |
+| [`kernel/syscalls_proc.c`](modules/kernel.syscalls_proc.c.md) | syscalls_proc.c - Process-management syscall handlers. | 0 | 37 | 28.9% |
 | [`kernel/tick.c`](modules/kernel.tick.c.md) | Docstring: Tick listener bus implementation. | 1 | 10 | 100.0% |
 | [`kernel/time.c`](modules/kernel.time.c.md) | ================================================================ | 0 | 2 | 100.0% |
 | [`kernel/tty.c`](modules/kernel.tty.c.md) |  | 0 | 8 | 0.0% |
@@ -362,7 +402,7 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 
 | Module | Summary | Types | Callables | Coverage |
 |---|---|---|---|---|
-| [`net/net.c`](modules/net.net.c.md) | MiniOS network stack: virtio-net preferred, rtl8139 fallback, under | 7 | 128 | 16.9% |
+| [`net/net.c`](modules/net.net.c.md) | MiniOS network stack: virtio-net preferred, rtl8139 fallback, under | 7 | 132 | 18.6% |
 | [`net/net_config.c`](modules/net.net_config.c.md) | Docstring: net_config.c - IPv4 configuration over DHCP. | 0 | 20 | 38.1% |
 | [`net/rtl8139.c`](modules/net.rtl8139.c.md) |  | 0 | 18 | 42.1% |
 | [`net/tls.c`](modules/net.tls.c.md) | tls.c - TLS 1.2 client sessions for MiniOS. | 0 | 11 | 50.0% |
@@ -373,19 +413,13 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 
 | Module | Summary | Types | Callables | Coverage |
 |---|---|---|---|---|
+| [`progs/bsdsec.h`](modules/progs.bsdsec.h.md) | Docstring: bsdsec.h -- pledge(2) and unveil(2) for C programs | 0 | 2 | 33.3% |
 | [`progs/font_ext.h`](modules/progs.font_ext.h.md) | Docstring: Extended 8x8 glyphs shared by the kernel text renderer and | 1 | 1 | 100.0% |
-| [`progs/minios_abi.h`](modules/progs.minios_abi.h.md) | minios_abi.h -- Single source of truth for the MiniOS user-kernel ABI. | 0 | 170 | 22.8% |
-| [`progs/minios_call.h`](modules/progs.minios_call.h.md) | Docstring: Native MiniOS system calls (progs/minios_abi.h) from a ring-3 | 0 | 7 | 37.5% |
+| [`progs/minios_abi.h`](modules/progs.minios_abi.h.md) | minios_abi.h -- Single source of truth for the MiniOS user-kernel ABI. | 0 | 171 | 23.3% |
+| [`progs/minios_call.h`](modules/progs.minios_call.h.md) | Docstring: Native MiniOS system calls (progs/minios_abi.h) from a ring-3 | 0 | 8 | 44.4% |
 | [`progs/minios_png.h`](modules/progs.minios_png.h.md) | Docstring: shared ring-3 PNG helpers for MiniOS apps (progs/minios_png.h). | 0 | 20 | 52.4% |
 | [`progs/nk_palette.h`](modules/progs.nk_palette.h.md) | nk_palette.h - one shared hybrid palette for every NK-window app. | 0 | 8 | 11.1% |
 | [`progs/utf8.h`](modules/progs.utf8.h.md) | Docstring: UTF-8 decoding with a Latin-1 fallback, shared by the kernel | 0 | 10 | 81.8% |
-
-### `progs/arm64`
-
-| Module | Summary | Types | Callables | Coverage |
-|---|---|---|---|---|
-| [`progs/arm64/a64proc.c`](modules/progs.arm64.a64proc.c.md) |  | 0 | 8 | 11.1% |
-| [`progs/arm64/a64test.c`](modules/progs.arm64.a64test.c.md) | Docstring: a64test -- checks the arm64 program environment from inside | 0 | 34 | 5.7% |
 
 ### `progs/asm`
 
@@ -411,6 +445,18 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`progs/asm/uniq.s`](modules/progs.asm.uniq.s.md) |  | 0 | 3 | 0.0% |
 | [`progs/asm/w1.s`](modules/progs.asm.w1.s.md) |  | 0 | 2 | 0.0% |
 | [`progs/asm/wc.s`](modules/progs.asm.wc.s.md) |  | 0 | 5 | 0.0% |
+
+### `progs/bx3dedit`
+
+| Module | Summary | Types | Callables | Coverage |
+|---|---|---|---|---|
+| [`progs/bx3dedit/bx3dedit.c`](modules/progs.bx3dedit.bx3dedit.c.md) | bx3dedit.c - BX3D tile-map editor for MiniOS. | 0 | 24 | 4.0% |
+
+### `progs/bxplay`
+
+| Module | Summary | Types | Callables | Coverage |
+|---|---|---|---|---|
+| [`progs/bxplay/bxplay.c`](modules/progs.bxplay.bxplay.c.md) | bxplay.c - live BX3D map player for the BXM1 text grids (ring 3, ELF). | 0 | 31 | 3.1% |
 
 ### `progs/doomedit`
 
@@ -622,7 +668,7 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`progs/freedomui/freedomui_minios.c`](modules/progs.freedomui.freedomui_minios.c.md) | freedomui_minios - Real FreeDom browser on MiniOS, DOOM/Q2G pattern. | 2 | 32 | 28.6% |
 | [`progs/freedomui/gpu_unavailable.c`](modules/progs.freedomui.gpu_unavailable.c.md) | gpu_unavailable.c - FreeDom GPU executor entry points for a build without | 0 | 2 | 100.0% |
 | [`progs/freedomui/media_unavailable.c`](modules/progs.freedomui.media_unavailable.c.md) | media_unavailable.c - FreeDom media decoder entry points for a build | 0 | 1 | 100.0% |
-| [`progs/freedomui/platform_minios.c`](modules/progs.freedomui.platform_minios.c.md) |  | 3 | 38 | 31.0% |
+| [`progs/freedomui/platform_minios.c`](modules/progs.freedomui.platform_minios.c.md) |  | 3 | 39 | 32.6% |
 | [`progs/freedomui/ps2_keymap.c`](modules/progs.freedomui.ps2_keymap.c.md) | ps2_keymap.c - pure PS/2 set 1 scancode to keysym translator (US layout). | 2 | 74 | 5.2% |
 | [`progs/freedomui/ps2_keymap.h`](modules/progs.freedomui.ps2_keymap.h.md) | ps2_keymap.h - pure PS/2 set 1 scancode to keysym translator (US layout). | 4 | 8 | 61.5% |
 | [`progs/freedomui/wasm_call_arm64.S`](modules/progs.freedomui.wasm_call_arm64.S.md) | Docstring: void invokeNative(func, argv, stack_args): call a C function on | 0 | 1 | 50.0% |
@@ -701,6 +747,13 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 |---|---|---|---|---|
 | [`progs/pokemon/minios_stubs/SDL.h`](modules/progs.pokemon.minios_stubs.SDL.h.md) | SDL.h stub for MiniOS cross-compilation | 5 | 5 | 18.2% |
 
+### `progs/port`
+
+| Module | Summary | Types | Callables | Coverage |
+|---|---|---|---|---|
+| [`progs/port/portproc.c`](modules/progs.port.portproc.c.md) |  | 0 | 10 | 9.1% |
+| [`progs/port/porttest.c`](modules/progs.port.porttest.c.md) | Docstring: porttest -- checks the program environment of a device-tree port from inside | 0 | 37 | 5.3% |
+
 ### `progs/quake2generic`
 
 | Module | Summary | Types | Callables | Coverage |
@@ -722,7 +775,14 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`progs/src/apsse.c`](modules/progs.src.apsse.c.md) |  | 1 | 12 | 7.1% |
 | [`progs/src/aslr.c`](modules/progs.src.aslr.c.md) |  | 0 | 1 | 0.0% |
 | [`progs/src/audio.c`](modules/progs.src.audio.c.md) |  | 0 | 13 | 42.9% |
+| [`progs/src/bob.c`](modules/progs.src.bob.c.md) | bob.c - Mario 64: Bob-omb Battlefield port for MiniOS (CVM/BX3D). | 0 | 36 | 2.7% |
+| [`progs/src/bobmap.h`](modules/progs.src.bobmap.h.md) |  | 0 | 13 | 7.1% |
+| [`progs/src/bsdsec.c`](modules/progs.src.bsdsec.c.md) |  | 0 | 11 | 8.3% |
 | [`progs/src/burn.c`](modules/progs.src.burn.c.md) |  | 0 | 1 | 0.0% |
+| [`progs/src/bx3d.h`](modules/progs.src.bx3d.h.md) | bx3d.h - BX3D pre-rendered tile-view engine for MiniOS CVM games. | 0 | 90 | 3.3% |
+| [`progs/src/bx3d_probe.c`](modules/progs.src.bx3d_probe.c.md) |  | 0 | 1 | 0.0% |
+| [`progs/src/bxexplore.c`](modules/progs.src.bxexplore.c.md) | bxexplore.c - generic BX3D tile-map level player (CVM module). | 0 | 19 | 5.0% |
+| [`progs/src/bxfont.h`](modules/progs.src.bxfont.h.md) | bxfont.h - public-domain font8x8 glyphs, ASCII 32..127 (flat, 8 bytes each). | 0 | 0 | 100.0% |
 | [`progs/src/cp.c`](modules/progs.src.cp.c.md) |  | 0 | 8 | 0.0% |
 | [`progs/src/cpl.c`](modules/progs.src.cpl.c.md) |  | 0 | 1 | 0.0% |
 | [`progs/src/cvmfmt.c`](modules/progs.src.cvmfmt.c.md) | cvmfmt.c - CVM formatting probe. | 0 | 1 | 50.0% |
@@ -745,7 +805,7 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`progs/src/kmem.c`](modules/progs.src.kmem.c.md) |  | 0 | 1 | 0.0% |
 | [`progs/src/ldhello.c`](modules/progs.src.ldhello.c.md) |  | 0 | 1 | 0.0% |
 | [`progs/src/login.c`](modules/progs.src.login.c.md) |  | 2 | 21 | 4.2% |
-| [`progs/src/lxabi.c`](modules/progs.src.lxabi.c.md) |  | 2 | 24 | 3.7% |
+| [`progs/src/lxabi.c`](modules/progs.src.lxabi.c.md) |  | 2 | 28 | 3.2% |
 | [`progs/src/lxhello.c`](modules/progs.src.lxhello.c.md) |  | 0 | 3 | 25.0% |
 | [`progs/src/lxnet.c`](modules/progs.src.lxnet.c.md) |  | 0 | 8 | 11.1% |
 | [`progs/src/lxpair.c`](modules/progs.src.lxpair.c.md) |  | 0 | 3 | 25.0% |
@@ -753,6 +813,7 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`progs/src/lxpty.c`](modules/progs.src.lxpty.c.md) |  | 0 | 3 | 25.0% |
 | [`progs/src/lxsecc.c`](modules/progs.src.lxsecc.c.md) |  | 0 | 15 | 6.2% |
 | [`progs/src/lxsel.c`](modules/progs.src.lxsel.c.md) | lxsel.c -- select(2)/pselect6(2) ABI probe (docs/spec/python.md). | 0 | 7 | 25.0% |
+| [`progs/src/lxsys.c`](modules/progs.src.lxsys.c.md) |  | 0 | 13 | 7.1% |
 | [`progs/src/lxtls.c`](modules/progs.src.lxtls.c.md) | lxtls.c - libcurl/OpenSSL fetch probe (FreeDom readiness step 6, | 0 | 6 | 14.3% |
 | [`progs/src/lz4.c`](modules/progs.src.lz4.c.md) | lz4.c - command path LZ4 (de)compression tools: lz4 and unlz4. | 0 | 21 | 4.5% |
 | [`progs/src/lzss.c`](modules/progs.src.lzss.c.md) | lzss.c - command path LZSS (de)compression tools: lzss and unlzss. | 0 | 31 | 6.2% |
@@ -767,6 +828,7 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`progs/src/pgrptest.c`](modules/progs.src.pgrptest.c.md) |  | 0 | 13 | 0.0% |
 | [`progs/src/pip.c`](modules/progs.src.pip.c.md) | pip -- launcher for `python3 -m pip`, and pip3 as a copy of this image. | 1 | 6 | 87.5% |
 | [`progs/src/pollready.c`](modules/progs.src.pollready.c.md) |  | 0 | 1 | 50.0% |
+| [`progs/src/ride.c`](modules/progs.src.ride.c.md) | ride.c - Fake3D Ride port for MiniOS (CVM module, BX3D tile views). | 0 | 10 | 9.1% |
 | [`progs/src/sbtone.c`](modules/progs.src.sbtone.c.md) | sbtone.c — headless SB16 diagnostic (ring-3, no GUI). | 0 | 8 | 11.1% |
 | [`progs/src/scfuzz.c`](modules/progs.src.scfuzz.c.md) | scfuzz: deterministic syscall fuzzer (syzkaller spirit, BDD scale). | 0 | 10 | 9.1% |
 | [`progs/src/secprobe.c`](modules/progs.src.secprobe.c.md) |  | 1 | 7 | 0.0% |
@@ -779,6 +841,7 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`progs/src/tail.c`](modules/progs.src.tail.c.md) | tail.c - command path tail: tail [-n N] file... | 0 | 20 | 4.8% |
 | [`progs/src/tee.c`](modules/progs.src.tee.c.md) | tee.c - command path tee: tee [-a] file... | 0 | 10 | 9.1% |
 | [`progs/src/thdemo.c`](modules/progs.src.thdemo.c.md) | thdemo.c -- Producer-consumer over mthreads (roadmap Phase 1, M1). | 0 | 8 | 11.1% |
+| [`progs/src/trench.c`](modules/progs.src.trench.c.md) | trench.c - Trench Run port for MiniOS (CVM module, BX3D tile views). | 0 | 57 | 1.7% |
 | [`progs/src/uniq.c`](modules/progs.src.uniq.c.md) | uniq.c - command path uniq: uniq [-c] [-d] [file] | 0 | 13 | 7.1% |
 | [`progs/src/w1.c`](modules/progs.src.w1.c.md) |  | 0 | 2 | 0.0% |
 | [`progs/src/wc.c`](modules/progs.src.wc.c.md) | wc.c - command path line, word and byte counter: wc [-l] [-w] [-c] file... | 0 | 15 | 6.2% |
@@ -820,6 +883,11 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`tools/arm64_deps.sh`](modules/tools.arm64_deps.sh.md) | Libraries for the arm64 programs that need more than the cross C library: the full FreeDom, the light one and everything built from C++. | 0 | 4 | 60.0% |
 | [`tools/boot_run.sh`](modules/tools.boot_run.sh.md) | boot_run.sh -- boot the MiniOS image in QEMU and drive the shell over the serial console with a list of commands, capturing the full transcript. | 0 | 1 | 100.0% |
 | [`tools.boot_wl`](modules/tools.boot_wl.py.md) | boot_wl.py - boot the miniOS Wayland-mini desktop in one step. | 2 | 13 | 6.2% |
+| [`tools.bx3d_pack`](modules/tools.bx3d_pack.py.md) | bx3d_pack.py -- reusable BX3D scene-pack codec for MiniOS. | 1 | 13 | 40.0% |
+| [`tools.bx3d_render_bob`](modules/tools.bx3d_render_bob.py.md) | bx3d_render_bob.py -- render the Bob-omb Battlefield level pack. | 0 | 25 | 3.8% |
+| [`tools.bx3d_render_ride`](modules/tools.bx3d_render_ride.py.md) | bx3d_render_ride.py -- render the Fake3D Ride scene pack for MiniOS. | 0 | 10 | 18.2% |
+| [`tools.bx3d_render_trench`](modules/tools.bx3d_render_trench.py.md) | bx3d_render_trench.py -- build the Trench Run scene pack for MiniOS. | 1 | 14 | 31.2% |
+| [`tools.bx3d_tilegen`](modules/tools.bx3d_tilegen.py.md) | bx3d_tilegen.py -- tile-map level generator for MiniOS BX3D games. | 2 | 14 | 5.9% |
 | [`tools.check_abi_numbers`](modules/tools.check_abi_numbers.py.md) | check_abi_numbers.py -- MiniOS syscall numbers vs Linux x86-64 truth. | 0 | 5 | 33.3% |
 | [`tools.check_addons`](modules/tools.check_addons.py.md) | check_addons.py -- validate the MiniOS addon marketplace index. | 0 | 2 | 33.3% |
 | [`tools.check_arch_coupling`](modules/tools.check_arch_coupling.py.md) | check_arch_coupling.py - gate on x86 coupling outside the architecture layer. | 1 | 3 | 100.0% |
@@ -865,9 +933,11 @@ Languages: S (10), c (289), h (248), py (57), s (20), sh (11)
 | [`tools/mutate.sh`](modules/tools.mutate.sh.md) | Mutation testing for MiniOS. | 0 | 5 | 33.3% |
 | [`tools.probe_compute_vga`](modules/tools.probe_compute_vga.py.md) | Docstring: VGA liveness probe during CPU-bound ring-3 compute. | 0 | 1 | 50.0% |
 | [`tools.probe_minicraft`](modules/tools.probe_minicraft.py.md) | probe_minicraft.py -- numeric minicraft probe without any PNG. | 0 | 1 | 50.0% |
+| [`tools.profile_guest`](modules/tools.profile_guest.py.md) | profile_guest.py -- where the kernel spends its time, by sampling a guest. | 3 | 11 | 60.0% |
 | [`tools.qga_client`](modules/tools.qga_client.py.md) | Minimal QEMU guest agent client for MiniOS. | 0 | 4 | 40.0% |
 | [`tools.repro_gui`](modules/tools.repro_gui.py.md) | repro_gui.py — reproduce the VGA/mouse state bug after ring-3 programs. | 1 | 6 | 12.5% |
 | [`tools.sign_elf`](modules/tools.sign_elf.py.md) | Sign MiniOS user binaries with Ed25519 (development key). . | 1 | 22 | 100.0% |
+| [`tools.syscall_gap`](modules/tools.syscall_gap.py.md) | syscall_gap.py — LazyOwn <-> miniOS ABI gap meter (fase 0 del pendrive). | 1 | 15 | 11.8% |
 | [`tools.update_sources`](modules/tools.update_sources.py.md) | Update the sibling source checkouts MiniOS builds against. | 4 | 29 | 94.1% |
 | [`tools/wl_scoped.sh`](modules/tools.wl_scoped.sh.md) | Docstring: Scoped Wayland-mini validation for the tiled ring-3 compositor. | 0 | 4 | 20.0% |
 | [`tools.wm_layout_sync`](modules/tools.wm_layout_sync.py.md) | Docstring: Synchronize the WM layout manifest from source truth. | 3 | 8 | 100.0% |

@@ -11,7 +11,7 @@ serial-observable numbers:
   - `gfx frames` must climb (real compositing, like DOOM autoframes)
   - `wm list` gives the gfx window rect; `gfx rect` over the upper and
     lower content halves reports histograms (sky vs ground orientation)
-  - QMP holds `w` for 2s, then the `P` key tap makes minicraft print
+  - QMP holds `w` for 2s, then the [`P`](tools.bx3d_render_bob.py.md#p) key tap makes minicraft print
     `minicraft: pos X Y Z ... wood N`; X must have advanced vs before
 
 No PIL, no screendump, no PNG: everything is parsed serial text.

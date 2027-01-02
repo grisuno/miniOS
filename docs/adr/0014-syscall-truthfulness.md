@@ -79,6 +79,13 @@ ctl/wait/pwait, chdir, getrusage, waitid, sysinfo, pidfd_open/
 pidfd_send_signal and restart_syscall; rseq, clone3, capget and capset
 answer explicit -ENOSYS stubs. The asm-generic numbers are wired in
 `arch/common/linux_sys.c` for arm64/riscv64 parity.
+Truthfulness follow-ups: `statx` masks only the fields actually filled
+(ramdisk files omit the time bits), `utimensat` refuses ramdisk
+timestamps with `-EOPNOTSUPP` instead of answering 0, `minifs_set_times`
+failure is `-EIO`, `copy_file_range` rejects overlapping same-file
+ranges, `recvmsg` reports the unconnected-UDP peer and `MSG_TRUNC`, and
+epoll watches pinned descriptions or socket cookies so close/reuse
+cannot leave phantom events.
 
 ## Bugs found on the way (fixed in the same pass)
 

@@ -87,7 +87,7 @@ With MINIOS_NO_TLS the engine is unlinked and tls.h carries the inline * no-op; 
 |---|---|---|---|
 | `fd` | `int` |  |  |
 
-> **Inherited:** Documentation from [`tls_free_fd`](#tls_free_fd) (headers/net.h:191).
+> **Inherited:** Documentation from [`tls_free_fd`](#tls_free_fd) (headers/net.h:199).
 
 *Calls:* [`TLS_FREE`](headers.tls_port.h.md#tls_free)
 

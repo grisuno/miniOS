@@ -391,7 +391,7 @@ int kbd_feed_scancode(unsigned char sc) {
      * GETC_RAW with raw mode on). The shell itself (pid 0, alive) always
      * takes the cooked translation below, so a background raw game can
      * never deafen the shell's PS/2 input by flipping the global mode. */
-    if (kbd_raw_mode && (user_program_active || current_pid != 0)) {
+    if (kbd_raw_mode && (user_program_active || cvm_foreground_active || current_pid != 0)) {
         int brk = (sc & 0x80) ? 1 : 0;
         int code = sc & 0x7F;
         int e0;

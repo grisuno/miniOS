@@ -6,8 +6,8 @@
 - Language: h
 - Symbols:
   - `ARCH_CPU_OPS_H` (macro, line 7) `#define ARCH_CPU_OPS_H`
-- Depends on: `headers/arch/arm64/cpu_ops.h`, `headers/arch/x86/cpu_ops.h`
-- Imported by: `headers/spinlock.h`
+- Depends on: `headers/arch/arm64/cpu_ops.h`, `headers/arch/riscv64/cpu_ops.h`, `headers/arch/x86/cpu_ops.h`
+- Imported by: `headers/spinlock.h`, `kernel/cvm_host.c`
 
 ## headers/arch/hal_io.h
 - Doc: Docstring: Device register access of the architecture being compiled.
@@ -15,8 +15,17 @@
 - Language: h
 - Symbols:
   - `ARCH_HAL_IO_H` (macro, line 3) `#define ARCH_HAL_IO_H`
-- Depends on: `headers/arch/arm64/hal_io.h`, `headers/arch/x86/hal_io.h`
-- Imported by: `arch/arm64/devices.c`, `arch/arm64/platform.c`, `arch/x86/bochs_vbe.c`, `drivers/ahci.c`, `drivers/intel_nic.c`, `drivers/kbd.c`, `drivers/nvme.c`, `drivers/usbhid.c`, `drivers/virtio_mmio.c`, `drivers/xhci.c`, `kernel/syscalls_desktop.c`
+- Depends on: `headers/arch/arm64/hal_io.h`, `headers/arch/riscv64/hal_io.h`, `headers/arch/x86/hal_io.h`
+- Imported by: `arch/arm64/platform.c`, `arch/common/devices.c`, `arch/riscv64/platform.c`, `arch/x86/bochs_vbe.c`, `drivers/ahci.c`, `drivers/intel_nic.c`, `drivers/kbd.c`, `drivers/nvme.c`, `drivers/usbhid.c`, `drivers/virtio_mmio.c`, `drivers/xhci.c`, `kernel/syscalls_desktop.c`
+
+## headers/arch/machine.h
+- Doc: Docstring: What the device-tree ports (arch/common) need to know about the
+- Layer: utility
+- Language: h
+- Symbols:
+  - `ARCH_MACHINE_H` (macro, line 5) `#define ARCH_MACHINE_H`
+- Depends on: `headers/arch/arm64/machine.h`, `headers/arch/riscv64/machine.h`
+- Imported by: `arch/common/memory.c`, `arch/common/port.h`, `arch/common/user.c`
 
 ## headers/arch/mmio.h
 - Doc: Docstring: Device register load and store, the same on every architecture.
@@ -35,7 +44,7 @@
   - `hal_mmio_write8` (function, line 47) `static inline void hal_mmio_write8(volatile unsigned char *addr,
                                 ...`
   - `ARCH_MMIO_H` (macro, line 7) `#define ARCH_MMIO_H`
-- Imported by: `headers/arch/arm64/hal_io.h`, `headers/arch/x86/hal_io.h`
+- Imported by: `headers/arch/arm64/hal_io.h`, `headers/arch/riscv64/hal_io.h`, `headers/arch/x86/hal_io.h`
 
 ## headers/arch/platform.h
 - Doc: Docstring: Platform services of the architecture being compiled: text cursor, palette, installed...
@@ -43,7 +52,7 @@
 - Language: h
 - Symbols:
   - `ARCH_PLATFORM_H` (macro, line 4) `#define ARCH_PLATFORM_H`
-- Depends on: `headers/arch/arm64/platform.h`, `headers/arch/x86/platform.h`
+- Depends on: `headers/arch/arm64/platform.h`, `headers/arch/riscv64/platform.h`, `headers/arch/x86/platform.h`
 - Imported by: `headers/kernel.h`
 
 ## headers/arch/port_io.h

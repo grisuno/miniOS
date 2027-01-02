@@ -1379,9 +1379,27 @@ static int shell_run_cvm(const char *full, int argc, char **argv) {
     abspath[0] = '/';
     kmemcpy(abspath + 1, full, kstrlen(full) + 1);
     argv[0] = abspath;
+    /* A CVM module is a legacy foreground program (pid 0): it must own the
+     * PS/2 stream while fullscreen, or vga_fb_ps2_owner() denies every key
+     * to the BX3D games. Do not reuse user_program_active: that also asks
+     * the timer ISR to run the desktop tick, which preempts the interpreter
+     * mid-present and froze the interactively paced loops under KVM. */
+    int was_cvm = cvm_foreground_active;
+    unsigned spk_vol = pcspk_get_volume();
+    cvm_foreground_active = 1;
     ret = cvm_entry(argc, argv);
+    pcspk_off();
+    pcspk_set_volume(spk_vol);
+    cvm_foreground_active = was_cvm;
     argv[0] = saved0;
     kfree(abspath);
+    if (wm_gfx_mode_active()) {
+        vga_mode_set(0);
+        vga_gfx_ran_set(0);
+        vga_fb_set_gfx_mode(0);
+        vga_fb_draw_desktop();
+    }
+    kbd_reset_for_shell();
     return ret;
 }
 

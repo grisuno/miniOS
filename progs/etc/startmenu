@@ -9,11 +9,15 @@ System|Task Manager|icons/terminal.png|mtop
 Office|Text Editor|icons/vedit.png|vedit
 Graphics|Paint|icons/paint.png|paint
 Music|Piano|icons/piano.png|piano
+Games|Fake3D Ride|icons/ride.png|ride.cvm
+Games|Trench Run|icons/trench.png|trench.cvm
+Games|Mario 64|icons/mario.png|bob.cvm
 Games|DOOM|icons/doom.png|doomgeneric.elf
 Games|Quake 2|icons/quake2.png|run quake2generic.elf +set basedir .
 Games|Pokemon|icons/pokemon.png|pokemon.elf
 Games|Minicraft|icons/minicraft.png|minicraft
 Develop|DOOM Level Editor|icons/doomedit.png|doomedit
+Develop|BX3D Map Editor|icons/bx3dedit.png|bx3dedit
 Develop|Nuklear Demo|icons/nuklear.png|nuklear
 Develop|Python|icons/terminal.png|python3
 Develop|MicroPython|icons/terminal.png|micropython

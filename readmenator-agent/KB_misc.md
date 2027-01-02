@@ -1,13 +1,13 @@
 # Subsystem: misc (page 1 of 3)
 Pages: [KB_misc.md](KB_misc.md), [KB_misc_p2.md](KB_misc_p2.md), [KB_misc_p3.md](KB_misc_p3.md)
 
-## arch/arm64/libc/sys/types.h
+## arch/common/libc/sys/types.h
 - Doc: Docstring: Size types for vendored code.
 - Layer: utility
 - Language: h
 - Symbols:
-  - `ARM64_LIBC_SYS_TYPES_H` (macro, line 3) `#define ARM64_LIBC_SYS_TYPES_H`
-- Imported by: `progs/doomgeneric/i_video.c`, `progs/doomgeneric/m_misc.c`, `progs/freedomui/media_unavailable.c`, `progs/nuklear/node_editor.c`, `progs/tls_u/tls_u_main.c`, `progs/tls_u/tls_u_port.c`
+  - `PORT_LIBC_SYS_TYPES_H` (macro, line 3) `#define PORT_LIBC_SYS_TYPES_H`
+- Imported by: `progs/doomgeneric/i_video.c`, `progs/doomgeneric/m_misc.c`, `progs/freedomui/media_unavailable.c`, `progs/nuklear/node_editor.c`, `progs/src/lxsys.c`, `progs/tls_u/tls_u_main.c`, `progs/tls_u/tls_u_port.c`
 
 ## boot/uefi_stub.c
 - Doc: Docstring: boot/uefi_stub.c -- Minimal MiniOS UEFI stub (Phase 1).
@@ -78,6 +78,152 @@ Pages: [KB_misc.md](KB_misc.md), [KB_misc_p2.md](KB_misc_p2.md), [KB_misc_p3.md]
   - `UBOOT_KERN_SPAN` (macro, line 369) `#define UBOOT_KERN_SPAN`
   - `UBOOT_GDT` (macro, line 370) `#define UBOOT_GDT`
 - Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/boot/uefi_tramp.h`
+
+## progs/bx3dedit/bx3dedit.c
+- Doc: BX3D tile-map editor for MiniOS.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `bmap_apply_cell` (function, line 131) `static void bmap_apply_cell(int r, int c, int brush)`
+  - `bmap_push_history` (function, line 148) `static void bmap_push_history(void)`
+  - `bmap_undo` (function, line 165) `static int bmap_undo(void)`
+  - `bmap_redo` (function, line 183) `static int bmap_redo(void)`
+  - `bmap_flood_fill` (function, line 202) `static void bmap_flood_fill(int sr, int sc, int new_cell)`
+  - `bmap_draw_line` (function, line 239) `static void bmap_draw_line(int r0, int c0, int r1, int c1, int cell)`
+  - `bmap_draw_rect` (function, line 264) `static void bmap_draw_rect(int r0, int c0, int r1, int c1, int cell)`
+  - `bmap_walkable` (function, line 287) `static int bmap_walkable(int cell)`
+  - `bmap_reach_map` (function, line 293) `static void bmap_reach_map(int seen[BMAP_MAX][BMAP_MAX])`
+  - `bmap_validate` (function, line 331) `static int bmap_validate(char *msg, int max)`
+  - `bmap_recenter` (function, line 382) `static void bmap_recenter(void)`
+  - `bmap_load_preset` (function, line 393) `static int bmap_load_preset(int idx)`
+  - `bmap_new` (function, line 414) `static void bmap_new(void)`
+  - `bmap_demo` (function, line 423) `static void bmap_demo(void)`
+  - `bmap_save_txt` (function, line 441) `static int bmap_save_txt(const char *path)`
+  - `bmap_load_txt` (function, line 461) `static int bmap_load_txt(const char *path)`
+  - `bmap_validate_status` (function, line 501) `static void bmap_validate_status(void)`
+  - `bmap_save_slot` (function, line 505) `static int bmap_save_slot(void)`
+  - `bmap_load_slot` (function, line 524) `static int bmap_load_slot(void)`
+  - `bmap_next` (function, line 537) `static unsigned bmap_next(void)`
+  - `bmap_random` (function, line 542) `static void bmap_random(unsigned seed)`
+  - `bmap_cell_color` (function, line 586) `static struct nk_color bmap_cell_color(unsigned char ch)`
+  - `bmap_brush_combo` (function, line 599) `static void bmap_brush_combo(struct nk_context *ctx)`
+  - `bmap_canvas` (function, line 608) `static void bmap_canvas(struct nk_context *ctx)`
+  - `bmap_preview` (function, line 707) `static void bmap_preview(struct nk_command_buffer *canvas, struct nk_rect area)`
+  - `bmap_preview_row` (function, line 783) `static void bmap_preview_row(struct nk_context *ctx)`
+  - `bmap_run_map` (function, line 815) `static void bmap_run_map(void)`
+  - `bmap_build` (function, line 840) `static void bmap_build(struct nk_context *ctx)`
+  - `bmap_scancode` (function, line 942) `static void bmap_scancode(int code, int make, int e0, void *ud)`
+  - `bmap_gui_run` (function, line 956) `static void bmap_gui_run(void)`
+  - `bmap_selftest` (function, line 1013) `static int bmap_selftest(void)`
+  - `main` (function, line 1087) `int main(int argc, char **argv)`
+  - `BMAP_MAX` (macro, line 30) `#define BMAP_MAX`
+  - `BMAP_DEF_W` (macro, line 31) `#define BMAP_DEF_W`
+  - `BMAP_DEF_H` (macro, line 32) `#define BMAP_DEF_H`
+  - `BMAP_CELL_PX` (macro, line 33) `#define BMAP_CELL_PX`
+  - `BMAP_CANVAS_W` (macro, line 34) `#define BMAP_CANVAS_W`
+  - `BMAP_PANEL_MIN_H` (macro, line 35) `#define BMAP_PANEL_MIN_H`
+  - `BMAP_PREV_W` (macro, line 36) `#define BMAP_PREV_W`
+  - `BMAP_PREV_H` (macro, line 37) `#define BMAP_PREV_H`
+  - `BMAP_UI_MEMORY` (macro, line 38) `#define BMAP_UI_MEMORY`
+  - `BMAP_FNAME_MAX` (macro, line 39) `#define BMAP_FNAME_MAX`
+  - `BMAP_STATUS_MAX` (macro, line 40) `#define BMAP_STATUS_MAX`
+  - `BMAP_SLOTS` (macro, line 41) `#define BMAP_SLOTS`
+  - `BMAP_PRESET_COUNT` (macro, line 42) `#define BMAP_PRESET_COUNT`
+  - `BMAP_HISTORY` (macro, line 43) `#define BMAP_HISTORY`
+  - `BMAP_FRAME_MS` (macro, line 44) `#define BMAP_FRAME_MS`
+  - `BMAP_TURN_STEP` (macro, line 45) `#define BMAP_TURN_STEP`
+  - `BMAP_MOVE_STEP` (macro, line 46) `#define BMAP_MOVE_STEP`
+  - `BMAP_FOV_PLANE` (macro, line 47) `#define BMAP_FOV_PLANE`
+  - `BMAP_SAVE_TXT` (macro, line 48) `#define BMAP_SAVE_TXT`
+  - `BMAP_TOOL_PLAY` (macro, line 49) `#define BMAP_TOOL_PLAY`
+  - `BMAP_TITLE` (macro, line 50) `#define BMAP_TITLE`
+  - `BMAP_TOOL_PAINT` (macro, line 51) `#define BMAP_TOOL_PAINT`
+  - `BMAP_TOOL_LINE` (macro, line 52) `#define BMAP_TOOL_LINE`
+  - `BMAP_TOOL_RECT` (macro, line 53) `#define BMAP_TOOL_RECT`
+  - `BMAP_TOOL_FILL` (macro, line 54) `#define BMAP_TOOL_FILL`
+  - `BMAP_BRUSH_COUNT` (macro, line 74) `#define BMAP_BRUSH_COUNT`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/minios_abi.h`, `progs/minios_call.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
+
+## progs/bxplay/bxplay.c
+- Doc: live BX3D map player for the BXM1 text grids (ring 3, ELF).
+- Layer: utility
+- Language: c
+- Symbols:
+  - `bp_time` (function, line 84) `static long bp_time(void)`
+  - `bp_kbd` (function, line 85) `static long bp_kbd(void)`
+  - `bp_vga` (function, line 86) `static long bp_vga(long on)`
+  - `bp_kbd_raw` (function, line 87) `static long bp_kbd_raw(long on)`
+  - `bp_zoom` (function, line 88) `static long bp_zoom(long v)`
+  - `bp_title` (function, line 89) `static long bp_title(const char *t)`
+  - `bp_palette` (function, line 90) `static long bp_palette(const unsigned char *p)`
+  - `bp_present` (function, line 91) `static long bp_present(void)`
+  - `bp_pcspk_init` (function, line 94) `static long bp_pcspk_init(void)`
+  - `bp_pcspk_tone` (function, line 95) `static long bp_pcspk_tone(long f)`
+  - `bp_spin` (function, line 96) `static void bp_spin(void)`
+  - `bp_time` (function, line 98) `static long bp_time(void)`
+  - `bp_kbd` (function, line 99) `static long bp_kbd(void)`
+  - `bp_vga` (function, line 100) `static long bp_vga(long on)`
+  - `bp_kbd_raw` (function, line 101) `static long bp_kbd_raw(long on)`
+  - `bp_zoom` (function, line 102) `static long bp_zoom(long v)`
+  - `bp_title` (function, line 103) `static long bp_title(const char *t)`
+  - `bp_palette` (function, line 104) `static long bp_palette(const unsigned char *p)`
+  - `bp_present` (function, line 105) `static long bp_present(void)`
+  - `bp_pcspk_init` (function, line 106) `static long bp_pcspk_init(void)`
+  - `bp_pcspk_tone` (function, line 107) `static long bp_pcspk_tone(long f)`
+  - `bp_spin` (function, line 108) `static void bp_spin(void)`
+  - `bp_wall` (function, line 111) `static int bp_wall(char c)`
+  - `bp_blocked` (function, line 112) `static int bp_blocked(char c)`
+  - `bp_load` (function, line 116) `static int bp_load(const char *path)`
+  - `bp_cell_solid` (function, line 188) `static int bp_cell_solid(int gx, int gz)`
+  - `bp_free_pos` (function, line 193) `static int bp_free_pos(float x, float y)`
+  - `bp_tone_stop` (function, line 202) `static void bp_tone_stop(void)`
+  - `bp_reset` (function, line 207) `static void bp_reset(void)`
+  - `bp_tone` (function, line 229) `static void bp_tone(long freq, long ms)`
+  - `bp_tone_poll` (function, line 239) `static void bp_tone_poll(void)`
+  - `bp_set_palette` (function, line 246) `static void bp_set_palette(void)`
+  - `bp_text` (function, line 258) `static void bp_text(int x, int y, const char *s, int col)`
+  - `bp_fill` (function, line 278) `static void bp_fill(int x0, int y0, int w, int h, int col)`
+  - `bp_cell_char_at` (function, line 289) `static int bp_cell_char_at(float wx, float wy)`
+  - `bp_draw_scene` (function, line 295) `static void bp_draw_scene(void)`
+  - `bp_hud` (function, line 469) `static void bp_hud(void)`
+  - `bp_input` (function, line 488) `static void bp_input(void)`
+  - `bp_down` (function, line 511) `static int bp_down(int code)`
+  - `bp_hit` (function, line 512) `static int bp_hit(int code)`
+  - `bp_step_frame` (function, line 518) `static int bp_step_frame(void)`
+  - `bp_check_only` (function, line 568) `static int bp_check_only(const char *path)`
+  - `main` (function, line 577) `int main(int argc, char **argv)`
+  - `BP_W` (macro, line 23) `#define BP_W`
+  - `BP_H` (macro, line 24) `#define BP_H`
+  - `BP_MAX` (macro, line 25) `#define BP_MAX`
+  - `BP_FOCAL` (macro, line 26) `#define BP_FOCAL`
+  - `BP_HORIZON` (macro, line 27) `#define BP_HORIZON`
+  - `BP_EYE` (macro, line 28) `#define BP_EYE`
+  - `BP_FOV` (macro, line 29) `#define BP_FOV`
+  - `BP_SPEED` (macro, line 30) `#define BP_SPEED`
+  - `BP_TURN` (macro, line 31) `#define BP_TURN`
+  - `BP_RADIUS` (macro, line 32) `#define BP_RADIUS`
+  - `BP_COIN_R` (macro, line 33) `#define BP_COIN_R`
+  - `BP_FRAME_MS` (macro, line 34) `#define BP_FRAME_MS`
+  - `BP_PAL_BYTES` (macro, line 35) `#define BP_PAL_BYTES`
+  - `BACKBUF` (macro, line 39) `#define BACKBUF`
+  - `BACKBUF` (macro, line 41) `#define BACKBUF`
+  - `C_BLACK` (macro, line 51) `#define C_BLACK`
+  - `C_DARK` (macro, line 52) `#define C_DARK`
+  - `C_STONE` (macro, line 53) `#define C_STONE`
+  - `C_LIGHT` (macro, line 54) `#define C_LIGHT`
+  - `C_WHITE` (macro, line 55) `#define C_WHITE`
+  - `C_DBROWN` (macro, line 56) `#define C_DBROWN`
+  - `C_BROWN` (macro, line 57) `#define C_BROWN`
+  - `C_YELLOW` (macro, line 58) `#define C_YELLOW`
+  - `C_ORANGE` (macro, line 59) `#define C_ORANGE`
+  - `C_RED` (macro, line 60) `#define C_RED`
+  - `C_CYAN` (macro, line 61) `#define C_CYAN`
+  - `C_BLUE` (macro, line 62) `#define C_BLUE`
+  - `C_SKY` (macro, line 63) `#define C_SKY`
+  - `C_TEAL` (macro, line 64) `#define C_TEAL`
+  - `C_GREEN` (macro, line 65) `#define C_GREEN`
+  - `C_DGREEN` (macro, line 66) `#define C_DGREEN`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/minios_abi.h`, `progs/minios_call.h`, `progs/src/bxfont.h`
 
 ## progs/doomedit/doomedit.c
 - Doc: tile map editor that builds playable Doom PWADs.
@@ -192,256 +338,7 @@ Pages: [KB_misc.md](KB_misc.md), [KB_misc_p2.md](KB_misc_p2.md), [KB_misc_p3.md]
   - `DMAP_TOOL_RECT` (macro, line 114) `#define DMAP_TOOL_RECT`
   - `DMAP_TOOL_FILL` (macro, line 115) `#define DMAP_TOOL_FILL`
   - `DMAP_BRUSH_COUNT` (macro, line 230) `#define DMAP_BRUSH_COUNT`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
-
-## progs/minicraft/minicraft.c
-- Doc: Minecraft-like voxel walker for MiniOS (ring 3, static ELF).
-- Layer: utility
-- Language: c
-- Symbols:
-  - `Recipe` (struct, line 217)
-  - `Pig` (struct, line 296)
-  - `RayHit` (struct, line 1651)
-  - `SaveHeaderV3` (struct, line 2879)
-  - `SaveHeader` (struct, line 2893)
-  - `ChunkHeader` (struct, line 2908)
-  - `best_tool_for` (function, line 232) `static int best_tool_for(unsigned char b)`
-  - `break_time_ms` (function, line 251) `static long break_time_ms(unsigned char b, int tool)`
-  - `break_beep_for` (function, line 276) `static long break_beep_for(unsigned char b)`
-  - `mc_toggle_zoom` (function, line 317) `static void mc_toggle_zoom(void)`
-  - `s_time_ms` (function, line 338) `static long s_time_ms(void)`
-  - `s_kbd` (function, line 343) `static long s_kbd(void)`
-  - `s_kbd_raw` (function, line 348) `static long s_kbd_raw(long on)`
-  - `s_getc_raw` (function, line 360) `static long s_getc_raw(void)`
-  - `ser_get` (function, line 374) `static long ser_get(void)`
-  - `ser_unget` (function, line 387) `static void ser_unget(unsigned char b)`
-  - `menu_ser_key` (function, line 392) `static long menu_ser_key(long b)`
-  - `kbd_drain` (function, line 429) `static void kbd_drain(void)`
-  - `s_vga` (function, line 434) `static long s_vga(long on)`
-  - `s_pal` (function, line 439) `static long s_pal(const unsigned char *p)`
-  - `s_present` (function, line 444) `static long s_present(void)`
-  - `s_title` (function, line 449) `static long s_title(const char *t)`
-  - `s_mouse` (function, line 454) `static long s_mouse(int *m)`
-  - `s_zoom` (function, line 459) `static long s_zoom(long on)`
-  - `s_yield` (function, line 464) `static void s_yield(void)`
-  - `s_pcspk_init` (function, line 469) `static long s_pcspk_init(void)`
-  - `__attribute__` (function, line 474) `static long __attribute__((unused)) s_tone(long f)`
-  - `beep` (function, line 479) `static void beep(long freq, long dur_ms)`
-  - `pal_set` (function, line 498) `static void pal_set(int i, int r, int g, int b)`
-  - `build_palette` (function, line 504) `static void build_palette(void)`
-  - `in_world` (function, line 563) `static int in_world(int x, int y, int z)`
-  - `chunk_of` (function, line 578) `static int chunk_of(int v)`
-  - `chunk_local` (function, line 582) `static int chunk_local(int v)`
-  - `chunk_lidx` (function, line 587) `static int chunk_lidx(int lx, int ly, int z)`
-  - `chunk_find` (function, line 593) `static int chunk_find(int cx, int cy)`
-  - `world_max_recompute` (function, line 607) `static void world_max_recompute(void)`
-  - `chunk_evict_slot` (function, line 616) `static int chunk_evict_slot(int cx, int cy)`
-  - `chunk_ensure` (function, line 636) `static int chunk_ensure(int cx, int cy)`
-  - `chunk_build_meta` (function, line 659) `static void chunk_build_meta(int slot)`
-  - `col_recompute` (function, line 704) `static void col_recompute(int x, int y)`
-  - `col_top_at` (function, line 729) `static int col_top_at(int x, int y)`
-  - `light_recompute_col` (function, line 736) `static void light_recompute_col(int x, int y)`
-  - `get_b` (function, line 765) `static unsigned char get_b(int x, int y, int z)`
-  - `set_b` (function, line 775) `static void set_b(int x, int y, int z, unsigned char b)`
-  - `set_b_raw` (function, line 791) `static void set_b_raw(int x, int y, int z, unsigned char b)`
-  - `sky_light` (function, line 802) `static float sky_light(int x, int y, int z)`
-  - `is_solid` (function, line 812) `static int is_solid(unsigned char b)`
-  - `in_water_at` (function, line 815) `static int in_water_at(float x, float y, float z)`
-  - `is_visible` (function, line 820) `static int is_visible(unsigned char b)`
-  - `hash2` (function, line 824) `static unsigned int hash2(int x, int y)`
-  - `hash2_seed` (function, line 831) `static unsigned int hash2_seed(int x, int y, unsigned int seed)`
-  - `mc_smoothstep` (function, line 840) `static float mc_smoothstep(float t)`
-  - `biome_fdiv` (function, line 847) `static int biome_fdiv(int v, int c)`
-  - `voro_site` (function, line 862) `static void voro_site(int cx, int cy, unsigned int seed, int cell,
-    int *sx, int *sy)`
-  - `biome_voro` (function, line 870) `static int biome_voro(int x, int y, unsigned int seed, int cell,
-    int ox, int oy, unsigned int...`
-  - `biome_desert` (function, line 894) `static int biome_desert(int x, int y, unsigned int seed)`
-  - `biome_snow` (function, line 898) `static int biome_snow(int x, int y, unsigned int seed)`
-  - `is_cave` (function, line 902) `static int is_cave(int x, int y, int z, unsigned int seed)`
-  - `ground_h_seed` (function, line 910) `static int ground_h_seed(int x, int y, unsigned int seed)`
-  - `inv_add` (function, line 932) `static int inv_add(int b, int n)`
-  - `inv_remove` (function, line 946) `static int inv_remove(int b, int n)`
-  - `decorate_column` (function, line 996) `static void decorate_column(int x, int y, unsigned int seed)`
-  - `gen_terrain_chunk` (function, line 1035) `static void gen_terrain_chunk(int slot)`
-  - `decorate_chunk` (function, line 1044) `static void decorate_chunk(int slot)`
-  - `ensure_around_px` (function, line 1057) `static void ensure_around_px(float px, float py)`
-  - `ensure_around` (function, line 1091) `static void ensure_around(void)`
-  - `new_world` (function, line 1096) `static void new_world(unsigned int seed)`
-  - `mob_spawn_one` (function, line 1192) `static void mob_spawn_one(Pig *m, int id, int hp, long now)`
-  - `pig_collides` (function, line 1244) `static int pig_collides(float x, float y, float z)`
-  - `creeper_explode` (function, line 1258) `static void creeper_explode(Pig *c, long now)`
-  - `creep_sense` (function, line 1326) `static void creep_sense(Pig *c, float *pdx, float *pdy, float *pdz, float *pd3)`
-  - `creep_has_los` (function, line 1338) `static int creep_has_los(Pig *c)`
-  - `creep_separate` (function, line 1362) `static void creep_separate(Pig *p, int id, float dt)`
-  - `tick_mob` (function, line 1387) `static void tick_mob(Pig *p, int id, float dt, long now)`
-  - `tick_pigs` (function, line 1513) `static void tick_pigs(float dt, long now)`
-  - `face_color` (function, line 1521) `static unsigned char face_color(unsigned char b, int face)`
-  - `sky_color` (function, line 1570) `static unsigned char sky_color(float dz, float sun_dot, int x, int y, float tsec)`
-  - `shade_block` (function, line 1603) `static unsigned char shade_block(unsigned char b, int face, int bx, int by, int bz,
-             ...`
-  - `cast_ray` (function, line 1660) `static RayHit cast_ray(float ox, float oy, float oz, float dx, float dy, float dz, float maxd)`
-  - `eye_z` (function, line 1751) `static float eye_z(void)`
-  - `mc_glyph` (function, line 1818) `static int mc_glyph(char ch)`
-  - `mc_pixel` (function, line 1826) `static void mc_pixel(int x, int y, unsigned char c)`
-  - `mc_text` (function, line 1832) `static void mc_text(int x, int y, const char *s, unsigned char fg)`
-  - `mc_text_bg` (function, line 1845) `static void mc_text_bg(int x, int y, const char *s, unsigned char fg, unsigned char bg)`
-  - `mc_block_name` (function, line 1858) `static const char *mc_block_name(unsigned char b)`
-  - `mc_facing` (function, line 1878) `static char mc_facing(void)`
-  - `cam_build` (function, line 1893) `static void cam_build(void)`
-  - `render_terrain` (function, line 1911) `static void render_terrain(RayHit tgt, float cyaw, float syaw, float cpit,
-                      ...`
-  - `mob_pixel` (function, line 1946) `static unsigned char mob_pixel(Pig *m, int id, int px, int py, int x0, int x1, int y0, int y1)`
-  - `render_mob_array` (function, line 1980) `static void render_mob_array(Pig *arr, int n, float fx, float fy, float fz,
-    float rx, float r...`
-  - `render_pigs` (function, line 2031) `static void render_pigs(float cyaw, float syaw, float cpit, float spit, float ez)`
-  - `render_frame` (function, line 2039) `static void render_frame(void)`
-  - `sc_hist_push` (function, line 2152) `static void sc_hist_push(unsigned char b)`
-  - `poll_kbd` (function, line 2163) `static void poll_kbd(void)`
-  - `player_collides` (function, line 2356) `static int player_collides(float x, float y, float z)`
-  - `move_x` (function, line 2380) `static void move_x(float nx)`
-  - `move_y` (function, line 2385) `static void move_y(float ny)`
-  - `move_z_abs` (function, line 2390) `static MoveResult move_z_abs(float nz)`
-  - `block_intersects_player` (function, line 2405) `static int block_intersects_player(int bx, int by, int bz)`
-  - `try_autostep` (function, line 2414) `static void try_autostep(float tx, float ty)`
-  - `hurt` (function, line 2425) `static void hurt(int dmg, const char *why)`
-  - `tick_player` (function, line 2450) `static void tick_player(float dt)`
-  - `tick_water` (function, line 2549) `static void tick_water(long now)`
-  - `tick_hunger` (function, line 2597) `static void tick_hunger(long now)`
-  - `goal_text` (function, line 2609) `static const char *goal_text(void)`
-  - `tick_goals` (function, line 2620) `static void tick_goals(void)`
-  - `tick_discover` (function, line 2631) `static void tick_discover(long now)`
-  - `tick_interact` (function, line 2669) `static void tick_interact(void)`
-  - `mc_crc32` (function, line 2920) `static uint32_t mc_crc32(const void *data, size_t len, uint32_t crc)`
-  - `save_compute_crc` (function, line 2933) `static uint32_t save_compute_crc(const SaveHeader *hd)`
-  - `chunk_path` (function, line 2939) `static void chunk_path(int cx, int cy, char *out, size_t n)`
-  - `save_chunk_file` (function, line 2943) `static int save_chunk_file(int slot)`
-  - `load_chunk_file` (function, line 2975) `static int load_chunk_file(int slot, int cx, int cy)`
-  - `save_validate_loaded` (function, line 3057) `static int save_validate_loaded(void)`
-  - `load_reset_runtime` (function, line 3076) `static void load_reset_runtime(void)`
-  - `carve_blob` (function, line 3109) `static void carve_blob(const unsigned char *blob)`
-  - `load_world_legacy` (function, line 3138) `static int load_world_legacy(FILE *f)`
-  - `load_apply_player` (function, line 3176) `static void load_apply_player(const SaveHeader *hd)`
-  - `load_world_v3` (function, line 3195) `static int load_world_v3(FILE *f, SaveHeader *hd)`
-  - `load_world_v2` (function, line 3235) `static int load_world_v2(FILE *f, SaveHeader *hd)`
-  - `load_world` (function, line 3272) `static int load_world(void)`
-  - `selftest` (function, line 3346) `static int selftest(void)`
-  - `census` (function, line 3607) `static int census(void)`
-  - `dumpstats` (function, line 3671) `static int dumpstats(void)`
-  - `title_menu` (function, line 3755) `static int title_menu(int have_save, int *seed_io)`
-  - `pause_menu` (function, line 3923) `static int pause_menu(int *seed_io)`
-  - `main` (function, line 4096) `int main(int argc, char **argv)`
-  - `save_world` (function, line 331) `static int save_world(void);`
-  - `MC_H` (macro, line 35) `#define MC_H`
-  - `MC_CHUNK` (macro, line 36) `#define MC_CHUNK`
-  - `MC_LOAD_R` (macro, line 37) `#define MC_LOAD_R`
-  - `MC_CHUNKS` (macro, line 38) `#define MC_CHUNKS`
-  - `MC_CVOL` (macro, line 39) `#define MC_CVOL`
-  - `MC_COLS` (macro, line 40) `#define MC_COLS`
-  - `FB_W` (macro, line 42) `#define FB_W`
-  - `FB_H` (macro, line 43) `#define FB_H`
-  - `BACKBUF` (macro, line 46) `#define BACKBUF`
-  - `BACKBUF` (macro, line 48) `#define BACKBUF`
-  - `SAVE_PATH` (macro, line 51) `#define SAVE_PATH`
-  - `SAVE_TMP_PATH` (macro, line 52) `#define SAVE_TMP_PATH`
-  - `MC_SAVE_MAGIC` (macro, line 53) `#define MC_SAVE_MAGIC`
-  - `MC_SAVE_VERSION` (macro, line 54) `#define MC_SAVE_VERSION`
-  - `MC_SAVE_CRC_SEED` (macro, line 55) `#define MC_SAVE_CRC_SEED`
-  - `MC_CHUNK_MAGIC` (macro, line 56) `#define MC_CHUNK_MAGIC`
-  - `MC_CHUNK_VERSION` (macro, line 57) `#define MC_CHUNK_VERSION`
-  - `MC_EYE` (macro, line 60) `#define MC_EYE`
-  - `MC_GRAV` (macro, line 61) `#define MC_GRAV`
-  - `MC_JUMP` (macro, line 62) `#define MC_JUMP`
-  - `MC_MAXFALL` (macro, line 63) `#define MC_MAXFALL`
-  - `MC_SPEED` (macro, line 64) `#define MC_SPEED`
-  - `MC_FLY_SPEED` (macro, line 65) `#define MC_FLY_SPEED`
-  - `MC_SPRINT` (macro, line 66) `#define MC_SPRINT`
-  - `MC_MOUSE` (macro, line 67) `#define MC_MOUSE`
-  - `MC_REACH` (macro, line 68) `#define MC_REACH`
-  - `MC_VIEW` (macro, line 69) `#define MC_VIEW`
-  - `MC_DDA_STEPS` (macro, line 70) `#define MC_DDA_STEPS`
-  - `MC_BREAK_MS` (macro, line 71) `#define MC_BREAK_MS`
-  - `MC_BREAK_GRACE_MS` (macro, line 72) `#define MC_BREAK_GRACE_MS`
-  - `MC_PLACE_MS` (macro, line 73) `#define MC_PLACE_MS`
-  - `MC_WATER_GRAV` (macro, line 74) `#define MC_WATER_GRAV`
-  - `MC_WATER_SINK` (macro, line 75) `#define MC_WATER_SINK`
-  - `MC_WATER_SWIM` (macro, line 76) `#define MC_WATER_SWIM`
-  - `MC_INV_MAX` (macro, line 77) `#define MC_INV_MAX`
-  - `MC_PITCH_MAX` (macro, line 78) `#define MC_PITCH_MAX`
-  - `MC_AUTOSTEP` (macro, line 79) `#define MC_AUTOSTEP`
-  - `MC_HP_MAX` (macro, line 80) `#define MC_HP_MAX`
-  - `MC_PIGS` (macro, line 81) `#define MC_PIGS`
-  - `MC_CREEPS_MAX` (macro, line 82) `#define MC_CREEPS_MAX`
-  - `MC_CREEPS_DEF` (macro, line 83) `#define MC_CREEPS_DEF`
-  - `MC_CREEP_HP` (macro, line 84) `#define MC_CREEP_HP`
-  - `MC_FUSE_MS` (macro, line 85) `#define MC_FUSE_MS`
-  - `MC_BOOM_R` (macro, line 86) `#define MC_BOOM_R`
-  - `MC_CREEP_SENSE` (macro, line 89) `#define MC_CREEP_SENSE`
-  - `MC_CREEP_DZ_MAX` (macro, line 90) `#define MC_CREEP_DZ_MAX`
-  - `MC_CREEP_FUSE_D` (macro, line 91) `#define MC_CREEP_FUSE_D`
-  - `MC_CREEP_DEFUSE_D` (macro, line 92) `#define MC_CREEP_DEFUSE_D`
-  - `MC_RESPAWN_MS` (macro, line 99) `#define MC_RESPAWN_MS`
-  - `MC_CREEP_NIGHT_MS` (macro, line 100) `#define MC_CREEP_NIGHT_MS`
-  - `MC_PIG_DAY_MS` (macro, line 101) `#define MC_PIG_DAY_MS`
-  - `MC_NIGHT_LIGHT` (macro, line 102) `#define MC_NIGHT_LIGHT`
-  - `MC_CREEP_SEP_D` (macro, line 103) `#define MC_CREEP_SEP_D`
-  - `MC_PORK_HEAL` (macro, line 104) `#define MC_PORK_HEAL`
-  - `MC_HUNGER_MAX` (macro, line 105) `#define MC_HUNGER_MAX`
-  - `MC_HUNGER_MS` (macro, line 106) `#define MC_HUNGER_MS`
-  - `MC_PIG_HP` (macro, line 107) `#define MC_PIG_HP`
-  - `MC_PIG_HURT_MS` (macro, line 108) `#define MC_PIG_HURT_MS`
-  - `MC_DAY_MS` (macro, line 109) `#define MC_DAY_MS`
-  - `MC_SAVE_SECS` (macro, line 110) `#define MC_SAVE_SECS`
-  - `MC_BAYER_N` (macro, line 111) `#define MC_BAYER_N`
-  - `MC_H_BASE` (macro, line 112) `#define MC_H_BASE`
-  - `MC_H_WT_DET` (macro, line 113) `#define MC_H_WT_DET`
-  - `MC_H_WT_MID` (macro, line 114) `#define MC_H_WT_MID`
-  - `MC_H_WT_COARSE` (macro, line 115) `#define MC_H_WT_COARSE`
-  - `SC_ESC` (macro, line 118) `#define SC_ESC`
-  - `SC_1` (macro, line 119) `#define SC_1`
-  - `SC_9` (macro, line 120) `#define SC_9`
-  - `SC_Q` (macro, line 121) `#define SC_Q`
-  - `SC_W` (macro, line 122) `#define SC_W`
-  - `SC_E` (macro, line 123) `#define SC_E`
-  - `SC_R` (macro, line 124) `#define SC_R`
-  - `SC_T` (macro, line 125) `#define SC_T`
-  - `SC_U` (macro, line 126) `#define SC_U`
-  - `SC_I` (macro, line 127) `#define SC_I`
-  - `SC_O` (macro, line 128) `#define SC_O`
-  - `SC_P` (macro, line 129) `#define SC_P`
-  - `SC_J` (macro, line 130) `#define SC_J`
-  - `SC_A` (macro, line 131) `#define SC_A`
-  - `SC_S` (macro, line 132) `#define SC_S`
-  - `SC_D` (macro, line 133) `#define SC_D`
-  - `SC_F` (macro, line 134) `#define SC_F`
-  - `SC_G` (macro, line 135) `#define SC_G`
-  - `SC_K` (macro, line 136) `#define SC_K`
-  - `SC_L` (macro, line 137) `#define SC_L`
-  - `SC_C` (macro, line 138) `#define SC_C`
-  - `SC_V` (macro, line 139) `#define SC_V`
-  - `SC_B` (macro, line 140) `#define SC_B`
-  - `SC_N` (macro, line 141) `#define SC_N`
-  - `SC_ENTER` (macro, line 142) `#define SC_ENTER`
-  - `SC_BACK` (macro, line 143) `#define SC_BACK`
-  - `SC_0` (macro, line 144) `#define SC_0`
-  - `MC_SEED_MAX` (macro, line 145) `#define MC_SEED_MAX`
-  - `MC_KBD_SEQ_SPINS` (macro, line 146) `#define MC_KBD_SEQ_SPINS`
-  - `SC_SPACE` (macro, line 147) `#define SC_SPACE`
-  - `SC_LSHIFT` (macro, line 148) `#define SC_LSHIFT`
-  - `SC_RSHIFT` (macro, line 149) `#define SC_RSHIFT`
-  - `SC_CTRL` (macro, line 150) `#define SC_CTRL`
-  - `EXT_UP` (macro, line 151) `#define EXT_UP`
-  - `EXT_DOWN` (macro, line 152) `#define EXT_DOWN`
-  - `EXT_LEFT` (macro, line 153) `#define EXT_LEFT`
-  - `EXT_RIGHT` (macro, line 154) `#define EXT_RIGHT`
-  - `EXT_F11` (macro, line 155) `#define EXT_F11`
-  - `MOB_PIG` (macro, line 309) `#define MOB_PIG`
-  - `MOB_CREEP` (macro, line 310) `#define MOB_CREEP`
-  - `SER_STASH_CAP` (macro, line 370) `#define SER_STASH_CAP`
-  - `MC_VORO_DESERT_CELL` (macro, line 859) `#define MC_VORO_DESERT_CELL`
-  - `MC_VORO_SNOW_CELL` (macro, line 860) `#define MC_VORO_SNOW_CELL`
-  - `MC_LEGACY_WORLD` (macro, line 2917) `#define MC_LEGACY_WORLD`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_abi.h`, `progs/minios_call.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/minios_abi.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
 
 
 Next: [KB_misc_p2.md](KB_misc_p2.md)

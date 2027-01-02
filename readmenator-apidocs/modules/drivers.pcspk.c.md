@@ -1,6 +1,6 @@
 # `drivers/pcspk.c`
 
-> Source: [drivers/pcspk.c:1](../../drivers/pcspk.c#L1) | language `c` | coverage 13.3% | [API index](../index.md)
+> Source: [drivers/pcspk.c:1](../../drivers/pcspk.c#L1) | language `c` | coverage 11.8% | [API index](../index.md)
 
 PC speaker driver with a software master volume.
 
@@ -8,7 +8,7 @@ The speaker has no
 
 ## Contents
 
-- **Functions:** [`pcspk_init`](#pcspk_init), [`pcspk_set_volume`](#pcspk_set_volume), [`pcspk_get_volume`](#pcspk_get_volume), [`pcspk_tone`](#pcspk_tone), [`pcspk_off`](#pcspk_off)
+- **Functions:** [`pcspk_init`](#pcspk_init), [`pcspk_set_volume`](#pcspk_set_volume), [`pcspk_get_volume`](#pcspk_get_volume), [`pcspk_tone`](#pcspk_tone), [`pcspk_off`](#pcspk_off), [`pcspk_set_owner`](#pcspk_set_owner), [`pcspk_release`](#pcspk_release)
 - **Macros:** [`PIT_CH2_DATA`](#pit_ch2_data), [`PIT_CH2_CMD`](#pit_ch2_cmd), [`SPEAKER_PORT`](#speaker_port), [`PIT_FREQ`](#pit_freq), [`PCSPK_MIN_FREQ`](#pcspk_min_freq), [`PCSPK_MAX_FREQ`](#pcspk_max_freq), [`SPEAKER_DATA_BIT`](#speaker_data_bit), [`SPEAKER_GATE_BIT`](#speaker_gate_bit), [`SPEAKER_ENABLE_BITS`](#speaker_enable_bits)
 
 ## Call Graph
@@ -17,20 +17,17 @@ Solid arrows stay in this module, dashed arrows leave it.
 
 ```mermaid
 flowchart LR
-    n_drivers_pcspk_c__pcspk_tone(["pcspk_tone"])
-    n_drivers_pcspk_c__pcspk_off(["pcspk_off"])
     n_drivers_pcspk_c__pcspk_init(["pcspk_init"])
-    n_headers_arch_x86_port_io_h__inb["port_io.inb"]
-    n_headers_arch_x86_port_io_h__outb["port_io.outb"]
+    n_drivers_pcspk_c__pcspk_off(["pcspk_off"])
+    n_drivers_pcspk_c__pcspk_tone(["pcspk_tone"])
+    n_drivers_pcspk_c__pcspk_release(["pcspk_release"])
     n_headers_driver_h__device_register["driver.device_register"]
+    n_headers_arch_x86_port_io_h__outb["port_io.outb"]
+    n_drivers_pcspk_c__pcspk_init --> n_drivers_pcspk_c__pcspk_off
     n_drivers_pcspk_c__pcspk_tone --> n_drivers_pcspk_c__pcspk_off
-    n_drivers_pcspk_c__pcspk_init -.-> n_headers_arch_x86_port_io_h__inb
-    n_drivers_pcspk_c__pcspk_init -.-> n_headers_arch_x86_port_io_h__outb
+    n_drivers_pcspk_c__pcspk_release --> n_drivers_pcspk_c__pcspk_off
     n_drivers_pcspk_c__pcspk_init -.-> n_headers_driver_h__device_register
-    n_drivers_pcspk_c__pcspk_tone -.-> n_headers_arch_x86_port_io_h__inb
     n_drivers_pcspk_c__pcspk_tone -.-> n_headers_arch_x86_port_io_h__outb
-    n_drivers_pcspk_c__pcspk_off -.-> n_headers_arch_x86_port_io_h__inb
-    n_drivers_pcspk_c__pcspk_off -.-> n_headers_arch_x86_port_io_h__outb
 ```
 
 ## Functions
@@ -39,7 +36,7 @@ flowchart LR
 
 ### `pcspk_init`
 
-`function` | [drivers/pcspk.c:72](../../drivers/pcspk.c#L72)
+`function` | [drivers/pcspk.c:82](../../drivers/pcspk.c#L82)
 
 ```c
 void pcspk_init(void)
@@ -47,9 +44,9 @@ void pcspk_init(void)
 
 ========== PC speaker ==========
 
-> **Inherited:** Documentation from [`pcspk_init`](#pcspk_init) (headers/kernel.h:899).
+> **Inherited:** Documentation from [`pcspk_init`](#pcspk_init) (headers/kernel.h:938).
 
-*Calls:* [`inb`](headers.arch.x86.port_io.h.md#inb), [`outb`](headers.arch.x86.port_io.h.md#outb), [`device_register`](headers.driver.h.md#device_register)
+*Calls:* [`pcspk_off`](#pcspk_off), [`device_register`](headers.driver.h.md#device_register)
 
 ---
 
@@ -57,7 +54,7 @@ void pcspk_init(void)
 
 ### `pcspk_set_volume`
 
-`function` | [drivers/pcspk.c:78](../../drivers/pcspk.c#L78)
+`function` | [drivers/pcspk.c:90](../../drivers/pcspk.c#L90)
 
 ```c
 void pcspk_set_volume(unsigned volume)
@@ -75,7 +72,7 @@ void pcspk_set_volume(unsigned volume)
 
 ### `pcspk_get_volume`
 
-`function` | [drivers/pcspk.c:82](../../drivers/pcspk.c#L82)
+`function` | [drivers/pcspk.c:94](../../drivers/pcspk.c#L94)
 
 ```c
 unsigned pcspk_get_volume(void)
@@ -89,7 +86,7 @@ unsigned pcspk_get_volume(void)
 
 ### `pcspk_tone`
 
-`function` | [drivers/pcspk.c:86](../../drivers/pcspk.c#L86)
+`function` | [drivers/pcspk.c:98](../../drivers/pcspk.c#L98)
 
 ```c
 void pcspk_tone(unsigned freq)
@@ -101,7 +98,7 @@ void pcspk_tone(unsigned freq)
 |---|---|---|---|
 | `freq` | `unsigned` |  |  |
 
-*Calls:* [`pcspk_off`](#pcspk_off), [`inb`](headers.arch.x86.port_io.h.md#inb), [`outb`](headers.arch.x86.port_io.h.md#outb)
+*Calls:* [`pcspk_off`](#pcspk_off), [`outb`](headers.arch.x86.port_io.h.md#outb)
 
 ---
 
@@ -109,15 +106,51 @@ void pcspk_tone(unsigned freq)
 
 ### `pcspk_off`
 
-`function` | [drivers/pcspk.c:104](../../drivers/pcspk.c#L104)
+`function` | [drivers/pcspk.c:114](../../drivers/pcspk.c#L114)
 
 ```c
 void pcspk_off(void)
 ```
 
-*Calls:* [`inb`](headers.arch.x86.port_io.h.md#inb), [`outb`](headers.arch.x86.port_io.h.md#outb)
+*Called by:* [`pcspk_init`](#pcspk_init), [`pcspk_release`](#pcspk_release), [`pcspk_tone`](#pcspk_tone)
 
-*Called by:* [`pcspk_tone`](#pcspk_tone)
+---
+
+<a id="pcspk_set_owner"></a>
+
+### `pcspk_set_owner`
+
+`function` | [drivers/pcspk.c:119](../../drivers/pcspk.c#L119)
+
+```c
+void pcspk_set_owner(int pid)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `pid` | `int` |  |  |
+
+---
+
+<a id="pcspk_release"></a>
+
+### `pcspk_release`
+
+`function` | [drivers/pcspk.c:123](../../drivers/pcspk.c#L123)
+
+```c
+void pcspk_release(int pid)
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `pid` | `int` |  |  |
+
+*Calls:* [`pcspk_off`](#pcspk_off)
 
 ---
 

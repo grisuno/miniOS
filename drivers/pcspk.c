@@ -24,11 +24,21 @@
 #define SPEAKER_ENABLE_BITS (SPEAKER_DATA_BIT | SPEAKER_GATE_BIT)
 
 static unsigned pcspk_volume = PCSPK_VOL_DEFAULT;
+static int pcspk_registered;
+static int pcspk_owner = -1;
 
 void pcspk_tone(unsigned freq);
 void pcspk_off(void);
 void pcspk_set_volume(unsigned volume);
 unsigned pcspk_get_volume(void);
+void pcspk_set_owner(int pid);
+void pcspk_release(int pid);
+
+static void pcspk_gate(unsigned on) {
+    unsigned v = inb(SPEAKER_PORT) & 0xFC;
+    if (on) v |= SPEAKER_ENABLE_BITS;
+    outb(SPEAKER_PORT, v);
+}
 
 static void pcspk_ops_tone(device_t *dev, unsigned freq) {
     (void)dev;
@@ -70,9 +80,11 @@ static device_t pcspk_device = {
 };
 
 void pcspk_init(void) {
-    pcspk_volume = PCSPK_VOL_DEFAULT;
-    outb(SPEAKER_PORT, inb(SPEAKER_PORT) & 0xFC);
-    device_register(&pcspk_device);
+    pcspk_off();
+    if (!pcspk_registered) {
+        device_register(&pcspk_device);
+        pcspk_registered = 1;
+    }
 }
 
 void pcspk_set_volume(unsigned volume) {
@@ -92,15 +104,22 @@ void pcspk_tone(unsigned freq) {
     if (freq < PCSPK_MIN_FREQ) freq = PCSPK_MIN_FREQ;
     if (freq > PCSPK_MAX_FREQ) freq = PCSPK_MAX_FREQ;
     divisor = PIT_FREQ / freq;
+    pcspk_gate(0);
     outb(PIT_CH2_CMD, 0xB6);
     outb(PIT_CH2_DATA, divisor & 0xFF);
     outb(PIT_CH2_DATA, (divisor >> 8) & 0xFF);
-    /* A muted speaker keeps both bits low; otherwise open the gate exactly as
-     * the pre-volume driver did so the tone reaches the speaker. */
-    if (pcspk_volume != PCSPK_VOL_MIN)
-        outb(SPEAKER_PORT, inb(SPEAKER_PORT) | SPEAKER_ENABLE_BITS);
+    if (pcspk_volume != PCSPK_VOL_MIN) pcspk_gate(1);
 }
 
 void pcspk_off(void) {
-    outb(SPEAKER_PORT, inb(SPEAKER_PORT) & 0xFC);
+    pcspk_gate(0);
+    pcspk_owner = -1;
+}
+
+void pcspk_set_owner(int pid) {
+    pcspk_owner = pid;
+}
+
+void pcspk_release(int pid) {
+    if (pcspk_owner == pid) pcspk_off();
 }

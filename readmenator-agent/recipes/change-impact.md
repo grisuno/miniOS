@@ -1,6 +1,6 @@
 # Recipe: Change a File Safely
 
-Riskiest file: `arch/arm64/libc/stdio.h` (160 dependents)
+Riskiest file: `arch/common/libc/stdio.h` (164 dependents)
 
 1. Who depends on it: `grep -n -- '-> `<file>`' readmenator-agent/ARCHITECTURE*.md`
 2. Its public surface: `grep -n '`<file>:' readmenator-agent/API*.md`

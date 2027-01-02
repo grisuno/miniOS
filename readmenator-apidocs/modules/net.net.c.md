@@ -1,14 +1,14 @@
 # `net/net.c`
 
-> Source: [net/net.c:1](../../net/net.c#L1) | language `c` | coverage 16.9% | [API index](../index.md)
+> Source: [net/net.c:1](../../net/net.c#L1) | language `c` | coverage 18.6% | [API index](../index.md)
 
 MiniOS network stack: virtio-net preferred, rtl8139 fallback, under
 
 ## Contents
 
 - **Structs:** [`net_driver`](#net_driver), [`net_arp_entry`](#net_arp_entry), [`net_dns_state`](#net_dns_state), [`net_tcp_sock`](#net_tcp_sock), [`net_udp_dgram`](#net_udp_dgram), [`net_udp_sock`](#net_udp_sock), [`net_unix_pair`](#net_unix_pair)
-- **Functions:** [`net_counters`](#net_counters), [`net_checksum`](#net_checksum), [`net_link_mac`](#net_link_mac), [`net_link_send`](#net_link_send), [`net_link_poll`](#net_link_poll), [`net_link_up`](#net_link_up), [`net_link_forget`](#net_link_forget), [`net_rx_handle_frame`](#net_rx_handle_frame), [`net_open`](#net_open), [`net_connect`](#net_connect), [`net_send`](#net_send), [`net_recv`](#net_recv), [`net_recv_timeout`](#net_recv_timeout), [`net_close`](#net_close), [`net_listen`](#net_listen), [`net_accept_nb`](#net_accept_nb), [`polling`](#polling), [`net_sock_state`](#net_sock_state), [`net_sys_is_socket`](#net_sys_is_socket), [`net_sys_socket`](#net_sys_socket), [`net_sys_connect`](#net_sys_connect), [`net_sys_bind`](#net_sys_bind), [`net_sys_listen`](#net_sys_listen), [`net_sys_accept`](#net_sys_accept), [`net_sys_sendto`](#net_sys_sendto), [`net_sys_recvfrom`](#net_sys_recvfrom), [`net_sys_sendmsg`](#net_sys_sendmsg), [`net_sys_sendmmsg`](#net_sys_sendmmsg), [`net_sys_shutdown`](#net_sys_shutdown), [`net_sys_close`](#net_sys_close), [`net_sys_setsockopt`](#net_sys_setsockopt), [`net_sys_getsockopt`](#net_sys_getsockopt), [`net_sys_getsockname`](#net_sys_getsockname), [`net_sys_getpeername`](#net_sys_getpeername), [`net_sys_fcntl`](#net_sys_fcntl), [`net_sys_ioctl`](#net_sys_ioctl), [`net_sys_is_unix`](#net_sys_is_unix), [`net_sys_unix_socketpair`](#net_sys_unix_socketpair), [`net_sys_unix_recv`](#net_sys_unix_recv), [`net_sys_unix_send`](#net_sys_unix_send), [`net_sys_unix_revents`](#net_sys_unix_revents), [`net_sys_unix_fcntl`](#net_sys_unix_fcntl), [`net_sys_unix_ioctl`](#net_sys_unix_ioctl), [`net_sys_poll`](#net_sys_poll), [`net_sys_dns`](#net_sys_dns), [`net_cmd_status`](#net_cmd_status), [`net_get_addrs`](#net_get_addrs), [`net_cmd_ping`](#net_cmd_ping), [`net_cmd_dns`](#net_cmd_dns), [`net_register_symbols`](#net_register_symbols), [`net_init`](#net_init)
-- **Macros:** [`NET_TCP_CLOSED`](#net_tcp_closed), [`NET_TCP_SYN_SENT`](#net_tcp_syn_sent), [`NET_TCP_ESTABLISHED`](#net_tcp_established), [`NET_TCP_FIN_SENT`](#net_tcp_fin_sent), [`NET_TCP_DEAD`](#net_tcp_dead), [`NET_TCP_LISTEN`](#net_tcp_listen), [`NET_TCP_SYN_RCVD`](#net_tcp_syn_rcvd), [`LNX_AF_UNIX`](#lnx_af_unix), [`LNX_AF_INET`](#lnx_af_inet), [`LNX_SOCK_STREAM`](#lnx_sock_stream), [`LNX_SOCK_DGRAM`](#lnx_sock_dgram), [`LNX_SOCK_TYPE_MASK`](#lnx_sock_type_mask), [`LNX_SOCK_NONBLOCK`](#lnx_sock_nonblock), [`LNX_SOCK_CLOEXEC`](#lnx_sock_cloexec), [`LNX_IPPROTO_TCP`](#lnx_ipproto_tcp), [`LNX_IPPROTO_UDP`](#lnx_ipproto_udp), [`LNX_MSG_PEEK`](#lnx_msg_peek), [`LNX_MSG_DONTWAIT`](#lnx_msg_dontwait), [`LNX_MSG_NOSIGNAL`](#lnx_msg_nosignal), [`LNX_SOL_SOCKET`](#lnx_sol_socket), [`LNX_SO_REUSEADDR`](#lnx_so_reuseaddr), [`LNX_SO_TYPE`](#lnx_so_type), [`LNX_SO_ERROR`](#lnx_so_error), [`LNX_SO_SNDBUF`](#lnx_so_sndbuf), [`LNX_SO_RCVBUF`](#lnx_so_rcvbuf), [`LNX_SO_KEEPALIVE`](#lnx_so_keepalive), [`LNX_SO_LINGER`](#lnx_so_linger), [`LNX_SO_RCVTIMEO`](#lnx_so_rcvtimeo), [`LNX_SO_SNDTIMEO`](#lnx_so_sndtimeo), [`LNX_IPPROTO_IP`](#lnx_ipproto_ip), [`LNX_IP_TOS`](#lnx_ip_tos), [`LNX_IP_TTL`](#lnx_ip_ttl), [`LNX_IP_MTU_DISCOVER`](#lnx_ip_mtu_discover), [`LNX_IP_RECVERR`](#lnx_ip_recverr), [`NET_IP_DEFAULT_TTL`](#net_ip_default_ttl), [`LNX_TCP_NODELAY`](#lnx_tcp_nodelay), [`LNX_TCP_KEEPIDLE`](#lnx_tcp_keepidle), [`LNX_TCP_KEEPINTVL`](#lnx_tcp_keepintvl), [`LNX_TCP_KEEPCNT`](#lnx_tcp_keepcnt), [`LNX_O_RDWR`](#lnx_o_rdwr), [`LNX_O_NONBLOCK`](#lnx_o_nonblock), [`LNX_FD_CLOEXEC`](#lnx_fd_cloexec), [`LNX_F_GETFD`](#lnx_f_getfd), [`LNX_F_SETFD`](#lnx_f_setfd), [`LNX_F_GETFL`](#lnx_f_getfl), [`LNX_F_SETFL`](#lnx_f_setfl), [`LNX_POLLIN`](#lnx_pollin), [`LNX_POLLOUT`](#lnx_pollout), [`LNX_POLLERR`](#lnx_pollerr), [`LNX_POLLHUP`](#lnx_pollhup), [`LNX_POLLNVAL`](#lnx_pollnval), [`LNX_EBADF`](#lnx_ebadf), [`LNX_EMFILE`](#lnx_emfile), [`LNX_EAGAIN`](#lnx_eagain), [`LNX_EFAULT`](#lnx_efault), [`LNX_EINVAL`](#lnx_einval), [`LNX_EPIPE`](#lnx_epipe), [`LNX_EDESTADDRREQ`](#lnx_edestaddrreq), [`LNX_EMSGSIZE`](#lnx_emsgsize), [`LNX_ENOPROTOOPT`](#lnx_enoprotoopt), [`LNX_EPROTONOSUPPORT`](#lnx_eprotonosupport), [`LNX_EOPNOTSUPP`](#lnx_eopnotsupp), [`LNX_EAFNOSUPPORT`](#lnx_eafnosupport), [`LNX_EISCONN`](#lnx_eisconn), [`LNX_ENOTCONN`](#lnx_enotconn), [`LNX_ETIMEDOUT`](#lnx_etimedout), [`LNX_ECONNREFUSED`](#lnx_econnrefused), [`LNX_EALREADY`](#lnx_ealready), [`LNX_EINPROGRESS`](#lnx_einprogress), [`NET_SEND_FLAGS_OK`](#net_send_flags_ok), [`NET_UNIX_FLAGS_OK`](#net_unix_flags_ok), [`NET_RECV_FLAGS_OK`](#net_recv_flags_ok), [`LNX_FIONREAD`](#lnx_fionread), [`LNX_FIONBIO`](#lnx_fionbio), [`LNX_FIONCLEX`](#lnx_fionclex), [`LNX_FIOCLEX`](#lnx_fioclex), [`LNX_ENOTTY`](#lnx_enotty)
+- **Functions:** [`net_counters`](#net_counters), [`net_checksum`](#net_checksum), [`net_link_mac`](#net_link_mac), [`net_link_send`](#net_link_send), [`net_link_poll`](#net_link_poll), [`net_link_up`](#net_link_up), [`net_link_forget`](#net_link_forget), [`net_rx_handle_frame`](#net_rx_handle_frame), [`net_open`](#net_open), [`net_connect`](#net_connect), [`net_send`](#net_send), [`net_recv`](#net_recv), [`net_recv_timeout`](#net_recv_timeout), [`net_close`](#net_close), [`net_listen`](#net_listen), [`net_accept_nb`](#net_accept_nb), [`polling`](#polling), [`net_sock_state`](#net_sock_state), [`net_sys_is_socket`](#net_sys_is_socket), [`net_sys_socket`](#net_sys_socket), [`net_sys_connect`](#net_sys_connect), [`net_sys_bind`](#net_sys_bind), [`net_sys_listen`](#net_sys_listen), [`net_sys_accept`](#net_sys_accept), [`net_sys_accept4`](#net_sys_accept4), [`net_sys_sendto`](#net_sys_sendto), [`net_sys_recvfrom`](#net_sys_recvfrom), [`net_sys_sendmsg`](#net_sys_sendmsg), [`net_sys_sendmmsg`](#net_sys_sendmmsg), [`net_sys_shutdown`](#net_sys_shutdown), [`net_sys_close`](#net_sys_close), [`net_sys_setsockopt`](#net_sys_setsockopt), [`net_sys_getsockopt`](#net_sys_getsockopt), [`net_sys_getsockname`](#net_sys_getsockname), [`net_sys_getpeername`](#net_sys_getpeername), [`net_sys_fcntl`](#net_sys_fcntl), [`net_sys_ioctl`](#net_sys_ioctl), [`net_sys_is_unix`](#net_sys_is_unix), [`net_sys_unix_socketpair`](#net_sys_unix_socketpair), [`net_sys_unix_recv`](#net_sys_unix_recv), [`net_sys_unix_send`](#net_sys_unix_send), [`net_sys_unix_revents`](#net_sys_unix_revents), [`net_sys_unix_fcntl`](#net_sys_unix_fcntl), [`net_sys_unix_ioctl`](#net_sys_unix_ioctl), [`net_fd_cookie`](#net_fd_cookie), [`net_fd_revents`](#net_fd_revents), [`net_sys_poll`](#net_sys_poll), [`net_sys_dns`](#net_sys_dns), [`net_cmd_status`](#net_cmd_status), [`net_get_addrs`](#net_get_addrs), [`net_cmd_ping`](#net_cmd_ping), [`net_cmd_dns`](#net_cmd_dns), [`net_register_symbols`](#net_register_symbols), [`net_init`](#net_init)
+- **Macros:** [`NET_TCP_CLOSED`](#net_tcp_closed), [`NET_TCP_SYN_SENT`](#net_tcp_syn_sent), [`NET_TCP_ESTABLISHED`](#net_tcp_established), [`NET_TCP_FIN_SENT`](#net_tcp_fin_sent), [`NET_TCP_DEAD`](#net_tcp_dead), [`NET_TCP_LISTEN`](#net_tcp_listen), [`NET_TCP_SYN_RCVD`](#net_tcp_syn_rcvd), [`LNX_AF_UNIX`](#lnx_af_unix), [`LNX_AF_INET`](#lnx_af_inet), [`LNX_SOCK_STREAM`](#lnx_sock_stream), [`LNX_SOCK_DGRAM`](#lnx_sock_dgram), [`LNX_SOCK_TYPE_MASK`](#lnx_sock_type_mask), [`LNX_SOCK_NONBLOCK`](#lnx_sock_nonblock), [`LNX_SOCK_CLOEXEC`](#lnx_sock_cloexec), [`LNX_IPPROTO_TCP`](#lnx_ipproto_tcp), [`LNX_IPPROTO_UDP`](#lnx_ipproto_udp), [`LNX_MSG_PEEK`](#lnx_msg_peek), [`LNX_MSG_TRUNC`](#lnx_msg_trunc), [`LNX_MSG_DONTWAIT`](#lnx_msg_dontwait), [`LNX_MSG_NOSIGNAL`](#lnx_msg_nosignal), [`LNX_SOL_SOCKET`](#lnx_sol_socket), [`LNX_SO_REUSEADDR`](#lnx_so_reuseaddr), [`LNX_SO_TYPE`](#lnx_so_type), [`LNX_SO_ERROR`](#lnx_so_error), [`LNX_SO_SNDBUF`](#lnx_so_sndbuf), [`LNX_SO_RCVBUF`](#lnx_so_rcvbuf), [`LNX_SO_KEEPALIVE`](#lnx_so_keepalive), [`LNX_SO_LINGER`](#lnx_so_linger), [`LNX_SO_RCVTIMEO`](#lnx_so_rcvtimeo), [`LNX_SO_SNDTIMEO`](#lnx_so_sndtimeo), [`LNX_IPPROTO_IP`](#lnx_ipproto_ip), [`LNX_IP_TOS`](#lnx_ip_tos), [`LNX_IP_TTL`](#lnx_ip_ttl), [`LNX_IP_MTU_DISCOVER`](#lnx_ip_mtu_discover), [`LNX_IP_RECVERR`](#lnx_ip_recverr), [`NET_IP_DEFAULT_TTL`](#net_ip_default_ttl), [`LNX_TCP_NODELAY`](#lnx_tcp_nodelay), [`LNX_TCP_KEEPIDLE`](#lnx_tcp_keepidle), [`LNX_TCP_KEEPINTVL`](#lnx_tcp_keepintvl), [`LNX_TCP_KEEPCNT`](#lnx_tcp_keepcnt), [`LNX_O_RDWR`](#lnx_o_rdwr), [`LNX_O_NONBLOCK`](#lnx_o_nonblock), [`LNX_FD_CLOEXEC`](#lnx_fd_cloexec), [`LNX_F_GETFD`](#lnx_f_getfd), [`LNX_F_SETFD`](#lnx_f_setfd), [`LNX_F_GETFL`](#lnx_f_getfl), [`LNX_F_SETFL`](#lnx_f_setfl), [`LNX_POLLIN`](#lnx_pollin), [`LNX_POLLOUT`](#lnx_pollout), [`LNX_POLLERR`](#lnx_pollerr), [`LNX_POLLHUP`](#lnx_pollhup), [`LNX_POLLNVAL`](#lnx_pollnval), [`LNX_EBADF`](#lnx_ebadf), [`LNX_EMFILE`](#lnx_emfile), [`LNX_EAGAIN`](#lnx_eagain), [`LNX_EFAULT`](#lnx_efault), [`LNX_EINVAL`](#lnx_einval), [`LNX_EPIPE`](#lnx_epipe), [`LNX_EDESTADDRREQ`](#lnx_edestaddrreq), [`LNX_EMSGSIZE`](#lnx_emsgsize), [`LNX_ENOPROTOOPT`](#lnx_enoprotoopt), [`LNX_EPROTONOSUPPORT`](#lnx_eprotonosupport), [`LNX_EOPNOTSUPP`](#lnx_eopnotsupp), [`LNX_EAFNOSUPPORT`](#lnx_eafnosupport), [`LNX_EISCONN`](#lnx_eisconn), [`LNX_ENOTCONN`](#lnx_enotconn), [`LNX_ETIMEDOUT`](#lnx_etimedout), [`LNX_ECONNREFUSED`](#lnx_econnrefused), [`LNX_EALREADY`](#lnx_ealready), [`LNX_EINPROGRESS`](#lnx_einprogress), [`NET_SEND_FLAGS_OK`](#net_send_flags_ok), [`NET_UNIX_FLAGS_OK`](#net_unix_flags_ok), [`NET_RECV_FLAGS_OK`](#net_recv_flags_ok), [`LNX_FIONREAD`](#lnx_fionread), [`LNX_FIONBIO`](#lnx_fionbio), [`LNX_FIONCLEX`](#lnx_fionclex), [`LNX_FIOCLEX`](#lnx_fioclex), [`LNX_ENOTTY`](#lnx_enotty)
 
 ## Type Diagram
 
@@ -44,6 +44,8 @@ flowchart LR
     n_net_net_c__net_sys_connect(["net_sys_connect"])
     n_net_net_c__net_sys_is_socket(["net_sys_is_socket"])
     n_net_net_c__net_sys_bind(["net_sys_bind"])
+    n_net_net_c__net_sys_accept4(["net_sys_accept4"])
+    n_net_net_c__net_sys_accept(["net_sys_accept"])
     n_net_net_c__net_sys_sendto(["net_sys_sendto"])
     n_net_net_c__net_sys_unix_send(["net_sys_unix_send"])
     n_net_net_c__net_sys_recvfrom(["net_sys_recvfrom"])
@@ -56,8 +58,9 @@ flowchart LR
     n_net_net_c__net_sys_unix_fcntl(["net_sys_unix_fcntl"])
     n_net_net_c__net_sys_ioctl(["net_sys_ioctl"])
     n_net_net_c__net_sys_unix_ioctl(["net_sys_unix_ioctl"])
-    n_net_net_c__net_sys_poll(["net_sys_poll"])
+    n_net_net_c__net_fd_revents(["net_fd_revents"])
     n_net_net_c__net_sys_unix_revents(["net_sys_unix_revents"])
+    n_net_net_c__net_sys_poll(["net_sys_poll"])
     n_net_net_c__net_cmd_status(["net_cmd_status"])
     n_net_net_c__net_counters(["net_counters"])
     n_net_net_c__net_init(["net_init"])
@@ -66,11 +69,11 @@ flowchart LR
     n_headers_net_net_config_h__net_config_rx["net_config.net_config_rx"]
     n_headers_net_net_config_h__net_config_waiting["net_config.net_config_waiting"]
     n_headers_net_h__net_accept["net.net_accept"]
-    n_headers_net_h__net_time_ms["net.net_time_ms"]
     n_net_net_c__net_rx_handle_frame --> n_net_net_c__net_checksum
     n_net_net_c__polling --> n_net_net_c__net_accept_nb
     n_net_net_c__net_sys_connect --> n_net_net_c__net_sys_is_socket
     n_net_net_c__net_sys_bind --> n_net_net_c__net_sys_is_socket
+    n_net_net_c__net_sys_accept4 --> n_net_net_c__net_sys_accept
     n_net_net_c__net_sys_sendto --> n_net_net_c__net_sys_is_socket
     n_net_net_c__net_sys_sendto --> n_net_net_c__net_sys_unix_send
     n_net_net_c__net_sys_recvfrom --> n_net_net_c__net_sys_is_socket
@@ -82,15 +85,14 @@ flowchart LR
     n_net_net_c__net_sys_getsockopt --> n_net_net_c__net_sys_is_socket
     n_net_net_c__net_sys_fcntl --> n_net_net_c__net_sys_unix_fcntl
     n_net_net_c__net_sys_ioctl --> n_net_net_c__net_sys_unix_ioctl
-    n_net_net_c__net_sys_poll --> n_net_net_c__net_sys_unix_revents
+    n_net_net_c__net_fd_revents --> n_net_net_c__net_sys_unix_revents
+    n_net_net_c__net_sys_poll --> n_net_net_c__net_fd_revents
     n_net_net_c__net_cmd_status --> n_net_net_c__net_counters
     n_net_net_c__net_init --> n_net_net_c__net_register_symbols
     n_net_net_c__net_rx_handle_frame -.-> n_headers_net_net_config_h__net_config_dns
     n_net_net_c__net_rx_handle_frame -.-> n_headers_net_net_config_h__net_config_rx
     n_net_net_c__net_rx_handle_frame -.-> n_headers_net_net_config_h__net_config_waiting
     n_net_net_c__polling -.-> n_headers_net_h__net_accept
-    n_net_net_c__polling -.-> n_headers_net_h__net_time_ms
-    n_net_net_c__net_sys_connect -.-> n_headers_net_h__net_time_ms
 ```
 
 ## Structs
@@ -149,7 +151,7 @@ struct net_tcp_sock
 
 ### `net_udp_dgram`
 
-`struct` | [net/net.c:472](../../net/net.c#L472)
+`struct` | [net/net.c:473](../../net/net.c#L473)
 
 ```c
 struct net_udp_dgram
@@ -163,7 +165,7 @@ One received datagram.
 
 ### `net_udp_sock`
 
-`struct` | [net/net.c:480](../../net/net.c#L480)
+`struct` | [net/net.c:481](../../net/net.c#L481)
 
 ```c
 struct net_udp_sock
@@ -177,7 +179,7 @@ Datagram socket: a bounded ring of received datagrams.
 
 ### `net_unix_pair`
 
-`struct` | [net/net.c:497](../../net/net.c#L497)
+`struct` | [net/net.c:499](../../net/net.c#L499)
 
 ```c
 struct net_unix_pair
@@ -210,7 +212,7 @@ Docstring: Frames sent and received by the card in use.
 | `tx_frames` | `unsigned int *` |  |  |
 | `rx_frames` | `unsigned int *` |  |  |
 
-> **Inherited:** Documentation from [`net_counters`](#net_counters) (headers/net.h:110).
+> **Inherited:** Documentation from [`net_counters`](#net_counters) (headers/net.h:113).
 
 *Called by:* [`net_cmd_status`](#net_cmd_status)
 
@@ -324,7 +326,7 @@ void net_link_forget(void)
 
 ### `net_rx_handle_frame`
 
-`function` | [net/net.c:894](../../net/net.c#L894)
+`function` | [net/net.c:903](../../net/net.c#L903)
 
 ```c
 void net_rx_handle_frame(const unsigned char *frame, unsigned len)
@@ -339,7 +341,7 @@ Demux entry point the rtl8139 driver (rtl8139.c) calls for every frame drained f
 | `frame` | `unsigned char *` |  |  |
 | `len` | `unsigned` |  |  |
 
-> **Inherited:** Documentation from [`net_rx_handle_frame`](#net_rx_handle_frame) (headers/net.h:180).
+> **Inherited:** Documentation from [`net_rx_handle_frame`](#net_rx_handle_frame) (headers/net.h:188).
 
 *Calls:* [`net_config_dns`](headers.net.net_config.h.md#net_config_dns), [`net_config_rx`](headers.net.net_config.h.md#net_config_rx), [`net_config_waiting`](headers.net.net_config.h.md#net_config_waiting), [`net_checksum`](#net_checksum)
 
@@ -349,7 +351,7 @@ Demux entry point the rtl8139 driver (rtl8139.c) calls for every frame drained f
 
 ### `net_open`
 
-`function` | [net/net.c:965](../../net/net.c#L965)
+`function` | [net/net.c:974](../../net/net.c#L974)
 
 ```c
 int net_open(void)
@@ -359,7 +361,7 @@ Libc-style API for ET_REL programs
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`net_open`](#net_open) (headers/net.h:140).
+> **Inherited:** Documentation from [`net_open`](#net_open) (headers/net.h:144).
 
 ---
 
@@ -367,7 +369,7 @@ Libc-style API for ET_REL programs
 
 ### `net_connect`
 
-`function` | [net/net.c:971](../../net/net.c#L971)
+`function` | [net/net.c:980](../../net/net.c#L980)
 
 ```c
 int net_connect(const char *host, unsigned short port)
@@ -388,7 +390,7 @@ int net_connect(const char *host, unsigned short port)
 
 ### `net_send`
 
-`function` | [net/net.c:980](../../net/net.c#L980)
+`function` | [net/net.c:989](../../net/net.c#L989)
 
 ```c
 int net_send(int fd, const char *buf, int len)
@@ -410,7 +412,7 @@ int net_send(int fd, const char *buf, int len)
 
 ### `net_recv`
 
-`function` | [net/net.c:985](../../net/net.c#L985)
+`function` | [net/net.c:994](../../net/net.c#L994)
 
 ```c
 int net_recv(int fd, char *buf, int len)
@@ -432,7 +434,7 @@ int net_recv(int fd, char *buf, int len)
 
 ### `net_recv_timeout`
 
-`function` | [net/net.c:990](../../net/net.c#L990)
+`function` | [net/net.c:999](../../net/net.c#L999)
 
 ```c
 int net_recv_timeout(int fd, char *buf, int len, unsigned long timeout_ms)
@@ -451,7 +453,7 @@ Blocking receive with a deadline: like net_recv, but -1 on timeout.
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`net_recv_timeout`](#net_recv_timeout) (headers/net.h:145).
+> **Inherited:** Documentation from [`net_recv_timeout`](#net_recv_timeout) (headers/net.h:149).
 
 ---
 
@@ -459,7 +461,7 @@ Blocking receive with a deadline: like net_recv, but -1 on timeout.
 
 ### `net_close`
 
-`function` | [net/net.c:995](../../net/net.c#L995)
+`function` | [net/net.c:1004](../../net/net.c#L1004)
 
 ```c
 void net_close(int fd)
@@ -477,7 +479,7 @@ void net_close(int fd)
 
 ### `net_listen`
 
-`function` | [net/net.c:1006](../../net/net.c#L1006)
+`function` | [net/net.c:1015](../../net/net.c#L1015)
 
 ```c
 int net_listen(unsigned short port)
@@ -501,7 +503,7 @@ Returns the socket index, or -1 when the table is full.
 
 ### `net_accept_nb`
 
-`function` | [net/net.c:1021](../../net/net.c#L1021)
+`function` | [net/net.c:1030](../../net/net.c#L1030)
 
 ```c
 int net_accept_nb(int fd)
@@ -527,7 +529,7 @@ Returns the child index, or -1 when no handshake has completed yet. The child is
 
 ### `polling`
 
-`function` | [net/net.c:1038](../../net/net.c#L1038)
+`function` | [net/net.c:1047](../../net/net.c#L1047)
 
 ```c
 * without polling (the peer's ACK arrives through the driver poll). */ int net_accept(int fd, uns...
@@ -549,7 +551,7 @@ Returns the child index, or -1 when no handshake has completed yet. The child is
 
 ### `net_sock_state`
 
-`function` | [net/net.c:1055](../../net/net.c#L1055)
+`function` | [net/net.c:1064](../../net/net.c#L1064)
 
 ```c
 int net_sock_state(int fd)
@@ -571,7 +573,7 @@ Docstring: Socket state for diagnostics (the `net` builtin and the httpd selftes
 
 ### `net_sys_is_socket`
 
-`function` | [net/net.c:1184](../../net/net.c#L1184)
+`function` | [net/net.c:1194](../../net/net.c#L1194)
 
 ```c
 int net_sys_is_socket(long fd)
@@ -587,7 +589,7 @@ Linux socket ABI entry points (kernel/syscalls.c routes to them).
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`net_sys_is_socket`](#net_sys_is_socket) (headers/net.h:112).
+> **Inherited:** Documentation from [`net_sys_is_socket`](#net_sys_is_socket) (headers/net.h:115).
 
 *Called by:* [`net_sys_bind`](#net_sys_bind), [`net_sys_connect`](#net_sys_connect), [`net_sys_getsockopt`](#net_sys_getsockopt), [`net_sys_recvfrom`](#net_sys_recvfrom), [`net_sys_sendmmsg`](#net_sys_sendmmsg), [`net_sys_sendmsg`](#net_sys_sendmsg), [`net_sys_sendto`](#net_sys_sendto), [`net_sys_setsockopt`](#net_sys_setsockopt)
 
@@ -597,7 +599,7 @@ Linux socket ABI entry points (kernel/syscalls.c routes to them).
 
 ### `net_sys_socket`
 
-`function` | [net/net.c:1304](../../net/net.c#L1304)
+`function` | [net/net.c:1315](../../net/net.c#L1315)
 
 ```c
 long net_sys_socket(long a1, long a2, long a3)
@@ -615,7 +617,7 @@ Linux syscall ABI (sockaddr_in layout matches Linux)
 
 **Returns:** `long`
 
-> **Inherited:** Documentation from [`net_sys_socket`](#net_sys_socket) (headers/net.h:163).
+> **Inherited:** Documentation from [`net_sys_socket`](#net_sys_socket) (headers/net.h:167).
 
 ---
 
@@ -623,7 +625,7 @@ Linux syscall ABI (sockaddr_in layout matches Linux)
 
 ### `net_sys_connect`
 
-`function` | [net/net.c:1331](../../net/net.c#L1331)
+`function` | [net/net.c:1342](../../net/net.c#L1342)
 
 ```c
 long net_sys_connect(long fd, long sockaddr, long addrlen)
@@ -647,7 +649,7 @@ long net_sys_connect(long fd, long sockaddr, long addrlen)
 
 ### `net_sys_bind`
 
-`function` | [net/net.c:1379](../../net/net.c#L1379)
+`function` | [net/net.c:1390](../../net/net.c#L1390)
 
 ```c
 long net_sys_bind(long fd, long sockaddr, long addrlen)
@@ -671,7 +673,7 @@ long net_sys_bind(long fd, long sockaddr, long addrlen)
 
 ### `net_sys_listen`
 
-`function` | [net/net.c:1401](../../net/net.c#L1401)
+`function` | [net/net.c:1412](../../net/net.c#L1412)
 
 ```c
 long net_sys_listen(long fd, long backlog)
@@ -692,7 +694,7 @@ long net_sys_listen(long fd, long backlog)
 
 ### `net_sys_accept`
 
-`function` | [net/net.c:1412](../../net/net.c#L1412)
+`function` | [net/net.c:1423](../../net/net.c#L1423)
 
 ```c
 long net_sys_accept(long fd, long sockaddr, long addrlen)
@@ -710,13 +712,44 @@ long net_sys_accept(long fd, long sockaddr, long addrlen)
 
 *Calls:* [`net_accept`](headers.net.h.md#net_accept)
 
+*Called by:* [`net_sys_accept4`](#net_sys_accept4)
+
+---
+
+<a id="net_sys_accept4"></a>
+
+### `net_sys_accept4`
+
+`function` | [net/net.c:1441](../../net/net.c#L1441)
+
+```c
+long net_sys_accept4(long fd, long sockaddr, long addrlen, long flags)
+```
+
+Docstring: accept4(288): accept plus SOCK_NONBLOCK/SOCK_CLOEXEC on the child descriptor.
+
+Flags other than those two are rejected with EINVAL.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `fd` | `long` |  |  |
+| `sockaddr` | `long` |  |  |
+| `addrlen` | `long` |  |  |
+| `flags` | `long` |  |  |
+
+**Returns:** `long`
+
+*Calls:* [`net_sys_accept`](#net_sys_accept)
+
 ---
 
 <a id="net_sys_sendto"></a>
 
 ### `net_sys_sendto`
 
-`function` | [net/net.c:1458](../../net/net.c#L1458)
+`function` | [net/net.c:1488](../../net/net.c#L1488)
 
 ```c
 long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen)
@@ -743,7 +776,7 @@ long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen
 
 ### `net_sys_recvfrom`
 
-`function` | [net/net.c:1474](../../net/net.c#L1474)
+`function` | [net/net.c:1570](../../net/net.c#L1570)
 
 ```c
 long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen)
@@ -762,7 +795,7 @@ long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long f
 
 **Returns:** `long`
 
-*Calls:* [`yield`](headers.sched.h.md#yield), [`net_sys_is_socket`](#net_sys_is_socket), [`net_sys_unix_recv`](#net_sys_unix_recv)
+*Calls:* [`net_sys_is_socket`](#net_sys_is_socket), [`net_sys_unix_recv`](#net_sys_unix_recv)
 
 ---
 
@@ -770,7 +803,7 @@ long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long f
 
 ### `net_sys_sendmsg`
 
-`function` | [net/net.c:1557](../../net/net.c#L1557)
+`function` | [net/net.c:1614](../../net/net.c#L1614)
 
 ```c
 long net_sys_sendmsg(long fd, long msg, long flags)
@@ -796,7 +829,7 @@ long net_sys_sendmsg(long fd, long msg, long flags)
 
 ### `net_sys_sendmmsg`
 
-`function` | [net/net.c:1585](../../net/net.c#L1585)
+`function` | [net/net.c:1729](../../net/net.c#L1729)
 
 ```c
 long net_sys_sendmmsg(long fd, long vec, long vlen, long flags)
@@ -825,7 +858,7 @@ Returns the messages sent, storing each one's byte count in msg_len; an error on
 
 ### `net_sys_shutdown`
 
-`function` | [net/net.c:1601](../../net/net.c#L1601)
+`function` | [net/net.c:1745](../../net/net.c#L1745)
 
 ```c
 long net_sys_shutdown(long fd, long how)
@@ -846,7 +879,7 @@ long net_sys_shutdown(long fd, long how)
 
 ### `net_sys_close`
 
-`function` | [net/net.c:1611](../../net/net.c#L1611)
+`function` | [net/net.c:1755](../../net/net.c#L1755)
 
 ```c
 long net_sys_close(long fd)
@@ -860,7 +893,7 @@ long net_sys_close(long fd)
 
 **Returns:** `long`
 
-*Calls:* [`tls_free_fd`](headers.net.h.md#tls_free_fd)
+*Calls:* [`tls_free_fd`](headers.net.h.md#tls_free_fd), [`io_event_post`](headers.sched.h.md#io_event_post)
 
 ---
 
@@ -868,7 +901,7 @@ long net_sys_close(long fd)
 
 ### `net_sys_setsockopt`
 
-`function` | [net/net.c:1623](../../net/net.c#L1623)
+`function` | [net/net.c:1771](../../net/net.c#L1771)
 
 ```c
 long net_sys_setsockopt(long fd, long level, long name, long val, long len)
@@ -894,7 +927,7 @@ long net_sys_setsockopt(long fd, long level, long name, long val, long len)
 
 ### `net_sys_getsockopt`
 
-`function` | [net/net.c:1658](../../net/net.c#L1658)
+`function` | [net/net.c:1806](../../net/net.c#L1806)
 
 ```c
 long net_sys_getsockopt(long fd, long level, long name, long val, long lenp)
@@ -920,7 +953,7 @@ long net_sys_getsockopt(long fd, long level, long name, long val, long lenp)
 
 ### `net_sys_getsockname`
 
-`function` | [net/net.c:1705](../../net/net.c#L1705)
+`function` | [net/net.c:1853](../../net/net.c#L1853)
 
 ```c
 long net_sys_getsockname(long fd, long addr, long lenp)
@@ -942,7 +975,7 @@ long net_sys_getsockname(long fd, long addr, long lenp)
 
 ### `net_sys_getpeername`
 
-`function` | [net/net.c:1714](../../net/net.c#L1714)
+`function` | [net/net.c:1862](../../net/net.c#L1862)
 
 ```c
 long net_sys_getpeername(long fd, long addr, long lenp)
@@ -964,7 +997,7 @@ long net_sys_getpeername(long fd, long addr, long lenp)
 
 ### `net_sys_fcntl`
 
-`function` | [net/net.c:1732](../../net/net.c#L1732)
+`function` | [net/net.c:1880](../../net/net.c#L1880)
 
 ```c
 long net_sys_fcntl(long fd, long cmd, long arg)
@@ -990,7 +1023,7 @@ fcntl on a socket: O_NONBLOCK through F_GETFL/F_SETFL, FD_CLOEXEC recorded throu
 
 ### `net_sys_ioctl`
 
-`function` | [net/net.c:1764](../../net/net.c#L1764)
+`function` | [net/net.c:1912](../../net/net.c#L1912)
 
 ```c
 long net_sys_ioctl(long fd, long req, long arg)
@@ -1016,7 +1049,7 @@ ioctl on a socket: FIONREAD answers the bytes a read would return now (a stream'
 
 ### `net_sys_is_unix`
 
-`function` | [net/net.c:1831](../../net/net.c#L1831)
+`function` | [net/net.c:1979](../../net/net.c#L1979)
 
 ```c
 int net_sys_is_unix(long fd)
@@ -1034,7 +1067,7 @@ No pathname namespace yet: only anonymous pairs, no SCM_RIGHTS ancillary data.
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`net_sys_is_unix`](#net_sys_is_unix) (headers/net.h:124).
+> **Inherited:** Documentation from [`net_sys_is_unix`](#net_sys_is_unix) (headers/net.h:128).
 
 ---
 
@@ -1042,7 +1075,7 @@ No pathname namespace yet: only anonymous pairs, no SCM_RIGHTS ancillary data.
 
 ### `net_sys_unix_socketpair`
 
-`function` | [net/net.c:1846](../../net/net.c#L1846)
+`function` | [net/net.c:1994](../../net/net.c#L1994)
 
 ```c
 long net_sys_unix_socketpair(long family, long type, long protocol, long sv)
@@ -1067,7 +1100,7 @@ long net_sys_unix_socketpair(long family, long type, long protocol, long sv)
 
 ### `net_sys_unix_recv`
 
-`function` | [net/net.c:1902](../../net/net.c#L1902)
+`function` | [net/net.c:2088](../../net/net.c#L2088)
 
 ```c
 long net_sys_unix_recv(long fd, long buf, long len, long flags)
@@ -1084,8 +1117,6 @@ long net_sys_unix_recv(long fd, long buf, long len, long flags)
 
 **Returns:** `long`
 
-*Calls:* [`yield`](headers.sched.h.md#yield)
-
 *Called by:* [`net_sys_recvfrom`](#net_sys_recvfrom)
 
 ---
@@ -1094,7 +1125,7 @@ long net_sys_unix_recv(long fd, long buf, long len, long flags)
 
 ### `net_sys_unix_send`
 
-`function` | [net/net.c:1937](../../net/net.c#L1937)
+`function` | [net/net.c:2097](../../net/net.c#L2097)
 
 ```c
 long net_sys_unix_send(long fd, long buf, long len, long flags)
@@ -1121,7 +1152,7 @@ long net_sys_unix_send(long fd, long buf, long len, long flags)
 
 ### `net_sys_unix_revents`
 
-`function` | [net/net.c:1976](../../net/net.c#L1976)
+`function` | [net/net.c:2136](../../net/net.c#L2136)
 
 ```c
 int net_sys_unix_revents(long fd)
@@ -1137,7 +1168,7 @@ int net_sys_unix_revents(long fd)
 
 *Calls:* [`pipe_ring_space`](headers.pipe.h.md#pipe_ring_space)
 
-*Called by:* [`net_sys_poll`](#net_sys_poll)
+*Called by:* [`net_fd_revents`](#net_fd_revents)
 
 ---
 
@@ -1145,7 +1176,7 @@ int net_sys_unix_revents(long fd)
 
 ### `net_sys_unix_fcntl`
 
-`function` | [net/net.c:2010](../../net/net.c#L2010)
+`function` | [net/net.c:2170](../../net/net.c#L2170)
 
 ```c
 long net_sys_unix_fcntl(long fd, long cmd, long arg)
@@ -1169,7 +1200,7 @@ long net_sys_unix_fcntl(long fd, long cmd, long arg)
 
 ### `net_sys_unix_ioctl`
 
-`function` | [net/net.c:2024](../../net/net.c#L2024)
+`function` | [net/net.c:2184](../../net/net.c#L2184)
 
 ```c
 long net_sys_unix_ioctl(long fd, long req, long arg)
@@ -1189,11 +1220,61 @@ long net_sys_unix_ioctl(long fd, long req, long arg)
 
 ---
 
+<a id="net_fd_cookie"></a>
+
+### `net_fd_cookie`
+
+`function` | [net/net.c:2206](../../net/net.c#L2206)
+
+```c
+unsigned long long net_fd_cookie(long fd)
+```
+
+Docstring: Generation cookie of a live socket descriptor, 0 when dead.
+
+Epoll stores it so reuse of the same fd number is detected.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `fd` | `long` |  |  |
+
+**Returns:** `unsigned long long`
+
+---
+
+<a id="net_fd_revents"></a>
+
+### `net_fd_revents`
+
+`function` | [net/net.c:2220](../../net/net.c#L2220)
+
+```c
+int net_fd_revents(long fd)
+```
+
+Docstring: Unified poll readiness for any descriptor (sockets, UNIX pairs, pipes, eventfds, ttys, files), driving the NIC once so epoll and poll share one truth.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `fd` | `long` |  |  |
+
+**Returns:** `int`
+
+*Calls:* [`net_sys_unix_revents`](#net_sys_unix_revents)
+
+*Called by:* [`net_sys_poll`](#net_sys_poll)
+
+---
+
 <a id="net_sys_poll"></a>
 
 ### `net_sys_poll`
 
-`function` | [net/net.c:2044](../../net/net.c#L2044)
+`function` | [net/net.c:2233](../../net/net.c#L2233)
 
 ```c
 long net_sys_poll(long fds, long nfds, long timeout_ms)
@@ -1209,7 +1290,7 @@ long net_sys_poll(long fds, long nfds, long timeout_ms)
 
 **Returns:** `long`
 
-*Calls:* [`net_time_ms`](headers.net.h.md#net_time_ms), [`yield`](headers.sched.h.md#yield), [`net_sys_unix_revents`](#net_sys_unix_revents)
+*Calls:* [`net_time_ms`](headers.net.h.md#net_time_ms), [`io_event_nap`](headers.sched.h.md#io_event_nap), [`io_event_seq`](headers.sched.h.md#io_event_seq), [`signal_pending_current`](headers.sched.h.md#signal_pending_current), [`yield`](headers.sched.h.md#yield), [`net_fd_revents`](#net_fd_revents)
 
 ---
 
@@ -1217,7 +1298,7 @@ long net_sys_poll(long fds, long nfds, long timeout_ms)
 
 ### `net_sys_dns`
 
-`function` | [net/net.c:2086](../../net/net.c#L2086)
+`function` | [net/net.c:2278](../../net/net.c#L2278)
 
 ```c
 long net_sys_dns(long host)
@@ -1239,7 +1320,7 @@ MiniOS syscall 200: resolve a hostname, returned as a network-order 32-bit addre
 
 ### `net_cmd_status`
 
-`function` | [net/net.c:2122](../../net/net.c#L2122)
+`function` | [net/net.c:2314](../../net/net.c#L2314)
 
 ```c
 void net_cmd_status(void)
@@ -1247,7 +1328,7 @@ void net_cmd_status(void)
 
 Shell commands
 
-> **Inherited:** Documentation from [`net_cmd_status`](#net_cmd_status) (headers/net.h:134).
+> **Inherited:** Documentation from [`net_cmd_status`](#net_cmd_status) (headers/net.h:138).
 
 *Calls:* [`net_config_dns`](headers.net.net_config.h.md#net_config_dns), [`net_counters`](#net_counters)
 
@@ -1257,7 +1338,7 @@ Shell commands
 
 ### `net_get_addrs`
 
-`function` | [net/net.c:2148](../../net/net.c#L2148)
+`function` | [net/net.c:2340](../../net/net.c#L2340)
 
 ```c
 void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4])
@@ -1278,7 +1359,7 @@ Docstring: Copy the station MAC and IP out for status screens.
 
 ### `net_cmd_ping`
 
-`function` | [net/net.c:2154](../../net/net.c#L2154)
+`function` | [net/net.c:2346](../../net/net.c#L2346)
 
 ```c
 void net_cmd_ping(const char *ip_text)
@@ -1296,7 +1377,7 @@ void net_cmd_ping(const char *ip_text)
 
 ### `net_cmd_dns`
 
-`function` | [net/net.c:2165](../../net/net.c#L2165)
+`function` | [net/net.c:2357](../../net/net.c#L2357)
 
 ```c
 void net_cmd_dns(const char *host)
@@ -1314,7 +1395,7 @@ void net_cmd_dns(const char *host)
 
 ### `net_register_symbols`
 
-`function` | [net/net.c:2178](../../net/net.c#L2178)
+`function` | [net/net.c:2370](../../net/net.c#L2370)
 
 ```c
 void net_register_symbols(void)
@@ -1328,7 +1409,7 @@ void net_register_symbols(void)
 
 ### `net_init`
 
-`function` | [net/net.c:2186](../../net/net.c#L2186)
+`function` | [net/net.c:2378](../../net/net.c#L2378)
 
 ```c
 void net_init(void)
@@ -1428,7 +1509,7 @@ void net_init(void)
 
 ### `LNX_AF_UNIX`
 
-`macro` | [net/net.c:1107](../../net/net.c#L1107)
+`macro` | [net/net.c:1116](../../net/net.c#L1116)
 
 ```c
 #define LNX_AF_UNIX
@@ -1440,7 +1521,7 @@ void net_init(void)
 
 ### `LNX_AF_INET`
 
-`macro` | [net/net.c:1108](../../net/net.c#L1108)
+`macro` | [net/net.c:1117](../../net/net.c#L1117)
 
 ```c
 #define LNX_AF_INET
@@ -1452,7 +1533,7 @@ void net_init(void)
 
 ### `LNX_SOCK_STREAM`
 
-`macro` | [net/net.c:1109](../../net/net.c#L1109)
+`macro` | [net/net.c:1118](../../net/net.c#L1118)
 
 ```c
 #define LNX_SOCK_STREAM
@@ -1464,7 +1545,7 @@ void net_init(void)
 
 ### `LNX_SOCK_DGRAM`
 
-`macro` | [net/net.c:1110](../../net/net.c#L1110)
+`macro` | [net/net.c:1119](../../net/net.c#L1119)
 
 ```c
 #define LNX_SOCK_DGRAM
@@ -1476,7 +1557,7 @@ void net_init(void)
 
 ### `LNX_SOCK_TYPE_MASK`
 
-`macro` | [net/net.c:1111](../../net/net.c#L1111)
+`macro` | [net/net.c:1120](../../net/net.c#L1120)
 
 ```c
 #define LNX_SOCK_TYPE_MASK
@@ -1488,7 +1569,7 @@ void net_init(void)
 
 ### `LNX_SOCK_NONBLOCK`
 
-`macro` | [net/net.c:1112](../../net/net.c#L1112)
+`macro` | [net/net.c:1121](../../net/net.c#L1121)
 
 ```c
 #define LNX_SOCK_NONBLOCK
@@ -1500,7 +1581,7 @@ void net_init(void)
 
 ### `LNX_SOCK_CLOEXEC`
 
-`macro` | [net/net.c:1113](../../net/net.c#L1113)
+`macro` | [net/net.c:1122](../../net/net.c#L1122)
 
 ```c
 #define LNX_SOCK_CLOEXEC
@@ -1512,7 +1593,7 @@ void net_init(void)
 
 ### `LNX_IPPROTO_TCP`
 
-`macro` | [net/net.c:1114](../../net/net.c#L1114)
+`macro` | [net/net.c:1123](../../net/net.c#L1123)
 
 ```c
 #define LNX_IPPROTO_TCP
@@ -1524,7 +1605,7 @@ void net_init(void)
 
 ### `LNX_IPPROTO_UDP`
 
-`macro` | [net/net.c:1115](../../net/net.c#L1115)
+`macro` | [net/net.c:1124](../../net/net.c#L1124)
 
 ```c
 #define LNX_IPPROTO_UDP
@@ -1536,10 +1617,22 @@ void net_init(void)
 
 ### `LNX_MSG_PEEK`
 
-`macro` | [net/net.c:1116](../../net/net.c#L1116)
+`macro` | [net/net.c:1125](../../net/net.c#L1125)
 
 ```c
 #define LNX_MSG_PEEK
+```
+
+---
+
+<a id="lnx_msg_trunc"></a>
+
+### `LNX_MSG_TRUNC`
+
+`macro` | [net/net.c:1126](../../net/net.c#L1126)
+
+```c
+#define LNX_MSG_TRUNC
 ```
 
 ---
@@ -1548,7 +1641,7 @@ void net_init(void)
 
 ### `LNX_MSG_DONTWAIT`
 
-`macro` | [net/net.c:1117](../../net/net.c#L1117)
+`macro` | [net/net.c:1127](../../net/net.c#L1127)
 
 ```c
 #define LNX_MSG_DONTWAIT
@@ -1560,7 +1653,7 @@ void net_init(void)
 
 ### `LNX_MSG_NOSIGNAL`
 
-`macro` | [net/net.c:1118](../../net/net.c#L1118)
+`macro` | [net/net.c:1128](../../net/net.c#L1128)
 
 ```c
 #define LNX_MSG_NOSIGNAL
@@ -1572,7 +1665,7 @@ void net_init(void)
 
 ### `LNX_SOL_SOCKET`
 
-`macro` | [net/net.c:1119](../../net/net.c#L1119)
+`macro` | [net/net.c:1129](../../net/net.c#L1129)
 
 ```c
 #define LNX_SOL_SOCKET
@@ -1584,7 +1677,7 @@ void net_init(void)
 
 ### `LNX_SO_REUSEADDR`
 
-`macro` | [net/net.c:1120](../../net/net.c#L1120)
+`macro` | [net/net.c:1130](../../net/net.c#L1130)
 
 ```c
 #define LNX_SO_REUSEADDR
@@ -1596,7 +1689,7 @@ void net_init(void)
 
 ### `LNX_SO_TYPE`
 
-`macro` | [net/net.c:1121](../../net/net.c#L1121)
+`macro` | [net/net.c:1131](../../net/net.c#L1131)
 
 ```c
 #define LNX_SO_TYPE
@@ -1608,7 +1701,7 @@ void net_init(void)
 
 ### `LNX_SO_ERROR`
 
-`macro` | [net/net.c:1122](../../net/net.c#L1122)
+`macro` | [net/net.c:1132](../../net/net.c#L1132)
 
 ```c
 #define LNX_SO_ERROR
@@ -1620,7 +1713,7 @@ void net_init(void)
 
 ### `LNX_SO_SNDBUF`
 
-`macro` | [net/net.c:1123](../../net/net.c#L1123)
+`macro` | [net/net.c:1133](../../net/net.c#L1133)
 
 ```c
 #define LNX_SO_SNDBUF
@@ -1632,7 +1725,7 @@ void net_init(void)
 
 ### `LNX_SO_RCVBUF`
 
-`macro` | [net/net.c:1124](../../net/net.c#L1124)
+`macro` | [net/net.c:1134](../../net/net.c#L1134)
 
 ```c
 #define LNX_SO_RCVBUF
@@ -1644,7 +1737,7 @@ void net_init(void)
 
 ### `LNX_SO_KEEPALIVE`
 
-`macro` | [net/net.c:1125](../../net/net.c#L1125)
+`macro` | [net/net.c:1135](../../net/net.c#L1135)
 
 ```c
 #define LNX_SO_KEEPALIVE
@@ -1656,7 +1749,7 @@ void net_init(void)
 
 ### `LNX_SO_LINGER`
 
-`macro` | [net/net.c:1126](../../net/net.c#L1126)
+`macro` | [net/net.c:1136](../../net/net.c#L1136)
 
 ```c
 #define LNX_SO_LINGER
@@ -1668,7 +1761,7 @@ void net_init(void)
 
 ### `LNX_SO_RCVTIMEO`
 
-`macro` | [net/net.c:1127](../../net/net.c#L1127)
+`macro` | [net/net.c:1137](../../net/net.c#L1137)
 
 ```c
 #define LNX_SO_RCVTIMEO
@@ -1680,7 +1773,7 @@ void net_init(void)
 
 ### `LNX_SO_SNDTIMEO`
 
-`macro` | [net/net.c:1128](../../net/net.c#L1128)
+`macro` | [net/net.c:1138](../../net/net.c#L1138)
 
 ```c
 #define LNX_SO_SNDTIMEO
@@ -1692,7 +1785,7 @@ void net_init(void)
 
 ### `LNX_IPPROTO_IP`
 
-`macro` | [net/net.c:1129](../../net/net.c#L1129)
+`macro` | [net/net.c:1139](../../net/net.c#L1139)
 
 ```c
 #define LNX_IPPROTO_IP
@@ -1704,7 +1797,7 @@ void net_init(void)
 
 ### `LNX_IP_TOS`
 
-`macro` | [net/net.c:1130](../../net/net.c#L1130)
+`macro` | [net/net.c:1140](../../net/net.c#L1140)
 
 ```c
 #define LNX_IP_TOS
@@ -1716,7 +1809,7 @@ void net_init(void)
 
 ### `LNX_IP_TTL`
 
-`macro` | [net/net.c:1131](../../net/net.c#L1131)
+`macro` | [net/net.c:1141](../../net/net.c#L1141)
 
 ```c
 #define LNX_IP_TTL
@@ -1728,7 +1821,7 @@ void net_init(void)
 
 ### `LNX_IP_MTU_DISCOVER`
 
-`macro` | [net/net.c:1132](../../net/net.c#L1132)
+`macro` | [net/net.c:1142](../../net/net.c#L1142)
 
 ```c
 #define LNX_IP_MTU_DISCOVER
@@ -1740,7 +1833,7 @@ void net_init(void)
 
 ### `LNX_IP_RECVERR`
 
-`macro` | [net/net.c:1133](../../net/net.c#L1133)
+`macro` | [net/net.c:1143](../../net/net.c#L1143)
 
 ```c
 #define LNX_IP_RECVERR
@@ -1752,7 +1845,7 @@ void net_init(void)
 
 ### `NET_IP_DEFAULT_TTL`
 
-`macro` | [net/net.c:1134](../../net/net.c#L1134)
+`macro` | [net/net.c:1144](../../net/net.c#L1144)
 
 ```c
 #define NET_IP_DEFAULT_TTL
@@ -1764,7 +1857,7 @@ void net_init(void)
 
 ### `LNX_TCP_NODELAY`
 
-`macro` | [net/net.c:1135](../../net/net.c#L1135)
+`macro` | [net/net.c:1145](../../net/net.c#L1145)
 
 ```c
 #define LNX_TCP_NODELAY
@@ -1776,7 +1869,7 @@ void net_init(void)
 
 ### `LNX_TCP_KEEPIDLE`
 
-`macro` | [net/net.c:1136](../../net/net.c#L1136)
+`macro` | [net/net.c:1146](../../net/net.c#L1146)
 
 ```c
 #define LNX_TCP_KEEPIDLE
@@ -1788,7 +1881,7 @@ void net_init(void)
 
 ### `LNX_TCP_KEEPINTVL`
 
-`macro` | [net/net.c:1137](../../net/net.c#L1137)
+`macro` | [net/net.c:1147](../../net/net.c#L1147)
 
 ```c
 #define LNX_TCP_KEEPINTVL
@@ -1800,7 +1893,7 @@ void net_init(void)
 
 ### `LNX_TCP_KEEPCNT`
 
-`macro` | [net/net.c:1138](../../net/net.c#L1138)
+`macro` | [net/net.c:1148](../../net/net.c#L1148)
 
 ```c
 #define LNX_TCP_KEEPCNT
@@ -1812,7 +1905,7 @@ void net_init(void)
 
 ### `LNX_O_RDWR`
 
-`macro` | [net/net.c:1139](../../net/net.c#L1139)
+`macro` | [net/net.c:1149](../../net/net.c#L1149)
 
 ```c
 #define LNX_O_RDWR
@@ -1824,7 +1917,7 @@ void net_init(void)
 
 ### `LNX_O_NONBLOCK`
 
-`macro` | [net/net.c:1140](../../net/net.c#L1140)
+`macro` | [net/net.c:1150](../../net/net.c#L1150)
 
 ```c
 #define LNX_O_NONBLOCK
@@ -1836,7 +1929,7 @@ void net_init(void)
 
 ### `LNX_FD_CLOEXEC`
 
-`macro` | [net/net.c:1141](../../net/net.c#L1141)
+`macro` | [net/net.c:1151](../../net/net.c#L1151)
 
 ```c
 #define LNX_FD_CLOEXEC
@@ -1848,7 +1941,7 @@ void net_init(void)
 
 ### `LNX_F_GETFD`
 
-`macro` | [net/net.c:1142](../../net/net.c#L1142)
+`macro` | [net/net.c:1152](../../net/net.c#L1152)
 
 ```c
 #define LNX_F_GETFD
@@ -1860,7 +1953,7 @@ void net_init(void)
 
 ### `LNX_F_SETFD`
 
-`macro` | [net/net.c:1143](../../net/net.c#L1143)
+`macro` | [net/net.c:1153](../../net/net.c#L1153)
 
 ```c
 #define LNX_F_SETFD
@@ -1872,7 +1965,7 @@ void net_init(void)
 
 ### `LNX_F_GETFL`
 
-`macro` | [net/net.c:1144](../../net/net.c#L1144)
+`macro` | [net/net.c:1154](../../net/net.c#L1154)
 
 ```c
 #define LNX_F_GETFL
@@ -1884,7 +1977,7 @@ void net_init(void)
 
 ### `LNX_F_SETFL`
 
-`macro` | [net/net.c:1145](../../net/net.c#L1145)
+`macro` | [net/net.c:1155](../../net/net.c#L1155)
 
 ```c
 #define LNX_F_SETFL
@@ -1896,7 +1989,7 @@ void net_init(void)
 
 ### `LNX_POLLIN`
 
-`macro` | [net/net.c:1146](../../net/net.c#L1146)
+`macro` | [net/net.c:1156](../../net/net.c#L1156)
 
 ```c
 #define LNX_POLLIN
@@ -1908,7 +2001,7 @@ void net_init(void)
 
 ### `LNX_POLLOUT`
 
-`macro` | [net/net.c:1147](../../net/net.c#L1147)
+`macro` | [net/net.c:1157](../../net/net.c#L1157)
 
 ```c
 #define LNX_POLLOUT
@@ -1920,7 +2013,7 @@ void net_init(void)
 
 ### `LNX_POLLERR`
 
-`macro` | [net/net.c:1148](../../net/net.c#L1148)
+`macro` | [net/net.c:1158](../../net/net.c#L1158)
 
 ```c
 #define LNX_POLLERR
@@ -1932,7 +2025,7 @@ void net_init(void)
 
 ### `LNX_POLLHUP`
 
-`macro` | [net/net.c:1149](../../net/net.c#L1149)
+`macro` | [net/net.c:1159](../../net/net.c#L1159)
 
 ```c
 #define LNX_POLLHUP
@@ -1944,7 +2037,7 @@ void net_init(void)
 
 ### `LNX_POLLNVAL`
 
-`macro` | [net/net.c:1150](../../net/net.c#L1150)
+`macro` | [net/net.c:1160](../../net/net.c#L1160)
 
 ```c
 #define LNX_POLLNVAL
@@ -1956,7 +2049,7 @@ void net_init(void)
 
 ### `LNX_EBADF`
 
-`macro` | [net/net.c:1151](../../net/net.c#L1151)
+`macro` | [net/net.c:1161](../../net/net.c#L1161)
 
 ```c
 #define LNX_EBADF
@@ -1968,7 +2061,7 @@ void net_init(void)
 
 ### `LNX_EMFILE`
 
-`macro` | [net/net.c:1152](../../net/net.c#L1152)
+`macro` | [net/net.c:1162](../../net/net.c#L1162)
 
 ```c
 #define LNX_EMFILE
@@ -1980,7 +2073,7 @@ void net_init(void)
 
 ### `LNX_EAGAIN`
 
-`macro` | [net/net.c:1153](../../net/net.c#L1153)
+`macro` | [net/net.c:1163](../../net/net.c#L1163)
 
 ```c
 #define LNX_EAGAIN
@@ -1992,7 +2085,7 @@ void net_init(void)
 
 ### `LNX_EFAULT`
 
-`macro` | [net/net.c:1154](../../net/net.c#L1154)
+`macro` | [net/net.c:1164](../../net/net.c#L1164)
 
 ```c
 #define LNX_EFAULT
@@ -2004,7 +2097,7 @@ void net_init(void)
 
 ### `LNX_EINVAL`
 
-`macro` | [net/net.c:1155](../../net/net.c#L1155)
+`macro` | [net/net.c:1165](../../net/net.c#L1165)
 
 ```c
 #define LNX_EINVAL
@@ -2016,7 +2109,7 @@ void net_init(void)
 
 ### `LNX_EPIPE`
 
-`macro` | [net/net.c:1156](../../net/net.c#L1156)
+`macro` | [net/net.c:1166](../../net/net.c#L1166)
 
 ```c
 #define LNX_EPIPE
@@ -2028,7 +2121,7 @@ void net_init(void)
 
 ### `LNX_EDESTADDRREQ`
 
-`macro` | [net/net.c:1157](../../net/net.c#L1157)
+`macro` | [net/net.c:1167](../../net/net.c#L1167)
 
 ```c
 #define LNX_EDESTADDRREQ
@@ -2040,7 +2133,7 @@ void net_init(void)
 
 ### `LNX_EMSGSIZE`
 
-`macro` | [net/net.c:1158](../../net/net.c#L1158)
+`macro` | [net/net.c:1168](../../net/net.c#L1168)
 
 ```c
 #define LNX_EMSGSIZE
@@ -2052,7 +2145,7 @@ void net_init(void)
 
 ### `LNX_ENOPROTOOPT`
 
-`macro` | [net/net.c:1159](../../net/net.c#L1159)
+`macro` | [net/net.c:1169](../../net/net.c#L1169)
 
 ```c
 #define LNX_ENOPROTOOPT
@@ -2064,7 +2157,7 @@ void net_init(void)
 
 ### `LNX_EPROTONOSUPPORT`
 
-`macro` | [net/net.c:1160](../../net/net.c#L1160)
+`macro` | [net/net.c:1170](../../net/net.c#L1170)
 
 ```c
 #define LNX_EPROTONOSUPPORT
@@ -2076,7 +2169,7 @@ void net_init(void)
 
 ### `LNX_EOPNOTSUPP`
 
-`macro` | [net/net.c:1161](../../net/net.c#L1161)
+`macro` | [net/net.c:1171](../../net/net.c#L1171)
 
 ```c
 #define LNX_EOPNOTSUPP
@@ -2088,7 +2181,7 @@ void net_init(void)
 
 ### `LNX_EAFNOSUPPORT`
 
-`macro` | [net/net.c:1162](../../net/net.c#L1162)
+`macro` | [net/net.c:1172](../../net/net.c#L1172)
 
 ```c
 #define LNX_EAFNOSUPPORT
@@ -2100,7 +2193,7 @@ void net_init(void)
 
 ### `LNX_EISCONN`
 
-`macro` | [net/net.c:1163](../../net/net.c#L1163)
+`macro` | [net/net.c:1173](../../net/net.c#L1173)
 
 ```c
 #define LNX_EISCONN
@@ -2112,7 +2205,7 @@ void net_init(void)
 
 ### `LNX_ENOTCONN`
 
-`macro` | [net/net.c:1164](../../net/net.c#L1164)
+`macro` | [net/net.c:1174](../../net/net.c#L1174)
 
 ```c
 #define LNX_ENOTCONN
@@ -2124,7 +2217,7 @@ void net_init(void)
 
 ### `LNX_ETIMEDOUT`
 
-`macro` | [net/net.c:1165](../../net/net.c#L1165)
+`macro` | [net/net.c:1175](../../net/net.c#L1175)
 
 ```c
 #define LNX_ETIMEDOUT
@@ -2136,7 +2229,7 @@ void net_init(void)
 
 ### `LNX_ECONNREFUSED`
 
-`macro` | [net/net.c:1166](../../net/net.c#L1166)
+`macro` | [net/net.c:1176](../../net/net.c#L1176)
 
 ```c
 #define LNX_ECONNREFUSED
@@ -2148,7 +2241,7 @@ void net_init(void)
 
 ### `LNX_EALREADY`
 
-`macro` | [net/net.c:1167](../../net/net.c#L1167)
+`macro` | [net/net.c:1177](../../net/net.c#L1177)
 
 ```c
 #define LNX_EALREADY
@@ -2160,7 +2253,7 @@ void net_init(void)
 
 ### `LNX_EINPROGRESS`
 
-`macro` | [net/net.c:1168](../../net/net.c#L1168)
+`macro` | [net/net.c:1178](../../net/net.c#L1178)
 
 ```c
 #define LNX_EINPROGRESS
@@ -2172,7 +2265,7 @@ void net_init(void)
 
 ### `NET_SEND_FLAGS_OK`
 
-`macro` | [net/net.c:1169](../../net/net.c#L1169)
+`macro` | [net/net.c:1179](../../net/net.c#L1179)
 
 ```c
 #define NET_SEND_FLAGS_OK
@@ -2184,7 +2277,7 @@ void net_init(void)
 
 ### `NET_UNIX_FLAGS_OK`
 
-`macro` | [net/net.c:1170](../../net/net.c#L1170)
+`macro` | [net/net.c:1180](../../net/net.c#L1180)
 
 ```c
 #define NET_UNIX_FLAGS_OK
@@ -2196,7 +2289,7 @@ void net_init(void)
 
 ### `NET_RECV_FLAGS_OK`
 
-`macro` | [net/net.c:1171](../../net/net.c#L1171)
+`macro` | [net/net.c:1181](../../net/net.c#L1181)
 
 ```c
 #define NET_RECV_FLAGS_OK
@@ -2208,7 +2301,7 @@ void net_init(void)
 
 ### `LNX_FIONREAD`
 
-`macro` | [net/net.c:1753](../../net/net.c#L1753)
+`macro` | [net/net.c:1901](../../net/net.c#L1901)
 
 ```c
 #define LNX_FIONREAD
@@ -2220,7 +2313,7 @@ void net_init(void)
 
 ### `LNX_FIONBIO`
 
-`macro` | [net/net.c:1754](../../net/net.c#L1754)
+`macro` | [net/net.c:1902](../../net/net.c#L1902)
 
 ```c
 #define LNX_FIONBIO
@@ -2232,7 +2325,7 @@ void net_init(void)
 
 ### `LNX_FIONCLEX`
 
-`macro` | [net/net.c:1755](../../net/net.c#L1755)
+`macro` | [net/net.c:1903](../../net/net.c#L1903)
 
 ```c
 #define LNX_FIONCLEX
@@ -2244,7 +2337,7 @@ void net_init(void)
 
 ### `LNX_FIOCLEX`
 
-`macro` | [net/net.c:1756](../../net/net.c#L1756)
+`macro` | [net/net.c:1904](../../net/net.c#L1904)
 
 ```c
 #define LNX_FIOCLEX
@@ -2256,7 +2349,7 @@ void net_init(void)
 
 ### `LNX_ENOTTY`
 
-`macro` | [net/net.c:1757](../../net/net.c#L1757)
+`macro` | [net/net.c:1905](../../net/net.c#L1905)
 
 ```c
 #define LNX_ENOTTY

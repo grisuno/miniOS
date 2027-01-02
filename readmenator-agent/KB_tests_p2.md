@@ -16,7 +16,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `t_policy` (function, line 176) `static void t_policy(void)`
   - `main` (function, line 191) `int main(void)`
   - `CHECK` (macro, line 16) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/minios_png.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/minios_png.h`
 
 ## tests/test_mip.py
 - Doc: host test for the frozen MicroPython installer (make test-mip).
@@ -75,7 +75,7 @@ Previous: [KB_tests.md](KB_tests.md)
 - Symbols:
   - `main` (function, line 24) `int main(void)`
   - `CHECK` (macro, line 17) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `headers/drivers/modifiers.h`
+- Depends on: `arch/common/libc/stdio.h`, `headers/drivers/modifiers.h`
 
 ## tests/test_notify.c
 - Layer: testing
@@ -84,7 +84,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `probe_handler` (function, line 16) `static void probe_handler(const wm_notify_event_t *e)`
   - `main` (function, line 22) `int main(void)`
   - `CHECK` (macro, line 9) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `headers/wm_notify.h`
+- Depends on: `arch/common/libc/stdio.h`, `headers/wm_notify.h`
 
 ## tests/test_paint.c
 - Doc: Docstring: host test for the paint canvas/PNG contract (make test-paint).
@@ -116,7 +116,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `T_H` (macro, line 24) `#define T_H`
   - `T_N` (macro, line 25) `#define T_N`
   - `T_PATH_MAX` (macro, line 26) `#define T_PATH_MAX`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`
 
 ## tests/test_panic.c
 - Doc: Docstring: Host test for headers/panic.h (make test-panic).
@@ -128,7 +128,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `deny_valid` (function, line 35) `static int deny_valid(unsigned long addr)`
   - `main` (function, line 39) `int main(void)`
   - `CHECK` (macro, line 16) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `headers/panic.h`
+- Depends on: `arch/common/libc/stdio.h`, `headers/panic.h`
 
 ## tests/test_pcache.c
 - Doc: Docstring: host test for the page cache store (make test-pcache).
@@ -140,7 +140,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `kprintf` (function, line 27) `int kprintf(const char *fmt, ...)`
   - `main` (function, line 43) `int main(void)`
   - `CHECK` (macro, line 36) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `fs/pcache.c`, `headers/pcache.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `fs/pcache.c`, `headers/pcache.h`
 
 ## tests/test_pci.c
 - Doc: Docstring: Host test for headers/drivers/pci.h (make test-pci).
@@ -155,7 +155,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `CHECK` (macro, line 26) `#define CHECK(cond, msg)`
   - `FAKE_BUSES` (macro, line 33) `#define FAKE_BUSES`
   - `FAKE_REGS` (macro, line 34) `#define FAKE_REGS`
-- Depends on: `arch/arm64/libc/stdio.h`, `headers/drivers/pci.h`
+- Depends on: `arch/common/libc/stdio.h`, `headers/drivers/pci.h`
 
 ## tests/test_pcm.c
 - Doc: Host-side unit test for the PCM ring buffer (headers/pcm_ring.h).
@@ -171,7 +171,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `t_model` (function, line 109) `static void t_model(void)`
   - `main` (function, line 144) `int main(void)`
   - `CHECK` (macro, line 21) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `headers/pcm_ring.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `headers/pcm_ring.h`
 
 ## tests/test_percpu_rq.c
 - Doc: Docstring: Host test for kernel/percpu_rq.c (make test-percpu-rq).
@@ -180,7 +180,7 @@ Previous: [KB_tests.md](KB_tests.md)
 - Symbols:
   - `main` (function, line 24) `int main(void)`
   - `CHECK` (macro, line 17) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `headers/percpu_rq.h`
+- Depends on: `arch/common/libc/stdio.h`, `headers/percpu_rq.h`
 
 ## tests/test_perm.c
 - Doc: Docstring: Host test for kernel/perm.c (make test-perm).
@@ -198,7 +198,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `OWNER` (macro, line 23) `#define OWNER`
   - `GROUP` (macro, line 24) `#define GROUP`
   - `OTHER` (macro, line 25) `#define OTHER`
-- Depends on: `arch/arm64/libc/stdio.h`, `headers/perm.h`
+- Depends on: `arch/common/libc/stdio.h`, `headers/perm.h`
 
 ## tests/test_pipe.c
 - Doc: Docstring: Host test for headers/pipe.h (make test-pipe).
@@ -207,7 +207,7 @@ Previous: [KB_tests.md](KB_tests.md)
 - Symbols:
   - `main` (function, line 23) `int main(void)`
   - `CHECK` (macro, line 16) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `headers/pipe.h`
+- Depends on: `arch/common/libc/stdio.h`, `headers/pipe.h`
 
 ## tests/test_ps2_keymap.c
 - Doc: test_ps2_keymap - host suite for the PS/2 set 1 to keysym translator.
@@ -229,7 +229,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `test_prefix_sequences` (function, line 263) `static void test_prefix_sequences(void)`
   - `test_fail_closed` (function, line 280) `static void test_fail_closed(void)`
   - `main` (function, line 293) `int main(void)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/freedomui/ps2_keymap.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `progs/freedomui/ps2_keymap.h`
 
 ## tests/test_randmix.c
 - Doc: host test for the getrandom mixer in randmix.h
@@ -239,7 +239,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `popcount64` (function, line 18) `static int popcount64(unsigned long x)`
   - `main` (function, line 24) `int main(void)`
   - `CHECK` (macro, line 16) `#define CHECK(c, m)`
-- Depends on: `arch/arm64/libc/stdio.h`, `headers/randmix.h`
+- Depends on: `arch/common/libc/stdio.h`, `headers/randmix.h`
 
 ## tests/test_rcu.c
 - Doc: Docstring: Host test for kernel/rcu.c (make test-rcu).
@@ -250,7 +250,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `test_cb` (function, line 23) `static void test_cb(void *arg)`
   - `main` (function, line 37) `int main(void)`
   - `CHECK` (macro, line 30) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `headers/rcu.h`
+- Depends on: `arch/common/libc/stdio.h`, `headers/rcu.h`
 
 ## tests/test_rtc.c
 - Doc: host test for the pure date math in drivers/rtc.c
@@ -259,7 +259,7 @@ Previous: [KB_tests.md](KB_tests.md)
 - Symbols:
   - `main` (function, line 18) `int main(void)`
   - `CHECK` (macro, line 16) `#define CHECK(c, m)`
-- Depends on: `arch/arm64/libc/stdio.h`, `headers/rtc.h`
+- Depends on: `arch/common/libc/stdio.h`, `headers/rtc.h`
 
 ## tests/test_sanitize.c
 - Doc: Docstring: Host test for sanitize.h (make test-sanitize).
@@ -275,7 +275,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `main` (function, line 67) `int main(void)`
   - `EFAULT` (macro, line 13) `#define EFAULT`
   - `CHECK` (macro, line 41) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/sanitize.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `headers/sanitize.h`
 
 ## tests/test_seccomp_bpf.c
 - Doc: Docstring: Host test for kernel/seccomp_bpf.c (make test-seccomp-bpf).
@@ -299,7 +299,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `NR_MPROTECT` (macro, line 28) `#define NR_MPROTECT`
   - `PROT_EXEC` (macro, line 29) `#define PROT_EXEC`
   - `ARGS2_OFF` (macro, line 30) `#define ARGS2_OFF`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/seccomp_bpf.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `headers/seccomp_bpf.h`
 
 ## tests/test_select_map.c
 - Doc: Docstring: Host test for headers/select_map.h (make test-select-map).
@@ -315,7 +315,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `test_badfd` (function, line 160) `static void test_badfd(void)`
   - `main` (function, line 169) `int main(void)`
   - `CHECK` (macro, line 18) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/select_map.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `headers/select_map.h`
 
 ## tests/test_settings.c
 - Doc: Docstring: test_settings.c -- host proof of the settings rules.
@@ -324,7 +324,7 @@ Previous: [KB_tests.md](KB_tests.md)
 - Symbols:
   - `main` (function, line 9) `int main(void)`
   - `CHECK` (macro, line 7) `#define CHECK(c, m)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/settings_model.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `headers/settings_model.h`
 
 ## tests/test_sign.c
 - Doc: Docstring: Host test for kernel/ed25519.c plus headers/sign.h.
@@ -335,7 +335,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `unhex` (function, line 33) `static void unhex(unsigned char *out, const char *in, unsigned n)`
   - `main` (function, line 51) `int main(void)`
   - `CHECK` (macro, line 20) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/sign.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `headers/sign.h`
 
 ## tests/test_signal.c
 - Doc: Docstring: Host test for the signal ABI and pure helpers
@@ -344,7 +344,7 @@ Previous: [KB_tests.md](KB_tests.md)
 - Symbols:
   - `main` (function, line 48) `int main(void)`
   - `CHECK` (macro, line 17) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `headers/ksignal.h`
+- Depends on: `arch/common/libc/stdio.h`, `headers/ksignal.h`
 
 ## tests/test_startmenu.c
 - Doc: Docstring: test_startmenu.c -- host proof of the start menu's decisions and of the interface...
@@ -358,7 +358,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `test_font` (function, line 88) `static void test_font(const char *path)`
   - `main` (function, line 112) `int main(int argc, char **argv)`
   - `CHECK` (macro, line 9) `#define CHECK(c, m)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/startmenu_model.h`, `headers/ui_font.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `headers/startmenu_model.h`, `headers/ui_font.h`
 
 ## tests/test_sync.c
 - Doc: Host-side unit test for the blocking sync primitives (kernel/sync.c).
@@ -371,7 +371,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `fresh_all` (function, line 52) `static void fresh_all(void)`
   - `main` (function, line 63) `int main(void)`
   - `CHECK` (macro, line 37) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `headers/sync.h`
+- Depends on: `arch/common/libc/stdio.h`, `headers/sync.h`
 
 ## tests/test_theme.c
 - Doc: Docstring: host test for the shared Nuklear theme contract.
@@ -386,7 +386,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `main` (function, line 107) `int main(void)`
   - `CHECK` (macro, line 16) `#define CHECK(cond, msg)`
   - `X` (macro, line 29) `#define X(k, i)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/nuklear/nuklear_theme.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `progs/nuklear/nuklear_theme.h`
 
 ## tests/test_tick.c
 - Doc: Docstring: Host test for kernel/tick.c (make test-tick).
@@ -399,7 +399,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `dummy` (function, line 47) `static void dummy(void *ctx)`
   - `main` (function, line 52) `int main(void)`
   - `CHECK` (macro, line 17) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `headers/tick.h`
+- Depends on: `arch/common/libc/stdio.h`, `headers/tick.h`
 
 ## tests/test_tty.c
 - Layer: testing
@@ -411,7 +411,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `check_ready` (function, line 41) `static void check_ready(tty_t *t, const char *want, const char *what)`
   - `feed_str` (function, line 49) `static void feed_str(tty_t *t, const char *s)`
   - `main` (function, line 53) `int main(void)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/tty.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `headers/tty.h`
 
 ## tests/test_usbblk.c
 - Doc: Docstring: Host test for the USB mass-storage driver (make test-usbblk).
@@ -422,7 +422,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `device_find` (function, line 26) `device_t *device_find(const char *name)`
   - `main` (function, line 43) `int main(void)`
   - `CHECK` (macro, line 36) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `drivers/usbblk.c`, `drivers/xhci.c`, `headers/driver.h`, `headers/drivers/usbblk.h`
+- Depends on: `arch/common/libc/stdio.h`, `drivers/usbblk.c`, `drivers/xhci.c`, `headers/driver.h`, `headers/drivers/usbblk.h`
 
 ## tests/test_usbhid.c
 - Doc: Docstring: Host test for the USB HID driver (make test-usbhid).
@@ -435,7 +435,7 @@ Previous: [KB_tests.md](KB_tests.md)
                      ...`
   - `main` (function, line 59) `int main(void)`
   - `CHECK` (macro, line 41) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `drivers/usbhid.c`, `drivers/xhci.c`, `headers/drivers/usbhid.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `drivers/usbhid.c`, `drivers/xhci.c`, `headers/drivers/usbhid.h`
 
 ## tests/test_utf8.c
 - Doc: Docstring: Host test for headers/utf8.h (make test-utf8).
@@ -445,7 +445,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `dec` (function, line 24) `static int dec(const unsigned char *s, int len, unsigned long *cp)`
   - `main` (function, line 29) `int main(void)`
   - `CHECK` (macro, line 17) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `progs/utf8.h`
+- Depends on: `arch/common/libc/stdio.h`, `progs/utf8.h`
 
 ## tests/test_vedit_build.c
 - Doc: Docstring: Host test for the vedit IDE build contract (make test-vedit).
@@ -469,7 +469,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `t_parse_key` (function, line 312) `static int t_parse_key(const char *s)`
   - `main` (function, line 345) `int main(void)`
   - `CHECK` (macro, line 33) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`
 
 ## tests/test_vma.c
 - Doc: Host-side unit test for the VMA red-black tree (vma.c).
@@ -486,7 +486,7 @@ Previous: [KB_tests.md](KB_tests.md)
   - `test_node_recycling` (function, line 201) `static void test_node_recycling(void)`
   - `main` (function, line 231) `int main(void)`
   - `CHECK` (macro, line 20) `#define CHECK(cond, msg)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `headers/vma.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `headers/vma.h`
 
 
 Next: [KB_tests_p3.md](KB_tests_p3.md)

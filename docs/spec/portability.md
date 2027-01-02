@@ -109,6 +109,15 @@ arm64 `busybox-static` runs unmodified, including `wget`, `awk` and `ls`.
   accept4, ppoll, epoll, getrusage, sysinfo, waitid, pidfd, sigaltstack,
   chdir, restart_syscall) is wired on the asm-generic numbers; signals
   beyond ending a program remain a documented port limit.
+- The port `waitid` matches x86-64 validation (`P_ALL/P_PID/P_PGID/
+  P_PIDFD`, WEXITED/WSTOPPED/WCONTINUED/WNOHANG/WNOWAIT, error rules),
+  honors `WNOWAIT` as a peek and fills `si_uid`; because the ports have
+  no stopped state, WSTOPPED/WCONTINUED report no events. Port
+  `getrusage` converts the scheduler's 100 Hz ticks for both self and
+  children; `statx` clears the time bits when the backing store has no
+  timestamps; `utimensat` on a ramdisk file returns `-EOPNOTSUPP` and a
+  failing `minifs_set_times` returns `-EIO`; `copy_file_range` pins both
+  descriptions and rejects overlapping same-file ranges with `-EINVAL`.
 
 ### Several programs at once
 `task.c` gives the programs turns on the one processor. `run x &`, `mrun`,

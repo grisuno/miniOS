@@ -82,7 +82,7 @@ void mm_setup_protections(void)
 
 ========== Page table helpers (kernel/mm/paging.c) ==========
 
-> **Inherited:** Documentation from [`mm_setup_protections`](#mm_setup_protections) (headers/kernel.h:685).
+> **Inherited:** Documentation from [`mm_setup_protections`](#mm_setup_protections) (headers/kernel.h:702).
 
 *Calls:* [`arch_tlb_flush_all`](headers.arch.x86.mmu_ops.h.md#arch_tlb_flush_all), [`rdmsr`](headers.arch.x86.msr.h.md#rdmsr), [`wrmsr`](headers.arch.x86.msr.h.md#wrmsr), [`fb_user_bytes`](headers.vga_fb.h.md#fb_user_bytes), [`vga_fb_clamp_mode`](headers.vga_fb.h.md#vga_fb_clamp_mode)
 
@@ -234,7 +234,7 @@ uint64_t pt_clone_user(uint64_t parent_cr3)
 
 **Returns:** `uint64_t`
 
-> **Inherited:** Documentation from [`pt_clone_user`](#pt_clone_user) (headers/sched.h:524).
+> **Inherited:** Documentation from [`pt_clone_user`](#pt_clone_user) (headers/sched.h:574).
 
 *Calls:* [`fb_user_bytes`](headers.vga_fb.h.md#fb_user_bytes), [`pt_page_alloc`](#pt_page_alloc), [`pt_page_free`](#pt_page_free)
 

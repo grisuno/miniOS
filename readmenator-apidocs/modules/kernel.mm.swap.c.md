@@ -69,7 +69,7 @@ int swap_out(unsigned long window_sz)
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`swap_out`](#swap_out) (headers/kernel.h:692).
+> **Inherited:** Documentation from [`swap_out`](#swap_out) (headers/kernel.h:709).
 
 *Calls:* [`block_write_sectors`](headers.block.h.md#block_write_sectors), [`LZ4_compress_default`](headers.lz4_kernel.h.md#lz4_compress_default)
 

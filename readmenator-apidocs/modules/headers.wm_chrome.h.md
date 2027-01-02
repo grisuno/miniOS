@@ -1,14 +1,14 @@
 # `headers/wm_chrome.h`
 
-> Source: [headers/wm_chrome.h:1](../../headers/wm_chrome.h#L1) | language `h` | coverage 93.3% | [API index](../index.md)
+> Source: [headers/wm_chrome.h:1](../../headers/wm_chrome.h#L1) | language `h` | coverage 89.5% | [API index](../index.md)
 
 Docstring: Window chrome pixel math for the MiniOS desktop.
 
 ## Contents
 
 - **Structs:** [`wm_chrome_config_t`](#wm_chrome_config_t)
-- **Functions:** [`wm_chrome_isqrt`](#wm_chrome_isqrt), [`wm_chrome_clamp`](#wm_chrome_clamp), [`wm_chrome_blend_channel`](#wm_chrome_blend_channel), [`wm_chrome_blend`](#wm_chrome_blend), [`wm_chrome_shift`](#wm_chrome_shift), [`wm_chrome_gradient`](#wm_chrome_gradient), [`by`](#by), [`wm_chrome_shadow_alpha`](#wm_chrome_shadow_alpha), [`wm_chrome_corner_coverage`](#wm_chrome_corner_coverage), [`wm_chrome_disc_coverage`](#wm_chrome_disc_coverage)
-- **Macros:** [`WM_CHROME_ALPHA_OPAQUE`](#wm_chrome_alpha_opaque), [`WM_CHROME_CONFIG_DEFAULT`](#wm_chrome_config_default), [`WM_CHROME_RADIUS_MAX`](#wm_chrome_radius_max)
+- **Functions:** [`wm_chrome_isqrt`](#wm_chrome_isqrt), [`wm_chrome_clamp`](#wm_chrome_clamp), [`wm_chrome_blend_channel`](#wm_chrome_blend_channel), [`wm_chrome_blend_pair`](#wm_chrome_blend_pair), [`wm_chrome_blend`](#wm_chrome_blend), [`wm_chrome_shift`](#wm_chrome_shift), [`wm_chrome_gradient`](#wm_chrome_gradient), [`by`](#by), [`wm_chrome_shadow_alpha`](#wm_chrome_shadow_alpha), [`wm_chrome_corner_coverage`](#wm_chrome_corner_coverage), [`wm_chrome_disc_coverage`](#wm_chrome_disc_coverage)
+- **Macros:** [`WM_CHROME_ALPHA_OPAQUE`](#wm_chrome_alpha_opaque), [`WM_CHROME_CONFIG_DEFAULT`](#wm_chrome_config_default), [`WM_CHROME_RADIUS_MAX`](#wm_chrome_radius_max), [`WM_CHROME_PAIR_MASK`](#wm_chrome_pair_mask), [`WM_CHROME_PAIR_HALF`](#wm_chrome_pair_half), [`WM_CHROME_PAIR_ONE`](#wm_chrome_pair_one)
 
 ## Call Graph
 
@@ -19,6 +19,7 @@ flowchart LR
     n_headers_wm_chrome_h__wm_chrome_blend_channel(["wm_chrome_blend_channel"])
     n_headers_wm_chrome_h__wm_chrome_clamp(["wm_chrome_clamp"])
     n_headers_wm_chrome_h__wm_chrome_blend(["wm_chrome_blend"])
+    n_headers_wm_chrome_h__wm_chrome_blend_pair(["wm_chrome_blend_pair"])
     n_headers_wm_chrome_h__wm_chrome_shift(["wm_chrome_shift"])
     n_headers_wm_chrome_h__wm_chrome_gradient(["wm_chrome_gradient"])
     n_headers_wm_chrome_h__wm_chrome_shadow_alpha(["wm_chrome_shadow_alpha"])
@@ -26,7 +27,8 @@ flowchart LR
     n_headers_wm_chrome_h__wm_chrome_corner_coverage(["wm_chrome_corner_coverage"])
     n_headers_wm_chrome_h__wm_chrome_disc_coverage(["wm_chrome_disc_coverage"])
     n_headers_wm_chrome_h__wm_chrome_blend_channel --> n_headers_wm_chrome_h__wm_chrome_clamp
-    n_headers_wm_chrome_h__wm_chrome_blend --> n_headers_wm_chrome_h__wm_chrome_blend_channel
+    n_headers_wm_chrome_h__wm_chrome_blend --> n_headers_wm_chrome_h__wm_chrome_blend_pair
+    n_headers_wm_chrome_h__wm_chrome_blend --> n_headers_wm_chrome_h__wm_chrome_clamp
     n_headers_wm_chrome_h__wm_chrome_shift --> n_headers_wm_chrome_h__wm_chrome_clamp
     n_headers_wm_chrome_h__wm_chrome_gradient --> n_headers_wm_chrome_h__wm_chrome_shift
     n_headers_wm_chrome_h__wm_chrome_shadow_alpha --> n_headers_wm_chrome_h__wm_chrome_clamp
@@ -97,7 +99,7 @@ Docstring: Clamp a channel to 0..255.
 
 **Returns:** `int`
 
-*Called by:* [`wm_chrome_blend_channel`](#wm_chrome_blend_channel), [`wm_chrome_shadow_alpha`](#wm_chrome_shadow_alpha), [`wm_chrome_shift`](#wm_chrome_shift)
+*Called by:* [`wm_chrome_blend`](#wm_chrome_blend), [`wm_chrome_blend_channel`](#wm_chrome_blend_channel), [`wm_chrome_shadow_alpha`](#wm_chrome_shadow_alpha), [`wm_chrome_shift`](#wm_chrome_shift)
 
 ---
 
@@ -125,6 +127,32 @@ Docstring: Blend one channel: src over dst at alpha/255, rounded.
 
 *Calls:* [`wm_chrome_clamp`](#wm_chrome_clamp)
 
+---
+
+<a id="wm_chrome_blend_pair"></a>
+
+### `wm_chrome_blend_pair`
+
+`function` `inline` `static` | [headers/wm_chrome.h:84](../../headers/wm_chrome.h#L84)
+
+```c
+static inline unsigned long wm_chrome_blend_pair(unsigned long dst, unsigned long src, unsigned long a)
+```
+
+Docstring: Blend two channels at once, a in 0..255.
+
+Each sum t is at most 255 * 255 + 127, where (t + 1 + t / 256) / 256 equals t / 255 exactly and stays inside its 16 bits, so the result is wm_chrome_blend_channel's.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `dst` | `unsigned long` |  |  |
+| `src` | `unsigned long` |  |  |
+| `a` | `unsigned long` |  |  |
+
+**Returns:** `unsigned long`
+
 *Called by:* [`wm_chrome_blend`](#wm_chrome_blend)
 
 ---
@@ -133,7 +161,7 @@ Docstring: Blend one channel: src over dst at alpha/255, rounded.
 
 ### `wm_chrome_blend`
 
-`function` `inline` `static` | [headers/wm_chrome.h:76](../../headers/wm_chrome.h#L76)
+`function` `inline` `static` | [headers/wm_chrome.h:92](../../headers/wm_chrome.h#L92)
 
 ```c
 static inline unsigned long wm_chrome_blend(unsigned long dst, unsigned long src, int alpha)
@@ -151,7 +179,7 @@ Docstring: Blend a packed src pixel over a packed dst pixel.
 
 **Returns:** `unsigned long`
 
-*Calls:* [`wm_chrome_blend_channel`](#wm_chrome_blend_channel)
+*Calls:* [`wm_chrome_blend_pair`](#wm_chrome_blend_pair), [`wm_chrome_clamp`](#wm_chrome_clamp)
 
 ---
 
@@ -159,7 +187,7 @@ Docstring: Blend a packed src pixel over a packed dst pixel.
 
 ### `wm_chrome_shift`
 
-`function` `inline` `static` | [headers/wm_chrome.h:85](../../headers/wm_chrome.h#L85)
+`function` `inline` `static` | [headers/wm_chrome.h:99](../../headers/wm_chrome.h#L99)
 
 ```c
 static inline unsigned long wm_chrome_shift(unsigned long px, int delta)
@@ -186,7 +214,7 @@ Docstring: Add a signed delta to every channel of a packed pixel.
 
 ### `wm_chrome_gradient`
 
-`function` `inline` `static` | [headers/wm_chrome.h:95](../../headers/wm_chrome.h#L95)
+`function` `inline` `static` | [headers/wm_chrome.h:109](../../headers/wm_chrome.h#L109)
 
 ```c
 static inline unsigned long wm_chrome_gradient(unsigned long base, int row, int span, const wm_chrome_config_t *cfg)
@@ -213,7 +241,7 @@ Docstring: Vertical gradient row: lighter by lift at row 0, darker by sink at th
 
 ### `by`
 
-`function` | [headers/wm_chrome.h:107](../../headers/wm_chrome.h#L107)
+`function` | [headers/wm_chrome.h:121](../../headers/wm_chrome.h#L121)
 
 ```c
 * The shadow is the window rect shifted by (dx,dy);
@@ -227,7 +255,7 @@ Docstring: Vertical gradient row: lighter by lift at row 0, darker by sink at th
 
 ### `wm_chrome_shadow_alpha`
 
-`function` `inline` `static` | [headers/wm_chrome.h:110](../../headers/wm_chrome.h#L110)
+`function` `inline` `static` | [headers/wm_chrome.h:124](../../headers/wm_chrome.h#L124)
 
 ```c
 static inline int wm_chrome_shadow_alpha(const wm_chrome_config_t *cfg, int px, int py, int rx, int ry, int rw, int rh)
@@ -259,7 +287,7 @@ The shadow is the window rect shifted by (dx,dy); inside it the alpha is the max
 
 ### `wm_chrome_corner_coverage`
 
-`function` `inline` `static` | [headers/wm_chrome.h:141](../../headers/wm_chrome.h#L141)
+`function` `inline` `static` | [headers/wm_chrome.h:155](../../headers/wm_chrome.h#L155)
 
 ```c
 static inline int wm_chrome_corner_coverage(int radius, int x, int y)
@@ -289,7 +317,7 @@ Docstring: Coverage 0..255 of pixel (x,y) inside a rounded corner of the given r
 
 ### `wm_chrome_disc_coverage`
 
-`function` `inline` `static` | [headers/wm_chrome.h:162](../../headers/wm_chrome.h#L162)
+`function` `inline` `static` | [headers/wm_chrome.h:176](../../headers/wm_chrome.h#L176)
 
 ```c
 static inline int wm_chrome_disc_coverage(int radius, int x, int y)
@@ -354,5 +382,45 @@ Docstring: Default chrome: 8 px soft shadow offset 2/4 px at 110/255, 4 px corne
 ```
 
 Docstring: Largest corner radius the caller's scratch buffers carry.
+
+---
+
+<a id="wm_chrome_pair_mask"></a>
+
+### `WM_CHROME_PAIR_MASK`
+
+`macro` | [headers/wm_chrome.h:76](../../headers/wm_chrome.h#L76)
+
+```c
+#define WM_CHROME_PAIR_MASK
+```
+
+Docstring: Two channels of a packed pixel, 16 bits apart.
+
+---
+
+<a id="wm_chrome_pair_half"></a>
+
+### `WM_CHROME_PAIR_HALF`
+
+`macro` | [headers/wm_chrome.h:78](../../headers/wm_chrome.h#L78)
+
+```c
+#define WM_CHROME_PAIR_HALF
+```
+
+Docstring: Half of 255 and one, in both channels of a pair.
+
+---
+
+<a id="wm_chrome_pair_one"></a>
+
+### `WM_CHROME_PAIR_ONE`
+
+`macro` | [headers/wm_chrome.h:79](../../headers/wm_chrome.h#L79)
+
+```c
+#define WM_CHROME_PAIR_ONE
+```
 
 ---

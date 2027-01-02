@@ -1,5 +1,258 @@
-# Subsystem: src (page 2 of 4)
+# Subsystem: src (page 2 of 5)
 Previous: [KB_src.md](KB_src.md)
+
+## progs/src/freedom.c
+- Doc: freedom - a headless text browser for MiniOS.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `tls_close` (function, line 62) `static int tls_close(int fd)`
+  - `atoi` (function, line 155) `static int atoi(char *s)`
+  - `append` (function, line 170) `static int append(char *dst, int pos, char *src, int cap)`
+  - `ci_lower` (function, line 180) `static int ci_lower(int c)`
+  - `ci_starts` (function, line 186) `static int ci_starts(char *s, char *pre)`
+  - `ci_eq` (function, line 197) `static int ci_eq(char *a, char *b)`
+  - `ci_index` (function, line 207) `static int ci_index(char *s, char *needle)`
+  - `looks_like_url` (function, line 216) `static int looks_like_url(char *s)`
+  - `has_scheme` (function, line 230) `static int has_scheme(char *s)`
+  - `make_search` (function, line 246) `static void make_search(char *out, char *query, int cap)`
+  - `split_url` (function, line 270) `static int split_url(char *url)`
+  - `resolve_redirect` (function, line 317) `static int resolve_redirect(void)`
+  - `put_ws` (function, line 370) `static void put_ws(void)`
+  - `put_utf` (function, line 381) `static void put_utf(int c)`
+  - `put_text` (function, line 431) `static void put_text(int c)`
+  - `css_append` (function, line 487) `static void css_append(char *s, int n)`
+  - `css_line` (function, line 493) `static void css_line(char *s)`
+  - `dom_append` (function, line 498) `static void dom_append(char *s, int n)`
+  - `dom_space` (function, line 504) `static void dom_space(void)`
+  - `dom_nl` (function, line 508) `static void dom_nl(void)`
+  - `record_attr` (function, line 513) `static void record_attr(void)`
+  - `is_void_tag` (function, line 538) `static int is_void_tag(void)`
+  - `classify_tag` (function, line 550) `static void classify_tag(void)`
+  - `body_byte` (function, line 635) `static void body_byte(int c)`
+  - `head_line` (function, line 800) `static void head_line(char *line)`
+  - `parse_head` (function, line 825) `static void parse_head(void)`
+  - `recv_body` (function, line 847) `static int recv_body(int fd, char *buf, int len)`
+  - `send_all` (function, line 853) `static int send_all(int fd, char *buf, int len)`
+  - `fetch` (function, line 864) `static int fetch(char *host, char *path, int port)`
+  - `fetch_css` (function, line 1035) `static void fetch_css(char *host, char *path)`
+  - `print_css_dump` (function, line 1117) `static void print_css_dump(void)`
+  - `print_dom_dump` (function, line 1126) `static void print_dom_dump(void)`
+  - `main` (function, line 1133) `int main(int argc, char **argv)`
+  - `curlfree` (function, line 4) `* spirit of curlfree (http.c + htmlfilter.c): a bounded header phase, * Content-Length or EOF body reading...`
+  - `net_dns_resolve` (function, line 45) `int net_dns_resolve(const char *host);`
+  - `tls_handshake` (function, line 46) `int tls_handshake(int fd, char *host);`
+  - `tls_send` (function, line 47) `int tls_send(int fd, char *buf, int len);`
+  - `tls_recv` (function, line 48) `int tls_recv(int fd, char *buf, int len);`
+  - `socket` (function, line 56) `int socket(int domain, int type, int proto);`
+  - `connect` (function, line 57) `int connect(int fd, void *addr, int addrlen);`
+  - `sendto` (function, line 58) `int sendto(int fd, char *buf, int len, int flags, void *to, int tolen);`
+  - `recvfrom` (function, line 59) `int recvfrom(int fd, char *buf, int len, int flags, void *from, int *fromlen);`
+  - `close` (function, line 60) `int close(int fd);`
+  - `printf` (function, line 67) `int printf(char *fmt, ...);`
+  - `puts` (function, line 68) `int puts(char *s);`
+  - `strlen` (function, line 69) `int strlen(char *s);`
+  - `strchr` (function, line 70) `char *strchr(char *s, int c);`
+  - `strcmp` (function, line 71) `int strcmp(char *a, char *b);`
+  - `strncmp` (function, line 72) `int strncmp(char *a, char *b, int n);`
+  - `memcpy` (function, line 73) `int memcpy(char *dst, char *src, int n);`
+  - `memset` (function, line 74) `int memset(char *dst, int c, int n);`
+  - `putchar` (function, line 75) `int putchar(int c);`
+  - `FREEDOM_HOPS_MAX` (macro, line 78) `#define FREEDOM_HOPS_MAX`
+  - `FREEDOM_HDR_MAX` (macro, line 79) `#define FREEDOM_HDR_MAX`
+  - `FREEDOM_BUF` (macro, line 80) `#define FREEDOM_BUF`
+  - `FREEDOM_CHUNK_MAX` (macro, line 81) `#define FREEDOM_CHUNK_MAX`
+  - `FREEDOM_CSS_MAX` (macro, line 82) `#define FREEDOM_CSS_MAX`
+  - `FREEDOM_CSS_BUF` (macro, line 83) `#define FREEDOM_CSS_BUF`
+  - `FREEDOM_DOM_BUF` (macro, line 84) `#define FREEDOM_DOM_BUF`
+  - `FREEDOM_ATTR_MAX` (macro, line 85) `#define FREEDOM_ATTR_MAX`
+  - `FREEDOM_LINE_MAX` (macro, line 86) `#define FREEDOM_LINE_MAX`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `progs/bsdsec.h`
+
+## progs/src/freedom_wl.c
+- Doc: freedom_wl - Wayland to MiniOS intermediate layer for FreeDom.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `FreedomWlConfig` (struct, line 78)
+  - `present_buf` (type_alias, line 78) `typedef struct FreedomWlConfig { long present_buf;`
+  - `freedom_wl_surface_id` (function, line 116) `static long freedom_wl_surface_id(void)`
+  - `freedom_wl_surface_attach` (function, line 131) `static long freedom_wl_surface_attach(FreedomWlConfig *c)`
+  - `freedom_wl_default` (function, line 160) `static FreedomWlConfig freedom_wl_default(void)`
+  - `freedom_wl_clip_rect` (function, line 198) `static long freedom_wl_clip_rect(FreedomWlConfig *c, long *x, long *y, long *w, long *h)`
+  - `freedom_wl_frame_bytes` (function, line 229) `static long freedom_wl_frame_bytes(FreedomWlConfig *c, long w, long h)`
+  - `freedom_wl_keysym` (function, line 248) `static long freedom_wl_keysym(FreedomWlConfig *c, long sc)`
+  - `freedom_wl_sanitize_utf8` (function, line 288) `static long freedom_wl_sanitize_utf8(char *s, long cap)`
+  - `freedom_wl_title_ok` (function, line 361) `static long freedom_wl_title_ok(FreedomWlConfig *c, char *t, long n)`
+  - `wl_copy` (function, line 372) `static long wl_copy(char *dst, char *src, long cap)`
+  - `wl_strlen` (function, line 390) `static long wl_strlen(char *s, long cap)`
+  - `wl_append` (function, line 406) `static long wl_append(char *dst, long pos, char *src, long cap)`
+  - `wl_ci_lower` (function, line 429) `static long wl_ci_lower(long ch)`
+  - `wl_ci_starts` (function, line 437) `static long wl_ci_starts(char *s, char *pre)`
+  - `wl_ci_contains` (function, line 455) `static long wl_ci_contains(char *s, char *needle)`
+  - `wl_has_scheme` (function, line 469) `static long wl_has_scheme(char *s)`
+  - `wl_looks_like_url` (function, line 495) `static long wl_looks_like_url(char *s)`
+  - `wl_make_search` (function, line 514) `static long wl_make_search(char *out, char *query, long cap)`
+  - `wl_split_url` (function, line 546) `static long wl_split_url(FreedomWlConfig *c, char *url, char *host, char *path, long *port, long ...`
+  - `wl_resolve_redirect` (function, line 611) `static long wl_resolve_redirect(FreedomWlConfig *c, char *loc, long secure, char *host, char *pat...`
+  - `wl_scroll_clamp` (function, line 691) `static long wl_scroll_clamp(FreedomWlConfig *c, long off, long nlines)`
+  - `wl_filter_wrap` (function, line 742) `static long wl_filter_wrap(FreedomWlConfig *c, char *body, long n, char *lines, long maxlines, lo...`
+  - `wl_status_text` (function, line 1046) `static long wl_status_text(FreedomWlConfig *c, char *host, long nbytes, long off, long nlines, ch...`
+  - `freedom_wl_build_palette` (function, line 1134) `static long freedom_wl_build_palette(unsigned char *pal, long cap)`
+  - `freedom_wl_sys_present` (function, line 1157) `static long freedom_wl_sys_present(long buf, long origin)`
+  - `freedom_wl_sys_title` (function, line 1164) `static long freedom_wl_sys_title(char *t)`
+  - `freedom_wl_sys_palette` (function, line 1171) `static long freedom_wl_sys_palette(unsigned char *pal)`
+  - `freedom_wl_sys_mouse` (function, line 1178) `static long freedom_wl_sys_mouse(long *m)`
+  - `freedom_wl_sys_kbd` (function, line 1185) `static long freedom_wl_sys_kbd(void)`
+  - `freedom_wl_sys_vga_mode` (function, line 1192) `static long freedom_wl_sys_vga_mode(long on)`
+  - `freedom_wl_sys_kbd_raw` (function, line 1199) `static long freedom_wl_sys_kbd_raw(long on)`
+  - `freedom_wl_sys_yield` (function, line 1206) `static long freedom_wl_sys_yield(void)`
+  - `wl_parse_headers` (function, line 1213) `static long wl_parse_headers(FreedomWlConfig *c, char *hdr, long *status, long *clen, long *hascl...`
+  - `wl_fetch_raw` (function, line 1305) `static long wl_fetch_raw(FreedomWlConfig *c, char *host, char *path, long port, long secure)`
+  - `wl_render` (function, line 1540) `static long wl_render(FreedomWlConfig *c, long off)`
+  - `wl_browse` (function, line 1633) `static long wl_browse(FreedomWlConfig *c)`
+  - `freedom_wl_selftest` (function, line 1714) `static long freedom_wl_selftest(void)`
+  - `freedom_wl_host_probe` (function, line 1797) `int freedom_wl_host_probe(FreedomWlConfig *c)`
+  - `main` (function, line 1832) `int main(int argc, char **argv)`
+  - `net_dns_resolve` (function, line 43) `int net_dns_resolve(const char *host);`
+  - `nk_glyph_cp` (function, line 44) `const unsigned char *nk_glyph_cp(unsigned long cp);`
+  - `tls_handshake` (function, line 45) `int tls_handshake(int fd, char *host);`
+  - `tls_send` (function, line 46) `int tls_send(int fd, char *buf, int len);`
+  - `tls_recv` (function, line 47) `int tls_recv(int fd, char *buf, int len);`
+  - `tls_close` (function, line 48) `void tls_close(int fd);`
+  - `WL_COLS` (macro, line 51) `#define WL_COLS`
+  - `WL_ROWS` (macro, line 52) `#define WL_ROWS`
+  - `WL_TEXT_ROWS` (macro, line 53) `#define WL_TEXT_ROWS`
+  - `WL_LINES_MAX` (macro, line 54) `#define WL_LINES_MAX`
+  - `WL_LINE_LEN` (macro, line 55) `#define WL_LINE_LEN`
+  - `WL_BODY_CAP` (macro, line 56) `#define WL_BODY_CAP`
+  - `WL_HDR_MAX` (macro, line 57) `#define WL_HDR_MAX`
+  - `WL_NET_BUF` (macro, line 58) `#define WL_NET_BUF`
+  - `WL_REQ_MAX` (macro, line 59) `#define WL_REQ_MAX`
+  - `WL_HOST_MAX` (macro, line 60) `#define WL_HOST_MAX`
+  - `WL_PATH_MAX` (macro, line 61) `#define WL_PATH_MAX`
+  - `WL_URL_MAX` (macro, line 62) `#define WL_URL_MAX`
+  - `WL_HOPS_MAX` (macro, line 63) `#define WL_HOPS_MAX`
+  - `WL_FONT_W` (macro, line 64) `#define WL_FONT_W`
+  - `WL_FONT_H` (macro, line 65) `#define WL_FONT_H`
+  - `WL_TAG_MAX` (macro, line 66) `#define WL_TAG_MAX`
+  - `WL_ENT_MAX` (macro, line 67) `#define WL_ENT_MAX`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `headers/vga_fb.h`, `progs/minios_abi.h`, `progs/nk_palette.h`, `progs/utf8.h`, `progs/wl/wl_mini.h`
+- Imported by: `tests/test_freedom_wl.c`
+
+## progs/src/ftest.c
+- Doc: Exercises the kernel libc surface used by loaded .o programs:
+- Layer: utility
+- Language: c
+- Symbols:
+  - `main` (function, line 13) `int main(int argc, char **argv)`
+  - `fprintf` (function, line 4) `extern int fprintf(void *stream, const char *fmt, ...);`
+  - `snprintf` (function, line 5) `extern int snprintf(char *buf, unsigned long size, const char *fmt, ...);`
+  - `printf` (function, line 6) `extern int printf(const char *fmt, ...);`
+  - `exit` (function, line 7) `extern void exit(int code);`
+  - `fopen` (function, line 11) `extern void *fopen(const char *path, const char *mode);`
+  - `stdout` (variable, line 8) `extern void *stdout;`
+  - `stderr` (variable, line 9) `extern void *stderr;`
+  - `errno` (variable, line 10) `extern int errno;`
+
+## progs/src/getty.c
+- Doc: gt_line_mode: Canonical terminal mode: the kernel line discipline owns echo, * erase, kill and...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `gt_note` (struct, line 15)
+  - `gt_syscall6` (function, line 28) `static long gt_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+  - `gt_strlen` (function, line 48) `static unsigned long gt_strlen(const char *s)`
+  - `gt_write` (function, line 54) `static void gt_write(const char *s)`
+  - `gt_line_mode` (function, line 60) `static void gt_line_mode(void)`
+  - `gt_read_line` (function, line 74) `static void gt_read_line(char *buf, unsigned cap)`
+  - `gt_entry` (function, line 91) `void gt_entry(long argc, char **argv)`
+  - `root` (function, line 4) `* * The serial console starts as root (docs/spec/users.md);`
+  - `GT_SYS_ioctl` (macro, line 41) `#define GT_SYS_ioctl`
+  - `GT_SYS_read` (macro, line 42) `#define GT_SYS_read`
+  - `GT_SYS_write` (macro, line 43) `#define GT_SYS_write`
+  - `GT_SYS_execve` (macro, line 44) `#define GT_SYS_execve`
+  - `GT_SYS_nanosleep` (macro, line 45) `#define GT_SYS_nanosleep`
+  - `GT_SYS_exit` (macro, line 46) `#define GT_SYS_exit`
+- Depends on: `progs/minios_abi.h`
+
+## progs/src/grep.c
+- Doc: command path fixed-string search: grep [-n] [-c] [-v] [-i] pat file...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `grep_lower` (function, line 29) `int grep_lower(int c)`
+  - `grep_contains` (function, line 34) `int grep_contains(char *line, char *pat, int fold)`
+  - `grep_line` (function, line 55) `int grep_line(char *line, char *pat, int flags, char *name, int number, int multi)`
+  - `main` (function, line 66) `int main(int argc, char **argv)`
+  - `substring` (function, line 2) `* Prints each line containing the pattern as a plain substring (no regular * expressions). -n prefixes line numbers...`
+  - `strcmp` (function, line 11) `int strcmp();`
+  - `strlen` (function, line 12) `int strlen();`
+  - `fopen` (function, line 13) `void *fopen();`
+  - `fclose` (function, line 14) `int fclose();`
+  - `fread` (function, line 15) `int fread();`
+  - `read` (function, line 16) `int read();`
+  - `GREP_LINE_MAX` (macro, line 18) `#define GREP_LINE_MAX`
+  - `GREP_CHUNK` (macro, line 19) `#define GREP_CHUNK`
+  - `GREP_OPT_N` (macro, line 20) `#define GREP_OPT_N`
+  - `GREP_OPT_C` (macro, line 21) `#define GREP_OPT_C`
+  - `GREP_OPT_V` (macro, line 22) `#define GREP_OPT_V`
+  - `GREP_OPT_I` (macro, line 23) `#define GREP_OPT_I`
+  - `GREP_MATCH` (macro, line 24) `#define GREP_MATCH`
+  - `GREP_NOMATCH` (macro, line 25) `#define GREP_NOMATCH`
+  - `GREP_ERROR` (macro, line 26) `#define GREP_ERROR`
+  - `GREP_CASE_GAP` (macro, line 27) `#define GREP_CASE_GAP`
+
+## progs/src/head.c
+- Doc: command path head: head [-n N] file...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `head_parse` (function, line 20) `int head_parse(char *s)`
+  - `head_file` (function, line 33) `int head_file(char *name, int limit, int use_stdin)`
+  - `main` (function, line 60) `int main(int argc, char **argv)`
+  - `printf` (function, line 7) `int printf();`
+  - `strcmp` (function, line 8) `int strcmp();`
+  - `fopen` (function, line 9) `void *fopen();`
+  - `fclose` (function, line 10) `int fclose();`
+  - `fread` (function, line 11) `int fread();`
+  - `read` (function, line 12) `int read();`
+  - `putchar` (function, line 13) `int putchar();`
+  - `HEAD_BUF_SIZE` (macro, line 15) `#define HEAD_BUF_SIZE`
+  - `HEAD_DEFAULT_LINES` (macro, line 16) `#define HEAD_DEFAULT_LINES`
+  - `HEAD_FAIL` (macro, line 17) `#define HEAD_FAIL`
+  - `HEAD_MAX_LINES` (macro, line 18) `#define HEAD_MAX_LINES`
+
+## progs/src/hello.c
+- Doc: MiniOS test program — compiled as relocatable .o, loaded by kernel ELF loader
+- Layer: utility
+- Language: c
+- Symbols:
+  - `main` (function, line 4) `int main(int argc, char **argv)`
+  - `printf` (function, line 2) `extern int printf(const char *fmt, ...);`
+
+## progs/src/hello.py
+- Layer: utility
+- Language: py
+
+## progs/src/http.c
+- Doc: Minimal HTTP/1.0 GET through the Linux socket syscalls.
+- Layer: presentation
+- Language: c
+- Symbols:
+  - `atoi` (function, line 18) `int atoi(char *s)`
+  - `main` (function, line 29) `int main(int argc, char **argv)`
+  - `kernel` (function, line 3) `* Hostnames are resolved by the kernel (net_dns_resolve syscall). */ int socket(int domain, int type, int proto);`
+  - `connect` (function, line 6) `int connect(int fd, void *addr, int addrlen);`
+  - `sendto` (function, line 7) `int sendto(int fd, char *buf, int len, int flags, void *to, int tolen);`
+  - `recvfrom` (function, line 8) `int recvfrom(int fd, char *buf, int len, int flags, void *from, int *fromlen);`
+  - `shutdown` (function, line 9) `int shutdown(int fd, int how);`
+  - `close` (function, line 10) `int close(int fd);`
+  - `net_dns_resolve` (function, line 11) `int net_dns_resolve(const char *host);`
+  - `puts` (function, line 12) `int puts(char *s);`
+  - `printf` (function, line 13) `int printf(char *fmt, ...);`
+  - `strlen` (function, line 14) `int strlen(char *s);`
+  - `putchar` (function, line 15) `int putchar(int c);`
 
 ## progs/src/idtest.c
 - Layer: utility
@@ -159,46 +412,52 @@ Previous: [KB_src.md](KB_src.md)
 - Layer: utility
 - Language: c
 - Symbols:
-  - `thread_result` (struct, line 195)
-  - `tls_seen` (type_alias, line 194) `typedef struct thread_result { long tls_seen;`
-  - `report` (function, line 65) `static void report(const char *name, int ok, const char *detail)`
-  - `now_ms` (function, line 75) `static long now_ms(void)`
-  - `busy_wait_ms` (function, line 81) `static void busy_wait_ms(long ms)`
-  - `fork_probe` (function, line 95) `static void fork_probe(uint64_t *out)`
-  - `regs_match` (function, line 132) `static int regs_match(const uint64_t *r)`
-  - `check_fork_registers` (function, line 138) `static void check_fork_registers(void)`
-  - `check_fork_cow_kernel_write` (function, line 160) `static void check_fork_cow_kernel_write(void)`
-  - `worker` (function, line 201) `static void *worker(void *arg)`
-  - `check_threads` (function, line 215) `static void check_threads(void)`
-  - `detached_worker` (function, line 245) `static void *detached_worker(void *arg)`
-  - `check_detached_reaped` (function, line 251) `static void check_detached_reaped(void)`
-  - `signaller` (function, line 275) `static void *signaller(void *arg)`
-  - `check_condvar` (function, line 285) `static void check_condvar(void)`
-  - `check_pipe2_flags` (function, line 307) `static void check_pipe2_flags(void)`
-  - `check_pipe_blocking` (function, line 334) `static void check_pipe_blocking(void)`
-  - `check_pipe_epipe` (function, line 356) `static void check_pipe_epipe(void)`
-  - `check_writev_pipe` (function, line 382) `static void check_writev_pipe(void)`
-  - `check_poll` (function, line 394) `static void check_poll(void)`
-  - `check_eventfd` (function, line 418) `static void check_eventfd(void)`
-  - `check_close_range` (function, line 443) `static void check_close_range(void)`
-  - `check_time` (function, line 455) `static void check_time(void)`
-  - `check_mkdir` (function, line 464) `static void check_mkdir(void)`
-  - `check_limits` (function, line 478) `static void check_limits(void)`
-  - `mono_us` (function, line 491) `static long mono_us(void)`
-  - `check_sleep` (function, line 500) `static void check_sleep(void)`
-  - `lxabi_sleeper` (function, line 527) `static void *lxabi_sleeper(void *arg)`
-  - `child_status` (function, line 535) `static int child_status(void (*body)(void))`
-  - `abort_from_worker_body` (function, line 555) `static void abort_from_worker_body(void)`
-  - `lxabi_exit_group_worker` (function, line 561) `static void *lxabi_exit_group_worker(void *arg)`
-  - `exit_group_from_worker_body` (function, line 567) `static void exit_group_from_worker_body(void)`
-  - `wild_jump_body` (function, line 573) `static void wild_jump_body(void)`
-  - `process` (function, line 581) `* process (never a kernel panic), and kill(pid, 0) or a harmless signal
+  - `thread_result` (struct, line 199)
+  - `tls_seen` (type_alias, line 198) `typedef struct thread_result { long tls_seen;`
+  - `report` (function, line 69) `static void report(const char *name, int ok, const char *detail)`
+  - `now_ms` (function, line 79) `static long now_ms(void)`
+  - `busy_wait_ms` (function, line 85) `static void busy_wait_ms(long ms)`
+  - `fork_probe` (function, line 99) `static void fork_probe(uint64_t *out)`
+  - `regs_match` (function, line 136) `static int regs_match(const uint64_t *r)`
+  - `check_fork_registers` (function, line 142) `static void check_fork_registers(void)`
+  - `check_fork_cow_kernel_write` (function, line 164) `static void check_fork_cow_kernel_write(void)`
+  - `worker` (function, line 205) `static void *worker(void *arg)`
+  - `check_threads` (function, line 219) `static void check_threads(void)`
+  - `detached_worker` (function, line 249) `static void *detached_worker(void *arg)`
+  - `check_detached_reaped` (function, line 255) `static void check_detached_reaped(void)`
+  - `signaller` (function, line 279) `static void *signaller(void *arg)`
+  - `check_condvar` (function, line 289) `static void check_condvar(void)`
+  - `check_pipe2_flags` (function, line 311) `static void check_pipe2_flags(void)`
+  - `check_pipe_blocking` (function, line 338) `static void check_pipe_blocking(void)`
+  - `check_pipe_epipe` (function, line 360) `static void check_pipe_epipe(void)`
+  - `check_writev_pipe` (function, line 386) `static void check_writev_pipe(void)`
+  - `check_poll` (function, line 398) `static void check_poll(void)`
+  - `check_eventfd` (function, line 422) `static void check_eventfd(void)`
+  - `check_close_range` (function, line 447) `static void check_close_range(void)`
+  - `check_time` (function, line 459) `static void check_time(void)`
+  - `check_mkdir` (function, line 468) `static void check_mkdir(void)`
+  - `check_limits` (function, line 482) `static void check_limits(void)`
+  - `mono_us` (function, line 495) `static long mono_us(void)`
+  - `check_sleep` (function, line 504) `static void check_sleep(void)`
+  - `lxabi_sleeper` (function, line 531) `static void *lxabi_sleeper(void *arg)`
+  - `child_status` (function, line 539) `static int child_status(void (*body)(void))`
+  - `abort_from_worker_body` (function, line 559) `static void abort_from_worker_body(void)`
+  - `lxabi_exit_group_worker` (function, line 565) `static void *lxabi_exit_group_worker(void *arg)`
+  - `exit_group_from_worker_body` (function, line 571) `static void exit_group_from_worker_body(void)`
+  - `wild_jump_body` (function, line 577) `static void wild_jump_body(void)`
+  - `process` (function, line 585) `* process (never a kernel panic), and kill(pid, 0) or a harmless signal
  * leaves the target aliv...`
-  - `check_uid_gid` (function, line 642) `static void check_uid_gid(void)`
-  - `check_rename_dir` (function, line 649) `static void check_rename_dir(void)`
-  - `copy_dentry_name` (function, line 715) `static void copy_dentry_name(char *dst, size_t cap, const char *src)`
-  - `check_getdents64` (function, line 722) `static void check_getdents64(void)`
-  - `main` (function, line 789) `int main(void)`
+  - `check_uid_gid` (function, line 646) `static void check_uid_gid(void)`
+  - `check_rename_dir` (function, line 653) `static void check_rename_dir(void)`
+  - `copy_dentry_name` (function, line 719) `static void copy_dentry_name(char *dst, size_t cap, const char *src)`
+  - `check_getdents64` (function, line 726) `static void check_getdents64(void)`
+  - `foreign_waiter` (function, line 799) `static void *foreign_waiter(void *arg)`
+  - `forking_thread` (function, line 810) `static void *forking_thread(void *arg)`
+  - `check_thread_children` (function, line 833) `static void check_thread_children(void)`
+  - `read_proc` (function, line 852) `static long read_proc(const char *path, char *buf, size_t cap)`
+  - `check_procfs` (function, line 863) `static void check_procfs(const char *argv0)`
+  - `check_many_fds` (function, line 889) `static void check_many_fds(void)`
+  - `main` (function, line 904) `int main(int argc, char **argv)`
   - `_GNU_SOURCE` (macro, line 17) `#define _GNU_SOURCE`
   - `LXABI_CHILD_DELAY_MS` (macro, line 41) `#define LXABI_CHILD_DELAY_MS`
   - `LXABI_THREADS` (macro, line 42) `#define LXABI_THREADS`
@@ -220,262 +479,12 @@ Previous: [KB_src.md](KB_src.md)
   - `LXABI_MKDIR_FILE` (macro, line 58) `#define LXABI_MKDIR_FILE`
   - `LXABI_CLOSE_RANGE_NR` (macro, line 59) `#define LXABI_CLOSE_RANGE_NR`
   - `LXABI_PAGE` (macro, line 60) `#define LXABI_PAGE`
-  - `LXABI_COW_WORD` (macro, line 61) `#define LXABI_COW_WORD`
-- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/time.h`, `headers/sched.h`, `kernel/signal.c`
-
-## progs/src/lxhello.c
-- Doc: lmain: static void lx_write_int(long v) { char buf[24]; int i = (int)sizeof(buf); int neg = 0...
-- Layer: utility
-- Language: c
-- Symbols:
-  - `lx_syscall3` (function, line 11) `static long lx_syscall3(long n, long a1, long a2, long a3)`
-  - `lx_strlen` (function, line 23) `static unsigned long lx_strlen(const char *s)`
-  - `lx_write` (function, line 29) `static void lx_write(const char *s)`
-  - `lx_write_int` (function, line 33) `static void lx_write_int(long v)`
-  - `lmain` (function, line 46) `int lmain(long argc, char **argv)`
-  - `SYS_write` (macro, line 20) `#define SYS_write`
-  - `SYS_exit` (macro, line 21) `#define SYS_exit`
-
-## progs/src/lxnet.c
-- Doc: Linux socket ABI probe (FreeDom readiness step 6,
-- Layer: utility
-- Language: c
-- Symbols:
-  - `report` (function, line 49) `static void report(const char *name, int ok, const char *detail)`
-  - `wait_for` (function, line 55) `static int wait_for(int fd, short events)`
-  - `read_all` (function, line 62) `static int read_all(int fd, char *buf, size_t len)`
-  - `check_udp` (function, line 73) `static void check_udp(const struct sockaddr_in *peer)`
-  - `check_refused` (function, line 150) `static void check_refused(const struct sockaddr_in *peer)`
-  - `check_tcp` (function, line 174) `static void check_tcp(const struct sockaddr_in *peer)`
-  - `check_misc` (function, line 217) `static void check_misc(void)`
-  - `dial` (function, line 236) `static int dial(const char *host, const char *port)`
-  - `main` (function, line 280) `int main(int argc, char **argv)`
-  - `_GNU_SOURCE` (macro, line 24) `#define _GNU_SOURCE`
-  - `LXNET_WAIT_MS` (macro, line 40) `#define LXNET_WAIT_MS`
-  - `LXNET_BUF` (macro, line 41) `#define LXNET_BUF`
-  - `LXNET_UDP_MSG` (macro, line 42) `#define LXNET_UDP_MSG`
-  - `LXNET_TCP_MSG` (macro, line 43) `#define LXNET_TCP_MSG`
-  - `LXNET_LOOPBACK` (macro, line 44) `#define LXNET_LOOPBACK`
-  - `LXNET_IP_UNKNOWN` (macro, line 45) `#define LXNET_IP_UNKNOWN`
-- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
-
-## progs/src/lxpair.c
-- Doc: AF_UNIX socket pair probe (docs/spec/network.md,
-- Layer: utility
-- Language: c
-- Symbols:
-  - `main` (function, line 35) `int main(void)`
-  - `_GNU_SOURCE` (macro, line 15) `#define _GNU_SOURCE`
-  - `CHECK` (macro, line 26) `#define CHECK(cond, what)`
-- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`
-
-## progs/src/lxproc.c
-- Doc: foreground process-note probe (docs/spec/shell-fs.md, "Process
-- Layer: utility
-- Language: c
-- Symbols:
-  - `lxproc_note` (struct, line 35)
-  - `report_exe` (function, line 50) `static int report_exe(void)`
-  - `report_fork` (function, line 64) `static int report_fork(void)`
-  - `main` (function, line 91) `int main(void)`
-  - `_GNU_SOURCE` (macro, line 17) `#define _GNU_SOURCE`
-  - `LXPROC_EXE_MAX` (macro, line 27) `#define LXPROC_EXE_MAX`
-  - `LXPROC_CHILD_CODE` (macro, line 29) `#define LXPROC_CHILD_CODE`
-  - `LXPROC_OK` (macro, line 30) `#define LXPROC_OK`
-  - `LXPROC_BAD` (macro, line 31) `#define LXPROC_BAD`
-- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `progs/minios_abi.h`
-
-## progs/src/lxpty.c
-- Doc: pseudo-terminal probe (docs/spec/users.md, "Pseudo-terminals").
-- Layer: utility
-- Language: c
-- Symbols:
-  - `main` (function, line 32) `int main(void)`
-  - `_GNU_SOURCE` (macro, line 10) `#define _GNU_SOURCE`
-  - `CHECK` (macro, line 23) `#define CHECK(cond, what)`
-- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
-
-## progs/src/lxsecc.c
-- Doc: Linux seccomp-bpf, prctl and /proc/self/exe probe (FreeDom
-- Layer: utility
-- Language: c
-- Symbols:
-  - `report` (function, line 44) `static void report(const char *name, int ok, const char *detail)`
-  - `exit_code_of` (function, line 53) `static int exit_code_of(int st)`
-  - `run_child` (function, line 58) `static int run_child(void (*body)(void))`
-  - `install_filter` (function, line 72) `static int install_filter(unsigned getpid_action)`
-  - `child_errno_action` (function, line 100) `static void child_errno_action(void)`
-  - `child_kill_action` (function, line 107) `static void child_kill_action(void)`
-  - `child_wx` (function, line 116) `static void child_wx(void)`
-  - `grandchild_inherits` (function, line 127) `static void grandchild_inherits(void)`
-  - `child_inherit` (function, line 133) `static void child_inherit(void)`
-  - `child_stacked` (function, line 142) `static void child_stacked(void)`
-  - `child_strict` (function, line 150) `static void child_strict(void)`
-  - `child_no_nnp` (function, line 157) `static void child_no_nnp(void)`
-  - `child_bad_program` (function, line 165) `static void child_bad_program(void)`
-  - `check_prctl_flags` (function, line 177) `static void check_prctl_flags(void)`
-  - `check_proc_self_exe` (function, line 197) `static void check_proc_self_exe(const char *argv0)`
-  - `main` (function, line 215) `int main(int argc, char **argv)`
-  - `_GNU_SOURCE` (macro, line 13) `#define _GNU_SOURCE`
-  - `LXSECC_EXEC_FLAG` (macro, line 28) `#define LXSECC_EXEC_FLAG`
-  - `LXSECC_EXEC_CODE` (macro, line 29) `#define LXSECC_EXEC_CODE`
-  - `LXSECC_OK_CODE` (macro, line 30) `#define LXSECC_OK_CODE`
-  - `LXSECC_BAD_CODE` (macro, line 31) `#define LXSECC_BAD_CODE`
-  - `LXSECC_EXE_MAX` (macro, line 32) `#define LXSECC_EXE_MAX`
-  - `LXSECC_NAME` (macro, line 33) `#define LXSECC_NAME`
-  - `LXSECC_NAME_MAX` (macro, line 34) `#define LXSECC_NAME_MAX`
-  - `LXSECC_ERRNO_A` (macro, line 35) `#define LXSECC_ERRNO_A`
-  - `LXSECC_ERRNO_B` (macro, line 36) `#define LXSECC_ERRNO_B`
-  - `LXSECC_PAGE` (macro, line 37) `#define LXSECC_PAGE`
-  - `LXSECC_STATUS_MASK` (macro, line 38) `#define LXSECC_STATUS_MASK`
-  - `LXSECC_STATUS_SHIFT` (macro, line 39) `#define LXSECC_STATUS_SHIFT`
-  - `LXSECC_STATUS_BYTE` (macro, line 40) `#define LXSECC_STATUS_BYTE`
-- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
-
-## progs/src/lxsel.c
-- Doc: select(2)/pselect6(2) ABI probe (docs/spec/python.md).
-- Layer: utility
-- Language: c
-- Symbols:
-  - `report` (function, line 36) `static void report(const char *name, int ok)`
-  - `raw_select` (function, line 45) `static long raw_select(long nfds, fd_set *r, fd_set *w, fd_set *e,
-                       struct ...`
-  - `raw_pselect6` (function, line 50) `static long raw_pselect6(long nfds, fd_set *r, fd_set *w, fd_set *e,
-                         str...`
-  - `elapsed_ms` (function, line 55) `static long elapsed_ms(struct timespec *a, struct timespec *b)`
-  - `main` (function, line 60) `int main(void)`
-  - `_GNU_SOURCE` (macro, line 17) `#define _GNU_SOURCE`
-  - `LXSEL_NFDS_OUT_OF_RANGE` (macro, line 28) `#define LXSEL_NFDS_OUT_OF_RANGE`
-  - `LXSEL_BAD_FD` (macro, line 29) `#define LXSEL_BAD_FD`
-  - `LXSEL_TIMEOUT_US` (macro, line 30) `#define LXSEL_TIMEOUT_US`
-  - `LXSEL_TIMEOUT_MS_MIN` (macro, line 31) `#define LXSEL_TIMEOUT_MS_MIN`
-  - `LXSEL_PSELECT_TIMEOUT_NS` (macro, line 32) `#define LXSEL_PSELECT_TIMEOUT_NS`
-- Depends on: `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/time.h`, `kernel/select.c`
-
-## progs/src/lxtls.c
-- Doc: libcurl/OpenSSL fetch probe (FreeDom readiness step 6,
-- Layer: utility
-- Language: c
-- Symbols:
-  - `lxtls_sink` (function, line 39) `static size_t lxtls_sink(char *data, size_t size, size_t nmemb, void *user)`
-  - `lxtls_debug` (function, line 46) `static int lxtls_debug(CURL *h, curl_infotype type, char *data, size_t size, void *user)`
-  - `lxtls_step` (function, line 65) `static int lxtls_step(const char *name, int ok)`
-  - `lxtls_rand` (function, line 73) `static int lxtls_rand(void)`
-  - `main` (function, line 87) `int main(int argc, char **argv)`
-  - `LXTLS_TIMEOUT_S` (macro, line 31) `#define LXTLS_TIMEOUT_S`
-  - `LXTLS_CONNECT_S` (macro, line 32) `#define LXTLS_CONNECT_S`
-  - `LXTLS_MAX_REDIRECTS` (macro, line 33) `#define LXTLS_MAX_REDIRECTS`
-  - `LXTLS_CA_BUNDLE` (macro, line 34) `#define LXTLS_CA_BUNDLE`
-  - `LXTLS_RAND_BYTES` (macro, line 35) `#define LXTLS_RAND_BYTES`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`
-
-## progs/src/lz4.c
-- Doc: command path LZ4 (de)compression tools: lz4 and unlz4.
-- Layer: utility
-- Language: c
-- Symbols:
-  - `lz4_has` (function, line 39) `static int lz4_has(const char *s, const char *needle)`
-  - `lz4_read_all` (function, line 53) `static char *lz4_read_all(const char *name, int *len)`
-  - `lz4_write_all` (function, line 70) `static int lz4_write_all(const char *name, char *data, int len)`
-  - `lz4_compress_file` (function, line 80) `static int lz4_compress_file(const char *src, const char *dst)`
-  - `lz4_decompress_file` (function, line 117) `static int lz4_decompress_file(const char *src, const char *dst)`
-  - `main` (function, line 164) `int main(int argc, char **argv)`
-  - `kernel` (function, line 6) `* * The codec lives in the kernel (lz4_kernel.c, the same one MiniFS uses), so * these tools are thin front-ends...`
-  - `free` (function, line 15) `void free();`
-  - `printf` (function, line 16) `int printf();`
-  - `strcmp` (function, line 17) `int strcmp();`
-  - `strlen` (function, line 18) `int strlen();`
-  - `fopen` (function, line 19) `void *fopen();`
-  - `fclose` (function, line 20) `int fclose();`
-  - `fread` (function, line 21) `int fread();`
-  - `fwrite` (function, line 22) `int fwrite();`
-  - `fseek` (function, line 23) `int fseek();`
-  - `ftell` (function, line 24) `int ftell();`
-  - `rewind` (function, line 25) `void rewind();`
-  - `lz4_compress` (function, line 27) `int lz4_compress(char *src, int srclen, char *dst, int dstcap);`
-  - `lz4_decompress` (function, line 28) `int lz4_decompress(char *src, int srclen, char *dst, int dstcap);`
-  - `LZ4_HDR_SIZE` (macro, line 30) `#define LZ4_HDR_SIZE`
-  - `LZ4_BOUND_DEN` (macro, line 31) `#define LZ4_BOUND_DEN`
-  - `LZ4_BOUND_SLACK` (macro, line 32) `#define LZ4_BOUND_SLACK`
-  - `LZ4_MAX_BLOCK` (macro, line 33) `#define LZ4_MAX_BLOCK`
-  - `LZ4_SEEK_END` (macro, line 35) `#define LZ4_SEEK_END`
-  - `LZ4_EXIT_FAIL` (macro, line 37) `#define LZ4_EXIT_FAIL`
-
-## progs/src/lzss.c
-- Doc: command path LZSS (de)compression tools: lzss and unlzss.
-- Layer: utility
-- Language: c
-- Symbols:
-  - `lz_in_getc` (function, line 64) `static int lz_in_getc(void)`
-  - `lz_out_put` (function, line 69) `static void lz_out_put(int c)`
-  - `lz_putbit1` (function, line 74) `static void lz_putbit1(void)`
-  - `lz_putbit0` (function, line 84) `static void lz_putbit0(void)`
-  - `lz_flush_bits` (function, line 93) `static void lz_flush_bits(void)`
-  - `lz_out_literal` (function, line 97) `static void lz_out_literal(int c)`
-  - `lz_out_pair` (function, line 105) `static void lz_out_pair(int x, int y)`
-  - `lz_encode` (function, line 118) `static int lz_encode(void)`
-  - `lz_getbit` (function, line 173) `static int lz_getbit(int n)`
-  - `lz_decode` (function, line 189) `static int lz_decode(void)`
-  - `lz_hdr_put` (function, line 218) `static void lz_hdr_put(char *h, int size)`
-  - `lz_hdr_get` (function, line 229) `static int lz_hdr_get(char *h)`
-  - `lz_has` (function, line 237) `static int lz_has(const char *s, const char *needle)`
-  - `lz_read_all` (function, line 251) `static char *lz_read_all(const char *name, int *len)`
-  - `lz_write_all` (function, line 268) `static int lz_write_all(const char *name, char *data, int len)`
-  - `lz_compress` (function, line 278) `static int lz_compress(const char *src, const char *dst)`
-  - `lz_decompress` (function, line 325) `static int lz_decompress(const char *src, const char *dst)`
-  - `main` (function, line 397) `int main(int argc, char **argv)`
-  - `malloc` (function, line 13) `void *malloc();`
-  - `free` (function, line 14) `void free();`
-  - `printf` (function, line 15) `int printf();`
-  - `strcmp` (function, line 16) `int strcmp();`
-  - `strlen` (function, line 17) `int strlen();`
-  - `fopen` (function, line 18) `void *fopen();`
-  - `fclose` (function, line 19) `int fclose();`
-  - `fread` (function, line 20) `int fread();`
-  - `fwrite` (function, line 21) `int fwrite();`
-  - `fseek` (function, line 22) `int fseek();`
-  - `ftell` (function, line 23) `int ftell();`
-  - `rewind` (function, line 24) `void rewind();`
-  - `LZSS_EI` (macro, line 26) `#define LZSS_EI`
-  - `LZSS_EJ` (macro, line 27) `#define LZSS_EJ`
-  - `LZSS_P` (macro, line 28) `#define LZSS_P`
-  - `LZSS_N` (macro, line 29) `#define LZSS_N`
-  - `LZSS_F` (macro, line 30) `#define LZSS_F`
-  - `LZSS_WIN` (macro, line 31) `#define LZSS_WIN`
-  - `LZSS_MAGIC0` (macro, line 33) `#define LZSS_MAGIC0`
-  - `LZSS_MAGIC1` (macro, line 34) `#define LZSS_MAGIC1`
-  - `LZSS_MAGIC2` (macro, line 35) `#define LZSS_MAGIC2`
-  - `LZSS_MAGIC3` (macro, line 36) `#define LZSS_MAGIC3`
-  - `LZSS_HDR_SIZE` (macro, line 37) `#define LZSS_HDR_SIZE`
-  - `LZSS_ENC_SLACK` (macro, line 39) `#define LZSS_ENC_SLACK`
-  - `LZSS_EXPAND_NUM` (macro, line 40) `#define LZSS_EXPAND_NUM`
-  - `LZSS_EXPAND_DEN` (macro, line 41) `#define LZSS_EXPAND_DEN`
-  - `LZSS_SEEK_END` (macro, line 43) `#define LZSS_SEEK_END`
-  - `LZSS_ERR_NONE` (macro, line 45) `#define LZSS_ERR_NONE`
-  - `LZSS_ERR_OVERFLOW` (macro, line 46) `#define LZSS_ERR_OVERFLOW`
-  - `LZSS_EXIT_FAIL` (macro, line 48) `#define LZSS_EXIT_FAIL`
-
-## progs/src/mmreuse.c
-- Doc: mmap/munmap reclaim stress test.
-- Layer: utility
-- Language: c
-- Symbols:
-  - `mmap_anon` (function, line 7) `static long mmap_anon(long len)`
-  - `munmap` (function, line 21) `static long munmap(long addr, long len)`
-  - `exit_now` (function, line 31) `static void exit_now(long code)`
-  - `_start` (function, line 35) `void _start(void)`
-  - `ENOMEM` (function, line 3) `* downward mmap cursor drains until a map fails with ENOMEM (-12);`
-
-## progs/src/mprot.c
-- Doc: mprotect probe.
-- Layer: utility
-- Language: c
-- Symbols:
-  - `mmap_anon` (function, line 11) `static long mmap_anon(long len)`
-  - `mprotect_sys` (function, line 25) `static long mprotect_sys(long addr, long len, long prot)`
-  - `write_str` (function, line 36) `static long write_str(const char *s, long n)`
-  - `exit_now` (function, line 44) `static void exit_now(long code)`
-  - `_start` (function, line 48) `void _start(void)`
+  - `LXABI_THREAD_HEAP` (macro, line 61) `#define LXABI_THREAD_HEAP`
+  - `LXABI_THREAD_FILL` (macro, line 62) `#define LXABI_THREAD_FILL`
+  - `LXABI_PROC_BUF` (macro, line 63) `#define LXABI_PROC_BUF`
+  - `LXABI_MANY_FDS` (macro, line 64) `#define LXABI_MANY_FDS`
+  - `LXABI_COW_WORD` (macro, line 65) `#define LXABI_COW_WORD`
+- Depends on: `arch/common/libc/errno.h`, `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `arch/common/libc/time.h`, `headers/sched.h`, `kernel/signal.c`
 
 
 Next: [KB_src_p3.md](KB_src_p3.md)

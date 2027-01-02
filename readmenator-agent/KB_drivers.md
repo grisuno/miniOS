@@ -193,22 +193,23 @@ Pages: [KB_drivers.md](KB_drivers.md), [KB_drivers_p2.md](KB_drivers_p2.md), [KB
 - Language: c
 - Symbols:
   - `fdt_query_t` (struct, line 18)
-  - `fdt_level_t` (struct, line 30)
-  - `fdt_be32` (function, line 39) `static unsigned fdt_be32(const unsigned char *p)`
-  - `fdt_strnlen` (function, line 44) `static unsigned fdt_strnlen(const char *s, unsigned limit)`
-  - `fdt_streq` (function, line 50) `static int fdt_streq(const char *a, const char *b, unsigned limit)`
-  - `fdt_list_has` (function, line 60) `static int fdt_list_has(const char *list, unsigned len, const char *want)`
-  - `fdt_cells` (function, line 69) `static unsigned long fdt_cells(const unsigned char *p, unsigned cells)`
-  - `fdt_check` (function, line 78) `unsigned fdt_check(const void *blob)`
-  - `fdt_node_done` (function, line 96) `static int fdt_node_done(const fdt_level_t *node, const fdt_level_t *parent, fdt_query_t *q)`
-  - `fdt_node_prop` (function, line 112) `static void fdt_node_prop(fdt_level_t *node, const char *name, unsigned name_max,
+  - `fdt_level_t` (struct, line 33)
+  - `fdt_be32` (function, line 42) `static unsigned fdt_be32(const unsigned char *p)`
+  - `fdt_strnlen` (function, line 47) `static unsigned fdt_strnlen(const char *s, unsigned limit)`
+  - `fdt_streq` (function, line 53) `static int fdt_streq(const char *a, const char *b, unsigned limit)`
+  - `fdt_list_has` (function, line 63) `static int fdt_list_has(const char *list, unsigned len, const char *want)`
+  - `fdt_cells` (function, line 72) `static unsigned long fdt_cells(const unsigned char *p, unsigned cells)`
+  - `fdt_check` (function, line 81) `unsigned fdt_check(const void *blob)`
+  - `fdt_node_done` (function, line 99) `static int fdt_node_done(const fdt_level_t *node, const fdt_level_t *parent, fdt_query_t *q)`
+  - `fdt_node_prop` (function, line 115) `static void fdt_node_prop(fdt_level_t *node, const char *name, unsigned name_max,
                ...`
-  - `fdt_walk` (function, line 133) `static int fdt_walk(const void *blob, fdt_query_t *q)`
-  - `fdt_find_compatible` (function, line 184) `int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth,
+  - `fdt_walk` (function, line 140) `static int fdt_walk(const void *blob, fdt_query_t *q)`
+  - `fdt_find_compatible` (function, line 191) `int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth,
                  ...`
-  - `fdt_find_memory` (function, line 193) `int fdt_find_memory(const void *blob, unsigned reg_index,
+  - `fdt_find_memory` (function, line 200) `int fdt_find_memory(const void *blob, unsigned reg_index,
                     unsigned long *base...`
-  - `fdt_bootargs` (function, line 202) `unsigned fdt_bootargs(const void *blob, char *out, unsigned cap)`
+  - `fdt_first_cell` (function, line 209) `int fdt_first_cell(const void *blob, const char *name, unsigned *value)`
+  - `fdt_bootargs` (function, line 217) `unsigned fdt_bootargs(const void *blob, char *out, unsigned cap)`
   - `FDT_MAGIC` (macro, line 4) `#define FDT_MAGIC`
   - `FDT_HEADER_BYTES` (macro, line 5) `#define FDT_HEADER_BYTES`
   - `FDT_COMPAT_VERSION` (macro, line 6) `#define FDT_COMPAT_VERSION`

@@ -1,13 +1,13 @@
 # `drivers/fdt.c`
 
-> Source: [drivers/fdt.c:1](../../drivers/fdt.c#L1) | language `c` | coverage 31.6% | [API index](../index.md)
+> Source: [drivers/fdt.c:1](../../drivers/fdt.c#L1) | language `c` | coverage 35.0% | [API index](../index.md)
 
 Docstring: Flattened device tree reader; see fdt.h for the contract.
 
 ## Contents
 
 - **Structs:** [`fdt_query_t`](#fdt_query_t), [`fdt_level_t`](#fdt_level_t)
-- **Functions:** [`fdt_check`](#fdt_check), [`fdt_find_compatible`](#fdt_find_compatible), [`fdt_find_memory`](#fdt_find_memory), [`fdt_bootargs`](#fdt_bootargs)
+- **Functions:** [`fdt_check`](#fdt_check), [`fdt_find_compatible`](#fdt_find_compatible), [`fdt_find_memory`](#fdt_find_memory), [`fdt_first_cell`](#fdt_first_cell), [`fdt_bootargs`](#fdt_bootargs)
 - **Macros:** [`FDT_MAGIC`](#fdt_magic), [`FDT_HEADER_BYTES`](#fdt_header_bytes), [`FDT_COMPAT_VERSION`](#fdt_compat_version), [`FDT_BEGIN_NODE`](#fdt_begin_node), [`FDT_END_NODE`](#fdt_end_node), [`FDT_PROP`](#fdt_prop), [`FDT_NOP`](#fdt_nop), [`FDT_END`](#fdt_end), [`FDT_MAX_DEPTH`](#fdt_max_depth), [`FDT_DEFAULT_ADDR_CELLS`](#fdt_default_addr_cells), [`FDT_DEFAULT_SIZE_CELLS`](#fdt_default_size_cells), [`FDT_MAX_CELLS`](#fdt_max_cells)
 
 ## Type Diagram
@@ -41,7 +41,7 @@ Docstring: What one walk looks for and what the current node offered.
 
 ### `fdt_level_t`
 
-`struct` | [drivers/fdt.c:30](../../drivers/fdt.c#L30)
+`struct` | [drivers/fdt.c:33](../../drivers/fdt.c#L33)
 
 ```c
 typedef struct
@@ -57,7 +57,7 @@ Docstring: One open node: the cell counts its children use, and the properties o
 
 ### `fdt_check`
 
-`function` | [drivers/fdt.c:78](../../drivers/fdt.c#L78)
+`function` | [drivers/fdt.c:81](../../drivers/fdt.c#L81)
 
 ```c
 unsigned fdt_check(const void *blob)
@@ -71,7 +71,7 @@ unsigned fdt_check(const void *blob)
 
 **Returns:** `unsigned`
 
-*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main)
+*Called by:* [`port_main`](arch.common.main.c.md#port_main)
 
 ---
 
@@ -79,7 +79,7 @@ unsigned fdt_check(const void *blob)
 
 ### `fdt_find_compatible`
 
-`function` | [drivers/fdt.c:184](../../drivers/fdt.c#L184)
+`function` | [drivers/fdt.c:191](../../drivers/fdt.c#L191)
 
 ```c
 int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth, unsigned reg_index, unsigned long *base, unsigned long *size)
@@ -110,7 +110,7 @@ Returns 1 and fills base and size, 0 when there is no such node or region.
 
 ### `fdt_find_memory`
 
-`function` | [drivers/fdt.c:193](../../drivers/fdt.c#L193)
+`function` | [drivers/fdt.c:200](../../drivers/fdt.c#L200)
 
 ```c
 int fdt_find_memory(const void *blob, unsigned reg_index, unsigned long *base, unsigned long *size)
@@ -133,11 +133,39 @@ Docstring: Region reg_index of the first node with device_type "memory".
 
 ---
 
+<a id="fdt_first_cell"></a>
+
+### `fdt_first_cell`
+
+`function` | [drivers/fdt.c:209](../../drivers/fdt.c#L209)
+
+```c
+int fdt_first_cell(const void *blob, const char *name, unsigned *value)
+```
+
+Docstring: The first property of this name anywhere in the tree that is one 32-bit number.
+
+Returns 1 and fills value, or 0.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `blob` | `void *` |  |  |
+| `name` | `char *` |  |  |
+| `value` | `unsigned *` |  |  |
+
+**Returns:** `int`
+
+> **Inherited:** Documentation from [`fdt_first_cell`](#fdt_first_cell) (headers/fdt.h:31).
+
+---
+
 <a id="fdt_bootargs"></a>
 
 ### `fdt_bootargs`
 
-`function` | [drivers/fdt.c:202](../../drivers/fdt.c#L202)
+`function` | [drivers/fdt.c:217](../../drivers/fdt.c#L217)
 
 ```c
 unsigned fdt_bootargs(const void *blob, char *out, unsigned cap)
@@ -157,7 +185,7 @@ Returns its length, 0 when absent.
 
 **Returns:** `unsigned`
 
-> **Inherited:** Documentation from [`fdt_bootargs`](#fdt_bootargs) (headers/fdt.h:31).
+> **Inherited:** Documentation from [`fdt_bootargs`](#fdt_bootargs) (headers/fdt.h:35).
 
 ---
 

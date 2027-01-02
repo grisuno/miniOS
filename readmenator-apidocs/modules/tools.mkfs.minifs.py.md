@@ -352,7 +352,7 @@ def write_file(self, parent_ino, name, data, mode=420)
 
 *Calls:* [`MiniFS.add_dir_entry`](#minifs-add_dir_entry), [`MiniFS.alloc_block`](#minifs-alloc_block), [`MiniFS.claim_name`](#minifs-claim_name), [`MiniFS.create_inode`](#minifs-create_inode), [`MiniFS.inode_set_block`](#minifs-inode_set_block), [`MiniFS.inode_set_size`](#minifs-inode_set_size)
 
-*Called by:* [`main`](#main)
+*Called by:* [`main`](progs.src.bsdsec.c.md#main), [`main`](#main)
 
 <a id="minifs-write_dir"></a>
 

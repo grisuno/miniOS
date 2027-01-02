@@ -2,44 +2,46 @@
 
 Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges (INFERRED).
 
-- `progs` | files=355 | mentions=376 | `arch/arm64/linux_sys.c`, `headers/vga_fb.h`, `headers/vga_fx.h`, `progs/arm64/a64proc.c`, `progs/arm64/a64test.c`, `progs/asm/aes.s`, `progs/asm/cp.s`, `progs/asm/cvmfmt.s`, `progs/asm/fib.s`, `progs/asm/freedom.s`
-- `free` | files=260 | mentions=565 | `arch/arm64/absent.c`, `arch/arm64/libc/stdlib.h`, `arch/arm64/linux_sys.c`, `arch/arm64/net_mmio.c`, `arch/arm64/process.c`, `arch/arm64/task.c`, `arch/arm64/user.c`, `arch/arm64/user.h`, `drivers/sb16.c`, `drivers/usbhid.c`
-- `without` | files=259 | mentions=508 | `arch/arm64/clone.c`, `arch/arm64/devices.c`, `arch/arm64/linux_sys.c`, `arch/arm64/platform.c`, `arch/arm64/user.c`, `arch/arm64/user.h`, `arch/x86/ctx_sw.S`, `drivers/ahci.c`, `drivers/fdt.c`, `drivers/usbblk.c`
-- `any` | files=255 | mentions=499 | `arch/arm64/task.h`, `arch/x86/boot/stage2.S`, `drivers/ide.c`, `drivers/kbd.c`, `drivers/usbhid.c`, `drivers/xhci.c`, `fs/ext4.c`, `fs/kfile.c`, `fs/minifs.c`, `fs/pcache.c`
-- `docstring` | files=250 | mentions=2154 | `arch/arm64/absent.c`, `arch/arm64/arm64.h`, `arch/arm64/clone.c`, `arch/arm64/devices.c`, `arch/arm64/libc/assert.h`, `arch/arm64/libc/errno.h`, `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/strings.h`
-- `program` | files=242 | mentions=561 | `arch/arm64/clone.c`, `arch/arm64/linux_sys.c`, `arch/arm64/platform.c`, `arch/arm64/process.c`, `arch/arm64/task.c`, `arch/arm64/task.h`, `arch/arm64/user.c`, `arch/arm64/user.h`, `arch/x86/bochs_vbe.c`, `drivers/ide.c`
-- `can` | files=233 | mentions=306 | `arch/arm64/linux_sys.c`, `arch/arm64/user.h`, `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/ahci.c`, `drivers/intel_nic.c`, `drivers/sb16.c`, `drivers/usbhid.c`, `drivers/xhci.c`, `fs/fat32.c`
-- `under` | files=227 | mentions=258 | `boot/uefi_stub.c`, `drivers/ide.c`, `drivers/pcm2.c`, `drivers/usbblk.c`, `drivers/usbhid.c`, `fs/kfile.c`, `fs/pcache.c`, `fs/vfs.c`, `fs/zip.c`, `headers/arch/x86/cpu_setup.h`
-- `one` | files=221 | mentions=902 | `arch/arm64/devices.c`, `arch/arm64/linux_sys.c`, `arch/arm64/platform.c`, `arch/arm64/process.c`, `arch/arm64/task.c`, `arch/arm64/user.c`, `arch/arm64/user.h`, `arch/x86/bochs_vbe.c`, `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`
-- `kernel` | files=203 | mentions=488 | `arch/arm64/arm64.h`, `arch/arm64/devices.c`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/linux_sys.c`, `arch/arm64/main.c`, `arch/arm64/process.c`, `arch/arm64/task.c`, `arch/arm64/task.h`, `arch/arm64/user.c`
-- `read` | files=199 | mentions=602 | `arch/arm64/absent.c`, `arch/arm64/devices.c`, `arch/arm64/linux_sys.c`, `arch/arm64/platform.c`, `arch/arm64/user.h`, `arch/x86/bochs_vbe.c`, `arch/x86/boot/stage1.S`, `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/ahci.c`
-- `see` | files=198 | mentions=210 | `arch/arm64/user.c`, `arch/arm64/user.h`, `drivers/fdt.c`, `drivers/kbd.c`, `drivers/virtio_mmio.c`, `drivers/xhci.c`, `fs/kfile.c`, `fs/pcache.c`, `headers/arch/x86/hal_io.h`, `headers/ext4.h`
-- `version` | files=194 | mentions=398 | `arch/arm64/absent.c`, `arch/arm64/net_mmio.c`, `drivers/ahci.c`, `drivers/fdt.c`, `drivers/nvme.c`, `drivers/virtio_mmio.c`, `headers/abi.h`, `headers/drivers/ahci.h`, `headers/drivers/nvme.h`, `headers/drivers/xhci.h`
-- `but` | files=192 | mentions=208 | `arch/arm64/libc/stdio.h`, `arch/arm64/task.h`, `drivers/usbhid.c`, `fs/ext4.c`, `headers/acpi.h`, `headers/arch/arm64/platform.h`, `headers/net.h`, `kernel/console.c`, `kernel/console_in.c`, `kernel/percpu_rq.c`
-- `later` | files=190 | mentions=209 | `drivers/usbblk.c`, `drivers/usbhid.c`, `fs/ext4.c`, `fs/kfile.c`, `headers/acpi.h`, `headers/arch/arm64/hal_io.h`, `headers/arch/x86/hal_io.h`, `headers/arch/x86/mmu_ops.h`, `headers/arena.h`, `headers/drivers/pci.h`
-- `when` | files=189 | mentions=637 | `arch/arm64/arm64.h`, `arch/arm64/clone.c`, `arch/arm64/devices.c`, `arch/arm64/linux_sys.c`, `arch/arm64/task.c`, `arch/arm64/task.h`, `arch/arm64/user.c`, `arch/arm64/user.h`, `boot/uefi_stub.c`, `drivers/ahci.c`
+- `progs` | files=372 | mentions=395 | `arch/common/linux_sys.c`, `headers/vga_fb.h`, `headers/vga_fx.h`, `progs/asm/aes.s`, `progs/asm/cp.s`, `progs/asm/cvmfmt.s`, `progs/asm/fib.s`, `progs/asm/freedom.s`, `progs/asm/grep.s`, `progs/asm/head.s`
+- `docstring` | files=275 | mentions=2416 | `arch/arm64/platform.c`, `arch/arm64/start.S`, `arch/common/absent.c`, `arch/common/clock.c`, `arch/common/clone.c`, `arch/common/devices.c`, `arch/common/libc/assert.h`, `arch/common/libc/errno.h`, `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`
+- `free` | files=271 | mentions=589 | `arch/common/absent.c`, `arch/common/clock.c`, `arch/common/libc/stdlib.h`, `arch/common/linux_sys.c`, `arch/common/net_mmio.c`, `arch/common/process.c`, `arch/common/task.c`, `arch/common/user.c`, `arch/common/user.h`, `arch/riscv64/start.S`
+- `without` | files=269 | mentions=540 | `arch/arm64/platform.c`, `arch/common/clone.c`, `arch/common/linux_sys.c`, `arch/common/port.h`, `arch/common/user.c`, `arch/common/user.h`, `arch/x86/ctx_sw.S`, `drivers/ahci.c`, `drivers/fdt.c`, `drivers/usbblk.c`
+- `any` | files=266 | mentions=516 | `arch/common/clone.c`, `arch/common/task.h`, `arch/riscv64/platform.c`, `arch/x86/boot/stage2.S`, `drivers/ide.c`, `drivers/kbd.c`, `drivers/usbhid.c`, `drivers/xhci.c`, `fs/ext4.c`, `fs/kfile.c`
+- `program` | files=253 | mentions=616 | `arch/arm64/platform.c`, `arch/common/clone.c`, `arch/common/linux_sys.c`, `arch/common/process.c`, `arch/common/task.c`, `arch/common/task.h`, `arch/common/user.c`, `arch/common/user.h`, `arch/riscv64/platform.c`, `arch/riscv64/start.S`
+- `one` | files=239 | mentions=978 | `arch/arm64/platform.c`, `arch/common/devices.c`, `arch/common/linux_sys.c`, `arch/common/port.h`, `arch/common/process.c`, `arch/common/task.c`, `arch/common/user.c`, `arch/common/user.h`, `arch/riscv64/platform.c`, `arch/x86/bochs_vbe.c`
+- `can` | files=237 | mentions=311 | `arch/common/linux_sys.c`, `arch/common/user.h`, `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/ahci.c`, `drivers/intel_nic.c`, `drivers/sb16.c`, `drivers/usbhid.c`, `drivers/xhci.c`, `fs/fat32.c`
+- `under` | files=233 | mentions=273 | `boot/uefi_stub.c`, `drivers/ide.c`, `drivers/pcm2.c`, `drivers/usbblk.c`, `drivers/usbhid.c`, `fs/kfile.c`, `fs/pcache.c`, `fs/procfs.c`, `fs/vfs.c`, `fs/zip.c`
+- `kernel` | files=218 | mentions=539 | `arch/arm64/platform.c`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `arch/common/linux_sys.c`, `arch/common/port.h`, `arch/common/process.c`, `arch/common/task.c`, `arch/common/task.h`, `arch/common/user.c`, `arch/common/user.h`
+- `read` | files=207 | mentions=631 | `arch/common/absent.c`, `arch/common/clock.c`, `arch/common/devices.c`, `arch/common/linux_sys.c`, `arch/common/user.h`, `arch/x86/bochs_vbe.c`, `arch/x86/boot/stage1.S`, `arch/x86/boot/stage2.S`, `boot/uefi_stub.c`, `drivers/ahci.c`
+- `when` | files=202 | mentions=687 | `arch/common/clone.c`, `arch/common/devices.c`, `arch/common/linux_sys.c`, `arch/common/port.h`, `arch/common/task.c`, `arch/common/task.h`, `arch/common/user.c`, `arch/common/user.h`, `boot/uefi_stub.c`, `drivers/ahci.c`
+- `see` | files=199 | mentions=211 | `arch/common/user.c`, `arch/common/user.h`, `drivers/fdt.c`, `drivers/kbd.c`, `drivers/virtio_mmio.c`, `drivers/xhci.c`, `fs/kfile.c`, `fs/pcache.c`, `headers/arch/x86/hal_io.h`, `headers/ext4.h`
+- `version` | files=197 | mentions=404 | `arch/common/absent.c`, `arch/common/net_mmio.c`, `drivers/ahci.c`, `drivers/fdt.c`, `drivers/nvme.c`, `drivers/virtio_mmio.c`, `fs/minifs.c`, `fs/procfs.c`, `headers/abi.h`, `headers/arch/riscv64/regs.h`
+- `but` | files=193 | mentions=209 | `arch/common/libc/stdio.h`, `arch/common/task.h`, `drivers/usbhid.c`, `fs/ext4.c`, `headers/acpi.h`, `headers/arch/arm64/platform.h`, `headers/net.h`, `headers/sched.h`, `kernel/console.c`, `kernel/console_in.c`
+- `later` | files=191 | mentions=216 | `drivers/usbblk.c`, `drivers/usbhid.c`, `fs/ext4.c`, `fs/kfile.c`, `headers/acpi.h`, `headers/arch/arm64/hal_io.h`, `headers/arch/riscv64/hal_io.h`, `headers/arch/x86/hal_io.h`, `headers/arch/x86/mmu_ops.h`, `headers/arena.h`
+- `more` | files=190 | mentions=216 | `arch/common/user.c`, `arch/common/user.h`, `drivers/usbblk.c`, `fs/pcache.c`, `headers/drivers/pci.h`, `headers/net/net_config.h`, `headers/pcache.h`, `headers/pty.h`, `headers/vga_fb.h`, `headers/wm_chrome.h`
+- `return` | files=189 | mentions=1671 | `arch/arm64/platform.c`, `arch/common/clone.c`, `arch/common/devices.c`, `arch/common/linux_sys.c`, `arch/common/net_mmio.c`, `arch/common/task.c`, `arch/common/task.h`, `arch/common/user.c`, `arch/common/user.h`, `arch/riscv64/platform.c`
 - `doomgeneric` | files=189 | mentions=212 | `headers/vga_fx.h`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`
-- `more` | files=189 | mentions=211 | `arch/arm64/user.c`, `arch/arm64/user.h`, `drivers/usbblk.c`, `fs/pcache.c`, `headers/drivers/pci.h`, `headers/net/net_config.h`, `headers/pcache.h`, `headers/pty.h`, `headers/vga_fb.h`, `headers/wm_chrome.h`
-- `either` | files=186 | mentions=192 | `drivers/usbhid.c`, `drivers/xhci.c`, `fs/pcache.c`, `headers/drivers/pci.h`, `headers/drivers/xhci.h`, `headers/pcache.h`, `headers/pty.h`, `headers/wm_blur.h`, `kernel/console_in.c`, `kernel/vga_fb.c`
-- `purpose` | files=183 | mentions=183 | `kernel/mm/paging.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`
-- `gnu` | files=182 | mentions=353 | `progs/arm64/a64proc.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`
-- `even` | files=180 | mentions=182 | `headers/ext4.h`, `headers/ui_font.h`, `kernel/mm/paging.c`, `kernel/string.c`, `kernel/syscalls.c`, `kernel/vga_fb.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`
-- `public` | files=179 | mentions=355 | `headers/sign.h`, `headers/tls.h`, `headers/vga_fb.h`, `kernel/ed25519.c`, `net/tls_crypto.c`, `net/tls_x509.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`
-- `max` | files=178 | mentions=731 | `arch/arm64/clone.c`, `arch/arm64/devices.c`, `arch/arm64/linux_sys.c`, `arch/arm64/net_mmio.c`, `arch/arm64/task.c`, `arch/arm64/task.h`, `arch/arm64/user.c`, `arch/arm64/user.h`, `boot/uefi_stub.c`, `drivers/ahci.c`
-- `return` | files=177 | mentions=1490 | `arch/arm64/clone.c`, `arch/arm64/devices.c`, `arch/arm64/linux_sys.c`, `arch/arm64/net_mmio.c`, `arch/arm64/platform.c`, `arch/arm64/task.c`, `arch/arm64/task.h`, `arch/arm64/user.c`, `arch/arm64/user.h`, `arch/x86/bochs_vbe.c`
+- `int` | files=187 | mentions=1782 | `arch/arm64/platform.c`, `arch/common/clone.c`, `arch/common/linux_sys.c`, `arch/common/net_mmio.c`, `arch/common/port.h`, `arch/common/process.c`, `arch/common/task.c`, `arch/common/task.h`, `arch/common/user.c`, `arch/common/user.h`
+- `max` | files=187 | mentions=770 | `arch/common/clone.c`, `arch/common/devices.c`, `arch/common/linux_sys.c`, `arch/common/net_mmio.c`, `arch/common/task.c`, `arch/common/task.h`, `arch/common/user.c`, `arch/common/user.h`, `boot/uefi_stub.c`, `drivers/ahci.c`
+- `either` | files=187 | mentions=195 | `drivers/usbhid.c`, `drivers/xhci.c`, `fs/pcache.c`, `headers/drivers/pci.h`, `headers/drivers/xhci.h`, `headers/exec_image.h`, `headers/pcache.h`, `headers/pty.h`, `headers/wm_blur.h`, `kernel/console_in.c`
+- `purpose` | files=186 | mentions=186 | `kernel/mm/paging.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`
+- `gnu` | files=184 | mentions=355 | `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_loop.c`
+- `every` | files=181 | mentions=420 | `arch/arm64/platform.c`, `arch/common/memory.c`, `arch/common/port.h`, `arch/common/ramdisk.S`, `arch/common/task.h`, `arch/common/user.c`, `arch/common/user.h`, `drivers/kbd.c`, `drivers/usbblk.c`, `drivers/usbhid.c`
+- `even` | files=181 | mentions=183 | `headers/ext4.h`, `headers/ui_font.h`, `kernel/mm/paging.c`, `kernel/string.c`, `kernel/syscalls.c`, `kernel/vga_fb.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`
+- `public` | files=180 | mentions=356 | `headers/sign.h`, `headers/tls.h`, `headers/vga_fb.h`, `kernel/ed25519.c`, `net/tls_crypto.c`, `net/tls_x509.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`
+- `file` | files=178 | mentions=755 | `arch/common/clone.c`, `arch/common/devices.c`, `arch/common/libc/stdio.h`, `arch/common/linux_sys.c`, `arch/common/task.c`, `arch/common/user.c`, `arch/common/user.h`, `boot/uefi_stub.c`, `drivers/ide.c`, `fs/ext4.c`
 - `published` | files=175 | mentions=176 | `kernel/rcu.c`, `kernel/sched.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`
-- `int` | files=173 | mentions=1686 | `arch/arm64/arm64.h`, `arch/arm64/linux_sys.c`, `arch/arm64/net_mmio.c`, `arch/arm64/process.c`, `arch/arm64/task.c`, `arch/arm64/task.h`, `arch/arm64/user.c`, `arch/arm64/user.h`, `arch/x86/bochs_vbe.c`, `boot/uefi_stub.c`
-- `software` | files=172 | mentions=499 | `drivers/pcspk.c`, `mcp/minios_mcp.py`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`
-- `terms` | files=172 | mentions=176 | `headers/wm_window.h`, `kernel/vga_fb.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`
-- `option` | files=172 | mentions=175 | `headers/sched.h`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`
+- `terms` | files=174 | mentions=179 | `arch/common/linux_sys.c`, `headers/wm_window.h`, `kernel/syscalls.c`, `kernel/vga_fb.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`
+- `software` | files=173 | mentions=500 | `drivers/pcspk.c`, `headers/arch/arm64/machine.h`, `mcp/minios_mcp.py`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`
+- `headers` | files=173 | mentions=194 | `arch/common/libc/time.h`, `arch/x86/ctx_sw.S`, `fs/minifs.c`, `headers/abi.h`, `headers/acpi.h`, `headers/acpi_hw.h`, `headers/ap_stub.h`, `headers/arch/arm64/cpu_ops.h`, `headers/arch/arm64/hal_io.h`, `headers/arch/arm64/machine.h`
 - `license` | files=171 | mentions=511 | `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_loop.c`
 - `general` | files=171 | mentions=341 | `headers/kernel.h`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`
+- `option` | files=171 | mentions=174 | `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_loop.c`
 - `foundation` | files=171 | mentions=172 | `headers/vma.h`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`
 - `hope` | files=171 | mentions=171 | `kernel/shell.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`
 - `implied` | files=171 | mentions=171 | `kernel/shell.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`
 - `modify` | files=171 | mentions=171 | `headers/drivers/pci.h`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`
-- `file` | files=170 | mentions=707 | `arch/arm64/clone.c`, `arch/arm64/devices.c`, `arch/arm64/libc/stdio.h`, `arch/arm64/linux_sys.c`, `arch/arm64/task.c`, `arch/arm64/user.c`, `arch/arm64/user.h`, `boot/uefi_stub.c`, `drivers/ide.c`, `fs/ext4.c`
-- `every` | files=170 | mentions=400 | `arch/arm64/arm64.h`, `arch/arm64/platform.c`, `arch/arm64/ramdisk.S`, `arch/arm64/task.h`, `arch/arm64/user.c`, `arch/arm64/user.h`, `drivers/kbd.c`, `drivers/usbblk.c`, `drivers/usbhid.c`, `drivers/virtio_blk.c`
+- `check` | files=170 | mentions=423 | `arch/common/clone.c`, `arch/common/linux_sys.c`, `arch/common/task.c`, `arch/common/user.h`, `drivers/ahci.c`, `drivers/fdt.c`, `drivers/usbblk.c`, `drivers/xhci.c`, `fs/minifs.c`, `headers/abi.h`
 - `warranty` | files=170 | mentions=340 | `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_loop.c`
 - `copyright` | files=170 | mentions=322 | `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_loop.c`
 - `useful` | files=170 | mentions=171 | `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_loop.c`
@@ -50,71 +52,69 @@ Nouns map atomically to file sets (EXTRACTED); verbs aggregate structural edges 
 - `particular` | files=170 | mentions=170 | `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_loop.c`
 - `redistribute` | files=170 | mentions=170 | `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_loop.c`
 - `howard` | files=168 | mentions=168 | `headers/rtc.h`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`
-- `simon` | files=167 | mentions=167 | `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_items.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_loop.c`
-- `description` | files=163 | mentions=175 | `arch/arm64/linux_sys.c`, `fs/kfile.c`, `headers/kernel.h`, `kernel/acpi_hw.c`, `kernel/kfd_io.c`, `kernel/syscalls.c`, `progs/doomgeneric/am_map.c`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/d_englsh.h`, `progs/doomgeneric/d_event.c`
 
 ## Verb Edges
 
 - `progs` --depends_on--> `but` (strength 1.00)
+- `program` --depends_on--> `free` (strength 0.97)
 - `progs` --depends_on--> `free` (strength 0.97)
 - `any` --depends_on--> `free` (strength 0.96)
-- `program` --depends_on--> `free` (strength 0.96)
+- `free` --depends_on--> `but` (strength 0.96)
+- `free` --depends_on--> `without` (strength 0.96)
+- `program` --depends_on--> `without` (strength 0.96)
 - `without` --depends_on--> `free` (strength 0.96)
-- `can` --depends_on--> `free` (strength 0.95)
-- `free` --depends_on--> `without` (strength 0.95)
-- `free` --depends_on--> `but` (strength 0.94)
-- `program` --depends_on--> `without` (strength 0.94)
+- `any` --depends_on--> `without` (strength 0.94)
+- `can` --depends_on--> `free` (strength 0.94)
+- `free` --depends_on--> `progs` (strength 0.94)
+- `program` --depends_on--> `but` (strength 0.94)
 - `under` --depends_on--> `free` (strength 0.94)
-- `any` --depends_on--> `without` (strength 0.93)
-- `doomgeneric` --depends_on--> `but` (strength 0.93)
-- `free` --depends_on--> `progs` (strength 0.93)
-- `any` --depends_on--> `but` (strength 0.92)
-- `any` --depends_on--> `progs` (strength 0.92)
+- `without` --depends_on--> `but` (strength 0.94)
+- `any` --depends_on--> `but` (strength 0.93)
+- `can` --depends_on--> `but` (strength 0.92)
 - `can` --depends_on--> `without` (strength 0.92)
-- `free` --depends_on--> `any` (strength 0.92)
+- `doomgeneric` --depends_on--> `but` (strength 0.92)
+- `free` --depends_on--> `can` (strength 0.92)
 - `free` --depends_on--> `program` (strength 0.92)
-- `program` --depends_on--> `but` (strength 0.92)
 - `program` --depends_on--> `progs` (strength 0.92)
-- `progs` --depends_on--> `version` (strength 0.92)
 - `under` --depends_on--> `but` (strength 0.92)
-- `without` --depends_on--> `but` (strength 0.92)
+- `under` --depends_on--> `without` (strength 0.92)
 - `without` --depends_on--> `progs` (strength 0.92)
-- `but` --depends_on--> `free` (strength 0.91)
-- `can` --depends_on--> `but` (strength 0.91)
-- `doomgeneric` --depends_on--> `free` (strength 0.91)
-- `free` --depends_on--> `can` (strength 0.91)
-- `gnu` --depends_on--> `but` (strength 0.91)
-- `see` --depends_on--> `free` (strength 0.91)
-- `under` --depends_on--> `without` (strength 0.91)
+- `any` --depends_on--> `can` (strength 0.91)
+- `any` --depends_on--> `progs` (strength 0.91)
+- `free` --depends_on--> `any` (strength 0.91)
+- `free` --depends_on--> `under` (strength 0.91)
+- `program` --depends_on--> `can` (strength 0.91)
+- `progs` --depends_on--> `version` (strength 0.91)
 - `without` --depends_on--> `program` (strength 0.91)
 - `any` --depends_on--> `program` (strength 0.90)
+- `any` --depends_on--> `under` (strength 0.90)
+- `but` --depends_on--> `free` (strength 0.90)
 - `can` --depends_on--> `any` (strength 0.90)
 - `can` --depends_on--> `progs` (strength 0.90)
-- `copyright` --depends_on--> `but` (strength 0.90)
-- `details` --depends_on--> `but` (strength 0.90)
-- `distributed` --depends_on--> `but` (strength 0.90)
-- `doomgeneric` --depends_on--> `progs` (strength 0.90)
-- `either` --depends_on--> `but` (strength 0.90)
-- `even` --depends_on--> `but` (strength 0.90)
-- `fitness` --depends_on--> `but` (strength 0.90)
-- `foundation` --depends_on--> `but` (strength 0.90)
-- `free` --depends_on--> `under` (strength 0.90)
-- `general` --depends_on--> `but` (strength 0.90)
-- `hope` --depends_on--> `but` (strength 0.90)
-- `implied` --depends_on--> `but` (strength 0.90)
+- `doomgeneric` --depends_on--> `free` (strength 0.90)
+- `gnu` --depends_on--> `but` (strength 0.90)
 - `later` --depends_on--> `but` (strength 0.90)
-- `later` --depends_on--> `free` (strength 0.90)
-- `license` --depends_on--> `but` (strength 0.90)
+- `more` --depends_on--> `but` (strength 0.90)
+- `more` --depends_on--> `free` (strength 0.90)
+- `program` --depends_on--> `any` (strength 0.90)
+- `program` --depends_on--> `under` (strength 0.90)
+- `progs` --depends_on--> `program` (strength 0.90)
+- `see` --depends_on--> `but` (strength 0.90)
+- `see` --depends_on--> `free` (strength 0.90)
+- `version` --depends_on--> `but` (strength 0.90)
+- `without` --depends_on--> `any` (strength 0.90)
+- `without` --depends_on--> `can` (strength 0.90)
+- `without` --depends_on--> `under` (strength 0.90)
 
 ## Dialectic
 
-- Thesis: `any` centralizes 255 files; Antithesis: `but` pulls 192 files with 184 shared (Jaccard 0.70); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
-- Thesis: `any` centralizes 255 files; Antithesis: `can` pulls 233 files with 197 shared (Jaccard 0.68); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
-- Thesis: `any` centralizes 255 files; Antithesis: `copyright` pulls 170 files with 170 shared (Jaccard 0.67); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `any` centralizes 255 files; Antithesis: `description` pulls 163 files with 160 shared (Jaccard 0.62); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `any` centralizes 255 files; Antithesis: `details` pulls 170 files with 170 shared (Jaccard 0.67); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `any` centralizes 255 files; Antithesis: `distributed` pulls 170 files with 170 shared (Jaccard 0.67); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `any` centralizes 255 files; Antithesis: `doomgeneric` pulls 189 files with 170 shared (Jaccard 0.62); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `any` centralizes 255 files; Antithesis: `either` pulls 186 files with 180 shared (Jaccard 0.69); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `any` centralizes 255 files; Antithesis: `even` pulls 180 files with 173 shared (Jaccard 0.66); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
-- Thesis: `any` centralizes 255 files; Antithesis: `fitness` pulls 170 files with 170 shared (Jaccard 0.67); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `any` centralizes 266 files; Antithesis: `but` pulls 193 files with 184 shared (Jaccard 0.67); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
+- Thesis: `any` centralizes 266 files; Antithesis: `can` pulls 237 files with 198 shared (Jaccard 0.65); Synthesis: should they merge, split by layer, or keep `depends_on` explicit?
+- Thesis: `any` centralizes 266 files; Antithesis: `copyright` pulls 170 files with 170 shared (Jaccard 0.64); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `any` centralizes 266 files; Antithesis: `details` pulls 170 files with 170 shared (Jaccard 0.64); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `any` centralizes 266 files; Antithesis: `distributed` pulls 170 files with 170 shared (Jaccard 0.64); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `any` centralizes 266 files; Antithesis: `doomgeneric` pulls 189 files with 170 shared (Jaccard 0.60); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `any` centralizes 266 files; Antithesis: `either` pulls 187 files with 180 shared (Jaccard 0.66); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `any` centralizes 266 files; Antithesis: `even` pulls 181 files with 173 shared (Jaccard 0.63); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `any` centralizes 266 files; Antithesis: `fitness` pulls 170 files with 170 shared (Jaccard 0.64); Synthesis: should they merge, split by layer, or keep `bridges` explicit?
+- Thesis: `any` centralizes 266 files; Antithesis: `foundation` pulls 171 files with 170 shared (Jaccard 0.64); Synthesis: should they merge, split by layer, or keep `bridges` explicit?

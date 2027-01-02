@@ -116,7 +116,7 @@ Docstring: True when a USB keyboard is driving the input path, so the keyboard d
 
 **Returns:** `int`
 
-*Called by:* [`tables`](kernel.c.md#tables)
+*Called by:* [`tables`](kernel.c.md#tables), [`console_input_pending`](kernel.console_in.c.md#console_input_pending)
 
 ---
 

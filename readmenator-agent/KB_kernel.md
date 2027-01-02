@@ -1,5 +1,5 @@
-# Subsystem: kernel (page 1 of 5)
-Pages: [KB_kernel.md](KB_kernel.md), [KB_kernel_p2.md](KB_kernel_p2.md), [KB_kernel_p3.md](KB_kernel_p3.md), [KB_kernel_p4.md](KB_kernel_p4.md), [KB_kernel_p5.md](KB_kernel_p5.md)
+# Subsystem: kernel (page 1 of 6)
+Pages: [KB_kernel.md](KB_kernel.md), [KB_kernel_p2.md](KB_kernel_p2.md), [KB_kernel_p3.md](KB_kernel_p3.md), [KB_kernel_p4.md](KB_kernel_p4.md), [KB_kernel_p5.md](KB_kernel_p5.md), [KB_kernel_p6.md](KB_kernel_p6.md)
 
 ## kernel/abi.c
 - Doc: Docstring: kernel/abi.c -- Boot-time ABI manifest gate.
@@ -157,83 +157,83 @@ Pages: [KB_kernel.md](KB_kernel.md), [KB_kernel_p2.md](KB_kernel_p2.md), [KB_ker
 - Layer: utility
 - Language: c
 - Symbols:
-  - `vga_get_x` (function, line 18) `int vga_get_x(void)`
-  - `vga_get_y` (function, line 19) `int vga_get_y(void)`
-  - `vga_set_xy` (function, line 20) `void vga_set_xy(int x, int y)`
-  - `vga_get_color` (function, line 21) `char vga_get_color(void)`
-  - `vga_offset` (function, line 23) `static inline unsigned vga_offset(int x, int y)`
-  - `vga_clear` (function, line 25) `void vga_clear(void)`
-  - `vga_set_cursor` (function, line 36) `void vga_set_cursor(int x, int y)`
-  - `vga_scroll` (function, line 41) `void vga_scroll(void)`
-  - `vga_newline` (function, line 60) `void vga_newline(void)`
-  - `vga_cursor_enable` (function, line 66) `void vga_cursor_enable(int on)`
-  - `vga_raw_space` (function, line 70) `static void vga_raw_space(void)`
-  - `redir_grow` (function, line 92) `static int redir_grow(void)`
-  - `redirect_active` (function, line 102) `int redirect_active(void)`
-  - `redirect_putc` (function, line 104) `static int redirect_putc(char c)`
-  - `redirect_suspend` (function, line 111) `int redirect_suspend(void)`
-  - `redirect_resume` (function, line 117) `void redirect_resume(int was)`
-  - `redirect_begin` (function, line 121) `int redirect_begin(void)`
-  - `redirect_commit` (function, line 129) `int redirect_commit(const char *path, int append_mode)`
-  - `redirect_pending` (function, line 167) `unsigned long redirect_pending(void)`
-  - `redirect_take_into` (function, line 178) `unsigned long redirect_take_into(char *dst, unsigned long cap,
+  - `vga_get_x` (function, line 19) `int vga_get_x(void)`
+  - `vga_get_y` (function, line 20) `int vga_get_y(void)`
+  - `vga_set_xy` (function, line 21) `void vga_set_xy(int x, int y)`
+  - `vga_get_color` (function, line 22) `char vga_get_color(void)`
+  - `vga_offset` (function, line 24) `static inline unsigned vga_offset(int x, int y)`
+  - `vga_clear` (function, line 26) `void vga_clear(void)`
+  - `vga_set_cursor` (function, line 37) `void vga_set_cursor(int x, int y)`
+  - `vga_scroll` (function, line 42) `void vga_scroll(void)`
+  - `vga_newline` (function, line 61) `void vga_newline(void)`
+  - `vga_cursor_enable` (function, line 67) `void vga_cursor_enable(int on)`
+  - `vga_raw_space` (function, line 71) `static void vga_raw_space(void)`
+  - `redir_grow` (function, line 93) `static int redir_grow(void)`
+  - `redirect_active` (function, line 103) `int redirect_active(void)`
+  - `redirect_putc` (function, line 105) `static int redirect_putc(char c)`
+  - `redirect_suspend` (function, line 112) `int redirect_suspend(void)`
+  - `redirect_resume` (function, line 118) `void redirect_resume(int was)`
+  - `redirect_begin` (function, line 122) `int redirect_begin(void)`
+  - `redirect_commit` (function, line 130) `int redirect_commit(const char *path, int append_mode)`
+  - `redirect_pending` (function, line 168) `unsigned long redirect_pending(void)`
+  - `redirect_take_into` (function, line 179) `unsigned long redirect_take_into(char *dst, unsigned long cap,
         unsigned long *len_out)`
-  - `redirect_discard` (function, line 198) `void redirect_discard(void)`
-  - `console_turn_begin` (function, line 211) `void console_turn_begin(console_turn_t *turn)`
-  - `console_turn_end` (function, line 221) `void console_turn_end(const console_turn_t *turn)`
-  - `vga_line_feed` (function, line 234) `static void vga_line_feed(void)`
-  - `console_flush` (function, line 243) `void console_flush(int now)`
-  - `vga_putc` (function, line 252) `void vga_putc(char c)`
-  - `vga_puts` (function, line 298) `void vga_puts(const char *s)`
-  - `register_libc_symbols` (function, line 302) `void register_libc_symbols(void)`
+  - `redirect_discard` (function, line 199) `void redirect_discard(void)`
+  - `console_turn_begin` (function, line 212) `void console_turn_begin(console_turn_t *turn)`
+  - `console_turn_end` (function, line 222) `void console_turn_end(const console_turn_t *turn)`
+  - `vga_line_feed` (function, line 235) `static void vga_line_feed(void)`
+  - `console_flush` (function, line 244) `void console_flush(int now)`
+  - `vga_putc` (function, line 253) `void vga_putc(char c)`
+  - `vga_puts` (function, line 299) `void vga_puts(const char *s)`
+  - `register_libc_symbols` (function, line 303) `void register_libc_symbols(void)`
   - `XXH_STATIC_LINKING_ONLY` (macro, line 4) `#define XXH_STATIC_LINKING_ONLY`
-  - `REDIR_INITIAL_CAP` (macro, line 78) `#define REDIR_INITIAL_CAP`
-  - `REDIR_MAX_BYTES` (macro, line 79) `#define REDIR_MAX_BYTES`
-  - `CONSOLE_TURN_SPINS` (macro, line 209) `#define CONSOLE_TURN_SPINS`
-  - `VGA_LINE_MAX` (macro, line 229) `#define VGA_LINE_MAX`
-- Depends on: `headers/sched.h`, `headers/vga_fb.h`
+  - `REDIR_INITIAL_CAP` (macro, line 79) `#define REDIR_INITIAL_CAP`
+  - `REDIR_MAX_BYTES` (macro, line 80) `#define REDIR_MAX_BYTES`
+  - `CONSOLE_TURN_SPINS` (macro, line 210) `#define CONSOLE_TURN_SPINS`
+  - `VGA_LINE_MAX` (macro, line 230) `#define VGA_LINE_MAX`
+- Depends on: `headers/sched.h`, `headers/syscalls_desktop.h`, `headers/vga_fb.h`
 
 ## kernel/console_in.c
 - Doc: Docstring: Console input device (kernel/console_in.c).
 - Layer: utility
 - Language: c
 - Symbols:
-  - `console_stdin_push` (function, line 34) `int console_stdin_push(const char *data, unsigned long len)`
-  - `console_stdin_clear` (function, line 48) `void console_stdin_clear(void)`
-  - `console_stdin_active` (function, line 58) `int console_stdin_active(void)`
-  - `pb_empty` (function, line 62) `static int pb_empty(void)`
-  - `pb_count` (function, line 63) `static int pb_count(void)`
-  - `pb_push_back` (function, line 64) `static void pb_push_back(unsigned char c)`
-  - `pb_push_front` (function, line 69) `static void pb_push_front(unsigned char c)`
-  - `pb_pop` (function, line 74) `static int pb_pop(void)`
-  - `pb_peek` (function, line 80) `static int pb_peek(void)`
-  - `console_ungetc` (function, line 87) `void console_ungetc(unsigned char c)`
-  - `console_poll_usb` (function, line 95) `static void console_poll_usb(void)`
-  - `console_ps2_live` (function, line 108) `static int console_ps2_live(void)`
-  - `raw_blocking_getc` (function, line 120) `static int raw_blocking_getc(void)`
-  - `raw_try_getc` (function, line 145) `static int raw_try_getc(void)`
-  - `ESC` (function, line 163) `* The bound keeps a bare ESC (never completed into a sequence) from
+  - `console_stdin_push` (function, line 35) `int console_stdin_push(const char *data, unsigned long len)`
+  - `console_stdin_clear` (function, line 49) `void console_stdin_clear(void)`
+  - `console_stdin_active` (function, line 59) `int console_stdin_active(void)`
+  - `pb_empty` (function, line 63) `static int pb_empty(void)`
+  - `pb_count` (function, line 64) `static int pb_count(void)`
+  - `pb_push_back` (function, line 65) `static void pb_push_back(unsigned char c)`
+  - `pb_push_front` (function, line 70) `static void pb_push_front(unsigned char c)`
+  - `pb_pop` (function, line 75) `static int pb_pop(void)`
+  - `pb_peek` (function, line 81) `static int pb_peek(void)`
+  - `console_ungetc` (function, line 88) `void console_ungetc(unsigned char c)`
+  - `console_poll_usb` (function, line 96) `static void console_poll_usb(void)`
+  - `console_ps2_live` (function, line 109) `static int console_ps2_live(void)`
+  - `console_input_pending` (function, line 119) `int console_input_pending(void)`
+  - `raw_try_getc` (function, line 156) `static int raw_try_getc(void)`
+  - `ESC` (function, line 174) `* The bound keeps a bare ESC (never completed into a sequence) from
  * hanging the reader. */
 #de...`
-  - `consume_page_after_esc` (function, line 184) `static int consume_page_after_esc(void)`
-  - `console_history_page` (function, line 210) `void console_history_page(int dir)`
-  - `console_getc` (function, line 223) `int console_getc(void)`
-  - `console_tty_read` (function, line 254) `long console_tty_read(char *buf, unsigned cnt)`
-  - `console_peek` (function, line 288) `int console_peek(void)`
-  - `console_raw_try` (function, line 301) `int console_raw_try(void)`
-  - `console_raw_get` (function, line 305) `int console_raw_get(void)`
-  - `console_job_try` (function, line 312) `int console_job_try(void)`
-  - `console_job_get` (function, line 322) `int console_job_get(void)`
-  - `scrollback_render` (function, line 338) `static void scrollback_render(int voff, int total, const unsigned char *saved)`
-  - `sb_next` (function, line 366) `static int sb_next(void)`
-  - `scrollback_view` (function, line 376) `static void scrollback_view(int initial_dir)`
-  - `PB_LEN` (macro, line 20) `#define PB_LEN`
-  - `MAX_SEQ_POLL` (macro, line 165) `#define MAX_SEQ_POLL`
-  - `SB_LEN` (macro, line 336) `#define SB_LEN`
-  - `SB_PGUP` (macro, line 359) `#define SB_PGUP`
-  - `SB_PGDN` (macro, line 360) `#define SB_PGDN`
-  - `SB_EXIT` (macro, line 361) `#define SB_EXIT`
-- Depends on: `headers/drivers/kbd.h`, `headers/drivers/usbhid.h`, `headers/drivers/xhci.h`, `headers/kernel/console_in.h`, `headers/pipe.h`, `headers/settings.h`, `headers/tty.h`, `headers/vga_fb.h`
+  - `consume_page_after_esc` (function, line 195) `static int consume_page_after_esc(void)`
+  - `console_history_page` (function, line 221) `void console_history_page(int dir)`
+  - `console_getc` (function, line 234) `int console_getc(void)`
+  - `console_tty_read` (function, line 265) `long console_tty_read(char *buf, unsigned cnt)`
+  - `console_peek` (function, line 299) `int console_peek(void)`
+  - `console_raw_try` (function, line 312) `int console_raw_try(void)`
+  - `console_raw_get` (function, line 316) `int console_raw_get(void)`
+  - `console_job_try` (function, line 323) `int console_job_try(void)`
+  - `console_job_get` (function, line 333) `int console_job_get(void)`
+  - `scrollback_render` (function, line 349) `static void scrollback_render(int voff, int total, const unsigned char *saved)`
+  - `sb_next` (function, line 377) `static int sb_next(void)`
+  - `scrollback_view` (function, line 387) `static void scrollback_view(int initial_dir)`
+  - `PB_LEN` (macro, line 21) `#define PB_LEN`
+  - `MAX_SEQ_POLL` (macro, line 176) `#define MAX_SEQ_POLL`
+  - `SB_LEN` (macro, line 347) `#define SB_LEN`
+  - `SB_PGUP` (macro, line 370) `#define SB_PGUP`
+  - `SB_PGDN` (macro, line 371) `#define SB_PGDN`
+  - `SB_EXIT` (macro, line 372) `#define SB_EXIT`
+- Depends on: `headers/drivers/kbd.h`, `headers/drivers/usbhid.h`, `headers/drivers/xhci.h`, `headers/kernel/console_in.h`, `headers/pipe.h`, `headers/sched.h`, `headers/settings.h`, `headers/tty.h`, `headers/vga_fb.h`
 
 ## kernel/cred.c
 - Doc: Docstring: cred.c -- Unix credential transitions shared by the syscall
@@ -263,51 +263,77 @@ Pages: [KB_kernel.md](KB_kernel.md), [KB_kernel_p2.md](KB_kernel_p2.md), [KB_ker
 - Layer: utility
 - Language: c
 - Symbols:
-  - `kout_sink` (struct, line 281)
-  - `n_strcmp` (function, line 22) `static int64_t n_strcmp(void *vm, int ac, uint64_t *av)`
-  - `n_strncmp` (function, line 28) `static int64_t n_strncmp(void *vm, int ac, uint64_t *av)`
-  - `n_strcpy` (function, line 35) `static int64_t n_strcpy(void *vm, int ac, uint64_t *av)`
-  - `n_strncpy` (function, line 41) `static int64_t n_strncpy(void *vm, int ac, uint64_t *av)`
-  - `n_memcpy` (function, line 48) `static int64_t n_memcpy(void *vm, int ac, uint64_t *av)`
-  - `n_memset` (function, line 55) `static int64_t n_memset(void *vm, int ac, uint64_t *av)`
-  - `n_memmove` (function, line 61) `static int64_t n_memmove(void *vm, int ac, uint64_t *av)`
-  - `n_memcmp` (function, line 68) `static int64_t n_memcmp(void *vm, int ac, uint64_t *av)`
-  - `n_strchr` (function, line 75) `static int64_t n_strchr(void *vm, int ac, uint64_t *av)`
-  - `n_strstr` (function, line 81) `static int64_t n_strstr(void *vm, int ac, uint64_t *av)`
-  - `n_malloc` (function, line 88) `static int64_t n_malloc(void *vm, int ac, uint64_t *av)`
-  - `n_free` (function, line 93) `static int64_t n_free(void *vm, int ac, uint64_t *av)`
-  - `n_calloc` (function, line 98) `static int64_t n_calloc(void *vm, int ac, uint64_t *av)`
-  - `n_realloc` (function, line 106) `static int64_t n_realloc(void *vm, int ac, uint64_t *av)`
-  - `n_exit` (function, line 114) `static int64_t n_exit(void *vm, int ac, uint64_t *av)`
-  - `n_fopen` (function, line 121) `static int64_t n_fopen(void *vm, int ac, uint64_t *av)`
-  - `n_fclose` (function, line 128) `static int64_t n_fclose(void *vm, int ac, uint64_t *av)`
-  - `n_fread` (function, line 134) `static int64_t n_fread(void *vm, int ac, uint64_t *av)`
-  - `n_fwrite` (function, line 141) `static int64_t n_fwrite(void *vm, int ac, uint64_t *av)`
-  - `n_fseek` (function, line 148) `static int64_t n_fseek(void *vm, int ac, uint64_t *av)`
-  - `n_ftell` (function, line 154) `static int64_t n_ftell(void *vm, int ac, uint64_t *av)`
-  - `n_rewind` (function, line 160) `static int64_t n_rewind(void *vm, int ac, uint64_t *av)`
-  - `n_fputs` (function, line 167) `static int64_t n_fputs(void *vm, int ac, uint64_t *av)`
-  - `n_fputc` (function, line 173) `static int64_t n_fputc(void *vm, int ac, uint64_t *av)`
-  - `n_fgetc` (function, line 179) `static int64_t n_fgetc(void *vm, int ac, uint64_t *av)`
-  - `n_ungetc` (function, line 185) `static int64_t n_ungetc(void *vm, int ac, uint64_t *av)`
-  - `n_fflush` (function, line 191) `static int64_t n_fflush(void *vm, int ac, uint64_t *av)`
-  - `n_putchar` (function, line 197) `static int64_t n_putchar(void *vm, int ac, uint64_t *av)`
-  - `n_write` (function, line 204) `static int64_t n_write(void *vm, int ac, uint64_t *av)`
-  - `n_read` (function, line 213) `static int64_t n_read(void *vm, int ac, uint64_t *av)`
-  - `n_puts` (function, line 228) `static int64_t n_puts(void *vm, int ac, uint64_t *av)`
-  - `n_atol` (function, line 236) `static int64_t n_atol(void *vm, int ac, uint64_t *av)`
-  - `n_strtol` (function, line 249) `static int64_t n_strtol(void *vm, int ac, uint64_t *av)`
-  - `n_stderr_addr` (function, line 262) `static int64_t n_stderr_addr(void *vm, int ac, uint64_t *av)`
-  - `n_stdout_addr` (function, line 267) `static int64_t n_stdout_addr(void *vm, int ac, uint64_t *av)`
-  - `n_stdin_addr` (function, line 272) `static int64_t n_stdin_addr(void *vm, int ac, uint64_t *av)`
-  - `kout_char` (function, line 288) `static void kout_char(void *ctx, char c)`
-  - `kout_uint` (function, line 300) `static void kout_uint(void *ctx, unsigned long long v, int base, int upper)`
-  - `kformat` (function, line 313) `static void kformat(void *ctx, const char *fmt, uint64_t *argv, int argc)`
-  - `n_fprintf` (function, line 390) `static int64_t n_fprintf(void *vm, int ac, uint64_t *av)`
-  - `n_printf` (function, line 403) `static int64_t n_printf(void *vm, int ac, uint64_t *av)`
-  - `n_sprintf` (function, line 418) `static int64_t n_sprintf(void *vm, int ac, uint64_t *av)`
-  - `register_host_natives` (function, line 452) `static void register_host_natives(CvmState *vm)`
-  - `cvm_main` (function, line 497) `int cvm_main(int argc, char **argv)`
+  - `kout_sink` (struct, line 413)
+  - `bx_range_ok` (function, line 30) `static int bx_range_ok(const CvmState *vm, uint64_t a, size_t s)`
+  - `bx_str_ok` (function, line 53) `static int bx_str_ok(const CvmState *vm, uint64_t a, size_t maxlen)`
+  - `n_bx_kbd` (function, line 61) `static int64_t n_bx_kbd(void *vm, int ac, uint64_t *av)`
+  - `n_bx_kbd_raw` (function, line 66) `static int64_t n_bx_kbd_raw(void *vm, int ac, uint64_t *av)`
+  - `n_bx_time` (function, line 71) `static int64_t n_bx_time(void *vm, int ac, uint64_t *av)`
+  - `n_bx_vga_mode` (function, line 91) `static int64_t n_bx_vga_mode(void *vm, int ac, uint64_t *av)`
+  - `n_bx_gfx_present` (function, line 96) `static int64_t n_bx_gfx_present(void *vm, int ac, uint64_t *av)`
+  - `n_bx_gfx_zoom` (function, line 101) `static int64_t n_bx_gfx_zoom(void *vm, int ac, uint64_t *av)`
+  - `n_bx_gfx_palette` (function, line 106) `static int64_t n_bx_gfx_palette(void *vm, int ac, uint64_t *av)`
+  - `n_bx_gfx_blit` (function, line 112) `static int64_t n_bx_gfx_blit(void *vm, int ac, uint64_t *av)`
+  - `n_bx_gfx_title` (function, line 120) `static int64_t n_bx_gfx_title(void *vm, int ac, uint64_t *av)`
+  - `n_bx_pcspk_init` (function, line 131) `static int64_t n_bx_pcspk_init(void *vm, int ac, uint64_t *av)`
+  - `n_bx_pcspk_tone` (function, line 137) `static int64_t n_bx_pcspk_tone(void *vm, int ac, uint64_t *av)`
+  - `n_bx_pcspk_vol` (function, line 143) `static int64_t n_bx_pcspk_vol(void *vm, int ac, uint64_t *av)`
+  - `n_strlen` (function, line 148) `static int64_t n_strlen(void *vm, int ac, uint64_t *av)`
+  - `n_strcmp` (function, line 154) `static int64_t n_strcmp(void *vm, int ac, uint64_t *av)`
+  - `n_strncmp` (function, line 160) `static int64_t n_strncmp(void *vm, int ac, uint64_t *av)`
+  - `n_strcpy` (function, line 167) `static int64_t n_strcpy(void *vm, int ac, uint64_t *av)`
+  - `n_strncpy` (function, line 173) `static int64_t n_strncpy(void *vm, int ac, uint64_t *av)`
+  - `n_memcpy` (function, line 180) `static int64_t n_memcpy(void *vm, int ac, uint64_t *av)`
+  - `n_memset` (function, line 187) `static int64_t n_memset(void *vm, int ac, uint64_t *av)`
+  - `n_memmove` (function, line 193) `static int64_t n_memmove(void *vm, int ac, uint64_t *av)`
+  - `n_memcmp` (function, line 200) `static int64_t n_memcmp(void *vm, int ac, uint64_t *av)`
+  - `n_strchr` (function, line 207) `static int64_t n_strchr(void *vm, int ac, uint64_t *av)`
+  - `n_strstr` (function, line 213) `static int64_t n_strstr(void *vm, int ac, uint64_t *av)`
+  - `n_malloc` (function, line 220) `static int64_t n_malloc(void *vm, int ac, uint64_t *av)`
+  - `n_free` (function, line 225) `static int64_t n_free(void *vm, int ac, uint64_t *av)`
+  - `n_calloc` (function, line 230) `static int64_t n_calloc(void *vm, int ac, uint64_t *av)`
+  - `n_realloc` (function, line 238) `static int64_t n_realloc(void *vm, int ac, uint64_t *av)`
+  - `n_exit` (function, line 246) `static int64_t n_exit(void *vm, int ac, uint64_t *av)`
+  - `n_fopen` (function, line 253) `static int64_t n_fopen(void *vm, int ac, uint64_t *av)`
+  - `n_fclose` (function, line 260) `static int64_t n_fclose(void *vm, int ac, uint64_t *av)`
+  - `n_fread` (function, line 266) `static int64_t n_fread(void *vm, int ac, uint64_t *av)`
+  - `n_fwrite` (function, line 273) `static int64_t n_fwrite(void *vm, int ac, uint64_t *av)`
+  - `n_fseek` (function, line 280) `static int64_t n_fseek(void *vm, int ac, uint64_t *av)`
+  - `n_ftell` (function, line 286) `static int64_t n_ftell(void *vm, int ac, uint64_t *av)`
+  - `n_rewind` (function, line 292) `static int64_t n_rewind(void *vm, int ac, uint64_t *av)`
+  - `n_fputs` (function, line 299) `static int64_t n_fputs(void *vm, int ac, uint64_t *av)`
+  - `n_fputc` (function, line 305) `static int64_t n_fputc(void *vm, int ac, uint64_t *av)`
+  - `n_fgetc` (function, line 311) `static int64_t n_fgetc(void *vm, int ac, uint64_t *av)`
+  - `n_ungetc` (function, line 317) `static int64_t n_ungetc(void *vm, int ac, uint64_t *av)`
+  - `n_fflush` (function, line 323) `static int64_t n_fflush(void *vm, int ac, uint64_t *av)`
+  - `n_putchar` (function, line 329) `static int64_t n_putchar(void *vm, int ac, uint64_t *av)`
+  - `n_write` (function, line 336) `static int64_t n_write(void *vm, int ac, uint64_t *av)`
+  - `n_read` (function, line 345) `static int64_t n_read(void *vm, int ac, uint64_t *av)`
+  - `n_puts` (function, line 360) `static int64_t n_puts(void *vm, int ac, uint64_t *av)`
+  - `n_atol` (function, line 368) `static int64_t n_atol(void *vm, int ac, uint64_t *av)`
+  - `n_strtol` (function, line 381) `static int64_t n_strtol(void *vm, int ac, uint64_t *av)`
+  - `n_stderr_addr` (function, line 394) `static int64_t n_stderr_addr(void *vm, int ac, uint64_t *av)`
+  - `n_stdout_addr` (function, line 399) `static int64_t n_stdout_addr(void *vm, int ac, uint64_t *av)`
+  - `n_stdin_addr` (function, line 404) `static int64_t n_stdin_addr(void *vm, int ac, uint64_t *av)`
+  - `kout_char` (function, line 420) `static void kout_char(void *ctx, char c)`
+  - `kout_uint` (function, line 432) `static void kout_uint(void *ctx, unsigned long long v, int base, int upper)`
+  - `kformat` (function, line 445) `static void kformat(void *ctx, const char *fmt, uint64_t *argv, int argc)`
+  - `n_fprintf` (function, line 522) `static int64_t n_fprintf(void *vm, int ac, uint64_t *av)`
+  - `n_printf` (function, line 535) `static int64_t n_printf(void *vm, int ac, uint64_t *av)`
+  - `n_sprintf` (function, line 550) `static int64_t n_sprintf(void *vm, int ac, uint64_t *av)`
+  - `register_host_natives` (function, line 584) `static void register_host_natives(CvmState *vm)`
+  - `cvm_main` (function, line 642) `int cvm_main(int argc, char **argv)`
+  - `sys_minios_kbd` (function, line 19) `extern long sys_minios_kbd(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_minios_kbd_raw` (function, line 20) `extern long sys_minios_kbd_raw(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_minios_vga_mode` (function, line 21) `extern long sys_minios_vga_mode(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_minios_gfx_present` (function, line 22) `extern long sys_minios_gfx_present(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_minios_gfx_zoom` (function, line 23) `extern long sys_minios_gfx_zoom(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_minios_pcspk_vol` (function, line 24) `extern long sys_minios_pcspk_vol(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `pcspk_init` (function, line 25) `extern void pcspk_init(void);`
+  - `pcspk_tone` (function, line 26) `extern void pcspk_tone(unsigned freq);`
+  - `vga_fb_set_gfx_palette` (function, line 27) `extern void vga_fb_set_gfx_palette(const unsigned char *pal);`
+  - `gfx_win_title` (variable, line 28) `extern const char *gfx_win_title;`
+- Depends on: `headers/arch/cpu_ops.h`, `progs/minios_abi.h`
 
 ## kernel/ed25519.c
 - Doc: Docstring: kernel/ed25519.c -- Ed25519 signature verification.
@@ -401,6 +427,31 @@ Pages: [KB_kernel.md](KB_kernel.md), [KB_kernel_p2.md](KB_kernel_p2.md), [KB_ker
   - `ETREL_CHILD_STACK_SZ` (macro, line 133) `#define ETREL_CHILD_STACK_SZ`
 - Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/arch/x86/msr.h`, `headers/drivers/kbd.h`, `headers/proc_sec.h`, `headers/sched.h`, `headers/vga_fb.h`
 
+## kernel/exec_image.c
+- Doc: Docstring: exec_image.c -- program windows shared between processes.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `kept_t` (struct, line 27)
+  - `program_ino` (function, line 42) `static int program_ino(const char *path)`
+  - `kept_find` (function, line 48) `static int kept_find(int ino, unsigned version)`
+  - `kept_put` (function, line 57) `static uint64_t kept_put(int slot)`
+  - `slot_release` (function, line 64) `static void slot_release(int slot)`
+  - `exec_image_open` (function, line 74) `int exec_image_open(const char *path, exec_image_t *img)`
+  - `keep` (function, line 100) `static void keep(exec_image_t *img)`
+  - `exec_image_map` (function, line 124) `int exec_image_map(exec_image_t *img)`
+  - `exec_image_close` (function, line 141) `void exec_image_close(exec_image_t *img, int keep_window)`
+  - `exec_image_release` (function, line 151) `void exec_image_release(int pid)`
+  - `exec_image_bind` (function, line 157) `void exec_image_bind(int pid, const exec_image_t *img)`
+  - `exec_image_inherit` (function, line 162) `void exec_image_inherit(int child, int parent)`
+  - `EXEC_IMAGES` (macro, line 20) `#define EXEC_IMAGES`
+  - `EXEC_IMAGE_NONE` (macro, line 21) `#define EXEC_IMAGE_NONE`
+  - `ERR_NOENT` (macro, line 22) `#define ERR_NOENT`
+  - `ERR_NOEXEC` (macro, line 23) `#define ERR_NOEXEC`
+  - `ERR_NOMEM` (macro, line 24) `#define ERR_NOMEM`
+  - `ELF_IDENT_BYTES` (macro, line 25) `#define ELF_IDENT_BYTES`
+- Depends on: `headers/exec_image.h`, `headers/minifs.h`, `headers/perm.h`, `headers/sched.h`, `headers/spawn.h`
+
 ## kernel/futex.c
 - Doc: Docstring: kernel/futex.c -- Kernel side of the futex contract.
 - Layer: utility
@@ -424,8 +475,8 @@ Pages: [KB_kernel.md](KB_kernel.md), [KB_kernel_p2.md](KB_kernel_p2.md), [KB_ker
 - Language: c
 - Symbols:
   - `kfile_user_read` (function, line 18) `long kfile_user_read(KFILE *f, char *buf, long cnt)`
-  - `kfile_user_write` (function, line 50) `long kfile_user_write(KFILE *f, const char *buf, long cnt)`
-  - `kfile_revents` (function, line 82) `int kfile_revents(KFILE *f)`
+  - `kfile_user_write` (function, line 52) `long kfile_user_write(KFILE *f, const char *buf, long cnt)`
+  - `kfile_revents` (function, line 86) `int kfile_revents(KFILE *f)`
   - `LINUX_EVENTFD_WORD` (macro, line 12) `#define LINUX_EVENTFD_WORD`
 - Depends on: `headers/ksignal.h`, `headers/net.h`, `headers/pty.h`, `headers/sched.h`
 
@@ -442,45 +493,6 @@ Pages: [KB_kernel.md](KB_kernel.md), [KB_kernel_p2.md](KB_kernel_p2.md), [KB_ker
           const char *fmt, ...)`
   - `klog_hexdump` (function, line 119) `void klog_hexdump(log_level_t level, log_subsystem_t subsys,
                   const void *data, ...`
-
-## kernel/ldso_parse.c
-- Doc: Docstring: kernel/ldso_parse.c -- pure dynamic-table parsing (T8 ld.so).
-- Layer: utility
-- Language: c
-- Symbols:
-  - `ldso_rd16` (function, line 18) `static unsigned ldso_rd16(const unsigned char *p)`
-  - `ldso_rd32` (function, line 22) `static unsigned long ldso_rd32(const unsigned char *p)`
-  - `ldso_rd64` (function, line 27) `static unsigned long long ldso_rd64(const unsigned char *p)`
-  - `ldso_slice` (function, line 32) `static int ldso_slice(const unsigned char *file, unsigned long long fsize,
-        unsigned long ...`
-  - `ldso_valid_ehdr` (function, line 40) `static int ldso_valid_ehdr(const unsigned char *file,
-        unsigned long long fsize)`
-  - `ldso_vaddr_to_offset` (function, line 54) `int ldso_vaddr_to_offset(const unsigned char *file,
-        unsigned long long fsize, unsigned lo...`
-  - `ldso_segments` (function, line 86) `int ldso_segments(const unsigned char *file, unsigned long long fsize,
-        LdsoSeg *segs, uns...`
-  - `ldso_find_dynamic` (function, line 120) `int ldso_find_dynamic(const unsigned char *file, unsigned long long fsize,
-        unsigned long ...`
-  - `ldso_scan_dynamic` (function, line 150) `int ldso_scan_dynamic(const unsigned char *file, unsigned long long fsize,
-        unsigned long ...`
-  - `ldso_sym_count` (function, line 213) `int ldso_sym_count(const unsigned char *file, unsigned long long fsize,
-        unsigned long lon...`
-  - `ldso_copy_str` (function, line 227) `int ldso_copy_str(const unsigned char *file, unsigned long long fsize,
-        unsigned long long...`
-  - `ldso_name_eq` (function, line 250) `static int ldso_name_eq(const unsigned char *tab, unsigned long long strsz,
-        unsigned long...`
-  - `ldso_sym_lookup` (function, line 263) `int ldso_sym_lookup(const unsigned char *file, unsigned long long fsize,
-        unsigned long lo...`
-  - `ldso_rela_count` (function, line 296) `int ldso_rela_count(const LdsoDynInfo *info, unsigned *nrela)`
-  - `ldso_read_rela` (function, line 309) `int ldso_read_rela(const unsigned char *file, unsigned long long fsize,
-        unsigned long lon...`
-  - `ldso_basename` (function, line 331) `void ldso_basename(char *out, const char *src)`
-  - `LDSO_EHSIZE` (macro, line 13) `#define LDSO_EHSIZE`
-  - `LDSO_PHENTSZ` (macro, line 14) `#define LDSO_PHENTSZ`
-  - `LDSO_DYN_ENT` (macro, line 15) `#define LDSO_DYN_ENT`
-  - `LDSO_HASH_HDR` (macro, line 16) `#define LDSO_HASH_HDR`
-- Depends on: `headers/ldso.h`
-- Imported by: `tests/test_ldso.c`
 
 
 Next: [KB_kernel_p2.md](KB_kernel_p2.md)

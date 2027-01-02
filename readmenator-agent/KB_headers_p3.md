@@ -1,492 +1,464 @@
-# Subsystem: headers (page 3 of 8)
+# Subsystem: headers (page 3 of 9)
 Previous: [KB_headers_p2.md](KB_headers_p2.md)
 
-## headers/ksignal.h
-- Doc: Docstring: ksignal.h -- Linux x86-64 signal ABI and pure helpers.
+## headers/kernel.h
+- Doc: The user-window memory layout (load base, stack, brk cap, graphics
 - Layer: utility
 - Language: h
 - Symbols:
-  - `kernel_sigaction_t` (struct, line 89)
-  - `ksignal_mcontext_t` (struct, line 124)
-  - `ksignal_ucontext_t` (struct, line 130)
-  - `ksignal_siginfo_t` (struct, line 144)
-  - `ksignal_frame_t` (struct, line 166)
-  - `signal_bit` (function, line 192) `static inline uint64_t signal_bit(int sig)`
-  - `signal_set_member` (function, line 196) `static inline int signal_set_member(uint64_t set, int sig)`
-  - `signal_set_add` (function, line 200) `static inline uint64_t signal_set_add(uint64_t set, int sig)`
-  - `signal_set_del` (function, line 204) `static inline uint64_t signal_set_del(uint64_t set, int sig)`
-  - `signal_set_normalize` (function, line 209) `static inline uint64_t signal_set_normalize(uint64_t set)`
-  - `signal_next_pending` (function, line 214) `static inline int signal_next_pending(uint64_t pending, uint64_t blocked)`
-  - `signal_default_action` (function, line 226) `static inline int signal_default_action(int sig)`
-  - `signal_handler_mask` (function, line 256) `static inline uint64_t signal_handler_mask(uint64_t blocked, int sig,
-                           ...`
-  - `signal_rflags_restore` (function, line 265) `static inline uint64_t signal_rflags_restore(uint64_t saved)`
-  - `KSIGNAL_H` (macro, line 2) `#define KSIGNAL_H`
-  - `LINUX_NSIG` (macro, line 24) `#define LINUX_NSIG`
-  - `LINUX_SIGNAL_MAX` (macro, line 25) `#define LINUX_SIGNAL_MAX`
-  - `LINUX_SIGSET_BYTES` (macro, line 26) `#define LINUX_SIGSET_BYTES`
-  - `LINUX_SIGHUP` (macro, line 28) `#define LINUX_SIGHUP`
-  - `LINUX_SIGINT` (macro, line 29) `#define LINUX_SIGINT`
-  - `LINUX_SIGQUIT` (macro, line 30) `#define LINUX_SIGQUIT`
-  - `LINUX_SIGILL` (macro, line 31) `#define LINUX_SIGILL`
-  - `LINUX_SIGTRAP` (macro, line 32) `#define LINUX_SIGTRAP`
-  - `LINUX_SIGABRT` (macro, line 33) `#define LINUX_SIGABRT`
-  - `LINUX_SIGBUS` (macro, line 34) `#define LINUX_SIGBUS`
-  - `LINUX_SIGFPE` (macro, line 35) `#define LINUX_SIGFPE`
-  - `LINUX_SIGKILL` (macro, line 36) `#define LINUX_SIGKILL`
-  - `LINUX_SIGUSR1` (macro, line 37) `#define LINUX_SIGUSR1`
-  - `LINUX_SIGSEGV` (macro, line 38) `#define LINUX_SIGSEGV`
-  - `LINUX_SIGUSR2` (macro, line 39) `#define LINUX_SIGUSR2`
-  - `LINUX_SIGPIPE` (macro, line 40) `#define LINUX_SIGPIPE`
-  - `LINUX_SIGALRM` (macro, line 41) `#define LINUX_SIGALRM`
-  - `LINUX_SIGTERM` (macro, line 42) `#define LINUX_SIGTERM`
-  - `LINUX_SIGCHLD` (macro, line 43) `#define LINUX_SIGCHLD`
-  - `LINUX_SIGCONT` (macro, line 44) `#define LINUX_SIGCONT`
-  - `LINUX_SIGSTOP` (macro, line 45) `#define LINUX_SIGSTOP`
-  - `LINUX_SIGTSTP` (macro, line 46) `#define LINUX_SIGTSTP`
-  - `LINUX_SIGTTIN` (macro, line 47) `#define LINUX_SIGTTIN`
-  - `LINUX_SIGTTOU` (macro, line 48) `#define LINUX_SIGTTOU`
-  - `LINUX_SIGURG` (macro, line 49) `#define LINUX_SIGURG`
-  - `LINUX_SIGWINCH` (macro, line 50) `#define LINUX_SIGWINCH`
-  - `LINUX_SIGSYS` (macro, line 51) `#define LINUX_SIGSYS`
-  - `LINUX_SIGRTMIN` (macro, line 52) `#define LINUX_SIGRTMIN`
-  - `LINUX_SIG_DFL` (macro, line 54) `#define LINUX_SIG_DFL`
-  - `LINUX_SIG_IGN` (macro, line 55) `#define LINUX_SIG_IGN`
-  - `LINUX_SA_NOCLDSTOP` (macro, line 57) `#define LINUX_SA_NOCLDSTOP`
-  - `LINUX_SA_NOCLDWAIT` (macro, line 58) `#define LINUX_SA_NOCLDWAIT`
-  - `LINUX_SA_SIGINFO` (macro, line 59) `#define LINUX_SA_SIGINFO`
-  - `LINUX_SA_RESTORER` (macro, line 60) `#define LINUX_SA_RESTORER`
-  - `LINUX_SA_ONSTACK` (macro, line 61) `#define LINUX_SA_ONSTACK`
-  - `LINUX_SA_RESTART` (macro, line 62) `#define LINUX_SA_RESTART`
-  - `LINUX_SA_NODEFER` (macro, line 63) `#define LINUX_SA_NODEFER`
-  - `LINUX_SA_RESETHAND` (macro, line 64) `#define LINUX_SA_RESETHAND`
-  - `LINUX_SIG_BLOCK` (macro, line 66) `#define LINUX_SIG_BLOCK`
-  - `LINUX_SIG_UNBLOCK` (macro, line 67) `#define LINUX_SIG_UNBLOCK`
-  - `LINUX_SIG_SETMASK` (macro, line 68) `#define LINUX_SIG_SETMASK`
-  - `SIGDEF_TERM` (macro, line 71) `#define SIGDEF_TERM`
-  - `SIGDEF_CORE` (macro, line 72) `#define SIGDEF_CORE`
-  - `SIGDEF_IGNORE` (macro, line 73) `#define SIGDEF_IGNORE`
-  - `SIGDEF_STOP` (macro, line 74) `#define SIGDEF_STOP`
-  - `SIGDEF_CONT` (macro, line 75) `#define SIGDEF_CONT`
-  - `LINUX_SI_USER` (macro, line 78) `#define LINUX_SI_USER`
-  - `LINUX_SI_KERNEL` (macro, line 79) `#define LINUX_SI_KERNEL`
-  - `LINUX_SI_TKILL` (macro, line 80) `#define LINUX_SI_TKILL`
-  - `LINUX_CLD_EXITED` (macro, line 81) `#define LINUX_CLD_EXITED`
-  - `LINUX_CLD_KILLED` (macro, line 82) `#define LINUX_CLD_KILLED`
-  - `LINUX_CLD_DUMPED` (macro, line 83) `#define LINUX_CLD_DUMPED`
-  - `LINUX_CLD_STOPPED` (macro, line 84) `#define LINUX_CLD_STOPPED`
-  - `LINUX_CLD_CONTINUED` (macro, line 85) `#define LINUX_CLD_CONTINUED`
-  - `KERNEL_SIGACTION_BYTES` (macro, line 96) `#define KERNEL_SIGACTION_BYTES`
-  - `SIGREG_R8` (macro, line 99) `#define SIGREG_R8`
-  - `SIGREG_R9` (macro, line 100) `#define SIGREG_R9`
-  - `SIGREG_R10` (macro, line 101) `#define SIGREG_R10`
-  - `SIGREG_R11` (macro, line 102) `#define SIGREG_R11`
-  - `SIGREG_R12` (macro, line 103) `#define SIGREG_R12`
-  - `SIGREG_R13` (macro, line 104) `#define SIGREG_R13`
-  - `SIGREG_R14` (macro, line 105) `#define SIGREG_R14`
-  - `SIGREG_R15` (macro, line 106) `#define SIGREG_R15`
-  - `SIGREG_RDI` (macro, line 107) `#define SIGREG_RDI`
-  - `SIGREG_RSI` (macro, line 108) `#define SIGREG_RSI`
-  - `SIGREG_RBP` (macro, line 109) `#define SIGREG_RBP`
-  - `SIGREG_RBX` (macro, line 110) `#define SIGREG_RBX`
-  - `SIGREG_RDX` (macro, line 111) `#define SIGREG_RDX`
-  - `SIGREG_RAX` (macro, line 112) `#define SIGREG_RAX`
-  - `SIGREG_RCX` (macro, line 113) `#define SIGREG_RCX`
-  - `SIGREG_RSP` (macro, line 114) `#define SIGREG_RSP`
-  - `SIGREG_RIP` (macro, line 115) `#define SIGREG_RIP`
-  - `SIGREG_EFL` (macro, line 116) `#define SIGREG_EFL`
-  - `SIGREG_CSGSFS` (macro, line 117) `#define SIGREG_CSGSFS`
-  - `SIGREG_ERR` (macro, line 118) `#define SIGREG_ERR`
-  - `SIGREG_TRAPNO` (macro, line 119) `#define SIGREG_TRAPNO`
-  - `SIGREG_OLDMASK` (macro, line 120) `#define SIGREG_OLDMASK`
-  - `SIGREG_CR2` (macro, line 121) `#define SIGREG_CR2`
-  - `SIGREG_NGREG` (macro, line 122) `#define SIGREG_NGREG`
-  - `KSIGNAL_UCONTEXT_BYTES` (macro, line 141) `#define KSIGNAL_UCONTEXT_BYTES`
-  - `KSIGNAL_UC_SIGMASK_OFF` (macro, line 142) `#define KSIGNAL_UC_SIGMASK_OFF`
-  - `KSIGNAL_SIGINFO_BYTES` (macro, line 152) `#define KSIGNAL_SIGINFO_BYTES`
-  - `KSIGNAL_INFO_KILL_PID_OFF` (macro, line 153) `#define KSIGNAL_INFO_KILL_PID_OFF`
-  - `KSIGNAL_INFO_KILL_UID_OFF` (macro, line 154) `#define KSIGNAL_INFO_KILL_UID_OFF`
-  - `KSIGNAL_INFO_CHLD_STATUS_OFF` (macro, line 155) `#define KSIGNAL_INFO_CHLD_STATUS_OFF`
-  - `KSIGNAL_INFO_FAULT_ADDR_OFF` (macro, line 156) `#define KSIGNAL_INFO_FAULT_ADDR_OFF`
-  - `KSIGNAL_FPSTATE_BYTES` (macro, line 162) `#define KSIGNAL_FPSTATE_BYTES`
-  - `KSIGNAL_FPSTATE_MXCSR_OFF` (macro, line 163) `#define KSIGNAL_FPSTATE_MXCSR_OFF`
-  - `KSIGNAL_MXCSR_VALID` (macro, line 164) `#define KSIGNAL_MXCSR_VALID`
-  - `KSIGNAL_FRAME_BYTES` (macro, line 173) `#define KSIGNAL_FRAME_BYTES`
-  - `KSIGNAL_FRAME_SLACK` (macro, line 174) `#define KSIGNAL_FRAME_SLACK`
-  - `KSIGNAL_PRETCODE_BYTES` (macro, line 175) `#define KSIGNAL_PRETCODE_BYTES`
-  - `KSIGNAL_UC_OFF` (macro, line 176) `#define KSIGNAL_UC_OFF`
-  - `KSIGNAL_MCONTEXT_OFF` (macro, line 177) `#define KSIGNAL_MCONTEXT_OFF`
-  - `KSIGNAL_SIGMASK_OFF` (macro, line 178) `#define KSIGNAL_SIGMASK_OFF`
-  - `KSIGNAL_INFO_OFF` (macro, line 179) `#define KSIGNAL_INFO_OFF`
-  - `KSIGNAL_FPSTATE_OFF` (macro, line 180) `#define KSIGNAL_FPSTATE_OFF`
-  - `KSIGNAL_RFLAGS_KEEP` (macro, line 185) `#define KSIGNAL_RFLAGS_KEEP`
-  - `KSIGNAL_RFLAGS_FORCE` (macro, line 186) `#define KSIGNAL_RFLAGS_FORCE`
-- Imported by: `arch/arm64/task.c`, `kernel/kfd_io.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/signal.c`, `tests/test_signal.c`
-
-## headers/ktime.h
-- Doc: pure time-conversion helpers shared by the kernel clock
-- Layer: utility
-- Language: h
-- Symbols:
-  - `ktime_us_from_delta` (function, line 19) `static inline unsigned long ktime_us_from_delta(unsigned long delta_ticks,
-                      ...`
-  - `wall_us_from_parts` (function, line 30) `static inline unsigned long wall_us_from_parts(unsigned long base_sec,
-                          ...`
-  - `KTIME_H` (macro, line 2) `#define KTIME_H`
-- Imported by: `arch/arm64/clone.c`, `arch/arm64/linux_sys.c`, `arch/arm64/platform.c`, `arch/arm64/task.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `kernel/time.c`, `tests/test_ktime.c`
-
-## headers/ldso.h
-- Doc: Docstring: headers/ldso.h -- minimal dynamic-linking (T8 ld.so) contract.
-- Layer: utility
-- Language: h
-- Symbols:
-  - `LdsoSeg` (struct, line 53)
-  - `LdsoDynInfo` (struct, line 61)
-  - `LdsoRelaRow` (struct, line 77)
-  - `ldso_find_dynamic` (function, line 86) `int ldso_find_dynamic(const unsigned char *file, unsigned long long fsize, unsigned long long *dyn_off, unsigned...`
-  - `ldso_vaddr_to_offset` (function, line 92) `int ldso_vaddr_to_offset(const unsigned char *file, unsigned long long fsize, unsigned long long va, unsigned long...`
-  - `ldso_segments` (function, line 97) `int ldso_segments(const unsigned char *file, unsigned long long fsize, LdsoSeg *segs, unsigned ncap, unsigned *nseg);`
-  - `ldso_scan_dynamic` (function, line 103) `int ldso_scan_dynamic(const unsigned char *file, unsigned long long fsize, unsigned long long dyn_off, unsigned long...`
-  - `ldso_sym_count` (function, line 110) `int ldso_sym_count(const unsigned char *file, unsigned long long fsize, unsigned long long hash_off, unsigned *nsyms);`
-  - `ldso_copy_str` (function, line 116) `int ldso_copy_str(const unsigned char *file, unsigned long long fsize, unsigned long long strtab_off, unsigned long...`
-  - `ldso_sym_lookup` (function, line 124) `int ldso_sym_lookup(const unsigned char *file, unsigned long long fsize, unsigned long long symtab_off, unsigned...`
-  - `ldso_rela_count` (function, line 132) `int ldso_rela_count(const LdsoDynInfo *info, unsigned *nrela);`
-  - `ldso_read_rela` (function, line 137) `int ldso_read_rela(const unsigned char *file, unsigned long long fsize, unsigned long long rela_off, unsigned nrela...`
-  - `ldso_basename` (function, line 144) `void ldso_basename(char *out, const char *src);`
-  - `LDSO_H` (macro, line 15) `#define LDSO_H`
-  - `LDSO_MAX_LIBS` (macro, line 17) `#define LDSO_MAX_LIBS`
-  - `LDSO_MAX_NEEDED` (macro, line 18) `#define LDSO_MAX_NEEDED`
-  - `LDSO_NAME_LEN` (macro, line 19) `#define LDSO_NAME_LEN`
-  - `LDSO_MAX_DYN` (macro, line 20) `#define LDSO_MAX_DYN`
-  - `LDSO_FILE_MAX` (macro, line 21) `#define LDSO_FILE_MAX`
-  - `LDSO_INO_BASE` (macro, line 22) `#define LDSO_INO_BASE`
-  - `LDSO_ET_EXEC` (macro, line 24) `#define LDSO_ET_EXEC`
-  - `LDSO_ET_DYN` (macro, line 25) `#define LDSO_ET_DYN`
-  - `LDSO_EM_X86_64` (macro, line 26) `#define LDSO_EM_X86_64`
-  - `LDSO_PT_LOAD` (macro, line 27) `#define LDSO_PT_LOAD`
-  - `LDSO_PT_DYNAMIC` (macro, line 28) `#define LDSO_PT_DYNAMIC`
-  - `LDSO_PF_X` (macro, line 29) `#define LDSO_PF_X`
-  - `LDSO_DT_NULL` (macro, line 31) `#define LDSO_DT_NULL`
-  - `LDSO_DT_NEEDED` (macro, line 32) `#define LDSO_DT_NEEDED`
-  - `LDSO_DT_HASH` (macro, line 33) `#define LDSO_DT_HASH`
-  - `LDSO_DT_STRTAB` (macro, line 34) `#define LDSO_DT_STRTAB`
-  - `LDSO_DT_SYMTAB` (macro, line 35) `#define LDSO_DT_SYMTAB`
-  - `LDSO_DT_RELA` (macro, line 36) `#define LDSO_DT_RELA`
-  - `LDSO_DT_RELASZ` (macro, line 37) `#define LDSO_DT_RELASZ`
-  - `LDSO_DT_RELAENT` (macro, line 38) `#define LDSO_DT_RELAENT`
-  - `LDSO_DT_STRSZ` (macro, line 39) `#define LDSO_DT_STRSZ`
-  - `LDSO_DT_SYMENT` (macro, line 40) `#define LDSO_DT_SYMENT`
-  - `LDSO_DT_SONAME` (macro, line 41) `#define LDSO_DT_SONAME`
-  - `LDSO_R_GLOB_DAT` (macro, line 43) `#define LDSO_R_GLOB_DAT`
-  - `LDSO_R_JUMP_SLOT` (macro, line 44) `#define LDSO_R_JUMP_SLOT`
-  - `LDSO_STB_GLOBAL` (macro, line 46) `#define LDSO_STB_GLOBAL`
-  - `LDSO_STT_NOTYPE` (macro, line 47) `#define LDSO_STT_NOTYPE`
-  - `LDSO_STT_FUNC` (macro, line 48) `#define LDSO_STT_FUNC`
-  - `LDSO_SHN_UNDEF` (macro, line 49) `#define LDSO_SHN_UNDEF`
-  - `LDSO_SYM_SIZE` (macro, line 50) `#define LDSO_SYM_SIZE`
-  - `LDSO_RELA_SIZE` (macro, line 51) `#define LDSO_RELA_SIZE`
-- Imported by: `headers/kernel.h`, `kernel/ldso_parse.c`, `kernel/loader.c`, `kernel/mm/paging.c`, `tests/test_ldso.c`
-
-## headers/leakcheck.h
-- Doc: Docstring: allocation tracker for MiniOS, STB leakcheck lineage.
-- Layer: utility
-- Language: h
-- Symbols:
-  - `lk_block` (struct, line 50)
-  - `lk_block_t` (type_alias, line 49) `typedef struct lk_block lk_block_t;`
-  - `lk_malloc` (function, line 96) `void *lk_malloc(size_t size, const char *file, int line)`
-  - `lk_unlink` (function, line 110) `static void lk_unlink(lk_block_t *b)`
-  - `lk_find` (function, line 120) `static lk_block_t *lk_find(void *ptr)`
-  - `lk_free` (function, line 130) `void lk_free(void *ptr)`
-  - `lk_realloc` (function, line 143) `void *lk_realloc(void *ptr, size_t size, const char *file, int line)`
-  - `lk_print` (function, line 186) `static void lk_print(const char *reason, const lk_block_t *b)`
-  - `lk_dumpmem` (function, line 197) `void lk_dumpmem(void)`
-  - `lk_live_count` (function, line 206) `unsigned long lk_live_count(void)`
-  - `lk_live_bytes` (function, line 217) `unsigned long lk_live_bytes(void)`
-  - `kmalloc` (function, line 79) `extern void *kmalloc(unsigned long size);`
-  - `kfree` (function, line 80) `extern void kfree(void *ptr);`
-  - `kprintf` (function, line 81) `extern int kprintf(const char *fmt, ...);`
-  - `MINIOS_LEAKCHECK_H` (macro, line 28) `#define MINIOS_LEAKCHECK_H`
-  - `MINIOS_LK_PIPE` (macro, line 42) `#define MINIOS_LK_PIPE`
-  - `MINIOS_LK_PIPE` (macro, line 44) `#define MINIOS_LK_PIPE`
-  - `MINIOS_LK_RAW_ALLOC` (macro, line 82) `#define MINIOS_LK_RAW_ALLOC(sz)`
-  - `MINIOS_LK_RAW_FREE` (macro, line 83) `#define MINIOS_LK_RAW_FREE(p)`
-  - `MINIOS_LK_RAW_ALLOC` (macro, line 88) `#define MINIOS_LK_RAW_ALLOC(sz)`
-  - `MINIOS_LK_RAW_FREE` (macro, line 89) `#define MINIOS_LK_RAW_FREE(p)`
-  - `malloc` (macro, line 235) `#define malloc(sz)`
-  - `free` (macro, line 236) `#define free(p)`
-  - `realloc` (macro, line 237) `#define realloc(p, sz)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
-- Imported by: `progs/file/file.c`, `progs/vedit/vedit.c`, `tests/test_leakcheck.c`
-
-## headers/lz4_kernel.h
-- Layer: utility
-- Language: h
-- Symbols:
-  - `LZ4_compress_default` (function, line 4) `int LZ4_compress_default(const char *src, char *dst, int srcSize, int dstCapacity);`
-  - `LZ4_compressBound` (function, line 5) `int LZ4_compressBound(int inputSize);`
-  - `LZ4_decompress_safe` (function, line 6) `int LZ4_decompress_safe(const char *src, char *dst, int compressedSize, int dstCapacity);`
-  - `LZ4_KERNEL_H` (macro, line 2) `#define LZ4_KERNEL_H`
-- Imported by: `fs/minifs.c`, `kernel/lz4_kernel.c`, `kernel/mm/swap.c`, `kernel/syscalls.c`
-
-## headers/minifetch.h
-- Doc: Docstring: minifetch.h -- neofetch-style system screen contract.
-- Layer: utility
-- Language: h
-- Symbols:
-  - `shell_cmd_minifetch` (function, line 14) `void shell_cmd_minifetch(void);`
-  - `MINIFETCH_H` (macro, line 12) `#define MINIFETCH_H`
-- Imported by: `kernel/minifetch.c`, `kernel/shell.c`
-
-## headers/minifs.h
-- Doc: MiniFS: a minimal Unix-like filesystem for MiniOS.
-- Layer: utility
-- Language: h
-- Symbols:
-  - `MiniFSSuper` (struct, line 35)
-  - `MiniFSInode` (struct, line 54)
-  - `MiniFSDirEntry` (struct, line 71)
-  - `MiniFSJournalSuper` (struct, line 93)
-  - `MiniFSJournalEntry` (struct, line 101)
-  - `MiniFSFile` (struct, line 113)
-  - `minifs_compress` (function, line 32) `unsigned int minifs_compress(const void *src, unsigned int src_len, void *dst, unsigned int dst_cap);`
-  - `minifs_decompress` (function, line 33) `unsigned int minifs_decompress(const void *src, unsigned int src_len, void *dst, unsigned int dst_cap);`
-  - `minifs_init` (function, line 120) `void minifs_init(void);`
-  - `minifs_mount` (function, line 121) `int minifs_mount(void);`
-  - `minifs_sync` (function, line 122) `int minifs_sync(void);`
-  - `minifs_is_mounted` (function, line 123) `int minifs_is_mounted(void);`
-  - `minifs_create` (function, line 125) `int minifs_create(const char *path, unsigned short mode);`
-  - `minifs_mkdir` (function, line 126) `int minifs_mkdir(const char *path, unsigned short mode);`
-  - `minifs_unlink` (function, line 127) `int minifs_unlink(const char *path);`
-  - `minifs_rmdir` (function, line 128) `int minifs_rmdir(const char *path);`
-  - `refuses` (function, line 131) `* An existing file dst refuses (no silent overwrite);`
-  - `minifs_rename` (function, line 133) `int minifs_rename(const char *oldpath, const char *newpath);`
-  - `minifs_read` (function, line 134) `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len);`
-  - `minifs_write` (function, line 135) `int minifs_write(int inode_num, const void *buf, unsigned int offset, unsigned int len);`
-  - `minifs_truncate` (function, line 136) `int minifs_truncate(int inode_num, unsigned int new_size);`
-  - `minifs_stat` (function, line 137) `int minifs_stat(int inode_num, MiniFSInode *out);`
-  - `minifs_access` (function, line 138) `int minifs_access(const char *path);`
-  - `minifs_access_ino` (function, line 139) `int minifs_access_ino(int inode_num, int want);`
-  - `minifs_chmod` (function, line 140) `int minifs_chmod(const char *path, unsigned short mode);`
-  - `minifs_chown` (function, line 141) `int minifs_chown(const char *path, unsigned int uid, unsigned int gid);`
-  - `minifs_chmod_ino` (function, line 142) `int minifs_chmod_ino(int ino, unsigned short mode);`
-  - `minifs_chown_ino` (function, line 143) `int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid);`
-  - `minifs_resolve_path` (function, line 145) `int minifs_resolve_path(const char *path);`
-  - `minifs_dir_lookup` (function, line 146) `int minifs_dir_lookup(int dir_inode, const char *name);`
-  - `minifs_dir_add_entry` (function, line 147) `int minifs_dir_add_entry(int dir_inode, const char *name, int child_inode, unsigned char type);`
-  - `minifs_dir_remove_entry` (function, line 148) `int minifs_dir_remove_entry(int dir_inode, const char *name);`
-  - `minifs_dir_read` (function, line 149) `int minifs_dir_read(int dir_inode, int index, MiniFSDirEntry *out, char *name_out);`
-  - `minifs_alloc_block` (function, line 151) `int minifs_alloc_block(void);`
-  - `minifs_free_block` (function, line 152) `void minifs_free_block(unsigned int block);`
-  - `minifs_alloc_inode` (function, line 153) `int minifs_alloc_inode(void);`
-  - `minifs_free_inode` (function, line 154) `void minifs_free_inode(int inode_num);`
-  - `minifs_inode_get_block` (function, line 155) `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logical_block, unsigned int *phys_block);`
-  - `minifs_inode_alloc_block` (function, line 156) `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logical_block);`
-  - `minifs_journal_begin` (function, line 158) `void minifs_journal_begin(unsigned int txn_id);`
-  - `minifs_journal_add_block` (function, line 159) `void minifs_journal_add_block(unsigned int block);`
-  - `minifs_journal_touch` (function, line 160) `void minifs_journal_touch(unsigned int phys);`
-  - `minifs_journal_commit` (function, line 161) `int minifs_journal_commit(unsigned int txn_id);`
-  - `minifs_journal_clear` (function, line 162) `void minifs_journal_clear(void);`
-  - `minifs_journal_abort` (function, line 163) `void minifs_journal_abort(void);`
-  - `minifs_journal_recover` (function, line 164) `void minifs_journal_recover(void);`
-  - `minifs_file_open` (function, line 166) `MiniFSFile *minifs_file_open(int inode_num, int flags);`
-  - `minifs_file_close` (function, line 167) `int minifs_file_close(MiniFSFile *f);`
-  - `minifs_get_lba_start` (function, line 169) `unsigned int minifs_get_lba_start(void);`
-  - `minifs_get_total_blocks` (function, line 170) `unsigned int minifs_get_total_blocks(void);`
-  - `minifs_usage` (function, line 172) `void minifs_usage(unsigned int *free_b, unsigned int *total_b, unsigned int *free_i, unsigned int *total_i);`
-  - `MINIFS_H` (macro, line 2) `#define MINIFS_H`
-  - `MINIFS_MAGIC` (macro, line 8) `#define MINIFS_MAGIC`
-  - `MINIFS_VERSION` (macro, line 9) `#define MINIFS_VERSION`
-  - `MINIFS_BLOCK_SIZE` (macro, line 10) `#define MINIFS_BLOCK_SIZE`
-  - `MINIFS_MAX_FILENAME` (macro, line 11) `#define MINIFS_MAX_FILENAME`
-  - `MINIFS_ROOT_INODE` (macro, line 12) `#define MINIFS_ROOT_INODE`
-  - `MINIFS_INODES_PER_BLOCK` (macro, line 13) `#define MINIFS_INODES_PER_BLOCK`
-  - `MINIFS_DIR_ENTRIES_PER_BLOCK` (macro, line 14) `#define MINIFS_DIR_ENTRIES_PER_BLOCK`
-  - `MINIFS_S_IFMT` (macro, line 16) `#define MINIFS_S_IFMT`
-  - `MINIFS_S_IFREG` (macro, line 17) `#define MINIFS_S_IFREG`
-  - `MINIFS_S_IFDIR` (macro, line 18) `#define MINIFS_S_IFDIR`
-  - `MINIFS_S_IFLNK` (macro, line 19) `#define MINIFS_S_IFLNK`
-  - `MINIFS_S_IRWXU` (macro, line 20) `#define MINIFS_S_IRWXU`
-  - `MINIFS_S_IRWXG` (macro, line 21) `#define MINIFS_S_IRWXG`
-  - `MINIFS_S_IRWXO` (macro, line 22) `#define MINIFS_S_IRWXO`
-  - `MINIFS_S_ISVTX` (macro, line 23) `#define MINIFS_S_ISVTX`
-  - `MINIFS_PERM_MASK` (macro, line 24) `#define MINIFS_PERM_MASK`
-  - `MINIFS_FT_FILE` (macro, line 26) `#define MINIFS_FT_FILE`
-  - `MINIFS_FT_DIR` (macro, line 27) `#define MINIFS_FT_DIR`
-  - `MINIFS_FT_SYMLINK` (macro, line 28) `#define MINIFS_FT_SYMLINK`
-  - `MINIFS_INODE_COMPRESSED` (macro, line 30) `#define MINIFS_INODE_COMPRESSED`
-  - `MINIFS_DIR_ENTRY_HDR_SIZE` (macro, line 78) `#define MINIFS_DIR_ENTRY_HDR_SIZE`
-  - `MINIFS_JOURNAL_BLOCKS` (macro, line 80) `#define MINIFS_JOURNAL_BLOCKS`
-  - `MINIFS_JOURNAL_MAX_ENTRIES` (macro, line 81) `#define MINIFS_JOURNAL_MAX_ENTRIES`
-  - `MINIFS_JOP_WRITE` (macro, line 82) `#define MINIFS_JOP_WRITE`
-  - `MINIFS_JOP_CREATE` (macro, line 83) `#define MINIFS_JOP_CREATE`
-  - `MINIFS_JOP_DELETE` (macro, line 84) `#define MINIFS_JOP_DELETE`
-  - `MINIFS_JOP_MKDIR` (macro, line 85) `#define MINIFS_JOP_MKDIR`
-  - `MINIFS_JOP_RMDIR` (macro, line 86) `#define MINIFS_JOP_RMDIR`
-  - `MINIFS_JOP_TRUNCATE` (macro, line 87) `#define MINIFS_JOP_TRUNCATE`
-  - `MINIFS_JOP_COMMIT` (macro, line 88) `#define MINIFS_JOP_COMMIT`
-  - `MINIFS_JSTATE_CLEAN` (macro, line 90) `#define MINIFS_JSTATE_CLEAN`
-  - `MINIFS_JSTATE_DIRTY` (macro, line 91) `#define MINIFS_JSTATE_DIRTY`
-- Imported by: `arch/arm64/linux_sys.c`, `arch/arm64/main.c`, `drivers/block.c`, `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/kfile.c`, `fs/minifs.c`, `fs/vfs.c`, `kernel.c`, `kernel/loader.c`, `kernel/minifetch.c`, `kernel/mm/paging.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `tests/test_ext4.c`, `tests/test_fat32.c`
-
-## headers/net.h
-- Doc: net_counters: net_connect / socket fds are NET_FD_BASE + index for Linux syscalls and *...
-- Layer: utility
-- Language: h
-- Symbols:
-  - `net_init` (function, line 108) `void net_init(void);`
-  - `net_counters` (function, line 110) `void net_counters(unsigned int *tx_frames, unsigned int *rx_frames);`
-  - `net_sys_is_socket` (function, line 112) `int net_sys_is_socket(long fd);`
-  - `net_sys_setsockopt` (function, line 113) `long net_sys_setsockopt(long fd, long level, long name, long val, long len);`
-  - `net_sys_getsockopt` (function, line 114) `long net_sys_getsockopt(long fd, long level, long name, long val, long lenp);`
-  - `net_sys_getsockname` (function, line 115) `long net_sys_getsockname(long fd, long addr, long lenp);`
-  - `net_sys_getpeername` (function, line 116) `long net_sys_getpeername(long fd, long addr, long lenp);`
-  - `net_sys_sendmsg` (function, line 117) `long net_sys_sendmsg(long fd, long msg, long flags);`
-  - `net_sys_sendmmsg` (function, line 118) `long net_sys_sendmmsg(long fd, long vec, long vlen, long flags);`
-  - `net_sys_fcntl` (function, line 119) `long net_sys_fcntl(long fd, long cmd, long arg);`
-  - `net_sys_ioctl` (function, line 120) `long net_sys_ioctl(long fd, long req, long arg);`
-  - `net_sys_is_unix` (function, line 124) `int net_sys_is_unix(long fd);`
-  - `net_sys_unix_socketpair` (function, line 125) `long net_sys_unix_socketpair(long family, long type, long protocol, long sv);`
-  - `net_sys_unix_recv` (function, line 126) `long net_sys_unix_recv(long fd, long buf, long len, long flags);`
-  - `net_sys_unix_send` (function, line 127) `long net_sys_unix_send(long fd, long buf, long len, long flags);`
-  - `net_sys_unix_revents` (function, line 128) `int net_sys_unix_revents(long fd);`
-  - `net_sys_unix_fcntl` (function, line 129) `long net_sys_unix_fcntl(long fd, long cmd, long arg);`
-  - `net_sys_unix_ioctl` (function, line 130) `long net_sys_unix_ioctl(long fd, long req, long arg);`
-  - `net_register_symbols` (function, line 131) `void net_register_symbols(void);`
-  - `net_cmd_status` (function, line 134) `void net_cmd_status(void);`
-  - `net_cmd_ping` (function, line 135) `void net_cmd_ping(const char *ip_text);`
-  - `net_get_addrs` (function, line 136) `void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4]);`
-  - `net_cmd_dns` (function, line 137) `void net_cmd_dns(const char *host);`
-  - `net_open` (function, line 140) `int net_open(void);`
-  - `net_connect` (function, line 141) `int net_connect(const char *host, unsigned short port);`
-  - `net_send` (function, line 142) `int net_send(int fd, const char *buf, int len);`
-  - `net_recv` (function, line 143) `int net_recv(int fd, char *buf, int len);`
-  - `net_recv_timeout` (function, line 145) `int net_recv_timeout(int fd, char *buf, int len, unsigned long timeout_ms);`
-  - `net_close` (function, line 146) `void net_close(int fd);`
-  - `demux` (function, line 152) `* segment through the production demux (httpd selftest). */ int net_listen(unsigned short port);`
-  - `net_accept_nb` (function, line 154) `int net_accept_nb(int fd);`
-  - `net_accept` (function, line 155) `int net_accept(int fd, unsigned long timeout_ms);`
-  - `net_sock_state` (function, line 156) `int net_sock_state(int fd);`
-  - `net_sock_seq` (function, line 157) `int net_sock_seq(int fd, unsigned *seq_out, unsigned *ack_out);`
-  - `net_test_inject_tcp` (function, line 158) `int net_test_inject_tcp(const unsigned char peer[4], unsigned short pport, unsigned short lport, unsigned char...`
-  - `net_sys_socket` (function, line 163) `long net_sys_socket(long a1, long a2, long a3);`
-  - `net_sys_connect` (function, line 164) `long net_sys_connect(long fd, long sockaddr, long addrlen);`
-  - `net_sys_bind` (function, line 165) `long net_sys_bind(long fd, long sockaddr, long addrlen);`
-  - `net_sys_listen` (function, line 166) `long net_sys_listen(long fd, long backlog);`
-  - `net_sys_accept` (function, line 167) `long net_sys_accept(long fd, long sockaddr, long addrlen);`
-  - `net_sys_sendto` (function, line 168) `long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen);`
-  - `net_sys_recvfrom` (function, line 169) `long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen);`
-  - `net_sys_shutdown` (function, line 170) `long net_sys_shutdown(long fd, long how);`
-  - `net_sys_close` (function, line 171) `long net_sys_close(long fd);`
-  - `net_sys_poll` (function, line 172) `long net_sys_poll(long fds, long nfds, long timeout_ms);`
-  - `net_sys_dns` (function, line 173) `long net_sys_dns(long host);`
-  - `net_time_ms` (function, line 176) `unsigned long net_time_ms(void);`
-  - `net_rx_handle_frame` (function, line 180) `void net_rx_handle_frame(const unsigned char *frame, unsigned len);`
-  - `stack` (function, line 183) `* the stack (dropped fragments);`
-  - `tls_free_fd` (function, line 191) `void tls_free_fd(int fd);`
-  - `net_rx_dropped` (variable, line 184) `extern unsigned int net_rx_dropped;`
-  - `net6_rx_dropped` (variable, line 185) `extern unsigned int net6_rx_dropped;`
-  - `NET_H` (macro, line 2) `#define NET_H`
-  - `NET_IP_ADDR` (macro, line 5) `#define NET_IP_ADDR`
-  - `NET_NETMASK` (macro, line 6) `#define NET_NETMASK`
-  - `NET_GATEWAY` (macro, line 7) `#define NET_GATEWAY`
-  - `NET_DNS` (macro, line 8) `#define NET_DNS`
-  - `NET_POLLIN` (macro, line 12) `#define NET_POLLIN`
-  - `NET_POLLOUT` (macro, line 13) `#define NET_POLLOUT`
-  - `NET_POLLERR` (macro, line 14) `#define NET_POLLERR`
-  - `NET_POLLHUP` (macro, line 15) `#define NET_POLLHUP`
-  - `NET_POLLNVAL` (macro, line 16) `#define NET_POLLNVAL`
-  - `NET_PCI_VENDOR` (macro, line 19) `#define NET_PCI_VENDOR`
-  - `NET_PCI_DEVICE` (macro, line 20) `#define NET_PCI_DEVICE`
-  - `NET_RX_BUF_LEN` (macro, line 26) `#define NET_RX_BUF_LEN`
-  - `NET_RX_ALIGN` (macro, line 27) `#define NET_RX_ALIGN`
-  - `NET_RX_RING_PAD` (macro, line 31) `#define NET_RX_RING_PAD`
-  - `NET_RCR` (macro, line 34) `#define NET_RCR`
-  - `NET_MAX_FRAME` (macro, line 35) `#define NET_MAX_FRAME`
-  - `NET_TX_SLOTS` (macro, line 36) `#define NET_TX_SLOTS`
-  - `NET_ETH_ALEN` (macro, line 39) `#define NET_ETH_ALEN`
-  - `NET_ETHERTYPE_IP` (macro, line 40) `#define NET_ETHERTYPE_IP`
-  - `NET_ETHERTYPE_ARP` (macro, line 41) `#define NET_ETHERTYPE_ARP`
-  - `NET_ETHERTYPE_IPV6` (macro, line 42) `#define NET_ETHERTYPE_IPV6`
-  - `NET_PROTO_ICMP` (macro, line 45) `#define NET_PROTO_ICMP`
-  - `NET_PROTO_TCP` (macro, line 46) `#define NET_PROTO_TCP`
-  - `NET_PROTO_UDP` (macro, line 47) `#define NET_PROTO_UDP`
-  - `NET_ARP_CACHE` (macro, line 50) `#define NET_ARP_CACHE`
-  - `NET_ARP_REQUEST` (macro, line 51) `#define NET_ARP_REQUEST`
-  - `NET_ARP_REPLY` (macro, line 52) `#define NET_ARP_REPLY`
-  - `NET_TCP_MSS` (macro, line 55) `#define NET_TCP_MSS`
-  - `NET_TCP_MSS_RX` (macro, line 57) `#define NET_TCP_MSS_RX`
-  - `NET_SOCK_RX_BUF` (macro, line 61) `#define NET_SOCK_RX_BUF`
-  - `NET_WINDOW_STEP` (macro, line 62) `#define NET_WINDOW_STEP`
-  - `NET_RX_RING_SIZE` (macro, line 63) `#define NET_RX_RING_SIZE`
-  - `NET_SOCKETS` (macro, line 64) `#define NET_SOCKETS`
-  - `NET_DNS_PORT` (macro, line 65) `#define NET_DNS_PORT`
-  - `NET_EPHEMERAL_MIN` (macro, line 66) `#define NET_EPHEMERAL_MIN`
-  - `NET_DNS_TRIES` (macro, line 67) `#define NET_DNS_TRIES`
-  - `NET_DNS_TMO_MS` (macro, line 68) `#define NET_DNS_TMO_MS`
-  - `NET_CONNECT_TMO_S` (macro, line 69) `#define NET_CONNECT_TMO_S`
-  - `NET_RETRY_MS` (macro, line 70) `#define NET_RETRY_MS`
-  - `NET_ACCEPT_TMO_MS` (macro, line 71) `#define NET_ACCEPT_TMO_MS`
-  - `NET_TX_MAX` (macro, line 72) `#define NET_TX_MAX`
-  - `NET_FD_BASE` (macro, line 75) `#define NET_FD_BASE`
-  - `NET_UDP_SOCKETS` (macro, line 80) `#define NET_UDP_SOCKETS`
-  - `NET_UDP_QUEUE` (macro, line 81) `#define NET_UDP_QUEUE`
-  - `NET_UDP_DGRAM_MAX` (macro, line 82) `#define NET_UDP_DGRAM_MAX`
-  - `NET_UDP_FD_BASE` (macro, line 83) `#define NET_UDP_FD_BASE`
-  - `NET_UDP_EPHEMERAL_MIN` (macro, line 84) `#define NET_UDP_EPHEMERAL_MIN`
-  - `NET_UDP_EPHEMERAL_MAX` (macro, line 85) `#define NET_UDP_EPHEMERAL_MAX`
-  - `NET_UNIX_PAIRS` (macro, line 89) `#define NET_UNIX_PAIRS`
-  - `NET_UNIX_FD_BASE` (macro, line 90) `#define NET_UNIX_FD_BASE`
-  - `NET_UNIX_BUF` (macro, line 91) `#define NET_UNIX_BUF`
-  - `NET_SOCKADDR_IN_LEN` (macro, line 92) `#define NET_SOCKADDR_IN_LEN`
-  - `NET_MSGHDR_LEN` (macro, line 94) `#define NET_MSGHDR_LEN`
-  - `NET_MMSGHDR_LEN` (macro, line 95) `#define NET_MMSGHDR_LEN`
-  - `NET_MSGHDR_NAME_OFF` (macro, line 96) `#define NET_MSGHDR_NAME_OFF`
-  - `NET_MSGHDR_NAMELEN_OFF` (macro, line 97) `#define NET_MSGHDR_NAMELEN_OFF`
-  - `NET_MSGHDR_IOV_OFF` (macro, line 98) `#define NET_MSGHDR_IOV_OFF`
-  - `NET_MSGHDR_IOVLEN_OFF` (macro, line 99) `#define NET_MSGHDR_IOVLEN_OFF`
-  - `NET_MMSGHDR_LEN_OFF` (macro, line 100) `#define NET_MMSGHDR_LEN_OFF`
-  - `NET_IOV_LEN` (macro, line 101) `#define NET_IOV_LEN`
-  - `NET_IOV_MAX` (macro, line 102) `#define NET_IOV_MAX`
-  - `NET_MMSG_MAX` (macro, line 103) `#define NET_MMSG_MAX`
-- Imported by: `arch/arm64/absent.c`, `arch/arm64/linux_sys.c`, `arch/arm64/main.c`, `arch/arm64/net_mmio.c`, `drivers/intel_nic.c`, `drivers/virtio_net.c`, `headers/net/rtl8139.h`, `headers/tls_port.h`, `kernel.c`, `kernel/kfd_io.c`, `kernel/minifetch.c`, `kernel/select.c`, `kernel/shell.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `net/net.c`, `net/net_config.c`, `net/rtl8139.c`
-
-## headers/panic.h
-- Doc: Docstring: panic.h -- Kernel panic backtrace contract (header-only).
-- Layer: utility
-- Language: h
-- Symbols:
-  - `panic_hex_str` (function, line 28) `static inline int panic_hex_str(char *buf, int cap, unsigned long v, int digits)`
-  - `panic_backtrace` (function, line 51) `static inline int panic_backtrace(unsigned long rbp, panic_valid_fn valid,
-        unsigned long ...`
-  - `PANIC_H` (macro, line 15) `#define PANIC_H`
-  - `PANIC_BT_MAX` (macro, line 17) `#define PANIC_BT_MAX`
-  - `PANIC_HEX_MAX_DIGITS` (macro, line 20) `#define PANIC_HEX_MAX_DIGITS`
-- Imported by: `kernel/panic.c`, `tests/test_panic.c`
-
-## headers/pcache.h
-- Doc: Docstring: pcache.h -- page cache for MiniFS, slice 1 (store only).
-- Layer: utility
-- Language: h
-- Symbols:
-  - `pcache_init` (function, line 28) `void pcache_init(void);`
-  - `pcache_lookup` (function, line 32) `int pcache_lookup(int ino, unsigned index);`
-  - `pcache_get` (function, line 42) `int pcache_get(int ino, unsigned index, int *is_new);`
-  - `pcache_publish` (function, line 51) `int pcache_publish(int ino, unsigned index, const unsigned char *data);`
-  - `pcache_put` (function, line 55) `void pcache_put(int slot);`
-  - `pcache_ref` (function, line 61) `int pcache_ref(int ino, unsigned index);`
-  - `pcache_unmap` (function, line 69) `void pcache_unmap(int ino, unsigned index);`
-  - `match` (function, line 75) `* a phys match (owned, ref dropped unless already zero), 0 * otherwise. */ int pcache_put_if(int ino, unsigned...`
-  - `pcache_ref_if` (function, line 83) `int pcache_ref_if(int ino, unsigned index, unsigned long phys);`
-  - `pcache_owns_phys` (function, line 88) `int pcache_owns_phys(unsigned long phys);`
-  - `pcache_data` (function, line 93) `unsigned char *pcache_data(int slot);`
-  - `pcache_mark_dirty` (function, line 98) `void pcache_mark_dirty(int slot);`
-  - `pcache_invalidate_ino` (function, line 102) `void pcache_invalidate_ino(int ino);`
-  - `pcache_stats` (function, line 106) `void pcache_stats(unsigned long *pages_out, unsigned long *hits_out, unsigned long *miss_out, unsigned long...`
-  - `PCACHE_H` (macro, line 17) `#define PCACHE_H`
-  - `PCACHE_PAGES` (macro, line 20) `#define PCACHE_PAGES`
-  - `PCACHE_PAGE` (macro, line 23) `#define PCACHE_PAGE`
-- Imported by: `arch/arm64/main.c`, `fs/minifs.c`, `fs/pcache.c`, `kernel.c`, `kernel/loader.c`, `kernel/mm/paging.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/syscalls.c`, `tests/test_pcache.c`
+  - `vfs_dirent` (struct, line 338)
+  - `vfs_ops` (struct, line 343)
+  - `vfs_file` (struct, line 354)
+  - `epoll_state` (struct, line 427)
+  - `kfile` (struct, line 429)
+  - `kfd_view` (struct, line 847)
+  - `console_turn_t` (struct, line 47)
+  - `RDFile` (struct, line 236)
+  - `KSym` (struct, line 617)
+  - `KProg` (struct, line 622)
+  - `kjmpbuf` (struct, line 656)
+  - `Elf64_Ehdr` (struct, line 728)
+  - `name` (type_alias, line 338) `typedef struct vfs_dirent { char name[VFS_NAME_MAX + 1];`
+  - `file_operations` (type_alias, line 370) `typedef vfs_ops_t file_operations;`
+  - `vnode_t` (type_alias, line 371) `typedef vfs_file_t vnode_t;`
+  - `Elf64_Addr` (type_alias, line 721) `typedef unsigned long long Elf64_Addr;`
+  - `Elf64_Off` (type_alias, line 722) `typedef unsigned long long Elf64_Off;`
+  - `Elf64_Word` (type_alias, line 723) `typedef unsigned int Elf64_Word;`
+  - `Elf64_Half` (type_alias, line 724) `typedef unsigned short Elf64_Half;`
+  - `Elf64_Xword` (type_alias, line 725) `typedef unsigned long long Elf64_Xword;`
+  - `Elf64_Sxword` (type_alias, line 726) `typedef long long Elf64_Sxword;`
+  - `C` (function, line 916) `* it with pointer subtraction in C (undefined behaviour). The value is
+ * a link-time difference,...`
+  - `vga_clear` (function, line 29) `void vga_clear(void);`
+  - `vga_putc` (function, line 30) `void vga_putc(char c);`
+  - `vga_puts` (function, line 31) `void vga_puts(const char *s);`
+  - `vga_scroll` (function, line 32) `void vga_scroll(void);`
+  - `vga_set_cursor` (function, line 33) `void vga_set_cursor(int x, int y);`
+  - `vga_newline` (function, line 34) `void vga_newline(void);`
+  - `vga_cursor_enable` (function, line 35) `void vga_cursor_enable(int on);`
+  - `console_flush` (function, line 52) `void console_flush(int now);`
+  - `console_turn_begin` (function, line 53) `void console_turn_begin(console_turn_t *turn);`
+  - `console_turn_end` (function, line 54) `void console_turn_end(const console_turn_t *turn);`
+  - `vga_get_x` (function, line 57) `int vga_get_x(void);`
+  - `vga_get_y` (function, line 58) `int vga_get_y(void);`
+  - `vga_set_xy` (function, line 59) `void vga_set_xy(int x, int y);`
+  - `vga_get_color` (function, line 60) `char vga_get_color(void);`
+  - `minfo_sleep_init` (function, line 65) `void minfo_sleep_init(int tick_ok);`
+  - `minfo_tick_wake` (function, line 66) `void minfo_tick_wake(void *ctx);`
+  - `sb_init` (function, line 69) `void sb_init(void);`
+  - `sb_capture_row0` (function, line 70) `void sb_capture_row0(void);`
+  - `sb_reset` (function, line 71) `void sb_reset(void);`
+  - `sb_get_count` (function, line 72) `int sb_get_count(void);`
+  - `sb_get_head` (function, line 73) `int sb_get_head(void);`
+  - `sb_get_char` (function, line 74) `char sb_get_char(int row, int col);`
+  - `serial_init` (function, line 77) `void serial_init(void);`
+  - `serial_putc` (function, line 78) `void serial_putc(char c);`
+  - `serial_puts` (function, line 79) `void serial_puts(const char *s);`
+  - `sc_record_dump` (function, line 80) `void sc_record_dump(int pid);`
+  - `serial_e_count` (function, line 81) `unsigned long serial_e_count(void);`
+  - `serial_available` (function, line 83) `int serial_available(void);`
+  - `serial_irq_enable` (function, line 84) `void serial_irq_enable(void);`
+  - `serial_getc` (function, line 85) `int serial_getc(void);`
+  - `kbd_read` (function, line 123) `int kbd_read(void);`
+  - `kbd_available` (function, line 124) `int kbd_available(void);`
+  - `kbd_reset_for_shell` (function, line 125) `void kbd_reset_for_shell(void);`
+  - `kmalloc` (function, line 163) `void *kmalloc(unsigned long size);`
+  - `kheap_guard_scan` (function, line 165) `void kheap_guard_scan(long call);`
+  - `kfree` (function, line 170) `void kfree(void *ptr);`
+  - `kcalloc` (function, line 171) `void *kcalloc(unsigned long nmemb, unsigned long size);`
+  - `krealloc` (function, line 172) `void *krealloc(void *ptr, unsigned long size);`
+  - `kallocator_init` (function, line 173) `void kallocator_init(void);`
+  - `kmalloc_aligned` (function, line 174) `void *kmalloc_aligned(unsigned long size, unsigned long align);`
+  - `kmalloc_page` (function, line 176) `void *kmalloc_page(void);`
+  - `kfree_aligned` (function, line 177) `void kfree_aligned(void *ptr);`
+  - `dlmalloc_init` (function, line 181) `void dlmalloc_init(unsigned long size);`
+  - `dlmalloc_malloc` (function, line 185) `void *dlmalloc_malloc(unsigned long size);`
+  - `dlmalloc_memalign` (function, line 186) `void *dlmalloc_memalign(unsigned long align, unsigned long size);`
+  - `dlmalloc_free` (function, line 187) `void dlmalloc_free(void *ptr);`
+  - `dlmalloc_calloc` (function, line 188) `void *dlmalloc_calloc(unsigned long nmemb, unsigned long size);`
+  - `dlmalloc_realloc` (function, line 189) `void *dlmalloc_realloc(void *ptr, unsigned long size);`
+  - `dlmalloc_usage` (function, line 191) `void dlmalloc_usage(unsigned long *used, unsigned long *free_b, unsigned long *arena);`
+  - `ramdisk_init` (function, line 242) `void ramdisk_init(void);`
+  - `ramdisk_open` (function, line 243) `RDFile *ramdisk_open(const char *name);`
+  - `ramdisk_read` (function, line 244) `int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len);`
+  - `ramdisk_write` (function, line 245) `int ramdisk_write(RDFile *f, const void *buf, unsigned offset, unsigned len);`
+  - `ramdisk_create` (function, line 246) `RDFile *ramdisk_create(const char *name, unsigned size);`
+  - `ramdisk_resize` (function, line 247) `int ramdisk_resize(RDFile *f, unsigned newsize);`
+  - `ramdisk_delete` (function, line 248) `int ramdisk_delete(RDFile *f);`
+  - `RAMDISK_FNAME_LEN` (function, line 250) `* RAMDISK_FNAME_LEN (fs_resolve guarantees it);`
+  - `ramdisk_rename` (function, line 252) `int ramdisk_rename(const char *oldname, const char *newname);`
+  - `ramdisk_list` (function, line 253) `int ramdisk_list(RDFile **out, int max);`
+  - `ramdisk_setup_from` (function, line 254) `void ramdisk_setup_from(void *data, unsigned size);`
+  - `ramdisk_count` (function, line 255) `int ramdisk_count(void);`
+  - `ramdisk_file_name` (function, line 256) `const char *ramdisk_file_name(int idx);`
+  - `ramdisk_usage` (function, line 258) `void ramdisk_usage(unsigned *used, unsigned *cap, unsigned *max);`
+  - `fs_resolve` (function, line 266) `int fs_resolve(const char *path, char *out, unsigned cap);`
+  - `fs_dir_exists` (function, line 267) `int fs_dir_exists(const char *dir);`
+  - `fs_is_dir` (function, line 268) `int fs_is_dir(const char *resolved);`
+  - `vfs_register` (function, line 373) `int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver);`
+  - `vfs_unregister` (function, line 374) `int vfs_unregister(const char *prefix);`
+  - `vfs_list` (function, line 378) `int vfs_list(char prefixes[][VFS_PREFIX_LEN], char drivers[][VFS_DRIVER_LEN], int refs[], int cap);`
+  - `vfs_mount_driver` (function, line 380) `int vfs_mount_driver(const char *prefix, const char *driver);`
+  - `vfs_open` (function, line 381) `int vfs_open(const char *path, int mode, vfs_file_t *f);`
+  - `vfs_read` (function, line 382) `int vfs_read(vfs_file_t *f, void *buf, unsigned long len);`
+  - `vfs_write` (function, line 383) `int vfs_write(vfs_file_t *f, const void *buf, unsigned long len);`
+  - `vfs_close` (function, line 384) `int vfs_close(vfs_file_t *f);`
+  - `vfs_fstat` (function, line 385) `int vfs_fstat(vfs_file_t *f, unsigned long *size_out);`
+  - `vfs_owner` (function, line 386) `int vfs_owner(vfs_file_t *f, unsigned *uid, unsigned *gid);`
+  - `vfs_readdir` (function, line 387) `int vfs_readdir(const char *path, vfs_dirent_t *ents, int cap);`
+  - `vfs_init` (function, line 388) `void vfs_init(void);`
+  - `vfs_register_builtins` (function, line 389) `void vfs_register_builtins(void);`
+  - `minifs_mkdir_p` (function, line 390) `int minifs_mkdir_p(const char *resolved);`
+  - `kfopen` (function, line 465) `KFILE *kfopen(const char *path, const char *mode);`
+  - `kfopen_dir` (function, line 469) `KFILE *kfopen_dir(const char *resolved);`
+  - `kfile_getdents64` (function, line 473) `long kfile_getdents64(KFILE *f, char *out, unsigned long cap);`
+  - `kfile_load_persistent` (function, line 474) `int kfile_load_persistent(const char *path, char *buf, unsigned cap);`
+  - `kfile_save_persistent` (function, line 475) `int kfile_save_persistent(const char *path, const char *tmp, const char *buf, unsigned len);`
+  - `kfclose` (function, line 476) `int kfclose(KFILE *f);`
+  - `today` (function, line 481) `* cell is correct today (single shared ET_REL window, no miniGCC * threads);`
+  - `fs_rename` (function, line 510) `int fs_rename(const char *oldr, const char *newr);`
+  - `kfgetc` (function, line 511) `int kfgetc(KFILE *f);`
+  - `kfgets` (function, line 512) `char *kfgets(char *buf, int size, KFILE *f);`
+  - `kfungetc` (function, line 513) `int kfungetc(int c, KFILE *f);`
+  - `kfread` (function, line 514) `unsigned long kfread(void *ptr, unsigned long size, unsigned long nmemb, KFILE *f);`
+  - `kfwrite` (function, line 515) `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long nmemb, KFILE *f);`
+  - `kfseek` (function, line 516) `int kfseek(KFILE *f, long offset, int whence);`
+  - `kftell` (function, line 517) `long kftell(KFILE *f);`
+  - `kfputs` (function, line 518) `int kfputs(const char *s, KFILE *f);`
+  - `kfputc` (function, line 519) `int kfputc(int c, KFILE *f);`
+  - `kfflush` (function, line 520) `int kfflush(KFILE *f);`
+  - `krewind` (function, line 521) `void krewind(KFILE *f);`
+  - `kfile_stdin` (function, line 526) `KFILE *kfile_stdin(void);`
+  - `kfile_stdout` (function, line 527) `KFILE *kfile_stdout(void);`
+  - `kfile_stderr` (function, line 528) `KFILE *kfile_stderr(void);`
+  - `kstrlen` (function, line 531) `unsigned long kstrlen(const char *s);`
+  - `kstrcpy` (function, line 532) `char *kstrcpy(char *dst, const char *src);`
+  - `kstrncpy` (function, line 533) `char *kstrncpy(char *dst, const char *src, unsigned long n);`
+  - `kstrncat` (function, line 534) `char *kstrncat(char *dst, const char *src, unsigned long n);`
+  - `kstrcmp` (function, line 535) `int kstrcmp(const char *a, const char *b);`
+  - `kstrncmp` (function, line 536) `int kstrncmp(const char *a, const char *b, unsigned long n);`
+  - `kstrchr` (function, line 537) `char *kstrchr(const char *s, int c);`
+  - `kstrstr` (function, line 538) `char *kstrstr(const char *hay, const char *ndl);`
+  - `kmemcpy` (function, line 539) `void *kmemcpy(void *dst, const void *src, unsigned long n);`
+  - `kmemset` (function, line 540) `void *kmemset(void *dst, int c, unsigned long n);`
+  - `kmemcmp` (function, line 541) `int kmemcmp(const void *a, const void *b, unsigned long n);`
+  - `kmemmove` (function, line 542) `void *kmemmove(void *dst, const void *src, unsigned long n);`
+  - `katol` (function, line 543) `long katol(const char *s);`
+  - `kprintf` (function, line 546) `int kprintf(const char *fmt, ...);`
+  - `kfprintf` (function, line 547) `int kfprintf(KFILE *f, const char *fmt, ...);`
+  - `ksprintf` (function, line 548) `int ksprintf(char *buf, const char *fmt, ...);`
+  - `ksnprintf` (function, line 549) `int ksnprintf(char *buf, unsigned long size, const char *fmt, ...);`
+  - `klog` (function, line 564) `void klog(log_level_t level, log_subsystem_t subsys, const char *fmt, ...);`
+  - `klog_hexdump` (function, line 566) `void klog_hexdump(log_level_t level, log_subsystem_t subsys, const void *data, unsigned long len, const char *label);`
+  - `klog_set_level` (function, line 568) `void klog_set_level(log_level_t level);`
+  - `klog_set_subsys_level` (function, line 569) `void klog_set_subsys_level(log_subsystem_t subsys, log_level_t level);`
+  - `klog_disable` (function, line 570) `void klog_disable(void);`
+  - `klog_enable` (function, line 571) `void klog_enable(void);`
+  - `shell_init` (function, line 574) `void shell_init(void);`
+  - `shell_run` (function, line 575) `void shell_run(void);`
+  - `console_getc` (function, line 576) `int console_getc(void);`
+  - `console_tty_read` (function, line 577) `long console_tty_read(char *buf, unsigned cnt);`
+  - `console_peek` (function, line 578) `int console_peek(void);`
+  - `console_input_pending` (function, line 579) `int console_input_pending(void);`
+  - `redirect_suspend` (function, line 580) `int redirect_suspend(void);`
+  - `redirect_resume` (function, line 581) `void redirect_resume(int was);`
+  - `redirect_begin` (function, line 582) `int redirect_begin(void);`
+  - `redirect_commit` (function, line 583) `int redirect_commit(const char *path, int append_mode);`
+  - `redirect_take` (function, line 584) `char *redirect_take(unsigned long *len_out);`
+  - `redirect_pending` (function, line 585) `unsigned long redirect_pending(void);`
+  - `redirect_take_into` (function, line 586) `unsigned long redirect_take_into(char *dst, unsigned long cap, unsigned long *len_out);`
+  - `redirect_discard` (function, line 588) `void redirect_discard(void);`
+  - `redirect_active` (function, line 589) `int redirect_active(void);`
+  - `console_stdin_push` (function, line 590) `int console_stdin_push(const char *data, unsigned long len);`
+  - `console_stdin_clear` (function, line 591) `void console_stdin_clear(void);`
+  - `console_stdin_active` (function, line 592) `int console_stdin_active(void);`
+  - `panic_screen` (function, line 595) `void panic_screen(unsigned long vector, unsigned long err, unsigned long rip, unsigned long rsp, unsigned long rbp...`
+  - `clip_set` (function, line 599) `int clip_set(const char *data, unsigned long len);`
+  - `clip_get` (function, line 600) `int clip_get(char *out, unsigned long cap);`
+  - `clip_clear` (function, line 601) `void clip_clear(void);`
+  - `clip_len_get` (function, line 602) `int clip_len_get(void);`
+  - `shell_take_redirect` (function, line 603) `int shell_take_redirect(int *argc, char **argv, char **path, int *append_mode);`
+  - `shell_run_any` (function, line 604) `int shell_run_any(const char *name, int argc, char **argv);`
+  - `shell_read_elf_bytes` (function, line 605) `int shell_read_elf_bytes(const char *name, unsigned char **out, unsigned *out_size);`
+  - `shell_exec_builtin` (function, line 606) `void shell_exec_builtin(int argc, char **argv);`
+  - `shell_report_exit` (function, line 607) `void shell_report_exit(int code);`
+  - `shell_report_crash` (function, line 608) `void shell_report_crash(const char *name);`
+  - `shell_report` (function, line 609) `void shell_report(const char *what, const char *detail);`
+  - `kprog_slot` (function, line 634) `KProg *kprog_slot(const char *name);`
+  - `kprog_lookup` (function, line 635) `KProg *kprog_lookup(const char *name);`
+  - `ksym_resolve` (function, line 636) `void *ksym_resolve(const char *name);`
+  - `k_spawn` (function, line 637) `int k_spawn(const char *name, int argc, char **argv);`
+  - `k_register_program` (function, line 638) `void k_register_program(const char *name, prog_entry_t entry);`
+  - `k_register_process` (function, line 639) `void k_register_process(const char *name, void *proc_entry);`
+  - `k_register_symbol` (function, line 640) `void k_register_symbol(const char *name, void *addr);`
+  - `register_libc_symbols` (function, line 644) `void register_libc_symbols(void);`
+  - `k_exec_user` (function, line 647) `int k_exec_user(void *entry, int argc, char **argv);`
+  - `k_run_rel` (function, line 648) `int k_run_rel(prog_entry_t entry, int argc, char **argv);`
+  - `kexit` (function, line 649) `void kexit(int code);`
+  - `k_run_on_stack` (function, line 652) `int k_run_on_stack(void *stack_top, prog_entry_t entry, int argc, char **argv);`
+  - `ksetjmp` (function, line 657) `int ksetjmp(void *buf) __attribute__((returns_twice));`
+  - `klongjmp` (function, line 658) `void klongjmp(void *buf, int val) __attribute__((noreturn));`
+  - `setup_user_stack` (function, line 661) `unsigned long *setup_user_stack(char *sbase, unsigned long ssize, int argc, char **argv);`
+  - `vga_mode_set` (function, line 663) `void vga_mode_set(int on);`
+  - `vga_mode_is_active` (function, line 664) `int vga_mode_is_active(void);`
+  - `vga_gfx_ran_set` (function, line 665) `void vga_gfx_ran_set(int on);`
+  - `desktop_launch` (function, line 668) `void desktop_launch(const char *cmd);`
+  - `shell_queue_launch` (function, line 669) `void shell_queue_launch(const char *cmd);`
+  - `vga_fb_focus_next` (function, line 672) `void vga_fb_focus_next(void);`
+  - `vga_fb_focus_id` (function, line 673) `int vga_fb_focus_id(int id);`
+  - `vga_fb_focus_get` (function, line 674) `int vga_fb_focus_get(void);`
+  - `vga_fb_nterms_get` (function, line 675) `int vga_fb_nterms_get(void);`
+  - `vga_fb_term_split` (function, line 676) `int vga_fb_term_split(void);`
+  - `vga_fb_term_close_focused` (function, line 677) `int vga_fb_term_close_focused(void);`
+  - `vga_fb_tile_all` (function, line 678) `void vga_fb_tile_all(void);`
+  - `vga_fb_list_windows` (function, line 679) `void vga_fb_list_windows(void);`
+  - `vga_fb_park_line` (function, line 680) `void vga_fb_park_line(const char *b, int p);`
+  - `vga_fb_unpark_line` (function, line 681) `int vga_fb_unpark_line(char *b, int *p);`
+  - `vga_fb_set_gfx_program` (function, line 682) `void vga_fb_set_gfx_program(const char *name);`
+  - `vga_fb_act_empty` (function, line 683) `int vga_fb_act_empty(void);`
+  - `vga_fb_prompt_live` (function, line 684) `int vga_fb_prompt_live(void);`
+  - `vga_fb_note_prompt` (function, line 685) `void vga_fb_note_prompt(void);`
+  - `vga_fb_clear_prompt` (function, line 686) `void vga_fb_clear_prompt(void);`
+  - `vga_fb_prompted` (function, line 687) `int vga_fb_prompted(void);`
+  - `shell_readline_active` (function, line 691) `int shell_readline_active(void);`
+  - `shell_focus_park` (function, line 692) `void shell_focus_park(void);`
+  - `shell_focus_restore` (function, line 693) `void shell_focus_restore(void);`
+  - `user_range_ok` (function, line 698) `int user_range_ok(unsigned long p, unsigned long len);`
+  - `user_str_ok` (function, line 699) `int user_str_ok(unsigned long p, unsigned long maxlen);`
+  - `mm_setup_protections` (function, line 702) `void mm_setup_protections(void);`
+  - `pt_page_alloc` (function, line 703) `void *pt_page_alloc(void);`
+  - `pt_page_free` (function, line 704) `void pt_page_free(void *ptr);`
+  - `mm_user_pte_update` (function, line 705) `void mm_user_pte_update(unsigned long vaddr, int exec, unsigned long cr3);`
+  - `mm_user_set_exec` (function, line 706) `void mm_user_set_exec(unsigned long start, unsigned long end, unsigned long cr3);`
+  - `swap_out` (function, line 709) `int swap_out(unsigned long window_sz);`
+  - `swap_in` (function, line 710) `int swap_in(void);`
+  - `elf_load` (function, line 756) `void *elf_load(void *data, unsigned size, void **base_out);`
+  - `load_exec_elf` (function, line 757) `void *load_exec_elf(void *data, unsigned size);`
+  - `elf_wants_process` (function, line 758) `int elf_wants_process(const void *data, unsigned size);`
+  - `exec_initial_brk` (function, line 759) `unsigned long exec_initial_brk(unsigned long end);`
+  - `elf_static_end` (function, line 760) `unsigned long elf_static_end(const void *data);`
+  - `load_exec_elf_into` (function, line 761) `void *load_exec_elf_into(void *data, unsigned size, unsigned long cr3, unsigned long *brk_out, unsigned long *base_out);`
+  - `ldso_bind_into` (function, line 770) `int ldso_bind_into(void *data, unsigned size, unsigned long base, unsigned long cr3, vma_ctx_t *vma);`
+  - `ldso_pseudo_stat` (function, line 772) `int ldso_pseudo_stat(int ino, unsigned long *size_out);`
+  - `ldso_pseudo_read` (function, line 773) `int ldso_pseudo_read(int ino, void *dst, unsigned long off, unsigned len);`
+  - `pt_clone_user_empty` (function, line 774) `unsigned long pt_clone_user_empty(void);`
+  - `mm_user_ensure_page` (function, line 775) `int mm_user_ensure_page(unsigned long cr3, unsigned long va);`
+  - `mm_user_map_page` (function, line 776) `int mm_user_map_page(unsigned long cr3, unsigned long va, unsigned long phys, int write, int exec);`
+  - `mm_file_fault` (function, line 778) `int mm_file_fault(unsigned long cr3, unsigned long va);`
+  - `mm_file_break` (function, line 779) `int mm_file_break(unsigned long cr3, unsigned long va);`
+  - `mm_file_page_phys` (function, line 780) `unsigned long mm_file_page_phys(unsigned long cr3, unsigned long va);`
+  - `mm_file_range_release` (function, line 781) `void mm_file_range_release(unsigned long cr3, unsigned long base, unsigned long len, int ino, unsigned long off, int...`
+  - `mm_demand_pte` (function, line 797) `unsigned long mm_demand_pte(unsigned long prot);`
+  - `mm_anon_reserve` (function, line 798) `int mm_anon_reserve(unsigned long cr3, unsigned long base, unsigned long len, unsigned long prot);`
+  - `mm_anon_fault` (function, line 800) `int mm_anon_fault(unsigned long cr3, unsigned long va, int write);`
+  - `pt_page_owned` (function, line 801) `int pt_page_owned(unsigned long phys);`
+  - `mm_anon_release` (function, line 802) `void mm_anon_release(unsigned long cr3, unsigned long base, unsigned long len);`
+  - `cow_drop_ref` (function, line 803) `int cow_drop_ref(unsigned long phys);`
+  - `refused` (function, line 809) `* refused (see kernel/mm/paging.c for the fail-closed list). */ unsigned long kmm_map_device(unsigned long phys...`
+  - `kmm_make_uncached` (function, line 811) `int kmm_make_uncached(unsigned long phys, unsigned long len);`
+  - `mm_copy_user_page` (function, line 812) `int mm_copy_user_page(unsigned long dst_cr3, unsigned long src_cr3, unsigned long va);`
+  - `fault` (function, line 816) `* fixes one write fault (0 = resume), cow_release_window drops a * dying window's shares ahead of pt_free_user. */...`
+  - `cow_resolve` (function, line 819) `int cow_resolve(unsigned long cr3, unsigned long va);`
+  - `user_page_present` (function, line 820) `int user_page_present(unsigned long cr3, unsigned long va);`
+  - `cow_release_window` (function, line 821) `void cow_release_window(unsigned long cr3);`
+  - `cow_shared` (function, line 822) `int cow_shared(void);`
+  - `cow_page_shared` (function, line 823) `int cow_page_shared(unsigned long phys);`
+  - `syscall_init` (function, line 826) `void syscall_init(void);`
+  - `ksyscall` (function, line 830) `long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `syscall_trace_enabled` (function, line 831) `long syscall_trace_enabled(void);`
+  - `syscall_trace_set` (function, line 832) `void syscall_trace_set(int on);`
+  - `syscall_trace_verbose_enabled` (function, line 833) `long syscall_trace_verbose_enabled(void);`
+  - `syscall_trace_verbose_set` (function, line 834) `void syscall_trace_verbose_set(int on);`
+  - `syscall_trace_shown` (function, line 835) `unsigned long syscall_trace_shown(void);`
+  - `syscall_name` (function, line 836) `const char *syscall_name(long n);`
+  - `kfd_get` (function, line 857) `KFILE *kfd_get(int fd);`
+  - `kfd_put` (function, line 858) `void kfd_put(KFILE *f);`
+  - `kfd_same_file` (function, line 860) `int kfd_same_file(int fd, KFILE *f);`
+  - `kfd_claim_file` (function, line 861) `long kfd_claim_file(KFILE *f, int cloexec);`
+  - `epoll_poll_revents` (function, line 862) `int epoll_poll_revents(KFILE *f);`
+  - `epoll_release` (function, line 863) `void epoll_release(struct epoll_state *st);`
+  - `sys_linux_ppoll` (function, line 864) `long sys_linux_ppoll(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_linux_epoll_create1` (function, line 865) `long sys_linux_epoll_create1(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_linux_epoll_ctl` (function, line 866) `long sys_linux_epoll_ctl(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_linux_epoll_wait` (function, line 867) `long sys_linux_epoll_wait(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `sys_linux_epoll_pwait` (function, line 868) `long sys_linux_epoll_pwait(long a1, long a2, long a3, long a4, long a5, long a6);`
+  - `kfd_override` (function, line 869) `KFILE *kfd_override(int fd, KFILE *f);`
+  - `kpipe_pair` (function, line 870) `int kpipe_pair(KFILE **rend_out, KFILE **wend_out);`
+  - `kpipe_empty_wopen` (function, line 871) `int kpipe_empty_wopen(KFILE *f);`
+  - `kpipe_is_write_end` (function, line 872) `int kpipe_is_write_end(KFILE *f);`
+  - `kpipe_state` (function, line 875) `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen);`
+  - `kfd_poll_revents` (function, line 878) `int kfd_poll_revents(int fd);`
+  - `kfile_user_read` (function, line 881) `long kfile_user_read(KFILE *f, char *buf, long cnt);`
+  - `kfile_user_write` (function, line 882) `long kfile_user_write(KFILE *f, const char *buf, long cnt);`
+  - `kfile_pread` (function, line 883) `long kfile_pread(KFILE *f, char *buf, long cnt, unsigned long long off);`
+  - `kfile_pwrite` (function, line 884) `long kfile_pwrite(KFILE *f, const char *buf, long cnt, unsigned long long off);`
+  - `kfile_truncate` (function, line 885) `long kfile_truncate(KFILE *f, unsigned long long size);`
+  - `kfile_revents` (function, line 886) `int kfile_revents(KFILE *f);`
+  - `kevent_create` (function, line 892) `KFILE *kevent_create(unsigned long long initval, int semaphore);`
+  - `kevent_read` (function, line 893) `long kevent_read(KFILE *f, unsigned long long *out);`
+  - `kevent_write` (function, line 894) `long kevent_write(KFILE *f, unsigned long long v);`
+  - `kevent_readable` (function, line 895) `int kevent_readable(KFILE *f);`
+  - `kevent_writable` (function, line 896) `int kevent_writable(KFILE *f);`
+  - `fd_lock` (function, line 899) `* fd_lock (never nested, never held across yields);`
+  - `ktime_ms` (function, line 929) `unsigned long ktime_ms(void);`
+  - `ktime_us` (function, line 930) `unsigned long ktime_us(void);`
+  - `wall_us_now` (function, line 931) `unsigned long wall_us_now(void);`
+  - `bootlog_mark` (function, line 934) `void bootlog_mark(const char *name);`
+  - `bootlog_report` (function, line 935) `void bootlog_report(void);`
+  - `pcspk_init` (function, line 938) `void pcspk_init(void);`
+  - `pcspk_tone` (function, line 939) `void pcspk_tone(unsigned freq);`
+  - `pcspk_off` (function, line 940) `void pcspk_off(void);`
+  - `pcspk_set_volume` (function, line 941) `void pcspk_set_volume(unsigned volume);`
+  - `pcspk_get_volume` (function, line 942) `unsigned pcspk_get_volume(void);`
+  - `pcspk_set_owner` (function, line 943) `void pcspk_set_owner(int pid);`
+  - `pcspk_release` (function, line 944) `void pcspk_release(int pid);`
+  - `rtc_read_tod` (function, line 947) `int rtc_read_tod(int *hour, int *min, int *sec);`
+  - `ide_init` (function, line 950) `void ide_init(void);`
+  - `ide_read_sectors` (function, line 951) `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf);`
+  - `ide_write_sectors` (function, line 952) `int ide_write_sectors(unsigned int lba, unsigned int count, const void *buf);`
+  - `ide_read_sector` (function, line 953) `int ide_read_sector(unsigned int lba, void *buf);`
+  - `ide_write_sector` (function, line 954) `int ide_write_sector(unsigned int lba, const void *buf);`
+  - `ide_total_sectors` (function, line 955) `unsigned int ide_total_sectors(void);`
+  - `ide_present` (function, line 956) `int ide_present(void);`
+  - `block_init` (function, line 959) `void block_init(void);`
+  - `block_read` (function, line 960) `int block_read(unsigned int block_num, void *buf);`
+  - `block_write` (function, line 961) `int block_write(unsigned int block_num, const void *buf);`
+  - `block_read_multi` (function, line 962) `int block_read_multi(unsigned int block_num, unsigned int count, void *buf);`
+  - `block_write_multi` (function, line 963) `int block_write_multi(unsigned int block_num, unsigned int count, const void *buf);`
+  - `block_total` (function, line 964) `unsigned int block_total(void);`
+  - `k_user_fault_return` (function, line 967) `void k_user_fault_return(void);`
+  - `console_lock` (variable, line 40) `extern spinlock_t console_lock;`
+  - `ser_e_cpu` (variable, line 82) `extern unsigned long ser_e_ra, ser_e_cpu;`
+  - `kmalloc_fail_after` (variable, line 169) `extern long kmalloc_fail_after;`
+  - `kheap_size` (variable, line 184) `extern unsigned long kheap_size;`
+  - `fs_cwd` (variable, line 391) `extern char fs_cwd[];`
+  - `kerrno` (variable, line 507) `extern int kerrno;`
+  - `kstdin` (variable, line 523) `extern KFILE *kstdin;`
+  - `kstdout` (variable, line 524) `extern KFILE *kstdout;`
+  - `kstderr` (variable, line 525) `extern KFILE *kstderr;`
+  - `ksym_table` (variable, line 629) `extern KSym ksym_table[];`
+  - `ksym_count` (variable, line 630) `extern int ksym_count;`
+  - `kprog_table` (variable, line 631) `extern KProg kprog_table[];`
+  - `kprog_count` (variable, line 632) `extern int kprog_count;`
+  - `exec_return` (variable, line 659) `extern kjmpbuf exec_return;`
+  - `exec_exit_code` (variable, line 660) `extern int exec_exit_code;`
+  - `shell_fg_active` (variable, line 695) `extern volatile int shell_fg_active;`
+  - `g_brk` (variable, line 713) `extern unsigned long g_brk;`
+  - `g_brk_limit` (variable, line 714) `extern unsigned long g_brk_limit;`
+  - `user_mmap_cur` (variable, line 715) `extern unsigned long user_mmap_cur;`
+  - `fd_lock` (variable, line 856) `extern spinlock_t fd_lock;`
+  - `fs_lock` (variable, line 901) `extern spinlock_t fs_lock;`
+  - `kernel_end` (variable, line 904) `extern unsigned long kernel_end;`
+  - `ramdisk_start` (variable, line 905) `extern char ramdisk_start[];`
+  - `ramdisk_end` (variable, line 906) `extern char ramdisk_end[];`
+  - `ramdisk_size` (variable, line 907) `extern char ramdisk_size[];`
+  - `port_ramdisk_end` (variable, line 910) `extern char port_ramdisk[], port_ramdisk_end[];`
+  - `KERNEL_H` (macro, line 2) `#define KERNEL_H`
+  - `EFAULT` (macro, line 4) `#define EFAULT`
+  - `ALIGN_UP` (macro, line 20) `#define ALIGN_UP(x, a)`
+  - `VGA_BASE` (macro, line 25) `#define VGA_BASE`
+  - `VGA_COLS` (macro, line 26) `#define VGA_COLS`
+  - `VGA_ROWS` (macro, line 27) `#define VGA_ROWS`
+  - `KEY_BACKSPACE` (macro, line 88) `#define KEY_BACKSPACE`
+  - `KEY_ENTER` (macro, line 89) `#define KEY_ENTER`
+  - `KEY_LSHIFT` (macro, line 90) `#define KEY_LSHIFT`
+  - `KEY_RSHIFT` (macro, line 91) `#define KEY_RSHIFT`
+  - `KEY_CAPS` (macro, line 92) `#define KEY_CAPS`
+  - `KEY_E0` (macro, line 93) `#define KEY_E0`
+  - `KEY_UP` (macro, line 94) `#define KEY_UP`
+  - `KEY_DOWN` (macro, line 95) `#define KEY_DOWN`
+  - `KEY_PGUP` (macro, line 96) `#define KEY_PGUP`
+  - `KEY_PGDN` (macro, line 97) `#define KEY_PGDN`
+  - `KEY_ESC` (macro, line 98) `#define KEY_ESC`
+  - `KEY_CSI` (macro, line 99) `#define KEY_CSI`
+  - `KEY_ARR_UP` (macro, line 100) `#define KEY_ARR_UP`
+  - `KEY_ARR_DOWN` (macro, line 101) `#define KEY_ARR_DOWN`
+  - `KEY_ARR_RIGHT` (macro, line 102) `#define KEY_ARR_RIGHT`
+  - `KEY_ARR_LEFT` (macro, line 103) `#define KEY_ARR_LEFT`
+  - `KEY_HOME_SEQ` (macro, line 104) `#define KEY_HOME_SEQ`
+  - `KEY_END_SEQ` (macro, line 105) `#define KEY_END_SEQ`
+  - `KEY_PGUP_SEQ` (macro, line 106) `#define KEY_PGUP_SEQ`
+  - `KEY_PGDN_SEQ` (macro, line 107) `#define KEY_PGDN_SEQ`
+  - `KEY_LEFT` (macro, line 108) `#define KEY_LEFT`
+  - `KEY_RIGHT` (macro, line 109) `#define KEY_RIGHT`
+  - `KEY_LCTRL` (macro, line 110) `#define KEY_LCTRL`
+  - `KEY_RCTRL` (macro, line 111) `#define KEY_RCTRL`
+  - `KEY_F5` (macro, line 112) `#define KEY_F5`
+  - `KEY_F11` (macro, line 113) `#define KEY_F11`
+  - `KEY_TILDE` (macro, line 114) `#define KEY_TILDE`
+  - `KEY_LALT` (macro, line 115) `#define KEY_LALT`
+  - `KEY_RALT` (macro, line 116) `#define KEY_RALT`
+  - `KEY_HOME` (macro, line 117) `#define KEY_HOME`
+  - `KEY_END` (macro, line 118) `#define KEY_END`
+  - `KEY_TAB` (macro, line 119) `#define KEY_TAB`
+  - `KEY_SUPER_L` (macro, line 120) `#define KEY_SUPER_L`
+  - `KEY_SUPER_R` (macro, line 121) `#define KEY_SUPER_R`
+  - `USER_LOAD_BASE` (macro, line 135) `#define USER_LOAD_BASE`
+  - `USER_LOAD_END` (macro, line 136) `#define USER_LOAD_END`
+  - `USER_STACK_SIZE` (macro, line 137) `#define USER_STACK_SIZE`
+  - `USER_STACK_TOP` (macro, line 138) `#define USER_STACK_TOP`
+  - `USER_STACK_BASE` (macro, line 139) `#define USER_STACK_BASE`
+  - `USER_BRK_END` (macro, line 140) `#define USER_BRK_END`
+  - `LDSO_REGION_BASE` (macro, line 144) `#define LDSO_REGION_BASE`
+  - `LDSO_REGION_SIZE` (macro, line 145) `#define LDSO_REGION_SIZE`
+  - `LDSO_REGION_END` (macro, line 146) `#define LDSO_REGION_END`
+  - `SYS_KSTK_TOP` (macro, line 151) `#define SYS_KSTK_TOP`
+  - `SYS_KSTK_BASE` (macro, line 152) `#define SYS_KSTK_BASE`
+  - `HEAP_BASE` (macro, line 154) `#define HEAP_BASE`
+  - `HEAP_SIZE` (macro, line 155) `#define HEAP_SIZE`
+  - `DEV_MMIO_VBASE` (macro, line 160) `#define DEV_MMIO_VBASE`
+  - `PCI_MMIO_SIZE` (macro, line 161) `#define PCI_MMIO_SIZE`
+  - `kheap_guard_scan` (macro, line 167) `#define kheap_guard_scan(call)`
+  - `KMALLOC_PAGE` (macro, line 175) `#define KMALLOC_PAGE`
+  - `RAMDISK_MAX_FILES` (macro, line 224) `#define RAMDISK_MAX_FILES`
+  - `RAMDISK_FNAME_LEN` (macro, line 234) `#define RAMDISK_FNAME_LEN`
+  - `RD_DATA_MAX` (macro, line 260) `#define RD_DATA_MAX`
+  - `ETREL_TRUSTED_DIR` (macro, line 277) `#define ETREL_TRUSTED_DIR`
+  - `ETREL_TRUSTED_LEN` (macro, line 278) `#define ETREL_TRUSTED_LEN`
+  - `VFS_NAME_MAX` (macro, line 337) `#define VFS_NAME_MAX`
+  - `VFS_MAX_MOUNTS` (macro, line 375) `#define VFS_MAX_MOUNTS`
+  - `VFS_PREFIX_LEN` (macro, line 376) `#define VFS_PREFIX_LEN`
+  - `VFS_DRIVER_LEN` (macro, line 377) `#define VFS_DRIVER_LEN`
+  - `EOF` (macro, line 425) `#define EOF`
+  - `EPERM` (macro, line 485) `#define EPERM`
+  - `ENOENT` (macro, line 486) `#define ENOENT`
+  - `ESRCH` (macro, line 487) `#define ESRCH`
+  - `EIO` (macro, line 488) `#define EIO`
+  - `EBADF` (macro, line 489) `#define EBADF`
+  - `ENOMEM` (macro, line 490) `#define ENOMEM`
+  - `EACCES` (macro, line 491) `#define EACCES`
+  - `EEXIST` (macro, line 492) `#define EEXIST`
+  - `EBUSY` (macro, line 493) `#define EBUSY`
+  - `ENOTDIR` (macro, line 494) `#define ENOTDIR`
+  - `EISDIR` (macro, line 495) `#define EISDIR`
+  - `EINVAL` (macro, line 496) `#define EINVAL`
+  - `EFBIG` (macro, line 497) `#define EFBIG`
+  - `ENOSPC` (macro, line 498) `#define ENOSPC`
+  - `EAGAIN` (macro, line 499) `#define EAGAIN`
+  - `ENODEV` (macro, line 500) `#define ENODEV`
+  - `EMFILE` (macro, line 501) `#define EMFILE`
+  - `ENOTTY` (macro, line 502) `#define ENOTTY`
+  - `ESPIPE` (macro, line 503) `#define ESPIPE`
+  - `EPIPE` (macro, line 504) `#define EPIPE`
+  - `ENAMETOOLONG` (macro, line 505) `#define ENAMETOOLONG`
+  - `KSYM_MAX` (macro, line 614) `#define KSYM_MAX`
+  - `KPROG_MAX` (macro, line 615) `#define KPROG_MAX`
+  - `EI_NIDENT` (macro, line 720) `#define EI_NIDENT`
+  - `ET_REL` (macro, line 745) `#define ET_REL`
+  - `ET_EXEC` (macro, line 746) `#define ET_EXEC`
+  - `ET_DYN` (macro, line 747) `#define ET_DYN`
+  - `USER_HEAP_CEIL` (macro, line 754) `#define USER_HEAP_CEIL`
+  - `PTE_DEMAND` (macro, line 790) `#define PTE_DEMAND`
+  - `PTE_DEMAND_READ` (macro, line 791) `#define PTE_DEMAND_READ`
+  - `PTE_DEMAND_WRITE` (macro, line 792) `#define PTE_DEMAND_WRITE`
+  - `PTE_DEMAND_EXEC` (macro, line 793) `#define PTE_DEMAND_EXEC`
+  - `LINUX_PROT_READ` (macro, line 794) `#define LINUX_PROT_READ`
+  - `LINUX_PROT_WRITE` (macro, line 795) `#define LINUX_PROT_WRITE`
+  - `LINUX_PROT_EXEC` (macro, line 796) `#define LINUX_PROT_EXEC`
+  - `KFD_MAX` (macro, line 837) `#define KFD_MAX`
+  - `KEVENT_MAX` (macro, line 891) `#define KEVENT_MAX`
+- Depends on: `headers/arch/platform.h`, `headers/arch/port_io.h`, `headers/ldso.h`, `headers/pipe.h`, `headers/spinlock.h`, `headers/vma.h`, `progs/minios_abi.h`
+- Imported by: `headers/editor.h`, `headers/exec_image.h`, `headers/procfs.h`, `headers/shell.h`, `headers/spawn.h`, `headers/tls_port.h`
 
 
 Next: [KB_headers_p4.md](KB_headers_p4.md)

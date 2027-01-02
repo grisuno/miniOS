@@ -17,18 +17,18 @@ flowchart LR
     n_progs_pokemon_platform_minios_c___dl_argv(["_dl_argv"])
     n_progs_topogpt3_topogpt3_c__fflush["topogpt3.fflush"]
     n_progs_pokemon_platform_minios_c__gb_platform_init(["gb_platform_init"])
-    n_arch_arm64_libc_string_h__memset["string.memset"]
+    n_arch_common_libc_string_h__memset["string.memset"]
     n_progs_pokemon_platform_minios_c__frames(["frames"])
-    n_arch_arm64_libc_string_h__memcmp["string.memcmp"]
+    n_arch_common_libc_string_h__memcmp["string.memcmp"]
     n_progs_pokemon_platform_minios_c__gb_platform_present_framebuffer(["gb_platform_present_framebuffer"])
     n_progs_pokemon_platform_minios_c__gb_platform_render_lcd_off_frame(["gb_platform_render_lcd_off_frame"])
     n_progs_pokemon_platform_minios_c__gb_platform_test_audio_concurrency(["gb_platform_test_audio_concurrency"])
     n_progs_pokemon_platform_minios_c___dl_argv -.-> n_progs_topogpt3_topogpt3_c__fflush
-    n_progs_pokemon_platform_minios_c__gb_platform_init -.-> n_arch_arm64_libc_string_h__memset
-    n_progs_pokemon_platform_minios_c__frames -.-> n_arch_arm64_libc_string_h__memcmp
-    n_progs_pokemon_platform_minios_c__gb_platform_present_framebuffer -.-> n_arch_arm64_libc_string_h__memcmp
-    n_progs_pokemon_platform_minios_c__gb_platform_render_lcd_off_frame -.-> n_arch_arm64_libc_string_h__memset
-    n_progs_pokemon_platform_minios_c__gb_platform_test_audio_concurrency -.-> n_arch_arm64_libc_string_h__memset
+    n_progs_pokemon_platform_minios_c__gb_platform_init -.-> n_arch_common_libc_string_h__memset
+    n_progs_pokemon_platform_minios_c__frames -.-> n_arch_common_libc_string_h__memcmp
+    n_progs_pokemon_platform_minios_c__gb_platform_present_framebuffer -.-> n_arch_common_libc_string_h__memcmp
+    n_progs_pokemon_platform_minios_c__gb_platform_render_lcd_off_frame -.-> n_arch_common_libc_string_h__memset
+    n_progs_pokemon_platform_minios_c__gb_platform_test_audio_concurrency -.-> n_arch_common_libc_string_h__memset
 ```
 
 ## Structs
@@ -167,7 +167,7 @@ bool gb_platform_init(int scale)
 
 **Returns:** `bool`
 
-*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset)
+*Calls:* [`memset`](arch.common.libc.string.h.md#memset)
 
 ---
 
@@ -257,7 +257,7 @@ void gb_platform_render_frame(const uint32_t *framebuffer)
 
 **Returns:** `*`
 
-*Calls:* [`memcmp`](arch.arm64.libc.string.h.md#memcmp)
+*Calls:* [`memcmp`](arch.common.libc.string.h.md#memcmp)
 
 ---
 
@@ -277,7 +277,7 @@ void gb_platform_present_framebuffer(const uint32_t *framebuffer)
 |---|---|---|---|
 | `framebuffer` | `uint32_t *` |  |  |
 
-*Calls:* [`memcmp`](arch.arm64.libc.string.h.md#memcmp)
+*Calls:* [`memcmp`](arch.common.libc.string.h.md#memcmp)
 
 ---
 
@@ -291,7 +291,7 @@ void gb_platform_present_framebuffer(const uint32_t *framebuffer)
 void gb_platform_render_lcd_off_frame(void)
 ```
 
-*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset)
+*Calls:* [`memset`](arch.common.libc.string.h.md#memset)
 
 ---
 
@@ -597,7 +597,7 @@ Test-hook stubs (no-ops on MiniOS)
 
 **Returns:** `bool`
 
-*Calls:* [`memset`](arch.arm64.libc.string.h.md#memset)
+*Calls:* [`memset`](arch.common.libc.string.h.md#memset)
 
 ---
 

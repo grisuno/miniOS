@@ -22,7 +22,6 @@ flowchart LR
     n_kernel_console_c__vga_putc(["vga_putc"])
     n_kernel_console_c__vga_puts(["vga_puts"])
     n_kernel_console_c__console_turn_begin(["console_turn_begin"])
-    n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax["cpu_ops.arch_cpu_relax"]
     n_headers_spinlock_h__spin_save_irq["spinlock.spin_save_irq"]
     n_headers_spinlock_h__spin_trylock["spinlock.spin_trylock"]
     n_kernel_console_c__console_turn_end(["console_turn_end"])
@@ -37,7 +36,6 @@ flowchart LR
     n_kernel_console_c__vga_putc --> n_kernel_console_c__vga_newline
     n_kernel_console_c__vga_putc --> n_kernel_console_c__vga_set_cursor
     n_kernel_console_c__vga_puts --> n_kernel_console_c__vga_putc
-    n_kernel_console_c__console_turn_begin -.-> n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax
     n_kernel_console_c__console_turn_begin -.-> n_headers_spinlock_h__spin_save_irq
     n_kernel_console_c__console_turn_begin -.-> n_headers_spinlock_h__spin_trylock
     n_kernel_console_c__console_turn_end -.-> n_headers_spinlock_h__spin_restore_irq
@@ -57,7 +55,7 @@ flowchart LR
 
 ### `vga_get_x`
 
-`function` | [kernel/console.c:18](../../kernel/console.c#L18)
+`function` | [kernel/console.c:19](../../kernel/console.c#L19)
 
 ```c
 int vga_get_x(void)
@@ -75,7 +73,7 @@ VGA state getters (kernel/console.c, for scrollback renderer)
 
 ### `vga_get_y`
 
-`function` | [kernel/console.c:19](../../kernel/console.c#L19)
+`function` | [kernel/console.c:20](../../kernel/console.c#L20)
 
 ```c
 int vga_get_y(void)
@@ -89,7 +87,7 @@ int vga_get_y(void)
 
 ### `vga_set_xy`
 
-`function` | [kernel/console.c:20](../../kernel/console.c#L20)
+`function` | [kernel/console.c:21](../../kernel/console.c#L21)
 
 ```c
 void vga_set_xy(int x, int y)
@@ -108,7 +106,7 @@ void vga_set_xy(int x, int y)
 
 ### `vga_get_color`
 
-`function` | [kernel/console.c:21](../../kernel/console.c#L21)
+`function` | [kernel/console.c:22](../../kernel/console.c#L22)
 
 ```c
 char vga_get_color(void)
@@ -122,7 +120,7 @@ char vga_get_color(void)
 
 ### `vga_clear`
 
-`function` | [kernel/console.c:25](../../kernel/console.c#L25)
+`function` | [kernel/console.c:26](../../kernel/console.c#L26)
 
 ```c
 void vga_clear(void)
@@ -136,7 +134,7 @@ void vga_clear(void)
 
 ### `vga_set_cursor`
 
-`function` | [kernel/console.c:36](../../kernel/console.c#L36)
+`function` | [kernel/console.c:37](../../kernel/console.c#L37)
 
 ```c
 void vga_set_cursor(int x, int y)
@@ -157,7 +155,7 @@ void vga_set_cursor(int x, int y)
 
 ### `vga_scroll`
 
-`function` | [kernel/console.c:41](../../kernel/console.c#L41)
+`function` | [kernel/console.c:42](../../kernel/console.c#L42)
 
 ```c
 void vga_scroll(void)
@@ -171,7 +169,7 @@ void vga_scroll(void)
 
 ### `vga_newline`
 
-`function` | [kernel/console.c:60](../../kernel/console.c#L60)
+`function` | [kernel/console.c:61](../../kernel/console.c#L61)
 
 ```c
 void vga_newline(void)
@@ -187,7 +185,7 @@ void vga_newline(void)
 
 ### `vga_cursor_enable`
 
-`function` | [kernel/console.c:66](../../kernel/console.c#L66)
+`function` | [kernel/console.c:67](../../kernel/console.c#L67)
 
 ```c
 void vga_cursor_enable(int on)
@@ -205,7 +203,7 @@ void vga_cursor_enable(int on)
 
 ### `redirect_active`
 
-`function` | [kernel/console.c:102](../../kernel/console.c#L102)
+`function` | [kernel/console.c:103](../../kernel/console.c#L103)
 
 ```c
 int redirect_active(void)
@@ -219,7 +217,7 @@ int redirect_active(void)
 
 ### `redirect_suspend`
 
-`function` | [kernel/console.c:111](../../kernel/console.c#L111)
+`function` | [kernel/console.c:112](../../kernel/console.c#L112)
 
 ```c
 int redirect_suspend(void)
@@ -233,7 +231,7 @@ int redirect_suspend(void)
 
 ### `redirect_resume`
 
-`function` | [kernel/console.c:117](../../kernel/console.c#L117)
+`function` | [kernel/console.c:118](../../kernel/console.c#L118)
 
 ```c
 void redirect_resume(int was)
@@ -251,7 +249,7 @@ void redirect_resume(int was)
 
 ### `redirect_begin`
 
-`function` | [kernel/console.c:121](../../kernel/console.c#L121)
+`function` | [kernel/console.c:122](../../kernel/console.c#L122)
 
 ```c
 int redirect_begin(void)
@@ -265,7 +263,7 @@ int redirect_begin(void)
 
 ### `redirect_commit`
 
-`function` | [kernel/console.c:129](../../kernel/console.c#L129)
+`function` | [kernel/console.c:130](../../kernel/console.c#L130)
 
 ```c
 int redirect_commit(const char *path, int append_mode)
@@ -286,7 +284,7 @@ int redirect_commit(const char *path, int append_mode)
 
 ### `redirect_pending`
 
-`function` | [kernel/console.c:167](../../kernel/console.c#L167)
+`function` | [kernel/console.c:168](../../kernel/console.c#L168)
 
 ```c
 unsigned long redirect_pending(void)
@@ -304,7 +302,7 @@ Lets a caller size one arena block for the whole capture instead of taking a thr
 
 ### `redirect_take_into`
 
-`function` | [kernel/console.c:178](../../kernel/console.c#L178)
+`function` | [kernel/console.c:179](../../kernel/console.c#L179)
 
 ```c
 unsigned long redirect_take_into(char *dst, unsigned long cap, unsigned long *len_out)
@@ -330,7 +328,7 @@ Copies at most cap bytes, deactivates the capture and resets the ring exactly li
 
 ### `redirect_discard`
 
-`function` | [kernel/console.c:198](../../kernel/console.c#L198)
+`function` | [kernel/console.c:199](../../kernel/console.c#L199)
 
 ```c
 void redirect_discard(void)
@@ -346,7 +344,7 @@ The ring keeps its backing block for the next Ctrl+R / Ctrl+L build, so repeated
 
 ### `console_turn_begin`
 
-`function` | [kernel/console.c:211](../../kernel/console.c#L211)
+`function` | [kernel/console.c:212](../../kernel/console.c#L212)
 
 ```c
 void console_turn_begin(console_turn_t *turn)
@@ -358,7 +356,7 @@ void console_turn_begin(console_turn_t *turn)
 |---|---|---|---|
 | `turn` | `console_turn_t *` |  |  |
 
-*Calls:* [`arch_cpu_relax`](headers.arch.arm64.cpu_ops.h.md#arch_cpu_relax), [`spin_save_irq`](headers.spinlock.h.md#spin_save_irq), [`spin_trylock`](headers.spinlock.h.md#spin_trylock)
+*Calls:* [`spin_save_irq`](headers.spinlock.h.md#spin_save_irq), [`spin_trylock`](headers.spinlock.h.md#spin_trylock)
 
 ---
 
@@ -366,7 +364,7 @@ void console_turn_begin(console_turn_t *turn)
 
 ### `console_turn_end`
 
-`function` | [kernel/console.c:221](../../kernel/console.c#L221)
+`function` | [kernel/console.c:222](../../kernel/console.c#L222)
 
 ```c
 void console_turn_end(const console_turn_t *turn)
@@ -386,7 +384,7 @@ void console_turn_end(const console_turn_t *turn)
 
 ### `console_flush`
 
-`function` | [kernel/console.c:243](../../kernel/console.c#L243)
+`function` | [kernel/console.c:244](../../kernel/console.c#L244)
 
 ```c
 void console_flush(int now)
@@ -410,7 +408,7 @@ Skipped while a character is being printed: the next call paints it.
 
 ### `vga_putc`
 
-`function` | [kernel/console.c:252](../../kernel/console.c#L252)
+`function` | [kernel/console.c:253](../../kernel/console.c#L253)
 
 ```c
 void vga_putc(char c)
@@ -436,7 +434,7 @@ The lock is taken without touching the interrupt state, so it is released the sa
 
 ### `vga_puts`
 
-`function` | [kernel/console.c:298](../../kernel/console.c#L298)
+`function` | [kernel/console.c:299](../../kernel/console.c#L299)
 
 ```c
 void vga_puts(const char *s)
@@ -456,7 +454,7 @@ void vga_puts(const char *s)
 
 ### `register_libc_symbols`
 
-`function` | [kernel/console.c:302](../../kernel/console.c#L302)
+`function` | [kernel/console.c:303](../../kernel/console.c#L303)
 
 ```c
 void register_libc_symbols(void)
@@ -466,7 +464,7 @@ Libc name table for ET_REL programs (kernel/console.c).
 
 Called once from kmain; the table itself lives in kernel/symtab.c.
 
-> **Inherited:** Documentation from [`register_libc_symbols`](#register_libc_symbols) (headers/kernel.h:627).
+> **Inherited:** Documentation from [`register_libc_symbols`](#register_libc_symbols) (headers/kernel.h:644).
 
 ---
 
@@ -488,7 +486,7 @@ Called once from kmain; the table itself lives in kernel/symtab.c.
 
 ### `REDIR_INITIAL_CAP`
 
-`macro` | [kernel/console.c:78](../../kernel/console.c#L78)
+`macro` | [kernel/console.c:79](../../kernel/console.c#L79)
 
 ```c
 #define REDIR_INITIAL_CAP
@@ -500,7 +498,7 @@ Called once from kmain; the table itself lives in kernel/symtab.c.
 
 ### `REDIR_MAX_BYTES`
 
-`macro` | [kernel/console.c:79](../../kernel/console.c#L79)
+`macro` | [kernel/console.c:80](../../kernel/console.c#L80)
 
 ```c
 #define REDIR_MAX_BYTES
@@ -512,7 +510,7 @@ Called once from kmain; the table itself lives in kernel/symtab.c.
 
 ### `CONSOLE_TURN_SPINS`
 
-`macro` | [kernel/console.c:209](../../kernel/console.c#L209)
+`macro` | [kernel/console.c:210](../../kernel/console.c#L210)
 
 ```c
 #define CONSOLE_TURN_SPINS
@@ -526,7 +524,7 @@ Docstring: Attempts before printing without the turn: tens of milliseconds, long
 
 ### `VGA_LINE_MAX`
 
-`macro` | [kernel/console.c:229](../../kernel/console.c#L229)
+`macro` | [kernel/console.c:230](../../kernel/console.c#L230)
 
 ```c
 #define VGA_LINE_MAX

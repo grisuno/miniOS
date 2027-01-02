@@ -124,8 +124,9 @@ switch_to:
         pushq   %rcx
         movl    $0xc0000100, %ecx
         rdmsr
-        movl    %eax, 312(%rdi)     /* fsbase (PROC_FSBASE_OFF) */
-        movl    %edx, 324(%rdi)
+        shlq    $32, %rdx
+        orq     %rdx, %rax
+        movq    %rax, 312(%rdi)     /* fsbase (PROC_FSBASE_OFF), one 64-bit store */
         popq    %rcx
         testl   %r11d, %r11d
         jz      3f

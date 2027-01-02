@@ -170,7 +170,7 @@ typedef struct {
  * headers/syscall_asm.h; the _Static_asserts in kernel.c and
  * kernel/sched.c prove header == struct. Adding a field changes the
  * macros' values automatically on rebuild -- no asm hunt. procs[] itself
- * is a static 64-entry .bss array (~25 KB at 400 B/entry), far below the
+ * is a static 64-entry .bss array (~38 KB at 600 B/entry), far below the
  * USER_LOAD_BASE budget enforced by `make check-size`. */
 #define PROC_T_SIZE 600
 void wake_child_waiters_locked(int parent);
@@ -400,6 +400,10 @@ extern proc_t  procs[MAX_PROCS];
 extern int     proc_count;
 extern volatile uint64_t sys_ticks;
 extern volatile int user_program_active;
+/* A .cvm module runs synchronously in the shell's foreground frame: it owns
+ * PS/2 like user_program_active does, but the timer ISR must not run the
+ * desktop tick from inside the interpreter's graphics present path. */
+extern volatile int cvm_foreground_active;
 extern spinlock_t sched_lock;
 extern volatile int sched_ready;
 

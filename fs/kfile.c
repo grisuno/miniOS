@@ -9,9 +9,9 @@
  *  KFILE — Buffered file I/O over ramdisk and MiniFS
  * ================================================================ */
 
-static KFILE  console_in  = { 0, 0, 0, 0, 0, 0, 1 };
-static KFILE  console_out = { 0, 0, 0, 0, 0, 0, 1 };
-static KFILE  console_err = { 0, 0, 0, 0, 0, 0, 1 };
+static KFILE  console_in  = { .is_console = 1, .minifs_ino = -1 };
+static KFILE  console_out = { .is_console = 1, .minifs_ino = -1 };
+static KFILE  console_err = { .is_console = 1, .minifs_ino = -1 };
 KFILE *kstdin  = &console_in;
 KFILE *kstdout = &console_out;
 KFILE *kstderr = &console_err;

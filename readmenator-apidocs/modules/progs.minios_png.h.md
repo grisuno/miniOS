@@ -21,13 +21,13 @@ flowchart LR
     n_progs_minios_png_h__mpng_rgb_to_332_scaled(["mpng_rgb_to_332_scaled"])
     n_progs_minios_png_h__mpng_332_idx(["mpng_332_idx"])
     n_progs_minios_png_h__mpng_load_file(["mpng_load_file"])
-    n_arch_arm64_libc_stdlib_h__free["stdlib.free"]
-    n_arch_arm64_libc_stdlib_h__malloc["stdlib.malloc"]
+    n_arch_common_libc_stdlib_h__free["stdlib.free"]
+    n_arch_common_libc_stdlib_h__malloc["stdlib.malloc"]
     n_progs_minios_png_h__mpng_rgb_to_idx_scaled --> n_progs_minios_png_h__mpng_nearest
     n_progs_minios_png_h__bound --> n_progs_minios_png_h__mpng_nearest
     n_progs_minios_png_h__mpng_rgb_to_332_scaled --> n_progs_minios_png_h__mpng_332_idx
-    n_progs_minios_png_h__mpng_load_file -.-> n_arch_arm64_libc_stdlib_h__free
-    n_progs_minios_png_h__mpng_load_file -.-> n_arch_arm64_libc_stdlib_h__malloc
+    n_progs_minios_png_h__mpng_load_file -.-> n_arch_common_libc_stdlib_h__free
+    n_progs_minios_png_h__mpng_load_file -.-> n_arch_common_libc_stdlib_h__malloc
 ```
 
 ## Functions
@@ -268,7 +268,7 @@ Docstring: bounded whole-file read, malloced, caller frees.
 
 **Returns:** `int`
 
-*Calls:* [`free`](arch.arm64.libc.stdlib.h.md#free), [`malloc`](arch.arm64.libc.stdlib.h.md#malloc)
+*Calls:* [`free`](arch.common.libc.stdlib.h.md#free), [`malloc`](arch.common.libc.stdlib.h.md#malloc)
 
 ---
 

@@ -20,6 +20,7 @@
 #include "vga_fb.h"
 #include "sb16.h"
 #include "pcm2.h"
+#include "pcspk.h"
 #include "tick.h"
 #include "arch/x86/hal_io.h"
 #include "arch/x86/msr.h"
@@ -65,6 +66,7 @@ cpu_t  cpus[MAX_CPUS];
 int    cpu_count = 1;
 volatile uint64_t sys_ticks;
 volatile int user_program_active;
+volatile int cvm_foreground_active;
 volatile int sched_ready;
 spinlock_t sched_lock = SPINLOCK_INIT;
 
@@ -2463,10 +2465,25 @@ void do_exit(int code) {
         self->clear_child_tid = 0;
     }
     if (self) kfd_view_release(self);
+    pcspk_release(current_pid);
     spin_lock(&sched_lock);
     proc_t *cur = proc_get(current_pid);
     if (!cur) { spin_unlock(&sched_lock); return; }
     cur->exit_code = code;
+    /* Charge CPU (exit-time, like Linux): a CLONE_THREAD child adds to its
+     * group leader, a process child to its parent's RUSAGE_CHILDREN. */
+    if (cur->autoreap) {
+        if (cur->tgid >= 0 && cur->tgid < MAX_PROCS && cur->tgid != current_pid) {
+            proc_t *lead = &procs[cur->tgid];
+            if (lead->state != PROC_FREE)
+                lead->cpu_ticks += cur->cpu_ticks;
+        }
+    } else if (cur->parent_pid >= 0 && cur->parent_pid < MAX_PROCS &&
+               cur->parent_pid != current_pid) {
+        proc_t *par = &procs[cur->parent_pid];
+        if (par->state != PROC_FREE)
+            par->child_cpu_ticks += cur->cpu_ticks;
+    }
     /* The kernel stack CANNOT be freed here: under SMP the zombie still
      * runs its exit tail (schedule's save/switch) on it, and a concurrent
      * proc_create would hand the same stack to a live thread.  The stack
@@ -3477,12 +3494,6 @@ static void proc_reap_slot_locked(int i) {
     procs[i].kstack = 0;
     fpu_free_proc(&procs[i]);
     futex_forget(i);
-    if (!procs[i].autoreap && procs[i].parent_pid >= 0 &&
-        procs[i].parent_pid < MAX_PROCS && procs[i].parent_pid != i) {
-        proc_t *par = &procs[procs[i].parent_pid];
-        if (par->state != PROC_FREE)
-            par->child_cpu_ticks += procs[i].cpu_ticks;
-    }
     procs[i].state = PROC_FREE;
 }
 

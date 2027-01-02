@@ -642,8 +642,12 @@ point and `lxnet: all ok`.
   the first message is returned as the error). glibc's resolver sends its
   `A` and `AAAA` queries through `sendmmsg` and treats `ENOSYS` as a failed
   lookup. `recvmsg` (47) scatters into user iovecs through one bounded
-  heap buffer and clears `msg_control` (no SCM_RIGHTS); `accept4` (288)
-  accepts `SOCK_NONBLOCK` and `SOCK_CLOEXEC` on the child socket.
+  heap buffer, fills `msg_name` from the received peer for TCP, connected
+  and unconnected UDP (and the two-byte AF_UNIX family for socket pairs),
+  sets `MSG_TRUNC` when a datagram was truncated, and clears
+  `msg_control` (no SCM_RIGHTS; `MSG_CTRUNC` stays clear because no
+  control data is ever queued); `accept4` (288) accepts `SOCK_NONBLOCK`
+  and `SOCK_CLOEXEC` on the child socket.
 - **MiniFS payload.** Committed in `progs/netroot/etc`: `etc/resolv.conf` (`nameserver 10.0.2.3`, the slirp
   resolver), `etc/hosts` (`localhost`), `etc/nsswitch.conf` (`hosts: files
   dns`), and `etc/ssl/certs/ca-certificates.crt`, the Mozilla root store

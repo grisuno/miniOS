@@ -1,13 +1,13 @@
 # `progs/src/lxabi.c`
 
-> Source: [progs/src/lxabi.c:1](../../progs/src/lxabi.c#L1) | language `c` | coverage 3.7% | [API index](../index.md)
+> Source: [progs/src/lxabi.c:1](../../progs/src/lxabi.c#L1) | language `c` | coverage 3.2% | [API index](../index.md)
 
 ## Contents
 
 - **Structs:** [`thread_result`](#thread_result)
 - **Type Aliases:** [`tls_seen`](#tls_seen)
 - **Functions:** [`process`](#process), [`main`](#main)
-- **Macros:** [`_GNU_SOURCE`](#_gnu_source), [`LXABI_CHILD_DELAY_MS`](#lxabi_child_delay_ms), [`LXABI_THREADS`](#lxabi_threads), [`LXABI_THREAD_ITERS`](#lxabi_thread_iters), [`LXABI_DETACHED`](#lxabi_detached), [`LXABI_WAIT_SPINS`](#lxabi_wait_spins), [`LXABI_GROUP_EXIT_CODE`](#lxabi_group_exit_code), [`LXABI_SLEEP_MS`](#lxabi_sleep_ms), [`LXABI_MAX_SANE_CPUS`](#lxabi_max_sane_cpus), [`LXABI_TIMEDWAIT_MS`](#lxabi_timedwait_ms), [`LXABI_EPOCH_2023`](#lxabi_epoch_2023), [`LXABI_CLOCK_SKEW_S`](#lxabi_clock_skew_s), [`LXABI_REG_PROBE_WORDS`](#lxabi_reg_probe_words), [`LXABI_CLONE_NR`](#lxabi_clone_nr), [`LXABI_SIGCHLD`](#lxabi_sigchld), [`LXABI_A6_MAGIC`](#lxabi_a6_magic), [`LXABI_CHILD_BAD`](#lxabi_child_bad), [`LXABI_MKDIR_PATH`](#lxabi_mkdir_path), [`LXABI_MKDIR_FILE`](#lxabi_mkdir_file), [`LXABI_CLOSE_RANGE_NR`](#lxabi_close_range_nr), [`LXABI_PAGE`](#lxabi_page), [`LXABI_COW_WORD`](#lxabi_cow_word)
+- **Macros:** [`_GNU_SOURCE`](#_gnu_source), [`LXABI_CHILD_DELAY_MS`](#lxabi_child_delay_ms), [`LXABI_THREADS`](#lxabi_threads), [`LXABI_THREAD_ITERS`](#lxabi_thread_iters), [`LXABI_DETACHED`](#lxabi_detached), [`LXABI_WAIT_SPINS`](#lxabi_wait_spins), [`LXABI_GROUP_EXIT_CODE`](#lxabi_group_exit_code), [`LXABI_SLEEP_MS`](#lxabi_sleep_ms), [`LXABI_MAX_SANE_CPUS`](#lxabi_max_sane_cpus), [`LXABI_TIMEDWAIT_MS`](#lxabi_timedwait_ms), [`LXABI_EPOCH_2023`](#lxabi_epoch_2023), [`LXABI_CLOCK_SKEW_S`](#lxabi_clock_skew_s), [`LXABI_REG_PROBE_WORDS`](#lxabi_reg_probe_words), [`LXABI_CLONE_NR`](#lxabi_clone_nr), [`LXABI_SIGCHLD`](#lxabi_sigchld), [`LXABI_A6_MAGIC`](#lxabi_a6_magic), [`LXABI_CHILD_BAD`](#lxabi_child_bad), [`LXABI_MKDIR_PATH`](#lxabi_mkdir_path), [`LXABI_MKDIR_FILE`](#lxabi_mkdir_file), [`LXABI_CLOSE_RANGE_NR`](#lxabi_close_range_nr), [`LXABI_PAGE`](#lxabi_page), [`LXABI_THREAD_HEAP`](#lxabi_thread_heap), [`LXABI_THREAD_FILL`](#lxabi_thread_fill), [`LXABI_PROC_BUF`](#lxabi_proc_buf), [`LXABI_MANY_FDS`](#lxabi_many_fds), [`LXABI_COW_WORD`](#lxabi_cow_word)
 
 ## Type Diagram
 
@@ -27,8 +27,8 @@ Solid arrows stay in this module, dashed arrows leave it.
 ```mermaid
 flowchart LR
     n_progs_src_lxabi_c__process(["process"])
-    n_arch_arm64_libc_stdlib_h__abort["stdlib.abort"]
-    n_progs_src_lxabi_c__process -.-> n_arch_arm64_libc_stdlib_h__abort
+    n_arch_common_libc_stdlib_h__abort["stdlib.abort"]
+    n_progs_src_lxabi_c__process -.-> n_arch_common_libc_stdlib_h__abort
 ```
 
 ## Structs
@@ -37,7 +37,7 @@ flowchart LR
 
 ### `thread_result`
 
-`struct` | [progs/src/lxabi.c:195](../../progs/src/lxabi.c#L195)
+`struct` | [progs/src/lxabi.c:199](../../progs/src/lxabi.c#L199)
 
 ```c
 typedef struct thread_result
@@ -51,7 +51,7 @@ typedef struct thread_result
 
 ### `tls_seen`
 
-`type_alias` | [progs/src/lxabi.c:194](../../progs/src/lxabi.c#L194)
+`type_alias` | [progs/src/lxabi.c:198](../../progs/src/lxabi.c#L198)
 
 ```c
 typedef struct thread_result { long tls_seen;
@@ -65,7 +65,7 @@ typedef struct thread_result { long tls_seen;
 
 ### `process`
 
-`function` | [progs/src/lxabi.c:581](../../progs/src/lxabi.c#L581)
+`function` | [progs/src/lxabi.c:585](../../progs/src/lxabi.c#L585)
 
 ```c
 * process (never a kernel panic), and kill(pid, 0) or a harmless signal * leaves the target aliv...
@@ -79,7 +79,7 @@ typedef struct thread_result { long tls_seen;
 
 **Returns:** `*`
 
-*Calls:* [`abort`](arch.arm64.libc.stdlib.h.md#abort)
+*Calls:* [`abort`](arch.common.libc.stdlib.h.md#abort)
 
 ---
 
@@ -87,11 +87,18 @@ typedef struct thread_result { long tls_seen;
 
 ### `main`
 
-`function` | [progs/src/lxabi.c:789](../../progs/src/lxabi.c#L789)
+`function` | [progs/src/lxabi.c:904](../../progs/src/lxabi.c#L904)
 
 ```c
-int main(void)
+int main(int argc, char **argv)
 ```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `argc` | `int` |  |  |
+| `argv` | `char **` |  |  |
 
 **Returns:** `int`
 
@@ -365,11 +372,59 @@ inline assembly.
 
 ---
 
+<a id="lxabi_thread_heap"></a>
+
+### `LXABI_THREAD_HEAP`
+
+`macro` | [progs/src/lxabi.c:61](../../progs/src/lxabi.c#L61)
+
+```c
+#define LXABI_THREAD_HEAP
+```
+
+---
+
+<a id="lxabi_thread_fill"></a>
+
+### `LXABI_THREAD_FILL`
+
+`macro` | [progs/src/lxabi.c:62](../../progs/src/lxabi.c#L62)
+
+```c
+#define LXABI_THREAD_FILL
+```
+
+---
+
+<a id="lxabi_proc_buf"></a>
+
+### `LXABI_PROC_BUF`
+
+`macro` | [progs/src/lxabi.c:63](../../progs/src/lxabi.c#L63)
+
+```c
+#define LXABI_PROC_BUF
+```
+
+---
+
+<a id="lxabi_many_fds"></a>
+
+### `LXABI_MANY_FDS`
+
+`macro` | [progs/src/lxabi.c:64](../../progs/src/lxabi.c#L64)
+
+```c
+#define LXABI_MANY_FDS
+```
+
+---
+
 <a id="lxabi_cow_word"></a>
 
 ### `LXABI_COW_WORD`
 
-`macro` | [progs/src/lxabi.c:61](../../progs/src/lxabi.c#L61)
+`macro` | [progs/src/lxabi.c:65](../../progs/src/lxabi.c#L65)
 
 ```c
 #define LXABI_COW_WORD

@@ -55,7 +55,7 @@ int rtc_read_tod(int *hour, int *min, int *sec)
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`rtc_read_tod`](#rtc_read_tod) (headers/kernel.h:906).
+> **Inherited:** Documentation from [`rtc_read_tod`](#rtc_read_tod) (headers/kernel.h:947).
 
 *Called by:* [`rtc_wall_seconds`](#rtc_wall_seconds)
 

@@ -404,6 +404,8 @@ int sb16_init(void)
 
 **Returns:** `* reading without it eats whatever byte happens to be`
 
+*Called by:* [`idle_rest`](kernel.sched.c.md#idle_rest)
+
 ---
 
 ## Macros

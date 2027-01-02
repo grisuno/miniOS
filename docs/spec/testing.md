@@ -211,9 +211,11 @@ per point and `lx<name>: all ok`:
   `gcc -static -O2 -Wall -Wextra -Werror progs/src/lxabi.c -lpthread`.
 - `bin/lxsecc` (`mrun`): seccomp-bpf, prctl, `/proc/self/exe`
   (docs/spec/kernel.md).
-- `bin/lxsys` (`mrun`): syscall gap closure, 47 checks over positional I/O,
-  metadata, recvmsg/accept4, sigaltstack, epoll/ppoll, rusage/waitid/sysinfo
-  and pidfd (docs/spec/kernel.md).
+- `bin/lxsys` (`mrun`): syscall gap closure over positional I/O, metadata
+  (including `UTIME_NOW`/`UTIME_OMIT` and `copy_file_range` overlap),
+  recvmsg/accept4, sigaltstack, epoll/ppoll (close purge, fd reuse, nested
+  loop, edge drain), rusage/waitid/sysinfo (WNOWAIT peek, P_PIDFD, chdir
+  isolation) and pidfd (docs/spec/kernel.md).
 - `bin/bsdsec` (`mrun`): pledge and unveil, 23 checks each in a child of its
   own (docs/spec/philosophy.md). Not a Linux program: the calls are native.
 - `bin/lxnet <ip> <port>` against `tools/test_net_fixture.py`: the socket

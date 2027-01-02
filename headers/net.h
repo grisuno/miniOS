@@ -176,6 +176,8 @@ long net_sys_shutdown(long fd, long how);
 long net_sys_close(long fd);
 long net_sys_poll(long fds, long nfds, long timeout_ms);
 int  net_fd_revents(long fd);
+/** Docstring: Generation cookie of a live socket descriptor, 0 when dead. */
+unsigned long long net_fd_cookie(long fd);
 long net_sys_dns(long host);
 
 /* Milliseconds since net_init (PIT-calibrated TSC). */

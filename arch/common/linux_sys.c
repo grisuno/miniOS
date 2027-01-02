@@ -40,6 +40,8 @@
 #define E_NAMETOOLONG (-36)
 #define E_NOSYS (-38)
 #define E_NOTEMPTY (-39)
+#define E_IO (-5)
+#define E_OPNOTSUPP (-95)
 
 #define AT_FDCWD (-100)
 #define AT_REMOVEDIR 0x200
@@ -179,6 +181,12 @@ KFILE *kfd_get(int fd) {
     if (!u || !u->f) return 0;
     u->f->ref++;
     return u->f;
+}
+
+/** Docstring: 1 when fd still maps to f in the current descriptor table. */
+int kfd_same_file(int fd, KFILE *f) {
+    ufd_t *u = fd_slot(fd);
+    return u && u->f == f;
 }
 
 /** Docstring: Install a kernel-created description (epoll, pidfd) as a
@@ -670,7 +678,7 @@ static void port_statx_from(const unsigned char *st, struct port_statx *x,
     kmemcpy(&gid, st + 28, 4);
     kmemcpy(&size, st + 48, 8);
     kmemcpy(&blocks, st + 64, 8);
-    x->mask = 0x7ffU;
+    x->mask = mi ? 0x7ffU : (0x7ffU & ~(0x20U | 0x40U | 0x80U));
     x->blksize = (unsigned int)MINIFS_BLOCK_SIZE;
     x->nlink = mi ? (unsigned int)mi->link_count : 1U;
     x->mode = (unsigned short)mode;
@@ -696,6 +704,7 @@ static long sys_statx(long dirfd, long upath, long flags, long mask, long out) {
     (void)mask;
     if (flags & ~(long)(AT_EMPTY_PATH | PORT_AT_SYMLINK_NOFOLLOW | 0x6000))
         return E_INVAL;
+    if (((unsigned long)flags & 0x6000UL) == 0x6000UL) return E_INVAL;
     if (!user_write_ok((unsigned long)out, PORT_STATX_BYTES)) return EFAULT;
     SANITIZE_STR(upath, RAMDISK_FNAME_LEN);
     if ((flags & AT_EMPTY_PATH) && !*(const char *)upath) {
@@ -775,7 +784,7 @@ static long sys_utimensat(long dirfd, long upath, long upts, long flags) {
         int ino;
         if (!u || !u->f) return E_BADF;
         ino = u->f->minifs_ino;
-        if (ino < 0) return 0;
+        if (ino < 0) return E_OPNOTSUPP;
         if (minifs_stat(ino, &mi) >= 0) { ca = mi.atime; cm = mi.mtime; }
         if (!have) {
             at = mt = (unsigned int)(wall_us_now() / 1000000UL);
@@ -784,24 +793,26 @@ static long sys_utimensat(long dirfd, long upath, long upts, long flags) {
             if (!rc) rc = port_utimens_pick(&ts[1], cm, &mt);
             if (rc) return rc;
         }
-        return minifs_set_times(ino, at, mt) == 0 ? 0 : -1;
+        return minifs_set_times(ino, at, mt) == 0 ? 0 : E_IO;
     }
     rc = at_resolve(dirfd, upath, resolved, UNVEIL_W);
     if (rc) return rc;
-    if (minifs_is_mounted() && minifs_resolve_path(resolved) >= 0) {
+    if (minifs_is_mounted()) {
         int ino = minifs_resolve_path(resolved);
-        MiniFSInode mi;
-        if (ino >= 0 && minifs_stat(ino, &mi) >= 0) { ca = mi.atime; cm = mi.mtime; }
-        if (!have) {
-            at = mt = (unsigned int)(wall_us_now() / 1000000UL);
-        } else {
-            rc = port_utimens_pick(&ts[0], ca, &at);
-            if (!rc) rc = port_utimens_pick(&ts[1], cm, &mt);
-            if (rc) return rc;
+        if (ino >= 0) {
+            MiniFSInode mi;
+            if (minifs_stat(ino, &mi) >= 0) { ca = mi.atime; cm = mi.mtime; }
+            if (!have) {
+                at = mt = (unsigned int)(wall_us_now() / 1000000UL);
+            } else {
+                rc = port_utimens_pick(&ts[0], ca, &at);
+                if (!rc) rc = port_utimens_pick(&ts[1], cm, &mt);
+                if (rc) return rc;
+            }
+            return minifs_set_times(ino, at, mt) == 0 ? 0 : E_IO;
         }
-        return ino >= 0 && minifs_set_times(ino, at, mt) == 0 ? 0 : -1;
     }
-    if (fs_is_dir(resolved) || ramdisk_open(resolved)) return 0;
+    if (fs_is_dir(resolved) || ramdisk_open(resolved)) return E_OPNOTSUPP;
     return E_NOENT;
 }
 
@@ -829,9 +840,10 @@ static long sys_faccessat2(long dirfd, long upath, long mode, long flags) {
     return rc ? rc : stat_path(resolved, st);
 }
 
-/** Docstring: copy_file_range(285) over two KFILE descriptions. */
+/** Docstring: copy_file_range(285) over two pinned KFILE descriptions,
+ * rejecting overlapping ranges inside one file with EINVAL. */
 static long sys_copy_file_range(const unsigned long *a) {
-    ufd_t *in = fd_slot((long)a[0]), *out = fd_slot((long)a[2]);
+    KFILE *fin = 0, *fout = 0;
     long long in_off, out_off, done = 0;
     long len = (long)a[4];
     char *kbuf;
@@ -839,27 +851,55 @@ static long sys_copy_file_range(const unsigned long *a) {
     int in_exp = a[1] != 0, out_exp = a[3] != 0;
     if (a[5] != 0 || len < 0) return E_INVAL;
     if (len == 0) return 0;
-    if (!in || !out || !in->f || !out->f) return E_BADF;
-    if (in->f->is_dir || out->f->is_dir || in->f->is_pipe || out->f->is_pipe ||
-        in->f->is_eventfd || out->f->is_eventfd) return E_INVAL;
+    fin = kfd_get((long)a[0]);
+    if (!fin) return E_BADF;
+    fout = kfd_get((long)a[2]);
+    if (!fout) { kfd_put(fin); return E_BADF; }
+    if (fin->is_dir || fout->is_dir || fin->is_pipe || fout->is_pipe ||
+        fin->is_eventfd || fout->is_eventfd || fin->is_console || fout->is_console) {
+        kfd_put(fin);
+        kfd_put(fout);
+        return E_INVAL;
+    }
     if (in_exp) {
-        if (!user_write_ok(a[1], sizeof(long long))) return EFAULT;
+        if (!user_write_ok(a[1], sizeof(long long))) {
+            kfd_put(fin); kfd_put(fout); return EFAULT;
+        }
         kmemcpy(&in_off, (const void *)a[1], sizeof(in_off));
-    } else in_off = (long long)in->f->pos;
+    } else in_off = (long long)fin->pos;
     if (out_exp) {
-        if (!user_write_ok(a[3], sizeof(long long))) return EFAULT;
+        if (!user_write_ok(a[3], sizeof(long long))) {
+            kfd_put(fin); kfd_put(fout); return EFAULT;
+        }
         kmemcpy(&out_off, (const void *)a[3], sizeof(out_off));
-    } else out_off = (long long)out->f->pos;
-    if (in_off < 0 || out_off < 0) return E_INVAL;
+    } else out_off = (long long)fout->pos;
+    if (in_off < 0 || out_off < 0) {
+        kfd_put(fin); kfd_put(fout); return E_INVAL;
+    }
+    {
+        int same = (fin == fout) ||
+            (fin->minifs_ino >= 0 && fin->minifs_ino == fout->minifs_ino) ||
+            (fin->rf && fin->rf == fout->rf);
+        if (same) {
+            unsigned long long inf = (unsigned long long)in_off;
+            unsigned long long outf = (unsigned long long)out_off;
+            unsigned long long l = (unsigned long long)len;
+            unsigned long long lo = inf < outf ? inf : outf;
+            unsigned long long hi = inf < outf ? outf : inf;
+            if (hi - lo < l) {
+                kfd_put(fin); kfd_put(fout); return E_INVAL;
+            }
+        }
+    }
     kbuf = (char *)kmalloc(4096);
-    if (!kbuf) return E_NOMEM;
+    if (!kbuf) { kfd_put(fin); kfd_put(fout); return E_NOMEM; }
     while (done < len) {
         long chunk = len - done;
         long r, w;
         if (chunk > 4096) chunk = 4096;
-        r = kfile_pread(in->f, kbuf, chunk, (unsigned long long)in_off);
+        r = kfile_pread(fin, kbuf, chunk, (unsigned long long)in_off);
         if (r <= 0) { if (r < 0) rc = r; break; }
-        w = kfile_pwrite(out->f, kbuf, r, (unsigned long long)out_off);
+        w = kfile_pwrite(fout, kbuf, r, (unsigned long long)out_off);
         if (w < 0) { rc = w; break; }
         in_off += w;
         out_off += w;
@@ -868,10 +908,12 @@ static long sys_copy_file_range(const unsigned long *a) {
     }
     kfree(kbuf);
     if (done > 0) rc = done;
-    if (!in_exp) in->f->pos = (unsigned)in_off;
-    if (!out_exp) out->f->pos = (unsigned)out_off;
+    if (!in_exp) fin->pos = (unsigned)in_off;
+    if (!out_exp) fout->pos = (unsigned)out_off;
     if (in_exp) kmemcpy((void *)a[1], &in_off, sizeof(in_off));
     if (out_exp) kmemcpy((void *)a[3], &out_off, sizeof(out_off));
+    kfd_put(fin);
+    kfd_put(fout);
     return rc;
 }
 
@@ -931,13 +973,26 @@ static long sys_sigaltstack(long in, long out) {
     return 0;
 }
 
+/** Docstring: Fill one asm-generic rusage buffer from 100 Hz ticks. */
+static void port_rusage_fill(unsigned long *ru, unsigned long ticks) {
+    unsigned i;
+    for (i = 0; i < PORT_RUSAGE_BYTES / sizeof(unsigned long); i++) ru[i] = 0;
+    ru[0] = ticks / PORT_RLIMIT_HZ;
+    ru[1] = (ticks % PORT_RLIMIT_HZ) * (1000000UL / PORT_RLIMIT_HZ);
+}
+
 static long sys_getrusage(long who, long out) {
     unsigned long ru[PORT_RUSAGE_BYTES / sizeof(unsigned long)];
     unsigned int w = (unsigned int)who;
-    kmemset(ru, 0, sizeof(ru));
+    proc_t *p;
+    unsigned long ticks;
     if (w != 0 && w != (unsigned int)-1 && w != 1) return E_INVAL;
     if (out && !user_write_ok((unsigned long)out, PORT_RUSAGE_BYTES))
         return EFAULT;
+    p = proc_get(current_pid);
+    if (!p) return E_SRCH;
+    ticks = w == (unsigned int)-1 ? p->child_cpu_ticks : p->cpu_ticks;
+    port_rusage_fill(ru, ticks);
     if (out) kmemcpy((void *)out, ru, PORT_RUSAGE_BYTES);
     return 0;
 }
@@ -997,11 +1052,17 @@ static long sys_pidfd_send_signal(long pfd, long sig, long info, long flags) {
 
 static long sys_waitid(long idtype, long id, long out, long options) {
     unsigned char info[PORT_SIGINFO_BYTES];
-    int status = 0;
-    long got, si_code = 0, si_status = 0;
+    int found = 0, code = 0, exited = 0, uid = 0;
+    long rc;
     if (out && !user_write_ok((unsigned long)out, PORT_SIGINFO_BYTES))
         return EFAULT;
-    if (idtype == 3) {
+    if (idtype != LINUX_P_ALL && idtype != LINUX_P_PID &&
+        idtype != LINUX_P_PGID && idtype != LINUX_P_PIDFD) return E_INVAL;
+    if (options & ~(long)(LINUX_WNOHANG | LINUX_WSTOPPED | LINUX_WEXITED |
+                          LINUX_WCONTINUED | LINUX_WNOWAIT)) return E_INVAL;
+    if (!(options & (LINUX_WSTOPPED | LINUX_WEXITED | LINUX_WCONTINUED)))
+        return E_INVAL;
+    if (idtype == LINUX_P_PIDFD) {
         KFILE *f;
         if (id < 0) return E_BADF;
         f = kfd_get((int)id);
@@ -1011,30 +1072,29 @@ static long sys_waitid(long idtype, long id, long out, long options) {
         }
         id = f->pidfd_pid;
         kfd_put(f);
-        idtype = 1;
-    }
-    if ((int)idtype != 0 && (int)idtype != 1 && (int)idtype != 2)
-        return E_INVAL;
-    if (!(options & 4L)) return E_INVAL;
-    if (idtype == 0) id = -1;
-    if (idtype == 2) id = -1;
-    got = port_wait4((int)id, &status, options & 1L);
-    if (got < 0) return got == -10 ? E_CHILD : got;
+        idtype = LINUX_P_PID;
+    } else if (idtype == LINUX_P_PID && id <= 0) return E_INVAL;
+    else if (idtype == LINUX_P_PGID && id < 0) return E_INVAL;
+    rc = port_waitid((int)idtype, id, (int)options, &found, &code,
+                     &exited, &uid);
+    if (rc < 0) return rc == -10 ? E_CHILD : rc;
     kmemset(info, 0, sizeof(info));
-    if (got > 0) {
-        if ((status & 0x7f) == 0) {
-            si_code = 1;
-            si_status = (status >> 8) & 0xff;
-        } else {
+    if (found > 0) {
+        int si_code, si_status;
+        if (code < 0) {
             si_code = 2;
-            si_status = status & 0x7f;
+            si_status = code == -1 ? 9 : -code;
+        } else {
+            si_code = 1;
+            si_status = code & 0xff;
         }
         {
-            int signo = 17, sc = (int)si_code, pid = (int)got,
-                st = (int)si_status;
+            int signo = 17, sc = si_code, pid = found, st = si_status;
+            unsigned int u = (unsigned int)uid;
             kmemcpy(info + 0, &signo, sizeof(int));
             kmemcpy(info + 8, &sc, sizeof(int));
             kmemcpy(info + 16, &pid, sizeof(int));
+            kmemcpy(info + 20, &u, sizeof(unsigned int));
             kmemcpy(info + 24, &st, sizeof(int));
         }
     }

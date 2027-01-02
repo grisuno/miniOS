@@ -18,7 +18,9 @@ Solid arrows stay in this module, dashed arrows leave it.
 flowchart LR
     n_progs_file_file_c__main(["main"])
     n_tools_check_one_boot_py__selftest["check_one_boot.selftest"]
+    n_tools_profile_guest_py__browser["profile_guest.browser"]
     n_progs_file_file_c__main -.-> n_tools_check_one_boot_py__selftest
+    n_progs_file_file_c__main -.-> n_tools_profile_guest_py__browser
 ```
 
 ## Structs
@@ -56,7 +58,7 @@ int main(int argc, char **argv)
 
 **Returns:** `int`
 
-*Calls:* [`selftest`](tools.check_one_boot.py.md#selftest)
+*Calls:* [`selftest`](tools.check_one_boot.py.md#selftest), [`browser`](tools.profile_guest.py.md#browser)
 
 ---
 

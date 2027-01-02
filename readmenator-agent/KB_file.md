@@ -72,7 +72,7 @@
   - `FILE_ACT_SHELL` (macro, line 74) `#define FILE_ACT_SHELL`
   - `FILE_ACT_INTERNAL` (macro, line 75) `#define FILE_ACT_INTERNAL`
   - `FILE_ACT_UNKNOWN` (macro, line 76) `#define FILE_ACT_UNKNOWN`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `headers/leakcheck.h`, `progs/file/file_assoc.h`, `progs/minios_abi.h`, `progs/minios_call.h`, `progs/minios_png.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `headers/leakcheck.h`, `progs/file/file_assoc.h`, `progs/minios_abi.h`, `progs/minios_call.h`, `progs/minios_png.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
 
 ## progs/file/file_assoc.h
 - Doc: Docstring: dynamic association table for the MiniOS file browser.
@@ -96,5 +96,5 @@
   - `FASSOC_HARD_MAX` (macro, line 34) `#define FASSOC_HARD_MAX`
   - `FASSOC_GROW_NUM` (macro, line 38) `#define FASSOC_GROW_NUM`
   - `FASSOC_GROW_DEN` (macro, line 42) `#define FASSOC_GROW_DEN`
-- Depends on: `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
+- Depends on: `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`
 - Imported by: `progs/file/file.c`, `tests/test_file_assoc.c`, `tests/test_leakcheck.c`

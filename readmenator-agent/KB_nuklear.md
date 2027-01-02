@@ -65,7 +65,7 @@
   - `OP_LEA_DATA` (macro, line 68) `#define OP_LEA_DATA`
   - `OP_HALT` (macro, line 69) `#define OP_HALT`
   - `CVM_MAX_NODES` (macro, line 71) `#define CVM_MAX_NODES`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/nuklear/cvm_emit.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/nuklear/cvm_emit.h`
 
 ## progs/nuklear/cvm_emit.h
 - Doc: — node-graph compiler for CVM (cvm2 module format v2).
@@ -128,7 +128,7 @@
   - `PIN_DIAM` (macro, line 517) `#define PIN_DIAM`
   - `BEZIER_PAD` (macro, line 518) `#define BEZIER_PAD`
   - `GRID_SIZE` (macro, line 519) `#define GRID_SIZE`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/sys/types.h`, `progs/minios_abi.h`, `progs/nuklear/cvm_emit.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `arch/common/libc/sys/types.h`, `progs/minios_abi.h`, `progs/nuklear/cvm_emit.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
 
 ## progs/nuklear/nuklear_minios.c
 - Doc: — MiniOS platform layer for Nuklear.
@@ -195,7 +195,7 @@
   - `list` (function, line 4) `* abstract draw command list (nk__begin/nk__next);`
   - `program_invocation_short_name` (variable, line 28) `extern char *program_invocation_short_name;`
   - `NK_IMPLEMENTATION` (macro, line 17) `#define NK_IMPLEMENTATION`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `headers/ui_font.h`, `progs/minios_call.h`, `progs/nk_palette.h`, `progs/nuklear/nuklear_minios.h`, `progs/utf8.h`, `progs/wl/wl_client.h`, `progs/wl/wl_mbox.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `headers/ui_font.h`, `progs/minios_call.h`, `progs/nk_palette.h`, `progs/nuklear/nuklear_minios.h`, `progs/utf8.h`, `progs/wl/wl_client.h`, `progs/wl/wl_mbox.h`
 
 ## progs/nuklear/nuklear_minios.h
 - Doc: — MiniOS platform layer for Nuklear.
@@ -235,7 +235,7 @@
   - `NK_MINIOS_MEMORY` (macro, line 43) `#define NK_MINIOS_MEMORY`
   - `NK_MINIOS_IMG_MAX` (macro, line 85) `#define NK_MINIOS_IMG_MAX`
 - Depends on: `progs/minios_abi.h`
-- Imported by: `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/nuklear/font8x8.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_minios.c`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/settings/settings.c`, `progs/vedit/vedit.c`
+- Imported by: `progs/bx3dedit/bx3dedit.c`, `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/nuklear/font8x8.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_minios.c`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/settings/settings.c`, `progs/vedit/vedit.c`
 
 ## progs/nuklear/nuklear_theme.c
 - Doc: Docstring: shared Nuklear theme loader, linked by every NK app.
@@ -250,7 +250,7 @@
   - `nk_theme_probe` (function, line 105) `int nk_theme_probe(const char *name, unsigned char rgb[NK_THEME_KEY_COUNT][3])`
   - `nk_theme_apply` (function, line 141) `int nk_theme_apply(struct nk_context *ctx, const char *name)`
   - `X` (macro, line 21) `#define X(k, i)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/nuklear/nuklear_theme.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `progs/nuklear/nuklear_theme.h`
 
 ## progs/nuklear/nuklear_theme.h
 - Doc: Docstring: shared Nuklear theme contract for every MiniOS NK app.
@@ -270,4 +270,4 @@
   - `NK_THEME_DEFAULT` (macro, line 20) `#define NK_THEME_DEFAULT`
   - `NK_THEME_KEY_LIST` (macro, line 23) `#define NK_THEME_KEY_LIST`
   - `NK_THEME_KEY_COUNT` (macro, line 57) `#define NK_THEME_KEY_COUNT`
-- Imported by: `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_theme.c`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/settings/settings.c`, `progs/vedit/vedit.c`, `tests/test_theme.c`
+- Imported by: `progs/bx3dedit/bx3dedit.c`, `progs/doomedit/doomedit.c`, `progs/file/file.c`, `progs/nuklear/node_editor.c`, `progs/nuklear/nuklear_theme.c`, `progs/paint/paint.c`, `progs/piano/piano.c`, `progs/settings/settings.c`, `progs/vedit/vedit.c`, `tests/test_theme.c`

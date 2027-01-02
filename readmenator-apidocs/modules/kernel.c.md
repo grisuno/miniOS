@@ -101,7 +101,7 @@ void syscall_init(void)
 
 ========== Linux syscall interface ==========
 
-> **Inherited:** Documentation from [`syscall_init`](#syscall_init) (headers/kernel.h:807).
+> **Inherited:** Documentation from [`syscall_init`](#syscall_init) (headers/kernel.h:826).
 
 *Calls:* [`rdmsr`](headers.arch.x86.msr.h.md#rdmsr), [`wrmsr`](headers.arch.x86.msr.h.md#wrmsr)
 
@@ -195,7 +195,7 @@ void bootlog_mark(const char *name)
 |---|---|---|---|
 | `name` | `char *` |  |  |
 
-> **Inherited:** Documentation from [`bootlog_mark`](#bootlog_mark) (headers/kernel.h:895).
+> **Inherited:** Documentation from [`bootlog_mark`](#bootlog_mark) (headers/kernel.h:934).
 
 *Called by:* [`__attribute__`](#__attribute__)
 
@@ -231,7 +231,7 @@ Exported IDTR for APs to load during SMP bring-up.
 |---|---|---|---|
 | `text` | `(section(".init. "))` |  |  |
 
-> **Inherited:** Documentation from [`__attribute__`](#__attribute__) (headers/sched.h:413).
+> **Inherited:** Documentation from [`__attribute__`](#__attribute__) (headers/sched.h:445).
 
 *Calls:* [`abi_check_manifest`](headers.abi.h.md#abi_check_manifest), [`acpi_init`](headers.acpi_hw.h.md#acpi_init), [`cpu_enable_write_combining`](headers.arch.x86.cpu_setup.h.md#cpu_enable_write_combining), [`outb`](headers.arch.x86.port_io.h.md#outb), [`block_disk_sectors`](headers.block.h.md#block_disk_sectors), [`block_init`](headers.block.h.md#block_init), [`minifs_init`](headers.minifs.h.md#minifs_init), [`minifs_mount`](headers.minifs.h.md#minifs_mount), [`net_init`](headers.net.h.md#net_init), [`net_config_update`](headers.net.net_config.h.md#net_config_update), [`pcache_init`](headers.pcache.h.md#pcache_init), [`pty_init`](headers.pty.h.md#pty_init) and 12 more
 

@@ -1,16 +1,16 @@
 # `headers/kernel.h`
 
-> Source: [headers/kernel.h:1](../../headers/kernel.h#L1) | language `h` | coverage 20.3% | [API index](../index.md)
+> Source: [headers/kernel.h:1](../../headers/kernel.h#L1) | language `h` | coverage 20.0% | [API index](../index.md)
 
 The user-window memory layout (load base, stack, brk cap, graphics
 
 ## Contents
 
-- **Structs:** [`console_turn_t`](#console_turn_t), [`RDFile`](#rdfile), [`vfs_dirent`](#vfs_dirent), [`vfs_ops`](#vfs_ops), [`vfs_file`](#vfs_file), [`kfile`](#kfile), [`KSym`](#ksym), [`KProg`](#kprog), [`kjmpbuf`](#kjmpbuf), [`Elf64_Ehdr`](#elf64_ehdr), [`kfd_view`](#kfd_view)
+- **Structs:** [`console_turn_t`](#console_turn_t), [`RDFile`](#rdfile), [`vfs_dirent`](#vfs_dirent), [`vfs_ops`](#vfs_ops), [`vfs_file`](#vfs_file), [`epoll_state`](#epoll_state), [`kfile`](#kfile), [`KSym`](#ksym), [`KProg`](#kprog), [`kjmpbuf`](#kjmpbuf), [`Elf64_Ehdr`](#elf64_ehdr), [`kfd_view`](#kfd_view)
 - **Type Aliases:** [`name`](#name), [`file_operations`](#file_operations), [`vnode_t`](#vnode_t), [`Elf64_Addr`](#elf64_addr), [`Elf64_Off`](#elf64_off), [`Elf64_Word`](#elf64_word), [`Elf64_Half`](#elf64_half), [`Elf64_Xword`](#elf64_xword), [`Elf64_Sxword`](#elf64_sxword)
-- **Functions:** [`vga_clear`](#vga_clear), [`vga_putc`](#vga_putc), [`vga_puts`](#vga_puts), [`vga_scroll`](#vga_scroll), [`vga_set_cursor`](#vga_set_cursor), [`vga_newline`](#vga_newline), [`vga_cursor_enable`](#vga_cursor_enable), [`console_flush`](#console_flush), [`console_turn_begin`](#console_turn_begin), [`console_turn_end`](#console_turn_end), [`vga_get_x`](#vga_get_x), [`vga_get_y`](#vga_get_y), [`vga_set_xy`](#vga_set_xy), [`vga_get_color`](#vga_get_color), [`minfo_sleep_init`](#minfo_sleep_init), [`minfo_tick_wake`](#minfo_tick_wake), [`sb_init`](#sb_init), [`sb_capture_row0`](#sb_capture_row0), [`sb_reset`](#sb_reset), [`sb_get_count`](#sb_get_count), [`sb_get_head`](#sb_get_head), [`sb_get_char`](#sb_get_char), [`serial_init`](#serial_init), [`serial_putc`](#serial_putc), [`serial_puts`](#serial_puts), [`sc_record_dump`](#sc_record_dump), [`serial_e_count`](#serial_e_count), [`serial_available`](#serial_available), [`serial_getc`](#serial_getc), [`kbd_read`](#kbd_read), [`kbd_available`](#kbd_available), [`kbd_reset_for_shell`](#kbd_reset_for_shell), [`kmalloc`](#kmalloc), [`kfree`](#kfree), [`kcalloc`](#kcalloc), [`krealloc`](#krealloc), [`kallocator_init`](#kallocator_init), [`kmalloc_aligned`](#kmalloc_aligned), [`kmalloc_page`](#kmalloc_page), [`kfree_aligned`](#kfree_aligned), [`dlmalloc_init`](#dlmalloc_init), [`dlmalloc_malloc`](#dlmalloc_malloc), [`dlmalloc_memalign`](#dlmalloc_memalign), [`dlmalloc_free`](#dlmalloc_free), [`dlmalloc_calloc`](#dlmalloc_calloc), [`dlmalloc_realloc`](#dlmalloc_realloc), [`dlmalloc_usage`](#dlmalloc_usage), [`ramdisk_init`](#ramdisk_init), [`ramdisk_open`](#ramdisk_open), [`ramdisk_read`](#ramdisk_read), [`ramdisk_write`](#ramdisk_write), [`ramdisk_create`](#ramdisk_create), [`ramdisk_resize`](#ramdisk_resize), [`ramdisk_delete`](#ramdisk_delete), [`RAMDISK_FNAME_LEN`](#ramdisk_fname_len), [`ramdisk_rename`](#ramdisk_rename), [`ramdisk_list`](#ramdisk_list), [`ramdisk_setup_from`](#ramdisk_setup_from), [`ramdisk_count`](#ramdisk_count), [`ramdisk_file_name`](#ramdisk_file_name), [`ramdisk_usage`](#ramdisk_usage), [`fs_resolve`](#fs_resolve), [`fs_dir_exists`](#fs_dir_exists), [`fs_is_dir`](#fs_is_dir), [`vfs_register`](#vfs_register), [`vfs_unregister`](#vfs_unregister), [`vfs_list`](#vfs_list), [`vfs_mount_driver`](#vfs_mount_driver), [`vfs_open`](#vfs_open), [`vfs_read`](#vfs_read), [`vfs_write`](#vfs_write), [`vfs_close`](#vfs_close), [`vfs_fstat`](#vfs_fstat), [`vfs_owner`](#vfs_owner), [`vfs_readdir`](#vfs_readdir), [`vfs_init`](#vfs_init), [`vfs_register_builtins`](#vfs_register_builtins), [`minifs_mkdir_p`](#minifs_mkdir_p), [`kfopen`](#kfopen), [`kfopen_dir`](#kfopen_dir), [`kfile_getdents64`](#kfile_getdents64), [`kfile_load_persistent`](#kfile_load_persistent), [`kfile_save_persistent`](#kfile_save_persistent), [`kfclose`](#kfclose), [`today`](#today), [`fs_rename`](#fs_rename), [`kfgetc`](#kfgetc), [`kfgets`](#kfgets), [`kfungetc`](#kfungetc), [`kfread`](#kfread), [`kfwrite`](#kfwrite), [`kfseek`](#kfseek), [`kftell`](#kftell), [`kfputs`](#kfputs), [`kfputc`](#kfputc), [`kfflush`](#kfflush), [`krewind`](#krewind), [`kfile_stdin`](#kfile_stdin), [`kfile_stdout`](#kfile_stdout), [`kfile_stderr`](#kfile_stderr), [`kstrlen`](#kstrlen), [`kstrcpy`](#kstrcpy), [`kstrncpy`](#kstrncpy), [`kstrncat`](#kstrncat), [`kstrcmp`](#kstrcmp), [`kstrncmp`](#kstrncmp), [`kstrchr`](#kstrchr), [`kstrstr`](#kstrstr), [`kmemcpy`](#kmemcpy), [`kmemset`](#kmemset), [`kmemcmp`](#kmemcmp), [`kmemmove`](#kmemmove), [`katol`](#katol), [`kprintf`](#kprintf), [`kfprintf`](#kfprintf), [`ksprintf`](#ksprintf), [`ksnprintf`](#ksnprintf), [`klog`](#klog), [`klog_hexdump`](#klog_hexdump), [`klog_set_level`](#klog_set_level), [`klog_set_subsys_level`](#klog_set_subsys_level), [`klog_disable`](#klog_disable), [`klog_enable`](#klog_enable), [`shell_init`](#shell_init), [`shell_run`](#shell_run), [`console_getc`](#console_getc), [`console_tty_read`](#console_tty_read), [`console_peek`](#console_peek), [`redirect_suspend`](#redirect_suspend), [`redirect_resume`](#redirect_resume), [`redirect_begin`](#redirect_begin), [`redirect_commit`](#redirect_commit), [`redirect_take`](#redirect_take), [`redirect_pending`](#redirect_pending), [`redirect_take_into`](#redirect_take_into), [`redirect_discard`](#redirect_discard), [`redirect_active`](#redirect_active), [`console_stdin_push`](#console_stdin_push), [`console_stdin_clear`](#console_stdin_clear), [`console_stdin_active`](#console_stdin_active), [`panic_screen`](#panic_screen), [`clip_set`](#clip_set), [`clip_get`](#clip_get), [`clip_clear`](#clip_clear), [`clip_len_get`](#clip_len_get), [`shell_take_redirect`](#shell_take_redirect), [`shell_run_any`](#shell_run_any), [`shell_read_elf_bytes`](#shell_read_elf_bytes), [`shell_exec_builtin`](#shell_exec_builtin), [`shell_report_exit`](#shell_report_exit), [`shell_report_crash`](#shell_report_crash), [`shell_report`](#shell_report), [`kprog_slot`](#kprog_slot), [`kprog_lookup`](#kprog_lookup), [`ksym_resolve`](#ksym_resolve), [`k_spawn`](#k_spawn), [`k_register_program`](#k_register_program), [`k_register_process`](#k_register_process), [`k_register_symbol`](#k_register_symbol), [`register_libc_symbols`](#register_libc_symbols), [`k_exec_user`](#k_exec_user), [`k_run_rel`](#k_run_rel), [`kexit`](#kexit), [`k_run_on_stack`](#k_run_on_stack), [`ksetjmp`](#ksetjmp), [`klongjmp`](#klongjmp), [`setup_user_stack`](#setup_user_stack), [`vga_mode_set`](#vga_mode_set), [`vga_mode_is_active`](#vga_mode_is_active), [`vga_gfx_ran_set`](#vga_gfx_ran_set), [`desktop_launch`](#desktop_launch), [`shell_queue_launch`](#shell_queue_launch), [`vga_fb_focus_next`](#vga_fb_focus_next), [`vga_fb_focus_id`](#vga_fb_focus_id), [`vga_fb_focus_get`](#vga_fb_focus_get), [`vga_fb_nterms_get`](#vga_fb_nterms_get), [`vga_fb_term_split`](#vga_fb_term_split), [`vga_fb_term_close_focused`](#vga_fb_term_close_focused), [`vga_fb_tile_all`](#vga_fb_tile_all), [`vga_fb_list_windows`](#vga_fb_list_windows), [`vga_fb_park_line`](#vga_fb_park_line), [`vga_fb_unpark_line`](#vga_fb_unpark_line), [`vga_fb_set_gfx_program`](#vga_fb_set_gfx_program), [`vga_fb_act_empty`](#vga_fb_act_empty), [`vga_fb_prompt_live`](#vga_fb_prompt_live), [`vga_fb_note_prompt`](#vga_fb_note_prompt), [`vga_fb_clear_prompt`](#vga_fb_clear_prompt), [`vga_fb_prompted`](#vga_fb_prompted), [`shell_readline_active`](#shell_readline_active), [`shell_focus_park`](#shell_focus_park), [`shell_focus_restore`](#shell_focus_restore), [`user_range_ok`](#user_range_ok), [`user_str_ok`](#user_str_ok), [`mm_setup_protections`](#mm_setup_protections), [`pt_page_alloc`](#pt_page_alloc), [`pt_page_free`](#pt_page_free), [`mm_user_pte_update`](#mm_user_pte_update), [`mm_user_set_exec`](#mm_user_set_exec), [`swap_out`](#swap_out), [`swap_in`](#swap_in), [`elf_load`](#elf_load), [`load_exec_elf`](#load_exec_elf), [`elf_wants_process`](#elf_wants_process), [`load_exec_elf_into`](#load_exec_elf_into), [`ldso_bind_into`](#ldso_bind_into), [`ldso_pseudo_stat`](#ldso_pseudo_stat), [`ldso_pseudo_read`](#ldso_pseudo_read), [`pt_clone_user_empty`](#pt_clone_user_empty), [`mm_user_ensure_page`](#mm_user_ensure_page), [`mm_user_map_page`](#mm_user_map_page), [`mm_file_fault`](#mm_file_fault), [`mm_file_break`](#mm_file_break), [`mm_file_page_phys`](#mm_file_page_phys), [`mm_file_range_release`](#mm_file_range_release), [`mm_demand_pte`](#mm_demand_pte), [`mm_anon_reserve`](#mm_anon_reserve), [`mm_anon_fault`](#mm_anon_fault), [`pt_page_owned`](#pt_page_owned), [`mm_anon_release`](#mm_anon_release), [`cow_drop_ref`](#cow_drop_ref), [`refused`](#refused), [`kmm_make_uncached`](#kmm_make_uncached), [`mm_copy_user_page`](#mm_copy_user_page), [`fault`](#fault), [`cow_resolve`](#cow_resolve), [`user_page_present`](#user_page_present), [`cow_release_window`](#cow_release_window), [`cow_shared`](#cow_shared), [`cow_page_shared`](#cow_page_shared), [`syscall_init`](#syscall_init), [`ksyscall`](#ksyscall), [`syscall_trace_enabled`](#syscall_trace_enabled), [`syscall_trace_set`](#syscall_trace_set), [`syscall_trace_verbose_enabled`](#syscall_trace_verbose_enabled), [`syscall_trace_verbose_set`](#syscall_trace_verbose_set), [`syscall_trace_shown`](#syscall_trace_shown), [`syscall_name`](#syscall_name), [`kfd_get`](#kfd_get), [`kfd_put`](#kfd_put), [`kfd_override`](#kfd_override), [`kpipe_pair`](#kpipe_pair), [`kpipe_empty_wopen`](#kpipe_empty_wopen), [`kpipe_is_write_end`](#kpipe_is_write_end), [`kpipe_state`](#kpipe_state), [`kfd_poll_revents`](#kfd_poll_revents), [`kfile_user_read`](#kfile_user_read), [`kfile_user_write`](#kfile_user_write), [`kfile_revents`](#kfile_revents), [`kevent_create`](#kevent_create), [`kevent_read`](#kevent_read), [`kevent_write`](#kevent_write), [`kevent_readable`](#kevent_readable), [`kevent_writable`](#kevent_writable), [`fd_lock`](#fd_lock), [`C`](#c), [`ktime_ms`](#ktime_ms), [`ktime_us`](#ktime_us), [`wall_us_now`](#wall_us_now), [`bootlog_mark`](#bootlog_mark), [`bootlog_report`](#bootlog_report), [`pcspk_init`](#pcspk_init), [`pcspk_tone`](#pcspk_tone), [`pcspk_off`](#pcspk_off), [`pcspk_set_volume`](#pcspk_set_volume), [`pcspk_get_volume`](#pcspk_get_volume), [`rtc_read_tod`](#rtc_read_tod), [`ide_init`](#ide_init), [`ide_read_sectors`](#ide_read_sectors), [`ide_write_sectors`](#ide_write_sectors), [`ide_read_sector`](#ide_read_sector), [`ide_write_sector`](#ide_write_sector), [`ide_total_sectors`](#ide_total_sectors), [`ide_present`](#ide_present), [`block_init`](#block_init), [`block_read`](#block_read), [`block_write`](#block_write), [`block_read_multi`](#block_read_multi), [`block_write_multi`](#block_write_multi), [`block_total`](#block_total), [`k_user_fault_return`](#k_user_fault_return)
-- **Macros:** [`EFAULT`](#efault), [`ALIGN_UP`](#align_up), [`VGA_BASE`](#vga_base), [`VGA_COLS`](#vga_cols), [`VGA_ROWS`](#vga_rows), [`KEY_BACKSPACE`](#key_backspace), [`KEY_ENTER`](#key_enter), [`KEY_LSHIFT`](#key_lshift), [`KEY_RSHIFT`](#key_rshift), [`KEY_CAPS`](#key_caps), [`KEY_E0`](#key_e0), [`KEY_UP`](#key_up), [`KEY_DOWN`](#key_down), [`KEY_PGUP`](#key_pgup), [`KEY_PGDN`](#key_pgdn), [`KEY_ESC`](#key_esc), [`KEY_CSI`](#key_csi), [`KEY_ARR_UP`](#key_arr_up), [`KEY_ARR_DOWN`](#key_arr_down), [`KEY_ARR_RIGHT`](#key_arr_right), [`KEY_ARR_LEFT`](#key_arr_left), [`KEY_HOME_SEQ`](#key_home_seq), [`KEY_END_SEQ`](#key_end_seq), [`KEY_PGUP_SEQ`](#key_pgup_seq), [`KEY_PGDN_SEQ`](#key_pgdn_seq), [`KEY_LEFT`](#key_left), [`KEY_RIGHT`](#key_right), [`KEY_LCTRL`](#key_lctrl), [`KEY_RCTRL`](#key_rctrl), [`KEY_F5`](#key_f5), [`KEY_F11`](#key_f11), [`KEY_TILDE`](#key_tilde), [`KEY_LALT`](#key_lalt), [`KEY_RALT`](#key_ralt), [`KEY_HOME`](#key_home), [`KEY_END`](#key_end), [`KEY_TAB`](#key_tab), [`KEY_SUPER_L`](#key_super_l), [`KEY_SUPER_R`](#key_super_r), [`USER_LOAD_BASE`](#user_load_base), [`USER_LOAD_END`](#user_load_end), [`USER_STACK_SIZE`](#user_stack_size), [`USER_STACK_TOP`](#user_stack_top), [`USER_STACK_BASE`](#user_stack_base), [`USER_BRK_END`](#user_brk_end), [`LDSO_REGION_BASE`](#ldso_region_base), [`LDSO_REGION_SIZE`](#ldso_region_size), [`LDSO_REGION_END`](#ldso_region_end), [`SYS_KSTK_TOP`](#sys_kstk_top), [`SYS_KSTK_BASE`](#sys_kstk_base), [`HEAP_BASE`](#heap_base), [`HEAP_SIZE`](#heap_size), [`DEV_MMIO_VBASE`](#dev_mmio_vbase), [`PCI_MMIO_SIZE`](#pci_mmio_size), [`KMALLOC_PAGE`](#kmalloc_page), [`RAMDISK_MAX_FILES`](#ramdisk_max_files), [`RAMDISK_FNAME_LEN`](#ramdisk_fname_len), [`RD_DATA_MAX`](#rd_data_max), [`ETREL_TRUSTED_DIR`](#etrel_trusted_dir), [`ETREL_TRUSTED_LEN`](#etrel_trusted_len), [`VFS_NAME_MAX`](#vfs_name_max), [`VFS_MAX_MOUNTS`](#vfs_max_mounts), [`VFS_PREFIX_LEN`](#vfs_prefix_len), [`VFS_DRIVER_LEN`](#vfs_driver_len), [`EOF`](#eof), [`EPERM`](#eperm), [`ENOENT`](#enoent), [`ESRCH`](#esrch), [`EIO`](#eio), [`EBADF`](#ebadf), [`ENOMEM`](#enomem), [`EACCES`](#eacces), [`EEXIST`](#eexist), [`EBUSY`](#ebusy), [`ENOTDIR`](#enotdir), [`EISDIR`](#eisdir), [`EINVAL`](#einval), [`EFBIG`](#efbig), [`ENOSPC`](#enospc), [`EAGAIN`](#eagain), [`ENODEV`](#enodev), [`EMFILE`](#emfile), [`ENOTTY`](#enotty), [`ESPIPE`](#espipe), [`EPIPE`](#epipe), [`ENAMETOOLONG`](#enametoolong), [`KSYM_MAX`](#ksym_max), [`KPROG_MAX`](#kprog_max), [`EI_NIDENT`](#ei_nident), [`ET_REL`](#et_rel), [`ET_EXEC`](#et_exec), [`ET_DYN`](#et_dyn), [`USER_HEAP_CEIL`](#user_heap_ceil), [`PTE_DEMAND`](#pte_demand), [`PTE_DEMAND_READ`](#pte_demand_read), [`PTE_DEMAND_WRITE`](#pte_demand_write), [`PTE_DEMAND_EXEC`](#pte_demand_exec), [`LINUX_PROT_READ`](#linux_prot_read), [`LINUX_PROT_WRITE`](#linux_prot_write), [`LINUX_PROT_EXEC`](#linux_prot_exec), [`KFD_MAX`](#kfd_max), [`KEVENT_MAX`](#kevent_max)
-- **Variables:** [`console_lock`](#console_lock), [`ser_e_cpu`](#ser_e_cpu), [`kmalloc_fail_after`](#kmalloc_fail_after), [`kheap_size`](#kheap_size), [`fs_cwd`](#fs_cwd), [`kerrno`](#kerrno), [`kstdin`](#kstdin), [`kstdout`](#kstdout), [`kstderr`](#kstderr), [`ksym_table`](#ksym_table), [`ksym_count`](#ksym_count), [`kprog_table`](#kprog_table), [`kprog_count`](#kprog_count), [`exec_return`](#exec_return), [`exec_exit_code`](#exec_exit_code), [`shell_fg_active`](#shell_fg_active), [`g_brk`](#g_brk), [`g_brk_limit`](#g_brk_limit), [`user_mmap_cur`](#user_mmap_cur), [`fd_lock`](#fd_lock), [`fs_lock`](#fs_lock), [`kernel_end`](#kernel_end), [`ramdisk_start`](#ramdisk_start), [`ramdisk_end`](#ramdisk_end), [`ramdisk_size`](#ramdisk_size)
+- **Functions:** [`vga_clear`](#vga_clear), [`vga_putc`](#vga_putc), [`vga_puts`](#vga_puts), [`vga_scroll`](#vga_scroll), [`vga_set_cursor`](#vga_set_cursor), [`vga_newline`](#vga_newline), [`vga_cursor_enable`](#vga_cursor_enable), [`console_flush`](#console_flush), [`console_turn_begin`](#console_turn_begin), [`console_turn_end`](#console_turn_end), [`vga_get_x`](#vga_get_x), [`vga_get_y`](#vga_get_y), [`vga_set_xy`](#vga_set_xy), [`vga_get_color`](#vga_get_color), [`minfo_sleep_init`](#minfo_sleep_init), [`minfo_tick_wake`](#minfo_tick_wake), [`sb_init`](#sb_init), [`sb_capture_row0`](#sb_capture_row0), [`sb_reset`](#sb_reset), [`sb_get_count`](#sb_get_count), [`sb_get_head`](#sb_get_head), [`sb_get_char`](#sb_get_char), [`serial_init`](#serial_init), [`serial_putc`](#serial_putc), [`serial_puts`](#serial_puts), [`sc_record_dump`](#sc_record_dump), [`serial_e_count`](#serial_e_count), [`serial_available`](#serial_available), [`serial_irq_enable`](#serial_irq_enable), [`serial_getc`](#serial_getc), [`kbd_read`](#kbd_read), [`kbd_available`](#kbd_available), [`kbd_reset_for_shell`](#kbd_reset_for_shell), [`kmalloc`](#kmalloc), [`kheap_guard_scan`](#kheap_guard_scan), [`kfree`](#kfree), [`kcalloc`](#kcalloc), [`krealloc`](#krealloc), [`kallocator_init`](#kallocator_init), [`kmalloc_aligned`](#kmalloc_aligned), [`kmalloc_page`](#kmalloc_page), [`kfree_aligned`](#kfree_aligned), [`dlmalloc_init`](#dlmalloc_init), [`dlmalloc_malloc`](#dlmalloc_malloc), [`dlmalloc_memalign`](#dlmalloc_memalign), [`dlmalloc_free`](#dlmalloc_free), [`dlmalloc_calloc`](#dlmalloc_calloc), [`dlmalloc_realloc`](#dlmalloc_realloc), [`dlmalloc_usage`](#dlmalloc_usage), [`ramdisk_init`](#ramdisk_init), [`ramdisk_open`](#ramdisk_open), [`ramdisk_read`](#ramdisk_read), [`ramdisk_write`](#ramdisk_write), [`ramdisk_create`](#ramdisk_create), [`ramdisk_resize`](#ramdisk_resize), [`ramdisk_delete`](#ramdisk_delete), [`RAMDISK_FNAME_LEN`](#ramdisk_fname_len), [`ramdisk_rename`](#ramdisk_rename), [`ramdisk_list`](#ramdisk_list), [`ramdisk_setup_from`](#ramdisk_setup_from), [`ramdisk_count`](#ramdisk_count), [`ramdisk_file_name`](#ramdisk_file_name), [`ramdisk_usage`](#ramdisk_usage), [`fs_resolve`](#fs_resolve), [`fs_dir_exists`](#fs_dir_exists), [`fs_is_dir`](#fs_is_dir), [`vfs_register`](#vfs_register), [`vfs_unregister`](#vfs_unregister), [`vfs_list`](#vfs_list), [`vfs_mount_driver`](#vfs_mount_driver), [`vfs_open`](#vfs_open), [`vfs_read`](#vfs_read), [`vfs_write`](#vfs_write), [`vfs_close`](#vfs_close), [`vfs_fstat`](#vfs_fstat), [`vfs_owner`](#vfs_owner), [`vfs_readdir`](#vfs_readdir), [`vfs_init`](#vfs_init), [`vfs_register_builtins`](#vfs_register_builtins), [`minifs_mkdir_p`](#minifs_mkdir_p), [`kfopen`](#kfopen), [`kfopen_dir`](#kfopen_dir), [`kfile_getdents64`](#kfile_getdents64), [`kfile_load_persistent`](#kfile_load_persistent), [`kfile_save_persistent`](#kfile_save_persistent), [`kfclose`](#kfclose), [`today`](#today), [`fs_rename`](#fs_rename), [`kfgetc`](#kfgetc), [`kfgets`](#kfgets), [`kfungetc`](#kfungetc), [`kfread`](#kfread), [`kfwrite`](#kfwrite), [`kfseek`](#kfseek), [`kftell`](#kftell), [`kfputs`](#kfputs), [`kfputc`](#kfputc), [`kfflush`](#kfflush), [`krewind`](#krewind), [`kfile_stdin`](#kfile_stdin), [`kfile_stdout`](#kfile_stdout), [`kfile_stderr`](#kfile_stderr), [`kstrlen`](#kstrlen), [`kstrcpy`](#kstrcpy), [`kstrncpy`](#kstrncpy), [`kstrncat`](#kstrncat), [`kstrcmp`](#kstrcmp), [`kstrncmp`](#kstrncmp), [`kstrchr`](#kstrchr), [`kstrstr`](#kstrstr), [`kmemcpy`](#kmemcpy), [`kmemset`](#kmemset), [`kmemcmp`](#kmemcmp), [`kmemmove`](#kmemmove), [`katol`](#katol), [`kprintf`](#kprintf), [`kfprintf`](#kfprintf), [`ksprintf`](#ksprintf), [`ksnprintf`](#ksnprintf), [`klog`](#klog), [`klog_hexdump`](#klog_hexdump), [`klog_set_level`](#klog_set_level), [`klog_set_subsys_level`](#klog_set_subsys_level), [`klog_disable`](#klog_disable), [`klog_enable`](#klog_enable), [`shell_init`](#shell_init), [`shell_run`](#shell_run), [`console_getc`](#console_getc), [`console_tty_read`](#console_tty_read), [`console_peek`](#console_peek), [`console_input_pending`](#console_input_pending), [`redirect_suspend`](#redirect_suspend), [`redirect_resume`](#redirect_resume), [`redirect_begin`](#redirect_begin), [`redirect_commit`](#redirect_commit), [`redirect_take`](#redirect_take), [`redirect_pending`](#redirect_pending), [`redirect_take_into`](#redirect_take_into), [`redirect_discard`](#redirect_discard), [`redirect_active`](#redirect_active), [`console_stdin_push`](#console_stdin_push), [`console_stdin_clear`](#console_stdin_clear), [`console_stdin_active`](#console_stdin_active), [`panic_screen`](#panic_screen), [`clip_set`](#clip_set), [`clip_get`](#clip_get), [`clip_clear`](#clip_clear), [`clip_len_get`](#clip_len_get), [`shell_take_redirect`](#shell_take_redirect), [`shell_run_any`](#shell_run_any), [`shell_read_elf_bytes`](#shell_read_elf_bytes), [`shell_exec_builtin`](#shell_exec_builtin), [`shell_report_exit`](#shell_report_exit), [`shell_report_crash`](#shell_report_crash), [`shell_report`](#shell_report), [`kprog_slot`](#kprog_slot), [`kprog_lookup`](#kprog_lookup), [`ksym_resolve`](#ksym_resolve), [`k_spawn`](#k_spawn), [`k_register_program`](#k_register_program), [`k_register_process`](#k_register_process), [`k_register_symbol`](#k_register_symbol), [`register_libc_symbols`](#register_libc_symbols), [`k_exec_user`](#k_exec_user), [`k_run_rel`](#k_run_rel), [`kexit`](#kexit), [`k_run_on_stack`](#k_run_on_stack), [`ksetjmp`](#ksetjmp), [`klongjmp`](#klongjmp), [`setup_user_stack`](#setup_user_stack), [`vga_mode_set`](#vga_mode_set), [`vga_mode_is_active`](#vga_mode_is_active), [`vga_gfx_ran_set`](#vga_gfx_ran_set), [`desktop_launch`](#desktop_launch), [`shell_queue_launch`](#shell_queue_launch), [`vga_fb_focus_next`](#vga_fb_focus_next), [`vga_fb_focus_id`](#vga_fb_focus_id), [`vga_fb_focus_get`](#vga_fb_focus_get), [`vga_fb_nterms_get`](#vga_fb_nterms_get), [`vga_fb_term_split`](#vga_fb_term_split), [`vga_fb_term_close_focused`](#vga_fb_term_close_focused), [`vga_fb_tile_all`](#vga_fb_tile_all), [`vga_fb_list_windows`](#vga_fb_list_windows), [`vga_fb_park_line`](#vga_fb_park_line), [`vga_fb_unpark_line`](#vga_fb_unpark_line), [`vga_fb_set_gfx_program`](#vga_fb_set_gfx_program), [`vga_fb_act_empty`](#vga_fb_act_empty), [`vga_fb_prompt_live`](#vga_fb_prompt_live), [`vga_fb_note_prompt`](#vga_fb_note_prompt), [`vga_fb_clear_prompt`](#vga_fb_clear_prompt), [`vga_fb_prompted`](#vga_fb_prompted), [`shell_readline_active`](#shell_readline_active), [`shell_focus_park`](#shell_focus_park), [`shell_focus_restore`](#shell_focus_restore), [`user_range_ok`](#user_range_ok), [`user_str_ok`](#user_str_ok), [`mm_setup_protections`](#mm_setup_protections), [`pt_page_alloc`](#pt_page_alloc), [`pt_page_free`](#pt_page_free), [`mm_user_pte_update`](#mm_user_pte_update), [`mm_user_set_exec`](#mm_user_set_exec), [`swap_out`](#swap_out), [`swap_in`](#swap_in), [`elf_load`](#elf_load), [`load_exec_elf`](#load_exec_elf), [`elf_wants_process`](#elf_wants_process), [`exec_initial_brk`](#exec_initial_brk), [`elf_static_end`](#elf_static_end), [`load_exec_elf_into`](#load_exec_elf_into), [`ldso_bind_into`](#ldso_bind_into), [`ldso_pseudo_stat`](#ldso_pseudo_stat), [`ldso_pseudo_read`](#ldso_pseudo_read), [`pt_clone_user_empty`](#pt_clone_user_empty), [`mm_user_ensure_page`](#mm_user_ensure_page), [`mm_user_map_page`](#mm_user_map_page), [`mm_file_fault`](#mm_file_fault), [`mm_file_break`](#mm_file_break), [`mm_file_page_phys`](#mm_file_page_phys), [`mm_file_range_release`](#mm_file_range_release), [`mm_demand_pte`](#mm_demand_pte), [`mm_anon_reserve`](#mm_anon_reserve), [`mm_anon_fault`](#mm_anon_fault), [`pt_page_owned`](#pt_page_owned), [`mm_anon_release`](#mm_anon_release), [`cow_drop_ref`](#cow_drop_ref), [`refused`](#refused), [`kmm_make_uncached`](#kmm_make_uncached), [`mm_copy_user_page`](#mm_copy_user_page), [`fault`](#fault), [`cow_resolve`](#cow_resolve), [`user_page_present`](#user_page_present), [`cow_release_window`](#cow_release_window), [`cow_shared`](#cow_shared), [`cow_page_shared`](#cow_page_shared), [`syscall_init`](#syscall_init), [`ksyscall`](#ksyscall), [`syscall_trace_enabled`](#syscall_trace_enabled), [`syscall_trace_set`](#syscall_trace_set), [`syscall_trace_verbose_enabled`](#syscall_trace_verbose_enabled), [`syscall_trace_verbose_set`](#syscall_trace_verbose_set), [`syscall_trace_shown`](#syscall_trace_shown), [`syscall_name`](#syscall_name), [`kfd_get`](#kfd_get), [`kfd_put`](#kfd_put), [`kfd_same_file`](#kfd_same_file), [`kfd_claim_file`](#kfd_claim_file), [`epoll_poll_revents`](#epoll_poll_revents), [`epoll_release`](#epoll_release), [`sys_linux_ppoll`](#sys_linux_ppoll), [`sys_linux_epoll_create1`](#sys_linux_epoll_create1), [`sys_linux_epoll_ctl`](#sys_linux_epoll_ctl), [`sys_linux_epoll_wait`](#sys_linux_epoll_wait), [`sys_linux_epoll_pwait`](#sys_linux_epoll_pwait), [`kfd_override`](#kfd_override), [`kpipe_pair`](#kpipe_pair), [`kpipe_empty_wopen`](#kpipe_empty_wopen), [`kpipe_is_write_end`](#kpipe_is_write_end), [`kpipe_state`](#kpipe_state), [`kfd_poll_revents`](#kfd_poll_revents), [`kfile_user_read`](#kfile_user_read), [`kfile_user_write`](#kfile_user_write), [`kfile_pread`](#kfile_pread), [`kfile_pwrite`](#kfile_pwrite), [`kfile_truncate`](#kfile_truncate), [`kfile_revents`](#kfile_revents), [`kevent_create`](#kevent_create), [`kevent_read`](#kevent_read), [`kevent_write`](#kevent_write), [`kevent_readable`](#kevent_readable), [`kevent_writable`](#kevent_writable), [`fd_lock`](#fd_lock), [`C`](#c), [`ktime_ms`](#ktime_ms), [`ktime_us`](#ktime_us), [`wall_us_now`](#wall_us_now), [`bootlog_mark`](#bootlog_mark), [`bootlog_report`](#bootlog_report), [`pcspk_init`](#pcspk_init), [`pcspk_tone`](#pcspk_tone), [`pcspk_off`](#pcspk_off), [`pcspk_set_volume`](#pcspk_set_volume), [`pcspk_get_volume`](#pcspk_get_volume), [`pcspk_set_owner`](#pcspk_set_owner), [`pcspk_release`](#pcspk_release), [`rtc_read_tod`](#rtc_read_tod), [`ide_init`](#ide_init), [`ide_read_sectors`](#ide_read_sectors), [`ide_write_sectors`](#ide_write_sectors), [`ide_read_sector`](#ide_read_sector), [`ide_write_sector`](#ide_write_sector), [`ide_total_sectors`](#ide_total_sectors), [`ide_present`](#ide_present), [`block_init`](#block_init), [`block_read`](#block_read), [`block_write`](#block_write), [`block_read_multi`](#block_read_multi), [`block_write_multi`](#block_write_multi), [`block_total`](#block_total), [`k_user_fault_return`](#k_user_fault_return)
+- **Macros:** [`EFAULT`](#efault), [`ALIGN_UP`](#align_up), [`VGA_BASE`](#vga_base), [`VGA_COLS`](#vga_cols), [`VGA_ROWS`](#vga_rows), [`KEY_BACKSPACE`](#key_backspace), [`KEY_ENTER`](#key_enter), [`KEY_LSHIFT`](#key_lshift), [`KEY_RSHIFT`](#key_rshift), [`KEY_CAPS`](#key_caps), [`KEY_E0`](#key_e0), [`KEY_UP`](#key_up), [`KEY_DOWN`](#key_down), [`KEY_PGUP`](#key_pgup), [`KEY_PGDN`](#key_pgdn), [`KEY_ESC`](#key_esc), [`KEY_CSI`](#key_csi), [`KEY_ARR_UP`](#key_arr_up), [`KEY_ARR_DOWN`](#key_arr_down), [`KEY_ARR_RIGHT`](#key_arr_right), [`KEY_ARR_LEFT`](#key_arr_left), [`KEY_HOME_SEQ`](#key_home_seq), [`KEY_END_SEQ`](#key_end_seq), [`KEY_PGUP_SEQ`](#key_pgup_seq), [`KEY_PGDN_SEQ`](#key_pgdn_seq), [`KEY_LEFT`](#key_left), [`KEY_RIGHT`](#key_right), [`KEY_LCTRL`](#key_lctrl), [`KEY_RCTRL`](#key_rctrl), [`KEY_F5`](#key_f5), [`KEY_F11`](#key_f11), [`KEY_TILDE`](#key_tilde), [`KEY_LALT`](#key_lalt), [`KEY_RALT`](#key_ralt), [`KEY_HOME`](#key_home), [`KEY_END`](#key_end), [`KEY_TAB`](#key_tab), [`KEY_SUPER_L`](#key_super_l), [`KEY_SUPER_R`](#key_super_r), [`USER_LOAD_BASE`](#user_load_base), [`USER_LOAD_END`](#user_load_end), [`USER_STACK_SIZE`](#user_stack_size), [`USER_STACK_TOP`](#user_stack_top), [`USER_STACK_BASE`](#user_stack_base), [`USER_BRK_END`](#user_brk_end), [`LDSO_REGION_BASE`](#ldso_region_base), [`LDSO_REGION_SIZE`](#ldso_region_size), [`LDSO_REGION_END`](#ldso_region_end), [`SYS_KSTK_TOP`](#sys_kstk_top), [`SYS_KSTK_BASE`](#sys_kstk_base), [`HEAP_BASE`](#heap_base), [`HEAP_SIZE`](#heap_size), [`DEV_MMIO_VBASE`](#dev_mmio_vbase), [`PCI_MMIO_SIZE`](#pci_mmio_size), [`kheap_guard_scan`](#kheap_guard_scan), [`KMALLOC_PAGE`](#kmalloc_page), [`RAMDISK_MAX_FILES`](#ramdisk_max_files), [`RAMDISK_FNAME_LEN`](#ramdisk_fname_len), [`RD_DATA_MAX`](#rd_data_max), [`ETREL_TRUSTED_DIR`](#etrel_trusted_dir), [`ETREL_TRUSTED_LEN`](#etrel_trusted_len), [`VFS_NAME_MAX`](#vfs_name_max), [`VFS_MAX_MOUNTS`](#vfs_max_mounts), [`VFS_PREFIX_LEN`](#vfs_prefix_len), [`VFS_DRIVER_LEN`](#vfs_driver_len), [`EOF`](#eof), [`EPERM`](#eperm), [`ENOENT`](#enoent), [`ESRCH`](#esrch), [`EIO`](#eio), [`EBADF`](#ebadf), [`ENOMEM`](#enomem), [`EACCES`](#eacces), [`EEXIST`](#eexist), [`EBUSY`](#ebusy), [`ENOTDIR`](#enotdir), [`EISDIR`](#eisdir), [`EINVAL`](#einval), [`EFBIG`](#efbig), [`ENOSPC`](#enospc), [`EAGAIN`](#eagain), [`ENODEV`](#enodev), [`EMFILE`](#emfile), [`ENOTTY`](#enotty), [`ESPIPE`](#espipe), [`EPIPE`](#epipe), [`ENAMETOOLONG`](#enametoolong), [`KSYM_MAX`](#ksym_max), [`KPROG_MAX`](#kprog_max), [`EI_NIDENT`](#ei_nident), [`ET_REL`](#et_rel), [`ET_EXEC`](#et_exec), [`ET_DYN`](#et_dyn), [`USER_HEAP_CEIL`](#user_heap_ceil), [`PTE_DEMAND`](#pte_demand), [`PTE_DEMAND_READ`](#pte_demand_read), [`PTE_DEMAND_WRITE`](#pte_demand_write), [`PTE_DEMAND_EXEC`](#pte_demand_exec), [`LINUX_PROT_READ`](#linux_prot_read), [`LINUX_PROT_WRITE`](#linux_prot_write), [`LINUX_PROT_EXEC`](#linux_prot_exec), [`KFD_MAX`](#kfd_max), [`KEVENT_MAX`](#kevent_max)
+- **Variables:** [`console_lock`](#console_lock), [`ser_e_cpu`](#ser_e_cpu), [`kmalloc_fail_after`](#kmalloc_fail_after), [`kheap_size`](#kheap_size), [`fs_cwd`](#fs_cwd), [`kerrno`](#kerrno), [`kstdin`](#kstdin), [`kstdout`](#kstdout), [`kstderr`](#kstderr), [`ksym_table`](#ksym_table), [`ksym_count`](#ksym_count), [`kprog_table`](#kprog_table), [`kprog_count`](#kprog_count), [`exec_return`](#exec_return), [`exec_exit_code`](#exec_exit_code), [`shell_fg_active`](#shell_fg_active), [`g_brk`](#g_brk), [`g_brk_limit`](#g_brk_limit), [`user_mmap_cur`](#user_mmap_cur), [`fd_lock`](#fd_lock), [`fs_lock`](#fs_lock), [`kernel_end`](#kernel_end), [`ramdisk_start`](#ramdisk_start), [`ramdisk_end`](#ramdisk_end), [`ramdisk_size`](#ramdisk_size), [`port_ramdisk_end`](#port_ramdisk_end)
 
 ## Type Diagram
 
@@ -33,6 +33,8 @@ classDiagram
     <<type_alias>> file_operations
     class vnode_t
     <<type_alias>> vnode_t
+    class epoll_state
+    <<struct>> epoll_state
     class kfile
     <<struct>> kfile
     class KSym
@@ -81,7 +83,7 @@ Interrupts stay off for its duration, so turns are short. The wait is bounded: a
 
 ### `RDFile`
 
-`struct` | [headers/kernel.h:230](../../headers/kernel.h#L230)
+`struct` | [headers/kernel.h:236](../../headers/kernel.h#L236)
 
 ```c
 typedef struct
@@ -93,7 +95,7 @@ typedef struct
 
 ### `vfs_dirent`
 
-`struct` | [headers/kernel.h:332](../../headers/kernel.h#L332)
+`struct` | [headers/kernel.h:338](../../headers/kernel.h#L338)
 
 ```c
 typedef struct vfs_dirent
@@ -109,7 +111,7 @@ Defined * before vfs_ops_t so the verb names the type directly. define VFS_NAME_
 
 ### `vfs_ops`
 
-`struct` | [headers/kernel.h:337](../../headers/kernel.h#L337)
+`struct` | [headers/kernel.h:343](../../headers/kernel.h#L343)
 
 ```c
 typedef struct vfs_ops
@@ -121,10 +123,22 @@ typedef struct vfs_ops
 
 ### `vfs_file`
 
-`struct` | [headers/kernel.h:348](../../headers/kernel.h#L348)
+`struct` | [headers/kernel.h:354](../../headers/kernel.h#L354)
 
 ```c
 typedef struct vfs_file
+```
+
+---
+
+<a id="epoll_state"></a>
+
+### `epoll_state`
+
+`struct` | [headers/kernel.h:427](../../headers/kernel.h#L427)
+
+```c
+struct epoll_state;
 ```
 
 ---
@@ -133,7 +147,7 @@ typedef struct vfs_file
 
 ### `kfile`
 
-`struct` | [headers/kernel.h:421](../../headers/kernel.h#L421)
+`struct` | [headers/kernel.h:429](../../headers/kernel.h#L429)
 
 ```c
 typedef struct kfile
@@ -145,7 +159,7 @@ typedef struct kfile
 
 ### `KSym`
 
-`struct` | [headers/kernel.h:600](../../headers/kernel.h#L600)
+`struct` | [headers/kernel.h:617](../../headers/kernel.h#L617)
 
 ```c
 typedef struct
@@ -157,7 +171,7 @@ typedef struct
 
 ### `KProg`
 
-`struct` | [headers/kernel.h:605](../../headers/kernel.h#L605)
+`struct` | [headers/kernel.h:622](../../headers/kernel.h#L622)
 
 ```c
 typedef struct
@@ -169,7 +183,7 @@ typedef struct
 
 ### `kjmpbuf`
 
-`struct` | [headers/kernel.h:639](../../headers/kernel.h#L639)
+`struct` | [headers/kernel.h:656](../../headers/kernel.h#L656)
 
 ```c
 typedef struct { unsigned long v[8]; } kjmpbuf;
@@ -183,7 +197,7 @@ typedef struct { unsigned long v[8]; } kjmpbuf;
 
 ### `Elf64_Ehdr`
 
-`struct` | [headers/kernel.h:711](../../headers/kernel.h#L711)
+`struct` | [headers/kernel.h:728](../../headers/kernel.h#L728)
 
 ```c
 typedef struct
@@ -195,7 +209,7 @@ typedef struct
 
 ### `kfd_view`
 
-`struct` | [headers/kernel.h:828](../../headers/kernel.h#L828)
+`struct` | [headers/kernel.h:847](../../headers/kernel.h#L847)
 
 ```c
 typedef struct kfd_view
@@ -219,7 +233,7 @@ freed. All membership mutates only under fd_lock.
 
 ### `name`
 
-`type_alias` | [headers/kernel.h:332](../../headers/kernel.h#L332)
+`type_alias` | [headers/kernel.h:338](../../headers/kernel.h#L338)
 
 ```c
 typedef struct vfs_dirent { char name[VFS_NAME_MAX + 1];
@@ -235,7 +249,7 @@ Defined * before vfs_ops_t so the verb names the type directly. define VFS_NAME_
 
 ### `file_operations`
 
-`type_alias` | [headers/kernel.h:364](../../headers/kernel.h#L364)
+`type_alias` | [headers/kernel.h:370](../../headers/kernel.h#L370)
 
 ```c
 typedef vfs_ops_t file_operations;
@@ -251,7 +265,7 @@ New code uses these names; vfs_ops_t/vfs_file_t remain as compat aliases. Open/C
 
 ### `vnode_t`
 
-`type_alias` | [headers/kernel.h:365](../../headers/kernel.h#L365)
+`type_alias` | [headers/kernel.h:371](../../headers/kernel.h#L371)
 
 ```c
 typedef vfs_file_t vnode_t;
@@ -263,7 +277,7 @@ typedef vfs_file_t vnode_t;
 
 ### `Elf64_Addr`
 
-`type_alias` | [headers/kernel.h:704](../../headers/kernel.h#L704)
+`type_alias` | [headers/kernel.h:721](../../headers/kernel.h#L721)
 
 ```c
 typedef unsigned long long Elf64_Addr;
@@ -277,7 +291,7 @@ typedef unsigned long long Elf64_Addr;
 
 ### `Elf64_Off`
 
-`type_alias` | [headers/kernel.h:705](../../headers/kernel.h#L705)
+`type_alias` | [headers/kernel.h:722](../../headers/kernel.h#L722)
 
 ```c
 typedef unsigned long long Elf64_Off;
@@ -289,7 +303,7 @@ typedef unsigned long long Elf64_Off;
 
 ### `Elf64_Word`
 
-`type_alias` | [headers/kernel.h:706](../../headers/kernel.h#L706)
+`type_alias` | [headers/kernel.h:723](../../headers/kernel.h#L723)
 
 ```c
 typedef unsigned int Elf64_Word;
@@ -301,7 +315,7 @@ typedef unsigned int Elf64_Word;
 
 ### `Elf64_Half`
 
-`type_alias` | [headers/kernel.h:707](../../headers/kernel.h#L707)
+`type_alias` | [headers/kernel.h:724](../../headers/kernel.h#L724)
 
 ```c
 typedef unsigned short Elf64_Half;
@@ -313,7 +327,7 @@ typedef unsigned short Elf64_Half;
 
 ### `Elf64_Xword`
 
-`type_alias` | [headers/kernel.h:708](../../headers/kernel.h#L708)
+`type_alias` | [headers/kernel.h:725](../../headers/kernel.h#L725)
 
 ```c
 typedef unsigned long long Elf64_Xword;
@@ -325,7 +339,7 @@ typedef unsigned long long Elf64_Xword;
 
 ### `Elf64_Sxword`
 
-`type_alias` | [headers/kernel.h:709](../../headers/kernel.h#L709)
+`type_alias` | [headers/kernel.h:726](../../headers/kernel.h#L726)
 
 ```c
 typedef long long Elf64_Sxword;
@@ -786,11 +800,23 @@ first 'E' writer's RA/CPU
 
 ---
 
+<a id="serial_irq_enable"></a>
+
+### `serial_irq_enable`
+
+`function` | [headers/kernel.h:84](../../headers/kernel.h#L84)
+
+```c
+void serial_irq_enable(void);
+```
+
+---
+
 <a id="serial_getc"></a>
 
 ### `serial_getc`
 
-`function` | [headers/kernel.h:84](../../headers/kernel.h#L84)
+`function` | [headers/kernel.h:85](../../headers/kernel.h#L85)
 
 ```c
 int serial_getc(void);
@@ -804,7 +830,7 @@ int serial_getc(void);
 
 ### `kbd_read`
 
-`function` | [headers/kernel.h:122](../../headers/kernel.h#L122)
+`function` | [headers/kernel.h:123](../../headers/kernel.h#L123)
 
 ```c
 int kbd_read(void);
@@ -818,7 +844,7 @@ int kbd_read(void);
 
 ### `kbd_available`
 
-`function` | [headers/kernel.h:123](../../headers/kernel.h#L123)
+`function` | [headers/kernel.h:124](../../headers/kernel.h#L124)
 
 ```c
 int kbd_available(void);
@@ -832,7 +858,7 @@ int kbd_available(void);
 
 ### `kbd_reset_for_shell`
 
-`function` | [headers/kernel.h:124](../../headers/kernel.h#L124)
+`function` | [headers/kernel.h:125](../../headers/kernel.h#L125)
 
 ```c
 void kbd_reset_for_shell(void);
@@ -844,7 +870,7 @@ void kbd_reset_for_shell(void);
 
 ### `kmalloc`
 
-`function` | [headers/kernel.h:162](../../headers/kernel.h#L162)
+`function` | [headers/kernel.h:163](../../headers/kernel.h#L163)
 
 ```c
 void *kmalloc(unsigned long size);
@@ -864,11 +890,31 @@ ifdef MINIOS_LK_KERNEL
 
 ---
 
+<a id="kheap_guard_scan"></a>
+
+### `kheap_guard_scan`
+
+`function` | [headers/kernel.h:165](../../headers/kernel.h#L165)
+
+```c
+void kheap_guard_scan(long call);
+```
+
+ifdef KHEAP_GUARD
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `call` | `long` |  |  |
+
+---
+
 <a id="kfree"></a>
 
 ### `kfree`
 
-`function` | [headers/kernel.h:164](../../headers/kernel.h#L164)
+`function` | [headers/kernel.h:170](../../headers/kernel.h#L170)
 
 ```c
 void kfree(void *ptr);
@@ -886,7 +932,7 @@ void kfree(void *ptr);
 
 ### `kcalloc`
 
-`function` | [headers/kernel.h:165](../../headers/kernel.h#L165)
+`function` | [headers/kernel.h:171](../../headers/kernel.h#L171)
 
 ```c
 void *kcalloc(unsigned long nmemb, unsigned long size);
@@ -907,7 +953,7 @@ void *kcalloc(unsigned long nmemb, unsigned long size);
 
 ### `krealloc`
 
-`function` | [headers/kernel.h:166](../../headers/kernel.h#L166)
+`function` | [headers/kernel.h:172](../../headers/kernel.h#L172)
 
 ```c
 void *krealloc(void *ptr, unsigned long size);
@@ -928,7 +974,7 @@ void *krealloc(void *ptr, unsigned long size);
 
 ### `kallocator_init`
 
-`function` | [headers/kernel.h:167](../../headers/kernel.h#L167)
+`function` | [headers/kernel.h:173](../../headers/kernel.h#L173)
 
 ```c
 void kallocator_init(void);
@@ -940,7 +986,7 @@ void kallocator_init(void);
 
 ### `kmalloc_aligned`
 
-`function` | [headers/kernel.h:168](../../headers/kernel.h#L168)
+`function` | [headers/kernel.h:174](../../headers/kernel.h#L174)
 
 ```c
 void *kmalloc_aligned(unsigned long size, unsigned long align);
@@ -961,7 +1007,7 @@ void *kmalloc_aligned(unsigned long size, unsigned long align);
 
 ### `kmalloc_page`
 
-`function` | [headers/kernel.h:170](../../headers/kernel.h#L170)
+`function` | [headers/kernel.h:176](../../headers/kernel.h#L176)
 
 ```c
 void *kmalloc_page(void);
@@ -977,7 +1023,7 @@ define KMALLOC_PAGE 0x1000UL
 
 ### `kfree_aligned`
 
-`function` | [headers/kernel.h:171](../../headers/kernel.h#L171)
+`function` | [headers/kernel.h:177](../../headers/kernel.h#L177)
 
 ```c
 void kfree_aligned(void *ptr);
@@ -995,7 +1041,7 @@ void kfree_aligned(void *ptr);
 
 ### `dlmalloc_init`
 
-`function` | [headers/kernel.h:175](../../headers/kernel.h#L175)
+`function` | [headers/kernel.h:181](../../headers/kernel.h#L181)
 
 ```c
 void dlmalloc_init(unsigned long size);
@@ -1019,7 +1065,7 @@ The kernel's allocator delegates to these.
 
 ### `dlmalloc_malloc`
 
-`function` | [headers/kernel.h:179](../../headers/kernel.h#L179)
+`function` | [headers/kernel.h:185](../../headers/kernel.h#L185)
 
 ```c
 void *dlmalloc_malloc(unsigned long size);
@@ -1033,15 +1079,13 @@ void *dlmalloc_malloc(unsigned long size);
 
 **Returns:** `void *`
 
-*Called by:* [`kmalloc`](kernel.mm.c.md#kmalloc)
-
 ---
 
 <a id="dlmalloc_memalign"></a>
 
 ### `dlmalloc_memalign`
 
-`function` | [headers/kernel.h:180](../../headers/kernel.h#L180)
+`function` | [headers/kernel.h:186](../../headers/kernel.h#L186)
 
 ```c
 void *dlmalloc_memalign(unsigned long align, unsigned long size);
@@ -1056,15 +1100,13 @@ void *dlmalloc_memalign(unsigned long align, unsigned long size);
 
 **Returns:** `void *`
 
-*Called by:* [`kmalloc_page`](kernel.mm.c.md#kmalloc_page)
-
 ---
 
 <a id="dlmalloc_free"></a>
 
 ### `dlmalloc_free`
 
-`function` | [headers/kernel.h:181](../../headers/kernel.h#L181)
+`function` | [headers/kernel.h:187](../../headers/kernel.h#L187)
 
 ```c
 void dlmalloc_free(void *ptr);
@@ -1076,15 +1118,13 @@ void dlmalloc_free(void *ptr);
 |---|---|---|---|
 | `ptr` | `void *` |  |  |
 
-*Called by:* [`kfree`](kernel.mm.c.md#kfree)
-
 ---
 
 <a id="dlmalloc_calloc"></a>
 
 ### `dlmalloc_calloc`
 
-`function` | [headers/kernel.h:182](../../headers/kernel.h#L182)
+`function` | [headers/kernel.h:188](../../headers/kernel.h#L188)
 
 ```c
 void *dlmalloc_calloc(unsigned long nmemb, unsigned long size);
@@ -1107,7 +1147,7 @@ void *dlmalloc_calloc(unsigned long nmemb, unsigned long size);
 
 ### `dlmalloc_realloc`
 
-`function` | [headers/kernel.h:183](../../headers/kernel.h#L183)
+`function` | [headers/kernel.h:189](../../headers/kernel.h#L189)
 
 ```c
 void *dlmalloc_realloc(void *ptr, unsigned long size);
@@ -1130,7 +1170,7 @@ void *dlmalloc_realloc(void *ptr, unsigned long size);
 
 ### `dlmalloc_usage`
 
-`function` | [headers/kernel.h:185](../../headers/kernel.h#L185)
+`function` | [headers/kernel.h:191](../../headers/kernel.h#L191)
 
 ```c
 void dlmalloc_usage(unsigned long *used, unsigned long *free_b, unsigned long *arena);
@@ -1154,7 +1194,7 @@ Docstring: Heap usage snapshot for the mem builtin.
 
 ### `ramdisk_init`
 
-`function` | [headers/kernel.h:236](../../headers/kernel.h#L236)
+`function` | [headers/kernel.h:242](../../headers/kernel.h#L242)
 
 ```c
 void ramdisk_init(void);
@@ -1166,7 +1206,7 @@ void ramdisk_init(void);
 
 ### `ramdisk_open`
 
-`function` | [headers/kernel.h:237](../../headers/kernel.h#L237)
+`function` | [headers/kernel.h:243](../../headers/kernel.h#L243)
 
 ```c
 RDFile *ramdisk_open(const char *name);
@@ -1186,7 +1226,7 @@ RDFile *ramdisk_open(const char *name);
 
 ### `ramdisk_read`
 
-`function` | [headers/kernel.h:238](../../headers/kernel.h#L238)
+`function` | [headers/kernel.h:244](../../headers/kernel.h#L244)
 
 ```c
 int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len);
@@ -1209,7 +1249,7 @@ int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len);
 
 ### `ramdisk_write`
 
-`function` | [headers/kernel.h:239](../../headers/kernel.h#L239)
+`function` | [headers/kernel.h:245](../../headers/kernel.h#L245)
 
 ```c
 int ramdisk_write(RDFile *f, const void *buf, unsigned offset, unsigned len);
@@ -1232,7 +1272,7 @@ int ramdisk_write(RDFile *f, const void *buf, unsigned offset, unsigned len);
 
 ### `ramdisk_create`
 
-`function` | [headers/kernel.h:240](../../headers/kernel.h#L240)
+`function` | [headers/kernel.h:246](../../headers/kernel.h#L246)
 
 ```c
 RDFile *ramdisk_create(const char *name, unsigned size);
@@ -1253,7 +1293,7 @@ RDFile *ramdisk_create(const char *name, unsigned size);
 
 ### `ramdisk_resize`
 
-`function` | [headers/kernel.h:241](../../headers/kernel.h#L241)
+`function` | [headers/kernel.h:247](../../headers/kernel.h#L247)
 
 ```c
 int ramdisk_resize(RDFile *f, unsigned newsize);
@@ -1274,7 +1314,7 @@ int ramdisk_resize(RDFile *f, unsigned newsize);
 
 ### `ramdisk_delete`
 
-`function` | [headers/kernel.h:242](../../headers/kernel.h#L242)
+`function` | [headers/kernel.h:248](../../headers/kernel.h#L248)
 
 ```c
 int ramdisk_delete(RDFile *f);
@@ -1294,7 +1334,7 @@ int ramdisk_delete(RDFile *f);
 
 ### `RAMDISK_FNAME_LEN`
 
-`function` | [headers/kernel.h:244](../../headers/kernel.h#L244)
+`function` | [headers/kernel.h:250](../../headers/kernel.h#L250)
 
 ```c
 * RAMDISK_FNAME_LEN (fs_resolve guarantees it);
@@ -1312,7 +1352,7 @@ Longest kernel-side path buffer (resolve, open, spawn, cwd).
 
 **Returns:** `*`
 
-> **Inherited:** Documentation from [`RAMDISK_FNAME_LEN`](#ramdisk_fname_len) (headers/kernel.h:228).
+> **Inherited:** Documentation from [`RAMDISK_FNAME_LEN`](#ramdisk_fname_len) (headers/kernel.h:234).
 
 ---
 
@@ -1320,7 +1360,7 @@ Longest kernel-side path buffer (resolve, open, spawn, cwd).
 
 ### `ramdisk_rename`
 
-`function` | [headers/kernel.h:246](../../headers/kernel.h#L246)
+`function` | [headers/kernel.h:252](../../headers/kernel.h#L252)
 
 ```c
 int ramdisk_rename(const char *oldname, const char *newname);
@@ -1345,7 +1385,7 @@ Both names fit RAMDISK_FNAME_LEN (fs_resolve guarantees it); missing src or an e
 
 ### `ramdisk_list`
 
-`function` | [headers/kernel.h:247](../../headers/kernel.h#L247)
+`function` | [headers/kernel.h:253](../../headers/kernel.h#L253)
 
 ```c
 int ramdisk_list(RDFile **out, int max);
@@ -1366,7 +1406,7 @@ int ramdisk_list(RDFile **out, int max);
 
 ### `ramdisk_setup_from`
 
-`function` | [headers/kernel.h:248](../../headers/kernel.h#L248)
+`function` | [headers/kernel.h:254](../../headers/kernel.h#L254)
 
 ```c
 void ramdisk_setup_from(void *data, unsigned size);
@@ -1385,7 +1425,7 @@ void ramdisk_setup_from(void *data, unsigned size);
 
 ### `ramdisk_count`
 
-`function` | [headers/kernel.h:249](../../headers/kernel.h#L249)
+`function` | [headers/kernel.h:255](../../headers/kernel.h#L255)
 
 ```c
 int ramdisk_count(void);
@@ -1399,7 +1439,7 @@ int ramdisk_count(void);
 
 ### `ramdisk_file_name`
 
-`function` `const` | [headers/kernel.h:250](../../headers/kernel.h#L250)
+`function` `const` | [headers/kernel.h:256](../../headers/kernel.h#L256)
 
 ```c
 const char *ramdisk_file_name(int idx);
@@ -1419,7 +1459,7 @@ const char *ramdisk_file_name(int idx);
 
 ### `ramdisk_usage`
 
-`function` | [headers/kernel.h:252](../../headers/kernel.h#L252)
+`function` | [headers/kernel.h:258](../../headers/kernel.h#L258)
 
 ```c
 void ramdisk_usage(unsigned *used, unsigned *cap, unsigned *max);
@@ -1441,7 +1481,7 @@ Docstring: Ramdisk usage snapshot for the mem builtin.
 
 ### `fs_resolve`
 
-`function` | [headers/kernel.h:260](../../headers/kernel.h#L260)
+`function` | [headers/kernel.h:266](../../headers/kernel.h#L266)
 
 ```c
 int fs_resolve(const char *path, char *out, unsigned cap);
@@ -1465,7 +1505,7 @@ Path resolution choke point shared by the shell builtins and the zip builtins. f
 
 ### `fs_dir_exists`
 
-`function` | [headers/kernel.h:261](../../headers/kernel.h#L261)
+`function` | [headers/kernel.h:267](../../headers/kernel.h#L267)
 
 ```c
 int fs_dir_exists(const char *dir);
@@ -1485,7 +1525,7 @@ int fs_dir_exists(const char *dir);
 
 ### `fs_is_dir`
 
-`function` | [headers/kernel.h:262](../../headers/kernel.h#L262)
+`function` | [headers/kernel.h:268](../../headers/kernel.h#L268)
 
 ```c
 int fs_is_dir(const char *resolved);
@@ -1505,7 +1545,7 @@ int fs_is_dir(const char *resolved);
 
 ### `vfs_register`
 
-`function` | [headers/kernel.h:367](../../headers/kernel.h#L367)
+`function` | [headers/kernel.h:373](../../headers/kernel.h#L373)
 
 ```c
 int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver);
@@ -1527,7 +1567,7 @@ int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver);
 
 ### `vfs_unregister`
 
-`function` | [headers/kernel.h:368](../../headers/kernel.h#L368)
+`function` | [headers/kernel.h:374](../../headers/kernel.h#L374)
 
 ```c
 int vfs_unregister(const char *prefix);
@@ -1547,7 +1587,7 @@ int vfs_unregister(const char *prefix);
 
 ### `vfs_list`
 
-`function` | [headers/kernel.h:372](../../headers/kernel.h#L372)
+`function` | [headers/kernel.h:378](../../headers/kernel.h#L378)
 
 ```c
 int vfs_list(char prefixes[][VFS_PREFIX_LEN], char drivers[][VFS_DRIVER_LEN], int refs[], int cap);
@@ -1574,7 +1614,7 @@ define VFS_MAX_MOUNTS 8 define VFS_PREFIX_LEN 32 define VFS_DRIVER_LEN 16
 
 ### `vfs_mount_driver`
 
-`function` | [headers/kernel.h:374](../../headers/kernel.h#L374)
+`function` | [headers/kernel.h:380](../../headers/kernel.h#L380)
 
 ```c
 int vfs_mount_driver(const char *prefix, const char *driver);
@@ -1597,7 +1637,7 @@ int vfs_mount_driver(const char *prefix, const char *driver);
 
 ### `vfs_open`
 
-`function` | [headers/kernel.h:375](../../headers/kernel.h#L375)
+`function` | [headers/kernel.h:381](../../headers/kernel.h#L381)
 
 ```c
 int vfs_open(const char *path, int mode, vfs_file_t *f);
@@ -1619,7 +1659,7 @@ int vfs_open(const char *path, int mode, vfs_file_t *f);
 
 ### `vfs_read`
 
-`function` | [headers/kernel.h:376](../../headers/kernel.h#L376)
+`function` | [headers/kernel.h:382](../../headers/kernel.h#L382)
 
 ```c
 int vfs_read(vfs_file_t *f, void *buf, unsigned long len);
@@ -1641,7 +1681,7 @@ int vfs_read(vfs_file_t *f, void *buf, unsigned long len);
 
 ### `vfs_write`
 
-`function` | [headers/kernel.h:377](../../headers/kernel.h#L377)
+`function` | [headers/kernel.h:383](../../headers/kernel.h#L383)
 
 ```c
 int vfs_write(vfs_file_t *f, const void *buf, unsigned long len);
@@ -1663,7 +1703,7 @@ int vfs_write(vfs_file_t *f, const void *buf, unsigned long len);
 
 ### `vfs_close`
 
-`function` | [headers/kernel.h:378](../../headers/kernel.h#L378)
+`function` | [headers/kernel.h:384](../../headers/kernel.h#L384)
 
 ```c
 int vfs_close(vfs_file_t *f);
@@ -1683,7 +1723,7 @@ int vfs_close(vfs_file_t *f);
 
 ### `vfs_fstat`
 
-`function` | [headers/kernel.h:379](../../headers/kernel.h#L379)
+`function` | [headers/kernel.h:385](../../headers/kernel.h#L385)
 
 ```c
 int vfs_fstat(vfs_file_t *f, unsigned long *size_out);
@@ -1704,7 +1744,7 @@ int vfs_fstat(vfs_file_t *f, unsigned long *size_out);
 
 ### `vfs_owner`
 
-`function` | [headers/kernel.h:380](../../headers/kernel.h#L380)
+`function` | [headers/kernel.h:386](../../headers/kernel.h#L386)
 
 ```c
 int vfs_owner(vfs_file_t *f, unsigned *uid, unsigned *gid);
@@ -1726,7 +1766,7 @@ int vfs_owner(vfs_file_t *f, unsigned *uid, unsigned *gid);
 
 ### `vfs_readdir`
 
-`function` | [headers/kernel.h:381](../../headers/kernel.h#L381)
+`function` | [headers/kernel.h:387](../../headers/kernel.h#L387)
 
 ```c
 int vfs_readdir(const char *path, vfs_dirent_t *ents, int cap);
@@ -1750,7 +1790,7 @@ int vfs_readdir(const char *path, vfs_dirent_t *ents, int cap);
 
 ### `vfs_init`
 
-`function` | [headers/kernel.h:382](../../headers/kernel.h#L382)
+`function` | [headers/kernel.h:388](../../headers/kernel.h#L388)
 
 ```c
 void vfs_init(void);
@@ -1762,7 +1802,7 @@ void vfs_init(void);
 
 ### `vfs_register_builtins`
 
-`function` | [headers/kernel.h:383](../../headers/kernel.h#L383)
+`function` | [headers/kernel.h:389](../../headers/kernel.h#L389)
 
 ```c
 void vfs_register_builtins(void);
@@ -1774,7 +1814,7 @@ void vfs_register_builtins(void);
 
 ### `minifs_mkdir_p`
 
-`function` | [headers/kernel.h:384](../../headers/kernel.h#L384)
+`function` | [headers/kernel.h:390](../../headers/kernel.h#L390)
 
 ```c
 int minifs_mkdir_p(const char *resolved);
@@ -1794,7 +1834,7 @@ int minifs_mkdir_p(const char *resolved);
 
 ### `kfopen`
 
-`function` | [headers/kernel.h:449](../../headers/kernel.h#L449)
+`function` | [headers/kernel.h:465](../../headers/kernel.h#L465)
 
 ```c
 KFILE *kfopen(const char *path, const char *mode);
@@ -1815,7 +1855,7 @@ KFILE *kfopen(const char *path, const char *mode);
 
 ### `kfopen_dir`
 
-`function` | [headers/kernel.h:453](../../headers/kernel.h#L453)
+`function` | [headers/kernel.h:469](../../headers/kernel.h#L469)
 
 ```c
 KFILE *kfopen_dir(const char *resolved);
@@ -1837,7 +1877,7 @@ Directory handle for getdents64: kfopen refuses directories (EISDIR), so open(2)
 
 ### `kfile_getdents64`
 
-`function` | [headers/kernel.h:457](../../headers/kernel.h#L457)
+`function` | [headers/kernel.h:473](../../headers/kernel.h#L473)
 
 ```c
 long kfile_getdents64(KFILE *f, char *out, unsigned long cap);
@@ -1863,7 +1903,7 @@ Returns the bytes used, 0 at the end. The caller has validated out.
 
 ### `kfile_load_persistent`
 
-`function` | [headers/kernel.h:458](../../headers/kernel.h#L458)
+`function` | [headers/kernel.h:474](../../headers/kernel.h#L474)
 
 ```c
 int kfile_load_persistent(const char *path, char *buf, unsigned cap);
@@ -1885,7 +1925,7 @@ int kfile_load_persistent(const char *path, char *buf, unsigned cap);
 
 ### `kfile_save_persistent`
 
-`function` | [headers/kernel.h:459](../../headers/kernel.h#L459)
+`function` | [headers/kernel.h:475](../../headers/kernel.h#L475)
 
 ```c
 int kfile_save_persistent(const char *path, const char *tmp, const char *buf, unsigned len);
@@ -1908,7 +1948,7 @@ int kfile_save_persistent(const char *path, const char *tmp, const char *buf, un
 
 ### `kfclose`
 
-`function` | [headers/kernel.h:460](../../headers/kernel.h#L460)
+`function` | [headers/kernel.h:476](../../headers/kernel.h#L476)
 
 ```c
 int kfclose(KFILE *f);
@@ -1928,7 +1968,7 @@ int kfclose(KFILE *f);
 
 ### `today`
 
-`function` | [headers/kernel.h:465](../../headers/kernel.h#L465)
+`function` | [headers/kernel.h:481](../../headers/kernel.h#L481)
 
 ```c
 * cell is correct today (single shared ET_REL window, no miniGCC * threads);
@@ -1949,7 +1989,7 @@ int kfclose(KFILE *f);
 
 ### `fs_rename`
 
-`function` | [headers/kernel.h:494](../../headers/kernel.h#L494)
+`function` | [headers/kernel.h:510](../../headers/kernel.h#L510)
 
 ```c
 int fs_rename(const char *oldr, const char *newr);
@@ -1974,7 +2014,7 @@ Rename one file within its filesystem; see fs/kfile.c for the contract: 0 ok, -2
 
 ### `kfgetc`
 
-`function` | [headers/kernel.h:495](../../headers/kernel.h#L495)
+`function` | [headers/kernel.h:511](../../headers/kernel.h#L511)
 
 ```c
 int kfgetc(KFILE *f);
@@ -1994,7 +2034,7 @@ int kfgetc(KFILE *f);
 
 ### `kfgets`
 
-`function` | [headers/kernel.h:496](../../headers/kernel.h#L496)
+`function` | [headers/kernel.h:512](../../headers/kernel.h#L512)
 
 ```c
 char *kfgets(char *buf, int size, KFILE *f);
@@ -2016,7 +2056,7 @@ char *kfgets(char *buf, int size, KFILE *f);
 
 ### `kfungetc`
 
-`function` | [headers/kernel.h:497](../../headers/kernel.h#L497)
+`function` | [headers/kernel.h:513](../../headers/kernel.h#L513)
 
 ```c
 int kfungetc(int c, KFILE *f);
@@ -2037,7 +2077,7 @@ int kfungetc(int c, KFILE *f);
 
 ### `kfread`
 
-`function` | [headers/kernel.h:498](../../headers/kernel.h#L498)
+`function` | [headers/kernel.h:514](../../headers/kernel.h#L514)
 
 ```c
 unsigned long kfread(void *ptr, unsigned long size, unsigned long nmemb, KFILE *f);
@@ -2060,7 +2100,7 @@ unsigned long kfread(void *ptr, unsigned long size, unsigned long nmemb, KFILE *
 
 ### `kfwrite`
 
-`function` | [headers/kernel.h:499](../../headers/kernel.h#L499)
+`function` | [headers/kernel.h:515](../../headers/kernel.h#L515)
 
 ```c
 unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long nmemb, KFILE *f);
@@ -2083,7 +2123,7 @@ unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long nmemb, 
 
 ### `kfseek`
 
-`function` | [headers/kernel.h:500](../../headers/kernel.h#L500)
+`function` | [headers/kernel.h:516](../../headers/kernel.h#L516)
 
 ```c
 int kfseek(KFILE *f, long offset, int whence);
@@ -2105,7 +2145,7 @@ int kfseek(KFILE *f, long offset, int whence);
 
 ### `kftell`
 
-`function` | [headers/kernel.h:501](../../headers/kernel.h#L501)
+`function` | [headers/kernel.h:517](../../headers/kernel.h#L517)
 
 ```c
 long kftell(KFILE *f);
@@ -2125,7 +2165,7 @@ long kftell(KFILE *f);
 
 ### `kfputs`
 
-`function` | [headers/kernel.h:502](../../headers/kernel.h#L502)
+`function` | [headers/kernel.h:518](../../headers/kernel.h#L518)
 
 ```c
 int kfputs(const char *s, KFILE *f);
@@ -2146,7 +2186,7 @@ int kfputs(const char *s, KFILE *f);
 
 ### `kfputc`
 
-`function` | [headers/kernel.h:503](../../headers/kernel.h#L503)
+`function` | [headers/kernel.h:519](../../headers/kernel.h#L519)
 
 ```c
 int kfputc(int c, KFILE *f);
@@ -2167,7 +2207,7 @@ int kfputc(int c, KFILE *f);
 
 ### `kfflush`
 
-`function` | [headers/kernel.h:504](../../headers/kernel.h#L504)
+`function` | [headers/kernel.h:520](../../headers/kernel.h#L520)
 
 ```c
 int kfflush(KFILE *f);
@@ -2187,7 +2227,7 @@ int kfflush(KFILE *f);
 
 ### `krewind`
 
-`function` | [headers/kernel.h:505](../../headers/kernel.h#L505)
+`function` | [headers/kernel.h:521](../../headers/kernel.h#L521)
 
 ```c
 void krewind(KFILE *f);
@@ -2205,7 +2245,7 @@ void krewind(KFILE *f);
 
 ### `kfile_stdin`
 
-`function` | [headers/kernel.h:510](../../headers/kernel.h#L510)
+`function` | [headers/kernel.h:526](../../headers/kernel.h#L526)
 
 ```c
 KFILE *kfile_stdin(void);
@@ -2219,7 +2259,7 @@ KFILE *kfile_stdin(void);
 
 ### `kfile_stdout`
 
-`function` | [headers/kernel.h:511](../../headers/kernel.h#L511)
+`function` | [headers/kernel.h:527](../../headers/kernel.h#L527)
 
 ```c
 KFILE *kfile_stdout(void);
@@ -2233,7 +2273,7 @@ KFILE *kfile_stdout(void);
 
 ### `kfile_stderr`
 
-`function` | [headers/kernel.h:512](../../headers/kernel.h#L512)
+`function` | [headers/kernel.h:528](../../headers/kernel.h#L528)
 
 ```c
 KFILE *kfile_stderr(void);
@@ -2247,7 +2287,7 @@ KFILE *kfile_stderr(void);
 
 ### `kstrlen`
 
-`function` | [headers/kernel.h:515](../../headers/kernel.h#L515)
+`function` | [headers/kernel.h:531](../../headers/kernel.h#L531)
 
 ```c
 unsigned long kstrlen(const char *s);
@@ -2269,7 +2309,7 @@ unsigned long kstrlen(const char *s);
 
 ### `kstrcpy`
 
-`function` | [headers/kernel.h:516](../../headers/kernel.h#L516)
+`function` | [headers/kernel.h:532](../../headers/kernel.h#L532)
 
 ```c
 char *kstrcpy(char *dst, const char *src);
@@ -2290,7 +2330,7 @@ char *kstrcpy(char *dst, const char *src);
 
 ### `kstrncpy`
 
-`function` | [headers/kernel.h:517](../../headers/kernel.h#L517)
+`function` | [headers/kernel.h:533](../../headers/kernel.h#L533)
 
 ```c
 char *kstrncpy(char *dst, const char *src, unsigned long n);
@@ -2312,7 +2352,7 @@ char *kstrncpy(char *dst, const char *src, unsigned long n);
 
 ### `kstrncat`
 
-`function` | [headers/kernel.h:518](../../headers/kernel.h#L518)
+`function` | [headers/kernel.h:534](../../headers/kernel.h#L534)
 
 ```c
 char *kstrncat(char *dst, const char *src, unsigned long n);
@@ -2334,7 +2374,7 @@ char *kstrncat(char *dst, const char *src, unsigned long n);
 
 ### `kstrcmp`
 
-`function` | [headers/kernel.h:519](../../headers/kernel.h#L519)
+`function` | [headers/kernel.h:535](../../headers/kernel.h#L535)
 
 ```c
 int kstrcmp(const char *a, const char *b);
@@ -2355,7 +2395,7 @@ int kstrcmp(const char *a, const char *b);
 
 ### `kstrncmp`
 
-`function` | [headers/kernel.h:520](../../headers/kernel.h#L520)
+`function` | [headers/kernel.h:536](../../headers/kernel.h#L536)
 
 ```c
 int kstrncmp(const char *a, const char *b, unsigned long n);
@@ -2377,7 +2417,7 @@ int kstrncmp(const char *a, const char *b, unsigned long n);
 
 ### `kstrchr`
 
-`function` | [headers/kernel.h:521](../../headers/kernel.h#L521)
+`function` | [headers/kernel.h:537](../../headers/kernel.h#L537)
 
 ```c
 char *kstrchr(const char *s, int c);
@@ -2398,7 +2438,7 @@ char *kstrchr(const char *s, int c);
 
 ### `kstrstr`
 
-`function` | [headers/kernel.h:522](../../headers/kernel.h#L522)
+`function` | [headers/kernel.h:538](../../headers/kernel.h#L538)
 
 ```c
 char *kstrstr(const char *hay, const char *ndl);
@@ -2419,7 +2459,7 @@ char *kstrstr(const char *hay, const char *ndl);
 
 ### `kmemcpy`
 
-`function` | [headers/kernel.h:523](../../headers/kernel.h#L523)
+`function` | [headers/kernel.h:539](../../headers/kernel.h#L539)
 
 ```c
 void *kmemcpy(void *dst, const void *src, unsigned long n);
@@ -2441,7 +2481,7 @@ void *kmemcpy(void *dst, const void *src, unsigned long n);
 
 ### `kmemset`
 
-`function` | [headers/kernel.h:524](../../headers/kernel.h#L524)
+`function` | [headers/kernel.h:540](../../headers/kernel.h#L540)
 
 ```c
 void *kmemset(void *dst, int c, unsigned long n);
@@ -2463,7 +2503,7 @@ void *kmemset(void *dst, int c, unsigned long n);
 
 ### `kmemcmp`
 
-`function` | [headers/kernel.h:525](../../headers/kernel.h#L525)
+`function` | [headers/kernel.h:541](../../headers/kernel.h#L541)
 
 ```c
 int kmemcmp(const void *a, const void *b, unsigned long n);
@@ -2485,7 +2525,7 @@ int kmemcmp(const void *a, const void *b, unsigned long n);
 
 ### `kmemmove`
 
-`function` | [headers/kernel.h:526](../../headers/kernel.h#L526)
+`function` | [headers/kernel.h:542](../../headers/kernel.h#L542)
 
 ```c
 void *kmemmove(void *dst, const void *src, unsigned long n);
@@ -2507,7 +2547,7 @@ void *kmemmove(void *dst, const void *src, unsigned long n);
 
 ### `katol`
 
-`function` | [headers/kernel.h:527](../../headers/kernel.h#L527)
+`function` | [headers/kernel.h:543](../../headers/kernel.h#L543)
 
 ```c
 long katol(const char *s);
@@ -2527,7 +2567,7 @@ long katol(const char *s);
 
 ### `kprintf`
 
-`function` | [headers/kernel.h:530](../../headers/kernel.h#L530)
+`function` | [headers/kernel.h:546](../../headers/kernel.h#L546)
 
 ```c
 int kprintf(const char *fmt, ...);
@@ -2550,7 +2590,7 @@ int kprintf(const char *fmt, ...);
 
 ### `kfprintf`
 
-`function` | [headers/kernel.h:531](../../headers/kernel.h#L531)
+`function` | [headers/kernel.h:547](../../headers/kernel.h#L547)
 
 ```c
 int kfprintf(KFILE *f, const char *fmt, ...);
@@ -2572,7 +2612,7 @@ int kfprintf(KFILE *f, const char *fmt, ...);
 
 ### `ksprintf`
 
-`function` | [headers/kernel.h:532](../../headers/kernel.h#L532)
+`function` | [headers/kernel.h:548](../../headers/kernel.h#L548)
 
 ```c
 int ksprintf(char *buf, const char *fmt, ...);
@@ -2594,7 +2634,7 @@ int ksprintf(char *buf, const char *fmt, ...);
 
 ### `ksnprintf`
 
-`function` | [headers/kernel.h:533](../../headers/kernel.h#L533)
+`function` | [headers/kernel.h:549](../../headers/kernel.h#L549)
 
 ```c
 int ksnprintf(char *buf, unsigned long size, const char *fmt, ...);
@@ -2617,7 +2657,7 @@ int ksnprintf(char *buf, unsigned long size, const char *fmt, ...);
 
 ### `klog`
 
-`function` | [headers/kernel.h:548](../../headers/kernel.h#L548)
+`function` | [headers/kernel.h:564](../../headers/kernel.h#L564)
 
 ```c
 void klog(log_level_t level, log_subsystem_t subsys, const char *fmt, ...);
@@ -2638,7 +2678,7 @@ void klog(log_level_t level, log_subsystem_t subsys, const char *fmt, ...);
 
 ### `klog_hexdump`
 
-`function` | [headers/kernel.h:550](../../headers/kernel.h#L550)
+`function` | [headers/kernel.h:566](../../headers/kernel.h#L566)
 
 ```c
 void klog_hexdump(log_level_t level, log_subsystem_t subsys, const void *data, unsigned long len, const char *label);
@@ -2660,7 +2700,7 @@ void klog_hexdump(log_level_t level, log_subsystem_t subsys, const void *data, u
 
 ### `klog_set_level`
 
-`function` | [headers/kernel.h:552](../../headers/kernel.h#L552)
+`function` | [headers/kernel.h:568](../../headers/kernel.h#L568)
 
 ```c
 void klog_set_level(log_level_t level);
@@ -2678,7 +2718,7 @@ void klog_set_level(log_level_t level);
 
 ### `klog_set_subsys_level`
 
-`function` | [headers/kernel.h:553](../../headers/kernel.h#L553)
+`function` | [headers/kernel.h:569](../../headers/kernel.h#L569)
 
 ```c
 void klog_set_subsys_level(log_subsystem_t subsys, log_level_t level);
@@ -2697,7 +2737,7 @@ void klog_set_subsys_level(log_subsystem_t subsys, log_level_t level);
 
 ### `klog_disable`
 
-`function` | [headers/kernel.h:554](../../headers/kernel.h#L554)
+`function` | [headers/kernel.h:570](../../headers/kernel.h#L570)
 
 ```c
 void klog_disable(void);
@@ -2709,7 +2749,7 @@ void klog_disable(void);
 
 ### `klog_enable`
 
-`function` | [headers/kernel.h:555](../../headers/kernel.h#L555)
+`function` | [headers/kernel.h:571](../../headers/kernel.h#L571)
 
 ```c
 void klog_enable(void);
@@ -2721,7 +2761,7 @@ void klog_enable(void);
 
 ### `shell_init`
 
-`function` | [headers/kernel.h:558](../../headers/kernel.h#L558)
+`function` | [headers/kernel.h:574](../../headers/kernel.h#L574)
 
 ```c
 void shell_init(void);
@@ -2735,7 +2775,7 @@ void shell_init(void);
 
 ### `shell_run`
 
-`function` | [headers/kernel.h:559](../../headers/kernel.h#L559)
+`function` | [headers/kernel.h:575](../../headers/kernel.h#L575)
 
 ```c
 void shell_run(void);
@@ -2747,7 +2787,7 @@ void shell_run(void);
 
 ### `console_getc`
 
-`function` | [headers/kernel.h:560](../../headers/kernel.h#L560)
+`function` | [headers/kernel.h:576](../../headers/kernel.h#L576)
 
 ```c
 int console_getc(void);
@@ -2761,7 +2801,7 @@ int console_getc(void);
 
 ### `console_tty_read`
 
-`function` | [headers/kernel.h:561](../../headers/kernel.h#L561)
+`function` | [headers/kernel.h:577](../../headers/kernel.h#L577)
 
 ```c
 long console_tty_read(char *buf, unsigned cnt);
@@ -2782,7 +2822,7 @@ long console_tty_read(char *buf, unsigned cnt);
 
 ### `console_peek`
 
-`function` | [headers/kernel.h:562](../../headers/kernel.h#L562)
+`function` | [headers/kernel.h:578](../../headers/kernel.h#L578)
 
 ```c
 int console_peek(void);
@@ -2796,11 +2836,25 @@ Docstring: Next buffered byte without consuming it, or -1.
 
 ---
 
+<a id="console_input_pending"></a>
+
+### `console_input_pending`
+
+`function` | [headers/kernel.h:579](../../headers/kernel.h#L579)
+
+```c
+int console_input_pending(void);
+```
+
+**Returns:** `int`
+
+---
+
 <a id="redirect_suspend"></a>
 
 ### `redirect_suspend`
 
-`function` | [headers/kernel.h:563](../../headers/kernel.h#L563)
+`function` | [headers/kernel.h:580](../../headers/kernel.h#L580)
 
 ```c
 int redirect_suspend(void);
@@ -2814,7 +2868,7 @@ int redirect_suspend(void);
 
 ### `redirect_resume`
 
-`function` | [headers/kernel.h:564](../../headers/kernel.h#L564)
+`function` | [headers/kernel.h:581](../../headers/kernel.h#L581)
 
 ```c
 void redirect_resume(int was);
@@ -2832,7 +2886,7 @@ void redirect_resume(int was);
 
 ### `redirect_begin`
 
-`function` | [headers/kernel.h:565](../../headers/kernel.h#L565)
+`function` | [headers/kernel.h:582](../../headers/kernel.h#L582)
 
 ```c
 int redirect_begin(void);
@@ -2846,7 +2900,7 @@ int redirect_begin(void);
 
 ### `redirect_commit`
 
-`function` | [headers/kernel.h:566](../../headers/kernel.h#L566)
+`function` | [headers/kernel.h:583](../../headers/kernel.h#L583)
 
 ```c
 int redirect_commit(const char *path, int append_mode);
@@ -2867,7 +2921,7 @@ int redirect_commit(const char *path, int append_mode);
 
 ### `redirect_take`
 
-`function` | [headers/kernel.h:567](../../headers/kernel.h#L567)
+`function` | [headers/kernel.h:584](../../headers/kernel.h#L584)
 
 ```c
 char *redirect_take(unsigned long *len_out);
@@ -2887,7 +2941,7 @@ char *redirect_take(unsigned long *len_out);
 
 ### `redirect_pending`
 
-`function` | [headers/kernel.h:568](../../headers/kernel.h#L568)
+`function` | [headers/kernel.h:585](../../headers/kernel.h#L585)
 
 ```c
 unsigned long redirect_pending(void);
@@ -2901,7 +2955,7 @@ unsigned long redirect_pending(void);
 
 ### `redirect_take_into`
 
-`function` | [headers/kernel.h:569](../../headers/kernel.h#L569)
+`function` | [headers/kernel.h:586](../../headers/kernel.h#L586)
 
 ```c
 unsigned long redirect_take_into(char *dst, unsigned long cap, unsigned long *len_out);
@@ -2923,7 +2977,7 @@ unsigned long redirect_take_into(char *dst, unsigned long cap, unsigned long *le
 
 ### `redirect_discard`
 
-`function` | [headers/kernel.h:571](../../headers/kernel.h#L571)
+`function` | [headers/kernel.h:588](../../headers/kernel.h#L588)
 
 ```c
 void redirect_discard(void);
@@ -2935,7 +2989,7 @@ void redirect_discard(void);
 
 ### `redirect_active`
 
-`function` | [headers/kernel.h:572](../../headers/kernel.h#L572)
+`function` | [headers/kernel.h:589](../../headers/kernel.h#L589)
 
 ```c
 int redirect_active(void);
@@ -2949,7 +3003,7 @@ int redirect_active(void);
 
 ### `console_stdin_push`
 
-`function` | [headers/kernel.h:573](../../headers/kernel.h#L573)
+`function` | [headers/kernel.h:590](../../headers/kernel.h#L590)
 
 ```c
 int console_stdin_push(const char *data, unsigned long len);
@@ -2976,7 +3030,7 @@ The shell pipeline runner owns this: stage N+1 reads stage N's captured output a
 
 ### `console_stdin_clear`
 
-`function` | [headers/kernel.h:574](../../headers/kernel.h#L574)
+`function` | [headers/kernel.h:591](../../headers/kernel.h#L591)
 
 ```c
 void console_stdin_clear(void);
@@ -2988,7 +3042,7 @@ void console_stdin_clear(void);
 
 ### `console_stdin_active`
 
-`function` | [headers/kernel.h:575](../../headers/kernel.h#L575)
+`function` | [headers/kernel.h:592](../../headers/kernel.h#L592)
 
 ```c
 int console_stdin_active(void);
@@ -3002,7 +3056,7 @@ int console_stdin_active(void);
 
 ### `panic_screen`
 
-`function` | [headers/kernel.h:578](../../headers/kernel.h#L578)
+`function` | [headers/kernel.h:595](../../headers/kernel.h#L595)
 
 ```c
 void panic_screen(unsigned long vector, unsigned long err, unsigned long rip, unsigned long rsp, unsigned long rbp, int halt);
@@ -3027,7 +3081,7 @@ void panic_screen(unsigned long vector, unsigned long err, unsigned long rip, un
 
 ### `clip_set`
 
-`function` | [headers/kernel.h:582](../../headers/kernel.h#L582)
+`function` | [headers/kernel.h:599](../../headers/kernel.h#L599)
 
 ```c
 int clip_set(const char *data, unsigned long len);
@@ -3050,7 +3104,7 @@ int clip_set(const char *data, unsigned long len);
 
 ### `clip_get`
 
-`function` | [headers/kernel.h:583](../../headers/kernel.h#L583)
+`function` | [headers/kernel.h:600](../../headers/kernel.h#L600)
 
 ```c
 int clip_get(char *out, unsigned long cap);
@@ -3073,7 +3127,7 @@ int clip_get(char *out, unsigned long cap);
 
 ### `clip_clear`
 
-`function` | [headers/kernel.h:584](../../headers/kernel.h#L584)
+`function` | [headers/kernel.h:601](../../headers/kernel.h#L601)
 
 ```c
 void clip_clear(void);
@@ -3085,7 +3139,7 @@ void clip_clear(void);
 
 ### `clip_len_get`
 
-`function` | [headers/kernel.h:585](../../headers/kernel.h#L585)
+`function` | [headers/kernel.h:602](../../headers/kernel.h#L602)
 
 ```c
 int clip_len_get(void);
@@ -3099,7 +3153,7 @@ int clip_len_get(void);
 
 ### `shell_take_redirect`
 
-`function` | [headers/kernel.h:586](../../headers/kernel.h#L586)
+`function` | [headers/kernel.h:603](../../headers/kernel.h#L603)
 
 ```c
 int shell_take_redirect(int *argc, char **argv, char **path, int *append_mode);
@@ -3122,7 +3176,7 @@ int shell_take_redirect(int *argc, char **argv, char **path, int *append_mode);
 
 ### `shell_run_any`
 
-`function` | [headers/kernel.h:587](../../headers/kernel.h#L587)
+`function` | [headers/kernel.h:604](../../headers/kernel.h#L604)
 
 ```c
 int shell_run_any(const char *name, int argc, char **argv);
@@ -3144,7 +3198,7 @@ int shell_run_any(const char *name, int argc, char **argv);
 
 ### `shell_read_elf_bytes`
 
-`function` | [headers/kernel.h:588](../../headers/kernel.h#L588)
+`function` | [headers/kernel.h:605](../../headers/kernel.h#L605)
 
 ```c
 int shell_read_elf_bytes(const char *name, unsigned char **out, unsigned *out_size);
@@ -3166,7 +3220,7 @@ int shell_read_elf_bytes(const char *name, unsigned char **out, unsigned *out_si
 
 ### `shell_exec_builtin`
 
-`function` | [headers/kernel.h:589](../../headers/kernel.h#L589)
+`function` | [headers/kernel.h:606](../../headers/kernel.h#L606)
 
 ```c
 void shell_exec_builtin(int argc, char **argv);
@@ -3185,7 +3239,7 @@ void shell_exec_builtin(int argc, char **argv);
 
 ### `shell_report_exit`
 
-`function` | [headers/kernel.h:590](../../headers/kernel.h#L590)
+`function` | [headers/kernel.h:607](../../headers/kernel.h#L607)
 
 ```c
 void shell_report_exit(int code);
@@ -3203,7 +3257,7 @@ void shell_report_exit(int code);
 
 ### `shell_report_crash`
 
-`function` | [headers/kernel.h:591](../../headers/kernel.h#L591)
+`function` | [headers/kernel.h:608](../../headers/kernel.h#L608)
 
 ```c
 void shell_report_crash(const char *name);
@@ -3221,7 +3275,7 @@ void shell_report_crash(const char *name);
 
 ### `shell_report`
 
-`function` | [headers/kernel.h:592](../../headers/kernel.h#L592)
+`function` | [headers/kernel.h:609](../../headers/kernel.h#L609)
 
 ```c
 void shell_report(const char *what, const char *detail);
@@ -3240,7 +3294,7 @@ void shell_report(const char *what, const char *detail);
 
 ### `kprog_slot`
 
-`function` | [headers/kernel.h:617](../../headers/kernel.h#L617)
+`function` | [headers/kernel.h:634](../../headers/kernel.h#L634)
 
 ```c
 KProg *kprog_slot(const char *name);
@@ -3260,7 +3314,7 @@ KProg *kprog_slot(const char *name);
 
 ### `kprog_lookup`
 
-`function` | [headers/kernel.h:618](../../headers/kernel.h#L618)
+`function` | [headers/kernel.h:635](../../headers/kernel.h#L635)
 
 ```c
 KProg *kprog_lookup(const char *name);
@@ -3280,7 +3334,7 @@ KProg *kprog_lookup(const char *name);
 
 ### `ksym_resolve`
 
-`function` | [headers/kernel.h:619](../../headers/kernel.h#L619)
+`function` | [headers/kernel.h:636](../../headers/kernel.h#L636)
 
 ```c
 void *ksym_resolve(const char *name);
@@ -3300,7 +3354,7 @@ void *ksym_resolve(const char *name);
 
 ### `k_spawn`
 
-`function` | [headers/kernel.h:620](../../headers/kernel.h#L620)
+`function` | [headers/kernel.h:637](../../headers/kernel.h#L637)
 
 ```c
 int k_spawn(const char *name, int argc, char **argv);
@@ -3322,7 +3376,7 @@ int k_spawn(const char *name, int argc, char **argv);
 
 ### `k_register_program`
 
-`function` | [headers/kernel.h:621](../../headers/kernel.h#L621)
+`function` | [headers/kernel.h:638](../../headers/kernel.h#L638)
 
 ```c
 void k_register_program(const char *name, prog_entry_t entry);
@@ -3341,7 +3395,7 @@ void k_register_program(const char *name, prog_entry_t entry);
 
 ### `k_register_process`
 
-`function` | [headers/kernel.h:622](../../headers/kernel.h#L622)
+`function` | [headers/kernel.h:639](../../headers/kernel.h#L639)
 
 ```c
 void k_register_process(const char *name, void *proc_entry);
@@ -3360,7 +3414,7 @@ void k_register_process(const char *name, void *proc_entry);
 
 ### `k_register_symbol`
 
-`function` | [headers/kernel.h:623](../../headers/kernel.h#L623)
+`function` | [headers/kernel.h:640](../../headers/kernel.h#L640)
 
 ```c
 void k_register_symbol(const char *name, void *addr);
@@ -3379,7 +3433,7 @@ void k_register_symbol(const char *name, void *addr);
 
 ### `register_libc_symbols`
 
-`function` | [headers/kernel.h:627](../../headers/kernel.h#L627)
+`function` | [headers/kernel.h:644](../../headers/kernel.h#L644)
 
 ```c
 void register_libc_symbols(void);
@@ -3395,7 +3449,7 @@ Called once from kmain; the table itself lives in kernel/symtab.c.
 
 ### `k_exec_user`
 
-`function` | [headers/kernel.h:630](../../headers/kernel.h#L630)
+`function` | [headers/kernel.h:647](../../headers/kernel.h#L647)
 
 ```c
 int k_exec_user(void *entry, int argc, char **argv);
@@ -3419,7 +3473,7 @@ int k_exec_user(void *entry, int argc, char **argv);
 
 ### `k_run_rel`
 
-`function` | [headers/kernel.h:631](../../headers/kernel.h#L631)
+`function` | [headers/kernel.h:648](../../headers/kernel.h#L648)
 
 ```c
 int k_run_rel(prog_entry_t entry, int argc, char **argv);
@@ -3441,7 +3495,7 @@ int k_run_rel(prog_entry_t entry, int argc, char **argv);
 
 ### `kexit`
 
-`function` | [headers/kernel.h:632](../../headers/kernel.h#L632)
+`function` | [headers/kernel.h:649](../../headers/kernel.h#L649)
 
 ```c
 void kexit(int code);
@@ -3459,7 +3513,7 @@ void kexit(int code);
 
 ### `k_run_on_stack`
 
-`function` | [headers/kernel.h:635](../../headers/kernel.h#L635)
+`function` | [headers/kernel.h:652](../../headers/kernel.h#L652)
 
 ```c
 int k_run_on_stack(void *stack_top, prog_entry_t entry, int argc, char **argv);
@@ -3486,7 +3540,7 @@ See the asm contract there.
 
 ### `ksetjmp`
 
-`function` | [headers/kernel.h:640](../../headers/kernel.h#L640)
+`function` | [headers/kernel.h:657](../../headers/kernel.h#L657)
 
 ```c
 int ksetjmp(void *buf) __attribute__((returns_twice));
@@ -3508,7 +3562,7 @@ int ksetjmp(void *buf) __attribute__((returns_twice));
 
 ### `klongjmp`
 
-`function` | [headers/kernel.h:641](../../headers/kernel.h#L641)
+`function` | [headers/kernel.h:658](../../headers/kernel.h#L658)
 
 ```c
 void klongjmp(void *buf, int val) __attribute__((noreturn));
@@ -3529,7 +3583,7 @@ void klongjmp(void *buf, int val) __attribute__((noreturn));
 
 ### `setup_user_stack`
 
-`function` | [headers/kernel.h:644](../../headers/kernel.h#L644)
+`function` | [headers/kernel.h:661](../../headers/kernel.h#L661)
 
 ```c
 unsigned long *setup_user_stack(char *sbase, unsigned long ssize, int argc, char **argv);
@@ -3552,7 +3606,7 @@ unsigned long *setup_user_stack(char *sbase, unsigned long ssize, int argc, char
 
 ### `vga_mode_set`
 
-`function` | [headers/kernel.h:646](../../headers/kernel.h#L646)
+`function` | [headers/kernel.h:663](../../headers/kernel.h#L663)
 
 ```c
 void vga_mode_set(int on);
@@ -3570,7 +3624,7 @@ void vga_mode_set(int on);
 
 ### `vga_mode_is_active`
 
-`function` | [headers/kernel.h:647](../../headers/kernel.h#L647)
+`function` | [headers/kernel.h:664](../../headers/kernel.h#L664)
 
 ```c
 int vga_mode_is_active(void);
@@ -3584,7 +3638,7 @@ int vga_mode_is_active(void);
 
 ### `vga_gfx_ran_set`
 
-`function` | [headers/kernel.h:648](../../headers/kernel.h#L648)
+`function` | [headers/kernel.h:665](../../headers/kernel.h#L665)
 
 ```c
 void vga_gfx_ran_set(int on);
@@ -3602,7 +3656,7 @@ void vga_gfx_ran_set(int on);
 
 ### `desktop_launch`
 
-`function` | [headers/kernel.h:651](../../headers/kernel.h#L651)
+`function` | [headers/kernel.h:668](../../headers/kernel.h#L668)
 
 ```c
 void desktop_launch(const char *cmd);
@@ -3624,7 +3678,7 @@ void desktop_launch(const char *cmd);
 
 ### `shell_queue_launch`
 
-`function` | [headers/kernel.h:652](../../headers/kernel.h#L652)
+`function` | [headers/kernel.h:669](../../headers/kernel.h#L669)
 
 ```c
 void shell_queue_launch(const char *cmd);
@@ -3642,7 +3696,7 @@ void shell_queue_launch(const char *cmd);
 
 ### `vga_fb_focus_next`
 
-`function` | [headers/kernel.h:655](../../headers/kernel.h#L655)
+`function` | [headers/kernel.h:672](../../headers/kernel.h#L672)
 
 ```c
 void vga_fb_focus_next(void);
@@ -3656,7 +3710,7 @@ void vga_fb_focus_next(void);
 
 ### `vga_fb_focus_id`
 
-`function` | [headers/kernel.h:656](../../headers/kernel.h#L656)
+`function` | [headers/kernel.h:673](../../headers/kernel.h#L673)
 
 ```c
 int vga_fb_focus_id(int id);
@@ -3676,7 +3730,7 @@ int vga_fb_focus_id(int id);
 
 ### `vga_fb_focus_get`
 
-`function` | [headers/kernel.h:657](../../headers/kernel.h#L657)
+`function` | [headers/kernel.h:674](../../headers/kernel.h#L674)
 
 ```c
 int vga_fb_focus_get(void);
@@ -3690,7 +3744,7 @@ int vga_fb_focus_get(void);
 
 ### `vga_fb_nterms_get`
 
-`function` | [headers/kernel.h:658](../../headers/kernel.h#L658)
+`function` | [headers/kernel.h:675](../../headers/kernel.h#L675)
 
 ```c
 int vga_fb_nterms_get(void);
@@ -3704,7 +3758,7 @@ int vga_fb_nterms_get(void);
 
 ### `vga_fb_term_split`
 
-`function` | [headers/kernel.h:659](../../headers/kernel.h#L659)
+`function` | [headers/kernel.h:676](../../headers/kernel.h#L676)
 
 ```c
 int vga_fb_term_split(void);
@@ -3718,7 +3772,7 @@ int vga_fb_term_split(void);
 
 ### `vga_fb_term_close_focused`
 
-`function` | [headers/kernel.h:660](../../headers/kernel.h#L660)
+`function` | [headers/kernel.h:677](../../headers/kernel.h#L677)
 
 ```c
 int vga_fb_term_close_focused(void);
@@ -3732,7 +3786,7 @@ int vga_fb_term_close_focused(void);
 
 ### `vga_fb_tile_all`
 
-`function` | [headers/kernel.h:661](../../headers/kernel.h#L661)
+`function` | [headers/kernel.h:678](../../headers/kernel.h#L678)
 
 ```c
 void vga_fb_tile_all(void);
@@ -3744,7 +3798,7 @@ void vga_fb_tile_all(void);
 
 ### `vga_fb_list_windows`
 
-`function` | [headers/kernel.h:662](../../headers/kernel.h#L662)
+`function` | [headers/kernel.h:679](../../headers/kernel.h#L679)
 
 ```c
 void vga_fb_list_windows(void);
@@ -3756,7 +3810,7 @@ void vga_fb_list_windows(void);
 
 ### `vga_fb_park_line`
 
-`function` | [headers/kernel.h:663](../../headers/kernel.h#L663)
+`function` | [headers/kernel.h:680](../../headers/kernel.h#L680)
 
 ```c
 void vga_fb_park_line(const char *b, int p);
@@ -3775,7 +3829,7 @@ void vga_fb_park_line(const char *b, int p);
 
 ### `vga_fb_unpark_line`
 
-`function` | [headers/kernel.h:664](../../headers/kernel.h#L664)
+`function` | [headers/kernel.h:681](../../headers/kernel.h#L681)
 
 ```c
 int vga_fb_unpark_line(char *b, int *p);
@@ -3796,7 +3850,7 @@ int vga_fb_unpark_line(char *b, int *p);
 
 ### `vga_fb_set_gfx_program`
 
-`function` | [headers/kernel.h:665](../../headers/kernel.h#L665)
+`function` | [headers/kernel.h:682](../../headers/kernel.h#L682)
 
 ```c
 void vga_fb_set_gfx_program(const char *name);
@@ -3814,7 +3868,7 @@ void vga_fb_set_gfx_program(const char *name);
 
 ### `vga_fb_act_empty`
 
-`function` | [headers/kernel.h:666](../../headers/kernel.h#L666)
+`function` | [headers/kernel.h:683](../../headers/kernel.h#L683)
 
 ```c
 int vga_fb_act_empty(void);
@@ -3828,7 +3882,7 @@ int vga_fb_act_empty(void);
 
 ### `vga_fb_prompt_live`
 
-`function` | [headers/kernel.h:667](../../headers/kernel.h#L667)
+`function` | [headers/kernel.h:684](../../headers/kernel.h#L684)
 
 ```c
 int vga_fb_prompt_live(void);
@@ -3842,7 +3896,7 @@ int vga_fb_prompt_live(void);
 
 ### `vga_fb_note_prompt`
 
-`function` | [headers/kernel.h:668](../../headers/kernel.h#L668)
+`function` | [headers/kernel.h:685](../../headers/kernel.h#L685)
 
 ```c
 void vga_fb_note_prompt(void);
@@ -3854,7 +3908,7 @@ void vga_fb_note_prompt(void);
 
 ### `vga_fb_clear_prompt`
 
-`function` | [headers/kernel.h:669](../../headers/kernel.h#L669)
+`function` | [headers/kernel.h:686](../../headers/kernel.h#L686)
 
 ```c
 void vga_fb_clear_prompt(void);
@@ -3866,7 +3920,7 @@ void vga_fb_clear_prompt(void);
 
 ### `vga_fb_prompted`
 
-`function` | [headers/kernel.h:670](../../headers/kernel.h#L670)
+`function` | [headers/kernel.h:687](../../headers/kernel.h#L687)
 
 ```c
 int vga_fb_prompted(void);
@@ -3880,7 +3934,7 @@ int vga_fb_prompted(void);
 
 ### `shell_readline_active`
 
-`function` | [headers/kernel.h:674](../../headers/kernel.h#L674)
+`function` | [headers/kernel.h:691](../../headers/kernel.h#L691)
 
 ```c
 int shell_readline_active(void);
@@ -3898,7 +3952,7 @@ Implemented in shell.c, called from vga_fb.c.
 
 ### `shell_focus_park`
 
-`function` | [headers/kernel.h:675](../../headers/kernel.h#L675)
+`function` | [headers/kernel.h:692](../../headers/kernel.h#L692)
 
 ```c
 void shell_focus_park(void);
@@ -3910,7 +3964,7 @@ void shell_focus_park(void);
 
 ### `shell_focus_restore`
 
-`function` | [headers/kernel.h:676](../../headers/kernel.h#L676)
+`function` | [headers/kernel.h:693](../../headers/kernel.h#L693)
 
 ```c
 void shell_focus_restore(void);
@@ -3922,7 +3976,7 @@ void shell_focus_restore(void);
 
 ### `user_range_ok`
 
-`function` | [headers/kernel.h:681](../../headers/kernel.h#L681)
+`function` | [headers/kernel.h:698](../../headers/kernel.h#L698)
 
 ```c
 int user_range_ok(unsigned long p, unsigned long len);
@@ -3945,7 +3999,7 @@ int user_range_ok(unsigned long p, unsigned long len);
 
 ### `user_str_ok`
 
-`function` | [headers/kernel.h:682](../../headers/kernel.h#L682)
+`function` | [headers/kernel.h:699](../../headers/kernel.h#L699)
 
 ```c
 int user_str_ok(unsigned long p, unsigned long maxlen);
@@ -3966,7 +4020,7 @@ int user_str_ok(unsigned long p, unsigned long maxlen);
 
 ### `mm_setup_protections`
 
-`function` | [headers/kernel.h:685](../../headers/kernel.h#L685)
+`function` | [headers/kernel.h:702](../../headers/kernel.h#L702)
 
 ```c
 void mm_setup_protections(void);
@@ -3980,7 +4034,7 @@ void mm_setup_protections(void);
 
 ### `pt_page_alloc`
 
-`function` | [headers/kernel.h:686](../../headers/kernel.h#L686)
+`function` | [headers/kernel.h:703](../../headers/kernel.h#L703)
 
 ```c
 void *pt_page_alloc(void);
@@ -3994,7 +4048,7 @@ void *pt_page_alloc(void);
 
 ### `pt_page_free`
 
-`function` | [headers/kernel.h:687](../../headers/kernel.h#L687)
+`function` | [headers/kernel.h:704](../../headers/kernel.h#L704)
 
 ```c
 void pt_page_free(void *ptr);
@@ -4012,7 +4066,7 @@ void pt_page_free(void *ptr);
 
 ### `mm_user_pte_update`
 
-`function` | [headers/kernel.h:688](../../headers/kernel.h#L688)
+`function` | [headers/kernel.h:705](../../headers/kernel.h#L705)
 
 ```c
 void mm_user_pte_update(unsigned long vaddr, int exec, unsigned long cr3);
@@ -4032,7 +4086,7 @@ void mm_user_pte_update(unsigned long vaddr, int exec, unsigned long cr3);
 
 ### `mm_user_set_exec`
 
-`function` | [headers/kernel.h:689](../../headers/kernel.h#L689)
+`function` | [headers/kernel.h:706](../../headers/kernel.h#L706)
 
 ```c
 void mm_user_set_exec(unsigned long start, unsigned long end, unsigned long cr3);
@@ -4052,7 +4106,7 @@ void mm_user_set_exec(unsigned long start, unsigned long end, unsigned long cr3)
 
 ### `swap_out`
 
-`function` | [headers/kernel.h:692](../../headers/kernel.h#L692)
+`function` | [headers/kernel.h:709](../../headers/kernel.h#L709)
 
 ```c
 int swap_out(unsigned long window_sz);
@@ -4074,7 +4128,7 @@ int swap_out(unsigned long window_sz);
 
 ### `swap_in`
 
-`function` | [headers/kernel.h:693](../../headers/kernel.h#L693)
+`function` | [headers/kernel.h:710](../../headers/kernel.h#L710)
 
 ```c
 int swap_in(void);
@@ -4088,7 +4142,7 @@ int swap_in(void);
 
 ### `elf_load`
 
-`function` | [headers/kernel.h:739](../../headers/kernel.h#L739)
+`function` | [headers/kernel.h:756](../../headers/kernel.h#L756)
 
 ```c
 void *elf_load(void *data, unsigned size, void **base_out);
@@ -4110,7 +4164,7 @@ void *elf_load(void *data, unsigned size, void **base_out);
 
 ### `load_exec_elf`
 
-`function` | [headers/kernel.h:740](../../headers/kernel.h#L740)
+`function` | [headers/kernel.h:757](../../headers/kernel.h#L757)
 
 ```c
 void *load_exec_elf(void *data, unsigned size);
@@ -4133,7 +4187,7 @@ ET_REL relocatable .o
 
 ### `elf_wants_process`
 
-`function` | [headers/kernel.h:741](../../headers/kernel.h#L741)
+`function` | [headers/kernel.h:758](../../headers/kernel.h#L758)
 
 ```c
 int elf_wants_process(const void *data, unsigned size);
@@ -4152,17 +4206,57 @@ ET_EXEC / ET_DYN
 
 ---
 
+<a id="exec_initial_brk"></a>
+
+### `exec_initial_brk`
+
+`function` | [headers/kernel.h:759](../../headers/kernel.h#L759)
+
+```c
+unsigned long exec_initial_brk(unsigned long end);
+```
+
+process note
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `end` | `unsigned long` |  |  |
+
+**Returns:** `unsigned long`
+
+---
+
+<a id="elf_static_end"></a>
+
+### `elf_static_end`
+
+`function` | [headers/kernel.h:760](../../headers/kernel.h#L760)
+
+```c
+unsigned long elf_static_end(const void *data);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `data` | `void *` |  |  |
+
+**Returns:** `unsigned long`
+
+---
+
 <a id="load_exec_elf_into"></a>
 
 ### `load_exec_elf_into`
 
-`function` | [headers/kernel.h:742](../../headers/kernel.h#L742)
+`function` | [headers/kernel.h:761](../../headers/kernel.h#L761)
 
 ```c
 void *load_exec_elf_into(void *data, unsigned size, unsigned long cr3, unsigned long *brk_out, unsigned long *base_out);
 ```
-
-process note
 
 **Parameters**
 
@@ -4182,7 +4276,7 @@ process note
 
 ### `ldso_bind_into`
 
-`function` | [headers/kernel.h:751](../../headers/kernel.h#L751)
+`function` | [headers/kernel.h:770](../../headers/kernel.h#L770)
 
 ```c
 int ldso_bind_into(void *data, unsigned size, unsigned long base, unsigned long cr3, vma_ctx_t *vma);
@@ -4208,7 +4302,7 @@ Minimal dynamic linker (T8 ld.so, kernel/loader.c). bind_into maps the DT_NEEDED
 
 ### `ldso_pseudo_stat`
 
-`function` | [headers/kernel.h:753](../../headers/kernel.h#L753)
+`function` | [headers/kernel.h:772](../../headers/kernel.h#L772)
 
 ```c
 int ldso_pseudo_stat(int ino, unsigned long *size_out);
@@ -4229,7 +4323,7 @@ int ldso_pseudo_stat(int ino, unsigned long *size_out);
 
 ### `ldso_pseudo_read`
 
-`function` | [headers/kernel.h:754](../../headers/kernel.h#L754)
+`function` | [headers/kernel.h:773](../../headers/kernel.h#L773)
 
 ```c
 int ldso_pseudo_read(int ino, void *dst, unsigned long off, unsigned len);
@@ -4252,7 +4346,7 @@ int ldso_pseudo_read(int ino, void *dst, unsigned long off, unsigned len);
 
 ### `pt_clone_user_empty`
 
-`function` | [headers/kernel.h:755](../../headers/kernel.h#L755)
+`function` | [headers/kernel.h:774](../../headers/kernel.h#L774)
 
 ```c
 unsigned long pt_clone_user_empty(void);
@@ -4266,7 +4360,7 @@ unsigned long pt_clone_user_empty(void);
 
 ### `mm_user_ensure_page`
 
-`function` | [headers/kernel.h:756](../../headers/kernel.h#L756)
+`function` | [headers/kernel.h:775](../../headers/kernel.h#L775)
 
 ```c
 int mm_user_ensure_page(unsigned long cr3, unsigned long va);
@@ -4287,7 +4381,7 @@ int mm_user_ensure_page(unsigned long cr3, unsigned long va);
 
 ### `mm_user_map_page`
 
-`function` | [headers/kernel.h:757](../../headers/kernel.h#L757)
+`function` | [headers/kernel.h:776](../../headers/kernel.h#L776)
 
 ```c
 int mm_user_map_page(unsigned long cr3, unsigned long va, unsigned long phys, int write, int exec);
@@ -4313,7 +4407,7 @@ int mm_user_map_page(unsigned long cr3, unsigned long va, unsigned long phys, in
 
 ### `mm_file_fault`
 
-`function` | [headers/kernel.h:759](../../headers/kernel.h#L759)
+`function` | [headers/kernel.h:778](../../headers/kernel.h#L778)
 
 ```c
 int mm_file_fault(unsigned long cr3, unsigned long va);
@@ -4336,7 +4430,7 @@ int mm_file_fault(unsigned long cr3, unsigned long va);
 
 ### `mm_file_break`
 
-`function` | [headers/kernel.h:760](../../headers/kernel.h#L760)
+`function` | [headers/kernel.h:779](../../headers/kernel.h#L779)
 
 ```c
 int mm_file_break(unsigned long cr3, unsigned long va);
@@ -4357,7 +4451,7 @@ int mm_file_break(unsigned long cr3, unsigned long va);
 
 ### `mm_file_page_phys`
 
-`function` | [headers/kernel.h:761](../../headers/kernel.h#L761)
+`function` | [headers/kernel.h:780](../../headers/kernel.h#L780)
 
 ```c
 unsigned long mm_file_page_phys(unsigned long cr3, unsigned long va);
@@ -4378,7 +4472,7 @@ unsigned long mm_file_page_phys(unsigned long cr3, unsigned long va);
 
 ### `mm_file_range_release`
 
-`function` | [headers/kernel.h:762](../../headers/kernel.h#L762)
+`function` | [headers/kernel.h:781](../../headers/kernel.h#L781)
 
 ```c
 void mm_file_range_release(unsigned long cr3, unsigned long base, unsigned long len, int ino, unsigned long off, int unmap);
@@ -4403,7 +4497,7 @@ void mm_file_range_release(unsigned long cr3, unsigned long base, unsigned long 
 
 ### `mm_demand_pte`
 
-`function` | [headers/kernel.h:778](../../headers/kernel.h#L778)
+`function` | [headers/kernel.h:797](../../headers/kernel.h#L797)
 
 ```c
 unsigned long mm_demand_pte(unsigned long prot);
@@ -4427,7 +4521,7 @@ The first touch, from ring 3 or a kernel copy into a user buffer, maps a * zeroe
 
 ### `mm_anon_reserve`
 
-`function` | [headers/kernel.h:779](../../headers/kernel.h#L779)
+`function` | [headers/kernel.h:798](../../headers/kernel.h#L798)
 
 ```c
 int mm_anon_reserve(unsigned long cr3, unsigned long base, unsigned long len, unsigned long prot);
@@ -4450,7 +4544,7 @@ int mm_anon_reserve(unsigned long cr3, unsigned long base, unsigned long len, un
 
 ### `mm_anon_fault`
 
-`function` | [headers/kernel.h:781](../../headers/kernel.h#L781)
+`function` | [headers/kernel.h:800](../../headers/kernel.h#L800)
 
 ```c
 int mm_anon_fault(unsigned long cr3, unsigned long va, int write);
@@ -4472,7 +4566,7 @@ int mm_anon_fault(unsigned long cr3, unsigned long va, int write);
 
 ### `pt_page_owned`
 
-`function` | [headers/kernel.h:782](../../headers/kernel.h#L782)
+`function` | [headers/kernel.h:801](../../headers/kernel.h#L801)
 
 ```c
 int pt_page_owned(unsigned long phys);
@@ -4492,7 +4586,7 @@ int pt_page_owned(unsigned long phys);
 
 ### `mm_anon_release`
 
-`function` | [headers/kernel.h:783](../../headers/kernel.h#L783)
+`function` | [headers/kernel.h:802](../../headers/kernel.h#L802)
 
 ```c
 void mm_anon_release(unsigned long cr3, unsigned long base, unsigned long len);
@@ -4514,7 +4608,7 @@ void mm_anon_release(unsigned long cr3, unsigned long base, unsigned long len);
 
 ### `cow_drop_ref`
 
-`function` | [headers/kernel.h:784](../../headers/kernel.h#L784)
+`function` | [headers/kernel.h:803](../../headers/kernel.h#L803)
 
 ```c
 int cow_drop_ref(unsigned long phys);
@@ -4534,7 +4628,7 @@ int cow_drop_ref(unsigned long phys);
 
 ### `refused`
 
-`function` | [headers/kernel.h:790](../../headers/kernel.h#L790)
+`function` | [headers/kernel.h:809](../../headers/kernel.h#L809)
 
 ```c
 * refused (see kernel/mm/paging.c for the fail-closed list). */ unsigned long kmm_map_device(unsigned long phys, unsigned long len);
@@ -4556,7 +4650,7 @@ int cow_drop_ref(unsigned long phys);
 
 ### `kmm_make_uncached`
 
-`function` | [headers/kernel.h:792](../../headers/kernel.h#L792)
+`function` | [headers/kernel.h:811](../../headers/kernel.h#L811)
 
 ```c
 int kmm_make_uncached(unsigned long phys, unsigned long len);
@@ -4579,7 +4673,7 @@ int kmm_make_uncached(unsigned long phys, unsigned long len);
 
 ### `mm_copy_user_page`
 
-`function` | [headers/kernel.h:793](../../headers/kernel.h#L793)
+`function` | [headers/kernel.h:812](../../headers/kernel.h#L812)
 
 ```c
 int mm_copy_user_page(unsigned long dst_cr3, unsigned long src_cr3, unsigned long va);
@@ -4601,7 +4695,7 @@ int mm_copy_user_page(unsigned long dst_cr3, unsigned long src_cr3, unsigned lon
 
 ### `fault`
 
-`function` | [headers/kernel.h:797](../../headers/kernel.h#L797)
+`function` | [headers/kernel.h:816](../../headers/kernel.h#L816)
 
 ```c
 * fixes one write fault (0 = resume), cow_release_window drops a * dying window's shares ahead of pt_free_user. */ unsigned long cow_fork_window(unsigned long parent_cr3);
@@ -4621,7 +4715,7 @@ int mm_copy_user_page(unsigned long dst_cr3, unsigned long src_cr3, unsigned lon
 
 ### `cow_resolve`
 
-`function` | [headers/kernel.h:800](../../headers/kernel.h#L800)
+`function` | [headers/kernel.h:819](../../headers/kernel.h#L819)
 
 ```c
 int cow_resolve(unsigned long cr3, unsigned long va);
@@ -4642,7 +4736,7 @@ int cow_resolve(unsigned long cr3, unsigned long va);
 
 ### `user_page_present`
 
-`function` | [headers/kernel.h:801](../../headers/kernel.h#L801)
+`function` | [headers/kernel.h:820](../../headers/kernel.h#L820)
 
 ```c
 int user_page_present(unsigned long cr3, unsigned long va);
@@ -4665,7 +4759,7 @@ int user_page_present(unsigned long cr3, unsigned long va);
 
 ### `cow_release_window`
 
-`function` | [headers/kernel.h:802](../../headers/kernel.h#L802)
+`function` | [headers/kernel.h:821](../../headers/kernel.h#L821)
 
 ```c
 void cow_release_window(unsigned long cr3);
@@ -4683,7 +4777,7 @@ void cow_release_window(unsigned long cr3);
 
 ### `cow_shared`
 
-`function` | [headers/kernel.h:803](../../headers/kernel.h#L803)
+`function` | [headers/kernel.h:822](../../headers/kernel.h#L822)
 
 ```c
 int cow_shared(void);
@@ -4697,7 +4791,7 @@ int cow_shared(void);
 
 ### `cow_page_shared`
 
-`function` | [headers/kernel.h:804](../../headers/kernel.h#L804)
+`function` | [headers/kernel.h:823](../../headers/kernel.h#L823)
 
 ```c
 int cow_page_shared(unsigned long phys);
@@ -4717,7 +4811,7 @@ int cow_page_shared(unsigned long phys);
 
 ### `syscall_init`
 
-`function` | [headers/kernel.h:807](../../headers/kernel.h#L807)
+`function` | [headers/kernel.h:826](../../headers/kernel.h#L826)
 
 ```c
 void syscall_init(void);
@@ -4731,7 +4825,7 @@ void syscall_init(void);
 
 ### `ksyscall`
 
-`function` | [headers/kernel.h:811](../../headers/kernel.h#L811)
+`function` | [headers/kernel.h:830](../../headers/kernel.h#L830)
 
 ```c
 long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);
@@ -4757,7 +4851,7 @@ long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);
 
 ### `syscall_trace_enabled`
 
-`function` | [headers/kernel.h:812](../../headers/kernel.h#L812)
+`function` | [headers/kernel.h:831](../../headers/kernel.h#L831)
 
 ```c
 long syscall_trace_enabled(void);
@@ -4771,7 +4865,7 @@ long syscall_trace_enabled(void);
 
 ### `syscall_trace_set`
 
-`function` | [headers/kernel.h:813](../../headers/kernel.h#L813)
+`function` | [headers/kernel.h:832](../../headers/kernel.h#L832)
 
 ```c
 void syscall_trace_set(int on);
@@ -4789,7 +4883,7 @@ void syscall_trace_set(int on);
 
 ### `syscall_trace_verbose_enabled`
 
-`function` | [headers/kernel.h:814](../../headers/kernel.h#L814)
+`function` | [headers/kernel.h:833](../../headers/kernel.h#L833)
 
 ```c
 long syscall_trace_verbose_enabled(void);
@@ -4803,7 +4897,7 @@ long syscall_trace_verbose_enabled(void);
 
 ### `syscall_trace_verbose_set`
 
-`function` | [headers/kernel.h:815](../../headers/kernel.h#L815)
+`function` | [headers/kernel.h:834](../../headers/kernel.h#L834)
 
 ```c
 void syscall_trace_verbose_set(int on);
@@ -4821,7 +4915,7 @@ void syscall_trace_verbose_set(int on);
 
 ### `syscall_trace_shown`
 
-`function` | [headers/kernel.h:816](../../headers/kernel.h#L816)
+`function` | [headers/kernel.h:835](../../headers/kernel.h#L835)
 
 ```c
 unsigned long syscall_trace_shown(void);
@@ -4835,7 +4929,7 @@ unsigned long syscall_trace_shown(void);
 
 ### `syscall_name`
 
-`function` `const` | [headers/kernel.h:817](../../headers/kernel.h#L817)
+`function` `const` | [headers/kernel.h:836](../../headers/kernel.h#L836)
 
 ```c
 const char *syscall_name(long n);
@@ -4855,7 +4949,7 @@ const char *syscall_name(long n);
 
 ### `kfd_get`
 
-`function` | [headers/kernel.h:838](../../headers/kernel.h#L838)
+`function` | [headers/kernel.h:857](../../headers/kernel.h#L857)
 
 ```c
 KFILE *kfd_get(int fd);
@@ -4875,7 +4969,7 @@ KFILE *kfd_get(int fd);
 
 ### `kfd_put`
 
-`function` | [headers/kernel.h:839](../../headers/kernel.h#L839)
+`function` | [headers/kernel.h:858](../../headers/kernel.h#L858)
 
 ```c
 void kfd_put(KFILE *f);
@@ -4889,11 +4983,218 @@ void kfd_put(KFILE *f);
 
 ---
 
+<a id="kfd_same_file"></a>
+
+### `kfd_same_file`
+
+`function` | [headers/kernel.h:860](../../headers/kernel.h#L860)
+
+```c
+int kfd_same_file(int fd, KFILE *f);
+```
+
+Docstring: 1 when fd currently names exactly f in the caller's view.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `fd` | `int` |  |  |
+| `f` | `KFILE *` |  |  |
+
+**Returns:** `int`
+
+---
+
+<a id="kfd_claim_file"></a>
+
+### `kfd_claim_file`
+
+`function` | [headers/kernel.h:861](../../headers/kernel.h#L861)
+
+```c
+long kfd_claim_file(KFILE *f, int cloexec);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `f` | `KFILE *` |  |  |
+| `cloexec` | `int` |  |  |
+
+**Returns:** `long`
+
+---
+
+<a id="epoll_poll_revents"></a>
+
+### `epoll_poll_revents`
+
+`function` | [headers/kernel.h:862](../../headers/kernel.h#L862)
+
+```c
+int epoll_poll_revents(KFILE *f);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `f` | `KFILE *` |  |  |
+
+**Returns:** `int`
+
+---
+
+<a id="epoll_release"></a>
+
+### `epoll_release`
+
+`function` | [headers/kernel.h:863](../../headers/kernel.h#L863)
+
+```c
+void epoll_release(struct epoll_state *st);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `st` | `struct epoll_state *` |  |  |
+
+---
+
+<a id="sys_linux_ppoll"></a>
+
+### `sys_linux_ppoll`
+
+`function` | [headers/kernel.h:864](../../headers/kernel.h#L864)
+
+```c
+long sys_linux_ppoll(long a1, long a2, long a3, long a4, long a5, long a6);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `a1` | `long` |  |  |
+| `a2` | `long` |  |  |
+| `a3` | `long` |  |  |
+| `a4` | `long` |  |  |
+| `a5` | `long` |  |  |
+| `a6` | `long` |  |  |
+
+**Returns:** `long`
+
+---
+
+<a id="sys_linux_epoll_create1"></a>
+
+### `sys_linux_epoll_create1`
+
+`function` | [headers/kernel.h:865](../../headers/kernel.h#L865)
+
+```c
+long sys_linux_epoll_create1(long a1, long a2, long a3, long a4, long a5, long a6);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `a1` | `long` |  |  |
+| `a2` | `long` |  |  |
+| `a3` | `long` |  |  |
+| `a4` | `long` |  |  |
+| `a5` | `long` |  |  |
+| `a6` | `long` |  |  |
+
+**Returns:** `long`
+
+---
+
+<a id="sys_linux_epoll_ctl"></a>
+
+### `sys_linux_epoll_ctl`
+
+`function` | [headers/kernel.h:866](../../headers/kernel.h#L866)
+
+```c
+long sys_linux_epoll_ctl(long a1, long a2, long a3, long a4, long a5, long a6);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `a1` | `long` |  |  |
+| `a2` | `long` |  |  |
+| `a3` | `long` |  |  |
+| `a4` | `long` |  |  |
+| `a5` | `long` |  |  |
+| `a6` | `long` |  |  |
+
+**Returns:** `long`
+
+---
+
+<a id="sys_linux_epoll_wait"></a>
+
+### `sys_linux_epoll_wait`
+
+`function` | [headers/kernel.h:867](../../headers/kernel.h#L867)
+
+```c
+long sys_linux_epoll_wait(long a1, long a2, long a3, long a4, long a5, long a6);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `a1` | `long` |  |  |
+| `a2` | `long` |  |  |
+| `a3` | `long` |  |  |
+| `a4` | `long` |  |  |
+| `a5` | `long` |  |  |
+| `a6` | `long` |  |  |
+
+**Returns:** `long`
+
+---
+
+<a id="sys_linux_epoll_pwait"></a>
+
+### `sys_linux_epoll_pwait`
+
+`function` | [headers/kernel.h:868](../../headers/kernel.h#L868)
+
+```c
+long sys_linux_epoll_pwait(long a1, long a2, long a3, long a4, long a5, long a6);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `a1` | `long` |  |  |
+| `a2` | `long` |  |  |
+| `a3` | `long` |  |  |
+| `a4` | `long` |  |  |
+| `a5` | `long` |  |  |
+| `a6` | `long` |  |  |
+
+**Returns:** `long`
+
+---
+
 <a id="kfd_override"></a>
 
 ### `kfd_override`
 
-`function` | [headers/kernel.h:840](../../headers/kernel.h#L840)
+`function` | [headers/kernel.h:869](../../headers/kernel.h#L869)
 
 ```c
 KFILE *kfd_override(int fd, KFILE *f);
@@ -4914,7 +5215,7 @@ KFILE *kfd_override(int fd, KFILE *f);
 
 ### `kpipe_pair`
 
-`function` | [headers/kernel.h:841](../../headers/kernel.h#L841)
+`function` | [headers/kernel.h:870](../../headers/kernel.h#L870)
 
 ```c
 int kpipe_pair(KFILE **rend_out, KFILE **wend_out);
@@ -4935,7 +5236,7 @@ int kpipe_pair(KFILE **rend_out, KFILE **wend_out);
 
 ### `kpipe_empty_wopen`
 
-`function` | [headers/kernel.h:842](../../headers/kernel.h#L842)
+`function` | [headers/kernel.h:871](../../headers/kernel.h#L871)
 
 ```c
 int kpipe_empty_wopen(KFILE *f);
@@ -4957,7 +5258,7 @@ int kpipe_empty_wopen(KFILE *f);
 
 ### `kpipe_is_write_end`
 
-`function` | [headers/kernel.h:843](../../headers/kernel.h#L843)
+`function` | [headers/kernel.h:872](../../headers/kernel.h#L872)
 
 ```c
 int kpipe_is_write_end(KFILE *f);
@@ -4977,7 +5278,7 @@ int kpipe_is_write_end(KFILE *f);
 
 ### `kpipe_state`
 
-`function` | [headers/kernel.h:846](../../headers/kernel.h#L846)
+`function` | [headers/kernel.h:875](../../headers/kernel.h#L875)
 
 ```c
 int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen);
@@ -5003,7 +5304,7 @@ Pipe snapshot for poll and the blocking syscall layer: bytes waiting, free space
 
 ### `kfd_poll_revents`
 
-`function` | [headers/kernel.h:849](../../headers/kernel.h#L849)
+`function` | [headers/kernel.h:878](../../headers/kernel.h#L878)
 
 ```c
 int kfd_poll_revents(int fd);
@@ -5025,7 +5326,7 @@ poll(2) readiness bits of a non-socket descriptor (kernel/syscalls.c): pipes, ev
 
 ### `kfile_user_read`
 
-`function` | [headers/kernel.h:852](../../headers/kernel.h#L852)
+`function` | [headers/kernel.h:881](../../headers/kernel.h#L881)
 
 ```c
 long kfile_user_read(KFILE *f, char *buf, long cnt);
@@ -5051,7 +5352,7 @@ They wait unless it is O_NONBLOCK.
 
 ### `kfile_user_write`
 
-`function` | [headers/kernel.h:853](../../headers/kernel.h#L853)
+`function` | [headers/kernel.h:882](../../headers/kernel.h#L882)
 
 ```c
 long kfile_user_write(KFILE *f, const char *buf, long cnt);
@@ -5069,11 +5370,78 @@ long kfile_user_write(KFILE *f, const char *buf, long cnt);
 
 ---
 
+<a id="kfile_pread"></a>
+
+### `kfile_pread`
+
+`function` | [headers/kernel.h:883](../../headers/kernel.h#L883)
+
+```c
+long kfile_pread(KFILE *f, char *buf, long cnt, unsigned long long off);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `f` | `KFILE *` |  |  |
+| `buf` | `char *` |  |  |
+| `cnt` | `long` |  |  |
+| `off` | `unsigned long long` |  |  |
+
+**Returns:** `long`
+
+---
+
+<a id="kfile_pwrite"></a>
+
+### `kfile_pwrite`
+
+`function` | [headers/kernel.h:884](../../headers/kernel.h#L884)
+
+```c
+long kfile_pwrite(KFILE *f, const char *buf, long cnt, unsigned long long off);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `f` | `KFILE *` |  |  |
+| `buf` | `char *` |  |  |
+| `cnt` | `long` |  |  |
+| `off` | `unsigned long long` |  |  |
+
+**Returns:** `long`
+
+---
+
+<a id="kfile_truncate"></a>
+
+### `kfile_truncate`
+
+`function` | [headers/kernel.h:885](../../headers/kernel.h#L885)
+
+```c
+long kfile_truncate(KFILE *f, unsigned long long size);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `f` | `KFILE *` |  |  |
+| `size` | `unsigned long long` |  |  |
+
+**Returns:** `long`
+
+---
+
 <a id="kfile_revents"></a>
 
 ### `kfile_revents`
 
-`function` | [headers/kernel.h:854](../../headers/kernel.h#L854)
+`function` | [headers/kernel.h:886](../../headers/kernel.h#L886)
 
 ```c
 int kfile_revents(KFILE *f);
@@ -5093,7 +5461,7 @@ int kfile_revents(KFILE *f);
 
 ### `kevent_create`
 
-`function` | [headers/kernel.h:860](../../headers/kernel.h#L860)
+`function` | [headers/kernel.h:892](../../headers/kernel.h#L892)
 
 ```c
 KFILE *kevent_create(unsigned long long initval, int semaphore);
@@ -5116,7 +5484,7 @@ eventfd(2) descriptions (docs/spec/smp-sched.md): create with an initial counter
 
 ### `kevent_read`
 
-`function` | [headers/kernel.h:861](../../headers/kernel.h#L861)
+`function` | [headers/kernel.h:893](../../headers/kernel.h#L893)
 
 ```c
 long kevent_read(KFILE *f, unsigned long long *out);
@@ -5137,7 +5505,7 @@ long kevent_read(KFILE *f, unsigned long long *out);
 
 ### `kevent_write`
 
-`function` | [headers/kernel.h:862](../../headers/kernel.h#L862)
+`function` | [headers/kernel.h:894](../../headers/kernel.h#L894)
 
 ```c
 long kevent_write(KFILE *f, unsigned long long v);
@@ -5160,7 +5528,7 @@ long kevent_write(KFILE *f, unsigned long long v);
 
 ### `kevent_readable`
 
-`function` | [headers/kernel.h:863](../../headers/kernel.h#L863)
+`function` | [headers/kernel.h:895](../../headers/kernel.h#L895)
 
 ```c
 int kevent_readable(KFILE *f);
@@ -5180,7 +5548,7 @@ int kevent_readable(KFILE *f);
 
 ### `kevent_writable`
 
-`function` | [headers/kernel.h:864](../../headers/kernel.h#L864)
+`function` | [headers/kernel.h:896](../../headers/kernel.h#L896)
 
 ```c
 int kevent_writable(KFILE *f);
@@ -5200,7 +5568,7 @@ int kevent_writable(KFILE *f);
 
 ### `fd_lock`
 
-`function` | [headers/kernel.h:867](../../headers/kernel.h#L867)
+`function` | [headers/kernel.h:899](../../headers/kernel.h#L899)
 
 ```c
 * fd_lock (never nested, never held across yields);
@@ -5221,7 +5589,7 @@ int kevent_writable(KFILE *f);
 
 ### `C`
 
-`function` | [headers/kernel.h:881](../../headers/kernel.h#L881)
+`function` | [headers/kernel.h:916](../../headers/kernel.h#L916)
 
 ```c
 * it with pointer subtraction in C (undefined behaviour). The value is * a link-time difference,...
@@ -5241,7 +5609,7 @@ int kevent_writable(KFILE *f);
 
 ### `ktime_ms`
 
-`function` | [headers/kernel.h:890](../../headers/kernel.h#L890)
+`function` | [headers/kernel.h:929](../../headers/kernel.h#L929)
 
 ```c
 unsigned long ktime_ms(void);
@@ -5257,7 +5625,7 @@ unsigned long ktime_ms(void);
 
 ### `ktime_us`
 
-`function` | [headers/kernel.h:891](../../headers/kernel.h#L891)
+`function` | [headers/kernel.h:930](../../headers/kernel.h#L930)
 
 ```c
 unsigned long ktime_us(void);
@@ -5271,7 +5639,7 @@ unsigned long ktime_us(void);
 
 ### `wall_us_now`
 
-`function` | [headers/kernel.h:892](../../headers/kernel.h#L892)
+`function` | [headers/kernel.h:931](../../headers/kernel.h#L931)
 
 ```c
 unsigned long wall_us_now(void);
@@ -5285,7 +5653,7 @@ unsigned long wall_us_now(void);
 
 ### `bootlog_mark`
 
-`function` | [headers/kernel.h:895](../../headers/kernel.h#L895)
+`function` | [headers/kernel.h:934](../../headers/kernel.h#L934)
 
 ```c
 void bootlog_mark(const char *name);
@@ -5305,7 +5673,7 @@ void bootlog_mark(const char *name);
 
 ### `bootlog_report`
 
-`function` | [headers/kernel.h:896](../../headers/kernel.h#L896)
+`function` | [headers/kernel.h:935](../../headers/kernel.h#L935)
 
 ```c
 void bootlog_report(void);
@@ -5317,7 +5685,7 @@ void bootlog_report(void);
 
 ### `pcspk_init`
 
-`function` | [headers/kernel.h:899](../../headers/kernel.h#L899)
+`function` | [headers/kernel.h:938](../../headers/kernel.h#L938)
 
 ```c
 void pcspk_init(void);
@@ -5331,7 +5699,7 @@ void pcspk_init(void);
 
 ### `pcspk_tone`
 
-`function` | [headers/kernel.h:900](../../headers/kernel.h#L900)
+`function` | [headers/kernel.h:939](../../headers/kernel.h#L939)
 
 ```c
 void pcspk_tone(unsigned freq);
@@ -5349,7 +5717,7 @@ void pcspk_tone(unsigned freq);
 
 ### `pcspk_off`
 
-`function` | [headers/kernel.h:901](../../headers/kernel.h#L901)
+`function` | [headers/kernel.h:940](../../headers/kernel.h#L940)
 
 ```c
 void pcspk_off(void);
@@ -5361,7 +5729,7 @@ void pcspk_off(void);
 
 ### `pcspk_set_volume`
 
-`function` | [headers/kernel.h:902](../../headers/kernel.h#L902)
+`function` | [headers/kernel.h:941](../../headers/kernel.h#L941)
 
 ```c
 void pcspk_set_volume(unsigned volume);
@@ -5379,7 +5747,7 @@ void pcspk_set_volume(unsigned volume);
 
 ### `pcspk_get_volume`
 
-`function` | [headers/kernel.h:903](../../headers/kernel.h#L903)
+`function` | [headers/kernel.h:942](../../headers/kernel.h#L942)
 
 ```c
 unsigned pcspk_get_volume(void);
@@ -5389,11 +5757,47 @@ unsigned pcspk_get_volume(void);
 
 ---
 
+<a id="pcspk_set_owner"></a>
+
+### `pcspk_set_owner`
+
+`function` | [headers/kernel.h:943](../../headers/kernel.h#L943)
+
+```c
+void pcspk_set_owner(int pid);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `pid` | `int` |  |  |
+
+---
+
+<a id="pcspk_release"></a>
+
+### `pcspk_release`
+
+`function` | [headers/kernel.h:944](../../headers/kernel.h#L944)
+
+```c
+void pcspk_release(int pid);
+```
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `pid` | `int` |  |  |
+
+---
+
 <a id="rtc_read_tod"></a>
 
 ### `rtc_read_tod`
 
-`function` | [headers/kernel.h:906](../../headers/kernel.h#L906)
+`function` | [headers/kernel.h:947](../../headers/kernel.h#L947)
 
 ```c
 int rtc_read_tod(int *hour, int *min, int *sec);
@@ -5417,7 +5821,7 @@ int rtc_read_tod(int *hour, int *min, int *sec);
 
 ### `ide_init`
 
-`function` | [headers/kernel.h:909](../../headers/kernel.h#L909)
+`function` | [headers/kernel.h:950](../../headers/kernel.h#L950)
 
 ```c
 void ide_init(void);
@@ -5431,7 +5835,7 @@ void ide_init(void);
 
 ### `ide_read_sectors`
 
-`function` | [headers/kernel.h:910](../../headers/kernel.h#L910)
+`function` | [headers/kernel.h:951](../../headers/kernel.h#L951)
 
 ```c
 int ide_read_sectors(unsigned int lba, unsigned int count, void *buf);
@@ -5459,7 +5863,7 @@ Returns 0 on success, -1 on error.
 
 ### `ide_write_sectors`
 
-`function` | [headers/kernel.h:911](../../headers/kernel.h#L911)
+`function` | [headers/kernel.h:952](../../headers/kernel.h#L952)
 
 ```c
 int ide_write_sectors(unsigned int lba, unsigned int count, const void *buf);
@@ -5481,7 +5885,7 @@ int ide_write_sectors(unsigned int lba, unsigned int count, const void *buf);
 
 ### `ide_read_sector`
 
-`function` | [headers/kernel.h:912](../../headers/kernel.h#L912)
+`function` | [headers/kernel.h:953](../../headers/kernel.h#L953)
 
 ```c
 int ide_read_sector(unsigned int lba, void *buf);
@@ -5506,7 +5910,7 @@ Convenience: single sector read/write.
 
 ### `ide_write_sector`
 
-`function` | [headers/kernel.h:913](../../headers/kernel.h#L913)
+`function` | [headers/kernel.h:954](../../headers/kernel.h#L954)
 
 ```c
 int ide_write_sector(unsigned int lba, const void *buf);
@@ -5527,7 +5931,7 @@ int ide_write_sector(unsigned int lba, const void *buf);
 
 ### `ide_total_sectors`
 
-`function` | [headers/kernel.h:914](../../headers/kernel.h#L914)
+`function` | [headers/kernel.h:955](../../headers/kernel.h#L955)
 
 ```c
 unsigned int ide_total_sectors(void);
@@ -5545,7 +5949,7 @@ Returns total sectors on the disk, or 0 if not detected.
 
 ### `ide_present`
 
-`function` | [headers/kernel.h:915](../../headers/kernel.h#L915)
+`function` | [headers/kernel.h:956](../../headers/kernel.h#L956)
 
 ```c
 int ide_present(void);
@@ -5563,7 +5967,7 @@ Returns 1 if a disk was successfully detected.
 
 ### `block_init`
 
-`function` | [headers/kernel.h:918](../../headers/kernel.h#L918)
+`function` | [headers/kernel.h:959](../../headers/kernel.h#L959)
 
 ```c
 void block_init(void);
@@ -5577,7 +5981,7 @@ void block_init(void);
 
 ### `block_read`
 
-`function` | [headers/kernel.h:919](../../headers/kernel.h#L919)
+`function` | [headers/kernel.h:960](../../headers/kernel.h#L960)
 
 ```c
 int block_read(unsigned int block_num, void *buf);
@@ -5604,7 +6008,7 @@ Returns 0 on success.
 
 ### `block_write`
 
-`function` | [headers/kernel.h:920](../../headers/kernel.h#L920)
+`function` | [headers/kernel.h:961](../../headers/kernel.h#L961)
 
 ```c
 int block_write(unsigned int block_num, const void *buf);
@@ -5625,7 +6029,7 @@ int block_write(unsigned int block_num, const void *buf);
 
 ### `block_read_multi`
 
-`function` | [headers/kernel.h:921](../../headers/kernel.h#L921)
+`function` | [headers/kernel.h:962](../../headers/kernel.h#L962)
 
 ```c
 int block_read_multi(unsigned int block_num, unsigned int count, void *buf);
@@ -5653,7 +6057,7 @@ Returns 0 on success.
 
 ### `block_write_multi`
 
-`function` | [headers/kernel.h:922](../../headers/kernel.h#L922)
+`function` | [headers/kernel.h:963](../../headers/kernel.h#L963)
 
 ```c
 int block_write_multi(unsigned int block_num, unsigned int count, const void *buf);
@@ -5675,7 +6079,7 @@ int block_write_multi(unsigned int block_num, unsigned int count, const void *bu
 
 ### `block_total`
 
-`function` | [headers/kernel.h:923](../../headers/kernel.h#L923)
+`function` | [headers/kernel.h:964](../../headers/kernel.h#L964)
 
 ```c
 unsigned int block_total(void);
@@ -5693,7 +6097,7 @@ Total blocks available, 0 if no disk.
 
 ### `k_user_fault_return`
 
-`function` | [headers/kernel.h:926](../../headers/kernel.h#L926)
+`function` | [headers/kernel.h:967](../../headers/kernel.h#L967)
 
 ```c
 void k_user_fault_return(void);
@@ -5729,7 +6133,7 @@ void k_user_fault_return(void);
 
 ========== Port I/O helpers ==========
 
-*Called by:* [`load_exec_elf`](kernel.loader.c.md#load_exec_elf), [`load_exec_elf_into`](kernel.loader.c.md#load_exec_elf_into), [`mm_user_set_exec`](kernel.mm.paging.c.md#mm_user_set_exec), [`node`](kernel.syscalls.c.md#node), [`split`](kernel.syscalls.c.md#split)
+*Called by:* [`exec_initial_brk`](kernel.loader.c.md#exec_initial_brk), [`load_exec_elf`](kernel.loader.c.md#load_exec_elf), [`mm_user_set_exec`](kernel.mm.paging.c.md#mm_user_set_exec), [`node`](kernel.syscalls.c.md#node), [`split`](kernel.syscalls.c.md#split)
 
 ---
 
@@ -5775,7 +6179,7 @@ void k_user_fault_return(void);
 
 ### `KEY_BACKSPACE`
 
-`macro` | [headers/kernel.h:87](../../headers/kernel.h#L87)
+`macro` | [headers/kernel.h:88](../../headers/kernel.h#L88)
 
 ```c
 #define KEY_BACKSPACE
@@ -5789,7 +6193,7 @@ void k_user_fault_return(void);
 
 ### `KEY_ENTER`
 
-`macro` | [headers/kernel.h:88](../../headers/kernel.h#L88)
+`macro` | [headers/kernel.h:89](../../headers/kernel.h#L89)
 
 ```c
 #define KEY_ENTER
@@ -5801,7 +6205,7 @@ void k_user_fault_return(void);
 
 ### `KEY_LSHIFT`
 
-`macro` | [headers/kernel.h:89](../../headers/kernel.h#L89)
+`macro` | [headers/kernel.h:90](../../headers/kernel.h#L90)
 
 ```c
 #define KEY_LSHIFT
@@ -5813,7 +6217,7 @@ void k_user_fault_return(void);
 
 ### `KEY_RSHIFT`
 
-`macro` | [headers/kernel.h:90](../../headers/kernel.h#L90)
+`macro` | [headers/kernel.h:91](../../headers/kernel.h#L91)
 
 ```c
 #define KEY_RSHIFT
@@ -5825,7 +6229,7 @@ void k_user_fault_return(void);
 
 ### `KEY_CAPS`
 
-`macro` | [headers/kernel.h:91](../../headers/kernel.h#L91)
+`macro` | [headers/kernel.h:92](../../headers/kernel.h#L92)
 
 ```c
 #define KEY_CAPS
@@ -5837,7 +6241,7 @@ void k_user_fault_return(void);
 
 ### `KEY_E0`
 
-`macro` | [headers/kernel.h:92](../../headers/kernel.h#L92)
+`macro` | [headers/kernel.h:93](../../headers/kernel.h#L93)
 
 ```c
 #define KEY_E0
@@ -5849,7 +6253,7 @@ void k_user_fault_return(void);
 
 ### `KEY_UP`
 
-`macro` | [headers/kernel.h:93](../../headers/kernel.h#L93)
+`macro` | [headers/kernel.h:94](../../headers/kernel.h#L94)
 
 ```c
 #define KEY_UP
@@ -5861,7 +6265,7 @@ void k_user_fault_return(void);
 
 ### `KEY_DOWN`
 
-`macro` | [headers/kernel.h:94](../../headers/kernel.h#L94)
+`macro` | [headers/kernel.h:95](../../headers/kernel.h#L95)
 
 ```c
 #define KEY_DOWN
@@ -5873,7 +6277,7 @@ void k_user_fault_return(void);
 
 ### `KEY_PGUP`
 
-`macro` | [headers/kernel.h:95](../../headers/kernel.h#L95)
+`macro` | [headers/kernel.h:96](../../headers/kernel.h#L96)
 
 ```c
 #define KEY_PGUP
@@ -5885,7 +6289,7 @@ void k_user_fault_return(void);
 
 ### `KEY_PGDN`
 
-`macro` | [headers/kernel.h:96](../../headers/kernel.h#L96)
+`macro` | [headers/kernel.h:97](../../headers/kernel.h#L97)
 
 ```c
 #define KEY_PGDN
@@ -5897,7 +6301,7 @@ void k_user_fault_return(void);
 
 ### `KEY_ESC`
 
-`macro` | [headers/kernel.h:97](../../headers/kernel.h#L97)
+`macro` | [headers/kernel.h:98](../../headers/kernel.h#L98)
 
 ```c
 #define KEY_ESC
@@ -5909,7 +6313,7 @@ void k_user_fault_return(void);
 
 ### `KEY_CSI`
 
-`macro` | [headers/kernel.h:98](../../headers/kernel.h#L98)
+`macro` | [headers/kernel.h:99](../../headers/kernel.h#L99)
 
 ```c
 #define KEY_CSI
@@ -5921,7 +6325,7 @@ void k_user_fault_return(void);
 
 ### `KEY_ARR_UP`
 
-`macro` | [headers/kernel.h:99](../../headers/kernel.h#L99)
+`macro` | [headers/kernel.h:100](../../headers/kernel.h#L100)
 
 ```c
 #define KEY_ARR_UP
@@ -5933,7 +6337,7 @@ void k_user_fault_return(void);
 
 ### `KEY_ARR_DOWN`
 
-`macro` | [headers/kernel.h:100](../../headers/kernel.h#L100)
+`macro` | [headers/kernel.h:101](../../headers/kernel.h#L101)
 
 ```c
 #define KEY_ARR_DOWN
@@ -5945,7 +6349,7 @@ void k_user_fault_return(void);
 
 ### `KEY_ARR_RIGHT`
 
-`macro` | [headers/kernel.h:101](../../headers/kernel.h#L101)
+`macro` | [headers/kernel.h:102](../../headers/kernel.h#L102)
 
 ```c
 #define KEY_ARR_RIGHT
@@ -5957,7 +6361,7 @@ void k_user_fault_return(void);
 
 ### `KEY_ARR_LEFT`
 
-`macro` | [headers/kernel.h:102](../../headers/kernel.h#L102)
+`macro` | [headers/kernel.h:103](../../headers/kernel.h#L103)
 
 ```c
 #define KEY_ARR_LEFT
@@ -5969,7 +6373,7 @@ void k_user_fault_return(void);
 
 ### `KEY_HOME_SEQ`
 
-`macro` | [headers/kernel.h:103](../../headers/kernel.h#L103)
+`macro` | [headers/kernel.h:104](../../headers/kernel.h#L104)
 
 ```c
 #define KEY_HOME_SEQ
@@ -5981,7 +6385,7 @@ void k_user_fault_return(void);
 
 ### `KEY_END_SEQ`
 
-`macro` | [headers/kernel.h:104](../../headers/kernel.h#L104)
+`macro` | [headers/kernel.h:105](../../headers/kernel.h#L105)
 
 ```c
 #define KEY_END_SEQ
@@ -5993,7 +6397,7 @@ void k_user_fault_return(void);
 
 ### `KEY_PGUP_SEQ`
 
-`macro` | [headers/kernel.h:105](../../headers/kernel.h#L105)
+`macro` | [headers/kernel.h:106](../../headers/kernel.h#L106)
 
 ```c
 #define KEY_PGUP_SEQ
@@ -6005,7 +6409,7 @@ void k_user_fault_return(void);
 
 ### `KEY_PGDN_SEQ`
 
-`macro` | [headers/kernel.h:106](../../headers/kernel.h#L106)
+`macro` | [headers/kernel.h:107](../../headers/kernel.h#L107)
 
 ```c
 #define KEY_PGDN_SEQ
@@ -6017,7 +6421,7 @@ void k_user_fault_return(void);
 
 ### `KEY_LEFT`
 
-`macro` | [headers/kernel.h:107](../../headers/kernel.h#L107)
+`macro` | [headers/kernel.h:108](../../headers/kernel.h#L108)
 
 ```c
 #define KEY_LEFT
@@ -6029,7 +6433,7 @@ void k_user_fault_return(void);
 
 ### `KEY_RIGHT`
 
-`macro` | [headers/kernel.h:108](../../headers/kernel.h#L108)
+`macro` | [headers/kernel.h:109](../../headers/kernel.h#L109)
 
 ```c
 #define KEY_RIGHT
@@ -6041,7 +6445,7 @@ void k_user_fault_return(void);
 
 ### `KEY_LCTRL`
 
-`macro` | [headers/kernel.h:109](../../headers/kernel.h#L109)
+`macro` | [headers/kernel.h:110](../../headers/kernel.h#L110)
 
 ```c
 #define KEY_LCTRL
@@ -6053,7 +6457,7 @@ void k_user_fault_return(void);
 
 ### `KEY_RCTRL`
 
-`macro` | [headers/kernel.h:110](../../headers/kernel.h#L110)
+`macro` | [headers/kernel.h:111](../../headers/kernel.h#L111)
 
 ```c
 #define KEY_RCTRL
@@ -6065,7 +6469,7 @@ void k_user_fault_return(void);
 
 ### `KEY_F5`
 
-`macro` | [headers/kernel.h:111](../../headers/kernel.h#L111)
+`macro` | [headers/kernel.h:112](../../headers/kernel.h#L112)
 
 ```c
 #define KEY_F5
@@ -6077,7 +6481,7 @@ void k_user_fault_return(void);
 
 ### `KEY_F11`
 
-`macro` | [headers/kernel.h:112](../../headers/kernel.h#L112)
+`macro` | [headers/kernel.h:113](../../headers/kernel.h#L113)
 
 ```c
 #define KEY_F11
@@ -6089,7 +6493,7 @@ void k_user_fault_return(void);
 
 ### `KEY_TILDE`
 
-`macro` | [headers/kernel.h:113](../../headers/kernel.h#L113)
+`macro` | [headers/kernel.h:114](../../headers/kernel.h#L114)
 
 ```c
 #define KEY_TILDE
@@ -6101,7 +6505,7 @@ void k_user_fault_return(void);
 
 ### `KEY_LALT`
 
-`macro` | [headers/kernel.h:114](../../headers/kernel.h#L114)
+`macro` | [headers/kernel.h:115](../../headers/kernel.h#L115)
 
 ```c
 #define KEY_LALT
@@ -6113,7 +6517,7 @@ void k_user_fault_return(void);
 
 ### `KEY_RALT`
 
-`macro` | [headers/kernel.h:115](../../headers/kernel.h#L115)
+`macro` | [headers/kernel.h:116](../../headers/kernel.h#L116)
 
 ```c
 #define KEY_RALT
@@ -6125,7 +6529,7 @@ void k_user_fault_return(void);
 
 ### `KEY_HOME`
 
-`macro` | [headers/kernel.h:116](../../headers/kernel.h#L116)
+`macro` | [headers/kernel.h:117](../../headers/kernel.h#L117)
 
 ```c
 #define KEY_HOME
@@ -6137,7 +6541,7 @@ void k_user_fault_return(void);
 
 ### `KEY_END`
 
-`macro` | [headers/kernel.h:117](../../headers/kernel.h#L117)
+`macro` | [headers/kernel.h:118](../../headers/kernel.h#L118)
 
 ```c
 #define KEY_END
@@ -6149,7 +6553,7 @@ void k_user_fault_return(void);
 
 ### `KEY_TAB`
 
-`macro` | [headers/kernel.h:118](../../headers/kernel.h#L118)
+`macro` | [headers/kernel.h:119](../../headers/kernel.h#L119)
 
 ```c
 #define KEY_TAB
@@ -6161,7 +6565,7 @@ void k_user_fault_return(void);
 
 ### `KEY_SUPER_L`
 
-`macro` | [headers/kernel.h:119](../../headers/kernel.h#L119)
+`macro` | [headers/kernel.h:120](../../headers/kernel.h#L120)
 
 ```c
 #define KEY_SUPER_L
@@ -6173,7 +6577,7 @@ void k_user_fault_return(void);
 
 ### `KEY_SUPER_R`
 
-`macro` | [headers/kernel.h:120](../../headers/kernel.h#L120)
+`macro` | [headers/kernel.h:121](../../headers/kernel.h#L121)
 
 ```c
 #define KEY_SUPER_R
@@ -6185,7 +6589,7 @@ void k_user_fault_return(void);
 
 ### `USER_LOAD_BASE`
 
-`macro` | [headers/kernel.h:134](../../headers/kernel.h#L134)
+`macro` | [headers/kernel.h:135](../../headers/kernel.h#L135)
 
 ```c
 #define USER_LOAD_BASE
@@ -6201,7 +6605,7 @@ USER_WIN_LO/HI are the asm-safe (no UL suffix) mirrors the syscall return discri
 
 ### `USER_LOAD_END`
 
-`macro` | [headers/kernel.h:135](../../headers/kernel.h#L135)
+`macro` | [headers/kernel.h:136](../../headers/kernel.h#L136)
 
 ```c
 #define USER_LOAD_END
@@ -6213,7 +6617,7 @@ USER_WIN_LO/HI are the asm-safe (no UL suffix) mirrors the syscall return discri
 
 ### `USER_STACK_SIZE`
 
-`macro` | [headers/kernel.h:136](../../headers/kernel.h#L136)
+`macro` | [headers/kernel.h:137](../../headers/kernel.h#L137)
 
 ```c
 #define USER_STACK_SIZE
@@ -6225,7 +6629,7 @@ USER_WIN_LO/HI are the asm-safe (no UL suffix) mirrors the syscall return discri
 
 ### `USER_STACK_TOP`
 
-`macro` | [headers/kernel.h:137](../../headers/kernel.h#L137)
+`macro` | [headers/kernel.h:138](../../headers/kernel.h#L138)
 
 ```c
 #define USER_STACK_TOP
@@ -6237,7 +6641,7 @@ USER_WIN_LO/HI are the asm-safe (no UL suffix) mirrors the syscall return discri
 
 ### `USER_STACK_BASE`
 
-`macro` | [headers/kernel.h:138](../../headers/kernel.h#L138)
+`macro` | [headers/kernel.h:139](../../headers/kernel.h#L139)
 
 ```c
 #define USER_STACK_BASE
@@ -6249,7 +6653,7 @@ USER_WIN_LO/HI are the asm-safe (no UL suffix) mirrors the syscall return discri
 
 ### `USER_BRK_END`
 
-`macro` | [headers/kernel.h:139](../../headers/kernel.h#L139)
+`macro` | [headers/kernel.h:140](../../headers/kernel.h#L140)
 
 ```c
 #define USER_BRK_END
@@ -6261,7 +6665,7 @@ USER_WIN_LO/HI are the asm-safe (no UL suffix) mirrors the syscall return discri
 
 ### `LDSO_REGION_BASE`
 
-`macro` | [headers/kernel.h:143](../../headers/kernel.h#L143)
+`macro` | [headers/kernel.h:144](../../headers/kernel.h#L144)
 
 ```c
 #define LDSO_REGION_BASE
@@ -6275,7 +6679,7 @@ Shared-library region (T8 ld.so): mirrors of the ABI header, the same drift-proo
 
 ### `LDSO_REGION_SIZE`
 
-`macro` | [headers/kernel.h:144](../../headers/kernel.h#L144)
+`macro` | [headers/kernel.h:145](../../headers/kernel.h#L145)
 
 ```c
 #define LDSO_REGION_SIZE
@@ -6287,7 +6691,7 @@ Shared-library region (T8 ld.so): mirrors of the ABI header, the same drift-proo
 
 ### `LDSO_REGION_END`
 
-`macro` | [headers/kernel.h:145](../../headers/kernel.h#L145)
+`macro` | [headers/kernel.h:146](../../headers/kernel.h#L146)
 
 ```c
 #define LDSO_REGION_END
@@ -6299,7 +6703,7 @@ Shared-library region (T8 ld.so): mirrors of the ABI header, the same drift-proo
 
 ### `SYS_KSTK_TOP`
 
-`macro` | [headers/kernel.h:150](../../headers/kernel.h#L150)
+`macro` | [headers/kernel.h:151](../../headers/kernel.h#L151)
 
 ```c
 #define SYS_KSTK_TOP
@@ -6315,7 +6719,7 @@ The 32 KB region [0x80000, 0x88000) also holds the per-SPAWN-child stack carved 
 
 ### `SYS_KSTK_BASE`
 
-`macro` | [headers/kernel.h:151](../../headers/kernel.h#L151)
+`macro` | [headers/kernel.h:152](../../headers/kernel.h#L152)
 
 ```c
 #define SYS_KSTK_BASE
@@ -6327,7 +6731,7 @@ The 32 KB region [0x80000, 0x88000) also holds the per-SPAWN-child stack carved 
 
 ### `HEAP_BASE`
 
-`macro` | [headers/kernel.h:153](../../headers/kernel.h#L153)
+`macro` | [headers/kernel.h:154](../../headers/kernel.h#L154)
 
 ```c
 #define HEAP_BASE
@@ -6339,7 +6743,7 @@ The 32 KB region [0x80000, 0x88000) also holds the per-SPAWN-child stack carved 
 
 ### `HEAP_SIZE`
 
-`macro` | [headers/kernel.h:154](../../headers/kernel.h#L154)
+`macro` | [headers/kernel.h:155](../../headers/kernel.h#L155)
 
 ```c
 #define HEAP_SIZE
@@ -6351,7 +6755,7 @@ The 32 KB region [0x80000, 0x88000) also holds the per-SPAWN-child stack carved 
 
 ### `DEV_MMIO_VBASE`
 
-`macro` | [headers/kernel.h:159](../../headers/kernel.h#L159)
+`macro` | [headers/kernel.h:160](../../headers/kernel.h#L160)
 
 ```c
 #define DEV_MMIO_VBASE
@@ -6367,7 +6771,7 @@ The BAR's physical address is firmware's choice; this is where the kernel maps i
 
 ### `PCI_MMIO_SIZE`
 
-`macro` | [headers/kernel.h:160](../../headers/kernel.h#L160)
+`macro` | [headers/kernel.h:161](../../headers/kernel.h#L161)
 
 ```c
 #define PCI_MMIO_SIZE
@@ -6375,11 +6779,27 @@ The BAR's physical address is firmware's choice; this is where the kernel maps i
 
 ---
 
+<a id="kheap_guard_scan"></a>
+
+### `kheap_guard_scan`
+
+`macro` | [headers/kernel.h:167](../../headers/kernel.h#L167)
+
+```c
+#define kheap_guard_scan(call)
+```
+
+ifdef KHEAP_GUARD
+
+> **Inherited:** Documentation from [`kheap_guard_scan`](#kheap_guard_scan) (headers/kernel.h:165).
+
+---
+
 <a id="kmalloc_page"></a>
 
 ### `KMALLOC_PAGE`
 
-`macro` | [headers/kernel.h:169](../../headers/kernel.h#L169)
+`macro` | [headers/kernel.h:175](../../headers/kernel.h#L175)
 
 ```c
 #define KMALLOC_PAGE
@@ -6391,7 +6811,7 @@ The BAR's physical address is firmware's choice; this is where the kernel maps i
 
 ### `RAMDISK_MAX_FILES`
 
-`macro` | [headers/kernel.h:218](../../headers/kernel.h#L218)
+`macro` | [headers/kernel.h:224](../../headers/kernel.h#L224)
 
 ```c
 #define RAMDISK_MAX_FILES
@@ -6432,7 +6852,7 @@ Invariants:
 
 ### `RAMDISK_FNAME_LEN`
 
-`macro` | [headers/kernel.h:228](../../headers/kernel.h#L228)
+`macro` | [headers/kernel.h:234](../../headers/kernel.h#L234)
 
 ```c
 #define RAMDISK_FNAME_LEN
@@ -6448,7 +6868,7 @@ Longest kernel-side path buffer (resolve, open, spawn, cwd).
 
 ### `RD_DATA_MAX`
 
-`macro` | [headers/kernel.h:254](../../headers/kernel.h#L254)
+`macro` | [headers/kernel.h:260](../../headers/kernel.h#L260)
 
 ```c
 #define RD_DATA_MAX
@@ -6460,7 +6880,7 @@ Longest kernel-side path buffer (resolve, open, spawn, cwd).
 
 ### `ETREL_TRUSTED_DIR`
 
-`macro` | [headers/kernel.h:271](../../headers/kernel.h#L271)
+`macro` | [headers/kernel.h:277](../../headers/kernel.h#L277)
 
 ```c
 #define ETREL_TRUSTED_DIR
@@ -6476,7 +6896,7 @@ Relocatables execute as kernel extensions, so only this ramdisk prefix owns them
 
 ### `ETREL_TRUSTED_LEN`
 
-`macro` | [headers/kernel.h:272](../../headers/kernel.h#L272)
+`macro` | [headers/kernel.h:278](../../headers/kernel.h#L278)
 
 ```c
 #define ETREL_TRUSTED_LEN
@@ -6488,7 +6908,7 @@ Relocatables execute as kernel extensions, so only this ramdisk prefix owns them
 
 ### `VFS_NAME_MAX`
 
-`macro` | [headers/kernel.h:331](../../headers/kernel.h#L331)
+`macro` | [headers/kernel.h:337](../../headers/kernel.h#L337)
 
 ```c
 #define VFS_NAME_MAX
@@ -6504,7 +6924,7 @@ Defined before vfs_ops_t so the verb names the type directly.
 
 ### `VFS_MAX_MOUNTS`
 
-`macro` | [headers/kernel.h:369](../../headers/kernel.h#L369)
+`macro` | [headers/kernel.h:375](../../headers/kernel.h#L375)
 
 ```c
 #define VFS_MAX_MOUNTS
@@ -6516,7 +6936,7 @@ Defined before vfs_ops_t so the verb names the type directly.
 
 ### `VFS_PREFIX_LEN`
 
-`macro` | [headers/kernel.h:370](../../headers/kernel.h#L370)
+`macro` | [headers/kernel.h:376](../../headers/kernel.h#L376)
 
 ```c
 #define VFS_PREFIX_LEN
@@ -6528,7 +6948,7 @@ Defined before vfs_ops_t so the verb names the type directly.
 
 ### `VFS_DRIVER_LEN`
 
-`macro` | [headers/kernel.h:371](../../headers/kernel.h#L371)
+`macro` | [headers/kernel.h:377](../../headers/kernel.h#L377)
 
 ```c
 #define VFS_DRIVER_LEN
@@ -6540,7 +6960,7 @@ Defined before vfs_ops_t so the verb names the type directly.
 
 ### `EOF`
 
-`macro` | [headers/kernel.h:419](../../headers/kernel.h#L419)
+`macro` | [headers/kernel.h:425](../../headers/kernel.h#L425)
 
 ```c
 #define EOF
@@ -6582,7 +7002,7 @@ Invariants:
 
 ### `EPERM`
 
-`macro` | [headers/kernel.h:469](../../headers/kernel.h#L469)
+`macro` | [headers/kernel.h:485](../../headers/kernel.h#L485)
 
 ```c
 #define EPERM
@@ -6594,7 +7014,7 @@ Invariants:
 
 ### `ENOENT`
 
-`macro` | [headers/kernel.h:470](../../headers/kernel.h#L470)
+`macro` | [headers/kernel.h:486](../../headers/kernel.h#L486)
 
 ```c
 #define ENOENT
@@ -6606,7 +7026,7 @@ Invariants:
 
 ### `ESRCH`
 
-`macro` | [headers/kernel.h:471](../../headers/kernel.h#L471)
+`macro` | [headers/kernel.h:487](../../headers/kernel.h#L487)
 
 ```c
 #define ESRCH
@@ -6618,7 +7038,7 @@ Invariants:
 
 ### `EIO`
 
-`macro` | [headers/kernel.h:472](../../headers/kernel.h#L472)
+`macro` | [headers/kernel.h:488](../../headers/kernel.h#L488)
 
 ```c
 #define EIO
@@ -6630,7 +7050,7 @@ Invariants:
 
 ### `EBADF`
 
-`macro` | [headers/kernel.h:473](../../headers/kernel.h#L473)
+`macro` | [headers/kernel.h:489](../../headers/kernel.h#L489)
 
 ```c
 #define EBADF
@@ -6642,7 +7062,7 @@ Invariants:
 
 ### `ENOMEM`
 
-`macro` | [headers/kernel.h:474](../../headers/kernel.h#L474)
+`macro` | [headers/kernel.h:490](../../headers/kernel.h#L490)
 
 ```c
 #define ENOMEM
@@ -6654,7 +7074,7 @@ Invariants:
 
 ### `EACCES`
 
-`macro` | [headers/kernel.h:475](../../headers/kernel.h#L475)
+`macro` | [headers/kernel.h:491](../../headers/kernel.h#L491)
 
 ```c
 #define EACCES
@@ -6666,7 +7086,7 @@ Invariants:
 
 ### `EEXIST`
 
-`macro` | [headers/kernel.h:476](../../headers/kernel.h#L476)
+`macro` | [headers/kernel.h:492](../../headers/kernel.h#L492)
 
 ```c
 #define EEXIST
@@ -6678,7 +7098,7 @@ Invariants:
 
 ### `EBUSY`
 
-`macro` | [headers/kernel.h:477](../../headers/kernel.h#L477)
+`macro` | [headers/kernel.h:493](../../headers/kernel.h#L493)
 
 ```c
 #define EBUSY
@@ -6690,7 +7110,7 @@ Invariants:
 
 ### `ENOTDIR`
 
-`macro` | [headers/kernel.h:478](../../headers/kernel.h#L478)
+`macro` | [headers/kernel.h:494](../../headers/kernel.h#L494)
 
 ```c
 #define ENOTDIR
@@ -6702,7 +7122,7 @@ Invariants:
 
 ### `EISDIR`
 
-`macro` | [headers/kernel.h:479](../../headers/kernel.h#L479)
+`macro` | [headers/kernel.h:495](../../headers/kernel.h#L495)
 
 ```c
 #define EISDIR
@@ -6714,7 +7134,7 @@ Invariants:
 
 ### `EINVAL`
 
-`macro` | [headers/kernel.h:480](../../headers/kernel.h#L480)
+`macro` | [headers/kernel.h:496](../../headers/kernel.h#L496)
 
 ```c
 #define EINVAL
@@ -6726,7 +7146,7 @@ Invariants:
 
 ### `EFBIG`
 
-`macro` | [headers/kernel.h:481](../../headers/kernel.h#L481)
+`macro` | [headers/kernel.h:497](../../headers/kernel.h#L497)
 
 ```c
 #define EFBIG
@@ -6738,7 +7158,7 @@ Invariants:
 
 ### `ENOSPC`
 
-`macro` | [headers/kernel.h:482](../../headers/kernel.h#L482)
+`macro` | [headers/kernel.h:498](../../headers/kernel.h#L498)
 
 ```c
 #define ENOSPC
@@ -6750,7 +7170,7 @@ Invariants:
 
 ### `EAGAIN`
 
-`macro` | [headers/kernel.h:483](../../headers/kernel.h#L483)
+`macro` | [headers/kernel.h:499](../../headers/kernel.h#L499)
 
 ```c
 #define EAGAIN
@@ -6762,7 +7182,7 @@ Invariants:
 
 ### `ENODEV`
 
-`macro` | [headers/kernel.h:484](../../headers/kernel.h#L484)
+`macro` | [headers/kernel.h:500](../../headers/kernel.h#L500)
 
 ```c
 #define ENODEV
@@ -6774,7 +7194,7 @@ Invariants:
 
 ### `EMFILE`
 
-`macro` | [headers/kernel.h:485](../../headers/kernel.h#L485)
+`macro` | [headers/kernel.h:501](../../headers/kernel.h#L501)
 
 ```c
 #define EMFILE
@@ -6786,7 +7206,7 @@ Invariants:
 
 ### `ENOTTY`
 
-`macro` | [headers/kernel.h:486](../../headers/kernel.h#L486)
+`macro` | [headers/kernel.h:502](../../headers/kernel.h#L502)
 
 ```c
 #define ENOTTY
@@ -6798,7 +7218,7 @@ Invariants:
 
 ### `ESPIPE`
 
-`macro` | [headers/kernel.h:487](../../headers/kernel.h#L487)
+`macro` | [headers/kernel.h:503](../../headers/kernel.h#L503)
 
 ```c
 #define ESPIPE
@@ -6810,7 +7230,7 @@ Invariants:
 
 ### `EPIPE`
 
-`macro` | [headers/kernel.h:488](../../headers/kernel.h#L488)
+`macro` | [headers/kernel.h:504](../../headers/kernel.h#L504)
 
 ```c
 #define EPIPE
@@ -6822,7 +7242,7 @@ Invariants:
 
 ### `ENAMETOOLONG`
 
-`macro` | [headers/kernel.h:489](../../headers/kernel.h#L489)
+`macro` | [headers/kernel.h:505](../../headers/kernel.h#L505)
 
 ```c
 #define ENAMETOOLONG
@@ -6834,7 +7254,7 @@ Invariants:
 
 ### `KSYM_MAX`
 
-`macro` | [headers/kernel.h:597](../../headers/kernel.h#L597)
+`macro` | [headers/kernel.h:614](../../headers/kernel.h#L614)
 
 ```c
 #define KSYM_MAX
@@ -6846,7 +7266,7 @@ Invariants:
 
 ### `KPROG_MAX`
 
-`macro` | [headers/kernel.h:598](../../headers/kernel.h#L598)
+`macro` | [headers/kernel.h:615](../../headers/kernel.h#L615)
 
 ```c
 #define KPROG_MAX
@@ -6858,7 +7278,7 @@ Invariants:
 
 ### `EI_NIDENT`
 
-`macro` | [headers/kernel.h:703](../../headers/kernel.h#L703)
+`macro` | [headers/kernel.h:720](../../headers/kernel.h#L720)
 
 ```c
 #define EI_NIDENT
@@ -6872,7 +7292,7 @@ Minimal ELF64 definitions (used by shell_load, shell_run_elf_buf, SPAWN)
 
 ### `ET_REL`
 
-`macro` | [headers/kernel.h:728](../../headers/kernel.h#L728)
+`macro` | [headers/kernel.h:745](../../headers/kernel.h#L745)
 
 ```c
 #define ET_REL
@@ -6884,7 +7304,7 @@ Minimal ELF64 definitions (used by shell_load, shell_run_elf_buf, SPAWN)
 
 ### `ET_EXEC`
 
-`macro` | [headers/kernel.h:729](../../headers/kernel.h#L729)
+`macro` | [headers/kernel.h:746](../../headers/kernel.h#L746)
 
 ```c
 #define ET_EXEC
@@ -6896,7 +7316,7 @@ Minimal ELF64 definitions (used by shell_load, shell_run_elf_buf, SPAWN)
 
 ### `ET_DYN`
 
-`macro` | [headers/kernel.h:730](../../headers/kernel.h#L730)
+`macro` | [headers/kernel.h:747](../../headers/kernel.h#L747)
 
 ```c
 #define ET_DYN
@@ -6908,7 +7328,7 @@ Minimal ELF64 definitions (used by shell_load, shell_run_elf_buf, SPAWN)
 
 ### `USER_HEAP_CEIL`
 
-`macro` | [headers/kernel.h:737](../../headers/kernel.h#L737)
+`macro` | [headers/kernel.h:754](../../headers/kernel.h#L754)
 
 ```c
 #define USER_HEAP_CEIL
@@ -6924,7 +7344,7 @@ Replaces bare USER_BRK_END wherever a fresh user view is seeded; the DOOM_BACKBU
 
 ### `PTE_DEMAND`
 
-`macro` | [headers/kernel.h:771](../../headers/kernel.h#L771)
+`macro` | [headers/kernel.h:790](../../headers/kernel.h#L790)
 
 ```c
 #define PTE_DEMAND
@@ -6940,7 +7360,7 @@ The first touch, from ring 3 or a kernel copy into a user buffer, maps a zeroed 
 
 ### `PTE_DEMAND_READ`
 
-`macro` | [headers/kernel.h:772](../../headers/kernel.h#L772)
+`macro` | [headers/kernel.h:791](../../headers/kernel.h#L791)
 
 ```c
 #define PTE_DEMAND_READ
@@ -6952,7 +7372,7 @@ The first touch, from ring 3 or a kernel copy into a user buffer, maps a zeroed 
 
 ### `PTE_DEMAND_WRITE`
 
-`macro` | [headers/kernel.h:773](../../headers/kernel.h#L773)
+`macro` | [headers/kernel.h:792](../../headers/kernel.h#L792)
 
 ```c
 #define PTE_DEMAND_WRITE
@@ -6964,7 +7384,7 @@ The first touch, from ring 3 or a kernel copy into a user buffer, maps a zeroed 
 
 ### `PTE_DEMAND_EXEC`
 
-`macro` | [headers/kernel.h:774](../../headers/kernel.h#L774)
+`macro` | [headers/kernel.h:793](../../headers/kernel.h#L793)
 
 ```c
 #define PTE_DEMAND_EXEC
@@ -6976,7 +7396,7 @@ The first touch, from ring 3 or a kernel copy into a user buffer, maps a zeroed 
 
 ### `LINUX_PROT_READ`
 
-`macro` | [headers/kernel.h:775](../../headers/kernel.h#L775)
+`macro` | [headers/kernel.h:794](../../headers/kernel.h#L794)
 
 ```c
 #define LINUX_PROT_READ
@@ -6988,7 +7408,7 @@ The first touch, from ring 3 or a kernel copy into a user buffer, maps a zeroed 
 
 ### `LINUX_PROT_WRITE`
 
-`macro` | [headers/kernel.h:776](../../headers/kernel.h#L776)
+`macro` | [headers/kernel.h:795](../../headers/kernel.h#L795)
 
 ```c
 #define LINUX_PROT_WRITE
@@ -7000,7 +7420,7 @@ The first touch, from ring 3 or a kernel copy into a user buffer, maps a zeroed 
 
 ### `LINUX_PROT_EXEC`
 
-`macro` | [headers/kernel.h:777](../../headers/kernel.h#L777)
+`macro` | [headers/kernel.h:796](../../headers/kernel.h#L796)
 
 ```c
 #define LINUX_PROT_EXEC
@@ -7012,7 +7432,7 @@ The first touch, from ring 3 or a kernel copy into a user buffer, maps a zeroed 
 
 ### `KFD_MAX`
 
-`macro` | [headers/kernel.h:818](../../headers/kernel.h#L818)
+`macro` | [headers/kernel.h:837](../../headers/kernel.h#L837)
 
 ```c
 #define KFD_MAX
@@ -7024,7 +7444,7 @@ The first touch, from ring 3 or a kernel copy into a user buffer, maps a zeroed 
 
 ### `KEVENT_MAX`
 
-`macro` | [headers/kernel.h:859](../../headers/kernel.h#L859)
+`macro` | [headers/kernel.h:891](../../headers/kernel.h#L891)
 
 ```c
 #define KEVENT_MAX
@@ -7070,11 +7490,13 @@ E-flood tracer (serial.c)
 
 ### `kmalloc_fail_after`
 
-`variable` `extern` | [headers/kernel.h:163](../../headers/kernel.h#L163)
+`variable` `extern` | [headers/kernel.h:169](../../headers/kernel.h#L169)
 
 ```c
 extern long kmalloc_fail_after;
 ```
+
+else define kheap_guard_scan(call) ((void)0) endif
 
 ---
 
@@ -7082,7 +7504,7 @@ extern long kmalloc_fail_after;
 
 ### `kheap_size`
 
-`variable` `extern` | [headers/kernel.h:178](../../headers/kernel.h#L178)
+`variable` `extern` | [headers/kernel.h:184](../../headers/kernel.h#L184)
 
 ```c
 extern unsigned long kheap_size;
@@ -7096,7 +7518,7 @@ Bytes of kernel heap actually in use as the dlmalloc space: HEAP_SIZE clamped to
 
 ### `fs_cwd`
 
-`variable` `extern` | [headers/kernel.h:385](../../headers/kernel.h#L385)
+`variable` `extern` | [headers/kernel.h:391](../../headers/kernel.h#L391)
 
 ```c
 extern char fs_cwd[];
@@ -7108,7 +7530,7 @@ extern char fs_cwd[];
 
 ### `kerrno`
 
-`variable` `extern` | [headers/kernel.h:491](../../headers/kernel.h#L491)
+`variable` `extern` | [headers/kernel.h:507](../../headers/kernel.h#L507)
 
 ```c
 extern int kerrno;
@@ -7122,7 +7544,7 @@ define EBUSY 16 define ENOTDIR 20 define EISDIR 21 define EINVAL 22 define EFBIG
 
 ### `kstdin`
 
-`variable` `extern` | [headers/kernel.h:507](../../headers/kernel.h#L507)
+`variable` `extern` | [headers/kernel.h:523](../../headers/kernel.h#L523)
 
 ```c
 extern KFILE *kstdin;
@@ -7134,7 +7556,7 @@ extern KFILE *kstdin;
 
 ### `kstdout`
 
-`variable` `extern` | [headers/kernel.h:508](../../headers/kernel.h#L508)
+`variable` `extern` | [headers/kernel.h:524](../../headers/kernel.h#L524)
 
 ```c
 extern KFILE *kstdout;
@@ -7146,7 +7568,7 @@ extern KFILE *kstdout;
 
 ### `kstderr`
 
-`variable` `extern` | [headers/kernel.h:509](../../headers/kernel.h#L509)
+`variable` `extern` | [headers/kernel.h:525](../../headers/kernel.h#L525)
 
 ```c
 extern KFILE *kstderr;
@@ -7158,7 +7580,7 @@ extern KFILE *kstderr;
 
 ### `ksym_table`
 
-`variable` `extern` | [headers/kernel.h:612](../../headers/kernel.h#L612)
+`variable` `extern` | [headers/kernel.h:629](../../headers/kernel.h#L629)
 
 ```c
 extern KSym ksym_table[];
@@ -7170,7 +7592,7 @@ extern KSym ksym_table[];
 
 ### `ksym_count`
 
-`variable` `extern` | [headers/kernel.h:613](../../headers/kernel.h#L613)
+`variable` `extern` | [headers/kernel.h:630](../../headers/kernel.h#L630)
 
 ```c
 extern int ksym_count;
@@ -7182,7 +7604,7 @@ extern int ksym_count;
 
 ### `kprog_table`
 
-`variable` `extern` | [headers/kernel.h:614](../../headers/kernel.h#L614)
+`variable` `extern` | [headers/kernel.h:631](../../headers/kernel.h#L631)
 
 ```c
 extern KProg kprog_table[];
@@ -7194,7 +7616,7 @@ extern KProg kprog_table[];
 
 ### `kprog_count`
 
-`variable` `extern` | [headers/kernel.h:615](../../headers/kernel.h#L615)
+`variable` `extern` | [headers/kernel.h:632](../../headers/kernel.h#L632)
 
 ```c
 extern int kprog_count;
@@ -7206,7 +7628,7 @@ extern int kprog_count;
 
 ### `exec_return`
 
-`variable` `extern` | [headers/kernel.h:642](../../headers/kernel.h#L642)
+`variable` `extern` | [headers/kernel.h:659](../../headers/kernel.h#L659)
 
 ```c
 extern kjmpbuf exec_return;
@@ -7218,7 +7640,7 @@ extern kjmpbuf exec_return;
 
 ### `exec_exit_code`
 
-`variable` `extern` | [headers/kernel.h:643](../../headers/kernel.h#L643)
+`variable` `extern` | [headers/kernel.h:660](../../headers/kernel.h#L660)
 
 ```c
 extern int exec_exit_code;
@@ -7230,7 +7652,7 @@ extern int exec_exit_code;
 
 ### `shell_fg_active`
 
-`variable` `extern` | [headers/kernel.h:678](../../headers/kernel.h#L678)
+`variable` `extern` | [headers/kernel.h:695](../../headers/kernel.h#L695)
 
 ```c
 extern volatile int shell_fg_active;
@@ -7244,7 +7666,7 @@ Docstring: Nonzero while the shell blocks in a foreground wait.
 
 ### `g_brk`
 
-`variable` `extern` | [headers/kernel.h:696](../../headers/kernel.h#L696)
+`variable` `extern` | [headers/kernel.h:713](../../headers/kernel.h#L713)
 
 ```c
 extern unsigned long g_brk;
@@ -7258,7 +7680,7 @@ brk/mmap globals (loader.c)
 
 ### `g_brk_limit`
 
-`variable` `extern` | [headers/kernel.h:697](../../headers/kernel.h#L697)
+`variable` `extern` | [headers/kernel.h:714](../../headers/kernel.h#L714)
 
 ```c
 extern unsigned long g_brk_limit;
@@ -7270,7 +7692,7 @@ extern unsigned long g_brk_limit;
 
 ### `user_mmap_cur`
 
-`variable` `extern` | [headers/kernel.h:698](../../headers/kernel.h#L698)
+`variable` `extern` | [headers/kernel.h:715](../../headers/kernel.h#L715)
 
 ```c
 extern unsigned long user_mmap_cur;
@@ -7282,7 +7704,7 @@ extern unsigned long user_mmap_cur;
 
 ### `fd_lock`
 
-`variable` `extern` | [headers/kernel.h:837](../../headers/kernel.h#L837)
+`variable` `extern` | [headers/kernel.h:856](../../headers/kernel.h#L856)
 
 ```c
 extern spinlock_t fd_lock;
@@ -7298,7 +7720,7 @@ Lock order: sched_lock -> fd_lock (views are attached under sched_lock, mutated 
 
 ### `fs_lock`
 
-`variable` `extern` | [headers/kernel.h:869](../../headers/kernel.h#L869)
+`variable` `extern` | [headers/kernel.h:901](../../headers/kernel.h#L901)
 
 ```c
 extern spinlock_t fs_lock;
@@ -7314,7 +7736,7 @@ Leaf like fd_lock (never nested, never held across yields); heavy IO may delay a
 
 ### `kernel_end`
 
-`variable` `extern` | [headers/kernel.h:872](../../headers/kernel.h#L872)
+`variable` `extern` | [headers/kernel.h:904](../../headers/kernel.h#L904)
 
 ```c
 extern unsigned long kernel_end;
@@ -7328,7 +7750,7 @@ extern unsigned long kernel_end;
 
 ### `ramdisk_start`
 
-`variable` `extern` | [headers/kernel.h:873](../../headers/kernel.h#L873)
+`variable` `extern` | [headers/kernel.h:905](../../headers/kernel.h#L905)
 
 ```c
 extern char ramdisk_start[];
@@ -7340,7 +7762,7 @@ extern char ramdisk_start[];
 
 ### `ramdisk_end`
 
-`variable` `extern` | [headers/kernel.h:874](../../headers/kernel.h#L874)
+`variable` `extern` | [headers/kernel.h:906](../../headers/kernel.h#L906)
 
 ```c
 extern char ramdisk_end[];
@@ -7352,10 +7774,24 @@ extern char ramdisk_end[];
 
 ### `ramdisk_size`
 
-`variable` `extern` | [headers/kernel.h:875](../../headers/kernel.h#L875)
+`variable` `extern` | [headers/kernel.h:907](../../headers/kernel.h#L907)
 
 ```c
 extern char ramdisk_size[];
 ```
+
+---
+
+<a id="port_ramdisk_end"></a>
+
+### `port_ramdisk_end`
+
+`variable` `extern` | [headers/kernel.h:910](../../headers/kernel.h#L910)
+
+```c
+extern char port_ramdisk[], port_ramdisk_end[];
+```
+
+The same bytes on the device-tree ports (arch/common/ramdisk.S), which run where they are linked and so can subtract.
 
 ---

@@ -16,8 +16,10 @@ Solid arrows stay in this module, dashed arrows leave it.
 ```mermaid
 flowchart LR
     n_progs_paint_paint_c__main(["main"])
-    n_arch_arm64_libc_string_h__strlen["string.strlen"]
-    n_progs_paint_paint_c__main -.-> n_arch_arm64_libc_string_h__strlen
+    n_arch_common_libc_string_h__strlen["string.strlen"]
+    n_progs_bsdsec_h__pledge["bsdsec.pledge"]
+    n_progs_paint_paint_c__main -.-> n_arch_common_libc_string_h__strlen
+    n_progs_paint_paint_c__main -.-> n_progs_bsdsec_h__pledge
 ```
 
 ## Functions
@@ -26,7 +28,7 @@ flowchart LR
 
 ### `main`
 
-`function` | [progs/paint/paint.c:993](../../progs/paint/paint.c#L993)
+`function` | [progs/paint/paint.c:994](../../progs/paint/paint.c#L994)
 
 ```c
 int main(int argc, char **argv)
@@ -41,7 +43,7 @@ int main(int argc, char **argv)
 
 **Returns:** `int`
 
-*Calls:* [`strlen`](arch.arm64.libc.string.h.md#strlen)
+*Calls:* [`strlen`](arch.common.libc.string.h.md#strlen), [`pledge`](progs.bsdsec.h.md#pledge)
 
 ---
 
@@ -51,7 +53,7 @@ int main(int argc, char **argv)
 
 ### `STB_IMAGE_IMPLEMENTATION`
 
-`macro` | [progs/paint/paint.c:27](../../progs/paint/paint.c#L27)
+`macro` | [progs/paint/paint.c:28](../../progs/paint/paint.c#L28)
 
 ```c
 #define STB_IMAGE_IMPLEMENTATION
@@ -63,7 +65,7 @@ int main(int argc, char **argv)
 
 ### `STBI_ONLY_PNG`
 
-`macro` | [progs/paint/paint.c:28](../../progs/paint/paint.c#L28)
+`macro` | [progs/paint/paint.c:29](../../progs/paint/paint.c#L29)
 
 ```c
 #define STBI_ONLY_PNG
@@ -75,7 +77,7 @@ int main(int argc, char **argv)
 
 ### `STBI_NO_STDIO`
 
-`macro` | [progs/paint/paint.c:29](../../progs/paint/paint.c#L29)
+`macro` | [progs/paint/paint.c:30](../../progs/paint/paint.c#L30)
 
 ```c
 #define STBI_NO_STDIO
@@ -87,7 +89,7 @@ int main(int argc, char **argv)
 
 ### `PAINT_W`
 
-`macro` | [progs/paint/paint.c:33](../../progs/paint/paint.c#L33)
+`macro` | [progs/paint/paint.c:34](../../progs/paint/paint.c#L34)
 
 ```c
 #define PAINT_W
@@ -101,7 +103,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_N`
 
-`macro` | [progs/paint/paint.c:35](../../progs/paint/paint.c#L35)
+`macro` | [progs/paint/paint.c:36](../../progs/paint/paint.c#L36)
 
 ```c
 #define PAINT_N
@@ -113,7 +115,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_PATH_MAX`
 
-`macro` | [progs/paint/paint.c:36](../../progs/paint/paint.c#L36)
+`macro` | [progs/paint/paint.c:37](../../progs/paint/paint.c#L37)
 
 ```c
 #define PAINT_PATH_MAX
@@ -125,7 +127,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_FILE_MAX`
 
-`macro` | [progs/paint/paint.c:37](../../progs/paint/paint.c#L37)
+`macro` | [progs/paint/paint.c:38](../../progs/paint/paint.c#L38)
 
 ```c
 #define PAINT_FILE_MAX
@@ -137,7 +139,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_STATUS_MAX`
 
-`macro` | [progs/paint/paint.c:38](../../progs/paint/paint.c#L38)
+`macro` | [progs/paint/paint.c:39](../../progs/paint/paint.c#L39)
 
 ```c
 #define PAINT_STATUS_MAX
@@ -149,7 +151,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_UI_MEMORY`
 
-`macro` | [progs/paint/paint.c:39](../../progs/paint/paint.c#L39)
+`macro` | [progs/paint/paint.c:40](../../progs/paint/paint.c#L40)
 
 ```c
 #define PAINT_UI_MEMORY
@@ -161,7 +163,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_PNG_MAX`
 
-`macro` | [progs/paint/paint.c:40](../../progs/paint/paint.c#L40)
+`macro` | [progs/paint/paint.c:41](../../progs/paint/paint.c#L41)
 
 ```c
 #define PAINT_PNG_MAX
@@ -173,7 +175,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_PNG_MAX_DIM`
 
-`macro` | [progs/paint/paint.c:41](../../progs/paint/paint.c#L41)
+`macro` | [progs/paint/paint.c:42](../../progs/paint/paint.c#L42)
 
 ```c
 #define PAINT_PNG_MAX_DIM
@@ -185,7 +187,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_TITLE`
 
-`macro` | [progs/paint/paint.c:42](../../progs/paint/paint.c#L42)
+`macro` | [progs/paint/paint.c:43](../../progs/paint/paint.c#L43)
 
 ```c
 #define PAINT_TITLE
@@ -197,7 +199,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_DEFAULT_PATH`
 
-`macro` | [progs/paint/paint.c:43](../../progs/paint/paint.c#L43)
+`macro` | [progs/paint/paint.c:44](../../progs/paint/paint.c#L44)
 
 ```c
 #define PAINT_DEFAULT_PATH
@@ -209,7 +211,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_PANEL_TITLE`
 
-`macro` | [progs/paint/paint.c:44](../../progs/paint/paint.c#L44)
+`macro` | [progs/paint/paint.c:45](../../progs/paint/paint.c#L45)
 
 ```c
 #define PAINT_PANEL_TITLE
@@ -221,7 +223,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_FILE_BTN_W`
 
-`macro` | [progs/paint/paint.c:45](../../progs/paint/paint.c#L45)
+`macro` | [progs/paint/paint.c:46](../../progs/paint/paint.c#L46)
 
 ```c
 #define PAINT_FILE_BTN_W
@@ -233,7 +235,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_FRAME_MS`
 
-`macro` | [progs/paint/paint.c:46](../../progs/paint/paint.c#L46)
+`macro` | [progs/paint/paint.c:47](../../progs/paint/paint.c#L47)
 
 ```c
 #define PAINT_FRAME_MS
@@ -245,7 +247,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_FRAME_ATTEMPTS`
 
-`macro` | [progs/paint/paint.c:47](../../progs/paint/paint.c#L47)
+`macro` | [progs/paint/paint.c:48](../../progs/paint/paint.c#L48)
 
 ```c
 #define PAINT_FRAME_ATTEMPTS
@@ -257,7 +259,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_NCOLORS`
 
-`macro` | [progs/paint/paint.c:48](../../progs/paint/paint.c#L48)
+`macro` | [progs/paint/paint.c:49](../../progs/paint/paint.c#L49)
 
 ```c
 #define PAINT_NCOLORS
@@ -269,7 +271,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_NSIZES`
 
-`macro` | [progs/paint/paint.c:49](../../progs/paint/paint.c#L49)
+`macro` | [progs/paint/paint.c:50](../../progs/paint/paint.c#L50)
 
 ```c
 #define PAINT_NSIZES
@@ -281,7 +283,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_NTOOLS`
 
-`macro` | [progs/paint/paint.c:50](../../progs/paint/paint.c#L50)
+`macro` | [progs/paint/paint.c:51](../../progs/paint/paint.c#L51)
 
 ```c
 #define PAINT_NTOOLS
@@ -293,7 +295,7 @@ Central configuration: every bound, tool, path, label and limit.
 
 ### `PAINT_TOOL_BRUSH`
 
-`macro` | [progs/paint/paint.c:53](../../progs/paint/paint.c#L53)
+`macro` | [progs/paint/paint.c:54](../../progs/paint/paint.c#L54)
 
 ```c
 #define PAINT_TOOL_BRUSH
@@ -307,7 +309,7 @@ Tool ids in toolbar order.
 
 ### `PAINT_TOOL_LINE`
 
-`macro` | [progs/paint/paint.c:54](../../progs/paint/paint.c#L54)
+`macro` | [progs/paint/paint.c:55](../../progs/paint/paint.c#L55)
 
 ```c
 #define PAINT_TOOL_LINE
@@ -319,7 +321,7 @@ Tool ids in toolbar order.
 
 ### `PAINT_TOOL_RECT`
 
-`macro` | [progs/paint/paint.c:55](../../progs/paint/paint.c#L55)
+`macro` | [progs/paint/paint.c:56](../../progs/paint/paint.c#L56)
 
 ```c
 #define PAINT_TOOL_RECT
@@ -331,7 +333,7 @@ Tool ids in toolbar order.
 
 ### `PAINT_TOOL_CIRCLE`
 
-`macro` | [progs/paint/paint.c:56](../../progs/paint/paint.c#L56)
+`macro` | [progs/paint/paint.c:57](../../progs/paint/paint.c#L57)
 
 ```c
 #define PAINT_TOOL_CIRCLE
@@ -343,7 +345,7 @@ Tool ids in toolbar order.
 
 ### `PAINT_TOOL_FILL`
 
-`macro` | [progs/paint/paint.c:57](../../progs/paint/paint.c#L57)
+`macro` | [progs/paint/paint.c:58](../../progs/paint/paint.c#L58)
 
 ```c
 #define PAINT_TOOL_FILL
@@ -355,7 +357,7 @@ Tool ids in toolbar order.
 
 ### `PAINT_TOOL_ERASER`
 
-`macro` | [progs/paint/paint.c:58](../../progs/paint/paint.c#L58)
+`macro` | [progs/paint/paint.c:59](../../progs/paint/paint.c#L59)
 
 ```c
 #define PAINT_TOOL_ERASER

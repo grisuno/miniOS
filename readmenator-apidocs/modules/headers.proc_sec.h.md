@@ -1,13 +1,13 @@
 # `headers/proc_sec.h`
 
-> Source: [headers/proc_sec.h:1](../../headers/proc_sec.h#L1) | language `h` | coverage 50.0% | [API index](../index.md)
+> Source: [headers/proc_sec.h:1](../../headers/proc_sec.h#L1) | language `h` | coverage 60.0% | [API index](../index.md)
 
 Docstring: proc_sec.h -- per-process security state behind the Linux
 
 ## Contents
 
-- **Functions:** [`proc_sec_inherit`](#proc_sec_inherit), [`proc_sec_release`](#proc_sec_release), [`proc_sec_exec`](#proc_sec_exec), [`proc_sec_set_exe`](#proc_sec_set_exe), [`proc_sec_exe`](#proc_sec_exe), [`it`](#it), [`proc_sec_filter`](#proc_sec_filter), [`proc_sec_prctl`](#proc_sec_prctl), [`proc_sec_seccomp`](#proc_sec_seccomp)
-- **Macros:** [`SECCOMP_FILTERS_MAX`](#seccomp_filters_max), [`SECCOMP_KILL_EXIT`](#seccomp_kill_exit)
+- **Functions:** [`proc_sec_inherit`](#proc_sec_inherit), [`proc_sec_release`](#proc_sec_release), [`proc_sec_exec`](#proc_sec_exec), [`proc_sec_set_exe`](#proc_sec_set_exe), [`proc_sec_exe`](#proc_sec_exe), [`proc_sec_set_args`](#proc_sec_set_args), [`proc_sec_args`](#proc_sec_args), [`it`](#it), [`proc_sec_filter`](#proc_sec_filter), [`proc_sec_prctl`](#proc_sec_prctl), [`proc_sec_seccomp`](#proc_sec_seccomp)
+- **Macros:** [`SECCOMP_FILTERS_MAX`](#seccomp_filters_max), [`SECCOMP_KILL_EXIT`](#seccomp_kill_exit), [`PROC_SEC_ARGS_MAX`](#proc_sec_args_max)
 
 ## Functions
 
@@ -30,7 +30,7 @@ Lifecycle (callers hold sched_lock where noted in sched.c).
 | `child` | `int` |  |  |
 | `parent` | `int` |  |  |
 
-*Called by:* [`arm64_clone`](arch.arm64.clone.c.md#arm64_clone), [`do_fork_ex`](kernel.sched.c.md#do_fork_ex), [`do_thread_spawn`](kernel.sched.c.md#do_thread_spawn)
+*Called by:* [`port_clone`](arch.common.clone.c.md#port_clone), [`do_fork_ex`](kernel.sched.c.md#do_fork_ex), [`do_thread_spawn`](kernel.sched.c.md#do_thread_spawn)
 
 ---
 
@@ -70,7 +70,7 @@ void proc_sec_exec(int pid);
 |---|---|---|---|
 | `pid` | `int` |  |  |
 
-*Called by:* [`arm64_exec`](arch.arm64.clone.c.md#arm64_exec), [`do_execve`](kernel.sched.c.md#do_execve)
+*Called by:* [`port_exec`](arch.common.clone.c.md#port_exec), [`do_execve`](kernel.sched.c.md#do_execve)
 
 ---
 
@@ -119,11 +119,61 @@ Resolved image path of pid ("" when unknown).
 
 ---
 
+<a id="proc_sec_set_args"></a>
+
+### `proc_sec_set_args`
+
+`function` | [headers/proc_sec.h:34](../../headers/proc_sec.h#L34)
+
+```c
+void proc_sec_set_args(int pid, int argc, char *const *argv);
+```
+
+Keep a copy of a new image's argv (kernel strings).
+
+Without memory for it the process runs and its cmdline reads empty.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `pid` | `int` |  |  |
+| `argc` | `int` |  |  |
+| `argv` | `char *const *` |  |  |
+
+*Called by:* [`port_exec`](arch.common.clone.c.md#port_exec), [`proc_spawn_elf`](arch.common.task.c.md#proc_spawn_elf), [`do_execve`](kernel.sched.c.md#do_execve)
+
+---
+
+<a id="proc_sec_args"></a>
+
+### `proc_sec_args`
+
+`function` | [headers/proc_sec.h:36](../../headers/proc_sec.h#L36)
+
+```c
+unsigned proc_sec_args(int pid, char *out, unsigned cap);
+```
+
+Copy pid's argv, each string NUL-terminated, into out; the length.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `pid` | `int` |  |  |
+| `out` | `char *` |  |  |
+| `cap` | `unsigned` |  |  |
+
+**Returns:** `unsigned`
+
+---
+
 <a id="it"></a>
 
 ### `it`
 
-`function` | [headers/proc_sec.h:31](../../headers/proc_sec.h#L31)
+`function` | [headers/proc_sec.h:39](../../headers/proc_sec.h#L39)
 
 ```c
 * the syscall must answer in *ret when a filter decided it (ERRNO, TRACE, * USER_NOTIF);
@@ -143,7 +193,7 @@ Resolved image path of pid ("" when unknown).
 
 ### `proc_sec_filter`
 
-`function` | [headers/proc_sec.h:34](../../headers/proc_sec.h#L34)
+`function` | [headers/proc_sec.h:42](../../headers/proc_sec.h#L42)
 
 ```c
 int proc_sec_filter(long n, long a1, long a2, long a3, long a4, long a5, long a6, long *ret);
@@ -168,7 +218,7 @@ Returns 1 and stores the value the syscall must answer in *ret when a filter dec
 
 **Returns:** `int`
 
-*Called by:* [`arm64_syscall`](arch.arm64.linux_sys.c.md#arm64_syscall)
+*Called by:* [`port_syscall`](arch.common.linux_sys.c.md#port_syscall)
 
 ---
 
@@ -176,7 +226,7 @@ Returns 1 and stores the value the syscall must answer in *ret when a filter dec
 
 ### `proc_sec_prctl`
 
-`function` | [headers/proc_sec.h:36](../../headers/proc_sec.h#L36)
+`function` | [headers/proc_sec.h:44](../../headers/proc_sec.h#L44)
 
 ```c
 long proc_sec_prctl(long option, long a2, long a3, long a4, long a5);
@@ -194,7 +244,7 @@ long proc_sec_prctl(long option, long a2, long a3, long a4, long a5);
 
 **Returns:** `long`
 
-*Called by:* [`arm64_syscall`](arch.arm64.linux_sys.c.md#arm64_syscall)
+*Called by:* [`port_syscall`](arch.common.linux_sys.c.md#port_syscall)
 
 ---
 
@@ -202,7 +252,7 @@ long proc_sec_prctl(long option, long a2, long a3, long a4, long a5);
 
 ### `proc_sec_seccomp`
 
-`function` | [headers/proc_sec.h:37](../../headers/proc_sec.h#L37)
+`function` | [headers/proc_sec.h:45](../../headers/proc_sec.h#L45)
 
 ```c
 long proc_sec_seccomp(long op, long flags, long uargs);
@@ -218,7 +268,7 @@ long proc_sec_seccomp(long op, long flags, long uargs);
 
 **Returns:** `long`
 
-*Called by:* [`arm64_syscall`](arch.arm64.linux_sys.c.md#arm64_syscall)
+*Called by:* [`port_syscall`](arch.common.linux_sys.c.md#port_syscall)
 
 ---
 
@@ -249,5 +299,19 @@ Stacked filters per process and instructions per filter.
 ```
 
 Exit code of a process or thread a filter kills: a death by SIGSYS (31), recorded negative like every MiniOS signal death, so wait4 reports WIFSIGNALED with WTERMSIG == SIGSYS.
+
+---
+
+<a id="proc_sec_args_max"></a>
+
+### `PROC_SEC_ARGS_MAX`
+
+`macro` | [headers/proc_sec.h:31](../../headers/proc_sec.h#L31)
+
+```c
+#define PROC_SEC_ARGS_MAX
+```
+
+Bytes of argv kept for /proc/<pid>/cmdline.
 
 ---

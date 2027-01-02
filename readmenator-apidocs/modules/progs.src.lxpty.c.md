@@ -15,11 +15,11 @@ Solid arrows stay in this module, dashed arrows leave it.
 flowchart LR
     n_progs_src_lxpty_c__main(["main"])
     n_progs_src_lxpty_c__CHECK(["CHECK"])
-    n_arch_arm64_libc_string_h__memcmp["string.memcmp"]
-    n_arch_arm64_libc_string_h__memset["string.memset"]
+    n_arch_common_libc_string_h__memcmp["string.memcmp"]
+    n_arch_common_libc_string_h__memset["string.memset"]
     n_progs_src_lxpty_c__main --> n_progs_src_lxpty_c__CHECK
-    n_progs_src_lxpty_c__main -.-> n_arch_arm64_libc_string_h__memcmp
-    n_progs_src_lxpty_c__main -.-> n_arch_arm64_libc_string_h__memset
+    n_progs_src_lxpty_c__main -.-> n_arch_common_libc_string_h__memcmp
+    n_progs_src_lxpty_c__main -.-> n_arch_common_libc_string_h__memset
 ```
 
 ## Functions
@@ -36,7 +36,7 @@ int main(void)
 
 **Returns:** `int`
 
-*Calls:* [`memcmp`](arch.arm64.libc.string.h.md#memcmp), [`memset`](arch.arm64.libc.string.h.md#memset), [`CHECK`](#check)
+*Calls:* [`memcmp`](arch.common.libc.string.h.md#memcmp), [`memset`](arch.common.libc.string.h.md#memset), [`CHECK`](#check)
 
 ---
 

@@ -7,7 +7,7 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md), [KB_tools_p
 - Language: c
 - Symbols:
   - `main` (function, line 14) `int main(void)`
-- Depends on: `arch/arm64/libc/stdio.h`, `progs/minios_abi.h`
+- Depends on: `arch/common/libc/stdio.h`, `progs/minios_abi.h`
 
 ## tools/arm64_deps.sh
 - Doc: Libraries for the arm64 programs that need more than the cross C library: the full FreeDom, the...
@@ -48,16 +48,157 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md), [KB_tools_p
   - `proxy` (method, line 195) `def proxy(self)`
 - Depends on: `kernel/select.c`
 
+## tools/bx3d_pack.py
+- Doc: reusable BX3D scene-pack codec for MiniOS.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `BX3DPackConfig` (class, line 30) `class BX3DPackConfig`
+  - `_bayer_threshold` (function, line 61) `def _bayer_threshold(cfg)`
+  - `_linear` (function, line 68) `def _linear(c)`
+  - `fit_palette` (function, line 72) `def fit_palette(views, cfg)`
+  - `cells_of` (function, line 101) `def cells_of(img, cfg)`
+  - `dither_cells` (function, line 107) `def dither_cells(img, pal, cfg)`
+  - `_look_matrix` (function, line 128) `def _look_matrix(cfg)`
+  - `_assign` (function, line 138) `def _assign(f, book_f)`
+  - `build_library` (function, line 154) `def build_library(patterns, weights, cfg, seed_off)`
+  - `encode_views` (function, line 206) `def encode_views(views, pal, cfg)`
+  - `pack_glyphs` (function, line 250) `def pack_glyphs(book, cfg)`
+  - `sprite_from_image` (function, line 255) `def sprite_from_image(img, pal, alpha_cutoff)`
+  - `sprite_from_indexed` (function, line 267) `def sprite_from_indexed(width, height, pixels)`
+  - `write_pack` (function, line 273) `def write_pack(path, pal, libs, codes, attrs, cfg, sprites)`
+  - `decode_view` (function, line 305) `def decode_view(view_idx, libs, codes, attrs, pal, cfg)`
+  - `_Selftest` (class, line 323) `class _Selftest`
+  - `main` (function, line 355) `def main()`
+  - `cells_w` (method, line 47) `def cells_w(self)`
+  - `cells_h` (method, line 51) `def cells_h(self)`
+  - `__init__` (method, line 325) `def __init__(self, cfg)`
+  - `run` (method, line 328) `def run(self)`
+- Imported by: `tools/bx3d_render_bob.py`, `tools/bx3d_render_ride.py`, `tools/bx3d_render_trench.py`, `tools/bx3d_tilegen.py`, `tools/test_bx3d.py`
+
+## tools/bx3d_render_bob.py
+- Doc: render the Bob-omb Battlefield level pack.
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `on_bridge` (function, line 83) `def on_bridge(x, z)`
+  - `in_moat` (function, line 87) `def in_moat(x, z)`
+  - `terrain_h` (function, line 92) `def terrain_h(x, z)`
+  - `dist_path` (function, line 111) `def dist_path(x, z)`
+  - `sky_colors` (function, line 122) `def sky_colors(az, el)`
+  - `build_objects` (function, line 148) `def build_objects()`
+  - `_ellipse_pts` (function, line 269) `def _ellipse_pts(cx, cy, rx, ry, n)`
+  - `render_view` (function, line 274) `def render_view(job)`
+  - `_load_ref_sheet` (function, line 761) `def _load_ref_sheet()`
+  - `_ref_crop` (function, line 772) `def _ref_crop(box)`
+  - `sprite_canvas` (function, line 823) `def sprite_canvas(w, h, scale)`
+  - `sp_poly` (function, line 828) `def sp_poly(d, s, pts, col, outline, width)`
+  - `sp_ellipse` (function, line 835) `def sp_ellipse(d, s, box, col, outline, width)`
+  - `sp_rect` (function, line 840) `def sp_rect(d, s, box, col, outline)`
+  - `finish` (function, line 844) `def finish(im, w, h)`
+  - `mario_sprite` (function, line 848) `def mario_sprite(pose)`
+  - `write_mario_icon` (function, line 859) `def write_mario_icon(path)`
+  - `coin_sprite` (function, line 864) `def coin_sprite(size, frame)`
+  - `chomp_sprite` (function, line 891) `def chomp_sprite(size, mouth)`
+  - `king_sprite` (function, line 917) `def king_sprite(size)`
+  - `star_sprite` (function, line 948) `def star_sprite(size)`
+  - `build_sprites` (function, line 974) `def build_sprites(pal)`
+  - `cell_index` (function, line 991) `def cell_index(gx, gz)`
+  - `cell_xy` (function, line 995) `def cell_xy(gx, gz)`
+  - `world_cell` (function, line 1000) `def world_cell(x, z)`
+  - `build_visibility` (function, line 1006) `def build_visibility()`
+  - `write_bobmap` (function, line 1034) `def write_bobmap(path)`
+  - `_job` (function, line 1113) `def _job(job)`
+  - `main` (function, line 1117) `def main()`
+  - `project` (function, line 379) `def project(px, py, pz)`
+  - `project_terrain` (function, line 387) `def project_terrain(px, pz, lift)`
+  - `paint` (function, line 391) `def paint(poly, colr, f)`
+  - `screen_poly` (function, line 408) `def screen_poly(f, cx_, cy_, rx, ry, n)`
+  - `paint_rect` (function, line 411) `def paint_rect(f, x0, y0, x1, y1, colr)`
+- Depends on: `tools/bx3d_pack.py`
+
+## tools/bx3d_render_ride.py
+- Doc: render the Fake3D Ride scene pack for MiniOS.
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `smooth` (function, line 37) `def smooth(a, b, x)`
+  - `track` (function, line 42) `def track(n)`
+  - `value_noise` (function, line 51) `def value_noise(x, z, scale, seed)`
+  - `build_world` (function, line 61) `def build_world()`
+  - `bilinear` (function, line 89) `def bilinear(m, x, z)`
+  - `scenery` (function, line 100) `def scenery(w)`
+  - `sky` (function, line 123) `def sky(az, el)`
+  - `render` (function, line 134) `def render(view, w, things)`
+  - `_job` (function, line 279) `def _job(view)`
+  - `car_sprite` (function, line 287) `def car_sprite(turn)`
+  - `main` (function, line 355) `def main()`
+  - `project` (function, line 205) `def project(px, py, pz)`
+  - `paint` (function, line 218) `def paint(polygon, colour, f)`
+  - `box` (function, line 301) `def box(x0, y0, x1, y1, c)`
+  - `both` (function, line 304) `def both(x0, y0, x1, y1, c)`
+- Depends on: `tools/bx3d_pack.py`
+
+## tools/bx3d_render_trench.py
+- Doc: build the Trench Run scene pack for MiniOS.
+- Layer: presentation
+- Language: py
+- Symbols:
+  - `load_views` (function, line 38) `def load_views(path, upstream)`
+  - `trench_palette` (function, line 48) `def trench_palette()`
+  - `convert_view` (function, line 60) `def convert_view(v)`
+  - `SpriteArt` (class, line 73) `class SpriteArt`
+  - `ship_sprite` (function, line 100) `def ship_sprite(roll)`
+  - `pod_sprite` (function, line 123) `def pod_sprite(floor)`
+  - `orb_sprite` (function, line 144) `def orb_sprite()`
+  - `vent_sprite` (function, line 152) `def vent_sprite()`
+  - `_scaled` (function, line 163) `def _scaled(im, w, h)`
+  - `build_sprites` (function, line 167) `def build_sprites(pal)`
+  - `main` (function, line 182) `def main()`
+  - `__init__` (method, line 77) `def __init__(self, w, h)`
+  - `poly` (method, line 82) `def poly(self, pts, fill, outline)`
+  - `ellipse` (method, line 88) `def ellipse(self, x, y, r, fill, outline)`
+  - `rect` (method, line 92) `def rect(self, x0, y0, x1, y1, fill, outline)`
+  - `result` (method, line 96) `def result(self)`
+- Depends on: `tools/bx3d_pack.py`
+
+## tools/bx3d_tilegen.py
+- Doc: tile-map level generator for MiniOS BX3D games.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `TileGenConfig` (class, line 40) `class TileGenConfig`
+  - `Grid` (class, line 114) `class Grid`
+  - `validate_grid` (function, line 142) `def validate_grid(rows, cfg)`
+  - `load_grid_file` (function, line 207) `def load_grid_file(path)`
+  - `build_metadata` (function, line 213) `def build_metadata(grid)`
+  - `_raycast_arrays` (function, line 242) `def _raycast_arrays()`
+  - `render_cell_view` (function, line 246) `def render_cell_view(grid, gx, gz, heading)`
+  - `render_views` (function, line 384) `def render_views(grid)`
+  - `make_sprites` (function, line 393) `def make_sprites(pal)`
+  - `build_pack` (function, line 419) `def build_pack(grid, out_path)`
+  - `parse_pack` (function, line 435) `def parse_pack(path)`
+  - `random_grid` (function, line 450) `def random_grid(seed, size, cfg)`
+  - `main` (function, line 504) `def main()`
+  - `pack_cfg` (method, line 56) `def pack_cfg(self)`
+  - `__init__` (method, line 115) `def __init__(self, rows, cfg)`
+  - `kind` (method, line 125) `def kind(self, x, z)`
+  - `blocked` (method, line 135) `def blocked(self, x, z)`
+  - `coin` (function, line 394) `def coin(size)`
+  - `star` (function, line 402) `def star(size)`
+- Depends on: `tools/bx3d_pack.py`
+- Imported by: `tools/test_bx3d.py`
+
 ## tools/check_abi_numbers.py
 - Doc: MiniOS syscall numbers vs Linux x86-64 truth.
 - Layer: utility
 - Language: py
 - Symbols:
-  - `normalize` (function, line 142) `def normalize(minios_name)`
-  - `parse_abi` (function, line 146) `def parse_abi(path)`
-  - `parse_ld_stubs` (function, line 157) `def parse_ld_stubs(path)`
-  - `parse_dispatch` (function, line 164) `def parse_dispatch(path)`
-  - `main` (function, line 177) `def main()`
+  - `normalize` (function, line 138) `def normalize(minios_name)`
+  - `parse_abi` (function, line 142) `def parse_abi(path)`
+  - `parse_ld_stubs` (function, line 153) `def parse_ld_stubs(path)`
+  - `parse_dispatch` (function, line 160) `def parse_dispatch(path)`
+  - `main` (function, line 173) `def main()`
 
 ## tools/check_addons.py
 - Doc: validate the MiniOS addon marketplace index.
@@ -347,124 +488,6 @@ Pages: [KB_tools.md](KB_tools.md), [KB_tools_p2.md](KB_tools_p2.md), [KB_tools_p
   - `mutant` (function, line 20)
   - `lisp_mut` (function, line 41)
   - `mut_usage` (function, line 63)
-
-## tools/make_usb.sh
-- Doc: Build the MiniOS bootable USB image and optionally write it to a device.
-- Layer: utility
-- Language: sh
-- Symbols:
-  - `usage` (function, line 40)
-  - `wizard` (function, line 56)
-
-## tools/mbr_table.py
-- Doc: write the four primary entries of a disk image's MBR.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `Config` (class, line 20) `class Config`
-  - `parse` (function, line 33) `def parse(text)`
-  - `check_layout` (function, line 44) `def check_layout(entries, total)`
-  - `write_table` (function, line 55) `def write_table(path, entries)`
-  - `main` (function, line 74) `def main(argv)`
-
-## tools/minifs_dump.py
-- Doc: Dump/inspect a MiniFS filesystem image.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `u16` (function, line 13) `def u16(d, o)`
-  - `u32` (function, line 14) `def u32(d, o)`
-  - `mode_str` (function, line 16) `def mode_str(m)`
-  - `FS` (class, line 25) `class FS`
-  - `main` (function, line 106) `def main()`
-  - `__init__` (method, line 26) `def __init__(self, fn)`
-  - `blk` (method, line 29) `def blk(self, n)`
-  - `_sb` (method, line 30) `def _sb(self)`
-  - `inode` (method, line 38) `def inode(self, i)`
-  - `read` (method, line 48) `def read(self, ino)`
-  - `resolve` (method, line 68) `def resolve(self, path)`
-  - `ls` (method, line 87) `def ls(self, ino, prefix)`
-
-## tools/minifs_fsck.py
-- Doc: Check MiniFS filesystem consistency.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `u16` (function, line 13) `def u16(d, o)`
-  - `u32` (function, line 14) `def u32(d, o)`
-  - `crc32` (function, line 15) `def crc32(data)`
-  - `FSCK` (class, line 23) `class FSCK`
-  - `main` (function, line 173) `def main()`
-  - `__init__` (method, line 24) `def __init__(self, fn)`
-  - `_find_base` (method, line 31) `def _find_base(self)`
-  - `blk` (method, line 49) `def blk(self, n)`
-  - `_sb` (method, line 52) `def _sb(self)`
-  - `inode` (method, line 58) `def inode(self, i)`
-  - `inode_crc_ok` (method, line 65) `def inode_crc_ok(self, i)`
-  - `read` (method, line 71) `def read(self, ino)`
-  - `err` (method, line 86) `def err(self, msg)`
-  - `mark_block` (method, line 88) `def mark_block(self, n)`
-  - `scan_inode` (method, line 93) `def scan_inode(self, i)`
-  - `scan_dir` (method, line 105) `def scan_dir(self, ino)`
-  - `bitmap_free` (method, line 137) `def bitmap_free(self, start, count)`
-  - `check_counters` (method, line 146) `def check_counters(self)`
-  - `run` (method, line 161) `def run(self)`
-
-## tools/minifs_saves.py
-- Doc: preserve the guest's saves/ dir across image rebuilds.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `u16` (function, line 53) `def u16(d, o)`
-  - `u32` (function, line 57) `def u32(d, o)`
-  - `Image` (class, line 61) `class Image`
-  - `FS` (class, line 85) `class FS`
-  - `valid_name` (function, line 216) `def valid_name(nm)`
-  - `strict_name` (function, line 224) `def strict_name(nm)`
-  - `find_partition_base` (function, line 233) `def find_partition_base(fn)`
-  - `cmd_backup` (function, line 271) `def cmd_backup(img_path, stage)`
-  - `main` (function, line 343) `def main(argv)`
-  - `__init__` (method, line 64) `def __init__(self, fn, base)`
-  - `close` (method, line 72) `def close(self)`
-  - `blk` (method, line 75) `def blk(self, n)`
-  - `__init__` (method, line 86) `def __init__(self, img)`
-  - `inode` (method, line 95) `def inode(self, i)`
-  - `is_dir` (method, line 110) `def is_dir(self, st)`
-  - `read_file` (method, line 113) `def read_file(self, ino)`
-  - `listdir` (method, line 146) `def listdir(self, ino)`
-  - `read_file_dir` (method, line 165) `def read_file_dir(self, ino)`
-  - `read_file_raw` (method, line 173) `def read_file_raw(self, st)`
-  - `resolve` (method, line 197) `def resolve(self, path)`
-  - `walk` (function, line 293) `def walk(dir_ino, rel)`
-
-## tools/minios_cli.py
-- Doc: — drive MiniOS through the MCP bridge, not by hand.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `Client` (class, line 38) `class Client`
-  - `main` (function, line 100) `def main()`
-  - `__init__` (method, line 39) `def __init__(self)`
-  - `request` (method, line 56) `def request(self, method, params)`
-  - `tool` (method, line 77) `def tool(self, name, params)`
-  - `close` (method, line 87) `def close(self)`
-- Depends on: `kernel/select.c`
-
-## tools/minios_gui.py
-- Doc: — inject VGA-mode input and capture the framebuffer.
-- Layer: utility
-- Language: py
-- Symbols:
-  - `read_serial` (function, line 50) `def read_serial(master, timeout)`
-  - `QMP` (class, line 66) `class QMP`
-  - `main` (function, line 118) `def main()`
-  - `__init__` (method, line 67) `def __init__(self, path)`
-  - `cmd` (method, line 79) `def cmd(self, obj)`
-  - `_recv` (method, line 83) `def _recv(self)`
-  - `mouse` (method, line 98) `def mouse(self, dx, dy, click)`
-  - `key` (method, line 108) `def key(self, qcode, up)`
-  - `screendump` (method, line 114) `def screendump(self, path)`
-- Depends on: `kernel/select.c`
 
 
 Next: [KB_tools_p2.md](KB_tools_p2.md)

@@ -1,23 +1,90 @@
 # Architecture (page 5 of 5)
 Previous: [ARCHITECTURE_p4.md](ARCHITECTURE_p4.md)
 
+## Internal Dependencies (continued)
+- `tests/test_usbhid.c` -> `headers/drivers/usbhid.h`
+- `tests/test_utf8.c` -> `arch/common/libc/stdio.h`
+- `tests/test_utf8.c` -> `progs/utf8.h`
+- `tests/test_vedit_build.c` -> `arch/common/libc/stdio.h`
+- `tests/test_vedit_build.c` -> `arch/common/libc/string.h`
+- `tests/test_vma.c` -> `arch/common/libc/stdio.h`
+- `tests/test_vma.c` -> `arch/common/libc/stdlib.h`
+- `tests/test_vma.c` -> `headers/vma.h`
+- `tests/test_vma_bench.c` -> `arch/common/libc/stdio.h`
+- `tests/test_vma_bench.c` -> `arch/common/libc/time.h`
+- `tests/test_vma_bench.c` -> `headers/vma.h`
+- `tests/test_wl.c` -> `arch/common/libc/stdio.h`
+- `tests/test_wl.c` -> `arch/common/libc/string.h`
+- `tests/test_wl.c` -> `progs/minios_abi.h`
+- `tests/test_wl.c` -> `progs/nk_palette.h`
+- `tests/test_wl.c` -> `progs/wl/wl_mbox.h`
+- `tests/test_wl.c` -> `progs/wl/wl_mini.h`
+- `tests/test_wl.c` -> `progs/wl/wl_pixbuf.h`
+- `tests/test_wm.c` -> `arch/common/libc/stdio.h`
+- `tests/test_wm.c` -> `headers/wm_events.h`
+- `tests/test_wm.c` -> `headers/wm_focus.h`
+- `tests/test_wm.c` -> `headers/wm_geom.h`
+- `tests/test_wm.c` -> `headers/wm_gfxview.h`
+- `tests/test_wm.c` -> `headers/wm_layout.h`
+- `tests/test_wm.c` -> `headers/wm_render.h`
+- `tests/test_wm.c` -> `headers/wm_tiling.h`
+- `tests/test_wm.c` -> `headers/wm_window.h`
+- `tests/test_xhci.c` -> `arch/common/libc/stdio.h`
+- `tests/test_xhci.c` -> `arch/common/libc/stdlib.h`
+- `tests/test_xhci.c` -> `arch/common/libc/string.h`
+- `tests/test_xhci.c` -> `drivers/xhci.c`
+- `tests/test_xhci.c` -> `headers/drivers/xhci.h`
+- `tls_test.c` -> `arch/common/libc/stdio.h`
+- `tls_test.c` -> `arch/common/libc/stdlib.h`
+- `tls_test.c` -> `arch/common/libc/string.h`
+- `tls_test.c` -> `headers/tls.h`
+- `tls_test.c` -> `headers/tls_port.h`
+- `tls_test.c` -> `kernel/select.c`
+- `tools/abi_stamp.c` -> `arch/common/libc/stdio.h`
+- `tools/abi_stamp.c` -> `progs/minios_abi.h`
+- `tools/boot_wl.py` -> `kernel/select.c`
+- `tools/bx3d_render_bob.py` -> `tools/bx3d_pack.py`
+- `tools/bx3d_render_ride.py` -> `tools/bx3d_pack.py`
+- `tools/bx3d_render_trench.py` -> `tools/bx3d_pack.py`
+- `tools/bx3d_tilegen.py` -> `tools/bx3d_pack.py`
+- `tools/gdb_repro.py` -> `kernel/select.c`
+- `tools/minios_cli.py` -> `kernel/select.c`
+- `tools/minios_gui.py` -> `kernel/select.c`
+- `tools/profile_guest.py` -> `tools/test_gui_freedom.py`
+- `tools/repro_gui.py` -> `kernel/select.c`
+- `tools/syscall_gap.py` -> `kernel/signal.c`
+- `tools/test_bx3d.py` -> `tools/bx3d_pack.py`
+- `tools/test_bx3d.py` -> `tools/bx3d_tilegen.py`
+- `tools/test_gui_freedom_page.py` -> `tools/test_gui_freedom.py`
+- `tools/test_gui_gfxview.py` -> `tools/test_gui_wm.py`
+- `tools/test_gui_menu.py` -> `tools/test_gui_wm.py`
+- `tools/test_gui_pointer.py` -> `tools/test_gui_wm.py`
+- `tools/test_gui_term.py` -> `tools/test_gui_wm.py`
+- `tools/test_gui_zoom.py` -> `tools/test_gui_wm.py`
+- `tools/test_idle.py` -> `tools/test_gui_freedom.py`
+- `tools/test_readme_shot.py` -> `tools/test_gui_wm.py`
+- `vma.c` -> `headers/vma.h`
+
 ## External Imports
 
-- `arch/arm64/absent.c` -> kernel.h
-- `arch/arm64/clone.c` -> kernel.h
-- `arch/arm64/devices.c` -> kernel.h
-- `arch/arm64/libc/assert.h` -> stddef.h
-- `arch/arm64/libc/stdio.h` -> stddef.h
-- `arch/arm64/libc/stdlib.h` -> stddef.h
-- `arch/arm64/libc/string.h` -> stddef.h
-- `arch/arm64/libc/sys/types.h` -> stddef.h
-- `arch/arm64/linux_sys.c` -> kernel.h
-- `arch/arm64/main.c` -> kernel.h
-- `arch/arm64/net_mmio.c` -> kernel.h
 - `arch/arm64/platform.c` -> kernel.h
-- `arch/arm64/process.c` -> kernel.h
-- `arch/arm64/task.h` -> kernel.h
-- `arch/arm64/user.c` -> kernel.h
+- `arch/common/absent.c` -> kernel.h
+- `arch/common/clock.c` -> kernel.h
+- `arch/common/clone.c` -> kernel.h
+- `arch/common/devices.c` -> kernel.h
+- `arch/common/libc/assert.h` -> stddef.h
+- `arch/common/libc/stdio.h` -> stddef.h
+- `arch/common/libc/stdlib.h` -> stddef.h
+- `arch/common/libc/string.h` -> stddef.h
+- `arch/common/libc/sys/types.h` -> stddef.h
+- `arch/common/linux_sys.c` -> kernel.h
+- `arch/common/main.c` -> kernel.h
+- `arch/common/memory.c` -> kernel.h
+- `arch/common/net_mmio.c` -> kernel.h
+- `arch/common/process.c` -> kernel.h
+- `arch/common/task.h` -> kernel.h
+- `arch/common/user.c` -> kernel.h
+- `arch/riscv64/platform.c` -> kernel.h
 - `drivers/ahci.c` -> kernel.h
 - `drivers/block.c` -> kernel.h
 - `drivers/ide.c` -> kernel.h
@@ -41,6 +108,7 @@ Previous: [ARCHITECTURE_p4.md](ARCHITECTURE_p4.md)
 - `fs/kfile.c` -> kernel.h
 - `fs/minifs.c` -> kernel.h
 - `fs/pcache.c` -> kernel.h
+- `fs/procfs.c` -> kernel.h
 - `fs/ramdisk.c` -> kernel.h, miniz.h
 - `fs/vfs.c` -> kernel.h
 - `fs/zip.c` -> kernel.h, miniz.h
@@ -72,6 +140,7 @@ Previous: [ARCHITECTURE_p4.md](ARCHITECTURE_p4.md)
 - `kernel/cvm_host.c` -> cvm.h, cvm_jit.h
 - `kernel/editor.c` -> kernel.h
 - `kernel/exec.c` -> kernel.h
+- `kernel/exec_image.c` -> kernel.h
 - `kernel/kfd_io.c` -> kernel.h
 - `kernel/klog.c` -> kernel.h
 - `kernel/loader.c` -> kernel.h
@@ -83,6 +152,7 @@ Previous: [ARCHITECTURE_p4.md](ARCHITECTURE_p4.md)
 - `kernel/mm/swap.c` -> kernel.h
 - `kernel/mm/tlb.c` -> kernel.h
 - `kernel/panic.c` -> kernel.h
+- `kernel/pledge.c` -> kernel.h
 - `kernel/printf.c` -> kernel.h
 - `kernel/proc_sec.c` -> kernel.h
 - `kernel/pty.c` -> kernel.h
@@ -115,7 +185,8 @@ Previous: [ARCHITECTURE_p4.md](ARCHITECTURE_p4.md)
 - `net/net.c` -> kernel.h
 - `net/net_config.c` -> kernel.h
 - `net/rtl8139.c` -> kernel.h
-- `progs/arm64/a64proc.c` -> fcntl.h, linux/audit.h, linux/filter.h, linux/seccomp.h, poll.h, pthread.h, stddef.h, sys/eventfd.h, sys/mman.h, sys/prctl.h, sys/resource.h, sys/socket.h, sys/wait.h, unistd.h
+- `progs/bx3dedit/bx3dedit.c` -> math.h, nuklear.h
+- `progs/bxplay/bxplay.c` -> math.h, stdint.h
 - `progs/doomedit/doomedit.c` -> math.h, nuklear.h
 - `progs/doomgeneric/d_iwad.c` -> ctype.h, windows.h
 - `progs/doomgeneric/d_main.c` -> ctype.h
@@ -178,10 +249,12 @@ Previous: [ARCHITECTURE_p4.md](ARCHITECTURE_p4.md)
 - `progs/piano/piano.c` -> math.h, nuklear.h
 - `progs/pokemon/minios_stubs/SDL.h` -> stdint.h
 - `progs/pokemon/platform_minios.c` -> gbrt.h, platform_sdl.h, ppu.h, stb_image.h, stdint.h
+- `progs/port/portproc.c` -> fcntl.h, linux/audit.h, linux/filter.h, linux/seccomp.h, poll.h, pthread.h, stddef.h, sys/eventfd.h, sys/mman.h, sys/prctl.h, sys/resource.h, sys/socket.h, sys/wait.h, unistd.h
 - `progs/quake2generic/q2generic_minios.c` -> client/keys.h, quake2.h, quakegeneric.h, stdint.h
 - `progs/quake2generic/snddma_minios.c` -> client/client.h, client/snd_loc.h
 - `progs/settings/settings.c` -> nuklear.h, sys/utsname.h, unistd.h
 - `progs/src/apsse.c` -> emmintrin.h, pthread.h, stdint.h, sys/mman.h
+- `progs/src/bsdsec.c` -> fcntl.h, pthread.h, sys/mman.h, sys/socket.h, sys/stat.h, sys/wait.h, unistd.h
 - `progs/src/freedom.c` -> sys/socket.h, unistd.h
 - `progs/src/freedom_wl.c` -> stdint.h, sys/socket.h, unistd.h
 - `progs/src/getty.c` -> stdint.h
@@ -193,6 +266,7 @@ Previous: [ARCHITECTURE_p4.md](ARCHITECTURE_p4.md)
 - `progs/src/lxpty.c` -> fcntl.h, poll.h, sys/ioctl.h, termios.h, unistd.h
 - `progs/src/lxsecc.c` -> linux/audit.h, linux/filter.h, linux/seccomp.h, stddef.h, sys/mman.h, sys/prctl.h, sys/syscall.h, sys/wait.h, unistd.h
 - `progs/src/lxsel.c` -> sys/syscall.h, unistd.h
+- `progs/src/lxsys.c` -> fcntl.h, poll.h, stdint.h, sys/epoll.h, sys/resource.h, sys/socket.h, sys/stat.h, sys/syscall.h, sys/sysinfo.h, sys/uio.h, sys/wait.h, unistd.h
 - `progs/src/lxtls.c` -> curl/curl.h, openssl/err.h, openssl/evp.h, openssl/rand.h
 - `progs/src/opl3.c` -> stdint.h
 - `progs/src/pip.c` -> stdint.h, unistd.h
@@ -221,6 +295,11 @@ Previous: [ARCHITECTURE_p4.md](ARCHITECTURE_p4.md)
 - `tests/test_wl.c` -> malloc.h
 - `tls_test.c` -> arpa/inet.h, netinet/in.h, sys/socket.h, tls_test_roots.h, unistd.h
 - `tools/boot_wl.py` -> json, os, pty, socket, subprocess, sys, tempfile, termios, time, tty
+- `tools/bx3d_pack.py` -> PIL, __future__, argparse, dataclasses, numpy, pathlib, struct, typing
+- `tools/bx3d_render_bob.py` -> PIL, __future__, concurrent.futures, math, numpy, pathlib, sys
+- `tools/bx3d_render_ride.py` -> PIL, __future__, concurrent.futures, numpy, pathlib, sys
+- `tools/bx3d_render_trench.py` -> PIL, __future__, argparse, canyon, numpy, pathlib, sys
+- `tools/bx3d_tilegen.py` -> PIL, __future__, argparse, dataclasses, math, numpy, pathlib, struct, sys
 - `tools/check_abi_numbers.py` -> os, re, sys
 - `tools/check_addons.py` -> argparse, importlib.util, os, sys
 - `tools/check_arch_coupling.py` -> argparse, json, pathlib, re, sys
@@ -260,13 +339,17 @@ Previous: [ARCHITECTURE_p4.md](ARCHITECTURE_p4.md)
 - `tools/mkvocab.py` -> json, struct, sys
 - `tools/probe_compute_vga.py` -> PIL, json, os, socket, subprocess, sys, tempfile, time
 - `tools/probe_minicraft.py` -> json, os, re, socket, subprocess, sys, tempfile, time
+- `tools/profile_guest.py` -> PIL, argparse, bisect, collections, json, math, os, re, shutil, socket, subprocess, sys, tempfile, threading, time
 - `tools/qga_client.py` -> json, os, socket, sys, time
 - `tools/repro_gui.py` -> json, os, pty, socket, subprocess, sys, tempfile, time
 - `tools/sign_elf.py` -> hashlib, nacl.bindings, os, struct, sys
-- `tools/test_arm64.py` -> argparse, os, re, shlex, shutil, subprocess, sys, threading, time
+- `tools/syscall_gap.py` -> argparse, collections, datetime, hashlib, json, os, pathlib, re, shlex, shutil, subprocess, sys, time
+- `tools/test_bx3d.py` -> __future__, numpy, pathlib, struct, sys, tempfile, unittest
 - `tools/test_call_align.py` -> os, shutil, subprocess, sys, tempfile
+- `tools/test_gui_bx3d.py` -> __future__, json, os, socket, subprocess, sys, tempfile, time
 - `tools/test_gui_fashion.py` -> PIL, json, os, socket, subprocess, sys, tempfile, threading, time
 - `tools/test_gui_freedom.py` -> PIL, json, os, re, socket, subprocess, sys, tempfile, threading, time
+- `tools/test_gui_freedom_page.py` -> PIL, os, sys, tempfile, time
 - `tools/test_gui_gfxview.py` -> PIL, os, sys, time
 - `tools/test_gui_icon_cwd.py` -> PIL, json, os, socket, subprocess, sys, tempfile, threading, time
 - `tools/test_gui_menu.py` -> os, sys, time
@@ -275,9 +358,11 @@ Previous: [ARCHITECTURE_p4.md](ARCHITECTURE_p4.md)
 - `tools/test_gui_wm.py` -> PIL, json, os, socket, subprocess, sys, tempfile, threading, time
 - `tools/test_gui_zoom.py` -> PIL, os, sys, time
 - `tools/test_http_server.py` -> fcntl, http.server, struct, sys, time
+- `tools/test_idle.py` -> os, shutil, sys, tempfile, time
 - `tools/test_lisp.py` -> argparse, os, shutil, subprocess, sys, tempfile
 - `tools/test_net_cards.py` -> argparse, http.server, json, os, socket, subprocess, sys, tempfile, threading, time
 - `tools/test_net_fixture.py` -> socket, sys, threading
+- `tools/test_port.py` -> argparse, os, re, shlex, shutil, subprocess, sys, threading, time, typing
 - `tools/test_readme_shot.py` -> PIL, argparse, os, shutil, sys, tempfile, time
 - `tools/tls_test.py` -> datetime, os, re, shlex, socket, ssl, subprocess, sys, threading, time
 - `tools/update_sources.py` -> __future__, argparse, dataclasses, datetime, json, pathlib, subprocess, sys

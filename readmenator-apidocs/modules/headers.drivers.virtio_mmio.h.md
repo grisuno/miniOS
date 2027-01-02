@@ -89,7 +89,7 @@ Sets up queue 0 with up to num entries. 1 on success, 0 otherwise. The device ru
 
 **Returns:** `int`
 
-*Called by:* [`arm64_input_init`](arch.arm64.devices.c.md#arm64_input_init), [`vblk_init`](arch.arm64.devices.c.md#vblk_init), [`vnet_init`](arch.arm64.net_mmio.c.md#vnet_init)
+*Called by:* [`RNG_TRIES`](arch.common.devices.c.md#rng_tries), [`port_input_init`](arch.common.devices.c.md#port_input_init), [`vblk_init`](arch.common.devices.c.md#vblk_init), [`vnet_init`](arch.common.net_mmio.c.md#vnet_init)
 
 ---
 
@@ -117,7 +117,7 @@ Docstring: Give v (a copy of an opened device) queue index.
 
 **Returns:** `int`
 
-*Called by:* [`vnet_init`](arch.arm64.net_mmio.c.md#vnet_init)
+*Called by:* [`vnet_init`](arch.common.net_mmio.c.md#vnet_init)
 
 ---
 
@@ -139,7 +139,7 @@ Docstring: Let the device run, once every queue is in place.
 |---|---|---|---|
 | `v` | `vmmio_t *` |  |  |
 
-*Called by:* [`arm64_input_init`](arch.arm64.devices.c.md#arm64_input_init), [`vblk_init`](arch.arm64.devices.c.md#vblk_init), [`vnet_init`](arch.arm64.net_mmio.c.md#vnet_init)
+*Called by:* [`RNG_TRIES`](arch.common.devices.c.md#rng_tries), [`port_input_init`](arch.common.devices.c.md#port_input_init), [`vblk_init`](arch.common.devices.c.md#vblk_init), [`vnet_init`](arch.common.net_mmio.c.md#vnet_init)
 
 ---
 
@@ -162,7 +162,7 @@ Docstring: Publish the chain starting at descriptor head and notify.
 | `v` | `vmmio_t *` |  |  |
 | `head` | `unsigned short` |  |  |
 
-*Called by:* [`arm64_input_init`](arch.arm64.devices.c.md#arm64_input_init), [`arm64_input_poll`](arch.arm64.devices.c.md#arm64_input_poll), [`vnet_init`](arch.arm64.net_mmio.c.md#vnet_init), [`vnet_poll`](arch.arm64.net_mmio.c.md#vnet_poll), [`vnet_send`](arch.arm64.net_mmio.c.md#vnet_send)
+*Called by:* [`RNG_TRIES`](arch.common.devices.c.md#rng_tries), [`port_input_init`](arch.common.devices.c.md#port_input_init), [`port_input_poll`](arch.common.devices.c.md#port_input_poll), [`vnet_init`](arch.common.net_mmio.c.md#vnet_init), [`vnet_poll`](arch.common.net_mmio.c.md#vnet_poll), [`vnet_send`](arch.common.net_mmio.c.md#vnet_send)
 
 ---
 
@@ -190,7 +190,7 @@ Docstring: Take one completed chain.
 
 **Returns:** `int`
 
-*Called by:* [`arm64_input_poll`](arch.arm64.devices.c.md#arm64_input_poll), [`vnet_poll`](arch.arm64.net_mmio.c.md#vnet_poll)
+*Called by:* [`RNG_TRIES`](arch.common.devices.c.md#rng_tries), [`port_input_poll`](arch.common.devices.c.md#port_input_poll), [`vnet_poll`](arch.common.net_mmio.c.md#vnet_poll)
 
 ---
 
@@ -215,7 +215,7 @@ Docstring: Read a 32-bit word of the device configuration.
 
 **Returns:** `unsigned`
 
-*Called by:* [`vblk_init`](arch.arm64.devices.c.md#vblk_init), [`vnet_init`](arch.arm64.net_mmio.c.md#vnet_init), [`vnet_link_up`](arch.arm64.net_mmio.c.md#vnet_link_up)
+*Called by:* [`vblk_init`](arch.common.devices.c.md#vblk_init), [`vnet_init`](arch.common.net_mmio.c.md#vnet_init), [`vnet_link_up`](arch.common.net_mmio.c.md#vnet_link_up)
 
 ---
 

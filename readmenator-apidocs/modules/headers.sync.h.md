@@ -588,6 +588,8 @@ void rwlock_write_unlock(rwlock_t *rw);
 
 **Returns:** `* available right`
 
+*Called by:* [`NAP_TICK_US`](kernel.syscalls.c.md#nap_tick_us)
+
 ---
 
 <a id="rwlock_write_trylock"></a>

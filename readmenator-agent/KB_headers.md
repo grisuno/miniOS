@@ -1,5 +1,5 @@
-# Subsystem: headers (page 1 of 8)
-Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB_headers_p3.md](KB_headers_p3.md), [KB_headers_p4.md](KB_headers_p4.md), [KB_headers_p5.md](KB_headers_p5.md), [KB_headers_p6.md](KB_headers_p6.md), [KB_headers_p7.md](KB_headers_p7.md), [KB_headers_p8.md](KB_headers_p8.md)
+# Subsystem: headers (page 1 of 9)
+Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB_headers_p3.md](KB_headers_p3.md), [KB_headers_p4.md](KB_headers_p4.md), [KB_headers_p5.md](KB_headers_p5.md), [KB_headers_p6.md](KB_headers_p6.md), [KB_headers_p7.md](KB_headers_p7.md), [KB_headers_p8.md](KB_headers_p8.md), [KB_headers_p9.md](KB_headers_p9.md)
 
 ## headers/abi.h
 - Doc: Docstring: abi.h -- Boot-time ABI manifest gate contract.
@@ -176,7 +176,7 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
   - `BLOCK_SIZE` (macro, line 7) `#define BLOCK_SIZE`
   - `BLOCK_SHIFT` (macro, line 8) `#define BLOCK_SHIFT`
   - `SECTORS_PER_BLOCK` (macro, line 9) `#define SECTORS_PER_BLOCK`
-- Imported by: `arch/arm64/main.c`, `drivers/block.c`, `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/minifs.c`, `kernel.c`, `kernel/mm/swap.c`, `kernel/syscalls.c`
+- Imported by: `arch/common/main.c`, `drivers/block.c`, `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/minifs.c`, `kernel.c`, `kernel/mm/swap.c`, `kernel/syscalls.c`
 
 ## headers/cred.h
 - Doc: Docstring: cred.h -- Unix credentials and their transition rules.
@@ -310,7 +310,7 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
   - `DEV_TYPE_AUDIO` (macro, line 22) `#define DEV_TYPE_AUDIO`
   - `DEV_TYPE_NET` (macro, line 23) `#define DEV_TYPE_NET`
   - `DEV_TYPE_CHAR` (macro, line 24) `#define DEV_TYPE_CHAR`
-- Imported by: `arch/arm64/devices.c`, `drivers/ahci.c`, `drivers/block.c`, `drivers/driver.c`, `drivers/ide.c`, `drivers/nvme.c`, `drivers/pcspk.c`, `drivers/sb16.c`, `drivers/usbblk.c`, `drivers/virtio_blk.c`, `kernel/syscalls.c`, `tests/test_driver.c`, `tests/test_usbblk.c`
+- Imported by: `arch/common/devices.c`, `drivers/ahci.c`, `drivers/block.c`, `drivers/driver.c`, `drivers/ide.c`, `drivers/nvme.c`, `drivers/pcspk.c`, `drivers/sb16.c`, `drivers/usbblk.c`, `drivers/virtio_blk.c`, `kernel/syscalls.c`, `tests/test_driver.c`, `tests/test_usbblk.c`
 
 ## headers/editor.h
 - Doc: the built-in line editor contract.
@@ -321,6 +321,22 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
   - `EDITOR_H` (macro, line 2) `#define EDITOR_H`
 - Depends on: `headers/kernel.h`
 - Imported by: `kernel/editor.c`, `kernel/shell.c`
+
+## headers/exec_image.h
+- Doc: Docstring: exec_image.h -- the image half of execve (kernel/exec_image.c,
+- Layer: utility
+- Language: h
+- Symbols:
+  - `exec_image_t` (struct, line 13)
+  - `exec_image_open` (function, line 27) `int exec_image_open(const char *path, exec_image_t *img);`
+  - `exec_image_map` (function, line 30) `int exec_image_map(exec_image_t *img);`
+  - `exec_image_close` (function, line 33) `void exec_image_close(exec_image_t *img, int keep_window);`
+  - `exec_image_bind` (function, line 36) `void exec_image_bind(int pid, const exec_image_t *img);`
+  - `exec_image_inherit` (function, line 37) `void exec_image_inherit(int child, int parent);`
+  - `exec_image_release` (function, line 38) `void exec_image_release(int pid);`
+  - `EXEC_IMAGE_H` (macro, line 9) `#define EXEC_IMAGE_H`
+- Depends on: `headers/kernel.h`
+- Imported by: `kernel/exec_image.c`, `kernel/sched.c`
 
 ## headers/ext4.h
 - Doc: Read-only ext4 loopback/device driver.
@@ -376,10 +392,11 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
   - `dependencies` (function, line 7) `* dependencies (host test: make test-fdt). */ #ifndef FDT_H #define FDT_H /** Docstring: Largest blob accepted. */...`
   - `fdt_find_compatible` (function, line 22) `int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth, unsigned reg_index, unsigned long...`
   - `fdt_find_memory` (function, line 26) `int fdt_find_memory(const void *blob, unsigned reg_index, unsigned long *base, unsigned long *size);`
-  - `fdt_bootargs` (function, line 31) `unsigned fdt_bootargs(const void *blob, char *out, unsigned cap);`
+  - `fdt_first_cell` (function, line 31) `int fdt_first_cell(const void *blob, const char *name, unsigned *value);`
+  - `fdt_bootargs` (function, line 35) `unsigned fdt_bootargs(const void *blob, char *out, unsigned cap);`
   - `FDT_H` (macro, line 10) `#define FDT_H`
   - `FDT_MAX_BYTES` (macro, line 13) `#define FDT_MAX_BYTES`
-- Imported by: `arch/arm64/devices.c`, `arch/arm64/main.c`, `arch/arm64/net_mmio.c`, `arch/arm64/platform.c`, `drivers/fdt.c`, `tests/test_fdt.c`
+- Imported by: `arch/arm64/platform.c`, `arch/common/devices.c`, `arch/common/main.c`, `arch/common/memory.c`, `arch/common/net_mmio.c`, `arch/riscv64/platform.c`, `drivers/fdt.c`, `tests/test_fdt.c`
 
 ## headers/fsimg.h
 - Doc: One image backend for read-only filesystem drivers.
@@ -428,7 +445,7 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
   - `FUTEX_TIMEOUT_INVALID` (macro, line 77) `#define FUTEX_TIMEOUT_INVALID`
   - `FUTEX_TIMEOUT_FOREVER` (macro, line 78) `#define FUTEX_TIMEOUT_FOREVER`
 - Depends on: `headers/sched.h`, `headers/spinlock.h`, `headers/sync.h`
-- Imported by: `arch/arm64/clone.c`, `kernel/futex.c`, `kernel/sched.c`, `kernel/syscalls.c`, `tests/test_futex.c`
+- Imported by: `arch/common/clone.c`, `kernel/futex.c`, `kernel/sched.c`, `kernel/syscalls.c`, `tests/test_futex.c`
 
 ## headers/httpd.h
 - Doc: Docstring: httpd.h -- Minimal static HTTP/1.0 server contract.
@@ -447,48 +464,6 @@ Pages: [KB_headers.md](KB_headers.md), [KB_headers_p2.md](KB_headers_p2.md), [KB
   - `HTTPD_ERR_PATH` (macro, line 23) `#define HTTPD_ERR_PATH`
   - `HTTPD_ERR_VERSION` (macro, line 24) `#define HTTPD_ERR_VERSION`
 - Imported by: `kernel/shell.c`, `tests/test_httpd.c`
-
-## headers/ide.h
-- Doc: IDE/ATA PIO driver for MiniOS.
-- Layer: utility
-- Language: h
-- Symbols:
-  - `ide_init` (function, line 49) `void ide_init(void);`
-  - `ide_read_sectors` (function, line 53) `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf);`
-  - `ide_write_sectors` (function, line 54) `int ide_write_sectors(unsigned int lba, unsigned int count, const void *buf);`
-  - `ide_read_sector` (function, line 57) `int ide_read_sector(unsigned int lba, void *buf);`
-  - `ide_write_sector` (function, line 58) `int ide_write_sector(unsigned int lba, const void *buf);`
-  - `ide_total_sectors` (function, line 61) `unsigned int ide_total_sectors(void);`
-  - `ide_present` (function, line 64) `int ide_present(void);`
-  - `ide_register_device` (function, line 68) `void ide_register_device(void);`
-  - `IDE_H` (macro, line 2) `#define IDE_H`
-  - `IDE_PRIMARY_BASE` (macro, line 9) `#define IDE_PRIMARY_BASE`
-  - `IDE_PRIMARY_CTRL` (macro, line 10) `#define IDE_PRIMARY_CTRL`
-  - `IDE_REG_DATA` (macro, line 13) `#define IDE_REG_DATA`
-  - `IDE_REG_ERROR` (macro, line 14) `#define IDE_REG_ERROR`
-  - `IDE_REG_SECCOUNT` (macro, line 15) `#define IDE_REG_SECCOUNT`
-  - `IDE_REG_LBA_LO` (macro, line 16) `#define IDE_REG_LBA_LO`
-  - `IDE_REG_LBA_MID` (macro, line 17) `#define IDE_REG_LBA_MID`
-  - `IDE_REG_LBA_HI` (macro, line 18) `#define IDE_REG_LBA_HI`
-  - `IDE_REG_DRIVE` (macro, line 19) `#define IDE_REG_DRIVE`
-  - `IDE_REG_STATUS` (macro, line 20) `#define IDE_REG_STATUS`
-  - `IDE_REG_ALTSTATUS` (macro, line 21) `#define IDE_REG_ALTSTATUS`
-  - `IDE_STATUS_ERR` (macro, line 24) `#define IDE_STATUS_ERR`
-  - `IDE_STATUS_DRQ` (macro, line 25) `#define IDE_STATUS_DRQ`
-  - `IDE_STATUS_SRV` (macro, line 26) `#define IDE_STATUS_SRV`
-  - `IDE_STATUS_DF` (macro, line 27) `#define IDE_STATUS_DF`
-  - `IDE_STATUS_RDY` (macro, line 28) `#define IDE_STATUS_RDY`
-  - `IDE_STATUS_BSY` (macro, line 29) `#define IDE_STATUS_BSY`
-  - `IDE_CMD_READ` (macro, line 32) `#define IDE_CMD_READ`
-  - `IDE_CMD_WRITE` (macro, line 33) `#define IDE_CMD_WRITE`
-  - `IDE_CMD_IDENTIFY` (macro, line 34) `#define IDE_CMD_IDENTIFY`
-  - `IDE_CMD_FLUSH` (macro, line 35) `#define IDE_CMD_FLUSH`
-  - `IDE_DRIVE_LBA` (macro, line 38) `#define IDE_DRIVE_LBA`
-  - `IDE_DRIVE_MASTER` (macro, line 39) `#define IDE_DRIVE_MASTER`
-  - `IDE_DRIVE_SLAVE` (macro, line 40) `#define IDE_DRIVE_SLAVE`
-  - `IDE_TIMEOUT` (macro, line 43) `#define IDE_TIMEOUT`
-  - `IDE_SECTOR_SIZE` (macro, line 46) `#define IDE_SECTOR_SIZE`
-- Imported by: `arch/arm64/absent.c`, `drivers/block.c`, `drivers/ide.c`, `fs/minifs.c`, `kernel.c`, `kernel/mm/swap.c`, `kernel/syscalls.c`
 
 
 Next: [KB_headers_p2.md](KB_headers_p2.md)

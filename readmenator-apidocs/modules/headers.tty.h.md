@@ -107,7 +107,7 @@ void tty_init(tty_t *t, void (*putc)(int));
 
 *Calls:* [`void`](progs.doomgeneric.r_main.h.md#void)
 
-*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`__attribute__`](kernel.c.md#__attribute__), [`pty_kfopen`](kernel.pty.c.md#pty_kfopen)
+*Called by:* [`port_main`](arch.common.main.c.md#port_main), [`__attribute__`](kernel.c.md#__attribute__), [`pty_kfopen`](kernel.pty.c.md#pty_kfopen)
 
 ---
 
@@ -127,7 +127,7 @@ void tty_reset_input(tty_t *t);
 |---|---|---|---|
 | `t` | `tty_t *` |  |  |
 
-*Called by:* [`arm64_syscall_finish`](arch.arm64.linux_sys.c.md#arm64_syscall_finish), [`arm64_syscall_start`](arch.arm64.linux_sys.c.md#arm64_syscall_start), [`PTY_TERMIOS2_LEN`](kernel.pty.c.md#pty_termios2_len), [`FIONREAD`](kernel.syscalls.c.md#fionread)
+*Called by:* [`port_syscall_finish`](arch.common.linux_sys.c.md#port_syscall_finish), [`port_syscall_start`](arch.common.linux_sys.c.md#port_syscall_start), [`PTY_TERMIOS2_LEN`](kernel.pty.c.md#pty_termios2_len), [`FIONREAD`](kernel.syscalls.c.md#fionread)
 
 ---
 
@@ -170,7 +170,7 @@ unsigned tty_ready(const tty_t *t);
 
 **Returns:** `unsigned`
 
-*Called by:* [`kfd_poll_revents`](arch.arm64.linux_sys.c.md#kfd_poll_revents), [`console_tty_read`](kernel.console_in.c.md#console_tty_read), [`pty_poll`](kernel.pty.c.md#pty_poll), [`pty_readable`](kernel.pty.c.md#pty_readable)
+*Called by:* [`kfd_poll_revents`](arch.common.linux_sys.c.md#kfd_poll_revents), [`console_tty_read`](kernel.console_in.c.md#console_tty_read), [`pty_poll`](kernel.pty.c.md#pty_poll), [`pty_readable`](kernel.pty.c.md#pty_readable)
 
 ---
 
@@ -239,7 +239,7 @@ int tty_get_attrs(const tty_t *t, unsigned char *out);
 
 **Returns:** `int`
 
-*Called by:* [`arm64_syscall_start`](arch.arm64.linux_sys.c.md#arm64_syscall_start), [`PTY_TERMIOS2_LEN`](kernel.pty.c.md#pty_termios2_len), [`FIONREAD`](kernel.syscalls.c.md#fionread)
+*Called by:* [`port_syscall_start`](arch.common.linux_sys.c.md#port_syscall_start), [`PTY_TERMIOS2_LEN`](kernel.pty.c.md#pty_termios2_len), [`FIONREAD`](kernel.syscalls.c.md#fionread)
 
 ---
 
@@ -262,7 +262,7 @@ int tty_set_attrs(tty_t *t, const unsigned char *in);
 
 **Returns:** `int`
 
-*Called by:* [`arm64_syscall_finish`](arch.arm64.linux_sys.c.md#arm64_syscall_finish), [`PTY_TERMIOS2_LEN`](kernel.pty.c.md#pty_termios2_len), [`FIONREAD`](kernel.syscalls.c.md#fionread)
+*Called by:* [`port_syscall_finish`](arch.common.linux_sys.c.md#port_syscall_finish), [`PTY_TERMIOS2_LEN`](kernel.pty.c.md#pty_termios2_len), [`FIONREAD`](kernel.syscalls.c.md#fionread)
 
 ---
 

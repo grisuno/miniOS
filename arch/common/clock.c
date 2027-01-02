@@ -35,6 +35,9 @@ unsigned long ktime_us(void) {
 
 void port_tick(void) {
     sys_ticks++;
+    if (current_pid >= 0 && current_pid < MAX_PROCS &&
+        procs[current_pid].state == PROC_RUNNING)
+        procs[current_pid].cpu_ticks++;
     port_input_poll();
 }
 

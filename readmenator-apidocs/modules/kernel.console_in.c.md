@@ -1,12 +1,12 @@
 # `kernel/console_in.c`
 
-> Source: [kernel/console_in.c:1](../../kernel/console_in.c#L1) | language `c` | coverage 70.0% | [API index](../index.md)
+> Source: [kernel/console_in.c:1](../../kernel/console_in.c#L1) | language `c` | coverage 71.4% | [API index](../index.md)
 
 Docstring: Console input device (kernel/console_in.c).
 
 ## Contents
 
-- **Functions:** [`console_stdin_push`](#console_stdin_push), [`console_stdin_clear`](#console_stdin_clear), [`console_stdin_active`](#console_stdin_active), [`console_ungetc`](#console_ungetc), [`ESC`](#esc), [`console_history_page`](#console_history_page), [`console_getc`](#console_getc), [`console_tty_read`](#console_tty_read), [`console_peek`](#console_peek), [`console_raw_try`](#console_raw_try), [`console_raw_get`](#console_raw_get), [`console_job_try`](#console_job_try), [`console_job_get`](#console_job_get)
+- **Functions:** [`console_stdin_push`](#console_stdin_push), [`console_stdin_clear`](#console_stdin_clear), [`console_stdin_active`](#console_stdin_active), [`console_ungetc`](#console_ungetc), [`console_input_pending`](#console_input_pending), [`ESC`](#esc), [`console_history_page`](#console_history_page), [`console_getc`](#console_getc), [`console_tty_read`](#console_tty_read), [`console_peek`](#console_peek), [`console_raw_try`](#console_raw_try), [`console_raw_get`](#console_raw_get), [`console_job_try`](#console_job_try), [`console_job_get`](#console_job_get)
 - **Macros:** [`PB_LEN`](#pb_len), [`MAX_SEQ_POLL`](#max_seq_poll), [`SB_LEN`](#sb_len), [`SB_PGUP`](#sb_pgup), [`SB_PGDN`](#sb_pgdn), [`SB_EXIT`](#sb_exit)
 
 ## Call Graph
@@ -23,26 +23,30 @@ flowchart LR
     n_kernel_console_in_c__console_stdin_active(["console_stdin_active"])
     n_kernel_console_in_c__console_job_get(["console_job_get"])
     n_kernel_console_in_c__console_job_try(["console_job_try"])
-    n_kernel_console_in_c__MAX_SEQ_POLL(["MAX_SEQ_POLL"])
-    n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax["cpu_ops.arch_cpu_relax"]
+    n_kernel_console_in_c__console_input_pending(["console_input_pending"])
+    n_headers_drivers_kbd_h__kbd_q_empty["kbd.kbd_q_empty"]
+    n_headers_drivers_usbhid_h__usbhid_keyboard_present["usbhid.usbhid_keyboard_present"]
     n_headers_vga_fb_h__vga_fb_history_page["vga_fb.vga_fb_history_page"]
     n_headers_tty_h__tty_eof["tty.tty_eof"]
     n_headers_tty_h__tty_feed["tty.tty_feed"]
     n_headers_tty_h__tty_ready["tty.tty_ready"]
     n_headers_tty_h__tty_take["tty.tty_take"]
     n_headers_drivers_kbd_h__kbd_read["kbd.kbd_read"]
+    n_headers_sched_h__idle_rest["sched.idle_rest"]
     n_kernel_console_in_c__console_stdin_push --> n_kernel_console_in_c__console_stdin_clear
     n_kernel_console_in_c__console_getc --> n_kernel_console_in_c__console_history_page
     n_kernel_console_in_c__console_tty_read --> n_kernel_console_in_c__console_getc
     n_kernel_console_in_c__console_tty_read --> n_kernel_console_in_c__console_stdin_active
     n_kernel_console_in_c__console_job_get --> n_kernel_console_in_c__console_job_try
-    n_kernel_console_in_c__MAX_SEQ_POLL -.-> n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax
+    n_kernel_console_in_c__console_input_pending -.-> n_headers_drivers_kbd_h__kbd_q_empty
+    n_kernel_console_in_c__console_input_pending -.-> n_headers_drivers_usbhid_h__usbhid_keyboard_present
     n_kernel_console_in_c__console_history_page -.-> n_headers_vga_fb_h__vga_fb_history_page
     n_kernel_console_in_c__console_tty_read -.-> n_headers_tty_h__tty_eof
     n_kernel_console_in_c__console_tty_read -.-> n_headers_tty_h__tty_feed
     n_kernel_console_in_c__console_tty_read -.-> n_headers_tty_h__tty_ready
     n_kernel_console_in_c__console_tty_read -.-> n_headers_tty_h__tty_take
     n_kernel_console_in_c__console_job_try -.-> n_headers_drivers_kbd_h__kbd_read
+    n_kernel_console_in_c__console_job_get -.-> n_headers_sched_h__idle_rest
 ```
 
 ## Functions
@@ -51,7 +55,7 @@ flowchart LR
 
 ### `console_stdin_push`
 
-`function` | [kernel/console_in.c:34](../../kernel/console_in.c#L34)
+`function` | [kernel/console_in.c:35](../../kernel/console_in.c#L35)
 
 ```c
 int console_stdin_push(const char *data, unsigned long len)
@@ -76,7 +80,7 @@ Docstring: Install a pipeline stdin buffer (see header).
 
 ### `console_stdin_clear`
 
-`function` | [kernel/console_in.c:48](../../kernel/console_in.c#L48)
+`function` | [kernel/console_in.c:49](../../kernel/console_in.c#L49)
 
 ```c
 void console_stdin_clear(void)
@@ -92,7 +96,7 @@ Docstring: Release the pipeline stdin buffer, back to live console.
 
 ### `console_stdin_active`
 
-`function` | [kernel/console_in.c:58](../../kernel/console_in.c#L58)
+`function` | [kernel/console_in.c:59](../../kernel/console_in.c#L59)
 
 ```c
 int console_stdin_active(void)
@@ -112,7 +116,7 @@ Lets sys_read tell piped EOF from a live block.
 
 ### `console_ungetc`
 
-`function` | [kernel/console_in.c:87](../../kernel/console_in.c#L87)
+`function` | [kernel/console_in.c:88](../../kernel/console_in.c#L88)
 
 ```c
 void console_ungetc(unsigned char c)
@@ -130,11 +134,31 @@ Drops the byte when full.
 
 ---
 
+<a id="console_input_pending"></a>
+
+### `console_input_pending`
+
+`function` | [kernel/console_in.c:119](../../kernel/console_in.c#L119)
+
+```c
+int console_input_pending(void)
+```
+
+Docstring: 1 when the hardware holds input no interrupt will announce again, so a waiting loop must look instead of halting.
+
+A USB keyboard has no interrupt at all: with one, waiting stays a poll. Once the pushback FIFO holds a byte the waiters only peek at that one and leave the hardware alone, so what was typed ahead must not keep the machine awake.
+
+**Returns:** `int`
+
+*Calls:* [`kbd_q_empty`](headers.drivers.kbd.h.md#kbd_q_empty), [`usbhid_keyboard_present`](headers.drivers.usbhid.h.md#usbhid_keyboard_present)
+
+---
+
 <a id="esc"></a>
 
 ### `ESC`
 
-`function` | [kernel/console_in.c:163](../../kernel/console_in.c#L163)
+`function` | [kernel/console_in.c:174](../../kernel/console_in.c#L174)
 
 ```c
 * The bound keeps a bare ESC (never completed into a sequence) from * hanging the reader. */ #de...
@@ -154,7 +178,7 @@ Drops the byte when full.
 
 ### `console_history_page`
 
-`function` | [kernel/console_in.c:210](../../kernel/console_in.c#L210)
+`function` | [kernel/console_in.c:221](../../kernel/console_in.c#L221)
 
 ```c
 void console_history_page(int dir)
@@ -180,7 +204,7 @@ The framebuffer terminal keeps its own logical ring, the text-mode console the l
 
 ### `console_getc`
 
-`function` | [kernel/console_in.c:223](../../kernel/console_in.c#L223)
+`function` | [kernel/console_in.c:234](../../kernel/console_in.c#L234)
 
 ```c
 int console_getc(void)
@@ -202,7 +226,7 @@ Recognises the PageUp/PageDown escape sequences and detours into the scrollback 
 
 ### `console_tty_read`
 
-`function` | [kernel/console_in.c:254](../../kernel/console_in.c#L254)
+`function` | [kernel/console_in.c:265](../../kernel/console_in.c#L265)
 
 ```c
 long console_tty_read(char *buf, unsigned cnt)
@@ -229,7 +253,7 @@ Raw mode (ICANON clear, the default) keeps the historical contract: fill up to c
 
 ### `console_peek`
 
-`function` | [kernel/console_in.c:288](../../kernel/console_in.c#L288)
+`function` | [kernel/console_in.c:299](../../kernel/console_in.c#L299)
 
 ```c
 int console_peek(void)
@@ -247,7 +271,7 @@ Used to tell an ESC prefix from a complete escape sequence, which always arrives
 
 ### `console_raw_try`
 
-`function` | [kernel/console_in.c:301](../../kernel/console_in.c#L301)
+`function` | [kernel/console_in.c:312](../../kernel/console_in.c#L312)
 
 ```c
 int console_raw_try(void)
@@ -265,7 +289,7 @@ The same serial + PS/2 sources console_getc funnels, but without the line buffer
 
 ### `console_raw_get`
 
-`function` | [kernel/console_in.c:305](../../kernel/console_in.c#L305)
+`function` | [kernel/console_in.c:316](../../kernel/console_in.c#L316)
 
 ```c
 int console_raw_get(void)
@@ -279,7 +303,7 @@ int console_raw_get(void)
 
 ### `console_job_try`
 
-`function` | [kernel/console_in.c:312](../../kernel/console_in.c#L312)
+`function` | [kernel/console_in.c:323](../../kernel/console_in.c#L323)
 
 ```c
 int console_job_try(void)
@@ -301,7 +325,7 @@ Serves the USB path too, so a ring-3 program that owns the keyboard on modern ha
 
 ### `console_job_get`
 
-`function` | [kernel/console_in.c:322](../../kernel/console_in.c#L322)
+`function` | [kernel/console_in.c:333](../../kernel/console_in.c#L333)
 
 ```c
 int console_job_get(void)
@@ -311,7 +335,7 @@ Docstring: Blocking PS/2-only GETC_RAW source for background jobs.
 
 **Returns:** `int`
 
-*Calls:* [`console_job_try`](#console_job_try)
+*Calls:* [`idle_rest`](headers.sched.h.md#idle_rest), [`console_job_try`](#console_job_try)
 
 ---
 
@@ -321,7 +345,7 @@ Docstring: Blocking PS/2-only GETC_RAW source for background jobs.
 
 ### `PB_LEN`
 
-`macro` | [kernel/console_in.c:20](../../kernel/console_in.c#L20)
+`macro` | [kernel/console_in.c:21](../../kernel/console_in.c#L21)
 
 ```c
 #define PB_LEN
@@ -333,7 +357,7 @@ Docstring: Blocking PS/2-only GETC_RAW source for background jobs.
 
 ### `MAX_SEQ_POLL`
 
-`macro` | [kernel/console_in.c:165](../../kernel/console_in.c#L165)
+`macro` | [kernel/console_in.c:176](../../kernel/console_in.c#L176)
 
 ```c
 #define MAX_SEQ_POLL
@@ -343,15 +367,13 @@ Docstring: Poll for the next raw byte with a bounded spin, so a multi-byte escap
 
 Returns the byte, or -1 after MAX_SEQ_POLL polls. The bound keeps a bare ESC (never completed into a sequence) from hanging the reader.
 
-*Calls:* [`arch_cpu_relax`](headers.arch.arm64.cpu_ops.h.md#arch_cpu_relax)
-
 ---
 
 <a id="sb_len"></a>
 
 ### `SB_LEN`
 
-`macro` | [kernel/console_in.c:336](../../kernel/console_in.c#L336)
+`macro` | [kernel/console_in.c:347](../../kernel/console_in.c#L347)
 
 ```c
 #define SB_LEN
@@ -367,7 +389,7 @@ Renders a 25-row window over (scrollback ring + live screen) into the VGA frameb
 
 ### `SB_PGUP`
 
-`macro` | [kernel/console_in.c:359](../../kernel/console_in.c#L359)
+`macro` | [kernel/console_in.c:370](../../kernel/console_in.c#L370)
 
 ```c
 #define SB_PGUP
@@ -379,7 +401,7 @@ Renders a 25-row window over (scrollback ring + live screen) into the VGA frameb
 
 ### `SB_PGDN`
 
-`macro` | [kernel/console_in.c:360](../../kernel/console_in.c#L360)
+`macro` | [kernel/console_in.c:371](../../kernel/console_in.c#L371)
 
 ```c
 #define SB_PGDN
@@ -391,7 +413,7 @@ Renders a 25-row window over (scrollback ring + live screen) into the VGA frameb
 
 ### `SB_EXIT`
 
-`macro` | [kernel/console_in.c:361](../../kernel/console_in.c#L361)
+`macro` | [kernel/console_in.c:372](../../kernel/console_in.c#L372)
 
 ```c
 #define SB_EXIT

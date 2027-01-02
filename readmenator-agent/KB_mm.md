@@ -19,9 +19,9 @@
         volatile unsigned long *ppte)`
   - `CPU` (function, line 286) `* address space down on every other CPU (tlb_shootdown in do_fork_ex). */
 unsigned long cow_fork_...`
-  - `cow_resolve` (function, line 355) `int cow_resolve(unsigned long cr3, unsigned long va)`
-  - `cow_release_window` (function, line 420) `void cow_release_window(unsigned long cr3)`
-  - `cow_shared` (function, line 463) `int cow_shared(void)`
+  - `cow_resolve` (function, line 357) `int cow_resolve(unsigned long cr3, unsigned long va)`
+  - `cow_release_window` (function, line 422) `void cow_release_window(unsigned long cr3)`
+  - `cow_shared` (function, line 465) `int cow_shared(void)`
   - `alternative` (function, line 20) `* window is one instruction wide and the alternative (no CoW) is * documented, so the trade stands. */ #include...`
   - `private` (function, line 218) `* for every present page in a private (non-graphics) slot. Shared * graphics slots are never CoW: the compositor...`
   - `COW_BITS` (macro, line 35) `#define COW_BITS`

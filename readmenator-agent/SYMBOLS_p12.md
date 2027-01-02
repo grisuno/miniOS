@@ -1,8 +1,419 @@
-# Symbols (page 12 of 33)
+# Symbols (page 12 of 36)
 Previous: [SYMBOLS_p11.md](SYMBOLS_p11.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
+| `SCROLLBAR_W` | macro | `headers/vga_fb.h:194` | `#define SCROLLBAR_W` |
+| `SYS_DOOM_FRAME` | function | `headers/vga_fb.h:59` | `* and calls SYS_DOOM_FRAME (211) to have the kernel composite it onto the * desktop at its native resolution, so the...` |
+| `SYS_NK_FRAME` | function | `headers/vga_fb.h:78` | `* SYS_NK_FRAME (220);` |
+| `TASKBAR_BTN_W` | macro | `headers/vga_fb.h:175` | `#define TASKBAR_BTN_W` |
+| `TASKBAR_CLOCK_CH` | macro | `headers/vga_fb.h:171` | `#define TASKBAR_CLOCK_CH` |
+| `TASKBAR_H` | macro | `headers/vga_fb.h:164` | `#define TASKBAR_H` |
+| `TASKBAR_ICON_W` | macro | `headers/vga_fb.h:174` | `#define TASKBAR_ICON_W` |
+| `TASKBAR_KBD_CH` | macro | `headers/vga_fb.h:177` | `#define TASKBAR_KBD_CH` |
+| `TASKBAR_KBD_W` | macro | `headers/vga_fb.h:178` | `#define TASKBAR_KBD_W` |
+| `TASKBAR_LOGO` | macro | `headers/vga_fb.h:167` | `#define TASKBAR_LOGO` |
+| `TASKBAR_PAD` | macro | `headers/vga_fb.h:170` | `#define TASKBAR_PAD` |
+| `TASKBAR_START_PAD` | macro | `headers/vga_fb.h:168` | `#define TASKBAR_START_PAD` |
+| `TASKBAR_START_TEXT` | macro | `headers/vga_fb.h:169` | `#define TASKBAR_START_TEXT` |
+| `TASKBAR_THEME_CH` | macro | `headers/vga_fb.h:180` | `#define TASKBAR_THEME_CH` |
+| `TASKBAR_THEME_W` | macro | `headers/vga_fb.h:181` | `#define TASKBAR_THEME_W` |
+| `TASKBAR_VOL_CH` | macro | `headers/vga_fb.h:172` | `#define TASKBAR_VOL_CH` |
+| `TASKBAR_VOL_STEP` | macro | `headers/vga_fb.h:173` | `#define TASKBAR_VOL_STEP` |
+| `TERM_MAX_COLS` | macro | `headers/vga_fb.h:160` | `#define TERM_MAX_COLS` |
+| `TERM_MAX_ROWS` | macro | `headers/vga_fb.h:161` | `#define TERM_MAX_ROWS` |
+| `THEME_DIR` | macro | `headers/vga_fb.h:147` | `#define THEME_DIR` |
+| `TILING_BOTTOM` | macro | `headers/vga_fb.h:187` | `#define TILING_BOTTOM` |
+| `TILING_BOTTOM_LEFT` | macro | `headers/vga_fb.h:190` | `#define TILING_BOTTOM_LEFT` |
+| `TILING_BOTTOM_RIGHT` | macro | `headers/vga_fb.h:191` | `#define TILING_BOTTOM_RIGHT` |
+| `TILING_LEFT` | macro | `headers/vga_fb.h:184` | `#define TILING_LEFT` |
+| `TILING_RIGHT` | macro | `headers/vga_fb.h:185` | `#define TILING_RIGHT` |
+| `TILING_TOP` | macro | `headers/vga_fb.h:186` | `#define TILING_TOP` |
+| `TILING_TOP_LEFT` | macro | `headers/vga_fb.h:188` | `#define TILING_TOP_LEFT` |
+| `TILING_TOP_RIGHT` | macro | `headers/vga_fb.h:189` | `#define TILING_TOP_RIGHT` |
+| `TITLE_H` | macro | `headers/vga_fb.h:154` | `#define TITLE_H` |
+| `TITLE_PAD` | macro | `headers/vga_fb.h:155` | `#define TITLE_PAD` |
+| `VGA_FB_H` | macro | `headers/vga_fb.h:2` | `#define VGA_FB_H` |
+| `WALLPAPER_DIR` | macro | `headers/vga_fb.h:145` | `#define WALLPAPER_DIR` |
+| `WALLPAPER_NAME` | macro | `headers/vga_fb.h:146` | `#define WALLPAPER_NAME` |
+| `WALL_PAL_BASE` | macro | `headers/vga_fb.h:148` | `#define WALL_PAL_BASE` |
+| `WALL_PAL_SIZE` | macro | `headers/vga_fb.h:149` | `#define WALL_PAL_SIZE` |
+| `WM_BTN_CLOSE` | macro | `headers/vga_fb.h:208` | `#define WM_BTN_CLOSE` |
+| `WM_BTN_DOT` | macro | `headers/vga_fb.h:204` | `#define WM_BTN_DOT` |
+| `WM_BTN_GLYPH` | macro | `headers/vga_fb.h:205` | `#define WM_BTN_GLYPH` |
+| `WM_BTN_H` | macro | `headers/vga_fb.h:201` | `#define WM_BTN_H` |
+| `WM_BTN_MAX` | macro | `headers/vga_fb.h:207` | `#define WM_BTN_MAX` |
+| `WM_BTN_MIN` | macro | `headers/vga_fb.h:206` | `#define WM_BTN_MIN` |
+| `WM_BTN_PAD` | macro | `headers/vga_fb.h:202` | `#define WM_BTN_PAD` |
+| `WM_BTN_W` | macro | `headers/vga_fb.h:200` | `#define WM_BTN_W` |
+| `WM_FOCUS_GFX` | macro | `headers/vga_fb.h:289` | `#define WM_FOCUS_GFX` |
+| `below` | function | `headers/vga_fb.h:141` | `* file below (800x600 RGB PNG on the ramdisk, produced by * tools/gen_desktop_pngs.py) is decoded once per boot via...` |
+| `chrome_blur_counts` | function | `headers/vga_fb.h:335` | `void chrome_blur_counts(int *active, unsigned long *panels);` |
+| `dock_bounce_counts` | function | `headers/vga_fb.h:327` | `void dock_bounce_counts(unsigned long *kicks, unsigned long *paints);` |
+| `dock_click_count` | function | `headers/vga_fb.h:328` | `void dock_click_count(unsigned long *edges);` |
+| `dock_mag_counts` | function | `headers/vga_fb.h:332` | `void dock_mag_counts(int *level, unsigned long *paints);` |
+| `dock_pending_active` | function | `headers/vga_fb.h:329` | `int dock_pending_active(void);` |
+| `fb_bpp` | variable | `headers/vga_fb.h:41` | `extern int fb_bpp;` |
+| `fb_bytes_per_pixel` | function | `headers/vga_fb.h:45` | `int fb_bytes_per_pixel(void);` |
+| `fb_height` | variable | `headers/vga_fb.h:39` | `extern int fb_height;` |
+| `fb_phys_base` | variable | `headers/vga_fb.h:42` | `extern unsigned long fb_phys_base;` |
+| `fb_pitch` | variable | `headers/vga_fb.h:40` | `extern int fb_pitch;` |
+| `fb_read_packed` | function | `headers/vga_fb.h:260` | `unsigned long fb_read_packed(int x, int y);` |
+| `fb_read_row_packed` | function | `headers/vga_fb.h:285` | `void fb_read_row_packed(int x, int y, unsigned int *dst, int n);` |
+| `fb_user_bytes` | function | `headers/vga_fb.h:31` | `unsigned long fb_user_bytes(void);` |
+| `fb_va` | variable | `headers/vga_fb.h:22` | `extern volatile uint8_t *fb_va;` |
+| `fb_width` | variable | `headers/vga_fb.h:38` | `extern int fb_width;` |
+| `fb_write_packed` | function | `headers/vga_fb.h:261` | `void fb_write_packed(int x, int y, unsigned long rgb);` |
+| `fb_write_row_packed` | function | `headers/vga_fb.h:284` | `void fb_write_row_packed(int x, int y, const unsigned int *src, int n);` |
+| `fx_burns_completed` | variable | `headers/vga_fb.h:358` | `extern unsigned long fx_burns_completed;` |
+| `fx_genies_completed` | variable | `headers/vga_fb.h:359` | `extern unsigned long fx_genies_completed;` |
+| `fx_melts_completed` | variable | `headers/vga_fb.h:357` | `extern unsigned long fx_melts_completed;` |
+| `gfx_frames_composited` | variable | `headers/vga_fb.h:74` | `extern unsigned long gfx_frames_composited;` |
+| `gfx_win_title` | variable | `headers/vga_fb.h:65` | `extern const char *gfx_win_title;` |
+| `gfx_xrgb_bytes` | variable | `headers/vga_fb.h:95` | `extern unsigned long gfx_xrgb_bytes;` |
+| `mouse_state` | variable | `headers/vga_fb.h:222` | `extern mouse_state_t mouse_state;` |
+| `mouse_state_t` | struct | `headers/vga_fb.h:214` | `` |
+| `nk_win_y` | variable | `headers/vga_fb.h:121` | `extern int nk_win_x, nk_win_y;` |
+| `painted` | function | `headers/vga_fb.h:250` | `* waiting to be painted (now 0: and it is time to). flush: paint it. Outside * vga_fb.c use console_flush, which...` |
+| `pixels` | function | `headers/vga_fb.h:339` | `* are heap buffers of packed pixels (fb_read_packed order), 0 on OOM or a * degenerate rect. A disabled effect or a...` |
+| `term_clear` | function | `headers/vga_fb.h:255` | `void term_clear(void);` |
+| `term_rows` | variable | `headers/vga_fb.h:211` | `extern int term_x, term_y, term_cols, term_rows;` |
+| `vga_fb_active` | variable | `headers/vga_fb.h:368` | `extern int vga_fb_active;` |
+| `vga_fb_blit_nk_rgb_window` | function | `headers/vga_fb.h:118` | `void vga_fb_blit_nk_rgb_window(void);` |
+| `vga_fb_blit_nk_window` | function | `headers/vga_fb.h:117` | `void vga_fb_blit_nk_window(void);` |
+| `vga_fb_blit_xrgb_window` | function | `headers/vga_fb.h:101` | `int vga_fb_blit_xrgb_window(long w, long h);` |
+| `vga_fb_boot_config` | function | `headers/vga_fb.h:55` | `void vga_fb_boot_config(void);` |
+| `vga_fb_card_show` | function | `headers/vga_fb.h:387` | `void vga_fb_card_show(int on);` |
+| `vga_fb_card_shown` | function | `headers/vga_fb.h:386` | `int vga_fb_card_shown(void);` |
+| `vga_fb_char` | function | `headers/vga_fb.h:246` | `void vga_fb_char(int col, int row, char c, uint8_t fg, uint8_t bg);` |
+| `vga_fb_clamp_mode` | function | `headers/vga_fb.h:37` | `void vga_fb_clamp_mode(void);` |
+| `vga_fb_clear` | function | `headers/vga_fb.h:240` | `void vga_fb_clear(void);` |
+| `vga_fb_close_active` | function | `headers/vga_fb.h:286` | `int vga_fb_close_active(void);` |
+| `vga_fb_dock_show` | function | `headers/vga_fb.h:383` | `void vga_fb_dock_show(int on);` |
+| `vga_fb_dock_shown` | function | `headers/vga_fb.h:382` | `int vga_fb_dock_shown(void);` |
+| `vga_fb_draw_desktop` | function | `headers/vga_fb.h:262` | `void vga_fb_draw_desktop(void);` |
+| `vga_fb_focus_event` | function | `headers/vga_fb.h:295` | `const wm_notify_event_t *vga_fb_focus_event(void);` |
+| `vga_fb_focus_get` | function | `headers/vga_fb.h:292` | `int vga_fb_focus_get(void);` |
+| `vga_fb_focus_id` | function | `headers/vga_fb.h:291` | `int vga_fb_focus_id(int id);` |
+| `vga_fb_focus_next` | function | `headers/vga_fb.h:290` | `void vga_fb_focus_next(void);` |
+| `vga_fb_focus_report` | function | `headers/vga_fb.h:296` | `void vga_fb_focus_report(int before, int source);` |
+| `vga_fb_gfx_area` | function | `headers/vga_fb.h:104` | `void vga_fb_gfx_area(int *w, int *h);` |
+| `vga_fb_gfx_map_mouse` | function | `headers/vga_fb.h:282` | `void vga_fb_gfx_map_mouse(int *x, int *y);` |
+| `vga_fb_gfx_origin` | function | `headers/vga_fb.h:281` | `void vga_fb_gfx_origin(int *x, int *y);` |
+| `vga_fb_gfx_set_fullscreen` | function | `headers/vga_fb.h:278` | `int vga_fb_gfx_set_fullscreen(int on);` |
+| `vga_fb_gfx_set_hidden` | function | `headers/vga_fb.h:279` | `int vga_fb_gfx_set_hidden(int hide);` |
+| `vga_fb_gfx_view_name` | function | `headers/vga_fb.h:280` | `const char *vga_fb_gfx_view_name(void);` |
+| `vga_fb_glyph` | function | `headers/vga_fb.h:371` | `const unsigned char *vga_fb_glyph(unsigned long cp);` |
+| `vga_fb_hide_text_cursor` | function | `headers/vga_fb.h:257` | `void vga_fb_hide_text_cursor(void);` |
+| `vga_fb_history_page` | function | `headers/vga_fb.h:239` | `void vga_fb_history_page(int dir);` |
+| `vga_fb_icon` | function | `headers/vga_fb.h:374` | `const unsigned char *vga_fb_icon(const char *path);` |
+| `vga_fb_init` | function | `headers/vga_fb.h:232` | `void vga_fb_init(void);` |
+| `vga_fb_is_fullscreen` | function | `headers/vga_fb.h:270` | `int vga_fb_is_fullscreen(void);` |
+| `vga_fb_is_minimized` | function | `headers/vga_fb.h:269` | `int vga_fb_is_minimized(void);` |
+| `vga_fb_layout_cycle` | function | `headers/vga_fb.h:309` | `void vga_fb_layout_cycle(void);` |
+| `vga_fb_layout_get` | function | `headers/vga_fb.h:310` | `int vga_fb_layout_get(void);` |
+| `vga_fb_layout_name` | function | `headers/vga_fb.h:311` | `const char *vga_fb_layout_name(void);` |
+| `vga_fb_layout_set` | function | `headers/vga_fb.h:308` | `int vga_fb_layout_set(int mode);` |
+| `vga_fb_list_windows` | function | `headers/vga_fb.h:312` | `void vga_fb_list_windows(void);` |
+| `vga_fb_mouse_init` | function | `headers/vga_fb.h:324` | `void vga_fb_mouse_init(void);` |
+| `vga_fb_mouse_tick` | function | `headers/vga_fb.h:316` | `void vga_fb_mouse_tick(void);` |
+| `vga_fb_move_terminal` | function | `headers/vga_fb.h:264` | `void vga_fb_move_terminal(int dx, int dy);` |
+| `vga_fb_nterms_get` | function | `headers/vga_fb.h:304` | `int vga_fb_nterms_get(void);` |
+| `vga_fb_overlay_paint` | function | `headers/vga_fb.h:377` | `void vga_fb_overlay_paint(int x, int y, int w, int h, void (*paint)(void));` |
+| `vga_fb_pixel` | function | `headers/vga_fb.h:241` | `void vga_fb_pixel(int x, int y, uint8_t color);` |
+| `vga_fb_pixel_rgb` | function | `headers/vga_fb.h:244` | `void vga_fb_pixel_rgb(int x, int y, uint8_t r, uint8_t g, uint8_t b);` |
+| `vga_fb_poll_tick` | function | `headers/vga_fb.h:323` | `void vga_fb_poll_tick(void);` |
+| `vga_fb_ps2_owner` | function | `headers/vga_fb.h:303` | `int vga_fb_ps2_owner(int pid);` |
+| `vga_fb_putc_term` | function | `headers/vga_fb.h:248` | `void vga_fb_putc_term(char c);` |
+| `vga_fb_puts_term` | function | `headers/vga_fb.h:254` | `void vga_fb_puts_term(const char *s);` |
+| `vga_fb_read_rgb` | function | `headers/vga_fb.h:49` | `unsigned long vga_fb_read_rgb(int x, int y);` |
+| `vga_fb_rect` | function | `headers/vga_fb.h:242` | `void vga_fb_rect(int x, int y, int w, int h, uint8_t color);` |
+| `vga_fb_rect_rgb` | function | `headers/vga_fb.h:245` | `void vga_fb_rect_rgb(int x, int y, int w, int h, uint8_t r, uint8_t g, uint8_t b);` |
+| `vga_fb_reset_default` | function | `headers/vga_fb.h:267` | `void vga_fb_reset_default(void);` |
+| `vga_fb_resize` | function | `headers/vga_fb.h:266` | `void vga_fb_resize(int dcols, int drows);` |
+| `vga_fb_set_gfx_mode` | function | `headers/vga_fb.h:366` | `void vga_fb_set_gfx_mode(int on);` |
+| `vga_fb_set_gfx_palette` | function | `headers/vga_fb.h:53` | `void vga_fb_set_gfx_palette(const unsigned char *pal);` |
+| `vga_fb_set_resolution` | function | `headers/vga_fb.h:34` | `int vga_fb_set_resolution(int w, int h);` |
+| `vga_fb_snap_window` | function | `headers/vga_fb.h:265` | `void vga_fb_snap_window(int zone);` |
+| `vga_fb_str` | function | `headers/vga_fb.h:247` | `void vga_fb_str(int col, int row, const char *s, uint8_t fg, uint8_t bg);` |
+| `vga_fb_term_close_focused` | function | `headers/vga_fb.h:306` | `int vga_fb_term_close_focused(void);` |
+| `vga_fb_term_color` | function | `headers/vga_fb.h:389` | `void vga_fb_term_color(int choice);` |
+| `vga_fb_term_color_get` | function | `headers/vga_fb.h:388` | `int vga_fb_term_color_get(void);` |
+| `vga_fb_term_default` | function | `headers/vga_fb.h:390` | `void vga_fb_term_default(int cols, int rows);` |
+| `vga_fb_term_feed` | function | `headers/vga_fb.h:238` | `void vga_fb_term_feed(const char *line, int len);` |
+| `vga_fb_term_flush` | function | `headers/vga_fb.h:253` | `void vga_fb_term_flush(void);` |
+| `vga_fb_term_font` | function | `headers/vga_fb.h:392` | `void vga_fb_term_font(int small);` |
+| `vga_fb_term_font_get` | function | `headers/vga_fb.h:391` | `int vga_fb_term_font_get(void);` |
+| `vga_fb_term_ring_init` | function | `headers/vga_fb.h:237` | `void vga_fb_term_ring_init(void);` |
+| `vga_fb_term_split` | function | `headers/vga_fb.h:305` | `int vga_fb_term_split(void);` |
+| `vga_fb_text_cursor` | function | `headers/vga_fb.h:256` | `void vga_fb_text_cursor(int col);` |
+| `vga_fb_theme_name` | function | `headers/vga_fb.h:297` | `int vga_fb_theme_name(char *dst, int cap);` |
+| `vga_fb_theme_set` | function | `headers/vga_fb.h:395` | `int vga_fb_theme_set(const char *name);` |
+| `vga_fb_tile_all` | function | `headers/vga_fb.h:307` | `void vga_fb_tile_all(void);` |
+| `vga_fb_toggle_fullscreen` | function | `headers/vga_fb.h:263` | `void vga_fb_toggle_fullscreen(void);` |
+| `vga_fb_toggle_minimize` | function | `headers/vga_fb.h:268` | `void vga_fb_toggle_minimize(void);` |
+| `vga_fb_wait_tick` | function | `headers/vga_fb.h:320` | `void vga_fb_wait_tick(void);` |
+| `vga_fb_wallpaper_name` | function | `headers/vga_fb.h:393` | `const char *vga_fb_wallpaper_name(void);` |
+| `vga_fb_wallpaper_set` | function | `headers/vga_fb.h:394` | `int vga_fb_wallpaper_set(const char *name);` |
+| `vga_fb_xrgb_want` | function | `headers/vga_fb.h:98` | `unsigned long vga_fb_xrgb_want(void);` |
+| `vga_fx_burn_rect` | function | `headers/vga_fb.h:350` | `void vga_fx_burn_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb, int stride);` |
+| `vga_fx_enabled` | function | `headers/vga_fb.h:343` | `int vga_fx_enabled(void);` |
+| `vga_fx_free` | function | `headers/vga_fb.h:346` | `void vga_fx_free(unsigned int *buf);` |
+| `vga_fx_genie_rect` | function | `headers/vga_fb.h:352` | `void vga_fx_genie_rect(int wx, int wy, int ww, int wh, int tx, int ty, const unsigned int *bgb, const unsigned int...` |
+| `vga_fx_melt_from_black` | function | `headers/vga_fb.h:349` | `void vga_fx_melt_from_black(int x, int y, int w, int h, const unsigned int *newb);` |
+| `vga_fx_melt_rect` | function | `headers/vga_fb.h:347` | `void vga_fx_melt_rect(int x, int y, int w, int h, const unsigned int *oldb, const unsigned int *newb);` |
+| `vga_fx_restore_rect` | function | `headers/vga_fb.h:345` | `void vga_fx_restore_rect(int x, int y, int w, int h, const unsigned int *buf);` |
+| `vga_fx_snap_rect` | function | `headers/vga_fb.h:344` | `unsigned int *vga_fx_snap_rect(int x, int y, int w, int h);` |
+| `wm_clear_close` | function | `headers/vga_fb.h:314` | `void wm_clear_close(void);` |
+| `wm_close_pending` | function | `headers/vga_fb.h:313` | `int wm_close_pending(void);` |
+| `wm_gfx_mode_active` | function | `headers/vga_fb.h:315` | `int wm_gfx_mode_active(void);` |
+| `VGA_FX_COLS_MAX` | macro | `headers/vga_fx.h:27` | `#define VGA_FX_COLS_MAX` |
+| `VGA_FX_CONFIG_DEFAULT` | macro | `headers/vga_fx.h:24` | `#define VGA_FX_CONFIG_DEFAULT` |
+| `VGA_FX_FRAME_MS` | macro | `headers/vga_fx.h:140` | `#define VGA_FX_FRAME_MS` |
+| `VGA_FX_H` | macro | `headers/vga_fx.h:13` | `#define VGA_FX_H` |
+| `VGA_FX_HEAT_MAX` | macro | `headers/vga_fx.h:146` | `#define VGA_FX_HEAT_MAX` |
+| `VGA_FX_HEAT_STEP` | macro | `headers/vga_fx.h:143` | `#define VGA_FX_HEAT_STEP` |
+| `VGA_FX_MOTION_DEFAULT` | macro | `headers/vga_fx.h:173` | `#define VGA_FX_MOTION_DEFAULT` |
+| `VGA_FX_PROG_ONE` | macro | `headers/vga_fx.h:136` | `#define VGA_FX_PROG_ONE` |
+| `longer` | function | `headers/vga_fx.h:353` | `* longer (the lag), every row follows the same smoothstep toward the  * target and narrows to gen...` |
+| `vga_fx_advance` | function | `headers/vga_fx.h:71` | `static inline int vga_fx_advance(const vga_fx_config_t *cfg, int *cols, int w, int h)` |
+| `vga_fx_burn_compose` | function | `headers/vga_fx.h:340` | `static inline unsigned int vga_fx_burn_compose(unsigned int base, int heat)` |
+| `vga_fx_burn_pixel` | function | `headers/vga_fx.h:260` | `static inline int vga_fx_burn_pixel(const vga_fx_motion_t *cfg, int thr, int prog, int *heat)` |
+| `vga_fx_burn_span` | function | `headers/vga_fx.h:230` | `static inline int vga_fx_burn_span(const vga_fx_motion_t *cfg)` |
+| `vga_fx_burn_threshold` | function | `headers/vga_fx.h:241` | `static inline int vga_fx_burn_threshold(const vga_fx_motion_t *cfg, int lx, int ly, int w, int h)` |
+| `vga_fx_clamp_rect` | function | `headers/vga_fx.h:109` | `static inline int vga_fx_clamp_rect(int *x, int *y, int *w, int *h, int fb_w, int fb_h)` |
+| `vga_fx_config_t` | struct | `headers/vga_fx.h:16` | `` |
+| `vga_fx_fire_color` | function | `headers/vga_fx.h:289` | `static inline unsigned int vga_fx_fire_color(int heat)` |
+| `vga_fx_front` | function | `headers/vga_fx.h:97` | `static inline int vga_fx_front(int col_y, int h)` |
+| `vga_fx_hash2` | function | `headers/vga_fx.h:191` | `static inline unsigned long vga_fx_hash2(int x, int y, unsigned long seed)` |
+| `vga_fx_init_cols` | function | `headers/vga_fx.h:47` | `static inline int vga_fx_init_cols(const vga_fx_config_t *cfg, int *cols, int w)` |
+| `vga_fx_mix` | function | `headers/vga_fx.h:319` | `static inline unsigned int vga_fx_mix(unsigned int a, unsigned int b, int alpha)` |
+| `vga_fx_motion_t` | struct | `headers/vga_fx.h:155` | `` |
+| `vga_fx_noise` | function | `headers/vga_fx.h:204` | `static inline int vga_fx_noise(int x, int y, int cell, unsigned long seed)` |
+| `vga_fx_rand` | function | `headers/vga_fx.h:30` | `static inline unsigned long vga_fx_rand(unsigned long *s)` |
+| `vga_fx_smooth` | function | `headers/vga_fx.h:177` | `static inline int vga_fx_smooth(int q)` |
+| `VMA_H` | macro | `headers/vma.h:2` | `#define VMA_H` |
+| `VMA_MAX` | macro | `headers/vma.h:31` | `#define VMA_MAX` |
+| `VMA_NIL` | variable | `headers/vma.h:55` | `extern vma_node_t *VMA_NIL;` |
+| `base` | type_alias | `headers/vma.h:20` | `typedef struct vma_node { unsigned long base;` |
+| `vma_ctx_alloc` | function | `headers/vma.h:90` | `vma_ctx_t *vma_ctx_alloc(void);` |
+| `vma_ctx_bind` | function | `headers/vma.h:70` | `void vma_ctx_bind(vma_ctx_t *c);` |
+| `vma_ctx_free` | function | `headers/vma.h:91` | `void vma_ctx_free(vma_ctx_t *c);` |
+| `vma_ctx_init` | function | `headers/vma.h:69` | `void vma_ctx_init(vma_ctx_t *c, vma_node_t *pool);` |
+| `vma_ctx_save` | function | `headers/vma.h:71` | `void vma_ctx_save(vma_ctx_t *c);` |
+| `vma_ctx_t` | struct | `headers/vma.h:44` | `` |
+| `vma_free_root` | variable | `headers/vma.h:57` | `extern vma_node_t *vma_free_root;` |
+| `vma_legacy` | variable | `headers/vma.h:62` | `extern vma_ctx_t vma_legacy;` |
+| `vma_live_root` | variable | `headers/vma.h:56` | `extern vma_node_t *vma_live_root;` |
+| `vma_node` | struct | `headers/vma.h:21` | `` |
+| `vma_pool` | variable | `headers/vma.h:58` | `extern vma_node_t vma_pool[VMA_MAX];` |
+| `vma_pool_n` | variable | `headers/vma.h:59` | `extern int vma_pool_n;` |
+| `vma_pool_ptr` | variable | `headers/vma.h:61` | `extern vma_node_t *vma_pool_ptr;` |
+| `vma_spare` | variable | `headers/vma.h:60` | `extern vma_node_t *vma_spare;` |
+| `vma_tree_delete` | function | `headers/vma.h:68` | `int vma_tree_delete(vma_node_t **root, unsigned long base);` |
+| `vma_tree_find` | function | `headers/vma.h:66` | `vma_node_t *vma_tree_find(vma_node_t *root, unsigned long base);` |
+| `vma_tree_find_containing` | function | `headers/vma.h:67` | `vma_node_t *vma_tree_find_containing(vma_node_t *root, unsigned long va);` |
+| `vma_tree_init` | function | `headers/vma.h:64` | `void vma_tree_init(void);` |
+| `vma_tree_insert` | function | `headers/vma.h:65` | `vma_node_t *vma_tree_insert(vma_node_t **root, unsigned long base, unsigned long len);` |
+| `vma_view_load` | function | `headers/vma.h:87` | `void vma_view_load(const vma_view_t *v);` |
+| `vma_view_save` | function | `headers/vma.h:86` | `void vma_view_save(vma_view_t *v);` |
+| `vma_view_t` | struct | `headers/vma.h:76` | `` |
+| `WM_BLUR_CHANNEL_MASK` | macro | `headers/wm_blur.h:36` | `#define WM_BLUR_CHANNEL_MASK` |
+| `WM_BLUR_CONFIG_DEFAULT` | macro | `headers/wm_blur.h:47` | `#define WM_BLUR_CONFIG_DEFAULT` |
+| `WM_BLUR_H` | macro | `headers/wm_blur.h:21` | `#define WM_BLUR_H` |
+| `WM_BLUR_PASSES_MAX` | macro | `headers/wm_blur.h:28` | `#define WM_BLUR_PASSES_MAX` |
+| `WM_BLUR_RADIUS_MAX` | macro | `headers/wm_blur.h:25` | `#define WM_BLUR_RADIUS_MAX` |
+| `WM_BLUR_RECIP_SHIFT` | macro | `headers/wm_blur.h:33` | `#define WM_BLUR_RECIP_SHIFT` |
+| `wm_blur_config_t` | struct | `headers/wm_blur.h:39` | `` |
+| `wm_blur_config_valid` | function | `headers/wm_blur.h:50` | `static inline int wm_blur_config_valid(const wm_blur_config_t *cfg)` |
+| `wm_blur_edge` | function | `headers/wm_blur.h:84` | `static inline int wm_blur_edge(int i, int n)` |
+| `wm_blur_line` | function | `headers/wm_blur.h:93` | `static inline void wm_blur_line(unsigned int *px, long stride, int n, int radius,                ...` |
+| `wm_blur_line_len` | function | `headers/wm_blur.h:58` | `static inline unsigned long wm_blur_line_len(int w, int h)` |
+| `wm_blur_recip` | function | `headers/wm_blur.h:68` | `static inline unsigned long wm_blur_recip(int win)` |
+| `WM_CHROME_ALPHA_OPAQUE` | macro | `headers/wm_chrome.h:15` | `#define WM_CHROME_ALPHA_OPAQUE` |
+| `WM_CHROME_CONFIG_DEFAULT` | macro | `headers/wm_chrome.h:35` | `#define WM_CHROME_CONFIG_DEFAULT` |
+| `WM_CHROME_H` | macro | `headers/wm_chrome.h:12` | `#define WM_CHROME_H` |
+| `WM_CHROME_PAIR_HALF` | macro | `headers/wm_chrome.h:78` | `#define WM_CHROME_PAIR_HALF` |
+| `WM_CHROME_PAIR_MASK` | macro | `headers/wm_chrome.h:76` | `#define WM_CHROME_PAIR_MASK` |
+| `WM_CHROME_PAIR_ONE` | macro | `headers/wm_chrome.h:79` | `#define WM_CHROME_PAIR_ONE` |
+| `WM_CHROME_RADIUS_MAX` | macro | `headers/wm_chrome.h:38` | `#define WM_CHROME_RADIUS_MAX` |
+| `by` | function | `headers/wm_chrome.h:121` | `* The shadow is the window rect shifted by (dx,dy);` |
+| `wm_chrome_blend` | function | `headers/wm_chrome.h:92` | `static inline unsigned long wm_chrome_blend(unsigned long dst, unsigned long src, int alpha)` |
+| `wm_chrome_blend_channel` | function | `headers/wm_chrome.h:67` | `static inline int wm_chrome_blend_channel(int dst, int src, int alpha)` |
+| `wm_chrome_blend_pair` | function | `headers/wm_chrome.h:84` | `static inline unsigned long wm_chrome_blend_pair(unsigned long dst, unsigned long src, unsigned l...` |
+| `wm_chrome_clamp` | function | `headers/wm_chrome.h:61` | `static inline int wm_chrome_clamp(int v)` |
+| `wm_chrome_config_t` | struct | `headers/wm_chrome.h:18` | `` |
+| `wm_chrome_corner_coverage` | function | `headers/wm_chrome.h:155` | `static inline int wm_chrome_corner_coverage(int radius, int x, int y)` |
+| `wm_chrome_disc_coverage` | function | `headers/wm_chrome.h:176` | `static inline int wm_chrome_disc_coverage(int radius, int x, int y)` |
+| `wm_chrome_gradient` | function | `headers/wm_chrome.h:109` | `static inline unsigned long wm_chrome_gradient(unsigned long base, int row, int span,            ...` |
+| `wm_chrome_isqrt` | function | `headers/wm_chrome.h:41` | `static inline unsigned long wm_chrome_isqrt(unsigned long v)` |
+| `wm_chrome_shadow_alpha` | function | `headers/wm_chrome.h:124` | `static inline int wm_chrome_shadow_alpha(const wm_chrome_config_t *cfg, int px, int py,          ...` |
+| `wm_chrome_shift` | function | `headers/wm_chrome.h:99` | `static inline unsigned long wm_chrome_shift(unsigned long px, int delta)` |
+| `WM_DOCK_ALPHA_OPAQUE` | macro | `headers/wm_dock.h:34` | `#define WM_DOCK_ALPHA_OPAQUE` |
+| `WM_DOCK_FRAC_ONE` | macro | `headers/wm_dock.h:31` | `#define WM_DOCK_FRAC_ONE` |
+| `WM_DOCK_H` | macro | `headers/wm_dock.h:18` | `#define WM_DOCK_H` |
+| `WM_DOCK_LEVEL_ONE` | macro | `headers/wm_dock.h:21` | `#define WM_DOCK_LEVEL_ONE` |
+| `WM_DOCK_REACH_MAX` | macro | `headers/wm_dock.h:25` | `#define WM_DOCK_REACH_MAX` |
+| `WM_DOCK_SIZE_MAX` | macro | `headers/wm_dock.h:28` | `#define WM_DOCK_SIZE_MAX` |
+| `wm_dock_abs` | function | `headers/wm_dock.h:46` | `static inline long wm_dock_abs(long v)` |
+| `wm_dock_config_t` | struct | `headers/wm_dock.h:39` | `` |
+| `wm_dock_level` | function | `headers/wm_dock.h:61` | `static inline int wm_dock_level(int from, int rising, unsigned long elapsed,                     ...` |
+| `wm_dock_level_clamp` | function | `headers/wm_dock.h:52` | `static inline int wm_dock_level_clamp(long level)` |
+| `wm_dock_mag_size` | function | `headers/wm_dock.h:78` | `static inline int wm_dock_mag_size(const wm_dock_config_t *cfg, long dist, int level)` |
+| `wm_dock_sample` | function | `headers/wm_dock.h:120` | `static inline unsigned long wm_dock_sample(const unsigned char *rgba, int sw, int sh,            ...` |
+| `wm_dock_src_coord` | function | `headers/wm_dock.h:104` | `static inline long wm_dock_src_coord(int o, int d, int s)` |
+| `WM_COMBOS_N` | macro | `headers/wm_events.h:198` | `#define WM_COMBOS_N` |
+| `WM_EVENTS_H` | macro | `headers/wm_events.h:11` | `#define WM_EVENTS_H` |
+| `WM_EVENT_CONFIG_DEFAULT` | macro | `headers/wm_events.h:49` | `#define WM_EVENT_CONFIG_DEFAULT` |
+| `WM_PATH_COOKED` | macro | `headers/wm_events.h:138` | `#define WM_PATH_COOKED` |
+| `WM_PATH_RAW` | macro | `headers/wm_events.h:139` | `#define WM_PATH_RAW` |
+| `WM_SC_DOWN` | macro | `headers/wm_events.h:121` | `#define WM_SC_DOWN` |
+| `WM_SC_END` | macro | `headers/wm_events.h:125` | `#define WM_SC_END` |
+| `WM_SC_ENTER` | macro | `headers/wm_events.h:111` | `#define WM_SC_ENTER` |
+| `WM_SC_EQUAL` | macro | `headers/wm_events.h:113` | `#define WM_SC_EQUAL` |
+| `WM_SC_HOME` | macro | `headers/wm_events.h:124` | `#define WM_SC_HOME` |
+| `WM_SC_LBRACKET` | macro | `headers/wm_events.h:116` | `#define WM_SC_LBRACKET` |
+| `WM_SC_LEFT` | macro | `headers/wm_events.h:122` | `#define WM_SC_LEFT` |
+| `WM_SC_M` | macro | `headers/wm_events.h:118` | `#define WM_SC_M` |
+| `WM_SC_MINUS` | macro | `headers/wm_events.h:112` | `#define WM_SC_MINUS` |
+| `WM_SC_Q` | macro | `headers/wm_events.h:115` | `#define WM_SC_Q` |
+| `WM_SC_RBRACKET` | macro | `headers/wm_events.h:117` | `#define WM_SC_RBRACKET` |
+| `WM_SC_RIGHT` | macro | `headers/wm_events.h:123` | `#define WM_SC_RIGHT` |
+| `WM_SC_TAB` | macro | `headers/wm_events.h:110` | `#define WM_SC_TAB` |
+| `WM_SC_UP` | macro | `headers/wm_events.h:120` | `#define WM_SC_UP` |
+| `WM_SC_X` | macro | `headers/wm_events.h:119` | `#define WM_SC_X` |
+| `WM_SC_ZERO` | macro | `headers/wm_events.h:114` | `#define WM_SC_ZERO` |
+| `WM_SNAP_BOTTOM` | macro | `headers/wm_events.h:131` | `#define WM_SNAP_BOTTOM` |
+| `WM_SNAP_BOTTOM_LEFT` | macro | `headers/wm_events.h:134` | `#define WM_SNAP_BOTTOM_LEFT` |
+| `WM_SNAP_BOTTOM_RIGHT` | macro | `headers/wm_events.h:135` | `#define WM_SNAP_BOTTOM_RIGHT` |
+| `WM_SNAP_LEFT` | macro | `headers/wm_events.h:128` | `#define WM_SNAP_LEFT` |
+| `WM_SNAP_RIGHT` | macro | `headers/wm_events.h:129` | `#define WM_SNAP_RIGHT` |
+| `WM_SNAP_TOP` | macro | `headers/wm_events.h:130` | `#define WM_SNAP_TOP` |
+| `WM_SNAP_TOP_LEFT` | macro | `headers/wm_events.h:132` | `#define WM_SNAP_TOP_LEFT` |
+| `WM_SNAP_TOP_RIGHT` | macro | `headers/wm_events.h:133` | `#define WM_SNAP_TOP_RIGHT` |
+| `wm_combo_lookup` | function | `headers/wm_events.h:201` | `static inline int wm_combo_lookup(int alt, int altgr, int sup, int e0, int sc, int path, int *zon...` |
+| `wm_combo_lookup_mods` | function | `headers/wm_events.h:238` | `static inline int wm_combo_lookup_mods(const modifier_state_t *st, int e0, int sc, int path, int ...` |
+| `wm_combo_t` | struct | `headers/wm_events.h:158` | `` |
+| `wm_event_config_t` | struct | `headers/wm_events.h:43` | `` |
+| `wm_event_suppresses_drag` | function | `headers/wm_events.h:104` | `static inline int wm_event_suppresses_drag(const wm_event_t *evt)` |
+| `wm_event_t` | struct | `headers/wm_events.h:34` | `` |
+| `wm_is_click_edge` | function | `headers/wm_events.h:52` | `static inline int wm_is_click_edge(const wm_event_config_t *cfg, int prev_buttons, int curr_buttons)` |
+| `wm_is_release_edge` | function | `headers/wm_events.h:59` | `static inline int wm_is_release_edge(const wm_event_config_t *cfg, int prev_buttons, int curr_but...` |
+| `wm_mouse_t` | struct | `headers/wm_events.h:25` | `` |
+| `wm_translate_event` | function | `headers/wm_events.h:66` | `static inline wm_event_t wm_translate_event(const wm_event_config_t *cfg, const wm_mouse_t *prev,...` |
+| `WM_FOCUS_H` | macro | `headers/wm_focus.h:10` | `#define WM_FOCUS_H` |
+| `wm_focus_next` | function | `headers/wm_focus.h:38` | `static inline int wm_focus_next(const wm_focus_state_t *st)` |
+| `wm_focus_selectable` | function | `headers/wm_focus.h:23` | `static inline int wm_focus_selectable(const wm_focus_state_t *st, int id)` |
+| `wm_focus_set` | function | `headers/wm_focus.h:55` | `static inline int wm_focus_set(const wm_focus_state_t *st, int id)` |
+| `wm_focus_state_t` | struct | `headers/wm_focus.h:15` | `` |
+| `WM_GEOM_CONFIG_DEFAULT` | macro | `headers/wm_geom.h:22` | `#define WM_GEOM_CONFIG_DEFAULT` |
+| `WM_GEOM_H` | macro | `headers/wm_geom.h:11` | `#define WM_GEOM_H` |
+| `WM_RECT_SUB_MAX` | macro | `headers/wm_geom.h:114` | `#define WM_RECT_SUB_MAX` |
+| `wm_clamp_point` | function | `headers/wm_geom.h:91` | `static inline void wm_clamp_point(int *px, int *py, int fb_w, int fb_h)` |
+| `wm_content_rect` | function | `headers/wm_geom.h:59` | `static inline wm_rect_t wm_content_rect(const wm_geom_config_t *cfg, int px, int py, int w, int h)` |
+| `wm_geom_config_t` | struct | `headers/wm_geom.h:14` | `` |
+| `wm_hit_title_bar` | function | `headers/wm_geom.h:84` | `static inline int wm_hit_title_bar(const wm_geom_config_t *cfg, int wx, int wy, int w, int px, in...` |
+| `wm_rect_contains` | function | `headers/wm_geom.h:39` | `static inline int wm_rect_contains(const wm_rect_t *r, int px, int py)` |
+| `wm_rect_emit` | function | `headers/wm_geom.h:127` | `static inline int wm_rect_emit(wm_rect_t *out, int n, int x0, int y0, int x1, int y1)` |
+| `wm_rect_overlap` | function | `headers/wm_geom.h:117` | `static inline int wm_rect_overlap(const wm_rect_t *a, const wm_rect_t *b)` |
+| `wm_rect_subtract` | function | `headers/wm_geom.h:141` | `static inline int wm_rect_subtract(const wm_rect_t *a, const wm_rect_t *b, wm_rect_t *out)` |
+| `wm_rect_t` | struct | `headers/wm_geom.h:25` | `` |
+| `wm_rect_valid` | function | `headers/wm_geom.h:33` | `static inline int wm_rect_valid(const wm_rect_t *r)` |
+| `wm_scrollbar_rect` | function | `headers/wm_geom.h:71` | `static inline wm_rect_t wm_scrollbar_rect(const wm_geom_config_t *cfg, int px, int py, int conten...` |
+| `wm_title_bar_rect` | function | `headers/wm_geom.h:48` | `static inline wm_rect_t wm_title_bar_rect(const wm_geom_config_t *cfg, int px, int py, int w)` |
+| `Downscale` | function | `headers/wm_gfxview.h:88` | `* Downscale (fit below 1x) always takes the exact fit. Returns 1 on  * success, 0 on degenerate i...` |
+| `WM_GFXVIEW_CONFIG_DEFAULT` | macro | `headers/wm_gfxview.h:41` | `#define WM_GFXVIEW_CONFIG_DEFAULT` |
+| `WM_GFXVIEW_DIM_MAX` | macro | `headers/wm_gfxview.h:44` | `#define WM_GFXVIEW_DIM_MAX` |
+| `WM_GFXVIEW_H` | macro | `headers/wm_gfxview.h:21` | `#define WM_GFXVIEW_H` |
+| `wm_gfxview_clamp` | function | `headers/wm_gfxview.h:142` | `static inline void wm_gfxview_clamp(wm_gfxview_rect_t *r, int fb_w, int fb_h)` |
+| `wm_gfxview_config_t` | struct | `headers/wm_gfxview.h:31` | `` |
+| `wm_gfxview_covers` | function | `headers/wm_gfxview.h:133` | `static inline int wm_gfxview_covers(const wm_gfxview_rect_t *outer, const wm_gfxview_rect_t *inner)` |
+| `wm_gfxview_dims_ok` | function | `headers/wm_gfxview.h:79` | `static inline int wm_gfxview_dims_ok(int w, int h)` |
+| `wm_gfxview_ease` | function | `headers/wm_gfxview.h:330` | `static inline long wm_gfxview_ease(int t, int n, long den)` |
+| `wm_gfxview_lerp_rect` | function | `headers/wm_gfxview.h:352` | `static inline int wm_gfxview_lerp_rect(const wm_gfxview_rect_t *a, const wm_gfxview_rect_t *b,   ...` |
+| `wm_gfxview_map_point` | function | `headers/wm_gfxview.h:294` | `static inline int wm_gfxview_map_point(const wm_gfxview_t *v, int sw, int sh,                    ...` |
+| `wm_gfxview_mode_name` | function | `headers/wm_gfxview.h:64` | `static inline const char *wm_gfxview_mode_name(int mode)` |
+| `wm_gfxview_place_content` | function | `headers/wm_gfxview.h:168` | `static inline int wm_gfxview_place_content(const wm_gfxview_config_t *cfg, int sw, int sh,       ...` |
+| `wm_gfxview_rect_same` | function | `headers/wm_gfxview.h:375` | `static inline int wm_gfxview_rect_same(const wm_gfxview_rect_t *a, const wm_gfxview_rect_t *b)` |
+| `wm_gfxview_rect_t` | struct | `headers/wm_gfxview.h:47` | `` |
+| `wm_gfxview_t` | struct | `headers/wm_gfxview.h:56` | `` |
+| `WM_JELLY_CONFIG_DEFAULT` | macro | `headers/wm_jelly.h:48` | `#define WM_JELLY_CONFIG_DEFAULT` |
+| `WM_JELLY_FP` | macro | `headers/wm_jelly.h:22` | `#define WM_JELLY_FP` |
+| `WM_JELLY_GRID` | macro | `headers/wm_jelly.h:19` | `#define WM_JELLY_GRID` |
+| `WM_JELLY_H` | macro | `headers/wm_jelly.h:16` | `#define WM_JELLY_H` |
+| `WM_JELLY_WEIGHT_ONE` | macro | `headers/wm_jelly.h:25` | `#define WM_JELLY_WEIGHT_ONE` |
+| `wm_jelly_abs` | function | `headers/wm_jelly.h:71` | `static inline int wm_jelly_abs(int v)` |
+| `wm_jelly_at_rest` | function | `headers/wm_jelly.h:186` | `static inline int wm_jelly_at_rest(const wm_jelly_config_t *cfg, const wm_jelly_t *j)` |
+| `wm_jelly_clamp` | function | `headers/wm_jelly.h:59` | `static inline int wm_jelly_clamp(int v, int lim)` |
+| `wm_jelly_config_t` | struct | `headers/wm_jelly.h:33` | `` |
+| `wm_jelly_neighbours` | function | `headers/wm_jelly.h:130` | `static inline int wm_jelly_neighbours(const int *d, int r, int c)` |
+| `wm_jelly_reset` | function | `headers/wm_jelly.h:77` | `static inline void wm_jelly_reset(wm_jelly_t *j)` |
+| `wm_jelly_sample` | function | `headers/wm_jelly.h:203` | `static inline void wm_jelly_sample(const wm_jelly_t *j, int x, int y, int w, int h,              ...` |
+| `wm_jelly_step` | function | `headers/wm_jelly.h:155` | `static inline void wm_jelly_step(const wm_jelly_config_t *cfg, wm_jelly_t *j)` |
+| `wm_jelly_t` | struct | `headers/wm_jelly.h:51` | `` |
+| `WM_LAYOUT_CONFIG_DEFAULT` | macro | `headers/wm_layout.h:45` | `#define WM_LAYOUT_CONFIG_DEFAULT` |
+| `WM_LAYOUT_H` | macro | `headers/wm_layout.h:12` | `#define WM_LAYOUT_H` |
+| `WM_LAYOUT_MODE_COUNT` | macro | `headers/wm_layout.h:24` | `#define WM_LAYOUT_MODE_COUNT` |
+| `wm_layout_cell_t` | struct | `headers/wm_layout.h:48` | `` |
+| `wm_layout_clamp_cell` | function | `headers/wm_layout.h:82` | `static inline int wm_layout_clamp_cell(wm_layout_cell_t *cell, int max_cols, int max_rows)` |
+| `wm_layout_compute` | function | `headers/wm_layout.h:361` | `static inline int wm_layout_compute(const wm_layout_config_t *cfg, const wm_layout_window_t *wins...` |
+| `wm_layout_compute_bsp` | function | `headers/wm_layout.h:182` | `static inline int wm_layout_compute_bsp(const wm_layout_window_t *wins, int nwin, int max_cols, i...` |
+| `wm_layout_compute_cascade` | function | `headers/wm_layout.h:250` | `static inline int wm_layout_compute_cascade(const wm_layout_config_t *cfg, const wm_layout_window...` |
+| `wm_layout_compute_fibonacci` | function | `headers/wm_layout.h:285` | `static inline int wm_layout_compute_fibonacci(const wm_layout_config_t *cfg, const wm_layout_wind...` |
+| `wm_layout_compute_tile` | function | `headers/wm_layout.h:135` | `static inline int wm_layout_compute_tile(const wm_layout_window_t *wins, int nwin, int max_cols, ...` |
+| `wm_layout_config_t` | struct | `headers/wm_layout.h:36` | `` |
+| `wm_layout_fullscreen_cell` | function | `headers/wm_layout.h:118` | `static inline int wm_layout_fullscreen_cell(int max_cols, int max_rows, wm_layout_cell_t *out)` |
+| `wm_layout_mode_name` | function | `headers/wm_layout.h:57` | `static inline const char *wm_layout_mode_name(int mode)` |
+| `wm_layout_mode_valid` | function | `headers/wm_layout.h:76` | `static inline int wm_layout_mode_valid(int mode)` |
+| `wm_layout_same` | function | `headers/wm_layout.h:443` | `static inline int wm_layout_same(const wm_layout_cell_t *a, const wm_layout_cell_t *b, int n)` |
+| `wm_layout_window_t` | struct | `headers/wm_layout.h:27` | `` |
+| `WM_NOTIFY_H` | macro | `headers/wm_notify.h:2` | `#define WM_NOTIFY_H` |
+| `WM_NOTIFY_MAX_HANDLERS` | macro | `headers/wm_notify.h:41` | `#define WM_NOTIFY_MAX_HANDLERS` |
+| `wm_notify_bus_t` | struct | `headers/wm_notify.h:43` | `` |
+| `wm_notify_emit` | function | `headers/wm_notify.h:76` | `static inline void wm_notify_emit(wm_notify_bus_t *bus,                                   const w...` |
+| `wm_notify_event_t` | struct | `headers/wm_notify.h:30` | `` |
+| `wm_notify_last` | function | `headers/wm_notify.h:90` | `static inline const wm_notify_event_t *wm_notify_last(     const wm_notify_bus_t *bus)` |
+| `wm_notify_reset` | function | `headers/wm_notify.h:51` | `static inline void wm_notify_reset(wm_notify_bus_t *bus)` |
+| `wm_notify_src_name` | function | `headers/wm_notify.h:98` | `static inline const char *wm_notify_src_name(int source)` |
+| `wm_notify_subscribe` | function | `headers/wm_notify.h:66` | `static inline int wm_notify_subscribe(wm_notify_bus_t *bus,                                      ...` |
+| `WM_RENDER_CONFIG_DEFAULT` | macro | `headers/wm_render.h:36` | `#define WM_RENDER_CONFIG_DEFAULT` |
+| `WM_RENDER_H` | macro | `headers/wm_render.h:11` | `#define WM_RENDER_H` |
+| `wm_build_render_plan` | function | `headers/wm_render.h:39` | `static inline int wm_build_render_plan(const wm_render_config_t *cfg, const int *present, int nte...` |
+| `wm_render_config_t` | struct | `headers/wm_render.h:31` | `` |
+| `wm_render_item_t` | struct | `headers/wm_render.h:25` | `` |
+| `WM_TILING_H` | macro | `headers/wm_tiling.h:10` | `#define WM_TILING_H` |
+| `wm_tile_cell_t` | struct | `headers/wm_tiling.h:13` | `` |
+| `wm_tile_layout` | function | `headers/wm_tiling.h:22` | `static inline int wm_tile_layout(const int *present, int nterms, int gfx_active, int max_cols, in...` |
+| `WM_WINDOW_GFX_ID` | macro | `headers/wm_window.h:23` | `#define WM_WINDOW_GFX_ID` |
+| `WM_WINDOW_H` | macro | `headers/wm_window.h:11` | `#define WM_WINDOW_H` |
+| `WM_WINDOW_MAX_TERMS` | macro | `headers/wm_window.h:26` | `#define WM_WINDOW_MAX_TERMS` |
+| `wm_focus_next_id` | function | `headers/wm_window.h:77` | `static inline int wm_focus_next_id(const int *present, int nterms, int gfx_active, int focus)` |
+| `wm_paint_order` | function | `headers/wm_window.h:114` | `static inline int wm_paint_order(const int *present, int nterms, int focus, int *order, int cap)` |
+| `wm_window_active` | function | `headers/wm_window.h:41` | `static inline int wm_window_active(const wm_window_t *w)` |
+| `wm_window_contains` | function | `headers/wm_window.h:58` | `static inline int wm_window_contains(const wm_window_t *w, int px, int py)` |
+| `wm_window_rect` | function | `headers/wm_window.h:47` | `static inline wm_rect_t wm_window_rect(const wm_window_t *w)` |
+| `wm_window_t` | struct | `headers/wm_window.h:29` | `` |
+| `wm_window_title_hits` | function | `headers/wm_window.h:68` | `static inline int wm_window_title_hits(const wm_geom_config_t *cfg, const wm_window_t *w, int px,...` |
+| `ZIP_H` | macro | `headers/zip.h:2` | `#define ZIP_H` |
+| `miniz` | function | `headers/zip.h:6` | `* * The shell builtins over miniz (see zip.c) are declared here so kernel.c's * shell dispatcher can route the...` |
+| `shell_cmd_zip` | function | `headers/zip.h:15` | `void shell_cmd_zip(int argc, char **argv);` |
+| `BOOTLOG_MAX` | macro | `kernel.c:194` | `#define BOOTLOG_MAX` |
+| `KSYM_MAX` | macro | `kernel.c:113` | `#define KSYM_MAX` |
+| `__attribute__` | function | `kernel.c:222` | `__attribute__((section(".init.text"))) void kmain(void)` |
+| `bootlog_mark` | function | `kernel.c:198` | `void bootlog_mark(const char *name)` |
+| `bootlog_report` | function | `kernel.c:205` | `void bootlog_report(void)` |
+| `kstack` | function | `kernel.c:152` | `* Reading gs:8 instead resolves every thread to the wrong kstack (0 on * the BSP, 1 on APs): harmless while a single...` |
+| `ksyscall` | function | `kernel.c:136` | `extern long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);` |
+| `ms` | function | `kernel.c:191` | `* 0 ms (TSC ticks since power-on divided down, still monotonic);` |
+| `ramdisk_end` | variable | `kernel.c:186` | `extern char ramdisk_end[];` |
+| `ramdisk_start` | variable | `kernel.c:185` | `extern char ramdisk_start[];` |
+| `size` | function | `kernel.c:284` | `* image size (see kernel.ld);` |
+| `syscall_init` | function | `kernel.c:123` | `void syscall_init(void)` |
+| `syscall_kstack` | variable | `kernel.c:121` | `extern unsigned long syscall_kstack;` |
+| `table` | function | `kernel.c:110` | `* Symbol table (for resolving program references) * ================================================================...` |
+| `tables` | function | `kernel.c:306` | `* tables (already built above) for its uncached register window and the      * heap for its rings...` |
+| `tty_console_putc` | function | `kernel.c:214` | `static void tty_console_putc(int c)` |
+| `tty_console_sig_pgrp` | function | `kernel.c:218` | `static void tty_console_sig_pgrp(int pgid, int sig)` |
 | `abi_check_manifest` | function | `kernel/abi.c:74` | `int abi_check_manifest(void)` |
 | `abi_parse_num` | function | `kernel/abi.c:20` | `static int abi_parse_num(const char **pp, const char *end, unsigned long *out)` |
 | `abi_verify` | function | `kernel/abi.c:38` | `int abi_verify(const char *text, long version, unsigned long checksum)` |
@@ -85,416 +496,5 @@ Previous: [SYMBOLS_p11.md](SYMBOLS_p11.md)
 | `ACPI_WINDOW_BYTES` | macro | `kernel/acpi_hw.c:19` | `#define ACPI_WINDOW_BYTES` |
 | `KBC_CMD_PULSE_RESET` | macro | `kernel/acpi_hw.c:31` | `#define KBC_CMD_PULSE_RESET` |
 | `KBC_DRAIN_SPINS` | macro | `kernel/acpi_hw.c:32` | `#define KBC_DRAIN_SPINS` |
-| `KBC_STATUS_IBF` | macro | `kernel/acpi_hw.c:30` | `#define KBC_STATUS_IBF` |
-| `KBC_STATUS_PORT` | macro | `kernel/acpi_hw.c:29` | `#define KBC_STATUS_PORT` |
-| `PCI_RESET_HARD` | macro | `kernel/acpi_hw.c:28` | `#define PCI_RESET_HARD` |
-| `PCI_RESET_PORT` | macro | `kernel/acpi_hw.c:26` | `#define PCI_RESET_PORT` |
-| `PCI_RESET_SOFT` | macro | `kernel/acpi_hw.c:27` | `#define PCI_RESET_SOFT` |
-| `QEMU_PM1A_CNT_PORT` | macro | `kernel/acpi_hw.c:33` | `#define QEMU_PM1A_CNT_PORT` |
-| `QEMU_SLP_EN_S5` | macro | `kernel/acpi_hw.c:34` | `#define QEMU_SLP_EN_S5` |
-| `__attribute__` | function | `kernel/acpi_hw.c:216` | `struct __attribute__((packed))` |
-| `acpi_enter_acpi_mode` | function | `kernel/acpi_hw.c:142` | `static int acpi_enter_acpi_mode(const acpi_info_t *a)` |
-| `acpi_init` | function | `kernel/acpi_hw.c:116` | `int acpi_init(void)` |
-| `acpi_kernel_view` | function | `kernel/acpi_hw.c:51` | `static const void *acpi_kernel_view(uint64_t phys, uint32_t len, void *ctx)` |
-| `acpi_locate_rsdp` | function | `kernel/acpi_hw.c:89` | `static unsigned long acpi_locate_rsdp(void)` |
-| `acpi_platform` | function | `kernel/acpi_hw.c:129` | `const acpi_info_t *acpi_platform(void)` |
-| `acpi_pm1_sleep` | function | `kernel/acpi_hw.c:158` | `static void acpi_pm1_sleep(unsigned port, unsigned typ)` |
-| `acpi_poweroff` | function | `kernel/acpi_hw.c:164` | `int acpi_poweroff(void)` |
-| `acpi_report` | function | `kernel/acpi_hw.c:223` | `void acpi_report(void)` |
-| `acpi_reset` | function | `kernel/acpi_hw.c:178` | `int acpi_reset(void)` |
-| `acpi_scan_low` | function | `kernel/acpi_hw.c:79` | `static unsigned long acpi_scan_low(unsigned long start, unsigned long end)` |
-| `acpi_wait_ms` | function | `kernel/acpi_hw.c:134` | `static void acpi_wait_ms(unsigned long ms)` |
-| `acpi_window_t` | struct | `kernel/acpi_hw.c:39` | `` |
-| `map` | function | `kernel/acpi_hw.c:16` | `* identity map (PDPT slot 0);` |
-| `platform_poweroff` | function | `kernel/acpi_hw.c:195` | `void platform_poweroff(void)` |
-| `platform_reboot` | function | `kernel/acpi_hw.c:203` | `void platform_reboot(void)` |
-| `batch_exec` | function | `kernel/batch.c:19` | `long batch_exec(const batch_op_t *ops, long *results, int count,                 int *completed, ...` |
-| `CLIP_MAX` | macro | `kernel/clip.c:17` | `#define CLIP_MAX` |
-| `clip_clear` | function | `kernel/clip.c:48` | `void clip_clear(void)` |
-| `clip_len_get` | function | `kernel/clip.c:55` | `int clip_len_get(void)` |
-| `clip_set` | function | `kernel/clip.c:25` | `int clip_set(const char *data, unsigned long len)` |
-| `CONSOLE_TURN_SPINS` | macro | `kernel/console.c:209` | `#define CONSOLE_TURN_SPINS` |
-| `REDIR_INITIAL_CAP` | macro | `kernel/console.c:78` | `#define REDIR_INITIAL_CAP` |
-| `REDIR_MAX_BYTES` | macro | `kernel/console.c:79` | `#define REDIR_MAX_BYTES` |
-| `VGA_LINE_MAX` | macro | `kernel/console.c:229` | `#define VGA_LINE_MAX` |
-| `XXH_STATIC_LINKING_ONLY` | macro | `kernel/console.c:4` | `#define XXH_STATIC_LINKING_ONLY` |
-| `console_flush` | function | `kernel/console.c:243` | `void console_flush(int now)` |
-| `console_turn_begin` | function | `kernel/console.c:211` | `void console_turn_begin(console_turn_t *turn)` |
-| `console_turn_end` | function | `kernel/console.c:221` | `void console_turn_end(const console_turn_t *turn)` |
-| `redir_grow` | function | `kernel/console.c:92` | `static int redir_grow(void)` |
-| `redirect_active` | function | `kernel/console.c:102` | `int redirect_active(void)` |
-| `redirect_begin` | function | `kernel/console.c:121` | `int redirect_begin(void)` |
-| `redirect_commit` | function | `kernel/console.c:129` | `int redirect_commit(const char *path, int append_mode)` |
-| `redirect_discard` | function | `kernel/console.c:198` | `void redirect_discard(void)` |
-| `redirect_pending` | function | `kernel/console.c:167` | `unsigned long redirect_pending(void)` |
-| `redirect_putc` | function | `kernel/console.c:104` | `static int redirect_putc(char c)` |
-| `redirect_resume` | function | `kernel/console.c:117` | `void redirect_resume(int was)` |
-| `redirect_suspend` | function | `kernel/console.c:111` | `int redirect_suspend(void)` |
-| `redirect_take_into` | function | `kernel/console.c:178` | `unsigned long redirect_take_into(char *dst, unsigned long cap,         unsigned long *len_out)` |
-| `register_libc_symbols` | function | `kernel/console.c:302` | `void register_libc_symbols(void)` |
-| `vga_clear` | function | `kernel/console.c:25` | `void vga_clear(void)` |
-| `vga_cursor_enable` | function | `kernel/console.c:66` | `void vga_cursor_enable(int on)` |
-| `vga_get_color` | function | `kernel/console.c:21` | `char vga_get_color(void)` |
-| `vga_get_x` | function | `kernel/console.c:18` | `int vga_get_x(void)` |
-| `vga_get_y` | function | `kernel/console.c:19` | `int vga_get_y(void)` |
-| `vga_line_feed` | function | `kernel/console.c:234` | `static void vga_line_feed(void)` |
-| `vga_newline` | function | `kernel/console.c:60` | `void vga_newline(void)` |
-| `vga_offset` | function | `kernel/console.c:23` | `static inline unsigned vga_offset(int x, int y)` |
-| `vga_putc` | function | `kernel/console.c:252` | `void vga_putc(char c)` |
-| `vga_puts` | function | `kernel/console.c:298` | `void vga_puts(const char *s)` |
-| `vga_raw_space` | function | `kernel/console.c:70` | `static void vga_raw_space(void)` |
-| `vga_scroll` | function | `kernel/console.c:41` | `void vga_scroll(void)` |
-| `vga_set_cursor` | function | `kernel/console.c:36` | `void vga_set_cursor(int x, int y)` |
-| `vga_set_xy` | function | `kernel/console.c:20` | `void vga_set_xy(int x, int y)` |
-| `ESC` | function | `kernel/console_in.c:163` | `* The bound keeps a bare ESC (never completed into a sequence) from  * hanging the reader. */ #de...` |
-| `MAX_SEQ_POLL` | macro | `kernel/console_in.c:165` | `#define MAX_SEQ_POLL` |
-| `PB_LEN` | macro | `kernel/console_in.c:20` | `#define PB_LEN` |
-| `SB_EXIT` | macro | `kernel/console_in.c:361` | `#define SB_EXIT` |
-| `SB_LEN` | macro | `kernel/console_in.c:336` | `#define SB_LEN` |
-| `SB_PGDN` | macro | `kernel/console_in.c:360` | `#define SB_PGDN` |
-| `SB_PGUP` | macro | `kernel/console_in.c:359` | `#define SB_PGUP` |
-| `console_getc` | function | `kernel/console_in.c:223` | `int console_getc(void)` |
-| `console_history_page` | function | `kernel/console_in.c:210` | `void console_history_page(int dir)` |
-| `console_job_get` | function | `kernel/console_in.c:322` | `int console_job_get(void)` |
-| `console_job_try` | function | `kernel/console_in.c:312` | `int console_job_try(void)` |
-| `console_peek` | function | `kernel/console_in.c:288` | `int console_peek(void)` |
-| `console_poll_usb` | function | `kernel/console_in.c:95` | `static void console_poll_usb(void)` |
-| `console_ps2_live` | function | `kernel/console_in.c:108` | `static int console_ps2_live(void)` |
-| `console_raw_get` | function | `kernel/console_in.c:305` | `int console_raw_get(void)` |
-| `console_raw_try` | function | `kernel/console_in.c:301` | `int console_raw_try(void)` |
-| `console_stdin_active` | function | `kernel/console_in.c:58` | `int console_stdin_active(void)` |
-| `console_stdin_clear` | function | `kernel/console_in.c:48` | `void console_stdin_clear(void)` |
-| `console_stdin_push` | function | `kernel/console_in.c:34` | `int console_stdin_push(const char *data, unsigned long len)` |
-| `console_tty_read` | function | `kernel/console_in.c:254` | `long console_tty_read(char *buf, unsigned cnt)` |
-| `console_ungetc` | function | `kernel/console_in.c:87` | `void console_ungetc(unsigned char c)` |
-| `consume_page_after_esc` | function | `kernel/console_in.c:184` | `static int consume_page_after_esc(void)` |
-| `pb_count` | function | `kernel/console_in.c:63` | `static int pb_count(void)` |
-| `pb_empty` | function | `kernel/console_in.c:62` | `static int pb_empty(void)` |
-| `pb_peek` | function | `kernel/console_in.c:80` | `static int pb_peek(void)` |
-| `pb_pop` | function | `kernel/console_in.c:74` | `static int pb_pop(void)` |
-| `pb_push_back` | function | `kernel/console_in.c:64` | `static void pb_push_back(unsigned char c)` |
-| `pb_push_front` | function | `kernel/console_in.c:69` | `static void pb_push_front(unsigned char c)` |
-| `raw_blocking_getc` | function | `kernel/console_in.c:120` | `static int raw_blocking_getc(void)` |
-| `raw_try_getc` | function | `kernel/console_in.c:145` | `static int raw_try_getc(void)` |
-| `sb_next` | function | `kernel/console_in.c:366` | `static int sb_next(void)` |
-| `scrollback_render` | function | `kernel/console_in.c:338` | `static void scrollback_render(int voff, int total, const unsigned char *saved)` |
-| `scrollback_view` | function | `kernel/console_in.c:376` | `static void scrollback_view(int initial_dir)` |
-| `cred_apply` | function | `kernel/cred.c:151` | `int cred_apply(cred_t *c, cred_op_t op, uint32_t a, uint32_t b, uint32_t d,                uint32...` |
-| `cred_exec` | function | `kernel/cred.c:175` | `void cred_exec(cred_t *c, uint32_t file_uid, uint32_t file_gid,                int setuid_bit, in...` |
-| `cred_in_group` | function | `kernel/cred.c:39` | `int cred_in_group(const cred_t *c, uint32_t gid)` |
-| `cred_is_root` | function | `kernel/cred.c:23` | `int cred_is_root(const cred_t *c)` |
-| `cred_root` | function | `kernel/cred.c:11` | `void cred_root(cred_t *c)` |
-| `cred_setfsgid` | function | `kernel/cred.c:144` | `uint32_t cred_setfsgid(cred_t *c, uint32_t gid)` |
-| `cred_setfsuid` | function | `kernel/cred.c:137` | `uint32_t cred_setfsuid(cred_t *c, uint32_t uid)` |
-| `cred_setgid` | function | `kernel/cred.c:63` | `int cred_setgid(cred_t *c, uint32_t gid)` |
-| `cred_setgroups` | function | `kernel/cred.c:27` | `int cred_setgroups(cred_t *c, uint32_t n, const uint32_t *list)` |
-| `cred_setregid` | function | `kernel/cred.c:92` | `int cred_setregid(cred_t *c, uint32_t rgid, uint32_t egid)` |
-| `cred_setresgid` | function | `kernel/cred.c:121` | `int cred_setresgid(cred_t *c, uint32_t rgid, uint32_t egid, uint32_t sgid)` |
-| `cred_setresuid` | function | `kernel/cred.c:105` | `int cred_setresuid(cred_t *c, uint32_t ruid, uint32_t euid, uint32_t suid)` |
-| `cred_setreuid` | function | `kernel/cred.c:79` | `int cred_setreuid(cred_t *c, uint32_t ruid, uint32_t euid)` |
-| `cred_setuid` | function | `kernel/cred.c:47` | `int cred_setuid(cred_t *c, uint32_t uid)` |
-| `cvm_main` | function | `kernel/cvm_host.c:497` | `int cvm_main(int argc, char **argv)` |
-| `kformat` | function | `kernel/cvm_host.c:313` | `static void kformat(void *ctx, const char *fmt, uint64_t *argv, int argc)` |
-| `kout_char` | function | `kernel/cvm_host.c:288` | `static void kout_char(void *ctx, char c)` |
-| `kout_sink` | struct | `kernel/cvm_host.c:281` | `` |
-| `kout_uint` | function | `kernel/cvm_host.c:300` | `static void kout_uint(void *ctx, unsigned long long v, int base, int upper)` |
-| `n_atol` | function | `kernel/cvm_host.c:236` | `static int64_t n_atol(void *vm, int ac, uint64_t *av)` |
-| `n_calloc` | function | `kernel/cvm_host.c:98` | `static int64_t n_calloc(void *vm, int ac, uint64_t *av)` |
-| `n_exit` | function | `kernel/cvm_host.c:114` | `static int64_t n_exit(void *vm, int ac, uint64_t *av)` |
-| `n_fclose` | function | `kernel/cvm_host.c:128` | `static int64_t n_fclose(void *vm, int ac, uint64_t *av)` |
-| `n_fflush` | function | `kernel/cvm_host.c:191` | `static int64_t n_fflush(void *vm, int ac, uint64_t *av)` |
-| `n_fgetc` | function | `kernel/cvm_host.c:179` | `static int64_t n_fgetc(void *vm, int ac, uint64_t *av)` |
-| `n_fopen` | function | `kernel/cvm_host.c:121` | `static int64_t n_fopen(void *vm, int ac, uint64_t *av)` |
-| `n_fprintf` | function | `kernel/cvm_host.c:390` | `static int64_t n_fprintf(void *vm, int ac, uint64_t *av)` |
-| `n_fputc` | function | `kernel/cvm_host.c:173` | `static int64_t n_fputc(void *vm, int ac, uint64_t *av)` |
-| `n_fputs` | function | `kernel/cvm_host.c:167` | `static int64_t n_fputs(void *vm, int ac, uint64_t *av)` |
-| `n_fread` | function | `kernel/cvm_host.c:134` | `static int64_t n_fread(void *vm, int ac, uint64_t *av)` |
-| `n_free` | function | `kernel/cvm_host.c:93` | `static int64_t n_free(void *vm, int ac, uint64_t *av)` |
-| `n_fseek` | function | `kernel/cvm_host.c:148` | `static int64_t n_fseek(void *vm, int ac, uint64_t *av)` |
-| `n_ftell` | function | `kernel/cvm_host.c:154` | `static int64_t n_ftell(void *vm, int ac, uint64_t *av)` |
-| `n_fwrite` | function | `kernel/cvm_host.c:141` | `static int64_t n_fwrite(void *vm, int ac, uint64_t *av)` |
-| `n_malloc` | function | `kernel/cvm_host.c:88` | `static int64_t n_malloc(void *vm, int ac, uint64_t *av)` |
-| `n_memcmp` | function | `kernel/cvm_host.c:68` | `static int64_t n_memcmp(void *vm, int ac, uint64_t *av)` |
-| `n_memcpy` | function | `kernel/cvm_host.c:48` | `static int64_t n_memcpy(void *vm, int ac, uint64_t *av)` |
-| `n_memmove` | function | `kernel/cvm_host.c:61` | `static int64_t n_memmove(void *vm, int ac, uint64_t *av)` |
-| `n_memset` | function | `kernel/cvm_host.c:55` | `static int64_t n_memset(void *vm, int ac, uint64_t *av)` |
-| `n_printf` | function | `kernel/cvm_host.c:403` | `static int64_t n_printf(void *vm, int ac, uint64_t *av)` |
-| `n_putchar` | function | `kernel/cvm_host.c:197` | `static int64_t n_putchar(void *vm, int ac, uint64_t *av)` |
-| `n_puts` | function | `kernel/cvm_host.c:228` | `static int64_t n_puts(void *vm, int ac, uint64_t *av)` |
-| `n_read` | function | `kernel/cvm_host.c:213` | `static int64_t n_read(void *vm, int ac, uint64_t *av)` |
-| `n_realloc` | function | `kernel/cvm_host.c:106` | `static int64_t n_realloc(void *vm, int ac, uint64_t *av)` |
-| `n_rewind` | function | `kernel/cvm_host.c:160` | `static int64_t n_rewind(void *vm, int ac, uint64_t *av)` |
-| `n_sprintf` | function | `kernel/cvm_host.c:418` | `static int64_t n_sprintf(void *vm, int ac, uint64_t *av)` |
-| `n_stderr_addr` | function | `kernel/cvm_host.c:262` | `static int64_t n_stderr_addr(void *vm, int ac, uint64_t *av)` |
-| `n_stdin_addr` | function | `kernel/cvm_host.c:272` | `static int64_t n_stdin_addr(void *vm, int ac, uint64_t *av)` |
-| `n_stdout_addr` | function | `kernel/cvm_host.c:267` | `static int64_t n_stdout_addr(void *vm, int ac, uint64_t *av)` |
-| `n_strchr` | function | `kernel/cvm_host.c:75` | `static int64_t n_strchr(void *vm, int ac, uint64_t *av)` |
-| `n_strcmp` | function | `kernel/cvm_host.c:22` | `static int64_t n_strcmp(void *vm, int ac, uint64_t *av)` |
-| `n_strcpy` | function | `kernel/cvm_host.c:35` | `static int64_t n_strcpy(void *vm, int ac, uint64_t *av)` |
-| `n_strncmp` | function | `kernel/cvm_host.c:28` | `static int64_t n_strncmp(void *vm, int ac, uint64_t *av)` |
-| `n_strncpy` | function | `kernel/cvm_host.c:41` | `static int64_t n_strncpy(void *vm, int ac, uint64_t *av)` |
-| `n_strstr` | function | `kernel/cvm_host.c:81` | `static int64_t n_strstr(void *vm, int ac, uint64_t *av)` |
-| `n_strtol` | function | `kernel/cvm_host.c:249` | `static int64_t n_strtol(void *vm, int ac, uint64_t *av)` |
-| `n_ungetc` | function | `kernel/cvm_host.c:185` | `static int64_t n_ungetc(void *vm, int ac, uint64_t *av)` |
-| `n_write` | function | `kernel/cvm_host.c:204` | `static int64_t n_write(void *vm, int ac, uint64_t *av)` |
-| `register_host_natives` | function | `kernel/cvm_host.c:452` | `static void register_host_natives(CvmState *vm)` |
-| `ed25519_verify` | function | `kernel/ed25519.c:810` | `int ed25519_verify(const unsigned char sig[64], const unsigned char *msg,                    unsi...` |
-| `ed_bytes_lt_q` | function | `kernel/ed25519.c:477` | `static unsigned ed_bytes_lt_q(const unsigned char b[32])` |
-| `ed_curve_d` | function | `kernel/ed25519.c:706` | `static void ed_curve_d(ed_fe *d)` |
-| `ed_fe` | struct | `kernel/ed25519.c:28` | `` |
-| `ed_fe_add` | function | `kernel/ed25519.c:280` | `static void ed_fe_add(ed_fe *r, const ed_fe *a, const ed_fe *b)` |
-| `ed_fe_cmov` | function | `kernel/ed25519.c:238` | `static void ed_fe_cmov(ed_fe *r, const ed_fe *b, unsigned flag)` |
-| `ed_fe_copy` | function | `kernel/ed25519.c:214` | `static void ed_fe_copy(ed_fe *r, const ed_fe *a)` |
-| `ed_fe_eq` | function | `kernel/ed25519.c:470` | `static unsigned ed_fe_eq(const ed_fe *a, const ed_fe *b)` |
-| `ed_fe_fold` | function | `kernel/ed25519.c:344` | `static void ed_fe_fold(ed_fe *r, ed_u64 w[8])` |
-| `ed_fe_frombytes` | function | `kernel/ed25519.c:449` | `static void ed_fe_frombytes(ed_fe *r, const unsigned char b[32])` |
-| `ed_fe_ge` | function | `kernel/ed25519.c:247` | `static unsigned ed_fe_ge(const ed_fe *a, const ed_fe *b)` |
-| `ed_fe_inv` | function | `kernel/ed25519.c:438` | `static void ed_fe_inv(ed_fe *r, const ed_fe *a)` |
-| `ed_fe_mul` | function | `kernel/ed25519.c:387` | `static void ed_fe_mul(ed_fe *r, const ed_fe *a, const ed_fe *b)` |
-| `ed_fe_one` | function | `kernel/ed25519.c:230` | `static void ed_fe_one(ed_fe *r)` |
-| `ed_fe_pow` | function | `kernel/ed25519.c:421` | `static void ed_fe_pow(ed_fe *r, const ed_fe *a, const unsigned char *bits, unsigned nbits)` |
-| `ed_fe_rawsub` | function | `kernel/ed25519.c:258` | `static void ed_fe_rawsub(ed_fe *r, const ed_fe *a, const ed_fe *b)` |
-| `ed_fe_sq` | function | `kernel/ed25519.c:416` | `static void ed_fe_sq(ed_fe *r, const ed_fe *a)` |
-| `ed_fe_sub` | function | `kernel/ed25519.c:302` | `static void ed_fe_sub(ed_fe *r, const ed_fe *a, const ed_fe *b)` |
-| `ed_fe_tobytes` | function | `kernel/ed25519.c:461` | `static void ed_fe_tobytes(unsigned char b[32], const ed_fe *a)` |
-| `ed_fe_zero` | function | `kernel/ed25519.c:222` | `static void ed_fe_zero(ed_fe *r)` |
-| `ed_ge` | struct | `kernel/ed25519.c:32` | `` |
-| `ed_ge_add` | function | `kernel/ed25519.c:612` | `static void ed_ge_add(ed_ge *r, const ed_ge *p, const ed_ge *q, const ed_fe *d2)` |
-| `ed_ge_cmov` | function | `kernel/ed25519.c:604` | `static void ed_ge_cmov(ed_ge *r, const ed_ge *b, unsigned flag)` |
-| `ed_ge_copy` | function | `kernel/ed25519.c:596` | `static void ed_ge_copy(ed_ge *r, const ed_ge *a)` |
-| `ed_ge_double` | function | `kernel/ed25519.c:644` | `static void ed_ge_double(ed_ge *r, const ed_ge *p)` |
-| `ed_ge_scalarmult` | function | `kernel/ed25519.c:686` | `static void ed_ge_scalarmult(ed_ge *r, const ed_ge *p, const unsigned char s[32],                ...` |
-| `ed_mod_l` | function | `kernel/ed25519.c:557` | `static void ed_mod_l(ed_fe *r, const unsigned char h[64])` |
-| `ed_rem_ge` | function | `kernel/ed25519.c:545` | `static unsigned ed_rem_ge(const ed_u64 a[5], const ed_u64 b[5])` |
-| `ed_rem_sub` | function | `kernel/ed25519.c:517` | `static void ed_rem_sub(ed_u64 r[5], const ed_u64 a[5], const ed_u64 b[5])` |
-| `ed_rotr` | function | `kernel/ed25519.c:84` | `static ed_u64 ed_rotr(ed_u64 x, unsigned n)` |
-| `ed_scalar_lt_l` | function | `kernel/ed25519.c:495` | `static unsigned ed_scalar_lt_l(const unsigned char b[32])` |
-| `ed_sha512_final` | function | `kernel/ed25519.c:188` | `void ed_sha512_final(ed_sha *c, unsigned char out[64])` |
-| `ed_sha512_init` | function | `kernel/ed25519.c:147` | `void ed_sha512_init(ed_sha *c)` |
-| `ed_sha512_update` | function | `kernel/ed25519.c:162` | `void ed_sha512_update(ed_sha *c, const unsigned char *data, unsigned long len)` |
-| `ed_sha_block` | function | `kernel/ed25519.c:89` | `static void ed_sha_block(ed_sha *c, const unsigned char *p)` |
-| `ed_u64` | type_alias | `kernel/ed25519.c:23` | `typedef unsigned long long ed_u64;` |
-| `EDIT_FILE_MAX` | macro | `kernel/editor.c:22` | `#define EDIT_FILE_MAX` |
-| `EDIT_LINE_MAX` | macro | `kernel/editor.c:21` | `#define EDIT_LINE_MAX` |
-| `EDIT_MAX_LINES` | macro | `kernel/editor.c:20` | `#define EDIT_MAX_LINES` |
-| `EditBuf` | struct | `kernel/editor.c:29` | `` |
-| `EditLine` | struct | `kernel/editor.c:24` | `` |
-| `edit_alloc` | function | `kernel/editor.c:38` | `static EditBuf *edit_alloc(const char *fname)` |
-| `edit_arg_line` | function | `kernel/editor.c:213` | `static int edit_arg_line(int argc, char **argv, EditBuf *e, int *out)` |
-| `edit_delete` | function | `kernel/editor.c:154` | `static int edit_delete(EditBuf *e, int idx)` |
-| `edit_free` | function | `kernel/editor.c:55` | `static void edit_free(EditBuf *e)` |
-| `edit_insert` | function | `kernel/editor.c:144` | `static int edit_insert(EditBuf *e, int idx, const char *text)` |
-| `edit_line_cstr` | function | `kernel/editor.c:166` | `static void edit_line_cstr(EditLine *l, char *out)` |
-| `edit_list` | function | `kernel/editor.c:123` | `static void edit_list(EditBuf *e, int start, int end)` |
-| `edit_load` | function | `kernel/editor.c:61` | `static int edit_load(EditBuf *e)` |
-| `edit_loop` | function | `kernel/editor.c:224` | `static void edit_loop(EditBuf *e)` |
-| `edit_print` | function | `kernel/editor.c:113` | `static void edit_print(EditBuf *e, int idx)` |
-| `edit_refuse_save` | function | `kernel/editor.c:207` | `static int edit_refuse_save(EditBuf *e)` |
-| `edit_save` | function | `kernel/editor.c:99` | `static int edit_save(EditBuf *e)` |
-| `edit_search` | function | `kernel/editor.c:171` | `static void edit_search(EditBuf *e, const char *needle)` |
-| `edit_set_line` | function | `kernel/editor.c:135` | `static int edit_set_line(EditBuf *e, int idx, const char *text)` |
-| `edit_status` | function | `kernel/editor.c:188` | `static void edit_status(EditBuf *e)` |
-| `edit_usage` | function | `kernel/editor.c:196` | `static void edit_usage(void)` |
-| `shell_cmd_edit` | function | `kernel/editor.c:329` | `void shell_cmd_edit(int argc, char **argv)` |
-| `ETREL_CHILD_STACK_SZ` | macro | `kernel/exec.c:133` | `#define ETREL_CHILD_STACK_SZ` |
-| `EXEC_KSTACK_SZ` | macro | `kernel/exec.c:124` | `#define EXEC_KSTACK_SZ` |
-| `k_run_rel` | function | `kernel/exec.c:233` | `int k_run_rel(prog_entry_t entry, int argc, char **argv)` |
-| `k_user_fault_return` | function | `kernel/exec.c:66` | `void k_user_fault_return(void)` |
-| `kexit` | function | `kernel/exec.c:284` | `void kexit(int code)` |
-| `setup_user_stack` | function | `kernel/exec.c:83` | `unsigned long *setup_user_stack(char *sbase, unsigned long ssize,                                ...` |
-| `syscall_kstack` | variable | `kernel/exec.c:116` | `extern unsigned long syscall_kstack;` |
-| `vga_gfx_ran_set` | function | `kernel/exec.c:63` | `void vga_gfx_ran_set(int on)` |
-| `vga_mode_is_active` | function | `kernel/exec.c:62` | `int  vga_mode_is_active(void)` |
-| `vga_mode_set` | function | `kernel/exec.c:61` | `void vga_mode_set(int on)` |
-| `futex_bucket` | function | `kernel/futex.c:31` | `static futex_bucket_t *futex_bucket(unsigned long uaddr)` |
-| `futex_forget` | function | `kernel/futex.c:76` | `void futex_forget(int pid)` |
-| `futex_hash` | function | `kernel/futex.c:23` | `static unsigned long futex_hash(unsigned long uaddr)` |
-| `futex_init` | function | `kernel/futex.c:36` | `void futex_init(void)` |
-| `futex_linux_cmd` | function | `kernel/futex.c:128` | `int futex_linux_cmd(long op)` |
-| `futex_table_t` | struct | `kernel/futex.c:16` | `` |
-| `futex_timeout_remaining_us` | function | `kernel/futex.c:139` | `long futex_timeout_remaining_us(int cmd, long sec, long nsec, unsigned long now_us)` |
-| `futex_unlink_locked` | function | `kernel/futex.c:50` | `static void futex_unlink_locked(futex_bucket_t *b, int pid)` |
-| `futex_wake` | function | `kernel/futex.c:158` | `long futex_wake(unsigned long uaddr, int n)` |
-| `t_cur_pid` | variable | `kernel/futex.c:13` | `extern int t_cur_pid;` |
-| `LINUX_EVENTFD_WORD` | macro | `kernel/kfd_io.c:12` | `#define LINUX_EVENTFD_WORD` |
-| `kfile_revents` | function | `kernel/kfd_io.c:82` | `int kfile_revents(KFILE *f)` |
-| `kfile_user_read` | function | `kernel/kfd_io.c:18` | `long kfile_user_read(KFILE *f, char *buf, long cnt)` |
-| `kfile_user_write` | function | `kernel/kfd_io.c:50` | `long kfile_user_write(KFILE *f, const char *buf, long cnt)` |
-| `klog` | function | `kernel/klog.c:41` | `void klog(log_level_t level, log_subsystem_t subsys,           const char *fmt, ...)` |
-| `klog_disable` | function | `kernel/klog.c:38` | `void klog_disable(void)` |
-| `klog_enable` | function | `kernel/klog.c:39` | `void klog_enable(void)` |
-| `klog_hexdump` | function | `kernel/klog.c:119` | `void klog_hexdump(log_level_t level, log_subsystem_t subsys,                   const void *data, ...` |
-| `klog_set_level` | function | `kernel/klog.c:29` | `void klog_set_level(log_level_t level)` |
-| `klog_set_subsys_level` | function | `kernel/klog.c:33` | `void klog_set_subsys_level(log_subsystem_t subsys, log_level_t level)` |
-| `LDSO_DYN_ENT` | macro | `kernel/ldso_parse.c:15` | `#define LDSO_DYN_ENT` |
-| `LDSO_EHSIZE` | macro | `kernel/ldso_parse.c:13` | `#define LDSO_EHSIZE` |
-| `LDSO_HASH_HDR` | macro | `kernel/ldso_parse.c:16` | `#define LDSO_HASH_HDR` |
-| `LDSO_PHENTSZ` | macro | `kernel/ldso_parse.c:14` | `#define LDSO_PHENTSZ` |
-| `ldso_basename` | function | `kernel/ldso_parse.c:331` | `void ldso_basename(char *out, const char *src)` |
-| `ldso_copy_str` | function | `kernel/ldso_parse.c:227` | `int ldso_copy_str(const unsigned char *file, unsigned long long fsize,         unsigned long long...` |
-| `ldso_find_dynamic` | function | `kernel/ldso_parse.c:120` | `int ldso_find_dynamic(const unsigned char *file, unsigned long long fsize,         unsigned long ...` |
-| `ldso_name_eq` | function | `kernel/ldso_parse.c:250` | `static int ldso_name_eq(const unsigned char *tab, unsigned long long strsz,         unsigned long...` |
-| `ldso_rd16` | function | `kernel/ldso_parse.c:18` | `static unsigned ldso_rd16(const unsigned char *p)` |
-| `ldso_rd32` | function | `kernel/ldso_parse.c:22` | `static unsigned long ldso_rd32(const unsigned char *p)` |
-| `ldso_rd64` | function | `kernel/ldso_parse.c:27` | `static unsigned long long ldso_rd64(const unsigned char *p)` |
-| `ldso_read_rela` | function | `kernel/ldso_parse.c:309` | `int ldso_read_rela(const unsigned char *file, unsigned long long fsize,         unsigned long lon...` |
-| `ldso_rela_count` | function | `kernel/ldso_parse.c:296` | `int ldso_rela_count(const LdsoDynInfo *info, unsigned *nrela)` |
-| `ldso_scan_dynamic` | function | `kernel/ldso_parse.c:150` | `int ldso_scan_dynamic(const unsigned char *file, unsigned long long fsize,         unsigned long ...` |
-| `ldso_segments` | function | `kernel/ldso_parse.c:86` | `int ldso_segments(const unsigned char *file, unsigned long long fsize,         LdsoSeg *segs, uns...` |
-| `ldso_slice` | function | `kernel/ldso_parse.c:32` | `static int ldso_slice(const unsigned char *file, unsigned long long fsize,         unsigned long ...` |
-| `ldso_sym_count` | function | `kernel/ldso_parse.c:213` | `int ldso_sym_count(const unsigned char *file, unsigned long long fsize,         unsigned long lon...` |
-| `ldso_sym_lookup` | function | `kernel/ldso_parse.c:263` | `int ldso_sym_lookup(const unsigned char *file, unsigned long long fsize,         unsigned long lo...` |
-| `ldso_vaddr_to_offset` | function | `kernel/ldso_parse.c:54` | `int ldso_vaddr_to_offset(const unsigned char *file,         unsigned long long fsize, unsigned lo...` |
-| `ldso_valid_ehdr` | function | `kernel/ldso_parse.c:40` | `static int ldso_valid_ehdr(const unsigned char *file,         unsigned long long fsize)` |
-| `ELF64_R_SYM` | macro | `kernel/loader.c:62` | `#define ELF64_R_SYM(i)` |
-| `ELF64_R_TYPE` | macro | `kernel/loader.c:63` | `#define ELF64_R_TYPE(i)` |
-| `ELF_MAX_SEGMENTS` | macro | `kernel/loader.c:101` | `#define ELF_MAX_SEGMENTS` |
-| `ELF_NAME_MAX` | macro | `kernel/loader.c:102` | `#define ELF_NAME_MAX` |
-| `ELF_NOTE_ALIGN` | macro | `kernel/loader.c:88` | `#define ELF_NOTE_ALIGN` |
-| `ELF_NOTE_HDR` | macro | `kernel/loader.c:87` | `#define ELF_NOTE_HDR` |
-| `EM_X86_64` | macro | `kernel/loader.c:81` | `#define EM_X86_64` |
-| `ETREL_IMAGE_MAX` | macro | `kernel/loader.c:71` | `#define ETREL_IMAGE_MAX` |
-| `Elf64_Phdr` | struct | `kernel/loader.c:51` | `` |
-| `Elf64_Rela` | struct | `kernel/loader.c:45` | `` |
-| `Elf64_Shdr` | struct | `kernel/loader.c:23` | `` |
-| `Elf64_Sym` | struct | `kernel/loader.c:36` | `` |
-| `LdsoLibEnt` | struct | `kernel/loader.c:388` | `` |
-| `PF_X` | macro | `kernel/loader.c:100` | `#define PF_X` |
-| `PT_LOAD` | macro | `kernel/loader.c:82` | `#define PT_LOAD` |
-| `PT_NOTE` | macro | `kernel/loader.c:83` | `#define PT_NOTE` |
-| `R_X86_64_32` | macro | `kernel/loader.c:96` | `#define R_X86_64_32` |
-| `R_X86_64_32S` | macro | `kernel/loader.c:97` | `#define R_X86_64_32S` |
-| `R_X86_64_64` | macro | `kernel/loader.c:90` | `#define R_X86_64_64` |
-| `R_X86_64_GLOB_DAT` | macro | `kernel/loader.c:93` | `#define R_X86_64_GLOB_DAT` |
-| `R_X86_64_IRELATIVE` | macro | `kernel/loader.c:98` | `#define R_X86_64_IRELATIVE` |
-| `R_X86_64_JUMP_SLOT` | macro | `kernel/loader.c:94` | `#define R_X86_64_JUMP_SLOT` |
-| `R_X86_64_PC32` | macro | `kernel/loader.c:91` | `#define R_X86_64_PC32` |
-| `R_X86_64_PLT32` | macro | `kernel/loader.c:92` | `#define R_X86_64_PLT32` |
-| `R_X86_64_RELATIVE` | macro | `kernel/loader.c:95` | `#define R_X86_64_RELATIVE` |
-| `SHF_ALLOC` | macro | `kernel/loader.c:78` | `#define SHF_ALLOC` |
-| `SHF_EXECINSTR` | macro | `kernel/loader.c:79` | `#define SHF_EXECINSTR` |
-| `SHN_UNDEF` | macro | `kernel/loader.c:64` | `#define SHN_UNDEF` |
-| `SHT_NOBITS` | macro | `kernel/loader.c:77` | `#define SHT_NOBITS` |
-| `SHT_NOTE` | macro | `kernel/loader.c:1067` | `#define SHT_NOTE` |
-| `SHT_PROGBITS` | macro | `kernel/loader.c:76` | `#define SHT_PROGBITS` |
-| `SHT_RELA` | macro | `kernel/loader.c:75` | `#define SHT_RELA` |
-| `SHT_STRTAB` | macro | `kernel/loader.c:74` | `#define SHT_STRTAB` |
-| `SHT_SYMTAB` | macro | `kernel/loader.c:73` | `#define SHT_SYMTAB` |
-| `SIGN_NOTE_NAME` | macro | `kernel/loader.c:1069` | `#define SIGN_NOTE_NAME` |
-| `apply_exec_relocs` | function | `kernel/loader.c:984` | `static void apply_exec_relocs(void *data, unsigned size, unsigned long base,                     ...` |
-| `base_out` | function | `kernel/loader.c:1395` | `* the link base via base_out (0 when the caller runs static images  * only: the dynamic binder ne...` |
-| `consistent` | function | `kernel/loader.c:579` | `* consistent (the next exec forgets them, a dying window frees them),  * and only reports. */ sta...` |
-| `elf_load` | function | `kernel/loader.c:136` | `void *elf_load(void *data, unsigned size, void **base_out)` |
-| `elf_load_fail` | function | `kernel/loader.c:128` | `static void elf_load_fail(void *base, void **sec_addrs, const char *why)` |
-| `elf_name_copy` | function | `kernel/loader.c:114` | `static void elf_name_copy(char *out, unsigned out_cap, const char *tab,                          ...` |
-| `elf_note_pad` | function | `kernel/loader.c:1072` | `static unsigned long elf_note_pad(unsigned long n)` |
-| `elf_sign_note_find` | function | `kernel/loader.c:1108` | `static int elf_sign_note_find(const unsigned char *img, unsigned size,                           ...` |
-| `elf_sign_note_span` | function | `kernel/loader.c:1083` | `static int elf_sign_note_span(const unsigned char *img, unsigned long off,                       ...` |
-| `elf_sign_section_find` | function | `kernel/loader.c:1132` | `static int elf_sign_section_find(const unsigned char *img, unsigned size,                        ...` |
-| `elf_sign_u32` | function | `kernel/loader.c:1181` | `static void elf_sign_u32(ed_sha *c, unsigned v)` |
-| `elf_sign_u64` | function | `kernel/loader.c:1172` | `static void elf_sign_u64(ed_sha *c, unsigned long v)` |
-| `elf_wants_process` | function | `kernel/loader.c:1432` | `int elf_wants_process(const void *data, unsigned size)` |
-| `exec_range` | struct | `kernel/loader.c:104` | `` |
-| `images` | function | `kernel/loader.c:790` | `* Static images (no dynamic section, or none needed) return 0 at * once, so the legacy paths never observe a...` |
-| `inodes` | function | `kernel/loader.c:381` | `* Pseudo inodes (LDSO_INO_BASE + slot) keep registry pages apart from * MiniFS inodes in the shared cache. No unload...` |
-| `ldso_bind_into` | function | `kernel/loader.c:794` | `int ldso_bind_into(void *data, unsigned size, unsigned long base,         unsigned long cr3, vma_...` |
-| `ldso_ensure_slot` | function | `kernel/loader.c:483` | `static int ldso_ensure_slot(const char *needed, int *slot_out)` |
-| `ldso_pseudo_read` | function | `kernel/loader.c:416` | `int ldso_pseudo_read(int ino, void *dst, unsigned long off, unsigned len)` |
-| `ldso_pseudo_stat` | function | `kernel/loader.c:402` | `int ldso_pseudo_stat(int ino, unsigned long *size_out)` |
-| `ldso_read_file` | function | `kernel/loader.c:441` | `static int ldso_read_file(const char *name, unsigned char **out,         unsigned *size_out)` |
-| `load_exec_elf` | function | `kernel/loader.c:1262` | `void *load_exec_elf(void *data, unsigned size)` |
-| `load_exec_elf_into` | function | `kernel/loader.c:1456` | `void *load_exec_elf_into(void *data, unsigned size, unsigned long cr3,                          u...` |
-| `process` | function | `kernel/loader.c:1288` | `* atomic section: a 100 Hz tick between two segments would switch * CR3 into another process (copies landing in its...` |
-| `time` | function | `kernel/loader.c:1520` | `* time (with the failing offset);` |
-| `HASH_BITS` | macro | `kernel/lz4_kernel.c:4` | `#define HASH_BITS` |
-| `HASH_SIZE` | macro | `kernel/lz4_kernel.c:5` | `#define HASH_SIZE` |
-| `LZ4_compressBound` | function | `kernel/lz4_kernel.c:33` | `int LZ4_compressBound(int inputSize)` |
-| `LZ4_compress_default` | function | `kernel/lz4_kernel.c:40` | `int LZ4_compress_default(const char *src, char *dst, int srcSize, int dstCapacity)` |
-| `LZ4_decompress_safe` | function | `kernel/lz4_kernel.c:176` | `int LZ4_decompress_safe(const char *src, char *dst, int compressedSize, int dstCapacity)` |
-| `LZ4_hash` | function | `kernel/lz4_kernel.c:26` | `static unsigned int LZ4_hash(const unsigned char *p)` |
-| `LZ4_read16` | function | `kernel/lz4_kernel.c:14` | `static inline unsigned int LZ4_read16(const unsigned char *p)` |
-| `LZ4_read32` | function | `kernel/lz4_kernel.c:7` | `static inline unsigned int LZ4_read32(const unsigned char *p)` |
-| `LZ4_write16` | function | `kernel/lz4_kernel.c:21` | `static inline void LZ4_write16(unsigned char *dst, unsigned short v)` |
-| `slots` | function | `kernel/lz4_kernel.c:43` | `* runs from file writes on 16 KB proc slots (stack discipline, * CLAUDE.md). OOM returns 0 and the caller stores...` |
-| `frame` | function | `kernel/minifetch.c:159` | `* frame (stack discipline, CLAUDE.md). Fail-closed on OOM. */ char (*specs)[96] = (char (*)[96])kmalloc(20 * 96);` |
-| `minifetch_cfg` | struct | `kernel/minifetch.c:21` | `` |
-| `minifetch_logo` | function | `kernel/minifetch.c:81` | `static void minifetch_logo(char rows[16][33])` |
-| `minifetch_row` | function | `kernel/minifetch.c:57` | `static void minifetch_row(const unsigned char *img, int w, int h, int row,                       ...` |
-| `minifetch_specs` | function | `kernel/minifetch.c:101` | `static int minifetch_specs(char lines[20][96])` |
-| `shell_cmd_minifetch` | function | `kernel/minifetch.c:156` | `void shell_cmd_minifetch(void)` |
-| `KMALLOC_REPORT_EVERY` | macro | `kernel/mm.c:37` | `#define KMALLOC_REPORT_EVERY` |
-| `kallocator_init` | function | `kernel/mm.c:19` | `void kallocator_init(void)` |
-| `kcalloc` | function | `kernel/mm.c:97` | `void *kcalloc(unsigned long nmemb, unsigned long size)` |
-| `kfree` | function | `kernel/mm.c:77` | `void kfree(void *ptr)` |
-| `kfree_aligned` | function | `kernel/mm.c:129` | `void kfree_aligned(void *ptr)` |
-| `kmalloc` | function | `kernel/mm.c:53` | `void *kmalloc(unsigned long size)` |
-| `kmalloc_aligned` | function | `kernel/mm.c:113` | `void *kmalloc_aligned(unsigned long size, unsigned long align)` |
-| `kmalloc_page` | function | `kernel/mm.c:68` | `void *kmalloc_page(void)` |
-| `kmalloc_report_failure` | function | `kernel/mm.c:40` | `static void kmalloc_report_failure(unsigned long size)` |
-| `krealloc` | function | `kernel/mm.c:101` | `void *krealloc(void *ptr, unsigned long size)` |
-| `COW_BITS` | macro | `kernel/mm/cow.c:35` | `#define COW_BITS` |
-| `COW_CAP` | macro | `kernel/mm/cow.c:36` | `#define COW_CAP` |
-| `COW_EMPTY` | macro | `kernel/mm/cow.c:40` | `#define COW_EMPTY` |
-| `COW_HASH_MUL` | macro | `kernel/mm/cow.c:42` | `#define COW_HASH_MUL` |
-| `COW_LOAD_MAX` | macro | `kernel/mm/cow.c:38` | `#define COW_LOAD_MAX` |
-| `COW_MASK` | macro | `kernel/mm/cow.c:37` | `#define COW_MASK` |
-| `COW_TOMB` | macro | `kernel/mm/cow.c:41` | `#define COW_TOMB` |
-| `COW_TOMB_MAX` | macro | `kernel/mm/cow.c:39` | `#define COW_TOMB_MAX` |
-| `CPU` | function | `kernel/mm/cow.c:286` | `* address space down on every other CPU (tlb_shootdown in do_fork_ex). */ unsigned long cow_fork_...` |
-| `PT_PTE_RW` | macro | `kernel/mm/cow.c:49` | `#define PT_PTE_RW` |
-| `PT_USER_RO` | macro | `kernel/mm/cow.c:47` | `#define PT_USER_RO` |
-| `PT_USER_RW_ENTRY` | macro | `kernel/mm/cow.c:48` | `#define PT_USER_RW_ENTRY` |
-| `alternative` | function | `kernel/mm/cow.c:20` | `* window is one instruction wide and the alternative (no CoW) is * documented, so the trade stands. */ #include...` |
-| `cow_copy_demand` | function | `kernel/mm/cow.c:167` | `static void cow_copy_demand(unsigned long pcr3, unsigned long ccr3)` |
-| `cow_entry_t` | struct | `kernel/mm/cow.c:59` | `` |
-| `cow_find` | function | `kernel/mm/cow.c:74` | `static int cow_find(unsigned long phys)` |
-| `cow_fork_one` | function | `kernel/mm/cow.c:254` | `static void cow_fork_one(unsigned long pcr3, unsigned long va,         volatile unsigned long *ppte)` |
-| `cow_page_shared` | function | `kernel/mm/cow.c:133` | `int cow_page_shared(unsigned long phys)` |
-| `cow_rehash` | function | `kernel/mm/cow.c:111` | `static void cow_rehash(void)` |
-| `cow_release_window` | function | `kernel/mm/cow.c:420` | `void cow_release_window(unsigned long cr3)` |
-| `cow_remove` | function | `kernel/mm/cow.c:86` | `static void cow_remove(int idx)` |
-| `cow_resolve` | function | `kernel/mm/cow.c:355` | `int cow_resolve(unsigned long cr3, unsigned long va)` |
-| `cow_shared` | function | `kernel/mm/cow.c:463` | `int cow_shared(void)` |
-| `cow_slot` | function | `kernel/mm/cow.c:69` | `static unsigned long cow_slot(unsigned long phys)` |
-| `cow_table_ensure` | function | `kernel/mm/cow.c:99` | `static void cow_table_ensure(void)` |
-| `cow_track` | function | `kernel/mm/cow.c:192` | `static int cow_track(unsigned long phys)` |
-| `cow_walk` | function | `kernel/mm/cow.c:222` | `static void cow_walk(unsigned long cr3, cow_walk_fn fn)` |
-| `private` | function | `kernel/mm/cow.c:218` | `* for every present page in a private (non-graphics) slot. Shared * graphics slots are never CoW: the compositor...` |
-| `KMM_DEVICE_FLAGS` | macro | `kernel/mm/paging.c:267` | `#define KMM_DEVICE_FLAGS` |
-| `KMM_DEVICE_MAX` | macro | `kernel/mm/paging.c:256` | `#define KMM_DEVICE_MAX` |
-| `KMM_DEVICE_WINDOWS` | macro | `kernel/mm/paging.c:342` | `#define KMM_DEVICE_WINDOWS` |
-| `KMM_MAX_IDENTITY` | macro | `kernel/mm/paging.c:260` | `#define KMM_MAX_IDENTITY` |
-| `PTE` | function | `kernel/mm/paging.c:1101` | `* PTE (a cache page stays cached, but no stale writer may reach it).  * Never allocates. */ void ...` |
-| `PT_OWNED_BYTES` | macro | `kernel/mm/paging.c:467` | `#define PT_OWNED_BYTES` |
-| `_kernel_end` | variable | `kernel/mm/paging.c:101` | `extern char _kernel_end[];` |
-| `coherent` | function | `kernel/mm/paging.c:301` | `* for memory a device reads and writes by DMA: a controller that is not cache  * coherent (and an...` |
-| `explicitly` | function | `kernel/mm/paging.c:1097` | `* teardown passes the dying window explicitly (zombie-exclusive, no * lock needed). unmap == 0 drops refs only...` |
-| `honest` | function | `kernel/mm/paging.c:741` | `* and invlpg keeps the local TLB honest (cross-CPU shootdown rides  * the documented T5 follow-up...` |
-| `kmm_ensure_pt` | function | `kernel/mm/paging.c:277` | `static volatile unsigned long *kmm_ensure_pt(unsigned long phys)` |
-| `mm_anon_fault` | function | `kernel/mm/paging.c:865` | `int mm_anon_fault(unsigned long cr3, unsigned long va, int write)` |
-| `mm_anon_frame` | function | `kernel/mm/paging.c:801` | `static int mm_anon_frame(unsigned long phys)` |
-| `mm_copy_user_page` | function | `kernel/mm/paging.c:1235` | `int mm_copy_user_page(unsigned long dst_cr3, unsigned long src_cr3, unsigned long va)` |
-| `mm_demand_pte` | function | `kernel/mm/paging.c:790` | `unsigned long mm_demand_pte(unsigned long prot)` |
-| `mm_file_break` | function | `kernel/mm/paging.c:1156` | `int mm_file_break(unsigned long cr3, unsigned long va)` |
-| `mm_file_page_phys` | function | `kernel/mm/paging.c:947` | `unsigned long mm_file_page_phys(unsigned long cr3, unsigned long va)` |
-| `mm_file_pte` | function | `kernel/mm/paging.c:966` | `static volatile unsigned long *mm_file_pte(unsigned long cr3,         unsigned long va)` |
-| `mm_lock` | variable | `kernel/mm/paging.c:782` | `extern spinlock_t mm_lock;` |
-| `mm_map_kernel_fb` | function | `kernel/mm/paging.c:79` | `static void mm_map_kernel_fb(volatile unsigned long *pdpt)` |
-| `mm_map_xrgb_surface` | function | `kernel/mm/paging.c:50` | `static void mm_map_xrgb_surface(unsigned long lo, unsigned long hi)` |
-| `mm_page_aligned_alloc` | function | `kernel/mm/paging.c:33` | `static unsigned char *mm_page_aligned_alloc(unsigned size,                                       ...` |
-| `mm_setup_protections` | function | `kernel/mm/paging.c:93` | `void mm_setup_protections(void)` |
-| `mm_user_ensure_page` | function | `kernel/mm/paging.c:711` | `int mm_user_ensure_page(unsigned long cr3, unsigned long va)` |
-| `mm_user_pte_update` | function | `kernel/mm/paging.c:432` | `void mm_user_pte_update(unsigned long vaddr, int exec, unsigned long cr3)` |
-| `mm_user_set_exec` | function | `kernel/mm/paging.c:452` | `void mm_user_set_exec(unsigned long start, unsigned long end, unsigned long cr3)` |
-| `mt_shared_slot` | function | `kernel/mm/paging.c:641` | `static int mt_shared_slot(unsigned long pd_idx)` |
-| `pt_clone_user` | function | `kernel/mm/paging.c:516` | `uint64_t pt_clone_user(uint64_t parent_cr3)` |
-| `pt_clone_user_empty` | function | `kernel/mm/paging.c:654` | `unsigned long pt_clone_user_empty(void)` |
-| `pt_free_user` | function | `kernel/mm/paging.c:1313` | `void pt_free_user(uint64_t cr3)` |
-| `pt_owned_index` | function | `kernel/mm/paging.c:470` | `static int pt_owned_index(unsigned long phys, unsigned long *byte, unsigned *bit)` |
-| `pt_page_alloc` | function | `kernel/mm/paging.c:488` | `void *pt_page_alloc(void)` |
-| `pt_page_free` | function | `kernel/mm/paging.c:507` | `void pt_page_free(void *ptr)` |
-| `pt_page_owned` | function | `kernel/mm/paging.c:481` | `int pt_page_owned(unsigned long phys)` |
-| `tables` | function | `kernel/mm/paging.c:1096` | `* tables (munmap/mremap in caller context, under their mm_lock);` |
-| `MBR_COUNT_OFF` | macro | `kernel/mm/swap.c:30` | `#define MBR_COUNT_OFF` |
 
 Next: [SYMBOLS_p13.md](SYMBOLS_p13.md)

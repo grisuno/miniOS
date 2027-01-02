@@ -10,5 +10,7 @@ void     pcspk_tone(unsigned freq);
 void     pcspk_off(void);
 void     pcspk_set_volume(unsigned volume);
 unsigned pcspk_get_volume(void);
+void     pcspk_set_owner(int pid);
+void     pcspk_release(int pid);
 
 #endif

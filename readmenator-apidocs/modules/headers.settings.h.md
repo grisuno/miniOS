@@ -25,7 +25,7 @@ Docstring: Load the saved file and apply every valid line.
 
 Call once, after the filesystem is mounted and before the desktop is drawn.
 
-*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`__attribute__`](kernel.c.md#__attribute__)
+*Called by:* [`port_main`](arch.common.main.c.md#port_main), [`__attribute__`](kernel.c.md#__attribute__)
 
 ---
 

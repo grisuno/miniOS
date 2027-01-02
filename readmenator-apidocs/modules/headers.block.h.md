@@ -27,7 +27,7 @@ Initialize the block layer.
 
 Calls ide_init() internally.
 
-*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`__attribute__`](kernel.c.md#__attribute__)
+*Called by:* [`port_main`](arch.common.main.c.md#port_main), [`__attribute__`](kernel.c.md#__attribute__)
 
 ---
 
@@ -247,7 +247,7 @@ Docstring: Backend-aware disk size in 512-byte sectors, 0 if no disk.
 
 **Returns:** `unsigned long`
 
-*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`ext4_list`](fs.ext4.c.md#ext4_list), [`ext4_vfs_open`](fs.ext4.c.md#ext4_vfs_open), [`ext_dev_base`](fs.ext4.c.md#ext_dev_base), [`fat_dev_base`](fs.fat32.c.md#fat_dev_base), [`fsimg_open_dev`](fs.fsimg.c.md#fsimg_open_dev), [`minifs_mount`](fs.minifs.c.md#minifs_mount), [`__attribute__`](kernel.c.md#__attribute__)
+*Called by:* [`port_main`](arch.common.main.c.md#port_main), [`ext4_list`](fs.ext4.c.md#ext4_list), [`ext4_vfs_open`](fs.ext4.c.md#ext4_vfs_open), [`ext_dev_base`](fs.ext4.c.md#ext_dev_base), [`fat_dev_base`](fs.fat32.c.md#fat_dev_base), [`fsimg_open_dev`](fs.fsimg.c.md#fsimg_open_dev), [`minifs_mount`](fs.minifs.c.md#minifs_mount), [`__attribute__`](kernel.c.md#__attribute__)
 
 ---
 

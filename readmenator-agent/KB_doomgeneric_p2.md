@@ -33,7 +33,7 @@ Previous: [KB_doomgeneric.md](KB_doomgeneric.md)
   - `SOFTWARE_KEY` (macro, line 102) `#define SOFTWARE_KEY`
   - `SOFTWARE_KEY` (macro, line 104) `#define SOFTWARE_KEY`
   - `STEAM_BFG_GUS_PATCHES` (macro, line 189) `#define STEAM_BFG_GUS_PATCHES`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/d_iwad.h
 - Doc: Copyright(C) 2005-2014 Simon Howard  This program is free software; you can redistribute it...
@@ -82,7 +82,7 @@ Previous: [KB_doomgeneric.md](KB_doomgeneric.md)
   - `SinglePlayerClear` (function, line 689) `static void SinglePlayerClear(ticcmd_set_t *set)`
   - `TryRunTics` (function, line 706) `void TryRunTics (void)`
   - `D_RegisterLoopCallbacks` (function, line 822) `void D_RegisterLoopCallbacks(loop_interface_t *i)`
-- Depends on: `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_loop.h`, `progs/doomgeneric/d_ticcmd.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_fixed.h`, `progs/doomgeneric/net_client.h`, `progs/doomgeneric/net_gui.h`, `progs/doomgeneric/net_io.h`, `progs/doomgeneric/net_loop.h`, `progs/doomgeneric/net_query.h`, `progs/doomgeneric/net_sdl.h`, `progs/doomgeneric/net_server.h`
+- Depends on: `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/d_loop.h`, `progs/doomgeneric/d_ticcmd.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_fixed.h`, `progs/doomgeneric/net_client.h`, `progs/doomgeneric/net_gui.h`, `progs/doomgeneric/net_io.h`, `progs/doomgeneric/net_loop.h`, `progs/doomgeneric/net_query.h`, `progs/doomgeneric/net_sdl.h`, `progs/doomgeneric/net_server.h`
 
 ## progs/doomgeneric/d_loop.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -136,7 +136,7 @@ Previous: [KB_doomgeneric.md](KB_doomgeneric.md)
   - `showMessages` (variable, line 166) `extern int showMessages;`
   - `forwardmove` (variable, line 1351) `extern int forwardmove[2];`
   - `sidemove` (variable, line 1352) `extern int sidemove[2];`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/f_finale.h`, `progs/doomgeneric/f_wipe.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_endoom.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/net_client.h`, `progs/doomgeneric/net_dedicated.h`, `progs/doomgeneric/net_query.h`, `progs/doomgeneric/p_saveg.h`, `progs/doomgeneric/p_setup.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/statdump.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_main.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/wi_stuff.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/doomgeneric/am_map.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/d_iwad.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/dstrings.h`, `progs/doomgeneric/f_finale.h`, `progs/doomgeneric/f_wipe.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/hu_stuff.h`, `progs/doomgeneric/i_endoom.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_controls.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/net_client.h`, `progs/doomgeneric/net_dedicated.h`, `progs/doomgeneric/net_query.h`, `progs/doomgeneric/p_saveg.h`, `progs/doomgeneric/p_setup.h`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/s_sound.h`, `progs/doomgeneric/sounds.h`, `progs/doomgeneric/st_stuff.h`, `progs/doomgeneric/statdump.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_main.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/wi_stuff.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/d_main.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -192,7 +192,7 @@ Previous: [KB_doomgeneric.md](KB_doomgeneric.md)
   - `D_ConnectNetGame` (function, line 215) `void D_ConnectNetGame(void)`
   - `D_CheckNetGame` (function, line 240) `void D_CheckNetGame (void)`
   - `advancedemo` (variable, line 73) `extern boolean advancedemo;`
-- Depends on: `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/d_loop.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_checksum.h`, `progs/doomgeneric/w_wad.h`
+- Depends on: `arch/common/libc/stdlib.h`, `progs/doomgeneric/d_loop.h`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/doomdef.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomstat.h`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_menu.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/w_checksum.h`, `progs/doomgeneric/w_wad.h`
 
 ## progs/doomgeneric/d_player.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -330,7 +330,7 @@ Previous: [KB_doomgeneric.md](KB_doomgeneric.md)
   - `DEH_fprintf` (macro, line 40) `#define DEH_fprintf`
   - `DEH_snprintf` (macro, line 41) `#define DEH_snprintf`
   - `DEH_AddStringReplacement` (macro, line 42) `#define DEH_AddStringReplacement(x, y)`
-- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomfeatures.h`
+- Depends on: `arch/common/libc/stdio.h`, `progs/doomgeneric/doomfeatures.h`
 - Imported by: `progs/doomgeneric/d_iwad.c`, `progs/doomgeneric/deh_main.h`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_system.c`, `progs/doomgeneric/m_misc.c`, `progs/doomgeneric/s_sound.c`, `progs/doomgeneric/v_video.c`
 
 ## progs/doomgeneric/doom.h
@@ -379,7 +379,7 @@ Previous: [KB_doomgeneric.md](KB_doomgeneric.md)
   - `MTF_NORMAL` (macro, line 78) `#define	MTF_NORMAL`
   - `MTF_HARD` (macro, line 79) `#define	MTF_HARD`
   - `MTF_AMBUSH` (macro, line 82) `#define	MTF_AMBUSH`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/d_mode.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_timer.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `progs/doomgeneric/d_mode.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_timer.h`
 - Imported by: `progs/doomgeneric/am_map.c`, `progs/doomgeneric/d_items.h`, `progs/doomgeneric/d_main.c`, `progs/doomgeneric/d_main.h`, `progs/doomgeneric/d_net.c`, `progs/doomgeneric/doomdata.h`, `progs/doomgeneric/doomdef.c`, `progs/doomgeneric/g_game.c`, `progs/doomgeneric/g_game.h`, `progs/doomgeneric/hu_lib.c`, `progs/doomgeneric/hu_stuff.c`, `progs/doomgeneric/m_menu.c`, `progs/doomgeneric/p_ceilng.c`, `progs/doomgeneric/p_doors.c`, `progs/doomgeneric/p_enemy.c`, `progs/doomgeneric/p_floor.c`, `progs/doomgeneric/p_inter.c`, `progs/doomgeneric/p_lights.c`, `progs/doomgeneric/p_map.c`, `progs/doomgeneric/p_maputl.c`, `progs/doomgeneric/p_mobj.c`, `progs/doomgeneric/p_plats.c`, `progs/doomgeneric/p_pspr.c`, `progs/doomgeneric/p_setup.c`, `progs/doomgeneric/p_sight.c`, `progs/doomgeneric/p_spec.c`, `progs/doomgeneric/p_switch.c`, `progs/doomgeneric/p_telept.c`, `progs/doomgeneric/p_user.c`, `progs/doomgeneric/r_bsp.c`, `progs/doomgeneric/r_data.c`, `progs/doomgeneric/r_defs.h`, `progs/doomgeneric/r_draw.c`, `progs/doomgeneric/r_local.h`, `progs/doomgeneric/r_main.c`, `progs/doomgeneric/r_plane.c`, `progs/doomgeneric/r_segs.c`, `progs/doomgeneric/r_things.c`, `progs/doomgeneric/st_lib.c`, `progs/doomgeneric/st_stuff.c`, `progs/doomgeneric/wi_stuff.h`
 
 ## progs/doomgeneric/doomfeatures.h
@@ -412,7 +412,7 @@ Previous: [KB_doomgeneric.md](KB_doomgeneric.md)
   - `DOOM_GENERIC` (macro, line 2) `#define DOOM_GENERIC`
   - `DOOMGENERIC_RESX` (macro, line 7) `#define DOOMGENERIC_RESX`
   - `DOOMGENERIC_RESY` (macro, line 8) `#define DOOMGENERIC_RESY`
-- Depends on: `arch/arm64/libc/stdlib.h`
+- Depends on: `arch/common/libc/stdlib.h`
 - Imported by: `progs/doomgeneric/doomgeneric.c`, `progs/doomgeneric/doomgeneric_minios.c`, `progs/doomgeneric/doomgeneric_sdl.c`, `progs/doomgeneric/doomgeneric_soso.c`, `progs/doomgeneric/doomgeneric_sosox.c`, `progs/doomgeneric/doomgeneric_win.c`, `progs/doomgeneric/doomgeneric_xlib.c`, `progs/doomgeneric/i_input.c`, `progs/doomgeneric/i_minios_sound.c`, `progs/doomgeneric/i_timer.c`, `progs/doomgeneric/i_video.c`
 
 ## progs/doomgeneric/doomgeneric_minios.c
@@ -449,7 +449,7 @@ Previous: [KB_doomgeneric.md](KB_doomgeneric.md)
   - `FB_WIDTH` (macro, line 84) `#define FB_WIDTH`
   - `FB_HEIGHT` (macro, line 85) `#define FB_HEIGHT`
   - `KBD_QUEUE_SIZE` (macro, line 165) `#define KBD_QUEUE_SIZE`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/s_sound.h`, `progs/minios_call.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/s_sound.h`, `progs/minios_call.h`
 
 ## progs/doomgeneric/doomgeneric_sdl.c
 - Doc: doomgeneric for soso os
@@ -466,7 +466,7 @@ Previous: [KB_doomgeneric.md](KB_doomgeneric.md)
   - `DG_GetKey` (function, line 133) `int DG_GetKey(int* pressed, unsigned char* doomKey)`
   - `DG_SetWindowTitle` (function, line 152) `void DG_SetWindowTitle(const char * title)`
   - `KEYQUEUE_SIZE` (macro, line 17) `#define KEYQUEUE_SIZE`
-- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/m_argv.h`, `progs/pokemon/minios_stubs/SDL.h`
+- Depends on: `arch/common/libc/stdio.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/m_argv.h`, `progs/pokemon/minios_stubs/SDL.h`
 
 ## progs/doomgeneric/doomgeneric_soso.c
 - Doc: doomgeneric for soso os
@@ -486,7 +486,7 @@ Previous: [KB_doomgeneric.md](KB_doomgeneric.md)
   - `DG_GetKey` (function, line 237) `int DG_GetKey(int* pressed, unsigned char* doomKey)`
   - `DG_SetWindowTitle` (function, line 258) `void DG_SetWindowTitle(const char * title)`
   - `KEYQUEUE_SIZE` (macro, line 24) `#define KEYQUEUE_SIZE`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/m_argv.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/m_argv.h`
 
 
 Next: [KB_doomgeneric_p3.md](KB_doomgeneric_p3.md)

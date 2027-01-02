@@ -22,7 +22,7 @@ sched_park_capture -- park the live schedule() continuation (pure asm). void sch
 
 Replaces the old __builtin_frame_address/__builtin_return_address C
 helper with deterministic asm: no builtins, no optimizer interaction.
-Entered with `call` and no prologue/epilogue, so by construction:
+Entered with [`call`](arch.common.user.h.md#call) and no prologue/epilogue, so by construction:
   8(%rbp) = schedule()'s return address   -> ctx.rip (see below)
   %rbp    = schedule()'s frame pointer     -> ctx.rsp = rbp + 16
   (%rbp)  = schedule()'s saved rbp         -> ctx.rbp
@@ -73,7 +73,7 @@ switch_to:
 
 ### `switch_to_notrap`
 
-`function` | [arch/x86/ctx_sw.S:134](../../arch/x86/ctx_sw.S#L134)
+`function` | [arch/x86/ctx_sw.S:135](../../arch/x86/ctx_sw.S#L135)
 
 ```asm
 switch_to_notrap:
@@ -85,7 +85,7 @@ switch_to_notrap:
 
 ### `user_trampoline`
 
-`function` | [arch/x86/ctx_sw.S:221](../../arch/x86/ctx_sw.S#L221)
+`function` | [arch/x86/ctx_sw.S:222](../../arch/x86/ctx_sw.S#L222)
 
 ```asm
 user_trampoline:
@@ -97,7 +97,7 @@ user_trampoline:
 
 ### `fork_trampoline`
 
-`function` | [arch/x86/ctx_sw.S:233](../../arch/x86/ctx_sw.S#L233)
+`function` | [arch/x86/ctx_sw.S:234](../../arch/x86/ctx_sw.S#L234)
 
 ```asm
 fork_trampoline:
@@ -109,7 +109,7 @@ fork_trampoline:
 
 ### `exec_enter`
 
-`function` | [arch/x86/ctx_sw.S:273](../../arch/x86/ctx_sw.S#L273)
+`function` | [arch/x86/ctx_sw.S:274](../../arch/x86/ctx_sw.S#L274)
 
 ```asm
 exec_enter:
@@ -121,7 +121,7 @@ exec_enter:
 
 ### `resume_iretq`
 
-`function` | [arch/x86/ctx_sw.S:302](../../arch/x86/ctx_sw.S#L302)
+`function` | [arch/x86/ctx_sw.S:303](../../arch/x86/ctx_sw.S#L303)
 
 ```asm
 resume_iretq:
@@ -133,7 +133,7 @@ resume_iretq:
 
 ### `k_run_on_stack`
 
-`function` | [arch/x86/ctx_sw.S:342](../../arch/x86/ctx_sw.S#L342)
+`function` | [arch/x86/ctx_sw.S:343](../../arch/x86/ctx_sw.S#L343)
 
 ```asm
 k_run_on_stack:
@@ -143,6 +143,6 @@ ET_REL stack switch (arch/x86/ctx_sw.S): runs entry(argc, argv) on the 64 KB sta
 
 See the asm contract there.
 
-> **Inherited:** Documentation from [`k_run_on_stack`](#k_run_on_stack) (headers/kernel.h:635).
+> **Inherited:** Documentation from [`k_run_on_stack`](#k_run_on_stack) (headers/kernel.h:652).
 
 ---

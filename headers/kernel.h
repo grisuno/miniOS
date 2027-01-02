@@ -856,6 +856,8 @@ typedef struct kfd_view {
 extern spinlock_t fd_lock;
 KFILE *kfd_get(int fd);
 void kfd_put(KFILE *f);
+/** Docstring: 1 when fd currently names exactly f in the caller's view. */
+int kfd_same_file(int fd, KFILE *f);
 long kfd_claim_file(KFILE *f, int cloexec);
 int epoll_poll_revents(KFILE *f);
 void epoll_release(struct epoll_state *st);
@@ -938,6 +940,8 @@ void     pcspk_tone(unsigned freq);
 void     pcspk_off(void);
 void     pcspk_set_volume(unsigned volume);
 unsigned pcspk_get_volume(void);
+void     pcspk_set_owner(int pid);
+void     pcspk_release(int pid);
 
 /* ========== RTC time-of-day ========== */
 int rtc_read_tod(int *hour, int *min, int *sec);

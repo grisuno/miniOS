@@ -1,500 +1,500 @@
-# Symbols (page 17 of 33)
+# Symbols (page 17 of 36)
 Previous: [SYMBOLS_p16.md](SYMBOLS_p16.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `f_css` | function | `progs/asm/freedom.s:216` | `` |
-| `f_csslen` | function | `progs/asm/freedom.s:220` | `` |
-| `f_cstage` | function | `progs/asm/freedom.s:236` | `` |
-| `f_depth` | function | `progs/asm/freedom.s:204` | `` |
-| `f_dom` | function | `progs/asm/freedom.s:208` | `` |
-| `f_domlen` | function | `progs/asm/freedom.s:212` | `` |
-| `f_dump_css` | function | `progs/asm/freedom.s:188` | `` |
-| `f_dump_dom` | function | `progs/asm/freedom.s:192` | `` |
-| `f_ent` | function | `progs/asm/freedom.s:96` | `` |
-| `f_entlen` | function | `progs/asm/freedom.s:100` | `` |
-| `f_has_clen` | function | `progs/asm/freedom.s:56` | `` |
-| `f_hdr` | function | `progs/asm/freedom.s:64` | `` |
-| `f_hlen` | function | `progs/asm/freedom.s:68` | `` |
-| `f_host` | function | `progs/asm/freedom.s:24` | `` |
-| `f_href` | function | `progs/asm/freedom.s:168` | `` |
-| `f_hreflen` | function | `progs/asm/freedom.s:172` | `` |
-| `f_id` | function | `progs/asm/freedom.s:152` | `` |
-| `f_idlen` | function | `progs/asm/freedom.s:156` | `` |
-| `f_inval` | function | `progs/asm/freedom.s:128` | `` |
-| `f_inval2` | function | `progs/asm/freedom.s:132` | `` |
-| `f_linkhost` | function | `progs/asm/freedom.s:224` | `` |
-| `f_linkn` | function | `progs/asm/freedom.s:232` | `` |
-| `f_linkpath` | function | `progs/asm/freedom.s:228` | `` |
-| `f_loc` | function | `progs/asm/freedom.s:40` | `` |
-| `f_mode` | function | `progs/asm/freedom.s:196` | `` |
-| `f_path` | function | `progs/asm/freedom.s:28` | `` |
-| `f_port` | function | `progs/asm/freedom.s:32` | `` |
-| `f_rawcap` | function | `progs/asm/freedom.s:200` | `` |
-| `f_redir` | function | `progs/asm/freedom.s:44` | `` |
-| `f_rel_ss` | function | `progs/asm/freedom.s:176` | `` |
-| `f_secure` | function | `progs/asm/freedom.s:36` | `` |
-| `f_status` | function | `progs/asm/freedom.s:48` | `` |
-| `f_styleattr` | function | `progs/asm/freedom.s:180` | `` |
-| `f_stylelen` | function | `progs/asm/freedom.s:184` | `` |
-| `f_suppress` | function | `progs/asm/freedom.s:76` | `` |
-| `f_tag` | function | `progs/asm/freedom.s:72` | `` |
-| `f_tagn` | function | `progs/asm/freedom.s:88` | `` |
-| `f_tagnlen` | function | `progs/asm/freedom.s:92` | `` |
-| `f_utbuf` | function | `progs/asm/freedom.s:108` | `` |
-| `f_utlen` | function | `progs/asm/freedom.s:112` | `` |
-| `f_utrem` | function | `progs/asm/freedom.s:116` | `` |
-| `f_val` | function | `progs/asm/freedom.s:144` | `` |
-| `f_vallen` | function | `progs/asm/freedom.s:148` | `` |
-| `f_waitq` | function | `progs/asm/freedom.s:124` | `` |
-| `f_ws` | function | `progs/asm/freedom.s:104` | `` |
-| `fetch` | function | `progs/asm/freedom.s:7810` | `` |
-| `fetch_css` | function | `progs/asm/freedom.s:9293` | `` |
-| `has_scheme` | function | `progs/asm/freedom.s:789` | `` |
-| `head_line` | function | `progs/asm/freedom.s:7203` | `` |
-| `is_void_tag` | function | `progs/asm/freedom.s:4449` | `` |
-| `looks_like_url` | function | `progs/asm/freedom.s:715` | `` |
-| `main` | function | `progs/asm/freedom.s:10291` | `` |
-| `make_search` | function | `progs/asm/freedom.s:1064` | `` |
-| `parse_head` | function | `progs/asm/freedom.s:7460` | `` |
-| `print_css_dump` | function | `progs/asm/freedom.s:10112` | `` |
-| `print_dom_dump` | function | `progs/asm/freedom.s:10212` | `` |
-| `put_entity` | function | `progs/asm/freedom.s:3018` | `` |
-| `put_text` | function | `progs/asm/freedom.s:2915` | `` |
-| `put_utf` | function | `progs/asm/freedom.s:2379` | `` |
-| `put_ws` | function | `progs/asm/freedom.s:2333` | `` |
-| `record_attr` | function | `progs/asm/freedom.s:4117` | `` |
-| `recv_body` | function | `progs/asm/freedom.s:7676` | `` |
-| `resolve_redirect` | function | `progs/asm/freedom.s:1810` | `` |
-| `send_all` | function | `progs/asm/freedom.s:7736` | `` |
-| `split_url` | function | `progs/asm/freedom.s:1295` | `` |
-| `tls_close` | function | `progs/asm/freedom.s:3` | `` |
-| `_start` | function | `progs/asm/grep.s:1204` | `` |
-| `grep_contains` | function | `progs/asm/grep.s:47` | `` |
-| `grep_line` | function | `progs/asm/grep.s:225` | `` |
-| `grep_lower` | function | `progs/asm/grep.s:3` | `` |
-| `main` | function | `progs/asm/grep.s:351` | `` |
-| `_start` | function | `progs/asm/head.s:681` | `` |
-| `head_file` | function | `progs/asm/head.s:142` | `` |
-| `head_parse` | function | `progs/asm/head.s:3` | `` |
-| `main` | function | `progs/asm/head.s:410` | `` |
-| `_start` | function | `progs/asm/http.s:709` | `` |
-| `atoi` | function | `progs/asm/http.s:3` | `` |
-| `main` | function | `progs/asm/http.s:89` | `` |
-| `_start` | function | `progs/asm/json.s:4169` | `` |
-| `js_array_at` | function | `progs/asm/json.s:3391` | `` |
-| `js_count` | function | `progs/asm/json.s:23` | `` |
-| `js_err` | function | `progs/asm/json.s:55` | `` |
-| `js_find_member` | function | `progs/asm/json.s:3313` | `` |
-| `js_first` | function | `progs/asm/json.s:19` | `` |
-| `js_indent` | function | `progs/asm/json.s:2481` | `` |
-| `js_key` | function | `progs/asm/json.s:3` | `` |
-| `js_key_match` | function | `progs/asm/json.s:947` | `` |
-| `js_len` | function | `progs/asm/json.s:51` | `` |
-| `js_n` | function | `progs/asm/json.s:31` | `` |
-| `js_new` | function | `progs/asm/json.s:274` | `` |
-| `js_next` | function | `progs/asm/json.s:27` | `` |
-| `js_num` | function | `progs/asm/json.s:15` | `` |
-| `js_parse_array` | function | `progs/asm/json.s:1335` | `` |
-| `js_parse_number` | function | `progs/asm/json.s:851` | `` |
-| `js_parse_object` | function | `progs/asm/json.s:983` | `` |
-| `js_parse_string` | function | `progs/asm/json.s:437` | `` |
-| `js_parse_value` | function | `progs/asm/json.s:1594` | `` |
-| `js_peek` | function | `progs/asm/json.s:397` | `` |
-| `js_plen` | function | `progs/asm/json.s:39` | `` |
-| `js_pool` | function | `progs/asm/json.s:35` | `` |
-| `js_pos` | function | `progs/asm/json.s:47` | `` |
-| `js_print_str` | function | `progs/asm/json.s:2524` | `` |
-| `js_print_value` | function | `progs/asm/json.s:2747` | `` |
-| `js_query` | function | `progs/asm/json.s:3460` | `` |
-| `js_read_all` | function | `progs/asm/json.s:59` | `` |
-| `js_skip_ws` | function | `progs/asm/json.s:306` | `` |
-| `js_src` | function | `progs/asm/json.s:43` | `` |
-| `js_str` | function | `progs/asm/json.s:7` | `` |
-| `js_type` | function | `progs/asm/json.s:11` | `` |
-| `main` | function | `progs/asm/json.s:3772` | `` |
-| `_start` | function | `progs/asm/ldhello.s:14` | `` |
-| `main` | function | `progs/asm/ldhello.s:3` | `` |
-| `_start` | function | `progs/asm/lz4.s:1535` | `` |
-| `lz4_compress_file` | function | `progs/asm/lz4.s:478` | `` |
-| `lz4_decompress_file` | function | `progs/asm/lz4.s:791` | `` |
-| `lz4_has` | function | `progs/asm/lz4.s:3` | `` |
-| `lz4_read_all` | function | `progs/asm/lz4.s:156` | `` |
-| `lz4_write_all` | function | `progs/asm/lz4.s:371` | `` |
-| `main` | function | `progs/asm/lz4.s:1228` | `` |
-| `_start` | function | `progs/asm/lzss.s:3497` | `` |
-| `lz_buf` | function | `progs/asm/lzss.s:35` | `` |
-| `lz_compress` | function | `progs/asm/lzss.s:2257` | `` |
-| `lz_decode` | function | `progs/asm/lzss.s:1171` | `` |
-| `lz_decompress` | function | `progs/asm/lzss.s:2628` | `` |
-| `lz_dst` | function | `progs/asm/lzss.s:19` | `` |
-| `lz_dstcap` | function | `progs/asm/lzss.s:23` | `` |
-| `lz_dstlen` | function | `progs/asm/lzss.s:27` | `` |
-| `lz_encode` | function | `progs/asm/lzss.s:451` | `` |
-| `lz_err` | function | `progs/asm/lzss.s:31` | `` |
-| `lz_flush_bits` | function | `progs/asm/lzss.s:223` | `` |
-| `lz_getbit` | function | `progs/asm/lzss.s:1051` | `` |
-| `lz_has` | function | `progs/asm/lzss.s:1782` | `` |
-| `lz_hdr_get` | function | `progs/asm/lzss.s:1629` | `` |
-| `lz_hdr_put` | function | `progs/asm/lzss.s:1514` | `` |
-| `lz_in_getc` | function | `progs/asm/lzss.s:43` | `` |
-| `lz_mask` | function | `progs/asm/lzss.s:39` | `` |
-| `lz_next_mb` | function | `progs/asm/lzss.s:447` | `` |
-| `lz_out_literal` | function | `progs/asm/lzss.s:251` | `` |
-| `lz_out_pair` | function | `progs/asm/lzss.s:321` | `` |
-| `lz_out_put` | function | `progs/asm/lzss.s:79` | `` |
-| `lz_putbit0` | function | `progs/asm/lzss.s:174` | `` |
-| `lz_putbit1` | function | `progs/asm/lzss.s:116` | `` |
-| `lz_read_all` | function | `progs/asm/lzss.s:1935` | `` |
-| `lz_src` | function | `progs/asm/lzss.s:7` | `` |
-| `lz_srclen` | function | `progs/asm/lzss.s:11` | `` |
-| `lz_srcpos` | function | `progs/asm/lzss.s:15` | `` |
-| `lz_win` | function | `progs/asm/lzss.s:3` | `` |
-| `lz_write_all` | function | `progs/asm/lzss.s:2150` | `` |
-| `main` | function | `progs/asm/lzss.s:3178` | `` |
-| `_start` | function | `progs/asm/mtop.s:4781` | `` |
-| `disk_f` | function | `progs/asm/mtop.s:39` | `` |
-| `disk_path` | function | `progs/asm/mtop.s:43` | `` |
-| `emit` | function | `progs/asm/mtop.s:206` | `` |
-| `h_cpu` | function | `progs/asm/mtop.s:3` | `` |
-| `h_fill` | function | `progs/asm/mtop.s:11` | `` |
-| `h_mem` | function | `progs/asm/mtop.s:7` | `` |
-| `have_prev` | function | `progs/asm/mtop.s:35` | `` |
-| `last_dns` | function | `progs/asm/mtop.s:15` | `` |
-| `last_dns_ms` | function | `progs/asm/mtop.s:19` | `` |
-| `last_sock` | function | `progs/asm/mtop.s:23` | `` |
-| `main` | function | `progs/asm/mtop.s:3831` | `` |
-| `mtop_atoi` | function | `progs/asm/mtop.s:443` | `` |
-| `mtop_bar` | function | `progs/asm/mtop.s:887` | `` |
-| `mtop_clear` | function | `progs/asm/mtop.s:401` | `` |
-| `mtop_clear_ansi` | function | `progs/asm/mtop.s:317` | `` |
-| `mtop_cpu` | function | `progs/asm/mtop.s:1556` | `` |
-| `mtop_disk_open` | function | `progs/asm/mtop.s:1842` | `` |
-| `mtop_disk_read` | function | `progs/asm/mtop.s:1966` | `` |
-| `mtop_frame` | function | `progs/asm/mtop.s:2275` | `` |
-| `mtop_hist_max` | function | `progs/asm/mtop.s:1038` | `` |
-| `mtop_hist_push` | function | `progs/asm/mtop.s:1106` | `` |
-| `mtop_key` | function | `progs/asm/mtop.s:137` | `` |
-| `mtop_mem` | function | `progs/asm/mtop.s:1452` | `` |
-| `mtop_minfo` | function | `progs/asm/mtop.s:165` | `` |
-| `mtop_net_probe` | function | `progs/asm/mtop.s:2128` | `` |
-| `mtop_put2` | function | `progs/asm/mtop.s:725` | `` |
-| `mtop_put_kb` | function | `progs/asm/mtop.s:765` | `` |
-| `mtop_putu` | function | `progs/asm/mtop.s:569` | `` |
-| `mtop_quit_key` | function | `progs/asm/mtop.s:241` | `` |
-| `mtop_rtc` | function | `progs/asm/mtop.s:106` | `` |
-| `mtop_spark` | function | `progs/asm/mtop.s:1201` | `` |
-| `mtop_time` | function | `progs/asm/mtop.s:78` | `` |
-| `prev_idle` | function | `progs/asm/mtop.s:31` | `` |
-| `prev_total` | function | `progs/asm/mtop.s:27` | `` |
-| `sc3` | function | `progs/asm/mtop.s:47` | `` |
-| `_start` | function | `progs/asm/sign.s:14926` | `` |
-| `fe_add` | function | `progs/asm/sign.s:4837` | `` |
-| `fe_cmov` | function | `progs/asm/sign.s:4505` | `` |
-| `fe_copy` | function | `progs/asm/sign.s:4387` | `` |
-| `fe_curved` | function | `progs/asm/sign.s:6586` | `` |
-| `fe_foldadd` | function | `progs/asm/sign.s:5426` | `` |
-| `fe_frombytes` | function | `progs/asm/sign.s:6284` | `` |
-| `fe_ge` | function | `progs/asm/sign.s:4589` | `` |
-| `fe_inv` | function | `progs/asm/sign.s:6135` | `` |
-| `fe_mul` | function | `progs/asm/sign.s:5481` | `` |
-| `fe_off` | function | `progs/asm/sign.s:6760` | `` |
-| `fe_one` | function | `progs/asm/sign.s:4476` | `` |
-| `fe_rawsub` | function | `progs/asm/sign.s:4713` | `` |
-| `fe_rowadd` | function | `progs/asm/sign.s:5297` | `` |
-| `fe_sq` | function | `progs/asm/sign.s:6109` | `` |
-| `fe_sub` | function | `progs/asm/sign.s:5031` | `` |
-| `fe_tobytes` | function | `progs/asm/sign.s:6432` | `` |
-| `fe_zero` | function | `progs/asm/sign.s:4435` | `` |
-| `ge_add` | function | `progs/asm/sign.s:6864` | `` |
-| `ge_cmov` | function | `progs/asm/sign.s:6780` | `` |
-| `ge_copy` | function | `progs/asm/sign.s:6712` | `` |
-| `ge_double` | function | `progs/asm/sign.s:7325` | `` |
-| `ge_scalarmult` | function | `progs/asm/sign.s:7701` | `` |
-| `main` | function | `progs/asm/sign.s:14647` | `` |
-| `sc_mod_l` | function | `progs/asm/sign.s:7916` | `` |
-| `sc_mul_add` | function | `progs/asm/sign.s:8461` | `` |
-| `sign_add3` | function | `progs/asm/sign.s:1218` | `` |
-| `sign_append` | function | `progs/asm/sign.s:12154` | `` |
-| `sign_ax_hex` | function | `progs/asm/sign.s:47` | `` |
-| `sign_ay_hex` | function | `progs/asm/sign.s:51` | `` |
-| `sign_be32` | function | `progs/asm/sign.s:1292` | `` |
-| `sign_block` | function | `progs/asm/sign.s:1394` | `` |
-| `sign_borrow2` | function | `progs/asm/sign.s:1158` | `` |
-| `sign_buf` | function | `progs/asm/sign.s:79` | `` |
-| `sign_bx_hex` | function | `progs/asm/sign.s:39` | `` |
-| `sign_by_hex` | function | `progs/asm/sign.s:43` | `` |
-| `sign_byte` | function | `progs/asm/sign.s:325` | `` |
-| `sign_carry2` | function | `progs/asm/sign.s:1099` | `` |
-| `sign_copy` | function | `progs/asm/sign.s:363` | `` |
-| `sign_digest` | function | `progs/asm/sign.s:9485` | `` |
-| `sign_digest_of` | function | `progs/asm/sign.s:11374` | `` |
-| `sign_feed32` | function | `progs/asm/sign.s:3871` | `` |
-| `sign_file` | function | `progs/asm/sign.s:13433` | `` |
-| `sign_ga` | function | `progs/asm/sign.s:107` | `` |
-| `sign_gb` | function | `progs/asm/sign.s:103` | `` |
-| `sign_h` | function | `progs/asm/sign.s:71` | `` |
-| `sign_hexout` | function | `progs/asm/sign.s:688` | `` |
-| `sign_hexval` | function | `progs/asm/sign.s:111` | `` |
-| `sign_k` | function | `progs/asm/sign.s:67` | `` |
-| `sign_k0` | function | `progs/asm/sign.s:3` | `` |
-| `sign_k1` | function | `progs/asm/sign.s:7` | `` |
-| `sign_k2` | function | `progs/asm/sign.s:11` | `` |
-| `sign_k3` | function | `progs/asm/sign.s:15` | `` |
-| `sign_k4` | function | `progs/asm/sign.s:19` | `` |
-| `sign_k5` | function | `progs/asm/sign.s:23` | `` |
-| `sign_k6` | function | `progs/asm/sign.s:27` | `` |
-| `sign_k7` | function | `progs/asm/sign.s:31` | `` |
-| `sign_key_init` | function | `progs/asm/sign.s:3962` | `` |
-| `sign_l8` | function | `progs/asm/sign.s:99` | `` |
-| `sign_le16` | function | `progs/asm/sign.s:444` | `` |
-| `sign_le32` | function | `progs/asm/sign.s:494` | `` |
-| `sign_nhi` | function | `progs/asm/sign.s:91` | `` |
-| `sign_nlo` | function | `progs/asm/sign.s:87` | `` |
-| `sign_note_name` | function | `progs/asm/sign.s:59` | `` |
-| `sign_note_span` | function | `progs/asm/sign.s:11061` | `` |
-| `sign_offok` | function | `progs/asm/sign.s:866` | `` |
-| `sign_patch_notes` | function | `progs/asm/sign.s:11834` | `` |
-| `sign_points_init` | function | `progs/asm/sign.s:9084` | `` |
-| `sign_pub_hex` | function | `progs/asm/sign.s:55` | `` |
-| `sign_put32` | function | `progs/asm/sign.s:596` | `` |
-| `sign_q4` | function | `progs/asm/sign.s:95` | `` |
-| `sign_read` | function | `progs/asm/sign.s:10733` | `` |
-| `sign_rev32` | function | `progs/asm/sign.s:9013` | `` |
-| `sign_rotr` | function | `progs/asm/sign.s:927` | `` |
-| `sign_section_name` | function | `progs/asm/sign.s:63` | `` |
-| `sign_seed_hex` | function | `progs/asm/sign.s:35` | `` |
-| `sign_selftest` | function | `progs/asm/sign.s:14501` | `` |
-| `sign_sha_final` | function | `progs/asm/sign.s:3477` | `` |
-| `sign_sha_init` | function | `progs/asm/sign.s:3105` | `` |
-| `sign_sha_update` | function | `progs/asm/sign.s:3287` | `` |
-| `sign_strlen` | function | `progs/asm/sign.s:405` | `` |
-| `sign_unhex` | function | `progs/asm/sign.s:232` | `` |
-| `sign_used` | function | `progs/asm/sign.s:83` | `` |
-| `sign_w` | function | `progs/asm/sign.s:75` | `` |
-| `sign_write` | function | `progs/asm/sign.s:10972` | `` |
-| `_start` | function | `progs/asm/sort.s:1342` | `` |
-| `main` | function | `progs/asm/sort.s:433` | `` |
-| `sort_cmp` | function | `progs/asm/sort.s:138` | `` |
-| `sort_load` | function | `progs/asm/sort.s:218` | `` |
-| `sort_num` | function | `progs/asm/sort.s:3` | `` |
-| `_start` | function | `progs/asm/tail.s:1091` | `` |
-| `main` | function | `progs/asm/tail.s:808` | `` |
-| `tail_file` | function | `progs/asm/tail.s:142` | `` |
-| `tail_parse` | function | `progs/asm/tail.s:3` | `` |
-| `_start` | function | `progs/asm/tee.s:391` | `` |
-| `main` | function | `progs/asm/tee.s:3` | `` |
-| `_start` | function | `progs/asm/uniq.s:831` | `` |
-| `main` | function | `progs/asm/uniq.s:66` | `` |
-| `uniq_emit` | function | `progs/asm/uniq.s:3` | `` |
-| `_start` | function | `progs/asm/w1.s:37` | `` |
-| `main` | function | `progs/asm/w1.s:3` | `` |
-| `_start` | function | `progs/asm/wc.s:803` | `` |
-| `main` | function | `progs/asm/wc.s:242` | `` |
-| `wc_flag` | function | `progs/asm/wc.s:68` | `` |
-| `wc_is_space` | function | `progs/asm/wc.s:3` | `` |
-| `wc_print` | function | `progs/asm/wc.s:154` | `` |
-| `DMAP_BRUSH_COUNT` | macro | `progs/doomedit/doomedit.c:230` | `#define DMAP_BRUSH_COUNT` |
-| `DMAP_CANVAS_W` | macro | `progs/doomedit/doomedit.c:61` | `#define DMAP_CANVAS_W` |
-| `DMAP_CEIL_FLAT` | macro | `progs/doomedit/doomedit.c:97` | `#define DMAP_CEIL_FLAT` |
-| `DMAP_CEIL_H` | macro | `progs/doomedit/doomedit.c:100` | `#define DMAP_CEIL_H` |
-| `DMAP_CELL_PX` | macro | `progs/doomedit/doomedit.c:60` | `#define DMAP_CELL_PX` |
-| `DMAP_DARK_LIGHT` | macro | `progs/doomedit/doomedit.c:103` | `#define DMAP_DARK_LIGHT` |
-| `DMAP_DARK_MID` | macro | `progs/doomedit/doomedit.c:92` | `#define DMAP_DARK_MID` |
-| `DMAP_DEF_H` | macro | `progs/doomedit/doomedit.c:58` | `#define DMAP_DEF_H` |
-| `DMAP_DEF_W` | macro | `progs/doomedit/doomedit.c:57` | `#define DMAP_DEF_W` |
-| `DMAP_DOOR_CEIL` | macro | `progs/doomedit/doomedit.c:101` | `#define DMAP_DOOR_CEIL` |
-| `DMAP_DOOR_LIGHT` | macro | `progs/doomedit/doomedit.c:104` | `#define DMAP_DOOR_LIGHT` |
-| `DMAP_DOOR_SPECIAL` | macro | `progs/doomedit/doomedit.c:85` | `#define DMAP_DOOR_SPECIAL` |
-| `DMAP_DOOR_UPPER` | macro | `progs/doomedit/doomedit.c:91` | `#define DMAP_DOOR_UPPER` |
-| `DMAP_EXIT_MID` | macro | `progs/doomedit/doomedit.c:90` | `#define DMAP_EXIT_MID` |
-| `DMAP_EXIT_SPECIAL` | macro | `progs/doomedit/doomedit.c:84` | `#define DMAP_EXIT_SPECIAL` |
-| `DMAP_FLAG_BLOCKING` | macro | `progs/doomedit/doomedit.c:86` | `#define DMAP_FLAG_BLOCKING` |
-| `DMAP_FLAG_TWOSIDED` | macro | `progs/doomedit/doomedit.c:87` | `#define DMAP_FLAG_TWOSIDED` |
-| `DMAP_FLOOR_FLAT` | macro | `progs/doomedit/doomedit.c:95` | `#define DMAP_FLOOR_FLAT` |
-| `DMAP_FLOOR_H` | macro | `progs/doomedit/doomedit.c:98` | `#define DMAP_FLOOR_H` |
-| `DMAP_FNAME_MAX` | macro | `progs/doomedit/doomedit.c:67` | `#define DMAP_FNAME_MAX` |
-| `DMAP_FOV_PLANE` | macro | `progs/doomedit/doomedit.c:78` | `#define DMAP_FOV_PLANE` |
-| `DMAP_FRAME_MS` | macro | `progs/doomedit/doomedit.c:75` | `#define DMAP_FRAME_MS` |
-| `DMAP_HISTORY` | macro | `progs/doomedit/doomedit.c:111` | `#define DMAP_HISTORY` |
-| `DMAP_LEVEL_COUNT` | macro | `progs/doomedit/doomedit.c:70` | `#define DMAP_LEVEL_COUNT` |
-| `DMAP_LIGHT` | macro | `progs/doomedit/doomedit.c:102` | `#define DMAP_LIGHT` |
-| `DMAP_MAX_H` | macro | `progs/doomedit/doomedit.c:56` | `#define DMAP_MAX_H` |
-| `DMAP_MAX_LINES` | macro | `progs/doomedit/doomedit.c:79` | `#define DMAP_MAX_LINES` |
-| `DMAP_MAX_SECTORS` | macro | `progs/doomedit/doomedit.c:72` | `#define DMAP_MAX_SECTORS` |
-| `DMAP_MAX_THINGS` | macro | `progs/doomedit/doomedit.c:81` | `#define DMAP_MAX_THINGS` |
-| `DMAP_MAX_VERTS` | macro | `progs/doomedit/doomedit.c:80` | `#define DMAP_MAX_VERTS` |
-| `DMAP_MAX_W` | macro | `progs/doomedit/doomedit.c:55` | `#define DMAP_MAX_W` |
-| `DMAP_MOVE_STEP` | macro | `progs/doomedit/doomedit.c:77` | `#define DMAP_MOVE_STEP` |
-| `DMAP_NODE_LEAF` | macro | `progs/doomedit/doomedit.c:106` | `#define DMAP_NODE_LEAF` |
-| `DMAP_NO_SIDE` | macro | `progs/doomedit/doomedit.c:88` | `#define DMAP_NO_SIDE` |
-| `DMAP_NUKE_FLAT` | macro | `progs/doomedit/doomedit.c:96` | `#define DMAP_NUKE_FLAT` |
-| `DMAP_NUKE_FLOOR` | macro | `progs/doomedit/doomedit.c:99` | `#define DMAP_NUKE_FLOOR` |
-| `DMAP_NUKE_MID` | macro | `progs/doomedit/doomedit.c:93` | `#define DMAP_NUKE_MID` |
-| `DMAP_NUKE_SPECIAL` | macro | `progs/doomedit/doomedit.c:105` | `#define DMAP_NUKE_SPECIAL` |
-| `DMAP_PANEL_MIN_H` | macro | `progs/doomedit/doomedit.c:62` | `#define DMAP_PANEL_MIN_H` |
-| `DMAP_PLAYER_TYPE` | macro | `progs/doomedit/doomedit.c:82` | `#define DMAP_PLAYER_TYPE` |
-| `DMAP_PREV_H` | macro | `progs/doomedit/doomedit.c:64` | `#define DMAP_PREV_H` |
-| `DMAP_PREV_W` | macro | `progs/doomedit/doomedit.c:63` | `#define DMAP_PREV_W` |
-| `DMAP_RANDOM_ATTEMPTS` | macro | `progs/doomedit/doomedit.c:71` | `#define DMAP_RANDOM_ATTEMPTS` |
-| `DMAP_ROOM_MAX` | macro | `progs/doomedit/doomedit.c:73` | `#define DMAP_ROOM_MAX` |
-| `DMAP_ROOM_TRIES` | macro | `progs/doomedit/doomedit.c:74` | `#define DMAP_ROOM_TRIES` |
-| `DMAP_SAVE_TXT` | macro | `progs/doomedit/doomedit.c:108` | `#define DMAP_SAVE_TXT` |
-| `DMAP_SAVE_WAD` | macro | `progs/doomedit/doomedit.c:109` | `#define DMAP_SAVE_WAD` |
-| `DMAP_SLOTS` | macro | `progs/doomedit/doomedit.c:69` | `#define DMAP_SLOTS` |
-| `DMAP_STATUS_MAX` | macro | `progs/doomedit/doomedit.c:68` | `#define DMAP_STATUS_MAX` |
-| `DMAP_THING_OPT` | macro | `progs/doomedit/doomedit.c:83` | `#define DMAP_THING_OPT` |
-| `DMAP_TILE` | macro | `progs/doomedit/doomedit.c:59` | `#define DMAP_TILE` |
-| `DMAP_TITLE` | macro | `progs/doomedit/doomedit.c:110` | `#define DMAP_TITLE` |
-| `DMAP_TOOL_DOOM` | macro | `progs/doomedit/doomedit.c:107` | `#define DMAP_TOOL_DOOM` |
-| `DMAP_TOOL_FILL` | macro | `progs/doomedit/doomedit.c:115` | `#define DMAP_TOOL_FILL` |
-| `DMAP_TOOL_LINE` | macro | `progs/doomedit/doomedit.c:113` | `#define DMAP_TOOL_LINE` |
-| `DMAP_TOOL_PAINT` | macro | `progs/doomedit/doomedit.c:112` | `#define DMAP_TOOL_PAINT` |
-| `DMAP_TOOL_RECT` | macro | `progs/doomedit/doomedit.c:114` | `#define DMAP_TOOL_RECT` |
-| `DMAP_TURN_STEP` | macro | `progs/doomedit/doomedit.c:76` | `#define DMAP_TURN_STEP` |
-| `DMAP_UI_MEMORY` | macro | `progs/doomedit/doomedit.c:65` | `#define DMAP_UI_MEMORY` |
-| `DMAP_UNUSED_TEX` | macro | `progs/doomedit/doomedit.c:94` | `#define DMAP_UNUSED_TEX` |
-| `DMAP_WAD_MAX` | macro | `progs/doomedit/doomedit.c:66` | `#define DMAP_WAD_MAX` |
-| `DMAP_WALL_MID` | macro | `progs/doomedit/doomedit.c:89` | `#define DMAP_WALL_MID` |
-| `areas` | function | `progs/doomedit/doomedit.c:1150` | `* floor areas (doors stand alone, dark and nukage never merge);` |
-| `dmap_apply_cell` | function | `progs/doomedit/doomedit.c:326` | `static void dmap_apply_cell(int r, int c, int brush)` |
-| `dmap_brush_combo` | function | `progs/doomedit/doomedit.c:1760` | `static void dmap_brush_combo(struct nk_context *ctx)` |
-| `dmap_build_wad` | function | `progs/doomedit/doomedit.c:1343` | `static int dmap_build_wad(int *size_out)` |
-| `dmap_canvas` | function | `progs/doomedit/doomedit.c:1773` | `static void dmap_canvas(struct nk_context *ctx)` |
-| `dmap_cell_class` | function | `progs/doomedit/doomedit.c:583` | `static int dmap_cell_class(int cell)` |
-| `dmap_cell_color` | function | `progs/doomedit/doomedit.c:594` | `static struct nk_color dmap_cell_color(int cell)` |
-| `dmap_check_wad` | function | `progs/doomedit/doomedit.c:1675` | `static int dmap_check_wad(const char *path)` |
-| `dmap_demo_room` | function | `progs/doomedit/doomedit.c:2110` | `static void dmap_demo_room(void)` |
-| `dmap_draw_line` | function | `progs/doomedit/doomedit.c:383` | `static void dmap_draw_line(int r0, int c0, int r1, int c1, int cell)` |
-| `dmap_draw_rect` | function | `progs/doomedit/doomedit.c:411` | `static void dmap_draw_rect(int r0, int c0, int r1, int c1, int cell)` |
-| `dmap_export_wad` | function | `progs/doomedit/doomedit.c:1660` | `static int dmap_export_wad(const char *path)` |
-| `dmap_flood_fill` | function | `progs/doomedit/doomedit.c:344` | `static void dmap_flood_fill(int sr, int sc, int new_cell)` |
-| `dmap_free_cell` | function | `progs/doomedit/doomedit.c:857` | `static int dmap_free_cell(int *r, int *c)` |
-| `dmap_gui_run` | function | `progs/doomedit/doomedit.c:2056` | `static void dmap_gui_run(void)` |
-| `dmap_is_wall` | function | `progs/doomedit/doomedit.c:570` | `static int dmap_is_wall(int row, int col)` |
-| `dmap_label_regions` | function | `progs/doomedit/doomedit.c:1163` | `static int dmap_label_regions(void)` |
-| `dmap_load` | function | `progs/doomedit/doomedit.c:1077` | `static int dmap_load(const char *path)` |
-| `dmap_load_preset` | function | `progs/doomedit/doomedit.c:816` | `static int dmap_load_preset(int idx)` |
-| `dmap_new` | function | `progs/doomedit/doomedit.c:639` | `static void dmap_new(void)` |
-| `dmap_path_len` | function | `progs/doomedit/doomedit.c:480` | `static int dmap_path_len(void)` |
-| `dmap_preview` | function | `progs/doomedit/doomedit.c:1693` | `static void dmap_preview(struct nk_command_buffer *canvas, struct nk_rect area)` |
-| `dmap_preview_row` | function | `progs/doomedit/doomedit.c:1863` | `static void dmap_preview_row(struct nk_context *ctx)` |
-| `dmap_push_history` | function | `progs/doomedit/doomedit.c:272` | `static void dmap_push_history(void)` |
-| `dmap_rand` | function | `progs/doomedit/doomedit.c:849` | `static unsigned dmap_rand(void)` |
-| `dmap_random_map` | function | `progs/doomedit/doomedit.c:871` | `static void dmap_random_map(unsigned seed)` |
-| `dmap_reach_map` | function | `progs/doomedit/doomedit.c:440` | `static void dmap_reach_map(int seen[DMAP_MAX_H][DMAP_MAX_W])` |
-| `dmap_recenter` | function | `progs/doomedit/doomedit.c:804` | `static void dmap_recenter(void)` |
-| `dmap_redo` | function | `progs/doomedit/doomedit.c:307` | `static int dmap_redo(void)` |
-| `dmap_run_map` | function | `progs/doomedit/doomedit.c:1898` | `static void dmap_run_map(void)` |
-| `dmap_save_txt` | function | `progs/doomedit/doomedit.c:1129` | `static int dmap_save_txt(const char *path)` |
-| `dmap_scancode` | function | `progs/doomedit/doomedit.c:2037` | `static void dmap_scancode(int code, int make, int e0, void *ud)` |
-| `dmap_seg_angle` | function | `progs/doomedit/doomedit.c:1333` | `static int dmap_seg_angle(int dx, int dy)` |
-| `dmap_selftest` | function | `progs/doomedit/doomedit.c:2122` | `static int dmap_selftest(void)` |
-| `dmap_spawn` | function | `progs/doomedit/doomedit.c:550` | `static long dmap_spawn(const char *path, int argc, const char **argv)` |
-| `dmap_stats` | function | `progs/doomedit/doomedit.c:522` | `static void dmap_stats(char *out, int max)` |
-| `dmap_thing_type` | function | `progs/doomedit/doomedit.c:165` | `static int dmap_thing_type(int cell)` |
-| `dmap_undo` | function | `progs/doomedit/doomedit.c:289` | `static int dmap_undo(void)` |
-| `dmap_validate` | function | `progs/doomedit/doomedit.c:1244` | `static int dmap_validate(char *msg, int max)` |
-| `dmap_vga` | function | `progs/doomedit/doomedit.c:561` | `static long dmap_vga(int on)` |
-| `dmap_w16` | function | `progs/doomedit/doomedit.c:1318` | `static void dmap_w16(int v)` |
-| `dmap_w32` | function | `progs/doomedit/doomedit.c:1322` | `static void dmap_w32(int v)` |
-| `dmap_w8` | function | `progs/doomedit/doomedit.c:1317` | `static void dmap_w8(unsigned v)` |
-| `dmap_walkable` | function | `progs/doomedit/doomedit.c:577` | `static int dmap_walkable(int cell)` |
-| `dmap_wtex` | function | `progs/doomedit/doomedit.c:1326` | `static void dmap_wtex(const char *name)` |
-| `main` | function | `progs/doomedit/doomedit.c:2246` | `int main(int argc, char **argv)` |
-| `AM_Drawer` | function | `progs/doomgeneric/am_map.c:1338` | `void AM_Drawer (void)` |
-| `AM_LevelInit` | function | `progs/doomgeneric/am_map.c:518` | `void AM_LevelInit(void)` |
-| `AM_NUMMARKPOINTS` | macro | `progs/doomgeneric/am_map.c:87` | `#define AM_NUMMARKPOINTS` |
-| `AM_Responder` | function | `progs/doomgeneric/am_map.c:595` | `boolean AM_Responder ( event_t*	ev )` |
-| `AM_Start` | function | `progs/doomgeneric/am_map.c:554` | `void AM_Start (void)` |
-| `AM_Stop` | function | `progs/doomgeneric/am_map.c:541` | `void AM_Stop (void)` |
-| `AM_Ticker` | function | `progs/doomgeneric/am_map.c:806` | `void AM_Ticker (void)` |
-| `AM_activateNewScale` | function | `progs/doomgeneric/am_map.c:293` | `void AM_activateNewScale(void)` |
-| `AM_addMark` | function | `progs/doomgeneric/am_map.c:343` | `void AM_addMark(void)` |
-| `AM_changeWindowLoc` | function | `progs/doomgeneric/am_map.c:395` | `void AM_changeWindowLoc(void)` |
-| `AM_changeWindowScale` | function | `progs/doomgeneric/am_map.c:742` | `void AM_changeWindowScale(void)` |
-| `AM_clearFB` | function | `progs/doomgeneric/am_map.c:834` | `void AM_clearFB(int color)` |
-| `AM_clearMarks` | function | `progs/doomgeneric/am_map.c:505` | `void AM_clearMarks(void)` |
-| `AM_clipMline` | function | `progs/doomgeneric/am_map.c:848` | `boolean AM_clipMline ( mline_t*	ml,   fline_t*	fl )` |
-| `AM_doFollowPlayer` | function | `progs/doomgeneric/am_map.c:761` | `void AM_doFollowPlayer(void)` |
-| `AM_drawCrosshair` | function | `progs/doomgeneric/am_map.c:1332` | `void AM_drawCrosshair(int color)` |
-| `AM_drawFline` | function | `progs/doomgeneric/am_map.c:984` | `void AM_drawFline ( fline_t*	fl,   int		color )` |
-| `AM_drawGrid` | function | `progs/doomgeneric/am_map.c:1077` | `void AM_drawGrid(int color)` |
-| `AM_drawLineCharacter` | function | `progs/doomgeneric/am_map.c:1198` | `void AM_drawLineCharacter ( mline_t*	lineguy,   int		lineguylines,   fixed_t	scale,   angle_t	ang...` |
-| `AM_drawMarks` | function | `progs/doomgeneric/am_map.c:1311` | `void AM_drawMarks(void)` |
-| `AM_drawMline` | function | `progs/doomgeneric/am_map.c:1062` | `void AM_drawMline ( mline_t*	ml,   int		color )` |
-| `AM_drawPlayers` | function | `progs/doomgeneric/am_map.c:1246` | `void AM_drawPlayers(void)` |
-| `AM_drawThings` | function | `progs/doomgeneric/am_map.c:1291` | `void AM_drawThings ( int	colors,   int 	colorrange)` |
-| `AM_drawWalls` | function | `progs/doomgeneric/am_map.c:1123` | `void AM_drawWalls(void)` |
-| `AM_findMinMaxBoundaries` | function | `progs/doomgeneric/am_map.c:355` | `void AM_findMinMaxBoundaries(void)` |
-| `AM_getIslope` | function | `progs/doomgeneric/am_map.c:275` | `void AM_getIslope ( mline_t*	ml,   islope_t*	is )` |
-| `AM_initVariables` | function | `progs/doomgeneric/am_map.c:424` | `void AM_initVariables(void)` |
-| `AM_loadPics` | function | `progs/doomgeneric/am_map.c:480` | `void AM_loadPics(void)` |
-| `AM_maxOutWindowScale` | function | `progs/doomgeneric/am_map.c:583` | `void AM_maxOutWindowScale(void)` |
-| `AM_minOutWindowScale` | function | `progs/doomgeneric/am_map.c:573` | `void AM_minOutWindowScale(void)` |
-| `AM_restoreScaleAndLoc` | function | `progs/doomgeneric/am_map.c:319` | `void AM_restoreScaleAndLoc(void)` |
-| `AM_rotate` | function | `progs/doomgeneric/am_map.c:1179` | `void AM_rotate ( fixed_t*	x,   fixed_t*	y,   angle_t	a )` |
-| `AM_saveScaleAndLoc` | function | `progs/doomgeneric/am_map.c:308` | `void AM_saveScaleAndLoc(void)` |
-| `AM_unloadPics` | function | `progs/doomgeneric/am_map.c:493` | `void AM_unloadPics(void)` |
-| `AM_updateLightLev` | function | `progs/doomgeneric/am_map.c:785` | `void AM_updateLightLev(void)` |
-| `BACKGROUND` | macro | `progs/doomgeneric/am_map.c:66` | `#define BACKGROUND` |
-| `BLACK` | macro | `progs/doomgeneric/am_map.c:62` | `#define BLACK` |
-| `BLUERANGE` | macro | `progs/doomgeneric/am_map.c:53` | `#define BLUERANGE` |
-| `BLUES` | macro | `progs/doomgeneric/am_map.c:52` | `#define BLUES` |
-| `BROWNRANGE` | macro | `progs/doomgeneric/am_map.c:59` | `#define BROWNRANGE` |
-| `BROWNS` | macro | `progs/doomgeneric/am_map.c:58` | `#define BROWNS` |
-| `CDWALLCOLORS` | macro | `progs/doomgeneric/am_map.c:75` | `#define CDWALLCOLORS` |
-| `CDWALLRANGE` | macro | `progs/doomgeneric/am_map.c:76` | `#define CDWALLRANGE` |
-| `CXMTOF` | macro | `progs/doomgeneric/am_map.c:105` | `#define CXMTOF(x)` |
-| `CYMTOF` | macro | `progs/doomgeneric/am_map.c:106` | `#define CYMTOF(y)` |
-| `DOOUTCODE` | macro | `progs/doomgeneric/am_map.c:869` | `#define DOOUTCODE(oc, mx, my)` |
-| `FDWALLCOLORS` | macro | `progs/doomgeneric/am_map.c:73` | `#define FDWALLCOLORS` |
-| `FDWALLRANGE` | macro | `progs/doomgeneric/am_map.c:74` | `#define FDWALLRANGE` |
-| `FTOM` | macro | `progs/doomgeneric/am_map.c:102` | `#define FTOM(x)` |
-| `F_PANINC` | macro | `progs/doomgeneric/am_map.c:93` | `#define F_PANINC` |
-| `GRAYS` | macro | `progs/doomgeneric/am_map.c:56` | `#define GRAYS` |
-| `GRAYSRANGE` | macro | `progs/doomgeneric/am_map.c:57` | `#define GRAYSRANGE` |
-| `GREENRANGE` | macro | `progs/doomgeneric/am_map.c:55` | `#define GREENRANGE` |
-| `GREENS` | macro | `progs/doomgeneric/am_map.c:54` | `#define GREENS` |
-| `GRIDCOLORS` | macro | `progs/doomgeneric/am_map.c:81` | `#define GRIDCOLORS` |
-| `GRIDRANGE` | macro | `progs/doomgeneric/am_map.c:82` | `#define GRIDRANGE` |
-| `INITSCALEMTOF` | macro | `progs/doomgeneric/am_map.c:90` | `#define INITSCALEMTOF` |
-| `LINE_NEVERSEE` | macro | `progs/doomgeneric/am_map.c:109` | `#define LINE_NEVERSEE` |
-| `MTOF` | macro | `progs/doomgeneric/am_map.c:103` | `#define MTOF(x)` |
-| `M_ZOOMIN` | macro | `progs/doomgeneric/am_map.c:96` | `#define M_ZOOMIN` |
-| `M_ZOOMOUT` | macro | `progs/doomgeneric/am_map.c:99` | `#define M_ZOOMOUT` |
-| `PUTDOT` | macro | `progs/doomgeneric/am_map.c:1010` | `#define PUTDOT(xx,yy,cc)` |
-| `R` | macro | `progs/doomgeneric/am_map.c:143` | `#define R` |
-| `R` | macro | `progs/doomgeneric/am_map.c:155` | `#define R` |
-| `R` | macro | `progs/doomgeneric/am_map.c:176` | `#define R` |
-| `R` | macro | `progs/doomgeneric/am_map.c:184` | `#define R` |
-| `REDRANGE` | macro | `progs/doomgeneric/am_map.c:51` | `#define REDRANGE` |
-| `REDS` | macro | `progs/doomgeneric/am_map.c:50` | `#define REDS` |
-| `SECRETWALLCOLORS` | macro | `progs/doomgeneric/am_map.c:79` | `#define SECRETWALLCOLORS` |
-| `SECRETWALLRANGE` | macro | `progs/doomgeneric/am_map.c:80` | `#define SECRETWALLRANGE` |
-| `THINGCOLORS` | macro | `progs/doomgeneric/am_map.c:77` | `#define THINGCOLORS` |
-| `THINGRANGE` | macro | `progs/doomgeneric/am_map.c:78` | `#define THINGRANGE` |
-| `TSWALLCOLORS` | macro | `progs/doomgeneric/am_map.c:71` | `#define TSWALLCOLORS` |
-| `TSWALLRANGE` | macro | `progs/doomgeneric/am_map.c:72` | `#define TSWALLRANGE` |
-| `WALLCOLORS` | macro | `progs/doomgeneric/am_map.c:69` | `#define WALLCOLORS` |
-| `WALLRANGE` | macro | `progs/doomgeneric/am_map.c:70` | `#define WALLRANGE` |
-| `WHITE` | macro | `progs/doomgeneric/am_map.c:63` | `#define WHITE` |
-| `XHAIRCOLORS` | macro | `progs/doomgeneric/am_map.c:83` | `#define XHAIRCOLORS` |
-| `YELLOWRANGE` | macro | `progs/doomgeneric/am_map.c:61` | `#define YELLOWRANGE` |
-| `YELLOWS` | macro | `progs/doomgeneric/am_map.c:60` | `#define YELLOWS` |
-| `YOURCOLORS` | macro | `progs/doomgeneric/am_map.c:67` | `#define YOURCOLORS` |
-| `YOURRANGE` | macro | `progs/doomgeneric/am_map.c:68` | `#define YOURRANGE` |
-| `fline_t` | struct | `progs/doomgeneric/am_map.c:116` | `` |
-| `fpoint_t` | struct | `progs/doomgeneric/am_map.c:111` | `` |
-| `islope_t` | struct | `progs/doomgeneric/am_map.c:131` | `` |
-| `mline_t` | struct | `progs/doomgeneric/am_map.c:126` | `` |
-| `mpoint_t` | struct | `progs/doomgeneric/am_map.c:121` | `` |
-| `AM_Drawer` | function | `progs/doomgeneric/am_map.h:39` | `void AM_Drawer (void);` |
-| `AM_MSGENTERED` | macro | `progs/doomgeneric/am_map.h:27` | `#define AM_MSGENTERED` |
-| `AM_MSGEXITED` | macro | `progs/doomgeneric/am_map.h:28` | `#define AM_MSGEXITED` |
-| `AM_MSGHEADER` | macro | `progs/doomgeneric/am_map.h:26` | `#define AM_MSGHEADER` |
-| `AM_Stop` | function | `progs/doomgeneric/am_map.h:43` | `void AM_Stop (void);` |
-| `AM_Ticker` | function | `progs/doomgeneric/am_map.h:35` | `void AM_Ticker (void);` |
-| `__AMMAP_H__` | macro | `progs/doomgeneric/am_map.h:20` | `#define __AMMAP_H__` |
+| `wm_gfx_mode_active` | function | `kernel/vga_fb.c:2771` | `int wm_gfx_mode_active(void)` |
+| `wm_init_once` | function | `kernel/vga_fb.c:1239` | `static void wm_init_once(void)` |
+| `wm_snapshot_state` | function | `kernel/vga_fb.c:1280` | `static void wm_snapshot_state(wm_focus_state_t *st)` |
+| `fx_wait_until` | function | `kernel/vga_fx.c:40` | `static void fx_wait_until(unsigned long deadline)` |
+| `once` | function | `kernel/vga_fx.c:95` | `* once (prev[] tracks the revealed frontier per column), then the final  * restore guarantees the...` |
+| `vga_fx_enabled` | function | `kernel/vga_fx.c:32` | `int vga_fx_enabled(void)` |
+| `vga_fx_free` | function | `kernel/vga_fx.c:82` | `void vga_fx_free(unsigned int *buf)` |
+| `vga_fx_melt_from_black` | function | `kernel/vga_fx.c:164` | `void vga_fx_melt_from_black(int x, int y, int w, int h, const unsigned int *newb)` |
+| `vga_fx_melt_rect` | function | `kernel/vga_fx.c:155` | `void vga_fx_melt_rect(int x, int y, int w, int h,     const unsigned int *oldb, const unsigned in...` |
+| `vga_fx_restore_rect` | function | `kernel/vga_fx.c:68` | `void vga_fx_restore_rect(int x, int y, int w, int h, const unsigned int *buf)` |
+| `vga_fx_set_enabled` | function | `kernel/vga_fx.c:27` | `void vga_fx_set_enabled(int on)` |
+| `vga_fx_snap_rect` | function | `kernel/vga_fx.c:46` | `unsigned int *vga_fx_snap_rect(int x, int y, int w, int h)` |
+| `Client` | class | `mcp/mcp_dbg_driver.py:15` | `class Client` |
+| `__init__` | method | `mcp/mcp_dbg_driver.py:16` | `def __init__(self)` |
+| `close` | method | `mcp/mcp_dbg_driver.py:54` | `def close(self)` |
+| `main` | function | `mcp/mcp_dbg_driver.py:64` | `def main()` |
+| `request` | method | `mcp/mcp_dbg_driver.py:28` | `def request(self, method, params)` |
+| `tool` | method | `mcp/mcp_dbg_driver.py:46` | `def tool(self, name, params)` |
+| `Client` | class | `mcp/mcp_dogfood.py:19` | `class Client` |
+| `__init__` | method | `mcp/mcp_dogfood.py:20` | `def __init__(self, addons_dir)` |
+| `close` | method | `mcp/mcp_dogfood.py:68` | `def close(self)` |
+| `main` | function | `mcp/mcp_dogfood.py:78` | `def main()` |
+| `request` | method | `mcp/mcp_dogfood.py:40` | `def request(self, method, params)` |
+| `tool` | method | `mcp/mcp_dogfood.py:58` | `def tool(self, name, params)` |
+| `AddonError` | class | `mcp/minios_addons.py:56` | `class AddonError(Exception)` |
+| `AddonState` | class | `mcp/minios_addons.py:377` | `class AddonState` |
+| `__init__` | method | `mcp/minios_addons.py:380` | `def __init__(self, path)` |
+| `_clean` | function | `mcp/minios_addons.py:62` | `def _clean(s)` |
+| `_unquote` | function | `mcp/minios_addons.py:66` | `def _unquote(v)` |
+| `exit_code_of` | function | `mcp/minios_addons.py:372` | `def exit_code_of(text)` |
+| `fail` | function | `mcp/minios_addons.py:85` | `def fail(lineno, why)` |
+| `install_addon` | function | `mcp/minios_addons.py:401` | `def install_addon(session, addon, cfg)` |
+| `load` | method | `mcp/minios_addons.py:383` | `def load(self)` |
+| `load_addons_dir` | function | `mcp/minios_addons.py:323` | `def load_addons_dir(addons_dir)` |
+| `parse_addon_yaml` | function | `mcp/minios_addons.py:73` | `def parse_addon_yaml(text)` |
+| `save` | method | `mcp/minios_addons.py:393` | `def save(self, addons)` |
+| `split_for_editor` | function | `mcp/minios_addons.py:347` | `def split_for_editor(text)` |
+| `validate_addon` | function | `mcp/minios_addons.py:205` | `def validate_addon(addon, source)` |
+| `validate_addon_path` | function | `mcp/minios_addons.py:295` | `def validate_addon_path(path)` |
+| `validate_shell_line` | function | `mcp/minios_addons.py:309` | `def validate_shell_line(line)` |
+| `LogBuffer` | class | `mcp/minios_mcp.py:146` | `class LogBuffer` |
+| `MCPServer` | class | `mcp/minios_mcp.py:731` | `class MCPServer` |
+| `MiniOSSession` | class | `mcp/minios_mcp.py:216` | `class MiniOSSession` |
+| `RPCError` | class | `mcp/minios_mcp.py:137` | `class RPCError(Exception)` |
+| `ToolError` | class | `mcp/minios_mcp.py:131` | `class ToolError(Exception)` |
+| `__init__` | method | `mcp/minios_mcp.py:140` | `def __init__(self, code, message)` |
+| `__init__` | method | `mcp/minios_mcp.py:149` | `def __init__(self, cap)` |
+| `__init__` | method | `mcp/minios_mcp.py:219` | `def __init__(self, cfg)` |
+| `__init__` | method | `mcp/minios_mcp.py:734` | `def __init__(self, cfg)` |
+| `_addon_install` | method | `mcp/minios_mcp.py:863` | `def _addon_install(self, args)` |
+| `_addons_list` | method | `mcp/minios_mcp.py:842` | `def _addons_list(self)` |
+| `_call` | method | `mcp/minios_mcp.py:779` | `def _call(self, params)` |
+| `_cleanup_parts` | method | `mcp/minios_mcp.py:493` | `def _cleanup_parts(self, parts)` |
+| `_close_pty` | method | `mcp/minios_mcp.py:329` | `def _close_pty(self)` |
+| `_dispatch` | method | `mcp/minios_mcp.py:796` | `def _dispatch(self, name, args)` |
+| `_drop_pidfile` | method | `mcp/minios_mcp.py:278` | `def _drop_pidfile(self)` |
+| `_find_locked` | method | `mcp/minios_mcp.py:206` | `def _find_locked(self, marker, start)` |
+| `_handle` | method | `mcp/minios_mcp.py:746` | `def _handle(self, line)` |
+| `_initialize` | method | `mcp/minios_mcp.py:772` | `def _initialize(self, params)` |
+| `_read_loop` | method | `mcp/minios_mcp.py:319` | `def _read_loop(self)` |
+| `_reap_stale` | method | `mcp/minios_mcp.py:242` | `def _reap_stale(self)` |
+| `_reply` | method | `mcp/minios_mcp.py:884` | `def _reply(self, msg)` |
+| `_write_editor_line` | method | `mcp/minios_mcp.py:348` | `def _write_editor_line(self, line)` |
+| `_write_line` | method | `mcp/minios_mcp.py:339` | `def _write_line(self, line)` |
+| `append` | method | `mcp/minios_mcp.py:155` | `def append(self, data)` |
+| `boot` | method | `mcp/minios_mcp.py:284` | `def boot(self, timeout_ms)` |
+| `booted` | method | `mcp/minios_mcp.py:230` | `def booted(self)` |
+| `bytes_from` | method | `mcp/minios_mcp.py:163` | `def bytes_from(self, pos)` |
+| `cat` | method | `mcp/minios_mcp.py:447` | `def cat(self, path)` |
+| `cat_body` | method | `mcp/minios_mcp.py:464` | `def cat_body(self, path, missing_ok)` |
+| `clamp_timeout` | function | `mcp/minios_mcp.py:89` | `def clamp_timeout(ms)` |
+| `close` | method | `mcp/minios_mcp.py:576` | `def close(self)` |
+| `env_config` | function | `mcp/minios_mcp.py:71` | `def env_config()` |
+| `expect` | method | `mcp/minios_mcp.py:367` | `def expect(self, marker, timeout_ms)` |
+| `find` | method | `mcp/minios_mcp.py:175` | `def find(self, marker, start)` |
+| `main` | function | `mcp/minios_mcp.py:888` | `def main()` |
+| `poweroff` | method | `mcp/minios_mcp.py:537` | `def poweroff(self, timeout_ms)` |
+| `run` | method | `mcp/minios_mcp.py:738` | `def run(self)` |
+| `run_python` | method | `mcp/minios_mcp.py:453` | `def run_python(self, script, args, timeout_ms)` |
+| `run_test` | method | `mcp/minios_mcp.py:391` | `def run_test(self, commands, expect, refute, timeout_ms)` |
+| `send` | method | `mcp/minios_mcp.py:356` | `def send(self, line, timeout_ms)` |
+| `snapshot` | method | `mcp/minios_mcp.py:381` | `def snapshot(self, max_bytes)` |
+| `status` | method | `mcp/minios_mcp.py:233` | `def status(self)` |
+| `subprocess_launch` | function | `mcp/minios_mcp.py:580` | `def subprocess_launch(cfg, slave_fd)` |
+| `terminate` | method | `mcp/minios_mcp.py:557` | `def terminate(self)` |
+| `text_from` | method | `mcp/minios_mcp.py:168` | `def text_from(self, pos, end)` |
+| `validate_content` | function | `mcp/minios_mcp.py:118` | `def validate_content(text)` |
+| `validate_path` | function | `mcp/minios_mcp.py:102` | `def validate_path(name)` |
+| `wait_for` | method | `mcp/minios_mcp.py:179` | `def wait_for(self, marker, start, timeout_ms)` |
+| `wait_for_any` | method | `mcp/minios_mcp.py:192` | `def wait_for_any(self, markers, start, timeout_ms)` |
+| `write` | method | `mcp/minios_mcp.py:500` | `def write(self, path, content)` |
+| `run_one` | function | `mcp/mutate_mcp.sh:116` | `` |
+| `FakeOS` | class | `mcp/test_minios_mcp.py:642` | `class FakeOS` |
+| `MCPServer` | class | `mcp/test_minios_mcp.py:58` | `class MCPServer` |
+| `TestAddonBDD` | class | `mcp/test_minios_mcp.py:844` | `class TestAddonBDD(_ConsoleBDDBase)` |
+| `TestAddonHelpers` | class | `mcp/test_minios_mcp.py:602` | `class TestAddonHelpers(TestCase)` |
+| `TestAddonInstall` | class | `mcp/test_minios_mcp.py:708` | `class TestAddonInstall(TestCase)` |
+| `TestAddonYaml` | class | `mcp/test_minios_mcp.py:480` | `class TestAddonYaml(TestCase)` |
+| `TestLogBuffer` | class | `mcp/test_minios_mcp.py:254` | `class TestLogBuffer(TestCase)` |
+| `TestMiniOSBDD` | class | `mcp/test_minios_mcp.py:342` | `class TestMiniOSBDD(_ConsoleBDDBase)` |
+| `TestProtocol` | class | `mcp/test_minios_mcp.py:141` | `class TestProtocol(TestCase)` |
+| `TestValidation` | class | `mcp/test_minios_mcp.py:205` | `class TestValidation(TestCase)` |
+| `_ConsoleBDDBase` | class | `mcp/test_minios_mcp.py:306` | `class _ConsoleBDDBase(TestCase)` |
+| `__init__` | method | `mcp/test_minios_mcp.py:61` | `def __init__(self, env_extra)` |
+| `__init__` | method | `mcp/test_minios_mcp.py:645` | `def __init__(self, exit_codes)` |
+| `_cleanup_parts` | method | `mcp/test_minios_mcp.py:702` | `def _cleanup_parts(self, parts)` |
+| `_read_response` | method | `mcp/test_minios_mcp.py:96` | `def _read_response(self)` |
+| `_roundtrip` | method | `mcp/test_minios_mcp.py:102` | `def _roundtrip(self, msg)` |
+| `_toolerror` | class | `mcp/test_minios_mcp.py:697` | `class _toolerror(Exception)` |
+| `boot` | method | `mcp/test_minios_mcp.py:655` | `def boot(self, timeout_ms)` |
+| `booted` | method | `mcp/test_minios_mcp.py:652` | `def booted(self)` |
+| `broken_cat` | function | `mcp/test_minios_mcp.py:786` | `def broken_cat(path, missing_ok)` |
+| `cat_body` | method | `mcp/test_minios_mcp.py:690` | `def cat_body(self, path, missing_ok)` |
+| `close` | method | `mcp/test_minios_mcp.py:120` | `def close(self)` |
+| `guard_server` | method | `mcp/test_minios_mcp.py:315` | `def guard_server(cls)` |
+| `guarded` | function | `mcp/test_minios_mcp.py:318` | `def guarded(name, params)` |
+| `have_qemu` | function | `mcp/test_minios_mcp.py:52` | `def have_qemu()` |
+| `initialize` | method | `mcp/test_minios_mcp.py:80` | `def initialize(self)` |
+| `load_module` | function | `mcp/test_minios_mcp.py:29` | `def load_module()` |
+| `make_addon` | method | `mcp/test_minios_mcp.py:747` | `def make_addon(self)` |
+| `raw` | method | `mcp/test_minios_mcp.py:91` | `def raw(self, line)` |
+| `request` | method | `mcp/test_minios_mcp.py:84` | `def request(self, method, params)` |
+| `send` | method | `mcp/test_minios_mcp.py:666` | `def send(self, line, timeout_ms)` |
+| `setUp` | method | `mcp/test_minios_mcp.py:336` | `def setUp(self)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:143` | `def setUpClass(cls)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:207` | `def setUpClass(cls)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:256` | `def setUpClass(cls)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:344` | `def setUpClass(cls)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:482` | `def setUpClass(cls)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:604` | `def setUpClass(cls)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:710` | `def setUpClass(cls)` |
+| `setUpClass` | method | `mcp/test_minios_mcp.py:848` | `def setUpClass(cls)` |
+| `tearDownClass` | method | `mcp/test_minios_mcp.py:149` | `def tearDownClass(cls)` |
+| `tearDownClass` | method | `mcp/test_minios_mcp.py:351` | `def tearDownClass(cls)` |
+| `tearDownClass` | method | `mcp/test_minios_mcp.py:742` | `def tearDownClass(cls)` |
+| `tearDownClass` | method | `mcp/test_minios_mcp.py:886` | `def tearDownClass(cls)` |
+| `test_addons_list` | method | `mcp/test_minios_mcp.py:894` | `def test_addons_list(self)` |
+| `test_bad_indent_rejected` | method | `mcp/test_minios_mcp.py:510` | `def test_bad_indent_rejected(self)` |
+| `test_bad_kind_rejected` | method | `mcp/test_minios_mcp.py:564` | `def test_bad_kind_rejected(self)` |
+| `test_bounds` | method | `mcp/test_minios_mcp.py:261` | `def test_bounds(self)` |
+| `test_cat_body_drops_console_framing` | method | `mcp/test_minios_mcp.py:292` | `def test_cat_body_drops_console_framing(self)` |
+| `test_content_accepts_ascii` | method | `mcp/test_minios_mcp.py:223` | `def test_content_accepts_ascii(self)` |
+| `test_content_rejects_non_printable` | method | `mcp/test_minios_mcp.py:226` | `def test_content_rejects_non_printable(self)` |
+| `test_cursor_prevents_stale_match` | method | `mcp/test_minios_mcp.py:275` | `def test_cursor_prevents_stale_match(self)` |
+| `test_editor_prompt_forms_cover_kernel_markers` | method | `mcp/test_minios_mcp.py:298` | `def test_editor_prompt_forms_cover_kernel_markers(self)` |
+| `test_exit_code_of` | method | `mcp/test_minios_mcp.py:629` | `def test_exit_code_of(self)` |
+| `test_find_and_total` | method | `mcp/test_minios_mcp.py:268` | `def test_find_and_total(self)` |
+| `test_host_kind_accepts_empty_files` | method | `mcp/test_minios_mcp.py:541` | `def test_host_kind_accepts_empty_files(self)` |
+| `test_host_kind_requires_artifact` | method | `mcp/test_minios_mcp.py:572` | `def test_host_kind_requires_artifact(self)` |
+| `test_initialize` | method | `mcp/test_minios_mcp.py:152` | `def test_initialize(self)` |
+| `test_install_build_failure_aborts` | method | `mcp/test_minios_mcp.py:835` | `def test_install_build_failure_aborts(self)` |
+| `test_install_fixture` | method | `mcp/test_minios_mcp.py:900` | `def test_install_fixture(self)` |
+| `test_install_mismatch_aborts_and_cleans` | method | `mcp/test_minios_mcp.py:782` | `def test_install_mismatch_aborts_and_cleans(self)` |
+| `test_install_multi_chunk_reassembly` | method | `mcp/test_minios_mcp.py:796` | `def test_install_multi_chunk_reassembly(self)` |
+| `test_install_refuses_host_before_touching_session` | method | `mcp/test_minios_mcp.py:586` | `def test_install_refuses_host_before_touching_session(self)` |
+| `test_install_success` | method | `mcp/test_minios_mcp.py:769` | `def test_install_success(self)` |
+| `test_install_unknown_addon_fails` | method | `mcp/test_minios_mcp.py:909` | `def test_install_unknown_addon_fails(self)` |
+| `test_install_verify_failure_aborts` | method | `mcp/test_minios_mcp.py:828` | `def test_install_verify_failure_aborts(self)` |
+| `test_malformed_json` | method | `mcp/test_minios_mcp.py:174` | `def test_malformed_json(self)` |
+| `test_parse_valid` | method | `mcp/test_minios_mcp.py:492` | `def test_parse_valid(self)` |
+| `test_path_accepts_plain_names` | method | `mcp/test_minios_mcp.py:212` | `def test_path_accepts_plain_names(self)` |
+| `test_path_rejects_long` | method | `mcp/test_minios_mcp.py:220` | `def test_path_rejects_long(self)` |
+| `test_path_rejects_unsafe` | method | `mcp/test_minios_mcp.py:216` | `def test_path_rejects_unsafe(self)` |
+| `test_ping` | method | `mcp/test_minios_mcp.py:166` | `def test_ping(self)` |
+| `test_reference_kind_carries_nothing` | method | `mcp/test_minios_mcp.py:556` | `def test_reference_kind_carries_nothing(self)` |
+| `test_send_empty_line_rejected` | method | `mcp/test_minios_mcp.py:189` | `def test_send_empty_line_rejected(self)` |
+| `test_send_not_booted` | method | `mcp/test_minios_mcp.py:183` | `def test_send_not_booted(self)` |
+| `test_split_for_editor_chunks` | method | `mcp/test_minios_mcp.py:614` | `def test_split_for_editor_chunks(self)` |
+| `test_split_rejects_long_line` | method | `mcp/test_minios_mcp.py:621` | `def test_split_rejects_long_line(self)` |
+| `test_split_rejects_non_ascii` | method | `mcp/test_minios_mcp.py:625` | `def test_split_rejects_non_ascii(self)` |
+| `test_state_roundtrip` | method | `mcp/test_minios_mcp.py:634` | `def test_state_roundtrip(self)` |
+| `test_t01_boot` | method | `mcp/test_minios_mcp.py:355` | `def test_t01_boot(self)` |
+| `test_t02_expect` | method | `mcp/test_minios_mcp.py:365` | `def test_t02_expect(self)` |
+| `test_t03_write_and_cat` | method | `mcp/test_minios_mcp.py:372` | `def test_t03_write_and_cat(self)` |
+| `test_t04_toolchain_elf` | method | `mcp/test_minios_mcp.py:382` | `def test_t04_toolchain_elf(self)` |
+| `test_t05_toolchain_cvm` | method | `mcp/test_minios_mcp.py:394` | `def test_t05_toolchain_cvm(self)` |
+| `test_t06_selfhosted_compiler` | method | `mcp/test_minios_mcp.py:404` | `def test_t06_selfhosted_compiler(self)` |
+| `test_t07_bin_command_path` | method | `mcp/test_minios_mcp.py:411` | `def test_t07_bin_command_path(self)` |
+| `test_t08_python_script` | method | `mcp/test_minios_mcp.py:419` | `def test_t08_python_script(self)` |
+| `test_t09_py_eval` | method | `mcp/test_minios_mcp.py:426` | `def test_t09_py_eval(self)` |
+| `test_t10_minios_test` | method | `mcp/test_minios_mcp.py:431` | `def test_t10_minios_test(self)` |
+| `test_t11_poweroff_and_reboot` | method | `mcp/test_minios_mcp.py:452` | `def test_t11_poweroff_and_reboot(self)` |
+| `test_test_not_booted` | method | `mcp/test_minios_mcp.py:195` | `def test_test_not_booted(self)` |
+| `test_timeout_clamped` | method | `mcp/test_minios_mcp.py:230` | `def test_timeout_clamped(self)` |
+| `test_tools_list` | method | `mcp/test_minios_mcp.py:158` | `def test_tools_list(self)` |
+| `test_unknown_key_rejected` | method | `mcp/test_minios_mcp.py:506` | `def test_unknown_key_rejected(self)` |
+| `test_unknown_method` | method | `mcp/test_minios_mcp.py:170` | `def test_unknown_method(self)` |
+| `test_unknown_tool` | method | `mcp/test_minios_mcp.py:178` | `def test_unknown_tool(self)` |
+| `test_validate_accepts_valid` | method | `mcp/test_minios_mcp.py:502` | `def test_validate_accepts_valid(self)` |
+| `test_validate_rejects_bad_dst` | method | `mcp/test_minios_mcp.py:514` | `def test_validate_rejects_bad_dst(self)` |
+| `test_validate_rejects_control_chars` | method | `mcp/test_minios_mcp.py:531` | `def test_validate_rejects_control_chars(self)` |
+| `test_validate_rejects_empty_files` | method | `mcp/test_minios_mcp.py:536` | `def test_validate_rejects_empty_files(self)` |
+| `test_validate_rejects_long_build_line` | method | `mcp/test_minios_mcp.py:523` | `def test_validate_rejects_long_build_line(self)` |
+| `test_validate_rejects_missing_name` | method | `mcp/test_minios_mcp.py:519` | `def test_validate_rejects_missing_name(self)` |
+| `test_wait_for_any_earliest` | method | `mcp/test_minios_mcp.py:284` | `def test_wait_for_any_earliest(self)` |
+| `test_write_rejects_line_too_long` | method | `mcp/test_minios_mcp.py:234` | `def test_write_rejects_line_too_long(self)` |
+| `test_write_rejects_too_many_lines` | method | `mcp/test_minios_mcp.py:243` | `def test_write_rejects_too_many_lines(self)` |
+| `tool` | method | `mcp/test_minios_mcp.py:110` | `def tool(self, name, params)` |
+| `write` | method | `mcp/test_minios_mcp.py:659` | `def write(self, path, content)` |
+| `LNX_AF_INET` | macro | `net/net.c:1117` | `#define LNX_AF_INET` |
+| `LNX_AF_UNIX` | macro | `net/net.c:1116` | `#define LNX_AF_UNIX` |
+| `LNX_EAFNOSUPPORT` | macro | `net/net.c:1172` | `#define LNX_EAFNOSUPPORT` |
+| `LNX_EAGAIN` | macro | `net/net.c:1163` | `#define LNX_EAGAIN` |
+| `LNX_EALREADY` | macro | `net/net.c:1177` | `#define LNX_EALREADY` |
+| `LNX_EBADF` | macro | `net/net.c:1161` | `#define LNX_EBADF` |
+| `LNX_ECONNREFUSED` | macro | `net/net.c:1176` | `#define LNX_ECONNREFUSED` |
+| `LNX_EDESTADDRREQ` | macro | `net/net.c:1167` | `#define LNX_EDESTADDRREQ` |
+| `LNX_EFAULT` | macro | `net/net.c:1164` | `#define LNX_EFAULT` |
+| `LNX_EINPROGRESS` | macro | `net/net.c:1178` | `#define LNX_EINPROGRESS` |
+| `LNX_EINVAL` | macro | `net/net.c:1165` | `#define LNX_EINVAL` |
+| `LNX_EISCONN` | macro | `net/net.c:1173` | `#define LNX_EISCONN` |
+| `LNX_EMFILE` | macro | `net/net.c:1162` | `#define LNX_EMFILE` |
+| `LNX_EMSGSIZE` | macro | `net/net.c:1168` | `#define LNX_EMSGSIZE` |
+| `LNX_ENOPROTOOPT` | macro | `net/net.c:1169` | `#define LNX_ENOPROTOOPT` |
+| `LNX_ENOTCONN` | macro | `net/net.c:1174` | `#define LNX_ENOTCONN` |
+| `LNX_ENOTTY` | macro | `net/net.c:1905` | `#define LNX_ENOTTY` |
+| `LNX_EOPNOTSUPP` | macro | `net/net.c:1171` | `#define LNX_EOPNOTSUPP` |
+| `LNX_EPIPE` | macro | `net/net.c:1166` | `#define LNX_EPIPE` |
+| `LNX_EPROTONOSUPPORT` | macro | `net/net.c:1170` | `#define LNX_EPROTONOSUPPORT` |
+| `LNX_ETIMEDOUT` | macro | `net/net.c:1175` | `#define LNX_ETIMEDOUT` |
+| `LNX_FD_CLOEXEC` | macro | `net/net.c:1151` | `#define LNX_FD_CLOEXEC` |
+| `LNX_FIOCLEX` | macro | `net/net.c:1904` | `#define LNX_FIOCLEX` |
+| `LNX_FIONBIO` | macro | `net/net.c:1902` | `#define LNX_FIONBIO` |
+| `LNX_FIONCLEX` | macro | `net/net.c:1903` | `#define LNX_FIONCLEX` |
+| `LNX_FIONREAD` | macro | `net/net.c:1901` | `#define LNX_FIONREAD` |
+| `LNX_F_GETFD` | macro | `net/net.c:1152` | `#define LNX_F_GETFD` |
+| `LNX_F_GETFL` | macro | `net/net.c:1154` | `#define LNX_F_GETFL` |
+| `LNX_F_SETFD` | macro | `net/net.c:1153` | `#define LNX_F_SETFD` |
+| `LNX_F_SETFL` | macro | `net/net.c:1155` | `#define LNX_F_SETFL` |
+| `LNX_IPPROTO_IP` | macro | `net/net.c:1139` | `#define LNX_IPPROTO_IP` |
+| `LNX_IPPROTO_TCP` | macro | `net/net.c:1123` | `#define LNX_IPPROTO_TCP` |
+| `LNX_IPPROTO_UDP` | macro | `net/net.c:1124` | `#define LNX_IPPROTO_UDP` |
+| `LNX_IP_MTU_DISCOVER` | macro | `net/net.c:1142` | `#define LNX_IP_MTU_DISCOVER` |
+| `LNX_IP_RECVERR` | macro | `net/net.c:1143` | `#define LNX_IP_RECVERR` |
+| `LNX_IP_TOS` | macro | `net/net.c:1140` | `#define LNX_IP_TOS` |
+| `LNX_IP_TTL` | macro | `net/net.c:1141` | `#define LNX_IP_TTL` |
+| `LNX_MSG_DONTWAIT` | macro | `net/net.c:1127` | `#define LNX_MSG_DONTWAIT` |
+| `LNX_MSG_NOSIGNAL` | macro | `net/net.c:1128` | `#define LNX_MSG_NOSIGNAL` |
+| `LNX_MSG_PEEK` | macro | `net/net.c:1125` | `#define LNX_MSG_PEEK` |
+| `LNX_MSG_TRUNC` | macro | `net/net.c:1126` | `#define LNX_MSG_TRUNC` |
+| `LNX_O_NONBLOCK` | macro | `net/net.c:1150` | `#define LNX_O_NONBLOCK` |
+| `LNX_O_RDWR` | macro | `net/net.c:1149` | `#define LNX_O_RDWR` |
+| `LNX_POLLERR` | macro | `net/net.c:1158` | `#define LNX_POLLERR` |
+| `LNX_POLLHUP` | macro | `net/net.c:1159` | `#define LNX_POLLHUP` |
+| `LNX_POLLIN` | macro | `net/net.c:1156` | `#define LNX_POLLIN` |
+| `LNX_POLLNVAL` | macro | `net/net.c:1160` | `#define LNX_POLLNVAL` |
+| `LNX_POLLOUT` | macro | `net/net.c:1157` | `#define LNX_POLLOUT` |
+| `LNX_SOCK_CLOEXEC` | macro | `net/net.c:1122` | `#define LNX_SOCK_CLOEXEC` |
+| `LNX_SOCK_DGRAM` | macro | `net/net.c:1119` | `#define LNX_SOCK_DGRAM` |
+| `LNX_SOCK_NONBLOCK` | macro | `net/net.c:1121` | `#define LNX_SOCK_NONBLOCK` |
+| `LNX_SOCK_STREAM` | macro | `net/net.c:1118` | `#define LNX_SOCK_STREAM` |
+| `LNX_SOCK_TYPE_MASK` | macro | `net/net.c:1120` | `#define LNX_SOCK_TYPE_MASK` |
+| `LNX_SOL_SOCKET` | macro | `net/net.c:1129` | `#define LNX_SOL_SOCKET` |
+| `LNX_SO_ERROR` | macro | `net/net.c:1132` | `#define LNX_SO_ERROR` |
+| `LNX_SO_KEEPALIVE` | macro | `net/net.c:1135` | `#define LNX_SO_KEEPALIVE` |
+| `LNX_SO_LINGER` | macro | `net/net.c:1136` | `#define LNX_SO_LINGER` |
+| `LNX_SO_RCVBUF` | macro | `net/net.c:1134` | `#define LNX_SO_RCVBUF` |
+| `LNX_SO_RCVTIMEO` | macro | `net/net.c:1137` | `#define LNX_SO_RCVTIMEO` |
+| `LNX_SO_REUSEADDR` | macro | `net/net.c:1130` | `#define LNX_SO_REUSEADDR` |
+| `LNX_SO_SNDBUF` | macro | `net/net.c:1133` | `#define LNX_SO_SNDBUF` |
+| `LNX_SO_SNDTIMEO` | macro | `net/net.c:1138` | `#define LNX_SO_SNDTIMEO` |
+| `LNX_SO_TYPE` | macro | `net/net.c:1131` | `#define LNX_SO_TYPE` |
+| `LNX_TCP_KEEPCNT` | macro | `net/net.c:1148` | `#define LNX_TCP_KEEPCNT` |
+| `LNX_TCP_KEEPIDLE` | macro | `net/net.c:1146` | `#define LNX_TCP_KEEPIDLE` |
+| `LNX_TCP_KEEPINTVL` | macro | `net/net.c:1147` | `#define LNX_TCP_KEEPINTVL` |
+| `LNX_TCP_NODELAY` | macro | `net/net.c:1145` | `#define LNX_TCP_NODELAY` |
+| `NET_IP_DEFAULT_TTL` | macro | `net/net.c:1144` | `#define NET_IP_DEFAULT_TTL` |
+| `NET_RECV_FLAGS_OK` | macro | `net/net.c:1181` | `#define NET_RECV_FLAGS_OK` |
+| `NET_SEND_FLAGS_OK` | macro | `net/net.c:1179` | `#define NET_SEND_FLAGS_OK` |
+| `NET_TCP_CLOSED` | macro | `net/net.c:434` | `#define NET_TCP_CLOSED` |
+| `NET_TCP_DEAD` | macro | `net/net.c:438` | `#define NET_TCP_DEAD` |
+| `NET_TCP_ESTABLISHED` | macro | `net/net.c:436` | `#define NET_TCP_ESTABLISHED` |
+| `NET_TCP_FIN_SENT` | macro | `net/net.c:437` | `#define NET_TCP_FIN_SENT` |
+| `NET_TCP_LISTEN` | macro | `net/net.c:439` | `#define NET_TCP_LISTEN` |
+| `NET_TCP_SYN_RCVD` | macro | `net/net.c:440` | `#define NET_TCP_SYN_RCVD` |
+| `NET_TCP_SYN_SENT` | macro | `net/net.c:435` | `#define NET_TCP_SYN_SENT` |
+| `NET_UNIX_FLAGS_OK` | macro | `net/net.c:1180` | `#define NET_UNIX_FLAGS_OK` |
+| `net_accept_nb` | function | `net/net.c:1030` | `int net_accept_nb(int fd)` |
+| `net_arp_entry` | struct | `net/net.c:118` | `` |
+| `net_arp_lookup` | function | `net/net.c:141` | `static int net_arp_lookup(const unsigned char *ip, unsigned char *mac_out)` |
+| `net_arp_request` | function | `net/net.c:152` | `static void net_arp_request(const unsigned char *ip)` |
+| `net_arp_resolve` | function | `net/net.c:176` | `static int net_arp_resolve(const unsigned char *ip, unsigned char *mac_out)` |
+| `net_arp_store` | function | `net/net.c:126` | `static void net_arp_store(const unsigned char *ip, const unsigned char *mac)` |
+| `net_checksum` | function | `net/net.c:101` | `unsigned short net_checksum(const void *data, unsigned len)` |
+| `net_close` | function | `net/net.c:1004` | `void net_close(int fd)` |
+| `net_cmd_dns` | function | `net/net.c:2357` | `void net_cmd_dns(const char *host)` |
+| `net_cmd_ping` | function | `net/net.c:2346` | `void net_cmd_ping(const char *ip_text)` |
+| `net_cmd_status` | function | `net/net.c:2314` | `void net_cmd_status(void)` |
+| `net_connect` | function | `net/net.c:980` | `int net_connect(const char *host, unsigned short port)` |
+| `net_counters` | function | `net/net.c:71` | `void net_counters(unsigned int *tx_frames, unsigned int *rx_frames)` |
+| `net_dns_parse` | function | `net/net.c:262` | `static void net_dns_parse(const unsigned char *data, unsigned len)` |
+| `net_dns_resolve` | function | `net/net.c:300` | `static int net_dns_resolve(const char *host, unsigned char ip_out[4])` |
+| `net_dns_state` | struct | `net/net.c:253` | `` |
+| `net_driver` | struct | `net/net.c:34` | `` |
+| `net_drv_poll` | function | `net/net.c:63` | `static void net_drv_poll(void)` |
+| `net_drv_present` | function | `net/net.c:67` | `static int net_drv_present(void)` |
+| `net_drv_send` | function | `net/net.c:59` | `static int net_drv_send(const unsigned char *frame, unsigned len)` |
+| `net_fd_cookie` | function | `net/net.c:2206` | `unsigned long long net_fd_cookie(long fd)` |
+| `net_fd_revents` | function | `net/net.c:2220` | `int net_fd_revents(long fd)` |
+| `net_fd_udp` | function | `net/net.c:1188` | `static int net_fd_udp(long fd)` |
+| `net_fd_unix` | function | `net/net.c:517` | `static int net_fd_unix(long fd);` |
+| `net_gather_msg` | function | `net/net.c:1594` | `static long net_gather_msg(long msg, unsigned char *kbuf, long cap)` |
+| `net_get16` | function | `net/net.c:92` | `static unsigned short net_get16(const unsigned char *p)` |
+| `net_get32` | function | `net/net.c:96` | `static unsigned int net_get32(const unsigned char *p)` |
+| `net_get_addrs` | function | `net/net.c:2340` | `void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4])` |
+| `net_icmp_rx` | function | `net/net.c:382` | `static void net_icmp_rx(const unsigned char *ip, unsigned len)` |
+| `net_init` | function | `net/net.c:2378` | `void net_init(void)` |
+| `net_ip_send` | function | `net/net.c:203` | `static int net_ip_send(const unsigned char *dip, unsigned char proto,                        cons...` |
+| `net_link_forget` | function | `net/net.c:173` | `void net_link_forget(void)` |
+| `net_link_mac` | function | `net/net.c:169` | `const unsigned char *net_link_mac(void)` |
+| `net_link_poll` | function | `net/net.c:171` | `void net_link_poll(void)` |
+| `net_link_send` | function | `net/net.c:170` | `int net_link_send(const unsigned char *frame, unsigned len)` |
+| `net_link_up` | function | `net/net.c:172` | `int net_link_up(void)` |
+| `net_listen` | function | `net/net.c:1015` | `int net_listen(unsigned short port)` |
+| `net_load_sockaddr` | function | `net/net.c:1278` | `static long net_load_sockaddr(long addr, long len, unsigned char ip[4], unsigned short *port)` |
+| `net_next_cookie` | function | `net/net.c:527` | `static unsigned long long net_next_cookie(void)` |
+| `net_open` | function | `net/net.c:974` | `int net_open(void)` |
+| `net_parse_ip` | function | `net/net.c:2289` | `static int net_parse_ip(const char *text, unsigned char ip[4])` |
+| `net_ping` | function | `net/net.c:411` | `static int net_ping(const unsigned char ip[4])` |
+| `net_put16` | function | `net/net.c:80` | `static void net_put16(unsigned char *p, unsigned short v)` |
+| `net_put32` | function | `net/net.c:85` | `static void net_put32(unsigned char *p, unsigned int v)` |
+| `net_put_sockaddr` | function | `net/net.c:1251` | `static void net_put_sockaddr(unsigned char *sa, const unsigned char ip[4], unsigned short port)` |
+| `net_recv` | function | `net/net.c:994` | `int net_recv(int fd, char *buf, int len)` |
+| `net_recv_timeout` | function | `net/net.c:999` | `int net_recv_timeout(int fd, char *buf, int len, unsigned long timeout_ms)` |
+| `net_register_symbols` | function | `net/net.c:2370` | `void net_register_symbols(void)` |
+| `net_rx_handle_frame` | function | `net/net.c:903` | `void net_rx_handle_frame(const unsigned char *frame, unsigned len)` |
+| `net_send` | function | `net/net.c:989` | `int net_send(int fd, const char *buf, int len)` |
+| `net_send_bytes` | function | `net/net.c:1460` | `static long net_send_bytes(long fd, const unsigned char *buf, long len,                          ...` |
+| `net_sock_alloc` | function | `net/net.c:531` | `static struct net_tcp_sock *net_sock_alloc(void)` |
+| `net_sock_index` | function | `net/net.c:547` | `static int net_sock_index(const struct net_tcp_sock *s)` |
+| `net_sock_state` | function | `net/net.c:1064` | `int net_sock_state(int fd)` |
+| `net_socket_recv_core` | function | `net/net.c:1507` | `static long net_socket_recv_core(long fd, long buf, long len, long flags,                        ...` |
+| `net_socket_revents` | function | `net/net.c:1946` | `static unsigned short net_socket_revents(long fd)` |
+| `net_store_sockaddr` | function | `net/net.c:1261` | `static long net_store_sockaddr(long addr, long lenp, const unsigned char ip[4],                  ...` |
+| `net_sys_accept` | function | `net/net.c:1423` | `long net_sys_accept(long fd, long sockaddr, long addrlen)` |
+| `net_sys_accept4` | function | `net/net.c:1441` | `long net_sys_accept4(long fd, long sockaddr, long addrlen, long flags)` |
+| `net_sys_bind` | function | `net/net.c:1390` | `long net_sys_bind(long fd, long sockaddr, long addrlen)` |
+| `net_sys_close` | function | `net/net.c:1755` | `long net_sys_close(long fd)` |
+| `net_sys_connect` | function | `net/net.c:1342` | `long net_sys_connect(long fd, long sockaddr, long addrlen)` |
+| `net_sys_dns` | function | `net/net.c:2278` | `long net_sys_dns(long host)` |
+| `net_sys_fcntl` | function | `net/net.c:1880` | `long net_sys_fcntl(long fd, long cmd, long arg)` |
+| `net_sys_getpeername` | function | `net/net.c:1862` | `long net_sys_getpeername(long fd, long addr, long lenp)` |
+| `net_sys_getsockname` | function | `net/net.c:1853` | `long net_sys_getsockname(long fd, long addr, long lenp)` |
+| `net_sys_getsockopt` | function | `net/net.c:1806` | `long net_sys_getsockopt(long fd, long level, long name, long val, long lenp)` |
+| `net_sys_ioctl` | function | `net/net.c:1912` | `long net_sys_ioctl(long fd, long req, long arg)` |
+| `net_sys_is_socket` | function | `net/net.c:1194` | `int net_sys_is_socket(long fd)` |
+| `net_sys_is_unix` | function | `net/net.c:1979` | `int net_sys_is_unix(long fd)` |
+| `net_sys_listen` | function | `net/net.c:1412` | `long net_sys_listen(long fd, long backlog)` |
+| `net_sys_poll` | function | `net/net.c:2233` | `long net_sys_poll(long fds, long nfds, long timeout_ms)` |
+| `net_sys_recvfrom` | function | `net/net.c:1570` | `long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen)` |
+| `net_sys_sendmmsg` | function | `net/net.c:1729` | `long net_sys_sendmmsg(long fd, long vec, long vlen, long flags)` |
+| `net_sys_sendmsg` | function | `net/net.c:1614` | `long net_sys_sendmsg(long fd, long msg, long flags)` |
+| `net_sys_sendto` | function | `net/net.c:1488` | `long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen)` |
+| `net_sys_setsockopt` | function | `net/net.c:1771` | `long net_sys_setsockopt(long fd, long level, long name, long val, long len)` |
+| `net_sys_shutdown` | function | `net/net.c:1745` | `long net_sys_shutdown(long fd, long how)` |
+| `net_sys_socket` | function | `net/net.c:1315` | `long net_sys_socket(long a1, long a2, long a3)` |
+| `net_sys_unix_fcntl` | function | `net/net.c:2170` | `long net_sys_unix_fcntl(long fd, long cmd, long arg)` |
+| `net_sys_unix_ioctl` | function | `net/net.c:2184` | `long net_sys_unix_ioctl(long fd, long req, long arg)` |
+| `net_sys_unix_recv` | function | `net/net.c:2088` | `long net_sys_unix_recv(long fd, long buf, long len, long flags)` |
+| `net_sys_unix_revents` | function | `net/net.c:2136` | `int net_sys_unix_revents(long fd)` |
+| `net_sys_unix_send` | function | `net/net.c:2097` | `long net_sys_unix_send(long fd, long buf, long len, long flags)` |
+| `net_sys_unix_socketpair` | function | `net/net.c:1994` | `long net_sys_unix_socketpair(long family, long type, long protocol, long sv)` |
+| `net_tcp_checksum` | function | `net/net.c:556` | `static unsigned short net_tcp_checksum(const unsigned char *src, const unsigned char *dst,       ...` |
+| `net_tcp_close` | function | `net/net.c:883` | `static void net_tcp_close(struct net_tcp_sock *s)` |
+| `net_tcp_connect_into` | function | `net/net.c:794` | `static int net_tcp_connect_into(struct net_tcp_sock *s, const unsigned char ip[4],               ...` |
+| `net_tcp_consumed` | function | `net/net.c:630` | `static void net_tcp_consumed(struct net_tcp_sock *s, unsigned n)` |
+| `net_tcp_passive_open` | function | `net/net.c:770` | `static int net_tcp_passive_open(struct net_tcp_sock *ls,         const unsigned char peer[4], uns...` |
+| `net_tcp_recv` | function | `net/net.c:847` | `static int net_tcp_recv(struct net_tcp_sock *s, char *buf, int len)` |
+| `net_tcp_rx` | function | `net/net.c:637` | `static void net_tcp_rx(const unsigned char *ip, unsigned len)` |
+| `net_tcp_send` | function | `net/net.c:821` | `static int net_tcp_send(struct net_tcp_sock *s, const char *buf, int len)` |
+| `net_tcp_sock` | struct | `net/net.c:442` | `` |
+| `net_tcp_window` | function | `net/net.c:589` | `static unsigned net_tcp_window(const struct net_tcp_sock *s)` |
+| `net_tcp_xmit` | function | `net/net.c:593` | `static int net_tcp_xmit(struct net_tcp_sock *s, unsigned flags,                         const uns...` |
+| `net_udp_alloc` | function | `net/net.c:1198` | `static struct net_udp_sock *net_udp_alloc(void)` |
+| `net_udp_checksum_ok` | function | `net/net.c:572` | `static int net_udp_checksum_ok(const unsigned char *src, const unsigned char *dst,               ...` |
+| `net_udp_deliver` | function | `net/net.c:1229` | `static int net_udp_deliver(const unsigned char sip[4], unsigned short sport,                     ...` |
+| `net_udp_dgram` | struct | `net/net.c:473` | `` |
+| `net_udp_ephemeral` | function | `net/net.c:1213` | `static unsigned short net_udp_ephemeral(void)` |
+| `net_udp_send` | function | `net/net.c:240` | `static int net_udp_send(const unsigned char *dip, unsigned short sport,                         u...` |
+| `net_udp_sock` | struct | `net/net.c:481` | `` |
+| `net_unix_close` | function | `net/net.c:2152` | `static long net_unix_close(long fd)` |
+| `net_unix_end` | function | `net/net.c:1990` | `static int net_unix_end(long fd)` |
+| `net_unix_of` | function | `net/net.c:1984` | `static struct net_unix_pair *net_unix_of(long fd)` |
+| `net_unix_pair` | struct | `net/net.c:499` | `` |
+| `net_unix_recv_core` | function | `net/net.c:2052` | `static long net_unix_recv_core(long fd, long buf, long len, long flags,                          ...` |
+| `net_unix_take` | function | `net/net.c:2042` | `static unsigned net_unix_take(pipe_ring_t *r, unsigned char *dst,                               u...` |
+| `polling` | function | `net/net.c:1047` | `* without polling (the peer's ACK arrives through the driver poll). */ int net_accept(int fd, uns...` |
+| `rtl_describe` | function | `net/net.c:46` | `static void rtl_describe(void)` |
+| `rtl_start` | function | `net/net.c:45` | `static int rtl_start(void)` |
+| `vnet_describe` | function | `net/net.c:47` | `static void vnet_describe(void)` |
+| `ANSWER_MS` | macro | `net/net_config.c:15` | `#define ANSWER_MS` |
+| `CABLE_MS` | macro | `net/net_config.c:20` | `#define CABLE_MS` |
+| `ETH_LEN` | macro | `net/net_config.c:23` | `#define ETH_LEN` |
+| `FRAME_LEN` | macro | `net/net_config.c:27` | `#define FRAME_LEN` |
+| `IP_LEN` | macro | `net/net_config.c:24` | `#define IP_LEN` |
+| `IP_TTL` | macro | `net/net_config.c:26` | `#define IP_TTL` |
+| `RENEW_MAX_S` | macro | `net/net_config.c:21` | `#define RENEW_MAX_S` |
+| `RESOLV_MAX` | macro | `net/net_config.c:31` | `#define RESOLV_MAX` |
+| `RESOLV_PATH` | macro | `net/net_config.c:29` | `#define RESOLV_PATH` |
+| `RESOLV_TMP` | macro | `net/net_config.c:30` | `#define RESOLV_TMP` |
+| `RETRY_MS` | macro | `net/net_config.c:18` | `#define RETRY_MS` |
+| `TRIES_BOOT` | macro | `net/net_config.c:16` | `#define TRIES_BOOT` |
+| `TRIES_LATER` | macro | `net/net_config.c:17` | `#define TRIES_LATER` |
+| `UDP_LEN` | macro | `net/net_config.c:25` | `#define UDP_LEN` |
+| `acquire` | function | `net/net_config.c:147` | `static int acquire(int tries)` |
+| `adopt` | function | `net/net_config.c:136` | `static void adopt(void)` |
+| `exchange` | function | `net/net_config.c:121` | `static int exchange(int type, int reply_type, const unsigned char *want, const unsigned char *ser...` |
+| `is_zero` | function | `net/net_config.c:45` | `static int is_zero(const unsigned char ip[4])` |
+| `net_config_dns` | function | `net/net_config.c:49` | `const unsigned char *net_config_dns(void)` |
+| `net_config_prefer_dns` | function | `net/net_config.c:68` | `void net_config_prefer_dns(const unsigned char ip[4])` |
+| `net_config_renew` | function | `net/net_config.c:191` | `int net_config_renew(void)` |
+| `net_config_rx` | function | `net/net_config.c:77` | `void net_config_rx(const unsigned char *data, unsigned len)` |
+| `net_config_update` | function | `net/net_config.c:179` | `void net_config_update(int boot)` |
+| `net_config_waiting` | function | `net/net_config.c:73` | `int net_config_waiting(void)` |
+| `publish_dns` | function | `net/net_config.c:55` | `static void publish_dns(void)` |
+| `report` | function | `net/net_config.c:168` | `static void report(void)` |
+| `send_request` | function | `net/net_config.c:87` | `static int send_request(int type, const unsigned char *want, const unsigned char *server)` |
+| `RTL_MIN_FRAME` | macro | `net/rtl8139.c:99` | `#define RTL_MIN_FRAME` |
+| `RTL_REG_9346CR` | macro | `net/rtl8139.c:52` | `#define RTL_REG_9346CR` |
+| `RTL_REG_CAPR` | macro | `net/rtl8139.c:50` | `#define RTL_REG_CAPR` |
+| `RTL_REG_CBR` | macro | `net/rtl8139.c:51` | `#define RTL_REG_CBR` |
+| `RTL_REG_CONFIG1` | macro | `net/rtl8139.c:53` | `#define RTL_REG_CONFIG1` |
+| `RTL_REG_CR` | macro | `net/rtl8139.c:46` | `#define RTL_REG_CR` |
+| `RTL_REG_RBSTART` | macro | `net/rtl8139.c:49` | `#define RTL_REG_RBSTART` |
+| `RTL_REG_TSAD0` | macro | `net/rtl8139.c:48` | `#define RTL_REG_TSAD0` |
+| `RTL_REG_TSD0` | macro | `net/rtl8139.c:47` | `#define RTL_REG_TSD0` |
+| `RTL_TX_YIELD_EVERY` | macro | `net/rtl8139.c:166` | `#define RTL_TX_YIELD_EVERY` |
+| `deleted` | function | `net/rtl8139.c:79` | `* been deleted (a second base/per-ms pair beside ktime's is a second  * clock, and drivers must n...` |
+| `inl_port` | function | `net/rtl8139.c:33` | `static unsigned int inl_port(unsigned short port)` |
+| `outl_port` | function | `net/rtl8139.c:29` | `static void outl_port(unsigned short port, unsigned int val)` |
+| `rtl_counters` | function | `net/rtl8139.c:214` | `void rtl_counters(unsigned int *tx_frames, unsigned int *rx_frames)` |
+| `rtl_find` | function | `net/rtl8139.c:58` | `static unsigned short rtl_find(void)` |
+| `rtl_get_mac` | function | `net/rtl8139.c:205` | `void rtl_get_mac(unsigned char out[NET_ETH_ALEN])` |
+| `rtl_init` | function | `net/rtl8139.c:120` | `void rtl_init(void)` |
+| `rtl_iobase` | function | `net/rtl8139.c:210` | `unsigned short rtl_iobase(void)` |
+| `rtl_poll` | function | `net/rtl8139.c:238` | `void rtl_poll(void)` |
+| `rtl_present` | function | `net/rtl8139.c:107` | `int rtl_present(void)` |
+| `rtl_reg16` | function | `net/rtl8139.c:41` | `static unsigned short rtl_reg16(unsigned short off)` |
+| `rtl_reg16_w` | function | `net/rtl8139.c:42` | `static void rtl_reg16_w(unsigned short off, unsigned short v)` |
+| `rtl_reg32` | function | `net/rtl8139.c:43` | `static unsigned int rtl_reg32(unsigned short off)` |
+| `rtl_reg32_w` | function | `net/rtl8139.c:44` | `static void rtl_reg32_w(unsigned short off, unsigned int v)` |
+| `rtl_reg8` | function | `net/rtl8139.c:39` | `static unsigned char rtl_reg8(unsigned short off)` |
+| `rtl_reg8_w` | function | `net/rtl8139.c:40` | `static void rtl_reg8_w(unsigned short off, unsigned char v)` |
+| `rtl_reset` | function | `net/rtl8139.c:111` | `static void rtl_reset(void)` |
+| `rtl_send` | function | `net/rtl8139.c:177` | `int rtl_send(const unsigned char *frame, unsigned len)` |
+| `rtl_tx_wait` | function | `net/rtl8139.c:168` | `static int rtl_tx_wait(unsigned slot, unsigned long deadline)` |
+| `PORT_IO_DEFINED` | macro | `net/tls.c:809` | `#define PORT_IO_DEFINED` |
+| `build_client_hello` | function | `net/tls.c:190` | `static int build_client_hello(struct tls_session *s, unsigned char *out)` |
+| `client_finish_flight` | function | `net/tls.c:244` | `static int client_finish_flight(struct tls_session *s)` |
+| `cmos_read` | function | `net/tls.c:821` | `static inline unsigned char cmos_read(unsigned char reg)` |
+| `exchange` | function | `net/tls.c:173` | `* key exchange (ClientHello, ClientKeyExchange) go out in plaintext  * records, as TLS 1.2 requir...` |
+| `inb` | function | `net/tls.c:813` | `static inline unsigned char inb(unsigned short port)` |
+| `number` | function | `net/tls.c:64` | `* The nonce_explicit is the sequence number (RFC 5288 allows it and * OpenSSL uses it);` |
+| `outb` | function | `net/tls.c:810` | `static inline void outb(unsigned short port, unsigned char v)` |
+| `parse_certificate` | function | `net/tls.c:370` | `static int parse_certificate(struct tls_session *s,                              const unsigned c...` |
+| `parse_server_hello` | function | `net/tls.c:340` | `static int parse_server_hello(struct tls_session *s,                               const unsigned...` |
+| `parse_server_key_exchange` | function | `net/tls.c:401` | `static int parse_server_key_exchange(struct tls_session *s,                                      ...` |
+| `tls_aad` | function | `net/tls.c:52` | `static void tls_aad(unsigned char aad[13], int type, unsigned long long seq,                     ...` |
+| `tls_fail` | function | `net/tls.c:25` | `static void tls_fail(struct tls_session *s, const char *stage, const char *reason)` |
+| `tls_fd_of` | function | `net/tls.c:33` | `static int tls_fd_of(const struct tls_session *s)` |
+| `tls_free_fd` | function | `net/tls.c:40` | `void tls_free_fd(int fd)` |
+| `tls_handshake` | function | `net/tls.c:466` | `int tls_handshake(int fd, const char *host)` |
+| `tls_now_days` | function | `net/tls.c:826` | `long tls_now_days(void)` |
+| `tls_random` | function | `net/tls.c:795` | `void tls_random(unsigned char *out, unsigned len)` |
+| `tls_rdtsc` | function | `net/tls.c:789` | `static inline unsigned long long tls_rdtsc(void)` |
+| `tls_read_record` | function | `net/tls.c:114` | `static int tls_read_record(struct tls_session *s, int fd, int deadline_ms)` |
+| `tls_recv` | function | `net/tls.c:696` | `int tls_recv(int fd, char *buf, int len)` |
+| `tls_send` | function | `net/tls.c:687` | `int tls_send(int fd, const char *buf, int len)` |
+| `tls_send_raw_record` | function | `net/tls.c:95` | `static int tls_send_raw_record(struct tls_session *s, int type,                                co...` |
+| `tls_send_record` | function | `net/tls.c:66` | `static int tls_send_record(struct tls_session *s, int type,                            const unsi...` |
+| `tls_sys_handshake` | function | `net/tls.c:772` | `long tls_sys_handshake(long fd, long host)` |
+| `tls_sys_recv` | function | `net/tls.c:782` | `long tls_sys_recv(long fd, long buf, long len)` |
+| `tls_sys_send` | function | `net/tls.c:777` | `long tls_sys_send(long fd, long buf, long len)` |
+| `TLS_BN_WORDS` | macro | `net/tls_crypto.c:535` | `#define TLS_BN_WORDS` |
+| `aes128_encrypt_block` | function | `net/tls_crypto.c:263` | `void aes128_encrypt_block(const unsigned char key[16],                           const unsigned c...` |
+| `aes128_gcm_open` | function | `net/tls_crypto.c:487` | `int aes128_gcm_open(const unsigned char key[16],                     const unsigned char salt[4],...` |
+| `aes128_gcm_open_core` | function | `net/tls_crypto.c:516` | `int aes128_gcm_open_core(const unsigned char key[16],                          const unsigned cha...` |
+| `aes128_gcm_seal` | function | `net/tls_crypto.c:475` | `int aes128_gcm_seal(const unsigned char key[16],                     const unsigned char salt[4],...` |
+| `aes128_gcm_seal_core` | function | `net/tls_crypto.c:505` | `int aes128_gcm_seal_core(const unsigned char key[16],                          const unsigned cha...` |
+| `aes_key_expand` | function | `net/tls_crypto.c:235` | `static void aes_key_expand(const unsigned char key[16], unsigned rk[44])` |
+| `aes_mixcol` | function | `net/tls_crypto.c:253` | `static void aes_mixcol(unsigned a0, unsigned a1, unsigned a2, unsigned a3,                       ...` |
+| `aes_xtime` | function | `net/tls_crypto.c:230` | `static unsigned aes_xtime(unsigned x)` |
+| `bn_add` | function | `net/tls_crypto.c:559` | `static unsigned bn_add(const unsigned *a, const unsigned *b, unsigned *r, int nw)` |
+| `bn_cmp` | function | `net/tls_crypto.c:549` | `static int bn_cmp(const unsigned *a, const unsigned *b, int nw)` |
+| `bn_dbl_mod` | function | `net/tls_crypto.c:584` | `static void bn_dbl_mod(const unsigned *a, const unsigned *n, const unsigned *v,                  ...` |
+| `bn_from_be` | function | `net/tls_crypto.c:663` | `static void bn_from_be(const unsigned char *bytes, unsigned len,                        unsigned ...` |
+| `bn_is_zero` | function | `net/tls_crypto.c:542` | `static int bn_is_zero(const unsigned *a, int nw)` |
+| `bn_mont_mul` | function | `net/tls_crypto.c:596` | `static void bn_mont_mul(const unsigned *a, const unsigned *b, const unsigned *n,                 ...` |
+| `bn_mont_n0inv` | function | `net/tls_crypto.c:635` | `static unsigned bn_mont_n0inv(unsigned n0)` |
+| `bn_mont_r2` | function | `net/tls_crypto.c:643` | `static void bn_mont_r2(const unsigned *n, const unsigned *v, int nw,                        unsig...` |
+| `bn_sub` | function | `net/tls_crypto.c:571` | `static unsigned bn_sub(const unsigned *a, const unsigned *b, unsigned *r, int nw)` |
+| `bn_to_be` | function | `net/tls_crypto.c:671` | `static void bn_to_be(const unsigned *a, unsigned char *out, unsigned len)` |
+| `bn_zero` | function | `net/tls_crypto.c:537` | `static void bn_zero(unsigned *a, int nw)` |
 
 Next: [SYMBOLS_p18.md](SYMBOLS_p18.md)

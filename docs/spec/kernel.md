@@ -772,17 +772,33 @@ closes them while keeping the MiniOS window inside 200..343:
   `fstatfs` (138), `fchownat` (260), `utimensat` (280, MiniFS timestamps),
   `listxattr` (194, empty list), `faccessat2` (439), `copy_file_range`
   (326), `fadvise64` (221) and `mlock` (149) follow Linux returns.
-- **Network and polling.** `recvmsg` (47) scatters into iovecs with an
-  empty control list; `accept4` (288) carries NONBLOCK/CLOEXEC;
-  `ppoll` (271) takes a timespec and temporary signal mask; epoll
-  (`291`, `233`, `232`, `281`) is a heap instance behind a KFILE
-  descriptor with level, EPOLLET and EPOLLONESHOT semantics.
+  `statx` reports only fields actually filled (ramdisk files omit the
+  time bits and carry zero times); `utimensat` on a ramdisk description
+  answers `-EOPNOTSUPP` instead of a silent success, and a failed
+  `minifs_set_times` is `-EIO`; `copy_file_range` rejects overlapping
+  ranges inside one file with `-EINVAL`.
+- **Network and polling.** `recvmsg` (47) scatters into iovecs, reports
+  the datagram peer (including unconnected UDP), sets `MSG_TRUNC` when a
+  datagram was cut to the iovec capacity, and returns an empty control
+  list (no SCM_RIGHTS; `MSG_CTRUNC` is never needed because no ancillary
+  data exists); `accept4` (288) carries NONBLOCK/CLOEXEC; `ppoll` (271)
+  takes a timespec and temporary signal mask; epoll (`291`, `233`, `232`,
+  `281`) is a heap instance behind a KFILE descriptor with level,
+  EPOLLET (mask-difference edge state), EPOLLONESHOT and a per-instance
+  spinlock. Watched non-sockets pin their KFILE and sockets carry a
+  generation cookie, so a closed or reused fd is purged on the next
+  scan; nested epoll ADD is refused with `-EINVAL` (Linux `-ELOOP`) and
+  `EPOLLEXCLUSIVE` is accepted only on ADD as a documented no-op.
+  `epoll_poll_revents` maps the item's requested events instead of
+  always claiming `POLLIN`.
 - **Signals and processes.** `sigaltstack` (131) switches SA_ONSTACK
   frames to the alternate stack and reports SS_ONSTACK while inside it;
   `chdir` (80) is per address-space via the cwd view swapped on task
   switch; `getrusage` (98), `waitid` (247), `sysinfo` (99),
   `pidfd_open` (434), `pidfd_send_signal` (424) and `restart_syscall`
-  (219, -EINTR) answer from scheduler and heap accounting.
+  (219, -EINTR) answer from scheduler and heap accounting. Child CPU
+  time enters the parent's `RUSAGE_CHILDREN` at exit (threads add to the
+  group leader), so autoreaped threads are accounted too.
 - **Intentional ENOSYS.** `rseq` (334), `clone3` (435), `capget` (125)
   and `capset` (126) are explicit stubs (`-ENOSYS`); glibc falls back,
   and capabilities remain a non-goal (`users.md`).

@@ -1,5 +1,42 @@
-# API (page 3 of 25)
+# API (page 3 of 27)
 Previous: [API_p2.md](API_p2.md)
+
+## drivers/sb16.c
+Depends on: `headers/driver.h`, `headers/pcm2.h`, `headers/sb16.h`, `headers/sync.h`
+- `IRQ` (function) `drivers/sb16.c:22` `* QEMU audio backends never raise the completion IRQ (they only consume once * their engine buffer drains, which a...`
+- `sb16_kring_reset` (function) `drivers/sb16.c:118` `static void sb16_kring_reset(void)` -- Mixer stream id backing the legacy sb16_pcm_open/submit API (WQ_NONE when closed).
+- `sb16_slot` (function) `drivers/sb16.c:130` `static unsigned char *sb16_slot(unsigned i)`
+- `sb16_stream_open` (function) `drivers/sb16.c:138` `int sb16_stream_open(void)`
+- `sb16_stream_close` (function) `drivers/sb16.c:154` `void sb16_stream_close(int id)`
+- `sb16_stream_submit` (function) `drivers/sb16.c:162` `int sb16_stream_submit(int id, const unsigned char *pcm, unsigned len)`
+- `sb16_stream_volume` (function) `drivers/sb16.c:177` `void sb16_stream_volume(int id, unsigned char vol)`
+- `sb16_stream_count` (function) `drivers/sb16.c:183` `int sb16_stream_count(void)`
+- `sb16_mix_all` (function) `drivers/sb16.c:194` `static void sb16_mix_all(void)`
+- `sb16_pump` (function) `drivers/sb16.c:236` `void sb16_pump(void)`
+- `sb16_wait_write` (function) `drivers/sb16.c:278` `static int sb16_wait_write(void)` -- DSP write-ready: bit 7 of the status port clear means the DSP accepts a command or data byte.
+- `sb16_cmd` (function) `drivers/sb16.c:282` `static void sb16_cmd(unsigned char c)`
+- `sb16_read_data` (function) `drivers/sb16.c:287` `static int sb16_read_data(unsigned char *out)`
+- `sb16_reset_dsp` (function) `drivers/sb16.c:297` `static int sb16_reset_dsp(void)`
+- `sb16_dma_play` (function) `drivers/sb16.c:323` `static void sb16_dma_play(unsigned addr, unsigned len)`
+- `sb16_refill` (function) `drivers/sb16.c:339` `static void sb16_refill(int slot_index)`
+- `sb16_arm` (function) `drivers/sb16.c:355` `static void sb16_arm(int from_irq)`
+- `sb16_present` (function) `drivers/sb16.c:380` `int sb16_present(void)`
+- `sb16_tone` (function) `drivers/sb16.c:382` `void sb16_tone(unsigned freq)`
+- `sb16_pcm_open` (function) `drivers/sb16.c:398` `void sb16_pcm_open(void)`
+- `sb16_pcm_close` (function) `drivers/sb16.c:422` `void sb16_pcm_close(void)`
+- `sb16_pcm_submit` (function) `drivers/sb16.c:431` `int sb16_pcm_submit(const unsigned char *pcm, unsigned len)`
+- `sb16_irq` (function) `drivers/sb16.c:449` `void sb16_irq(void)`
+- `sb16_poll` (function) `drivers/sb16.c:457` `void sb16_poll(void)`
+- `sb16_ring_free` (function) `drivers/sb16.c:466` `unsigned sb16_ring_free(void)`
+- `sb16_mode_active` (function) `drivers/sb16.c:467` `int sb16_mode_active(void)`
+- `sb16_legacy_busy` (function) `drivers/sb16.c:472` `int sb16_legacy_busy(void)` -- Audible legacy ownership for the pcm2 mutual exclusion: a PCM stream is always audible-by-contract, a tone only when...
+- `sb16_counters` (function) `drivers/sb16.c:479` `void sb16_counters(sb16_counters_t *out)`
+- `sb16_ops_present` (function) `drivers/sb16.c:484` `static int sb16_ops_present(device_t *dev)` -- stream is always audible-by-contract, a tone only when sounding. * Silent/idle legacy state (probe-only, tone(0))...
+- `sb16_ops_pcm_open` (function) `drivers/sb16.c:491` `static void sb16_ops_pcm_open(device_t *dev)` -- } void sb16_counters(sb16_counters_t *out) { if (out) *out = sb16_stat; } /** Docstring: Strategy verbs publishing...
+- `sb16_ops_pcm_close` (function) `drivers/sb16.c:498` `static void sb16_ops_pcm_close(device_t *dev)` -- static int sb16_ops_present(device_t *dev) { (void)dev; return sb16_present(); } /** Docstring: Strategy verb for...
+- `sb16_ops_pcm_submit` (function) `drivers/sb16.c:505` `static int sb16_ops_pcm_submit(device_t *dev, const unsigned char *pcm, unsigned len)` -- static void sb16_ops_pcm_open(device_t *dev) { (void)dev; sb16_pcm_open(); } /** Docstring: Strategy verb for PCM...
+- `sb16_init` (function) `drivers/sb16.c:530` `int sb16_init(void)`
+- `pending` (function) `drivers/sb16.c:535` `* reading without it eats whatever byte happens to be pending (or * times out), so the probe used to fail or misread...`
 
 ## drivers/usbblk.c
 Depends on: `headers/driver.h`, `headers/drivers/usbblk.h`, `headers/drivers/xhci.h`
@@ -310,172 +347,141 @@ Imported by: `tests/test_ext4.c`, `tests/test_fat32.c`
                 char *right, unsigne...`
 
 ## fs/kfile.c
-Depends on: `headers/minifs.h`, `headers/perm.h`, `headers/pty.h`
-- `kfile_stdin` (function) `fs/kfile.c:17` `KFILE *kfile_stdin(void)`
-- `kfile_stdout` (function) `fs/kfile.c:18` `KFILE *kfile_stdout(void)`
-- `kfile_stderr` (function) `fs/kfile.c:19` `KFILE *kfile_stderr(void)`
-- `recovery` (function) `fs/kfile.c:30` `* halts the machine with no recovery (the DOOM ABI-drift black screen),
+Depends on: `headers/minifs.h`, `headers/perm.h`, `headers/procfs.h`, `headers/pty.h`, `headers/sched.h`
+- `kfile_stdin` (function) `fs/kfile.c:19` `KFILE *kfile_stdin(void)`
+- `kfile_stdout` (function) `fs/kfile.c:20` `KFILE *kfile_stdout(void)`
+- `kfile_stderr` (function) `fs/kfile.c:21` `KFILE *kfile_stderr(void)`
+- `recovery` (function) `fs/kfile.c:32` `* halts the machine with no recovery (the DOOM ABI-drift black screen),
  * so every public KFILE ...`
-- `kfile_corrupt` (function) `fs/kfile.c:35` `static int kfile_corrupt(const KFILE *f)`
-- `fs_take` (function) `fs/kfile.c:68` `static inline void fs_take(irqflags_t *flags)`
-- `fs_drop` (function) `fs/kfile.c:72` `static inline void fs_drop(irqflags_t flags)`
-- `kpipe_pair` (function) `fs/kfile.c:80` `int kpipe_pair(KFILE **rend_out, KFILE **wend_out)` -- Docstring: Create a connected pipe pair sharing one ring.
-- `kpipe_state` (function) `fs/kfile.c:132` `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen)` -- open (retry later, EAGAIN-style), false on EOF, on the write end, or on any non-pipe file.
-- `kevent_create` (function) `fs/kfile.c:150` `KFILE *kevent_create(unsigned long long initval, int semaphore)` -- Docstring: New eventfd description with counter initval.
-- `kevent_read` (function) `fs/kfile.c:165` `long kevent_read(KFILE *f, unsigned long long *out)` -- KFILE *f; if (initval > KEVENT_MAX) return 0; f = kmalloc(sizeof(KFILE)); if (!f) return 0; kmemset(f, 0...
-- `kevent_readable` (function) `fs/kfile.c:201` `int kevent_readable(KFILE *f)` -- irqflags_t flags; long rc = -11; if (!f || !f->is_eventfd) return -22; if (v == ~0ULL) return -22; fs_take(&flags)...
-- `kevent_writable` (function) `fs/kfile.c:206` `int kevent_writable(KFILE *f)` -- if (v <= KEVENT_MAX - f->efd_count) { f->efd_count += v; rc = 0; } fs_drop(flags); return rc; } /** Docstring: 1...
-- `kpipe_is_write_end` (function) `fs/kfile.c:211` `int kpipe_is_write_end(KFILE *f)` -- return rc; } /** Docstring: 1 when a read would not block. int kevent_readable(KFILE *f) { return f && f->is_eventfd...
-- `kpipe_grow` (function) `fs/kfile.c:218` `static int kpipe_grow(pipe_ring_t *ring)` -- Docstring: Grow a pipe ring buffer, linearizing wrapped bytes first.
-- `kfopen_dir` (function) `fs/kfile.c:245` `KFILE *kfopen_dir(const char *resolved)` -- Directory open for getdents64 (kernel/syscalls.c 217): kfopen refuses directories, so open(2) on one lands here.
-- `kfopen` (function) `fs/kfile.c:266` `KFILE *kfopen(const char *path, const char *mode)`
-- `fs_rename_on_minifs` (function) `fs/kfile.c:372` `static int fs_rename_on_minifs(const char *dst)` -- True when `dst` can live on MiniFS: no directory part (root), or its * parent resolves there.
-- `directory` (function) `fs/kfile.c:390` `* empty directory by a directory (-20/-21 for a kind mismatch, -39 for a
+- `kfile_corrupt` (function) `fs/kfile.c:37` `static int kfile_corrupt(const KFILE *f)`
+- `fs_take` (function) `fs/kfile.c:70` `static inline void fs_take(irqflags_t *flags)`
+- `fs_drop` (function) `fs/kfile.c:74` `static inline void fs_drop(irqflags_t flags)`
+- `kpipe_pair` (function) `fs/kfile.c:82` `int kpipe_pair(KFILE **rend_out, KFILE **wend_out)` -- Docstring: Create a connected pipe pair sharing one ring.
+- `kpipe_state` (function) `fs/kfile.c:134` `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen)` -- open (retry later, EAGAIN-style), false on EOF, on the write end, or on any non-pipe file.
+- `kevent_create` (function) `fs/kfile.c:152` `KFILE *kevent_create(unsigned long long initval, int semaphore)` -- Docstring: New eventfd description with counter initval.
+- `kevent_read` (function) `fs/kfile.c:167` `long kevent_read(KFILE *f, unsigned long long *out)` -- KFILE *f; if (initval > KEVENT_MAX) return 0; f = kmalloc(sizeof(KFILE)); if (!f) return 0; kmemset(f, 0...
+- `kevent_readable` (function) `fs/kfile.c:205` `int kevent_readable(KFILE *f)` -- long rc = -11; if (!f || !f->is_eventfd) return -22; if (v == ~0ULL) return -22; fs_take(&flags); if (v <=...
+- `kevent_writable` (function) `fs/kfile.c:210` `int kevent_writable(KFILE *f)` -- f->efd_count += v; rc = 0; } fs_drop(flags); if (rc == 0) io_event_post(); return rc; } /** Docstring: 1 when a read...
+- `kpipe_is_write_end` (function) `fs/kfile.c:215` `int kpipe_is_write_end(KFILE *f)` -- return rc; } /** Docstring: 1 when a read would not block. int kevent_readable(KFILE *f) { return f && f->is_eventfd...
+- `kpipe_grow` (function) `fs/kfile.c:222` `static int kpipe_grow(pipe_ring_t *ring)` -- Docstring: Grow a pipe ring buffer, linearizing wrapped bytes first.
+- `kfopen_dir` (function) `fs/kfile.c:249` `KFILE *kfopen_dir(const char *resolved)` -- Directory open for getdents64 (kernel/syscalls.c 217): kfopen refuses directories, so open(2) on one lands here.
+- `kfopen` (function) `fs/kfile.c:270` `KFILE *kfopen(const char *path, const char *mode)`
+- `fs_rename_on_minifs` (function) `fs/kfile.c:379` `static int fs_rename_on_minifs(const char *dst)` -- True when `dst` can live on MiniFS: no directory part (root), or its * parent resolves there.
+- `directory` (function) `fs/kfile.c:397` `* empty directory by a directory (-20/-21 for a kind mismatch, -39 for a
  * non-empty directory)....`
-- `kfile_load_persistent` (function) `fs/kfile.c:446` `int kfile_load_persistent(const char *path, char *buf, unsigned cap)` -- Docstring: Read a whole small file from MiniFS, never from a ramdisk file of the same name.
-- `kfile_save_persistent` (function) `fs/kfile.c:463` `int kfile_save_persistent(const char *path, const char *tmp, const char *buf, unsigned len)` -- Docstring: Replace a small MiniFS file whole: the new text is written beside it and renamed over it, so a power cut...
-- `kfclose` (function) `fs/kfile.c:479` `int kfclose(KFILE *f)`
-- `kfgetc` (function) `fs/kfile.c:529` `int kfgetc(KFILE *f)`
-- `kfgets` (function) `fs/kfile.c:574` `char *kfgets(char *buf, int size, KFILE *f)`
-- `kfungetc` (function) `fs/kfile.c:588` `int kfungetc(int c, KFILE *f)`
-- `kfread` (function) `fs/kfile.c:595` `unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f)`
-- `kfwrite` (function) `fs/kfile.c:643` `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFILE *f)`
-- `kfseek` (function) `fs/kfile.c:711` `int kfseek(KFILE *f, long offset, int whence)`
-- `kftell` (function) `fs/kfile.c:732` `long kftell(KFILE *f)`
-- `kfflush` (function) `fs/kfile.c:736` `int kfflush(KFILE *f)`
-- `kfputs` (function) `fs/kfile.c:762` `int kfputs(const char *s, KFILE *f)`
-- `kfputc` (function) `fs/kfile.c:768` `int kfputc(int c, KFILE *f)`
-- `krewind` (function) `fs/kfile.c:773` `void krewind(KFILE *f)`
-- `kfile_getdents64` (function) `fs/kfile.c:813` `long kfile_getdents64(KFILE *f, char *out, unsigned long cap)`
+- `kfile_load_persistent` (function) `fs/kfile.c:453` `int kfile_load_persistent(const char *path, char *buf, unsigned cap)` -- Docstring: Read a whole small file from MiniFS, never from a ramdisk file of the same name.
+- `kfile_save_persistent` (function) `fs/kfile.c:470` `int kfile_save_persistent(const char *path, const char *tmp, const char *buf, unsigned len)` -- Docstring: Replace a small MiniFS file whole: the new text is written beside it and renamed over it, so a power cut...
+- `kfclose` (function) `fs/kfile.c:486` `int kfclose(KFILE *f)`
+- `kfgetc` (function) `fs/kfile.c:547` `int kfgetc(KFILE *f)`
+- `kfgets` (function) `fs/kfile.c:595` `char *kfgets(char *buf, int size, KFILE *f)`
+- `kfungetc` (function) `fs/kfile.c:609` `int kfungetc(int c, KFILE *f)`
+- `kfread` (function) `fs/kfile.c:616` `unsigned long kfread(void *ptr, unsigned long size, unsigned long n, KFILE *f)`
+- `kfwrite` (function) `fs/kfile.c:672` `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long n, KFILE *f)`
+- `kfseek` (function) `fs/kfile.c:745` `int kfseek(KFILE *f, long offset, int whence)`
+- `kftell` (function) `fs/kfile.c:766` `long kftell(KFILE *f)`
+- `kfile_nonseekable` (function) `fs/kfile.c:770` `static int kfile_nonseekable(const KFILE *f)`
+- `kfile_pread` (function) `fs/kfile.c:777` `long kfile_pread(KFILE *f, char *buf, long cnt, unsigned long long off)` -- Docstring: Positional read without moving the file offset.
+- `kfile_pwrite` (function) `fs/kfile.c:824` `long kfile_pwrite(KFILE *f, const char *buf, long cnt, unsigned long long off)` -- Docstring: Positional write without moving the file offset.
+- `kfile_truncate` (function) `fs/kfile.c:860` `long kfile_truncate(KFILE *f, unsigned long long size)` -- Docstring: Truncate or extend one open regular description.
+- `kfflush` (function) `fs/kfile.c:885` `int kfflush(KFILE *f)`
+- `kfputs` (function) `fs/kfile.c:913` `int kfputs(const char *s, KFILE *f)`
+- `kfputc` (function) `fs/kfile.c:919` `int kfputc(int c, KFILE *f)`
+- `krewind` (function) `fs/kfile.c:924` `void krewind(KFILE *f)`
+- `kfile_getdents64` (function) `fs/kfile.c:964` `long kfile_getdents64(KFILE *f, char *out, unsigned long cap)`
 
 ## fs/minifs.c
 Depends on: `headers/block.h`, `headers/ide.h`, `headers/lz4_kernel.h`, `headers/minifs.h`, `headers/pcache.h`, `headers/perm.h`, `headers/sched.h`
-- `minifs_journal_touch` (function) `fs/minifs.c:18` `void minifs_journal_touch(unsigned int phys);`
-- `blk_new` (function) `fs/minifs.c:24` `static unsigned char *blk_new(void);`
-- `minifs_compress` (function) `fs/minifs.c:39` `unsigned int minifs_compress(const void *src, unsigned int src_len,
+- `minifs_content_version` (function) `fs/minifs.c:21` `unsigned minifs_content_version(int ino)`
+- `content_changed` (function) `fs/minifs.c:25` `static void content_changed(int ino)`
+- `minifs_journal_touch` (function) `fs/minifs.c:32` `void minifs_journal_touch(unsigned int phys);`
+- `blk_new` (function) `fs/minifs.c:38` `static unsigned char *blk_new(void);`
+- `minifs_compress` (function) `fs/minifs.c:53` `unsigned int minifs_compress(const void *src, unsigned int src_len,
                              ...` -- static void blk_free(unsigned char *b); static unsigned int minifs_crc32(const void *data, unsigned int len); int...
-- `minifs_decompress` (function) `fs/minifs.c:50` `unsigned int minifs_decompress(const void *src, unsigned int src_len,
+- `minifs_decompress` (function) `fs/minifs.c:64` `unsigned int minifs_decompress(const void *src, unsigned int src_len,
                            ...`
-- `minifs_crc16` (function) `fs/minifs.c:61` `static unsigned short minifs_crc16(const void *data, unsigned int len)`
-- `minifs_crc32` (function) `fs/minifs.c:73` `static unsigned int minifs_crc32(const void *data, unsigned int len)`
-- `roundup4` (function) `fs/minifs.c:85` `static unsigned int roundup4(unsigned int v)`
-- `div_round_up` (function) `fs/minifs.c:87` `static unsigned int div_round_up(unsigned int n, unsigned int d)`
-- `returns` (function) `fs/minifs.c:96` `* overflowed the slot and smashed returns (measured ring-0 #UD on
+- `minifs_crc16` (function) `fs/minifs.c:75` `static unsigned short minifs_crc16(const void *data, unsigned int len)`
+- `minifs_crc32` (function) `fs/minifs.c:87` `static unsigned int minifs_crc32(const void *data, unsigned int len)`
+- `roundup4` (function) `fs/minifs.c:99` `static unsigned int roundup4(unsigned int v)`
+- `div_round_up` (function) `fs/minifs.c:101` `static unsigned int div_round_up(unsigned int n, unsigned int d)`
+- `returns` (function) `fs/minifs.c:110` `* overflowed the slot and smashed returns (measured ring-0 #UD on
  * lua->lua->cp). Every scratch...`
-- `blk_free` (function) `fs/minifs.c:104` `static void blk_free(unsigned char *b)`
-- `fs_write_super` (function) `fs/minifs.c:111` `static int fs_write_super(void)`
-- `instead` (function) `fs/minifs.c:131` `* kernel stored the same crc at offset 76 instead (byte order the old
+- `blk_free` (function) `fs/minifs.c:118` `static void blk_free(unsigned char *b)`
+- `fs_write_super` (function) `fs/minifs.c:125` `static int fs_write_super(void)`
+- `instead` (function) `fs/minifs.c:145` `* kernel stored the same crc at offset 76 instead (byte order the old
  * write path used), so a r...`
-- `fs_inode_check` (function) `fs/minifs.c:146` `static int fs_inode_check(const MiniFSInode *in)`
-- `fs_read_inode` (function) `fs/minifs.c:171` `static int fs_read_inode(unsigned int num, MiniFSInode *out)`
-- `fs_write_inode` (function) `fs/minifs.c:183` `static int fs_write_inode(unsigned int num, const MiniFSInode *in)`
-- `bm_test` (function) `fs/minifs.c:205` `static int bm_test(unsigned char *bm, unsigned int bit)`
-- `bm_set` (function) `fs/minifs.c:209` `static void bm_set(unsigned char *bm, unsigned int bit)`
-- `bm_clear` (function) `fs/minifs.c:213` `static void bm_clear(unsigned char *bm, unsigned int bit)`
-- `minifs_alloc_block` (function) `fs/minifs.c:219` `int minifs_alloc_block(void)`
-- `minifs_free_block` (function) `fs/minifs.c:236` `void minifs_free_block(unsigned int block)`
-- `minifs_alloc_inode` (function) `fs/minifs.c:244` `int minifs_alloc_inode(void)`
-- `minifs_free_inode` (function) `fs/minifs.c:256` `void minifs_free_inode(int num)`
-- `minifs_inode_get_block` (function) `fs/minifs.c:264` `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logblk,
+- `fs_inode_check` (function) `fs/minifs.c:160` `static int fs_inode_check(const MiniFSInode *in)`
+- `fs_read_inode` (function) `fs/minifs.c:185` `static int fs_read_inode(unsigned int num, MiniFSInode *out)`
+- `fs_write_inode` (function) `fs/minifs.c:197` `static int fs_write_inode(unsigned int num, const MiniFSInode *in)`
+- `bm_test` (function) `fs/minifs.c:219` `static int bm_test(unsigned char *bm, unsigned int bit)`
+- `bm_set` (function) `fs/minifs.c:223` `static void bm_set(unsigned char *bm, unsigned int bit)`
+- `bm_clear` (function) `fs/minifs.c:227` `static void bm_clear(unsigned char *bm, unsigned int bit)`
+- `minifs_alloc_block` (function) `fs/minifs.c:233` `int minifs_alloc_block(void)`
+- `minifs_free_block` (function) `fs/minifs.c:250` `void minifs_free_block(unsigned int block)`
+- `minifs_alloc_inode` (function) `fs/minifs.c:258` `int minifs_alloc_inode(void)`
+- `minifs_free_inode` (function) `fs/minifs.c:270` `void minifs_free_inode(int num)`
+- `minifs_inode_get_block` (function) `fs/minifs.c:278` `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logblk,
                            un...`
-- `fs_inode_set_block` (function) `fs/minifs.c:293` `static int fs_inode_set_block(MiniFSInode *inode, unsigned int logblk,
+- `fs_inode_set_block` (function) `fs/minifs.c:307` `static int fs_inode_set_block(MiniFSInode *inode, unsigned int logblk,
                           ...`
-- `minifs_inode_alloc_block` (function) `fs/minifs.c:347` `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logblk)`
-- `fs_inode_free_all_blocks` (function) `fs/minifs.c:368` `static void fs_inode_free_all_blocks(MiniFSInode *inode)`
-- `journal_load_super` (function) `fs/minifs.c:450` `static void journal_load_super(void)`
-- `journal_save_super` (function) `fs/minifs.c:468` `static void journal_save_super(unsigned int state)`
-- `journal_save_entries` (function) `fs/minifs.c:482` `static void journal_save_entries(void)`
-- `minifs_journal_begin` (function) `fs/minifs.c:499` `void minifs_journal_begin(unsigned int txn_id)`
-- `minifs_journal_add_block` (function) `fs/minifs.c:508` `void minifs_journal_add_block(unsigned int block)` -- Deprecated alias: historically took an inode number (wrong layer). * Takes a physical block now; prefer...
-- `minifs_journal_commit` (function) `fs/minifs.c:515` `int minifs_journal_commit(unsigned int txn_id)` -- Pre-write barrier: persist the entry array and mark the journal DIRTY before any protected data block is modified.
-- `minifs_journal_clear` (function) `fs/minifs.c:525` `void minifs_journal_clear(void)` -- Post-write barrier: the protected writes are all on disk, so the undo * log is no longer needed.
-- `minifs_journal_abort` (function) `fs/minifs.c:535` `void minifs_journal_abort(void)` -- Error path after the DIRTY barrier: restore every snapshotted block from the journal data area, then clear.
-- `blocks` (function) `fs/minifs.c:559` `* blocks (self-protection);`
-- `first` (function) `fs/minifs.c:560` `* keep the first (oldest) snapshot. */
+- `minifs_inode_alloc_block` (function) `fs/minifs.c:361` `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logblk)`
+- `fs_inode_free_all_blocks` (function) `fs/minifs.c:382` `static void fs_inode_free_all_blocks(MiniFSInode *inode)`
+- `journal_load_super` (function) `fs/minifs.c:464` `static void journal_load_super(void)`
+- `journal_save_super` (function) `fs/minifs.c:482` `static void journal_save_super(unsigned int state)`
+- `journal_save_entries` (function) `fs/minifs.c:496` `static void journal_save_entries(void)`
+- `minifs_journal_begin` (function) `fs/minifs.c:513` `void minifs_journal_begin(unsigned int txn_id)`
+- `minifs_journal_add_block` (function) `fs/minifs.c:522` `void minifs_journal_add_block(unsigned int block)` -- Deprecated alias: historically took an inode number (wrong layer). * Takes a physical block now; prefer...
+- `minifs_journal_commit` (function) `fs/minifs.c:529` `int minifs_journal_commit(unsigned int txn_id)` -- Pre-write barrier: persist the entry array and mark the journal DIRTY before any protected data block is modified.
+- `minifs_journal_clear` (function) `fs/minifs.c:539` `void minifs_journal_clear(void)` -- Post-write barrier: the protected writes are all on disk, so the undo * log is no longer needed.
+- `minifs_journal_abort` (function) `fs/minifs.c:549` `void minifs_journal_abort(void)` -- Error path after the DIRTY barrier: restore every snapshotted block from the journal data area, then clear.
+- `blocks` (function) `fs/minifs.c:573` `* blocks (self-protection);`
+- `first` (function) `fs/minifs.c:574` `* keep the first (oldest) snapshot. */
 void minifs_journal_touch(unsigned int phys)`
-- `minifs_journal_recover` (function) `fs/minifs.c:601` `void minifs_journal_recover(void)` -- Mount-time recovery: replays the undo log left by a crash between the DIRTY barrier and the CLEAN mark.
-- `fs_namecmp` (function) `fs/minifs.c:687` `static int fs_namecmp(const char *a, unsigned char alen, const char *b)`
-- `minifs_dir_lookup` (function) `fs/minifs.c:696` `int minifs_dir_lookup(int dir_ino, const char *name)`
-- `minifs_dir_add_entry` (function) `fs/minifs.c:726` `int minifs_dir_add_entry(int dir_ino, const char *name, int child_ino,
+- `minifs_journal_recover` (function) `fs/minifs.c:615` `void minifs_journal_recover(void)` -- Mount-time recovery: replays the undo log left by a crash between the DIRTY barrier and the CLEAN mark.
+- `fs_namecmp` (function) `fs/minifs.c:701` `static int fs_namecmp(const char *a, unsigned char alen, const char *b)`
+- `minifs_dir_lookup` (function) `fs/minifs.c:710` `int minifs_dir_lookup(int dir_ino, const char *name)`
+- `minifs_dir_add_entry` (function) `fs/minifs.c:740` `int minifs_dir_add_entry(int dir_ino, const char *name, int child_ino,
                           ...`
-- `minifs_dir_remove_entry` (function) `fs/minifs.c:864` `int minifs_dir_remove_entry(int dir_ino, const char *name)`
-- `minifs_dir_read` (function) `fs/minifs.c:895` `int minifs_dir_read(int dir_ino, int index, MiniFSDirEntry *out, char *name_out)`
-- `minifs_resolve_path` (function) `fs/minifs.c:945` `int minifs_resolve_path(const char *path)`
-- `fs_uid` (function) `fs/minifs.c:984` `static uint32_t fs_uid(void)` -- --- Ownership and permission checks ----  Every path operation asks the same question: may the caller touch this...
-- `fs_gid` (function) `fs/minifs.c:985` `static uint32_t fs_gid(void)`
-- `fs_root` (function) `fs/minifs.c:986` `static int fs_root(void)`
-- `fs_access` (function) `fs/minifs.c:988` `static int fs_access(const MiniFSInode *in, int want)`
-- `fs_dir_perm` (function) `fs/minifs.c:994` `static int fs_dir_perm(int pin, const MiniFSInode *child, int want)`
-- `fs_path_parent` (function) `fs/minifs.c:1005` `static int fs_path_parent(const char *path, int *pin, char *name)`
-- `minifs_create` (function) `fs/minifs.c:1014` `int minifs_create(const char *path, unsigned short mode)`
-- `minifs_mkdir` (function) `fs/minifs.c:1070` `int minifs_mkdir(const char *path, unsigned short mode)`
-- `minifs_unlink` (function) `fs/minifs.c:1122` `int minifs_unlink(const char *path)`
-- `minifs_split_parent` (function) `fs/minifs.c:1169` `static int minifs_split_parent(const char *path, char *parent_out,
+- `minifs_dir_remove_entry` (function) `fs/minifs.c:878` `int minifs_dir_remove_entry(int dir_ino, const char *name)`
+- `minifs_dir_read` (function) `fs/minifs.c:909` `int minifs_dir_read(int dir_ino, int index, MiniFSDirEntry *out, char *name_out)`
+- `minifs_resolve_path` (function) `fs/minifs.c:959` `int minifs_resolve_path(const char *path)`
+- `fs_uid` (function) `fs/minifs.c:998` `static uint32_t fs_uid(void)` -- --- Ownership and permission checks ----  Every path operation asks the same question: may the caller touch this...
+- `fs_gid` (function) `fs/minifs.c:999` `static uint32_t fs_gid(void)`
+- `fs_root` (function) `fs/minifs.c:1000` `static int fs_root(void)`
+- `fs_access` (function) `fs/minifs.c:1002` `static int fs_access(const MiniFSInode *in, int want)`
+- `fs_dir_perm` (function) `fs/minifs.c:1008` `static int fs_dir_perm(int pin, const MiniFSInode *child, int want)`
+- `fs_path_parent` (function) `fs/minifs.c:1019` `static int fs_path_parent(const char *path, int *pin, char *name)`
+- `minifs_create` (function) `fs/minifs.c:1028` `int minifs_create(const char *path, unsigned short mode)`
+- `minifs_mkdir` (function) `fs/minifs.c:1084` `int minifs_mkdir(const char *path, unsigned short mode)`
+- `minifs_unlink` (function) `fs/minifs.c:1136` `int minifs_unlink(const char *path)`
+- `minifs_split_parent` (function) `fs/minifs.c:1184` `static int minifs_split_parent(const char *path, char *parent_out,
                               ...` -- Split a resolved path into its parent directory path ("" for root) and its leaf name.
-- `minifs_dir_is_empty` (function) `fs/minifs.c:1198` `static int minifs_dir_is_empty(int dir_ino)` -- An entry removal only clears the record in place, so a directory's size never shrinks.
-- `minifs_rename` (function) `fs/minifs.c:1225` `int minifs_rename(const char *oldpath, const char *newpath)`
-- `minifs_rmdir` (function) `fs/minifs.c:1277` `int minifs_rmdir(const char *path)`
-- `minifs_read_runs` (function) `fs/minifs.c:1345` `static int minifs_read_runs(MiniFSInode *inode, unsigned char *dst,
+- `minifs_dir_is_empty` (function) `fs/minifs.c:1213` `static int minifs_dir_is_empty(int dir_ino)` -- An entry removal only clears the record in place, so a directory's size never shrinks.
+- `minifs_rename` (function) `fs/minifs.c:1240` `int minifs_rename(const char *oldpath, const char *newpath)`
+- `minifs_rmdir` (function) `fs/minifs.c:1292` `int minifs_rmdir(const char *path)`
+- `minifs_read_runs` (function) `fs/minifs.c:1360` `static int minifs_read_runs(MiniFSInode *inode, unsigned char *dst,
                             u...` -- Docstring: Stream whole contiguous blocks through a heap bounce buffer (dst may be user memory, which no device may...
-- `minifs_read` (function) `fs/minifs.c:1361` `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)`
-- `minifs_write` (function) `fs/minifs.c:1438` `int minifs_write(int inode_num, const void *buf, unsigned int offset,
+- `minifs_read` (function) `fs/minifs.c:1376` `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len)`
+- `minifs_write` (function) `fs/minifs.c:1453` `int minifs_write(int inode_num, const void *buf, unsigned int offset,
                  unsigned i...`
-- `minifs_truncate` (function) `fs/minifs.c:1525` `int minifs_truncate(int inode_num, unsigned int new_size)`
-- `minifs_stat` (function) `fs/minifs.c:1542` `int minifs_stat(int inode_num, MiniFSInode *out)`
-- `minifs_access` (function) `fs/minifs.c:1546` `int minifs_access(const char *path)`
-- `minifs_access_ino` (function) `fs/minifs.c:1550` `int minifs_access_ino(int inode_num, int want)`
-- `minifs_chmod_ino` (function) `fs/minifs.c:1556` `int minifs_chmod_ino(int ino, unsigned short mode)`
-- `minifs_chown_ino` (function) `fs/minifs.c:1566` `int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid)`
-- `minifs_chmod` (function) `fs/minifs.c:1576` `int minifs_chmod(const char *path, unsigned short mode)`
-- `minifs_chown` (function) `fs/minifs.c:1580` `int minifs_chown(const char *path, unsigned int uid, unsigned int gid)`
-- `minifs_init` (function) `fs/minifs.c:1586` `void minifs_init(void)`
-- `minifs_get_lba_start` (function) `fs/minifs.c:1594` `unsigned int minifs_get_lba_start(void)`
-- `minifs_is_mounted` (function) `fs/minifs.c:1595` `int minifs_is_mounted(void)`
-- `minifs_mount` (function) `fs/minifs.c:1603` `int minifs_mount(void)` -- Boot-time exemption from the -Wframe-larger-than=2048 gate: mount and mkfs run once on deep boot stacks, never on 16...
-- `minifs_sync` (function) `fs/minifs.c:1753` `int minifs_sync(void)`
-- `minifs_file_open` (function) `fs/minifs.c:1768` `MiniFSFile *minifs_file_open(int inode_num, int flags)`
-- `minifs_file_close` (function) `fs/minifs.c:1782` `int minifs_file_close(MiniFSFile *f)`
-- `minifs_get_total_blocks` (function) `fs/minifs.c:1789` `unsigned int minifs_get_total_blocks(void)`
-- `minifs_usage` (function) `fs/minifs.c:1794` `void minifs_usage(unsigned int *free_b, unsigned int *total_b,
+- `minifs_truncate` (function) `fs/minifs.c:1542` `int minifs_truncate(int inode_num, unsigned int new_size)`
+- `minifs_stat` (function) `fs/minifs.c:1560` `int minifs_stat(int inode_num, MiniFSInode *out)`
+- `minifs_access` (function) `fs/minifs.c:1564` `int minifs_access(const char *path)`
+- `minifs_access_ino` (function) `fs/minifs.c:1568` `int minifs_access_ino(int inode_num, int want)`
+- `minifs_chmod_ino` (function) `fs/minifs.c:1574` `int minifs_chmod_ino(int ino, unsigned short mode)`
+- `minifs_chown_ino` (function) `fs/minifs.c:1584` `int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid)`
+- `minifs_set_times` (function) `fs/minifs.c:1596` `int minifs_set_times(int ino, unsigned int atime, unsigned int mtime)` -- Docstring: Set atime/mtime on one MiniFS inode (utimensat).
+- `minifs_chmod` (function) `fs/minifs.c:1609` `int minifs_chmod(const char *path, unsigned short mode)`
+- `minifs_chown` (function) `fs/minifs.c:1613` `int minifs_chown(const char *path, unsigned int uid, unsigned int gid)`
+- `minifs_init` (function) `fs/minifs.c:1619` `void minifs_init(void)`
+- `minifs_get_lba_start` (function) `fs/minifs.c:1627` `unsigned int minifs_get_lba_start(void)`
+- `minifs_is_mounted` (function) `fs/minifs.c:1628` `int minifs_is_mounted(void)`
+- `minifs_mount` (function) `fs/minifs.c:1636` `int minifs_mount(void)` -- Boot-time exemption from the -Wframe-larger-than=2048 gate: mount and mkfs run once on deep boot stacks, never on 16...
+- `minifs_sync` (function) `fs/minifs.c:1786` `int minifs_sync(void)`
+- `minifs_file_open` (function) `fs/minifs.c:1801` `MiniFSFile *minifs_file_open(int inode_num, int flags)`
+- `minifs_file_close` (function) `fs/minifs.c:1815` `int minifs_file_close(MiniFSFile *f)`
+- `minifs_get_total_blocks` (function) `fs/minifs.c:1822` `unsigned int minifs_get_total_blocks(void)`
+- `minifs_usage` (function) `fs/minifs.c:1827` `void minifs_usage(unsigned int *free_b, unsigned int *total_b,
                   unsigned int *fr...` -- } int minifs_file_close(MiniFSFile *f) { if (!f) return 0; if (f->inode_cache) kfree(f->inode_cache); kfree(f)...
-
-## fs/pcache.c
-Depends on: `headers/pcache.h`
-Imported by: `tests/test_pcache.c`
-- `pcache_init` (function) `fs/pcache.c:42` `void pcache_init(void)`
-- `pcache_lookup` (function) `fs/pcache.c:54` `int pcache_lookup(int ino, unsigned index)`
-- `pcache_get` (function) `fs/pcache.c:71` `int pcache_get(int ino, unsigned index, int *is_new)`
-- `pcache_publish` (function) `fs/pcache.c:128` `int pcache_publish(int ino, unsigned index, const unsigned char *data)` -- Docstring: Publish a privately filled page into the cache atomically.
-- `pcache_put` (function) `fs/pcache.c:179` `void pcache_put(int slot)`
-- `pcache_ref` (function) `fs/pcache.c:192` `int pcache_ref(int ino, unsigned index)` -- Docstring: Take one more ref on a cached page without allocating.
-- `pcache_unmap` (function) `fs/pcache.c:216` `void pcache_unmap(int ino, unsigned index)` -- Docstring: Drop the ref a mapping holds on one cached page.
-- `pcache_slot_phys` (function) `fs/pcache.c:222` `static unsigned long pcache_slot_phys(int slot)` -- Docstring: Drop the ref a mapping holds on one cached page.
-- `match` (function) `fs/pcache.c:230` `* a phys match (owned, ref dropped unless already zero), 0
- * otherwise. */
-int pcache_put_if(int...`
-- `pcache_ref_if` (function) `fs/pcache.c:255` `int pcache_ref_if(int ino, unsigned index, unsigned long phys)` -- Docstring: Take one more ref only when the cached page is the exact phys the caller shares.
-- `pcache_owns_phys` (function) `fs/pcache.c:277` `int pcache_owns_phys(unsigned long phys)` -- Docstring: True when phys is a cache pool page.
-- `pcache_data` (function) `fs/pcache.c:285` `unsigned char *pcache_data(int slot)`
-- `pcache_mark_dirty` (function) `fs/pcache.c:291` `void pcache_mark_dirty(int slot)`
-- `pcache_invalidate_ino` (function) `fs/pcache.c:299` `void pcache_invalidate_ino(int ino)`
-- `pcache_stats` (function) `fs/pcache.c:314` `void pcache_stats(unsigned long *pages_out, unsigned long *hits_out,
-        unsigned long *miss_...`
-
-## fs/ramdisk.c
-- `ramdisk_reserve` (function) `fs/ramdisk.c:37` `static int ramdisk_reserve(unsigned long want)`
-- `ramdisk_setup_from` (function) `fs/ramdisk.c:55` `void ramdisk_setup_from(void *data, unsigned size)`
-- `ramdisk_init` (function) `fs/ramdisk.c:128` `void ramdisk_init(void)`
-- `ramdisk_open` (function) `fs/ramdisk.c:145` `RDFile *ramdisk_open(const char *name)`
-- `ramdisk_read` (function) `fs/ramdisk.c:155` `int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len)`
-- `ramdisk_write` (function) `fs/ramdisk.c:163` `int ramdisk_write(RDFile *f, const void *buf, unsigned offset, unsigned len)`
-- `ramdisk_create` (function) `fs/ramdisk.c:171` `RDFile *ramdisk_create(const char *name, unsigned size)`
-- `ramdisk_resize` (function) `fs/ramdisk.c:185` `int ramdisk_resize(RDFile *f, unsigned newsize)`
-- `ramdisk_list` (function) `fs/ramdisk.c:222` `int ramdisk_list(RDFile **out, int max)`
-- `ramdisk_count` (function) `fs/ramdisk.c:230` `int ramdisk_count(void)`
-- `ramdisk_usage` (function) `fs/ramdisk.c:236` `void ramdisk_usage(unsigned *used, unsigned *cap, unsigned *max)` -- int ramdisk_list(RDFile **out, int max) { if (!rd) return 0; int n = (int)rd->count < max ?
-- `ramdisk_file_name` (function) `fs/ramdisk.c:242` `const char *ramdisk_file_name(int idx)`
-- `ramdisk_delete` (function) `fs/ramdisk.c:247` `int ramdisk_delete(RDFile *f)`
-- `ramdisk_rename` (function) `fs/ramdisk.c:269` `int ramdisk_rename(const char *oldname, const char *newname)`
 
 
 Next: [API_p4.md](API_p4.md)

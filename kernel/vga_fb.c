@@ -2778,6 +2778,9 @@ int vga_fb_ps2_owner(int pid) {
     if (user_program_active) {
         return 1;
     }
+    if (cvm_foreground_active && pid == 0) {
+        return 1;
+    }
     /* A foreground job under a waiting shell: the shell peeks the console
      * for Ctrl+C and used to keep the first key typed into a focused
      * graphics job in its one-slot buffer. */

@@ -1,25 +1,12 @@
 # `headers/arch/x86/cpu_ops.h`
 
-> Source: [headers/arch/x86/cpu_ops.h:1](../../headers/arch/x86/cpu_ops.h#L1) | language `h` | coverage 93.3% | [API index](../index.md)
+> Source: [headers/arch/x86/cpu_ops.h:1](../../headers/arch/x86/cpu_ops.h#L1) | language `h` | coverage 93.8% | [API index](../index.md)
 
 Docstring: x86 CPU primitives behind architecture-neutral names.
 
 ## Contents
 
-- **Functions:** [`header`](#header), [`arch_wait`](#arch_wait), [`arch_irq_save`](#arch_irq_save), [`arch_irq_restore`](#arch_irq_restore), [`arch_irq_disable`](#arch_irq_disable), [`arch_irq_enable`](#arch_irq_enable), [`arch_percpu_self`](#arch_percpu_self), [`arch_cycle_counter`](#arch_cycle_counter), [`arch_halt`](#arch_halt), [`arch_stack_pointer`](#arch_stack_pointer), [`arch_fpu_save`](#arch_fpu_save), [`arch_fpu_restore`](#arch_fpu_restore), [`arch_program_counter`](#arch_program_counter), [`arch_cpu_nop`](#arch_cpu_nop)
-
-## Call Graph
-
-Solid arrows stay in this module, dashed arrows leave it.
-
-```mermaid
-flowchart LR
-    n_headers_arch_x86_cpu_ops_h__header(["header"])
-    n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax["cpu_ops.arch_cpu_relax"]
-    n_headers_arch_x86_cpu_ops_h__arch_wait(["arch_wait"])
-    n_headers_arch_x86_cpu_ops_h__header -.-> n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax
-    n_headers_arch_x86_cpu_ops_h__arch_wait -.-> n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax
-```
+- **Functions:** [`header`](#header), [`arch_wait`](#arch_wait), [`arch_irq_save`](#arch_irq_save), [`arch_irq_restore`](#arch_irq_restore), [`arch_irq_disable`](#arch_irq_disable), [`arch_irq_enable`](#arch_irq_enable), [`arch_irq_enable_halt`](#arch_irq_enable_halt), [`arch_percpu_self`](#arch_percpu_self), [`arch_cycle_counter`](#arch_cycle_counter), [`arch_halt`](#arch_halt), [`arch_stack_pointer`](#arch_stack_pointer), [`arch_fpu_save`](#arch_fpu_save), [`arch_fpu_restore`](#arch_fpu_restore), [`arch_program_counter`](#arch_program_counter), [`arch_cpu_nop`](#arch_cpu_nop)
 
 ## Functions
 
@@ -41,8 +28,6 @@ flowchart LR
 
 **Returns:** `* this`
 
-*Calls:* [`arch_cpu_relax`](headers.arch.arm64.cpu_ops.h.md#arch_cpu_relax)
-
 ---
 
 <a id="arch_wait"></a>
@@ -58,8 +43,6 @@ static inline void arch_wait(void)
 Docstring: One round of a loop that waits for input or a device.
 
 The timer preempts the kernel here, so it is only a pause.
-
-*Calls:* [`arch_cpu_relax`](headers.arch.arm64.cpu_ops.h.md#arch_cpu_relax)
 
 ---
 
@@ -127,11 +110,27 @@ Docstring: Enable interrupts on this CPU.
 
 ---
 
+<a id="arch_irq_enable_halt"></a>
+
+### `arch_irq_enable_halt`
+
+`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:50](../../headers/arch/x86/cpu_ops.h#L50)
+
+```c
+static inline void arch_irq_enable_halt(void)
+```
+
+Docstring: Enable interrupts and halt to the next one, with no gap between the two where an interrupt could be missed.
+
+*Called by:* [`idle_rest`](kernel.sched.c.md#idle_rest)
+
+---
+
 <a id="arch_percpu_self"></a>
 
 ### `arch_percpu_self`
 
-`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:50](../../headers/arch/x86/cpu_ops.h#L50)
+`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:56](../../headers/arch/x86/cpu_ops.h#L56)
 
 ```c
 static inline unsigned long arch_percpu_self(void)
@@ -147,7 +146,7 @@ Docstring: Read the per-CPU base word: the first qword at the GS base, which the
 
 ### `arch_cycle_counter`
 
-`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:57](../../headers/arch/x86/cpu_ops.h#L57)
+`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:63](../../headers/arch/x86/cpu_ops.h#L63)
 
 ```c
 static inline unsigned long arch_cycle_counter(void)
@@ -163,7 +162,7 @@ Docstring: Read the free-running cycle counter (the TSC).
 
 ### `arch_halt`
 
-`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:64](../../headers/arch/x86/cpu_ops.h#L64)
+`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:70](../../headers/arch/x86/cpu_ops.h#L70)
 
 ```c
 static inline void arch_halt(void)
@@ -177,7 +176,7 @@ Docstring: Stop this CPU until the next interrupt.
 
 ### `arch_stack_pointer`
 
-`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:69](../../headers/arch/x86/cpu_ops.h#L69)
+`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:75](../../headers/arch/x86/cpu_ops.h#L75)
 
 ```c
 static inline unsigned long arch_stack_pointer(void)
@@ -193,7 +192,7 @@ Docstring: Return the current stack pointer.
 
 ### `arch_fpu_save`
 
-`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:76](../../headers/arch/x86/cpu_ops.h#L76)
+`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:82](../../headers/arch/x86/cpu_ops.h#L82)
 
 ```c
 static inline void arch_fpu_save(void *area)
@@ -213,7 +212,7 @@ Docstring: Save the FPU/SSE state into a 512-byte, 16-byte aligned area.
 
 ### `arch_fpu_restore`
 
-`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:81](../../headers/arch/x86/cpu_ops.h#L81)
+`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:87](../../headers/arch/x86/cpu_ops.h#L87)
 
 ```c
 static inline void arch_fpu_restore(const void *area)
@@ -235,7 +234,7 @@ Docstring: Restore the FPU/SSE state from an area written by arch_fpu_save.
 
 ### `arch_program_counter`
 
-`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:86](../../headers/arch/x86/cpu_ops.h#L86)
+`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:92](../../headers/arch/x86/cpu_ops.h#L92)
 
 ```c
 static inline unsigned long arch_program_counter(void)
@@ -251,7 +250,7 @@ Docstring: Return the address of the calling code.
 
 ### `arch_cpu_nop`
 
-`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:93](../../headers/arch/x86/cpu_ops.h#L93)
+`function` `inline` `static` | [headers/arch/x86/cpu_ops.h:99](../../headers/arch/x86/cpu_ops.h#L99)
 
 ```c
 static inline void arch_cpu_nop(void)

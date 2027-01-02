@@ -168,7 +168,7 @@ HUlib_keyInIText
   - `I_CDMusFirstTrack` (function, line 169) `int I_CDMusFirstTrack(void)`
   - `I_CDMusLastTrack` (function, line 202) `int I_CDMusLastTrack(void)`
   - `I_CDMusTrackLength` (function, line 219) `int I_CDMusTrackLength(int track_num)`
-- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_cdmus.h`, `progs/pokemon/minios_stubs/SDL.h`
+- Depends on: `arch/common/libc/stdio.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_cdmus.h`, `progs/pokemon/minios_stubs/SDL.h`
 
 ## progs/doomgeneric/i_cdmus.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -203,7 +203,7 @@ HUlib_keyInIText
   - `I_Endoom` (function, line 36) `void I_Endoom(byte *endoom_data)`
   - `ENDOOM_W` (macro, line 29) `#define ENDOOM_W`
   - `ENDOOM_H` (macro, line 30) `#define ENDOOM_H`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_video.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_video.h`
 
 ## progs/doomgeneric/i_endoom.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -224,7 +224,7 @@ HUlib_keyInIText
   - `UpdateShiftStatus` (function, line 263) `static void UpdateShiftStatus(int pressed, unsigned char key)`
   - `I_GetEvent` (function, line 279) `void I_GetEvent(void)`
   - `I_InitInput` (function, line 338) `void I_InitInput(void)`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_scale.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/tables.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/deh_str.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomkeys.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_scale.h`, `progs/doomgeneric/i_swap.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/i_timer.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/doomgeneric/tables.h`, `progs/doomgeneric/v_video.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/i_joystick.c
 - Doc: Copyright(C) 2005-2014 Simon Howard  This program is free software; you can redistribute it...
@@ -241,7 +241,7 @@ HUlib_keyInIText
   - `I_UpdateJoystick` (function, line 321) `void I_UpdateJoystick(void)`
   - `I_BindJoystickVariables` (function, line 339) `void I_BindJoystickVariables(void)`
   - `DEAD_ZONE` (macro, line 38) `#define DEAD_ZONE`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/pokemon/minios_stubs/SDL.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/doomgeneric/d_event.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_joystick.h`, `progs/doomgeneric/i_system.h`, `progs/doomgeneric/m_config.h`, `progs/doomgeneric/m_misc.h`, `progs/pokemon/minios_stubs/SDL.h`
 
 ## progs/doomgeneric/i_joystick.h
 - Doc: Copyright(C) 2005-2014 Simon Howard  This program is free software; you can redistribute it...
@@ -277,7 +277,7 @@ HUlib_keyInIText
   - `D_DoomMain` (function, line 33) `void D_DoomMain (void);`
   - `M_FindResponseFile` (function, line 35) `void M_FindResponseFile(void);`
   - `dg_Create` (function, line 37) `void dg_Create();`
-- Depends on: `arch/arm64/libc/stdio.h`, `progs/doomgeneric/m_argv.h`
+- Depends on: `arch/common/libc/stdio.h`, `progs/doomgeneric/m_argv.h`
 
 ## progs/doomgeneric/i_minios_sound.c
 - Doc: audio_pump: SFX are muted on pcm2 (music only): effect tones ruined the melody, so audio_pump...
@@ -338,7 +338,7 @@ HUlib_keyInIText
   - `MUS_BASS_LINE_MIDI` (macro, line 123) `#define MUS_BASS_LINE_MIDI`
   - `MUS_ARP_MAX` (macro, line 124) `#define MUS_ARP_MAX`
   - `DOOM_PCM_DRUM_SMP` (macro, line 126) `#define DOOM_PCM_DRUM_SMP`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`, `progs/minios_call.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomgeneric.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/w_wad.h`, `progs/doomgeneric/z_zone.h`, `progs/minios_call.h`
 
 ## progs/doomgeneric/i_scale.c
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -388,7 +388,7 @@ HUlib_keyInIText
   - `DRAW_PIXEL3` (macro, line 1194) `#define DRAW_PIXEL3`
   - `DRAW_PIXEL4` (macro, line 1276) `#define DRAW_PIXEL4`
   - `DRAW_PIXEL5` (macro, line 1387) `#define DRAW_PIXEL5`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/z_zone.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/z_zone.h`
 
 ## progs/doomgeneric/i_scale.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.
@@ -456,7 +456,7 @@ HUlib_keyInIText
   - `timidity_cfg_path` (variable, line 78) `extern char *timidity_cfg_path;`
   - `use_libsamplerate` (variable, line 443) `extern int use_libsamplerate;`
   - `libsamplerate_scale` (variable, line 444) `extern float libsamplerate_scale;`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/gusconf.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `progs/doomgeneric/config.h`, `progs/doomgeneric/doomfeatures.h`, `progs/doomgeneric/doomtype.h`, `progs/doomgeneric/gusconf.h`, `progs/doomgeneric/i_sound.h`, `progs/doomgeneric/i_video.h`, `progs/doomgeneric/m_argv.h`, `progs/doomgeneric/m_config.h`
 
 ## progs/doomgeneric/i_sound.h
 - Doc: Copyright(C) 1993-1996 Id Software, Inc.

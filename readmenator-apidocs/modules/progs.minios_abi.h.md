@@ -1,13 +1,13 @@
 # `progs/minios_abi.h`
 
-> Source: [progs/minios_abi.h:1](../../progs/minios_abi.h#L1) | language `h` | coverage 22.8% | [API index](../index.md)
+> Source: [progs/minios_abi.h:1](../../progs/minios_abi.h#L1) | language `h` | coverage 23.3% | [API index](../index.md)
 
 minios_abi.h -- Single source of truth for the MiniOS user-kernel ABI.
 
 ## Contents
 
-- **Functions:** [`MINIOS_SYS_SETTING`](#minios_sys_setting), [`DOOM_BACKBUF_ADDR`](#doom_backbuf_addr), [`range`](#range), [`ioprio`](#ioprio), [`time`](#time)
-- **Macros:** [`MINIOS_ABI_VERSION`](#minios_abi_version), [`MINIOS_ABI_CHECKSUM`](#minios_abi_checksum), [`MINIOS_ENTRY`](#minios_entry), [`MINIOS_USER_LOAD_BASE`](#minios_user_load_base), [`MINIOS_USER_LOAD_END`](#minios_user_load_end), [`MINIOS_USER_STACK_SIZE`](#minios_user_stack_size), [`MINIOS_USER_STACK_TOP`](#minios_user_stack_top), [`MINIOS_USER_STACK_BASE`](#minios_user_stack_base), [`MINIOS_USER_BRK_END`](#minios_user_brk_end), [`MINIOS_DOOM_BACKBUF_ADDR`](#minios_doom_backbuf_addr), [`MINIOS_DOOM_W`](#minios_doom_w), [`MINIOS_FB_ADDR`](#minios_fb_addr), [`MINIOS_NK_BACKBUF_ADDR`](#minios_nk_backbuf_addr), [`MINIOS_NK_W`](#minios_nk_w), [`MINIOS_LDSO_BASE`](#minios_ldso_base), [`MINIOS_LDSO_SIZE`](#minios_ldso_size), [`MINIOS_LDSO_END`](#minios_ldso_end), [`MINIOS_NK_RGB_ADDR`](#minios_nk_rgb_addr), [`MINIOS_NK_RGB_BYTES`](#minios_nk_rgb_bytes), [`MINIOS_GFX_XRGB_ADDR`](#minios_gfx_xrgb_addr), [`MINIOS_GFX_XRGB_MAX_BYTES`](#minios_gfx_xrgb_max_bytes), [`MINIOS_GFX_XRGB_BPP`](#minios_gfx_xrgb_bpp), [`MINIOS_HEAP_BASE`](#minios_heap_base), [`MINIOS_HEAP_SIZE`](#minios_heap_size), [`MINIOS_PCI_MMIO_SIZE`](#minios_pci_mmio_size), [`MINIOS_DEV_MMIO_VBASE`](#minios_dev_mmio_vbase), [`MINIOS_FB_WIDTH_MAX`](#minios_fb_width_max), [`MINIOS_FB_HEIGHT_MAX`](#minios_fb_height_max), [`MINIOS_ARM64_CALL_BASE`](#minios_arm64_call_base), [`MINIOS_SYS_READ`](#minios_sys_read), [`MINIOS_SYS_WRITE`](#minios_sys_write), [`MINIOS_SYS_OPEN`](#minios_sys_open), [`MINIOS_SYS_CLOSE`](#minios_sys_close), [`MINIOS_SYS_FSTAT`](#minios_sys_fstat), [`MINIOS_SYS_POLL`](#minios_sys_poll), [`MINIOS_SYS_LSEEK`](#minios_sys_lseek), [`MINIOS_SYS_MMAP`](#minios_sys_mmap), [`MINIOS_SYS_MPROTECT`](#minios_sys_mprotect), [`MINIOS_SYS_MUNMAP`](#minios_sys_munmap), [`MINIOS_SYS_BRK`](#minios_sys_brk), [`MINIOS_SYS_RT_SIGACTION`](#minios_sys_rt_sigaction), [`MINIOS_SYS_RT_SIGPROCMASK`](#minios_sys_rt_sigprocmask), [`MINIOS_SYS_IOCTL`](#minios_sys_ioctl), [`MINIOS_SYS_WRITEV`](#minios_sys_writev), [`MINIOS_SYS_ACCESS`](#minios_sys_access), [`MINIOS_SYS_SCHED_YIELD`](#minios_sys_sched_yield), [`MINIOS_SYS_GETPID`](#minios_sys_getpid), [`MINIOS_SYS_SOCKET`](#minios_sys_socket), [`MINIOS_SYS_CONNECT`](#minios_sys_connect), [`MINIOS_SYS_SENDTO`](#minios_sys_sendto), [`MINIOS_SYS_RECVFROM`](#minios_sys_recvfrom), [`MINIOS_SYS_SHUTDOWN`](#minios_sys_shutdown), [`MINIOS_SYS_FORK`](#minios_sys_fork), [`MINIOS_SYS_VFORK`](#minios_sys_vfork), [`MINIOS_SYS_EXECVE`](#minios_sys_execve), [`MINIOS_SYS_EXIT`](#minios_sys_exit), [`MINIOS_SYS_WAIT4`](#minios_sys_wait4), [`MINIOS_SYS_KILL`](#minios_sys_kill), [`MINIOS_SYS_UNAME`](#minios_sys_uname), [`MINIOS_SYS_UNLINK`](#minios_sys_unlink), [`MINIOS_SYS_RENAME`](#minios_sys_rename), [`MINIOS_SYS_READLINK`](#minios_sys_readlink), [`MINIOS_SYS_GETTID`](#minios_sys_gettid), [`MINIOS_SYS_FLOCK`](#minios_sys_flock), [`MINIOS_SYS_FSYNC`](#minios_sys_fsync), [`MINIOS_SYS_FDATASYNC`](#minios_sys_fdatasync), [`MINIOS_SYS_GETCWD`](#minios_sys_getcwd), [`MINIOS_SYS_GETTIMEOFDAY`](#minios_sys_gettimeofday), [`MINIOS_SYS_ARCH_PRCTL`](#minios_sys_arch_prctl), [`MINIOS_SYS_OPENAT`](#minios_sys_openat), [`MINIOS_SYS_NEWFSTATAT`](#minios_sys_newfstatat), [`MINIOS_SYS_STATX`](#minios_sys_statx), [`MINIOS_SYS_SET_ROBUST_LIST`](#minios_sys_set_robust_list), [`MINIOS_SYS_PRLIMIT64`](#minios_sys_prlimit64), [`MINIOS_SYS_GETRANDOM`](#minios_sys_getrandom), [`MINIOS_SYS_RSEQ`](#minios_sys_rseq), [`MINIOS_SYS_EXIT_GROUP`](#minios_sys_exit_group), [`MINIOS_SYS_SET_TID_ADDRESS`](#minios_sys_set_tid_address), [`MINIOS_SYS_CLOCK_GETTIME`](#minios_sys_clock_gettime), [`MINIOS_SYS_TGKILL`](#minios_sys_tgkill), [`MINIOS_SYS_DNS`](#minios_sys_dns), [`MINIOS_SYS_TLS_HANDSHAKE`](#minios_sys_tls_handshake), [`MINIOS_SYS_TLS_SEND`](#minios_sys_tls_send), [`MINIOS_SYS_TLS_RECV`](#minios_sys_tls_recv), [`MINIOS_SYS_TIME`](#minios_sys_time), [`MINIOS_SYS_KBD`](#minios_sys_kbd), [`MINIOS_SYS_PALETTE`](#minios_sys_palette), [`MINIOS_SYS_KBD_RAW`](#minios_sys_kbd_raw), [`MINIOS_SYS_VGA_MODE`](#minios_sys_vga_mode), [`MINIOS_SYS_PCSPK_INIT`](#minios_sys_pcspk_init), [`MINIOS_SYS_PCSPK_TONE`](#minios_sys_pcspk_tone), [`MINIOS_SYS_DOOM_FRAME`](#minios_sys_doom_frame), [`MINIOS_SYS_RTC`](#minios_sys_rtc), [`MINIOS_SYS_FB_INFO`](#minios_sys_fb_info), [`MINIOS_SYS_PCSPK_VOL`](#minios_sys_pcspk_vol), [`MINIOS_SYS_SPAWN`](#minios_sys_spawn), [`MINIOS_SYS_LZ4_COMPRESS`](#minios_sys_lz4_compress), [`MINIOS_SYS_LZ4_DECOMPRESS`](#minios_sys_lz4_decompress), [`MINIOS_SYS_MOUSE`](#minios_sys_mouse), [`MINIOS_SYS_NK_FRAME`](#minios_sys_nk_frame), [`MINIOS_SYS_SB16_OPEN`](#minios_sys_sb16_open), [`MINIOS_SYS_SB16_SUBMIT`](#minios_sys_sb16_submit), [`MINIOS_SYS_GFX_SET_TITLE`](#minios_sys_gfx_set_title), [`MINIOS_SYS_SB16_PUMP`](#minios_sys_sb16_pump), [`MINIOS_SYS_SB16_STREAM_OPEN`](#minios_sys_sb16_stream_open), [`MINIOS_SYS_SB16_STREAM_CLOSE`](#minios_sys_sb16_stream_close), [`MINIOS_SYS_SB16_STREAM_SUBMIT`](#minios_sys_sb16_stream_submit), [`MINIOS_SYS_SB16_STREAM_VOLUME`](#minios_sys_sb16_stream_volume), [`MINIOS_SYS_THREAD_SPAWN`](#minios_sys_thread_spawn), [`MINIOS_SYS_FUTEX_WAIT`](#minios_sys_futex_wait), [`MINIOS_SYS_FUTEX_WAKE`](#minios_sys_futex_wake), [`MINIOS_SYS_SUBMIT_BATCH`](#minios_sys_submit_batch), [`MINIOS_SYS_GETC_RAW`](#minios_sys_getc_raw), [`MINIOS_SYS_GFX_PRESENT`](#minios_sys_gfx_present), [`MINIOS_SYS_SECCOMP`](#minios_sys_seccomp), [`MINIOS_SYS_NICE`](#minios_sys_nice), [`MINIOS_SYS_RLIMIT`](#minios_sys_rlimit), [`MINIOS_SYS_DIR_LIST`](#minios_sys_dir_list), [`MINIOS_SYS_GFX_ZOOM`](#minios_sys_gfx_zoom), [`MINIOS_SYS_WL_ATTACH`](#minios_sys_wl_attach), [`MINIOS_SYS_WL_COMMIT`](#minios_sys_wl_commit), [`MINIOS_SYS_WL_INPUT`](#minios_sys_wl_input), [`MINIOS_SYS_PCM2_OPEN`](#minios_sys_pcm2_open), [`MINIOS_SYS_PCM2_WRITE`](#minios_sys_pcm2_write), [`MINIOS_SYS_PCM2_CLOSE`](#minios_sys_pcm2_close), [`MINIOS_SYS_CLIP_SET`](#minios_sys_clip_set), [`MINIOS_SYS_CLIP_GET`](#minios_sys_clip_get), [`MINIOS_SYS_MINFO`](#minios_sys_minfo), [`MINIOS_SYS_SETTING`](#minios_sys_setting), [`MINIOS_SETTING_ROW`](#minios_setting_row), [`MINIOS_SETTING_SET`](#minios_setting_set), [`MINIOS_SYS_LOGIN`](#minios_sys_login), [`MINIOS_PCM2_NONBLOCK`](#minios_pcm2_nonblock), [`MINIOS_PCM2_RATE`](#minios_pcm2_rate), [`MINIOS_PCM2_FRAG`](#minios_pcm2_frag), [`MINIOS_SYS_CLONE`](#minios_sys_clone), [`MINIOS_GFX_BUF_GAME`](#minios_gfx_buf_game), [`MINIOS_GFX_BUF_NK`](#minios_gfx_buf_nk), [`MINIOS_GFX_BUF_NK_RGB`](#minios_gfx_buf_nk_rgb), [`MINIOS_GFX_BUF_XRGB`](#minios_gfx_buf_xrgb), [`MINIOS_GFX_VIEW_WORDS`](#minios_gfx_view_words), [`MINIOS_GFX_VIEW_X`](#minios_gfx_view_x), [`MINIOS_GFX_VIEW_Y`](#minios_gfx_view_y), [`MINIOS_GFX_VIEW_W`](#minios_gfx_view_w), [`MINIOS_SYS_FRAMEBUFFER_COMMIT`](#minios_sys_framebuffer_commit), [`MINIOS_SYS_WINDOW_PRESENT`](#minios_sys_window_present), [`MINIOS_SYS_WINDOW_TITLE`](#minios_sys_window_title), [`MINIOS_GFX_ZOOM_NATIVE`](#minios_gfx_zoom_native), [`MINIOS_GFX_ZOOM_2X`](#minios_gfx_zoom_2x), [`MINIOS_GFX_ZOOM_FULLSCREEN`](#minios_gfx_zoom_fullscreen), [`MINIOS_GFX_ZOOM_WINDOWED`](#minios_gfx_zoom_windowed), [`SYS_TIME_MS`](#sys_time_ms), [`SYS_PALETTE`](#sys_palette), [`SYS_PCSPK_INIT`](#sys_pcspk_init), [`SYS_PCSPK_TONE`](#sys_pcspk_tone), [`SYS_RTC`](#sys_rtc), [`SYS_FB_INFO`](#sys_fb_info), [`SYS_PCSPK_VOL`](#sys_pcspk_vol), [`SYS_SPAWN`](#sys_spawn), [`SYS_TIME`](#sys_time), [`SYS_WRITE`](#sys_write), [`MINIOS_EABI_MISMATCH`](#minios_eabi_mismatch), [`MINIOS_NOTE_NAME`](#minios_note_name), [`MINIOS_NOTE_PROCESS`](#minios_note_process), [`MINIOS_NOTE_SIGN`](#minios_note_sign)
+- **Functions:** [`MINIOS_SYS_SETTING`](#minios_sys_setting), [`DOOM_BACKBUF_ADDR`](#doom_backbuf_addr), [`range`](#range), [`time`](#time)
+- **Macros:** [`MINIOS_ABI_VERSION`](#minios_abi_version), [`MINIOS_ABI_CHECKSUM`](#minios_abi_checksum), [`MINIOS_ENTRY`](#minios_entry), [`MINIOS_USER_LOAD_BASE`](#minios_user_load_base), [`MINIOS_USER_LOAD_END`](#minios_user_load_end), [`MINIOS_USER_STACK_SIZE`](#minios_user_stack_size), [`MINIOS_USER_STACK_TOP`](#minios_user_stack_top), [`MINIOS_USER_STACK_BASE`](#minios_user_stack_base), [`MINIOS_USER_BRK_END`](#minios_user_brk_end), [`MINIOS_DOOM_BACKBUF_ADDR`](#minios_doom_backbuf_addr), [`MINIOS_DOOM_W`](#minios_doom_w), [`MINIOS_FB_ADDR`](#minios_fb_addr), [`MINIOS_NK_BACKBUF_ADDR`](#minios_nk_backbuf_addr), [`MINIOS_NK_W`](#minios_nk_w), [`MINIOS_LDSO_BASE`](#minios_ldso_base), [`MINIOS_LDSO_SIZE`](#minios_ldso_size), [`MINIOS_LDSO_END`](#minios_ldso_end), [`MINIOS_NK_RGB_ADDR`](#minios_nk_rgb_addr), [`MINIOS_NK_RGB_BYTES`](#minios_nk_rgb_bytes), [`MINIOS_GFX_XRGB_ADDR`](#minios_gfx_xrgb_addr), [`MINIOS_GFX_XRGB_MAX_BYTES`](#minios_gfx_xrgb_max_bytes), [`MINIOS_GFX_XRGB_BPP`](#minios_gfx_xrgb_bpp), [`MINIOS_HEAP_BASE`](#minios_heap_base), [`MINIOS_HEAP_SIZE`](#minios_heap_size), [`MINIOS_PCI_MMIO_SIZE`](#minios_pci_mmio_size), [`MINIOS_DEV_MMIO_VBASE`](#minios_dev_mmio_vbase), [`MINIOS_FB_WIDTH_MAX`](#minios_fb_width_max), [`MINIOS_FB_HEIGHT_MAX`](#minios_fb_height_max), [`MINIOS_PORT_CALL_BASE`](#minios_port_call_base), [`MINIOS_SYS_READ`](#minios_sys_read), [`MINIOS_SYS_WRITE`](#minios_sys_write), [`MINIOS_SYS_OPEN`](#minios_sys_open), [`MINIOS_SYS_CLOSE`](#minios_sys_close), [`MINIOS_SYS_FSTAT`](#minios_sys_fstat), [`MINIOS_SYS_POLL`](#minios_sys_poll), [`MINIOS_SYS_LSEEK`](#minios_sys_lseek), [`MINIOS_SYS_MMAP`](#minios_sys_mmap), [`MINIOS_SYS_MPROTECT`](#minios_sys_mprotect), [`MINIOS_SYS_MUNMAP`](#minios_sys_munmap), [`MINIOS_SYS_BRK`](#minios_sys_brk), [`MINIOS_SYS_RT_SIGACTION`](#minios_sys_rt_sigaction), [`MINIOS_SYS_RT_SIGPROCMASK`](#minios_sys_rt_sigprocmask), [`MINIOS_SYS_IOCTL`](#minios_sys_ioctl), [`MINIOS_SYS_WRITEV`](#minios_sys_writev), [`MINIOS_SYS_ACCESS`](#minios_sys_access), [`MINIOS_SYS_SCHED_YIELD`](#minios_sys_sched_yield), [`MINIOS_SYS_GETPID`](#minios_sys_getpid), [`MINIOS_SYS_SOCKET`](#minios_sys_socket), [`MINIOS_SYS_CONNECT`](#minios_sys_connect), [`MINIOS_SYS_SENDTO`](#minios_sys_sendto), [`MINIOS_SYS_RECVFROM`](#minios_sys_recvfrom), [`MINIOS_SYS_SHUTDOWN`](#minios_sys_shutdown), [`MINIOS_SYS_FORK`](#minios_sys_fork), [`MINIOS_SYS_VFORK`](#minios_sys_vfork), [`MINIOS_SYS_EXECVE`](#minios_sys_execve), [`MINIOS_SYS_EXIT`](#minios_sys_exit), [`MINIOS_SYS_WAIT4`](#minios_sys_wait4), [`MINIOS_SYS_KILL`](#minios_sys_kill), [`MINIOS_SYS_UNAME`](#minios_sys_uname), [`MINIOS_SYS_UNLINK`](#minios_sys_unlink), [`MINIOS_SYS_RENAME`](#minios_sys_rename), [`MINIOS_SYS_READLINK`](#minios_sys_readlink), [`MINIOS_SYS_GETTID`](#minios_sys_gettid), [`MINIOS_SYS_FLOCK`](#minios_sys_flock), [`MINIOS_SYS_FSYNC`](#minios_sys_fsync), [`MINIOS_SYS_FDATASYNC`](#minios_sys_fdatasync), [`MINIOS_SYS_GETCWD`](#minios_sys_getcwd), [`MINIOS_SYS_GETTIMEOFDAY`](#minios_sys_gettimeofday), [`MINIOS_SYS_ARCH_PRCTL`](#minios_sys_arch_prctl), [`MINIOS_SYS_OPENAT`](#minios_sys_openat), [`MINIOS_SYS_NEWFSTATAT`](#minios_sys_newfstatat), [`MINIOS_SYS_STATX`](#minios_sys_statx), [`MINIOS_SYS_SET_ROBUST_LIST`](#minios_sys_set_robust_list), [`MINIOS_SYS_PRLIMIT64`](#minios_sys_prlimit64), [`MINIOS_SYS_GETRANDOM`](#minios_sys_getrandom), [`MINIOS_SYS_RSEQ`](#minios_sys_rseq), [`MINIOS_SYS_EXIT_GROUP`](#minios_sys_exit_group), [`MINIOS_SYS_SET_TID_ADDRESS`](#minios_sys_set_tid_address), [`MINIOS_SYS_CLOCK_GETTIME`](#minios_sys_clock_gettime), [`MINIOS_SYS_TGKILL`](#minios_sys_tgkill), [`MINIOS_SYS_DNS`](#minios_sys_dns), [`MINIOS_SYS_TLS_HANDSHAKE`](#minios_sys_tls_handshake), [`MINIOS_SYS_TLS_SEND`](#minios_sys_tls_send), [`MINIOS_SYS_TLS_RECV`](#minios_sys_tls_recv), [`MINIOS_SYS_TIME`](#minios_sys_time), [`MINIOS_SYS_KBD`](#minios_sys_kbd), [`MINIOS_SYS_PALETTE`](#minios_sys_palette), [`MINIOS_SYS_KBD_RAW`](#minios_sys_kbd_raw), [`MINIOS_SYS_VGA_MODE`](#minios_sys_vga_mode), [`MINIOS_SYS_PCSPK_INIT`](#minios_sys_pcspk_init), [`MINIOS_SYS_PCSPK_TONE`](#minios_sys_pcspk_tone), [`MINIOS_SYS_DOOM_FRAME`](#minios_sys_doom_frame), [`MINIOS_SYS_RTC`](#minios_sys_rtc), [`MINIOS_SYS_FB_INFO`](#minios_sys_fb_info), [`MINIOS_SYS_PCSPK_VOL`](#minios_sys_pcspk_vol), [`MINIOS_SYS_SPAWN`](#minios_sys_spawn), [`MINIOS_SYS_LZ4_COMPRESS`](#minios_sys_lz4_compress), [`MINIOS_SYS_LZ4_DECOMPRESS`](#minios_sys_lz4_decompress), [`MINIOS_SYS_MOUSE`](#minios_sys_mouse), [`MINIOS_SYS_NK_FRAME`](#minios_sys_nk_frame), [`MINIOS_SYS_SB16_OPEN`](#minios_sys_sb16_open), [`MINIOS_SYS_SB16_SUBMIT`](#minios_sys_sb16_submit), [`MINIOS_SYS_GFX_SET_TITLE`](#minios_sys_gfx_set_title), [`MINIOS_SYS_SB16_PUMP`](#minios_sys_sb16_pump), [`MINIOS_SYS_SB16_STREAM_OPEN`](#minios_sys_sb16_stream_open), [`MINIOS_SYS_SB16_STREAM_CLOSE`](#minios_sys_sb16_stream_close), [`MINIOS_SYS_SB16_STREAM_SUBMIT`](#minios_sys_sb16_stream_submit), [`MINIOS_SYS_SB16_STREAM_VOLUME`](#minios_sys_sb16_stream_volume), [`MINIOS_SYS_THREAD_SPAWN`](#minios_sys_thread_spawn), [`MINIOS_SYS_FUTEX_WAIT`](#minios_sys_futex_wait), [`MINIOS_SYS_FUTEX_WAKE`](#minios_sys_futex_wake), [`MINIOS_SYS_SUBMIT_BATCH`](#minios_sys_submit_batch), [`MINIOS_SYS_GETC_RAW`](#minios_sys_getc_raw), [`MINIOS_SYS_GFX_PRESENT`](#minios_sys_gfx_present), [`MINIOS_SYS_SECCOMP`](#minios_sys_seccomp), [`MINIOS_SYS_NICE`](#minios_sys_nice), [`MINIOS_SYS_RLIMIT`](#minios_sys_rlimit), [`MINIOS_SYS_DIR_LIST`](#minios_sys_dir_list), [`MINIOS_SYS_GFX_ZOOM`](#minios_sys_gfx_zoom), [`MINIOS_SYS_WL_ATTACH`](#minios_sys_wl_attach), [`MINIOS_SYS_WL_COMMIT`](#minios_sys_wl_commit), [`MINIOS_SYS_WL_INPUT`](#minios_sys_wl_input), [`MINIOS_SYS_PCM2_OPEN`](#minios_sys_pcm2_open), [`MINIOS_SYS_PCM2_WRITE`](#minios_sys_pcm2_write), [`MINIOS_SYS_PCM2_CLOSE`](#minios_sys_pcm2_close), [`MINIOS_SYS_CLIP_SET`](#minios_sys_clip_set), [`MINIOS_SYS_CLIP_GET`](#minios_sys_clip_get), [`MINIOS_SYS_MINFO`](#minios_sys_minfo), [`MINIOS_SYS_SETTING`](#minios_sys_setting), [`MINIOS_SYS_PLEDGE`](#minios_sys_pledge), [`MINIOS_SYS_UNVEIL`](#minios_sys_unveil), [`MINIOS_SETTING_ROW`](#minios_setting_row), [`MINIOS_SETTING_SET`](#minios_setting_set), [`MINIOS_SYS_LOGIN`](#minios_sys_login), [`MINIOS_PCM2_NONBLOCK`](#minios_pcm2_nonblock), [`MINIOS_PCM2_RATE`](#minios_pcm2_rate), [`MINIOS_PCM2_FRAG`](#minios_pcm2_frag), [`MINIOS_SYS_CLONE`](#minios_sys_clone), [`MINIOS_GFX_BUF_GAME`](#minios_gfx_buf_game), [`MINIOS_GFX_BUF_NK`](#minios_gfx_buf_nk), [`MINIOS_GFX_BUF_NK_RGB`](#minios_gfx_buf_nk_rgb), [`MINIOS_GFX_BUF_XRGB`](#minios_gfx_buf_xrgb), [`MINIOS_GFX_VIEW_WORDS`](#minios_gfx_view_words), [`MINIOS_GFX_VIEW_X`](#minios_gfx_view_x), [`MINIOS_GFX_VIEW_Y`](#minios_gfx_view_y), [`MINIOS_GFX_VIEW_W`](#minios_gfx_view_w), [`MINIOS_SYS_FRAMEBUFFER_COMMIT`](#minios_sys_framebuffer_commit), [`MINIOS_SYS_WINDOW_PRESENT`](#minios_sys_window_present), [`MINIOS_SYS_WINDOW_TITLE`](#minios_sys_window_title), [`MINIOS_GFX_ZOOM_NATIVE`](#minios_gfx_zoom_native), [`MINIOS_GFX_ZOOM_2X`](#minios_gfx_zoom_2x), [`MINIOS_GFX_ZOOM_FULLSCREEN`](#minios_gfx_zoom_fullscreen), [`MINIOS_GFX_ZOOM_WINDOWED`](#minios_gfx_zoom_windowed), [`SYS_TIME_MS`](#sys_time_ms), [`SYS_PALETTE`](#sys_palette), [`SYS_PCSPK_INIT`](#sys_pcspk_init), [`SYS_PCSPK_TONE`](#sys_pcspk_tone), [`SYS_RTC`](#sys_rtc), [`SYS_FB_INFO`](#sys_fb_info), [`SYS_PCSPK_VOL`](#sys_pcspk_vol), [`SYS_SPAWN`](#sys_spawn), [`SYS_TIME`](#sys_time), [`SYS_WRITE`](#sys_write), [`MINIOS_EABI_MISMATCH`](#minios_eabi_mismatch), [`MINIOS_NOTE_NAME`](#minios_note_name), [`MINIOS_NOTE_PROCESS`](#minios_note_process), [`MINIOS_NOTE_SIGN`](#minios_note_sign)
 
 ## Functions
 
@@ -18,7 +18,7 @@ minios_abi.h -- Single source of truth for the MiniOS user-kernel ABI.
 `function` | [progs/minios_abi.h:48](../../progs/minios_abi.h#L48)
 
 ```c
-* v16: MINIOS_SYS_SETTING (340), the system settings call. */ #define MINIOS_ABI_VERSION 16 /* C...
+* v16: MINIOS_SYS_SETTING (340), the system settings call. * v17: MINIOS_SYS_PLEDGE (341) and MI...
 ```
 
 System settings (v16, 340: Linux never assigned 337-423 on x86-64).
@@ -33,7 +33,7 @@ ROW(row, buf, cap) reads one setting as tab-separated text: section, key, label,
 
 **Returns:** `* v16:`
 
-> **Inherited:** Documentation from [`MINIOS_SYS_SETTING`](#minios_sys_setting) (progs/minios_abi.h:455).
+> **Inherited:** Documentation from [`MINIOS_SYS_SETTING`](#minios_sys_setting) (progs/minios_abi.h:466).
 
 ---
 
@@ -41,7 +41,7 @@ ROW(row, buf, cap) reads one setting as tab-separated text: section, key, label,
 
 ### `DOOM_BACKBUF_ADDR`
 
-`function` | [progs/minios_abi.h:167](../../progs/minios_abi.h#L167)
+`function` | [progs/minios_abi.h:178](../../progs/minios_abi.h#L178)
 
 ```c
 * * All three sit in the reserved tail above DOOM_BACKBUF_ADDR (the brk cap), * so a growing heap or mmap region can never reach them. NK_BACKBUF sits * HIGHER than the framebuffer's maximum span: at
@@ -61,10 +61,10 @@ ROW(row, buf, cap) reads one setting as tab-separated text: section, key, label,
 
 ### `range`
 
-`function` | [progs/minios_abi.h:383](../../progs/minios_abi.h#L383)
+`function` | [progs/minios_abi.h:394](../../progs/minios_abi.h#L394)
 
 ```c
-* number inside the MiniOS window and outside the pcm2 range (246-248). */ #define MINIOS_SYS_LZ4_DECOMPRESS 255 #define MINIOS_SYS_MOUSE 219 #define MINIOS_SYS_NK_FRAME 220 #define MINIOS_SYS_SB16_OP
+* number inside the MiniOS window and outside the pcm2 range (246-248). */ #define MINIOS_SYS_LZ4_DECOMPRESS 255 #define MINIOS_SYS_MOUSE 335 #define MINIOS_SYS_NK_FRAME 220 #define MINIOS_SYS_SB16_OP
 ```
 
 **Parameters**
@@ -77,32 +77,11 @@ ROW(row, buf, cap) reads one setting as tab-separated text: section, key, label,
 
 ---
 
-<a id="ioprio"></a>
-
-### `ioprio`
-
-`function` | [progs/minios_abi.h:444](../../progs/minios_abi.h#L444)
-
-```c
-* MiniOS runs traps ioprio (no ionice port, glibc never calls it * implicitly), and a trapped call fails closed on selector validation, * the same class as the CLIP reuse of 249/250. Listed in * tools
-```
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `port` | `no ionice` |  |  |
-| `implicitly` | `glibc never calls it *` |  |  |
-
-**Returns:** `* MiniOS runs traps`
-
----
-
 <a id="time"></a>
 
 ### `time`
 
-`function` | [progs/minios_abi.h:461](../../progs/minios_abi.h#L461)
+`function` | [progs/minios_abi.h:478](../../progs/minios_abi.h#L478)
 
 ```c
 * pending request or active session at a time (-EBUSY);
@@ -116,6 +95,8 @@ ROW(row, buf, cap) reads one setting as tab-separated text: section, key, label,
 
 **Returns:** `* pending request or active session at a`
 
+*Called by:* [`tls_now_days`](headers.tls_port.h.md#tls_now_days)
+
 ---
 
 ## Macros
@@ -124,13 +105,13 @@ ROW(row, buf, cap) reads one setting as tab-separated text: section, key, label,
 
 ### `MINIOS_ABI_VERSION`
 
-`macro` | [progs/minios_abi.h:49](../../progs/minios_abi.h#L49)
+`macro` | [progs/minios_abi.h:54](../../progs/minios_abi.h#L54)
 
 ```c
 #define MINIOS_ABI_VERSION
 ```
 
-v13: lz4_decompress moved 217 -> 255 (217 is Linux getdents64; 248 was already the pcm2 close number, so the two MiniOS numbers collided and only the last table entry survived). v14: MINIOS_SYS_LOGIN (256) hands a verified account identity to the native shell. v15: GFX_PRESENT buffer id 3, a caller-sized XRGB8888 surface at MINIOS_GFX_XRGB_ADDR (large windows; the 800x360 buffers are unchanged). v16: MINIOS_SYS_SETTING (340), the system settings call.
+v13: lz4_decompress moved 217 -> 255 (217 is Linux getdents64; 248 was already the pcm2 close number, so the two MiniOS numbers collided and only the last table entry survived). v14: MINIOS_SYS_LOGIN (256) hands a verified account identity to the native shell. v15: GFX_PRESENT buffer id 3, a caller-sized XRGB8888 surface at MINIOS_GFX_XRGB_ADDR (large windows; the 800x360 buffers are unchanged). v16: MINIOS_SYS_SETTING (340), the system settings call. v17: MINIOS_SYS_PLEDGE (341) and MINIOS_SYS_UNVEIL (342). v18: mouse (219 -> 335), sb16_open (221 -> 336), sb16_stream_submit (232 -> 337), sb16_stream_volume (233 -> 338) and pcm2_write (247 -> 339) leave the Linux numbers for restart_syscall, fadvise64, epoll_wait, epoll_ctl and waitid.
 
 ---
 
@@ -138,7 +119,7 @@ v13: lz4_decompress moved 217 -> 255 (217 is Linux getdents64; 248 was already t
 
 ### `MINIOS_ABI_CHECKSUM`
 
-`macro` | [progs/minios_abi.h:53](../../progs/minios_abi.h#L53)
+`macro` | [progs/minios_abi.h:58](../../progs/minios_abi.h#L58)
 
 ```c
 #define MINIOS_ABI_CHECKSUM
@@ -154,7 +135,7 @@ Recomputed by the kernel at load time for verification.
 
 ### `MINIOS_ENTRY`
 
-`macro` | [progs/minios_abi.h:116](../../progs/minios_abi.h#L116)
+`macro` | [progs/minios_abi.h:127](../../progs/minios_abi.h#L127)
 
 ```c
 #define MINIOS_ENTRY(fn)
@@ -180,7 +161,7 @@ rebuild can silently change.
 
 ### `MINIOS_USER_LOAD_BASE`
 
-`macro` | [progs/minios_abi.h:152](../../progs/minios_abi.h#L152)
+`macro` | [progs/minios_abi.h:163](../../progs/minios_abi.h#L163)
 
 ```c
 #define MINIOS_USER_LOAD_BASE
@@ -214,7 +195,7 @@ Layout (low to high):
 
 ### `MINIOS_USER_LOAD_END`
 
-`macro` | [progs/minios_abi.h:153](../../progs/minios_abi.h#L153)
+`macro` | [progs/minios_abi.h:164](../../progs/minios_abi.h#L164)
 
 ```c
 #define MINIOS_USER_LOAD_END
@@ -226,7 +207,7 @@ Layout (low to high):
 
 ### `MINIOS_USER_STACK_SIZE`
 
-`macro` | [progs/minios_abi.h:154](../../progs/minios_abi.h#L154)
+`macro` | [progs/minios_abi.h:165](../../progs/minios_abi.h#L165)
 
 ```c
 #define MINIOS_USER_STACK_SIZE
@@ -238,7 +219,7 @@ Layout (low to high):
 
 ### `MINIOS_USER_STACK_TOP`
 
-`macro` | [progs/minios_abi.h:155](../../progs/minios_abi.h#L155)
+`macro` | [progs/minios_abi.h:166](../../progs/minios_abi.h#L166)
 
 ```c
 #define MINIOS_USER_STACK_TOP
@@ -250,7 +231,7 @@ Layout (low to high):
 
 ### `MINIOS_USER_STACK_BASE`
 
-`macro` | [progs/minios_abi.h:156](../../progs/minios_abi.h#L156)
+`macro` | [progs/minios_abi.h:167](../../progs/minios_abi.h#L167)
 
 ```c
 #define MINIOS_USER_STACK_BASE
@@ -262,7 +243,7 @@ Layout (low to high):
 
 ### `MINIOS_USER_BRK_END`
 
-`macro` | [progs/minios_abi.h:157](../../progs/minios_abi.h#L157)
+`macro` | [progs/minios_abi.h:168](../../progs/minios_abi.h#L168)
 
 ```c
 #define MINIOS_USER_BRK_END
@@ -274,7 +255,7 @@ Layout (low to high):
 
 ### `MINIOS_DOOM_BACKBUF_ADDR`
 
-`macro` | [progs/minios_abi.h:174](../../progs/minios_abi.h#L174)
+`macro` | [progs/minios_abi.h:185](../../progs/minios_abi.h#L185)
 
 ```c
 #define MINIOS_DOOM_BACKBUF_ADDR
@@ -298,7 +279,7 @@ framebuffer's second page-table slot, rendering the dock/taskbar black).
 
 ### `MINIOS_DOOM_W`
 
-`macro` | [progs/minios_abi.h:175](../../progs/minios_abi.h#L175)
+`macro` | [progs/minios_abi.h:186](../../progs/minios_abi.h#L186)
 
 ```c
 #define MINIOS_DOOM_W
@@ -310,7 +291,7 @@ framebuffer's second page-table slot, rendering the dock/taskbar black).
 
 ### `MINIOS_FB_ADDR`
 
-`macro` | [progs/minios_abi.h:177](../../progs/minios_abi.h#L177)
+`macro` | [progs/minios_abi.h:188](../../progs/minios_abi.h#L188)
 
 ```c
 #define MINIOS_FB_ADDR
@@ -322,7 +303,7 @@ framebuffer's second page-table slot, rendering the dock/taskbar black).
 
 ### `MINIOS_NK_BACKBUF_ADDR`
 
-`macro` | [progs/minios_abi.h:178](../../progs/minios_abi.h#L178)
+`macro` | [progs/minios_abi.h:189](../../progs/minios_abi.h#L189)
 
 ```c
 #define MINIOS_NK_BACKBUF_ADDR
@@ -334,7 +315,7 @@ framebuffer's second page-table slot, rendering the dock/taskbar black).
 
 ### `MINIOS_NK_W`
 
-`macro` | [progs/minios_abi.h:179](../../progs/minios_abi.h#L179)
+`macro` | [progs/minios_abi.h:190](../../progs/minios_abi.h#L190)
 
 ```c
 #define MINIOS_NK_W
@@ -346,7 +327,7 @@ framebuffer's second page-table slot, rendering the dock/taskbar black).
 
 ### `MINIOS_LDSO_BASE`
 
-`macro` | [progs/minios_abi.h:195](../../progs/minios_abi.h#L195)
+`macro` | [progs/minios_abi.h:206](../../progs/minios_abi.h#L206)
 
 ```c
 #define MINIOS_LDSO_BASE
@@ -362,7 +343,7 @@ The kernel assigns each library a base inside this region on first use (bump all
 
 ### `MINIOS_LDSO_SIZE`
 
-`macro` | [progs/minios_abi.h:196](../../progs/minios_abi.h#L196)
+`macro` | [progs/minios_abi.h:207](../../progs/minios_abi.h#L207)
 
 ```c
 #define MINIOS_LDSO_SIZE
@@ -374,7 +355,7 @@ The kernel assigns each library a base inside this region on first use (bump all
 
 ### `MINIOS_LDSO_END`
 
-`macro` | [progs/minios_abi.h:197](../../progs/minios_abi.h#L197)
+`macro` | [progs/minios_abi.h:208](../../progs/minios_abi.h#L208)
 
 ```c
 #define MINIOS_LDSO_END
@@ -386,7 +367,7 @@ The kernel assigns each library a base inside this region on first use (bump all
 
 ### `MINIOS_NK_RGB_ADDR`
 
-`macro` | [progs/minios_abi.h:205](../../progs/minios_abi.h#L205)
+`macro` | [progs/minios_abi.h:216](../../progs/minios_abi.h#L216)
 
 ```c
 #define MINIOS_NK_RGB_ADDR
@@ -402,7 +383,7 @@ Sits clear of the framebuffer's worst span (FB + 3 MB = 0x0B500000), the indexed
 
 ### `MINIOS_NK_RGB_BYTES`
 
-`macro` | [progs/minios_abi.h:206](../../progs/minios_abi.h#L206)
+`macro` | [progs/minios_abi.h:217](../../progs/minios_abi.h#L217)
 
 ```c
 #define MINIOS_NK_RGB_BYTES
@@ -414,7 +395,7 @@ Sits clear of the framebuffer's worst span (FB + 3 MB = 0x0B500000), the indexed
 
 ### `MINIOS_GFX_XRGB_ADDR`
 
-`macro` | [progs/minios_abi.h:215](../../progs/minios_abi.h#L215)
+`macro` | [progs/minios_abi.h:226](../../progs/minios_abi.h#L226)
 
 ```c
 #define MINIOS_GFX_XRGB_ADDR
@@ -430,7 +411,7 @@ It takes the free tail between the RGB buffer (ends 0x0B7D2E00) and the 2 MB pag
 
 ### `MINIOS_GFX_XRGB_MAX_BYTES`
 
-`macro` | [progs/minios_abi.h:216](../../progs/minios_abi.h#L216)
+`macro` | [progs/minios_abi.h:227](../../progs/minios_abi.h#L227)
 
 ```c
 #define MINIOS_GFX_XRGB_MAX_BYTES
@@ -442,7 +423,7 @@ It takes the free tail between the RGB buffer (ends 0x0B7D2E00) and the 2 MB pag
 
 ### `MINIOS_GFX_XRGB_BPP`
 
-`macro` | [progs/minios_abi.h:217](../../progs/minios_abi.h#L217)
+`macro` | [progs/minios_abi.h:228](../../progs/minios_abi.h#L228)
 
 ```c
 #define MINIOS_GFX_XRGB_BPP
@@ -454,7 +435,7 @@ It takes the free tail between the RGB buffer (ends 0x0B7D2E00) and the 2 MB pag
 
 ### `MINIOS_HEAP_BASE`
 
-`macro` | [progs/minios_abi.h:222](../../progs/minios_abi.h#L222)
+`macro` | [progs/minios_abi.h:233](../../progs/minios_abi.h#L233)
 
 ```c
 #define MINIOS_HEAP_BASE
@@ -468,7 +449,7 @@ It takes the free tail between the RGB buffer (ends 0x0B7D2E00) and the 2 MB pag
 
 ### `MINIOS_HEAP_SIZE`
 
-`macro` | [progs/minios_abi.h:228](../../progs/minios_abi.h#L228)
+`macro` | [progs/minios_abi.h:239](../../progs/minios_abi.h#L239)
 
 ```c
 #define MINIOS_HEAP_SIZE
@@ -484,7 +465,7 @@ Every user page and page table lives on this heap, so it bounds all user memory;
 
 ### `MINIOS_PCI_MMIO_SIZE`
 
-`macro` | [progs/minios_abi.h:252](../../progs/minios_abi.h#L252)
+`macro` | [progs/minios_abi.h:263](../../progs/minios_abi.h#L263)
 
 ```c
 #define MINIOS_PCI_MMIO_SIZE
@@ -511,7 +492,7 @@ program can never see or forge a device address.
 
 ### `MINIOS_DEV_MMIO_VBASE`
 
-`macro` | [progs/minios_abi.h:264](../../progs/minios_abi.h#L264)
+`macro` | [progs/minios_abi.h:275](../../progs/minios_abi.h#L275)
 
 ```c
 #define MINIOS_DEV_MMIO_VBASE
@@ -531,7 +512,7 @@ or write a device register through it.
 
 ### `MINIOS_FB_WIDTH_MAX`
 
-`macro` | [progs/minios_abi.h:269](../../progs/minios_abi.h#L269)
+`macro` | [progs/minios_abi.h:280](../../progs/minios_abi.h#L280)
 
 ```c
 #define MINIOS_FB_WIDTH_MAX
@@ -545,7 +526,7 @@ or write a device register through it.
 
 ### `MINIOS_FB_HEIGHT_MAX`
 
-`macro` | [progs/minios_abi.h:270](../../progs/minios_abi.h#L270)
+`macro` | [progs/minios_abi.h:281](../../progs/minios_abi.h#L281)
 
 ```c
 #define MINIOS_FB_HEIGHT_MAX
@@ -553,17 +534,17 @@ or write a device register through it.
 
 ---
 
-<a id="minios_arm64_call_base"></a>
+<a id="minios_port_call_base"></a>
 
-### `MINIOS_ARM64_CALL_BASE`
+### `MINIOS_PORT_CALL_BASE`
 
-`macro` | [progs/minios_abi.h:289](../../progs/minios_abi.h#L289)
+`macro` | [progs/minios_abi.h:300](../../progs/minios_abi.h#L300)
 
 ```c
-#define MINIOS_ARM64_CALL_BASE
+#define MINIOS_PORT_CALL_BASE
 ```
 
-Added to every native number on arm64, where Linux uses 200-291 for its own calls (progs/minios_call.h).
+Added to every native number on arm64 and riscv64, where Linux uses 200-291 for its own calls (progs/minios_call.h).
 
 ---
 
@@ -571,7 +552,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_READ`
 
-`macro` | [progs/minios_abi.h:292](../../progs/minios_abi.h#L292)
+`macro` | [progs/minios_abi.h:303](../../progs/minios_abi.h#L303)
 
 ```c
 #define MINIOS_SYS_READ
@@ -585,7 +566,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_WRITE`
 
-`macro` | [progs/minios_abi.h:293](../../progs/minios_abi.h#L293)
+`macro` | [progs/minios_abi.h:304](../../progs/minios_abi.h#L304)
 
 ```c
 #define MINIOS_SYS_WRITE
@@ -597,7 +578,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_OPEN`
 
-`macro` | [progs/minios_abi.h:294](../../progs/minios_abi.h#L294)
+`macro` | [progs/minios_abi.h:305](../../progs/minios_abi.h#L305)
 
 ```c
 #define MINIOS_SYS_OPEN
@@ -609,7 +590,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_CLOSE`
 
-`macro` | [progs/minios_abi.h:295](../../progs/minios_abi.h#L295)
+`macro` | [progs/minios_abi.h:306](../../progs/minios_abi.h#L306)
 
 ```c
 #define MINIOS_SYS_CLOSE
@@ -621,7 +602,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_FSTAT`
 
-`macro` | [progs/minios_abi.h:296](../../progs/minios_abi.h#L296)
+`macro` | [progs/minios_abi.h:307](../../progs/minios_abi.h#L307)
 
 ```c
 #define MINIOS_SYS_FSTAT
@@ -633,7 +614,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_POLL`
 
-`macro` | [progs/minios_abi.h:297](../../progs/minios_abi.h#L297)
+`macro` | [progs/minios_abi.h:308](../../progs/minios_abi.h#L308)
 
 ```c
 #define MINIOS_SYS_POLL
@@ -645,7 +626,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_LSEEK`
 
-`macro` | [progs/minios_abi.h:298](../../progs/minios_abi.h#L298)
+`macro` | [progs/minios_abi.h:309](../../progs/minios_abi.h#L309)
 
 ```c
 #define MINIOS_SYS_LSEEK
@@ -657,7 +638,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_MMAP`
 
-`macro` | [progs/minios_abi.h:299](../../progs/minios_abi.h#L299)
+`macro` | [progs/minios_abi.h:310](../../progs/minios_abi.h#L310)
 
 ```c
 #define MINIOS_SYS_MMAP
@@ -669,7 +650,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_MPROTECT`
 
-`macro` | [progs/minios_abi.h:300](../../progs/minios_abi.h#L300)
+`macro` | [progs/minios_abi.h:311](../../progs/minios_abi.h#L311)
 
 ```c
 #define MINIOS_SYS_MPROTECT
@@ -681,7 +662,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_MUNMAP`
 
-`macro` | [progs/minios_abi.h:301](../../progs/minios_abi.h#L301)
+`macro` | [progs/minios_abi.h:312](../../progs/minios_abi.h#L312)
 
 ```c
 #define MINIOS_SYS_MUNMAP
@@ -693,7 +674,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_BRK`
 
-`macro` | [progs/minios_abi.h:302](../../progs/minios_abi.h#L302)
+`macro` | [progs/minios_abi.h:313](../../progs/minios_abi.h#L313)
 
 ```c
 #define MINIOS_SYS_BRK
@@ -705,7 +686,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_RT_SIGACTION`
 
-`macro` | [progs/minios_abi.h:303](../../progs/minios_abi.h#L303)
+`macro` | [progs/minios_abi.h:314](../../progs/minios_abi.h#L314)
 
 ```c
 #define MINIOS_SYS_RT_SIGACTION
@@ -717,7 +698,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_RT_SIGPROCMASK`
 
-`macro` | [progs/minios_abi.h:304](../../progs/minios_abi.h#L304)
+`macro` | [progs/minios_abi.h:315](../../progs/minios_abi.h#L315)
 
 ```c
 #define MINIOS_SYS_RT_SIGPROCMASK
@@ -729,7 +710,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_IOCTL`
 
-`macro` | [progs/minios_abi.h:305](../../progs/minios_abi.h#L305)
+`macro` | [progs/minios_abi.h:316](../../progs/minios_abi.h#L316)
 
 ```c
 #define MINIOS_SYS_IOCTL
@@ -741,7 +722,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_WRITEV`
 
-`macro` | [progs/minios_abi.h:306](../../progs/minios_abi.h#L306)
+`macro` | [progs/minios_abi.h:317](../../progs/minios_abi.h#L317)
 
 ```c
 #define MINIOS_SYS_WRITEV
@@ -753,7 +734,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_ACCESS`
 
-`macro` | [progs/minios_abi.h:307](../../progs/minios_abi.h#L307)
+`macro` | [progs/minios_abi.h:318](../../progs/minios_abi.h#L318)
 
 ```c
 #define MINIOS_SYS_ACCESS
@@ -765,7 +746,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_SCHED_YIELD`
 
-`macro` | [progs/minios_abi.h:308](../../progs/minios_abi.h#L308)
+`macro` | [progs/minios_abi.h:319](../../progs/minios_abi.h#L319)
 
 ```c
 #define MINIOS_SYS_SCHED_YIELD
@@ -777,7 +758,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_GETPID`
 
-`macro` | [progs/minios_abi.h:309](../../progs/minios_abi.h#L309)
+`macro` | [progs/minios_abi.h:320](../../progs/minios_abi.h#L320)
 
 ```c
 #define MINIOS_SYS_GETPID
@@ -789,7 +770,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_SOCKET`
 
-`macro` | [progs/minios_abi.h:310](../../progs/minios_abi.h#L310)
+`macro` | [progs/minios_abi.h:321](../../progs/minios_abi.h#L321)
 
 ```c
 #define MINIOS_SYS_SOCKET
@@ -801,7 +782,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_CONNECT`
 
-`macro` | [progs/minios_abi.h:311](../../progs/minios_abi.h#L311)
+`macro` | [progs/minios_abi.h:322](../../progs/minios_abi.h#L322)
 
 ```c
 #define MINIOS_SYS_CONNECT
@@ -813,7 +794,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_SENDTO`
 
-`macro` | [progs/minios_abi.h:312](../../progs/minios_abi.h#L312)
+`macro` | [progs/minios_abi.h:323](../../progs/minios_abi.h#L323)
 
 ```c
 #define MINIOS_SYS_SENDTO
@@ -825,7 +806,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_RECVFROM`
 
-`macro` | [progs/minios_abi.h:313](../../progs/minios_abi.h#L313)
+`macro` | [progs/minios_abi.h:324](../../progs/minios_abi.h#L324)
 
 ```c
 #define MINIOS_SYS_RECVFROM
@@ -837,7 +818,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_SHUTDOWN`
 
-`macro` | [progs/minios_abi.h:314](../../progs/minios_abi.h#L314)
+`macro` | [progs/minios_abi.h:325](../../progs/minios_abi.h#L325)
 
 ```c
 #define MINIOS_SYS_SHUTDOWN
@@ -849,7 +830,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_FORK`
 
-`macro` | [progs/minios_abi.h:315](../../progs/minios_abi.h#L315)
+`macro` | [progs/minios_abi.h:326](../../progs/minios_abi.h#L326)
 
 ```c
 #define MINIOS_SYS_FORK
@@ -861,7 +842,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_VFORK`
 
-`macro` | [progs/minios_abi.h:316](../../progs/minios_abi.h#L316)
+`macro` | [progs/minios_abi.h:327](../../progs/minios_abi.h#L327)
 
 ```c
 #define MINIOS_SYS_VFORK
@@ -873,7 +854,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_EXECVE`
 
-`macro` | [progs/minios_abi.h:317](../../progs/minios_abi.h#L317)
+`macro` | [progs/minios_abi.h:328](../../progs/minios_abi.h#L328)
 
 ```c
 #define MINIOS_SYS_EXECVE
@@ -885,7 +866,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_EXIT`
 
-`macro` | [progs/minios_abi.h:318](../../progs/minios_abi.h#L318)
+`macro` | [progs/minios_abi.h:329](../../progs/minios_abi.h#L329)
 
 ```c
 #define MINIOS_SYS_EXIT
@@ -897,7 +878,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_WAIT4`
 
-`macro` | [progs/minios_abi.h:319](../../progs/minios_abi.h#L319)
+`macro` | [progs/minios_abi.h:330](../../progs/minios_abi.h#L330)
 
 ```c
 #define MINIOS_SYS_WAIT4
@@ -909,7 +890,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_KILL`
 
-`macro` | [progs/minios_abi.h:320](../../progs/minios_abi.h#L320)
+`macro` | [progs/minios_abi.h:331](../../progs/minios_abi.h#L331)
 
 ```c
 #define MINIOS_SYS_KILL
@@ -921,7 +902,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_UNAME`
 
-`macro` | [progs/minios_abi.h:321](../../progs/minios_abi.h#L321)
+`macro` | [progs/minios_abi.h:332](../../progs/minios_abi.h#L332)
 
 ```c
 #define MINIOS_SYS_UNAME
@@ -933,7 +914,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_UNLINK`
 
-`macro` | [progs/minios_abi.h:322](../../progs/minios_abi.h#L322)
+`macro` | [progs/minios_abi.h:333](../../progs/minios_abi.h#L333)
 
 ```c
 #define MINIOS_SYS_UNLINK
@@ -945,7 +926,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_RENAME`
 
-`macro` | [progs/minios_abi.h:323](../../progs/minios_abi.h#L323)
+`macro` | [progs/minios_abi.h:334](../../progs/minios_abi.h#L334)
 
 ```c
 #define MINIOS_SYS_RENAME
@@ -957,7 +938,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_READLINK`
 
-`macro` | [progs/minios_abi.h:324](../../progs/minios_abi.h#L324)
+`macro` | [progs/minios_abi.h:335](../../progs/minios_abi.h#L335)
 
 ```c
 #define MINIOS_SYS_READLINK
@@ -969,7 +950,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_GETTID`
 
-`macro` | [progs/minios_abi.h:325](../../progs/minios_abi.h#L325)
+`macro` | [progs/minios_abi.h:336](../../progs/minios_abi.h#L336)
 
 ```c
 #define MINIOS_SYS_GETTID
@@ -981,7 +962,7 @@ Added to every native number on arm64, where Linux uses 200-291 for its own call
 
 ### `MINIOS_SYS_FLOCK`
 
-`macro` | [progs/minios_abi.h:329](../../progs/minios_abi.h#L329)
+`macro` | [progs/minios_abi.h:340](../../progs/minios_abi.h#L340)
 
 ```c
 #define MINIOS_SYS_FLOCK
@@ -997,7 +978,7 @@ A host-built static ELF trapping fsync got flock semantics. 73/74/75 now match t
 
 ### `MINIOS_SYS_FSYNC`
 
-`macro` | [progs/minios_abi.h:330](../../progs/minios_abi.h#L330)
+`macro` | [progs/minios_abi.h:341](../../progs/minios_abi.h#L341)
 
 ```c
 #define MINIOS_SYS_FSYNC
@@ -1009,7 +990,7 @@ A host-built static ELF trapping fsync got flock semantics. 73/74/75 now match t
 
 ### `MINIOS_SYS_FDATASYNC`
 
-`macro` | [progs/minios_abi.h:331](../../progs/minios_abi.h#L331)
+`macro` | [progs/minios_abi.h:342](../../progs/minios_abi.h#L342)
 
 ```c
 #define MINIOS_SYS_FDATASYNC
@@ -1021,7 +1002,7 @@ A host-built static ELF trapping fsync got flock semantics. 73/74/75 now match t
 
 ### `MINIOS_SYS_GETCWD`
 
-`macro` | [progs/minios_abi.h:332](../../progs/minios_abi.h#L332)
+`macro` | [progs/minios_abi.h:343](../../progs/minios_abi.h#L343)
 
 ```c
 #define MINIOS_SYS_GETCWD
@@ -1033,7 +1014,7 @@ A host-built static ELF trapping fsync got flock semantics. 73/74/75 now match t
 
 ### `MINIOS_SYS_GETTIMEOFDAY`
 
-`macro` | [progs/minios_abi.h:333](../../progs/minios_abi.h#L333)
+`macro` | [progs/minios_abi.h:344](../../progs/minios_abi.h#L344)
 
 ```c
 #define MINIOS_SYS_GETTIMEOFDAY
@@ -1045,7 +1026,7 @@ A host-built static ELF trapping fsync got flock semantics. 73/74/75 now match t
 
 ### `MINIOS_SYS_ARCH_PRCTL`
 
-`macro` | [progs/minios_abi.h:334](../../progs/minios_abi.h#L334)
+`macro` | [progs/minios_abi.h:345](../../progs/minios_abi.h#L345)
 
 ```c
 #define MINIOS_SYS_ARCH_PRCTL
@@ -1057,7 +1038,7 @@ A host-built static ELF trapping fsync got flock semantics. 73/74/75 now match t
 
 ### `MINIOS_SYS_OPENAT`
 
-`macro` | [progs/minios_abi.h:335](../../progs/minios_abi.h#L335)
+`macro` | [progs/minios_abi.h:346](../../progs/minios_abi.h#L346)
 
 ```c
 #define MINIOS_SYS_OPENAT
@@ -1069,7 +1050,7 @@ A host-built static ELF trapping fsync got flock semantics. 73/74/75 now match t
 
 ### `MINIOS_SYS_NEWFSTATAT`
 
-`macro` | [progs/minios_abi.h:336](../../progs/minios_abi.h#L336)
+`macro` | [progs/minios_abi.h:347](../../progs/minios_abi.h#L347)
 
 ```c
 #define MINIOS_SYS_NEWFSTATAT
@@ -1081,7 +1062,7 @@ A host-built static ELF trapping fsync got flock semantics. 73/74/75 now match t
 
 ### `MINIOS_SYS_STATX`
 
-`macro` | [progs/minios_abi.h:339](../../progs/minios_abi.h#L339)
+`macro` | [progs/minios_abi.h:350](../../progs/minios_abi.h#L350)
 
 ```c
 #define MINIOS_SYS_STATX
@@ -1097,7 +1078,7 @@ The header now claims the true number.
 
 ### `MINIOS_SYS_SET_ROBUST_LIST`
 
-`macro` | [progs/minios_abi.h:343](../../progs/minios_abi.h#L343)
+`macro` | [progs/minios_abi.h:354](../../progs/minios_abi.h#L354)
 
 ```c
 #define MINIOS_SYS_SET_ROBUST_LIST
@@ -1113,7 +1094,7 @@ The label now names the number the kernel actually stubs.
 
 ### `MINIOS_SYS_PRLIMIT64`
 
-`macro` | [progs/minios_abi.h:347](../../progs/minios_abi.h#L347)
+`macro` | [progs/minios_abi.h:358](../../progs/minios_abi.h#L358)
 
 ```c
 #define MINIOS_SYS_PRLIMIT64
@@ -1129,7 +1110,7 @@ The kernel still answers 0 there for old binaries (see syscalls.c), but new code
 
 ### `MINIOS_SYS_GETRANDOM`
 
-`macro` | [progs/minios_abi.h:348](../../progs/minios_abi.h#L348)
+`macro` | [progs/minios_abi.h:359](../../progs/minios_abi.h#L359)
 
 ```c
 #define MINIOS_SYS_GETRANDOM
@@ -1141,7 +1122,7 @@ The kernel still answers 0 there for old binaries (see syscalls.c), but new code
 
 ### `MINIOS_SYS_RSEQ`
 
-`macro` | [progs/minios_abi.h:349](../../progs/minios_abi.h#L349)
+`macro` | [progs/minios_abi.h:360](../../progs/minios_abi.h#L360)
 
 ```c
 #define MINIOS_SYS_RSEQ
@@ -1153,7 +1134,7 @@ The kernel still answers 0 there for old binaries (see syscalls.c), but new code
 
 ### `MINIOS_SYS_EXIT_GROUP`
 
-`macro` | [progs/minios_abi.h:350](../../progs/minios_abi.h#L350)
+`macro` | [progs/minios_abi.h:361](../../progs/minios_abi.h#L361)
 
 ```c
 #define MINIOS_SYS_EXIT_GROUP
@@ -1165,7 +1146,7 @@ The kernel still answers 0 there for old binaries (see syscalls.c), but new code
 
 ### `MINIOS_SYS_SET_TID_ADDRESS`
 
-`macro` | [progs/minios_abi.h:351](../../progs/minios_abi.h#L351)
+`macro` | [progs/minios_abi.h:362](../../progs/minios_abi.h#L362)
 
 ```c
 #define MINIOS_SYS_SET_TID_ADDRESS
@@ -1177,7 +1158,7 @@ The kernel still answers 0 there for old binaries (see syscalls.c), but new code
 
 ### `MINIOS_SYS_CLOCK_GETTIME`
 
-`macro` | [progs/minios_abi.h:352](../../progs/minios_abi.h#L352)
+`macro` | [progs/minios_abi.h:363](../../progs/minios_abi.h#L363)
 
 ```c
 #define MINIOS_SYS_CLOCK_GETTIME
@@ -1189,7 +1170,7 @@ The kernel still answers 0 there for old binaries (see syscalls.c), but new code
 
 ### `MINIOS_SYS_TGKILL`
 
-`macro` | [progs/minios_abi.h:353](../../progs/minios_abi.h#L353)
+`macro` | [progs/minios_abi.h:364](../../progs/minios_abi.h#L364)
 
 ```c
 #define MINIOS_SYS_TGKILL
@@ -1201,7 +1182,7 @@ The kernel still answers 0 there for old binaries (see syscalls.c), but new code
 
 ### `MINIOS_SYS_DNS`
 
-`macro` | [progs/minios_abi.h:356](../../progs/minios_abi.h#L356)
+`macro` | [progs/minios_abi.h:367](../../progs/minios_abi.h#L367)
 
 ```c
 #define MINIOS_SYS_DNS
@@ -1215,7 +1196,7 @@ The kernel still answers 0 there for old binaries (see syscalls.c), but new code
 
 ### `MINIOS_SYS_TLS_HANDSHAKE`
 
-`macro` | [progs/minios_abi.h:362](../../progs/minios_abi.h#L362)
+`macro` | [progs/minios_abi.h:373](../../progs/minios_abi.h#L373)
 
 ```c
 #define MINIOS_SYS_TLS_HANDSHAKE
@@ -1231,7 +1212,7 @@ The kernel still answers 0 there for old binaries (see syscalls.c), but new code
 
 ### `MINIOS_SYS_TLS_SEND`
 
-`macro` | [progs/minios_abi.h:363](../../progs/minios_abi.h#L363)
+`macro` | [progs/minios_abi.h:374](../../progs/minios_abi.h#L374)
 
 ```c
 #define MINIOS_SYS_TLS_SEND
@@ -1243,7 +1224,7 @@ The kernel still answers 0 there for old binaries (see syscalls.c), but new code
 
 ### `MINIOS_SYS_TLS_RECV`
 
-`macro` | [progs/minios_abi.h:364](../../progs/minios_abi.h#L364)
+`macro` | [progs/minios_abi.h:375](../../progs/minios_abi.h#L375)
 
 ```c
 #define MINIOS_SYS_TLS_RECV
@@ -1255,7 +1236,7 @@ The kernel still answers 0 there for old binaries (see syscalls.c), but new code
 
 ### `MINIOS_SYS_TIME`
 
-`macro` | [progs/minios_abi.h:367](../../progs/minios_abi.h#L367)
+`macro` | [progs/minios_abi.h:378](../../progs/minios_abi.h#L378)
 
 ```c
 #define MINIOS_SYS_TIME
@@ -1269,7 +1250,7 @@ v12: relocated from 204, which belongs to Linux sched_getaffinity (glibc's get_n
 
 ### `MINIOS_SYS_KBD`
 
-`macro` | [progs/minios_abi.h:368](../../progs/minios_abi.h#L368)
+`macro` | [progs/minios_abi.h:379](../../progs/minios_abi.h#L379)
 
 ```c
 #define MINIOS_SYS_KBD
@@ -1281,7 +1262,7 @@ v12: relocated from 204, which belongs to Linux sched_getaffinity (glibc's get_n
 
 ### `MINIOS_SYS_PALETTE`
 
-`macro` | [progs/minios_abi.h:369](../../progs/minios_abi.h#L369)
+`macro` | [progs/minios_abi.h:380](../../progs/minios_abi.h#L380)
 
 ```c
 #define MINIOS_SYS_PALETTE
@@ -1293,7 +1274,7 @@ v12: relocated from 204, which belongs to Linux sched_getaffinity (glibc's get_n
 
 ### `MINIOS_SYS_KBD_RAW`
 
-`macro` | [progs/minios_abi.h:370](../../progs/minios_abi.h#L370)
+`macro` | [progs/minios_abi.h:381](../../progs/minios_abi.h#L381)
 
 ```c
 #define MINIOS_SYS_KBD_RAW
@@ -1305,7 +1286,7 @@ v12: relocated from 204, which belongs to Linux sched_getaffinity (glibc's get_n
 
 ### `MINIOS_SYS_VGA_MODE`
 
-`macro` | [progs/minios_abi.h:371](../../progs/minios_abi.h#L371)
+`macro` | [progs/minios_abi.h:382](../../progs/minios_abi.h#L382)
 
 ```c
 #define MINIOS_SYS_VGA_MODE
@@ -1317,7 +1298,7 @@ v12: relocated from 204, which belongs to Linux sched_getaffinity (glibc's get_n
 
 ### `MINIOS_SYS_PCSPK_INIT`
 
-`macro` | [progs/minios_abi.h:372](../../progs/minios_abi.h#L372)
+`macro` | [progs/minios_abi.h:383](../../progs/minios_abi.h#L383)
 
 ```c
 #define MINIOS_SYS_PCSPK_INIT
@@ -1329,7 +1310,7 @@ v12: relocated from 204, which belongs to Linux sched_getaffinity (glibc's get_n
 
 ### `MINIOS_SYS_PCSPK_TONE`
 
-`macro` | [progs/minios_abi.h:373](../../progs/minios_abi.h#L373)
+`macro` | [progs/minios_abi.h:384](../../progs/minios_abi.h#L384)
 
 ```c
 #define MINIOS_SYS_PCSPK_TONE
@@ -1341,7 +1322,7 @@ v12: relocated from 204, which belongs to Linux sched_getaffinity (glibc's get_n
 
 ### `MINIOS_SYS_DOOM_FRAME`
 
-`macro` | [progs/minios_abi.h:374](../../progs/minios_abi.h#L374)
+`macro` | [progs/minios_abi.h:385](../../progs/minios_abi.h#L385)
 
 ```c
 #define MINIOS_SYS_DOOM_FRAME
@@ -1353,7 +1334,7 @@ v12: relocated from 204, which belongs to Linux sched_getaffinity (glibc's get_n
 
 ### `MINIOS_SYS_RTC`
 
-`macro` | [progs/minios_abi.h:375](../../progs/minios_abi.h#L375)
+`macro` | [progs/minios_abi.h:386](../../progs/minios_abi.h#L386)
 
 ```c
 #define MINIOS_SYS_RTC
@@ -1365,7 +1346,7 @@ v12: relocated from 204, which belongs to Linux sched_getaffinity (glibc's get_n
 
 ### `MINIOS_SYS_FB_INFO`
 
-`macro` | [progs/minios_abi.h:376](../../progs/minios_abi.h#L376)
+`macro` | [progs/minios_abi.h:387](../../progs/minios_abi.h#L387)
 
 ```c
 #define MINIOS_SYS_FB_INFO
@@ -1377,7 +1358,7 @@ v12: relocated from 204, which belongs to Linux sched_getaffinity (glibc's get_n
 
 ### `MINIOS_SYS_PCSPK_VOL`
 
-`macro` | [progs/minios_abi.h:377](../../progs/minios_abi.h#L377)
+`macro` | [progs/minios_abi.h:388](../../progs/minios_abi.h#L388)
 
 ```c
 #define MINIOS_SYS_PCSPK_VOL
@@ -1389,7 +1370,7 @@ v12: relocated from 204, which belongs to Linux sched_getaffinity (glibc's get_n
 
 ### `MINIOS_SYS_SPAWN`
 
-`macro` | [progs/minios_abi.h:378](../../progs/minios_abi.h#L378)
+`macro` | [progs/minios_abi.h:389](../../progs/minios_abi.h#L389)
 
 ```c
 #define MINIOS_SYS_SPAWN
@@ -1401,7 +1382,7 @@ v12: relocated from 204, which belongs to Linux sched_getaffinity (glibc's get_n
 
 ### `MINIOS_SYS_LZ4_COMPRESS`
 
-`macro` | [progs/minios_abi.h:379](../../progs/minios_abi.h#L379)
+`macro` | [progs/minios_abi.h:390](../../progs/minios_abi.h#L390)
 
 ```c
 #define MINIOS_SYS_LZ4_COMPRESS
@@ -1413,7 +1394,7 @@ v12: relocated from 204, which belongs to Linux sched_getaffinity (glibc's get_n
 
 ### `MINIOS_SYS_LZ4_DECOMPRESS`
 
-`macro` | [progs/minios_abi.h:384](../../progs/minios_abi.h#L384)
+`macro` | [progs/minios_abi.h:395](../../progs/minios_abi.h#L395)
 
 ```c
 #define MINIOS_SYS_LZ4_DECOMPRESS
@@ -1429,7 +1410,7 @@ v13: lz4_decompress moved from 217 to 255.
 
 ### `MINIOS_SYS_MOUSE`
 
-`macro` | [progs/minios_abi.h:385](../../progs/minios_abi.h#L385)
+`macro` | [progs/minios_abi.h:396](../../progs/minios_abi.h#L396)
 
 ```c
 #define MINIOS_SYS_MOUSE
@@ -1441,7 +1422,7 @@ v13: lz4_decompress moved from 217 to 255.
 
 ### `MINIOS_SYS_NK_FRAME`
 
-`macro` | [progs/minios_abi.h:386](../../progs/minios_abi.h#L386)
+`macro` | [progs/minios_abi.h:397](../../progs/minios_abi.h#L397)
 
 ```c
 #define MINIOS_SYS_NK_FRAME
@@ -1453,7 +1434,7 @@ v13: lz4_decompress moved from 217 to 255.
 
 ### `MINIOS_SYS_SB16_OPEN`
 
-`macro` | [progs/minios_abi.h:387](../../progs/minios_abi.h#L387)
+`macro` | [progs/minios_abi.h:398](../../progs/minios_abi.h#L398)
 
 ```c
 #define MINIOS_SYS_SB16_OPEN
@@ -1465,7 +1446,7 @@ v13: lz4_decompress moved from 217 to 255.
 
 ### `MINIOS_SYS_SB16_SUBMIT`
 
-`macro` | [progs/minios_abi.h:388](../../progs/minios_abi.h#L388)
+`macro` | [progs/minios_abi.h:399](../../progs/minios_abi.h#L399)
 
 ```c
 #define MINIOS_SYS_SB16_SUBMIT
@@ -1477,7 +1458,7 @@ v13: lz4_decompress moved from 217 to 255.
 
 ### `MINIOS_SYS_GFX_SET_TITLE`
 
-`macro` | [progs/minios_abi.h:389](../../progs/minios_abi.h#L389)
+`macro` | [progs/minios_abi.h:400](../../progs/minios_abi.h#L400)
 
 ```c
 #define MINIOS_SYS_GFX_SET_TITLE
@@ -1489,7 +1470,7 @@ v13: lz4_decompress moved from 217 to 255.
 
 ### `MINIOS_SYS_SB16_PUMP`
 
-`macro` | [progs/minios_abi.h:390](../../progs/minios_abi.h#L390)
+`macro` | [progs/minios_abi.h:401](../../progs/minios_abi.h#L401)
 
 ```c
 #define MINIOS_SYS_SB16_PUMP
@@ -1501,7 +1482,7 @@ v13: lz4_decompress moved from 217 to 255.
 
 ### `MINIOS_SYS_SB16_STREAM_OPEN`
 
-`macro` | [progs/minios_abi.h:393](../../progs/minios_abi.h#L393)
+`macro` | [progs/minios_abi.h:404](../../progs/minios_abi.h#L404)
 
 ```c
 #define MINIOS_SYS_SB16_STREAM_OPEN
@@ -1515,7 +1496,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_SB16_STREAM_CLOSE`
 
-`macro` | [progs/minios_abi.h:394](../../progs/minios_abi.h#L394)
+`macro` | [progs/minios_abi.h:405](../../progs/minios_abi.h#L405)
 
 ```c
 #define MINIOS_SYS_SB16_STREAM_CLOSE
@@ -1527,7 +1508,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_SB16_STREAM_SUBMIT`
 
-`macro` | [progs/minios_abi.h:395](../../progs/minios_abi.h#L395)
+`macro` | [progs/minios_abi.h:406](../../progs/minios_abi.h#L406)
 
 ```c
 #define MINIOS_SYS_SB16_STREAM_SUBMIT
@@ -1539,7 +1520,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_SB16_STREAM_VOLUME`
 
-`macro` | [progs/minios_abi.h:396](../../progs/minios_abi.h#L396)
+`macro` | [progs/minios_abi.h:407](../../progs/minios_abi.h#L407)
 
 ```c
 #define MINIOS_SYS_SB16_STREAM_VOLUME
@@ -1551,7 +1532,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_THREAD_SPAWN`
 
-`macro` | [progs/minios_abi.h:397](../../progs/minios_abi.h#L397)
+`macro` | [progs/minios_abi.h:408](../../progs/minios_abi.h#L408)
 
 ```c
 #define MINIOS_SYS_THREAD_SPAWN
@@ -1563,7 +1544,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_FUTEX_WAIT`
 
-`macro` | [progs/minios_abi.h:398](../../progs/minios_abi.h#L398)
+`macro` | [progs/minios_abi.h:409](../../progs/minios_abi.h#L409)
 
 ```c
 #define MINIOS_SYS_FUTEX_WAIT
@@ -1575,7 +1556,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_FUTEX_WAKE`
 
-`macro` | [progs/minios_abi.h:399](../../progs/minios_abi.h#L399)
+`macro` | [progs/minios_abi.h:410](../../progs/minios_abi.h#L410)
 
 ```c
 #define MINIOS_SYS_FUTEX_WAKE
@@ -1587,7 +1568,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_SUBMIT_BATCH`
 
-`macro` | [progs/minios_abi.h:400](../../progs/minios_abi.h#L400)
+`macro` | [progs/minios_abi.h:411](../../progs/minios_abi.h#L411)
 
 ```c
 #define MINIOS_SYS_SUBMIT_BATCH
@@ -1599,7 +1580,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_GETC_RAW`
 
-`macro` | [progs/minios_abi.h:401](../../progs/minios_abi.h#L401)
+`macro` | [progs/minios_abi.h:412](../../progs/minios_abi.h#L412)
 
 ```c
 #define MINIOS_SYS_GETC_RAW
@@ -1611,7 +1592,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_GFX_PRESENT`
 
-`macro` | [progs/minios_abi.h:402](../../progs/minios_abi.h#L402)
+`macro` | [progs/minios_abi.h:413](../../progs/minios_abi.h#L413)
 
 ```c
 #define MINIOS_SYS_GFX_PRESENT
@@ -1623,7 +1604,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_SECCOMP`
 
-`macro` | [progs/minios_abi.h:403](../../progs/minios_abi.h#L403)
+`macro` | [progs/minios_abi.h:414](../../progs/minios_abi.h#L414)
 
 ```c
 #define MINIOS_SYS_SECCOMP
@@ -1635,7 +1616,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_NICE`
 
-`macro` | [progs/minios_abi.h:404](../../progs/minios_abi.h#L404)
+`macro` | [progs/minios_abi.h:415](../../progs/minios_abi.h#L415)
 
 ```c
 #define MINIOS_SYS_NICE
@@ -1647,7 +1628,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_RLIMIT`
 
-`macro` | [progs/minios_abi.h:405](../../progs/minios_abi.h#L405)
+`macro` | [progs/minios_abi.h:416](../../progs/minios_abi.h#L416)
 
 ```c
 #define MINIOS_SYS_RLIMIT
@@ -1659,7 +1640,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_DIR_LIST`
 
-`macro` | [progs/minios_abi.h:406](../../progs/minios_abi.h#L406)
+`macro` | [progs/minios_abi.h:417](../../progs/minios_abi.h#L417)
 
 ```c
 #define MINIOS_SYS_DIR_LIST
@@ -1671,7 +1652,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_GFX_ZOOM`
 
-`macro` | [progs/minios_abi.h:407](../../progs/minios_abi.h#L407)
+`macro` | [progs/minios_abi.h:418](../../progs/minios_abi.h#L418)
 
 ```c
 #define MINIOS_SYS_GFX_ZOOM
@@ -1683,7 +1664,7 @@ v12: relocated from 229/230, which belong to Linux clock_getres and clock_nanosl
 
 ### `MINIOS_SYS_WL_ATTACH`
 
-`macro` | [progs/minios_abi.h:412](../../progs/minios_abi.h#L412)
+`macro` | [progs/minios_abi.h:423](../../progs/minios_abi.h#L423)
 
 ```c
 #define MINIOS_SYS_WL_ATTACH
@@ -1699,7 +1680,7 @@ Reserved only: the kernel answers -ENOSYS until Phase 2 wires them, so they stay
 
 ### `MINIOS_SYS_WL_COMMIT`
 
-`macro` | [progs/minios_abi.h:413](../../progs/minios_abi.h#L413)
+`macro` | [progs/minios_abi.h:424](../../progs/minios_abi.h#L424)
 
 ```c
 #define MINIOS_SYS_WL_COMMIT
@@ -1711,7 +1692,7 @@ Reserved only: the kernel answers -ENOSYS until Phase 2 wires them, so they stay
 
 ### `MINIOS_SYS_WL_INPUT`
 
-`macro` | [progs/minios_abi.h:414](../../progs/minios_abi.h#L414)
+`macro` | [progs/minios_abi.h:425](../../progs/minios_abi.h#L425)
 
 ```c
 #define MINIOS_SYS_WL_INPUT
@@ -1723,7 +1704,7 @@ Reserved only: the kernel answers -ENOSYS until Phase 2 wires them, so they stay
 
 ### `MINIOS_SYS_PCM2_OPEN`
 
-`macro` | [progs/minios_abi.h:420](../../progs/minios_abi.h#L420)
+`macro` | [progs/minios_abi.h:431](../../progs/minios_abi.h#L431)
 
 ```c
 #define MINIOS_SYS_PCM2_OPEN
@@ -1739,7 +1720,7 @@ Numbers 246-248 are free in Linux x86-64 (no table entry), so no DEVIATION is ne
 
 ### `MINIOS_SYS_PCM2_WRITE`
 
-`macro` | [progs/minios_abi.h:421](../../progs/minios_abi.h#L421)
+`macro` | [progs/minios_abi.h:432](../../progs/minios_abi.h#L432)
 
 ```c
 #define MINIOS_SYS_PCM2_WRITE
@@ -1751,7 +1732,7 @@ Numbers 246-248 are free in Linux x86-64 (no table entry), so no DEVIATION is ne
 
 ### `MINIOS_SYS_PCM2_CLOSE`
 
-`macro` | [progs/minios_abi.h:422](../../progs/minios_abi.h#L422)
+`macro` | [progs/minios_abi.h:433](../../progs/minios_abi.h#L433)
 
 ```c
 #define MINIOS_SYS_PCM2_CLOSE
@@ -1763,7 +1744,7 @@ Numbers 246-248 are free in Linux x86-64 (no table entry), so no DEVIATION is ne
 
 ### `MINIOS_SYS_CLIP_SET`
 
-`macro` | [progs/minios_abi.h:430](../../progs/minios_abi.h#L430)
+`macro` | [progs/minios_abi.h:441](../../progs/minios_abi.h#L441)
 
 ```c
 #define MINIOS_SYS_CLIP_SET
@@ -1779,7 +1760,7 @@ Linux x86-64 owns 249 (request_key) and 250 (keyctl); no ring-3 program MiniOS r
 
 ### `MINIOS_SYS_CLIP_GET`
 
-`macro` | [progs/minios_abi.h:431](../../progs/minios_abi.h#L431)
+`macro` | [progs/minios_abi.h:442](../../progs/minios_abi.h#L442)
 
 ```c
 #define MINIOS_SYS_CLIP_GET
@@ -1791,7 +1772,7 @@ Linux x86-64 owns 249 (request_key) and 250 (keyctl); no ring-3 program MiniOS r
 
 ### `MINIOS_SYS_MINFO`
 
-`macro` | [progs/minios_abi.h:448](../../progs/minios_abi.h#L448)
+`macro` | [progs/minios_abi.h:459](../../progs/minios_abi.h#L459)
 
 ```c
 #define MINIOS_SYS_MINFO
@@ -1807,7 +1788,7 @@ Machine info (mtop, 251): multiplexed kernel-statistics read with a selector in 
 
 ### `MINIOS_SYS_SETTING`
 
-`macro` | [progs/minios_abi.h:455](../../progs/minios_abi.h#L455)
+`macro` | [progs/minios_abi.h:466](../../progs/minios_abi.h#L466)
 
 ```c
 #define MINIOS_SYS_SETTING
@@ -1819,11 +1800,37 @@ ROW(row, buf, cap) reads one setting as tab-separated text: section, key, label,
 
 ---
 
+<a id="minios_sys_pledge"></a>
+
+### `MINIOS_SYS_PLEDGE`
+
+`macro` | [progs/minios_abi.h:471](../../progs/minios_abi.h#L471)
+
+```c
+#define MINIOS_SYS_PLEDGE
+```
+
+The native sandbox (v17; docs/spec/philosophy.md, "pledge and unveil"): PLEDGE(promises, execpromises) and UNVEIL(path, permissions), all strings, null for "unchanged"; UNVEIL(0, 0) closes the list of paths.
+
+---
+
+<a id="minios_sys_unveil"></a>
+
+### `MINIOS_SYS_UNVEIL`
+
+`macro` | [progs/minios_abi.h:472](../../progs/minios_abi.h#L472)
+
+```c
+#define MINIOS_SYS_UNVEIL
+```
+
+---
+
 <a id="minios_setting_row"></a>
 
 ### `MINIOS_SETTING_ROW`
 
-`macro` | [progs/minios_abi.h:456](../../progs/minios_abi.h#L456)
+`macro` | [progs/minios_abi.h:473](../../progs/minios_abi.h#L473)
 
 ```c
 #define MINIOS_SETTING_ROW
@@ -1835,7 +1842,7 @@ ROW(row, buf, cap) reads one setting as tab-separated text: section, key, label,
 
 ### `MINIOS_SETTING_SET`
 
-`macro` | [progs/minios_abi.h:457](../../progs/minios_abi.h#L457)
+`macro` | [progs/minios_abi.h:474](../../progs/minios_abi.h#L474)
 
 ```c
 #define MINIOS_SETTING_SET
@@ -1847,7 +1854,7 @@ ROW(row, buf, cap) reads one setting as tab-separated text: section, key, label,
 
 ### `MINIOS_SYS_LOGIN`
 
-`macro` | [progs/minios_abi.h:464](../../progs/minios_abi.h#L464)
+`macro` | [progs/minios_abi.h:481](../../progs/minios_abi.h#L481)
 
 ```c
 #define MINIOS_SYS_LOGIN
@@ -1863,7 +1870,7 @@ Root-only (-EPERM otherwise); posts the identity the native shell adopts when it
 
 ### `MINIOS_PCM2_NONBLOCK`
 
-`macro` | [progs/minios_abi.h:465](../../progs/minios_abi.h#L465)
+`macro` | [progs/minios_abi.h:482](../../progs/minios_abi.h#L482)
 
 ```c
 #define MINIOS_PCM2_NONBLOCK
@@ -1875,7 +1882,7 @@ Root-only (-EPERM otherwise); posts the identity the native shell adopts when it
 
 ### `MINIOS_PCM2_RATE`
 
-`macro` | [progs/minios_abi.h:469](../../progs/minios_abi.h#L469)
+`macro` | [progs/minios_abi.h:486](../../progs/minios_abi.h#L486)
 
 ```c
 #define MINIOS_PCM2_RATE
@@ -1891,7 +1898,7 @@ A writer produces whole fragments; the kernel refills finished ones from its rin
 
 ### `MINIOS_PCM2_FRAG`
 
-`macro` | [progs/minios_abi.h:470](../../progs/minios_abi.h#L470)
+`macro` | [progs/minios_abi.h:487](../../progs/minios_abi.h#L487)
 
 ```c
 #define MINIOS_PCM2_FRAG
@@ -1903,7 +1910,7 @@ A writer produces whole fragments; the kernel refills finished ones from its rin
 
 ### `MINIOS_SYS_CLONE`
 
-`macro` | [progs/minios_abi.h:472](../../progs/minios_abi.h#L472)
+`macro` | [progs/minios_abi.h:489](../../progs/minios_abi.h#L489)
 
 ```c
 #define MINIOS_SYS_CLONE
@@ -1915,7 +1922,7 @@ A writer produces whole fragments; the kernel refills finished ones from its rin
 
 ### `MINIOS_GFX_BUF_GAME`
 
-`macro` | [progs/minios_abi.h:481](../../progs/minios_abi.h#L481)
+`macro` | [progs/minios_abi.h:498](../../progs/minios_abi.h#L498)
 
 ```c
 #define MINIOS_GFX_BUF_GAME
@@ -1931,7 +1938,7 @@ DOOM_FRAME/NK_FRAME remain as compat numbers that route through the same composi
 
 ### `MINIOS_GFX_BUF_NK`
 
-`macro` | [progs/minios_abi.h:482](../../progs/minios_abi.h#L482)
+`macro` | [progs/minios_abi.h:499](../../progs/minios_abi.h#L499)
 
 ```c
 #define MINIOS_GFX_BUF_NK
@@ -1943,7 +1950,7 @@ DOOM_FRAME/NK_FRAME remain as compat numbers that route through the same composi
 
 ### `MINIOS_GFX_BUF_NK_RGB`
 
-`macro` | [progs/minios_abi.h:483](../../progs/minios_abi.h#L483)
+`macro` | [progs/minios_abi.h:500](../../progs/minios_abi.h#L500)
 
 ```c
 #define MINIOS_GFX_BUF_NK_RGB
@@ -1955,7 +1962,7 @@ DOOM_FRAME/NK_FRAME remain as compat numbers that route through the same composi
 
 ### `MINIOS_GFX_BUF_XRGB`
 
-`macro` | [progs/minios_abi.h:493](../../progs/minios_abi.h#L493)
+`macro` | [progs/minios_abi.h:510](../../progs/minios_abi.h#L510)
 
 ```c
 #define MINIOS_GFX_BUF_XRGB
@@ -1971,7 +1978,7 @@ A caller zeroes it first: a kernel that predates the buffer never writes it. A s
 
 ### `MINIOS_GFX_VIEW_WORDS`
 
-`macro` | [progs/minios_abi.h:494](../../progs/minios_abi.h#L494)
+`macro` | [progs/minios_abi.h:511](../../progs/minios_abi.h#L511)
 
 ```c
 #define MINIOS_GFX_VIEW_WORDS
@@ -1983,7 +1990,7 @@ A caller zeroes it first: a kernel that predates the buffer never writes it. A s
 
 ### `MINIOS_GFX_VIEW_X`
 
-`macro` | [progs/minios_abi.h:495](../../progs/minios_abi.h#L495)
+`macro` | [progs/minios_abi.h:512](../../progs/minios_abi.h#L512)
 
 ```c
 #define MINIOS_GFX_VIEW_X
@@ -1995,7 +2002,7 @@ A caller zeroes it first: a kernel that predates the buffer never writes it. A s
 
 ### `MINIOS_GFX_VIEW_Y`
 
-`macro` | [progs/minios_abi.h:496](../../progs/minios_abi.h#L496)
+`macro` | [progs/minios_abi.h:513](../../progs/minios_abi.h#L513)
 
 ```c
 #define MINIOS_GFX_VIEW_Y
@@ -2007,7 +2014,7 @@ A caller zeroes it first: a kernel that predates the buffer never writes it. A s
 
 ### `MINIOS_GFX_VIEW_W`
 
-`macro` | [progs/minios_abi.h:497](../../progs/minios_abi.h#L497)
+`macro` | [progs/minios_abi.h:514](../../progs/minios_abi.h#L514)
 
 ```c
 #define MINIOS_GFX_VIEW_W
@@ -2019,7 +2026,7 @@ A caller zeroes it first: a kernel that predates the buffer never writes it. A s
 
 ### `MINIOS_SYS_FRAMEBUFFER_COMMIT`
 
-`macro` | [progs/minios_abi.h:499](../../progs/minios_abi.h#L499)
+`macro` | [progs/minios_abi.h:516](../../progs/minios_abi.h#L516)
 
 ```c
 #define MINIOS_SYS_FRAMEBUFFER_COMMIT
@@ -2031,7 +2038,7 @@ A caller zeroes it first: a kernel that predates the buffer never writes it. A s
 
 ### `MINIOS_SYS_WINDOW_PRESENT`
 
-`macro` | [progs/minios_abi.h:500](../../progs/minios_abi.h#L500)
+`macro` | [progs/minios_abi.h:517](../../progs/minios_abi.h#L517)
 
 ```c
 #define MINIOS_SYS_WINDOW_PRESENT
@@ -2043,7 +2050,7 @@ A caller zeroes it first: a kernel that predates the buffer never writes it. A s
 
 ### `MINIOS_SYS_WINDOW_TITLE`
 
-`macro` | [progs/minios_abi.h:501](../../progs/minios_abi.h#L501)
+`macro` | [progs/minios_abi.h:518](../../progs/minios_abi.h#L518)
 
 ```c
 #define MINIOS_SYS_WINDOW_TITLE
@@ -2055,7 +2062,7 @@ A caller zeroes it first: a kernel that predates the buffer never writes it. A s
 
 ### `MINIOS_GFX_ZOOM_NATIVE`
 
-`macro` | [progs/minios_abi.h:508](../../progs/minios_abi.h#L508)
+`macro` | [progs/minios_abi.h:525](../../progs/minios_abi.h#L525)
 
 ```c
 #define MINIOS_GFX_ZOOM_NATIVE
@@ -2071,7 +2078,7 @@ GFX_ZOOM (242) argument values.
 
 ### `MINIOS_GFX_ZOOM_2X`
 
-`macro` | [progs/minios_abi.h:509](../../progs/minios_abi.h#L509)
+`macro` | [progs/minios_abi.h:526](../../progs/minios_abi.h#L526)
 
 ```c
 #define MINIOS_GFX_ZOOM_2X
@@ -2083,7 +2090,7 @@ GFX_ZOOM (242) argument values.
 
 ### `MINIOS_GFX_ZOOM_FULLSCREEN`
 
-`macro` | [progs/minios_abi.h:510](../../progs/minios_abi.h#L510)
+`macro` | [progs/minios_abi.h:527](../../progs/minios_abi.h#L527)
 
 ```c
 #define MINIOS_GFX_ZOOM_FULLSCREEN
@@ -2095,7 +2102,7 @@ GFX_ZOOM (242) argument values.
 
 ### `MINIOS_GFX_ZOOM_WINDOWED`
 
-`macro` | [progs/minios_abi.h:511](../../progs/minios_abi.h#L511)
+`macro` | [progs/minios_abi.h:528](../../progs/minios_abi.h#L528)
 
 ```c
 #define MINIOS_GFX_ZOOM_WINDOWED
@@ -2107,7 +2114,7 @@ GFX_ZOOM (242) argument values.
 
 ### `SYS_TIME_MS`
 
-`macro` | [progs/minios_abi.h:514](../../progs/minios_abi.h#L514)
+`macro` | [progs/minios_abi.h:531](../../progs/minios_abi.h#L531)
 
 ```c
 #define SYS_TIME_MS
@@ -2121,7 +2128,7 @@ GFX_ZOOM (242) argument values.
 
 ### `SYS_PALETTE`
 
-`macro` | [progs/minios_abi.h:515](../../progs/minios_abi.h#L515)
+`macro` | [progs/minios_abi.h:532](../../progs/minios_abi.h#L532)
 
 ```c
 #define SYS_PALETTE
@@ -2133,7 +2140,7 @@ GFX_ZOOM (242) argument values.
 
 ### `SYS_PCSPK_INIT`
 
-`macro` | [progs/minios_abi.h:516](../../progs/minios_abi.h#L516)
+`macro` | [progs/minios_abi.h:533](../../progs/minios_abi.h#L533)
 
 ```c
 #define SYS_PCSPK_INIT
@@ -2145,7 +2152,7 @@ GFX_ZOOM (242) argument values.
 
 ### `SYS_PCSPK_TONE`
 
-`macro` | [progs/minios_abi.h:517](../../progs/minios_abi.h#L517)
+`macro` | [progs/minios_abi.h:534](../../progs/minios_abi.h#L534)
 
 ```c
 #define SYS_PCSPK_TONE
@@ -2157,7 +2164,7 @@ GFX_ZOOM (242) argument values.
 
 ### `SYS_RTC`
 
-`macro` | [progs/minios_abi.h:518](../../progs/minios_abi.h#L518)
+`macro` | [progs/minios_abi.h:535](../../progs/minios_abi.h#L535)
 
 ```c
 #define SYS_RTC
@@ -2169,7 +2176,7 @@ GFX_ZOOM (242) argument values.
 
 ### `SYS_FB_INFO`
 
-`macro` | [progs/minios_abi.h:519](../../progs/minios_abi.h#L519)
+`macro` | [progs/minios_abi.h:536](../../progs/minios_abi.h#L536)
 
 ```c
 #define SYS_FB_INFO
@@ -2181,7 +2188,7 @@ GFX_ZOOM (242) argument values.
 
 ### `SYS_PCSPK_VOL`
 
-`macro` | [progs/minios_abi.h:520](../../progs/minios_abi.h#L520)
+`macro` | [progs/minios_abi.h:537](../../progs/minios_abi.h#L537)
 
 ```c
 #define SYS_PCSPK_VOL
@@ -2193,7 +2200,7 @@ GFX_ZOOM (242) argument values.
 
 ### `SYS_SPAWN`
 
-`macro` | [progs/minios_abi.h:521](../../progs/minios_abi.h#L521)
+`macro` | [progs/minios_abi.h:538](../../progs/minios_abi.h#L538)
 
 ```c
 #define SYS_SPAWN
@@ -2205,7 +2212,7 @@ GFX_ZOOM (242) argument values.
 
 ### `SYS_TIME`
 
-`macro` | [progs/minios_abi.h:522](../../progs/minios_abi.h#L522)
+`macro` | [progs/minios_abi.h:539](../../progs/minios_abi.h#L539)
 
 ```c
 #define SYS_TIME
@@ -2217,7 +2224,7 @@ GFX_ZOOM (242) argument values.
 
 ### `SYS_WRITE`
 
-`macro` | [progs/minios_abi.h:523](../../progs/minios_abi.h#L523)
+`macro` | [progs/minios_abi.h:540](../../progs/minios_abi.h#L540)
 
 ```c
 #define SYS_WRITE
@@ -2229,7 +2236,7 @@ GFX_ZOOM (242) argument values.
 
 ### `MINIOS_EABI_MISMATCH`
 
-`macro` | [progs/minios_abi.h:530](../../progs/minios_abi.h#L530)
+`macro` | [progs/minios_abi.h:547](../../progs/minios_abi.h#L547)
 
 ```c
 #define MINIOS_EABI_MISMATCH
@@ -2243,7 +2250,7 @@ Reserved for the load-time ABI gate (ARCHITECTURE_PLAN.md Phase 1.1): no code pa
 
 ### `MINIOS_NOTE_NAME`
 
-`macro` | [progs/minios_abi.h:543](../../progs/minios_abi.h#L543)
+`macro` | [progs/minios_abi.h:560](../../progs/minios_abi.h#L560)
 
 ```c
 #define MINIOS_NOTE_NAME
@@ -2259,7 +2266,7 @@ A program that needs process semantics (threads plus fork/exec, like the FreeDom
 
 ### `MINIOS_NOTE_PROCESS`
 
-`macro` | [progs/minios_abi.h:544](../../progs/minios_abi.h#L544)
+`macro` | [progs/minios_abi.h:561](../../progs/minios_abi.h#L561)
 
 ```c
 #define MINIOS_NOTE_PROCESS
@@ -2271,7 +2278,7 @@ A program that needs process semantics (threads plus fork/exec, like the FreeDom
 
 ### `MINIOS_NOTE_SIGN`
 
-`macro` | [progs/minios_abi.h:545](../../progs/minios_abi.h#L545)
+`macro` | [progs/minios_abi.h:562](../../progs/minios_abi.h#L562)
 
 ```c
 #define MINIOS_NOTE_SIGN

@@ -10,19 +10,6 @@ Builds the ring-3 static ELF with zero warnings, runs the host suite, and assert
 
 - **Functions:** [`say`](#say), [`die`](#die), [`mutant`](#mutant), [`lisp_mut`](#lisp_mut), [`mut_usage`](#mut_usage)
 
-## Call Graph
-
-Solid arrows stay in this module, dashed arrows leave it.
-
-```mermaid
-flowchart LR
-    n_tools_lisp_scoped_sh__mutant(["mutant"])
-    n_headers_kernel_h__name["kernel.name"]
-    n_tools_lisp_scoped_sh__lisp_mut(["lisp_mut"])
-    n_tools_lisp_scoped_sh__mutant -.-> n_headers_kernel_h__name
-    n_tools_lisp_scoped_sh__lisp_mut -.-> n_headers_kernel_h__name
-```
-
 ## Functions
 
 <a id="say"></a>
@@ -59,8 +46,6 @@ die() { say "FAIL: $1"; fail=1; }
 mutant()
 ```
 
-*Calls:* [`name`](headers.kernel.h.md#name)
-
 ---
 
 <a id="lisp_mut"></a>
@@ -72,8 +57,6 @@ mutant()
 ```bash
 lisp_mut()
 ```
-
-*Calls:* [`name`](headers.kernel.h.md#name)
 
 ---
 

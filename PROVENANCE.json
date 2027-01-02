@@ -17,7 +17,29 @@
     "progs/nuklear",
     "progs/quake2generic",
     "progs/etc/ui.fnt",
-    "progs/etc/term.fnt"
+    "progs/etc/term.fnt",
+    "tools/bx3d_pack.py",
+    "tools/bx3d_render_ride.py",
+    "tools/bx3d_render_trench.py",
+    "tools/bx3d_render_bob.py",
+    "tools/bx3d_tilegen.py",
+    "tools/test_bx3d.py",
+    "progs/src/bx3d.h",
+    "progs/src/bxfont.h",
+    "progs/src/bxexplore.c",
+    "progs/src/bx3d_probe.c",
+    "progs/src/ride.c",
+    "progs/src/trench.c",
+    "progs/src/bob.c",
+    "progs/src/bobmap.h",
+    "progs/bx3d_ride.bx3d",
+    "progs/bx3d_trench.bx3d",
+    "progs/bx3d_bob.bx3d",
+    "progs/bx3d_level.bx3d",
+    "progs/bx3d_test.bx3d",
+    "progs/bx3dedit/bx3dedit.c",
+    "progs/bxplay/bxplay.c",
+    "tools/assets/mario64_sprites_mfgg.png"
   ],
   "entries": {
     "third_party/dlmalloc": {
@@ -84,6 +106,116 @@
       "origin": "permissive",
       "license": "Bitstream-Vera (DejaVu)",
       "upstream": "DejaVu Sans Mono, dejavu-fonts.github.io; rasterized by tools/mk_ui_font.py"
+    },
+    "tools/bx3d_pack.py": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D pack codec shared-tile technique after fake3d128 and TrenchRun-Zx-Spectrum"
+    },
+    "tools/bx3d_render_ride.py": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D engine, ride scene technique after LukaszDziwosz/fake3d128"
+    },
+    "tools/bx3d_render_trench.py": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D engine, Trench Run conversion after chvjak/TrenchRun-Zx-Spectrum"
+    },
+    "tools/bx3d_render_bob.py": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D engine, detailed Mario 64 Bob-omb Battlefield homage; hero sprites from Thund3r Dragon/MFGG reference sheet"
+    },
+    "tools/bx3d_tilegen.py": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D tile-map generator and sample level preset"
+    },
+    "tools/test_bx3d.py": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D engine and CVM game ports"
+    },
+    "progs/src/bx3d.h": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D engine and CVM game ports"
+    },
+    "progs/src/bxfont.h": {
+      "origin": "first-party",
+      "license": "Public-domain",
+      "upstream": "dhepper/font8x8 (public domain; shared copy from progs/nuklear/font8x8.c)"
+    },
+    "progs/src/bxexplore.c": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D engine and CVM game ports"
+    },
+    "progs/src/bx3d_probe.c": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D engine and CVM game ports"
+    },
+    "progs/src/ride.c": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D engine and CVM game ports"
+    },
+    "progs/src/trench.c": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D engine and CVM game ports"
+    },
+    "progs/src/bob.c": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D engine and CVM game ports"
+    },
+    "progs/src/bobmap.h": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D engine and CVM game ports"
+    },
+    "progs/bx3d_ride.bx3d": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D engine, ride scene technique after LukaszDziwosz/fake3d128"
+    },
+    "progs/bx3d_trench.bx3d": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D engine, Trench Run conversion after chvjak/TrenchRun-Zx-Spectrum"
+    },
+    "progs/bx3d_bob.bx3d": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D engine, original detailed Mario 64 Bob-omb Battlefield homage level and sprites"
+    },
+    "progs/bx3d_level.bx3d": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D tile-map generator and sample level preset"
+    },
+    "progs/bx3d_test.bx3d": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D pack codec shared-tile technique after fake3d128 and TrenchRun-Zx-Spectrum"
+    },
+    "progs/bx3dedit/bx3dedit.c": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D BXM1 tile-map editor (DoomEdit-style Nuklear UI)"
+    },
+    "progs/bxplay/bxplay.c": {
+      "origin": "first-party",
+      "license": "AGPL-NOAI-1.0",
+      "upstream": "MiniOS BX3D live BXM1 grid raycaster player spawned by the editor Run button"
+    },
+    "tools/assets/mario64_sprites_mfgg.png": {
+      "origin": "permissive",
+      "license": "Fan sprite sheet; credit Thund3r Dragon / MFGG; Mario characters Nintendo",
+      "upstream": "https://mfgg.net/index.php?act=resdb&param=03&c=1&id=33950 (Mario 64 Sprite Pack conversion by Thund3r Dragon)"
     }
   }
 }

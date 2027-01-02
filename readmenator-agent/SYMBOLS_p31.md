@@ -1,500 +1,500 @@
-# Symbols (page 31 of 33)
+# Symbols (page 31 of 36)
 Previous: [SYMBOLS_p30.md](SYMBOLS_p30.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `wl_cfg_t` | struct | `progs/wl/wl_mini.h:63` | `` |
-| `wl_client_init` | function | `progs/wl/wl_mini.h:1141` | `static inline void wl_client_init(wl_client_t *cl)` |
-| `wl_client_pool` | function | `progs/wl/wl_mini.h:1158` | `static inline int wl_client_pool(wl_client_t *cl, unsigned int *id)` |
-| `wl_client_surface` | function | `progs/wl/wl_mini.h:1149` | `static inline int wl_client_surface(wl_client_t *cl, unsigned int *id)` |
-| `wl_client_t` | struct | `progs/wl/wl_mini.h:1135` | `` |
-| `wl_clip_decode` | function | `progs/wl/wl_mini.h:979` | `static inline int wl_clip_decode(const unsigned char *src, int len,         unsigned char *dst, i...` |
-| `wl_clip_encode` | function | `progs/wl/wl_mini.h:956` | `static inline int wl_clip_encode(unsigned char *dst, int cap,         const unsigned char *text, ...` |
-| `wl_commit_decode` | function | `progs/wl/wl_mini.h:932` | `static inline int wl_commit_decode(const unsigned char *src, int len,         unsigned int *id)` |
-| `wl_commit_encode` | function | `progs/wl/wl_mini.h:919` | `static inline int wl_commit_encode(unsigned char *dst, int cap,         unsigned int id)` |
-| `wl_comp_add` | function | `progs/wl/wl_mini.h:309` | `static inline int wl_comp_add(wl_comp_t *c, unsigned int id, int w, int h)` |
-| `wl_comp_attach_buf` | function | `progs/wl/wl_mini.h:1267` | `static inline int wl_comp_attach_buf(wl_comp_t *c, unsigned int id,         unsigned int pool, in...` |
-| `wl_comp_focus` | function | `progs/wl/wl_mini.h:372` | `static inline int wl_comp_focus(wl_comp_t *c, unsigned int id)` |
-| `wl_comp_hit` | function | `progs/wl/wl_mini.h:397` | `static inline int wl_comp_hit(const wl_comp_t *c, int x, int y)` |
-| `wl_comp_init` | function | `progs/wl/wl_mini.h:271` | `static inline void wl_comp_init(wl_comp_t *c)` |
-| `wl_comp_layout_tile` | function | `progs/wl/wl_mini.h:577` | `static inline int wl_comp_layout_tile(wl_comp_t *c, int fb_w, int fb_h)` |
-| `wl_comp_refresh_active` | function | `progs/wl/wl_mini.h:289` | `static inline void wl_comp_refresh_active(wl_comp_t *c)` |
-| `wl_comp_remove` | function | `progs/wl/wl_mini.h:345` | `static inline int wl_comp_remove(wl_comp_t *c, unsigned int id)` |
-| `wl_comp_set_color` | function | `progs/wl/wl_mini.h:487` | `static inline int wl_comp_set_color(wl_comp_t *c, unsigned int id, int color)` |
-| `wl_comp_set_minimized` | function | `progs/wl/wl_mini.h:460` | `static inline int wl_comp_set_minimized(wl_comp_t *c, unsigned int id,         int minimized)` |
-| `wl_comp_set_rect` | function | `progs/wl/wl_mini.h:550` | `static inline int wl_comp_set_rect(wl_comp_t *c, unsigned int id,         int x, int y, int w, in...` |
-| `wl_comp_t` | struct | `progs/wl/wl_mini.h:264` | `` |
-| `wl_comp_top_visible` | function | `progs/wl/wl_mini.h:441` | `static inline int wl_comp_top_visible(const wl_comp_t *c)` |
-| `wl_dispatch` | function | `progs/wl/wl_mini.h:1294` | `static inline int wl_dispatch(wl_comp_t *c, wl_client_t *cl,         unsigned int id, unsigned in...` |
-| `wl_ev_decode` | function | `progs/wl/wl_mini.h:1057` | `static inline int wl_ev_decode(const unsigned char *src, int len,         wl_ev_t *ev)` |
-| `wl_ev_encode` | function | `progs/wl/wl_mini.h:1027` | `static inline int wl_ev_encode(unsigned char *dst, int cap,         const wl_ev_t *ev)` |
-| `wl_ev_map` | function | `progs/wl/wl_mini.h:1100` | `static inline int wl_ev_map(int fx, int fy, int sx, int sy, int sw,         int sh, int rw, int r...` |
-| `wl_ev_t` | struct | `progs/wl/wl_mini.h:1017` | `` |
-| `wl_hdr_decode` | function | `progs/wl/wl_mini.h:99` | `static inline int wl_hdr_decode(const unsigned char *src, int len,         wl_hdr_t *out)` |
-| `wl_hdr_encode` | function | `progs/wl/wl_mini.h:71` | `static inline int wl_hdr_encode(unsigned char *dst, int cap,         unsigned int id, unsigned in...` |
-| `wl_hdr_t` | struct | `progs/wl/wl_mini.h:57` | `` |
-| `wl_iface_find` | function | `progs/wl/wl_mini.h:1236` | `static inline int wl_iface_find(const char *name)` |
-| `wl_iface_t` | struct | `progs/wl/wl_mini.h:1228` | `` |
-| `wl_pool_fit` | function | `progs/wl/wl_mini.h:223` | `static inline int wl_pool_fit(int w, int h)` |
-| `wl_pool_id_valid` | function | `progs/wl/wl_mini.h:219` | `static inline int wl_pool_id_valid(unsigned int id)` |
-| `wl_scale_nearest` | function | `progs/wl/wl_mini.h:793` | `static inline int wl_scale_nearest(unsigned char *dst, int dw, int dh,         const unsigned cha...` |
-| `wl_str_decode` | function | `progs/wl/wl_mini.h:188` | `static inline int wl_str_decode(const unsigned char *src, int len, int off,         char *dst, in...` |
-| `wl_str_encode` | function | `progs/wl/wl_mini.h:163` | `static inline int wl_str_encode(unsigned char *dst, int cap, int off,         const char *s)` |
-| `wl_stream_consume` | function | `progs/wl/wl_mini.h:1215` | `static inline int wl_stream_consume(wl_stream_t *s, int n)` |
-| `wl_stream_feed` | function | `progs/wl/wl_mini.h:1184` | `static inline int wl_stream_feed(wl_stream_t *s, const unsigned char *src,         int n)` |
-| `wl_stream_init` | function | `progs/wl/wl_mini.h:1178` | `static inline void wl_stream_init(wl_stream_t *s)` |
-| `wl_stream_next` | function | `progs/wl/wl_mini.h:1199` | `static inline int wl_stream_next(wl_stream_t *s, int *size)` |
-| `wl_stream_t` | struct | `progs/wl/wl_mini.h:1173` | `` |
-| `wl_strlen_bounded` | function | `progs/wl/wl_mini.h:150` | `static inline int wl_strlen_bounded(const char *s)` |
-| `wl_surface_hit_zone` | function | `progs/wl/wl_mini.h:415` | `static inline int wl_surface_hit_zone(const wl_surface_t *s, int x, int y)` |
-| `wl_surface_id_valid` | function | `progs/wl/wl_mini.h:214` | `static inline int wl_surface_id_valid(unsigned int id)` |
-| `wl_surface_t` | struct | `progs/wl/wl_mini.h:251` | `` |
-| `wl_u32_decode` | function | `progs/wl/wl_mini.h:139` | `static inline int wl_u32_decode(const unsigned char *src, int len, int off,         unsigned int *v)` |
-| `wl_u32_encode` | function | `progs/wl/wl_mini.h:128` | `static inline int wl_u32_encode(unsigned char *dst, int cap, int off,         unsigned int v)` |
-| `wlcomp_blit` | function | `progs/wl/wl_mini.h:637` | `static inline int wlcomp_blit(const wl_comp_t *c, unsigned char *fb,         int fb_w, int fb_h, ...` |
-| `wlcomp_render` | function | `progs/wl/wl_mini.h:512` | `static inline int wlcomp_render(const wl_comp_t *c, unsigned char *fb,         int fb_w, int fb_h)` |
-| `MINIOS_WL_PIXBUF_H` | macro | `progs/wl/wl_pixbuf.h:17` | `#define MINIOS_WL_PIXBUF_H` |
-| `WPIX_BUDGET_MAX` | macro | `progs/wl/wl_pixbuf.h:44` | `#define WPIX_BUDGET_MAX` |
-| `WPIX_MAX_H` | macro | `progs/wl/wl_pixbuf.h:36` | `#define WPIX_MAX_H` |
-| `WPIX_MAX_SLOTS` | macro | `progs/wl/wl_pixbuf.h:28` | `#define WPIX_MAX_SLOTS` |
-| `WPIX_MAX_W` | macro | `progs/wl/wl_pixbuf.h:32` | `#define WPIX_MAX_W` |
-| `WPIX_SLOT_MAX` | macro | `progs/wl/wl_pixbuf.h:40` | `#define WPIX_SLOT_MAX` |
-| `wpix_commit` | function | `progs/wl/wl_pixbuf.h:175` | `static int wpix_commit(struct wpix_store *s, int idx, const unsigned char *src, int w, int h)` |
-| `wpix_drop` | function | `progs/wl/wl_pixbuf.h:127` | `static void wpix_drop(struct wpix_store *s, int idx)` |
-| `wpix_dst` | function | `progs/wl/wl_pixbuf.h:121` | `static unsigned char *wpix_dst(struct wpix_store *s)` |
-| `wpix_ensure` | function | `progs/wl/wl_pixbuf.h:153` | `static int wpix_ensure(struct wpix_store *s, int idx, int w, int h)` |
-| `wpix_free` | function | `progs/wl/wl_pixbuf.h:78` | `static void wpix_free(struct wpix_store *s)` |
-| `wpix_init` | function | `progs/wl/wl_pixbuf.h:63` | `static int wpix_init(struct wpix_store *s)` |
-| `wpix_ptr` | function | `progs/wl/wl_pixbuf.h:107` | `static unsigned char *wpix_ptr(struct wpix_store *s, int idx)` |
-| `wpix_raw` | function | `progs/wl/wl_pixbuf.h:115` | `static unsigned char *wpix_raw(struct wpix_store *s)` |
-| `wpix_slot` | struct | `progs/wl/wl_pixbuf.h:48` | `` |
-| `wpix_store` | struct | `progs/wl/wl_pixbuf.h:55` | `` |
-| `wpix_tmp` | function | `progs/wl/wl_pixbuf.h:136` | `static int wpix_tmp(struct wpix_store *s, size_t need)` |
-| `wpix_used` | function | `progs/wl/wl_pixbuf.h:95` | `static size_t wpix_used(const struct wpix_store *s)` |
-| `WLCOMP_CFG_DEFAULT` | macro | `progs/wl/wlcomp.c:53` | `#define WLCOMP_CFG_DEFAULT` |
-| `WLCOMP_H` | macro | `progs/wl/wlcomp.c:40` | `#define WLCOMP_H` |
-| `WLCOMP_W` | macro | `progs/wl/wlcomp.c:39` | `#define WLCOMP_W` |
-| `forever` | function | `progs/wl/wlcomp.c:844` | `* one of the WL_MAX_SURFACES slots forever (eight bad names used to lock  * every real client out...` |
-| `main` | function | `progs/wl/wlcomp.c:1467` | `int main(int argc, char **argv)` |
-| `wlclient_find` | function | `progs/wl/wlcomp.c:1005` | `static const wlclient_pat_t *wlclient_find(const char *name)` |
-| `wlclient_pat_t` | struct | `progs/wl/wlcomp.c:995` | `` |
-| `wlcomp_cfg_t` | struct | `progs/wl/wlcomp.c:43` | `` |
-| `wlcomp_clean` | function | `progs/wl/wlcomp.c:1137` | `static int wlcomp_clean(void)` |
-| `wlcomp_client` | function | `progs/wl/wlcomp.c:1034` | `static int wlcomp_client(const char *box, const char *pat)` |
-| `wlcomp_demo` | function | `progs/wl/wlcomp.c:189` | `static int wlcomp_demo(wl_comp_t *c)` |
-| `wlcomp_demo_blit` | function | `progs/wl/wlcomp.c:214` | `static int wlcomp_demo_blit(wl_comp_t *c, unsigned char *fb)` |
-| `wlcomp_emit` | function | `progs/wl/wlcomp.c:260` | `static int wlcomp_emit(unsigned char *s, int cap, int o, unsigned int id,         unsigned int op...` |
-| `wlcomp_once` | function | `progs/wl/wlcomp.c:1165` | `static int wlcomp_once(void)` |
-| `wlcomp_palette` | function | `progs/wl/wlcomp.c:139` | `static int wlcomp_palette(void)` |
-| `wlcomp_path` | function | `progs/wl/wlcomp.c:1103` | `static int wlcomp_path(char *dst, int cap, const char *name)` |
-| `wlcomp_pattern` | function | `progs/wl/wlcomp.c:150` | `static void wlcomp_pattern(unsigned char *dst, int w, int h,         unsigned char a, unsigned ch...` |
-| `wlcomp_selftest` | function | `progs/wl/wlcomp.c:345` | `static int wlcomp_selftest(void)` |
-| `wlcomp_server` | function | `progs/wl/wlcomp.c:1197` | `static int wlcomp_server(void)` |
-| `wlcomp_session` | function | `progs/wl/wlcomp.c:272` | `static int wlcomp_session(wl_comp_t *c, wl_client_t *cl)` |
-| `wlcomp_sys_dir_list` | function | `progs/wl/wlcomp.c:129` | `static long wlcomp_sys_dir_list(const char *path, char *buf, long cap)` |
-| `wlcomp_sys_kbd` | function | `progs/wl/wlcomp.c:97` | `static long wlcomp_sys_kbd(void)` |
-| `wlcomp_sys_kbd_raw` | function | `progs/wl/wlcomp.c:105` | `static long wlcomp_sys_kbd_raw(long on)` |
-| `wlcomp_sys_mouse` | function | `progs/wl/wlcomp.c:89` | `static long wlcomp_sys_mouse(int *m)` |
-| `wlcomp_sys_palette` | function | `progs/wl/wlcomp.c:81` | `static long wlcomp_sys_palette(unsigned char *pal)` |
-| `wlcomp_sys_present` | function | `progs/wl/wlcomp.c:65` | `static long wlcomp_sys_present(long buf)` |
-| `wlcomp_sys_present_origin` | function | `progs/wl/wlcomp.c:73` | `static long wlcomp_sys_present_origin(long buf, int *origin)` |
-| `wlcomp_sys_title` | function | `progs/wl/wlcomp.c:57` | `static long wlcomp_sys_title(const char *t)` |
-| `wlcomp_sys_vga_mode` | function | `progs/wl/wlcomp.c:113` | `static long wlcomp_sys_vga_mode(long on)` |
-| `wlcomp_sys_yield` | function | `progs/wl/wlcomp.c:121` | `static long wlcomp_sys_yield(void)` |
-| `wlserv_box_known` | function | `progs/wl/wlcomp.c:830` | `static int wlserv_box_known(const wlserv_t *s, const char *box)` |
-| `wlserv_clean_ev` | function | `progs/wl/wlcomp.c:765` | `static void wlserv_clean_ev(void)` |
-| `wlserv_close` | function | `progs/wl/wlcomp.c:798` | `static int wlserv_close(wlserv_t *s, unsigned int id)` |
-| `wlserv_drain` | function | `progs/wl/wlcomp.c:933` | `static int wlserv_drain(wlserv_t *s)` |
-| `wlserv_ev_clear` | function | `progs/wl/wlcomp.c:706` | `static void wlserv_ev_clear(wlserv_t *s, int b)` |
-| `wlserv_fit` | function | `progs/wl/wlcomp.c:547` | `static void wlserv_fit(wlserv_t *s)` |
-| `wlserv_focus_box` | function | `progs/wl/wlcomp.c:664` | `static int wlserv_focus_box(const wlserv_t *s)` |
-| `wlserv_gc_strays` | function | `progs/wl/wlcomp.c:609` | `static void wlserv_gc_strays(void)` |
-| `wlserv_init` | function | `progs/wl/wlcomp.c:418` | `static void wlserv_init(wlserv_t *s)` |
-| `wlserv_key` | function | `progs/wl/wlcomp.c:686` | `static void wlserv_key(wlserv_t *s, unsigned char byte)` |
-| `wlserv_load_raw` | function | `progs/wl/wlcomp.c:502` | `static int wlserv_load_raw(wlserv_t *s, int b, int idx)` |
-| `wlserv_present` | function | `progs/wl/wlcomp.c:467` | `static int wlserv_present(wlserv_t *s)` |
-| `wlserv_push_ev` | function | `progs/wl/wlcomp.c:717` | `static void wlserv_push_ev(wlserv_t *s, int fx, int fy, int buttons)` |
-| `wlserv_recolor` | function | `progs/wl/wlcomp.c:450` | `static void wlserv_recolor(wl_comp_t *c)` |
-| `wlserv_relayout_present` | function | `progs/wl/wlcomp.c:1123` | `static int wlserv_relayout_present(wlserv_t *s)` |
-| `wlserv_slot` | function | `progs/wl/wlcomp.c:437` | `static int wlserv_slot(const wl_comp_t *c, unsigned int id)` |
-| `wlserv_t` | struct | `progs/wl/wlcomp.c:406` | `` |
-| `channel` | function | `qga.c:10` | `* * Polled channel (no interrupt controller): qga_init sets up COM2 and * qga_poll, called from raw_blocking_getc...` |
-| `qga_b64_encode` | function | `qga.c:231` | `static void qga_b64_encode(const unsigned char *in, int n)` |
-| `qga_cmd_exec` | function | `qga.c:306` | `static void qga_cmd_exec(const struct qga_pair *pairs, int n)` |
-| `qga_cmd_file_close` | function | `qga.c:384` | `static void qga_cmd_file_close(const struct qga_pair *pairs, int n)` |
-| `qga_cmd_file_open` | function | `qga.c:334` | `static void qga_cmd_file_open(const struct qga_pair *pairs, int n)` |
-| `qga_cmd_file_read` | function | `qga.c:360` | `static void qga_cmd_file_read(const struct qga_pair *pairs, int n)` |
-| `qga_cmd_get_time` | function | `qga.c:281` | `static void qga_cmd_get_time(void)` |
-| `qga_cmd_shutdown` | function | `qga.c:316` | `static void qga_cmd_shutdown(const struct qga_pair *pairs, int n)` |
-| `qga_dispatch` | function | `qga.c:401` | `static void qga_dispatch(struct qga_pair *pairs, int n)` |
-| `qga_err` | function | `qga.c:210` | `static void qga_err(const char *klass, const char *desc)` |
-| `qga_file_size` | function | `qga.c:329` | `static int qga_file_size(const KFILE *f)` |
-| `qga_get_int` | function | `qga.c:166` | `static int qga_get_int(const struct qga_pair *pairs, int n, const char *key, long *out)` |
-| `qga_get_str` | function | `qga.c:158` | `static const char *qga_get_str(const struct qga_pair *pairs, int n, const char *key)` |
-| `qga_init` | function | `qga.c:35` | `void qga_init(void)` |
-| `qga_pair` | struct | `qga.c:49` | `` |
-| `qga_parse_flat` | function | `qga.c:147` | `static int qga_parse_flat(const char *s, struct qga_pair *out, int max)` |
-| `qga_parse_object` | function | `qga.c:65` | `static int qga_parse_object(const char **pp, struct qga_pair *out, int max,                      ...` |
-| `qga_poll` | function | `qga.c:446` | `void qga_poll(void)` |
-| `qga_putc` | function | `qga.c:30` | `static void qga_putc(char c)` |
-| `qga_puts_resp` | function | `qga.c:218` | `static void qga_puts_resp(void)` |
-| `qga_resp_put_long` | function | `qga.c:201` | `static void qga_resp_put_long(long v)` |
-| `qga_resp_putc_enc` | function | `qga.c:194` | `static void qga_resp_putc_enc(char c)` |
-| `qga_resp_puts` | function | `qga.c:186` | `static void qga_resp_puts(const char *s)` |
-| `qga_resp_reset` | function | `qga.c:184` | `static void qga_resp_reset(void)` |
-| `qga_rx_ready` | function | `qga.c:28` | `static int qga_rx_ready(void)` |
-| `qga_tx_ready` | function | `qga.c:27` | `static int qga_tx_ready(void)` |
-| `qga_ws` | function | `qga.c:56` | `static int qga_ws(char c)` |
-| `BSP` | function | `smp.c:286` | `* were programmed only on the BSP (syscall_init runs in kmain), so * an AP's first sysretq loaded SS from a zeroed...` |
-| `INIT` | function | `smp.c:475` | `* INIT (edge-triggered): resets APs to wait-for-SIPI state. * QEMU 11 drops level-triggered INIT (delivery status...` |
-| `LAPIC_BASE` | macro | `smp.c:30` | `#define LAPIC_BASE` |
-| `LAPIC_EOI_OFF` | macro | `smp.c:40` | `#define LAPIC_EOI_OFF` |
-| `LAPIC_ICR_ALL_EXC` | macro | `smp.c:49` | `#define LAPIC_ICR_ALL_EXC` |
-| `LAPIC_ICR_BUSY` | macro | `smp.c:46` | `#define LAPIC_ICR_BUSY` |
-| `LAPIC_ICR_DEST_SHIFT` | macro | `smp.c:55` | `#define LAPIC_ICR_DEST_SHIFT` |
-| `LAPIC_ICR_HI` | macro | `smp.c:33` | `#define LAPIC_ICR_HI` |
-| `LAPIC_ICR_IDLE_SPINS` | macro | `smp.c:54` | `#define LAPIC_ICR_IDLE_SPINS` |
-| `LAPIC_ICR_INIT` | macro | `smp.c:47` | `#define LAPIC_ICR_INIT` |
-| `LAPIC_ICR_LEVEL` | macro | `smp.c:50` | `#define LAPIC_ICR_LEVEL` |
-| `LAPIC_ICR_LO` | macro | `smp.c:34` | `#define LAPIC_ICR_LO` |
-| `LAPIC_ICR_NMI` | macro | `smp.c:52` | `#define LAPIC_ICR_NMI` |
-| `LAPIC_ICR_SIPI` | macro | `smp.c:48` | `#define LAPIC_ICR_SIPI` |
-| `LAPIC_ICR_TRIGGER` | macro | `smp.c:51` | `#define LAPIC_ICR_TRIGGER` |
-| `LAPIC_ID_OFF` | macro | `smp.c:31` | `#define LAPIC_ID_OFF` |
-| `LAPIC_LVT_EXTINT` | macro | `smp.c:39` | `#define LAPIC_LVT_EXTINT` |
-| `LAPIC_LVT_LINT0` | macro | `smp.c:36` | `#define LAPIC_LVT_LINT0` |
-| `LAPIC_LVT_LINT1` | macro | `smp.c:37` | `#define LAPIC_LVT_LINT1` |
-| `LAPIC_LVT_MASKED` | macro | `smp.c:38` | `#define LAPIC_LVT_MASKED` |
-| `LAPIC_LVT_TIMER` | macro | `smp.c:35` | `#define LAPIC_LVT_TIMER` |
-| `LAPIC_PDPT_SLOT` | macro | `smp.c:82` | `#define LAPIC_PDPT_SLOT` |
-| `LAPIC_PD_ADDR` | macro | `smp.c:81` | `#define LAPIC_PD_ADDR` |
-| `LAPIC_PD_IDX` | macro | `smp.c:83` | `#define LAPIC_PD_IDX` |
-| `LAPIC_SVR_ENABLE` | macro | `smp.c:45` | `#define LAPIC_SVR_ENABLE` |
-| `LAPIC_SVR_OFF` | macro | `smp.c:32` | `#define LAPIC_SVR_OFF` |
-| `LAPIC_TIMER_CUR` | macro | `smp.c:43` | `#define LAPIC_TIMER_CUR` |
-| `LAPIC_TIMER_DIV` | macro | `smp.c:41` | `#define LAPIC_TIMER_DIV` |
-| `LAPIC_TIMER_DIVIDE_16` | macro | `smp.c:72` | `#define LAPIC_TIMER_DIVIDE_16` |
-| `LAPIC_TIMER_INIT` | macro | `smp.c:42` | `#define LAPIC_TIMER_INIT` |
-| `LAPIC_TIMER_PERIODIC` | macro | `smp.c:73` | `#define LAPIC_TIMER_PERIODIC` |
-| `LAPIC_XAPIC_MAX_ID` | macro | `smp.c:56` | `#define LAPIC_XAPIC_MAX_ID` |
-| `PIT_HZ` | macro | `smp.c:69` | `#define PIT_HZ` |
-| `SIPI_VECTOR` | macro | `smp.c:66` | `#define SIPI_VECTOR` |
-| `SMP_AP_WAIT_MS` | macro | `smp.c:64` | `#define SMP_AP_WAIT_MS` |
-| `SMP_INIT_DELAY_MS` | macro | `smp.c:62` | `#define SMP_INIT_DELAY_MS` |
-| `SMP_SIPI_DELAY_MS` | macro | `smp.c:63` | `#define SMP_SIPI_DELAY_MS` |
-| `ap_delay` | function | `smp.c:160` | `static void ap_delay(void)` |
-| `ap_lapic_timer_init` | function | `smp.c:229` | `static void ap_lapic_timer_init(void)` |
-| `ap_lapic_timer_start` | function | `smp.c:223` | `static void ap_lapic_timer_start(void)` |
-| `lapic_calibrate` | function | `smp.c:189` | `static void lapic_calibrate(void)` |
-| `lapic_icr_wait` | function | `smp.c:373` | `static void lapic_icr_wait(void)` |
-| `lapic_read` | function | `smp.c:107` | `static unsigned lapic_read(unsigned off)` |
-| `lapic_send_to` | function | `smp.c:382` | `static void lapic_send_to(unsigned apic_id, unsigned icr_lo)` |
-| `lapic_write` | function | `smp.c:110` | `static void lapic_write(unsigned off, unsigned val)` |
-| `map_lapic` | function | `smp.c:147` | `static int map_lapic(void)` |
-| `routine` | function | `smp.c:314` | `* routine (FreeDom's fetch threads, under -smp 2). */ cpu_enable_caches();` |
-| `smp_init` | function | `smp.c:442` | `void smp_init(void)` |
-| `smp_nmi_broadcast` | function | `smp.c:132` | `void smp_nmi_broadcast(void)` |
-| `smp_start_ap` | function | `smp.c:397` | `static int smp_start_ap(unsigned apic_id)` |
-| `smp_start_from_madt` | function | `smp.c:420` | `static void smp_start_from_madt(const acpi_info_t *a)` |
-| `smp_wait_ms` | function | `smp.c:390` | `static void smp_wait_ms(unsigned long ms)` |
-| `syscall_entry` | function | `smp.c:105` | `extern void syscall_entry(void);` |
-| `bad` | function | `tests/host_aes.sh:24` | `` |
-| `ok` | function | `tests/host_aes.sh:23` | `` |
-| `rd` | function | `tests/host_aes.sh:25` | `` |
-| `bad` | function | `tests/host_codecs.sh:23` | `` |
-| `gen_input` | function | `tests/host_codecs.sh:27` | `` |
-| `ok` | function | `tests/host_codecs.sh:22` | `` |
-| `reject` | function | `tests/host_codecs.sh:40` | `` |
-| `roundtrip` | function | `tests/host_codecs.sh:31` | `` |
-| `PCI_MMIO_SIZE` | macro | `tests/stubs/kernel.h:22` | `#define PCI_MMIO_SIZE` |
-| `TEST_STUB_KERNEL_H` | macro | `tests/stubs/kernel.h:14` | `#define TEST_STUB_KERNEL_H` |
-| `__attribute__` | function | `tests/stubs/kernel.h:30` | `static __attribute__((unused)) void kfree(void *p)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:34` | `static __attribute__((unused)) void *kmalloc_aligned(unsigned long size, unsigned long align)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:51` | `static __attribute__((unused)) int kprintf(const char *fmt, ...)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:60` | `static __attribute__((unused)) int kmm_make_uncached(unsigned long phys, unsigned long len)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:66` | `static __attribute__((unused)) unsigned long kmm_map_device(unsigned long phys,                  ...` |
-| `__attribute__` | function | `tests/stubs/kernel.h:74` | `static __attribute__((unused)) unsigned long ktime_ms(void)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:80` | `static __attribute__((unused)) irqflags_t spin_save_irq(void)` |
-| `__attribute__` | function | `tests/stubs/kernel.h:84` | `static __attribute__((unused)) void spin_restore_irq(irqflags_t flags)` |
-| `irqflags_t` | type_alias | `tests/stubs/kernel.h:77` | `typedef unsigned long irqflags_t;` |
-| `kmemcpy` | macro | `tests/stubs/kernel.h:49` | `#define kmemcpy` |
-| `kmemset` | macro | `tests/stubs/kernel.h:48` | `#define kmemset` |
-| `observe` | function | `tests/stubs/kernel.h:8` | `* the tests must observe (fed scancodes, queued bytes, registered devices)  * is recorded in vari...` |
-| `stub_ms_now` | variable | `tests/stubs/kernel.h:72` | `extern unsigned long stub_ms_now;` |
-| `expect` | function | `tests/test_abi.c:16` | `static void expect(const char *name, const char *manifest, int want)` |
-| `main` | function | `tests/test_abi.c:25` | `int main(void)` |
-| `CHECK` | macro | `tests/test_acpi.c:28` | `#define CHECK(c, m)` |
-| `DSDT_AT` | macro | `tests/test_acpi.c:18` | `#define DSDT_AT` |
-| `FADT_AT` | macro | `tests/test_acpi.c:17` | `#define FADT_AT` |
-| `FADT_LEN` | macro | `tests/test_acpi.c:19` | `#define FADT_LEN` |
-| `IOAPIC_ADDR` | macro | `tests/test_acpi.c:22` | `#define IOAPIC_ADDR` |
-| `LAPIC_DEFAULT` | macro | `tests/test_acpi.c:21` | `#define LAPIC_DEFAULT` |
-| `MADT_AT` | macro | `tests/test_acpi.c:16` | `#define MADT_AT` |
-| `MEM_SIZE` | macro | `tests/test_acpi.c:12` | `#define MEM_SIZE` |
-| `PM1A_CNT_PORT` | macro | `tests/test_acpi.c:20` | `#define PM1A_CNT_PORT` |
-| `RSDP_AT` | macro | `tests/test_acpi.c:13` | `#define RSDP_AT` |
-| `RSDT_AT` | macro | `tests/test_acpi.c:14` | `#define RSDT_AT` |
-| `XSDT_AT` | macro | `tests/test_acpi.c:15` | `#define XSDT_AT` |
-| `build_all` | function | `tests/test_acpi.c:135` | `static void build_all(int rev)` |
-| `build_dsdt` | function | `tests/test_acpi.c:108` | `static void build_dsdt(const unsigned char *aml, unsigned n)` |
-| `build_fadt` | function | `tests/test_acpi.c:90` | `static void build_fadt(void)` |
-| `build_madt` | function | `tests/test_acpi.c:70` | `static void build_madt(void)` |
-| `build_roots` | function | `tests/test_acpi.c:115` | `static void build_roots(int rev)` |
-| `fix_sum` | function | `tests/test_acpi.c:46` | `static void fix_sum(unsigned at, unsigned len, unsigned sum_off)` |
-| `main` | function | `tests/test_acpi.c:330` | `int main(void)` |
-| `put_sig` | function | `tests/test_acpi.c:37` | `static void put_sig(unsigned char *dst, const char *src, unsigned n)` |
-| `sdt` | function | `tests/test_acpi.c:51` | `static void sdt(unsigned at, const char *sig, unsigned len)` |
-| `seal` | function | `tests/test_acpi.c:58` | `static void seal(unsigned at)` |
-| `test_aml` | function | `tests/test_acpi.c:278` | `static void test_aml(void)` |
-| `test_fadt_variants` | function | `tests/test_acpi.c:250` | `static void test_fadt_variants(void)` |
-| `test_full_parse` | function | `tests/test_acpi.c:144` | `static void test_full_parse(void)` |
-| `test_madt_bounds` | function | `tests/test_acpi.c:210` | `static void test_madt_bounds(void)` |
-| `test_pm1_value` | function | `tests/test_acpi.c:301` | `static void test_pm1_value(void)` |
-| `test_rsdp_scan` | function | `tests/test_acpi.c:308` | `static void test_rsdp_scan(void)` |
-| `test_rsdt_fallbacks` | function | `tests/test_acpi.c:169` | `static void test_rsdt_fallbacks(void)` |
-| `test_table_rejects` | function | `tests/test_acpi.c:189` | `static void test_table_rejects(void)` |
-| `view` | function | `tests/test_acpi.c:30` | `static const void *view(uint64_t phys, uint32_t len, void *ctx)` |
-| `w16` | function | `tests/test_acpi.c:42` | `static void w16(unsigned at, unsigned v)` |
-| `w32` | function | `tests/test_acpi.c:43` | `static void w32(unsigned at, unsigned long v)` |
-| `w64` | function | `tests/test_acpi.c:44` | `static void w64(unsigned at, unsigned long long v)` |
-| `CHECK` | macro | `tests/test_arena.c:14` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_arena.c:23` | `int main(void)` |
-| `CHECK` | macro | `tests/test_batch.c:17` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_batch.c:31` | `int main(void)` |
-| `stub_dispatch` | function | `tests/test_batch.c:24` | `static long stub_dispatch(uint32_t opcode)` |
-| `CHECK` | macro | `tests/test_blur.c:19` | `#define CHECK(cond, msg)` |
-| `GRID_H` | macro | `tests/test_blur.c:27` | `#define GRID_H` |
-| `GRID_W` | macro | `tests/test_blur.c:26` | `#define GRID_W` |
-| `main` | function | `tests/test_blur.c:29` | `int main(void)` |
-| `CHECK` | macro | `tests/test_chrome.c:16` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_chrome.c:23` | `int main(void)` |
-| `CHECK` | macro | `tests/test_cred.c:17` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_cred.c:179` | `int main(void)` |
-| `make` | function | `tests/test_cred.c:24` | `static void make(cred_t *c, uint32_t r, uint32_t e, uint32_t s)` |
-| `test_exec_setid` | function | `tests/test_cred.c:137` | `static void test_exec_setid(void)` |
-| `test_groups` | function | `tests/test_cred.c:161` | `static void test_groups(void)` |
-| `test_root_default` | function | `tests/test_cred.c:36` | `static void test_root_default(void)` |
-| `test_setfsuid` | function | `tests/test_cred.c:124` | `static void test_setfsuid(void)` |
-| `test_setgid` | function | `tests/test_cred.c:67` | `static void test_setgid(void)` |
-| `test_setresgid` | function | `tests/test_cred.c:99` | `static void test_setresgid(void)` |
-| `test_setresuid` | function | `tests/test_cred.c:81` | `static void test_setresuid(void)` |
-| `test_setreuid_saved` | function | `tests/test_cred.c:111` | `static void test_setreuid_saved(void)` |
-| `test_setuid_root` | function | `tests/test_cred.c:44` | `static void test_setuid_root(void)` |
-| `test_setuid_unprivileged` | function | `tests/test_cred.c:54` | `static void test_setuid_unprivileged(void)` |
-| `CHECK` | macro | `tests/test_dhcp.c:13` | `#define CHECK(c, m)` |
-| `CHECK` | function | `tests/test_dhcp.c:52` | `CHECK(!dhcp_parse(p, n, XID, (unsigned char[])` |
-| `FUZZ_ROUNDS` | macro | `tests/test_dhcp.c:9` | `#define FUZZ_ROUNDS` |
-| `REPLY_MAX` | macro | `tests/test_dhcp.c:10` | `#define REPLY_MAX` |
-| `XID` | macro | `tests/test_dhcp.c:8` | `#define XID` |
-| `dhcp_build` | function | `tests/test_dhcp.c:45` | `dhcp_build(ask, DHCP_REQUEST, XID, mac, (unsigned char[])` |
-| `main` | function | `tests/test_dhcp.c:39` | `int main(void)` |
-| `memcpy` | function | `tests/test_dhcp.c:23` | `memcpy(p + 16, (unsigned char[])` |
-| `parse` | function | `tests/test_dhcp.c:30` | `static int parse(const unsigned char *p, unsigned n, dhcp_reply_t *r)` |
-| `reply` | function | `tests/test_dhcp.c:18` | `static unsigned reply(unsigned char *p, const unsigned char *options, unsigned n)` |
-| `CHECK` | macro | `tests/test_dock.c:17` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_dock.c:24` | `int main(void)` |
-| `ExtendedLegendTests` | class | `tests/test_doom_pwad.py:255` | `class ExtendedLegendTests(TestCase)` |
-| `GridValidationTests` | class | `tests/test_doom_pwad.py:29` | `class GridValidationTests(TestCase)` |
-| `MultiSectorMutationTests` | class | `tests/test_doom_pwad.py:388` | `class MultiSectorMutationTests(TestCase)` |
-| `MultiSectorTests` | class | `tests/test_doom_pwad.py:317` | `class MultiSectorTests(TestCase)` |
-| `PwadLayoutTests` | class | `tests/test_doom_pwad.py:82` | `class PwadLayoutTests(TestCase)` |
-| `PwadMutationTests` | class | `tests/test_doom_pwad.py:181` | `class PwadMutationTests(TestCase)` |
-| `door_line` | method | `tests/test_doom_pwad.py:406` | `def door_line(self)` |
-| `lump_blob` | function | `tests/test_doom_pwad.py:310` | `def lump_blob(blob, idx)` |
-| `mutate_line` | method | `tests/test_doom_pwad.py:395` | `def mutate_line(self, idx, field, value)` |
-| `setUp` | method | `tests/test_doom_pwad.py:184` | `def setUp(self)` |
-| `setUp` | method | `tests/test_doom_pwad.py:391` | `def setUp(self)` |
-| `test_bad_magic_dies` | method | `tests/test_doom_pwad.py:188` | `def test_bad_magic_dies(self)` |
-| `test_dark_and_nukage_sector_props` | method | `tests/test_doom_pwad.py:355` | `def test_dark_and_nukage_sector_props(self)` |
-| `test_door_lines_are_tagged_openers` | method | `tests/test_doom_pwad.py:327` | `def test_door_lines_are_tagged_openers(self)` |
-| `test_door_room_builds_two_sectors` | method | `tests/test_doom_pwad.py:320` | `def test_door_room_builds_two_sectors(self)` |
-| `test_door_tag_zero_dies` | method | `tests/test_doom_pwad.py:418` | `def test_door_tag_zero_dies(self)` |
-| `test_every_legend_char_builds` | method | `tests/test_doom_pwad.py:273` | `def test_every_legend_char_builds(self)` |
-| `test_every_thing_id_matches_engine` | method | `tests/test_doom_pwad.py:278` | `def test_every_thing_id_matches_engine(self)` |
-| `test_exit_needs_wall` | method | `tests/test_doom_pwad.py:66` | `def test_exit_needs_wall(self)` |
-| `test_exit_on_every_side` | method | `tests/test_doom_pwad.py:141` | `def test_exit_on_every_side(self)` |
-| `test_exit_switch_pin` | method | `tests/test_doom_pwad.py:129` | `def test_exit_switch_pin(self)` |
-| `test_exit_tagged_dies` | method | `tests/test_doom_pwad.py:433` | `def test_exit_tagged_dies(self)` |
-| `test_header_pin` | method | `tests/test_doom_pwad.py:96` | `def test_header_pin(self)` |
-| `test_illegal_char_refused` | method | `tests/test_doom_pwad.py:51` | `def test_illegal_char_refused(self)` |
-| `test_lump_order_pin` | method | `tests/test_doom_pwad.py:103` | `def test_lump_order_pin(self)` |
-| `test_missing_exit_dies` | method | `tests/test_doom_pwad.py:230` | `def test_missing_exit_dies(self)` |
-| `test_missing_exit_refused` | method | `tests/test_doom_pwad.py:46` | `def test_missing_exit_refused(self)` |
-| `test_missing_player_refused` | method | `tests/test_doom_pwad.py:41` | `def test_missing_player_refused(self)` |
-| `test_new_legend_chars_build` | method | `tests/test_doom_pwad.py:382` | `def test_new_legend_chars_build(self)` |
-| `test_onesided_with_back_dies` | method | `tests/test_doom_pwad.py:428` | `def test_onesided_with_back_dies(self)` |
-| `test_open_boundary_dies` | method | `tests/test_doom_pwad.py:168` | `def test_open_boundary_dies(self)` |
-| `test_partial_record_dies` | method | `tests/test_doom_pwad.py:212` | `def test_partial_record_dies(self)` |
-| `test_pillar_room_stays_closed` | method | `tests/test_doom_pwad.py:154` | `def test_pillar_room_stays_closed(self)` |
-| `test_ragged_rows_refused` | method | `tests/test_doom_pwad.py:36` | `def test_ragged_rows_refused(self)` |
-| `test_reject_scales_with_sector_count` | method | `tests/test_doom_pwad.py:374` | `def test_reject_scales_with_sector_count(self)` |
-| `test_roundtrip_check` | method | `tests/test_doom_pwad.py:85` | `def test_roundtrip_check(self)` |
-| `test_swapped_lumps_die` | method | `tests/test_doom_pwad.py:198` | `def test_swapped_lumps_die(self)` |
-| `test_things_pin` | method | `tests/test_doom_pwad.py:115` | `def test_things_pin(self)` |
-| `test_truncated_file_dies` | method | `tests/test_doom_pwad.py:193` | `def test_truncated_file_dies(self)` |
-| `test_unknown_special_dies` | method | `tests/test_doom_pwad.py:423` | `def test_unknown_special_dies(self)` |
-| `test_unreachable_exit_refused` | method | `tests/test_doom_pwad.py:56` | `def test_unreachable_exit_refused(self)` |
-| `test_unterminated_blockmap_dies` | method | `tests/test_doom_pwad.py:243` | `def test_unterminated_blockmap_dies(self)` |
-| `test_valid_room_parses` | method | `tests/test_doom_pwad.py:32` | `def test_valid_room_parses(self)` |
-| `test_wild_vertex_dies` | method | `tests/test_doom_pwad.py:221` | `def test_wild_vertex_dies(self)` |
-| `main` | function | `tests/test_driver.c:65` | `int main(void)` |
-| `test_pcm_open` | function | `tests/test_driver.c:28` | `static void test_pcm_open(device_t *d)` |
-| `test_pcm_submit` | function | `tests/test_driver.c:33` | `static int test_pcm_submit(device_t *d, const unsigned char *pcm, unsigned len)` |
-| `test_read` | function | `tests/test_driver.c:15` | `static int test_read(device_t *d, unsigned lba, unsigned count, void *buf)` |
-| `test_tone` | function | `tests/test_driver.c:39` | `static void test_tone(device_t *d, unsigned freq)` |
-| `CHECK` | macro | `tests/test_ext4.c:135` | `#define CHECK(cond)` |
-| `EXT_FIX_BLOCKS` | macro | `tests/test_ext4.c:62` | `#define EXT_FIX_BLOCKS` |
-| `EXT_FIX_SIZE` | macro | `tests/test_ext4.c:63` | `#define EXT_FIX_SIZE` |
-| `block_disk_sectors` | function | `tests/test_ext4.c:119` | `unsigned long block_disk_sectors(void)` |
-| `block_read_sectors` | function | `tests/test_ext4.c:123` | `int block_read_sectors(unsigned lba, unsigned count, void *buf)` |
-| `e16` | function | `tests/test_ext4.c:143` | `static void e16(unsigned char *p, unsigned v)` |
-| `e32` | function | `tests/test_ext4.c:148` | `static void e32(unsigned char *p, unsigned long v)` |
-| `ext_fix_build` | function | `tests/test_ext4.c:192` | `static void ext_fix_build(void)` |
-| `ext_fix_de` | function | `tests/test_ext4.c:156` | `static unsigned ext_fix_de(unsigned char *d, unsigned off, const char *nm,                       ...` |
-| `ext_fix_inode` | function | `tests/test_ext4.c:168` | `static void ext_fix_inode(unsigned ino, unsigned mode, unsigned long size,                       ...` |
-| `ext_fix_x1` | function | `tests/test_ext4.c:180` | `static void ext_fix_x1(unsigned char *iblk, unsigned l0, unsigned p0,                        unsi...` |
-| `fs_resolve` | function | `tests/test_ext4.c:55` | `int fs_resolve(const char *path, char *out, unsigned cap)` |
-| `ide_present` | function | `tests/test_ext4.c:104` | `int ide_present(void)` |
-| `ide_read_sectors` | function | `tests/test_ext4.c:112` | `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf)` |
-| `ide_total_sectors` | function | `tests/test_ext4.c:108` | `unsigned int ide_total_sectors(void)` |
-| `kfree` | function | `tests/test_ext4.c:28` | `void kfree(void *ptr)` |
-| `kmalloc` | function | `tests/test_ext4.c:24` | `void *kmalloc(unsigned long size)` |
-| `kmemcpy` | function | `tests/test_ext4.c:47` | `void *kmemcpy(void *dst, const void *src, unsigned long n)` |
-| `kstrchr` | function | `tests/test_ext4.c:51` | `char *kstrchr(const char *s, int c)` |
-| `kstrlen` | function | `tests/test_ext4.c:32` | `unsigned long kstrlen(const char *s)` |
-| `kstrncmp` | function | `tests/test_ext4.c:36` | `int kstrncmp(const char *a, const char *b, unsigned long n)` |
-| `kstrncpy` | function | `tests/test_ext4.c:40` | `char *kstrncpy(char *dst, const char *src, unsigned long n)` |
-| `main` | function | `tests/test_ext4.c:421` | `int main(void)` |
-| `minifs_is_mounted` | function | `tests/test_ext4.c:81` | `int minifs_is_mounted(void)` |
-| `minifs_read` | function | `tests/test_ext4.c:96` | `int minifs_read(int ino, void *buf, unsigned off, unsigned len)` |
-| `minifs_resolve_path` | function | `tests/test_ext4.c:85` | `int minifs_resolve_path(const char *path)` |
-| `minifs_stat` | function | `tests/test_ext4.c:90` | `int minifs_stat(int ino, MiniFSInode *out)` |
-| `ramdisk_open` | function | `tests/test_ext4.c:68` | `RDFile *ramdisk_open(const char *name)` |
-| `ramdisk_read` | function | `tests/test_ext4.c:73` | `int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len)` |
-| `test_bad_magic` | function | `tests/test_ext4.c:412` | `static void test_bad_magic(void)` |
-| `test_image` | function | `tests/test_ext4.c:305` | `static void test_image(void)` |
-| `CHECK` | macro | `tests/test_fat32.c:137` | `#define CHECK(cond)` |
-| `FAT_FIX_SECTORS` | macro | `tests/test_fat32.c:58` | `#define FAT_FIX_SECTORS` |
-| `FAT_FIX_SIZE` | macro | `tests/test_fat32.c:59` | `#define FAT_FIX_SIZE` |
-| `block_disk_sectors` | function | `tests/test_fat32.c:121` | `unsigned long block_disk_sectors(void)` |
-| `block_read_sectors` | function | `tests/test_fat32.c:125` | `int block_read_sectors(unsigned lba, unsigned count, void *buf)` |
-| `fat_fix_build` | function | `tests/test_fat32.c:157` | `static void fat_fix_build(void)` |
-| `fs_resolve` | function | `tests/test_fat32.c:51` | `int fs_resolve(const char *path, char *out, unsigned cap)` |
-| `ide_present` | function | `tests/test_fat32.c:102` | `int ide_present(void)` |
-| `ide_read_sectors` | function | `tests/test_fat32.c:110` | `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf)` |
-| `ide_total_sectors` | function | `tests/test_fat32.c:106` | `unsigned int ide_total_sectors(void)` |
-| `kfree` | function | `tests/test_fat32.c:28` | `void kfree(void *ptr)` |
-| `kmalloc` | function | `tests/test_fat32.c:24` | `void *kmalloc(unsigned long size)` |
-| `kmemcpy` | function | `tests/test_fat32.c:47` | `void *kmemcpy(void *dst, const void *src, unsigned long n)` |
-| `kstrcmp` | function | `tests/test_fat32.c:117` | `int kstrcmp(const char *a, const char *b)` |
-| `kstrlen` | function | `tests/test_fat32.c:32` | `unsigned long kstrlen(const char *s)` |
-| `kstrncmp` | function | `tests/test_fat32.c:36` | `int kstrncmp(const char *a, const char *b, unsigned long n)` |
-| `kstrncpy` | function | `tests/test_fat32.c:40` | `char *kstrncpy(char *dst, const char *src, unsigned long n)` |
-| `main` | function | `tests/test_fat32.c:329` | `int main(void)` |
-| `minifs_is_mounted` | function | `tests/test_fat32.c:79` | `int minifs_is_mounted(void)` |
-| `minifs_read` | function | `tests/test_fat32.c:94` | `int minifs_read(int ino, void *buf, unsigned off, unsigned len)` |
-| `minifs_resolve_path` | function | `tests/test_fat32.c:83` | `int minifs_resolve_path(const char *path)` |
-| `minifs_stat` | function | `tests/test_fat32.c:88` | `int minifs_stat(int ino, MiniFSInode *out)` |
-| `ramdisk_open` | function | `tests/test_fat32.c:66` | `RDFile *ramdisk_open(const char *name)` |
-| `ramdisk_read` | function | `tests/test_fat32.c:71` | `int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len)` |
-| `st16` | function | `tests/test_fat32.c:145` | `static void st16(unsigned char *p, unsigned v)` |
-| `st32` | function | `tests/test_fat32.c:150` | `static void st32(unsigned char *p, unsigned long v)` |
-| `test_bad_magic` | function | `tests/test_fat32.c:320` | `static void test_bad_magic(void)` |
-| `test_image` | function | `tests/test_fat32.c:258` | `static void test_image(void)` |
-| `test_units` | function | `tests/test_fat32.c:236` | `static void test_units(void)` |
-| `CHECK` | macro | `tests/test_fault.c:28` | `#define CHECK(c, m)` |
-| `TRUSTED_DIR` | macro | `tests/test_fault.c:81` | `#define TRUSTED_DIR` |
-| `TRUSTED_LEN` | macro | `tests/test_fault.c:82` | `#define TRUSTED_LEN` |
-| `U_BASE` | macro | `tests/test_fault.c:31` | `#define U_BASE` |
-| `U_END` | macro | `tests/test_fault.c:32` | `#define U_END` |
-| `against` | function | `tests/test_fault.c:10` | `* after bounding against (END-BASE)/elemsz, so the product cannot * wrap past the range check);` |
-| `main` | function | `tests/test_fault.c:94` | `int main(void)` |
-| `normalize` | function | `tests/test_fault.c:52` | `static void normalize(const char *path, char *out, unsigned cap)` |
-| `path_trusted` | function | `tests/test_fault.c:83` | `static int path_trusted(const char *full)` |
-| `range_ok` | function | `tests/test_fault.c:35` | `static int range_ok(unsigned long p, unsigned long len)` |
-| `str_ok` | function | `tests/test_fault.c:41` | `static int str_ok(const unsigned char *mem, unsigned long p,                   unsigned long maxlen)` |
-| `CAP` | macro | `tests/test_fdt.c:13` | `#define CAP` |
-| `HEADER` | macro | `tests/test_fdt.c:14` | `#define HEADER` |
-| `assemble` | function | `tests/test_fdt.c:59` | `static unsigned char *assemble(unsigned *total)` |
-| `be32` | function | `tests/test_fdt.c:27` | `static void be32(unsigned char *p, unsigned v)` |
-| `bytes` | function | `tests/test_fdt.c:33` | `static void bytes(const void *p, unsigned n)` |
-| `check` | function | `tests/test_fdt.c:20` | `static void check(int ok, const char *what)` |
-| `end` | function | `tests/test_fdt.c:40` | `static void end(void)` |
-| `exercise` | function | `tests/test_fdt.c:102` | `static void exercise(const unsigned char *b)` |
-| `main` | function | `tests/test_fdt.c:111` | `int main(void)` |
-| `node` | function | `tests/test_fdt.c:39` | `static void node(const char *name)` |
-| `prop` | function | `tests/test_fdt.c:42` | `static void prop(const char *name, const void *v, unsigned n)` |
-| `prop_cells` | function | `tests/test_fdt.c:51` | `static void prop_cells(const char *name, const unsigned *v, unsigned n)` |
-| `sample` | function | `tests/test_fdt.c:76` | `static unsigned char *sample(unsigned *total)` |
-| `word` | function | `tests/test_fdt.c:31` | `static void word(unsigned v)` |
-| `CHECK` | macro | `tests/test_file_assoc.c:16` | `#define CHECK(cond, msg)` |
-| `T_EXT_MAX` | macro | `tests/test_file_assoc.c:23` | `#define T_EXT_MAX` |
-| `T_ICON_BIG` | macro | `tests/test_file_assoc.c:93` | `#define T_ICON_BIG` |
-| `T_ICON_SMALL` | macro | `tests/test_file_assoc.c:92` | `#define T_ICON_SMALL` |
-| `T_PROG_MAX` | macro | `tests/test_file_assoc.c:24` | `#define T_PROG_MAX` |
-| `main` | function | `tests/test_file_assoc.c:99` | `int main(void)` |
-| `t_assoc_line` | function | `tests/test_file_assoc.c:46` | `static int t_assoc_line(const char *line, char *ext, char *prog)` |
-| `t_ext_of` | function | `tests/test_file_assoc.c:26` | `static void t_ext_of(const char *fname, char *dst, unsigned cap)` |
-| `t_icon_kind` | function | `tests/test_file_assoc.c:80` | `static int t_icon_kind(const char *fname, int isdir)` |
-| `t_icon_sz` | function | `tests/test_file_assoc.c:95` | `static int t_icon_sz(void)` |
-| `FREEDOM_WL_HOST_TEST` | macro | `tests/test_freedom_wl.c:8` | `#define FREEDOM_WL_HOST_TEST` |
-| `check_host` | function | `tests/test_freedom_wl.c:12` | `static int check_host(int cond, const char *name)` |
-| `main` | function | `tests/test_freedom_wl.c:22` | `int main(void)` |
-| `FREEDOMUI_HOST_TEST` | macro | `tests/test_freedomui.c:10` | `#define FREEDOMUI_HOST_TEST` |
-| `main` | function | `tests/test_freedomui.c:24` | `int main(void)` |
-| `CHECK` | macro | `tests/test_futex.c:32` | `#define CHECK(cond, msg)` |
-| `fresh_all` | function | `tests/test_futex.c:48` | `static void fresh_all(void)` |
-| `fresh_proc` | function | `tests/test_futex.c:39` | `static void fresh_proc(int pid)` |
-| `main` | function | `tests/test_futex.c:60` | `int main(void)` |
-| `masked` | function | `tests/test_futex.c:153` | `* with PRIVATE and CLOCK_REALTIME masked (393 = 9\|128\|256). */ CHECK(futex_linux_cmd(9) == LINUX_FUTEX_WAIT_BITSET...` |
-| `proc_get` | function | `tests/test_futex.c:18` | `proc_t *proc_get(int pid)` |
-| `schedule` | function | `tests/test_futex.c:26` | `void schedule(void)` |
-| `CHECK` | macro | `tests/test_fx.c:16` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_fx.c:23` | `int main(void)` |
-| `CHECK` | macro | `tests/test_hal_io.c:23` | `#define CHECK(cond, msg)` |
-| `HAL_IO_HOST_TEST` | macro | `tests/test_hal_io.c:11` | `#define HAL_IO_HOST_TEST` |
-| `main` | function | `tests/test_hal_io.c:30` | `int main(void)` |
-| `CHECK` | macro | `tests/test_httpd.c:18` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_httpd.c:25` | `int main(void)` |
-| `CHECK` | macro | `tests/test_jelly.c:17` | `#define CHECK(cond, msg)` |
-| `absi` | function | `tests/test_jelly.c:24` | `static int absi(int v)` |
-| `main` | function | `tests/test_jelly.c:29` | `int main(void)` |
-| `CHECK` | macro | `tests/test_ktime.c:14` | `#define CHECK(c, m)` |
-| `main` | function | `tests/test_ktime.c:16` | `int main(void)` |
-| `CHECK` | macro | `tests/test_ldso.c:20` | `#define CHECK(cond, msg)` |
-| `DYN_OFF` | macro | `tests/test_ldso.c:54` | `#define DYN_OFF` |
-| `HASH_OFF` | macro | `tests/test_ldso.c:57` | `#define HASH_OFF` |
-| `IMG_SZ` | macro | `tests/test_ldso.c:53` | `#define IMG_SZ` |
-| `RELA_OFF` | macro | `tests/test_ldso.c:58` | `#define RELA_OFF` |
-| `STR_OFF` | macro | `tests/test_ldso.c:55` | `#define STR_OFF` |
-| `SYM_OFF` | macro | `tests/test_ldso.c:56` | `#define SYM_OFF` |
-| `build_tables` | function | `tests/test_ldso.c:92` | `static void build_tables(unsigned char *img, int rela_type)` |
-| `main` | function | `tests/test_ldso.c:127` | `int main(void)` |
-| `w16` | function | `tests/test_ldso.c:27` | `static void w16(unsigned char *p, unsigned v)` |
-| `w32` | function | `tests/test_ldso.c:32` | `static void w32(unsigned char *p, unsigned long v)` |
-| `w64` | function | `tests/test_ldso.c:39` | `static void w64(unsigned char *p, unsigned long long v)` |
-| `CHECK` | macro | `tests/test_leakcheck.c:20` | `#define CHECK(cond, msg)` |
-| `MINIOS_LEAKCHECK_IMPL` | macro | `tests/test_leakcheck.c:10` | `#define MINIOS_LEAKCHECK_IMPL` |
-| `MINIOS_LK_ENABLE` | macro | `tests/test_leakcheck.c:11` | `#define MINIOS_LK_ENABLE` |
-| `main` | function | `tests/test_leakcheck.c:27` | `int main(void)` |
-| `Config` | class | `tests/test_minifs_tools.py:23` | `class Config` |
-| `MiniFSToolsTest` | class | `tests/test_minifs_tools.py:40` | `class MiniFSToolsTest(TestCase)` |
-| `mkfs` | method | `tests/test_minifs_tools.py:58` | `def mkfs(self)` |
-| `run` | function | `tests/test_minifs_tools.py:35` | `def run(args)` |
-| `setUp` | method | `tests/test_minifs_tools.py:43` | `def setUp(self)` |
-| `superblock_word` | method | `tests/test_minifs_tools.py:64` | `def superblock_word(self, image, off)` |
-| `tearDown` | method | `tests/test_minifs_tools.py:47` | `def tearDown(self)` |
-| `test_counters_match_bitmaps` | method | `tests/test_minifs_tools.py:69` | `def test_counters_match_bitmaps(self)` |
-| `test_duplicate_file_is_an_error` | method | `tests/test_minifs_tools.py:107` | `def test_duplicate_file_is_an_error(self)` |
-| `test_fsck_rejects_drifted_counters` | method | `tests/test_minifs_tools.py:79` | `def test_fsck_rejects_drifted_counters(self)` |
-| `test_same_named_directories_merge` | method | `tests/test_minifs_tools.py:93` | `def test_same_named_directories_merge(self)` |
-| `tree` | method | `tests/test_minifs_tools.py:50` | `def tree(self, root, rel, data)` |
-| `CHECK` | macro | `tests/test_minios_png.c:16` | `#define CHECK(cond, msg)` |
-| `main` | function | `tests/test_minios_png.c:191` | `int main(void)` |
-| `t_332` | function | `tests/test_minios_png.c:24` | `static void t_332(void)` |
-| `t_blit` | function | `tests/test_minios_png.c:139` | `static void t_blit(void)` |
-| `t_geom` | function | `tests/test_minios_png.c:58` | `static void t_geom(void)` |
-| `t_load` | function | `tests/test_minios_png.c:157` | `static void t_load(void)` |
-| `t_nearest` | function | `tests/test_minios_png.c:33` | `static void t_nearest(void)` |
+| `check_proc_self_exe` | function | `progs/src/lxsecc.c:197` | `static void check_proc_self_exe(const char *argv0)` |
+| `child_bad_program` | function | `progs/src/lxsecc.c:165` | `static void child_bad_program(void)` |
+| `child_errno_action` | function | `progs/src/lxsecc.c:100` | `static void child_errno_action(void)` |
+| `child_inherit` | function | `progs/src/lxsecc.c:133` | `static void child_inherit(void)` |
+| `child_kill_action` | function | `progs/src/lxsecc.c:107` | `static void child_kill_action(void)` |
+| `child_no_nnp` | function | `progs/src/lxsecc.c:157` | `static void child_no_nnp(void)` |
+| `child_stacked` | function | `progs/src/lxsecc.c:142` | `static void child_stacked(void)` |
+| `child_strict` | function | `progs/src/lxsecc.c:150` | `static void child_strict(void)` |
+| `child_wx` | function | `progs/src/lxsecc.c:116` | `static void child_wx(void)` |
+| `exit_code_of` | function | `progs/src/lxsecc.c:53` | `static int exit_code_of(int st)` |
+| `grandchild_inherits` | function | `progs/src/lxsecc.c:127` | `static void grandchild_inherits(void)` |
+| `install_filter` | function | `progs/src/lxsecc.c:72` | `static int install_filter(unsigned getpid_action)` |
+| `main` | function | `progs/src/lxsecc.c:215` | `int main(int argc, char **argv)` |
+| `report` | function | `progs/src/lxsecc.c:44` | `static void report(const char *name, int ok, const char *detail)` |
+| `run_child` | function | `progs/src/lxsecc.c:58` | `static int run_child(void (*body)(void))` |
+| `LXSEL_BAD_FD` | macro | `progs/src/lxsel.c:29` | `#define LXSEL_BAD_FD` |
+| `LXSEL_NFDS_OUT_OF_RANGE` | macro | `progs/src/lxsel.c:28` | `#define LXSEL_NFDS_OUT_OF_RANGE` |
+| `LXSEL_PSELECT_TIMEOUT_NS` | macro | `progs/src/lxsel.c:32` | `#define LXSEL_PSELECT_TIMEOUT_NS` |
+| `LXSEL_TIMEOUT_MS_MIN` | macro | `progs/src/lxsel.c:31` | `#define LXSEL_TIMEOUT_MS_MIN` |
+| `LXSEL_TIMEOUT_US` | macro | `progs/src/lxsel.c:30` | `#define LXSEL_TIMEOUT_US` |
+| `_GNU_SOURCE` | macro | `progs/src/lxsel.c:17` | `#define _GNU_SOURCE` |
+| `elapsed_ms` | function | `progs/src/lxsel.c:55` | `static long elapsed_ms(struct timespec *a, struct timespec *b)` |
+| `main` | function | `progs/src/lxsel.c:60` | `int main(void)` |
+| `raw_pselect6` | function | `progs/src/lxsel.c:50` | `static long raw_pselect6(long nfds, fd_set *r, fd_set *w, fd_set *e,                          str...` |
+| `raw_select` | function | `progs/src/lxsel.c:45` | `static long raw_select(long nfds, fd_set *r, fd_set *w, fd_set *e,                        struct ...` |
+| `report` | function | `progs/src/lxsel.c:36` | `static void report(const char *name, int ok)` |
+| `LXSYS_ALT_SZ` | macro | `progs/src/lxsys.c:35` | `#define LXSYS_ALT_SZ` |
+| `LXSYS_DIR` | macro | `progs/src/lxsys.c:32` | `#define LXSYS_DIR` |
+| `LXSYS_FILE_A` | macro | `progs/src/lxsys.c:33` | `#define LXSYS_FILE_A` |
+| `LXSYS_FILE_B` | macro | `progs/src/lxsys.c:34` | `#define LXSYS_FILE_B` |
+| `LXSYS_MSG` | macro | `progs/src/lxsys.c:36` | `#define LXSYS_MSG` |
+| `LXSYS_MSG_LEN` | macro | `progs/src/lxsys.c:37` | `#define LXSYS_MSG_LEN` |
+| `P_PIDFD` | macro | `progs/src/lxsys.c:52` | `#define P_PIDFD` |
+| `SYS_copy_file_range` | macro | `progs/src/lxsys.c:49` | `#define SYS_copy_file_range` |
+| `SYS_faccessat2` | macro | `progs/src/lxsys.c:46` | `#define SYS_faccessat2` |
+| `SYS_pidfd_open` | macro | `progs/src/lxsys.c:40` | `#define SYS_pidfd_open` |
+| `SYS_pidfd_send_signal` | macro | `progs/src/lxsys.c:43` | `#define SYS_pidfd_send_signal` |
+| `_GNU_SOURCE` | macro | `progs/src/lxsys.c:10` | `#define _GNU_SOURCE` |
+| `alt_handler` | function | `progs/src/lxsys.c:70` | `static void alt_handler(int sig)` |
+| `check_files` | function | `progs/src/lxsys.c:83` | `static void check_files(void)` |
+| `check_net` | function | `progs/src/lxsys.c:187` | `static void check_net(void)` |
+| `check_poll` | function | `progs/src/lxsys.c:251` | `static void check_poll(void)` |
+| `check_process` | function | `progs/src/lxsys.c:376` | `static void check_process(void)` |
+| `check_signal` | function | `progs/src/lxsys.c:223` | `static void check_signal(void)` |
+| `main` | function | `progs/src/lxsys.c:470` | `int main(void)` |
+| `report` | function | `progs/src/lxsys.c:61` | `static void report(const char *name, int ok, const char *detail)` |
+| `LXTLS_CA_BUNDLE` | macro | `progs/src/lxtls.c:34` | `#define LXTLS_CA_BUNDLE` |
+| `LXTLS_CONNECT_S` | macro | `progs/src/lxtls.c:32` | `#define LXTLS_CONNECT_S` |
+| `LXTLS_MAX_REDIRECTS` | macro | `progs/src/lxtls.c:33` | `#define LXTLS_MAX_REDIRECTS` |
+| `LXTLS_RAND_BYTES` | macro | `progs/src/lxtls.c:35` | `#define LXTLS_RAND_BYTES` |
+| `LXTLS_TIMEOUT_S` | macro | `progs/src/lxtls.c:31` | `#define LXTLS_TIMEOUT_S` |
+| `lxtls_debug` | function | `progs/src/lxtls.c:46` | `static int lxtls_debug(CURL *h, curl_infotype type, char *data, size_t size, void *user)` |
+| `lxtls_rand` | function | `progs/src/lxtls.c:73` | `static int lxtls_rand(void)` |
+| `lxtls_sink` | function | `progs/src/lxtls.c:39` | `static size_t lxtls_sink(char *data, size_t size, size_t nmemb, void *user)` |
+| `lxtls_step` | function | `progs/src/lxtls.c:65` | `static int lxtls_step(const char *name, int ok)` |
+| `main` | function | `progs/src/lxtls.c:87` | `int main(int argc, char **argv)` |
+| `LZ4_BOUND_DEN` | macro | `progs/src/lz4.c:31` | `#define LZ4_BOUND_DEN` |
+| `LZ4_BOUND_SLACK` | macro | `progs/src/lz4.c:32` | `#define LZ4_BOUND_SLACK` |
+| `LZ4_EXIT_FAIL` | macro | `progs/src/lz4.c:37` | `#define LZ4_EXIT_FAIL` |
+| `LZ4_HDR_SIZE` | macro | `progs/src/lz4.c:30` | `#define LZ4_HDR_SIZE` |
+| `LZ4_MAX_BLOCK` | macro | `progs/src/lz4.c:33` | `#define LZ4_MAX_BLOCK` |
+| `LZ4_SEEK_END` | macro | `progs/src/lz4.c:35` | `#define LZ4_SEEK_END` |
+| `fclose` | function | `progs/src/lz4.c:20` | `int fclose();` |
+| `fopen` | function | `progs/src/lz4.c:19` | `void *fopen();` |
+| `fread` | function | `progs/src/lz4.c:21` | `int fread();` |
+| `free` | function | `progs/src/lz4.c:15` | `void free();` |
+| `fseek` | function | `progs/src/lz4.c:23` | `int fseek();` |
+| `ftell` | function | `progs/src/lz4.c:24` | `int ftell();` |
+| `fwrite` | function | `progs/src/lz4.c:22` | `int fwrite();` |
+| `kernel` | function | `progs/src/lz4.c:6` | `* * The codec lives in the kernel (lz4_kernel.c, the same one MiniFS uses), so * these tools are thin front-ends...` |
+| `lz4_compress` | function | `progs/src/lz4.c:27` | `int lz4_compress(char *src, int srclen, char *dst, int dstcap);` |
+| `lz4_compress_file` | function | `progs/src/lz4.c:80` | `static int lz4_compress_file(const char *src, const char *dst)` |
+| `lz4_decompress` | function | `progs/src/lz4.c:28` | `int lz4_decompress(char *src, int srclen, char *dst, int dstcap);` |
+| `lz4_decompress_file` | function | `progs/src/lz4.c:117` | `static int lz4_decompress_file(const char *src, const char *dst)` |
+| `lz4_has` | function | `progs/src/lz4.c:39` | `static int lz4_has(const char *s, const char *needle)` |
+| `lz4_read_all` | function | `progs/src/lz4.c:53` | `static char *lz4_read_all(const char *name, int *len)` |
+| `lz4_write_all` | function | `progs/src/lz4.c:70` | `static int lz4_write_all(const char *name, char *data, int len)` |
+| `main` | function | `progs/src/lz4.c:164` | `int main(int argc, char **argv)` |
+| `printf` | function | `progs/src/lz4.c:16` | `int printf();` |
+| `rewind` | function | `progs/src/lz4.c:25` | `void rewind();` |
+| `strcmp` | function | `progs/src/lz4.c:17` | `int strcmp();` |
+| `strlen` | function | `progs/src/lz4.c:18` | `int strlen();` |
+| `LZSS_EI` | macro | `progs/src/lzss.c:26` | `#define LZSS_EI` |
+| `LZSS_EJ` | macro | `progs/src/lzss.c:27` | `#define LZSS_EJ` |
+| `LZSS_ENC_SLACK` | macro | `progs/src/lzss.c:39` | `#define LZSS_ENC_SLACK` |
+| `LZSS_ERR_NONE` | macro | `progs/src/lzss.c:45` | `#define LZSS_ERR_NONE` |
+| `LZSS_ERR_OVERFLOW` | macro | `progs/src/lzss.c:46` | `#define LZSS_ERR_OVERFLOW` |
+| `LZSS_EXIT_FAIL` | macro | `progs/src/lzss.c:48` | `#define LZSS_EXIT_FAIL` |
+| `LZSS_EXPAND_DEN` | macro | `progs/src/lzss.c:41` | `#define LZSS_EXPAND_DEN` |
+| `LZSS_EXPAND_NUM` | macro | `progs/src/lzss.c:40` | `#define LZSS_EXPAND_NUM` |
+| `LZSS_F` | macro | `progs/src/lzss.c:30` | `#define LZSS_F` |
+| `LZSS_HDR_SIZE` | macro | `progs/src/lzss.c:37` | `#define LZSS_HDR_SIZE` |
+| `LZSS_MAGIC0` | macro | `progs/src/lzss.c:33` | `#define LZSS_MAGIC0` |
+| `LZSS_MAGIC1` | macro | `progs/src/lzss.c:34` | `#define LZSS_MAGIC1` |
+| `LZSS_MAGIC2` | macro | `progs/src/lzss.c:35` | `#define LZSS_MAGIC2` |
+| `LZSS_MAGIC3` | macro | `progs/src/lzss.c:36` | `#define LZSS_MAGIC3` |
+| `LZSS_N` | macro | `progs/src/lzss.c:29` | `#define LZSS_N` |
+| `LZSS_P` | macro | `progs/src/lzss.c:28` | `#define LZSS_P` |
+| `LZSS_SEEK_END` | macro | `progs/src/lzss.c:43` | `#define LZSS_SEEK_END` |
+| `LZSS_WIN` | macro | `progs/src/lzss.c:31` | `#define LZSS_WIN` |
+| `fclose` | function | `progs/src/lzss.c:19` | `int fclose();` |
+| `fopen` | function | `progs/src/lzss.c:18` | `void *fopen();` |
+| `fread` | function | `progs/src/lzss.c:20` | `int fread();` |
+| `free` | function | `progs/src/lzss.c:14` | `void free();` |
+| `fseek` | function | `progs/src/lzss.c:22` | `int fseek();` |
+| `ftell` | function | `progs/src/lzss.c:23` | `int ftell();` |
+| `fwrite` | function | `progs/src/lzss.c:21` | `int fwrite();` |
+| `lz_compress` | function | `progs/src/lzss.c:278` | `static int lz_compress(const char *src, const char *dst)` |
+| `lz_decode` | function | `progs/src/lzss.c:189` | `static int lz_decode(void)` |
+| `lz_decompress` | function | `progs/src/lzss.c:325` | `static int lz_decompress(const char *src, const char *dst)` |
+| `lz_encode` | function | `progs/src/lzss.c:118` | `static int lz_encode(void)` |
+| `lz_flush_bits` | function | `progs/src/lzss.c:93` | `static void lz_flush_bits(void)` |
+| `lz_getbit` | function | `progs/src/lzss.c:173` | `static int lz_getbit(int n)` |
+| `lz_has` | function | `progs/src/lzss.c:237` | `static int lz_has(const char *s, const char *needle)` |
+| `lz_hdr_get` | function | `progs/src/lzss.c:229` | `static int lz_hdr_get(char *h)` |
+| `lz_hdr_put` | function | `progs/src/lzss.c:218` | `static void lz_hdr_put(char *h, int size)` |
+| `lz_in_getc` | function | `progs/src/lzss.c:64` | `static int lz_in_getc(void)` |
+| `lz_out_literal` | function | `progs/src/lzss.c:97` | `static void lz_out_literal(int c)` |
+| `lz_out_pair` | function | `progs/src/lzss.c:105` | `static void lz_out_pair(int x, int y)` |
+| `lz_out_put` | function | `progs/src/lzss.c:69` | `static void lz_out_put(int c)` |
+| `lz_putbit0` | function | `progs/src/lzss.c:84` | `static void lz_putbit0(void)` |
+| `lz_putbit1` | function | `progs/src/lzss.c:74` | `static void lz_putbit1(void)` |
+| `lz_read_all` | function | `progs/src/lzss.c:251` | `static char *lz_read_all(const char *name, int *len)` |
+| `lz_write_all` | function | `progs/src/lzss.c:268` | `static int lz_write_all(const char *name, char *data, int len)` |
+| `main` | function | `progs/src/lzss.c:397` | `int main(int argc, char **argv)` |
+| `malloc` | function | `progs/src/lzss.c:13` | `void *malloc();` |
+| `printf` | function | `progs/src/lzss.c:15` | `int printf();` |
+| `rewind` | function | `progs/src/lzss.c:24` | `void rewind();` |
+| `strcmp` | function | `progs/src/lzss.c:16` | `int strcmp();` |
+| `strlen` | function | `progs/src/lzss.c:17` | `int strlen();` |
+| `ENOMEM` | function | `progs/src/mmreuse.c:3` | `* downward mmap cursor drains until a map fails with ENOMEM (-12);` |
+| `_start` | function | `progs/src/mmreuse.c:35` | `void _start(void)` |
+| `exit_now` | function | `progs/src/mmreuse.c:31` | `static void exit_now(long code)` |
+| `mmap_anon` | function | `progs/src/mmreuse.c:7` | `static long mmap_anon(long len)` |
+| `munmap` | function | `progs/src/mmreuse.c:21` | `static long munmap(long addr, long len)` |
+| `_start` | function | `progs/src/mprot.c:48` | `void _start(void)` |
+| `exit_now` | function | `progs/src/mprot.c:44` | `static void exit_now(long code)` |
+| `mmap_anon` | function | `progs/src/mprot.c:11` | `static long mmap_anon(long len)` |
+| `mprotect_sys` | function | `progs/src/mprot.c:25` | `static long mprotect_sys(long addr, long len, long prot)` |
+| `write_str` | function | `progs/src/mprot.c:36` | `static long write_str(const char *s, long n)` |
+| `MMUTEX_CONTENDED` | macro | `progs/src/mthreads.h:33` | `#define MMUTEX_CONTENDED` |
+| `MMUTEX_FREE` | macro | `progs/src/mthreads.h:31` | `#define MMUTEX_FREE` |
+| `MMUTEX_HELD` | macro | `progs/src/mthreads.h:32` | `#define MMUTEX_HELD` |
+| `MMUTEX_SPINS` | macro | `progs/src/mthreads.h:34` | `#define MMUTEX_SPINS` |
+| `MTHREADS_H` | macro | `progs/src/mthreads.h:24` | `#define MTHREADS_H` |
+| `MTHREAD_MAX` | macro | `progs/src/mthreads.h:29` | `#define MTHREAD_MAX` |
+| `MTHREAD_STACK_SZ` | macro | `progs/src/mthreads.h:28` | `#define MTHREAD_STACK_SZ` |
+| `m_syscall6` | function | `progs/src/mthreads.h:50` | `static inline long m_syscall6(long n, long a, long b, long c)` |
+| `mfutex_wait` | function | `progs/src/mthreads.h:63` | `static inline long mfutex_wait(volatile int *addr, int val)` |
+| `mfutex_wake` | function | `progs/src/mthreads.h:67` | `static inline long mfutex_wake(volatile int *addr, int n)` |
+| `mmutex_init` | function | `progs/src/mthreads.h:71` | `static inline void mmutex_init(mmutex_t *m)` |
+| `mmutex_lock` | function | `progs/src/mthreads.h:75` | `static inline void mmutex_lock(mmutex_t *m)` |
+| `mmutex_t` | struct | `progs/src/mthreads.h:38` | `` |
+| `mmutex_unlock` | function | `progs/src/mthreads.h:90` | `static inline void mmutex_unlock(mmutex_t *m)` |
+| `mthread_create` | function | `progs/src/mthreads.h:117` | `static int mthread_create(mthread_t *t, void *(*fn)(void *), void *arg)` |
+| `mthread_entry` | function | `progs/src/mthreads.h:98` | `static void mthread_entry(void *p)` |
+| `mthread_join` | function | `progs/src/mthreads.h:144` | `static int mthread_join(mthread_t t, void **retval)` |
+| `mthread_slot_t` | struct | `progs/src/mthreads.h:42` | `` |
+| `mthread_t` | type_alias | `progs/src/mthreads.h:35` | `typedef int mthread_t;` |
+| `myield` | function | `progs/src/mthreads.h:59` | `static inline void myield(void)` |
+| `MTOP_DISK_BUF` | macro | `progs/src/mtop.c:47` | `#define MTOP_DISK_BUF` |
+| `MTOP_DISK_MAX` | macro | `progs/src/mtop.c:48` | `#define MTOP_DISK_MAX` |
+| `MTOP_HIST` | macro | `progs/src/mtop.c:46` | `#define MTOP_HIST` |
+| `MTOP_MINFO` | macro | `progs/src/mtop.c:49` | `#define MTOP_MINFO` |
+| `close` | function | `progs/src/mtop.c:43` | `int close();` |
+| `emit` | function | `progs/src/mtop.c:90` | `static void emit(char *s)` |
+| `fclose` | function | `progs/src/mtop.c:39` | `int fclose();` |
+| `fopen` | function | `progs/src/mtop.c:38` | `void *fopen();` |
+| `fread` | function | `progs/src/mtop.c:40` | `int fread();` |
+| `main` | function | `progs/src/mtop.c:531` | `int main(int argc, char **argv)` |
+| `mtop_atoi` | function | `progs/src/mtop.c:117` | `static int mtop_atoi(char *s)` |
+| `mtop_bar` | function | `progs/src/mtop.c:179` | `static void mtop_bar(long v, long max, int w)` |
+| `mtop_clear` | function | `progs/src/mtop.c:113` | `static void mtop_clear(void)` |
+| `mtop_clear_ansi` | function | `progs/src/mtop.c:103` | `static void mtop_clear_ansi(void)` |
+| `mtop_cpu` | function | `progs/src/mtop.c:253` | `static long mtop_cpu(long *count, long *busy)` |
+| `mtop_disk_open` | function | `progs/src/mtop.c:289` | `static void mtop_disk_open(void)` |
+| `mtop_disk_read` | function | `progs/src/mtop.c:313` | `static long mtop_disk_read(long *bytes)` |
+| `mtop_frame` | function | `progs/src/mtop.c:355` | `static void mtop_frame(int n)` |
+| `mtop_hist_max` | function | `progs/src/mtop.c:194` | `static long mtop_hist_max(long *h, int n)` |
+| `mtop_hist_push` | function | `progs/src/mtop.c:204` | `static void mtop_hist_push(long *h, long v)` |
+| `mtop_key` | function | `progs/src/mtop.c:80` | `static long mtop_key(void)` |
+| `mtop_mem` | function | `progs/src/mtop.c:242` | `static long mtop_mem(long *used, long *freeb, long *total)` |
+| `mtop_minfo` | function | `progs/src/mtop.c:84` | `static long mtop_minfo(long sel, long *o1, long *o2)` |
+| `mtop_net_probe` | function | `progs/src/mtop.c:337` | `static long mtop_net_probe(long *dns_ms, long *sock_ok)` |
+| `mtop_put2` | function | `progs/src/mtop.c:158` | `static void mtop_put2(int v)` |
+| `mtop_put_kb` | function | `progs/src/mtop.c:163` | `static void mtop_put_kb(long kb)` |
+| `mtop_putu` | function | `progs/src/mtop.c:136` | `static void mtop_putu(long v)` |
+| `mtop_quit_key` | function | `progs/src/mtop.c:94` | `static int mtop_quit_key(long k)` |
+| `mtop_rtc` | function | `progs/src/mtop.c:76` | `static long mtop_rtc(int *h, int *m, int *s)` |
+| `mtop_spark` | function | `progs/src/mtop.c:214` | `static void mtop_spark(long *h, int n)` |
+| `mtop_time` | function | `progs/src/mtop.c:72` | `static long mtop_time(void)` |
+| `net_dns_resolve` | function | `progs/src/mtop.c:44` | `int net_dns_resolve();` |
+| `putchar` | function | `progs/src/mtop.c:35` | `int putchar();` |
+| `rewind` | function | `progs/src/mtop.c:41` | `void rewind();` |
+| `sc3` | function | `progs/src/mtop.c:63` | `static long sc3(long n, long a1, long a2, long a3)` |
+| `socket` | function | `progs/src/mtop.c:42` | `int socket();` |
+| `strcmp` | function | `progs/src/mtop.c:37` | `int strcmp();` |
+| `strlen` | function | `progs/src/mtop.c:36` | `int strlen();` |
+| `syscall` | function | `progs/src/mtop.c:12` | `* * All system figures come from the MINFO syscall (251): heap used / * free, ramdisk used / cap, MiniFS free /...` |
+| `lmain` | function | `progs/src/mvrn.c:32` | `int lmain(void)` |
+| `mvrn_exit` | function | `progs/src/mvrn.c:20` | `static void mvrn_exit(long code)` |
+| `mvrn_fail` | function | `progs/src/mvrn.c:24` | `static void mvrn_fail(int step)` |
+| `mvrn_sc3` | function | `progs/src/mvrn.c:9` | `static long mvrn_sc3(long n, long a1, long a2, long a3)` |
+| `mvrn_write` | function | `progs/src/mvrn.c:16` | `static void mvrn_write(const char *s, unsigned long len)` |
+| `_start` | function | `progs/src/nx.c:23` | `void _start(void)` |
+| `exit_now` | function | `progs/src/nx.c:19` | `static void exit_now(long code)` |
+| `write_str` | function | `progs/src/nx.c:11` | `static long write_str(const char *s, long n)` |
+| `BUF_MS` | macro | `progs/src/opl3.c:32` | `#define BUF_MS` |
+| `F_NUM_FACTOR` | macro | `progs/src/opl3.c:34` | `#define F_NUM_FACTOR` |
+| `MONO_BYTES` | macro | `progs/src/opl3.c:30` | `#define MONO_BYTES` |
+| `SAMPLE_RATE` | macro | `progs/src/opl3.c:28` | `#define SAMPLE_RATE` |
+| `STEREO_FRAMES` | macro | `progs/src/opl3.c:29` | `#define STEREO_FRAMES` |
+| `SYS_SB16_OPEN` | macro | `progs/src/opl3.c:22` | `#define SYS_SB16_OPEN` |
+| `SYS_SB16_SUBMIT` | macro | `progs/src/opl3.c:23` | `#define SYS_SB16_SUBMIT` |
+| `SYS_TIME` | macro | `progs/src/opl3.c:21` | `#define SYS_TIME` |
+| `SYS_WRITE` | macro | `progs/src/opl3.c:24` | `#define SYS_WRITE` |
+| `busy_ms` | function | `progs/src/opl3.c:46` | `static void busy_ms(long ms)` |
+| `main` | function | `progs/src/opl3.c:107` | `int main(void)` |
+| `note_t` | struct | `progs/src/opl3.c:102` | `` |
+| `opl3_note` | function | `progs/src/opl3.c:69` | `static void opl3_note(opl3_chip *chip, unsigned block, unsigned fnum, int on)` |
+| `opl3_set_instrument` | function | `progs/src/opl3.c:52` | `static void opl3_set_instrument(opl3_chip *chip)` |
+| `render` | function | `progs/src/opl3.c:77` | `static void render(opl3_chip *chip, long ms, long *fail)` |
+| `sys_open` | function | `progs/src/opl3.c:39` | `static long sys_open(long on)` |
+| `sys_submit` | function | `progs/src/opl3.c:42` | `static long sys_submit(const void *buf, long len)` |
+| `sys_time` | function | `progs/src/opl3.c:36` | `static long sys_time(void)` |
+| `_start` | function | `progs/src/pcmap.c:75` | `void _start(void)` |
+| `sc_exit` | function | `progs/src/pcmap.c:42` | `static void sc_exit(long code)` |
+| `sc_fnv` | function | `progs/src/pcmap.c:46` | `static unsigned long sc_fnv(const char *p, long n)` |
+| `sc_hex8` | function | `progs/src/pcmap.c:56` | `static void sc_hex8(unsigned long v, char *out)` |
+| `sc_mmap` | function | `progs/src/pcmap.c:21` | `static long sc_mmap(long len, long prot, long flags, long fd, long off)` |
+| `sc_munmap` | function | `progs/src/pcmap.c:65` | `static long sc_munmap(long addr, long len)` |
+| `sc_open` | function | `progs/src/pcmap.c:12` | `static long sc_open(const char *p)` |
+| `sc_write` | function | `progs/src/pcmap.c:34` | `static long sc_write(long fd, const char *s, long n)` |
+| `SYS_exit` | macro | `progs/src/pgrptest.c:30` | `#define SYS_exit` |
+| `SYS_fork` | macro | `progs/src/pgrptest.c:29` | `#define SYS_fork` |
+| `SYS_getpgid` | macro | `progs/src/pgrptest.c:36` | `#define SYS_getpgid` |
+| `SYS_getpgrp` | macro | `progs/src/pgrptest.c:34` | `#define SYS_getpgrp` |
+| `SYS_getpid` | macro | `progs/src/pgrptest.c:28` | `#define SYS_getpid` |
+| `SYS_getsid` | macro | `progs/src/pgrptest.c:37` | `#define SYS_getsid` |
+| `SYS_kill` | macro | `progs/src/pgrptest.c:32` | `#define SYS_kill` |
+| `SYS_setpgid` | macro | `progs/src/pgrptest.c:33` | `#define SYS_setpgid` |
+| `SYS_setsid` | macro | `progs/src/pgrptest.c:35` | `#define SYS_setsid` |
+| `SYS_wait4` | macro | `progs/src/pgrptest.c:31` | `#define SYS_wait4` |
+| `SYS_write` | macro | `progs/src/pgrptest.c:27` | `#define SYS_write` |
+| `_start` | function | `progs/src/pgrptest.c:54` | `void _start(void)` |
+| `kill` | function | `progs/src/pgrptest.c:9` | `* its own group with kill(-pgrp, 0), a dead group with -ESRCH and rejects  * a negative pgid with...` |
+| `px_exit` | function | `progs/src/pgrptest.c:49` | `static void px_exit(long code)` |
+| `px_strlen` | function | `progs/src/pgrptest.c:39` | `static unsigned long px_strlen(const char *s)` |
+| `px_write` | function | `progs/src/pgrptest.c:45` | `static void px_write(const char *s)` |
+| `PIP_EXEC_FAILED` | macro | `progs/src/pip.c:26` | `#define PIP_EXEC_FAILED` |
+| `PIP_MODULE_FLAG` | macro | `progs/src/pip.c:21` | `#define PIP_MODULE_FLAG` |
+| `PIP_MODULE_NAME` | macro | `progs/src/pip.c:22` | `#define PIP_MODULE_NAME` |
+| `PIP_PREFIX_WORDS` | macro | `progs/src/pip.c:24` | `#define PIP_PREFIX_WORDS` |
+| `PIP_PYTHON_PATH` | macro | `progs/src/pip.c:19` | `#define PIP_PYTHON_PATH` |
+| `main` | function | `progs/src/pip.c:45` | `int main(int argc, char **argv)` |
+| `pip_note` | struct | `progs/src/pip.c:30` | `` |
+| `lmain` | function | `progs/src/pollready.c:63` | `int lmain(long argc, char **argv)` |
+| `p_atoi` | function | `progs/src/pollready.c:40` | `static int p_atoi(const char *s)` |
+| `p_parse_ip` | function | `progs/src/pollready.c:46` | `static int p_parse_ip(const char *s, unsigned char out[4])` |
+| `p_puts` | function | `progs/src/pollready.c:36` | `static void p_puts(long fd, const char *s)` |
+| `p_strlen` | function | `progs/src/pollready.c:30` | `static unsigned long p_strlen(const char *s)` |
+| `p_write` | function | `progs/src/pollready.c:26` | `static long p_write(long fd, const char *s, long n)` |
+| `RIDE_CAR_H` | macro | `progs/src/ride.c:13` | `#define RIDE_CAR_H` |
+| `RIDE_CAR_MAX` | macro | `progs/src/ride.c:16` | `#define RIDE_CAR_MAX` |
+| `RIDE_CAR_MIN` | macro | `progs/src/ride.c:15` | `#define RIDE_CAR_MIN` |
+| `RIDE_CAR_W` | macro | `progs/src/ride.c:12` | `#define RIDE_CAR_W` |
+| `RIDE_CAR_Y` | macro | `progs/src/ride.c:14` | `#define RIDE_CAR_Y` |
+| `RIDE_COLS` | macro | `progs/src/ride.c:11` | `#define RIDE_COLS` |
+| `RIDE_FRAME_MS` | macro | `progs/src/ride.c:20` | `#define RIDE_FRAME_MS` |
+| `RIDE_SPEED_ACC` | macro | `progs/src/ride.c:18` | `#define RIDE_SPEED_ACC` |
+| `RIDE_SPEED_MAX` | macro | `progs/src/ride.c:17` | `#define RIDE_SPEED_MAX` |
+| `RIDE_STEP_MS` | macro | `progs/src/ride.c:19` | `#define RIDE_STEP_MS` |
+| `main` | function | `progs/src/ride.c:22` | `int main(int argc, char **argv)` |
+| `BUF` | macro | `progs/src/sbtone.c:26` | `#define BUF` |
+| `RATE` | macro | `progs/src/sbtone.c:25` | `#define RATE` |
+| `SYS_SB16_OPEN` | macro | `progs/src/sbtone.c:21` | `#define SYS_SB16_OPEN` |
+| `SYS_SB16_SUBMIT` | macro | `progs/src/sbtone.c:22` | `#define SYS_SB16_SUBMIT` |
+| `SYS_TIME` | macro | `progs/src/sbtone.c:23` | `#define SYS_TIME` |
+| `WINDOW_MS` | macro | `progs/src/sbtone.c:27` | `#define WINDOW_MS` |
+| `buffers` | function | `progs/src/sbtone.c:14` | `*  * Exit code is the number of submitted buffers (0 on failure to open).  */  #include <stdio.h>...` |
+| `main` | function | `progs/src/sbtone.c:36` | `int main(void)` |
+| `SC_ARENA` | macro | `progs/src/scfuzz.c:16` | `#define SC_ARENA` |
+| `SC_OPS` | macro | `progs/src/scfuzz.c:15` | `#define SC_OPS` |
+| `SC_PAGE` | macro | `progs/src/scfuzz.c:17` | `#define SC_PAGE` |
+| `SC_PAGES` | macro | `progs/src/scfuzz.c:18` | `#define SC_PAGES` |
+| `SC_T0_BASE` | macro | `progs/src/scfuzz.c:19` | `#define SC_T0_BASE` |
+| `SC_T0_N` | macro | `progs/src/scfuzz.c:20` | `#define SC_T0_N` |
+| `SC_T1_BASE` | macro | `progs/src/scfuzz.c:21` | `#define SC_T1_BASE` |
+| `SC_T1_N` | macro | `progs/src/scfuzz.c:22` | `#define SC_T1_N` |
+| `_start` | function | `progs/src/scfuzz.c:167` | `void _start(void)` |
+| `guest` | function | `progs/src/scfuzz.c:7` | `* the guest (the BDD timeout then talks). All fuzz maps stay inside  * one private 4 MB arena (pa...` |
+| `sc_exit` | function | `progs/src/scfuzz.c:61` | `static void sc_exit(long code)` |
+| `sc_fold` | function | `progs/src/scfuzz.c:76` | `static unsigned long sc_fold(unsigned long h, unsigned long v)` |
+| `sc_hex8` | function | `progs/src/scfuzz.c:88` | `static void sc_hex8(unsigned long v, char *out)` |
+| `sc_mprotect` | function | `progs/src/scfuzz.c:38` | `static long sc_mprotect(long addr, long len, long prot)` |
+| `sc_munmap` | function | `progs/src/scfuzz.c:49` | `static long sc_munmap(long addr, long len)` |
+| `sc_rng` | function | `progs/src/scfuzz.c:67` | `static unsigned long sc_rng(unsigned long *s)` |
+| `sc_thread1` | function | `progs/src/scfuzz.c:161` | `static void *sc_thread1(void *arg)` |
+| `sc_worker` | function | `progs/src/scfuzz.c:97` | `static unsigned long sc_worker(int me, unsigned long seed)` |
+| `sc_write` | function | `progs/src/scfuzz.c:53` | `static long sc_write(long fd, const char *s, long n)` |
+| `SP_SYS_close` | macro | `progs/src/secprobe.c:6` | `#define SP_SYS_close` |
+| `SP_SYS_exit` | macro | `progs/src/secprobe.c:8` | `#define SP_SYS_exit` |
+| `SP_SYS_fstat` | macro | `progs/src/secprobe.c:7` | `#define SP_SYS_fstat` |
+| `SP_SYS_open` | macro | `progs/src/secprobe.c:5` | `#define SP_SYS_open` |
+| `SP_SYS_read` | macro | `progs/src/secprobe.c:3` | `#define SP_SYS_read` |
+| `SP_SYS_write` | macro | `progs/src/secprobe.c:4` | `#define SP_SYS_write` |
+| `sp_entry` | function | `progs/src/secprobe.c:51` | `void sp_entry(long argc, long argv)` |
+| `sp_note` | struct | `progs/src/secprobe.c:38` | `` |
+| `sp_num` | function | `progs/src/secprobe.c:28` | `static void sp_num(long v)` |
+| `sp_syscall6` | function | `progs/src/secprobe.c:10` | `static long sp_syscall6(long n, long a, long b, long c, long d, long e, long f)` |
+| `sp_write` | function | `progs/src/secprobe.c:22` | `static void sp_write(const char *s)` |
+| `SH_MAX_ARGS` | macro | `progs/src/sh.c:49` | `#define SH_MAX_ARGS` |
+| `SH_SYS_execve` | macro | `progs/src/sh.c:44` | `#define SH_SYS_execve` |
+| `SH_SYS_exit` | macro | `progs/src/sh.c:46` | `#define SH_SYS_exit` |
+| `SH_SYS_fork` | macro | `progs/src/sh.c:43` | `#define SH_SYS_fork` |
+| `SH_SYS_ioctl` | macro | `progs/src/sh.c:40` | `#define SH_SYS_ioctl` |
+| `SH_SYS_nanosleep` | macro | `progs/src/sh.c:45` | `#define SH_SYS_nanosleep` |
+| `SH_SYS_read` | macro | `progs/src/sh.c:41` | `#define SH_SYS_read` |
+| `SH_SYS_wait4` | macro | `progs/src/sh.c:47` | `#define SH_SYS_wait4` |
+| `SH_SYS_write` | macro | `progs/src/sh.c:42` | `#define SH_SYS_write` |
+| `in` | function | `progs/src/sh.c:6` | `* Unix shell to land in (docs/spec/users.md);` |
+| `sh_entry` | function | `progs/src/sh.c:114` | `void sh_entry(long argc, char **argv)` |
+| `sh_line_mode` | function | `progs/src/sh.c:68` | `static void sh_line_mode(void)` |
+| `sh_note` | struct | `progs/src/sh.c:14` | `` |
+| `sh_read_line` | function | `progs/src/sh.c:82` | `static void sh_read_line(char *buf, unsigned cap)` |
+| `sh_streq` | function | `progs/src/sh.c:61` | `static int sh_streq(const char *a, const char *b)` |
+| `sh_strlen` | function | `progs/src/sh.c:51` | `static unsigned long sh_strlen(const char *s)` |
+| `sh_syscall6` | function | `progs/src/sh.c:27` | `static long sh_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)` |
+| `sh_tokenize` | function | `progs/src/sh.c:99` | `static int sh_tokenize(char *line, char **argv, int cap)` |
+| `sh_write` | function | `progs/src/sh.c:57` | `static void sh_write(const char *s)` |
+| `expand` | function | `progs/src/shell.py:30` | `def expand(line, env)` |
+| `main` | function | `progs/src/shell.py:36` | `def main()` |
+| `run_capture` | function | `progs/src/shell.py:20` | `def run_capture(cmd, args)` |
+| `SIGN_DESC_BYTES` | macro | `progs/src/sign.c:52` | `#define SIGN_DESC_BYTES` |
+| `SIGN_EHDR_SIZE` | macro | `progs/src/sign.c:48` | `#define SIGN_EHDR_SIZE` |
+| `SIGN_EM_X86_64` | macro | `progs/src/sign.c:44` | `#define SIGN_EM_X86_64` |
+| `SIGN_ET_DYN` | macro | `progs/src/sign.c:43` | `#define SIGN_ET_DYN` |
+| `SIGN_ET_EXEC` | macro | `progs/src/sign.c:42` | `#define SIGN_ET_EXEC` |
+| `SIGN_EXIT_FAIL` | macro | `progs/src/sign.c:40` | `#define SIGN_EXIT_FAIL` |
+| `SIGN_KEY_ID` | macro | `progs/src/sign.c:39` | `#define SIGN_KEY_ID` |
+| `SIGN_MAX_FILE` | macro | `progs/src/sign.c:56` | `#define SIGN_MAX_FILE` |
+| `SIGN_NOTE_HDR` | macro | `progs/src/sign.c:51` | `#define SIGN_NOTE_HDR` |
+| `SIGN_NOTE_TOTAL` | macro | `progs/src/sign.c:54` | `#define SIGN_NOTE_TOTAL` |
+| `SIGN_NOTE_TYPE` | macro | `progs/src/sign.c:55` | `#define SIGN_NOTE_TYPE` |
+| `SIGN_PHDR_SIZE` | macro | `progs/src/sign.c:49` | `#define SIGN_PHDR_SIZE` |
+| `SIGN_PT_LOAD` | macro | `progs/src/sign.c:45` | `#define SIGN_PT_LOAD` |
+| `SIGN_PT_NOTE` | macro | `progs/src/sign.c:46` | `#define SIGN_PT_NOTE` |
+| `SIGN_SEEK_END` | macro | `progs/src/sign.c:57` | `#define SIGN_SEEK_END` |
+| `SIGN_SHDR_SIZE` | macro | `progs/src/sign.c:50` | `#define SIGN_SHDR_SIZE` |
+| `SIGN_SHT_NOTE` | macro | `progs/src/sign.c:47` | `#define SIGN_SHT_NOTE` |
+| `SIGN_SIG_BYTES` | macro | `progs/src/sign.c:53` | `#define SIGN_SIG_BYTES` |
+| `below` | function | `progs/src/sign.c:195` | `* every other op below (`\|`, `<<`) is low-32 exact. */ static void sign_rotr(unsigned int *lo, un...` |
+| `bits` | function | `progs/src/sign.c:672` | `* values here always fit 32 bits (limbs below 2^16, carries and  * products below 2^32), so the s...` |
+| `fclose` | function | `progs/src/sign.c:31` | `int fclose();` |
+| `fe_add` | function | `progs/src/sign.c:617` | `static void fe_add(unsigned int *r, unsigned int *a, unsigned int *b)` |
+| `fe_cmov` | function | `progs/src/sign.c:573` | `static void fe_cmov(unsigned int *r, unsigned int *b, unsigned int flag)` |
+| `fe_copy` | function | `progs/src/sign.c:549` | `static void fe_copy(unsigned int *r, unsigned int *a)` |
+| `fe_curved` | function | `progs/src/sign.c:812` | `static void fe_curved(unsigned int *d, unsigned int *d2)` |
+| `fe_foldadd` | function | `progs/src/sign.c:690` | `static void fe_foldadd(unsigned int *row, int at, unsigned int x)` |
+| `fe_frombytes` | function | `progs/src/sign.c:790` | `static void fe_frombytes(unsigned int *r, char *b)` |
+| `fe_ge` | function | `progs/src/sign.c:586` | `static unsigned int fe_ge(unsigned int *a, unsigned int *b)` |
+| `fe_inv` | function | `progs/src/sign.c:771` | `static void fe_inv(unsigned int *r, unsigned int *a)` |
+| `fe_mul` | function | `progs/src/sign.c:696` | `static void fe_mul(unsigned int *r, unsigned int *a, unsigned int *b)` |
+| `fe_off` | function | `progs/src/sign.c:845` | `static unsigned int *fe_off(unsigned int *p, int n)` |
+| `fe_one` | function | `progs/src/sign.c:567` | `static void fe_one(unsigned int *r)` |
+| `fe_rawsub` | function | `progs/src/sign.c:601` | `static void fe_rawsub(unsigned int *r, unsigned int *a, unsigned int *b)` |
+| `fe_sq` | function | `progs/src/sign.c:766` | `static void fe_sq(unsigned int *r, unsigned int *a)` |
+| `fe_sub` | function | `progs/src/sign.c:636` | `static void fe_sub(unsigned int *r, unsigned int *a, unsigned int *b)` |
+| `fe_tobytes` | function | `progs/src/sign.c:800` | `static void fe_tobytes(char *b, unsigned int *a)` |
+| `fe_zero` | function | `progs/src/sign.c:558` | `static void fe_zero(unsigned int *r)` |
+| `fopen` | function | `progs/src/sign.c:30` | `void *fopen();` |
+| `fread` | function | `progs/src/sign.c:32` | `int fread();` |
+| `free` | function | `progs/src/sign.c:37` | `void free();` |
+| `fseek` | function | `progs/src/sign.c:34` | `int fseek();` |
+| `ftell` | function | `progs/src/sign.c:35` | `int ftell();` |
+| `fwrite` | function | `progs/src/sign.c:33` | `int fwrite();` |
+| `ge_add` | function | `progs/src/sign.c:860` | `static void ge_add(unsigned int *r, unsigned int *p, unsigned int *q, unsigned int *d2)` |
+| `ge_cmov` | function | `progs/src/sign.c:850` | `static void ge_cmov(unsigned int *r, unsigned int *b, unsigned int flag)` |
+| `ge_copy` | function | `progs/src/sign.c:829` | `static void ge_copy(unsigned int *r, unsigned int *a)` |
+| `ge_double` | function | `progs/src/sign.c:892` | `static void ge_double(unsigned int *r, unsigned int *p)` |
+| `ge_scalarmult` | function | `progs/src/sign.c:926` | `static void ge_scalarmult(unsigned int *r, unsigned int *p, char *s, unsigned int *d2)` |
+| `main` | function | `progs/src/sign.c:1657` | `int main(int argc, char **argv)` |
+| `malloc` | function | `progs/src/sign.c:36` | `void *malloc();` |
+| `printf` | function | `progs/src/sign.c:28` | `int printf();` |
+| `sc_mod_l` | function | `progs/src/sign.c:951` | `static void sc_mod_l(unsigned int *r, unsigned int *t16)` |
+| `sc_mul_add` | function | `progs/src/sign.c:1013` | `static void sc_mul_add(unsigned int *r, unsigned int *a, unsigned int *b, unsigned int *c)` |
+| `sign_add3` | function | `progs/src/sign.c:237` | `static unsigned int sign_add3(unsigned int *s, unsigned int a, unsigned int b, unsigned int c)` |
+| `sign_append` | function | `progs/src/sign.c:1393` | `static int sign_append(char *name, char *img, int size, int shoff, int shnum, int shentsize,     ...` |
+| `sign_be32` | function | `progs/src/sign.c:247` | `static unsigned int sign_be32(char *p, int off)` |
+| `sign_block` | function | `progs/src/sign.c:253` | `static void sign_block(void)` |
+| `sign_borrow2` | function | `progs/src/sign.c:230` | `static unsigned int sign_borrow2(unsigned int x, unsigned int y, unsigned int s)` |
+| `sign_byte` | function | `progs/src/sign.c:111` | `static unsigned int sign_byte(char *p, int i)` |
+| `sign_copy` | function | `progs/src/sign.c:119` | `static void sign_copy(char *dst, char *src, int n)` |
+| `sign_digest` | function | `progs/src/sign.c:1112` | `static void sign_digest(char *sig, char *digest)` |
+| `sign_digest_of` | function | `progs/src/sign.c:1307` | `static int sign_digest_of(char *img, int size, int entry, char *ph, int phnum, char *digest)` |
+| `sign_feed32` | function | `progs/src/sign.c:490` | `static void sign_feed32(unsigned int v)` |
+| `sign_file` | function | `progs/src/sign.c:1529` | `static int sign_file(char *name)` |
+| `sign_hexval` | function | `progs/src/sign.c:89` | `static unsigned int sign_hexval(char c)` |
+| `sign_key_init` | function | `progs/src/sign.c:500` | `static void sign_key_init(void)` |
+| `sign_le16` | function | `progs/src/sign.c:136` | `static unsigned int sign_le16(char *p, int off)` |
+| `sign_le32` | function | `progs/src/sign.c:141` | `static unsigned int sign_le32(char *p, int off)` |
+| `sign_note_span` | function | `progs/src/sign.c:1273` | `static int sign_note_span(char *img, int off, int len, int *desc)` |
+| `sign_offok` | function | `progs/src/sign.c:180` | `static int sign_offok(char *p, int off, int *lo)` |
+| `sign_patch_notes` | function | `progs/src/sign.c:1356` | `static int sign_patch_notes(char *img, int size, char *ph, int phnum, char *desc)` |
+| `sign_points_init` | function | `progs/src/sign.c:1081` | `static void sign_points_init(void)` |
+| `sign_put32` | function | `progs/src/sign.c:147` | `static void sign_put32(char *p, int off, unsigned int v)` |
+| `sign_read` | function | `progs/src/sign.c:1232` | `static char *sign_read(char *name, int *len)` |
+| `sign_rev32` | function | `progs/src/sign.c:1070` | `static void sign_rev32(char *b)` |
+| `sign_selftest` | function | `progs/src/sign.c:1637` | `static int sign_selftest(void)` |
+| `sign_sha_final` | function | `progs/src/sign.c:442` | `static void sign_sha_final(char *out)` |
+| `sign_sha_init` | function | `progs/src/sign.c:387` | `static void sign_sha_init(void)` |
+| `sign_sha_update` | function | `progs/src/sign.c:410` | `static void sign_sha_update(char *data, int len)` |
+| `sign_strlen` | function | `progs/src/sign.c:128` | `static int sign_strlen(char *s)` |
+| `sign_unhex` | function | `progs/src/sign.c:100` | `static void sign_unhex(char *out, char *in, int n)` |
+| `sign_write` | function | `progs/src/sign.c:1260` | `static int sign_write(char *name, char *data, int len)` |
+| `strcmp` | function | `progs/src/sign.c:29` | `int strcmp();` |
+| `SG_SA_RESTORER` | macro | `progs/src/sigtest.c:46` | `#define SG_SA_RESTORER` |
+| `SG_SIGCONT` | macro | `progs/src/sigtest.c:39` | `#define SG_SIGCONT` |
+| `SG_SIGKILL` | macro | `progs/src/sigtest.c:41` | `#define SG_SIGKILL` |
+| `SG_SIGSTOP` | macro | `progs/src/sigtest.c:40` | `#define SG_SIGSTOP` |
+| `SG_SIGTERM` | macro | `progs/src/sigtest.c:38` | `#define SG_SIGTERM` |
+| `SG_SIGUSR1` | macro | `progs/src/sigtest.c:37` | `#define SG_SIGUSR1` |
+| `SG_SIG_BLOCK` | macro | `progs/src/sigtest.c:44` | `#define SG_SIG_BLOCK` |
+| `SG_SIG_UNBLOCK` | macro | `progs/src/sigtest.c:45` | `#define SG_SIG_UNBLOCK` |
+| `SG_SYS_exit` | macro | `progs/src/sigtest.c:34` | `#define SG_SYS_exit` |
+| `SG_SYS_fork` | macro | `progs/src/sigtest.c:33` | `#define SG_SYS_fork` |
+| `SG_SYS_getpid` | macro | `progs/src/sigtest.c:32` | `#define SG_SYS_getpid` |
+| `SG_SYS_kill` | macro | `progs/src/sigtest.c:36` | `#define SG_SYS_kill` |
+| `SG_SYS_read` | macro | `progs/src/sigtest.c:27` | `#define SG_SYS_read` |
+| `SG_SYS_rt_sigaction` | macro | `progs/src/sigtest.c:29` | `#define SG_SYS_rt_sigaction` |
+| `SG_SYS_rt_sigprocmask` | macro | `progs/src/sigtest.c:30` | `#define SG_SYS_rt_sigprocmask` |
+| `SG_SYS_wait4` | macro | `progs/src/sigtest.c:35` | `#define SG_SYS_wait4` |
+| `SG_SYS_write` | macro | `progs/src/sigtest.c:28` | `#define SG_SYS_write` |
+| `SG_SYS_yield` | macro | `progs/src/sigtest.c:31` | `#define SG_SYS_yield` |
+| `SG_WCONTINUED` | macro | `progs/src/sigtest.c:43` | `#define SG_WCONTINUED` |
+| `SG_WUNTRACED` | macro | `progs/src/sigtest.c:42` | `#define SG_WUNTRACED` |
+| `_start` | function | `progs/src/sigtest.c:80` | `void _start(void)` |
+| `sg_exit` | function | `progs/src/sigtest.c:75` | `static void sg_exit(long code)` |
+| `sg_handler` | function | `progs/src/sigtest.c:61` | `static void sg_handler(int sig)` |
+| `sg_ksa` | struct | `progs/src/sigtest.c:48` | `` |
+| `sg_restorer` | function | `progs/src/sigtest.c:57` | `static void sg_restorer(void)` |
+| `sg_strlen` | function | `progs/src/sigtest.c:65` | `static unsigned long sg_strlen(const char *s)` |
+| `sg_write` | function | `progs/src/sigtest.c:71` | `static void sg_write(const char *s)` |
+| `SORT_CHUNK` | macro | `progs/src/sort.c:20` | `#define SORT_CHUNK` |
+| `SORT_FAIL` | macro | `progs/src/sort.c:21` | `#define SORT_FAIL` |
+| `SORT_MAX_BYTES` | macro | `progs/src/sort.c:18` | `#define SORT_MAX_BYTES` |
+| `SORT_MAX_LINES` | macro | `progs/src/sort.c:19` | `#define SORT_MAX_LINES` |
+| `fclose` | function | `progs/src/sort.c:11` | `int fclose();` |
+| `fopen` | function | `progs/src/sort.c:10` | `void *fopen();` |
+| `fread` | function | `progs/src/sort.c:12` | `int fread();` |
+| `free` | function | `progs/src/sort.c:16` | `void free();` |
+| `main` | function | `progs/src/sort.c:64` | `int main(int argc, char **argv)` |
+| `malloc` | function | `progs/src/sort.c:15` | `void *malloc();` |
+| `printf` | function | `progs/src/sort.c:8` | `int printf();` |
+| `putchar` | function | `progs/src/sort.c:14` | `int putchar();` |
+| `read` | function | `progs/src/sort.c:13` | `int read();` |
+| `sort_cmp` | function | `progs/src/sort.c:36` | `int sort_cmp(char *a, char *b, int numeric)` |
+| `sort_load` | function | `progs/src/sort.c:45` | `int sort_load(char *name, int use_stdin, char *buf, int used)` |
+| `sort_num` | function | `progs/src/sort.c:23` | `int sort_num(char *s)` |
+| `strcmp` | function | `progs/src/sort.c:9` | `int strcmp();` |
+| `SPIN_WLA` | macro | `progs/src/spin.c:58` | `#define SPIN_WLA` |
+| `SPIN_WLB` | macro | `progs/src/spin.c:59` | `#define SPIN_WLB` |
+| `SPIN_WLH` | macro | `progs/src/spin.c:57` | `#define SPIN_WLH` |
+| `SPIN_WLW` | macro | `progs/src/spin.c:56` | `#define SPIN_WLW` |
+| `lmain` | function | `progs/src/spin.c:225` | `int lmain(long argc, char **argv)` |
+| `lx_atoi` | function | `progs/src/spin.c:42` | `static long lx_atoi(const char *s)` |
+| `lx_strlen` | function | `progs/src/spin.c:20` | `static unsigned long lx_strlen(const char *s)` |
+| `lx_syscall3` | function | `progs/src/spin.c:11` | `static long lx_syscall3(long n, long a1, long a2, long a3)` |
+| `lx_write` | function | `progs/src/spin.c:26` | `static void lx_write(const char *s)` |
+| `lx_write_int` | function | `progs/src/spin.c:30` | `static void lx_write_int(long v)` |
+| `spin_box_ok` | function | `progs/src/spin.c:82` | `static int spin_box_ok(const char *box)` |
+| `spin_emit` | function | `progs/src/spin.c:114` | `static int spin_emit(const char *box, unsigned int seq,         const unsigned char *msg, long mlen)` |
+| `spin_hdr` | function | `progs/src/spin.c:73` | `static void spin_hdr(unsigned char *d, unsigned long id, unsigned long op,         unsigned long ...` |
+| `spin_hex8` | function | `progs/src/spin.c:95` | `static void spin_hex8(unsigned int v, char *dst)` |
+| `spin_pixels` | function | `progs/src/spin.c:169` | `static void spin_pixels(long off)` |
+| `spin_raw_file` | function | `progs/src/spin.c:145` | `static int spin_raw_file(const char *box)` |
+| `spin_u32` | function | `progs/src/spin.c:66` | `static void spin_u32(unsigned char *d, unsigned long v)` |
+| `spin_wl` | function | `progs/src/spin.c:181` | `static int spin_wl(const char *box, const char *narg)` |
+| `spin_write_all` | function | `progs/src/spin.c:104` | `static long spin_write_all(long fd, const unsigned char *buf, long len)` |
+| `TAIL_DEFAULT_LINES` | macro | `progs/src/tail.c:21` | `#define TAIL_DEFAULT_LINES` |
+| `TAIL_FAIL` | macro | `progs/src/tail.c:22` | `#define TAIL_FAIL` |
+| `TAIL_MAX_BYTES` | macro | `progs/src/tail.c:24` | `#define TAIL_MAX_BYTES` |
+| `TAIL_MAX_LINES` | macro | `progs/src/tail.c:23` | `#define TAIL_MAX_LINES` |
+| `TAIL_SEEK_END` | macro | `progs/src/tail.c:25` | `#define TAIL_SEEK_END` |
+| `fclose` | function | `progs/src/tail.c:14` | `int fclose();` |
+| `fopen` | function | `progs/src/tail.c:13` | `void *fopen();` |
+| `fread` | function | `progs/src/tail.c:15` | `int fread();` |
+| `free` | function | `progs/src/tail.c:9` | `void free();` |
+| `fseek` | function | `progs/src/tail.c:17` | `int fseek();` |
+| `ftell` | function | `progs/src/tail.c:18` | `int ftell();` |
+| `lines` | function | `progs/src/tail.c:2` | `* Prints the last N lines (default 10) of each file. The file is read whole * into a heap buffer bounded by...` |
+| `main` | function | `progs/src/tail.c:111` | `int main(int argc, char **argv)` |
+| `printf` | function | `progs/src/tail.c:10` | `int printf();` |
 
 Next: [SYMBOLS_p32.md](SYMBOLS_p32.md)

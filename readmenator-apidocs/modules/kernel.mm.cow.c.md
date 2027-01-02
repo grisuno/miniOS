@@ -133,7 +133,7 @@ Pure scan, no allocation, safe under the caller's mm_lock (cow_lock is a leaf he
 
 ### `cow_resolve`
 
-`function` | [kernel/mm/cow.c:355](../../kernel/mm/cow.c#L355)
+`function` | [kernel/mm/cow.c:357](../../kernel/mm/cow.c#L357)
 
 ```c
 int cow_resolve(unsigned long cr3, unsigned long va)
@@ -160,7 +160,7 @@ Returns 0 resolved (resume), -1 not a CoW page (existing fault handling runs).
 
 ### `cow_release_window`
 
-`function` | [kernel/mm/cow.c:420](../../kernel/mm/cow.c#L420)
+`function` | [kernel/mm/cow.c:422](../../kernel/mm/cow.c#L422)
 
 ```c
 void cow_release_window(unsigned long cr3)
@@ -186,7 +186,7 @@ Runs at the head of pt_free_user.
 
 ### `cow_shared`
 
-`function` | [kernel/mm/cow.c:463](../../kernel/mm/cow.c#L463)
+`function` | [kernel/mm/cow.c:465](../../kernel/mm/cow.c#L465)
 
 ```c
 int cow_shared(void)

@@ -30,7 +30,7 @@ Docstring: Read a 32-bit device register.
 
 **Returns:** `unsigned`
 
-*Called by:* [`nvme_init`](drivers.nvme.c.md#nvme_init), [`VM_RING_PAGES`](drivers.virtio_mmio.c.md#vm_ring_pages), [`xhc_init`](drivers.xhci.c.md#xhc_init)
+*Called by:* [`port_rtc_seconds`](arch.arm64.platform.c.md#port_rtc_seconds), [`port_rtc_seconds`](arch.riscv64.platform.c.md#port_rtc_seconds), [`nvme_init`](drivers.nvme.c.md#nvme_init), [`VM_RING_PAGES`](drivers.virtio_mmio.c.md#vm_ring_pages), [`xhc_init`](drivers.xhci.c.md#xhc_init)
 
 ---
 
@@ -163,6 +163,8 @@ Docstring: Read an 8-bit device register.
 
 **Returns:** `unsigned char`
 
+*Called by:* [`serial_available`](arch.riscv64.platform.c.md#serial_available), [`serial_getc`](arch.riscv64.platform.c.md#serial_getc), [`serial_putc`](arch.riscv64.platform.c.md#serial_putc)
+
 ---
 
 <a id="hal_mmio_write8"></a>
@@ -183,5 +185,7 @@ Docstring: Write an 8-bit device register.
 |---|---|---|---|
 | `addr` | `volatile unsigned char *` |  |  |
 | `val` | `unsigned char` |  |  |
+
+*Called by:* [`serial_putc`](arch.riscv64.platform.c.md#serial_putc)
 
 ---

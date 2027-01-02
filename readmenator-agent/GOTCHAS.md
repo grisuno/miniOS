@@ -4,44 +4,44 @@
 
 These files have the most connections. Changes here have high blast radius.
 
-- `arch/arm64/libc/stdio.h` (score: 320.20, imported by 160 files)
-- `arch/arm64/libc/string.h` (score: 202.60, imported by 101 files)
-- `arch/arm64/libc/stdlib.h` (score: 160.70, imported by 80 files)
-- `headers/sched.h` (score: 106.70, imported by 41 files)
+- `arch/common/libc/stdio.h` (score: 328.20, imported by 164 files)
+- `arch/common/libc/string.h` (score: 210.60, imported by 105 files)
+- `arch/common/libc/stdlib.h` (score: 168.70, imported by 84 files)
+- `headers/sched.h` (score: 125.10, imported by 49 files)
+- `kernel/syscalls.c` (score: 107.80)
 - `progs/doomgeneric/doomtype.h` (score: 103.40, imported by 50 files)
-- `kernel/syscalls.c` (score: 99.20)
+- `progs/minios_abi.h` (score: 93.50, imported by 38 files)
 - `progs/doomgeneric/doomdef.h` (score: 92.90, imported by 41 files)
 - `kernel/vga_fb.c` (score: 89.40)
 - `kernel/shell.c` (score: 86.40)
-- `progs/doomgeneric/d_main.c` (score: 84.90)
 
 ## Blast Radius (change impact)
 
 Editing these files can break the listed number of dependents. Run their tests after any change.
 
-- `arch/arm64/libc/stdio.h` -- 50 direct, 160 total dependents
-- `arch/arm64/libc/string.h` -- 50 direct, 101 total dependents
-- `arch/arm64/libc/stdlib.h` -- 50 direct, 80 total dependents
-- `progs/minios_abi.h` -- 33 direct, 60 total dependents
-- `progs/doomgeneric/m_fixed.h` -- 9 direct, 59 total dependents
-- `headers/arch/arm64/cpu_ops.h` -- 1 direct, 57 total dependents
-- `headers/arch/x86/cpu_ops.h` -- 1 direct, 57 total dependents
-- `headers/arch/cpu_ops.h` -- 1 direct, 56 total dependents
-- `headers/spinlock.h` -- 9 direct, 55 total dependents
-- `progs/doomgeneric/v_patch.h` -- 2 direct, 54 total dependents
+- `arch/common/libc/stdio.h` -- 50 direct, 164 total dependents
+- `arch/common/libc/string.h` -- 50 direct, 105 total dependents
+- `arch/common/libc/stdlib.h` -- 50 direct, 84 total dependents
+- `progs/minios_abi.h` -- 38 direct, 69 total dependents
+- `headers/arch/arm64/cpu_ops.h` -- 1 direct, 66 total dependents
+- `headers/arch/riscv64/cpu_ops.h` -- 1 direct, 66 total dependents
+- `headers/arch/x86/cpu_ops.h` -- 1 direct, 66 total dependents
+- `headers/arch/cpu_ops.h` -- 2 direct, 65 total dependents
+- `headers/spinlock.h` -- 9 direct, 63 total dependents
+- `headers/vma.h` -- 8 direct, 60 total dependents
 
 ## Hotspots (complexity + centrality)
 
-- `arch/arm64/libc/stdio.h` -- complexity: 0.0, centrality: 1.0, combined: 0.6
+- `arch/common/libc/stdio.h` -- complexity: 0.0, centrality: 1.0, combined: 0.6
+- `kernel/syscalls.c` -- complexity: 0.7, centrality: 0.5, combined: 0.6
 - `kernel/vga_fb.c` -- complexity: 0.7, centrality: 0.4, combined: 0.5
-- `kernel/syscalls.c` -- complexity: 0.6, centrality: 0.5, combined: 0.5
 - `headers/kernel.h` -- complexity: 1.0, centrality: 0.1, combined: 0.5
+- `headers/sched.h` -- complexity: 0.5, centrality: 0.3, combined: 0.4
+- `arch/common/libc/string.h` -- complexity: 0.0, centrality: 0.6, combined: 0.4
 - `kernel/shell.c` -- complexity: 0.2, centrality: 0.5, combined: 0.4
-- `arch/arm64/libc/string.h` -- complexity: 0.0, centrality: 0.6, combined: 0.4
-- `headers/sched.h` -- complexity: 0.4, centrality: 0.3, combined: 0.4
+- `kernel/sched.c` -- complexity: 0.4, centrality: 0.3, combined: 0.3
 - `progs/doomgeneric/d_main.c` -- complexity: 0.1, centrality: 0.5, combined: 0.3
-- `progs/doomgeneric/g_game.c` -- complexity: 0.1, centrality: 0.4, combined: 0.3
-- `headers/vga_fb.h` -- complexity: 0.5, centrality: 0.2, combined: 0.3
+- `arch/common/libc/stdlib.h` -- complexity: 0.0, centrality: 0.5, combined: 0.3
 
 ## Dependency Cycles
 
@@ -65,6 +65,6 @@ Circular dependencies. Refactor to break the cycle.
 - `drivers/virtio_blk.c:169` `vblk_desc` [DEAD_STORE] `d`: `d` assigned at line 169 but never read afterwards.
 - `drivers/virtio_blk.c:189` `vblk_avail_push` [DEAD_STORE] `a`: `a` assigned at line 189 but never read afterwards.
 - `drivers/virtio_net.c:146` `vnet_desc` [DEAD_STORE] `d`: `d` assigned at line 146 but never read afterwards.
-- `fs/kfile.c:105` `kpipe_pair` [DEAD_STORE] `ref`: `ref` assigned at line 105 but never read afterwards.
+- `fs/kfile.c:107` `kpipe_pair` [DEAD_STORE] `ref`: `ref` assigned at line 107 but never read afterwards.
+- `headers/arch/riscv64/platform.h:17` `arch_copy_bytes` [DEAD_STORE] `w`: `w` assigned at line 17 but never read afterwards.
 - `headers/rtc.h:31` `rtc_civil_from_days` [DEAD_STORE] `z`: `z` assigned at line 31 but never read afterwards.
-- `kernel/loader.c:932` `ldso_bind_into` [UNINIT_USE] `symname`: `symname` may be read before initialization (declared line 896).

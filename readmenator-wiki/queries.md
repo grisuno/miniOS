@@ -4,23 +4,23 @@ Log each answered question here so the wiki compounds. Format: question, answer,
 
 ## Suggested
 
-### Q: What does stdio.h depend on, and what depends on it? (160 connections)
+### Q: What does stdio.h depend on, and what depends on it? (164 connections)
 
 - Status: unanswered
 
-### Q: What does string.h depend on, and what depends on it? (101 connections)
+### Q: What does string.h depend on, and what depends on it? (105 connections)
 
 - Status: unanswered
 
-### Q: What does stdlib.h depend on, and what depends on it? (80 connections)
+### Q: What does stdlib.h depend on, and what depends on it? (84 connections)
 
 - Status: unanswered
 
-### Q: How are the 168 files in 'headers: syscalls' related to each other?
+### Q: How are the 179 files in 'headers: kernel' related to each other?
 
 - Status: unanswered
 
-### Q: Why are strings.h and uefi_tramp.h connected through 9 hops across 3 communities?
+### Q: Why are start.S and bobmap.h connected through 11 hops across 4 communities?
 
 - Status: unanswered
 

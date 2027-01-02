@@ -12,14 +12,15 @@
   - `arch_irq_restore` (function, line 34) `static inline void arch_irq_restore(unsigned long flags)`
   - `arch_irq_disable` (function, line 39) `static inline void arch_irq_disable(void)`
   - `arch_irq_enable` (function, line 44) `static inline void arch_irq_enable(void)`
-  - `arch_percpu_self` (function, line 50) `static inline unsigned long arch_percpu_self(void)`
-  - `arch_cycle_counter` (function, line 57) `static inline unsigned long arch_cycle_counter(void)`
-  - `arch_halt` (function, line 64) `static inline void arch_halt(void)`
-  - `arch_stack_pointer` (function, line 69) `static inline unsigned long arch_stack_pointer(void)`
-  - `arch_fpu_save` (function, line 76) `static inline void arch_fpu_save(void *area)`
-  - `arch_fpu_restore` (function, line 81) `static inline void arch_fpu_restore(const void *area)`
-  - `arch_program_counter` (function, line 86) `static inline unsigned long arch_program_counter(void)`
-  - `arch_cpu_nop` (function, line 93) `static inline void arch_cpu_nop(void)`
+  - `arch_irq_enable_halt` (function, line 50) `static inline void arch_irq_enable_halt(void)`
+  - `arch_percpu_self` (function, line 56) `static inline unsigned long arch_percpu_self(void)`
+  - `arch_cycle_counter` (function, line 63) `static inline unsigned long arch_cycle_counter(void)`
+  - `arch_halt` (function, line 70) `static inline void arch_halt(void)`
+  - `arch_stack_pointer` (function, line 75) `static inline unsigned long arch_stack_pointer(void)`
+  - `arch_fpu_save` (function, line 82) `static inline void arch_fpu_save(void *area)`
+  - `arch_fpu_restore` (function, line 87) `static inline void arch_fpu_restore(const void *area)`
+  - `arch_program_counter` (function, line 92) `static inline unsigned long arch_program_counter(void)`
+  - `arch_cpu_nop` (function, line 99) `static inline void arch_cpu_nop(void)`
   - `ARCH_X86_CPU_OPS_H` (macro, line 13) `#define ARCH_X86_CPU_OPS_H`
 - Imported by: `headers/arch/cpu_ops.h`
 

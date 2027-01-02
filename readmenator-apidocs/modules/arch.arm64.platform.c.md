@@ -1,16 +1,15 @@
 # `arch/arm64/platform.c`
 
-> Source: [arch/arm64/platform.c:1](../../arch/arm64/platform.c#L1) | language `c` | coverage 31.7% | [API index](../index.md)
+> Source: [arch/arm64/platform.c:1](../../arch/arm64/platform.c#L1) | language `c` | coverage 33.3% | [API index](../index.md)
 
-Docstring: AArch64 platform: memory map, PL011 serial line, GICv2, the generic timer and PSCI.
+Docstring: AArch64 platform: PL011 serial line, GIC, the generic timer and PSCI.
 
 Every base address comes from the device tree.
 
 ## Contents
 
-- **Functions:** [`arch_ram_top`](#arch_ram_top), [`arm64_ram_bytes`](#arm64_ram_bytes), [`arm64_memory_init`](#arm64_memory_init), [`arm64_uart_init`](#arm64_uart_init), [`serial_init`](#serial_init), [`serial_putc`](#serial_putc), [`serial_puts`](#serial_puts), [`serial_available`](#serial_available), [`serial_getc`](#serial_getc), [`arm64_tick_start`](#arm64_tick_start), [`arm64_irq`](#arm64_irq), [`arm64_fault`](#arm64_fault), [`ktime_ms`](#ktime_ms), [`ktime_us`](#ktime_us), [`arm64_psci`](#arm64_psci), [`rtc_read_tod`](#rtc_read_tod), [`rtc_read_date`](#rtc_read_date), [`wall_us_now`](#wall_us_now), [`platform_poweroff`](#platform_poweroff), [`platform_reboot`](#platform_reboot)
-- **Macros:** [`GB`](#gb), [`MB2`](#mb2), [`TABLE_ENTRIES`](#table_entries), [`MAP_GB`](#map_gb), [`PTE_BLOCK`](#pte_block), [`PTE_TABLE`](#pte_table), [`PTE_ATTR`](#pte_attr), [`PTE_RO`](#pte_ro), [`PTE_INNER_SHARED`](#pte_inner_shared), [`PTE_ACCESSED`](#pte_accessed), [`PTE_NOEXEC`](#pte_noexec), [`PTE_NORMAL`](#pte_normal), [`PTE_DEVICE`](#pte_device), [`UART_DR`](#uart_dr), [`UART_FR`](#uart_fr), [`UART_FR_RXFE`](#uart_fr_rxfe), [`UART_FR_TXFF`](#uart_fr_txff), [`UART_POLLS`](#uart_polls), [`GICD_CTLR`](#gicd_ctlr), [`GICD_ISENABLER`](#gicd_isenabler), [`GICD_IPRIORITYR`](#gicd_ipriorityr), [`GICC_CTLR`](#gicc_ctlr), [`GICC_PMR`](#gicc_pmr), [`GICC_IAR`](#gicc_iar), [`GICC_EOIR`](#gicc_eoir), [`GICD_V3_ENABLE_G1NS`](#gicd_v3_enable_g1ns), [`GICR_WAKER`](#gicr_waker), [`GICR_WAKER_SLEEP`](#gicr_waker_sleep), [`GICR_WAKER_ASLEEP`](#gicr_waker_asleep), [`GICR_SGI`](#gicr_sgi), [`GICR_IGROUPR0`](#gicr_igroupr0), [`GICR_ISENABLER0`](#gicr_isenabler0), [`GICR_IPRIORITYR`](#gicr_ipriorityr), [`GIC_WAKE_TMO_MS`](#gic_wake_tmo_ms), [`GIC_SPURIOUS`](#gic_spurious), [`GIC_PRIORITY`](#gic_priority), [`TIMER_INTID`](#timer_intid), [`TICK_HZ`](#tick_hz), [`EC_DATA_ABORT_EL1`](#ec_data_abort_el1)
-- **Variables:** [`arm64_image_start`](#arm64_image_start)
+- **Functions:** [`port_uart_init`](#port_uart_init), [`serial_init`](#serial_init), [`serial_putc`](#serial_putc), [`serial_puts`](#serial_puts), [`serial_available`](#serial_available), [`serial_getc`](#serial_getc), [`port_tick_start`](#port_tick_start), [`port_irq`](#port_irq), [`port_fault`](#port_fault), [`port_user_sync`](#port_user_sync), [`port_timer_hz`](#port_timer_hz), [`port_firmware_stop`](#port_firmware_stop), [`port_rtc_seconds`](#port_rtc_seconds)
+- **Macros:** [`UART_DR`](#uart_dr), [`UART_FR`](#uart_fr), [`UART_FR_RXFE`](#uart_fr_rxfe), [`UART_FR_TXFF`](#uart_fr_txff), [`UART_POLLS`](#uart_polls), [`GICD_CTLR`](#gicd_ctlr), [`GICD_ISENABLER`](#gicd_isenabler), [`GICD_IPRIORITYR`](#gicd_ipriorityr), [`GICC_CTLR`](#gicc_ctlr), [`GICC_PMR`](#gicc_pmr), [`GICC_IAR`](#gicc_iar), [`GICC_EOIR`](#gicc_eoir), [`GICD_V3_ENABLE_G1NS`](#gicd_v3_enable_g1ns), [`GICR_WAKER`](#gicr_waker), [`GICR_WAKER_SLEEP`](#gicr_waker_sleep), [`GICR_WAKER_ASLEEP`](#gicr_waker_asleep), [`GICR_SGI`](#gicr_sgi), [`GICR_IGROUPR0`](#gicr_igroupr0), [`GICR_ISENABLER0`](#gicr_isenabler0), [`GICR_IPRIORITYR`](#gicr_ipriorityr), [`GIC_WAKE_TMO_MS`](#gic_wake_tmo_ms), [`GIC_SPURIOUS`](#gic_spurious), [`GIC_PRIORITY`](#gic_priority), [`TIMER_INTID`](#timer_intid), [`EC_DATA_ABORT_EL1`](#ec_data_abort_el1), [`EC_SVC`](#ec_svc), [`EC_INSN_ABORT`](#ec_insn_abort), [`EC_DATA_ABORT`](#ec_data_abort), [`ESR_WNR`](#esr_wnr), [`PSCI_SYSTEM_OFF`](#psci_system_off), [`PSCI_SYSTEM_RESET`](#psci_system_reset)
 
 ## Call Graph
 
@@ -19,124 +18,49 @@ Solid arrows stay in this module, dashed arrows leave it.
 ```mermaid
 flowchart LR
     n_arch_arm64_platform_c__serial_init(["serial_init"])
-    n_arch_arm64_platform_c__arm64_uart_init(["arm64_uart_init"])
+    n_arch_arm64_platform_c__port_uart_init(["port_uart_init"])
     n_arch_arm64_platform_c__serial_puts(["serial_puts"])
     n_arch_arm64_platform_c__serial_putc(["serial_putc"])
     n_arch_arm64_platform_c__serial_getc(["serial_getc"])
     n_arch_arm64_platform_c__serial_available(["serial_available"])
-    n_arch_arm64_platform_c__arm64_tick_start(["arm64_tick_start"])
-    n_arch_arm64_platform_c__ktime_ms(["ktime_ms"])
-    n_arch_arm64_platform_c__wall_us_now(["wall_us_now"])
-    n_arch_arm64_platform_c__ktime_us(["ktime_us"])
-    n_arch_arm64_platform_c__platform_poweroff(["platform_poweroff"])
-    n_arch_arm64_platform_c__arm64_psci(["arm64_psci"])
-    n_arch_arm64_platform_c__platform_reboot(["platform_reboot"])
-    n_arch_arm64_platform_c__arm64_memory_init(["arm64_memory_init"])
-    n_arch_arm64_user_h__arm64_user_tables["user.arm64_user_tables"]
-    n_headers_fdt_h__fdt_find_memory["fdt.fdt_find_memory"]
     n_headers_fdt_h__fdt_find_compatible["fdt.fdt_find_compatible"]
-    n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax["cpu_ops.arch_cpu_relax"]
-    n_arch_arm64_platform_c__arm64_fault(["arm64_fault"])
-    n_arch_arm64_user_h__arm64_user_exit["user.arm64_user_exit"]
-    n_arch_arm64_user_h__arm64_user_owns["user.arm64_user_owns"]
-    n_headers_ktime_h__ktime_us_from_delta["ktime.ktime_us_from_delta"]
-    n_arch_arm64_platform_c__rtc_read_date(["rtc_read_date"])
-    n_headers_rtc_h__rtc_civil_from_days["rtc.rtc_civil_from_days"]
-    n_arch_arm64_platform_c__serial_init --> n_arch_arm64_platform_c__arm64_uart_init
+    n_arch_arm64_platform_c__port_fault(["port_fault"])
+    n_arch_common_user_h__port_user_exit["user.port_user_exit"]
+    n_arch_common_user_h__port_user_owns["user.port_user_owns"]
+    n_arch_arm64_platform_c__port_user_sync(["port_user_sync"])
+    n_arch_common_user_h__port_user_call["user.port_user_call"]
+    n_arch_common_user_h__port_user_fault["user.port_user_fault"]
+    n_arch_common_user_h__port_user_touch["user.port_user_touch"]
+    n_arch_arm64_platform_c__port_rtc_seconds(["port_rtc_seconds"])
+    n_headers_arch_mmio_h__hal_mmio_read32["mmio.hal_mmio_read32"]
+    n_arch_arm64_platform_c__serial_init --> n_arch_arm64_platform_c__port_uart_init
     n_arch_arm64_platform_c__serial_puts --> n_arch_arm64_platform_c__serial_putc
     n_arch_arm64_platform_c__serial_getc --> n_arch_arm64_platform_c__serial_available
-    n_arch_arm64_platform_c__arm64_tick_start --> n_arch_arm64_platform_c__ktime_ms
-    n_arch_arm64_platform_c__wall_us_now --> n_arch_arm64_platform_c__ktime_ms
-    n_arch_arm64_platform_c__wall_us_now --> n_arch_arm64_platform_c__ktime_us
-    n_arch_arm64_platform_c__platform_poweroff --> n_arch_arm64_platform_c__arm64_psci
-    n_arch_arm64_platform_c__platform_reboot --> n_arch_arm64_platform_c__arm64_psci
-    n_arch_arm64_platform_c__arm64_memory_init -.-> n_arch_arm64_user_h__arm64_user_tables
-    n_arch_arm64_platform_c__arm64_memory_init -.-> n_headers_fdt_h__fdt_find_memory
-    n_arch_arm64_platform_c__arm64_uart_init -.-> n_headers_fdt_h__fdt_find_compatible
-    n_arch_arm64_platform_c__serial_putc -.-> n_headers_arch_arm64_cpu_ops_h__arch_cpu_relax
-    n_arch_arm64_platform_c__arm64_fault -.-> n_arch_arm64_user_h__arm64_user_exit
-    n_arch_arm64_platform_c__arm64_fault -.-> n_arch_arm64_user_h__arm64_user_owns
-    n_arch_arm64_platform_c__ktime_us -.-> n_headers_ktime_h__ktime_us_from_delta
-    n_arch_arm64_platform_c__rtc_read_date -.-> n_headers_rtc_h__rtc_civil_from_days
+    n_arch_arm64_platform_c__port_uart_init -.-> n_headers_fdt_h__fdt_find_compatible
+    n_arch_arm64_platform_c__port_fault -.-> n_arch_common_user_h__port_user_exit
+    n_arch_arm64_platform_c__port_fault -.-> n_arch_common_user_h__port_user_owns
+    n_arch_arm64_platform_c__port_user_sync -.-> n_arch_common_user_h__port_user_call
+    n_arch_arm64_platform_c__port_user_sync -.-> n_arch_common_user_h__port_user_fault
+    n_arch_arm64_platform_c__port_user_sync -.-> n_arch_common_user_h__port_user_touch
+    n_arch_arm64_platform_c__port_rtc_seconds -.-> n_headers_arch_mmio_h__hal_mmio_read32
+    n_arch_arm64_platform_c__port_rtc_seconds -.-> n_headers_fdt_h__fdt_find_compatible
 ```
 
 ## Functions
 
-<a id="arch_ram_top"></a>
+<a id="port_uart_init"></a>
 
-### `arch_ram_top`
+### `port_uart_init`
 
-`function` | [arch/arm64/platform.c:76](../../arch/arm64/platform.c#L76)
-
-```c
-unsigned long arch_ram_top(void)
-```
-
-Docstring: End of the RAM bank the kernel runs in (platform.c).
-
-**Returns:** `unsigned long`
-
-> **Inherited:** Documentation from [`arch_ram_top`](#arch_ram_top) (headers/arch/arm64/platform.h:24).
-
----
-
-<a id="arm64_ram_bytes"></a>
-
-### `arm64_ram_bytes`
-
-`function` | [arch/arm64/platform.c:80](../../arch/arm64/platform.c#L80)
+`function` | [arch/arm64/platform.c:66](../../arch/arm64/platform.c#L66)
 
 ```c
-unsigned long arm64_ram_bytes(void)
-```
-
-Docstring: Size of the RAM bank the kernel runs in.
-
-**Returns:** `unsigned long`
-
-> **Inherited:** Documentation from [`arm64_ram_bytes`](#arm64_ram_bytes) (arch/arm64/arm64.h:27).
-
----
-
-<a id="arm64_memory_init"></a>
-
-### `arm64_memory_init`
-
-`function` | [arch/arm64/platform.c:84](../../arch/arm64/platform.c#L84)
-
-```c
-int arm64_memory_init(const void *fdt)
-```
-
-Docstring: Find the RAM bank and build the identity map; 0 on failure.
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `fdt` | `void *` |  |  |
-
-**Returns:** `int`
-
-> **Inherited:** Documentation from [`arm64_memory_init`](#arm64_memory_init) (arch/arm64/arm64.h:24).
-
-*Calls:* [`arm64_user_tables`](arch.arm64.user.h.md#arm64_user_tables), [`fdt_find_memory`](headers.fdt.h.md#fdt_find_memory)
-
----
-
-<a id="arm64_uart_init"></a>
-
-### `arm64_uart_init`
-
-`function` | [arch/arm64/platform.c:122](../../arch/arm64/platform.c#L122)
-
-```c
-void arm64_uart_init(void)
+void port_uart_init(void)
 ```
 
 Docstring: Locate the UART and enable it.
 
-> **Inherited:** Documentation from [`arm64_uart_init`](#arm64_uart_init) (arch/arm64/arm64.h:30).
+> **Inherited:** Documentation from [`port_uart_init`](#port_uart_init) (arch/common/port.h:34).
 
 *Calls:* [`fdt_find_compatible`](headers.fdt.h.md#fdt_find_compatible)
 
@@ -148,7 +72,7 @@ Docstring: Locate the UART and enable it.
 
 ### `serial_init`
 
-`function` | [arch/arm64/platform.c:128](../../arch/arm64/platform.c#L128)
+`function` | [arch/arm64/platform.c:72](../../arch/arm64/platform.c#L72)
 
 ```c
 void serial_init(void)
@@ -158,7 +82,7 @@ void serial_init(void)
 
 > **Inherited:** Documentation from [`serial_init`](#serial_init) (headers/kernel.h:77).
 
-*Calls:* [`arm64_uart_init`](#arm64_uart_init)
+*Calls:* [`port_uart_init`](#port_uart_init)
 
 ---
 
@@ -166,7 +90,7 @@ void serial_init(void)
 
 ### `serial_putc`
 
-`function` | [arch/arm64/platform.c:132](../../arch/arm64/platform.c#L132)
+`function` | [arch/arm64/platform.c:76](../../arch/arm64/platform.c#L76)
 
 ```c
 void serial_putc(char c)
@@ -178,8 +102,6 @@ void serial_putc(char c)
 |---|---|---|---|
 | `c` | `char` |  |  |
 
-*Calls:* [`arch_cpu_relax`](headers.arch.arm64.cpu_ops.h.md#arch_cpu_relax)
-
 *Called by:* [`serial_puts`](#serial_puts)
 
 ---
@@ -188,7 +110,7 @@ void serial_putc(char c)
 
 ### `serial_puts`
 
-`function` | [arch/arm64/platform.c:139](../../arch/arm64/platform.c#L139)
+`function` | [arch/arm64/platform.c:83](../../arch/arm64/platform.c#L83)
 
 ```c
 void serial_puts(const char *s)
@@ -208,7 +130,7 @@ void serial_puts(const char *s)
 
 ### `serial_available`
 
-`function` | [arch/arm64/platform.c:143](../../arch/arm64/platform.c#L143)
+`function` | [arch/arm64/platform.c:87](../../arch/arm64/platform.c#L87)
 
 ```c
 int serial_available(void)
@@ -228,7 +150,7 @@ first 'E' writer's RA/CPU
 
 ### `serial_getc`
 
-`function` | [arch/arm64/platform.c:147](../../arch/arm64/platform.c#L147)
+`function` | [arch/arm64/platform.c:91](../../arch/arm64/platform.c#L91)
 
 ```c
 int serial_getc(void)
@@ -240,58 +162,56 @@ int serial_getc(void)
 
 ---
 
-<a id="arm64_tick_start"></a>
+<a id="port_tick_start"></a>
 
-### `arm64_tick_start`
+### `port_tick_start`
 
-`function` | [arch/arm64/platform.c:210](../../arch/arm64/platform.c#L210)
+`function` | [arch/arm64/platform.c:154](../../arch/arm64/platform.c#L154)
 
 ```c
-int arm64_tick_start(void)
+int port_tick_start(void)
 ```
 
-Docstring: Locate the interrupt controller and start the 100 Hz tick.
+Docstring: Start the 100 Hz tick.
 
-Returns 0 when the machine has no controller this port drives.
+Returns 0 when the machine has no interrupt controller this port drives.
 
 **Returns:** `int`
 
-> **Inherited:** Documentation from [`arm64_tick_start`](#arm64_tick_start) (arch/arm64/arm64.h:34).
-
-*Calls:* [`ktime_ms`](#ktime_ms)
+> **Inherited:** Documentation from [`port_tick_start`](#port_tick_start) (arch/common/port.h:38).
 
 ---
 
-<a id="arm64_irq"></a>
+<a id="port_irq"></a>
 
-### `arm64_irq`
+### `port_irq`
 
-`function` | [arch/arm64/platform.c:218](../../arch/arm64/platform.c#L218)
+`function` | [arch/arm64/platform.c:161](../../arch/arm64/platform.c#L161)
 
 ```c
-void arm64_irq(arm64_frame_t *f)
+void port_irq(port_frame_t *f)
 ```
 
-Docstring: Interrupt dispatch (platform.c).
+Docstring: Interrupt dispatch (platform.c of the port).
 
 **Parameters**
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `f` | `arm64_frame_t *` |  |  |
+| `f` | `port_frame_t *` |  |  |
 
-> **Inherited:** Documentation from [`arm64_irq`](#arm64_irq) (arch/arm64/arm64.h:13).
+> **Inherited:** Documentation from [`port_irq`](#port_irq) (arch/common/port.h:12).
 
 ---
 
-<a id="arm64_fault"></a>
+<a id="port_fault"></a>
 
-### `arm64_fault`
+### `port_fault`
 
-`function` | [arch/arm64/platform.c:236](../../arch/arm64/platform.c#L236)
+`function` | [arch/arm64/platform.c:178](../../arch/arm64/platform.c#L178)
 
 ```c
-void arm64_fault(arm64_frame_t *f, unsigned long esr, unsigned long far)
+void port_fault(port_frame_t *f, unsigned long esr, unsigned long far)
 ```
 
 Docstring: Fatal exception: report on the serial line and stop.
@@ -300,343 +220,103 @@ Docstring: Fatal exception: report on the serial line and stop.
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `f` | `arm64_frame_t *` |  |  |
+| `f` | `port_frame_t *` |  |  |
 | `esr` | `unsigned long` |  |  |
 | `far` | `unsigned long` |  |  |
 
-*Calls:* [`arm64_user_exit`](arch.arm64.user.h.md#arm64_user_exit), [`arm64_user_owns`](arch.arm64.user.h.md#arm64_user_owns)
+*Calls:* [`port_user_exit`](arch.common.user.h.md#port_user_exit), [`port_user_owns`](arch.common.user.h.md#port_user_owns)
 
 ---
 
-<a id="ktime_ms"></a>
+<a id="port_user_sync"></a>
 
-### `ktime_ms`
+### `port_user_sync`
 
-`function` | [arch/arm64/platform.c:256](../../arch/arm64/platform.c#L256)
-
-```c
-unsigned long ktime_ms(void)
-```
-
-Forward: PIT-calibrated wall clock (defined in kernel/time.c); valid once pit_init has run.
-
-Used only by the deadline polls below.
-
-**Returns:** `unsigned long`
-
-> **Inherited:** Documentation from [`ktime_ms`](#ktime_ms) (headers/arch/x86/port_io.h:13).
-
-*Called by:* [`arm64_tick_start`](#arm64_tick_start), [`wall_us_now`](#wall_us_now)
-
----
-
-<a id="ktime_us"></a>
-
-### `ktime_us`
-
-`function` | [arch/arm64/platform.c:261](../../arch/arm64/platform.c#L261)
+`function` | [arch/arm64/platform.c:193](../../arch/arm64/platform.c#L193)
 
 ```c
-unsigned long ktime_us(void)
+void port_user_sync(port_frame_t *f, unsigned long esr, unsigned long far)
 ```
 
-**Returns:** `unsigned long`
-
-*Calls:* [`ktime_us_from_delta`](headers.ktime.h.md#ktime_us_from_delta)
-
-*Called by:* [`wall_us_now`](#wall_us_now)
-
----
-
-<a id="arm64_psci"></a>
-
-### `arm64_psci`
-
-`function` | [arch/arm64/platform.c:266](../../arch/arm64/platform.c#L266)
-
-```c
-void arm64_psci(unsigned long function)
-```
-
-Docstring: Stop or restart the machine through PSCI.
+Docstring: System call, first touch of a page, or an error.
 
 **Parameters**
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `function` | `unsigned long` |  |  |
+| `f` | `port_frame_t *` |  |  |
+| `esr` | `unsigned long` |  |  |
+| `far` | `unsigned long` |  |  |
 
-> **Inherited:** Documentation from [`arm64_psci`](#arm64_psci) (arch/arm64/arm64.h:49).
-
-*Called by:* [`platform_poweroff`](#platform_poweroff), [`platform_reboot`](#platform_reboot)
-
----
-
-<a id="rtc_read_tod"></a>
-
-### `rtc_read_tod`
-
-`function` | [arch/arm64/platform.c:281](../../arch/arm64/platform.c#L281)
-
-```c
-int rtc_read_tod(int *hour, int *min, int *sec)
-```
-
-========== RTC time-of-day ==========
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `hour` | `int *` |  |  |
-| `min` | `int *` |  |  |
-| `sec` | `int *` |  |  |
-
-**Returns:** `int`
-
-> **Inherited:** Documentation from [`rtc_read_tod`](#rtc_read_tod) (headers/kernel.h:906).
+*Calls:* [`port_user_call`](arch.common.user.h.md#port_user_call), [`port_user_fault`](arch.common.user.h.md#port_user_fault), [`port_user_touch`](arch.common.user.h.md#port_user_touch)
 
 ---
 
-<a id="rtc_read_date"></a>
+<a id="port_timer_hz"></a>
 
-### `rtc_read_date`
+### `port_timer_hz`
 
-`function` | [arch/arm64/platform.c:290](../../arch/arm64/platform.c#L290)
-
-```c
-int rtc_read_date(int *year, int *mon, int *day)
-```
-
-Calendar date from the CMOS RTC (registers 0x07-0x09).
-
-Full year (CMOS carries two digits; 0..99 maps to 2000..2099). Fail-closed like the time reader: impossible month/day (including Feb 29 on a non-leap year) or a clock that never stops updating returns 0 and writes nothing.
-
-**Parameters**
-
-| Name | Type | Default | Description |
-|---|---|---|---|
-| `year` | `int *` |  |  |
-| `mon` | `int *` |  |  |
-| `day` | `int *` |  |  |
-
-**Returns:** `int`
-
-> **Inherited:** Documentation from [`rtc_read_date`](#rtc_read_date) (headers/rtc.h:11).
-
-*Calls:* [`rtc_civil_from_days`](headers.rtc.h.md#rtc_civil_from_days)
-
----
-
-<a id="wall_us_now"></a>
-
-### `wall_us_now`
-
-`function` | [arch/arm64/platform.c:297](../../arch/arm64/platform.c#L297)
+`function` | [arch/arm64/platform.c:201](../../arch/arm64/platform.c#L201)
 
 ```c
-unsigned long wall_us_now(void)
+unsigned long port_timer_hz(void)
 ```
+
+Docstring: Rate of arch_cycle_counter.
 
 **Returns:** `unsigned long`
 
-*Calls:* [`ktime_ms`](#ktime_ms), [`ktime_us`](#ktime_us)
+> **Inherited:** Documentation from [`port_timer_hz`](#port_timer_hz) (arch/common/port.h:18).
 
 ---
 
-<a id="platform_poweroff"></a>
+<a id="port_firmware_stop"></a>
 
-### `platform_poweroff`
+### `port_firmware_stop`
 
-`function` | [arch/arm64/platform.c:303](../../arch/arm64/platform.c#L303)
+`function` | [arch/arm64/platform.c:207](../../arch/arm64/platform.c#L207)
 
 ```c
-void platform_poweroff(void)
+void port_firmware_stop(int restart)
 ```
 
-*Calls:* [`arm64_psci`](#arm64_psci)
+Docstring: Ask the firmware to stop the machine or to restart it.
+
+**Parameters**
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `restart` | `int` |  |  |
+
+> **Inherited:** Documentation from [`port_firmware_stop`](#port_firmware_stop) (arch/common/port.h:22).
 
 ---
 
-<a id="platform_reboot"></a>
+<a id="port_rtc_seconds"></a>
 
-### `platform_reboot`
+### `port_rtc_seconds`
 
-`function` | [arch/arm64/platform.c:308](../../arch/arm64/platform.c#L308)
+`function` | [arch/arm64/platform.c:216](../../arch/arm64/platform.c#L216)
 
 ```c
-void platform_reboot(void)
+unsigned long port_rtc_seconds(void)
 ```
 
-*Calls:* [`arm64_psci`](#arm64_psci)
+Docstring: Seconds since 1970 from the PL031 clock, 0 without one.
+
+**Returns:** `unsigned long`
+
+*Calls:* [`hal_mmio_read32`](headers.arch.mmio.h.md#hal_mmio_read32), [`fdt_find_compatible`](headers.fdt.h.md#fdt_find_compatible)
 
 ---
 
 ## Macros
 
-<a id="gb"></a>
-
-### `GB`
-
-`macro` | [arch/arm64/platform.c:12](../../arch/arm64/platform.c#L12)
-
-```c
-#define GB
-```
-
----
-
-<a id="mb2"></a>
-
-### `MB2`
-
-`macro` | [arch/arm64/platform.c:13](../../arch/arm64/platform.c#L13)
-
-```c
-#define MB2
-```
-
----
-
-<a id="table_entries"></a>
-
-### `TABLE_ENTRIES`
-
-`macro` | [arch/arm64/platform.c:14](../../arch/arm64/platform.c#L14)
-
-```c
-#define TABLE_ENTRIES
-```
-
----
-
-<a id="map_gb"></a>
-
-### `MAP_GB`
-
-`macro` | [arch/arm64/platform.c:16](../../arch/arm64/platform.c#L16)
-
-```c
-#define MAP_GB
-```
-
-Docstring: Gigabytes the identity map covers (39-bit addresses).
-
----
-
-<a id="pte_block"></a>
-
-### `PTE_BLOCK`
-
-`macro` | [arch/arm64/platform.c:18](../../arch/arm64/platform.c#L18)
-
-```c
-#define PTE_BLOCK
-```
-
----
-
-<a id="pte_table"></a>
-
-### `PTE_TABLE`
-
-`macro` | [arch/arm64/platform.c:19](../../arch/arm64/platform.c#L19)
-
-```c
-#define PTE_TABLE
-```
-
----
-
-<a id="pte_attr"></a>
-
-### `PTE_ATTR`
-
-`macro` | [arch/arm64/platform.c:20](../../arch/arm64/platform.c#L20)
-
-```c
-#define PTE_ATTR(i)
-```
-
----
-
-<a id="pte_ro"></a>
-
-### `PTE_RO`
-
-`macro` | [arch/arm64/platform.c:21](../../arch/arm64/platform.c#L21)
-
-```c
-#define PTE_RO
-```
-
----
-
-<a id="pte_inner_shared"></a>
-
-### `PTE_INNER_SHARED`
-
-`macro` | [arch/arm64/platform.c:22](../../arch/arm64/platform.c#L22)
-
-```c
-#define PTE_INNER_SHARED
-```
-
----
-
-<a id="pte_accessed"></a>
-
-### `PTE_ACCESSED`
-
-`macro` | [arch/arm64/platform.c:23](../../arch/arm64/platform.c#L23)
-
-```c
-#define PTE_ACCESSED
-```
-
----
-
-<a id="pte_noexec"></a>
-
-### `PTE_NOEXEC`
-
-`macro` | [arch/arm64/platform.c:24](../../arch/arm64/platform.c#L24)
-
-```c
-#define PTE_NOEXEC
-```
-
----
-
-<a id="pte_normal"></a>
-
-### `PTE_NORMAL`
-
-`macro` | [arch/arm64/platform.c:25](../../arch/arm64/platform.c#L25)
-
-```c
-#define PTE_NORMAL
-```
-
----
-
-<a id="pte_device"></a>
-
-### `PTE_DEVICE`
-
-`macro` | [arch/arm64/platform.c:26](../../arch/arm64/platform.c#L26)
-
-```c
-#define PTE_DEVICE
-```
-
----
-
 <a id="uart_dr"></a>
 
 ### `UART_DR`
 
-`macro` | [arch/arm64/platform.c:28](../../arch/arm64/platform.c#L28)
+`macro` | [arch/arm64/platform.c:11](../../arch/arm64/platform.c#L11)
 
 ```c
 #define UART_DR
@@ -648,7 +328,7 @@ Docstring: Gigabytes the identity map covers (39-bit addresses).
 
 ### `UART_FR`
 
-`macro` | [arch/arm64/platform.c:29](../../arch/arm64/platform.c#L29)
+`macro` | [arch/arm64/platform.c:12](../../arch/arm64/platform.c#L12)
 
 ```c
 #define UART_FR
@@ -660,7 +340,7 @@ Docstring: Gigabytes the identity map covers (39-bit addresses).
 
 ### `UART_FR_RXFE`
 
-`macro` | [arch/arm64/platform.c:30](../../arch/arm64/platform.c#L30)
+`macro` | [arch/arm64/platform.c:13](../../arch/arm64/platform.c#L13)
 
 ```c
 #define UART_FR_RXFE
@@ -672,7 +352,7 @@ Docstring: Gigabytes the identity map covers (39-bit addresses).
 
 ### `UART_FR_TXFF`
 
-`macro` | [arch/arm64/platform.c:31](../../arch/arm64/platform.c#L31)
+`macro` | [arch/arm64/platform.c:14](../../arch/arm64/platform.c#L14)
 
 ```c
 #define UART_FR_TXFF
@@ -684,7 +364,7 @@ Docstring: Gigabytes the identity map covers (39-bit addresses).
 
 ### `UART_POLLS`
 
-`macro` | [arch/arm64/platform.c:33](../../arch/arm64/platform.c#L33)
+`macro` | [arch/arm64/platform.c:16](../../arch/arm64/platform.c#L16)
 
 ```c
 #define UART_POLLS
@@ -698,7 +378,7 @@ Docstring: Polls before a byte is dropped on a line that never drains.
 
 ### `GICD_CTLR`
 
-`macro` | [arch/arm64/platform.c:35](../../arch/arm64/platform.c#L35)
+`macro` | [arch/arm64/platform.c:18](../../arch/arm64/platform.c#L18)
 
 ```c
 #define GICD_CTLR
@@ -710,7 +390,7 @@ Docstring: Polls before a byte is dropped on a line that never drains.
 
 ### `GICD_ISENABLER`
 
-`macro` | [arch/arm64/platform.c:36](../../arch/arm64/platform.c#L36)
+`macro` | [arch/arm64/platform.c:19](../../arch/arm64/platform.c#L19)
 
 ```c
 #define GICD_ISENABLER
@@ -722,7 +402,7 @@ Docstring: Polls before a byte is dropped on a line that never drains.
 
 ### `GICD_IPRIORITYR`
 
-`macro` | [arch/arm64/platform.c:37](../../arch/arm64/platform.c#L37)
+`macro` | [arch/arm64/platform.c:20](../../arch/arm64/platform.c#L20)
 
 ```c
 #define GICD_IPRIORITYR
@@ -734,7 +414,7 @@ Docstring: Polls before a byte is dropped on a line that never drains.
 
 ### `GICC_CTLR`
 
-`macro` | [arch/arm64/platform.c:38](../../arch/arm64/platform.c#L38)
+`macro` | [arch/arm64/platform.c:21](../../arch/arm64/platform.c#L21)
 
 ```c
 #define GICC_CTLR
@@ -746,7 +426,7 @@ Docstring: Polls before a byte is dropped on a line that never drains.
 
 ### `GICC_PMR`
 
-`macro` | [arch/arm64/platform.c:39](../../arch/arm64/platform.c#L39)
+`macro` | [arch/arm64/platform.c:22](../../arch/arm64/platform.c#L22)
 
 ```c
 #define GICC_PMR
@@ -758,7 +438,7 @@ Docstring: Polls before a byte is dropped on a line that never drains.
 
 ### `GICC_IAR`
 
-`macro` | [arch/arm64/platform.c:40](../../arch/arm64/platform.c#L40)
+`macro` | [arch/arm64/platform.c:23](../../arch/arm64/platform.c#L23)
 
 ```c
 #define GICC_IAR
@@ -770,7 +450,7 @@ Docstring: Polls before a byte is dropped on a line that never drains.
 
 ### `GICC_EOIR`
 
-`macro` | [arch/arm64/platform.c:41](../../arch/arm64/platform.c#L41)
+`macro` | [arch/arm64/platform.c:24](../../arch/arm64/platform.c#L24)
 
 ```c
 #define GICC_EOIR
@@ -782,7 +462,7 @@ Docstring: Polls before a byte is dropped on a line that never drains.
 
 ### `GICD_V3_ENABLE_G1NS`
 
-`macro` | [arch/arm64/platform.c:42](../../arch/arm64/platform.c#L42)
+`macro` | [arch/arm64/platform.c:25](../../arch/arm64/platform.c#L25)
 
 ```c
 #define GICD_V3_ENABLE_G1NS
@@ -794,7 +474,7 @@ Docstring: Polls before a byte is dropped on a line that never drains.
 
 ### `GICR_WAKER`
 
-`macro` | [arch/arm64/platform.c:43](../../arch/arm64/platform.c#L43)
+`macro` | [arch/arm64/platform.c:26](../../arch/arm64/platform.c#L26)
 
 ```c
 #define GICR_WAKER
@@ -806,7 +486,7 @@ Docstring: Polls before a byte is dropped on a line that never drains.
 
 ### `GICR_WAKER_SLEEP`
 
-`macro` | [arch/arm64/platform.c:44](../../arch/arm64/platform.c#L44)
+`macro` | [arch/arm64/platform.c:27](../../arch/arm64/platform.c#L27)
 
 ```c
 #define GICR_WAKER_SLEEP
@@ -818,7 +498,7 @@ Docstring: Polls before a byte is dropped on a line that never drains.
 
 ### `GICR_WAKER_ASLEEP`
 
-`macro` | [arch/arm64/platform.c:45](../../arch/arm64/platform.c#L45)
+`macro` | [arch/arm64/platform.c:28](../../arch/arm64/platform.c#L28)
 
 ```c
 #define GICR_WAKER_ASLEEP
@@ -830,7 +510,7 @@ Docstring: Polls before a byte is dropped on a line that never drains.
 
 ### `GICR_SGI`
 
-`macro` | [arch/arm64/platform.c:47](../../arch/arm64/platform.c#L47)
+`macro` | [arch/arm64/platform.c:30](../../arch/arm64/platform.c#L30)
 
 ```c
 #define GICR_SGI
@@ -844,7 +524,7 @@ Docstring: Second 64 KB frame of a redistributor: private interrupts.
 
 ### `GICR_IGROUPR0`
 
-`macro` | [arch/arm64/platform.c:48](../../arch/arm64/platform.c#L48)
+`macro` | [arch/arm64/platform.c:31](../../arch/arm64/platform.c#L31)
 
 ```c
 #define GICR_IGROUPR0
@@ -856,7 +536,7 @@ Docstring: Second 64 KB frame of a redistributor: private interrupts.
 
 ### `GICR_ISENABLER0`
 
-`macro` | [arch/arm64/platform.c:49](../../arch/arm64/platform.c#L49)
+`macro` | [arch/arm64/platform.c:32](../../arch/arm64/platform.c#L32)
 
 ```c
 #define GICR_ISENABLER0
@@ -868,7 +548,7 @@ Docstring: Second 64 KB frame of a redistributor: private interrupts.
 
 ### `GICR_IPRIORITYR`
 
-`macro` | [arch/arm64/platform.c:50](../../arch/arm64/platform.c#L50)
+`macro` | [arch/arm64/platform.c:33](../../arch/arm64/platform.c#L33)
 
 ```c
 #define GICR_IPRIORITYR
@@ -880,7 +560,7 @@ Docstring: Second 64 KB frame of a redistributor: private interrupts.
 
 ### `GIC_WAKE_TMO_MS`
 
-`macro` | [arch/arm64/platform.c:51](../../arch/arm64/platform.c#L51)
+`macro` | [arch/arm64/platform.c:34](../../arch/arm64/platform.c#L34)
 
 ```c
 #define GIC_WAKE_TMO_MS
@@ -892,7 +572,7 @@ Docstring: Second 64 KB frame of a redistributor: private interrupts.
 
 ### `GIC_SPURIOUS`
 
-`macro` | [arch/arm64/platform.c:52](../../arch/arm64/platform.c#L52)
+`macro` | [arch/arm64/platform.c:35](../../arch/arm64/platform.c#L35)
 
 ```c
 #define GIC_SPURIOUS
@@ -904,7 +584,7 @@ Docstring: Second 64 KB frame of a redistributor: private interrupts.
 
 ### `GIC_PRIORITY`
 
-`macro` | [arch/arm64/platform.c:53](../../arch/arm64/platform.c#L53)
+`macro` | [arch/arm64/platform.c:36](../../arch/arm64/platform.c#L36)
 
 ```c
 #define GIC_PRIORITY
@@ -916,7 +596,7 @@ Docstring: Second 64 KB frame of a redistributor: private interrupts.
 
 ### `TIMER_INTID`
 
-`macro` | [arch/arm64/platform.c:56](../../arch/arm64/platform.c#L56)
+`macro` | [arch/arm64/platform.c:39](../../arch/arm64/platform.c#L39)
 
 ```c
 #define TIMER_INTID
@@ -926,23 +606,11 @@ Docstring: Private interrupt of the virtual timer, fixed by the Arm base system 
 
 ---
 
-<a id="tick_hz"></a>
-
-### `TICK_HZ`
-
-`macro` | [arch/arm64/platform.c:57](../../arch/arm64/platform.c#L57)
-
-```c
-#define TICK_HZ
-```
-
----
-
 <a id="ec_data_abort_el1"></a>
 
 ### `EC_DATA_ABORT_EL1`
 
-`macro` | [arch/arm64/platform.c:59](../../arch/arm64/platform.c#L59)
+`macro` | [arch/arm64/platform.c:41](../../arch/arm64/platform.c#L41)
 
 ```c
 #define EC_DATA_ABORT_EL1
@@ -952,16 +620,74 @@ Docstring: Exception class of a data abort taken in the kernel.
 
 ---
 
-## Variables
+<a id="ec_svc"></a>
 
-<a id="arm64_image_start"></a>
+### `EC_SVC`
 
-### `arm64_image_start`
-
-`variable` `extern` | [arch/arm64/platform.c:61](../../arch/arm64/platform.c#L61)
+`macro` | [arch/arm64/platform.c:42](../../arch/arm64/platform.c#L42)
 
 ```c
-extern char arm64_text_end[], arm64_image_start[];
+#define EC_SVC
+```
+
+---
+
+<a id="ec_insn_abort"></a>
+
+### `EC_INSN_ABORT`
+
+`macro` | [arch/arm64/platform.c:43](../../arch/arm64/platform.c#L43)
+
+```c
+#define EC_INSN_ABORT
+```
+
+---
+
+<a id="ec_data_abort"></a>
+
+### `EC_DATA_ABORT`
+
+`macro` | [arch/arm64/platform.c:44](../../arch/arm64/platform.c#L44)
+
+```c
+#define EC_DATA_ABORT
+```
+
+---
+
+<a id="esr_wnr"></a>
+
+### `ESR_WNR`
+
+`macro` | [arch/arm64/platform.c:45](../../arch/arm64/platform.c#L45)
+
+```c
+#define ESR_WNR
+```
+
+---
+
+<a id="psci_system_off"></a>
+
+### `PSCI_SYSTEM_OFF`
+
+`macro` | [arch/arm64/platform.c:47](../../arch/arm64/platform.c#L47)
+
+```c
+#define PSCI_SYSTEM_OFF
+```
+
+---
+
+<a id="psci_system_reset"></a>
+
+### `PSCI_SYSTEM_RESET`
+
+`macro` | [arch/arm64/platform.c:48](../../arch/arm64/platform.c#L48)
+
+```c
+#define PSCI_SYSTEM_RESET
 ```
 
 ---

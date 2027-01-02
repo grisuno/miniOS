@@ -1,8 +1,395 @@
-# API (page 6 of 25)
+# API (page 6 of 27)
 Previous: [API_p5.md](API_p5.md)
 
+## headers/kernel.h
+Depends on: `headers/arch/platform.h`, `headers/arch/port_io.h`, `headers/ldso.h`, `headers/pipe.h`, `headers/spinlock.h`, `headers/vma.h`, `progs/minios_abi.h`
+Imported by: `headers/editor.h`, `headers/exec_image.h`, `headers/procfs.h`, `headers/shell.h`, `headers/spawn.h`, `headers/tls_port.h`
+- `vga_clear` (function) `headers/kernel.h:29` `void vga_clear(void);`
+- `vga_putc` (function) `headers/kernel.h:30` `void vga_putc(char c);`
+- `vga_puts` (function) `headers/kernel.h:31` `void vga_puts(const char *s);`
+- `vga_scroll` (function) `headers/kernel.h:32` `void vga_scroll(void);`
+- `vga_set_cursor` (function) `headers/kernel.h:33` `void vga_set_cursor(int x, int y);`
+- `vga_newline` (function) `headers/kernel.h:34` `void vga_newline(void);`
+- `vga_cursor_enable` (function) `headers/kernel.h:35` `void vga_cursor_enable(int on);`
+- `console_flush` (function) `headers/kernel.h:52` `void console_flush(int now);` -- Docstring: One whole message on the console. console_lock keeps single bytes intact; a turn keeps a kprintf or a...
+- `console_turn_begin` (function) `headers/kernel.h:53` `void console_turn_begin(console_turn_t *turn);`
+- `console_turn_end` (function) `headers/kernel.h:54` `void console_turn_end(const console_turn_t *turn);`
+- `vga_get_x` (function) `headers/kernel.h:57` `int vga_get_x(void);` -- bytes intact; a turn keeps a kprintf or a program's write together when several CPUs or a program and the kernel...
+- `vga_get_y` (function) `headers/kernel.h:58` `int vga_get_y(void);`
+- `vga_set_xy` (function) `headers/kernel.h:59` `void vga_set_xy(int x, int y);`
+- `vga_get_color` (function) `headers/kernel.h:60` `char vga_get_color(void);`
+- `minfo_sleep_init` (function) `headers/kernel.h:65` `void minfo_sleep_init(int tick_ok);` -- MINFO sleep support (kernel/syscalls.c): timed park for ring-3 monitors. sched_init passes the tick-registration...
+- `minfo_tick_wake` (function) `headers/kernel.h:66` `void minfo_tick_wake(void *ctx);`
+- `sb_init` (function) `headers/kernel.h:69` `void sb_init(void);` -- MINFO sleep support (kernel/syscalls.c): timed park for ring-3 monitors. sched_init passes the tick-registration...
+- `sb_capture_row0` (function) `headers/kernel.h:70` `void sb_capture_row0(void);`
+- `sb_reset` (function) `headers/kernel.h:71` `void sb_reset(void);`
+- `sb_get_count` (function) `headers/kernel.h:72` `int sb_get_count(void);`
+- `sb_get_head` (function) `headers/kernel.h:73` `int sb_get_head(void);`
+- `sb_get_char` (function) `headers/kernel.h:74` `char sb_get_char(int row, int col);`
+- `serial_init` (function) `headers/kernel.h:77` `void serial_init(void);` -- monitors. sched_init passes the tick-registration result; without a * registered waker sel 6 fails closed instead of...
+- `serial_putc` (function) `headers/kernel.h:78` `void serial_putc(char c);`
+- `serial_puts` (function) `headers/kernel.h:79` `void serial_puts(const char *s);`
+- `sc_record_dump` (function) `headers/kernel.h:80` `void sc_record_dump(int pid);`
+- `serial_e_count` (function) `headers/kernel.h:81` `unsigned long serial_e_count(void);`
+- `serial_available` (function) `headers/kernel.h:83` `int serial_available(void);` -- void sb_init(void); void sb_capture_row0(void); void sb_reset(void); int  sb_get_count(void); int...
+- `serial_irq_enable` (function) `headers/kernel.h:84` `void serial_irq_enable(void);`
+- `serial_getc` (function) `headers/kernel.h:85` `int serial_getc(void);`
+- `kbd_read` (function) `headers/kernel.h:123` `int kbd_read(void);`
+- `kbd_available` (function) `headers/kernel.h:124` `int kbd_available(void);`
+- `kbd_reset_for_shell` (function) `headers/kernel.h:125` `void kbd_reset_for_shell(void);`
+- `kmalloc` (function) `headers/kernel.h:163` `void *kmalloc(unsigned long size);`
+- `kheap_guard_scan` (function) `headers/kernel.h:165` `void kheap_guard_scan(long call);` -- ifdef KHEAP_GUARD
+- `kfree` (function) `headers/kernel.h:170` `void kfree(void *ptr);`
+- `kcalloc` (function) `headers/kernel.h:171` `void *kcalloc(unsigned long nmemb, unsigned long size);`
+- `krealloc` (function) `headers/kernel.h:172` `void *krealloc(void *ptr, unsigned long size);`
+- `kallocator_init` (function) `headers/kernel.h:173` `void kallocator_init(void);`
+- `kmalloc_aligned` (function) `headers/kernel.h:174` `void *kmalloc_aligned(unsigned long size, unsigned long align);`
+- `kmalloc_page` (function) `headers/kernel.h:176` `void *kmalloc_page(void);` -- define KMALLOC_PAGE 0x1000UL
+- `kfree_aligned` (function) `headers/kernel.h:177` `void kfree_aligned(void *ptr);`
+- `dlmalloc_init` (function) `headers/kernel.h:181` `void dlmalloc_init(unsigned long size);` -- dlmalloc backend (third_party/dlmalloc): an mspace rooted over the fixed * kernel heap.
+- `dlmalloc_malloc` (function) `headers/kernel.h:185` `void *dlmalloc_malloc(unsigned long size);`
+- `dlmalloc_memalign` (function) `headers/kernel.h:186` `void *dlmalloc_memalign(unsigned long align, unsigned long size);`
+- `dlmalloc_free` (function) `headers/kernel.h:187` `void dlmalloc_free(void *ptr);`
+- `dlmalloc_calloc` (function) `headers/kernel.h:188` `void *dlmalloc_calloc(unsigned long nmemb, unsigned long size);`
+- `dlmalloc_realloc` (function) `headers/kernel.h:189` `void *dlmalloc_realloc(void *ptr, unsigned long size);`
+- `dlmalloc_usage` (function) `headers/kernel.h:191` `void dlmalloc_usage(unsigned long *used, unsigned long *free_b, unsigned long *arena);` -- Bytes of kernel heap actually in use as the dlmalloc space: HEAP_SIZE * clamped to the RAM installed above...
+- `ramdisk_init` (function) `headers/kernel.h:242` `void ramdisk_init(void);`
+- `ramdisk_open` (function) `headers/kernel.h:243` `RDFile *ramdisk_open(const char *name);`
+- `ramdisk_read` (function) `headers/kernel.h:244` `int ramdisk_read(RDFile *f, void *buf, unsigned offset, unsigned len);`
+- `ramdisk_write` (function) `headers/kernel.h:245` `int ramdisk_write(RDFile *f, const void *buf, unsigned offset, unsigned len);`
+- `ramdisk_create` (function) `headers/kernel.h:246` `RDFile *ramdisk_create(const char *name, unsigned size);`
+- `ramdisk_resize` (function) `headers/kernel.h:247` `int ramdisk_resize(RDFile *f, unsigned newsize);`
+- `ramdisk_delete` (function) `headers/kernel.h:248` `int ramdisk_delete(RDFile *f);`
+- `RAMDISK_FNAME_LEN` (function) `headers/kernel.h:250` `* RAMDISK_FNAME_LEN (fs_resolve guarantees it);`
+- `ramdisk_rename` (function) `headers/kernel.h:252` `int ramdisk_rename(const char *oldname, const char *newname);` -- Docstring: In-place rename of one ramdisk entry.
+- `ramdisk_list` (function) `headers/kernel.h:253` `int ramdisk_list(RDFile **out, int max);`
+- `ramdisk_setup_from` (function) `headers/kernel.h:254` `void ramdisk_setup_from(void *data, unsigned size);`
+- `ramdisk_count` (function) `headers/kernel.h:255` `int ramdisk_count(void);`
+- `ramdisk_file_name` (function) `headers/kernel.h:256` `const char *ramdisk_file_name(int idx);`
+- `ramdisk_usage` (function) `headers/kernel.h:258` `void ramdisk_usage(unsigned *used, unsigned *cap, unsigned *max);` -- Docstring: In-place rename of one ramdisk entry.
+- `fs_resolve` (function) `headers/kernel.h:266` `int fs_resolve(const char *path, char *out, unsigned cap);` -- Path resolution choke point shared by the shell builtins and the zip builtins. fs_resolve resolves a path against...
+- `fs_dir_exists` (function) `headers/kernel.h:267` `int fs_dir_exists(const char *dir);`
+- `fs_is_dir` (function) `headers/kernel.h:268` `int fs_is_dir(const char *resolved);`
+- `vfs_register` (function) `headers/kernel.h:373` `int vfs_register(const char *prefix, const vfs_ops_t *ops, const char *driver);`
+- `vfs_unregister` (function) `headers/kernel.h:374` `int vfs_unregister(const char *prefix);`
+- `vfs_list` (function) `headers/kernel.h:378` `int vfs_list(char prefixes[][VFS_PREFIX_LEN], char drivers[][VFS_DRIVER_LEN], int refs[], int cap);` -- define VFS_MAX_MOUNTS 8 define VFS_PREFIX_LEN 32 define VFS_DRIVER_LEN 16
+- `vfs_mount_driver` (function) `headers/kernel.h:380` `int vfs_mount_driver(const char *prefix, const char *driver);`
+- `vfs_open` (function) `headers/kernel.h:381` `int vfs_open(const char *path, int mode, vfs_file_t *f);`
+- `vfs_read` (function) `headers/kernel.h:382` `int vfs_read(vfs_file_t *f, void *buf, unsigned long len);`
+- `vfs_write` (function) `headers/kernel.h:383` `int vfs_write(vfs_file_t *f, const void *buf, unsigned long len);`
+- `vfs_close` (function) `headers/kernel.h:384` `int vfs_close(vfs_file_t *f);`
+- `vfs_fstat` (function) `headers/kernel.h:385` `int vfs_fstat(vfs_file_t *f, unsigned long *size_out);`
+- `vfs_owner` (function) `headers/kernel.h:386` `int vfs_owner(vfs_file_t *f, unsigned *uid, unsigned *gid);`
+- `vfs_readdir` (function) `headers/kernel.h:387` `int vfs_readdir(const char *path, vfs_dirent_t *ents, int cap);`
+- `vfs_init` (function) `headers/kernel.h:388` `void vfs_init(void);`
+- `vfs_register_builtins` (function) `headers/kernel.h:389` `void vfs_register_builtins(void);`
+- `minifs_mkdir_p` (function) `headers/kernel.h:390` `int minifs_mkdir_p(const char *resolved);`
+- `kfopen` (function) `headers/kernel.h:465` `KFILE *kfopen(const char *path, const char *mode);`
+- `kfopen_dir` (function) `headers/kernel.h:469` `KFILE *kfopen_dir(const char *resolved);` -- Directory handle for getdents64: kfopen refuses directories (EISDIR), so open(2) on a directory takes this path...
+- `kfile_getdents64` (function) `headers/kernel.h:473` `long kfile_getdents64(KFILE *f, char *out, unsigned long cap);` -- Docstring: Fill out with Linux linux_dirent64 records from a directory handle, resuming where the last call stopped.
+- `kfile_load_persistent` (function) `headers/kernel.h:474` `int kfile_load_persistent(const char *path, char *buf, unsigned cap);`
+- `kfile_save_persistent` (function) `headers/kernel.h:475` `int kfile_save_persistent(const char *path, const char *tmp, const char *buf, unsigned len);`
+- `kfclose` (function) `headers/kernel.h:476` `int kfclose(KFILE *f);`
+- `today` (function) `headers/kernel.h:481` `* cell is correct today (single shared ET_REL window, no miniGCC * threads);`
+- `fs_rename` (function) `headers/kernel.h:510` `int fs_rename(const char *oldr, const char *newr);` -- Rename one file within its filesystem; see fs/kfile.c for the contract: * 0 ok, -2 missing src, -21 directory, -17...
+- `kfgetc` (function) `headers/kernel.h:511` `int kfgetc(KFILE *f);`
+- `kfgets` (function) `headers/kernel.h:512` `char *kfgets(char *buf, int size, KFILE *f);`
+- `kfungetc` (function) `headers/kernel.h:513` `int kfungetc(int c, KFILE *f);`
+- `kfread` (function) `headers/kernel.h:514` `unsigned long kfread(void *ptr, unsigned long size, unsigned long nmemb, KFILE *f);`
+- `kfwrite` (function) `headers/kernel.h:515` `unsigned long kfwrite(const void *ptr, unsigned long size, unsigned long nmemb, KFILE *f);`
+- `kfseek` (function) `headers/kernel.h:516` `int kfseek(KFILE *f, long offset, int whence);`
+- `kftell` (function) `headers/kernel.h:517` `long kftell(KFILE *f);`
+- `kfputs` (function) `headers/kernel.h:518` `int kfputs(const char *s, KFILE *f);`
+- `kfputc` (function) `headers/kernel.h:519` `int kfputc(int c, KFILE *f);`
+- `kfflush` (function) `headers/kernel.h:520` `int kfflush(KFILE *f);`
+- `krewind` (function) `headers/kernel.h:521` `void krewind(KFILE *f);`
+- `kfile_stdin` (function) `headers/kernel.h:526` `KFILE *kfile_stdin(void);`
+- `kfile_stdout` (function) `headers/kernel.h:527` `KFILE *kfile_stdout(void);`
+- `kfile_stderr` (function) `headers/kernel.h:528` `KFILE *kfile_stderr(void);`
+- `kstrlen` (function) `headers/kernel.h:531` `unsigned long kstrlen(const char *s);` -- long   kftell(KFILE *f); int    kfputs(const char *s, KFILE *f); int    kfputc(int c, KFILE *f); int...
+- `kstrcpy` (function) `headers/kernel.h:532` `char *kstrcpy(char *dst, const char *src);`
+- `kstrncpy` (function) `headers/kernel.h:533` `char *kstrncpy(char *dst, const char *src, unsigned long n);`
+- `kstrncat` (function) `headers/kernel.h:534` `char *kstrncat(char *dst, const char *src, unsigned long n);`
+- `kstrcmp` (function) `headers/kernel.h:535` `int kstrcmp(const char *a, const char *b);`
+- `kstrncmp` (function) `headers/kernel.h:536` `int kstrncmp(const char *a, const char *b, unsigned long n);`
+- `kstrchr` (function) `headers/kernel.h:537` `char *kstrchr(const char *s, int c);`
+- `kstrstr` (function) `headers/kernel.h:538` `char *kstrstr(const char *hay, const char *ndl);`
+- `kmemcpy` (function) `headers/kernel.h:539` `void *kmemcpy(void *dst, const void *src, unsigned long n);`
+- `kmemset` (function) `headers/kernel.h:540` `void *kmemset(void *dst, int c, unsigned long n);`
+- `kmemcmp` (function) `headers/kernel.h:541` `int kmemcmp(const void *a, const void *b, unsigned long n);`
+- `kmemmove` (function) `headers/kernel.h:542` `void *kmemmove(void *dst, const void *src, unsigned long n);`
+- `katol` (function) `headers/kernel.h:543` `long katol(const char *s);`
+- `kprintf` (function) `headers/kernel.h:546` `int kprintf(const char *fmt, ...);` -- char *kstrcpy(char *dst, const char *src); char *kstrncpy(char *dst, const char *src, unsigned long n); char...
+- `kfprintf` (function) `headers/kernel.h:547` `int kfprintf(KFILE *f, const char *fmt, ...);`
+- `ksprintf` (function) `headers/kernel.h:548` `int ksprintf(char *buf, const char *fmt, ...);`
+- `ksnprintf` (function) `headers/kernel.h:549` `int ksnprintf(char *buf, unsigned long size, const char *fmt, ...);`
+- `klog` (function) `headers/kernel.h:564` `void klog(log_level_t level, log_subsystem_t subsys, const char *fmt, ...);`
+- `klog_hexdump` (function) `headers/kernel.h:566` `void klog_hexdump(log_level_t level, log_subsystem_t subsys, const void *data, unsigned long len, const char *label);`
+- `klog_set_level` (function) `headers/kernel.h:568` `void klog_set_level(log_level_t level);`
+- `klog_set_subsys_level` (function) `headers/kernel.h:569` `void klog_set_subsys_level(log_subsystem_t subsys, log_level_t level);`
+- `klog_disable` (function) `headers/kernel.h:570` `void klog_disable(void);`
+- `klog_enable` (function) `headers/kernel.h:571` `void klog_enable(void);`
+- `shell_init` (function) `headers/kernel.h:574` `void shell_init(void);` -- LOG_SUBSYS_SHELL, LOG_SUBSYS_BOOT, LOG_SUBSYS_GENERAL, LOG_SUBSYS_COUNT } log_subsystem_t; void klog(log_level_t...
+- `shell_run` (function) `headers/kernel.h:575` `void shell_run(void);`
+- `console_getc` (function) `headers/kernel.h:576` `int console_getc(void);`
+- `console_tty_read` (function) `headers/kernel.h:577` `long console_tty_read(char *buf, unsigned cnt);`
+- `console_peek` (function) `headers/kernel.h:578` `int console_peek(void);`
+- `console_input_pending` (function) `headers/kernel.h:579` `int console_input_pending(void);`
+- `redirect_suspend` (function) `headers/kernel.h:580` `int redirect_suspend(void);`
+- `redirect_resume` (function) `headers/kernel.h:581` `void redirect_resume(int was);`
+- `redirect_begin` (function) `headers/kernel.h:582` `int redirect_begin(void);`
+- `redirect_commit` (function) `headers/kernel.h:583` `int redirect_commit(const char *path, int append_mode);`
+- `redirect_take` (function) `headers/kernel.h:584` `char *redirect_take(unsigned long *len_out);`
+- `redirect_pending` (function) `headers/kernel.h:585` `unsigned long redirect_pending(void);`
+- `redirect_take_into` (function) `headers/kernel.h:586` `unsigned long redirect_take_into(char *dst, unsigned long cap, unsigned long *len_out);`
+- `redirect_discard` (function) `headers/kernel.h:588` `void redirect_discard(void);`
+- `redirect_active` (function) `headers/kernel.h:589` `int redirect_active(void);`
+- `console_stdin_push` (function) `headers/kernel.h:590` `int console_stdin_push(const char *data, unsigned long len);`
+- `console_stdin_clear` (function) `headers/kernel.h:591` `void console_stdin_clear(void);`
+- `console_stdin_active` (function) `headers/kernel.h:592` `int console_stdin_active(void);`
+- `panic_screen` (function) `headers/kernel.h:595` `void panic_screen(unsigned long vector, unsigned long err, unsigned long rip, unsigned long rsp, unsigned long rbp...` -- void redirect_resume(int was); int  redirect_begin(void); int  redirect_commit(const char *path, int append_mode)...
+- `clip_set` (function) `headers/kernel.h:599` `int clip_set(const char *data, unsigned long len);` -- unsigned long redirect_pending(void); unsigned long redirect_take_into(char *dst, unsigned long cap, unsigned long...
+- `clip_get` (function) `headers/kernel.h:600` `int clip_get(char *out, unsigned long cap);`
+- `clip_clear` (function) `headers/kernel.h:601` `void clip_clear(void);`
+- `clip_len_get` (function) `headers/kernel.h:602` `int clip_len_get(void);`
+- `shell_take_redirect` (function) `headers/kernel.h:603` `int shell_take_redirect(int *argc, char **argv, char **path, int *append_mode);`
+- `shell_run_any` (function) `headers/kernel.h:604` `int shell_run_any(const char *name, int argc, char **argv);`
+- `shell_read_elf_bytes` (function) `headers/kernel.h:605` `int shell_read_elf_bytes(const char *name, unsigned char **out, unsigned *out_size);`
+- `shell_exec_builtin` (function) `headers/kernel.h:606` `void shell_exec_builtin(int argc, char **argv);`
+- `shell_report_exit` (function) `headers/kernel.h:607` `void shell_report_exit(int code);`
+- `shell_report_crash` (function) `headers/kernel.h:608` `void shell_report_crash(const char *name);`
+- `shell_report` (function) `headers/kernel.h:609` `void shell_report(const char *what, const char *detail);`
+- `kprog_slot` (function) `headers/kernel.h:634` `KProg *kprog_slot(const char *name);`
+- `kprog_lookup` (function) `headers/kernel.h:635` `KProg *kprog_lookup(const char *name);`
+- `ksym_resolve` (function) `headers/kernel.h:636` `void *ksym_resolve(const char *name);`
+- `k_spawn` (function) `headers/kernel.h:637` `int k_spawn(const char *name, int argc, char **argv);`
+- `k_register_program` (function) `headers/kernel.h:638` `void k_register_program(const char *name, prog_entry_t entry);`
+- `k_register_process` (function) `headers/kernel.h:639` `void k_register_process(const char *name, void *proc_entry);`
+- `k_register_symbol` (function) `headers/kernel.h:640` `void k_register_symbol(const char *name, void *addr);`
+- `register_libc_symbols` (function) `headers/kernel.h:644` `void register_libc_symbols(void);` -- Libc name table for ET_REL programs (kernel/console.c).
+- `k_exec_user` (function) `headers/kernel.h:647` `int k_exec_user(void *entry, int argc, char **argv);` -- Libc name table for ET_REL programs (kernel/console.c).
+- `k_run_rel` (function) `headers/kernel.h:648` `int k_run_rel(prog_entry_t entry, int argc, char **argv);`
+- `kexit` (function) `headers/kernel.h:649` `void kexit(int code);`
+- `k_run_on_stack` (function) `headers/kernel.h:652` `int k_run_on_stack(void *stack_top, prog_entry_t entry, int argc, char **argv);` -- ET_REL stack switch (arch/x86/ctx_sw.S): runs entry(argc, argv) on * the 64 KB stack ending at stack_top.
+- `ksetjmp` (function) `headers/kernel.h:657` `int ksetjmp(void *buf) __attribute__((returns_twice));`
+- `klongjmp` (function) `headers/kernel.h:658` `void klongjmp(void *buf, int val) __attribute__((noreturn));`
+- `setup_user_stack` (function) `headers/kernel.h:661` `unsigned long *setup_user_stack(char *sbase, unsigned long ssize, int argc, char **argv);`
+- `vga_mode_set` (function) `headers/kernel.h:663` `void vga_mode_set(int on);`
+- `vga_mode_is_active` (function) `headers/kernel.h:664` `int vga_mode_is_active(void);`
+- `vga_gfx_ran_set` (function) `headers/kernel.h:665` `void vga_gfx_ran_set(int on);`
+- `desktop_launch` (function) `headers/kernel.h:668` `void desktop_launch(const char *cmd);`
+- `shell_queue_launch` (function) `headers/kernel.h:669` `void shell_queue_launch(const char *cmd);`
+- `vga_fb_focus_next` (function) `headers/kernel.h:672` `void vga_fb_focus_next(void);` -- void klongjmp(void *buf, int val) __attribute__((noreturn)); extern kjmpbuf exec_return; extern int...
+- `vga_fb_focus_id` (function) `headers/kernel.h:673` `int vga_fb_focus_id(int id);`
+- `vga_fb_focus_get` (function) `headers/kernel.h:674` `int vga_fb_focus_get(void);`
+- `vga_fb_nterms_get` (function) `headers/kernel.h:675` `int vga_fb_nterms_get(void);`
+- `vga_fb_term_split` (function) `headers/kernel.h:676` `int vga_fb_term_split(void);`
+- `vga_fb_term_close_focused` (function) `headers/kernel.h:677` `int vga_fb_term_close_focused(void);`
+- `vga_fb_tile_all` (function) `headers/kernel.h:678` `void vga_fb_tile_all(void);`
+- `vga_fb_list_windows` (function) `headers/kernel.h:679` `void vga_fb_list_windows(void);`
+- `vga_fb_park_line` (function) `headers/kernel.h:680` `void vga_fb_park_line(const char *b, int p);`
+- `vga_fb_unpark_line` (function) `headers/kernel.h:681` `int vga_fb_unpark_line(char *b, int *p);`
+- `vga_fb_set_gfx_program` (function) `headers/kernel.h:682` `void vga_fb_set_gfx_program(const char *name);`
+- `vga_fb_act_empty` (function) `headers/kernel.h:683` `int vga_fb_act_empty(void);`
+- `vga_fb_prompt_live` (function) `headers/kernel.h:684` `int vga_fb_prompt_live(void);`
+- `vga_fb_note_prompt` (function) `headers/kernel.h:685` `void vga_fb_note_prompt(void);`
+- `vga_fb_clear_prompt` (function) `headers/kernel.h:686` `void vga_fb_clear_prompt(void);`
+- `vga_fb_prompted` (function) `headers/kernel.h:687` `int vga_fb_prompted(void);`
+- `shell_readline_active` (function) `headers/kernel.h:691` `int shell_readline_active(void);` -- Shell side of window focus: park/restore the half-typed input line so it * travels with its window.
+- `shell_focus_park` (function) `headers/kernel.h:692` `void shell_focus_park(void);`
+- `shell_focus_restore` (function) `headers/kernel.h:693` `void shell_focus_restore(void);`
+- `user_range_ok` (function) `headers/kernel.h:698` `int user_range_ok(unsigned long p, unsigned long len);` -- Shell side of window focus: park/restore the half-typed input line so it * travels with its window.
+- `user_str_ok` (function) `headers/kernel.h:699` `int user_str_ok(unsigned long p, unsigned long maxlen);`
+- `mm_setup_protections` (function) `headers/kernel.h:702` `void mm_setup_protections(void);` -- Shell side of window focus: park/restore the half-typed input line so it * travels with its window.
+- `pt_page_alloc` (function) `headers/kernel.h:703` `void *pt_page_alloc(void);`
+- `pt_page_free` (function) `headers/kernel.h:704` `void pt_page_free(void *ptr);`
+- `mm_user_pte_update` (function) `headers/kernel.h:705` `void mm_user_pte_update(unsigned long vaddr, int exec, unsigned long cr3);`
+- `mm_user_set_exec` (function) `headers/kernel.h:706` `void mm_user_set_exec(unsigned long start, unsigned long end, unsigned long cr3);`
+- `swap_out` (function) `headers/kernel.h:709` `int swap_out(unsigned long window_sz);` -- extern volatile int shell_fg_active; /*
+- `swap_in` (function) `headers/kernel.h:710` `int swap_in(void);`
+- `elf_load` (function) `headers/kernel.h:756` `void *elf_load(void *data, unsigned size, void **base_out);`
+- `load_exec_elf` (function) `headers/kernel.h:757` `void *load_exec_elf(void *data, unsigned size);` -- Heap/mmap ceiling: the shared-library region starts here with the graphics tail above it, so brk growth and the mmap...
+- `elf_wants_process` (function) `headers/kernel.h:758` `int elf_wants_process(const void *data, unsigned size);` -- Heap/mmap ceiling: the shared-library region starts here with the graphics tail above it, so brk growth and the mmap...
+- `exec_initial_brk` (function) `headers/kernel.h:759` `unsigned long exec_initial_brk(unsigned long end);` -- Heap/mmap ceiling: the shared-library region starts here with the graphics tail above it, so brk growth and the mmap...
+- `elf_static_end` (function) `headers/kernel.h:760` `unsigned long elf_static_end(const void *data);`
+- `load_exec_elf_into` (function) `headers/kernel.h:761` `void *load_exec_elf_into(void *data, unsigned size, unsigned long cr3, unsigned long *brk_out, unsigned long *base_out);`
+- `ldso_bind_into` (function) `headers/kernel.h:770` `int ldso_bind_into(void *data, unsigned size, unsigned long base, unsigned long cr3, vma_ctx_t *vma);` -- Minimal dynamic linker (T8 ld.so, kernel/loader.c). bind_into maps the DT_NEEDED libraries of an already-copied...
+- `ldso_pseudo_stat` (function) `headers/kernel.h:772` `int ldso_pseudo_stat(int ino, unsigned long *size_out);`
+- `ldso_pseudo_read` (function) `headers/kernel.h:773` `int ldso_pseudo_read(int ino, void *dst, unsigned long off, unsigned len);`
+- `pt_clone_user_empty` (function) `headers/kernel.h:774` `unsigned long pt_clone_user_empty(void);`
+- `mm_user_ensure_page` (function) `headers/kernel.h:775` `int mm_user_ensure_page(unsigned long cr3, unsigned long va);`
+- `mm_user_map_page` (function) `headers/kernel.h:776` `int mm_user_map_page(unsigned long cr3, unsigned long va, unsigned long phys, int write, int exec);`
+- `mm_file_fault` (function) `headers/kernel.h:778` `int mm_file_fault(unsigned long cr3, unsigned long va);`
+- `mm_file_break` (function) `headers/kernel.h:779` `int mm_file_break(unsigned long cr3, unsigned long va);`
+- `mm_file_page_phys` (function) `headers/kernel.h:780` `unsigned long mm_file_page_phys(unsigned long cr3, unsigned long va);`
+- `mm_file_range_release` (function) `headers/kernel.h:781` `void mm_file_range_release(unsigned long cr3, unsigned long base, unsigned long len, int ino, unsigned long off, int...`
+- `mm_demand_pte` (function) `headers/kernel.h:797` `unsigned long mm_demand_pte(unsigned long prot);` -- Anonymous demand paging (docs/spec/kernel.md): a reserved page is a non-present PTE carrying PTE_DEMAND and the...
+- `mm_anon_reserve` (function) `headers/kernel.h:798` `int mm_anon_reserve(unsigned long cr3, unsigned long base, unsigned long len, unsigned long prot);`
+- `mm_anon_fault` (function) `headers/kernel.h:800` `int mm_anon_fault(unsigned long cr3, unsigned long va, int write);`
+- `pt_page_owned` (function) `headers/kernel.h:801` `int pt_page_owned(unsigned long phys);`
+- `mm_anon_release` (function) `headers/kernel.h:802` `void mm_anon_release(unsigned long cr3, unsigned long base, unsigned long len);`
+- `cow_drop_ref` (function) `headers/kernel.h:803` `int cow_drop_ref(unsigned long phys);`
+- `refused` (function) `headers/kernel.h:809` `* refused (see kernel/mm/paging.c for the fail-closed list). */ unsigned long kmm_map_device(unsigned long phys...`
+- `kmm_make_uncached` (function) `headers/kernel.h:811` `int kmm_make_uncached(unsigned long phys, unsigned long len);`
+- `mm_copy_user_page` (function) `headers/kernel.h:812` `int mm_copy_user_page(unsigned long dst_cr3, unsigned long src_cr3, unsigned long va);`
+- `fault` (function) `headers/kernel.h:816` `* fixes one write fault (0 = resume), cow_release_window drops a * dying window's shares ahead of pt_free_user. */...`
+- `cow_resolve` (function) `headers/kernel.h:819` `int cow_resolve(unsigned long cr3, unsigned long va);`
+- `user_page_present` (function) `headers/kernel.h:820` `int user_page_present(unsigned long cr3, unsigned long va);`
+- `cow_release_window` (function) `headers/kernel.h:821` `void cow_release_window(unsigned long cr3);`
+- `cow_shared` (function) `headers/kernel.h:822` `int cow_shared(void);`
+- `cow_page_shared` (function) `headers/kernel.h:823` `int cow_page_shared(unsigned long phys);`
+- `syscall_init` (function) `headers/kernel.h:826` `void syscall_init(void);` -- Copy-on-write fork (kernel/mm/cow.c): share on fork, privatize on first write. cow_fork_window builds the child...
+- `ksyscall` (function) `headers/kernel.h:830` `long ksyscall(long n, long a1, long a2, long a3, long a4, long a5, long a6);`
+- `syscall_trace_enabled` (function) `headers/kernel.h:831` `long syscall_trace_enabled(void);`
+- `syscall_trace_set` (function) `headers/kernel.h:832` `void syscall_trace_set(int on);`
+- `syscall_trace_verbose_enabled` (function) `headers/kernel.h:833` `long syscall_trace_verbose_enabled(void);`
+- `syscall_trace_verbose_set` (function) `headers/kernel.h:834` `void syscall_trace_verbose_set(int on);`
+- `syscall_trace_shown` (function) `headers/kernel.h:835` `unsigned long syscall_trace_shown(void);`
+- `syscall_name` (function) `headers/kernel.h:836` `const char *syscall_name(long n);`
+- `kfd_get` (function) `headers/kernel.h:857` `KFILE *kfd_get(int fd);`
+- `kfd_put` (function) `headers/kernel.h:858` `void kfd_put(KFILE *f);`
+- `kfd_same_file` (function) `headers/kernel.h:860` `int kfd_same_file(int fd, KFILE *f);` -- Leaf lock for every view's membership plus KFILE refcounts (never nested, never held across yields); heavy IO may...
+- `kfd_claim_file` (function) `headers/kernel.h:861` `long kfd_claim_file(KFILE *f, int cloexec);`
+- `epoll_poll_revents` (function) `headers/kernel.h:862` `int epoll_poll_revents(KFILE *f);`
+- `epoll_release` (function) `headers/kernel.h:863` `void epoll_release(struct epoll_state *st);`
+- `sys_linux_ppoll` (function) `headers/kernel.h:864` `long sys_linux_ppoll(long a1, long a2, long a3, long a4, long a5, long a6);`
+- `sys_linux_epoll_create1` (function) `headers/kernel.h:865` `long sys_linux_epoll_create1(long a1, long a2, long a3, long a4, long a5, long a6);`
+- `sys_linux_epoll_ctl` (function) `headers/kernel.h:866` `long sys_linux_epoll_ctl(long a1, long a2, long a3, long a4, long a5, long a6);`
+- `sys_linux_epoll_wait` (function) `headers/kernel.h:867` `long sys_linux_epoll_wait(long a1, long a2, long a3, long a4, long a5, long a6);`
+- `sys_linux_epoll_pwait` (function) `headers/kernel.h:868` `long sys_linux_epoll_pwait(long a1, long a2, long a3, long a4, long a5, long a6);`
+- `kfd_override` (function) `headers/kernel.h:869` `KFILE *kfd_override(int fd, KFILE *f);`
+- `kpipe_pair` (function) `headers/kernel.h:870` `int kpipe_pair(KFILE **rend_out, KFILE **wend_out);`
+- `kpipe_empty_wopen` (function) `headers/kernel.h:871` `int kpipe_empty_wopen(KFILE *f);`
+- `kpipe_is_write_end` (function) `headers/kernel.h:872` `int kpipe_is_write_end(KFILE *f);`
+- `kpipe_state` (function) `headers/kernel.h:875` `int kpipe_state(KFILE *f, unsigned *avail, unsigned *space, int *wopen, int *ropen);` -- Pipe snapshot for poll and the blocking syscall layer: bytes waiting, * free space, writer open, reader open. -1 on...
+- `kfd_poll_revents` (function) `headers/kernel.h:878` `int kfd_poll_revents(int fd);` -- poll(2) readiness bits of a non-socket descriptor (kernel/syscalls.c): * pipes, eventfds, files and the console...
+- `kfile_user_read` (function) `headers/kernel.h:881` `long kfile_user_read(KFILE *f, char *buf, long cnt);` -- Docstring: kernel/kfd_io.c: Linux read, write and poll on an open * description.
+- `kfile_user_write` (function) `headers/kernel.h:882` `long kfile_user_write(KFILE *f, const char *buf, long cnt);`
+- `kfile_pread` (function) `headers/kernel.h:883` `long kfile_pread(KFILE *f, char *buf, long cnt, unsigned long long off);`
+- `kfile_pwrite` (function) `headers/kernel.h:884` `long kfile_pwrite(KFILE *f, const char *buf, long cnt, unsigned long long off);`
+- `kfile_truncate` (function) `headers/kernel.h:885` `long kfile_truncate(KFILE *f, unsigned long long size);`
+- `kfile_revents` (function) `headers/kernel.h:886` `int kfile_revents(KFILE *f);`
+- `kevent_create` (function) `headers/kernel.h:892` `KFILE *kevent_create(unsigned long long initval, int semaphore);` -- eventfd(2) descriptions (docs/spec/smp-sched.md): create with an initial counter, read (0 or -EAGAIN when the...
+- `kevent_read` (function) `headers/kernel.h:893` `long kevent_read(KFILE *f, unsigned long long *out);`
+- `kevent_write` (function) `headers/kernel.h:894` `long kevent_write(KFILE *f, unsigned long long v);`
+- `kevent_readable` (function) `headers/kernel.h:895` `int kevent_readable(KFILE *f);`
+- `kevent_writable` (function) `headers/kernel.h:896` `int kevent_writable(KFILE *f);`
+- `fd_lock` (function) `headers/kernel.h:899` `* fd_lock (never nested, never held across yields);`
+- `C` (function) `headers/kernel.h:916` `* it with pointer subtraction in C (undefined behaviour). The value is
+ * a link-time difference,...`
+- `ktime_ms` (function) `headers/kernel.h:929` `unsigned long ktime_ms(void);` -- memory at that address), read it by address only, and never recompute it with pointer subtraction in C (undefined...
+- `ktime_us` (function) `headers/kernel.h:930` `unsigned long ktime_us(void);`
+- `wall_us_now` (function) `headers/kernel.h:931` `unsigned long wall_us_now(void);`
+- `bootlog_mark` (function) `headers/kernel.h:934` `void bootlog_mark(const char *name);` -- static inline unsigned long ramdisk_image_size(void) { #if defined(__x86_64__) return (unsigned long)ramdisk_size...
+- `bootlog_report` (function) `headers/kernel.h:935` `void bootlog_report(void);`
+- `pcspk_init` (function) `headers/kernel.h:938` `void pcspk_init(void);` -- return (unsigned long)port_ramdisk_end - (unsigned long)port_ramdisk; #endif } /*
+- `pcspk_tone` (function) `headers/kernel.h:939` `void pcspk_tone(unsigned freq);`
+- `pcspk_off` (function) `headers/kernel.h:940` `void pcspk_off(void);`
+- `pcspk_set_volume` (function) `headers/kernel.h:941` `void pcspk_set_volume(unsigned volume);`
+- `pcspk_get_volume` (function) `headers/kernel.h:942` `unsigned pcspk_get_volume(void);`
+- `pcspk_set_owner` (function) `headers/kernel.h:943` `void pcspk_set_owner(int pid);`
+- `pcspk_release` (function) `headers/kernel.h:944` `void pcspk_release(int pid);`
+- `rtc_read_tod` (function) `headers/kernel.h:947` `int rtc_read_tod(int *hour, int *min, int *sec);`
+- `ide_init` (function) `headers/kernel.h:950` `void ide_init(void);`
+- `ide_read_sectors` (function) `headers/kernel.h:951` `int ide_read_sectors(unsigned int lba, unsigned int count, void *buf);`
+- `ide_write_sectors` (function) `headers/kernel.h:952` `int ide_write_sectors(unsigned int lba, unsigned int count, const void *buf);`
+- `ide_read_sector` (function) `headers/kernel.h:953` `int ide_read_sector(unsigned int lba, void *buf);`
+- `ide_write_sector` (function) `headers/kernel.h:954` `int ide_write_sector(unsigned int lba, const void *buf);`
+- `ide_total_sectors` (function) `headers/kernel.h:955` `unsigned int ide_total_sectors(void);`
+- `ide_present` (function) `headers/kernel.h:956` `int ide_present(void);`
+- `block_init` (function) `headers/kernel.h:959` `void block_init(void);`
+- `block_read` (function) `headers/kernel.h:960` `int block_read(unsigned int block_num, void *buf);`
+- `block_write` (function) `headers/kernel.h:961` `int block_write(unsigned int block_num, const void *buf);`
+- `block_read_multi` (function) `headers/kernel.h:962` `int block_read_multi(unsigned int block_num, unsigned int count, void *buf);`
+- `block_write_multi` (function) `headers/kernel.h:963` `int block_write_multi(unsigned int block_num, unsigned int count, const void *buf);`
+- `block_total` (function) `headers/kernel.h:964` `unsigned int block_total(void);`
+- `k_user_fault_return` (function) `headers/kernel.h:967` `void k_user_fault_return(void);` -- int  ide_read_sector(unsigned int lba, void *buf); int  ide_write_sector(unsigned int lba, const void *buf)...
+
+## headers/kernel/console_in.h
+Imported by: `headers/shell.h`, `kernel/console_in.c`, `kernel/shell.c`, `kernel/syscalls_desktop.c`
+- `Consumers` (function) `headers/kernel/console_in.h:7` `* Consumers (shell prompt, editor, SPAWN waits, GETC_RAW syscall) include * this header instead of reaching into...`
+- `console_history_page` (function) `headers/kernel/console_in.h:19` `void console_history_page(int dir);` -- Docstring: Page the console history by one screen (dir -1 up, +1 down).
+- `console_peek` (function) `headers/kernel/console_in.h:22` `int console_peek(void);` -- Docstring: Page the console history by one screen (dir -1 up, +1 down).
+- `console_raw_try` (function) `headers/kernel/console_in.h:26` `int console_raw_try(void);` -- Docstring: Raw console multiplexer backing GETC_RAW: same sources, * no line buffering, echo or scrollback. try...
+- `console_raw_get` (function) `headers/kernel/console_in.h:27` `int console_raw_get(void);`
+- `console_job_try` (function) `headers/kernel/console_in.h:30` `int console_job_try(void);` -- Docstring: Raw console multiplexer backing GETC_RAW: same sources, * no line buffering, echo or scrollback. try...
+- `console_job_get` (function) `headers/kernel/console_in.h:31` `int console_job_get(void);`
+- `console_ungetc` (function) `headers/kernel/console_in.h:35` `void console_ungetc(unsigned char c);` -- Docstring: Push one byte back into the console FIFO; the next * console_getc/console_peek serves it first.
+- `console_stdin_push` (function) `headers/kernel/console_in.h:42` `int console_stdin_push(const char *data, unsigned long len);` -- Docstring: Pipeline stdin override: the next console_getc calls serve len bytes from data, then report EOF (-1)...
+- `console_stdin_clear` (function) `headers/kernel/console_in.h:43` `void console_stdin_clear(void);`
+- `console_stdin_active` (function) `headers/kernel/console_in.h:44` `int console_stdin_active(void);`
+
+## headers/kernel/vga_cursor.h
+Imported by: `kernel/vga_cursor.c`, `kernel/vga_fb.c`
+- `cursor_over` (function) `headers/kernel/vga_cursor.h:16` `int cursor_over(int x0, int y0, int w, int h);` -- Docstring: vga_cursor.h -- boundary of the pointer sprite layer (kernel/vga_cursor.c).
+- `cursor_place` (function) `headers/kernel/vga_cursor.h:19` `void cursor_place(int mx, int my);` -- (kernel/vga_cursor.c).
+- `cursor_move` (function) `headers/kernel/vga_cursor.h:22` `void cursor_move(int mx, int my);` -- #include "kernel.h" /** Docstring: Pointer sprite dimensions in pixels. #define CURSOR_W 8 #define CURSOR_H 8 /**...
+- `cursor_erase` (function) `headers/kernel/vga_cursor.h:25` `void cursor_erase(void);` -- /** Docstring: Pointer sprite dimensions in pixels. #define CURSOR_W 8 #define CURSOR_H 8 /** Docstring: True when...
+- `cursor_on_screen` (function) `headers/kernel/vga_cursor.h:26` `int cursor_on_screen(int *x, int *y);`
+- `cursor_invalidate` (function) `headers/kernel/vga_cursor.h:29` `void cursor_invalidate(void);` -- /** Docstring: True when the sprite overlaps the given screen rectangle. int cursor_over(int x0, int y0, int w, int...
+- `cursor_note_repaint` (function) `headers/kernel/vga_cursor.h:32` `void cursor_note_repaint(int x0, int y0, int w, int h);` -- /** Docstring: Paint the pointer at mx/my unconditionally. void cursor_place(int mx, int my); /** Docstring...
+
+## headers/ksignal.h
+Imported by: `arch/common/task.c`, `kernel/kfd_io.c`, `kernel/sched.c`, `kernel/select.c`, `kernel/shell.c`, `kernel/signal.c`, `kernel/syscalls_proc.c`, `tests/test_signal.c`
+- `signal_bit` (function) `headers/ksignal.h:204` `static inline uint64_t signal_bit(int sig)`
+- `signal_set_member` (function) `headers/ksignal.h:208` `static inline int signal_set_member(uint64_t set, int sig)`
+- `signal_set_add` (function) `headers/ksignal.h:212` `static inline uint64_t signal_set_add(uint64_t set, int sig)`
+- `signal_set_del` (function) `headers/ksignal.h:216` `static inline uint64_t signal_set_del(uint64_t set, int sig)`
+- `signal_set_normalize` (function) `headers/ksignal.h:221` `static inline uint64_t signal_set_normalize(uint64_t set)` -- static inline int signal_set_member(uint64_t set, int sig) { return (int)((set >> (unsigned)(sig - 1)) & 1u); }...
+- `signal_next_pending` (function) `headers/ksignal.h:226` `static inline int signal_next_pending(uint64_t pending, uint64_t blocked)` -- static inline uint64_t signal_set_add(uint64_t set, int sig) { return set | signal_bit(sig); } static inline...
+- `signal_default_action` (function) `headers/ksignal.h:238` `static inline int signal_default_action(int sig)` -- /* Lowest pending signal not blocked, 0 when none is deliverable. static inline int signal_next_pending(uint64_t...
+- `signal_handler_mask` (function) `headers/ksignal.h:268` `static inline uint64_t signal_handler_mask(uint64_t blocked, int sig,
+                           ...` -- The blocked set a handler runs under: the process mask plus the handler's own mask plus the delivered signal itself...
+- `signal_rflags_restore` (function) `headers/ksignal.h:277` `static inline uint64_t signal_rflags_restore(uint64_t saved)` -- The blocked set a handler runs under: the process mask plus the handler's own mask plus the delivered signal itself...
+
+## headers/ktime.h
+Imported by: `arch/arm64/platform.c`, `arch/common/clock.c`, `arch/common/clone.c`, `arch/common/linux_sys.c`, `arch/common/task.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `kernel/time.c`, `tests/test_ktime.c`
+- `ktime_us_from_delta` (function) `headers/ktime.h:19` `static inline unsigned long ktime_us_from_delta(unsigned long delta_ticks,
+                      ...`
+- `wall_us_from_parts` (function) `headers/ktime.h:30` `static inline unsigned long wall_us_from_parts(unsigned long base_sec,
+                          ...` -- wall_us_from_parts: wall-clock microseconds from an RTC-anchored base. base_sec is the last seen RTC second...
+
+## headers/ldso.h
+Imported by: `headers/kernel.h`, `kernel/ldso_parse.c`, `kernel/loader.c`, `kernel/mm/paging.c`, `tests/test_ldso.c`
+- `ldso_find_dynamic` (function) `headers/ldso.h:86` `int ldso_find_dynamic(const unsigned char *file, unsigned long long fsize, unsigned long long *dyn_off, unsigned...` -- Docstring: Locate the PT_DYNAMIC file range.
+- `ldso_vaddr_to_offset` (function) `headers/ldso.h:92` `int ldso_vaddr_to_offset(const unsigned char *file, unsigned long long fsize, unsigned long long va, unsigned long...` -- Docstring: Translate a link VA through PT_LOAD into a file offset.
+- `ldso_segments` (function) `headers/ldso.h:97` `int ldso_segments(const unsigned char *file, unsigned long long fsize, LdsoSeg *segs, unsigned ncap, unsigned *nseg);` -- Docstring: Collect PT_LOAD spans (at most ncap) for reservation and * GOT-range checks.
+- `ldso_scan_dynamic` (function) `headers/ldso.h:103` `int ldso_scan_dynamic(const unsigned char *file, unsigned long long fsize, unsigned long long dyn_off, unsigned long...` -- Docstring: Walk the dynamic array into info.
+- `ldso_sym_count` (function) `headers/ldso.h:110` `int ldso_sym_count(const unsigned char *file, unsigned long long fsize, unsigned long long hash_off, unsigned *nsyms);` -- Docstring: Read the SYSV hash header at a file offset into bucket and chain counts.
+- `ldso_copy_str` (function) `headers/ldso.h:116` `int ldso_copy_str(const unsigned char *file, unsigned long long fsize, unsigned long long strtab_off, unsigned long...` -- Docstring: Bounded copy of one dynamic string (NEEDED/SONAME/symbol).
+- `ldso_sym_lookup` (function) `headers/ldso.h:124` `int ldso_sym_lookup(const unsigned char *file, unsigned long long fsize, unsigned long long symtab_off, unsigned...` -- Docstring: Linear search of a dynamic symbol table by name.
+- `ldso_rela_count` (function) `headers/ldso.h:132` `int ldso_rela_count(const LdsoDynInfo *info, unsigned *nrela);` -- Docstring: Validate the RELA header triple and report the row count.
+- `ldso_read_rela` (function) `headers/ldso.h:137` `int ldso_read_rela(const unsigned char *file, unsigned long long fsize, unsigned long long rela_off, unsigned nrela...` -- Docstring: Read one RELA row with full validation: row inside the table, type GLOB_DAT/JUMP_SLOT (anything else is...
+- `ldso_basename` (function) `headers/ldso.h:144` `void ldso_basename(char *out, const char *src);` -- Docstring: Basename normalization for registry keys ("a/b.so" to "b.so", bounded, always terminated).
+
+## headers/leakcheck.h
+Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`
+Imported by: `progs/file/file.c`, `progs/vedit/vedit.c`, `tests/test_leakcheck.c`
+- `kmalloc` (function) `headers/leakcheck.h:79` `extern void *kmalloc(unsigned long size);` -- ifdef MINIOS_LK_KERNEL
+- `kfree` (function) `headers/leakcheck.h:80` `extern void kfree(void *ptr);`
+- `kprintf` (function) `headers/leakcheck.h:81` `extern int kprintf(const char *fmt, ...);`
+- `lk_malloc` (function) `headers/leakcheck.h:96` `void *lk_malloc(size_t size, const char *file, int line)` -- #define MINIOS_LK_RAW_ALLOC(sz) kmalloc((unsigned long)(sz)) #define MINIOS_LK_RAW_FREE(p) kfree(p) #else #include...
+- `lk_unlink` (function) `headers/leakcheck.h:110` `static void lk_unlink(lk_block_t *b)` -- void *lk_malloc(size_t size, const char *file, int line) { lk_block_t *b = (lk_block_t *)MINIOS_LK_RAW_ALLOC(size +...
+- `lk_find` (function) `headers/leakcheck.h:120` `static lk_block_t *lk_find(void *ptr)` -- return b + 1; } /** Docstring: unlink one record from the live-block list. static void lk_unlink(lk_block_t *b) { if...
+- `lk_free` (function) `headers/leakcheck.h:130` `void lk_free(void *ptr)` -- if (b->next) b->next->prev = b->prev; } /** Docstring: find the record owning ptr by scanning for its payload base....
+- `lk_realloc` (function) `headers/leakcheck.h:143` `void *lk_realloc(void *ptr, size_t size, const char *file, int line)` -- /** Docstring: tracked free, passes unknown blocks to the raw backend. void lk_free(void *ptr) { lk_block_t *b; if...
+- `lk_print` (function) `headers/leakcheck.h:186` `static void lk_print(const char *reason, const lk_block_t *b)` -- return ptr; } q = lk_malloc(size, file, line); if (q) { d = (unsigned char *)q; s = (unsigned char *)ptr; keep =...
+- `lk_dumpmem` (function) `headers/leakcheck.h:197` `void lk_dumpmem(void)` -- } /** Docstring: print one live record on the configured pipe. static void lk_print(const char *reason, const...
+- `lk_live_count` (function) `headers/leakcheck.h:206` `unsigned long lk_live_count(void)` -- b->file, b->line, (unsigned long)b->size, (const void *)(b + 1)); #endif } /** Docstring: report every block still...
+- `lk_live_bytes` (function) `headers/leakcheck.h:217` `unsigned long lk_live_bytes(void)` -- } /** Docstring: count of blocks still live. unsigned long lk_live_count(void) { unsigned long n = 0; lk_block_t *b...
+
+## headers/lz4_kernel.h
+Imported by: `fs/minifs.c`, `kernel/lz4_kernel.c`, `kernel/mm/swap.c`, `kernel/syscalls.c`
+- `LZ4_compress_default` (function) `headers/lz4_kernel.h:4` `int LZ4_compress_default(const char *src, char *dst, int srcSize, int dstCapacity);`
+- `LZ4_compressBound` (function) `headers/lz4_kernel.h:5` `int LZ4_compressBound(int inputSize);`
+- `LZ4_decompress_safe` (function) `headers/lz4_kernel.h:6` `int LZ4_decompress_safe(const char *src, char *dst, int compressedSize, int dstCapacity);`
+
+## headers/minifetch.h
+Imported by: `kernel/minifetch.c`, `kernel/shell.c`
+- `shell_cmd_minifetch` (function) `headers/minifetch.h:14` `void shell_cmd_minifetch(void);`
+
 ## headers/minifs.h
-Imported by: `arch/arm64/linux_sys.c`, `arch/arm64/main.c`, `drivers/block.c`, `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/kfile.c`, `fs/minifs.c`, `fs/vfs.c`, `kernel.c`, `kernel/loader.c`, `kernel/minifetch.c`, `kernel/mm/paging.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `tests/test_ext4.c`, `tests/test_fat32.c`
+Imported by: `arch/common/linux_sys.c`, `arch/common/main.c`, `drivers/block.c`, `fs/ext4.c`, `fs/fat32.c`, `fs/fsimg.c`, `fs/kfile.c`, `fs/minifs.c`, `fs/vfs.c`, `kernel.c`, `kernel/exec_image.c`, `kernel/loader.c`, `kernel/minifetch.c`, `kernel/mm/paging.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `tests/test_ext4.c`, `tests/test_fat32.c`
 - `minifs_compress` (function) `headers/minifs.h:32` `unsigned int minifs_compress(const void *src, unsigned int src_len, void *dst, unsigned int dst_cap);`
 - `minifs_decompress` (function) `headers/minifs.h:33` `unsigned int minifs_decompress(const void *src, unsigned int src_len, void *dst, unsigned int dst_cap);`
 - `minifs_init` (function) `headers/minifs.h:120` `void minifs_init(void);`
@@ -16,483 +403,97 @@ Imported by: `arch/arm64/linux_sys.c`, `arch/arm64/main.c`, `drivers/block.c`, `
 - `refuses` (function) `headers/minifs.h:131` `* An existing file dst refuses (no silent overwrite);`
 - `minifs_rename` (function) `headers/minifs.h:133` `int minifs_rename(const char *oldpath, const char *newpath);` -- Docstring: Move one MiniFS directory entry to a new parent/name, keeping its inode (no data moves).
 - `minifs_read` (function) `headers/minifs.h:134` `int minifs_read(int inode_num, void *buf, unsigned int offset, unsigned int len);`
-- `minifs_write` (function) `headers/minifs.h:135` `int minifs_write(int inode_num, const void *buf, unsigned int offset, unsigned int len);`
-- `minifs_truncate` (function) `headers/minifs.h:136` `int minifs_truncate(int inode_num, unsigned int new_size);`
-- `minifs_stat` (function) `headers/minifs.h:137` `int minifs_stat(int inode_num, MiniFSInode *out);`
-- `minifs_access` (function) `headers/minifs.h:138` `int minifs_access(const char *path);`
-- `minifs_access_ino` (function) `headers/minifs.h:139` `int minifs_access_ino(int inode_num, int want);`
-- `minifs_chmod` (function) `headers/minifs.h:140` `int minifs_chmod(const char *path, unsigned short mode);`
-- `minifs_chown` (function) `headers/minifs.h:141` `int minifs_chown(const char *path, unsigned int uid, unsigned int gid);`
-- `minifs_chmod_ino` (function) `headers/minifs.h:142` `int minifs_chmod_ino(int ino, unsigned short mode);`
-- `minifs_chown_ino` (function) `headers/minifs.h:143` `int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid);`
-- `minifs_resolve_path` (function) `headers/minifs.h:145` `int minifs_resolve_path(const char *path);`
-- `minifs_dir_lookup` (function) `headers/minifs.h:146` `int minifs_dir_lookup(int dir_inode, const char *name);`
-- `minifs_dir_add_entry` (function) `headers/minifs.h:147` `int minifs_dir_add_entry(int dir_inode, const char *name, int child_inode, unsigned char type);`
-- `minifs_dir_remove_entry` (function) `headers/minifs.h:148` `int minifs_dir_remove_entry(int dir_inode, const char *name);`
-- `minifs_dir_read` (function) `headers/minifs.h:149` `int minifs_dir_read(int dir_inode, int index, MiniFSDirEntry *out, char *name_out);`
-- `minifs_alloc_block` (function) `headers/minifs.h:151` `int minifs_alloc_block(void);`
-- `minifs_free_block` (function) `headers/minifs.h:152` `void minifs_free_block(unsigned int block);`
-- `minifs_alloc_inode` (function) `headers/minifs.h:153` `int minifs_alloc_inode(void);`
-- `minifs_free_inode` (function) `headers/minifs.h:154` `void minifs_free_inode(int inode_num);`
-- `minifs_inode_get_block` (function) `headers/minifs.h:155` `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logical_block, unsigned int *phys_block);`
-- `minifs_inode_alloc_block` (function) `headers/minifs.h:156` `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logical_block);`
-- `minifs_journal_begin` (function) `headers/minifs.h:158` `void minifs_journal_begin(unsigned int txn_id);`
-- `minifs_journal_add_block` (function) `headers/minifs.h:159` `void minifs_journal_add_block(unsigned int block);`
-- `minifs_journal_touch` (function) `headers/minifs.h:160` `void minifs_journal_touch(unsigned int phys);`
-- `minifs_journal_commit` (function) `headers/minifs.h:161` `int minifs_journal_commit(unsigned int txn_id);`
-- `minifs_journal_clear` (function) `headers/minifs.h:162` `void minifs_journal_clear(void);`
-- `minifs_journal_abort` (function) `headers/minifs.h:163` `void minifs_journal_abort(void);`
-- `minifs_journal_recover` (function) `headers/minifs.h:164` `void minifs_journal_recover(void);`
-- `minifs_file_open` (function) `headers/minifs.h:166` `MiniFSFile *minifs_file_open(int inode_num, int flags);`
-- `minifs_file_close` (function) `headers/minifs.h:167` `int minifs_file_close(MiniFSFile *f);`
-- `minifs_get_lba_start` (function) `headers/minifs.h:169` `unsigned int minifs_get_lba_start(void);`
-- `minifs_get_total_blocks` (function) `headers/minifs.h:170` `unsigned int minifs_get_total_blocks(void);`
-- `minifs_usage` (function) `headers/minifs.h:172` `void minifs_usage(unsigned int *free_b, unsigned int *total_b, unsigned int *free_i, unsigned int *total_i);` -- void minifs_journal_begin(unsigned int txn_id); void minifs_journal_add_block(unsigned int block); void...
+- `minifs_content_version` (function) `headers/minifs.h:135` `unsigned minifs_content_version(int ino);`
+- `minifs_write` (function) `headers/minifs.h:136` `int minifs_write(int inode_num, const void *buf, unsigned int offset, unsigned int len);`
+- `minifs_truncate` (function) `headers/minifs.h:137` `int minifs_truncate(int inode_num, unsigned int new_size);`
+- `minifs_stat` (function) `headers/minifs.h:138` `int minifs_stat(int inode_num, MiniFSInode *out);`
+- `minifs_access` (function) `headers/minifs.h:139` `int minifs_access(const char *path);`
+- `minifs_access_ino` (function) `headers/minifs.h:140` `int minifs_access_ino(int inode_num, int want);`
+- `minifs_chmod` (function) `headers/minifs.h:141` `int minifs_chmod(const char *path, unsigned short mode);`
+- `minifs_chown` (function) `headers/minifs.h:142` `int minifs_chown(const char *path, unsigned int uid, unsigned int gid);`
+- `minifs_chmod_ino` (function) `headers/minifs.h:143` `int minifs_chmod_ino(int ino, unsigned short mode);`
+- `minifs_chown_ino` (function) `headers/minifs.h:144` `int minifs_chown_ino(int ino, unsigned int uid, unsigned int gid);`
+- `minifs_set_times` (function) `headers/minifs.h:145` `int minifs_set_times(int ino, unsigned int atime, unsigned int mtime);`
+- `minifs_resolve_path` (function) `headers/minifs.h:147` `int minifs_resolve_path(const char *path);`
+- `minifs_dir_lookup` (function) `headers/minifs.h:148` `int minifs_dir_lookup(int dir_inode, const char *name);`
+- `minifs_dir_add_entry` (function) `headers/minifs.h:149` `int minifs_dir_add_entry(int dir_inode, const char *name, int child_inode, unsigned char type);`
+- `minifs_dir_remove_entry` (function) `headers/minifs.h:150` `int minifs_dir_remove_entry(int dir_inode, const char *name);`
+- `minifs_dir_read` (function) `headers/minifs.h:151` `int minifs_dir_read(int dir_inode, int index, MiniFSDirEntry *out, char *name_out);`
+- `minifs_alloc_block` (function) `headers/minifs.h:153` `int minifs_alloc_block(void);`
+- `minifs_free_block` (function) `headers/minifs.h:154` `void minifs_free_block(unsigned int block);`
+- `minifs_alloc_inode` (function) `headers/minifs.h:155` `int minifs_alloc_inode(void);`
+- `minifs_free_inode` (function) `headers/minifs.h:156` `void minifs_free_inode(int inode_num);`
+- `minifs_inode_get_block` (function) `headers/minifs.h:157` `int minifs_inode_get_block(MiniFSInode *inode, unsigned int logical_block, unsigned int *phys_block);`
+- `minifs_inode_alloc_block` (function) `headers/minifs.h:158` `int minifs_inode_alloc_block(MiniFSInode *inode, unsigned int logical_block);`
+- `minifs_journal_begin` (function) `headers/minifs.h:160` `void minifs_journal_begin(unsigned int txn_id);`
+- `minifs_journal_add_block` (function) `headers/minifs.h:161` `void minifs_journal_add_block(unsigned int block);`
+- `minifs_journal_touch` (function) `headers/minifs.h:162` `void minifs_journal_touch(unsigned int phys);`
+- `minifs_journal_commit` (function) `headers/minifs.h:163` `int minifs_journal_commit(unsigned int txn_id);`
+- `minifs_journal_clear` (function) `headers/minifs.h:164` `void minifs_journal_clear(void);`
+- `minifs_journal_abort` (function) `headers/minifs.h:165` `void minifs_journal_abort(void);`
+- `minifs_journal_recover` (function) `headers/minifs.h:166` `void minifs_journal_recover(void);`
+- `minifs_file_open` (function) `headers/minifs.h:168` `MiniFSFile *minifs_file_open(int inode_num, int flags);`
+- `minifs_file_close` (function) `headers/minifs.h:169` `int minifs_file_close(MiniFSFile *f);`
+- `minifs_get_lba_start` (function) `headers/minifs.h:171` `unsigned int minifs_get_lba_start(void);`
+- `minifs_get_total_blocks` (function) `headers/minifs.h:172` `unsigned int minifs_get_total_blocks(void);`
+- `minifs_usage` (function) `headers/minifs.h:174` `void minifs_usage(unsigned int *free_b, unsigned int *total_b, unsigned int *free_i, unsigned int *total_i);` -- void minifs_journal_begin(unsigned int txn_id); void minifs_journal_add_block(unsigned int block); void...
 
 ## headers/net.h
-Imported by: `arch/arm64/absent.c`, `arch/arm64/linux_sys.c`, `arch/arm64/main.c`, `arch/arm64/net_mmio.c`, `drivers/intel_nic.c`, `drivers/virtio_net.c`, `headers/net/rtl8139.h`, `headers/tls_port.h`, `kernel.c`, `kernel/kfd_io.c`, `kernel/minifetch.c`, `kernel/select.c`, `kernel/shell.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `net/net.c`, `net/net_config.c`, `net/rtl8139.c`
-- `net_init` (function) `headers/net.h:108` `void net_init(void);`
-- `net_counters` (function) `headers/net.h:110` `void net_counters(unsigned int *tx_frames, unsigned int *rx_frames);` -- net_connect / socket fds are NET_FD_BASE + index for Linux syscalls and * 0..NET_SOCKETS-1 for the libc-style...
-- `net_sys_is_socket` (function) `headers/net.h:112` `int net_sys_is_socket(long fd);` -- net_connect / socket fds are NET_FD_BASE + index for Linux syscalls and * 0..NET_SOCKETS-1 for the libc-style...
-- `net_sys_setsockopt` (function) `headers/net.h:113` `long net_sys_setsockopt(long fd, long level, long name, long val, long len);`
-- `net_sys_getsockopt` (function) `headers/net.h:114` `long net_sys_getsockopt(long fd, long level, long name, long val, long lenp);`
-- `net_sys_getsockname` (function) `headers/net.h:115` `long net_sys_getsockname(long fd, long addr, long lenp);`
-- `net_sys_getpeername` (function) `headers/net.h:116` `long net_sys_getpeername(long fd, long addr, long lenp);`
-- `net_sys_sendmsg` (function) `headers/net.h:117` `long net_sys_sendmsg(long fd, long msg, long flags);`
-- `net_sys_sendmmsg` (function) `headers/net.h:118` `long net_sys_sendmmsg(long fd, long vec, long vlen, long flags);`
-- `net_sys_fcntl` (function) `headers/net.h:119` `long net_sys_fcntl(long fd, long cmd, long arg);`
-- `net_sys_ioctl` (function) `headers/net.h:120` `long net_sys_ioctl(long fd, long req, long arg);`
-- `net_sys_is_unix` (function) `headers/net.h:124` `int net_sys_is_unix(long fd);` -- AF_UNIX socket pairs: socketpair(2) plus the per-end read/write/poll verbs the fd dispatch routes to.
-- `net_sys_unix_socketpair` (function) `headers/net.h:125` `long net_sys_unix_socketpair(long family, long type, long protocol, long sv);`
-- `net_sys_unix_recv` (function) `headers/net.h:126` `long net_sys_unix_recv(long fd, long buf, long len, long flags);`
-- `net_sys_unix_send` (function) `headers/net.h:127` `long net_sys_unix_send(long fd, long buf, long len, long flags);`
-- `net_sys_unix_revents` (function) `headers/net.h:128` `int net_sys_unix_revents(long fd);`
-- `net_sys_unix_fcntl` (function) `headers/net.h:129` `long net_sys_unix_fcntl(long fd, long cmd, long arg);`
-- `net_sys_unix_ioctl` (function) `headers/net.h:130` `long net_sys_unix_ioctl(long fd, long req, long arg);`
-- `net_register_symbols` (function) `headers/net.h:131` `void net_register_symbols(void);`
-- `net_cmd_status` (function) `headers/net.h:134` `void net_cmd_status(void);` -- AF_UNIX socket pairs: socketpair(2) plus the per-end read/write/poll verbs the fd dispatch routes to.
-- `net_cmd_ping` (function) `headers/net.h:135` `void net_cmd_ping(const char *ip_text);`
-- `net_get_addrs` (function) `headers/net.h:136` `void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4]);`
-- `net_cmd_dns` (function) `headers/net.h:137` `void net_cmd_dns(const char *host);`
-- `net_open` (function) `headers/net.h:140` `int net_open(void);` -- long net_sys_unix_recv(long fd, long buf, long len, long flags); long net_sys_unix_send(long fd, long buf, long len...
-- `net_connect` (function) `headers/net.h:141` `int net_connect(const char *host, unsigned short port);`
-- `net_send` (function) `headers/net.h:142` `int net_send(int fd, const char *buf, int len);`
-- `net_recv` (function) `headers/net.h:143` `int net_recv(int fd, char *buf, int len);`
-- `net_recv_timeout` (function) `headers/net.h:145` `int net_recv_timeout(int fd, char *buf, int len, unsigned long timeout_ms);` -- void net_register_symbols(void); /* Shell commands void net_cmd_status(void); void net_cmd_ping(const char...
-- `net_close` (function) `headers/net.h:146` `void net_close(int fd);`
-- `demux` (function) `headers/net.h:152` `* segment through the production demux (httpd selftest). */ int net_listen(unsigned short port);`
-- `net_accept_nb` (function) `headers/net.h:154` `int net_accept_nb(int fd);`
-- `net_accept` (function) `headers/net.h:155` `int net_accept(int fd, unsigned long timeout_ms);`
-- `net_sock_state` (function) `headers/net.h:156` `int net_sock_state(int fd);`
-- `net_sock_seq` (function) `headers/net.h:157` `int net_sock_seq(int fd, unsigned *seq_out, unsigned *ack_out);`
-- `net_test_inject_tcp` (function) `headers/net.h:158` `int net_test_inject_tcp(const unsigned char peer[4], unsigned short pport, unsigned short lport, unsigned char...`
-- `net_sys_socket` (function) `headers/net.h:163` `long net_sys_socket(long a1, long a2, long a3);` -- index, or -1). net_accept_nb takes an established child without waiting; net_accept waits up to timeout_ms....
-- `net_sys_connect` (function) `headers/net.h:164` `long net_sys_connect(long fd, long sockaddr, long addrlen);`
-- `net_sys_bind` (function) `headers/net.h:165` `long net_sys_bind(long fd, long sockaddr, long addrlen);`
-- `net_sys_listen` (function) `headers/net.h:166` `long net_sys_listen(long fd, long backlog);`
-- `net_sys_accept` (function) `headers/net.h:167` `long net_sys_accept(long fd, long sockaddr, long addrlen);`
-- `net_sys_sendto` (function) `headers/net.h:168` `long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen);`
-- `net_sys_recvfrom` (function) `headers/net.h:169` `long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen);`
-- `net_sys_shutdown` (function) `headers/net.h:170` `long net_sys_shutdown(long fd, long how);`
-- `net_sys_close` (function) `headers/net.h:171` `long net_sys_close(long fd);`
-- `net_sys_poll` (function) `headers/net.h:172` `long net_sys_poll(long fds, long nfds, long timeout_ms);`
-- `net_sys_dns` (function) `headers/net.h:173` `long net_sys_dns(long host);`
-- `net_time_ms` (function) `headers/net.h:176` `unsigned long net_time_ms(void);` -- /* Linux syscall ABI (sockaddr_in layout matches Linux) long net_sys_socket(long a1, long a2, long a3); long...
-- `net_rx_handle_frame` (function) `headers/net.h:180` `void net_rx_handle_frame(const unsigned char *frame, unsigned len);` -- Demux entry point the rtl8139 driver (rtl8139.c) calls for every * frame drained from the RX ring; lives in net.c.
-- `stack` (function) `headers/net.h:183` `* the stack (dropped fragments);`
-- `tls_free_fd` (function) `headers/net.h:191` `void tls_free_fd(int fd);` -- TLS sessions attached to socket fds (tls.c); net_sys_close frees them.
-
-## headers/net/net_config.h
-Imported by: `arch/arm64/main.c`, `kernel.c`, `kernel/settings.c`, `kernel/shell.c`, `net/net.c`, `net/net_config.c`
-- `net_config_update` (function) `headers/net/net_config.h:23` `void net_config_update(int boot);` -- Docstring: Get or renew the address when it is time to. boot allows more attempts.
-- `net_config_renew` (function) `headers/net/net_config.h:25` `int net_config_renew(void);` -- Docstring: Get or renew the address when it is time to. boot allows more attempts.
-- `net_config_waiting` (function) `headers/net/net_config.h:27` `int net_config_waiting(void);` -- Docstring: Get or renew the address when it is time to. boot allows more attempts.
-- `net_config_rx` (function) `headers/net/net_config.h:28` `void net_config_rx(const unsigned char *data, unsigned len);`
-- `net_config_prefer_dns` (function) `headers/net/net_config.h:30` `void net_config_prefer_dns(const unsigned char ip[4]);` -- Docstring: Get or renew the address when it is time to. boot allows more attempts.
-- `net_config_dns` (function) `headers/net/net_config.h:32` `const unsigned char *net_config_dns(void);` -- Docstring: Get or renew the address when it is time to. boot allows more attempts.
-- `connected` (function) `headers/net/net_config.h:36` `* cable is connected (yes when the card cannot tell);`
-- `net_link_mac` (function) `headers/net/net_config.h:37` `const unsigned char *net_link_mac(void);` -- Docstring: Provided by net.c: this machine's Ethernet address, 0 without a network card; send a frame; take received...
-- `net_link_send` (function) `headers/net/net_config.h:38` `int net_link_send(const unsigned char *frame, unsigned len);`
-- `net_link_poll` (function) `headers/net/net_config.h:39` `void net_link_poll(void);`
-- `net_link_up` (function) `headers/net/net_config.h:40` `int net_link_up(void);`
-- `net_link_forget` (function) `headers/net/net_config.h:41` `void net_link_forget(void);`
-- `net_checksum` (function) `headers/net/net_config.h:43` `unsigned short net_checksum(const void *data, unsigned len);` -- Docstring: Provided by net.c: this machine's Ethernet address, 0 without a network card; send a frame; take received...
-
-## headers/net/rtl8139.h
-Depends on: `headers/net.h`
-Imported by: `net/net.c`, `net/rtl8139.c`
-- `rtl_present` (function) `headers/net/rtl8139.h:18` `int rtl_present(void);` -- rtl8139 NIC driver interface.
-- `rtl_init` (function) `headers/net/rtl8139.h:21` `void rtl_init(void);` -- This header is the boundary between the polled rtl8139 driver (rtl8139.c) and the protocol stack (net.c).
-- `rtl_send` (function) `headers/net/rtl8139.h:25` `int rtl_send(const unsigned char *frame, unsigned len);` -- Transmit one raw Ethernet frame.
-- `net_rx_handle_frame` (function) `headers/net/rtl8139.h:28` `* net_rx_handle_frame (the protocol demux in net.c). */ void rtl_poll(void);`
-- `rtl_get_mac` (function) `headers/net/rtl8139.h:32` `void rtl_get_mac(unsigned char out[NET_ETH_ALEN]);` -- Drain the RX ring once; every received frame is handed to * net_rx_handle_frame (the protocol demux in net.c). void...
-- `rtl_iobase` (function) `headers/net/rtl8139.h:35` `unsigned short rtl_iobase(void);` -- Drain the RX ring once; every received frame is handed to * net_rx_handle_frame (the protocol demux in net.c). void...
-- `rtl_counters` (function) `headers/net/rtl8139.h:38` `void rtl_counters(unsigned int *tx_frames, unsigned int *rx_frames);` -- Drain the RX ring once; every received frame is handed to * net_rx_handle_frame (the protocol demux in net.c). void...
-
-## headers/panic.h
-Imported by: `kernel/panic.c`, `tests/test_panic.c`
-- `panic_hex_str` (function) `headers/panic.h:28` `static inline int panic_hex_str(char *buf, int cap, unsigned long v, int digits)` -- Docstring: Format an unsigned long as fixed-width lowercase hex into buf, writing exactly digits characters plus a...
-- `panic_backtrace` (function) `headers/panic.h:51` `static inline int panic_backtrace(unsigned long rbp, panic_valid_fn valid,
-        unsigned long ...` -- Docstring: Walk up to max frame pointers from rbp, storing each frame's return address (*(rbp+8)) into out.
-
-## headers/pcache.h
-Imported by: `arch/arm64/main.c`, `fs/minifs.c`, `fs/pcache.c`, `kernel.c`, `kernel/loader.c`, `kernel/mm/paging.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/syscalls.c`, `tests/test_pcache.c`
-- `pcache_init` (function) `headers/pcache.h:28` `void pcache_init(void);` -- Docstring: Allocate the page pool; disabled (all calls fail closed) when the heap cannot spare it, exactly like the...
-- `pcache_lookup` (function) `headers/pcache.h:32` `int pcache_lookup(int ino, unsigned index);` -- Docstring: Find a cached page without reserving.
-- `pcache_get` (function) `headers/pcache.h:42` `int pcache_get(int ino, unsigned index, int *is_new);` -- Docstring: Get a page, pinned with one ref.
-- `pcache_publish` (function) `headers/pcache.h:51` `int pcache_publish(int ino, unsigned index, const unsigned char *data);` -- Docstring: Publish a privately filled page into the cache atomically.
-- `pcache_put` (function) `headers/pcache.h:55` `void pcache_put(int slot);` -- Docstring: Drop one ref taken by get.
-- `pcache_ref` (function) `headers/pcache.h:61` `int pcache_ref(int ino, unsigned index);` -- Docstring: Take one more ref on a cached page without allocating.
-- `pcache_unmap` (function) `headers/pcache.h:69` `void pcache_unmap(int ino, unsigned index);` -- Docstring: Drop the ref a mapping holds on one cached page.
-- `match` (function) `headers/pcache.h:75` `* a phys match (owned, ref dropped unless already zero), 0 * otherwise. */ int pcache_put_if(int ino, unsigned...`
-- `pcache_ref_if` (function) `headers/pcache.h:83` `int pcache_ref_if(int ino, unsigned index, unsigned long phys);` -- Docstring: Take one more ref only when the cached page is the exact phys the caller shares.
-- `pcache_owns_phys` (function) `headers/pcache.h:88` `int pcache_owns_phys(unsigned long phys);` -- Docstring: True when phys is a cache pool page.
-- `pcache_data` (function) `headers/pcache.h:93` `unsigned char *pcache_data(int slot);` -- Docstring: Page data for a slot from get/lookup, 0 on a bad slot.
-- `pcache_mark_dirty` (function) `headers/pcache.h:98` `void pcache_mark_dirty(int slot);` -- Docstring: Mark a pinned page dirty.
-- `pcache_invalidate_ino` (function) `headers/pcache.h:102` `void pcache_invalidate_ino(int ino);` -- Docstring: Drop every page of an inode (truncate/unlink). * Dirty pages drop with them until slice 3 teaches writeback.
-- `pcache_stats` (function) `headers/pcache.h:106` `void pcache_stats(unsigned long *pages_out, unsigned long *hits_out, unsigned long *miss_out, unsigned long...` -- Docstring: Snapshot for the mem builtin and BDD: live pages, * cumulative hits/misses/evictions, dirty count.
-
-## headers/pcm2.h
-Imported by: `arch/arm64/absent.c`, `drivers/pcm2.c`, `drivers/sb16.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/syscalls.c`
-- `pcm2_active` (function) `headers/pcm2.h:77` `int pcm2_active(void);`
-- `pcm2_open` (function) `headers/pcm2.h:78` `int pcm2_open(unsigned flags, int owner);`
-- `pcm2_write` (function) `headers/pcm2.h:79` `int pcm2_write(const unsigned char *user, unsigned len, int owner);`
-- `pcm2_close` (function) `headers/pcm2.h:80` `void pcm2_close(int owner);`
-- `pcm2_irq` (function) `headers/pcm2.h:81` `void pcm2_irq(void);`
-- `pcm2_poll` (function) `headers/pcm2.h:82` `void pcm2_poll(void);`
-- `pcm2_counters` (function) `headers/pcm2.h:83` `void pcm2_counters(pcm2_counters_t *out);`
-
-## headers/pcm_ring.h
-Imported by: `drivers/pcm2.c`, `tests/test_pcm.c`
-- `pcm_ring_init` (function) `headers/pcm_ring.h:36` `static inline void pcm_ring_init(pcm_ring_t *r, unsigned char *buf,
-                             ...`
-- `pcm_ring_used` (function) `headers/pcm_ring.h:47` `static inline unsigned pcm_ring_used(const pcm_ring_t *r)`
-- `pcm_ring_free` (function) `headers/pcm_ring.h:51` `static inline unsigned pcm_ring_free(const pcm_ring_t *r)`
-- `pcm_ring_write` (function) `headers/pcm_ring.h:55` `static inline unsigned pcm_ring_write(pcm_ring_t *r, const unsigned char *src,
-                  ...`
-- `pcm_ring_read` (function) `headers/pcm_ring.h:76` `static inline unsigned pcm_ring_read(pcm_ring_t *r, unsigned char *dst,
-                         ...`
-
-## headers/pcspk.h
-Imported by: `drivers/pcspk.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/syscalls.c`
-- `pcspk_init` (function) `headers/pcspk.h:8` `void pcspk_init(void);`
-- `pcspk_tone` (function) `headers/pcspk.h:9` `void pcspk_tone(unsigned freq);`
-- `pcspk_off` (function) `headers/pcspk.h:10` `void pcspk_off(void);`
-- `pcspk_set_volume` (function) `headers/pcspk.h:11` `void pcspk_set_volume(unsigned volume);`
-- `pcspk_get_volume` (function) `headers/pcspk.h:12` `unsigned pcspk_get_volume(void);`
-
-## headers/percpu_rq.h
-Depends on: `headers/sched.h`, `headers/spinlock.h`
-Imported by: `kernel/percpu_rq.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/syscalls.c`, `tests/test_percpu_rq.c`
-- `rq_init` (function) `headers/percpu_rq.h:63` `void rq_init(void);`
-- `rq_enqueue` (function) `headers/percpu_rq.h:64` `void rq_enqueue(int cpu, int pid);`
-- `rq_pop_local` (function) `headers/percpu_rq.h:65` `int rq_pop_local(int cpu);`
-- `rq_steal_once` (function) `headers/percpu_rq.h:66` `int rq_steal_once(int self_cpu, int *from_cpu);`
-- `rq_empty` (function) `headers/percpu_rq.h:67` `int rq_empty(int cpu);`
-- `rq_should_rescan` (function) `headers/percpu_rq.h:68` `int rq_should_rescan(int cpu);`
-- `rq_note_poll` (function) `headers/percpu_rq.h:69` `void rq_note_poll(int cpu);`
-- `rq_stats` (function) `headers/percpu_rq.h:70` `void rq_stats(int cpu, unsigned long *hits, unsigned long *steals, unsigned long *drops);`
-- `sched_pick_allows` (function) `headers/percpu_rq.h:82` `static inline int sched_pick_allows(int filter, int is_vm)` -- Docstring: 1 when a filter admits an entity; is_vm is nonzero for a * CLONE_VM thread.
-
-## headers/perm.h
-Imported by: `fs/kfile.c`, `fs/minifs.c`, `fs/vfs.c`, `kernel/perm.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `tests/test_perm.c`
-- `decision` (function) `headers/perm.h:6` `* * The VFS and the syscall handlers share this decision (docs/spec/ * users.md): owner, group, other, root bypass...`
-- `perm_check_groups` (function) `headers/perm.h:29` `int perm_check_groups(unsigned short mode, uint32_t file_uid, uint32_t file_gid, uint32_t uid, uint32_t gid, const...`
-
-## headers/pipe.h
-Imported by: `headers/kernel.h`, `kernel/console_in.c`, `kernel/pty.c`, `tests/test_pipe.c`
-- `ends` (function) `headers/pipe.h:4` `* * Single source of truth for the pipe byte ring shared by the kernel * pipe ends (fs/kfile.c), the pipe/dup/dup2...`
-- `pipe_ring_init` (function) `headers/pipe.h:47` `static inline int pipe_ring_init(pipe_ring_t *r, unsigned char *buf,
-        unsigned cap)` -- Docstring: Bind a caller-owned buffer to a ring.
-- `pipe_ring_avail` (function) `headers/pipe.h:64` `static inline unsigned pipe_ring_avail(const pipe_ring_t *r)` -- return PIPE_ERR_BOUND; if (cap == 0u || cap > PIPE_CAP_MAX) return PIPE_ERR_BOUND; r->buf = buf; r->cap = cap...
-- `pipe_ring_space` (function) `headers/pipe.h:71` `static inline unsigned pipe_ring_space(const pipe_ring_t *r)` -- r->count = 0u; r->wopen = 1; r->ropen = 1; return 0; } /** Docstring: Bytes available to read.
-- `pipe_ring_write` (function) `headers/pipe.h:79` `static inline unsigned pipe_ring_write(pipe_ring_t *r,
-        const unsigned char *src, unsigned...` -- Docstring: Append up to len bytes, return bytes stored.
-- `pipe_ring_close_writer` (function) `headers/pipe.h:118` `static inline int pipe_ring_close_writer(pipe_ring_t *r)` -- Docstring: Mark the writer closed.
-- `pipe_ring_close_reader` (function) `headers/pipe.h:128` `static inline int pipe_ring_close_reader(pipe_ring_t *r)` -- Docstring: Mark the reader closed.
-- `pipe_ring_ropen` (function) `headers/pipe.h:135` `static inline int pipe_ring_ropen(const pipe_ring_t *r)` -- Docstring: Mark the reader closed.
-- `pipe_ring_stat` (function) `headers/pipe.h:140` `static inline int pipe_ring_stat(const pipe_ring_t *r, pipe_cfg_t *out)` -- Docstring: Snapshot ring geometry into a caller struct.
-
-## headers/proc_sec.h
-Imported by: `arch/arm64/clone.c`, `arch/arm64/linux_sys.c`, `arch/arm64/task.c`, `kernel/exec.c`, `kernel/proc_sec.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/syscalls.c`, `kernel/syscalls_proc.c`
-- `proc_sec_inherit` (function) `headers/proc_sec.h:23` `void proc_sec_inherit(int child, int parent);` -- Exit code of a process or thread a filter kills: a death by SIGSYS (31), recorded negative like every MiniOS signal...
-- `proc_sec_release` (function) `headers/proc_sec.h:24` `void proc_sec_release(int pid);`
-- `proc_sec_exec` (function) `headers/proc_sec.h:25` `void proc_sec_exec(int pid);`
-- `proc_sec_set_exe` (function) `headers/proc_sec.h:26` `void proc_sec_set_exe(int pid, const char *resolved);`
-- `proc_sec_exe` (function) `headers/proc_sec.h:28` `const char *proc_sec_exe(int pid);` -- Exit code of a process or thread a filter kills: a death by SIGSYS (31), recorded negative like every MiniOS signal...
-- `it` (function) `headers/proc_sec.h:31` `* the syscall must answer in *ret when a filter decided it (ERRNO, TRACE, * USER_NOTIF);`
-- `proc_sec_filter` (function) `headers/proc_sec.h:34` `int proc_sec_filter(long n, long a1, long a2, long a3, long a4, long a5, long a6, long *ret);` -- Run the caller's filters for syscall n.
-- `proc_sec_prctl` (function) `headers/proc_sec.h:36` `long proc_sec_prctl(long option, long a2, long a3, long a4, long a5);`
-- `proc_sec_seccomp` (function) `headers/proc_sec.h:37` `long proc_sec_seccomp(long op, long flags, long uargs);`
-
-## headers/pty.h
-Imported by: `fs/kfile.c`, `kernel.c`, `kernel/kfd_io.c`, `kernel/pty.c`, `kernel/syscalls.c`
-- `pty_init` (function) `headers/pty.h:41` `void pty_init(void);` -- /** Docstring: Master device path. #define PTY_PATH_MASTER "/dev/ptmx" /** Docstring: Slave device path prefix...
-- `pty_kfopen` (function) `headers/pty.h:46` `int pty_kfopen(const char *path, struct kfile **out);` -- Docstring: Open hook for kfopen.
-- `pty_is_pty` (function) `headers/pty.h:49` `int pty_is_pty(const struct kfile *f);` -- Docstring: Open hook for kfopen.
-- `pty_is_master` (function) `headers/pty.h:52` `int pty_is_master(const struct kfile *f);` -- Docstring: Open hook for kfopen.
-- `pty_read` (function) `headers/pty.h:59` `unsigned long pty_read(struct kfile *f, void *buf, unsigned long n);` -- Docstring: Read from a pty end.
-- `fits` (function) `headers/pty.h:64` `* in which case it stores what fits (0 with kerrno EAGAIN, or EPIPE when * the peer end is closed). */ unsigned long...`
-- `pty_poll` (function) `headers/pty.h:70` `int pty_poll(struct kfile *f);` -- Docstring: poll(2) revents for a pty end: POLLIN when readable, * POLLOUT when writable, POLLHUP once the peer end...
-- `needs` (function) `headers/pty.h:74` `* the master requests a multiplexer needs (TIOCGPTN, TIOCSPTLCK, * TIOCGWINSZ, FIONREAD). Returns 0, or a negative...`
-- `pty_readable` (function) `headers/pty.h:79` `int pty_readable(const struct kfile *f);` -- Docstring: ioctl on a pty end, the terminal requests a slave answers (TCGETS/TCSETS/TCSETSF, TIOCGWINSZ/TIOCSWINSZ...
-- `pty_at_eof` (function) `headers/pty.h:85` `int pty_at_eof(const struct kfile *f);` -- Docstring: 1 when a read would report end of file (no more bytes can ever arrive): the peer end is closed and the...
-- `pty_release` (function) `headers/pty.h:88` `void pty_release(struct kfile *f);` -- Docstring: 1 when a read would report end of file (no more bytes can ever arrive): the peer end is closed and the...
-
-## headers/qga.h
-Imported by: `qga.c`
-- `qga_init` (function) `headers/qga.h:48` `void qga_init(void);`
-- `qga_poll` (function) `headers/qga.h:49` `void qga_poll(void);`
-
-## headers/randmix.h
-Imported by: `arch/arm64/user.c`, `kernel/syscalls.c`, `net/net_config.c`, `tests/test_randmix.c`
-- `source` (function) `headers/randmix.h:11` `* source (all-zero seed) still walks, because the increment is inside
- * the mixer, not in the ca...`
-
-## headers/rcu.h
-Depends on: `headers/sched.h`, `headers/spinlock.h`
-Imported by: `kernel/rcu.c`, `kernel/sched.c`, `kernel/syscalls.c`, `tests/test_rcu.c`
-- `retirement` (function) `headers/rcu.h:30` `* retirement (the writer keeps ownership) instead of dropping the free. * Callbacks run in tick context with...`
-- `rcu_init` (function) `headers/rcu.h:51` `void rcu_init(void);`
-- `rcu_read_lock` (function) `headers/rcu.h:52` `void rcu_read_lock(void);`
-- `rcu_read_unlock` (function) `headers/rcu.h:53` `void rcu_read_unlock(void);`
-- `rcu_deref` (function) `headers/rcu.h:54` `void *rcu_deref(void *volatile *pp);`
-- `rcu_publish` (function) `headers/rcu.h:55` `void rcu_publish(void *volatile *pp, void *v);`
-- `rcu_call` (function) `headers/rcu.h:56` `long rcu_call(rcu_cb_t fn, void *arg);`
-- `rcu_note_tick` (function) `headers/rcu.h:57` `void rcu_note_tick(int cpu);`
-- `rcu_note_idle` (function) `headers/rcu.h:58` `void rcu_note_idle(int cpu);`
-- `rcu_poll` (function) `headers/rcu.h:59` `void rcu_poll(void);`
-- `rcu_synchronize` (function) `headers/rcu.h:60` `long rcu_synchronize(void);`
-
-## headers/rtc.h
-Imported by: `arch/arm64/platform.c`, `drivers/rtc.c`, `kernel/minifetch.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/syscalls.c`, `qga.c`, `tests/test_rtc.c`
-- `rtc_read_tod` (function) `headers/rtc.h:4` `int rtc_read_tod(int *hour, int *min, int *sec);`
-- `rtc_read_date` (function) `headers/rtc.h:11` `int rtc_read_date(int *year, int *mon, int *day);` -- Calendar date from the CMOS RTC (registers 0x07-0x09).
-- `suite` (function) `headers/rtc.h:15` `* host suite (tests/test_rtc.c);`
-- `rtc_days_from_civil` (function) `headers/rtc.h:18` `static inline long rtc_days_from_civil(long y, long m, long d)` -- Days since 1970-01-01 for a civil date (Howard Hinnant's algorithm, pure integer arithmetic, no tables).
-- `rtc_civil_from_days` (function) `headers/rtc.h:30` `static inline void rtc_civil_from_days(long days, int *y, int *m, int *d)` -- window and far beyond.
-- `rtc_wall_seconds` (function) `headers/rtc.h:43` `int rtc_wall_seconds(unsigned long *out);` -- Wall-clock seconds since the Unix epoch from one RTC snapshot.
-
-## headers/sb16.h
-Imported by: `arch/arm64/absent.c`, `drivers/pcm2.c`, `drivers/sb16.c`, `kernel.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/syscalls.c`
-- `sb16_init` (function) `headers/sb16.h:65` `int sb16_init(void);`
-- `sb16_present` (function) `headers/sb16.h:66` `int sb16_present(void);`
-- `sb16_tone` (function) `headers/sb16.h:67` `void sb16_tone(unsigned freq);`
-- `sb16_irq` (function) `headers/sb16.h:68` `void sb16_irq(void);`
-- `sb16_poll` (function) `headers/sb16.h:69` `void sb16_poll(void);`
-- `sb16_pcm_open` (function) `headers/sb16.h:73` `void sb16_pcm_open(void);` -- Legacy single-stream API (maps to mixer stream 0: pcm_open allocates it, * pcm_submit forwards into it, pcm_close...
-- `sb16_pcm_submit` (function) `headers/sb16.h:74` `int sb16_pcm_submit(const unsigned char *pcm, unsigned len);`
-- `sb16_pcm_close` (function) `headers/sb16.h:75` `void sb16_pcm_close(void);`
-- `sb16_pump` (function) `headers/sb16.h:76` `void sb16_pump(void);`
-- `sb16_stream_open` (function) `headers/sb16.h:79` `int sb16_stream_open(void);` -- Legacy single-stream API (maps to mixer stream 0: pcm_open allocates it, * pcm_submit forwards into it, pcm_close...
-- `sb16_stream_close` (function) `headers/sb16.h:80` `void sb16_stream_close(int id);`
-- `sb16_stream_submit` (function) `headers/sb16.h:81` `int sb16_stream_submit(int id, const unsigned char *pcm, unsigned len);`
-- `sb16_stream_volume` (function) `headers/sb16.h:82` `void sb16_stream_volume(int id, unsigned char vol);`
-- `sb16_stream_count` (function) `headers/sb16.h:83` `int sb16_stream_count(void);`
-- `sb16_ring_free` (function) `headers/sb16.h:85` `unsigned sb16_ring_free(void);`
-- `sb16_mode_active` (function) `headers/sb16.h:86` `int sb16_mode_active(void);`
-- `sb16_legacy_busy` (function) `headers/sb16.h:91` `int sb16_legacy_busy(void);` -- True while the legacy engine audibly owns the DSP (PCM stream open or a tone sounding). pcm2_open consults it for...
-- `sb16_counters` (function) `headers/sb16.h:93` `void sb16_counters(sb16_counters_t *out);`
-
-## headers/sched.h
-Depends on: `headers/cred.h`, `headers/spinlock.h`, `headers/vma.h`
-Imported by: `arch/arm64/linux_sys.c`, `arch/arm64/main.c`, `arch/arm64/platform.c`, `arch/arm64/process.c`, `arch/arm64/task.h`, `arch/arm64/user.c`, `drivers/intel_nic.c`, `drivers/kbd.c`, `drivers/pcm2.c`, `fs/minifs.c`, `headers/futex.h`, `headers/percpu_rq.h`, `headers/rcu.h`, `headers/spawn.h`, `headers/sync.h`, `kernel.c`, `kernel/console.c`, `kernel/exec.c`, `kernel/kfd_io.c`, `kernel/loader.c`, `kernel/minifetch.c`, `kernel/mm.c`, `kernel/mm/cow.c`, `kernel/mm/tlb.c`, `kernel/panic.c`, `kernel/proc_sec.c`, `kernel/pty.c`, `kernel/sched.c`, `kernel/serial.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/signal.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `kernel/syscalls_proc.c`, `kernel/vga_fb.c`, `net/net.c`, `net/rtl8139.c`, `progs/src/lxabi.c`, `smp.c`
-- `group` (function) `headers/sched.h:117` `* process is its own group (tgid == pid);`
-- `entry` (function) `headers/sched.h:167` `* private view with one KFILE ref per live entry (0 on OOM), release * drops the view at reap, cloexec closes marked...`
-- `kfd_view_copy` (function) `headers/sched.h:170` `int kfd_view_copy(proc_t *child, proc_t *parent);`
-- `kfd_view_release` (function) `headers/sched.h:171` `void kfd_view_release(proc_t *p);`
-- `cred_group_apply` (function) `headers/sched.h:176` `int cred_group_apply(cred_op_t op, uint32_t a, uint32_t b, uint32_t c, uint32_t *old_id);` -- Thread-group credentials: a transition is applied to every live slot of the caller's group under sched_lock (0 or...
-- `cred_group_setgroups` (function) `headers/sched.h:178` `int cred_group_setgroups(uint32_t n, const uint32_t *list);`
-- `cred_group_get` (function) `headers/sched.h:179` `void cred_group_get(cred_t *out);`
-- `kfd_view_cloexec` (function) `headers/sched.h:180` `void kfd_view_cloexec(void);`
-- `kfd_view_root` (function) `headers/sched.h:181` `kfd_view_t *kfd_view_root(void);`
-- `bytes` (function) `headers/sched.h:213` `* RLIM_AS total user bytes (brk growth + mmap) beyond the load base * RLIM_CPU timer ticks of CPU time, then...`
-- `first` (function) `headers/sched.h:272` `* address first (SYSCALL_FRAME_WORDS in syscall_asm.h). It ends exactly at * the saved top (sc_top_save[pid]);`
-- `syscall_frame_current` (function) `headers/sched.h:285` `const syscall_frame_t *syscall_frame_current(void);` -- The frame syscall_entry.S builds on the per-proc kernel stack, lowest address first (SYSCALL_FRAME_WORDS in...
-- `sched_idle_on_kernel_cr3` (function) `headers/sched.h:397` `int sched_idle_on_kernel_cr3(int cpu);` -- 1 when cpu's idle context is parked on the kernel page tables, never on * a process's (whose tables are freed when...
-- `sched_init` (function) `headers/sched.h:417` `void sched_init(void);` -- Per-CPU TSS selectors: slot 5 + 2*cpu in the runtime GDT (each TSS descriptor occupies two 8-byte slots).
-- `kstack_report` (function) `headers/sched.h:418` `void kstack_report(void);`
-- `schedtop_report` (function) `headers/sched.h:419` `void schedtop_report(void);`
-- `irqstat_report` (function) `headers/sched.h:420` `void irqstat_report(void);`
-- `gdb_regs_report` (function) `headers/sched.h:421` `void gdb_regs_report(int pid);`
-- `gdb_dump_report` (function) `headers/sched.h:422` `void gdb_dump_report(unsigned long addr, unsigned long len);`
-- `tss_init_ap` (function) `headers/sched.h:426` `void tss_init_ap(int cpu);`
-- `smp_ap_idle_loop` (function) `headers/sched.h:427` `void smp_ap_idle_loop(void);`
-- `proc_create` (function) `headers/sched.h:428` `int proc_create(const char *name, int parent_pid);`
-- `proc_get` (function) `headers/sched.h:429` `proc_t *proc_get(int pid);`
-- `schedule` (function) `headers/sched.h:430` `void schedule(void);`
-- `sched_set_nice` (function) `headers/sched.h:431` `int sched_set_nice(int pid, int nice);`
-- `seccomp_deny_one` (function) `headers/sched.h:432` `int seccomp_deny_one(int pid, int n);`
-- `seccomp_allow_one` (function) `headers/sched.h:433` `int seccomp_allow_one(int pid, int n);`
-- `seccomp_denied` (function) `headers/sched.h:434` `int seccomp_denied(int pid, int n);`
-- `rlimit_cpu_exceeded` (function) `headers/sched.h:435` `int rlimit_cpu_exceeded(int pid);`
-- `rlimit_cpu_tick` (function) `headers/sched.h:436` `void rlimit_cpu_tick(int pid);`
-- `switch_to` (function) `headers/sched.h:437` `void switch_to(proc_t *prev, proc_t *next);`
-- `switch_to_notrap` (function) `headers/sched.h:438` `void switch_to_notrap(proc_t *prev, proc_t *next);`
-- `switch_save_only` (function) `headers/sched.h:439` `void switch_save_only(proc_t *prev);`
-- `resume_iretq` (function) `headers/sched.h:446` `void resume_iretq(void);`
-- `yield` (function) `headers/sched.h:447` `void yield(void);`
-- `do_exit` (function) `headers/sched.h:448` `void do_exit(int code);`
-- `do_clone` (function) `headers/sched.h:449` `long do_clone(long flags, long newsp);`
-- `do_fork` (function) `headers/sched.h:450` `long do_fork(void);`
-- `do_fork_ex` (function) `headers/sched.h:451` `long do_fork_ex(uint64_t set_tid, uint64_t clear_tid);`
-- `do_linux_clone` (function) `headers/sched.h:452` `long do_linux_clone(unsigned long flags, unsigned long newsp, unsigned long ptid, unsigned long ctid, unsigned long...`
-- `do_group_exit` (function) `headers/sched.h:454` `void do_group_exit(int code);`
-- `mm_view_claim_current` (function) `headers/sched.h:455` `void mm_view_claim_current(void);`
-- `do_kill_code` (function) `headers/sched.h:456` `int do_kill_code(int pid, int code);`
-- `sigstate_fork` (function) `headers/sched.h:459` `struct sigstate *sigstate_fork(struct sigstate *parent);` -- Signals (kernel/signal.c): lifecycle of the per-process state and the * delivery hook the syscall return path calls.
-- `sigstate_share` (function) `headers/sched.h:460` `struct sigstate *sigstate_share(struct sigstate *parent);`
-- `sigstate_release` (function) `headers/sched.h:461` `void sigstate_release(struct sigstate *st);`
-- `sigstate_exec` (function) `headers/sched.h:462` `void sigstate_exec(struct sigstate *st);`
-- `signal_send` (function) `headers/sched.h:463` `int signal_send(int pid, int sig);`
-- `signal_send_pgrp` (function) `headers/sched.h:464` `int signal_send_pgrp(int pgid, int sig);`
-- `signal_pending_current` (function) `headers/sched.h:465` `int signal_pending_current(void);`
-- `signal_notify_locked` (function) `headers/sched.h:466` `void signal_notify_locked(proc_t *parent, int sig);`
-- `signal_deliver_at_return` (function) `headers/sched.h:467` `void signal_deliver_at_return(void);`
-- `sys_linux_sigaction` (function) `headers/sched.h:468` `long sys_linux_sigaction(long a1, long a2, long a3, long a4, long a5, long a6);`
-- `sys_linux_sigprocmask` (function) `headers/sched.h:469` `long sys_linux_sigprocmask(long a1, long a2, long a3, long a4, long a5, long a6);`
-- `sys_linux_sigreturn` (function) `headers/sched.h:470` `long sys_linux_sigreturn(long a1, long a2, long a3, long a4, long a5, long a6);`
-- `fork_child_settid` (function) `headers/sched.h:473` `void fork_child_settid(void);` -- struct sigstate *sigstate_fork(struct sigstate *parent); struct sigstate *sigstate_share(struct sigstate *parent)...
-- `aslr_stack_bytes` (function) `headers/sched.h:483` `unsigned long aslr_stack_bytes(void);` -- ASLR jitter, fresh per exec (TSC + ticks + per-exec counter, never zero for stack/brk so consecutive execs differ...
-- `aslr_brk_pages` (function) `headers/sched.h:484` `unsigned long aslr_brk_pages(void);`
-- `aslr_mmap_pages` (function) `headers/sched.h:485` `unsigned long aslr_mmap_pages(void);`
-- `aslr_dyn_base` (function) `headers/sched.h:486` `unsigned long aslr_dyn_base(void);`
-- `failure` (function) `headers/sched.h:491` `* failure (negative errno);`
-- `do_execve` (function) `headers/sched.h:492` `long do_execve(char *kpath, int kargc, char **kargv);` -- do_execve() - replace the caller's image with a fresh ET_EXEC/ET_DYN program (kernel/sched.c).
-- `do_thread_spawn` (function) `headers/sched.h:493` `long do_thread_spawn(unsigned long fn, unsigned long stack, unsigned long arg);`
-- `do_waitpid` (function) `headers/sched.h:495` `int do_waitpid(int pid);`
-- `do_waitpid_nb` (function) `headers/sched.h:496` `int do_waitpid_nb(int pid);`
-- `shell_reap_nb` (function) `headers/sched.h:497` `int shell_reap_nb(int *pid_out, int *code_out);`
-- `shell_reap_one` (function) `headers/sched.h:498` `int shell_reap_one(int pid, int *code_out);`
-- `shell_nchildren` (function) `headers/sched.h:499` `int shell_nchildren(void);`
-- `do_waitpid_linux` (function) `headers/sched.h:511` `int do_waitpid_linux(int pid, int options, int *found, int *kind);` -- int      shell_reap_nb(int *pid_out, int *code_out); int      shell_reap_one(int pid, int *code_out); int...
-- `do_kill` (function) `headers/sched.h:512` `int do_kill(int pid);`
-- `do_getpgid` (function) `headers/sched.h:517` `int do_getpgid(int pid);` -- Process groups and sessions (POSIX job control): 0 means the caller for the pid argument and "the target's own pid"...
-- `do_setpgid` (function) `headers/sched.h:518` `int do_setpgid(int pid, int pgid);`
-- `do_setsid` (function) `headers/sched.h:519` `int do_setsid(void);`
-- `do_getsid` (function) `headers/sched.h:520` `int do_getsid(int pid);`
-- `timer_tick` (function) `headers/sched.h:521` `void timer_tick(void);`
-- `pt_clone_user` (function) `headers/sched.h:524` `uint64_t pt_clone_user(uint64_t parent_cr3);` -- Process groups and sessions (POSIX job control): 0 means the caller for the pid argument and "the target's own pid"...
-- `pt_free_user` (function) `headers/sched.h:525` `void pt_free_user(uint64_t cr3);`
-- `caller` (function) `headers/sched.h:530` `* caller (shell mrun) reaps it with do_waitpid. Returns pid or -1. * Programs using mmap/VMA or expecting a shared...`
-
-## headers/seccomp_bpf.h
-Imported by: `kernel/proc_sec.c`, `kernel/seccomp_bpf.c`, `tests/test_seccomp_bpf.c`
-- `sbpf_check` (function) `headers/seccomp_bpf.h:96` `int sbpf_check(const sbpf_insn *prog, unsigned len, unsigned short *scratch);` -- Validate a program before it ever runs: 1..SBPF_MAX_INSNS instructions, only the opcodes Linux accepts for seccomp...
-- `sbpf_run` (function) `headers/seccomp_bpf.h:101` `unsigned int sbpf_run(const sbpf_insn *prog, unsigned len, const sbpf_data *d);` -- Run a program sbpf_check accepted over one syscall's data; returns the 32-bit action.
-- `sbpf_action_rank` (function) `headers/seccomp_bpf.h:105` `int sbpf_action_rank(unsigned int action);` -- Restrictiveness rank of an action (0 = most restrictive): the order * stacked filters are combined in.
-
-## headers/select_map.h
-Imported by: `arch/arm64/linux_sys.c`, `kernel/select.c`, `tests/test_select_map.c`
-- `select_fd_isset` (function) `headers/select_map.h:37` `static inline int select_fd_isset(const unsigned char *set, int fd)`
-- `select_fd_put` (function) `headers/select_map.h:41` `static inline void select_fd_put(unsigned char *set, int fd)`
-- `select_poll_count` (function) `headers/select_map.h:46` `static inline unsigned select_poll_count(const unsigned char *r,
-                                ...` -- int fd; short events; short revents; } select_pollfd_t; static inline int select_fd_isset(const unsigned char *set...
-- `select_poll_build` (function) `headers/select_map.h:66` `static inline unsigned select_poll_build(select_pollfd_t *pfd,
-                                  ...` -- Docstring: Build the pollfd array for the fds the sets request.
-- `select_poll_result` (function) `headers/select_map.h:95` `static inline unsigned select_poll_result(unsigned char *rout,
-                                  ...` -- Docstring: Map poll revents into fresh result sets (Linux classes).
-- `select_poll_badfd` (function) `headers/select_map.h:131` `static inline int select_poll_badfd(const select_pollfd_t *pfd,
-                                 ...` -- (rv & (SELECT_POLLOUT | SELECT_POLLERR))) { select_fd_put(wout, fd); any = 1; } if (eout && select_fd_isset(ein, fd)...
-
-## headers/settings.h
-Imported by: `arch/arm64/devices.c`, `arch/arm64/main.c`, `drivers/usbhid.c`, `kernel.c`, `kernel/console_in.c`, `kernel/sched.c`, `kernel/settings.c`, `kernel/shell.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `kernel/vga_fb.c`
-- `settings_init` (function) `headers/settings.h:16` `void settings_init(void);` -- Docstring: Load the saved file and apply every valid line.
-- `settings_set` (function) `headers/settings.h:19` `int settings_set(const char *key, const char *value);` -- Docstring: Validate and apply one value.
-- `settings_get` (function) `headers/settings.h:21` `int settings_get(int id, char *value);` -- Docstring: Validate and apply one value.
-- `settings_poll` (function) `headers/settings.h:25` `void settings_poll(int now);` -- Docstring: Save when something changed since the last save.
-- `settings_clock_text` (function) `headers/settings.h:30` `int settings_clock_text(char *out);` -- Docstring: The taskbar clock as chosen: its text (SETTINGS_CLOCK_MAX * bytes, 0 without a clock) and the most...
-- `settings_clock_chars` (function) `headers/settings.h:31` `int settings_clock_chars(void);`
-- `settings_pointer_buttons` (function) `headers/settings.h:34` `int settings_pointer_buttons(int buttons);` -- Docstring: Every mouse driver passes its buttons (bit 0 left, bit 1 right) * and wheel steps through these.
-- `settings_pointer_wheel` (function) `headers/settings.h:35` `int settings_pointer_wheel(int ticks);`
-- `settings_pointer_scale` (function) `headers/settings.h:38` `int settings_pointer_scale(int axis, int delta);` -- Docstring: Pixels for a raw movement; axis 0 is x, 1 is y.
-- `spec` (function) `headers/settings.h:40` `* spec ("-" when empty), min, max, step, value. out holds SETTINGS_ROW_MAX * bytes. Returns the length, -2 past the...`
-
-## headers/settings_model.h
-Imported by: `arch/arm64/main.c`, `kernel/settings.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `kernel/vga_fb.c`, `tests/test_settings.c`
-- `set_streq` (function) `headers/settings_model.h:66` `static inline int set_streq(const char *a, const char *b)`
-- `set_find` (function) `headers/settings_model.h:72` `static inline int set_find(const char *key)` -- { "Sound", "volume", "Volume (%)", SET_INT, "", 0, 100, 5 }, { "Network", "name_server", "Name server (DNS)"...
-- `set_parse_int` (function) `headers/settings_model.h:81` `static inline int set_parse_int(const char *s, int *out)` -- Docstring: Decimal with an optional sign, whole string, bounded so it * cannot overflow.
-- `set_enum_word` (function) `headers/settings_model.h:95` `static inline int set_enum_word(const char *spec, int idx, char *out, int cap)` -- Docstring: Copy word idx of an "a|b|c" spec.
-- `set_parse_size` (function) `headers/settings_model.h:108` `static inline int set_parse_size(const char *s, int *w, int *h)` -- the last one or when it does not fit. static inline int set_enum_word(const char *spec, int idx, char *out, int cap)...
-- `set_name_ok` (function) `headers/settings_model.h:125` `static inline int set_name_ok(const char *s)` -- Docstring: A name setting never carries a path: letters, digits, dot, * dash and underscore, not starting with a dot.
-- `set_parse_value` (function) `headers/settings_model.h:139` `static inline int set_parse_value(int id, const char *text, int *out)` -- Docstring: Validate text for a numeric kind and produce its value. * Returns 0 when it is out of range, unknown or...
-- `set_format_value` (function) `headers/settings_model.h:165` `static inline void set_format_value(int id, int v, char *out)` -- Docstring: Text of a numeric kind's value, the inverse of * set_parse_value. out holds SET_VALUE_MAX bytes.
-- `set_split_line` (function) `headers/settings_model.h:189` `static inline int set_split_line(char *line, char **key, char **value)` -- Docstring: Split a "key=value" configuration line in place.
-- `set_shift_clock` (function) `headers/settings_model.h:206` `static inline int set_shift_clock(int *h, int *m, int offset)` -- Docstring: Move a wall-clock hour and minute by a signed number of minutes, wrapping around midnight.
-- `set_month_days` (function) `headers/settings_model.h:215` `static inline int set_month_days(int year, int month)`
-- `set_shift_date` (function) `headers/settings_model.h:222` `static inline void set_shift_date(int *year, int *month, int *day, int days)` -- while (t < 0) { t += 1440; days--; } while (t >= 1440) { t -= 1440; days++; } h = t / 60; m = t % 60; return days; }...
-- `set_parse_address` (function) `headers/settings_model.h:234` `static inline int set_parse_address(const char *s, unsigned char out[4])` -- /** Docstring: Move a date to the day before, itself or the day after. static inline void set_shift_date(int *year...
-
-## headers/shell.h
-Depends on: `headers/cred.h`, `headers/kernel.h`, `headers/kernel/console_in.h`
-Imported by: `kernel/editor.c`, `kernel/shell.c`, `kernel/syscalls.c`
-- `shell_readline_buf` (function) `headers/shell.h:19` `void shell_readline_buf(char *buf, int size);` -- Read one line into buf with arrow-key editing; used by the built-in * editor to edit file text.
-- `shell_parse` (function) `headers/shell.h:22` `int shell_parse(char *line, char **argv, int max_args);` -- Read one line into buf with arrow-key editing; used by the built-in * editor to edit file text. void...
-- `shell_parse_long` (function) `headers/shell.h:30` `int shell_parse_long(const char *s, long *out);` -- Strict signed decimal parse for numeric shell/editor operands: an optional sign followed by at least one digit...
-- `shell_parse_pid` (function) `headers/shell.h:35` `int shell_parse_pid(const char *s, int min_pid, int *out);` -- Bounded pid parse: strict shell_parse_long plus min_pid <= pid < MAX_PROCS.
-- `shell_login_post` (function) `headers/shell.h:40` `int shell_login_post(const cred_t *c);` -- Post a login-session request the native shell picks up when it regains control: it swaps in c's identity until `exit`.
-- `shell_cmd_sh` (function) `headers/shell.h:45` `int shell_cmd_sh(int argc, char **argv);` -- Execute a shell script: read `path` line by line, skip blanks and `#` comments, parse each line and dispatch it...
-
-## headers/sign.h
-Imported by: `kernel/ed25519.c`, `kernel/loader.c`, `tests/test_sign.c`
-- `sign_pubkey` (function) `headers/sign.h:47` `static inline const unsigned char *sign_pubkey(unsigned id)` -- Docstring: Look up the trusted public key for a key id. * Answers 0 for unknown ids and for the unprovisioned slot.
-- `ed_sha512_init` (function) `headers/sign.h:69` `void ed_sha512_init(ed_sha *c);`
-- `ed_sha512_update` (function) `headers/sign.h:70` `void ed_sha512_update(ed_sha *c, const unsigned char *data, unsigned long len);`
-- `ed_sha512_final` (function) `headers/sign.h:71` `void ed_sha512_final(ed_sha *c, unsigned char out[64]);`
-- `ed25519_verify` (function) `headers/sign.h:75` `int ed25519_verify(const unsigned char sig[64], const unsigned char *msg, unsigned long msglen, const unsigned char...` -- Docstring: Verify an Ed25519 signature, 1 valid else 0. * See kernel/ed25519.c for the full contract.
-
-## headers/smp.h
-Depends on: `headers/spinlock.h`
-Imported by: `kernel.c`, `kernel/mm/tlb.c`, `kernel/sched.c`, `kernel/shell.c`, `smp.c`
-- `smp_init` (function) `headers/smp.h:41` `void smp_init(void);`
-- `smp_ap_entry` (function) `headers/smp.h:42` `void smp_ap_entry(void);`
-- `smp_ipi_broadcast` (function) `headers/smp.h:43` `void smp_ipi_broadcast(int vector);` -- PIT-anchored LAPIC calibration (ticks per 10 ms at divide-by-16).
-- `smp_nmi_broadcast` (function) `headers/smp.h:44` `void smp_nmi_broadcast(void);` -- PIT-anchored LAPIC calibration (ticks per 10 ms at divide-by-16).
-
-## headers/spawn.h
-Depends on: `headers/kernel.h`, `headers/sched.h`, `headers/vma.h`
-Imported by: `arch/arm64/process.c`, `arch/arm64/task.c`, `kernel/sched.c`, `kernel/shell.c`, `kernel/spawn.c`, `kernel/syscalls.c`, `progs/arm64/a64proc.c`
-- `spawn_backup` (function) `headers/spawn.h:28` `int spawn_backup(spawn_ctx_t *ctx);` -- Docstring: Save the caller shared-window view into ctx.
-- `spawn_restore` (function) `headers/spawn.h:31` `void spawn_restore(spawn_ctx_t *ctx);` -- Docstring: Save the caller shared-window view into ctx.
-- `spawn_validate_argv` (function) `headers/spawn.h:34` `int spawn_validate_argv(int argc, const char **uargv);` -- Docstring: Save the caller shared-window view into ctx.
-- `spawn_copy_argv` (function) `headers/spawn.h:39` `char **spawn_copy_argv(int argc, const char **uargv);` -- Docstring: Copy user argv into kernel memory, zero terminated.
-- `spawn_free_argv` (function) `headers/spawn.h:42` `void spawn_free_argv(char **kargv, int argc);` -- Docstring: Copy user argv into kernel memory, zero terminated.
-- `spawn_load_image` (function) `headers/spawn.h:45` `unsigned char *spawn_load_image(const char *resolved, unsigned *size_out);` -- Docstring: Copy user argv into kernel memory, zero terminated.
-- `spawn_image_owner` (function) `headers/spawn.h:46` `int spawn_image_owner(const char *resolved, uint32_t *uid, uint32_t *gid, uint32_t *mode);`
-- `spawn_execute` (function) `headers/spawn.h:50` `int spawn_execute(const char *resolved, const char *redirect, unsigned char *data, unsigned data_size, int argc...` -- Docstring: Copy user argv into kernel memory, zero terminated.
-
-## headers/spinlock.h
-Depends on: `headers/arch/cpu_ops.h`
-Imported by: `drivers/pcm2.c`, `headers/futex.h`, `headers/kernel.h`, `headers/percpu_rq.h`, `headers/rcu.h`, `headers/sched.h`, `headers/smp.h`, `headers/sync.h`, `kernel/mm/tlb.c`
-- `spin_init` (function) `headers/spinlock.h:48` `static inline void spin_init(spinlock_t *lock)`
-- `spin_save_irq` (function) `headers/spinlock.h:58` `static inline irqflags_t spin_save_irq(void)` -- Host unit-test variants (tests/test_sync.c, `make test-sync`): cli/sti and pushf/popf are privileged and fault in...
-- `spin_restore_irq` (function) `headers/spinlock.h:59` `static inline void spin_restore_irq(irqflags_t flags)`
-- `spin_lock` (function) `headers/spinlock.h:60` `static inline void spin_lock(spinlock_t *lock)`
-- `spin_unlock` (function) `headers/spinlock.h:66` `static inline void spin_unlock(spinlock_t *lock)`
-- `spin_lock_irqsave` (function) `headers/spinlock.h:70` `static inline void spin_lock_irqsave(spinlock_t *lock, irqflags_t *flags)`
-- `spin_unlock_irqrestore` (function) `headers/spinlock.h:77` `static inline void spin_unlock_irqrestore(spinlock_t *lock, irqflags_t flags)`
-- `spin_unlock_keep_irq` (function) `headers/spinlock.h:82` `static inline void spin_unlock_keep_irq(spinlock_t *lock)`
-- `spin_trylock` (function) `headers/spinlock.h:86` `static inline int spin_trylock(spinlock_t *lock)`
-- `spin_save_irq` (function) `headers/spinlock.h:94` `static inline irqflags_t spin_save_irq(void)` -- __sync_lock_release(&lock->locked); } static inline void spin_unlock_keep_irq(spinlock_t *lock) {...
-- `spin_restore_irq` (function) `headers/spinlock.h:99` `static inline void spin_restore_irq(irqflags_t flags)` -- } static inline int spin_trylock(spinlock_t *lock) { int was = __sync_lock_test_and_set(&lock->locked, 1); if (!was)...
-- `spin_lock` (function) `headers/spinlock.h:107` `static inline void spin_lock(spinlock_t *lock)` -- Acquire the lock and disable interrupts.
-- `spin_unlock` (function) `headers/spinlock.h:118` `static inline void spin_unlock(spinlock_t *lock)` -- Release the lock and re-enable interrupts.
-- `spin_unlock_keep_irq` (function) `headers/spinlock.h:130` `static inline void spin_unlock_keep_irq(spinlock_t *lock)` -- Release the lock WITHOUT touching interrupts (IF stays as-is).
-- `spin_unlock_irqrestore` (function) `headers/spinlock.h:150` `static inline void spin_unlock_irqrestore(spinlock_t *lock, irqflags_t flags)` -- Release the lock and restore the saved interrupt state.
-
-## headers/startmenu.h
-Imported by: `drivers/kbd.c`, `kernel/shell.c`, `kernel/startmenu.c`, `kernel/vga_fb.c`
-- `startmenu_init` (function) `headers/startmenu.h:21` `void startmenu_init(void);` -- #define STARTMENU_CMD_MAX 64 /** Docstring: Keys the menu understands beside printable ASCII. enum { SM_KEY_UP =...
-- `startmenu_icon` (function) `headers/startmenu.h:23` `const unsigned char *startmenu_icon(const char *name);` -- /** Docstring: Keys the menu understands beside printable ASCII. enum { SM_KEY_UP = 0x101, SM_KEY_DOWN, SM_KEY_PGUP...
-- `startmenu_is_open` (function) `headers/startmenu.h:25` `int startmenu_is_open(void);` -- SM_KEY_UP = 0x101, SM_KEY_DOWN, SM_KEY_PGUP, SM_KEY_PGDN, SM_KEY_ENTER, SM_KEY_ESC, SM_KEY_BACKSPACE }; /**...
-- `startmenu_toggle` (function) `headers/startmenu.h:27` `void startmenu_toggle(void);` -- SM_KEY_PGUP, SM_KEY_PGDN, SM_KEY_ENTER, SM_KEY_ESC, SM_KEY_BACKSPACE }; /** Docstring: Read the catalogue; once...
-- `startmenu_close` (function) `headers/startmenu.h:29` `void startmenu_close(void);` -- SM_KEY_ENTER, SM_KEY_ESC, SM_KEY_BACKSPACE }; /** Docstring: Read the catalogue; once, outside interrupt context....
-- `startmenu_key` (function) `headers/startmenu.h:31` `void startmenu_key(int key);` -- SM_KEY_BACKSPACE }; /** Docstring: Read the catalogue; once, outside interrupt context. void startmenu_init(void)...
-- `startmenu_pointer` (function) `headers/startmenu.h:33` `void startmenu_pointer(int x, int y, int wheel, int click);` -- /** Docstring: Read the catalogue; once, outside interrupt context. void startmenu_init(void); /** Docstring: 32x32...
-- `startmenu_draw` (function) `headers/startmenu.h:35` `void startmenu_draw(void);` -- void startmenu_init(void); /** Docstring: 32x32 RGBA icon of the entry called name, null when absent. const unsigned...
-- `startmenu_take` (function) `headers/startmenu.h:38` `int startmenu_take(char *out, int cap);` -- Docstring: Hand over the chosen command once, for the launch that must * run in the tick's context.
-- `startmenu_report` (function) `headers/startmenu.h:40` `void startmenu_report(void);` -- Docstring: Hand over the chosen command once, for the launch that must * run in the tick's context.
+Imported by: `arch/common/absent.c`, `arch/common/linux_sys.c`, `arch/common/main.c`, `arch/common/net_mmio.c`, `drivers/intel_nic.c`, `drivers/virtio_net.c`, `headers/net/rtl8139.h`, `headers/tls_port.h`, `kernel.c`, `kernel/kfd_io.c`, `kernel/minifetch.c`, `kernel/select.c`, `kernel/shell.c`, `kernel/syscalls.c`, `kernel/syscalls_desktop.c`, `net/net.c`, `net/net_config.c`, `net/rtl8139.c`
+- `net_init` (function) `headers/net.h:111` `void net_init(void);`
+- `net_counters` (function) `headers/net.h:113` `void net_counters(unsigned int *tx_frames, unsigned int *rx_frames);` -- net_connect / socket fds are NET_FD_BASE + index for Linux syscalls and * 0..NET_SOCKETS-1 for the libc-style...
+- `net_sys_is_socket` (function) `headers/net.h:115` `int net_sys_is_socket(long fd);` -- net_connect / socket fds are NET_FD_BASE + index for Linux syscalls and * 0..NET_SOCKETS-1 for the libc-style...
+- `net_sys_setsockopt` (function) `headers/net.h:116` `long net_sys_setsockopt(long fd, long level, long name, long val, long len);`
+- `net_sys_getsockopt` (function) `headers/net.h:117` `long net_sys_getsockopt(long fd, long level, long name, long val, long lenp);`
+- `net_sys_getsockname` (function) `headers/net.h:118` `long net_sys_getsockname(long fd, long addr, long lenp);`
+- `net_sys_getpeername` (function) `headers/net.h:119` `long net_sys_getpeername(long fd, long addr, long lenp);`
+- `net_sys_sendmsg` (function) `headers/net.h:120` `long net_sys_sendmsg(long fd, long msg, long flags);`
+- `net_sys_recvmsg` (function) `headers/net.h:121` `long net_sys_recvmsg(long fd, long msg, long flags);`
+- `net_sys_sendmmsg` (function) `headers/net.h:122` `long net_sys_sendmmsg(long fd, long vec, long vlen, long flags);`
+- `net_sys_fcntl` (function) `headers/net.h:123` `long net_sys_fcntl(long fd, long cmd, long arg);`
+- `net_sys_ioctl` (function) `headers/net.h:124` `long net_sys_ioctl(long fd, long req, long arg);`
+- `net_sys_is_unix` (function) `headers/net.h:128` `int net_sys_is_unix(long fd);` -- AF_UNIX socket pairs: socketpair(2) plus the per-end read/write/poll verbs the fd dispatch routes to.
+- `net_sys_unix_socketpair` (function) `headers/net.h:129` `long net_sys_unix_socketpair(long family, long type, long protocol, long sv);`
+- `net_sys_unix_recv` (function) `headers/net.h:130` `long net_sys_unix_recv(long fd, long buf, long len, long flags);`
+- `net_sys_unix_send` (function) `headers/net.h:131` `long net_sys_unix_send(long fd, long buf, long len, long flags);`
+- `net_sys_unix_revents` (function) `headers/net.h:132` `int net_sys_unix_revents(long fd);`
+- `net_sys_unix_fcntl` (function) `headers/net.h:133` `long net_sys_unix_fcntl(long fd, long cmd, long arg);`
+- `net_sys_unix_ioctl` (function) `headers/net.h:134` `long net_sys_unix_ioctl(long fd, long req, long arg);`
+- `net_register_symbols` (function) `headers/net.h:135` `void net_register_symbols(void);`
+- `net_cmd_status` (function) `headers/net.h:138` `void net_cmd_status(void);` -- AF_UNIX socket pairs: socketpair(2) plus the per-end read/write/poll verbs the fd dispatch routes to.
+- `net_cmd_ping` (function) `headers/net.h:139` `void net_cmd_ping(const char *ip_text);`
+- `net_get_addrs` (function) `headers/net.h:140` `void net_get_addrs(unsigned char mac_out[NET_ETH_ALEN], unsigned char ip_out[4]);`
+- `net_cmd_dns` (function) `headers/net.h:141` `void net_cmd_dns(const char *host);`
+- `net_open` (function) `headers/net.h:144` `int net_open(void);` -- long net_sys_unix_recv(long fd, long buf, long len, long flags); long net_sys_unix_send(long fd, long buf, long len...
+- `net_connect` (function) `headers/net.h:145` `int net_connect(const char *host, unsigned short port);`
+- `net_send` (function) `headers/net.h:146` `int net_send(int fd, const char *buf, int len);`
+- `net_recv` (function) `headers/net.h:147` `int net_recv(int fd, char *buf, int len);`
+- `net_recv_timeout` (function) `headers/net.h:149` `int net_recv_timeout(int fd, char *buf, int len, unsigned long timeout_ms);` -- void net_register_symbols(void); /* Shell commands void net_cmd_status(void); void net_cmd_ping(const char...
+- `net_close` (function) `headers/net.h:150` `void net_close(int fd);`
+- `demux` (function) `headers/net.h:156` `* segment through the production demux (httpd selftest). */ int net_listen(unsigned short port);`
+- `net_accept_nb` (function) `headers/net.h:158` `int net_accept_nb(int fd);`
+- `net_accept` (function) `headers/net.h:159` `int net_accept(int fd, unsigned long timeout_ms);`
+- `net_sock_state` (function) `headers/net.h:160` `int net_sock_state(int fd);`
+- `net_sock_seq` (function) `headers/net.h:161` `int net_sock_seq(int fd, unsigned *seq_out, unsigned *ack_out);`
+- `net_test_inject_tcp` (function) `headers/net.h:162` `int net_test_inject_tcp(const unsigned char peer[4], unsigned short pport, unsigned short lport, unsigned char...`
+- `net_sys_socket` (function) `headers/net.h:167` `long net_sys_socket(long a1, long a2, long a3);` -- index, or -1). net_accept_nb takes an established child without waiting; net_accept waits up to timeout_ms....
+- `net_sys_connect` (function) `headers/net.h:168` `long net_sys_connect(long fd, long sockaddr, long addrlen);`
+- `net_sys_bind` (function) `headers/net.h:169` `long net_sys_bind(long fd, long sockaddr, long addrlen);`
+- `net_sys_listen` (function) `headers/net.h:170` `long net_sys_listen(long fd, long backlog);`
+- `net_sys_accept` (function) `headers/net.h:171` `long net_sys_accept(long fd, long sockaddr, long addrlen);`
+- `net_sys_accept4` (function) `headers/net.h:172` `long net_sys_accept4(long fd, long sockaddr, long addrlen, long flags);`
+- `net_sys_sendto` (function) `headers/net.h:173` `long net_sys_sendto(long fd, long buf, long len, long flags, long to, long tolen);`
+- `net_sys_recvfrom` (function) `headers/net.h:174` `long net_sys_recvfrom(long fd, long buf, long len, long flags, long from, long fromlen);`
+- `net_sys_shutdown` (function) `headers/net.h:175` `long net_sys_shutdown(long fd, long how);`
+- `net_sys_close` (function) `headers/net.h:176` `long net_sys_close(long fd);`
+- `net_sys_poll` (function) `headers/net.h:177` `long net_sys_poll(long fds, long nfds, long timeout_ms);`
+- `net_fd_revents` (function) `headers/net.h:178` `int net_fd_revents(long fd);`
+- `net_fd_cookie` (function) `headers/net.h:180` `unsigned long long net_fd_cookie(long fd);` -- /* Linux syscall ABI (sockaddr_in layout matches Linux) long net_sys_socket(long a1, long a2, long a3); long...
+- `net_sys_dns` (function) `headers/net.h:181` `long net_sys_dns(long host);`
+- `net_time_ms` (function) `headers/net.h:184` `unsigned long net_time_ms(void);` -- long net_sys_listen(long fd, long backlog); long net_sys_accept(long fd, long sockaddr, long addrlen); long...
+- `net_rx_handle_frame` (function) `headers/net.h:188` `void net_rx_handle_frame(const unsigned char *frame, unsigned len);` -- Demux entry point the rtl8139 driver (rtl8139.c) calls for every * frame drained from the RX ring; lives in net.c.
+- `stack` (function) `headers/net.h:191` `* the stack (dropped fragments);`
+- `tls_free_fd` (function) `headers/net.h:199` `void tls_free_fd(int fd);` -- TLS sessions attached to socket fds (tls.c); net_sys_close frees them.
 
 
 Next: [API_p7.md](API_p7.md)

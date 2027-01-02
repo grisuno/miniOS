@@ -1,500 +1,500 @@
-# Symbols (page 27 of 33)
+# Symbols (page 27 of 36)
 Previous: [SYMBOLS_p26.md](SYMBOLS_p26.md)
 
 | Symbol | Kind | File:Line | Signature |
 |--------|------|-----------|-----------|
-| `NUKLEAR_THEME_H` | macro | `progs/nuklear/nuklear_theme.h:2` | `#define NUKLEAR_THEME_H` |
-| `nk_context` | struct | `progs/nuklear/nuklear_theme.h:59` | `` |
-| `nk_theme_active` | function | `progs/nuklear/nuklear_theme.h:62` | `int nk_theme_active(char *dst, int cap);` |
-| `nk_theme_apply` | function | `progs/nuklear/nuklear_theme.h:68` | `int nk_theme_apply(struct nk_context *ctx, const char *name);` |
-| `nk_theme_probe` | function | `progs/nuklear/nuklear_theme.h:65` | `int nk_theme_probe(const char *name, unsigned char rgb[NK_THEME_KEY_COUNT][3]);` |
-| `PAINT_DEFAULT_PATH` | macro | `progs/paint/paint.c:43` | `#define PAINT_DEFAULT_PATH` |
-| `PAINT_FILE_BTN_W` | macro | `progs/paint/paint.c:45` | `#define PAINT_FILE_BTN_W` |
-| `PAINT_FILE_MAX` | macro | `progs/paint/paint.c:37` | `#define PAINT_FILE_MAX` |
-| `PAINT_FRAME_ATTEMPTS` | macro | `progs/paint/paint.c:47` | `#define PAINT_FRAME_ATTEMPTS` |
-| `PAINT_FRAME_MS` | macro | `progs/paint/paint.c:46` | `#define PAINT_FRAME_MS` |
-| `PAINT_H` | macro | `progs/paint/paint.c:34` | `#define PAINT_H` |
-| `PAINT_N` | macro | `progs/paint/paint.c:35` | `#define PAINT_N` |
-| `PAINT_NCOLORS` | macro | `progs/paint/paint.c:48` | `#define PAINT_NCOLORS` |
-| `PAINT_NSIZES` | macro | `progs/paint/paint.c:49` | `#define PAINT_NSIZES` |
-| `PAINT_NTOOLS` | macro | `progs/paint/paint.c:50` | `#define PAINT_NTOOLS` |
-| `PAINT_PANEL_TITLE` | macro | `progs/paint/paint.c:44` | `#define PAINT_PANEL_TITLE` |
-| `PAINT_PATH_MAX` | macro | `progs/paint/paint.c:36` | `#define PAINT_PATH_MAX` |
-| `PAINT_PNG_MAX` | macro | `progs/paint/paint.c:40` | `#define PAINT_PNG_MAX` |
-| `PAINT_PNG_MAX_DIM` | macro | `progs/paint/paint.c:41` | `#define PAINT_PNG_MAX_DIM` |
-| `PAINT_STATUS_MAX` | macro | `progs/paint/paint.c:38` | `#define PAINT_STATUS_MAX` |
-| `PAINT_TITLE` | macro | `progs/paint/paint.c:42` | `#define PAINT_TITLE` |
-| `PAINT_TOOL_BRUSH` | macro | `progs/paint/paint.c:53` | `#define PAINT_TOOL_BRUSH` |
-| `PAINT_TOOL_CIRCLE` | macro | `progs/paint/paint.c:56` | `#define PAINT_TOOL_CIRCLE` |
-| `PAINT_TOOL_ERASER` | macro | `progs/paint/paint.c:58` | `#define PAINT_TOOL_ERASER` |
-| `PAINT_TOOL_FILL` | macro | `progs/paint/paint.c:57` | `#define PAINT_TOOL_FILL` |
-| `PAINT_TOOL_LINE` | macro | `progs/paint/paint.c:54` | `#define PAINT_TOOL_LINE` |
-| `PAINT_TOOL_RECT` | macro | `progs/paint/paint.c:55` | `#define PAINT_TOOL_RECT` |
-| `PAINT_UI_MEMORY` | macro | `progs/paint/paint.c:39` | `#define PAINT_UI_MEMORY` |
-| `PAINT_W` | macro | `progs/paint/paint.c:33` | `#define PAINT_W` |
-| `STBI_NO_STDIO` | macro | `progs/paint/paint.c:29` | `#define STBI_NO_STDIO` |
-| `STBI_ONLY_PNG` | macro | `progs/paint/paint.c:28` | `#define STBI_ONLY_PNG` |
-| `STB_IMAGE_IMPLEMENTATION` | macro | `progs/paint/paint.c:27` | `#define STB_IMAGE_IMPLEMENTATION` |
-| `main` | function | `progs/paint/paint.c:993` | `int main(int argc, char **argv)` |
-| `paint_adler` | function | `progs/paint/paint.c:297` | `static unsigned long paint_adler(const unsigned char *p, unsigned long n)` |
-| `paint_blit` | function | `progs/paint/paint.c:550` | `static void paint_blit(int ox, int oy)` |
-| `paint_circle_fill` | function | `progs/paint/paint.c:162` | `static int paint_circle_fill(unsigned char *buf, int w, int h, int cx,                           ...` |
-| `paint_clamp` | function | `progs/paint/paint.c:93` | `static int paint_clamp(int v, int lo, int hi)` |
-| `paint_crc_init` | function | `progs/paint/paint.c:273` | `static void paint_crc_init(void)` |
-| `paint_crc_update` | function | `progs/paint/paint.c:286` | `static unsigned long paint_crc_update(unsigned long c,                                       cons...` |
-| `paint_dab` | function | `progs/paint/paint.c:109` | `static void paint_dab(unsigned char *buf, int w, int h, int x, int y,                       unsig...` |
-| `paint_flood` | function | `progs/paint/paint.c:180` | `static int paint_flood(unsigned char *buf, int w, int h, int x, int y,                        uns...` |
-| `paint_gui_run` | function | `progs/paint/paint.c:943` | `static void paint_gui_run(void)` |
-| `paint_handle_input` | function | `progs/paint/paint.c:578` | `static void paint_handle_input(struct nk_context *ctx)` |
-| `paint_ink` | function | `progs/paint/paint.c:571` | `static unsigned char paint_ink(void)` |
-| `paint_line` | function | `progs/paint/paint.c:120` | `static int paint_line(unsigned char *buf, int w, int h, int x0, int y0,                       int...` |
-| `paint_load_file` | function | `progs/paint/paint.c:462` | `static int paint_load_file(const char *path)` |
-| `paint_nearest` | function | `progs/paint/paint.c:224` | `static int paint_nearest(const unsigned char *pal, unsigned r, unsigned g,                       ...` |
-| `paint_pal` | function | `progs/paint/paint.c:241` | `static const unsigned char *paint_pal(void)` |
-| `paint_path_ok` | function | `progs/paint/paint.c:252` | `static int paint_path_ok(const char *p)` |
-| `paint_pattern_present` | function | `progs/paint/paint.c:721` | `static int paint_pattern_present(int fw, int fh, int fp, int *ox, int *oy)` |
-| `paint_plot` | function | `progs/paint/paint.c:100` | `static int paint_plot(unsigned char *buf, int w, int h, int x, int y,                       unsig...` |
-| `paint_png_encode` | function | `progs/paint/paint.c:334` | `static long paint_png_encode(unsigned char *dst, unsigned long cap,                              ...` |
-| `paint_put_bytes` | function | `progs/paint/paint.c:321` | `static int paint_put_bytes(unsigned char *dst, unsigned long cap,                            unsi...` |
-| `paint_put_u32` | function | `progs/paint/paint.c:309` | `static int paint_put_u32(unsigned char *dst, unsigned long cap,                          unsigned...` |
-| `paint_rect_fill` | function | `progs/paint/paint.c:145` | `static int paint_rect_fill(unsigned char *buf, int w, int h, int x0, int y0,                     ...` |
-| `paint_save_file` | function | `progs/paint/paint.c:515` | `static int paint_save_file(const char *path)` |
-| `paint_selftest` | function | `progs/paint/paint.c:756` | `static int paint_selftest(void)` |
-| `paint_ui_build` | function | `progs/paint/paint.c:637` | `static void paint_ui_build(struct nk_context *ctx)` |
-| `BK_H` | macro | `progs/piano/piano.c:193` | `#define BK_H` |
-| `BK_W` | macro | `progs/piano/piano.c:192` | `#define BK_W` |
-| `BTN_GAP` | macro | `progs/piano/piano.c:548` | `#define BTN_GAP` |
-| `BTN_W` | macro | `progs/piano/piano.c:547` | `#define BTN_W` |
-| `CTRL_H` | macro | `progs/piano/piano.c:546` | `#define CTRL_H` |
-| `CTRL_Y` | macro | `progs/piano/piano.c:545` | `#define CTRL_Y` |
-| `FX_DELAY_CAP` | macro | `progs/piano/piano.c:407` | `#define FX_DELAY_CAP` |
-| `FX_DELAY_MAX_MS` | macro | `progs/piano/piano.c:408` | `#define FX_DELAY_MAX_MS` |
-| `FX_FEEDBACK` | macro | `progs/piano/piano.c:409` | `#define FX_FEEDBACK` |
-| `FX_TREM_FREQ` | macro | `progs/piano/piano.c:411` | `#define FX_TREM_FREQ` |
-| `FX_WET` | macro | `progs/piano/piano.c:410` | `#define FX_WET` |
-| `KBD_NO_NOTE` | macro | `progs/piano/piano.c:297` | `#define KBD_NO_NOTE` |
-| `KEY_H` | macro | `progs/piano/piano.c:191` | `#define KEY_H` |
-| `KEY_W` | macro | `progs/piano/piano.c:190` | `#define KEY_W` |
-| `KEY_Y` | macro | `progs/piano/piano.c:194` | `#define KEY_Y` |
-| `MAX_AUDIO_MS` | macro | `progs/piano/piano.c:76` | `#define MAX_AUDIO_MS` |
-| `MAX_VOICES` | macro | `progs/piano/piano.c:221` | `#define MAX_VOICES` |
-| `NCTRLS` | macro | `progs/piano/piano.c:561` | `#define NCTRLS` |
-| `NKEYS` | macro | `progs/piano/piano.c:209` | `#define NKEYS` |
-| `PCM_BUF` | macro | `progs/piano/piano.c:63` | `#define PCM_BUF` |
-| `PCM_FRAG` | macro | `progs/piano/piano.c:62` | `#define PCM_FRAG` |
-| `PIANO_BASE_MIDI` | macro | `progs/piano/piano.c:195` | `#define PIANO_BASE_MIDI` |
-| `PIANO_FRAME_MS` | macro | `progs/piano/piano.c:84` | `#define PIANO_FRAME_MS` |
-| `PIANO_FRAME_PERIOD` | macro | `progs/piano/piano.c:91` | `#define PIANO_FRAME_PERIOD` |
-| `PIANO_OCTAVES` | macro | `progs/piano/piano.c:196` | `#define PIANO_OCTAVES` |
-| `RATE` | macro | `progs/piano/piano.c:61` | `#define RATE` |
-| `SYS_PCM2_CLOSE` | macro | `progs/piano/piano.c:59` | `#define SYS_PCM2_CLOSE` |
-| `SYS_PCM2_OPEN` | macro | `progs/piano/piano.c:57` | `#define SYS_PCM2_OPEN` |
-| `SYS_PCM2_WRITE` | macro | `progs/piano/piano.c:58` | `#define SYS_PCM2_WRITE` |
-| `UI_MEMORY` | macro | `progs/piano/piano.c:54` | `#define UI_MEMORY` |
-| `clamp_midi` | function | `progs/piano/piano.c:234` | `static int clamp_midi(int m)` |
-| `ctrl_active` | function | `progs/piano/piano.c:567` | `static int ctrl_active(int id)` |
-| `ctrl_hit` | function | `progs/piano/piano.c:563` | `static int ctrl_hit(int id, int mx, int my)` |
-| `ctrl_press` | function | `progs/piano/piano.c:577` | `static void ctrl_press(int id)` |
-| `fx_configure` | function | `progs/piano/piano.c:421` | `static void fx_configure(int delay_ms, int tremolo_pct, int clip, int vol)` |
-| `fx_process` | function | `progs/piano/piano.c:440` | `static float fx_process(float x)` |
-| `hit_key` | function | `progs/piano/piano.c:518` | `static int hit_key(int mx, int my)` |
-| `hit_velocity` | function | `progs/piano/piano.c:535` | `static int hit_velocity(int key, int my)` |
-| `kbd_all_off` | function | `progs/piano/piano.c:333` | `static void kbd_all_off(void)` |
-| `kbd_semitone` | function | `progs/piano/piano.c:298` | `static int kbd_semitone(int code)` |
-| `key_rect` | function | `progs/piano/piano.c:511` | `static void key_rect(int key, int *x, int *y, int *w, int *h)` |
-| `main` | function | `progs/piano/piano.c:1042` | `int main(int argc, char **argv)` |
-| `midi_to_key` | function | `progs/piano/piano.c:211` | `static int midi_to_key(int midi)` |
-| `note_off_key` | function | `progs/piano/piano.c:268` | `static void note_off_key(int key)` |
-| `note_off_sc` | function | `progs/piano/piano.c:353` | `static void note_off_sc(int code)` |
-| `note_on_key` | function | `progs/piano/piano.c:281` | `static void note_on_key(int key, int midi, int vel)` |
-| `note_on_sc` | function | `progs/piano/piano.c:339` | `static void note_on_sc(int code, int vel)` |
-| `o3_chreg` | function | `progs/piano/piano.c:135` | `static void o3_chreg(int ch, int regbase, int val)` |
-| `o3_note` | function | `progs/piano/piano.c:173` | `static void o3_note(int ch, int midi, int on)` |
-| `o3_op` | function | `progs/piano/piano.c:127` | `static int o3_op(int ch, int is_car)` |
-| `o3_opreg` | function | `progs/piano/piano.c:131` | `static void o3_opreg(int ch, int is_car, int regbase, int val)` |
-| `pedal_set` | function | `progs/piano/piano.c:241` | `static void pedal_set(int on)` |
-| `piano_scancode` | function | `progs/piano/piano.c:369` | `static void piano_scancode(int code, int make, int e0, void *ud)` |
-| `rate` | function | `progs/piano/piano.c:818` | `* wait below caps the frame rate (bench mode skips it so the          * benchmark still measures ...` |
-| `render_audio` | function | `progs/piano/piano.c:484` | `static void render_audio(long ms)` |
-| `run_pcm2_probe` | function | `progs/piano/piano.c:1015` | `static int run_pcm2_probe(void)` |
-| `run_selftest` | function | `progs/piano/piano.c:836` | `static int run_selftest(void)` |
-| `sb_flush` | function | `progs/piano/piano.c:469` | `static void sb_flush(void)` |
-| `sys_pcm_close` | function | `progs/piano/piano.c:101` | `static void sys_pcm_close(void)` |
-| `sys_pcm_open` | function | `progs/piano/piano.c:93` | `static long sys_pcm_open(long flags)` |
-| `sys_pcm_write` | function | `progs/piano/piano.c:98` | `static long sys_pcm_write(const void *buf, long len)` |
-| `sys_present_idx` | function | `progs/piano/piano.c:112` | `static long sys_present_idx(int *origin)` |
-| `sys_yield` | function | `progs/piano/piano.c:104` | `static void sys_yield(void)` |
-| `ui_run` | function | `progs/piano/piano.c:594` | `static void ui_run(int bench_ms)` |
-| `voice_alloc` | function | `progs/piano/piano.c:255` | `static int voice_alloc(void)` |
-| `SDL_Delay` | function | `progs/pokemon/minios_stubs/SDL.h:14` | `static inline void SDL_Delay(Uint32 ms)` |
-| `SDL_GetPerformanceCounter` | function | `progs/pokemon/minios_stubs/SDL.h:11` | `static inline Uint64 SDL_GetPerformanceCounter(void)` |
-| `SDL_GetPerformanceFrequency` | function | `progs/pokemon/minios_stubs/SDL.h:12` | `static inline Uint64 SDL_GetPerformanceFrequency(void)` |
-| `SDL_GetTicks` | function | `progs/pokemon/minios_stubs/SDL.h:13` | `static inline Uint32 SDL_GetTicks(void)` |
-| `SDL_H_STUB_MINIOS` | macro | `progs/pokemon/minios_stubs/SDL.h:3` | `#define SDL_H_STUB_MINIOS` |
-| `Sint16` | type_alias | `progs/pokemon/minios_stubs/SDL.h:8` | `typedef int16_t Sint16;` |
-| `Sint32` | type_alias | `progs/pokemon/minios_stubs/SDL.h:7` | `typedef int32_t Sint32;` |
-| `Uint32` | type_alias | `progs/pokemon/minios_stubs/SDL.h:6` | `typedef uint32_t Uint32;` |
-| `Uint64` | type_alias | `progs/pokemon/minios_stubs/SDL.h:5` | `typedef uint64_t Uint64;` |
-| `Uint8` | type_alias | `progs/pokemon/minios_stubs/SDL.h:9` | `typedef uint8_t Uint8;` |
-| `FB_ADDR` | macro | `progs/pokemon/platform_minios.c:161` | `#define FB_ADDR` |
-| `FB_H` | macro | `progs/pokemon/platform_minios.c:163` | `#define FB_H` |
-| `FB_W` | macro | `progs/pokemon/platform_minios.c:162` | `#define FB_W` |
-| `GB_DST_H` | macro | `progs/pokemon/platform_minios.c:167` | `#define GB_DST_H` |
-| `GB_DST_W` | macro | `progs/pokemon/platform_minios.c:166` | `#define GB_DST_W` |
-| `GB_DST_X0` | macro | `progs/pokemon/platform_minios.c:168` | `#define GB_DST_X0` |
-| `GB_DST_Y0` | macro | `progs/pokemon/platform_minios.c:169` | `#define GB_DST_Y0` |
-| `GB_SCALE` | macro | `progs/pokemon/platform_minios.c:165` | `#define GB_SCALE` |
-| `MENU_BAR_H` | macro | `progs/pokemon/platform_minios.c:587` | `#define MENU_BAR_H` |
-| `MENU_BG` | macro | `progs/pokemon/platform_minios.c:596` | `#define MENU_BG` |
-| `MENU_DROP_W` | macro | `progs/pokemon/platform_minios.c:591` | `#define MENU_DROP_W` |
-| `MENU_DROP_X0` | macro | `progs/pokemon/platform_minios.c:590` | `#define MENU_DROP_X0` |
-| `MENU_FG` | macro | `progs/pokemon/platform_minios.c:597` | `#define MENU_FG` |
-| `MENU_FILE_X0` | macro | `progs/pokemon/platform_minios.c:588` | `#define MENU_FILE_X0` |
-| `MENU_FILE_X1` | macro | `progs/pokemon/platform_minios.c:589` | `#define MENU_FILE_X1` |
-| `MENU_HOVER` | macro | `progs/pokemon/platform_minios.c:598` | `#define MENU_HOVER` |
-| `MENU_ITEM_H` | macro | `progs/pokemon/platform_minios.c:592` | `#define MENU_ITEM_H` |
-| `MENU_NITEMS` | macro | `progs/pokemon/platform_minios.c:593` | `#define MENU_NITEMS` |
-| `MENU_OSD_BG` | macro | `progs/pokemon/platform_minios.c:599` | `#define MENU_OSD_BG` |
-| `MINIOS_ARP_BASS_MS` | macro | `progs/pokemon/platform_minios.c:238` | `#define MINIOS_ARP_BASS_MS` |
-| `MINIOS_ARP_MEL_MS` | macro | `progs/pokemon/platform_minios.c:239` | `#define MINIOS_ARP_MEL_MS` |
-| `MINIOS_AUDIO_MAX_HZ` | macro | `progs/pokemon/platform_minios.c:237` | `#define MINIOS_AUDIO_MAX_HZ` |
-| `MINIOS_AUDIO_MIN_HZ` | macro | `progs/pokemon/platform_minios.c:236` | `#define MINIOS_AUDIO_MIN_HZ` |
-| `MINIOS_AUDIO_RATE` | macro | `progs/pokemon/platform_minios.c:234` | `#define MINIOS_AUDIO_RATE` |
-| `MINIOS_AUDIO_SILENCE_E` | macro | `progs/pokemon/platform_minios.c:235` | `#define MINIOS_AUDIO_SILENCE_E` |
-| `MINIOS_AUTOSAVE_MS` | macro | `progs/pokemon/platform_minios.c:1194` | `#define MINIOS_AUTOSAVE_MS` |
-| `MINIOS_FF_FRAMESKIP` | macro | `progs/pokemon/platform_minios.c:1206` | `#define MINIOS_FF_FRAMESKIP` |
-| `STBI_NO_STDIO` | macro | `progs/pokemon/platform_minios.c:63` | `#define STBI_NO_STDIO` |
-| `STBI_ONLY_PNG` | macro | `progs/pokemon/platform_minios.c:62` | `#define STBI_ONLY_PNG` |
-| `STB_IMAGE_IMPLEMENTATION` | macro | `progs/pokemon/platform_minios.c:61` | `#define STB_IMAGE_IMPLEMENTATION` |
-| `_dl_argv` | function | `progs/pokemon/platform_minios.c:198` | `* usable _dl_argv (it bound to unrelated storage and strcmp faulted).  * DO NOT reintroduce argv ...` |
-| `audio` | function | `progs/pokemon/platform_minios.c:219` | `* PC speaker audio (DOOM-style: sparse syscalls from poll points) * * Per rendered frame, live voice frequencies...` |
-| `frames` | function | `progs/pokemon/platform_minios.c:1367` | `* frames (menu bar not on screen yet) and any frame after the          * LCD-off path zeroed the ...` |
-| `gain` | function | `progs/pokemon/platform_minios.c:143` | `* timing gain (overshoot is microseconds against millisecond waits).  * Difference-based, so it s...` |
-| `gb_platform_get_exit_action` | function | `progs/pokemon/platform_minios.c:1553` | `GBPlatformExitAction gb_platform_get_exit_action(void)` |
-| `gb_platform_get_joypad` | function | `progs/pokemon/platform_minios.c:1531` | `uint8_t gb_platform_get_joypad(void)` |
-| `gb_platform_get_smooth_lcd_transitions` | function | `progs/pokemon/platform_minios.c:1541` | `bool gb_platform_get_smooth_lcd_transitions(void)` |
-| `gb_platform_get_timing_info` | function | `progs/pokemon/platform_minios.c:1524` | `void gb_platform_get_timing_info(GBPlatformTimingInfo *out)` |
-| `gb_platform_init` | function | `progs/pokemon/platform_minios.c:1057` | `bool gb_platform_init(int scale)` |
-| `gb_platform_poll_events` | function | `progs/pokemon/platform_minios.c:1322` | `bool gb_platform_poll_events(GBContext *ctx)` |
-| `gb_platform_present_framebuffer` | function | `progs/pokemon/platform_minios.c:1400` | `void gb_platform_present_framebuffer(const uint32_t *framebuffer)` |
-| `gb_platform_register_context` | function | `progs/pokemon/platform_minios.c:1289` | `void gb_platform_register_context(GBContext *ctx)` |
-| `gb_platform_render_frame` | function | `progs/pokemon/platform_minios.c:1331` | `void gb_platform_render_frame(const uint32_t *framebuffer)` |
-| `gb_platform_render_lcd_off_frame` | function | `progs/pokemon/platform_minios.c:1412` | `void gb_platform_render_lcd_off_frame(void)` |
-| `gb_platform_set_benchmark_mode` | function | `progs/pokemon/platform_minios.c:1451` | `void gb_platform_set_benchmark_mode(bool enabled)` |
-| `gb_platform_set_debug` | function | `progs/pokemon/platform_minios.c:191` | `void gb_platform_set_debug(bool enabled)` |
-| `gb_platform_set_dump_frames` | function | `progs/pokemon/platform_minios.c:1475` | `void gb_platform_set_dump_frames(const char *frames)` |
-| `gb_platform_set_dump_present_frames` | function | `progs/pokemon/platform_minios.c:1497` | `void gb_platform_set_dump_present_frames(const char *frames)` |
-| `gb_platform_set_input_record_file` | function | `progs/pokemon/platform_minios.c:1461` | `void gb_platform_set_input_record_file(const char *path)` |
-| `gb_platform_set_input_script` | function | `progs/pokemon/platform_minios.c:1455` | `bool gb_platform_set_input_script(const char *script)` |
-| `gb_platform_set_launcher_return_enabled` | function | `progs/pokemon/platform_minios.c:1549` | `void gb_platform_set_launcher_return_enabled(bool enabled)` |
-| `gb_platform_set_persistence_dir` | function | `progs/pokemon/platform_minios.c:1466` | `bool gb_platform_set_persistence_dir(const char *path)` |
-| `gb_platform_set_screenshot_prefix` | function | `progs/pokemon/platform_minios.c:1518` | `void gb_platform_set_screenshot_prefix(const char *prefix)` |
-| `gb_platform_set_smooth_lcd_transitions` | function | `progs/pokemon/platform_minios.c:1545` | `void gb_platform_set_smooth_lcd_transitions(bool enabled)` |
-| `gb_platform_set_title` | function | `progs/pokemon/platform_minios.c:1535` | `void gb_platform_set_title(const char *title)` |
-| `gb_platform_shutdown` | function | `progs/pokemon/platform_minios.c:1311` | `void gb_platform_shutdown(void)` |
-| `gb_platform_submit_port_frame` | function | `progs/pokemon/platform_minios.c:1557` | `void gb_platform_submit_port_frame(void *user, const GBPortFrame *frame)` |
-| `gb_platform_test_audio_concurrency` | function | `progs/pokemon/platform_minios.c:1563` | `bool gb_platform_test_audio_concurrency(uint32_t frames,                                         ...` |
-| `gb_platform_test_inject_persistence_fault` | function | `progs/pokemon/platform_minios.c:1572` | `void gb_platform_test_inject_persistence_fault(     GBPersistenceTestTarget target,     GBPersist...` |
-| `gb_platform_vsync` | function | `progs/pokemon/platform_minios.c:1434` | `void gb_platform_vsync(uint32_t frame_cycles)` |
-| `gb_voice_in_range` | function | `progs/pokemon/platform_minios.c:307` | `static bool gb_voice_in_range(unsigned f)` |
-| `gb_voice_t` | struct | `progs/pokemon/platform_minios.c:302` | `` |
-| `menu` | function | `progs/pokemon/platform_minios.c:572` | `* FILE menu (no Nuklear on purpose) * * A 16 px menu bar lives in the top margin the 2x GB image never touches * (it...` |
-| `menu_activate` | function | `progs/pokemon/platform_minios.c:743` | `static void menu_activate(int it)` |
-| `menu_do_load` | function | `progs/pokemon/platform_minios.c:724` | `static void menu_do_load(void)` |
-| `menu_do_save` | function | `progs/pokemon/platform_minios.c:708` | `static void menu_do_save(void)` |
-| `menu_draw` | function | `progs/pokemon/platform_minios.c:671` | `static void menu_draw(void)` |
-| `menu_fill` | function | `progs/pokemon/platform_minios.c:633` | `static void menu_fill(int x0, int y0, int w, int h, uint8_t idx)` |
-| `menu_item_at` | function | `progs/pokemon/platform_minios.c:701` | `static int menu_item_at(int lx, int ly)` |
-| `menu_osd` | function | `progs/pokemon/platform_minios.c:665` | `static void menu_osd(const char *s)` |
-| `menu_text` | function | `progs/pokemon/platform_minios.c:646` | `static void menu_text(int x, int y, const char *s, uint8_t fg)` |
-| `minios_audio_play` | function | `progs/pokemon/platform_minios.c:331` | `static void minios_audio_play(const gb_voice_t *v, bool pcm_audible,                             ...` |
-| `minios_audio_sample` | function | `progs/pokemon/platform_minios.c:263` | `static void minios_audio_sample(GBContext *ctx, int16_t left, int16_t right)` |
-| `minios_autosave` | function | `progs/pokemon/platform_minios.c:1223` | `static void minios_autosave(uint32_t now)` |
-| `minios_fast_forward` | function | `progs/pokemon/platform_minios.c:1209` | `static inline bool minios_fast_forward(void)` |
-| `minios_legacy_path` | function | `progs/pokemon/platform_minios.c:1098` | `static void minios_legacy_path(char *out, size_t n, const GBContext *ctx,                        ...` |
-| `minios_legacy_state_path` | function | `progs/pokemon/platform_minios.c:1218` | `static void minios_legacy_state_path(char *out, size_t n, const GBContext *ctx)` |
-| `minios_load_battery_ram` | function | `progs/pokemon/platform_minios.c:1133` | `static bool minios_load_battery_ram(GBContext *ctx, const char *rom_name,                        ...` |
-| `minios_load_helper` | function | `progs/pokemon/platform_minios.c:1104` | `static bool minios_load_helper(const char *path, void *data, size_t size,                        ...` |
-| `minios_load_rtc_data` | function | `progs/pokemon/platform_minios.c:1158` | `static bool minios_load_rtc_data(GBContext *ctx, const char *rom_name,                           ...` |
-| `minios_persist_path` | function | `progs/pokemon/platform_minios.c:1089` | `static void minios_persist_path(char *out, size_t n, const GBContext *ctx,                       ...` |
-| `minios_save_battery_ram` | function | `progs/pokemon/platform_minios.c:1148` | `static bool minios_save_battery_ram(GBContext *ctx, const char *rom_name,                        ...` |
-| `minios_save_helper` | function | `progs/pokemon/platform_minios.c:1122` | `static bool minios_save_helper(const char *path, const void *data, size_t size)` |
-| `minios_save_rtc_data` | function | `progs/pokemon/platform_minios.c:1171` | `static bool minios_save_rtc_data(GBContext *ctx, const char *rom_name,                           ...` |
-| `minios_state_path` | function | `progs/pokemon/platform_minios.c:1213` | `static void minios_state_path(char *out, size_t n, const GBContext *ctx)` |
-| `pokemon_art_draw` | function | `progs/pokemon/platform_minios.c:926` | `static void pokemon_art_draw(void)` |
-| `pokemon_art_draw_one` | function | `progs/pokemon/platform_minios.c:888` | `static void pokemon_art_draw_one(const unsigned char *rgb, int sw, int sh,                       ...` |
-| `pokemon_art_load` | function | `progs/pokemon/platform_minios.c:870` | `static void pokemon_art_load(void)` |
-| `pokemon_art_load_one` | function | `progs/pokemon/platform_minios.c:845` | `static int pokemon_art_load_one(const char *path, unsigned char **rgb,                           ...` |
-| `poll_hotkeys` | function | `progs/pokemon/platform_minios.c:1237` | `static void poll_hotkeys(void)` |
-| `poll_keyboard` | function | `progs/pokemon/platform_minios.c:417` | `static void poll_keyboard(void)` |
-| `poll_menu` | function | `progs/pokemon/platform_minios.c:777` | `static void poll_menu(void)` |
-| `push_332_palette` | function | `progs/pokemon/platform_minios.c:456` | `static void push_332_palette(void)` |
-| `px_to_idx` | function | `progs/pokemon/platform_minios.c:957` | `static uint8_t px_to_idx(uint32_t pixel)` |
-| `rebuild_joypad` | function | `progs/pokemon/platform_minios.c:403` | `static void rebuild_joypad(void)` |
-| `sample_apu_voices` | function | `progs/pokemon/platform_minios.c:311` | `static void sample_apu_voices(gb_voice_t *v)` |
-| `sys_gfx_title` | function | `progs/pokemon/platform_minios.c:112` | `static long sys_gfx_title(const char *t)` |
-| `sys_kbd` | function | `progs/pokemon/platform_minios.c:76` | `static long sys_kbd(void)` |
-| `sys_kbd_raw` | function | `progs/pokemon/platform_minios.c:100` | `static long sys_kbd_raw(int on)` |
-| `sys_mouse` | function | `progs/pokemon/platform_minios.c:88` | `static long sys_mouse(int *xybw)` |
-| `sys_nk_frame` | function | `progs/pokemon/platform_minios.c:82` | `static long sys_nk_frame(int *origin)` |
-| `sys_palette` | function | `progs/pokemon/platform_minios.c:106` | `static long sys_palette(const unsigned char *pal)` |
-| `sys_pcm2_close` | function | `progs/pokemon/platform_minios.c:136` | `static void sys_pcm2_close(void)` |
-| `sys_pcm2_open` | function | `progs/pokemon/platform_minios.c:124` | `static long sys_pcm2_open(long flags)` |
-| `sys_pcm2_write` | function | `progs/pokemon/platform_minios.c:130` | `static long sys_pcm2_write(const void *buf, long len)` |
-| `sys_time_ms` | function | `progs/pokemon/platform_minios.c:70` | `static long sys_time_ms(void)` |
-| `sys_tone` | function | `progs/pokemon/platform_minios.c:118` | `static long sys_tone(unsigned f)` |
-| `sys_vga_mode` | function | `progs/pokemon/platform_minios.c:94` | `static long sys_vga_mode(int on)` |
-| `ui_fringe_dirty` | function | `progs/pokemon/platform_minios.c:621` | `static bool ui_fringe_dirty(uint32_t now)` |
-| `ui_fringe_sync` | function | `progs/pokemon/platform_minios.c:627` | `static void ui_fringe_sync(uint32_t now)` |
-| `upload_frame` | function | `progs/pokemon/platform_minios.c:976` | `static void upload_frame(const uint32_t *framebuffer)` |
-| `Cbuf_AddText` | function | `progs/quake2generic/q2generic_minios.c:102` | `extern void Cbuf_AddText(char *text);` |
-| `MINIOS_DOOM_BACKBUF_ADDR` | function | `progs/quake2generic/q2generic_minios.c:4` | `* MINIOS_DOOM_BACKBUF_ADDR (minios_abi.h);` |
-| `MINIOS_GFX_BUF_GAME` | function | `progs/quake2generic/q2generic_minios.c:5` | `* MINIOS_SYS_GFX_PRESENT with MINIOS_GFX_BUF_GAME (211 stays as a kernel  * compat alias) and the...` |
-| `Q2G_BACKBUF` | macro | `progs/quake2generic/q2generic_minios.c:78` | `#define Q2G_BACKBUF` |
-| `Q2G_FB_H` | macro | `progs/quake2generic/q2generic_minios.c:22` | `#define Q2G_FB_H` |
-| `Q2G_FB_W` | macro | `progs/quake2generic/q2generic_minios.c:21` | `#define Q2G_FB_W` |
-| `QG_CaptureMouse` | function | `progs/quake2generic/q2generic_minios.c:168` | `void QG_CaptureMouse(void)` |
-| `QG_GetMouseDiff` | function | `progs/quake2generic/q2generic_minios.c:154` | `void QG_GetMouseDiff(int *dx, int *dy)` |
-| `QG_Milliseconds` | function | `progs/quake2generic/q2generic_minios.c:385` | `int QG_Milliseconds(void)` |
-| `QG_Mkdir` | function | `progs/quake2generic/q2generic_minios.c:175` | `void QG_Mkdir(const char *path)` |
-| `QG_ReleaseMouse` | function | `progs/quake2generic/q2generic_minios.c:172` | `void QG_ReleaseMouse(void)` |
-| `SWimp_AppActivate` | function | `progs/quake2generic/q2generic_minios.c:381` | `void SWimp_AppActivate(qboolean active)` |
-| `SWimp_BeginFrame` | function | `progs/quake2generic/q2generic_minios.c:349` | `void SWimp_BeginFrame(float camera_separation)` |
-| `SWimp_EndFrame` | function | `progs/quake2generic/q2generic_minios.c:352` | `void SWimp_EndFrame(void)` |
-| `SWimp_Init` | function | `progs/quake2generic/q2generic_minios.c:337` | `int SWimp_Init(void *hInstance, void *wndProc)` |
-| `SWimp_SetMode` | function | `progs/quake2generic/q2generic_minios.c:320` | `rserr_t SWimp_SetMode(int *pwidth, int *pheight, int mode, qboolean fullscreen)` |
-| `SWimp_SetPalette` | function | `progs/quake2generic/q2generic_minios.c:310` | `void SWimp_SetPalette(const unsigned char *palette)` |
-| `SWimp_Shutdown` | function | `progs/quake2generic/q2generic_minios.c:346` | `void SWimp_Shutdown(void)` |
-| `Sys_Quit` | function | `progs/quake2generic/q2generic_minios.c:99` | `extern void Sys_Quit(void);` |
-| `extended_to_q2key` | function | `progs/quake2generic/q2generic_minios.c:262` | `static unsigned char extended_to_q2key(unsigned char sc)` |
-| `kbd_poll` | function | `progs/quake2generic/q2generic_minios.c:280` | `static void kbd_poll(void)` |
-| `main` | function | `progs/quake2generic/q2generic_minios.c:389` | `int main(int argc, char **argv)` |
-| `q2g_parse_autoframes` | function | `progs/quake2generic/q2generic_minios.c:121` | `static void q2g_parse_autoframes(int argc, char **argv)` |
-| `q2g_parse_windowed` | function | `progs/quake2generic/q2generic_minios.c:86` | `static void q2g_parse_windowed(int argc, char **argv)` |
-| `q2snd_probe` | function | `progs/quake2generic/q2generic_minios.c:106` | `extern int q2snd_probe(void);` |
-| `scancode_to_q2key` | function | `progs/quake2generic/q2generic_minios.c:179` | `static unsigned char scancode_to_q2key(unsigned char raw)` |
-| `sys_doom_frame` | function | `progs/quake2generic/q2generic_minios.c:54` | `static long sys_doom_frame(void)` |
-| `sys_gfx_zoom` | function | `progs/quake2generic/q2generic_minios.c:72` | `static long sys_gfx_zoom(long mode)` |
-| `sys_kbd` | function | `progs/quake2generic/q2generic_minios.c:30` | `static long sys_kbd(void)` |
-| `sys_kbd_raw` | function | `progs/quake2generic/q2generic_minios.c:42` | `static long sys_kbd_raw(int on)` |
-| `sys_mouse` | function | `progs/quake2generic/q2generic_minios.c:60` | `static long sys_mouse(int *buf)` |
-| `sys_palette` | function | `progs/quake2generic/q2generic_minios.c:36` | `static long sys_palette(const unsigned char *pal)` |
-| `sys_set_title` | function | `progs/quake2generic/q2generic_minios.c:66` | `static long sys_set_title(const char *t)` |
-| `sys_vga_mode` | function | `progs/quake2generic/q2generic_minios.c:48` | `static long sys_vga_mode(int on)` |
-| `Q2SND_AHEAD` | macro | `progs/quake2generic/snddma_minios.c:54` | `#define Q2SND_AHEAD` |
-| `Q2SND_BUF_BYTES` | macro | `progs/quake2generic/snddma_minios.c:56` | `#define Q2SND_BUF_BYTES` |
-| `Q2SND_RATE` | macro | `progs/quake2generic/snddma_minios.c:48` | `#define Q2SND_RATE` |
-| `Q2SND_SAMPLES` | macro | `progs/quake2generic/snddma_minios.c:49` | `#define Q2SND_SAMPLES` |
-| `Q2SND_SILENCE` | macro | `progs/quake2generic/snddma_minios.c:50` | `#define Q2SND_SILENCE` |
-| `SNDDMA_BeginPainting` | function | `progs/quake2generic/snddma_minios.c:202` | `void SNDDMA_BeginPainting(void)` |
-| `SNDDMA_GetDMAPos` | function | `progs/quake2generic/snddma_minios.c:182` | `int SNDDMA_GetDMAPos(void)` |
-| `SNDDMA_Init` | function | `progs/quake2generic/snddma_minios.c:138` | `qboolean SNDDMA_Init(void)` |
-| `SNDDMA_Shutdown` | function | `progs/quake2generic/snddma_minios.c:190` | `void SNDDMA_Shutdown(void)` |
-| `SNDDMA_Submit` | function | `progs/quake2generic/snddma_minios.c:205` | `void SNDDMA_Submit(void)` |
-| `q2_dma_push` | function | `progs/quake2generic/snddma_minios.c:104` | `static int q2_dma_push(int end)` |
-| `q2snd_probe` | function | `progs/quake2generic/snddma_minios.c:222` | `int q2snd_probe(void)` |
-| `sys_pcm2_close` | function | `progs/quake2generic/snddma_minios.c:83` | `static void sys_pcm2_close(void)` |
-| `sys_pcm2_open` | function | `progs/quake2generic/snddma_minios.c:67` | `static long sys_pcm2_open(long flags)` |
-| `sys_pcm2_write` | function | `progs/quake2generic/snddma_minios.c:75` | `static long sys_pcm2_write(const void *buf, long len)` |
-| `sys_time_ms` | function | `progs/quake2generic/snddma_minios.c:89` | `static long sys_time_ms(void)` |
-| `ABOUT_NAME` | macro | `progs/settings/settings.c:37` | `#define ABOUT_NAME` |
-| `APP_FRAME_US` | macro | `progs/settings/settings.c:25` | `#define APP_FRAME_US` |
-| `APP_TITLE` | macro | `progs/settings/settings.c:23` | `#define APP_TITLE` |
-| `APP_UI_MEMORY` | macro | `progs/settings/settings.c:24` | `#define APP_UI_MEMORY` |
-| `BLOCKS_PER_MIB` | macro | `progs/settings/settings.c:45` | `#define BLOCKS_PER_MIB` |
-| `CHOICES_MAX` | macro | `progs/settings/settings.c:30` | `#define CHOICES_MAX` |
-| `CHOICE_LEN` | macro | `progs/settings/settings.c:31` | `#define CHOICE_LEN` |
-| `COMBO_H` | macro | `progs/settings/settings.c:35` | `#define COMBO_H` |
-| `DIR_LIST_CAP` | macro | `progs/settings/settings.c:32` | `#define DIR_LIST_CAP` |
-| `FIELDS` | macro | `progs/settings/settings.c:28` | `#define FIELDS` |
-| `KIB` | macro | `progs/settings/settings.c:44` | `#define KIB` |
-| `KIND_BOOL` | macro | `progs/settings/settings.c:40` | `#define KIND_BOOL` |
-| `KIND_ENUM` | macro | `progs/settings/settings.c:41` | `#define KIND_ENUM` |
-| `KIND_INT` | macro | `progs/settings/settings.c:42` | `#define KIND_INT` |
-| `KIND_NAME` | macro | `progs/settings/settings.c:43` | `#define KIND_NAME` |
-| `LINE_H` | macro | `progs/settings/settings.c:34` | `#define LINE_H` |
-| `ROWS_MAX` | macro | `progs/settings/settings.c:26` | `#define ROWS_MAX` |
-| `ROW_TEXT_MAX` | macro | `progs/settings/settings.c:27` | `#define ROW_TEXT_MAX` |
-| `SECTIONS_MAX` | macro | `progs/settings/settings.c:29` | `#define SECTIONS_MAX` |
-| `SIDEBAR_RATIO` | macro | `progs/settings/settings.c:33` | `#define SIDEBAR_RATIO` |
-| `STATUS_MAX` | macro | `progs/settings/settings.c:36` | `#define STATUS_MAX` |
-| `THEME_ACTIVE` | macro | `progs/settings/settings.c:39` | `#define THEME_ACTIVE` |
-| `THEME_KEY` | macro | `progs/settings/settings.c:38` | `#define THEME_KEY` |
-| `about_line` | function | `progs/settings/settings.c:188` | `static void about_line(struct nk_context *ctx, const char *name, const char *value)` |
-| `add_choice` | function | `progs/settings/settings.c:65` | `static void add_choice(row_t *r, const char *s, size_t n)` |
-| `apply` | function | `progs/settings/settings.c:139` | `static long apply(int id, const char *value)` |
-| `draw_about` | function | `progs/settings/settings.c:195` | `static void draw_about(struct nk_context *ctx)` |
-| `draw_row` | function | `progs/settings/settings.c:160` | `static void draw_row(struct nk_context *ctx, int id)` |
-| `draw_window` | function | `progs/settings/settings.c:225` | `static void draw_window(struct nk_context *ctx)` |
-| `load_all` | function | `progs/settings/settings.c:124` | `static void load_all(void)` |
-| `load_names` | function | `progs/settings/settings.c:73` | `static void load_names(row_t *r)` |
-| `load_row` | function | `progs/settings/settings.c:88` | `static int load_row(int id, row_t *r)` |
-| `main` | function | `progs/settings/settings.c:274` | `int main(int argc, char **argv)` |
-| `row_t` | struct | `progs/settings/settings.c:47` | `` |
-| `selftest` | function | `progs/settings/settings.c:256` | `static int selftest(void)` |
-| `use_theme` | function | `progs/settings/settings.c:154` | `static void use_theme(struct nk_context *ctx)` |
-| `AES_AFFINE_C` | macro | `progs/src/aes.c:53` | `#define AES_AFFINE_C` |
-| `AES_BLOCK` | macro | `progs/src/aes.c:44` | `#define AES_BLOCK` |
-| `AES_EXIT_FAIL` | macro | `progs/src/aes.c:61` | `#define AES_EXIT_FAIL` |
-| `AES_HDR_SIZE` | macro | `progs/src/aes.c:42` | `#define AES_HDR_SIZE` |
-| `AES_KEY_BYTES` | macro | `progs/src/aes.c:45` | `#define AES_KEY_BYTES` |
-| `AES_MAGIC0` | macro | `progs/src/aes.c:38` | `#define AES_MAGIC0` |
-| `AES_MAGIC1` | macro | `progs/src/aes.c:39` | `#define AES_MAGIC1` |
-| `AES_MAGIC2` | macro | `progs/src/aes.c:40` | `#define AES_MAGIC2` |
-| `AES_MAGIC3` | macro | `progs/src/aes.c:41` | `#define AES_MAGIC3` |
-| `AES_NONCE_BYTES` | macro | `progs/src/aes.c:46` | `#define AES_NONCE_BYTES` |
-| `AES_POLY` | macro | `progs/src/aes.c:52` | `#define AES_POLY` |
-| `AES_RCON_PAD` | macro | `progs/src/aes.c:54` | `#define AES_RCON_PAD` |
-| `AES_RCON_SIZE` | macro | `progs/src/aes.c:50` | `#define AES_RCON_SIZE` |
-| `AES_RK_LEN` | macro | `progs/src/aes.c:48` | `#define AES_RK_LEN` |
-| `AES_ROUNDS` | macro | `progs/src/aes.c:47` | `#define AES_ROUNDS` |
-| `AES_SBOX_SIZE` | macro | `progs/src/aes.c:49` | `#define AES_SBOX_SIZE` |
-| `AES_SEEK_END` | macro | `progs/src/aes.c:59` | `#define AES_SEEK_END` |
-| `GF` | function | `progs/src/aes.c:8` | `* generated procedurally from the GF(2^8) multiplicative inverse plus the * FIPS-197 affine transform, so the file...` |
-| `HEX_KEY_LEN` | macro | `progs/src/aes.c:56` | `#define HEX_KEY_LEN` |
-| `HEX_NONCE_LEN` | macro | `progs/src/aes.c:57` | `#define HEX_NONCE_LEN` |
-| `aes_add_round_key` | function | `progs/src/aes.c:209` | `static void aes_add_round_key(int round)` |
-| `aes_cipher` | function | `progs/src/aes.c:248` | `static void aes_cipher(void)` |
-| `aes_ctr_crypt` | function | `progs/src/aes.c:273` | `static void aes_ctr_crypt(char *data, int len)` |
-| `aes_gf_mul` | function | `progs/src/aes.c:130` | `static int aes_gf_mul(int a, int b)` |
-| `aes_has` | function | `progs/src/aes.c:96` | `static int aes_has(const char *s, const char *needle)` |
-| `aes_hdr_get` | function | `progs/src/aes.c:299` | `static int aes_hdr_get(char *h)` |
-| `aes_hdr_put` | function | `progs/src/aes.c:288` | `static void aes_hdr_put(char *h, int size)` |
-| `aes_init_tables` | function | `progs/src/aes.c:155` | `static void aes_init_tables(void)` |
-| `aes_iv_increment` | function | `progs/src/aes.c:263` | `static void aes_iv_increment(void)` |
-| `aes_key_expand` | function | `progs/src/aes.c:174` | `static void aes_key_expand(const int *key)` |
-| `aes_mix_columns` | function | `progs/src/aes.c:228` | `static void aes_mix_columns(void)` |
-| `aes_parse_hex` | function | `progs/src/aes.c:117` | `static int aes_parse_hex(const char *s, int want, int *out)` |
-| `aes_read_all` | function | `progs/src/aes.c:69` | `static char *aes_read_all(const char *name, int *len)` |
-| `aes_rotl8` | function | `progs/src/aes.c:148` | `static int aes_rotl8(int x, int n)` |
-| `aes_run` | function | `progs/src/aes.c:312` | `static int aes_run(int decode, const char *keyhex, const char *noncehex,                    const...` |
-| `aes_shift_rows` | function | `progs/src/aes.c:220` | `static void aes_shift_rows(void)` |
-| `aes_sub_bytes` | function | `progs/src/aes.c:215` | `static void aes_sub_bytes(void)` |
-| `aes_tool_name` | function | `progs/src/aes.c:307` | `static const char *aes_tool_name(int decode)` |
-| `aes_write_all` | function | `progs/src/aes.c:86` | `static int aes_write_all(const char *name, char *data, int len)` |
-| `aes_xtime` | function | `progs/src/aes.c:142` | `static int aes_xtime(int x)` |
-| `fclose` | function | `progs/src/aes.c:29` | `int fclose();` |
-| `fopen` | function | `progs/src/aes.c:28` | `void *fopen();` |
-| `fread` | function | `progs/src/aes.c:30` | `int fread();` |
-| `free` | function | `progs/src/aes.c:36` | `void free();` |
-| `fseek` | function | `progs/src/aes.c:32` | `int fseek();` |
-| `ftell` | function | `progs/src/aes.c:33` | `int ftell();` |
-| `fwrite` | function | `progs/src/aes.c:31` | `int fwrite();` |
-| `hex_val` | function | `progs/src/aes.c:110` | `static int hex_val(int c)` |
-| `main` | function | `progs/src/aes.c:384` | `int main(int argc, char **argv)` |
-| `malloc` | function | `progs/src/aes.c:35` | `void *malloc();` |
-| `putchar` | function | `progs/src/aes.c:25` | `int putchar();` |
-| `rewind` | function | `progs/src/aes.c:34` | `void rewind();` |
-| `strcmp` | function | `progs/src/aes.c:26` | `int strcmp();` |
-| `strlen` | function | `progs/src/aes.c:27` | `int strlen();` |
-| `APSSE_BAD` | macro | `progs/src/apsse.c:40` | `#define APSSE_BAD` |
-| `APSSE_BUF` | macro | `progs/src/apsse.c:34` | `#define APSSE_BUF` |
-| `APSSE_MAP_BYTES` | macro | `progs/src/apsse.c:37` | `#define APSSE_MAP_BYTES` |
-| `APSSE_MAP_FILL` | macro | `progs/src/apsse.c:38` | `#define APSSE_MAP_FILL` |
-| `APSSE_MAP_ROUNDS` | macro | `progs/src/apsse.c:36` | `#define APSSE_MAP_ROUNDS` |
-| `APSSE_NEEDLE` | macro | `progs/src/apsse.c:35` | `#define APSSE_NEEDLE` |
-| `APSSE_OK` | macro | `progs/src/apsse.c:39` | `#define APSSE_OK` |
-| `APSSE_ROUNDS` | macro | `progs/src/apsse.c:32` | `#define APSSE_ROUNDS` |
-| `APSSE_SEED` | macro | `progs/src/apsse.c:33` | `#define APSSE_SEED` |
-| `APSSE_THREADS` | macro | `progs/src/apsse.c:31` | `#define APSSE_THREADS` |
-| `_GNU_SOURCE` | macro | `progs/src/apsse.c:23` | `#define _GNU_SOURCE` |
-| `apsse_grind` | function | `progs/src/apsse.c:49` | `static uint64_t apsse_grind(int id)` |
-| `apsse_job` | struct | `progs/src/apsse.c:42` | `` |
-| `apsse_worker` | function | `progs/src/apsse.c:75` | `static void *apsse_worker(void *arg)` |
-| `main` | function | `progs/src/apsse.c:81` | `int main(void)` |
-| `as_atou` | function | `progs/src/aslr.c:59` | `static unsigned long as_atou(const char *s)` |
-| `as_execve` | function | `progs/src/aslr.c:40` | `static void as_execve(const char *path, const char **argv)` |
-| `as_exit` | function | `progs/src/aslr.c:35` | `static void as_exit(long code)` |
-| `as_fail` | function | `progs/src/aslr.c:74` | `static void as_fail(int step)` |
-| `as_mmap` | function | `progs/src/aslr.c:18` | `static long as_mmap(void)` |
-| `as_putu` | function | `progs/src/aslr.c:47` | `static void as_putu(unsigned long v)` |
-| `as_rsp` | function | `progs/src/aslr.c:68` | `static unsigned long as_rsp(void)` |
-| `as_sc` | function | `progs/src/aslr.c:10` | `static long as_sc(long n, long a1, long a2, long a3)` |
-| `as_write` | function | `progs/src/aslr.c:31` | `static void as_write(const char *s, unsigned long len)` |
-| `lmain` | function | `progs/src/aslr.c:82` | `int lmain(long argc, char **argv)` |
-| `audio_get_volume` | function | `progs/src/audio.c:56` | `unsigned audio_get_volume(void)` |
-| `audio_init` | function | `progs/src/audio.c:27` | `int audio_init(void)` |
-| `audio_pcm_close` | function | `progs/src/audio.c:48` | `void audio_pcm_close(void)` |
-| `audio_pcm_open` | function | `progs/src/audio.c:35` | `int audio_pcm_open(unsigned rate, unsigned channels, unsigned format)` |
-| `audio_pcm_pump` | function | `progs/src/audio.c:44` | `void audio_pcm_pump(void)` |
-| `audio_pcm_submit` | function | `progs/src/audio.c:40` | `int audio_pcm_submit(const void *buf, unsigned len)` |
-| `audio_sb16_present` | function | `progs/src/audio.c:60` | `int audio_sb16_present(void)` |
-| `audio_set_volume` | function | `progs/src/audio.c:52` | `void audio_set_volume(unsigned volume)` |
-| `audio_stream_close` | function | `progs/src/audio.c:68` | `void audio_stream_close(int id)` |
-| `audio_stream_open` | function | `progs/src/audio.c:64` | `int audio_stream_open(void)` |
-| `audio_stream_submit` | function | `progs/src/audio.c:72` | `int audio_stream_submit(int id, const void *buf, unsigned len)` |
-| `audio_stream_volume` | function | `progs/src/audio.c:76` | `void audio_stream_volume(int id, unsigned char vol)` |
-| `audio_tone` | function | `progs/src/audio.c:31` | `void audio_tone(unsigned freq)` |
-| `syscall0` | function | `progs/src/audio.c:21` | `static long syscall0(long n)` |
-| `syscall1` | function | `progs/src/audio.c:3` | `static long syscall1(long n, long a1)` |
-| `syscall2` | function | `progs/src/audio.c:9` | `static long syscall2(long n, long a1, long a2)` |
-| `syscall3` | function | `progs/src/audio.c:15` | `static long syscall3(long n, long a1, long a2, long a3)` |
-| `bn_exit` | function | `progs/src/burn.c:31` | `static void bn_exit(long code)` |
-| `bn_fail` | function | `progs/src/burn.c:54` | `static void bn_fail(void)` |
-| `bn_mmap` | function | `progs/src/burn.c:14` | `static long bn_mmap(unsigned long len)` |
-| `bn_report` | function | `progs/src/burn.c:38` | `static void bn_report(unsigned long v)` |
-| `bn_sc` | function | `progs/src/burn.c:6` | `static long bn_sc(long n, long a1, long a2, long a3)` |
-| `bn_write` | function | `progs/src/burn.c:27` | `static void bn_write(const char *s, unsigned long len)` |
-| `lmain` | function | `progs/src/burn.c:59` | `int lmain(void)` |
-| `CP_BUF_SIZE` | macro | `progs/src/cp.c:7` | `#define CP_BUF_SIZE` |
-| `CP_EXIT_FAIL` | macro | `progs/src/cp.c:8` | `#define CP_EXIT_FAIL` |
-| `fclose` | function | `progs/src/cp.c:3` | `int fclose();` |
-| `fopen` | function | `progs/src/cp.c:2` | `void *fopen();` |
-| `fread` | function | `progs/src/cp.c:4` | `int fread();` |
-| `fwrite` | function | `progs/src/cp.c:5` | `int fwrite();` |
-| `main` | function | `progs/src/cp.c:10` | `int main(int argc, char **argv)` |
-| `printf` | function | `progs/src/cp.c:1` | `int printf();` |
-| `_start` | function | `progs/src/cpl.c:16` | `void _start(void)` |
-| `exit_now` | function | `progs/src/cpl.c:12` | `static void exit_now(long code)` |
-| `read_cpl` | function | `progs/src/cpl.c:6` | `static long read_cpl(void)` |
-| `main` | function | `progs/src/cvmfmt.c:19` | `int main(void)` |
-| `ex_exit` | function | `progs/src/execho.c:24` | `static void ex_exit(long code)` |
-| `ex_fail` | function | `progs/src/execho.c:29` | `static void ex_fail(int step)` |
-| `ex_write` | function | `progs/src/execho.c:20` | `static void ex_write(const char *s, unsigned long len)` |
-| `lmain` | function | `progs/src/execho.c:37` | `int lmain(void)` |
-| `path` | function | `progs/src/execho.c:7` | `* execs a ghost path (must fail -2, exits 42). The parent checks  * both wait4 results with Linux...` |
-| `program` | function | `progs/src/execho.c:5` | `* * Proves the UNIX process composition the kernel lacked: a child * produced by fork replaces its image with execve...` |
-| `et_exit` | function | `progs/src/execthr.c:19` | `static void et_exit(long code)` |
-| `et_sc` | function | `progs/src/execthr.c:11` | `static long et_sc(long n, long a1, long a2, long a3)` |
-| `et_thread` | function | `progs/src/execthr.c:27` | `static void et_thread(void)` |
-| `lmain` | function | `progs/src/execthr.c:33` | `int lmain(void)` |
-| `fib` | function | `progs/src/fib.c:1` | `int fib(int n)` |
-| `main` | function | `progs/src/fib.c:6` | `int main(void)` |
-| `SYS_close` | macro | `progs/src/forktest.c:32` | `#define SYS_close` |
-| `SYS_exit` | macro | `progs/src/forktest.c:36` | `#define SYS_exit` |
-| `SYS_fork` | macro | `progs/src/forktest.c:35` | `#define SYS_fork` |
-| `SYS_pipe` | macro | `progs/src/forktest.c:33` | `#define SYS_pipe` |
-| `SYS_read` | macro | `progs/src/forktest.c:30` | `#define SYS_read` |
-| `SYS_wait4` | macro | `progs/src/forktest.c:37` | `#define SYS_wait4` |
-| `SYS_write` | macro | `progs/src/forktest.c:31` | `#define SYS_write` |
-| `SYS_yield` | macro | `progs/src/forktest.c:34` | `#define SYS_yield` |
-| `_start` | function | `progs/src/forktest.c:56` | `void _start(void)` |
-| `fx_exit` | function | `progs/src/forktest.c:51` | `static void fx_exit(long code)` |
-| `fx_strlen` | function | `progs/src/forktest.c:41` | `static unsigned long fx_strlen(const char *s)` |
-| `fx_syscall6` | function | `progs/src/forktest.c:17` | `static long fx_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)` |
-| `fx_write` | function | `progs/src/forktest.c:47` | `static void fx_write(const char *s)` |
-| `this` | function | `progs/src/forktest.c:115` | `* this (and the child's closes must survive below). */ fx_syscall6(SYS_close, pfd[1], 0, 0, 0, 0, 0);` |
-| `FP_ITERS` | macro | `progs/src/fptest.c:38` | `#define FP_ITERS` |
-| `fp_slot_t` | struct | `progs/src/fptest.c:56` | `` |
-| `gettid` | function | `progs/src/fptest.c:21` | `* * The same run smokes gettid (Phase 0.4: the two workers must observe * distinct tids, never the constant 1) and...` |
-| `main` | function | `progs/src/fptest.c:148` | `int main(void)` |
-| `raw_getrandom` | function | `progs/src/fptest.c:52` | `static long raw_getrandom(void *buf, unsigned long n)` |
-| `raw_gettid` | function | `progs/src/fptest.c:48` | `static long raw_gettid(void)` |
-| `read_mxcsr` | function | `progs/src/fptest.c:42` | `static unsigned int read_mxcsr(void)` |
-| `stack_align_canary` | function | `progs/src/fptest.c:78` | `static void stack_align_canary(void)` |
-| `worker` | function | `progs/src/fptest.c:84` | `static void *worker(void *p)` |
-| `FREEDOM_ATTR_MAX` | macro | `progs/src/freedom.c:81` | `#define FREEDOM_ATTR_MAX` |
-| `FREEDOM_BUF` | macro | `progs/src/freedom.c:76` | `#define FREEDOM_BUF` |
-| `FREEDOM_CHUNK_MAX` | macro | `progs/src/freedom.c:77` | `#define FREEDOM_CHUNK_MAX` |
-| `FREEDOM_CSS_BUF` | macro | `progs/src/freedom.c:79` | `#define FREEDOM_CSS_BUF` |
-| `FREEDOM_CSS_MAX` | macro | `progs/src/freedom.c:78` | `#define FREEDOM_CSS_MAX` |
-| `FREEDOM_DOM_BUF` | macro | `progs/src/freedom.c:80` | `#define FREEDOM_DOM_BUF` |
-| `FREEDOM_HDR_MAX` | macro | `progs/src/freedom.c:75` | `#define FREEDOM_HDR_MAX` |
-| `FREEDOM_HOPS_MAX` | macro | `progs/src/freedom.c:74` | `#define FREEDOM_HOPS_MAX` |
-| `FREEDOM_LINE_MAX` | macro | `progs/src/freedom.c:82` | `#define FREEDOM_LINE_MAX` |
-| `append` | function | `progs/src/freedom.c:166` | `static int append(char *dst, int pos, char *src, int cap)` |
-| `atoi` | function | `progs/src/freedom.c:151` | `static int atoi(char *s)` |
-| `body_byte` | function | `progs/src/freedom.c:631` | `static void body_byte(int c)` |
-| `ci_eq` | function | `progs/src/freedom.c:193` | `static int ci_eq(char *a, char *b)` |
+| `process_inline` | function | `progs/lisp/lisp.c:2115` | `static int process_inline(Runtime *rt, const char *code)` |
+| `process_source` | function | `progs/lisp/lisp.c:2073` | `static int process_source(Runtime *rt, const char *source,     const char *source_name, bool echo)` |
+| `read_all_file` | function | `progs/lisp/lisp.c:2015` | `static char *read_all_file(const char *filename, size_t max_bytes)` |
+| `read_atom` | function | `progs/lisp/lisp.c:671` | `static ParseResult read_atom(Runtime *rt, Reader *reader)` |
+| `read_expr` | function | `progs/lisp/lisp.c:707` | `static ParseResult read_expr(Runtime *rt, Reader *reader)` |
+| `read_list` | function | `progs/lisp/lisp.c:582` | `static ParseResult read_list(Runtime *rt, Reader *reader)` |
+| `read_string` | function | `progs/lisp/lisp.c:612` | `static ParseResult read_string(Runtime *rt, Reader *reader)` |
+| `reader_at_end` | function | `progs/lisp/lisp.c:486` | `static bool reader_at_end(const Reader *reader)` |
+| `reader_next` | function | `progs/lisp/lisp.c:468` | `static char reader_next(Reader *reader)` |
+| `reader_peek` | function | `progs/lisp/lisp.c:461` | `static char reader_peek(const Reader *reader)` |
+| `repl` | function | `progs/lisp/lisp.c:2129` | `static int repl(Runtime *rt)` |
+| `runtime_init` | function | `progs/lisp/lisp.c:385` | `static void runtime_init(Runtime *rt)` |
+| `sb_init` | function | `progs/lisp/lisp.c:509` | `static void sb_init(StringBuilder *builder)` |
+| `sb_push` | function | `progs/lisp/lisp.c:522` | `static void sb_push(StringBuilder *builder, char value)` |
+| `skip_space_and_comments` | function | `progs/lisp/lisp.c:493` | `static void skip_space_and_comments(Reader *reader)` |
+| `token_delimiter` | function | `progs/lisp/lisp.c:663` | `static bool token_delimiter(char c)` |
+| `valid_params` | function | `progs/lisp/lisp.c:1555` | `static bool valid_params(Runtime *rt, Node *params)` |
+| `xalloc` | function | `progs/lisp/lisp.c:228` | `static void *xalloc(Runtime *rt, size_t size)` |
+| `xstrdup` | function | `progs/lisp/lisp.c:252` | `static char *xstrdup(Runtime *rt, const char *source)` |
+| `main` | function | `progs/lisp/tin.c:1` | `int main()` |
+| `docode` | function | `progs/lua/lua_main.c:41` | `static int docode(lua_State *L, const char *code)` |
+| `dofile` | function | `progs/lua/lua_main.c:51` | `static int dofile(lua_State *L, const char *name)` |
+| `luaL_require_global` | function | `progs/lua/lua_main.c:22` | `static void luaL_require_global(lua_State *L, const char *name,                                 l...` |
+| `main` | function | `progs/lua/lua_main.c:105` | `int main(int argc, char **argv)` |
+| `module` | function | `progs/lua/lua_main.c:5` | `* C module (minios.c) can be registered globally before any script runs: * `minios.run(...)`, `minios.time_ms()`...` |
+| `repl` | function | `progs/lua/lua_main.c:61` | `static int repl(lua_State *L)` |
+| `set_arg_table` | function | `progs/lua/lua_main.c:28` | `static void set_arg_table(lua_State *L, int argc, char **argv, int first)` |
+| `SYS_FB_INFO` | macro | `progs/lua/minios.c:41` | `#define SYS_FB_INFO` |
+| `SYS_PALETTE` | macro | `progs/lua/minios.c:37` | `#define SYS_PALETTE` |
+| `SYS_PCSPK_INIT` | macro | `progs/lua/minios.c:38` | `#define SYS_PCSPK_INIT` |
+| `SYS_PCSPK_TONE` | macro | `progs/lua/minios.c:39` | `#define SYS_PCSPK_TONE` |
+| `SYS_PCSPK_VOL` | macro | `progs/lua/minios.c:42` | `#define SYS_PCSPK_VOL` |
+| `SYS_RTC` | macro | `progs/lua/minios.c:40` | `#define SYS_RTC` |
+| `SYS_SPAWN` | macro | `progs/lua/minios.c:43` | `#define SYS_SPAWN` |
+| `SYS_TIME_MS` | macro | `progs/lua/minios.c:36` | `#define SYS_TIME_MS` |
+| `luaopen_minios` | function | `progs/lua/minios.c:176` | `int luaopen_minios(lua_State *L)` |
+| `minios_fb_info` | function | `progs/lua/minios.c:66` | `static int minios_fb_info(lua_State *L)` |
+| `minios_pal` | function | `progs/lua/minios.c:93` | `static int minios_pal(lua_State *L)` |
+| `minios_pcspeaker` | function | `progs/lua/minios.c:103` | `static int minios_pcspeaker(lua_State *L)` |
+| `minios_rtc` | function | `progs/lua/minios.c:52` | `static int minios_rtc(lua_State *L)` |
+| `minios_run` | function | `progs/lua/minios.c:120` | `static int minios_run(lua_State *L)` |
+| `minios_time_ms` | function | `progs/lua/minios.c:46` | `static int minios_time_ms(lua_State *L)` |
+| `minios_vol` | function | `progs/lua/minios.c:80` | `static int minios_vol(lua_State *L)` |
+| `msys5` | function | `progs/lua/minios.c:31` | `static long msys5(long n, long a1, long a2, long a3, long a4, long a5)` |
+| `_is_module_stem` | function | `progs/micropython/variants/minios/lib/mip.py:136` | `def _is_module_stem(stem)` |
+| `_split_authority_path` | function | `progs/micropython/variants/minios/lib/mip.py:67` | `def _split_authority_path(url, rest, default_port)` |
+| `_status_code` | function | `progs/micropython/variants/minios/lib/mip.py:191` | `def _status_code(line)` |
+| `_unlink_quiet` | function | `progs/micropython/variants/minios/lib/mip.py:268` | `def _unlink_quiet(path)` |
+| `absolute_url` | function | `progs/micropython/variants/minios/lib/mip.py:202` | `def absolute_url(base, location)` |
+| `ensure_dir` | function | `progs/micropython/variants/minios/lib/mip.py:276` | `def ensure_dir(path)` |
+| `http_get` | function | `progs/micropython/variants/minios/lib/mip.py:222` | `def http_get(host, port, path)` |
+| `https_get` | function | `progs/micropython/variants/minios/lib/mip.py:298` | `def https_get(host, port, path)` |
+| `install` | function | `progs/micropython/variants/minios/lib/mip.py:336` | `def install(url, dest)` |
+| `main` | function | `progs/micropython/variants/minios/lib/mip.py:394` | `def main(argv)` |
+| `module_name` | function | `progs/micropython/variants/minios/lib/mip.py:114` | `def module_name(url)` |
+| `parse_response` | function | `progs/micropython/variants/minios/lib/mip.py:150` | `def parse_response(data)` |
+| `parse_url` | function | `progs/micropython/variants/minios/lib/mip.py:49` | `def parse_url(url)` |
+| `split_https_url` | function | `progs/micropython/variants/minios/lib/mip.py:106` | `def split_https_url(url)` |
+| `split_url` | function | `progs/micropython/variants/minios/lib/mip.py:98` | `def split_url(url)` |
+| `MP_DEFINE_CONST_DICT` | function | `progs/micropython/variants/minios/minios_module.c:191` | `static MP_DEFINE_CONST_DICT(minios_module_globals, minios_module_globals_table);` |
+| `MP_DEFINE_CONST_FUN_OBJ_0` | function | `progs/micropython/variants/minios/minios_module.c:39` | `static MP_DEFINE_CONST_FUN_OBJ_0(minios_time_ms_obj, minios_time_ms);` |
+| `MP_DEFINE_CONST_FUN_OBJ_1` | function | `progs/micropython/variants/minios/minios_module.c:107` | `static MP_DEFINE_CONST_FUN_OBJ_1(minios_pal_obj, minios_pal);` |
+| `MP_DEFINE_CONST_FUN_OBJ_2` | function | `progs/micropython/variants/minios/minios_module.c:124` | `static MP_DEFINE_CONST_FUN_OBJ_2(minios_pcspeaker_obj, minios_pcspeaker);` |
+| `MP_DEFINE_CONST_FUN_OBJ_KW` | function | `progs/micropython/variants/minios/minios_module.c:177` | `static MP_DEFINE_CONST_FUN_OBJ_KW(minios_run_obj, 1, minios_run);` |
+| `MP_DEFINE_CONST_FUN_OBJ_VAR` | function | `progs/micropython/variants/minios/minios_module.c:91` | `static MP_DEFINE_CONST_FUN_OBJ_VAR(minios_vol_obj, 0, minios_vol);` |
+| `SYS_FB_INFO` | macro | `progs/micropython/variants/minios/minios_module.c:30` | `#define SYS_FB_INFO` |
+| `SYS_PALETTE` | macro | `progs/micropython/variants/minios/minios_module.c:26` | `#define SYS_PALETTE` |
+| `SYS_PCSPK_INIT` | macro | `progs/micropython/variants/minios/minios_module.c:27` | `#define SYS_PCSPK_INIT` |
+| `SYS_PCSPK_TONE` | macro | `progs/micropython/variants/minios/minios_module.c:28` | `#define SYS_PCSPK_TONE` |
+| `SYS_PCSPK_VOL` | macro | `progs/micropython/variants/minios/minios_module.c:31` | `#define SYS_PCSPK_VOL` |
+| `SYS_RTC` | macro | `progs/micropython/variants/minios/minios_module.c:29` | `#define SYS_RTC` |
+| `SYS_SPAWN` | macro | `progs/micropython/variants/minios/minios_module.c:32` | `#define SYS_SPAWN` |
+| `SYS_TIME_MS` | macro | `progs/micropython/variants/minios/minios_module.c:25` | `#define SYS_TIME_MS` |
+| `minios_fb_info` | function | `progs/micropython/variants/minios/minios_module.c:60` | `static mp_obj_t minios_fb_info(void)` |
+| `minios_pal` | function | `progs/micropython/variants/minios/minios_module.c:95` | `static mp_obj_t minios_pal(mp_obj_t buf_in)` |
+| `minios_pcspeaker` | function | `progs/micropython/variants/minios/minios_module.c:111` | `static mp_obj_t minios_pcspeaker(mp_obj_t freq_in, mp_obj_t ms_in)` |
+| `minios_rtc` | function | `progs/micropython/variants/minios/minios_module.c:43` | `static mp_obj_t minios_rtc(void)` |
+| `minios_run` | function | `progs/micropython/variants/minios/minios_module.c:133` | `static mp_obj_t minios_run(size_t n_args, const mp_obj_t *pos_args, mp_map_t *kw_args)` |
+| `minios_time_ms` | function | `progs/micropython/variants/minios/minios_module.c:36` | `static mp_obj_t minios_time_ms(void)` |
+| `msys5` | function | `progs/micropython/variants/minios/minios_module.c:20` | `static long msys5(long n, long a1, long a2, long a3, long a4, long a5)` |
+| `MICROPY_ASYNC_KBD_INTR` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:31` | `#define MICROPY_ASYNC_KBD_INTR` |
+| `MICROPY_CONFIG_ROM_LEVEL` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:11` | `#define MICROPY_CONFIG_ROM_LEVEL` |
+| `MICROPY_DEBUG_PRINTERS` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:20` | `#define MICROPY_DEBUG_PRINTERS` |
+| `MICROPY_EMERGENCY_EXCEPTION_BUF_SIZE` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:103` | `#define MICROPY_EMERGENCY_EXCEPTION_BUF_SIZE` |
+| `MICROPY_ENABLE_EMERGENCY_EXCEPTION_BUF` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:102` | `#define MICROPY_ENABLE_EMERGENCY_EXCEPTION_BUF` |
+| `MICROPY_ERROR_REPORTING` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:18` | `#define MICROPY_ERROR_REPORTING` |
+| `MICROPY_FLOAT_IMPL` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:14` | `#define MICROPY_FLOAT_IMPL` |
+| `MICROPY_HELPER_REPL` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:34` | `#define MICROPY_HELPER_REPL` |
+| `MICROPY_KBD_EXCEPTION` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:30` | `#define MICROPY_KBD_EXCEPTION` |
+| `MICROPY_LONGINT_IMPL` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:15` | `#define MICROPY_LONGINT_IMPL` |
+| `MICROPY_OPT_COMPUTED_GOTO` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:99` | `#define MICROPY_OPT_COMPUTED_GOTO` |
+| `MICROPY_PERSISTENT_CODE_LOAD` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:89` | `#define MICROPY_PERSISTENT_CODE_LOAD` |
+| `MICROPY_PY_ASYNCIO` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:65` | `#define MICROPY_PY_ASYNCIO` |
+| `MICROPY_PY_ERRNO` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:73` | `#define MICROPY_PY_ERRNO` |
+| `MICROPY_PY_FFI` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:83` | `#define MICROPY_PY_FFI` |
+| `MICROPY_PY_GC_COLLECT_RETVAL` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:106` | `#define MICROPY_PY_GC_COLLECT_RETVAL` |
+| `MICROPY_PY_MACHINE` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:85` | `#define MICROPY_PY_MACHINE` |
+| `MICROPY_PY_OS` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:42` | `#define MICROPY_PY_OS` |
+| `MICROPY_PY_OS_ERRNO` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:44` | `#define MICROPY_PY_OS_ERRNO` |
+| `MICROPY_PY_OS_GETENV_PUTENV_UNSETENV` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:45` | `#define MICROPY_PY_OS_GETENV_PUTENV_UNSETENV` |
+| `MICROPY_PY_OS_INCLUDEFILE` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:43` | `#define MICROPY_PY_OS_INCLUDEFILE` |
+| `MICROPY_PY_OS_SYSTEM` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:46` | `#define MICROPY_PY_OS_SYSTEM` |
+| `MICROPY_PY_OS_URANDOM` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:47` | `#define MICROPY_PY_OS_URANDOM` |
+| `MICROPY_PY_SELECT` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:60` | `#define MICROPY_PY_SELECT` |
+| `MICROPY_PY_SELECT_POSIX_OPTIMISATIONS` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:61` | `#define MICROPY_PY_SELECT_POSIX_OPTIMISATIONS` |
+| `MICROPY_PY_SELECT_SELECT` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:62` | `#define MICROPY_PY_SELECT_SELECT` |
+| `MICROPY_PY_SSL` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:82` | `#define MICROPY_PY_SSL` |
+| `MICROPY_PY_SYS_ATEXIT` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:37` | `#define MICROPY_PY_SYS_ATEXIT` |
+| `MICROPY_PY_SYS_EXC_INFO` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:38` | `#define MICROPY_PY_SYS_EXC_INFO` |
+| `MICROPY_PY_SYS_PS1` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:35` | `#define MICROPY_PY_SYS_PS1` |
+| `MICROPY_PY_SYS_PS2` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:36` | `#define MICROPY_PY_SYS_PS2` |
+| `MICROPY_PY_SYS_STDFILES` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:39` | `#define MICROPY_PY_SYS_STDFILES` |
+| `MICROPY_PY_THREAD` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:84` | `#define MICROPY_PY_THREAD` |
+| `MICROPY_PY_TIME` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:76` | `#define MICROPY_PY_TIME` |
+| `MICROPY_PY_TIME_CUSTOM_SLEEP` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:79` | `#define MICROPY_PY_TIME_CUSTOM_SLEEP` |
+| `MICROPY_PY_TIME_INCLUDEFILE` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:77` | `#define MICROPY_PY_TIME_INCLUDEFILE` |
+| `MICROPY_PY_TIME_TIME_TIME_NS` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:78` | `#define MICROPY_PY_TIME_TIME_TIME_NS` |
+| `MICROPY_PY_WEBSOCKET` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:86` | `#define MICROPY_PY_WEBSOCKET` |
+| `MICROPY_REPL_EMACS_EXTRA_WORDS_MOVE` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:93` | `#define MICROPY_REPL_EMACS_EXTRA_WORDS_MOVE` |
+| `MICROPY_REPL_EMACS_WORDS_MOVE` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:92` | `#define MICROPY_REPL_EMACS_WORDS_MOVE` |
+| `MICROPY_STREAMS_NON_BLOCK` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:70` | `#define MICROPY_STREAMS_NON_BLOCK` |
+| `MICROPY_USE_READLINE` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:23` | `#define MICROPY_USE_READLINE` |
+| `MICROPY_USE_READLINE_HISTORY` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:94` | `#define MICROPY_USE_READLINE_HISTORY` |
+| `MICROPY_VFS_ROM` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:109` | `#define MICROPY_VFS_ROM` |
+| `MICROPY_VFS_ROM_IOCTL` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:110` | `#define MICROPY_VFS_ROM_IOCTL` |
+| `MICROPY_WARNINGS` | macro | `progs/micropython/variants/minios/mpconfigvariant.h:19` | `#define MICROPY_WARNINGS` |
+| `BACKBUF` | macro | `progs/minicraft/minicraft.c:46` | `#define BACKBUF` |
+| `BACKBUF` | macro | `progs/minicraft/minicraft.c:48` | `#define BACKBUF` |
+| `ChunkHeader` | struct | `progs/minicraft/minicraft.c:2908` | `` |
+| `EXT_DOWN` | macro | `progs/minicraft/minicraft.c:152` | `#define EXT_DOWN` |
+| `EXT_F11` | macro | `progs/minicraft/minicraft.c:155` | `#define EXT_F11` |
+| `EXT_LEFT` | macro | `progs/minicraft/minicraft.c:153` | `#define EXT_LEFT` |
+| `EXT_RIGHT` | macro | `progs/minicraft/minicraft.c:154` | `#define EXT_RIGHT` |
+| `EXT_UP` | macro | `progs/minicraft/minicraft.c:151` | `#define EXT_UP` |
+| `FB_H` | macro | `progs/minicraft/minicraft.c:43` | `#define FB_H` |
+| `FB_W` | macro | `progs/minicraft/minicraft.c:42` | `#define FB_W` |
+| `MC_AUTOSTEP` | macro | `progs/minicraft/minicraft.c:79` | `#define MC_AUTOSTEP` |
+| `MC_BAYER_N` | macro | `progs/minicraft/minicraft.c:111` | `#define MC_BAYER_N` |
+| `MC_BOOM_R` | macro | `progs/minicraft/minicraft.c:86` | `#define MC_BOOM_R` |
+| `MC_BREAK_GRACE_MS` | macro | `progs/minicraft/minicraft.c:72` | `#define MC_BREAK_GRACE_MS` |
+| `MC_BREAK_MS` | macro | `progs/minicraft/minicraft.c:71` | `#define MC_BREAK_MS` |
+| `MC_CHUNK` | macro | `progs/minicraft/minicraft.c:36` | `#define MC_CHUNK` |
+| `MC_CHUNKS` | macro | `progs/minicraft/minicraft.c:38` | `#define MC_CHUNKS` |
+| `MC_CHUNK_MAGIC` | macro | `progs/minicraft/minicraft.c:56` | `#define MC_CHUNK_MAGIC` |
+| `MC_CHUNK_VERSION` | macro | `progs/minicraft/minicraft.c:57` | `#define MC_CHUNK_VERSION` |
+| `MC_COLS` | macro | `progs/minicraft/minicraft.c:40` | `#define MC_COLS` |
+| `MC_CREEPS_DEF` | macro | `progs/minicraft/minicraft.c:83` | `#define MC_CREEPS_DEF` |
+| `MC_CREEPS_MAX` | macro | `progs/minicraft/minicraft.c:82` | `#define MC_CREEPS_MAX` |
+| `MC_CREEP_DEFUSE_D` | macro | `progs/minicraft/minicraft.c:92` | `#define MC_CREEP_DEFUSE_D` |
+| `MC_CREEP_DZ_MAX` | macro | `progs/minicraft/minicraft.c:90` | `#define MC_CREEP_DZ_MAX` |
+| `MC_CREEP_FUSE_D` | macro | `progs/minicraft/minicraft.c:91` | `#define MC_CREEP_FUSE_D` |
+| `MC_CREEP_HP` | macro | `progs/minicraft/minicraft.c:84` | `#define MC_CREEP_HP` |
+| `MC_CREEP_NIGHT_MS` | macro | `progs/minicraft/minicraft.c:100` | `#define MC_CREEP_NIGHT_MS` |
+| `MC_CREEP_SENSE` | macro | `progs/minicraft/minicraft.c:89` | `#define MC_CREEP_SENSE` |
+| `MC_CREEP_SEP_D` | macro | `progs/minicraft/minicraft.c:103` | `#define MC_CREEP_SEP_D` |
+| `MC_CVOL` | macro | `progs/minicraft/minicraft.c:39` | `#define MC_CVOL` |
+| `MC_DAY_MS` | macro | `progs/minicraft/minicraft.c:109` | `#define MC_DAY_MS` |
+| `MC_DDA_STEPS` | macro | `progs/minicraft/minicraft.c:70` | `#define MC_DDA_STEPS` |
+| `MC_EYE` | macro | `progs/minicraft/minicraft.c:60` | `#define MC_EYE` |
+| `MC_FLY_SPEED` | macro | `progs/minicraft/minicraft.c:65` | `#define MC_FLY_SPEED` |
+| `MC_FUSE_MS` | macro | `progs/minicraft/minicraft.c:85` | `#define MC_FUSE_MS` |
+| `MC_GRAV` | macro | `progs/minicraft/minicraft.c:61` | `#define MC_GRAV` |
+| `MC_H` | macro | `progs/minicraft/minicraft.c:35` | `#define MC_H` |
+| `MC_HP_MAX` | macro | `progs/minicraft/minicraft.c:80` | `#define MC_HP_MAX` |
+| `MC_HUNGER_MAX` | macro | `progs/minicraft/minicraft.c:105` | `#define MC_HUNGER_MAX` |
+| `MC_HUNGER_MS` | macro | `progs/minicraft/minicraft.c:106` | `#define MC_HUNGER_MS` |
+| `MC_H_BASE` | macro | `progs/minicraft/minicraft.c:112` | `#define MC_H_BASE` |
+| `MC_H_WT_COARSE` | macro | `progs/minicraft/minicraft.c:115` | `#define MC_H_WT_COARSE` |
+| `MC_H_WT_DET` | macro | `progs/minicraft/minicraft.c:113` | `#define MC_H_WT_DET` |
+| `MC_H_WT_MID` | macro | `progs/minicraft/minicraft.c:114` | `#define MC_H_WT_MID` |
+| `MC_INV_MAX` | macro | `progs/minicraft/minicraft.c:77` | `#define MC_INV_MAX` |
+| `MC_JUMP` | macro | `progs/minicraft/minicraft.c:62` | `#define MC_JUMP` |
+| `MC_KBD_SEQ_SPINS` | macro | `progs/minicraft/minicraft.c:146` | `#define MC_KBD_SEQ_SPINS` |
+| `MC_LEGACY_WORLD` | macro | `progs/minicraft/minicraft.c:2917` | `#define MC_LEGACY_WORLD` |
+| `MC_LOAD_R` | macro | `progs/minicraft/minicraft.c:37` | `#define MC_LOAD_R` |
+| `MC_MAXFALL` | macro | `progs/minicraft/minicraft.c:63` | `#define MC_MAXFALL` |
+| `MC_MOUSE` | macro | `progs/minicraft/minicraft.c:67` | `#define MC_MOUSE` |
+| `MC_NIGHT_LIGHT` | macro | `progs/minicraft/minicraft.c:102` | `#define MC_NIGHT_LIGHT` |
+| `MC_PIGS` | macro | `progs/minicraft/minicraft.c:81` | `#define MC_PIGS` |
+| `MC_PIG_DAY_MS` | macro | `progs/minicraft/minicraft.c:101` | `#define MC_PIG_DAY_MS` |
+| `MC_PIG_HP` | macro | `progs/minicraft/minicraft.c:107` | `#define MC_PIG_HP` |
+| `MC_PIG_HURT_MS` | macro | `progs/minicraft/minicraft.c:108` | `#define MC_PIG_HURT_MS` |
+| `MC_PITCH_MAX` | macro | `progs/minicraft/minicraft.c:78` | `#define MC_PITCH_MAX` |
+| `MC_PLACE_MS` | macro | `progs/minicraft/minicraft.c:73` | `#define MC_PLACE_MS` |
+| `MC_PORK_HEAL` | macro | `progs/minicraft/minicraft.c:104` | `#define MC_PORK_HEAL` |
+| `MC_REACH` | macro | `progs/minicraft/minicraft.c:68` | `#define MC_REACH` |
+| `MC_RESPAWN_MS` | macro | `progs/minicraft/minicraft.c:99` | `#define MC_RESPAWN_MS` |
+| `MC_SAVE_CRC_SEED` | macro | `progs/minicraft/minicraft.c:55` | `#define MC_SAVE_CRC_SEED` |
+| `MC_SAVE_MAGIC` | macro | `progs/minicraft/minicraft.c:53` | `#define MC_SAVE_MAGIC` |
+| `MC_SAVE_SECS` | macro | `progs/minicraft/minicraft.c:110` | `#define MC_SAVE_SECS` |
+| `MC_SAVE_VERSION` | macro | `progs/minicraft/minicraft.c:54` | `#define MC_SAVE_VERSION` |
+| `MC_SEED_MAX` | macro | `progs/minicraft/minicraft.c:145` | `#define MC_SEED_MAX` |
+| `MC_SPEED` | macro | `progs/minicraft/minicraft.c:64` | `#define MC_SPEED` |
+| `MC_SPRINT` | macro | `progs/minicraft/minicraft.c:66` | `#define MC_SPRINT` |
+| `MC_VIEW` | macro | `progs/minicraft/minicraft.c:69` | `#define MC_VIEW` |
+| `MC_VORO_DESERT_CELL` | macro | `progs/minicraft/minicraft.c:859` | `#define MC_VORO_DESERT_CELL` |
+| `MC_VORO_SNOW_CELL` | macro | `progs/minicraft/minicraft.c:860` | `#define MC_VORO_SNOW_CELL` |
+| `MC_WATER_GRAV` | macro | `progs/minicraft/minicraft.c:74` | `#define MC_WATER_GRAV` |
+| `MC_WATER_SINK` | macro | `progs/minicraft/minicraft.c:75` | `#define MC_WATER_SINK` |
+| `MC_WATER_SWIM` | macro | `progs/minicraft/minicraft.c:76` | `#define MC_WATER_SWIM` |
+| `MOB_CREEP` | macro | `progs/minicraft/minicraft.c:310` | `#define MOB_CREEP` |
+| `MOB_PIG` | macro | `progs/minicraft/minicraft.c:309` | `#define MOB_PIG` |
+| `Pig` | struct | `progs/minicraft/minicraft.c:296` | `` |
+| `RayHit` | struct | `progs/minicraft/minicraft.c:1651` | `` |
+| `Recipe` | struct | `progs/minicraft/minicraft.c:217` | `` |
+| `SAVE_PATH` | macro | `progs/minicraft/minicraft.c:51` | `#define SAVE_PATH` |
+| `SAVE_TMP_PATH` | macro | `progs/minicraft/minicraft.c:52` | `#define SAVE_TMP_PATH` |
+| `SC_0` | macro | `progs/minicraft/minicraft.c:144` | `#define SC_0` |
+| `SC_1` | macro | `progs/minicraft/minicraft.c:119` | `#define SC_1` |
+| `SC_9` | macro | `progs/minicraft/minicraft.c:120` | `#define SC_9` |
+| `SC_A` | macro | `progs/minicraft/minicraft.c:131` | `#define SC_A` |
+| `SC_B` | macro | `progs/minicraft/minicraft.c:140` | `#define SC_B` |
+| `SC_BACK` | macro | `progs/minicraft/minicraft.c:143` | `#define SC_BACK` |
+| `SC_C` | macro | `progs/minicraft/minicraft.c:138` | `#define SC_C` |
+| `SC_CTRL` | macro | `progs/minicraft/minicraft.c:150` | `#define SC_CTRL` |
+| `SC_D` | macro | `progs/minicraft/minicraft.c:133` | `#define SC_D` |
+| `SC_E` | macro | `progs/minicraft/minicraft.c:123` | `#define SC_E` |
+| `SC_ENTER` | macro | `progs/minicraft/minicraft.c:142` | `#define SC_ENTER` |
+| `SC_ESC` | macro | `progs/minicraft/minicraft.c:118` | `#define SC_ESC` |
+| `SC_F` | macro | `progs/minicraft/minicraft.c:134` | `#define SC_F` |
+| `SC_G` | macro | `progs/minicraft/minicraft.c:135` | `#define SC_G` |
+| `SC_I` | macro | `progs/minicraft/minicraft.c:127` | `#define SC_I` |
+| `SC_J` | macro | `progs/minicraft/minicraft.c:130` | `#define SC_J` |
+| `SC_K` | macro | `progs/minicraft/minicraft.c:136` | `#define SC_K` |
+| `SC_L` | macro | `progs/minicraft/minicraft.c:137` | `#define SC_L` |
+| `SC_LSHIFT` | macro | `progs/minicraft/minicraft.c:148` | `#define SC_LSHIFT` |
+| `SC_N` | macro | `progs/minicraft/minicraft.c:141` | `#define SC_N` |
+| `SC_O` | macro | `progs/minicraft/minicraft.c:128` | `#define SC_O` |
+| `SC_P` | macro | `progs/minicraft/minicraft.c:129` | `#define SC_P` |
+| `SC_Q` | macro | `progs/minicraft/minicraft.c:121` | `#define SC_Q` |
+| `SC_R` | macro | `progs/minicraft/minicraft.c:124` | `#define SC_R` |
+| `SC_RSHIFT` | macro | `progs/minicraft/minicraft.c:149` | `#define SC_RSHIFT` |
+| `SC_S` | macro | `progs/minicraft/minicraft.c:132` | `#define SC_S` |
+| `SC_SPACE` | macro | `progs/minicraft/minicraft.c:147` | `#define SC_SPACE` |
+| `SC_T` | macro | `progs/minicraft/minicraft.c:125` | `#define SC_T` |
+| `SC_U` | macro | `progs/minicraft/minicraft.c:126` | `#define SC_U` |
+| `SC_V` | macro | `progs/minicraft/minicraft.c:139` | `#define SC_V` |
+| `SC_W` | macro | `progs/minicraft/minicraft.c:122` | `#define SC_W` |
+| `SER_STASH_CAP` | macro | `progs/minicraft/minicraft.c:370` | `#define SER_STASH_CAP` |
+| `SaveHeader` | struct | `progs/minicraft/minicraft.c:2893` | `` |
+| `SaveHeaderV3` | struct | `progs/minicraft/minicraft.c:2879` | `` |
+| `__attribute__` | function | `progs/minicraft/minicraft.c:474` | `static long __attribute__((unused)) s_tone(long f)` |
+| `beep` | function | `progs/minicraft/minicraft.c:479` | `static void beep(long freq, long dur_ms)` |
+| `best_tool_for` | function | `progs/minicraft/minicraft.c:232` | `static int best_tool_for(unsigned char b)` |
+| `biome_desert` | function | `progs/minicraft/minicraft.c:894` | `static int biome_desert(int x, int y, unsigned int seed)` |
+| `biome_fdiv` | function | `progs/minicraft/minicraft.c:847` | `static int biome_fdiv(int v, int c)` |
+| `biome_snow` | function | `progs/minicraft/minicraft.c:898` | `static int biome_snow(int x, int y, unsigned int seed)` |
+| `biome_voro` | function | `progs/minicraft/minicraft.c:870` | `static int biome_voro(int x, int y, unsigned int seed, int cell,     int ox, int oy, unsigned int...` |
+| `block_intersects_player` | function | `progs/minicraft/minicraft.c:2405` | `static int block_intersects_player(int bx, int by, int bz)` |
+| `break_beep_for` | function | `progs/minicraft/minicraft.c:276` | `static long break_beep_for(unsigned char b)` |
+| `break_time_ms` | function | `progs/minicraft/minicraft.c:251` | `static long break_time_ms(unsigned char b, int tool)` |
+| `build_palette` | function | `progs/minicraft/minicraft.c:504` | `static void build_palette(void)` |
+| `cam_build` | function | `progs/minicraft/minicraft.c:1893` | `static void cam_build(void)` |
+| `carve_blob` | function | `progs/minicraft/minicraft.c:3109` | `static void carve_blob(const unsigned char *blob)` |
+| `cast_ray` | function | `progs/minicraft/minicraft.c:1660` | `static RayHit cast_ray(float ox, float oy, float oz, float dx, float dy, float dz, float maxd)` |
+| `census` | function | `progs/minicraft/minicraft.c:3607` | `static int census(void)` |
+| `chunk_build_meta` | function | `progs/minicraft/minicraft.c:659` | `static void chunk_build_meta(int slot)` |
+| `chunk_ensure` | function | `progs/minicraft/minicraft.c:636` | `static int chunk_ensure(int cx, int cy)` |
+| `chunk_evict_slot` | function | `progs/minicraft/minicraft.c:616` | `static int chunk_evict_slot(int cx, int cy)` |
+| `chunk_find` | function | `progs/minicraft/minicraft.c:593` | `static int chunk_find(int cx, int cy)` |
+| `chunk_lidx` | function | `progs/minicraft/minicraft.c:587` | `static int chunk_lidx(int lx, int ly, int z)` |
+| `chunk_local` | function | `progs/minicraft/minicraft.c:582` | `static int chunk_local(int v)` |
+| `chunk_of` | function | `progs/minicraft/minicraft.c:578` | `static int chunk_of(int v)` |
+| `chunk_path` | function | `progs/minicraft/minicraft.c:2939` | `static void chunk_path(int cx, int cy, char *out, size_t n)` |
+| `col_recompute` | function | `progs/minicraft/minicraft.c:704` | `static void col_recompute(int x, int y)` |
+| `col_top_at` | function | `progs/minicraft/minicraft.c:729` | `static int col_top_at(int x, int y)` |
+| `creep_has_los` | function | `progs/minicraft/minicraft.c:1338` | `static int creep_has_los(Pig *c)` |
+| `creep_sense` | function | `progs/minicraft/minicraft.c:1326` | `static void creep_sense(Pig *c, float *pdx, float *pdy, float *pdz, float *pd3)` |
+| `creep_separate` | function | `progs/minicraft/minicraft.c:1362` | `static void creep_separate(Pig *p, int id, float dt)` |
+| `creeper_explode` | function | `progs/minicraft/minicraft.c:1258` | `static void creeper_explode(Pig *c, long now)` |
+| `decorate_chunk` | function | `progs/minicraft/minicraft.c:1044` | `static void decorate_chunk(int slot)` |
+| `decorate_column` | function | `progs/minicraft/minicraft.c:996` | `static void decorate_column(int x, int y, unsigned int seed)` |
+| `dumpstats` | function | `progs/minicraft/minicraft.c:3671` | `static int dumpstats(void)` |
+| `ensure_around` | function | `progs/minicraft/minicraft.c:1091` | `static void ensure_around(void)` |
+| `ensure_around_px` | function | `progs/minicraft/minicraft.c:1057` | `static void ensure_around_px(float px, float py)` |
+| `eye_z` | function | `progs/minicraft/minicraft.c:1751` | `static float eye_z(void)` |
+| `face_color` | function | `progs/minicraft/minicraft.c:1521` | `static unsigned char face_color(unsigned char b, int face)` |
+| `gen_terrain_chunk` | function | `progs/minicraft/minicraft.c:1035` | `static void gen_terrain_chunk(int slot)` |
+| `get_b` | function | `progs/minicraft/minicraft.c:765` | `static unsigned char get_b(int x, int y, int z)` |
+| `goal_text` | function | `progs/minicraft/minicraft.c:2609` | `static const char *goal_text(void)` |
+| `ground_h_seed` | function | `progs/minicraft/minicraft.c:910` | `static int ground_h_seed(int x, int y, unsigned int seed)` |
+| `hash2` | function | `progs/minicraft/minicraft.c:824` | `static unsigned int hash2(int x, int y)` |
+| `hash2_seed` | function | `progs/minicraft/minicraft.c:831` | `static unsigned int hash2_seed(int x, int y, unsigned int seed)` |
+| `hurt` | function | `progs/minicraft/minicraft.c:2425` | `static void hurt(int dmg, const char *why)` |
+| `in_water_at` | function | `progs/minicraft/minicraft.c:815` | `static int in_water_at(float x, float y, float z)` |
+| `in_world` | function | `progs/minicraft/minicraft.c:563` | `static int in_world(int x, int y, int z)` |
+| `inv_add` | function | `progs/minicraft/minicraft.c:932` | `static int inv_add(int b, int n)` |
+| `inv_remove` | function | `progs/minicraft/minicraft.c:946` | `static int inv_remove(int b, int n)` |
+| `is_cave` | function | `progs/minicraft/minicraft.c:902` | `static int is_cave(int x, int y, int z, unsigned int seed)` |
+| `is_solid` | function | `progs/minicraft/minicraft.c:812` | `static int is_solid(unsigned char b)` |
+| `is_visible` | function | `progs/minicraft/minicraft.c:820` | `static int is_visible(unsigned char b)` |
+| `kbd_drain` | function | `progs/minicraft/minicraft.c:429` | `static void kbd_drain(void)` |
+| `light_recompute_col` | function | `progs/minicraft/minicraft.c:736` | `static void light_recompute_col(int x, int y)` |
+| `load_apply_player` | function | `progs/minicraft/minicraft.c:3176` | `static void load_apply_player(const SaveHeader *hd)` |
+| `load_chunk_file` | function | `progs/minicraft/minicraft.c:2975` | `static int load_chunk_file(int slot, int cx, int cy)` |
+| `load_reset_runtime` | function | `progs/minicraft/minicraft.c:3076` | `static void load_reset_runtime(void)` |
+| `load_world` | function | `progs/minicraft/minicraft.c:3272` | `static int load_world(void)` |
+| `load_world_legacy` | function | `progs/minicraft/minicraft.c:3138` | `static int load_world_legacy(FILE *f)` |
+| `load_world_v2` | function | `progs/minicraft/minicraft.c:3235` | `static int load_world_v2(FILE *f, SaveHeader *hd)` |
+| `load_world_v3` | function | `progs/minicraft/minicraft.c:3195` | `static int load_world_v3(FILE *f, SaveHeader *hd)` |
+| `main` | function | `progs/minicraft/minicraft.c:4096` | `int main(int argc, char **argv)` |
+| `mc_block_name` | function | `progs/minicraft/minicraft.c:1858` | `static const char *mc_block_name(unsigned char b)` |
+| `mc_crc32` | function | `progs/minicraft/minicraft.c:2920` | `static uint32_t mc_crc32(const void *data, size_t len, uint32_t crc)` |
+| `mc_facing` | function | `progs/minicraft/minicraft.c:1878` | `static char mc_facing(void)` |
+| `mc_glyph` | function | `progs/minicraft/minicraft.c:1818` | `static int mc_glyph(char ch)` |
+| `mc_pixel` | function | `progs/minicraft/minicraft.c:1826` | `static void mc_pixel(int x, int y, unsigned char c)` |
+| `mc_smoothstep` | function | `progs/minicraft/minicraft.c:840` | `static float mc_smoothstep(float t)` |
+| `mc_text` | function | `progs/minicraft/minicraft.c:1832` | `static void mc_text(int x, int y, const char *s, unsigned char fg)` |
+| `mc_text_bg` | function | `progs/minicraft/minicraft.c:1845` | `static void mc_text_bg(int x, int y, const char *s, unsigned char fg, unsigned char bg)` |
+| `mc_toggle_zoom` | function | `progs/minicraft/minicraft.c:317` | `static void mc_toggle_zoom(void)` |
+| `menu_ser_key` | function | `progs/minicraft/minicraft.c:392` | `static long menu_ser_key(long b)` |
+| `mob_pixel` | function | `progs/minicraft/minicraft.c:1946` | `static unsigned char mob_pixel(Pig *m, int id, int px, int py, int x0, int x1, int y0, int y1)` |
+| `mob_spawn_one` | function | `progs/minicraft/minicraft.c:1192` | `static void mob_spawn_one(Pig *m, int id, int hp, long now)` |
+| `move_x` | function | `progs/minicraft/minicraft.c:2380` | `static void move_x(float nx)` |
+| `move_y` | function | `progs/minicraft/minicraft.c:2385` | `static void move_y(float ny)` |
+| `move_z_abs` | function | `progs/minicraft/minicraft.c:2390` | `static MoveResult move_z_abs(float nz)` |
+| `new_world` | function | `progs/minicraft/minicraft.c:1096` | `static void new_world(unsigned int seed)` |
+| `pal_set` | function | `progs/minicraft/minicraft.c:498` | `static void pal_set(int i, int r, int g, int b)` |
+| `pause_menu` | function | `progs/minicraft/minicraft.c:3923` | `static int pause_menu(int *seed_io)` |
+| `pig_collides` | function | `progs/minicraft/minicraft.c:1244` | `static int pig_collides(float x, float y, float z)` |
+| `player_collides` | function | `progs/minicraft/minicraft.c:2356` | `static int player_collides(float x, float y, float z)` |
+| `poll_kbd` | function | `progs/minicraft/minicraft.c:2163` | `static void poll_kbd(void)` |
+| `render_frame` | function | `progs/minicraft/minicraft.c:2039` | `static void render_frame(void)` |
+| `render_mob_array` | function | `progs/minicraft/minicraft.c:1980` | `static void render_mob_array(Pig *arr, int n, float fx, float fy, float fz,     float rx, float r...` |
+| `render_pigs` | function | `progs/minicraft/minicraft.c:2031` | `static void render_pigs(float cyaw, float syaw, float cpit, float spit, float ez)` |
+| `render_terrain` | function | `progs/minicraft/minicraft.c:1911` | `static void render_terrain(RayHit tgt, float cyaw, float syaw, float cpit,                       ...` |
+| `s_getc_raw` | function | `progs/minicraft/minicraft.c:360` | `static long s_getc_raw(void)` |
+| `s_kbd` | function | `progs/minicraft/minicraft.c:343` | `static long s_kbd(void)` |
+| `s_kbd_raw` | function | `progs/minicraft/minicraft.c:348` | `static long s_kbd_raw(long on)` |
+| `s_mouse` | function | `progs/minicraft/minicraft.c:454` | `static long s_mouse(int *m)` |
+| `s_pal` | function | `progs/minicraft/minicraft.c:439` | `static long s_pal(const unsigned char *p)` |
+| `s_pcspk_init` | function | `progs/minicraft/minicraft.c:469` | `static long s_pcspk_init(void)` |
+| `s_present` | function | `progs/minicraft/minicraft.c:444` | `static long s_present(void)` |
+| `s_time_ms` | function | `progs/minicraft/minicraft.c:338` | `static long s_time_ms(void)` |
+| `s_title` | function | `progs/minicraft/minicraft.c:449` | `static long s_title(const char *t)` |
+| `s_vga` | function | `progs/minicraft/minicraft.c:434` | `static long s_vga(long on)` |
+| `s_yield` | function | `progs/minicraft/minicraft.c:464` | `static void s_yield(void)` |
+| `s_zoom` | function | `progs/minicraft/minicraft.c:459` | `static long s_zoom(long on)` |
+| `save_chunk_file` | function | `progs/minicraft/minicraft.c:2943` | `static int save_chunk_file(int slot)` |
+| `save_compute_crc` | function | `progs/minicraft/minicraft.c:2933` | `static uint32_t save_compute_crc(const SaveHeader *hd)` |
+| `save_validate_loaded` | function | `progs/minicraft/minicraft.c:3057` | `static int save_validate_loaded(void)` |
+| `save_world` | function | `progs/minicraft/minicraft.c:331` | `static int save_world(void);` |
+| `sc_hist_push` | function | `progs/minicraft/minicraft.c:2152` | `static void sc_hist_push(unsigned char b)` |
+| `selftest` | function | `progs/minicraft/minicraft.c:3346` | `static int selftest(void)` |
+| `ser_get` | function | `progs/minicraft/minicraft.c:374` | `static long ser_get(void)` |
+| `ser_unget` | function | `progs/minicraft/minicraft.c:387` | `static void ser_unget(unsigned char b)` |
+| `set_b` | function | `progs/minicraft/minicraft.c:775` | `static void set_b(int x, int y, int z, unsigned char b)` |
+| `set_b_raw` | function | `progs/minicraft/minicraft.c:791` | `static void set_b_raw(int x, int y, int z, unsigned char b)` |
+| `shade_block` | function | `progs/minicraft/minicraft.c:1603` | `static unsigned char shade_block(unsigned char b, int face, int bx, int by, int bz,              ...` |
+| `sky_color` | function | `progs/minicraft/minicraft.c:1570` | `static unsigned char sky_color(float dz, float sun_dot, int x, int y, float tsec)` |
+| `sky_light` | function | `progs/minicraft/minicraft.c:802` | `static float sky_light(int x, int y, int z)` |
+| `tick_discover` | function | `progs/minicraft/minicraft.c:2631` | `static void tick_discover(long now)` |
+| `tick_goals` | function | `progs/minicraft/minicraft.c:2620` | `static void tick_goals(void)` |
+| `tick_hunger` | function | `progs/minicraft/minicraft.c:2597` | `static void tick_hunger(long now)` |
+| `tick_interact` | function | `progs/minicraft/minicraft.c:2669` | `static void tick_interact(void)` |
+| `tick_mob` | function | `progs/minicraft/minicraft.c:1387` | `static void tick_mob(Pig *p, int id, float dt, long now)` |
+| `tick_pigs` | function | `progs/minicraft/minicraft.c:1513` | `static void tick_pigs(float dt, long now)` |
+| `tick_player` | function | `progs/minicraft/minicraft.c:2450` | `static void tick_player(float dt)` |
+| `tick_water` | function | `progs/minicraft/minicraft.c:2549` | `static void tick_water(long now)` |
+| `title_menu` | function | `progs/minicraft/minicraft.c:3755` | `static int title_menu(int have_save, int *seed_io)` |
+| `try_autostep` | function | `progs/minicraft/minicraft.c:2414` | `static void try_autostep(float tx, float ty)` |
+| `voro_site` | function | `progs/minicraft/minicraft.c:862` | `static void voro_site(int cx, int cy, unsigned int seed, int cell,     int *sx, int *sy)` |
+| `world_max_recompute` | function | `progs/minicraft/minicraft.c:607` | `static void world_max_recompute(void)` |
+| `DOOM_BACKBUF_ADDR` | function | `progs/minios_abi.h:178` | `* * All three sit in the reserved tail above DOOM_BACKBUF_ADDR (the brk cap), * so a growing heap or mmap region can...` |
+| `MINIOS_ABI_CHECKSUM` | macro | `progs/minios_abi.h:58` | `#define MINIOS_ABI_CHECKSUM` |
+| `MINIOS_ABI_H` | macro | `progs/minios_abi.h:2` | `#define MINIOS_ABI_H` |
+| `MINIOS_ABI_VERSION` | macro | `progs/minios_abi.h:54` | `#define MINIOS_ABI_VERSION` |
+| `MINIOS_DEV_MMIO_VBASE` | macro | `progs/minios_abi.h:275` | `#define MINIOS_DEV_MMIO_VBASE` |
+| `MINIOS_DOOM_BACKBUF_ADDR` | macro | `progs/minios_abi.h:185` | `#define MINIOS_DOOM_BACKBUF_ADDR` |
+| `MINIOS_DOOM_H` | macro | `progs/minios_abi.h:187` | `#define MINIOS_DOOM_H` |
+| `MINIOS_DOOM_W` | macro | `progs/minios_abi.h:186` | `#define MINIOS_DOOM_W` |
+| `MINIOS_EABI_MISMATCH` | macro | `progs/minios_abi.h:547` | `#define MINIOS_EABI_MISMATCH` |
+| `MINIOS_ENTRY` | macro | `progs/minios_abi.h:127` | `#define MINIOS_ENTRY(fn)` |
+| `MINIOS_FB_ADDR` | macro | `progs/minios_abi.h:188` | `#define MINIOS_FB_ADDR` |
+| `MINIOS_FB_HEIGHT_MAX` | macro | `progs/minios_abi.h:281` | `#define MINIOS_FB_HEIGHT_MAX` |
+| `MINIOS_FB_WIDTH_MAX` | macro | `progs/minios_abi.h:280` | `#define MINIOS_FB_WIDTH_MAX` |
+| `MINIOS_GFX_BUF_GAME` | macro | `progs/minios_abi.h:498` | `#define MINIOS_GFX_BUF_GAME` |
+| `MINIOS_GFX_BUF_NK` | macro | `progs/minios_abi.h:499` | `#define MINIOS_GFX_BUF_NK` |
+| `MINIOS_GFX_BUF_NK_RGB` | macro | `progs/minios_abi.h:500` | `#define MINIOS_GFX_BUF_NK_RGB` |
+| `MINIOS_GFX_BUF_XRGB` | macro | `progs/minios_abi.h:510` | `#define MINIOS_GFX_BUF_XRGB` |
+| `MINIOS_GFX_VIEW_H` | macro | `progs/minios_abi.h:515` | `#define MINIOS_GFX_VIEW_H` |
+| `MINIOS_GFX_VIEW_W` | macro | `progs/minios_abi.h:514` | `#define MINIOS_GFX_VIEW_W` |
+| `MINIOS_GFX_VIEW_WORDS` | macro | `progs/minios_abi.h:511` | `#define MINIOS_GFX_VIEW_WORDS` |
+| `MINIOS_GFX_VIEW_X` | macro | `progs/minios_abi.h:512` | `#define MINIOS_GFX_VIEW_X` |
+| `MINIOS_GFX_VIEW_Y` | macro | `progs/minios_abi.h:513` | `#define MINIOS_GFX_VIEW_Y` |
+| `MINIOS_GFX_XRGB_ADDR` | macro | `progs/minios_abi.h:226` | `#define MINIOS_GFX_XRGB_ADDR` |
+| `MINIOS_GFX_XRGB_BPP` | macro | `progs/minios_abi.h:228` | `#define MINIOS_GFX_XRGB_BPP` |
+| `MINIOS_GFX_XRGB_MAX_BYTES` | macro | `progs/minios_abi.h:227` | `#define MINIOS_GFX_XRGB_MAX_BYTES` |
+| `MINIOS_GFX_ZOOM_2X` | macro | `progs/minios_abi.h:526` | `#define MINIOS_GFX_ZOOM_2X` |
+| `MINIOS_GFX_ZOOM_FULLSCREEN` | macro | `progs/minios_abi.h:527` | `#define MINIOS_GFX_ZOOM_FULLSCREEN` |
+| `MINIOS_GFX_ZOOM_NATIVE` | macro | `progs/minios_abi.h:525` | `#define MINIOS_GFX_ZOOM_NATIVE` |
+| `MINIOS_GFX_ZOOM_WINDOWED` | macro | `progs/minios_abi.h:528` | `#define MINIOS_GFX_ZOOM_WINDOWED` |
+| `MINIOS_HEAP_BASE` | macro | `progs/minios_abi.h:233` | `#define MINIOS_HEAP_BASE` |
+| `MINIOS_HEAP_SIZE` | macro | `progs/minios_abi.h:239` | `#define MINIOS_HEAP_SIZE` |
+| `MINIOS_LDSO_BASE` | macro | `progs/minios_abi.h:206` | `#define MINIOS_LDSO_BASE` |
+| `MINIOS_LDSO_END` | macro | `progs/minios_abi.h:208` | `#define MINIOS_LDSO_END` |
+| `MINIOS_LDSO_SIZE` | macro | `progs/minios_abi.h:207` | `#define MINIOS_LDSO_SIZE` |
+| `MINIOS_NK_BACKBUF_ADDR` | macro | `progs/minios_abi.h:189` | `#define MINIOS_NK_BACKBUF_ADDR` |
+| `MINIOS_NK_H` | macro | `progs/minios_abi.h:191` | `#define MINIOS_NK_H` |
+| `MINIOS_NK_RGB_ADDR` | macro | `progs/minios_abi.h:216` | `#define MINIOS_NK_RGB_ADDR` |
+| `MINIOS_NK_RGB_BYTES` | macro | `progs/minios_abi.h:217` | `#define MINIOS_NK_RGB_BYTES` |
+| `MINIOS_NK_W` | macro | `progs/minios_abi.h:190` | `#define MINIOS_NK_W` |
+| `MINIOS_NOTE_NAME` | macro | `progs/minios_abi.h:560` | `#define MINIOS_NOTE_NAME` |
+| `MINIOS_NOTE_PROCESS` | macro | `progs/minios_abi.h:561` | `#define MINIOS_NOTE_PROCESS` |
+| `MINIOS_NOTE_SIGN` | macro | `progs/minios_abi.h:562` | `#define MINIOS_NOTE_SIGN` |
+| `MINIOS_PCI_MMIO_SIZE` | macro | `progs/minios_abi.h:263` | `#define MINIOS_PCI_MMIO_SIZE` |
+| `MINIOS_PCM2_FRAG` | macro | `progs/minios_abi.h:487` | `#define MINIOS_PCM2_FRAG` |
+| `MINIOS_PCM2_NONBLOCK` | macro | `progs/minios_abi.h:482` | `#define MINIOS_PCM2_NONBLOCK` |
+| `MINIOS_PCM2_RATE` | macro | `progs/minios_abi.h:486` | `#define MINIOS_PCM2_RATE` |
+| `MINIOS_PORT_CALL_BASE` | macro | `progs/minios_abi.h:300` | `#define MINIOS_PORT_CALL_BASE` |
+| `MINIOS_SETTING_ROW` | macro | `progs/minios_abi.h:473` | `#define MINIOS_SETTING_ROW` |
+| `MINIOS_SETTING_SET` | macro | `progs/minios_abi.h:474` | `#define MINIOS_SETTING_SET` |
+| `MINIOS_SYS_ACCESS` | macro | `progs/minios_abi.h:318` | `#define MINIOS_SYS_ACCESS` |
+| `MINIOS_SYS_ARCH_PRCTL` | macro | `progs/minios_abi.h:345` | `#define MINIOS_SYS_ARCH_PRCTL` |
+| `MINIOS_SYS_BRK` | macro | `progs/minios_abi.h:313` | `#define MINIOS_SYS_BRK` |
+| `MINIOS_SYS_CLIP_GET` | macro | `progs/minios_abi.h:442` | `#define MINIOS_SYS_CLIP_GET` |
+| `MINIOS_SYS_CLIP_SET` | macro | `progs/minios_abi.h:441` | `#define MINIOS_SYS_CLIP_SET` |
+| `MINIOS_SYS_CLOCK_GETTIME` | macro | `progs/minios_abi.h:363` | `#define MINIOS_SYS_CLOCK_GETTIME` |
+| `MINIOS_SYS_CLONE` | macro | `progs/minios_abi.h:489` | `#define MINIOS_SYS_CLONE` |
+| `MINIOS_SYS_CLOSE` | macro | `progs/minios_abi.h:306` | `#define MINIOS_SYS_CLOSE` |
+| `MINIOS_SYS_CONNECT` | macro | `progs/minios_abi.h:322` | `#define MINIOS_SYS_CONNECT` |
+| `MINIOS_SYS_DIR_LIST` | macro | `progs/minios_abi.h:417` | `#define MINIOS_SYS_DIR_LIST` |
+| `MINIOS_SYS_DNS` | macro | `progs/minios_abi.h:367` | `#define MINIOS_SYS_DNS` |
+| `MINIOS_SYS_DOOM_FRAME` | macro | `progs/minios_abi.h:385` | `#define MINIOS_SYS_DOOM_FRAME` |
+| `MINIOS_SYS_EXECVE` | macro | `progs/minios_abi.h:328` | `#define MINIOS_SYS_EXECVE` |
+| `MINIOS_SYS_EXIT` | macro | `progs/minios_abi.h:329` | `#define MINIOS_SYS_EXIT` |
+| `MINIOS_SYS_EXIT_GROUP` | macro | `progs/minios_abi.h:361` | `#define MINIOS_SYS_EXIT_GROUP` |
+| `MINIOS_SYS_FB_INFO` | macro | `progs/minios_abi.h:387` | `#define MINIOS_SYS_FB_INFO` |
+| `MINIOS_SYS_FDATASYNC` | macro | `progs/minios_abi.h:342` | `#define MINIOS_SYS_FDATASYNC` |
+| `MINIOS_SYS_FLOCK` | macro | `progs/minios_abi.h:340` | `#define MINIOS_SYS_FLOCK` |
+| `MINIOS_SYS_FORK` | macro | `progs/minios_abi.h:326` | `#define MINIOS_SYS_FORK` |
+| `MINIOS_SYS_FRAMEBUFFER_COMMIT` | macro | `progs/minios_abi.h:516` | `#define MINIOS_SYS_FRAMEBUFFER_COMMIT` |
+| `MINIOS_SYS_FSTAT` | macro | `progs/minios_abi.h:307` | `#define MINIOS_SYS_FSTAT` |
+| `MINIOS_SYS_FSYNC` | macro | `progs/minios_abi.h:341` | `#define MINIOS_SYS_FSYNC` |
+| `MINIOS_SYS_FUTEX_WAIT` | macro | `progs/minios_abi.h:409` | `#define MINIOS_SYS_FUTEX_WAIT` |
+| `MINIOS_SYS_FUTEX_WAKE` | macro | `progs/minios_abi.h:410` | `#define MINIOS_SYS_FUTEX_WAKE` |
+| `MINIOS_SYS_GETCWD` | macro | `progs/minios_abi.h:343` | `#define MINIOS_SYS_GETCWD` |
+| `MINIOS_SYS_GETC_RAW` | macro | `progs/minios_abi.h:412` | `#define MINIOS_SYS_GETC_RAW` |
+| `MINIOS_SYS_GETPID` | macro | `progs/minios_abi.h:320` | `#define MINIOS_SYS_GETPID` |
+| `MINIOS_SYS_GETRANDOM` | macro | `progs/minios_abi.h:359` | `#define MINIOS_SYS_GETRANDOM` |
+| `MINIOS_SYS_GETTID` | macro | `progs/minios_abi.h:336` | `#define MINIOS_SYS_GETTID` |
+| `MINIOS_SYS_GETTIMEOFDAY` | macro | `progs/minios_abi.h:344` | `#define MINIOS_SYS_GETTIMEOFDAY` |
+| `MINIOS_SYS_GFX_PRESENT` | macro | `progs/minios_abi.h:413` | `#define MINIOS_SYS_GFX_PRESENT` |
+| `MINIOS_SYS_GFX_SET_TITLE` | macro | `progs/minios_abi.h:400` | `#define MINIOS_SYS_GFX_SET_TITLE` |
+| `MINIOS_SYS_GFX_ZOOM` | macro | `progs/minios_abi.h:418` | `#define MINIOS_SYS_GFX_ZOOM` |
+| `MINIOS_SYS_IOCTL` | macro | `progs/minios_abi.h:316` | `#define MINIOS_SYS_IOCTL` |
+| `MINIOS_SYS_KBD` | macro | `progs/minios_abi.h:379` | `#define MINIOS_SYS_KBD` |
+| `MINIOS_SYS_KBD_RAW` | macro | `progs/minios_abi.h:381` | `#define MINIOS_SYS_KBD_RAW` |
+| `MINIOS_SYS_KILL` | macro | `progs/minios_abi.h:331` | `#define MINIOS_SYS_KILL` |
+| `MINIOS_SYS_LOGIN` | macro | `progs/minios_abi.h:481` | `#define MINIOS_SYS_LOGIN` |
+| `MINIOS_SYS_LSEEK` | macro | `progs/minios_abi.h:309` | `#define MINIOS_SYS_LSEEK` |
+| `MINIOS_SYS_LZ4_COMPRESS` | macro | `progs/minios_abi.h:390` | `#define MINIOS_SYS_LZ4_COMPRESS` |
+| `MINIOS_SYS_LZ4_DECOMPRESS` | macro | `progs/minios_abi.h:395` | `#define MINIOS_SYS_LZ4_DECOMPRESS` |
+| `MINIOS_SYS_MINFO` | macro | `progs/minios_abi.h:459` | `#define MINIOS_SYS_MINFO` |
+| `MINIOS_SYS_MMAP` | macro | `progs/minios_abi.h:310` | `#define MINIOS_SYS_MMAP` |
+| `MINIOS_SYS_MOUSE` | macro | `progs/minios_abi.h:396` | `#define MINIOS_SYS_MOUSE` |
+| `MINIOS_SYS_MPROTECT` | macro | `progs/minios_abi.h:311` | `#define MINIOS_SYS_MPROTECT` |
+| `MINIOS_SYS_MUNMAP` | macro | `progs/minios_abi.h:312` | `#define MINIOS_SYS_MUNMAP` |
+| `MINIOS_SYS_NEWFSTATAT` | macro | `progs/minios_abi.h:347` | `#define MINIOS_SYS_NEWFSTATAT` |
+| `MINIOS_SYS_NICE` | macro | `progs/minios_abi.h:415` | `#define MINIOS_SYS_NICE` |
+| `MINIOS_SYS_NK_FRAME` | macro | `progs/minios_abi.h:397` | `#define MINIOS_SYS_NK_FRAME` |
+| `MINIOS_SYS_OPEN` | macro | `progs/minios_abi.h:305` | `#define MINIOS_SYS_OPEN` |
+| `MINIOS_SYS_OPENAT` | macro | `progs/minios_abi.h:346` | `#define MINIOS_SYS_OPENAT` |
+| `MINIOS_SYS_PALETTE` | macro | `progs/minios_abi.h:380` | `#define MINIOS_SYS_PALETTE` |
+| `MINIOS_SYS_PCM2_CLOSE` | macro | `progs/minios_abi.h:433` | `#define MINIOS_SYS_PCM2_CLOSE` |
+| `MINIOS_SYS_PCM2_OPEN` | macro | `progs/minios_abi.h:431` | `#define MINIOS_SYS_PCM2_OPEN` |
+| `MINIOS_SYS_PCM2_WRITE` | macro | `progs/minios_abi.h:432` | `#define MINIOS_SYS_PCM2_WRITE` |
+| `MINIOS_SYS_PCSPK_INIT` | macro | `progs/minios_abi.h:383` | `#define MINIOS_SYS_PCSPK_INIT` |
+| `MINIOS_SYS_PCSPK_TONE` | macro | `progs/minios_abi.h:384` | `#define MINIOS_SYS_PCSPK_TONE` |
+| `MINIOS_SYS_PCSPK_VOL` | macro | `progs/minios_abi.h:388` | `#define MINIOS_SYS_PCSPK_VOL` |
+| `MINIOS_SYS_PLEDGE` | macro | `progs/minios_abi.h:471` | `#define MINIOS_SYS_PLEDGE` |
+| `MINIOS_SYS_POLL` | macro | `progs/minios_abi.h:308` | `#define MINIOS_SYS_POLL` |
+| `MINIOS_SYS_PRLIMIT64` | macro | `progs/minios_abi.h:358` | `#define MINIOS_SYS_PRLIMIT64` |
+| `MINIOS_SYS_READ` | macro | `progs/minios_abi.h:303` | `#define MINIOS_SYS_READ` |
+| `MINIOS_SYS_READLINK` | macro | `progs/minios_abi.h:335` | `#define MINIOS_SYS_READLINK` |
+| `MINIOS_SYS_RECVFROM` | macro | `progs/minios_abi.h:324` | `#define MINIOS_SYS_RECVFROM` |
+| `MINIOS_SYS_RENAME` | macro | `progs/minios_abi.h:334` | `#define MINIOS_SYS_RENAME` |
+| `MINIOS_SYS_RLIMIT` | macro | `progs/minios_abi.h:416` | `#define MINIOS_SYS_RLIMIT` |
+| `MINIOS_SYS_RSEQ` | macro | `progs/minios_abi.h:360` | `#define MINIOS_SYS_RSEQ` |
+| `MINIOS_SYS_RTC` | macro | `progs/minios_abi.h:386` | `#define MINIOS_SYS_RTC` |
+| `MINIOS_SYS_RT_SIGACTION` | macro | `progs/minios_abi.h:314` | `#define MINIOS_SYS_RT_SIGACTION` |
+| `MINIOS_SYS_RT_SIGPROCMASK` | macro | `progs/minios_abi.h:315` | `#define MINIOS_SYS_RT_SIGPROCMASK` |
+| `MINIOS_SYS_SB16_OPEN` | macro | `progs/minios_abi.h:398` | `#define MINIOS_SYS_SB16_OPEN` |
+| `MINIOS_SYS_SB16_PUMP` | macro | `progs/minios_abi.h:401` | `#define MINIOS_SYS_SB16_PUMP` |
+| `MINIOS_SYS_SB16_STREAM_CLOSE` | macro | `progs/minios_abi.h:405` | `#define MINIOS_SYS_SB16_STREAM_CLOSE` |
+| `MINIOS_SYS_SB16_STREAM_OPEN` | macro | `progs/minios_abi.h:404` | `#define MINIOS_SYS_SB16_STREAM_OPEN` |
+| `MINIOS_SYS_SB16_STREAM_SUBMIT` | macro | `progs/minios_abi.h:406` | `#define MINIOS_SYS_SB16_STREAM_SUBMIT` |
+| `MINIOS_SYS_SB16_STREAM_VOLUME` | macro | `progs/minios_abi.h:407` | `#define MINIOS_SYS_SB16_STREAM_VOLUME` |
+| `MINIOS_SYS_SB16_SUBMIT` | macro | `progs/minios_abi.h:399` | `#define MINIOS_SYS_SB16_SUBMIT` |
+| `MINIOS_SYS_SCHED_YIELD` | macro | `progs/minios_abi.h:319` | `#define MINIOS_SYS_SCHED_YIELD` |
+| `MINIOS_SYS_SECCOMP` | macro | `progs/minios_abi.h:414` | `#define MINIOS_SYS_SECCOMP` |
+| `MINIOS_SYS_SENDTO` | macro | `progs/minios_abi.h:323` | `#define MINIOS_SYS_SENDTO` |
+| `MINIOS_SYS_SETTING` | function | `progs/minios_abi.h:48` | `* v16: MINIOS_SYS_SETTING (340), the system settings call.  * v17: MINIOS_SYS_PLEDGE (341) and MI...` |
 
 Next: [SYMBOLS_p28.md](SYMBOLS_p28.md)

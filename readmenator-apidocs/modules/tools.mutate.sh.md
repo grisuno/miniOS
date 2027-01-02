@@ -54,7 +54,7 @@ cleanup()
 
 ### `record`
 
-`function` | [tools/mutate.sh:646](../../tools/mutate.sh#L646)
+`function` | [tools/mutate.sh:663](../../tools/mutate.sh#L663)
 
 ```bash
 record()
@@ -66,7 +66,7 @@ record()
 
 ### `find_index`
 
-`function` | [tools/mutate.sh:652](../../tools/mutate.sh#L652)
+`function` | [tools/mutate.sh:669](../../tools/mutate.sh#L669)
 
 ```bash
 find_index()

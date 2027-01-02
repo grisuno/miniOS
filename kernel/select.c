@@ -151,13 +151,18 @@ long select_common(long nfds, long rp, long wp, long ep, long tp, int pselect) {
 
 struct epoll_item {
     long fd;
+    KFILE *target;
+    unsigned long long cookie;
     unsigned int events;
     unsigned long long data;
     unsigned int last_ready;
+    unsigned int gen;
     unsigned int disabled;
+    unsigned int used;
 };
 
 struct epoll_state {
+    spinlock_t lock;
     int count;
     struct epoll_item items[EPOLL_MAX_ITEMS];
 };
@@ -182,6 +187,28 @@ static unsigned int epoll_map_poll(int poll_rev, unsigned int want) {
     return ev & (want | EPOLL_ERR_MASK);
 }
 
+/** Docstring: 1 when the watched fd still names the same description.
+ * Non-sockets compare the pinned KFILE; sockets compare the generation
+ * cookie, so close and fd-number reuse both make the item stale. */
+static int epoll_item_live_locked(const struct epoll_item *it) {
+    if (it->target) return kfd_same_file((int)it->fd, it->target);
+    {
+        unsigned long long ck = net_fd_cookie(it->fd);
+        return ck != 0 && ck == it->cookie;
+    }
+}
+
+/** Docstring: Drop one item under st->lock, returning the KFILE the
+ * caller must kfd_put after unlocking (NULL for sockets or absent). */
+static KFILE *epoll_item_clear_locked(struct epoll_state *st, int i) {
+    KFILE *drop = st->items[i].target;
+    st->items[i].used = 0;
+    st->items[i].target = 0;
+    st->items[i].cookie = 0;
+    if (st->count > 0) st->count--;
+    return drop;
+}
+
 /** Docstring: Create one epoll instance descriptor, close-on-exec when
  * EPOLL_CLOEXEC is set. */
 long sys_linux_epoll_create1(long a1, long a2, long a3, long a4,
@@ -194,6 +221,7 @@ long sys_linux_epoll_create1(long a1, long a2, long a3, long a4,
     st = (struct epoll_state *)kmalloc(sizeof(*st));
     if (!st) return -12;
     kmemset(st, 0, sizeof(*st));
+    spin_init(&st->lock);
     f = (KFILE *)kmalloc(sizeof(*f));
     if (!f) { kfree(st); return -12; }
     kmemset(f, 0, sizeof(*f));
@@ -211,14 +239,28 @@ long sys_linux_epoll_create1(long a1, long a2, long a3, long a4,
 }
 
 void epoll_release(struct epoll_state *st) {
-    if (st) kfree(st);
+    int i;
+    if (!st) return;
+    for (i = 0; i < EPOLL_MAX_ITEMS; i++) {
+        KFILE *t = st->items[i].target;
+        st->items[i].target = 0;
+        st->items[i].used = 0;
+        if (t) kfd_put(t);
+    }
+    kfree(st);
 }
 
-/** Docstring: epoll_ctl core after the handler copied the event. */
+/** Docstring: epoll_ctl core after the handler copied the event. Watched
+ * descriptions are pinned (KFILE) or generation-cookie identified
+ * (sockets), nested epoll adds are refused, and state mutates under the
+ * per-instance lock. */
 static long epoll_ctl_file(long epfd, long op, long fd,
                            unsigned int events, unsigned long long data) {
     KFILE *epf;
+    KFILE *new_target = 0, *drop = 0;
     struct epoll_state *st;
+    unsigned long long new_cookie = 0;
+    irqflags_t flags;
     int i, found = -1;
     long rc = 0;
     if (fd < 0 || fd == epfd) return -22;
@@ -226,52 +268,91 @@ static long epoll_ctl_file(long epfd, long op, long fd,
     if (!epf) return -9;
     if (!epf->is_epoll || !epf->epoll) { kfd_put(epf); return -22; }
     st = epf->epoll;
-    if (!net_sys_is_socket(fd) && !net_sys_is_unix(fd)) {
-        KFILE *tf = kfd_get((int)fd);
-        if (!tf) { kfd_put(epf); return -9; }
-        kfd_put(tf);
-    }
-    for (i = 0; i < st->count; i++)
-        if (st->items[i].fd == fd) { found = i; break; }
     if (op == EPOLL_CTL_ADD) {
-        if (found >= 0) rc = -17;
-        else if (st->count >= EPOLL_MAX_ITEMS) rc = -28;
-        else {
-            st->items[st->count].fd = fd;
-            st->items[st->count].events = events;
-            st->items[st->count].data = data;
-            st->items[st->count].last_ready = 0;
-            st->items[st->count].disabled = 0;
-            st->count++;
+        if (fd >= NET_FD_BASE) {
+            new_cookie = net_fd_cookie(fd);
+            if (!new_cookie) { kfd_put(epf); return -9; }
+        } else {
+            new_target = kfd_get((int)fd);
+            if (!new_target) { kfd_put(epf); return -9; }
+            if (new_target->is_epoll) {
+                kfd_put(new_target);
+                kfd_put(epf);
+                return -22;
+            }
+        }
+    }
+    spin_lock_irqsave(&st->lock, &flags);
+    if (op == EPOLL_CTL_ADD) {
+        for (i = 0; i < EPOLL_MAX_ITEMS; i++) {
+            struct epoll_item *it = &st->items[i];
+            if (!it->used || it->fd != fd) continue;
+            if (epoll_item_live_locked(it)) { rc = -17; break; }
+            drop = epoll_item_clear_locked(st, i);
+        }
+        if (rc == 0) {
+            for (i = 0; i < EPOLL_MAX_ITEMS; i++)
+                if (!st->items[i].used) { found = i; break; }
+            if (found < 0) rc = -28;
+            else {
+                struct epoll_item *it = &st->items[found];
+                it->used = 1;
+                it->fd = fd;
+                it->target = new_target;
+                it->cookie = new_cookie;
+                it->events = events;
+                it->data = data;
+                it->last_ready = 0;
+                it->disabled = 0;
+                it->gen++;
+                st->count++;
+                new_target = 0;
+            }
         }
     } else if (op == EPOLL_CTL_MOD) {
+        for (i = 0; i < EPOLL_MAX_ITEMS; i++)
+            if (st->items[i].used && st->items[i].fd == fd) { found = i; break; }
         if (found < 0) rc = -2;
-        else {
-            st->items[found].events = events;
-            st->items[found].data = data;
-            st->items[found].last_ready = 0;
-            st->items[found].disabled = 0;
+        else if (!epoll_item_live_locked(&st->items[found])) {
+            drop = epoll_item_clear_locked(st, found);
+            rc = -2;
+        } else {
+            struct epoll_item *it = &st->items[found];
+            it->events = events;
+            it->data = data;
+            it->last_ready = 0;
+            it->disabled = 0;
+            it->gen++;
         }
     } else if (op == EPOLL_CTL_DEL) {
+        for (i = 0; i < EPOLL_MAX_ITEMS; i++)
+            if (st->items[i].used && st->items[i].fd == fd) { found = i; break; }
         if (found < 0) rc = -2;
-        else {
-            for (i = found; i + 1 < st->count; i++)
-                st->items[i] = st->items[i + 1];
-            st->count--;
+        else if (!epoll_item_live_locked(&st->items[found])) {
+            drop = epoll_item_clear_locked(st, found);
+            rc = -2;
+        } else {
+            drop = epoll_item_clear_locked(st, found);
         }
     } else {
         rc = -22;
     }
+    spin_unlock_irqrestore(&st->lock, flags);
+    if (drop) kfd_put(drop);
+    if (new_target) kfd_put(new_target);
     kfd_put(epf);
     return rc;
 }
 
-/** Docstring: epoll_wait core: scans the interest set, honors level, edge
- * and oneshot semantics, and waits on io_event_nap or yield for sockets. */
+/** Docstring: epoll_wait core: scans the interest set under the per-epoll
+ * lock, polls each live item outside it, honors level, edge and oneshot
+ * semantics, purges closed/reused fds, and waits on io_event_nap or
+ * yield for sockets. */
 static long epoll_wait_file(long epfd, long out, long maxevents, long timeout_ms) {
     KFILE *epf;
     struct epoll_state *st;
     unsigned long start;
+    irqflags_t flags;
     if (maxevents <= 0) return -22;
     if (maxevents > EPOLL_MAX_EVENTS) maxevents = EPOLL_MAX_EVENTS;
     epf = kfd_get((int)epfd);
@@ -283,27 +364,54 @@ static long epoll_wait_file(long epfd, long out, long maxevents, long timeout_ms
         unsigned seq = io_event_seq();
         long n = 0;
         int i, sockets = 0;
-        for (i = 0; i < st->count && n < maxevents; i++) {
-            struct epoll_item *it = &st->items[i];
-            unsigned int raw, ready;
-            int poll_rev;
-            if (it->disabled) continue;
-            if (it->fd >= NET_FD_BASE) sockets = 1;
-            poll_rev = net_fd_revents(it->fd);
-            raw = epoll_map_poll(poll_rev, it->events);
-            if (it->events & EPOLLET) {
-                ready = (raw && !it->last_ready) ? raw : 0;
-                it->last_ready = raw ? 1 : 0;
+        for (i = 0; i < EPOLL_MAX_ITEMS && n < maxevents; i++) {
+            struct epoll_item it;
+            KFILE *drop = 0;
+            unsigned int raw, ready = 0;
+            int have = 0, emit = 0, poll_rev;
+            spin_lock_irqsave(&st->lock, &flags);
+            if (st->items[i].used) {
+                if (!epoll_item_live_locked(&st->items[i])) {
+                    drop = epoll_item_clear_locked(st, i);
+                } else {
+                    it = st->items[i];
+                    have = 1;
+                }
+            }
+            spin_unlock_irqrestore(&st->lock, flags);
+            if (drop) kfd_put(drop);
+            if (!have) continue;
+            if (it.disabled) continue;
+            if (it.fd >= NET_FD_BASE) sockets = 1;
+            poll_rev = net_fd_revents(it.fd);
+            raw = epoll_map_poll(poll_rev, it.events);
+            if (it.events & EPOLLET) {
+                ready = raw & ~it.last_ready;
             } else {
                 ready = raw;
             }
-            if (ready) {
+            if (ready || (it.events & EPOLLET)) {
+                KFILE *later_drop = 0;
+                spin_lock_irqsave(&st->lock, &flags);
+                if (st->items[i].used && st->items[i].gen == it.gen) {
+                    if (!epoll_item_live_locked(&st->items[i])) {
+                        later_drop = epoll_item_clear_locked(st, i);
+                    } else {
+                        if (it.events & EPOLLET) st->items[i].last_ready = raw;
+                        if (ready && (it.events & EPOLLONESHOT))
+                            st->items[i].disabled = 1;
+                        if (ready) emit = 1;
+                    }
+                }
+                spin_unlock_irqrestore(&st->lock, flags);
+                if (later_drop) kfd_put(later_drop);
+            }
+            if (emit) {
                 struct linux_epoll_event ev;
                 ev.events = ready;
-                ev.data = it->data;
+                ev.data = it.data;
                 kmemcpy((void *)(out + n * EPOLL_EVENT_BYTES), &ev, sizeof(ev));
                 n++;
-                if (it->events & EPOLLONESHOT) it->disabled = 1;
             }
         }
         if (n > 0) { kfd_put(epf); return n; }
@@ -319,17 +427,38 @@ static long epoll_wait_file(long epfd, long out, long maxevents, long timeout_ms
     }
 }
 
-/** Docstring: Readiness of the epoll descriptor itself for poll/epoll. */
+/** Docstring: Readiness of the epoll descriptor itself for poll/epoll:
+ * translated from each live item's epoll event mask, never hardcoded to
+ * POLLIN. */
 int epoll_poll_revents(KFILE *f) {
     struct epoll_state *st;
-    int i;
+    int i, rev = 0;
     if (!f || !f->is_epoll || !f->epoll) return NET_POLLNVAL;
     st = f->epoll;
-    for (i = 0; i < st->count; i++) {
-        if (st->items[i].disabled) continue;
-        if (epoll_map_poll(net_fd_revents(st->items[i].fd),
-                           st->items[i].events))
-            return NET_POLLIN;
+    for (i = 0; i < EPOLL_MAX_ITEMS; i++) {
+        struct epoll_item it;
+        KFILE *drop = 0;
+        irqflags_t flags;
+        unsigned int ev;
+        int have = 0;
+        spin_lock_irqsave(&st->lock, &flags);
+        if (st->items[i].used) {
+            if (!epoll_item_live_locked(&st->items[i])) {
+                drop = epoll_item_clear_locked(st, i);
+            } else {
+                it = st->items[i];
+                have = 1;
+            }
+        }
+        spin_unlock_irqrestore(&st->lock, flags);
+        if (drop) kfd_put(drop);
+        if (!have || it.disabled) continue;
+        ev = epoll_map_poll(net_fd_revents(it.fd), it.events);
+        if (ev & (EPOLLIN | EPOLLRDNORM | EPOLLRDBAND)) rev |= NET_POLLIN;
+        if (ev & (EPOLLOUT | EPOLLWRNORM | EPOLLWRBAND)) rev |= NET_POLLOUT;
+        if (ev & EPOLLERR) rev |= NET_POLLERR;
+        if (ev & EPOLLHUP) rev |= NET_POLLHUP;
+        if (rev) return rev;
     }
     return 0;
 }
@@ -349,8 +478,10 @@ long sys_linux_epoll_ctl(long a1, long a2, long a3, long a4,
         kmemcpy(&events, raw, sizeof(events));
         kmemcpy(&data, raw + 4, sizeof(data));
         if (events & ~(unsigned int)EPOLL_VALID_MASK) return -22;
-        if ((events & EPOLLEXCLUSIVE) &&
-            (events & (EPOLLONESHOT | EPOLLET))) return -22;
+        if (events & EPOLLEXCLUSIVE) {
+            if (a2 != EPOLL_CTL_ADD) return -22;
+            if (events & EPOLLONESHOT) return -22;
+        }
     } else if (a2 != EPOLL_CTL_DEL) {
         return -22;
     }

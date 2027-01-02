@@ -83,7 +83,7 @@ Demux entry point the rtl8139 driver (rtl8139.c) calls for every frame drained f
 
 **Returns:** `*`
 
-> **Inherited:** Documentation from [`net_rx_handle_frame`](#net_rx_handle_frame) (headers/net.h:180).
+> **Inherited:** Documentation from [`net_rx_handle_frame`](#net_rx_handle_frame) (headers/net.h:188).
 
 ---
 

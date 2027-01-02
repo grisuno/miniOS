@@ -7,11 +7,11 @@
 - Symbols:
   - `syscall` (function, line 10) `* the MiniOS DNS syscall (200, sig 0: error-check only, sends nothing).
  * The kernel keeps servi...`
-  - `parse_port` (function, line 47) `static int parse_port(const char *s)`
-  - `main` (function, line 61) `int main(int argc, char **argv)`
+  - `parse_port` (function, line 48) `static int parse_port(const char *s)`
+  - `main` (function, line 62) `int main(int argc, char **argv)`
   - `_POSIX_C_SOURCE` (macro, line 14) `#define _POSIX_C_SOURCE`
   - `_DEFAULT_SOURCE` (macro, line 15) `#define _DEFAULT_SOURCE`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/sys/types.h`, `headers/tls.h`, `headers/tls_port.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `arch/common/libc/sys/types.h`, `headers/tls.h`, `headers/tls_port.h`, `progs/bsdsec.h`
 
 ## progs/tls_u/tls_u_port.c
 - Doc: ring-3 transport for the shared TLS stack (TLS_RING3).
@@ -33,4 +33,4 @@
   - `answer` (function, line 158) `* answer (some resolvers go IPv6-only on the first query). */ memset(&hints, 0, sizeof(hints));`
   - `_POSIX_C_SOURCE` (macro, line 12) `#define _POSIX_C_SOURCE`
   - `_DEFAULT_SOURCE` (macro, line 13) `#define _DEFAULT_SOURCE`
-- Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/sys/types.h`, `arch/arm64/libc/time.h`, `progs/minios_call.h`
+- Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `arch/common/libc/sys/types.h`, `arch/common/libc/time.h`, `progs/minios_call.h`

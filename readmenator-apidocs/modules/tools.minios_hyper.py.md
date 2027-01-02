@@ -557,7 +557,7 @@ def __init__(self, with_gdb=False)
 |---|---|---|---|
 | `with_gdb` |  | `False` |  |
 
-*Called by:* [`run_boot`](#run_boot)
+*Called by:* [`run_boot`](#run_boot), [`main`](tools.profile_guest.py.md#main)
 
 <a id="guest-snapshot"></a>
 
@@ -590,7 +590,7 @@ def wait_for(self, marker, timeout=None)
 
 *Calls:* [`Guest.snapshot`](#guest-snapshot)
 
-*Called by:* [`run_boot`](#run_boot)
+*Called by:* [`run_boot`](#run_boot), [`main`](tools.profile_guest.py.md#main)
 
 <a id="guest-send"></a>
 
@@ -671,7 +671,7 @@ def stop(self)
 
 *Calls:* [`GdbChannel.close`](#gdbchannel-close), [`QmpChannel.close`](#qmpchannel-close)
 
-*Called by:* [`arm64_main`](arch.arm64.main.c.md#arm64_main), [`run_boot`](#run_boot)
+*Called by:* [`port_main`](arch.common.main.c.md#port_main), [`run_boot`](#run_boot), [`main`](tools.profile_guest.py.md#main)
 
 ---
 

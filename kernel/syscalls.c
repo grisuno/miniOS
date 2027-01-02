@@ -115,6 +115,19 @@ void kfd_put(KFILE *f) {
     if (drop) kfclose(f);
 }
 
+/** Docstring: 1 when fd still maps to f in the caller's view; epoll uses
+ * this under its own lock to detect close or descriptor reuse. */
+int kfd_same_file(int fd, KFILE *f) {
+    irqflags_t flags;
+    kfd_view_t *v = kfd_view_current();
+    int same;
+    if (fd < 0 || fd >= KFD_MAX || !f) return 0;
+    spin_lock_irqsave(&fd_lock, &flags);
+    same = v->f[fd] == f;
+    spin_unlock_irqrestore(&fd_lock, flags);
+    return same;
+}
+
 /** Docstring: Count live entries in a view (fd accounting source). */
 static int kfd_view_count(kfd_view_t *v) {
     int i, n = 0;
@@ -344,6 +357,7 @@ static long sys_minios_pcspk_init(long a1, long a2, long a3, long a4, long a5, l
 }
 static long sys_minios_pcspk_tone(long a1, long a2, long a3, long a4, long a5, long a6) {
     (void)a2; (void)a3; (void)a4; (void)a5; (void)a6;
+    if (a1) pcspk_set_owner(current_pid);
     pcspk_tone((unsigned)a1); return 0;
 }
 static long sys_minios_spawn(long a1, long a2, long a3, long a4, long a5, long a6) {
@@ -3026,8 +3040,11 @@ static void kstat_common(unsigned long *st, unsigned mode, unsigned uid,
     st[8] = (size + LINUX_STAT_BLOCK - 1) / LINUX_STAT_BLOCK;
 }
 
-/** Docstring: Fill Linux stat for one resolved path; -2 when missing. */
-static long kstat_fill_path(const char *resolved, unsigned long *st) {
+/** Docstring: Fill Linux stat for one resolved path; -2 when missing.
+ * *have_times reports whether real inode timestamps were filled. */
+static long kstat_fill_path(const char *resolved, unsigned long *st,
+                            int *have_times) {
+    if (have_times) *have_times = 0;
     if (resolved[0] == 0 || fs_is_dir(resolved)) {
         if (minifs_is_mounted()) {
             int ino = minifs_resolve_path(resolved);
@@ -3038,6 +3055,7 @@ static long kstat_fill_path(const char *resolved, unsigned long *st) {
                 st[9] = mi.atime;
                 st[11] = mi.mtime;
                 st[13] = mi.ctime;
+                if (have_times) *have_times = 1;
                 return 0;
             }
         }
@@ -3062,6 +3080,7 @@ static long kstat_fill_path(const char *resolved, unsigned long *st) {
             st[9] = mi.atime;
             st[11] = mi.mtime;
             st[13] = mi.ctime;
+            if (have_times) *have_times = 1;
             return 0;
         }
     }
@@ -3069,8 +3088,9 @@ static long kstat_fill_path(const char *resolved, unsigned long *st) {
 }
 
 /** Docstring: Fill Linux stat for one open descriptor; -9 when closed. */
-static long kstat_fill_fd(long fd, unsigned long *st) {
+static long kstat_fill_fd(long fd, unsigned long *st, int *have_times) {
     KFILE *f;
+    if (have_times) *have_times = 0;
     if (fd >= 0 && fd <= 2) {
         kstat_common(st, LINUX_S_IFCHR_DEV, 0, 0, 0, 0, 1,
                      LINUX_STAT_BLKSIZE);
@@ -3106,6 +3126,7 @@ static long kstat_fill_fd(long fd, unsigned long *st) {
         st[9] = mi.atime;
         st[11] = mi.mtime;
         st[13] = mi.ctime;
+        if (have_times) *have_times = 1;
     } else if (f->rf) {
         kstat_common(st, LINUX_S_IFREG_MODE, 0, 0, 0, f->rf->size, 1,
                      LINUX_STAT_BLKSIZE);
@@ -3124,10 +3145,13 @@ static long kstat_fill_fd(long fd, unsigned long *st) {
     return 0;
 }
 
-/** Docstring: Translate one Linux stat into the statx buffer. */
-static void kstatx_fill(const unsigned long *st, struct linux_statx_buf *x) {
+/** Docstring: Translate one Linux stat into the statx buffer; the mask
+ * omits the time fields when the backing store has no timestamps. */
+static void kstatx_fill(const unsigned long *st, struct linux_statx_buf *x,
+                        int have_times) {
     kmemset(x, 0, sizeof(*x));
     x->mask = LINUX_STATX_BASIC_STATS;
+    if (!have_times) x->mask &= ~(0x20U | 0x40U | 0x80U);
     x->blksize = (unsigned int)st[7];
     x->nlink = (unsigned int)st[2];
     x->mode = (unsigned short)(((unsigned int *)st)[6] & 0xffffU);
@@ -3185,7 +3209,7 @@ static long sys_linux_stat(long a1, long a2, long a3, long a4, long a5, long a6)
     SANITIZE_RANGE(a2, LINUX_STAT_BYTES);
     rc = path_for(path, resolved, 0);
     if (rc) return rc;
-    rc = kstat_fill_path(resolved, st);
+    rc = kstat_fill_path(resolved, st, 0);
     if (rc) return rc;
     kmemcpy((void *)(unsigned long)a2, st, LINUX_STAT_BYTES);
     return 0;
@@ -3196,6 +3220,7 @@ static long sys_linux_statx(long a1, long a2, long a3, long a4, long a5, long a6
     const char *name = (const char *)a2;
     unsigned long st[LINUX_STAT_WORDS];
     struct linux_statx_buf x;
+    int have_times = 0;
     long rc;
     (void)a4; (void)a6;
     if ((unsigned long)a3 & ~(unsigned long)(LINUX_AT_EMPTY_PATH |
@@ -3207,7 +3232,7 @@ static long sys_linux_statx(long a1, long a2, long a3, long a4, long a5, long a6
     if (name[0] == 0) {
         if (!((unsigned long)a3 & LINUX_AT_EMPTY_PATH)) return -2;
         if (a1 == LINUX_AT_FDCWD) return -9;
-        rc = kstat_fill_fd(a1, st);
+        rc = kstat_fill_fd(a1, st, &have_times);
         if (rc) return rc;
     } else {
         char at_path[RAMDISK_FNAME_LEN];
@@ -3215,10 +3240,10 @@ static long sys_linux_statx(long a1, long a2, long a3, long a4, long a5, long a6
         if (!resolve_at_path(a1, name, at_path, sizeof(at_path))) return -20;
         rc = path_for(at_path, resolved, 0);
         if (rc) return rc;
-        rc = kstat_fill_path(resolved, st);
+        rc = kstat_fill_path(resolved, st, &have_times);
         if (rc) return rc;
     }
-    kstatx_fill(st, &x);
+    kstatx_fill(st, &x, have_times);
     kmemcpy((void *)(unsigned long)a5, &x, sizeof(x));
     return 0;
 }
@@ -3384,12 +3409,12 @@ static long sys_linux_utimensat(long a1, long a2, long a3, long a4,
         int ino;
         MiniFSInode mi;
         if (a1 == LINUX_AT_FDCWD || a1 < 0) return -9;
-        if (a1 <= 2) return 0;
+        if (a1 <= 2) return -95;
         f = kfd_get((int)a1);
         if (!f) return -9;
         ino = f->minifs_ino;
         kfd_put(f);
-        if (ino < 0) return 0;
+        if (ino < 0) return -95;
         if (minifs_stat(ino, &mi) >= 0) { cur_a = mi.atime; cur_m = mi.mtime; }
         if (!have_times) {
             atime = mtime = (unsigned int)(wall_us_now() / 1000000UL);
@@ -3398,7 +3423,7 @@ static long sys_linux_utimensat(long a1, long a2, long a3, long a4,
             if (!rc) rc = utimens_pick(&ts[1], cur_m, &mtime);
             if (rc) return rc;
         }
-        return minifs_set_times(ino, atime, mtime) == 0 ? 0 : -1;
+        return minifs_set_times(ino, atime, mtime) == 0 ? 0 : -5;
     }
     {
         char at_path[RAMDISK_FNAME_LEN];
@@ -3411,7 +3436,7 @@ static long sys_linux_utimensat(long a1, long a2, long a3, long a4,
         if (!minifs_is_mounted()) return -30;
         ino = minifs_resolve_path(resolved);
         if (ino < 0) {
-            if (ramdisk_open(resolved) || fs_is_dir(resolved)) return 0;
+            if (ramdisk_open(resolved) || fs_is_dir(resolved)) return -95;
             return -2;
         }
         if (minifs_stat(ino, &mi) >= 0) { cur_a = mi.atime; cur_m = mi.mtime; }
@@ -3422,7 +3447,7 @@ static long sys_linux_utimensat(long a1, long a2, long a3, long a4,
             if (!rc) rc = utimens_pick(&ts[1], cur_m, &mtime);
             if (rc) return rc;
         }
-        if (minifs_set_times(ino, atime, mtime) < 0) return -1;
+        if (minifs_set_times(ino, atime, mtime) < 0) return -5;
         minifs_sync();
         return 0;
     }
@@ -3531,6 +3556,23 @@ static long sys_linux_copy_file_range(long a1, long a2, long a3, long a4,
     }
     if (!in_explicit) in_off = (long long)fin->pos;
     if (!out_explicit) out_off = (long long)fout->pos;
+    {
+        int same = (fin == fout) ||
+            (fin->minifs_ino >= 0 && fin->minifs_ino == fout->minifs_ino) ||
+            (fin->rf && fin->rf == fout->rf);
+        if (same) {
+            unsigned long long a = (unsigned long long)in_off;
+            unsigned long long b = (unsigned long long)out_off;
+            unsigned long long l = (unsigned long long)len;
+            unsigned long long lo = a < b ? a : b;
+            unsigned long long hi = a < b ? b : a;
+            if (hi - lo < l) {
+                kfd_put(fin);
+                kfd_put(fout);
+                return -22;
+            }
+        }
+    }
     while (done < len) {
         long chunk = len - done;
         long r, w;

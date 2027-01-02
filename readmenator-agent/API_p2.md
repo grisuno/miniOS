@@ -1,68 +1,106 @@
-# API (page 2 of 25)
+# API (page 2 of 27)
 Previous: [API.md](API.md)
 
-## arch/arm64/user.h
-Depends on: `arch/arm64/arm64.h`
-Imported by: `arch/arm64/linux_sys.c`, `arch/arm64/main.c`, `arch/arm64/platform.c`, `arch/arm64/process.c`, `arch/arm64/task.h`, `arch/arm64/user.c`
-- `arm64_user_tables` (function) `arch/arm64/user.h:25` `void arm64_user_tables(unsigned long *l1);` -- Docstring: Hook the program windows into the boot page table; runs before * the MMU is on. l1 maps one gigabyte per...
-- `arm64_space_shell` (function) `arch/arm64/user.h:30` `uspace_t *arm64_space_shell(void);`
-- `arm64_space_new` (function) `arch/arm64/user.h:31` `uspace_t *arm64_space_new(void);`
-- `arm64_space_current` (function) `arch/arm64/user.h:32` `uspace_t *arm64_space_current(void);`
-- `arm64_space_use` (function) `arch/arm64/user.h:33` `void arm64_space_use(uspace_t *sp);`
-- `arm64_space_share` (function) `arch/arm64/user.h:35` `uspace_t *arm64_space_share(uspace_t *sp);` -- Docstring: Address spaces.
-- `arm64_space_delete` (function) `arch/arm64/user.h:36` `void arm64_space_delete(uspace_t *sp);`
-- `arm64_space_fork` (function) `arch/arm64/user.h:38` `uspace_t *arm64_space_fork(void);` -- Docstring: Address spaces.
-- `arm64_space_empty_shell` (function) `arch/arm64/user.h:40` `void arm64_space_empty_shell(void);` -- Docstring: Address spaces.
-- `arm64_user_stack` (function) `arch/arm64/user.h:43` `unsigned long arm64_user_stack(int argc, char **argv, char **envp);` -- Docstring: Entry stack of the loaded program; 0 after printing why not. * envp 0 gives the environment of a login.
-- `arm64_user_brk` (function) `arch/arm64/user.h:47` `long arm64_user_brk(unsigned long end);` -- Docstring: Address-space calls.
-- `arm64_user_map` (function) `arch/arm64/user.h:48` `long arm64_user_map(unsigned long addr, unsigned long len, unsigned prot, int fixed);`
-- `arm64_user_unmap` (function) `arch/arm64/user.h:49` `long arm64_user_unmap(unsigned long addr, unsigned long len);`
-- `arm64_user_protect` (function) `arch/arm64/user.h:50` `long arm64_user_protect(unsigned long addr, unsigned long len, unsigned prot);`
-- `memory` (function) `arch/arm64/user.h:52` `* limit writable memory (0 for none). */ long arm64_user_discard(unsigned long addr, unsigned long len);`
-- `arm64_user_mark_file` (function) `arch/arm64/user.h:54` `void arm64_user_mark_file(unsigned long addr);`
-- `arm64_user_data_max` (function) `arch/arm64/user.h:55` `void arm64_user_data_max(unsigned long bytes);`
-- `arm64_user_writable` (function) `arch/arm64/user.h:57` `int arm64_user_writable(unsigned long p, unsigned long len);` -- Docstring: Zero anonymous pages again; note that a mapping holds a file; * limit writable memory (0 for none). long...
-- `arm64_user_poke` (function) `arch/arm64/user.h:59` `int arm64_user_poke(unsigned long va, const void *src, unsigned long len);` -- Docstring: Zero anonymous pages again; note that a mapping holds a file; * limit writable memory (0 for none). long...
-- `arm64_user_exit` (function) `arch/arm64/user.h:63` `void arm64_user_exit(int code) __attribute__((noreturn));` -- Docstring: End the running program, all its threads; does not return. * Callable from its system calls and from an...
-- `arm64_task_exit` (function) `arch/arm64/user.h:67` `void arm64_task_exit(int code, int whole_program) __attribute__((noreturn));` -- Docstring: The same for exit (every thread or only the caller): its parent * sees an exit code, not a signal.
-- `arm64_desktop_turn` (function) `arch/arm64/user.h:71` `void arm64_desktop_turn(void);` -- Docstring: Run the desktop (clock, pointer, dock) when it is due.
-- `arm64_check_interrupt` (function) `arch/arm64/user.h:74` `void arm64_check_interrupt(void);` -- Docstring: End the foreground program and what it forked when Ctrl+C is * waiting on its terminal.
-- `arm64_terminal_signal` (function) `arch/arm64/user.h:76` `void arm64_terminal_signal(int group, int sig);` -- Docstring: End the foreground program and what it forked when Ctrl+C is * waiting on its terminal. void...
-- `arm64_program_begin` (function) `arch/arm64/user.h:79` `void arm64_program_begin(const char *name);` -- Docstring: Around a foreground program: its task state, and at its end the * wait for its threads.
-- `arm64_program_end` (function) `arch/arm64/user.h:80` `int arm64_program_end(int code);`
-- `arm64_user_owns` (function) `arch/arm64/user.h:84` `int arm64_user_owns(unsigned long va);` -- Docstring: 1 when va belongs to the running program: a kernel fault there is * the program's fault.
-- `arm64_syscall` (function) `arch/arm64/user.h:87` `long arm64_syscall(arm64_frame_t *f);` -- Docstring: 1 when va belongs to the running program: a kernel fault there is * the program's fault. int...
-- `arm64_syscall_start` (function) `arch/arm64/user.h:91` `void arm64_syscall_start(int terminal);` -- Docstring: Descriptor table and working directory of the current program.
-- `arm64_syscall_finish` (function) `arch/arm64/user.h:92` `void arm64_syscall_finish(int terminal);`
-- `arm64_files_new` (function) `arch/arm64/user.h:95` `int arm64_files_new(int pid);` -- Docstring: Descriptor table of a task: a new one, a copy of the current * one or the same one.
-- `arm64_files_fork` (function) `arch/arm64/user.h:96` `int arm64_files_fork(int pid);`
-- `arm64_files_share` (function) `arch/arm64/user.h:97` `void arm64_files_share(int pid);`
-- `arm64_files_drop` (function) `arch/arm64/user.h:98` `void arm64_files_drop(int pid);`
-- `arm64_files_exec` (function) `arch/arm64/user.h:100` `void arm64_files_exec(void);` -- Docstring: Descriptor table of a task: a new one, a copy of the current * one or the same one.
-- `arm64_user_out_ok` (function) `arch/arm64/user.h:102` `int arm64_user_out_ok(unsigned long p, unsigned long len);` -- Docstring: Descriptor table of a task: a new one, a copy of the current * one or the same one.
-- `arm64_tasks_init` (function) `arch/arm64/user.h:107` `void arm64_tasks_init(void);` -- Docstring: Turns (task.c).
-- `arm64_task_alone` (function) `arch/arm64/user.h:108` `int arm64_task_alone(void);`
-- `arm64_task_wait` (function) `arch/arm64/user.h:110` `int arm64_task_wait(int pid, const char *redirect);` -- Docstring: Turns (task.c).
-- `arm64_task_has_terminal` (function) `arch/arm64/user.h:112` `int arm64_task_has_terminal(void);` -- Docstring: Turns (task.c).
-- `it` (function) `arch/arm64/user.h:114` `* claim it (0 when another has it), give it back. */ int arm64_graphics_mine(void);`
-- `arm64_graphics_claim` (function) `arch/arm64/user.h:116` `int arm64_graphics_claim(void);`
-- `arm64_graphics_release` (function) `arch/arm64/user.h:117` `void arm64_graphics_release(void);`
-- `arm64_switch` (function) `arch/arm64/user.h:119` `void arm64_switch(unsigned long *save, unsigned long next);` -- Docstring: The one graphics window: 1 when the current program holds it, * claim it (0 when another has it), give it...
-- `arm64_task_first` (function) `arch/arm64/user.h:120` `void arm64_task_first(void);`
-- `arm64_clone` (function) `arch/arm64/user.h:125` `long arm64_clone(const arm64_frame_t *f, unsigned long flags, unsigned long stack, unsigned long parent_tid...` -- Docstring: Linux process calls (clone.c).
-- `arm64_exec` (function) `arch/arm64/user.h:127` `long arm64_exec(arm64_frame_t *f, const char *path, int argc, char **argv, char **envp);`
-- `arm64_wait4` (function) `arch/arm64/user.h:128` `long arm64_wait4(long pid, int *status, long options);`
-- `arm64_futex` (function) `arch/arm64/user.h:129` `long arm64_futex(const unsigned long *a);`
-- `arm64_kill` (function) `arch/arm64/user.h:130` `long arm64_kill(long pid, long sig);`
-- `arm64_group_pid` (function) `arch/arm64/user.h:132` `long arm64_group_pid(void);` -- Docstring: Linux process calls (clone.c).
-- `arm64_thread_id` (function) `arch/arm64/user.h:133` `long arm64_thread_id(void);`
-- `arm64_parent_pid` (function) `arch/arm64/user.h:134` `long arm64_parent_pid(void);`
-- `arm64_clear_tid` (function) `arch/arm64/user.h:135` `void arm64_clear_tid(unsigned long addr);`
-- `arm64_exe_path` (function) `arch/arm64/user.h:137` `const char *arm64_exe_path(void);` -- Docstring: Linux process calls (clone.c).
-- `arm64_cwd_changed` (function) `arch/arm64/user.h:139` `void arm64_cwd_changed(void);` -- long arm64_clone(const arm64_frame_t *f, unsigned long flags, unsigned long stack, unsigned long parent_tid...
-- `arm64_user_enter` (function) `arch/arm64/user.h:142` `long arm64_user_enter(unsigned long entry, unsigned long sp);` -- long arm64_wait4(long pid, int *status, long options); long arm64_futex(const unsigned long *a); long...
-- `arm64_user_resume` (function) `arch/arm64/user.h:143` `long arm64_user_resume(const void *frame, unsigned long sp, unsigned long tls);`
-- `arm64_user_leave` (function) `arch/arm64/user.h:144` `void arm64_user_leave(long code) __attribute__((noreturn));`
+## arch/common/user.h
+Depends on: `arch/common/port.h`
+Imported by: `arch/arm64/platform.c`, `arch/common/linux_sys.c`, `arch/common/main.c`, `arch/common/memory.c`, `arch/common/process.c`, `arch/common/task.h`, `arch/common/user.c`, `arch/riscv64/platform.c`
+- `port_user_tables` (function) `arch/common/user.h:25` `void port_user_tables(unsigned long *l1);` -- Docstring: Hook the program windows into the boot page table; runs before * the MMU is on. l1 maps one gigabyte per...
+- `port_space_shell` (function) `arch/common/user.h:30` `uspace_t *port_space_shell(void);`
+- `port_space_new` (function) `arch/common/user.h:31` `uspace_t *port_space_new(void);`
+- `port_space_current` (function) `arch/common/user.h:32` `uspace_t *port_space_current(void);`
+- `port_space_use` (function) `arch/common/user.h:33` `void port_space_use(uspace_t *sp);`
+- `port_space_share` (function) `arch/common/user.h:35` `uspace_t *port_space_share(uspace_t *sp);` -- Docstring: Address spaces.
+- `port_space_delete` (function) `arch/common/user.h:36` `void port_space_delete(uspace_t *sp);`
+- `port_space_fork` (function) `arch/common/user.h:38` `uspace_t *port_space_fork(void);` -- Docstring: Address spaces.
+- `port_space_empty_shell` (function) `arch/common/user.h:40` `void port_space_empty_shell(void);` -- Docstring: Address spaces.
+- `port_user_stack` (function) `arch/common/user.h:43` `unsigned long port_user_stack(int argc, char **argv, char **envp);` -- Docstring: Entry stack of the loaded program; 0 after printing why not. * envp 0 gives the environment of a login.
+- `port_user_brk` (function) `arch/common/user.h:47` `long port_user_brk(unsigned long end);` -- Docstring: Address-space calls.
+- `port_user_map` (function) `arch/common/user.h:48` `long port_user_map(unsigned long addr, unsigned long len, unsigned prot, int fixed);`
+- `port_user_unmap` (function) `arch/common/user.h:49` `long port_user_unmap(unsigned long addr, unsigned long len);`
+- `port_user_protect` (function) `arch/common/user.h:50` `long port_user_protect(unsigned long addr, unsigned long len, unsigned prot);`
+- `memory` (function) `arch/common/user.h:52` `* limit writable memory (0 for none). */ long port_user_discard(unsigned long addr, unsigned long len);`
+- `port_user_mark_file` (function) `arch/common/user.h:54` `void port_user_mark_file(unsigned long addr);`
+- `port_user_data_max` (function) `arch/common/user.h:55` `void port_user_data_max(unsigned long bytes);`
+- `port_user_writable` (function) `arch/common/user.h:57` `int port_user_writable(unsigned long p, unsigned long len);` -- Docstring: Zero anonymous pages again; note that a mapping holds a file; * limit writable memory (0 for none). long...
+- `port_user_poke` (function) `arch/common/user.h:59` `int port_user_poke(unsigned long va, const void *src, unsigned long len);` -- Docstring: Zero anonymous pages again; note that a mapping holds a file; * limit writable memory (0 for none). long...
+- `port_user_exit` (function) `arch/common/user.h:63` `void port_user_exit(int code) __attribute__((noreturn));` -- Docstring: End the running program, all its threads; does not return. * Callable from its system calls and from an...
+- `port_task_exit` (function) `arch/common/user.h:67` `void port_task_exit(int code, int whole_program) __attribute__((noreturn));` -- Docstring: The same for exit (every thread or only the caller): its parent * sees an exit code, not a signal.
+- `port_desktop_turn` (function) `arch/common/user.h:71` `void port_desktop_turn(void);` -- Docstring: Run the desktop (clock, pointer, dock) when it is due.
+- `port_check_interrupt` (function) `arch/common/user.h:74` `void port_check_interrupt(void);` -- Docstring: End the foreground program and what it forked when Ctrl+C is * waiting on its terminal.
+- `port_terminal_signal` (function) `arch/common/user.h:76` `void port_terminal_signal(int group, int sig);` -- Docstring: End the foreground program and what it forked when Ctrl+C is * waiting on its terminal. void...
+- `port_program_begin` (function) `arch/common/user.h:79` `void port_program_begin(const char *name);` -- Docstring: Around a foreground program: its task state, and at its end the * wait for its threads.
+- `port_program_end` (function) `arch/common/user.h:80` `int port_program_end(int code);`
+- `port_user_owns` (function) `arch/common/user.h:84` `int port_user_owns(unsigned long va);` -- Docstring: 1 when va belongs to the running program: a kernel fault there is * the program's fault.
+- `call` (function) `arch/common/user.h:87` `* call (interrupts are masked again on return);`
+- `port_user_call` (function) `arch/common/user.h:90` `void port_user_call(port_frame_t *f);` -- Docstring: What the trap handler of a port calls for a program: a system call (interrupts are masked again on...
+- `port_user_touch` (function) `arch/common/user.h:91` `void port_user_touch(port_frame_t *f, unsigned long cause, unsigned long addr, unsigned need);`
+- `port_user_fault` (function) `arch/common/user.h:92` `void port_user_fault(const port_frame_t *f, unsigned long cause, unsigned long addr, int code)...`
+- `port_user_irq` (function) `arch/common/user.h:96` `void port_user_irq(port_frame_t *f);` -- Docstring: What the trap handler of a port calls for a program: a system call (interrupts are masked again on...
+- `port_syscall` (function) `arch/common/user.h:99` `long port_syscall(port_frame_t *f);` -- Docstring: What the trap handler of a port calls for a program: a system call (interrupts are masked again on...
+- `port_syscall_start` (function) `arch/common/user.h:103` `void port_syscall_start(int terminal);` -- Docstring: Descriptor table and working directory of the current program.
+- `port_syscall_finish` (function) `arch/common/user.h:104` `void port_syscall_finish(int terminal);`
+- `port_files_new` (function) `arch/common/user.h:107` `int port_files_new(int pid);` -- Docstring: Descriptor table of a task: a new one, a copy of the current * one or the same one.
+- `port_files_fork` (function) `arch/common/user.h:108` `int port_files_fork(int pid);`
+- `port_files_share` (function) `arch/common/user.h:109` `void port_files_share(int pid);`
+- `port_files_drop` (function) `arch/common/user.h:110` `void port_files_drop(int pid);`
+- `port_files_exec` (function) `arch/common/user.h:112` `void port_files_exec(void);` -- Docstring: Descriptor table of a task: a new one, a copy of the current * one or the same one.
+- `port_user_out_ok` (function) `arch/common/user.h:114` `int port_user_out_ok(unsigned long p, unsigned long len);` -- Docstring: Descriptor table of a task: a new one, a copy of the current * one or the same one.
+- `port_tasks_init` (function) `arch/common/user.h:119` `void port_tasks_init(void);` -- Docstring: Turns (task.c).
+- `port_task_alone` (function) `arch/common/user.h:120` `int port_task_alone(void);`
+- `port_task_wait` (function) `arch/common/user.h:122` `int port_task_wait(int pid, const char *redirect);` -- Docstring: Turns (task.c).
+- `port_task_has_terminal` (function) `arch/common/user.h:124` `int port_task_has_terminal(void);` -- Docstring: Turns (task.c).
+- `it` (function) `arch/common/user.h:126` `* claim it (0 when another has it), give it back. */ int port_graphics_mine(void);`
+- `port_graphics_claim` (function) `arch/common/user.h:128` `int port_graphics_claim(void);`
+- `port_graphics_release` (function) `arch/common/user.h:129` `void port_graphics_release(void);`
+- `port_switch` (function) `arch/common/user.h:131` `void port_switch(unsigned long *save, unsigned long next);` -- Docstring: The one graphics window: 1 when the current program holds it, * claim it (0 when another has it), give it...
+- `port_task_first` (function) `arch/common/user.h:132` `void port_task_first(void);`
+- `port_clone` (function) `arch/common/user.h:137` `long port_clone(const port_frame_t *f, unsigned long flags, unsigned long stack, unsigned long parent_tid, unsigned...` -- Docstring: Linux process calls (clone.c).
+- `port_exec` (function) `arch/common/user.h:139` `long port_exec(port_frame_t *f, const char *path, int argc, char **argv, char **envp);`
+- `port_wait4` (function) `arch/common/user.h:140` `long port_wait4(long pid, int *status, long options);`
+- `port_futex` (function) `arch/common/user.h:141` `long port_futex(const unsigned long *a);`
+- `port_kill` (function) `arch/common/user.h:142` `long port_kill(long pid, long sig);`
+- `port_group_pid` (function) `arch/common/user.h:144` `long port_group_pid(void);` -- Docstring: Linux process calls (clone.c).
+- `port_thread_id` (function) `arch/common/user.h:145` `long port_thread_id(void);`
+- `port_parent_pid` (function) `arch/common/user.h:146` `long port_parent_pid(void);`
+- `port_clear_tid` (function) `arch/common/user.h:147` `void port_clear_tid(unsigned long addr);`
+- `port_exe_path` (function) `arch/common/user.h:149` `const char *port_exe_path(void);` -- Docstring: Linux process calls (clone.c).
+- `port_cwd_changed` (function) `arch/common/user.h:151` `void port_cwd_changed(void);` -- long port_clone(const port_frame_t *f, unsigned long flags, unsigned long stack, unsigned long parent_tid, unsigned...
+- `port_user_enter` (function) `arch/common/user.h:154` `long port_user_enter(unsigned long entry, unsigned long sp);` -- long port_wait4(long pid, int *status, long options); long port_futex(const unsigned long *a); long port_kill(long...
+- `port_user_resume` (function) `arch/common/user.h:155` `long port_user_resume(const void *frame, unsigned long sp, unsigned long tls);`
+- `port_user_leave` (function) `arch/common/user.h:156` `void port_user_leave(long code) __attribute__((noreturn));`
+
+## arch/riscv64/platform.c
+Depends on: `arch/common/user.h`, `headers/arch/hal_io.h`, `headers/fdt.h`, `headers/sched.h`
+- `sbi_call` (function) `arch/riscv64/platform.c:44` `static sbi_result_t sbi_call(unsigned long extension, unsigned long function, unsigned long arg0)`
+- `sbi_has` (function) `arch/riscv64/platform.c:57` `static int sbi_has(unsigned long extension)`
+- `port_uart_init` (function) `arch/riscv64/platform.c:62` `void port_uart_init(void)`
+- `serial_init` (function) `arch/riscv64/platform.c:68` `void serial_init(void)`
+- `serial_putc` (function) `arch/riscv64/platform.c:72` `void serial_putc(char c)`
+- `serial_puts` (function) `arch/riscv64/platform.c:79` `void serial_puts(const char *s)`
+- `serial_available` (function) `arch/riscv64/platform.c:83` `int serial_available(void)`
+- `serial_getc` (function) `arch/riscv64/platform.c:87` `int serial_getc(void)`
+- `timer_rearm` (function) `arch/riscv64/platform.c:93` `static void timer_rearm(void)` -- Docstring: Program the next tick one period after the previous deadline, * so a late interrupt does not stretch the...
+- `port_tick_start` (function) `arch/riscv64/platform.c:100` `int port_tick_start(void)`
+- `trap_cause` (function) `arch/riscv64/platform.c:109` `static unsigned long trap_cause(void)`
+- `trap_value` (function) `arch/riscv64/platform.c:115` `static unsigned long trap_value(void)`
+- `port_irq` (function) `arch/riscv64/platform.c:121` `void port_irq(port_frame_t *f)`
+- `port_kernel_trap` (function) `arch/riscv64/platform.c:130` `void port_kernel_trap(port_frame_t *f)` -- Docstring: Trap taken by the kernel: the tick, or an error.
+- `port_program_trap` (function) `arch/riscv64/platform.c:149` `void port_program_trap(port_frame_t *f)` -- return; } if ((cause == CAUSE_PAGE_LOAD || cause == CAUSE_PAGE_STORE) && port_user_owns(value)) { kprintf("\nprogram...
+- `port_timer_hz` (function) `arch/riscv64/platform.c:169` `unsigned long port_timer_hz(void)`
+- `port_rtc_seconds` (function) `arch/riscv64/platform.c:174` `unsigned long port_rtc_seconds(void)`
+- `port_firmware_stop` (function) `arch/riscv64/platform.c:182` `void port_firmware_stop(int restart)`
+
+## arch/riscv64/start.S
+Depends on: `headers/arch/riscv64/regs.h`
+- `port_mmu_on` (function) `arch/riscv64/start.S:62`
+- `trap_entry` (function) `arch/riscv64/start.S:101`
+- `from_program` (function) `arch/riscv64/start.S:120` -- Docstring: Entries from a program also keep its floating-point registers: * the kernel's vendored PNG decoder is...
+- `to_program` (function) `arch/riscv64/start.S:132`
+- `port_user_enter` (function) `arch/riscv64/start.S:172`
+- `port_user_resume` (function) `arch/riscv64/start.S:190`
+- `port_user_leave` (function) `arch/riscv64/start.S:207`
+- `port_switch` (function) `arch/riscv64/start.S:218`
+- `port_user_ksp` (function) `arch/riscv64/start.S:230`
 
 ## arch/x86/ap_entry.S
 Depends on: `headers/arch/x86/boot/bootdefs.h`
@@ -146,12 +184,12 @@ Depends on: `headers/arch/x86/boot/bootdefs.h`
 - `sched_park_capture` (function) `arch/x86/ctx_sw.S:70` -- captured the rest.
 - `switch_save_only` (function) `arch/x86/ctx_sw.S:82`
 - `switch_to` (function) `arch/x86/ctx_sw.S:91`
-- `switch_to_notrap` (function) `arch/x86/ctx_sw.S:134`
-- `user_trampoline` (function) `arch/x86/ctx_sw.S:221`
-- `fork_trampoline` (function) `arch/x86/ctx_sw.S:233`
-- `exec_enter` (function) `arch/x86/ctx_sw.S:273`
-- `resume_iretq` (function) `arch/x86/ctx_sw.S:302`
-- `k_run_on_stack` (function) `arch/x86/ctx_sw.S:342`
+- `switch_to_notrap` (function) `arch/x86/ctx_sw.S:135`
+- `user_trampoline` (function) `arch/x86/ctx_sw.S:222`
+- `fork_trampoline` (function) `arch/x86/ctx_sw.S:234`
+- `exec_enter` (function) `arch/x86/ctx_sw.S:274`
+- `resume_iretq` (function) `arch/x86/ctx_sw.S:303`
+- `k_run_on_stack` (function) `arch/x86/ctx_sw.S:343`
 
 ## arch/x86/syscall_entry.S
 Depends on: `headers/syscall_asm.h`
@@ -240,21 +278,22 @@ Depends on: `headers/driver.h`
 
 ## drivers/fdt.c
 Depends on: `headers/fdt.h`
-- `fdt_be32` (function) `drivers/fdt.c:39` `static unsigned fdt_be32(const unsigned char *p)`
-- `fdt_strnlen` (function) `drivers/fdt.c:44` `static unsigned fdt_strnlen(const char *s, unsigned limit)` -- typedef struct { unsigned addr_cells; unsigned size_cells; const unsigned char *reg; unsigned reg_len; int match...
-- `fdt_streq` (function) `drivers/fdt.c:50` `static int fdt_streq(const char *a, const char *b, unsigned limit)`
-- `fdt_list_has` (function) `drivers/fdt.c:60` `static int fdt_list_has(const char *list, unsigned len, const char *want)` -- while (n < limit && s[n]) n++; return n; } static int fdt_streq(const char *a, const char *b, unsigned limit) {...
-- `fdt_cells` (function) `drivers/fdt.c:69` `static unsigned long fdt_cells(const unsigned char *p, unsigned cells)`
-- `fdt_check` (function) `drivers/fdt.c:78` `unsigned fdt_check(const void *blob)`
-- `fdt_node_done` (function) `drivers/fdt.c:96` `static int fdt_node_done(const fdt_level_t *node, const fdt_level_t *parent, fdt_query_t *q)` -- Docstring: Decide whether a finished node answers the query. reg is laid * out with the parent's cell counts.
-- `fdt_node_prop` (function) `drivers/fdt.c:112` `static void fdt_node_prop(fdt_level_t *node, const char *name, unsigned name_max,
+- `fdt_be32` (function) `drivers/fdt.c:42` `static unsigned fdt_be32(const unsigned char *p)`
+- `fdt_strnlen` (function) `drivers/fdt.c:47` `static unsigned fdt_strnlen(const char *s, unsigned limit)` -- typedef struct { unsigned addr_cells; unsigned size_cells; const unsigned char *reg; unsigned reg_len; int match...
+- `fdt_streq` (function) `drivers/fdt.c:53` `static int fdt_streq(const char *a, const char *b, unsigned limit)`
+- `fdt_list_has` (function) `drivers/fdt.c:63` `static int fdt_list_has(const char *list, unsigned len, const char *want)` -- while (n < limit && s[n]) n++; return n; } static int fdt_streq(const char *a, const char *b, unsigned limit) {...
+- `fdt_cells` (function) `drivers/fdt.c:72` `static unsigned long fdt_cells(const unsigned char *p, unsigned cells)`
+- `fdt_check` (function) `drivers/fdt.c:81` `unsigned fdt_check(const void *blob)`
+- `fdt_node_done` (function) `drivers/fdt.c:99` `static int fdt_node_done(const fdt_level_t *node, const fdt_level_t *parent, fdt_query_t *q)` -- Docstring: Decide whether a finished node answers the query. reg is laid * out with the parent's cell counts.
+- `fdt_node_prop` (function) `drivers/fdt.c:115` `static void fdt_node_prop(fdt_level_t *node, const char *name, unsigned name_max,
                ...` -- unsigned entry = (ac + sc) * 4u; if (!node->match) return 0; if (q->nth) { q->nth--; return 0; } if (ac == 0 || ac >...
-- `fdt_walk` (function) `drivers/fdt.c:133` `static int fdt_walk(const void *blob, fdt_query_t *q)` -- Docstring: Walk the structure block.
-- `fdt_find_compatible` (function) `drivers/fdt.c:184` `int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth,
+- `fdt_walk` (function) `drivers/fdt.c:140` `static int fdt_walk(const void *blob, fdt_query_t *q)` -- Docstring: Walk the structure block.
+- `fdt_find_compatible` (function) `drivers/fdt.c:191` `int fdt_find_compatible(const void *blob, const char *compatible, unsigned nth,
                  ...`
-- `fdt_find_memory` (function) `drivers/fdt.c:193` `int fdt_find_memory(const void *blob, unsigned reg_index,
+- `fdt_find_memory` (function) `drivers/fdt.c:200` `int fdt_find_memory(const void *blob, unsigned reg_index,
                     unsigned long *base...`
-- `fdt_bootargs` (function) `drivers/fdt.c:202` `unsigned fdt_bootargs(const void *blob, char *out, unsigned cap)`
+- `fdt_first_cell` (function) `drivers/fdt.c:209` `int fdt_first_cell(const void *blob, const char *name, unsigned *value)`
+- `fdt_bootargs` (function) `drivers/fdt.c:217` `unsigned fdt_bootargs(const void *blob, char *out, unsigned cap)`
 
 ## drivers/ide.c
 Depends on: `headers/arch/x86/hal_io.h`, `headers/driver.h`, `headers/drivers/pci.h`, `headers/ide.h`
@@ -417,15 +456,18 @@ Depends on: `headers/arch/x86/boot/bootdefs.h`, `headers/pcm2.h`, `headers/pcm_r
 
 ## drivers/pcspk.c
 Depends on: `headers/driver.h`, `headers/pcspk.h`
-- `pcspk_ops_tone` (function) `drivers/pcspk.c:33` `static void pcspk_ops_tone(device_t *dev, unsigned freq)`
-- `pcspk_ops_off` (function) `drivers/pcspk.c:38` `static void pcspk_ops_off(device_t *dev)`
-- `pcspk_ops_set_volume` (function) `drivers/pcspk.c:43` `static void pcspk_ops_set_volume(device_t *dev, unsigned vol)`
-- `pcspk_ops_get_volume` (function) `drivers/pcspk.c:48` `static unsigned pcspk_ops_get_volume(device_t *dev)`
-- `pcspk_init` (function) `drivers/pcspk.c:72` `void pcspk_init(void)`
-- `pcspk_set_volume` (function) `drivers/pcspk.c:78` `void pcspk_set_volume(unsigned volume)`
-- `pcspk_get_volume` (function) `drivers/pcspk.c:82` `unsigned pcspk_get_volume(void)`
-- `pcspk_tone` (function) `drivers/pcspk.c:86` `void pcspk_tone(unsigned freq)`
-- `pcspk_off` (function) `drivers/pcspk.c:104` `void pcspk_off(void)`
+- `pcspk_gate` (function) `drivers/pcspk.c:37` `static void pcspk_gate(unsigned on)`
+- `pcspk_ops_tone` (function) `drivers/pcspk.c:43` `static void pcspk_ops_tone(device_t *dev, unsigned freq)`
+- `pcspk_ops_off` (function) `drivers/pcspk.c:48` `static void pcspk_ops_off(device_t *dev)`
+- `pcspk_ops_set_volume` (function) `drivers/pcspk.c:53` `static void pcspk_ops_set_volume(device_t *dev, unsigned vol)`
+- `pcspk_ops_get_volume` (function) `drivers/pcspk.c:58` `static unsigned pcspk_ops_get_volume(device_t *dev)`
+- `pcspk_init` (function) `drivers/pcspk.c:82` `void pcspk_init(void)`
+- `pcspk_set_volume` (function) `drivers/pcspk.c:90` `void pcspk_set_volume(unsigned volume)`
+- `pcspk_get_volume` (function) `drivers/pcspk.c:94` `unsigned pcspk_get_volume(void)`
+- `pcspk_tone` (function) `drivers/pcspk.c:98` `void pcspk_tone(unsigned freq)`
+- `pcspk_off` (function) `drivers/pcspk.c:114` `void pcspk_off(void)`
+- `pcspk_set_owner` (function) `drivers/pcspk.c:119` `void pcspk_set_owner(int pid)`
+- `pcspk_release` (function) `drivers/pcspk.c:123` `void pcspk_release(int pid)`
 
 ## drivers/rtc.c
 Depends on: `headers/rtc.h`
@@ -435,43 +477,6 @@ Depends on: `headers/rtc.h`
 - `rtc_month_len` (function) `drivers/rtc.c:68` `static int rtc_month_len(long full_year, long mon)`
 - `rtc_read_date` (function) `drivers/rtc.c:78` `int rtc_read_date(int *year, int *mon, int *day)`
 - `rtc_wall_seconds` (function) `drivers/rtc.c:102` `int rtc_wall_seconds(unsigned long *out)`
-
-## drivers/sb16.c
-Depends on: `headers/driver.h`, `headers/pcm2.h`, `headers/sb16.h`, `headers/sync.h`
-- `IRQ` (function) `drivers/sb16.c:22` `* QEMU audio backends never raise the completion IRQ (they only consume once * their engine buffer drains, which a...`
-- `sb16_kring_reset` (function) `drivers/sb16.c:118` `static void sb16_kring_reset(void)` -- Mixer stream id backing the legacy sb16_pcm_open/submit API (WQ_NONE when closed).
-- `sb16_slot` (function) `drivers/sb16.c:130` `static unsigned char *sb16_slot(unsigned i)`
-- `sb16_stream_open` (function) `drivers/sb16.c:138` `int sb16_stream_open(void)`
-- `sb16_stream_close` (function) `drivers/sb16.c:154` `void sb16_stream_close(int id)`
-- `sb16_stream_submit` (function) `drivers/sb16.c:162` `int sb16_stream_submit(int id, const unsigned char *pcm, unsigned len)`
-- `sb16_stream_volume` (function) `drivers/sb16.c:177` `void sb16_stream_volume(int id, unsigned char vol)`
-- `sb16_stream_count` (function) `drivers/sb16.c:183` `int sb16_stream_count(void)`
-- `sb16_mix_all` (function) `drivers/sb16.c:194` `static void sb16_mix_all(void)`
-- `sb16_pump` (function) `drivers/sb16.c:236` `void sb16_pump(void)`
-- `sb16_wait_write` (function) `drivers/sb16.c:278` `static int sb16_wait_write(void)` -- DSP write-ready: bit 7 of the status port clear means the DSP accepts a command or data byte.
-- `sb16_cmd` (function) `drivers/sb16.c:282` `static void sb16_cmd(unsigned char c)`
-- `sb16_read_data` (function) `drivers/sb16.c:287` `static int sb16_read_data(unsigned char *out)`
-- `sb16_reset_dsp` (function) `drivers/sb16.c:297` `static int sb16_reset_dsp(void)`
-- `sb16_dma_play` (function) `drivers/sb16.c:323` `static void sb16_dma_play(unsigned addr, unsigned len)`
-- `sb16_refill` (function) `drivers/sb16.c:339` `static void sb16_refill(int slot_index)`
-- `sb16_arm` (function) `drivers/sb16.c:355` `static void sb16_arm(int from_irq)`
-- `sb16_present` (function) `drivers/sb16.c:380` `int sb16_present(void)`
-- `sb16_tone` (function) `drivers/sb16.c:382` `void sb16_tone(unsigned freq)`
-- `sb16_pcm_open` (function) `drivers/sb16.c:398` `void sb16_pcm_open(void)`
-- `sb16_pcm_close` (function) `drivers/sb16.c:422` `void sb16_pcm_close(void)`
-- `sb16_pcm_submit` (function) `drivers/sb16.c:431` `int sb16_pcm_submit(const unsigned char *pcm, unsigned len)`
-- `sb16_irq` (function) `drivers/sb16.c:449` `void sb16_irq(void)`
-- `sb16_poll` (function) `drivers/sb16.c:457` `void sb16_poll(void)`
-- `sb16_ring_free` (function) `drivers/sb16.c:466` `unsigned sb16_ring_free(void)`
-- `sb16_mode_active` (function) `drivers/sb16.c:467` `int sb16_mode_active(void)`
-- `sb16_legacy_busy` (function) `drivers/sb16.c:472` `int sb16_legacy_busy(void)` -- Audible legacy ownership for the pcm2 mutual exclusion: a PCM stream is always audible-by-contract, a tone only when...
-- `sb16_counters` (function) `drivers/sb16.c:479` `void sb16_counters(sb16_counters_t *out)`
-- `sb16_ops_present` (function) `drivers/sb16.c:484` `static int sb16_ops_present(device_t *dev)` -- stream is always audible-by-contract, a tone only when sounding. * Silent/idle legacy state (probe-only, tone(0))...
-- `sb16_ops_pcm_open` (function) `drivers/sb16.c:491` `static void sb16_ops_pcm_open(device_t *dev)` -- } void sb16_counters(sb16_counters_t *out) { if (out) *out = sb16_stat; } /** Docstring: Strategy verbs publishing...
-- `sb16_ops_pcm_close` (function) `drivers/sb16.c:498` `static void sb16_ops_pcm_close(device_t *dev)` -- static int sb16_ops_present(device_t *dev) { (void)dev; return sb16_present(); } /** Docstring: Strategy verb for...
-- `sb16_ops_pcm_submit` (function) `drivers/sb16.c:505` `static int sb16_ops_pcm_submit(device_t *dev, const unsigned char *pcm, unsigned len)` -- static void sb16_ops_pcm_open(device_t *dev) { (void)dev; sb16_pcm_open(); } /** Docstring: Strategy verb for PCM...
-- `sb16_init` (function) `drivers/sb16.c:530` `int sb16_init(void)`
-- `pending` (function) `drivers/sb16.c:535` `* reading without it eats whatever byte happens to be pending (or * times out), so the probe used to fail or misread...`
 
 
 Next: [API_p3.md](API_p3.md)

@@ -1,483 +1,500 @@
-# API (page 23 of 25)
+# API (page 23 of 27)
 Previous: [API_p22.md](API_p22.md)
 
-## progs/src/spin.c
-- `lx_syscall3` (function) `progs/src/spin.c:11` `static long lx_syscall3(long n, long a1, long a2, long a3)`
-- `lx_strlen` (function) `progs/src/spin.c:20` `static unsigned long lx_strlen(const char *s)`
-- `lx_write` (function) `progs/src/spin.c:26` `static void lx_write(const char *s)`
-- `lx_write_int` (function) `progs/src/spin.c:30` `static void lx_write_int(long v)`
-- `lx_atoi` (function) `progs/src/spin.c:42` `static long lx_atoi(const char *s)`
-- `spin_u32` (function) `progs/src/spin.c:66` `static void spin_u32(unsigned char *d, unsigned long v)`
-- `spin_hdr` (function) `progs/src/spin.c:73` `static void spin_hdr(unsigned char *d, unsigned long id, unsigned long op,
-        unsigned long ...`
-- `spin_box_ok` (function) `progs/src/spin.c:82` `static int spin_box_ok(const char *box)`
-- `spin_hex8` (function) `progs/src/spin.c:95` `static void spin_hex8(unsigned int v, char *dst)`
-- `spin_write_all` (function) `progs/src/spin.c:104` `static long spin_write_all(long fd, const unsigned char *buf, long len)`
-- `spin_emit` (function) `progs/src/spin.c:114` `static int spin_emit(const char *box, unsigned int seq,
-        const unsigned char *msg, long mlen)`
-- `spin_raw_file` (function) `progs/src/spin.c:145` `static int spin_raw_file(const char *box)`
-- `spin_pixels` (function) `progs/src/spin.c:169` `static void spin_pixels(long off)`
-- `spin_wl` (function) `progs/src/spin.c:181` `static int spin_wl(const char *box, const char *narg)`
-- `lmain` (function) `progs/src/spin.c:225` `int lmain(long argc, char **argv)`
+## progs/src/freedom.c
+Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `progs/bsdsec.h`
+- `curlfree` (function) `progs/src/freedom.c:4` `* spirit of curlfree (http.c + htmlfilter.c): a bounded header phase, * Content-Length or EOF body reading...`
+- `net_dns_resolve` (function) `progs/src/freedom.c:45` `int net_dns_resolve(const char *host);` -- ifdef FREEDOM_RING3_LIBC include "bsdsec.h" endif
+- `tls_handshake` (function) `progs/src/freedom.c:46` `int tls_handshake(int fd, char *host);`
+- `tls_send` (function) `progs/src/freedom.c:47` `int tls_send(int fd, char *buf, int len);`
+- `tls_recv` (function) `progs/src/freedom.c:48` `int tls_recv(int fd, char *buf, int len);`
+- `socket` (function) `progs/src/freedom.c:56` `int socket(int domain, int type, int proto);` -- else
+- `connect` (function) `progs/src/freedom.c:57` `int connect(int fd, void *addr, int addrlen);`
+- `sendto` (function) `progs/src/freedom.c:58` `int sendto(int fd, char *buf, int len, int flags, void *to, int tolen);`
+- `recvfrom` (function) `progs/src/freedom.c:59` `int recvfrom(int fd, char *buf, int len, int flags, void *from, int *fromlen);`
+- `close` (function) `progs/src/freedom.c:60` `int close(int fd);`
+- `tls_close` (function) `progs/src/freedom.c:62` `static int tls_close(int fd)` -- Session-aware close (frees the TLS session for fd, no-op when none): every fetch path must use this, never raw...
+- `printf` (function) `progs/src/freedom.c:67` `int printf(char *fmt, ...);`
+- `puts` (function) `progs/src/freedom.c:68` `int puts(char *s);`
+- `strlen` (function) `progs/src/freedom.c:69` `int strlen(char *s);`
+- `strchr` (function) `progs/src/freedom.c:70` `char *strchr(char *s, int c);`
+- `strcmp` (function) `progs/src/freedom.c:71` `int strcmp(char *a, char *b);`
+- `strncmp` (function) `progs/src/freedom.c:72` `int strncmp(char *a, char *b, int n);`
+- `memcpy` (function) `progs/src/freedom.c:73` `int memcpy(char *dst, char *src, int n);`
+- `memset` (function) `progs/src/freedom.c:74` `int memset(char *dst, int c, int n);`
+- `putchar` (function) `progs/src/freedom.c:75` `int putchar(int c);`
+- `atoi` (function) `progs/src/freedom.c:155` `static int atoi(char *s)` -- static char f_dom[FREEDOM_DOM_BUF]; static int  f_domlen; static char f_css[FREEDOM_CSS_BUF]; static int  f_csslen...
+- `append` (function) `progs/src/freedom.c:170` `static int append(char *dst, int pos, char *src, int cap)` -- Append src to dst at pos; returns the new length or -1 when it does not fit.
+- `ci_lower` (function) `progs/src/freedom.c:180` `static int ci_lower(int c)`
+- `ci_starts` (function) `progs/src/freedom.c:186` `static int ci_starts(char *s, char *pre)` -- if (pos < 0) return -1; n = strlen(src); if (pos + n >= cap) return -1; memcpy(dst + pos, src, n); dst[pos + n] = 0...
+- `ci_eq` (function) `progs/src/freedom.c:197` `static int ci_eq(char *a, char *b)` -- } /* Case-insensitive starts-with. static int ci_starts(char *s, char *pre) { while (*pre) { if (!*s) return 0; if...
+- `ci_index` (function) `progs/src/freedom.c:207` `static int ci_index(char *s, char *needle)` -- return 1; } /* Case-insensitive equality. static int ci_eq(char *a, char *b) { while (*a && *b) { if (ci_lower(*a)...
+- `looks_like_url` (function) `progs/src/freedom.c:216` `static int looks_like_url(char *s)` -- } return *a == 0 && *b == 0; } /* Case-insensitive index of needle in haystack, or -1. static int ci_index(char *s...
+- `has_scheme` (function) `progs/src/freedom.c:230` `static int has_scheme(char *s)` -- Does s begin with "<scheme>:" per RFC 3986 (ALPHA *(ALPHA/DIGIT/+/-/.) ":")?
+- `make_search` (function) `progs/src/freedom.c:246` `static void make_search(char *out, char *query, int cap)` -- char c; c = s[0]; if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))) return 0; for (i = 1; s[i]; i++) { c =...
+- `split_url` (function) `progs/src/freedom.c:270` `static int split_url(char *url)` -- Split an http:// or https:// URL into f_host, f_path, f_port and f_secure.
+- `resolve_redirect` (function) `progs/src/freedom.c:317` `static int resolve_redirect(void)` -- Recompute f_host/f_path/f_port/f_secure from the last Location value.
+- `put_ws` (function) `progs/src/freedom.c:370` `static void put_ws(void)`
+- `put_utf` (function) `progs/src/freedom.c:381` `static void put_utf(int c)` -- Print one text byte through the UTF-8 gate.
+- `put_text` (function) `progs/src/freedom.c:431` `static void put_text(int c)` -- Print one text byte: whitespace collapses, everything else goes * through the UTF-8 gate.
+- `css_append` (function) `progs/src/freedom.c:487` `static void css_append(char *s, int n)`
+- `css_line` (function) `progs/src/freedom.c:493` `static void css_line(char *s)`
+- `dom_append` (function) `progs/src/freedom.c:498` `static void dom_append(char *s, int n)`
+- `dom_space` (function) `progs/src/freedom.c:504` `static void dom_space(void)`
+- `dom_nl` (function) `progs/src/freedom.c:508` `static void dom_nl(void)`
+- `record_attr` (function) `progs/src/freedom.c:513` `static void record_attr(void)` -- int i; for (i = 0; i < n && f_domlen < FREEDOM_DOM_BUF - 1; i++) f_dom[f_domlen++] = s[i]; } static void...
+- `is_void_tag` (function) `progs/src/freedom.c:538` `static int is_void_tag(void)` -- f_hreflen = f_vallen < 127 ? f_vallen : 127; memcpy(f_href, f_val, f_hreflen); f_href[f_hreflen] = 0; } else if...
+- `classify_tag` (function) `progs/src/freedom.c:550` `static void classify_tag(void)` -- A tag was fully collected into f_tagn (+ attributes).
+- `body_byte` (function) `progs/src/freedom.c:635` `static void body_byte(int c)` -- } dom_nl(); if (!is_void_tag()) f_depth++; } if (ci_eq(f_tagn, "br") || ci_eq(f_tagn, "p") || ci_eq(f_tagn, "div")...
+- `head_line` (function) `progs/src/freedom.c:800` `static void head_line(char *line)` -- f_rel_ss = 0; return; } if (c == '&') { f_entlen = 1; f_ent[0] = 0; return; } put_text(c); } /* --- HTTP
+- `parse_head` (function) `progs/src/freedom.c:825` `static void parse_head(void)` -- Parse the collected header block f_hdr[0..f_hlen-1] (the last four * bytes are the terminating CRLF CRLF).
+- `recv_body` (function) `progs/src/freedom.c:847` `static int recv_body(int fd, char *buf, int len)` -- f_hdr[lend] = 0; if (i == 0) { char *sp; sp = strchr(f_hdr, ' '); if (sp) f_status = atoi(sp + 1); } else if (lend >...
+- `send_all` (function) `progs/src/freedom.c:853` `static int send_all(int fd, char *buf, int len)` -- head_line(f_hdr + i); } f_hdr[lend] = '\r'; i = lend + 2; } } /* Receive body bytes: TLS for f_secure, plain TCP...
+- `fetch` (function) `progs/src/freedom.c:864` `static int fetch(char *host, char *path, int port)` -- Send one HTTP request and process the response body.
+- `fetch_css` (function) `progs/src/freedom.c:1035` `static void fetch_css(char *host, char *path)` -- Fetch a linked stylesheet and print its raw body (through the UTF-8 * gate).
+- `print_css_dump` (function) `progs/src/freedom.c:1117` `static void print_css_dump(void)` -- } continue; } f_ws = 0; put_utf(c); got++; } } tls_close(fd); putchar('\n'); printf("freedom: %s (%d bytes)\n"...
+- `print_dom_dump` (function) `progs/src/freedom.c:1126` `static void print_dom_dump(void)` -- putchar('\n'); printf("freedom: %s (%d bytes)\n", host, got); } /* Print the collected CSS dump. static void...
+- `main` (function) `progs/src/freedom.c:1133` `int main(int argc, char **argv)`
 
-## progs/src/tail.c
-- `lines` (function) `progs/src/tail.c:2` `* Prints the last N lines (default 10) of each file. The file is read whole * into a heap buffer bounded by...`
-- `free` (function) `progs/src/tail.c:9` `void free();`
-- `printf` (function) `progs/src/tail.c:10` `int printf();`
-- `strcmp` (function) `progs/src/tail.c:11` `int strcmp();`
-- `putchar` (function) `progs/src/tail.c:12` `int putchar();`
-- `fopen` (function) `progs/src/tail.c:13` `void *fopen();`
-- `fclose` (function) `progs/src/tail.c:14` `int fclose();`
-- `fread` (function) `progs/src/tail.c:15` `int fread();`
-- `read` (function) `progs/src/tail.c:16` `int read();`
-- `fseek` (function) `progs/src/tail.c:17` `int fseek();`
-- `ftell` (function) `progs/src/tail.c:18` `int ftell();`
-- `rewind` (function) `progs/src/tail.c:19` `void rewind();`
-- `tail_parse` (function) `progs/src/tail.c:27` `int tail_parse(char *s)`
-- `tail_file` (function) `progs/src/tail.c:40` `int tail_file(char *name, int limit, int use_stdin)`
-- `main` (function) `progs/src/tail.c:111` `int main(int argc, char **argv)`
+## progs/src/freedom_wl.c
+Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`, `headers/vga_fb.h`, `progs/minios_abi.h`, `progs/nk_palette.h`, `progs/utf8.h`, `progs/wl/wl_mini.h`
+Imported by: `tests/test_freedom_wl.c`
+- `net_dns_resolve` (function) `progs/src/freedom_wl.c:43` `int net_dns_resolve(const char *host);`
+- `nk_glyph_cp` (function) `progs/src/freedom_wl.c:44` `const unsigned char *nk_glyph_cp(unsigned long cp);`
+- `tls_handshake` (function) `progs/src/freedom_wl.c:45` `int tls_handshake(int fd, char *host);`
+- `tls_send` (function) `progs/src/freedom_wl.c:46` `int tls_send(int fd, char *buf, int len);`
+- `tls_recv` (function) `progs/src/freedom_wl.c:47` `int tls_recv(int fd, char *buf, int len);`
+- `tls_close` (function) `progs/src/freedom_wl.c:48` `void tls_close(int fd);`
+- `freedom_wl_surface_id` (function) `progs/src/freedom_wl.c:116` `static long freedom_wl_surface_id(void)` -- Logical Wayland-mini surface id for this client (ADR-0024).
+- `freedom_wl_surface_attach` (function) `progs/src/freedom_wl.c:131` `static long freedom_wl_surface_attach(FreedomWlConfig *c)` -- Attach this client to the wlcomp mapping: encode an attach message for the first pool and a commit for our surface...
+- `freedom_wl_default` (function) `progs/src/freedom_wl.c:160` `static FreedomWlConfig freedom_wl_default(void)` -- if (pool != WL_ID_POOL_BASE || w != (int)c->surface_w || h != (int)c->surface_h) return -1L; n =...
+- `freedom_wl_clip_rect` (function) `progs/src/freedom_wl.c:198` `static long freedom_wl_clip_rect(FreedomWlConfig *c, long *x, long *y, long *w, long *h)` -- c.hops_max = WL_HOPS_MAX; c.font_w = WL_FONT_W; c.font_h = WL_FONT_H; c.port_http = 80L; c.port_https = 443L...
+- `freedom_wl_frame_bytes` (function) `progs/src/freedom_wl.c:229` `static long freedom_wl_frame_bytes(FreedomWlConfig *c, long w, long h)` -- } if (*x + *w > c->surface_w) { w = c->surface_w - *x; } if (*y + *h > c->surface_h) { h = c->surface_h - *y; } if...
+- `freedom_wl_keysym` (function) `progs/src/freedom_wl.c:248` `static long freedom_wl_keysym(FreedomWlConfig *c, long sc)` -- if (w <= 0L || h <= 0L) { return -1L; } if (w > c->surface_w || h > c->surface_h) { return -1L; } bytes_per_pixel =...
+- `freedom_wl_sanitize_utf8` (function) `progs/src/freedom_wl.c:288` `static long freedom_wl_sanitize_utf8(char *s, long cap)` -- } if (make == 0x39L) { return 32L; } if (make == 0x0EL) { return 8L; } if (make == 0x0FL) { return 9L; } return -1L...
+- `freedom_wl_title_ok` (function) `progs/src/freedom_wl.c:361` `static long freedom_wl_title_ok(FreedomWlConfig *c, char *t, long n)` -- i++; } if (o >= cap - 1L) { break; } } if (o >= cap) { return -1L; } s[o] = 0; return o; } /** Validate a window...
+- `wl_copy` (function) `progs/src/freedom_wl.c:372` `static long wl_copy(char *dst, char *src, long cap)` -- } /** Validate a window title against the kernel title bound. static long freedom_wl_title_ok(FreedomWlConfig *c...
+- `wl_strlen` (function) `progs/src/freedom_wl.c:390` `static long wl_strlen(char *s, long cap)` -- } i = 0L; while (src[i] != 0) { if (i + 1L >= cap) { return -1L; } dst[i] = src[i]; i++; } dst[i] = 0; return 0L; }...
+- `wl_append` (function) `progs/src/freedom_wl.c:406` `static long wl_append(char *dst, long pos, char *src, long cap)` -- if (!s || cap <= 0L) { return -1L; } i = 0L; while (i < cap && s[i] != 0) { i++; } if (i >= cap) { return -1L; }...
+- `wl_ci_lower` (function) `progs/src/freedom_wl.c:429` `static long wl_ci_lower(long ch)` -- } if (pos + n >= cap) { return -1L; } i = 0L; while (i < n) { dst[pos + i] = src[i]; i++; } dst[pos + n] = 0; return...
+- `wl_ci_starts` (function) `progs/src/freedom_wl.c:437` `static long wl_ci_starts(char *s, char *pre)` -- } dst[pos + n] = 0; return pos + n; } /** ASCII lowercase fold. static long wl_ci_lower(long ch) { if (ch >= 'A' &&...
+- `wl_ci_contains` (function) `progs/src/freedom_wl.c:455` `static long wl_ci_contains(char *s, char *needle)` -- while (*pre) { if (*s == 0) { return 0L; } if (wl_ci_lower(*s) != wl_ci_lower(*pre)) { return 0L; } s++; pre++; }...
+- `wl_has_scheme` (function) `progs/src/freedom_wl.c:469` `static long wl_has_scheme(char *s)` -- static long wl_ci_contains(char *s, char *needle) { if (!s || !needle) { return 0L; } while (*s) { if...
+- `wl_looks_like_url` (function) `progs/src/freedom_wl.c:495` `static long wl_looks_like_url(char *s)` -- ch = s[i]; if (ch == ':') { return 1L; } if (!((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || (ch >= '0' &&...
+- `wl_make_search` (function) `progs/src/freedom_wl.c:514` `static long wl_make_search(char *out, char *query, long cap)` -- dot = 0L; while (*s) { if (*s == ' ' || *s == '\t') { return 0L; } if (*s == '.') { dot = 1L; } s++; } return dot; }...
+- `wl_split_url` (function) `progs/src/freedom_wl.c:546` `static long wl_split_url(FreedomWlConfig *c, char *url, char *host, char *path, long *port, long ...` -- } else { out[pos] = *query; pos++; out[pos] = 0; } if (pos < 0L) { return -1L; } query++; } return pos; } /** Split...
+- `wl_resolve_redirect` (function) `progs/src/freedom_wl.c:611` `static long wl_resolve_redirect(FreedomWlConfig *c, char *loc, long secure, char *host, char *pat...` -- if (plen < 0L) { return 0L; } if (wl_copy(path, p + hl, c->path_max) < 0L) { return 0L; } } else { path[0] = '/'...
+- `wl_scroll_clamp` (function) `progs/src/freedom_wl.c:691` `static long wl_scroll_clamp(FreedomWlConfig *c, long off, long nlines)` -- if (last + 1L + l >= c->path_max) { return 0L; } i = 0L; while (i < l) { path[last + 1L + i] = loc[i]; i++; }...
+- `wl_filter_wrap` (function) `progs/src/freedom_wl.c:742` `static long wl_filter_wrap(FreedomWlConfig *c, char *body, long n, char *lines, long maxlines, lo...`
+- `wl_status_text` (function) `progs/src/freedom_wl.c:1046` `static long wl_status_text(FreedomWlConfig *c, char *host, long nbytes, long off, long nlines, ch...` -- lines[li * linelen + co] = (char)ch; co++; lines[li * linelen + co] = 0; } if (co > 0L) { return li + 1L; } if (li...
+- `freedom_wl_build_palette` (function) `progs/src/freedom_wl.c:1134` `static long freedom_wl_build_palette(unsigned char *pal, long cap)` -- Shared hybrid palette, one table for every NK-window app (progs/nk_palette.h); this wrapper keeps the historic name...
+- `freedom_wl_sys_present` (function) `progs/src/freedom_wl.c:1157` `static long freedom_wl_sys_present(long buf, long origin)` -- static char w_host[WL_HOST_MAX]; static char w_path[WL_PATH_MAX]; static char w_loc[WL_URL_MAX]; static char...
+- `freedom_wl_sys_title` (function) `progs/src/freedom_wl.c:1164` `static long freedom_wl_sys_title(char *t)` -- static long w_nbytes; static long w_secure; static long w_port; static long w_status; static long w_truncated; /**...
+- `freedom_wl_sys_palette` (function) `progs/src/freedom_wl.c:1171` `static long freedom_wl_sys_palette(unsigned char *pal)` -- static long freedom_wl_sys_present(long buf, long origin) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `freedom_wl_sys_mouse` (function) `progs/src/freedom_wl.c:1178` `static long freedom_wl_sys_mouse(long *m)` -- static long freedom_wl_sys_title(char *t) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `freedom_wl_sys_kbd` (function) `progs/src/freedom_wl.c:1185` `static long freedom_wl_sys_kbd(void)` -- static long freedom_wl_sys_palette(unsigned char *pal) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `freedom_wl_sys_vga_mode` (function) `progs/src/freedom_wl.c:1192` `static long freedom_wl_sys_vga_mode(long on)` -- static long freedom_wl_sys_mouse(long *m) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `freedom_wl_sys_kbd_raw` (function) `progs/src/freedom_wl.c:1199` `static long freedom_wl_sys_kbd_raw(long on)` -- static long freedom_wl_sys_kbd(void) { long ret; __asm__ volatile("syscall" : "=a"(ret) : "a"(MINIOS_SYS_KBD)...
+- `freedom_wl_sys_yield` (function) `progs/src/freedom_wl.c:1206` `static long freedom_wl_sys_yield(void)` -- static long freedom_wl_sys_vga_mode(long on) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `wl_parse_headers` (function) `progs/src/freedom_wl.c:1213` `static long wl_parse_headers(FreedomWlConfig *c, char *hdr, long *status, long *clen, long *hascl...` -- static long freedom_wl_sys_kbd_raw(long on) { long ret; __asm__ volatile("syscall" : "=a"(ret)...
+- `wl_fetch_raw` (function) `progs/src/freedom_wl.c:1305` `static long wl_fetch_raw(FreedomWlConfig *c, char *host, char *path, long port, long secure)` -- if (!wl_ci_starts(hdr + k, "text")) { istext = 0L; } } } line++; while (hdr[i] == '\r' || hdr[i] == '\n') { i++; } }...
+- `wl_render` (function) `progs/src/freedom_wl.c:1540` `static long wl_render(FreedomWlConfig *c, long off)` -- if (got < c->body_cap) { w_body[got] = (char)ch; got++; } else { w_truncated = 1L; } } } } tls_close((int)fd)...
+- `wl_browse` (function) `progs/src/freedom_wl.c:1633` `static long wl_browse(FreedomWlConfig *c)` -- if (bits & (0x80 >> px)) { ink = c->bar_fg; } else { ink = c->bar_bg; } fb[(c->text_rows * c->font_h + row) *...
+- `freedom_wl_selftest` (function) `progs/src/freedom_wl.c:1714` `static long freedom_wl_selftest(void)` -- off = off + (long)m[3] * c->scroll_step; changed = 1L; } if (changed) { off = wl_scroll_clamp(c, off, w_nlines); if...
+- `freedom_wl_host_probe` (function) `progs/src/freedom_wl.c:1797` `int freedom_wl_host_probe(FreedomWlConfig *c)` -- return 1L; } if (freedom_wl_sys_kbd() > 0x7FFFFFFFL) { printf("freedom_wl: kbd out of range\n"); return 1L; }...
+- `main` (function) `progs/src/freedom_wl.c:1832` `int main(int argc, char **argv)` -- } buf[0] = 'h'; buf[1] = 'i'; buf[2] = 0; if (freedom_wl_sanitize_utf8(buf, 16L) != 2L) { return 1; } if...
 
-## progs/src/tee.c
-- `printf` (function) `progs/src/tee.c:7` `int printf();`
-- `fopen` (function) `progs/src/tee.c:8` `void *fopen();`
-- `fclose` (function) `progs/src/tee.c:9` `int fclose();`
-- `fwrite` (function) `progs/src/tee.c:10` `int fwrite();`
-- `read` (function) `progs/src/tee.c:11` `int read();`
-- `putchar` (function) `progs/src/tee.c:12` `int putchar();`
-- `main` (function) `progs/src/tee.c:18` `int main(int argc, char **argv)`
+## progs/src/ftest.c
+- `fprintf` (function) `progs/src/ftest.c:4` `extern int fprintf(void *stream, const char *fmt, ...);` -- Exercises the kernel libc surface used by loaded .o programs: fprintf to stdout/stderr, snprintf into a buffer...
+- `snprintf` (function) `progs/src/ftest.c:5` `extern int snprintf(char *buf, unsigned long size, const char *fmt, ...);`
+- `printf` (function) `progs/src/ftest.c:6` `extern int printf(const char *fmt, ...);`
+- `exit` (function) `progs/src/ftest.c:7` `extern void exit(int code);`
+- `fopen` (function) `progs/src/ftest.c:11` `extern void *fopen(const char *path, const char *mode);`
+- `main` (function) `progs/src/ftest.c:13` `int main(int argc, char **argv)`
 
-## progs/src/thdemo.c
-Depends on: `arch/arm64/libc/stdio.h`, `progs/minios_abi.h`, `progs/src/mthreads.h`
-- `threads` (function) `progs/src/thdemo.c:3` `* * Ten threads (1 main + 5 producers + 4 consumers) share one address * space through thread_spawn (MiniOS syscall...`
-- `producer` (function) `progs/src/thdemo.c:36` `static void *producer(void *p)`
-- `consumer` (function) `progs/src/thdemo.c:57` `static void *consumer(void *p)`
-- `main` (function) `progs/src/thdemo.c:82` `int main(void)`
+## progs/src/getty.c
+Depends on: `progs/minios_abi.h`
+- `root` (function) `progs/src/getty.c:4` `* * The serial console starts as root (docs/spec/users.md);`
+- `gt_syscall6` (function) `progs/src/getty.c:28` `static long gt_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+- `gt_strlen` (function) `progs/src/getty.c:48` `static unsigned long gt_strlen(const char *s)`
+- `gt_write` (function) `progs/src/getty.c:54` `static void gt_write(const char *s)`
+- `gt_line_mode` (function) `progs/src/getty.c:60` `static void gt_line_mode(void)` -- Canonical terminal mode: the kernel line discipline owns echo, * erase, kill and word erase (docs/spec/users.md).
+- `gt_read_line` (function) `progs/src/getty.c:74` `static void gt_read_line(char *buf, unsigned cap)`
+- `gt_entry` (function) `progs/src/getty.c:91` `void gt_entry(long argc, char **argv)`
 
-## progs/src/uniq.c
-- `printf` (function) `progs/src/uniq.c:6` `int printf();`
-- `strcmp` (function) `progs/src/uniq.c:7` `int strcmp();`
-- `fopen` (function) `progs/src/uniq.c:8` `void *fopen();`
-- `fclose` (function) `progs/src/uniq.c:9` `int fclose();`
-- `fread` (function) `progs/src/uniq.c:10` `int fread();`
-- `read` (function) `progs/src/uniq.c:11` `int read();`
-- `putchar` (function) `progs/src/uniq.c:12` `int putchar();`
-- `uniq_emit` (function) `progs/src/uniq.c:19` `void uniq_emit(char *line, int run, int count_flag, int dup_flag)`
-- `main` (function) `progs/src/uniq.c:25` `int main(int argc, char **argv)`
+## progs/src/grep.c
+- `substring` (function) `progs/src/grep.c:2` `* Prints each line containing the pattern as a plain substring (no regular * expressions). -n prefixes line numbers...`
+- `strcmp` (function) `progs/src/grep.c:11` `int strcmp();`
+- `strlen` (function) `progs/src/grep.c:12` `int strlen();`
+- `fopen` (function) `progs/src/grep.c:13` `void *fopen();`
+- `fclose` (function) `progs/src/grep.c:14` `int fclose();`
+- `fread` (function) `progs/src/grep.c:15` `int fread();`
+- `read` (function) `progs/src/grep.c:16` `int read();`
+- `grep_lower` (function) `progs/src/grep.c:29` `int grep_lower(int c)`
+- `grep_contains` (function) `progs/src/grep.c:34` `int grep_contains(char *line, char *pat, int fold)`
+- `grep_line` (function) `progs/src/grep.c:55` `int grep_line(char *line, char *pat, int flags, char *name, int number, int multi)`
+- `main` (function) `progs/src/grep.c:66` `int main(int argc, char **argv)`
 
-## progs/src/w1.c
-- `write` (function) `progs/src/w1.c:1` `int write(int fd, char *buf, int n);`
-- `main` (function) `progs/src/w1.c:3` `int main(void)`
+## progs/src/head.c
+- `printf` (function) `progs/src/head.c:7` `int printf();`
+- `strcmp` (function) `progs/src/head.c:8` `int strcmp();`
+- `fopen` (function) `progs/src/head.c:9` `void *fopen();`
+- `fclose` (function) `progs/src/head.c:10` `int fclose();`
+- `fread` (function) `progs/src/head.c:11` `int fread();`
+- `read` (function) `progs/src/head.c:12` `int read();`
+- `putchar` (function) `progs/src/head.c:13` `int putchar();`
+- `head_parse` (function) `progs/src/head.c:20` `int head_parse(char *s)`
+- `head_file` (function) `progs/src/head.c:33` `int head_file(char *name, int limit, int use_stdin)`
+- `main` (function) `progs/src/head.c:60` `int main(int argc, char **argv)`
 
-## progs/src/wc.c
-- `printf` (function) `progs/src/wc.c:6` `int printf();`
-- `strcmp` (function) `progs/src/wc.c:7` `int strcmp();`
-- `fopen` (function) `progs/src/wc.c:8` `void *fopen();`
-- `fclose` (function) `progs/src/wc.c:9` `int fclose();`
-- `fread` (function) `progs/src/wc.c:10` `int fread();`
-- `read` (function) `progs/src/wc.c:11` `int read();`
-- `wc_is_space` (function) `progs/src/wc.c:19` `int wc_is_space(int c)`
-- `wc_flag` (function) `progs/src/wc.c:23` `int wc_flag(char *arg)`
-- `wc_print` (function) `progs/src/wc.c:30` `void wc_print(int flags, int lines, int words, int bytes, char *name)`
-- `main` (function) `progs/src/wc.c:37` `int main(int argc, char **argv)`
+## progs/src/hello.c
+- `printf` (function) `progs/src/hello.c:2` `extern int printf(const char *fmt, ...);` -- /* MiniOS test program — compiled as relocatable .o, loaded by kernel ELF loader
+- `main` (function) `progs/src/hello.c:4` `int main(int argc, char **argv)`
 
-## progs/tls_u/tls_u_main.c
-Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/sys/types.h`, `headers/tls.h`, `headers/tls_port.h`
-- `syscall` (function) `progs/tls_u/tls_u_main.c:10` `* the MiniOS DNS syscall (200, sig 0: error-check only, sends nothing).
- * The kernel keeps servi...`
-- `parse_port` (function) `progs/tls_u/tls_u_main.c:47` `static int parse_port(const char *s)` -- Strict port parser (clang-tidy cert-err34-c: atoi reports no errors, so "abc" and overflow both become 0 and fail...
-- `main` (function) `progs/tls_u/tls_u_main.c:61` `int main(int argc, char **argv)`
+## progs/src/http.c
+- `kernel` (function) `progs/src/http.c:3` `* Hostnames are resolved by the kernel (net_dns_resolve syscall). */ int socket(int domain, int type, int proto);`
+- `connect` (function) `progs/src/http.c:6` `int connect(int fd, void *addr, int addrlen);`
+- `sendto` (function) `progs/src/http.c:7` `int sendto(int fd, char *buf, int len, int flags, void *to, int tolen);`
+- `recvfrom` (function) `progs/src/http.c:8` `int recvfrom(int fd, char *buf, int len, int flags, void *from, int *fromlen);`
+- `shutdown` (function) `progs/src/http.c:9` `int shutdown(int fd, int how);`
+- `close` (function) `progs/src/http.c:10` `int close(int fd);`
+- `net_dns_resolve` (function) `progs/src/http.c:11` `int net_dns_resolve(const char *host);`
+- `puts` (function) `progs/src/http.c:12` `int puts(char *s);`
+- `printf` (function) `progs/src/http.c:13` `int printf(char *fmt, ...);`
+- `strlen` (function) `progs/src/http.c:14` `int strlen(char *s);`
+- `putchar` (function) `progs/src/http.c:15` `int putchar(int c);`
+- `atoi` (function) `progs/src/http.c:18` `int atoi(char *s)` -- int socket(int domain, int type, int proto); int connect(int fd, void *addr, int addrlen); int sendto(int fd, char...
+- `main` (function) `progs/src/http.c:29` `int main(int argc, char **argv)`
 
-## progs/tls_u/tls_u_port.c
-Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `arch/arm64/libc/sys/types.h`, `arch/arm64/libc/time.h`, `progs/minios_call.h`
-- `sockets` (function) `progs/tls_u/tls_u_port.c:5` `* sockets: on the host they are host sockets (used by the
- * openssl-s_server interop test), insi...`
-- `tls_u_recv` (function) `progs/tls_u/tls_u_port.c:41` `int tls_u_recv(int fd, char *buf, int len)`
-- `tls_u_recv_timeout` (function) `progs/tls_u/tls_u_port.c:46` `int tls_u_recv_timeout(int fd, char *buf, int len, unsigned long ms)`
-- `tls_u_close` (function) `progs/tls_u/tls_u_port.c:57` `void tls_u_close(int fd)`
-- `tls_free_fd` (function) `progs/tls_u/tls_u_port.c:68` `void tls_free_fd(int fd);` -- Session-aware close for multi-fetch processes (freedom follows redirects and linked stylesheets, reusing the lowest...
-- `tls_close` (function) `progs/tls_u/tls_u_port.c:69` `void tls_close(int fd)` -- Session-aware close for multi-fetch processes (freedom follows redirects and linked stylesheets, reusing the lowest...
-- `tls_now_days` (function) `progs/tls_u/tls_u_port.c:74` `long tls_now_days(void)`
-- `tls_random` (function) `progs/tls_u/tls_u_port.c:80` `void tls_random(unsigned char *out, unsigned len)`
-- `parse_quad` (function) `progs/tls_u/tls_u_port.c:117` `static int parse_quad(const char *s, unsigned *ip_out)` -- Strict dotted-quad parser (clang-tidy cert-err34-c: sscanf %u has undefined overflow and accepts whitespace/sign, so...
-- `tls_u_resolve` (function) `progs/tls_u/tls_u_port.c:142` `int tls_u_resolve(const char *host, unsigned *ip_out)`
-- `answer` (function) `progs/tls_u/tls_u_port.c:158` `* answer (some resolvers go IPv6-only on the first query). */ memset(&hints, 0, sizeof(hints));`
-- `net_dns_resolve` (function) `progs/tls_u/tls_u_port.c:178` `int net_dns_resolve(const char *host)` -- freedom's resolver name: kernel DNS value semantics (u32 host order, * -1 on failure).
+## progs/src/idtest.c
+- `id_syscall6` (function) `progs/src/idtest.c:11` `static long id_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+- `id_strlen` (function) `progs/src/idtest.c:41` `static unsigned long id_strlen(const char *s)`
+- `id_write` (function) `progs/src/idtest.c:47` `static void id_write(const char *s)`
+- `id_putnum` (function) `progs/src/idtest.c:51` `static void id_putnum(unsigned long v)`
+- `id_kv` (function) `progs/src/idtest.c:65` `static void id_kv(const char *k, long v)`
+- `id_fail` (function) `progs/src/idtest.c:76` `static void id_fail(const char *msg, long rc)`
+- `id_show` (function) `progs/src/idtest.c:84` `static void id_show(void)`
+- `id_base` (function) `progs/src/idtest.c:111` `static const char *id_base(const char *p)`
+- `id_prep` (function) `progs/src/idtest.c:120` `static void id_prep(const char *self)`
+- `id_entry` (function) `progs/src/idtest.c:134` `void id_entry(long argc, char **argv)`
 
-## progs/topogpt3/topogpt3.c
-Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
-- `printf` (function) `progs/topogpt3/topogpt3.c:28` `extern int printf(const char *, ...);`
-- `fprintf` (function) `progs/topogpt3/topogpt3.c:29` `extern int fprintf(FILE *, const char *, ...);`
-- `sprintf` (function) `progs/topogpt3/topogpt3.c:30` `extern int sprintf(char *, const char *, ...);`
-- `snprintf` (function) `progs/topogpt3/topogpt3.c:31` `extern int snprintf(char *, unsigned long, const char *, ...);`
-- `puts` (function) `progs/topogpt3/topogpt3.c:32` `extern int puts(const char *);`
-- `putchar` (function) `progs/topogpt3/topogpt3.c:33` `extern int putchar(int);`
-- `fputc` (function) `progs/topogpt3/topogpt3.c:34` `extern int fputc(int, FILE *);`
-- `fputs` (function) `progs/topogpt3/topogpt3.c:35` `extern int fputs(const char *, FILE *);`
-- `fopen` (function) `progs/topogpt3/topogpt3.c:36` `extern FILE *fopen(const char *, const char *);`
-- `fclose` (function) `progs/topogpt3/topogpt3.c:37` `extern int fclose(FILE *);`
-- `fread` (function) `progs/topogpt3/topogpt3.c:38` `extern unsigned long fread(void *, unsigned long, unsigned long, FILE *);`
-- `fwrite` (function) `progs/topogpt3/topogpt3.c:39` `extern unsigned long fwrite(const void *, unsigned long, unsigned long, FILE *);`
-- `fseek` (function) `progs/topogpt3/topogpt3.c:40` `extern int fseek(FILE *, long, int);`
-- `ftell` (function) `progs/topogpt3/topogpt3.c:41` `extern long ftell(FILE *);`
-- `fflush` (function) `progs/topogpt3/topogpt3.c:42` `extern int fflush(FILE *);`
-- `malloc` (function) `progs/topogpt3/topogpt3.c:47` `extern void *malloc(unsigned long);` -- define NULL ((void*)0) define SEEK_SET 0 define SEEK_CUR 1 define SEEK_END 2
-- `free` (function) `progs/topogpt3/topogpt3.c:48` `extern void free(void *);`
-- `memcpy` (function) `progs/topogpt3/topogpt3.c:49` `extern void *memcpy(void *, const void *, unsigned long);`
-- `memset` (function) `progs/topogpt3/topogpt3.c:50` `extern void *memset(void *, int, unsigned long);`
-- `strcmp` (function) `progs/topogpt3/topogpt3.c:51` `extern int strcmp(const char *, const char *);`
-- `strncmp` (function) `progs/topogpt3/topogpt3.c:52` `extern int strncmp(const char *, const char *, unsigned long);`
-- `strlen` (function) `progs/topogpt3/topogpt3.c:53` `extern unsigned long strlen(const char *);`
-- `strstr` (function) `progs/topogpt3/topogpt3.c:54` `extern char *strstr(const char *, const char *);`
-- `tg_exp` (function) `progs/topogpt3/topogpt3.c:114` `static float tg_exp(float x)`
-- `tg_tanh` (function) `progs/topogpt3/topogpt3.c:128` `static float tg_tanh(float x)`
-- `tg_sin` (function) `progs/topogpt3/topogpt3.c:135` `static float tg_sin(float x)`
-- `tg_cos` (function) `progs/topogpt3/topogpt3.c:144` `static float tg_cos(float x)`
-- `tg_fabs` (function) `progs/topogpt3/topogpt3.c:148` `static float tg_fabs(float x)`
-- `tg_log` (function) `progs/topogpt3/topogpt3.c:152` `static float tg_log(float x)`
-- `tg_fmax` (function) `progs/topogpt3/topogpt3.c:164` `static float tg_fmax(float a, float b)`
-- `tg_fmin` (function) `progs/topogpt3/topogpt3.c:168` `static float tg_fmin(float a, float b)`
-- `load_vocab` (function) `progs/topogpt3/topogpt3.c:255` `static void load_vocab(const char *path)`
-- `build_torus_graph` (function) `progs/topogpt3/topogpt3.c:296` `static void build_torus_graph(void)`
-- `precompute_rope` (function) `progs/topogpt3/topogpt3.c:327` `static void precompute_rope(void)`
-- `matvec` (function) `progs/topogpt3/topogpt3.c:359` `static void matvec(const float *W, const float *x, float *y, int rows, int cols)`
-- `matvec_bias` (function) `progs/topogpt3/topogpt3.c:370` `static void matvec_bias(const float *W, const float *b, const float *x, float *y,
-               ...`
-- `rmsnorm` (function) `progs/topogpt3/topogpt3.c:382` `static void rmsnorm(const float *x, const float *w, float *y, int d)`
-- `softmax` (function) `progs/topogpt3/topogpt3.c:391` `static void softmax(float *x, int n)`
-- `gelu` (function) `progs/topogpt3/topogpt3.c:400` `static void gelu(float *x, int n)`
-- `silu` (function) `progs/topogpt3/topogpt3.c:410` `static void silu(float *x, int n)`
-- `swiglu` (function) `progs/topogpt3/topogpt3.c:418` `static void swiglu(const float *gate_w, const float *up_w, const float *down_w,
-                 ...`
-- `quat_normalize` (function) `progs/topogpt3/topogpt3.c:435` `static void quat_normalize(float *q)`
-- `quat_hamilton` (function) `progs/topogpt3/topogpt3.c:440` `static void quat_hamilton(const float *a, const float *b, float *c)`
-- `quat_linear` (function) `progs/topogpt3/topogpt3.c:448` `static void quat_linear(const float *Ww, const float *Wx, const float *Wy, const float *Wz,
-     ...` -- static void quat_normalize(float *q) { float n = tg_sqrt(q[0]*q[0] + q[1]*q[1] + q[2]*q[2] + q[3]*q[3]); if (n >...
-- `ifft_radix2` (function) `progs/topogpt3/topogpt3.c:505` `static void ifft_radix2(float *real, float *imag, int n)`
-- `rfft` (function) `progs/topogpt3/topogpt3.c:513` `static void rfft(const float *x, float *Xr, float *Xi, int n)` -- cur_r = nr; } } } } static void ifft_radix2(float *real, float *imag, int n) { int i; for (i = 0; i < n; i++)...
-- `irfft` (function) `progs/topogpt3/topogpt3.c:522` `static void irfft(const float *Xr, const float *Xi, float *x, int n)` -- fft_radix2(real, imag, n); for (i = 0; i < n; i++) { real[i] /= (float)n; imag[i] = -imag[i] / (float)n; } } /* Real...
-- `filter1d` (function) `progs/topogpt3/topogpt3.c:537` `static void filter1d(const float *x, const float *kr, const float *ki,
-                      floa...`
-- `ifft2d` (function) `progs/topogpt3/topogpt3.c:580` `static void ifft2d(float *data_r, float *data_i, int h, int w)`
-- `rfft2d_real` (function) `progs/topogpt3/topogpt3.c:602` `static void rfft2d_real(const float *data, float *out_r, float *out_i,
-                         i...` -- ifft_radix2(row_re, row_im, w); for (c = 0; c < w; c++) { re[r*w+c] = row_re[c]; im[r*w+c] = row_im[c]; } } /* IFFT...
-- `irfft2d` (function) `progs/topogpt3/topogpt3.c:629` `static void irfft2d(const float *in_r, const float *in_i, float *out,
-                     int h,...` -- for (r = 0; r < h; r++) { col_re[r] = re[r*w+c]; col_im[r] = im[r*w+c]; } fft_radix2(col_re, col_im, h); for (r = 0...
-- `cmul` (function) `progs/topogpt3/topogpt3.c:664` `static void cmul(float ar, float ai, float cr, float di, float *rr, float *ri)`
-- `spectral_contract` (function) `progs/topogpt3/topogpt3.c:670` `static void spectral_contract(const float *Wr, const float *Wi,
-                               co...`
-- `quat_spectral_layer_2d` (function) `progs/topogpt3/topogpt3.c:695` `static void quat_spectral_layer_2d(
-    const float *x, float *y,
-    const float *kr_w, const fl...`
-- `spectral_ae_encode` (function) `progs/topogpt3/topogpt3.c:785` `static void spectral_ae_encode(const float *x, float *z, const LayerWeights *lw)`
-- `spectral_ae_decode` (function) `progs/topogpt3/topogpt3.c:793` `static void spectral_ae_decode(const float *z, float *x, const LayerWeights *lw)`
-- `process_torus_grid` (function) `progs/topogpt3/topogpt3.c:800` `static void process_torus_grid(const float *grid, float *out, const LayerWeights *lw)`
-- `torus_soft_assign` (function) `progs/topogpt3/topogpt3.c:821` `static void torus_soft_assign(const float *phi1, const float *phi2,
-                             ...`
-- `message_passing` (function) `progs/topogpt3/topogpt3.c:843` `static void message_passing(const float *node_feat, float *out,
-                             cons...`
-- `torus_brain_forward` (function) `progs/topogpt3/topogpt3.c:888` `static void torus_brain_forward(const float *x, float *out, float *recon_loss,
-                  ...`
-- `attention_forward` (function) `progs/topogpt3/topogpt3.c:978` `static void attention_forward(const float *x, float *out, int layer_idx, int pos, int total_kv_co...`
-- `moe_forward` (function) `progs/topogpt3/topogpt3.c:1078` `static void moe_forward(const float *x, float *out, const LayerWeights *lw)`
-- `forward` (function) `progs/topogpt3/topogpt3.c:1128` `static void forward(const int *token_ids, int seq_len, float *logits_out)`
-- `tokenize_string` (function) `progs/topogpt3/topogpt3.c:1195` `static int tokenize_string(const char *text, int *tokens, int max_tokens)`
-- `apply_temperature` (function) `progs/topogpt3/topogpt3.c:1210` `static void apply_temperature(float *logits, int n, float temp)`
-- `apply_repetition_penalty` (function) `progs/topogpt3/topogpt3.c:1216` `static void apply_repetition_penalty(float *logits, int n, const int *tokens,
-                   ...`
-- `apply_top_k` (function) `progs/topogpt3/topogpt3.c:1229` `static void apply_top_k(float *logits, int n, int k)`
-- `sample` (function) `progs/topogpt3/topogpt3.c:1248` `static int sample(const float *logits, int n)`
-- `load_weights` (function) `progs/topogpt3/topogpt3.c:1282` `static int load_weights(const char *path)`
-- `load_weights_fp16` (function) `progs/topogpt3/topogpt3.c:1452` `static int load_weights_fp16(const char *path)`
-- `load_weights_auto` (function) `progs/topogpt3/topogpt3.c:1583` `static int load_weights_auto(const char *path)` -- printf("  Layer %d loaded\n", i); } READ_TENSOR16(W.final_norm, D_MODEL); #undef SKIP_TENSOR16 #undef READ_TENSOR16...
-- `time_now_ms` (function) `progs/topogpt3/topogpt3.c:1600` `static double time_now_ms(void)`
-- `decode_token` (function) `progs/topogpt3/topogpt3.c:1614` `static void decode_token(int tid)`
-- `load_token_file` (function) `progs/topogpt3/topogpt3.c:1629` `static int load_token_file(const char *path, int *out_ids, int max_ids)` -- if (tid < 256) { /* Map GPT-2 byte-level encoding back to original byte int n = tid; if (n < 94) n += 33; else if (n...
-- `decode_token_tiktoken` (function) `progs/topogpt3/topogpt3.c:1652` `static void decode_token_tiktoken(int tid)` -- if (fread(&n, 4, 1, f) != 1) { fclose(f); return 0; } if (n > (unsigned)max_ids) n = max_ids; int count = (int)n...
-- `generate_tokens` (function) `progs/topogpt3/topogpt3.c:1661` `static void generate_tokens(int *prompt_tokens, int n_prompt, int max_new_tokens,
-               ...`
-- `generate` (function) `progs/topogpt3/topogpt3.c:1725` `static void generate(const char *prompt, int max_new_tokens, float temperature,
-                 ...`
-- `interactive_mode` (function) `progs/topogpt3/topogpt3.c:1736` `static void interactive_mode(void)`
-- `print_help` (function) `progs/topogpt3/topogpt3.c:1850` `static void print_help(void)`
-- `main` (function) `progs/topogpt3/topogpt3.c:1885` `int main(int argc, char **argv)`
+## progs/src/json.c
+- `js_str` (function) `progs/src/json.c:5` `* members keep their key in js_str (the member value node) and their value * in the node itself, and object members...`
+- `free` (function) `progs/src/json.c:14` `void free();`
+- `printf` (function) `progs/src/json.c:15` `int printf();`
+- `putchar` (function) `progs/src/json.c:16` `int putchar();`
+- `puts` (function) `progs/src/json.c:17` `int puts();`
+- `strlen` (function) `progs/src/json.c:18` `int strlen();`
+- `strcmp` (function) `progs/src/json.c:19` `int strcmp();`
+- `fopen` (function) `progs/src/json.c:20` `void *fopen();`
+- `fclose` (function) `progs/src/json.c:21` `int fclose();`
+- `fread` (function) `progs/src/json.c:22` `int fread();`
+- `fseek` (function) `progs/src/json.c:23` `int fseek();`
+- `ftell` (function) `progs/src/json.c:24` `int ftell();`
+- `rewind` (function) `progs/src/json.c:25` `void rewind();`
+- `js_read_all` (function) `progs/src/json.c:58` `static char *js_read_all(const char *name, int *len)`
+- `js_new` (function) `progs/src/json.c:76` `static int js_new(void)`
+- `js_skip_ws` (function) `progs/src/json.c:81` `static void js_skip_ws(void)`
+- `js_peek` (function) `progs/src/json.c:89` `static int js_peek(void)`
+- `js_parse_string` (function) `progs/src/json.c:97` `static int js_parse_string(void)`
+- `js_parse_number` (function) `progs/src/json.c:133` `static int js_parse_number(void)`
+- `js_key_match` (function) `progs/src/json.c:143` `static int js_key_match(int child, const char *key)`
+- `js_parse_object` (function) `progs/src/json.c:147` `static int js_parse_object(void)`
+- `js_parse_array` (function) `progs/src/json.c:182` `static int js_parse_array(void)`
+- `js_parse_value` (function) `progs/src/json.c:211` `static int js_parse_value(void)`
+- `js_indent` (function) `progs/src/json.c:281` `static void js_indent(int n)`
+- `js_print_str` (function) `progs/src/json.c:286` `static void js_print_str(const char *s)`
+- `js_print_value` (function) `progs/src/json.c:303` `static void js_print_value(int node, int depth)`
+- `js_find_member` (function) `progs/src/json.c:347` `static int js_find_member(int obj, const char *key)`
+- `js_array_at` (function) `progs/src/json.c:357` `static int js_array_at(int arr, int idx)`
+- `js_query` (function) `progs/src/json.c:369` `static int js_query(int root, const char *path)`
+- `main` (function) `progs/src/json.c:401` `int main(int argc, char **argv)`
 
-## progs/utf8.h
-Imported by: `kernel/ui_font.c`, `kernel/vga_fb.c`, `progs/nuklear/nuklear_minios.c`, `progs/src/freedom_wl.c`, `tests/test_utf8.c`
-- `utf8_next` (function) `progs/utf8.h:43` `static inline int utf8_next(const unsigned char *s, int len, unsigned long *cp)` -- Docstring: Decode the next code point of s (len bytes available).
-- `utf8_len` (function) `progs/utf8.h:105` `static inline int utf8_len(unsigned long cp)` -- Docstring: Bytes the code point occupies in canonical UTF-8: 1 for ASCII and Latin-1 fallbacks that a decoder would...
+## progs/src/kmem.c
+- `syscall3` (function) `progs/src/kmem.c:7` `static long syscall3(long n, long a1, long a2, long a3)` -- Kernel-pointer rejection probe.
+- `exit_now` (function) `progs/src/kmem.c:14` `static void exit_now(long code)`
 
-## progs/vedit/vedit.c
-Depends on: `arch/arm64/libc/stdio.h`, `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`, `headers/leakcheck.h`, `progs/minios_call.h`, `progs/nuklear/nuklear_minios.h`, `progs/nuklear/nuklear_theme.h`
-- `vedit_getc_raw` (function) `progs/vedit/vedit.c:40` `static long vedit_getc_raw(long blocking)` -- #include <stdlib.h> #include <string.h> #include <unistd.h> #include <stdint.h> #include <sys/stat.h> #include...
-- `vedit_set_title` (function) `progs/vedit/vedit.c:47` `static long vedit_set_title(const char *t)` -- #include "minios_call.h" #include "nuklear_theme.h" #define MINIOS_LEAKCHECK_IMPL #define MINIOS_LK_ENABLE #include...
-- `vedit_spawn` (function) `progs/vedit/vedit.c:54` `static long vedit_spawn(const char *path, const char *redir, int argc,
-                        co...` -- static long vedit_getc_raw(long blocking) { long ret; ret = minios_call1(MINIOS_SYS_GETC_RAW, blocking); return ret...
-- `vedit_vga` (function) `progs/vedit/vedit.c:62` `static long vedit_vga(int on)` -- long ret; ret = minios_call1(MINIOS_SYS_GFX_SET_TITLE, t); return ret; } /** Run a program through SYS_SPAWN...
-- `vedit_kbd_raw` (function) `progs/vedit/vedit.c:72` `static long vedit_kbd_raw(int on)` -- Force cooked keyboard mode: GETC_RAW (this editor's only key source) starves while raw mode diverts PS/2 bytes to...
-- `vedit_time_ms` (function) `progs/vedit/vedit.c:79` `static unsigned long vedit_time_ms(void)` -- Force cooked keyboard mode: GETC_RAW (this editor's only key source) starves while raw mode diverts PS/2 bytes to...
-- `vedit_clip_set` (function) `progs/vedit/vedit.c:86` `static long vedit_clip_set(const char *s, long len)` -- static long vedit_kbd_raw(int on) { long ret; ret = minios_call1(MINIOS_SYS_KBD_RAW, (long)on); return ret; } /**...
-- `vedit_clip_get` (function) `progs/vedit/vedit.c:92` `static long vedit_clip_get(char *out, long cap)`
-- `vedit_c_bg` (function) `progs/vedit/vedit.c:168` `static struct nk_color vedit_c_bg(void)` -- /* ---- Decoded keys above any byte ---- #define VEDIT_KEY_UP 1000 #define VEDIT_KEY_DOWN 1001 #define...
-- `vedit_c_gutter` (function) `progs/vedit/vedit.c:169` `static struct nk_color vedit_c_gutter(void)`
-- `vedit_c_default` (function) `progs/vedit/vedit.c:170` `static struct nk_color vedit_c_default(void)`
-- `vedit_c_keyword` (function) `progs/vedit/vedit.c:171` `static struct nk_color vedit_c_keyword(void)`
-- `vedit_c_string` (function) `progs/vedit/vedit.c:172` `static struct nk_color vedit_c_string(void)`
-- `vedit_c_comment` (function) `progs/vedit/vedit.c:173` `static struct nk_color vedit_c_comment(void)`
-- `vedit_c_number` (function) `progs/vedit/vedit.c:174` `static struct nk_color vedit_c_number(void)`
-- `vedit_c_preproc` (function) `progs/vedit/vedit.c:175` `static struct nk_color vedit_c_preproc(void)`
-- `vedit_c_header` (function) `progs/vedit/vedit.c:176` `static struct nk_color vedit_c_header(void)`
-- `vedit_c_headtxt` (function) `progs/vedit/vedit.c:177` `static struct nk_color vedit_c_headtxt(void)`
-- `vedit_c_status` (function) `progs/vedit/vedit.c:178` `static struct nk_color vedit_c_status(void)`
-- `vedit_c_cursor` (function) `progs/vedit/vedit.c:179` `static struct nk_color vedit_c_cursor(void)`
-- `vedit_ink` (function) `progs/vedit/vedit.c:181` `static struct nk_color vedit_ink(int col)`
-- `definitions` (function) `progs/vedit/vedit.c:253` `* definitions (C99, one file, no headers). */ static void vedit_str_case(char *s, int mode);`
-- `vedit_set_msg` (function) `progs/vedit/vedit.c:346` `static void vedit_set_msg(const char *s)`
-- `vedit_is_alpha` (function) `progs/vedit/vedit.c:353` `static int vedit_is_alpha(int c)`
-- `vedit_is_digit` (function) `progs/vedit/vedit.c:357` `static int vedit_is_digit(int c)`
-- `vedit_is_wordc` (function) `progs/vedit/vedit.c:361` `static int vedit_is_wordc(int c)`
-- `vedit_is_kw` (function) `progs/vedit/vedit.c:365` `static int vedit_is_kw(const char *table, const char *word, int wlen)`
-- `separators` (function) `progs/vedit/vedit.c:388` `* allow_quote exists because C digit separators (1'000'000) are not
- * valid in Python/Lua number...`
-- `vedit_parse_number` (function) `progs/vedit/vedit.c:411` `static int vedit_parse_number(const char *t, int len, int i, int allow_quote)`
-- `vedit_parse_keyword` (function) `progs/vedit/vedit.c:426` `static int vedit_parse_keyword(const char *t, int len, int i,
-                               cons...`
-- `vedit_lang_of` (function) `progs/vedit/vedit.c:443` `static int vedit_lang_of(const char *fname)` -- int wl = 0; int j = i; int k; while (j < len && vedit_is_wordc((unsigned char)t[j])) { if (wl < VEDIT_WORD_MAX - 1)...
-- `vedit_lang_name` (function) `progs/vedit/vedit.c:464` `static const char *vedit_lang_name(int lang)`
-- `vedit_scan_line` (function) `progs/vedit/vedit.c:474` `static int vedit_scan_line(const char *t, int len, int st)` -- } /** Name a highlight language for the status row. static const char *vedit_lang_name(int lang) { if (lang ==...
-- `vedit_state_at` (function) `progs/vedit/vedit.c:745` `static int vedit_state_at(int row)` -- } else if (c == '"' || c == '\'') { i = vedit_parse_string(t, len, i); } else if (vedit_is_digit(c)) { i =...
-- `vedit_row_ptr` (function) `progs/vedit/vedit.c:754` `static char *vedit_row_ptr(int idx)`
-- `vedit_clamp` (function) `progs/vedit/vedit.c:758` `static void vedit_clamp(void)`
-- `vedit_follow` (function) `progs/vedit/vedit.c:770` `static void vedit_follow(void)`
-- `vedit_insert_char` (function) `progs/vedit/vedit.c:783` `static void vedit_insert_char(int c)`
-- `vedit_delete_line_at` (function) `progs/vedit/vedit.c:821` `static void vedit_delete_line_at(int idx)`
-- `vedit_backspace` (function) `progs/vedit/vedit.c:832` `static void vedit_backspace(void)`
-- `vedit_delete_char` (function) `progs/vedit/vedit.c:868` `static void vedit_delete_char(void)`
-- `vedit_split` (function) `progs/vedit/vedit.c:901` `static void vedit_split(void)`
-- `vedit_tab` (function) `progs/vedit/vedit.c:954` `static void vedit_tab(void)`
-- `vedit_str_case` (function) `progs/vedit/vedit.c:990` `static void vedit_str_case(char *s, int mode)` -- Upper/lower/capitalize a NUL string in place; mode 1=upper, 2=lower, * 3=capitalize.
-- `vedit_str_transpose` (function) `progs/vedit/vedit.c:1017` `static void vedit_str_transpose(char *s, int len, int pos)` -- new_word = 0; } else { if (new_word) { if (c >= 'a' && c <= 'z') s[i] = (char)(c - 32); new_word = 0; } else { if (c...
-- `vedit_magic_class` (function) `progs/vedit/vedit.c:1029` `static int vedit_magic_class(int c, const char *cls)` -- Minimal magic matcher (uemacs search.c subset): '.' any, '*' repeat, '^'/'$' anchors, '[...]' classes with ranges...
-- `vedit_magic_atom` (function) `progs/vedit/vedit.c:1051` `static int vedit_magic_atom(const char *pat, int c, int *atom_len)`
-- `vedit_magic_here` (function) `progs/vedit/vedit.c:1074` `static int vedit_magic_here(const char *text, const char *pat, int *mlen)`
-- `vedit_magic_match` (function) `progs/vedit/vedit.c:1135` `static int vedit_magic_match(const char *text, const char *pat, int *mlen)` -- if (vedit_magic_here(text + k, rest, &sub)) { mlen = total + k + sub; return 1; } if (k == 0) break; } return 0; } }...
-- `vedit_buf_alloc` (function) `progs/vedit/vedit.c:1164` `static int vedit_buf_alloc(int idx)`
-- `vedit_next_buffer` (function) `progs/vedit/vedit.c:1192` `static int vedit_next_buffer(void)`
-- `vedit_hist_push` (function) `progs/vedit/vedit.c:1206` `static void vedit_hist_push(const char *fname)`
-- `vedit_set_mark` (function) `progs/vedit/vedit.c:1225` `static void vedit_set_mark(void)`
-- `vedit_region` (function) `progs/vedit/vedit.c:1233` `static int vedit_region(int *y0, int *x0, int *y1, int *x1)` -- for (k = 0; k < VEDIT_HIST_N - 1; k++) memcpy(vedit_hist[k], vedit_hist[k + 1], VEDIT_FNAME_MAX)...
-- `vedit_copy_region` (function) `progs/vedit/vedit.c:1254` `static int vedit_copy_region(void)` -- int t = *y0; y0 = *y1; y1 = t; t = *x0; x0 = *x1; x1 = t; } if (*y0 == *y1 && *x0 == *x1) return 0; if (*y0 >=...
-- `vedit_kill_region` (function) `progs/vedit/vedit.c:1284` `static int vedit_kill_region(void)` -- if (a > vedit_used[y]) a = vedit_used[y]; if (b > vedit_used[y]) b = vedit_used[y]; for (k = a; k < b && pos <...
-- `vedit_kill_line` (function) `progs/vedit/vedit.c:1334` `static int vedit_kill_line(void)` -- } for (k = 0; k < tail; k++) first[x0 + k] = last[x1 + k]; vedit_used[y0] = x0 + tail; for (y = y1; y > y0; y--)...
-- `vedit_yank` (function) `progs/vedit/vedit.c:1372` `static int vedit_yank(void)` -- vedit_kill[vedit_kill_head][0] = '\n'; vedit_kill[vedit_kill_head][1] = 0; vedit_kill_len[vedit_kill_head] = 1...
-- `vedit_word_move` (function) `progs/vedit/vedit.c:1405` `static int vedit_word_move(int dir)` -- vedit_row_ptr(vedit_cy)[vedit_cx] = s[k]; vedit_cx++; vedit_dirty = 1; } else { vedit_insert_char((unsigned...
-- `vedit_case_word` (function) `progs/vedit/vedit.c:1440` `static int vedit_case_word(int mode)` -- vedit_cx = vedit_used[vedit_cy]; return 0; } while (vedit_cx > 0 && !vedit_is_wordc((unsigned char)l[vedit_cx - 1]))...
-- `vedit_transpose` (function) `progs/vedit/vedit.c:1479` `static int vedit_transpose(void)` -- if (mode == 1 && c >= 'a' && c <= 'z') l[k] = (char)(c - 32); else if (mode == 2 && c >= 'A' && c <= 'Z') l[k] =...
-- `vedit_goto_fence` (function) `progs/vedit/vedit.c:1502` `static int vedit_goto_fence(void)` -- vedit_set_msg("nothing to transpose"); return -1; } if (vedit_cx <= 0) vedit_cx = 1; if (vedit_cx >=...
-- `vedit_count_words` (function) `progs/vedit/vedit.c:1568` `static void vedit_count_words(void)` -- vedit_cy = y; vedit_cx = x; vedit_msg[0] = 0; return 0; } depth--; } } } vedit_set_msg("no match"); return -1; } /**...
-- `vedit_match_at` (function) `progs/vedit/vedit.c:1611` `static int vedit_match_at(int row, int col, const char *needle, int magic,
-                      ...` -- printf("vedit: %s\n", nb); } /* ---- uemacs F2: magic search, isearch, replace, fill ---- #define VEDIT_FILL_COL 72...
-- `vedit_search_fwd` (function) `progs/vedit/vedit.c:1648` `static int vedit_search_fwd(int row, int col, const char *needle, int magic,
-                    ...` -- if (avail > VEDIT_LINE_MAX) avail = VEDIT_LINE_MAX; for (k = 0; k < avail; k++) tmp[k] = l[col + k]; tmp[avail] = 0...
-- `vedit_search_rev` (function) `progs/vedit/vedit.c:1680` `static int vedit_search_rev(int row, int col, const char *needle, int magic)`
-- `vedit_isearch_step` (function) `progs/vedit/vedit.c:1703` `static void vedit_isearch_step(void)`
-- `vedit_replace_at` (function) `progs/vedit/vedit.c:1730` `static int vedit_replace_at(int row, int col, const char *old_s,
-                            cons...` -- vedit_set_msg("wrapped"); else vedit_msg[0] = 0; } else { if (vedit_search_rev(vedit_isearch_oy, vedit_isearch_ox...
-- `vedit_replace_all` (function) `progs/vedit/vedit.c:1750` `static int vedit_replace_all(const char *old_s, const char *new_s,
-                             i...` -- if (!vedit_match_at(row, col, old_s, magic, &mlen) || mlen <= 0) return -1; l = vedit_row_ptr(row); nlen =...
-- `vedit_fill_paragraph` (function) `progs/vedit/vedit.c:1803` `static int vedit_fill_paragraph(void)` -- r++; c = 0; if (r >= vedit_count) break; } } { char nb[64]; snprintf(nb, sizeof(nb), "replaced %d", count)...
-- `vedit_find` (function) `progs/vedit/vedit.c:1887` `static void vedit_find(const char *needle)`
-- `vedit_save` (function) `progs/vedit/vedit.c:1977` `static int vedit_save(void)`
-- `vedit_load` (function) `progs/vedit/vedit.c:2040` `static int vedit_load(void)`
-- `vedit_open_in_buffer` (function) `progs/vedit/vedit.c:2111` `static int vedit_open_in_buffer(const char *fname, int ro)` -- { struct stat st; if (stat(vedit_fname, &st) == 0) { vedit_sizes[vedit_cur] = (long)st.st_size...
-- `vedit_insert_buf` (function) `progs/vedit/vedit.c:2172` `static char *vedit_insert_buf(long size)` -- Insert scratch arena: one reusable block serves every insert-file and shell-capture load, reset per call and grown...
-- `vedit_insert_file` (function) `progs/vedit/vedit.c:2185` `static int vedit_insert_file(const char *fname)` -- /** Docstring: borrow size bytes of insert scratch, growing it when short. static char *vedit_insert_buf(long size)...
-- `vedit_has_ext` (function) `progs/vedit/vedit.c:2246` `static int vedit_has_ext(const char *fname, const char *ext)` -- vedit_split(); } else { vedit_insert_char((unsigned char)data[k]); } if (vedit_msg[0]) { vedit_set_msg("insert...
-- `vedit_base_of` (function) `progs/vedit/vedit.c:2258` `static int vedit_base_of(const char *fname, char *dst, size_t cap)` -- /** Report whether a file name ends with the given extension. static int vedit_has_ext(const char *fname, const char...
-- `vedit_join` (function) `progs/vedit/vedit.c:2279` `static int vedit_join(const char *dir, const char *base, const char *ext,
-                      c...` -- if (fname[k] == '/') s = k + 1; } for (k = s; k < n; k++) { if (fname[k] == '.') e = k; } if (e <= s) e = n; len = e...
-- `vedit_link_fmt` (function) `progs/vedit/vedit.c:2296` `static int vedit_link_fmt(const char *s)` -- size_t b = strlen(base); size_t e = strlen(ext); size_t k = 0; size_t i; if (d + b + e + 1 > cap) return -1; if (d +...
-- `vedit_print_log` (function) `progs/vedit/vedit.c:2309` `static void vedit_print_log(const char *path)` -- /** Accept only the two linker formats, rejecting anything else. static int vedit_link_fmt(const char *s) { size_t k...
-- `vedit_spawn_visible` (function) `progs/vedit/vedit.c:2326` `static long vedit_spawn_visible(const char *tool, const char *redir, int argc,
-                  ...` -- size_t n; if (!f) { printf("vedit: no output captured (%s missing)\n", path); return; } while ((n = fread(buf, 1...
-- `vedit_sign_elf` (function) `progs/vedit/vedit.c:2355` `static void vedit_sign_elf(const char *out)` -- if (rc < 0) { snprintf(nb, sizeof(nb), "%s failed (%ld)", label, rc); vedit_set_msg(nb); } else if (rc != 0) {...
-- `vedit_cmd_exec` (function) `progs/vedit/vedit.c:2366` `static void vedit_cmd_exec(const char *out, int kind)` -- } /** Sign a freshly linked ELF so the kernel signature gate runs it. static void vedit_sign_elf(const char *out) {...
-- `vedit_run_kind` (function) `progs/vedit/vedit.c:2379` `static int vedit_run_kind(const char *fname)` -- /** Run a freshly linked artifact so its output lands on the console. static void vedit_cmd_exec(const char *out...
-- `vedit_cmd_run` (function) `progs/vedit/vedit.c:2389` `static void vedit_cmd_run(void)` -- vedit_spawn_visible(VEDIT_TOOL_CVM, 0, 1, args, label); } /** Decide the ^R tool for a file: 1=minigcc, 2=lua...
-- `vedit_cmd_link` (function) `progs/vedit/vedit.c:2467` `static void vedit_cmd_link(const char *fmt)` -- vedit_set_msg("usage: save as .c, .s, .lua, .py or .lisp first"); return; } args[0] = tool; args[1] = vedit_fname...
-- `vedit_selftest_build` (function) `progs/vedit/vedit.c:2521` `static int vedit_selftest_build(void)` -- Headless build contract check: no display, no syscalls, exit status only.
-- `vedit_selftest_leak` (function) `progs/vedit/vedit.c:2714` `static int vedit_selftest_leak(void)` -- Headless leak contract: the insert scratch arena and one buffer lifecycle must net zero live blocks.
-- `vedit_pane_save` (function) `progs/vedit/vedit.c:2774` `static void vedit_pane_save(int p)`
-- `vedit_first_open` (function) `progs/vedit/vedit.c:2782` `static int vedit_first_open(void)`
-- `vedit_pane_load` (function) `progs/vedit/vedit.c:2790` `static void vedit_pane_load(int p)`
-- `vedit_count_open` (function) `progs/vedit/vedit.c:2802` `static int vedit_count_open(void)`
-- `vedit_split_set` (function) `progs/vedit/vedit.c:2811` `static void vedit_split_set(int on)`
-- `vedit_next_pane` (function) `progs/vedit/vedit.c:2830` `static void vedit_next_pane(void)`
-- `vedit_cmd_lookup` (function) `progs/vedit/vedit.c:2862` `static int vedit_cmd_lookup(const char *name)`
-- `vedit_parse_key` (function) `progs/vedit/vedit.c:2878` `static int vedit_parse_key(const char *s)` -- Parse a key description into a decoded key code: ^A..^Z ^@ ^[ ^\ ^] ^^ ^_, M-<c>, or Up Down Left Right Home End...
-- `vedit_cmd_bind` (function) `progs/vedit/vedit.c:2930` `static int vedit_cmd_bind(int key, int cmd)`
-- `vedit_cmd_bound` (function) `progs/vedit/vedit.c:2946` `static int vedit_cmd_bound(int key)`
-- `vedit_list_buffers` (function) `progs/vedit/vedit.c:2954` `static void vedit_list_buffers(void)`
-- `vedit_hist_show` (function) `progs/vedit/vedit.c:2973` `static void vedit_hist_show(void)`
-- `vedit_help_text` (function) `progs/vedit/vedit.c:2981` `static void vedit_help_text(void)`
-- `vedit_cmd_exec_id` (function) `progs/vedit/vedit.c:2997` `static void vedit_cmd_exec_id(int id, const char *arg, int *quit,
-                              i...` -- printf("arrows/Home/End/PgUp/PgDn move, ^U arg, ^A/^E bol/eol\n"); printf("M-f/M-b word, M-c/M-l/M-u case word...
-- `strcmp` (function) `progs/vedit/vedit.c:3185` `strcmp(name, "describe-bindings") == 0)`
-- `vedit_run_rc` (function) `progs/vedit/vedit.c:3203` `static void vedit_run_rc(const char *path)` -- Run the startup script: `bind <key> <cmd>` plus bare commands with * an optional trailing argument.
-- `vedit_sel_clear` (function) `progs/vedit/vedit.c:3281` `static void vedit_sel_clear(void)`
-- `vedit_sel_norm` (function) `progs/vedit/vedit.c:3286` `static void vedit_sel_norm(void)`
-- `vedit_sel_copy` (function) `progs/vedit/vedit.c:3299` `static int vedit_sel_copy(void)` -- static void vedit_sel_norm(void) { if (vedit_sy0 > vedit_sy1 || (vedit_sy0 == vedit_sy1 && vedit_sx0 > vedit_sx1)) {...
-- `vedit_clip_paste` (function) `progs/vedit/vedit.c:3342` `static int vedit_clip_paste(void)` -- } if (vedit_clip_set(vedit_clipbuf, pos) != 0) { vedit_set_msg("clipboard refused"); return -1; } { char nb[64]...
-- `vedit_region_to_clip` (function) `progs/vedit/vedit.c:3372` `static int vedit_region_to_clip(void)` -- vedit_split(); else vedit_insert_char((unsigned char)vedit_clipbuf[k]); if (vedit_msg[0]) { vedit_set_msg("paste...
-- `vedit_sh_split` (function) `progs/vedit/vedit.c:3417` `static int vedit_sh_split(const char *line, char *buf, const char **argv)` -- } if (pos <= 0) { vedit_set_msg("nothing selected"); return -1; } if (vedit_clip_set(vedit_clipbuf, pos) != 0) {...
-- `vedit_shell_command` (function) `progs/vedit/vedit.c:3437` `static void vedit_shell_command(const char *line)` -- if (!*line) break; if (argc >= VEDIT_SH_ARGS) return -1; argv[argc++] = buf + k; while (*line && *line != ' ' &&...
-- `vedit_write_region` (function) `progs/vedit/vedit.c:3466` `static int vedit_write_region(const char *path, int *y0o, int *x0o, int *y1o,
-                   ...` -- idx = vedit_open_in_buffer("*shell*", 0); if (idx < 0) return; vedit_count = 0; vedit_cx = 0; vedit_cy = 0...
-- `vedit_filter_buffer` (function) `progs/vedit/vedit.c:3510` `static void vedit_filter_buffer(const char *prog)` -- if (y < y1) putc('\n', f); } if (fclose(f) != 0) { vedit_set_msg("cannot write temp file"); return -1; } if (y0o)...
-- `vedit_grep` (function) `progs/vedit/vedit.c:3570` `static void vedit_grep(const char *pat)` -- vedit_cx = x1; vedit_mark_y = y0; vedit_mark_x = x0; vedit_mark_on = 1; if (vedit_kill_region() != 0) return; if...
-- `vedit_next_error` (function) `progs/vedit/vedit.c:3633` `static void vedit_next_error(void)` -- } vedit_switch_buffer(idx); vedit_grep_src = src; vedit_cx = 0; vedit_cy = 0; vedit_top = 0; { char nb[64]...
-- `vedit_read_key_poll` (function) `progs/vedit/vedit.c:3681` `static int vedit_read_key_poll(void)`
-- `vedit_ansi_for` (function) `progs/vedit/vedit.c:3735` `static void vedit_ansi_for(int col)` -- vedit_esc_state = 3; vedit_esc_t0 = now; return -1; } return VEDIT_KEY_ESC; } vedit_esc_state = 0; if (c != '~')...
-- `vedit_console_dump` (function) `progs/vedit/vedit.c:3743` `static void vedit_console_dump(void)`
-- `vedit_prompt_open` (function) `progs/vedit/vedit.c:3773` `static void vedit_prompt_open(const char *label, int mode)` -- vedit_ansi_for(vedit_cell[c]); cur = vedit_cell[c]; } putchar(l[c]); } if (cur != VEDIT_COL_DEFAULT)...
-- `vedit_prompt_find` (function) `progs/vedit/vedit.c:3784` `static void vedit_prompt_find(void)`
-- `vedit_prompt_isearch` (function) `progs/vedit/vedit.c:3788` `static void vedit_prompt_isearch(int dir)`
-- `vedit_qrep_next` (function) `progs/vedit/vedit.c:3798` `static void vedit_qrep_next(int r, int c)` -- static void vedit_prompt_find(void) { vedit_prompt_open("find: ", VEDIT_PROMPT_FIND); } static void...
-- `vedit_qrep_answer` (function) `progs/vedit/vedit.c:3810` `static void vedit_qrep_answer(int key)`
-- `vedit_prompt_saveas` (function) `progs/vedit/vedit.c:3849` `static void vedit_prompt_saveas(void)`
-- `vedit_draw_row` (function) `progs/vedit/vedit.c:3859` `static void vedit_draw_row(struct nk_command_buffer *canvas,
-                           struct nk...`
-- `vedit_draw_ui` (function) `progs/vedit/vedit.c:3957` `static void vedit_draw_ui(struct nk_context *ctx, struct nk_user_font *font,
-                    ...` -- if (a < 0) a = 0; if (b > len) b = len; for (c = a; c < b; c++) { int vc = c - vedit_hoff; if (vc < 0 || vc >=...
-- `vedit_prompt_key` (function) `progs/vedit/vedit.c:4237` `static void vedit_prompt_key(int key)` -- vedit_cw), (float)(vedit_status_y + 2), (float)vedit_cw, (float)vedit_ch), 0, vedit_c_cursor()); }...
-- `vedit_key` (function) `progs/vedit/vedit.c:4411` `static void vedit_key(int key, int *quit, int *save_and_quit)` -- vedit_isearch_step(); } return; } if (key >= 32 && key < 127 && vedit_prompt_pos < VEDIT_LINE_MAX - 1) {...
-- `vedit_sync_title` (function) `progs/vedit/vedit.c:4651` `static void vedit_sync_title(void)`
-- `vedit_gui_run` (function) `progs/vedit/vedit.c:4661` `static void vedit_gui_run(void)`
-- `vedit_selftest` (function) `progs/vedit/vedit.c:4752` `static int vedit_selftest(void)`
-- `main` (function) `progs/vedit/vedit.c:4828` `int main(int argc, char **argv)`
+## progs/src/ldhello.c
+- `main` (function) `progs/src/ldhello.c:1` `int main(void)`
 
-## progs/wl/wl_client.h
-Depends on: `progs/wl/wl_mbox.h`
-Imported by: `progs/nuklear/nuklear_minios.c`, `progs/wl/wlcomp.c`
-- `wl_client_emit_file` (function) `progs/wl/wl_client.h:21` `static inline int wl_client_emit_file(const char *box, unsigned int seq,
-        const unsigned c...` -- N tiled windows with real multitasking under the existing preemptive scheduler.
-- `wl_client_raw_file` (function) `progs/wl/wl_client.h:48` `static inline int wl_client_raw_file(const char *box,
-        const unsigned char *px, int w, int h)` -- Write the pixel blob the next attach sizes.
-- `wl_client_attach` (function) `progs/wl/wl_client.h:75` `static inline int wl_client_attach(const char *box, unsigned int seq0,
-        const unsigned cha...` -- Attach one surface: pixels first, then display, bind, create, pool, attach and commit, each sequenced from seq0.
+## progs/src/login.c
+Depends on: `progs/minios_abi.h`
+- `lg_syscall6` (function) `progs/src/login.c:30` `static long lg_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+- `lg_ror` (function) `progs/src/login.c:80` `static unsigned lg_ror(unsigned x, unsigned n)`
+- `lg_sha_block` (function) `progs/src/login.c:82` `static void lg_sha_block(struct lg_sha *c, const unsigned char *p)`
+- `lg_sha_init` (function) `progs/src/login.c:106` `static void lg_sha_init(struct lg_sha *c)`
+- `lg_sha_update` (function) `progs/src/login.c:113` `static void lg_sha_update(struct lg_sha *c, const void *data, unsigned long len)`
+- `lg_sha_final` (function) `progs/src/login.c:125` `static void lg_sha_final(struct lg_sha *c, unsigned char out[32])`
+- `lg_hmac` (function) `progs/src/login.c:143` `static void lg_hmac(const unsigned char *key, unsigned klen,
+                    const unsigned c...`
+- `lg_pbkdf2` (function) `progs/src/login.c:167` `static void lg_pbkdf2(const char *pass, unsigned plen,
+                      const unsigned char ...`
+- `lg_strlen` (function) `progs/src/login.c:183` `static unsigned long lg_strlen(const char *s)`
+- `lg_write` (function) `progs/src/login.c:189` `static void lg_write(const char *s)`
+- `lg_streq` (function) `progs/src/login.c:193` `static int lg_streq(const char *a, const char *b)`
+- `lg_hexval` (function) `progs/src/login.c:198` `static int lg_hexval(int c)`
+- `lg_hex2` (function) `progs/src/login.c:204` `static int lg_hex2(const char *s, unsigned char *out, unsigned cap, unsigned *len)`
+- `lg_read_file` (function) `progs/src/login.c:216` `static int lg_read_file(const char *path, char *buf, unsigned cap)`
+- `lg_lflag` (function) `progs/src/login.c:243` `static unsigned lg_lflag(const unsigned char *tio)`
+- `lg_set_lflag` (function) `progs/src/login.c:248` `static void lg_set_lflag(unsigned char *tio, unsigned v)`
+- `lg_get_tio` (function) `progs/src/login.c:255` `static int lg_get_tio(unsigned char *tio)`
+- `lg_set_tio` (function) `progs/src/login.c:259` `static void lg_set_tio(unsigned char *tio)`
+- `lg_read_line` (function) `progs/src/login.c:263` `static int lg_read_line(char *buf, unsigned cap, int secret)`
+- `lg_field` (function) `progs/src/login.c:292` `static const char *lg_field(const char *line, int idx, char *out, unsigned cap)` -- lg_syscall6(LG_SYS_nanosleep, 0, 0, 0, 0, 0, 0); } if (c == '\n') break; buf[n++] = c; } buf[n] = 0; if (restore) {...
+- `lg_parse_uint` (function) `progs/src/login.c:308` `static int lg_parse_uint(const char *s, unsigned *out)`
+- `lg_find_user` (function) `progs/src/login.c:320` `static int lg_find_user(const char *user, unsigned *uid, unsigned *gid,
+                        c...`
+- `lg_shadow_hash` (function) `progs/src/login.c:340` `static int lg_shadow_hash(const char *user, char *hash, unsigned cap)`
+- `lg_member` (function) `progs/src/login.c:357` `static int lg_member(const char *list, const char *user)`
+- `lg_collect_groups` (function) `progs/src/login.c:372` `static int lg_collect_groups(const char *user, unsigned primary,
+                             uns...`
+- `lg_verify` (function) `progs/src/login.c:395` `static int lg_verify(const char *user, const char *pass)`
+- `lg_entry` (function) `progs/src/login.c:437` `void lg_entry(long argc, char **argv)`
 
-## progs/wl/wl_mbox.h
-Depends on: `progs/wl/wl_mini.h`
-Imported by: `progs/nuklear/nuklear_minios.c`, `progs/wl/wl_client.h`, `progs/wl/wlcomp.c`, `tests/test_wl.c`
-- `wl_mbox_init` (function) `progs/wl/wl_mbox.h:36` `static inline void wl_mbox_init(wl_mbox_box_t *boxes)`
-- `wl_mbox_box_ok` (function) `progs/wl/wl_mbox.h:51` `static inline int wl_mbox_box_ok(const char *box)` -- Box names are lowercase alphanumerics so they can never escape the * directory through dot or slash tricks.
-- `wl_mbox_hex` (function) `progs/wl/wl_mbox.h:74` `static inline int wl_mbox_hex(unsigned int v, char *dst)` -- if (ch >= '0' && ch <= '9') ok = 1; if (!ok) return WL_ERR_STR; n++; if (n >= WL_MBOX_BOX_MAX) return WL_ERR_STR; }...
-- `wl_mbox_unhex` (function) `progs/wl/wl_mbox.h:87` `static inline int wl_mbox_unhex(char ch, unsigned int *v)`
-- `wl_mbox_name` (function) `progs/wl/wl_mbox.h:103` `static inline int wl_mbox_name(char *dst, int cap, const char *box,
-        unsigned int seq)` -- Build WL_MBOX_DIR/box-seq.msg.
-- `wl_mbox_parse` (function) `progs/wl/wl_mbox.h:147` `static inline int wl_mbox_parse(const char *path, char *box, int boxcap,
-        unsigned int *seq)` -- Parse a mailbox path back into box plus sequence.
-- `wl_mbox_raw_name` (function) `progs/wl/wl_mbox.h:194` `static inline int wl_mbox_raw_name(char *dst, int cap, const char *box)` -- path += WL_MBOX_SEQ_HEX; i = 0; while (suf[i] != '\0') { if (path[i] != suf[i]) return WL_ERR_STR; i++; } if...
-- `wl_mbox_ev_name` (function) `progs/wl/wl_mbox.h:225` `static inline int wl_mbox_ev_name(char *dst, int cap, const char *box)` -- return WL_ERR_BOUND; dst[di++] = box[i++]; } i = 0; while (suf[i] != '\0') { if (di >= cap - 1) return WL_ERR_BOUND...
-- `wl_client_box` (function) `progs/wl/wl_mbox.h:257` `static inline int wl_client_box(const char *prog, long pid, char *dst,
-        int cap)` -- Client box name: lowercase alnum program plus decimal pid, so two * instances of one app never share a mailbox.
-- `wl_mbox_frame_encode` (function) `progs/wl/wl_mbox.h:310` `static inline int wl_mbox_frame_encode(unsigned char *dst, int cap,
-        unsigned int seq, con...` -- Frame one wire message: magic plus sequence plus the raw message.
-- `wl_mbox_frame_decode` (function) `progs/wl/wl_mbox.h:332` `static inline int wl_mbox_frame_decode(const unsigned char *src, int len,
-        unsigned int *s...`
-- `wl_mbox_assign` (function) `progs/wl/wl_mbox.h:358` `static inline int wl_mbox_assign(wl_mbox_box_t *boxes, const char *box)` -- Claim the slot a box owns, stable across polls, fail-closed when * the server is full or the name is wild.
-- `wl_mbox_fresh` (function) `progs/wl/wl_mbox.h:394` `static inline int wl_mbox_fresh(const wl_mbox_box_t *boxes, int slot,
-        unsigned int seq)` -- Freshness of an arriving sequence: a repeat of the last accepted one is a duplicate the server already consumed...
-- `wl_mbox_route` (function) `progs/wl/wl_mbox.h:409` `static inline int wl_mbox_route(wl_comp_t *c, wl_mbox_box_t *boxes,
-        const char *box, unsi...` -- Route one mailbox message to the compositor state.
+## progs/src/lxabi.c
+Depends on: `arch/common/libc/errno.h`, `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `arch/common/libc/time.h`, `headers/sched.h`, `kernel/signal.c`
+- `report` (function) `progs/src/lxabi.c:69` `static void report(const char *name, int ok, const char *detail)`
+- `now_ms` (function) `progs/src/lxabi.c:79` `static long now_ms(void)`
+- `busy_wait_ms` (function) `progs/src/lxabi.c:85` `static void busy_wait_ms(long ms)`
+- `fork_probe` (function) `progs/src/lxabi.c:99` `static void fork_probe(uint64_t *out)` -- Raw clone(SIGCHLD) with known values in every callee-saved register and in * the argument registers; both sides...
+- `regs_match` (function) `progs/src/lxabi.c:136` `static int regs_match(const uint64_t *r)`
+- `check_fork_registers` (function) `progs/src/lxabi.c:142` `static void check_fork_registers(void)`
+- `check_fork_cow_kernel_write` (function) `progs/src/lxabi.c:164` `static void check_fork_cow_kernel_write(void)`
+- `worker` (function) `progs/src/lxabi.c:205` `static void *worker(void *arg)`
+- `check_threads` (function) `progs/src/lxabi.c:219` `static void check_threads(void)`
+- `detached_worker` (function) `progs/src/lxabi.c:249` `static void *detached_worker(void *arg)`
+- `check_detached_reaped` (function) `progs/src/lxabi.c:255` `static void check_detached_reaped(void)`
+- `signaller` (function) `progs/src/lxabi.c:279` `static void *signaller(void *arg)`
+- `check_condvar` (function) `progs/src/lxabi.c:289` `static void check_condvar(void)`
+- `check_pipe2_flags` (function) `progs/src/lxabi.c:311` `static void check_pipe2_flags(void)`
+- `check_pipe_blocking` (function) `progs/src/lxabi.c:338` `static void check_pipe_blocking(void)`
+- `check_pipe_epipe` (function) `progs/src/lxabi.c:360` `static void check_pipe_epipe(void)`
+- `check_writev_pipe` (function) `progs/src/lxabi.c:386` `static void check_writev_pipe(void)`
+- `check_poll` (function) `progs/src/lxabi.c:398` `static void check_poll(void)`
+- `check_eventfd` (function) `progs/src/lxabi.c:422` `static void check_eventfd(void)`
+- `check_close_range` (function) `progs/src/lxabi.c:447` `static void check_close_range(void)`
+- `check_time` (function) `progs/src/lxabi.c:459` `static void check_time(void)`
+- `check_mkdir` (function) `progs/src/lxabi.c:468` `static void check_mkdir(void)`
+- `check_limits` (function) `progs/src/lxabi.c:482` `static void check_limits(void)` -- The answers glibc sizes memory from: a finite stack limit (thread stacks default to it) and a CPU count that matches...
+- `mono_us` (function) `progs/src/lxabi.c:495` `static long mono_us(void)`
+- `check_sleep` (function) `progs/src/lxabi.c:504` `static void check_sleep(void)` -- Sleeps really wait: nanosleep for a relative interval, clock_nanosleep until an absolute monotonic deadline, and a...
+- `lxabi_sleeper` (function) `progs/src/lxabi.c:531` `static void *lxabi_sleeper(void *arg)` -- rc = clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, &abs_t, NULL); waited = mono_us() - t0...
+- `child_status` (function) `progs/src/lxabi.c:539` `static int child_status(void (*body)(void))` -- Fork a child that runs body, wait for it with a bounded spin and return * its wait status, or -1 when it never ended...
+- `abort_from_worker_body` (function) `progs/src/lxabi.c:559` `static void abort_from_worker_body(void)`
+- `lxabi_exit_group_worker` (function) `progs/src/lxabi.c:565` `static void *lxabi_exit_group_worker(void *arg)`
+- `exit_group_from_worker_body` (function) `progs/src/lxabi.c:571` `static void exit_group_from_worker_body(void)`
+- `wild_jump_body` (function) `progs/src/lxabi.c:577` `static void wild_jump_body(void)`
+- `process` (function) `progs/src/lxabi.c:585` `* process (never a kernel panic), and kill(pid, 0) or a harmless signal
+ * leaves the target aliv...`
+- `check_uid_gid` (function) `progs/src/lxabi.c:646` `static void check_uid_gid(void)` -- Every process runs as root (uid/gid 0); glibc and CPython's startup * read these, and -ENOSYS made them answer...
+- `check_rename_dir` (function) `progs/src/lxabi.c:653` `static void check_rename_dir(void)` -- Directory rename within one parent: Linux allows it, and pip's * uninstall stashes a whole dist-info/pycache...
+- `copy_dentry_name` (function) `progs/src/lxabi.c:719` `static void copy_dentry_name(char *dst, size_t cap, const char *src)` -- getdents64 (217): a directory fd enumerates MiniFS entries with the right d_type and resumes across calls; a regular...
+- `check_getdents64` (function) `progs/src/lxabi.c:726` `static void check_getdents64(void)`
+- `foreign_waiter` (function) `progs/src/lxabi.c:799` `static void *foreign_waiter(void *arg)` -- } else { errno = 0; long n = syscall(SYS_getdents64, fd, buf, (long)sizeof(buf)); report("getdents64-enotdir", n ==...
+- `forking_thread` (function) `progs/src/lxabi.c:810` `static void *forking_thread(void *arg)` -- static pid_t thread_wait_pid; /* waitpid from a thread that is not the one that forked. static void...
+- `check_thread_children` (function) `progs/src/lxabi.c:833` `static void check_thread_children(void)` -- if (pid == 0) { char *more = malloc(LXABI_THREAD_HEAP); int good = more && mark[LXABI_THREAD_HEAP - 1] ==...
+- `read_proc` (function) `progs/src/lxabi.c:852` `static long read_proc(const char *path, char *buf, size_t cap)` -- for (;;) pause(); } if (thread_child > 0 && pthread_create(&t, NULL, foreign_waiter, NULL) == 0) pthread_join(t...
+- `check_procfs` (function) `progs/src/lxabi.c:863` `static void check_procfs(const char *argv0)` -- } /* Read a whole /proc file; -1 when it cannot be opened. static long read_proc(const char *path, char *buf, size_t...
+- `check_many_fds` (function) `progs/src/lxabi.c:889` `static void check_many_fds(void)` -- report("proc-self-status", n > 0 && strstr(buf, "\nPid:\t") != NULL, "no Pid line"); int found =...
+- `main` (function) `progs/src/lxabi.c:904` `int main(int argc, char **argv)`
 
-## progs/wl/wl_mini.h
-Imported by: `progs/src/freedom_wl.c`, `progs/wl/wl_mbox.h`, `progs/wl/wlcomp.c`, `tests/test_wl.c`
-- `wl_hdr_encode` (function) `progs/wl/wl_mini.h:71` `static inline int wl_hdr_encode(unsigned char *dst, int cap,
-        unsigned int id, unsigned in...`
-- `wl_hdr_decode` (function) `progs/wl/wl_mini.h:99` `static inline int wl_hdr_decode(const unsigned char *src, int len,
-        wl_hdr_t *out)`
-- `wl_u32_encode` (function) `progs/wl/wl_mini.h:128` `static inline int wl_u32_encode(unsigned char *dst, int cap, int off,
-        unsigned int v)`
-- `wl_u32_decode` (function) `progs/wl/wl_mini.h:139` `static inline int wl_u32_decode(const unsigned char *src, int len, int off,
-        unsigned int *v)`
-- `wl_strlen_bounded` (function) `progs/wl/wl_mini.h:150` `static inline int wl_strlen_bounded(const char *s)`
-- `wl_str_encode` (function) `progs/wl/wl_mini.h:163` `static inline int wl_str_encode(unsigned char *dst, int cap, int off,
-        const char *s)` -- static inline int wl_strlen_bounded(const char *s) { int n = 0; if (!s) return WL_ERR_STR; while (s[n] != '\0') {...
-- `wl_str_decode` (function) `progs/wl/wl_mini.h:188` `static inline int wl_str_decode(const unsigned char *src, int len, int off,
-        char *dst, in...`
-- `wl_surface_id_valid` (function) `progs/wl/wl_mini.h:214` `static inline int wl_surface_id_valid(unsigned int id)`
-- `wl_pool_id_valid` (function) `progs/wl/wl_mini.h:219` `static inline int wl_pool_id_valid(unsigned int id)`
-- `wl_pool_fit` (function) `progs/wl/wl_mini.h:223` `static inline int wl_pool_fit(int w, int h)`
-- `wl_comp_init` (function) `progs/wl/wl_mini.h:271` `static inline void wl_comp_init(wl_comp_t *c)`
-- `wl_comp_refresh_active` (function) `progs/wl/wl_mini.h:289` `static inline void wl_comp_refresh_active(wl_comp_t *c)` -- Refresh the active flag from z-order: only the top-most mapped, non-minimized surface reads active.
-- `wl_comp_add` (function) `progs/wl/wl_mini.h:309` `static inline int wl_comp_add(wl_comp_t *c, unsigned int id, int w, int h)`
-- `wl_comp_remove` (function) `progs/wl/wl_mini.h:345` `static inline int wl_comp_remove(wl_comp_t *c, unsigned int id)`
-- `wl_comp_focus` (function) `progs/wl/wl_mini.h:372` `static inline int wl_comp_focus(wl_comp_t *c, unsigned int id)`
-- `wl_comp_hit` (function) `progs/wl/wl_mini.h:397` `static inline int wl_comp_hit(const wl_comp_t *c, int x, int y)`
-- `wl_surface_hit_zone` (function) `progs/wl/wl_mini.h:415` `static inline int wl_surface_hit_zone(const wl_surface_t *s, int x, int y)` -- Classify a point inside one surface: close button first, then title drag strip, then the resize rim, else body.
-- `wl_comp_top_visible` (function) `progs/wl/wl_mini.h:441` `static inline int wl_comp_top_visible(const wl_comp_t *c)` -- Slot of the top-most mapped, non-minimized surface, or -1.
-- `wl_comp_set_minimized` (function) `progs/wl/wl_mini.h:460` `static inline int wl_comp_set_minimized(wl_comp_t *c, unsigned int id,
-        int minimized)` -- Minimize/restore one surface.
-- `wl_comp_set_color` (function) `progs/wl/wl_mini.h:487` `static inline int wl_comp_set_color(wl_comp_t *c, unsigned int id, int color)`
-- `wlcomp_render` (function) `progs/wl/wl_mini.h:512` `static inline int wlcomp_render(const wl_comp_t *c, unsigned char *fb,
-        int fb_w, int fb_h)`
-- `wl_comp_set_rect` (function) `progs/wl/wl_mini.h:550` `static inline int wl_comp_set_rect(wl_comp_t *c, unsigned int id,
-        int x, int y, int w, in...` -- Move and resize a mapped surface.
-- `wl_comp_layout_tile` (function) `progs/wl/wl_mini.h:577` `static inline int wl_comp_layout_tile(wl_comp_t *c, int fb_w, int fb_h)` -- Tile every mapped surface over the frame in z-order.
-- `wlcomp_blit` (function) `progs/wl/wl_mini.h:637` `static inline int wlcomp_blit(const wl_comp_t *c, unsigned char *fb,
-        int fb_w, int fb_h, ...` -- Composite the surface stack with real client pixels. px, pw and ph are slot-indexed tables over items[]; a null slot...
-- `body` (function) `progs/wl/wl_mini.h:698` `* resampled into the body (inside the 1 px border, below the title),
- * the exact rect wl_ev_map ...`
-- `wl_scale_nearest` (function) `progs/wl/wl_mini.h:793` `static inline int wl_scale_nearest(unsigned char *dst, int dw, int dh,
-        const unsigned cha...` -- Nearest-neighbour scale of an indexed frame, the compositor side of a client buffer meeting a layout cell of another...
-- `rounded` (function) `progs/wl/wl_mini.h:823` `* result is rounded (v + 128) >> 8 per stage. Same fail-closed bounds
- * as the nearest path: nul...`
-- `wl_attach_encode` (function) `progs/wl/wl_mini.h:872` `static inline int wl_attach_encode(unsigned char *dst, int cap,
-        unsigned int pool, int w,...` -- Attach payload: u32 pool id, u32 width, u32 height.
-- `wl_attach_decode` (function) `progs/wl/wl_mini.h:891` `static inline int wl_attach_decode(const unsigned char *src, int len,
-        unsigned int *pool,...`
-- `wl_commit_encode` (function) `progs/wl/wl_mini.h:919` `static inline int wl_commit_encode(unsigned char *dst, int cap,
-        unsigned int id)` -- Commit payload: u32 surface id naming the surface whose attached * buffer becomes visible.
-- `wl_commit_decode` (function) `progs/wl/wl_mini.h:932` `static inline int wl_commit_decode(const unsigned char *src, int len,
-        unsigned int *id)`
-- `wl_clip_encode` (function) `progs/wl/wl_mini.h:956` `static inline int wl_clip_encode(unsigned char *dst, int cap,
-        const unsigned char *text, ...`
-- `wl_clip_decode` (function) `progs/wl/wl_mini.h:979` `static inline int wl_clip_decode(const unsigned char *src, int len,
-        unsigned char *dst, i...`
-- `coords` (function) `progs/wl/wl_mini.h:1008` `* coords (mapped by wl_ev_map, -1 when outside), wheel is a * monotonic total the client diffs, scancodes are raw...`
-- `wl_ev_encode` (function) `progs/wl/wl_mini.h:1027` `static inline int wl_ev_encode(unsigned char *dst, int cap,
-        const wl_ev_t *ev)`
-- `wl_ev_decode` (function) `progs/wl/wl_mini.h:1057` `static inline int wl_ev_decode(const unsigned char *src, int len,
-        wl_ev_t *ev)`
-- `wl_ev_map` (function) `progs/wl/wl_mini.h:1100` `static inline int wl_ev_map(int fx, int fy, int sx, int sy, int sw,
-        int sh, int rw, int r...` -- Map a frame point into a client's raw buffer coords.
-- `wl_client_init` (function) `progs/wl/wl_mini.h:1141` `static inline void wl_client_init(wl_client_t *cl)`
-- `wl_client_surface` (function) `progs/wl/wl_mini.h:1149` `static inline int wl_client_surface(wl_client_t *cl, unsigned int *id)`
-- `wl_client_pool` (function) `progs/wl/wl_mini.h:1158` `static inline int wl_client_pool(wl_client_t *cl, unsigned int *id)`
-- `wl_stream_init` (function) `progs/wl/wl_mini.h:1178` `static inline void wl_stream_init(wl_stream_t *s)`
-- `wl_stream_feed` (function) `progs/wl/wl_mini.h:1184` `static inline int wl_stream_feed(wl_stream_t *s, const unsigned char *src,
-        int n)`
-- `wl_stream_next` (function) `progs/wl/wl_mini.h:1199` `static inline int wl_stream_next(wl_stream_t *s, int *size)`
-- `wl_stream_consume` (function) `progs/wl/wl_mini.h:1215` `static inline int wl_stream_consume(wl_stream_t *s, int n)`
-- `wl_iface_find` (function) `progs/wl/wl_mini.h:1236` `static inline int wl_iface_find(const char *name)`
-- `wl_comp_attach_buf` (function) `progs/wl/wl_mini.h:1267` `static inline int wl_comp_attach_buf(wl_comp_t *c, unsigned int id,
-        unsigned int pool, in...` -- Bind an attached buffer to a surface, keeping its position.
-- `wl_dispatch` (function) `progs/wl/wl_mini.h:1294` `static inline int wl_dispatch(wl_comp_t *c, wl_client_t *cl,
-        unsigned int id, unsigned in...` -- Route one framed request to the compositor state, the protocol.c plus server.c shape collapsed into one pure function.
+## progs/src/lxhello.c
+- `lx_syscall3` (function) `progs/src/lxhello.c:11` `static long lx_syscall3(long n, long a1, long a2, long a3)`
+- `lx_strlen` (function) `progs/src/lxhello.c:23` `static unsigned long lx_strlen(const char *s)`
+- `lx_write` (function) `progs/src/lxhello.c:29` `static void lx_write(const char *s)`
+- `lx_write_int` (function) `progs/src/lxhello.c:33` `static void lx_write_int(long v)`
+- `lmain` (function) `progs/src/lxhello.c:46` `int lmain(long argc, char **argv)` -- static void lx_write_int(long v) { char buf[24]; int i = (int)sizeof(buf); int neg = 0; buf[--i] = 0; if (v < 0) {...
 
-## progs/wl/wl_pixbuf.h
-Depends on: `arch/arm64/libc/stdlib.h`, `arch/arm64/libc/string.h`
-Imported by: `progs/wl/wlcomp.c`, `tests/test_wl.c`
-- `wpix_init` (function) `progs/wl/wl_pixbuf.h:63` `static int wpix_init(struct wpix_store *s)` -- unsigned char *p; int w; int h; }; /** Docstring: slot caches plus one reusable raw/decode scratch pair. struct...
-- `wpix_free` (function) `progs/wl/wl_pixbuf.h:78` `static void wpix_free(struct wpix_store *s)` -- size_t k = 0; if (s == NULL) return -1; for (k = 0; k < (size_t)WPIX_MAX_SLOTS; k++) { s->slots[k].p = NULL...
-- `wpix_used` (function) `progs/wl/wl_pixbuf.h:95` `static size_t wpix_used(const struct wpix_store *s)` -- for (k = 0; k < (size_t)WPIX_MAX_SLOTS; k++) { free(s->slots[k].p); s->slots[k].p = NULL; s->slots[k].w = 0...
-- `wpix_ptr` (function) `progs/wl/wl_pixbuf.h:107` `static unsigned char *wpix_ptr(struct wpix_store *s, int idx)` -- /** Docstring: live pixel bytes held across all slots. static size_t wpix_used(const struct wpix_store *s) { size_t...
-- `wpix_raw` (function) `progs/wl/wl_pixbuf.h:115` `static unsigned char *wpix_raw(struct wpix_store *s)` -- n += (size_t)s->slots[k].w * (size_t)s->slots[k].h; } return n; } /** Docstring: readable pixels for slot idx, null...
-- `wpix_dst` (function) `progs/wl/wl_pixbuf.h:121` `static unsigned char *wpix_dst(struct wpix_store *s)` -- static unsigned char *wpix_ptr(struct wpix_store *s, int idx) { if (s == NULL || idx < 0 || idx >= WPIX_MAX_SLOTS)...
-- `wpix_drop` (function) `progs/wl/wl_pixbuf.h:127` `static void wpix_drop(struct wpix_store *s, int idx)` -- /** Docstring: raw scratch for mailbox file reads, null below capacity. static unsigned char *wpix_raw(struct...
-- `wpix_tmp` (function) `progs/wl/wl_pixbuf.h:136` `static int wpix_tmp(struct wpix_store *s, size_t need)` -- if (s == NULL) return NULL; return s->tmp_dst; } /** Docstring: drop slot pixels and release its memory to the...
-- `wpix_ensure` (function) `progs/wl/wl_pixbuf.h:153` `static int wpix_ensure(struct wpix_store *s, int idx, int w, int h)` -- if (s == NULL) return -1; if (need == 0 || need > (size_t)WPIX_SLOT_MAX) return -1; if (s->tmp_cap >= need) return...
-- `wpix_commit` (function) `progs/wl/wl_pixbuf.h:175` `static int wpix_commit(struct wpix_store *s, int idx, const unsigned char *src, int w, int h)` -- if (s->slots[idx].p != NULL && s->slots[idx].w == w && s->slots[idx].h == h) return 0; if (s->slots[idx].p != NULL...
+## progs/src/lxnet.c
+Depends on: `arch/common/libc/errno.h`, `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`
+- `report` (function) `progs/src/lxnet.c:49` `static void report(const char *name, int ok, const char *detail)`
+- `wait_for` (function) `progs/src/lxnet.c:55` `static int wait_for(int fd, short events)`
+- `read_all` (function) `progs/src/lxnet.c:62` `static int read_all(int fd, char *buf, size_t len)` -- static void report(const char *name, int ok, const char *detail) { if (ok) printf("lxnet: %s ok\n", name); else {...
+- `check_udp` (function) `progs/src/lxnet.c:73` `static void check_udp(const struct sockaddr_in *peer)`
+- `check_refused` (function) `progs/src/lxnet.c:150` `static void check_refused(const struct sockaddr_in *peer)` -- A non-blocking connect to a port nobody listens on fails through poll * (POLLERR) with SO_ERROR = ECONNREFUSED...
+- `check_tcp` (function) `progs/src/lxnet.c:174` `static void check_tcp(const struct sockaddr_in *peer)`
+- `check_misc` (function) `progs/src/lxnet.c:217` `static void check_misc(void)`
+- `dial` (function) `progs/src/lxnet.c:236` `static int dial(const char *host, const char *port)` -- if (fd >= 0) close(fd); struct addrinfo hints, *res = NULL; memset(&hints, 0, sizeof hints); hints.ai_family =...
+- `main` (function) `progs/src/lxnet.c:280` `int main(int argc, char **argv)`
+
+## progs/src/lxpair.c
+Depends on: `arch/common/libc/errno.h`, `arch/common/libc/stdio.h`, `arch/common/libc/string.h`
+- `main` (function) `progs/src/lxpair.c:35` `int main(void)`
+
+## progs/src/lxproc.c
+Depends on: `arch/common/libc/errno.h`, `arch/common/libc/stdio.h`, `progs/minios_abi.h`
+- `report_exe` (function) `progs/src/lxproc.c:50` `static int report_exe(void)` -- uint32_t namesz; uint32_t descsz; uint32_t type; char     name[sizeof MINIOS_NOTE_NAME]; uint32_t desc; }...
+- `report_fork` (function) `progs/src/lxproc.c:64` `static int report_fork(void)` -- Fork a child that exits with LXPROC_CHILD_CODE and reap it; 0 when the * outcome is one of the two the contract allows.
+- `main` (function) `progs/src/lxproc.c:91` `int main(void)`
+
+## progs/src/lxpty.c
+Depends on: `arch/common/libc/errno.h`, `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`
+- `main` (function) `progs/src/lxpty.c:32` `int main(void)`
+
+## progs/src/lxsecc.c
+Depends on: `arch/common/libc/errno.h`, `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`
+- `report` (function) `progs/src/lxsecc.c:44` `static void report(const char *name, int ok, const char *detail)`
+- `exit_code_of` (function) `progs/src/lxsecc.c:53` `static int exit_code_of(int st)` -- Exit code of a reaped child under both encodings: Linux's status word (code << 8, signal in the low bits) and...
+- `run_child` (function) `progs/src/lxsecc.c:58` `static int run_child(void (*body)(void))`
+- `install_filter` (function) `progs/src/lxsecc.c:72` `static int install_filter(unsigned getpid_action)` -- Filter: arch guard, getpid -> ERRNO(err_getpid), write/exit/exit_group/ * rt_sigreturn/mprotect(no PROT_EXEC)/fork...
+- `child_errno_action` (function) `progs/src/lxsecc.c:100` `static void child_errno_action(void)`
+- `child_kill_action` (function) `progs/src/lxsecc.c:107` `static void child_kill_action(void)`
+- `child_wx` (function) `progs/src/lxsecc.c:116` `static void child_wx(void)` -- The page is the child's own anonymous mapping, made before the filter (which forbids mmap): a copy-on-write page...
+- `grandchild_inherits` (function) `progs/src/lxsecc.c:127` `static void grandchild_inherits(void)`
+- `child_inherit` (function) `progs/src/lxsecc.c:133` `static void child_inherit(void)`
+- `child_stacked` (function) `progs/src/lxsecc.c:142` `static void child_stacked(void)`
+- `child_strict` (function) `progs/src/lxsecc.c:150` `static void child_strict(void)`
+- `child_no_nnp` (function) `progs/src/lxsecc.c:157` `static void child_no_nnp(void)`
+- `child_bad_program` (function) `progs/src/lxsecc.c:165` `static void child_bad_program(void)`
+- `check_prctl_flags` (function) `progs/src/lxsecc.c:177` `static void check_prctl_flags(void)`
+- `check_proc_self_exe` (function) `progs/src/lxsecc.c:197` `static void check_proc_self_exe(const char *argv0)`
+- `main` (function) `progs/src/lxsecc.c:215` `int main(int argc, char **argv)`
+
+## progs/src/lxsel.c
+Depends on: `arch/common/libc/errno.h`, `arch/common/libc/stdio.h`, `arch/common/libc/time.h`, `kernel/select.c`
+- `report` (function) `progs/src/lxsel.c:36` `static void report(const char *name, int ok)`
+- `raw_select` (function) `progs/src/lxsel.c:45` `static long raw_select(long nfds, fd_set *r, fd_set *w, fd_set *e,
+                       struct ...`
+- `raw_pselect6` (function) `progs/src/lxsel.c:50` `static long raw_pselect6(long nfds, fd_set *r, fd_set *w, fd_set *e,
+                         str...`
+- `elapsed_ms` (function) `progs/src/lxsel.c:55` `static long elapsed_ms(struct timespec *a, struct timespec *b)`
+- `main` (function) `progs/src/lxsel.c:60` `int main(void)`
+
+## progs/src/lxsys.c
+Depends on: `arch/common/libc/errno.h`, `arch/common/libc/stdio.h`, `arch/common/libc/stdlib.h`, `arch/common/libc/string.h`, `arch/common/libc/sys/types.h`, `arch/common/libc/time.h`, `fs/vfs.c`, `kernel/signal.c`
+- `report` (function) `progs/src/lxsys.c:61` `static void report(const char *name, int ok, const char *detail)`
+- `alt_handler` (function) `progs/src/lxsys.c:70` `static void alt_handler(int sig)`
+- `check_files` (function) `progs/src/lxsys.c:83` `static void check_files(void)`
+- `check_net` (function) `progs/src/lxsys.c:187` `static void check_net(void)`
+- `check_signal` (function) `progs/src/lxsys.c:223` `static void check_signal(void)`
+- `check_poll` (function) `progs/src/lxsys.c:251` `static void check_poll(void)`
+- `check_process` (function) `progs/src/lxsys.c:376` `static void check_process(void)`
+- `main` (function) `progs/src/lxsys.c:470` `int main(void)`
+
+## progs/src/lxtls.c
+Depends on: `arch/common/libc/stdio.h`, `arch/common/libc/string.h`
+- `lxtls_sink` (function) `progs/src/lxtls.c:39` `static size_t lxtls_sink(char *data, size_t size, size_t nmemb, void *user)` -- Count the body without storing it: the probe proves transport, not * content.
+- `lxtls_debug` (function) `progs/src/lxtls.c:46` `static int lxtls_debug(CURL *h, curl_infotype type, char *data, size_t size, void *user)` -- Count the body without storing it: the probe proves transport, not * content. static size_t lxtls_sink(char *data...
+- `lxtls_step` (function) `progs/src/lxtls.c:65` `static int lxtls_step(const char *name, int ok)` -- return 0; for (i = 0; i <= size; i++) { if (i == size || data[i] == '\n') { size_t len = i - start; if (len > 0 &&...
+- `lxtls_rand` (function) `progs/src/lxtls.c:73` `static int lxtls_rand(void)` -- } fflush(stdout); return 0; } /* Report one RAND step and, on failure, OpenSSL's error queue. static int...
+- `main` (function) `progs/src/lxtls.c:87` `int main(int argc, char **argv)`
+
+## progs/src/lz4.c
+- `kernel` (function) `progs/src/lz4.c:6` `* * The codec lives in the kernel (lz4_kernel.c, the same one MiniFS uses), so * these tools are thin front-ends...`
+- `free` (function) `progs/src/lz4.c:15` `void free();`
+- `printf` (function) `progs/src/lz4.c:16` `int printf();`
+- `strcmp` (function) `progs/src/lz4.c:17` `int strcmp();`
+- `strlen` (function) `progs/src/lz4.c:18` `int strlen();`
+- `fopen` (function) `progs/src/lz4.c:19` `void *fopen();`
+- `fclose` (function) `progs/src/lz4.c:20` `int fclose();`
+- `fread` (function) `progs/src/lz4.c:21` `int fread();`
+- `fwrite` (function) `progs/src/lz4.c:22` `int fwrite();`
+- `fseek` (function) `progs/src/lz4.c:23` `int fseek();`
+- `ftell` (function) `progs/src/lz4.c:24` `int ftell();`
+- `rewind` (function) `progs/src/lz4.c:25` `void rewind();`
+- `lz4_compress` (function) `progs/src/lz4.c:27` `int lz4_compress(char *src, int srclen, char *dst, int dstcap);`
+- `lz4_decompress` (function) `progs/src/lz4.c:28` `int lz4_decompress(char *src, int srclen, char *dst, int dstcap);`
+- `lz4_has` (function) `progs/src/lz4.c:39` `static int lz4_has(const char *s, const char *needle)`
+- `lz4_read_all` (function) `progs/src/lz4.c:53` `static char *lz4_read_all(const char *name, int *len)`
+- `lz4_write_all` (function) `progs/src/lz4.c:70` `static int lz4_write_all(const char *name, char *data, int len)`
+- `lz4_compress_file` (function) `progs/src/lz4.c:80` `static int lz4_compress_file(const char *src, const char *dst)`
+- `lz4_decompress_file` (function) `progs/src/lz4.c:117` `static int lz4_decompress_file(const char *src, const char *dst)`
+- `main` (function) `progs/src/lz4.c:164` `int main(int argc, char **argv)`
+
+## progs/src/lzss.c
+- `malloc` (function) `progs/src/lzss.c:13` `void *malloc();`
+- `free` (function) `progs/src/lzss.c:14` `void free();`
+- `printf` (function) `progs/src/lzss.c:15` `int printf();`
+- `strcmp` (function) `progs/src/lzss.c:16` `int strcmp();`
+- `strlen` (function) `progs/src/lzss.c:17` `int strlen();`
+- `fopen` (function) `progs/src/lzss.c:18` `void *fopen();`
+- `fclose` (function) `progs/src/lzss.c:19` `int fclose();`
+- `fread` (function) `progs/src/lzss.c:20` `int fread();`
+- `fwrite` (function) `progs/src/lzss.c:21` `int fwrite();`
+- `fseek` (function) `progs/src/lzss.c:22` `int fseek();`
+- `ftell` (function) `progs/src/lzss.c:23` `int ftell();`
+- `rewind` (function) `progs/src/lzss.c:24` `void rewind();`
+- `lz_in_getc` (function) `progs/src/lzss.c:64` `static int lz_in_getc(void)`
+- `lz_out_put` (function) `progs/src/lzss.c:69` `static void lz_out_put(int c)`
+- `lz_putbit1` (function) `progs/src/lzss.c:74` `static void lz_putbit1(void)`
+- `lz_putbit0` (function) `progs/src/lzss.c:84` `static void lz_putbit0(void)`
+- `lz_flush_bits` (function) `progs/src/lzss.c:93` `static void lz_flush_bits(void)`
+- `lz_out_literal` (function) `progs/src/lzss.c:97` `static void lz_out_literal(int c)`
+- `lz_out_pair` (function) `progs/src/lzss.c:105` `static void lz_out_pair(int x, int y)`
+- `lz_encode` (function) `progs/src/lzss.c:118` `static int lz_encode(void)`
+- `lz_getbit` (function) `progs/src/lzss.c:173` `static int lz_getbit(int n)`
+- `lz_decode` (function) `progs/src/lzss.c:189` `static int lz_decode(void)`
+- `lz_hdr_put` (function) `progs/src/lzss.c:218` `static void lz_hdr_put(char *h, int size)`
+- `lz_hdr_get` (function) `progs/src/lzss.c:229` `static int lz_hdr_get(char *h)`
+- `lz_has` (function) `progs/src/lzss.c:237` `static int lz_has(const char *s, const char *needle)`
+- `lz_read_all` (function) `progs/src/lzss.c:251` `static char *lz_read_all(const char *name, int *len)`
+- `lz_write_all` (function) `progs/src/lzss.c:268` `static int lz_write_all(const char *name, char *data, int len)`
+- `lz_compress` (function) `progs/src/lzss.c:278` `static int lz_compress(const char *src, const char *dst)`
+- `lz_decompress` (function) `progs/src/lzss.c:325` `static int lz_decompress(const char *src, const char *dst)`
+- `main` (function) `progs/src/lzss.c:397` `int main(int argc, char **argv)`
+
+## progs/src/mmreuse.c
+- `ENOMEM` (function) `progs/src/mmreuse.c:3` `* downward mmap cursor drains until a map fails with ENOMEM (-12);`
+- `mmap_anon` (function) `progs/src/mmreuse.c:7` `static long mmap_anon(long len)` -- mmap/munmap reclaim stress test.
+- `munmap` (function) `progs/src/mmreuse.c:21` `static long munmap(long addr, long len)`
+- `exit_now` (function) `progs/src/mmreuse.c:31` `static void exit_now(long code)`
+
+## progs/src/mprot.c
+- `mmap_anon` (function) `progs/src/mprot.c:11` `static long mmap_anon(long len)`
+- `mprotect_sys` (function) `progs/src/mprot.c:25` `static long mprotect_sys(long addr, long len, long prot)`
+- `write_str` (function) `progs/src/mprot.c:36` `static long write_str(const char *s, long n)`
+- `exit_now` (function) `progs/src/mprot.c:44` `static void exit_now(long code)`
+
+## progs/src/mthreads.h
+Depends on: `progs/minios_abi.h`
+Imported by: `progs/src/fptest.c`, `progs/src/scfuzz.c`, `progs/src/thdemo.c`
+- `m_syscall6` (function) `progs/src/mthreads.h:50` `static inline long m_syscall6(long n, long a, long b, long c)`
+- `myield` (function) `progs/src/mthreads.h:59` `static inline void myield(void)`
+- `mfutex_wait` (function) `progs/src/mthreads.h:63` `static inline long mfutex_wait(volatile int *addr, int val)`
+- `mfutex_wake` (function) `progs/src/mthreads.h:67` `static inline long mfutex_wake(volatile int *addr, int n)`
+- `mmutex_init` (function) `progs/src/mthreads.h:71` `static inline void mmutex_init(mmutex_t *m)`
+- `mmutex_lock` (function) `progs/src/mthreads.h:75` `static inline void mmutex_lock(mmutex_t *m)`
+- `mmutex_unlock` (function) `progs/src/mthreads.h:90` `static inline void mmutex_unlock(mmutex_t *m)`
+- `mthread_entry` (function) `progs/src/mthreads.h:98` `static void mthread_entry(void *p)` -- Thread entry trampoline: runs fn(arg), stores the return, exits 0. * The exit code is always 0; join reads retval...
+- `mthread_create` (function) `progs/src/mthreads.h:117` `static int mthread_create(mthread_t *t, void *(*fn)(void *), void *arg)`
+- `mthread_join` (function) `progs/src/mthreads.h:144` `static int mthread_join(mthread_t t, void **retval)` -- Join: wait4 (Linux semantics) answers the reaped pid and stores the status word; the thread always exits 0, so a...
+
+## progs/src/mtop.c
+- `syscall` (function) `progs/src/mtop.c:12` `* * All system figures come from the MINFO syscall (251): heap used / * free, ramdisk used / cap, MiniFS free /...`
+- `putchar` (function) `progs/src/mtop.c:35` `int putchar();`
+- `strlen` (function) `progs/src/mtop.c:36` `int strlen();`
+- `strcmp` (function) `progs/src/mtop.c:37` `int strcmp();`
+- `fopen` (function) `progs/src/mtop.c:38` `void *fopen();`
+- `fclose` (function) `progs/src/mtop.c:39` `int fclose();`
+- `fread` (function) `progs/src/mtop.c:40` `int fread();`
+- `rewind` (function) `progs/src/mtop.c:41` `void rewind();`
+- `socket` (function) `progs/src/mtop.c:42` `int socket();`
+- `close` (function) `progs/src/mtop.c:43` `int close();`
+- `net_dns_resolve` (function) `progs/src/mtop.c:44` `int net_dns_resolve();`
+- `sc3` (function) `progs/src/mtop.c:63` `static long sc3(long n, long a1, long a2, long a3)`
+- `mtop_time` (function) `progs/src/mtop.c:72` `static long mtop_time(void)`
+- `mtop_rtc` (function) `progs/src/mtop.c:76` `static long mtop_rtc(int *h, int *m, int *s)`
+- `mtop_key` (function) `progs/src/mtop.c:80` `static long mtop_key(void)`
+- `mtop_minfo` (function) `progs/src/mtop.c:84` `static long mtop_minfo(long sel, long *o1, long *o2)`
+- `emit` (function) `progs/src/mtop.c:90` `static void emit(char *s)`
+- `mtop_quit_key` (function) `progs/src/mtop.c:94` `static int mtop_quit_key(long k)`
+- `mtop_clear_ansi` (function) `progs/src/mtop.c:103` `static void mtop_clear_ansi(void)`
+- `mtop_clear` (function) `progs/src/mtop.c:113` `static void mtop_clear(void)`
+- `mtop_atoi` (function) `progs/src/mtop.c:117` `static int mtop_atoi(char *s)`
+- `mtop_putu` (function) `progs/src/mtop.c:136` `static void mtop_putu(long v)`
+- `mtop_put2` (function) `progs/src/mtop.c:158` `static void mtop_put2(int v)`
+- `mtop_put_kb` (function) `progs/src/mtop.c:163` `static void mtop_put_kb(long kb)`
+- `mtop_bar` (function) `progs/src/mtop.c:179` `static void mtop_bar(long v, long max, int w)`
+- `mtop_hist_max` (function) `progs/src/mtop.c:194` `static long mtop_hist_max(long *h, int n)`
+- `mtop_hist_push` (function) `progs/src/mtop.c:204` `static void mtop_hist_push(long *h, long v)`
+- `mtop_spark` (function) `progs/src/mtop.c:214` `static void mtop_spark(long *h, int n)`
+- `mtop_mem` (function) `progs/src/mtop.c:242` `static long mtop_mem(long *used, long *freeb, long *total)`
+- `mtop_cpu` (function) `progs/src/mtop.c:253` `static long mtop_cpu(long *count, long *busy)`
+- `mtop_disk_open` (function) `progs/src/mtop.c:289` `static void mtop_disk_open(void)`
+- `mtop_disk_read` (function) `progs/src/mtop.c:313` `static long mtop_disk_read(long *bytes)`
+- `mtop_net_probe` (function) `progs/src/mtop.c:337` `static long mtop_net_probe(long *dns_ms, long *sock_ok)`
+- `mtop_frame` (function) `progs/src/mtop.c:355` `static void mtop_frame(int n)`
+- `main` (function) `progs/src/mtop.c:531` `int main(int argc, char **argv)`
 
 
 Next: [API_p24.md](API_p24.md)

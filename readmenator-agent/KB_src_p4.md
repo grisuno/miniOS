@@ -1,5 +1,319 @@
-# Subsystem: src (page 4 of 4)
+# Subsystem: src (page 4 of 5)
 Previous: [KB_src_p3.md](KB_src_p3.md)
+
+## progs/src/sbtone.c
+- Doc: — headless SB16 diagnostic (ring-3, no GUI).
+- Layer: utility
+- Language: c
+- Symbols:
+  - `buffers` (function, line 14) `*
+ * Exit code is the number of submitted buffers (0 on failure to open).
+ */
+
+#include <stdio.h>...`
+  - `main` (function, line 36) `int main(void)`
+  - `SYS_SB16_OPEN` (macro, line 21) `#define SYS_SB16_OPEN`
+  - `SYS_SB16_SUBMIT` (macro, line 22) `#define SYS_SB16_SUBMIT`
+  - `SYS_TIME` (macro, line 23) `#define SYS_TIME`
+  - `RATE` (macro, line 25) `#define RATE`
+  - `BUF` (macro, line 26) `#define BUF`
+  - `WINDOW_MS` (macro, line 27) `#define WINDOW_MS`
+- Depends on: `arch/common/libc/stdio.h`, `progs/minios_abi.h`
+
+## progs/src/scfuzz.c
+- Doc: scfuzz: deterministic syscall fuzzer (syzkaller spirit, BDD scale).
+- Layer: utility
+- Language: c
+- Symbols:
+  - `guest` (function, line 7) `* the guest (the BDD timeout then talks). All fuzz maps stay inside
+ * one private 4 MB arena (pa...`
+  - `sc_mprotect` (function, line 38) `static long sc_mprotect(long addr, long len, long prot)`
+  - `sc_munmap` (function, line 49) `static long sc_munmap(long addr, long len)`
+  - `sc_write` (function, line 53) `static long sc_write(long fd, const char *s, long n)`
+  - `sc_exit` (function, line 61) `static void sc_exit(long code)`
+  - `sc_rng` (function, line 67) `static unsigned long sc_rng(unsigned long *s)`
+  - `sc_fold` (function, line 76) `static unsigned long sc_fold(unsigned long h, unsigned long v)`
+  - `sc_hex8` (function, line 88) `static void sc_hex8(unsigned long v, char *out)`
+  - `sc_worker` (function, line 97) `static unsigned long sc_worker(int me, unsigned long seed)`
+  - `sc_thread1` (function, line 161) `static void *sc_thread1(void *arg)`
+  - `_start` (function, line 167) `void _start(void)`
+  - `SC_OPS` (macro, line 15) `#define SC_OPS`
+  - `SC_ARENA` (macro, line 16) `#define SC_ARENA`
+  - `SC_PAGE` (macro, line 17) `#define SC_PAGE`
+  - `SC_PAGES` (macro, line 18) `#define SC_PAGES`
+  - `SC_T0_BASE` (macro, line 19) `#define SC_T0_BASE`
+  - `SC_T0_N` (macro, line 20) `#define SC_T0_N`
+  - `SC_T1_BASE` (macro, line 21) `#define SC_T1_BASE`
+  - `SC_T1_N` (macro, line 22) `#define SC_T1_N`
+- Depends on: `progs/src/mthreads.h`
+
+## progs/src/secprobe.c
+- Layer: utility
+- Language: c
+- Symbols:
+  - `sp_note` (struct, line 38)
+  - `sp_syscall6` (function, line 10) `static long sp_syscall6(long n, long a, long b, long c, long d, long e, long f)`
+  - `sp_write` (function, line 22) `static void sp_write(const char *s)`
+  - `sp_num` (function, line 28) `static void sp_num(long v)`
+  - `sp_entry` (function, line 51) `void sp_entry(long argc, long argv)`
+  - `SP_SYS_read` (macro, line 3) `#define SP_SYS_read`
+  - `SP_SYS_write` (macro, line 4) `#define SP_SYS_write`
+  - `SP_SYS_open` (macro, line 5) `#define SP_SYS_open`
+  - `SP_SYS_close` (macro, line 6) `#define SP_SYS_close`
+  - `SP_SYS_fstat` (macro, line 7) `#define SP_SYS_fstat`
+  - `SP_SYS_exit` (macro, line 8) `#define SP_SYS_exit`
+- Depends on: `progs/minios_abi.h`
+
+## progs/src/sh.c
+- Doc: sh_line_mode: Canonical terminal mode: the kernel line discipline owns echo, * erase, kill and...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `sh_note` (struct, line 14)
+  - `sh_syscall6` (function, line 27) `static long sh_syscall6(long n, long a1, long a2, long a3, long a4, long a5, long a6)`
+  - `sh_strlen` (function, line 51) `static unsigned long sh_strlen(const char *s)`
+  - `sh_write` (function, line 57) `static void sh_write(const char *s)`
+  - `sh_streq` (function, line 61) `static int sh_streq(const char *a, const char *b)`
+  - `sh_line_mode` (function, line 68) `static void sh_line_mode(void)`
+  - `sh_read_line` (function, line 82) `static void sh_read_line(char *buf, unsigned cap)`
+  - `sh_tokenize` (function, line 99) `static int sh_tokenize(char *line, char **argv, int cap)`
+  - `sh_entry` (function, line 114) `void sh_entry(long argc, char **argv)`
+  - `in` (function, line 6) `* Unix shell to land in (docs/spec/users.md);`
+  - `SH_SYS_ioctl` (macro, line 40) `#define SH_SYS_ioctl`
+  - `SH_SYS_read` (macro, line 41) `#define SH_SYS_read`
+  - `SH_SYS_write` (macro, line 42) `#define SH_SYS_write`
+  - `SH_SYS_fork` (macro, line 43) `#define SH_SYS_fork`
+  - `SH_SYS_execve` (macro, line 44) `#define SH_SYS_execve`
+  - `SH_SYS_nanosleep` (macro, line 45) `#define SH_SYS_nanosleep`
+  - `SH_SYS_exit` (macro, line 46) `#define SH_SYS_exit`
+  - `SH_SYS_wait4` (macro, line 47) `#define SH_SYS_wait4`
+  - `SH_MAX_ARGS` (macro, line 49) `#define SH_MAX_ARGS`
+- Depends on: `progs/minios_abi.h`
+
+## progs/src/shell.py
+- Doc: pybash: a Python shell layer on top of MiniOS's C shell.
+- Layer: utility
+- Language: py
+- Symbols:
+  - `run_capture` (function, line 20) `def run_capture(cmd, args)`
+  - `expand` (function, line 30) `def expand(line, env)`
+  - `main` (function, line 36) `def main()`
+- Depends on: `progs/lua/minios.c`
+
+## progs/src/sign.c
+- Doc: in-OS Ed25519 code signer for MiniOS secure boot.
+- Layer: utility
+- Language: c
+- Symbols:
+  - `sign_hexval` (function, line 89) `static unsigned int sign_hexval(char c)`
+  - `sign_unhex` (function, line 100) `static void sign_unhex(char *out, char *in, int n)`
+  - `sign_byte` (function, line 111) `static unsigned int sign_byte(char *p, int i)`
+  - `sign_copy` (function, line 119) `static void sign_copy(char *dst, char *src, int n)`
+  - `sign_strlen` (function, line 128) `static int sign_strlen(char *s)`
+  - `sign_le16` (function, line 136) `static unsigned int sign_le16(char *p, int off)`
+  - `sign_le32` (function, line 141) `static unsigned int sign_le32(char *p, int off)`
+  - `sign_put32` (function, line 147) `static void sign_put32(char *p, int off, unsigned int v)`
+  - `sign_offok` (function, line 180) `static int sign_offok(char *p, int off, int *lo)`
+  - `below` (function, line 195) `* every other op below (`|`, `<<`) is low-32 exact. */
+static void sign_rotr(unsigned int *lo, un...`
+  - `sign_borrow2` (function, line 230) `static unsigned int sign_borrow2(unsigned int x, unsigned int y, unsigned int s)`
+  - `sign_add3` (function, line 237) `static unsigned int sign_add3(unsigned int *s, unsigned int a, unsigned int b, unsigned int c)`
+  - `sign_be32` (function, line 247) `static unsigned int sign_be32(char *p, int off)`
+  - `sign_block` (function, line 253) `static void sign_block(void)`
+  - `sign_sha_init` (function, line 387) `static void sign_sha_init(void)`
+  - `sign_sha_update` (function, line 410) `static void sign_sha_update(char *data, int len)`
+  - `sign_sha_final` (function, line 442) `static void sign_sha_final(char *out)`
+  - `sign_feed32` (function, line 490) `static void sign_feed32(unsigned int v)`
+  - `sign_key_init` (function, line 500) `static void sign_key_init(void)`
+  - `fe_copy` (function, line 549) `static void fe_copy(unsigned int *r, unsigned int *a)`
+  - `fe_zero` (function, line 558) `static void fe_zero(unsigned int *r)`
+  - `fe_one` (function, line 567) `static void fe_one(unsigned int *r)`
+  - `fe_cmov` (function, line 573) `static void fe_cmov(unsigned int *r, unsigned int *b, unsigned int flag)`
+  - `fe_ge` (function, line 586) `static unsigned int fe_ge(unsigned int *a, unsigned int *b)`
+  - `fe_rawsub` (function, line 601) `static void fe_rawsub(unsigned int *r, unsigned int *a, unsigned int *b)`
+  - `fe_add` (function, line 617) `static void fe_add(unsigned int *r, unsigned int *a, unsigned int *b)`
+  - `fe_sub` (function, line 636) `static void fe_sub(unsigned int *r, unsigned int *a, unsigned int *b)`
+  - `bits` (function, line 672) `* values here always fit 32 bits (limbs below 2^16, carries and
+ * products below 2^32), so the s...`
+  - `fe_foldadd` (function, line 690) `static void fe_foldadd(unsigned int *row, int at, unsigned int x)`
+  - `fe_mul` (function, line 696) `static void fe_mul(unsigned int *r, unsigned int *a, unsigned int *b)`
+  - `fe_sq` (function, line 766) `static void fe_sq(unsigned int *r, unsigned int *a)`
+  - `fe_inv` (function, line 771) `static void fe_inv(unsigned int *r, unsigned int *a)`
+  - `fe_frombytes` (function, line 790) `static void fe_frombytes(unsigned int *r, char *b)`
+  - `fe_tobytes` (function, line 800) `static void fe_tobytes(char *b, unsigned int *a)`
+  - `fe_curved` (function, line 812) `static void fe_curved(unsigned int *d, unsigned int *d2)`
+  - `ge_copy` (function, line 829) `static void ge_copy(unsigned int *r, unsigned int *a)`
+  - `fe_off` (function, line 845) `static unsigned int *fe_off(unsigned int *p, int n)`
+  - `ge_cmov` (function, line 850) `static void ge_cmov(unsigned int *r, unsigned int *b, unsigned int flag)`
+  - `ge_add` (function, line 860) `static void ge_add(unsigned int *r, unsigned int *p, unsigned int *q, unsigned int *d2)`
+  - `ge_double` (function, line 892) `static void ge_double(unsigned int *r, unsigned int *p)`
+  - `ge_scalarmult` (function, line 926) `static void ge_scalarmult(unsigned int *r, unsigned int *p, char *s, unsigned int *d2)`
+  - `sc_mod_l` (function, line 951) `static void sc_mod_l(unsigned int *r, unsigned int *t16)`
+  - `sc_mul_add` (function, line 1013) `static void sc_mul_add(unsigned int *r, unsigned int *a, unsigned int *b, unsigned int *c)`
+  - `sign_rev32` (function, line 1070) `static void sign_rev32(char *b)`
+  - `sign_points_init` (function, line 1081) `static void sign_points_init(void)`
+  - `sign_digest` (function, line 1112) `static void sign_digest(char *sig, char *digest)`
+  - `sign_read` (function, line 1232) `static char *sign_read(char *name, int *len)`
+  - `sign_write` (function, line 1260) `static int sign_write(char *name, char *data, int len)`
+  - `sign_note_span` (function, line 1273) `static int sign_note_span(char *img, int off, int len, int *desc)`
+  - `sign_digest_of` (function, line 1307) `static int sign_digest_of(char *img, int size, int entry, char *ph, int phnum, char *digest)`
+  - `sign_patch_notes` (function, line 1356) `static int sign_patch_notes(char *img, int size, char *ph, int phnum, char *desc)`
+  - `sign_append` (function, line 1393) `static int sign_append(char *name, char *img, int size, int shoff, int shnum, int shentsize,
+    ...`
+  - `sign_file` (function, line 1529) `static int sign_file(char *name)`
+  - `sign_selftest` (function, line 1637) `static int sign_selftest(void)`
+  - `main` (function, line 1657) `int main(int argc, char **argv)`
+  - `printf` (function, line 28) `int printf();`
+  - `strcmp` (function, line 29) `int strcmp();`
+  - `fopen` (function, line 30) `void *fopen();`
+  - `fclose` (function, line 31) `int fclose();`
+  - `fread` (function, line 32) `int fread();`
+  - `fwrite` (function, line 33) `int fwrite();`
+  - `fseek` (function, line 34) `int fseek();`
+  - `ftell` (function, line 35) `int ftell();`
+  - `malloc` (function, line 36) `void *malloc();`
+  - `free` (function, line 37) `void free();`
+  - `SIGN_KEY_ID` (macro, line 39) `#define SIGN_KEY_ID`
+  - `SIGN_EXIT_FAIL` (macro, line 40) `#define SIGN_EXIT_FAIL`
+  - `SIGN_ET_EXEC` (macro, line 42) `#define SIGN_ET_EXEC`
+  - `SIGN_ET_DYN` (macro, line 43) `#define SIGN_ET_DYN`
+  - `SIGN_EM_X86_64` (macro, line 44) `#define SIGN_EM_X86_64`
+  - `SIGN_PT_LOAD` (macro, line 45) `#define SIGN_PT_LOAD`
+  - `SIGN_PT_NOTE` (macro, line 46) `#define SIGN_PT_NOTE`
+  - `SIGN_SHT_NOTE` (macro, line 47) `#define SIGN_SHT_NOTE`
+  - `SIGN_EHDR_SIZE` (macro, line 48) `#define SIGN_EHDR_SIZE`
+  - `SIGN_PHDR_SIZE` (macro, line 49) `#define SIGN_PHDR_SIZE`
+  - `SIGN_SHDR_SIZE` (macro, line 50) `#define SIGN_SHDR_SIZE`
+  - `SIGN_NOTE_HDR` (macro, line 51) `#define SIGN_NOTE_HDR`
+  - `SIGN_DESC_BYTES` (macro, line 52) `#define SIGN_DESC_BYTES`
+  - `SIGN_SIG_BYTES` (macro, line 53) `#define SIGN_SIG_BYTES`
+  - `SIGN_NOTE_TOTAL` (macro, line 54) `#define SIGN_NOTE_TOTAL`
+  - `SIGN_NOTE_TYPE` (macro, line 55) `#define SIGN_NOTE_TYPE`
+  - `SIGN_MAX_FILE` (macro, line 56) `#define SIGN_MAX_FILE`
+  - `SIGN_SEEK_END` (macro, line 57) `#define SIGN_SEEK_END`
+
+## progs/src/sigtest.c
+- Layer: utility
+- Language: c
+- Symbols:
+  - `sg_ksa` (struct, line 48)
+  - `sg_restorer` (function, line 57) `static void sg_restorer(void)`
+  - `sg_handler` (function, line 61) `static void sg_handler(int sig)`
+  - `sg_strlen` (function, line 65) `static unsigned long sg_strlen(const char *s)`
+  - `sg_write` (function, line 71) `static void sg_write(const char *s)`
+  - `sg_exit` (function, line 75) `static void sg_exit(long code)`
+  - `_start` (function, line 80) `void _start(void)`
+  - `SG_SYS_read` (macro, line 27) `#define SG_SYS_read`
+  - `SG_SYS_write` (macro, line 28) `#define SG_SYS_write`
+  - `SG_SYS_rt_sigaction` (macro, line 29) `#define SG_SYS_rt_sigaction`
+  - `SG_SYS_rt_sigprocmask` (macro, line 30) `#define SG_SYS_rt_sigprocmask`
+  - `SG_SYS_yield` (macro, line 31) `#define SG_SYS_yield`
+  - `SG_SYS_getpid` (macro, line 32) `#define SG_SYS_getpid`
+  - `SG_SYS_fork` (macro, line 33) `#define SG_SYS_fork`
+  - `SG_SYS_exit` (macro, line 34) `#define SG_SYS_exit`
+  - `SG_SYS_wait4` (macro, line 35) `#define SG_SYS_wait4`
+  - `SG_SYS_kill` (macro, line 36) `#define SG_SYS_kill`
+  - `SG_SIGUSR1` (macro, line 37) `#define SG_SIGUSR1`
+  - `SG_SIGTERM` (macro, line 38) `#define SG_SIGTERM`
+  - `SG_SIGCONT` (macro, line 39) `#define SG_SIGCONT`
+  - `SG_SIGSTOP` (macro, line 40) `#define SG_SIGSTOP`
+  - `SG_SIGKILL` (macro, line 41) `#define SG_SIGKILL`
+  - `SG_WUNTRACED` (macro, line 42) `#define SG_WUNTRACED`
+  - `SG_WCONTINUED` (macro, line 43) `#define SG_WCONTINUED`
+  - `SG_SIG_BLOCK` (macro, line 44) `#define SG_SIG_BLOCK`
+  - `SG_SIG_UNBLOCK` (macro, line 45) `#define SG_SIG_UNBLOCK`
+  - `SG_SA_RESTORER` (macro, line 46) `#define SG_SA_RESTORER`
+
+## progs/src/sort.c
+- Doc: command path sort: sort [-r] [-u] [-n] [file...]
+- Layer: utility
+- Language: c
+- Symbols:
+  - `sort_num` (function, line 23) `int sort_num(char *s)`
+  - `sort_cmp` (function, line 36) `int sort_cmp(char *a, char *b, int numeric)`
+  - `sort_load` (function, line 45) `int sort_load(char *name, int use_stdin, char *buf, int used)`
+  - `main` (function, line 64) `int main(int argc, char **argv)`
+  - `printf` (function, line 8) `int printf();`
+  - `strcmp` (function, line 9) `int strcmp();`
+  - `fopen` (function, line 10) `void *fopen();`
+  - `fclose` (function, line 11) `int fclose();`
+  - `fread` (function, line 12) `int fread();`
+  - `read` (function, line 13) `int read();`
+  - `putchar` (function, line 14) `int putchar();`
+  - `malloc` (function, line 15) `void *malloc();`
+  - `free` (function, line 16) `void free();`
+  - `SORT_MAX_BYTES` (macro, line 18) `#define SORT_MAX_BYTES`
+  - `SORT_MAX_LINES` (macro, line 19) `#define SORT_MAX_LINES`
+  - `SORT_CHUNK` (macro, line 20) `#define SORT_CHUNK`
+  - `SORT_FAIL` (macro, line 21) `#define SORT_FAIL`
+
+## progs/src/spin.c
+- Layer: utility
+- Language: c
+- Symbols:
+  - `lx_syscall3` (function, line 11) `static long lx_syscall3(long n, long a1, long a2, long a3)`
+  - `lx_strlen` (function, line 20) `static unsigned long lx_strlen(const char *s)`
+  - `lx_write` (function, line 26) `static void lx_write(const char *s)`
+  - `lx_write_int` (function, line 30) `static void lx_write_int(long v)`
+  - `lx_atoi` (function, line 42) `static long lx_atoi(const char *s)`
+  - `spin_u32` (function, line 66) `static void spin_u32(unsigned char *d, unsigned long v)`
+  - `spin_hdr` (function, line 73) `static void spin_hdr(unsigned char *d, unsigned long id, unsigned long op,
+        unsigned long ...`
+  - `spin_box_ok` (function, line 82) `static int spin_box_ok(const char *box)`
+  - `spin_hex8` (function, line 95) `static void spin_hex8(unsigned int v, char *dst)`
+  - `spin_write_all` (function, line 104) `static long spin_write_all(long fd, const unsigned char *buf, long len)`
+  - `spin_emit` (function, line 114) `static int spin_emit(const char *box, unsigned int seq,
+        const unsigned char *msg, long mlen)`
+  - `spin_raw_file` (function, line 145) `static int spin_raw_file(const char *box)`
+  - `spin_pixels` (function, line 169) `static void spin_pixels(long off)`
+  - `spin_wl` (function, line 181) `static int spin_wl(const char *box, const char *narg)`
+  - `lmain` (function, line 225) `int lmain(long argc, char **argv)`
+  - `SPIN_WLW` (macro, line 56) `#define SPIN_WLW`
+  - `SPIN_WLH` (macro, line 57) `#define SPIN_WLH`
+  - `SPIN_WLA` (macro, line 58) `#define SPIN_WLA`
+  - `SPIN_WLB` (macro, line 59) `#define SPIN_WLB`
+
+## progs/src/tail.c
+- Doc: command path tail: tail [-n N] file...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `tail_parse` (function, line 27) `int tail_parse(char *s)`
+  - `tail_file` (function, line 40) `int tail_file(char *name, int limit, int use_stdin)`
+  - `main` (function, line 111) `int main(int argc, char **argv)`
+  - `lines` (function, line 2) `* Prints the last N lines (default 10) of each file. The file is read whole * into a heap buffer bounded by...`
+  - `free` (function, line 9) `void free();`
+  - `printf` (function, line 10) `int printf();`
+  - `strcmp` (function, line 11) `int strcmp();`
+  - `putchar` (function, line 12) `int putchar();`
+  - `fopen` (function, line 13) `void *fopen();`
+  - `fclose` (function, line 14) `int fclose();`
+  - `fread` (function, line 15) `int fread();`
+  - `read` (function, line 16) `int read();`
+  - `fseek` (function, line 17) `int fseek();`
+  - `ftell` (function, line 18) `int ftell();`
+  - `rewind` (function, line 19) `void rewind();`
+  - `TAIL_DEFAULT_LINES` (macro, line 21) `#define TAIL_DEFAULT_LINES`
+  - `TAIL_FAIL` (macro, line 22) `#define TAIL_FAIL`
+  - `TAIL_MAX_LINES` (macro, line 23) `#define TAIL_MAX_LINES`
+  - `TAIL_MAX_BYTES` (macro, line 24) `#define TAIL_MAX_BYTES`
+  - `TAIL_SEEK_END` (macro, line 25) `#define TAIL_SEEK_END`
+
+## progs/src/tee.c
+- Doc: command path tee: tee [-a] file...
+- Layer: utility
+- Language: c
+- Symbols:
+  - `main` (function, line 18) `int main(int argc, char **argv)`
+  - `printf` (function, line 7) `int printf();`
+  - `fopen` (function, line 8) `void *fopen();`
+  - `fclose` (function, line 9) `int fclose();`
+  - `fwrite` (function, line 10) `int fwrite();`
+  - `read` (function, line 11) `int read();`
+  - `putchar` (function, line 12) `int putchar();`
+  - `TEE_CHUNK` (macro, line 14) `#define TEE_CHUNK`
+  - `TEE_MAX_FILES` (macro, line 15) `#define TEE_MAX_FILES`
+  - `TEE_FAIL` (macro, line 16) `#define TEE_FAIL`
 
 ## progs/src/test.c
 - Layer: testing
@@ -92,7 +406,72 @@ Previous: [KB_src_p3.md](KB_src_p3.md)
   - `BUFSZ` (macro, line 24) `#define BUFSZ`
   - `EXPECTED_N` (macro, line 26) `#define EXPECTED_N`
   - `EXPECTED_SUM` (macro, line 27) `#define EXPECTED_SUM`
-- Depends on: `arch/arm64/libc/stdio.h`, `progs/minios_abi.h`, `progs/src/mthreads.h`
+- Depends on: `arch/common/libc/stdio.h`, `progs/minios_abi.h`, `progs/src/mthreads.h`
+
+## progs/src/trench.c
+- Doc: Trench Run port for MiniOS (CVM module, BX3D tile views).
+- Layer: utility
+- Language: c
+- Symbols:
+  - `tr_rand` (function, line 87) `int tr_rand(void)`
+  - `tr_sfx` (function, line 92) `void tr_sfx(int freq, int ms)`
+  - `tr_sfx_poll` (function, line 102) `void tr_sfx_poll(void)`
+  - `tr_level` (function, line 109) `void tr_level(void)`
+  - `tr_new_game` (function, line 142) `void tr_new_game(void)`
+  - `tr_pair_index` (function, line 170) `int tr_pair_index(int cur, int nxt)`
+  - `tr_current_view` (function, line 184) `int tr_current_view(void)`
+  - `tr_spawn_pod` (function, line 209) `void tr_spawn_pod(void)`
+  - `tr_spawn_orb` (function, line 236) `void tr_spawn_orb(int pod)`
+  - `tr_damage` (function, line 249) `void tr_damage(int amount)`
+  - `tr_pod_hit_check` (function, line 261) `void tr_pod_hit_check(void)`
+  - `tr_advance_phase` (function, line 299) `void tr_advance_phase(void)`
+  - `tr_fire_bolt` (function, line 391) `void tr_fire_bolt(void)`
+  - `tr_draw_pods` (function, line 408) `void tr_draw_pods(void)`
+  - `tr_draw_orbs` (function, line 472) `void tr_draw_orbs(void)`
+  - `tr_draw_bolts` (function, line 494) `void tr_draw_bolts(void)`
+  - `tr_draw_vent` (function, line 514) `void tr_draw_vent(void)`
+  - `tr_hud` (function, line 530) `void tr_hud(void)`
+  - `tr_held_fire` (function, line 588) `int tr_held_fire(void)`
+  - `tr_controls` (function, line 596) `void tr_controls(void)`
+  - `tr_selftest` (function, line 627) `int tr_selftest(void)`
+  - `main` (function, line 663) `int main(int argc, char **argv)`
+  - `TR_PAIR_BASE` (macro, line 11) `#define TR_PAIR_BASE`
+  - `TR_BARRIER_BASE` (macro, line 12) `#define TR_BARRIER_BASE`
+  - `TR_INTRO_BASE` (macro, line 13) `#define TR_INTRO_BASE`
+  - `TR_INTRO_N` (macro, line 14) `#define TR_INTRO_N`
+  - `TR_PAIRS` (macro, line 15) `#define TR_PAIRS`
+  - `TR_PHASES` (macro, line 16) `#define TR_PHASES`
+  - `TR_BARRIERS` (macro, line 17) `#define TR_BARRIERS`
+  - `TR_BARRIER_K` (macro, line 18) `#define TR_BARRIER_K`
+  - `TR_SECTION_LEN` (macro, line 19) `#define TR_SECTION_LEN`
+  - `TR_SECTORS` (macro, line 20) `#define TR_SECTORS`
+  - `TR_TOTAL_SECTIONS` (macro, line 21) `#define TR_TOTAL_SECTIONS`
+  - `TR_SECTORS_END` (macro, line 22) `#define TR_SECTORS_END`
+  - `TR_SPR_SHIP` (macro, line 23) `#define TR_SPR_SHIP`
+  - `TR_SPR_WALL_POD` (macro, line 24) `#define TR_SPR_WALL_POD`
+  - `TR_SPR_FLOOR_POD` (macro, line 25) `#define TR_SPR_FLOOR_POD`
+  - `TR_SPR_ORB` (macro, line 26) `#define TR_SPR_ORB`
+  - `TR_SPR_VENT` (macro, line 27) `#define TR_SPR_VENT`
+  - `TR_SCENE_H` (macro, line 28) `#define TR_SCENE_H`
+  - `TR_HUD_Y` (macro, line 29) `#define TR_HUD_Y`
+  - `TR_SAFE_LOW_Y` (macro, line 30) `#define TR_SAFE_LOW_Y`
+  - `TR_SAFE_HIGH_Y` (macro, line 31) `#define TR_SAFE_HIGH_Y`
+  - `TR_SAFE_LEFT_X` (macro, line 32) `#define TR_SAFE_LEFT_X`
+  - `TR_SAFE_RIGHT_X` (macro, line 33) `#define TR_SAFE_RIGHT_X`
+  - `TR_MAX_PODS` (macro, line 34) `#define TR_MAX_PODS`
+  - `TR_MAX_ORBS` (macro, line 35) `#define TR_MAX_ORBS`
+  - `TR_MAX_BOLTS` (macro, line 36) `#define TR_MAX_BOLTS`
+  - `TR_FIRE_COOL` (macro, line 37) `#define TR_FIRE_COOL`
+  - `TR_PHASE_MS` (macro, line 38) `#define TR_PHASE_MS`
+  - `TR_FRAME_MS` (macro, line 39) `#define TR_FRAME_MS`
+  - `TR_POD_Z` (macro, line 40) `#define TR_POD_Z`
+  - `TR_POD_STEP` (macro, line 41) `#define TR_POD_STEP`
+  - `TR_ORB_STEP` (macro, line 42) `#define TR_ORB_STEP`
+  - `TR_BOLT_STEP` (macro, line 43) `#define TR_BOLT_STEP`
+  - `TR_BOLT_FAR` (macro, line 44) `#define TR_BOLT_FAR`
+  - `TR_VENT_Z` (macro, line 45) `#define TR_VENT_Z`
+  - `TR_HULL_MAX` (macro, line 46) `#define TR_HULL_MAX`
+- Depends on: `progs/src/bx3d.h`
 
 ## progs/src/uniq.c
 - Doc: command path uniq: uniq [-c] [-d] [file]
@@ -113,31 +492,5 @@ Previous: [KB_src_p3.md](KB_src_p3.md)
   - `UNIQ_CHUNK` (macro, line 16) `#define UNIQ_CHUNK`
   - `UNIQ_FAIL` (macro, line 17) `#define UNIQ_FAIL`
 
-## progs/src/w1.c
-- Layer: utility
-- Language: c
-- Symbols:
-  - `main` (function, line 3) `int main(void)`
-  - `write` (function, line 1) `int write(int fd, char *buf, int n);`
 
-## progs/src/wc.c
-- Doc: command path line, word and byte counter: wc [-l] [-w] [-c] file...
-- Layer: utility
-- Language: c
-- Symbols:
-  - `wc_is_space` (function, line 19) `int wc_is_space(int c)`
-  - `wc_flag` (function, line 23) `int wc_flag(char *arg)`
-  - `wc_print` (function, line 30) `void wc_print(int flags, int lines, int words, int bytes, char *name)`
-  - `main` (function, line 37) `int main(int argc, char **argv)`
-  - `printf` (function, line 6) `int printf();`
-  - `strcmp` (function, line 7) `int strcmp();`
-  - `fopen` (function, line 8) `void *fopen();`
-  - `fclose` (function, line 9) `int fclose();`
-  - `fread` (function, line 10) `int fread();`
-  - `read` (function, line 11) `int read();`
-  - `WC_BUF_SIZE` (macro, line 13) `#define WC_BUF_SIZE`
-  - `WC_FAIL` (macro, line 14) `#define WC_FAIL`
-  - `WC_FLAG_LINES` (macro, line 15) `#define WC_FLAG_LINES`
-  - `WC_FLAG_WORDS` (macro, line 16) `#define WC_FLAG_WORDS`
-  - `WC_FLAG_BYTES` (macro, line 17) `#define WC_FLAG_BYTES`
-
+Next: [KB_src_p5.md](KB_src_p5.md)
